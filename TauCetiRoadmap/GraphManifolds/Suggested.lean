@@ -1,18 +1,9 @@
-import Mathlib.Data.Rat.Defs
-import Mathlib.Tactic.NormNum
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Multiset
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.Instances.Real
+import Mathlib
 import TauCeti.Combinatorics.Graph.Serre.Basic
 import TauCeti.Geometry.Manifold.Basic
 import TauCeti.LowDimTopology.SeifertFibration
 import TauCeti.LowDimTopology.JSJDecomposition
-import TauCeti.LowDimTopology.DehnSurgery.Slope
 import TauCeti.LowDimTopology.Plumbing.IntersectionForm
-import TauCeti.LowDimTopology.Plumbing.E8
 
 /-!
 # Graph manifolds: target signatures
@@ -21,140 +12,59 @@ This file is not the roadmap: the roadmap is `README.md`. This file states sugge
 of the roadmap's definitions and theorems against the pinned Mathlib and Tau Ceti, each with
 `sorry`. It is not an exhaustive checklist; the markdown is definitive.
 
-The carriers are Tau Ceti's Seifert fibrations `TauCeti.IsSeifertFibration` and
-`TauCeti.IsSeifertFibered`, compact connected topological `3`-manifolds with boundary
-`TauCeti.IsCompactConnectedThreeManifold`, slopes `TauCeti.Slope` and framed boundary tori
-`TauCeti.FramedBoundaryTorus`, Serre graphs `TauCeti.SerreGraph` and plumbing graphs
-`TauCeti.PlumbingGraph`.
+The carriers are Tau Ceti's Seifert fibrations `TauCeti.IsSeifertFibered`, compact connected
+topological `3`-manifolds with boundary `TauCeti.IsCompactConnectedThreeManifold`, the JSJ
+carriers `TauCeti.IsJSJDecomposition` and `TauCeti.JSJTheorem`, Serre graphs
+`TauCeti.SerreGraph` and plumbing graphs `TauCeti.PlumbingGraph`.
 
-The combinatorial objects stated here are Neumann's unnormalized Seifert invariant
-(README §2.6) with its Euler number `e = -Σ βᵢ / αᵢ`, the change of section in invariant form
-(§2.4: a change of boundary section by `n` fibres adds a pair `(1, -n)`), the trefoil exterior
-(§3.3), the order of the first homology of a closed Seifert manifold over `S²` (§2.7), Neumann's
-plumbing graphs with their intersection matrix (§5.1, §5.3), and the comparison with Tau Ceti's
-plumbing graphs. The topological objects are the internal graph-manifold decomposition (§4.1),
-the characterization of closed graph manifolds by their JSJ pieces (§6.1), and the relative Euler
-number, whose definition is a target of §2.4 and is recorded here only by its type.
+Stated here: the internal graph-manifold decomposition (§4.1), the comparison of Seifert
+fibrations of a compact piece and of its interior (§2.1), the characterization of closed graph
+manifolds by their JSJ pieces and by graph torus decompositions (§6.1), Waldhausen's uniqueness of
+the minimal graph torus decomposition of a closed manifold (§6.2), and Neumann's plumbing graphs
+with their intersection matrix and the comparison with Tau Ceti's plumbing graphs (§5.1, §5.3).
+The theorems of Layer 6 take `TauCeti.JSJTheorem` as a hypothesis, as Tau Ceti's own consequences
+of the JSJ theorem do.
 
-The remaining headline theorems (the `H₁` and `π₁` computations of Layer 4, Waldhausen's
-classification, and the plumbing statements of Layers 5 and 6) are about the gluing of §1.3 and
-the plumbed manifold `M(Γ)` of §5.2, whose constructions are targets of the README; their
-signatures follow those constructions.
+The following headline theorems are not stated here, each for the reason given.
+- The relative Euler number and its change-of-section, filling, homology and additivity theorems
+  (§§2.4–2.5), and the classification relative to boundary sections (§2.6): they need the
+  boundary tori of `M` as oriented `TauCeti.BoundaryTorus`es carrying their fibre slopes and
+  boundary sections, which is the construction of §§1.2 and 2.1, together with the orientations
+  of Convention 2.
+- The `H₁` and `π₁` computations of Layer 4, Waldhausen's classification (§6.3), and the
+  plumbing statements of Layers 5 and 6 (the plumbed manifold `M(Γ)`, the moves, Neumann's
+  theorem): they are about the gluing along boundary tori of §1.3 and the plumbed manifold of
+  §5.2, whose constructions are targets of the README.
+- The case of §6.1 and §6.2 with nonempty boundary: Tau Ceti's JSJ carriers are written for
+  closed manifolds and for interiors (GeometricTopology 8.5.1), and the comparison with the
+  compact core is a target there.
 -/
 
 universe u
 
 namespace TauCetiRoadmap.GraphManifolds
 
-open TauCeti Set
+open TauCeti Set Function
 open scoped Manifold ContDiff
 
-/-! ## Layer 1: intersection numbers in framed coordinates -/
+/-! ## Layer 2: Seifert fibrations of a compact piece and of its interior -/
 
-/-- The intersection number of two classes of `H₁(T; ℤ)` written in the coordinates of a
-positively oriented basis `(μ, λ)` of an oriented torus `T` (README §1.1): `μ · λ = 1`. -/
-def torusIntersection (a b : ℤ × ℤ) : ℤ := a.1 * b.2 - a.2 * b.1
-
-/-- The intersection pairing is alternating. -/
-theorem torusIntersection_swap (a b : ℤ × ℤ) :
-    torusIntersection b a = -torusIntersection a b := by
-  unfold torusIntersection; ring
-
-/-- `μ · λ = 1` in the positive basis. -/
-theorem torusIntersection_basis : torusIntersection (1, 0) (0, 1) = 1 := by
-  decide
-
-/-! ## Layer 2: Seifert pairs and Neumann's unnormalized invariant -/
-
-/-- A Seifert pair `(α, β)` (README §2.2): `α ≥ 1` is the multiplicity of the fibre and `β` is
-coprime to `α`. A pair with `α = 1` records a regular fibre with a chosen section. -/
-structure SeifertPair where
-  /-- The multiplicity. -/
-  α : ℕ
-  /-- The second invariant, relative to a section. -/
-  β : ℤ
-  one_le_α : 1 ≤ α
-  coprime : Int.gcd α β = 1
-
-namespace SeifertPair
-
-/-- The rational number `β / α`. -/
-def ratio (p : SeifertPair) : ℚ := p.β / p.α
-
-end SeifertPair
-
-/-- Neumann's unnormalized Seifert invariant of an oriented Seifert fibred space with boundary
-sections (README §2.6): the base genus `g` (negative for a nonorientable base, `|g|` cross-caps),
-the number `r` of boundary tori, and a finite multiset of Seifert pairs. -/
-structure SeifertInvariant where
-  /-- Neumann's genus: `g ≥ 0` orientable of genus `g`, `g < 0` nonorientable with `-g`
-  cross-caps. -/
-  genus : ℤ
-  /-- The number of boundary tori. -/
-  numBoundary : ℕ
-  /-- The Seifert pairs of the marked fibres. -/
-  pairs : Multiset SeifertPair
-
-namespace SeifertInvariant
-
-/-- The Euler number `e = -Σ βᵢ / αᵢ` (README §2.4); for `r ≥ 1` boundary tori it is the
-relative Euler number with respect to the boundary sections. -/
-def eulerNumber (S : SeifertInvariant) : ℚ := -(S.pairs.map SeifertPair.ratio).sum
-
-/-- The pair `(1, b)`. -/
-def regular (b : ℤ) : SeifertPair := ⟨1, b, le_rfl, by simp⟩
-
-/-- The Poincaré homology sphere `Σ(2, 3, 5)`, oriented as the link of `x² + y³ + z⁵ = 0`, in
-Neumann's normalized form `M(0; (1, -1), (2, 1), (3, 1), (5, 1))` (README §2.6, Checks). -/
-def poincare : SeifertInvariant where
-  genus := 0
-  numBoundary := 0
-  pairs := {regular (-1), ⟨2, 1, by norm_num, by decide⟩, ⟨3, 1, by norm_num, by decide⟩,
-    ⟨5, 1, by norm_num, by decide⟩}
-
-/-- Change of section (README §2.4): changing the boundary section on one boundary torus by `n`
-fibres adds the pair `(1, -n)` to the invariant and adds `n` to the relative Euler number. -/
-theorem eulerNumber_cons_regular (S : SeifertInvariant) (n : ℤ) :
-    ({ S with pairs := regular (-n) ::ₘ S.pairs } : SeifertInvariant).eulerNumber =
-      S.eulerNumber + n := by
-  simp [eulerNumber, regular, SeifertPair.ratio]
-
-/-- The exterior of the right-handed trefoil relative to its meridian (README §3.3, Checks):
-`M(0; 1; (2, 1), (3, -1))`. -/
-def trefoilExterior : SeifertInvariant where
-  genus := 0
-  numBoundary := 1
-  pairs := {⟨2, 1, by norm_num, by decide⟩, ⟨3, -1, by norm_num, by decide⟩}
-
-/-- Check: the trefoil exterior with its meridian as boundary section has `e = -1/6`. -/
-theorem eulerNumber_trefoilExterior : trefoilExterior.eulerNumber = -1 / 6 := by
-  simp [trefoilExterior, eulerNumber, SeifertPair.ratio]
-  norm_num
-
-/-- Check: `e(Σ(2, 3, 5)) = -1/30`. -/
-theorem eulerNumber_poincare : poincare.eulerNumber = -1 / 30 := by
-  simp [poincare, eulerNumber, regular, SeifertPair.ratio]
-  norm_num
-
-/-- The order of the first homology of a closed Seifert manifold with base `S²` (README §2.7):
-`|H₁(M; ℤ)| = |e| · Π αᵢ` when `e ≠ 0`, and `H₁` is infinite when `e = 0`. -/
-def homologyOrder (S : SeifertInvariant) : ℚ :=
-  |S.eulerNumber| * (S.pairs.map fun p ↦ (p.α : ℚ)).prod
-
-/-- Check: the Poincaré sphere is a homology sphere. -/
-theorem homologyOrder_poincare : poincare.homologyOrder = 1 := by
-  rw [homologyOrder, eulerNumber_poincare]
-  simp [poincare, regular]
-  norm_num
-
-end SeifertInvariant
+/-- A compact connected `3`-manifold whose boundary components are tori is Seifert fibred exactly
+when its interior is (README §2.1). -/
+theorem isSeifertFibered_interior_iff (N : Type u) [TopologicalSpace N]
+    [ChartedSpace (EuclideanHalfSpace 3) N] (hN : IsCompactConnectedThreeManifold N)
+    (hT : ∀ x ∈ (𝓡∂ 3).boundary N,
+      Nonempty (connectedComponentIn ((𝓡∂ 3).boundary N) x ≃ₜ Circle × Circle)) :
+    IsSeifertFibered ((𝓡∂ 3).interior N) ↔ IsSeifertFibered N := by
+  sorry
 
 /-! ## Layer 4: graph-manifold decompositions -/
 
 /-- An internal graph-manifold decomposition of a space `M` (README §4.1): finitely many compact
 connected Seifert fibred `3`-manifolds with boundary, embedded as closed subsets covering `M`, any
-two of which meet only in boundary points of both. Pieces glued to themselves are excluded by the
-embedding condition; README §4.1 subdivides such a gluing by a product `T² × [0, 1]`. -/
+two of which meet in a union of whole boundary tori of both. Pieces glued to themselves are
+excluded by the embedding condition; README §4.1 subdivides such a gluing by a product
+`T² × [0, 1]`. -/
 structure GraphManifoldDecomposition (M : Type u) [TopologicalSpace M] where
   /-- The index type of the pieces. -/
   ι : Type
@@ -169,8 +79,13 @@ structure GraphManifoldDecomposition (M : Type u) [TopologicalSpace M] where
   isSeifertFibered : ∀ i, IsSeifertFibered (piece i)
   isClosedEmbedding_incl : ∀ i, Topology.IsClosedEmbedding (incl i)
   iUnion_range_incl : ⋃ i, range (incl i) = univ
-  range_inter_range_subset : ∀ i j, i ≠ j →
-    range (incl i) ∩ range (incl j) ⊆ incl i '' (𝓡∂ 3).boundary (piece i)
+  /-- Two distinct pieces meet in whole boundary tori: a point of piece `i` lying in piece `j` is
+  a boundary point of piece `i` whose boundary component is a torus lying in piece `j`. Applied
+  to `j, i` this gives the same for piece `j`. -/
+  mem_boundary_of_mem_range : ∀ i j, i ≠ j → ∀ x : piece i, incl i x ∈ range (incl j) →
+    x ∈ (𝓡∂ 3).boundary (piece i) ∧
+      connectedComponentIn ((𝓡∂ 3).boundary (piece i)) x ⊆ incl i ⁻¹' range (incl j) ∧
+      Nonempty (connectedComponentIn ((𝓡∂ 3).boundary (piece i)) x ≃ₜ Circle × Circle)
 
 attribute [instance] GraphManifoldDecomposition.finite GraphManifoldDecomposition.topologicalSpace
   GraphManifoldDecomposition.chartedSpace
@@ -191,29 +106,64 @@ theorem _root_.Homeomorph.isGraphManifold_iff {M N : Type u} [TopologicalSpace M
     [TopologicalSpace N] (φ : M ≃ₜ N) : IsGraphManifold M ↔ IsGraphManifold N := by
   sorry
 
+/-! ## Layer 6: graph torus decompositions and the JSJ decomposition -/
+
+section Closed
+
+variable {M : Type u} [TopologicalSpace M]
+
+/-- A **graph torus decomposition** of `M` (README Convention 11, §6.1): a finite family of
+disjoint locally flat incompressible tori every connected component of whose complement is
+Seifert fibred. It has the shape of `TauCeti.IsTorusDecomposition` without atoroidal pieces. -/
+structure IsGraphTorusDecomposition {ι : Type*} (T : ι → C(Circle × Circle, M)) : Prop where
+  finite : Finite ι
+  isLocallyFlat (i : ι) : IsLocallyFlat (EuclideanSpace ℝ (Fin 2)) ℝ (T i)
+  isIncompressible (i : ι) : IsIncompressible (T i)
+  pairwise_disjoint : Pairwise (Disjoint on fun i ↦ range (T i))
+  isSeifertFibered (x : M) (hx : x ∉ ⋃ i, range (T i)) (U : TopologicalSpace.Opens M)
+    (hU : (U : Set M) = connectedComponentIn (⋃ i, range (T i))ᶜ x) : IsSeifertFibered U
+
+/-- A graph torus decomposition is **minimal** when no proper subfamily is one (README §6.2), as
+in `TauCeti.IsJSJDecomposition`. -/
+structure IsMinimalGraphTorusDecomposition {ι : Type*} (T : ι → C(Circle × Circle, M)) :
+    Prop where
+  isGraphTorusDecomposition : IsGraphTorusDecomposition T
+  eq_univ_of_isGraphTorusDecomposition (s : Set ι) :
+    IsGraphTorusDecomposition (fun i : s ↦ T i) → s = univ
+
+end Closed
+
 /-- A closed orientable irreducible `3`-manifold is a graph manifold exactly when every piece of
 its JSJ decomposition is Seifert fibred (README §6.1). The pieces are the connected components of
 the complement of the JSJ tori, as in `TauCeti.IsTorusDecomposition`. -/
-theorem isGraphManifold_iff_of_isJSJDecomposition (M : Type u) [MetricSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [CompactSpace M]
-    [ConnectedSpace M] [Orientable (𝓡 3) M] (hM : IsSphereBoundsBall M) {n : ℕ}
-    {T : Fin n → C(Circle × Circle, M)} (hT : IsJSJDecomposition T) :
+theorem isGraphManifold_iff_of_isJSJDecomposition (hJSJ : JSJTheorem.{u}) (M : Type u)
+    [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+    [CompactSpace M] [ConnectedSpace M] [Orientable (𝓡 3) M] (hM : IsSphereBoundsBall M)
+    {n : ℕ} {T : Fin n → C(Circle × Circle, M)} (hT : IsJSJDecomposition T) :
     IsGraphManifold M ↔ ∀ x ∉ ⋃ i, range (T i), ∀ U : TopologicalSpace.Opens M,
       (U : Set M) = connectedComponentIn (⋃ i, range (T i))ᶜ x → IsSeifertFibered U := by
   sorry
 
-/-! ## Layer 2: the relative Euler number
+/-- A closed orientable irreducible `3`-manifold is a graph manifold exactly when it has a graph
+torus decomposition (README §6.1). -/
+theorem isGraphManifold_iff_exists_isGraphTorusDecomposition (hJSJ : JSJTheorem.{u})
+    (M : Type u) [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [IsManifold (𝓡 3) ∞ M] [CompactSpace M] [ConnectedSpace M] [Orientable (𝓡 3) M]
+    (hM : IsSphereBoundsBall M) :
+    IsGraphManifold M ↔
+      ∃ (n : ℕ) (T : Fin n → C(Circle × Circle, M)), IsGraphTorusDecomposition T := by
+  sorry
 
-The definition is a target of README §2.4. Its type is recorded here: a Seifert fibration of a
-compact oriented `3`-manifold with boundary, together with a boundary section on each boundary
-torus, has a rational relative Euler number. The orientation and the boundary tori are part of the
-README's construction; the signature below keeps only the shape. -/
-
-/-- The relative Euler number of a Seifert fibration `r` of `M` with respect to boundary sections
-`σ`, indexed by the boundary tori `T b` of `M` (README §2.4). -/
-noncomputable def relEulerNumber {M : Type u} [TopologicalSpace M] (r : Setoid M)
-    (_hr : IsSeifertFibration r) {β : Type} (T : β → BoundaryTorus)
-    (_σ : ∀ b, Slope (T b).firstHomology) : ℚ :=
+/-- Waldhausen's uniqueness theorem (README §6.2), closed case: two minimal graph torus
+decompositions of a closed orientable irreducible `3`-manifold are carried onto each other by an
+ambient isotopy. -/
+theorem exists_ambientIsotopy_of_isMinimalGraphTorusDecomposition (hJSJ : JSJTheorem.{u})
+    (M : Type u) [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [IsManifold (𝓡 3) ∞ M] [CompactSpace M] [ConnectedSpace M] [Orientable (𝓡 3) M]
+    (hM : IsSphereBoundsBall M) {n n' : ℕ} {T : Fin n → C(Circle × Circle, M)}
+    {T' : Fin n' → C(Circle × Circle, M)} (hT : IsMinimalGraphTorusDecomposition T)
+    (hT' : IsMinimalGraphTorusDecomposition T') :
+    ∃ Φ : AmbientIsotopy M, Φ.final '' ⋃ i, range (T i) = ⋃ j, range (T' j) := by
   sorry
 
 /-! ## Layer 5: Neumann's plumbing graphs -/
@@ -267,14 +217,9 @@ noncomputable def ofPlumbingGraph {n : ℕ} (P : PlumbingGraph (Fin n)) : Neuman
   arrows _ := 0
 
 /-- The intersection matrix of the Neumann graph of a Tau Ceti plumbing graph is Tau Ceti's
-`TauCeti.PlumbingGraph.intersectionMatrix` (README §5.1, Checks). -/
+`TauCeti.PlumbingGraph.intersectionMatrix` (README §5.1). -/
 theorem intersectionMatrix_ofPlumbingGraph {n : ℕ} (P : PlumbingGraph (Fin n)) :
     (ofPlumbingGraph P).intersectionMatrix = P.intersectionMatrix := by
-  sorry
-
-/-- Check (README §5.3): the `E₈` plumbing has intersection matrix of determinant `1`, so its
-plumbed manifold, the Poincaré sphere, is a homology sphere. -/
-theorem det_e8Plumbing_intersectionMatrix : e8Plumbing.intersectionMatrix.det = 1 := by
   sorry
 
 end NeumannPlumbingGraph
