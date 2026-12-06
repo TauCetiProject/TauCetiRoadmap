@@ -40,7 +40,7 @@ restriction of the unoriented statement to coherent data. The headline theorems 
   boundary.
 - *Gluing.* Cobordisms and movies glue along boundary arcs and circles of `F`, compatibly with all
   the relations; for discs this is Bar-Natan's canopolis of tangle cobordisms.
-- *Specializations.* `F` a disc and `E = ∅` recovers the movie theorem for link cobordisms in
+- *Specializations.* In the oriented setting, `F` a disc and `E = ∅` recovers the movie theorem for link cobordisms in
   `ℝ³ × [0, 1]`; `F` a disc gives tangle cobordisms in `B³ × [0, 1]`; `E = ∅` gives link
   cobordisms in thickened surfaces; `F` an annulus gives annular link cobordisms.
 
@@ -75,8 +75,9 @@ in its movie and Roseman forms, with gluing and the specializations.
    tangle* is a tangle with an orientation of `T` whose signed boundary is `E`.
 3. **Products.** `W = M × [0, 1]` has the time coordinate `t`, horizontal faces `M × {0}` and
    `M × {1}` and vertical face `∂M × [0, 1]`, and is the cornered triad of CerfTheory §1.3 with
-   `∂₀W = M × {0}`, `∂₁W = M × {1}`, `∂_vW = ∂M × [0, 1]`. Its orientation is the product of that
-   of `M` with `[0, 1]`, in the order `(M, t)`.
+   `∂₀W = M × {0}`, `∂₁W = M × {1}`, `∂_vW = ∂M × [0, 1]`. It is oriented interval first, by
+   `∂_t` followed by an oriented frame of `M`, as in SurfacesInFourManifolds Convention 5 (this is
+   `−1` times the orientation with `M` first, since `dim M = 3`).
 4. **Tangle cobordisms.** For tangles `T₀`, `T₁` rel `E`, a *tangle cobordism* `Σ : T₀ → T₁` is
    a compact surface with corners, orientable or not, neatly embedded in `W`, with boundary
    `−T₀ × {0} ∪ E × [0, 1] ∪ T₁ × {1}`, equal to `c_M(E × [0, 1)) × [0, 1]` on the collar of the
@@ -213,7 +214,8 @@ Define the three *Morse events* on a tangle `T` rel `E`, each with its *support*
   bands only, and the result is then oriented compatibly.
 
 Construct the *event cobordism* of each, as the standard model in `B × [t₀ − ε, t₀ + ε]` (the
-graph of `±(x² + y²)` for births and deaths, and of `x² − y²` over the band for saddles) glued to
+graph of `±(x² + y²)` for births and deaths, and of `t − t₀ = y² − x²` over the band for saddles,
+so that the attaching arcs `x = ±1` lie below `t₀` and the arcs `y = ±1` above it) glued to
 the product on `(T ∖ B) × [t₀ − ε, t₀ + ε]`. Prove that `t` restricted to it has exactly one
 critical point, nondegenerate, of index `0`, `1` or `2`; that the event cobordism depends, up to
 equivalence, only on the isotopy class of the ball, disc or band relative to `T`; and that the
@@ -239,7 +241,8 @@ events, each letter starting where the previous one ends. Construct its *realiza
 cobordism obtained by stacking traces (§1.2) and event cobordisms (§2.1), and prove that
 realization is compatible with concatenation of words and with the gluing and insertion of §1.3.
 Define the *Morse Euler count* `#births − #saddles + #deaths` (`morseEulerCount`, on the word of
-events `MorseEvent`).
+events `MorseEvent`, with `MorseEvent.index` the index `0`, `1` or `2` of the event's critical
+point).
 
 *Needs:* §§1.2–1.3, 2.1.
 
@@ -247,8 +250,9 @@ events `MorseEvent`).
 
 Prove: every tangle cobordism `Σ : T₀ → T₁` in `M × [0, 1]` is equivalent to the realization of a
 Morse movie. Route: by CerfTheory §1.3 `t|_Σ` is a function on the cornered triad
-`(Σ; T₀, T₁; E × [0, 1])`, and by CerfTheory §1.1 it is approximated, fixed near `∂Σ`, by an
-excellent function `μ`. The maps `(pr_M ∘ Σ, (1 − s) t|_Σ + s μ)` are neat embeddings for `μ`
+`(Σ; T₀, T₁; E × [0, 1])`, and by CerfTheory §1.2 (excellent functions are dense in the relative
+triad space with frozen region `U` a neighbourhood of `∂Σ`) it is approximated, fixed near `∂Σ`,
+by an excellent function `μ`. The maps `(pr_M ∘ Σ, (1 − s) t|_Σ + s μ)` are neat embeddings for `μ`
 close enough in `C¹`, and form an isotopy rel boundary to a surface on which `t` is excellent.
 This is SurfacesInFourManifolds §7.1's Morse-position statement, which is dimension-free and holds
 for every compact neat submanifold of `Y × [0, 1]`, orientable or not; for `∂M = ∅` it applies
@@ -259,10 +263,14 @@ critical values the surface is a trace (§1.2); near each critical point it is a
 (§2.1), by the Morse lemma and the elementary handle step of GeometricTopology §1.3.1.
 
 Prove the Euler count: the Morse Euler count of a movie presenting `Σ` is `χ(Σ) − |E|/2`. Route:
-the triad `(Σ; T₀)` is built from a collar of `T₀` by one handle per critical point; `χ(T₀)` is the
-number `|E|/2` of arc components of `T₀`, since circles contribute `0`.
+for `∂M = ∅` this is the Euler count of SurfacesInFourManifolds §7.1,
+`χ(Σ) − χ(∂₀Σ) = Σ_λ (−1)^λ c_λ`, with `χ(∂₀Σ) = χ(T₀) = 0`. For `∂M ≠ ∅` (this roadmap's
+extension) the same handle count applies on the cornered triad: `(Σ; T₀)` is built from a collar of
+`T₀` by one handle per critical point, and `χ(T₀)` is the number `|E|/2` of arc components of
+`T₀`, since circles contribute `0`.
 
-*Needs:* §§1.2, 2.1–2.2; CerfTheory §§1.1, 1.3; SurfacesInFourManifolds §7.1 (Morse position);
+*Needs:* §§1.2, 2.1–2.2; CerfTheory §§1.2, 1.3; SurfacesInFourManifolds §7.1 (Morse position,
+Euler count);
 GeometricTopology §1.3.1.
 
 **Checks.**
@@ -285,10 +293,11 @@ concatenation, generated by:
    `Φ_s(e(T))`; the same with the event after the path;
 3. *distant interchange:* two consecutive events with disjoint supports may be performed in the
    other order;
-4. *cancellation:* a birth of a component `C` followed by a saddle along a band joining `C` to a
-   different component, with band and the birth disc disjoint from the rest of `T` except along
-   the band's attaching arc, equals a path (the finger move of the other component across the
-   disc); and its mirror in time, a saddle splitting off a component `C` bounding a disc meeting
+4. *cancellation:* a birth of a component `C`, bounding the birth disc `D`, followed by a saddle
+   along a band joining `C` to a different component, where the band meets `D` only in its
+   attaching arc on `C` and band and disc meet the rest of `T` only in the band's other attaching
+   arc (so that `D` ∪ band is an embedded disc meeting `T ∖ C` only in that arc), equals a path
+   (the finger move of the other component across `D` ∪ band); and its mirror in time, a saddle splitting off a component `C` bounding a disc meeting
    `T ∪ band` only in `C`, followed by the death of `C`, equals a path.
 
 Prove: two Morse movies have equivalent realizations if and only if they are Morse movie equivalent.
@@ -311,6 +320,11 @@ the events into levels.
 *Needs:* §§1.1–1.3, 2.1–2.3; CerfTheory §§2.2, 2.4–2.5; GeometricTopology §§1.3.1, 3.3.
 
 **Checks.**
+- *Cancellation needs the band off the birth disc.* In `D² × I` with `E = ∅` and `T` an unknot
+  `K`, a birth of `C` followed by a saddle along a band from `K` to `C` whose core passes through
+  the disc of `C` and a disc of `K`, as in the one-band ribbon presentation of the stevedore knot
+  `6₁`, ends at `6₁`; since paths preserve isotopy type, the pair is not equivalent to a path, so
+  the condition that the band meet `D` only in its attaching arc cannot be dropped.
 - *Cancellation needs a different component.* In the torus movie (birth, split saddle, merge
   saddle, death) the first saddle has both ends on the newborn circle. Were the cancellation
   relation allowed for it, the birth followed by that saddle would equal a path; but it changes
@@ -427,8 +441,9 @@ codimension-two singular points, each over a disc of `F`, and the movies on the 
 are related by one of the fifteen schemata without Morse events, a distant interchange, or a
 planar-isotopy relation; (b) transport of a Morse event past a strand or crossing in its path is a
 composite of the schemata involving one Morse event and distant interchanges; (c) the cancellation
-relations of §2.4 project to Jacobsson's move 9 (a birth beside a strand followed by the saddle
-joining the new circle to it) and its time reversal, up to planar-isotopy relations; (d) distant
+relations of §2.4, after the transport of (b) shrinking the embedded disc `D` ∪ band to a
+neighbourhood of an arc, project to Jacobsson's move 9 (a birth beside a strand followed by the
+saddle joining the new circle to it) and its time reversal, up to planar-isotopy relations; (d) distant
 interchange of Morse events projects to distant interchange. For (a) and (b) apply the
 two-parameter codimension analysis, finite determinacy and normal forms of KhovanovHomology §7.5 in
 the coordinate discs, through the relative general-position floor of KhovanovHomology §8.4 and the
@@ -470,7 +485,8 @@ surface into a 3-manifold (an immersion with transverse double curves and triple
 isolated branch points), and *movie generic* when moreover `t` is a Morse function on `Σ` and on
 the double curves, with pairwise distinct critical values, distinct from the times of branch and
 triple points. Construct the *broken surface diagram*: the image `π(Σ)` with the lower sheet
-broken along each double curve (Carter–Saito, *Knotted surfaces and their diagrams*). Prove:
+broken along each double curve (Carter–Saito, *Knotted surfaces and their diagrams*, Chapter 1).
+Prove:
 
 - every tangle cobordism is equivalent to a movie-generic one, and the slices of a movie-generic
   cobordism at non-critical times are diagrams, so that it is the realization of a diagram movie
@@ -485,7 +501,8 @@ broken along each double curve (Carter–Saito, *Knotted surfaces and their diag
 Roseman's Theorem 1 treats closed surfaces in `ℝ⁴`, orientable or not, with no boundary conditions;
 the relative form here follows from the same localization as §4.2, since each move is defined by
 finitely many jets over a ball, and Carter–Saito obtain the movie moves by slicing Roseman's moves
-(*Reidemeister moves for surface isotopies and their interpretation as moves to movies*).
+(*Reidemeister moves for surface isotopies and their interpretation as moves to movies*, main
+theorem, restated as Graham, *Grid movies*, Theorem 1.7).
 
 *Needs:* §§4.1–4.2; KhovanovHomology §§7.5, 8.4–8.5.
 
@@ -514,19 +531,21 @@ Two consequences are used downstream.
 Prove the following identifications of categories, each compatible with movies and their
 relations.
 
-- *Links in `ℝ³`.* For `F` a closed disc of radius `R` in `ℝ²` and `E = ∅`, inclusion identifies
-  `Cob(F × I, ∅)` with link cobordisms in `ℝ³ × [0, 1]` (KhovanovHomology §7.3) supported over
+- *Links in `ℝ³`.* In the oriented setting, for `F` a closed disc of radius `R` in `ℝ²` and
+  `E = ∅`, inclusion identifies the category of oriented cobordisms in `Cob(F × I, ∅)` with the
+  oriented link cobordisms in `ℝ³ × [0, 1]` (KhovanovHomology §7.3) supported over
   that disc, and every link cobordism in `ℝ³ × [0, 1]` and every isotopy between two of them is
   supported over some such disc (compactness, and radial shrinking fixing a disc containing the
   boundary links). Under this identification §4.2 is KhovanovHomology §7.5, with the same movies
   and relations.
 - *Tangles in a ball.* For `F = D²`, `Cob(D² × I, E)` is the category of tangle cobordisms in
   `B³ × [0, 1]` up to isotopy rel boundary: a corner smoothing `D² × I ≅ B³`, fixed near `E`,
-  carries tangles in `D² × I` rel `E` to tangles in `B³` with endpoints on the equator. The
-  theorem of §4.2 is then the movie theorem for tangle cobordisms used by Bar-Natan (§8.3, the
+  carries tangles in `D² × I` rel `E` to tangles in `B³` with endpoints on the equator. In the
+  oriented setting, the theorem of §4.2 is then the movie theorem for tangle cobordisms used by Bar-Natan (§8.3, the
   movie moves of Types I–III) and by Ehrig–Tubbenhauer–Wedrich (§4.1, Definitions 4.1–4.2 and
   Proposition 4.3).
-- *Links in thickened surfaces.* For `E = ∅`, §4.2 is the movie theorem for link cobordisms in
+- *Links in thickened surfaces.* In the oriented setting, for `E = ∅`, §4.2 is the movie theorem
+  for oriented for link cobordisms in
   `F × [0, 1]²` (Queffelec–Wedrich, *Khovanov homology and categorification of skein modules*,
   Definition 4.1 and Lemma 4.2), with the planar-isotopy relations made explicit.
 
@@ -534,7 +553,7 @@ relations.
 
 **Checks.**
 - For `F` a disc, the group of diffeomorphisms of `F` fixing its collar is contractible (Smale,
-  *Diffeomorphisms of the 2-sphere*), so any two planar isotopies with the same endpoints are
+  *Diffeomorphisms of the 2-sphere*, Theorem B), so any two planar isotopies with the same endpoints are
   homotopic rel endpoints and the homotopy relation of §4.1 reduces to equality of endpoints. On
   the torus it does not (§4.2, first Check): the loop of translations along a nonseparating curve
   is not homotopic to the constant loop.
@@ -548,13 +567,15 @@ relations.
   on surfaces, the Reidemeister theorem in `F × I`, and the movie theorem in `(F × I) × [0, 1]`
   relative to `∂F`, with the annular closure of §4.4.
 - KhovanovHomology §7.5 is the case of §4.5's first bullet. SurfacesInFourManifolds §7.1's
-  corollary on movies of link cobordisms in `S³` is the presentation half of §2.3 for `M = S³`
-  and `E = ∅`; this roadmap consumes from that section only its Morse-position statement.
+  corollary on link cobordisms in `S³ × [0, 1]` is the Euler-count half of §2.3 for `M = S³` and
+  `E = ∅`; this roadmap consumes from that section its Morse-position statement and its Euler
+  count, and builds the event-by-event description that §7.1 leaves downstream.
 - Unoriented Bar-Natan theory, whose algebraic side is the Foams roadmap's unoriented Bar-Natan
-  monoidal 2-category (its §4.2), is functorial for unoriented and non-orientable tangle
-  cobordisms through the unoriented form of §§4.1–4.2: a functor from the geometric category
-  `Cob(F × I, E)` of this roadmap is defined on diagram movies and checked on the unoriented movie
-  relations.
+  monoidal 2-category (its §4.2), consumes the unoriented form of §§4.1–4.2 on the subcategory of
+  `Cob(F × I, E)` generated by orientable cobordisms, the domain of Foams §0.4, in which every
+  non-orientable component has even crosscap number: a functor on it is defined on diagram movies
+  and checked on the unoriented movie relations. Saddles along incoherent bands that produce a
+  Möbius band, and the `ℝP²` of the §2.1 Check, lie outside that domain.
 
 ## Scope and ownership
 
@@ -572,7 +593,7 @@ numbered list of movie moves with its dictionaries, the relative general-positio
 relative ambient extension (KhovanovHomology §§7.4–7.6, 8.4–8.6); Cerf's one-parameter theory on
 cornered triads (CerfTheory Layers 1–2); neat surfaces, isotopy rel boundary and Morse position in
 products `Y × [0, 1]` (SurfacesInFourManifolds Layers 1 and 5 and the Morse-position statement
-of §7.1); generic one-parameter families of
+and Euler count of §7.1); generic one-parameter families of
 diagrams with coupons (DiagrammaticCoherence §1.3); collars, gluing, compact surfaces,
 diffeomorphism groups and isotopy extension (GeometricTopology Layers 1 and 3).
 
@@ -608,17 +629,19 @@ theorem and its normal forms). Used in Layers 3 and 4.
 
 ### From TauCetiRoadmap.CerfTheory
 
-The CerfTheory roadmap (open as TauCetiRoadmap PR 3782): §1.1 (excellent triad functions), §1.3
+The CerfTheory roadmap: §1.1 (excellent triad functions), §1.2 (relative triads with a frozen
+region, density of excellent functions), §1.3
 (cornered triads, stacking, side-by-side gluing), §2.2 (paths through a birth–death point, family
 normal form), §2.4 (generic paths) and §2.5 (Cerf's one-parameter theorem, relative form).
 Used in §§1.2, 2.3, 2.4.
 
 ### From TauCetiRoadmap.SurfacesInFourManifolds
 
-The SurfacesInFourManifolds roadmap (open as TauCetiRoadmap PR 3781): §1.1 (products with an
+The SurfacesInFourManifolds roadmap: Convention 5 (interval-first product orientation), §1.1
+(products with an
 interval), §1.2 (neat embeddings), §1.3 (compatible collars), §5.1 (isotopy and ambient isotopy rel
 boundary), §5.2 (isotopy extension) and §7.1 (the dimension-free Morse-position statement for
-compact neat submanifolds of `Y × [0, 1]`, not its movie corollary). Used in Layers 1–2.
+compact neat submanifolds of `Y × [0, 1]`, and its Euler count). Used in Layers 1–2.
 
 ### From TauCetiRoadmap.GeometricTopology
 
@@ -644,7 +667,8 @@ families relative to fixed germs). Used in §3.2.
   moves (restated as Theorem 1.7 of Graham below, for knotted surfaces, embeddings in `ℝ⁴` of an
   arbitrary closed surface).
 - J. S. Carter, M. Saito, *Knotted surfaces and their diagrams*, Math. Surveys Monogr. 55, Amer.
-  Math. Soc. (1998): broken surface diagrams, Roseman moves and movie moves.
+  Math. Soc. (1998): Chapter 1 (broken surface diagrams), Chapter 2 (Roseman moves and movie
+  moves).
 - J. S. Carter, J. H. Rieger, M. Saito,
   [A combinatorial description of knotted surfaces and their isotopies](https://doi.org/10.1006/aima.1997.1618),
   Adv. Math. 127 (1997), 1–51: the word presentation of knotted surfaces and their isotopies
@@ -677,7 +701,9 @@ families relative to fixed germs). Used in §3.2.
   [Isotopies of surfaces in 4-manifolds via banded unlink diagrams](https://arxiv.org/abs/1804.09169),
   Geom. Topol. 24 (2020), 1519–1569: §4, Theorems 4.1 and 4.3, and the proof of Theorem 4.3 through generic surfaces and
   their isotopies (Lemmas 4.9–4.14).
-- S. Smale, Diffeomorphisms of the 2-sphere, Proc. Amer. Math. Soc. 10 (1959), 621–626.
+- S. Smale, Diffeomorphisms of the 2-sphere, Proc. Amer. Math. Soc. 10 (1959), 621–626:
+  Theorem B and Theorem 4 (diffeomorphisms of the disc equal to the identity near the boundary
+  form a contractible space).
 - F. J. Swenton, On a calculus for 2-knots and surfaces in 4-space, J. Knot Theory Ramifications
   10 (2001), 1133–1141.
 - C. Kearton, V. Kurlin, All 2-dimensional links in 4-space live inside a universal 3-dimensional

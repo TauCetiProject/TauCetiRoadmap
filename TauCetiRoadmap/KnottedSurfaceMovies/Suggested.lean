@@ -4,13 +4,17 @@ import Mathlib
 # Movies of knotted surfaces relative to the boundary: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
-These statements fix the bookkeeping of the Morse Euler count of README §§2.2–2.4 on words of
-Morse events, which the geometric theorems refine.
+These definitions fix the conventions of the Morse Euler count of README §2.2 on words of Morse
+events, which the geometric theorems refine.
 
-* `MorseEvent` lists the three elementary Morse events of §2.1 with their indices.
+* `MorseEvent` lists the three elementary Morse events of §2.1, and `MorseEvent.index` the index
+  of each event's critical point.
 * `morseEulerCount` is `#births − #saddles + #deaths` (§2.2).
-* It is additive under concatenation of movies, invariant under distant interchange (any
-  permutation of the events), and zero on each cancelling pair of §2.4.
+
+The combinatorial facts about the count (additivity under concatenation, invariance under
+reordering, the values on the cancelling pairs of §2.4 and on the sphere, torus and `ℝP²` movies)
+are immediate computations, so no theorem target is stated for them here; the README carries the
+sphere and `ℝP²` values as Checks of §§2.1 and 2.3.
 
 The geometric headlines need carriers that the pinned libraries do not have: tangles in a
 3-manifold relative to boundary points and the cornered product `M × [0, 1]` (Layer 1), Morse
@@ -42,37 +46,5 @@ def MorseEvent.index : MorseEvent → ℕ
 (README §2.2). -/
 def morseEulerCount (w : List MorseEvent) : ℤ :=
   (w.map fun e => (-1 : ℤ) ^ e.index).sum
-
-/-- The count is additive under concatenation of movies. -/
-theorem morseEulerCount_append (w w' : List MorseEvent) :
-    morseEulerCount (w ++ w') = morseEulerCount w + morseEulerCount w' := by
-  sorry
-
-/-- Distant interchange reorders events; the count does not see the order. -/
-theorem morseEulerCount_perm {w w' : List MorseEvent} (h : w.Perm w') :
-    morseEulerCount w = morseEulerCount w' := by
-  sorry
-
-/-- A birth followed by a saddle, the cancelling pair of README §2.4, has count `0`, as a path
-does. -/
-theorem morseEulerCount_birth_saddle : morseEulerCount [.birth, .saddle] = 0 := by
-  sorry
-
-/-- A saddle followed by a death, the time reversal of the cancelling pair, has count `0`. -/
-theorem morseEulerCount_saddle_death : morseEulerCount [.saddle, .death] = 0 := by
-  sorry
-
-/-- The torus movie (birth, split, merge, death) has count `0 = χ(T²)`, while the sphere movie
-(birth, death) has count `2 = χ(S²)` (README §2.3, Checks). -/
-theorem morseEulerCount_torus_sphere :
-    morseEulerCount [.birth, .saddle, .saddle, .death] = 0 ∧
-      morseEulerCount [.birth, .death] = 2 := by
-  sorry
-
-/-- The projective plane movie (birth, saddle along a half-twisted band, death) has count
-`1 = χ(ℝP²)`: in the unoriented setting the count also computes the Euler characteristic of
-non-orientable surfaces (README §2.1, Checks). -/
-theorem morseEulerCount_projectivePlane : morseEulerCount [.birth, .saddle, .death] = 1 := by
-  sorry
 
 end TauCetiRoadmap.KnottedSurfaceMovies
