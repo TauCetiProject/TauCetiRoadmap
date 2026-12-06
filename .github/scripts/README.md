@@ -82,6 +82,44 @@ because the progress tooling identifies the specification a coverage assessment
 was made against by a hash of the README (`readme_sha`); a README edit that only
 changed the topic would mark that assessment as out of date.
 
+## `roadmap_ids.py`
+
+A roadmap's id is the `id` of its `metadata.toml`, or else its directory's name,
+and it stays the same when the roadmap is archived to `Completed/`. Ids are
+unique across `TauCetiRoadmap/` and `Completed/`, so a new roadmap cannot take
+the id of an archived one. The module resolves a reference to a roadmap (an id,
+a directory name, or a path such as `Completed/IntegralLattices`) to the one
+roadmap it names, and reports a bare word that names two roadmaps, such as an
+active roadmap's id that is also an archived roadmap's directory name, as
+ambiguous. `gen_goals.py` resolves the roots of goal files with it.
+
+- `python3 .github/scripts/roadmap_ids.py` exits non-zero, listing every
+  problem, if two roadmaps share an id or an `id` is not a letter followed by
+  letters and digits.
+
+It runs in the `build` job of [`ci.yml`](../workflows/ci.yml), after
+`test_roadmap_ids.py`.
+
+## `gen_goals.py`
+
+A goal `goals/NAME.toml` names root sections, or whole roadmaps, and layers to
+leave out; [`goals/README.md`](../../goals/README.md) gives the format. The
+script writes `goals/NAME-items.md`, every unit the roots need, read from the
+READMEs as `gen_umbrella.py` reads them (it imports that module), in the item
+format of a target list but without its marker, so the worker does not take
+work from it. Roots resolve through `roadmap_ids.py`; a root in `Completed/`,
+or a section of one that an item cites, gives items marked done. Its module docstring is the specification.
+
+- `python3 .github/scripts/gen_goals.py` exits non-zero if a goal does not
+  resolve or an items file is stale; `--fix` writes them; `--stats` prints
+  counts; `--items FILE` prints the items file of a goal file kept anywhere,
+  such as the example in `goals/README.md`, and writes nothing.
+
+[`goals.yml`](../workflows/goals.yml) runs `test_gen_goals.py` and the check on
+pull requests that touch them, and `sync-main.yml` regenerates the items files
+on `main` with the umbrellas. A goal of two sections takes about two seconds;
+`stated_graph`, the dependencies of every unit of the checkout, about forty.
+
 ## `gen_umbrella.py`
 
 An umbrella `umbrellas/NAME.toml` names the roadmap areas that one goal needs; the

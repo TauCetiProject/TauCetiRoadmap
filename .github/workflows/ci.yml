@@ -203,6 +203,13 @@ jobs:
       - name: Check roadmap topics
         run: python3 .github/scripts/check_roadmap_topics.py
 
+      # A roadmap keeps its id when it is archived, so ids must be unique across both trees.
+      - name: Test the roadmap id resolver
+        run: python3 .github/scripts/test_roadmap_ids.py
+
+      - name: Check roadmap ids
+        run: python3 .github/scripts/roadmap_ids.py
+
       # Install Lean and materialize the dependency workspace. This restores Mathlib through its
       # own cache (`lake exe cache get`) but deliberately leaves the project build to the final step.
       #

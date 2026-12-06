@@ -1096,15 +1096,17 @@ class Ref:
     README. `target` is None when the id does not resolve (`why` then holds what the report
     needs to say why) or names a completed roadmap (`why` is "completed"). A reference to a
     lettered layer (`Layer A`), which no unit carries, has no target: `heading` holds the roadmap
-    and the line that defines the layer."""
+    and the line that defines the layer. A citation of a completed roadmap keeps in `archived` that
+    roadmap, the kind and id cited and whether it was bare, for a reader that follows it."""
 
-    __slots__ = ("pos", "target", "key", "citation", "where", "what", "why", "heading", "span")
+    __slots__ = ("pos", "target", "key", "citation", "where", "what", "why", "heading", "span", "archived")
 
     def __init__(self, pos, target, key, citation, where, what, why=None, heading=None):
         self.pos, self.target, self.key, self.citation = pos, target, key, citation
         self.where, self.what, self.why = where, what, why     # `Citer:line` and the id as cited
         self.heading = heading
         self.span = (pos, pos)          # the text of the occurrence: its id, or the range it is inside
+        self.archived = None
 
 
 class Roadmap:
@@ -1866,6 +1868,8 @@ class Tree:
             if target.completed or (r is None and namesake is not None
                                     and self.resolve(namesake, c.kind, c.id) is not None):
                 out.append(Ref(c.pos, None, None, True, where, what, "completed"))
+                out[-1].archived = (target if target.completed else namesake, c.kind, c.id,
+                                    c.form.split("+")[0] == "bare")
             elif r is None:
                 out.append(Ref(c.pos, None, None, True, where, what, (target, c.id, c.kind == "layer")))
             else:
@@ -2439,6 +2443,18 @@ class Goal:
         """The innermost layer outside the goal (`exclude_layers`) whose text holds the line."""
         return max((s for s in self.excluded_spans[rm] if s[0] <= line <= s[1]), key=lambda s: s[0])
 
+    def start(self, work) -> list[Unit]:
+        """The units the closure starts from: every item of the root's roadmaps outside the excluded
+        layers, `work` giving the items a unit stands for."""
+        return list(dict.fromkeys(w for name in self.family
+                                  for u in sorted(self.tree.roadmaps[name].units().values(), key=lambda u: u.line)
+                                  for w in work(u) if not self.excluded(w)))
+
+    def archived_target(self, r: Ref) -> tuple[Unit | None, tuple | None]:
+        """(unit, key) that a citation of a completed roadmap (`Ref.archived`) is followed to: for an
+        umbrella none, since a completed roadmap is never a member."""
+        return None, None
+
     def order(self, u: Unit) -> tuple:
         """The fixed total order that breaks cycles: area (the root's last), roadmap, end of the
         unit's text, a nested unit before the one it is nested in."""
@@ -2585,9 +2601,7 @@ class Goal:
         self.set_aside: dict[tuple[str, int], tuple] = {}       # clauses whose references create no need
         self.excluded_needs: list[tuple[Unit, Ref]] = []         # the goal's needs of a unit of an excluded layer
         edge_rank: dict[tuple[Unit, Unit], int] = {}
-        roots = list(dict.fromkeys(w for name in self.family
-                                   for u in sorted(tree.roadmaps[name].units().values(), key=lambda u: u.line)
-                                   for w in work(u) if not self.excluded(w)))
+        roots = self.start(work)
         # the items the layers outside the goal would have been
         excluded_items = {w for rm in self.excluded_spans for u in rm.units().values() if self.excluded(u)
                           for w in work(u)}
@@ -2607,19 +2621,20 @@ class Goal:
                         continue
                     self.excluded_needs.append((u, r))
                 else:
-                    if r.target is None:
+                    target, key = (r.target, r.key) if r.target is not None else self.archived_target(r)
+                    if target is None:
                         met[id(r)] = r
                         continue
-                    if r.target is u:                     # a self-dependency, dropped
+                    if target is u:                       # a self-dependency, dropped
                         continue
-                    if r.target in mine:
+                    if target in mine:
                         self.own_layer += 1               # a unit never needs the layer it is in
                         continue
-                    if self.excluded(r.target):           # followed, as any need
+                    if self.excluded(target):             # followed, as any need
                         self.excluded_needs.append((u, r))
-                    needed = work(r.target)
-                    if needed == [r.target]:
-                        all_keys[r.target][r.key].add(rm.name)
+                    needed = work(target)
+                    if needed == [target]:
+                        all_keys[target][key].add(rm.name)
                 for v in needed:
                     out.append(v)
                     edge_rank[(u, v)] = min(edge_rank.get((u, v), rank), rank)
