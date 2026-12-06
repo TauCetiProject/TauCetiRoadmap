@@ -785,11 +785,20 @@ For a word `v ∈ F(a, b)` and a commutative ring `R`, let `ρ_{λ,u}` be the ho
    factors through `G` is irreducible iff `u ≠ 0`; on the free group `F(a, b)` this fails, since
    `ρ_{λ,u}` is reducible also at `u = λ² + λ⁻² − 2`.
 2. **Riley's criterion.** For the two-bridge word `v` of a relation `v a = b v` in which the
-   exponents of `v` are palindromic (in particular `v = wₖ⁻ⁿ` for `J(k, 2n)`), the four entries of
-   `ρ(v) A − B ρ(v)` generate the ideal `(F_v)` of `ℚ[λ^{±1}, u]`, and the `(1, 2)` entry of
-   `A ρ(v)⁻¹ − ρ(v)⁻¹ B` is a unit `±λ^{2j}` times `F_v` (MPvL Proposition 2.2, whose proof cites
-   Riley 1984, Theorem 1; for `v = wₖ⁻ⁿ`, MPvL Proposition 3.7). Both ideal containments are `ℚ`-linear identities, so they survive base change: over every commutative `ℚ`-algebra, `ρ_{λ,u}` factors through `⟨a, b | va = bv⟩` iff
-   `F_v(λ, u) = 0` (`exists_lift_doubleTwist_iff`).
+   exponents of `v` are palindromic (in particular `v = wₖ⁻ⁿ` for `J(k, 2n)`),
+   `ρ(v) A − B ρ(v) = F_v · (A − B)` over `ℤ[λ^{±1}, u]`, where `A − B = [[0, 1], [u, 0]]`, so the
+   four entries of `ρ(v) A − B ρ(v)` generate the ideal `(F_v)`; and the `(1, 2)` entry of
+   `A ρ(v)⁻¹ − ρ(v)⁻¹ B` is a unit `±λ^{2j}` times `F_v`. Route: the anti-automorphism of `F(a, b)`
+   that reverses words and exchanges `a` and `b` fixes `v` (on an alternating word of even length
+   in `a^{±1}`, `b^{±1}` it reverses the exponent sequence, and it fixes `wₖ`, exchanging `(ab⁻¹)ᵐ`
+   with `(a⁻¹b)ᵐ` and fixing `ab`); `D = diag(1, −u)` satisfies `D Aᵀ = B D` and `D Bᵀ = A D`, so
+   `D ρ(v)ᵀ = ρ(v) D`, that is `V₂₁ = −u V₁₂`, and multiplying out `ρ(v) A − B ρ(v)` gives the
+   identity. Over `ℚ` the ideal statement is MPvL Proposition 2.2, whose proof cites Riley 1984,
+   Theorem 1, and for `v = wₖ⁻ⁿ` MPvL Proposition 3.7. For `v = wₖ⁻ⁿ` the criterion also follows
+   from the third double-twist identity of SurfaceGroupCharacterVarieties §0.7,
+   `A ρ(wₖ)ⁿ − ρ(wₖ)ⁿ B = c (A − B)` over every commutative ring, whose scalar `c` is the `(1, 2)`
+   entry just named. Hence for every commutative ring `R`, `λ ∈ Rˣ` and `u ∈ R`, `ρ_{λ,u}` factors
+   through `⟨a, b | va = bv⟩` iff `F_v(λ, u) = 0` (`exists_lift_doubleTwist_iff` for `v = wₖ⁻ⁿ`).
 3. **Integrality and symmetry.** `F_v ∈ ℤ[u, y]` with `y = λ² + λ⁻²`
    (`exists_mvPolynomial_rileyValue_doubleTwist` for `v = wₖ⁻ⁿ`; MPvL Proposition 2.2 gives
    `F_v ∈ ℚ[u, y]`, and integrality follows since `F_v ∈ ℤ[λ^{±1}, u]`), so it is invariant under
@@ -817,6 +826,10 @@ For a word `v ∈ F(a, b)` and a commutative ring `R`, let `ρ_{λ,u}` be the ho
 **Checks.**
 - *Trefoil.* `F_{w₂⁻¹} = y − 1 − u` for `J(2, 2)`; with `x = tr ρ(a)`, `y = x² − 2`, the irreducible
   characters satisfy `tr ρ(ab) = 1`, the classical trefoil condition (by evaluation).
+- *Characteristic 2.* Over `𝔽₂` with `λ = 1` the trefoil value `y − 1 − u` is `1 + u`. At `u = 1`,
+  `a ↦ [[1, 1], [0, 1]]`, `b ↦ [[1, 0], [1, 1]]` satisfy `aba = bab` and map the trefoil group onto
+  `SL₂(𝔽₂) ≅ S₃`; at `u = 0`, `b ↦ I` and the relation fails, `aba ↦ A² = I` but `bab ↦ A`
+  (by evaluation).
 - *Figure-eight.* `F = u² + (3 − y) u + 3 − y` for `J(2, −2)` (by evaluation).
 - *`J(4, 2)` and `J(2, 4)`.* `J(4, 2)` gives `−u³ + (y − 5) u² + (3y − 8) u + 2y − 3` and `J(2, 4)`
   gives `−u³ + (2y − 3) u² − (y² − 3y + 4) u + 2y − 3`; both have degree `3 = (7 − 1)/2` in `u`, and
@@ -828,8 +841,8 @@ For a word `v ∈ F(a, b)` and a commutative ring `R`, let `ρ_{λ,u}` be the ho
   `y − 1 + u`; the normalization `tr(AB⁻¹) = 2 + u` is the one pinned.
 
 *Needs:* §6.2; Mathlib `Matrix.SpecialLinearGroup`, `FreeGroup.lift`, `Polynomial.Chebyshev.S`,
-`LaurentPolynomial`, `Matrix.det_fin_two`; GeometricTopology 4.4 (Alexander polynomial);
-SurfaceGroupCharacterVarieties §§0.1, 0.4, 0.7 (Cayley–Hamilton, Chebyshev
+`LaurentPolynomial`, `Matrix.det_fin_two`, `Matrix.transpose`; GeometricTopology 4.4 (Alexander
+polynomial); SurfaceGroupCharacterVarieties §§0.1, 0.4, 0.7 (Cayley–Hamilton, Chebyshev
 powers, double-twist identities); the trace coordinates of pairs of SurfaceGroupCharacterVarieties
 §7.5.
 
@@ -895,8 +908,9 @@ It does not own:
 subgroup); `Monoid.Coprod` (free products); `PresentedGroup`, `PresentedGroup.of`,
 `PresentedGroup.mk`, `FreeGroup`, `FreeGroup.lift`, `FreeGroup.of`; `HNNExtension`;
 `Subgroup.center`, `Subgroup.zpowers`, `zpowersHom`, `commutatorElement`, `MulOpposite`,
-`MulEquiv.inv'`; `Matrix.SpecialLinearGroup`, `Matrix.det_fin_two`; `Polynomial.Chebyshev.S` with
-`Polynomial.Chebyshev.S_add_two`, `Polynomial.Chebyshev.S_neg_one`; `LaurentPolynomial`;
+`MulEquiv.inv'`; `Matrix.SpecialLinearGroup`, `Matrix.det_fin_two`, `Matrix.transpose`;
+`Polynomial.Chebyshev.S` with `Polynomial.Chebyshev.S_add_two`, `Polynomial.Chebyshev.S_neg_one`;
+`LaurentPolynomial`;
 `FundamentalGroup`, `FundamentalGroup.mul_def`, `FundamentalGroup.map`; `EuclideanSpace`,
 `EuclideanSpace.single`, `stereoInvFun`, `modelWithCornersEuclideanQuadrant`,
 `modelWithCornersSelf`.
