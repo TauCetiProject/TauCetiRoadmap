@@ -1,14 +1,15 @@
 # Roadmap: log Calabi–Yau pairs, their boundaries, and anticanonical pairs of surfaces
 
-**Summary.** In the smooth normal crossing case, a log Calabi–Yau pair is a smooth projective variety
-`X` over a field with a reduced normal crossing divisor `D` such that `K_X + D` is trivial; the interior `U = X ∖ D` then carries
+**Summary.** A log Calabi–Yau pair is a smooth projective variety `X` over a field with a reduced
+normal crossing divisor `D` such that `K_X + D` is trivial; the interior `U = X ∖ D` then carries
 a volume form with simple poles along `D`, unique up to a scalar. The roadmap builds the theory
 of these pairs in every dimension (logarithmic forms along a normal crossing divisor that need
 not be strict, discrepancies, the dual complex of the boundary, tropicalisation, toric models and
 the birational description of cluster varieties) and then the theory of surfaces: pairs
 `(Y, D)` with `D` a cycle of rational curves and pairs `(S, E)` with `E` a smooth curve of genus
 one, with their lattices, periods, Torelli theorems and families. Fields are arbitrary unless a
-statement says otherwise.
+statement says otherwise, and normal crossings are taken relative to the base field (étale
+coordinates over it), which over a perfect field is the usual notion.
 
 The headline theorems are these.
 
@@ -17,7 +18,8 @@ The headline theorems are these.
   of the `p`-forms on the common interior, for every `p`.
 - If two log Calabi–Yau pairs are crepant birational, the cones over their dual complexes are
   identified by a homeomorphism that is piecewise linear with integral slopes and bijective on
-  integral points; in particular having a zero-dimensional stratum does not depend on the
+  integral points; in particular whether `dim X` branches of the boundary meet at some point
+  (for `dim X ≥ 1`: whether the boundary has a zero-dimensional stratum) does not depend on the
   compactification.
 - Over an algebraically closed field, every pair `(Y, D)` with `D` an anticanonical cycle on a
   rational surface becomes, after blowing up nodes of `D`, a blow-up of a toric surface at smooth
@@ -26,7 +28,8 @@ The headline theorems are these.
   explicit ordered form, and an isometry of Picard lattices of two such pairs is induced by an
   isomorphism of pairs exactly when it fixes the boundary classes, preserves a cone, matches the
   classes of the `(−2)`-curves off the boundary and commutes with the period homomorphisms
-  `D^⊥ → 𝔾_m`.
+  `D^⊥ → 𝔾_m`; the same holds for an isometry that matches the boundary classes through a
+  rotation or a reflection of the cycle, the period being inverted for a reflection.
 - Over a locally noetherian base `T`, families of blow-ups of the plane at `r ≥ 1` distinct
   points of a smooth plane cubic, marked by their Picard lattice and containing a fixed family
   `E → T` of genus-one curves as the cubic, are classified without automorphisms by a section of
@@ -35,51 +38,65 @@ The headline theorems are these.
 The roadmap stands on SchemeAndStackFoundations (normal crossings, blow-ups, the surface
 pairing, Riemann–Roch and the Hodge index theorem), on ComplexComparisonPartII and
 CrystallineCohomology (logarithmic forms for strict normal crossings, which Layer 1 extends), on
-Tau Ceti's algebraic toric varieties, on ClusterAlgebras (torus mutation, realised birationally
-in Layer 4) and on NeronModelsAndSemistableAbelianVarietiesPartII (rational surfaces and
-rational elliptic surfaces).
+ShimuraCompactifications and AnalyticToricGeometryPartII (toric schemes over an arbitrary field
+and their invariant divisors), on ClusterAlgebras (torus mutation, realised birationally in
+Layer 4) and on NeronModelsAndSemistableAbelianVarietiesPartII (rational surfaces and rational
+elliptic surfaces).
 
 Layers 1 to 4 are the theory in all dimensions: logarithmic forms; pairs and discrepancies; the
 boundary complex and tropicalisation; blow-ups, toric pairs and cluster varieties. Layer 5
 supplies the birational geometry of surfaces and classifies the boundary of a log Calabi–Yau
-surface. Layers 6 to 8 develop anticanonical cycle pairs, their toric models, the orthogonal
-complement of the boundary, periods and Torelli theorems. They construct all ten multiplicative
-surface types with nef anticanonical boundary of square zero. Layers 9 and 10 treat elliptic
-pairs and their families. Layer 11 compares the periods of the logarithmic 2-form with the
-restriction periods using the singular homology of complex surfaces.
+surface. Layers 6 to 8 treat cycle pairs, toric models, the orthogonal complement of the
+boundary, periods and Torelli theorems, and all ten multiplicative types with a nef
+anticanonical cycle of square zero. Layers 9 and 10 treat elliptic pairs and their
+families. Layer 11 compares, over `ℂ`, the periods of the logarithmic 2-form with the
+restriction periods.
 
 ## Conventions
 
 - `k` is a field. A *variety* over `k` is a geometrically integral separated scheme of finite
   type over `k`; a *surface* is a variety of dimension two; a *curve on a surface* is an
   effective Cartier divisor, and an *integral curve* is one that is an integral scheme.
-- *Normal crossings* is the étale-local notion of SchemeAndStackFoundations §4.17
-  (`IsNormalCrossings`): strict normal crossings after a surjective étale base change. *Strict*
-  normal crossings is `IsStrictNormalCrossings` of the same section. A normal crossing divisor
-  may have a component that crosses itself: an irreducible nodal curve on a surface is normal
-  crossings and not strict.
+- *Normal crossings* are taken relative to `k`. A reduced effective Cartier divisor `D` on a
+  smooth variety `X` has *normal crossings* if every point of `X` has an étale neighbourhood
+  `X′ → X` with an étale `k`-morphism `(x_1, …, x_n) : X′ → 𝔸ⁿ_k` (*étale coordinates*) in
+  which the inverse image of `D` is `V(x_1 ⋯ x_r)` for some `0 ≤ r ≤ n`; it has *strict* normal
+  crossings if moreover every irreducible component of `D` is smooth over `k`. On an affine
+  chart this is Tau Ceti's `TauCeti.SmoothPair.AlgebraicChart`, and the strict notion is the
+  one AlgebraicModuliForArithmeticGeometry §9.10 calls SNC relative to `k`. The absolute notions
+  `IsNormalCrossings` and `IsStrictNormalCrossings` of SchemeAndStackFoundations §4.17 ask only
+  for regular intersections; §1.1 proves that the relative notion implies the absolute one and
+  that the two agree over a perfect field. A normal crossing divisor may have a component that
+  crosses itself: an irreducible nodal curve on a surface is normal crossings and not strict.
 - A *normal crossing pair* `(X, D)` is a smooth variety `X` with a reduced effective Cartier
-  divisor `D` that is normal crossings; `D = ∅` is allowed. Always `U = X ∖ D`, `j : U → X`,
-  `n = dim X`, and `ν : D̃ → D` is the normalisation.
+  divisor `D` that has normal crossings in this sense; `D = ∅` is allowed. Always `U = X ∖ D`,
+  `j : U → X`, `n = dim X`, and `ν : D̃ → D` is the normalisation.
 - Divisor classes are written additively; `L · M` is the intersection number of
   SchemeAndStackFoundations §5.9 on a smooth projective surface. `K_Y` is the class of `ω_Y`.
   A *`(−1)`-curve* is a curve `C ≅ ℙ¹_k` with `C² = −1`, a *`(−2)`-curve* a curve `C ≅ ℙ¹_k` with
   `C² = −2`.
 - A cycle of rational curves has its components numbered cyclically, `D = D_1 + … + D_n`,
-  indices modulo `n`, with `D_i` meeting `D_{i+1}`. The numbering fixes the *orientation*. On
-  the normalisation of `D_i` the point over `D_{i−1} ∩ D_i` is the *incoming* point and the point
-  over `D_i ∩ D_{i+1}` the *outgoing* point (for `n = 1` these are the two points over the node,
-  and the orientation is the choice of which is incoming).
+  indices modulo `n`, with `D_i` meeting `D_{i+1}`. An *orientation* is a labelling of the two
+  points of the normalisation `D̃_i` of each component that lie over nodes as the *incoming*
+  point `a_i` and the *outgoing* point `b_i`, such that every node is the image of `b_i` and
+  `a_{i+1}` for exactly one `i`; this node is written `ν_i`. For `n ≥ 3` the numbering determines
+  the orientation (`ν_i = D_i ∩ D_{i+1}`). For `n = 2` the two components meet in two nodes and
+  the orientation is the choice of which of them is `ν_1`; for `n = 1` the points `a_1, b_1` are
+  the two points over the node and the orientation is the choice of which is incoming.
 - For an oriented cycle `D` over a field over which the nodes and their branches are rational,
   `Pic⁰(D)` is the group of line bundles of degree zero on every component, and it is identified
-  with `k^×` by `λ(L) = ∏_i σ_{i+1}(ν_i) / σ_i(ν_i)`, where `σ_i` is a nowhere vanishing section
-  of `L` on the normalisation of `D_i` and `ν_i = D_i ∩ D_{i+1}` (§6.1). With a coordinate `z`
-  on `D_i` that is `0` at the incoming and `∞` at the outgoing point, and `p, q` in the smooth
-  part of `D_i`: `λ(𝒪_D(q − p)) = z(p)/z(q)`.
+  with `k^×` by `λ(L) = ∏_i σ_{i+1}(a_{i+1}) / σ_i(b_i)`, where `σ_i` is a nowhere vanishing
+  section of the pullback of `L` to `D̃_i` and the two values in the `i`-th factor lie in the
+  fibre of `L` at the node `ν_i` (§6.1). The factors are indexed by the nodes with their two
+  branch points, not by pairs of components: for `n = 1` the single factor compares the values
+  of one section at the two points `a_1 ≠ b_1`. With a coordinate `z` on `D_i` that is `0` at
+  the incoming and `∞` at the outgoing point, and `p, q` two `k`-rational points of the smooth
+  part of `D_i`: `λ(𝒪_D(q − p)) = z(p)/z(q)`. (For closed points that are not rational the
+  formula is the product of norms of §6.1.)
 - The *period point* of a cycle pair is `φ_Y(L) = λ(L|_D)` on `D^⊥`: restriction, with no
   inverse.
-- For a cycle pair, write `e(Y ∖ D) = 12 − D² − n` for the Euler characteristic
-  with compact support (§6.2).
+- Write `e(U)` for the compactly supported ℓ-adic Euler characteristic of the geometric
+  interior of a cycle pair, for `ℓ` invertible in `k`. It is `12 − D² − n` by §6.2.
 - In a composite of blow-ups, `E_i` is the class of the *total* transform of the `i`-th
   exceptional curve on the final surface, so that `E_i · E_l = −δ_{il}` also when centres are
   infinitely near.
@@ -96,31 +113,69 @@ restriction periods using the singular homology of complex surfaces.
 
 ### 1.1 Normal crossing pairs and their branches
 
-Define a normal crossing pair as in the Conventions. For a normal crossing pair and `m ≥ 1`
-define the *scheme of ordered `m`-tuples of branches* `D̃_m`: the complement, in the `m`-fold
-fibre product `D̃ ×_X … ×_X D̃`, of all partial diagonals. Prove:
+Define a normal crossing pair as in the Conventions. The strict case is imported:
+AlgebraicModuliForArithmeticGeometry §9.10 states, for a reduced divisor with components
+`D_1, …, D_r` on a smooth `k`-scheme, that the chart condition is equivalent to every
+intersection `D_J = ⋂_{j ∈ J} D_j` being smooth over `k` of codimension `|J|` (or empty), that
+it implies `IsStrictNormalCrossings` of SchemeAndStackFoundations §4.17, and that the two agree
+over a perfect field. Prove, for a reduced effective Cartier divisor `D` on a smooth variety `X`
+over `k`, the extension to crossings that need not be strict:
+
+- `D` has normal crossings if and only if, after a surjective étale base change `X′ → X`, the
+  inverse image of `D` is a strict normal crossing divisor in the sense of that section (a sum
+  of divisors `D_1, …, D_r` all of whose intersections `D_J` are smooth over `k` of codimension
+  `|J|` in `X′`, or empty). Route: the charts of the definition are étale local, and on `X′` the
+  imported equivalence applies.
+- Normal crossings are preserved by every extension of `k` and by étale base change on `X`, and
+  imply `IsNormalCrossings` of SchemeAndStackFoundations §4.17. If `k` is perfect the converse
+  holds (by the imported comparison on an étale cover).
+
+For a normal crossing pair and `m ≥ 0` define the *scheme of ordered `m`-tuples of branches*
+`D̃_m`: for `m ≥ 1` the complement, in the `m`-fold fibre product `D̃ ×_X … ×_X D̃`, of all
+partial diagonals, and `D̃_0 = X` (the empty tuple), with `S_0` the trivial group. For a normal
+crossing divisor in a complex manifold these are the normalised loci of `m`-fold
+intersections of local branches, with their system of orientations, of Deligne, Théorie de
+Hodge II, (3.1.4); the ordered étale model over an arbitrary field is the extension made
+here. Prove:
 
 - `D̃ → X` is finite and unramified, so each partial diagonal is open and closed in the fibre
   product and `D̃_m` is an open and closed subscheme of it.
 - `D̃_m` is smooth over `k` of pure dimension `n − m`, and empty for `m > n`; `D̃_1 = D̃`.
-- The symmetric group `S_m` acts freely on `D̃_m` by permuting the factors, and forgetting a
-  factor is a finite unramified morphism `D̃_m → D̃_{m−1}`.
+- The symmetric group `S_m` acts freely on `D̃_m` by permuting the factors, and for `m ≥ 1`
+  forgetting a factor is a finite unramified morphism `D̃_m → D̃_{m−1}` (for `m = 1` it is
+  `D̃ → X`).
+- For `m ≥ 0` the image `D̃_m′ ⊂ D̃_m` of the map `D̃_{m+1} → D̃_m` that forgets the *last* branch
+  is a normal crossing divisor on `D̃_m` (the reduced inverse image of the deeper strata), and
+  `D̃_{m+1}` is its normalisation; `D̃_0′ = D`. In étale coordinates, on the component
+  `V(x_{a(1)}, …, x_{a(m)})` of `D̃_m` it is the divisor of the product of the `x_b` with
+  `b ≤ r` not among the `a(i)`.
 - The formation of `D̃_m` commutes with étale base change on `X` and with extension of `k`.
 - If `D = D_1 + … + D_r` is strict, `D̃_m` is the disjoint union, over injective maps
   `a : {1, …, m} → {1, …, r}`, of the intersections `D_{a(1)} ∩ … ∩ D_{a(m)}`.
 
-A *stratum* of `D` of codimension `m` is the image in `X` of a connected component of `D̃_m`,
-minus the images of `D̃_{m+1}`; its closure is the image of the component.
+A *stratum* of `D` of codimension `m ≥ 1` is the image in `X` of a connected component of
+`D̃_m`, minus the images of `D̃_{m+1}`; its closure is the image of the component.
 
 **Checks.**
 - For `D = V(xy) ⊂ 𝔸²`, `D̃_2` is two points (the two orderings of the two branches at the
   origin), exchanged by `S_2`. For the nodal cubic `V(y² − x²(x + 1))`, `char k ≠ 2`, `D̃` is
   `𝔸¹` and `D̃_2` is again two points exchanged by `S_2`: a definition by intersections of
   distinct irreducible components would give the empty scheme.
-- For `D = ∅` every `D̃_m` is empty.
+- For `D = ∅`, `D̃_0 = X` and `D̃_m` is empty for every `m ≥ 1`. The convention `D̃_0 = X` is
+  what makes the zeroth graded piece of §1.3 equal to `Ω^•_X`: an empty `D̃_0` would give zero.
+- Relative and absolute crossings differ over an imperfect field. For `k = 𝔽_p(a)` the divisor
+  `V(x^p − a) ⊂ 𝔸¹_k` is a regular point cut out by a uniformiser, so it satisfies
+  `IsStrictNormalCrossings`; it is not a normal crossing divisor here: its residue field
+  `k(a^{1/p})` is not smooth over `k`, over `k(a^{1/p})` its equation becomes
+  `(x − a^{1/p})^p`, which is not reduced, and `d(x^p − a) = 0`, so `d f/f` would be zero for
+  its equation `f`. The divisor `V(x)` over the same field is a normal crossing divisor.
 
-*Needs:* SchemeAndStackFoundations §4.17 (`IsNormalCrossings`, the local equation of a strict
-divisor); Mathlib `AlgebraicGeometry.Scheme`, fibre products, unramified morphisms.
+*Needs:* AlgebraicModuliForArithmeticGeometry §9.10 (strict normal crossings relative to `k`:
+the chart, the equivalence with smooth intersections, the comparison with the absolute notion);
+SchemeAndStackFoundations §4.17 (`IsNormalCrossings`, `IsStrictNormalCrossings`, for
+the comparison); Tau Ceti `TauCeti.SmoothPair.AlgebraicChart`; Mathlib
+`AlgebraicGeometry.Scheme`, `AlgebraicGeometry.Smooth`, fibre products, étale and unramified
+morphisms.
 
 ### 1.2 Logarithmic forms
 
@@ -129,22 +184,34 @@ that, for a local equation `f` of `D`, both `fη` and `f dη` are regular (Delig
 (3.1.3) (i), where it is a characterisation; here it is the definition, which is visibly local
 for the étale topology and uses no choice of components). Prove:
 
-- In étale coordinates `x_1, …, x_n` in which `D = V(x_1 ⋯ x_r)`, `Ω¹_X(log D)` is free on
-  `dx_1/x_1, …, dx_r/x_r, dx_{r+1}, …, dx_n`. The route: write `ω = x_1 ⋯ x_r η`; the
-  condition on `dη` says that `dx_i ∧ ω` is divisible by `x_i` for each `i ≤ r`, hence `ω` is
-  `dx_i ∧ ω′` modulo `x_i`, which gives the claim outside the crossings; a section of a locally
-  free sheaf on a normal scheme extends over a closed set of codimension two. No hypothesis on
-  the characteristic is used.
+- **Strict crossings: comparison with the imported complex.** When `D` is strict,
+  `Ω^•_X(log D)` is, as a subcomplex of `j_*Ω^•_U`, the complex `logDeRhamComplex X D` of
+  AlgebraicModuliForArithmeticGeometry §9.10 (the logarithmic de Rham complex of
+  CrystallineCohomology CR.5.1 for the divisorial log structure of `D`), whose degree-one term
+  is free on `dx_1/x_1, …, dx_r/x_r, dx_{r+1}, …, dx_n` in a chart and whose degree `p` term is
+  the `p`-th exterior power; the freeness, the exterior powers, the differential and the residue
+  along a labelled component are that section's and are not proved again. What is proved here
+  is the meromorphic characterisation: a section `η` of `j_*Ω^p_U` lies in the imported complex
+  if and only if `fη` and `f dη` are regular. Route: write `ω = x_1 ⋯ x_r η`; the condition on
+  `dη` says that `dx_i ∧ ω` is divisible by `x_i` for each `i ≤ r`, hence `ω` is `dx_i ∧ ω′`
+  modulo `x_i`, which gives the claim outside the crossings; a section of a locally free sheaf
+  on a normal scheme extends over a closed set of codimension two (SchemeAndStackFoundations
+  §0.6). No hypothesis on the characteristic is used. Over `ℂ` the analytification is the
+  complex of ComplexComparisonPartII C5.5.
+- **Crossings that need not be strict.** In étale coordinates `x_1, …, x_n` in which
+  `D = V(x_1 ⋯ x_r)`, `Ω¹_X(log D)` is free on `dx_1/x_1, …, dx_r/x_r, dx_{r+1}, …, dx_n`: the
+  defining condition is étale local, so `Ω^p_X(log D)` is the étale descent of the complex of
+  the strict case on an étale cover on which `D` becomes strict.
 - `Ω^p_X(log D)` is locally free of rank `binom(n, p)` and equals `Λ^p Ω¹_X(log D)` (Deligne,
   (3.1.2), where this is the definition).
 - `d` maps `Ω^p_X(log D)` to `Ω^{p+1}_X(log D)`, and the wedge product of logarithmic forms is
-  logarithmic; `Ω^•_X(log D)` is the smallest subcomplex of `j_*Ω^•_U` stable under products that
-  contains `Ω^•_X` and `df/f` for every local section `f` of `𝒪_X` invertible on `U` (Deligne,
-  Proposition (3.1.3) (ii)).
+  logarithmic. On the small étale site of `X`, `Ω^•_X(log D)` is the smallest subcomplex of
+  `j_*Ω^•_U` stable under products that contains `Ω^•_X` and `df/f` for every section `f` of
+  `𝒪` over an étale `X′ → X` that is invertible over `U`; the Zariski sheaf `Ω^•_X(log D)` is
+  the restriction of this étale sheaf (Deligne, Proposition (3.1.3) (ii), where the local
+  branches are taken in the complex topology). The generation holds Zariski locally when `D` is
+  strict, and not in general.
 - For an étale morphism `g : X′ → X`, `g^*Ω^p_X(log D) = Ω^p_{X′}(log g^{-1}D)`.
-- When `D` is strict, `Ω^•_X(log D)` is the logarithmic de Rham complex of the divisorial log
-  structure of CrystallineCohomology CR.5.1, and over `ℂ` its analytification is the complex of
-  ComplexComparisonPartII C5.5.
 - `Ω^n_X(log D) = ω_X(D)` inside `j_*ω_U`. For `D` strict and `k = ℂ` this is the line
   `logCanonical` of LogPluricanonicalForms §1.2.
 - `Ω^p_X(log D)` is contained in `Ω^p_X(D)`, with equality for `p = n`, and
@@ -156,27 +223,42 @@ for the étale topology and uses no choice of components). Prove:
   `x · d(1/x) = −dx/x` is not regular. A definition asking only that `fη` be regular gives
   `Ω^p_X(D)`, which is too large for `p < n`.
 - On `𝔸²` with `D = V(xy)`: `Ω²(log D)` is free on `dx/x ∧ dy/y`, and
-  `dx ∧ dy/(xy) = dx/x ∧ dy/y`, in agreement with `ω_X(D)`.
+  `dx ∧ dy/(xy) = dx/x ∧ dy/y`, in agreement with `ω_X(D)`. On this strict chart the imported
+  complex has the same two generators `dx/x, dy/y` in degree one, and its residue along `x = 0`
+  sends `dx/x ∧ dy/y` to `dy/y`, the value of §1.3.
 - For the nodal cubic `C ⊂ ℙ²`, `Ω²_{ℙ²}(log C) = ω_{ℙ²}(C) ≅ 𝒪`, although `C` is not strict.
 - In characteristic `p`, `d(x^p)/x^p = 0`: the logarithmic differential is additive on
   products, and the freeness statement does not depend on the characteristic.
+- Generation is étale local. At the node of an irreducible nodal cubic `C ⊂ ℙ²` the local ring
+  is factorial and `C` has a prime local equation `f`, so the functions invertible off `C` in a
+  Zariski neighbourhood are units times powers of `f`. In an étale chart `f = uxy`, and in the
+  fibre of `Ω¹(log C)` at the node, with basis `dx/x, dy/y` modulo regular forms, `df/f` has
+  coordinates `(1, 1)` and regular forms have `(0, 0)`: the Zariski-generated subcomplex does
+  not contain `dx/x`, of coordinates `(1, 0)`.
 
-*Needs:* §1.1; Tau Ceti `FiniteLocallyFreeSheaf.relativeDifferentials`; Mathlib
-`KaehlerDifferential`; SchemeAndStackFoundations §4.17; for the comparisons,
-CrystallineCohomology CR.5.1, ComplexComparisonPartII C5.5, LogPluricanonicalForms §1.2.
+*Needs:* §1.1; Tau Ceti `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.relativeDifferentials`; Mathlib
+`KaehlerDifferential`; SchemeAndStackFoundations §0.6 (extension over codimension two), §4.17;
+AlgebraicModuliForArithmeticGeometry §9.10 (`logDeRhamComplex` for strict crossings relative to
+`k`) with CrystallineCohomology CR.5.1; for the comparisons, ComplexComparisonPartII C5.5,
+LogPluricanonicalForms §1.2.
 
 ### 1.3 The weight filtration and residues
 
 Define the *weight filtration* `W_m Ω^p_X(log D)`: the subsheaf generated, étale locally, by
 products `α ∧ dt_1/t_1 ∧ … ∧ dt_l/t_l` with `α` regular, `l ≤ m` and `t_1, …, t_l` equations of
-distinct local branches (Deligne, (3.1.5)). Let `ν_m : D̃_m/S_m → X` be the natural map and
-`ε_m` the rank-one local system on `D̃_m/S_m` given by the sign character of `S_m`. Prove:
+distinct local branches (Deligne, (3.1.5)). For `m ≥ 0` let `ν_m : D̃_m/S_m → X` be the natural
+map and `ε_m` the rank-one local system on `D̃_m/S_m` given by the sign character of `S_m`; for
+`m = 0` these are the identity of `X` and the trivial local system. Prove:
 
 - `W_0 = Ω^p_X`, `W_p = Ω^p_X(log D)`, `W_m ∧ W_l ⊆ W_{m+l}` and `d W_m ⊆ W_m`.
 - The *Poincaré residue* is an isomorphism of complexes
-  `Gr^W_m Ω^•_X(log D) ≅ (ν_m)_*(Ω^{•−m}_{D̃_m/S_m} ⊗ ε_m)`, sending
+  `Gr^W_m Ω^•_X(log D) ≅ (ν_m)_*(Ω^{•−m}_{D̃_m/S_m} ⊗ ε_m)` for every `m ≥ 0`, sending
   `α ∧ dt_1/t_1 ∧ … ∧ dt_m/t_m` to the restriction of `α` to the intersection of the branches,
-  with the orientation given by the order `1, …, m` (Deligne, (3.1.5.2)).
+  with the orientation given by the order `1, …, m` (Deligne, (3.1.5.2)); for `m = 0` it is the
+  identity of `W_0 = Ω^•_X`. Here `Ω^{•−m}` is the de Rham complex reindexed by `m` with its
+  ordinary differential `d`, not the shifted complex with differential `(−1)^m d`: the residue
+  takes the coefficient *before* the logarithmic factors, and with this order it commutes with
+  `d` without a sign.
 - In particular there is an exact sequence
   `0 → Ω^p_X → W_1 Ω^p_X(log D) → ν_*Ω^{p−1}_{D̃} → 0`.
 - The *residue along the normalisation* is the map
@@ -193,6 +275,12 @@ distinct local branches (Deligne, (3.1.5)). Let `ν_m : D̃_m/S_m → X` be the 
   `→ ν_*Ω^{p−1}_{D̃}(log D̃′) → 0` is false, and the statement above claims only the kernel.
 - `Res(dx/x) = 1` on `{x = 0}`; with the convention `dt/t ∧ β ↦ β|_F` the residue of
   `dy/y ∧ dx/x` along `x = 0` is `−dy/y`.
+- The two conventions differ by the sign `(−1)^{p−1}` on a logarithmic `p`-form: they agree
+  for odd `p` and differ for even `p`, that is, when the residue has odd degree. For `η = y · dx/x` on `𝔸²` with
+  `D = V(x)`: `dη = dy ∧ dx/x`, the coefficient-first residue of `dη` is `dy = d(y)`, the
+  differential of the residue of `η`; the residue `Res` along the normalisation, which takes the
+  logarithmic factor first, gives `−dy`.
+- `D = ∅`, `m = 0`, `p = 0`: `Gr^W_0 Ω⁰_X = 𝒪_X`, the direct image of `𝒪` under `ν_0 = id`.
 
 *Needs:* §1.1, §1.2.
 
@@ -221,6 +309,9 @@ pullback gives a section over `V′`, and a section of the locally free sheaf
   `H⁰(Ω¹(log D)) = k · dz/z`, `H⁰(Ω⁰(log D)) = k`.
 - Properness of `X` is needed: for `X = 𝔾_m` with `D = ∅` and `X′ = ℙ¹`, the form `z dz` is in
   `H⁰(X, Ω¹_X)` and is not logarithmic at `∞` (`z = 1/w` gives `−dw/w³`).
+- The extension step: the functions regular on `𝔸²` minus the origin are the polynomials
+  `k[x, y]` (depth two at the origin); on `𝔸¹` minus the origin `1/x` does not extend, so
+  codimension two is needed.
 - Two compactifications that are not isomorphic: `U = 𝔾_m²` in `ℙ²` and in `ℙ¹ × ℙ¹`; both
   give `H⁰(Ω¹(log D)) = k dx/x ⊕ k dy/y` and `H⁰(Ω²(log D)) = k dx/x ∧ dy/y` (§4.2).
 - Forms with simple poles and no condition on `dη` are not independent of the compactification:
@@ -228,9 +319,11 @@ pullback gives a section over `V′`, and a section of the locally free sheaf
   `18 − 10`) and `6` on `ℙ¹ × ℙ¹` (`Ω¹(D) = 𝒪(0, 2) ⊕ 𝒪(2, 0)`), while
   `h⁰(Ω¹_X(log D)) = 2` on both.
 
-*Needs:* §1.2; the valuative criterion (Tau Ceti `TauCeti/AlgebraicGeometry/ValuativeCriterion.lean`);
+*Needs:* §1.2; the valuative criterion (Mathlib `AlgebraicGeometry.IsProper.eq_valuativeCriterion`,
+with the lifting lemmas of Tau Ceti `TauCeti/AlgebraicGeometry/ValuativeCriterion.lean`);
 extension of sections of a locally free sheaf over codimension two on a normal scheme
-(SchemeAndStackFoundations §4.13, Serre's criterion).
+(SchemeAndStackFoundations §0.6, the extension of reflexive sheaves across codimension two,
+with Serre's criterion of §4.13).
 
 ### Examples
 
@@ -239,8 +332,9 @@ extension of sections of a locally free sheaf over codimension two on a normal s
 
 ### Dependencies
 
-SchemeAndStackFoundations §4.13, §4.17; CrystallineCohomology CR.5.1; ComplexComparisonPartII
-C5.5; LogPluricanonicalForms §1.2; Tau Ceti differentials and the valuative criterion.
+SchemeAndStackFoundations §0.6, §4.13, §4.17; AlgebraicModuliForArithmeticGeometry §9.10;
+CrystallineCohomology CR.5.1; ComplexComparisonPartII C5.5; LogPluricanonicalForms §1.2; Tau
+Ceti differentials and the valuative criterion.
 
 ## Layer 2: pairs, discrepancies and log Calabi–Yau pairs
 
@@ -250,24 +344,36 @@ A *log Calabi–Yau pair* is a normal crossing pair `(X, D)` with `X` projective
 `ω_X(D) ≅ 𝒪_X` (Hacking–Keel, Definition 2-1, stated there over `ℂ`). A variety `U` is *log
 Calabi–Yau* if it is the interior of a log Calabi–Yau pair. Prove:
 
-- `(X, D)` is log Calabi–Yau if and only if `Ω^n_X(log D)` has a nowhere vanishing global
-  section `Ω`; then `H⁰(X, Ω^n_X(log D)) = k · Ω` (`X` is proper and geometrically integral, so
-  `H⁰(𝒪_X) = k`). `Ω` is the *volume form*.
+- A normal crossing pair `(X, D)` with `X` projective is log Calabi–Yau if and only if
+  `Ω^n_X(log D)` has a nowhere vanishing global section `Ω`; then
+  `H⁰(X, Ω^n_X(log D)) = k · Ω` (`X` is proper and geometrically integral, so `H⁰(𝒪_X) = k`).
+  `Ω` is the *volume form*. Projectivity is part of the definition and does not follow from the
+  existence of `Ω`.
 - `Ω` restricts to a nowhere vanishing `n`-form on `U`, with a pole of order exactly one along
   every component of `D`.
 - If `(X′, D′)` is a normal crossing pair with `X′` proper and `X′ ∖ D′ ≅ U`, then `Ω` is a
   section of `Ω^n_{X′}(log D′)` (§1.4): it has at worst a simple pole along every boundary
   divisor of every proper normal crossing compactification, and the line `k · Ω ⊂ H⁰(U, ω_U)`
   depends only on `U`.
-- Iterated residue: for a connected component `c` of `D̃_m`, the residue of `Ω` is a nowhere
-  vanishing section of `ω_c(log c′)`, where `c′` is the image of `D̃_{m+1}` in `c`; so the
-  closure of a stratum of a log Calabi–Yau pair, with the further strata on it, is a log
-  Calabi–Yau pair when it is geometrically integral (adjunction).
+- Iterated residue (adjunction): for a connected component `c` of `D̃_m`, `m ≥ 1`, let
+  `c′ = c ∩ D̃_m′` be the image in `c` of `D̃_{m+1}` under forgetting the last branch (§1.1), the
+  reduced inverse image of the deeper strata. The iterated residue of `Ω` along the ordered
+  branches of `c` is a nowhere vanishing section of `ω_c(c′) = Ω^{n−m}_c(log c′)`. So `(c, c′)`
+  is a log Calabi–Yau pair whenever `c` is geometrically integral (`c` is smooth, and projective
+  because it is finite over `X`). The statement is about the smooth scheme `c` of ordered
+  branches, not about its image in `X`, the closure of a stratum, which may be singular.
 
 **Checks.**
 - `(ℙ^n, coordinate simplex)` with `Ω = dz_1/z_1 ∧ … ∧ dz_n/z_n`; `(ℙ², smooth cubic)`;
   `(ℙ², nodal cubic)`; a curve of genus one with `D = ∅`; `(ℙ¹, {0, ∞})`.
 - `(ℙ¹, {0})` is not log Calabi–Yau (`deg ω(D) = −1`); `(ℙ¹, {0, 1, ∞})` is not (`+1`).
+- `(𝔸¹, ∅)`: `dx` is a nowhere vanishing section of `Ω¹(log ∅)`, and
+  `H⁰(Ω¹) = k[x] dx` is not one-dimensional; the pair is not log Calabi–Yau because `𝔸¹` is not
+  projective. The complete toric varieties of §4.2 that are not projective are a second
+  example.
+- The nodal cubic `C ⊂ ℙ²`, `m = 1`: `c = D̃ ≅ ℙ¹`, `c′` is the two points over the node,
+  `deg ω_c(c′) = −2 + 2 = 0`, and `(ℙ¹, two points)` is a log Calabi–Yau pair. The image of `c`
+  is the cubic itself, which is singular and is not the variety of a normal crossing pair.
 - `(ℙ², line + conic)` is log Calabi–Yau, and the compactification `(ℙ², line)` of a different
   interior is not: the definition is a property of the pair, and "log Calabi–Yau variety" quantifies
   over compactifications.
@@ -285,8 +391,12 @@ valuation `ord_E` of `k(X)`; the *centre* `c_X(E)` is the closure of the image o
 be a Weil divisor with rational coefficients such that `K_X + Δ` is `ℚ`-Cartier: for some
 `m ≥ 1` the reflexive sheaf `(ω_X^{⊗m}(mΔ))^{∨∨}` is invertible. Define the *discrepancy*
 `a(E; X, Δ) = (1/m) · ord_E(s)`, where `s` is a local generator of that sheaf at the generic
-point of `c_X(E)`, read as a rational section of `ω_Y^{⊗m}` (de Fernex–Kollár–Xu, Paragraph 6,
-in the equivalent form `K_Y + Δ_Y ∼ f^*(K_X + Δ)`; Kollár–Mori, Definition 2.25). Over a field
+point of `c_X(E)`, read as a rational section of `ω_Y^{⊗m}` (Kollár–Mori, Definition 2.25;
+de Fernex–Kollár–Xu, Paragraph 6, over an algebraically closed field of characteristic zero,
+in the equivalent form: the log pullback `Δ_Y` is the `ℚ`-divisor determined by the two
+conditions `K_Y + Δ_Y ∼_ℚ f^*(K_X + Δ)` and `f_*Δ_Y = Δ` together, and the discrepancy is the
+negative of the coefficient of `E` in `Δ_Y`; the linear equivalence alone does not determine
+`Δ_Y`, Check below). Over a field
 of characteristic zero this is the discrepancy of MultiplierIdealsOfPairsAndPointSeparation
 §9.10a, the coefficient of `E` in `K_Y − f^*(K_X + Δ)`; the definition here makes no hypothesis
 on the characteristic and uses no log resolution. Prove:
@@ -298,9 +408,16 @@ on the characteristic and uses no log resolution. Prove:
 - If `K_X + Δ ∼ 0` with `Ω` a rational `n`-form with divisor `−Δ`, then
   `a(E; X, Δ) = ord_E(Ω)`.
 - Monotonicity: `a(E; X, Δ + Γ) = a(E; X, Δ) − ord_E(Γ)` for a `ℚ`-Cartier `Γ`.
-- **Blow-up formula.** If `X` is smooth, `Δ = ∑ d_i D_i` with the `D_i` smooth at the generic
-  point of a smooth subvariety `Z` of codimension `c ≥ 2`, and `E_Z` is the exceptional divisor
-  of the blow-up of `Z`, then `a(E_Z; X, Δ) = c − 1 − ∑_{D_i ⊇ Z} d_i` (Kollár–Mori, Lemma 2.29).
+- **Blow-up formula.** Let `Z ⊂ X` be an integral closed subscheme of codimension `c ≥ 2` with
+  generic point `ξ`, assume that the local ring `𝒪_{X,ξ}` is regular, with maximal ideal `𝔪_ξ`,
+  and let `E_Z` be the component of the exceptional divisor of the blow-up of `Z` that
+  dominates `Z`. For `Δ = ∑ d_i D_i`,
+  `a(E_Z; X, Δ) = c − 1 − ∑_i d_i · mult_ξ(D_i)`, where `mult_ξ(D_i)` is the `𝔪_ξ`-adic order of
+  a local equation of `D_i` (zero if `D_i ∌ ξ`). In particular, if every `D_i` through `ξ` is
+  regular at `ξ`, `a(E_Z; X, Δ) = c − 1 − ∑_{D_i ⊇ Z} d_i` (Kollár–Mori, Lemma 2.29, for smooth
+  centres). Route: over a neighbourhood of `ξ` the blow-up of a regular scheme along a regular
+  centre has `ω = π^*ω_X((c − 1)E_Z)`, and `ord_{E_Z}` is the `𝔪_ξ`-adic order. Neither `Z` nor
+  the `D_i` need be smooth over `k`.
 - **Zariski's lemma.** For a divisor `E` over a variety `X`, put `X_0 = X`, let `Z_i` be the
   centre of `E` on `X_i` and `X_{i+1}` the blow-up of `X_i` along `Z_i`. Then for some `i` the
   centre `Z_i` is a divisor, and `ord_E` is its valuation (Kollár–Mori, Lemma 2.45).
@@ -312,6 +429,10 @@ on the characteristic and uses no log resolution. Prove:
   transform meets the exceptional curve gives `2 − 1 − 2 − 1 = −2 < −1`.
 - For `E` already a prime divisor on `X` not in the support of `Δ`, `a = 0`; for `E = D_i`,
   `a = −d_i`.
+- The pushforward condition in the log pullback. For `Y = X = ℙ¹`, `f = id` and `Δ = 0`, both
+  `Δ_Y = 0` and `Δ_Y = [0] − [∞]` satisfy `K_Y + Δ_Y ∼ f^*(K_X + Δ)`; only the first has
+  `f_*Δ_Y = Δ`. The definition by a local generator gives `a([0]; ℙ¹, 0) = 0`, the negative of
+  the coefficient of `[0]` in the first, not of the coefficient `1` in the second.
 
 *Needs:* SchemeAndStackFoundations §2.20 (`ω_X`); Tau Ceti `TauCeti/AlgebraicGeometry/WeilDivisor`,
 `TauCeti/AlgebraicGeometry/Blowup`; Mathlib `Valuation`; for the agreement,
@@ -327,28 +448,56 @@ centre lies in the complement of the largest open set on which `X` is smooth and
 normal crossing support (de Fernex–Kollár–Xu, Paragraph 6; Kollár–Mori, Definitions 2.34 and
 2.37). Prove:
 
-- A normal crossing pair `(X, D)` (with `D` reduced) is log canonical. Route for `D` strict:
-  along Zariski's sequence the supports stay strict normal crossings at the generic point of
-  each centre and the coefficients stay at most one, so the blow-up formula gives `a ≥ −1` at
-  every step. Route in general: a divisor over `X` pulls back to divisors over an étale cover
-  with the same discrepancy, and étale locally the pair is strict.
-- The log canonical centres of a normal crossing pair are exactly the closures of its strata.
-  Route: if the centre `Z` of a place with `a = −1` lies in exactly `r` branches and has
-  codimension `c > r`, add a smooth divisor `H ⊇ Z` transverse to the branches near the
-  generic point of `Z`; `(X, D + H)` is again a normal crossing pair there, and
-  `a(E; X, D + H) ≤ −2`, a contradiction.
+- **The local estimate.** Let `R` be a regular local ring of dimension `c ≥ 1`, a local ring
+  of a normal variety `X` at a point `ξ`, let `t_1, …, t_c` be a regular system of parameters
+  and `Δ = V(t_1) + … + V(t_r)` near `ξ`, `0 ≤ r ≤ c`. Then every divisor `E` over `X` with
+  centre the closure of `ξ` has `a(E; X, Δ) ≥ −1`, and if `a(E; X, Δ) = −1` then `r = c`.
+  Route: induction along Zariski's sequence. If `c = 1`, `E` is the divisor `ξ` and
+  `a = −r`. If `c ≥ 2`, blow up the closure of `ξ`, with exceptional divisor `E_1` and strict
+  transform `Δ̃`; by the blow-up formula `K + Δ̃ + (r + 1 − c)E_1` is the pullback of `K + Δ`, so
+  `a(E; X, Δ) = a(E; X_1, Δ̃ + E_1) + (c − r) · ord_E(E_1)`, with `ord_E(E_1) ≥ 1`. At the centre
+  of `E` on `X_1` the local ring is regular and `Δ̃ + E_1` is again given by part of a regular
+  system of parameters (in the chart `t_i = t_j t_i′` the parameters are `t_j` and the `t_i′`),
+  so the induction applies to the first term. No smoothness over `k` of the centres is used,
+  only regularity.
+- A normal crossing pair `(X, D)` (with `D` reduced) is log canonical, and its log canonical
+  centres are exactly the closures of its strata. Route: a divisor over `X` pulls back to
+  divisors over an étale cover with the same discrepancy and centres of the same codimension,
+  and étale locally `D = V(x_1 ⋯ x_r)` in étale coordinates. At the generic point `ξ` of the
+  centre `Z` of a divisor `E`, the coordinates vanishing at `ξ` are part of a regular system
+  of parameters of `𝒪_{X,ξ}`; the local estimate gives `a ≥ −1`, and `a = −1` only if the
+  number of branches through `ξ` equals the codimension of `Z`, that is, `Z` is a component of
+  an intersection of branches. Conversely let `Z` be the closure of a stratum of codimension
+  `m`. If `m = 1`, `Z` is an irreducible component of `D`, a prime divisor on `X` itself, with
+  `a(Z; X, D) = −1` (§2.2): no blow-up is involved, the blow-up of a Cartier divisor being an
+  isomorphism with no exceptional divisor. If `m ≥ 2`, the local ring at the generic point `ξ`
+  of `Z` is regular and exactly `m` branches pass through `ξ`, each regular there, so the
+  blow-up formula of §2.2 gives the divisor `E_Z` dominating `Z` the discrepancy
+  `m − 1 − m = −1`; only the generic point of `Z` is used, and `Z` may be singular.
 - A strict normal crossing pair is divisorial log terminal. A normal crossing pair that is not
   strict need not be.
 
 **Checks.**
 - `(𝔸², V(xy))`: log canonical, with log canonical centres the two axes and the origin.
+- Codimension one: on `(ℙ¹, {0, ∞})` the stratum closure `{0}` is a log canonical centre
+  because the prime divisor `{0}` of `ℙ¹` has `ord_0(dz/z) = −1`. The blow-up of `{0}` is the
+  identity of `ℙ¹` and has no exceptional divisor, so an argument through "the exceptional
+  divisor of the blow-up of the stratum" produces no place here.
 - `(𝔸², V(y² − x³))`, the cusp, is not log canonical: after the three blow-ups that resolve
   it, the last exceptional divisor has discrepancy `−2` (multiplicities `2, 3, 6` of the total
   transform against `1, 2, 4` of the canonical divisor: `4 − 6 = −2`).
 - The nodal cubic in `ℙ²`: log canonical; the node is a log canonical centre and no
   neighbourhood of it has strict normal crossings, so the pair is not divisorial log terminal.
+- A centre that is not smooth over `k`: for `k = 𝔽_p(a)`, `X = 𝔸²_k`, `D = V(x)` and
+  `Z = V(x, y^p − a)`, a closed point with residue field `k(a^{1/p})`, the local ring at `Z` is
+  regular with parameters `x, y^p − a`, one branch passes through `Z` and the exceptional
+  divisor of the blow-up of `Z` has discrepancy `2 − 1 − 1 = 0`: `Z` is not a log canonical
+  centre. No divisor through `Z` is transverse to `D` relative to `k` (`d(y^p − a) = 0`), so an
+  argument that adds such a divisor is not available; the local estimate uses only regular
+  parameters.
 
-*Needs:* §2.2; SchemeAndStackFoundations §4.17.
+*Needs:* §1.1 (branches and strata), §2.2; SchemeAndStackFoundations §4.13 (regular local
+rings), §4.17 (for the comparison with the absolute notion).
 
 ### 2.4 Log Calabi–Yau pairs in general, and crepant birational maps
 
@@ -375,8 +524,9 @@ A birational map `g : X_1 ⇢ X_2` between log Calabi–Yau pairs in the general
 - The blow-up of a point of `U` in `(ℙ², triangle)`, with the strict transform as boundary,
   is not a log Calabi–Yau pair (`K + D = E ≠ 0`): the exceptional curve has discrepancy `1`
   for the triangle, so no log Calabi–Yau boundary on the blow-up makes the blow-down crepant.
-- Multiplication by `2` on `𝔾_m` is not birational; `z ↦ 1/z` is crepant
-  (`dz/z ↦ −dz/z`), which is why the definition allows a scalar.
+- The squaring map `z ↦ z²` on `𝔾_m` is not birational: it has degree two on function fields
+  over every field, purely inseparable in characteristic two. The inversion `z ↦ 1/z` is
+  crepant (`dz/z ↦ −dz/z`), which is why the definition allows a scalar.
 
 *Needs:* §2.1, §2.2, §2.3.
 
@@ -437,18 +587,24 @@ simplices.
 
 ### 3.2 Monomial valuations and the log canonical places
 
-For `c ∈ B_D(J)` and `w ∈ ℕ^J` with all `w_j > 0`, define the *monomial valuation* `v_{c,w}` of
+For a nonempty finite set `J`, `c ∈ B_D(J)` and `w ∈ ℕ^J` with all `w_j > 0`, define the
+*monomial valuation* `v_{c,w}` of
 `k(X)`: at the generic point `ξ` of the component `c`, the completion of the strictly henselian
 local ring of `X` at the image of `ξ` is a power series ring in the branch equations
 `(t_j)_{j ∈ J}` singled out by `ξ`, over a field, and `v_{c,w}(∑ a_α t^α)` is the minimum of
-`∑ w_j α_j` over the `α` with `a_α ≠ 0`. Prove:
+`∑ w_j α_j` over the `α` with `a_α ≠ 0`. The empty set is excluded: for `J = ∅` the same
+recipe gives the *trivial valuation* `v_0` (zero on every nonzero function, with value group
+`{0}`), which is not a discrete valuation; it is attached to the vertex `0` of `Σ(D)` and is
+named separately. Prove:
 
 - `v_{c,w}` is a well-defined discrete valuation of `k(X)`, with centre the closure of the
   stratum of `c`; `v_{σc, σw} = v_{c,w}` for `σ ∈ S_J`; `v_{c, mw} = m · v_{c,w}`; and
   `v_{c,w}` with `|J| = 1`, `w = 1` is the order of vanishing along the component of `D`.
 - Extending by faces (`w_j = 0` means forgetting the branch `j`), `(c, w) ↦ v_{c,w}` is a
   bijection from `Σ(D)(ℤ) ∖ {0}` to the set of valuations `m · v` with `v` a monomial valuation
-  with coprime weights and `m ≥ 1`.
+  with coprime weights and `m ≥ 1`; each has value group `gcd(w_j) · ℤ ≠ 0`. The vertex
+  corresponds to `v_0`, so that `Σ(D)(ℤ)` is in bijection with these valuations together with
+  the trivial one.
 - **Log canonical places.** For a normal crossing pair, the log canonical places are exactly
   the `v_{c,w}` with `w` primitive (`gcd(w_j) = 1`). Hence for a log Calabi–Yau pair with
   volume form `Ω`, the divisorial valuations `v` of `k(U)` with `v(Ω) < 0` are exactly these,
@@ -468,6 +624,11 @@ local ring of `X` at the image of `ξ` is a power series ring in the branch equa
   transform of `x = 0` (in the chart `x = x′y′`, `y = y′` the valuation has weights `(1, 1)`);
   its discrepancy is `2 − 1 − 2 = −1`. Weights `(2, 2)` give twice the first valuation: not a
   place.
+- The empty branch set: for `J = ∅` the unique weight tuple satisfies "all `w_j > 0`"
+  vacuously, the local ring is the function field and the minimum is `0` on every nonzero
+  function. Its value group is `{0}`, while that of `v_{c,w}` for `J ≠ ∅` is `gcd(w_j) · ℤ`
+  (`ℤ` for weights `(1, 1)`, `2ℤ` for `(2, 2)`): a definition admitting `J = ∅` would call the
+  trivial valuation discrete.
 - The exceptional divisor of the blow-up of a smooth point of `D = V(x) ⊂ 𝔸²` has `a = 0`:
   not a log canonical place, and not monomial at a stratum.
 - For a torus `T = N ⊗ 𝔾_m` in a smooth complete toric variety, the places are the
@@ -477,8 +638,10 @@ local ring of `X` at the image of `ξ` is a power series ring in the branch equa
 
 ### 3.3 Blow-ups of strata subdivide
 
-A *smooth stratum closure* is a smooth closed subvariety `Z ⊂ X` that is the closure of a
-stratum and is, étale locally on `X`, the intersection of `m` branches of `D`. Let
+A *smooth stratum closure* is a connected closed subscheme `Z ⊂ X`, smooth over `k`, that is
+the closure of a stratum and is, étale locally on `X`, the intersection of `m` branches of `D`.
+It is integral, and it need not be a variety in the sense of the Conventions: it may be
+connected over `k` and split into several components after an extension of `k`. Let
 `π : X′ → X` be the blow-up of such a `Z` and `D′ = π^{-1}(D)_red`. A *subdivision map* of cone
 complexes is a continuous bijection that maps each cone of the source by an injective
 `ℤ`-linear map into a cone of the target and is bijective on integral points. Prove:
@@ -488,9 +651,20 @@ complexes is a continuous bijection that maps each cone of the source by an inje
   `v_{c,w} = v_{c′,w′}` is a subdivision map: it is the star subdivision of the cones of the
   components of `D̃_m` lying over `Z` at the ray `(1, …, 1)` (de Fernex–Kollár–Xu, Paragraph 9
   and Remark 10, for strict divisors).
-- Hence `nc_to_snc` (SchemeAndStackFoundations §4.17, a composite of such blow-ups) gives a
-  subdivision map from the cone complex of a strict normal crossing pair, and
-  `dim Σ(D′) = dim Σ(D)`.
+- **Removing self-crossings.** For a connected component `c` of `D̃` let `s(c)` be the largest
+  `s` such that some point of `D̃_s` has all its `s` branches in `c`; `D` is strict exactly when
+  `s(c) = 1` for every `c`. If `s = s(c) ≥ 2`, the image `Z_c ⊂ X` of the part of `D̃_s` with
+  all branches in `c` is a closed subscheme smooth over `k`, each connected component of which
+  is a smooth stratum closure of codimension `s` (connected over `k`, not necessarily
+  geometrically connected): in étale coordinates around a point at which
+  `t` branches belong to `c`, it is empty if `t < s` and is `V(x_1, …, x_s)` if `t = s`. After
+  blowing up `Z_c`, the strict transform of `c` has `s ≤ s(c) − 1` (the strict transforms of
+  `s` branches through the centre have no common point), the new components are smooth, and
+  `s` does not increase on the other components. Hence finitely many blow-ups of smooth
+  stratum closures (induction on `∑_c (s(c) − 1)`) give a strict normal crossing pair
+  `(X′, D′)` with `X′ ∖ D′ = X ∖ D`, the composite `Σ(D′) → Σ(D)` is a subdivision map, and
+  `dim Σ(D′) = dim Σ(D)`. This is the form of `nc_to_snc` (SchemeAndStackFoundations §4.17)
+  used here: it holds for crossings relative to `k` and names its centres.
 - For a strict normal crossing pair, blowing up successively the strict transforms of the
   closures of the strata of dimension `0, 1, …, n − 2` gives a strict normal crossing pair in
   which every intersection of components is connected; its cone complex is the barycentric
@@ -499,25 +673,45 @@ complexes is a continuous bijection that maps each cone of the source by an inje
 
 **Checks.**
 - Blowing up the origin for `V(xy) ⊂ 𝔸²` divides the quadrant by the ray `(1, 1)`.
-- Blowing up the node of a nodal cubic turns the loop into a cycle of two edges.
+- Blowing up the node of a nodal cubic turns the loop into a cycle of two edges, inserting the
+  ray `(1, 1)`; here `s(c) = 2` for the single component `c = D̃` and `Z_c` is the node. The
+  closure of the stratum of codimension one is the cubic itself, which is singular: the
+  centres cannot be arbitrary closures of strata.
+- A centre that splits. Over `ℝ` let `D = V(y² − (x² + 1)²(x + 2)) ⊂ 𝔸²`. Its normalisation
+  is the affine line with coordinate `t = y/(x² + 1)`, `t² = x + 2`, which is connected. Over
+  `ℂ` the points `(i, 0)` and `(−i, 0)` are ordinary nodes (there `x + 2` is a nonzero square
+  and `x² + 1` has a simple zero), so `D` is a normal crossing divisor, `s(c) = 2` for its one
+  component, and `Z_c` is the closed point `V(x² + 1, y) ≅ Spec ℂ` of `𝔸²_ℝ`: smooth over `ℝ`
+  and connected, with two points after extension to `ℂ`, hence not geometrically integral. A
+  definition of the centres as subvarieties would exclude it, and the removal of self-crossings
+  needs it. Its blow-up has one exceptional prime divisor over `ℝ` and two over `ℂ`.
 - Blowing up a smooth point of `D` is not a blow-up of a stratum when `n ≥ 2`; with the
   reduced inverse image it adds a vertex and an edge that are not in `Σ(D)`, in agreement with
   the discrepancy `0` of §3.2.
 
-*Needs:* §3.1, §3.2; SchemeAndStackFoundations §4.11 (blow-ups), §4.17.
+*Needs:* §1.1, §3.1, §3.2; SchemeAndStackFoundations §4.11 (blow-ups and strict transforms);
+Tau Ceti `TauCeti/AlgebraicGeometry/Blowup/`.
 
 ### 3.4 Tropicalisation, and its independence of the compactification
 
 For a log Calabi–Yau pair `(X, D)` with interior `U` define `U^trop(ℝ) = Σ(D)` and
 `U^trop(ℤ) = Σ(D)(ℤ)` (Hacking–Keel, Definition 3-8, where a strict compactification is taken
-first; by §3.3 that gives the same space). The pair has *maximal boundary* if `D` has a
-zero-dimensional stratum, that is `D̃_n ≠ ∅`, that is `dim Σ(D) = n` (Hacking–Keel,
-Definition 2-3). Prove:
+first; by §3.3 that gives the same space). The pair has *maximal boundary* if `D̃_n ≠ ∅`, that
+is `dim Σ(D) = n`: some point of `X` lies on `n = dim X` branches (Hacking–Keel,
+Definition 2-3). For `n ≥ 1` this says that `D` has a zero-dimensional stratum. For `n = 0`
+the pair is `(Spec k, ∅)`, `D̃_0 = X ≠ ∅`, and it has maximal boundary although `D` has no
+stratum at all (strata have codimension at least one, §1.1). Prove:
 
 **Theorem (independence).** Let `(X, D)` and `(X′, D′)` be log Calabi–Yau pairs and
 `g : X ⇢ X′` a crepant birational map (for instance one induced by an isomorphism of
-interiors). Then there is a unique homeomorphism `g^trop : Σ(D) → Σ(D′)` with
-`v_{g^trop(c, w)} = v_{c,w} ∘ g^*` on integral points. It is positively homogeneous, bijective
+interiors). Then there is a unique positively homogeneous homeomorphism
+`g^trop : Σ(D) → Σ(D′)` (homogeneous: `g^trop(c, tw) = t · g^trop(c, w)` for every real `t > 0`,
+the scaling being that of the cone coordinates) with
+`v_{g^trop(c, w)} = v_{c,w} ∘ g^*` on nonzero integral points and `g^trop(0) = 0` (the vertex
+carries the trivial valuation, §3.2). Homogeneity is part of what is characterised: the values
+on integral points fix a homogeneous map on every point with rational coordinates, and
+continuity fixes it everywhere, whereas a homeomorphism is not determined by its values on
+integral points alone (Check below). The map is bijective
 on integral points, and piecewise linear with integral slopes: there are subdivisions of
 `Σ(D)` and `Σ(D′)` into rational polyhedral cones on which `g^trop` and its inverse are
 restrictions of `ℤ`-linear maps. Moreover `(g′ ∘ g)^trop = g′^trop ∘ g^trop`. Consequently
@@ -530,15 +724,19 @@ The route uses no factorisation theorem. (o) By §3.3 one may assume `D` and `D�
 all intersections of components connected, so that a point of `Σ(D′)` is determined by its
 coordinates `(v(D′_j))_j`. (i) By §2.4 and §3.2 both integral point sets
 are the set of pairs (log canonical place, multiplicity), which defines the bijection.
-(ii) Let `Γ` be the normalised closure of the graph of `g`, with projections `p, q`; `p` is
-the blow-up of an ideal `𝔟` of `𝒪_X`. For a component `D′_j` of `D′`,
-`q^*𝒪(−D′_j) ⊗ 𝔟^N 𝒪_Γ` is generated by its direct image `𝔠_j ⊆ 𝒪_X` for `N` large, so
-`v(D′_j) = v(𝔠_j) − N v(𝔟)` for every valuation `v` centred on `X`. (iii) For an ideal `𝔠`
-and a component `c ∈ B_D(J)`, `w ↦ v_{c,w}(𝔠)` is the minimum of finitely many linear forms
-with coefficients in `ℕ` (the exponents of the monomials occurring in generators, finitely many
-minimal ones by Dickson's lemma). So in the coordinates of a cone of `Σ(D′)`,
-`w ↦ (v_{c,w}(D′_j))_j` is a difference of two such minima in each coordinate: piecewise
-linear with integral slopes on a finite rational subdivision. (iv) The maps for `g` and
+(ii) For a component `D′_j` of `D′` choose a very ample invertible sheaf `ℳ` on the projective
+variety `X′` such that `ℳ(−D′_j)` is generated by its global sections, bases `(s_i)` of
+`H⁰(ℳ(−D′_j)) ⊆ H⁰(ℳ)` and `(t_l)` of `H⁰(ℳ)`, and put `f_i = g^*(s_i/t_0)`,
+`h_l = g^*(t_l/t_0)`, rational functions on `X`. A valuation `v` of the function field has a
+centre on the proper variety `X′`; near it the `s_i` generate `ℳ(−D′_j)` and the `t_l` generate
+`ℳ`, so `v(D′_j) = min_i v(f_i) − min_l v(h_l)`. (iii) For a nonzero rational function `f` on
+`X` and a component `c ∈ B_D(J)`, write `f = a/b` with `a, b` in the local ring at the generic
+point of the stratum of `c`; `w ↦ v_{c,w}(a)` is the minimum of finitely many linear forms
+with coefficients in `ℕ` (the exponents of the monomials occurring in the expansion of `a`,
+finitely many minimal ones by Dickson's lemma). So in the coordinates of a cone of `Σ(D′)`,
+`w ↦ (v_{c,w}(D′_j))_j` is, in each coordinate, a combination with coefficients `±1` of such
+minima (take a common denominator for the `f_i` and for the `h_l`): piecewise linear with
+integral slopes on a finite rational subdivision. (iv) The maps for `g` and
 `g^{-1}` are continuous, homogeneous and mutually inverse on integral points, hence on
 rational points, hence everywhere.
 
@@ -550,15 +748,25 @@ piecewise linear function `f^trop` on `U^trop(ℝ)` with integral slopes.
 - `ℙ²` and `ℙ¹ × ℙ¹` as compactifications of `𝔾_m²`: both cone complexes are `ℝ²`, with three
   and four cones; the identification is the identity of `N_ℝ`, linear on the common
   subdivision with rays `(1,0), (0,1), (−1,0), (0,−1), (−1,−1)`.
-- A log Calabi–Yau pair with `D = ∅` (an abelian variety, a K3 surface): `U^trop` is a point.
+- Dimension zero: `(Spec k, ∅)`, the toric pair of the torus of rank zero, has `Σ` a point of
+  dimension `0 = n`, so it has maximal boundary, in agreement with §4.2; the test "`D` has a
+  zero-dimensional stratum" would say that it has not.
+- A log Calabi–Yau pair with `D = ∅` and `n ≥ 1` (an abelian variety, a K3 surface): `U^trop`
+  is a point, of dimension `0 < n`: not maximal boundary.
   A smooth cubic in `ℙ²`: a ray, so not maximal boundary. The triangle and the nodal cubic:
   maximal boundary, `U^trop(ℝ)` homeomorphic to `ℝ²`.
 - The Cremona map of `(ℙ², triangle)` has `g^trop = −1` on `N_ℝ`: linear, not the identity.
+- Homogeneity is needed for uniqueness. For `(ℙ¹, {0, ∞})` and `g = id`, `Σ = ℝ` with integral
+  points `ℤ`. The map `x ↦ x + sin(2πx)/(4π)` has derivative `1 + cos(2πx)/2 ≥ 1/2`, so it is an
+  increasing homeomorphism of `ℝ`; it fixes every integer, hence satisfies the condition on
+  integral points and at the vertex, and it sends `1/4` to `1/4 + 1/(4π)`. It is not homogeneous
+  (it fixes `1` and moves `1/4`), and the identity is the only homogeneous candidate.
 - The transition map is not linear in general: for the mutation of §4.5 it is
   `w ↦ w − min(0, ⟨m, w⟩) v`.
 
-*Needs:* §2.4, §3.1, §3.2, §3.3; that a projective birational morphism to a variety is the
-blow-up of an ideal (SchemeAndStackFoundations §4.11).
+*Needs:* §2.1, §2.4, §3.1, §3.2, §3.3; very ample sheaves and generation by global sections on
+a projective variety (Tau Ceti `TauCeti/AlgebraicGeometry/LineBundle/Ample.lean`); the
+valuative criterion (Mathlib `AlgebraicGeometry.IsProper.eq_valuativeCriterion`).
 
 ### 3.5 Positivity
 
@@ -570,10 +778,17 @@ divisor in a projective scheme).
 **Checks.**
 - `𝔾_m^n ⊂ ℙ^n` is positive. `ℙ² ∖ (smooth cubic)` is positive.
 - A K3 surface (`D = ∅`) is not positive and not affine.
-- The interior of a cycle pair with `D` nef and `D² = 0` (Layer 8) is not positive: the
-  boundary lattice is negative semidefinite, it stays so under blow-ups and blow-downs of nodes
-  (§8.1), and every compactification is of this kind (§5.3, §6.4), so no `∑ a_i D_i` has
-  positive square.
+- The interior `U` of a cycle pair `(Y, D)` with `D` nef and `D² = 0` (Layer 8) is not
+  positive. The inputs are these. Let `(X, D′)` be a log Calabi–Yau compactification of `U`
+  and extend scalars to an algebraic closure. Then `H¹(𝒪_X) = H¹(𝒪_Y) = 0` (a birational
+  invariant of smooth projective surfaces, by the common resolution of
+  NeronModelsAndSemistableAbelianVarietiesPartII §4.0), the pair has maximal boundary (§3.4),
+  so `D′` is connected and is a cycle of rational curves (§5.3, items 2 and 3), and the two
+  cycle pairs have a common composite of corner blow-ups (§6.4). The boundary form of `D` is
+  `−∑ (t_i − t_{i+1})²`, negative semidefinite (§8.1); a corner blow-up adds to the boundary
+  lattice an orthogonal class of square `−1` (in the coordinates of total transforms), and a
+  corner blow-down passes to a sublattice; so the boundary lattice of `D′` is negative
+  semidefinite and no `∑ a_i D′_i` has positive square, while an ample class has.
 
 *Needs:* §2.1; ampleness (Tau Ceti `TauCeti/AlgebraicGeometry/LineBundle/Ample.lean`).
 
@@ -585,7 +800,7 @@ The dual complexes and cone complexes of `(ℙ^n, simplex)`, of the nodal cubic 
 
 ### Dependencies
 
-Layers 1 and 2; SchemeAndStackFoundations §4.11, §4.17.
+Layers 1 and 2; SchemeAndStackFoundations §4.11; Tau Ceti blow-ups and ample line bundles.
 
 ## Layer 4: blow-ups, toric pairs and cluster varieties
 
@@ -593,11 +808,17 @@ Layers 1 and 2; SchemeAndStackFoundations §4.11, §4.17.
 
 Let `(X, D)` be a log Calabi–Yau pair. Prove:
 
-- **Stratum blow-up.** For a smooth stratum closure `Z` of codimension `m` (§3.3), with
+- **Stratum blow-up.** For a smooth stratum closure `Z` of codimension `m ≥ 2` (§3.3), with
   `π : X′ → X` the blow-up, `E` the exceptional divisor and `D′ = π^{-1}(D)_red = π^*D − (m − 1)E`:
   `(X′, D′)` is a log Calabi–Yau pair with the same interior and `π^*Ω` as volume form;
   `Pic(X′) = π^*Pic(X) ⊕ ℤ[E]`, `K_{X′} = π^*K_X + (m − 1)E`; the cone complex is subdivided as
-  in §3.3.
+  in §3.3. Here `Z` is connected and smooth over `k`, so `E`, a projective bundle over `Z`, is a
+  prime divisor: there is one exceptional generator for each connected component of the centre.
+  After an extension `k′` of `k` over which `Z` splits into `e` components, the Picard group of
+  `X′_{k′}` gains `e` summands. For `m = 1` the centre is a Cartier divisor, `π` is an
+  isomorphism (Tau Ceti
+  `Scheme.IdealSheafData.isIso_blowupToBase_iff`), and nothing changes: the Picard group gains
+  no summand.
 - **Non-toric blow-up.** Let `Z ⊂ X` be a smooth closed subvariety of codimension two such
   that étale locally on `X` there are coordinates with `D = V(x_1 ⋯ x_r)` and
   `Z = V(x_1, x_{r+1})`, `r < n` (so `Z` lies in one branch of `D` and is transverse to the
@@ -616,19 +837,42 @@ Let `(X, D)` be a log Calabi–Yau pair. Prove:
   affine line; its `ℓ`-adic Euler characteristic is `1`, not `0`.
 - Blowing up a point of `U`: `K + D̃ = E`, not a log Calabi–Yau pair (the centre is in no
   branch).
+- `(ℙ¹, {0, ∞})` and the stratum `{0}`, of codimension `m = 1`: the blow-up is the identity and
+  the Picard rank stays `1`; the direct sum formula of the case `m ≥ 2` would give `2`. For a
+  vertex of the triangle (`m = 2`) the rank goes from `1` to `2`.
+- A centre that splits (§3.3): blowing up the closed point `V(x² + 1, y)` of a real surface
+  adds one exceptional prime divisor, a projective line over `ℂ`, and one generator of the
+  Picard group over `ℝ`; over `ℂ` the centre is two points and two generators are added.
 
 *Needs:* §2.1, §3.3; SchemeAndStackFoundations §4.11; Tau Ceti
-`Scheme.IdealSheafData.blowupToBase`, `Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase`.
+`Scheme.IdealSheafData.blowupToBase`, `Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase`,
+`Scheme.IdealSheafData.isIso_blowupToBase_iff`.
 
 ### 4.2 Toric pairs
 
-Let `N` be a lattice, `M` its dual, `Φ` a complete regular fan in `N_ℝ`, `X_Φ` its toric variety
-over `k` (Tau Ceti `TauCeti.Toric.Fan.algebraicRealization`) with torus `T = N ⊗ 𝔾_m`, and
-`D = X_Φ ∖ T` with its reduced structure, the *toric boundary*. Prove:
+Let `N` be a lattice, `M` its dual, `Φ` a complete regular fan in `N_ℝ`, and `X_Φ` its toric
+variety over `k`: the scheme `X_{Φ,k}` of ShimuraCompactifications §0.16
+(`TauCeti.Toric.finiteFanScheme` with coefficient ring `k`), glued from the charts
+`Spec k[σ^∨ ∩ M]`, with torus `T = N ⊗ 𝔾_m`, and `D = X_Φ ∖ T` with its reduced structure, the
+*toric boundary* (ShimuraCompactifications §0.18). It is smooth over `k` because `Φ` is regular,
+proper because `Φ` is complete (§0.17 there), and a variety with prime invariant divisors by
+AnalyticToricGeometryPartII §0.1 (gap:toric-field-fibres). Tau Ceti's
+`TauCeti.Toric.Fan.algebraicRealization` has complex coefficients (its charts are monoid
+algebras over `ℂ`); it is the case `k = ℂ`, by `finiteFanScheme_complex` of
+ShimuraCompactifications §0.16, and is not the carrier over a general field. Prove:
 
 - `(X_Φ, D)` is a strict normal crossing pair; its components `D_ρ` are the closures of the
   codimension-one orbits, indexed by the rays, and `D_{ρ_1} ∩ … ∩ D_{ρ_m}` is nonempty exactly
-  when the rays span a cone of `Φ`, and is then irreducible.
+  when the rays span a cone of `Φ`, and is then irreducible. Route, over every field: on the
+  chart of a cone `σ` the regular coordinates of ShimuraCompactifications §0.10 identify the
+  chart with `Spec k[x_1, …, x_r, y_1^{±1}, …, y_{n−r}^{±1}]`, the `x_i` indexed by the rays of
+  `σ`; `D_ρ` meets the chart exactly when `ρ` is a ray of `σ`, where it is `V(x_ρ)`; and by
+  §0.12 there the intersection of the components indexed by a set `J` of rays of `σ` is
+  `V(x_j : j ∈ J)`, smooth, irreducible and nonempty. A point of `D_{ρ_1} ∩ … ∩ D_{ρ_m}` lies in
+  some chart, so the `ρ_i` are rays of one regular cone and span a face of it; and the
+  intersection is covered by its irreducible traces on the charts of the cones containing that
+  face `τ`, each of which contains its trace on the chart of `τ` (the gluing along faces of
+  §0.16), so it is irreducible.
 - `m ⊗ 1 ↦ d(z^m)/z^m` is an isomorphism `M ⊗_ℤ 𝒪_X ≅ Ω¹_X(log D)`; hence
   `Ω^p_X(log D) ≅ Λ^p M ⊗ 𝒪_X` and `H⁰(X_Φ, Ω^p(log D)) = Λ^p M ⊗_ℤ k`
   (Hacking–Keel, §3.1).
@@ -649,13 +893,25 @@ over `k` (Tau Ceti `TauCeti.Toric.Fan.algebraicRealization`) with torus `T = N �
 - A complete regular fan that is not projective gives a proper normal crossing pair with
   `ω(D) ≅ 𝒪` that is not a log Calabi–Yau pair in the sense of §2.1; the statements on forms
   and on the cone complex hold for it.
+- The coefficient field matters for the carrier: for the ray `ℝ_{≥0}` and `k = 𝔽₂` the chart
+  is `Spec 𝔽₂[t]`, of characteristic two, while the chart of the complex realisation is
+  `Spec ℂ[t]`. On `ℙ¹` over `𝔽₂` the residues `1` and `−1` of `dz/z` coincide, and are still
+  the pairings of `dz/z` with the two ray generators `±1`.
 - `ℙ²`: three rays `(1, 0), (0, 1), (−1, −1)`, `Σ(D) = ℝ²`, three maximal cones: maximal
   boundary.
+- Intersections over a field that is not `ℂ`: on the chart `Spec 𝔽₂[x, y]` of the first
+  quadrant the two ray divisors meet in `Spec 𝔽₂[x, y]/(x, y) = Spec 𝔽₂`, the closed orbit of
+  the two-dimensional cone. The opposite boundary divisors of the square fan (`ℙ¹ × ℙ¹`), of
+  rays `(1, 0)` and `(−1, 0)`, lie in no common chart and are disjoint.
+- The torus of rank zero (`N = 0`, the fan `{0}`): `X_Φ = Spec k`, `D = ∅`, and the pair has
+  maximal boundary in the sense of §3.4 (`D̃_0 ≠ ∅`).
 
-*Needs:* §1.2, §1.3, §3.1, §3.2; Tau Ceti `TauCeti.Toric.Fan`,
-`TauCeti.Toric.Fan.algebraicRealization` and the orbit–cone correspondence of
-`TauCeti/Geometry/Toric/Algebraic/`; AnalyticToricGeometryPartII §0.1 (invariant divisors, the
-divisor of a character).
+*Needs:* §1.2, §1.3, §3.1, §3.2; Tau Ceti `TauCeti.Toric.Fan`; ShimuraCompactifications §0.10
+(regular coordinates on a chart), §0.12 (the ideals of intersections of boundary components),
+§0.16 (the toric scheme over `k` and its gluing along faces), §0.17 (properness), §0.18 (the
+boundary in regular charts); AnalyticToricGeometryPartII §0.1 (invariant divisors, the divisor
+of a character; gap:toric-field-fibres); for `k = ℂ`, Tau Ceti
+`TauCeti.Toric.Fan.algebraicRealization`.
 
 ### 4.3 Toric models
 
@@ -666,17 +922,39 @@ composite of non-toric blow-ups (§4.1), each centred in the strict transform of
 
 - `f` restricts to an isomorphism `f^{-1}(T) → T`, so a toric model gives an open embedding
   `T ↪ U`; the complement of `T` in `U` is the union of the sets `E_i ∖ D` of §4.1.
-- The strict transform of a toric divisor `D̄_ρ` contains an open subset isomorphic to its open
-  orbit `T_ρ`, and every centre meets it.
+- The strict transform of a toric divisor `D̄_ρ` maps isomorphically to `D̄_ρ` over its open
+  orbit `T_ρ`, so it contains an open subset identified with `T_ρ`. In dimension two every
+  centre is a point of such an open subset. In dimension at least three a centre need not meet
+  it: a later centre may lie entirely over a deeper toric stratum (Check below), and no
+  statement about a centre is drawn from its trace on `T_ρ` unless the centre is assumed to
+  meet `T_ρ`.
 - `B_D ≅ B_{D̄}`: `U^trop(ℝ) = N_ℝ` as a cone complex, and `U` has maximal boundary.
 
 **Checks.**
-- `ℙ²` with a line and a transverse conic: blow up one of the two nodes, then the node of the
-  new boundary on the exceptional curve and the conic; the strict transform of the tangent
-  line to the conic at the first point is a `(−1)`-curve meeting the boundary once, and
-  contracting it gives the toric surface `F_2` with its boundary (Hacking–Keel, Example 2-9).
-  Here `e(Y ∖ D) = 12 − 9 − 2 = 1` (§6.2), corresponding to one blow-up at a smooth boundary point.
+- `(ℙ², L + C)` with `L` a line of class `h` and `C` a transverse conic of class `2h` meeting
+  `L` in two `k`-rational points. Let
+  `E_1, E_2` be the total exceptional classes of two corner blow-ups, the first at a
+  `k`-rational point of
+  `L ∩ C` and the second at the point where the first exceptional curve meets the strict
+  transform of `C` (a `k`-rational point again). The boundary classes are `h − E_1`, `2h − E_1 − E_2`, `E_2`, `E_1 − E_2`,
+  of squares `0, 2, −1, −2`. The class `τ = h − E_1 − E_2` has `τ² = −1` and meets them in
+  `0, 0, 1, 0`; it is the class of an interior `(−1)`-curve (the strict transform of the
+  tangent line to `C` at the first centre). Contracting it raises the square of `E_2` to `0`,
+  and the squares `(0, 2, 0, −2)` are those of the boundary of `F_2` (Hacking–Keel,
+  Example 2-9, over `ℂ`). `e(U) = 12 − 9 − 2 = 1` (§6.2), corresponding to one blow-up at a smooth boundary point.
+  Rationality of the centre is used: over `ℝ`, the conic `X² + Y² = Z²` meets the line `Z = 0`
+  transversally in one closed point of degree two, and the exceptional curve of its blow-up has
+  square `−2` and the strict transform of the line square `1 − 2 = −1`, not `0` (the
+  degree-two centre of §4.1).
 - A toric pair is a toric model of its own torus, with no blow-up.
+- A centre that misses the open orbit. In `(ℙ¹)³` with coordinates `x, y, z` and the toric
+  boundary, blow up first `Z_1 = {x = 0, z = 1}`, with exceptional divisor `E_1`. The strict
+  transform of `D_y = {y = 0}` is `D_y` blown up at the point `(x, z) = (0, 1)`, with
+  exceptional curve `F = E_1 ∩ D̃_y ≅ ℙ¹`. In the chart `x = (z − 1)u` the boundary near `F` is
+  `V(uy)` and `F = V(y, z − 1)`, so `F` lies in the single branch `y = 0` and is transverse to
+  the other branch: it is an admissible second centre. Its image in `D_y` is the point
+  `(0, 1)`, which lies in `D_x ∩ D_y`, outside the open orbit of `D_y`, so `F` does not meet
+  the open subset `T_ρ` of `D̃_y`.
 
 *Needs:* §4.1, §4.2.
 
@@ -690,22 +968,36 @@ section of `Ω¹_Z(log Z′)`. The route: in coordinates `σ = dx_1/x_1 ∧ β +
 along `F`; in both charts of the blow-up `π^*σ` has a simple pole along `E` with residue the
 pullback of `β|_Z` under the smooth surjection `E → Z`, and no hypothesis on `k` is used.
 
-A log Calabi–Yau variety `U` of even dimension is a *cluster variety* if it has a toric model
-and a 2-form `σ` on `U` with `σ^{n/2}` nowhere vanishing that is logarithmic on one, hence by
-§1.4 on every, proper normal crossing compactification (Hacking–Keel, Definition 3-1). Prove:
+For a locally free sheaf `ℰ` of even rank `n`, the *Pfaffian* is the map `Pf : Λ²ℰ → Λⁿℰ`,
+`Pf(∑_{i<j} a_{ij} e_i ∧ e_j) = pf(a) · e_1 ∧ … ∧ e_n` in a local basis; a section `σ` of
+`Λ²ℰ` is *nondegenerate* at a point if the alternating form it defines on the dual of the fibre
+is nondegenerate, equivalently `Pf(σ)` does not vanish there, and `σ^{n/2} = (n/2)! · Pf(σ)`.
 
-- `σ^{n/2}` is a nonzero multiple of the volume form.
+A log Calabi–Yau variety `U` of even dimension is a *cluster variety* if it has a toric model
+and a 2-form `σ` on `U`, nondegenerate at every point of `U`, that is logarithmic on one, hence
+by §1.4 on every, proper normal crossing compactification (Hacking–Keel, Definition 3-1, over
+`ℂ`, where nondegeneracy is the same as `σ^{n/2}` being nowhere zero). Prove:
+
+- `Pf(σ)` is a nonzero multiple of the volume form, and `σ^{n/2} = (n/2)! · Pf(σ)`; so
+  `σ^{n/2}` is nowhere vanishing when `char k = 0` or `char k > n/2`, and is zero otherwise.
 - For a toric model `f`, `σ = f^*σ̄` for a unique `σ̄ ∈ Λ²M ⊗ k`, and `σ̄` is a nondegenerate
   alternating form on `N ⊗ k`.
 - **Centres.** Assume `char k = 0` and `k` algebraically closed. Let `Z` be a centre of the
-  toric model, lying in the strict transform of `D̄_ρ` with primitive generator `v`. Then
-  `σ̄(v, −) = ν · m` for a primitive `m ∈ v^⊥ ⊂ M` and `ν ∈ k^×`, and `Z ∩ T_ρ` is the
-  hypersurface `{z^m = λ}` of the open orbit for some `λ ∈ k^×` (Hacking–Keel, §3.1 and §3.3).
-  Route: by the residue criterion the invariant 1-form `σ̄(v, −)`, nonzero because `σ̄` is
-  nondegenerate and `v` is primitive, vanishes on the irreducible hypersurface `Z ∩ T_ρ`,
-  which is therefore a translate of a subtorus of codimension one.
-- Conversely a composite of non-toric blow-ups of a projective toric pair with centres of this
-  form, for a nondegenerate `σ̄`, is a toric model of a cluster variety.
+  toric model, lying in the strict transform of `D̄_ρ` with primitive generator `v`, and assume
+  that `Z` meets the open subset `T_ρ` of that strict transform (§4.3; automatic in dimension
+  two). Then `σ̄(v, −) = ν · m` for a primitive `m ∈ v^⊥ ⊂ M` and `ν ∈ k^×`, and `Z ∩ T_ρ` is
+  the hypersurface `{z^m = λ}` of the open orbit for some `λ ∈ k^×` (Hacking–Keel, §3.1 and
+  §3.3). Route: `Z ∩ T_ρ` is then a nonempty open subset of `Z`, an irreducible hypersurface
+  of `T_ρ`, near whose generic point the earlier blow-ups are isomorphisms on the strict
+  transform of `D̄_ρ`; by the residue criterion the invariant 1-form `σ̄(v, −)`, nonzero because
+  `σ̄` is nondegenerate and `v` is primitive, vanishes on it, and it is therefore a translate of
+  a subtorus of codimension one. Nothing is claimed about a centre that does not meet `T_ρ`.
+- Conversely, over any field, let `σ̄ ∈ Λ²M ⊗ k` be nondegenerate and let `f` be a composite of
+  non-toric blow-ups of a projective toric pair such that every centre, lying in the strict
+  transform of some `D̄_ρ`, meets `T_ρ`, and does so in a hypersurface `{z^m = λ}` with
+  `σ̄(v, −) ∈ k^× · m`. Then `f^*σ̄` is
+  logarithmic (residue criterion) and nondegenerate on the interior (`Pf(f^*σ̄)` is a nonzero
+  multiple of the volume form), so `f` is a toric model of a cluster variety.
 
 **Checks.**
 - `X = 𝔸¹_x × 𝔾_m`, `D = V(x)`, `σ = dx/x ∧ dy/y`, `Z` the point `(0, λ)`:
@@ -715,9 +1007,21 @@ and a 2-form `σ` on `U` with `σ^{n/2}` nowhere vanishing that is logarithmic o
 - `X = 𝔸¹_x × 𝔾_m²`, `σ = dx/x ∧ dy_1/y_1 + dy_1/y_1 ∧ dy_2/y_2`, `Z = V(x, y_2 − 1)`:
   `Res_F σ = dy_1/y_1` does not vanish on `Z`, and `π^*σ` has a pole along `E`. With
   `Z = V(x, y_1 − 1)` it lifts.
+- The hypothesis that a centre meets the open orbit is used. In dimension four, with
+  `σ̄ = dlog x ∧ dlog z + dlog y ∧ dlog w` on `(ℙ¹)⁴`, the first centre `{x = 0, z = 1}` is of
+  the stated form (`σ̄(v_x, −) = dlog z`), and `F = E_1 ∩ D̃_y` is an admissible second centre
+  that does not meet the open orbit of `D_y`, as in §4.3. The residue of the pulled back form
+  along `D̃_y` is `dlog w`, which does not vanish on `F` (a `ℙ¹`-bundle over the curve
+  `{x = y = 0, z = 1}` with coordinate `w`), so the form does not lift over the blow-up of `F`;
+  the description by a hypersurface `{z^m = λ}` of `T_ρ` has no meaning for `F`.
 - Characteristic zero is needed for the description of the centres: in characteristic `p`,
   on `𝔾_m²` the form `dy_2/y_2` vanishes on the curve `y_2 = y_1^p + 1`, which is not a
   translate of a subtorus.
+- Nondegeneracy is not the nonvanishing of a wedge power: on the split torus of dimension four
+  in characteristic two, `σ = dlog x_1 ∧ dlog x_2 + dlog x_3 ∧ dlog x_4` has alternating matrix
+  of determinant `1` and `Pf(σ) = dlog x_1 ∧ dlog x_2 ∧ dlog x_3 ∧ dlog x_4`, while
+  `σ² = 2 Pf(σ) = 0`. The torus with this form is a cluster variety (the toric model with no
+  blow-up); a definition by `σ^{n/2}` would exclude it.
 
 *Needs:* §1.3, §1.4, §4.1, §4.2, §4.3.
 
@@ -753,24 +1057,33 @@ fan `{0, ℝ_{≥0}v, ℝ_{≥0}(−v)}`, a `ℙ¹`-bundle over the torus `(N/�
 ### Examples
 
 The toric model of `ℙ²` minus a line and a conic; the interior of `(ℙ², triangle)` blown up at
-one interior point of a side, covered by two tori glued by one mutation.
+one interior point of a side: two tori glued by one mutation cover it except for one reduced
+point. With `x` a local equation of the side and `h = 1 + c z_2` vanishing at the centre, the
+chart `h = x s` of the blow-up has the exceptional curve `x = 0` and the strict transform
+`s = 0` of the line `h = 0`; the first torus is the complement of `x = 0`, the second the
+complement of `s = 0`, and the point `x = s = 0` (the set `W` of §4.5, here `Spec k`) lies in
+the interior and in neither.
 
 ### Dependencies
 
-Layers 1 to 3; Tau Ceti toric varieties and blow-ups; AnalyticToricGeometryPartII §0.1;
-ClusterAlgebras §3.3; SchemeAndStackFoundations §4.11.
+Layers 1 to 3; Tau Ceti fans and blow-ups; ShimuraCompactifications §0.10, §0.12,
+§0.16–§0.18; AnalyticToricGeometryPartII §0.1; ClusterAlgebras §3.3; SchemeAndStackFoundations
+§4.11.
 
 ## Layer 5: surfaces: contraction, minimal rational surfaces, and the boundary of a log Calabi–Yau surface
 
 ### 5.1 Contraction of exceptional curves
 
 An *exceptional curve of the first kind* on a noetherian scheme `X` is an effective Cartier
-divisor `E ≅ ℙ¹_κ`, `κ` a field, whose normal sheaf has degree `−1`. Prove the **contraction
-theorem** (Stacks, Lemma 54.16.9 (0C2N); Liedtke, Theorem 4.2): if `X` is projective over a
-noetherian scheme `S` and `E` lies in a fibre, there is a morphism `b : X → X′` with `X′`
-projective over `S`, `b(E)` a closed point `x` at which `X′` is regular of dimension two, and
-`b` the blow-up of `X′` at `x`; `b` is unique up to unique isomorphism. For a smooth projective
-surface `Y` over `k` and a `(−1)`-curve `C`:
+divisor `E ≅ ℙ¹_κ`, `κ` a field, whose normal sheaf has degree `−1`. The **contraction
+theorem** is `globalExceptionalContraction` of EllipticKTheory §6.5 (Stacks, Lemma 54.16.9
+(0C2N); Liedtke, Theorem 4.2, for smooth surfaces): if `X` is projective over a noetherian
+scheme `S` and `E` lies in a fibre, there is a morphism `b : X → X′` with `X′` projective over
+`S`, `b(E)` a closed point `x` at which `X′` is regular of dimension two, `b` the blow-up of
+`X′` at `x` and an isomorphism away from `E`. It is imported, not proved again. Prove that `b`
+is unique up to unique isomorphism (`X′` is the topological quotient of `X` by `E` with the
+structure sheaf `b_*𝒪_X`, because `𝒪_{X′} = b_*𝒪_X` for the blow-up of a regular point), and,
+for a smooth projective surface `Y` over `k` and a `(−1)`-curve `C`:
 
 - `C` is an exceptional curve of the first kind, the contraction `Y′` is a smooth projective
   surface, `x ∈ Y′(k)`, `Pic(Y) = b^*Pic(Y′) ⊕ ℤ[C]`, `K_Y = b^*K_{Y′} + C`,
@@ -785,18 +1098,38 @@ surface `Y` over `k` and a `(−1)`-curve `C`:
   kind, and its contraction is singular (an ordinary double point).
 - On `ℙ²` blown up at two points the strict transform of the line through them is a
   `(−1)`-curve, and contracting it gives `ℙ¹ × ℙ¹`: `K² = 7 + 1 = 8`.
+- The imported theorem and the surface case agree on the arithmetic example of the supplier:
+  the exceptional `ℙ¹_{𝔽₂}` of the blow-up of `Spec ℤ[t]` at `(2, t)` is contracted back to
+  that regular point.
 
-*Needs:* SchemeAndStackFoundations §4.11, §5.9; Tau Ceti blow-ups;
+*Needs:* EllipticKTheory §6.5 (`globalExceptionalContraction`); SchemeAndStackFoundations
+§4.11, §5.9; Tau Ceti blow-ups;
 NeronModelsAndSemistableAbelianVarietiesPartII §4.0 (Picard group and canonical class of a point
 blow-up).
 
 ### 5.2 Minimal rational surfaces
 
-Let `k` be algebraically closed. The *Hirzebruch surface* is `F_N = ℙ(𝒪 ⊕ 𝒪(N)) → ℙ¹`,
+Let `k` be algebraically closed. Prove the **Picard lattice of a rational surface**: for a
+smooth projective rational surface `Y` over `k`, `Pic(Y)` is a free abelian group of finite
+rank on which the intersection form is unimodular of signature `(1, rank − 1)`, and
+`rank Pic(Y) + K_Y² = 10`. Route: by the common resolution of
+NeronModelsAndSemistableAbelianVarietiesPartII §4.0 there is a surface `Z` that is a composite
+of point blow-ups of both `Y` and `ℙ²`; each point blow-up adds an orthogonal summand generated
+by a class of square `−1`, raises the rank by one and lowers `K²` by one (the Picard and
+intersection comparison of §4.0); `ℙ²` has rank `1`, form `(1)` and `K² = 9`; and
+`Pic(Z) = Pic(Y) ⊕ ⟨−1⟩^a` makes `Pic(Y)` free, nondegenerate and of discriminant `±1`. No
+fibration is used: the statement is needed in §8.1 before the anticanonical pencil of §8.2 is
+constructed, and holds for the surfaces of §8.2 that carry no such pencil.
+
+The *Hirzebruch surface* is `F_N = ℙ(𝒪 ⊕ 𝒪(N)) → ℙ¹`,
 `N ≥ 0`. Prove: `Pic(F_N) = ℤσ_0 ⊕ ℤf` with `σ_0² = −N`, `f² = 0`, `σ_0 · f = 1`,
 `K = −2σ_0 − (N + 2)f`, `K² = 8`; `F_N` is a toric surface with boundary self-intersections
-`(−N, 0, N, 0)`; an integral curve of class `σ_0 + af` exists exactly for `a = 0` and `a ≥ N`;
-`F_1` is the blow-up of `ℙ²` at a point.
+`(−N, 0, N, 0)`; an integral curve of class `σ_0 + af` exists if and only if `a = 0` or `a ≥ N`.
+`F_1` is the blow-up of `ℙ²` at a `k`-rational point: this identification is GroebnerGeometry
+§6.2 (the relative Proj of the symmetric algebra of `𝒪 ⊕ 𝒪(1)` over `ℙ¹`, which is the bundle
+above for `N = 1`, identified with the blow-up of a point of the plane) and is imported; under
+it `σ_0` is the exceptional curve `E` and `f = h − E` is the class of the strict transform of a
+line through the centre.
 
 Prove the **classification** (Liedtke, Theorem 4.5 (2)): a smooth projective rational surface
 over `k` without `(−1)`-curves is isomorphic to `ℙ²` or to `F_N` with `N ≠ 1`. The route has two
@@ -814,8 +1147,8 @@ steps, for a surface `Y` without `(−1)`-curves with `H¹(𝒪_Y) = 0` and `H�
    sought; if `K² > 0` and all members of `|−K|` are integral, `−K` is nef, and for `G ∈ |H + nK|`
    with `n` maximal either a component has `K · C < 0` or the Hodge index theorem forces
    `G = 0`; if this happens for every very ample `H` then `Pic(Y) ⊗ ℚ = ℚK`, so
-   `Pic(Y) = ℤA` with `A² = 1` and `K = −3A` (the Picard lattice of a rational surface is
-   unimodular of rank `10 − K²`), and a member of `|A|` is integral of arithmetic genus
+   `Pic(Y) = ℤA` with `A² = 1` and `K = −3A` (by the Picard lattice of a rational surface,
+   above: unimodular of rank `10 − K²`), and a member of `|A|` is integral of arithmetic genus
    `1 + ½(A² + K · A) = 0`, with `h⁰(A) ≥ 1 + ½(1 + 3) = 3`.
 2. *From the curve to the surface.* Take `C` with `m = C²` minimal. Then `h⁰(𝒪(C)) = m + 2`
    and `|C|` has no base point. If `m ≥ 2` a member singular at a general point exists, its
@@ -830,13 +1163,28 @@ steps, for a surface `Y` without `(−1)`-curves with `H¹(𝒪_Y) = 0` and `H�
 - `ℙ²`: lines, `m = 1`. `ℙ¹ × ℙ¹ = F_0`: `m = 0` for both rulings. `F_2`: `m = 0` for the
   fibre; the section `σ_0 + 2f` has square `2`, and the minimal `m` is `0`.
 - `F_1` contains the `(−1)`-curve `σ_0`: excluded by the hypothesis, not by the argument.
-- A K3 surface has `H⁰(ω^{⊗2}) ≠ 0` and no smooth rational curve of nonnegative square; an
-  Enriques surface has `H¹(𝒪) = 0` and `H⁰(ω^{⊗2}) ≠ 0`: step 1 uses both vanishings.
+  Under the imported identification with the blow-up of the plane, `E² = −1`,
+  `(h − E)² = 1 − 1 = 0` and `E · (h − E) = 1`: the values of `σ_0², f², σ_0 · f` for `N = 1`.
+- A K3 surface has `H⁰(ω^{⊗2}) ≠ 0` and no smooth rational curve of nonnegative square; a
+  classical Enriques surface (`h¹(𝒪) = p_g = 0`: every Enriques surface when `char k ≠ 2`) has
+  `H¹(𝒪) = 0` and `h⁰(ω^{⊗2}) = 1`: step 1 uses both vanishings. In characteristic two the
+  non-classical Enriques surfaces have `h¹(𝒪) = p_g = 1` (Liedtke, Definition 7.5) and fail
+  the first hypothesis as well.
+- The Picard lattice: `ℙ²` has `1 + 9 = 10`, its blow-up at a point `2 + 8 = 10`, `F_N` has
+  `2 + 8 = 10`. For `ℙ²` blown up at nine points of a nodal cubic that are not the base points
+  of a pencil, `h⁰(𝒪(D)) = 1`, so `|D|` is not a pencil, and the lattice is still unimodular
+  of rank `10`. The surface may still carry a genus-one fibration: if the nine points are
+  chosen so that the normal bundle `𝒪_D(D)` has order two in `Pic⁰(D) = k^×` (`char k ≠ 2`;
+  eight general points and the ninth prescribed by §6.1), then `h⁰(𝒪(D)) = 1` and
+  `h⁰(𝒪(2D)) = 2` (from `0 → 𝒪(D) → 𝒪(2D) → 𝒪_D(2D) ≅ 𝒪_D → 0` with `H¹(𝒪(D)) = 0`), and
+  `|2D|` is a pencil of curves of arithmetic genus one with the double fibre `2D`, a Halphen
+  pencil of index two. Rank and determinant are the same in both cases, `10` and `−1`.
 
 *Needs:* §5.1; SchemeAndStackFoundations §5.9, §5.10 (adjunction, Riemann–Roch, Hodge index);
 NeronModelsAndSemistableAbelianVarietiesPartII §4.0 (common resolution, factorisation of a
-birational morphism into point blow-ups, `H^i(𝒪) = 0`, the Picard lattice of a blow-up), §4.5
-(rank and unimodularity of the Picard lattice of a rational surface).
+birational morphism into point blow-ups, `H^i(𝒪) = 0`, the Picard lattice of a blow-up);
+GroebnerGeometry §6.2 (`F_1` as the blow-up of the plane at a point);
+`TauCeti.IntegralLattice.IsUnimodular`.
 
 ### 5.3 The boundary of a log Calabi–Yau surface
 
@@ -856,7 +1204,7 @@ Let `(Y, D)` be a log Calabi–Yau pair of dimension two over an algebraically c
    curves.
 4. If `D` has a node, then `H¹(Y, 𝒪_Y) = 0`; hence `Y` is rational and `D` is a single cycle
    (Gross–Hacking–Keel, Mirror symmetry I, Definition 1.1, where rationality is a hypothesis).
-   Route: `Y` is birational to `C × ℙ¹` with `g(C) = h¹(𝒪_Y)` (Enriques' ruledness theorem); if
+   Route: `Y` is birational to `C × ℙ¹` with `g(C) = h¹(𝒪_Y)` (gap:enriques-ruledness); if
    `g(C) ≥ 1` the map to `C` is a morphism with general fibre `f ≅ ℙ¹`, `f² = 0`,
    `D · f = −K · f = 2`, every rational component of `D` lies in a fibre, a fibre is a tree of
    rational curves and contains no cycle, so the cycle component cannot exist.
@@ -875,7 +1223,7 @@ that rests on the ruledness theorem, and nothing below uses item 4: cycle pairs 
   and not normal crossings: outside the definition.
 
 *Needs:* §2.1, §3.4; SchemeAndStackFoundations §2.20, §5.10 (adjunction);
-NeronModelsAndSemistableAbelianVarietiesPartII §6.1; for item 4, the ruledness theorem in the supplier contracts below.
+NeronModelsAndSemistableAbelianVarietiesPartII §6.1; for item 4, gap:enriques-ruledness.
 
 ### Examples
 
@@ -884,8 +1232,8 @@ The contraction of the line through two blown-up points; the list of §6.3 as an
 
 ### Dependencies
 
-Layers 2 and 3; SchemeAndStackFoundations §2.20, §4.11, §5.9, §5.10;
-NeronModelsAndSemistableAbelianVarietiesPartII §4.0, §4.5, §6.1.
+Layers 2 and 3; EllipticKTheory §6.5; SchemeAndStackFoundations §2.20, §4.11, §5.9, §5.10;
+NeronModelsAndSemistableAbelianVarietiesPartII §4.0, §6.1; GroebnerGeometry §6.2.
 
 ## Layer 6: cycle pairs
 
@@ -905,16 +1253,48 @@ the Conventions) (Gross–Hacking–Keel, Mirror symmetry I, Definition 1.1; Fri
   `λ` by `λ^{-1}` (Gross–Hacking–Keel, Moduli, Lemma 2.1 (1); Friedman, Lemma 1.6). Route: a
   change of the trivialisations `σ_i` by constants `c_i` multiplies the `i`-th ratio by
   `c_{i+1}/c_i`, and the ratios classify the gluing.
-- For `p, q` in the smooth part of `D_i` and `z` a coordinate on `D_i` with `z = 0` at the
-  incoming and `z = ∞` at the outgoing point, `λ(𝒪_D(q − p)) = z(p)/z(q)`.
+- For `k`-rational points `p, q` of the smooth part of `D_i` and `z` a coordinate on `D_i` with
+  `z = 0` at the incoming and `z = ∞` at the outgoing point, `λ(𝒪_D(q − p)) = z(p)/z(q)`.
+  Route: on `D̃_i` the section `σ_i = (z − z(p))/(z − z(q))` trivialises the pullback, with
+  value `z(p)/z(q)` at `a_i` and `1` at `b_i`, and `σ_j = 1` for `j ≠ i`.
+- More generally let `A = ∑_p m_p [p]` be a divisor supported at closed points of the smooth
+  part of `D`, with `∑_{p ∈ D_i} m_p [κ(p) : k] = 0` for every `i` (so that `𝒪_D(A)` lies in
+  `Pic⁰(D)`), and let `z_i` be the coordinate of `D_i` as above. Then
+  `λ(𝒪_D(A)) = ∏_p Norm_{κ(p)/k}(z_{i(p)}(p))^{−m_p}`, where `i(p)` is the component through
+  `p` and `z_{i(p)}(p) ∈ κ(p)^×` is the value at `p`. Route: with `P_p ∈ k[z_i]` the monic
+  minimal polynomial of `z_i(p)`, of degree `[κ(p) : k]`, the function
+  `σ_i = ∏_{p ∈ D_i} P_p^{−m_p}` has divisor `−A` on `D̃_i`, value `1` at `b_i` (degree zero,
+  monic factors) and value `∏ P_p(0)^{−m_p}` at `a_i`; and
+  `P_p(0) = (−1)^{[κ(p) : k]} Norm(z_i(p))`, the signs cancelling because the degree is zero.
+  Without the degree condition on each component `λ` is not defined on `𝒪_D(A)`.
 - A line bundle in `Pic⁰(D)` with a nonzero section is trivial.
 
+In the formula for `λ` the `i`-th factor belongs to the node `ν_i` with its two branch points
+`b_i ∈ D̃_i` and `a_{i+1} ∈ D̃_{i+1}`; for `n ≤ 2` the pair of components `(D_i, D_{i+1})` does
+not determine a node, and the branch points are part of the data of the orientation.
+
 **Checks.**
-- `p` at `z = 1`, `q` at `z = 2`: `λ = 1/2`; with the reversed orientation the coordinate is
-  `1/z` and `λ = 2`. This is the value `λ^{-1}` of Friedman's Lemma 1.6 for `q` at `λ`.
+- Over a field of characteristic different from two (so that `z = 2` is not the incoming
+  point): `p` at `z = 1`, `q` at `z = 2` give `λ = 1/2`; with the reversed orientation the
+  coordinate is `1/z` and `λ = 2`. This is the value `λ^{-1}` of Friedman's Lemma 1.6 for `q`
+  at `λ`.
+- `n = 2`: for a unit `u ∈ k^×` glue the trivial bundles on `D̃_1` and `D̃_2` so that
+  `σ_2(a_2) = u σ_1(b_1)` at `ν_1` and `σ_1(a_1) = σ_2(b_2)` at `ν_2`; then `λ = u · 1 = u`, and
+  for the other orientation, which exchanges the roles of `a_i` and `b_i`, `λ = 1/u`. Over `ℚ`
+  with `u = 2` the two values are `2` and `1/2`, which differ. The gluing constant must be a
+  unit: in characteristic two multiplication by `2` is zero on the fibre at the node and
+  identifies nothing. A formula that evaluates at "the point
+  `D_1 ∩ D_2`" has no meaning here (there are two such points), and one that uses the same
+  node for both factors gives `(σ_2/σ_1)(σ_1/σ_2) = 1` for every line bundle.
 - `n = 1`: for the nodal cubic the two points over the node are incoming and outgoing, and
   `Pic⁰ ≅ k^×` as for every `n`; a cuspidal cubic has `Pic⁰ ≅ 𝔾_a` and is not a cycle.
 - `𝒪_D(p − p)` is trivial and `λ = 1`.
+- Points that are not rational, over `ℝ`: for `q = V(z² + 1)` and `p = V(z² + 4)` on one
+  component, both of degree two, `σ = (z² + 4)/(z² + 1)` has the values `4` at the incoming and
+  `1` at the outgoing point, and the norms are `1` and `4`: `λ(𝒪_D(q − p)) = 1^{−1} · 4 = 4`.
+  For `q = V(z² + 1)` and `p` the rational point `z = 1` the divisor `q − p` has degree `1` on
+  its component, `𝒪_D(q − p)` is not in `Pic⁰(D)` and no value is assigned; the expression
+  `z(p)/z(q)` would not even lie in `k`.
 
 *Needs:* §5.3; Tau Ceti `TauCeti/RingTheory/Node` (nodes and their branches).
 
@@ -923,9 +1303,7 @@ the Conventions) (Gross–Hacking–Keel, Mirror symmetry I, Definition 1.1; Fri
 For a cycle pair `(Y, D)`: a *corner blow-up* is the blow-up of a node of `D` with the reduced
 inverse image as boundary (the stratum blow-up of §4.1); an *interior blow-up* is the blow-up
 of a `k`-point of the smooth part of `D` with the strict transform as boundary (the non-toric
-blow-up of §4.1). Write `e(U)` for the compactly supported ℓ-adic Euler characteristic
-of the geometric interior with `ℓ` invertible in `k`. For a complex pair this agrees with the
-compactly supported topological Euler characteristic. Prove:
+blow-up of §4.1). Prove:
 
 - Both operations give cycle pairs, with the induced orientation. A corner blow-up at
   `D_i ∩ D_{i+1}` inserts a component of square `−1` between them, lowers `D_i²` and `D_{i+1}²`
@@ -937,10 +1315,10 @@ compactly supported topological Euler characteristic. Prove:
   `D_i` that is a `(−1)`-curve can be contracted when `n ≥ 2`, and `(Y, D)` is a corner blow-up
   of the result.
 - Corner blow-ups and interior blow-ups at distinct centres commute.
-- `K_Y² = D²`. After base change to an algebraic closure, `e(Y) = 2 + rank Pic(Y) = 12 − D²`
-  by the blow-up formulas and the minimal rational surfaces in §5.2. Normalising the cycle
-  gives `e(D) = 2n − n = n`, including the self-node case. Hence `e(U) = 12 − D² − n`
-  and the geometric Picard rank is `10 − D² = e(U) + n − 2`.
+- `K_Y² = D²`. After base change to an algebraic closure, §5.2 and the effect of a point
+  blow-up give `e(Y) = 2 + rank Pic(Y) = 12 − D²`. The normalisation of `D` has `n`
+  projective lines and identifies two points per node, so `e(D) = 2n − n = n`. Additivity
+  gives `e(U) = 12 − D² − n` and the geometric Picard rank is `e(U) + n − 2`.
 
 **Checks.**
 - `(ℙ², triangle)`: `12 − 9 − 3 = 0`. `(ℙ¹ × ℙ¹, square)`: `12 − 8 − 4 = 0`.
@@ -949,14 +1327,14 @@ compactly supported topological Euler characteristic. Prove:
   `D² = 5 − 1 + 4 = 8 = 9 − 1` and `e(U) = 12 − 8 − 2 = 2`.
 - A cycle with all `D_i² = −2` and `n ≥ 3` has `D² = 0` and `e(U) = 12 − n`.
 
-*Needs:* §4.1, §5.1, §5.2, §6.1; NeronModelsAndSemistableAbelianVarietiesPartII §4.5;
-EtaleCohomologyFoundations (compact-support localisation and Euler characteristic).
+*Needs:* §4.1, §5.1, §5.2 (the Picard lattice of a rational surface), §6.1;
+EtaleCohomologyFoundations §F.2.5 (compact supports) and §F.6 (Euler characteristics).
 
 ### 6.3 Minimal pairs
 
 Let `k` be algebraically closed. Prove (Friedman, Theorem 2.4): a cycle pair `(Y, D)` in which
 `Y` has no `(−1)`-curve is exactly one of the following, listed with the sequence of
-self-intersections and `e(U)`.
+self-intersections and the Euler characteristic of the interior.
 
 - `Y = ℙ²`: three lines in general position, `(1, 1, 1)`, `e(U) = 0`; a line and a transverse
   conic, `(1, 4)`, `e(U) = 1`; an irreducible nodal cubic, `(9)`, `e(U) = 2`.
@@ -1009,7 +1387,9 @@ linear on each cone, with `ψ_i(v_{i−1}) = (1, 0)`, `ψ_i(v_i) = (0, 1)`,
   both, compatibly with the isomorphism. Route: the components of `D_2` are log canonical
   places of `(Y_1, D_1)` (§2.4), hence monomial at nodes (§3.2); after the corresponding
   corner blow-ups of `Y_1` the birational map to `Y_2` contracts no divisor of `Y_2`, so it is
-  a morphism, a composite of point blow-ups, crepant, hence of corner blow-ups.
+  a morphism, a composite of point blow-ups (after extension to an algebraic closure, by
+  NeronModelsAndSemistableAbelianVarietiesPartII §4.0), crepant, hence of blow-ups of nodes;
+  the nodes of a split cycle are rational, so the factorisation is defined over `k`.
 
 **Checks.**
 - Witness of the chart: `(1, 0) + (−1, −D_i²) = −D_i² · (0, 1)`, the relation
@@ -1023,7 +1403,8 @@ linear on each cone, with `ψ_i(v_{i−1}) = (1, 0)`, `ψ_i(v_i) = (0, 1)`,
 - A corner blow-up between `v_i` and `v_{i+1}` inserts `v_i + v_{i+1}`, and the new component
   has square `−1`: `ψ(v_i) + ψ(v_{i+1}) = 1 · ψ(v_i + v_{i+1})`.
 
-*Needs:* §3.1 to §3.4, §4.2, §6.2.
+*Needs:* §3.1 to §3.4, §4.2, §6.2; NeronModelsAndSemistableAbelianVarietiesPartII §4.0
+(factorisation of a birational morphism into point blow-ups).
 
 ### 6.5 Toric models of cycle pairs
 
@@ -1039,13 +1420,17 @@ smooth projective toric surface with its boundary that restricts to an isomorphi
   Moduli, Lemma 1.3; Friedman, Lemma 2.12; Hacking–Keel, Proposition 2-10). Route: the
   statement passes from the contraction of an interior `(−1)`-curve to the pair (§6.2,
   commutation) and between a pair and a corner blow-up (§6.4, common corner blow-ups), which
-  reduces it to the list of §6.3, where it is checked case by case: for the nodal cubic blow
-  up the node and then the two new nodes; the strict transforms of the two tangent lines at
-  the node are interior `(−1)`-curves, and contracting them gives squares `(3, 0, −3, 0)`, the
-  boundary of `F_3`.
+  reduces it to the list of §6.3, where it is checked case by case. For `(ℙ², nodal cubic)`:
+  let `E_0` be the total exceptional class of the corner blow-up at the node and `E_+`, `E_−`
+  those of the corner blow-ups at the two nodes it creates. The boundary classes
+  `3h − 2E_0 − E_+ − E_−`, `E_+`, `E_0 − E_+ − E_−`, `E_−` have squares `(3, −1, −3, −1)`. The
+  classes `h − E_0 − E_+` and `h − E_0 − E_−` have square `−1` and mutual product `1 − 1 = 0`,
+  each meets the boundary only in `E_+`, respectively `E_−`, once, and they are the classes of
+  disjoint interior `(−1)`-curves (the strict transforms of the lines tangent to the two
+  branches at the node). Contracting them gives squares `(3, 0, −3, 0)`, the boundary of `F_3`.
 
-- Over an algebraically closed field `e(U) ≥ 0`, with equality exactly for toric pairs.
-  The number `e(U)` counts interior blow-ups in every toric model of every
+- **Euler characteristic.** Over an algebraically closed field `e(U) ≥ 0`, with equality exactly for
+  toric pairs, and `e(U)` is the number of interior blow-ups in every toric model of every
   composite of corner blow-ups (Friedman, Lemma 2.7).
 - Over an algebraically closed field, the interior of a cycle pair is a cluster variety in the
   sense of §4.4, with `σ` the volume form (Hacking–Keel, Example 3-3).
@@ -1077,7 +1462,8 @@ Layers 3 to 5.
 
 ## Layer 7: the orthogonal complement of the boundary, periods and Torelli theorems
 
-Throughout this layer `(Ȳ, D̄)` is a smooth complete split toric surface over a field `k` with
+Throughout this layer `(Ȳ, D̄)` is a smooth complete split toric surface over a field `k` (the
+toric scheme of §4.2 for a complete regular fan in a lattice `N` of rank two) with
 rays `u_1, …, u_n` numbered counterclockwise (Conventions), and
 `π : (Y, D) → (Ȳ, D̄)` is a composite of `m ≥ 0` interior blow-ups, infinitely near centres
 allowed. `p_i ∈ D̄` is the image of the `i`-th centre, `j(i)` the index of the component
@@ -1086,35 +1472,53 @@ containing it, `E_i` the total exceptional class, `v_i = u_{j(i)}`, and
 
 ### 7.1 Divisors on a toric surface
 
-Prove the following integral identities over any field:
+The presentation `Pic(Ȳ) = ℤ^n / M`, the boundary divisors modulo the divisors
+`∑_j ⟨ℓ, u_j⟩ D̄_j` of characters, is AnalyticToricGeometryPartII §0.6 (with §0.1 for the
+divisor of a character); it is imported, over every field, and identifies the Picard groups for
+all coefficient fields. Prove the following over any field and with integer coefficients:
 
-- `Pic(Ȳ) = ℤ^n / M`, the boundary divisors modulo the divisors `∑_j ⟨ℓ, u_j⟩ D̄_j` of
-  characters; `u_{j−1} + u_{j+1} = c_j u_j` for integers `c_j`, `D̄_j² = −c_j`, and distinct
+- `u_{j−1} + u_{j+1} = c_j u_j` for integers `c_j`, `D̄_j² = −c_j`, and distinct
   components meet transversally in one rational point when adjacent and not at all otherwise.
 - The *degree sequence* `0 → Pic(Ȳ) → ℤ^n → N → 0`, `H ↦ (H · D̄_j)_j`,
   `(s_j) ↦ ∑ s_j u_j`, is exact.
 - The *area identity*: `H² = ∑_{j<k} s_j s_k det(u_j, u_k)` for `s_j = H · D̄_j`, the sum over
-  a linear order obtained by cutting the cyclic order at any place.
+  a linear order obtained by cutting the cyclic order at any place. Route (for classes of any
+  sign, with indices modulo `n`): write `H = ∑ a_j D̄_j` and put
+  `z_j = a_{j+1} u_j − a_j u_{j+1} ∈ N`. The first item gives
+  `s_j = a_{j−1} + a_{j+1} − c_j a_j`, hence `z_j − z_{j−1} = s_j u_j` and
+  `det(z_{j−1}, u_j) = a_j det(u_{j−1}, u_j) = a_j`. For the cut `1, …, n`,
+  `∑_{j<k} s_j u_j = z_{k−1} − z_0`, so the sum is
+  `∑_k s_k det(z_{k−1} − z_0, u_k) = ∑_k s_k a_k − det(z_0, ∑_k s_k u_k) = ∑_k s_k a_k = H²`,
+  the last determinant vanishing by the degree sequence. Listing the components in the
+  opposite (clockwise) cyclic order replaces every `det(u_j, u_k)` by `det(u_k, u_j)` and the
+  sum by `−H²`.
 - `−K_Ȳ = ∑ D̄_j`.
 
 **Checks.**
 - `ℙ²`, `u = (1,0), (0,1), (−1,−1)`, `H` a line, `s = (1, 1, 1)`:
-  `det(u_1,u_2) + det(u_1,u_3) + det(u_2,u_3) = 1 − 1 + 1 = 1 = H²`.
+  `det(u_1,u_2) + det(u_1,u_3) + det(u_2,u_3) = 1 − 1 + 1 = 1 = H²`. In the route, `H = D̄_1`
+  has `a = (1, 0, 0)`, `z_0 = z_3 = u_3`, `z_1 = −u_2`, `z_2 = 0`, and `∑ s_k a_k = s_1 = 1`.
+  In the clockwise order `(u_3, u_2, u_1)` the sum is `−1 + 1 − 1 = −1`: a sign mistake here
+  would turn the form of §7.2 into its negative.
 - `ℙ¹ × ℙ¹`, `u = (1,0), (0,1), (−1,0), (0,−1)`, `H = 𝒪(a, b)`, `s = (b, a, b, a)`: the sum
   is `ab − ab + ab + ab = 2ab`.
-- Cutting the cycle elsewhere changes the sum by `−2 s_1 det(u_1, ∑_{k>1} s_k u_k)`, which is
-  `0` because `∑ s_k u_k = 0`; for a vector `s` not in the kernel of `ℤ^n → N` the sum depends
-  on the cut.
+- Moving the first index to the end changes the sum by `−2 s_1 det(u_1, ∑_k s_k u_k)`, which is
+  `0` when `∑ s_k u_k = 0`: this is the compatibility that makes the sum independent of the
+  cut. On the triangle, `s = (1, 1, 0)` has `∑ s_k u_k = u_1 + u_2 ≠ 0`, and the cuts
+  `(u_1, u_2, u_3)` and `(u_2, u_3, u_1)` give `det(u_1, u_2) = 1` and `det(u_2, u_1) = −1`.
+  The condition is sufficient and not necessary: `s = (1, 0, 0)` has `∑ s_k u_k = u_1 ≠ 0` and
+  every cut gives `0`.
+- The presentation on the triangle: `ℤ³` modulo `(1, 0, −1)` and `(0, 1, −1)`, free of rank
+  one, the same group as the imported one.
 
-*Needs:* §4.2; Tau Ceti `TauCeti/Geometry/Toric/Algebraic/`; AnalyticToricGeometryPartII §0.1;
+*Needs:* §4.2; AnalyticToricGeometryPartII §0.1, §0.6; ShimuraCompactifications §0.16, §0.18;
 SchemeAndStackFoundations §5.9.
 
 ### 7.2 Toric coordinates on the orthogonal complement of the boundary
 
 Put `D^⊥ = {κ ∈ Pic(Y) : κ · D_j = 0 for all j}` and define the *ordered form* on `ℤ^m`, for a
 linear order of the indices: `b(e_i, e_l) = det(v_i, v_l)` for `i < l`, `1` for `i = l`, `0`
-for `i > l`. For the identification with `D^⊥` over `ℂ`, see Mizuno, Proposition 3.8.
-Prove:
+for `i > l`. Prove:
 
 - `Pic(Y) = π^*Pic(Ȳ) ⊕ ⊕_i ℤE_i`, with `E_i · E_l = −δ_{il}`, `π^*H · E_i = 0`,
   `π^*H · π^*H′ = H · H′`, `D_j = π^*D̄_j − ∑_{j(i)=j} E_i` and `−K_Y = D`.
@@ -1144,8 +1548,10 @@ Prove:
 - A sequence on a line (`v_i = ±u`) has `ε = 0` while `ker V` has rank `m − 1`: the spanning
   hypothesis is needed for `ker ε = ker V`.
 - With infinitely near centres, the strict transform of the first exceptional curve is
-  `E_1 − E_2`, of square `−2`, and `κ · (E_1 − E_2) = x_1 − x_2 ≠ x_1`: coordinates taken with
-  the coordinates use total exceptional classes.
+  `E_1 − E_2`, of square `−2`. For `x = (1, −1)`, `κ = Φ^{-1}(x) = E_2 − E_1` has
+  `κ · E_1 = 1 = x_1` and `κ · (E_1 − E_2) = x_1 − x_2 = 2`: coordinates taken with strict
+  transforms give different coordinates from the total exceptional classes. (For a class with `x_2 = 0`, the zero class for
+  instance, the two coordinates coincide.)
 
 *Needs:* §5.1, §6.2, §7.1; NeronModelsAndSemistableAbelianVarietiesPartII §4.0;
 `TauCeti.IntegralLattice`.
@@ -1164,9 +1570,33 @@ point* `φ_{(X,C)} : C^⊥ → k^×`, `L ↦ λ(L|_C)` (Gross–Hacking–Keel, 
   `φ_{(X′,C′)}(f^*L) = φ_{(X,C)}(L)`. Route: `Pic(X′) = f^*Pic(X) ⊕ ℤF` for one blow-up, and
   a class `f^*L + tF` orthogonal to the new boundary has `t = 0`; on the cycle, the blow-up
   inserts a `ℙ¹` at a node and the product of the two new gluing ratios is the old one.
-- Two composites of corner blow-ups of the same pair have a common one (§6.4), the comparison
-  `f_2^* (f_1^*)^{-1}` does not depend on it, and the comparisons of three models satisfy the
-  cocycle condition.
+- **Common refinement, with no hypothesis on the pair.** Two composites
+  `f_1 : X_1 → X`, `f_2 : X_2 → X` of blow-ups of nodes have a common one: a surface `X_3` with
+  morphisms `g_i : X_3 → X_i`, each a composite of blow-ups of nodes, and
+  `f_1 ∘ g_1 = f_2 ∘ g_2`. The refinement theorem of §6.4 is stated for cycle pairs and is not
+  what is used: `(X, C)` need not be anticanonical (Check below). The argument is local at
+  the nodes and uses only that `(X, C)` is a normal crossing pair. (i) By §3.3 each `f_i`
+  induces at every node `ν` a subdivision of the quadrant `ℝ²_{≥0}` of weights at `ν` (§3.2)
+  into cones spanned by integral vectors of determinant one, whose rays other than the two
+  axes are the weights of the monomial valuations of the exceptional curves over `ν`.
+  (ii) Two such subdivisions `Σ_1, Σ_2` of the quadrant have a common refinement by the union
+  of their rays, and inserting further rays gives a subdivision `Σ_3` refining both, with all
+  cones of determinant one. (iii) A subdivision with cones of determinant one that refines
+  another one is obtained from it by successively inserting the sum of two adjacent
+  generators (inside each cone of the coarser subdivision, the generator of the finer one of
+  least coordinate sum is the sum of the two generators of the cone; induct), and inserting
+  the sum of adjacent generators is the blow-up of the corresponding node (§3.3). So `Σ_3`,
+  taken at every node, defines `X_3 → X_1` and `X_3 → X_2`. (iv) The two composites
+  `X_3 → X` have the same exceptional valuations, so the birational map between them over `X`
+  contracts no curve in either direction and is an isomorphism (§5.1, with the common
+  resolution of a birational map of surfaces by point blow-ups and the factorisation of its
+  two projections, NeronModelsAndSemistableAbelianVarietiesPartII §4.0, applied over an
+  algebraic closure of `k`; whether a rational map is a morphism is not changed by the
+  extension); the same argument
+  shows that a composite of blow-ups of nodes is determined up to a unique isomorphism over
+  `X` by its subdivisions. Consequently the comparison `f_2^* (f_1^*)^{-1}` computed on a
+  common model does not depend on the model, and the comparisons of three models satisfy the
+  cocycle condition (compare all three on a common refinement of the three).
 - If `B ⊂ X` is a curve disjoint from `C` then `φ([B]) = 1`; in particular `φ(α) = 1` for the
   class `α` of a `(−2)`-curve disjoint from `C` (Friedman, Lemma 4.7; Looijenga, Chapter I,
   Proposition (5.2)).
@@ -1177,8 +1607,21 @@ point* `φ_{(X,C)} : C^⊥ → k^×`, `L ↦ λ(L|_C)` (Gross–Hacking–Keel, 
 - The blow-up of a self-node (`n = 1`): the new cycle has two components meeting twice, and
   the same formula holds with the two branches of the node in the role of two components.
 - `φ` of the trivial class is `1`; reversing the orientation inverts `φ`.
+- A pair outside the domain of §6.4. Blow up a point of `ℙ²` off a nodal cubic `C`. The
+  strict transform is still an oriented split nodal cycle, and `K_X + C = E` for the
+  exceptional curve `E`, of degree `E² = −1` on `E`: the pair is not a cycle pair, and the
+  common refinement and the invariance of the period hold for it.
+- A common refinement. At one node let `f_1` create the ray `(2, 1)` and `f_2` the ray
+  `(1, 2)`: the subdivisions are `(1,0), (2,1), (1,1), (0,1)` and `(1,0), (1,1), (1,2), (0,1)`.
+  Their union `(1,0), (2,1), (1,1), (1,2), (0,1)` has adjacent determinants
+  `1, 2 − 1, 2 − 1, 1`, all equal to `1`, and is obtained from the first by inserting
+  `(1,2) = (1,1) + (0,1)` and from the second by inserting `(2,1) = (1,0) + (1,1)`: one more
+  corner blow-up of each model.
 
-*Needs:* §6.1, §6.4; SchemeAndStackFoundations §5.9.
+*Needs:* §3.2, §3.3 (monomial valuations and the subdivision induced by a blow-up of a node,
+for any normal crossing pair), §5.1, §6.1; SchemeAndStackFoundations §5.9;
+NeronModelsAndSemistableAbelianVarietiesPartII §4.0 (common resolution and factorisation of
+birational morphisms, for the uniqueness in the common refinement).
 
 ### 7.4 The period in toric coordinates
 
@@ -1191,7 +1634,8 @@ Prove, with the restriction convention of §6.1 (Gross–Hacking–Keel, Moduli,
   repeated centres.
 - `φ_Y(Φ^{-1}x) = λ(𝒪_Ȳ(H_x)|_{D̄} ⊗ 𝒪_{D̄}(−∑ x_i p_i))` for `x ∈ ker V`.
 - **Product formula.** `φ_Y(Φ^{-1}x) = ∏_i (−1/t_i)^{x_i}`. Route: `𝒪_Ȳ(H)` has the
-  generator `z^{μ_j}` on the chart of the cone `(u_j, u_{j+1})`, and on `D̄_j` the two
+  generator `z^{μ_j}` on the chart of the cone `(u_j, u_{j+1})` (the character frames of
+  AnalyticToricGeometryPartII §0.5), and on `D̄_j` the two
   generators differ by `χ_j^{s_j}`, `s_j = H · D̄_j`; a nowhere vanishing section of the
   restriction to `D̄_j` is `c_j ∏_{j(i)=j} (1 − χ_j/t_i)^{x_i}` in the frame at the outgoing
   point, with value `c_j` there and `c_j ∏ (−1/t_i)^{x_i}` in the frame at the incoming point
@@ -1216,7 +1660,8 @@ Prove, with the restriction convention of §6.1 (Gross–Hacking–Keel, Moduli,
 - With the coordinate `z_j = 1/χ_j` that vanishes at the incoming point the formula reads
   `∏ (−z_{j(i)}(p_i))^{x_i}`.
 
-*Needs:* §6.1, §7.1, §7.2, §7.3.
+*Needs:* §6.1, §7.1, §7.2, §7.3; AnalyticToricGeometryPartII §0.5 (character frames of an
+invariant line bundle).
 
 ### 7.5 Families with prescribed centres and prescribed periods
 
@@ -1225,41 +1670,166 @@ Fix the fan, the map `j : {1, …, m} → {1, …, n}` and the order of the blow
 Prove (Gross–Hacking–Keel, Moduli, Proposition 2.9 and Construction 5.7; Friedman, Theorem
 3.17):
 
+- **Blow-up of a section.** Let `T` be a scheme, `S → T` smooth and separated of relative
+  dimension two and `p : T → S` a section; since `S → T` is separated, `p` is a closed
+  immersion, with ideal `ℐ_p`. Then the blow-up `Bl_p S` is smooth over `T`, its
+  exceptional divisor is a `ℙ¹`-bundle over `T`, and for every morphism `T′ → T`, flat or not,
+  `Bl_p S ×_T T′ = Bl_{p′}(S ×_T T′)` for the pulled back section `p′`. Route: locally
+  `ℐ_p = (x, y)` for relative étale coordinates, the quotients `𝒪_S/ℐ_p^N` are free over `𝒪_T`
+  on the monomials of degree `< N`, so `ℐ_p^N ⊗ 𝒪_{T′} = ℐ_{p′}^N` and the Rees algebra
+  commutes with base change; the charts are `𝒪_S[v]/(y − xv)` and `𝒪_S[u]/(x − uy)`. The
+  comparison of Tau Ceti (`TauCeti/AlgebraicGeometry/Blowup/BaseChange.lean`) assumes a flat
+  base change and does not cover the passage to a closed fibre.
 - There is a smooth projective morphism `𝒴 → B` with a relative effective Cartier divisor
   `𝒟 ≅ B × D̄`, obtained from `B × Ȳ` by blowing up successively the tautological sections
   (each on the strict transform of the boundary, so that coinciding centres are allowed); its
   fibre over `t` is the composite of interior blow-ups with centres `t`, and its formation
-  commutes with base change.
+  commutes with every base change (blow-up of a section).
 - `Pic(𝒴) = Pic(Ȳ) ⊕ ℤ^m` restricts isomorphically to the Picard group of every fibre, and
   identifies all the lattices `D^⊥` with `ker V`.
-- The period of the fibre over `t` is `x ↦ ∏ (−1/t_i)^{x_i}`: the period map
-  `B → Hom(ker V, 𝔾_m)` is a surjective homomorphism of tori followed by a translation, and
-  its geometric fibres are the orbits of `T` on geometric points. The subgroup scheme of `T`
-  fixing the centres is diagonalizable with character group `N/V(ℤ^m)`, with `T` written in
-  the boundary coordinates of §7.4. Every character `ker V → k^×` is the period of a
-  `k`-point because `ker V` is a direct summand of `ℤ^m`.
-- Two fibres are isomorphic as cycle pairs, compatibly with the classes `E_i` and
-  `π^*Pic(Ȳ)`, if and only if their centre tuples belong to the same `T(k)`-orbit. When they exist, the
-  isomorphisms form a torsor under `Hom(N/V(ℤ^m), 𝔾_m)(k)`. Over an algebraically closed
-  field, equality of periods is equivalent to belonging to the same orbit
-  (Gross–Hacking–Keel, Moduli, Proposition 2.6 and Corollary 2.10).
+- The period of the fibre over `t` is `x ↦ ∏ (−1/t_i)^{x_i}`. The torus `T = Hom(M, 𝔾_m)` acts
+  on `B = Hom(ℤ^m, 𝔾_m)` through the homomorphism `T → B` dual to `e_i ↦ m_{j(i)}`, that is, to
+  `V` followed by the isomorphism `N ≅ M`, `u ↦ det(u, −)`. Its image is the torus
+  `T_V = Hom(V(ℤ^m), 𝔾_m) ⊆ B` and its kernel is the diagonalisable group scheme
+  `Δ_V = Hom(N/V(ℤ^m), 𝔾_m)`, the stabiliser of every point of `B`; `Δ_V` is not reduced when
+  `char k` divides the order of the torsion of `N/V(ℤ^m)`. The period map
+  `B → Hom(ker V, 𝔾_m)` is a surjective homomorphism of tori with kernel `T_V`, followed by a
+  translation; so its fibres are the orbits of `T_V`, which are the orbits of `T` over an
+  algebraically closed field. Every character `ker V → k^×` is the period of a fibre over a
+  `k`-point, and the `k`-points with a given period form a torsor under
+  `T_V(k) = Hom(V(ℤ^m), k^×)` (the sequence `0 → ker V → ℤ^m → V(ℤ^m) → 0` splits).
+- **Marked isomorphisms.** Two fibres over `t, t′ ∈ B(k)` are isomorphic as cycle pairs,
+  compatibly with the classes `E_i` and `π^*Pic(Ȳ)`, if and only if `t′ = τ · t` for some
+  `τ ∈ T(k)`, and the isomorphisms then form a torsor under `Δ_V(k) = Hom(N/V(ℤ^m), k^×)`
+  (Gross–Hacking–Keel, Moduli, Proposition 2.6 and Corollary 2.10, over `ℂ`). Route: a marked
+  isomorphism commutes with the contractions defined by `π^*H` for `H` very ample on `Ȳ`, so
+  it descends to an automorphism of `Ȳ` that preserves every boundary component and carries
+  the `i`-th centre to the `i`-th centre; such an automorphism is the action of an element of
+  `T(k)`, because it induces on the cocharacter lattice a linear map fixing every ray.
+- **Rational orbits.** The `T(k)`-orbits in a `T_V(k)`-orbit are a torsor under the cokernel of
+  `T(k) → T_V(k)`, which is `Ext¹_ℤ(N/V(ℤ^m), k^×)`: the product of the groups
+  `k^×/(k^×)^d` over the elementary divisors `d > 1` of `V`. So two fibres over `k`-points with
+  the same period are isomorphic over a finite extension of `k`, and are isomorphic over `k`
+  for all `t, t′` exactly when this group vanishes: for instance when `k` is algebraically
+  closed (of any characteristic, `k^×` being divisible), or when `V(ℤ^m)` is saturated in `N`.
+- **Relative contraction.** Let `T` be a noetherian scheme, `g : 𝒲 → T` smooth and projective
+  of relative dimension two, and `F ⊂ 𝒲` a relative effective Cartier divisor that is a
+  `ℙ¹`-bundle over `T` and has self-intersection `−1` in every fibre. Then there are a smooth
+  projective `g′ : 𝒲′ → T` of relative dimension two, a section `q` of `g′` and a `T`-morphism
+  `b : 𝒲 → 𝒲′` that identifies `𝒲` with the blow-up of `q` and `F` with its exceptional
+  divisor; `(𝒲′, q, b)` is unique up to unique isomorphism and its formation commutes with
+  every base change. The contraction theorem of §5.1 does not give this: it contracts a curve
+  contained in one fibre, and `F` has dimension `dim T + 1` and dominates `T`. Route, Zariski
+  locally on `T` (the results glue by uniqueness): take `H` relatively very ample, let
+  `a = H · F_t > 0`, locally constant, and `L = H + aF`. For `N` large and `0 ≤ l ≤ Na` the
+  sheaf `H^N(lF)` has vanishing higher cohomology on every fibre and is generated by its
+  sections on every fibre: this holds for `l = 0` by relative Serre vanishing, and the step
+  from `l − 1` to `l` is the sequence `0 → H^N((l − 1)F) → H^N(lF) → H^N(lF)|_F → 0`, whose
+  third term is `𝒪_{ℙ¹}(Na − l)` on a fibre, of nonnegative degree. So `g_*L^N` is locally free
+  and commutes with every base change (JacobianChallenge §C.2), `L^N` is generated relative to
+  `T`, and `L` has degree `0` on `F_t` and positive degree on every other curve of a fibre
+  (`H · C > 0`, `F · C ≥ 0`). Fix such an `N`, let `T = Spec R`, and put
+  `A = R ⊕ ⊕_{k ≥ 1} A_k` with `A_k = H⁰(𝒲, L^{kN})`, a graded `R`-algebra whose pieces are
+  finite projective `R`-modules, and `𝒲′ = Proj A` (the relative Proj of
+  SchemeAndStackFoundations §0.3 and StableReduction §2.5). Four properties of `𝒲′` are
+  needed, and cohomology and base change alone gives none of them. *Finite generation and
+  projectivity:* the sections of `L^N` define a `T`-morphism `φ : 𝒲 → ℙ(A_1)` with
+  `φ^*𝒪(1) = L^N`; let `𝒲 → 𝒲″ → ℙ(A_1)` be its Stein factorisation, `c : 𝒲 → 𝒲″` with
+  `c_*𝒪_𝒲 = 𝒪_{𝒲″}` and `𝒲″` finite over `ℙ(A_1)`, and `M` the pullback of `𝒪(1)` to `𝒲″`,
+  ample, with `c^*M = L^N`. By the projection formula `A_k = H⁰(𝒲″, M^k)`, so `A` is, in
+  positive degrees, the module of twisted sections of the coherent sheaf `φ_*𝒪_𝒲` on
+  `ℙ(A_1)`, which is finitely generated over `Sym_R A_1`; hence `A` is a finitely generated
+  `R`-algebra, and `Proj A = 𝒲″` is projective over `T`, with `b = c`. *Flatness:* `𝒲′` is
+  covered by the affine opens `D_+(s)`, `s ∈ A_k`, `k ≥ 1`, whose rings
+  `A_{(s)} = colim_j A_{jk}` (transition maps multiplication by `s`) are filtered colimits of
+  flat `R`-modules, hence flat. *Base change:* for every `R → R′`, flat or not,
+  `A ⊗_R R′` is the algebra of the base-changed family, piece by piece (cohomology and base
+  change for `L^{kN}`), and `Proj(A ⊗_R R′) = Proj(A) ×_R R′` with no flatness or finiteness
+  hypothesis (SchemeAndStackFoundations §0.3; StableReduction §2.5); so the formation of
+  `𝒲′` commutes with every base change, and its fibre at `t` is
+  `Proj ⊕_k H⁰(𝒲_t, L_t^{kN})`. *Fibres:* on a fibre `L_t` is the pullback of
+  an ample class from the contraction of `F_t` (§5.1: `Pic(𝒲_t) = b_t^*Pic ⊕ ℤF_t` and
+  `L_t · F_t = 0`; ampleness by Nakai–Moishezon), and `b_{t*}𝒪 = 𝒪`, so the section ring of
+  `L_t^N` is that of the ample class and `𝒲′_t` is that contraction. So `𝒲′` is projective
+  and flat over `T` with smooth fibres, hence smooth. *The section:* that `b` maps each fibre of
+  `g_F : F → T` to a point does not suffice, because the factorisation must hold on the scheme
+  `F`, nilpotents of `T` included. It is the rigidity of contractions
+  (AlgebraicModuliForArithmeticGeometryPartII §3.2) applied over `T` to the contraction
+  `g_F : F → T` and the `T`-morphism `b|_F : F → 𝒲′`: `g_F` is proper with
+  `g_{F*}𝒪_F = 𝒪_T` (a `ℙ¹`-bundle), `𝒲′` is proper over `T`, and the only integral curves in
+  the fibres of `g_F` are the lines `F_t`, which `b` maps to points because `b^*M = L^N` has
+  degree zero on them and `M` is ample. So there is a unique `T`-morphism `q : T → 𝒲′`, a
+  section of `g′`, with `b|_F = q ∘ g_F` as morphisms of schemes. (A direct route: `L^N|_F` is
+  the pullback of the line bundle `𝒩 = g_{F*}(L^N|_F)` of `T`, so the surjection
+  `A_1 ⊗ 𝒪_F → L^N|_F` defining `φ|_F` is the pullback of a surjection `A_1 ⊗ 𝒪_T → 𝒩`, a
+  section `ψ` of `ℙ(A_1)`; and a `T`-morphism from `F` to the finite `T`-scheme
+  `𝒲″ ×_{ℙ(A_1), ψ} T = Spec 𝒜` is an algebra map `𝒜 → g_{F*}𝒪_F = 𝒪_T`, that is, a section
+  followed by `g_F`.) *The blow-up:* since `F` lies in `b^{-1}(q(T))` as a scheme, the image
+  `𝒥` of `b^*ℐ_q → 𝒪_𝒲` is contained in `𝒪(−F)`. The formation of `ℐ_q` and of `𝒪(−F)`
+  commutes with restriction to a fibre (`q(T)` and `F` are flat over `T`), and on the fibre
+  over `t` the map `b_t^*ℐ_{q(t)} → 𝒪(−F_t)` is surjective (§5.1: `b_t` is the blow-up of
+  `q(t)`); so the cokernel of `b^*ℐ_q → 𝒪(−F)`, a coherent sheaf with proper support, vanishes
+  on every fibre, hence vanishes (Nakayama), and `𝒥 = 𝒪(−F)` is invertible. The universal
+  property of the blow-up then gives a `T`-morphism from `𝒲` to the blow-up of `q` (blow-up of
+  a section, above), which is an isomorphism because it is one on every fibre and both sides
+  are flat and proper over `T`.
 - *Relative corner contraction.* If a boundary component of the fibres has self-intersection
-  `−1` and `n ≥ 2`, the corresponding divisor of `𝒴` can be contracted over `B`, giving a family
-  of cycle pairs with `n − 1` components of which `𝒴` is the family of corner blow-ups; the
-  lattices `D^⊥` and the periods are unchanged (§7.3).
+  `−1` and `n ≥ 2`, the corresponding divisor of `𝒴`, isomorphic to `B × ℙ¹`, is contracted
+  over `B` by the relative contraction, giving a family of cycle pairs with `n − 1` components
+  of which `𝒴` is the family of corner blow-ups; the lattices `D^⊥` and the periods are
+  unchanged (§7.3).
 
 **Checks.**
 - `m = 3` points on the three sides of the triangle: `B = 𝔾_m³`, `ker V = ℤ(1,1,1)`, period
   `−1/(t_1 t_2 t_3)`; the fibres of the period map are the orbits of `T = 𝔾_m²`, and the pair
   has a `(−2)`-curve exactly over `t_1 t_2 t_3 = −1`.
-- Two centres on components whose rays are linearly independent give `ker V = 0` and one
-  geometric orbit. Over the ground field the same holds for rays forming an integral basis
-  of `N`. Opposite rays give a rank-one kernel and a nonconstant period.
+- `m = 1`, or `m = 2` with centres on two adjacent components: `ker V = 0`, `V(ℤ^m)` is
+  saturated, one `T(k)`-orbit, all fibres isomorphic over every field.
+- Two centres on distinct components can carry a period: on the square `ℙ¹ × ℙ¹` with centres
+  on the opposite components of rays `(1, 0)` and `(−1, 0)`, `V(x, y) = (x − y, 0)`,
+  `ker V = ℤ(1, 1)` and the period is `1/(t_1 t_2)`; over `ℚ` the centres `(1, 1)` and `(1, 2)`
+  give periods `1` and `1/2`, a nontrivial family.
+- Geometric and rational orbits differ. On the Hirzebruch surface with rays
+  `(1, 0), (0, 1), (−1, 2), (0, −1)` over `ℝ`, blow up one point on the first and one on the
+  third component: `V` has determinant `2`, `ker V = 0`, so all periods agree, and
+  `τ = (a, b) ∈ T(ℝ)` multiplies `(t_1, t_3)` by `(b, a^{-2} b^{-1})`, whose product `a^{-2}` is
+  positive. The centres `(1, 1)` and `(1, −1)` are in one orbit over `ℂ` and in different
+  orbits over `ℝ`, and `Ext¹(ℤ/2, ℝ^×) = ℝ^×/ℝ^{×2}` has order two.
 - The family over the diagonal `t_1 = t_2` of two centres on one component has fibres with an
   infinitely near centre; the class `E_1 − E_2` is effective there and nowhere else.
+- Blow-up of a section over the dual numbers `A = k[ε]/(ε²)`: for the section with ideal
+  `(x, y)` of `𝔸²_A` the two charts are `A[x, v]` and `A[u, y]`, and modulo `ε` they are
+  `k[x, v]` and `k[u, y]`, the charts of the blow-up of the closed fibre; `A → k` is not flat.
+- Separatedness is needed for the section to have an ideal. Over `T = 𝔸¹_t` glue two copies
+  of `𝔸²_T` along the inverse image of `t ≠ 0`: a smooth morphism of relative dimension two
+  that is not separated. The zero section of the first copy is not closed: its closure
+  contains the origin of the second copy over `t = 0`. All sections used in §7.5 and §10.2 are
+  sections of separated morphisms.
+- Relative contraction on a product: `ℙ²_B` blown up at a constant vertex of the triangle,
+  `B = 𝔾_m`. The exceptional divisor `F = B × ℙ¹` has dimension two and lies in no fibre. With
+  `h` the pullback of a line, `H = 2h − F` is relatively ample, `H · F_t = 1`, and
+  `L = H + F = 2h` is the pullback of `𝒪(2)` from `ℙ²_B`, of degree zero on `F_t`: its sections
+  contract all of `F` onto the constant section. Here `A_k` is the module of forms of degree
+  `2kN` in three variables with coefficients in the base ring, free of rank
+  `(2kN + 1)(2kN + 2)/2`, and `Proj A` is `ℙ²` over the base (a Veronese subring of the
+  polynomial ring); after the non-flat base change from the dual numbers to their residue
+  field the pieces are the forms over the field and `Proj` is the plane over the field. The
+  identification of the fibre uses the graded algebra, not only the ranks of the `A_k`.
+- The section is determined on the scheme `F`, not by the images of points. Over
+  `A = k[ε]/(ε²)` the sections `(x, y) = (0, 0)` and `(ε, 0)` of `𝔸²_A` have the same image on
+  the closed fibre and the different ideals `(x, y)` and `(x − ε, y)`. If `𝒲` is the blow-up
+  of the second, the factorisation of `b|_F` returns the section `(ε, 0)`: `b^*(x − ε)` and
+  `b^*y` vanish on `F`, while `b^*x` restricts to `ε ≠ 0` on `F`.
 
-*Needs:* §5.1, §6.2, §7.2, §7.4; Tau Ceti blow-ups and their base change
-(`TauCeti/AlgebraicGeometry/Blowup/BaseChange.lean`).
+*Needs:* §5.1, §6.2, §7.2, §7.4; Tau Ceti blow-ups
+(`TauCeti/AlgebraicGeometry/Blowup/`); Mathlib `AlgebraicGeometry.Smooth`; for the relative
+contraction, JacobianChallenge §C.2 (cohomology and base change), SchemeAndStackFoundations
+§0.3 and StableReduction §2.5 (the relative Proj of a graded quasi-coherent algebra, its
+affine charts, its arbitrary base change and its Veronese subalgebras), and
+SchemeAndStackFoundations §2.6 (relative Serre vanishing, finiteness of the module of
+twisted sections of a coherent sheaf on a projective space), §4.9 (Stein factorisation),
+§5.10 (Nakai–Moishezon), and AlgebraicModuliForArithmeticGeometryPartII §3.2 (rigidity: the
+factorisation of `b|_F` through a section).
 
 ### 7.6 Cones, the nef cone and the reflection group
 
@@ -1272,39 +1842,81 @@ ample `H`; `C⁺⁺ ⊆ C⁺`, defined by `x · E ≥ 0` for all `E ∈ M̃`; `C
 `s_α(β) = β + (α · β)α`, `α ∈ Δ_Y`; and
 `Φ_Y = {α ∈ D^⊥ : α² = −2, φ_Y(α) = 1, α^⊥ meets the interior of C⁺⁺_D}`. Prove:
 
-- A class `E` with `E² = K · E = −1` is effective if and only if `E · H > 0` for one, hence
-  every, ample `H`; so `M̃` does not depend on `H` (Gross–Hacking–Keel, Moduli,
-  Lemma 2.13, by Riemann–Roch).
+- For a class `E` with `E² = K · E = −1` the following are equivalent: `E` is effective;
+  `E · H > 0` for some nef class `H`; `E · H > 0` for every ample class `H`. So `M̃` does not
+  depend on the ample class `H` (Gross–Hacking–Keel, Moduli, Lemma 2.13). Route:
+  `χ(𝒪(E)) = 1`, so `E` or `K − E` is effective, and `(K − E) · H = −D · H − E · H < 0` when
+  `H` is nef with `E · H > 0`. An effective `E` can have `E · H = 0` for a nef and big `H`, so
+  positivity against every nef and big class is not a criterion.
 - An integral curve of negative square is a `(−1)`-curve not in `D`, a `(−2)`-curve disjoint
   from `D`, or a component of `D`; the nef cone is the set of `x` in the closure of `C⁺⁺_D`
   with `x · α ≥ 0` for all `α ∈ Δ_Y` (Lemmas 2.14 and 2.15; Friedman, Lemma 4.5 and
   Corollary 4.6).
 - `W_Y` fixes the classes `[D_i]` and `K_Y`, preserves `M̃`, `C⁺⁺`, `C⁺⁺_D` and `φ_Y`. Route for
   `M̃`: for `α = [C]` and an ample `A`, the class `H′ = A + ½(A · C)C` is nef and big with
-  `H′ · C = 0` and vanishes on no other curve. An effective class in `M̃` has square `−1`,
-  so it cannot be supported on `C`. Thus `s_α(E) · H′ = E · H′ > 0`, and Riemann–Roch with
-  `H′` nef and big implies that `s_α(E)` is effective.
+  `H′ · C = 0` and vanishes on no other curve. For `E ∈ M̃`, `s_α(E) · H′ = E · H′ ≥ 0`, with
+  equality only if the effective class `E` is a multiple of `C`, which is impossible because
+  `K · C = 0` and `K · E = −1`. So `s_α(E) · H′ > 0` for the nef class `H′`, and `s_α(E)` is
+  effective by the criterion above.
 - The closed set `𝒩 = {x ∈ C⁺⁺_D : x · α ≥ 0 for all α ∈ Δ_Y}` is a fundamental domain for
   `W_Y` acting on `C⁺⁺_D`, and `W_Y` acts simply transitively on its translates
   (Gross–Hacking–Keel, Moduli, Theorem 3.2). Route: an orbit of an integral class reaches `𝒩`
   by minimising the degree against an ample class; simple transitivity is the sign theorem
   for the geometric representation of the Coxeter system `(W_Y, {s_α})`.
 - `Φ_Y = W_Y · Δ_Y` (Gross–Hacking–Keel, Moduli, Lemma 3.3 and Proposition 3.4). Route for
-  `⊆`: move a class `x` of the interior with `x · α = 0` into `𝒩`; then `x` is nef and big,
-  `±α` is effective by Riemann–Roch and `φ_Y(α) = 1`, its components are `(−2)`-curves
-  orthogonal to `x`, they span a negative definite lattice of type `ADE`, and the Weyl group
-  of such a lattice is transitive on its vectors of square `−2`.
+  `⊆`: let `α ∈ Φ_Y` and `x` in the interior of `C⁺⁺_D` with `x · α = 0`. Since `W_Y`
+  preserves `D^⊥`, the form, `φ_Y`, the classes `[D_i]` and `C⁺⁺_D`, one may replace `(α, x)`
+  by `(wα, wx)` for the `w ∈ W_Y` with `wx ∈ 𝒩`; then `x` is nef and big, and `x · D_i > 0` for
+  every `i`, so `x · D > 0`. *One of `α`, `−α` is effective* (Gross–Hacking–Keel, Moduli,
+  Lemma 3.3). Riemann–Roch alone does not give this, since
+  `χ(𝒪(±α)) = 1 + ½(α² ∓ α · K_Y) = 0` (as `α · K_Y = −α · D = 0`); the argument uses the
+  period. First `h⁰(𝒪(α − D)) = 0`, because an effective divisor of that class would have
+  degree `x · (α − D) = −x · D < 0` against the nef class `x`. Suppose `h⁰(𝒪(α)) = 0`. As
+  `φ_Y(α) = 1`, the restriction `𝒪(α)|_D` is trivial, and the cohomology sequence of
+  `0 → 𝒪(α − D) → 𝒪(α) → 𝒪_D → 0` embeds `H⁰(𝒪_D) = k` into `H¹(𝒪(α − D))`. By Serre duality
+  with `K_Y = −D`, `h¹(𝒪(−α)) = h¹(𝒪(α − D)) > 0` and `h²(𝒪(−α)) = h⁰(𝒪(α − D)) = 0`, so
+  `h⁰(𝒪(−α)) = χ(𝒪(−α)) + h¹(𝒪(−α)) = h¹(𝒪(−α)) > 0`. So `±α` is the class of a nonzero
+  effective divisor `A` with `x · A = 0`; its components are orthogonal to the nef and big
+  class `x`, hence of negative square, they are not components of `D` (`x · D_i > 0`) and not
+  `(−1)`-curves (`x · E > 0` for `E ∈ M̃` in the interior), so they are `(−2)`-curves
+  disjoint from `D`, and they span a negative definite even lattice. The support of the
+  effective divisor `A` of class `±α` is connected: if `A = A_1 + A_2` with `A_1, A_2` nonzero
+  effective and of disjoint supports, then `A_1 · A_2 = 0` and each `A_i² ≤ −2`, so
+  `A² ≤ −4`, against `A² = −2`. The curves of a connected support form an irreducible root
+  system of type `A`, `D` or `E`, the class `±α` is one of its roots, and the Weyl group of an
+  *irreducible* simply laced root system is transitive on its roots (RootSystems §3.3); so `α`
+  is in the orbit of the class of one of these curves under the subgroup of `W_Y` they
+  generate. Irreducibility is needed: transitivity fails for a reducible system.
 
 **Checks.**
 - `ℙ²` blown up at one point of each side of the triangle, the three points collinear:
   `Δ_Y = {h − E_1 − E_2 − E_3}`, `W_Y` has order two, and the reflection exchanges `E_1` with
   `h − E_2 − E_3`, both in `M̃`. If the points are not collinear, `Δ_Y = ∅`, `W_Y = 1` and
-  `Φ_Y = ∅` although the class has square `−2`: its period is not `1`.
+  `Φ_Y = ∅` although the class has square `−2`: its period is not `1`. For
+  `α = h − E_1 − E_2 − E_3` both `χ(𝒪(α))` and `χ(𝒪(−α))` are `1 + ½(−2) = 0` in the collinear
+  and in the noncollinear case, so Riemann–Roch does not separate them: in the collinear case
+  `𝒪(α)|_D` is trivial and the section `1` of `𝒪_D` drives the argument (and `α` is the class
+  of the line); in the noncollinear case the restriction is a nontrivial bundle of degree zero
+  on every component, with no nonzero section, and neither `α` nor `−α` is effective
+  (`(−α) · h = −1`, and no line passes through the three points).
 - A toric pair: `D^⊥ = 0`, `Δ_Y = ∅`, the nef cone is cut out by the `D_i` alone.
-- A class of a `(−1)`-curve has degree `−1` against `K`; its negative has degree `1`.
+- Connected support is what gives one orbit: in the negative definite lattice `A_1 ⊕ A_1`
+  with simple roots `a, b` the vectors of square `−2` are `±a, ±b`, in two orbits `{a, −a}` and
+  `{b, −b}` of the Weyl group; an effective class supported on both disjoint curves, such as
+  `a + b`, has square `−4`, so it is not a class of square `−2`.
+- `−E` for `E ∈ M̃` has square `−1` and `K · (−E) = +1`: it is excluded by the degree against
+  `K`, before any positivity condition. The condition `E · H > 0` matters for classes such as
+  `K − E` on a pair with `K² = −2`: then `(K − E)² = K² + 2 − 1 = −1`,
+  `K · (K − E) = K² + 1 = −1`, and `(K − E) · H = −D · H − E · H < 0`, so `K − E` is not
+  effective and not in `M̃`.
+- Which positivity: blow up a smooth point of a side of the triangle, with exceptional curve
+  `E` and `h` the pullback of a line. `E` is effective, `E · h = 0` for the nef and big class
+  `h`, and `E · (2h − E) = 1` for the ample class `2h − E`. So `E ∈ M̃` is detected by some nef
+  class and by every ample class, and not by every nef and big class.
 
-*Needs:* §6.2, §7.3; SchemeAndStackFoundations §5.10 (Riemann–Roch, Hodge index,
-Nakai–Moishezon); RootSystems §§1.1–1.3 and §3.3.
+*Needs:* §6.2, §7.3; SchemeAndStackFoundations §2.20 (Serre duality on a smooth projective
+surface) and §5.10 (Riemann–Roch, Hodge index, Nakai–Moishezon); RootSystems §§1.1–1.3 and
+§3.3.
 
 ### 7.7 The Torelli theorems
 
@@ -1319,18 +1931,71 @@ Chapter I, Theorem (5.3), for negative definite boundaries with `n ≤ 5`):
   `f^* = μ` form a torsor under `Hom(N′, 𝔾_m)(k)`, `N′` the cokernel of
   `Pic(Y_1) → ℤ^n`, `L ↦ (L · D_i)_i`.
 - **Weak Torelli.** There is `g ∈ W_{Y_1}` with `μ ∘ g = f^*` for an isomorphism of oriented
-  pairs if and only if (1), (2) and (4) hold; `g` is then unique. In both statements isomorphisms
-  respect the indicated component labels and the orientation of the cycle.
+  pairs if and only if (1), (2) and (4) hold; `g` is then unique.
 
-Route for the global theorem: by §7.3 and §6.5 pass to corner blow-ups so that `Y_1` has a toric
-model; by §7.6 `μ` maps the nef cone to the nef cone, hence extremal rays of the cone of
-curves to extremal rays, so it maps the classes of the `(−1)`-curves not in `D` and of the
-`(−2)`-curves disjoint from `D` to classes of the same kind, and the exceptional chains of the
-toric model of `Y_1` to chains on `Y_2` with the same intersections; contracting them gives a
-pair with the same boundary self-intersections and `e(U) = 0`, hence toric (§6.5) and
-isomorphic to `Ȳ_1`; the two pairs are then fibres of one family of §7.5 with the same period.
+**The dihedral form.** The two theorems above are the case of the identity of the following
+statements, in which the boundary cycles are matched only up to the symmetries of a cycle. The
+*dihedral group* of the cycle with `n` components is the set of pairs `δ = (c, ε)` with
+`c ∈ ℤ/n` and `ε ∈ {1, −1}`, acting on indices by `δ(i) = εi + c`, with the product
+`(c, ε)(c′, ε′) = (c + εc′, εε′)` (the composition of these affine maps; the pairs, not the
+maps of indices, are the elements); it has `2n` elements for every `n ≥ 1`. The elements with `ε = 1` are the
+*rotations*, the others the *reflections*. For an oriented cycle pair `(Y, D)` define the
+oriented cycle pair `(Y, D)^δ` on the same surface with the same boundary divisor: for
+`ε = 1`, `D^δ_i = D_{i+c}`, `a^δ_i = a_{i+c}`, `b^δ_i = b_{i+c}`, so that `ν^δ_i = ν_{i+c}`; for
+`ε = −1`, `D^δ_i = D_{c−i}`, `a^δ_i = b_{c−i}`, `b^δ_i = a_{c−i}`, so that the node of `b^δ_i`
+and `a^δ_{i+1}` is `ν^δ_i = ν_{c−i−1}`. For `n ≤ 2` the group does not act faithfully on the
+components (for `n = 1` the reflection exchanges the two branch points of the one component;
+for `n = 2` the reflection `(0, −1)` fixes both components and exchanges the two nodes), and
+for `n ≤ 4` distinct components can have the same class (the three sides of the triangle in
+`ℙ²`; two opposite sides of the toric square `ℙ¹ × ℙ¹`), so `δ` is part of the data and is not
+read off from the classes. For `n ≥ 5` the classes are pairwise distinct: for two components
+there is a third meeting exactly one of them (in the pentagon of Layer 6, `D_1 · D_4 = 0` and
+`D_3 · D_4 = 1`). An isomorphism of surfaces `f : Y_2 → Y_1` *induces `δ`* if it is an
+isomorphism of oriented pairs `(Y_2, D) → (Y_1, D)^δ`: `f(D_{2,i}) = D_{1,δ(i)}`, compatibly
+with incoming and outgoing points as relabelled. Prove:
+
+- The pairs `(Y, D)` and `(Y, D)^δ` have the same `Pic(Y)`, `D^⊥`, `C⁺⁺`, `Δ_Y`, `Φ_Y` and
+  `W_Y`, and `φ_{(Y, D)^δ} = φ_Y^ε` on `D^⊥`: a rotation leaves the period unchanged and a
+  reflection inverts it. Route: the identification `λ : Pic⁰(D) → k^×` of §6.1 is a product
+  over the nodes of the ratios (value at the incoming point of the next component)/(value at
+  the outgoing point); a rotation permutes the factors, and a reflection exchanges numerator
+  and denominator in every factor.
+- **Global Torelli, dihedral form.** For `δ = (c, ε)`: `μ = f^*` for an isomorphism
+  `f : Y_2 → Y_1` inducing `δ` if and only if (1_δ) `μ([D_{1,δ(i)}]) = [D_{2,i}]` for all `i`,
+  (2) `μ(C⁺⁺) = C⁺⁺`, (3) `μ(Δ_{Y_1}) = Δ_{Y_2}`, (4_δ) `φ_{Y_2} ∘ μ = φ_{Y_1}^ε` on `D^⊥`. The
+  isomorphisms inducing `δ` with `f^* = μ` form a torsor under `Hom(N′, 𝔾_m)(k)`. Such an `f`
+  preserves the orientations of the two boundary cycles exactly when `δ` is a rotation.
+- **Weak Torelli, dihedral form.** For `δ = (c, ε)` there is `g ∈ W_{Y_1}` with `μ ∘ g = f^*`
+  for an isomorphism `f` inducing `δ` if and only if (1_δ), (2) and (4_δ) hold; `g` is then
+  unique.
+
+Route: apply the two theorems above to the oriented pairs `(Y_1, D)^δ` and `(Y_2, D)`. An
+isomorphism of oriented pairs between them is by definition an `f` inducing `δ`; condition (1)
+for them is (1_δ); conditions (2) and (3) are unchanged, and (4) is (4_δ), by the first item;
+the group `N′` of `(Y_1, D)^δ` is that of `(Y_1, D)` with the coordinates of `ℤ^n` permuted.
+The isometries of §8.3 that rotate the cycle are the case `ε = 1` of this form.
+
+Route for the global theorem. The four conditions are unchanged by simultaneous corner
+blow-ups of both pairs (§7.3), so by §6.5 one may fix an ordered toric contraction
+`π_1 : Y_1 → Ȳ_1` and read it as lattice data in `Pic(Y_1)`: the total exceptional classes
+`E_1, …, E_Q` and the classes of the irreducible components of the contracted curves. Transfer
+these data to `Pic(Y_2)` by `μ`. Conditions (1), (2) and (3) say, through the description of
+the nef cone and of the negative curves in §7.6, that `μ` matches the classes of interior
+`(−1)`-curves and of `(−2)`-curves disjoint from the boundary on the two surfaces (the cone of
+curves is dual to the nef cone, and its extremal rays of negative square are spanned by the
+integral curves of negative square); so the
+transferred classes are classes of curves on `Y_2`, forming a configuration with the same
+intersection numbers. This configuration is contracted from its `(−1)` ends by §5.1, in the
+order given by `π_1`. The pair so obtained has `e(U) = 0`, so it is toric (§6.5), and its
+boundary squares are those of `Ȳ_1`, so its fan is the fan of `Ȳ_1` by the recurrence
+`u_{j−1} + u_{j+1} = c_j u_j` of §7.1. Now `Y_1` and `Y_2` are two fibres of the family of
+§7.5 for one combinatorial type, with the same period by (4), and the marked-isomorphism
+statement of §7.5 over the algebraically closed field `k` gives `f`; it descends through the
+corner blow-ups by §6.4.
 Route for the weak theorem: (1), (2), (4) give `μ(Φ_{Y_1}) = Φ_{Y_2}`, so `μ` maps the
-chambers of §7.6 to chambers, and a unique `g` makes (3) hold. The proof uses the compactly supported Euler characteristic of §6.2 in arbitrary characteristic.
+chambers of §7.6 to chambers, and a unique `g` makes (3) hold. No step uses the characteristic
+or the complex topology; the topological Euler characteristic of the source is replaced by the
+compactly supported ℓ-adic Euler characteristic of the interior.
 
 **Checks.**
 - Toric pairs with `μ = id`: `N′ = N` and the torsor is the torus `T(k)`, the automorphisms of
@@ -1344,6 +2009,33 @@ chambers of §7.6 to chambers, and a unique `g` makes (3) hold. The proof uses t
   to the reflection and `f` the identity.
 - Condition (2) cannot be replaced by `μ(C⁺) = C⁺` in general (Gross–Hacking–Keel, Moduli,
   Remark 1.10).
+- A reflection inverts the period. With the coordinate `z` of the Conventions on `D_i` (`0`
+  at the incoming and `∞` at the outgoing point), `λ(𝒪_D(q − p)) = z(p)/z(q)`; for the reversed
+  orientation the coordinate is `1/z` and the value is `z(q)/z(p)`, the inverse.
+- The dihedral form on a blow-up of the triangle. On `ℙ²` with the triangle `xyz = 0` blow up
+  `p_1 = (0 : 1 : −a)`, `p_2 = (−b : 0 : 1)`, `p_3 = (1 : −c : 0)`, `a, b, c ∈ k^×`; the points
+  are collinear exactly when `abc = 1` (the determinant of the three coordinate vectors is
+  `1 − abc`). In the chart of §7.4 with `(X_0, X_1, X_2) = (x, y, z)` the positive characters
+  take the values `−1/a`, `−1/b`, `−1/c` at `p_1`, `p_2`, `p_3` (on `x = 0`, `y = 0`, `z = 0`
+  they are `y/z`, `z/x`, `x/y`), so the period of `α = h − E_1 − E_2 − E_3` is `t = abc`. The
+  exchange `x ↔ y` of
+  the plane maps the triangle to itself, exchanging two sides and fixing the third (a
+  reflection `δ`), and maps the three points to the points with parameters
+  `(a′, b′, c′) = (1/b, 1/a, 1/c)`, of product `1/(abc)`. So it is an isomorphism from the
+  surface `Y_t` to a surface `Y_{1/t}` inducing a reflection; its pullback `μ` exchanges `E_1`
+  and `E_2`, fixes `h`, `E_3` and `α`, and (4_δ) holds as `1/t = t^{-1}`. Read without the
+  inversion, (4) would ask `1/t = t`, which fails for `t ≠ ±1` although the isomorphism
+  exists.
+- `δ` is not determined by `μ`. On `ℙ¹ × ℙ¹` with the toric boundary, opposite components have
+  equal classes and `D^⊥ = 0`. The identity isometry satisfies (1_δ), (2), (3), (4_δ) for the
+  identity, for the rotation by two and for the two reflections fixing a pair of opposite
+  components, and for no other `δ` (a rotation by one would need a fibre class of one ruling
+  to equal one of the other); the corresponding isomorphisms are the torus elements,
+  `(x, y) ↦ (1/x, 1/y)`, and `(x, y) ↦ (1/x, y)`, `(x, y) ↦ (x, 1/y)` composed with torus
+  elements, all acting trivially on the Picard group.
+- `n = 1`: the dihedral group has two elements and both act trivially on the one class
+  `[D_1]`; conditions (1_δ) coincide, and (4_δ) distinguishes them unless the period has values
+  in `{±1}`.
 
 *Needs:* §6.2, §6.5, §7.2 to §7.6.
 
@@ -1362,8 +2054,11 @@ Gross–Hacking–Keel, Moduli, Proposition 4.1):
   `dim H⁰(Y, Ω¹_Y(log D)) = s`.
 - `Def_{(Y,D)}` is smooth with tangent space `H¹(Y, T_Y(−log D))`.
 - Line bundles on `Y` extend uniquely over a deformation, the boundary of a deformation is
-  the product `D × Spec A`, and restriction defines a *period map* from `Def_{(Y,D)}` to the
-  formal completion of the torus `Hom(D^⊥, 𝔾_m)` at `φ_Y`. It is an isomorphism of functors.
+  isomorphic to the product `D × Spec A`, and restriction defines a *period map* from
+  `Def_{(Y,D)}` to the formal completion of the torus `Hom(D^⊥, 𝔾_m)` at `φ_Y`: the gluing
+  isomorphism `λ : Pic⁰(D × Spec A) → A^×` is natural for automorphisms of `D × Spec A` that
+  restrict to the identity of `D`, so the map does not depend on the identification of the
+  boundary with the product. It is an isomorphism of functors.
 
 Route: the residue sequence `0 → Ω¹_Y → Ω¹_Y(log D) → ν_*𝒪_{D̃} → 0` and
 `Pic(Y) ⊗ k ≅ H¹(Ω¹_Y)` give the dimensions; an interior blow-up at `p` gives
@@ -1391,12 +2086,17 @@ the degree five del Pezzo surface with its pentagon, `D^⊥` of rank `0`.
 
 ### Dependencies
 
-Layers 4 to 6; SchemeAndStackFoundations §4.3 to §4.6, §5.9, §5.10; RootSystems §§1.1–1.3,
-§3.3; `TauCeti.IntegralLattice`.
+Layers 3 to 6; AnalyticToricGeometryPartII §0.1, §0.5, §0.6; ShimuraCompactifications §0.16,
+§0.18; SchemeAndStackFoundations §0.3, §2.6, §2.20, §4.3 to §4.6, §4.9, §5.9, §5.10;
+StableReduction §2.5; JacobianChallenge §C.2; AlgebraicModuliForArithmeticGeometryPartII §3.2;
+NeronModelsAndSemistableAbelianVarietiesPartII §4.0;
+RootSystems §§1.1–1.3, §3.3; `TauCeti.IntegralLattice`.
 
 ## Layer 8: cycle pairs with `D² = 0`
 
-In this layer `k` is algebraically closed and `(Y, D)` is a cycle pair with `D · D_i = 0` for
+In this layer `k` is algebraically closed, except in §8.3 (a statement about lattices) and in
+the geometric statement of §8.4 (any field with enough rational points), and `(Y, D)` is a
+cycle pair with `D · D_i = 0` for
 all `i`; equivalently `D` is nef and `D² = 0`. Write `δ = [D]`, `K = D^⊥` (the letter `K` is
 used for this lattice only in this layer) and `R = K/ℤδ`.
 
@@ -1405,7 +2105,8 @@ used for this lattice only in this layer) and `R = K/ℤδ`.
 Prove:
 
 - For `n ≥ 2` every `D_i² = −2`; for `n = 1`, `D² = 0`. `e(U) = 12 − n`, `Pic(Y)` is unimodular
-  of rank `10` and signature `(1, 9)`, and `x² ≡ x · δ` modulo `2`.
+  of rank `10` and signature `(1, 9)` (§5.2, the Picard lattice of a rational surface, with
+  `K_Y² = D² = 0`; no fibration on `Y` is used), and `x² ≡ x · δ` modulo `2`.
 - The classes `[D_i]` are linearly independent, the boundary form is `−∑ (t_i − t_{i+1})²`
   with kernel `ℤ(1, …, 1)`, `δ` is primitive, `1 ≤ n ≤ 9`, `K` has rank `10 − n` with radical
   `ℤδ`, and `R` is negative definite and even of rank `9 − n`.
@@ -1418,12 +2119,6 @@ Prove:
   `d_i = w_{j(i)}`, and the radical of `(ker V, b)` is `ℤd`; if `(Y, D)` itself has a toric
   model, `d = (1, …, 1)`.
 
-For the lattice calculation use adjunction on each component, the signature and unimodularity
-of the Picard lattice of a rational surface, and the characteristic-vector congruence from
-Riemann–Roch. Because `K_Y² = 0`, `Y` is nonminimal. Any `(−1)`-curve has intersection one
-with `δ`, so `δ` is primitive. A relation among the `[D_i]` is a multiple of the sum by the
-boundary Gram matrix. This sum is nonzero by intersection with an ample class.
-
 **Checks.**
 - The blow-up of the node of an irreducible nodal `D` with `D² = 0`: boundary matrix
   `[[−4, 2], [2, −1]]` with kernel `ℤ(1, 2)`; the null root is `B + 2F`, the reduced boundary
@@ -1435,8 +2130,9 @@ boundary Gram matrix. This sum is nonzero by intersection with an ample class.
 - The triangle with three points blown up on each side: `m = 9 = 12 − 3`, `d = (1, …, 1)`,
   `V(d) = 3(u_1 + u_2 + u_3) = 0`.
 
-*Needs:* §6.2, §7.2, §7.3; SchemeAndStackFoundations §5.10;
-NeronModelsAndSemistableAbelianVarietiesPartII §4.0, §4.5; `TauCeti.IntegralLattice`.
+*Needs:* §5.2 (the Picard lattice of a rational surface), §6.2, §7.2, §7.3;
+SchemeAndStackFoundations §5.10; NeronModelsAndSemistableAbelianVarietiesPartII §4.0;
+`TauCeti.IntegralLattice`.
 
 ### 8.2 The anticanonical pencil
 
@@ -1449,8 +2145,16 @@ Prove:
   `(−1)`-curve is one), relatively minimal, and with `D` as a fibre of type `I_n`: a rational
   elliptic surface of NeronModelsAndSemistableAbelianVarietiesPartII §4.4–§4.9. Route: the
   sequence `0 → 𝒪 → 𝒪(D) → 𝒪_D(D) → 0` with `H¹(𝒪_Y) = 0`; a `(−1)`-curve has `C · D = 1`; a
-  `(−1)`-curve in a fibre would have `C · K = 0`; `f` is smooth at the smooth points of `D`
-  and its critical points on `D` are isolated, so no curve of critical points exists.
+  `(−1)`-curve in a fibre would have `C · K = 0`. Smoothness of the generic fibre, in every
+  characteristic: `D` is the reduced fibre over a point `o`, so `f` is smooth at the smooth
+  points of `D`; at a node, in étale coordinates `u, v` with `D = V(uv)`, a local parameter
+  `s` at `o` pulls back to `f^*s = ε uv` with `ε` a unit, and `d(f^*s) = ε(v du + u dv) + uv dε`
+  has coefficients generating the ideal `(u, v)`. So the critical locus of `f` meets `D`
+  exactly in the nodes, and each node is an isolated point of the critical locus in the
+  surface `Y`, not only in the fibre. A curve of critical points dominating `ℙ¹` would be
+  proper over `ℙ¹`, would meet `D`, necessarily at a node, and would contradict this; so the
+  critical locus lies in finitely many fibres. Isolated critical points on the special fibre
+  alone would not suffice.
 - Conversely, a fibre of type `I_n` of a relatively minimal rational elliptic surface with a
   section is the boundary of a cycle pair with `D · D_i = 0` and `φ(δ) = 1`.
 
@@ -1458,11 +2162,23 @@ Prove:
 - `ℙ²` blown up at the nine base points of a pencil of cubics containing a nodal cubic:
   `n = 1`, `φ(δ) = 1`. Blown up at nine other points of the nodal cubic: the same lattice,
   `φ(δ) = λ(𝒪_D(3h − ∑ p_i)) ≠ 1` for a general choice, and `h⁰(𝒪(D)) = 1`.
-- In the pencil case the Euler number is `12 = n + (12 − n)`: the other singular fibres
-  contribute `12 − n`.
+- In the pencil case the discriminant of the minimal Weierstrass cubic
+  (NeronModelsAndSemistableAbelianVarietiesPartII §4.13–§4.14) has degree `12` and order `n`
+  at `o`, so the other singular fibres carry `12 − n` of it. The order at a fibre is its Euler
+  number plus the wild part `δ` of the conductor, which vanishes for multiplicative fibres and
+  in characteristic different from `2` and `3` (Liedtke, §5.3, Ogg's formula, pp. 24–25);
+  there the other
+  fibres have Euler numbers summing to `12 − n`. In characteristic two this fails: Model 1 of
+  §6.1 of that roadmap has a split fibre `I_4` and one other singular fibre, of type `I_1^*`,
+  with discriminant orders `4` and `8`; the fibre `I_1^*` has six components and Euler number
+  `7 = 8 − δ` with `δ = 1`, not `12 − 4 = 8`.
+- Why the node calculation is made in the surface: in characteristic `p > 2` the map
+  `(x, y) ↦ x² + y^p` has critical locus `{x = 0}`, which meets the fibre over `0` only at the
+  origin and dominates the base; its fibre over `0` is not nodal.
 - The fibre `D` is not multiple: `δ` is primitive (§8.1).
 
-*Needs:* §6.1, §7.3, §8.1; NeronModelsAndSemistableAbelianVarietiesPartII §2.3, §4.4.
+*Needs:* §6.1, §7.3, §8.1; NeronModelsAndSemistableAbelianVarietiesPartII §2.3, §4.4; for the
+Checks, §4.13–§4.14 and §6.1 there.
 
 ### 8.3 Isometries preserving the cycle up to rotation
 
@@ -1494,27 +2210,40 @@ subgroup acting trivially on `R`, and for `g ∈ 𝒯` let `Λ(g) ∈ R^*` be de
 - For a homomorphism `a : K → A` to an abelian group and `g ∈ 𝒯`,
   `(a ∘ g)(κ) = a(κ) · a(δ)^{Λ(g)(κ̄)}`.
 
-For the lattice argument, choose `e ∈ L` with `e · δ = 1` and identify `E` with
-`⟨e,δ⟩^⊥`. Write `D_i = D̄_i + d_iδ`, where `∑ d_i = 1`. Identify `M̄` with the negative
-`A_{n−1}` lattice (zero for `n = 1`), using `D̄_i = e_i − e_{i+1}` in the zero-sum sublattice of `ℤ^n`.
-Here `e_i` are the standard coordinate vectors, unrelated to the chosen `e ∈ L`. A cyclic
-permutation comes from its finite Weyl group, so it extends to `E` fixing `R` by the ambient
-root reflections. Lift that permutation to `L` fixing `e` and `δ`. Composing the lift with
-`T_w` sends `D_i` to `D_{i+k}` precisely when `D̄_j · w = d_{j−k} − d_j` for all `j`.
-The map `w ↦ (D̄_j · w)_j` on `M̄` has image the vectors of sum zero and weighted sum zero
-modulo `n`, by the two cyclic differences. Thus adjusting `w` by `M̄` enforces these equations
-precisely for `k = c(w)`. For the group fixing the boundary componentwise, use the
-unimodular gluing of the primitive orthogonal complements `M̄^sat` and `R` in `E`. The
-gluing identifies their discriminant groups with opposite forms, so an isometry of `R` extends
-fixing `M̄^sat` exactly when it acts trivially on the discriminant group. The lift fixing `e`
-and `δ` gives the splitting. Together with `E → R^*` surjective by primitivity, this reduces
-the indices and kernels to the cyclic sum calculation.
+Choose `e ∈ L` with `e · δ = 1`. Its span with `δ` is unimodular, so its orthogonal
+complement identifies with `E`. Write `D_i = D̄_i + d_iδ` in this splitting, with
+`∑ d_i = 1`. The finite lattice `M̄` is the negative of the zero-sum sublattice of
+`ℤ^n`, where `D̄_i` corresponds to the difference of the `i`-th and `(i+1)`-st
+coordinate vectors. A cyclic permutation of these coordinates is a product of the
+reflections in the differences, so it extends to `E` fixing `R`. Lift it to an
+isometry fixing `e` and `δ`. Composing the lift with `T_w` sends `D_i` to `D_{i+k}`
+precisely when `D̄_j · w = d_{j−k} − d_j` for every `j`. These equations can be solved
+within the coset `w + M̄` precisely when `c(w) = k`: the image of
+`M̄ → ℤ^n, u ↦ (D̄_j · u)_j` is the set of vectors of sum zero whose weighted sum
+vanishes modulo `n`. This image description follows by taking a cyclic difference
+and choosing its constant of summation so that the primitive has sum zero.
+
+An isometry of `L` fixing `δ` and acting trivially on `E` is an Eichler transformation:
+write its image of `e` in the splitting and use the preserved pairings with `e`, `δ`
+and `E` to recover the displayed formula. Thus the relevant isometries are parametrised
+by `E/M̄`. The projection to `R^*` is surjective because `R` is primitive in the unimodular
+`E`. The kernel of this projection is `M̄^sat/M̄`, and its rotations form the subgroup
+of order `s`. The image of `E → M̄^*` has index `s`, by the primitivity of `M̄^sat` and
+`[M̄^sat : M̄] = s`. The weighted sum identifies the quotient of `M̄^*` by the image of
+`M̄` with `ℤ/n`, so `c(E) = sℤ/nℤ`. The kernel of the rotation consists of the
+transformations parametrised by `R`, so taking the quotient of the rotation image by
+the subgroup of order `s` gives `R^*/b(R)`. For the splitting, glue the
+primitive orthogonal sublattices `M̄^sat` and `R` inside the unimodular `E` using
+their opposite discriminant forms. An isometry of `R` extends fixing
+`M̄^sat` pointwise exactly when it acts trivially on the discriminant group.
+Lift this extension by fixing `e` and `δ`.
 
 Apply it to `L = Pic(Y)` for a square-zero cycle pair (hypotheses by §8.1): every element of
 `𝒢⁺` preserves `C⁺⁺`; and if `(Y′, D′)` is a second such pair with `n` components,
 `m : Pic(Y) → Pic(Y′)` an isometry with `m[D_i] = [D′_i]` and `φ_{Y′} ∘ m = φ_Y ∘ g` on `K` for
 some `g ∈ 𝒢⁺`, then there are an isomorphism `f : Y′ → Y` with `f(D′_j) = D_{j + rot(g)}` and
-`w ∈ W_Y` with `f^* = m ∘ g^{-1} ∘ w` (by §7.7). In particular two pairs whose periods differ
+`w ∈ W_Y` with `f^* = m ∘ g^{-1} ∘ w` (by the weak Torelli theorem of §7.7 in its dihedral
+form, for the rotation by `rot(g)`). In particular two pairs whose periods differ
 by `a ↦ a · φ(δ)^λ`, `λ ∈ R^*`, have isomorphic interiors.
 
 **Checks.**
@@ -1525,6 +2254,11 @@ by `a ↦ a · φ(δ)^λ`, `λ ∈ R^*`, have isomorphic interiors.
   basis, of determinant `7`.
 - `n = 1`: `M = ℤδ`, `M̄ = 0`, `s = 1`, `R = E` is unimodular, `b` is bijective and every
   translation fixes `D_1`: there is no rotation.
+- The stabiliser of the components is larger than its translations. For `n = 1` take
+  `L = U ⊕ U` (two hyperbolic planes) and `D_1 = δ` a primitive isotropic basis vector of the
+  first summand: `R` is the second summand, `R^*/b(R) = 0` and `Õ(R) = O(U)`. The isometry
+  `id ⊕ (−id)` fixes `D_1` and acts by `−1` on `R`, while every `T_η` acts trivially on `R`: it
+  lies in `σ(Õ(R))`, not in `𝒯`.
 - A translation with `λ ∉ b(R)` cannot fix all the `D_i`: for `n = 7` a generator of
   `R^*/b(R) ≅ ℤ/7` rotates the cycle.
 
@@ -1532,16 +2266,16 @@ by `a ↦ a · φ(δ)^λ`, `λ ∈ R^*`, have isomorphic interiors.
 
 ### 8.4 The ten multiplicative affine boundary types
 
-Construct split families for all ten multiplicative types over every field `k`. For a field
-extension of `k` and a tuple of distinct centres rational over that extension, the resulting
-cycle is split and the Picard lattice has the same integral description over the extension
-and over its algebraic closure. In the table the surface type denotes the boundary type. The
-third column gives the positive definite lattice `(R, −·)` obtained from the orthogonal
-complement of the boundary by dividing by the primitive null class `δ = [D]`. The index `s`
-is that of §8.3. Write `⟨d⟩` for the rank-one lattice generated by a vector of square `d`.
-The last column counts vectors of square two in the quotient.
+Construct the ten types of the following table as split families over any field. For a
+specific field, choose the indicated number of distinct rational centres on each smooth
+boundary component, or take a field extension with enough points. The labelled boundary
+and the indicated basis of the Picard lattice are split over the field of the centres. The
+type in the first column is the boundary type. In the third column the form on
+`R = D^⊥/ℤδ` has its sign reversed. Write `⟨a⟩` for the rank-one lattice generated
+by a vector of square `a`. The index `s` is the index of the boundary lattice in its
+saturation in `δ^⊥/ℤδ`, as in §8.3.
 
-| Boundary type | Components `n` | `(R, −·)` | `s` | Norm-two vectors |
+| Boundary type | Number of components | `(R, −·)` | `s` | Vectors of square two |
 | --- | ---: | --- | ---: | ---: |
 | `A₀⁽¹⁾*` (nodal) | 1 | `Q(E₈)` | 1 | 240 |
 | `A₁⁽¹⁾` | 2 | `Q(E₇)` | 1 | 126 |
@@ -1552,107 +2286,149 @@ The last column counts vectors of square two in the quotient.
 | `A₆⁽¹⁾` | 7 | Gram matrix `[[2, −1], [−1, 4]]` | 1 | 2 |
 | `A₇⁽¹⁾` | 8 | `⟨8⟩` | 1 | 0 |
 | `A₇⁽¹⁾′` | 8 | `⟨2⟩` | 2 | 2 |
-| `A₈⁽¹⁾` | 9 | `0` | 3 | 0 |
+| `A₈⁽¹⁾` | 9 | zero lattice | 3 | 0 |
 
-**Plane models for one and two components.** In `ℙ²` with homogeneous coordinates `[x:y:z]`,
-use the nodal cubic `xyz − x³ − y³ = 0` for `n = 1` and the union of the line `z = 0`
-with the conic `xy = z²` for `n = 2`. Blow up nine distinct smooth points of the nodal
-cubic, or three points on the line and six on the conic away from their intersections.
-Take the strict transform of the cubic as boundary in both cases. The node of the irreducible
-cubic is split, and its normalisation is parametrised by
-`[s:t] ↦ [s²t:st²:s³+t³]`. The line and conic meet at `[1:0:0]` and `[0:1:0]`. Thus the
-smooth part of each boundary component is isomorphic to `𝔾_m` over `k`. In the plane blow-up
-basis `h, E₁, …, E₉`, the class of the total boundary is `δ = 3h − ∑ Eᵢ`. For two
-components the classes are `h − E₁ − E₂ − E₃` and `2h − E₄ − ⋯ − E₉`; both have square
-`−2` and their two nodes persist.
+For one component take the split nodal cubic `xyz − x³ − y³ = 0` in the plane and
+blow up nine distinct smooth points. Its normalisation is
+`[s:t] ↦ [s²t:st²:s³+t³]`, with the two coordinate points as the preimages of the node.
+For two components use the line `z=0` and the conic `xy=z²`. They meet transversally at
+the two coordinate points on the line. Blow up three distinct points of the line and six
+of the conic away from the nodes. In both cases take the strict transform of the cubic
+as boundary. Each open boundary component is isomorphic to `𝔾_m`. The total boundary
+class is `δ=3h−∑ E_i`, where `h` is the pullback of a line and the `E_i` are the nine
+exceptional classes. In the two-component case the classes are
+`h−E_1−E_2−E_3` and `2h−E_4−⋯−E_9`. They have square `−2` and meet in two nodes.
 
-Use the unique representative modulo `δ` with `E₉` coefficient zero. For one component,
-a basis is `Eᵢ − Eᵢ₊₁` for `1 ≤ i ≤ 7` together with `h − E₁ − E₂ − E₃`. For two components,
-use `Eᵢ − Eᵢ₊₁` for `i = 1, 2, 4, 5, 6, 7` together with `h − E₁ − E₄ − E₅`.
-To prove these are integral bases, use the degree condition on the cubic, or the two
-degree conditions on the line and conic, respectively. Subtract a multiple of the
-listed class having `h` coefficient one, then express the remaining coefficient vectors
-of sum zero by consecutive differences on each component. Their negative intersection
-matrices are the Cartan matrices of `E₈` and `E₇` in the displayed bases up to permutation.
+Choose the representative of each class in `R` with `E_9` coefficient zero. For one
+component take `E_i−E_{i+1}` for `1≤i≤7` and `h−E_1−E_2−E_3`. For two components take
+`E_i−E_{i+1}` for `i=1,2,4,5,6,7` and `h−E_1−E_4−E_5`. The degree conditions on the
+components show these are integral bases: subtract the given vector with `h` coefficient
+one until the `h` coefficient is zero, then use consecutive differences within each
+group, where the coefficients sum to zero. Their negative intersection matrices are
+the Cartan matrices of `E₈` and `E₇`.
 
-**Toric models for three through nine components.** The rays in the next table are written
-clockwise. Let `H` denote the fan in the row with six components, with rays `u₁, …, u₆`
-in the indicated order, and read its indices modulo six. In a row using `H`, an entry
-`i` in the last column means insert the ray `uᵢ + uᵢ₊₁` between the two indicated rays.
-The entries in a row use disjoint adjacent pairs of rays.
+**Toric models with three through six components.**
 
-| Boundary type | Starting fan | Insertions |
+For `n = 3, 4, 5, 6` take the rays, listed clockwise, and the multiplicities
+
+    n = 3: (1,0), (0,−1), (−1,1)                         with (3, 3, 3)
+    n = 4: (1,0), (0,−1), (−1,0), (0,1)                  with (2, 2, 2, 2)
+    n = 5: (1,0), (0,−1), (−1,−1), (−1,0), (0,1)         with (2, 1, 1, 1, 2)
+    n = 6: (1,0), (0,−1), (−1,−1), (−1,0), (0,1), (1,1)  with (1, 1, 1, 1, 1, 1)
+
+and let `(v_1, …, v_m)`, `m = 12 − n`, repeat each ray with its multiplicity. Prove:
+
+- On `ker V` the ordered form `b` is symmetric and positive semidefinite with radical
+  `ℤ(1, …, 1)`, and the quotient is isometric to `Q(E_6)`, `Q(D_5)`, `Q(A_4)`,
+  `Q(A_2) ⊕ Q(A_1)` respectively; the numbers of vectors of square `2` modulo the radical are
+  `72`, `40`, `20`, `8`.
+- **Integral bases.** The identification of the quotient is integral, not only a count of
+  ranks and roots. Put `d = (1, …, 1)` and `L_0 = {x ∈ ker V : x_m = 0}`; then
+  `ker V = ℤd ⊕ L_0`. The vectors `v_1 = (1, 0)` and `v_q = (0, −1)`, `q = r_1 + 1`, are a
+  basis of `N`, so on `L_0` the coordinates other than `x_1, x_q, x_m` are free and determine
+  `x_1` and `x_q`: `L_0 ≅ ℤ^{m−3}` by the *free coordinates*
+  `(x_2, x_3, x_5, x_6, x_7, x_8)`, `(x_2, x_4, x_5, x_6, x_7)`, `(x_2, x_4, x_5, x_6)`,
+  `(x_3, x_4, x_5)` for `n = 3, 4, 5, 6`. The following vectors lie in `L_0`:
+
+      n = 3: e_5 − e_6,  e_6 − e_4,  e_1 + e_4 + e_8,  e_3 − e_1,  e_2 − e_3,  e_7 − e_8
+      n = 4: e_4 − e_3,  e_3 + e_7,  e_1 + e_6,  e_5 − e_6,  e_2 − e_1
+      n = 5: e_3 + e_6,  e_1 + e_5,  e_2 − e_1,  e_1 + e_4 + e_6
+      n = 6: e_2 + e_5,  e_1 + e_4,  e_1 + e_3 + e_5
+
+  (a difference lies in one ray; in a sum the rays add to zero, for instance
+  `(1,0) + (−1,−1) + (0,1) = 0` for `e_1 + e_4 + e_6`, `n = 5`). In each line the matrix of
+  their free coordinates has determinant `±1` (`1, −1, −1, −1`), so they form a `ℤ`-basis of
+  `L_0`, and with `d` a `ℤ`-basis of `ker V`. Their Gram matrix for `b`, computed from the
+  definition `b(x, y) = ∑ x_i y_i + ∑_{i<l} det(v_i, v_l) x_i y_l`, has diagonal entries `2`,
+  and its off-diagonal entries are `−1` for the pairs of basis vectors
+  `(1,2), (2,3), (3,4), (4,5), (3,6)` for `n = 3`; `(1,2), (2,3), (3,4), (3,5)` for `n = 4`;
+  `(1,2), (2,3), (3,4)` for `n = 5`; `(1,2)` for `n = 6`; and `0` otherwise. These are the
+  Cartan matrices of `E_6` (a chain of five with a sixth vertex attached to the third), `D_5`,
+  `A_4` and `A_2 ⊕ A_1`, of determinants `3, 4, 5, 6`; and `b(d, −) = b(−, d) = 0` on `ker V`.
+  A lattice with a basis whose Gram matrix is the Cartan matrix of a simply laced type is the
+  root lattice of that type (RootSystems §3.1), which gives the isometries of the first item
+  and the root numbers.
+- Let `k` be any field, not necessarily algebraically closed, with at least `max_j r_j`
+  elements in `k^×`, where `r_j` is the multiplicity of the `j`-th ray. Blowing up, on the
+  toric surface of the fan over `k`, `r_j` distinct rational points of the smooth part of
+  `D̄_j` gives a cycle pair with `D · D_i = 0` for all `i`, for every position of the points,
+  and `(D^⊥, −·) ≅ (ker V, b)` with `[D] ↦ (1, …, 1)` (by §7.2, which holds over every field).
+  For `n = 6` the lattice is one null vector added to `Q(A_2) ⊕ Q(A_1)`, not a sum of two
+  affine lattices.
+
+**Checks.**
+- The multiplicities are `D̄_j² + 2`: the squares are `(1,1,1)`, `(0,0,0,0)`,
+  `(0,−1,−1,−1,0)` (for instance `(1,0) + (−1,−1) = 1 · (0,−1)`), `(−1, …, −1)`.
+- Ranks: `m − 2 − 1 = 6, 5, 4, 3`, the ranks of `E_6`, `D_5`, `A_4`, `A_2 + A_1`; root
+  numbers `72, 40, 20, 6 + 2`.
+- `V(1, …, 1) = ∑ r_j u_j = 0` in each line: for `n = 5`,
+  `2(1,0) + (0,−1) + (−1,−1) + (−1,0) + 2(0,1) = 0`.
+- The hexagon basis in full. The free coordinates `(x_3, x_4, x_5)` of
+  `e_2 + e_5`, `e_1 + e_4`, `e_1 + e_3 + e_5` are `(0, 0, 1)`, `(0, 1, 0)`, `(1, 0, 1)`, of
+  determinant `−1`. With `v = (1,0), (0,−1), (−1,−1), (−1,0), (0,1), (1,1)`:
+  `b(e_2 + e_5, e_2 + e_5) = 2 + det(v_2, v_5) = 2`,
+  `b(e_2 + e_5, e_1 + e_4) = det(v_2, v_4) = −1` and
+  `b(e_1 + e_4, e_2 + e_5) = det(v_1, v_2) + det(v_1, v_5) + det(v_4, v_5) = −1 + 1 − 1 = −1`,
+  `b(e_1 + e_3 + e_5, e_1 + e_3 + e_5) = 3 + det(v_1, v_3) + det(v_1, v_5) + det(v_3, v_5) = 3 − 1 + 1 − 1 = 2`,
+  and the third vector is orthogonal to the other two: Gram matrix
+  `[[2, −1, 0], [−1, 2, 0], [0, 0, 2]]`, of determinant `6`, with `6 + 2 = 8` roots.
+- Ranks and root counts do not determine the lattice: the even positive definite lattice with
+  Gram matrix `diag(2, 2, 2)` has rank three, determinant `8` and six vectors of square `2`;
+  the hexagon quotient has determinant `6` and eight. The integral basis is what tells them
+  apart.
+- The field: over `𝔽₄` each open boundary orbit has three rational points, so the triangle
+  model exists; its squares drop from `1` to `−2`, the Picard lattice has rank `10`, `D^⊥` has
+  rank seven and its quotient by the radical rank six. Over `𝔽₂` an orbit has one rational
+  point: of the three- through six-component models, the hexagon is the one
+  with enough points for distinct rational centres.
+
+**Toric models with seven through nine components.** Start with the hexagonal fan in the
+six-component case above and index its clockwise rays by `1,…,6` modulo six. At a listed
+index `i` insert the ray `u_i+u_{i+1}`. Put zero centres on the two old rays incident
+to each insertion and one centre on every other ray, including each new ray. In each
+row the pairs of old rays are disjoint. The toric blow-up lowers their boundary
+self-intersections from `−1` to `−2`, while the other old components and the inserted
+components have square `−1`. After the blow-ups at smooth points the strict boundary
+has every component of square `−2`.
+
+| Boundary type | Insertion indices | Basis modulo the diagonal null class |
 | --- | --- | --- |
-| `A₂⁽¹⁾` | `(1,0), (0,−1), (−1,1)` | none |
-| `A₃⁽¹⁾` | `(1,0), (0,−1), (−1,0), (0,1)` | none |
-| `A₄⁽¹⁾` | `(1,0), (0,−1), (−1,−1), (−1,0), (0,1)` | none |
-| `A₅⁽¹⁾` | `(1,0), (0,−1), (−1,−1), (−1,0), (0,1), (1,1)` | none |
-| `A₆⁽¹⁾` | `H` | `1` |
-| `A₇⁽¹⁾` | `H` | `1, 3` |
-| `A₇⁽¹⁾′` | `H` | `1, 4` |
-| `A₈⁽¹⁾` | `H` | `1, 3, 5` |
+| `A₆⁽¹⁾` | `1` | `e_1+e_3+e_4, e_2−e_3+e_4` |
+| `A₇⁽¹⁾` | `1,3` | `2e_1+e_2+3e_3` |
+| `A₇⁽¹⁾′` | `1,4` | `e_1+e_3` |
+| `A₈⁽¹⁾` | `1,3,5` | empty |
 
-On the smooth complete toric surface of each **resulting** fan, blow up
-`rⱼ = D̄ⱼ² + 2` distinct points on the smooth part of the component `D̄ⱼ`. Here the smooth
-part of a component excludes the two nodes of the boundary. The first four rows have
-multiplicities `(3,3,3)`, `(2,2,2,2)`, `(2,1,1,1,2)` and `(1,1,1,1,1,1)`. In the rows
-with insertions the multiplicity is zero on an old ray incident to an insertion and one
-on each of the other rays. Thus all resulting multiplicities are nonnegative, their sum
-is `m = 12 − n`, and the strict boundary is anticanonical with every component of square
-`−2`. Prove these statements for any choice of distinct centres.
+For the basis calculation, index the rays with a centre in clockwise order, starting at
+the first ray after `u_1`, and write each class with last coordinate zero as above. The
+lists of retained rays are respectively
+`((1,−1),(−1,−1),(−1,0),(0,1),(1,1))`,
+`((1,−1),(−2,−1),(0,1),(1,1))`,
+`((1,−1),(−1,−1),(−1,1),(1,1))`, and
+`((1,−1),(−2,−1),(1,2))`. The two integral equations `Vx=0` give the indicated
+bases after setting the last coordinate to zero. Substitution into `b` gives the
+matrices in the first table. For seven components the square of a vector with
+coordinates `a,b` is `2(a²−ab+2b²)`, which has value two only at `(±1,0)`.
+The determinant formula in §8.3 gives the saturation indices. In particular the
+two types with eight components have the same boundary intersection matrix and
+different embeddings.
 
-For the lattice calculation, repeat each ray `rⱼ` times in clockwise order. Use the resulting
-list `v₁, …, vₘ` in §7.2, with `eᵢ` the standard vectors of `ℤᵐ`. The unique representative
-of a class in `ker V / ℤ(1,…,1)` with last coordinate zero lies in the integral kernel of
-the matrix with columns `v₁, …, vₘ₋₁`. Prove that the following are bases of this kernel
-and evaluate the form of §7.2 on them. The last coordinate in the table is always zero.
+For each type form the family of blow-ups over the open locus of distinct centres.
+A single centre varying on its component multiplies `φ(δ)` by a multiplicative
+coordinate or its inverse, by §6.1 for the plane models and §7.4 for the toric
+models. Thus `φ(δ)≠1` can be arranged over any infinite field, and the geometric
+generic fibre has `φ(δ)` of infinite order in every characteristic. Use §8.2
+and the restriction sequence to obtain the unique anticanonical member. Rational
+values of `φ(δ)` over algebraic extensions of finite fields have finite order.
 
-| Boundary type | Basis for the quotient in toric coordinates |
-| --- | --- |
-| `A₂⁽¹⁾` | `e₁−e₂, e₂−e₃, e₄−e₅, e₅−e₆, e₇−e₈, e₃+e₆+e₈` |
-| `A₃⁽¹⁾` | `e₁−e₂, e₃−e₄, e₅−e₆, e₂+e₆, e₄+e₇` |
-| `A₄⁽¹⁾` | `e₃+e₆, e₂+e₅, e₁−e₂, e₂+e₄+e₆` |
-| `A₅⁽¹⁾` | `e₂+e₅, e₁+e₄, e₁+e₃+e₅` |
-| `A₆⁽¹⁾` | `e₁+e₃+e₄, e₂−e₃+e₄` |
-| `A₇⁽¹⁾` | `2e₁+e₂+3e₃` |
-| `A₇⁽¹⁾′` | `e₁+e₃` |
-| `A₈⁽¹⁾` | empty |
+The possible numerical pairs `(n,s)` exhaust the table: `s²` divides `n` by §8.3,
+and `1≤n≤9`. An index-two even overlattice of negative `A₃` is excluded by
+the square `−1 mod 2ℤ` of the order-two discriminant class, and determinant one
+in rank zero forces `s=3` for `n=9`. Match the boundary labels to Sakai by
+component count and, for the two eight-component cases, by the presence of
+vectors of square two in the orthogonal complement. Mizuno's Theorems 3.31–3.32
+and Appendix A give toric data for the corresponding ten types over `ℂ`.
 
-For a basis check, substitute the rays in the two linear equations and eliminate
-coordinates over `ℤ`. Equivalently, the vectors lie in the kernel, have the indicated
-rank `m − 3`, and the greatest common divisor of their maximal minors is one. On the
-first four rows the resulting Gram matrices are the indicated Cartan matrices up to
-permutation. On the next three, compute the displayed rank-two or rank-one matrices.
-In the last row the two remaining rays are linearly independent. The identity
-`∑ vᵢ = 0` identifies the boundary class with `(1,…,1)` by §8.1. In particular there is
-one common null class in the six-component case. For seven components the norm form
-is `2(a² − ab + 2b²)`, so its norm-two vectors are the two signs of the first basis
-vector. The indices `s` follow from `|det R| = n/s²` in §8.3, with determinant one in
-rank zero. In particular the two eight-component boundaries have the same intersection
-matrix and distinct embeddings in `δ^⊥/ℤδ`.
-
-**Families and completeness.** In each construction, take the indicated ordered centres
-as variables in the smooth loci of the fixed boundary components and form the relative
-blow-up over the open locus of distinct centres. Prove that `φ(δ)` in the toric models is
-`∏ (−1/tᵢ)` in the coordinates of §7.4. In the plane models it is
-`λ(𝒪_D(3h − ∑ pᵢ))` on the original cubic, with `pᵢ` the centres. In either case varying
-one centre with the others fixed varies `φ(δ)` by a multiplicative coordinate or its inverse.
-For an infinite `k` one can choose distinct `k`-rational centres with `φ(δ) ≠ 1`. The geometric
-generic fibre over any `k` has `φ(δ)` of infinite order because the period is a nonconstant
-function of a centre. In both cases §8.2 gives a unique member of `|−K_Y|`. Over an algebraic
-extension of a finite field every rational value of `φ(δ)` is torsion.
-
-Check that the pairs `(n,s)` in the first table exhaust the numerical possibilities of
-§8.1 and §8.3. Indeed, `s²` divides `n` and `n ≤ 9`, so the only additional candidates
-are `(4,2)` and `(9,1)`. The first would give an even index-two overlattice of the
-negative `A₃` lattice, but the order-two class in its discriminant group has square
-`−1` modulo `2ℤ`. The second is excluded by the rank-zero complement and
-`|det R| = n/s²`. The table uses Sakai's surface-type labels, matched by boundary component
-count and, for eight components, by `s` or the squared length of a generator of the quotient.
-For the toric and lattice data of all ten types over `ℂ`, see Mizuno, Theorems 3.31–3.32 and
-Appendix A. [Sakai][sakai] [Kajiwara–Noumi–Yamada, §3.4 and §8.1][kny] [Mizuno][mizuno].
-
-*Needs:* §6.2, §7.2–§7.5, §8.1–§8.3; RootSystems §3.1, §3.3.
+*Needs:* §6.1, §6.2, §7.2–§7.5, §8.1–§8.3; RootSystems §3.1, §3.3 (the root lattices of types `A`, `D`, `E`).
 
 ### 8.5 Prescribed periods and the nodal specialisation
 
@@ -1665,68 +2441,94 @@ Prove:
   lattices. Route: §6.5, the family of §7.5 for the combinatorial type of a toric model of a
   corner blow-up, and the relative corner contractions; `K` is saturated in the Picard
   lattice, so characters extend.
-- **Nodal specialisation in characteristic zero.** Let `k` be algebraically closed of
-  characteristic zero. For a fibre `(S, F)` with `a(δ) = 1`, let `f : S → ℙ¹` be the
-  fibration of §8.2 and `η : R → k^×` its induced period. If the field generated by
+- **Nodal specialisation.** Let `k` be algebraically closed of characteristic zero, and let
+  `(S, F)` be a fibre with `a(δ) = 1`, with its fibration `f : S → ℙ¹` (§8.2) and the induced
+  `η : R → k^×`. If the field generated by
   `η(R)` has transcendence degree `9 − n` over `ℚ`, then `f` has exactly `12 − n` singular
-  fibres other than `F`, all of type `I_1`. More precisely, with a minimal Weierstrass equation
-  `y² = x³ + Ax + B`, `Δ = 4A³ + 27B²`, `J = 4A³/Δ` of degree `d`, `H` the set of zeros of
-  `ABΔ`, and `e_P = u_P + v_P + w_P − 1 − min(3u_P, 2v_P)` for the orders `u_P, v_P, w_P` of
-  `A, B, Δ` at `P`:
-  `trdeg ℚ(η(R)) ≤ |H| − d − 2 = 9 − n − ∑_{P ≠ o} e_P`, where `o` is the point under `F`.
-  To reduce the proof to `ℂ`, descend the fibration, the ordered split boundary and line
-  bundles representing a basis of `R` to a finitely generated subfield of `k` over `ℚ`.
-  Include the finitely many values of `η` on this basis and embed that subfield in `ℂ`.
-  The geometric fibre types, the orders `u_P`, `v_P`, `w_P`, and the transcendence degree
-  of the period values are preserved under extension to either algebraic closure.
-  Over `ℂ`, the fibre `F` supplies a pole of `J`, so `J` is nonconstant. Riemann–Hurwitz
-  bounds the number of branch values outside `{0, 1, ∞}` by `|H_0| − d − 2`, where
-  `H_0 = J^{-1}{0, 1, ∞}`. Normalise the source by choosing one preimage of each of
-  `0, 1, ∞` and placing these points at `0, 1, ∞`. There are finitely many such normalised
-  degree-`d` covers with a fixed set of branch values. Indeed, the fundamental group of
-  the punctured sphere is finitely generated, so its actions on a set of size `d` form a
-  finite set. Such an action determines the unbranched cover up to isomorphism. The
-  isomorphism is holomorphic locally over the target and extends over the punctures by
-  the local power-map models. The normalisation of the source leaves only finitely many
-  choices for each isomorphism class. The coefficients are algebraic over the field of
-  the branch values, since automorphisms of `ℂ` fixing those values permute the finite set. Adjoin the source coordinates of `H ∖ H_0`
-  and take the algebraic closure inside `ℂ` to obtain a field `k_0` of transcendence degree
-  at most `|H| − d − 2`. The zero divisors of `A` and `B` are supported in `H`, and with
-  `J/(1−J) = 4A³/(27B²)` they determine `A` and `B` up to rescaling the Weierstrass
-  coordinates over `ℂ`. Therefore a model of `(S, F)` with its split cycle exists over `k_0`.
-  The geometric Picard lattice of a smooth projective rational surface is invariant under
-  extension of algebraically closed fields, by the Picard formula for point blow-ups and
-  a common resolution. Thus the chosen period classes and their restrictions are defined
-  over `k_0`, so `η(R) ⊂ k_0`. The identities `d = 12 − ∑ min(3u_P, 2v_P)`, `∑ u_P = 4`,
-  `∑ v_P = 6`, `∑ w_P = 12`, and `e_o = n − 1` give the equality. Each `e_P ≥ 0`, with
-  `e_P = 0` at a zero of `Δ` exactly when `u_P = v_P = 0` and `w_P = 1`, a fibre of
-  type `I_1`.
+  fibres other than `F`, all of type `I_1`. More precisely, choose a zero section. The global
+  Weierstrass cubic of NeronModelsAndSemistableAbelianVarietiesPartII §4.13–§4.14 has
+  coefficients `a_i ∈ H⁰(ℙ¹, 𝒪(i))`; in characteristic zero, completing the square and the
+  cube brings it to the *short form* `y² = x³ + Ax + B` with `A ∈ H⁰(𝒪(4))`, `B ∈ H⁰(𝒪(6))`,
+  unique up to `(A, B) ↦ (c⁴A, c⁶B)`, `c ∈ k^×`, and to coordinate changes of `ℙ¹`. Prove that
+  it is *minimal* at every point `P` (not both `u_P ≥ 4` and `v_P ≥ 6`, for the orders
+  `u_P, v_P, w_P` of `A`, `B` and `Δ = 4A³ + 27B²` at `P`): otherwise `A` and `B` are a fourth
+  and a sixth power of a linear form times constants, `Δ` is a twelfth power, and the fibration
+  has no fibre of type `I_n`. At `o`, the point under `F`, the fibre is multiplicative:
+  `u_o = v_o = 0`, `w_o = n ≥ 1` (§2.3 and §2.5 there). So `J = 4A³/Δ` has a pole at `o`, is not
+  constant, and is a finite morphism `ℙ¹ → ℙ¹` of degree `d ≥ 1`. Let `H` be the set of zeros
+  of `ABΔ` (a finite set containing `o`) and, for `P ∈ H`,
+  `e_P = u_P + v_P + w_P − 1 − min(3u_P, 2v_P)`. Then
+  `trdeg ℚ(η(R)) ≤ |H| − d − 2 = 9 − n − ∑_{P ∈ H ∖ {o}} e_P`.
+  For the proof, descend the fibration, the oriented boundary, line bundles lifting a
+  basis of `R`, and their period values to a finitely generated field over `ℚ`. Embed this
+  field in `ℂ`. The geometric fibre types, orders and transcendence degrees in the
+  statement are preserved by extension to algebraically closed fields. Work over `ℂ` for
+  the following four steps. (a) *Branch count.* Riemann–Hurwitz for `J`
+  (SchemeAndStackFoundations §3.2, `scheme_riemann_hurwitz`; characteristic zero, so tame) bounds the number `b` of
+  branch values outside `{0, 1, ∞}` by `|H_0| − d − 2`, `H_0 = J^{-1}{0, 1, ∞} ⊆ H`. (b)
+  *Finiteness of covers.* For a finite set `Σ ⊂ ℙ¹(ℂ)` and `d ≥ 1` there are finitely many
+  isomorphism classes, over the target, of connected finite covers of `ℙ¹` of degree `d`
+  unramified outside `Σ` (ComplexComparisonPartII C6.2, `riemannExistence`: they correspond to
+  transitive actions on `d` letters of the finitely generated fundamental group of the
+  punctured sphere). Normalise the coordinate of the source of `J` so that one chosen point
+  over each of `0, 1, ∞` is `0, 1, ∞`, and let `k_0 ⊂ ℂ` be the algebraic closure of the field
+  generated by the `b` branch values and by the coordinates of the points of `H ∖ H_0`; its
+  transcendence degree is at most `b + |H ∖ H_0| ≤ |H| − d − 2`. The conjugates of the
+  normalised `J` under `Aut(ℂ/k_0)` are again normalised covers with the same branch values, so
+  they are finitely many, and `J ∈ k_0(t)`. (c) *Descent of the surface.* What is fixed is the
+  normalised function `J`, the points of `H` and the orders `u_P, v_P`. All zeros of `A` and
+  `B` are then `k_0`-rational, so `A = a_0A_0`, `B = b_0B_0` with `A_0, B_0` forms over `k_0`
+  with the same zeros and multiplicities; `B²/A³ = (4/27)(1/J − 1)` gives `b_0²/a_0³ ∈ k_0^×`,
+  and a rescaling `(A, B) ↦ (c⁴A, c⁶B)` puts the equation over `k_0`. The minimal resolution of
+  the Weierstrass surface over `k_0`, with the fibre over the pole `o` of `J` and a choice of
+  branches at its nodes, is a model of `(S, F)` with its split oriented cycle. (d) *The period.*
+  `λ` is defined over `k_0` (§6.1), so `η` commutes with `Aut(ℂ/k_0)`; `η(R)` is countable, and
+  a number transcendental over the countable algebraically closed field `k_0` has an
+  uncountable orbit; so `η(R) ⊂ k_0`. Finally `d = 12 − ∑ min(3u_P, 2v_P)`, `∑ u_P = 4`,
+  `∑ v_P = 6`, `∑ w_P = 12` (sums over `P ∈ H`, the orders being zero elsewhere), `e_o = n − 1`
+  give the equality. For `P ∈ H`, `e_P ≥ 0` (`w_P ≥ min(3u_P, 2v_P)` and
+  `u_P + v_P + w_P ≥ 1`), with `e_P = 0` at a zero of `Δ` exactly when `u_P = v_P = 0`,
+  `w_P = 1`, a fibre of type `I_1`. Outside `H` the expression would be `−1`; such points do
+  not enter the sum.
 
 **Checks.**
 - `n = 9`: `R = 0`, the hypothesis is empty, and the inequality forces `e_P = 0` for all
-  `P ≠ o`: three fibres of type `I_1` besides `I_9`.
+  `P ∈ H ∖ {o}`: three fibres of type `I_1` besides `I_9`.
 - A fibration with a fibre of type `II` (a cusp) besides `I_n` has `u_P, v_P ≥ 1`, `w_P = 2`,
   so `e_P ≥ 1` and the transcendence degree is at most `8 − n`: the cusp is detected although
   the fibre is irreducible.
 - Count: `e_o = 0 + 0 + n − 1 − 0 = n − 1`, and
   `∑_{P ∈ H} e_P = 4 + 6 + 12 − |H| − (12 − d) = 22 − |H| − 12 + d`.
+- The degree-bounded tuples of NeronModelsAndSemistableAbelianVarietiesPartII §4.10 alone do
+  not give the equation: the zero tuple
+  has `Δ = 0` and defines no elliptic surface. The cubic of §4.13–§4.14 is the equation of the
+  given surface, and its multiplicative fibre `F` gives `J` a pole of order `n ≥ 1`.
+- `y² = x³ − 3t⁴x + 2t⁶ + t²`: `Δ = 27t⁴(4t⁴ + 1)` has order `4` at `∞`, where `A` is a unit, a
+  fibre `I_4`; at `0`, `(u, v, w) = (4, 2, 4)`, minimal because `v < 6`, and `e_0 = 5`; the
+  other points of `H` are the simple zeros of `4t⁴ + 1` and of `2t⁴ + 1`, with `e_P = 0`.
+  `J = −4t⁸/(4t⁴ + 1)` has degree `8`, `|H| = 10`, and both sides of the bound are `0`:
+  `10 − 8 − 2 = 9 − 4 − 5`. The domain of the sum matters: at `t = 1`, `A = −3`, `B = 3`,
+  `Δ = 135`, so `(u, v, w) = (0, 0, 0)`, the point is not in `H`, and the expression for `e`
+  would be `−1`; a sum over all `P ≠ o` would contain infinitely many terms `−1`.
 
-*Needs:* §6.5, §7.3, §7.5, §8.1, §8.2; NeronModelsAndSemistableAbelianVarietiesPartII §2.3,
-§2.5, §4.10 (Weierstrass equations and fibre types of a rational elliptic surface);
-AlgebraicTopology Layer 1 (van Kampen); Mathlib covering-space monodromy and
-transcendence degree.
+*Needs:* §6.1, §6.5, §7.3, §7.5, §8.1, §8.2; NeronModelsAndSemistableAbelianVarietiesPartII
+§2.3, §2.5 (fibre types and minimal equations), §4.13–§4.14 (the global Weierstrass cubic with
+coefficients in `H⁰(𝒪(i))`); SchemeAndStackFoundations §3.2 (`scheme_riemann_hurwitz`);
+ComplexComparisonPartII C6.0, C6.2 (`riemannExistence`, finiteness of covers with given
+branch locus); Mathlib transcendence degree.
 
 ### Examples
 
-The ten models of §8.4, including both eight-component types and the nine-component model.
-A Halphen pencil of index one is the case `φ(δ) = 1`.
+The ten models of §8.4, including both eight-component types; the Halphen pencil of
+index one as the case `φ(δ) = 1`.
 
 ### Dependencies
 
-Layers 6 and 7; NeronModelsAndSemistableAbelianVarietiesPartII §2.3, §2.5, §4.0, §4.4–§4.10;
+Layers 5 to 7; NeronModelsAndSemistableAbelianVarietiesPartII §2.3, §2.5, §4.0, §4.4–§4.9,
+§4.13–§4.14, §6.1; SchemeAndStackFoundations §3.2; ComplexComparisonPartII C6.0, C6.2;
 RootSystems §3.1, §3.3.
 
-## Layer 9: elliptic pairs, weak del Pezzo surfaces and restriction to nef and big divisors
+## Layer 9: elliptic pairs and weak del Pezzo surfaces
 
 Fix the lattice `P_r = ℤh ⊕ ℤe_1 ⊕ … ⊕ ℤe_r` with `h² = 1`, `e_i² = −1` and the other products
 zero, `a = 3h − ∑ e_i`, `R_r = a^⊥`, `Δ_r = {α ∈ R_r : α² = −2}` (the *roots*), and `W_r` the
@@ -1746,13 +2548,51 @@ An *elliptic pair* over `k` is a log Calabi–Yau pair `(S, E)` of dimension two
   of a smooth cubic. Route: contract `(−1)`-curves down to a surface without any (§5.1, §5.2);
   it is `ℙ²`, or `F_N` with `σ_0 · E = 2 − N ≥ 0`, so `N ∈ {0, 2}`; and a blow-up of `F_0` or
   `F_2` at a point of `E` is a blow-up of `ℙ²` at two points.
-- For a composite of `r ≤ 8` blow-ups of `ℙ²` the following are equivalent: the centres lie on
-  the successive strict transforms of a smooth cubic; no centre lies on a `(−2)`-curve of the
+- For a composite `S` of `r ≤ 8` blow-ups of `ℙ²`, over an algebraically closed field of any
+  characteristic, the following are equivalent: no centre lies on a `(−2)`-curve of the
   surface on which it is blown up (*almost general position*; Demazure's Définition 1 expresses
   it by a condition on infinitely near centres, no line through four of the points and no
   irreducible conic through seven); the anticanonical system has no fixed component; every
   integral curve `C` has `C · K < 0` or is a `(−2)`-curve (Demazure, III, Définition 1 and
-  Théorème 1).
+  Théorème 1, for these three conditions).
+- **Smooth anticanonical curves.** If the centres lie on the successive strict transforms of a
+  smooth cubic, they are in almost general position, in every characteristic (the strict
+  transform `E` is anticanonical, irreducible with `E² ≥ 1`, hence nef; a `(−2)`-curve is
+  disjoint from `E`, and every centre lies on `E`). Conversely a surface `S` in almost general
+  position is the surface of an elliptic pair if and only if `|−K_S|` has a smooth member, and
+  then the centres lie on the successive strict transforms of its image, a smooth cubic. A
+  smooth member exists when `char k = 0` or `char k ≥ 5`. Route, valid in both cases: add
+  `8 − r` centres so that the eight are still in almost general position (Demazure, III, §4);
+  for `r = 8` the anticanonical system is a pencil without fixed component, with a single base
+  point at which two of its members meet transversally (Demazure, III, Proposition 2, in every
+  characteristic). All but finitely many members are integral, and special members need not
+  be: a member `A = ∑ m_i A_i` has `1 = −K · A = ∑ m_i (−K · A_i)` with every term nonnegative
+  (`−K` is nef), so exactly one component has `−K · A_i = 1`, with multiplicity one, and the
+  others are `(−2)`-curves; these have classes of square `−2` in the negative definite lattice
+  `K^⊥`, so there are finitely many, and each lies in one member. A member containing a
+  `(−2)`-curve may be reducible or non-reduced (Check below). Blowing up the base point gives
+  a fibration over `ℙ¹` from a smooth surface, with a section (the exceptional curve). Its
+  generic fibre `X_η` is proper of dimension one over the function field `K` of `ℙ¹`, regular
+  (its local rings are local rings of the smooth surface) and of arithmetic genus one
+  (`A² + K · A = 0` on the blown-up surface), and it is geometrically integral: the section
+  passes through points at which the fibration is smooth (the differential of the fibration
+  is split by that of the section), so the smooth locus of `X_η` is a nonempty, hence dense,
+  open subset with a `K`-rational point; it is connected, so geometrically connected, and
+  smooth, so geometrically irreducible and geometrically reduced; and `X_η`, a regular curve,
+  has no embedded points, so it is geometrically reduced everywhere. These four properties
+  (proper, geometrically integral, regular, of dimension one and genus one) are exactly the
+  hypotheses of `regularGenusOne_char_two_or_three`. A regular curve of this kind that is not
+  smooth exists only in characteristics two and three
+  (NeronModelsAndSemistableAbelianVarietiesPartII §4.16, `regularGenusOne_char_two_or_three`:
+  by Tate's theorem on genus change `(p − 1)/2` divides the genus drop `1` of the cusp;
+  Liedtke, Theorem 5.1 and Corollary 5.2); so for `p = 0` or `p ≥ 5` the general
+  member is smooth, also at the base point, and its image in the surface with `r` centres is a
+  smooth anticanonical curve (the contracted curves meet it once, transversally). In
+  characteristics two and three a smooth member need not exist (the Check below, in
+  characteristic three): there its existence is a hypothesis, and the criterion above stays
+  the statement. Demazure's exposé III deduces smoothness from Bertini's theorem, which is
+  valid in characteristic zero; exposé IV, §0, corrects this in print (in general the member
+  is integral, and smooth at the centres).
 - For a composite of `r ≤ 8` blow-ups of `ℙ²`, `−K` is ample if and only if the centres are
   distinct points of `ℙ²`, no three on a line, no six on a conic, and no cubic passes through
   eight of them with a singular point at one of them, if and only if no class `α` with
@@ -1769,9 +2609,32 @@ An *elliptic pair* over `k` is a log Calabi–Yau pair `(S, E)` of dimension two
   `(−2)`-curve. Four collinear points cannot lie on a smooth cubic.
 - Nine points on a smooth cubic give an elliptic pair of degree `0`: `−K` is nef and not big.
   The bound `r ≤ 8` is the condition `E² ≥ 1`.
+- The range of characteristics: `(p − 1)/2` is `2, 3, 5` for `p = 5, 7, 11` and does not divide
+  `1`; it is `1` for `p = 3`, where a cuspidal generic fibre is allowed and occurs (next
+  Check).
+- No smooth anticanonical curve in characteristic three. The pencil spanned by `Y²Z − X³` and
+  `Z³` has the single base point `[0 : 1 : 0]`, of multiplicity nine, and near it the base
+  ideal is `(u, x⁹)` for `x = X/Y`, `z = Z/Y`, `u = z − x³`. Blow up the first eight of the
+  successive base points. Cubics restricted to the branch `z = x³` modulo `x⁸` realise all of
+  `1, x, …, x⁷`, so the conditions are independent and `|−K_S|` is exactly the pencil
+  (`10 − 8 = 2`). Its members are the curves `y² = x³ + t`, each integral with a cusp at
+  `x³ = −t`, `y = 0`, and one special member, supported on `Z = 0` and not reduced: the line
+  `Z = 0` is the tangent to the branch `z = x³` and passes through the first three centres, so
+  its strict transform is a `(−2)`-curve (`1 − 3 = −2`) and occurs in that member with
+  multiplicity three. The generic member `y² = x³ + t` over `k(t)` is regular, geometrically
+  integral and not smooth: it acquires the cusp after adjoining a cube root of `t`. So the
+  pencil has non-integral special members while its generic member is geometrically integral,
+  and the supplier's theorem applies to it and permits it, the characteristic being three.
+  The surface is
+  in almost general position (two general members share no component and meet only in the
+  remaining base point, so `−K_S` is nef, and no centre lies on a `(−2)`-curve) and carries no
+  elliptic pair.
 
 *Needs:* §2.1, §5.1, §5.2, §5.3; SchemeAndStackFoundations §5.10 (adjunction, Hodge index,
-Nakai–Moishezon).
+Nakai–Moishezon); for smooth members in characteristic at least five,
+NeronModelsAndSemistableAbelianVarietiesPartII §4.16 (a proper, geometrically integral,
+regular curve of arithmetic genus one over a field is smooth unless the characteristic is two
+or three).
 
 ### 9.2 Plane markings
 
@@ -1813,8 +2676,10 @@ divisor with `𝒪_S(E) ≅ ω_S^{-1}`, `E² > 0` and `E · B_i > 0` for every c
 be smooth or reduced). Put `P_E = E^⊥`, `Δ = {α ∈ P_E : α² = −2}` and
 `ρ : P_E → Pic(E)`, `α ↦ 𝒪_S(α)|_E`. Then:
 
-- For `α ∈ Δ`: `ρ(α)` is trivial if and only if `α` or `−α` is effective; exactly one of them
-  is, and every component of that effective divisor is a `(−2)`-curve disjoint from `E`.
+- For `α ∈ Δ`: `ρ(α)` is trivial if and only if `α` or `−α` is effective. When `ρ(α)` is
+  trivial, exactly one of them is, and every component of that effective divisor is a
+  `(−2)`-curve disjoint from `E`. When `ρ(α)` is not trivial, neither `α` nor `−α` is
+  effective.
   Route: if `h⁰(α) = 0`, the section `1` of `𝒪_E` maps to a nonzero class in
   `H¹(𝒪_S(α − E))`, dual to `H¹(𝒪_S(−α))`, and `χ(−α) = 1 + ½(α² + α · K) = 0` with
   `h²(−α) = h⁰(α − E) = 0` gives `h⁰(−α) ≥ 1`; conversely a component `C` of an effective
@@ -1828,7 +2693,10 @@ be smooth or reduced). Put `P_E = E^⊥`, `Δ = {α ∈ P_E : α² = −2}` and
 **Checks.**
 - Three points `p_1, p_2, p_3` of a smooth cubic and `α = h − e_1 − e_2 − e_3`:
   `ρ(α) = 𝒪_E(1)(−p_1 − p_2 − p_3)` is trivial exactly when the points are collinear, when the
-  line is the `(−2)`-curve.
+  line is the `(−2)`-curve. For three distinct points that are not collinear `ρ(α)` has degree
+  zero and is not trivial, and neither sign is effective: `α` is not, because no line passes
+  through the three points, and `−α` is not, because `(−α) · h = −1` for the nef class `h`. So
+  "exactly one of `±α` is effective" holds on the wall only.
 - `α = e_1 − e_2`: `ρ(α) = 𝒪_E(p_1 − p_2)`, trivial exactly when `p_2` is infinitely near
   `p_1`.
 - `χ(α) = 1 + ½(−2 − 0) = 0` for a root: Riemann–Roch alone gives no section, the restriction
@@ -1848,36 +2716,43 @@ Let `k` be algebraically closed, `Z` a normal projective surface, and `E ⊂ Z` 
 effective Cartier divisor with support in the regular locus such that `𝒪_Z(E)` is ample and
 `ω_{Z_reg} ≅ 𝒪(−E)|_{Z_reg}`. Let `π : S → Z` be the minimal resolution (a birational morphism
 from a smooth projective surface contracting no `(−1)`-curve), with contracted curves
-`C_1, …, C_r`. Construct the projective minimal resolution by surface resolution followed by
-contractions over `Z` as in §5.1. Use the resolution theorem for schemes of finite type over a
-field from the Stacks Project, Theorem 54.14.5. Prove:
+`C_1, …, C_r`. Prove:
 
 - `π` is an isomorphism over `Z_reg`; `ω_S ≅ 𝒪_S(−E − B)` for a unique `B = ∑ b_i C_i` with
   integers `b_i ≥ 0`; on each connected component of `⋃ C_i` the `b_i` are all zero or all
   positive; `χ(𝒪_E) = 0`.
 - For a singular point `p`, all `b_i` over `p` vanish if and only if all curves over `p` are
-  `(−2)`-curves, and then `R¹π_*𝒪_S` vanishes at `p`.
+  `(−2)`-curves, and then `R¹π_*𝒪_S` vanishes at `p`. Route for the vanishing; the genus of
+  the single curves does not suffice, the thickenings of the fibre matter. Let `W = ∑ w_i C_i`
+  be a nonzero effective divisor supported on the curves over `p`. Their intersection matrix
+  is negative definite (AlgebraicModuliForArithmeticGeometryPartII §4.5), so
+  `∑ w_i (W · C_i) = W² < 0` and some `C_i` in the support of `W` has `W · C_i < 0`. In
+  `0 → 𝒪_{C_i}(−(W − C_i)) → 𝒪_W → 𝒪_{W − C_i} → 0` the kernel is a line bundle on
+  `C_i ≅ ℙ¹` of degree `−W · C_i + C_i² = −W · C_i − 2 ≥ −1`, with vanishing `H¹`; by induction
+  on `∑ w_i` (the case `W = C_i` being `H¹(𝒪_{ℙ¹}) = 0`), `H¹(W, 𝒪_W) = 0`. Every infinitesimal
+  fibre `S_n = S ×_Z Spec 𝒪_{Z,p}/𝔪^n` is a closed subscheme of such a `W` (its ideal contains a
+  power of the ideal `𝒪(−∑ C_i)` of the reduced fibre), and the kernel of `𝒪_W → 𝒪_{S_n}` has
+  support of dimension at most one and no `H²`; so `H¹(𝒪_{S_n}) = 0` for all `n`. By the
+  theorem on formal functions (SchemeAndStackFoundations §4.9) the completion of the stalk of
+  `R¹π_*𝒪_S` at `p` is zero, and the stalk, a finite module over `𝒪_{Z,p}`, is zero.
 - **Dichotomy.** Either `B = 0`: then `E ∈ |−K_S|`, `−K_S` is nef, `K_S² = E²`,
   `h¹(𝒪_S) = h¹(𝒪_Z)`, and an integral curve `C ⊂ S` is contracted by `π` if and only if it is
   disjoint from `E`, if and only if it is a `(−2)`-curve. Or `B ≠ 0`: then `h¹(S, 𝒪_S) ≥ 1`, and
   `Z` is not rational. Route for the second case: `H⁰(𝒪_B) ≠ 0` injects into
   `H¹(𝒪_S(−E − B)) = H¹(ω_S)` because `H⁰(𝒪_S(−E)) = 0`.
-- If `H¹(Z, 𝒪_Z) = 0`: `B = 0` if and only if every singular point is of the first kind, if and
+- If `H¹(Z, 𝒪_Z) = 0`: `B = 0` if and only if every singular point is of `(−2)` type (all
+  curves over it are `(−2)`-curves; the crepant case), if and
   only if `h¹(𝒪_S) = 0`; then `χ(𝒪_S) = 1`, §9.3 applies to `(S, E)`, `Z` is smooth exactly when
   `−K_S` is ample, and the roots with trivial period are the roots in the span of the `C_i`.
 
-For the discrepancy coefficients, choose the canonical divisor on `S` using the rational
-top form with divisor `−E` on the regular locus. The exceptional intersection matrix is
-negative definite and has nonnegative off-diagonal entries. Adjunction and minimality give
-`K_S · C_i ≥ 0`. On each connected block the inverse matrix has nonpositive entries, with
-strict negativity within that block. This gives the asserted signs and the zero case. In the
-zero case the exceptional configuration consists of smooth rational `(−2)`-curves with
-negative definite intersection matrix. Its graph is of type `ADE`. To prove the vanishing,
-induct on the multiplicity sum of an effective exceptional cycle `Z′`. Negative definiteness
-provides a component `C_i` with `Z′ · C_i < 0`. In the restriction sequence from `Z′` to
-`Z′ − C_i` the kernel is `𝒪_{C_i}(−Z′ + C_i)`, of degree at least `−1`. Thus `H¹(𝒪_{Z′}) = 0`.
-These cycles give a cofinal system of neighbourhoods of the exceptional fibre, so formal
-functions give `R¹π_*𝒪_S = 0` at the singular point.
+For the sign of `B`, represent the canonical class by the divisor of the rational
+top form with divisor `−E` on the regular locus. Then `K_S + E` is supported on the
+exceptional curves. Adjunction and minimality give `K_S · C_i ≥ 0` for each of them.
+Each connected block of the exceptional intersection matrix is negative definite with
+nonnegative off-diagonal entries. Its inverse has strictly negative entries on that
+block, giving coefficients of `−(K_S + E)` that are either all zero or all positive.
+Adjunction gives `χ(𝒪_E) = −E · (E + K_S)/2 = 0` because `E` misses the exceptional
+curves.
 
 **Checks.**
 - The quadric cone in `ℙ³` (`ω = 𝒪(−2)` on the regular locus) with `E` a smooth intersection
@@ -1886,10 +2761,21 @@ functions give `R¹π_*𝒪_S = 0` at the singular point.
 - The cone in `ℙ³` over a smooth plane cubic (`ω = 𝒪(−1)`) with `E` a hyperplane section
   avoiding the vertex: `S` is a `ℙ¹`-bundle over the cubic, the contracted curve `C` is a
   section of square `−3` with `K_S · C = 3`, so `B = C ≠ 0`, and `h¹(𝒪_S) = 1`.
+- The vanishing on thickenings. For two `(−2)`-curves meeting in one point and
+  `W = C_1 + C_2`: `W² = −2`, `W · C_1 = −1`, and removing `C_1` has kernel `𝒪_{C_1}(−C_2)` of
+  degree `−1`, with no `H¹`. For `W = 2C` over the vertex of the quadric cone: `W · C = −4`
+  and the kernel `𝒪_C(−C)` has degree `2`. On the cubic cone the same sequence for `W = C` is
+  `H¹(𝒪_C) ≠ 0` for the curve `C` of genus one: the argument uses that the curves are rational
+  of square `−2`.
 - A smooth del Pezzo surface with a smooth anticanonical curve: `π` is the identity, `B = 0`,
   no contracted curve.
 
-*Needs:* §5.1, §9.3; SchemeAndStackFoundations §2.20, §4.9 (formal functions), §5.9, §5.10.
+*Needs:* §5.1 (contraction of `(−1)`-curves, to pass from a resolution to the minimal one),
+§9.3; EllipticKTheory §6.2 (`excellentSurfaceResolution`: a projective resolution of an
+excellent surface that is an isomorphism over the regular locus); SchemeAndStackFoundations
+§2.20, §4.9 (the theorem on formal functions), §4.13 (normal and regular schemes), §5.9,
+§5.10; AlgebraicModuliForArithmeticGeometryPartII §4.5 (negative definiteness of the
+contracted curves).
 
 ### 9.5 The determinant period on the Grothendieck group
 
@@ -1899,7 +2785,14 @@ rational curves, with components `C_1, …, C_t`. On `K_0(X)` (SchemeAndStackFou
 let `q_C(x) = (rank x, (deg (det x)|_{C_j})_j)`, `Λ_C = ker q_C`, and
 `P_C = {L ∈ Pic(X) : L · C_j = 0 for all j}`. Prove:
 
-- For a perfect complex `F` on `X`, `det(Li^*F) ≅ (det F)|_C`. Hence
+- For a perfect complex `F` on `X`, `det(Li^*F) ≅ (det F)|_C`. This is not a new determinant
+  comparison: on the smooth projective surface `X` a perfect complex is a bounded complex of
+  finite locally free sheaves (the resolution property and `K0.toG0_bijective` of
+  SchemeAndStackFoundations §5.7), `Li^*` is the termwise pullback, the determinant is the
+  alternating tensor product of the determinants of the terms (`K0.det`), and on each term the
+  comparison is Tau Ceti's `FiniteLocallyFreeSheaf.pullbackDeterminantIso`, which holds for
+  every morphism of schemes with no flatness hypothesis (for a term of locally constant rank,
+  `FiniteLocallyFreeSheaf.pullbackDetIso` of AlgebraicVectorBundles §3.2). Hence
   `φ_C : Λ_C → Pic⁰(C)`, `x ↦ det(Li^*x)`, is a homomorphism equal to `x ↦ (det x)|_C`, and
   `φ_C([𝒪_p]) = 𝒪_C` for every closed point `p`, on `C` or not.
 - `χ_X(x, y) = −c_1(det x) · c_1(det y)` for `x, y ∈ Λ_C`, where
@@ -1907,17 +2800,21 @@ let `q_C(x) = (rank x, (deg (det x)|_{C_j})_j)`, `Λ_C = ker q_C`, and
 - If the right radical of `χ_X` on `K_0(X)` is zero, all closed points have the same class
   `η`, and `0 → ℤη → Λ_C → P_C → 0` (the second map `det`) is split exact, with the splitting
   `s(L) = [L] − [𝒪_X] − (χ(L) − χ(𝒪_X))η`; so `Λ_C/ℤη ≅ P_C` and `φ_C` induces `L ↦ L|_C`.
-- For a cycle with `C · C_j = 0` for all `j`: `[𝒪_C] = s(𝒪_X(C))` and
-  `φ_C([𝒪_C]) = 𝒪_X(C)|_C`. For an anticanonical cycle `φ_C ∘ s` is the period point of §7.3;
-  for a smooth anticanonical curve it is the period of §9.3.
+- For a cycle with `C · C_j = 0` for all `j`, with no hypothesis on the radical:
+  `det [𝒪_C] = 𝒪_X(C)` (from `0 → 𝒪_X(−C) → 𝒪_X → 𝒪_C → 0`), `[𝒪_C] ∈ Λ_C`, and
+  `φ_C([𝒪_C]) = 𝒪_X(C)|_C`. If moreover the right radical of `χ_X` is zero, so that `s` is
+  defined, then `[𝒪_C] = s(𝒪_X(C))` (the two differ by a multiple of `η`, and both have Euler
+  characteristic `0`).
+- If the right radical of `χ_X` is zero: for an anticanonical cycle `φ_C ∘ s` is the period
+  point of §7.3, and for a smooth anticanonical curve it is the period of §9.3. The splitting
+  `s`, and every statement that uses it, carries this hypothesis.
 
-Use functoriality and additivity of the determinant of a perfect complex. The determinant
-of a point sheaf is trivial because its support has codimension two. Riemann–Roch for the
-Euler pairing of rank-zero classes gives the intersection formula. Every point class pairs
-on the right as the rank functional, so all point classes agree when the right radical
-vanishes. A rank-zero class with trivial determinant then equals its Euler characteristic
-times the point class, by Riemann–Roch and the same vanishing of the right radical. This
-also shows that the displayed splitting is additive.
+For the splitting, use Riemann–Roch in the Euler pairing. Every point class pairs
+on the right as the rank functional. With zero right radical these classes all
+equal `η`. Every rank-zero class with trivial determinant equals its Euler
+characteristic times `η`, since the difference has zero pairing against every class
+by Riemann–Roch. The displayed splitting has the prescribed determinant and Euler
+characteristic zero, which also proves its additivity.
 
 **Checks.**
 - `x = [𝒪(A)] − [𝒪]`, `y = [𝒪(B)] − [𝒪]`: Riemann–Roch gives
@@ -1926,8 +2823,20 @@ also shows that the displayed splitting is additive.
   `𝒪_C`: a trivial determinant does not mean a zero restriction.
 - `ℙ²`: `K_0` has the basis `[𝒪], [𝒪(1)], [𝒪(2)]` with unipotent Euler matrix, the radical is
   zero, and `η = [𝒪] − 2[𝒪(1)] + [𝒪(2)]`.
+- The termwise determinant: for the complex `𝒪 → 𝒪(H)` in degrees `0` and `1`, the determinant
+  is `𝒪 ⊗ 𝒪(H)^{-1} = 𝒪(−H)`, the dual being on the term of odd degree, and both sides of the
+  comparison are `𝒪_C(−H)`.
+- The radical can be nonzero, and then `s` is not defined: on a smooth projective surface
+  `X → B` fibred over a curve of genus one with a section and with a fibre that is a cycle
+  `C` (a base change of a rational elliptic surface along a double cover of `ℙ¹` by an
+  elliptic curve, unramified over the singular fibres), the pullback `M` of a nontrivial line
+  bundle of degree zero on `B` is nontrivial, and `[M] − [𝒪_X]` has rank zero and numerically
+  trivial determinant, so it lies in the right radical by Riemann–Roch. Here `C · C_j = 0`
+  and `φ_C([𝒪_C]) = 𝒪_X(C)|_C` still holds.
 
-*Needs:* §6.1, §7.3, §9.3; SchemeAndStackFoundations §5.7, §5.8, §5.10.
+*Needs:* §6.1, §7.3, §9.3; SchemeAndStackFoundations §5.7 (`K_0`, `K0.det`, the resolution
+property), §5.8, §5.10; Tau Ceti `FiniteLocallyFreeSheaf.pullbackDeterminantIso`;
+AlgebraicVectorBundles §3.2 (`FiniteLocallyFreeSheaf.pullbackDetIso`).
 
 ### 9.6 The rank and degree kernel for a smooth anticanonical boundary
 
@@ -1936,6 +2845,23 @@ Let `k` be algebraically closed, `(S, E)` an elliptic pair with a plane marking,
 classes form a basis of `K_0(S)` with Euler matrix `χ(F_i, F_j)` upper triangular with ones on
 the diagonal (a full exceptional collection gives one). Put `v_i = (rank, deg)(Li^*F_i) ∈ ℤ²`,
 `V(x) = ∑ x_i v_i`, `L = ker V` and `b` the ordered form of §7.2 for this order. Prove:
+
+- **The skew-Euler comparison.** For perfect complexes `F, G` on `S`,
+  `χ_E(Li^*F, Li^*G) = χ_S(F, G) − χ_S(G, F) = det(v(F), v(G))`, where
+  `v = (rank, deg) ∘ Li^*`. This holds on all of `K_0(S)`, not only in rank zero. Route: since
+  `ω_S ≅ 𝒪_S(−E)`, tensoring `0 → 𝒪_S(−E) → 𝒪_S → i_*𝒪_E → 0` with `G` gives an exact triangle
+  `G ⊗ ω_S → G → i_*Li^*G`; applying `χ_S(F, −)` and the adjunction
+  `Ext^•_S(F, i_*Li^*G) = Ext^•_E(Li^*F, Li^*G)` gives
+  `χ_E(Li^*F, Li^*G) = χ_S(F, G) − χ_S(F, G ⊗ ω_S)`, and Serre duality on the surface gives
+  `χ_S(F, G ⊗ ω_S) = χ_S(G, F)` (the degrees `i` and `2 − i` have the same parity). On the
+  curve `E` of genus one, Riemann–Roch gives
+  `χ_E(A, B) = rank A · deg B − rank B · deg A` for perfect complexes `A, B`.
+- **The ordered form is the Euler form.** `b(x, y) = χ_S(∑ x_i [F_i], ∑ y_i [F_i])` for all
+  `x, y ∈ ℤ^m`: for `i < l` the comparison gives
+  `det(v_i, v_l) = χ(F_i, F_l) − χ(F_l, F_i) = χ(F_i, F_l)`, because the Euler matrix is upper
+  triangular; the diagonal entries of both matrices are `1`; and below the diagonal both
+  vanish. With §9.5, `b(x, y) = −c_1(det x) · c_1(det y)` on `L ⊆ Λ_E`, which is what
+  identifies `b|_L` in the items below.
 
 - `m = r + 3 = 12 − n` and `V` is surjective. The coefficient vector `d` of the class `η` of a
   point is primitive, lies in `L`, and spans the radical of `b|_L`; `w ∈ L` has `b(w, w) = 0`
@@ -1946,60 +2872,20 @@ the diagonal (a full exceptional collection gives one). Put `v_i = (rank, deg)(L
   `(α, c) ↦ 𝒪_S(α)|_E`; the vectors of square `2` modulo `ℤd` correspond to the roots, and the
   period is nontrivial on all of them exactly when `−K_S` is ample.
 
-The upper triangular Euler matrix is unimodular. The rank and degree map is onto using
-the classes of `𝒪_S` and `𝒪_S(E_i)`. Under the given basis, Riemann–Roch gives the
-antisymmetrisation of the Euler pairing as `det(v_i, v_j)`, so its matrix is exactly the
-ordered form in §7.2. On the kernel, §9.5 identifies it with the negative intersection
-form on `R_r` and a summand generated by the point class.
-
 **Checks.**
 - `r = 3`: `m = 6`, `rank L = 4`, `L/ℤd ≅ Q(A_2) ⊕ Q(A_1)`, `8` roots. `r = 8`: `m = 11`,
   `rank L = 9`, `Q(E_8)`, `240` roots.
 - The same ranks and root numbers as the cycle side of §8.4 for `n = 6, 5, 4, 3`.
-- The sign: `χ(d, d) = 0` and `χ(∑ w_i [F_i]) = 1` distinguishes `d` from `−d`.
+- The skew-Euler comparison on classes of nonzero rank: for `F = 𝒪`, `G = 𝒪(h)` on a plane
+  blow-up, `χ_S(F, G) = h⁰(𝒪_{ℙ²}(1)) = 3` and `χ_S(G, F) = χ(𝒪(−h)) = 0`, while
+  `v(F) = (1, 0)`, `v(G) = (1, 3)` and `det = 3`. The rank-zero identity of §9.5 says nothing
+  about this pair.
+- The sign: `χ(∑ d_i [F_i]) = χ(𝒪_p) = 1` for the coefficient vector `d` of the class of a
+  point, and `χ(∑ (−d_i) [F_i]) = −1`, while `χ(d, d) = χ(−d, −d) = 0`: the Euler
+  characteristic distinguishes `d` from `−d`, and the radical form does not.
 
-*Needs:* §7.2, §9.2, §9.3, §9.5.
-
-### 9.7 Curves disjoint from a nef and big divisor
-
-Let `k` be a field of characteristic zero and `S` a smooth projective surface over `k`.
-Let `E` be an effective nef divisor with `E² > 0`, `r_E : Pic(S) → Pic(E)` the restriction,
-and `𝒞` a set of integral curves disjoint from the support of `E`. Put `Q_𝒞` for the subgroup
-of `Pic(S)` they generate and `Q̃_𝒞` for the set of classes numerically equivalent to a rational
-combination of them. Prove:
-
-- `Q_𝒞 ⊆ ker r_E`.
-- If `α ∈ Q̃_𝒞` and `𝒪_S(α)|_E` has a nonzero section, then `α ∈ Q_𝒞`. In particular
-  `ker r_E ∩ Q̃_𝒞 = Q_𝒞`: `Q_𝒞` is primitive in `ker r_E`, `r_E` embeds `Q̃_𝒞/Q_𝒞` in
-  `Pic(E)`, and a numerically trivial class with trivial restriction to `E` is zero.
-- In the setting of §9.3 in characteristic zero, write `Q` for the lattice spanned by the
-  `(−2)`-curves disjoint from `E`. Then `Q` is the span of the roots with trivial period,
-  `ker ρ ∩ Q^sat = Q`, and `ρ` embeds `Q^sat/Q` in the torsion of `Pic(E)`. If `E` is a smooth
-  genus-one curve, each finite subgroup of `Q^sat/Q` is generated by at most two elements.
-  If `E` is a cycle of rational curves, its restriction has degree zero on each component
-  and each finite subgroup is cyclic by §6.1.
-
-Route: for `α ≡ ∑ c_i C_i` choose a log resolution `p : S′ → S` of the support of the
-curves in the sum, with centres disjoint from `E`. Put `E′ = p^*E`, `B = ∑ c_i p^*C_i`,
-and `α′ = p^*α − ⌈B⌉`. The class `E′ − α′` is the round-up of the nef and big rational
-divisor `E′ − p^*α + B ≡ E′`, whose fractional part has strict normal crossings.
-Kawamata–Viehweg vanishing and Serre duality give `H¹(S′, 𝒪_{S′}(α′ − E′)) = 0`. Thus the
-section on `E′` lifts and defines an effective divisor numerically equivalent to
-`−(⌈B⌉ − B)`. Intersecting with an ample divisor shows that both effective divisors are
-zero. Push the relation `p^*α ∼ ⌈B⌉` to `S` to get `α ∈ Q_𝒞`.
-
-**Checks.**
-- `E² > 0` is needed: on a rational surface with a pencil of curves of genus one having a
-  double fibre `2F_0`, let `E` and `E_1` be two smooth fibres and `𝒞 = {E_1}`. Then
-  `[F_0] ∈ Q̃_𝒞 ∖ Q_𝒞` (`2[F_0] = [E_1]`), and `𝒪(F_0)|_E` is trivial because `F_0` is
-  disjoint from `E`.
-- For a weak del Pezzo surface of degree three with exactly one `(−2)`-curve `α`,
-  `Q = ℤα = Q^sat` (`α` is primitive: `α² = −2` is not four times an integer).
-- A subgroup `(ℤ/2)³` cannot occur in `Q^sat/Q` when `E` is a smooth curve: the 2-torsion of
-  an elliptic curve has order four.
-
-*Needs:* §9.3; AlgebraicModuliForArithmeticGeometry §9.10 (`algebraicAdjointVanishing`);
-ResolutionOfSingularitiesCharacteristicZero §5.2; SchemeAndStackFoundations §2.20, §5.10.
+*Needs:* §7.2, §9.2, §9.3, §9.5; SchemeAndStackFoundations §2.20 (Serre duality on a smooth
+projective surface) and §5.8 (Riemann–Roch on the curve `E`).
 
 ### Examples
 
@@ -2008,8 +2894,9 @@ surface as an intersection of two quadrics and its cone degenerations (§9.4).
 
 ### Dependencies
 
-Layers 5 and 7; SchemeAndStackFoundations §2.20, §4.13, §5.7–§5.10; RootSystems §3.1, §3.3;
-AlgebraicModuliForArithmeticGeometry §9.10; ResolutionOfSingularitiesCharacteristicZero §5.2.
+Layers 5 and 7; EllipticKTheory §6.2; SchemeAndStackFoundations §2.20, §4.9, §4.13,
+§5.7–§5.10; AlgebraicModuliForArithmeticGeometryPartII §4.5; AlgebraicVectorBundles §3.2; NeronModelsAndSemistableAbelianVarietiesPartII §4.16; RootSystems
+§3.1, §3.3.
 
 ## Layer 10: families of plane-marked elliptic pairs
 
@@ -2029,7 +2916,23 @@ on `E` and respects `μ`. The *full restriction* is `ℓ_S = j^* ∘ μ : P_r �
 `ℓ_S(h)` of degree three and `ℓ_S(e_i)` of degree one on the fibres. Prove:
 
 - The definition is stable under base change `T′ → T`, and `ℓ` commutes with it.
-- The degree-one Abel map `E(T) → Pic¹_{E/T}(T)`, `p ↦ [𝒪_E(p)]`, is bijective, for every `T`.
+- The degree-one Abel map `E(T) → Pic¹_{E/T}(T)`, `p ↦ [𝒪_E(p)]`, is bijective, for every `T`:
+  the morphism of fppf sheaves `a_1 : E → Pic¹_{E/T}` defined by the diagonal divisor is an
+  isomorphism. The projective case is imported, not proved here: for `E → T` projective over a
+  noetherian base, `a_1` is the section-free Abel map of JacobianChallengePartII §2.1, with
+  its compatibility with arbitrary base change; for a class `α` of degree one the morphism
+  `i_α : E → J`, `P ↦ a_1(P) − α`, to the Jacobian of §0.3 there is a closed immersion and, in
+  genus one, an isomorphism `E ≅ J`, in every characteristic (§2.4 there; over a field,
+  `a_1` is an isomorphism of torsors also when the curve has no rational point, §2.1 there).
+  When `E → T` has a section `o`, the class `α = [𝒪_E(o)]` is of degree one,
+  `i_α(P) = a_1(P) − a_1(o)`, and `a_1` is the composite of the isomorphism `i_α` with the
+  translation `J → Pic¹_{E/T}` by `α`, hence an isomorphism. What is proved here is the
+  extension from a projective family with a section to a smooth proper `E → T` over a locally
+  noetherian base, by fppf descent:
+  being an isomorphism of sheaves is fppf local on `T`; the smooth surjection `E → T` is an
+  fppf cover over which `E` acquires the diagonal section `o`; with a section, `𝒪(3o)` is
+  relatively very ample, so `E` is projective Zariski locally on the base, the imported
+  statement applies there with `α = [𝒪(o)]`, and `a_1` commutes with the base change.
 - For `T = Spec k` with `k` algebraically closed, a family is an elliptic pair of §9.1 with a
   plane marking whose centres are distinct points of `ℙ²`.
 
@@ -2040,9 +2943,19 @@ on `E` and respects `μ`. The *full restriction* is `ℓ_S = j^* ∘ μ : P_r �
   reducible curve, and the family statement of §10.2 is not claimed for them.
 - Equality of `ℓ` is equality of sections of the Picard sheaf over `T`, which is stronger
   than equality on every fibre when `T` is not reduced.
+- The pointed form: for an elliptic curve `(E, o)` over a field, `a_1(o) = [𝒪_E(o)]` and
+  `i_α(P) = a_1(P) − a_1(o) = [𝒪_E(P − o)]`, which is `P` under `J(E) ≅ E`; the same formula
+  holds for sections over the dual numbers, where it is the identity on tangent displacements.
+- The Abel map over the dual numbers `A = k[ε]/(ε²)`: two sections of `E_A` with the same
+  closed point and first-order difference `ε ≠ 0` have the same class on the closed fibre and
+  different images under `a_1`, which is injective on `A`-points; a statement on fibres alone
+  would not see this, so the isomorphism is needed at the level of sheaves.
 
-*Needs:* §9.1, §9.2; Tau Ceti `TauCeti.AlgebraicGeometry.relativePicardPresheaf` and
-`TauCeti/AlgebraicGeometry/PicardFunctor/Fppf.lean`; SchemeAndStackFoundations §3.4, §3.7.
+*Needs:* §9.1, §9.2; Tau Ceti `TauCeti.AlgebraicGeometry.relativePicardPresheaf` and its fppf
+sheafification `TauCeti.AlgebraicGeometry.relativePicardFppfSheaf`; SchemeAndStackFoundations
+§3.4, §3.7; JacobianChallengePartII §0.3 (the Jacobian and `Pic¹`), §2.1 (the section-free
+Abel map and its base change), §2.4 (the degree-one Abel map is a closed immersion, and an
+isomorphism in genus one).
 
 ### 10.2 Reconstruction and uniqueness
 
@@ -2059,7 +2972,12 @@ Prove (Mérindol, §2.1–§2.3; Looijenga 1982, appendix):
   families of plane-marked pairs over `T` to the set of such data, compatible with base
   change.
 
-Route. (i) A line bundle representing `μ(e_i)` fppf locally has `h⁰ = 1`, `h¹ = h² = 0` on
+Route. Cohomology and base change is used in the form of JacobianChallenge §C.2: for a proper
+flat morphism to an affine noetherian base `Spec A` and a locally free sheaf, a bounded complex
+of finite projective `A`-modules computes the cohomology after every base change `A → B`, flat
+or not; when the higher cohomology of the fibres vanishes, the direct image is locally free
+and commutes with every base change, in particular with `k[ε]/(ε²) → k`. (i) A line bundle
+representing `μ(e_i)` fppf locally has `h⁰ = 1`, `h¹ = h² = 0` on
 every fibre, so by cohomology and base change its sections define a relative effective Cartier
 divisor `ℰ_i`, independent of the representative, with fibres the exceptional curves, and
 `ℰ_i ∩ j(E)` is a section `p_i` with `ℓ(e_i) = [𝒪_E(p_i)]`. (ii) A line bundle representing
@@ -2068,32 +2986,67 @@ divisor `ℰ_i`, independent of the representative, with fibres the exceptional 
 it defines identifies with a morphism from `S` to the projective bundle `ℙ` of the rank three
 bundle `π_*ℋ`, where `ℋ` represents `H` locally, a bundle over `T` that depends only on
 `(E, H)` because twisting `ℋ` by a line bundle from `T` does not change it, and that carries
-`E` embedded by `H`. (iii) `S → ℙ` contracts exactly the `ℰ_i` and is the blow-up of the
-sections `p_i ⊂ E ⊂ ℙ`. (iv) An automorphism of `ℙ` over an Artinian base that is the identity
+`E` embedded by `H`. (iii) The morphism `c : S → ℙ` so defined is the blow-up of the sections
+`p_i ⊂ E ⊂ ℙ`. That it is so on every fibre does not identify the centre over a non-reduced
+base; the steps are these. *The image of `ℰ_i`.* The morphism `g_i : ℰ_i → T` is smooth and
+proper with fibres `ℙ¹`, so `g_{i*}𝒪 = 𝒪_T` after every base change, and the representative
+`ℳ` of `μ(h)` has degree `h · e_i = 0` on its fibres; by cohomology and base change `ℳ|_{ℰ_i}`
+is the pullback of the line bundle `g_{i*}(ℳ|_{ℰ_i})` of `T`. So the surjection from the
+pullback of `π_*ℋ` onto `ℳ|_{ℰ_i}` that defines `c|_{ℰ_i}` is the pullback of a surjection on
+`T` (adjunction, and `g_i` is faithfully flat), and `c|_{ℰ_i} = s_i ∘ g_i` for a section `s_i`
+of `ℙ`, as morphisms of schemes. Composing with the section `ℰ_i ∩ j(E)` of `g_i`, on which
+`c` is the embedding of `E`, gives `s_i = p_i`. *The ideal.* Let `Z ⊂ ℙ` be the union of the
+sections `p_i(T)`, pairwise disjoint and flat over `T`, so that the formation of `ℐ_Z`
+commutes with every base change. The `ℰ_i` are pairwise disjoint and lie in `c^{-1}(Z)` as
+schemes, so `c^*ℐ_Z → 𝒪_S` has image in `𝒪_S(−∑ ℰ_i)`; on every geometric fibre `c_t` is the
+blow-up of the `r` points and `c_t^*ℐ_{Z_t} → 𝒪(−∑ ℰ_{i,t})` is surjective; hence the
+cokernel of `c^*ℐ_Z → 𝒪_S(−∑ ℰ_i)` vanishes on the fibres and so vanishes (Nakayama), and
+the inverse image ideal of `Z` is the invertible ideal `𝒪_S(−∑ ℰ_i)`. *The isomorphism.* The
+universal property of the blow-up gives a morphism `S → Bl_Z ℙ` over `ℙ`; both sides are
+proper and flat over `T` (§7.5 for the blow-up of the sections) and the morphism is an
+isomorphism on every geometric fibre, so it is finite, its map of structure sheaves is
+surjective (Nakayama) and the kernel of that map vanishes on the fibres because the target
+is flat over `T`, hence vanishes. The blow-up of a section of a smooth family of surfaces
+commutes with every base change (§7.5), which is what makes the reconstruction compatible
+with base change and gives the fibres over non-reduced bases. (iv) An automorphism of `ℙ` over an Artinian base that is the identity
 on the embedded cubic `E` is the identity (`H⁰(T_{ℙ²}(−3)) = 0`), which gives uniqueness, and
 uniqueness gives descent of the local constructions.
 
 **Checks.**
-- `r = 0` is the plane with a cubic, `(ℙ(π_*ℋ), E)`, classified by `H` alone; the theorem is
-  stated for `r ≥ 1` and its proof covers this case.
+- `r = 0` is a plane bundle with a cubic, classified by `H` alone: the family is `(ℙ, E)`,
+  where `ℙ` is obtained by fppf descent from the bundles `ℙ(π_*ℋ)` for local representatives
+  `ℋ` of `H`, and it need not be the projectivisation of a vector bundle on `T` when `E → T`
+  has no section. For `r ≥ 1` the section `p_1` rigidifies a representative of `H`, and `ℙ` is
+  the projectivisation of `π_*ℋ` for the rigidified `ℋ`. The theorem is stated for `r ≥ 1`, and
+  its proof covers `r = 0` in this twisted form.
 - `r ≤ 8` and ampleness of `−K` are not used: for `r = 12` the fibres have `K² = −3` and the
   statement holds.
 - Equality of the normal bundle classes `ℓ(a)` alone does not give an isomorphism: translating
   all `p_i` by a point `t` of order `9 − r` and `H` by `3t` keeps `ℓ(a)` (§10.3).
 - Over `T = Spec k[ε]/(ε²)` two families with the same closed fibre and different first-order
-  positions of `p_1` have different `ℓ(e_1)` and are not isomorphic.
+  positions of `p_1` have different `ℓ(e_1)` and are not isomorphic. In step (iii), with
+  local coordinates `x, y` of `ℙ` at the centre, the two centres have the ideals `(x, y)` and
+  `(x − ε, y)`, equal modulo `ε`; the factorisation of `c|_{ℰ_1}` through a section of `ℙ`
+  returns the second one for the second family (`c^*(x − ε)` and `c^*y` vanish on `ℰ_1`,
+  `c^*x` restricts to `ε`), which the blow-downs of the fibres do not see.
 
-*Needs:* §10.1; StableReduction §2.1 (cohomology and base change);
-SchemeAndStackFoundations §4.11 (blow-ups along sections); Tau Ceti `TauCeti/AlgebraicGeometry/Blowup/BaseChange.lean`.
+*Needs:* §7.5 (blow-up of a section and arbitrary base change), §10.1; JacobianChallenge §C.2
+(the finite projective complex, cohomology and base change); SchemeAndStackFoundations §2.6
+(coherent cohomology), §4.11 (blow-ups); Tau Ceti `TauCeti/AlgebraicGeometry/Blowup/`.
 
 ### 10.3 What the periods of degree zero determine
 
 Assume `E → T` has a section `o`, and identify `E ≅ Pic⁰_{E/T}` by `z ↦ [𝒪_E(z − o)]`. Let
-`n = 9 − r` and `ρ = ℓ|_{R_r}`. Prove: if two families have
+`n = 9 − r` and `ρ = ℓ|_{R_r}`. If two families have
 the same `ρ`, there is a unique `t ∈ E(T)` with `ℓ′(h) − ℓ(h) = 3t` and `p′_i = p_i + t` for all
 `i`, and a unique isomorphism `S ≅ S′` respecting the markings and inducing the translation by
 `t` on `E`. The classes `ℓ(a)` of the normal bundle also agree if and only if `[n]t = 0`.
-Requiring the identity on `E` forces `t = 0`.
+Requiring the identity on `E` forces `t = 0`. Set `t = p′_1 − p_1`. Equality of
+the restrictions on `e_i − e_1` and `h − 3e_1` gives the displayed equalities of
+the marked data. Translations on the genus-one curve carry the degree-three line
+bundle and the marked sections to the corresponding data for the second family,
+so §10.2 gives the isomorphism. Evaluating the difference on `a = 3h − ∑ e_i`
+gives `[9−r]t`.
 
 **Checks.**
 - `r = 1`: `R_1 = ℤ(h − 3e_1)`, `ρ(h − 3e_1) = H − 3p_1`, and `t = p′_1 − p_1`.
@@ -2118,13 +3071,141 @@ Let `(E, o)` be an elliptic curve over a field `k`, `1 ≤ r ≤ 8`, `n = 9 − 
 - For `k = ℂ`, `E = ℂ^×/q^ℤ` with `0 < |q| < 1`, and an exact sequence
   `0 → ℤδ → K → R_r → 0` of lattices: the map
   `{χ ∈ Hom(K, ℂ^×) : χ(δ) = q} → 𝖳(ℂ)`, `χ ↦ (α ↦ [χ(α̃)])`, is a holomorphic covering with
-  fibres torsors under `Hom(R_r, ℤ)`, and the pullback of the analytification of `𝒮` along it is
-  a smooth projective analytic family whose period at `χ` is `α ↦ [χ(α̃)]`.
+  fibres torsors under `Hom(R_r, ℤ)`. The family `𝒮` lives over `𝖳°` only: the pullback of its
+  analytification along the restriction of the covering to the inverse image of `𝖳°(ℂ)`, the
+  open set of the `χ` with `χ(α̃) ∉ q^ℤ` for every root `α`, is a smooth projective analytic
+  family whose period at `χ` is `α ↦ [χ(α̃)]`.
 
 Route: for `r ≥ 3` the basis `α_0, α_1, …, α_{r−1}` of §9.2 gives
 `p_{i+1} = p_i − ρ(α_i)` and `H = ρ(α_0) + p_1 + p_2 + p_3`; for `r = 1, 2` the bases
 `h − 3e_1` and `e_1 − e_2, h − 3e_1`. By §9.3 the fibre over `ρ` has `−K` ample exactly when no
 root has trivial period; the complement of `𝖳°` is a finite union of proper closed subgroups.
+
+**Comparison over analytic bases.** The uniqueness of §10.2 holds for analytic pullbacks of
+algebraic families, over every complex analytic space, reduced or not, for every `r ≥ 1` (no
+ampleness is used). Let `B_0` be a scheme locally of finite type over `ℂ` and `E → B_0` a
+smooth projective morphism with geometric fibres connected curves of genus one, so that
+`𝒫 = Pic³_{E/B_0} ×_{B_0} (Pic¹_{E/B_0})^r` is a scheme, separated and locally of finite type
+over `B_0` (JacobianChallengePartII §0.3). For `i = 1, 2` let `b_i : B_i → B_0` be a morphism
+of schemes locally of finite type over `ℂ` and `(S_i, j_i, μ_i)` a family of plane-marked
+pairs over `B_i` with boundary `E ×_{B_0} B_i`; its full restriction is a morphism
+`ℓ_i : B_i → 𝒫` over `B_0` (the values of `ℓ_{S_i}` on `h, e_1, …, e_r`). Let `T` be a complex
+analytic space and `u_i : T → B_i^an` holomorphic maps with
+`b_1^an ∘ u_1 = b_2^an ∘ u_2 = w`. The *pullback families* are the analytic spaces
+`𝒮_i = T ×_{B_i^an} S_i^an` over `T`; both contain `ℰ = T ×_{B_0^an} E^an` as a closed subspace,
+and for a point `t ∈ T` the fibre of `𝒮_i` is the analytification of the fibre of `S_i` at
+`u_i(t)`, whose Picard group carries the marking `μ_i` (line bundles on it are algebraic,
+ComplexComparisonPartII C1.9). An *isomorphism of pullback families* is an isomorphism of
+analytic spaces `𝒮_1 → 𝒮_2` over `T` that restricts to the identity of `ℰ` and whose pullback
+matches the markings on the fibre at every point of `T`. Prove:
+
+- There is an isomorphism of pullback families `𝒮_1 → 𝒮_2` if and only if
+  `ℓ_1^an ∘ u_1 = ℓ_2^an ∘ u_2` as holomorphic maps `T → 𝒫^an` (the two pullback families have
+  the same full restriction); equality at the points of `T` does not suffice when `T` is not
+  reduced. The isomorphism is then unique.
+- The isomorphism commutes with every analytic base change `T′ → T`; in particular a pullback
+  family has no automorphism other than the identity, also over a non-reduced `T`.
+
+Route. *Existence.* Let `Z ⊆ B_1 ×_{B_0} B_2` be the equaliser of `ℓ_1 ∘ pr_1` and
+`ℓ_2 ∘ pr_2`, a closed subscheme because `𝒫 → B_0` is separated. Over `Z` the two families
+have equal full restrictions, so §10.2 gives a unique isomorphism `Θ` between their pullbacks
+to `Z`, the identity on the boundary and respecting the markings. Analytification preserves
+fibre products and closed subschemes with their full ring sheaves, hence equalisers
+(ComplexComparisonPartII §C-1.1), so `(u_1, u_2)` is a holomorphic map `T → Z^an`, and the
+pullback of `Θ^an` along it is an isomorphism of pullback
+families; its formation commutes with base change in `T`. *Uniqueness.* It suffices that an
+automorphism `F` of a pullback family `𝒮 = T ×_{B^an} S^an` is the identity. For a point `t`
+and `m ≥ 1` let `A = 𝒪_{T,t}/𝔪_t^m`, a local Artinian `ℂ`-algebra; the holomorphic map from
+the analytic space of `Spec A` to `B^an` is the analytification of a morphism `Spec A → B`,
+and the restriction of `𝒮` is the analytification of the family `S_A` over `Spec A`, a proper
+scheme over `ℂ`. By the algebraicity of holomorphic maps between proper complex schemes with
+nilpotents (ComplexComparisonPartII C4.4), `F` restricts to the analytification of an
+automorphism `F_A` of `S_A` over `A`, the identity on `E_A`. It respects the marking on the
+closed fibre, hence the marking `μ_A`, because `Pic(S_A) → Pic(S_t)` is injective
+(`H¹(S_t, 𝒪) = 0`). By §10.2 over the Artinian base `Spec A`, `F_A` is the identity. So `F` is
+the identity on points, and for a point `s` of `𝒮` over `t` the endomorphism `F^♯ − id` of the
+noetherian local ring `𝒪_{𝒮,s}` has image in `⋂_m 𝔪_t^m 𝒪_{𝒮,s} = 0` (Krull's intersection
+theorem). *Necessity.* Let `F : 𝒮_1 → 𝒮_2` be an isomorphism of pullback families. Two
+holomorphic maps from `T` to an analytic space are equal as soon as their restrictions to
+every `Specan 𝒪_{T,t}/𝔪_t^m` are equal (the two homomorphisms into the noetherian local ring
+`𝒪_{T,t}` agree modulo every power of `𝔪_t`; Krull). Over `A = 𝒪_{T,t}/𝔪_t^m` the restriction
+of `F` is, as in the proof of uniqueness, the analytification of an isomorphism
+`S_{1,A} → S_{2,A}` of families of plane-marked pairs over `Spec A`, the identity on `E_A` and
+compatible with the markings; an isomorphism of families pulls `j_2^* ∘ μ_2` back to
+`j_1^* ∘ μ_1`, so `ℓ_1 ∘ u_1` and `ℓ_2 ∘ u_2` agree on `Spec A`. No analytic relative Picard
+sheaf is used: the equality of full restrictions is an equality of holomorphic maps to the
+analytification of the algebraic Picard scheme.
+
+**Comparison with an identification of the boundaries.** The boundaries of two families need
+not be pulled back from one algebraic family, and an identification of them over `T` need
+not be the identity: it may vary holomorphically with the point of `T`. For a family of
+plane-marked pairs with `r ≥ 1` over a base `B` with boundary `E → B`, its *marked points* are
+the sections `σ = (h, p_1, …, p_r)` of `E → B` with `[𝒪_E(p_i)] = ℓ(e_i)` and
+`[𝒪_E(h)] = ℓ(h) − 2ℓ(e_1)`, which exist and are unique by the Abel bijection of §10.1; they
+determine `ℓ`, and `(H, L_1, …, L_r) ↦ (a_1^{-1}(H − 2L_1), a_1^{-1}(L_1), …, a_1^{-1}(L_r))` is
+an isomorphism from `𝒫` to the `(r + 1)`-fold fibre power of `E`. For `k = 1, 2` let `B_k` be a
+scheme locally of finite type over `ℂ`, `E_k → B_k` smooth and projective with geometric
+fibres connected curves of genus one, and `(S_k, j_k, μ_k)` a family of plane-marked pairs
+over `B_k` with boundary `E_k` and marked points `σ_k`. Let `T` be a complex analytic space,
+`u_k : T → B_k^an` holomorphic, `ℰ_k = T ×_{B_k^an} E_k^an`, `𝒮_k = T ×_{B_k^an} S_k^an`, and
+`σ_k^T` the `r + 1` holomorphic sections of `ℰ_k → T` pulled back from `σ_k`. Let
+`ψ : ℰ_1 → ℰ_2` be an isomorphism of analytic spaces over `T`. An *isomorphism of pullback
+families over `ψ`* is an isomorphism of analytic spaces `𝒮_1 → 𝒮_2` over `T` that restricts to
+`ψ` on the boundaries and whose pullback matches the markings on the fibre at every point.
+Prove:
+
+- There is an isomorphism of pullback families over `ψ` if and only if `ψ ∘ σ_1^T = σ_2^T`
+  (equality of `r + 1` holomorphic sections of `ℰ_2 → T`). It is then unique, and it commutes
+  with every analytic base change `T′ → T`.
+- If `E_1` and `E_2` are pulled back from one `E → B_0` and `ψ` is the identity, the condition
+  is `ℓ_1^an ∘ u_1 = ℓ_2^an ∘ u_2`, and this is the comparison above.
+- *Holomorphic sections of a pulled back line bundle.* Let `X → B` be smooth and projective
+  over a scheme locally of finite type over `ℂ`, `ℋ` a line bundle on `X` with `H¹ = 0` on
+  every fibre, `V` the locally free direct image of `ℋ`, and `u : T → B^an` holomorphic. Then
+  every holomorphic section of the pullback of `ℋ^an` over the inverse image of an open
+  `T′ ⊆ T` is, uniquely, a section of `u^*V^an` over `T′`.
+
+Route. *Sections.* Over `A = 𝒪_{T,t}/𝔪_t^m` the pullback is the analytification of the proper
+scheme `X_A` with the line bundle `ℋ_A`, whose holomorphic sections are algebraic
+(ComplexComparisonPartII C1.9) and form `V ⊗ A` (cohomology and base change, JacobianChallenge
+§C.2). Let `s_1, …, s_d` be a frame of `V` near `u(t)`. Uniqueness: if `∑ a_i s_i = 0` with
+`a_i` holomorphic, the `a_i` vanish in every `A`, hence vanish (Krull). Existence: choose
+points `x_1, …, x_d` of the fibre at `t` at which the evaluations of `s_1, …, s_d` are
+independent, and holomorphic sections of the smooth map `T ×_{B^an} X^an → T` through them,
+near `t`; the matrix `(s_i(x_j))` is invertible near `t`, so for a holomorphic section `s`
+there are holomorphic `a_i` with `s − ∑ a_i s_i` vanishing along all `x_j`; over every `A` at
+every nearby point this difference is a combination of the `s_i` vanishing along the `x_j`,
+hence zero, so it is zero (Krull). *Uniqueness* of the isomorphism over `ψ`: two of them differ by
+an automorphism of `𝒮_1` that is the identity on `ℰ_1`, which is the identity by the
+comparison above. *Necessity.* Over `A` the maps `ψ` and the isomorphism are analytifications
+of isomorphisms `ψ_A : E_{1,A} → E_{2,A}` and `S_{1,A} → S_{2,A}` over `A`
+(ComplexComparisonPartII C4.4); so `(S_{2,A}, j_2 ∘ ψ_A, μ_2)` is a family of plane-marked
+pairs with boundary `E_{1,A}` isomorphic to `(S_{1,A}, j_1, μ_1)`, their full restrictions are
+equal (§10.2), that is `ψ_A^*𝒪(x) ≅ 𝒪(ψ_A^{-1} ∘ x)` for the marked points `x` of the second
+family, and by the Abel bijection `ψ_A ∘ σ_{1,A} = σ_{2,A}`; Krull gives the equality over
+`T`. *Existence*, locally on `T` (the local isomorphisms glue by uniqueness). On `E_k` let
+`ℋ_k = 𝒪(h_k + 2p_{k,1})`, of degree three with class `ℓ_k(h)`, and `V_k` its direct image, of
+rank three; `E_k` is embedded in `ℙ(V_k)` by the sections of `ℋ_k`. Since `ψ` carries the
+sections `h_1^T, p_{1,1}^T` to `h_2^T, p_{2,1}^T`, it carries the ideal of one divisor to that
+of the other: `ψ^*ℋ_2^T ≅ ℋ_1^T`. By the item on sections, pulling sections back by `ψ` is a
+holomorphic isomorphism `u_2^*V_2^an → u_1^*V_1^an`, that is, a holomorphic map `g` from `T`
+to the analytification of the scheme `G` of linear isomorphisms between the pullbacks of
+`V_2` and `V_1` to `B_1 × B_2`; let `γ` be the induced isomorphism of the two plane bundles
+over `G`. Over every `A` the restriction of `g` is the algebraic pullback of sections by
+`ψ_A`, and since the curves are embedded by these sections, `γ` restricts there to `ψ_A` on
+the embedded curves. Let `G′ ⊆ G` be the closed subscheme
+over which `γ(E_1) = E_2`: the equaliser of the two morphisms from `G` to the Hilbert scheme
+of `ℙ(V_2)` given by `γ(E_1)` and `E_2`, closed because the Hilbert scheme is separated
+(SchemeAndStackFoundations §4.14). The two composites `T → Hilb^an` agree over every `A`,
+by the last sentence, so they are equal (Krull) and `g` maps to
+`G′^an` (ComplexComparisonPartII §C-1.1). Over `G′` the restriction `β` of `γ` is an algebraic
+isomorphism of the two curves; its pullback along `g` and `ψ` agree over every `A`, hence are
+equal. So `(S_1, j_1, μ_1)` and `(S_2, j_2 ∘ β, μ_2)`, pulled back to `G′`, are two families
+with the boundary `E_1 ×_{B_1} G′`; their marked points are `σ_1` and `β^{-1} ∘ σ_2`, whose
+pullbacks to `T` agree by hypothesis, so their full restrictions agree as holomorphic maps on
+`T`; and the comparison above, with `B_0 = B_1 = B_2 = G′`, gives the isomorphism. The
+representability of holomorphic isomorphisms between pullbacks of arbitrary projective flat
+families by the analytification of an Isom scheme is not used and not claimed.
 
 **Checks.**
 - `r = 1`: `Δ_1 = ∅`, `𝖳° = 𝖳 = E`, all surfaces are the blow-up of `ℙ²` at one point, and the
@@ -2132,11 +3213,42 @@ root has trivial period; the complement of `𝖳°` is a finite union of proper 
 - `r = 2`: `𝖳° = {ρ(e_1 − e_2) ≠ o}`, the condition `p_1 ≠ p_2`.
 - `r = 3`: the walls are `p_i = p_j` and `H = p_1 + p_2 + p_3` (collinear points), `8/2 = 4`
   subgroups.
+- The analytic comparison over the double point `T = Specan ℂ[ε]/(ε²)`, `r = 1`,
+  `B_1 = B_2 = Pic³_E × E` with the universal family and a constant curve `E`: two holomorphic
+  maps `u_1, u_2` with the same closed point `(H, p)` and tangent vectors `(0, v_1)`, `(0, v_2)`
+  give pullback families with the same closed fibre; they are isomorphic exactly when
+  `v_1 = v_2`, since `ℓ(e_1) ∘ u_i` is the point `p` with tangent vector `v_i`. A comparison
+  of fibres alone would identify them for all `v_1, v_2`, and so would the condition
+  `ℓ_1(u_1(t)) = ℓ_2(u_2(t))` at the one point `t` of `T`: with a local parameter `z` at `p`,
+  `u_1^*z = 0` and `u_2^*z = ε` have the same value `0` at the point and differ by `ε`. The
+  equaliser of the two functions `0` and `ε` on `T` is the reduced point, cut out by `(ε)`.
+- A varying identification of the boundaries. `T` a disc, `r = 1`, a constant curve `E` with
+  origin, `t : T → E` a nonconstant holomorphic map, the first family with data `(H, p)`
+  constant and the second with `(H + 3t, p + t)`; `ψ` the translation by `t` on `T × E`. The
+  marked points are `(h, p)` with `[h] = H − 2p`, and `(h + t, p + t)`, since
+  `H + 3t − 2(p + t) = (H − 2p) + t`: `ψ ∘ σ_1^T = σ_2^T`, and the families are isomorphic
+  over `ψ`. They are not isomorphic over the identity of `T × E`: `ℓ(e_1)` is `p` for one and
+  `p + t` for the other. The class `H − 3p` of degree zero is the same for both (§10.3).
+- Uniqueness needs the marking and the boundary only through §10.2: for the pullback of one
+  family along `u_1 = u_2` the theorem returns the identity, and for `r = 1` over a point the
+  only automorphism of the blown-up plane fixing the cubic pointwise is the identity
+  (`H⁰(T_{ℙ²}(−3)) = 0` and the cubic spans the plane).
 - The fibres over the walls of `𝖳` are not in the family: there the plane construction gives a
-  surface with a `(−2)`-curve, or has coinciding centres.
+  surface with a `(−2)`-curve, or has coinciding centres. For `r = 2`, a `χ` with `χ(δ) = q`
+  that is trivial on a lift of `e_1 − e_2` maps to a point with `ρ(e_1 − e_2) = o`, that is
+  `p_1 = p_2`: it is in the domain of the covering and not in the domain of the pulled back
+  family.
 
 *Needs:* §9.2, §9.3, §10.2, §10.3; ComplexComparisonPartII Layer C0 (analytification) for the
-last item.
+last item of the first list; for the comparison over analytic bases, §10.1, §10.2,
+JacobianChallengePartII §0.3 (the Picard scheme of a projective family of curves),
+ComplexComparisonPartII §C-1.1 (analytification of schemes locally of finite type, with
+nilpotents, its universal property, its fibre products and closed subschemes, and the local
+product structure of the analytification of a smooth morphism), C1.9 (line bundles on a
+proper complex scheme and their sections are algebraic) and C4.4 (holomorphic maps between
+proper complex schemes are algebraic); for the comparison with an identification of the
+boundaries also JacobianChallenge §C.2 and SchemeAndStackFoundations §4.14 (the Hilbert
+scheme of a projective bundle is separated).
 
 ### Examples
 
@@ -2145,13 +3257,15 @@ family of degree four del Pezzo surfaces containing a fixed elliptic normal quar
 
 ### Dependencies
 
-Layer 9; StableReduction §2.1; SchemeAndStackFoundations §2.6, §3.4, §3.7, §4.11; Tau Ceti Picard functors and
-blow-ups; ComplexComparisonPartII Layer C0.
+Layers 7 and 9; JacobianChallenge §C.2; JacobianChallengePartII §0.3, §2.1, §2.4;
+SchemeAndStackFoundations §2.6, §3.4, §3.7, §4.11, §4.14; Tau Ceti Picard functors and
+blow-ups; ComplexComparisonPartII Layer C0, §C-1.1, C1.9, C4.4.
 
 ## Layer 11: periods of the logarithmic 2-form over the complex numbers
 
-In this layer varieties are over `ℂ`, homology is singular homology with integer coefficients
-of the analytic space, and complex manifolds carry their complex orientation.
+In §§11.1–11.3 varieties are over `ℂ`, homology is singular homology with integer coefficients
+of the analytic space, and complex manifolds carry their complex orientation. Section 11.4
+is algebraic and works over any field of characteristic zero.
 
 ### 11.1 The topology of the complement of a nodal curve
 
@@ -2159,33 +3273,64 @@ Let `X` be a smooth projective rational surface, `C ⊂ X` a nonempty reduced no
 allowed) with components `C_1, …, C_c`, `U = X ∖ C`, `P = Pic(X) = H²(X)`, `B = ∑ ℤ[C_i]`,
 `K = B^⊥`, `q_C : P → ℤ^c`, `x ↦ (x · C_i)_i`. Prove:
 
-- `0 → H¹(C) → H_2(U) → K → 0` is exact, the first map being the *tube map* `t` (the circle
-  bundle over a cycle in the smooth part of `C`) and the second the map to `H_2(X) = P`;
-  `H_2(U)` is free, and `t(H¹(C))` is a primitive subgroup.
+- `0 → H¹(C) → H_2(U) → K → 0` is exact, the second map being the map to `H_2(X) = P` and the
+  first the *tube map* `t`, defined as the connecting map `H_3(X, U) → H_2(U)` composed with
+  the duality isomorphism `H¹(C) ≅ H_3(X, U)`. Its relation to circle bundles is through the
+  smooth locus `C°` of `C`, an oriented surface that is not compact when `C` has nodes, and
+  not through `H_1(C)`: let `e : H_1(C°) → H¹(C)` be Poincaré duality `H_1(C°) ≅ H¹_c(C°)` on
+  `C°` followed by extension by zero `H¹_c(C°) → H¹(C)`. Then `t(e(γ)) = τ(γ)`, the class of
+  the circle bundle of small radius over a 1-cycle `γ` in `C°`, oriented (circle, `γ`) as in
+  §11.2; the sign of the duality isomorphism is fixed by this equation. The map `e` is
+  surjective (its cokernel lies in `H¹` of the finite set of nodes) and does not factor
+  through `H_1(C)`: a small loop in one branch around a node bounds a disc in `C`, and its
+  tube is the small torus `{|x| = |y| = ε}` at the node; the loops in the two branches,
+  each counterclockwise, have opposite images under `e` and give the torus with its two
+  orientations. `H_2(U)` is free, and `t(H¹(C))` is a primitive subgroup.
 - `H_1(U) ≅ coker q_C`.
 - `0 → P/B → H²(U) → H_1(C) → 0` is exact, the first map being the first Chern class of the
   restriction and `P/B = Pic(U)`; its image is the set of classes vanishing on all tubes.
 - If `B` is primitive of rank `c` in `P`, then `H_1(U) = 0` and `H²(U) = Hom(H_2(U), ℤ)`.
 
-Use Poincaré–Lefschetz duality `H_i(U) ≅ H^{4−i}(X,C)` and the long exact cohomology
-sequence of `(X,C)`. The map `H²(X) → H²(C) ≅ ℤ^c` is the component-degree map.
-For the cohomology of `U`, use the corresponding relative homology sequence and identify
-`H_2(C) → H_2(X)` with the inclusion of the subgroup generated by the fundamental classes
-of the components. Under duality the connecting map from `H¹(C)` is represented by tubes;
-use the normalisation and small circles at the preimages of nodes to track their
-orientations and the gluing relations. The same normalisation calculation gives freeness
-of `H¹(C)` and `H_1(C)`; duality and the universal coefficient theorem identify the
-annihilator of the tubes. The Picard identification comes from the divisor restriction
-sequence for the complement on a smooth surface.
+Route. (a) `Pic(X) = H²(X, ℤ)`: algebraic and analytic line bundles agree (ComplexComparisonPartII
+C1.9); the holomorphic exponential sequence and the identification of holomorphic line bundle
+classes with `H¹(𝒪^×)` are those of ComplexKahlerGeometry §4.5 (K4.P), and give
+`H¹(𝒪) → Pic → H²(X, ℤ) → H²(𝒪)`; ComplexComparisonPartII C5.4 identifies the connecting map
+with the integral first Chern class and C1.9's analytic Picard group with the group of K4.P;
+and both ends vanish for a rational surface
+(NeronModelsAndSemistableAbelianVarietiesPartII §4.0); the vanishing alone does not give the
+group, which has rank one for the plane and two for its blow-up. `H_1(X) = H_3(X) = 0` and
+`H_2(X)` is free and unimodular, by the common resolution with `ℙ²` and the homology of a point
+blow-up. (b) The compact nodal curve `C` has a closed regular neighbourhood `𝒩` in `X` that
+retracts onto it; excision and Poincaré–Lefschetz duality for `(𝒩, ∂𝒩)` (AlgebraicTopology
+§6.4) give `H_i(X, U) ≅ H^{4−i}(C)`, and under this isomorphism `H_2(X) → H_2(X, U) ≅ H²(C) = ℤ^c`
+is `q_C`. (c) The long exact sequence of `(X, U)`,
+`0 = H_3(X) → H_3(X, U) → H_2(U) → H_2(X) → H_2(X, U) → H_1(U) → H_1(X) = 0`, gives the first
+two statements; the same sequence in cohomology, with `H^i(X, U) ≅ H_{4−i}(C)`, gives the
+third.
 
 **Checks.**
 - `X = ℙ²`, `C` a line: `U = ℂ²`, `K = 0`, `H¹(C) = 0`, `H_2(U) = 0`, `coker q_C = 0`.
 - `C` a smooth cubic: `H¹(C) = ℤ²`, `K = 0`, `H_2(U) = ℤ²` (the two tubes), `H_1(U) = ℤ/3`.
 - `C` the triangle: `U = (ℂ^×)²`, `H¹(C) = ℤ`, `K = 0`, `H_2(U) = ℤ` generated by the torus
-  `|x| = |y| = ε`; `coker q_C = ℤ³/ℤ(1,1,1) = ℤ²` is `H_1(U)`.
+  `|x| = |y| = ε`; `coker q_C = ℤ³/ℤ(1,1,1) = ℤ²` is `H_1(U)`. The generator of `H¹(C)` pairs
+  to `1` with the cycle of the graph, which passes through the nodes. It is `e(γ)` for `γ` a
+  small loop around a node in one side: `C°` is three copies of `ℂ^×`, `H¹_c(C°) = ℤ³`, the
+  three nodes map to the differences of adjacent generators, and the quotient `H¹(C) = ℤ` is
+  generated by the image of each loop. The class of `γ` in `H_1(C)` is zero (it bounds a disc
+  in its side), so a tube map defined on `H_1(C)` would send the node torus, a generator of
+  `H_2(U)`, to zero.
+- The maps `q_C` in the three examples: multiplication by `1` (line), by `3` (cubic), and
+  `1 ↦ (1, 1, 1)` (triangle), with cokernels `0`, `ℤ/3`, `ℤ²`.
+- The normalisation of the two suppliers agrees: for `𝒪(1)` on `ℙ¹` the connecting class of
+  the exponential sequence pairs to `1` with the complex orientation, as does the Chern class
+  of C5.4 (`c_1(𝒪(−1))` pairs to `−1`).
 
-*Needs:* AlgebraicTopology §6.4 (Poincaré–Lefschetz duality); ComplexComparisonPartII C6.0–C6.1;
-NeronModelsAndSemistableAbelianVarietiesPartII §4.0 (`H^i(𝒪) = 0`, so `Pic(X) = H²(X)`).
+*Needs:* AlgebraicTopology §6.4 (Poincaré–Lefschetz duality, excision); ComplexComparisonPartII
+C1.9 (algebraic and analytic line bundles), C5.4 (the connecting map of the exponential
+sequence is the integral first Chern class), C6.0–C6.1 (the topology of complex algebraic
+varieties, regular neighbourhoods); ComplexKahlerGeometry §4.5 (K4.P: the holomorphic
+exponential sequence and `Pic_hol ≅ H¹(𝒪^×)`);
+NeronModelsAndSemistableAbelianVarietiesPartII §4.0 (common resolution, `H^i(𝒪) = 0`).
 
 ### 11.2 The chain formula
 
@@ -2194,13 +3339,20 @@ which `C` is a smooth curve, `U = X ∖ C`, and `Ω` a holomorphic 2-form on `U`
 simple pole along `C°`, with residue `ω`, a holomorphic 1-form on `C°`. Let
 `𝖯(σ) = ∫_σ Ω` on `H_2(U)`. For a 1-cycle `γ` in `C°` let `τ(γ)` be the class of the circle
 bundle of small radius over `γ`, oriented (circle, `γ`). A *divisor transverse to `C`* is a
-combination `Z = ∑ m_j (φ_j)_*[A_j]` of compact Riemann surfaces mapped to `X`, meeting `C` only
-in `C°`, transversally, in distinct points; `Z · C` is the resulting 0-cycle on `C°`. Prove:
+combination `Z = ∑ m_j (φ_j)_*[A_j]` with integers `m_j`, compact Riemann surfaces `A_j` and
+*holomorphic* maps `φ_j : A_j → X` such that every `φ_j^{-1}(C)` is finite and maps into `C°`,
+`φ_j` is transverse to `C°` at each of its points, and the map from the disjoint union of the
+sets `φ_j^{-1}(C)` to `C°` is injective; `Z · C` is the resulting 0-cycle on `C°`. Prove:
 
 - If `Z · C` has degree zero on every connected component of `C°` and `Γ` is a 1-chain in
-  `C°` with `∂Γ = Z · C`, there is a class `Σ_{Z,Γ} ∈ H_2(U)` (remove small discs of the `A_j`
-  around the intersection points and add the tube over `Γ`) with image `Z` in `H_2(X)` and
-  `𝖯(Σ_{Z,Γ}) = −2πi ∫_Γ ω`.
+  `C°` with `∂Γ = Z · C`, there is a class `Σ_{Z,Γ} ∈ H_2(U)` with image `Z` in `H_2(X)` and
+  `𝖯(Σ_{Z,Γ}) = −2πi ∫_Γ ω`: remove small discs of the `A_j` around the intersection points and
+  *subtract* the tube over `Γ`, oriented (circle, `Γ`). For a path `Γ` from `p` to `q`, with
+  `s_p, s_q` the positively oriented normal circles, the punctured chain of `q − p` has boundary
+  `s_p − s_q`, and so has the circle-first tube; the difference is a cycle, and the normal
+  circles at the punctures match. (Adding the tube would give boundary `2(s_p − s_q)`.) The
+  integral of `Ω` over the punctured holomorphic curves vanishes, and the tube contributes
+  `−2πi ∫_Γ ω`.
 - `τ(γ)` maps to zero in `H_2(X)` and `𝖯(τ(γ)) = 2πi ∫_γ ω`; and
   `Σ_{Z,Γ′} = Σ_{Z,Γ} + τ(Γ − Γ′)`.
 
@@ -2208,13 +3360,21 @@ No compactness, connectedness or rationality of `X` and no condition on the sing
 `C` is used.
 
 **Checks.**
-- `X = ℂ²`, `C = {xy = 0}`, `Ω = dx/x ∧ dy/y`, and `γ` the unit circle on the branch
-  `{x = 0, y ≠ 0}` with residue `dy/y`: `𝖯(τ(γ)) = (2πi)² = 2πi ∫_γ dy/y`.
+- `X = ℂ²`, `C = V(xy)`, `U` the complement of both axes, `Ω = dx/x ∧ dy/y`. On the component
+  `{x = 0, y ≠ 0}` of `C°` the residue is `ω = dy/y`, and for `γ` the unit circle in it the two
+  logarithmic integrals over the tube are both `2πi`: `𝖯(τ(γ)) = (2πi)² = 2πi ∫_γ dy/y`. With
+  `C = {x = 0}` alone the point `(1, 0)` would lie in `U`, where `Ω` has a pole.
 - The two formulas are consistent: changing `Γ` by a cycle `γ` changes `−2πi ∫_Γ ω` by
   `−2πi ∫_γ ω = 𝖯(τ(−γ))`.
 - For a cuspidal cubic the statement applies with `C°` the complement of the cusp.
+- Holomorphy of the maps is used. Let `X = (ℂ/(ℤ + iℤ))²`, `C = ∅`, `Ω = dz_1 ∧ dz_2`, and map a
+  real two-torus (the underlying surface of a compact Riemann surface) once onto the subtorus
+  of real coordinates `(x_1, x_2)`. Transversality holds vacuously, `Γ = 0` and `U = X`, and
+  the integral of `Ω` over this class is `∫ dx_1 ∧ dx_2 = ±1`, not `−2πi ∫_Γ ω = 0`: the map is
+  not holomorphic, and the vanishing of `Ω` on the punctured curves fails.
 
-*Needs:* DeRhamCohomologyAndDuality Layer 3 (integration of closed forms over chains, Stokes);
+*Needs:* DifferentialGeometry §8.4 (integration over smooth chains and Stokes' theorem for
+chains); DeRhamCohomologyAndDuality Layer 3 (integration of closed forms over chains);
 §1.3 for the residue.
 
 ### 11.3 Periods of the volume form are restriction periods
@@ -2230,7 +3390,8 @@ Let `X` be a smooth projective rational surface, `C` a reduced nodal curve, and
 - **Cycle boundary.** If `C = D` is an oriented cycle of `n ≥ 1` rational curves, with `z_i`
   the coordinate on `D_i` that is `0` at the incoming and `∞` at the outgoing point, there is a
   constant `c_Ω ≠ 0` with `ω|_{D_i} = c_Ω dz_i/z_i` for all `i`; `ker π = ℤT` for the torus
-  `T = {|x| = |y| = ε}` at a node `D_i ∩ D_{i+1}` with `D_i = {y = 0}`, `D_{i+1} = {x = 0}`,
+  `T = {|x| = |y| = ε}` at a node `ν_i` (joining the outgoing point of `D_i` to the incoming
+  point of `D_{i+1}`) with local branches `D_i = {y = 0}`, `D_{i+1} = {x = 0}`,
   oriented by `(arg x, arg y)`; `𝖯(T) = (2πi)² c_Ω`; and
   `exp(𝖯(σ)/(2πi c_Ω)) = φ(πσ)` for all `σ ∈ H_2(U)`, where `φ = λ ∘ restriction` is the
   period point of §7.3. Reversing the orientation replaces `c_Ω` by `−c_Ω`. No hypothesis
@@ -2238,17 +3399,109 @@ Let `X` be a smooth projective rational surface, `C` a reduced nodal curve, and
 - When `C` is anticanonical, `Ω` is the volume form of §2.1, unique up to a scalar, and
   `c_Ω = 1` (respectively a choice of `ω`) normalises it.
 
+Route, for an arbitrary `σ ∈ H_2(U)`; the chain formula of §11.2 applies only to a transverse
+divisor, and the steps that reach every class are these. (i) *A transverse representative of
+the class `κ = πσ ∈ K`.* Let `L = 𝒪_X(κ)` and `H` very ample; for `m` large `L(mH)` and `mH`
+are very ample, and by Bertini's theorem general members `A_1 ∈ |L(mH)|` and `A_2 ∈ |mH|` are
+smooth irreducible curves that avoid the nodes of `C`, meet `C°` transversally, and meet `C`
+in disjoint sets of points. So `Z = A_1 − A_2` is a divisor transverse to `C` in the sense of
+§11.2, of class `κ`, and `𝒪_X(κ)|_C ≅ 𝒪_C(Z · C)`. (ii) *Degree zero.* The connected
+components of `C°` are the components `C_i` with the nodes removed, and `Z · C` has degree
+`κ · C_i = 0` on each, because `κ ∈ K`; so a 1-chain `Γ` in `C°` with `∂Γ = Z · C` exists, and
+§11.2 gives `Σ_{Z,Γ} ∈ H_2(U)` with `π(Σ_{Z,Γ}) = κ` and `𝖯(Σ_{Z,Γ}) = −2πi ∫_Γ ω`. (iii) *The
+lift is `σ` up to tubes.* `σ − Σ_{Z,Γ}` lies in `ker π`, which by §11.1 is the tube subgroup
+`t(H¹(C))`: generated by the tubes over a basis of `H_1(E)` for an elliptic boundary, and by
+the torus `T` at a node for a cycle. (iv) *Evaluate.* For `C = E`:
+`∫_Γ ω ≡ AJ(𝒪_E(Z · E)) = AJ(𝒪_X(κ)|_E)` modulo `Λ_E`, and `𝖯` of a tube over `γ` is
+`2πi ∫_γ ω ∈ 2πi Λ_E`, which gives the congruence. For `C = D`: with
+`Z · D = ∑_p n_p p`, `exp(−∫_Γ ω / c_Ω) = ∏_p z(p)^{−n_p} = λ(𝒪_D(Z · D)) = φ(κ)` by the
+formula of the Conventions, and `𝖯(T)/(2πi c_Ω) = 2πi` has exponential `1`, so the value does
+not depend on the multiple of `T`, nor on `Γ`, nor on the choice of `A_1, A_2`.
+
 **Checks.**
 - `(ℙ², triangle)`, `Ω = dx/x ∧ dy/y`: `K = 0`, `H_2(U) = ℤT`, `𝖯(T) = (2πi)²`, and
   `c_Ω = ±1` according to the orientation.
 - Sign: for `Z = E_1 − E_2` on a blow-up at two points `p_1, p_2` of one component (§7.4),
   `Z · D = p_1 − p_2`, `Γ` a path from `p_2` to `p_1`, and
   `exp(−2πi ∫_Γ c_Ω dz/z / (2πi c_Ω)) = z(p_2)/z(p_1) = λ(𝒪_D(p_1 − p_2))`, the period point
-  of `E_1 − E_2`.
+  of `E_1 − E_2`. With `z(p_1) = 2`, `z(p_2) = 1` the value is `1/2`; replacing the lift by its
+  sum with the node torus `T` adds `(2πi)² c_Ω` to `𝖯`, hence `2πi` to the exponent, and
+  leaves `1/2` unchanged. In the elliptic case the same change of lift by a tube adds an
+  element of `2πi Λ_E`.
+- Every class is reached: the class `κ = 0` is represented by `A_1 − A_2` with `A_1, A_2`
+  two general members of `|mH|`; `Z · C` is then a principal divisor on each `C_i`, the lift
+  `Σ_{Z,Γ}` is a combination of tubes, and the formula returns `φ(0) = 1`, respectively
+  `𝖯 ∈ 2πi Λ_E`.
 - `ℙ²` with a smooth cubic: `K = 0` and the statement is `𝖯(H_2(U)) = 2πi Λ_E`.
 
-*Needs:* §2.1, §6.1, §7.3, §9.3, §11.1, §11.2; ComplexComparisonPartII C5.5 (the analytic
+*Needs:* §2.1, §6.1, §7.3, §9.3, §11.1, §11.2; SchemeAndStackFoundations §4.13 (Bertini's
+theorem, for the transverse representative); ComplexComparisonPartII C5.5 (the analytic
 logarithmic complex), C5.7.
+
+### 11.4 Curves disjoint from a nef and big boundary
+
+Let `S` be a smooth connected projective surface over a field of characteristic zero and
+let `E` be an effective nef divisor with `E² > 0`. Write `r_E : Pic(S) → Pic(E)` for the
+restriction and let `𝒞` be a set of integral curves disjoint from the support of `E`.
+Let `Q_𝒞` be the subgroup of `Pic(S)` they generate and `Q̃_𝒞` the set of classes numerically
+equivalent to a rational combination of them. Prove:
+
+- `Q_𝒞 ⊆ ker r_E`.
+- If `α ∈ Q̃_𝒞` and `𝒪_S(α)|_E` has a nonzero section, then `α ∈ Q_𝒞`. In particular
+  `ker r_E ∩ Q̃_𝒞 = Q_𝒞`: `Q_𝒞` is primitive in `ker r_E`, `r_E` embeds `Q̃_𝒞/Q_𝒞` in
+  `Pic(E)`, and a numerically trivial class with trivial restriction to `E` is zero.
+- In the setting of §9.3 in characteristic zero, with `Q` the lattice spanned by the `(−2)`-curves disjoint
+  from `E`: `Q` is the span of the roots with trivial period, `ker ρ ∩ Q^sat = Q`, and `ρ`
+  embeds `Q^sat/Q` in the torsion of `Pic(E)`; so every finite subgroup of `Q^sat/Q` is
+  generated by two elements if `E` is a smooth curve, and is cyclic if `E` is a cycle of
+  rational curves.
+
+Route, for `α ≡ ∑ c_i C_i` with distinct `C_i ∈ 𝒞` and `𝒪_S(α)|_E` having a nonzero section.
+The order of the steps matters: one resolves first and rounds on the resolution, because
+pullback and rounding do not commute.
+
+1. *Resolution.* Let `f : S′ → S` be a composite of blow-ups of closed points of
+   `Y = ⋃ C_i` such that the reduced inverse image of `Y` has strict normal crossings, with
+   components `C′_1, …, C′_u` (ResolutionOfSingularitiesCharacteristicZero §5.2). All centres
+   lie over `Y`, which is disjoint from `E`, so `E′ = f^*E` is `E`, still effective, nef and of
+   positive square, and disjoint from every `C′_j`. Pullback preserves numerical equivalence
+   and each `f^*C_i` is a nonnegative integral combination of the `C′_j`, so
+   `f^*α ≡ ∑ c′_j C′_j` with rational `c′_j`; and `𝒪_{S′}(f^*α)|_{E′}` has a nonzero section.
+2. *Rounding on `S′`.* Put `b_j = ⌈c′_j⌉`, `δ_j = b_j − c′_j ∈ [0, 1)` and
+   `α′ = f^*α − ∑ b_j C′_j ≡ −∑ δ_j C′_j`. Since each `𝒪(C′_j)|_{E′}` is trivial,
+   `𝒪_{S′}(α′)|_{E′}` has a nonzero section.
+3. *Vanishing on `S′`.* `E′ − α′` is the round-up of the `ℚ`-divisor
+   `E′ − α′ − ∑ δ_j C′_j ≡ E′`, which is nef and big and whose fractional part is supported on
+   the strict normal crossing divisor `∑ C′_j`; so `H¹(S′, 𝒪_{S′}(α′ − E′)) = 0` by
+   Kawamata–Viehweg vanishing and Serre duality. The section
+   on `E′` lifts to a nonzero section of `𝒪_{S′}(α′)`, with divisor `G ≥ 0`,
+   `G ≡ −∑ δ_j C′_j`. Then `G + ∑ δ_j C′_j` is an effective `ℚ`-divisor numerically equivalent
+   to zero, so it is zero (its degree against an ample class vanishes): `G = 0`, all
+   `δ_j = 0`, and `f^*α = ∑ b_j C′_j` in `Pic(S′)`, with integers `b_j`.
+4. *Descent to `S`.* Let `V ⊂ S` be the complement of the finite set of images of the centres;
+   `f` is an isomorphism over `V`. The `C′_j` not contracted by `f` are the strict transforms
+   of the `C_i`, one `C′_{j(i)}` for each `i`. Restricting the relation of step 3 to
+   `f^{-1}(V) ≅ V` gives `α|_V = ∑ b_{j(i)} [C_i ∩ V]` in `Pic(V)`, and restriction
+   `Pic(S) → Pic(V)` is injective because `S` is smooth and `S ∖ V` has codimension two. So
+   `α = ∑ b_{j(i)} C_i ∈ Q_𝒞`: exactly the original generators occur.
+
+**Checks.**
+- `E² > 0` is needed: on a rational surface with a pencil of curves of genus one having a
+  double fibre `2F_0`, let `E` and `E_1` be two smooth fibres and `𝒞 = {E_1}`. Then
+  `[F_0] ∈ Q̃_𝒞 ∖ Q_𝒞` (`2[F_0] = [E_1]`), and `𝒪(F_0)|_E` is trivial because `F_0` is
+  disjoint from `E`.
+- Round upstairs, not downstairs. Let two curves `C_1, C_2` with coefficients `2/5` meet
+  transversally at a point that is blown up, with exceptional curve `F`. The pullback of
+  `(2/5)(C_1 + C_2)` has coefficient `4/5` on `F`, with round-up `1`; the pullback of the
+  round-up `C_1 + C_2` has coefficient `2` on `F`. A class shown integral after rounding on `S`
+  is therefore not the one to which vanishing applies on the resolution.
+- For a weak del Pezzo surface of degree three with exactly one `(−2)`-curve `α`,
+  `Q = ℤα = Q^sat` (`α` is primitive: `α² = −2` is not four times an integer).
+- A subgroup `(ℤ/2)³` cannot occur in `Q^sat/Q` when `E` is a smooth curve: the 2-torsion of
+  an elliptic curve has order four.
+
+*Needs:* §9.3; AlgebraicModuliForArithmeticGeometry §9.10 (`algebraicAdjointVanishing`);
+ResolutionOfSingularitiesCharacteristicZero §5.2; SchemeAndStackFoundations §2.20, §5.10.
 
 ### Examples
 
@@ -2257,51 +3510,77 @@ hyperplane section, with `H_2(U) ≅ ℤ⁸` and the root lattice `E_6` as `K`.
 
 ### Dependencies
 
-Layers 1, 2, 6, 7 and 9; AlgebraicTopology §6.4; DeRhamCohomologyAndDuality Layer 3;
-ComplexComparisonPartII C5.5, C5.7, C6.0–C6.1.
+Layers 1, 2, 6, 7 and 9; AlgebraicTopology §6.4; DifferentialGeometry §8.4;
+DeRhamCohomologyAndDuality Layer 3; ComplexComparisonPartII C1.9, C5.4, C5.5, C5.7, C6.0–C6.1;
+ComplexKahlerGeometry §4.5; AlgebraicModuliForArithmeticGeometry §9.10;
+SchemeAndStackFoundations §4.13.
 
 ## Downstream consumers
 
-- Roadmaps on mirror symmetry for log Calabi–Yau surfaces use Layers 6 to 8: cycle pairs,
-  corner and interior blow-ups, the Euler characteristic of the interior, toric models, the tropicalisation with its
-  integral affine structure, `D^⊥`, the period point with the conventions fixed above, the
-  families of §7.5 and §8.5 and the specialisation to an elliptic pencil.
+- Roadmaps on mirror symmetry for log Calabi–Yau surfaces can cite Layers 6 to 8: cycle pairs,
+  corner and interior blow-ups, the Euler characteristic of the interior, toric models, the
+  tropicalisation with its integral affine structure, `D^⊥`, the period point with the conventions fixed above, the
+  dihedral form of the Torelli theorems (§7.7), the families of §7.5 and §8.5 and the
+  specialisation to an elliptic pencil. The interface is the orientation of the cycle by
+  incoming and outgoing branch points, the period by restriction with no inverse,
+  the Euler characteristic `12 − D² − n`, the total exceptional classes `E_i`, and the affine chart of §6.4.
 - Roadmaps on `q`-difference equations attached to toric surfaces use §7.2, §7.4 and §8.1 (the
   identification `D^⊥ ≅ ker V` and the product formula `∏ (−1/t_i)^{x_i}`), §8.4, and
-  Layers 9 and 10 (marked del Pezzo pairs with an elliptic boundary and their reconstruction
-  from the full restriction).
+  Layers 9 and 10 (marked del Pezzo pairs with an elliptic boundary, their reconstruction
+  from the full restriction, and the unique comparison of analytic pullbacks in §10.4, with
+  the identity or with a given holomorphic identification of the boundaries).
 - ClusterAlgebras and ScatteringDiagrams are unchanged; §4.4 and §4.5 give the birational
   description of the cluster varieties whose tori ClusterAlgebras §3.3 glues.
 
 ## Scope and ownership
 
-This roadmap owns: logarithmic forms along a normal crossing divisor that need not be strict,
+This roadmap owns: normal crossings relative to a field that need not be strict (the étale
+local extension of the strict notion, which is imported) and the schemes of ordered branches;
+logarithmic forms along a normal crossing divisor that need not be strict (their definition by
+poles, its agreement with the imported complex in the strict case, and the étale descent),
 their weight filtration and residues along the normalisation, and the independence of global
 logarithmic forms of the compactification (Layer 1); log Calabi–Yau pairs and varieties, the
 definition of the discrepancy by valuations over an arbitrary field, the blow-up formula,
 Zariski's lemma, the log canonical places and centres of normal crossing pairs, divisorial log
 terminal pairs, crepant birational maps (Layer 2); the complex of branches, the dual complex
-and cone complex of a normal crossing divisor, monomial valuations, tropicalisation and its
+and cone complex of a normal crossing divisor, monomial valuations, the removal of
+self-crossings by blow-ups of smooth stratum closures, tropicalisation and its
 independence, maximal boundary, positivity (Layer 3); non-toric blow-ups, toric pairs as log
 Calabi–Yau pairs, toric models, the residue criterion and the birational description of
-cluster varieties (Layer 4); the contraction of exceptional curves of the first kind over a
-noetherian base, the classification of minimal rational surfaces, and the boundary of a log
-Calabi–Yau surface (Layer 5); cycle pairs and everything stated about them in Layers 6 to 8;
+cluster varieties (Layer 4); the uniqueness of the contraction of an exceptional curve of the
+first kind and its consequences for smooth surfaces, the Picard lattice of a rational surface,
+the classification of minimal rational surfaces, and the boundary of a log
+Calabi–Yau surface (Layer 5); cycle pairs and everything stated about them in Layers 6 to 8,
+including the blow-up of a section of a smooth family of surfaces under arbitrary base change
+and the contraction of a family of exceptional curves over a noetherian base (§7.5);
 elliptic pairs, plane markings, the wall theorem, the dichotomy of §9.4, the determinant
-period, the rank and degree kernel, and restriction to nef and big divisors (Layer 9);
-families of plane-marked pairs (Layer 10); and the comparison of periods of Layer 11.
+period and the rank and degree kernel (Layer 9); families of plane-marked pairs (Layer 10); and the
+comparison of periods of Layer 11.
 
 It does not own, and imports by name and section:
 
-- strict normal crossings divisors, `IsNormalCrossings`, `nc_to_snc`
-  (SchemeAndStackFoundations §4.17); modifications and blow-ups (§4.11); regular schemes and
+- the absolute notions `IsStrictNormalCrossings`, `IsNormalCrossings` and `nc_to_snc`
+  (SchemeAndStackFoundations §4.17), with which §1.1 and §3.3 compare the notions relative to
+  a field; modifications and blow-ups (§4.11); regular schemes and
   Serre's criterion (§4.13); the dualising sheaf (§2.20); Picard groups and Picard stacks
   (§3.4, §3.7); `K_0` (§5.7); the surface pairing (§5.9); adjunction, Riemann–Roch, Noether's
   formula, the Hodge index theorem and Nakai–Moishezon (§5.10); deformation functors
   (§4.3–§4.6);
-- the logarithmic de Rham complex of a prelog ring and of a strict normal crossing pair
-  (CrystallineCohomology CR.5.1; ComplexComparisonPartII C5.5, C5.7), which §1.2 extends to
-  non-strict crossings and compares with; the twisted canonical line `logCanonical` over `ℂ`
+- the contraction of an exceptional curve of the first kind over a noetherian base and the
+  resolution of an excellent surface (EllipticKTheory §6.5 `globalExceptionalContraction`, §6.2
+  `excellentSurfaceResolution`);
+- cohomology and base change through a finite projective complex (JacobianChallenge §C.2);
+  the relative Proj of a graded quasi-coherent algebra and its arbitrary base change
+  (SchemeAndStackFoundations §0.3, StableReduction §2.5), used in §7.5; the identification of
+  `F_1` with the blow-up of the plane at a point (GroebnerGeometry §6.2);
+- strict normal crossings relative to a field (the chart, the equivalence with smooth
+  intersections, the comparison with the absolute notion over a perfect field) and the
+  logarithmic de Rham complex `logDeRhamComplex` of such a divisor, with its local basis,
+  exterior powers, differential and residue along a labelled component
+  (AlgebraicModuliForArithmeticGeometry §9.10, built on the complex of a prelog ring of
+  CrystallineCohomology CR.5.1), and its analytic form (ComplexComparisonPartII C5.5, C5.7);
+  §1.1 and §1.2 extend these to non-strict crossings and characterise the complex by poles;
+  the twisted canonical line `logCanonical` over `ℂ`
   for strict crossings (LogPluricanonicalForms §1.2);
 - discrepancies, klt and lc pairs and the non-klt locus over a field of characteristic zero,
   with multiplier ideals and Nadel vanishing (MultiplierIdealsOfPairsAndPointSeparation
@@ -2310,20 +3589,40 @@ It does not own, and imports by name and section:
 - embedded resolution and strict normal crossing compactifications in characteristic zero
   (ResolutionOfSingularitiesCharacteristicZero §5.2, §6.2), which give the existence of the
   compactifications that the statements of Layers 1 to 3 compare, and enter no proof here
-  except §9.7;
-- fans and algebraic toric varieties (Tau Ceti `TauCeti/Geometry/Toric/Algebraic/`), invariant
-  divisors (AnalyticToricGeometryPartII §0.1); the analytic theory is AnalyticToricGeometry;
+  except §11.4;
+- fans (Tau Ceti `TauCeti.Toric.Fan`), toric schemes over an arbitrary coefficient ring, their
+  regular coordinates, the ideals of their boundary intersections, their properness and their
+  boundary (ShimuraCompactifications §0.10, §0.12, §0.16–§0.18), invariant divisors, character
+  frames of invariant line bundles and the presentation of the class group over a field
+  (AnalyticToricGeometryPartII §0.1, §0.5, §0.6; the orbit–cone correspondence of §0.7 there
+  is a statement about complex analytic orbits and is not used: §4.2 derives the intersections
+  of boundary components over a field from the regular charts);
+  the complex toric varieties of Tau Ceti (`TauCeti/Geometry/Toric/Algebraic/`) are the case
+  `k = ℂ`, and the analytic theory is AnalyticToricGeometry;
 - lattice seeds, torus mutation and the gluing of cluster varieties (ClusterAlgebras
   §3.1–§3.4);
-- the common resolution of a birational map of surfaces by point blow-ups, the Picard lattice
-  and coherent cohomology of blow-ups of rational surfaces, rational elliptic surfaces, and
-  the Castelnuovo–Zariski criterion (NeronModelsAndSemistableAbelianVarietiesPartII §4.0,
-  §4.4–§4.10, §6.1);
+- the common resolution of a birational map of surfaces by point blow-ups, the Picard group
+  and coherent cohomology of a point blow-up, rational elliptic surfaces and their global
+  Weierstrass cubic, the restriction of regular non-smooth curves of genus one to
+  characteristics two and three, and the Castelnuovo–Zariski criterion
+  (NeronModelsAndSemistableAbelianVarietiesPartII §4.0, §4.4–§4.9, §4.13–§4.14, §4.16, §6.1); the
+  Picard lattice of a rational elliptic surface is §4.5 there, and §5.2 above states the rank
+  and unimodularity for every rational surface, with no fibration;
+- Riemann's existence theorem (ComplexComparisonPartII C6.2), GAGA for line bundles (C1.9),
+  the holomorphic exponential sequence with `Pic_hol ≅ H¹(𝒪^×)` (ComplexKahlerGeometry §4.5,
+  K4.P) and the identification of its connecting map with the integral Chern class
+  (ComplexComparisonPartII C5.4); Stokes' theorem for chains (DifferentialGeometry §8.4);
+- the section-free degree-one Abel map of a smooth projective family of curves, its base
+  change, its being a closed immersion and, in genus one, an isomorphism
+  (JacobianChallengePartII §2.1, §2.4, with the Picard scheme of §0.3), which §10.1 extends
+  to smooth proper families by descent; the pullback of the determinant of a finite locally free sheaf (Tau Ceti
+  `FiniteLocallyFreeSheaf.pullbackDeterminantIso`; AlgebraicVectorBundles §3.2), which §9.5
+  applies termwise;
 - integral lattices (IntegralLattices), root lattices and Coxeter groups (RootSystems).
 
 Castelnuovo's contraction theorem is stated over `ℂ` in HilbertModularSurfaces §5.1 for its own
-use; §5.1 above states it over a noetherian base, and the statement over `ℂ` is its special
-case. The pairs of PainleveEquations §5.1 (an anticanonical divisor of additive type with
+use; the statement over a noetherian base is EllipticKTheory §6.5, which §5.1 above imports,
+and the statement over `ℂ` is its special case. The pairs of PainleveEquations §5.1 (an anticanonical divisor of additive type with
 `Y · Y_i = 0`) are a different class from the pairs of Layers 8 and 9.
 
 Excluded: log structures in general (fine saturated monoids, log smoothness, log curves); the
@@ -2334,126 +3633,252 @@ functions and mirror families; the realisation of the group of §8.3 as a monodr
 (Gross–Hacking–Keel, Moduli, Theorem 5.15) and the invariance of roots under parallel
 transport in analytic families; the classification of families of plane-marked pairs over a
 general complex analytic space (which needs direct images in proper flat analytic families;
-§10.4 states the pullback of the analytified algebraic family, which is what the consumers
-use); and the analytic comparison between a cycle pair and an elliptic pair with the same
+§10.4 states the pullback of the analytified algebraic family and the unique comparison of
+analytic pullbacks of algebraic families with equal full restriction, also over a given
+holomorphic identification of their genus-one boundaries, which is what the consumers use;
+the representability of holomorphic isomorphisms between pullbacks of arbitrary projective
+flat families by an analytified Isom scheme is not stated here); and the analytic comparison between a cycle pair and an elliptic pair with the same
 complement. No computational algorithm is planned.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
-- `AlgebraicGeometry.Scheme`, `Scheme.IdealSheafData`, `IsProper`, `Smooth`: schemes, closed
-  subschemes and the geometric hypotheses of every statement.
+- `AlgebraicGeometry.Scheme`, `AlgebraicGeometry.Scheme.IdealSheafData`,
+  `AlgebraicGeometry.IsProper`, `AlgebraicGeometry.Smooth`: schemes, closed subschemes and the
+  geometric hypotheses of every statement. `IsProper` includes separatedness, universal
+  closedness and local finite type.
+- `AlgebraicGeometry.IsProper.eq_valuativeCriterion`: the valuative criterion of properness
+  (§1.4, §3.4).
 - `KaehlerDifferential`: differentials on affine charts (§1.2).
-- `Valuation`: valuations of function fields (§2.2, §3.2).
+- `Valuation`: valuations of function fields (§2.2, §3.2); its values are multiplicative, and
+  the discrete normalisation `ord_E` is fixed in §2.2.
 
 ### From Tau Ceti
 
-- `FiniteLocallyFreeSheaf.relativeDifferentials`: the sheaf of differentials of a smooth
-  scheme, finite locally free (§1.2).
+- `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.relativeDifferentials`: the sheaf of
+  differentials of a smooth scheme, finite locally free (§1.2).
 - `Scheme.IdealSheafData.blowupToBase`,
-  `Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase`, and the files of
-  `TauCeti/AlgebraicGeometry/Blowup/` (exceptional divisor, strict transform, base change, the
-  blow-up of a node): blow-ups in Layers 2 to 7 and 10.
+  `Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase`,
+  `Scheme.IdealSheafData.isIso_blowupToBase_iff` (the blow-up is an isomorphism exactly when
+  the ideal is effective Cartier; §4.1), and the files of
+  `TauCeti/AlgebraicGeometry/Blowup/` (exceptional divisor, strict transform, the
+  blow-up of a node): blow-ups in Layers 2 to 7 and 10. The base change comparison of
+  `TauCeti/AlgebraicGeometry/Blowup/BaseChange.lean` is for flat base change; the non-flat case
+  needed in §7.5 and §10.2 is the blow-up of a section, proved in §7.5.
+- `TauCeti/AlgebraicGeometry/ValuativeCriterion.lean`: lifting lemmas for the valuative
+  criterion (§1.4).
+- `TauCeti/AlgebraicGeometry/LineBundle/Ample.lean`: ample line bundles (§3.4, §3.5).
 - `TauCeti.AlgebraicGeometry.IsModification`: proper birational morphisms (§2.2).
 - `TauCeti.AlgebraicGeometry.LineBundleClass`,
   `TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber`: line bundle classes and the
   degree of a class on a curve, on which SchemeAndStackFoundations §5.9 is built.
 - `TauCeti.AlgebraicGeometry.relativePicardPresheaf` and
-  `TauCeti/AlgebraicGeometry/PicardFunctor/`: the relative Picard presheaf and its fppf
-  sheafification (Layer 10).
-- `TauCeti.SmoothPair.AlgebraicChart`: the étale coordinate presentation of a strict normal
-  crossings divisor, through LogPluricanonicalForms §1.1.
-- `TauCeti.Toric.Fan`, `TauCeti.Toric.Fan.algebraicRealization` and
-  `TauCeti/Geometry/Toric/Algebraic/`: fans, their toric schemes, the dense torus and the
-  orbit–cone correspondence (§4.2, Layer 7).
+  `TauCeti.AlgebraicGeometry.relativePicardFppfSheaf`: the relative Picard presheaf and its
+  fppf sheafification, a sheaf on the over-site with no representability asserted (Layer 10).
+- `TauCeti.SmoothPair.AlgebraicChart`: an étale coordinate map over the ground field with the
+  boundary ideal generated by a product of distinct coordinates; the affine carrier of normal
+  crossings relative to `k` (Conventions, §1.1), also used by LogPluricanonicalForms §1.1.
+- `TauCeti.Toric.Fan`: fans (§4.2, Layer 7). `TauCeti.Toric.Fan.algebraicRealization` and
+  `TauCeti/Geometry/Toric/Algebraic/`: the toric scheme of a fan with complex coefficients
+  (its affine charts are monoid algebras over `ℂ`), used only as the case `k = ℂ` of §4.2.
 - `TauCeti/RingTheory/Node/`: nodes, their branches and their blow-up (§6.1, §6.2).
 - `TauCeti.IntegralLattice`, `TauCeti.IntegralLattice.IsUnimodular`: lattices (Layers 7 to 9).
+- `FiniteLocallyFreeSheaf.pullbackDeterminantIso`
+  (`TauCeti/AlgebraicGeometry/VectorBundle/Determinant/Pullback.lean`): for every morphism of
+  schemes `f` and every rank `r`, `f^*(det E) ≅ det(f^*E)` naturally in the finite locally
+  free sheaf `E` of rank `r`; no flatness is assumed (§9.5).
 
-### From [Scheme and stack foundations][schemes]
+### From TauCetiRoadmap.SchemeAndStackFoundations
 
-§2.6 (coherent cohomology); §2.20 (dualising sheaf, Serre duality); §3.4 and §3.7 (Picard groups and stacks); §4.3–§4.6 (deformation functors);
-§4.11 (blow-ups, modifications, strict transforms; a projective birational morphism is a
-blow-up); §4.9 (formal functions); §4.13 (regular schemes and Serre's criterion); §4.17
-(`IsStrictNormalCrossings`, `IsNormalCrossings`, `nc_to_snc` as a composite of blow-ups of
-smooth strata); §5.7 and §5.8 (`K_0`, Riemann–Roch); §5.9 (`Chow.intersectionNumber`); §5.10
+§0.3 (`Proj`, its base change with no flatness or finiteness hypothesis, and the relative
+Proj of a graded quasi-coherent algebra; §7.5); §0.6 (reflexive sheaves and extension across
+codimension two; §1.2, §1.4); §2.6 (coherent
+cohomology, relative Serre vanishing); §2.20 (dualising sheaf,
+Serre duality; §7.6, §9.6); §3.2 (`scheme_riemann_hurwitz`; §8.5); §3.4 and §3.7 (Picard
+groups and stacks); §4.3–§4.6 (deformation
+functors); §4.9 (Stein factorisation, §7.5; the theorem on formal functions, §9.4);
+§4.11 (blow-ups, modifications, strict transforms); §4.13 (regular schemes, Serre's
+criterion, and `bertini_smoothness`, used in §11.3); §4.14 (`hilbert_quot_schemes`: the
+Hilbert scheme of a projective bundle, separated; §10.4); §4.17 (`IsStrictNormalCrossings`,
+`IsNormalCrossings`, `nc_to_snc`: the absolute
+notions, defined by regular intersections, which the notions of §1.1 imply and with which they
+agree over a perfect field); §5.7 and §5.8 (`K_0`, `K0.det`, the resolution property and
+`K0.toG0_bijective`, Riemann–Roch); §5.9 (`Chow.intersectionNumber`); §5.10
 (`adjunction`, `surface_riemann_roch`, `hodge_index`, `nakai_moishezon`, numerical
 equivalence).
 
-For §5.3, item 4, use the Enriques ruledness theorem as specified in the supplier contract of
-[K3 surfaces][k3]. A smooth projective surface `S` over an algebraically closed field with
-`h⁰(S, ω_S^{⊗n}) = 0` for every `n > 0` is birational to `C × ℙ¹` for a smooth projective
-curve `C`, with `h¹(S, 𝒪_S) = g(C)`.
+What SchemeAndStackFoundations must provide (gap:enriques-ruledness), the contract that
+K3Surfaces also names: for every smooth projective surface `S` over an algebraically closed
+field of any characteristic with `h⁰(S, ω_S^{⊗n}) = 0` for every `n > 0`, `S` is birational to
+`C × ℙ¹` for a smooth projective curve `C`, and `h¹(S, 𝒪_S) = g(C)`. It is used only in §5.3,
+item 4.
 
-### From [Stable reduction][stable-reduction] and [étale cohomology foundations][etale]
+### From TauCetiRoadmap.StableReduction
 
-StableReduction §2.1 supplies flat coherent cohomology and base change in Layer 10.
-EtaleCohomologyFoundations supplies compact-support localisation (§F.2.5), finiteness (§F.3),
-and Euler characteristics (§F.6) for the calculation in §6.2.
+§2.5: the relative `Proj` of a graded quasi-coherent algebra, finitely generated or not, with
+its affine charts, its compatibility with arbitrary base change and with Veronese
+subalgebras. §7.5 uses it for the relative contraction, with non-flat base changes.
 
-### From [Log pluricanonical forms][log-forms]
+### From TauCetiRoadmap.GroebnerGeometry
+
+§6.2: the surface `F_1`, the relative Proj over `ℙ¹` of the symmetric algebra of `𝒪 ⊕ 𝒪(1)`,
+is the blow-up of the plane at a point. §5.2 imports this identification and states the
+Hirzebruch surfaces `F_N` and their intersection numbers for every `N`.
+
+### From TauCetiRoadmap.EllipticKTheory
+
+§6.5, `globalExceptionalContraction`: for a projective morphism of finite type to a noetherian
+base and an exceptional curve of the first kind in a fibre, the contraction exists, is
+projective over the base, is the blow-up of a regular point of dimension two and is an
+isomorphism away from the curve (§5.1). §6.2, `excellentSurfaceResolution`: an integral
+excellent noetherian scheme of dimension two has a projective birational morphism from a
+regular scheme that is an isomorphism over the regular locus (§9.4).
+
+### From TauCetiRoadmap.JacobianChallenge
+
+§C.2: for a proper morphism to a locally noetherian base and a coherent sheaf flat over the
+base, a bounded complex of finite projective modules computes the cohomology after every base
+change, with semicontinuity and cohomology and base change (§7.5, the relative contraction;
+§10.2; §10.4).
+
+### From TauCetiRoadmap.JacobianChallengePartII
+
+§0.3 (the relative Picard scheme of a smooth projective family of curves over a noetherian
+base, its degree pieces and its base change); §2.1 (the section-free Abel map
+`a_1 : X → Pic¹_{X/S}`, `x ↦ [𝒪(Γ_x)]`, compatible with arbitrary base change); §2.4 (the
+degree-one Abel map `i_α` is a closed immersion, and in genus one an isomorphism onto the
+Jacobian, in every characteristic). Its standing hypothesis is a smooth projective
+family; §10.1 imports the genus-one isomorphism and extends it to smooth proper
+families by descent; §10.4 uses the Picard scheme of §0.3 as the target of the full
+restriction.
+
+### From TauCetiRoadmap.AlgebraicVectorBundles
+
+§3.2: `FiniteLocallyFreeSheaf.pullbackDetIso`, the pullback comparison of the determinant of a
+finite locally free sheaf of locally constant rank (§9.5).
+
+### From TauCetiRoadmap.ShimuraCompactifications
+
+§0.10 (`TauCeti.Toric.Relative.regularCoordinateIso`: the chart of a regular cone is
+`Spec R[x_1, …, x_r, y_1^{±1}, …, y_{n−r}^{±1}]`); §0.12
+(`TauCeti.Toric.Relative.boundaryCoordinateIso`: in these coordinates the intersection of the
+boundary components indexed by `J` has ideal `(x_j : j ∈ J)`); §0.16
+(`TauCeti.Toric.finiteFanScheme`: the toric scheme of a finite fan over every commutative
+ring, its charts, their gluing along faces, torus action and coefficient change, and its
+agreement with the complex realisation); §0.17 (properness for a complete fan); §0.18 (the
+boundary in regular charts): §4.2 and Layer 7, with the coefficient ring a field.
+
+What ShimuraCompactifications must provide (gap:toric-field-fibres), the contract that
+AnalyticToricGeometryPartII also names: for every field `k` and every nonempty finite rational
+fan, the toric scheme over `k` is normal and geometrically integral and the closures of the ray
+orbits are prime divisors with pairwise distinct generic points, compatibly with the chart
+gluing of §0.16 and with field extension. It is used in §4.2 and §7.1 through
+AnalyticToricGeometryPartII §0.1.
+
+### From TauCetiRoadmap.LogPluricanonicalForms
 
 §1.1 (strict normal crossings and smooth-pair charts) and §1.2 (`logCanonical` and its
 identification with top logarithmic forms, over `ℂ`, strict crossings): compared with in §1.2.
 
-### From [Crystalline cohomology][crystalline]
+### From TauCetiRoadmap.CrystallineCohomology
 
 CR.5.1: logarithmic differentials and residues of a prelog ring; compared with in §1.2.
 
-### From [Complex comparison, part II][complex-comparison]
+### From TauCetiRoadmap.ComplexComparisonPartII
 
-Layer C0 (analytification); C5.5 and C5.7 (the logarithmic complex of a strict normal crossing
-pair and its analytic form; residues on curves); C6.0–C6.1 (the topology of complex algebraic
-varieties): §1.2, §10.4, Layer 11.
+Layer C0 (analytification); §C-1.1 (analytification of complex schemes locally of finite
+type, nilpotents included: its universal property, its compatibility with fibre products and
+with closed subschemes carrying their full ring sheaf, and the local product form of a
+smooth morphism); C1.9 (coherent GAGA, for line
+bundles on a proper complex scheme); C4.4 (a holomorphic map between the analytifications of
+proper complex schemes, nilpotents allowed, is the analytification of a unique morphism);
+C5.4 (the connecting map of the exponential sequence of ComplexKahlerGeometry K4.P is the
+integral first Chern class); C5.5 and C5.7 (the logarithmic complex of
+a strict normal crossing pair and its analytic form; residues on curves); C6.0–C6.1 (the
+topology of complex algebraic varieties); C6.2 (`riemannExistence`): §1.2, §8.5, §10.4,
+Layer 11.
 
-### From [Multiplier ideals of pairs and point separation][multiplier-ideals]
+### From TauCetiRoadmap.ComplexKahlerGeometry
+
+§4.5 (K4.P): on every complex manifold, the holomorphic exponential sequence
+`0 → ℤ → 𝒪 → 𝒪^× → 0` with `u ↦ exp(2πiu)` and the identification of the group of holomorphic
+line bundle classes with `H¹(𝒪^×)` (§11.1).
+
+### From TauCetiRoadmap.MultiplierIdealsOfPairsAndPointSeparation
 
 §9.10a: discrepancies and lc pairs over a field of characteristic zero, their independence of
 the model and their invariance under étale morphisms; §2.2 and §2.3 agree with it there.
 
-### From [Algebraic moduli for arithmetic geometry][algebraic-moduli]
+### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
-§9.10: `algebraicAdjointVanishing`, Kawamata–Viehweg vanishing for a nef and big rational
-divisor with strict normal crossing fractional part on a smooth projective variety of
-characteristic zero (§9.7).
+§9.10: strict normal crossings relative to a field (the étale chart, its equivalence with
+smoothness of all intersections of components, the implication to the absolute notion and the
+agreement over a perfect field) and `logDeRhamComplex X D` for such a divisor on a smooth
+scheme of finite type over a regular noetherian ring, in particular over a field of any
+characteristic: the complex of CrystallineCohomology CR.5.1 for the divisorial log structure,
+free in degree one on `dx_i/x_i` and `dx_j` in a chart, with exterior powers, differential and
+residues (§1.1, §1.2); `algebraicAdjointVanishing`, Kawamata–Viehweg vanishing for a nef and
+big rational divisor with strict normal crossing fractional part on a smooth projective
+variety of characteristic zero (§11.4).
 
-### From [Resolution of singularities in characteristic zero][resolution]
+### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometryPartII
 
-§5.2 (embedded resolution, §9.7) and §6.2 (strict normal crossing compactifications, for the
+§3.1 and §3.2 (contractions, and rigidity: over a noetherian base, a morphism to a proper
+scheme that maps every integral curve in a fibre of a contraction to a point factors uniquely
+through the contraction): the section of the relative contraction of §7.5. §4.5 (the
+components of a one-dimensional fibre of a proper birational morphism from a regular surface
+onto a normal surface have a negative definite intersection matrix): §9.4.
+
+### From TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero
+
+§5.2 (embedded resolution, §11.4) and §6.2 (strict normal crossing compactifications, for the
 existence of the objects of Layers 1 to 3 in characteristic zero).
 
-### From [Analytic toric geometry, part II][toric-geometry]
+### From TauCetiRoadmap.AnalyticToricGeometryPartII
 
 §0.1: invariant divisors of a toric variety over a field and the divisor of a character
-(§4.2, §7.1).
+(§4.2, §7.1); §0.5: the character generators of an invariant line bundle on the charts of a
+regular fan (§7.4); §0.6: the presentation `M → ℤ^{rays} → Cl → 0` of the class group, equal to
+the Picard group for a regular fan and free for a complete regular fan, over every field
+(§7.1).
 
-### From [Cluster algebras][clusters]
+### From TauCetiRoadmap.ClusterAlgebras
 
 §3.3: the mutation `μ_k^* z^m = z^m (1 + z^{p₁^*(e_k)})^{−⟨d_k e_k, m⟩}` of the torus
-`Spec k[M°]` over a field `k` (§4.5).
+`Spec C[M°]` (§4.5).
 
-### From [Néron models and semistable abelian varieties, part II][neron]
+### From TauCetiRoadmap.NeronModelsAndSemistableAbelianVarietiesPartII
 
 §4.0 (common resolution by point blow-ups and factorisation of birational morphisms; the
 Picard group, intersection form and canonical class of a point blow-up; `H^i(𝒪) = 0` for
-rational surfaces); §4.4–§4.5 (the canonical class and Picard lattice of a rational elliptic
-surface; rank and unimodularity); §2.3, §2.5 and §4.10 (fibre types and Weierstrass equations);
-§6.1 (the Castelnuovo–Zariski criterion over an algebraically closed field of any
-characteristic).
+rational surfaces), from which §5.2 derives the Picard lattice of every rational surface;
+§4.4–§4.9 (rational elliptic surfaces, the target of §8.2); §2.3 and §2.5 (fibre types and
+minimal equations); §4.13–§4.14 (the global Weierstrass cubic of a rational elliptic surface,
+with coefficients sections of `𝒪(i)`; §8.5); §4.16 (`regularGenusOne_char_two_or_three`: a
+proper, geometrically integral, regular curve of dimension one and arithmetic genus one over
+a field that is not smooth exists only in characteristics two and three; §9.1 verifies these
+hypotheses for the generic member of the anticanonical pencil); §6.1 (the Castelnuovo–Zariski criterion over an
+algebraically closed field of any characteristic; its table of models is quoted in a Check
+of §8.2).
 
-### From [Root systems][roots]
+### From TauCetiRoadmap.RootSystems
 
 §§1.1–1.3 (the geometric representation of a Coxeter system and the sign theorem) and §3.1,
 §3.3 (finite types, root lattices of types `A`, `D`, `E`): §7.6, §8.4, §9.2.
 
-### From [Integral lattices][lattices]
+### From TauCetiRoadmap.IntegralLattices
 
 Lattices, discriminant groups, unimodular and even lattices.
 
-### From [Algebraic topology][topology] and [de Rham cohomology and duality][de-rham]
+### From TauCetiRoadmap.AlgebraicTopology and TauCetiRoadmap.DeRhamCohomologyAndDuality
 
 AlgebraicTopology §6.4 (Poincaré–Lefschetz duality) and DeRhamCohomologyAndDuality Layer 3
 (integration of closed forms over chains): Layer 11.
+
+### From TauCetiRoadmap.DifferentialGeometry
+
+§8.4: integration over smooth chains and Stokes' theorem for chains (§11.2).
 
 ## References
 
@@ -2461,17 +3886,18 @@ AlgebraicTopology §6.4 (Poincaré–Lefschetz duality) and DeRhamCohomologyAndD
   (3.1.5), Théorème (3.2.5), Corollaires (3.2.13), (3.2.14).
 - M. Demazure, *Surfaces de Del Pezzo II, III*, Séminaire sur les singularités des surfaces
   1976–1977 (Lecture Notes in Math. 777): II, Théorèmes 1 and 2, Proposition 4; III,
-  Définition 1, Théorème 1.
-- T. de Fernex, J. Kollár, C. Xu, [*The dual complex of singularities*](https://arxiv.org/abs/1212.1675):
+  Définition 1, Théorème 1, Proposition 2, §4; IV, §0 (the correction to III in positive
+  characteristic).
+- T. de Fernex, J. Kollár, C. Xu, *The dual complex of singularities*, arXiv:1212.1675:
   Paragraphs 6 and 9, Definition 8, Remark 10, Proposition 11.
-- R. Friedman, [*On the geometry of anticanonical pairs*](https://arxiv.org/abs/1502.02560v2): Definition 1.1,
+- R. Friedman, *On the geometry of anticanonical pairs*, arXiv:1502.02560v2: Definition 1.1,
   Lemmas 1.2, 1.5, 1.6, 2.2, 2.7, 2.12, Theorem 2.4, Remark 2.5, Lemma 3.2, Corollary 3.3,
   Proposition 3.12, Theorems 3.16, 3.17, Lemmas 4.5, 4.7, Corollary 4.6.
-- M. Gross, P. Hacking, S. Keel, [*Mirror symmetry for log Calabi–Yau surfaces I*](https://arxiv.org/abs/1106.4977),
-  Publ. Math. IHÉS 122 (2015): Definitions 1.1, 1.2, Proposition 1.3, §1.2, Lemmas 1.6,
+- M. Gross, P. Hacking, S. Keel, *Mirror symmetry for log Calabi–Yau surfaces I*, Publ. Math.
+  IHÉS 122 (2015), arXiv:1106.4977: Definitions 1.1, 1.2, Proposition 1.3, §1.2, Lemmas 1.6,
   1.8, Example 1.7.
-- M. Gross, P. Hacking, S. Keel, [*Moduli of surfaces with an anti-canonical cycle*](https://arxiv.org/abs/1211.6367),
-  Compositio Math. 151 (2015): Definitions 1.2, 1.4–1.7, 2.3, Lemmas 1.3, 2.1, 2.13–2.15,
+- M. Gross, P. Hacking, S. Keel, *Moduli of surfaces with an anti-canonical cycle*, Compositio
+  Math. 151 (2015), arXiv:1211.6367: Definitions 1.2, 1.4–1.7, 2.3, Lemmas 1.3, 2.1, 2.13–2.15,
   3.3, Propositions 2.6, 2.9, 3.4, 4.1, Corollary 2.10, Theorems 1.8, 3.2, Construction 5.7,
   Lemma 5.10, Remark 1.10.
 - P. Hacking, S. Keel, *Mirror symmetry and cluster algebras*, Proc. ICM 2018, Vol. 2: footnote
@@ -2482,7 +3908,7 @@ AlgebraicTopology §6.4 (Poincaré–Lefschetz duality) and DeRhamCohomologyAndD
 - J. Kollár, C. Xu, *The dual complex of Calabi–Yau pairs*, Invent. Math. 205 (2016),
   arXiv:1503.08320: Definition 9.
 - C. Liedtke, *Algebraic surfaces in positive characteristic*, arXiv:0912.4291v4: Theorems
-  4.2, 4.4, 4.5, 4.6.
+  4.2, 4.4, 4.5, 4.6, Theorem 5.1, Corollary 5.2, §5.3 (Ogg's formula).
 - E. Looijenga, *Rational surfaces with an anti-canonical cycle*, Ann. of Math. 114 (1981):
   Chapter I, Proposition (5.2), Theorem (5.3).
 - E. Looijenga, appendix to I. Naruki, *Cross ratio variety as a moduli space of cubic
@@ -2490,34 +3916,8 @@ AlgebraicTopology §6.4 (Poincaré–Lefschetz duality) and DeRhamCohomologyAndD
 - J.-Y. Mérindol, *Les singularités simples elliptiques, leurs déformations, les surfaces de
   del Pezzo et les transformations quadratiques*, Ann. Sci. ÉNS 15 (1982): Proposition 1.7,
   §2.1–§2.3, §4.6.
-- The Stacks Project, *Resolution of surfaces*, [Theorem 54.14.5][stacks-resolution] and
-  [Lemma 54.16.9][stacks-contraction].
-- H. Sakai, *Rational surfaces associated with affine root systems and geometry of the Painlevé
-  equations*, Comm. Math. Phys. 220 (2001), 165–229. [Publisher][sakai]
-- Y. Mizuno, [*q-Painlevé equations on cluster Poisson varieties via toric geometry*][mizuno],
+- The Stacks project, *Resolution of surfaces*, Section 54.16, Lemma 54.16.9 (0C2N).
+- H. Sakai, [*Rational surfaces associated with affine root systems and geometry of the Painlevé equations*](https://doi.org/10.1007/s002200100446),
+  Comm. Math. Phys. 220 (2001), 165–229.
+- Y. Mizuno, [*q-Painlevé equations on cluster Poisson varieties via toric geometry*](https://doi.org/10.1007/s00029-023-00906-2),
   Selecta Math. (N.S.) 30 (2024), article 19, Proposition 3.8, Theorems 3.31–3.32 and Appendix A.
-- K. Kajiwara, M. Noumi, Y. Yamada, *Geometric aspects of Painlevé equations*, J. Phys. A 50
-  (2017), 073001, §3.4 and §8.1. [arXiv][kny]
-
-[schemes]: ../SchemeAndStackFoundations/README.md
-[k3]: ../K3Surfaces/README.md
-[stable-reduction]: ../StableReduction/README.md
-[etale]: ../EtaleCohomologyFoundations/README.md
-[log-forms]: ../LogPluricanonicalForms/README.md
-[crystalline]: ../CrystallineCohomology/README.md
-[complex-comparison]: ../ComplexComparisonPartII/README.md
-[multiplier-ideals]: ../RiemannHypothesisForDirichletLFunctions/MultiplierIdealsOfPairsAndPointSeparation/README.md
-[algebraic-moduli]: ../AlgebraicModuliForArithmeticGeometry/README.md
-[resolution]: ../ResolutionOfSingularitiesCharacteristicZero/README.md
-[toric-geometry]: ../AnalyticToricGeometryPartII/README.md
-[clusters]: ../ClusterAlgebras/README.md
-[neron]: ../NeronModelsAndSemistableAbelianVarietiesPartII/README.md
-[roots]: ../RepresentationTheory/RootSystems/README.md
-[lattices]: ../IntegralLattices/README.md
-[topology]: ../AlgebraicTopology/README.md
-[de-rham]: ../DeRhamCohomologyAndDuality/README.md
-[stacks-resolution]: https://stacks.math.columbia.edu/tag/0BGJ
-[stacks-contraction]: https://stacks.math.columbia.edu/tag/0C2N
-[sakai]: https://doi.org/10.1007/s002200100446
-[kny]: https://arxiv.org/abs/1509.08186
-[mizuno]: https://doi.org/10.1007/s00029-023-00906-2
