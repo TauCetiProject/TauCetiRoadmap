@@ -1,6 +1,4 @@
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Algebra.Ring.Int.Defs
-import Mathlib.Data.List.Perm.Basic
+import Mathlib
 
 /-!
 # Movies of knotted surfaces relative to the boundary: target signatures
