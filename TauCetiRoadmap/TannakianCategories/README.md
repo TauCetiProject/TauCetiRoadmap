@@ -92,11 +92,15 @@ Construct the type of fiber functors on `C` over a `k`-algebra `R` and the base 
 `ω ↦ ω ⊗_R R'` along a `k`-algebra map `R → R'`, with its unit and composition isomorphisms
 (pseudofunctoriality). Prove: a fiber functor reflects zero objects and isomorphisms; the rank of
 `ω(X)` is locally constant on `Spec R` and is the categorical dimension `dim X = ev ∘ coev ∈ k`
-read in `R`; `ω(X^∨) ≅ ω(X)^∨` compatibly with evaluation and coevaluation. (Deligne–Milne,
-Proposition 1.9 and p.30; Deligne 1990, p.165, for `dim X`.)
+read in `R`. The comparison `ω(X^∨) ≅ ω(X)^∨`, compatible with evaluation and coevaluation, holds
+for every strong monoidal functor and is Tau Ceti's `CategoryTheory.Functor.mapExactPairing` and
+`CategoryTheory.Functor.mapRightDualIso`. (Deligne–Milne, Proposition 1.9 and p.30; Deligne 1990,
+p.165, for `dim X`.)
 
 *Needs:* Mathlib `RigidCategory`, `Functor.Braided`, `ModuleCat`, `Module.Projective`,
-`Module.Finite`; Mathlib's monoidal scalar extension of modules.
+`Module.Finite`; Mathlib's monoidal scalar extension of modules; Tau Ceti
+`CategoryTheory.Functor.mapExactPairing` (with `mapExactPairing_evaluation` and
+`mapExactPairing_coevaluation`) and `CategoryTheory.Functor.mapRightDualIso`.
 
 **Checks.**
 
@@ -135,7 +139,8 @@ functors over `R` and tensor isomorphisms, with base change as pullback, as a ps
 fibres are groupoids (§0.2). Define the canonical `k`-linear symmetric monoidal functor
 `C → Rep_k(FIB(C))`, where for a fibred category `𝒢` over `Aff_k`, `Rep_k(𝒢)` is the category of
 cartesian functors `𝒢 → PROJ` to the stack of finite projective modules, with its rigid tensor
-structure and `End(𝟙) = k`. (Deligne–Milne, pp.32–33.)
+structure; when `𝒢` is a gerbe (for `FIB(C)`, when `C` is Tannakian, §3.2), `End(𝟙) = k`. Without
+that hypothesis `End(𝟙)` can differ from `k`. (Deligne–Milne, pp.32–33.)
 
 *Needs:* §§0.1–0.2; SchemeAndStackFoundations §1.1 (`qcoh_fpqc_descent`);
 AlgebraicModuliForArithmeticGeometry §3.1 (descent of finite presentation and finite local
@@ -147,6 +152,9 @@ freeness); Mathlib `Pseudofunctor.IsStack`.
   projective modules along `k → R` for every `R`.
 - For `C = Vect_fd(k)`, `FIB(C)` is equivalent to the final stack: every fiber functor is uniquely
   isomorphic to scalar extension.
+- For super vector spaces in characteristic zero (§3.1), `FIB(C)` is empty, so `Rep_k(FIB(C))` has
+  a single object and morphism and `End(𝟙) = 0`; for the fibred category represented by `Spec R`,
+  `Rep_k` is `Proj_R` and `End(𝟙) = R`.
 
 ### Dependencies
 
@@ -190,7 +198,8 @@ pp.39–40; §2.2, Proposition 3 and Corollary, p.41.)
 Prove that for every commutative `R₀`-algebra `A`, sending a point `g : H → A` to its action on
 scalar extensions is a group isomorphism from `G(A)` (convolution group `WithConv (H →ₐ[R₀] A)`) to
 the tensor automorphisms of scalar extension to `A` on finitely generated comodules, natural in `A`.
-This is `fgPointTensorIsoHom_bijective` and `pointsMulEquivTensorAut` in `Suggested.lean`; over a
+This is `fgPointTensorIsoHom_bijective` in `Suggested.lean`, packaged as the group isomorphism
+`pointsMulEquivTensorAut`; over a
 field it is Tau Ceti's `TauCeti.Tannaka.fgPointTensorIsoEquiv` and `TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor`.
 Under the resolution property prove the same with `Rep^proj_{R₀}(G)` in place of finitely generated
 comodules.
@@ -225,8 +234,12 @@ spectrum of `P(H)`, with `P` extended to the regular comodule as a filtered coli
 faithfully flat `R`-algebra. Every such `P` is faithful, since `𝟙` embeds in `V ⊗ V^∨`. For `R₀ = k`
 a field this is MotivesAndAlgebraicCycles §6.8 applied to `Rep_k(G)`; for `R₀ = O_E`, finite-free
 representations and smooth or flat linear `G` it is the dictionary of RelativeFarguesFontaine §7.0.
-(Scholze–Weinstein, Theorem 19.5.1, Appendix to Lecture 19, attributing it to Saavedra Rivano and
-Broshi; Deligne–Milne, Theorem 3.2 and its proof, pp.30–31.)
+The sources prove two cases: Scholze–Weinstein, Theorem 19.5.1 (Appendix to Lecture 19, attributing
+it to Saavedra Rivano and Broshi), for a flat linear algebraic group over `ℤ_p` with finite free
+representations and fppf torsors; and Deligne–Milne, Theorem 3.2 and its proof (pp.30–31), for a
+neutral category over a field. The form stated here, over a Noetherian `R₀` with the resolution
+property and fpqc torsors, is this roadmap's extension of the argument of part 3 of
+Scholze–Weinstein's proof, which is the route given above.
 
 *Needs:* §§1.1–1.2; SchemeAndStackFoundations §§1.1, 1.15, 1.16 and 2.3 (descent, torsors,
 contracted products); MotivesAndAlgebraicCycles §6.8.
@@ -249,7 +262,8 @@ reduction `Aut^⊗(ω_{B[ε]}) → Aut^⊗(ω_B)`, that this kernel is isomorphi
 at the identity `B`-point (`exists_tensorAutDualNumberKerMulEquivDerivation` in `Suggested.lean`, through
 Tau Ceti's `TauCeti.tangentKer` and `TauCeti.derivationMulEquivTangentKer`), and that the commutator
 of tensor derivations corresponds to Tau Ceti's Lie bracket on
-`Derivation R₀ H (TauCeti.Bialgebra.CounitAlgebra R₀ H B)`.
+`Derivation R₀ H (TauCeti.Bialgebra.CounitAlgebra R₀ H B)`. (No source states this over a base
+ring; the route through Tau Ceti's tangent kernel and §1.2 is this roadmap's.)
 
 *Needs:* §1.2; Tau Ceti `TauCeti.tangentKer`, `TauCeti.derivationMulEquivTangentKer`,
 `TauCeti.derivationLinearEquivTangentKer` and the Lie bracket of
@@ -351,7 +365,8 @@ Prove, for fiber functors `ωᵢ` over nonempty `Sᵢ`: on the disjoint sum `S�
 functor `ω`, unique up to unique isomorphism, restricting to the `ωᵢ`; the pullback of
 `Aut^⊗_k(ω)` to `S₂ × S₁` is `Isom^⊗_k(ω₁, ω₂)`, which is therefore representable and faithfully
 flat over `S₂ × S₁`; for `S₁ = S₂ = S` its restriction to the diagonal, `Isom^⊗_S(ω₁, ω₂)`, is
-faithfully flat over `S`, so two fiber functors over the same base are fpqc locally isomorphic, and
+faithfully flat over `S`, so two fiber functors over the same base are fpqc locally isomorphic
+(`exists_faithfullyFlat_monoidalIso` in `Suggested.lean`, for an affine base), and
 `Isom^⊗_S(ω₁, ω₂)` is a torsor under `Aut^⊗_S(ω₁)`. Extend (i)–(iii) of §2.2 to an arbitrary
 nonempty `k`-scheme `S` by affine covers. (Deligne 1990, 1.13(a)–(b), p.116, and 1.10, p.115.)
 
@@ -366,14 +381,17 @@ nonempty `k`-scheme `S` by affine covers. (Deligne 1990, 1.13(a)–(b), p.116, a
 
 ### 2.4 The fundamental group of a tensor category
 
-For a tensor category `C` construct the ind-object `Λ = Λ(id_C)` of `C ⊗ C` and the `C`-group
-`π(C) = Sp(Λ)`, an affine group scheme in `Ind(C)`, representing the functor that attaches to an
+For a tensor category `C` construct the ind-object `Λ = Λ(id_C)` of `C` (the coend of the identity
+functor, `Λ_C(id_C, id_C)` of Deligne 1990, 6.12 and 8.4; equivalently `⊗` applied to the
+ind-object of `C ⊗ C` of §2.2) and the `C`-group `π(C) = Sp(Λ)`, an affine group scheme in
+`Ind(C)`, representing the functor that attaches to an
 affine `C`-scheme `T = Sp(B)` the group of tensor automorphisms of `X ↦ X ⊗ B`; it acts on every
 object of `C`, functorially and compatibly with tensor products. Prove that for every fiber functor
 `ω` over `S`, `ω(π(C)) ≅ Aut^⊗_S(ω)` as group schemes over `S`, compatibly with the actions on the
-`ω(X)`. (Deligne 1990, 8.11–8.13 and (8.13.1), p.181.)
+`ω(X)`. (Deligne 1990, 6.12, 8.4, 8.11–8.13 and (8.13.1), p.181; (8.13.1) follows by comparing
+4.7 with 8.2–8.4.)
 
-*Needs:* §§2.2–2.3; the tensor product `C ⊗ C` of §2.2.
+*Needs:* §§2.2–2.3; Mathlib Ind-objects.
 
 **Checks.**
 
@@ -437,11 +455,11 @@ classes of algebraic Tannakian categories over `k` and equivalence classes of al
 gerbes over `k`. For a commutative algebraic group scheme `A` over `k`, the algebraic Tannakian
 categories whose gerbe is an `A`-gerbe are thereby classified, up to band-preserving equivalence of
 gerbes, by `H²_fpqc(k, A)`, through the classification of AlgebraicModuliForArithmeticGeometry
-Layer 4 (whose cohomological hypotheses are verified for `(Aff_k, fpqc)` and commutative affine
+§4.20 (whose cohomological hypotheses are verified for `(Aff_k, fpqc)` and commutative affine
 `A` as part of this target).
 
 *Needs:* §3.2; AlgebraicModuliForArithmeticGeometry §§4.1–4.2, 4.6 and 4.12 (gerbes, bandings,
-descended bands, object descent) and its `H²` classification of banded gerbes.
+descended bands, object descent) and §4.20 (the `H²` classification of banded gerbes).
 
 **Checks.**
 
@@ -480,11 +498,17 @@ For a finite-dimensional commutative `k`-algebra `A` define the `A`-linear abeli
 of `A`-modules in `C` (pairs `(X, α : A → End X)`), the tensor product
 `(X, α) ⊗ (Y, β)` as the largest quotient of `X ⊗ Y` on which `α(a) ⊗ 1` and `1 ⊗ β(a)` agree, the
 functor `i : C → C_(A)`, `X ↦ (A ⊗_k X, a′ ↦ a′ ⊗ 1)`, its right adjoint, the forgetful `j`, and the
-isomorphism `A ⊗_k Hom(X, Y) ≅ Hom(i X, i Y)`. For a finite field extension `k'/k` prove that
-`C_(k')` is a tensor category over `k'`, and that a fiber functor `ω` on `C` over `k'` induces
-`ω'(X, α) = k' ⊗_{k' ⊗ k'} ω(X)` and a tensor equivalence `C_(k') ≃ Rep_{k'}(G)` with
-`G = Aut^⊗_{k'}(ω)`; for `C = Rep_k(G)`, `C_(k') = Rep_{k'}(G_{k'})`. (Deligne–Milne, pp.33–34,
-Proposition 3.11 and Remark 3.12, p.34.)
+isomorphism `A ⊗_k Hom(X, Y) ≅ Hom(i X, i Y)`. For a finite field extension `k'/k` and a fiber
+functor `ω` on `C` over `k'`, prove that `ω` induces `ω'(X, α) = k' ⊗_{k' ⊗ k'} ω(X)` and a tensor equivalence `C_(k') ≃ Rep_{k'}(G)` with
+`G = Aut^⊗_{k'}(ω)`, so that `C_(k')` is a tensor category over `k'` for a Tannakian `C` with a
+fiber functor over `k'`; for `C = Rep_k(G)`, `C_(k') = Rep_{k'}(G_{k'})`. (Deligne–Milne, pp.33–34,
+Proposition 3.11 and Remark 3.12, p.34.) For a finite separable extension `k'/k` and an arbitrary
+tensor category `C` over `k`, prove that `C_(k')` is a tensor category over `k'`: the separability
+idempotent `e ∈ k' ⊗_k k'` exhibits `(X, α) ⊗ (Y, β)` as the image of the idempotent `e` acting on
+`X ⊗ Y`, a direct summand, so the tensor product is exact in each variable, duals are `(X^∨, α^∨)`
+with evaluation and coevaluation composed with that projection, and `End(i 𝟙) = k' ⊗_k End(𝟙) = k'`.
+This separable case is the one §4.4 uses; for inseparable `k'` the statement is made only for
+Tannakian `C`, as above.
 
 *Needs:* §§3.2–3.3; Mathlib `Adjunction`.
 
@@ -501,7 +525,8 @@ descent data along `R₀ → R`, compatibly with tensor products, with finite ge
 projectivity. In particular `Rep_k(G)` descends along every field extension `k'/k`, finite or not,
 separable or not. Route: Mathlib's `comonadicExtendScalars` (extension of scalars along a
 faithfully flat map is comonadic) identifies modules with descent data; a coaction descends because
-the coaction maps of the descent data are morphisms of descent data.
+the coaction maps of the descent data are morphisms of descent data. (No source states this at
+this generality; the route through `comonadicExtendScalars` is this roadmap's.)
 
 *Needs:* Layer 1 vocabulary; Mathlib `comonadicExtendScalars`
 (`Mathlib/Algebra/Category/ModuleCat/Descent.lean`), `Module.FaithfullyFlat`; SchemeAndStackFoundations
@@ -573,12 +598,13 @@ order dividing two acting by parity (Deligne 2002, Théorème 0.6 and 4.6, state
 does not write out). Deligne states these for `k` algebraically closed; for an arbitrary `k` of
 characteristic zero apply them to the
 tensor category over an algebraic closure `k̄` obtained as the filtered 2-colimit of the scalar
-extensions `C_(k')` of §4.1 over finite subextensions `k'`, which inherits annihilation by Schur
+extensions `C_(k')` of §4.1 over finite subextensions `k'` (separable, so §4.1 makes them tensor
+categories), which inherits annihilation by Schur
 functors (`i : C → C_(k')` is a tensor functor and every object of `C_(k')` is a quotient of an
 object `i(Y)`), and restrict the super fiber functor along `C → C_(k̄)`.
 
-Deduce Deligne's dimension criterion as a corollary: for `C` a tensor category over `k` of
-characteristic zero, the following are equivalent: (i) `C` is Tannakian; (ii) for every object `X`,
+Deduce Deligne's dimension criterion as a corollary (`tannakian_iff_dim_nat` in `Suggested.lean`
+for (i) ⇔ (ii)): for `C` a tensor category over `k` of characteristic zero, the following are equivalent: (i) `C` is Tannakian; (ii) for every object `X`,
 `dim X` is a nonnegative integer; (iii) for every `X` there is `n ≥ 0` with `Λⁿ X = 0`. (Deligne
 1990, Théorème 7.1 and (7.1.1)–(7.1.2), p.165.) *Route.* (i) ⇒ (ii): `dim X` is the rank of `ω(X)`
 (§0.1). (ii) ⇒ (iii): for `d = dim X`, `Y = Λ^{d+1} X` has dimension `0`; if `Y ≠ 0`, the evaluation
@@ -650,7 +676,8 @@ identity) of the affine group scheme `Aut^⊗_R(ω)`, with bracket the commutato
 functor `ω₂` over `R` and `u ∈ Isom^⊗_R(ω, ω₂)(R)`, the tangent space of the torsor at `u` is
 `u ∘ Der^⊗(ω) = Der^⊗(ω₂) ∘ u`. Through §2.4 define the Lie algebra object `Lie π(C)` in `Ind(C)`
 and prove `ω(Lie π(C)) ≅ Der^⊗(ω)`, compatibly with brackets. For the finitely generated comodules
-of Layer 1 this specializes to §1.4.
+of Layer 1 this specializes to §1.4. (No source states this for fiber functors over a base; the
+route through §§1.4 and 2.4 is this roadmap's.)
 
 *Needs:* §§1.4, 2.2–2.4, 3.2.
 
@@ -669,7 +696,8 @@ tensor isomorphism `η ⊗_{R[ε]} R ≅ ω`; `ω ⊗_R R[ε]` is the trivial li
 of the trivial lift is `Der^⊗(ω)` (§5.1); and that when `Aut^⊗_R(ω)` is smooth over `R` every
 first-order lift is isomorphic to the trivial one, since a smooth torsor has a section lifting a
 given section over `R` (Mathlib `Algebra.FormallySmooth` for the square-zero extension
-`R[ε] → R`).
+`R[ε] → R`). (No source states this for fiber functors; the route through the `Isom` torsors of
+§2.3 is this roadmap's.)
 
 *Needs:* §§2.3, 3.2, 5.1; SchemeAndStackFoundations §§1.15, 2.3; Mathlib `Algebra.FormallySmooth`,
 `Algebra.Smooth`.
@@ -689,7 +717,9 @@ For a first-order lift `η` of `ω`, prove that `Aut^⊗_{R[ε]}(η)` is an affi
 `Aut^⊗_R(ω)`; that it is the inner twist of `Aut^⊗_R(ω)_{R[ε]}` by the pointed torsor of §5.2; that
 it is isomorphic to the constant deformation when the torsor is trivial; and that it is the constant
 deformation for commutative `Aut^⊗_R(ω)`, for every lift. Prove the analogous statement for the
-groupoids `Aut^⊗_k(η)` acting on `Spec R[ε]`.
+groupoids `Aut^⊗_k(η)` acting on `Spec R[ε]`. (No source states this for fiber functors; the
+route through the torsor of §5.2 and the inner twists of MotivesAndAlgebraicCycles §6.8 is this
+roadmap's.)
 
 *Needs:* §§2.2–2.3, 5.2; MotivesAndAlgebraicCycles §6.8 for inner twists by torsors.
 
@@ -764,11 +794,15 @@ It does not own:
 (`Mathlib/CategoryTheory/Monad/Comonadicity.lean`), `comonadicExtendScalars`
 (`Mathlib/Algebra/Category/ModuleCat/Descent.lean`), `Pseudofunctor.IsStack`,
 `AlgebraicGeometry.Scheme.fpqcTopology`, `ModuleCat`, `Module.Projective`, `Module.Finite`,
-`Module.Flat`, `Module.FaithfullyFlat`, `IsNoetherianRing`, `IsDedekindDomain`, `HopfAlgebra`,
+`ModuleCat.extendScalars` with its monoidal structure, `Module.Flat`, `Module.FaithfullyFlat`,
+`IsNoetherianRing`, `IsDedekindDomain`, `HopfAlgebra`,
 `DualNumber`, `TrivSqZeroExt.fstHom`, `Derivation`, `Algebra.FormallySmooth`, `Algebra.Smooth`.
 
 ### From Tau Ceti
 
+`CategoryTheory.Functor.mapExactPairing`, `CategoryTheory.Functor.mapExactPairing_evaluation`,
+`CategoryTheory.Functor.mapExactPairing_coevaluation` and `CategoryTheory.Functor.mapRightDualIso`
+(`TauCeti/CategoryTheory/Monoidal/Rigid/Functor.lean`), used in §0.1;
 `TauCeti.FGComoduleCat` with its abelian, monoidal, rigid and symmetric structures
 (`TauCeti/Algebra/Coalgebra/Comodule/Finite/`), `TauCeti.FGComoduleCat.scalarExtensionMonoidalFunctor`;
 `TauCeti.Tannaka.tensorAutFunctor`, `TauCeti.Tannaka.tensorAutMapValueHom`,
@@ -788,8 +822,8 @@ tensor generators), §6.8 (torsors of tensor isomorphisms, inner twists).
 ### From AlgebraicModuliForArithmeticGeometry
 
 §3.1 (descent of finite presentation and finite local freeness), §4.1 (`IsGerbe`), §4.2 (bandings),
-§4.6 (descended bands), §4.9 (Isom torsors), §4.12 (object descent), and the `H²` classification of
-banded gerbes of Layer 4.
+§4.6 (descended bands), §4.9 (Isom torsors), §4.12 (object descent), §4.20 (the `H²` classification
+of banded gerbes).
 
 ### From SchemeAndStackFoundations
 
