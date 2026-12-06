@@ -10,7 +10,6 @@ and published beside it. A goal restates no mathematics, so it cannot drift from
 
 ```toml
 description = "Foundations for the p-adic Simpson correspondence"
-owner = "github-login"
 exclude = [{ roadmap = "AInfCohomology", layer = "AI.6" }]
 
 [[root]]
@@ -22,8 +21,8 @@ roadmap = "AInfCohomology"        # no sections: the whole roadmap
 ```
 
 - **`description`** says what the goal is for and whom it serves.
-- **`owner`** is a login or a team to contact about the goal. It is not an approval rule: changes
-  to goal files are approved as roadmap changes are.
+- There is no owner field: `git blame` on the goal file says who set each root, and changes to
+  goal files are approved as roadmap changes are.
 - **`[[root]]`**, one or more. `roadmap` is the roadmap's id, its directory's name, or its path
   (`Completed/IntegralLattices`); see "Filing a roadmap" in the [README](../README.md) for ids.
   A name that could mean an archived roadmap or an active one is an error: write the id or the
@@ -77,7 +76,6 @@ This directory holds no goal yet. A goal of two sections of one roadmap, as it w
 
 ```toml
 description = "Analytic substitution and the identity and maximum principles for restricted power series, with everything they rest on."
-owner = "github-login"
 
 [[root]]
 roadmap = "RestrictedPowerSeries"
@@ -93,7 +91,7 @@ follows the roadmap's README, so today's may differ):
 Goal: Analytic substitution and the identity and maximum principles for restricted power series,
 with everything they rest on.
 
-Owner: github-login. Roots: RestrictedPowerSeries (2.2, 2.4).
+Roots: RestrictedPowerSeries (2.2, 2.4).
 
 This list is not yet a work list: it carries no target-list marker, so a worker refuses it. It
 publishes what the goal contains and in what order its items depend on each other.

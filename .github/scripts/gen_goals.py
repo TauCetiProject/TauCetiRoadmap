@@ -4,7 +4,6 @@
 A goal `goals/NAME.toml` names the sections someone wants formalized, and nothing else:
 
     description = "Foundations for the p-adic Simpson correspondence"
-    owner = "github-login"
     exclude = [{ roadmap = "AInfCohomology", layer = "AI.6" }]
 
     [[root]]
@@ -14,8 +13,7 @@ A goal `goals/NAME.toml` names the sections someone wants formalized, and nothin
     [[root]]
     roadmap = "AInfCohomology"          # no `sections`: every unit of the roadmap
 
-`description` says what the goal is and whom it serves; `owner` is a contact, not an approval
-rule. A root's `roadmap` is a reference that `roadmap_ids.py` resolves: an id, a directory name or
+`description` says what the goal is and whom it serves. A root's `roadmap` is a reference that `roadmap_ids.py` resolves: an id, a directory name or
 a path; one that is ambiguous or names nothing is an error. `sections` lists ids as the README
 writes them (`P1.18`, `Layer 3` or `Layer3` for a layer); an id the README does not define is an
 error. `exclude` lists layers, each by roadmap and layer id (`AI.6` for `## Layer AI.6: ...`), that
@@ -75,7 +73,7 @@ ROOT = gu.ROOT
 GOAL_DIR = "goals"
 SCRIPT = ".github/scripts/gen_goals.py"
 ITEMS_SUFFIX = "-items.md"
-GOAL_KEYS = {"description", "owner", "exclude", "root"}
+GOAL_KEYS = {"description", "exclude", "root"}
 ROOT_KEYS = {"roadmap", "sections"}
 EXCLUDE_KEYS = {"roadmap", "layer"}
 OWN_CLAUSES = ("archived",)        # written by this generator besides `serves`, `held` and `needs`
@@ -352,9 +350,8 @@ def load_goal(path: pathlib.Path) -> dict:
     if extra:
         raise GoalError(f"{where}: unknown key {', '.join(extra)}; the keys are "
                         + ", ".join(f"`{k}`" for k in sorted(GOAL_KEYS)))
-    for key in ("description", "owner"):
-        if not isinstance(config.get(key), str) or not config[key].strip():
-            raise GoalError(f"{where}: `{key}` must be a non-empty string")
+    if not isinstance(config.get("description"), str) or not config["description"].strip():
+        raise GoalError(f"{where}: `description` must be a non-empty string")
     roots = config.get("root")
     if not isinstance(roots, list) or not roots or not all(isinstance(r, dict) for r in roots):
         raise GoalError(f"{where}: at least one `[[root]]` table is needed")
@@ -408,7 +405,7 @@ def items_text(closure: Closure, name: str, config: dict) -> str:
                      + (f", archived in {rm.rel}" if rm.completed else ""))
     paragraphs = [
         f"Goal: {config['description']}",
-        f"Owner: {config['owner']}. Roots: {'; '.join(roots)}."
+        f"Roots: {'; '.join(roots)}."
         + (" Outside the goal unless it needs them: " + "; ".join(
             f"{tree.id_of[rm]} Layer {i}" for rm in sorted(closure.excluded_spans, key=lambda r: r.rel)
             for _n, _e, i, _t in closure.excluded_spans[rm]) + "." if closure.excluded_spans else ""),
