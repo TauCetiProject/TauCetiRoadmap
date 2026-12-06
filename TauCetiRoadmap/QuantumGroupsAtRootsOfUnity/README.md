@@ -46,12 +46,13 @@ and the Temperley–Lieb comparisons of 10.2–10.3 hold for every field `k` and
 including `q = ±1`, and Layer 7 for every root of unity in every characteristic, because
 everything is built from Lusztig's integral form `U_A` and its specializations. At `q = 1`, `U_k` modulo the `K_y − 1` is the hyperalgebra `Dist(G)` of the split
 reductive group `G` with this root datum (QuantumEnvelopingAlgebras 3.3, ReductiveGroups §9C), and
-its type-1 modules are the representations of `G` (ReductiveGroups §10A.2). So `Tilt_1(G)` is the
+its type-1 modules are the representations of `G` (1.8, from the integration equivalence of
+ReductiveGroups §10A.2 and QuantumEnvelopingAlgebras 3.3 and 4.2). So `Tilt_1(G)` is the
 category of tilting modules for the algebraic group `G`, all of `Rep(G)` in characteristic zero,
 and its semisimplification in characteristic `p` at least the Coxeter number of every simple
 factor is the Verlinde category of `G`. At `q = −1` the sign comparison of
-QuantumEnvelopingAlgebras 5.3 identifies `Rep_(−1)(G)` with `Rep_1(G)` as a `k`-linear category,
-though not as a monoidal one. In semisimple rank one, 10.2 gives
+QuantumEnvelopingAlgebras 5.3 identifies `Rep_(−1)(G)` with `Rep_1(G)` as a `k`-linear category
+(1.6), though not as a monoidal one. In semisimple rank one, 10.2 gives
 `Karoubi (Mat_ TL(k, −[2]_q)) ≌ Tilt_q(SL₂)` for every `q ∈ kˣ`, and 10.3 identifies
 `Tilt_q(PGL₂)` with its even part and `Tilt_q(GL₂)` with its parity-matched `ℤ`-graded objects;
 TemperleyLieb Layer 8 derives `Rep(SL₂)`, `Rep(GL₂)` and `Rep(PGL₂)` from them.
@@ -90,9 +91,9 @@ The work is sequenced in three milestones.
 - **Milestone A (semisimple rank one, no canonical bases):** Layers 0–4 with 1.7, then Layers
   7–10, for the data `SL₂`, `PGL₂` and `GL₂`.
   This needs QuantumEnvelopingAlgebras Layers 0, 1, 3 and 4 in rank one only, with 5.3's sign
-  comparison and ReductiveGroups §10A.2 for `q = ±1`. In rank one, 7.1 is a direct computation
-  with `H^•_q` of `B_k(sl₂)` and needs no crystal bases. 10.2 and 10.3 at every `q` are what
-  TemperleyLieb Layer 8 consumes.
+  comparison and 1.8 (from ReductiveGroups §10A.2) for `q = ±1`. In rank one, 7.1 is a direct
+  computation with `H^•_q` of `B_k(sl₂)` and needs no crystal bases. 10.2 and 10.3 at every `q`
+  are what TemperleyLieb Layer 8 consumes.
 - **Milestone B (type `A`, no canonical bases):** the same route for `SL_n`, `GL_n` and, through
   1.7, `PGL_n` and the intermediate forms, with 4.1's reduction to generators of `X⁺`.
 - **Milestone C (all types):** Layers 5 and 6, then Layers 7–9 in general. Layer 5 takes the PBW lattices,
@@ -314,16 +315,14 @@ Chapter 3, and 31.1.3 for the presentation of `U̇` over a ring, as restated in 
 - At `q = 1` every `K_y` acts as `1`, so a type-1 module is a module over
   `U_k/(K_y − 1) ≅ k ⊗ U_ℤ ≅ Dist(G)` (QuantumEnvelopingAlgebras 3.3, ReductiveGroups §9C), for
   `G` the split connected reductive group over `k` with root datum `(X, Y)` (ReductiveGroups §9B),
-  with an `X`-grading on which the toral binomials act by `binom(⟨μ, y⟩, m)`. ReductiveGroups
-  §10A.2, item 4, makes `Rep_1(G) ≌ TauCeti.FGComoduleCat k O(G)` a `k`-linear, rigid, symmetric
-  monoidal equivalence compatible with the forgetful functors and duals, for every root datum. So
-  at `q = 1` every target of this roadmap is a statement about the algebraic group `G`: `SL_n`,
-  `GL_n`, `PGL_n`, or any other split reductive group. The `X`-grading is part of the data: for
-  `G` not simply connected semisimple, a `Dist(G)`-module need not carry one (ReductiveGroups
-  §10A.2, Checks, for `PGL₂`).
+  with an `X`-grading on which the toral binomials act by `binom(⟨μ, y⟩, m)`. 1.8 makes
+  `Rep_1(G) ≌ TauCeti.FGComoduleCat k O(G)` a `k`-linear, rigid, symmetric monoidal equivalence
+  compatible with the forgetful functors and duals, for every root datum. The `X`-grading is part
+  of the data: for `G` not simply connected semisimple, a `Dist(G)`-module need not carry one
+  (ReductiveGroups §10A.2, Checks, for `PGL₂`).
 
 *Needs:* QuantumEnvelopingAlgebras 0.1, 3.1–3.3, 5.3, 7.1; QuantumGroups 8.5; ReductiveGroups
-§§9B, 9C and 10A.2; Tau Ceti `TauCeti.FiniteHopfModuleCat`.
+§§9B, 9C; Tau Ceti `TauCeti.FiniteHopfModuleCat`.
 
 ### 1.2 Characters
 
@@ -342,7 +341,7 @@ Chapter 3, and 31.1.3 for the presentation of `U̇` over a ring, as restated in 
 - `ch Δ(λ)` is the Weyl character (QuantumEnvelopingAlgebras 4.1 and 2.3).
 - Universal property: `Hom(Δ(λ), M)` is the space of primitive vectors in `M_λ`. Route:
   Andersen–Polo–Wen 1991, §1.20 and Proposition 1.22, with `W`-invariance. At `q = 1` this is
-  Jantzen 1987, Part II, Lemma 2.13 (through 1.1); its proof uses only the integral form, and the
+  Jantzen 1987, Part II, Lemma 2.13 (through 1.8); its proof uses only the integral form, and the
   same argument works at every `q`.
 - `End Δ(λ) = k`.
 
@@ -376,7 +375,7 @@ Chapter 3, and 31.1.3 for the presentation of `U̇` over a ring, as restated in 
   Assumption 2.1 (a root of unity `q` has odd order, prime to 3 in type `G₂`). Route: the
   standard highest-weight argument from the `Ext¹` vanishing, by induction on the weights of `M`;
   kernel closure also uses `Ext²(M, ∇(μ)) = 0` for Weyl-filtered `M`, proved the same way.
-  At `q = 1`, through 1.1, the `Ext` vanishing and Donkin's criterion are those that
+  At `q = 1`, through 1.8, the `Ext` vanishing and Donkin's criterion are those that
   LanglandsParameterStacks §4.1 states for the algebraic group `G`. In Jantzen 1987, Part II they
   are 4.13 (`Extⁱ(Δ(λ), ∇(μ))` is `k` for `i = 0`, `λ = μ` and `0` otherwise), 4.16 (the
   multiplicity formula and Donkin's criterion) and 4.17 (closure under cokernels), stated there for
@@ -452,11 +451,73 @@ on); QuantumEnvelopingAlgebras 0.1 (maps of data), 5.3 (the presentation of `U̇
 - `SL₂ × 𝔾_m` and `GL₂` have the same `G̃`, but `X(GL₂)` is a proper sublattice of
   `ℤω ⊕ ℤζ` of index `2`.
 
+### 1.8 The comparison at `q = 1`
+
+For every root datum `(X, Y)` and every field `k`, let `G` be the split connected reductive group
+over `k` with root datum `(X, Y)` (ReductiveGroups §9B). Prove that there is a `k`-linear
+equivalence `Rep_1(G) ≌ TauCeti.FGComoduleCat k O(G)` that commutes with the forgetful functors to
+`X`-graded `k`-vector spaces, is strong monoidal with identity structure maps, preserves duals, and
+is symmetric for the flip on `Rep_1(G)` (which is `U_k`-linear at `q = 1`, the action factoring
+through the cocommutative `Dist(G)`; it is the braiding `c` of 2.2 at `s = 1`, 2.3's Checks) and
+`TauCeti.FGComoduleCat.instSymmetricCategory`. It sends `Δ(λ)`, `∇(λ)` and `L(λ)` of 1.3–1.4 to the
+Weyl module, the induced module and the simple module of highest weight `λ` of ReductiveGroups
+§10B, for every `λ ∈ X⁺`.
+
+Route, in three steps.
+
+- On a type-1 module at `q = 1` every `K_y` acts on `M_μ` by `1^⟨μ, y⟩ = 1` (the weight laws of
+  1.1), so the action factors through `U_k/(K_y − 1)`, which is `k ⊗_ℤ U_ℤ` by base change of
+  QuantumEnvelopingAlgebras 3.3, compatibly with the Hopf structures, and `k ⊗_ℤ U_ℤ ≅ Dist(G)`
+  (ReductiveGroups §9C). Under these isomorphisms `Eᵢ^(m) ↦ Xᵢ^(m)`, `Fᵢ^(m) ↦ Yᵢ^(m)` and
+  `[K_y; 0 choose m] ↦ binom(H_y, m)`, so the weight laws become conditions (i) and (ii) of
+  ReductiveGroups §10A.2: `binom(H_y, m)` acts on `M_μ` by `binom(⟨μ, y⟩, m)`, and the root vectors
+  of every root move weights by multiples of that root (they are integral combinations of
+  products of simple divided powers of the same total weight, by the PBW basis of
+  QuantumEnvelopingAlgebras 3.2 carried to Kostant's basis by 3.3). Graded `U_k`-linear maps are
+  `Dist(G)`-`T`-module maps. Hence `Rep_1(G)` is isomorphic, as a category over `X`-graded vector
+  spaces, to the category of finite-dimensional `Dist(G)`-`T`-modules, monoidally and compatibly
+  with duals, because 3.3 intertwines the coproducts, counits and antipodes.
+- ReductiveGroups §10A.2, item 1, identifies finite-dimensional `Dist(G)`-`T`-modules with
+  `TauCeti.FGComoduleCat k O(G)` over the forgetful functors, and item 2 makes this strong
+  monoidal, rigid and symmetric. The composite is the equivalence.
+- Weyl modules: by the universal property of 1.3, `Δ(λ)` represents primitive vectors of weight
+  `λ`, and the first step matches primitive vectors on both sides (`Eᵢ^(n) ↦ Xᵢ^(n)`), so the image
+  of `Δ(λ)` is the Weyl module of ReductiveGroups §10B, which has the same universal property
+  (Jantzen 1987, Part II, Lemma 2.13). Explicitly, the base change to `k` of
+  QuantumEnvelopingAlgebras 4.2's `Φ_λ : V₁(λ) ≅ V_ℤ(λ)` identifies the underlying lattices,
+  `k ⊗_A V_A(λ) ≅ k ⊗_ℤ V_ℤ(λ)`, with §10B's integral Weyl lattice specialized to `k`. Duality
+  (the equivalence preserves duals) gives `∇(λ)`, and images of `Δ(λ) → ∇(λ)` give `L(λ)`.
+
+So at `q = 1` every target of this roadmap is a statement about the algebraic group `G`: `SL_n`,
+`GL_n`, `PGL_n`, or any other split reductive group. For `G` semisimple and simply connected,
+ReductiveGroups §10A.2, item 3, removes the grading from the comparison: `Rep_1(G)` is then the
+category of finite-dimensional `Dist(G)`-modules. At `q = −1`, 1.6 composed with this
+equivalence identifies `Rep_(−1)(G)` with `TauCeti.FGComoduleCat k O(G)` as a `k`-linear category,
+preserving characters, `Δ(λ)`, `∇(λ)` and `L(λ)`, though not monoidally.
+
+*Needs:* 1.1, 1.3, 1.4, 1.6; QuantumEnvelopingAlgebras 3.2, 3.3, 4.2, 7.1; ReductiveGroups §§9B,
+9C, 10A.2 (items 1–3) and 10B; Tau Ceti `TauCeti.FGComoduleCat` with its monoidal, rigid and
+symmetric structure.
+
+**Checks.**
+
+- `SL₂`: `Δ(ω)` has basis `v₀`, `v₁ = Fv₀` and goes to the standard module `k²` with `v₀ ↦ e₀`,
+  `v₁ ↦ e₁`; `E` acts by `E₁₂` and `E^(2)` by `0`, and on `Δ(ω) ⊗ Δ(ω)` the coproduct
+  `Δ(E^(2)) = E^(2) ⊗ 1 + E ⊗ E + 1 ⊗ E^(2)` at `v = 1` (no `K` factors survive) sends
+  `v₁ ⊗ v₁` to `v₀ ⊗ v₀`, matching ReductiveGroups §10A.2's Check.
+- The empty root datum with `X = ℤ`: `U_k/(K − 1)` is `k ⊗ ℤ[binom(H, n)]`, `Rep_1` is the
+  category of finite-dimensional `ℤ`-graded vector spaces, and `O(𝔾_m) = k[t, t⁻¹]`: a comodule is
+  the same grading. A finite-dimensional `k ⊗ ℤ[binom(H, n)]`-module need not come from a
+  grading (ReductiveGroups §10A.2's Check for `𝔾_m`, in characteristic `2`), which is why
+  `Rep_1(G)` keeps the `X`-grading as data.
+- `PGL₂`: `Rep_1(PGL₂)` contains no module with weight `ω`, matching ReductiveGroups §10A.2's
+  Check that the standard module of `SL₂` is not a `PGL₂`-module.
+
 ### Dependencies
 
-Layer 0 for weights; QuantumEnvelopingAlgebras 0.1, 2.1, 2.3, 3.1–3.3, 4.1, 5.3, 7.1; QuantumGroups
-8.5; ReductiveGroups §§9B, 9C, 10A.2; Tau Ceti `TauCeti.FiniteHopfModuleCat`; Mathlib
-`CategoryTheory.Abelian.Ext`.
+Layer 0 for weights; QuantumEnvelopingAlgebras 0.1, 2.1, 2.3, 3.1–3.3, 4.1, 4.2, 5.3, 7.1;
+QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Ceti
+`TauCeti.FiniteHopfModuleCat`; Mathlib `CategoryTheory.Abelian.Ext`.
 
 ## Layer 2: quasi-R-matrix, braiding and twist (any field containing `s`, any `q`)
 
@@ -502,7 +563,7 @@ Layer 0 for weights; QuantumEnvelopingAlgebras 0.1, 2.1, 2.3, 3.1–3.3, 4.1, 5.
   the zero form on `X^W_ℚ` it acts by `1`.
 - At `q = ±1` every factor `(q_β − q_β⁻¹)ⁿ [n]_(q_β)!` with `n ≥ 1` vanishes, so `Θ = 1 ⊗ 1` and
   `c = τ ∘ D`. At `q = 1` and `s = 1`, `c` is the flip, the symmetric braiding of `Rep(G)` under
-  1.1. For `SL₂` (`L = 2`, `(ω, ω) = 1/2`), `D` multiplies `Δ(a)_μ ⊗ Δ(b)_ν` by `s^(2(μ, ν))`,
+  1.8. For `SL₂` (`L = 2`, `(ω, ω) = 1/2`), `D` multiplies `Δ(a)_μ ⊗ Δ(b)_ν` by `s^(2(μ, ν))`,
   and `2(μ, ν) ≡ ab (mod 2)`: at `q = 1`, `s = −1` gives the Koszul sign `(−1)^(ab)`, which is
   TemperleyLieb §8.3's super braiding `β^s`. At `q = −1`, `s = ±i`, the factor `s^(2(μ, ν))`
   depends on the weights; it is not the scalar braiding `β^i` of TemperleyLieb §8.3 on the nose,
@@ -529,11 +590,11 @@ translates them to `Rep_q(G)` and adds the statements that need the braiding.
   weight `λ`, hence the module `V(λ)` of KacMoody, Part II 1.2, which states that `V(λ)` is the
   unique such module and is simple.
 - `∇(λ) = Δ(−w₀λ)*` is then simple too, so `L(λ) = Δ(λ) = ∇(λ)`.
-- At `q = 1` in characteristic `0`: through 1.1, `Δ(λ)` and `∇(λ)` are the Weyl and induced
+- At `q = 1` in characteristic `0`: through 1.8, `Δ(λ)` and `∇(λ)` are the Weyl and induced
   modules of `G`, equal to `L(λ)` by characteristic-zero complete reducibility (ReductiveGroups
   §10B, with its Layer 6). At `q = −1` apply 1.6.
 
-*Needs:* 1.3, 1.4, 1.6; KacMoody, Part II 1.2; QuantumEnvelopingAlgebras 3.2; ReductiveGroups
+*Needs:* 1.3, 1.4, 1.6, 1.8; KacMoody, Part II 1.2; QuantumEnvelopingAlgebras 3.2; ReductiveGroups
 §10B.
 
 **Checks.**
@@ -548,8 +609,8 @@ translates them to `Rep_q(G)` and adds the statements that need the braiding.
 Every object of `Rep_q(G)` is a finite direct sum of `Δ(λ)`'s, and `Rep_q(G)` is
 `IsFiniteSemisimpleCategory` with `SimpleClasses ≃ X⁺`: KacMoody, Part II 1.3 (and 1.5 for the
 signed modules), through 3.1; at `q = ±1` in characteristic `0`, the linear reductivity of `G`
-(ReductiveGroups Layer 6) through 1.1 and 1.6. In particular every object is tilting, so
-`Tilt_q(G) = Rep_q(G)`. *Needs:* 3.1, 1.6; KacMoody, Part II 1.3, 1.5; ReductiveGroups Layer 6;
+(ReductiveGroups Layer 6) through 1.8 and 1.6. In particular every object is tilting, so
+`Tilt_q(G) = Rep_q(G)`. *Needs:* 3.1, 1.6, 1.8; KacMoody, Part II 1.3, 1.5; ReductiveGroups Layer 6;
 Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`.
 
 ### 3.3 Tensor multiplicities
@@ -897,11 +958,11 @@ Hodge–Karuppuchamy–Scott, §2.5, arXiv numbering). Write `H^i_q(λ)` for
   (Hodge–Karuppuchamy–Scott, §2.5); here it is a target for every `q`, by this route.
 - Every statement holds for `G` as soon as it holds for `G_sc`, by the coset decomposition of 1.7
   applied to `B_k`.
-- At `q = 1`, through 1.1 and the same identification for the Borel subgroup, `H^i_1(λ)` is the cohomology of the line bundle of weight `λ` on the
+- At `q = 1`, through 1.8 and the same identification for the Borel subgroup, `H^i_1(λ)` is the cohomology of the line bundle of weight `λ` on the
   flag variety of `G`, and Kempf vanishing is SchubertGeometry S5.5–S5.6, with S3.2 identifying the sections with the `∇(λ)` of ReductiveGroups §10B. At
   `q = −1` the sign comparison of 1.6 extends to `B_k` (`Ψ` fixes every `1_λ`).
 
-*Needs:* 1.1, 1.3, 1.4, 1.6, 1.7; KacMoody, Part II 6.3, 6.4; QuantumEnvelopingAlgebras 3.2, 5.3;
+*Needs:* 1.1, 1.3, 1.4, 1.6, 1.7, 1.8; KacMoody, Part II 6.3, 6.4; QuantumEnvelopingAlgebras 3.2, 5.3;
 ReductiveGroups §10B; SchubertGeometry S3.2, S5.5–S5.6; Mathlib `CategoryTheory.Abelian.Ext`.
 
 ### 7.2 The strong linkage principle
@@ -924,7 +985,7 @@ For `λ, μ ∈ X`, `μ` is strongly linked to `λ`, written `μ ↑ λ`, if the
   `ℓ_β = ℓ/gcd(ℓ, d_β)`, is the `W_ℓ` of 0.2 (Hodge–Karuppuchamy–Scott, §2.4.3); for even
   `ord(q)` see also Andersen–Stroppel–Tubbenhauer, Assumption 2.1, which refers the even case to
   Andersen 2003. For `q = 1` in characteristic `p` this is Jantzen 1987, Part II, 6.13 (strong
-  linkage) and 6.17 (linkage), for the reductive group `G` through 1.1; for `q = −1` apply 1.6.
+  linkage) and 6.17 (linkage), for the reductive group `G` through 1.8; for `q = −1` apply 1.6.
 - Route (uniform in `q`; Jantzen 1987, Part II, 6.15–6.16, and Andersen 2003, §3): induction on
   `λ` along `≤`, comparing `H^•_q(w · λ)` and `H^•_q(s w · λ)` through the rank-one induction from
   the minimal parabolic of a simple root, where the rank-one computation (in `U_k(sl₂)` with
@@ -991,7 +1052,7 @@ uniqueness.)
 - Hence `Tilt_q(G)` is a Krull–Schmidt rigid, spherical monoidal category, braided and ribbon when
   `s ∈ k`.
 
-- At `q = 1`, through 1.1, `Tilt_1(G)` is the category of finite-dimensional tilting modules for
+- At `q = 1`, through 1.8, `Tilt_1(G)` is the category of finite-dimensional tilting modules for
   the algebraic group `G` (good and Weyl filtrations, Jantzen 1987, Part II, 4.16); for `k = F̄_p`
   it is the category of rational tilting modules of SheafTheoreticSmithTheory §3.3, and closure
   under `⊗` is its §3.4. Over every field, closure under `⊗` is also the tensor theorem for good
@@ -1000,7 +1061,7 @@ uniqueness.)
   based-module proof of 6.4, which is Kaneda's at `v = 1`, has no exception. At `q = −1` apply
   1.6.
 
-*Needs:* 8.1, 6.4, 2.3, 1.1, 1.6.
+*Needs:* 8.1, 6.4, 2.3, 1.1, 1.6, 1.8.
 
 ### 8.3 `ℓ` finite (any field)
 
@@ -1048,14 +1109,14 @@ objects are the `T(λ)` with `quantumDim T(λ) ≠ 0`, for every `ℓ` and every
 
 - For `ℓ = ∞` (Layer 3), including `q = ±1` in characteristic `0`, nothing is negligible except
   `0` and `C(G, q) = Rep_q(G)`.
-- At `q = 1` in characteristic `p`, through 1.1, `C(G, 1)` is the semisimplification of the
+- At `q = 1` in characteristic `p`, through 1.8, `C(G, 1)` is the semisimplification of the
   tilting modules of `G`, which for `p ≥ h_c` on every simple factor is the Verlinde category
   `Ver_p(G)` of Etingof–Ostrik (§6, opening paragraphs: defined there for simple `G` with
   `Ver_p(SL(2)) = Ver_p`, and for connected reductive `G` with `p` at least every `h_c`, where it
   has finitely many simple objects exactly when `G` is semisimple); with `s = 1` its braiding is
   symmetric. At `q = −1` the underlying `k`-linear category is the same (1.6).
 
-*Needs:* 9.1, 8.2, 1.1, 1.6.
+*Needs:* 9.1, 8.2, 1.1, 1.6, 1.8.
 
 ### 9.3 The alcove description
 
@@ -1211,7 +1272,7 @@ With `δ = −[2]_q`:
 - For `k` algebraically closed of characteristic `0` and `ℓ` finite, after semisimplification it
   is an equivalence with TemperleyLieb 7.5's root-of-unity quotient. This is the comparison with
   tilting modules for `U_q(sl₂)` that TemperleyLieb's Scope leaves to this roadmap.
-- At `q = 1` (`δ = −2`), composed with 1.1, it is a `k`-linear monoidal equivalence
+- At `q = 1` (`δ = −2`), composed with 1.8, it is a `k`-linear monoidal equivalence
   `Karoubi (Mat_ TL(k, −2)) ≌ Tilt(SL₂)` onto the tilting modules of the algebraic group `SL₂`, for
   every field `k`; in characteristic `0`, `Tilt(SL₂)` is all of
   `TauCeti.FGComoduleCat k O(SL₂)` (3.2). At `q = −1` (`δ = 2`) it identifies
@@ -1220,7 +1281,7 @@ With `δ = −[2]_q`:
   basis, Clebsch–Gordan, the twisted case `δ = 2`) from these two cases, and `GL₂` and `PGL₂` from
   10.3.
 
-*Needs:* 10.1, 8.2, 1.1, 1.6; TemperleyLieb Layers 3 and 7; Mathlib `Karoubi`, `Mat_`.
+*Needs:* 10.1, 8.2, 1.1, 1.6, 1.8; TemperleyLieb Layers 3 and 7; Mathlib `Karoubi`, `Mat_`.
 
 **Checks.**
 
@@ -1253,14 +1314,14 @@ For every field `k` and every `q ∈ kˣ`, including `q = ±1`:
   `T(a, b)`, a summand of `V^⊗(a−b) ⊗ D^⊗b`. TemperleyLieb §8.10 builds the determinant-graded
   Temperley–Lieb category on exactly these Hom spaces and derives from this and 10.2 its
   equivalence with `Tilt_q(GL₂)`.
-- At `q = 1`, ReductiveGroups §10A.2, item 4, for the root data of `PGL₂` and `GL₂` turns these
-  into statements about the tilting modules of the algebraic groups `PGL₂` and `GL₂`, over every
-  field; in characteristic `0` (3.2) every module is tilting, so they describe all of `Rep(PGL₂)`
-  and `Rep(GL₂)`. Through §10A.2 the embeddings of 1.7 are restriction along the isogenies
+- At `q = 1`, 1.8 for the root data of `PGL₂` and `GL₂` turns these into statements about the
+  tilting modules of the algebraic groups `PGL₂` and `GL₂`, over every field; in characteristic
+  `0` (3.2) every module is tilting, so they describe all of `Rep(PGL₂)` and `Rep(GL₂)`. Through
+  1.8 the embeddings of 1.7 are restriction along the isogenies
   `SL₂ → PGL₂` and `SL₂ × 𝔾_m → GL₂`: both functors are the identity on `X`-graded vector spaces
   and on the divided-power actions. At `q = −1` apply 1.6.
 
-*Needs:* 10.1, 10.2, 1.7, 8.1, 3.2; ReductiveGroups §10A.2.
+*Needs:* 10.1, 10.2, 1.7, 1.8, 8.1, 3.2.
 
 **Checks.**
 
@@ -1275,7 +1336,7 @@ For every field `k` and every `q ∈ kˣ`, including `q = ±1`:
 
 ### Dependencies
 
-Layers 0–4 and 7–9, with 1.7; TemperleyLieb Layers 3 and 7; ReductiveGroups §10A.2 through 1.1.
+Layers 0–4 and 7–9, with 1.7 and 1.8; TemperleyLieb Layers 3 and 7.
 
 ## Scope and ownership
 
@@ -1320,7 +1381,9 @@ Layers 0–4 and 7–9, with 1.7; TemperleyLieb Layers 3 and 7; ReductiveGroups 
   quantum Borel subalgebra with Kempf and Grothendieck vanishing at every `q` (7.1), the strong
   linkage principle for every field and every root of unity (7.2), the general
   semisimplification theorem, `C(G, q, s)`, the alcove description and the Kac–Walton formula, the
-  sign comparison of `Rep_q(G)` with `Rep_(−q)(G)` as `k`-linear categories (1.6), and the
+  sign comparison of `Rep_q(G)` with `Rep_(−q)(G)` as `k`-linear categories (1.6), the
+  identification of `Rep_1(G)` with `TauCeti.FGComoduleCat k O(G)`, monoidally and symmetrically,
+  with `Δ(λ)`, `∇(λ)`, `L(λ)` going to the Weyl, induced and simple modules of `G` (1.8), and the
   comparison of `Tilt_q(SL₂)` with Temperley–Lieb for every `q ∈ kˣ`, which is the one place where
   Temperley–Lieb is compared with representations of `SL₂`, with its restriction to the even part
   for `PGL₂` and the description of `Tilt_q(GL₂)` by `Tilt_q(SL₂)` and the determinant (10.3).
@@ -1339,15 +1402,17 @@ Layers 0–4 and 7–9, with 1.7; TemperleyLieb Layers 3 and 7; ReductiveGroups 
     group-like pivot: QuantumGroups Layer 8;
   - Krull–Schmidt categories: ArtinAlgebras;
   - the hyperalgebra `Dist(G)`, its identification with `k ⊗ U_ℤ`, the identification of
-    representations of `G` with locally finite `Dist(G)`-`T`-modules and with type-1
-    `U_1`-modules, and the classical highest-weight theory of `G` (induced and Weyl modules,
-    linear reductivity in characteristic zero): ReductiveGroups (§§9C, 10A.2, 10B, Layer 6);
+    representations of `G` with locally finite `Dist(G)`-`T`-modules, and the classical
+    highest-weight theory of `G` (induced and Weyl modules, linear reductivity in characteristic
+    zero): ReductiveGroups (§§9C, 10A.2, 10B, Layer 6); the identification of `U_1/(K_μ − 1)` with
+    the Kostant form and of the specialized Weyl lattices with the classical ones:
+    QuantumEnvelopingAlgebras 3.3 and 4.2;
   - for the algebraic group `G`: Kempf vanishing, SchubertGeometry S5.5–S5.6; good filtrations,
     the `Ext` vanishing between Weyl and induced modules, Donkin's criterion and the tensor theorem
     for good filtrations, LanglandsParameterStacks §4.1; rational tilting modules over `F̄_p`,
     their classification and their tensor closure, SheafTheoreticSmithTheory §§3.3–3.4. The
     targets here are the `U_q` statements at every `q`, proved uniformly through `U_A`; at `q = 1`
-    they agree with these through 1.1;
+    they agree with these through 1.8;
   - the comparison of the modified forms at `ζ` and `−ζ`: QuantumEnvelopingAlgebras 5.3;
   - the classical consequences of 10.2 and 10.3 (the Rumer–Teller–Weyl basis, Clebsch–Gordan,
     `Rep(SL₂)`, the twisted case `δ = 2`, the determinant-graded Temperley–Lieb category and
@@ -1407,8 +1472,11 @@ Layers 0–4 and 7–9, with 1.7; TemperleyLieb Layers 3 and 7; ReductiveGroups 
   (1.2), the identification of `f` with `U^-` (1.3), the pairing `p` (1.4), `U_A` with its PBW
   basis and base change (3.1–3.2), and `V_A(λ)` with its comparison at `v = 1` (4.1–4.2).
 - 2.1–2.3: the braid automorphisms `Tᵢ`, the root vectors, and the character formula.
-- 3.3: the isomorphism `U_1/(K_μ − 1) ≅ U_ℤ` with the full-`Y` Kostant form, compatible with the
-  Hopf structures and with base change (used in 1.1 at `q = 1`).
+- 3.3: the isomorphism `U_1/(K_μ − 1) ≅ U_ℤ` with the full-`Y` Kostant form, by
+  `Eᵢ^(m) ↦ Xᵢ^(m)`, `Fᵢ^(m) ↦ Yᵢ^(m)`, `[K_y; 0 choose m] ↦ binom(H_y, m)`, compatible with the
+  Hopf structures and with base change (used in 1.1 and 1.8).
+- 4.2: the `U_ℤ`-isomorphism `Φ_λ : V₁(λ) ≅ V_ℤ(λ)` onto the highest-generated classical lattice,
+  natural under base change to every commutative ring (used in 1.8 for Weyl modules).
 - 5.1: the normalized symmetrizer `d_norm`; 5.3: the modified form `U̇_A` and its presentation, and
   the sign comparison `Ψ : R ⊗_(v↦−ζ) U̇_A ≅ R ⊗_(v↦ζ) U̇_A` fixing every `1_λ` and multiplying each
   `Eᵢ^(n)1_λ`, `Fᵢ^(n)1_λ` by a sign (used in 1.6).
@@ -1444,13 +1512,13 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 - §9B: the split connected reductive group of a root datum `(X, Y)`, its torus, root subgroups
   and big cell. §9C: the distribution algebra `Dist(G)` of the split group and
   `A ⊗_ℤ U_ℤ ≃ Dist_A(G_A)`.
-- §10A.2, item 4: for the split connected reductive `G` of
-  any root datum `(X, Y)` over a field `k`, the finite-dimensional type-1 modules over
-  `k ⊗_(A, v↦1) U_A` form a category `Rep_1(X, Y)` equivalent, as a `k`-linear, rigid, symmetric
-  monoidal category compatible with forgetful functors and duals, to
-  `TauCeti.FGComoduleCat k O(G)` (Jantzen 1987, Part II, 1.20), the Weyl lattice going to the Weyl
-  module of §10B. Used in 1.1 and, through it, at `q = 1` everywhere, in particular for `GL₂` and
-  `PGL₂` in 10.3.
+- §10A.2, items 1–3: for the split connected reductive `G` of any root datum `(X, Y)` over a
+  field `k`, differentiation is an equivalence from `TauCeti.FGComoduleCat k O(G)` to
+  finite-dimensional `Dist(G)`-`T`-modules (`X`-graded `Dist(G)`-modules on which `binom(H_y, n)`
+  acts on `M_λ` by `binom(⟨λ, y⟩, n)` and `E_α^(n)` maps `M_λ` to `M_(λ+nα)`), commuting with the
+  forgetful functors, strong monoidal, rigid and symmetric; for `G` semisimple simply connected
+  the grading is unique (Jantzen 1987, Part II, 1.20). Used in 1.8 and, through it, at `q = 1`
+  everywhere, in particular for `GL₂` and `PGL₂` in 10.3.
 - §10B: induced modules `∇(λ)`, Weyl modules `Δ(λ)`, their simple heads and socles, and
   `Δ = ∇ = L` in characteristic zero; Layer 6: linear reductivity in characteristic zero. Used in
   3.1–3.2 and 7.1.
