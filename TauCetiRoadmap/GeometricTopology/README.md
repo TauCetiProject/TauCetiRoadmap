@@ -8873,7 +8873,8 @@ and of the dual `1`-skeleton; each carries the fundamental group of `M`, hence i
 character, and so is non-orientable).
 
 - Reidemeister–Singer: any two Heegaard splittings of `M` become isotopic after finitely many
-  stabilizations of each (Scharlemann, Theorem 7.1); this is the closed case of 9.1.3 item 4, proved there.
+  stabilizations of each (Scharlemann, Theorem 7.1); this is the closed case of 9.1.3 item 4,
+  proved there.
 - Waldhausen: every positive-genus splitting of `S³` is a stabilization of the genus-zero one
   (Waldhausen, Topology 7 (1968); Scharlemann, Theorem 3.7).
 - A Heegaard splitting of genus `g` presents `M` as two handlebodies meeting in a closed surface
@@ -9140,11 +9141,18 @@ Prove:
    which is `S_k` because stabilization commutes with that sum.
 3. **Splittings of compression bodies are standard.** For a compression body `(B, ∂₋B)`, every
    Heegaard surface of `(B; ∂₊B, ∂₋B)` is isotopic to a stabilization of a parallel copy of
-   `∂₊B`. Route: induction on the number of `1`-handles through the ∂-reduction lemma, as in
-   item 2, with base cases the punctured balls (`∂₊B` a sphere: cap `∂₋B` by balls and argue as
-   in item 2 for `g = 0`, the caps playing the role of `B`) and the products `F × [0, 1]` of a closed
-   connected surface `F` of positive genus, whose splittings separating `F × {0}` from `F × {1}`
-   are standard by Scharlemann–Thompson, *Heegaard splittings of (surface) × I are standard*
+   `∂₊B`. Route: induction on the number of `1`-handles of `B` and on the genus of the surface. A
+   Heegaard surface of genus `g(∂₊B)` is parallel to `∂₊B`, the compression body between them
+   being trivial (9.1.1 item 1); one of larger genus that is a stabilization (9.1.1 item 7) is
+   standard by induction on the genus. Cap the sphere components of `∂₋B` by balls (9.1.1 item 4)
+   to obtain `B̂`. The caps can be moved off a given properly embedded disc by an isotopy supported
+   in the interior of the piece containing them, so a meridian disc of `B̂`, or a pair of
+   stabilizing discs of a Heegaard surface of `B̂`, gives one of `B`. If `B̂` is neither a ball nor
+   a product, it has a meridian disc (9.1.2 item 3), hence so has `B`, and the ∂-reduction lemma
+   lowers the number of `1`-handles as in item 2. If `B̂` is a ball, a surface of positive genus is
+   a stabilization in `B̂` by item 2, hence in `B`. If `B̂` is a product `F × [0, 1]` with `F`
+   closed, connected and of positive genus, a surface of genus above `g(F)` is a stabilization in
+   `B̂`, hence in `B`, by Scharlemann–Thompson, *Heegaard splittings of (surface) × I are standard*
    (target here, on their thin-position argument through Layer 9.2's Haken lemma and Waldhausen's
    theorem).
 4. **Reidemeister–Singer with boundary** (Scharlemann, Theorem 7.1; Lei): any two Heegaard surfaces
@@ -9169,9 +9177,9 @@ Prove:
   `(T² × {0} ∪ T² × {1}; ∅)` its Heegaard surfaces have genus at least `2`, by 9.1.1 item 1 with
   `k = 2`, `h = 2`.
 
-*Needs:* Layer 9.1.1, Layer 9.1 (Waldhausen's theorem), Layer 9.2 (Haken's lemma), Layer 1.1,
-Layer 3.3 (the disc theorem and the restriction fibration), Layer 3.4 (Cerf's theorem, disc form),
-Layer 2.1.
+*Needs:* Layer 9.1.1, Layer 9.1.2 (meridian discs), Layer 9.1 (Waldhausen's theorem), Layer 9.2
+(Haken's lemma), Layer 1.1, Layer 3.3 (the disc theorem and the restriction fibration), Layer 3.4
+(Cerf's theorem, disc form), Layer 2.1.
 
 ### 9.2 Heegaard genus, rank and Li's theorem
 
@@ -9302,9 +9310,6 @@ carries the cuffs of one onto the cuffs of the other. Prove:
    cuff, a leg for each boundary circle of `F`, labelled by that circle, the labels permuted as
    the diffeomorphism permutes the boundary circles); `Mod(F)` (Layer 1.7.2) acts on isotopy
    classes of pants decompositions, preserving the isomorphism type of the labelled dual graph.
-   The converse, that decompositions with isomorphic labelled dual graphs lie in one orbit, and
-   the finiteness of the orbits are the pants case of ComplexCurveModuli §0.1e and are not
-   restated here.
 5. **Curves on the two simplest surfaces.** For `F` a torus with one boundary circle (type
    `(1, 1)`) or a sphere with four (type `(0, 4)`) the essential curves up to isotopy correspond
    to slopes `p/q ∈ ℚ ∪ {∞}`: on the one-holed torus through the capped torus and its slopes
@@ -10639,8 +10644,9 @@ This roadmap leaves the following to other roadmaps.
   and bicollared splittings in general is GraphsOfSpaces' (its §6.1), and 9.1.2 item 5 proves the
   case of a disc system in a compression body directly from Tau Ceti's van Kampen theorems;
   TeichmullerGeometry §5.5 states the bigon criterion on its closed model surface, the closed case
-  of 9.3 item 7; the converse of the dual-graph invariance of 9.3 item 4 and the finiteness of the
-  `Mod(F)`-orbits of pants decompositions are the pants case of ComplexCurveModuli §0.1e;
+  of 9.3 item 7; the converse of the dual-graph invariance of 9.3 item 4 (decompositions with
+  isomorphic labelled dual graphs lie in one `Mod(F)`-orbit) and the finiteness of the number of
+  these orbits are the pants case of ComplexCurveModuli §0.1e;
   and Bass–Serre theory is FreeGroupsAndLimitGroups' (its Layer 4); essential curves, cutting
   and pants decompositions of smooth surfaces are this roadmap's (Layers 1.7.2 and 9.3);
   Fenchel–Nielsen coordinates and the hyperbolic geometry of pants are TeichmullerGeometry's (its
@@ -11303,9 +11309,11 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   `TauCeti.GraphOfGroups.π₁Tree.equivFreeGroup` and the one-edge cases
   `TauCeti.GraphOfGroups.π₁Tree.equivPushoutI` and `TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension`
   (`GraphOfGroups/OneEdge.lean`); with the two-set van Kampen theorems
-  `TauCeti.isPushout_fundamentalGroup`, `TauCeti.vanKampenEquiv` and
-  `TauCeti.isPushout_fundamentalGroupoidOn` (`FundamentalGroupoid/Pushout.lean`), Layer 9.1.2
-  computes the graph of groups of a disc system, whose edge groups are trivial, as one of these.
+  `TauCeti.isPushout_fundamentalGroup`, `TauCeti.vanKampenEquiv`
+  (`AlgebraicTopology/FundamentalGroup/VanKampen/Basic.lean`) and
+  `TauCeti.isPushout_fundamentalGroupoidOn` (`AlgebraicTopology/FundamentalGroupoid/Pushout.lean`),
+  Layer 9.1.2 computes the graph of groups of a disc system, whose edge groups are trivial, as one
+  of these.
 
 ### From TauCetiRoadmap.FreeGroupsAndLimitGroups
 
@@ -11636,8 +11644,9 @@ unit disc, where the gauge is the norm.
   27 (1987), 275–283: Lemma 1.1. F. Lei, *On stability of Heegaard splittings*, Math.
   Proc. Cambridge Philos. Soc. 129 (2000), 55–57: its theorem, that any two Heegaard splittings
   of a compact `3`-manifold have a common stabilization (Scharlemann's Theorem 7.1), and its
-  proof. M. Scharlemann, A. Thompson, *Heegaard
-  splittings of (surface) × I are standard*, Math. Ann. 295 (1993), 549–564.
+  proof. M. Scharlemann, A. Thompson, *Heegaard splittings of (surface) × I are standard*, Math.
+  Ann. 295 (1993), 549–564: its main theorem, listed for closed orientable surfaces in
+  Scharlemann, §6.4.
 - A. Hatcher, W. Thurston, *A presentation for the mapping class group of a closed orientable
   surface*, Topology 19 (1980), 221–237: the connectivity of the pants graph, as recorded in the
   introduction of the next reference (Layer 9.3 item 6). A. Hatcher, *Pants decompositions of
