@@ -42,3 +42,4 @@ Layer 3 connects `tau_step` to the Mandelstam–Tamm energy-time cost `Mandelsta
 - E. H. Lieb and D. W. Robinson, *The finite group velocity of quantum spin systems*, Commun. Math. Phys. 28 (1972), 251–257.
 - L. Mandelstam and I. Tamm, *The uncertainty relation between energy and time in nonrelativistic quantum mechanics*, J. Phys. (USSR) 9 (1945), 249–254.
 - G. Szegő, *Orthogonal Polynomials*, AMS Colloquium Publications 23 (1939), Ch. XII (Asymptotic behavior of Toeplitz and Chebyshev sums).
+- Physlib community formalizations (`leanprover-community/physlib`, `Physlib.CondensedMatter.TightBindingChain`, merged PRs by `naype888-cloud` including velocity band and Mandelstam–Tamm current bounds): `https://github.com/leanprover-community/physlib/pulls?q=is%3Apr+is%3Amerged+author%3Anaype888-cloud`.
