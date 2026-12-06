@@ -20,7 +20,7 @@ The paragraphs above follow the six layers in order, from heights in Layer 0 to 
 
 ## How to read the build
 
-Layer 0 fixes heights and approximation; Layer 1 proves Roth by auxiliary polynomials. Layer 2 builds jets and homogenization before its quantitative Subspace applications and recurrence bounds. Layer 3 develops transcendence and logarithmic estimates; Layer 4 uses them for equations. Layer 5 develops arithmetic differential equations, specialisation and functional transcendence. Local prerequisites name earlier constructions in the subsection; §§2.1 and 2.4 consume the product theorem of §2.8. `Suggested.lean` is the acceptance test: it states the headline theorems of the layers against the pinned Mathlib and Tau Ceti, with the few definitions those statements need, and pins by `#check` the headline theorems that the pinned Tau Ceti already proves. The constructions, complete APIs and Checks below are equally part of the roadmap.
+Layer 0 fixes heights and approximation; Layer 1 proves Roth by auxiliary polynomials. Layer 2 builds jets and homogenization before its quantitative Subspace applications and recurrence bounds. Layer 3 develops transcendence and logarithmic estimates; Layer 4 uses them for equations. Layer 5 develops arithmetic differential equations, specialisation and functional transcendence. Local prerequisites name earlier constructions in the subsection; §§2.9 and 2.4 consume the product theorem of §2.8. `Suggested.lean` is the acceptance test: it states the headline theorems of the layers against the pinned Mathlib and Tau Ceti, with the few definitions those statements need, and pins by `#check` the headline theorems that the pinned Tau Ceti already proves. The constructions, complete APIs and Checks below are equally part of the roadmap.
 
 ## Conventions
 
@@ -63,7 +63,9 @@ For a finite family vᵢ in a real or complex inner-product space, Tau Ceti's `M
 - A repeated vector gives determinant zero, including the complex pair (1,i) in ℂ as a one-dimensional complex space.
 - The real rows (1,0),(1,1) give determinant 1 and product √2; the Gram determinant is 1 and the squared-norm product 2.
 
-*Needs:* the Tau Ceti declarations above, on Mathlib's discrete submodules, ConvexBody, covolume and Gram carriers, and Mathlib's first convex-body theorem. These estimates precede §§0.3–0.4 and §2.5.
+These estimates precede §§0.3–0.4 and §2.5.
+
+*Needs:* the Tau Ceti declarations above, on Mathlib's discrete submodules, ConvexBody, covolume and Gram carriers, and Mathlib's first convex-body theorem.
 
 ### 0.1 Primitive polynomials and coefficient height
 
@@ -802,41 +804,9 @@ Every continued absolute value on a number field extends to its algebraic closur
 
 For u∈ℚ× and a finite set S of primes, |u|∞∏p∈S|u|p=1 iff u=±∏p∈S p^zₚ with zₚ∈ℤ. For a nonzero integer g the same partial product is ≥1. (E19, ch. 8, Lem. 8.11, p. 165.)
 
-Prove `subspace_theorem`, Schmidt's Subspace theorem: let n≥2 and L₁,…,Lₙ be independent linear forms with algebraic coefficients. For C,δ>0, all nonzero integer x with ∏ᵢ|Lᵢ(x)|≤C‖x‖∞⁻δ lie in finitely many proper ℚ-subspaces. (E19, ch. 7, Thm. 7.1, p. 138; Evertse, survey, §2, p. 4.)
-
-Prove `subspace_theorem_general_position`: for r≥n≥2 algebraic linear forms in general position and C,δ>0, the inequality ∏ᵢ|Lᵢ(x)|≤C‖x‖∞^(r−n−δ) has its nonzero integer solutions in finitely many proper ℚ-subspaces. (E19, ch. 7, Thm. 7.4, pp. 140–141; E19, ch. 7, Thm. 7.4, Thm. 7.1, pp. 141–142.)
-
-Prove `padic_subspace_theorem`, Schlickewei's p-adic Subspace theorem: let S contain ∞ and finitely many primes, with n≥2 independent algebraic linear forms at each place and chosen extensions of the absolute values. For C,ε>0, nonzero integer solutions of ∏p∈S∏ᵢ|Lᵢp(x)|p≤C‖x‖∞⁻ε lie in finitely many proper ℚ-subspaces. (E19, ch. 8, Thm. 8.7, p. 162; E19, ch. 8, p. 161; EF13, §1.1, p. 2.)
-
-*Needs:* §2.8.
-
-Prove `padic_subspace_theorem_general_position`: for rₚ≥n≥2 algebraic forms in general position at each p∈S and C,ε>0, primitive integer solutions of ∏p∈S∏ᵢ|Lᵢp(x)|p≤C‖x‖∞^(r∞−n−ε) lie in finitely many proper ℚ-subspaces. (E19, ch. 8, Thm. 8.8, p. 164; E19, ch. 8, Thm. 8.8, pp. 164–165.)
-
-For n≥2, 0<ε≤1 and C>0, put Aᵢp=n max(1,maxⱼ|coefficientⱼ Lᵢp|p). A finite collection of exponent systems dᵢp≤0 with Σp,i dᵢp=−n−ε/2 covers every sufficiently large primitive solution of the preceding product inequality whose form values are nonzero: each such x satisfies |Lᵢp(x)|p≤Aᵢp‖x‖p‖x‖∞^dᵢp for one system. The lower height bound depends only on the displayed data. (ES02, §21, Lem. 21.1, p. 97; ES02, §21, Thm. 3.1, p. 97; EF13, §1.1, p. 2.)
-
-*Needs:* §2.8.
-
-There are finitely many effectively determinable proper subspaces depending only on the forms such that, for every C,δ>0, only finitely many solutions of the Subspace inequality lie outside them. The residual finite set has no effective height bound. (E19, ch. 7, Thm. 7.14, p. 151; EF13, §3, Thm. 3.3, p. 15.)
-
-*Needs:* §2.8.
-
-If an algebraic linear form vanishes at a nonzero integer x₀, every integer multiple of x₀ makes the product zero. Thus a proper subspace may contain infinitely many solutions. (E19, ch. 7, the remark before (7.3), p. 139.)
-
-In three variables the forms X₁+√2X₂+√3X₃, X₁−√2X₂−√3X₃ and X₁−√2X₂+√3X₃ are independent, with determinant −4√6 in that row order. For 0<δ<1 their product inequality has infinitely many solutions on X₃=0 even after requiring a positive product of absolute values. (E19, ch. 7, the example of inequality (7.5), p. 140.)
-
-Prove finite_two_forms_strict: in two variables, for independent algebraic forms and C,δ>0, imposing 0<|L₁(x)L₂(x)|≤C‖x‖∞⁻δ leaves only finitely many integer solutions. (E19, ch. 7, Lem. 7.3, p. 139.)
-
-Prove roth_of_subspace_theorem: for complex algebraic α, κ>2 and C>0, finitely many rational ξ satisfy |ξ−α|≤CH(ξ)⁻κ. This includes rational α and its exact approximant. (E19, ch. 7, Corollary 7.2, pp. 138–139; E19, ch. 7, Corollary 7.2, p. 139.)
-
 For n≥2 and real α₁,…,αₙ linearly independent over ℚ, with |αₙ| maximal, infinitely many nonzero integer x satisfy |Σαᵢxᵢ|≤|αₙ|n^(n−1)‖x‖∞^(1−n). (E19, ch. 7, Lem. 7.6, p. 142; E19, ch. 2, Corollary 2.6, p. 20.)
 
 *Needs:* §0.0 successive minima and linear forms.
-
-Prove finite_small_linear_form: for n≥1, algebraic αᵢ and C,δ>0, finitely many integer x satisfy 0<|Σαᵢxᵢ|≤C‖x‖∞^(1−n−δ). No independence assumption is needed because the exact zero values are excluded. (E19, ch. 7, Thm. 7.7, p. 143.)
-
-Prove `finite_approximation_bounded_degree`: for complex algebraic ξ, d≥1, κ>d+1 and C>0, there are finitely many algebraic α of degree ≤d with |ξ−α|≤CH_naive(α)⁻κ. (E19, ch. 7, Thm. 7.8, p. 144.)
-
-*Needs:* §0.1.
 
 Use `dotProduct`, `AbsoluteValue`, `PadicAlgCl`, `padicNorm`, `spectralNorm_unique_field_norm_ext`, `irrational_sqrt_two`, `norm_image_sub_le_of_norm_deriv_le_segment_01'`; `Matrix`: `linearIndependent_rows_iff_isUnit`, `nonsing_inv_mul`; `IsAlgClosed.lift`; `PadicAlgCl.norm_extends`; `padicNormE.eq_padic_norm'`; `padicNorm.eq_zpow_of_nonzero`; `Rat`: `Rat.mulHeight_eq_max_abs_of_gcd_eq_one`, `mulHeight₁_eq_max`; `Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational`; `Height.mulHeight₁`.
 
@@ -850,7 +820,7 @@ Let K=ℚ(θ) have degree d and normal closure with Galois group S_d. For ℚ-in
 
 Under the preceding full S_d hypothesis with n<d, the norm equation N_K/ℚ(Σαᵢxᵢ)=c has finitely many integer solutions for every c∈ℚ; c=0 forces x=0. (E19, ch. 7, Thm. 7.9, p. 146; E19, ch. 7, Thm. 7.9, p. 148.)
 
-*Needs:* §2.1.
+*Needs:* §2.9.
 
 If an additive module M in a number field contains μ𝓞_L for μ≠0 and a subfield L other than ℚ or an imaginary quadratic field, then N(ξ)=N(μ) has infinitely many ξ∈M, obtained from norm-one units of L. (E19, ch. 7, Thm. 7.13, pp. 149–150; E19, ch. 7, p. 150.)
 
@@ -858,7 +828,7 @@ If an additive module M in a number field contains μ𝓞_L for μ≠0 and a sub
 
 Prove `schmidt_normForm`, Schmidt's norm form theorem in its finiteness direction: for a free finite-rank integer module M inside a number field, all equations N(ξ)=c with c∈ℚ, c≠0, have finitely many solutions if M contains no μ𝓞_L as in the preceding obstruction. This is the implication (i)⇒(ii) of the cited theorem; the converse is the preceding obstruction. It needs the full norm-form theorem, not only the S_d case. (E19, ch. 7, Thm. 7.13, p. 149.)
 
-*Needs:* §2.1.
+*Needs:* §2.9.
 
 Use `Module.Basis.extend`; `Algebra`: `discr_not_zero_of_basis`, `discr_eq_det_embeddingsMatrixReindex_pow_two`, `norm_eq_prod_embeddings`, `norm_norm`; `Matrix.linearIndependent_rows_iff_isUnit`; `Polynomial.Gal.galActionHom`; `NumberField.isUnit_iff_norm`.
 
@@ -866,7 +836,7 @@ Use `Module.Basis.extend`; `Algebra`: `discr_not_zero_of_basis`, `discr_eq_det_e
 
 Let S contain ∞ and finitely many primes, with an algebraic target αₚ in each chosen completion. For κ>2 and C>0 there are finitely many ξ∈ℚ with ∏p∈S min(1,|ξ−αₚ|p)≤CH(ξ)⁻κ. (E19, ch. 8, Thm. 8.6, p. 161; E19, ch. 8, Thm. 8.7, Thm. 8.6, p. 163.)
 
-*Needs:* §2.1.
+*Needs:* §2.9.
 
 A nonzero square-free binary form of degree n≥1 over a characteristic-zero field splits over its algebraic closure as a nonzero constant times n pairwise nonproportional linear factors, including a possible Y factor. (E19, ch. 8, Thm. 8.10, p. 165.)
 
@@ -874,7 +844,7 @@ A nonzero square-free binary form of degree n≥1 over a characteristic-zero fie
 
 Prove `finite_thueMahler`, Mahler's theorem on Thue–Mahler equations: for a square-free integer binary form of degree ≥3 and finitely many primes p₁,…,p_s, the primitive integer pairs with |F(x,y)|=∏pᵢ^zᵢ, zᵢ∈ℤ, form a finite set. An empty prime set gives |F|=1. (E19, ch. 8, Thm. 8.10, p. 165; E19, ch. 8, Thm. 8.10, p. 166.)
 
-*Needs:* §2.1.
+*Needs:* §2.9.
 
 Prove finite_two_term_unit_equation_rat: for a finitely generated Γ≤ℚ× and a,b∈ℚ×, the equation ax+by=1 has finitely many (x,y)∈Γ². (E19, ch. 8, Thm. 8.12, p. 167; E19, ch. 8, p. 167.)
 
@@ -902,7 +872,7 @@ Its API includes `IsNondegenerateHomogeneousSolution.sum_eq_zero`: Σ_i α_ix_i=
 
 For n≥2 and Γ≤ℚ× finitely generated, the homogeneous equation Σi=0..n aᵢxᵢ=0 with aᵢ≠0 and xᵢ∈Γ has its solutions in finitely many proper subspaces of its solution hyperplane. (E19, ch. 8, Lem. 8.15, p. 170.)
 
-*Needs:* §2.1.
+*Needs:* §2.9.
 
 For n≥1, homogeneous unit solutions admit a finite set U′⊂ℚ× such that each solution has some ratio xᵢ/xⱼ∈U′ with i≠j. (E19, ch. 8, Lem. 8.16, pp. 170–171; E19, ch. 8, Lem. 8.16, p. 171.)
 
@@ -1951,13 +1921,49 @@ For q≥1 and 1/2≤γ<1 there is a finite set D of nonnegative vectors Γ with 
 
 Use `Int.Matrix.exists_ne_zero_int_vec_norm_le`; `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc`; `ProbabilityTheory.HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun`; `NumberField`: `prod_abs_eq_one`, `finite_setOfPred_mulHeight₁_le`; `Nat`: `lt_floor_add_one`, `floor_le`.
 
+### 2.9 Subspace theorems and their first consequences
+
+*Needs:* §2.1 general position, inverse-form bounds and extensions of absolute values; §2.8 for the product theorem.
+
+Prove `subspace_theorem`, Schmidt's Subspace theorem: let n≥2 and L₁,…,Lₙ be independent linear forms with algebraic coefficients. For C,δ>0, all nonzero integer x with ∏ᵢ|Lᵢ(x)|≤C‖x‖∞⁻δ lie in finitely many proper ℚ-subspaces. (E19, ch. 7, Thm. 7.1, p. 138; Evertse, survey, §2, p. 4.)
+
+Prove `subspace_theorem_general_position`: for r≥n≥2 algebraic linear forms in general position and C,δ>0, the inequality ∏ᵢ|Lᵢ(x)|≤C‖x‖∞^(r−n−δ) has its nonzero integer solutions in finitely many proper ℚ-subspaces. (E19, ch. 7, Thm. 7.4, pp. 140–141; E19, ch. 7, Thm. 7.4, Thm. 7.1, pp. 141–142.)
+
+Prove `padic_subspace_theorem`, Schlickewei's p-adic Subspace theorem: let S contain ∞ and finitely many primes, with n≥2 independent algebraic linear forms at each place and chosen extensions of the absolute values. For C,ε>0, nonzero integer solutions of ∏p∈S∏ᵢ|Lᵢp(x)|p≤C‖x‖∞⁻ε lie in finitely many proper ℚ-subspaces. (E19, ch. 8, Thm. 8.7, p. 162; E19, ch. 8, p. 161; EF13, §1.1, p. 2.)
+
+*Needs:* §2.8.
+
+Prove `padic_subspace_theorem_general_position`: for rₚ≥n≥2 algebraic forms in general position at each p∈S and C,ε>0, primitive integer solutions of ∏p∈S∏ᵢ|Lᵢp(x)|p≤C‖x‖∞^(r∞−n−ε) lie in finitely many proper ℚ-subspaces. (E19, ch. 8, Thm. 8.8, p. 164; E19, ch. 8, Thm. 8.8, pp. 164–165.)
+
+For n≥2, 0<ε≤1 and C>0, put Aᵢp=n max(1,maxⱼ|coefficientⱼ Lᵢp|p). A finite collection of exponent systems dᵢp≤0 with Σp,i dᵢp=−n−ε/2 covers every sufficiently large primitive solution of the preceding product inequality whose form values are nonzero: each such x satisfies |Lᵢp(x)|p≤Aᵢp‖x‖p‖x‖∞^dᵢp for one system. The lower height bound depends only on the displayed data. (ES02, §21, Lem. 21.1, p. 97; ES02, §21, Thm. 3.1, p. 97; EF13, §1.1, p. 2.)
+
+*Needs:* §2.8.
+
+There are finitely many effectively determinable proper subspaces depending only on the forms such that, for every C,δ>0, only finitely many solutions of the Subspace inequality lie outside them. The residual finite set has no effective height bound. (E19, ch. 7, Thm. 7.14, p. 151; EF13, §3, Thm. 3.3, p. 15.)
+
+*Needs:* §2.8.
+
+If an algebraic linear form vanishes at a nonzero integer x₀, every integer multiple of x₀ makes the product zero. Thus a proper subspace may contain infinitely many solutions. (E19, ch. 7, the remark before (7.3), p. 139.)
+
+In three variables the forms X₁+√2X₂+√3X₃, X₁−√2X₂−√3X₃ and X₁−√2X₂+√3X₃ are independent, with determinant −4√6 in that row order. For 0<δ<1 their product inequality has infinitely many solutions on X₃=0 even after requiring a positive product of absolute values. (E19, ch. 7, the example of inequality (7.5), p. 140.)
+
+Prove finite_two_forms_strict: in two variables, for independent algebraic forms and C,δ>0, imposing 0<|L₁(x)L₂(x)|≤C‖x‖∞⁻δ leaves only finitely many integer solutions. (E19, ch. 7, Lem. 7.3, p. 139.)
+
+Prove roth_of_subspace_theorem: for complex algebraic α, κ>2 and C>0, finitely many rational ξ satisfy |ξ−α|≤CH(ξ)⁻κ. This includes rational α and its exact approximant. (E19, ch. 7, Corollary 7.2, pp. 138–139; E19, ch. 7, Corollary 7.2, p. 139.)
+
+Prove finite_small_linear_form: for n≥1, algebraic αᵢ and C,δ>0, finitely many integer x satisfy 0<|Σαᵢxᵢ|≤C‖x‖∞^(1−n−δ). No independence assumption is needed because the exact zero values are excluded. (E19, ch. 7, Thm. 7.7, p. 143.)
+
+Prove `finite_approximation_bounded_degree`: for complex algebraic ξ, d≥1, κ>d+1 and C>0, there are finitely many algebraic α of degree ≤d with |ξ−α|≤CH_naive(α)⁻κ. (E19, ch. 7, Thm. 7.8, p. 144.)
+
+*Needs:* §0.1.
+
 ### Examples
 
 The coordinate twisted height of (1,0) with c∞=(1/2,−1/2) is Q^(−1/2); its two infima are Q^(−1/2),Q^(1/2). The line spanned by (1,1) has H₂=√2, invariant under rescaling. The example forms in §2.1 have determinant 4√6 in the displayed Check order and −4√6 after swapping the last two rows. A vanishing form gives infinitely many multiples, so the Subspace theorem covers subspaces rather than asserting a finite solution set.
 
 ### Dependencies
 
-Layers 0–1; §0.0 geometric estimates; GlobalNumberFields Layer 0 and its Tau Ceti place API; Mathlib finite-dimensional algebra and algebraic closures. Build §§2.5–2.8 before the quantitative applications in §§2.1–2.4.
+Layers 0–1; §0.0 geometric estimates; GlobalNumberFields Layer 0 and its Tau Ceti place API; Mathlib finite-dimensional algebra and algebraic closures. Build §2.1's linear forms, general position and absolute-value extensions and then §§2.5–2.8 before the Subspace theorems of §2.9 and the quantitative applications in §§2.2–2.4.
 
 ## Layer 3: transcendence and logarithmic forms
 

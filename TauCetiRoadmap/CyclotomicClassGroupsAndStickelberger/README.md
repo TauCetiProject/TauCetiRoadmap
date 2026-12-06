@@ -787,7 +787,7 @@ The residual representation is unramified outside p. Its image is finite because
 
 *Needs:* For small-ramification prolongation and its boundary: ModularCurves Layers 0B–0C, finite locally free group schemes and generic fibers; LocalFieldsRamification Layers 0–4, DVRs and absolute ramification.
 
-*Needs:* For schematic closures, quotients and scalar-stable connected–étale sequences: ModularCurves Layers 0B–0C and 7E PD-2; Mathlib torsion-free flatness over Dedekind domains; the small-ramification full-faithfulness result in this subsection for scalar extension.
+*Needs:* For schematic closures, quotients and scalar-stable connected–étale sequences: ModularCurves Layers 0B–0C, 0.10 and 7E PD-2; Mathlib torsion-free flatness over Dedekind domains; the small-ramification full-faithfulness result in this subsection for scalar extension.
 
 *Needs:* For lattice realization and preservation of good reduction: §4.3, geometric Tate realization and abelian quotients; the schematic-closure and finite flat quotient comparisons in this subsection; JacobianChallenge Layer E, isogenies.
 

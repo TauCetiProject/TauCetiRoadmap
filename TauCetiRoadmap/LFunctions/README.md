@@ -55,12 +55,12 @@ proves Mertens' product.
 ## How to read the build
 
 Layer 0 is a predicate on Tau Ceti's record. Layer 1 needs only Mathlib and Tau Ceti. Layer 3
-consumes Layers 1 and 2 and proves the continuation of `ζ_K` and of the partial zeta functions of
-the ideal classes. Layers 5 and 6 are built together: the definitions of Layer 5, its
-Gauss sums (§5.3) and the card `heckeData` (§5.4) come first; Layer 6 uses only them, with Layers
-0, 1 and 3; and the continuation of the presented series (§5.1), the orthogonality on the
+consumes Layer 1, and Layer 2 only in §3.8, and proves the continuation of `ζ_K` and of the partial
+zeta functions of the ideal classes. Layers 5 and 6 are built together: the definitions of Layer 5,
+its Gauss sums (§5.3) and the card `heckeData` (§5.4) come first; Layer 6 uses only them, with
+Layers 0, 1 and 3; and the continuation of the presented series (§5.1), the orthogonality on the
 continued functions (§5.2) and the continuation and functional equation of the completed
-L-function (§5.4) of a finite-order Hecke character are the finite-order case of the
+L-function (§5.5) of a finite-order Hecke character are the finite-order case of the
 Grossencharacter kernel (§§6.9–6.10). The continuation to the whole plane of the partial zeta
 functions of an arbitrary modulus, which §2.1 states, comes from Tau Ceti's orthogonality of the
 series and the continuation of §5.1. Layer 7 uses the continuations of Layers 3, 5
@@ -431,16 +431,20 @@ Define `partialZeta K 𝔪 c` as `TauCeti.meromorphicContinuation 1` of the norm
 *Route.* On `Re s > 1` the first theorem reduces the second and third to Tau Ceti's
 `sum_LSeries_rayClassCoeff` and `sum_LSeries_rayClassCoeff_one`, and the residue at `s = 1` is
 Tau Ceti's continuation of the series minus its pole to `Re s > 1 − 1/n`, which contains a
-neighbourhood of `1`. The continuation to the plane is §3.4 for the trivial modulus
-(`completedPartialZeta_eq_partialZeta`), and for an arbitrary modulus the orthogonality relation
+neighbourhood of `1`. The continuation to the plane is §3.4 for the trivial modulus: by
+`completedPartialZeta_eq_tsum` (§3.2) the completed partial zeta function of `I` is, on `Re s > 1`,
+the conductor power and gamma factor times the series of the class of the ideals `𝔟` with `𝔟 I`
+principal, which is the series of `rayClassCoeff` of the trivial modulus at that class, and §3.4
+continues it. For an arbitrary modulus it is the orthogonality relation
 `#Cl_𝔪 · ζ(s, c) = ∑_χ χ(c)⁻¹ L(s, χ)` of Tau Ceti's `sum_inv_mul_LSeries_toUnitaryIdealWeight`
 together with the continuation of the presented Hecke L-functions (§5.1).
 *Needs:* Tau Ceti `rayClassCoeff`, `finiteEulerCorrection`, `LSeriesSummable_rayClassCoeff`,
 `sum_LSeries_rayClassCoeff`, `sum_LSeries_rayClassCoeff_one`,
 `exists_differentiableOn_eq_LSeries_rayClassCoeff_sub`, `ofReal_rayClassIdealMainTerm`,
 `TauCeti.meromorphicContinuation`, `meromorphicContinuation_eqOn`; for the continuation to the
-plane §3.4 (trivial modulus) or Tau Ceti `sum_inv_mul_LSeries_toUnitaryIdealWeight` with §5.1
-(any modulus); Mathlib `dedekindZeta`, `dedekindZeta_residue`.
+plane §3.4 with §3.2 (`completedPartialZeta_eq_tsum`) (trivial modulus) or Tau Ceti
+`sum_inv_mul_LSeries_toUnitaryIdealWeight` with §5.1 (any modulus); Mathlib `dedekindZeta`,
+`dedekindZeta_residue`.
 
 **Checks.**
 
@@ -492,13 +496,16 @@ These examples exercise the supplier's class indicator over `ℚ`, where the ray
 Tau Ceti: the class indicators and their series, `finiteEulerCorrection`, `rayClassIdealMainTerm`
 with `ofReal_rayClassIdealMainTerm`, `classMap`, `idealClass`, `integralIdealsPrimeTo`,
 `TauCeti.meromorphicContinuation`. Mathlib: `dedekindZeta`, `dedekindZeta_residue`. No earlier
-layer for the half-plane statements; the continuation to the plane is §3.4 or §5.1, as above.
+layer for the half-plane statements; the continuation to the plane is §3.4 with §3.2 or §5.1, as
+above.
 
 ## Layer 3: Dedekind zeta
 
 This layer constructs the completed partial zeta functions of the ideal classes from the theta
 series of Layer 1 (Neukirch VII (5.3)–(5.11)), and the continued and completed Dedekind zeta
-functions as their sum over the classes.
+functions as their sum over the classes. §3.8 identifies the completed partial zeta functions with
+the completions of the partial zeta functions of Layer 2, and is the only section of this layer
+that uses Layer 2.
 
 ### 3.1 The unit quotient: the Epstein regression
 
@@ -539,16 +546,13 @@ the sum of `N𝔟^(−s)` over the nonzero integral ideals `𝔟` with `𝔟 I` 
   the `a I⁻¹` for `a ∈ I ∖ 0` modulo units, and Mathlib has that bijection through its fundamental
   cone (`fundamentalCone.idealSetEquiv`, `card_isPrincipal_norm_eq_mul_torsion`), each ideal being
   hit `w` times.
-- `completedPartialZeta_eq_partialZeta`: on `Re s > 1` it is the completion of Layer 2's partial
-  zeta function of the class `c` of the trivial modulus consisting of the ideals `𝔟` with `𝔟 I`
-  principal.
 - `completedDedekindZeta_eq_sum_completedPartialZeta`: on `Re s > 1`, the completed Dedekind zeta
   function is the sum of `completedPartialZeta K (idealUnit K (rep c) _)` over the ideal classes,
   for any system of class representatives `rep`.
 - The completed partial zeta function depends only on the ideal class of `I`: for `x ∈ Kˣ`,
   `completedPartialZeta K (x I) = completedPartialZeta K I`.
 
-*Needs:* §2.1 (`partialZeta`); Mathlib `fundamentalCone.idealSetEquiv`,
+*Needs:* Mathlib `fundamentalCone.idealSetEquiv`,
 `card_isPrincipal_norm_eq_mul_torsion`, `FractionalIdeal.absNorm`, `Gammaℝ`, `Gammaℂ`;
 `TauCeti.meromorphicContinuation`.
 
@@ -617,8 +621,8 @@ fractional ideal `I`:
 - `meromorphic_completedPartialZeta` and `analyticAt_completedPartialZeta`: `Z(I, ·)` is meromorphic
   on `ℂ` and analytic off `{0, 1}`. The first holds for every canonical continuation, which is in
   meromorphic normal form; the content of the continuation is `completedPartialZeta_eq_tsum`,
-  which with `completedPartialZeta_eq_partialZeta` continues the partial zeta functions of the
-  trivial modulus (§2.1).
+  which continues the partial zeta functions of the trivial modulus (§2.1); §3.8 identifies the
+  two.
 - `completedPartialZeta_one_sub`: `Z(I, 1 − s) = Z((I𝔡)⁻¹, s)` for `s ∉ {0, 1}`, and
   `completedPartialZeta_one_sub_eventuallyEq`: the same as germs at every point (Neukirch VII
   (5.9), `𝔎𝔎' = [𝔡]`), from Tau Ceti's `FEPairWithLevel.Λ_eq` and `Λ_eventuallyEq` with
@@ -731,6 +735,14 @@ completed zeta function carries exactly `|d_K|^(s/2)`, `Γ_ℝ(s)^r₁` and `Γ_
   factorization. Dropping the factor `2` in `Γ_ℂ`, or writing the conductor power as `|d|^(−s/2)`,
   changes this constant, and the rational case sees neither error.
 
+### 3.8 The completed partial zeta functions and the partial zeta functions of Layer 2
+
+Prove `completedPartialZeta_eq_partialZeta`: on `Re s > 1`, `completedPartialZeta K I` is the
+completion of Layer 2's partial zeta function of the class `c` of the trivial modulus consisting of
+the ideals `𝔟` with `𝔟 I` principal.
+*Needs:* §2.1 (`partialZeta`, `partialZeta_eq_lSeries`), §3.2 (`completedPartialZeta_eq_tsum`);
+Tau Ceti `rayClassCoeff`, `idealClass`; Mathlib `Gammaℝ`, `Gammaℂ`.
+
 ### Examples
 
 - `K = ℚ`: `completedDedekindZeta ℚ` is Mathlib's `completedRiemannZeta` off the poles at `0` and
@@ -751,12 +763,13 @@ completed zeta function carries exactly `|d_K|^(s/2)`, `Γ_ℝ(s)^r₁` and `Γ_
 ### Dependencies
 
 Layer 1: `mixedGaussian`, `archGaussian`, `latticeTheta`, `latticeTheta_inv`,
-`latticeTheta_unitScale`, `surfaceHaar`, `surfaceHaar_of_isUnitFundamentalDomain`. Layer 2:
-`partialZeta`. Tau Ceti: `TauCeti.FEPairWithLevel`, `mixedDual` with `mixedDual_idealLattice`,
-`IsUnitFundamentalDomain`, `normOneSurface`, `surfaceScale`, `surfacePart`, `unitScale`,
-`archNorm`, the uniqueness theorems for meromorphic continuation, `AnalyticLFunctionData`.
-Mathlib: `dedekindZeta`, `dedekindZeta_residue`, `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`,
-`fundamentalCone.idealSetEquiv`, `NumberField.classNumber`, `NumberField.Units.regulator`,
+`latticeTheta_unitScale`, `surfaceHaar`, `surfaceHaar_of_isUnitFundamentalDomain`. Layer 2, for §3.8
+only: `partialZeta`, `partialZeta_eq_lSeries`. Tau Ceti: `TauCeti.FEPairWithLevel`, `mixedDual` with
+`mixedDual_idealLattice`, `IsUnitFundamentalDomain`, `normOneSurface`, `surfaceScale`,
+`surfacePart`, `unitScale`, `archNorm`, the uniqueness theorems for meromorphic continuation,
+`AnalyticLFunctionData`. Mathlib: `dedekindZeta`, `dedekindZeta_residue`,
+`NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`, `fundamentalCone.idealSetEquiv`,
+`NumberField.classNumber`, `NumberField.Units.regulator`,
 `NumberField.Units.torsionOrder`, `NumberField.Units.rank`.
 
 ## Layer 4: Dirichlet L-functions and factorizations
@@ -866,8 +879,9 @@ Prove `heckeLFunctionC_eq`: on `Re s > 1`, `heckeLFunctionC χ` is the norm-regr
 presented series continues to a meromorphic function on the plane.
 *Route.* By Tau Ceti's `heckeLFunctionC_eq_primitive` the presented series is the primitive
 series times the entire factor `eulerCorrection`, and the primitive series is the completed
-function of §5.4 divided by its conductor power and gamma factor, which are meromorphic.
-*Needs:* §5.4 (`completedHeckeLFunction`, `heckeData` with its continuation); Tau Ceti
+function of §5.4, continued by §5.5, divided by its conductor power and gamma factor, which are
+meromorphic.
+*Needs:* §5.4 (`completedHeckeLFunction`, `heckeData`), §5.5 (its continuation); Tau Ceti
 `heckeLFunctionC`, `RayClassCharacter.toUnitaryIdealWeight`, `heckeLFunctionC_eq_primitive`,
 `differentiable_eulerCorrection`, `meromorphicContinuation_eqOn`, `EulerProductData`.
 
@@ -951,7 +965,25 @@ the Hecke character `HeckeCharacter.ofRayClassCharacter`, one complex gamma shif
 place, and simple poles at `0` and `1` exactly for the trivial character. Its completed function
 is `completedHeckeLFunction K ψ` and its root number `heckeRootNumber K ψ`. The card has absolute
 degree `n`, from its `r₁` real and `r₂` complex gamma factors; keep this distinct from the
-relative degree one of a character of `K`, a different invariant. Prove:
+relative degree one of a character of `K`, a different invariant. Its continuation, root number
+and functional equation are §5.5's.
+*Needs:* §5.3; Layer 0 (`AnalyticLFunctionData.ofSeries` and its predicates); Tau Ceti
+`PrimitiveRayClassCharacter`, `HeckeCharacter.ofRayClassCharacter`.
+
+**Checks.**
+
+- The card of the odd character mod `4∞`: conductor `|d_ℚ| · 4 = 4`, one real gamma shift `1`, root
+  number `1`, the fields of Tau Ceti's `dirichletData` for `χ₄`.
+- Over `ℚ(i)` every card has one complex gamma factor and degree `2`, where the relative degree of
+  a character is `1`.
+- The trivial character presented at `ratModulus 4` has primitive character the trivial character
+  of conductor `Modulus.one ℚ`, and its completed function is `completedRiemannZeta` off the
+  poles; a card read at the presentation modulus would record `(4)·∞`, conductor `4` and the gamma
+  shift of an odd character.
+
+### 5.5 Continuation and functional equation of the completed L-function
+
+For a primitive ray class character `ψ` and the card `heckeData K ψ` of §5.4, prove:
 
 - `differentiable_completedHeckeLFunction`: for `ψ` nontrivial the completed function is entire.
 - `norm_heckeRootNumber`: `|W(ψ)| = 1`.
@@ -969,21 +1001,8 @@ relative degree one of a character of `K`, a different invariant. Prove:
 
 Zero-distribution consumers use these named theorems rather than recover them from the
 construction.
-*Needs:* §5.3; Layer 0 (`AnalyticLFunctionData.ofSeries` and its predicates); for the
-continuation, the root number and the functional equation, §§6.9–6.10
-(`grossencharacterFEPair`, `completedHeckeLFunction_eq_mellin`); Tau Ceti
-`PrimitiveRayClassCharacter`, `HeckeCharacter.ofRayClassCharacter`.
-
-**Checks.**
-
-- The card of the odd character mod `4∞`: conductor `|d_ℚ| · 4 = 4`, one real gamma shift `1`, root
-  number `1`, the fields of Tau Ceti's `dirichletData` for `χ₄`.
-- Over `ℚ(i)` every card has one complex gamma factor and degree `2`, where the relative degree of
-  a character is `1`.
-- The trivial character presented at `ratModulus 4` has primitive character the trivial character
-  of conductor `Modulus.one ℚ`, and its completed function is `completedRiemannZeta` off the
-  poles; a card read at the presentation modulus would record `(4)·∞`, conductor `4` and the gamma
-  shift of an odd character.
+*Needs:* §5.4 (`heckeData`, `completedHeckeLFunction`, `heckeRootNumber`); §§6.9–6.10
+(`grossencharacterFEPair`, `completedHeckeLFunction_eq_mellin`).
 
 ### Examples
 
@@ -1015,7 +1034,7 @@ series, `hasCancellation_toUnitaryIdealWeight` with `continuedLFunctionOfWeight`
 `AnalyticLFunctionData.ofSeries`, the supplier's conductor declarations, `ratModulus`,
 `ratFiniteModulus`, `ratDirichletEquiv`. Mathlib: `MulChar`, `Algebra.trace`,
 `gaussSum_mulShift_eq`. Layer 0 (`ofSeries`), Layer 2 (`partialZeta`), Layer 3 (`dedekindZetaC`),
-and, for the continuation and functional equation of §§5.1 and 5.4 only, the kernel of Layer 6
+and, for the continuation and functional equation of §§5.1 and 5.5 only, the kernel of Layer 6
 (§§6.9–6.10).
 
 ## Layer 6: Grossencharacters
@@ -1163,23 +1182,19 @@ unitary ideal factor with a nonunitary archimedean factor is false when the shif
 ### 6.5 The presented L-function and the conductor
 
 Define `lFunctionC K χ`, the continuation from `Re s > 1 + σ` of the norm-regrouped series of the
-unitary weight at `s − σ`. Prove `lFunctionC_eq`: on that half-plane it is
-`∑ χ_u(𝔞) N𝔞^(σ − s)` over the ideals prime to `𝔪`, with the supplier's Euler factors at `s − σ`;
-and `meromorphic_lFunctionC`, which holds for every canonical continuation (the content is
-`lFunctionC_eq`). Define the conductor `primitiveConductor K χ` (Convention 12): finite
-part the supplier's `HeckeCharacter.finiteConductor` of the primary object, `∏_v v^(a_v)` with
-`a_v` the least `n` for which the local component is trivial on the `n`-th unit group, and infinite
-part the real places at which the parity of the archimedean restriction differs from that of the
-algebraic exponent. Prove its universal property `primitiveConductor_dvd_iff`: a modulus `𝔫`
-presents the same Hecke character exactly when the conductor divides `𝔫` (the finite half is the
-supplier's `pow_dvd_finiteConductor_iff`, the infinite half the real-place pin), with
+unitary weight at `s − σ`. Prove `meromorphic_lFunctionC`, which holds for every canonical
+continuation (the content is `lFunctionC_eq`, §6.12). Define the conductor `primitiveConductor K χ`
+(Convention 12): finite part the supplier's `HeckeCharacter.finiteConductor` of the primary object,
+`∏_v v^(a_v)` with `a_v` the least `n` for which the local component is trivial on the `n`-th unit
+group, and infinite part the real places at which the parity of the archimedean restriction differs
+from that of the algebraic exponent. Prove its universal property `primitiveConductor_dvd_iff`: a
+modulus `𝔫` presents the same Hecke character exactly when the conductor divides `𝔫` (the finite
+half is the supplier's `pow_dvd_finiteConductor_iff`, the infinite half the real-place pin), with
 `primitiveConductor_dvd` and `primitiveConductor_congr`: the conductor is a function of the Hecke
-character alone. Prove `lFunctionC_eq_primitive`: for the presentation `χ₀` of the same Hecke
-character at the conductor, the presented series is the primitive series times
-`∏_{𝔭 ∣ 𝔪₀, 𝔭 ∤ 𝔣₀} (1 − χ₀,u(𝔭) N𝔭^(σ − s))`, on the half-plane and as germs.
-*Needs:* §6.1; Tau Ceti `TauCeti.meromorphicContinuation`, `normCoeff`, `EulerProductData`,
-`HeckeCharacter.finiteConductor`, `HeckeCharacter.pow_dvd_finiteConductor_iff`,
-`TauCeti.eventuallyEq_of_meromorphic_of_eqOn_halfPlane`; for the continuation, §6.9.
+character alone. The comparison of `lFunctionC` with its series and with the primitive series is
+§6.12's.
+*Needs:* §6.1; Tau Ceti `TauCeti.meromorphicContinuation`, `normCoeff`,
+`HeckeCharacter.finiteConductor`, `HeckeCharacter.pow_dvd_finiteConductor_iff`.
 
 ### 6.6 The analytic card and the completions
 
@@ -1199,19 +1214,17 @@ by recentering, `Λ(χ, s) = Λ_unit(χ, s − σ)`: with primitive conductor `A
   `primitiveConductor K χ`.
 - `grossencharacterData_congr`, `unitaryCompletion_congr`, `rootNumber_congr`: the card, the unitary
   completion and the root number are functions of the Hecke character alone; `lFunctionC` is not,
-  by `lFunctionC_eq_primitive`.
+  by `lFunctionC_eq_primitive` (§6.12).
 - `grossencharacterData_hasDirichletAgreement`.
-- `norm_rootNumber`: `|W(χ)| = 1`; `rootNumber_inv`: the presentation of the inverse Hecke
-  character has root number `W(χ)⁻¹`, which for the unitary part is `conj W(χ)`; applied twice it
-  returns `W(χ)`.
+
+The absolute value of the root number is §6.11's, and the root number of the inverse §6.12's.
 
 ⚠ The full completion is not the completed function of an analytic card when the shift is
 nonzero: its critical line is `Re s = 1/2 + σ`, and its equation (`completed_one_sub`, §6.9)
 relates `Λ(χ, s)` to `Λ(χ⁻¹, 1 − s)`, the full completion of the inverse, whose shift is `−σ` and
 whose critical line is `Re s = 1/2 − σ`.
 *Needs:* §§6.1, 6.5; Layer 0 (`AnalyticLFunctionData.ofSeries`, `HasDirichletAgreement`); Tau Ceti
-`HeckeCharacter.idealCharacter`, `HeckeCharacter.finiteConductor`, `ContinuousInfinityType`; for
-`norm_rootNumber` and `rootNumber_inv`, §6.9.
+`HeckeCharacter.idealCharacter`, `HeckeCharacter.finiteConductor`, `ContinuousInfinityType`.
 
 ### 6.7 The finite character, the residue character and the harmonic polynomial
 
@@ -1364,8 +1377,9 @@ two unitary cards, read at `s − σ`, vanish, with `completed_one_sub_eventuall
 every point (for the unitary part, Hecke, *Eine neue Art von Zetafunktionen II*, §6, (45), p. 35;
 Neukirch VII (8.5)). The integral norm powers show why the hypotheses are needed:
 `Λ(N^m, s) = Λ_K(s − m)` has poles at `m` and `1 + m`.
-*Needs:* §6.8; Tau Ceti `TauCeti.FEPairWithLevel` with `Λ_eq`, `Λ_eventuallyEq`,
-`TauCeti.isBigO_rpow_of_isBigO_exp_neg`; Mathlib `WeakFEPair.hasMellin`, `IsStrongFEPair.hasMellin`.
+*Needs:* §6.8, §6.11 (`norm_rootNumber`); Tau Ceti `TauCeti.FEPairWithLevel` with `Λ_eq`,
+`Λ_eventuallyEq`, `TauCeti.isBigO_rpow_of_isBigO_exp_neg`; Mathlib `WeakFEPair.hasMellin`,
+`IsStrongFEPair.hasMellin`.
 
 ### 6.10 The finite-order case
 
@@ -1373,8 +1387,29 @@ Prove `completedHeckeLFunction_eq_mellin`: for a primitive ray class character `
 presentation `χ` of its Hecke character at the conductor (§6.1), which has trivial angular
 frequencies and `Tr p` the number of odd real places, `completedHeckeLFunction ψ` is the Mellin
 transform at `(s + Tr p/n)/2` of `heckeMellinTotal` of `χ` minus its constant term, on `Re s > 1`.
-This is how §5.4 is continued and given its functional equation.
+This is how §5.5 continues §5.4's completed function and gives it its functional equation.
 *Needs:* §§6.8–6.9; §5.4 (`heckeData`, `completedHeckeLFunction`).
+
+### 6.11 The absolute value of the root number
+
+Prove `norm_rootNumber`: `|W(χ)| = 1`. The root number is the constant of the kernel law
+`heckeMellinTotal_inv` (§6.8), whose evaluation is Neukirch's closed form
+`W(χ) = [i^(Tr p) N((md/|md|)^p)]⁻¹ τ(χ_f)/√N(𝔪)` (VII (8.5)); the bracket has absolute value `1`
+and `|τ(χ_f)| = √N(𝔪)` (`norm_gaussSum`, §5.3).
+*Needs:* §6.8 (`heckeMellinTotal_inv`), §5.3 (`norm_gaussSum`).
+
+### 6.12 The presented L-function on the plane, and the root number of the inverse
+
+Prove `lFunctionC_eq`: on `Re s > 1 + σ`, `lFunctionC K χ` of §6.5 is
+`∑ χ_u(𝔞) N𝔞^(σ − s)` over the ideals prime to `𝔪`, with the supplier's Euler factors at `s − σ`;
+this is the statement that the series continues, and the continuation is that of the card
+(`grossencharacterData_hasContinuation`, §6.9). Prove `lFunctionC_eq_primitive`: for the
+presentation `χ₀` of the same Hecke character at the conductor, the presented series is the
+primitive series times `∏_{𝔭 ∣ 𝔪₀, 𝔭 ∤ 𝔣₀} (1 − χ₀,u(𝔭) N𝔭^(σ − s))`, on the half-plane and as
+germs. Prove `rootNumber_inv`: the presentation of the inverse Hecke character has root number
+`W(χ)⁻¹`, which for the unitary part is `conj W(χ)`; applied twice it returns `W(χ)`.
+*Needs:* §§6.5–6.6, §6.9 (`grossencharacterData_hasContinuation`, `completed_one_sub`), §6.11;
+Tau Ceti `EulerProductData`, `TauCeti.eventuallyEq_of_meromorphic_of_eqOn_halfPlane`.
 
 ### Examples
 
@@ -1443,11 +1478,11 @@ form `heckeLFunctionC χ` of §5.1 on `Re s > 1 − 1/n`. Its nonvanishing on `R
 being then the weight of the nontrivial character `χ²`, and
 `continuedLFunctionOfWeight_ne_zero_of_isTrivialOnGood_sq` off `s = 1` when `χ² = 1`. What remains
 is the exceptional quadratic case `χ² = 1`, `s = 1`: Landau's argument (§7.3, the supplier's
-`TauCeti.LSeries.landau`) with the continuation of §§5.1 and 5.4. Mathlib proves the case of
+`TauCeti.LSeries.landau`) with the continuation of §§5.1 and 5.5. Mathlib proves the case of
 Dirichlet L-functions (`DirichletCharacter.LFunction_ne_zero_of_one_le_re`) by the same case
 analysis, closing its quadratic case by the positivity of an entire L-series with nonnegative
 coefficients (Loeffler–Stoll, §6, p. 54).
-*Needs:* §§5.1, 5.4 (`heckeLFunctionC_eq`, `differentiable_completedHeckeLFunction`), §3.5; Tau Ceti
+*Needs:* §§5.1, 5.5 (`heckeLFunctionC_eq`, `differentiable_completedHeckeLFunction`), §3.5; Tau Ceti
 `hasCancellation_toUnitaryIdealWeight`, `continuedLFunctionOfWeight` with
 `continuedLFunctionOfWeight_eq_LSeries` and `differentiableOn_continuedLFunctionOfWeight`,
 `continuedLFunctionOfWeight_ne_zero_of_hasCancellation_sq`,
@@ -1562,7 +1597,7 @@ every `k_w` vanishes, since the square presentation has the frequencies `2k_w` a
 would make `χ_u²` cancel by the weighted count, which Tau Ceti's
 `not_hasCancellation_of_isTrivialOnGood` excludes. So `χ_u = η.toUnitaryIdealWeight` for the
 nontrivial ray class character `η` of `𝔪⁺` of the first item of the route above, and
-`L(s, χ_u) = heckeLFunctionC η` continues to an entire function (§§5.1 and 5.4, Neukirch
+`L(s, χ_u) = heckeLFunctionC η` continues to an entire function (§§5.1 and 5.5, Neukirch
 VII (8.5)); if `L(1, χ_u) = 0` then `ζ_K(s) L(s, χ_u)` is entire. Its Dirichlet coefficient at `𝔠`
 is `∑_{𝔞𝔟 = 𝔠} χ_u(𝔟)`, which is multiplicative and equal at `𝔭^k` to `k + 1`, to `1` or `0` by the
 parity of `k`, or to `1`, according as `χ_u(𝔭)` is `1`, `−1` or `0`; so it is nonnegative and at
@@ -1571,9 +1606,9 @@ and for real `s > 1/2` it is at least `ζ_K(2s)`, which tends to infinity as `s 
 continuity of the entire function at `1/2`. A cancellation hypothesis alone does not supply this
 step: it continues the series of a weight only to `Re s > 1 − 1/n`, which for `n ≥ 2` does not
 contain `s = 1/2`.
-*Needs:* §3.5 (`dedekindZetaC` and its pole), §5.1 (`heckeLFunctionC_eq`), §5.4
+*Needs:* §3.5 (`dedekindZetaC` and its pole), §5.1 (`heckeLFunctionC_eq`), §5.5
 (`differentiable_completedHeckeLFunction`), §6.1 (the pins of `Grossencharacter`), §6.4
-(`compatibility`), §6.5 (`lFunctionC_eq`), §6.7 (`existsUnique_residueCharacter`), §7.2; Tau Ceti
+(`compatibility`), §6.12 (`lFunctionC_eq`), §6.7 (`existsUnique_residueCharacter`), §7.2; Tau Ceti
 `HeckeCharacter.unitaryPart`, `ideleCongruenceSubgroup`,
 `HeckeCharacter.mem_range_ofRayClassCharacter_iff`, `HeckeCharacter.ofRayClassCharacter_apply`,
 `RayClassCharacter.toUnitaryIdealWeight`, `heckeLFunctionC`,
@@ -1642,9 +1677,10 @@ prime-distribution theorem: beyond the exports above it needs a Tauberian step a
 on the angular character group, neither of which this roadmap owns. What this roadmap owes such an
 argument is the analytic input, and that input is named. This layer proves no zero-free region, no
 zero counting and no explicit formula.
-*Needs:* §§6.5, 7.3, §3.5 (`dedekindZetaC_eq`); Tau Ceti `continuedLFunctionOfWeight`,
-`continuedLFunctionOfWeight_eq_LSeries`, `differentiableAt_continuedLFunctionOfWeight`,
-`primeIdealVonMangoldtBoundary`, `primeIdealVonMangoldtBoundary_series`, `PrimeBoundaryRemainder`.
+*Needs:* §§6.5, 7.3, §6.12 (`lFunctionC_eq`), §3.5 (`dedekindZetaC_eq`); Tau Ceti
+`continuedLFunctionOfWeight`, `continuedLFunctionOfWeight_eq_LSeries`,
+`differentiableAt_continuedLFunctionOfWeight`, `primeIdealVonMangoldtBoundary`,
+`primeIdealVonMangoldtBoundary_series`, `PrimeBoundaryRemainder`.
 
 ### Examples
 
@@ -1686,7 +1722,7 @@ the zeroth coefficient, both completed functions being entire. Against a card wh
 function is one of Mathlib's — `riemannZetaData`, `dirichletData` at conductor one — the completed
 functions agree off the polar divisor, where Mathlib's values are junk and the canonical
 continuation is `0`, and the other fields agree.
-*Needs:* §§3.5, 5.4, 6.6, 6.9; Tau Ceti `AnalyticLFunctionData.EqOffZero`, `riemannZetaData`,
+*Needs:* §§3.5, 5.4, 5.5, 6.6, 6.9; Tau Ceti `AnalyticLFunctionData.EqOffZero`, `riemannZetaData`,
 `dirichletData`, `ratDirichletEquiv`, `ratDirichletEquiv_absNorm`.
 
 **Checks.**
@@ -1819,13 +1855,14 @@ transformation law, and the Haar measures of the parameter space with Neukirch's
 the continued partial zeta functions of ray classes and their compatibility with change of modulus
 (§§2.1–2.2); the Epstein regression, the completed partial zeta functions, their Mellin kernel and
 functional equation, the continuation, residues, functional equation and value at `0` of `ζ_K`, and
-the normalization theorem (§§3.1–3.7); the quadratic and cyclotomic factorizations of the continued
-`ζ_K` (§§4.1–4.2); the continuation of the presented Hecke L-functions, the orthogonality on the
-continued functions, Gauss sums, and the completed L-function, root number and functional
-equation of a primitive ray class character (§§5.1–5.4); the presentations of algebraic Hecke
-characters, their L-functions, conductors, cards, finite and residue characters, harmonic
-polynomials, theta kernels, completions and functional equations (§§6.1–6.10); the nonvanishing on
-`Re s = 1` and the boundary data (§§7.1–7.5); the comparison cards and Mertens' product (§§8.1–8.2).
+the normalization theorem, and their comparison with the partial zeta functions (§§3.1–3.8); the
+quadratic and cyclotomic factorizations of the continued `ζ_K` (§§4.1–4.2); the continuation of the
+presented Hecke L-functions, the orthogonality on the continued functions, Gauss sums, and the
+completed L-function, root number and functional equation of a primitive ray class character
+(§§5.1–5.5); the presentations of algebraic Hecke characters, their L-functions, conductors, cards,
+finite and residue characters, harmonic polynomials, theta kernels, completions and functional
+equations (§§6.1–6.12); the nonvanishing on `Re s = 1` and the boundary data (§§7.1–7.5); the
+comparison cards and Mertens' product (§§8.1–8.2).
 
 **Already in the Tau Ceti library and consumed here.** The following targets of this plan are
 proved at the pin and are used by name (supplier contracts):

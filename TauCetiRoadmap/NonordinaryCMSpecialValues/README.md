@@ -748,7 +748,7 @@ Define `rohrlichCount P α β q t`, for a finite set `P` of primes, `α_p, β_p 
 - `rohrlichCount_eq_zero`: for every `c < 1/2`, `M(q, q^c) = 0` for all sufficiently large `q` divisible only by primes of `P` (Rohrlich 1984, §3, Proposition 1, pp.401–402);
 - `rohrlichCount_lt`: for every `d` and `s` with `1/2 < d < 3/5` and `5d/2 − 1 < s < 1/2`, `M(q, q^d) < q^s` for all sufficiently large such `q` (Rohrlich 1984, §3, Proposition 2 and its proof, pp.402–407, ROHRLICH84 lines 896–900).
 
-Proof route: Ridout's inequality `∏_{p ∈ P}|u − vγ_p|_p > k·max(|u|, |v|)^{−κ}` for algebraic `γ_p`, `κ > 2`, from DiophantineApproximationAndTranscendence §2.3 (or §2.1 in two variables), extended from coprime pairs to all pairs; part one with `γ_p = α_p(β_p + jα_p)⁻¹` and `c < 1/κ < 1/2`; part two by covering the box with squares of side `q^c`, part one, the rational-line case and a Dirichlet-principle subdivision along a line. Jia's restatement prints the modulus `Z_p` instead of `qZ_p` and the box bound `q⁻¹` instead of `q^c` (Jia, §4, pp.18–20); Rohrlich's text is the reference. *Needs:* DiophantineApproximationAndTranscendence §§2.1, 2.3; Mathlib `PadicInt`, `Set.ncard`.
+Proof route: Ridout's inequality `∏_{p ∈ P}|u − vγ_p|_p > k·max(|u|, |v|)^{−κ}` for algebraic `γ_p`, `κ > 2`, from DiophantineApproximationAndTranscendence §2.3 (or §2.9 in two variables), extended from coprime pairs to all pairs; part one with `γ_p = α_p(β_p + jα_p)⁻¹` and `c < 1/κ < 1/2`; part two by covering the box with squares of side `q^c`, part one, the rational-line case and a Dirichlet-principle subdivision along a line. Jia's restatement prints the modulus `Z_p` instead of `qZ_p` and the box bound `q⁻¹` instead of `q^c` (Jia, §4, pp.18–20); Rohrlich's text is the reference. *Needs:* DiophantineApproximationAndTranscendence §§2.3, 2.9; Mathlib `PadicInt`, `Set.ncard`.
 
 API:
 
@@ -813,7 +813,7 @@ Worked parity table for `K = Q(√−7)`, `p = 5`, canonical `φ`, `ν ∈ X_{23
 
 ### Dependencies
 
-Layers 0 and 1; DiophantineApproximationAndTranscendence §§2.1, 2.3; ArithmeticDirichletSeries Layer 5 and Layer 6, 6.1 Abel summation; AnalyticNumberTheoryPartI §2.3a; AL.1, AL.5; ModularSymbolsPadicLFunctions §§1.2, 4.3; GL2AutomorphicRepresentationsAndTransfer R17.4.16; GlobalNumberFields Layers 9–10; ClassFieldTheory Layer 13.
+Layers 0 and 1; DiophantineApproximationAndTranscendence §§2.3, 2.9; ArithmeticDirichletSeries Layer 5 and Layer 6, 6.1 Abel summation; AnalyticNumberTheoryPartI §2.3a; AL.1, AL.5; ModularSymbolsPadicLFunctions §§1.2, 4.3; GL2AutomorphicRepresentationsAndTransfer R17.4.16; GlobalNumberFields Layers 9–10; ClassFieldTheory Layer 13.
 
 ## Downstream consumers
 
