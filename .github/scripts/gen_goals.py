@@ -895,24 +895,28 @@ def validate(base: str | None) -> int:
     Every problem the check reports, a stale generated file aside, is listed; with BASE, a commit of the
     local repository, only a problem the goals do not have at BASE, or an item that a reference resolving to
     nothing holds, where that README at BASE has the same reference resolving to something or not at all,
-    fails it. A place's line number is not compared, so an edit that moves a problem down its README does
+    fails it. A citation of a roadmap BASE has and this checkout does not is read, and resolves to nothing.
+    A place's line number is not compared, so an edit that moves a problem down its README does
     not make it new; an item a new goal brings in, held for a reference BASE already could not resolve, is
     not newly held."""
-    def assessment(root: pathlib.Path, strict: bool) -> tuple[list[str], set, GoalTree | None]:
+    def assessment(root: pathlib.Path, strict: bool, gone=()) -> tuple[list[str], set, GoalTree | None]:
         try:
-            tree = GoalTree(root, strict)
+            tree = GoalTree(root, strict, gone)
             goals, problems, _w, _o = assess(root, tree, load_exceptions(root))
         except GoalError as e:
             return [str(e)], set(), None
         return problems, unresolved_holds(goals), tree
 
-    problems, held, _tree = assessment(ROOT, True)
     before, newly_held = set(), []
-    if base is not None:
+    if base is None:
+        problems, held, _tree = assessment(ROOT, True)
+    else:
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 checkout_at(ROOT, base, pathlib.Path(tmp), lists=True)
                 was, _held, old = assessment(pathlib.Path(tmp), False)
+                # a roadmap BASE has and this checkout lacks is still read where it is cited, unresolved
+                problems, held, _tree = assessment(ROOT, True, old.names if old else ())
                 known = {rel: unresolved_in(old, rel) if old else set() for rel in {h[3] for h in held}}
         except GoalError as e:
             print(f"error: {e}", file=sys.stderr)

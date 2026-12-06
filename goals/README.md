@@ -57,9 +57,9 @@ form the reader takes as a reference but that resolves to nothing (`Beta §9.9` 
 §9.9, or `Beta §9.9` where `Completed/Beta` has no §9.9). A name no roadmap has is read as a
 roadmap's when it is written in CamelCase right before a section or layer sign and a number in a
 statement of dependency (`MissingRoadmap §1.1`), unless the README uses it as a source (a
-bibliography key `[BrionFlags]`, or before `Theorem`, `p.` and the like), and in any form when it
-was a roadmap's name at a commit the reader is given, so that deleting a supplier holds what cites
-it. A recorded `[x]` outranks a hold. A citation of a section an archived roadmap
+bibliography key `[BrionFlags]`, or before `Theorem`, `p.` and the like), and, when a pull request is
+validated (below), in any form when it is the name of a roadmap at `BASE`, so that deleting a
+supplier holds what cites it. A recorded `[x]` outranks a hold. A citation of a section an archived roadmap
 defines is no such reference: it is satisfied. Text that names no roadmap and no section, such as an
 author, a book or the library material a section uses, is not read as a reference at all.
 Membership is computed on the stated dependencies.
@@ -194,7 +194,7 @@ pull request merged into `main` with `BASE` the `main` it merges into, fails whe
 goal invalid where it was not at `BASE`: a root that no longer resolves, a cycle among a goal's items
 that `cycle-exceptions.toml` does not break, a worker key that names two sections or a section under
 two keys, conflicting recorded state, or a reference among a goal's items that newly resolves to
-nothing. It does not fail because the generated items files are now stale: the author of a roadmap
+nothing, a citation of a roadmap the change deletes among them. It does not fail because the generated items files are now stale: the author of a roadmap
 change does not regenerate them. The workflow's summary lists what `--changed BASE` reports, the
 sections whose fingerprint or title the change alters and the ids it removes or reassigns, for the
 reviewers.

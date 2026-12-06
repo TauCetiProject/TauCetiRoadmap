@@ -961,6 +961,17 @@ end Demo
         # without BASE, every problem fails it
         readme.write_text(alpha.replace("### 1.1 First", "### 1.3 First"), encoding="utf-8")
         self.assertEqual(run("--validate")[0], 1)
+        readme.write_text(alpha, encoding="utf-8")
+        # a supplier deleted: what cited it is newly held
+        shutil.rmtree(root / "TauCetiRoadmap" / "Beta")
+        code, output = run("--validate", "HEAD")
+        self.assertEqual(code, 1, output)
+        self.assertIn("  - G: `Alpha.1.1`: unresolved reference Beta §1.1\n", output)
+        # a citation of a roadmap no commit has, in canonical form, is newly unresolved too
+        subprocess.run(git + ["checkout", "-q", "--", "."], check=True)
+        code, output = validate(alpha.replace("*Needs:* Beta §1.1;", "*Needs:* Beta §1.1; MissingRoadmap §1.1;"))
+        self.assertEqual(code, 1, output)
+        self.assertIn("  - G: `Alpha.1.1`: unresolved reference MissingRoadmap §1.1\n", output)
 
     def test_assignable(self) -> None:
         # an assignable goal with a held route choice, a cycle set aside, an archived root and a recorded clause
