@@ -111,7 +111,7 @@ Layer 9, Haken's lemma of Layer 9.2 precedes the ∂-reduction lemma of 9.1.1 an
 and Reidemeister–Singer theorems of 9.1.3, which the Reidemeister–Singer bullet of 9.1 consumes;
 the pants decompositions of Layer 9.3 need only Layers 1.7, 1.7.2, 5.1 and 11.2.1 and precede
 9.4. Layer 9.1.2 consumes GraphsOfSpaces §6.1, which rests on Tau Ceti alone
-(GraphsOfSpaces consumes this roadmap only in its §6.2), so the graph of targets stays acyclic.
+(GraphsOfSpaces does not consume this roadmap), so the graph of targets stays acyclic.
 Layer 10.3 needs in addition the pinned Euler classes of foliations and Euler class inequalities,
 and the irreducibility of closed hyperbolic `3`-manifolds of Layer 7.3.
 
@@ -9051,8 +9051,8 @@ of genus `g` is **minimal** when it has `g` discs. Prove:
    thickening, reparametrized along `(−1, 1) ≃ ℝ` (`TauCeti.IsBicollar`), so GraphsOfSpaces §6.1
    applies: for any basing, `π₁(C, x)` is isomorphic to the fundamental group `π₁(𝔸, T)`
    of the graph of groups over `Γ_Δ` whose vertex groups are the `π₁(C_v)` and whose edge groups are
-   trivial (GraphsOfSpaces' proposed `bicollarFundamentalGroupEquiv`), that is to the free product of the `π₁(C_v)` with a
-   free group of rank `b₁(Γ_Δ)`. For a handlebody every vertex group is free (9.1, item 2 of
+   trivial (the corollary of GraphsOfSpaces §6.1 for the based dual graph of groups), that is to
+   the free product of the `π₁(C_v)` with a free group of rank `b₁(Γ_Δ)`. For a handlebody every vertex group is free (9.1, item 2 of
    9.1.1).
 6. **Curves disjoint from the discs lie in one vertex group.** If a closed curve `γ` in `C` is
    disjoint from every disc of `Δ`, pushing it out of the open thickenings along their `[−1, 1]`
@@ -11260,13 +11260,13 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
 
 GraphsOfSpaces §6.1 (*Splitting along a bicollared
 subspace*): for a closed bicollared image of a space `N` in a locally path-connected space `M`,
-the dual graph of spaces, the homotopy equivalence of `M` with its total space, and
-the proposed `bicollarFundamentalGroupEquiv`, the isomorphism of `π₁(M)` with the fundamental group of the
-based dual graph of groups, with no injectivity hypothesis; and, through its §5.1, the
+the dual graph of spaces, the homotopy equivalence of `M` with its total space, and, for any
+basing, an isomorphism of `π₁(M)` with the fundamental group `π₁Tree` (its §3.3) of the based dual
+graph of groups, with no injectivity hypothesis; and, through its §5.1, the
 `π₁`-injectivity of the pieces when the edge maps are injective. Layer 9.1.2 consumes it for a
 compression body cut along a disc system, the thickenings of the discs supplying the bicollars and
-every edge group being trivial. Its §6.1 rests on Tau Ceti and on its own Layers 2, 3 and 5, not on
-this roadmap.
+every edge group being trivial. Its §6.1 rests on Tau Ceti and on its own Layers 2, 3 and 5, and
+GraphsOfSpaces cites this roadmap only as a downstream consumer.
 
 ### From TauCetiRoadmap.FreeGroupsAndLimitGroups
 
