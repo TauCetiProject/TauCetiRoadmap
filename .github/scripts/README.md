@@ -107,13 +107,14 @@ leave out; [`goals/README.md`](../../goals/README.md) gives the format. The
 script writes `goals/NAME-items.md`, every unit the roots need, read from the
 READMEs as `gen_umbrella.py` reads them (it imports that module), in the item
 format of a target list but without its marker, so the worker does not take
-work from it. Roots resolve through `roadmap_ids.py`; a root in `Completed/`
-gives items marked done. Its module docstring is the specification.
+work from it. Roots resolve through `roadmap_ids.py`; a root in `Completed/`,
+or a section of one that an item cites, gives items marked done. Its module docstring is the specification.
 
-Goals read two things the umbrellas do not: a list joined by `or` on a
+Goals read three things the umbrellas do not: a list joined by `or` on a
 `*Needs:*` line is a choice of route, which holds the section and creates no
-need; and a layer with sections whose own text states needs is an item for
-that text. Their work is ordered on the stated graph less the edges
+need; a reference read as a need that resolves to nothing holds the section;
+and a layer with sections whose own text states needs is an item for that
+text. Their work is ordered on the stated graph less the edges
 `goals/cycle-exceptions.toml` sets aside, one reviewed list for every goal.
 
 A section has one state and one key across the umbrellas' target lists and

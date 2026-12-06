@@ -27,8 +27,10 @@ units, read from the READMEs exactly as `gen_umbrella.py` reads them for an umbr
 format of a target list. The members are computed on the stated dependencies, before any is set
 aside to order the work: an edge dropped to break a cycle never removes a unit from the goal. A
 root in a roadmap under `Completed/` resolves; its units are items marked done (`[x]`, with an
-`archived:` clause), need nothing, and are never assignable. A citation of an archived roadmap from
-an active one needs nothing, as for an umbrella.
+`archived:` clause), need nothing, and are never assignable. A section of an archived roadmap that
+an active one cites is in the goal in the same way: the citation is a stated dependency, so it counts
+for membership, and it is satisfied, so `needs:` does not name it (an umbrella follows no such
+citation).
 
 The file carries no target-list marker, so the worker refuses it as a target list: it is published
 to be read and checked, not yet to be worked from. An item's mark and the clauses the generator
@@ -138,14 +140,17 @@ class Closure(gu.Goal):
     (roadmap, layer id), `exceptions` the (slug, slug) edges set aside to order the work
     (`load_exceptions`). After construction `root_units` are the units the roots stand for, `units`
     the members, `stated_edges` what each states it needs, `edges` the stated needs less those set
-    aside, `dropped` the edges set aside, `uncovered` a cycle of `edges` in each strongly connected
-    component that remains, and `holds` why an item waits (`gen_umbrella.Goal.build`). A layer
-    with sections that states needs in its own text is an item for that text beside its sections,
-    and a list joined by `or` on a *Needs:* line is a choice of route, which holds the unit and
-    creates no need; umbrellas read neither so."""
+    aside and those on a unit of an archived roadmap, which are satisfied, `dropped` the edges set
+    aside, `uncovered` a cycle of `edges` in each strongly connected component that remains, and
+    `holds` why an item waits (`gen_umbrella.Goal.build`). A citation of an archived roadmap is
+    followed to the unit it names (`archived_target`). A layer with sections that states needs in its
+    own text is an item for that text beside its sections, and a list joined by `or` on a *Needs:*
+    line is a choice of route, which holds the unit and creates no need; a reference read as a need
+    that resolves to nothing holds the unit; umbrellas read none of these so."""
 
     own_text = True
     route_choice = True
+    hold_unresolved = True
 
     def __init__(self, tree: GoalTree, roots: list[tuple[Roadmap, list[str] | None]],
                  exclude: list[tuple[Roadmap, str]] = (), path: pathlib.Path | None = None,
@@ -179,7 +184,8 @@ class Closure(gu.Goal):
         self.dropped = [(u, v) for u in self.units for v in self.stated_edges[u]
                         if (self.slug[u], self.slug[v]) in aside]
         gone = set(self.dropped)
-        self.edges = {u: [v for v in self.stated_edges[u] if (u, v) not in gone] for u in self.units}
+        self.edges = {u: [v for v in self.stated_edges[u] if (u, v) not in gone and not v.roadmap.completed]
+                      for u in self.units}
         self.comps = [c for c in gu.strongly_connected(self.units, self.edges) if len(c) > 1]
         self.uncovered = [cycle_in(min(c, key=self.order), set(c), self.edges) for c in self.comps]
 
@@ -198,6 +204,13 @@ class Closure(gu.Goal):
                 out += work(self.section(rm, ident))
         self.root_units = list(dict.fromkeys(out))
         return self.root_units
+
+    def archived_target(self, r) -> tuple[Unit | None, tuple | None]:
+        if r.archived is None:
+            return None, None
+        rm, kind, ident, bare = r.archived
+        found = self.tree.resolve(rm, kind, ident, bare=bare)
+        return (None, None) if found is None else (found[0], (found[1], ident))
 
     def section(self, rm: Roadmap, ident: str) -> Unit:
         """The unit of `rm` that a root's section id names: `Layer k` (or `Layerk`) a layer, else a section
@@ -419,11 +432,12 @@ def items_text(closure: Closure, name: str, config: dict) -> str:
         "of the layer's sections is about every one); for a layer without sections, also what its own "
         "Dependencies subsection names. `serves:` names the root roadmaps whose units need the item directly. Its slug is "
         "the roadmap's id and the id its heading starts with. An item of a roadmap under Completed/ is done "
-        "by archival and needs nothing. Items are grouped by area, the areas of the roots last.",
+        "by archival and needs nothing; an item that cites it is in the goal with it, and its `needs:` leaves "
+        "it out, since it is satisfied. Items are grouped by area, the areas of the roots last.",
         "An item marked `[~]` with a `held:` clause waits until its README says what it needs: its *Needs:* "
-        "line offers a choice of route (`A or B`, none of which is a need until the README chooses), or a "
-        "sentence of its layer's Dependencies subsection names the layer's sections in more than one place. "
-        "A recorded `[x]` outranks a hold.",
+        "line offers a choice of route (`A or B`, none of which is a need until the README chooses), a "
+        "sentence of its layer's Dependencies subsection names the layer's sections in more than one place, or "
+        "a reference read as one of its needs resolves to nothing. A recorded `[x]` outranks a hold.",
         f"This file is generated by `{SCRIPT}` from `{GOAL_DIR}/{name}.toml` and the roadmaps' READMEs. "
         "Everything is regenerated except an item's mark and the clauses the generator does not write, which "
         "are kept by slug and shared with every other list that has the item, umbrellas' target lists "
@@ -487,8 +501,8 @@ def diagnostics_text(tree: GoalTree, goals: list[GoalFile]) -> str:
             [f"- `{slug}` ({u.roadmap.rel}/README.md:{u.line}): {reason}. Goals: {', '.join(gs)}."
              for (_o, slug), (u, reason, gs) in sorted(held.items())])
     section("References that do not resolve", "On a *Needs:* or *Prerequisites:* line or in a Dependencies "
-            "subsection read for an item: the id names no unit of that roadmap, so the item does not wait for "
-            "it.",
+            "subsection read for an item: the id names no unit of that roadmap, so the item is held until the "
+            "README is corrected.",
             [f"- {located(tree, r.where)}: {r.what.replace(' (*Needs:*)', '').replace(' (Dependencies)', '')}: "
              f"{tree.why(r)}. Goals: {', '.join(gs)}."
              for _k, (r, gs) in sorted(unresolved.items())])

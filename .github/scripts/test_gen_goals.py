@@ -173,6 +173,31 @@ class GenGoalsTest(unittest.TestCase):
         self.assertEqual({s: i["mark"] for s, i in self.items(self.generate(moved, "Old")).items()},
                          {"Lattices.1.2": "x"})
 
+    def test_archived_dependency(self) -> None:
+        # Alpha's §1.1 needs Beta's §1.1; once Beta is archived, Beta.1.1 stays in the goal, done, and is in
+        # the stated graph, but no `needs:` names it; an umbrella's reading is unchanged
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §1.1.\n"
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n\n### 1.2 Other\n"
+        goals = {"G": goal(("Alpha", ["1.1"]))}
+        before = self.tree("before", {"Alpha": alpha, "Beta": beta}, goals=goals)
+        self.assertEqual({s: (i["mark"], i["needs"]) for s, i in self.items(self.generate(before, "G")).items()},
+                         {"Beta.1.1": (" ", []), "Alpha.1.1": (" ", ["Beta.1.1"])})
+        after = self.tree("after", {"Alpha": alpha}, {"Beta": beta}, goals)
+        items = self.items(self.generate(after, "G"))
+        self.assertEqual({s: (i["area"], i["mark"], i["needs"]) for s, i in items.items()},
+                         {"Beta.1.1": ("Completed/Beta", "x", []), "Alpha.1.1": ("Alpha", " ", [])})
+        self.assertEqual(items["Beta.1.1"]["clauses"]["archived"], "Completed/Beta")
+        tree = gg.GoalTree(after)
+        graph = gg.stated_graph(tree)
+        by_slug = {s: u for u, s in graph.slug.items()}
+        self.assertEqual(graph.stated_edges[by_slug["Alpha.1.1"]], [by_slug["Beta.1.1"]])
+        self.assertEqual(graph.edges[by_slug["Alpha.1.1"]], [])
+        (after / "umbrellas").mkdir()
+        (after / "umbrellas" / "U.toml").write_text('root = "Alpha"\n', encoding="utf-8")
+        for t in (tree, gg.gu.Tree(after)):
+            umbrella = gg.gu.Goal(t, after / "umbrellas" / "U.toml", {"root": "Alpha"})
+            self.assertEqual(sorted(umbrella.slug.values()), ["Alpha.1.1"])
+
     def test_exclusion_through_two_goals(self) -> None:
         # FamClient.1.1 needs FamRoute Layer 1, whose only child, Layer 2, is a comparison layer. In both goals
         # the child is outside and the layer's own construction is the layer's item, which needs Alpha §1.2. The
@@ -302,6 +327,34 @@ substitution; Alpha §1.2 for the topology.
         chosen = self.items(self.generate(root, "Choice"))["Route.1.1"]
         self.assertEqual((chosen["mark"], "held" in chosen["clauses"], chosen["needs"]),
                          (" ", False, ["Alpha.1.1", "Route.1.3"]))
+
+    def test_unresolved_reference_holds(self) -> None:
+        # Alpha's §1.1 needs Beta §9.9, which Beta does not define: the item is held, with the reference and
+        # where it is written; a citation of an archived roadmap and library material are no such reference,
+        # and a recorded `[x]` outranks the hold
+        alpha = ("# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §9.9.\n\n### 1.2 Second\n\n"
+                 "*Needs:* Mathlib `Finset.sum_comm`; Old §1.1.\n\n## Layer 2: more\n\n### 2.1 Third\n\n"
+                 "### Dependencies\n\n§2.1 uses Beta §7.7.\n")
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n"
+        old = "# Roadmap: old\n\n### 1.1 Done\n"
+        root = self.tree("unresolved", {"Alpha": alpha, "Beta": beta}, {"Old": old},
+                         goals={"G": goal(("Alpha", None))})
+        g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "G.toml")
+        text = g.text()
+        items = self.items(text)
+        self.assertEqual({s: (i["mark"], i["clauses"].get("held"), i["needs"]) for s, i in items.items()}, {
+            "Old.1.1": ("x", None, []),
+            "Alpha.1.1": ("~", "unresolved reference Beta §9.9", []),
+            "Alpha.1.2": (" ", None, []),
+            "Alpha.2.1": ("~", "unresolved reference Beta §7.7", [])})
+        diagnostics = gg.diagnostics_text(g.tree, [g])
+        self.assertIn("- `Alpha.1.1` (TauCetiRoadmap/Alpha/README.md:3): unresolved reference Beta §9.9. Goals: G.",
+                      diagnostics)
+        self.assertIn("- TauCetiRoadmap/Alpha/README.md:5: Beta §9.9: ", diagnostics)
+        items_path = root / "goals" / "G-items.md"
+        items_path.write_text(text.replace("- [~] `Alpha.1.1`", "- [x] `Alpha.1.1`"), encoding="utf-8")
+        done = self.items(self.generate(root, "G"))["Alpha.1.1"]
+        self.assertEqual((done["mark"], "held" in done["clauses"]), ("x", False))
 
     def test_members_cut_from_the_stated_graph(self) -> None:
         client = "# Roadmap: client\n\n### 1.1 Needs the route\n\n*Needs:* FamRoute Layer 1.\n"
