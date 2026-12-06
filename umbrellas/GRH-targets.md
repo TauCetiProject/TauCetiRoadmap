@@ -96,57 +96,52 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AdelicAlgebraicGroups.AA.3.4` — §AA.3.4 Needs: AA.1.2 (fp: 3be819b43615; needs: none)
 
 ## AdicEtaleGeometry
-- [ ] `AdicEtaleGeometry.A0.1` — §A0.1 the comparison interface: the pushout of complete Huber pairs (fp: 244887e634ba; needs: AdicSpacesPartII.R0.1, AdicSpacesPartII.R0.3, AdicSpacesPartII.R0.7)
 - [ ] `AdicEtaleGeometry.A1.0.0` — §A1.0.0 rings without nonsplit finite étale covers (fp: b6c121eff817; needs: none)
 - [ ] `AdicEtaleGeometry.A1.0.1` — §A1.0.1 henselian pairs under filtered colimits (fp: aa5c325e2c73; needs: SchemeAndStackFoundations.0.14)
 - [ ] `AdicEtaleGeometry.A1.0.2` — §A1.0.2 power-bounded henselian pairs (fp: c19a99919924; needs: AdicEtaleGeometry.A1.0.1)
 - [ ] `AdicEtaleGeometry.A1.0.3` — §A1.0.3 finite étale algebras under filtered colimits (fp: 2e1492e0ed79; needs: AdicEtaleGeometry.A1.0.0)
 - [ ] `AdicEtaleGeometry.A1.0.4` — §A1.0.4 Elkik's approximation theorem for noetherian henselian pairs (fp: 1db4b75e2f48; needs: SchemeAndStackFoundations.0.14)
 - [ ] `AdicEtaleGeometry.A1.0.5` — §A1.0.5 finite étale algebras under henselian completion (fp: 86b1a72b0653; needs: AdicEtaleGeometry.A1.0.1, AdicEtaleGeometry.A1.0.2, AdicEtaleGeometry.A1.0.3, AdicEtaleGeometry.A1.0.4)
-- [ ] `AdicEtaleGeometry.A1.1` — §A1.1 strongly sheafy rings (fp: 7785f3b2ef27; needs: AdicSpacesPartII.R0.1, AdicSpacesPartII.R0.2, AdicSpacesPartII.R0.6, AdicSpacesPartIII.R3.1)
 - [ ] `AdicEtaleGeometry.A1.2` — §A1.2 the Huber pair of a finite étale algebra (fp: e5cc1183dbc1; needs: AdicEtaleGeometry.A1.0.5, AdicSpacesPartII.R0.1, AdicSpacesPartII.R0.3, AdicSpacesPartII.R0.7, AdicSpacesPartII.R0.13, AdicSpacesPartII.R0.17, AdicSpacesPartII.R0.19.7, AdicSpacesPartII.R0.19.8, AdicSpacesPartIII.R3.1, AdicSpacesPartIII.R3.2, AdicSpacesPartIII.R3.3, AdicSpacesPartIII.R3.5)
 - [ ] `AdicEtaleGeometry.A1.2a` — §A1.2a uniformity of finite étale algebras (fp: 7859b6f0bb7e; needs: AdicEtaleGeometry.A1.2, AdicSpacesPartIII.R3.8)
-- [ ] `AdicEtaleGeometry.A1.3` — §A1.3 finite étale and étale morphisms (fp: 11a4419cf31e; needs: AdicSpacesPartII.R0.6, AdicSpacesPartII.R0.13, AdicSpacesPartII.R0.17)
 - [ ] `AdicEtaleGeometry.A2.6` — §A2.6 dimension and dimension estimates (fp: f25959380351; needs: AdicSpacesPartII.R0.6, AdicSpacesPartII.R0.7, AdicSpacesPartII.R0.15, AdicSpacesPartII.R0.16, AdicSpacesPartII.R0.18)
-- [ ] `AdicEtaleGeometry.A4.3` — §A4.3 the finite étale torsor tower (fp: 6948df357408; needs: none)
-- [ ] `AdicEtaleGeometry.A4.5` — §A4.5 the completed tower and its finite étale data (fp: a3f479ab9777; needs: AdicEtaleGeometry.A1.0.5, AdicEtaleGeometry.A1.2, AdicSpacesPartII.R0.1, AdicSpacesPartII.R0.4)
 
 ## AdicSpacesPartII
-- [ ] `AdicSpacesPartII.R0.0` — §R0.0 Locally spectral spaces and locally spectral maps (fp: 58e8d0b48b67; needs: none)
-- [ ] `AdicSpacesPartII.R0.1a` — §R0.1a adic rings of finite ideal type (fp: 5f79b8eea99c; needs: none)
-- [ ] `AdicSpacesPartII.R0.1b` — §R0.1b noetherianity of adic completions (fp: 00f1cbdace5a; needs: AdicSpacesPartII.R0.1a)
-- [ ] `AdicSpacesPartII.R0.1` — §R0.1 ring-level inputs (fp: 53feaa5f4c98; needs: AdicSpacesPartII.R0.1b)
-- [ ] `AdicSpacesPartII.R0.2` — §R0.2 sheafiness of rings of noetherian type (fp: 8dc968d841a8; needs: StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
-- [ ] `AdicSpacesPartII.R0.3` — §R0.3 the completed tensor product (fp: ea6f5c76ff37; needs: none)
-- [ ] `AdicSpacesPartII.R0.4` — §R0.4 the spectral seminorm, uniformization and the uniform completed tensor product (fp: 216fa76d3061; needs: PadicFunctionalAnalysis.0.4)
-- [ ] `AdicSpacesPartII.R0.5` — §R0.5 completed tensor products of Banach modules (fp: 4c7d87ab9bdb; needs: PadicFunctionalAnalysis.0.4)
-- [ ] `AdicSpacesPartII.R0.6` — §R0.6 adic morphisms, finiteness classes and locally noetherian spaces (fp: cb278aa210e4; needs: none)
-- [ ] `AdicSpacesPartII.R0.7` — §R0.7 fibre products (fp: f4bd73f12eb3; needs: none)
-- [ ] `AdicSpacesPartII.R0.8` — §R0.8 closed subspaces and the diagonal (fp: db4c5feb71a3; needs: none)
-- [ ] `AdicSpacesPartII.R0.9` — §R0.9 classical K-affinoid algebras (fp: 9ca7d87070db; needs: PerfectoidSpaces.P2.1, PerfectoidSpaces.P2.2, PerfectoidSpaces.P2.3, PerfectoidSpaces.P2.4, PerfectoidSpaces.P2.5, PerfectoidSpaces.P2.6, PerfectoidSpaces.P2.7, PerfectoidSpaces.P2.13, PerfectoidSpaces.P2.14, PerfectoidSpaces.P2.17)
-- [ ] `AdicSpacesPartII.R0.10` — §R0.10 separated, universally closed, proper and partially proper morphisms (fp: 944af7a3a4e1; needs: none)
-- [ ] `AdicSpacesPartII.R0.11` — §R0.11 valuation rings, centres and the valuative criteria (fp: 4805b8f3d152; needs: AdicSpacesPartII.R0.12)
-- [ ] `AdicSpacesPartII.R0.12` — §R0.12 closure properties of separated, universally closed and proper morphisms (fp: 0cd6446c53df; needs: none)
-- [ ] `AdicSpacesPartII.R0.13` — §R0.13 finite morphisms (fp: 1a86afbd1aa2; needs: none)
-- [ ] `AdicSpacesPartII.R0.14` — §R0.14 quasi-finite morphisms (fp: 57cacc1ea55d; needs: RigidAnalyticGeometry.1.2, RigidAnalyticGeometry.2.3)
-- [ ] `AdicSpacesPartII.R0.15` — §R0.15 continuous differentials (fp: c847f40e8855; needs: none)
-- [ ] `AdicSpacesPartII.R0.16` — §R0.16 flat, unramified, smooth and étale morphisms (fp: 70d66ad1897b; needs: none)
-- [ ] `AdicSpacesPartII.R0.17` — §R0.17 local structure of étale and smooth morphisms; étale affinoid morphisms over a field (fp: 629f64547829; needs: none)
-- [ ] `AdicSpacesPartII.R0.18` — §R0.18 supporting results (fp: b75bade94223; needs: AdicSpacesPartII.R0.0, PadicFunctionalAnalysis.2.2, PadicFunctionalAnalysis.2.4)
-- [ ] `AdicSpacesPartII.R0.19` — §R0.19 spectral, categorical and topos foundations (fp: e76a9264ba2c; needs: PerfectoidSpaces.P2.1, PerfectoidSpaces.P2.2, PerfectoidSpaces.P2.3, PerfectoidSpaces.P2.4, PerfectoidSpaces.P2.5, PerfectoidSpaces.P2.6, PerfectoidSpaces.P2.7, PerfectoidSpaces.P2.8, PerfectoidSpaces.P2.9, PerfectoidSpaces.P2.10, PerfectoidSpaces.P2.11, PerfectoidSpaces.P2.12, PerfectoidSpaces.P2.13, PerfectoidSpaces.P2.14, PerfectoidSpaces.P2.15, PerfectoidSpaces.P2.16, PerfectoidSpaces.P2.17, PerfectoidSpaces.P2.18)
-- [ ] `AdicSpacesPartII.R0.19.1` — §R0.19.1 The constructible topology is profinite (fp: 34a97900ca9f; needs: none)
-- [ ] `AdicSpacesPartII.R0.19.2` — §R0.19.2 Pro-constructible subsets (fp: 9cf2e0772cb5; needs: AdicSpacesPartII.R0.18, AdicSpacesPartII.R0.19.1)
-- [ ] `AdicSpacesPartII.R0.19.3` — §R0.19.3 Closure of a pro-constructible subset (fp: 15b6b661432f; needs: AdicSpacesPartII.R0.19.2)
-- [ ] `AdicSpacesPartII.R0.19.4` — §R0.19.4 Generalizing surjections are quotient maps (fp: a0817e4d0f2a; needs: AdicSpacesPartII.R0.19.2, AdicSpacesPartII.R0.19.3)
-- [ ] `AdicSpacesPartII.R0.19.5` — §R0.19.5 the spectral-limit lemma (fp: 31399c5baef6; needs: none)
-- [ ] `AdicSpacesPartII.R0.19.6` — §R0.19.6 Cofiltered limits of spectral spaces (fp: d110cf347018; needs: AdicSpacesPartII.R0.19.1, AdicSpacesPartII.R0.19.2, AdicSpacesPartII.R0.19.4, AdicSpacesPartII.R0.19.5)
-- [ ] `AdicSpacesPartII.R0.19.7` — §R0.19.7 spectra of filtered colimits of Tate pairs (fp: dd11c8175235; needs: AdicSpacesPartII.R0.19.5)
-- [ ] `AdicSpacesPartII.R0.19.8` — §R0.19.8 finite-stage detection of opens (fp: c9c87aba9e42; needs: AdicSpacesPartII.R0.19.5)
-- [ ] `AdicSpacesPartII.R0.19.9` — §R0.19.9 Pro-categories and spectral spaces (fp: f8e8d1443c1c; needs: AdicSpacesPartII.R0.19.1, AdicSpacesPartII.R0.19.6)
-- [ ] `AdicSpacesPartII.R0.19.10` — §R0.19.10 Quasicompact and quasiseparated objects; algebraic topoi (fp: 672a57bda6e2; needs: none)
-- [ ] `AdicSpacesPartII.R0.20` — §R0.20 tilde-limits of adic spaces (fp: bee4ffb48431; needs: PerfectoidSpaces.P2.1, PerfectoidSpaces.P2.2, PerfectoidSpaces.P2.3, PerfectoidSpaces.P2.4, PerfectoidSpaces.P2.5, PerfectoidSpaces.P2.6, PerfectoidSpaces.P2.7, PerfectoidSpaces.P2.8, PerfectoidSpaces.P2.9, PerfectoidSpaces.P2.10, PerfectoidSpaces.P2.11, PerfectoidSpaces.P2.12, PerfectoidSpaces.P2.13, PerfectoidSpaces.P2.14, PerfectoidSpaces.P2.15, PerfectoidSpaces.P2.16, PerfectoidSpaces.P2.17, PerfectoidSpaces.P2.18)
-- [ ] `AdicSpacesPartII.R0.20.1` — §R0.20.1 tilde-limits of adic spaces (fp: df492e3dbdc4; needs: AdicSpacesPartII.R0.7)
-- [ ] `AdicSpacesPartII.R0.20.2` — §R0.20.2 base change of tilde-limits (fp: 85e914420560; needs: AdicSpacesPartII.R0.7, AdicSpacesPartII.R0.20.1)
+- [ ] `AdicSpacesPartII.R0.0` — §R0.0 Locally spectral spaces and locally spectral maps (fp: 5a6f4d0a8128; needs: none)
+- [ ] `AdicSpacesPartII.R0.1a` — §R0.1a adic rings of finite ideal type (fp: 6f7dda30a627; needs: none)
+- [ ] `AdicSpacesPartII.R0.1b` — §R0.1b noetherianity of adic completions (fp: 7804cd092fbd; needs: AdicSpacesPartII.R0.1a)
+- [ ] `AdicSpacesPartII.R0.1` — §R0.1 ring-level inputs (fp: fc10389123d0; needs: AdicSpacesPartII.R0.1b)
+- [ ] `AdicSpacesPartII.R0.2` — §R0.2 sheafiness of rings of noetherian type (fp: 482b084542f1; needs: StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
+- [ ] `AdicSpacesPartII.R0.3` — §R0.3 the completed tensor product (fp: dba8fcdbc2ab; needs: none)
+- [ ] `AdicSpacesPartII.R0.4` — §R0.4 the spectral seminorm, uniformization and the uniform completed tensor product (fp: 7e25a1030934; needs: PadicFunctionalAnalysis.0.4)
+- [ ] `AdicSpacesPartII.R0.5` — §R0.5 completed tensor products of Banach modules (fp: be804ecedb4b; needs: PadicFunctionalAnalysis.0.4)
+- [ ] `AdicSpacesPartII.R0.6` — §R0.6 adic morphisms, finiteness classes and locally noetherian spaces (fp: dd334a3b930b; needs: none)
+- [ ] `AdicSpacesPartII.R0.7` — §R0.7 fibre products (fp: 508730135d0e; needs: none)
+- [ ] `AdicSpacesPartII.R0.8` — §R0.8 closed subspaces and the diagonal (fp: e9690c32fef8; needs: none)
+- [ ] `AdicSpacesPartII.R0.9` — §R0.9 classical K-affinoid algebras (fp: 707efb7bb4df; needs: none)
+- [ ] `AdicSpacesPartII.R0.10` — §R0.10 separated, universally closed, proper and partially proper morphisms (fp: 495f60d379b2; needs: none)
+- [ ] `AdicSpacesPartII.R0.11` — §R0.11 valuation rings, centres and the valuative criteria (fp: 75354bf03d59; needs: AdicSpacesPartII.R0.12)
+- [ ] `AdicSpacesPartII.R0.12` — §R0.12 closure properties of separated, universally closed and proper morphisms (fp: 20c2a287077c; needs: none)
+- [ ] `AdicSpacesPartII.R0.13` — §R0.13 finite morphisms (fp: 0a26135c0a0e; needs: none)
+- [ ] `AdicSpacesPartII.R0.14` — §R0.14 quasi-finite morphisms (fp: 769c51935388; needs: RigidAnalyticGeometry.1.2, RigidAnalyticGeometry.2.3)
+- [ ] `AdicSpacesPartII.R0.15` — §R0.15 continuous differentials (fp: 5109f28f584d; needs: none)
+- [ ] `AdicSpacesPartII.R0.16` — §R0.16 flat, unramified, smooth and étale morphisms (fp: 6b5a1264881c; needs: none)
+- [ ] `AdicSpacesPartII.R0.17` — §R0.17 local structure of étale and smooth morphisms; étale affinoid morphisms over a field (fp: 9abd3a7f31b2; needs: none)
+- [ ] `AdicSpacesPartII.R0.18` — §R0.18 supporting results (fp: 571464131609; needs: AdicSpacesPartII.R0.0, PadicFunctionalAnalysis.2.2, PadicFunctionalAnalysis.2.4)
+- [ ] `AdicSpacesPartII.R0.19` — §R0.19 spectral, categorical and topos foundations (fp: d1919bb01830; needs: none)
+- [ ] `AdicSpacesPartII.R0.19.1` — §R0.19.1 The constructible topology is profinite (fp: 9ff8986bbb84; needs: none)
+- [ ] `AdicSpacesPartII.R0.19.2` — §R0.19.2 Pro-constructible subsets (fp: e95745fc8ead; needs: AdicSpacesPartII.R0.18, AdicSpacesPartII.R0.19.1)
+- [ ] `AdicSpacesPartII.R0.19.3` — §R0.19.3 Closure of a pro-constructible subset (fp: 0810fafc6a40; needs: AdicSpacesPartII.R0.19.2)
+- [ ] `AdicSpacesPartII.R0.19.4` — §R0.19.4 Generalizing surjections are quotient maps (fp: 68b107336dc1; needs: AdicSpacesPartII.R0.19.2, AdicSpacesPartII.R0.19.3)
+- [ ] `AdicSpacesPartII.R0.19.5` — §R0.19.5 the spectral-limit lemma (fp: 5b30ae0eed1b; needs: none)
+- [ ] `AdicSpacesPartII.R0.19.6` — §R0.19.6 Cofiltered limits of spectral spaces (fp: 68b640781dea; needs: AdicSpacesPartII.R0.19.1, AdicSpacesPartII.R0.19.2, AdicSpacesPartII.R0.19.4, AdicSpacesPartII.R0.19.5)
+- [ ] `AdicSpacesPartII.R0.19.7` — §R0.19.7 spectra of filtered colimits of Tate pairs (fp: b2d5411545d2; needs: AdicSpacesPartII.R0.19.5)
+- [ ] `AdicSpacesPartII.R0.19.8` — §R0.19.8 finite-stage detection of opens (fp: 2af3c85df565; needs: AdicSpacesPartII.R0.19.5)
+- [ ] `AdicSpacesPartII.R0.19.9` — §R0.19.9 Pro-categories and spectral spaces (fp: 973f76af6f7f; needs: AdicSpacesPartII.R0.19.1, AdicSpacesPartII.R0.19.6)
+- [ ] `AdicSpacesPartII.R0.19.10` — §R0.19.10 Quasicompact and quasiseparated objects; algebraic topoi (fp: a9b070e82056; needs: none)
+- [ ] `AdicSpacesPartII.R0.20` — §R0.20 tilde-limits of adic spaces (fp: c0cfb4003c54; needs: none)
+- [ ] `AdicSpacesPartII.R0.20.1` — §R0.20.1 tilde-limits of adic spaces (fp: a7464e8516f4; needs: AdicSpacesPartII.R0.7)
+- [ ] `AdicSpacesPartII.R0.20.2` — §R0.20.2 base change of tilde-limits (fp: 63ee2bbf9608; needs: AdicSpacesPartII.R0.7, AdicSpacesPartII.R0.20.1)
 - [ ] `AdicSpacesPartII.R1.1` — §R1.1 affinoid subdomains and rigid-analytic spaces (fp: 8b08ce330105; needs: RigidAnalyticGeometry.2.3)
 - [ ] `AdicSpacesPartII.R1.2` — §R1.2 Huber's fibre product of a scheme and an adic space (fp: 583227ccfa14; needs: none)
 - [ ] `AdicSpacesPartII.R1.3` — §R1.3 the analytification functor over K (fp: 54aa970df673; needs: none)
@@ -156,20 +151,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AdicSpacesPartII.R1.7` — §R1.7 rigid–adic comparison (fp: d6983c454a49; needs: RigidAnalyticGeometry.1.1, RigidAnalyticGeometry.3.1, RigidAnalyticGeometry.4.1, RigidAnalyticGeometry.4.2, RigidAnalyticGeometry.4.3, RigidAnalyticGeometry.4.4, RigidAnalyticGeometry.6.2, RigidAnalyticGeometry.6.3, RigidAnalyticGeometry.8.1, RigidAnalyticGeometry.8.2)
 - [ ] `AdicSpacesPartII.R1.8` — §R1.8 analytic groups and invariant differentials (fp: df992c3fc42f; needs: RigidAnalyticGeometry.8.1)
 - [ ] `AdicSpacesPartII.R1.9` — §R1.9 dimension, identity principle and supporting lemmas (fp: 2dd881bf4d41; needs: none)
-> Dropped to break a cycle: `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.8`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.9`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.10`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.11`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.12`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.15`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.16`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.18`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.19`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P3.17a.3`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.19` needs `PerfectoidSpaces.P2.19`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.19` needs `PerfectoidSpaces.P3.17a.3`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.20` needs `PerfectoidSpaces.P2.19`.
-> Dropped to break a cycle: `AdicSpacesPartII.R0.20` needs `PerfectoidSpaces.P3.17a.3`.
 
 ## AdicSpacesPartIII
 - [ ] `AdicSpacesPartIII.F0.1` — §F0.1 constructions on adic rings (fp: 83511fa64f7b; needs: none)
@@ -188,7 +169,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AdicSpacesPartIII.R3.5` — §R3.5 vector bundles on sheafy Tate affinoids and uniform rings (fp: cfa966c0122f; needs: AdicSpacesPartII.R0.3, AdicSpacesPartII.R0.4, AdicSpacesPartII.R0.5, AdicSpacesPartII.R0.7, AdicSpacesPartII.R0.13, PadicFunctionalAnalysis.0.4)
 - [ ] `AdicSpacesPartIII.R3.7` — §R3.7 proper GAGA (fp: 4dec4fa5934e; needs: AdicSpacesPartII.R0.13, AdicSpacesPartII.R1.1, AdicSpacesPartII.R1.2, AdicSpacesPartII.R1.3, AdicSpacesPartII.R1.4, AdicSpacesPartII.R1.5, AdicSpacesPartII.R1.6, AdicSpacesPartII.R1.7, AdicSpacesPartII.R1.8, AdicSpacesPartII.R1.9, AdicSpacesPartIII.F0.1, AdicSpacesPartIII.F0.2, AdicSpacesPartIII.F0.3, AdicSpacesPartIII.F0.4, AdicSpacesPartIII.F0.5, AdicSpacesPartIII.F0.6, AdicSpacesPartIII.F0.7, AdicSpacesPartIII.F0.8, AdicSpacesPartIII.F0.9, AdicSpacesPartIII.R3.1a, DerivedModuleAlgebra.S.1, SchemeAndStackFoundations.2.6)
 - [ ] `AdicSpacesPartIII.R3.8` — §R3.8 finite locally free traces and pull–identify–trace (fp: 5af0ed16349d; needs: AdicSpacesPartII.R0.6, AdicSpacesPartII.R0.7, AdicSpacesPartII.R0.13, AdicSpacesPartII.R0.16, AdicSpacesPartII.R1.1, AdicSpacesPartII.R1.2, AdicSpacesPartII.R1.3, AdicSpacesPartII.R1.4, AdicSpacesPartII.R1.5, AdicSpacesPartII.R1.6, AdicSpacesPartII.R1.7, AdicSpacesPartII.R1.8, AdicSpacesPartII.R1.9, AdicSpacesPartIII.R3.7, PivotalSpherical.2.1, PivotalSpherical.10.1, SchemeAndStackFoundations.2.19, SchemeAndStackFoundations.2.21)
-- [ ] `AdicSpacesPartIII.R3.9` — §R3.9 the Gel'fand spectrum of a Banach ring (fp: 0cf529025f63; needs: AdicSpacesPartII.R0.4, PadicFunctionalAnalysis.0.4)
 
 ## AdicSpacesPartV
 - [ ] `AdicSpacesPartV.0.1` — §0.1 Zariski closed subsets of a rigid space (fp: aee25d0bbdf9; needs: AdicSpacesPartII.R1.1, AdicSpacesPartII.R1.7, RigidAnalyticGeometry.3.1, RigidAnalyticGeometry.4.1, RigidAnalyticGeometry.4.2, RigidAnalyticGeometry.4.3, RigidAnalyticGeometry.4.4, RigidAnalyticGeometry.6.2, RigidAnalyticGeometry.8.3)
@@ -305,7 +285,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AlgebraicTopology.5.1` — §5.1 Eilenberg–Zilber and Künneth (fp: af6fe4f07d02; needs: AlgebraicTopology.2.6)
 - [ ] `AlgebraicTopology.5.3` — §5.3 Finite covers and transfer (fp: 2ce28f0939d8; needs: AlgebraicTopology.2.6)
 - [ ] `AlgebraicTopology.5.5` — §5.5 Serre applications (fp: cb89f0c2cc37; needs: AlgebraicTopology.4.5, AlgebraicTopology.4.10, AlgebraicTopology.5.0, AlgebraicTopology.6.0, AlgebraicTopology.6.1, AlgebraicTopology.6.2)
-- [ ] `AlgebraicTopology.6.0` — §6.0 Restriction towers and homotopy-square maps (fp: 496bdf3907a7; needs: AlgebraicTopology.2.1, AlgebraicTopology.2.4, AlgebraicTopology.2.5, AlgebraicTopology.2.6, AlgebraicTopology.3.1, AlgebraicTopology.3.2, AlgebraicTopology.3.3, AlgebraicTopology.3.4, AlgebraicTopology.3.5, AlgebraicTopology.4.1, AlgebraicTopology.4.2, AlgebraicTopology.4.3)
+- [ ] `AlgebraicTopology.6.0` — §6.0 Restriction towers and homotopy-square maps (fp: 659c9b0c5b08; needs: AlgebraicTopology.2.1, AlgebraicTopology.2.4, AlgebraicTopology.2.5, AlgebraicTopology.2.6, AlgebraicTopology.3.1, AlgebraicTopology.3.2, AlgebraicTopology.3.3, AlgebraicTopology.3.4, AlgebraicTopology.3.5, AlgebraicTopology.4.1, AlgebraicTopology.4.2, AlgebraicTopology.4.3)
 - [ ] `AlgebraicTopology.6.1` — §6.1 Direct local-system cochains (fp: 4577bdea9d57; needs: AlgebraicTopology.2.6, AlgebraicTopology.3.3, AlgebraicTopology.3.4, AlgebraicTopology.4.3, AlgebraicTopology.6.0)
 - [ ] `AlgebraicTopology.6.2` — §6.2 Products and category (fp: 7a7f40108ef4; needs: AlgebraicTopology.5.1, AlgebraicTopology.6.1)
 - [ ] `AlgebraicTopology.8.1` — §8.1 Relative homotopy and cellular connectivity (fp: 2ee92ee02332; needs: AlgebraicTopology.4.8)
@@ -320,7 +300,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AlgebraicTopology.8.8d` — §8.8d Serre classes and Hurewicz modulo a class (fp: effdd55cdcec; needs: AlgebraicTopology.4.10, AlgebraicTopology.5.3, AlgebraicTopology.5.5, AlgebraicTopology.8.3, AlgebraicTopology.8.4, AlgebraicTopology.8.8c)
 - [ ] `AlgebraicTopology.8.9` — §8.9 Relative obstruction theory (fp: 0fca35511164; needs: AlgebraicTopology.4.4, AlgebraicTopology.4.5, AlgebraicTopology.5.5, AlgebraicTopology.6.1, AlgebraicTopology.8.1)
 - [ ] `AlgebraicTopology.8.10` — §8.10 Ordinary representability (fp: c61d879f5007; needs: AlgebraicTopology.4.5, AlgebraicTopology.4.8, AlgebraicTopology.4.9, AlgebraicTopology.6.1, AlgebraicTopology.8.3, AlgebraicTopology.8.8c, AlgebraicTopology.8.9)
-> Dropped to break a cycle: `AlgebraicTopology.6.0` needs `AlgebraicTopology.6.1`.
 
 ## AmenableGroups
 - [ ] `AmenableGroups.1.1` — §1.1 The space UCB[G] (fp: 9077003363b1; needs: none)
@@ -478,7 +457,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 
 ## BordismFormalGroups
 - [ ] `BordismFormalGroups.1.2` — §1.2 [F1.2] Lazard ring, cocycle lemma and Hopf algebroid (fp: 0761a7fce249; needs: none)
-- [ ] `BordismFormalGroups.1.5` — §1.5 [F1.5] Height and Lazard's classification (fp: 24ed915fc929; needs: EllipticCurves.Layer1)
+- [ ] `BordismFormalGroups.1.5` — §1.5 [F1.5] Height and Lazard's classification (fp: f8537bddd943; needs: EllipticCurves.Layer1)
 - [ ] `BordismFormalGroups.2.2` — §2.2 [F2.2] Steenrod algebras and mod-p Adams towers (fp: 109d51bf941b; needs: none)
 - [ ] `BordismFormalGroups.2.3` — §2.3 [F2.3] Quillen's theorem and the homotopy of MU (fp: b3a804b35b59; needs: BordismFormalGroups.1.2, BordismFormalGroups.2.2, GeneralizedCohomology.5.3, GeneralizedCohomology.5.4)
 - [ ] `BordismFormalGroups.3.1` — §3.1 [F3.1] p-typicalization and Brown–Peterson theory (fp: 68da9b510292; needs: BordismFormalGroups.1.5, BordismFormalGroups.2.2, BordismFormalGroups.2.3, GeneralizedCohomology.3.9)
@@ -496,7 +475,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `BordismFormalGroups.6.3` — §6.3 [F6.3] Finite height, periodicity and telescopes (fp: e6b2183e3c6c; needs: BordismFormalGroups.2.2, BordismFormalGroups.3.1, BordismFormalGroups.3.3, BordismFormalGroups.6.1, BordismFormalGroups.6.2, GeneralizedCohomology.2.3, GeneralizedCohomology.2.4, GeneralizedCohomology.5.1, GeneralizedCohomology.5.4, SchurWeyl.Layer0, SchurWeyl.Layer2, SchurWeyl.5.1, TopologicalKTheory.T2.5)
 - [ ] `BordismFormalGroups.6.4` — §6.4 [F6.4] Johnson–Wilson classes, smashing and fracture (fp: 6329e0267fba; needs: BordismFormalGroups.2.3, BordismFormalGroups.3.1, BordismFormalGroups.3.2, BordismFormalGroups.3.3, BordismFormalGroups.4.3, BordismFormalGroups.5.2, BordismFormalGroups.5.4, BordismFormalGroups.5.5, BordismFormalGroups.6.1, BordismFormalGroups.6.2, BordismFormalGroups.6.3, GeneralizedCohomology.2.4, GeneralizedCohomology.3.8, GeneralizedCohomology.5.1, SchurWeyl.Layer0, SchurWeyl.Layer2, SchurWeyl.5.1)
 - [ ] `BordismFormalGroups.6.5` — §6.5 [F6.5] Local group actions and completion comparisons (fp: c7d7370f59ad; needs: BordismFormalGroups.3.2, BordismFormalGroups.3.3, BordismFormalGroups.4.1, BordismFormalGroups.5.4, BordismFormalGroups.6.1, BordismFormalGroups.6.3, BordismFormalGroups.6.4, GeneralizedCohomology.2.11, GeneralizedCohomology.3.4)
-> Dropped to break a cycle: `BordismFormalGroups.1.5` needs `BordismFormalGroups.3.1`.
 
 ## CharacterSumsOverFiniteFields
 - [ ] `CharacterSumsOverFiniteFields.0.1` — §0.1 The canonical additive character (fp: 055244e08a04; needs: none)
@@ -523,14 +501,13 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `ClassFieldTheory.5.1` — §5.1 Mathematical interface (serves: IdelicReciprocityCountsAndCyclotomicClassGroups; fp: 6f5f904d0bf6; needs: ClassFieldTheory.0.1)
 - [ ] `ClassFieldTheory.6.1` — §6.1 Mathematical interface (serves: IdelicReciprocityCountsAndCyclotomicClassGroups; fp: b82176bd4ce3; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.3.1, ClassFieldTheory.4.1, ClassFieldTheory.5.1)
 - [ ] `ClassFieldTheory.7.1` — §7.1 Local reciprocity and conductor comparisons (serves: IdelicReciprocityCountsAndCyclotomicClassGroups; fp: 3310d65ca4d5; needs: ClassFieldTheory.5.1, ClassFieldTheory.6.1)
-- [ ] `ClassFieldTheory.8.1` — §8.1 Mathematical interface (fp: 9b1f285afd1d; needs: ClassFieldTheory.4.1, ClassFieldTheory.5.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1)
+- [ ] `ClassFieldTheory.8.1` — §8.1 Mathematical interface (fp: b9a136c6aa75; needs: ClassFieldTheory.4.1, ClassFieldTheory.5.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1)
 - [ ] `ClassFieldTheory.9.1` — §9.1 Mathematical interface (fp: fb3fc32ee49e; needs: ClassFieldTheory.5.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1, ClassFieldTheory.8.1)
 - [ ] `ClassFieldTheory.10.1` — §10.1 Mathematical interface (serves: IdelicReciprocityCountsAndCyclotomicClassGroups; fp: f8dd261e72a8; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.4.1, ClassFieldTheory.5.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1)
 - [ ] `ClassFieldTheory.11.1` — §11.1 Mathematical interface (serves: IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms; fp: d7e18065ba50; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.3.1, ClassFieldTheory.4.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1, ClassFieldTheory.10.1)
 - [ ] `ClassFieldTheory.12.1` — §12.1 Mathematical interface (serves: IdelicReciprocityCountsAndCyclotomicClassGroups; fp: e1f284d8cf73; needs: ClassFieldTheory.4.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1)
 - [ ] `ClassFieldTheory.13.1` — §13.1 Class fields and the global comparisons (serves: IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms; fp: 2cd5bad72019; needs: ClassFieldTheory.7.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.12.1)
 - [ ] `ClassFieldTheory.14.1` — §14.1 Mathematical interface (fp: c317bdb5fe2f; needs: ClassFieldTheory.5.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.13.1)
-> Dropped to break a cycle: `ClassFieldTheory.8.1` needs `FunctionFieldArithmetic.4.2`.
 
 ## ClassicalArithmeticCompletion
 - [ ] `ClassicalArithmeticCompletion.1.5` — §1.5 The Legendre character modulo an odd prime is primitive (serves: ZeroFreeRegionsAndPrimesInShortWindows; fp: cbe749ef5a20; needs: none)
@@ -785,8 +762,8 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `EnhancedDerivedSheaves.E0.6` — §E0.6 The dg nerve and its comparisons (fp: ed2788eb295d; needs: EnhancedDerivedSheaves.E0.2, EnhancedDerivedSheaves.E0.4)
 - [ ] `EnhancedDerivedSheaves.E0.7` — §E0.7 CoCartesian fibrations and restricted straightening (fp: 88ca54c52249; needs: BordismFormalGroups.6.5)
 - [ ] `EnhancedDerivedSheaves.E0.8` — §E0.8 Filtered diagrams, accessibility and presentability (fp: 222a74d725e6; needs: none)
-- [ ] `EnhancedDerivedSheaves.0.1` — §0.1 Enhanced derived sheaf categories (fp: fe5d2a86efd9; needs: EnhancedDerivedSheaves.E0.3, EnhancedDerivedSheaves.E0.4, EnhancedDerivedSheaves.E0.6, EnhancedDerivedSheaves.E0.8, EnhancedDerivedSheaves.0.2)
-- [ ] `EnhancedDerivedSheaves.0.2` — §0.2 Replacements on ringed sites (fp: c54f140728a5; needs: DerivedModuleAlgebra.0.I.1, DerivedModuleAlgebra.0.2)
+- [ ] `EnhancedDerivedSheaves.0.1` — §0.1 Enhanced derived sheaf categories (fp: 91c94489077f; needs: EnhancedDerivedSheaves.E0.3, EnhancedDerivedSheaves.E0.4, EnhancedDerivedSheaves.E0.6, EnhancedDerivedSheaves.E0.8, EnhancedDerivedSheaves.0.2)
+- [ ] `EnhancedDerivedSheaves.0.2` — §0.2 Replacements on ringed sites (fp: f79283d394f6; needs: DerivedModuleAlgebra.0.I.1, DerivedModuleAlgebra.0.2)
 - [ ] `EnhancedDerivedSheaves.0.3` — §0.3 Tensor, internal Hom and derived limits (fp: 58545b7918bf; needs: DerivedModuleAlgebra.0.2, DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.2, DerivedModuleAlgebra.1.3, DerivedModuleAlgebra.1.4, DerivedModuleAlgebra.1.5, EnhancedDerivedSheaves.0.1, EnhancedDerivedSheaves.0.2)
 - [ ] `EnhancedDerivedSheaves.0.4` — §0.4 Coherent derived functors (fp: d6c083c17526; needs: EnhancedDerivedSheaves.0.1, EnhancedDerivedSheaves.0.2, EnhancedDerivedSheaves.0.3, SchemeAndStackFoundations.2.1, SchemeAndStackFoundations.2.2)
 - [ ] `EnhancedDerivedSheaves.E1.1` — §E1.1 Complexes of module sheaves as a dg category (fp: 1d4f72fbe0d4; needs: DGAInfinity.0.1, DGAInfinity.0.2, DGAInfinity.0.3, DGAInfinity.0.4)
@@ -800,8 +777,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `EnhancedDerivedSheaves.E1.8` — §E1.8 Quasicoherent derived sheaves and base change (fp: 3ba7926dbbd3; needs: EnhancedDerivedSheaves.0.1, SchemeAndStackFoundations.0.4, SchemeAndStackFoundations.0.24, SchemeAndStackFoundations.2.6, SchemeAndStackFoundations.2.18)
 - [ ] `EnhancedDerivedSheaves.E1.8.DMA.1` — §E1.8.DMA.1 Affine comparison of module derived tensor (fp: 647b0020091e; needs: DerivedModuleAlgebra.0.2, EnhancedDerivedSheaves.E1.4, EnhancedDerivedSheaves.E1.8, SchemeAndStackFoundations.2.18)
 - [ ] `EnhancedDerivedSheaves.E1.9` — §E1.9 Perfect pushforward with proper support (fp: 13957e08ea47; needs: EnhancedDerivedSheaves.E1.1, EnhancedDerivedSheaves.E1.2, EnhancedDerivedSheaves.E1.3, EnhancedDerivedSheaves.E1.4, SchemeAndStackFoundations.0.9, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.2.1, SchemeAndStackFoundations.2.2, SchemeAndStackFoundations.2.18)
-> Dropped to break a cycle: `EnhancedDerivedSheaves.0.1` needs `EnhancedDerivedSheaves.E1.3`.
-> Dropped to break a cycle: `EnhancedDerivedSheaves.0.2` needs `EnhancedDerivedSheaves.0.1`.
 
 ## EtaleCohomologyFoundations
 - [ ] `EtaleCohomologyFoundations.G.1` — §G.1 Scheme compactification objects (fp: 447b32e92c5b; needs: none)
@@ -862,7 +837,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.6` — §R07.1.6 Homomorphisms and standard examples of p-divisible groups (fp: f3e4bef3a78c; needs: AbelianSchemesAndArithmeticModuli.A4.5, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.5)
 - [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.7` — §R07.1.7 The Cartier dual of a p-divisible group (fp: 607387bca4a1; needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.5, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.6)
 - [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.8` — §R07.1.8 The Tate module of a p-divisible group over a mixed-characteristic base (fp: 5aeb2da3d870; needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.5, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.6, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.7)
-- [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.12` — §R07.1.12 Commutative formal Lie groups, their dimension and p-divisibility (fp: 95409ea8d47b; needs: none)
 - [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P2` — §R07.P2 Crystalline period ring and its structures (fp: bfa3d0e51e65; needs: PadicPeriodRings.3, PadicPeriodRings.4.1)
 - [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P3` — §R07.P3 Fundamental period sequences with continuous sections (fp: 109501fe9d63; needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.8, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P2, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P5, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P5a, FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.24a, NoncommutativeAndEquivariantIwasawa.F.6, PadicPeriodRings.4.3)
 - [ ] `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P4` — §R07.P4 Period fixed fields and dimension bounds (fp: f7572bbd570b; needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.P2, PadicPeriodRings.4.3)
@@ -881,10 +855,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `FormalLaurentPuiseux.L1` — §L1 formal substitutions and coordinate groups (fp: 83d0d03bb900; needs: none)
 - [ ] `FormalLaurentPuiseux.L2` — §L2 continuous derivations and one-forms (fp: 1888622c27c3; needs: none)
 - [ ] `FormalLaurentPuiseux.L3` — §L3 residue, primitives and coefficient duality (fp: 651cf6b3586e; needs: none)
-
-## FunctionFieldArithmetic
-- [ ] `FunctionFieldArithmetic.4.1` — §4.1 Lubin–Tate formal modules (fp: 13723a00863e; needs: AlgebraicCurves.9.1, AlgebraicCurves.9.2, AlgebraicCurves.9.3, ClassFieldTheory.5.1, LubinTateFormalModulesAndQuasiCanonicalLifts.0.1, LubinTateFormalModulesAndQuasiCanonicalLifts.0.2, LubinTateFormalModulesAndQuasiCanonicalLifts.1.1, LubinTateFormalModulesAndQuasiCanonicalLifts.1.2, LubinTateFormalModulesAndQuasiCanonicalLifts.1.3, LubinTateFormalModulesAndQuasiCanonicalLifts.1.4)
-- [ ] `FunctionFieldArithmetic.4.2` — §4.2 Local existence, local Kronecker–Weber and injectivity in equal characteristic (fp: 5788a3a30179; needs: ClassFieldTheory.4.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1, ClassFieldTheory.8.1, FunctionFieldArithmetic.4.1)
 
 ## GeneralAlgebraicKTheory
 - [ ] `GeneralAlgebraicKTheory.1.1` — §1.1 Homotopies from functors (fp: cb84f6cee728; needs: StableHomotopyKTheory.1.1, StableHomotopyKTheory.1.7, StableHomotopyKTheory.1.8, StableHomotopyKTheory.1.9, StableHomotopyKTheory.1.10, StableHomotopyKTheory.1.11, StableHomotopyKTheory.1.12, StableHomotopyKTheory.1.13, StableHomotopyKTheory.1.14, StableHomotopyKTheory.1.15, StableHomotopyKTheory.1.16)
@@ -970,9 +940,11 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.2.3` — §2.2.3 Prove IntegralQuadraticLattice.le_iff_local (fp: bf1cab85e220; needs: GlobalQuadraticForms.5.1, GlobalQuadraticForms.5.5, GlobalQuadraticForms.6.1, GlobalQuadraticForms.6.2, GlobalQuadraticForms.6.3, IntegralLattices.1H, IntegralLattices.1I, IntegralLattices.1L, IntegralLattices.2F, IntegralLattices.2G, IntegralLattices.N0, IntegralLattices.N1, IntegralLattices.4B, IntegralLattices.4E, IntegralLattices.4F, IntegralLattices.4G, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer2, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.Layer4, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.6A, QuadraticFormInvariants.6B, QuadraticFormInvariants.6C, QuadraticFormInvariants.6D, QuadraticFormInvariants.6E, QuadraticFormInvariants.Layer9, SpinRepresentations.2.1, SpinRepresentations.2.2, SpinRepresentations.2.3)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.2.4` — §2.2.4 Prove IntegralQuadraticLattice.mem_iff_local (fp: 32ec4b478067; needs: GlobalQuadraticForms.5.1, GlobalQuadraticForms.5.5, GlobalQuadraticForms.6.1, GlobalQuadraticForms.6.2, GlobalQuadraticForms.6.3, IntegralLattices.1H, IntegralLattices.1I, IntegralLattices.1L, IntegralLattices.2F, IntegralLattices.2G, IntegralLattices.N0, IntegralLattices.N1, IntegralLattices.4B, IntegralLattices.4E, IntegralLattices.4F, IntegralLattices.4G, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer2, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.Layer4, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.6A, QuadraticFormInvariants.6B, QuadraticFormInvariants.6C, QuadraticFormInvariants.6D, QuadraticFormInvariants.6E, QuadraticFormInvariants.Layer9, SpinRepresentations.2.1, SpinRepresentations.2.2, SpinRepresentations.2.3)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.2.5` — §2.2.5 Prove that if R is a DVR with fraction field K and completion R̂ with fraction field K̂, extension… (fp: 8519f6909157; needs: GeometryOfNumbersAndQuadraticArithmetic.2.2)
-- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.4` — §2.4 Genus and proper spinor genus (fp: 795087b36d1a; needs: GeometryOfNumbersAndQuadraticArithmetic.2.2, GeometryOfNumbersAndQuadraticArithmetic.2.2.5, GeometryOfNumbersAndQuadraticArithmetic.2.4.2, GeometryOfNumbersAndQuadraticArithmetic.2.4.3, GlobalQuadraticForms.6.1, GlobalQuadraticForms.6.2, GlobalQuadraticForms.6.3, QuadraticFormInvariants.6A, QuadraticFormInvariants.6B, QuadraticFormInvariants.6C, QuadraticFormInvariants.6D, QuadraticFormInvariants.6E, SpinRepresentations.2.1, SpinRepresentations.2.2, SpinRepresentations.2.3)
-- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.4.2` — §2.4.2 Prove that for a nondyadic nonarchimedean local field and nondegenerate unimodular lattice of rank at… (fp: 33ec6e175040; needs: QuadraticFormInvariants.6A, QuadraticFormInvariants.6B, QuadraticFormInvariants.6C, QuadraticFormInvariants.6D, QuadraticFormInvariants.6E)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.4` — §2.4 Genus and proper spinor genus (fp: 570b42e77239; needs: GeometryOfNumbersAndQuadraticArithmetic.2.2, GeometryOfNumbersAndQuadraticArithmetic.2.2.5, GeometryOfNumbersAndQuadraticArithmetic.2.4.1, GeometryOfNumbersAndQuadraticArithmetic.2.4.2, GeometryOfNumbersAndQuadraticArithmetic.2.4.3, GeometryOfNumbersAndQuadraticArithmetic.2.4.5, GlobalQuadraticForms.6.1, GlobalQuadraticForms.6.2, GlobalQuadraticForms.6.3, QuadraticFormInvariants.6A, QuadraticFormInvariants.6B, QuadraticFormInvariants.6C, QuadraticFormInvariants.6D, QuadraticFormInvariants.6E, SpinRepresentations.2.1, SpinRepresentations.2.2, SpinRepresentations.2.3)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.4.1` — §2.4.1 Define IntegralGenus.localIsometry (fp: 0fe14f02f0cd; needs: GeometryOfNumbersAndQuadraticArithmetic.2.2, GeometryOfNumbersAndQuadraticArithmetic.2.2.5, GlobalQuadraticForms.6.1, GlobalQuadraticForms.6.2, GlobalQuadraticForms.6.3, QuadraticFormInvariants.6A, QuadraticFormInvariants.6B, QuadraticFormInvariants.6C, QuadraticFormInvariants.6D, QuadraticFormInvariants.6E)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.4.2` — §2.4.2 Prove that for a nondyadic nonarchimedean local field and nondegenerate unimodular lattice of rank at… (fp: 8b61cc8d50fa; needs: GeometryOfNumbersAndQuadraticArithmetic.2.4.5, QuadraticFormInvariants.6A, QuadraticFormInvariants.6B, QuadraticFormInvariants.6C, QuadraticFormInvariants.6D, QuadraticFormInvariants.6E)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.4.3` — §2.4.3 Prove that local spinor norms of an adelic proper isometry assemble to an idele square class (fp: 70d725f3eaf5; needs: GeometryOfNumbersAndQuadraticArithmetic.2.4.2)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.4.5` — §2.4.5 Define ProperSpinorGenus.orbit (fp: 927e43c8d8e6; needs: GeometryOfNumbersAndQuadraticArithmetic.2.4.1, SpinRepresentations.2.1, SpinRepresentations.2.2, SpinRepresentations.2.3)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.4.6` — §2.4.6 Prove that every integral stabilizer has an element of determinant −1, and that an ordinary genus is… (fp: e2aeaaf9a689; needs: GeometryOfNumbersAndQuadraticArithmetic.2.2, GeometryOfNumbersAndQuadraticArithmetic.2.4)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.5.2` — §2.5.2 Prove HermitianLatticeInvariants.exists_of_primary (fp: dac99443491d; needs: none)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.5.3` — §2.5.3 Prove that for exponents a_i and m≥1, dimension over the residue field of π^[m−1]M/π^m M is #{i:a_i≥m} (fp: 8b82bf0fc71a; needs: GeometryOfNumbersAndQuadraticArithmetic.2.5.2)
@@ -983,28 +955,32 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.7.1` — §2.7.1 Define IntegralHermitianLattice.ofCarrier (fp: 6dd21d803cf4; needs: none)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.7.2` — §2.7.2 Construct IntegralHermitianLattice.dual (fp: 76db407c2401; needs: GeometryOfNumbersAndQuadraticArithmetic.2.2.5, GeometryOfNumbersAndQuadraticArithmetic.2.7)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.7.3` — §2.7.3 Construct HermitianLatticeInvariants.ofDualQuotient (fp: 748ac4662675; needs: GeometryOfNumbersAndQuadraticArithmetic.2.5.2, GeometryOfNumbersAndQuadraticArithmetic.2.5.4, GeometryOfNumbersAndQuadraticArithmetic.2.5.5, GeometryOfNumbersAndQuadraticArithmetic.2.5.6, GeometryOfNumbersAndQuadraticArithmetic.2.7)
-- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.9` — §2.9 Signed hermitian forms over a local field of odd residue characteristic (fp: 6bb9f1a7e698; needs: GeometryOfNumbersAndQuadraticArithmetic.2.1.2, GeometryOfNumbersAndQuadraticArithmetic.2.7, GeometryOfNumbersAndQuadraticArithmetic.2.9.1, GeometryOfNumbersAndQuadraticArithmetic.2.9.4, GeometryOfNumbersAndQuadraticArithmetic.2.9.5, GeometryOfNumbersAndQuadraticArithmetic.2.9.7, GeometryOfNumbersAndQuadraticArithmetic.2.9.8, QuadraticFormInvariants.Layer4, QuadraticFormInvariants.Layer9)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.9` — §2.9 Signed hermitian forms over a local field of odd residue characteristic (fp: 124ac35105a6; needs: GeometryOfNumbersAndQuadraticArithmetic.2.1.2, GeometryOfNumbersAndQuadraticArithmetic.2.7, GeometryOfNumbersAndQuadraticArithmetic.2.9.1, GeometryOfNumbersAndQuadraticArithmetic.2.9.3, GeometryOfNumbersAndQuadraticArithmetic.2.9.4, GeometryOfNumbersAndQuadraticArithmetic.2.9.5, GeometryOfNumbersAndQuadraticArithmetic.2.9.6, GeometryOfNumbersAndQuadraticArithmetic.2.9.7, GeometryOfNumbersAndQuadraticArithmetic.2.9.8, QuadraticFormInvariants.Layer4, QuadraticFormInvariants.Layer9)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.9.1` — §2.9.1 Prove that for a quadratic extension F/F0 of nonarchimedean local fields of odd residue… (fp: a7c83291b32e; needs: GeometryOfNumbersAndQuadraticArithmetic.2.7)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.9.2` — §2.9.2 Prove that the determinant of a nondegenerate ε-hermitian field space is a well-defined class modulo… (fp: 1a8eedc2b4d3; needs: GeometryOfNumbersAndQuadraticArithmetic.2.1.2, GeometryOfNumbersAndQuadraticArithmetic.2.7, GeometryOfNumbersAndQuadraticArithmetic.2.9.1)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.9.3` — §2.9.3 Construct signedHermitianTwist (fp: 10041c152194; needs: GeometryOfNumbersAndQuadraticArithmetic.2.7)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.9.4` — §2.9.4 Prove that the exact-category Witt quotient for finite signed-hermitian vector spaces identifies with… (fp: 9fb636942604; needs: GeometryOfNumbersAndQuadraticArithmetic.2.9.1, QuadraticFormInvariants.Layer4)
-- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.9.5` — §2.9.5 Prove that for γ≠0 with involution[γ]=ηγ, scalar twisting induces an additive equivalence… (fp: 8bcc5f5e88ee; needs: GeometryOfNumbersAndQuadraticArithmetic.2.9.4)
-- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.9.7` — §2.9.7 Prove that for a self-dual extension E=F[β] with involution β↦−β, the image of the signed Witt… (fp: f1af6437db39; needs: GeometryOfNumbersAndQuadraticArithmetic.2.9.5)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.9.5` — §2.9.5 Prove that for γ≠0 with involution[γ]=ηγ, scalar twisting induces an additive equivalence… (fp: 57b2d69d4f51; needs: GeometryOfNumbersAndQuadraticArithmetic.2.9.3, GeometryOfNumbersAndQuadraticArithmetic.2.9.4)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.9.6` — §2.9.6 Construct signedHermitianTransfer (fp: 855f94af3947; needs: GeometryOfNumbersAndQuadraticArithmetic.2.9.4, QuadraticFormInvariants.Layer9)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.9.7` — §2.9.7 Prove that for a self-dual extension E=F[β] with involution β↦−β, the image of the signed Witt… (fp: 595ba692bd5e; needs: GeometryOfNumbersAndQuadraticArithmetic.2.9.5, GeometryOfNumbersAndQuadraticArithmetic.2.9.6)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.2.9.8` — §2.9.8 Prove that for the self-dual extension, transfer sends the unique maximal anisotropic Witt class to… (fp: d18df610564a; needs: GeometryOfNumbersAndQuadraticArithmetic.2.9.7)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.1` — §3.1 Hermitian representation counts over finite fields (fp: c4acc4c032a9; needs: none)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.1.3` — §3.1.3 Prove finite_hermitian_isometry_formula (fp: 738337b78be4; needs: GeometryOfNumbersAndQuadraticArithmetic.3.1)
-- [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.2` — §3.2 Local densities and Siegel polynomials (fp: 7af7da2bdcca; needs: GeometryOfNumbersAndQuadraticArithmetic.2.7, GeometryOfNumbersAndQuadraticArithmetic.3.1, GeometryOfNumbersAndQuadraticArithmetic.3.2.3, GeometryOfNumbersAndQuadraticArithmetic.3.2.4)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.2` — §3.2 Local densities and Siegel polynomials (fp: 4bea434d06e8; needs: GeometryOfNumbersAndQuadraticArithmetic.2.7, GeometryOfNumbersAndQuadraticArithmetic.3.1, GeometryOfNumbersAndQuadraticArithmetic.3.2.3, GeometryOfNumbersAndQuadraticArithmetic.3.2.4, GeometryOfNumbersAndQuadraticArithmetic.3.2.5)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.2.1` — §3.2.1 Define normalizedHermitianCount (fp: 4b865b26e990; needs: GeometryOfNumbersAndQuadraticArithmetic.2.7, GeometryOfNumbersAndQuadraticArithmetic.3.1)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.2.2` — §3.2.2 Construct hermitianLocalDensity (fp: 5a35e93b9dfa; needs: GeometryOfNumbersAndQuadraticArithmetic.3.2, GeometryOfNumbersAndQuadraticArithmetic.3.2.3)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.2.3` — §3.2.3 Prove that for complete discrete valuation fields in the stated unramified hermitian setting, if the… (fp: 6c89de45a1d7; needs: GeometryOfNumbersAndQuadraticArithmetic.3.1)
-- [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.2.4` — §3.2.4 Construct normalizedSiegelPolynomial (fp: 3436096713e5; needs: GeometryOfNumbersAndQuadraticArithmetic.2.7, GeometryOfNumbersAndQuadraticArithmetic.3.1)
-- [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.3` — §3.3 Finite stabilizers, genus classes and mass (fp: 6f80cd52d998; needs: AnalyticNumberTheoryPartI.2.7, DifferentialGeometry.12.1, DifferentialGeometry.12.4, GeometryOfNumbersAndQuadraticArithmetic.2.1, GeometryOfNumbersAndQuadraticArithmetic.2.4, GeometryOfNumbersAndQuadraticArithmetic.2.4.6, GeometryOfNumbersAndQuadraticArithmetic.3.3.1, GeometryOfNumbersAndQuadraticArithmetic.3.3.2, GeometryOfNumbersAndQuadraticArithmetic.3.3.3, GeometryOfNumbersAndQuadraticArithmetic.3.3.4, GeometryOfNumbersAndQuadraticArithmetic.3.3.6, IntegralLattices.2G, IntegralLattices.7E, LFunctions.0.1, LFunctions.3.1, LFunctions.3.2, LFunctions.3.3, LFunctions.3.4, LFunctions.3.5, LFunctions.3.6, LFunctions.3.7, LFunctions.3.8, LFunctions.5.1, LFunctions.5.2, LFunctions.5.3, LFunctions.5.4, LFunctions.5.5, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer2, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.6A, QuadraticFormInvariants.6B, QuadraticFormInvariants.6C, QuadraticFormInvariants.6D, QuadraticFormInvariants.6E, ReductiveGroups.9B, ReductiveGroups.9B.6)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.2.4` — §3.2.4 Construct normalizedSiegelPolynomial (fp: d7b06cc032e0; needs: GeometryOfNumbersAndQuadraticArithmetic.2.7, GeometryOfNumbersAndQuadraticArithmetic.3.1, GeometryOfNumbersAndQuadraticArithmetic.3.2.5)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.2.5` — §3.2.5 Define choYamauchiWeight (fp: 3ec0a01d3d05; needs: none)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.3` — §3.3 Finite stabilizers, genus classes and mass (fp: ee9d1802a716; needs: AnalyticNumberTheoryPartI.2.7, DifferentialGeometry.12.1, DifferentialGeometry.12.4, GeometryOfNumbersAndQuadraticArithmetic.2.1, GeometryOfNumbersAndQuadraticArithmetic.2.4, GeometryOfNumbersAndQuadraticArithmetic.2.4.6, GeometryOfNumbersAndQuadraticArithmetic.3.3.1, GeometryOfNumbersAndQuadraticArithmetic.3.3.2, GeometryOfNumbersAndQuadraticArithmetic.3.3.3, GeometryOfNumbersAndQuadraticArithmetic.3.3.4, GeometryOfNumbersAndQuadraticArithmetic.3.3.6, IntegralLattices.2G, IntegralLattices.7E, LFunctions.0.1, LFunctions.3.1, LFunctions.3.2, LFunctions.3.3, LFunctions.3.4, LFunctions.3.5, LFunctions.3.6, LFunctions.3.7, LFunctions.3.8, LFunctions.5.1, LFunctions.5.2, LFunctions.5.3, LFunctions.5.4, LFunctions.5.5, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer2, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.6A, QuadraticFormInvariants.6B, QuadraticFormInvariants.6C, QuadraticFormInvariants.6D, QuadraticFormInvariants.6E, ReductiveGroups.9B, ReductiveGroups.9B.6)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.3.1` — §3.3.1 Prove that the integral isometry group of a totally positive number-field quadratic lattice is… (fp: 597262e575b7; needs: none)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.3.2` — §3.3.2 Prove that the integral-isometry class set of a fixed totally positive quadratic genus over a number… (fp: 4426655b24ea; needs: GeometryOfNumbersAndQuadraticArithmetic.2.4, IntegralLattices.2G)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.3.3` — §3.3.3 Define genusMass (fp: e04ed8748b32; needs: GeometryOfNumbersAndQuadraticArithmetic.3.3.1, GeometryOfNumbersAndQuadraticArithmetic.3.3.2)
-- [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.3.4` — §3.3.4 Let q be totally positive over a totally real number field, G=SO[q], and K_f the integral stabilizer… (fp: 7a82c902f26d; needs: none)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.3.4` — §3.3.4 Let q be totally positive over a totally real number field, G=SO[q], and K_f the integral stabilizer… (fp: 3e95a7108623; needs: GeometryOfNumbersAndQuadraticArithmetic.3.3.3)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.3.3.6` — §3.3.6 Prove that in positive rank, for the genus of a totally positive lattice over a number ring, the sum… (fp: 9a992cee9518; needs: GeometryOfNumbersAndQuadraticArithmetic.3.3.1, GeometryOfNumbersAndQuadraticArithmetic.3.3.3, QuadraticFormInvariants.Layer1)
-- [ ] `GeometryOfNumbersAndQuadraticArithmetic.4.4` — §4.4 Packing, covering and transference (serves: AdelicUnitaryGroupsAndAlgebraicModularForms; fp: 2460e7f1d62e; needs: GeometryOfNumbersAndQuadraticArithmetic.4.4.5, GeometryOfNumbersAndQuadraticArithmetic.4.4.6, GeometryOfNumbersAndQuadraticArithmetic.4.4.7, GeometryOfNumbersAndQuadraticArithmetic.4.4.8, GeometryOfNumbersAndQuadraticArithmetic.4.4.9, GeometryOfNumbersAndQuadraticArithmetic.4.4.10, GeometryOfNumbersAndQuadraticArithmetic.4.4.11, GeometryOfNumbersAndQuadraticArithmetic.4.4.13, SuccessiveMinima.1.5, SuccessiveMinima.1.8, SuccessiveMinima.1.10)
-- [ ] `GeometryOfNumbersAndQuadraticArithmetic.4.4.5` — §4.4.5 Prove that for a full discrete lattice and s>0, the Gaussian and every polynomial-weighted Gaussian… (fp: d8d1fc15b9c1; needs: none)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.4.4` — §4.4 Packing, covering and transference (serves: AdelicUnitaryGroupsAndAlgebraicModularForms; fp: ac152192abf1; needs: GeometryOfNumbersAndQuadraticArithmetic.4.4.4, GeometryOfNumbersAndQuadraticArithmetic.4.4.5, GeometryOfNumbersAndQuadraticArithmetic.4.4.6, GeometryOfNumbersAndQuadraticArithmetic.4.4.7, GeometryOfNumbersAndQuadraticArithmetic.4.4.8, GeometryOfNumbersAndQuadraticArithmetic.4.4.9, GeometryOfNumbersAndQuadraticArithmetic.4.4.10, GeometryOfNumbersAndQuadraticArithmetic.4.4.11, GeometryOfNumbersAndQuadraticArithmetic.4.4.13, SuccessiveMinima.1.5, SuccessiveMinima.1.8, SuccessiveMinima.1.10)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.4.4.4` — §4.4.4 Define latticeGaussianSum (fp: c36226bd0f59; needs: none)
+- [ ] `GeometryOfNumbersAndQuadraticArithmetic.4.4.5` — §4.4.5 Prove that for a full discrete lattice and s>0, the Gaussian and every polynomial-weighted Gaussian… (fp: 7068d479c904; needs: GeometryOfNumbersAndQuadraticArithmetic.4.4.4)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.4.4.6` — §4.4.6 Prove ρ_s[L+u]=covol[L]^[-1]s^n Σ_{y∈L*}ρ_[1/s][y] exp[2πi] (fp: 274600fae0f8; needs: GeometryOfNumbersAndQuadraticArithmetic.4.4.5)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.4.4.7` — §4.4.7 Prove gaussian_shift_le (fp: 467036fbd40e; needs: GeometryOfNumbersAndQuadraticArithmetic.4.4.6)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.4.4.8` — §4.4.8 Prove gaussian_scale_le (fp: ef2dffec1e7d; needs: GeometryOfNumbersAndQuadraticArithmetic.4.4.6, GeometryOfNumbersAndQuadraticArithmetic.4.4.7)
@@ -1012,12 +988,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.4.4.10` — §4.4.10 Prove that for n≥1, if λ₁[L]>√n, put R=ρ_1[L\{0}] (fp: 88fb1ff5cdeb; needs: GeometryOfNumbersAndQuadraticArithmetic.4.4.9)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.4.4.11` — §4.4.11 Prove that for every u, |ρ_1[L*+u]-covol[L]|≤covol[L]R, where R=ρ_1[L\{0}] (fp: 0fb41e5f5b53; needs: GeometryOfNumbersAndQuadraticArithmetic.4.4.6)
 - [ ] `GeometryOfNumbersAndQuadraticArithmetic.4.4.13` — §4.4.13 Prove euclidean_dual_transference_upper (fp: 086fa8f699cf; needs: SuccessiveMinima.1.8)
-> Dropped to break a cycle: `GeometryOfNumbersAndQuadraticArithmetic.2.4.2` needs `GeometryOfNumbersAndQuadraticArithmetic.2.4`.
-> Dropped to break a cycle: `GeometryOfNumbersAndQuadraticArithmetic.2.9.5` needs `GeometryOfNumbersAndQuadraticArithmetic.2.9`.
-> Dropped to break a cycle: `GeometryOfNumbersAndQuadraticArithmetic.2.9.7` needs `GeometryOfNumbersAndQuadraticArithmetic.2.9`.
-> Dropped to break a cycle: `GeometryOfNumbersAndQuadraticArithmetic.3.2.4` needs `GeometryOfNumbersAndQuadraticArithmetic.3.2`.
-> Dropped to break a cycle: `GeometryOfNumbersAndQuadraticArithmetic.3.3.4` needs `GeometryOfNumbersAndQuadraticArithmetic.3.3`.
-> Dropped to break a cycle: `GeometryOfNumbersAndQuadraticArithmetic.4.4.5` needs `GeometryOfNumbersAndQuadraticArithmetic.4.4`.
 
 ## GlobalHolomorphicFunctions
 - [ ] `GlobalHolomorphicFunctions.0.1` — §0.1 Wirtinger operators (fp: 1f7a9e5b6a75; needs: none)
@@ -1186,14 +1156,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `LogicAndDefinabilityInNumberTheory.2.7` — §2.7 Measures attached to gauge forms (fp: 64a4242d895e; needs: SchemeAndStackFoundations.2.20)
 - [ ] `LogicAndDefinabilityInNumberTheory.2.12` — §2.12 Fubini for relative top forms (fp: 0ec89f8af51b; needs: SchemeAndStackFoundations.2.20)
 
-## LubinTateFormalModulesAndQuasiCanonicalLifts
-- [ ] `LubinTateFormalModulesAndQuasiCanonicalLifts.0.1` — §0.1 One-dimensional formal modules (fp: d6517157bc1e; needs: none)
-- [ ] `LubinTateFormalModulesAndQuasiCanonicalLifts.0.2` — §0.2 The module of adic points (fp: 885b37fe8b55; needs: FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.12, LubinTateFormalModulesAndQuasiCanonicalLifts.0.1)
-- [ ] `LubinTateFormalModulesAndQuasiCanonicalLifts.1.1` — §1.1 Lubin–Tate series and polynomials (fp: c415234ed9c7; needs: none)
-- [ ] `LubinTateFormalModulesAndQuasiCanonicalLifts.1.2` — §1.2 Lubin–Tate interpolation (fp: dd0de9ad9245; needs: LubinTateFormalModulesAndQuasiCanonicalLifts.1.1)
-- [ ] `LubinTateFormalModulesAndQuasiCanonicalLifts.1.3` — §1.3 The Lubin–Tate formal module (fp: cd8f49ade70f; needs: LubinTateFormalModulesAndQuasiCanonicalLifts.0.1, LubinTateFormalModulesAndQuasiCanonicalLifts.1.1, LubinTateFormalModulesAndQuasiCanonicalLifts.1.2)
-- [ ] `LubinTateFormalModulesAndQuasiCanonicalLifts.1.4` — §1.4 Coordinate independence (fp: 30d9f3d3bd75; needs: LubinTateFormalModulesAndQuasiCanonicalLifts.0.2, LubinTateFormalModulesAndQuasiCanonicalLifts.1.3)
-
 ## MassFormula
 - [ ] `MassFormula.2.1` — §2.1 The index of an image lattice (fp: cf535bd7876f; needs: none)
 - [ ] `MassFormula.2.2` — §2.2 The scaling law (fp: 25ca9c6b742b; needs: none)
@@ -1333,7 +1295,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `PadicPeriodRings.0.2` — §0.2 Inflation–restriction and finite descent for topological coefficients (fp: 349834fba249; needs: PerfectoidTowers.P9.0, ProfiniteCohomology.3.1, ProfiniteCohomology.3.2, ProfiniteCohomology.3.3, ProfiniteCohomology.3.4, ProfiniteCohomology.5.1, ProfiniteCohomology.5.2, ProfiniteCohomology.5.3, ProfiniteCohomology.5.4, ProfiniteCohomology.5.5)
 - [ ] `PadicPeriodRings.1.1` — §1.1 The Galois action on ℂ_p (serves: CrystallineRepresentationsAndKisinModules; fp: 524253731d43; needs: none)
 - [ ] `PadicPeriodRings.1.2` — §1.2 Ax–Sen–Tate fixed points (serves: CrystallineRepresentationsAndKisinModules; fp: 3e508c13926e; needs: PadicPeriodRings.1.1)
-- [ ] `PadicPeriodRings.1.3` — §1.3 Normalized cyclotomic traces and almost trace surjectivity (fp: 1f935b3b63ef; needs: ClassFieldTheory.7.1, PadicPeriodRings.1.1, PadicPeriodRings.1.2, RamificationOfCompleteDiscretelyValuedFields.4a.1)
+- [ ] `PadicPeriodRings.1.3` — §1.3 Normalized cyclotomic traces and almost trace surjectivity (fp: 5fe8ca12ae15; needs: ClassFieldTheory.7.1, PadicPeriodRings.1.1, PadicPeriodRings.1.2, RamificationOfCompleteDiscretelyValuedFields.4a.1)
 - [ ] `PadicPeriodRings.1.4` — §1.4 Tate cohomology and the cyclotomic Banach calculation (fp: 3445f2b711a7; needs: PadicPeriodRings.0.1, PadicPeriodRings.0.2, PadicPeriodRings.1.1, PadicPeriodRings.1.2, PadicPeriodRings.1.3, PerfectoidTowers.P9.0)
 - [ ] `PadicPeriodRings.1.5` — §1.5 The topological de Rham period rings (serves: CrystallineRepresentationsAndKisinModules; fp: a786b546777d; needs: PadicPeriodRings.1.1, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.16, PerfectoidSpaces.P1.17, PerfectoidSpaces.P1.18)
 - [ ] `PadicPeriodRings.2` — §2 Tate–Sen over a general p-adic field (fp: 7905553040c5; needs: ClassFieldTheory.7.1, PadicPeriodRings.0.1, PadicPeriodRings.0.2, PadicPeriodRings.1.1, PadicPeriodRings.1.2, PadicPeriodRings.1.3, PadicPeriodRings.1.4, PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.11, PerfectoidSpaces.P1.31, PerfectoidSpaces.P3.7, PerfectoidSpaces.P3.12, PerfectoidTowers.P9.0, RamificationOfCompleteDiscretelyValuedFields.3a.1, RamificationOfCompleteDiscretelyValuedFields.3a.2, RamificationOfCompleteDiscretelyValuedFields.3a.3, RamificationOfCompleteDiscretelyValuedFields.4a.1, RamificationOfCompleteDiscretelyValuedFields.4a.2, RamificationOfCompleteDiscretelyValuedFields.4a.3)
@@ -1342,7 +1304,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `PadicPeriodRings.4.1` — §4.1 Period carriers and their structure maps (serves: CrystallineRepresentationsAndKisinModules; fp: 1bbd25db881b; needs: PadicPeriodRings.1.1, PadicPeriodRings.1.5, PadicPeriodRings.2, PadicPeriodRings.3, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.11, PerfectoidSpaces.P1.16, PerfectoidSpaces.P1.17, PerfectoidSpaces.P1.18)
 - [ ] `PadicPeriodRings.4.2` — §4.2 The general-base invariant functors (serves: CrystallineRepresentationsAndKisinModules, AbelianSchemesWithThetaStructuresAndTheirCohomology; fp: 2f8d6ad16bb7; needs: PadicPeriodRings.4.1, PerfectoidTowers.P9.0)
 - [ ] `PadicPeriodRings.4.3` — §4.3 Fixed fields, regularity and the fundamental period identity (serves: CrystallineRepresentationsAndKisinModules, AbelianSchemesWithThetaStructuresAndTheirCohomology; fp: c62b0e35f64d; needs: PadicPeriodRings.0.2, PadicPeriodRings.1.4, PadicPeriodRings.2, PadicPeriodRings.3, PadicPeriodRings.4.1, PadicPeriodRings.4.2, PerfectoidTowers.P9.0)
-> Dropped to break a cycle: `PadicPeriodRings.1.3` needs `PadicPeriodRings.2`.
 
 ## PerfectoidSpaces
 - [ ] `PerfectoidSpaces.P0.1` — §P0.1 basic setup (fp: 5fd02579af2c; needs: none)
@@ -1371,7 +1332,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `PerfectoidSpaces.P0.26` — §P0.26 tight ideals and henselian pairs (fp: dc205ef4addb; needs: PerfectoidSpaces.P0.8, PerfectoidSpaces.P0.10, PerfectoidSpaces.P0.11)
 - [ ] `PerfectoidSpaces.P0.27` — §P0.27 almost finite projective modules over complete algebras (fp: 4bafc97b5320; needs: PerfectoidSpaces.P0.5, PerfectoidSpaces.P0.6, PerfectoidSpaces.P0.10, PerfectoidSpaces.P0.11, PerfectoidSpaces.P0.26)
 - [ ] `PerfectoidSpaces.P0.28` — §P0.28 finite étale lifting modulo a tight ideal (fp: cdf6f1101bca; needs: PerfectoidSpaces.P0.14, PerfectoidSpaces.P0.24, PerfectoidSpaces.P0.26, PerfectoidSpaces.P0.27)
-- [ ] `PerfectoidSpaces.P0.29` — §P0.29 almost sheaves and almost cohomology (fp: 6a7c94bb1bbc; needs: PerfectoidSpaces.P0.5, PerfectoidSpaces.P0.16)
 - [ ] `PerfectoidSpaces.P1.1` — §P1.1 perfectoid Tate rings, perfectoid algebras and perfectoid Tate pairs (fp: 97d1be755e62; needs: none)
 - [ ] `PerfectoidSpaces.P1.2` — §P1.2 characteristic p: perfectoid equals perfect complete Tate (fp: eef2327bf319; needs: AdicEtaleGeometry.A1.0.2, PerfectoidSpaces.P1.1)
 - [ ] `PerfectoidSpaces.P1.3` — §P1.3 pseudo-uniformizers with compatible p-power roots and the spectral gauge (fp: 93113215c4d8; needs: PerfectoidSpaces.P1.1)
@@ -1383,9 +1343,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `PerfectoidSpaces.P1.9` — §P1.9 the almost setup of a perfectoid Tate ring (fp: 53f63acf638c; needs: PerfectoidSpaces.P0.1, PerfectoidSpaces.P0.2, PerfectoidSpaces.P0.5, PerfectoidSpaces.P0.6, PerfectoidSpaces.P1.3, PerfectoidSpaces.P1.4)
 - [ ] `PerfectoidSpaces.P1.10` — §P1.10 perfectoid fields (fp: 8f1cc4fd060a; needs: PerfectoidSpaces.P1.1)
 - [ ] `PerfectoidSpaces.P1.11` — §P1.11 characterisation of perfectoid fields (fp: e9156d4f002f; needs: PerfectoidSpaces.P1.10)
-- [ ] `PerfectoidSpaces.P1.12` — §P1.12 Gelfand spectrum of a Banach ring (fp: 0621ed92306a; needs: AdicSpacesPartIII.R3.9)
-- [ ] `PerfectoidSpaces.P1.13` — §P1.13 uniform Banach fields over a nondiscretely valued field (fp: 0c8942b76e7d; needs: PerfectoidSpaces.P1.12)
-- [ ] `PerfectoidSpaces.P1.14` — §P1.14 a perfectoid Tate ring that is a field is a perfectoid field (fp: cc484413c1cf; needs: PerfectoidSpaces.P1.5, PerfectoidSpaces.P1.13)
 - [ ] `PerfectoidSpaces.P1.15` — §P1.15 the tilt of a perfectoid field (fp: f9d8093d6ff5; needs: PerfectoidSpaces.P1.4, PerfectoidSpaces.P1.5, PerfectoidSpaces.P1.8)
 - [ ] `PerfectoidSpaces.P1.16` — §P1.16 primitive elements and ideals of degree one (fp: 6bad4afbaf06; needs: PerfectoidSpaces.P1.2)
 - [ ] `PerfectoidSpaces.P1.17` — §P1.17 ECD's θ is Mathlib's fontaineTheta (fp: 7cf568e724d5; needs: PerfectoidSpaces.P1.8)
@@ -1393,38 +1350,13 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `PerfectoidSpaces.P1.19` — §P1.19 the untilt along a primitive ideal (fp: 113e36fd64a6; needs: PerfectoidSpaces.P1.16)
 - [ ] `PerfectoidSpaces.P1.20` — §P1.20 the untilt is a perfectoid Tate pair with tilt (fp: 5d8905f81206; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.19)
 - [ ] `PerfectoidSpaces.P1.21` — §P1.21 untilts are classified by primitive ideals (fp: 0ba4068fc620; needs: PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.18, PerfectoidSpaces.P1.19, PerfectoidSpaces.P1.20)
-- [ ] `PerfectoidSpaces.P1.22` — §P1.22 marked untilts (fp: 9fe689f85a52; needs: PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.19, PerfectoidSpaces.P1.21)
-- [ ] `PerfectoidSpaces.P1.23` — §P1.23 strict inclusions under tilting (fp: b2a181872167; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.3, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.7)
-- [ ] `PerfectoidSpaces.P1.24` — §P1.24 integral perfectoid rings (fp: 9e5bf7055771; needs: none)
-- [ ] `PerfectoidSpaces.P1.25` — §P1.25 perfectoid Tate rings and integral perfectoid rings (fp: e378abf1a759; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.24)
-- [ ] `PerfectoidSpaces.P1.26` — §P1.26 flat deformation of perfectoid algebras modulo ϖ (fp: 3afa95c263be; needs: PerfectoidSpaces.P0.16, PerfectoidSpaces.P0.19, PerfectoidSpaces.P0.20, PerfectoidSpaces.P0.22)
 - [ ] `PerfectoidSpaces.P1.27` — §P1.27 the tilting equivalence (fp: cd73089f9926; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.19, PerfectoidSpaces.P1.20, PerfectoidSpaces.P1.21)
-- [ ] `PerfectoidSpaces.P1.28` — §P1.28 the equivalence through the mod-ϖ category (fp: eb00262f3d7b; needs: PerfectoidSpaces.P0.6, PerfectoidSpaces.P0.8, PerfectoidSpaces.P0.16, PerfectoidSpaces.P0.22, PerfectoidSpaces.P1.9, PerfectoidSpaces.P1.26)
 - [ ] `PerfectoidSpaces.P1.29` — §P1.29 completed filtered colimits (fp: 6293f54e8dec; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.3, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.27)
 - [ ] `PerfectoidSpaces.P1.30` — §P1.30 perfected Tate algebras (fp: 3141d71ade7c; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.5, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.29)
 - [ ] `PerfectoidSpaces.P1.31` — §P1.31 the completed cyclotomic field (fp: 2b7a156dca9f; needs: PerfectoidSpaces.P1.11, PerfectoidSpaces.P1.15, PerfectoidSpaces.P1.19)
-- [ ] `PerfectoidSpaces.P1.32` — §P1.32 perfectoidness (fp: 32e00cde356c; needs: AdicEtaleGeometry.A1.0.0, AdicEtaleGeometry.A4.3, AdicEtaleGeometry.A4.5)
-- [ ] `PerfectoidSpaces.P1.32a` — §P1.32a examples and non-examples (fp: 512b568c4533; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.2, PerfectoidSpaces.P1.15, PerfectoidSpaces.P1.30, PerfectoidSpaces.P1.31)
-- [ ] `PerfectoidSpaces.P1.33` — §P1.33 compatibility with AdicSpaces' perfect field F and A_inf (fp: a27ab55ab0d5; needs: PerfectoidSpaces.P1.2, PerfectoidSpaces.P1.4, PerfectoidSpaces.P1.11, PerfectoidSpaces.P1.21)
 - [ ] `PerfectoidSpaces.P2.1` — §P2.1 the tilting map on adic spectra (fp: 61719ca688f8; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.4, PerfectoidSpaces.P1.5, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.18, PerfectoidSpaces.P1.30)
 - [ ] `PerfectoidSpaces.P2.2` — §P2.2 the tilting homeomorphism (fp: 40498b339097; needs: PerfectoidSpaces.P0.2, PerfectoidSpaces.P0.5, PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.2, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.9, PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.18, PerfectoidSpaces.P1.27, PerfectoidSpaces.P2.1)
 - [ ] `PerfectoidSpaces.P2.3` — §P2.3 rational localisation of perfectoid affinoids (fp: 20e720b283fa; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.27, PerfectoidSpaces.P2.1, PerfectoidSpaces.P2.2)
-- [ ] `PerfectoidSpaces.P2.4` — §P2.4 the presheaf of perfectoid pairs on rational subsets (fp: 971ac1078ebb; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.5, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.9, PerfectoidSpaces.P1.18, PerfectoidSpaces.P2.1, PerfectoidSpaces.P2.2, PerfectoidSpaces.P2.3)
-- [ ] `PerfectoidSpaces.P2.5` — §P2.5 completed residue fields (fp: d649c3bd8df2; needs: PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.15, PerfectoidSpaces.P1.27, PerfectoidSpaces.P2.1, PerfectoidSpaces.P2.2, PerfectoidSpaces.P2.3, PerfectoidSpaces.P2.4)
-- [ ] `PerfectoidSpaces.P2.6` — §P2.6 stable uniformity and sheafiness (fp: a05e65529e1a; needs: AdicSpacesPartIII.R3.1)
-- [ ] `PerfectoidSpaces.P2.7` — §P2.7 almost acyclicity of O⁺ on rational coverings (fp: 93755aae0606; needs: AdicSpacesPartIII.R3.1, PerfectoidSpaces.P0.1, PerfectoidSpaces.P0.5, PerfectoidSpaces.P0.16, PerfectoidSpaces.P0.29, PerfectoidSpaces.P1.2, PerfectoidSpaces.P1.9, PerfectoidSpaces.P2.2, PerfectoidSpaces.P2.4, PerfectoidSpaces.P2.6)
-- [ ] `PerfectoidSpaces.P2.8` — §P2.8 the sheaf theorem (fp: d4e86a8d2b6f; needs: AdicSpacesPartII.R0.9, AdicSpacesPartII.R0.19.5, PerfectoidSpaces.P0.5, PerfectoidSpaces.P0.29, PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.2, PerfectoidSpaces.P1.9, PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.29, PerfectoidSpaces.P2.3, PerfectoidSpaces.P2.4, PerfectoidSpaces.P2.6, PerfectoidSpaces.P2.7)
-- [ ] `PerfectoidSpaces.P2.9` — §P2.9 affinoid perfectoid spaces (fp: 3b72a4f3288b; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P2.6, PerfectoidSpaces.P2.8)
-- [ ] `PerfectoidSpaces.P2.10` — §P2.10 perfectoid spaces (fp: 3b9b959f7942; needs: AdicSpacesPartII.R0.2, AdicSpacesPartII.R0.6, PerfectoidSpaces.P1.2, PerfectoidSpaces.P2.9)
-- [ ] `PerfectoidSpaces.P2.11` — §P2.11 the glued tilt (fp: be0debe0bb04; needs: PerfectoidSpaces.P1.5, PerfectoidSpaces.P1.6, PerfectoidSpaces.P2.1, PerfectoidSpaces.P2.2, PerfectoidSpaces.P2.3, PerfectoidSpaces.P2.4, PerfectoidSpaces.P2.9, PerfectoidSpaces.P2.10)
-- [ ] `PerfectoidSpaces.P2.12` — §P2.12 the tilting equivalence of perfectoid spaces (fp: 53cbb620f983; needs: PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.19, PerfectoidSpaces.P1.27, PerfectoidSpaces.P2.3, PerfectoidSpaces.P2.9, PerfectoidSpaces.P2.11)
-- [ ] `PerfectoidSpaces.P2.13` — §P2.13 completed tensor products of perfectoid pairs (fp: 0070b95947d9; needs: AdicSpacesPartII.R0.1, AdicSpacesPartII.R0.3, AdicSpacesPartII.R0.4, PerfectoidSpaces.P0.5, PerfectoidSpaces.P0.16, PerfectoidSpaces.P1.2, PerfectoidSpaces.P1.3, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.9, PerfectoidSpaces.P1.27, PerfectoidSpaces.P2.2)
-- [ ] `PerfectoidSpaces.P2.14` — §P2.14 the uniform completed tensor product over an arbitrary Tate ring (fp: 951bd0d9e8e4; needs: AdicSpacesPartII.R0.4, PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.5, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.19, PerfectoidSpaces.P1.30, PerfectoidSpaces.P2.13)
-- [ ] `PerfectoidSpaces.P2.15` — §P2.15 affinoid perfectoid fibre products (fp: 8d25de81378d; needs: AdicEtaleGeometry.A0.1, AdicSpacesPartII.R0.1, AdicSpacesPartII.R0.3, AdicSpacesPartII.R0.7, PerfectoidSpaces.P2.3, PerfectoidSpaces.P2.6, PerfectoidSpaces.P2.9, PerfectoidSpaces.P2.13)
-- [ ] `PerfectoidSpaces.P2.16` — §P2.16 fibre products of perfectoid spaces (fp: a21b06b9f142; needs: AdicEtaleGeometry.A0.1, AdicSpacesPartII.R0.3, AdicSpacesPartII.R0.6, PerfectoidSpaces.P0.5, PerfectoidSpaces.P1.3, PerfectoidSpaces.P1.9, PerfectoidSpaces.P2.10, PerfectoidSpaces.P2.11, PerfectoidSpaces.P2.13, PerfectoidSpaces.P2.15)
-- [ ] `PerfectoidSpaces.P2.17` — §P2.17 fibre products over an analytic base (fp: 5f536a3ebf99; needs: AdicEtaleGeometry.A0.1, AdicSpacesPartII.R0.3, AdicSpacesPartII.R0.4, AdicSpacesPartII.R0.6)
-- [ ] `PerfectoidSpaces.P2.18` — §P2.18 absolute products in Perf (fp: e35e7975f232; needs: AdicSpacesPartII.R0.2, AdicSpacesPartII.R0.6, PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.2, PerfectoidSpaces.P1.10, PerfectoidSpaces.P2.9, PerfectoidSpaces.P2.10, PerfectoidSpaces.P2.11, PerfectoidSpaces.P2.16)
-- [ ] `PerfectoidSpaces.P2.19` — §P2.19 perfectoid spaces over a perfectoid field (fp: 5e579082f934; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.2, PerfectoidSpaces.P1.3, PerfectoidSpaces.P1.4, PerfectoidSpaces.P1.5, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.7, PerfectoidSpaces.P1.8, PerfectoidSpaces.P1.9, PerfectoidSpaces.P1.10, PerfectoidSpaces.P1.11, PerfectoidSpaces.P1.12, PerfectoidSpaces.P1.13, PerfectoidSpaces.P1.14, PerfectoidSpaces.P1.15, PerfectoidSpaces.P1.16, PerfectoidSpaces.P1.17, PerfectoidSpaces.P1.18, PerfectoidSpaces.P1.19, PerfectoidSpaces.P1.20, PerfectoidSpaces.P1.21, PerfectoidSpaces.P1.22, PerfectoidSpaces.P1.23, PerfectoidSpaces.P1.24, PerfectoidSpaces.P1.25, PerfectoidSpaces.P1.26, PerfectoidSpaces.P1.27, PerfectoidSpaces.P1.28, PerfectoidSpaces.P1.29, PerfectoidSpaces.P1.30, PerfectoidSpaces.P1.31, PerfectoidSpaces.P1.32, PerfectoidSpaces.P1.32a, PerfectoidSpaces.P1.33)
 - [ ] `PerfectoidSpaces.P3.3` — §P3.3 almost purity in characteristic p (fp: fc1d1007c7fd; needs: AdicEtaleGeometry.A1.2a, PerfectoidSpaces.P0.11, PerfectoidSpaces.P0.14, PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.2, PerfectoidSpaces.P1.9)
 - [ ] `PerfectoidSpaces.P3.4` — §P3.4 characteristic p: inverting ϖ is an equivalence (fp: 58ccbc496a66; needs: PerfectoidSpaces.P3.3)
 - [ ] `PerfectoidSpaces.P3.5` — §P3.5 the untilting functor on finite étale algebras (fp: 9221013ca7a9; needs: PerfectoidSpaces.P0.6, PerfectoidSpaces.P0.16, PerfectoidSpaces.P0.28, PerfectoidSpaces.P1.2, PerfectoidSpaces.P1.4, PerfectoidSpaces.P1.5, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.18, PerfectoidSpaces.P1.19, PerfectoidSpaces.P1.20, PerfectoidSpaces.P1.27, PerfectoidSpaces.P3.4)
@@ -1432,12 +1364,8 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `PerfectoidSpaces.P3.7` — §P3.7 finite extensions of perfectoid fields (fp: 58405a2ebea8; needs: PerfectoidSpaces.P3.6)
 - [ ] `PerfectoidSpaces.P3.8` — §P3.8 the Fontaine–Wintenberger theorem (fp: 44fb5945371c; needs: AdicEtaleGeometry.A1.0.5, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.15, PerfectoidSpaces.P3.7)
 - [ ] `PerfectoidSpaces.P3.9` — §P3.9 tilting is an equivalence of finite étale algebras (fp: c692de2c7d83; needs: AdicEtaleGeometry.A1.2, PerfectoidSpaces.P2.3, PerfectoidSpaces.P3.5, PerfectoidSpaces.P3.6, PerfectoidSpaces.P3.7, PerfectoidSpaces.P3.8)
-- [ ] `PerfectoidSpaces.P3.10` — §P3.10 finite étale algebras over a perfectoid Tate ring are perfectoid (fp: 5d3a2b30edba; needs: AdicEtaleGeometry.A1.2, AdicEtaleGeometry.A1.3, PerfectoidSpaces.P3.9)
 - [ ] `PerfectoidSpaces.P3.11` — §P3.11 almost purity, categorical form (fp: 11cd688e85f0; needs: PerfectoidSpaces.P3.9)
 - [ ] `PerfectoidSpaces.P3.12` — §P3.12 the integral closure is almost finite étale (fp: 0e73e441f663; needs: PerfectoidSpaces.P3.11)
-- [ ] `PerfectoidSpaces.P3.17a.1` — §P3.17a.1 sousperfectoid rings (fp: 67a4e7e59af8; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.31)
-- [ ] `PerfectoidSpaces.P3.17a.2` — §P3.17a.2 stability of the class (fp: 9889255377f9; needs: AdicEtaleGeometry.A1.2, AdicSpacesPartII.R0.3, AdicSpacesPartIII.R3.5, PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.30, PerfectoidSpaces.P1.31, PerfectoidSpaces.P2.3, PerfectoidSpaces.P3.10, PerfectoidSpaces.P3.17a.1)
-- [ ] `PerfectoidSpaces.P3.17a.3` — §P3.17a.3 stable uniformity and sheafiness (fp: 6bca2a3d3c41; needs: AdicEtaleGeometry.A1.1, AdicSpacesPartIII.R3.1, AdicSpacesPartIII.R3.5, PerfectoidSpaces.P2.3, PerfectoidSpaces.P3.17a.2)
 - [ ] `PerfectoidSpaces.P7.16a` — §P7.16a finite flat regular towers with algebraically closed residue field (fp: 3711bb61e5e7; needs: none)
 
 ## PerfectoidTowers
@@ -1531,23 +1459,22 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `PurityOfBranchLocus.2.2` — §2.2 The global corollary (fp: 04f08eea1563; needs: PurityOfBranchLocus.2.1)
 
 ## QuadraticFormInvariants
-- [ ] `QuadraticFormInvariants.Layer0` — Layer 0: square classes, diagonal calculus, and chain equivalence (fp: 2e24f9816733; needs: none)
-- [ ] `QuadraticFormInvariants.Layer1` — Layer 1: hyperbolic planes and Witt theory (fp: c755ca74e7ff; needs: QuadraticFormInvariants.Layer0)
-- [ ] `QuadraticFormInvariants.Layer2` — Layer 2: quaternion algebras and the four-fold splitting criterion (fp: 1a4884b3d0a0; needs: QuadraticFormInvariants.Layer0, QuadraticFormInvariants.Layer1)
-- [ ] `QuadraticFormInvariants.Layer3` — Layer 3: the classical invariants that need no Brauer group (fp: 107d386fad43; needs: QuadraticFormInvariants.Layer0, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer2)
-- [ ] `QuadraticFormInvariants.Layer4` — Layer 4: the Witt ring and the fundamental ideal (fp: 853afe1a9ef3; needs: QuadraticFormInvariants.Layer0, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer2, QuadraticFormInvariants.Layer3)
-- [ ] `QuadraticFormInvariants.Layer5` — Layer 5: the Brauer-valued invariants (fp: 26890fddd050; needs: QuadraticFormInvariants.Layer0, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer2, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.Layer4, SemisimpleAlgebras.Layer4, SemisimpleAlgebras.Layer6)
-- [ ] `QuadraticFormInvariants.6A` — §6A The local-field substrate, consumed (fp: cb69ce878eee; needs: QuadraticFormInvariants.Layer0)
-- [ ] `QuadraticFormInvariants.6B` — §6B The quadratic defect (fp: 286b7ae3861a; needs: QuadraticFormInvariants.6A)
-- [ ] `QuadraticFormInvariants.6C` — §6C The Hilbert symbol and the local Hasse invariant (fp: b6815610b2a8; needs: ClassFieldTheory.5.1, ClassFieldTheory.14.1, QuadraticFormInvariants.Layer0, QuadraticFormInvariants.Layer2, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.6A, QuadraticFormInvariants.6B)
-- [ ] `QuadraticFormInvariants.6D` — §6D The classification and its corollaries (fp: 78d9a1c0a6cb; needs: QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.Layer4, QuadraticFormInvariants.6A, QuadraticFormInvariants.6C)
-- [ ] `QuadraticFormInvariants.6E` — §6E The two Hasse invariants agree, and both are the invariant map (fp: 24eeb2ab77c8; needs: ClassFieldTheory.5.1, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.6C, QuadraticFormInvariants.6D, QuadraticFormInvariants.7B)
-- [ ] `QuadraticFormInvariants.7A` — §7A The mod-2 operations, consumed, and the μ₂ adapters (fp: 1692bf8cbf5e; needs: ProfiniteCohomology.9.1, ProfiniteCohomology.9.2, ProfiniteCohomology.9.3, ProfiniteCohomology.9.4, ProfiniteCohomology.9.5, ProfiniteCohomology.9.6, ProfiniteCohomology.9.7, ProfiniteCohomology.9.8, ProfiniteCohomology.10.1, ProfiniteCohomology.10.2, ProfiniteCohomology.10.3, ProfiniteCohomology.10.4, ProfiniteCohomology.10.5, ProfiniteCohomology.10.6, ProfiniteCohomology.10.7, ProfiniteCohomology.13.1, ProfiniteCohomology.13.2, ProfiniteCohomology.13.3, QuadraticFormInvariants.Layer0)
-- [ ] `QuadraticFormInvariants.7B` — §7B The comparison with H² (fp: a4ea864cc64d; needs: ClassFieldTheory.5.1, ProfiniteCohomology.0.1, ProfiniteCohomology.0.2, ProfiniteCohomology.0.3, ProfiniteCohomology.2.1, ProfiniteCohomology.2.2, ProfiniteCohomology.2.3, ProfiniteCohomology.2.4, ProfiniteCohomology.3.1, ProfiniteCohomology.3.2, ProfiniteCohomology.3.3, ProfiniteCohomology.3.4, ProfiniteCohomology.4.1, ProfiniteCohomology.4.2, ProfiniteCohomology.4.3, ProfiniteCohomology.4.4, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.7A, SemisimpleAlgebras.Layer4, SemisimpleAlgebras.Layer6)
-- [ ] `QuadraticFormInvariants.7C` — §7C The cup-norm theorem (fp: f669f36112d8; needs: ClassFieldTheory.5.1, QuadraticFormInvariants.Layer2, QuadraticFormInvariants.6C, QuadraticFormInvariants.7A, QuadraticFormInvariants.7B)
-- [ ] `QuadraticFormInvariants.Layer8` — Layer 8: Stiefel-Whitney classes (fp: 8d43d7b55ff8; needs: QuadraticFormInvariants.Layer0, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.7A, QuadraticFormInvariants.7B, QuadraticFormInvariants.7C)
-- [ ] `QuadraticFormInvariants.Layer9` — Layer 9: transfer and the relative Stiefel-Whitney formula (fp: 187cbbd9fd68; needs: ProfiniteCohomology.9.1, ProfiniteCohomology.9.2, ProfiniteCohomology.9.3, ProfiniteCohomology.9.4, ProfiniteCohomology.9.5, ProfiniteCohomology.9.6, ProfiniteCohomology.9.7, ProfiniteCohomology.9.8, ProfiniteCohomology.10.1, ProfiniteCohomology.10.2, ProfiniteCohomology.10.3, ProfiniteCohomology.10.4, ProfiniteCohomology.10.5, ProfiniteCohomology.10.6, ProfiniteCohomology.10.7, ProfiniteCohomology.Layer12, ProfiniteCohomology.13.1, ProfiniteCohomology.13.2, ProfiniteCohomology.13.3, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.Layer4, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.7A, QuadraticFormInvariants.7B, QuadraticFormInvariants.7C, QuadraticFormInvariants.Layer8)
-> Dropped to break a cycle: `QuadraticFormInvariants.6C` needs `QuadraticFormInvariants.7C`.
+- [ ] `QuadraticFormInvariants.Layer0` — Layer 0: square classes, diagonal calculus, and chain equivalence (fp: ce13c18db5db; needs: none)
+- [ ] `QuadraticFormInvariants.Layer1` — Layer 1: hyperbolic planes and Witt theory (fp: d49f67068754; needs: QuadraticFormInvariants.Layer0)
+- [ ] `QuadraticFormInvariants.Layer2` — Layer 2: quaternion algebras and the four-fold splitting criterion (fp: 5d77174f7705; needs: QuadraticFormInvariants.Layer0, QuadraticFormInvariants.Layer1)
+- [ ] `QuadraticFormInvariants.Layer3` — Layer 3: the classical invariants that need no Brauer group (fp: 1e9bd63dd1e1; needs: QuadraticFormInvariants.Layer0, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer2)
+- [ ] `QuadraticFormInvariants.Layer4` — Layer 4: the Witt ring and the fundamental ideal (fp: 14bfccf97ba9; needs: QuadraticFormInvariants.Layer0, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer2, QuadraticFormInvariants.Layer3)
+- [ ] `QuadraticFormInvariants.Layer5` — Layer 5: the Brauer-valued invariants (fp: 2b1c2cfb2f9e; needs: QuadraticFormInvariants.Layer0, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer2, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.Layer4, SemisimpleAlgebras.Layer4, SemisimpleAlgebras.Layer6)
+- [ ] `QuadraticFormInvariants.6A` — §6A The local-field substrate, consumed (fp: f005517153a6; needs: QuadraticFormInvariants.Layer0)
+- [ ] `QuadraticFormInvariants.6B` — §6B The quadratic defect (fp: 39f2ac70064f; needs: QuadraticFormInvariants.6A)
+- [ ] `QuadraticFormInvariants.6C` — §6C The Hilbert symbol and the local Hasse invariant (fp: 66bf9185b809; needs: ClassFieldTheory.5.1, ClassFieldTheory.14.1, QuadraticFormInvariants.Layer0, QuadraticFormInvariants.Layer2, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.6A, QuadraticFormInvariants.6B)
+- [ ] `QuadraticFormInvariants.6D` — §6D The classification and its corollaries (fp: 6ec866c08c64; needs: QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.Layer4, QuadraticFormInvariants.6A, QuadraticFormInvariants.6C)
+- [ ] `QuadraticFormInvariants.6E` — §6E The two Hasse invariants agree, and both are the invariant map (fp: 9121614db05c; needs: ClassFieldTheory.5.1, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.6C, QuadraticFormInvariants.6D, QuadraticFormInvariants.7B)
+- [ ] `QuadraticFormInvariants.7A` — §7A The mod-2 operations, consumed, and the μ₂ adapters (fp: 8c5118dedbd9; needs: ProfiniteCohomology.9.1, ProfiniteCohomology.9.2, ProfiniteCohomology.9.3, ProfiniteCohomology.9.4, ProfiniteCohomology.9.5, ProfiniteCohomology.9.6, ProfiniteCohomology.9.7, ProfiniteCohomology.9.8, ProfiniteCohomology.10.1, ProfiniteCohomology.10.2, ProfiniteCohomology.10.3, ProfiniteCohomology.10.4, ProfiniteCohomology.10.5, ProfiniteCohomology.10.6, ProfiniteCohomology.10.7, ProfiniteCohomology.13.1, ProfiniteCohomology.13.2, ProfiniteCohomology.13.3, QuadraticFormInvariants.Layer0)
+- [ ] `QuadraticFormInvariants.7B` — §7B The comparison with H² (fp: a4717d55fd14; needs: ClassFieldTheory.5.1, ProfiniteCohomology.0.1, ProfiniteCohomology.0.2, ProfiniteCohomology.0.3, ProfiniteCohomology.2.1, ProfiniteCohomology.2.2, ProfiniteCohomology.2.3, ProfiniteCohomology.2.4, ProfiniteCohomology.3.1, ProfiniteCohomology.3.2, ProfiniteCohomology.3.3, ProfiniteCohomology.3.4, ProfiniteCohomology.4.1, ProfiniteCohomology.4.2, ProfiniteCohomology.4.3, ProfiniteCohomology.4.4, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.7A, SemisimpleAlgebras.Layer4, SemisimpleAlgebras.Layer6)
+- [ ] `QuadraticFormInvariants.7C` — §7C The cup-norm theorem (fp: 5ba5613a3d2d; needs: ClassFieldTheory.5.1, QuadraticFormInvariants.Layer2, QuadraticFormInvariants.6C, QuadraticFormInvariants.7A, QuadraticFormInvariants.7B)
+- [ ] `QuadraticFormInvariants.Layer8` — Layer 8: Stiefel-Whitney classes (fp: 5574c48c1f1f; needs: QuadraticFormInvariants.Layer0, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.7A, QuadraticFormInvariants.7B, QuadraticFormInvariants.7C)
+- [ ] `QuadraticFormInvariants.Layer9` — Layer 9: transfer and the relative Stiefel-Whitney formula (fp: 00034aed8cda; needs: ProfiniteCohomology.9.1, ProfiniteCohomology.9.2, ProfiniteCohomology.9.3, ProfiniteCohomology.9.4, ProfiniteCohomology.9.5, ProfiniteCohomology.9.6, ProfiniteCohomology.9.7, ProfiniteCohomology.9.8, ProfiniteCohomology.10.1, ProfiniteCohomology.10.2, ProfiniteCohomology.10.3, ProfiniteCohomology.10.4, ProfiniteCohomology.10.5, ProfiniteCohomology.10.6, ProfiniteCohomology.10.7, ProfiniteCohomology.Layer12, ProfiniteCohomology.13.1, ProfiniteCohomology.13.2, ProfiniteCohomology.13.3, QuadraticFormInvariants.Layer1, QuadraticFormInvariants.Layer3, QuadraticFormInvariants.Layer4, QuadraticFormInvariants.Layer5, QuadraticFormInvariants.7A, QuadraticFormInvariants.7B, QuadraticFormInvariants.7C, QuadraticFormInvariants.Layer8)
 
 ## QuasiRiemannHypothesis
 - [ ] `QuasiRiemannHypothesis.1.1` — §1.1 Zero-free half-planes (fp: 8ac9312e2d78; needs: none)
@@ -1784,10 +1711,10 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `LieGroups.3.2` — §3.2 Injectivity on connected groups (fp: 4c04fd6c0668; needs: LieGroups.0.2, LieGroups.3.1)
 - [ ] `LieGroups.3.3` — §3.3 The Baker–Campbell–Hausdorff series (fp: 074bf24fbb95; needs: LieGroups.0.2, LieGroups.3.1)
 - [ ] `LieGroups.4.1` — §4.1 The subalgebra–immersed-subgroup correspondence (fp: 3b3f8bcc8dac; needs: DifferentialGeometry.4.3, DifferentialGeometry.4.4, LieGroups.2.1, LieGroups.3.1)
-- [ ] `LieGroups.4.2` — §4.2 Lie's third theorem (fp: 816f72b20e48; needs: AdoIwasawa.5.1, AdoIwasawa.5.2, AdoIwasawa.5.3, AdoIwasawa.5.4, AdoIwasawa.5.5, AdoIwasawa.5.6, AdoIwasawa.5.7, AdoIwasawa.5.8, LieGroups.4.1)
-- [ ] `LieGroups.4.3` — §4.3 The equivalence of categories (fp: c7ec605b2c0a; needs: LieGroups.3.1, LieGroups.3.2, LieGroups.3.3, LieGroups.4.1, LieGroups.4.2)
+- [ ] `LieGroups.4.2` — §4.2 Lie's third theorem (fp: 816f72b20e48; needs: AdoIwasawa.5.1, AdoIwasawa.5.2, AdoIwasawa.5.3, AdoIwasawa.5.4, AdoIwasawa.5.5, AdoIwasawa.5.6, AdoIwasawa.5.7, AdoIwasawa.5.8, LieGroups.4.1, LieGroups.5.1)
+- [ ] `LieGroups.4.3` — §4.3 The equivalence of categories (fp: c7ec605b2c0a; needs: LieGroups.3.1, LieGroups.3.2, LieGroups.3.3, LieGroups.4.1, LieGroups.4.2, LieGroups.5.1)
 - [ ] `LieGroups.4.4` — §4.4 The Galois coinsertion, naturality and normal subgroups (fp: 4afe31240e07; needs: LieGroups.0.3, LieGroups.1.1, LieGroups.1.2, LieGroups.1.3, LieGroups.2.1, LieGroups.2.2, LieGroups.3.1, LieGroups.3.2, LieGroups.4.1)
-- [ ] `LieGroups.5.1` — §5.1 Simply-connected covers (fp: 9e5d225a8927; needs: LieGroups.4.3)
+- [ ] `LieGroups.5.1` — §5.1 Simply-connected covers (fp: 0590106fa895; needs: none)
 - [ ] `LieGroups.5.2` — §5.2 Centres, adjoint quotients and marked global forms (fp: 98ce2ea41bd5; needs: LieGroups.2.2, LieGroups.3.2, LieGroups.4.2, LieGroups.4.3, LieGroups.5.1)
 - [ ] `LieGroups.5A.1` — §5A.1 The real Ad-invariant metric and derived-algebra splitting (fp: 93f8d06415a1; needs: CompactGroups.0.1, CompactGroups.0.2, LieGroups.0.2, LieGroups.1.1, LieGroups.1.2)
 - [ ] `LieGroups.6.1` — §6.1 Tori and maximal tori (fp: d9600251acf9; needs: LieGroups.0.1, LieGroups.0.2, LieGroups.0.3, LieGroups.0.4, LieGroups.1.1, LieGroups.1.2, LieGroups.1.3, LieGroups.1.4, LieGroups.2.1, LieGroups.2.2, LieGroups.2.3, LieGroups.2.4, LieGroups.3.1, LieGroups.3.2, LieGroups.4.3)
@@ -1820,16 +1747,17 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `LieHighestWeight.3.2` — §3.2 Ordered and symmetrized first-order products (fp: 1f4bbc158f75; needs: none)
 - [ ] `LieHighestWeight.5.1` — §5.1 Opposition, ordinary duality and self-duality (fp: 75586491a0a8; needs: RootSystems.4.1, RootSystems.4.2, RootSystems.4.3)
 - [ ] `LieHighestWeight.6.1` — §6.1 Orbit sums and the integral root order (fp: aff508375a23; needs: none)
-- [ ] `LieHighestWeight.6.2` — §6.2 Rational Weyl identities and finite torus characters (fp: 32ab8eebad21; needs: ClassicalGroups.3.1, ClassicalGroups.3.2, ClassicalGroups.3.3, ClassicalGroups.3.4, ClassicalGroups.3.5, ClassicalGroups.3A.1, ClassicalGroups.3A.2, ClassicalGroups.3A.3, ClassicalGroups.4.1, ClassicalGroups.4.2, ClassicalGroups.4.3, RootSystems.1.1, RootSystems.1.2, RootSystems.1.3, RootSystems.1.4, RootSystems.2.1, RootSystems.2.2, RootSystems.3.1, RootSystems.3.2, RootSystems.3.3, RootSystems.3.4, RootSystems.3.5, RootSystems.4.1, RootSystems.4.2, RootSystems.4.3, RootSystems.5.1, RootSystems.5.2, RootSystems.5.3, RootSystems.6.1, RootSystems.6.2)
-- [ ] `LieHighestWeight.7.1` — §7.1 The center, Harish-Chandra, Freudenthal and Serre (fp: 765e1dc32025; needs: ReflectionInvariantTheory.2.1, ReflectionInvariantTheory.2.2, ReflectionInvariantTheory.2.3, ReflectionInvariantTheory.2.4, ReflectionInvariantTheory.2.5, RootSystems.1.1, RootSystems.1.2, RootSystems.1.3, RootSystems.1.4, RootSystems.2.1, RootSystems.2.2, RootSystems.3.1, RootSystems.3.2, RootSystems.3.3, RootSystems.3.4, RootSystems.3.5, RootSystems.4.1, RootSystems.4.2, RootSystems.4.3, RootSystems.5.1, RootSystems.5.2, RootSystems.5.3, RootSystems.6.1, RootSystems.6.2)
+- [ ] `LieHighestWeight.6.2` — §6.2 Rational Weyl identities and finite torus characters (fp: 32ab8eebad21; needs: ClassicalGroups.3.1, ClassicalGroups.3.2, ClassicalGroups.3.3, ClassicalGroups.3.4, ClassicalGroups.3.5, ClassicalGroups.3A.1, ClassicalGroups.3A.2, ClassicalGroups.3A.3, ClassicalGroups.4.1, ClassicalGroups.4.2, ClassicalGroups.4.3, RootSystems.1.1, RootSystems.1.2, RootSystems.1.3, RootSystems.1.4, RootSystems.1.5, RootSystems.2.1, RootSystems.2.2, RootSystems.3.1, RootSystems.3.2, RootSystems.3.3, RootSystems.3.4, RootSystems.3.5, RootSystems.4.1, RootSystems.4.2, RootSystems.4.3, RootSystems.5.1, RootSystems.5.2, RootSystems.5.3, RootSystems.6.1, RootSystems.6.2)
+- [ ] `LieHighestWeight.7.1` — §7.1 The center, Harish-Chandra, Freudenthal and Serre (fp: 765e1dc32025; needs: ReflectionInvariantTheory.2.1, ReflectionInvariantTheory.2.2, ReflectionInvariantTheory.2.3, ReflectionInvariantTheory.2.4, ReflectionInvariantTheory.2.5, RootSystems.1.1, RootSystems.1.2, RootSystems.1.3, RootSystems.1.4, RootSystems.1.5, RootSystems.2.1, RootSystems.2.2, RootSystems.3.1, RootSystems.3.2, RootSystems.3.3, RootSystems.3.4, RootSystems.3.5, RootSystems.4.1, RootSystems.4.2, RootSystems.4.3, RootSystems.5.1, RootSystems.5.2, RootSystems.5.3, RootSystems.6.1, RootSystems.6.2)
 - [ ] `LieHighestWeight.7.2` — §7.2 Polynomial carriers for the headline comparisons (fp: 900a9b01772d; needs: ScatteringDiagrams.0.4)
 - [ ] `LieHighestWeight.9.1` — §9.1 Reductive irreducibles, differentiation and the Littlewood–Richardson application (fp: 28bc36b60f91; needs: none)
 - [ ] `LieHighestWeight.9.2` — §9.2 Reductive enveloping centers and the actual invariant maps (fp: d5f483fc326a; needs: LieHighestWeight.6.1, LieHighestWeight.6.2, LieHighestWeight.7.1, LieHighestWeight.7.2)
 - [ ] `LieHighestWeight.9.3` — §9.3 The normalized product map (fp: a9a4b5f7efa8; needs: none)
-- [ ] `RootSystems.1.1` — §1.1 Positive vectors and standard roots (fp: 8fa1d2ffa98e; needs: none)
+- [ ] `RootSystems.1.1` — §1.1 Positive vectors and standard roots (fp: 82e28570d0e5; needs: none)
 - [ ] `RootSystems.1.2` — §1.2 Rank-two positivity and the sign/length theorem (fp: ac9dd087fe5a; needs: RootSystems.1.1)
 - [ ] `RootSystems.1.3` — §1.3 Faithfulness and transport (fp: c4168c03a0bb; needs: RootSystems.1.2)
 - [ ] `RootSystems.1.4` — §1.4 Integral comparison (fp: 266decf7c62f; needs: RootSystems.1.3)
+- [ ] `RootSystems.1.5` — §1.5 Signs of the standard roots (fp: 8c3e6e9f73a2; needs: RootSystems.1.1, RootSystems.1.2)
 - [ ] `RootSystems.2.1` — §2.1 Completeness of the relations (fp: 00860e031769; needs: none)
 - [ ] `RootSystems.2.2` — §2.2 Length and reduced expressions (fp: dea285b047a2; needs: RootSystems.2.1)
 - [ ] `RootSystems.3.1` — §3.1 Classification independent of a base (fp: faa7c958eb1f; needs: none)
@@ -1881,9 +1809,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `SpinRepresentations.7.1` — §7.1 The real spin groups (fp: 5ec2f7844179; needs: SpinRepresentations.7.2)
 - [ ] `SpinRepresentations.7.2` — §7.2 Full real orthogonal covers and the norm-one subgroup (fp: 6c931b222c8b; needs: LieGroups.0.1, LieGroups.0.2, LieGroups.0.3, LieGroups.0.4, LieGroups.1.1, LieGroups.1.2, LieGroups.1.3, LieGroups.1.4, LieGroups.2.1, LieGroups.2.2, LieGroups.2.3, LieGroups.2.4, LieGroups.3.1, LieGroups.3.2, LieGroups.3.3)
 - [ ] `SpinRepresentations.7.3` — §7.3 [local to Layer7] General real-signature topology and Lie adapters (fp: 64b5bf94f7ed; needs: LieGroups.0.1, LieGroups.0.2, LieGroups.0.3, LieGroups.0.4, LieGroups.1.1, LieGroups.1.2, LieGroups.1.3, LieGroups.1.4, LieGroups.2.1, LieGroups.2.2, LieGroups.2.3, LieGroups.2.4, LieGroups.3.1, LieGroups.3.2, LieGroups.3.3, LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5, SpinRepresentations.3.1)
-> Dropped to break a cycle: `LieGroups.4.2` needs `LieGroups.5.1`.
-> Dropped to break a cycle: `LieGroups.4.3` needs `LieGroups.5.1`.
-> Dropped to break a cycle: `RootSystems.1.1` needs `RootSystems.1.2`.
 
 ## ResolutionOfSingularitiesCharacteristicZero
 - [ ] `ResolutionOfSingularitiesCharacteristicZero.7.0` — §7.0 Scheme regular morphisms (fp: 084e3d4d95af; needs: SchemeAndStackFoundations.0.21)
@@ -2106,7 +2031,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `SchemeAndStackFoundations.1.4` — §1.4 The category of algebraic spaces (fp: 43482a279761; needs: SchemeAndStackFoundations.1.3)
 - [ ] `SchemeAndStackFoundations.1.5` — §1.5 Étale equivalence relations and the quotient sheaf (fp: 864031b467c1; needs: SchemeAndStackFoundations.1.3)
 - [ ] `SchemeAndStackFoundations.1.6` — §1.6 Quotients by étale equivalence relations and presentations (fp: 8785b160182a; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.5)
-- [ ] `SchemeAndStackFoundations.1.7` — §1.7 Points of an algebraic space (fp: 9b12464d3529; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.6)
+- [ ] `SchemeAndStackFoundations.1.7` — §1.7 Points of an algebraic space (fp: a9f94bfd0d10; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.6)
 - [ ] `SchemeAndStackFoundations.1.8` — §1.8 Fibre products and étale-local properties of morphisms (fp: 52da5c65ada2; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.6)
 - [ ] `SchemeAndStackFoundations.1.9` — §1.9 Separation and properness (fp: 914b2334aa37; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8)
 - [ ] `SchemeAndStackFoundations.1.10` — §1.10 The small étale site of an algebraic space (fp: db46c174c893; needs: SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9)
@@ -2143,7 +2068,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `SchemeAndStackFoundations.2.15` — §2.15 Étale cohomology: Gabber, fields, limits, Hochschild–Serre (fp: dd87a609f5e0; needs: ProfiniteCohomology.9.1, ProfiniteCohomology.9.2, ProfiniteCohomology.9.3, ProfiniteCohomology.9.4, ProfiniteCohomology.9.5, ProfiniteCohomology.9.6, ProfiniteCohomology.9.7, ProfiniteCohomology.9.8, ProfiniteCohomology.10.1, ProfiniteCohomology.10.2, ProfiniteCohomology.10.3, ProfiniteCohomology.10.4, ProfiniteCohomology.10.5, ProfiniteCohomology.10.6, ProfiniteCohomology.10.7, SchemeAndStackFoundations.0.9, SchemeAndStackFoundations.0.14, SchemeAndStackFoundations.2.1, SchemeAndStackFoundations.2.2, SchemeAndStackFoundations.2.11)
 - [ ] `SchemeAndStackFoundations.2.16` — §2.16 Tsen's theorem, 𝔾_m on curves and proper hypercoverings (fp: 1ae4bce4aff7; needs: SchemeAndStackFoundations.2.11, SchemeAndStackFoundations.2.15, SchemeAndStackFoundations.3.1, SchemeAndStackFoundations.3.2, SchemeAndStackFoundations.3.3, SchemeAndStackFoundations.3.4, SchemeAndStackFoundations.3.5, SchemeAndStackFoundations.3.6, SchemeAndStackFoundations.3.7, SchemeAndStackFoundations.3.8)
 - [ ] `SchemeAndStackFoundations.2.17` — §2.17 Pro-étale site foundations: replete topoi, w-contractible covers, left-completeness (fp: fe926de84646; needs: SchemeAndStackFoundations.0.13, SchemeAndStackFoundations.2.10)
-- [ ] `SchemeAndStackFoundations.2.18` — §2.18 Derived categories of quasi-coherent complexes (fp: 69c3b93a3aa5; needs: SchemeAndStackFoundations.0.5, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.2.6)
+- [ ] `SchemeAndStackFoundations.2.18` — §2.18 Derived categories of quasi-coherent complexes (fp: 0965976fcf91; needs: SchemeAndStackFoundations.0.5, SchemeAndStackFoundations.2.6)
 - [ ] `SchemeAndStackFoundations.2.19` — §2.19 The right adjoint of pushforward and the upper shriek functor (fp: 1a41e4379e91; needs: SchemeAndStackFoundations.2.2, SchemeAndStackFoundations.2.18, StableReduction.1.1, StableReduction.1.2, StableReduction.1.3, StableReduction.1.4, StableReduction.1.5)
 - [ ] `SchemeAndStackFoundations.2.20` — §2.20 Relative dualising complexes and modules, Serre duality, curve comparison (fp: 1932535d4fe0; needs: SchemeAndStackFoundations.0.18, SchemeAndStackFoundations.2.18, SchemeAndStackFoundations.2.19, SchemeAndStackFoundations.2.21, StableReduction.1.1, StableReduction.1.2, StableReduction.1.3, StableReduction.1.4, StableReduction.1.5, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
 - [ ] `SchemeAndStackFoundations.2.21` — §2.21 Dualising complexes (fp: f22f66dc88ed; needs: SchemeAndStackFoundations.2.18, SchemeAndStackFoundations.2.19)
@@ -2189,8 +2114,6 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `SchemeAndStackFoundations.5.10` — §5.10 Adjunction, Riemann–Roch on surfaces, Noether's formula, numerical equivalence, Hodge index (fp: 168b35c5d6ef; needs: SchemeAndStackFoundations.2.20, SchemeAndStackFoundations.3.3, SchemeAndStackFoundations.5.4, SchemeAndStackFoundations.5.8, SchemeAndStackFoundations.5.9, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
 - [ ] `SchemeAndStackFoundations.5.11` — §5.11 The Weil bound via surfaces (fp: 779b4ae41dbe; needs: SchemeAndStackFoundations.0.29, SchemeAndStackFoundations.3.1, SchemeAndStackFoundations.3.3, SchemeAndStackFoundations.5.6, SchemeAndStackFoundations.5.9, SchemeAndStackFoundations.5.10)
 - [ ] `SchemeAndStackFoundations.5.13` — §5.13 Homotopy invariance for vector bundles (fp: b0feec0c0765; needs: SchemeAndStackFoundations.5.2, SchemeAndStackFoundations.5.4)
-> Dropped to break a cycle: `SchemeAndStackFoundations.1.7` needs `SchemeAndStackFoundations.1.20`.
-> Dropped to break a cycle: `SchemeAndStackFoundations.2.18` needs `SchemeAndStackFoundations.2.20`.
 
 ## SmoothBundlesConnections
 - [ ] `SmoothBundlesConnections.B1.0` — §B1.0 Regular fibres, fibre products and kernel distributions of submersions (fp: 74934341938f; needs: none)
@@ -2753,7 +2676,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `CrystallineRepresentationsAndKisinModules.2.3` — §2.3 Extension of S-linear maps to B⁺, and the ring S_B (serves: SelmerBoundsForAnticyclotomicTwists; fp: df7f10dd1f7d; needs: CrystallineRepresentationsAndKisinModules.1.4, CrystallineRepresentationsAndKisinModules.2.2)
 - [ ] `CrystallineRepresentationsAndKisinModules.2.4` — §2.4 Existence of Kummer charts (serves: SelmerBoundsForAnticyclotomicTwists, PadicComparisonForFunctorCohomology; fp: d03c6dbfe07b; needs: CrystallineRepresentationsAndKisinModules.2.2)
 - [ ] `CrystallineRepresentationsAndKisinModules.2.5` — §2.5 Ratios of periods fixed near 1 (fp: d090858d4327; needs: CrystallineRepresentationsAndKisinModules.1.6, CrystallineRepresentationsAndKisinModules.2.3, CrystallineRepresentationsAndKisinModules.2.4)
-- [ ] `CrystallineRepresentationsAndKisinModules.3.1` — §3.1 Admissible representations, Hodge–Tate jumps and the linear Frobenius (serves: SelmerBoundsForAnticyclotomicTwists, IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms and 2 more; fp: 262bf2ab8853; needs: PadicPeriodRings.4.2, PadicPeriodRings.4.3, CrystallineRepresentationsAndKisinModules.1.5, CrystallineRepresentationsAndKisinModules.4.3, CrystallineRepresentationsAndKisinModules.5.1, CrystallineRepresentationsAndKisinModules.5.2, CrystallineRepresentationsAndKisinModules.5.4, CrystallineRepresentationsAndKisinModules.5.5)
+- [ ] `CrystallineRepresentationsAndKisinModules.3.1` — §3.1 Admissible representations, Hodge–Tate jumps and the linear Frobenius (serves: SelmerBoundsForAnticyclotomicTwists, IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms and 2 more; fp: 2bf72ad6a97e; needs: PadicPeriodRings.4.2, PadicPeriodRings.4.3, CrystallineRepresentationsAndKisinModules.1.5)
 - [ ] `CrystallineRepresentationsAndKisinModules.3.2` — §3.2 Tate twists, characters and restriction (serves: IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms; fp: df19d2762b4b; needs: PadicPeriodRings.4.3, CrystallineRepresentationsAndKisinModules.1.5, CrystallineRepresentationsAndKisinModules.3.1)
 - [ ] `CrystallineRepresentationsAndKisinModules.3.3` — §3.3 Hodge frames (serves: IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms; fp: a40eb3222cb1; needs: CrystallineRepresentationsAndKisinModules.1.5, CrystallineRepresentationsAndKisinModules.1.6, CrystallineRepresentationsAndKisinModules.3.1)
 - [ ] `CrystallineRepresentationsAndKisinModules.3.4` — §3.4 Hodge–Tate jumps under operations (serves: SelmerBoundsForAnticyclotomicTwists, IdelicReciprocityCountsAndCyclotomicClassGroups, GaloisRepresentationsOfUnitaryEigenforms; fp: be41acbc78e6; needs: PadicPeriodRings.1.2, CrystallineRepresentationsAndKisinModules.1.6, CrystallineRepresentationsAndKisinModules.3.1, CrystallineRepresentationsAndKisinModules.3.3)
@@ -3422,17 +3345,3 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `ZeroFreeRegionsAndPrimesInShortWindows.3.3` — §3.3 A zero in a box makes the theta tail large (fp: 036811530eb1; needs: ZeroFreeRegionsAndPrimesInShortWindows.3.1, ZeroFreeRegionsAndPrimesInShortWindows.3.2)
 - [ ] `ZeroFreeRegionsAndPrimesInShortWindows.3.4` — §3.4 A mean square of theta series twisted by Jacobi symbols (fp: 23ef074f8bd9; needs: ExplicitCharacterSumsAndSieves.3.2, ZeroFreeRegionsAndPrimesInShortWindows.3.1)
 - [ ] `ZeroFreeRegionsAndPrimesInShortWindows.3.5` — §3.5 Zero density for quadratic twists over the primes of a class, and the choice of d (serves: OneSidedPrimeSumBoundsAndAdmissibleData; fp: 97103d029fa9; needs: ClassicalArithmeticCompletion.1.5, ClassicalArithmeticCompletion.1.6, ZeroFreeRegionsAndPrimesInShortWindows.1.1, ZeroFreeRegionsAndPrimesInShortWindows.3.3, ZeroFreeRegionsAndPrimesInShortWindows.3.4)
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.1`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.2`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.4`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.5`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.3`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.6`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.7`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.8`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.9`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.1`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.2`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.3`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.4`.
-> Dropped to break a cycle: `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.7.2`.
