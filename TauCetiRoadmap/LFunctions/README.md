@@ -977,7 +977,7 @@ kernel.
   `|τ(ρ, y)| = √8`. The residue character of a ray class character of `ℚ(i)`, which has no real
   place, is `1` at every unit.
 
-### 5.4 The completed L-function and its functional equation
+### 5.4 The analytic card of a ray-class character
 
 Define the analytic card `heckeData K ψ` of a primitive ray class character `ψ` of conductor `𝔣`:
 the card of Tau Ceti's `AnalyticLFunctionData.ofSeries` with coefficients the norm-regrouped

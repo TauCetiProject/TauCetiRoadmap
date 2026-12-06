@@ -1253,7 +1253,7 @@ Give a proper proof of the line-bundle comparison by compactifying its total spa
 
 *Needs:* the bundle-decomposition construction at the start of Layer 6.8; Layer 6.4a (Algebraic de Rham trace, Gysin and cycle maps); Layer 6.6 (Duality, cycles and Gysin compatibility); Layer 1.7 (Prismatic Frobenius pullback); Layer 1.8 (Crystalline–de Rham overlap square); EtaleCohomologyFoundations F.6; EtaleDualityAndPerverseSheaves §§1.1–1.3; EtaleDualityAndPerverseSheaves §4.4; SchemeAndStackFoundations §§5.4–5.6; Layer 1.11 (Syntomic coefficients and classes); PadicHodgeTheory §§2.1–2.7; EtaleCohomologyFoundations §0.9; EtaleCohomologyFoundations F.7.
 
-### 6.8 Higher Chern and projective bundle comparison
+### 6.8 Higher Chern classes and projective-bundle constructions
 
 Construct the crystalline projective-bundle decomposition for a rank-`n` vector bundle on a smooth proper special fibre over a perfect field, using CrystallineCohomology §CR.3.3’s first class, CR.3 proper base change and CR.3.5’s projective-space calculation. The powers of `h=c₁(O(1))` give the summands; check the isomorphism on geometric fibres by proper base change. Define higher crystalline `c_r(E)` by the quotient-line projective relation, and prove pullback, Whitney sum, duality and flag-pullback injectivity. Construct the corresponding algebraic de Rham bundle decomposition and higher classes from §6.4a’s first class, proper de Rham base change and the projective-space calculation. Identify the normal-bundle Euler class of §6.4a with its top Chern class. Using §1.11’s first syntomic/prismatic class and projective-bundle splitting, define higher prismatic Chern classes by the quotient-line projective relation in the specified Breuil–Kisin twists. Prove pullback, Whitney sum, duality and flag-pullback injectivity. The syntomic-to-prismatic class map is `Prismatic.Syntomic.syntomicToFil` followed by `can`, with products transported through §1.11’s fibre-sign equivalence.
 
@@ -1289,7 +1289,7 @@ The Habiro consumer proves its q-gluing and any analytic/algebraic comparison. T
 
 (Bhatt–Morrow–Scholze, Theorem 14.1, p.118; specialization picture §1.2, p.6.)
 
-*Needs:* Layer 0.1 (Normalized specialization diagram); Layer 1.7 (Prismatic Frobenius pullback); Layer 6.7 (First Chern class comparison); Layer 6.8 (Higher Chern and projective bundle comparison); Layer 6.16 (Higher Chern class comparison).
+*Needs:* Layer 0.1 (Normalized specialization diagram); Layer 1.7 (Prismatic Frobenius pullback); Layer 6.7 (First Chern class comparison); Layer 6.8 (Higher Chern classes and projective-bundle constructions); Layer 6.16 (Higher Chern class comparison).
 
 ### 6.11 Graded analytic vectors and decompletion
 
@@ -1393,7 +1393,7 @@ The comparison maps send the `projectiveBundleRelation` of §6.8 in one theory t
 
 (Betts–Stix, Proposition 3.20(8) and proof, p.28.)
 
-*Needs:* Layer 6.8 (Higher Chern and projective bundle comparison); Layer 6.7 (First Chern class comparison); Layer 6.4 (Naturality, scalar extension and cup products).
+*Needs:* Layer 6.8 (Higher Chern classes and projective-bundle constructions); Layer 6.7 (First Chern class comparison); Layer 6.4 (Naturality, scalar extension and cup products).
 
 ### Examples
 

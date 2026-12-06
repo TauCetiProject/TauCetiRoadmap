@@ -418,7 +418,7 @@ Construct the regular-function realization ∇λ from the rational representatio
 - For λ=0 both X(e) and X(s) give the constants k, and restriction is the identity on constants.
 - For GL₃ and λ=ω₁, the line L(ω₁) has degree ⟨ω₁,α₂∨⟩=0 on X(s₂), so X(e) and X(s₂) have the same one-dimensional section space and the same extremal span: e and s₂ are one coset in W/W_λ, and comparing full-flag indices instead would separate them.
 
-*Needs:* S3.1; ReductiveGroups' induction, extremal vectors and contravariant duality; S5.5 for section extension. The extremal-span comparison uses restriction and the normalized pairing, not a dimension identification. The extremal span is the Demazure module of LLM §1.1, p. 294, realized as sections in LLM §4.1, p. 315; Jantzen, *Representations of Algebraic Groups*, Part II, Chapter 14 gives the arbitrary-field statement and its contravariant dual.
+*Needs:* S3.1; ReductiveGroups' induction, extremal vectors and contravariant duality; S5.5 for section extension in positive characteristic and S5.6 for its characteristic-zero and arbitrary-field version. The extremal-span comparison uses restriction and the normalized pairing, not a dimension identification. The extremal span is the Demazure module of LLM §1.1, p. 294, realized as sections in LLM §4.1, p. 315; Jantzen, *Representations of Algebraic Groups*, Part II, Chapter 14 gives the arbitrary-field statement and its contravariant dual.
 
 ### 3.3 Integral signed-string operators (S3.3)
 
@@ -1002,7 +1002,7 @@ Choose the normalized extremal section nonzero on C(w). For v=w s_β with β>0 a
 - With λ=ω₁ and w=s₂s₁, the full-flag cover v=s₂ has β=α₁ and coefficient 1, but projects to ε₃>ε₁ with intermediate ε₂; positivity does not imply a quotient cover. The cover v=s₁ has β=α₁+α₂ and projects to the actual cover ε₃>ε₂, whose bond for the root α₂ is 1.
 - With the same w=s₁s₂ and λ=ρ the coefficients are 1 on X(s₁) and 2 on X(s₂); a model assigning coefficient 1 to every boundary component is wrong already here.
 
-*Needs:* S3.1–3.2; S5.4 for codimension-one valuations; ReductiveGroups root coordinates; S4.3's coroot bonds. BrionFlags Proposition 1.4.5 gives the complex type-A formula; the rank-one local-parameter calculation establishes the stated root-datum form.
+*Needs:* S3.1–3.2; S5.4 (positive characteristic) and S5.6 (characteristic zero and arbitrary fields) for codimension-one valuations; ReductiveGroups root coordinates; S4.3's coroot bonds. BrionFlags Proposition 1.4.5 gives the complex type-A formula; the rank-one local-parameter calculation establishes the stated root-datum form.
 
 ### 7.2 Boundary multiplicities (S7.2)
 
@@ -1018,7 +1018,7 @@ Distinguish the effective Cartier divisor of the full section from individual Sc
 - In Gr(2,4) with the standard flag, the Schubert variety X_(1)={V : V∩F₂≠0} is the quadric cone p₃₄=0, p₁₃p₂₄=p₁₄p₂₃ in ℙ⁴ with vertex the point p₁₂; its extremal Plücker coordinate p₂₄ cuts the reduced Cartier divisor X_(2)+X_(1,1), the planes X_(2) with p₂₃=p₂₄=0 and X_(1,1) with p₁₄=p₂₄=0 through the vertex, and neither plane alone is Cartier at the vertex. The pivots (2,4) give λ=(1,0) and dimension 4−1=3. In contrast, X_(2,1) has pivots (1,3), consists of F₁⊂V⊂F₃, and is the smooth ℙ(F₃/F₁)≃ℙ¹ of dimension 4−3=1.
 - On the GL₃ full flag with λ=ω₁ and w=s₁s₂, the divisor is X(s₂) with multiplicity 1 and X(s₁) does not occur, in agreement with S7.1's coefficients 1 and 0.
 
-*Needs:* S7.1; SchemeAndStackFoundations divisor and cycle classes; S5.2's reduced boundary ideals; S5.4 for the codimension-one regularity of X(w) in every characteristic. BrionFlags Propositions 1.3.5 and 1.4.5 give the complex type-A divisor and its codimension-one regularity. For O(m) on ℙ¹ the multiplicity is m, giving 0,1,2 at m=0,1,2 rather than a constant multiplicity 1.
+*Needs:* S7.1; SchemeAndStackFoundations divisor and cycle classes; S5.2's reduced boundary ideals; S5.4 (positive characteristic) and S5.6 (characteristic zero and arbitrary fields) for the codimension-one regularity of X(w) in every characteristic. BrionFlags Propositions 1.3.5 and 1.4.5 give the complex type-A divisor and its codimension-one regularity. For O(m) on ℙ¹ the multiplicity is m, giving 0,1,2 at m=0,1,2 rather than a constant multiplicity 1.
 
 ### 7.3 Cycle comparison (S7.3)
 
