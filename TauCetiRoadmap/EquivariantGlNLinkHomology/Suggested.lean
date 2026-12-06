@@ -1,6 +1,4 @@
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.Basic.Real.Basic
+import Mathlib
 import TauCeti.KnotTheory.PDCode.Oriented.Component
 import TauCeti.KnotTheory.Cobordism
 import TauCeti.KnotTheory.Slice.Genus
