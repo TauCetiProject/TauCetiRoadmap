@@ -46,16 +46,6 @@ noncomputable def lowerBoxDim {X : Type*} [PseudoEMetricSpace X] (A : Set X) : �
   ⨅ (d : ℝ≥0) (_ : ∃ᶠ ε : ℝ≥0 in 𝓝[>] 0,
     (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ)), (d : ℝ≥0∞)
 
-/-! ## Layer 1: Gaussian negative moments -/
-
-/-- 1.2: a standard Gaussian vector `G` in a nonzero finite-dimensional real inner-product space
-has `E ‖G‖^(-α) < ∞` exactly when `α` is below the dimension. -/
-theorem lintegral_norm_rpow_neg_stdGaussian_lt_top_iff {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] [MeasurableSpace E]
-    [BorelSpace E] (α : ℝ) :
-    ∫⁻ x, ‖x‖ₑ ^ (-α) ∂(stdGaussian E) < ∞ ↔ α < Module.finrank ℝ E := by
-  sorry
-
 /-! ## Layer 2: the range and dimension doubling -/
 
 section Range

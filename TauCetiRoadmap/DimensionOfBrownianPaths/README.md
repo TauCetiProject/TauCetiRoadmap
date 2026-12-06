@@ -27,14 +27,15 @@ The headline theorems are these.
 
 The probabilistic inputs are named theorems of StochasticCalculus (Lévy's uniform modulus, the
 reflection principle) and Mathlib's Brownian motion (Gaussian increments, the weak Markov property,
-symmetry, shifts). The geometric inputs are FractalGeometry's box-counting dimensions, its mass
+symmetry, shifts), with the negative moments of a Gaussian vector derived from Tau Ceti's chi
+distribution. The geometric inputs are FractalGeometry's box-counting dimensions, its mass
 distribution principle and energy criterion, and the capacitary dimension of compact sets of
 ProjectionsSlicesAndKakeya; this roadmap is the "random fractals and Brownian paths" topic that
 FractalGeometry leaves outside its scope.
 
-Layer 1 copies the definitions and proves the negative moments of a Gaussian vector. Layer 2
-treats the range: the uniform upper bound, McKean's theorem through the energy of the image of a
-capacitary measure, and the range of time sets with nonempty interior. Layer 3 computes the
+Layer 1 copies the definitions. Layer 2 treats the range: the uniform upper bound, McKean's
+theorem through the energy of the image of a capacitary measure, and the range of time sets with
+nonempty interior. Layer 3 computes the
 Hausdorff and box dimensions of the Brownian graph. Layer 4 computes the zero-hitting
 probability, bounds the level sets by counting dyadic intervals, and bounds the record times
 from below by the mass distribution principle.
@@ -68,7 +69,7 @@ from below by the mass distribution principle.
   `{t | t ≤ T ∧ ∀ s ≤ t, B s ω ≤ B t ω}`; `M t = max_{s ≤ t} B s` is the running maximum.
 - **BP** is the Bishop–Peres draft (References), cited by its printed page numbers.
 
-**Route steps used throughout (proved here).**
+**Route steps used throughout (derived here).**
 
 - *(V) A measurable continuous version.* Let `F` be `ℝ` or `E`, and `X : ℝ≥0 → Ω → F` with every
   `X t` almost everywhere measurable and almost every path continuous. Choose measurable `g q`
@@ -97,18 +98,36 @@ from below by the mass distribution principle.
   `‖X t − X s‖ = ‖b.repr (X t − X s)‖ ≤ Σᵢ |b.repr (X t) i − b.repr (X s) i|`, so `X` is Hölder
   with the same exponents.
 - *(M) Monotonicity and order of the box dimensions.* If `A ⊆ A'` then
-  `upperBoxDim A ≤ upperBoxDim A'` and `lowerBoxDim A ≤ lowerBoxDim A'`: Mathlib's
-  `coveringNumber_subset_le` gives `N(ε, A) ≤ N(ε/2, A')`, and a bound `N(ε/2, A') ≤ (ε/2)^(−t)`
-  gives `N(ε, A) ≤ ε^(−t')` for every `t' > t` once `ε` is small. Also
-  `lowerBoxDim A ≤ upperBoxDim A`, because "for all small `ε`" implies "for arbitrarily small
-  `ε`" (the filter of right neighbourhoods of `0` in `ℝ≥0` is not trivial). With
-  FractalGeometry's `dimH_le_lowerBoxDim`, `dimH A ≤ lowerBoxDim A ≤ upperBoxDim A`.
+  `upperBoxDim A ≤ upperBoxDim A'` and `lowerBoxDim A ≤ lowerBoxDim A'` (FractalGeometry 2.4, from
+  Mathlib's `coveringNumber_subset_le`, `N(ε, A) ≤ N(ε/2, A')`), and
+  `lowerBoxDim A ≤ upperBoxDim A` (FractalGeometry 2.1). With FractalGeometry's
+  `dimH_le_lowerBoxDim` (2.2), `dimH A ≤ lowerBoxDim A ≤ upperBoxDim A`.
 - *(R) Rational windows.* A set `I ⊆ ℝ≥0` with nonempty interior contains `[q, q']` for some
   rationals `0 ≤ q < q'`, and `dimH [q, q'] = 1` (`isometry_subtype_coe`, `Isometry.dimH_image`,
   `Real.dimH_of_nonempty_interior`). Every `I ⊆ ℝ≥0` has `dimH I ≤ 1`, the dimension of `ℝ`
   (`Real.dimH_univ_eq_finrank`).
+- *(G) Negative moments of a Gaussian vector.* If `E` is a finite-dimensional real inner-product
+  space with `n = finrank E ≥ 1` and `α` is real, then `∫⁻ ‖x‖ₑ^(−α) d(stdGaussian E) < ∞` if and
+  only if `α < n` (BP p. 173 and p. 199 use the finiteness for `α < d`). Tau Ceti's
+  `TauCeti.Probability.stdGaussian_map_norm` says that the image of `stdGaussian E` under the norm
+  is `chiMeasure n 1`, and `TauCeti.Probability.integrable_rpow_chiMeasure_iff` (at `k = n > 0`,
+  `s = 1`, `q = −α`) says that the real power `r ↦ r^(−α)` is integrable for `chiMeasure n 1` if
+  and only if `−n < −α`; with `integrable_map_measure`, `x ↦ ‖x‖^(−α)` (the real power) is
+  integrable for `stdGaussian E` if and only if `α < n`. The two integrands can differ only at
+  `x = 0`, where Lean's real power `0^(−α)` is `0` for `α ≠ 0` while `‖0‖ₑ^(−α)` is `∞` for
+  `α > 0`; for `x ≠ 0`, `ENNReal.ofReal_rpow_of_pos` gives `‖x‖ₑ^(−α) = ofReal (‖x‖^(−α))`.
+  The point `0` is `stdGaussian E`-null: the preimage of `{0}` under the norm is `{0}`, and
+  `chiMeasure n 1` has a density for `n > 0` (`TauCeti.Probability.chiMeasure_eq_withDensity`,
+  `withDensity_absolutelyContinuous`), so it does not charge `{0}`. The real integrand is
+  nonnegative and measurable, so its integrability is the finiteness of `∫⁻ ofReal (‖x‖^(−α))`
+  (`hasFiniteIntegral_iff_ofReal`), which equals the lower integral above (`lintegral_congr_ae`).
+  For `α < n`, `TauCeti.Probability.integral_rpow_chiMeasure` gives the value
+  `E ‖G‖^(−α) = 2^(−α/2) Γ((n − α)/2)/Γ(n/2)`: `√(π/2)` for `n = 2`, `α = 1`, and `1` for `n = 3`,
+  `α = 2`. The hypothesis `n ≥ 1` is needed: for `E = 0` the standard Gaussian is the unit mass at
+  `0`, and the lower integral is `‖0‖ₑ^(−α)`: `∞` for `α > 0`, `1` for `α = 0` and `0` for
+  `α < 0`. It is finite exactly for `α ≤ 0`, whereas `α < n` reads `α < 0`.
 
-## Layer 1: definitions and Gaussian negative moments
+## Layer 1: definitions
 
 ### 1.1 Copied definitions
 
@@ -117,49 +136,16 @@ Copy verbatim, in this roadmap's namespace, `IsBrownianVector` from StochasticCa
 The copies are what the statements below mention; the theorems of those roadmaps about them are
 cited, not restated.
 
-### 1.2 Negative moments of a Gaussian vector
-
-Prove `lintegral_norm_rpow_neg_stdGaussian_lt_top_iff`: for a nonzero finite-dimensional real
-inner-product space `E` and every real `α`, `∫⁻ ‖x‖ₑ^(−α) d(stdGaussian E) < ∞` if and only if
-`α < finrank E` (BP p. 173 and p. 199 use the finiteness for `α < d`).
-
-Route (proved here). Let `n = finrank E ≥ 1`. Mathlib's `stdGaussian_map` with the isometry
-`(stdOrthonormalBasis ℝ E).repr` and `map_pi_eq_stdGaussian` turn the integral into
-`∫⁻ ‖y‖ₑ^(−α)` against the product of `n` standard Gaussians on `EuclideanSpace ℝ (Fin n)`. By
-`gaussianReal_of_var_ne_zero` each factor is Lebesgue measure with density `(2π)^(−1/2) e^(−y²/2)`;
-the product of the densities is a density of the product measure (both measures agree on boxes,
-`Measure.pi_eq`), so the integral is `∫⁻ ‖y‖^(−α) ψ(y) dy` with
-`ψ(y) = (2π)^(−n/2) e^(−‖y‖²/2)`. On the unit ball `ψ` lies between `(2π)^(−n/2) e^(−1/2)` and
-`(2π)^(−n/2)`; outside it `‖y‖^(−α) ψ(y)` is at most `ψ(y)` when `α ≥ 0` and at most
-`(2π)^(−n/2) ‖y‖^(−α) e^(−‖y‖²/2)`, an integrable function, when `α < 0`. So the integral is finite
-if and only if `‖y‖^(−α)` is integrable on the unit ball, which by Mathlib's
-`integrable_fun_norm_addHaar` (applied to `r ↦ r^(−α)` on `(0, 1)`, zero elsewhere) holds if and
-only if `r^(n − 1 − α)` is integrable on `(0, 1)`, that is
-(`intervalIntegral.integrableOn_Ioo_rpow_iff`) `n − 1 − α > −1`.
-
-**Checks.**
-
-- `n = 2`, `α = 1`: `‖G‖` has the Rayleigh density `r e^(−r²/2)`, so
-  `E ‖G‖^(−1) = ∫₀^∞ e^(−r²/2) dr = √(π/2)`. `n = 3`, `α = 2`: `E ‖G‖^(−2) = 1`. In general
-  `E ‖G‖^(−α) = 2^(−α/2) Γ((n − α)/2)/Γ(n/2)` for `α < n`.
-- `α = n` is excluded: the radial integrand is `r^(−1)` and `∫₀¹ dr/r = ∞`.
-- `E = 0` is excluded: the standard Gaussian is the unit mass at `0`, and `‖0‖ₑ^(−α)` is `∞` for
-  `α > 0` but `1` for `α = 0`, so the integral is finite exactly for `α ≤ 0`, not for `α < 0`.
-
-*Needs:* Mathlib `stdGaussian`, `stdGaussian_map`, `map_pi_eq_stdGaussian`,
-`gaussianReal_of_var_ne_zero`, `Measure.pi_eq`, `integrable_fun_norm_addHaar`,
-`intervalIntegral.integrableOn_Ioo_rpow_iff`.
-
 ### Examples
 
-For the increment `X t − X s` of 2.2's route in `E` of dimension `2`, `t ≠ s`, the moment with
-`α = 1` is `|t − s|^(−1/2) √(π/2)`; integrated over `[0, 1]²` this gives
+For the increment `X t − X s` of 2.2's route in `E` of dimension `2`, `t ≠ s`, the moment of (G)
+with `α = 1` is `|t − s|^(−1/2) √(π/2)`; integrated over `[0, 1]²` this gives
 `(8/3) √(π/2)`, the expected `1`-energy of the occupation measure of BP (6.4.2), using
 `∫₀¹ ∫₀¹ |t − s|^(−1/2) ds dt = 8/3`.
 
 ### Dependencies
 
-Mathlib only; 1.1 copies from StochasticCalculus §6.4 and FractalGeometry §2.1.
+1.1 copies from StochasticCalculus §6.4 and FractalGeometry §2.1.
 
 ## Layer 2: the range and dimension doubling
 
@@ -212,8 +198,8 @@ many `α` approach `dimH A`.
   by `√|x − y|` (`gaussianReal_map_const_mul`). The joint law of the coordinates is the product of
   these laws (`iIndepFun_iff_map_fun_eq_pi_map`), and with `stdGaussian_eq_map_pi_orthonormalBasis`
   for `b`, `X x − X y` has the law of `√|x − y| · G`, `G` standard Gaussian in `E`. Hence
-  `E ‖Y x − Y y‖^(−2α) = |x − y|^(−α) · m` with `m = E ‖G‖^(−2α)`, finite by 1.2 because
-  `2α < 2 dimH A ≤ d`.
+  `E ‖Y x − Y y‖^(−2α) = |x − y|^(−α) · m` with `m = E ‖G‖^(−2α)`, finite by (G) (with
+  `n = d ≥ 1`) because `2α < 2 dimH A ≤ d`.
 - *Conclusion.* So `E E_{2α}(ν_ω) = m · E_α(μ) < ∞` (the diagonal is `μ ⊗ μ`-null) and
   `E_{2α}(ν_ω) < ∞` for almost every `ω`. The preimage of `Y(A)` under `x ↦ Y x.toNNReal` contains
   `K`, so `ν_ω (Y(A)) ≥ μ K = 1` (Mathlib `Measure.le_map_apply`). FractalGeometry's
@@ -232,7 +218,7 @@ many `α` approach `dimH A`.
   continuous path and of dimension at most `1/2` by 4.3, is mapped to `{0}`; a version of the
   theorem uniform in `A` would give it dimension `0`, which BP Theorem 6.10.6 (p. 187) excludes.
 
-*Needs:* 1.2, 2.1, (V); ProjectionsSlicesAndKakeya 1.1 (`capacity`) and 1.2
+*Needs:* (G), 2.1, (V); ProjectionsSlicesAndKakeya 1.1 (`capacity`) and 1.2
 (`dimH_eq_iSup_capacity`); FractalGeometry 3.3 (`hausdorffMeasure_eq_top_of_energy_ne_top`);
 Mathlib `IsPreBrownianReal.hasLaw_sub`, `iIndepFun.comp`, `iIndepFun_iff_map_fun_eq_pi_map`,
 `gaussianReal_map_const_mul`, `stdGaussian_eq_map_pi_orthonormalBasis`, `lintegral_lintegral_swap`,
@@ -270,8 +256,8 @@ Remark 6.4.7, p. 173; not proved here): dimension `2` does not mean positive are
 
 ### Dependencies
 
-Layer 1; StochasticCalculus 6.3 through (H); ProjectionsSlicesAndKakeya 1.1–1.2;
-FractalGeometry 3.3.
+Layer 1; StochasticCalculus 6.3 through (H); Tau Ceti's chi distribution through (G);
+ProjectionsSlicesAndKakeya 1.1–1.2; FractalGeometry 3.3.
 
 ## Layer 3: the graph
 
@@ -325,7 +311,7 @@ Route.
 - At `α = 3/2` the first exponent of the route's bound is `1/2 − α = −1`, and `∫₀¹ du/u = ∞`: the
   bound stops exactly at the claimed dimension.
 
-*Needs:* (V), (H), (M), (R); FractalGeometry 2.2 (`dimH_le_lowerBoxDim`) and 3.3;
+*Needs:* (V), (H), (M), (R); FractalGeometry 2.1, 2.2 (`dimH_le_lowerBoxDim`), 2.4 and 3.3;
 Mathlib `Metric.coveringNumber_two_mul_le_externalCoveringNumber`,
 Mathlib `IsPreBrownianReal.hasLaw_sub`, `lintegral_lintegral_swap`,
 `le_dimH_of_hausdorffMeasure_ne_zero`, `dimH_iUnion`.
@@ -337,7 +323,7 @@ is `(2/√(2π)) · 6`), integrable on `(0, 1]`; at `α = 1.49` the first expone
 
 ### Dependencies
 
-Layer 1; StochasticCalculus 6.3 through (H); FractalGeometry 2.2 and 3.3.
+Layer 1; StochasticCalculus 6.3 through (H); FractalGeometry 2.1, 2.2, 2.4 and 3.3.
 
 ## Layer 4: level sets and record times
 
@@ -345,7 +331,7 @@ Layer 1; StochasticCalculus 6.3 through (H); FractalGeometry 2.2 and 3.3.
 
 Prove `measure_exists_eq_zero_eq`: if `IsBrownianReal B P`, `a > 0` and `ε ≥ 0`, then
 `P{∃ t ∈ [a, a + ε], B t = 0} = (2/π) arctan √(ε/a)` (BP Exercise 6.12 asks for this value; BP
-Lemma 6.10.4, pp. 184–185, proves the bound `C √(ε/(a + ε))`).
+Lemma 6.10.4, p. 185, proves the bound `C √(ε/(a + ε))`).
 
 Route (proved here; it replaces the conditioning in BP's proof of Lemma 6.10.4 by the reflection
 principle). Work for a general level `c`; `c = 0` gives this statement and 4.2 the bound.
@@ -392,7 +378,7 @@ principle). Work for a general level `c`; `c = 0` gives this statement and 4.2 t
 ### 4.2 Hitting a level in a window
 
 Prove `measure_exists_eq_le`: if `IsBrownianReal B P`, `c ∈ ℝ`, `a > 0` and `ε ≥ 0`, then
-`P{∃ t ∈ [a, a + ε], B t = c} ≤ (2/π) √(ε/a)` (BP Lemma 6.10.4, pp. 184–185, for `c = 0`).
+`P{∃ t ∈ [a, a + ε], B t = c} ≤ (2/π) √(ε/a)` (BP Lemma 6.10.4, p. 185, for `c = 0`).
 
 Route (proved here). By 4.1's route the probability is `P{|c − √a G| ≤ √ε |G'|}`. Conditionally on
 `G' = w`, this is the probability that `√a G` lies in an interval of length `2 √ε |w|`, at most
@@ -443,8 +429,8 @@ Route (BP's proof, with 4.2 in place of Lemma 6.10.4). Fix `n ≥ 1` and write `
   for bounded `I`.
 - At `m = 4`, `Σ_{j=1}^{15} j^(−1/2) = 6.41… ≤ 2 √15 = 7.74…`, and `1 + (2/π) · 6.41… = 5.08… ≤ 12`.
 
-*Needs:* 4.2, (M); FractalGeometry 2.2 (`dimH_le_lowerBoxDim`); Mathlib `lintegral_tsum`,
-`ae_lt_top`, `Metric.coveringNumber_anti`, `dimH_iUnion`.
+*Needs:* 4.2, (M); FractalGeometry 2.1, 2.2 (`dimH_le_lowerBoxDim`) and 2.4; Mathlib
+`lintegral_tsum`, `ae_lt_top`, `Metric.coveringNumber_anti`, `dimH_iUnion`.
 
 ### 4.4 Record times have dimension at least one half
 
@@ -500,15 +486,16 @@ the count grows like the square root of the number of intervals.
 
 ### Dependencies
 
-StochasticCalculus 6.2 and 6.3; FractalGeometry 2.2, 3.1; Mathlib's Brownian motion.
+StochasticCalculus 6.2 and 6.3; FractalGeometry 2.1, 2.2, 2.4 and 3.1; Mathlib's Brownian
+motion.
 
 ## Scope and ownership
 
-This roadmap owns: the negative moments of a Gaussian vector (1.2); the uniform upper bound and
-McKean's dimension doubling for Brownian motion in a finite-dimensional inner-product space
-(2.1, 2.2); the dimension of the range (2.3); the dimension of the Brownian graph (3.1); the
-zero-hitting probability in a window and its bound at every level (4.1, 4.2); the upper bound for
-level sets (4.3); the lower bound for record times (4.4).
+This roadmap owns: the uniform upper bound and McKean's dimension doubling for Brownian motion
+in a finite-dimensional inner-product space (2.1, 2.2); the dimension of the range (2.3); the
+dimension of the Brownian graph (3.1); the zero-hitting probability in a window and its bound at
+every level (4.1, 4.2); the upper bound for level sets (4.3); the lower bound for record times
+(4.4).
 
 Already owned elsewhere and therefore not targets:
 
@@ -516,6 +503,11 @@ Already owned elsewhere and therefore not targets:
   the weak Markov property (`IsPreBrownianReal.indepFun_shift`), shifts, symmetry and scaling,
   the standard Gaussian measure on an inner-product space, the Hausdorff dimension with
   `HolderOnWith.dimH_image_le`, and covering numbers.
+- Tau Ceti owns the chi distribution as the law of the norm of a standard Gaussian vector and its
+  real moments (`TauCeti.Probability.stdGaussian_map_norm`,
+  `TauCeti.Probability.integrable_rpow_chiMeasure_iff`,
+  `TauCeti.Probability.integral_rpow_chiMeasure`), from which (G) derives the negative moments
+  that 2.2 uses.
 - StochasticCalculus owns Lévy's uniform modulus (6.3, `brownian_exact_uniform_modulus`), the
   reflection principle (6.2), the strong Markov property (6.1), the local time and the Tanaka
   formula (6.6), and the predicate `IsBrownianVector` (6.4), copied here. Its §1.1 constructs a
@@ -541,7 +533,8 @@ Not treated here:
 - The upper bound for record times, the perfectness and uncountability of the zero set (BP
   Theorem 6.10.1, which uses the strong Markov property at first zeros after rational times), and
   level sets uniform in the level.
-- Kaufman's uniform dimension doubling for `d ≥ 2` (BP Theorem 7.1.5), the vanishing of the
+- Kaufman's uniform dimension doubling for `d ≥ 2` (stated as BP Theorem 6.4.5, p. 172; proved as
+  BP Theorem 7.1.5, p. 200, for `d ≥ 3`, with `d = 2` left as Exercise 7.1), the vanishing of the
   two-dimensional measure of planar Brownian paths (BP Theorem 6.8.2), exact Hausdorff measure
   functions, McKean's theorem for Borel or analytic time sets (which needs Frostman's lemma beyond
   compact sets, a statement no roadmap on main makes; google-deepmind's formal-papers proves it for
@@ -550,7 +543,7 @@ Not treated here:
   Brownian motion.
 
 Prior formalization. No Lean statement of a Hausdorff or box dimension of a Brownian set was found
-in Mathlib, Tau Ceti, the roadmaps on main, the open pull requests, or the public collections
+in Mathlib, Tau Ceti, the other roadmaps of this repository, or the public collections
 atlas-lean, LeanPool, cslib-frontier, physlib, math-proof/lemma, formal-conjectures, lean-CA,
 lean-CKMA and lean-NASC. Hölder continuity of Brownian paths, the content of (H), is proved in three
 of them: atlas-lean (facebookresearch, commit `f99a5a5dc`),
@@ -592,14 +585,12 @@ material but no dimension statement on Brownian paths.
   `(B t)_{t ≤ t₀}`), `IsBrownianReal.shift`, `IsBrownianReal.neg`.
 - `Mathlib/Probability/HasLaw.lean`: `HasLaw.isProbabilityMeasure`.
 - `Mathlib/Probability/Distributions/Gaussian/Multivariate.lean`: `stdGaussian E`
-  (finite-dimensional real inner-product space), `stdGaussian_map` (image under a linear
-  isometry equivalence), `map_pi_eq_stdGaussian`, `stdGaussian_eq_map_pi_orthonormalBasis`.
+  (finite-dimensional real inner-product space), `stdGaussian_eq_map_pi_orthonormalBasis`.
   `Mathlib/Probability/Distributions/Gaussian/Real.lean`: `gaussianReal`,
   `gaussianReal_of_var_ne_zero` (density `gaussianPDF` for nonzero variance).
-- `Mathlib/MeasureTheory/Constructions/HaarToSphere.lean`: `integrable_fun_norm_addHaar`
-  (`Integrable (fun x => f ‖x‖) μ ↔ IntegrableOn (fun y => y ^ (finrank E − 1) • f y) (Ioi 0)`,
-  `E` nontrivial, `μ` additive Haar). `Mathlib/Analysis/SpecialFunctions/Integrability/Basic.lean`:
-  `intervalIntegral.integrableOn_Ioo_rpow_iff` (`0 < t`).
+- `integrable_map_measure`, `hasFiniteIntegral_iff_ofReal` (nonnegative `f`:
+  `HasFiniteIntegral f μ ↔ ∫⁻ ofReal (f a) ∂μ < ∞`), `ENNReal.ofReal_rpow_of_pos`,
+  `withDensity_absolutelyContinuous`, `lintegral_congr_ae`.
   `Mathlib/Analysis/SpecialFunctions/PolarCoord.lean`: `lintegral_comp_polarCoord_symm`.
   `Real.arctan_inv_of_pos`.
 - `Mathlib/Topology/MetricSpace/HausdorffDimension.lean`: `HolderOnWith.dimH_image_le`
@@ -613,16 +604,27 @@ material but no dimension statement on Brownian paths.
   `measurable_uncurry_of_continuous_of_measurable`, `lintegral_lintegral_swap` (a.e.-measurable
   integrand for the product of s-finite measures), `lintegral_tsum`, `ae_lt_top`,
   `Measure.le_map_apply` (`μ (f ⁻¹' s) ≤ μ.map f s` for a.e.-measurable `f`, any `s`),
-  `Measure.prod_apply_symm`, `Measure.pi_eq`, `Measure.comap`, `iIndepFun.comp`,
+  `Measure.prod_apply_symm`, `Measure.comap`, `iIndepFun.comp`,
   `indepFun_iff_map_prod_eq_prod_map_map` (finite measure), `StieltjesFunction.measure`,
   `StieltjesFunction.measure_Ioc`, `StieltjesFunction.measure_Icc`, `HolderOnWith.mono`,
   `intermediate_value_Icc`.
 
 ### From Tau Ceti
 
-Nothing is used: Tau Ceti's Brownian files (filtered Brownian motion, Girsanov, the exponential
-martingale, geometric Brownian motion) contain no statement on path geometry, and its fractal and
-Gaussian files are not needed beyond Mathlib.
+- `TauCeti/Probability/Distributions/Chi/Gaussian.lean`: `TauCeti.Probability.stdGaussian_map_norm
+  (E)` (`E` a finite-dimensional real inner-product space with Borel σ-algebra):
+  `(stdGaussian E).map (fun x ↦ ‖x‖) = chiMeasure (Module.finrank ℝ E) 1`. Used in (G).
+- `TauCeti/Probability/Distributions/Chi/Moments.lean`:
+  `TauCeti.Probability.integrable_rpow_chiMeasure_iff (hk : 0 < k) (hs : 0 < s) (q : ℝ)`:
+  `Integrable (fun x : ℝ ↦ x ^ q) (chiMeasure k s) ↔ -k < q`; and
+  `TauCeti.Probability.integral_rpow_chiMeasure (hk : 0 < k) (hs : 0 < s) (hq : -k < q)`:
+  `∫ x, x ^ q ∂chiMeasure k s = s ^ q * 2 ^ (q / 2) * Γ((k + q) / 2) / Γ(k / 2)`. Used in (G).
+- `TauCeti/Probability/Distributions/Chi/Basic.lean`: `TauCeti.Probability.chiMeasure_eq_withDensity
+  (hk : 0 < k) (hs : 0 < s)`: `chiMeasure k s` is Lebesgue measure with the chi density. Used in
+  (G).
+
+Tau Ceti's Brownian files (filtered Brownian motion, Girsanov, the exponential martingale,
+geometric Brownian motion) contain no statement on path geometry and are not used.
 
 ### From TauCetiRoadmap.StochasticCalculus
 
@@ -637,7 +639,9 @@ Gaussian files are not needed beyond Mathlib.
 ### From TauCetiRoadmap.FractalGeometry
 
 - §2.1, `upperBoxDim`, `lowerBoxDim` on a `PseudoEMetricSpace` (copied in 1.1).
+- §2.1, the fact `lowerBoxDim A ≤ upperBoxDim A` listed under the definitions. Used in (M).
 - §2.2, `dimH_le_lowerBoxDim (A : Set X)` on an `EMetricSpace`: `dimH A ≤ lowerBoxDim A`.
+- §2.4, the fact that both box-counting dimensions are monotone in the set. Used in (M).
 - §3.1, `measure_le_mul_hausdorffMeasure (μ) (hs : 0 ≤ s) (hC : C ≠ 0) (hε : 0 < ε)
   (h : ∀ x ∈ E, ∀ r, 0 < r → r ≤ ε → μ (closedBall x r) ≤ C * ENNReal.ofReal r ^ s)`:
   `μ E ≤ C * μH[s] E`, on a Borel metric space. Used in 4.4.
@@ -659,5 +663,5 @@ Gaussian files are not needed beyond Mathlib.
   1 December 2015,
   [book1Dec15.pdf](https://www.math.stonybrook.edu/~bishop/classes/math324.F15/book1Dec15.pdf):
   Lemma 5.1.2, pp. 136–137; Corollaries 6.4.1–6.4.2, p. 171; Theorem 6.4.3 with both parts of
-  its proof, pp. 172–174; Theorem 6.4.6, p. 173; Lemmas 6.10.3–6.10.5 and Theorem 6.10.6,
-  pp. 184–187; Theorem 7.1.2, p. 199.
+  its proof, pp. 172–174; Theorem 6.4.5, p. 172; Theorem 6.4.6, p. 173; Lemmas 6.10.3–6.10.5
+  and Theorem 6.10.6, pp. 184–187; Theorem 7.1.2, p. 199; Theorem 7.1.5, p. 200.
