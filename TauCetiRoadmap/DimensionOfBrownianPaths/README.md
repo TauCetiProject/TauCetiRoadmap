@@ -539,13 +539,43 @@ Not treated here:
   functions, McKean's theorem for Borel or analytic time sets (which needs Frostman's lemma beyond
   compact sets, a statement no roadmap on main makes; google-deepmind's formal-papers proves it for
   analytic subsets of Euclidean space, `exists_frostmanMeasure_of_analyticSet` in
-  `PaperLib/MeasureTheory/Geometric/FrostmanLemma.lean`), packing dimension, and fractional
+  `PaperLib/MeasureTheory/Geometric/FrostmanLemma.lean`, and formal-papers-2023 proves McKean's
+  theorem for Borel time sets, see Prior formalization), packing dimension, and fractional
   Brownian motion.
 
-Prior formalization. No Lean statement of a Hausdorff or box dimension of a Brownian set was found
-in Mathlib, Tau Ceti, the other roadmaps of this repository, or the public collections
-atlas-lean, LeanPool, cslib-frontier, physlib, math-proof/lemma, formal-conjectures, lean-CA,
-lean-CKMA and lean-NASC. Hölder continuity of Brownian paths, the content of (H), is proved in three
+Prior formalization. Two collections of google-deepmind (Apache-2.0) prove, without `sorry`,
+dimensions of Brownian sets; neither is a dependency of Tau Ceti, so the statements below remain
+targets here.
+formal-papers-2023 (commit `757f8f12`), in its formalisation of Kern and Pleschberger
+(arXiv:2312.13800), proves in `arxiv/2312.13800/Papers/arxiv_2312_13800/MainResults.lean` the
+theorem `cor_dim_range_stable_ennreal`: for an isotropic `α`-stable Lévy process `X` with values
+in `EuclideanSpace ℝ (Fin d)` (its predicate `IsIsotropicStableLevyProcess`) and every Borel
+`T ⊆ [0, ∞)`, almost surely `dimH X(T) = min (α dimH T) d`. At `α = 2` this is McKean's theorem
+(2.2) for Borel rather than closed time sets and without the condition `2 dimH T ≤ d`; it is
+stated for that predicate on `EuclideanSpace ℝ (Fin d)`, into which formal-papers turns
+independent Brownian coordinates (`IsIndepBrownian.isIsotropicStableLevyProcess`, which needs
+every path continuous and started at `0`, and
+`IsIndepBrownian.exists_isIsotropicStableLevyProcess_modification`, in
+`PaperLib/Probability/LevyProcess/IsotropicStable/Basic.lean`), whereas 2.2 is stated for
+`IsBrownianVector` coordinates in an orthonormal basis of an inner-product space. For `d ≥ 2` the
+same theorem gives dimension `2` for one fixed time set with nonempty interior; 2.3 asks for all
+such sets outside one null set. formal-papers (commit `73c76b4b`) proves, in
+`PaperLib/Probability/StochasticProcess/FractionalGraph.lean`,
+`dimH_euclideanGraphSet_brownian_fin_one_ae`: for `IsBrownianReal B P` and fixed `0 ≤ a < b`,
+almost surely the graph of `B` over `[a, b]`, in `EuclideanSpace ℝ (Fin 2)`, has Hausdorff
+dimension `3/2`. 3.1 asks for every time set with nonempty interior outside one null set, in
+`ℝ × ℝ`, and adds both box dimensions `3/2` over bounded sets. The same file proves
+`IsFractionalBrownianMotion.ae_memHolderOn_Icc` (almost surely, Hölder of every exponent below the
+Hurst index on every `[0, T]`), whose Brownian case is (H) for positive exponents. In
+`PaperLib/Probability/BrownianMotion/ArcsineLaws/LastZero.lean`,
+`IsBrownianReal.hasLaw_brownianLastZero_of_pos` gives the arcsine law of the last zero before `θ`
+for `IsBrownianReal W P` with measurable coordinates; with that hypothesis 4.1 follows from it at
+`θ = a + ε`, since a continuous path vanishes in `[a, a + ε]` exactly when that last zero is at
+least `a`, and `(2/π) arccos √(a/(a + ε)) = (2/π) arctan √(ε/a)`; 4.1 is stated without it. Apart
+from these, no Lean statement of a Hausdorff or box dimension of a Brownian set was found in
+Mathlib, Tau Ceti, the other roadmaps of this repository, or the public collections atlas-lean,
+LeanPool, cslib-frontier, physlib, math-proof/lemma, formal-conjectures, lean-CA, lean-CKMA and
+lean-NASC. Hölder continuity of Brownian paths, the content of (H), is proved in three
 of them: atlas-lean (facebookresearch, commit `f99a5a5dc`),
 `MathlibExt/Probability/BrownianHolder.lean`, `IsBrownianReal.ae_holderOnWith` (for each exponent
 below `1/2` and each horizon, almost every path of an `IsBrownianReal` process is Hölder on
@@ -556,13 +586,13 @@ every exponent below `1/2` on every `[0, T]`, which also covers (V) for scalar p
 LeanPool (commit `c948577d`), `LeanPool/KLS/BrownianMotion/Gaussian/BrownianMotion.lean`,
 `IsPreBrownianReal.memHolder_mk` (local Hölder continuity of the continuous modification, by Rémy
 Degenne). (H) is derived here from StochasticCalculus 6.3 so that the routes rest on statements of
-this repository. The formal-papers collection of google-deepmind (Apache-2.0, commit `73c76b4b`)
-proves without `sorry`, in `PaperLib/MeasureTheory/Geometric/GraphDimension/HolderOscillation.lean`,
+this repository. formal-papers also proves, in
+`PaperLib/MeasureTheory/Geometric/GraphDimension/HolderOscillation.lean`,
 the theorem upperBoxDim_graphOn_Icc_le_of_holderOnWith: the graph of a function Hölder of exponent
 `σ ∈ (0, 1]` on `[a, b]` has upper box dimension at most `2 − σ` (with its own `upperBoxDim`); the
 covering count in 3.1's route is that statement for the Brownian path, written out because the
 roadmap does not depend on that collection, and no target on graphs of general Hölder functions is
-stated here. It has no statement on Brownian paths. Sascha Troscheit's lean-fractal-geometry (commit
+stated here. Sascha Troscheit's lean-fractal-geometry (commit
 `2f3f258`) contains, in `BrownianImages/`, a sorry-free formalisation of his paper on distinguishing
 time sets and measures from their planar Brownian images (correlation profiles, Minkowski
 reconstruction of the occupation measure); it states no Hausdorff dimension of a Brownian range,
