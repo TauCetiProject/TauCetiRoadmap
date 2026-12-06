@@ -2266,169 +2266,142 @@ by `a ↦ a · φ(δ)^λ`, `λ ∈ R^*`, have isomorphic interiors.
 
 ### 8.4 The ten multiplicative affine boundary types
 
-Construct the ten types of the following table as split families over any field. For a
-specific field, choose the indicated number of distinct rational centres on each smooth
-boundary component, or take a field extension with enough points. The labelled boundary
-and the indicated basis of the Picard lattice are split over the field of the centres. The
-type in the first column is the boundary type. In the third column the form on
-`R = D^⊥/ℤδ` has its sign reversed. Write `⟨a⟩` for the rank-one lattice generated
-by a vector of square `a`. The index `s` is the index of the boundary lattice in its
-saturation in `δ^⊥/ℤδ`, as in §8.3.
+For each of the ten types construct a toric model of the open surface, and a compactification
+whose reduced anticanonical cycle is nef of square zero. Use the fans and multiplicities of
+Mizuno, Appendix A, in coordinates `(x,y) ↦ (y,x)` relative to the drawings. This coordinate
+change keeps the appendix's ray labels and makes their order clockwise, as used in §7.2.
+The labels below describe the boundary type after the corner contractions. Mizuno's
+appendix indexes the same rows by the orthogonal symmetry types, from `E₈⁽¹⁾` to `E₀⁽¹⁾`.
 
-| Boundary type | Number of components | `(R, −·)` | `s` | Vectors of square two |
+**The toric model.** Write `S = ((1,0),(0,−1),(−1,0),(0,1))` for the fan of
+`ℙ¹ × ℙ¹`. In each row take the smooth complete toric surface `Ȳ` of the listed
+fan. On the open orbit of its `j`-th boundary component choose `r_j` pairwise
+distinct rational points, with the counts in the last column. Blow up these points
+and take the strict transform `D′` of the toric boundary. By §6.2 this is an
+anticanonical cycle and `(Y′,D′) → (Ȳ,D̄)` is a toric model of the open surface
+`U = Y′ ∖ D′`. Over every field the parameter space is the open subset of the
+product of the split boundary tori where the specified points are distinct.
+
+| Boundary type | Primitive rays in clockwise order | Smooth centres on each ray |
+| --- | --- | --- |
+| `A₀⁽¹⁾*` | `S` | `(6,1,3,1)` |
+| `A₁⁽¹⁾` | `S` | `(4,1,2,3)` |
+| `A₂⁽¹⁾` | `S` | `(3,1,3,2)` |
+| `A₃⁽¹⁾` | `S` | `(2,2,2,2)` |
+| `A₄⁽¹⁾` | `(1,0), (1,−1), (0,−1), (−1,0), (0,1)` | `(1,1,1,2,2)` |
+| `A₅⁽¹⁾` | `(1,0), (1,−1), (0,−1), (−1,0), (−1,1), (0,1)` | `(1,1,1,1,1,1)` |
+| `A₆⁽¹⁾` | `(2,−1), (1,−1), (0,−1), (−1,0), (−1,1), (0,1), (1,0)` | `(1,0,1,1,1,1,0)` |
+| `A₇⁽¹⁾` | `(2,−1), (1,−1), (0,−1), (−1,−1), (−1,0), (−1,1), (0,1), (1,0)` | `(1,0,0,1,0,1,1,0)` |
+| `A₇⁽¹⁾′` | `(2,−1), (1,−1), (0,−1), (−1,0), (−2,1), (−1,1), (0,1), (1,0)` | `(1,0,1,0,1,0,1,0)` |
+| `A₈⁽¹⁾` | `(2,−1), (1,−1), (0,−1), (−1,−1), (−1,0), (−1,1), (−1,2), (0,1), (1,0)` | `(1,0,0,1,0,0,1,0,0)` |
+
+**The square-zero boundary.** Use the component labels of the fan for the strict transforms
+`D′_j`. In the first three rows the following corner contractions give a pair `(Y,D)`
+with the same open surface. The weight vector is taken in the original four-component
+boundary, so `f^*D = ∑ w_j D′_j` for the resulting morphism `f : Y′ → Y`.
+
+| Boundary type | Initial self-intersections | Components contracted, in order | Weights w |
+| --- | --- | --- | --- |
+| `A₀⁽¹⁾*` | `(−6,−1,−3,−1)` | `2, 4, 3` | `(1,3,2,3)` |
+| `A₁⁽¹⁾` | `(−4,−1,−2,−3)` | `2, 3` | `(1,3,2,1)` |
+| `A₂⁽¹⁾` | `(−3,−1,−3,−2)` | `2` | `(1,2,1,1)` |
+
+For `A₀⁽¹⁾*`, contracting the disjoint curves `D′₂` and `D′₄` leaves
+two components of square `−4` and `−1` meeting transversally at two points.
+Contracting the latter identifies these points on the former to create the node
+and raises its square by four. For `A₁⁽¹⁾`, the first contraction gives a
+triangle of squares `(−3,−1,−3)` in the order of the surviving labels. The
+second gives two components of square `−2` meeting at two nodes. For
+`A₂⁽¹⁾`, the two neighbours of the contracted curve increase their squares
+by one, giving a triangle of `(−2)`-curves. The weights follow by reversing
+the contractions and using the pullback formula at a node in §8.1. In the seven
+remaining rows every strict boundary component already has square `−2`.
+Use the identity for `f` and use weight one on every component. Thus in every
+row the map from the toric model to the square-zero pair is a composite of
+corner contractions, and the inclusion of the dense torus in its open surface
+comes from the displayed fan.
+
+**Integral lattices.** Let `n` count the components after the contractions and put
+`δ = [D]`. Repeat the primitive rays `r_j` times in the clockwise order to obtain
+`v_1,…,v_m` with `m=12−n`, and let `e_i` be the corresponding coordinate
+vectors. Under §7.2 the class `f^*δ` corresponds to the vector `d` with coordinate
+`w_j` at each centre on component `j`. By §§7.3 and 8.1, the quotient
+`R=D^⊥/ℤδ` with its form reversed is `ker V/ℤd` with the form `b`. In
+particular, the two summands in the six-component row share one null direction before
+taking the quotient.
+
+| Boundary type | Components of D | Lattice with reversed form | Saturation index | Vectors of square two |
 | --- | ---: | --- | ---: | ---: |
-| `A₀⁽¹⁾*` (nodal) | 1 | `Q(E₈)` | 1 | 240 |
+| `A₀⁽¹⁾*` | 1 | `Q(E₈)` | 1 | 240 |
 | `A₁⁽¹⁾` | 2 | `Q(E₇)` | 1 | 126 |
 | `A₂⁽¹⁾` | 3 | `Q(E₆)` | 1 | 72 |
 | `A₃⁽¹⁾` | 4 | `Q(D₅)` | 1 | 40 |
 | `A₄⁽¹⁾` | 5 | `Q(A₄)` | 1 | 20 |
 | `A₅⁽¹⁾` | 6 | `Q(A₂) ⊕ Q(A₁)` | 1 | 8 |
-| `A₆⁽¹⁾` | 7 | Gram matrix `[[2, −1], [−1, 4]]` | 1 | 2 |
+| `A₆⁽¹⁾` | 7 | `[[2, −1], [−1, 4]]` | 1 | 2 |
 | `A₇⁽¹⁾` | 8 | `⟨8⟩` | 1 | 0 |
 | `A₇⁽¹⁾′` | 8 | `⟨2⟩` | 2 | 2 |
-| `A₈⁽¹⁾` | 9 | zero lattice | 3 | 0 |
+| `A₈⁽¹⁾` | 9 | `zero lattice` | 3 | 0 |
 
-For one component take the split nodal cubic `xyz − x³ − y³ = 0` in the plane and
-blow up nine distinct smooth points. Its normalisation is
-`[s:t] ↦ [s²t:st²:s³+t³]`, with the two coordinate points as the preimages of the node.
-For two components use the line `z=0` and the conic `xy=z²`. They meet transversally at
-the two coordinate points on the line. Blow up three distinct points of the line and six
-of the conic away from the nodes. In both cases take the strict transform of the cubic
-as boundary. Each open boundary component is isomorphic to `𝔾_m`. The total boundary
-class is `δ=3h−∑ E_i`, where `h` is the pullback of a line and the `E_i` are the nine
-exceptional classes. In the two-component case the classes are
-`h−E_1−E_2−E_3` and `2h−E_4−⋯−E_9`. They have square `−2` and meet in two nodes.
+Here `⟨a⟩` denotes a rank-one lattice generated by a vector of square `a`. The
+saturation index is the one in §8.3. To verify the table, take the unique representative
+of each quotient class with first coordinate zero, since `d₁=1`. In the equations
+`Vx=0`, eliminate the two coordinates in the middle column of the next table.
+Their rays generate the subgroup spanned by the remaining rays, as is checked by
+the determinants of the ray pairs. Thus the other coordinates are free over
+`ℤ`. The displayed vectors are in the kernel, and their matrices in these free
+coordinates have determinant of absolute value one. In the last row there are no
+free coordinates.
 
-Choose the representative of each class in `R` with `E_9` coefficient zero. For one
-component take `E_i−E_{i+1}` for `1≤i≤7` and `h−E_1−E_2−E_3`. For two components take
-`E_i−E_{i+1}` for `i=1,2,4,5,6,7` and `h−E_1−E_4−E_5`. The degree conditions on the
-components show these are integral bases: subtract the given vector with `h` coefficient
-one until the `h` coefficient is zero, then use consecutive differences within each
-group, where the coefficients sum to zero. Their negative intersection matrices are
-the Cartan matrices of `E₈` and `E₇`.
-
-**Toric models with three through six components.**
-
-For `n = 3, 4, 5, 6` take the rays, listed clockwise, and the multiplicities
-
-    n = 3: (1,0), (0,−1), (−1,1)                         with (3, 3, 3)
-    n = 4: (1,0), (0,−1), (−1,0), (0,1)                  with (2, 2, 2, 2)
-    n = 5: (1,0), (0,−1), (−1,−1), (−1,0), (0,1)         with (2, 1, 1, 1, 2)
-    n = 6: (1,0), (0,−1), (−1,−1), (−1,0), (0,1), (1,1)  with (1, 1, 1, 1, 1, 1)
-
-and let `(v_1, …, v_m)`, `m = 12 − n`, repeat each ray with its multiplicity. Prove:
-
-- On `ker V` the ordered form `b` is symmetric and positive semidefinite with radical
-  `ℤ(1, …, 1)`, and the quotient is isometric to `Q(E_6)`, `Q(D_5)`, `Q(A_4)`,
-  `Q(A_2) ⊕ Q(A_1)` respectively; the numbers of vectors of square `2` modulo the radical are
-  `72`, `40`, `20`, `8`.
-- **Integral bases.** The identification of the quotient is integral, not only a count of
-  ranks and roots. Put `d = (1, …, 1)` and `L_0 = {x ∈ ker V : x_m = 0}`; then
-  `ker V = ℤd ⊕ L_0`. The vectors `v_1 = (1, 0)` and `v_q = (0, −1)`, `q = r_1 + 1`, are a
-  basis of `N`, so on `L_0` the coordinates other than `x_1, x_q, x_m` are free and determine
-  `x_1` and `x_q`: `L_0 ≅ ℤ^{m−3}` by the *free coordinates*
-  `(x_2, x_3, x_5, x_6, x_7, x_8)`, `(x_2, x_4, x_5, x_6, x_7)`, `(x_2, x_4, x_5, x_6)`,
-  `(x_3, x_4, x_5)` for `n = 3, 4, 5, 6`. The following vectors lie in `L_0`:
-
-      n = 3: e_5 − e_6,  e_6 − e_4,  e_1 + e_4 + e_8,  e_3 − e_1,  e_2 − e_3,  e_7 − e_8
-      n = 4: e_4 − e_3,  e_3 + e_7,  e_1 + e_6,  e_5 − e_6,  e_2 − e_1
-      n = 5: e_3 + e_6,  e_1 + e_5,  e_2 − e_1,  e_1 + e_4 + e_6
-      n = 6: e_2 + e_5,  e_1 + e_4,  e_1 + e_3 + e_5
-
-  (a difference lies in one ray; in a sum the rays add to zero, for instance
-  `(1,0) + (−1,−1) + (0,1) = 0` for `e_1 + e_4 + e_6`, `n = 5`). In each line the matrix of
-  their free coordinates has determinant `±1` (`1, −1, −1, −1`), so they form a `ℤ`-basis of
-  `L_0`, and with `d` a `ℤ`-basis of `ker V`. Their Gram matrix for `b`, computed from the
-  definition `b(x, y) = ∑ x_i y_i + ∑_{i<l} det(v_i, v_l) x_i y_l`, has diagonal entries `2`,
-  and its off-diagonal entries are `−1` for the pairs of basis vectors
-  `(1,2), (2,3), (3,4), (4,5), (3,6)` for `n = 3`; `(1,2), (2,3), (3,4), (3,5)` for `n = 4`;
-  `(1,2), (2,3), (3,4)` for `n = 5`; `(1,2)` for `n = 6`; and `0` otherwise. These are the
-  Cartan matrices of `E_6` (a chain of five with a sixth vertex attached to the third), `D_5`,
-  `A_4` and `A_2 ⊕ A_1`, of determinants `3, 4, 5, 6`; and `b(d, −) = b(−, d) = 0` on `ker V`.
-  A lattice with a basis whose Gram matrix is the Cartan matrix of a simply laced type is the
-  root lattice of that type (RootSystems §3.1), which gives the isometries of the first item
-  and the root numbers.
-- Let `k` be any field, not necessarily algebraically closed, with at least `max_j r_j`
-  elements in `k^×`, where `r_j` is the multiplicity of the `j`-th ray. Blowing up, on the
-  toric surface of the fan over `k`, `r_j` distinct rational points of the smooth part of
-  `D̄_j` gives a cycle pair with `D · D_i = 0` for all `i`, for every position of the points,
-  and `(D^⊥, −·) ≅ (ker V, b)` with `[D] ↦ (1, …, 1)` (by §7.2, which holds over every field).
-  For `n = 6` the lattice is one null vector added to `Q(A_2) ⊕ Q(A_1)`, not a sum of two
-  affine lattices.
-
-**Checks.**
-- The multiplicities are `D̄_j² + 2`: the squares are `(1,1,1)`, `(0,0,0,0)`,
-  `(0,−1,−1,−1,0)` (for instance `(1,0) + (−1,−1) = 1 · (0,−1)`), `(−1, …, −1)`.
-- Ranks: `m − 2 − 1 = 6, 5, 4, 3`, the ranks of `E_6`, `D_5`, `A_4`, `A_2 + A_1`; root
-  numbers `72, 40, 20, 6 + 2`.
-- `V(1, …, 1) = ∑ r_j u_j = 0` in each line: for `n = 5`,
-  `2(1,0) + (0,−1) + (−1,−1) + (−1,0) + 2(0,1) = 0`.
-- The hexagon basis in full. The free coordinates `(x_3, x_4, x_5)` of
-  `e_2 + e_5`, `e_1 + e_4`, `e_1 + e_3 + e_5` are `(0, 0, 1)`, `(0, 1, 0)`, `(1, 0, 1)`, of
-  determinant `−1`. With `v = (1,0), (0,−1), (−1,−1), (−1,0), (0,1), (1,1)`:
-  `b(e_2 + e_5, e_2 + e_5) = 2 + det(v_2, v_5) = 2`,
-  `b(e_2 + e_5, e_1 + e_4) = det(v_2, v_4) = −1` and
-  `b(e_1 + e_4, e_2 + e_5) = det(v_1, v_2) + det(v_1, v_5) + det(v_4, v_5) = −1 + 1 − 1 = −1`,
-  `b(e_1 + e_3 + e_5, e_1 + e_3 + e_5) = 3 + det(v_1, v_3) + det(v_1, v_5) + det(v_3, v_5) = 3 − 1 + 1 − 1 = 2`,
-  and the third vector is orthogonal to the other two: Gram matrix
-  `[[2, −1, 0], [−1, 2, 0], [0, 0, 2]]`, of determinant `6`, with `6 + 2 = 8` roots.
-- Ranks and root counts do not determine the lattice: the even positive definite lattice with
-  Gram matrix `diag(2, 2, 2)` has rank three, determinant `8` and six vectors of square `2`;
-  the hexagon quotient has determinant `6` and eight. The integral basis is what tells them
-  apart.
-- The field: over `𝔽₄` each open boundary orbit has three rational points, so the triangle
-  model exists; its squares drop from `1` to `−2`, the Picard lattice has rank `10`, `D^⊥` has
-  rank seven and its quotient by the radical rank six. Over `𝔽₂` an orbit has one rational
-  point: of the three- through six-component models, the hexagon is the one
-  with enough points for distinct rational centres.
-
-**Toric models with seven through nine components.** Start with the hexagonal fan in the
-six-component case above and index its clockwise rays by `1,…,6` modulo six. At a listed
-index `i` insert the ray `u_i+u_{i+1}`. Put zero centres on the two old rays incident
-to each insertion and one centre on every other ray, including each new ray. In each
-row the pairs of old rays are disjoint. The toric blow-up lowers their boundary
-self-intersections from `−1` to `−2`, while the other old components and the inserted
-components have square `−1`. After the blow-ups at smooth points the strict boundary
-has every component of square `−2`.
-
-| Boundary type | Insertion indices | Basis modulo the diagonal null class |
+| Boundary type | Eliminated indices | Basis modulo the null class |
 | --- | --- | --- |
-| `A₆⁽¹⁾` | `1` | `e_1+e_3+e_4, e_2−e_3+e_4` |
-| `A₇⁽¹⁾` | `1,3` | `2e_1+e_2+3e_3` |
-| `A₇⁽¹⁾′` | `1,4` | `e_1+e_3` |
-| `A₈⁽¹⁾` | `1,3,5` | empty |
+| `A₀⁽¹⁾*` | `(2,7)` | `e_2 + e_10, e_3 − e_4, e_4 − e_5, e_5 − e_6, e_7 + e_11, e_8 − e_9, e_9 − e_10, −e_2 + e_6` |
+| `A₁⁽¹⁾` | `(2,5)` | `e_2 + e_7, e_3 − e_4, e_5 + e_10, e_6 − e_7, e_8 − e_9, e_9 − e_10, −e_2 + e_4` |
+| `A₂⁽¹⁾` | `(2,4)` | `e_2 + e_7, e_4 + e_9, e_5 − e_6, e_6 − e_7, e_8 − e_9, −e_2 + e_3` |
+| `A₃⁽¹⁾` | `(2,3)` | `e_2 + e_6, e_3 + e_8, e_5 − e_6, e_7 − e_8, −e_3 + e_4` |
+| `A₄⁽¹⁾` | `(2,3)` | `e_2 + e_5 + e_7, e_3 + e_7, e_4 − e_5, e_6 − e_7` |
+| `A₅⁽¹⁾` | `(2,3)` | `e_2 + e_4 + e_6, e_2 + e_5, e_3 + e_6` |
+| `A₆⁽¹⁾` | `(2,3)` | `e_2 + e_5, −e_3 + e_4 − e_5` |
+| `A₇⁽¹⁾` | `(2,4)` | `e_2 − e_3 + 2e_4` |
+| `A₇⁽¹⁾′` | `(2,3)` | `e_2 + e_4` |
+| `A₈⁽¹⁾` | `(2,3)` | empty |
 
-For the basis calculation, index the rays with a centre in clockwise order, starting at
-the first ray after `u_1`, and write each class with last coordinate zero as above. The
-lists of retained rays are respectively
-`((1,−1),(−1,−1),(−1,0),(0,1),(1,1))`,
-`((1,−1),(−2,−1),(0,1),(1,1))`,
-`((1,−1),(−1,−1),(−1,1),(1,1))`, and
-`((1,−1),(−2,−1),(1,2))`. The two integral equations `Vx=0` give the indicated
-bases after setting the last coordinate to zero. Substitution into `b` gives the
-matrices in the first table. For seven components the square of a vector with
-coordinates `a,b` is `2(a²−ab+2b²)`, which has value two only at `(±1,0)`.
-The determinant formula in §8.3 gives the saturation indices. In particular the
-two types with eight components have the same boundary intersection matrix and
-different embeddings.
+In the six rows with simply laced Cartan matrices the diagonal entries of the
+Gram matrix are two. The off-diagonal entries are zero except at the indicated
+pairs and their transposes. In the remaining rows, the same computation gives
+the stated rank-two and rank-one matrices and the zero lattice. The determinant
+formula in §8.3 gives the saturation indices.
 
-For each type form the family of blow-ups over the open locus of distinct centres.
-A single centre varying on its component multiplies `φ(δ)` by a multiplicative
-coordinate or its inverse, by §6.1 for the plane models and §7.4 for the toric
-models. Thus `φ(δ)≠1` can be arranged over any infinite field, and the geometric
-generic fibre has `φ(δ)` of infinite order in every characteristic. Use §8.2
-and the restriction sequence to obtain the unique anticanonical member. Rational
-values of `φ(δ)` over algebraic extensions of finite fields have finite order.
+| Boundary type | Pairs of basis vectors with off-diagonal entry −1 |
+| --- | --- |
+| `A₀⁽¹⁾*` | `(1,5), (1,7), (1,8), (2,3), (3,4), (4,8), (6,7)` |
+| `A₁⁽¹⁾` | `(1,3), (1,4), (1,7), (2,7), (3,6), (5,6)` |
+| `A₂⁽¹⁾` | `(1,2), (1,4), (1,6), (2,5), (3,4)` |
+| `A₃⁽¹⁾` | `(1,2), (1,3), (2,4), (2,5)` |
+| `A₄⁽¹⁾` | `(1,3), (1,4), (2,4)` |
+| `A₅⁽¹⁾` | `(2,3)` |
 
-The possible numerical pairs `(n,s)` exhaust the table: `s²` divides `n` by §8.3,
-and `1≤n≤9`. An index-two even overlattice of negative `A₃` is excluded by
-the square `−1 mod 2ℤ` of the order-two discriminant class, and determinant one
-in rank zero forces `s=3` for `n=9`. Match the boundary labels to Sakai by
-component count and, for the two eight-component cases, by the presence of
-vectors of square two in the orthogonal complement. Mizuno's Theorems 3.31–3.32
-and Appendix A give toric data for the corresponding ten types over `ℂ`.
+The ten pairs of component count and saturation index exhaust the numerical
+possibilities in §§8.1 and 8.3. The index squared divides `n≤9`. For `n=4`
+an index-two even overlattice of negative `A₃` is excluded by the square
+`−1 mod 2ℤ` of the class of order two in its discriminant group. At `n=9`
+the rank-zero complement has determinant one, so the index is three.
+These indices distinguish the two eight-component boundary types in Sakai's
+classification.
 
-*Needs:* §6.1, §6.2, §7.2–§7.5, §8.1–§8.3; RootSystems §3.1, §3.3 (the root lattices of types `A`, `D`, `E`).
+**Periods in the families.** Use the marked centres as variables in each row.
+In the coordinates of §7.4 the period of the null class is
+`φ(δ)=∏_i (−1/t_i)^{d_i}`, by corner invariance in §7.3. Each row has a centre
+with exponent one, so varying that centre with the others fixed varies the period
+by a multiplicative coordinate. Over every infinite field there are distinct
+rational centres with `φ(δ)≠1`. Over any ground field the period at the
+geometric generic point has infinite order. The restriction sequence in §8.2
+gives a unique anticanonical member in these cases. Values over algebraic extensions
+of finite fields are torsion.
+
+*Needs:* §4.3, §5.1, §6.2, §6.5, §7.2–§7.5, §8.1–§8.3; RootSystems §3.1, §3.3.
+[Sakai](https://doi.org/10.1007/s002200100446)
+[Mizuno, Appendix A](https://doi.org/10.1007/s00029-023-00906-2)
 
 ### 8.5 Prescribed periods and the nodal specialisation
 
