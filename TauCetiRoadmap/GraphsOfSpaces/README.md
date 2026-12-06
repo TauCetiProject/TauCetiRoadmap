@@ -170,7 +170,8 @@ same names and statements: `mk_surjective`, `mk_eq_one_of_mem`, `edge_mul_of_ω_
 `MulEquiv` `π₁Tree.congr` of an isomorphism.
 
 Prove the comparison `π₁TreeEquivOfGraphOfGroups 𝔸 T : 𝔸.π₁Tree T ≃* (ofGraphOfGroups 𝔸).π₁Tree T`
-for `𝔸 : TauCeti.GraphOfGroups Γ`, sending `of v a` to `of v a` and `edge e` to `edge e`. It is the
+for `𝔸 : TauCeti.GraphOfGroups Γ`, sending `of v a` to `of v a` and `edge e` to `edge e`
+(stated as `exists_π₁TreeEquivOfGraphOfGroups` in Suggested.lean). It is the
 identity on the common presentation, so every result about `TauCeti.GraphOfGroups.π₁Tree`
 (FreeGroupsAndLimitGroups Layer 4, Tau Ceti's one-edge comparisons) transfers along it.
 
@@ -213,7 +214,8 @@ Prove, for every pre-graph of groups over a connected `Γ` and spanning tree `T`
 
 1. **Amalgams without injectivity.** For arbitrary `f : C →* A`, `g : C →* B` and nonempty `T`,
    `segmentEquivPushoutI : (segment f g).π₁Tree T ≃* Monoid.PushoutI (segmentMaps f g)`, the
-   identity on `A` and `B` and killing both darts. `Monoid.PushoutI` needs no injectivity, so
+   identity on `A` and `B` and killing both darts (stated as `exists_segmentEquivPushoutI` in
+   Suggested.lean). `Monoid.PushoutI` needs no injectivity, so
    this extends `TauCeti.GraphOfGroups.π₁Tree.equivPushoutI`, with which it agrees through §1.2.
    The injective case is FreeGroupsAndLimitGroups §4.5 (1), and is not restated here.
 2. **HNN extensions.** For injective `f g : C →* G`, `(loop f g).π₁Tree ∅` is isomorphic to
@@ -450,6 +452,7 @@ is bijective, giving
 `vanKampenEquiv b hΓ T v₀ : b.π₁Graph.π₁Tree T.darts ≃* π₁(TotalSpace 𝕏, vertexIncl v₀ x_{v₀})`,
 with `vanKampenEquiv_of` (on `of v₀ g` it is `FundamentalGroup.map (vertexIncl v₀) x_{v₀} g`),
 `vanKampenEquiv_of_apply` for other vertices (conjugation by `τ_v`) and `vanKampenEquiv_edge`.
+Suggested.lean states the isomorphism together with `vanKampenEquiv_of` as `exists_vanKampenEquiv`.
 No injectivity, finiteness or separation hypothesis is made. Path-connectedness of the edge spaces
 is needed: an edge space with two path components contributes two generators (§3.5).
 
@@ -543,7 +546,8 @@ by `classifyingSpaceFundamentalGroupMulEquiv` on every vertex and edge group; co
 the edge maps is `classifyingSpaceFundamentalGroupMulEquiv_mapOfEq`, the connecting paths being
 constant. With §3.3 this gives
 `classifyingRealizationEquiv 𝔸 hΓ T v₀ : 𝔸.π₁Tree T.darts ≃* π₁(TotalSpace (classifyingGraph 𝔸), ·)`
-for every connected `Γ`, with no injectivity hypothesis. Corollary
+for every connected `Γ`, with no injectivity hypothesis (stated with its value on the base vertex
+group as `exists_classifyingRealizationEquiv` in Suggested.lean). Corollary
 `π₁Tree_equiv_of_spanningTree`: for every pre-graph of groups over a connected graph, `π₁Tree`
 does not depend on the spanning tree up to isomorphism (§3.4).
 
@@ -759,7 +763,8 @@ and a path `η` from `φ x₀` to `x₀`, define `monodromyAut φ x₀ η`, the 
 
 sending `FundamentalGroup.map (incl φ) x₀ g` to `inl g`, and `inr (ofAdd 1)` to the class of the
 loop `ℓ_η` that runs `t ↦ mk φ x₀ (−t)` from `incl φ x₀` to `incl φ (φ x₀)` and returns along
-`incl φ ∘ η`. Route: §3.3 for the loop with the basing `x₀`, `y = x₀`, connecting path `η.symm`
+`incl φ ∘ η` (stated with the first property as `exists_mappingTorusFundamentalGroupEquiv` in
+Suggested.lean). Route: §3.3 for the loop with the basing `x₀`, `y = x₀`, connecting path `η.symm`
 at the `ω`-end and the constant path at the `α`-end, then §1.4 (3) (Hatcher, Example 1B.13, the
 case `ϕ = 1`; Section 1.2, Exercise 11, for presentations of `π₁` of mapping tori). Prove naturality for maps of
 mapping tori `TauCeti.MappingTorus.map` along semiconjugacies.
@@ -835,7 +840,11 @@ complexes (Haefliger), and homotopy colimits over general diagrams are outside t
 
 Suggested home: `TauCeti/AlgebraicTopology/GraphOfSpaces/` for Layers 2–6 and
 `TauCeti/GroupTheory/GraphOfGroups/Pre.lean` for Layer 1. [Suggested.lean](Suggested.lean) states
-the main definitions and the headline theorems.
+the main definitions and the headline theorems. It states each isomorphism `fooEquiv` of this
+roadmap as an existence theorem `exists_fooEquiv` carrying the isomorphism's characterizing values
+(the gluing isomorphisms of §6.2 as `exists_fundamentalGroupGlueAlongEquiv` and
+`exists_fundamentalGroupSelfGlueEquiv`), and it omits §6.1, whose carrier `bicollarDualGraph` has
+no construction short enough to state there.
 
 ## Exact supplier contracts
 

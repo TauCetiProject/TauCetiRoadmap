@@ -7,7 +7,6 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.Functoriality
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
 public import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.Basic
 public import TauCeti.Topology.MappingTorus.Basic
-public import TauCeti.Geometry.Manifold.LocallyFlat.Bicollar
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.GroupTheory.SemidirectProduct
 public import Mathlib.Topology.Homotopy.Equiv
@@ -24,7 +23,7 @@ The carriers are Tau Ceti's Serre graphs `TauCeti.SerreGraph`, graphs of groups
 `TauCeti.GraphOfGroups` with their presentation `TauCeti.GraphOfGroups.π₁Tree`, spanning trees
 `TauCeti.SerreGraph.SpanningTree`, asphericity `TauCeti.IsAspherical`, Milnor's classifying space
 `TauCeti.classifyingSpace` with its functoriality `MonoidHom.classifyingSpaceMap`, mapping tori
-`TauCeti.MappingTorus` and bicollars `TauCeti.IsBicollar`, and Mathlib's fundamental groups.
+`TauCeti.MappingTorus` and collars `TauCeti.IsCollar`, and Mathlib's fundamental groups.
 
 Conventions (README, "Conventions"): the product of `FundamentalGroup X x` is Mathlib's,
 `p * q` runs `q` first; the defining relation of `π₁Tree` is `e ω_e(c) e⁻¹ = α_e(c)`; the cylinder
@@ -34,7 +33,11 @@ vertex of `e`, crosses the cylinder of `e` backwards and returns along the tree.
 
 The identification of the universal cover's graph with the Bass–Serre tree (README §5.3) is not
 stated: the Bass–Serre tree is FreeGroupsAndLimitGroups's proposed `GraphOfGroups.bassSerreTree`,
-which is not in Tau Ceti at the pin.
+which is not in Tau Ceti at the pin. Splitting along a bicollared subspace (README §6.1) is not
+stated either: its carrier, the dual graph of a bicollared map (a `TauCeti.SerreGraph` whose
+vertices are the path components of the complement and whose darts are signed path components
+of the bicollared subspace) together with its graph of spaces, has no construction in Tau Ceti or
+Mathlib, and a `sorry`-bodied definition would make every statement about it unfalsifiable.
 -/
 
 @[expose] public section
@@ -115,8 +118,12 @@ def ofGraphOfGroups {Γ : SerreGraph.{u, v}} (𝔸 : GraphOfGroups.{u, v, w, x} 
 
 /-- README §1.2: the two presentations of a graph of groups agree, by the isomorphism that is the
 identity on vertex groups and on darts. -/
-def π₁TreeEquivOfGraphOfGroups {Γ : SerreGraph.{u, v}} (𝔸 : GraphOfGroups.{u, v, w, x} Γ)
-    (T : Set Γ.E) : 𝔸.π₁Tree T ≃* (ofGraphOfGroups 𝔸).π₁Tree T :=
+theorem exists_π₁TreeEquivOfGraphOfGroups {Γ : SerreGraph.{u, v}}
+    (𝔸 : GraphOfGroups.{u, v, w, x} Γ) (T : Set Γ.E) :
+    ∃ e : 𝔸.π₁Tree T ≃* (ofGraphOfGroups 𝔸).π₁Tree T,
+      (∀ (a : Γ.V) (g : 𝔸.vertexGroup a),
+        e (GraphOfGroups.π₁Tree.of T a g) = PreGraphOfGroups.π₁Tree.of _ T a g) ∧
+      ∀ d : Γ.E, e (GraphOfGroups.π₁Tree.edge T d) = PreGraphOfGroups.π₁Tree.edge _ T d :=
   sorry
 
 /-- The segment with arbitrary edge homomorphisms `f : C →* A` and `g : C →* B`: vertex group
@@ -138,10 +145,13 @@ def segmentMaps {A B : Type w} {C : Type x} [Group A] [Group B] [Group C]
   | true => g
 
 /-- README §1.4: the amalgamated product of arbitrary homomorphisms is the fundamental group of
-the segment, with no injectivity hypothesis. -/
-def segmentEquivPushoutI {A B : Type w} {C : Type x} [Group A] [Group B] [Group C]
+the segment, with no injectivity hypothesis, by an isomorphism that is the identity on the two
+vertex groups. -/
+theorem exists_segmentEquivPushoutI {A B : Type w} {C : Type x} [Group A] [Group B] [Group C]
     (f : C →* A) (g : C →* B) (T : Set SerreGraph.segment.E) (hT : T.Nonempty) :
-    (segment f g).π₁Tree T ≃* Monoid.PushoutI (segmentMaps f g) :=
+    ∃ e : (segment f g).π₁Tree T ≃* Monoid.PushoutI (segmentMaps f g),
+      ∀ (a : SerreGraph.segment.V) (x : (segment f g).vertexGroup a),
+        e (PreGraphOfGroups.π₁Tree.of _ T a x) = Monoid.PushoutI.of a x :=
   sorry
 
 /-! ### Layer 2: graphs of spaces and their total spaces -/
@@ -250,22 +260,17 @@ def Basing.π₁Graph (b : 𝕏.Basing) : PreGraphOfGroups.{u, v, w, x} Γ where
   ω e := (FundamentalGroup.fundamentalGroupMulEquivOfPath (b.connecting e).symm).toMonoidHom.comp
     (FundamentalGroup.mapOfEq (𝕏.ω e) rfl)
 
-/-- **The van Kampen theorem for graphs of spaces** (README §3.3). No injectivity hypothesis on
-the edge maps is made. -/
-def vanKampenEquiv (b : 𝕏.Basing) (hΓ : Γ.Connected)
+/-- **The van Kampen theorem for graphs of spaces** (README §3.3): there is an isomorphism which,
+on the vertex group of the base vertex, is the map induced by the vertex inclusion. No
+injectivity hypothesis on the edge maps is made. -/
+theorem exists_vanKampenEquiv (b : 𝕏.Basing) (hΓ : Γ.Connected)
     [∀ a, PathConnectedSpace (𝕏.vertexSpace a)] [∀ y, PathConnectedSpace (𝕏.edgeSpace y)]
     (T : Γ.SpanningTree) (a₀ : Γ.V) :
-    b.π₁Graph.π₁Tree T.darts ≃* FundamentalGroup 𝕏.TotalSpace (𝕏.vertexIncl a₀ (b.vertexPoint a₀)) :=
-  sorry
-
-/-- README §3.3: on the vertex group of the base vertex, the van Kampen isomorphism is the map
-induced by the vertex inclusion. -/
-theorem vanKampenEquiv_of (b : 𝕏.Basing) (hΓ : Γ.Connected)
-    [∀ a, PathConnectedSpace (𝕏.vertexSpace a)] [∀ y, PathConnectedSpace (𝕏.edgeSpace y)]
-    (T : Γ.SpanningTree) (a₀ : Γ.V)
-    (g : FundamentalGroup (𝕏.vertexSpace a₀) (b.vertexPoint a₀)) :
-    vanKampenEquiv b hΓ T a₀ (PreGraphOfGroups.π₁Tree.of b.π₁Graph T.darts a₀ g) =
-      FundamentalGroup.map (𝕏.vertexIncl a₀) (b.vertexPoint a₀) g :=
+    ∃ e : b.π₁Graph.π₁Tree T.darts ≃*
+        FundamentalGroup 𝕏.TotalSpace (𝕏.vertexIncl a₀ (b.vertexPoint a₀)),
+      ∀ g : FundamentalGroup (𝕏.vertexSpace a₀) (b.vertexPoint a₀),
+        e (PreGraphOfGroups.π₁Tree.of b.π₁Graph T.darts a₀ g) =
+          FundamentalGroup.map (𝕏.vertexIncl a₀) (b.vertexPoint a₀) g :=
   sorry
 
 /-! ### Layer 4: realization by classifying spaces -/
@@ -290,11 +295,16 @@ def classifyingBasing (𝔸 : PreGraphOfGroups.{u, v, w, x} Γ) : 𝔸.classifyi
   connecting e := (Path.refl _).cast rfl ((𝔸.ω e).classifyingSpaceMap_basepoint)
 
 /-- README §4.2: every graph of groups, injective or not, is the fundamental group of the total
-space of its classifying realization. -/
-def classifyingRealizationEquiv (𝔸 : PreGraphOfGroups.{u, v, w, x} Γ) (hΓ : Γ.Connected)
-    (T : Γ.SpanningTree) (a₀ : Γ.V) :
-    𝔸.π₁Tree T.darts ≃* FundamentalGroup 𝔸.classifyingGraph.TotalSpace
-      (𝔸.classifyingGraph.vertexIncl a₀ (classifyingSpaceBasepoint (𝔸.vertexGroup a₀))) :=
+space of its classifying realization, by an isomorphism which on the base vertex group is the
+map induced by the vertex inclusion, read through `π₁(B A_{a₀}) ≅ A_{a₀}`. -/
+theorem exists_classifyingRealizationEquiv (𝔸 : PreGraphOfGroups.{u, v, w, x} Γ)
+    (hΓ : Γ.Connected) (T : Γ.SpanningTree) (a₀ : Γ.V) :
+    ∃ e : 𝔸.π₁Tree T.darts ≃* FundamentalGroup 𝔸.classifyingGraph.TotalSpace
+        (𝔸.classifyingGraph.vertexIncl a₀ (classifyingSpaceBasepoint (𝔸.vertexGroup a₀))),
+      ∀ g : 𝔸.vertexGroup a₀, e (π₁Tree.of 𝔸 T.darts a₀ g) =
+        FundamentalGroup.map (𝔸.classifyingGraph.vertexIncl a₀)
+          (classifyingSpaceBasepoint (𝔸.vertexGroup a₀))
+          ((classifyingSpaceFundamentalGroupMulEquiv (𝔸.vertexGroup a₀)).symm g) :=
   sorry
 
 end PreGraphOfGroups
@@ -368,52 +378,18 @@ def monodromyAut (φ : F ≃ₜ F) (x₀ : F) (η : Path (φ x₀) x₀) :
 
 /-- **The fundamental group of a mapping torus** (README §6.3): `π₁(T_φ) ≅ π₁(F) ⋊ ℤ`, the
 generator of `ℤ` acting by the monodromy automorphism; it is the class of the loop that flows
-backwards once around the circle direction from `x₀` to `φ x₀` and returns along `η`. -/
-def mappingTorusFundamentalGroupEquiv [PathConnectedSpace F] (φ : F ≃ₜ F) (x₀ : F)
+backwards once around the circle direction from `x₀` to `φ x₀` and returns along `η`. The
+isomorphism sends the image of the fibre inclusion to the normal factor. -/
+theorem exists_mappingTorusFundamentalGroupEquiv [PathConnectedSpace F] (φ : F ≃ₜ F) (x₀ : F)
     (η : Path (φ x₀) x₀) :
-    FundamentalGroup (MappingTorus φ) (MappingTorus.incl φ x₀) ≃*
-      FundamentalGroup F x₀ ⋊[zpowersHom (MulAut (FundamentalGroup F x₀)) (monodromyAut φ x₀ η)]
-        Multiplicative ℤ :=
+    ∃ e : FundamentalGroup (MappingTorus φ) (MappingTorus.incl φ x₀) ≃*
+        FundamentalGroup F x₀ ⋊[zpowersHom (MulAut (FundamentalGroup F x₀)) (monodromyAut φ x₀ η)]
+          Multiplicative ℤ,
+      ∀ g : FundamentalGroup F x₀,
+        e (FundamentalGroup.map (MappingTorus.incl φ) x₀ g) = SemidirectProduct.inl g :=
   sorry
 
 end MappingTorus
-
-section Bicollar
-
-variable {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
-  {f : N → M} {b : N × ℝ → M}
-
-/-- The dual graph of a bicollared map (README §6.1): vertices are the path components of
-`M \ range f`, darts are pairs of a path component `c` of `N` and a sign, and the dart `(c, true)`
-runs from the component containing `b (x, -1)` to the component containing `b (x, 1)`, `x ∈ c`. -/
-def bicollarDualGraph (hb : IsBicollar f b) : SerreGraph.{u, v} :=
-  sorry
-
-/-- The graph of spaces of a bicollared map (README §6.1): vertex spaces are the path
-components of `M \ range f`, edge spaces the path components of `N`, and the edge maps are the
-push-offs `x ↦ b (x, ±1)`. -/
-def bicollarGraphOfSpaces (hb : IsBicollar f b) :
-    GraphOfSpaces.{u, v, u, v} (bicollarDualGraph hb) :=
-  sorry
-
-/-- **Splitting along a bicollared subspace** (README §6.1): `M` is homotopy equivalent to the
-total space of the graph of spaces of the bicollar. -/
-def bicollarHomotopyEquiv [LocallyPathConnectedSpace M] [LocallyPathConnectedSpace N]
-    (hb : IsBicollar f b) (hcl : IsClosed (b '' (univ ×ˢ Icc (-1 : ℝ) 1))) :
-    ContinuousMap.HomotopyEquiv M (bicollarGraphOfSpaces hb).TotalSpace :=
-  sorry
-
-/-- README §6.1: the fundamental group of a space split along a bicollared subspace is the
-fundamental group of the graph of groups of any basing of its graph of spaces. -/
-def bicollarFundamentalGroupEquiv [LocallyPathConnectedSpace M] [LocallyPathConnectedSpace N]
-    (hb : IsBicollar f b) (hcl : IsClosed (b '' (univ ×ˢ Icc (-1 : ℝ) 1)))
-    [PathConnectedSpace M] (B : (bicollarGraphOfSpaces hb).Basing)
-    (hΓ : (bicollarDualGraph hb).Connected) (T : (bicollarDualGraph hb).SpanningTree)
-    (x : M) :
-    FundamentalGroup M x ≃* B.π₁Graph.π₁Tree T.darts :=
-  sorry
-
-end Bicollar
 
 section Gluing
 
@@ -448,13 +424,18 @@ def glueMaps (i : C(B, M)) (j : C(B, P)) (z₀ : B) :
   | true => MulEquiv.ulift.symm.toMonoidHom.comp (FundamentalGroup.map j z₀)
 
 /-- README §6.2: gluing two path-connected spaces along collared copies of a path-connected
-space amalgamates their fundamental groups, with no injectivity hypothesis. -/
-def fundamentalGroupGlueAlongEquiv [PathConnectedSpace B] [PathConnectedSpace M]
+space amalgamates their fundamental groups, with no injectivity hypothesis, by an isomorphism
+sending the image of `π₁(M)` to its factor. -/
+theorem exists_fundamentalGroupGlueAlongEquiv [PathConnectedSpace B] [PathConnectedSpace M]
     [PathConnectedSpace P] (i : C(B, M)) (j : C(B, P)) {cM : B × Ico (0 : ℝ) 1 → M}
     {cP : B × Ico (0 : ℝ) 1 → P} (hM : IsCollar i cM) (hP : IsCollar j cP)
     (hcM : IsClosed (cM '' (univ ×ˢ {t : Ico (0 : ℝ) 1 | (t : ℝ) ≤ 1 / 2})))
     (hcP : IsClosed (cP '' (univ ×ˢ {t : Ico (0 : ℝ) 1 | (t : ℝ) ≤ 1 / 2}))) (z₀ : B) :
-    FundamentalGroup (glueAlong i j) (glueInl i j (i z₀)) ≃* Monoid.PushoutI (glueMaps i j z₀) :=
+    ∃ e : FundamentalGroup (glueAlong i j) (glueInl i j (i z₀)) ≃*
+        Monoid.PushoutI (glueMaps i j z₀),
+      ∀ g : FundamentalGroup M (i z₀),
+        e (FundamentalGroup.map (glueInl i j) (i z₀) g) =
+          Monoid.PushoutI.of (φ := glueMaps i j z₀) false (ULift.up g) :=
   sorry
 
 /-- The relation identifying `i₀ z` with `i₁ z`. -/
@@ -473,8 +454,9 @@ def selfGlueMk (i₀ i₁ : B → M) : C(M, selfGlue i₀ i₁) :=
 
 /-- README §6.2: the self-gluing of a path-connected space along disjoint collared copies of a
 path-connected space, both π₁-injective, has the HNN extension as fundamental group. The map
-induced by `i₁` is moved to the base point `i₀ z₀` along a path `η`. -/
-def fundamentalGroupSelfGlueEquiv [PathConnectedSpace B] [PathConnectedSpace M]
+induced by `i₁` is moved to the base point `i₀ z₀` along a path `η`. The isomorphism sends the
+image of `π₁(M)` to the base group of the HNN extension. -/
+theorem exists_fundamentalGroupSelfGlueEquiv [PathConnectedSpace B] [PathConnectedSpace M]
     (i₀ i₁ : C(B, M)) {c₀ c₁ : B × Ico (0 : ℝ) 1 → M} (h₀ : IsCollar i₀ c₀)
     (h₁ : IsCollar i₁ c₁) (hdisj : Disjoint (range c₀) (range c₁))
     (hc₀ : IsClosed (c₀ '' (univ ×ˢ {t : Ico (0 : ℝ) 1 | (t : ℝ) ≤ 1 / 2})))
@@ -483,11 +465,13 @@ def fundamentalGroupSelfGlueEquiv [PathConnectedSpace B] [PathConnectedSpace M]
     (hinj₀ : Function.Injective (FundamentalGroup.map i₀ z₀))
     (hinj₁ : Function.Injective ((FundamentalGroup.fundamentalGroupMulEquivOfPath η).toMonoidHom.comp
       (FundamentalGroup.map i₁ z₀))) :
-    FundamentalGroup (selfGlue i₀ i₁) (selfGlueMk i₀ i₁ (i₀ z₀)) ≃*
-      HNNExtension (FundamentalGroup M (i₀ z₀)) (FundamentalGroup.map i₀ z₀).range
-        ((FundamentalGroup.fundamentalGroupMulEquivOfPath η).toMonoidHom.comp
-          (FundamentalGroup.map i₁ z₀)).range
-        (GraphOfGroups.loopEquiv _ _ hinj₀ hinj₁) :=
+    ∃ e : FundamentalGroup (selfGlue i₀ i₁) (selfGlueMk i₀ i₁ (i₀ z₀)) ≃*
+        HNNExtension (FundamentalGroup M (i₀ z₀)) (FundamentalGroup.map i₀ z₀).range
+          ((FundamentalGroup.fundamentalGroupMulEquivOfPath η).toMonoidHom.comp
+            (FundamentalGroup.map i₁ z₀)).range
+          (GraphOfGroups.loopEquiv _ _ hinj₀ hinj₁),
+      ∀ g : FundamentalGroup M (i₀ z₀),
+        e (FundamentalGroup.map (selfGlueMk i₀ i₁) (i₀ z₀) g) = HNNExtension.of g :=
   sorry
 
 end Gluing
