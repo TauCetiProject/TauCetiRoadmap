@@ -1,5 +1,6 @@
 module
 
+public import Mathlib
 public import TauCeti.GroupTheory.GraphOfGroups.OneEdge
 public import TauCeti.Combinatorics.Graph.Serre.SpanningTree
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Basic
@@ -7,17 +8,15 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.Functoriality
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
 public import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.Basic
 public import TauCeti.Topology.MappingTorus.Basic
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-public import Mathlib.GroupTheory.SemidirectProduct
-public import Mathlib.Topology.Homotopy.Equiv
-public import Mathlib.Topology.UnitInterval
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Global
 
 /-!
-# Graphs of spaces: suggested signatures
+# Graphs of spaces: target signatures
 
-These signatures are suggested forms, not an exhaustive checklist. `README.md` is the definitive
-specification; discharging these statements finishes neither a layer nor the roadmap.
+This file is not the roadmap and is not exhaustive: the roadmap is `README.md`, and these are
+suggested forms. The file states the roadmap's main definitions and headline theorems against the
+pinned Mathlib and Tau Ceti, each theorem with `sorry`; discharging them finishes neither a layer
+nor the roadmap.
 
 The carriers are Tau Ceti's Serre graphs `TauCeti.SerreGraph`, graphs of groups
 `TauCeti.GraphOfGroups` with their presentation `TauCeti.GraphOfGroups.π₁Tree`, spanning trees
@@ -107,6 +106,19 @@ def π₁Tree.edge (T : Set Γ.E) (e : Γ.E) : 𝔸.π₁Tree T :=
   QuotientGroup.mk' (Subgroup.normalClosure (𝔸.π₁TreeRels T))
     (Monoid.Coprod.inr (FreeGroup.of e))
 
+/-- A morphism with twisting elements over the identity of the graph (README §1.1): for every
+dart `e`, `φ_{tgt e} ∘ ω_e` is `ω'_e ∘ φ_[e]` followed by conjugation by `γ_e`. -/
+structure TwistedHom (𝔹 : PreGraphOfGroups.{u, v, w, x} Γ) where
+  /-- The vertex homomorphisms. -/
+  vertexHom : ∀ a, 𝔸.vertexGroup a →* 𝔹.vertexGroup a
+  /-- The edge homomorphisms. -/
+  edgeHom : ∀ y, 𝔸.edgeGroup y →* 𝔹.edgeGroup y
+  /-- The twisting element `γ_e ∈ B_{tgt e}` of a dart. -/
+  twist : ∀ e : Γ.E, 𝔹.vertexGroup (Γ.tgt e)
+  /-- Compatibility with the boundary homomorphisms, up to the twist. -/
+  vertexHom_ω : ∀ (e : Γ.E) (c : 𝔸.edgeGroup (Γ.toGeomEdge e)),
+    vertexHom (Γ.tgt e) (𝔸.ω e c) = twist e * 𝔹.ω e (edgeHom _ c) * (twist e)⁻¹
+
 end PreGraphOfGroups
 
 /-- A graph of groups regarded as a graph of groups with arbitrary edge homomorphisms. -/
@@ -117,7 +129,8 @@ def ofGraphOfGroups {Γ : SerreGraph.{u, v}} (𝔸 : GraphOfGroups.{u, v, w, x} 
   ω := 𝔸.ω
 
 /-- README §1.2: the two presentations of a graph of groups agree, by the isomorphism that is the
-identity on vertex groups and on darts. -/
+identity on vertex groups and on darts. (`MulEquiv.refl _` does not elaborate as its body at the
+pins: Tau Ceti's `GraphOfGroups.π₁Tree` is not exposed by its module.) -/
 theorem exists_π₁TreeEquivOfGraphOfGroups {Γ : SerreGraph.{u, v}}
     (𝔸 : GraphOfGroups.{u, v, w, x} Γ) (T : Set Γ.E) :
     ∃ e : 𝔸.π₁Tree T ≃* (ofGraphOfGroups 𝔸).π₁Tree T,
