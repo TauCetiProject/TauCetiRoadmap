@@ -2650,10 +2650,15 @@ class Goal:
                 return [x for a in own for x in clause_refs(u, "*Needs:*", a, True)]
             self.without_needs[rm.name] += recording
             layer = rm.layer_of(u)
+            spans = rm.dependency_spans(layer) if layer is not None else []
+            if recording and not any(rm.plain[c.start:c.end].strip() and (scope is None or u in scope)
+                                     for a, _b in spans for c in rm.statements[("Dependencies", a)]
+                                     for scope in block_scopes(rm, layer, a)[id(c)][:1]):
+                self.unstated.append(u)
             if layer is None:
                 return []
             out = []
-            for a, b in rm.dependency_spans(layer):
+            for a, b in spans:
                 about = block_scopes(rm, layer, a)
 
                 def keep(clause, r, about=about):
@@ -2676,7 +2681,10 @@ class Goal:
             if work(u) != [u]:                    # an item for its own text beside its sections (`own_text`)
                 return [x for no, a, b in rm.needs if rm.owner[no] is u and not self.excluded_line(rm, no, u)
                         for x in clause_refs(u, "*Needs:*", a, True)]
-            rs = [x for no, a, b in rm.needs if u.line <= no <= u.end for x in clause_refs(u, "*Needs:*", a, True)]
+            lines = [a for no, a, b in rm.needs if u.line <= no <= u.end]
+            if recording and not lines and not rm.dependency_spans(u):
+                self.unstated.append(u)
+            rs = [x for a in lines for x in clause_refs(u, "*Needs:*", a, True)]
             rs += [x for a, b in rm.dependency_spans(u) for x in clause_refs(u, "Dependencies", a, False)]
             best: dict[int, tuple[int, Ref]] = {}
             for rank, r in rs:
@@ -2745,6 +2753,7 @@ class Goal:
         all_keys: dict[Unit, dict] = collections.defaultdict(lambda: collections.defaultdict(set))
         self.serves: dict[Unit, set] = collections.defaultdict(set)
         self.without_needs: collections.Counter = collections.Counter()
+        self.unstated: list[Unit] = []            # units of the goal that state no need (`stated`)
         self.own_layer = 0
         self.set_aside: dict[tuple[str, int], tuple] = {}       # clauses whose references create no need
         self.excluded_needs: list[tuple[Unit, Ref]] = []         # the goal's needs of a unit of an excluded layer
