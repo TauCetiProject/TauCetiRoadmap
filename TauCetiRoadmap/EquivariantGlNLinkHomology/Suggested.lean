@@ -1,36 +1,29 @@
 import Mathlib
 import TauCeti.KnotTheory.PDCode.Oriented.Component
-import TauCeti.KnotTheory.Cobordism
-import TauCeti.KnotTheory.Slice.Genus
-import TauCeti.KnotTheory.SmoothCircle
-import TauCeti.KnotTheory.TorusKnot
-import TauCeti.Geometry.Manifold.Instances.Sphere
 
 /-!
-# Equivariant gl(N) link homology and the sl(N) concordance invariants: target signatures
+# Equivariant gl(N) link homology and its deformations: target signatures
 
 This file is not the roadmap: the roadmap is `README.md`. This file states, against the pinned
 Mathlib and Tau Ceti and with `sorry` proofs, those parts of the roadmap that are statable there:
 the circle polynomial of the universal ring `Λ_N`, the specialization attached to a monic
 polynomial and its defining property (README §1.1); the circle algebra of a coefficient system and
-its splitting at the roots when the polynomial is split separable (README §1.3); the cochain degree
-of the generator of a coloring in the generalized Lee theorem (README §5.3); and the deduction of
-the Milnor conjecture from any real-valued knot invariant with the slice-torus bounds, the form in
-which every `s_N` gives it (README §7.2).
+its splitting at the roots when the polynomial is split separable (README §1.3); and the cochain degree
+of the generator of a coloring in the generalized Lee theorem (README §5.3).
 
 The other headline theorems are not statable at the pins, and nothing is stated in their place.
 
-* The colored complexes, their invariance and their specializations (README Layers 2–4) lack the
-  gl(N) foam 2-category of Foams and the DG canopolis of complexes over its disk categories.
+* The complexes over the foam disk categories, the colored complexes, their invariance and their
+  specializations (README §1.5 and Layers 2–4) lack the gl(N) foam 2-category and the disk
+  categories of Foams.
 * The split deformation theorem, the generalized Lee theorem, the spectral sequences and the
-  concordance invariants `j_r`, `s_N`, `s̃_{P,α}`, `s_P^{(m)}`, `ℷ_N` and `S_N` (README Layers
-  5–7) lack the same complexes and their quantum filtrations.
+  filtration invariants `j_r`, `s̃_{P,α}`, `s_P^{(m)}` and `ℷ_N` (README Layers 5–7) lack the same
+  complexes and their quantum filtrations.
 -/
 
 namespace TauCetiRoadmap.EquivariantGlNLinkHomology
 
 open Polynomial TauCeti
-open scoped Manifold
 
 /-! ## Layer 1: coefficients and circle algebras -/
 
@@ -113,38 +106,5 @@ noncomputable def coloringDegree {ι : Type*} [DecidableEq ι] (D : OrientedPDCo
     if c (strandComponent D i 0) = c (strandComponent D i 1) then 0 else D.crossingSign i
 
 end Colorings
-
-/-! ## Layer 7: slice-torus bounds and the Milnor conjecture -/
-
-section SliceTorus
-
-attribute [local instance] finrank_euclideanSpace_fin_succ_fact
-
-/-- Knots in `S³` (README Conventions 7). -/
-abbrev Knot : Type :=
-  SmoothCircleEmbedding (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
-
-/-- A real-valued knot invariant with the **slice-torus bounds** of README Conventions 8 and §7.2:
-it changes by at most `2g` along a knot cobordism of genus `g`, vanishes on the unknot, and takes
-the value `(p − 1)(q − 1)` on positive torus knots. Every `s_N` (README §7.2) and every reduced
-invariant `s̃_{P,α}` (README §7.4) has these properties. -/
-structure IsSliceTorusBound (ν : Knot → ℝ) : Prop where
-  abs_sub_le : ∀ (K₀ K₁ : Knot) (g : ℕ), cobordismDistance K₀ K₁ ≤ g →
-    |ν K₀ - ν K₁| ≤ 2 * g
-  unknot : ν unknot = 0
-  torusKnot : ∀ (p q : ℤ) (hpq : IsCoprime p q), 1 ≤ p → 1 ≤ q →
-    ν (torusKnot p q hpq) = (p - 1) * (q - 1)
-
-/-- **The Milnor conjecture from a slice-torus bound** (README §7.2): if some knot invariant has the
-slice-torus bounds, then for coprime `p, q ≥ 2` the torus knot `T(p, q)` has slice genus
-`(p − 1)(q − 1)/2`: the lower bound is `ν(T(p, q))/2`, and the upper bound is the genus of the
-Seifert surface of the positive braid closure (GeometricTopology §§4.3, 4.11). The roadmap applies
-it to `s_N` for every `N ≥ 2`. -/
-theorem sliceGenus_torusKnot_of_isSliceTorusBound {ν : Knot → ℝ} (hν : IsSliceTorusBound ν)
-    {p q : ℤ} (hp : 2 ≤ p) (hq : 2 ≤ q) (hpq : IsCoprime p q) :
-    sliceGenus (torusKnot p q hpq) = (((p - 1) * (q - 1) / 2).toNat : ℕ∞) := by
-  sorry
-
-end SliceTorus
 
 end TauCetiRoadmap.EquivariantGlNLinkHomology
