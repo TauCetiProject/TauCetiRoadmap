@@ -3229,7 +3229,7 @@ Establish this as follows. Compose the actual Picard and norm maps, then apply p
 construct the correspondence over ℚ on X_μ(M) with objects (E,α,C),
 C⊂E[p] of rank p and C∩α(μ_p)=0, and legs (E,α) and
 (E/C,φ∘α), where φ:E→E/C. Compactify it using the supplied level
-models. Define its lower Albanese operator (U_p^μ)_*=π₂*π₁^* on J_μ(M).
+models. Define its lower Albanese operator (U_p^μ)_*=π₂*π₁^* on Pic⁰(X_μ(M)).
 For this section’s upper point operator U_p^(1,*)=π₁*π₂^*, prove
 
 ```text
