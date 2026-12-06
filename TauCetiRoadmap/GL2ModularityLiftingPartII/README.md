@@ -1305,9 +1305,9 @@ Sections 2.1–2.2 provide represented algebra images, annihilator quotients and
 ### From TauCetiRoadmap.ModularCurvesPartII
 
 Sections 5.17, 9.1–9.2, 13.2 and 17.2 supply X_μ and its lower Albanese
-arithmetic Hecke operators for §§0.2, 8.4–8.5. At M=Np, §13.2 supplies
-(U_p^μ)_*=W_M U_p^(1,*) W_M⁻¹, with the upper point operator. This is
-the lower μ operator for C∩α(μ_p)=0 and has q-expansion a_n↦a_(np).
+arithmetic Hecke operators for §§0.2, 8.4–8.5. At each prime ℓ dividing N*, §13.2 supplies
+(U_ℓ^μ)_*=W_(N*) U_ℓ^(1,*) W_(N*)⁻¹, with the upper point operator.
+This is the lower μ operator for C∩α(μ_ℓ)=0 and has q-expansion a_n↦a_(nℓ).
 
 Section 17.2 supplies the multiplicative-model relation D_μF²−(T_ℓ^μ)_*F+[ℓ]=0 on J_μ and its prime-to-ℓ torsion, where D_μ=⟨ℓ⟩_(μ,*) and F is the ℓ-power Frobenius. This is Gross’s Albanese normalization. The point-model lower relation F²−(T_ℓ^1)_*F+[ℓ]⟨ℓ⟩_(1,*)=0 is a separate statement. Section 8.4 uses this geometric relation with the separately requested full-ideal Cayley–Hamilton annihilation.
 

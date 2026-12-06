@@ -3225,7 +3225,7 @@ On the generic fibre define upper `T_p^J=π₁*π₂^*` and lower `(T_p^J)_*=π�
 
 Establish this as follows. Compose the actual Picard and norm maps, then apply polarization duality to reverse the legs. Pull back invariant differentials along JacobianChallenge Layer F’s Abel–Jacobi morphism. Prove its cotangent identification with `H⁰(X,Ω¹)` using Layer E’s tangent identification `T₀Pic⁰≅H¹(X,O)` and Layer B’s Serre duality. Naturality compares the cotangent action with the regular-differential pullback–trace calculation of §§7.2–7.4; faithfulness in characteristic zero then transports the classical relations. Extend over the normal good-level base using the imported relative Hom theorem; use Néron extension separately at bad-level DVRs.
 
-**Multiplicative operator at a level prime.** For M=Np with p∤N,
+**Multiplicative operator at a level prime.** For any prime p dividing M,
 construct the correspondence over ℚ on X_μ(M) with objects (E,α,C),
 C⊂E[p] of rank p and C∩α(μ_p)=0, and legs (E,α) and
 (E/C,φ∘α), where φ:E→E/C. Compactify it using the supplied level
@@ -3238,13 +3238,14 @@ For this section’s upper point operator U_p^(1,*)=π₁*π₂^*, prove
 
 Use duality of degree-p isogenies and compatibility of their Weil pairings
 to identify the transposed point correspondence with this μ correspondence.
-For an upper point branch ψ:E₀→E with ψ(P₀)=P and disjoint kernel,
-the dual isogeny has kernel ⟨(M/p)P⟩ and induces a quotient map
-E/⟨P⟩→E₀/⟨P₀⟩. Its kernel is one of the p subgroups disjoint from
-α(μ_p), and Weil-pairing functoriality identifies its marking with φ∘α.
-The resulting quotient isogeny thus carries the target marking to φ∘α,
-with no diamond-p factor. Extend the endomorphism over ℤ[1/M] by the
-normal-base Hom theorem, or equivalently by transporting the extended
+Write (E_μ,α)=W_M(E_pt,P), so E_μ=E_pt/⟨P⟩. For an upper
+point branch ψ:E₀→E_pt with ψ(P₀)=P and ker ψ∩⟨P₀⟩=0, the dual
+has kernel ⟨(M/p)P⟩ and induces φ:E_μ→E₀/⟨P₀⟩. Its kernel is
+one of the p subgroups disjoint from α(μ_p). Adjointness
+ e_M(P₀,ψ̂(Q))=e_M(ψ(P₀),Q) for Q∈E_pt[M]
+identifies the target marking with φ∘α, with no diamond-p factor.
+This holds for every power of p in M. Extend the endomorphism over ℤ[1/M]
+by the normal-base Hom theorem, or equivalently by transporting the extended
 point operator through W_M. At the multiplicative Tate cusp, the p kernels
 are C_i=⟨ζ_p^i q^(1/p)⟩. The quotient families have parameters
 ζ_p^i q^(1/p) and unchanged multiplicative marking; pullback of dq/q
@@ -3274,7 +3275,7 @@ The public interface should expose:
 - For `p∣N` the geometric operator is `U_p`; there is no `⟨p⟩` unit to insert.
 - For `Γ₀(N)` good p the diamond is trivial and upper/lower agree, but this equality is not imposed on general `Γ₁` level.
 
-*Needs:* ModularCurves §5.1a; §5.17; ModularForms §§8.0, 10D; [§7.2](#72-weight-two-cusp-forms-and-regular-differentials); [§7.3](#73-characteristic-zero-pullback-and-trace-actions); [§7.4](#74-the-pullbacktrace-hecke-normalization); JacobianChallenge Layers B, E and F; [§9.1](#91-compactified-hecke-degeneracy-maps); [§9.2](#92-diamond-operators); [§9.10](#910-hecke-composition-relations); [§9.12](#912-finite-coefficient-étale-correspondence-traces); [§10.2](#102-classical-and-geometric-hecke-actions); [§13.1](#131-modular-jacobians-and-norms); `AbelianSchemesAndArithmeticModuli` A6.25 (`relativeHom`).
+*Needs:* ModularCurves §2.5 and Layer 2B (duality and isogeny pairing laws), §5.1a; §5.17; ModularForms §§8.0, 10D; [§7.2](#72-weight-two-cusp-forms-and-regular-differentials); [§7.3](#73-characteristic-zero-pullback-and-trace-actions); [§7.4](#74-the-pullbacktrace-hecke-normalization); JacobianChallenge Layers B, E and F; [§9.1](#91-compactified-hecke-degeneracy-maps); [§9.2](#92-diamond-operators); [§9.10](#910-hecke-composition-relations); [§9.12](#912-finite-coefficient-étale-correspondence-traces); [§10.2](#102-classical-and-geometric-hecke-actions); [§13.1](#131-modular-jacobians-and-norms); `AbelianSchemesAndArithmeticModuli` A6.25 (`relativeHom`).
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Chapter 5 Definitions 5.5–5.6, p.68; §5.2, pp.71–72.)
 

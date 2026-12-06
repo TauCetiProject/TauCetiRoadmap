@@ -791,10 +791,11 @@ CG18 §3.2.1. At ℓ∤N*, use the lower Albanese operators (T_ℓ^μ)_* and
 ⟨a⟩_(μ,*), and the rational multiplicative Tate cusp. These are the
 arithmetic q-expansion operators defined in ModularCurvesPartII §17.2
 from its §9.1 correspondence.
-For N*=Np, the operator at p is (U_p^μ)_*=W_(N*) U_p^(1,*) W_(N*)⁻¹,
-with the upper point operator and multiplicative correspondence of
-ModularCurvesPartII §13.2: C∩α(μ_p)=0, target marking φ∘α, and
-cotangent q-expansion a_n↦a_(np) at the multiplicative Tate cusp.
+At each prime ℓ dividing N*, the operator is
+(U_ℓ^μ)_*=W_(N*) U_ℓ^(1,*) W_(N*)⁻¹, with the upper point operator
+and multiplicative correspondence of ModularCurvesPartII §13.2:
+C∩α(μ_ℓ)=0, target marking φ∘α, and cotangent q-expansion
+a_n↦a_(nℓ) at the multiplicative Tate cusp.
 The ℚ-isomorphism W_(N*) identifies this object with the point-model
 Jacobian carrying the upper Picard operators: W T_ℓ^(1,*) W⁻¹=(T_ℓ^μ)_*
 and W ⟨a⟩₁^* W⁻¹=⟨a⟩_(μ,*). The same-τ root-dependent map v_ζ
@@ -808,7 +809,7 @@ Take the ordinary connected–étale decomposition from the supplied p-divisible
 
 Ordinarity is a hypothesis of this sequence, including when the source first reduces its argument to the scalar unramified ordinary branch. The dual `Hom_Zp(T_pG⁰,Z_p)` need not be free of rank one over `T_m`. A rank-two free `T_m-module` conclusion would impose a self-duality/Gorenstein input absent here. The ramified nonordinary multiplicity-one branch uses the imported geometric multiplicity result instead of this ordinary sequence.
 
-*Needs:* ModularCurvesPartII §§13.2, 13.4;  ModularCurvesPartII §§9.1–9.2, 13.2, 17.2; `FiniteFlatGroupsAndIntegralPadicHodgeTheory:§§R07.1.7–R07.1.9`, `ModularCurvesPartII:§§13.5, 14.13–14.15`, §3.1.
+*Needs:* ModularCurvesPartII §§13.2, 13.4;  ModularCurvesPartII §§9.1–9.2, 17.2; `FiniteFlatGroupsAndIntegralPadicHodgeTheory:§§R07.1.7–R07.1.9`, `ModularCurvesPartII:§§13.5, 14.13–14.15`, §3.1.
 
 **Checks.**
 
