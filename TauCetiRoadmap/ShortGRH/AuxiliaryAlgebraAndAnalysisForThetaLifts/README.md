@@ -346,8 +346,8 @@ valuation ring (`Matrix.exists_smith_normal_form_of_isDiscreteValuationRing`). B
 which preserves `K` and permutes the cosets `hK`, carries `KgK` onto `Kg⁻¹K`; so every `g` in the support of a Hecke
 function lies in the commensurator `Comm_G(K)` of `K`, the Hecke functions are the finitely supported functions on
 `K\Comm_G(K)/K`, and, over every valuation ring, `𝓗(G, K; A)` of 4.2 (a) is the Hecke ring of the pair
-`(K, Comm_G(K))` with coefficients in `A` (Mathlib `HeckeRing`, a Hecke pair by `IsHeckeTriple.of_diagonal`, with the
-product `HeckeCosetModule.mul`, whose structure constants are the numbers of 4.2 (d)). The library does not have the
+`(K, Comm_G(K))` with coefficients in `A` (Mathlib `HeckeRing`, a Hecke pair by `IsHeckeTriple.of_diagonal`, with Tau
+Ceti's product `HeckeCosetModule.mul`, whose structure constants are the numbers of 4.2 (d)). The library does not have the
 instance for this pair (the transpose as an anti-involution fixing every double coset, which needs (a) over a
 valuation ring, where its Smith normal form covers only discrete valuation rings), nor the operators `T_f` on fixed
 vectors: its `HeckeCoset.heckeSum` sums `q ∘ π(a)` over right cosets `Ka` for a map `q` invariant under `K`, which
