@@ -19,8 +19,7 @@ map, and `A_β` is the matrix whose `(u, w)` entry is the sum of `r_e^β` over t
 
 - *Invariant sets.* On a nonempty complete metric space, if every vertex is the source of an edge,
   there is exactly one family of nonempty compact sets `K_v`, one per vertex, such that each `K_v`
-  is the union of the images of the sets of the targets of the edges leaving `v`. This is formalised
-  elsewhere (Scope) and is not a target here.
+  is the union of the images of the sets of the targets of the edges leaving `v`.
 - *Dimension.* If the graph has a vertex and every vertex is the source of an edge, the spectral
   radius of `A_β` is a continuous strictly decreasing function of `β`, at least `1` at `β = 0`, and
   equals `1` at exactly one exponent `s`. If the graph is moreover strongly connected, every `K_v`
@@ -189,7 +188,9 @@ for all `i` and pairwise disjoint images `F i '' U`. Let `E` be a finite-dimensi
 space, `ι` finite, `F : IFS ι E` a similarity system, `K` an attractor and
 `Σ rᵢ^s = 1`. Prove `IFS.tfae_openSetCondition`: the open set condition, the strong open set
 condition and `0 < μH[s] K` are equivalent (Schief 1994, as cited by Bishop and Peres; Bishop and
-Peres, Theorem 9.6.1, pp. 290–293, in `ℝᵈ`).
+Peres, Theorem 9.6.1, pp. 290–293, in `ℝᵈ`, which states that positive measure gives the open set
+condition; that the open set built in its proof meets `K`, the strong condition, is observed in step
+(5) below).
 
 *Route.* The strong condition gives the open set condition, its set being nonempty; the open set
 condition gives `0 < μH[s] K` by FractalGeometry 4.4. The converse is Schief's theorem, by the five
@@ -340,33 +341,40 @@ is compact and nonempty, and `K v = ⋃ {T_e(K (tgt e)) : src e = v}` (Mauldin a
 
 *Needs:* FractalGeometry 1.1 (the shape of the definitions); Mathlib `LipschitzWith`.
 
-### 3.2 Existence and uniqueness (not a target here)
+### 3.2 Existence and uniqueness
 
-For `ι` finite, `X` a nonempty complete metric space, and every vertex the source of an edge, `G`
-has exactly one attractor (Mauldin and Williams, Theorem 1, p. 812, proof p. 815, for compact
-subsets of `ℝᵐ` and cycle products below `1`). This is proved, at this generality (a multigraph,
-Lipschitz maps with ratios in `(0, 1)`, finite vertex and edge types), in
-google-deepmind/formal-papers as `Dynamics.existsUnique_gdAttractor`
-(`PaperLib/Dynamics/IteratedFunctionSystem/MetricGraphDirected.lean`; there the vertex type is also
-assumed finite, which follows here from `V` being the image of `src`). It is not restated here;
-nothing below uses it, since the targets of Layer 5 take an attractor as a hypothesis. The argument,
-for orientation: `V` is finite, being the image of `src`. Let `S` map a family
-`M : V → NonemptyCompacts X` to `v ↦ ⋃ {T_e(M (tgt e)) : src e = v}`, a finite nonempty union of
-compact sets. On the finite product, with the largest of the Hausdorff distances, `S` is Lipschitz
-with constant `r_max < 1`: `d_H(⋃ Aₑ, ⋃ Bₑ) ≤ max d_H(Aₑ, Bₑ)` (Mathlib
-`Metric.hausdorffEDist_iUnion_le`), and `d_H(T_e A, T_e B) ≤ r_e d_H(A, B)`, because `T_e` moves the
-distance from a point to a set by at most the factor `r_e`. The product is complete (Mathlib's
-complete metric space of nonempty compact sets), so `ContractingWith.fixedPoint` gives an attractor.
-Any attractor is a fixed point of `S`, and two fixed points are equal
-(`ContractingWith.fixedPoint_unique'`, with no completeness).
+Let `ι` be finite, `X` a nonempty complete metric space, and every vertex the source of an edge.
+Prove `GraphIFS.existsUnique_isAttractor`: `G` has exactly one attractor (Mauldin and Williams,
+Theorem 1, p. 812, proof p. 815, for compact subsets of `ℝᵐ` and cycle products below `1`).
+
+*Route.* `V` is finite, being the image of `src` (Mathlib `Finite.of_surjective`). Let `S` map a
+family `M : V → NonemptyCompacts X` to `v ↦ ⋃ {T_e(M (tgt e)) : src e = v}`, a finite union of
+compact sets, nonempty because some edge leaves `v`. On the finite product, with the largest of the
+Hausdorff distances, `S` is Lipschitz with constant `r_max < 1`: `d_H(⋃ Aₑ, ⋃ Bₑ) ≤ max d_H(Aₑ, Bₑ)`
+(Mathlib `Metric.hausdorffEDist_iUnion_le`), and `d_H(T_e A, T_e B) ≤ r_e d_H(A, B)`, because `T_e`
+moves the distance from a point to a set by at most the factor `r_e`. The product is complete
+(Mathlib's complete metric space of nonempty compact sets), so `ContractingWith.fixedPoint` gives
+an attractor. Any attractor, its sets being nonempty and compact, is a fixed point of `S`, and two
+fixed points are equal (`ContractingWith.fixedPoint_unique'`); the uniqueness half uses no
+completeness.
 
 **Checks.**
 
-- The empty vertex type: the empty family is the unique attractor.
+- The empty vertex type: the edge type is empty too, and the empty family is the unique attractor.
 - One vertex: the statement is FractalGeometry 1.3 (for a nonempty index type).
 - If `X` is empty and `V` is not, there is no nonempty set, so nonemptiness of `X` is needed.
+- A vertex with no edge leaving it admits no attractor (3.1), so the hypothesis on sources is
+  needed.
+- Completeness is needed for existence: on `X = (0, 1]`, one vertex with one loop `x ↦ x/2` has no
+  attractor, since a nonempty compact `K = K/2` would contain its least element `m > 0` and `m/2`.
+- On `X = {0, 1, 3} ⊆ ℝ` (complete, every subset compact) there are five self-maps of Lipschitz
+  constant below `1`. Each of the 8578 systems with at most two vertices, at most three edges and
+  these maps has exactly one attractor when every vertex is the source of an edge, and none
+  otherwise (exhaustive enumeration over families of nonempty subsets).
 
-*Proved in:* google-deepmind/formal-papers, `Dynamics.existsUnique_gdAttractor`.
+*Needs:* 3.1; Mathlib `Finite.of_surjective`, `Metric.hausdorffEDist_iUnion_le`,
+`ContractingWith.fixedPoint`, `ContractingWith.fixedPoint_isFixedPt`,
+`ContractingWith.fixedPoint_unique'`, the complete metric space `TopologicalSpace.NonemptyCompacts`.
 
 ### Examples
 
@@ -374,8 +382,8 @@ The golden-mean system of 3.1 has exactly one attractor; `K₂ = K₁/2`.
 
 ### Dependencies
 
-Layer 3 uses FractalGeometry 1.1 for the shape of its definitions; its only theorem, 3.2, is proved
-in google-deepmind/formal-papers and is not a target.
+Layer 3 uses FractalGeometry 1.1 for the shape of its definitions, and Mathlib's Hausdorff metric on
+nonempty compact sets and contraction mapping theorem for 3.2.
 
 ## Layer 4: The weighted incidence matrix
 
@@ -542,7 +550,7 @@ diameters in `(0, 1)` with sum at most `S + η`, and has a finite subcover since
 `dimH (K v) = s` by Mathlib `dimH_of_hausdorffMeasure_ne_zero_ne_top`.
 
 - `⋃ K v` has positive finite `s`-dimensional Hausdorff measure and dimension `s`, the form of the
-  source's statement (finite union, Mathlib `dimH_union`).
+  source's statement (finite union, Mathlib `dimH_iUnion`).
 
 **Checks.**
 
@@ -583,10 +591,10 @@ measures.
 This roadmap owns: the bound of Hausdorff measure by covers on subsets of an attractor and the null
 overlap of incomparable cylinders, for systems with Lipschitz bounds (Layer 1); the strong open set
 condition, Schief's theorem and the interior of self-similar sets of positive volume (Layer 2);
-graph-directed systems, their attractors as a predicate and their similarity condition (Layer 3,
-whose existence and uniqueness theorem is credited below); the weighted incidence
-matrix, strong connectivity and the Perron root (Layer 4); the graph-directed open set condition and
-the theorem of Mauldin and Williams for strongly connected graphs (Layer 5).
+graph-directed systems, their attractors with their existence and uniqueness, and their similarity
+condition (Layer 3); the weighted incidence matrix, strong connectivity and the Perron root (Layer
+4); the graph-directed open set condition and the theorem of Mauldin and Williams for strongly
+connected graphs (Layer 5).
 
 FractalGeometry owns iterated function systems, attractors, similarity systems, the open set
 condition, the similarity dimension, the upper bound `μH[s] K ≤ (diam K)^s` and the theorem of Moran
@@ -602,8 +610,10 @@ credited here that a target needs remains a target.
 - google-deepmind/formal-papers (commit `73c76b4ba`), in
   `PaperLib/Dynamics/IteratedFunctionSystem/`, proves without `sorry`: existence and uniqueness of
   the attractor of a metric graph-directed system (`Dynamics.existsUnique_gdAttractor`,
-  `MetricGraphDirected.lean`), which is why 3.2 is not a target; for contracting similarities of any
-  finite-dimensional real inner product space, that the open set condition implies the strong one
+  `MetricGraphDirected.lean`), for maps and edge data given as separate functions; it is not a
+  dependency of Tau Ceti, so it is stated here as a target, 3.2, for the structure `GraphIFS`; for
+  contracting similarities of any finite-dimensional real inner product space, that the open set
+  condition implies the strong one
   (`Dynamics.satisfiesMetricSOSC_of_satisfiesOSC_inner`, `DimensionBounds/Coincidence.lean`) and
   that it gives `μH[s] K ≠ 0` and `dimH K = s`
   (`Dynamics.dimensions_eq_similarityDim_of_satisfiesOSC_inner`, same file); on the line, the same
@@ -650,7 +660,9 @@ What the targets add. 1.2 holds for maps with Lipschitz bounds and needs no dime
 with Mathlib's `μH` and an open set condition that does not require a bounded set; the outside
 results cover inner product spaces (open to strong) and semimetric spaces with surjective maps
 (measure to open). 2.2 gives `closure (interior K) = K` in every finite dimension, where the outside
-results give a nonempty interior on the line. 4.2 is stated for every multigraph in which each
+results give a nonempty interior on the line. 3.2 is the formal-papers theorem in our own shape,
+for the structure `GraphIFS` and its predicate `GraphIFS.IsAttractor`, without a finiteness
+hypothesis on the vertex type. 4.2 is stated for every multigraph in which each
 vertex is the source of an edge, with `1 ≤ Φ(0)`; 5.2 for strongly connected multigraphs, open sets
 in a normed space, and positive measure and dimension of each `K_v`. No outside statement of 1.3 or
 5.1 was found. Nero-17/LEAN-Formalisation-Moire-Pattern-Sierpinski-Gasket computes the Hausdorff
@@ -696,9 +708,16 @@ self-similar tilings.
   `MeasureTheory.measure_union_add_inter`, `IsOpen.measure_pos`,
   `Bornology.IsBounded.measure_lt_top`.
 - `Mathlib/Topology/MetricSpace/HausdorffDimension.lean`: `dimH_of_hausdorffMeasure_ne_zero_ne_top`,
-  `dimH_union`.
+  `dimH_iUnion` (countable index type).
 - `Mathlib/Topology/UniformSpace/Closeds.lean`:
-  `TopologicalSpace.NonemptyCompacts.totallyBounded_subsets_of_totallyBounded`.
+  `TopologicalSpace.NonemptyCompacts.totallyBounded_subsets_of_totallyBounded`; the instance
+  `CompleteSpace (NonemptyCompacts α)` for complete `α`.
+  `Mathlib/Topology/MetricSpace/Closeds.lean`: the Hausdorff metric on `NonemptyCompacts`.
+- `Mathlib/Topology/MetricSpace/Contracting.lean`: `ContractingWith.fixedPoint`,
+  `ContractingWith.fixedPoint_isFixedPt` (a nonempty complete space),
+  `ContractingWith.fixedPoint_unique'` (two fixed points are equal, no completeness).
+- `Mathlib/Topology/MetricSpace/HausdorffDistance.lean`: `Metric.hausdorffEDist_iUnion_le`.
+  `Finite.of_surjective`.
 - `Mathlib/Topology/EMetricSpace/Lipschitz.lean`: `LipschitzWith.ediam_image_le`,
   `LipschitzWith.comp`.
 - `Mathlib/LinearAlgebra/Matrix/Irreducible/Defs.lean`: `Matrix.IsIrreducible` (nonnegative entries

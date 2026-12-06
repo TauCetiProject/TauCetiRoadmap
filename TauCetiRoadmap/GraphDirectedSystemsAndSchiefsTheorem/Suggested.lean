@@ -12,9 +12,9 @@ self-similar sets of positive volume (`IFS.closure_interior_eq_of_hausdorffMeasu
 theorem of Mauldin and Williams on graph-directed systems: the exponent at which the spectral
 radius of the weighted incidence matrix equals one (`GraphIFS.strictAnti_perronRoot`), and the
 Hausdorff dimension and measure of the invariant sets of a strongly connected system
-(`GraphIFS.hausdorffMeasure_lt_top`, `GraphIFS.hausdorffMeasure_pos_of_openSetCondition`).
-Existence and uniqueness of the invariant family of sets is not stated here: it is proved in
-google-deepmind/formal-papers (`Dynamics.existsUnique_gdAttractor`, README Scope).
+(`GraphIFS.hausdorffMeasure_lt_top`, `GraphIFS.hausdorffMeasure_pos_of_openSetCondition`),
+with the existence and uniqueness of the invariant family of sets
+(`GraphIFS.existsUnique_isAttractor`).
 Two supporting results on a single system are stated with them: the Hausdorff measure of a
 subset of an attractor is bounded by every cover (`IFS.hausdorffMeasure_le_tsum`), and images of
 the attractor under incomparable words overlap in null sets
@@ -173,6 +173,13 @@ def IsAttractor (G : GraphIFS V ι X) (K : V → Set X) : Prop :=
 /-- 3.1: the maps are similarities with exactly the prescribed ratios. -/
 def IsSimilarity (G : GraphIFS V ι X) : Prop :=
   ∀ e x y, dist (G e x) (G e y) = G.ratio e * dist x y
+
+/-- 3.2: on a nonempty complete metric space, a graph-directed system with finitely many edges in
+which every vertex is the source of an edge has exactly one attractor (Mauldin and Williams 1988,
+Theorem 1, for Lipschitz maps with ratios in `(0, 1)`). -/
+theorem existsUnique_isAttractor [CompleteSpace X] [Nonempty X] [Finite ι] (G : GraphIFS V ι X)
+    (hsrc : ∀ v, ∃ e, G.src e = v) : ∃! K : V → Set X, G.IsAttractor K := by
+  sorry
 
 /-! ## Layer 4: The weighted incidence matrix -/
 
