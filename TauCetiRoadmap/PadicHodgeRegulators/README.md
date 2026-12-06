@@ -559,7 +559,9 @@ Fix the Iwasawa branch. On C_p ∖ {0,1}: (i) GSWZ's D_p(z) = Li_2(z) + ½ log(z
 
 See BdJ2003 §1, after (1.4) and before Remark 1.5, p. 3; BdJ2003 Remark 1.13, p. 6; GSWZ2024 §1.5, (19), p. 9.
 
-*Needs:* §§0.1,3.1–3.2; ColemanIntegration §§L2.18,L3.Fb.5–L3.Fb.6,L3.14; §§4.2,4.7,5.7 supply the stated forward comparison.
+Item (iv) is recorded here and not used in Layer 3; §§4.2, 4.7 and 5.7 supply it.
+
+*Needs:* §§0.1,3.1–3.2; ColemanIntegration §§L2.18,L3.Fb.5–L3.Fb.6,L3.14.
 
 **Checks.**
 
@@ -1266,13 +1268,11 @@ See Ara2003 Lemmas 3.6–3.7, p. 8; Besser2000 Proposition 8.6(2),(3) and Remark
 
 For a smooth proper semistable curve X/K, NN Theorems A,B provide rational syntomic cohomology and Chern classes compatible with the p-adic étale ones (§4.2); the arithmetic regulator factors through H¹_st(G_K,H¹_et(X_K̄,Q_p(2))). The semistable comparison imports the Hyodo–Kato (φ,N) structure from CohomologyComparisons §§4.2–4.5. Besser–Zerbes Theorem 1.1 identifies Vologodsky integration with appropriately corrected/glued Coleman primitives on semistable curves. These two results alone do not give the weight-two symbol formula. The regulator-specific continuous/discrete coordinates and full second-kind pairing are specified by §7.10 and §7.11, using Besser2025 and BR2019. Those targets pair the continuous component with ker N and determine its class modulo im N; ker N is a restriction on test forms, not the regulator domain. The conclusions in §§7.7,7.10–7.11 use CohomologyComparisonsPartII §§3–5, the descent target below, and ColemanIntegrationPartII §§1.1–1.3,2.1–2.3,3.0a–3.0c,3.1a,3.2–3.4,4.2–4.4,5.1–5.5,6.0–6.4,7.3–7.6. The regulator comparison, the cancellation of compatible component auxiliary choices and the descent are owned here.
 
-Retain also the general theorem curveVologodskyPairing: for a smooth proper curve over any finite K/ℚₚ, with arbitrary reduction, fixed uniformizer π, a rational K₂ class represented by Σnᵢ{fᵢ,gᵢ}, and holomorphic ω with [ω]∈ker N, the continuous regulator pairing is `Σnᵢ∫^Vol_{(fᵢ)}log(gᵢ)ω,` using π’s branch. Besser2025 Theorem 3.10, p.9 supplies this statement. This general theorem uses the descent target below for the period coordinates and ColemanIntegrationPartII §§7.3–7.6 for the integral: each identifies the object over a finite semistable extension with the base-field one under restriction and normalized trace. For arbitrary reduction the coordinates are obtained by Galois-invariant potentially semistable descent from a realization field; D_st(V) over K is not presumed to have full dimension. The split-model formulas below are explicit realizations of that descended theorem.
-
 Potentially semistable descent. Let K/ℚₚ be finite, V a potentially semistable ℚₚ-representation of G_K, and L/K a finite Galois extension with group G such that V is semistable over L. The group G acts semilinearly on D_st,L(V) and on D_dR,L(V)=L⊗_K D_dR,K(V), commuting with φ and N. Form the de Rham comparison of D_pst(V) with the logarithm branch fixed by the uniformizer π of K (log π=0), which is G_K-equivariant. Then G acts on the §7.10 complex of V over L by chain maps, and: (a) restriction is an isomorphism from H¹_st(K,V) onto H¹_st(L,V)^G, with inverse [L:K]⁻¹·cor on G-invariants; (b) the G-invariant subcomplex computes H¹_st(K,V), compatibly with (a); (c) the coordinates ρ and β_π of §7.10 over K are the restrictions to G-invariants of those over L, and enlarging L inside a fixed algebraic closure does not change them. Route: taking G-invariants is exact on ℚₚ[G]-modules, and with ℚₚ-coefficients restriction maps H¹(K,W) isomorphically onto H¹(L,W)^G for W=V and W=B_st⊗V, so H¹_st descends; the G-invariant complex is the complex C_pst(D_pst(V)) of NN2016, whose cohomology is H*_st(G_K,V) (NN2016 §2.4, definition of C_pst and Remark 2.12, p.14; finite Galois descent of both sides, proof of Proposition 2.16, p.15).
 
 See NN2016 Theorem B, p. 7; NN2016 §2.4, Remark 2.12, p. 14, and proof of Proposition 2.16, p. 15; BZ2017 Theorem 1.1, p. 2.
 
-*Needs:* CohomologyComparisons §§4.2–4.5; CohomologyComparisonsPartII §§3–5; NoncommutativeAndEquivariantIwasawa §F.6 for D_pst, the filtered descent of D_dR and restriction/corestriction, and ArithmeticGaloisDuality §R02.1.2 for continuous cohomology (descent target); ColemanIntegrationPartII §§1.1–1.3,2.1–2.3,3.0a–3.0c,3.1a,3.2–3.4,4.2–4.4,5.1–5.5,6.0–6.4,7.3–7.6; §§7.10–7.11 specify the regulator comparison.
+*Needs:* CohomologyComparisons §§4.2–4.5; CohomologyComparisonsPartII §§3–5; NoncommutativeAndEquivariantIwasawa §F.6 for D_pst, the filtered descent of D_dR and restriction/corestriction, and ArithmeticGaloisDuality §R02.1.2 for continuous cohomology (descent target); ColemanIntegrationPartII §§1.1–1.3,2.1–2.3,3.0a–3.0c,3.1a,3.2–3.4,4.2–4.4,5.1–5.5,6.0–6.4,7.3–7.6.
 
 **Checks.**
 
@@ -1371,6 +1371,14 @@ See Besser2025 Theorem 3.10, p. 9; §4, pp. 11–14; §7, p. 28; BR2019 §3, equ
 - Two parallel edges with (c_ω,index)=(2,3),(−2,5) contribute 6−10=−4. Merging their geometric identities loses this value; the same one-orientation rule is used on each edge.
 - On a quadratic closed-point annulus the scalar contribution 1 has trace 2; tracing inputs separately is invalid, since Tr(α²)=2π but Tr(α)²=0 when α²=π.
 - In good reduction N=0 and there are no node edges, so the correction sum is 0. For holomorphic test forms the formula reduces to §7.4; for a second-kind class the full global-primitive triple term remains.
+
+### 7.12 The Vologodsky pairing for arbitrary reduction
+
+Retain the general theorem curveVologodskyPairing: for a smooth proper curve over any finite K/ℚₚ, with arbitrary reduction, fixed uniformizer π, a rational K₂ class represented by Σnᵢ{fᵢ,gᵢ}, and holomorphic ω with [ω]∈ker N, the continuous regulator pairing is `Σnᵢ∫^Vol_{(fᵢ)}log(gᵢ)ω,` using π’s branch. Besser2025 Theorem 3.10, p.9 supplies this statement. This general theorem uses the descent target of §7.7 for the period coordinates and ColemanIntegrationPartII §§7.3–7.6 for the integral: each identifies the object over a finite semistable extension with the base-field one under restriction and normalized trace. For arbitrary reduction the coordinates are obtained by Galois-invariant potentially semistable descent from a realization field; D_st(V) over K is not presumed to have full dimension. The split-model formulas of §§7.10–7.11 are explicit realizations of that descended theorem.
+
+See Besser2025 Theorem 3.10, p. 9.
+
+*Needs:* §§7.7 (descent target),7.10–7.11; ColemanIntegrationPartII §§7.3–7.6.
 
 ### Examples
 

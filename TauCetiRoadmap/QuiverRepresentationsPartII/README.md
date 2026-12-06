@@ -54,7 +54,9 @@ The integer interval API has the following laws (AKY §2.1, p.7; §3.1, p.15).
 - Translating `[2,4]` by −1 gives `[1,3]`, and preserves its length 3. Shortening this result and translating the shortening `[2,3]` by −1 both give `[1,2]`; for `[3,3]` both orders give `none`. The opposite shift sign fails.
 - Inclusion holds from `[1,1]` to `[0,2]` and fails in the reverse direction; `[3,3]` is not included in `[0,2]`. The interval `[0,2]` has length 3 and shortens to `[0,1]`. A singleton has length 1, and a reversed endpoint pair is not an interval.
 
-*Needs:* Mathlib’s `NonemptyInterval` API in the exact supplier contract, integer arithmetic and finite interval supports; the supplier’s interval blocks give the interpretation used in Layer 1.
+The supplier’s interval blocks give these intervals the interpretation used by Layer 1.
+
+*Needs:* Mathlib’s `NonemptyInterval` API in the exact supplier contract, integer arithmetic and finite interval supports.
 
 ### 0.2 Multisegments and right truncation
 
@@ -158,7 +160,9 @@ Construct the *finite-window equivalence*: for integers u≤v, the category of f
 - E₂₁ on grades 0 and 1 gives the increasing path arrow with value 1; the decreasing orientation instead uses E₁₂.
 - Enlarging [0,1] to [−1,2] and restricting back recovers both arrow and morphism, with zero boundary maps. A wraparound arrow fails.
 
-*Needs:* §1.2’s pair definition, Tau Ceti’s `TauCeti.QuiverRep` and QuiverRepresentations Layer 1; this equivalence precedes the interval type in §1.3.
+This equivalence is consumed by the interval type of §1.3.
+
+*Needs:* §1.2’s pair definition, Tau Ceti’s `TauCeti.QuiverRep` and QuiverRepresentations Layer 1.
 
 ### 1.3 Standard interval pairs
 
