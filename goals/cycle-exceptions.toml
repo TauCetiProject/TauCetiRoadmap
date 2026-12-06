@@ -91,12 +91,6 @@ needs = "PerfectoidSpaces.P2.9"
 unit = "AdicSpacesPartII.R0.9"
 needs = "PerfectoidSpaces.P3.17a.3"
 
-# TauCetiRoadmap/AlgebraicTopology/README.md:1176
-# cycle: AlgebraicTopology.4.4 -> AlgebraicTopology.4.8 -> AlgebraicTopology.4.4
-[[edge]]
-unit = "AlgebraicTopology.4.8"
-needs = "AlgebraicTopology.4.4"
-
 # TauCetiRoadmap/AlgebraicTopology/README.md:1830
 # cycle: AlgebraicTopology.6.1 -> AlgebraicTopology.6.0 -> AlgebraicTopology.6.1
 [[edge]]

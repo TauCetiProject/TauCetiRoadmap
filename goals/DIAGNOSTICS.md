@@ -45,8 +45,8 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `AlgebraicModuliForArithmeticGeometry.1.1` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:123): unresolved reference ModularCurves §0G. Goals: GRH.
 - `AlgebraicModuliForArithmeticGeometry.1.3` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:419): unresolved reference ModularCurves §0G. Goals: GRH.
 - `AlgebraicModuliForArithmeticGeometry.3.5` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1610): unresolved reference ModularCurves §0F, unresolved reference ModularCurves §0C, unresolved reference ModularCurves §0E. Goals: GRH.
-- `AlgebraicTopology.8.8c` (TauCetiRoadmap/AlgebraicTopology/README.md:3519): unresolved reference AlgebraicTopology §8.8a. Goals: GRH.
-- `AlgebraicTopology.8.8d` (TauCetiRoadmap/AlgebraicTopology/README.md:3614): unresolved reference AlgebraicTopology §8.8b. Goals: GRH.
+- `AlgebraicTopology.8.8c` (TauCetiRoadmap/AlgebraicTopology/README.md:3532): unresolved reference AlgebraicTopology §8.8a. Goals: GRH.
+- `AlgebraicTopology.8.8d` (TauCetiRoadmap/AlgebraicTopology/README.md:3627): unresolved reference AlgebraicTopology §8.8b. Goals: GRH.
 - `ArithmeticGaloisRepresentations.1.1` (TauCetiRoadmap/ArithmeticGaloisRepresentations/README.md:197): unresolved reference ArithmeticGaloisRepresentations §F.4.0. Goals: GRH.
 - `ArithmeticLocallySymmetricSpaces.ALS.F.7` (TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:700): unresolved reference LieHighestWeight Layer 4. Goals: GRH.
 - `ArithmeticLocallySymmetricSpaces.ALS.0.1` (TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:801): unresolved reference AdelicAlgebraicGroups §AA.3.7, unresolved reference ArithmeticLocallySymmetricSpaces §AA.3.7. Goals: GRH.
@@ -461,8 +461,8 @@ names no unit of that roadmap, so the item is held until the README is corrected
 - TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1630: ModularCurves §0C: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1650: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1660: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AlgebraicTopology/README.md:3521: AlgebraicTopology §8.8a: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AlgebraicTopology/README.md:3616: AlgebraicTopology §8.8b: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicTopology/README.md:3534: AlgebraicTopology §8.8a: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicTopology/README.md:3629: AlgebraicTopology §8.8b: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ArithmeticGaloisRepresentations/README.md:277: ArithmeticGaloisRepresentations §F.4.0: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:746: LieHighestWeight Layer 4: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:839: AdelicAlgebraicGroups §AA.3.7: mentioned in the README, never defined. Goals: GRH.
@@ -649,8 +649,7 @@ Listed in `goals/cycle-exceptions.toml`: stated, and set aside only to order the
 - `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.8` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
 - `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.9` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
 - `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P3.17a.3` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
-- `AlgebraicTopology.4.8` needs `AlgebraicTopology.4.4` (TauCetiRoadmap/AlgebraicTopology/README.md:1176). Goals: GRH.
-- `AlgebraicTopology.6.0` needs `AlgebraicTopology.6.1` (TauCetiRoadmap/AlgebraicTopology/README.md:1830). Goals: GRH.
+- `AlgebraicTopology.6.0` needs `AlgebraicTopology.6.1` (TauCetiRoadmap/AlgebraicTopology/README.md:1843). Goals: GRH.
 - `BordismFormalGroups.1.5` needs `BordismFormalGroups.3.1` (TauCetiRoadmap/BordismFormalGroups/README.md:458). Goals: GRH.
 - `ClassFieldTheory.8.1` needs `FunctionFieldArithmetic.4.2` (TauCetiRoadmap/ClassFieldTheory/README.md:1092). Goals: GRH.
 - `ClassicalGroups.2.1` needs `SchurWeyl.8.1` (TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:265). Goals: GRH.
