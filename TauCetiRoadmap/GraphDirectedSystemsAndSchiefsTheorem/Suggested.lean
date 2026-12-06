@@ -5,8 +5,8 @@ import Mathlib
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 theorems against the pinned Mathlib, each with `sorry`, together with the few definitions they
-need. The headlines are Schief's theorem (`IFS.tfae_openSetCondition`: for surjective similarities
-of a finite-dimensional real normed space, the open set condition, the strong open set condition
+need. The headlines are Schief's theorem (`IFS.tfae_openSetCondition`: for similarities of a
+finite-dimensional real normed space, the open set condition, the strong open set condition
 and positive Hausdorff measure in the similarity dimension are equivalent) with its corollary on
 self-similar sets of positive volume (`IFS.closure_interior_eq_of_hausdorffMeasure_pos`), and the
 theorem of Mauldin and Williams on graph-directed systems: the exponent at which the spectral
@@ -114,25 +114,24 @@ def StrongOpenSetCondition (F : IFS ι X) (K : Set X) : Prop :=
 
 end IFS
 
-/-- 2.1: Schief's theorem. For finitely many surjective similarities of a finite-dimensional real
-normed space with an attractor `K` and the similarity dimension `s`, the open set condition, the
+/-- 2.1: Schief's theorem. For finitely many similarities of a finite-dimensional real normed
+space with an attractor `K` and the similarity dimension `s`, the open set condition, the
 strong open set condition and `0 < μH[s] K` are equivalent (Schief 1994; Bishop and Peres,
 Theorem 9.6.1). -/
 theorem IFS.tfae_openSetCondition {ι : Type*} [Fintype ι] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (F : IFS ι E)
-    (hF : F.IsSimilarity) (hsurj : ∀ i, Function.Surjective (F i)) {K : Set E}
-    (hK : F.IsAttractor K) {s : ℝ} (hs : ∑ i, (F.ratio i : ℝ) ^ s = 1) :
+    (hF : F.IsSimilarity) {K : Set E} (hK : F.IsAttractor K) {s : ℝ}
+    (hs : ∑ i, (F.ratio i : ℝ) ^ s = 1) :
     List.TFAE [F.OpenSetCondition, F.StrongOpenSetCondition K, 0 < μH[s] K] := by
   sorry
 
-/-- 2.2: a self-similar set of positive volume has nonempty interior. For finitely many surjective
+/-- 2.2: a self-similar set of positive volume has nonempty interior. For finitely many
 similarities of a finite-dimensional real normed space `E` of dimension `n` with
 `∑ i, ratio i ^ n = 1`, an attractor of positive `n`-dimensional Hausdorff measure is the closure
 of its interior (Bishop and Peres, Corollary 9.6.2). -/
 theorem IFS.closure_interior_eq_of_hausdorffMeasure_pos {ι : Type*} [Fintype ι] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
-    [BorelSpace E] (F : IFS ι E) (hF : F.IsSimilarity) (hsurj : ∀ i, Function.Surjective (F i))
-    {K : Set E} (hK : F.IsAttractor K)
+    [BorelSpace E] (F : IFS ι E) (hF : F.IsSimilarity) {K : Set E} (hK : F.IsAttractor K)
     (hs : ∑ i, (F.ratio i : ℝ) ^ (Module.finrank ℝ E : ℝ) = 1)
     (hpos : 0 < μH[Module.finrank ℝ E] K) : closure (interior K) = K := by
   sorry
@@ -194,12 +193,13 @@ noncomputable def perronRoot [Fintype V] [DecidableEq V] [Fintype ι] (G : Graph
     (β : ℝ) : ℝ :=
   (spectralRadius ℂ ((G.weightMatrix β).map (↑) : Matrix V V ℂ)).toReal
 
-/-- 4.2: for a strongly connected graph with a nonempty finite vertex set and finitely many
-edges, the Perron root is strictly decreasing and continuous in the exponent, is at least one at
-exponent zero, and equals one at exactly one exponent (Mauldin and Williams 1988, Theorem 2;
+/-- 4.2: for a graph with a nonempty finite vertex set and finitely many edges in which every
+vertex is the source of an edge (strong connectivity is not assumed), the Perron root is strictly
+decreasing and continuous in the exponent, is at least one at exponent zero, and equals one at
+exactly one exponent (Mauldin and Williams 1988, Theorem 2;
 the proof is replaced by a Perron–Frobenius argument). -/
 theorem strictAnti_perronRoot [Fintype V] [DecidableEq V] [Nonempty V] [Fintype ι]
-    (G : GraphIFS V ι X) (hG : G.IsStronglyConnected) :
+    (G : GraphIFS V ι X) (hsrc : ∀ v, ∃ e, G.src e = v) :
     StrictAnti G.perronRoot ∧ Continuous G.perronRoot ∧ 1 ≤ G.perronRoot 0 ∧
       ∃! s : ℝ, G.perronRoot s = 1 := by
   sorry

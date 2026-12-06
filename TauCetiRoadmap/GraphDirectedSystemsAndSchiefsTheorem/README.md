@@ -2,7 +2,7 @@
 
 **Summary.** This roadmap continues the theory of self-similar sets of FractalGeometry in two
 directions. The first is the converse of the theorem of Moran and Hutchinson. Let finitely many
-surjective similarities of a finite-dimensional real normed space have ratios `rᵢ` in `(0, 1)`, let
+similarities of a finite-dimensional real normed space have ratios `rᵢ` in `(0, 1)`, let
 `K` be their attractor and `s` the similarity dimension, the real number with `Σ rᵢ^s = 1`.
 
 - *Schief's theorem.* The open set condition holds if and only if `K` has positive `s`-dimensional
@@ -21,12 +21,12 @@ map, and `A_β` is the matrix whose `(u, w)` entry is the sum of `r_e^β` over t
   there is exactly one family of nonempty compact sets `K_v`, one per vertex, such that each `K_v`
   is the union of the images of the sets of the targets of the edges leaving `v`. This is formalised
   elsewhere (Scope) and is not a target here.
-- *Dimension.* If the graph has a vertex and is strongly connected, the spectral radius of `A_β` is
-  a continuous strictly decreasing function of `β`, at least `1` at `β = 0`, and equals `1` at
-  exactly one exponent `s`. Every `K_v` then has finite `s`-dimensional Hausdorff measure. If
-  moreover the maps are similarities of a finite-dimensional real normed space satisfying the
-  graph-directed open set condition, every `K_v` has positive `s`-dimensional Hausdorff measure and
-  Hausdorff dimension `s`.
+- *Dimension.* If the graph has a vertex and every vertex is the source of an edge, the spectral
+  radius of `A_β` is a continuous strictly decreasing function of `β`, at least `1` at `β = 0`, and
+  equals `1` at exactly one exponent `s`. If the graph is moreover strongly connected, every `K_v`
+  has finite `s`-dimensional Hausdorff measure. If moreover the maps are similarities of a
+  finite-dimensional real normed space satisfying the graph-directed open set condition, every `K_v`
+  has positive `s`-dimensional Hausdorff measure and Hausdorff dimension `s`.
 
 An ordinary iterated function system is the graph with one vertex: then `A_β` is the number
 `Σ rᵢ^β`, and the dimension theorem reduces to the measure part and the Hausdorff-dimension part of
@@ -34,10 +34,11 @@ FractalGeometry's theorem of Moran and Hutchinson.
 
 The roadmap builds on FractalGeometry, whose iterated function systems, attractors, similarity
 systems and open set condition it uses unchanged, and whose upper bound for the Hausdorff measure of
-an attractor and Moran–Hutchinson theorem enter the routes; on the Perron–Frobenius theorem for
-irreducible nonnegative matrices in Tau Ceti, which replaces the large-deviation argument of the
-source for the exponent `s`; and on Mathlib's Hausdorff measure and the Hausdorff metric on nonempty
-compact sets.
+an attractor and Moran–Hutchinson theorem enter the routes; on Tau Ceti's Perron–Frobenius theory of
+nonnegative matrices, whose Collatz–Wielandt bounds replace the large-deviation argument of the
+source for the exponent `s` and whose theorem for irreducible matrices enters Layer 5; on Tau Ceti's
+invariance of domain, which makes every similarity of the space surjective; and on Mathlib's
+Hausdorff measure and the Hausdorff metric on nonempty compact sets.
 
 Layer 1 below bounds the Hausdorff measure on a self-similar set by every cover and shows that
 cylinders overlap in null sets; Layer 2 proves Schief's theorem and its corollary; Layers 3, 4 and 5
@@ -80,27 +81,28 @@ treat graph-directed systems: invariant sets, the Perron root, and dimension.
 
 Copy verbatim from FractalGeometry 1.1 the structure `IFS`, its coercion and `IFS.IsAttractor`, from
 FractalGeometry 4.1 `IFS.IsSimilarity` and from FractalGeometry 4.4 `IFS.OpenSetCondition`. Define
-`IFS.wordMap F w`, the map `f_w` of a word given as a list. The following facts are proved here and
-used in the routes below; `ι` is finite and `K` is an attractor.
+`IFS.wordMap F w`, the map `f_w` of a word given as a list. The routes below use the following
+facts; `ι` is finite and `K` is an attractor. FractalGeometry 1.1 states that `f_w` is Lipschitz
+with constant `r_w`, that `r_w ≤ r_max^k` for a word of length `k`, and that `K` is the union of the
+cylinders `K_w` over the words of each fixed length. FractalGeometry 4.1 states that, when
+`Σ rᵢ^s = 1`, `Σ r_w^s = 1` over the words of each length and over every finite set of words such
+that each sequence has exactly one of them as a prefix. The following are proved here.
 
-- `f_w` is Lipschitz with constant `r_w`, and a similarity of ratio `r_w` when `F` is a similarity
-  system; `r_w ≤ r_max^k` for a word of length `k`.
-- For every `k`, `K` is the union of the cylinders `K_w` over the words of length `k`, and `K_w ⊆ K`
-  for every word: induction on `k` from `K = ⋃ i, F i '' K`.
-- `Σ r_w^s` over the words of length `k` is `(Σ rᵢ^s)^k`.
+- `f_w` is a similarity of ratio `r_w` when `F` is a similarity system, and `K_w ⊆ K` for every
+  word, by induction on the length from `F i '' K ⊆ K`.
 - For `0 < b < 1`: let `N` satisfy `r_max^N ≤ b`. Every word of length `N` has exactly one prefix in
   `π_b`, its shortest prefix of ratio at most `b` (nonempty, as `r_∅ = 1 > b`); every element of
   `π_b` has length at most `N`, since `r_(w⁻) > b ≥ r_max^N`. Hence two distinct elements of `π_b`
-  are incomparable, `K = ⋃ K_w` over `w ∈ π_b`, and, grouping the words of length `N` by their
-  prefix in `π_b`, `Σ r_w^s` over `π_b` equals `Σ r_w^s` over the words of length `N`, which is `1`
-  when `Σ rᵢ^s = 1`. Every `w ∈ π_b` has `r_w ≥ r_(w⁻) · r_min > b · r_min`.
+  are incomparable, every sequence has exactly one prefix in `π_b`, `K = ⋃ K_w` over `w ∈ π_b`, and,
+  when `Σ rᵢ^s = 1`, `Σ r_w^s` over `π_b` is `1` (FractalGeometry 4.1). Every `w ∈ π_b` has
+  `r_w ≥ r_(w⁻) · r_min > b · r_min`.
 
 **Checks.**
 
 - `IFS.wordMap F [i, j]` is `F i ∘ F j`, not `F j ∘ F i`: for `x ↦ x/3` and `x ↦ (x + 2)/3` the word
   `[0, 1]` maps `0` to `2/9`, and `[1, 0]` maps it to `2/3`.
 
-*Needs:* FractalGeometry 1.1; Mathlib `LipschitzWith.comp`.
+*Needs:* FractalGeometry 1.1, 4.1; Mathlib `LipschitzWith.comp`.
 
 ### 1.2 The Hausdorff measure is bounded by every cover
 
@@ -151,9 +153,9 @@ need only the Lipschitz bounds; the route is proved here.
 
 *Route.* Let `N = max(|σ|, |τ|)` and `Π` the set of words consisting of `σ`, `τ` and the words of
 length `N` having neither as a prefix. Every word of length `N` either is in `Π` or extends `σ` or
-`τ` (not both, by incomparability), so by 1.1 `K = ⋃ K_w` over `w ∈ Π` and `Σ r_w^s` over `Π` equals
-`Σ r_w^s` over the words of length `N`, which is `1`. With `μH[s](f_w(K)) ≤ r_w^s μH[s] K` (Mathlib
-`LipschitzWith.hausdorffMeasure_image_le`, `s ≥ 0`) and
+`τ` (not both, by incomparability), so every sequence has exactly one prefix in `Π`, `K = ⋃ K_w`
+over `w ∈ Π` (1.1), and `Σ r_w^s` over `Π` is `1` (FractalGeometry 4.1). With
+`μH[s](f_w(K)) ≤ r_w^s μH[s] K` (Mathlib `LipschitzWith.hausdorffMeasure_image_le`, `s ≥ 0`) and
 `μH[s](K_σ ∪ K_τ) = μH[s] K_σ + μH[s] K_τ − μH[s](K_σ ∩ K_τ)` for these compact sets of finite
 measure, `μH[s] K ≤ Σ_(w ∈ Π) r_w^s μH[s] K − μH[s](K_σ ∩ K_τ) = μH[s] K − μH[s](K_σ ∩ K_τ)`. Since
 `μH[s] K < ∞` (FractalGeometry 4.2), the overlap is null.
@@ -180,26 +182,26 @@ Layer 1 uses FractalGeometry 1.1, 4.1 and 4.2 and Mathlib's Hausdorff measure.
 
 ## Layer 2: Schief's theorem
 
-### 2.1 The open set condition is necessary
+### 2.1 Positive measure implies the open set condition
 
 Define `IFS.StrongOpenSetCondition F K`: there is an open set `U` meeting `K` with `F i '' U ⊆ U`
 for all `i` and pairwise disjoint images `F i '' U`. Let `E` be a finite-dimensional real normed
-space, `ι` finite, `F : IFS ι E` a similarity system whose maps are surjective, `K` an attractor and
+space, `ι` finite, `F : IFS ι E` a similarity system, `K` an attractor and
 `Σ rᵢ^s = 1`. Prove `IFS.tfae_openSetCondition`: the open set condition, the strong open set
 condition and `0 < μH[s] K` are equivalent (Schief 1994, as cited by Bishop and Peres; Bishop and
 Peres, Theorem 9.6.1, pp. 290–293, in `ℝᵈ`).
 
 *Route.* The strong condition gives the open set condition, its set being nonempty; the open set
 condition gives `0 < μH[s] K` by FractalGeometry 4.4. The converse is Schief's theorem, by the five
-steps of Bishop and Peres, written for a normed space. A surjective similarity of ratio `r > 0` is a
-homeomorphism whose inverse is a similarity of ratio `1/r`; it maps open sets to open sets, the
-complement of `f(U)` onto the image of the complement of `U`, and the open `ε`-neighbourhood of `A`
-onto the open `rε`-neighbourhood of `f(A)`.
+steps of Bishop and Peres, written for a normed space. A similarity of ratio `r > 0` of `E` is
+surjective (below), hence a homeomorphism whose inverse is a similarity of ratio `1/r`; it maps open
+sets to open sets, the complement of `f(U)` onto the image of the complement of `U`, and the open
+`ε`-neighbourhood of `A` onto the open `rε`-neighbourhood of `f(A)`.
 
 (0) Reductions. If `s = 0`, `ι` has one element and `K` is a fixed point `p` (as in 1.2); the ball
 of radius `1` about `p` is mapped into itself, so all three conditions hold. Let `s > 0`. Then
 `μH[s] K > 0` forces `K` to have more than one point, and `E ≠ 0`. A homothety `h` of ratio
-`1/diam K` conjugates `F` to surjective similarities `h ∘ F i ∘ h⁻¹` with the same ratios, attractor
+`1/diam K` conjugates `F` to similarities `h ∘ F i ∘ h⁻¹` with the same ratios, attractor
 `h(K)` of diameter `1`, positive measure, and open set conditions carried back by `h⁻¹`; so assume
 `diam K = 1`. Write `θ = r_min`. By FractalGeometry 4.2, `0 < μH[s] K < ∞`.
 
@@ -240,10 +242,11 @@ Then `V` is open, `F i '' V = ⋃_σ f_(iσv)(G*) ⊆ V`, and `V ⊇ f_v(K) = K_
 `dist(y₁, y₂) < ε r_(iσv)`, against (4), and symmetrically otherwise. So the images are disjoint.
 
 - The set `V` of (5) lies in the open `ε/2`-neighbourhood of `K`, so it is bounded.
-- In a finite-dimensional real inner product space every similarity of ratio `r > 0` is surjective:
-  dividing it by `r` gives an isometry, which is affine (Mathlib
-  `Isometry.affineIsometryOfStrictConvexSpace`), and an injective affine self-map of a
-  finite-dimensional space is onto. For other norms, surjectivity is a hypothesis (Scope).
+- Every similarity `f` of ratio `r > 0` of a finite-dimensional real normed space `E` is surjective,
+  the trivial space included. It is continuous and injective, so its range is open by Tau Ceti's
+  invariance of domain (`Continuous.isOpenEmbedding_of_injective`, with `E` charted on itself); it
+  is antilipschitz and uniformly continuous, so its range is closed (Mathlib
+  `AntilipschitzWith.isClosedEmbedding`); and `E` is connected.
 
 **Checks.**
 
@@ -262,9 +265,10 @@ Then `V` is open, `F i '' V = ⋃_σ f_(iσv)(G*) ⊆ V`, and `V ⊇ f_v(K) = K_
   `μH[s] K = 0` and all three conditions fail.
 - One map: `s = 0`, `K` is a point, `μH[0] K = 1`, and all three conditions hold.
 
-*Needs:* 1.1, 1.2, 1.3; FractalGeometry 4.2, 4.4 (Moran–Hutchinson, measure part); Mathlib
-`MeasureTheory.Measure.hausdorffMeasure_apply`, `LipschitzWith.hausdorffMeasure_image_le`,
-`AntilipschitzWith.le_hausdorffMeasure_image`,
+*Needs:* 1.1, 1.2, 1.3; FractalGeometry 4.2, 4.4 (Moran–Hutchinson, measure part); Tau Ceti
+`Continuous.isOpenEmbedding_of_injective`; Mathlib `AntilipschitzWith.isClosedEmbedding`,
+`IsClopen.eq_univ`, `MeasureTheory.Measure.hausdorffMeasure_apply`,
+`LipschitzWith.hausdorffMeasure_image_le`, `AntilipschitzWith.le_hausdorffMeasure_image`,
 `TopologicalSpace.NonemptyCompacts.totallyBounded_subsets_of_totallyBounded`, `ProperSpace` (closed
 balls of a finite-dimensional normed space are compact).
 
@@ -272,12 +276,11 @@ balls of a finite-dimensional normed space are compact).
 
 Let `E` have dimension `n`, and let `F` be as in 2.1 with `Σ rᵢ^n = 1`. Prove
 `IFS.closure_interior_eq_of_hausdorffMeasure_pos`: if `0 < μH[n] K`, then `K` is the closure of its
-interior, in particular `K` has nonempty interior (Bishop and Peres, Corollary 9.6.2, p. 293).
+interior, in particular `K` has nonempty interior (Bishop and Peres, Corollary 9.6.2, p. 293, which
+states that the interior is nonempty; the closure form is what its proof shows).
 
-*Route.* By 2.1 there is an open set `U` with the open set condition. It may be taken bounded:
-`K ⊆ closure U`, since a point of `K_w`, `|w| = k`, is within `r_max^k (dist(y, K) + diam K)` of
-`f_w(y) ∈ U` for any `y ∈ U`; and then `U` intersected with the open `1`-neighbourhood of `K` is
-nonempty, open, mapped into itself, and has disjoint images. `μH[n]` is a Haar measure on `E`
+*Route.* By 2.1 there is an open set `U` with the open set condition; `K ⊆ closure U`, and `U` may
+be taken bounded (FractalGeometry 4.4). `μH[n]` is a Haar measure on `E`
 (Mathlib `MeasureTheory.isAddHaarMeasure_hausdorffMeasure`), so `μH[n] U` is finite and the open
 sets `F i '' U ⊆ U` are disjoint with `μH[n](F i '' U) = rᵢ^n μH[n] U`. Their measures sum to
 `μH[n] U`, so the open set `U \ ⋃ F i '' closure U` is null, hence empty. Thus
@@ -295,19 +298,19 @@ FractalGeometry 1.3 it is `K`. Then `U ⊆ interior K`, so `K = closure U ⊆ cl
   of dimension less than `1`, has empty interior.
 - The Cantor set has `s = log 2 / log 3 ≠ 1` and empty interior: the hypothesis `s = n` is not met.
 
-*Needs:* 2.1; FractalGeometry 1.3; Mathlib `MeasureTheory.isAddHaarMeasure_hausdorffMeasure`,
+*Needs:* 2.1; FractalGeometry 1.3, 4.4; Mathlib `MeasureTheory.isAddHaarMeasure_hausdorffMeasure`,
 `IsOpen.measure_pos`, `Bornology.IsBounded.measure_lt_top`,
 `LipschitzWith.hausdorffMeasure_image_le`, `AntilipschitzWith.le_hausdorffMeasure_image`.
 
 ### Examples
 
-Every similarity of `ℝᵈ` with the Euclidean norm is surjective (2.1), so 2.1 and 2.2 apply to every
-similarity system of `ℝᵈ`, the setting of Bishop and Peres.
+2.1 and 2.2 apply to every similarity system of `ℝᵈ`, the setting of Bishop and Peres, and with any
+norm on `ℝᵈ`.
 
 ### Dependencies
 
-Layer 2 uses Layer 1, FractalGeometry 1.3, 4.2 and 4.4, and Mathlib's Hausdorff measure, Haar
-measure and Hausdorff metric.
+Layer 2 uses Layer 1, FractalGeometry 1.3, 4.2 and 4.4, Tau Ceti's invariance of domain, and
+Mathlib's Hausdorff measure, Haar measure and Hausdorff metric.
 
 ## Layer 3: Graph-directed systems
 
@@ -404,30 +407,33 @@ For `ι` finite define `GraphIFS.weightMatrix G β`, the matrix `A_β`;
 
 ### 4.2 The exponent
 
-Let `V` be nonempty and finite, `ι` finite and `G` strongly connected. Prove
+Let `V` be nonempty and finite, `ι` finite, and every vertex the source of an edge. Prove
 `GraphIFS.strictAnti_perronRoot`: `Φ` is strictly decreasing and continuous on `ℝ`, `1 ≤ Φ(0)`, and
 `Φ(s) = 1` for exactly one real `s` (Mauldin and Williams, Theorem 2, p. 812). The proof in the
 source goes through a variational formula for `log Φ` and Varadhan's large-deviation theorem; the
 route here is a Perron–Frobenius argument, proved here.
 
-*Route.* For each `β` let `v_β` be a positive eigenvector of `A_β` for `Φ(β) > 0` (4.1). Some edge
-exists, since `V` is nonempty and strongly connected; let `r_min`, `r_max` be the least and largest
-edge ratio, in `(0, 1)`. Comparison: if `M` and `N` have nonnegative entries, `M v = a v` with `v`
-positive, `N w = b w` with `w ≥ 0` nonzero, and `N ≤ cM` entrywise, then `b ≤ ca`: Tau Ceti's
-Collatz–Wielandt bound `Matrix.le_of_smul_le_mulVec`, applied to the matrix `cM`, the positive
-vector `v` with `(cM) v ≤ (ca) v`, and `y = w` with `b w = N w ≤ (cM) w`.
+*Route.* Every `A_β` has nonnegative entries. Some edge exists, since `V` is nonempty and every
+vertex is the source of an edge; let `r_min`, `r_max` be the least and largest edge ratio, in
+`(0, 1)`. For each `β`, Tau Ceti `Matrix.exists_mulVec_eq_smul_of_nonneg` gives `ρ ≥ 0` with
+spectral radius `ρ`, so `Φ(β) = ρ`, and a nonzero `w_β ≥ 0` with `A_β w_β = Φ(β) w_β`. Tau Ceti
+`Matrix.ofReal_le_spectralRadius_of_smul_le_mulVec` turns `t y ≤ A_β y`, for a nonzero `y ≥ 0`, into
+`t ≤ Φ(β)`.
 
 (i) For `ε > 0`, `r_e^(β+ε) = r_e^β r_e^ε` and `r_min^ε ≤ r_e^ε ≤ r_max^ε`, so
-`r_min^ε A_β ≤ A_(β+ε) ≤ r_max^ε A_β` entrywise. The comparison gives
-`r_min^ε Φ(β) ≤ Φ(β + ε) ≤ r_max^ε Φ(β)`. As `r_max^ε < 1` and `Φ(β) > 0`, `Φ` is strictly
-decreasing; and `|log Φ(β + ε) − log Φ(β)| ≤ ε |log r_min|`, so `log Φ` is Lipschitz and `Φ` is
-continuous.
+`r_min^ε A_β ≤ A_(β+ε) ≤ r_max^ε A_β` entrywise. Hence `(r_max^(−ε) Φ(β+ε)) w_(β+ε) ≤ A_β w_(β+ε)`
+and `(r_min^ε Φ(β)) w_β ≤ A_(β+ε) w_β`, and the bound gives
+`r_min^ε Φ(β) ≤ Φ(β + ε) ≤ r_max^ε Φ(β)`.
 
-(ii) Every vertex is the source of an edge (a path of positive length from it to itself), so each
-row of `A_0`, the matrix of edge counts, sums to at least `1`: `A_0 𝟙 ≥ 𝟙` for the all-ones vector
-`𝟙`. The Collatz–Wielandt bound with `M = A_0`, `v = v_0`, `y = 𝟙`, `t = 1` gives `1 ≤ Φ(0)`.
+(ii) Each row of `A_0`, the matrix of edge counts, sums to at least `1`, since every vertex is the
+source of an edge: `A_0 𝟙 ≥ 𝟙` for the all-ones vector `𝟙`, nonzero as `V` is nonempty, and the
+bound gives `1 ≤ Φ(0)`.
 
-(iii) By (i), `Φ(β) ≤ r_max^β Φ(0)` for `β > 0`, which is below `1` for large `β`. The intermediate
+(iii) By (i) and (ii), `Φ(ε) ≥ r_min^ε Φ(0) > 0` and `Φ(−ε) ≥ r_max^(−ε) Φ(0) > 0` for `ε > 0`, so
+`Φ > 0`. As `r_max^ε < 1`, `Φ` is strictly decreasing; and
+`|log Φ(β + ε) − log Φ(β)| ≤ ε |log r_min|`, so `log Φ` is Lipschitz and `Φ` is continuous.
+
+(iv) By (i), `Φ(β) ≤ r_max^β Φ(0)` for `β > 0`, which is below `1` for large `β`. The intermediate
 value theorem on `[0, β]` gives `s ≥ 0` with `Φ(s) = 1`, and strict monotonicity makes it unique.
 
 - The exponent `s` is nonnegative, and `s = 0` exactly when `Φ(0) = 1`.
@@ -438,13 +444,19 @@ value theorem on `[0, β]` gives `s ≥ 0` with `Φ(s) = 1`, and strict monotoni
   `A_β = [[0, r^β], [t^β, 0]]`, `Φ(β) = (rt)^(β/2)`, `Φ(0) = 1` and `s = 0`.
 - The golden-mean system: `s = log((1 + √5)/2) / log 2 ≈ 0.6942`, the similarity dimension of the
   ratios `(1/2, 1/4)` in FractalGeometry 4.1, with eigenvector `((1 + √5)/2, 1)` of `A_s` for `1`.
-- Strong connectivity is needed: one edge `1 → 2` of ratio `1/2` gives `A_β = [[0, 1/2^β], [0, 0]]`,
-  nilpotent, so `Φ = 0` and no exponent exists. Nonemptiness is needed: for the empty vertex type,
-  which is vacuously strongly connected, `Φ = 0`.
+- Strong connectivity is not needed: for the graph of the first Check of 5.1, which is not strongly
+  connected, `Φ(β) = 2 · 3^(−β)` and `s = log 2 / log 3`. Vertices `1`, `2` with four loops of ratio
+  `1/3` at `1`, one edge `1 → 2` and two loops of ratio `1/2` at `2` give the triangular
+  `A_β`, with `Φ(β) = max(4 · 3^(−β), 2^(1−β))`: the two branches cross at
+  `β = log 2 / log(3/2) ≈ 1.71`, `Φ` is continuous and strictly decreasing across it, and
+  `s = log 4 / log 3 ≈ 1.26`.
+- Some hypothesis is needed: one edge `1 → 2` of ratio `1/2` gives `A_β = [[0, 1/2^β], [0, 0]]`,
+  nilpotent, so `Φ = 0` and no exponent exists; there vertex `2` is the source of no edge.
+  Nonemptiness is needed: for the empty vertex type, where every vertex is vacuously the source of
+  an edge, `Φ = 0`.
 
-*Needs:* 4.1; Tau Ceti `Matrix.IsIrreducible.exists_mulVec_eq_smul`,
-`Matrix.spectralRadius_eq_of_mulVec_eq_smul`, `Matrix.le_of_smul_le_mulVec`; Mathlib
-`Matrix.isIrreducible_iff_exists_pow_pos`, `Real.rpow_add`, `Real.rpow_le_rpow`,
+*Needs:* 4.1; Tau Ceti `Matrix.exists_mulVec_eq_smul_of_nonneg`,
+`Matrix.ofReal_le_spectralRadius_of_smul_le_mulVec`; Mathlib `Real.rpow_add`, `Real.rpow_le_rpow`,
 `intermediate_value_Icc'`.
 
 ### Examples
@@ -463,9 +475,10 @@ Let `V` and `ι` be finite, `G` strongly connected on a metric space, `K` an att
 `Φ(s) = 1`. Prove `GraphIFS.hausdorffMeasure_lt_top`: `μH[s](K v) < ∞` for every vertex `v` (Mauldin
 and Williams, (69)–(71), p. 821, for similarities). Only the Lipschitz bounds are used.
 
-*Route.* `V` is nonempty, since `Φ = 0` on the empty type (4.1), and `s ≥ 0` (4.2). Let `v₀` be a
-positive vector with `A_s v₀ = v₀` (4.1). Iterating, `Σ r_σ^s v₀(tgt σ) = v₀(v)` over the paths `σ`
-from `v` of length `k`. By 3.1 the sets `T_σ(K (tgt σ))` cover `K v`, with diameters at most
+*Route.* `V` is nonempty, since `Φ = 0` on the empty type (4.1), and `s ≥ 0` (4.2, every vertex
+being the source of an edge by strong connectivity). Let `v₀` be a positive vector with
+`A_s v₀ = v₀` (4.1). Iterating, `Σ r_σ^s v₀(tgt σ) = v₀(v)` over the paths `σ` from `v` of length
+`k`. By 3.1 the sets `T_σ(K (tgt σ))` cover `K v`, with diameters at most
 `r_max^k max_w diam K w → 0`, and `Σ (diam T_σ(K (tgt σ)))^s ≤ Σ r_σ^s (diam K (tgt σ))^s ≤ C v₀(v)`
 with `C = max_w (diam K w)^s / v₀(w)`. `MeasureTheory.Measure.hausdorffMeasure_le_liminf_sum` gives
 `μH[s](K v) ≤ C v₀(v) < ∞`.
@@ -580,7 +593,8 @@ condition, the similarity dimension, the upper bound `μH[s] K ≤ (diam K)^s` a
 and Hutchinson; their definitions are copied verbatim and their theorems cited, and Schief's theorem
 and graph-directed systems are among the topics that roadmap lists as outside it. Tau Ceti owns the
 Perron–Frobenius theorem for irreducible matrices and the Collatz–Wielandt bounds, which
-PeriodicNonnegativeMatrices, RegularSplittingsAndMMatrices and GraphSpectra also consume.
+PeriodicNonnegativeMatrices, RegularSplittingsAndMMatrices and GraphSpectra also consume, and
+invariance of domain.
 
 Prior formalization. google-deepmind/formal-papers (commit `73c76b4ba`), in
 `PaperLib/Dynamics/IteratedFunctionSystem/`, proves without `sorry`: existence and uniqueness of the
@@ -596,11 +610,11 @@ and the Hausdorff dimension of the union of the attractor sets
 measure bounds; and, on the line only, Schief's theorem in the forms: the open set condition implies
 the strong one (`Dynamics.satisfiesSOSC_of_satisfiesOSC`, `OpenSetCondition/StrongOSC.lean`) and, at
 `Σ rᵢ = 1`, the open set condition holds if and only if the attractor has positive Lebesgue measure
-(`Dynamics.satisfiesOSC_iff_volume_attractor_pos`, `OpenSetCondition/SchiefMeasure.lean`). Targets
-4.2 and 5.2 are stated here for multigraphs, by the combinatorial condition of strong connectivity,
-with open sets in a normed space and with the measure statements; 2.1 and 2.2 in every finite
-dimension. sascha2718/lean-fractal-geometry (commit `2f3f2589c`) proves the equivalence of the open
-and strong open set conditions on the line
+(`Dynamics.satisfiesOSC_iff_volume_attractor_pos`, `OpenSetCondition/SchiefMeasure.lean`). Target
+4.2 is stated here for every multigraph in which each vertex is the source of an edge, and 5.2 for
+strongly connected multigraphs, with open sets in a normed space and with the measure statements;
+2.1 and 2.2 in every finite dimension. sascha2718/lean-fractal-geometry (commit `2f3f2589c`) proves
+the equivalence of the open and strong open set conditions on the line
 (`BrownianImages.System.openSetCondition_iff_strongOpenSetCondition`, `BrownianImages/Schief.lean`).
 Nero-17/LEAN-Formalisation-Moire-Pattern-Sierpinski-Gasket computes the Hausdorff dimension of one
 finite-state graph-directed family of gasket intersections by a path measure, not the general
@@ -610,12 +624,10 @@ copied from these libraries.
 
 Hypotheses and generality:
 
-- Schief's theorem is stated for surjective similarities of a finite-dimensional real normed space.
-  Surjectivity is used in steps (1), (2), (4) and (5) of the route: complements, neighbourhoods and
-  open sets are carried by the maps, and `f_v⁻¹` is applied to cylinders. In a finite-dimensional
-  real inner product space it holds for every similarity (2.1). For a general norm, a similarity of
-  ratio `r` is `r` times an isometric embedding of the space into itself, which is onto by
-  invariance of domain; Mathlib has no invariance of domain, so the hypothesis is kept.
+- Schief's theorem is stated for every similarity system of a finite-dimensional real normed
+  space. Steps (1), (2), (4) and (5) of its route use that the maps are onto (complements,
+  neighbourhoods and open sets are carried by the maps, and `f_v⁻¹` is applied to cylinders); this
+  is proved in 2.1 from Tau Ceti's invariance of domain.
 - Every edge ratio is in `(0, 1)`. Mauldin and Williams ask only that the products of the ratios
   around cycles be below `1`; that generality needs their Lemma II, the bound
   `(max_σ r_σ)^(1/p) → Γ < 1` over the paths of length `p`, applied to `S^p` in 3.2, to `A_β^p` in
@@ -624,12 +636,13 @@ Hypotheses and generality:
   sets of different vertices; the closed sets with nonempty interior of the source give such open
   sets, their interiors.
 
-Not treated here: the reducible case of Mauldin and Williams (Theorem 4: the dimension is the
-largest exponent over the strongly connected components, and finiteness of the measure depends on
-their order); their variational formula for `log Φ` and the graph-directed systems built from ratio
-data alone; box-counting dimensions and self-similar measures of graph-directed sets; the
-graph-directed form of Schief's theorem; the criterion of Bandt and Graf in terms of the maps
-`f_σ⁻¹ ∘ f_τ`; Schief's theorem in metric spaces and for conformal maps; self-similar tilings.
+Not treated here: the dimension theorem of Mauldin and Williams for reducible graphs (Theorem 4: the
+dimension is the largest exponent over the strongly connected components, and finiteness of the
+measure depends on their order); their variational formula for `log Φ` and the graph-directed
+systems built from ratio data alone; box-counting dimensions and self-similar measures of
+graph-directed sets; the graph-directed form of Schief's theorem; the criterion of Bandt and Graf in
+terms of the maps `f_σ⁻¹ ∘ f_τ`; Schief's theorem in metric spaces and for conformal maps;
+self-similar tilings.
 
 ## Exact supplier contracts
 
@@ -654,7 +667,9 @@ graph-directed form of Schief's theorem; the criterion of Bandt and Graf in term
 - `Mathlib/LinearAlgebra/Matrix/Irreducible/Defs.lean`: `Matrix.IsIrreducible` (nonnegative entries
   and a strongly connected graph of positive entries), `Matrix.isIrreducible_iff_exists_pow_pos`.
   `spectralRadius` (`Mathlib/Analysis/Normed/Algebra/Spectrum.lean`).
-- `Mathlib/Analysis/Convex/StrictConvexBetween.lean`: `Isometry.affineIsometryOfStrictConvexSpace`.
+- `Mathlib/Topology/MetricSpace/Antilipschitz.lean`: `AntilipschitzWith.isClosedEmbedding`.
+  `Mathlib/Topology/Connected/Clopen.lean`: `IsClopen.eq_univ` (a nonempty clopen set of a
+  preconnected space is everything).
 - `Real.rpow_add`, `Real.rpow_le_rpow`, `intermediate_value_Icc'`.
 
 ### From Tau Ceti
@@ -664,21 +679,31 @@ graph-directed form of Schief's theorem; the criterion of Bandt and Graf in term
   matrix: a positive eigenvalue with an eigenvector of positive entries).
 - `TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Positive.lean`:
   `Matrix.spectralRadius_eq_of_mulVec_eq_smul` (nonempty index type, nonnegative entries,
-  `A v = r v` with `v` positive: the spectral radius of `A` as a complex matrix is `r`);
-  `Matrix.le_of_smul_le_mulVec` (nonnegative entries, `A v ≤ r v` with `v` positive, `t y ≤ A y`
-  with `y ≥ 0` nonzero: `t ≤ r`).
+  `A v = r v` with `v` positive: the spectral radius of `A` as a complex matrix is `r`).
+- `TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Nonnegative.lean`:
+  `Matrix.exists_mulVec_eq_smul_of_nonneg` (nonempty index type, nonnegative entries: the spectral
+  radius is `ofReal r` for some `r ≥ 0` with `A v = r v`, `v ≥ 0` nonzero);
+  `Matrix.ofReal_le_spectralRadius_of_smul_le_mulVec` (nonnegative entries, `t y ≤ A y` with `y ≥ 0`
+  nonzero: `ofReal t` is at most the spectral radius).
+- `TauCeti/AlgebraicTopology/Singular/InvarianceOfDomain.lean`:
+  `Continuous.isOpenEmbedding_of_injective` (a continuous injection between manifolds charted on
+  finite-dimensional real normed spaces of equal dimension is an open embedding).
 
 ### From TauCetiRoadmap.FractalGeometry
 
-- 1.1: the structure `IFS`, its coercion and `IFS.IsAttractor` (copied verbatim).
+- 1.1: the structure `IFS`, its coercion and `IFS.IsAttractor` (copied verbatim); `f_w` is
+  `r_w`-Lipschitz, `r_w ≤ r_max^k` for a word of length `k`, and an attractor is the union of its
+  cylinders of each fixed length.
 - 1.3: on a nonempty complete metric space a finite nonempty system has exactly one attractor.
 - 4.1: `IFS.IsSimilarity` (copied verbatim); existence, uniqueness and nonnegativity of the
-  similarity dimension.
+  similarity dimension; `Σ r_w^s = 1` over the words of each length and over every finite set of
+  words such that each sequence has exactly one of them as a prefix.
 - 4.2: for a finite system, an attractor `K` and `Σ rᵢ^s = 1`, `μH[s] K ≤ (diam K)^s`; and
   `dimH K ≤ upperBoxDim K ≤ s` (with 2.2), used in a Check.
 - 4.4: `IFS.OpenSetCondition` (copied verbatim); for similarities of a finite-dimensional real
   normed space with the open set condition, `0 < μH[s] K`, and the Hausdorff dimension of `K` is
-  `s`.
+  `s`; under the open set condition with `U`, `K ⊆ closure U`, and the condition holds with a
+  bounded open set.
 
 ## References
 
@@ -692,4 +717,7 @@ graph-directed form of Schief's theorem; the criterion of Bandt and Graf in term
   Transactions of the American Mathematical Society 309 (1988), 811–829, scanned copy on the first
   author's page, [no67.pdf](https://sites.math.unt.edu/~mauldin/papers/no67.pdf): the setting (p.
   811), Theorems 1–3 (pp. 812–813), Lemmas I and II (p. 814), the proof of Theorem 1 and the Note on
-  Moran's formula (pp. 815–816), Lemma V and the proof of Theorem 3 (pp. 820–821).
+  Moran's formula (pp. 815–816), the proof of Theorem 2 (p. 819), Lemma V and the proof of Theorem
+  3 (pp. 820–821).
+- Andreas Schief, Separation properties for self-similar sets, Proceedings of the American
+  Mathematical Society 122 (1994), 111–115; cited through Bishop and Peres, not read.
