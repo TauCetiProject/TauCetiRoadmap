@@ -199,7 +199,7 @@ The signature and expression API includes:
 TemperleyLieb Layer 2's monoidal presentation; PivotalSpherical Layers 0–1
 and 10 for the dual/pivotal/ribbon extensions. The tensor-signature scope is
 Joyal–Street I, Theorems 1.2 and 3.7; the extra duality signatures are the
-extension specified after Layer 8 (Selinger §§4.1–4.7).
+extension specified in the Conventions (Selinger §§4.1–4.7).
 
 ### 0.2 Congruences and quotients
 

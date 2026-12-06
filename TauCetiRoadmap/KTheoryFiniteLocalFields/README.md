@@ -899,7 +899,7 @@ by the image of ω ↦ (p^(n−1)ω,−dω). The API includes the two structure 
 
 ### 5.6 A basis for log-Witt forms modulo p
 
-For the DVR of §5.2 at odd p, prove Wₙω*/p is concentrated in degrees zero and one, both of k-dimension ne. Set r(i) = v_p(i−pe/(p−1)) for 0 ≤ i < e; this argument is nonzero, so its p-adic valuation is finite. A degree-one basis consists of Vπ^s(π^i dlog π) when s ≤ r(i), and dVπ^s(π^i) when s > r(i), with 0 ≤ s < n. Prove the complementary vanishing statements and, with r=r(i)<n,
+For the DVR of §5.2 at odd p, prove Wₙω*/p is concentrated in degrees zero and one. Set r(i) = v_p(i−pe/(p−1)) for 0 ≤ i < e; this argument is nonzero, so its p-adic valuation is finite. Prove that degree one is spanned by Vπ^s(π^i dlog π) when s ≤ r(i), and dVπ^s(π^i) when s > r(i), with 0 ≤ s < n. Prove the complementary vanishing statements and, with r=r(i)<n,
 
 ```text
 dVπ^r(π^i) = p^(−r)(i−pe/(p−1)) Vπ^r(π^i dlog π).
@@ -913,11 +913,10 @@ s=0:   dVπ^t(π^(p^t i+j)) − i Vπ^t(π^(p^t i+j)dlog π),
 s≥t:    j Vπ^s(θ(π)^(p^(s−t)B_t) π^(i+p^(s−t)j)dlog π).
 ```
 
-The overlapping cases agree. Products with Vπ^t(π^j dlog π) are Vπ^t(π^(p^t i+j)dlog π) if s = 0, Vπ^s(π^(i+p^s j)dlog π) if t = 0, and zero if s,t > 0. Reduce large exponents using §5.3 (HM03 Proposition 3.4.1 pp.58–59). The linear independence here ultimately uses §5.14's TR dimension computation; first establish the spanning relations without it, then return to independence. *Needs:* §§5.3–5.5 and, for the final dimension, §5.14. This ordering avoids assuming the desired basis to prove that same dimension.
+The overlapping cases agree. Products with Vπ^t(π^j dlog π) are Vπ^t(π^(p^t i+j)dlog π) if s = 0, Vπ^s(π^(i+p^s j)dlog π) if t = 0, and zero if s,t > 0. Reduce large exponents using §5.3 (HM03 Proposition 3.4.1 pp.58–59). These are spanning relations, established independently of §5.14's TR dimension computation; §5.18 uses them to prove linear independence. *Needs:* §§5.3–5.5.
 
 **Checks.**
 
-- At n=1 the degree-zero and degree-one spaces each have dimension e, while degree two is zero. Confusing integral forms with their mod-p quotient would fail the last assertion.
 - For p=3,e=1 the sole exponent i=0 has r(0)=1; level s=1 uses Vπ(dlog π), whereas s=2 uses dVπ²(1). Replacing the cutoff s≤r(i) by s<r(i) chooses the wrong generator at s=1.
 - For p=3,e=1,s=t=1,i=j=0, both overlapping formulas give zero for Vπ(1)dVπ(1). At s=t=0 the two expressions give jπ^(i+j)dlog π. Omitting the −i term in the first expression would fail this degree-zero-level calculation.
 
@@ -976,7 +975,7 @@ Prove first the low-degree short exact sequence and unique divisibility of TRⁿ
 ∂κ = dV(1) − V(dlog(−p))
 ```
 
-of Addendum 3.3.9 pp.56–57 without using the all-level Frobenius-surjectivity theorem of §5.14. Use it in the Tate induction in §§5.12–5.13; then return to prove, for all n, 0→hTRⁿ_i→TRⁿ_i→TRⁿ⁻¹_i→0 for i ≤ 1, unique divisibility of TRⁿ₂(A|K;p) and TRⁿ₂(A;p), and Wₙω^q ≃ TRⁿ_q for q ≤ 2, rationally in every degree (HM03 Proposition 3.3.6, Addendum 3.3.7 and Theorem 3.3.8 pp.53–56; Lemma 5.6.1 p.95). *Needs:* §§5.5,5.7–5.9, the orbit spectral sequence and Layer 4 localization. The all-level conclusion is proved in §5.14, after Frobenius surjectivity has an independent proof.
+of Addendum 3.3.9 pp.56–57 independently of the all-level Frobenius-surjectivity theorem of §5.14. The Tate induction in §§5.12–5.13 uses it, and §5.19 uses it for the all-level statements. *Needs:* §§5.5,5.7–5.9, the orbit spectral sequence and Layer 4 localization.
 
 **Checks.**
 
@@ -1065,7 +1064,7 @@ In the unramified case obtain the successive nonzero differentials on t^(p^(v−
 
 ### 5.14 Bott multiplication and the pro-Witt comparison
 
-Deduce integral surjectivity of F:TRⁿ_(2i+1)(A|K;p)→TRⁿ⁻¹_(2i+1)(A|K;p), for i ≥ 0, n ≥ 2, from the Tate calculation. This completes the all-level argument of §5.10. If μ_p ⊂ K or K = K₀, prove dim_k TRⁿ_q(A|K;p,ℤ/p) = ne for every q ≥ 0 (HM03 Lemma 5.6.1 pp.95–96 and Proposition 6.1.1 p.97).
+Deduce integral surjectivity of F:TRⁿ_(2i+1)(A|K;p)→TRⁿ⁻¹_(2i+1)(A|K;p), for i ≥ 0, n ≥ 2, from the Tate calculation; §5.19 uses it to complete the all-level argument begun in §5.10. If μ_p ⊂ K or K = K₀, prove dim_k TRⁿ_q(A|K;p,ℤ/p) = ne for every q ≥ 0 (HM03 Lemma 5.6.1 pp.95–96 and Proposition 6.1.1 p.97).
 
 For μ_p ⊂ K, compute Bott multiplication on the final-page basis. If r+e/(p−1) = a′e+r′, 0 ≤ r′ < e, multiplication by b sends the monomial τ^aπ^rα^d(dlog π)^δ to a nonzero unit times
 
@@ -1229,6 +1228,18 @@ These groups are uniquely divisible and the relative spectrum admits its rationa
 - For A[ε] in characteristic zero, K₁ relative is A and K₂ relative is Ω¹_A.
 - For λ = 0, the inequality with ℓ_(−1) = ∞ preserves every nonnegative σ exponent.
 - For e prime to p the first map is eV⁰ on its indicated weight summands, not multiplication by p.
+
+### 5.18 Bases for log-Witt forms modulo p
+
+For the DVR of §5.2 at odd p, prove that the degree-one spanning family of §5.6, Vπ^s(π^i dlog π) when s ≤ r(i) and dVπ^s(π^i) when s > r(i), with 0 ≤ s < n, is linearly independent, so it is a basis, and that the degree-zero and degree-one parts of Wₙω*/p both have k-dimension ne. The spanning relations of §5.6 bound the dimension above; independence uses §5.14's TR dimension computation. This ordering avoids assuming the desired basis to prove that same dimension (HM03 Proposition 3.4.1 pp.58–59). *Needs:* §5.6, §5.14.
+
+**Checks.**
+
+- At n=1 the degree-zero and degree-one spaces each have dimension e, while degree two is zero. Confusing integral forms with their mod-p quotient would fail the last assertion.
+
+### 5.19 Low-degree TR at every level
+
+Prove, for all n, 0→hTRⁿ_i→TRⁿ_i→TRⁿ⁻¹_i→0 for i ≤ 1, unique divisibility of TRⁿ₂(A|K;p) and TRⁿ₂(A;p), and Wₙω^q ≃ TRⁿ_q for q ≤ 2, rationally in every degree. The argument of §5.10 for n ≤ 3 extends to all n once §5.14 has proved integral surjectivity of F independently from the Tate calculation (HM03 Proposition 3.3.6, Addendum 3.3.7 and Theorem 3.3.8 pp.53–56; Lemma 5.6.1 p.95). *Needs:* §5.10, §5.14.
 
 ### Examples
 

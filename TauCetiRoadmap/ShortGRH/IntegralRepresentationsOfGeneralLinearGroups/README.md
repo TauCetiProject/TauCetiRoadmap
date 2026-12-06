@@ -1970,7 +1970,7 @@ subgroup; so it acts on a nonzero vector of the normalised Jacquet module (§SR.
 whose absolute value at `diag(ϖ, 1, …, 1)` is `q^{−(n−1)/2}|θ_{σ(0)}(ϖ)| ≥ 1`. If `n ≥ 2`, `diag(ϖ, 1, …, 1)` lies in
 the closed negative cone of the torus (it is in `T⁺`) and not in its compact-times-central part, and this contradicts
 Casselman's criterion (§SR.3.3, *casselman-criterion*). Next, `F = E_w` has characteristic `0`, and by
-AutomorphicSpectralTheory §7.0b (*Unitary and residual-Speh Shintani lift*) the irreducible representation `V_x` of
+AutomorphicSpectralTheory §7.0b (*Unitary induction classification*) the irreducible representation `V_x` of
 (a), with its positive definite invariant hermitian form, is isomorphic to a product, for normalised parabolic
 induction from a block upper triangular parabolic subgroup, of blocks of two kinds: `Speh(𝔡, m)`, the Langlands
 quotient of `|det|^{(m−1)/2}𝔡 × ⋯ × |det|^{−(m−1)/2}𝔡` for an irreducible square-integrable representation `𝔡` of some

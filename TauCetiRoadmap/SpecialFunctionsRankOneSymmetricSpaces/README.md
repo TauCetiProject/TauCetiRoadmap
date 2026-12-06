@@ -1003,17 +1003,14 @@ pp. 644–645; Vilenkin–Klimyk Vol. 2 §10.1.4 (3), (5)–(8), pp. 166–168; 
   `(Δf)^(λ, b) = −(λ² + ρ²) f̂(λ, b)` for every `λ ∈ ℂ`;
 - **Equivariance**: `(f ∘ g⁻¹)^(λ, b) = (g⁻¹ b̃)₀^{iλ−ρ} f̂(λ, g⁻¹ · b)`, that is
   `(f ∘ g⁻¹)^(λ, ·) = π_{−λ}(g) f̂(λ, ·)` with the representation of 3.4;
-- the extension to a unitary `L²(ℍⁿ, m) ≅ L²((0, ∞) × S^{n−1}, C_n |c(λ)|⁻² dλ dσ)`;
-- **The Paley–Wiener theorem**: `f ↦ f̂` maps the smooth functions supported in the ball
-  `d(o, x) ≤ R` onto the functions `ψ(λ, b)`, smooth in `b` and entire in `λ`, with
-  `sup_{λ, b} (1 + |λ|)^N e^{−R |Im λ|} |ψ(λ, b)| < ∞` for every `N`, such that
-  `∫ [x, b̃]^{−iλ−ρ} ψ(λ, b) dσ(b)` is even in `λ` for every `x ∈ ℍⁿ`.
+- the extension to a unitary `L²(ℍⁿ, m) ≅ L²((0, ∞) × S^{n−1}, C_n |c(λ)|⁻² dλ dσ)`.
+
+The Paley–Wiener theorem for `helgasonFourier`, which stands on 4.2, is 4.5.
 
 Proof route: for radial `f`, `f̂(λ, b) = Sf(λ)` by 3.1, and inversion is 4.1. In general apply the
 radial case at each point to the radialization `y ↦ ∫_K f(g k y) dk` with `g o = x`, and use the
 equivariance and Harish-Chandra's integral. The Laplacian: `Δ` is symmetric for `m` (2.3) and
-`[·, b̃]^{iλ−ρ}` is the plane wave of 2.4 at `μ = ρ − iλ`, with `μ(μ − n + 1) = −(λ² + ρ²)`. The
-Paley–Wiener theorem reduces to 1.3 and 4.2 through the equivariance (Wawrzyńczyk's proof).
+`[·, b̃]^{iλ−ρ}` is the plane wave of 2.4 at `μ = ρ − iλ`, with `μ(μ − n + 1) = −(λ² + ρ²)`.
 
 **Checks.**
 - For radial `f`, `f̂(λ, b) = Sf(λ)` for every `b`.
@@ -1021,9 +1018,7 @@ Paley–Wiener theorem reduces to 1.3 and 4.2 through the equivariance (Wawrzyń
 - Negative control: dropping `|c(λ)|⁻²` from the inversion fails already for radial `f` on `ℍ³`,
   where `|c(λ)|⁻² = λ²`.
 
-*Needs:* 2.3, 2.4, 3.1, 3.4, 4.1; 1.3 and 4.2 for the Paley–Wiener theorem. The order is
-0.4 → 1.1 → 1.3 (Abel transform, Paley–Wiener) → 1.2 → 1.3 (discrete terms), and
-2.2, 3.1, 4.1 → 4.2 → 4.3 (Paley–Wiener), with no cycle.
+*Needs:* 2.3, 2.4, 3.1, 3.4, 4.1.
 
 ### 4.4 The hyperbolic plane and three-space
 
@@ -1045,6 +1040,21 @@ Prove:
   `cosh 2t`, not of `cosh t` (0.5).
 
 *Needs:* 0.5, 4.1; SpecialFunctionsSU11MatrixElements §5.2.
+
+### 4.5 The Paley–Wiener theorem for the Helgason–Fourier transform
+
+Sources: as for 4.3 (Wawrzyńczyk's proof).
+
+Prove, for `n ≥ 2`, **the Paley–Wiener theorem**: `f ↦ f̂` maps the smooth functions supported in
+the ball `d(o, x) ≤ R` onto the functions `ψ(λ, b)`, smooth in `b` and entire in `λ`, with
+`sup_{λ, b} (1 + |λ|)^N e^{−R |Im λ|} |ψ(λ, b)| < ∞` for every `N`, such that
+`∫ [x, b̃]^{−iλ−ρ} ψ(λ, b) dσ(b)` is even in `λ` for every `x ∈ ℍⁿ`.
+
+Proof route: the theorem reduces to 1.3 and 4.2 through the equivariance of 4.3 (Wawrzyńczyk's
+proof).
+
+*Needs:* 1.3, 4.2, 4.3. The order is 0.4 → 1.1 → 1.3 (Abel transform, Paley–Wiener) → 1.2 → 1.3
+(discrete terms), and 2.2, 3.1, 4.1 → 4.3 → 4.2 → 4.5, with no cycle.
 
 ### Examples
 
@@ -1191,7 +1201,7 @@ second owns the Jacobi polynomials `P_k^{(α,β)}` (its §3.2), consumed in 0.1.
   transform `ĥ(μ) = ∫ h(s) e^{−μs} ds` maps the smooth functions supported in `[−R, R]` onto the
   entire functions with `sup_μ e^{−R |Re μ|} (1 + |μ|)^N |ĥ(μ)| < ∞` for every `N`, with the
   inversion formula on every vertical line. Read at `μ = −iλ` in 1.3, and through 1.3 in the
-  surjectivity of 1.2 and in 4.2 and 4.3.
+  surjectivity of 1.2 and in 4.2 and 4.5.
 
 ### From [OperatorTheory/UnboundedOperators](../OperatorTheory/UnboundedOperators/README.md)
 

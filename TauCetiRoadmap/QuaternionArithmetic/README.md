@@ -544,7 +544,9 @@ and IsRamifiedAtReal B w ↔ infiniteInvAt F w [B] = 1/2, where `[B] ∈ Br F` i
 Tau Ceti's `quaternionClass a b` under the comparison `brauerGroupEquivBr`; Tau Ceti's
 `TauCeti.BrauerGroup.invMap_brauerGroupEquivBr_quaternionClass_eq_half_iff` in
 `NumberTheory/LocalField/Quaternion/Invariant.lean` supplies the nonarchimedean identification at the pin. *Needs:* 0.2; ArithmeticFuchsianGroups §1.2; Tau Ceti
-`QuadraticForm/Global/HilbertSymbol`, `anisotropic_normForm_iff`; global quadratic forms 4.4; class field theory Layers 10, 14.
+`QuadraticForm/Global/HilbertSymbol`, `anisotropic_normForm_iff`, and the localized product formula
+`TauCeti.hilbertSymbol_productFormula`, to which the global quadratic forms roadmap's section map
+resolves it; class field theory Layers 10, 14.
 
 Its API:
 

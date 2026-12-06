@@ -249,7 +249,9 @@ For the taper and its induced demand, prove the following API (model choice exte
 - At the midpoint the weight is 1/2 and its derivative is −2/εᵢ; a constant weight has the wrong time drift.
 - With ρᵢ=0 the contribution is identically zero even before tapering; with Cᵢ=x it equals ρᵢwᵢ(t), and the payoff at maturity is still X at that maturity.
 
-*Needs:* §2.1 finite families; smooth exponential cutoff calculus; §1.1 time derivative of clearing. The local solution theorem for these data is §3.2.
+The local solution theorem for these data is §3.2.
+
+*Needs:* §2.1 finite families; smooth exponential cutoff calculus; §1.1 time derivative of clearing.
 
 ### 2.3 Literal article cutoff as a separate price-slice model
 
@@ -289,7 +291,9 @@ For the cutoff slice and mixed convolution, prove the API with the stated fixed 
 - With a=b=1,τ₀=1, the extraneous multiplier is exp(−1/2), so the initial forcing becomes exp(−1/2)f rather than f.
 - For constant delta a=1/2 and ρ=1, switching demand to zero at fixed income changes clearing spot from 2d₀Y^γ to d₀Y^γ; a continuous-market conclusion would fail.
 
-*Needs:* §2.1 terminal mixture data and §1.2 margins; PDE F27.2–F27.6 Gaussian heat and trace contracts. §3.2 proves the nonlinear existence assertion for this specified slice; §3.3 gives its comparison class.
+§3.2 proves the nonlinear existence assertion for this specified slice; §3.3 gives its comparison class.
+
+*Needs:* §2.1 terminal mixture data and §1.2 margins; PDE F27.2–F27.6 Gaussian heat and trace contracts.
 
 ### Examples
 
