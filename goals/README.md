@@ -36,7 +36,9 @@ roadmap = "AInfCohomology"        # no sections: the whole roadmap
 A root, a section or an excluded layer that does not resolve fails the check.
 
 A root in a roadmap under `Completed/` resolves. Its sections are items marked done, with an
-`archived:` clause, and need nothing: archival declares them complete.
+`archived:` clause, and need nothing: archival declares them complete. A section of an archived
+roadmap that an item cites is in the goal in the same way, done and never assigned; the citing
+item's `needs:` leaves it out, since it is satisfied.
 
 ## What is generated
 

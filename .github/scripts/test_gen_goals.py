@@ -172,6 +172,31 @@ class GenGoalsTest(unittest.TestCase):
         self.assertEqual({s: i["mark"] for s, i in self.items(self.generate(moved, "Old")).items()},
                          {"Lattices.1.2": "x"})
 
+    def test_archived_dependency(self) -> None:
+        # Alpha's §1.1 needs Beta's §1.1; once Beta is archived, Beta.1.1 stays in the goal, done, and is in
+        # the stated graph, but no `needs:` names it; an umbrella's reading is unchanged
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §1.1.\n"
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n\n### 1.2 Other\n"
+        goals = {"G": goal(("Alpha", ["1.1"]))}
+        before = self.tree("before", {"Alpha": alpha, "Beta": beta}, goals=goals)
+        self.assertEqual({s: (i["mark"], i["needs"]) for s, i in self.items(self.generate(before, "G")).items()},
+                         {"Beta.1.1": (" ", []), "Alpha.1.1": (" ", ["Beta.1.1"])})
+        after = self.tree("after", {"Alpha": alpha}, {"Beta": beta}, goals)
+        items = self.items(self.generate(after, "G"))
+        self.assertEqual({s: (i["area"], i["mark"], i["needs"]) for s, i in items.items()},
+                         {"Beta.1.1": ("Completed/Beta", "x", []), "Alpha.1.1": ("Alpha", " ", [])})
+        self.assertEqual(items["Beta.1.1"]["clauses"]["archived"], "Completed/Beta")
+        tree = gg.GoalTree(after)
+        graph = gg.stated_graph(tree)
+        by_slug = {s: u for u, s in graph.slug.items()}
+        self.assertEqual(graph.stated_edges[by_slug["Alpha.1.1"]], [by_slug["Beta.1.1"]])
+        self.assertEqual(graph.edges[by_slug["Alpha.1.1"]], [])
+        (after / "umbrellas").mkdir()
+        (after / "umbrellas" / "U.toml").write_text('root = "Alpha"\n', encoding="utf-8")
+        for t in (tree, gg.gu.Tree(after)):
+            umbrella = gg.gu.Goal(t, after / "umbrellas" / "U.toml", {"root": "Alpha"})
+            self.assertEqual(sorted(umbrella.slug.values()), ["Alpha.1.1"])
+
     def test_exclusion_through_two_goals(self) -> None:
         # FamClient.1.1 needs FamRoute Layer 1, whose only child, Layer 2, is a comparison layer. In both goals
         # the child is outside and the layer's own construction is the layer's item, which needs Alpha §1.2. The
