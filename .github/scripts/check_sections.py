@@ -27,7 +27,9 @@ the findings that are new in a README whose text differs from REV: a cycle group
 README whose units were not all in one cycle group at REV; any other finding that REV did not have for the
 same unit (and reference or reason), line numbers aside. When a changed README loses a unit id that REV
 has, the READMEs that cite its roadmap are read too, and a reference of theirs to the lost id is new,
-with the README that removed it named at the end of the line. With `--roadmap`, only the named
+with the README that removed it named at the end of the line. A README the change deletes loses every id
+it had, and its roadmap's name is still read where it is cited; one moved to `Completed/` (the archived
+roadmap with its id) loses only the ids the archived README does not define. With `--roadmap`, only the named
 roadmaps' READMEs are compared, and no other README is read for a lost id. A README that REV does not have is held to
 everything: every finding in it is new, and its NO-NEEDS and UNSECTIONED findings are errors.
 """
@@ -45,7 +47,7 @@ import time
 
 import gen_goals as gg
 import gen_umbrella as gu
-from roadmap_ids import Unresolved
+from roadmap_ids import Ids, Unresolved
 
 ROOT = gg.ROOT
 SCRIPT = ".github/scripts/check_sections.py"
@@ -78,10 +80,11 @@ def shortest_cycle(comp: list, edges: dict, order) -> list:
     return best
 
 
-def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int) -> list[Finding]:
+def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int, gone=()) -> list[Finding]:
     """The findings for the active roadmaps of the checkout at `root` whose directories are in `scope`
-    (every active roadmap when None)."""
-    tree = gg.GoalTree(root, strict=False)
+    (every active roadmap when None); a citation of a roadmap named in `gone` that the checkout lacks is
+    read, and unresolved."""
+    tree = gg.GoalTree(root, strict=False, gone=gone)
     active = sorted((rm for rm in tree.roadmaps.values() if not rm.completed and (scope is None or rm.rel in scope)),
                     key=lambda r: r.rel)
     if not active:
@@ -144,8 +147,8 @@ def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int) -> li
     return sorted(merged.values(), key=lambda f: (KINDS.index(f.kind), f.rel, f.line, f.text))
 
 
-def readmes_at(root: pathlib.Path) -> dict[str, bytes]:
-    base = root / gu.ROADMAP_DIR
+def readmes_at(root: pathlib.Path, top: str = gu.ROADMAP_DIR) -> dict[str, bytes]:
+    base = root / top
     return {p.parent.relative_to(root).as_posix(): p.read_bytes()
             for p in sorted(base.rglob("README.md")) if p.parent != base} if base.is_dir() else {}
 
@@ -179,6 +182,21 @@ def citing(now: dict[str, bytes], names: set[str]) -> set[str]:
     return out
 
 
+def archived_as(old_root: pathlib.Path, rels: set[str]) -> dict[str, str]:
+    """Of the roadmap directories `rels` of the checkout at `old_root`, those archived in this checkout:
+    each to the `Completed/` directory that now has its id."""
+    if not rels:
+        return {}
+    then, now = Ids(old_root), Ids(ROOT)
+    out = {}
+    for rel in rels:
+        e = then.by_rel.get(rel)
+        found = [c for c in now.candidates(e.id) if c.completed and c.id == e.id] if e else []
+        if len(found) == 1:
+            out[rel] = found[0].rel
+    return out
+
+
 def against(base: str, layer_limit: int, strict: bool, only: set[str] | None = None) -> int:
     now = readmes_at(ROOT)
     with tempfile.TemporaryDirectory() as tmp:
@@ -187,13 +205,21 @@ def against(base: str, layer_limit: int, strict: bool, only: set[str] | None = N
         then = readmes_at(old_root)
         touched = {rel for rel, data in now.items() if then.get(rel) != data and (only is None or rel in only)}
         new_readmes = touched - set(then)
+        # a README the change deletes, or moves to Completed/, loses ids as a changed one does
+        removed = {rel for rel in then if rel not in now and (only is None or rel in only)}
+        archived = archived_as(old_root, removed)
         was = findings(old_root, touched - new_readmes, layer_limit) if touched - new_readmes else []
+    completed = readmes_at(ROOT, gu.COMPLETED_DIR)
     lost = {}                       # a unit REV has and the change removes or renumbers -> the README
     for rel in touched - new_readmes:
         lost.update(dict.fromkeys(unit_ids(rel, then[rel]) - unit_ids(rel, now[rel]), rel))
+    for rel in removed:
+        kept = unit_ids(rel, completed[archived[rel]]) if rel in archived else set()
+        lost.update(dict.fromkeys(unit_ids(rel, then[rel]) - kept, rel))
     citers = set() if only is not None else citing({r: d for r, d in now.items() if r not in touched},
                     {what.split(" ", 1)[0] for what in lost}) if lost else set()
-    found = findings(ROOT, touched | citers, layer_limit) if touched else []
+    gone = {rel.rsplit("/", 1)[-1] for rel in removed}
+    found = findings(ROOT, touched | citers, layer_limit, gone) if touched | citers else []
     old_groups = [f.keys for f in was if f.kind == "CYCLE"]
     old_keys = {(f.kind, f.rel, k) for f in was if f.kind != "CYCLE" for k in f.keys}
     new = []
@@ -212,8 +238,8 @@ def against(base: str, layer_limit: int, strict: bool, only: set[str] | None = N
     for f in new:
         errors += is_error(f, strict, new_readmes)
         print(f.text)
-    print(summary(new, errors, f"new against {base} in {len(touched)} changed README"
-                  + ("" if len(touched) == 1 else "s")))
+    changed = len(touched | removed)
+    print(summary(new, errors, f"new against {base} in {changed} changed README" + ("" if changed == 1 else "s")))
     return 1 if errors else 0
 
 

@@ -238,6 +238,46 @@ class CheckSectionsTest(unittest.TestCase):
         self.write(root, "Beta", BETA + "\nMore text.\n")
         self.assertEqual(run("--base", "HEAD")[0], 0)
 
+    def test_deleted_supplier(self) -> None:
+        # Beta's README is deleted, its citers untouched: their references to it are new, as for a lost id
+        delta = "# Roadmap: delta\n\n### 1.1 Uses beta\n\n*Needs:* Beta §1.1.\n"
+        root = self.tree("deleted", {"Alpha": ALPHA, "Beta": BETA, "Delta": delta})
+        run, env = self.command(root)
+        self.commit(root, env)
+        shutil.rmtree(root / "TauCetiRoadmap" / "Beta")
+        code, output = run("--base", "HEAD")
+        self.assertEqual(code, 1, output)
+        note = " (the id was removed by TauCetiRoadmap/Beta/README.md)"
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §1.1: no roadmap has that name" + note,
+                      output)
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Alpha/README.md:45: Beta §1.1: no roadmap has that name" + note,
+                      output)
+        self.assertNotIn("§9.9", output)
+        self.assertIn("in 1 changed README: 0 CYCLE, 2 UNRESOLVED", output)
+        # moved to Completed/, Beta is no deletion: its §1.1 is done; an id the archived README lacks is lost
+        (root / "Completed" / "Beta").mkdir(parents=True)
+        (root / "Completed" / "Beta" / "README.md").write_text(BETA, encoding="utf-8")
+        code, output = run("--base", "HEAD")
+        self.assertEqual(code, 0, output)
+        self.assertIn("in 1 changed README: 0 CYCLE, 0 UNRESOLVED", output)
+        (root / "Completed" / "Beta" / "README.md").write_text(BETA.replace("### 1.1", "### 1.2"), encoding="utf-8")
+        code, output = run("--base", "HEAD")
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §1.1: ", output)
+
+    def test_missing_roadmap(self) -> None:
+        # an explicit citation of a roadmap that does not exist is unresolved, and new in a changed README
+        delta = "# Roadmap: delta\n\n### 1.1 Uses beta\n\n*Needs:* Beta §1.1.\n"
+        root = self.tree("missing", {"Beta": BETA, "Delta": delta})
+        run, env = self.command(root)
+        self.commit(root, env)
+        self.write(root, "Delta", delta.replace("Beta §1.1.", "Beta §1.1; MissingRoadmap §1.1."))
+        code, output = run("--base", "HEAD")
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: MissingRoadmap §1.1: no roadmap has that name\n",
+                      output)
+        self.assertEqual(run("--roadmap", "Delta")[0], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

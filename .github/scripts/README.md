@@ -203,7 +203,10 @@ finding that `REV` did not have for the same unit and reference or reason,
 line numbers aside. When a changed README loses a unit id that `REV` has (a
 section removed or renumbered), the READMEs that cite its roadmap are read
 too, and their references to the lost id are new, each line ending with the
-README that removed it. A README that `REV` does not have is held to everything:
+README that removed it. A README the change deletes loses all its ids, and
+its roadmap's name is still read where it is cited; one moved to `Completed/`
+(where the archived roadmap has its id) loses only the ids the archived README
+lacks. A README that `REV` does not have is held to everything:
 all its findings are new, and its warnings are errors. With `--roadmap NAME`,
 `--base` compares only the named roadmaps' READMEs: an unchanged one reports
 nothing new, and no other README is read for a lost id. The `sections` job of
