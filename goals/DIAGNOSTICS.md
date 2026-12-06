@@ -685,19 +685,7 @@ names no unit of that roadmap, so the item is held until the README is corrected
 
 Listed in `goals/cycle-exceptions.toml`: stated, and set aside only to order the work.
 
-- `BelyiMaps.10.5` needs `BelyiMaps.11.2` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
-- `BelyiMaps.10.5` needs `BelyiMaps.11.3` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
-- `BelyiMaps.10.5` needs `BelyiMaps.11.4` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
-- `BelyiMaps.10.5` needs `BelyiMaps.11.5` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
-- `BelyiMaps.10.5` needs `BelyiMaps.11.6` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
-- `BelyiMaps.10.5` needs `BelyiMaps.11.7` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
-- `BelyiMaps.9.1C` needs `BelyiMaps.14.1` (TauCetiRoadmap/BelyiMaps/README.md:3530). Goals: LMFDB.
-- `BelyiMaps.9.1C` needs `BelyiMaps.14.2` (TauCetiRoadmap/BelyiMaps/README.md:3530). Goals: LMFDB.
-- `BelyiMaps.9.1C` needs `BelyiMaps.14.3` (TauCetiRoadmap/BelyiMaps/README.md:3530). Goals: LMFDB.
-- `BelyiMaps.9.1C` needs `BelyiMaps.14.4` (TauCetiRoadmap/BelyiMaps/README.md:3530). Goals: LMFDB.
-- `BelyiMaps.9.1C` needs `BelyiMaps.14.5` (TauCetiRoadmap/BelyiMaps/README.md:3530). Goals: LMFDB.
-- `BelyiMaps.9.1C` needs `BelyiMaps.14.6` (TauCetiRoadmap/BelyiMaps/README.md:3530). Goals: LMFDB.
-- `FuchsianOrbifolds.2.2` needs `FuchsianOrbifolds.3.3` (TauCetiRoadmap/FuchsianOrbifolds/README.md:561). Goals: LMFDB.
+None.
 
 ## Cycles nothing sets aside
 
