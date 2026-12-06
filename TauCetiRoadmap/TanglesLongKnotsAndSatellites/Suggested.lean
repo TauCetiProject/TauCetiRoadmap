@@ -167,11 +167,11 @@ def rileyValue (w : FreeGroup (Fin 2)) (l : Rˣ) (u : R) : R :=
   let W := (rileyRep l u w : Matrix (Fin 2) (Fin 2) R)
   W 0 0 + (((l⁻¹ : Rˣ) : R) - l) * W 0 1
 
-/-- **Riley's criterion for `J(k, 2n)`** (README §6.4). Over a field of characteristic zero,
+/-- **Riley's criterion for `J(k, 2n)`** (README §6.4). Over every commutative `ℚ`-algebra,
 Riley's assignment extends to the group of `J(k, 2n)` exactly when the Riley value of `wₖ⁻ⁿ`
 vanishes: the relation `a wₖⁿ = wₖⁿ b` reads `v a = b v` for `v = wₖ⁻ⁿ`
 (Macasieb–Petersen–van Luijk, Propositions 2.2 and 3.7). -/
-theorem exists_lift_doubleTwist_iff {K : Type*} [Field K] [CharZero K] (k n : ℤ) (l : Kˣ)
+theorem exists_lift_doubleTwist_iff {K : Type*} [CommRing K] [Algebra ℚ K] (k n : ℤ) (l : Kˣ)
     (u : K) :
     (∃ ρ : DoubleTwistGroup k n →* Matrix.SpecialLinearGroup (Fin 2) K,
         ρ.comp (PresentedGroup.mk _) = rileyRep l u) ↔

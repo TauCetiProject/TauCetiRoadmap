@@ -788,7 +788,7 @@ For a word `v ∈ F(a, b)` and a commutative ring `R`, let `ρ_{λ,u}` be the ho
    exponents of `v` are palindromic (in particular `v = wₖ⁻ⁿ` for `J(k, 2n)`), the four entries of
    `ρ(v) A − B ρ(v)` generate the ideal `(F_v)` of `ℚ[λ^{±1}, u]`, and the `(1, 2)` entry of
    `A ρ(v)⁻¹ − ρ(v)⁻¹ B` is a unit `±λ^{2j}` times `F_v` (MPvL Proposition 2.2, whose proof cites
-   Riley 1984, Theorem 1; for `v = wₖ⁻ⁿ`, MPvL Proposition 3.7). Hence over a field of characteristic zero, `ρ_{λ,u}` factors through `⟨a, b | va = bv⟩` iff
+   Riley 1984, Theorem 1; for `v = wₖ⁻ⁿ`, MPvL Proposition 3.7). Both ideal containments are `ℚ`-linear identities, so they survive base change: over every commutative `ℚ`-algebra, `ρ_{λ,u}` factors through `⟨a, b | va = bv⟩` iff
    `F_v(λ, u) = 0` (`exists_lift_doubleTwist_iff`).
 3. **Integrality and symmetry.** `F_v ∈ ℤ[u, y]` with `y = λ² + λ⁻²`
    (`exists_mvPolynomial_rileyValue_doubleTwist` for `v = wₖ⁻ⁿ`; MPvL Proposition 2.2 gives
