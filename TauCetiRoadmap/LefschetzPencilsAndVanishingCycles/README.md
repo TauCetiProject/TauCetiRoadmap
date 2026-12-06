@@ -2078,7 +2078,7 @@ compatibility and the Riemann existence identification of paths (0.8a); identify
 sphere through the ordinary local normal form; compare the specialization sequences and monodromy; check
 the four entries of Weil I (4.1); replacing `δ` by `−δ` does not change the operator. (Weil I, §4.1,
 pp. 287–288.) *Needs:* the Picard–Lefschetz formula, the local description of the vanishing cycle;
-0.8a; EtaleCohomologyFoundations §§F.4.0–F.4.6 and 0.8a.
+0.8a; EtaleCohomologyFoundations §§F.4.0–F.4.6.
 
 **Checks.**
 
