@@ -385,8 +385,9 @@ For `g ≥ 0` with `g(0) = g(1) = 0` prove:
 
 - `T_g` is a compact real tree (`isRealTree_codedTree`) (LG, Theorem 2.2, p. 272; LGM, Theorem 3.1,
   p. 17). The statement keeps these theorems' hypotheses on `g`, under which the route below works;
-  the conclusion holds for every continuous `g` (the author's library proves it so, see Prior
-  work);
+  the conclusion holds for every continuous `g`, since `T_g = T_{g − min g}` embeds isometrically,
+  with connected image, in the tree coded by `g − min g` preceded and followed by linear pieces
+  to `0` (time rescaled to `[0, 1]`), and 1.1 applies;
 - `d(ρ, p_g(s)) = g(s)` (`dist_root_codedTreeProj`); `p_g(s)` is an ancestor of `p_g(t)` exactly
   when `m_g(s, t) = g(s)`, and `p_g(s) ∧ p_g(t) = p_g(r)` for any `r` at which `g` attains its
   minimum between `s` and `t` (LG, proof of Theorem 2.2, p. 274);
@@ -408,7 +409,8 @@ p. 19; LG, pp. 274–275, proves (ii) directly.
 - The tent: `T_g = [0, 1]`; two tents of height `½`: a segment of length `1` with the root at its
   midpoint, and the two ends have `ρ` as most recent common ancestor.
 - `g ≡ 1`: `d_g ≡ 0`, `T_g` is a point, and `d(ρ, p_g(s)) = 0 ≠ g(s)`: the root formula needs
-  `g(0) = 0` and `g ≥ 0`.
+  `g(0) = 0`. And `g(s) = −s` has `g(0) = 0` but `d(ρ, p_g(1)) = 0 − 1 + 2 = 1 ≠ g(1)`: it needs
+  `g ≥ 0` too.
 
 *Needs:* 1.2, 1.3, 2.1.
 
@@ -503,7 +505,8 @@ is that prefix). Prove that it is a metric on words (`addressDist_self`, `addres
 `addressDist_triangle`; positivity off the diagonal is immediate). Define `TreeVertex t`, the
 subtype of `vertices t`, and `ScaledVertexPseudo t a`, `scaledTree t a`, `scaledVertex`,
 `scaledRoot`, `uniformVertex` (from Mathlib's `Measure.uniformOfFinset`, a probability measure by
-`isProbabilityMeasure_uniformOfFinset_univ`) and `scaledTreeClass t a`, as in the Conventions.
+`isProbabilityMeasure_uniformOfFinset_univ`, proved in `Suggested.lean`) and `scaledTreeClass t a`,
+as in the Conventions.
 By definition `dist = |a| d_gr` (`dist_scaledVertex`, a check). Prove, for `a ≥ 0`, with `n = |t|`,
 `b_i = 2i − H_i` the first visit of the `i`-th vertex (BienaymeGaltonWatsonTrees 2.3,
 `PlaneTree.contourAddresses_spec`: the address of that vertex first occurs in the address-valued
@@ -529,7 +532,7 @@ distance is `a · addressDist`.)
   distance `1` from the root. Measuring through the root, `|u| + |v|`, gives the same here but `4`
   instead of `2` for `[1, 1]` and `[1, 2]` in `node [node [leaf, leaf]]`.
 - `a = 0`: without the separation quotient the vertex set with distance `0` would be a pseudometric
-  space with several points, not a metric space.
+  space, not a metric space, as soon as `t` has two vertices.
 
 *Needs:* BienaymeGaltonWatsonTrees 1.1 (`PlaneTree.vertices`, `PlaneTree.size`), 2.2
 (`PlaneTree.heights`), 2.3 (`PlaneTree.contour`, `PlaneTree.contourAddresses`,
@@ -590,8 +593,8 @@ is closed and nonempty, hence its least element), `cyclicShiftFun`, `cyclicShift
   sequence (`contourFunction_eq_interpolate`);
 - `V g ≥ 0`, `V g 0 = V g 1 = 0` (`vervaat_nonneg_zero_one`);
 - `V` is continuous at every `g` with `g(0) = g(1)` that attains its minimum over `[0, 1)` at a
-  single time (`continuousAt_vervaat`) (V, p. 144: "Clearly `π` is continuous at those `f` that
-  assume their minimum value only once"); more precisely, if `g_k → g` uniformly and `u_k` is an
+  single time (`continuousAt_vervaat`) (V, p. 144, for paths with a single minimum); more precisely,
+  if `g_k → g` uniformly and `u_k` is an
   `ε_k`-minimum time of `ĝ_k` with `ε_k → 0`, then `cyclicShift g_k u_k → V g` (proved here: `u_k`
   converges to the unique minimum time on the circle `[0, 1)`, and `(h, u) ↦ cyclicShift h u` is
   jointly continuous at `(g, τ)`);
@@ -623,6 +626,19 @@ is closed and nonempty, hence its least element), `cyclicShiftFun`, `cyclicShift
   BienaymeGaltonWatsonTrees 2.5 (`isForestCode_one_rotate_iff`) then identifies `w'` as the only
   rotation of `w` that codes a tree.
 
+*Comparison with SkorokhodSpace 3.4.* SkorokhodSpace 3.4 owns the Vervaat transform
+`CadlagUnit.vervaat` on `D([0,1];ℝ)`, with its first-minimum time, its measurability, and its
+continuity where the infimum is reached at a single interior time; its scope leaves out the
+transform on `C([0,1])`. Prove that the two agree: for every `g ∈ C(I, ℝ)`, the càdlàg path
+(`CadlagUnit.ofContinuous`, SkorokhodSpace 1.3) of `V g` is `CadlagUnit.vervaat` of the càdlàg path
+of `driftCorrected g`. (Proved here: for the continuous loop `ĝ = driftCorrected g`, the time `g₁`
+of SkorokhodSpace 3.4 is `firstArgmin ĝ`, and since `ĝ(0) = ĝ(1)` its two cases read
+`ĝ({g₁ + t}) − ĝ(g₁)`.) Through the closed embedding of SkorokhodSpace 1.3, the measurability of `V`
+and its continuity at a loop whose minimum is interior would also follow from SkorokhodSpace 3.4;
+the routes above prove them directly, without the Skorokhod space. What 4.1 adds is the drift
+correction, continuity when the minimum is at `0 ≡ 1`, and the identity with the discrete transform
+for interpolated paths.
+
 **Checks.**
 
 - `g(s) = sin(2πs)`: the minimum is at `¾`, and `V g (t) = sin(2π(¾ + t)) + 1 = 1 − cos(2πt)`.
@@ -641,14 +657,15 @@ is closed and nonempty, hence its least element), `cyclicShiftFun`, `cyclicShift
 *Needs:* Mathlib `ContinuousMap`, `Int.fract`, `Set.projIcc`, `sInf` on `unitInterval`,
 `measurable_of_Iic`, `ContinuousMap.measurableSpace`;
 BienaymeGaltonWatsonTrees 2.1 (`lukasiewiczPath`), 2.3 (`PlaneTree.contourFunction`), 2.5
-(`vervaatIndex`, `isForestCode_one_rotate_iff`).
+(`vervaatIndex`, `isForestCode_one_rotate_iff`); SkorokhodSpace 1.3 (`CadlagUnit.ofContinuous`) and
+3.4 (`CadlagUnit.vervaat`), for the comparison only.
 
 ### 4.2 The Brownian bridge before time `a` and its minimum
 
 Let `b` be a Brownian bridge on `(Ω, P)` in the sense of the Conventions. Prove that `b` is an
 almost everywhere measurable random path (`IsBrownianBridge.aemeasurable`): each evaluation is
 almost everywhere measurable (Mathlib's `HasGaussianLaw` carries this), the Borel σ-algebra of
-`C(I, ℝ)` is generated by the evaluations at rational times (StochasticCalculus 1.2), and modifying
+`C(I, ℝ)` is generated by the evaluations at rational times (StochasticCalculus 0.1), and modifying
 `b` on one null set makes all of them measurable.
 
 *The bridge before time `a`.* Define `heatKernel t x y = p_t(x, y)`, Mathlib's
@@ -673,7 +690,7 @@ Route: an own Gaussian computation on cylinder functions, followed by measure ex
   are the constant path `0` almost surely, and the density is `1`.
 - *Extension.* Both measures live on stopped paths, whose value at a time `t ≥ a` is their value at
   `a`. So agreement on cylinder sets at times in `[0, a]` gives agreement on all cylinder sets. These
-  form a π-system that generates the Borel σ-algebra of `C(I, ℝ)` (StochasticCalculus 1.2's
+  form a π-system that generates the Borel σ-algebra of `C(I, ℝ)` (StochasticCalculus 0.1's
   evaluation generation). The total masses agree:
   `E[p_{1−a}(B_a, 0)] = p_1(0, 0)` by Chapman–Kolmogorov. Mathlib's `ext_of_generate_finite` concludes.
 
@@ -720,7 +737,7 @@ depend only on the path up to time `a` are null for `b`. For Brownian motion the
 - A deterministic path such as `g = 0` has infinitely many minimum times; the statement is
   probabilistic.
 
-*Needs:* 4.1; StochasticCalculus 1.2 (`exists_wienerMeasure`, evaluation generation), 1.4
+*Needs:* 4.1; StochasticCalculus 0.1 (evaluation generation), 1.2 (`exists_wienerMeasure`), 1.4
 (Brownian bridge law and covariance), 6.1 (`brownian_strongMarkov`), 6.2 (`brownian_reflection`);
 Mathlib `ProbabilityTheory.IsGaussianProcess`, `ProbabilityTheory.HasGaussianLaw`, `covariance`, `ProbabilityTheory.gaussianPDFReal`,
 `MeasureTheory.Measure.withDensity`, `MeasureTheory.ext_of_generate_finite`, `ProbabilityTheory.IsBrownianReal`.
@@ -737,13 +754,18 @@ With 4.2's `heatKernel t x y = p_t(x, y)`, define `killedHeatKernel t x y = p_t(
 Define
 `IsNormalizedExcursion e P`: for all such times the law of `(e(t_0), …, e(t_p))` has density
 `excursionDensity` on `(0, ∞)^(p+1)`. Prove `IsNormalizedExcursion.map_eq`: two normalized
-excursions, almost everywhere measurable, have the same law on `C(I, ℝ)`. No probability hypothesis
+excursions, almost everywhere measurable, have the same law on `C(I, ℝ)`. The almost everywhere
+measurability follows from the marginal conditions, since the one-time marginal is a nonzero law
+without atoms, while `Measure.map` of a map that is not almost everywhere measurable is `0` or a
+Dirac mass; it stays a hypothesis so that the statement does not rest on that convention. No
+probability hypothesis
 on their spaces is needed: the one-time marginal has total mass `1` (Checks), so an almost everywhere
 measurable normalized excursion lives on a probability space. (LGM, Proposition 2.9 and
 (1), p. 11, for the densities, which are those of the Itô–McKean process; Ka, (2.5), pp. 116–117,
-for the transition densities of the signed excursion, whose absolute value is the excursion here. Uniqueness proved here: the Borel σ-algebra of `C(I, ℝ)` is generated by the
-evaluations at times in `(0, 1)`, StochasticCalculus 1.2's evaluation generation, and the finite
-marginals form a π-system; Mathlib's `ext_of_generate_finite`.)
+for the transition densities of the signed excursion, whose absolute value is the excursion here.
+Uniqueness is StochasticCalculus 0.1's uniqueness from finite-dimensional laws, at the times of
+`(0, 1)`: their evaluations generate the Borel σ-algebra of `C(I, ℝ)` (its evaluation generation),
+the finite marginals form a π-system, and Mathlib's `ext_of_generate_finite` concludes.)
 
 **Checks.**
 
@@ -755,7 +777,8 @@ marginals form a π-system; Mathlib's `ext_of_generate_finite`.)
 - With the free kernel `p` in place of the killed kernel `p* < p`, the two-time marginal density
   would have total mass larger than `1`.
 
-*Needs:* 4.2 (`heatKernel`); StochasticCalculus 1.2, 6.2 (the hitting density); Mathlib `ProbabilityTheory.gaussianPDFReal`,
+*Needs:* 4.2 (`heatKernel`); StochasticCalculus 0.1, 6.2 (the hitting density); Mathlib
+`ProbabilityTheory.gaussianPDFReal`,
 `MeasureTheory.Measure.withDensity`, `MeasureTheory.Measure.pi`, `MeasureTheory.ext_of_generate_finite`, `ContinuousMap.measurableSpace`.
 
 ### 4.4 The Brownian continuum random tree
@@ -780,7 +803,7 @@ Aldous's normalization `T_{2e}`.) The distance from the root to `p(s)` is `2 e(s
   `T_{√2 e}`, `1/√2` times `T_{2e}`, as in LG, Theorem 2.5, p. 278, which scales by `(2n)^(−1/2)` and
   obtains `T_e`.
 
-*Needs:* 2.2, 2.4, 4.1, 4.2, 4.3.
+*Needs:* 2.1, 2.2, 2.4, 4.1, 4.2, 4.3.
 
 ### Examples
 
@@ -789,14 +812,15 @@ Aldous's normalization `T_{2e}`.) The distance from the root to `p(s)` is `2 e(s
 
 ### Dependencies
 
-Layer 4 uses Layer 2 (2.2, 2.4), StochasticCalculus 1.2, 1.4, 6.1 and 6.2,
+Layer 4 uses Layer 2 (2.2, 2.4), StochasticCalculus 0.1, 1.2, 1.4, 6.1 and 6.2,
 BienaymeGaltonWatsonTrees 2.1, 2.3 and 2.5, and Mathlib's Gaussian processes and measures with
 density.
 
 ## Layer 5: invariance principles and Aldous's theorem
 
-Throughout, `ν` is critical, of finite variance `σ² > 0`, with `offspringSpan ν = 1`, and `b` is a
-Brownian bridge on `(Ω, P)`. Two tools of MathematicalStatisticsAsymptotic 2.2 are used, for
+Throughout, `ν` is critical, of finite variance `σ² > 0`, with `offspringSpan ν = 1` (steps 1 and 2
+of 5.3 do not use the span), and `b` is a Brownian bridge on `(Ω, P)`. Two tools of
+MathematicalStatisticsAsymptotic 2.2 are used, for
 measurable maps through its bridge to Mathlib (`tendstoInOuterDistribution_iff_tendstoInDistribution`):
 the extended continuous mapping theorem, and Slutsky's lemma
 (`TendstoInOuterDistribution.of_tendstoInProbability_dist`), for random elements at a distance
@@ -808,7 +832,10 @@ continuous mapping theorem `TendstoInOuterDistribution.comp` of that `Suggested.
 continuous everywhere, so it covers the continuous maps used here, such as `codedTreeClass` in
 5.4, as does Mathlib's
 `ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous`, but not `V`. The limits here are laws on
-the separable spaces `C(I, ℝ)` and `RootedGHPSpace`.
+the separable spaces `C(I, ℝ)` and `RootedGHPSpace`. SkorokhodSpace 2.1 states the case `gₙ = g`
+alone, for laws on metric spaces, with a declaration (`tendsto_map_of_ae_continuousAt`), and could
+replace the extended theorem for `V`; the routes cite MathematicalStatisticsAsymptotic 2.2, which
+also supplies Slutsky's lemma.
 
 ### 5.1 The Łukasiewicz bridge
 
@@ -1031,7 +1058,8 @@ with the forest and survival-conditioned estimates made explicit):
 
    On the event `b_m > 2an`, every raw time `2nt` with `t ≤ a` is below `b_m ≤ b_{n−1}`. So neither
    the final descent from the last vertex to the root, raw times `[b_{n−1}, 2(n − 1)]`, nor the
-   constant-zero extension on `[2(n − 1), 2n]` (K, Definition 3, p. 4) is used on this prefix. The declared `contourFunction t s` is `C_{2(n−1)s}`, compared with `H` at
+   constant-zero extension on `[2(n − 1), 2n]` (K, Definition 3, p. 4) is used on this prefix. The
+   declared `contourFunction t s` is `C_{2(n−1)s}`, compared with `H` at
    `(n − 1)s`, within one step of the speed-`n` clock. (K's `g̃_n(t) → t/2` compares `C_{nt}`, not
    `C_{2nt}`, with `H_{n g̃_n(t)}`.)
 5. *Whole interval* (K, (21), p. 13, and the argument after it, with (22), pp. 13–14). Write
@@ -1104,7 +1132,7 @@ with the forest and survival-conditioned estimates made explicit):
   `i + 1 = 3 ≤ m < 4 = t.size`, and `|i − nt| = 1 ≤ M_n/2 + 1 = 2`; then
   `|C_2 − H_2| = 0 ≤ |H_3 − H_2| + 1 = 2`. Here `m = n − 1`: the prefix reaches the last vertex.
 
-*Needs:* 4.2, 5.1, 5.2; BienaymeGaltonWatsonTrees 2.2 (`PlaneTree.heights_getD_eq`,
+*Needs:* 4.2, 5.2; BienaymeGaltonWatsonTrees 2.2 (`PlaneTree.heights_getD_eq`,
 `PlaneForest.heights_getD_eq`), 2.3 (`PlaneTree.contour_spec`, `PlaneTree.abs_contour_sub_heights_le`,
 `PlaneTree.foldr_max_contour`, `PlaneTree.mirror_spec`), 3.3, 3.4, 3.5, 4.1
 (`map_mirror_simplyGeneratedLaw`), 4.2, 4.5; PopulationDynamics 1.2 (`IsGaltonWatson.pgf_eq_iterate`); LocalLimitTheorems 1.4;
@@ -1145,8 +1173,9 @@ motion between the zeros around time `1`.) Route (proved here, through the unifo
 `ν = geometricMeasure ½`, `σ² = 2`, so that the size-conditioned tree is uniform
 (BienaymeGaltonWatsonTrees 4.4) and its contour is a simple random walk excursion of length `2(n − 1)`
 conditioned on first hitting `−1` at time `2n − 1` (LGM, proof of Theorem 2.10, p. 12). For that
-walk LGM, pp. 12–14, computes the finite-dimensional marginals and shows that, scaled by
-`(2(n − 1))^(−1/2)`, they converge to the densities of LGM, (1): its two ingredients are the local
+walk LGM proves that, scaled by `(2(n − 1))^(−1/2)`, the one-time marginal converges to the density
+of LGM, (1) ((2), pp. 12–13), sketches the two-time marginal (pp. 13–14) and leaves the higher ones
+as the same computation, which is proved here: its two ingredients are the local
 limit theorem for the simple random walk (LGM, Lemma 2.11, p. 12; LocalLimitTheorems 1.5 for laws of
 span `2`) and Kemperman's formula `P_ℓ(T = n) = ((ℓ + 1)/n) P_ℓ(S_n = −1)` (LGM, Lemma 2.12, p. 12;
 BienaymeGaltonWatsonTrees 3.5 for the offspring law `½ δ_0 + ½ δ_2`, whose Łukasiewicz steps are `±1`), with
@@ -1184,8 +1213,8 @@ RandomWalkFluctuationTheory 1.2.
 Layer 5 uses Layers 2–4 (2.4, 3.2, 4.1–4.4), BienaymeGaltonWatsonTrees 2.1, 2.2, 2.3, 2.5, 3.3, 3.4,
 3.5, 4.1, 4.2, 4.4 and 4.5, PopulationDynamics 1.1 and 1.2, StochasticCalculus 1.4 and 1.5,
 LocalLimitTheorems 1.1, 1.4 and 1.5, MathematicalStatisticsAsymptotic 2.2, RandomWalkFluctuationTheory
-1.2 and GromovHausdorffProkhorov 5.3, 5.4, 6.1 and 7.1. Inside the layer, 5.2 uses 5.1, 5.3 uses 5.1
-and 5.2, and 5.4 and 5.5 use 5.3. It does not
+1.2 and GromovHausdorffProkhorov 5.3, 5.4, 6.1 and 7.1. Inside the layer, 5.2 uses 5.1, 5.3 uses 5.2,
+and 5.4 and 5.5 use 5.3. It does not
 use the Skorokhod space: every path here is continuous, and the forest estimate of 5.3, step 1, is
 proved for interpolated paths in `C([0, A])`, from an estimate at fixed times, Donsker's theorem in
 `C` and a modulus bound for the discrete height process; DLG's theorem in `D(ℝ₊, ℝ³)` is cited as
@@ -1238,6 +1267,9 @@ Stated elsewhere and used here:
 - Kemperman's formula for forests is consumed from BienaymeGaltonWatsonTrees 3.5 only. That item's
   route uses the hitting-time theorem of BranchingProcessesAndRandomGraphs 1.1; this roadmap uses
   nothing from BranchingProcessesAndRandomGraphs directly.
+- SkorokhodSpace 3.4 owns the Vervaat transform on `D([0,1];ℝ)` and its identity for step paths;
+  4.1 owns the transform on `C([0,1])`, with the drift correction and the identity for interpolated
+  paths, and states that the two agree.
 
 CATZeroSpaces, Layer 1, Examples, observes that a geodesic space satisfying Gromov's four-point
 condition is CAT(0).
@@ -1297,7 +1329,8 @@ infinite variance or of span larger than `1`; and convergence in the Skorokhod s
   `TauCeti.isGeodesicSpace_iff_exists_mem_geodesicPaths`, the equivalent form by geodesic paths
   on `[0, 1]`, including coincident endpoints, and `TauCeti.mem_geodesicPaths_iff_isGeodesicSegment`
   (a geodesic path extended by Mathlib's `Set.IccExtend` is a geodesic segment)
-  (`TauCeti/Topology/MetricSpace/GeodesicPath.lean`): the hypothesis of 1.3. `Suggested.lean` imports `TauCeti.Topology.MetricSpace.Length`.
+  (`TauCeti/Topology/MetricSpace/GeodesicPath.lean`): the hypothesis of 1.3. `Suggested.lean`
+  imports `TauCeti.Topology.MetricSpace.Length`.
 - Through GromovHausdorffProkhorov: `TauCeti.IsMetricCoupling`
   (`TauCeti/Topology/EMetricSpace/MetricCoupling.lean`) and `TauCeti.gromovProkhorovEDist`
   (`TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovProkhorov.lean`).
@@ -1330,7 +1363,8 @@ Items are cited as "layer.item" of BienaymeGaltonWatsonTrees; `Suggested.lean` i
 - 3.5: `natCast_mul_bgwForestLaw` (Kemperman's formula for forests).
 - 4.1: `simplyGeneratedLaw`, `map_mirror_simplyGeneratedLaw` (a simply generated law is invariant
   under `PlaneTree.mirror`).
-- 4.2: `sizeConditionedLaw` (by definition `simplyGeneratedLaw (fun k ↦ ν {k}) n`), `map_sizeConditionedLaw`, `offspringSpan`, `bgwLaw_vertexCount_ne_zero`,
+- 4.2: `sizeConditionedLaw` (by definition `simplyGeneratedLaw (fun k ↦ ν {k}) n`),
+  `map_sizeConditionedLaw`, `offspringSpan`, `bgwLaw_vertexCount_ne_zero`,
   `sizeConditionedLaw_degrees_eq` (the Vervaat representation).
 - 4.4: `sizeConditionedLaw_geometric`; 4.5: `tendsto_bgwLaw_vertexCount`.
 
@@ -1361,8 +1395,9 @@ Items are cited as "layer.item"; `Suggested.lean` imports its `Suggested.lean`.
 
 ### From TauCetiRoadmap.StochasticCalculus
 
-- 1.2: `exists_wienerMeasure` (Wiener measure on `C(ℝ≥0, ℝ)`) and the generation of the Borel
-  σ-algebra of path spaces by evaluations.
+- 0.1: on `C(I, ℝ)` with the uniform topology, the generation of the Borel σ-algebra by evaluations
+  at a dense set of times, and the uniqueness of a law given its finite-dimensional laws.
+- 1.2: `exists_wienerMeasure` (Wiener measure on `C(ℝ≥0, ℝ)`).
 - 1.4: the Brownian bridge law and its covariance `s ∧ t − s t / T` (here `T = 1`). Its conditional
   endpoint kernel is not used: the density of the bridge on `[0, a]`, `a < 1`, with respect to Wiener
   measure is proved here (4.2) from the covariance.
@@ -1443,8 +1478,7 @@ stays in `C([0, 1])`. Its Vervaat identification goes through the radial constru
 uniform plane trees as in 5.5. The library has no statement of 1.4 or 1.5.
 
 **What this roadmap takes from the library.** The library's author is the author of this roadmap,
-and the library is released under Apache-2.0. Each declaration name of `Suggested.lean` was
-searched for in the library's `BGW/` directory at `v1.0.1`.
+and the library is released under Apache-2.0.
 
 - *Names.* Comparing final identifiers, with the root namespace ignored (`BGW` there,
   `TauCetiRoadmap.ContinuumRandomTrees` here), some declarations of `Suggested.lean` share their name

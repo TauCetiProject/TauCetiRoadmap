@@ -27,7 +27,8 @@ BienaymeGaltonWatsonTrees), Tau Ceti `TauCeti.IsGeodesicSpace`, and Mathlib (`Pa
 Proved declarations: `isPartialOrder_isAncestor`, `fourPointCondition_iff_gromovProduct`,
 `codingDist_self`, `codingDist_comm`, `dist_codedTreeProj`, `dist_scaledVertex`,
 `compactSpace_codedTree`, `lipschitzWith_codedTreeClass`,
-`measurable_codedTreeClass`, `nil_mem_vertices`, `IsBrownianBridge.ae_subsingleton_argmin`,
+`measurable_codedTreeClass`, `nil_mem_vertices`, `isProbabilityMeasure_uniformOfFinset_univ`,
+`IsBrownianBridge.ae_subsingleton_argmin`,
 `isRealTree_codedTree_two_smul_vervaat` and
 the checks `IsBrownianBridge.isProbabilityMeasure` and
 `memLp_of_variance_pos`, which show that the statements need no separate probability or
@@ -333,11 +334,11 @@ instance (t : PlaneTree) : Nonempty (TreeVertex t) :=
 instance (t : PlaneTree) : MeasurableSpace (TreeVertex t) :=
   ⊤
 
-/-- 3.1: the uniform measure on the vertices is a probability measure. Mathlib's
+/-- 3.1: the uniform measure on the vertices is a probability measure (proved here). Mathlib's
 `Measure.uniformOfFinset` has no probability instance, so instance search does not find it. -/
 theorem isProbabilityMeasure_uniformOfFinset_univ (t : PlaneTree) :
     IsProbabilityMeasure (Measure.uniformOfFinset (Finset.univ : Finset (TreeVertex t))) :=
-  sorry
+  ⟨by rw [Measure.uniformOfFinset_apply]; simp [ENNReal.div_self]⟩
 
 /-- 3.1: the vertices with `|a|` times the graph distance (a type synonym). -/
 def ScaledVertexPseudo (t : PlaneTree) (_a : ℝ) : Type :=
@@ -587,7 +588,9 @@ def IsNormalizedExcursion {Ω : Type*} [MeasurableSpace Ω] (e : Ω → C(I, ℝ
 
 /-- 4.3: the marginals determine the law on `C([0, 1])`. No probability hypothesis is needed:
 `P` and `P'` are probability measures because the one-time marginal has total mass `1` and `e`,
-`e'` are almost everywhere measurable. -/
+`e'` are almost everywhere measurable. That measurability follows from the marginal conditions
+(a nonzero law without atoms is not a junk value of `Measure.map`); `hm` and `hm'` keep the
+statement independent of that convention. -/
 theorem IsNormalizedExcursion.map_eq {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     {e : Ω → C(I, ℝ)} {e' : Ω' → C(I, ℝ)} {P : Measure Ω} {P' : Measure Ω'}
     (he : IsNormalizedExcursion e P)
