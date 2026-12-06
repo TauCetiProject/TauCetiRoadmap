@@ -2610,7 +2610,14 @@ u₁(τ) = (ℂ/(ℤ+τℤ), 1/N),
 u_μ(τ) = (ℂ/(ℤ+τℤ), α_τ),     α_τ(exp(2πi/N)) = 1/N,
 ```
 
-the quotient-isogeny map corresponds to `τ ↦ −1/(Nτ)`:
+Use the standard full-level frame `(P,Q)=(1/N,−τ/N)` on `E_τ`, with
+`e_N(P,Q)=exp(2πi/N)`. The point projection retains `P`; the multiplicative projection
+is the inverse of `⟨P⟩→μ_N`, `R↦e_N(R,Q)`, followed by inclusion in `E_τ[N]`.
+Both give the displayed standard marking at the same `τ`, on the same elliptic curve
+and with the same differential. Both cyclic projections retain `⟨1/N⟩`. These
+same-curve forgetful maps require no period-coordinate change or isogeny.
+
+Separately, the quotient-isogeny map corresponds to `τ ↦ −1/(Nτ)`:
 `W_N ∘ u₁ = u_μ ∘ w_N`, not `W_N ∘ u₁ = u_μ`. The analytic comparison proving this formula
 belongs to ModularForms §10D; it is not a prerequisite of items 1–3. In particular the
 arithmetic forms of ModularForms §8.0 use `E_μ` and `ω_μ`, with the canonical multiplicative
