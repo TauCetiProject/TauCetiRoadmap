@@ -254,7 +254,7 @@ and `E_YM=∫|F_𝔄|²_B=8π²κ`. On manifolds with ends κ is the relative tr
 stated end lifts, not automatically an integer. Derive both the factor 2 between the spatial and the
 four-dimensional curvature norms and the perturbation correction (§3.2). Choose the determinant-one
 deck generator using the mapping-torus bundle with κ = 1, and prove that it lowers the real CS lift
-by 1 and contributes +8 to the ASD path index (§3.3). Derive the obstruction and half-period law for
+by 1. Derive the obstruction and half-period law for
 the chosen extended gauge transformation separately (§10.3). A sign in a cited source with the
 opposite gauge convention is transported through these definitions.
 
@@ -273,7 +273,7 @@ opposite gauge convention is transported through these definitions.
 
 *Needs:* §0.3; CharacteristicClasses C3.3 (integral Pontryagin classes) and C4.1–C4.2 (Pontryagin
 forms and their integral comparison); DifferentialGeometry Layer 5 (Stokes) and Layer 6 (de Rham
-classes); §3.3 for the index clause; Donaldson §§2.5.2–2.5.3 (pp. 16–23).
+classes); Donaldson §§2.5.2–2.5.3 (pp. 16–23).
 
 ### 0.5 Coefficient and grading scopes
 
@@ -300,8 +300,8 @@ Rational operations μ = −p₁/4, their integral multiples and integer-valued 
 Mathlib's smooth vector bundles and their smooth sections (`ContMDiffSection`); SmoothBundlesConnections
 B1.3, B2.5, B3.1–B3.3, B4.1–B4.2 and B5.2; DifferentialGeometry Layers 5–6; ComplexKahlerGeometry K5a
 §5.1; CharacteristicClasses C3.2, C3.3, C3.5 and C4.1–C4.2; AlgebraicTopology §§6.3–6.4. Of later
-layers, only the index clause of §0.4 uses §3.3, and the extended-gauge half-period law of §0.4 is
-completed in §10.3.
+layers, the extended-gauge half-period law of §0.4 is completed in §10.3; the index contribution of
+the deck generator is proved in §3.3.
 
 ## Layer 1: nonlinear gauge completions and quotient topology
 
@@ -550,7 +550,8 @@ from the symbol and index comparison (Donaldson–Kronheimer Chapter 4; Donaldso
 tube version), retaining the stabilizer and obstruction spaces in the index. The cylindrical and
 cobordism end corrections come from the relative spectral-flow and Fredholm gluing problem; the
 closed formula does not supply them by omission. Define the relative degree by the path index modulo
-8, and prove independence of the path through the gauge-period and index calculation of §0.4
+8, prove that the deck generator of §0.4 contributes +8 to the ASD path index, and prove
+independence of the path through the gauge period of §0.4 and that index calculation
 (Donaldson §3.3.2, p. 64). A trajectory contributes to the differential when its unquotiented index
 is 1 and its translation quotient is zero-dimensional; prove the homological convention
 |β| = |α| − 1. The degree-four extended-gauge action induces the folded ℤ/4 grading only after its

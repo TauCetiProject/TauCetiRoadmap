@@ -702,7 +702,7 @@ The oscillator, noninvertible substitution, charged reference and finite Dirac m
 
 ### Dependencies
 
-Generic constructors use Layers 1–2, the exact bundle/integration/transpose contracts and native Spin algebra. Only the labelled model current and gauge comparisons use Layers 4–5; none supplies a premise of those generic Noether theorems.
+Generic constructors use Layers 1–2, the exact bundle/integration/transpose contracts and native Spin algebra. Only the labelled model current and gauge comparisons use later layers, as stated in each of their sections; none supplies a premise of those generic Noether theorems.
 
 ## Layer 4: Noether I and symmetry currents
 

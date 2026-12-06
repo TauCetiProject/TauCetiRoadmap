@@ -1927,7 +1927,9 @@ For geometrically nonreduced base changes, retain the generic lengths of their f
 - A constant separable degree-two point becomes two geometric points of weight one; their pushforward has mass 2. A purely inseparable degree-p point becomes one geometric support of generic length p and still has mass p.
 - Subdividing uv=a into lengths v(b) and v(a)−v(b) preserves their sum v(a), and the opposite new interior Cartier fluxes cancel.
 
-*Needs:* §6.1 model metrics; §0.18 valued extension and §0.22 analytification; AdicSpacesPartIII §§R2.2–R2.3 for admissible models and generic fibers; SchemeAndStackFoundations §§5.2–5.3 and §5.9 for cycle intersections, generic lengths, pushforward and the DVR comparison. The arbitrary-base measure descent is constructed in §6.2 after this geometric intersection theorem.
+The arbitrary-base measure descent is constructed in §6.2 after this geometric intersection theorem.
+
+*Needs:* §6.1 model metrics; §0.18 valued extension and §0.22 analytification; AdicSpacesPartIII §§R2.2–R2.3 for admissible models and generic fibers; SchemeAndStackFoundations §§5.2–5.3 and §5.9 for cycle intersections, generic lengths, pushforward and the DVR comparison.
 
 ### 6.2 Chambert–Loir model measures
 
