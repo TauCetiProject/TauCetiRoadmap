@@ -38,15 +38,16 @@ are these.
   Jones–Wenzl projection on `ℓ − 1` strands (Goodman–Wenzl, over `ℂ`). Over an algebraically
   closed such field, the quotient of the Karoubi envelope by it is a fusion category with simple
   objects `X_0, …, X_(ℓ−2)` and truncated Clebsch–Gordan fusion rules.
-- Over every commutative ring `R`, `TL(R, −δ)` is isomorphic to the twist of `TL(R, δ)` by the
-  sign 3-cocycle of its parity involution (when `2` is invertible), and the determinant form of
-  `V = R²` gives an `R`-linear strong monoidal functor `TL(R, −2) ⥤ Rep(SL₂)`, symmetric for the
-  Kauffman braiding at `A = ±1`, with variants at `δ = +2` into the twisted `Rep(SL₂)`, and into
-  `Rep(GL₂)` from a determinant-graded Temperley–Lieb category. That their extensions to Karoubi
-  envelopes are equivalences onto tilting modules over every field, and onto `Rep(SL₂)`, its
-  twist, `Rep(GL₂)` and `Rep(PGL₂)` in characteristic zero (with the Rumer–Teller–Weyl basis, the
-  symmetrizers and Clebsch–Gordan), is proved downstream, as a corollary of the comparison with
-  tilting modules for `U_q(sl₂)` at every `q`.
+- Over every commutative ring `R`, the determinant form of `V = R²` gives an `R`-linear strong
+  monoidal functor `TL(R, −2) ⥤ Rep(SL₂)`, braided for the Kauffman braiding at `A = 1` and the
+  symmetric braiding of `Rep(SL₂)`, with a variant into `Rep(GL₂)` from a determinant-graded
+  Temperley–Lieb category. When `2` is invertible in `R`, `TL(R, −δ)` is isomorphic to the twist of
+  `TL(R, δ)` by the sign 3-cocycle of its parity involution, the functor sends the Kauffman
+  braiding at `A = −1` to the super braiding, and a variant at `δ = +2` lands in the twisted
+  `Rep(SL₂)`. That their extensions to Karoubi envelopes are equivalences onto tilting modules over
+  every field, and onto `Rep(SL₂)`, its twist, `Rep(GL₂)` and `Rep(PGL₂)` in characteristic zero
+  (with the Rumer–Teller–Weyl basis, the symmetrizers and Clebsch–Gordan), is proved downstream, as
+  a corollary of the comparison with tilting modules for `U_q(sl₂)` at every `q`.
 
 The roadmap builds on Tau Ceti's presented Temperley–Lieb algebra, with its Jones–Wenzl projections
 and the uniqueness of its Markov trace, and on Tau Ceti's quantum integers, planar matchings and
@@ -142,10 +143,10 @@ route is not blocked behind an unrelated one.
 - **Universes.** The objects of the diagram category, of the free self-duality category and of
   `TL(R, δ)` live in `Type`; the hom-types of the first two are in `Type`, those of `TL(R, δ)` in
   the universe of `R`.
-- **The classical sign.** The `SL₂`-invariant self-duality of `V = K²` is the antisymmetric one, with
+- **The classical sign.** The `SL₂`-invariant self-duality of `V = R²` is the antisymmetric one, with
   circle `−2`; so the evaluation functor into `Rep(SL₂)` lives at `δ = −2` (`q = −1` here, `q = 1`
   in the convention `δ = −[2]_q` of QuantumGroupsAtRootsOfUnity), and `δ = +2` is reached only by
-  the sign twist of §8.3. `Rep(G)` means Tau Ceti's `TauCeti.FGComoduleCat K O(G)` (Layer 8).
+  the sign twist of §8.3. `Rep(G)` means Tau Ceti's `TauCeti.FGComoduleCat R O(G)` (Layer 8).
 - **Semisimple and nondegenerate are different words.** "Nondegenerate" refers to the trace
   pairings `Hom(n, m) × Hom(m, n) → R`; "semisimple" to the algebras `TL_n`. Both classifications
   are targets, and they do not coincide statement for statement (§5.4).
@@ -1433,10 +1434,10 @@ obtained this way (Downstream consumers). *Needs:* §7.1; Tau Ceti
 
 **Checks.**
 
-- Fullness is needed: the inclusion of `K` (one object, `End = K`) into finite-dimensional vector
-  spaces `ModuleCat K` reaches every object as a biproduct, and its extension is an equivalence;
-  the functor from `K[ε]/(ε²)` (one object) to `ModuleCat K` through `ε ↦ 0` also reaches every
-  object, but its extension is not faithful.
+- Faithfulness is needed: the inclusion of `K` (one object, `End = K`) into the finite-dimensional
+  vector spaces `FGModuleCat K` reaches every object as a biproduct, and its extension is an
+  equivalence; the functor from `K[ε]/(ε²)` (one object) to `FGModuleCat K` through `ε ↦ 0` is full
+  and also reaches every object, but its extension is not faithful.
 
 ### 8.2 Comodule categories as `K`-linear monoidal targets; the central involution
 
@@ -1454,14 +1455,15 @@ the instances above. For a bialgebra map `f : H →ₐc[R] H'`, make `TauCeti.FG
 strong monoidal with identity structure maps, compatibly with the forgetful functors and with
 composition of bialgebra maps; §8.6 uses this.
 
-For a field `K` and a `K`-point `g : H →ₐ[K] K` that is central (`(g ⊗ id) ∘ Δ = (id ⊗ g) ∘ Δ`), the point action
-`(id ⊗ g) ∘ coact` on each comodule (Tau Ceti's `TauCeti.Comodule.endOfPoint` at `A = K`) is a
-comodule endomorphism; these form a monoidal natural automorphism of the identity functor. For
-`SL₂` take the point `−1 ∈ Matrix.SpecialLinearGroup (Fin 2) K` (through
-`TauCeti.SpecialLinear.pointsMulEquiv`): prove it central and call the resulting monoidal
-involution `z`, with `z² = 1`, `z_V = −1` and `z` on `V^⊗n` equal to `(−1)ⁿ`. With `p = (1 − z)/2`
-(characteristic not `2`) every object splits as `X = X_even ⊞ X_odd` (`z = ±1`). Prove: `Hom_SL₂(X, Y)` respects this
-splitting, so `Hom_SL₂(V^⊗n, V^⊗m) = 0` when `n ≢ m (mod 2)`. *Needs:* Tau Ceti
+For a commutative Hopf algebra `H` over `R` and an `R`-point `g : H →ₐ[R] R` that is central
+(`(g ⊗ id) ∘ Δ = (id ⊗ g) ∘ Δ`), the point action `(id ⊗ g) ∘ coact` on each comodule (Tau Ceti's
+`TauCeti.Comodule.endOfPoint` at `A = R`) is a comodule endomorphism; these form a monoidal
+natural automorphism of the identity functor. For `SL₂` take the point
+`−1 ∈ Matrix.SpecialLinearGroup (Fin 2) R` (through `TauCeti.SpecialLinear.pointsMulEquiv`): prove
+it central and call the resulting monoidal involution `z`, with `z² = 1`, `z_V = −1` and `z` on
+`V^⊗n` equal to `(−1)ⁿ`. When `2` is invertible in `R`, with `p = (1 − z)/2` every object splits
+as `X = X_even ⊞ X_odd` (`z = ±1`). Prove: `Hom_SL₂(X, Y)` respects this splitting, so
+`Hom_SL₂(V^⊗n, V^⊗m) = 0` when `n ≢ m (mod 2)`. *Needs:* Tau Ceti
 `TauCeti.FGComoduleCat` with its monoidal, symmetric and abelian structure,
 `TauCeti.Comodule.endOfPoint`, `TauCeti.SpecialLinear.pointsMulEquiv`,
 `TauCeti.FGComoduleCat.corestrict`; Mathlib `Linear`, `ModuleCat`, `SemimoduleCat`,
@@ -1524,8 +1526,8 @@ prove that its composite with the forgetful functor is the A-form functor of §3
 the symmetric braiding of `TauCeti.FGComoduleCat`: `Γ(A • 𝟙 + A⁻¹ • (cap ≫ cup))` is the flip of
 `V ⊗ V`. The Kauffman braiding at `A = ±1` on `TL(R, −2)` is symmetric over every commutative ring
 `R`: there `A = A⁻¹`, so the two braidings of §3.5 coincide, and §3.5 makes them mutually inverse
-(on two strands, `(1 + e)² = 1 + (2 + δ) e = 1`). At `A = −1` it is sent to the super braiding
-`β^s` of §8.3. *Needs:* §§3.1a, 3.5, 3.6, 8.2, 8.3; Tau Ceti
+(on two strands, `(1 + e)² = 1 + (2 + δ) e = 1`). When `2` is invertible in `R`, at `A = −1` it is
+sent to the super braiding `β^s` of §8.3. *Needs:* §§3.1a, 3.5, 3.6, 8.2, 8.3; Tau Ceti
 `TauCeti.SpecialLinear.standardComodule`, `TauCeti.FGComoduleCat.instSymmetricCategory`.
 
 **Checks.**
@@ -1562,9 +1564,10 @@ through-strand, carries a `J`). So every statement about the images of the plana
 
 **Checks.**
 
-- Without the twist there is no strong monoidal functor `TL(K, 2) ⥤ Rep(SL₂)` over a field `K` of
-  characteristic not `2` sending the generator to `V`: it would carry the self-duality of `of 1`,
-  with circle `2`, to one of `V`, whose circle is always `−2` (§8.4's Check).
+- Without the twist there is no `K`-linear strong monoidal functor `TL(K, 2) ⥤ Rep(SL₂)` over a
+  field `K` of characteristic not `2` sending the generator to `V`: it would carry the
+  self-duality of `of 1`, with circle `2`, to one of `V`, whose circle is always `−2` (§8.4's
+  Check).
 - `J₂ Γ(e₁) J₂`: `J₂ η = e₀ ⊗ e₁ + e₁ ⊗ e₀` is the B-cup and `ω(x, J y) = −(x₀ y₁ + x₁ y₀)` is minus
   the B-cap, so the B-form `e₁` is `−J₂ Γ(e₁) J₂ = 1 − J₂ σ J₂`, with sign `−`, matching `e ↦ −e` of
   §8.3; its square is `2 − 2 J₂σJ₂ = 2 e₁`. The sign `+` would give a square `−2` times itself.
@@ -1578,8 +1581,9 @@ composition and juxtaposition `(n, a) ⊗ (m, b) = (n + m, a + b)` those of `TL(
 `Preadditive`, `Linear R`, `MonoidalPreadditive` and `MonoidalLinear R` instances. A cap
 `(2, a) → (0, a + 1)` lands in the determinant line; `(0, 1)` is invertible with inverse `(0, −1)`,
 its endomorphisms are `R`, and a closed circle on any `(n, a)` still evaluates to `δ`: the grading
-records where caps and cups end, not the value of a loop. The functor `of n ↦ (n, 0)` is faithful
-but not full (it misses the caps). When `2` is invertible, TLDetCat R 2 is isomorphic to the twist
+records where caps and cups end, not the value of a loop. The forgetful functor `(n, a) ↦ of n`
+to `TL(R, δ)` is faithful and, for `R` nontrivial, not full: `Hom((2, 0), (0, 0)) = 0`, while the
+cap spans `Hom(of 2, of 0)`. When `2` is invertible, TLDetCat R 2 is isomorphic to the twist
 of TLDetCat R (−2) by the parity of `n` (§8.3, which applies verbatim to the graded category).
 
 In `Rep(GL₂)` let `D_a` be the comodule `R` of the group-like element `detᵃ` (Tau Ceti's

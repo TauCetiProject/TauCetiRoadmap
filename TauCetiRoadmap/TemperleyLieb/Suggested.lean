@@ -45,21 +45,20 @@ Headline theorems of the README that are not statable at the pins, with the miss
   fusion quotients (Layer 7): no linear Temperley–Lieb category, hence no envelope of it, and no
   rigid structure on Tau Ceti's quotient `TauCeti.MonoidalQuotient`;
 * the evaluation functors of Layer 8 into Tau Ceti's comodule categories
-  `TauCeti.FGComoduleCat`, and the monoidal extension of functors along `Mat_` and `Karoubi`: no
-  linear Temperley–Lieb category and no `Linear` instance on the comodule categories.
+  `TauCeti.FGComoduleCat`: no linear Temperley–Lieb category and no `Linear` instance on the
+  comodule categories.
 
 The equivalences of the Karoubi envelopes at `δ = ±2` with representations of `SL₂`, `GL₂` and
 `PGL₂`, the Rumer–Teller–Weyl basis, the Jones–Wenzl projections as symmetrizers and
 Clebsch–Gordan are not this roadmap's: they are corollaries of the comparison with tilting modules
-for `U_q(sl₂)` in QuantumGroupsAtRootsOfUnity's Layer 10, whose `Suggested.lean` states them.
+for `U_q(sl₂)` in QuantumGroupsAtRootsOfUnity's Layer 10, whose `Suggested.lean` states those of
+them that are statable at the pins.
 
 Conventions (see `README.md`): the loop parameter is `δ = q + q⁻¹`, a closed circle evaluates to
 `δ`; the Markov trace is unnormalized, `tr 1 = δ ^ n` on `n` strands. Tau Ceti's spin-model trace
 `TauCeti.TemperleyLieb.markovTrace` is stated for `δ = -(q + q⁻¹)`, the case `q ↦ -q` of this
 convention.
 -/
-
-open CategoryTheory MonoidalCategory Limits
 
 namespace TauCetiRoadmap.TemperleyLieb
 
