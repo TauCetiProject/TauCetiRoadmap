@@ -438,6 +438,22 @@ def present_names(text: str, names: set[str], citer: str) -> set[str]:
     return (set(WORDS.findall(text)) & names) - {citer}
 
 
+UNKNOWN_CITATION = re.compile(r"(?<![\w.`])(?:TauCetiRoadmap\.)?([A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+)(?<!\d{4})(?![\w`])"
+                              r"[ \t]+(?:§§?[ \t]?|Sections?[ \t]+|Layers?[ \t]+)\d")
+
+
+def unknown_names(text: str, statements: list[tuple[int, int]], names: set[str]) -> set[str]:
+    """The names, not of a roadmap among `names`, that the README `text` cites as a roadmap's: a
+    CamelCase name, not in code font and not ending in a year, followed by a section or layer sign
+    and a number inside a statement of dependency (`MissingRoadmap §1.1`), which the README does not
+    use as a source: a bibliography key (`[BrionFlags]`) or a name before a locator, directly or
+    after its id (`BrionFlags Proposition 1.4.3`, `BrionFlags §1.1, pp. 4–5`)."""
+    found = {m.group(1) for a, b in statements for m in UNKNOWN_CITATION.finditer(text, a, b)} - names
+    return {n for n in found if not re.search(
+        r"\[" + n + r"\](?!\()|(?<![\w.])" + n + r"(?:[ \t]+§§?[ \t]?[\w.]+)?,?[ \t]+(?i:" + NET_LOCATOR.pattern + ")",
+        text)}
+
+
 def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
     """Every id the README `text` of `citer` cites among the roadmaps `names`, one Cite per
     occurrence. Only names that occur in the text can match, so the patterns are built from
@@ -1818,11 +1834,12 @@ def statement_clauses(text: str, a: int, b: int, names: set[str],
 class Tree:
     """The roadmaps of a checkout and the references their READMEs make."""
 
-    def __init__(self, root: pathlib.Path):
+    def __init__(self, root: pathlib.Path, gone=()):
         self.root = root
         self.roadmaps, self.shadowed, self.problems = read_tree(root)
         self.active = {n for n, r in self.roadmaps.items() if not r.completed}
         self.names = set(self.roadmaps)
+        self.gone = set(gone) - self.names       # names of roadmaps another commit had (`unknown_names`)
         self.words = words_table(self.names)
         self.area_size = collections.Counter(r.area for r in self.roadmaps.values() if not r.completed)
         self.ranges_kept: list[str] = []
@@ -1832,6 +1849,8 @@ class Tree:
     def why(self, ref: Ref) -> str:
         """Why the id of `ref` does not resolve (computed for the report only)."""
         rm, ident, layer = ref.why
+        if isinstance(rm, str):
+            return "no roadmap has that name"
         key = (rm.name, rm.completed, ident, layer)
         if key not in self._why:
             self._why[key] = why_unresolved(rm.readme, ident, layer)
@@ -1869,8 +1888,11 @@ class Tree:
         text = named_in_words(plain_names(rd.text, self.names), self.words, rm.name)
         text = blank_fences(text)                         # a fenced block is an example, not a statement
         rm.plain = text
-        cites = drop_ambiguous(read_citations(text, self.names, rm.name), own_ids)
-        present = present_names(text, self.names, rm.name)
+        rm.needs = needs_spans(rd)
+        statements = [(a, b) for _no, a, b in rm.needs] + [(a, b) for _no, _l, a, b in rm.dependency_subsections()]
+        unknown = unknown_names(text, statements, self.names) | (set(WORDS.findall(text)) & self.gone)
+        cites = drop_ambiguous(read_citations(text, self.names | unknown, rm.name), own_ids)
+        present = present_names(text, self.names | unknown, rm.name)
         after_of = re.compile(of_name(name_alternation(present))) if present else None    # as the citations
         ends: dict[int, int] = {}
         for c in cites:
@@ -1880,10 +1902,13 @@ class Tree:
         span = {id(c): (c.at, c.at + len(c.id)) if c.at is not None else (c.pos, ends[c.pos]) for c in cites}
         expanded = []
         for c in cites:
-            target = self.roadmaps[c.cited]
-            if c.range_of is None or target.completed:
+            if c.range_of is None or c.cited in unknown:
                 continue
+            target = self.roadmaps[c.cited]
             ids = target.readme.expand_range(c.range_of, c.id, c.kind == "layer")
+            namesake = self.shadowed.get(c.cited)
+            if ids is None and namesake is not None:
+                ids = namesake.readme.expand_range(c.range_of, c.id, c.kind == "layer")
             if ids is None:
                 self.ranges_kept.append(f"{rm.name}:{c.line}: {c.cited} {c.range_of}–{c.id}")
                 continue
@@ -1895,9 +1920,14 @@ class Tree:
         read_as: list[tuple[Cite, bool]] = []          # each citation, with whether it names a unit
         for c in cites + expanded:
             made = len(out)
-            target = self.roadmaps[c.cited]
             what = f"{c.cited} {label_of(c.kind, c.id)}"
             where = f"{rm.name}:{c.line}"
+            if c.cited in unknown:
+                out.append(Ref(c.pos, None, None, True, where, what, (c.cited, c.id, c.kind == "layer")))
+                out[-1].span = span[id(c)]
+                read_as.append((c, False))
+                continue
+            target = self.roadmaps[c.cited]
             if c.kind == "layer" and not has_digit(c.id):
                 found = self.lettered_ref(target, c.id, c.pos, True, where, what)
                 out += found
@@ -1905,10 +1935,10 @@ class Tree:
                 for r in out[made:]:
                     r.span = span[id(c)]
                 continue
-            r = None if target.completed else self.resolve(target, c.kind, c.id, bare=c.form.split("+")[0] == "bare")
+            r = self.resolve(target, c.kind, c.id, bare=c.form.split("+")[0] == "bare")
             namesake = self.shadowed.get(c.cited)
-            if target.completed or (r is None and namesake is not None
-                                    and self.resolve(namesake, c.kind, c.id) is not None):
+            if (target.completed and r is not None) or (r is None and namesake is not None
+                                                        and self.resolve(namesake, c.kind, c.id) is not None):
                 out.append(Ref(c.pos, None, None, True, where, what, "completed"))
                 out[-1].archived = (target if target.completed else namesake, c.kind, c.id,
                                     c.form.split("+")[0] == "bare")
@@ -1918,7 +1948,6 @@ class Tree:
                 out.append(Ref(c.pos, r[0], (r[1], c.id), True, where, what))
             out[-1].span = span[id(c)]
             read_as.append((c, out[-1].target is not None or out[-1].why == "completed"))
-        rm.needs = needs_spans(rd)
         # each statement of dependency in clauses, and the ids of its own roadmap that a clause
         # names, at their offsets (from a `Dependencies` subsection these count only for a layer
         # item: a section takes other roadmaps' units from there)
