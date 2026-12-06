@@ -1512,8 +1512,9 @@ The exact local prerequisites and supplier sections are the *Needs:* clauses abo
 ### 5.1 The modular-curve tower: comparison with the full-level modular curves, fixed Weil-pairing components and tame level
 
 Use the standard α coordinates F=(α(e₁),α(e₂))ᵗ throughout this comparison.
-The generic T_f of Layer 0 is precomposition by f; for this GL₂ realization
-canonical R_u=T_(ρ(u)). Thus BHW's source action α↦α∘γ^∨ is R_(γᵗ),
+Here T_f denotes Siegel GSp₂ level precomposition by the tautological f.
+Layer 0’s abstract Shimura translation keeps its group label; under the
+GL₂-to-Siegel realization canonical R_u=T_(ρ(u)). Thus BHW's source action α↦α∘γ^∨ is R_(γᵗ),
 and T_(γ^∨) denotes the generic level-map parameter, not right translation
 by that same matrix label. Sections 3.6, 5.3–5.4 and 5.11 use this dictionary.
 

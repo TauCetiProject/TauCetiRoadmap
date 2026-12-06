@@ -726,6 +726,12 @@ determinant `−4b³`; it is never perfect over `ℤ₂`.
 
 ### 2.3 Full-level zeta classes
 
+Use Nakamura’s source-normalized completed Borel–Moore homology and
+coefficient lattice W=(Sym^(k−2)ℤ_p²)^∨ from
+CompletedCohomologyAndLocalGlobalCompatibility §2.6. Its canonical version
+is obtained by κ-pullback of both the tower and W; the source zeta morphism
+and the formulas here retain the source action and adjoint Hecke operators.
+
 Put `Σ = prime(Np)`, let `n ≥ 1` be prime to Np and c ≥ 2 prime to 6Nnp. Define
 fullLevelZeta as the `ℤ_p`-linear map from `Sym^(k−2)(ℤ_p²)^*` to the Iwasawa
 cohomology over `ℤ[1/Σn, ζ_n]` with coefficients `H¹(Y(N), V^*_(k/ℤ_p))(2)`, whose
