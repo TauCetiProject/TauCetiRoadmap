@@ -41,22 +41,24 @@ This roadmap builds on [MorseTheory](../MorseTheory/README.md), which supplies H
 normal forms and handle attachment for a single Morse function, and on
 [GeometricTopology](../GeometricTopology/README.md), which supplies collars, gluing, handles, Morse
 functions on triads (§1.3.1), isotopy extension (§3.3) and the statement `TauCeti.CerfTheorem`
-(§3.4) whose proof is owned here. [HomotopySpheres](../HomotopySpheres/README.md) §1.2 supplies the
-ordered handle decomposition of a Morse function and the effect of each single handle move, and
-[HeegaardFloer](../HeegaardFloer/README.md) §1.5 (M.5) the jet transversality and the
-parametrized birth–death normal form on closed manifolds.
+(§3.4) whose proof is owned here; [HeegaardFloer](../HeegaardFloer/README.md) §1.5 (M.5)
+supplies the jet transversality and the parametrized birth–death normal form on closed manifolds.
+The ordered handle decomposition of a Morse datum and the single handle moves are owned here
+(§3.2a).
 [GaugeQuiltFieldTheory](../GaugeQuiltFieldTheory/README.md) §3.1 owns the one-parameter theorem for
 absolute triads (excellent functions open and dense, the codimension-one strata, density of generic
 paths); this roadmap extends it to relative and cornered triads, in the form with fixed ends that
-Layers 3 and 5 use. The handle-move theorem feeds [FourManifolds](../FourManifolds/README.md)
-§1.4's Kirby moves and every invariant defined from handle decompositions, and Cerf's theorem feeds
-the GeometricTopologyPartII roadmap, §8.3.
+Layers 3 and 5 use. The handle-move theorem is the general context of
+[FourManifolds](../FourManifolds/README.md) §1.4's Kirby moves, which do not consume it, and of
+every invariant defined from handle decompositions; Cerf's theorem feeds the
+GeometricTopologyPartII roadmap, §8.3.
 
 Layer 1 sets up triads, their function spaces, paths of functions and the relative and cornered
 versions. Layer 2 treats the codimension-one singularities, proves Cerf's one-parameter theorem
 with the graphic of a generic path, and lifts paths of functions without critical points, or inside
-one stratum, to isotopies. Layer 3 adds gradient-like vector fields, Morse–Smale data and handle
-slides, and proves the handle-move theorem. Layer 4 treats level-preserving diffeomorphisms of
+one stratum, to isotopies. Layer 3 adds gradient-like vector fields, Morse–Smale data, ordered
+handle decompositions with their single moves and handle slides, and proves the handle-move
+theorem. Layer 4 treats level-preserving diffeomorphisms of
 products and twists of the three-ball. Layer 5 proves the function lemma and Cerf's theorem. Layer
 6 draws the four-dimensional consequences for handles of index three and four.
 
@@ -123,10 +125,10 @@ products and twists of the three-ball. Layer 5 proves the function lemma and Cer
    `a < c < b` with no critical value in `[a, c)` or `(c, b]`, the attaching sphere `S⁻(p)` is the
    descending disc intersected with `f⁻¹(a)`, a sphere of dimension `λ − 1`, and the belt sphere
    `S⁺(p)` is the ascending disc intersected with `f⁻¹(b)`, of dimension `m − λ − 1`. These are
-   HomotopySpheres §1.2's attaching and belt spheres (Milnor's left-hand and right-hand spheres).
+   Milnor's left-hand and right-hand spheres (*h-cobordism*, §4).
 10. **Handle decompositions.** A Morse datum on a triad is a pair `(f, ξ)` of an excellent triad
-    function and a gradient-like field. Its handle decomposition is HomotopySpheres §1.2's ordered
-    handle decomposition: a collar of V₀ followed by one handle per critical point in order of
+    function and a gradient-like field. Its handle decomposition is the ordered handle
+    decomposition of §3.2a: a collar of V₀ followed by one handle per critical point in order of
     critical value, with indices, attaching embeddings and cores, built by GeometricTopology
     §1.3.1's elementary handle step. An abstract handle decomposition of a triad is a sequence of
     GeometricTopology §1.3 handle attachments to a collar `V₀ × [0, 1]`, in a given order, with a
@@ -157,18 +159,9 @@ Define `IsTriadFunction` and `IsExcellent` as in `Suggested.lean` and the triad 
   on `[2/3, ∞)` to make a path.
 - **Existence.** `ℱ(W; V₀, V₁)` contains an excellent function (GeometricTopology §1.3.1,
   existence).
-- **Excellent functions are open and dense** in `ℱ(W; V₀, V₁)`
-  (`isOpen_and_dense_excellent`). This is the first statement of GaugeQuiltFieldTheory §3.1's
-  one-parameter Cerf theory, which owns it; it is restated here in local notation, and the target
-  of this roadmap is its relative form in §1.2, whose proof is this one with supports kept away
-  from U. Route: openness from Tau Ceti's
-  `TauCeti.isOpen_setOf_isMorseOn` on a compact neighbourhood K of the critical set in the
-  interior, the absence of critical points off K for nearby functions, and Tau Ceti's continuation
-  `TauCeti.IsManifoldNondegenerateCriticalPoint.exists_contMDiffAt_criticalPoint_continuation`
-  for the separation of critical values; density from
-  `ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl` on K followed by bump perturbations
-  near individual critical points, each adding a small constant near one critical point and too
-  small in `C¹` to create critical points.
+- Excellent functions are open and dense in `ℱ(W; V₀, V₁)`, openness taken inside
+  `ℱ(W; V₀, V₁)`: this is the first statement of GaugeQuiltFieldTheory §3.1, cited, not proved,
+  here. This roadmap's target is the form with a frozen region, §1.2.
 - **Finiteness.** An excellent triad function has finitely many critical points (Tau Ceti's
   `TauCeti.IsMorse.finite_criticalPoints_inter` on the compact critical set, read in the
   boundaryless interior).
@@ -201,9 +194,21 @@ disjoint closed sets V₀, V₁, an open set `U ⊆ W` with `I.boundary W ⊆ V�
 `f⁻¹(1) = V₁`, `f = f₀` on U and no critical point on `I.boundary W`, when it contains f₀. The
 absolute triad is the case `U = ∅`; the region U is frozen.
 
-- `ℱ(W; V₀, V₁; U, f₀)` is convex, contains f₀, and excellent functions are open and dense in it,
-  by the proofs of §1.1 with every perturbation supported in a compact subset of the interior
-  minus the closure of U.
+- `ℱ(W; V₀, V₁; U, f₀)` is convex (as in §1.1) and contains f₀.
+- **Excellent functions are open and dense** in `ℱ(W; V₀, V₁; U, f₀)`, openness taken inside that
+  space (`isOpen_and_dense_excellent_rel`, stated for `I.boundary W = V₀ ∪ V₁`); it cannot be
+  taken in all of `C^∞(W)`, since on `([0, 1]; {0}, {1})` the functions `x + ε` converge to the
+  excellent `x` and none of them is a triad function. With `U = ∅` this is GaugeQuiltFieldTheory
+  §3.1's absolute statement. Route: openness from Tau Ceti's `TauCeti.isOpen_setOf_isMorseOn` on a
+  compact neighbourhood K of the critical set in the interior minus the closure of U, the absence
+  of critical points off K for nearby functions in the space (§1.1, openness), and Tau Ceti's
+  continuation
+  `TauCeti.IsManifoldNondegenerateCriticalPoint.exists_contMDiffAt_criticalPoint_continuation`
+  for the separation of critical values; density from
+  `ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl` on K followed by bump perturbations
+  near individual critical points, each adding a small constant near one critical point and too
+  small in `C¹` to create critical points, every perturbation supported in a compact subset of the
+  interior minus the closure of U.
 - **Uniform interior.** For a path F of functions in a relative triad space there is a compact
   `K ⊆ W` disjoint from `I.boundary W` and from the closure of U containing every critical point of
   every `f_t`. Route: compactness of `[0, 1] × (∂W ∪ closure U)` and closedness of the set of
@@ -213,7 +218,11 @@ absolute triad is the case `U = ∅`; the region U is frozen.
   (U a collar neighbourhood of `∂W`, f₀ the collar coordinate there), `S² × [0, 1]` with U a
   neighbourhood of `S² × {0, 1}` and f₀ the height (§5.1), and the cornered triads of §1.3.
 
-*Needs:* §1.1; DifferentialGeometry §5.5b only for the cornered instances of §1.3.
+*Needs:* §1.1; MorseTheory §1.3 (persistence and continuation); Tau Ceti
+`TauCeti.isOpen_setOf_isMorseOn`,
+`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_contMDiffAt_criticalPoint_continuation`,
+`ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl`; DifferentialGeometry §5.5b only for
+the cornered instances of §1.3.
 
 **Checks.**
 - On `S² × [0, 1]` with f₀ the height and U a neighbourhood of `S² × {0, 1}`, a function equal to
@@ -251,8 +260,9 @@ along c. Prove:
   compatible with the product structures (GeometricTopology §1.3, face gluing) form a cornered
   triad, and their reference functions glue.
 
-*Needs:* §1.2; GeometricTopology §1.1, §1.3 (gluing, face gluing) and §1.3.1 (regular bands);
-DifferentialGeometry §5.5b (face structures).
+*Needs:* §1.2; §2.4 (forward, for the clause on generic paths in stacking only); GeometricTopology
+§1.1, §1.3 (gluing, face gluing) and §1.3.1 (regular bands); DifferentialGeometry §5.5b (face
+structures).
 
 **Checks.**
 - `Dᵏ × [0, 1]` with `∂₀ = Dᵏ × {0}`, `∂₁ = Dᵏ × {1}` and `∂_v = S^(k−1) × [0, 1]` is a cornered
@@ -333,8 +343,10 @@ the other critical points nondegenerate and all critical values pairwise distinc
 crossing functions, Morse, with exactly one pair of distinct critical points sharing a value and
 all other values distinct; `ℱ¹ = ℱ¹_α ∪ ℱ¹_β` and `ℱ^(≤1) = ℱ⁰ ∪ ℱ¹`. For absolute triads, GaugeQuiltFieldTheory §3.1 owns
 the statement that `ℱ¹` is a submanifold of codimension one of `ℱ^(≤1)`; here the relative triad
-spaces carry the explicit local defining functions that §§2.4, 2.5 and 3.3 use. Prove (Cerf,
-*La stratification naturelle*, Chapter I, §3.1, properties 1° and 2°, p. 24):
+spaces carry the explicit local defining functions that §§2.4, 2.5 and 3.3 use. Prove the
+following. Cerf, *La stratification naturelle*, Chapter I, §3.1, properties 1° and 2°, p. 24,
+covers the absolute case (a closed manifold or an absolute triad); the relative form is this
+roadmap's, by the stated routes.
 
 - `ℱ^(≤1)` is open.
 - **Local defining functions.** Each `f ∈ ℱ¹` has a neighbourhood `𝒱` in `ℱ^(≤1)` and a
@@ -404,8 +416,10 @@ weak Whitney topology with fixed ends:
 
 - **Generic approximation** (`exists_isGenericPath_mem_nhds`). Let F be a path of triad functions
   with excellent ends. Every neighbourhood of F contains a generic path G of triad functions with
-  `G = F` for `t ≤ 0` and for `t ≥ 1`, and `G = F` on `ℝ × U` in the relative case (Cerf,
-  *La stratification naturelle*, Chapter I, §3.1, p. 24). Route: by §1.2 work in `ℝ × K`; apply
+  `G = F` for `t ≤ 0` and for `t ≥ 1`, and `G = F` on `ℝ × U` in the relative case. Cerf, *La
+  stratification naturelle*, Chapter I, §3.1, property 2°, p. 24, gives the absolute statement:
+  density of good paths in the `C⁰` topology on paths, with free ends; the fixed ends, the frozen
+  region and the weak Whitney topology on `ℝ × W` are this roadmap's strengthening. Route: by §1.2 work in `ℝ × K`; apply
   HeegaardFloer M.5's relative jet transversality for partial spatial jets through order three,
   with perturbations supported in `(0, 1) × K`, so that every degenerate critical point is an
   isolated, transversally crossed birth–death point and corank two and cubic degeneracy do not
@@ -515,15 +529,66 @@ points p, q with `f(p) < f(q)` and every regular value a between them, the image
   ξ-trajectory runs from p to q, since `dim S⁺(p) + dim S⁻(q) < m − 1`.
 
 *Needs:* §3.1; HeegaardFloer §1.0a (M.0a: stable and unstable manifolds at hyperbolic zeros,
-with continuous dependence on the field); HomotopySpheres §1.2 (attaching and belt spheres);
-GeometricTopology §1.3.1.
+with continuous dependence on the field); GeometricTopology §1.3.1.
 
 **Checks.**
-- For the height of the upright torus the two index-one points are joined by two trajectories,
-  and their spheres, two pairs of points in a level circle, meet: not Morse–Smale. A small tilt
+- For the height of the upright torus the two index-one points are joined by two trajectories.
+  A regular level between them is two circles; each of the two zero-dimensional spheres has one
+  point on each circle, and the two spheres coincide: not Morse–Smale. A small tilt
   of the torus makes the height Morse–Smale.
 - On a level of dimension one, two zero-dimensional spheres are transverse exactly when they are
   disjoint.
+
+### 3.2a Ordered handle decompositions and single handle moves
+
+Define the ordered handle decomposition of a Morse datum `(f, ξ)` on a (relative) triad, with
+critical points `p₁, …, p_r` in order of increasing value and regular values
+`0 = a₀ < a₁ < ⋯ < a_r = 1` separating them: the collar `f⁻¹[0, a₀ + ε]` of V₀ (GeometricTopology
+§1.3.1, regular bands), and for each i the handle of `p_i`, attached to `f⁻¹[0, a_(i−1)]` along
+`f⁻¹(a_(i−1))` with index `ind p_i`, attaching embedding the ξ-flow image of a tubular
+neighbourhood of `S⁻(p_i)` and core the descending disc of `p_i` cut at `a_(i−1)`, so that
+`f⁻¹[0, a_i]` is diffeomorphic to `f⁻¹[0, a_(i−1)]` with that handle attached (GeometricTopology
+§1.3.1's elementary handle step; Milnor, *h-cobordism*, Theorem 3.13, p. 31). The result is an
+abstract handle decomposition (§Conventions 10), whose isotopy class does not depend on the
+choice of the `a_i` and of the tubular neighbourhoods. Prove the three single moves:
+
+- **Reordering.** If the ascending disc of p and the descending disc of q are disjoint, where
+  `f(p) < f(q)` are consecutive critical values, then for any values `a < b` in the open interval
+  between the neighbouring critical values (or 0 and 1) there is a Morse function g with the same
+  ξ as gradient-like field, agreeing with f near `∂W` (and on U), equal to f plus a constant near
+  p and near q, with `g(p) = b` and `g(q) = a` (Milnor, *h-cobordism*, Theorem 4.1, p. 37,
+  Preliminary Rearrangement Theorem). The two ordered decompositions differ by exchanging the
+  handles of p and q, attached along disjoint regions of one level.
+- **Creation and cancellation.** If p and q have indices k and `k + 1`, consecutive values, and the
+  belt sphere `S⁺(p)` meets the attaching sphere `S⁻(q)` transversally in a single point of a
+  middle level, then ξ can be changed near the unique trajectory from p to q, and f near the
+  union of the closures of the two discs between them, to a datum with no critical points there,
+  agreeing with the old one near the levels outside (Milnor, *h-cobordism*, Theorem 5.4, p. 48).
+  The decomposition loses the cancelling pair; read backwards, the move creates one.
+- **Handle slide.** If p and q have the same index λ, consecutive values `f(p) < f(q)`, and a path
+  `ξ_s` of gradient-like fields for f, constant near the critical points, moves the attaching
+  sphere `S⁻(q)` in a level `f⁻¹(a)` between them across `S⁺(p)` once, the intersection at the
+  crossing time being a single point at which the family is transverse (as at a slide time of
+  §3.3), then the handle of
+  q at the end is attached along the band sum of its old attaching sphere with a parallel copy of
+  the attaching sphere of p, pushed down along ξ (Milnor, *h-cobordism*, Theorem 7.6, the Basis
+  Theorem, and its construction, pp. 92–97). This band-sum operation is the handle slide of q
+  over p; on the algebraic intersection numbers of the λ-handles with the belt spheres it adds
+  `±` the row of p to the row of q.
+
+*Needs:* §§3.1, 3.2; §3.3 (forward, for the transversality condition at a slide time only);
+GeometricTopology §1.3 (handle attachment along isotopic attaching maps)
+and §1.3.1 (regular bands, the elementary handle step); GeometricTopology §3.3 (isotopy
+extension); Milnor, *h-cobordism*, Theorems 3.13, 4.1, 5.4 and 7.6.
+
+**Checks.**
+- On `S²` relative to the empty set, the height of the round sphere gives one 0-handle and one
+  2-handle; for a bent sphere with a saddle and two maxima, one of the maxima and the saddle form a
+  cancelling pair, the belt circle of the saddle's 1-handle meeting the attaching circle of that
+  2-handle once.
+- For the height of the upright torus, the ascending disc of the lower saddle meets the
+  descending disc of the upper saddle along two trajectories, so the reordering hypothesis fails
+  for that pair.
 
 ### 3.3 Generic paths of Morse data
 
@@ -578,15 +643,13 @@ Prove, for a generic path of Morse data:
   isotopies; isotopic attaching maps give diffeomorphic attachments (GeometricTopology §1.3).
 - **Crossing.** Across a crossing time the decomposition changes by reordering two handles
   attached on disjoint levels, the descending disc of the upper point missing the ascending disc
-  of the lower one (HomotopySpheres §1.2, reordering).
+  of the lower one (§3.2a, reordering).
 - **Birth or death.** Across a birth (death) time the decomposition gains (loses) a cancelling
-  pair of handles of indices k and k+1 (HomotopySpheres §1.2, creation and cancellation, Milnor,
-  *h-cobordism*, Theorem 5.4).
+  pair of handles of indices k and k+1 (§3.2a, creation and cancellation).
 - **Slide.** Across a slide time the attaching sphere of q moves across the belt sphere of p, and
-  the decomposition changes by a handle slide of q over p (HomotopySpheres §1.2).
+  the decomposition changes by a handle slide of q over p (§3.2a).
 
-*Needs:* §§2.7, 3.1–3.3; HomotopySpheres §1.2 (ordered handle decomposition, reordering,
-creation and cancellation of a pair, handle slides); GeometricTopology §1.3.
+*Needs:* §§2.7, 3.1, 3.2, 3.2a, 3.3; GeometricTopology §1.3.
 
 **Checks.**
 - For the path of §2.4's first Check, the handle decomposition of `[−1, 1]` relative to `{−1}` is
@@ -610,16 +673,18 @@ Prove:
   from U, and for cornered triads, with handles away from the vertical boundary. Route:
   realization, then a generic path of Morse data between the two data (§§2.5, 3.3), then §3.4 at
   each event.
-- **Indefinite form.** If W is connected and oriented, V₀ and V₁ are nonempty, `m ≥ 3`, and the
+- **Indefinite form.** If W is connected, V₀ and V₁ are nonempty, `m ≥ 2`, and the
   two decompositions have no handles of index `0` or `m`, the sequence can be chosen through
   decompositions with no handles of index `0` or `m` (Gay and Kirby, *Indefinite Morse
-  2-functions*, Theorem 4.5, with indefinite and ordered as in their Definitions 2.11 and 2.12).
+  2-functions*, Theorem 4.5, under their §4 data (1), with indefinite and ordered as in their
+  Definitions 2.11 and 2.12; its hypothesis `m ≥ 3` concerns only the clause on standardness at
+  given heights, which is not used here).
   Route: deform each Morse function, without local extrema, to an ordered one by Milnor's
   rearrangement (*h-cobordism*, §4), which keeps the indices, then join the two by Gay and Kirby's
   ordered indefinite generic homotopy. The refinement keeping every level set connected is
   GaugeQuiltFieldTheory §3.1's second theorem and is not repeated here.
 
-*Needs:* §§2.5, 3.3, 3.4; GeometricTopology §1.3; HomotopySpheres §1.2; Milnor, *h-cobordism*, §4.
+*Needs:* §§2.5, 3.2a, 3.3, 3.4; GeometricTopology §1.3; Milnor, *h-cobordism*, §4.
 
 **Checks.**
 - On `S²` relative to the empty set, the decomposition from the height (one 0-handle, one
@@ -651,9 +716,12 @@ Identify `S² × [1/2, 1]` with the shell `1/2 ≤ |x| ≤ 1` in `D³` by `(x, z
 - **Twists extend and die.** For a smooth loop `γ : ℝ → SO(3)`, equal to the identity near
   `(−∞, 1/2]` and `[1, ∞)`, the twist `x ↦ γ(|x|)·x` of `D³` is joined to the identity in
   `TauCeti.DiscDiff 3` through diffeomorphisms equal to the identity near `∂D³`. Route: the
-  isotopy `x ↦ γ(ρ_s(|x|))·x`, with `ρ_s` smooth nondecreasing, `ρ_0(r) = r`, `ρ_1 ≡ 1`, `ρ_s(r)`
-  constant for r near 0 and equal to `r` near `r = 1`; for small `|x|` the map is a linear map,
-  hence smooth at the centre, and `γ = id` near 1 keeps it the identity near `∂D³`.
+  isotopy `x ↦ γ(ρ_s(|x|))·x`, `s ∈ [0, 1]`, with `ρ_s(r)` jointly smooth in `(s, r)`, a smoothing
+  of `max(r, s)` that is nondecreasing in r, with `ρ_s(r) ≥ r`, `ρ_s(1) = 1`, `ρ_0(r) = r` and
+  `ρ_1 ≡ 1`. Since γ is the identity near `[1, ∞)` and `ρ_s(r) ≥ r`, each map is the identity near
+  `∂D³`; since γ is the identity near `(−∞, 1/2]`, for s near 0 the map is the identity near the
+  centre, and for s bounded away from 0 it is the linear map `γ(ρ_s(0))` near the centre; so every
+  map is smooth at the centre.
 - **Smale for loops, smoothly.** Every smooth loop `ψ : ℝ → Diff⁺(S²)`, equal to the identity near
   the ends, is homotopic, through a jointly smooth two-parameter family equal to the identity near
   the ends, to a smooth loop in `SO(3)`. Route: GeometricTopology §3.4's Smale theorem
@@ -678,7 +746,7 @@ Identify `S² × [1/2, 1]` with the shell `1/2 ≤ |x| ≤ 1` in `D³` by `(x, z
 
 ### 5.1 The function lemma
 
-**Function lemma** (`exists_path_height`). On `S² × ℝ`, a smooth function ℓ without critical
+**Function lemma** (`exists_path_height`). On `S² × ℝ` (`SphereTimesLine`), a smooth function ℓ without critical
 points, equal to the height `(x, z) ↦ z` outside `S² × [0, 1]`, is joined to the height by a path
 of such functions, all equal to the height outside `S² × [0, 1]`. Equivalently, by §2.6, ℓ is the
 height composed with a diffeomorphism isotopic to the identity relative to the complement of
@@ -759,12 +827,13 @@ Prove:
 - **From the ball to the sphere.** Given `f ∈ Diff(S³)`, choose an orthogonal A with `A ∘ f`
   orientation-preserving (GeometricTopology §3.1, the degree); by homogeneity and the disc theorem
   (GeometricTopology §3.3) `A ∘ f` is isotopic to a diffeomorphism equal to the identity on a
-  closed ball B about the north pole; the complement of the interior of B is a three-ball
-  (GeometricTopology §1.2), on which the restriction is the identity near the boundary and is
+  closed round cap B about the north pole; the complement of the interior of B is a three-ball,
+  identified with `D³` explicitly by stereographic projection from the north pole followed by a
+  dilation, which carries the complementary cap to a round ball, on which the restriction is the identity near the boundary and is
   joined to the identity through such diffeomorphisms by the stronger statement above; these
   extend by the identity on B. Hence `f` is joined to `A⁻¹`.
 
-*Needs:* §§2.6, 4.2, 5.1; GeometricTopology §§1.1, 1.2, 3.1, 3.3; Tau Ceti `TauCeti.DiscDiff`,
+*Needs:* §§2.6, 4.2, 5.1; GeometricTopology §§1.1, 3.1, 3.3; Tau Ceti `TauCeti.DiscDiff`,
 `TauCeti.Diffeotopy.toPath`, `TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_det_chartAt_mul_pos`.
 
 **Checks.**
@@ -825,8 +894,8 @@ boundary connected sum, with `∂H_k = M_k`. Prove:
   diffeomorphism of `M_k` that extends over `H_k`: permutations of summands, reversal of one
   summand by `(θ, x) ↦ (θ̄, r(x))`, r a reflection of `S²`, and the slide of one summand's
   1-handle over another's.
-- **Laudenbach's theorem.** A diffeomorphism of `M_k` inducing the identity on `π₁` (up to inner
-  automorphisms) is isotopic to a product of sphere twists (Laudenbach, *Sur les 2-sphères d'une
+- **Laudenbach's theorem.** An orientation-preserving diffeomorphism of `M_k` inducing the
+  identity on `π₁` (up to inner automorphisms) is isotopic to a product of sphere twists (Laudenbach, *Sur les 2-sphères d'une
   variété de dimension 3*, Ann. of Math. 97 (1973); *Topologie de la dimension trois: homotopie et
   isotopie*, Astérisque 12 (1974), Chapter III, §4). Route, Laudenbach's: an essential sphere system of `M_k`
   (GeometricTopology §8.2's sphere systems and §8.1's sphere theorem) is homotopic to its image,
@@ -835,10 +904,13 @@ boundary connected sum, with `∂H_k = M_k`. Prove:
   sphere twists by Cerf's theorem (§5.3) on each piece and §4.2.
 - **Laudenbach–Poénaru theorem.** Every diffeomorphism of `M_k` extends to a diffeomorphism of
   `H_k` (Laudenbach and Poénaru, *A note on 4-dimensional handlebodies*, Bull. Soc. Math. France
-  100 (1972), Theorem A with Lemma 1). Route: compose with extendable Nielsen moves (Nielsen's generation theorem,
-  AutomorphismsOfFreeGroups §1.4) to act trivially on `π₁`, then Laudenbach's theorem and the
-  extension of sphere twists; an orientation-reversing diffeomorphism is first composed with the
-  extendable reversal.
+  100 (1972), established in §2, the proof of Theorem A, with Lemmas 1–3, pp. 338–342). Route:
+  an orientation-reversing diffeomorphism is first composed with the mirror
+  `(θ, x) ↦ (θ, r(x))` in every summand, the summing discs centred on points fixed by it; the
+  mirror reverses orientation, acts trivially on `π₁`, and extends as `(θ, y) ↦ (θ, r(y))` over
+  each `S¹ × D³`. Then compose with extendable Nielsen moves (Nielsen's generation theorem,
+  AutomorphismsOfFreeGroups §1.4), keeping orientation, to act trivially on `π₁`, and conclude by
+  Laudenbach's theorem and the extension of sphere twists.
 - **Three-handles.** Consequently, if a compact 4-manifold X has a boundary component
   diffeomorphic to `M_k`, all ways of closing it by k 3-handles and one 4-handle give
   diffeomorphic closed manifolds, by diffeomorphisms equal to the identity on X outside a collar;
@@ -849,16 +921,21 @@ boundary connected sum, with `∂H_k = M_k`. Prove:
 §§1.2, 1.4.
 
 **Checks.**
-- For `k = 0`, `M₀ = S³`, `H₀ = D⁴`, and the Laudenbach–Poénaru theorem is `Γ₄ = 0`.
+- For `k = 0`, `M₀ = S³`, `H₀ = D⁴`, and the Laudenbach–Poénaru theorem is `Γ₄ = 0`; the
+  reflection of `S³` acts trivially on `π₁` and is not isotopic to the identity
+  (`TauCeti.joined_orthogonalToDiffSphere_iff`), so the orientation hypothesis of Laudenbach's
+  theorem is needed.
+- For `k = 1`, the mirror `(θ, x) ↦ (θ, r(x))` of `S¹ × S²` is the identity on `π₁ = ℤ` and
+  reverses orientation, so it is not a product of sphere twists.
 - For `k = 1`, the diffeomorphism `(θ, x) ↦ (θ, γ(θ)·x)` of `S¹ × S²` induces the identity on
   `π₁ = ℤ`, is not isotopic to the identity (Gluck, *The embedding of two-spheres in the
   four-sphere*), and extends over `S¹ × D³`.
 
 ## Downstream consumers
 
-FourManifolds §1.4 realizes handle slides and blow-ups on framed links; the handle-move theorem
-(§3.5) and Layer 6 are the facts that make its Kirby moves complete for 2-handlebodies built from
-handle decompositions. The GeometricTopologyPartII roadmap consumes Cerf's theorem
+FourManifolds §1.4 realizes handle slides and blow-ups on framed links without consuming this
+roadmap; the handle-move theorem (§3.5) and Layer 6 are the general facts behind the completeness
+of such moves for 2-handlebodies built from handle decompositions. The GeometricTopologyPartII roadmap consumes Cerf's theorem
 `π₀ Diff⁺(S³) = 0` and `Γ₄ = 0` (§5.3) in its §8.3, to pass from isotopy classes of homeomorphisms
 of Haken manifolds to diffeotopy classes. CombinatorialHeegaardFloer §5.5 builds the Cerf moves of
 pointed Heegaard diagrams that its Reidemeister–Singer theorem needs; the handle-move theorem
@@ -874,7 +951,9 @@ the absolute case owned by GaugeQuiltFieldTheory §3.1: the triad function space
 local defining functions, generic paths and the graphic, the lifting of paths of
 critical-point-free functions to isotopies and Cerf's isotopy lemma (Layer 2), gradient-like fields on triads,
 Morse–Smale data, generic paths of Morse data, the event-by-event comparison of handle
-decompositions and the handle-move theorem with its realization and indefinite forms (Layer 3),
+decompositions, the ordered handle decomposition of a Morse datum with its single moves
+(reordering, creation and cancellation, handle slide), and the handle-move theorem with its
+realization and indefinite forms (Layer 3),
 the level-preserving product and twist statements of Layer 4, the function lemma and the proof of `TauCeti.CerfTheorem` (Layer 5), and the uniqueness of
 4-handles and 3-handles in dimension four, with Laudenbach's theorem and the Laudenbach–Poénaru
 theorem (Layer 6).
@@ -887,9 +966,7 @@ connected level sets (GaugeQuiltFieldTheory §3.1); the one-parameter theorem on
 pseudo-isotopy (FourManifolds); single Morse functions, Hessians, normal forms and handle attachment
 (MorseTheory); collars, gluing, handle attachment, Morse functions on triads, isotopy extension,
 the diffeomorphism-group topology, Smale's theorems for `S²` and `D²`, and the statements of
-Cerf's theorem, `Γ₄ = 0` and the Smale conjecture (GeometricTopology); the ordered handle
-decomposition and the effect of a single reordering, cancellation or slide (HomotopySpheres §1.2);
-jet transversality, isolated birth–death degeneracies and the parametrized normal form on closed
+Cerf's theorem, `Γ₄ = 0` and the Smale conjecture (GeometricTopology); jet transversality, isolated birth–death degeneracies and the parametrized normal form on closed
 manifolds, stable and unstable manifolds, Morse homology and continuation maps (HeegaardFloer
 Lane M, §§1.0a and 1.5); the framed-link Kirby moves (FourManifolds §1.4). GeometricTopology §3.4
 assigns the proof of the Smale conjecture, by Hatcher's route, to "GeometricTopology, Part II";
@@ -940,19 +1017,13 @@ subspaces of a Hessian).
 
 ### From TauCetiRoadmap.GeometricTopology
 
-§1.1 (smooth collars, their uniqueness as a diffeotopy, the boundaryless interior), §1.2
-(complements of embedded balls), §1.3 (gluing, face gluing, handle attachment along isotopic
+§1.1 (smooth collars, their uniqueness as a diffeotopy, the boundaryless interior), §1.3
+(gluing, face gluing, handle attachment along isotopic
 attaching maps), §1.3.1 (Morse functions on triads: existence, regular bands, the elementary
 handle step), §1.4 (connected sum), §3.1 (the topology of `Diff`, `Diff⁺` and the degree), §3.2
 (smooth families), §3.3 (isotopy extension, homogeneity, the disc theorem), §3.4 (Smale's theorems
 for `S²` and `D²`, the statements `TauCeti.CerfTheorem`, `Γ₄ = 0` and the Smale conjecture), §8.1
 (the sphere theorem and Alexander's theorem) and §8.2 (prime decomposition and sphere systems).
-
-### From TauCetiRoadmap.HomotopySpheres
-
-§1.2: the ordered handle decomposition of a Morse function, attaching and belt spheres, and the
-single moves: reordering of disjoint critical levels, creation and cancellation of a cancelling
-pair (Milnor, *h-cobordism*, Theorem 5.4) and handle slides.
 
 ### From TauCetiRoadmap.HeegaardFloer
 
@@ -967,7 +1038,7 @@ here in the interior of W.
 §3.1, first theorem (one-parameter Cerf theory on absolute triads: excellent functions open and
 dense, the codimension-one strata, density of generic paths and the joining of excellent
 functions), extended here to relative and cornered triads; its second theorem (paths with
-connected level sets) is cited in §3.5 for the boundary.
+connected level sets) is cited in §3.5 as the refinement keeping every level set connected.
 
 ### From TauCetiRoadmap.DifferentialGeometry
 
@@ -999,11 +1070,15 @@ Layer 3 (flows of time-dependent compactly supported vector fields on boundaryle
 - F. Laudenbach, *Sur les 2-sphères d'une variété de dimension 3*, Ann. of Math. 97 (1973) 57–81;
   *Topologie de la dimension trois: homotopie et isotopie*, Astérisque 12 (1974), Chapter III, §4,
   for §6.2.
-- F. Laudenbach and V. Poénaru, *A note on 4-dimensional handlebodies*, Bull. Soc. Math. France
-  100 (1972) 337–344: Theorem A, Theorem A′ and Lemma 1, for §6.2.
+- F. Laudenbach and V. Poénaru, [*A note on 4-dimensional
+  handlebodies*](http://www.numdam.org/item/BSMF_1972__100__337_0/), Bull. Soc. Math. France 100
+  (1972) 337–344: Theorems A and A′, and §2 (Lemmas 1–3 and the proof of Theorem A, pp. 338–342),
+  for §6.2.
 - J. Milnor, *Lectures on the h-cobordism theorem*, Princeton (1965): §3 (gradient-like vector
-  fields; Conventions 8, §3.1), §4 (rearrangement; §3.5's indefinite form), §§4–5 (Morse–Smale
-  modification, §3.2) and Theorem 5.4 (cancellation, §3.4).
+  fields; Conventions 8, §3.1), Theorem 3.13, p. 31 (elementary handle step, §3.2a), §4 and
+  Theorem 4.1, p. 37 (rearrangement; §§3.2a and 3.5), §§4–5 (Morse–Smale modification, §3.2),
+  Theorem 5.4, p. 48 (cancellation, §3.2a) and Theorem 7.6, pp. 92–97 (Basis Theorem, handle
+  slides, §3.2a).
 - D. Gay and R. Kirby, [*Indefinite Morse 2-functions; broken fibrations and
   generalizations*](https://arxiv.org/abs/1102.0750), Geom. Topol. 19 (2015) 2465–2534:
   Definitions 2.11 and 2.12 and Theorem 4.5, for §3.5's indefinite form.

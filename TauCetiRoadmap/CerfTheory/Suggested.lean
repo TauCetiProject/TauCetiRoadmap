@@ -1,8 +1,6 @@
 module
 
-public import Mathlib.Geometry.Manifold.Instances.Real
-public import Mathlib.Geometry.Manifold.Instances.Sphere
-public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib
 public import TauCeti.Geometry.Manifold.Morse.Basic
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Topology
@@ -15,12 +13,12 @@ public import TauCeti.Geometry.Diffeomorphism.Disc
 These signatures are suggested forms, not an exhaustive checklist. `README.md` is the definitive
 specification; discharging these statements finishes neither a layer nor the roadmap.
 
-Stated here, against the current Mathlib and Tau Ceti, each admitted with `sorry` where it is a
+Stated here, against the pinned Mathlib and Tau Ceti, each admitted with `sorry` where it is a
 theorem:
 
 * the triad functions of a compact triad `(W; V₀, V₁)` and the excellent functions (README §1.1),
-  with the openness and density of excellent functions among triad functions, a restatement in
-  local notation of the first statement of GaugeQuiltFieldTheory §3.1, which owns it;
+  and the openness and density of excellent functions in the space of triad functions equal to a
+  reference function on a frozen open region (README §1.2);
 * birth–death points (README §2.1) and generic paths of functions (README §2.4), stated in the
   preferred extended charts, and Cerf's one-parameter theorem in its relative form: every path of
   triad functions with excellent ends, constant in time on a frozen region `U` free of critical
@@ -34,11 +32,12 @@ A path of functions is a function `F : ℝ → W → ℝ`, jointly smooth on `�
 `t ≤ 0` and for `t ≥ 1` (README, Conventions). Its time derivative at a point is the derivative of
 `t ↦ F t x`.
 
-Not stated: handle decompositions and the handle moves (README Layer 3), whose carrier is
-HomotopySpheres §1.2's ordered handle decomposition, not yet in Tau Ceti; the cornered triads of
-README §1.3, which need DifferentialGeometry §5.5b's face structure; and the four-dimensional
-statements of README Layer 6, which need connected sums of copies of `S¹ × S²` and the boundary
-connected sums of copies of `S¹ × D³` as smooth manifolds.
+Not stated: handle decompositions and the handle moves (README Layer 3), whose carrier, the
+ordered handle decomposition of README §3.2a, needs GeometricTopology §1.3's handle attachment,
+which is not in the pinned Tau Ceti; the cornered triads of README §1.3, which need
+DifferentialGeometry §5.5b's face structure; and the four-dimensional statements of README
+Layer 6, which need gluing of smooth manifolds along boundary components (README §6.1) and the
+manifolds `#ₖ(S¹ × S²)` and `♮ₖ(S¹ × D³)` built from it.
 -/
 
 @[expose] public section
@@ -134,23 +133,34 @@ section CerfOneParameter
 variable {m : ℕ} [NeZero m] {W : Type*} [TopologicalSpace W] [T2Space W] [CompactSpace W]
   [ChartedSpace (EuclideanHalfSpace m) W] [IsManifold (𝓡∂ m) ∞ W]
 
-/-- **Excellent functions are open and dense among triad functions** (README §1.1). This is owned
-by GaugeQuiltFieldTheory §3.1 and restated here in local notation. -/
-theorem isOpen_and_dense_excellent {V₀ V₁ : Set W}
-    (hV : V₀ ∪ V₁ = (𝓡∂ m).boundary W) (hV₀₁ : Disjoint V₀ V₁) :
-    IsOpen {f : C^∞⟮𝓡∂ m, W; 𝓘(ℝ), ℝ⟯ |
-        IsTriadFunction m V₀ V₁ f ∧ IsExcellent (𝓡∂ m) f} ∧
-      {f : C^∞⟮𝓡∂ m, W; 𝓘(ℝ), ℝ⟯ | IsTriadFunction m V₀ V₁ f} ⊆
-        closure {f : C^∞⟮𝓡∂ m, W; 𝓘(ℝ), ℝ⟯ |
-          IsTriadFunction m V₀ V₁ f ∧ IsExcellent (𝓡∂ m) f} := by
+/-- **Excellent functions are open and dense on a triad with a frozen region** (README §1.2). Let `f₀`
+be a triad function with no critical point on the closure of the open frozen region `U`. In the
+space of triad functions equal to `f₀` on `U`, with the subspace topology, the excellent ones form
+an open and dense subset. Openness is relative to that space: on a triad with nonempty boundary
+the triad functions do not form an open subset of all smooth functions. With `U = ∅` this is the
+absolute statement of GaugeQuiltFieldTheory §3.1. The hypothesis `hV` makes the whole boundary
+`V₀ ∪ V₁`; the relative triads of README §1.2 with part of the boundary in `U` are not covered by
+this signature. -/
+theorem isOpen_and_dense_excellent_rel {V₀ V₁ U : Set W}
+    (hV : V₀ ∪ V₁ = (𝓡∂ m).boundary W) (hV₀₁ : Disjoint V₀ V₁) (hU : IsOpen U)
+    (f₀ : C^∞⟮𝓡∂ m, W; 𝓘(ℝ), ℝ⟯) (hf₀ : IsTriadFunction m V₀ V₁ f₀)
+    (hUcrit : closure U ∩ TauCeti.criticalPoints (𝓡∂ m) f₀ = ∅) :
+    (∀ f : C^∞⟮𝓡∂ m, W; 𝓘(ℝ), ℝ⟯, IsTriadFunction m V₀ V₁ f → EqOn f f₀ U →
+      IsExcellent (𝓡∂ m) f → ∀ᶠ g in 𝓝 f,
+        IsTriadFunction m V₀ V₁ g → EqOn g f₀ U → IsExcellent (𝓡∂ m) g) ∧
+    {f : C^∞⟮𝓡∂ m, W; 𝓘(ℝ), ℝ⟯ | IsTriadFunction m V₀ V₁ f ∧ EqOn f f₀ U} ⊆
+      closure {f : C^∞⟮𝓡∂ m, W; 𝓘(ℝ), ℝ⟯ |
+        IsTriadFunction m V₀ V₁ f ∧ EqOn f f₀ U ∧ IsExcellent (𝓡∂ m) f} := by
   sorry
 
-/-- **Cerf's one-parameter theorem on a relative triad** (README §2.5). Let `F` be a path of triad
+/-- **Cerf's one-parameter theorem on a triad with a frozen region** (README §2.5). Let `F` be a path of triad
 functions, jointly smooth on `ℝ × W` and constant in time outside `(0, 1)`, with excellent ends,
 constant in time on an open frozen region `U` whose closure carries no critical point of `F 0`.
 Every weak Whitney neighbourhood of `F` contains a generic path of triad functions with the same
 ends, also constant in time outside `(0, 1)`, and equal to `F` on `ℝ × U`. With `U = ∅` this is the
-absolute theorem of GaugeQuiltFieldTheory §3.1, in the weak Whitney topology with fixed ends. -/
+absolute theorem of GaugeQuiltFieldTheory §3.1, in the weak Whitney topology with fixed ends.
+The hypothesis `hV` makes the whole boundary `V₀ ∪ V₁`; the relative triads of README §1.2 with
+part of the boundary in `U` are not covered by this signature. -/
 theorem exists_isGenericPath_mem_nhds {V₀ V₁ U : Set W}
     (hV : V₀ ∪ V₁ = (𝓡∂ m).boundary W) (hV₀₁ : Disjoint V₀ V₁)
     (F : C^∞⟮𝓘(ℝ).prod (𝓡∂ m), ℝ × W; 𝓘(ℝ), ℝ⟯)
@@ -196,7 +206,7 @@ theorem pathConnectedSpace_discDiff_three : PathConnectedSpace (TauCeti.DiscDiff
 /-- **Cerf's theorem** (README §5.3), `π₀ Diff⁺(S³) = 0`, in Tau Ceti's orientation-free form: every
 diffeomorphism of `S³` is joined in the weak Whitney topology to one induced by an orthogonal
 transformation of `ℝ⁴` (Cerf, *Sur les difféomorphismes de la sphère de dimension trois
-(Γ₄ = 0)*, Théorème 1). -/
+(Γ₄ = 0)*, main theorem). -/
 theorem cerfTheorem : TauCeti.CerfTheorem := by
   sorry
 
