@@ -31,8 +31,8 @@ The headline theorems are these.
 
 Supporting these are the attracting fixed point theorem for a map whose derivative has spectrum
 in the open unit disc, a determinant formula of Liouville for the derivative of the flow on an
-open set, and the statement that a smooth map on an open set is a smooth vector field on it as a
-manifold.
+open set, and the statement that a smooth map `f` on an open set `U` is a smooth vector field on
+it as a manifold, whose integral curves and flow are the solutions of `x′ = f(x)` in `U`.
 
 The roadmap builds on Tau Ceti's maximal flow of a vector field on a manifold, its smooth
 dependence on time and initial point, and its hitting time of a transverse hypersurface, which is
@@ -52,13 +52,17 @@ IterativeMethodsForLinearSystems.
 - **Flows.** `TauCeti.flowOf v t x` is the maximal flow, defined on the open set
   `TauCeti.flowDomain v ⊆ ℝ × M` of pairs `(t, x)` with `t` in the maximal interval of the
   integral curve through `x`; off that set its value is a junk value. A point `p` is *periodic*
-  with period `T` when `(T, p) ∈ flowDomain v` and `flowOf v T p = p`; then the maximal interval
-  through `p` is all of `ℝ` (2.3's route) and the *orbit* is `range fun t ↦ flowOf v t p`, a
-  compact set. `T` need not be the least period, and may be `0` or negative where the statement
-  allows it.
+  with period `T` when `(T, p) ∈ flowDomain v` and `flowOf v T p = p`, and its *orbit* is
+  `range fun t ↦ flowOf v t p`. If moreover `v` is `C¹` and `T ≠ 0`, the maximal interval through
+  `p` is all of `ℝ` and the orbit is compact (3.2, step (a)); for `T = 0` every point is periodic,
+  and neither need hold. `T` need not be the least period, and may be `0` or negative where the
+  statement allows it.
 - **Open sets.** For `U : TopologicalSpace.Opens E` and `f : E → E`, the subtype `U` is a manifold
   modelled on `E` with the identity model, and `fieldOn U f` is the vector field `x ↦ f x` on it
-  (2.1). Its flow takes values in `U`; coerced to `E` it solves `x′ = f(x)`.
+  (2.1). For `f` of class `C¹` on `U`, its flow takes values in `U` and, coerced to `E`, solves
+  `x′ = f(x)` on the maximal interval; conversely a solution of `x′ = f(x)` with values in `U` on
+  an open interval through `0` lies in the flow domain and is the flow through its value at `0`
+  there (2.1).
 - **Sections and the Poincaré map.** A section through `p` is the level set `{z | S z = S p}` of a
   function `S : M → ℝ` that is `C¹` at `p` with `mvfderiv I S p (v p) ≠ 0` (transversality).
   `TauCeti.flowHittingTime v S T p z` is the hitting time near `T` of the level of `S` through
@@ -93,7 +97,7 @@ IterativeMethodsForLinearSystems.
 ### 1.1 Stability of a fixed point of a map
 
 Define `IsStableFixedPointOn` and `IsAsymptoticallyStableFixedPointOn` as in the Conventions
-(Teschl, §10.1, p. 284, for maps; the restriction to a set `A` is the form 3.2 and 3.3 need).
+(Teschl, §10.2, p. 284, for maps; the restriction to a set `A` is the form 3.2 and 3.3 need).
 (Definitions.)
 
 ### 1.2 An attracting fixed point
@@ -169,6 +173,74 @@ is `ContDiffAt` at every point.
 
 *Needs:* Mathlib `Bundle.contMDiffAt_section`, `contMDiffAt_iff`, `ContDiffOn.contDiffAt`.
 
+**Integral curves and solutions.** Prove the dictionary between integral curves of `fieldOn U f`
+and solutions of `x′ = f(x)` in `U`, in the form in which periodic solutions are usually given
+(a curve `η : ℝ → E` with Mathlib's `IsIntegralCurveOn η (fun _ ↦ f) J` or
+`IsIntegralCurve η (fun _ ↦ f)`):
+- `isMIntegralCurveOn_fieldOn_iff`: for any `f : E → E`, any `γ : ℝ → U` and any set `J ⊆ ℝ`,
+  `γ` is an integral curve of `fieldOn U f` on `J` exactly when `t ↦ (γ t : E)` is an integral
+  curve of `x′ = f(x)` on `J`;
+- `isIntegralCurveOn_flowOf_fieldOn`: for `f` of class `C¹` on `U` and `p ∈ U`, the flow
+  `t ↦ (flowOf (fieldOn U f) t p : E)` solves `x′ = f(x)` on the maximal interval
+  `{t | (t, p) ∈ flowDomain (fieldOn U f)}`;
+- `flowOf_fieldOn_eq_of_isIntegralCurveOn`: for `f` of class `C¹` on `U`, an open interval `J`
+  (`IsOpen J`, `J.OrdConnected`) with `0 ∈ J`, and `η` with values in `U` on `J` solving
+  `x′ = f(x)` on `J`, every `t ∈ J` satisfies `(t, η 0) ∈ flowDomain (fieldOn U f)` and
+  `flowOf (fieldOn U f) t (η 0) = η t` in `E`;
+- `flowOf_fieldOn_eq_self_of_periodic`: for `f` of class `C¹` on `U` and `η : ℝ → E` with values
+  in `U`, solving `x′ = f(x)` on `ℝ` and `T`-periodic (`Function.Periodic η T`), the point `η 0`
+  of `U` is periodic for `fieldOn U f` with period `T`: `(T, η 0) ∈ flowDomain (fieldOn U f)` and
+  `flowOf (fieldOn U f) T (η 0) = η 0`.
+
+Route (proved here).
+- *The equivalence.* The chart of `U` at every point is the restriction of the identity of `E`
+  (`TopologicalSpace.Opens.chartAt_eq`) and the chart of `ℝ` is the identity, so `γ` written in
+  charts is `t ↦ (γ t : E)`, the set in the derivative within `J` is `J` itself, and the
+  identifications of tangent spaces with model spaces are identities. Hence, at `t ∈ J`, the
+  manifold derivative condition of `IsMIntegralCurveOn` says: `γ` is continuous within `J` at `t`
+  and `t ↦ (γ t : E)` has derivative `f (γ t)` within `J` at `t`
+  (`hasDerivWithinAt_iff_hasFDerivWithinAt`). The inclusion of `U` is an embedding, so continuity
+  of `γ` within `J` is that of `t ↦ (γ t : E)` (`Topology.IsInducing.continuousWithinAt_iff`),
+  which the derivative implies. No openness of `J` is used.
+- *The flow solves the equation.* By `contMDiff_fieldOn_iff`, `fieldOn U f` is `C¹`; Tau Ceti's
+  `TauCeti.isMIntegralCurveOn_flowOf` makes the flow an integral curve on its maximal interval;
+  apply the equivalence.
+- *A solution is the flow.* Fix `t ∈ J`. As `J` is open, `min 0 t − ε₁` and `max 0 t + ε₂` lie in
+  `J` for small `ε₁, ε₂ > 0`, and as `J` is an interval the open interval `(a, b)` between them
+  lies in `J` and contains `0` and `t`. Let `γ : ℝ → U` be `η` on `J` and `η 0` elsewhere. On
+  `(a, b)`, `(γ · : E) = η` solves the equation within `(a, b)` (`HasDerivWithinAt.mono`,
+  `HasDerivWithinAt.congr_of_mem`), so `γ` is an integral curve of `fieldOn U f` there by the
+  equivalence, with `γ 0 = η 0`. `IsMIntegralCurveOn.subset_maximalIntegralCurveInterval` and
+  `TauCeti.mem_flowDomain` give `(t, η 0) ∈ flowDomain`, and
+  `IsMIntegralCurveOn.eqOn_maximalIntegralCurve` with `TauCeti.flowOf_apply` gives
+  `flowOf (fieldOn U f) t (η 0) = γ t = η t`.
+- *Periodic solutions.* Apply the previous statement with `J = ℝ` (`isIntegralCurveOn_univ`) at
+  `t = T`, and use `η T = η 0`.
+
+**Checks.**
+- `U = ∅`: there is no curve `ℝ → U` and no `η` with values in `U` on a set containing `0`, so all
+  four statements hold vacuously.
+- Constant solutions: `f c = 0`, `η ≡ c`: the flow through `c` is constant, defined for all
+  times, and `c` is periodic with every period, as the last statement says.
+- `T = 0`: every `η` is `0`-periodic, and the last statement reduces to `(0, η 0) ∈ flowDomain`
+  and `flowOf (fieldOn U f) 0 (η 0) = η 0` (`TauCeti.mem_flowDomain_zero`, `TauCeti.flowOf_zero`).
+- `J = {t₀}`: both sides of the equivalence hold for every curve, since continuity and a
+  derivative within a one-point set impose nothing.
+- The interval hypothesis is needed: for `U = E = ℝ`, `f = 0`, `J = (−1, 1) ∪ (2, 3)`, and `η = 0`
+  on `(−1, 1)`, `η = 1` on `(2, 3)`, `η` solves the equation on `J`, but the flow through `0` is
+  `0` at `t = 5/2`, not `η (5/2) = 1`.
+- The example of 2.3: `η t = (cos t, sin t)` takes values in `U = ℝ² ∖ {0}`, solves
+  `x′ = f(x)` (there `r = 1`, so `f (η t) = (−sin t, cos t) = η′ t`), and is `2π`-periodic, so
+  `(1, 0)` is periodic with period `2π`.
+
+*Needs:* Mathlib `IsIntegralCurveOn`, `IsIntegralCurve`, `isIntegralCurveOn_univ`,
+`TopologicalSpace.Opens.chartAt_eq`, `hasDerivWithinAt_iff_hasFDerivWithinAt`,
+`Topology.IsInducing.continuousWithinAt_iff`, `HasDerivWithinAt.mono`,
+`HasDerivWithinAt.congr_of_mem`; Tau Ceti `TauCeti.isMIntegralCurveOn_flowOf`,
+`TauCeti.mem_flowDomain`, `TauCeti.flowOf_apply`, `TauCeti.mem_flowDomain_zero`,
+`TauCeti.flowOf_zero`, `IsMIntegralCurveOn.subset_maximalIntegralCurveInterval`,
+`IsMIntegralCurveOn.eqOn_maximalIntegralCurve`.
+
 ### 2.2 The monodromy and the Poincaré map
 
 Define `monodromy`, `poincareMap`, `sectionForm` and `poincareDeriv` as in the Conventions.
@@ -205,8 +277,9 @@ Route (proved here).
   `Matrix.charpoly_fromBlocks_zero₂₁`, `LinearMap.charpoly_toMatrix` and
   `Matrix.det_fromBlocks_zero₂₁` give both identities.
 
-**Checks** (machine-checked by numerical integration and symbolic computation).
-- `r′ = r(1 − r²)`, `θ′ = 1`, that is `f(x, y) = (−y + x(1 − r²), x + y(1 − r²))` on `ℝ²`, with
+**Checks** (recomputed numerically and symbolically).
+- `r′ = r(1 − r²)`, `θ′ = 1`, that is `f(x, y) = (−y + x(1 − r²), x + y(1 − r²))` on `ℝ²`
+  (Teschl's example after Theorem 12.4, p. 318, and after Lemma 12.6, p. 319), with
   `p = (1, 0)` and `T = 2π`: integrating the variational equation numerically gives
   `L = diag(e^(−4π), 1)` to `10⁻¹²`. With `S(x, y) = y`, `ℓ = (0, 1)`, `v p = (0, 1)`, and the
   Poincaré map is `(x, y) ↦ (R(x, y), 0)`, `R` the radius after the angle `2π − atan2(y, x)`; its
@@ -245,7 +318,8 @@ Route (proved here; the cut-off step is what lets the result for globally Lipsch
   Mathlib's `ContDiff.lipschitzWith_of_hasCompactSupport` makes `g` globally Lipschitz. Let
   `ψ = TauCeti.flowOfLipschitz g`.
 - *Same flow near the segment.* `t ↦ (flowOf (fieldOn U f) t p : E)` solves `x′ = f(x) = g(x)` on
-  `uIcc 0 T` (2.1 and `hasDerivAt_comp_flowOf`, `g = f` on `K`), so it is `t ↦ ψ t p` there
+  `uIcc 0 T` (2.1, `isIntegralCurveOn_flowOf_fieldOn`, on the open maximal interval, so with
+  two-sided derivatives; `g = f` on `K`), so it is `t ↦ ψ t p` there
   (`TauCeti.eq_flowOfLipschitz_of_isIntegralCurveOn`). For `z ∈ U` near `p`, the same holds on
   `uIcc 0 T`: `(T, z) ∈ flowDomain` for `z` near `p` (`isOpen_flowDomain` and the compactness of
   `uIcc 0 T`, tube lemma), and the orbit of `z` stays in the open set where `g = f` by continuity of
@@ -270,10 +344,11 @@ Route (proved here; the cut-off step is what lets the result for globally Lipsch
 *Needs:* Tau Ceti `ContDiffOn.exists_contDiff_eventuallyEq_on_isCompact`,
 `TauCeti.flowOfLipschitz`, `TauCeti.hasDerivAt_flowOfLipschitz`,
 `TauCeti.eq_flowOfLipschitz_of_isIntegralCurveOn`, `TauCeti.isOpen_flowDomain`,
-`TauCeti.contMDiffOn_flowOf`, `TauCeti.hasDerivAt_comp_flowOf`; Mathlib
+`TauCeti.contMDiffOn_flowOf`; Mathlib
 `ContDiff.lipschitzWith_of_hasCompactSupport`, `generalized_tube_lemma`,
 `TopologicalSpace.Opens.chartAt_eq`,
-`Filter.EventuallyEq.fderiv_eq`; FlowMatching 1.2; 2.1.
+`Filter.EventuallyEq.fderiv_eq`; FlowMatching 1.2; 2.1 (`contMDiff_fieldOn_iff`,
+`isIntegralCurveOn_flowOf_fieldOn`).
 
 ### Examples
 
@@ -290,7 +365,7 @@ characteristic polynomials and block matrices; FlowMatching 1.2.
 ### 3.1 Orbital stability
 
 Define `IsOrbitallyStable` and `IsAsymptoticallyOrbitallyStable` as in the Conventions (Teschl,
-§12.1, p. 316, where the orbit is required to stay near the periodic orbit; the neighbourhood
+§12.1, p. 315, where the orbit is required to stay near the periodic orbit; the neighbourhood
 filter `𝓝ˢ K` of the set is the formal version of "near"). (Definitions.)
 
 ### 3.2 Orbital stability through the Poincaré map
@@ -437,6 +512,12 @@ class `C¹` on `U`, `0 < T`, `p ∈ U` periodic for `fieldOn U f` with period `T
 asymptotically orbitally stable; if `I > 0` it is not orbitally stable (Teschl, Lemma 12.6,
 p. 319, which states both parts).
 
+A periodic solution given as a curve applies directly: for `η : ℝ → E` with values in `U`,
+`IsIntegralCurve η (fun _ ↦ f)` and `Function.Periodic η T`, put `p = η 0`;
+`flowOf_fieldOn_eq_self_of_periodic` (2.1) gives the hypotheses `hT` and `hper`, and
+`flowOf_fieldOn_eq_of_isIntegralCurveOn` with `J = ℝ` gives `flowOf (fieldOn U f) t p = η t` in
+`E` for every `t`, so `I` is the integral of the trace of `fderiv ℝ f (η t)` over `[0, T]`.
+
 Route (proved here).
 - *The multiplier.* By 2.1 the field is `C¹`. The characteristic polynomial of `L` has degree `2`
   and the root `1` (from 2.3 with the section `S z = λ₀ z`, `λ₀ (f p) ≠ 0`), so it is
@@ -488,11 +569,19 @@ of class `C^n` on `Λ₁`, with `x 0 = p`, `T′ 0 = T`, and, for each `a ∈ Λ
 
 Route (proved here).
 - *Suspension.* On the open set `Ũ = U ×ˢ Λ₀` of `E × Λ`, let `F (x, a) = (f a x, 0)`; it is
-  `C^n` on `Ũ` and, by 2.1, a `C^n` field `fieldOn Ũ F`. Its flow is
-  `(t, (x, a)) ↦ (flowOf (fieldOn U (f a)) t x, a)` (an integral curve of either field on an open
-  interval through `0` gives one of the other, so the maximal intervals contain each other,
-  `IsMIntegralCurveOn.subset_maximalIntegralCurveInterval`, and the curves agree,
-  `IsMIntegralCurveOn.eqOn_maximalIntegralCurve`), so `(p, 0)` is periodic with period `T`.
+  `C^n` on `Ũ` and, by 2.1, a `C^n` field `fieldOn Ũ F`; for `a ∈ Λ₀`, `f a` is `C^n` on `U`.
+  Its flow is `(t, (x, a)) ↦ (flowOf (fieldOn U (f a)) t x, a)`, with the same flow domain, by the
+  dictionary of 2.1 in both directions. Maximal intervals are open intervals containing `0`
+  (`isOpen_maximalIntegralCurveInterval`, `ordConnected_maximalIntegralCurveInterval`,
+  `TauCeti.mem_flowDomain`). On the maximal interval `J` through `x` for `f a`, the curve
+  `t ↦ (flowOf (fieldOn U (f a)) t x, a)`, read in `E × Λ`, solves `y′ = F(y)` with values in `Ũ`
+  (`isIntegralCurveOn_flowOf_fieldOn`), so `flowOf_fieldOn_eq_of_isIntegralCurveOn` for `Ũ` and
+  `F` puts `J` inside the maximal interval through `(x, a)` and identifies the two flows on `J`.
+  Conversely, on the maximal interval `J̃` through `(x, a)` the flow of `fieldOn Ũ F`, read in
+  `E × Λ`, solves `y′ = F(y)`; its second component has derivative `0` on the interval `J̃`, so
+  it is constantly `a` (`Convex.is_const_of_fderivWithin_eq_zero`), and its first component solves
+  `x′ = f a (x)` with values in `U`, so the same theorem for `U` and `f a` puts `J̃` inside `J`.
+  Hence `(p, 0)` is periodic with period `T`.
 - *Return map with parameters.* Take `λ₀` with `λ₀ (f 0 p) ≠ 0` (`SeparatingDual.exists_ne_zero`)
   and `S (x, a) = λ₀ x`; it is transverse at `(p, 0)`. Tau Ceti's hitting time for this field and
   `S` is `C^n` at `(p, 0)` (`contMDiffAt_flowHittingTime`, `contMDiffAt_flowOf_flowHittingTime`),
@@ -512,8 +601,9 @@ Route (proved here).
   near `0`, `x 0 = p`, `T′ 0 = T` (`flowHittingTime_self`), and on a small open `Λ₁` also
   `T′ a > 0` and `f a (x a) ≠ 0` by continuity. The flow of `x a` under `f a` returns to `x a` at
   time `T′ a`, so the maximal integral curve through `x a` is defined on `ℝ` (as in 3.2 (a)),
-  `γ t = flowOf (fieldOn U (f a)) t (x a)` is `T′ a`-periodic, stays in `U` and solves the equation
-  (`hasDerivAt_comp_flowOf`).
+  `γ t = flowOf (fieldOn U (f a)) t (x a)`, coerced to `E`, is `T′ a`-periodic, stays in `U` and
+  solves the equation (2.1, `isIntegralCurveOn_flowOf_fieldOn` on the open interval `ℝ`, so with
+  two-sided derivatives).
 - *`C^n` on a neighbourhood.* The lemmas above give `C^n` at `0`, which for `n = ∞` does not by
   itself give `C^n` on a neighbourhood; the same construction is therefore made at every `a₁`
   near `0`. The hitting time `τ` is `C¹`, so continuous, near `(p, 0)`; at `(x a₁, a₁)` the section
@@ -541,9 +631,10 @@ Route (proved here).
 `ContDiffAt.eventually_apply_eq_iff_implicitFunction`, `SeparatingDual.exists_ne_zero`; Tau Ceti
 `TauCeti.contMDiffAt_flowHittingTime`, `TauCeti.eventuallyEq_flowHittingTime`,
 `TauCeti.contMDiffAt_flowOf_flowHittingTime`, `TauCeti.flowHittingTime_self`,
-`TauCeti.hasDerivAt_comp_flowOf`, `TauCeti.mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff`,
-`IsMIntegralCurveOn.subset_maximalIntegralCurveInterval`,
-`IsMIntegralCurveOn.eqOn_maximalIntegralCurve`; 2.1, 2.3.
+`TauCeti.mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff`, `TauCeti.mem_flowDomain`,
+`isOpen_maximalIntegralCurveInterval`, `ordConnected_maximalIntegralCurveInterval`; Mathlib
+`Convex.is_const_of_fderivWithin_eq_zero`; 2.1 (`contMDiff_fieldOn_iff`,
+`isIntegralCurveOn_flowOf_fieldOn`, `flowOf_fieldOn_eq_of_isIntegralCurveOn`), 2.3.
 
 ### Examples
 
@@ -558,8 +649,9 @@ family as the control where the hypothesis fails.
 
 This roadmap owns: stability and asymptotic stability of a fixed point of a map on a subset, and
 the attracting fixed point theorem under a spectral condition on the derivative (1.1, 1.2); fields
-on open sets as vector fields on manifolds (2.1); the monodromy and the Poincaré map at a periodic
-point and the identity between their characteristic polynomials (2.2, 2.3); Liouville's formula
+on open sets as vector fields on manifolds, and the dictionary between their integral curves and
+flows and the solutions of `x′ = f(x)` in the open set (2.1); the monodromy and the Poincaré map
+at a periodic point and the identity between their characteristic polynomials (2.2, 2.3); Liouville's formula
 for the maximal flow on an open set (2.4); orbital stability of a periodic orbit and its
 characterization through the Poincaré map (3.1–3.3); the Andronov–Witt theorem (3.4); the planar
 divergence criterion (3.5); and persistence of a periodic orbit whose multiplier `1` is simple
@@ -682,19 +774,26 @@ formula for linear fundamental matrices,
   `TopologicalSpace.Opens.chartAt_eq`,
   `isInvertible_mfderiv_extChartAt`; `SeparatingDual.exists_ne_zero` (a nonzero vector has a
   continuous linear form not vanishing on it).
+- Curves: `IsIntegralCurveOn γ v J` (`γ` has derivative `v t (γ t)` within `J` at each `t ∈ J`),
+  `IsIntegralCurve`, `isIntegralCurveOn_univ`; `hasDerivWithinAt_iff_hasFDerivWithinAt`,
+  `HasDerivWithinAt.mono`, `HasDerivWithinAt.congr_of_mem`,
+  `Topology.IsInducing.continuousWithinAt_iff`; `Convex.is_const_of_fderivWithin_eq_zero` (zero
+  derivative on a convex set gives a constant).
 
 ### From Tau Ceti
 
 - `TauCeti/Geometry/Manifold/Flow/Basic.lean`, for `v` with
   `hv : CMDiff n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))`: `TauCeti.flowOf`,
   `TauCeti.flowDomain`, `TauCeti.isOpen_flowDomain`, `TauCeti.contMDiffOn_flowOf`,
-  `TauCeti.contMDiffAt_flowOf_comp`, `TauCeti.hasDerivAt_comp_flowOf`,
-  `TauCeti.isMIntegralCurveOn_flowOf`, `TauCeti.flowOf_add` (the flow law where defined),
-  `TauCeti.mem_flowDomain`.
+  `TauCeti.contMDiffAt_flowOf_comp`, `TauCeti.isMIntegralCurveOn_flowOf` (the flow is an integral
+  curve on its maximal interval), `TauCeti.flowOf_add` (the flow law where defined),
+  `TauCeti.mem_flowDomain`, `TauCeti.flowOf_apply`, `TauCeti.mem_flowDomain_zero`,
+  `TauCeti.flowOf_zero`.
 - `TauCeti/Geometry/Manifold/IntegralCurve/Maximal.lean`:
   `IsMIntegralCurveOn.subset_maximalIntegralCurveInterval` (an integral curve on an open interval
   through `x` lies in the maximal interval) and `IsMIntegralCurveOn.eqOn_maximalIntegralCurve`
-  (and agrees with the maximal curve there).
+  (and agrees with the maximal curve there); `isOpen_maximalIntegralCurveInterval`,
+  `ordConnected_maximalIntegralCurveInterval` (the maximal interval is an open interval).
 - `TauCeti/Geometry/Manifold/IntegralCurve/Flow.lean`:
   `TauCeti.mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff` (`s` is in the maximal
   interval through the point at time `t` exactly when `t + s` is in the one through `x`).
@@ -733,7 +832,7 @@ formula for linear fundamental matrices,
 - Gerald Teschl, *Ordinary Differential Equations and Dynamical Systems*, Graduate Studies in
   Mathematics 140, American Mathematical Society, 2012. Author's preliminary version:
   https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf (§6.4, Lemma 6.9, pp. 196–197;
-  Theorem 10.1, p. 283, and §10.1, p. 284; §12.1–12.2, Lemmas 12.1, 12.2, 12.6, 12.7, Corollaries
+  Theorem 10.1, p. 283, and §10.2, p. 284; §12.1–12.2, Lemmas 12.1, 12.2, 12.6, 12.7, Corollaries
   12.3, 12.5, Theorem 12.4 and (12.11), pp. 315–319).
 - Fabian Immler and Christoph Traut, *The flow of ODEs: formalization of variational equation and
   Poincaré map*, Journal of Automated Reasoning 62 (2019), 215–236,

@@ -26,7 +26,9 @@ The headline theorems are:
 Vector fields are Tau Ceti's sections `v : (x : M) → TangentSpace I x` of a finite-dimensional
 boundaryless manifold, with maximal flow `TauCeti.flowOf` defined on `TauCeti.flowDomain`; an open
 subset `U` of a finite-dimensional real normed space `E` is such a manifold, with the field
-`fieldOn U f`. Hitting times of transverse sections are `TauCeti.flowHittingTime`.
+`fieldOn U f`, whose integral curves are the solutions of `x′ = f(x)` in `U`
+(`isMIntegralCurveOn_fieldOn_iff`, `flowOf_fieldOn_eq_of_isIntegralCurveOn`). Hitting times of
+transverse sections are `TauCeti.flowHittingTime`.
 -/
 
 noncomputable section
@@ -85,6 +87,41 @@ def fieldOn (U : TopologicalSpace.Opens E) (f : E → E) : (x : U) → TangentSp
 theorem contMDiff_fieldOn_iff (U : TopologicalSpace.Opens E) {f : E → E} {n : ℕ∞} :
     CMDiff n (fun y : U ↦ (⟨y, fieldOn U f y⟩ : TangentBundle 𝓘(ℝ, E) U)) ↔
       ContDiffOn ℝ n f U := by
+  sorry
+
+/-- 2.1 A curve in `U` is an integral curve of `fieldOn U f` on a set `J` exactly when, read in
+`E`, it solves `x′ = f(x)` on `J`. -/
+theorem isMIntegralCurveOn_fieldOn_iff (U : TopologicalSpace.Opens E) {f : E → E} {γ : ℝ → U}
+    {J : Set ℝ} :
+    IsMIntegralCurveOn γ (fieldOn U f) J ↔
+      IsIntegralCurveOn (fun t ↦ (γ t : E)) (fun _ ↦ f) J := by
+  sorry
+
+/-- 2.1 For `f` of class `C¹` on `U`, the maximal flow of `fieldOn U f`, read in `E`, solves
+`x′ = f(x)` on the maximal interval. -/
+theorem isIntegralCurveOn_flowOf_fieldOn (U : TopologicalSpace.Opens E) {f : E → E}
+    (hf : ContDiffOn ℝ 1 f U) (p : U) :
+    IsIntegralCurveOn (fun t ↦ ((flowOf (fieldOn U f) t p : U) : E)) (fun _ ↦ f)
+      {t | (t, p) ∈ flowDomain (fieldOn U f)} := by
+  sorry
+
+/-- 2.1 For `f` of class `C¹` on `U`, a solution of `x′ = f(x)` with values in `U` on an open
+interval `J` containing `0` is defined, as the flow of `fieldOn U f` through its value at `0`, on
+all of `J`, and equals that flow there. -/
+theorem flowOf_fieldOn_eq_of_isIntegralCurveOn (U : TopologicalSpace.Opens E) {f : E → E}
+    (hf : ContDiffOn ℝ 1 f U) {η : ℝ → E} {J : Set ℝ} (hJ : IsOpen J) (hJc : J.OrdConnected)
+    (h0 : (0 : ℝ) ∈ J) (hηU : ∀ t ∈ J, η t ∈ U) (hη : IsIntegralCurveOn η (fun _ ↦ f) J) :
+    ∀ t ∈ J, (t, (⟨η 0, hηU 0 h0⟩ : U)) ∈ flowDomain (fieldOn U f) ∧
+      ((flowOf (fieldOn U f) t ⟨η 0, hηU 0 h0⟩ : U) : E) = η t := by
+  sorry
+
+/-- 2.1 A `T`-periodic solution of `x′ = f(x)` on `ℝ` with values in `U` makes its value at `0`
+a periodic point of `fieldOn U f` with period `T`. -/
+theorem flowOf_fieldOn_eq_self_of_periodic (U : TopologicalSpace.Opens E) {f : E → E}
+    (hf : ContDiffOn ℝ 1 f U) {η : ℝ → E} (hηU : ∀ t, η t ∈ U)
+    (hη : IsIntegralCurve η (fun _ ↦ f)) {T : ℝ} (hT : Function.Periodic η T) :
+    (T, (⟨η 0, hηU 0⟩ : U)) ∈ flowDomain (fieldOn U f) ∧
+      flowOf (fieldOn U f) T ⟨η 0, hηU 0⟩ = ⟨η 0, hηU 0⟩ := by
   sorry
 
 end OpenSets
