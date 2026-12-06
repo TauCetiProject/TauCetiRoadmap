@@ -2,6 +2,7 @@ import Mathlib
 import TauCeti.Geometry.Manifold.LocallyFlat.Annulus
 import TauCeti.KnotTheory.Slice.Freedman
 import TauCeti.Geometry.Manifold.Orientation.Basic
+import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 
 /-!
 # Four-dimensional manifolds, intersection forms and elliptic examples: target signatures
@@ -12,13 +13,18 @@ statable there: the two end theorems of Layer 3 on their pinned carriers, namely
 the dimension-four annulus theorem `TauCeti.AnnulusConjecture 3` and Freedman's
 theorem `TauCeti.FreedmanSliceTheorem` that a knot whose knot group has perfect
 commutator subgroup, equivalently with Alexander polynomial one, is topologically
-slice; the smoothness of the explicit projective models (the
+slice; the §3.10 recognition of homotopy four-spheres (a closed simply connected
+topological four-manifold with Euler characteristic two has the integral homology of S⁴, is
+homotopy equivalent to it and is homeomorphic to it) and the four-dimensional topological
+Poincaré conjecture; the smoothness of the explicit projective models (the
 elliptic quartic K3 surface and the Enriques K3 cover) on their punctured affine
 cones, and the absence of fixed points of the Enriques involution on its
 projective common zero set; realization of every finite group presentation
 by a closed connected oriented smooth manifold in every dimension at least
-four; and the existence of a smooth manifold homeomorphic
-but not diffeomorphic to Euclidean four-space.
+four; the existence of a smooth manifold homeomorphic
+but not diffeomorphic to Euclidean four-space; and the §8.4 definition of an exotic
+four-sphere with the two equivalences relating its existence to the failure of Mathlib's
+smooth four-dimensional Poincaré statement `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere`.
 
 Not statable at the pins, and therefore not stated here:
 * Freedman's classification of closed simply connected topological four-manifolds
@@ -137,7 +143,74 @@ theorem enriquesProjectiveInvolution_no_fixed_point
     enriquesProjectiveInvolution p ≠ p := by
   sorry
 
-/-! ## Layer 8: Presentation realization, nonrecognition and exotic four-space -/
+/-! ## Layer 3, §3.10: homotopy four-spheres and the topological Poincaré conjecture -/
+
+section HomotopyFourSphere
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits
+
+/-- A closed simply connected topological four-manifold has finite CW type: by §2.1 it is
+homotopy equivalent to the mapping cone of a map from `S³` to a finite wedge of two-spheres. -/
+theorem finiteCWType_of_simplyConnected (M : Type u) [TopologicalSpace M] [T2Space M]
+    [CompactSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] [SimplyConnectedSpace M] :
+    TauCeti.FiniteCWType M := by
+  sorry
+
+/-- **Homology of a simply connected four-manifold with Euler characteristic two.** A closed
+simply connected topological four-manifold `M` with `χ(M) = 2` has the integral homology of
+`S⁴`: `Hₖ(M; ℤ) = 0` for `k ∉ {0, 4}` and `H₄(M; ℤ) ≅ ℤ`. Here `H₁ = 0` by Hurewicz,
+`H₃ ≅ H¹ = 0` by Poincaré duality and the universal coefficient theorem, `H₂` is free by the
+same two theorems, and its rank is `χ(M) − 2 = 0`. The instance `TauCeti.FiniteCWType M`, which
+`TauCeti.eulerChar` needs, is `finiteCWType_of_simplyConnected`. -/
+theorem homologySphere_of_simplyConnected_of_eulerChar_eq_two (M : Type u)
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] [SimplyConnectedSpace M]
+    [TauCeti.FiniteCWType M] (hχ : TauCeti.eulerChar M = 2) :
+    (∀ k : ℕ, k ≠ 0 → k ≠ 4 →
+      IsZero (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} ℤ) k).obj
+        (ModuleCat.of ℤ (ULift.{u} ℤ))).obj (TopCat.of M))) ∧
+    Nonempty ((((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} ℤ) 4).obj
+        (ModuleCat.of ℤ (ULift.{u} ℤ))).obj (TopCat.of M)) ≅ ModuleCat.of ℤ (ULift.{u} ℤ)) := by
+  sorry
+
+/-- **Homotopy four-sphere recognition.** A closed simply connected topological four-manifold
+with Euler characteristic two is homotopy equivalent to `S⁴`, by the preceding homology
+computation and AlgebraicTopology 8.7's `nonempty_homotopyEquiv_sphere_of_homologySphere`. -/
+theorem nonempty_homotopyEquiv_sphere_four_of_eulerChar_eq_two (M : Type u)
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] [SimplyConnectedSpace M]
+    [TauCeti.FiniteCWType M] (hχ : TauCeti.eulerChar M = 2) :
+    Nonempty (ContinuousMap.HomotopyEquiv M
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1)) := by
+  sorry
+
+/-- **The four-dimensional topological Poincaré conjecture** (Freedman; Freedman–Quinn,
+Corollary 7.1B): a Hausdorff topological four-manifold homotopy equivalent to `S⁴` is
+homeomorphic to it. This is the case `n = 4` of the `proof_wanted`
+`ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere` of Mathlib's
+`Wanted/Geometry/Manifold/PoincareConjecture.lean`. Compactness is a consequence: a connected
+noncompact four-manifold has `H₄ = 0`. -/
+theorem nonempty_homeomorph_sphere_four (M : Type u) [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+    (e : ContinuousMap.HomotopyEquiv M
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1)) :
+    Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1) := by
+  sorry
+
+/-- A closed simply connected topological four-manifold with Euler characteristic two is
+homeomorphic to `S⁴`. -/
+theorem nonempty_homeomorph_sphere_four_of_eulerChar_eq_two (M : Type u)
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] [SimplyConnectedSpace M]
+    [TauCeti.FiniteCWType M] (hχ : TauCeti.eulerChar M = 2) :
+    Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1) := by
+  sorry
+
+end HomotopyFourSphere
+
+/-! ## Layer 8: Presentation realization, nonrecognition, exotic four-space and exotic four-spheres -/
 
 /-- Every finite presentation is realized by the fundamental group of a closed,
 connected, oriented smooth manifold in each dimension at least four
@@ -163,6 +236,50 @@ theorem exoticFourSpace_exists :
         𝓘(ℝ, EuclideanSpace ℝ (Fin 4)) M
         (EuclideanSpace ℝ (Fin 4)) ∞) := by
   sorry
+
+
+/-! ## Layer 8, §8.4: exotic four-spheres and the smooth Poincaré conjecture -/
+
+section ExoticFourSphere
+
+/-- A smooth four-manifold `M` is an **exotic four-sphere** if it is homeomorphic, but not
+diffeomorphic, to the unit sphere `S⁴ ⊆ ℝ⁵` with its standard smooth structure. -/
+@[nolint unusedArguments]
+def IsExoticFourSphere (M : Type*) [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] [IsManifold (𝓡 4) ∞ M] : Prop :=
+  Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1) ∧
+    IsEmpty (M ≃ₘ⟮𝓡 4, 𝓡 4⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1)
+
+/-- The standard four-sphere is not exotic: its identity is a diffeomorphism. -/
+theorem not_isExoticFourSphere_sphere :
+    ¬ IsExoticFourSphere (Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1) := by
+  sorry
+
+/-- **The smooth four-dimensional Poincaré conjecture fails exactly when an exotic four-sphere
+exists.** The smooth conjecture is Mathlib's
+`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere` in dimension four, for every Hausdorff
+type. One direction uses only that a homeomorphism is a homotopy equivalence; the other uses
+`nonempty_homeomorph_sphere_four`. -/
+theorem exists_isExoticFourSphere_iff_not_nonemptyDiffeomorphSphere :
+    (∃ (M : Type) (_ : TopologicalSpace M) (_ : ChartedSpace (EuclideanSpace ℝ (Fin 4)) M)
+      (_ : IsManifold (𝓡 4) ∞ M), IsExoticFourSphere M) ↔
+    ¬ ∀ (M : Type) [TopologicalSpace M] [T2Space M],
+      ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 4 := by
+  sorry
+
+/-- **Smooth recognition form.** An exotic four-sphere exists exactly when some closed simply
+connected smooth four-manifold with Euler characteristic two is not diffeomorphic to `S⁴`. -/
+theorem exists_isExoticFourSphere_iff_exists_eulerChar_eq_two :
+    (∃ (M : Type) (_ : TopologicalSpace M) (_ : ChartedSpace (EuclideanSpace ℝ (Fin 4)) M)
+      (_ : IsManifold (𝓡 4) ∞ M), IsExoticFourSphere M) ↔
+    ∃ (M : Type) (_ : TopologicalSpace M) (_ : ChartedSpace (EuclideanSpace ℝ (Fin 4)) M)
+      (_ : IsManifold (𝓡 4) ∞ M) (_ : T2Space M) (_ : CompactSpace M)
+      (_ : SimplyConnectedSpace M) (_ : TauCeti.FiniteCWType M),
+      TauCeti.eulerChar M = 2 ∧
+        IsEmpty (M ≃ₘ⟮𝓡 4, 𝓡 4⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1) := by
+  sorry
+
+end ExoticFourSphere
 
 end
 
