@@ -293,19 +293,26 @@ Consume Tau Ceti's degree-one Hurewicz isomorphism
 map in degree one is its negative (`HomotopyGroup.hurewiczHom_hom_one_eq_neg_hurewicz₁`); this
 roadmap uses Tau Ceti's sign. Own two extensions. First, the same isomorphism for a
 path-connected space in an arbitrary universe, by the proof of the pinned one. Second, its
-cubical form: compose with `TauCeti.singularCubicalHomologyIso`, so that a loop goes to the class
-of the same path read as a `1`-cube, with no independent sign or map, naturally in based maps.
+cubical form: compose with `TauCeti.singularCubicalHomologyIso`, naturally in based maps, with
+no independent map. A loop then goes to **minus** the class of the same path read as a `1`-cube
+(`TauCeti.HurewiczOne.hurewiczCubicalHomologyAddEquiv_ofMul_of_mk`): the cubical boundary of a
+`1`-cube `c` is `c(0) − c(1)`, while the simplicial boundary of a `1`-simplex `σ` is `σ(1) − σ(0)`,
+and the comparison carries the class of the cube to Stage 8.3's Hurewicz class
+(`GenLoop.singularCubicalHomologyIso_inv_cubicalHurewicz`), the negative of Tau Ceti's.
 The source uses it for `H₁(Ω²Q) ≅ π₃(Q)` in Proposition 5.11, whose Moore-loop form is Tau Ceti's
 `TauCeti.MooreLoopSpace.doubleFirstCubicalHomologyAddEquiv` when `π₂(Q) = 0`. *Needs:* Tau Ceti
 `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv` and `TauCeti.singularCubicalHomologyIso`.
 
 **Checks.**
-- `S¹`: `π₁ = ℤ = H₁`, and the cubical image of the standard loop is the `1`-cube
-  `t ↦ e^{2πit}`, a cycle generating `H^□_1(S¹)`; a transport through Stage 8.3's map would send
-  the loop to the negative of that generator.
-- On `0`-chains Tau Ceti's comparison sends a point to the same point and on the model `1`-cube
-  the image of the identity `1`-simplex is the identity `1`-cube, so a path and its cube agree
-  in `H₁`, with no sign.
+- `S¹`: `π₁ = ℤ = H₁`, and the `1`-cube `t ↦ e^{2πit}` is a cycle generating `H^□_1(S¹)`. The
+  comparison carries its class to minus the fundamental class of `S¹`
+  (`TauCeti.singularCubicalHomologyIso_inv_cubicalHurewicz_circleGenLoop`), so the cubical
+  Hurewicz isomorphism sends the standard loop to minus that generator; a transport through Stage
+  8.3's map would send it to the generator itself.
+- Over the model `1`-cube the two boundaries differ by a sign, `∂c = c(0) − c(1)` and
+  `∂σ = σ(1) − σ(0)`, so a path and its cube have opposite classes in `H₁` under the comparison,
+  and the cubical Hurewicz homomorphism on `π₁` is minus the cubical Hurewicz isomorphism
+  (`HomotopyGroup.cubicalHurewiczHom_zero_eq_neg_hurewiczCubicalHomologyAddEquiv`).
 - `S¹ ∨ S¹`: `π₁` is free on `a, b`, `H₁ = ℤ²`, and the commutator `aba⁻¹b⁻¹` is nullhomologous
   but not nullhomotopic. Its singular `1`-simplex is homologous to `a + b − a − b = 0` by the
   relations `σ_{fg} ∼ σ_f + σ_g` and `σ_{f̄} ∼ −σ_f` of the proof of Hatcher's Theorem 2A.1
