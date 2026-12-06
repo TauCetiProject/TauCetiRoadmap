@@ -1228,6 +1228,19 @@ Layers 0, 2, 3, and 6; finite ray reciprocity; the supplied Fitting, transpose, 
 
 ### 9.0 Rational ordinary towers and their specialization maps
 
+The form modules use ModularForms §8.0's arithmetic rational structure, hence
+Y_μ(Np^r) and its compactification X_(K₁(Np^r)) for their characteristic-zero
+Hodge sections and canonical Tate expansions. Use the integral normal models
+and rigidifying descent of ModularCurvesPartII at bad level; no μ_(p^r)-embedding
+moduli interpretation is imposed there. The modular-symbol modules retain the
+discrete Γ₁(Np^r) quotient. Compare them analytically in the common τ coordinate,
+with dt/t=2πi du, and specify the multiplicative canonical model for the tower's
+étale realization. Source formulas written for point-model Jacobians must pass
+through ModularCurvesPartII §§9.1–9.2, 17.2's explicit Hecke and inverse-diamond
+comparison; neither Galois action nor trace map is identified by the common
+complex quotient alone.
+
+
 For `p≥5`, a tame integer `N≥1` prime to p and the integral coefficient ring O, form the ordinary projectors on the full and cuspidal finite-level modular-form lattices at `Γ₁(Np^r)`, using the limit of powers `U_p^{n!}`. Construct the full ordinary algebra H, its cuspidal quotient h, and the inverse limits of the full/cuspidal form modules and of relative/absolute modular-symbol modules. These are modules built from ModularForms Layers 0–8 and the actual modular curves of ModularCurves; their inverse diamonds and trace maps are part of the construction. Prove `rationalOrdinaryControl`: the ordinary modules are finite over the weight algebra, the ordinary relative/absolute homology limits are finite free, and quotient by the weight-and-level relation `ω_{k,r}` gives the finite-level ordinary weight-k module for every admissible integral arithmetic weight `k≥2`, with its finite character and parity retained. The API includes all specialization maps, control of full-to-cuspidal and boundary maps, trace/Hecke compatibility and q-expansion compatibility. (Sharifi AWS, Theorems 4.2.5, 4.2.7 and 4.2.13, pp. 43–45.)
 
 Construct the normalized full ordinary Eisenstein family on each even nonexceptional branch, with `a₁=1`, eigenvalues and constant term as in §9.1. Prove that the finite-weight specializations have those exact q-expansions and constant terms, using §5.0's canonical p-adic L-function. This supplies the actual family used by the full-form pairing; it does not identify the Eisenstein localization with a residually irreducible one. For the trace-limit étale realization, construct the Galois action on the same tower cohomology, compare its trace maps with the modular-symbol control maps, and then prove the ordinary filtration and rank assertions of §9.2. (Sharifi AWS, Theorems 4.2.9 and 4.2.13–4.2.15, pp. 44–46.)

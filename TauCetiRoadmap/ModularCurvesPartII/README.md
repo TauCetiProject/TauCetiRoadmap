@@ -24,12 +24,12 @@ These conventions apply throughout. The letters Z, Q, C and H in formulas denote
 
 **Frames and actions.** A full frame is a column `F=(P,Q)ᵗ`, standardly
 `F_τ=(τ/N,1/N)ᵗ`. Classical left multiplication is `γF=(aP+bQ,cP+dQ)ᵗ`.
-The finite-level right action corresponding to adelic right translation is
+The finite-level right action corresponding to matrix-labelled right translation is
 `F·g=adj(g)F=(dP−bQ,−cP+aQ)ᵗ`; it composes on the right because adjugation
 reverses products. Both actions raise the pairing to `det(g)`.
 For `γ∈SL₂(ℤ)`, classical left multiplication has period `γτ` and fibre map
-`z↦z/(cτ+d)`; adelic right multiplication has period `γ⁻¹τ` and fibre map
-`z↦z/(a−cτ)`. For full GL₂ the right action includes the determinant factor.
+`z↦z/(cτ+d)`; matrix-labelled right multiplication has period `γ⁻¹τ` and fibre map
+`z↦z/(a−cτ)`. For GL₂, adj(g)=det(g)g⁻¹.
 The point projection retains Q, the cyclic projection retains `⟨Q⟩`, and the
 multiplicative projection inverts `⟨Q⟩→μ_N`, `R↦e_N(P,R)`, giving
 `α(e_N(P,Q))=Q`. Their right stabilizers are respectively `a=1,c=0`, `c=0`
@@ -46,7 +46,10 @@ finite reductions with `levelGamma1` and `levelGamma1Mu`, respectively; the comp
 symbols `Γ₁(N)` and `Γ₁^μ(N)` in those moduli descriptions refer to these two subgroups.
 Under the specified moduli and complex comparisons, classical point-marked `Y₁(N)`
 corresponds to `K₁^{pt}(N)`, not conventional `K₁(N)`; the latter corresponds to
-ModularCurves §5.1a's `Y_μ(N)` after inverting `N`. The discrete `Γ₁(N)⊂SL₂(ℤ)` is the
+ModularCurves §5.1a's `Y_μ(N)` after inverting `N`.
+Write X_μ(N) for the normal proper compactification X_H of §5.17 at H=K₁(N),
+restricted to ℤ[1/N] when using its multiplicative moduli interpretation. Its open
+is Y_μ(N). X₁(N) continues to mean the point-marked compactification. The discrete `Γ₁(N)⊂SL₂(ℤ)` is the
 common inverse image of the two finite subgroups, and its notation is unchanged.
 
 **Weil pairing.** The pairing is Tau Ceti's `e_N(S,T)=τ_S^*g_T/g_T` (Silverman III.8). On `ℂ/(ℤ+ℤτ)` with `τ∈ℍ`, `e_N(τ/N,1/N)=ζ_N=e^{2πi/N}` and `e_N(1/N,τ/N)=ζ_N⁻¹`. The open uniformization of a fixed-pairing curve is `Γ(N) \ ℍ → Y(N,ζ_N)`, `τ↦(ℂ/Λ_τ,(τ/N,1/N)ᵗ)`. Complex conjugation inverts pairing values.
@@ -273,18 +276,9 @@ The theorem is `invariantDifferentialsAndPeriods`.
 
 ([NIST DLMF](https://dlmf.nist.gov/23.2), (23.2.11)–(23.2.17); its generators are half-periods, so η here is twice its quasi-period and the Legendre determinant is 2πi.)
 
-**Elliptic pairing and outgoing compatibility.** Use ModularCurves §2.5's
-scheme pairing and its comparison with the existing equation-normalized elliptic
-Weil pairing. At `(τ/n,1/n)ᵗ` its value is ζ_n. AbelianSchemesAndArithmeticModuli
-A3.5–A3.7 must prove that its general pairing specializes to this fixed pairing
-through the canonical positive principal polarization, with the same arguments.
-That is an outgoing compatibility requirement on the abelian and PEL suppliers;
-no general abelian-variety pairing or Tate-realization theorem is a prerequisite
-of the elliptic constructions or comparisons here.
-
 ### 1.5 The analytic Weil-pairing comparison
 
-Fix `Λ=Zω₁+Zω₂` with `Im(ω₂/ω₁)>0` and `N≥1`. With the Tau Ceti pairing `e_N(S,T)=τ_S^*g_T/g_T` of Silverman III.8, where `g_T` has divisor `[N]^*(T)−[N]^*(O)` and `τ_S` is translation `X↦X+S`, `e_N((aω₁+bω₂)/N,(cω₁+dω₂)/N)=exp(−2πi(ad−bc)/N)`. This is the imported algebraic Weil pairing evaluated on the corresponding torsion sections, and is compatible with homotheties, isogenies and their duals, and change of level. In particular on `Λ_τ=Z+Zτ` the standard ordered frame `(τ/N,1/N)ᵗ` has pairing `ζ_N=exp(2πi/N)`. The identity `e_N(τ/N,1/N)=ζ_N` calibrates the same pairing convention.
+Fix `Λ=Zω₁+Zω₂` with `Im(ω₂/ω₁)>0` and `N≥1`. With the Tau Ceti pairing `e_N(S,T)=τ_S^*g_T/g_T` of Silverman III.8, where `g_T` has divisor `[N]^*(T)−[N]^*(O)` and `τ_S` is translation `X↦X+S`, `e_N((aω₁+bω₂)/N,(cω₁+dω₂)/N)=exp(−2πi(ad−bc)/N)`. This is the imported algebraic Weil pairing evaluated on the corresponding torsion sections, and is compatible with homotheties, isogenies and their duals, and change of level. In particular on `Λ_τ=Z+Zτ` the standard ordered frame `(τ/N,1/N)ᵗ` has pairing `ζ_N=exp(2πi/N)`. The identity e_N(τ/N,1/N)=ζ_N is the value proved independently by the theta product in ModularForms §10D; prove agreement of both calculations for the same equation pairing.
 
 The displayed coefficients are integers interpreted modulo N.
 
@@ -885,15 +879,14 @@ An open level subgroup is an open subgroup H of `GL₂(Ẑ)`. Its level is the l
 
 `n≥1` with `Γ(n)⊂H`; the nonsplit Cartan needs `ℓ` odd and `ε` a nonsquare, or `ℓ=2`.
 
-The subgroup entry conditions refer to the adelic right action throughout. Classical left multiplication on the frame is a different action. When using a source with a different action, verify its quotient statement against these explicit stabilizers rather than identifying left and right matrix labels.
+The subgroup entry conditions refer to the matrix-labelled right action throughout. Classical left multiplication on the frame is a different action. When using a source with a different action, verify its quotient statement against these explicit stabilizers rather than identifying left and right matrix labels.
 
 Establish this as follows. Define each standard level by entry conditions in `GL₂(ℤ/n)`; closure under products and inverses follows from the `2×2` product and adjugate formulas. Define `C_s⁺(ℓ)` as the stabilizer of the unordered coordinate lines, equivalently the normalizer of the split Cartan algebra. For odd `ℓ` this is the normalizer of `C_s(ℓ)`; at `ℓ=2` it has order 2 and is strictly smaller than the normalizer `GL₂(𝔽₂)` of `C_s(2)={I}`. Define `C_ns⁺(ℓ)` as the normalizer of `C_ns(ℓ)`; at `ℓ=2` the order-3 Cartan has normalizer `GL₂(𝔽₂)`. Each Cartan has index 2 in its chosen plus subgroup. Compute orders from `|GL₂(𝔽_ℓ)|=(ℓ²−1)(ℓ²−ℓ)`: `|Γ₀(ℓ)‾|=ℓ(ℓ−1)²`, `|C_s(ℓ)|=(ℓ−1)²`, `|C_ns(ℓ)|=ℓ²−1`, and for general N the indices `[GL₂:Γ₀(N)]=ψ(N)=N∏_{p|N}(1+1/p)` and `[GL₂:Γ₁(N)]=φ(N)ψ(N)`. The projective index is the index when `−I∈H̄` and half the index otherwise; `−I∉Γ₁(N)‾` and `−I∉Γ(N)‾` for `N≥3`.
 
 **Compact-level dictionary.** The inverse images in `GL₂(Ẑ)` of `levelGamma1 N` and
 `levelGamma1Mu N` are `K₁^{pt}(N)` and conventional `K₁(N)`, respectively. Reuse these
 finite stabilizers and the compact-open subgroup API of AdelicAlgebraicGroups §5.2;
-for conventional `K₁` this is the implemented finite-adelic `level1`. No additional
-compact subgroup construction is needed. Both inverse images in `SL₂(ℤ)` are the
+for conventional K₁ it is the subgroup with c=0,d=1 of AdelicAlgebraicGroups §5.2. This is an equality of subgroup definitions. Both inverse images in `SL₂(ℤ)` are the
 usual discrete `Γ₁(N)`, which does not distinguish their rational moduli problems.
 For `N` invertible on the base and a full frame, define the multiplicative marking by
 
@@ -1065,7 +1058,7 @@ The public interface should expose:
 Over H take the genus-one Siegel family of AbelianSchemesAndArithmeticModuli A5.8, `T=SiegelFamily 1=(C×H)/Z²`, with fibre `C/(Z+Zτ)` over `τ`, its identity and holomorphic structure; there `SL₂(Z)=Sp₂(Z)` acts by `τ↦(aτ+b)/(cτ+d)` with fibre map `z↦(cτ+d)⁻¹z` in A5.8's column convention. This subsection equips it with the standard column frame `F_τ=(P,Q)ᵗ=(τ/N,1/N)ᵗ`,
 with Tau Ceti pairing `e_N(P,Q)=ζ_N`. For `γ=[[a,b],[c,d]]∈SL₂(ℤ)`, ordinary
 classical left multiplication gives `γF_τ=((aτ+b)/N,(cτ+d)/N)ᵗ`, carried to
-`F_(γτ)` by `z↦z/(cτ+d)`. The adelic right action is
+`F_(γτ)` by `z↦z/(cτ+d)`. The matrix-labelled right action is
 `F_τ·γ=adj(γ)F_τ=((dτ−b)/N,(a−cτ)/N)ᵗ`, carried to `F_(γ⁻¹τ)`
 by `z↦z/(a−cτ)`. For general finite invertible matrices use adjugation, not inversion.
 
@@ -1080,13 +1073,13 @@ The public interface should expose:
 - `markedTorusFamily`: The genus-one Siegel family `SiegelFamily 1` over H with its identity, carrying the modular marking.
 - `markedTorusFamily_level`: The standard column frame `(τ/N,1/N)ᵗ`.
 - `markedTorusFamily_pullback`: A holomorphic map `S→H` pulls back T and its frame.
-- `markedTorusFamily_changeMarking`: Classical left γ has base map `γτ` and multiplier `(cτ+d)⁻¹`; adelic right γ has base map `γ⁻¹τ` and multiplier `(a−cτ)⁻¹`.
+- `markedTorusFamily_changeMarking`: Classical left γ has base map `γτ` and multiplier `(cτ+d)⁻¹`; matrix-labelled right γ has base map `γ⁻¹τ` and multiplier `(a−cτ)⁻¹`.
 - `markedTorusFamily_weilPairing`: `e_N(P,Q)=ζ_N` for the Tau Ceti pairing and `τ∈H`.
 
 **Checks.**
 
 - Classical left T sends the frame to `((τ+1)/N,1/N)ᵗ` and the period to `τ+1`;
-  adelic right T sends it to `((τ−1)/N,1/N)ᵗ` and the period to `τ−1`.
+  matrix-labelled right T sends it to `((τ−1)/N,1/N)ᵗ` and the period to `τ−1`.
 - Classical left `S=[[0,−1],[1,0]]` gives `(-Q,P)ᵗ`; its fibre map is `z↦z/τ`.
   Right S gives `(Q,-P)ᵗ` with fibre map `z↦−z/τ`. Both preserve the pairing.
 - At `N=1` both sections are the identity; the family remains nontrivial.
@@ -1104,7 +1097,7 @@ The public interface should expose:
 The marked torus family induces the full-level comparison from the analytic quotient of H by `Γ(N)` to `Y(N,ζ_N)^an` through the standard frame `u(τ)=(E_τ,(τ/N,1/N)ᵗ)`, the point comparison from the quotient by `Γ₁(N)` to `Y₁(N)^an` through `(E_τ,1/N)`, and the cyclic comparison from the quotient by `Γ₀(N)` to `Y₀(N)^an` through `(E_τ,⟨1/N⟩)`. The full frame has pairing `ζ_N`. Interpret full level as fine for `N≥3` and point level as fine for `N≥4`; at smaller levels and for `Γ₀` use the coarse quotient with its stabilizer charts. Strict full ordered level is the disjoint union of `φ(N)` pairing components over C, with one quotient for each primitive pairing value. These isomorphisms identify the corresponding local families on rigidified charts.
 
 Classical left γ has the usual period `γτ` and fibre map `z↦z/(cτ+d)`.
-The adelic right action uses `adj(γ)` and hence period `γ⁻¹τ` with multiplier
+The matrix-labelled right action uses `adj(γ)` and hence period `γ⁻¹τ` with multiplier
 `(a−cτ)⁻¹`. Both statements are identities of marked families as in §3.13.
 
 Fix `v₁(τ)=(E_τ,1/N)` and `v₀(τ)=(E_τ,⟨1/N⟩)`. For `f₁` retaining Q and
@@ -1112,8 +1105,11 @@ Fix `v₁(τ)=(E_τ,1/N)` and `v₀(τ)=(E_τ,⟨1/N⟩)`. For `f₁` retaining 
 of moduli maps on the same elliptic curve, period and differential. Level division
 also has identity period map. Section 4.5 treats every pairing component.
 
-**Multiplicative uniformization.** For `N≥4`, consume the comparison of ModularForms
-§10D to identify the imported `Y_μ(N)` with `Γ₁(N)\ℍ` through
+**Multiplicative uniformization.** For N≥4, descend the full-level analytic
+comparison and its local families by §3.8's multiplicative stabilizer, using
+§3.9's quotient and the finite analytic quotient theorem. This identifies
+Y_μ(N)^an with Γ₁(N)\ℍ. Compare its complex-point map and du with the
+explicit map of ModularForms §10D,
 
 ```text
 u_μ(τ) = (E_τ, α_τ),     α_τ(exp(2πi/N)) = 1/N.
@@ -1138,6 +1134,9 @@ The theorem is `openLevelUniformization`.
 - Every local inverse preserves the analytic structure sheaf.
 - At `N=5`, classical left T sends `(2i/5,1/5)ᵗ` to `((2i+1)/5,1/5)ᵗ`;
   right T gives `((2i−1)/5,1/5)ᵗ`. The two labels must not be conflated.
+- Retaining P instead of Q on F_τ gives the point v₁(−1/τ) through z↦z/τ.
+  The frame (−τ/N,1/N)ᵗ=F_τ·diag(1,−1) has the same point and marking
+  α_τ∘[−1]; its marked family sign is detected on odd Hodge powers.
 - At `τ=2i`, the full frame is `(2i/N,1/N)ᵗ`. Its point and multiplicative projections
   give `1/N` on `E_(2i)`, at the same period and with differential multiplier one.
 
@@ -1271,13 +1270,14 @@ Establish this as follows. Compare the generalized curve’s dualizing line to i
 
 ([Conrad, generalized elliptic curves](https://math.stanford.edu/~conrad/papers/kmpaper.pdf), §4.4, pp.42–43; §4.5 Example 4.5.3, p.48; [Česnavičius, modular description](https://arxiv.org/pdf/1511.07475v2), Theorem 5.13, pp.60–62; Theorem 6.7, pp.64–65.)
 
+### 4.5 Level maps and diamond operators
+
 **Balanced-level interface.** Use ModularCurves §4.2's `(C,Q,P̄)` with
 `β_C(P̄)(R)=e_N(P,R)` and determinant e_N(P,Q). The full-to-balanced map
 is `(P,Q)↦(⟨Q⟩,Q,P mod Q)`. After inverting N, the balanced-to-multiplicative
-map inverts β_C(P̄), retaining the same E, τ and differential. No minus is
-inserted into the quotient generator.
+map inverts β_C(P̄), retaining the same E, τ and differential. This uses ModularCurves §§4.2, 6.2 items 2 and 8.
 
-### 4.5 Level maps and diamond operators
+
 
 The open comparisons commute with division of levels, retaining Q, taking the
 multiplicative marking and retaining `⟨Q⟩`. With `u(τ)=(E_τ,(τ/N,1/N)ᵗ)`,
@@ -1286,7 +1286,7 @@ A right label `g=[[a,b],[0,d]]` acts by `(P,Q)ᵗ↦(dP−bQ,aQ)ᵗ`, changes th
 by `det(g)=ad`, acts on the point by a and on α by precomposition with `d⁻¹`.
 Classical left determinant-one labels therefore give the geometric diamond indexed
 by their lower-right entry d on both point and multiplicative markings.
-Quotient-isogeny correspondences retain their actual lattice quotients separately.
+The cyclic isogeny with kernel ⟨1/N⟩ agrees with E_τ→E_τ/⟨1/N⟩=ℂ/((1/N)ℤ+τℤ), induced by the identity of ℂ.
 
 For `r∈(ℤ/N)ˣ`, put `D_r=diag(r,1)` and
 `u_r=u·D_r=(E_τ,(τ/N,r/N)ᵗ)`, of pairing `ζ_N^r`.
@@ -1654,7 +1654,7 @@ H open; n with `Γ(n)⊂H`.
 
 Statement (c) uses the `GL₂(ℤ/n)`-torsor `Y(n)[1/n]→Ell_{ℤ[1/n]}` and the full-level formal cusp charts ⊔Spec `ℤ[ζ_n][[q^{1/n}]]` of `𝒳_{Γ(n)}` over the Tate chart of `X(1)`.
 
-Establish this as follows. (a) Finiteness is by construction; surjectivity because `X(1)` is irreducible ([§3.11](#311-the-compactified-coarse-j-line)); `X(1)` is regular of dimension two and `𝒳_H` normal of dimension two, hence Cohen–Macaulay, so the finite map is flat (Stacks 00R4; EGA `IV₂` 6.1.5 as cited by Česnavičius); its rank is read on the elliptic locus over `ℤ[1/n]`. (b) Normality is inherited from `Y_H[1/n]` by relative normalization; properness and flatness over `ℤ` come from `X(1)` through (a). (c) On the elliptic open, `Y(n)[1/n]→Ell_{ℤ[1/n]}` is a `GL₂(ℤ/n)`-torsor ([§3.9](#39-level-h-structures-away-from-the-level)), so `Y_H[1/n]=[Y(n)[1/n]/H̄]` is finite étale over `Ell_{ℤ[1/n]}`, hence smooth over `ℤ[1/n]`. Along the cusps, `𝒳_H×_{X(1)}Spf ℤ[1/n][[q]]` is the normalization of `ℤ[1/n][[q]]` in the level-H structures on the Tate curve over `ℤ[1/n]((q))` (normalization commutes with this base change because `ℤ[[q]]` is excellent, Conrad Lemma 4.1.6), i.e. the `H̄`-invariants of the full-level chart, a finite product of copies of `ℤ[1/n,ζ_n][[q^{1/n}]]` (§4.1; Conrad (4.2.1)); the stabiliser of a factor acts on `ζ_n` through a free Galois action and on `q^{1/n}` by n-th roots of unity, so its invariants are power series rings over rings finite étale over `ℤ[1/n]`, and `𝒳_H` is smooth over `ℤ[1/n]` along the cusps (Česnavičius §4.1.2 cites Deligne–Rapoport IV.6.7). The whole quotient stack `[X(n)/H̄]` is not used: at the cusp `∞` of `X(p)` the p-gon with level structure `(ζ_p,(1,1))` is fixed, up to the unipotent element `[[1,k],[0,1]]∈Γ₀(p)‾`, by each rotation, which contracts to the identity of the 1-gon (compare Česnavičius §1.2, p.2). (d) Normalization functoriality gives the finite map; miracle flatness at regular points of the target; the degree is computed on `Y_{H′}[1/n]→Y_H[1/n]`. (e) A Deligne–Mumford stack with trivial geometric automorphism groups and quasi-compact separated diagonal is an algebraic space (Česnavičius Lemma 3.2.2(a)); it is quasi-finite and separated over `ℙ¹_ℤ` through the coarse j-map, hence a quasi-projective scheme (Lemma 4.1.3 and Remark 4.1.4).
+Establish this as follows. (a) Finiteness is by construction; surjectivity because `X(1)` is irreducible ([§3.11](#311-the-compactified-coarse-j-line)); `X(1)` is regular of dimension two and `𝒳_H` normal of dimension two, hence Cohen–Macaulay, so the finite map is flat (Stacks 00R4; EGA `IV₂` 6.1.5 as cited by Česnavičius); its rank is read on the elliptic locus over `ℤ[1/n]`. (b) Normality is inherited from `Y_H[1/n]` by relative normalization; properness and flatness over `ℤ` come from `X(1)` through (a). (c) On the elliptic open, `Y(n)[1/n]→Ell_{ℤ[1/n]}` is a `GL₂(ℤ/n)`-torsor ([§3.9](#39-level-h-structures-away-from-the-level)), so `Y_H[1/n]=[Y(n)[1/n]/H̄]` is finite étale over `Ell_{ℤ[1/n]}`, hence smooth over `ℤ[1/n]`. Along the cusps, `𝒳_H×_{X(1)}Spf ℤ[1/n][[q]]` is the normalization of `ℤ[1/n][[q]]` in the level-H structures on the Tate curve over `ℤ[1/n]((q))` (normalization commutes with this base change because `ℤ[[q]]` is excellent, Conrad Lemma 4.1.6), i.e. the `H̄`-invariants of the full-level chart, a finite product of copies of `ℤ[1/n,ζ_n][[q^{1/n}]]` (§4.1; Conrad (4.2.1)); the stabiliser of a factor acts on `ζ_n` through a free Galois action and on `q^{1/n}` by n-th roots of unity, so its invariants are power series rings over rings finite étale over `ℤ[1/n]`, and `𝒳_H` is smooth over `ℤ[1/n]` along the cusps (Česnavičius §4.1.2 cites Deligne–Rapoport IV.6.7). The whole quotient stack `[X(n)/H̄]` is not used: at the cusp `∞` of `X(p)` the p-gon with level structure `((1,1),ζ_p)ᵗ` is fixed, up to the right label [[1,−k],[0,1]]∈Γ₀(p)‾, by each rotation, which contracts to the identity of the 1-gon (compare Česnavičius §1.2, p.2). (d) Normalization functoriality gives the finite map; miracle flatness at regular points of the target; the degree is computed on `Y_{H′}[1/n]→Y_H[1/n]`. (e) A Deligne–Mumford stack with trivial geometric automorphism groups and quasi-compact separated diagonal is an algebraic space (Česnavičius Lemma 3.2.2(a)); it is quasi-finite and separated over `ℙ¹_ℤ` through the coarse j-map, hence a quasi-projective scheme (Lemma 4.1.3 and Remark 4.1.4).
 
 **Checks.**
 
@@ -1726,7 +1726,7 @@ Establish this as follows. For full level the fibre of `𝒳_{Γ(n)}→X(1)` ove
 
 ### 5.12 The cyclotomic structure of `X_H`
 
-Let H be an open level subgroup, n with `Γ(n)⊂H`, `D_H=det(H̄)⊂(ℤ/n)^×`, and `O_H` the ring of integers of the subfield `ℚ(ζ_n)^{D_H}` fixed by `{σ_d : d∈D_H}`, `σ_d(ζ)=ζ^d`. The Weil pairing gives a morphism `det:Y_H[1/n]→Spec O_H[1/n]`, sending `(E,φH̄)` to the `D_H`-orbit of `e_n(φ(e₁),φ(e₂))`, well defined because `e_n((P,Q)g)=e_n(P,Q)^{det g}`; it extends uniquely to a morphism `X_H→Spec O_H`, proper and flat. For `H′⊂H` the level map `X_{H′}→X_H` lies over `Spec O_{H′}→Spec O_H`; for g normalising `H̄` the automorphism of `X_H` induced by g lies over `σ_{det g}`. For `H=Γ(N)` this is the morphism `X(N)→Spec ℤ[ζ_N]` extending the Weil pairing. Whether the fibres of `X_H→Spec O_H` are geometrically connected is not part of this construction (§4.10 and Layer 8).
+Let H be an open level subgroup, n with `Γ(n)⊂H`, `D_H=det(H̄)⊂(ℤ/n)^×`, and `O_H` the ring of integers of the subfield `ℚ(ζ_n)^{D_H}` fixed by `{σ_d : d∈D_H}`, `σ_d(ζ)=ζ^d`. The Weil pairing gives a morphism `det:Y_H[1/n]→Spec O_H[1/n]`, sending `(E,φH̄)` to the `D_H`-orbit of `e_n(φ(e₁),φ(e₂))`, well defined because `e_n((P,Q)ᵗ·g)=e_n(P,Q)^{det g}`; it extends uniquely to a morphism `X_H→Spec O_H`, proper and flat. For `H′⊂H` the level map `X_{H′}→X_H` lies over `Spec O_{H′}→Spec O_H`; for g normalising `H̄` the automorphism of `X_H` induced by g lies over `σ_{det g}`. For `H=Γ(N)` this is the morphism `X(N)→Spec ℤ[ζ_N]` extending the Weil pairing. Whether the fibres of `X_H→Spec O_H` are geometrically connected is not part of this construction (§4.10 and Layer 8).
 
 H open; n with `Γ(n)⊂H`.
 
@@ -1821,13 +1821,13 @@ The public interface should expose:
 
 ### 5.15 Level maps between coarse curves
 
-For open level subgroups `H′⊂H` the finite morphism `𝒳_{H′}→𝒳_H` induces `f_{H′,H}:X_{H′}→X_H` over `ℙ¹_ℤ`, finite and surjective of degree `[±H:±H′]`, with `f_{H,H}=id` and `f_{H′,H}∘f_{H″,H′}=f_{H″,H}`. For `g∈GL₂(Ẑ)`, conjugation gives `c_g:X_H≅X_{g⁻¹Hg}`. The normaliser `N(H̄)` of `H̄` in `GL₂(ℤ/n)` acts on `X_H` on the right through `N(H̄)/±H̄`, by `(E,φH̄)↦(E,φgH̄)` on `Y_H[1/n]` extended by normalization; on `X₁(N)` the element [[d,0],[0,1]] acts as the diamond operator `P↦dP` and `−I` acts trivially. These maps are compatible with the cyclotomic structures, send the cusp of a double coset `⟨±u⟩g H̄′` to that of `⟨±u⟩g H̄`, and multiply widths by the local degree. Over `ℤ[1/n]` each `f_{H′,H}` is finite flat between smooth curves; over `ℤ` it is flat at every point of `X_{H′}` over which `X_H` is regular. A coarse map is not a substitute for a stack correspondence: Hecke correspondences are Layer 9, Layer 10's.
+For open level subgroups `H′⊂H` the finite morphism `𝒳_{H′}→𝒳_H` induces `f_{H′,H}:X_{H′}→X_H` over `ℙ¹_ℤ`, finite and surjective of degree `[±H:±H′]`, with `f_{H,H}=id` and `f_{H′,H}∘f_{H″,H′}=f_{H″,H}`. For `g∈GL₂(Ẑ)`, conjugation gives `c_g:X_H≅X_{g⁻¹Hg}`. The normaliser `N(H̄)` of `H̄` in `GL₂(ℤ/n)` acts on `X_H` on the right through `N(H̄)/±H̄`, by `(E,φH̄)↦(E,φgH̄)` on `Y_H[1/n]` extended by normalization; on `X₁(N)` the element [[d,0],[0,1]] acts as the diamond Q↦dQ on the retained full-frame generator and `−I` acts trivially. These maps are compatible with the cyclotomic structures, send the cusp of a double coset `⟨±u⟩g H̄′` to that of `⟨±u⟩g H̄`, and multiply widths by the local degree. Over `ℤ[1/n]` each `f_{H′,H}` is finite flat between smooth curves; over `ℤ` it is flat at every point of `X_{H′}` over which `X_H` is regular. A coarse map is not a substitute for a stack correspondence: Hecke correspondences are Layer 9, Layer 10's.
 
 `H′⊂H` open; n with `Γ(n)⊂H′`.
 
 Flatness assertions at bad primes require regularity of `X_H` at the image point.
 
-Establish this as follows. The stack map is levelStack.map; the coarse universal property gives `f_{H′,H}` and the functor laws (SchemeAndStackFoundations §1.23). The degree is the ratio of the j-degrees from [§5.10](#510-degree-of-the-j-map-and-the-cusp-divisor). The normaliser acts on `Y_H[1/n]` by right translation of frames; the action extends to `X_H` by the universal property of normalization over `ℙ¹`, and `−I` acts trivially on the coarse space because `[−1]` is an isomorphism `(E,φH̄)≅(E,φ(−I)H̄)`. Compatibility with the cyclotomic structure follows from `e_n((P,Q)g)=e_n(P,Q)^{det g}`; the cusp statement from [§5.11](#511-cusps-of-x_h-away-from-the-level). Flatness: finite morphisms from a Cohen–Macaulay scheme of pure dimension two to a regular one are flat (Stacks 00R4).
+Establish this as follows. The stack map is levelStack.map; the coarse universal property gives `f_{H′,H}` and the functor laws (SchemeAndStackFoundations §1.23). The degree is the ratio of the j-degrees from [§5.10](#510-degree-of-the-j-map-and-the-cusp-divisor). The normaliser acts on `Y_H[1/n]` by right translation of frames; the action extends to `X_H` by the universal property of normalization over `ℙ¹`, and `−I` acts trivially on the coarse space because `[−1]` is an isomorphism `(E,φH̄)≅(E,φ(−I)H̄)`. Compatibility with the cyclotomic structure follows from `e_n((P,Q)ᵗ·g)=e_n(P,Q)^{det g}`; the cusp statement from [§5.11](#511-cusps-of-x_h-away-from-the-level). Flatness: finite morphisms from a Cohen–Macaulay scheme of pure dimension two to a regular one are flat (Stacks 00R4).
 
 The public interface should expose:
 
@@ -2463,6 +2463,38 @@ The public interface should expose:
 
 ([Conrad, generalized elliptic curves](https://math.stanford.edu/~conrad/papers/kmpaper.pdf), Theorem 4.4.3, pp.43–46; [Česnavičius, modular description](https://arxiv.org/pdf/1511.07475v2), Lemma 4.7.1, p.49; [Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Chapter 5 §5.2, pp.71–72.)
 
+**Multiplicative-level good-prime correspondence.** For p∤N, define the
+correspondence on X_μ(N) by (E,α,C), |C|=p, with legs
+(E,α) and (E/C,φ∘α), where φ is the quotient isogeny. Extend it to the
+normal proper curves, and use φ^* on the Hodge line. Its normalized action
+on weight-k sections is the arithmetic operator
+`a_n(T_p f)=a_(pn)(f)+p^(k−1)a_(n/p)(⟨p⟩_μ f)`.
+Prove this with the canonical multiplicative Tate marking and dt/t, not by
+an unlabelled identification with the point curve. In the μ_p-kernel branch,
+φ(t)=t^p gives marking ζ↦ζ^p and differential p dt/t; the other p branches
+have unchanged marking and give the trace in q^(1/p). With the 1/p normalization
+these are p^(k−1)⟨p⟩_μ f(q^p) and the coefficient extraction Σ a_(pn)q^n.
+The lower Albanese action of this correspondence is denoted (T_p^μ)_*;
+§13.2's cotangent comparison identifies it with this classical weight-two operator.
+
+The rational quotient-isogeny W_N of ModularCurves §5.1a extends uniquely to
+X₁(N)≅X_μ(N) over ℤ[1/N], using generalized quotient/contraction and normality.
+For a p-isogeny f:E→E₁, functoriality gives
+`e_N(fR,fT)=e_N(R,T)^p`. Its induced quotient isogeny f_N between the
+W_N curves satisfies `α₁=f_N∘α∘[p⁻¹]`. Therefore the W_N-transported
+point correspondence has the scaled marking f_N∘α∘[p⁻¹], and prove
+
+```text
+W_N (T_p^1)_* W_N⁻¹ = ⟨p⁻¹⟩_(μ,*) (T_p^μ)_*.
+```
+
+Here (T_p^1)_* is the point-model lower operator of §13.2. This identity
+compares two specified isogeny correspondences; it does not redefine the
+arithmetic operator or alter the full-level frame.
+
+These targets use ModularCurves §§2.5 and 5.1a, §§3.14, 5.17 and 9.2 here,
+and ModularForms §§8.0 and 10D for the Tate coefficient normalization.
+
 ### 9.2 Diamond operators
 
 For `a∈(ℤ/N)×`, `I_a` sends `(E,P)` to (E,aP) on the compactified `Γ₁(N)` problem, with the necessary contraction on generalized curves. It preserves the coarse curve over `ℤ` and the Hodge sheaf via the identity on E. The stack action is the whole unit group. On a coarse curve `I_−1` is the identity through the isomorphism `[−1]` of marked curves, but that same isomorphism acts as `−1` on `ω`; weight-k descent therefore requires the appropriate sign/character. `I_a I_b=I_ab`. On `Γ₀(N)` every diamond is trivial. Do not identify the Hodge action with a trivial coarse action when k is odd.
@@ -2488,6 +2520,13 @@ The public interface should expose:
 *Needs:* [§2.6](#26-contraction-along-a-positive-cartier-divisor); [§4.1](#41-formal-level-structures-at-cusps); [§5.2](#52-integral-coarse-modular-curves).
 
 ([Conrad, generalized elliptic curves](https://math.stanford.edu/~conrad/papers/kmpaper.pdf), §4.4, pp.42–43, Lemma 4.4.1; [Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Chapter 5 §5.1, pp.65–66; §5.2, p.71.)
+
+For the multiplicative problem define I_a^μ(E,α)=(E,α∘[a]), with the
+identity on E and its differential line; extend to X_μ(N) over ℤ[1/N].
+Prove W_N I_a^1=I_(a⁻¹)^μ W_N, including the boundary and universal
+isogeny differential. The same-curve map v_ζ instead satisfies
+v_ζ I_a^μ=I_a^1 v_ζ after adjoining ζ. At a=−1, retain the sign on ω
+in both problems even though the coarse automorphism is identity.
 
 ### 9.3 Cyclotomic Fricke involution
 
@@ -2519,6 +2558,13 @@ The public interface should expose:
 *Needs:* [§4.1](#41-formal-level-structures-at-cusps); [§5.2](#52-integral-coarse-modular-curves); [§9.2](#92-diamond-operators); Tau Ceti `TauCeti.frickeGL`; Mathlib `UpperHalfPlane.glAction`; [ModularForms Layer 6](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-6-atkinlehner-and-fricke-operators); [ModularCurves Layer 2B](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularCurves#2b-isogenies-and-quotients); [ModularCurves Layer 2E](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularCurves#2e-cartiernishi-duality-and-the-weil-pairing); [ModularCurves Layer 10](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularCurves#layer-10-compactified-coarse-curves-over-ℤ1n-cusps-and-the-shimura-covering).
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Chapter 5 §5.2, pp.70–73.)
+
+Here P in the point-pair notation is a marked point, not the first entry
+of the full frame. After adjoining ζ, prove w_ζ=v_ζ∘W_N, with the forward
+pairing identity of ModularCurves §5.1a and v_ζ(E,α)=(E,α(ζ)). Its action
+on differential lines is the specified quotient-isogeny pullback. Thus the
+root-dependent Fricke map and the rational point-to-multiplicative isomorphism
+are related without changing the standard full frame.
 
 ### 9.4 Exact-divisor Atkin–Lehner operators
 
@@ -2791,7 +2837,7 @@ Establish this as follows. Apply the earlier component and uniformization theore
 
 Over `ℂ` on a chosen honest component, identify the modular curves with the earlier compactified congruence quotients. Compare the characteristic-zero curve maps and their regular-differential action using §§7.2–7.4. The `H¹` Shimura comparison and its Hecke equivariance are constructed in §14.5. On holomorphic weight-k forms include the universal isogeny differential `ξ^k`; the unnormalized coherent trace is p times classical `T_p`. Full versus cyclic operators, transported diamonds, and the `Γ₁` cyclotomic Fricke map retain the Layer 9, Layer 10 conventions. The analytic map `w_N(z)=−1/(Nz)` is the component-fixed shadow of the chosen root, not proof of rational descent.
 
-Use the standard full frame of §§3.13–3.14 and the component action of §§4.5 and 6.1 for both Hecke legs. An adelic right label `γ=[[a,b],[c,d]]∈SL₂(ℤ)` acts by adjugation at period `γ⁻¹τ` with differential multiplier `(a−cτ)⁻¹`; a usual left-action label η instead has multiplier `(c_ητ+d_η)⁻¹`. The forgetful maps to point, multiplicative and cyclic level preserve the period and differential, with multiplier one. Retain the actual isogeny differential for a quotient-isogeny leg; no additional S change is inserted on forgetting the full frame.
+Use the standard full frame of §§3.13–3.14 and the component action of §§4.5 and 6.1 for both Hecke legs. An matrix-labelled right label `γ=[[a,b],[c,d]]∈SL₂(ℤ)` acts by adjugation at period `γ⁻¹τ` with differential multiplier `(a−cτ)⁻¹`; a usual left-action label η instead has multiplier `(c_ητ+d_η)⁻¹`. The forgetful maps to point, multiplicative and cyclic level preserve the period and differential, with multiplier one. Retain the actual isogeny differential for a quotient-isogeny leg; the full-frame forgetful maps have identity period map.
 
 Establish this as follows. Compare the maps on the elliptic analytic open with the fixed quotient lattice and point conventions. At cusps use the Tate quotient and differential, then use q-expansion determination from the earlier modular-form supplier. Apply the regular-differential pullback–trace calculation of §§7.2–7.4 and record upper/lower adjoint conventions separately.
 
@@ -3461,10 +3507,10 @@ For the supplied smooth finite-type modular curves over `Q̄`, a chosen embeddin
 Through the finite-pair adapter of [§14.4a](#144a-the-modular-borelserre-pair-and-adic-adapter), on a neat fine `GL₂/ℚ` level also identify these Betti complexes with the corresponding connected component of ArithmeticLocallySymmetricSpaces ALS.1. Compare the `R¹f_*` fibre with the dual of the elliptic homology lattice, carrying its specified frame action; match parallel transport with ALS.1.1’s action by the inverse of the lifted loop endpoint. The comparison identifies the support/boundary triangle, Hecke pullback and unnormalized trace, and finite-cover descent with ALS.3.5–ALS.3.9, ALS.4.1 and ALS.6.1–ALS.6.3. Descend to other torsion-free fine levels only through the proved cover comparison. The elliptic isogeny coefficient maps and modular cusp-inertia computation are those of §§14.1 and 14.3. Adjoint-ideal transport under this comparison is §14.11. The shared interface uses no higher-rank Eisenstein theorem or conditional Galois input.
 
 The frame comparison uses the single standard column frame `(τ/N,1/N)ᵗ` of
-§§3.13–3.14, with classical left multiplication and adelic right adjugation throughout.
+§§3.13–3.14, with classical left multiplication and matrix-labelled right adjugation throughout.
 Its level generators correspond to the homology basis `(τ,1)`; the positive period
 basis of §1.4 remains `(1,τ)`, with the pairing sign fixed in §1.5.
-A classical left γ has multiplier `(cτ+d)⁻¹`; an adelic right γ in SL₂ has multiplier
+A classical left γ has multiplier `(cτ+d)⁻¹`; an matrix-labelled right γ in SL₂ has multiplier
 `(a−cτ)⁻¹`. Forgetting to point, multiplicative or cyclic level has identity period
 and family map. On relative `H¹` take dual pullbacks and on `L_r` take their `Sym^r`.
 Use these coefficient maps directly in the support, level and Hecke diagrams.
@@ -4176,6 +4222,43 @@ Establish this as follows. On the ordinary dense locus, the good-prime isogeny c
 *Needs:* [§3.2](#32-proper-flat-integral-level-stacks); [§3.5](#35-fine-loci-and-bad-level-inertia); [§4.12](#412-agreement-on-the-ordinary-and-tame-loci); [§9.1](#91-compactified-hecke-degeneracy-maps); [§9.2](#92-diamond-operators); [§9.12](#912-finite-coefficient-étale-correspondence-traces); [§13.5](#135-the-modular-jacobian-tate-module); [§13.2](#132-upper-and-lower-jacobian-hecke-operators); [§13.4](#134-polarization-and-hecke-adjoints); [§17.1](#171-reduction-of-the-supplied-modular-hecke-action); `AbelianSchemesAndArithmeticModuli §A4`.
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Theorem 5.16 and proof, pp. 74–79; [Anni–Siksek, Modular elliptic curves over real abelian fields and the generalized Fermat equation](https://msp.org/ant/2016/10-6/ant-v10-n6-p.pdf), equation (14), p.1163, for the X₀(11) model.)
+
+**Multiplicative model and arithmetic normalization.** For N≥5 and p∤N,
+put J_(μ,p)=Pic⁰(X_μ(N)_Fp), let F_μ be its p-power Frobenius and V_μ
+its Verschiebung, and let D_μ=⟨p⟩_(μ,*) be the lower diamond. Prove
+
+```text
+(T_p^μ)_* = D_μ F_μ + V_μ,
+D_μ F_μ² − (T_p^μ)_* F_μ + [p] = 0.
+```
+
+The operator is §9.1's arithmetic q-expansion operator. Separately name the
+transported operator T_p^tr=W_N (T_p^1)_* W_N⁻¹, and prove
+
+```text
+T_p^tr = D_μ⁻¹ (T_p^μ)_* = F_μ + D_μ⁻¹ V_μ.
+```
+
+Use the extended W_N over ℤ[1/N]. It commutes with Frobenius and
+Verschiebung since it is defined over that base, while it inverts diamonds.
+Conjugate the point-model relation by W_N and apply §9.1's correspondence
+identity. This derives the μ relation from the point theorem with every
+operator specified; the arithmetic T_p is not the transported T_p^tr.
+The corresponding prime-to-p torsion specialization uses arithmetic
+Frobenius lifts, with the same decomposition-group hypotheses as above.
+For N≤4 the compact curves have genus zero and the Jacobian statement is trivial.
+
+**Checks.**
+- On a diamond eigenspace with D_μ=i, arithmetic T_p is iF_μ+V_μ, whereas
+  T_p^tr=F_μ−iV_μ. These distinguish the two normalizations; setting the diamond
+  to 1 would not test the difference.
+- After forgetting to X₀(N), D_μ=1, and both formulas give F+V.
+- On J₀(11) at p=2 the trace remains −2, and at p=3 it remains −1,
+  in agreement with the point-count Checks above.
+
+The additional suppliers are §§5.17, 9.1–9.2 and 13.2, and ModularCurves §5.1a's
+rational quotient-isogeny identity. The μ formulas are deductions from the
+point relation in Conrad's Theorem 5.16, not quotations of a μ statement there.
 
 ### 17.3 Cusp-normalised Abel–Jacobi maps
 

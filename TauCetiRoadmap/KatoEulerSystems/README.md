@@ -204,6 +204,12 @@ units); `ModularCurves` §§2A, 5B; `ModularCurvesPartII` §§3.14, 8.1–8.5; M
 
 ### 0.2 Galois action and two-coordinate distribution
 
+The matrix σ here acts by classical left multiplication σ(e₁,e₂)ᵗ.
+This is the right label adj(σ) in ModularCurvesPartII §5.15, not its right
+label σ. Consequently the row of torsion coefficients changes by (α,β)σ,
+as in the Check below; this source action uses no change of frame.
+
+
 Prove siegelGaloisDistribution with the full-level convention of the
 Conventions. For `σ = [[a,b],[c,d]] ∈ GL₂(ℤ/N)`, indexed pullback sends the pair
 `(α,β)` to `(aα + cβ, bα + dβ)`, and constants transform by `det σ`; the basis
@@ -942,13 +948,22 @@ The API:
 
 ### 3.3 Eisenstein zeta forms and Betti periods
 
-Use the one-dimensional Hecke quotient `S(f)` of `M_k(X₁(N))` and the
+Use the one-dimensional Hecke quotient S(f) of ModularForms §§8.0–8.2's
+coefficient-rational arithmetic space M_k^arith(N,F), geometrically sections
+on Y_μ(N) for N≥4 with the all-cusp conditions, and the
 two-dimensional rational quotient `V_F(f)` of `H¹(Y₁(N), Sym^(k−2)H)`; each rational
 complex-conjugation eigenspace has dimension one. Define periodMap
 `per_f : S(f) → V_ℂ(f)` by integration and Poincaré duality, with the supplied
 Hecke quotient; it is not an arbitrary isomorphism between spaces of dimension one
 and two (Kato 6.3–6.5, pp. 161–163). The period pairing is that of
-`ModularSymbolsPadicLFunctions` §0.7.
+`ModularSymbolsPadicLFunctions` §0.7. Here Y₁(N) in Betti cohomology is the
+point-marked model of ModularCurves, with its complex parametrization u₁.
+Evaluate arithmetic forms on u_μ and identify the complex families by
+v_ζ:(E,α)↦(E,α(ζ)), ζ=exp(2πi/N); this preserves τ and 2πi du=dt/t.
+Thus the integration map is specified over ℂ without claiming that a
+coefficient-rational form is a rational section on the point model over F.
+For an algebraic comparison over F, base change to F(ζ) and retain its
+cyclotomic descent action. No W_N isogeny or Fricke factor enters this period map.
 
 For `M, N ≥ 1`, `M + N ≥ 5`, critical `1 ≤ r, r′ ≤ k−1` with one of them `k − 1`,
 define archimedeanEisensteinZeta (Kato's zeta modular form `z_(M,N)(k,r,r′)`,

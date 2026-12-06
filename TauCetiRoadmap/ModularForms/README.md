@@ -94,6 +94,10 @@ q = exp(2πiz). At another cusp use its strict translation width. Characters hav
 unit-homomorphism form (ℤ/Nℤ)ˣ → ℂˣ and the zero-extended form
 `DirichletCharacter ℂ N`; `MulChar.equivToUnitHom` and `MulChar.ofUnitHom` relate them.
 A nonzero weight-k χ-form requires χ(−1) = (−1)ᵏ.
+Unadorned Y₁(N) denotes the point-marked curve; Y_μ(N) denotes the μ_N-embedding
+curve, and ω₁ and ω_μ their respective universal differential lines when N≥4.
+X₁(N)^an denotes the compact analytic surface Γ₁(N)\ℍ*, to which both specified
+uniformizations extend. It does not denote an algebraic compactification constructed here.
 
 Hecke operators use the arithmetic normalization, with positive index n. At a prime p ∣ N,
 Tₚ is Uₚ; a diamond automorphism exists only at a unit modulo N. In formulas χ(p) = 0 at
@@ -612,12 +616,12 @@ Unrestricted sections on the open curve need not be holomorphic at the cusps. Fo
 use the auxiliary-level descent below, retaining stabilizers, rather than asserting that
 a differential line descends to the coarse curve.
 
-This is an algebraic identification by the fine representing property and descent; it does
+This is an algebraic identification by the fine representing property; it does
 not require complex uniformisation. Its supplier is ModularCurves §5.1a. The analytic
 comparison then uses §10D on this same μ-marked curve and its universal differential line.
 The Atkin–Lehner isomorphism Y₁(N) ≅ Y_μ(N) changes the universal elliptic curve by a
-quotient isogeny and acts on the standard complex parameters by z ↦ −1/(Nz); substituting
-the point-marked universal family without this transport changes the comparison.
+quotient isogeny and acts on the standard complex parameters by z ↦ −1/(Nz); under the quotient-isogeny pullback, its analytic section formula is
+`(W_N^*s)^an(z)=(−z)^(−k)s^an(−1/(Nz))`, as proved in §10D.
 
 Take the Tate curve over ℤ[1/N₀]((q)) with its subgroup schemes from ModularCurves Layer 10,
 for the prime level N₀ ≥ 5 of that layer, and base-change it from ℤ[1/N₀]((q)) to K((q)),
@@ -647,7 +651,7 @@ uniformisation of §10D and modular because the isomorphism (E_z, α_z) ≅ (E_(
 §10D rescales du by (cz+d)⁻¹; holomorphy at every cusp is the all-cusp Laurent criterion
 read through the complex Tate curve of §10D. Injectivity is Tate expansion. Surjectivity is
 the algebraicity theorem of §10D: an analytic form is the avatar of a rational section of
-ω^k over Y_μ(N) that is regular at every point and holomorphic in every Tate expansion, hence
+ω_μ^k over Y_μ(N) that is regular at every point and holomorphic in every Tate expansion, hence
 of a rule holomorphic at the cusps. For N ≤ 3 choose an auxiliary level M ≥ 4 coprime to N
 (M = 4 for N = 1 or 3, M = 5 for N = 2). Then Γ₁(N) ∩ Γ₁(M) = Γ₁(NM), a rule on Γ₁(N) is a
 rule on Γ₁(NM) whose two pullbacks to the moduli of (E, α_N, α_M, α′_M) agree (the
@@ -1168,8 +1172,8 @@ c ≡ 0 and d ≡ 1 modulo N (Milne, Lemma 8.7, for the full-level pattern; miln
 5157–5162; Diamond–Shurman, Theorem 1.5.1).
 
 Prove the Riemann-surface structure of Y_μ(N)(ℂ) for N ≥ 4. Use the smooth affine plane
-presentation transported from the Tate-normal-form curve Y₁(N) by W_N of ModularCurves
-§5.1a. The implicit function theorem supplies a chart at each point, since smoothness gives
+presentation pulled back from the Tate-normal-form curve Y₁(N) by the algebraic
+same-curve isomorphism v_ζ : (E,α) ↦ (E,α(ζ)), with ζ=exp(2πi/N). The implicit function theorem supplies a chart at each point, since smoothness gives
 a nonvanishing partial derivative. Prove that regular functions are holomorphic and an algebraic uniformizer
 at a ℂ-point is an analytic coordinate there. Prove that the division values
 z ↦ ℘(x+yz; Λ_z) and z ↦ ℘′(x+yz; Λ_z) are holomorphic on ℍ for fixed rational (x,y) ∉ ℤ²,
@@ -1182,37 +1186,35 @@ so the point-marked map ℍ → Y₁(N)(ℂ) is holomorphic. Composing with v_ζ
 μ-marked map ℍ → Y_μ(N)(ℂ), which factors through Γ₁(N)\ℍ and is bijective there
 by the moduli bijection and the universal property of ModularCurves §5.1a. A bijective holomorphic map of
 Riemann surfaces is biholomorphic (the open mapping theorem, and the nonvanishing derivative
-of an injective holomorphic function), so Γ₁(N)\ℍ ≅ Y_μ(N)(ℂ) as Riemann surfaces, and the
-analytic order of a regular function at a point equals its algebraic order.
+of an injective holomorphic function), so both u₁ : Γ₁(N)\ℍ ≅ Y₁(N)(ℂ) and
+u_μ=v_ζ⁻¹∘u₁ : Γ₁(N)\ℍ ≅ Y_μ(N)(ℂ) are biholomorphisms. The analytic order
+of a regular function equals its algebraic order. Every isomorphism of these ℂ-schemes,
+including W_N, is biholomorphic, since regular maps are holomorphic in these charts.
 
-**Elliptic pairing and outgoing compatibility.** Use ModularCurves §2.5's
-scheme pairing and its comparison with the existing equation-normalized elliptic
-Weil pairing. At `(τ/n,1/n)ᵗ` its value is ζ_n. AbelianSchemesAndArithmeticModuli
-A3.5–A3.7 must prove that its general pairing specializes to this fixed pairing
-through the canonical positive principal polarization, with the same arguments.
-That is an outgoing compatibility requirement on the abelian and PEL suppliers;
-no general abelian-variety pairing or Tate-realization theorem is a prerequisite
-of the elliptic constructions or comparisons here.
-
-For comparisons from full level, use the column frame `F_z=(P,Q)ᵗ=(z/N,1/N)ᵗ`,
-with `e_N(P,Q)=exp(2πi/N)`. Retaining `Q` gives the point-marked family; inverting
-`⟨Q⟩→μ_N`, `R↦e_N(P,R)`, gives `α_z`, with `α_z(e_N(P,Q))=Q`.
-Classical `γ=[[a,b],[c,d]]∈SL₂(ℤ)` acts on the left: `γF_z` is carried to
-`F_(γz)` by `u↦u/(cz+d)`. Adelic right translation acts on the column frame by
-`F·g=adj(g)F=det(g)g⁻¹F`; for determinant-one γ its period is `γ⁻¹z` and its
-fibre multiplier is `(a−cz)⁻¹`. Inversion alone is not the GL₂ action.
-The full-to-point, full-to-multiplicative and full-to-cyclic maps all retain `E_z`,
-`z` and `du`. Their scalar coefficients use the identical `2πi du` frame.
-For an upper triangular right label with diagonal `(a,d)`, the point changes by a
-and the multiplicative marking by precomposition with `d⁻¹`. Consequently the
-usual classical left label with lower-right entry d gives `α↦α∘[d]`, as below.
-No Atkin–Lehner map is part of these forgetful maps.
+For finite full-level comparisons use ModularCurves Convention 5 and §§5.2, 6.2:
+the frame F_z=(z/N,1/N)ᵗ has point projection Q and multiplicative projection
+α(e_N(P,Q))=Q. Thus these projections are u₁(z) and u_μ(z), on the same E_z
+with differential du. The pairing value used here is a target of the independent
+calibration below. No adelic comparison is required for this finite-level statement.
 
 Prove the complex Tate curve: for z ∈ ℍ, u ↦ t = exp(2πiu) induces E_z ≅ ℂˣ/q^ℤ, and the
 Tate curve of ModularCurves Layer 10, base-changed to ℂ((q)) and evaluated at q, whose
 coefficient series converge for |q| < 1, is isomorphic to E_Λ at Λ = Λ_z through (2πi)⁻²℘(u; Λ_z) − 1/12 = X_Tate(t), with
 dt/t = 2πi du and the canonical μ_N ⊂ ℂˣ corresponding to α_z (Silverman, Advanced Topics,
 Theorem V.1.1; deligne-serre lines 168–194).
+
+**Elliptic function fields and lattice isogenies.** Prove that the field of
+Λ-periodic meromorphic functions is ℂ(℘,℘′), identified with the function
+field of E_Λ by the Weierstrass equation. Decompose an elliptic function into
+its even and odd parts: the even part is rational in ℘ (whose quotient by ±1
+has degree two), and the odd part divided by ℘′ is even. Prove that analytic
+orders are the corresponding valuations and that translation and [N] match
+the algebraic maps. For Λ⊂Λ′ of finite index n, use this function-field
+comparison to algebraize the identity-induced torus map as an isogeny
+E_Λ→E_(Λ′) with kernel Λ′/Λ. Its quotient property is ModularCurves §2.2's,
+and the dual is induced by u↦nu, since both composites are [n]. These are
+targets here preceding the theta calibration and W_N comparison. They require
+no analytification functor or ModularCurvesPartII theorem.
 
 **Independent torsion and pairing calibration.** On this same Tate family,
 construct the full frame `(q^(1/N),ζ_N)ᵗ` after adjoining q^(1/N) and ζ_N,
@@ -1229,21 +1231,25 @@ Establish convergence on compacta away from poles and its zero divisor. For
 This is a target here, independent of ModularCurvesPartII §1.5 and of the
 rules-to-sections comparison of §8.0; those downstream comparisons may reuse it.
 
+Write u₁(z)=(E_z,1/N) and u_μ(z)=(E_z,α_z) with α_z(ζ_N)=1/N.
 Prove the normalization contract for ModularCurves §5.1a's quotient-isogeny
 isomorphism: `W_N∘u₁=u_μ∘w_N`, `w_Nz=−1/(Nz)`. For the quotient of
 `(E_z,1/N)`, the marking has `α(ζ_N)=−z/N` on lattice `(1/N)ℤ+zℤ`.
 The required marked isomorphism is `u↦−u/z`, sending this generator to 1/N;
-its differential pullback is `du↦−z⁻¹du`, hence `(−z⁻¹)^k` on ω^k.
+its differential pullback is `du↦−z⁻¹du`, hence `(−z⁻¹)^k` on ω_μ^⊗k.
+With W_N^*ω_μ≅ω₁ defined by the quotient-isogeny pullback, prove
+`(W_N^*s)^an(z)=(−z)^(−k)s^an(−1/(Nz))`.
 Prove this specified family-and-differential identity, not merely equality of
-points of the fine curve. It uses the independent pairing calculation below.
+points of the fine curve. It uses the independent pairing calculation above.
 The same-curve map v_ζ instead satisfies `v_ζ∘u_μ=u₁` and preserves du.
 
 Consequently the Tate expansion of a rule of
 §8.0 at the standard cusp is the q-expansion of its analytic avatar, coefficient by
 coefficient. The full Tate frame is `(q^(1/N),ζ_N)ᵗ`, of pairing `ζ_N`; its
 multiplicative projection is the canonical inclusion of μ_N. Classical left γ
-replaces the retained second generator by `cP+dQ`, hence by `ζ_N^d q^(c/N)`
-on the Tate curve, with the same differential normalization. The expansion at the level structure ζ ↦ ζ^d q^(c/N), for γ = (a, b; c, d) in
+replaces the retained second generator by `Q′=cP+dQ`, hence by `ζ_N^d q^(c/N)`
+on the Tate curve. Since det γ=1, e_N(P′,Q′)=ζ_N, so the multiplicative
+projection satisfies α′(ζ_N)=Q′. This gives the level marking, with differential dt/t. The expansion at the level structure ζ ↦ ζ^d q^(c/N), for γ = (a, b; c, d) in
 SL₂(ℤ), is the expansion of f|_kγ at the cusp γ(∞). In particular regular functions on Y_μ(N)
 are meromorphic at every cusp of the compact Riemann surface X₁(N)^an = Γ₁(N)\ℍ* of
 FuchsianOrbifolds Layer 4, whose cusp coordinates are the parameters q^(1/w).
@@ -1258,17 +1264,17 @@ d over ℂ(j), because the regular functions of an affine scheme of finite type 
 points of a fibre over which j is unramified, and continue to separate the nearby fibres. So
 the degree of the meromorphic function field over ℂ(j) is at most d and at least the degree of
 ℂ(Y_μ(N)), which forces equality. Then, for every integer k, let s be a nonzero rational section
-of ω over Y_μ(N); its avatar s^an is a meromorphic function on ℍ with s^an(γz) = (cz+d)s^an(z),
-because ω restricted to E_z is spanned by du and the isomorphism E_z → E_(γz), u ↦ u/(cz+d),
+of ω_μ over Y_μ(N); its avatar s^an is a meromorphic function on ℍ with s^an(γz) = (cz+d)s^an(z),
+because ω_μ restricted to E_z is spanned by du and the isomorphism E_z → E_(γz), u ↦ u/(cz+d),
 pulls du back to (cz+d)⁻¹du. For f in the native M_k(Γ₁(N)), the quotient f/(s^an)^k is a
 Γ₁(N)-invariant meromorphic function, meromorphic at every cusp, hence a rational function
-φ, and f = φ·(s^an)^k is the avatar of the rational section φs^k of ω^k, regular at each
+φ, and f = φ·(s^an)^k is the avatar of the rational section φs^k of ω_μ^k, regular at each
 ℂ-point of Y_μ(N) by the order comparison and holomorphic in every Tate expansion by the cusp
 comparison. This is the surjectivity input of §8.0, which extends it to N ≤ 3 through the
 auxiliary level.
 
 No analytification functor on complex schemes, no comparison for arbitrary coherent sheaves and
-no compactified algebraic curve X₁(N) is constructed: the cusps enter only through the complex
+neither an algebraic compactification of Y₁(N) nor of Y_μ(N) is constructed: the cusps enter only through the complex
 Tate curve and the Fuchsian compactification.
 
 The comparison API includes:
@@ -1280,12 +1286,20 @@ The comparison API includes:
 - Naturality of the moduli bijection for the inclusions Γ₁(NM) ⊂ Γ₁(N), which forget the
   auxiliary marking, and for the diamond action: ⟨d⟩ acts on pairs by precomposing α with
   multiplication by d on μ_N.
-- Under the biholomorphism the pullback of ω along ℍ → Y_μ(N)(ℂ) is trivialized by du, and the
-  transition (cz+d)⁻¹ identifies ω^an with the weight-one automorphy line bundle of §10C.
+- Under the biholomorphism the pullback of ω_μ along ℍ → Y_μ(N)(ℂ) is trivialized by du, and the
+  transition (cz+d)⁻¹ identifies ω_μ^an with the weight-one automorphy line bundle of §10C.
 - Equality of algebraic and analytic orders of rational sections at ℂ-points, and of the
   Tate order in q^(1/w) with the analytic order at each cusp.
 
 **Checks.**
+- In the theta calibration at N=3, g_T(q^(1/3)t)/g_T(t)=ζ₃;
+  exchanging its ratio gives ζ₃⁻¹, a different value. For S=T the ratio is 1.
+- At N=5, z=i, W₅(E_i,1/5) has marking ζ₅↦−i/5 on the quotient.
+  The marked isomorphism u↦iu carries it to 1/5 on E_(i/5), and
+  `(W₅^*s)^an(i)=i^k s^an(i/5)`. Opposite pairing sign changes this by (−1)^k.
+- For the same-curve map, v_ζ∘⟨a⟩_μ=⟨a⟩₁∘v_ζ; for the quotient-isogeny map,
+  W_N∘⟨a⟩₁=⟨a⁻¹⟩_μ∘W_N. At N=7, a=2, the latter diamond is ⟨4⟩,
+  which differs from ⟨2⟩ even on the curve since 2 is not congruent to ±4 modulo 7.
 - With g₂ = (4π⁴/3)E₄ and g₃ = (8π⁶/27)E₆, 1728g₂³/(g₂³ − 27g₃²) = 1728·64/(27·4096)·E₄³/Δ
   = E₄³/Δ, since 1728·64 = 27·4096 = 110592. Taking g₂ = 60E₄ and g₃ = 140E₆ without the
   zeta constants gives a function with constant term 1728·216000/(216000 − 529200) at the
@@ -1311,13 +1325,18 @@ The comparison API includes:
   orders is what excludes a spurious pole there.
 
 *Needs:* §10A for the degree of j and X(1) ≃ ℙ¹; FuchsianOrbifolds Layers 3–4 for cusp
-coordinates and X₁(N)^an; ModularCurves §§1C, 3N, 5.1–5.1a, 4C, 0E and 9E and Layer 10 for variable
-changes, level structures, the fine curve, descent, the coarse j-line and the Tate curve;
+coordinates and X₁(N)^an; ModularCurves §§1.3, 2.2–2.5, 3.2, 5.1–5.2, 6.1–6.2,
+4C, 0E and 9E and Layer 10 for variable changes, differentials, the algebraic Weil
+pairing, point and multiplicative level structures, both fine curves, finite frame
+quotients, descent, the coarse j-line and the Tate curve;
 Mathlib ℘, the lattice sums, the j-invariant isomorphism theorem, the Eisenstein series, and
 the implicit-function, open-mapping and removable-singularity theorems. The lattice–modular
 comparison, the uniformisation, the moduli bijection, the Riemann-surface structure, the
-complex Tate curve and the function-field equality are targets of this subsection, in that
-order.
+complex Tate curve, the elliptic function field and lattice-isogeny comparison, its full torsion frame after adjoining ζ_N and q^(1/N),
+the independent theta-product pairing calibration, the marked W_N family and differential
+comparison, and the function-field equality are targets of this subsection, in that order.
+The finite frame and projection conventions are those of ModularCurves Convention 5;
+the analytic and Tate pairing values are proved here without ModularCurvesPartII.
 
 ### Examples
 
@@ -1513,7 +1532,11 @@ curve among its external contracts and AlgebraicCurves leaves the compact-Rieman
 comparison to a GAGA development; neither supplies the comparison used here.
 ModularCurvesPartII §§1.1, 1.3, 1.4, 3.13–3.14, 4.8 and 7.1 and EllipticPeriods §2.4 plan the
 same objects under the same conventions (the Weierstrass curve with a₄ = −g₂/4 and
-a₆ = −g₃/4, the marked point 1/N, the frame 2πi du = dt/t and the multiplier (cz+d)⁻¹);
+a₆ = −g₃/4, the point marking 1/N and multiplicative marking α_z(ζ_N)=1/N,
+the full frame (z/N,1/N)ᵗ, the finite actions of ModularCurves Convention 5,
+the differential 2πi du = dt/t and the multiplier (cz+d)⁻¹). Its levelGamma1Mu
+is Y_μ(N), and levelGamma1 is point-marked Y₁(N), under the quotient dictionary
+of ModularCurvesPartII §§3.8–3.9, 3.14;
 ModularCurvesPartII consumes Layers 2–8 and 10A–10C of this roadmap and EllipticPeriods
 consumes ModularCurvesPartII, so both take the lattice uniformisation, the lattice–modular
 comparison, the moduli bijection, the complex Tate curve and the automorphy of ω from §10D,

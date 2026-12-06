@@ -2460,7 +2460,7 @@ ALS.3.2.
 - heckeAction_one: `T_K([K])` is the identity of `RΓ(X_K, V)`.
 - heckeAction_H0: For `V = R`, on `H⁰(X_K, R) = Fun(G(F)∖G(A^∞)/K, R)` the operator `[KgK]` is
   `f ↦ (x ↦ Σ_i f(x g_i))` with `KgK = ⊔ g_iK`.
-- heckeAction_modularCurve_Tp: For `GL_{2,ℚ}, K = K_1(N), p ∤ N` and `V = ℂ, T_K([K diag(p,1) K])` on
+- heckeAction_modularCurve_Tp: For `GL_{2,ℚ}, K = K_1(N), p ∤ N` and `V = ℂ, T_K([K diag(p,1) K])` on Here K_1(N) means the compact GL₂ subgroup c≡0,d≡1 modulo N, not the PGL_n local subgroup defined earlier.
   `H¹(X_K, ℂ)` agrees, under the Eichler–Shimura isomorphism, with the classical `T_p` on weight-two
   forms (normalised by the right coset decomposition).
 - heckeAction_not_on_cochains: The geometric formulas give operators up to chain homotopy on a

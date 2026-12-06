@@ -5053,6 +5053,20 @@ Assume p ∤ N, so f has good reduction at p and ε_f(p) = 1. The Hasse bound |a
 
 ### 9.8 In weight two the p-adic Abel–Jacobi map is the formal logarithm
 
+BDP's X₁(N) is the point-marked model: its Definition 1.1 is a closed immersion
+ℤ/N↪E, not μ_N↪E. Retain that curve and Jacobian here. Its infinity Tate marking
+is the point ζ_N, so a computation at that marked cusp and comparison with the
+coefficient-normalized form uses a field containing ζ_N. Over that extension,
+v_ζ identifies the multiplicative arithmetic section of ModularForms §8.0 with
+the point-model section on the same E and differential dt/t; no isogeny or period
+change is used. Over a smaller F_𝔭 the logarithm identity is asserted for the
+actual F_𝔭-rational differential and divisor below, and descends when those data
+descend. Rational Fourier coefficients alone do not supply that descent.
+The cusp's coarse residue field may be smaller than the field of its marked
+Tate presentation. These distinctions do not affect the general Pic⁰ logarithm
+identity. (BDP §1.1, Definitions 1.1–1.3, pp.1041–1042, and cusp charts p.1043.)
+
+
 Fix C, X₀(N), X₁(N), X_(N⁺,N⁻) or Brooks's cover ℍ/Γ_(1,N⁺) of it, over a finite extension F_𝔭 of ℚ_p with p ∤ N, J its Jacobian, and ε_f the Hecke projector with ε_f Fil¹H_dR^1(C/F) = F ω_f (after choosing a coefficient field containing the eigenvalues; the full ε_f H¹_dR has dimension two). For a degree-zero divisor D on C over F_𝔭 (for instance ε_f Δ₀ for an arbitrary divisor Δ₀, which is automatically homologically trivial), the p-adic Abel–Jacobi image AJ_p(D)(ω_f) equals log_(ω_f)([D]), where for ω ∈ H⁰(J, Ω¹) = Fil¹H¹_dR the map log_ω : J(F_𝔭) → F_𝔭 is the unique locally analytic homomorphism with d log_ω = ω. On BDP's curve X₁(N) with D = ε_f(Δ_φ − ∞) this is the r = 0 case of BDP's Abel–Jacobi map (its image on X₀(N) is obtained by pushforward along X₁(N) → X₀(N), which pulls ω_f back to ω_f); a choice of base point changes AJ on C(F_𝔭) but not on Pic⁰(C).
 
 Assume Good reduction of C at p (p ∤ N); for X_(N⁺,N⁻) the smooth model over ℤ_(p) of R18.2; r = 0: the generalized Kuga–Sato variety is C itself and the de Rham target is (S₂ ⊗ F)^∨ = (Fil¹H¹_dR)^∨. The coefficient field contains the chosen Hecke eigenvalues and the logarithm is locally analytic. Only the Fil¹ eigenspace is a line.

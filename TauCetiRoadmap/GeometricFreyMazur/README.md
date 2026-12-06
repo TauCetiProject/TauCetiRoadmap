@@ -16,6 +16,12 @@ The roadmap builds on ModularCurvesPartII for X(p) and its Hecke correspondences
 
 Layer 0 defines Z(p), its Hecke loci and its special loci, where the group action is not free. Layers 1 and 2 build a compact hyperbolic metric on X(p) from the triangle group Δ(2,3,p) and represent short displacements by integral matrices of small height. Layers 3 and 4 turn these into repulsion and overlap estimates. Layer 5 bounds the multiplicity of a non-Hecke curve along the special loci by a negative power of p times its canonical degree. Layers 6 and 7 pull a gonality pencil back to a cover with wreath-product symmetry and contradict the Riemann–Hurwitz formula, proving rigidity over ℂ. Layer 8 proves full monodromy. Layer 9 deduces the isogeny and passes to every k, and Layer 10 the surface consequences.
 
+The ordinary frame action φ↦φ∘g used below is the Convention-5 right
+label ρ_n(g)=adj(g)ᵗ of ModularCurves, since ρ_n²=id. Its inverse action
+is therefore the supplier right action at label ρ_n(g⁻¹). The PGL₂ orbits
+and PSL₂ stabilizers are preserved under this inner change of group labels;
+the project's standard full frame and forgetful maps retain Convention 5.
+
 ## Conventions
 
 Unless a subsection says otherwise, p is a prime greater than 5, k is algebraically closed of characteristic zero, and a curve is a nonempty smooth geometrically connected quasiprojective k-curve. Its genus and gonality are those of its smooth proper model. The projective-frame comparisons and algebraic special strata require only p>3; the subgroup-index argument allows every prime, and the self-twist argument assumes p>3. Integral image curves are reduced and irreducible. An effective one-cycle has positive integral component weights; the zero cycle is allowed and every linear estimate is zero on it. A projected constant map contributes zero as a one-cycle.
@@ -44,7 +50,7 @@ These normalizations use BT16 §1.3, p. 713 (BT16 lines 169–193), §§2.1–2.
 
 Use the projective level curve X(p) of ModularCurvesPartII §5.7 over an algebraically closed characteristic-zero field: for a prime p>3, the coarse quotient of honest full level p by scalar change of frame, compactified by p-gons, with two geometric components labelled by the Weil-pairing value of a frame modulo squares and [−1] still an automorphism of every point. This construction fixes the conventions used here: G=PGL₂(F_p) acts on the left by g·(E,[φ])=(E,[φ∘g̃⁻¹]) for any lift g̃, its component stabilizer is PSL₂(F_p), and one component is selected and identified with the fixed-pairing curve, the other being its transport by an element of nonsquare determinant. This fixes the action and component conventions for the quotient. (BT16 §§2.1–2.2, pp. 713–715; BT16 line 195.)
 
-One proof route proceeds as follows. Read the two components, the effective PSL₂(F_p) action, the [−1] inertia and the p-gon compactification from the supplier contract; the component count is also §4.7. Descend the right GL₂ action on frames to a left G-action through the inverse, and compare the selected component with the fixed-pairing Γ(p) quotient, accounting for the central ±I. Complex conjugation sends the pairing value ζ to ζ⁻¹ (§8.4 (`complexConjugationComparison`)), which changes the square class by −1; characteristic-zero base change commutes with the scalar quotient by flat base change of invariants.
+One proof route proceeds as follows. Read the two components, the effective PSL₂(F_p) action, the [−1] inertia and the p-gon compactification from the supplier contract; the component count is also §4.7. Use ordinary precomposition on frames to define the left G-action through the inverse, and compare the selected component with the fixed-pairing Γ(p) quotient, accounting for the central ±I. Complex conjugation sends the pairing value ζ to ζ⁻¹ (§8.4 (`complexConjugationComparison`)), which changes the square class by −1; characteristic-zero base change commutes with the scalar quotient by flat base change of invariants.
 
 **Checks.**
 

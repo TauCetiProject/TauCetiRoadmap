@@ -148,6 +148,18 @@ The construction has the following API.
 
 ### 0.2 Weight-one arithmetic Hecke data
 
+The X₁(Q) here is the Taylor–Wiles level object defined in §0.1, not notation
+for the classical curve at integer level Q. For its arithmetic coherent modules,
+use the multiplicative realization of the conductor level and the stated
+Taylor–Wiles and harmless-prime levels, from AlgebraicModularFormsAndSerreWeights
+§§1.1, 2.8–2.9 and ModularCurvesPartII §5.17. Its characteristic-zero arithmetic
+sections are ModularForms §8.0's sections on Y_μ, with their specified descent.
+The geometric operator must give the displayed q-expansion with the canonical
+multiplicative Tate marking. If a point-level source presentation is used,
+compare after adjoining the tame level roots and retain the cyclotomic descent;
+coefficient rationality alone is not rationality on a point-marked curve.
+
+
 On H⁰(X₁(Q),(ωⁿ)_(K/O)) and its finite π^m-torsion use normalized operators with q-expansion a_j(T_x f)=a_(xj)(f)+x^(n−1)⟨x⟩a_(j/x)(f) for x∤NprQ. The arithmetic Hecke datum is the image of the polynomial algebra on these T_x, the diamonds, and U_x for x∈Q; its anaemic image omits U_x. At weight one let m_∅ be the residual ideal supplied by the minimal Katz eigenform and m_Q add U_x−α_x. Take finite π^m images and then the inverse limit. The resulting local images are finite O-algebras; flatness is not imposed.
 
 O is the ring of integers in a finite extension of Q_p, p≥3, with uniformizer π, fraction field K and finite residue field k; all CNL maps are continuous local O-algebra maps inducing the identity on k. The weight-one residual representation is continuous, odd, absolutely irreducible and unramified at p; at a ramified reducible decomposition group its inertia invariants are nonzero. Determinant-normalized minimal lifts have Teichmüller determinant.
@@ -1172,6 +1184,15 @@ A proof route uses these inputs. The group algebra O[Φ] is finite flat Gorenste
 *Needs:* §8.3; §8.2; gap:scalar-variable-global-type (unrestricted family); SerreWeightAndLevelOptimisation §3.10 (ordinary Tate sequence); DeformationAndDerivedPatchingAlgebra §§3.1, 3.9 (depth, canonical modules and type); AutomorphicGaloisRepresentations §§6.8–6.9, 6.12 (integral determinant and reconstruction); SerreWeightAndLevelOptimisation §§3.10–3.13 (Gross sequence, known multiplicities and minimal witness). gap:jacobian-residual-isotypy. IntegralHeckeAndGaloisDeterminants §1.6 (isotypic module recognition); ModularCurvesPartII §17.2 (Eichler–Shimura relation).
 
 ### 8.5 Diamond-quotient Jacobians
+
+In this Jacobian statement X₁(N*) is the point-marked compactification from
+ModularCurvesPartII, as in CG18, and J_H is its point-model diamond quotient.
+It is distinct from the multiplicative realization used for arithmetic
+q-expansions in §0.2. Import the point-model Galois, Picard and Hecke conventions
+of the cited multiplicity theorem. Relate its analytic eigensystem to ModularForms
+§8.0 using the same τ parametrization after adjoining ζ_(N*); do not infer
+rationality of its infinity cusp or Hodge section from the coefficient field.
+
 
 For the same conductor-minimal residual datum, let H be the kernel of the full residual diamond character at m on (ℤ/N*ℤ)ˣ, let X_H(N*) = X₁(N*)/H, and let J_H(N*) be its Jacobian with induced Hecke ideal m_H. Assume p≠3 and ρ̄ is not induced from a character of ℚ(√−3). Under gap:carayol-diamond-quotient, J_H(N*)[m_H] is a sum of r copies of ρ̄, with r equal to the full-level multiplicity: r = 2 in the unramified scalar case and r = 1 otherwise (CG18, Remark 4.12, p. 366; cg18 line 2807). Its scalar branch uses the same matched type-three input and gap:scalar-variable-global-type and the local-family/component-comparison contracts of §8.2.
 

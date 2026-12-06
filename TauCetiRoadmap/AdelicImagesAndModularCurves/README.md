@@ -96,17 +96,16 @@ rest of `5` after `3` and `4.5`; `6.3–6.5` last.
    precomposition, not ModularCurves Convention 5's matrix-labelled frame action.
    Changing that source basis by h gives `h⁻¹Rh`; a subgroup H acts on coordinate
    columns of `(ℤ/N)²` by ordinary left multiplication, as in the isogeny-orbit
-   calculations of Layer 2.7. These Galois and subgroup conventions are unchanged.
+   calculations of Layer 2.7. These fix the Galois and subgroup coordinates.
 
    Fix the modular realization at its definition: the associated level frame is
-   the polarized dual column `F=(-B,A)ᵗ`. ModularCurves' chosen action is
+   the pairing-dual column `F=(-B,A)ᵗ`. ModularCurves' chosen action is
    `F·g=adj(g)F`; direct evaluation gives `σF=adj(R(σ))F=F·R(σ)`.
    The pairing is unchanged since `e_N(-B,A)=e_N(A,B)`. Thus the same subgroup H
    labels the imported modular curve and the Galois image, with no change of
-   the source representation or classified subgroup. This is the fixed relation
-   between source Tate coordinates and the chosen level representation; it is
-   not a period change, quotient isogeny or additional comparison map at a
-   forgetful morphism. The standard modular level frame remains `(τ/N,1/N)ᵗ`.
+   the source representation or classified subgroup. This fixes the relation
+   between source Tate coordinates and the chosen level representation, whose
+   standard modular frame is `(τ/N,1/N)ᵗ`.
    On the level frames throughout this roadmap
    use the column action, second-generator point projection and pairing convention
    of ModularCurves Convention 5 and ModularCurvesPartII §§3.8–3.9.
@@ -1714,6 +1713,13 @@ arithmetic with Layers 0–4.
   total degree `240 = index (±Γ(5))` (worked example 10).
 
 ### 5.2 Points of `X_H` and Galois images
+
+For the source row basis (A,B), the column F=(−B,A)ᵗ is its dual under
+R↦e_N(R,·), normalized by e_N(A,B). Row precomposition (A,B)h carries F
+to F·h=adj(h)F. Thus the H-orbits here and ModularCurvesPartII §3.9's
+φH̄ use the same matrix label. This source-coordinate dictionary leaves
+our standard full frame (τ/N,1/N)ᵗ fixed.
+
 
 Let `K` be a number field and `IsFullDet H`.
 

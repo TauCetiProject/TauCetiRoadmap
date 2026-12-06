@@ -614,6 +614,9 @@ Weight optimisation uses more than the inertial semisimplification. Ordinary ext
 
 Let `p∤N` and f be a Katz cuspidal eigenform of weight `2≤k≤p+1` and character `ε`, with `a_p≠0`. With arithmetic Frobenius and `λ(u)(Frob_p)=u`, its local residual representation has a stable line and shape `[[χ_p^{k−1}λ(ε(p)/a_p), *],[0,λ(a_p)]]`. The extension is retained; the theorem does not identify this representation with its semisimplification or make tame ramification automatic. ([Bas Edixhoven](https://websites.math.leidenuniv.nl/edixhoven/public_html_rennes/publications/weight.dvi), Theorem 2.5, author p. 5. Ordinary shape including the extension and the `ε/a_p` quotient.) ([Benedict H. Gross](https://www.math.purdue.edu/~tongliu/seminar/Mlift/Gross.pdf), Propositions 12.8–12.9, pp. 490–493. The local-form proof, with the Picard/dual normalization translated to arithmetic Frobenius.)
 
+The Katz form uses the arithmetic q-expansion rational structure, with the
+multiplicative realization and integral lattice comparisons of
+AlgebraicModularFormsAndSerreWeights §§2.8–2.9; at good level its curve is Y_μ(N).
 All Hecke normalisations are the q-expansion normalisation T*_q used by Edixhoven. Finite coefficient extension contains all eigenvalues; `ρ_f` is the actual local restriction.
 
 Realise the eigensystem in the supplied ordinary p-divisible group. Identify the connected and étale characters with the Hecke eigenvalues. Transport the normalization to the arithmetic residual representation, preserving the extension.
@@ -781,6 +784,14 @@ Two implications are inclusions by level raising. Strip `ℓ-powers` and optimis
 - The fourth set uses `Nℓ²`, not always `Nℓ`.
 
 ### 3.10 Ordinary connected and étale Tate sequence
+
+J1(N*) here denotes Pic⁰ of the point-marked X₁(N*) used by Gross and CG18,
+with ModularCurvesPartII §13.2's indicated Picard/Albanese operator convention.
+It is not a renaming of J_μ(N*). The comparison with §3.1's arithmetic eigensystem
+uses the complex τ coordinate and, for a comparison of algebraic Hodge sections,
+the root-dependent same-family map v_ζ over a cyclotomic extension. Retain that
+descent and the stated Hecke adjoints; no rational infinity cusp is assumed.
+
 
 In CG18’s weight-two Jacobian J1(N*) at the residual ideal m, with `p≥3`, local ordinary p-divisible group G and full Hecke algebra `T_m`, there is a `T_m-stable` exact sequence `0→T_pG⁰→T_pG→T_pGᵉ→0`. In the Picard/Hecke normalization used in CG18, `T_pG⁰` is free of rank one over `T_m` and `T_pGᵉ≅Hom_Zp(T_pG⁰,Z_p)`. This does not assert that `T_pG` is free of rank two over `T_m`, nor that `T_m` is Gorenstein. ([Benedict H. Gross](https://www.math.purdue.edu/~tongliu/seminar/Mlift/Gross.pdf), Propositions 12.9–12.10, pp. 492–493. Ordinary p-divisible group and Hecke action.) ([Frank Calegari and David Geraghty](https://math.uchicago.edu/~fcale/papers/CG.pdf), Proof of Theorem 4.8, author pp. 65–66. The exact Tate sequence, rank-one connected part and `Z_p-dual` étale part in the consumer’s normalization.)
 

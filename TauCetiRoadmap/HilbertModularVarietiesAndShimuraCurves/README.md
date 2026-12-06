@@ -471,7 +471,7 @@ Its API:
 
 **Checks.**
 
-- For `F=ℚ, c=ℤ` recover the good integral `Y₁(N)` moduli problem in the `μ_N` convention.
+- For `F=ℚ, c=ℤ` recover the good integral `Y_μ(N)` moduli problem of ModularCurves §5.1a.
 - For `F=ℚ(√2), p=2, N=5` the DP evaluation functor is allowed; the whole model is not declared smooth.
 - N divisible by p is excluded from this prime-to-p tame construction.
 
@@ -502,7 +502,7 @@ Its API:
 
 **Checks.**
 
-- For `F=ℚ` this gives the integral Y₁(N) scheme in the `μ_N` convention.
+- For `F=ℚ` this gives the integral Y_μ(N) scheme of ModularCurves §5.1a.
 - For `F=ℚ(√2)`, `p=2` and `N=5`, scheme representability holds without asserting smoothness.
 - A finite level group of order divisible by p still admits the torsor/norm-line descent; trivial inertia alone would not prove scheme representability.
 
@@ -1185,9 +1185,18 @@ Normalize the rational case against the modular-curve moduli conventions. Build 
 
 ### H5.1 Rational modular-curve comparison
 
-**Comparison.** For `F=ℚ` both imported Hilbert groups are `GL₂, d=ℤ`, and a c-polarization becomes the elliptic principal polarization after the positive generator of c is fixed. Match `μ_N⊂E[N]` to the marked-point `Y₁(N)` convention by quotienting E by its `μ_N` image and using the Cartier-dual kernel of the dual isogeny; match full and `Γ₀` levels through the explicit dual/polarization maps. Then all three full-level spaces and their quotients agree with §§8.1–8.5, 8.22/§§3.1, 3.14, 8.1 modular curves, with compatible level and Hecke maps. A fixed-root full pairing component has its actual cyclotomic field.
+**Comparison.** For `F=ℚ` both imported Hilbert groups are `GL₂, d=ℤ`, and a c-polarization becomes the elliptic principal polarization after the positive generator of c is fixed. The μ_N-embedding level is directly Y_μ(N) of ModularCurves §5.1a and
+ShimuraVarieties §8.14 at conventional K₁(N)={c≡0,d≡1}; match its family,
+canonical Tate marking and dt/t with the standard frame (τ/N,1/N)ᵗ.
+The separate point model Y₁(N) is at K₁^{pt}(N)={a≡1,c≡0}. If a point-model
+comparison is required, use the inverse W_N of ModularCurves §5.1a with its explicit
+kernel-pairing condition and dual-isogeny unit; that map changes the curve and has
+Atkin–Lehner complex parameter, and is not part of the direct Y_μ comparison.
+Match full and Γ₀ levels through the specified period representation and projections. Then all three full-level spaces and their quotients agree with §§8.1–8.5, 8.22/§§3.1, 3.14, 8.1 modular curves, with compatible level and Hecke maps. A fixed-root full pairing component has its actual cyclotomic field.
 
-*Proof route.* Use the imported rational group equalities and identify the c lattice by its chosen positive generator. Construct the `μ_N`-to-point comparison by A3 quotient/Cartier duality, checking the marked `e₁` versus `e₂` convention rather than dropping it. Compare every p-level forgetful/isogeny map with §§8.1–8.5, 8.22 and §§3.1, 3.14, 8.1; retain the field of a selected root component.
+*Proof route.* Use the imported rational group equalities and identify the c lattice by its chosen positive generator. Use the direct multiplicative comparison, and ModularCurves §5.1a's specified inverse
+only for the separate point-model statement. In full level use ShimuraVarieties §P.4's
+ρ(A)=det(A)A⁻ᵗ and its point/cyclic projections retaining Q and ⟨Q⟩. Compare every p-level forgetful/isogeny map with §§8.1–8.5, 8.22 and §§3.1, 3.14, 8.1; retain the field of a selected root component.
 
 (Source: [BHW23](#references) Definitions 5.2–5.7 and Remark 5.8, pp.1741–1744, specialized to `F=ℚ.`)
 

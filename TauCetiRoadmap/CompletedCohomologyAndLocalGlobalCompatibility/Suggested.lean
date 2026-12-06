@@ -92,7 +92,7 @@ the README:
   local Langlands correspondence and classical or finite-slope automorphic forms.
   The locally algebraic formula uses the generic Breuil–Schneider/Colmez smooth
   factor, retaining the full reducible principal series at nongeneric crystalline
-  parameters, together with §6.3’s algebraic factor Sym^(a-b-1) tensor det^(b+1), its
+  parameters, together with §6.3’s canonical algebraic factor Sym^(a-b-1) tensor det^(-a), its
   K-stable type lattice and its contragredient comparison at modular weights.
   The lattice-to-type scalar-extension map also lacks the minimal-type carrier.
   The algebraic type comparison of §2.8 pairs the contragredient type and dual

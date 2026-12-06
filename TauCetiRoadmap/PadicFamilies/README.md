@@ -572,7 +572,16 @@ The finite-set statements use Mathlib’s iterate, factorial, finite-module and 
 
 For a `p`-adic ring `A (A = lim A/pⁿA)` and `N = N₀pʳ` with `p ∤ N₀`, `V(N; A)` is the ring of functions on isomorphism classes of triples `(E, φ, i)` over `p`-adic `A`-algebras — `E` an elliptic curve, `φ : Ê ≅ Ĝ_m` a trivialisation, `i` a level structure compatible with `φ` — compatible with base change; `W(N; A) ⊂ V(N; A)` is the subring of functions whose values at the trivialised Tate curves lie in `A[ζ_{N₀}][[q^{1/N₀}]]`. Evaluation at the Tate curve embeds `V(N; A)` in the `p`-adic completion of `A((q))` with `A`-flat cokernel (the `q`-expansion principle), `V(N; A) = V(N₀; A)`, and classical forms embed via `ω = φ^*(dx/x)`.
 
-`p`-adic rings in Hida's sense; the ordinary Igusa tower of trivialised elliptic curves is constructed here over the level moduli supplied by ModularCurvesPartII §§3.1–3.5 and 5.17.
+`p`-adic rings in Hida's sense. At tame N₀ the base is the multiplicative level
+Y_μ(N₀) of ModularCurves §5.1a and ModularCurvesPartII §§3.8–3.9, 5.17,
+with i:μ_(N₀)↪E[N₀]; retain rigidifying descent when N₀≤3. Construct the ordinary
+Igusa tower of formal trivializations over this base. The p-power compatibility
+in i is determined by the formal trivialization as in (1.6), not by a chosen
+primitive tame root. On Tate(q), i is the canonical μ_(N₀) inclusion and the
+trivialization gives dt/t, so the standard expansion is over A((q)) completed
+p-adically. The all-cusp splitting cover adjoins ζ_(N₀) and q^(1/N₀), explaining
+the larger ring in W(N;A). The point-marked model would require a root already
+at the standard cusp and is not the base used in this q-expansion contract.
 
 Define `V(N; A)` functorially on trivialised triples; the Tate curve `Tate(q)` over `ℤ_p((q))^` carries the canonical trivialisation. `q`-expansion principle (1.8a–`c`): injectivity into `A((q))`, stability under change of `A` and `A`-flatness of the cokernel. The compatibility condition (1.6) makes a level-`N` structure on a trivialised curve equivalent to a level-`N₀` one, so `V(N; A) = V(N₀; A)`. Classical forms of weight `k` embed by evaluating on `(E, ω = φ^*(dx/x))` (1.11).
 

@@ -324,7 +324,19 @@ Define coefficient realization to mean that `b` is the q-expansion, through the 
 
 For a number field `K⊂ℂ`, let `S_k(Γ₀(N),K)` be the coefficient-rational cusp space, `N≥1` and `k≥2`, and let `O=O_(K,λ)` at any finite place, including places dividing `N`. The q-integral submodule `L_q={f : a_n(f)∈O for every n}` is finite free over `O`, spans this `K`-space and is stable under every `T_n`, including `U_ℓ` at level primes. Obtain these properties from ModularForms Layer 8's finite integral Hecke algebra and the coefficient pairing `⟨T,f⟩=a₁(Tf)`, together with Layer 8G's rational structure. They are properties of the actual coefficient submodule, not conditions in a lattice constructor. The analogous statement in weight one uses Layer 8W. For a fixed nebentypus the coefficient field contains its values and the same argument uses its full integral Hecke action. Reduction mod `λ` means the image of this lattice; it does not mean all Katz forms.
 
-At primes away from `N` compare this coefficient lattice with the geometric lattice as follows. Let `O` be the localization of a number-field integer ring at a place `λ` over `p`, with `p∤N`. Choose an integral lift of the diamond character, and assume that its projector is integral. Take the character part of `L=H⁰(X_O,ω^k(−C))`; compare it with the analytic all-cusp integral lattice through the actual moduli family and Tate trivializations. Define the reduction space as
+The rational geometric realization of this coefficient space is ModularForms
+§§8.0–8.2's Y_μ(N) section space, with canonical multiplicative Tate marking.
+Write X_μ(N)=X_(K₁(N)) for its compactification in ModularCurvesPartII §5.17.
+Use that model for the geometric lattice compared with L_q and for the
+coefficient-rational structure in §2.9. At primes dividing N the notation means
+the supplied normal proper level model and its rigidifying descent; it does not
+assert that μ_N-embeddings alone give the bad-level integral moduli functor.
+The point model remains X₁(N). After adjoining ζ_N, evaluation α↦α(ζ_N)
+compares its Hodge sections with the multiplicative model on the same family,
+with the cyclotomic action retained on descent. Neither model has its rational
+structure silently identified with the other.
+
+At primes away from `N` compare this coefficient lattice with the geometric lattice as follows. Let `O` be the localization of a number-field integer ring at a place `λ` over `p`, with `p∤N`. Choose an integral lift of the diamond character, and assume that its projector is integral. Take the character part of `L=H⁰(X_μ(N)_O,ω_μ^k(−C))`; compare it with the analytic all-cusp integral lattice through the actual moduli family and Tate trivializations. Define the reduction space as
 
 `S_red=im(L/λL → S_k(X_κ))`.
 

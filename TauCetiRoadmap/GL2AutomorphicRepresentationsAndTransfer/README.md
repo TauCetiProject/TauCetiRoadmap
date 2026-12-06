@@ -24,6 +24,8 @@ local integral/factor prefix through AL.2.1.4, then its GL₂ newvector targets;
 use AL.3's local Rankin–Selberg factor prefix before R16.0/local-langlands. R16.3 computes
 explicit parameters on that correspondence. R16.4–R16.6 constructs the Hecke-field comparison
 and the classical/Hilbert dictionary from the named automorphic suppliers.
+The newvector q-expansion comparison also uses the elliptic multiplicative moduli
+of ModularCurves and the arithmetic sections and descent of ModularForms.
 R17.1 consumes PadicLocalLanglandsForGL2Qp §6.9 at degree two and constructs the
 quaternionic parameter, split and real comparisons; R17.2–R17.3 constructs the matching
 test functions and global transfer. Within R17.3, R17.3.8a–R17.3.8d build the classical
@@ -945,7 +947,10 @@ The specialization provides the following API.
 
 *Needs:* AutomorphicFormsOnReductiveGroups §§7.2–7.3; AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors); R16.2/archimedean-classification; R16.4/global-multiplicity-one; R16.4/strong-multiplicity-one; R16.1/finite-level-comparison; ModularForms Layer 4; Tau Ceti `HeckeRing.GL2.Newform`; Tau Ceti `HeckeRing.GL2.Newform.qExpansion_coeff_one`.
 
-*Source:* [jl70], §11, Proposition 11.1.1 p. 183; §5, Theorem 5.11 pp. 85–86. Specialize AutomorphicFormsOnReductiveGroups §§7.2–7.3 via R16.1/finite-level-comparison.
+*Source:* AutomorphicFormsOnReductiveGroups §§7.2–7.3 supplies the primitive
+correspondence, specialized through R16.1/finite-level-comparison; [jl70],
+product formula (11.1.2), p.183, supplies Whittaker factorization, and §5,
+Theorem 5.11, pp.85–86, supplies the archimedean representation comparison.
 
 ### R16.6.2 The complete level and Hecke dictionary
 
@@ -961,134 +966,130 @@ Write `n=v_p(N)` and `c=v_p(cond χ)`. ModularForms Layer 4 gives `a_p≠0` prec
 
 ### R16.6.2a Normalized newvectors and the Hecke-field q-expansion on Y_μ(N)
 
-For the normalized primitive newform `f` of R16.6.1, of weight `k≥2`, level `N>0` and
-nebentypus `χ`, let `π` be its unitary automorphic representation and put
-`π_alg = π_f ⊗ |det|_f^{−(k−2)/2}` as in R16.4.5. Let `E⊂ℂ` be the Hecke field supplied
-there, identified with the field of the newform coefficients and nebentypus values.
-Fix the standard character `ψ : ℚ\𝔸_ℚ → ℂ×`, with `ψ_∞(x)=exp(2πix)` and each finite
-component of conductor `ℤ_p`. In the finite Whittaker model of `π_alg`, form
-`W_alg° = ⊗_p W_alg,p°` from the normalized Casselman vectors of
-AutomorphicLFunctionsAndLocalFactors AL.2.2.4–AL.2.2.5, with `W_alg,p°(1)=1`.
-The level fixes the bottom row to `(0,1)` modulo `N`:
+Let f be a normalized primitive newform of weight k≥1, level N>0 and nebentypus χ.
+Use R16.6.1 for k≥2 and R16.6.6 for k=1. Let π be its unitary automorphic
+representation, Π its finite part, and E⊂ℂ the coefficient field of ModularForms §8.1.
+For k≥2 put π_alg=Π⊗|det|_f^{−(k−2)/2}; R16.4.5 identifies E with its rationality field.
+Fix ArithmeticGaloisRepresentations §2.7's character ψ:ℚ\𝔸_ℚ→ℂ×, with
+ψ_∞(x)=exp(2πix) and ψ_p of conductor ℤ_p. Let W_unit° be the tensor of the
+value-one Casselman vectors in the finite ψ_f-Whittaker model of Π, supplied by
+AutomorphicLFunctionsAndLocalFactors AL.2.2.4–AL.2.2.5. For k≥2 write W_alg°
+for its determinant twist in the model of π_alg, also normalized to have value one.
+
+Use AdelicAlgebraicGroups AA.5.2's subgroup
 
 ```text
-K₁(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : c ≡ 0, d ≡ 1 (mod N) }.
+K₁(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : c ≡ 0, d ≡ 1 (mod N) }
+       = ∏_p K₁(p^{v_p(N)}).
 ```
 
-This is the conventional `K₁(N)` of AdelicAlgebraicGroups AA.5.2 and the implemented
-finite-adelic `level1`; use its local-product comparison and the local conductor exponents of R16.6.1. No new
-subgroup or Whittaker-model carrier is introduced here.
+The local groups are those of R16.1.3 and AL.2.2.1. Its inverse image in GL₂(ℤ̂) is the multiplicative subgroup
+of ModularCurvesPartII §3.8, whose finite image is levelGamma1Mu.
+Distinguish K₁^{pt}(N)={a≡1,c≡0}, with finite image levelGamma1, whose finite image stabilizes
+the point projection Q. The finite K₁ quotient is the multiplicative level problem
+of ModularCurves Convention 5 and §§5.1a, 6.2. No adelic
+Shimura comparison is needed for the coefficient contract below.
 
-Distinguish this from the point stabilizer `K₁^{pt}(N)`, defined by `a≡1,c≡0`. In the
-specified moduli and complex conventions, point-marked `Y₁(N)` corresponds to
-`K₁^{pt}(N)`, whereas the conventional newvector level `K₁(N)` corresponds to `Y_μ(N)`.
-The q-expansion contract below uses the latter multiplicative moduli problem.
+Prove the following comparisons on these supplied carriers.
 
-**Elliptic pairing and outgoing compatibility.** Use ModularCurves §2.5's
-scheme pairing and its comparison with the existing equation-normalized elliptic
-Weil pairing. At `(τ/n,1/n)ᵗ` its value is ζ_n. AbelianSchemesAndArithmeticModuli
-A3.5–A3.7 must prove that its general pairing specializes to this fixed pairing
-through the canonical positive principal polarization, with the same arguments.
-That is an outgoing compatibility requirement on the abelian and PEL suppliers;
-no general abelian-variety pairing or Tate-realization theorem is a prerequisite
-of the elliptic constructions or comparisons here.
-
-Prove the following comparison contract.
-
-1. **Arithmetic coefficient normalization.** For every integer `n≥1`, with `n_f` the finite
-   idele of the positive rational number `n`, prove
+1. **Arithmetic coefficient normalization, k≥1.** For every n≥1, with n_f the finite
+   idele of the positive rational n, prove
 
    ```text
-   a_n(f) = n · W_alg°(diag(n_f,1))
-          = n^(k/2) · W_unit°(diag(n_f,1)).
+   a_n(f) = n^(k/2) W_unit°(diag(n_f,1)).
    ```
 
-   Here `W_unit°` is the normalized finite newvector tensor before the determinant twist.
-   The powers use the positive real value embedded in `ℂ`; `|n_f|_f = n⁻¹`, so the twist
-   gives `W_alg°(diag(n_f,1)) = n^((k−2)/2) W_unit°(diag(n_f,1))`.
-   The coefficient identity includes every prime dividing `N`, using R16.6.2's bad-prime
-   factors and the essential-vector restriction of AL.3.3.5. In particular it asserts
-   `W_alg°(diag(n_f,1)) = a_n(f)/n ∈ E`, not that the raw unitary values lie in `E`.
-2. **Whittaker rationality and conjugation.** For `σ∈Aut(ℂ)`, let
-   `t_σ∈ℤ̂×` satisfy `σ(ψ_f(x))=ψ_f(t_σ x)`. Construct on the supplied finite Whittaker
-   models the semilinear transport
+   The power is the positive real power embedded in ℂ. For k≥2 deduce
+   `a_n(f)=n W_alg°(diag(n_f,1))`, since |n_f|_f=n⁻¹ and
+   `W_alg°(diag(n_f,1))=n^((k−2)/2) W_unit°(diag(n_f,1))`.
+   Include all primes dividing N, using R16.6.2's bad-prime factors and AL.3.3.5's
+   essential-vector restriction. Thus the algebraically normalized diagonal values
+   a_n/n belong to E; the raw unitary values need not belong to E.
+2. **Whittaker rationality and conjugation, k≥2.** Specialize the supplied
+   AL.3.7.3 (=AL.R.5) semilinear action to rank two. For σ∈Aut(ℂ), let
+   t_σ∈ℤ̂× satisfy σ(ψ_f(x))=ψ_f(t_σx). Its formula is
 
    ```text
    T_σ W(g) = σ(W(diag(t_σ⁻¹,1) g)).
    ```
 
-   Prove that it intertwines right translation, lands in the `ψ_f`-Whittaker model of
-   `σπ_alg`, and carries `W_alg°` to the normalized newvector of that conjugate model.
-   The correction matrix belongs to `K₁(N)`, which proves preservation of value one;
-   under the geometric adjugate action it sends `(P,Q)` to `(P,t_σ⁻¹Q)` and fixes
-   the multiplicative marking, consistently with the rational Tate expansion;
-   uniqueness of the Casselman line identifies the vector. On diagonal arguments it
-   commutes with `diag(n_f,1)`, so right `K₁(N)`-invariance gives
-   `T_σ W_alg°(diag(n_f,1)) = σ(W_alg°(diag(n_f,1)))`.
-   For `σ` fixing `E`, the normalized vector is fixed in this semilinear sense. Identify
-   the resulting `E`-line with the newvector line in R16.4.5's finite-part rational model,
-   normalized in its Whittaker realization. This is not a claim that all values of its
-   Whittaker function belong to `E`; unipotent translation still introduces `ψ_f`.
-3. **Geometric q-expansion over E.** For `N≥4`, let `Y_μ(N)_E` and its universal
-   differential line `ω_μ` be ModularCurves §5.1a's fine moduli scheme and line after base
-   change to `E`. Prove that the recovered newform is the complex avatar of a unique
-   section `f_E ∈ H⁰(Y_μ(N)_E, ω_μ^⊗k)` satisfying ModularForms §8.0's cusp-form
-   conditions at every cusp. Its expansion on the canonical `μ_N`-marked `Tate(q)`, with
-   differential `dt/t`, is
+   Use the supplier's equivariant isomorphism to the ψ_f-Whittaker model of
+   σπ_alg, where σπ_alg is AFRG §5.7's galoisTwist consumed through AL.R.5.
+   The new targets here identify its normalized Casselman line: diag(t_σ⁻¹,1)∈K₁(N),
+   so T_σW_alg°(1)=1, and uniqueness identifies it with the normalized vector
+   of σπ_alg. On diagonal arguments the correction commutes with diag(n_f,1),
+   so T_σW_alg°(diag(n_f,1))=σ(W_alg°(diag(n_f,1))). Identify the fixed E-line
+   with R16.4.5's finite-part rational model in its Whittaker realization.
+   This is a specialization of the supplied action, not a second construction
+   of a rational Whittaker model. It does not assert that all Whittaker values
+   lie in E: unipotent translation introduces ψ_f.
+3. **Arithmetic q-expansion, k≥1.** Prove that f is the complex avatar of a unique
+   f_E∈S_k^arith(N,E), with Tate expansion Σ a_n(f)q^n. Use ModularForms
+   §§8.0–8.2's coefficient descent and conjugate forms. For N≥4 its section contract
+   gives a unique section of ω_μ^⊗k on ModularCurves §5.1a's fine Y_μ(N)_E,
+   satisfying the all-cusp conditions. On the canonical μ_N-marked Tate(q), with dt/t,
 
    ```text
-   qexp_∞(f_E) = Σ_(n≥1) (n · W_alg°(diag(n_f,1))) q^n
-              = Σ_(n≥1) a_n(f) q^n ∈ E[[q]],       a_1(f)=1.
+   qexp_∞(f_E) = Σ_(n≥1) n^(k/2) W_unit°(diag(n_f,1)) q^n
+              = Σ_(n≥1) a_n(f)q^n ∈ E[[q]],       a_1(f)=1.
    ```
 
-   This equality uses the specified complex comparison
-   `α_τ(exp(2πi/N))=1/N` and `dt/t=2πi du` of ModularForms §§8.0 and 10D. When passing
-   from full level, use the column frame `(P,Q)ᵗ=(τ/N,1/N)ᵗ` with pairing
-   `exp(2πi/N)`. Classical matrices act by left multiplication, and adelic right
-   translation by `F·g=adj(g)F=det(g)g⁻¹F`. Retaining `Q` and inverting the character
-   `⟨Q⟩→μ_N`, `R↦e_N(P,R)`, both give the stated standard marking on the same `E_τ`. The point, multiplicative and cyclic forgetful maps preserve `τ`
-   and `du`; no period-coordinate change or quotient-isogeny map is part of this
-   newvector-to-q-expansion comparison. Prove
-   compatibility with field extension and with every embedding `σ:E↪ℂ`: conjugating the
-   section and its q-expansion gives the primitive form corresponding to the transported
-   normalized newvector in item 2, with coefficients `σ(a_n(f))`. For `N≤3`, state the same
-   arithmetic-rule and q-expansion identity using §8.0's auxiliary-level descent and
-   stabilizers; make no assertion of a universal elliptic curve on a coarse `Y_μ(N)`.
+   For k≥2 the coefficient is also n W_alg°(diag(n_f,1)). The complex marking is
+   α_τ(exp(2πi/N))=1/N, with dt/t=2πi du, as in ModularForms §10D. The finite
+   frame convention is ModularCurves Convention 5: F_τ=(τ/N,1/N)ᵗ,
+   e_N(P,Q)=ζ_N and α(e_N(P,Q))=Q. Its forgetful maps preserve τ and du.
+   Compatibility with field extension and embeddings σ:E↪ℂ is part of the target.
+   For k≥2 take any extension to Aut(ℂ); item 2's transported vector gives exactly
+   ModularForms §8.2's existsUniqueGaloisConjugate, by uniqueness and equality of
+   all coefficients σ(a_n). Independence of the extension follows from the fixed
+   E-model. For k=1 use §8.2 directly. For N≤3 use §8.0's arithmetic rules and
+   auxiliary-level descent with stabilizers, without a universal coarse family.
 
-The proof compares existing constructions: R16.6.1–R16.6.2 identify the primitive Whittaker
-coefficients, R16.4.5 identifies their Hecke field, and ModularForms §8.0 supplies rational
-descent and the rules-to-sections equivalence. Prove the semilinear Whittaker transport here
-as the rank-two realization of the supplied coefficient conjugation. No canonical period,
-comparison with a Betti or de Rham lattice, integral coefficient claim, or rationality of
-all unitary Whittaker values is asserted. The canonical multiplicative Tate marking makes
-the q-expansion contract over `E`; adjoining a primitive `N`-th root of unity is unnecessary.
-This contract does not use the ShimuraVarieties canonical-model comparison.
+Right translation by u∈K₀(N), with lower-right entry d, acts on W_alg° by
+χ(d)⁻¹. The classical diamond ⟨d⟩_μ:α↦α∘[d] acts on f_E by χ(d).
+The inverse is explained by the finite right action α↦α∘[d⁻¹] of ModularCurves
+§6.2, not by changing the marking or parameter. The geometric inputs here are the elliptic pairing and multiplicative moduli
+from ModularCurves and the arithmetic section comparison from ModularForms.
+
+The coefficient comparison uses R16.6.1–R16.6.2 and R16.6.6, the Hecke field uses
+R16.4.5 and ModularForms §8.1, semilinear Whittaker transport is supplied by AL.3.7.3,
+and arithmetic descent and sections by ModularForms §§8.0–8.2. No period comparison
+with Betti or de Rham lattices, or integral coefficient assertion, is made.
 
 **Checks.**
-- For the weight-12 discriminant form, `a_1=1`, `a_2=−24`, `E=ℚ`. The two finite diagonal
-  values are `W_alg°(diag(2_f,1))=−12` and `W_unit°(diag(2_f,1))=−3/8`;
-  `2·(−12)=2^6·(−3/8)=−24`. Omitting the norm factor fails this test.
-- At weight two the algebraic determinant twist is trivial, but the coefficient is still
-  `n W_unit°(diag(n_f,1))`; triviality of that twist does not remove the Whittaker modulus.
-- At a ramified prime with `a_p(f)=0`, both diagonal values at `p_f` vanish. A formula
-  limited to good primes does not establish item 1 or the full q-expansion contract.
-- In `T_σ`, replacing the correction by `diag(1,t_σ⁻¹)` would generally fail the last-row
-  level condition. With the specified correction, `W_alg°(diag(t_σ⁻¹,1))=1`.
-- Evaluating the multiplicative Tate marking needs no primitive root over `E`. Replacing
-  it by the point `ζ_N` would instead specify data over `E(ζ_N)((q))`.
+- For Δ, W_alg°(diag(2_f,1))=−12 and W_unit°(diag(2_f,1))=−3/8;
+  2·(−12)=2^6·(−3/8)=−24. At k=2 the twist is trivial but the coefficient still
+  contains n, not just W_unit°.
+- For η(z)²η(11z)², a₁₁=1 and a₂₂=−2, so the ramified diagonal values are
+  W_alg°(diag(11_f,1))=1/11 and W_alg°(diag(22_f,1))=−1/11.
+  A formula putting zero at every bad prime fails this test; include also a_p=0.
+- The alternative correction diag(1,t_σ)=t_σ·diag(t_σ⁻¹,1) has the same
+  Whittaker character but introduces σ(χ(t_σ))⁻¹. For complex conjugation and
+  odd k it gives −1 at the identity, not 1. Applying the correct T_σ to a vector
+  normalized for K₁^{pt} instead gives σ(χ(t_σ)), also −1 in this test.
+  The alternative diag(1,t_σ⁻¹) fails already to preserve the ψ_f character.
+- If χ(d)=i, right K₀ translation gives −i and classical diamond gives i,
+  as in R16.1.6. This separates the two character conventions.
+- On the finite Tate frame F=(q^(1/N),ζ_N)ᵗ after adjoining both entries,
+  σF=F·diag(t_σ,1). The inverse label diag(t_σ⁻¹,1) undoes it; both labels lie
+  in K₁(N) and fix the canonical μ_N-embedding. The correction in T_σ multiplies
+  g on the left; it can be read as right multiplication at g=1 and diagonal g
+  because they commute, not at arbitrary g.
+- The multiplicative marking and dt/t require no ζ_N over E. Specifying the point
+  ζ_N instead requires E(ζ_N)((q)); these are different descent data.
 
-*Needs:* R16.4.5; R16.6.1–R16.6.2; R16.4/global-whittaker-expansion and global-multiplicity-one;
-AutomorphicLFunctionsAndLocalFactors AL.2.2.1–AL.2.2.5, AL.3.3.5 and AL.R.5;
-AdelicAlgebraicGroups AA.1.5 and AA.5.2; ModularCurves §5.1a (the algebraic fine curve and
-universal differential line); ModularForms §§8.0–8.1 and 10D (the arithmetic section
-contract, coefficient descent and complex/Tate normalization); ArithmeticGaloisRepresentations
-§2.7 (the standard global additive character).
+*Needs:* R16.4.2–R16.4.3 and R16.4.5; R16.6.1–R16.6.2 and, for k=1, R16.6.6;
+AutomorphicLFunctionsAndLocalFactors AL.2.2.1–AL.2.2.5, AL.3.3.5 and AL.3.7.3 (=AL.R.5);
+AdelicAlgebraicGroups AA.1.5 and AA.5.2; ModularCurves Convention 5, §§2.5, 5.1a and 6.2;
+ModularForms §§8.0–8.2 and 10D; ArithmeticGaloisRepresentations §2.7.
 
-*Sources:* [Raghuram–Tanabe, *Notes on the arithmetic of Hilbert modular forms*](https://tildesites.bowdoin.edu/~ntanabe/hilbert_arithmetic.pdf),
-§3.2.3 and Lemma 3.11, printed p. 16, for the cyclotomic semilinear action and the
-normalized-newvector rational structure; [jl70], §11, Proposition 11.1.1, p. 183, for the
-primitive correspondence; the Casselman and essential-vector sources of AL.2.2 and
-AL.3.3.5, and the arithmetic-form/Tate-expansion sources of ModularForms §8.0.
+*Sources:* [rt11], §3.2.3, Lemma 3.11, printed p.16, for the supplied semilinear
+Whittaker action, and §3.3.1, Proposition 3.14, printed p.19, for its normalized-newvector
+compatibility. Use R16.6.1's supplied primitive correspondence and [jl70], product
+formula (11.1.2), p.183, for the Whittaker product; Proposition 11.1.1 is multiplicity
+one, not the newform correspondence. The local inputs are the Casselman and
+essential-vector sources of AL.2.2 and AL.3.3.5; the geometric inputs are the
+arithmetic-form and Tate-expansion sources of ModularForms §8.0.
 
 ### R16.6.3 Hilbert cohomological algebraic weights
 
@@ -1168,7 +1169,12 @@ For one embedding, (k,m)=(2,0) gives the trivial line and (3,1) gives the two-di
 
 ### Dependencies
 
-R16.2–R16.5; AutomorphicFormsOnReductiveGroups §§7.2–7.3; ModularForms Layers 3–4; AutomorphicSpectralTheory §§0.48–0.49; R16.4/cohomological-rationality; R16.1/finite-level-comparison; ArithmeticGaloisRepresentations Layer 2.
+R16.2–R16.5; AutomorphicFormsOnReductiveGroups §§7.2–7.3; ModularForms Layers 3–4,
+§§8.0–8.2 and 10D; ModularCurves Convention 5, §§2.5, 5.1a and 6.2;
+AutomorphicLFunctionsAndLocalFactors AL.2.2, AL.3.3.5 and AL.3.7.3;
+AdelicAlgebraicGroups AA.1.5 and AA.5.2; AutomorphicSpectralTheory §§0.48–0.49;
+R16.4/cohomological-rationality; R16.1/finite-level-comparison;
+ArithmeticGaloisRepresentations Layer 2 and §2.7.
 
 ## Layer R17.1: Quaternionic local transfer
 
@@ -3423,10 +3429,13 @@ At Tau Ceti `2fd255d9`, import the following APIs rather than reproducing them.
 
 ### From roadmaps
 
-For R16.6.2a, ModularCurves §5.1a supplies `Y_μ(N)` for `N≥4`, its universal elliptic
-curve and differential line. ModularForms §§8.0–8.1 and 10D supply the arithmetic
+For R16.6.2a, ModularCurves Convention 5 and §§2.5, 6.2 supply the finite frame action,
+Weil pairing and multiplicative quotient; §5.1a supplies `Y_μ(N)` for `N≥4`, its universal elliptic
+curve and differential line. ModularForms §§8.0–8.2 and 10D supply the arithmetic
 rules-to-sections equivalence with all-cusp conditions, descent through coefficients and
 auxiliary levels, and the `μ_N`-marked Tate/complex comparison normalized by `dt/t`.
+ArithmeticGaloisRepresentations §2.7 supplies ψ with its local conductors.
+AL.3.7.3 (=AL.R.5) supplies the semilinear action and rational Whittaker model.
 AutomorphicLFunctionsAndLocalFactors AL.2.2.4–AL.2.2.5 supply the attained minimal line
 and value-one Casselman vector; AL.3.3.5 supplies its essential-vector restriction.
 AdelicAlgebraicGroups AA.1.5 and AA.5.2 identify the product of local last-row levels
@@ -3621,6 +3630,11 @@ Its tame scalar-residue condition differs from the last-row K₁ condition here;
 matrix-unit and coefficient-map vocabulary is used throughout.
 
 ## References
+
+- [rt11] A. Raghuram and N. Tanabe, [*Notes on the arithmetic of Hilbert modular forms*](https://tildesites.bowdoin.edu/~ntanabe/hilbert_arithmetic.pdf),
+  J. Ramanujan Math. Soc. 26 (2011), 261–319. §3.2.3, Lemma 3.11 and §3.3.1,
+  Proposition 3.14 (printed pp.16,19 of the linked preprint) give the semilinear action
+  and normalized-newvector compatibility used in R16.6.2a.
 [jl70] H. Jacquet and R. P. Langlands, Automorphic forms on GL(2). LNM 114 (1970); locators cite the IAS retypeset edition (2026).
 [jl70-ubc] The same work as [jl70]; locators cite the pagination of the UBC Digital Mathematics Archive retypesetting.
 [casselman73]: https://doi.org/10.1007/BF01428197 "W. Casselman, On some results of Atkin and Lehner. Math. Ann. 201 (1973), 301–314."
