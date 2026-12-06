@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Section fingerprints: what a roadmap section asks for, as a hash, under a numbered rule.
+
+A section id says which section; its fingerprint says what it asks for. Rule 1 (`Fingerprints`) hashes
+the section's own text with what it inherits: its roadmap's opening material, its layer's introduction
+and Dependencies subsection, and the signatures of the `Suggested.lean` declarations its text names
+(`lean_signatures`). An edit to another section leaves it unchanged. `gen_goals.py` writes it into the
+goals' items files and `gen_umbrella.py` into the umbrellas' target lists, so that one section carries
+one fingerprint in every list; both import this module, which imports neither.
+"""
+
+from __future__ import annotations
+
+import collections
+import hashlib
+import pathlib
+import re
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from gen_umbrella import Roadmap, Unit
+
+FP_RULE = 1
+FP_RULE_LINE = f"<!-- fingerprint-rule: {FP_RULE} -->"
+FP_SHOWN = 12          # hex digits of the `fp:` clause
+FP_SEP = "\n\x1e\n"    # between the parts hashed; it occurs in no README
+LEAN_DECL = re.compile(
+    r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*\n?[ \t]*)*(?:(?:private|protected|noncomputable|partial|unsafe|nonrec)[ \t]+)*"
+    r"(?P<kw>class[ \t]+inductive|class[ \t]+abbrev|theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque"
+    r"|axiom)\b(?:[ \t]+(?P<name>[^\s(\[{⦃:]+))?", re.M)
+LEAN_SCOPE = re.compile(r"^[ \t]*(?:(?:noncomputable|public)[ \t]+)?(?P<kw>namespace|section|end)\b[ \t]*(?P<name>[^\s-]*)",
+                        re.M)
+# commands that change what a later declaration's statement means; at the start of a line, as a tactic
+# block's `open ... in` is not
+LEAN_CONTEXT = re.compile(r"^(?:(?:local|scoped)[ \t]+)?(?:variable|universe|open|export|set_option|include|omit"
+                          r"|notation|infixl|infixr|infix|prefix|postfix|attribute)\b", re.M)
+LEAN_WHOLE = ("structure", "class", "inductive")    # kinds whose fields or constructors are their statement
+LEAN_OPEN = "([{⦃"
+LEAN_CLOSE = ")]}⦄"
+CODE_SPAN = re.compile(r"`([^`\n]+)`")
+
+
+def normalized(text: str) -> str:
+    """Line endings as `\\n`, no white space at the end of a line, no blank line at either end."""
+    lines = [line.rstrip() for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    return "\n".join(lines).strip("\n")
+
+
+def lean_blanked(src: str) -> str:
+    """`src` with comments, docstrings included, and string literals replaced by spaces, offsets
+    kept, so that a declaration's keyword and its `:=` are found only in code."""
+    out, i, depth, n = list(src), 0, 0, len(src)
+    while i < n:
+        if src.startswith("/-", i):
+            depth += 1
+            out[i] = out[i + 1] = " "
+            i += 2
+        elif depth and src.startswith("-/", i):
+            depth -= 1
+            out[i] = out[i + 1] = " "
+            i += 2
+        elif depth:
+            out[i] = out[i] if src[i] == "\n" else " "
+            i += 1
+        elif src.startswith("--", i):
+            while i < n and src[i] != "\n":
+                out[i] = " "
+                i += 1
+        elif src[i] == '"':
+            out[i] = " "
+            i += 1
+            while i < n and src[i] != '"' and src[i] != "\n":
+                if src[i] == "\\":
+                    out[i] = " "
+                    i += 1
+                if i < n:
+                    out[i] = " "
+                    i += 1
+            if i < n and src[i] == '"':
+                out[i] = " "
+                i += 1
+        else:
+            i += 1
+    return "".join(out)
+
+
+def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
+    """Full name -> (source text of its signature, how many components of the full name its declaration
+    writes) of each named declaration of a Lean file. The signature is the declaration's text, to its `:=`,
+    `where` or first `|` outside brackets, or all of it for a structure, class or inductive type, after the
+    commands in scope before it that open a namespace or section or change what a statement means
+    (`LEAN_CONTEXT`: `variable`, `universe`, `open`, notation and the like), each normalized (`normalized`).
+    A proof is outside it; a field, a constructor or a variable a statement binds is inside."""
+    code = lean_blanked(src)
+    marks = [(m.start(), "scope", m) for m in LEAN_SCOPE.finditer(code)]
+    marks += [(m.start(), "context", m) for m in LEAN_CONTEXT.finditer(code)]
+    marks += [(m.start(), "decl", m) for m in LEAN_DECL.finditer(code)]
+    marks.sort(key=lambda x: x[0])
+    starts = [p for p, _k, _m in marks]
+
+    def text(a: int, b: int) -> str:
+        """The source from `a` to the last code before `b`: no comment or docstring that follows it."""
+        return normalized(src[a:a + len(code[a:b].rstrip())])
+
+    out: dict[str, tuple[str, int]] = {}
+    frames: list[tuple[str, list[str], list[str]]] = [("file", [], [])]    # (kind, namespace parts, context)
+    for n, (pos, kind, m) in enumerate(marks):
+        nxt = starts[n + 1] if n + 1 < len(starts) else len(code)
+        if kind == "scope":
+            if m.group("kw") == "end":
+                if len(frames) > 1:
+                    frames.pop()
+                continue
+            parts = m.group("name").split(".") if m.group("kw") == "namespace" and m.group("name") else []
+            frames.append((m.group("kw"), parts, [text(pos, nxt)]))
+            continue
+        if kind == "context":
+            frames[-1][2].append(text(pos, nxt))
+            continue
+        name = (m.group("name") or "").rstrip(".")
+        if not name:
+            continue
+        stop = nxt
+        if m.group("kw").split()[0] not in LEAN_WHOLE:
+            depth, i = 0, m.end()
+            while i < nxt:
+                c = code[i]
+                if c in LEAN_OPEN:
+                    depth += 1
+                elif c in LEAN_CLOSE:
+                    depth = max(0, depth - 1)
+                elif depth == 0 and (code.startswith(":=", i) or (c == "|" and not code[code.rfind("\n", 0, i) + 1:i].strip())
+                                     or (code.startswith("where", i) and not (code[i - 1:i].isalnum() or
+                                                                               code[i + 5:i + 6].isalnum()))):
+                    stop = i
+                    break
+                i += 1
+        full = name[len("_root_."):] if name.startswith("_root_.") else \
+            ".".join([p for _k, parts, _c in frames for p in parts] + [name])
+        context = [c for _k, _p, cs in frames for c in cs]
+        out.setdefault(full, (normalized("\n".join(context + [text(pos, stop)])), len(name.split("."))))
+    return out
+
+
+class Fingerprints:
+    """Section fingerprints under rule 1: SHA-256 of, in order and joined by `FP_SEP`, the rule number; the
+    roadmap's opening material (its README before the first layer heading, or before its first unit when
+    it has no layer); the introduction of the unit's layer (the layer's text before its first section or
+    nested layer) and that layer's `Dependencies` subsections; the unit's own text (its lines that no unit
+    nested in it owns; a layer that is an item is such a unit); and the signature (`lean_signatures`: the
+    statement with the context commands in scope before it, a structure's fields, no proof) of each
+    declaration of the roadmap's `Suggested.lean` that the unit's own text names in code font, by
+    its full name or a dot-separated tail of it, in the file's order. Each part is `normalized` first, so
+    only line endings and white space at the end of lines or parts are ignored."""
+
+    def __init__(self, root: pathlib.Path):
+        self.root = root
+        self._opening: dict[Roadmap, str] = {}
+        self._lean: dict[Roadmap, tuple[dict[str, str], dict[str, list[str]]]] = {}
+
+    def opening(self, rm: Roadmap) -> str:
+        if rm not in self._opening:
+            units = sorted(rm.units().values(), key=lambda u: u.line)
+            first = next((u.line for u in units if u.kind == "layer"), units[0].line if units else None)
+            lines = rm.readme.lines if first is None else rm.readme.lines[:first - 1]
+            self._opening[rm] = normalized("\n".join(lines))
+        return self._opening[rm]
+
+    def lean(self, rm: Roadmap) -> tuple[dict[str, str], dict[str, list[str]]]:
+        """The roadmap's `Suggested.lean` signatures by full name, and the full names each name in code
+        font can mean: a dot-separated tail of the full name that holds at least the name as declared,
+        so `X` does not name `tateSeries.X`."""
+        if rm not in self._lean:
+            path = self.root / rm.rel / "Suggested.lean"
+            try:
+                sigs = lean_signatures(path.read_text(encoding="utf-8")) if path.is_file() else {}
+            except UnicodeDecodeError:
+                sigs = {}
+            tails: dict[str, list[str]] = collections.defaultdict(list)
+            for full, (_sig, written) in sigs.items():
+                parts = full.split(".")
+                for k in range(len(parts) - written + 1):
+                    tails[".".join(parts[k:])].append(full)
+            self._lean[rm] = ({full: sig for full, (sig, _w) in sigs.items()}, tails)
+        return self._lean[rm]
+
+    @staticmethod
+    def own_text(u: Unit) -> str:
+        rm, lines = u.roadmap, u.roadmap.readme.lines
+        rm.units()
+        rows = range(u.line, u.end + 1)
+        if u.structural:
+            rows = [no for no in rows if rm.owner[no] is u]
+        return normalized("\n".join(lines[no - 1] for no in rows))
+
+    @staticmethod
+    def layer_text(u: Unit) -> str:
+        rm = u.roadmap
+        layer = rm.layer_of(u)
+        if layer is None:
+            return ""
+        lines = rm.readme.lines
+        first = min((c.line for c in layer.children), default=layer.end + 1)
+        parts = [normalized("\n".join(lines[layer.line - 1:first - 1]))]
+        for no, _lvl, a, b in rm.dependency_subsections():
+            if rm.owner[no] is layer:
+                parts.append(normalized(rm.readme.text[rm.readme.starts[no - 1]:b]))
+        return "\n\n".join(parts)
+
+    def signatures(self, u: Unit) -> list[str]:
+        """The full names of the `Suggested.lean` declarations the unit's own text names, in the file's order."""
+        sigs, tails = self.lean(u.roadmap)
+        named = {full for m in CODE_SPAN.finditer(self.own_text(u)) for full in tails.get(m.group(1).strip(), ())}
+        return [full for full in sigs if full in named]
+
+    def parts(self, u: Unit) -> tuple[str, str, str, str]:
+        """(opening material, layer text, own text, signatures), the parts hashed after the rule number."""
+        sigs = self.lean(u.roadmap)[0]
+        return (self.opening(u.roadmap), self.layer_text(u), self.own_text(u),
+                FP_SEP.join(sigs[f] for f in self.signatures(u)))
+
+    def __call__(self, u: Unit) -> str:
+        *text, lean = self.parts(u)
+        text = FP_SEP.join([str(FP_RULE), *text] + ([lean] if lean else []))
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
