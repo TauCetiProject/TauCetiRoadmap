@@ -2968,7 +2968,8 @@ complex coordinate opens, retaining plurisubharmonicity and their distributional
 (Demailly, I §2.A–B, pp. 13–16, I §2.D.3, p. 19, I (3.20), p. 25; III (1.1)–(1.14),
 pp. 129–133, (1.21)–(1.22), pp. 135–136; III (2.2)–(2.3) and proof, pp. 138–140).
 *Needs:* ComplexKahlerGeometry K5a's `BundleTest`, `BundleDistribution`, density bundle,
-real/complex and chart comparisons, restriction/gluing and distributional operator action;
+real/complex and chart comparisons and restriction/gluing, and K5a.DistributionalAction's
+distributional operator action;
 DifferentialGeometry Layers 0–2 and 5 (forms, orientation, partitions of unity,
 integration and Stokes); Mathlib `TestFunction`, `Distribution`, `Distribution.lineDerivCLM`,
 `Distribution.ofFun`, `Distribution.delta`, convolution and Radon measures.
