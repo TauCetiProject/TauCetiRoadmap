@@ -14,6 +14,12 @@ import TauCeti.CategoryTheory.Semisimple.Basic
 import TauCeti.CategoryTheory.Semisimple.GrothendieckRing
 import TauCeti.CategoryTheory.Simple.Classes
 import TauCeti.CategoryTheory.Monoidal.Envelope.Quotient
+import TauCeti.Algebra.TemperleyLieb.MarkovTrace
+import TauCeti.Algebra.TemperleyLieb.JonesWenzl
+import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BinaryForm.Basic
+import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
+import TauCeti.Algebra.Coalgebra.Comodule.Finite.Abelian
+import TauCeti.Algebra.Coalgebra.Comodule.Finite.Monoidal
 
 /-!
 # Quantum groups at roots of unity and their fusion categories: target signatures
@@ -75,6 +81,18 @@ induction and linkage (Layer 7, whose strong linkage relation is defined below),
 tilting classification and tensor closure (Layer 8), the definition 9.2 itself, the sign
 comparison (1.6), the change of root datum (1.7), the comparison of `Tilt_q(SL₂)` with
 Temperley–Lieb at every `q ∈ kˣ` (10.2), and its consequences for `PGL₂` and `GL₂` (10.3).
+
+The classical corollaries at `q = 1` that need no `U_A` in their statement are stated: on Tau Ceti's
+spin model `TauCeti.TemperleyLieb.spinRep` at `q = 1`, the evaluation representation of the
+Temperley–Lieb algebra at `δ = −2` on `(K²)^⊗n` (with `false` the first basis vector its cap is
+`−ω` and its cup `e₀ ⊗ e₁ − e₁ ⊗ e₀`, for `ω` the determinant form, so each generator acts as
+`η ∘ ω`), faithfulness over every field and the Rumer–Teller–Weyl commutant over every infinite
+field (README 10.4), and the Jones–Wenzl projections as symmetrizers in characteristic zero
+(README 10.5); and, in Tau Ceti's `TauCeti.FGComoduleCat` on the binary forms
+`TauCeti.SpecialLinear.binaryForms`, the Clebsch–Gordan rule and the classification of the simple
+objects of `Rep(SL₂)` in characteristic zero (README 10.5). The equivalences of the Temperley–Lieb
+envelopes with tilting modules and with `Rep(SL₂)`, `Rep(GL₂)` and `Rep(PGL₂)` (README 10.4–10.7)
+need a linear Temperley–Lieb category, which is not at the pins.
 -/
 
 noncomputable section
@@ -383,5 +401,73 @@ theorem semisimplification (h : SemisimplificationHypotheses k C) (I : MonoidalI
         (Simple ((toMonoidalQuotient I).obj X) ↔ leftDim X ≠ 0) := sorry
 
 end Semisimplification
+
+/-! ## Layers 10.4–10.5: the classical corollaries at `q = 1` -/
+
+section Classical
+
+/-- **Faithfulness at `δ = −2`** (README 10.4). Over every field, the spin model at `q = 1`, the
+representation of the Temperley–Lieb algebra on `n` strands at `δ = −2` on `(K²)^⊗n`, is
+injective: a corollary of 10.2 at `q = 1`, which identifies the algebra with
+`End_SL₂((K²)^⊗n)` in every characteristic. -/
+theorem injective_spinRep_one (K : Type*) [Field K] {δ : K}
+    (hδ : δ = -(((1 : Kˣ) : K) + (((1 : Kˣ)⁻¹ : Kˣ) : K))) (n : ℕ) :
+    Function.Injective (TauCeti.TemperleyLieb.spinRep (n := n) (1 : Kˣ) hδ) :=
+  sorry
+
+/-- **The Rumer–Teller–Weyl theorem, on endomorphisms** (README 10.4). Over every infinite field,
+the image of the Temperley–Lieb algebra on `n` strands at `δ = −2` in `End((K²)^⊗n)` is exactly
+the commutant of the diagonal action of `SL₂(K)`, the matrix of `g` on `(K²)^⊗n` having entries
+`∏ₗ g (s l) (t l)` at the spin configurations `s`, `t`. With `injective_spinRep_one`, the planar
+matchings on `2n` points are a basis of the `SL₂`-equivariant endomorphisms, in every
+characteristic; infiniteness is needed for the points of `SL₂` to detect comodule maps. -/
+theorem range_spinRep_one_eq_centralizer (K : Type*) [Field K] [Infinite K] {δ : K}
+    (hδ : δ = -(((1 : Kˣ) : K) + (((1 : Kˣ)⁻¹ : Kˣ) : K))) (n : ℕ) :
+    (TauCeti.TemperleyLieb.spinRep (n := n) (1 : Kˣ) hδ).range =
+      Subalgebra.centralizer K
+        (Set.range fun g : Matrix.SpecialLinearGroup Bool K ↦
+          Matrix.of fun s t : Fin n → Bool ↦ ∏ l, (g : Matrix Bool Bool K) (s l) (t l)) :=
+  sorry
+
+/-- **The Jones–Wenzl projection is the symmetrizer** (README 10.5). Over a field of
+characteristic zero, at `δ = −2` the spin model sends the Jones–Wenzl projection on `n` strands to
+`(n!)⁻¹ ∑_σ σ`, the projection of `(K²)^⊗n` onto its symmetric tensors `Sym^n K²`. Each generator
+acts as `s_i − 1`, with `s_i` the transposition of the factors `i`, `i + 1`. -/
+theorem spinRep_one_jonesWenzl (K : Type*) [Field K] [CharZero K] {δ : K}
+    (hδ : δ = -(((1 : Kˣ) : K) + (((1 : Kˣ)⁻¹ : Kˣ) : K))) (n : ℕ) :
+    TauCeti.TemperleyLieb.spinRep (n := n) (1 : Kˣ) hδ (TauCeti.TemperleyLieb.jonesWenzl δ n) =
+      (n.factorial : K)⁻¹ • ∑ σ : Equiv.Perm (Fin n),
+        Matrix.of fun s t : Fin n → Bool ↦ if s = t ∘ σ then (1 : K) else 0 :=
+  sorry
+
+/-- The binary forms of degree `d`, as an object of Tau Ceti's category `Rep(SL₂)` of
+finite-dimensional comodules over `O(SL₂)`: the subcomodule
+`TauCeti.SpecialLinear.binaryForms K d` of the polynomial functions on `K²`, with its inherited
+coaction. -/
+noncomputable abbrev binaryFormsRep (K : Type u) [Field K] (d : ℕ) :
+    TauCeti.FGComoduleCat.{u, u, u} K (TauCeti.SpecialLinear.coordinateHopfAlgebra K 2) :=
+  letI := TauCeti.SpecialLinear.polynomialComodule K 2
+  TauCeti.FGComoduleCat.of (TauCeti.SpecialLinear.binaryForms K d)
+
+/-- **Clebsch–Gordan for `SL₂`** (README 10.5). Over a field of characteristic zero,
+`Sym^a V ⊗ Sym^b V ≅ ⊞ Sym^c V` over `c = a + b, a + b − 2, …, |a − b|` in `Rep(SL₂)`, with the
+binary forms of degree `c` as `Sym^c V`: 10.1 at `q = 1` through 1.8, or the Temperley–Lieb
+Clebsch–Gordan rule transported along 10.5's equivalence. -/
+theorem nonempty_tensor_iso_biproduct_binaryFormsRep (K : Type u) [Field K] [CharZero K]
+    (a b : ℕ) :
+    Nonempty (binaryFormsRep K a ⊗ binaryFormsRep K b ≅
+      ⨁ fun c : Fin (min a b + 1) ↦ binaryFormsRep K (a + b - 2 * (c : ℕ))) :=
+  sorry
+
+/-- **The simple objects of `Rep(SL₂)`** (README 10.5). Over a field of characteristic zero, every
+simple finite-dimensional `SL₂`-comodule is isomorphic to the binary forms of exactly one
+degree. -/
+theorem existsUnique_nonempty_iso_binaryFormsRep (K : Type u) [Field K] [CharZero K]
+    (X : TauCeti.FGComoduleCat.{u, u, u} K (TauCeti.SpecialLinear.coordinateHopfAlgebra K 2))
+    [Simple X] :
+    ∃! d : ℕ, Nonempty (X ≅ binaryFormsRep K d) :=
+  sorry
+
+end Classical
 
 end TauCetiRoadmap.QuantumGroupsAtRootsOfUnity

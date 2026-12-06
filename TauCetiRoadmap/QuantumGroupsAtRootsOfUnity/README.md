@@ -54,8 +54,12 @@ factor is the Verlinde category of `G`. At `q = −1` the sign comparison of
 QuantumEnvelopingAlgebras 5.3 identifies `Rep_(−1)(G)` with `Rep_1(G)` as a `k`-linear category
 (1.6), though not as a monoidal one. In semisimple rank one, 10.2 gives
 `Karoubi (Mat_ TL(k, −[2]_q)) ≌ Tilt_q(SL₂)` for every `q ∈ kˣ`, and 10.3 identifies
-`Tilt_q(PGL₂)` with its even part and `Tilt_q(GL₂)` with its parity-matched `ℤ`-graded objects;
-TemperleyLieb Layer 8 derives `Rep(SL₂)`, `Rep(GL₂)` and `Rep(PGL₂)` from them.
+`Tilt_q(PGL₂)` with its even part and `Tilt_q(GL₂)` with its parity-matched `ℤ`-graded objects.
+At `q = ±1`, 10.4–10.7 derive from them, over every field, the Rumer–Teller–Weyl basis and the
+equivalences of the Temperley–Lieb envelopes (at `δ = ∓2`, determinant-graded, and even) with the
+tilting modules of the algebraic groups `SL₂`, `GL₂` and `PGL₂`, and in characteristic zero with
+all of `Rep(SL₂)` (twisted by the sign 3-cocycle of its centre at `δ = 2`), `Rep(GL₂)` and
+`Rep(PGL₂)`, with the Jones–Wenzl projections as symmetrizers and the Clebsch–Gordan rule.
 
 The algebra comes from QuantumEnvelopingAlgebras, which works with a full root datum throughout
 (its 0.1): the generic quantum group, its Hopf structure,
@@ -76,8 +80,8 @@ characters, as for `GL_n` and `SL_n` (Layer 4), and in general through canonical
 bases (Layer 5) and based modules over `ℤ[v, v⁻¹]`, specialized to every field (Layer 6). Layer 7
 is quantum induction and the strong linkage principle, Layer 8 the tilting
 modules, and Layer 9 the semisimplification, the alcove description and the Kac–Walton formula.
-Layer 10 instantiates everything in semisimple rank one and compares `SL₂`, `PGL₂` and `GL₂` with
-Temperley–Lieb, at every `q`.
+Layer 10 instantiates everything in semisimple rank one, compares `SL₂`, `PGL₂` and `GL₂` with
+Temperley–Lieb at every `q`, and derives the classical comparisons at `q = ±1` as corollaries.
 
 Suggested home: `TauCeti/QuantumGroups/RootOfUnity/`.
 
@@ -92,8 +96,8 @@ The work is sequenced in three milestones.
   7–10, for the data `SL₂`, `PGL₂` and `GL₂`.
   This needs QuantumEnvelopingAlgebras Layers 0, 1, 3 and 4 in rank one only, with 5.3's sign
   comparison and 1.8 (from ReductiveGroups §10A.2) for `q = ±1`. In rank one, 7.1 is a direct
-  computation with `H^•_q` of `B_k(sl₂)` and needs no crystal bases. 10.2 and 10.3 at every `q`
-  are what TemperleyLieb Layer 8 consumes.
+  computation with `H^•_q` of `B_k(sl₂)` and needs no crystal bases. 10.4–10.7 then need only
+  10.2, 10.3, 1.8 and TemperleyLieb's evaluation functors (its §§8.4–8.6).
 - **Milestone B (type `A`, no canonical bases):** the same route for `SL_n`, `GL_n` and, through
   1.7, `PGL_n` and the intermediate forms, with 4.1's reduction to generators of `X⁺`.
 - **Milestone C (all types):** Layers 5 and 6, then Layers 7–9 in general. Layer 5 takes the PBW lattices,
@@ -1277,9 +1281,9 @@ With `δ = −[2]_q`:
   every field `k`; in characteristic `0`, `Tilt(SL₂)` is all of
   `TauCeti.FGComoduleCat k O(SL₂)` (3.2). At `q = −1` (`δ = 2`) it identifies
   `Karoubi (Mat_ TL(k, 2))` with `Tilt_(−1)(SL₂)`, which has the same underlying `k`-linear
-  category (1.6). TemperleyLieb Layer 8 derives the classical consequences (the Rumer–Teller–Weyl
-  basis, Clebsch–Gordan, the twisted case `δ = 2`) from these two cases, and `GL₂` and `PGL₂` from
-  10.3.
+  category (1.6). The classical consequences (the Rumer–Teller–Weyl basis in every
+  characteristic, `Rep(SL₂)` in characteristic zero, the symmetrizers, Clebsch–Gordan and the
+  twisted case `δ = 2`) are 10.4–10.6, and the `GL₂` and `PGL₂` forms are 10.3 and 10.7.
 
 *Needs:* 10.1, 8.2, 1.1, 1.6, 1.8; TemperleyLieb Layers 3 and 7; Mathlib `Karoubi`, `Mat_`.
 
@@ -1311,9 +1315,9 @@ For every field `k` and every `q ∈ kˣ`, including `q = ±1`:
   `2d` for `d ∈ ℤ`. So `Hom(V^⊗n ⊗ D^⊗d, V^⊗m ⊗ D^⊗e)` is `Hom_(SL₂)(Δ(ω)^⊗n, Δ(ω)^⊗m)` when
   `n + 2d = m + 2e` and `0` otherwise, and the cup and cap of 10.2 become maps `D → V ⊗ V` and
   `V ⊗ V → D`, the quantum exterior square. Every indecomposable tilting `GL₂`-module is
-  `T(a, b)`, a summand of `V^⊗(a−b) ⊗ D^⊗b`. TemperleyLieb §8.10 builds the determinant-graded
-  Temperley–Lieb category on exactly these Hom spaces and derives from this and 10.2 its
-  equivalence with `Tilt_q(GL₂)`.
+  `T(a, b)`, a summand of `V^⊗(a−b) ⊗ D^⊗b`. TemperleyLieb §8.6's determinant-graded
+  Temperley–Lieb category is graded exactly as these Hom spaces are, and 10.7 identifies its
+  Karoubi envelope with `Tilt_q(GL₂)`.
 - At `q = 1`, 1.8 for the root data of `PGL₂` and `GL₂` turns these into statements about the
   tilting modules of the algebraic groups `PGL₂` and `GL₂`, over every field; in characteristic
   `0` (3.2) every module is tilting, so they describe all of `Rep(PGL₂)` and `Rep(GL₂)`. Through
@@ -1334,9 +1338,253 @@ For every field `k` and every `q ∈ kˣ`, including `q = ±1`:
   `T(2)`, which for `ℓ = 2` (`[2]_q = 0`, for instance `q = i`, or `q = ±1` in characteristic `2`)
   is not `Δ(2)`.
 
+### 10.4 `SL₂` at `q = 1`: tilting modules and the Rumer–Teller–Weyl basis, over every field
+
+Here and in 10.5–10.7, `Rep(G)` for `G = SL₂, GL₂, PGL₂` is Tau Ceti's
+`TauCeti.FGComoduleCat k O(G)` over the coordinate Hopf algebra
+(`TauCeti.SpecialLinear.coordinateHopfAlgebra k 2`, `TauCeti.GeneralLinear.coordinateHopfAlgebra k 2`,
+`TauCeti.ProjectiveGeneralLinear.coordinateHopfAlgebra 2 k`; note the argument order of the last),
+`V` is the standard comodule, `ω(x, y) = x₀ y₁ − x₁ y₀` its determinant form and
+`η = e₁ ⊗ e₀ − e₀ ⊗ e₁`, and `Γ : TL(k, −2) ⥤ Rep(SL₂)` is TemperleyLieb §8.4's evaluation
+functor, `of n ↦ V^⊗n`, cup `η`, cap `ω`. `TLKar k δ` is `Karoubi (Mat_ TL(k, δ))`.
+
+Over every field `k`, prove that the extension `Γ̃ : TLKar k (−2) ⥤ Rep(SL₂)` of `Γ` along
+TemperleyLieb §8.1 is a fully faithful `k`-linear monoidal functor whose essential image is the full
+subcategory of tilting `SL₂`-modules. *Route.* 10.2 at `q = 1`, composed with 1.8, is a `k`-linear
+monoidal equivalence `TLKar k (−2) ≌ Tilt_1(SL₂)`; 1.8 sends `Δ(ω)` to `V` with `v₀ ↦ e₀`,
+`Fv₀ ↦ e₁`, and the tilting objects of `Rep_1(SL₂)` to the tilting `SL₂`-modules (8.2). The
+composite sends the cup to `−η` and the cap to `−ω` (10.2's Checks), so it is `Γ̃` precomposed with
+the automorphism `(cup, cap) ↦ (−cup, −cap)` of `TL(k, −2)`, which is the identity on objects and a
+sign on each diagram.
+
+Corollaries, over every field `k`:
+
+- **Rumer–Teller–Weyl.** `Γ : (of n ⟶ of m) ≃ₗ[k] (V^⊗n ⟶ V^⊗m)`: the images of the planar
+  matchings of `n + m` points are a basis of `Hom_SL₂(V^⊗n, V^⊗m)`, of dimension `catalan ((n + m)/2)`
+  for `n + m` even and `0` otherwise; in particular the noncrossing matchings of `2j` points are a
+  basis of the invariants `(V^⊗2j)^SL₂`. This is the theorem of Rumer–Teller–Weyl, stated with
+  this normalization (circle `−2`, join as tensor product, stitch as contraction) as Kuperberg,
+  Theorem 2.2 (arXiv numbering), over a field of characteristic zero; the derivation here gives it
+  in every characteristic.
+- **The algebra-level forms**, on Tau Ceti's spin model `TauCeti.TemperleyLieb.spinRep` at `q = 1`
+  (through the basis of `(k²)^⊗n` indexed by `Fin n → Bool`, with `false` the vector `e₀`; its cap
+  is `−ω` and its cup `−η`, so its generators act by `η ∘ ω`): `injective_spinRep_one` over every
+  field, and, over every infinite field, `range_spinRep_one_eq_centralizer`, the image being the
+  commutant of the points `Matrix.SpecialLinearGroup Bool k`. The latter also needs that over an
+  infinite field the `k`-points of `SL_n` separate `O(SL_n)`. Prove that separation: pull a
+  function back along the retraction `GL_n → SL_n`, `g ↦ g · diag(det g⁻¹, 1, …, 1)`, and apply
+  Tau Ceti's `TauCeti.GeneralLinear.eq_of_forall_generalLinearToPoint_apply_eq`; so over an
+  infinite field a linear map between finite-dimensional `SL_n`-comodules is a comodule map iff it
+  commutes with every point of `SL_n(k)`.
+- The essential image contains every `V^⊗n` and is closed under summands, and the indecomposable
+  objects of the envelope (the images of the Jones–Wenzl idempotents where they exist,
+  TemperleyLieb §7.4, and in general the summands `T(n)` of `V^⊗n` with highest weight `n`) go to
+  the indecomposable tilting modules.
+
+*Needs:* 10.2, 8.2, 1.8; TemperleyLieb §§3.4, 7.4, 8.1, 8.2, 8.4; Tau Ceti
+`TauCeti.PlanarMatching.isEmpty_of_not_even`, `TauCeti.PlanarMatching.card_planarMatching`,
+`TauCeti.Comodule.endOfPoint`, `TauCeti.GeneralLinear.eq_of_forall_generalLinearToPoint_apply_eq`,
+`TauCeti.TemperleyLieb.spinRep`; Mathlib `Matrix.SpecialLinearGroup`, `Subalgebra.centralizer`.
+
+**Checks.**
+
+- `n = m = 2`: `End_SL₂(V ⊗ V)` has dimension `2 = catalan 2` in every characteristic, spanned by
+  `1` and `η ∘ ω`; the flip is `1 + η ∘ ω`, not a new element. In characteristic `2`, `V ⊗ V` is the
+  indecomposable tilting module `T(2)` (`η ∘ ω` is nilpotent there, `(η ∘ ω)² = −2 η ∘ ω = 0`), and
+  `End(T(2))` is local of dimension `2`.
+- `n = 0`, `m = 4`: `(V^⊗4)^SL₂` has dimension `2 = catalan 2`, while there are three perfect
+  matchings of four points; the crossing one is `θ₁₃θ₂₄ = θ₁₂θ₃₄ + θ₁₄θ₂₃` (the Plücker relation for
+  `θ = η`), a combination of the two noncrossing ones. A basis "by all matchings" would be
+  dependent.
+- The SchurWeyl roadmap's §9.3 proves that the commutant of `Sp₂ = SL₂` on `V^⊗n` is the image of
+  the Brauer algebra `B_n(−2)`; this agrees, since there the crossing acts as minus the flip,
+  `−1 − Γ(e_i)`, which already lies in the image of `TL_n(−2)`. At `n = 2` the Brauer algebra has
+  dimension `3` and its image dimension `2`.
+- In characteristic `2` the binary quadratic forms `TauCeti.SpecialLinear.binaryForms k 2` are not
+  simple (`TauCeti.SpecialLinear.isAtom_binaryForms_iff_of_charP`) and are indecomposable
+  (`TauCeti.SpecialLinear.eq_bot_or_eq_bot_of_le_binaryForms_of_disjoint`), so they are not a
+  direct sum of simples. Of dimension `3`, they are the induced module `∇(2)`, not tilting, so they
+  are not in the essential image of `Γ̃`.
+
+### 10.5 Characteristic zero: `Rep(SL₂)`, symmetrizers and Clebsch–Gordan
+
+Over a field `k` of characteristic zero every object of `Rep(SL₂)` is tilting: this is 8.4 at
+`q = 1` (`ℓ = ∞`) through 1.8, equivalently the linear reductivity of `SL₂`
+(`TauCeti.SpecialLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`). Hence (10.4)
+`Γ̃ : TLKar k (−2) ⥤ Rep(SL₂)` is a `k`-linear monoidal equivalence sending the generating object
+to `V`, and every object of `Rep(SL₂)` is a direct summand of a finite biproduct of tensor powers
+`V^⊗n`. The equivalence transports TemperleyLieb §7.4's classification: the simple objects of
+`Rep(SL₂)` are the images of the `X_n`, pairwise non-isomorphic, each with endomorphism algebra
+`k`. The hom-spaces of the envelope between the `X_n` are Kuperberg's clasped web spaces (§2.2,
+arXiv numbering), whose clasps are the Jones–Wenzl projections; with Kuperberg's Theorem 2.2 this
+is the classical form of the equivalence.
+
+Prove that `Γ(f_n)` (`f_n` transported by TemperleyLieb's presentedTLEquiv, its §4.2) is the
+symmetrizer `(n!)⁻¹ ∑_(σ ∈ S_n) σ` of `V^⊗n`, the action of `TauCeti.permTensorAction`. *Route.*
+The symmetrizer `s` is idempotent and `(σ_i − 1) s = 0`; with `σ_i = 1 + Γ(e_i)` (TemperleyLieb
+§8.4) it lies in `Γ(TL_n)` (10.4), and its preimage is idempotent, killed on both sides by every
+`e_i` (`Γ` is faithful) and has augmentation `1` (each permutation is a product of the `1 + e_i`);
+Tau Ceti's `TauCeti.TemperleyLieb.existsUnique_jonesWenzl` identifies it with `f_n`. On the spin
+model this is `spinRep_one_jonesWenzl`. Prove that the image of `Γ(f_n)` is isomorphic in
+`Rep(SL₂)` to `TauCeti.SpecialLinear.binaryForms k n`: the map `v₁ ⊗ ⋯ ⊗ vₙ ↦ ∏ᵢ ℓ(vᵢ)` with
+`ℓ(v) = v₀ X₁ − v₁ X₀` (the linear form `ω(v, ·)`; Tau Ceti's binary forms are polynomial
+functions, acted on contragrediently) is a comodule map `V^⊗n → binaryForms k n`
+(`TauCeti.SpecialLinear.polynomialComodule` is a comodule algebra); it is nonzero on the symmetric
+tensor `e₀^⊗n ↦ X₁ⁿ`, and both sides are simple
+(`TauCeti.SpecialLinear.isAtom_binaryForms_of_charZero`, and the classification above), so it
+restricts to an isomorphism. Transport TemperleyLieb §7.4's Clebsch–Gordan rule:
+`Sym^a V ⊗ Sym^b V ≅ ⊞ Sym^c V` over `c = |a − b|, |a − b| + 2, …, a + b`, and the fusion ring of
+`Rep(SL₂)` is `ℤ[X]` with `[Sym^n V] ↦ S_n` (Mathlib's `Polynomial.Chebyshev.S` at `X`). Hence
+every simple `SL₂`-comodule over `k` is isomorphic to exactly one `binaryForms k d`.
+`Suggested.lean` states these two on `TauCeti.FGComoduleCat` as
+`nonempty_tensor_iso_biproduct_binaryFormsRep` and `existsUnique_nonempty_iso_binaryFormsRep`,
+with `binaryFormsRep k d` the object `TauCeti.FGComoduleCat.of (binaryForms k d)`. This is 10.1's
+Clebsch–Gordan bullet at `q = 1`, made explicit.
+
+*Needs:* 10.4, 8.4, 3.2, 1.8; TemperleyLieb §§4.2, 7.4, 8.4; Tau Ceti
+`TauCeti.SpecialLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`,
+`TauCeti.TemperleyLieb.existsUnique_jonesWenzl`, `TauCeti.TemperleyLieb.aug`,
+`TauCeti.permTensorAction`, `TauCeti.SpecialLinear.binaryForms`,
+`TauCeti.SpecialLinear.polynomialComodule`, `TauCeti.SpecialLinear.isAtom_binaryForms_of_charZero`,
+`TauCeti.FGComoduleCat.of`; Mathlib `Polynomial.Chebyshev.S`.
+
+**Checks.**
+
+- `X_1 ⊗ X_1 ≅ X_0 ⊞ X_2` becomes `V ⊗ V ≅ 𝟙 ⊞ Sym² V`, dimensions `4 = 1 + 3`.
+- At `δ = −2` the quantum dimension `[n + 1] = (−1)ⁿ (n + 1)` of `X_n` (`TauCeti.qInt_neg_two_left`)
+  is `(−1)ⁿ dim Sym^n V`, the trace of the central involution `z` (TemperleyLieb §8.2) on
+  `Sym^n V`: the planar pivotal structure of TemperleyLieb §3.2 corresponds to the standard pivotal
+  structure of `Rep(SL₂)` twisted by `z`, as in 10.2, and the parity-twisted one of that section's
+  Check to the standard one.
+- `n = 2`: `f₂ = 1 − [2]⁻¹ e₁ = 1 + e₁/2` at `δ = −2`, and `1 + (σ − 1)/2 = (1 + σ)/2` is the
+  symmetrizer. At `δ = +2` (the B-form, 10.6) the same formula `1 − e₁/2` is not the symmetrizer of
+  the B-form action: there `e₁ = 1 − J₂σJ₂`, and `f₂` is the symmetrizer conjugated by `J₂`.
+- Dimensions: `dim Sym^n V = n + 1 = finrank (binaryForms k n)`, and
+  `(a + 1)(b + 1) = ∑_c (c + 1)`, for instance `3 · 3 = 1 + 3 + 5`. The same decomposition for the
+  Lie algebra `sl₂` is Tau Ceti's `TauCeti.Sl2Std.isInternal_cgSummand` with
+  `TauCeti.Sl2Std.nonempty_lieModuleEquiv_cgSummand`, with the same multiplicities.
+- The classification agrees with 1.8 and 3.1: in characteristic zero `binaryForms k d` is
+  `Δ(d) = L(d)`, the simple module of highest weight `d`.
+
+### 10.6 `δ = +2`: the twisted equivalence and its braiding
+
+Let `k` be a field of characteristic not `2` (in characteristic `2`, `δ = 2 = −2` and this is
+10.4), and let `Γ⁺ : TL(k, 2) ⥤ Rep(SL₂)^z` be TemperleyLieb §8.5's twisted evaluation functor,
+with `Rep(SL₂)^z` the twist of TemperleyLieb §8.3 by the central involution `z`. Prove that its
+extension along TemperleyLieb §8.1 is a fully faithful `k`-linear monoidal functor
+`TLKar k 2 ⥤ Rep(SL₂)^z`, sending the generator to `V` with cap `−ω` and cup `η`, with essential
+image the tilting modules, hence, in characteristic zero, a `k`-linear monoidal equivalence
+`TLKar k 2 ≌ Rep(SL₂)^z`. *Route.* The objects and hom-spaces of `Rep(SL₂)^z` are those of
+`Rep(SL₂)`, and `Γ⁺` sends each planar matching to `±` its image under `Γ` (TemperleyLieb §8.5), so
+10.4 and 10.5 apply verbatim. This is 10.2 at `q = −1` (`δ = −[2]_(−1) = 2`), which identifies
+`TLKar k 2` with `Tilt_(−1)(SL₂)`: the sign comparison (1.6) gives the same underlying `k`-linear
+category as at `q = 1`, and the twist `^z` is the difference of the monoidal structures. If `k`
+contains `i` with `i² = −1`, the equivalence is braided for the Kauffman braiding at `A = i` and the
+braiding `β^i` (TemperleyLieb §8.5); it is not symmetric.
+
+For the B-form of TemperleyLieb §3.6 at `q = 1` (circle `2`), TemperleyLieb §8.5's conjugation by
+`J_n` and 10.4 give: over every field the B-form images of the planar matchings are linearly
+independent, and over every infinite field they span the commutant of the conjugated action
+`g ↦ J_n g^⊗n J_n` of `SL₂(k)`.
+
+*Needs:* 10.4, 10.5, 10.2, 1.6; TemperleyLieb §§8.1, 8.3, 8.5.
+
+**Checks.**
+
+- No `k`-linear monoidal equivalence `TLKar k 2 ≌ Rep(SL₂)` exists in characteristic zero: it would
+  send `X_1` to a simple object `X` with `X ⊗ X` the biproduct of two simples, which by
+  Clebsch–Gordan (10.5) is `V`, and carry the self-duality of `X_1`, with circle `2`, to one of `V`,
+  whose circle is always `−2` (TemperleyLieb §8.4's Check). The twist is needed.
+
+### 10.7 `GL₂` and `PGL₂` through Temperley–Lieb
+
+**`GL₂`, every `q`.** Let TLDetCat k δ be TemperleyLieb §8.6's determinant-graded Temperley–Lieb
+category. Over every field `k` and for every `q ∈ kˣ`, including `q = ±1`, prove that
+`Karoubi (Mat_ (TLDetCat k (−[2]_q))) ≌ Tilt_q(GL₂)` as `k`-linear monoidal categories, sending
+`(n, a)` to `V^⊗n ⊗ D^⊗a`, where `V = Δ(ε₁)` and `D = Δ(ε₁ + ε₂)` is the invertible determinant
+module. *Route.* 10.3 identifies `Tilt_q(GL₂)` with the parity-matched `ℤ`-graded objects of
+`Tilt_q(SL₂)`, so that `Hom(V^⊗n ⊗ D^⊗a, V^⊗m ⊗ D^⊗b)` is `Hom_(SL₂)(Δ(ω)^⊗n, Δ(ω)^⊗m)` when
+`n + 2a = m + 2b` and `0` otherwise, with the cup and cap of 10.2 becoming `D → V ⊗ V` and
+`V ⊗ V → D`. The functor is defined on diagrams by 10.2's functor with the determinant lines
+inserted (TLDetCat is graded exactly as these Hom spaces are), it is fully faithful by 10.2, and
+every indecomposable tilting `GL₂`-module `T(a, b)` is a summand of `V^⊗(a−b) ⊗ D^⊗b` (10.3), so
+TemperleyLieb §8.1's recognition criterion applies.
+
+**`GL₂`, `q = 1`, every field.** Let `Ψ : TLDetCat k (−2) ⥤ Rep(GL₂)` be TemperleyLieb §8.6's
+functor, `(n, a) ↦ V^⊗n ⊗ D_a` with `D_a` the comodule of `detᵃ`. Over every field `k`, prove that
+its extension `Ψ̃ : Karoubi (Mat_ (TLDetCat k (−2))) ⥤ Rep(GL₂)` along TemperleyLieb §8.1 is fully
+faithful with essential image the tilting `GL₂`-modules. *Route.* 1.8 for the root datum of `GL₂`
+identifies `Tilt_1(GL₂)` with the tilting `GL₂`-modules, `V` with the standard comodule and `D`
+with `D_1`; composed with the previous paragraph at `q = 1` this is `Ψ̃` precomposed with the
+automorphism `(cup, cap) ↦ (−cup, −cap)`, as in 10.4. Corollaries, over every field `k`:
+
+- **Rumer–Teller–Weyl for `GL₂`.** The images of the planar matchings of `n + m` points are a basis
+  of `Hom_GL₂(V^⊗n ⊗ D_a, V^⊗m ⊗ D_b)` when `n + 2a = m + 2b`, and this space is `0` otherwise.
+- In characteristic zero every `GL₂`-module is tilting (8.4 through 1.8 for the root datum of
+  `GL₂`, equivalently
+  `TauCeti.GeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`), so `Ψ̃` is a
+  `k`-linear monoidal equivalence `Karoubi (Mat_ (TLDetCat k (−2))) ≌ Rep(GL₂)`, and the simple
+  objects are the `Sym^j V ⊗ D_a`.
+- At `δ = +2` (`q = −1`, characteristic not `2`), TLDetCat k 2 is the twist of TLDetCat k (−2) by
+  the parity of `n` (TemperleyLieb §8.6), and its envelope is `Tilt_(−1)(GL₂)` (the first paragraph
+  at `q = −1`).
+
+**`PGL₂`.** For every `q ∈ kˣ`, `Karoubi (Mat_ TL(k, −[2]_q)_even) ≌ Tilt_q(PGL₂)` is 10.3, with
+`TL(k, δ)_even` the even part of TemperleyLieb §8.6. At `q = 1`, over every field `k`, prove that
+the restriction of `Γ` to `TL(k, −2)_even` factors, up to isomorphism, through restriction along
+`TauCeti.SpecialLinear.conjugationMap 2 k : O(PGL₂) → O(SL₂)` as a fully faithful monoidal functor
+`TL(k, −2)_even ⥤ Rep(PGL₂)`, whose extension along TemperleyLieb §8.1 has essential image the
+tilting `PGL₂`-modules. *Route.* Restriction along `conjugationMap`
+(`TauCeti.FGComoduleCat.corestrict`, monoidal by TemperleyLieb §8.2) is fully faithful, because the
+map is injective (`TauCeti.SpecialLinear.injective_conjugationMap`) and `k` is a field. Its
+essential image contains `V^⊗2j`: the image of `conjugationMap` contains all products of two matrix
+coefficients of `V` (the coordinates of `g ⊗ (g⁻¹)ᵀ`, with the antipode of `SL₂` permuting the
+coefficients up to sign), and these are the matrix coefficients of `V ⊗ V`. Choosing preimages of
+the `V^⊗2j`, the restriction of `Γ` factors as claimed, fully faithfully by 10.4. Its essential
+image is identified by 1.8 for the root datum of `PGL₂` with 10.3 at `q = 1`: through 1.8 the
+embedding of 1.7 is restriction along the isogeny `SL₂ → PGL₂`, so the tilting `PGL₂`-modules are
+the summands of biproducts of the `V^⊗2j`. Corollaries, over every field `k`: the planar
+matchings of `2i + 2j` points are a basis of `Hom_PGL₂(V^⊗2i, V^⊗2j)`; and in characteristic zero,
+where every `PGL₂`-module is tilting (8.4 through 1.8, equivalently
+`TauCeti.ProjectiveGeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`),
+`Karoubi (Mat_ TL(k, −2)_even) ≌ Rep(PGL₂)` as `k`-linear monoidal categories. The same holds for
+`δ = 2` through the isomorphism of even parts of TemperleyLieb §8.5, which is also `q = −1` of 10.3.
+
+*Needs:* 10.2, 10.3, 10.4, 8.4, 1.7, 1.8; TemperleyLieb §§8.1, 8.2, 8.3, 8.5, 8.6; Tau Ceti
+`TauCeti.GeneralLinear.standardComodule`, `TauCeti.GeneralLinear.determinantGroupLike`,
+`TauCeti.Comodule.ofGroupLike`, `TauCeti.FGComoduleCat.corestrict`,
+`TauCeti.GeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`,
+`TauCeti.SpecialLinear.conjugationMap`, `TauCeti.SpecialLinear.injective_conjugationMap`,
+`TauCeti.ProjectiveGeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`.
+
+**Checks.**
+
+- The simple objects of `Rep(GL₂)` in characteristic zero are `Sym^j V ⊗ D_a`, `j ∈ ℕ`, `a ∈ ℤ`.
+- In characteristic `2`, `V ⊗ V` is the indecomposable tilting `GL₂`-module `T(2, 0)`, with
+  `End(V ⊗ V)` two-dimensional (10.4's Check, in degree `2`), and it is not `Sym² V ⊞ D_1`.
+- The simple objects of `Rep(PGL₂)` in characteristic zero are the `Sym^(2j) V`, of odd dimension
+  `2j + 1`: the adjoint representation is `Sym² V`, and `V` itself is not a `PGL₂`-representation
+  (`z_V = −1`).
+- In characteristic `2` the `PGL₂`-module `V ⊗ V` is the indecomposable tilting module `T(2)`, not
+  simple, and the binary quadratic forms, a `PGL₂`-module (even weights), are `∇(2)` and not
+  tilting (10.4's Checks), so they are not in the essential image.
+
+### Examples
+
+- `(V^⊗4)^SL₂` has the basis `θ₁₂θ₃₄`, `θ₁₄θ₂₃` of noncrossing matchings, `θ = η`, over every field;
+  in characteristic zero `Hom_SL₂(V, V^⊗3)` has dimension `catalan 2 = 2` and
+  `V^⊗3 ≅ Sym³ V ⊞ V ⊞ V`.
+- In characteristic zero `Γ(f₃)` is the symmetrizer of `V^⊗3`, with image
+  `Sym³ V ≅ binaryForms k 3` of dimension `4`.
+
 ### Dependencies
 
-Layers 0–4 and 7–9, with 1.7 and 1.8; TemperleyLieb Layers 3 and 7.
+Layers 0–4 and 7–9, with 1.6, 1.7 and 1.8; TemperleyLieb Layers 3, 4 and 7 and §§8.1–8.6 (the
+monoidal extension along `Mat_` and `Karoubi`, the monoidal comodule categories, the sign twist and
+the evaluation functors); Tau Ceti's comodule categories, the coordinate Hopf algebras of `SL₂`,
+`GL₂` and `PGL₂` with their standard comodules, linear reductivity in characteristic zero, binary
+forms, `GL_n` point separation, the permutation action on tensor powers and the spin model; the
+SchurWeyl roadmap's §9.3 for a comparison Check.
 
 ## Scope and ownership
 
@@ -1386,7 +1634,14 @@ Layers 0–4 and 7–9, with 1.7 and 1.8; TemperleyLieb Layers 3 and 7.
   with `Δ(λ)`, `∇(λ)`, `L(λ)` going to the Weyl, induced and simple modules of `G` (1.8), and the
   comparison of `Tilt_q(SL₂)` with Temperley–Lieb for every `q ∈ kˣ`, which is the one place where
   Temperley–Lieb is compared with representations of `SL₂`, with its restriction to the even part
-  for `PGL₂` and the description of `Tilt_q(GL₂)` by `Tilt_q(SL₂)` and the determinant (10.3).
+  for `PGL₂` and the description of `Tilt_q(GL₂)` by `Tilt_q(SL₂)` and the determinant (10.3), and
+  its classical corollaries at `q = ±1` (10.4–10.7): over every field, the equivalences of the
+  Karoubi envelopes of `TL(k, ∓2)`, of the determinant-graded category and of the even part with
+  the tilting modules of the algebraic groups `SL₂`, `GL₂` and `PGL₂`, the Rumer–Teller–Weyl basis
+  for each, and its algebra-level form on the spin model; in characteristic zero, the equivalences
+  with `Rep(SL₂)`, its twist by the sign 3-cocycle, `Rep(GL₂)` and `Rep(PGL₂)`, tensor-power
+  generation, the Jones–Wenzl projections as symmetrizers, the binary forms as the simple
+  `SL₂`-modules and the Clebsch–Gordan rule.
 - **Owned elsewhere:**
   - the generic algebra, `U_A`, PBW bases, braid automorphisms, Weyl lattices `V_A(λ)` and the
     root-of-unity modules `Δ_ζ(λ)`, `L_ζ(λ)` over subfields of `ℂ`: QuantumEnvelopingAlgebras;
@@ -1414,9 +1669,10 @@ Layers 0–4 and 7–9, with 1.7 and 1.8; TemperleyLieb Layers 3 and 7.
     targets here are the `U_q` statements at every `q`, proved uniformly through `U_A`; at `q = 1`
     they agree with these through 1.8;
   - the comparison of the modified forms at `ζ` and `−ζ`: QuantumEnvelopingAlgebras 5.3;
-  - the classical consequences of 10.2 and 10.3 (the Rumer–Teller–Weyl basis, Clebsch–Gordan,
-    `Rep(SL₂)`, the twisted case `δ = 2`, the determinant-graded Temperley–Lieb category and
-    `Rep(GL₂)`, `Rep(PGL₂)`): TemperleyLieb Layer 8.
+  - the evaluation functors of Temperley–Lieb into `Rep(SL₂)`, its twist and `Rep(GL₂)`, the
+    determinant-graded Temperley–Lieb category and the even part, with the monoidal extension
+    along `Mat_` and `Karoubi`, the monoidal comodule categories and the sign twist: TemperleyLieb
+    Layer 8.
 - **Excluded:**
   - modular data: the `S`-matrix, transparency, the Müger and Bruguières criterion, balancing,
     the Kac–Peterson formula, the modularity criterion across all `ℓ`, intermediate-lattice
@@ -1438,7 +1694,10 @@ Layers 0–4 and 7–9, with 1.7 and 1.8; TemperleyLieb Layers 3 and 7.
 - Cartan matrices: `CartanMatrix.F₄` and the rest of `Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean`.
 - Algebra: `IsPrimitiveRoot`, `LaurentPolynomial`, `AddMonoidAlgebra`.
 - Categories: `BraidedCategory`, `RigidCategory`, `MonoidalPreadditive`, `MonoidalLinear`,
-  `Karoubi`, `Mat_`, `CategoryTheory.Abelian.Ext`, `Simple`, `Indecomposable`.
+  `Karoubi`, `Mat_`, `CategoryTheory.Abelian.Ext`, `Simple`, `Indecomposable`,
+  `Functor.IsEquivalence`, `SymmetricCategory`, `CategoryTheory.ObjectProperty.FullSubcategory`.
+- For 10.4–10.5: `Matrix.SpecialLinearGroup`, `Subalgebra.centralizer`, `Polynomial.Chebyshev.S`,
+  `catalan`.
 
 ### From Tau Ceti
 
@@ -1462,6 +1721,34 @@ Layers 0–4 and 7–9, with 1.7 and 1.8; TemperleyLieb Layers 3 and 7.
   `TauCeti.IsFiniteSemisimpleCategory`, `TauCeti.SimpleClasses`, `TauCeti.fusionCoeff`.
 - Ideals and quotients: `TauCeti.MorphismIdeal`, `TauCeti.MonoidalIdeal`,
   `TauCeti.MonoidalQuotient`, `TauCeti.toMonoidalQuotient`.
+- Comodule categories and the classical groups (`TauCeti/Algebra/Coalgebra/Comodule/`,
+  `TauCeti/Algebra/AlgebraicGroup/`), for 1.8 and 10.4–10.7: `TauCeti.FGComoduleCat` with its
+  monoidal, symmetric (`TauCeti.FGComoduleCat.instSymmetricCategory`), rigid and abelian
+  structure, `TauCeti.FGComoduleCat.of`, `TauCeti.FGComoduleCat.corestrict`,
+  `TauCeti.Comodule.endOfPoint`, `TauCeti.Comodule.ofGroupLike`; for `SL₂`:
+  `TauCeti.SpecialLinear.coordinateHopfAlgebra`, `TauCeti.SpecialLinear.standardComodule`,
+  `TauCeti.SpecialLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`,
+  `TauCeti.SpecialLinear.polynomialComodule`, `TauCeti.SpecialLinear.binaryForms`,
+  `TauCeti.SpecialLinear.isAtom_binaryForms_of_charZero`,
+  `TauCeti.SpecialLinear.isAtom_binaryForms_iff_of_charP`,
+  `TauCeti.SpecialLinear.eq_bot_or_eq_bot_of_le_binaryForms_of_disjoint`,
+  `TauCeti.SpecialLinear.conjugationMap` (`O(PGL_n) → O(SL_n)`),
+  `TauCeti.SpecialLinear.injective_conjugationMap`; for `GL₂`:
+  `TauCeti.GeneralLinear.coordinateHopfAlgebra`, `TauCeti.GeneralLinear.standardComodule`,
+  `TauCeti.GeneralLinear.determinantGroupLike`,
+  `TauCeti.GeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`,
+  `TauCeti.GeneralLinear.eq_of_forall_generalLinearToPoint_apply_eq` (over an infinite field the
+  points of `GL_n` separate `O(GL_n)`); for `PGL₂`:
+  `TauCeti.ProjectiveGeneralLinear.coordinateHopfAlgebra` (arguments `n k`),
+  `TauCeti.ProjectiveGeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`.
+- Temperley–Lieb and tensor powers (`TauCeti/Algebra/TemperleyLieb/`,
+  `TauCeti/Combinatorics/PlanarMatching/`, `TauCeti/RepresentationTheory/Symmetric/TensorAction/`,
+  `TauCeti/Algebra/Lie/Sl2/ClebschGordan.lean`), for 10.4–10.5: the spin model
+  `TauCeti.TemperleyLieb.spinRep q hδ` for `δ = −(q + q⁻¹)`, `TauCeti.TemperleyLieb.jonesWenzl`,
+  `TauCeti.TemperleyLieb.existsUnique_jonesWenzl`, `TauCeti.TemperleyLieb.aug`;
+  `TauCeti.PlanarMatching.isEmpty_of_not_even`, `TauCeti.PlanarMatching.card_planarMatching`;
+  `TauCeti.qInt_neg_two_left`; `TauCeti.permTensorAction`; `TauCeti.Sl2Std.isInternal_cgSummand`,
+  `TauCeti.Sl2Std.nonempty_lieModuleEquiv_cgSummand` (a comparison Check of 10.5).
 
 ### From TauCetiRoadmap.QuantumEnvelopingAlgebras
 
@@ -1542,7 +1829,19 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
   `Karoubi` and `Mat_` lifts, and the criterion that a `K`-linear, additive, idempotent-complete
   category with a pairwise orthogonal family `Xᵢ`, `End(Xᵢ) ≃ₐ K`, decomposing every object, is
   abelian and Hom-finite.
-- 3.5: the Kauffman braiding.
+- 3.5: the Kauffman braiding; 3.4: corner-dragging; 3.2: the planar pivotal structure; 4.2:
+  presentedTLEquiv, identifying Tau Ceti's presented algebra with the diagram algebra; 7.4: the
+  generic classification of the envelope (the `X_n`, Clebsch–Gordan).
+- Layer 8, used in 10.4–10.7: §8.1, the strong monoidal extension of an additive strong monoidal
+  functor along `Mat_` and `Karoubi`, and the recognition criterion (fully faithful, every object a
+  summand of a biproduct of images) for an equivalence; §8.2, the `k`-linear monoidal structure on
+  `TauCeti.FGComoduleCat`, the strong monoidal corestriction along bialgebra maps, and the central
+  involution `z` of `Rep(SL₂)`; §8.3, the twist `C^z` of a linear monoidal category by a monoidal
+  involution, its braidings `β^s` and `β^i`, and `TL(R, −δ) ≅ TL(R, δ)^z`; §8.4, the evaluation
+  functor `Γ : TL(R, −2) ⥤ Rep(SL₂)` (cup `η`, cap `ω`, `1 + Γ(e_i)` the flip, `Γ(z) = z`); §8.5,
+  the twisted functor `Γ⁺ : TL(R, 2) ⥤ Rep(SL₂)^z`, braided at `A = i`, the isomorphism of even
+  parts and the B-form as the `J_n`-conjugate of `Γ`; §8.6, the determinant-graded category
+  TLDetCat R δ, its functor `Ψ : TLDetCat R (−2) ⥤ Rep(GL₂)`, and the even part `TL(R, δ)_even`.
 
 ### From TauCetiRoadmap.QuantumGroups
 
@@ -1554,6 +1853,10 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 
 - §0.2: Krull–Schmidt categories, those in which every object is a finite biproduct of objects
   with local endomorphism rings, used in 8.1 and 9.1.
+
+### From TauCetiRoadmap.RepresentationTheory.SchurWeyl
+
+- §9.3: the symplectic first fundamental theorem for `Sp₂ = SL₂`, which 10.4's Checks compare with.
 
 ### From TauCetiRoadmap.ReflectionInvariantTheory
 
@@ -1626,3 +1929,11 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
   arXiv source.
 - Y. Lan, *Lusztig sheaves, decomposition rule and restriction rule*, arXiv:2504.14911. Numbering
   as in the arXiv source.
+- G. Rumer, E. Teller and H. Weyl, *Eine für die Valenztheorie geeignete Basis der binären
+  Vektorinvarianten*, Nachr. Ges. Wiss. Göttingen, Math.-Phys. Kl. (1932), 499–504: the
+  noncrossing basis of the `SL₂`-invariants of `V^⊗2j` (10.4), located through Kuperberg,
+  Theorem 2.2.
+- G. Kuperberg, *Spiders for rank 2 Lie algebras*, Comm. Math. Phys. 180 (1996), 109–151,
+  arXiv:q-alg/9712003. Numbering as in the arXiv source: the `A₁` spider at circle value `−2` and
+  the Rumer–Teller–Weyl theorem in that normalization (§2, Theorem 2.2), and the symmetric powers
+  as clasped web spaces (§2.2) (10.4, 10.5).
