@@ -66,7 +66,8 @@ recognition over `A_inf`.
 - **The Galois tower.** `L = K_∞(μ_{p^∞})`, `Ĝ = Gal(L/K)`, `H_K = Gal(L/K_∞)`. Fix `τ ∈ Ĝ` such that
   `τ` and `H_K` topologically generate `Ĝ` and `τ(π_n) = ζ_{pⁿ}π_n` for a compatible system of primitive
   `pⁿ`-th roots of unity `ζ_{pⁿ}`, and take `ε` to be that system. For `p > 2`,
-  `K_∞ ∩ K(μ_{p^∞}) = K` and `τ` generates `Gal(L/K(μ_{p^∞})) ≅ ℤ_p`; for `p = 2` such a `τ` exists after
+  `K_∞ ∩ K(μ_{p^∞}) = K`, and `τ` is taken to be the topological generator of
+  `Gal(L/K(μ_{p^∞})) ≅ ℤ_p` with `τ(π♭) = επ♭`; for `p = 2` a `τ` with the two conditions exists after
   this choice of `ε`, although it need not lie in `Gal(L/K(μ_{2^∞}))` (Liu 2010, §4.1; Du–Liu, §3.2).
   `χ = χ_cyc : G_K → ℤ_p^×` is the cyclotomic character, `g(ε) = ε^{χ(g)}`, so that
   `g(μ) = [ε]^{χ(g)} − 1` and `g(t) = χ(g)t`. For `g ∈ G_K` put `ε(g) = g(π♭)/π♭ ∈ 𝒪_C♭`, a compatible
@@ -563,7 +564,8 @@ gap:breuil-ast-general-K; PadicPeriodRings §§3, 4.1–4.2.
 **Checks.**
 
 - For `g ∈ G_∞`, `log[ε(g)] = 0` and (a) is the natural action.
-- For crystalline `V` (`N = 0`), (a) reads `g(a ⊗ x) = g(a) ⊗ x`: `D` is fixed by `G_K`.
+- For crystalline `V` (`N = 0` on `D`), (a) reads `g(a ⊗ x) = g(a) ⊗ x` for `x ∈ 1 ⊗ D`: `D` is fixed
+  by `G_K`.
 - The sign is pinned by `N(log[π♭]) = 1`: for `y` with `N(y) ≠ 0` and `N²(y) = 0`,
   `g(y − log[π♭]N(y)) = y − (log[π♭] + log[ε(g)])N(y) = (y − log[π♭]N(y)) − log[ε(g)]·N(y)`, the
   `i = 1` term of (a). Expressed with the absolute monodromy `N_abs = −N/e` of PadicHodgeTheory §0.5,
@@ -574,8 +576,7 @@ gap:breuil-ast-general-K; PadicPeriodRings §§3, 4.1–4.2.
 ### Examples
 
 - The Kummer lattice `T_π(−1)` (weights `{0, −1}`): `D_st` has a basis `y₀, y₁` with `N(y₁) = y₀`, and
-  (c) shows that `τ` moves the corresponding vector of `𝔖 ⊗_{φ,𝔖} 𝔐` by `−log[ε(τ)]·N`, a nonzero
-  multiple of `t`.
+  3.3 (a) and (d) show that `τ` moves `s(y₁)` by `−t·s(y₀)`, a nonzero multiple of `t`.
 
 ### Dependencies
 
@@ -641,7 +642,8 @@ and 2.3.4):
 
 - `𝔶 ↦ 0`, `w ↦ 0`, `x ↦ u` defines a map of `δ`-rings `A^{(2)}_st → 𝔖` (it respects
   `φ(𝔶) = (1 + 𝔶)^p − 1` and `E·w = 𝔶`) retracting `𝔖 → A^{(2)}_st`: the diagonal of the logarithmic
-  self-product. Under `ι_st` it corresponds to `μ ↦ 0`.
+  self-product. Under `ι_st` it corresponds to `φ^{−1}(μ) ↦ 0`, since `ι_st(w) = μ/ι₀(E)` is a unit
+  multiple of `φ^{−1}(μ)` (4.3).
 - In `A^{(2)}_st,max`, `φ(w) = η^{−1}Σ_{i=1}^{p−1} ((p choose i)/p) 𝔶^i + η^{−1}E^p w^p/p`, with
   `E^p/p = p^{p−1}(E/p)^p ∈ O_max`; this is the identity behind the analogue of 4.1 (a).
 
@@ -944,9 +946,11 @@ Corollary 3.3.4).
 
 *Proof route.* Necessity is 5.2. Sufficiency: the entries of `X_τ − 1` lie in `I₊A^{(2)} ⊆ u·A^{(2)}_st`
 (axiom (3) and 4.3 (c)); applying `φ`, `(τ − 1)(𝔖 ⊗_{φ,𝔖} 𝔐) ⊆ u^p R̂ ⊗_{φ,𝔖} 𝔐` (4.4 (d)). For `y ∈ D_st`
-and the vector `s(y)` of 3.3 (d), written in an `S_{K₀}`-basis of `𝒟`, `(τ − 1)s(y)` then has
-coefficients in `u·R_{K₀}`, because `τ(f) − f = Σ_{i≥1} N^i(f)γ_i(−t)` lies in `u·R_{K₀}` for `f ∈ S_{K₀}`.
-By 3.3 (a) the same vector is `Σ_{i≥1} γ_i(−t) s(N^i y)`, with coefficients in `K₀⟦t⟧`. By the unique
+and the vector `s(y)` of 3.3 (d), `(τ − 1)s(y)` then has coefficients in `u·R_{K₀}` in the basis
+`1 ⊗ e_j` of `𝒟` (`e` the basis of 5.2), because `τ(f) − f = Σ_{i≥1} N^i(f)γ_i(−t)` lies in `u·R_{K₀}`
+for `f ∈ S_{K₀}`; so it has such coefficients also in the basis `s(d_j)` given by a `K₀`-basis `d_j` of
+`D_st` (3.3 (d)), which differs from `1 ⊗ e_j` by a matrix over `S_{K₀}`. By 3.3 (a) the same vector is
+`Σ_{i≥1} γ_i(−t) s(N^i y)`, with coefficients in `K₀⟦t⟧` in the basis `s(d_j)`. By the unique
 expansion 4.4 (c) both sides vanish, and the coefficient of `t` gives `N(y) = 0`; so `N = 0` on `D_st`
 and `T̂(M̂)[1/p]` is crystalline. *Needs:* 3.3; 4.3, 4.4; 5.2, 5.4; PadicHodgeTheory §3.5.
 
@@ -1114,7 +1118,8 @@ Proposition 5.0.16, Lemma 5.0.12, and the logarithmic form of Corollary 4.1.9). 
 Prove that there is an equivalence of symmetric monoidal categories from log prismatic F-crystals to
 semistable lattices, under which effective crystals of height `≤ h` correspond to lattices with
 Hodge–Tate weights in `[−h, 0]` and `O_Δ{n}` to `ℤ_p(n)`, such that (Du–Liu, Theorem 5.0.18 and §5;
-Theorem 1.1.3 of the introduction):
+Theorem 1.1.3 of the introduction; these give the equivalence, (a) and (b), and Du–Liu do not state
+(c), which is proved here):
 
 - (a) the value of the crystal of `T` at the Breuil–Kisin log prism is `𝔐(T)`;
 - (b) its descent datum over `A^{(2)}_st`, evaluated at `τ` (4.7 (d)), is the inverse of the linearised
