@@ -637,19 +637,49 @@ map identifies exactly move-equivalent words, rather than defining geometric
 equivalence by that condition (Reshetikhin–Turaev Lemmas 5.2–5.3, p.13;
 Roseman Proposition 8.1, p.309, for the closed curve input).
 
-**Geometric completeness caution.** This step can become an open-ended
-formalization effort unless the geometric lemmas and supplier contracts are
-made explicit. Turaev, [*Quantum Invariants*](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/turaev5.pdf)
-(2010), Chapter I, Theorem 2.5, Lemma 3.4 and §§4.6–4.9, already gives a ribbon-graph
-presentation with arbitrary coupons. Its brief geometric reductions still
-need formal counterparts for finite event decomposition, framing, coupon
-motion and relative attachment data. Use an explicit PL isotopy/elementary-move
-argument or a suitable smooth general-position argument; categorical
-relations alone do not establish this comparison. Lim's
-[*All once-extended 3D TQFTs are Reshetikhin–Turaev theories*](https://arxiv.org/abs/2608.26068)
-(2026), p.6, takes the existing RT ribbon-graph invariants as input. Its bypass
-of the Cerf-theoretic faithfulness step for the bordism presentation does not
-independently prove the graph-isotopy invariance required here.
+**Formalization warning.** We do not question the correctness of Turaev's RT
+construction. The difficulty is that a complete Lean proof must expand the
+geometric steps described in existing proofs as "easy to see" or "obvious".
+In particular, it must prove that two colored, framed ribbon graphs with
+arbitrary coupons related by ambient isotopy can be connected by a finite
+sequence of allowed diagram moves. Proving that each move preserves the
+categorical evaluation completes only half of the task: one must also prove
+that these moves cover the isotopies under consideration.
+
+Even for ordinary knots, the passage from ambient isotopy to finitely many
+Reidemeister moves cannot be skipped. Kauffman's *Knots and Physics* (1991,
+p.18) refers to Burde–Zieschang's *Knots* for a modern proof; the latter does
+give an argument relating PL ambient isotopy, finite sequences of triangle
+moves, and Reidemeister moves. This does not mean that every geometric step
+has been expanded enough to be formalized directly. We must still handle
+general position, decomposition into finitely many events, and extension of
+local modifications to the whole embedding. A smooth approach may require
+Cerf-type or transversality arguments, while a PL approach has its own
+geometric lemmas. **Moreover, we must track the framing, coupon motion,
+attachment order, and relative boundary conditions of colored ribbon
+graphs.** Without a clear overall strategy, an LLM may keep expanding brief
+arguments into further unproved lemmas without ever completing the core
+proof.
+
+Lim's [*All once-extended 3D TQFTs are Reshetikhin–Turaev theories*](https://arxiv.org/abs/2608.26068)
+(2026), p.6, uses existing RT ribbon-graph invariants as input. It bypasses a
+difficult step in the bordism presentation; it does not independently prove
+the ribbon-graph isotopy invariance required here. The classification result
+therefore cannot directly fill this part of the formalization.
+
+Another possible approach is to represent strands by tubes embedded in
+three-dimensional space and coupons by spheres with holes, and directly
+construct an evaluation and prove its ambient-isotopy invariance. However,
+this approach would require an agent to devise and complete proofs that
+have not yet been supplied; we cannot assume that it can reliably produce
+these proofs from scratch. Moreover, the objects under study are not just
+general embedded surfaces: they also carry a decomposition into tubes and
+spheres with holes, together with colors, framing, morphisms, attachment
+order, and gluing conditions. We must specify how isotopy acts on these
+data and why changes of decomposition leave the evaluation unchanged.
+Switching to surfaces therefore does not automatically reduce the problem
+to general surface theory. The invariance of this construction and its
+relationship to the existing ribbon-graph model both remain to be proved.
 
 **Checks.**
 
