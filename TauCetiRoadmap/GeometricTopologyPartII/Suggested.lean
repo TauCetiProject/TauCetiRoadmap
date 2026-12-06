@@ -30,7 +30,9 @@ Mathlib and Tau Ceti, the parts of the roadmap's headline theorems that the pins
   (`exists_semisimple_of_traceFunction`, `exists_conj_of_trace_eq`);
 * Thurston's hyperbolic Dehn surgery theorem for a knot in `S³` with hyperbolic complement, with
   its volume statements (README, Layers 4.4–4.5; `hyperbolic_dehn_surgery`,
-  `hyperbolic_dehn_surgery_volume`);
+  `hyperbolic_dehn_surgery_volume`). Only this case is stated: the README's form for `k` cusps with
+  partial fillings needs Dehn filling of a compact `3`-manifold along slopes on several boundary
+  tori, while Tau Ceti's `TauCeti.DehnFilling` fills a single knot exterior in a closed manifold;
 * Waldhausen's isotopy theorem for closed orientable Haken manifolds in its smooth form, and
   `π₀ Diff(T³) = GL₃(ℤ)` (README, Layer 8.3; `exists_diffeotopy_of_homotopic`,
   `existsUnique_diffeotopic_torusLinear`);
@@ -181,7 +183,7 @@ theorem hyperbolic_dehn_surgery_volume
     (U : TopologicalSpace.Opens (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
     (hU : (U : Set (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) = (range K)ᶜ)
     [PreconnectedSpace U] (g₀ : TauCeti.HyperbolicMetric (I := 𝓡 3) (M := U))
-    (hg₀ : letI : MeasurableSpace U := borel U; haveI : BorelSpace U := ⟨rfl⟩; g₀.HasFiniteVolume)
+    (hg₀ : g₀.HasFiniteVolume)
     (Φ : TauCeti.SolidTorus → sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
     (h : TauCeti.IsSolidTorusNeighborhood (⇑K) Φ)
     (hΦ : TauCeti.IsLocallyFlat (EuclideanSpace ℝ (Fin 2)) ℝ
@@ -235,10 +237,10 @@ theorem existsUnique_diffeotopic_torusLinear (f : Torus3 ≃ₘ^∞⟮torus3Mode
 /-- The classification of lens spaces up to diffeomorphism in every odd dimension `2k + 1`
 (Franz, de Rham; Milnor, *Whitehead torsion*, Classification Theorem 12.7; README, Layer 10):
 `L(m; q₀, …, q_k)` and `L(m; q′₀, …, q′_k)` (Tau Ceti's `LensSpace m q`, an analytic manifold)
-are analytically diffeomorphic exactly when `q′_j = ±a q_{σ j}` for a unit `a` and a permutation `σ`. -/
+are (smoothly) diffeomorphic exactly when `q′_j = ±a q_{σ j}` for a unit `a` and a permutation `σ`. -/
 theorem nonempty_lensSpace_diffeomorph_iff (m : ℕ) [NeZero m] {k : ℕ}
     (q q' : Fin (k + 1) → (ZMod m)ˣ) :
-    Nonempty (TauCeti.LensSpace m q ≃ₘ^ω⟮𝓡 (2 * k + 1), 𝓡 (2 * k + 1)⟯ TauCeti.LensSpace m q') ↔
+    Nonempty (TauCeti.LensSpace m q ≃ₘ^∞⟮𝓡 (2 * k + 1), 𝓡 (2 * k + 1)⟯ TauCeti.LensSpace m q') ↔
       ∃ (a : (ZMod m)ˣ) (σ : Equiv.Perm (Fin (k + 1))),
         ∀ j, q' j = a * q (σ j) ∨ q' j = -(a * q (σ j)) := by
   sorry
