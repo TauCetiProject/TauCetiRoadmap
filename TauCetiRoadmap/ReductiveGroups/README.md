@@ -125,10 +125,10 @@ The generic finite-index induction dimension formula is `TauCeti.finrank_indFDRe
 Layer 7c uses its complex specialization.
 §10A.2 owns the integration equivalence for split connected reductive groups over a field: rational
 `G`-modules are locally finite `Dist(G)`-`T`-modules, monoidally and symmetrically, and, for `G`
-semisimple simply connected, locally finite `Dist(G)`-modules; through QuantumEnvelopingAlgebras
-3.3 the finite-dimensional ones are the type-1 modules over the specialization of Lusztig's
-`U_A` at `v = 1`. The quantum groups at other values of `v` and their module categories are not
-targets here.
+semisimple simply connected, locally finite `Dist(G)`-modules. Quantum groups, including the
+specialization of Lusztig's `U_A` at `v = 1` and its type-1 modules, are not targets here:
+QuantumGroupsAtRootsOfUnity Layer 1 owns the identification of type-1 modules at `q = 1` with
+rational `G`-modules, for every root datum, from §10A.2 and QuantumEnvelopingAlgebras 3.3.
 
 The embedding theorem and the matrix-coefficient criterion for faithfulness of a
 finite-dimensional comodule, the fppf homogeneous quotient sheaf of an affine group by a
@@ -280,6 +280,11 @@ prove them equivalent** rather than committing.
   finite subcomodule whose coefficients generate a finite-type algebra-coalgebra over a
   field. The remaining Layer 1 targets are the rational-representation/comodule dictionary
   and the Tannakian transport.
+- `TauCeti.FGComoduleCat` (`TauCeti/Algebra/Coalgebra/Comodule/Finite/Basic.lean`), the category
+  of finitely generated comodules, with `TauCeti.FGComoduleCat.instMonoidalCategory`
+  (`Monoidal.lean`), `TauCeti.FGComoduleCat.instSymmetricCategory` (`Symmetric.lean`) and, over a
+  field and a Hopf algebra, `TauCeti.FGComoduleCat.instRigidCategory` (`Rigid.lean`). §10A.2
+  consumes these as the target of the integration equivalence.
 - **Embedding theorem and faithfulness.**
   `TauCeti/Algebra/AlgebraicGroup/Representation/Embedding.lean` proves
   `TauCeti.Comodule.exists_coordinateBialgHom_surjective`: for a field `k` and a commutative
@@ -1194,16 +1199,6 @@ Section 0E supplies affine descent for a finite locally free base morphism and a
 finitely presented source, including arbitrary base change. Layer 9D takes `Res_(K/k) 𝔾_m`
 from Tau Ceti's `TauCeti.Algebra.WeilRestriction` (supplier contracts) and needs no
 Weil-restriction construction from this supplier.
-
-### From TauCetiRoadmap.QuantumEnvelopingAlgebras
-
-[QuantumEnvelopingAlgebras](../QuantumEnvelopingAlgebras/README.md) 3.2 supplies the integral form
-`U_A` of the root datum `(X, Y)` and its base change `U_R = R ⊗_A U_A`; 3.3 the isomorphism of
-`ℤ ⊗_(A, v↦1) U_A` modulo `(K_y − 1 : y ∈ Y)` with the full-`Y` Kostant form `U_ℤ` of §9A, compatible
-with the Hopf structures and with base change; 4.2 the comparison `Φ_λ` of the specialized Weyl
-lattice with `V_ℤ(λ)`; and 7.1 the weight laws of a type-1 module. §10A.2 item 4 consumes them.
-QuantumEnvelopingAlgebras consumes §9A, which precedes it; §10A.2 consumes only its Layers 3, 4 and
-7.1, so there is no cycle.
 
 ### From TauCetiRoadmap.RootSystems
 
@@ -5832,7 +5827,7 @@ are applications in SchubertGeometry, not premises of distributions or integrati
 - The zero module contracts to zero; Frobenius pullback of the weight −1 line
   has weight −p and contracts back to weight −1, including its torus action.
 
-##### 10A.2 The integration equivalence: rational modules as `Dist(G)`-`T`-modules and as type-1 `U_1`-modules
+##### 10A.2 The integration equivalence: rational modules as `Dist(G)`-`T`-modules
 
 Let `G` be a split connected reductive group over a field `k`, built in §9B from its root datum
 `(X, Y)`, with split maximal torus `T` and `Dist(G) = k ⊗_ℤ U_ℤ` (§9C). A **`Dist(G)`-`T`-module**
@@ -5849,15 +5844,25 @@ categories with explicit functors and natural isomorphisms.
    `O(G)`-comodules) to locally finite `Dist(G)`-`T`-modules, commuting with the forgetful functors
    to `k`-vector spaces; it restricts to an equivalence of finite-dimensional comodules
    `TauCeti.FGComoduleCat k O(G)` with finite-dimensional `Dist(G)`-`T`-modules. Faithfulness
-   and fullness: a linear map between `G`-modules commuting with `Dist(G)` and `T` is a comodule
-   map, because `Dist(G)`-`T`-submodules are `T`-submodules and `U_α`-submodules for every `α`, and
-   `U⁺B` is dense in `G` (big cell, §9B). Essential surjectivity: on a locally finite
-   `Dist(G)`-`T`-module only finitely many `E_α^(n)` act nontrivially on each element, so the
-   `U_α`-coactions `m ↦ Σ_n E_α^(n) m ⊗ Yⁿ` and the `T`-coaction are defined, and they glue to a
-   `G`-coaction by the generators-and-relations description of `G` from the big cell and the
-   rank-one relations (Steinberg's relations in the `Dist(G)`-action, verified on root
-   subgroups as in §10A). This is §10A's integration interface made into an equivalence
-   (Jantzen 1987, Part II, 1.20, pp. 192–194; 1.19, p. 191, for the toral action).
+   and fullness: a linear map between `G`-modules commuting with `Dist(G)` and `T` commutes with
+   the coactions of `T` and of every `U_α`, because `Dist(G)`-`T`-submodules are `T`-submodules and
+   `U_α`-submodules; hence it commutes with the coaction restricted to the big cell
+   `Ω = U⁻TU⁺` of §9B.1, and `O(G) → O(Ω)` is injective (`G` is integral and `Ω` is a nonempty
+   open), so it is a comodule map. Essential surjectivity: by local finiteness reduce to a
+   finite-dimensional `Dist(G)`-`T`-module `M`. Only finitely many `E_α^(n)` act nontrivially on
+   `M`, so the `U_α`-coactions `m ↦ Σ_n E_α^(n) m ⊗ sⁿ` (`s` the coordinate of `x_α`) and the
+   `T`-coaction are defined; their ordered products along §9B.1's chart `U⁻ × T × U⁺ ≅ Ω` give a
+   map `ρ_Ω : M → M ⊗ O(Ω)`. On the open `V ⊆ Ω × Ω` of pairs whose product lies in `Ω`, where
+   §9B.1 gives the group law in chart coordinates, the two sides of the comodule identity are
+   regular functions on an integral scheme containing `(1, 1)` with the same pairing against
+   `Dist(G × G) = Dist(G) ⊗ Dist(G)` (the given action is an action, condition (ii) holds, and
+   §9C's pairing of `Dist(G)` with `O(G)` is a Hopf pairing), so they agree: a function on an
+   integral noetherian scheme killed by all distributions at a point lies in `⋂ mⁿ = 0`. The
+   multiplication `Ω × Ω → G` is smooth and surjective (`gΩ⁻¹ ∩ Ω` is a nonempty open of every
+   geometric fibre), and `ρ_Ω(a)ρ_Ω(b)` depends only on `ab` (an identity of regular functions on
+   an integral scheme that holds on a nonempty open, by the identity on `V`), so `ρ_Ω` descends
+   to a `G`-coaction whose differential is the given action. This is §10A's integration
+   interface made into an equivalence (Jantzen 2003, Part II, 1.20; 1.19 for the toral action).
 2. **Monoidal, rigid and symmetric.** The evaluation pairing `Dist(G) ⊗ O(G) → k` (distributions
    are functionals on `O(G)` supported at the identity, §9C) is a Hopf pairing: the product of
    `Dist(G)` is dual to the coproduct of `O(G)`, the coproduct of `Dist(G)` dual to the product,
@@ -5870,35 +5875,20 @@ categories with explicit functors and natural isomorphisms.
 3. **Semisimple simply connected groups.** If `G` is semisimple and simply connected (`X` is the
    weight lattice, `Y = Q^∨`), every locally finite `Dist(G)`-module carries a unique compatible
    `X`-grading, so rational `G`-modules are equivalent, monoidally and symmetrically, to locally
-   finite `Dist(G)`-modules (Jantzen 1987, Part II, 1.20, p. 194). Route: on a finite-dimensional
+   finite `Dist(G)`-modules (Jantzen 2003, Part II, 1.20). Route: on a finite-dimensional
    `Dist(G)`-module each `Dist(SL₂)` attached to a simple root (§9B) acts locally finitely, and its
    `binom(H_i, n)` act semisimply with integral eigenvalue sequences (rank one, from the
    `E^(n)`/`F^(n)` relations of 9A); as the `H_i` are a basis of `Y`, the joint eigenspaces give the
    grading by `X = Hom(Y, ℤ)`. For `G` not simply connected the grading is extra data (Checks).
-4. **Type-1 `U_1`-modules.** Let `U_k = k ⊗_(A, v↦1) U_A` be QuantumEnvelopingAlgebras 3.2's
-   specialization at `v = 1` for the root datum `(X, Y)`, and call a `U_k`-module **type 1** if it
-   is `X`-graded with QuantumEnvelopingAlgebras 7.1's weight laws at `v = 1`: `K_y` acts by `1`,
-   `[K_y; c choose m]` acts on `M_λ` by `binom(⟨λ, y⟩ + c, m)`, and `Eᵢ^(n)`, `Fᵢ^(n)` shift weights by
-   `±nαᵢ`. Through QuantumEnvelopingAlgebras 3.3 (`U_k/(K_y − 1) ≅ k ⊗ U_ℤ`, compatibly with the Hopf
-   structures) and §9C (`k ⊗ U_ℤ ≅ Dist(G)`), a type-1 `U_k`-module is exactly a `Dist(G)`-`T`-module
-   (for finite-dimensional modules local finiteness is automatic), and the coproduct of `U_k`
-   (`Δ(Eᵢ) = Eᵢ ⊗ 1 + Kᵢ ⊗ Eᵢ`) acts on tensor products of type-1 modules as that of `Dist(G)`,
-   since `Kᵢ` acts by `1`. Hence the category `Rep_1(X, Y)` of finite-dimensional type-1
-   `U_k`-modules is equivalent to `TauCeti.FGComoduleCat k O(G)` as a `k`-linear, rigid, symmetric
-   monoidal category, compatibly with the forgetful functors; the symmetric structure on
-   `Rep_1(X, Y)` is the flip. Under this equivalence the specialized Weyl lattice
-   `k ⊗_(A, v↦1) V_A(λ)` goes to the Weyl module `Δ(λ)` of §10B, through QuantumEnvelopingAlgebras
-   4.2's `Φ_λ` and §9A's `V_ℤ(λ)`.
 
 The equivalences hold over every field and in every characteristic; in characteristic `0`,
 `Dist(G) = U(Lie G)` and item 3 is the classical integration of finite-dimensional modules of a
 semisimple Lie algebra.
 
-*Needs:* Layer 1's comodules; §9A's Kostant form and basis; §9B's big cell, root subgroups and
-generators and relations; §9C's distributions and the identification `k ⊗ U_ℤ ≅ Dist(G)`; §10A's
-weight decomposition, differentiation and integration interface; for item 4, QuantumEnvelopingAlgebras
-3.2, 3.3, 4.2 and 7.1; Tau Ceti `TauCeti.FGComoduleCat` with its monoidal, rigid and symmetric
-structure.
+*Needs:* Layer 1's comodules; §9A's Kostant form and basis; §9B's root subgroups and §9B.1's big
+cell with the group law in chart coordinates; §9C's distributions and the
+identification `k ⊗ U_ℤ ≅ Dist(G)`; §10A's weight decomposition, differentiation and integration
+interface; Tau Ceti `TauCeti.FGComoduleCat` with its monoidal, rigid and symmetric structure.
 
 **Checks.**
 - The `T`-structure is needed for `G = 𝔾_m`: §10A's Check gives a one-dimensional locally finite
@@ -6237,8 +6227,8 @@ distributions; 10A–10C; Tau Ceti's binary forms and matrix-monoid extension cr
 
 ### Dependencies
 
-Layers 1, 4, 6, 7 and 9; LieHighestWeight Layers 3–4; QuantumEnvelopingAlgebras 3.2, 3.3, 4.2
-and 7.1 (for §10A.2 item 4); GroebnerGeometry G5; SchubertGeometry only as a consumer.
+Layers 1, 4, 6, 7 and 9; LieHighestWeight Layers 3–4; GroebnerGeometry G5; SchubertGeometry
+only as a consumer.
 
 ---
 
@@ -6782,12 +6772,11 @@ identification.
 The rational-cohomology and cotensor-induction interfaces of Layer 1.1 are outputs
 for IntegralHeckeAndGaloisDeterminants §0.7.
 
-The integration equivalence of §10A.2, in its type-1 `U_1` form (item 4), is consumed by
-QuantumGroupsAtRootsOfUnity, which identifies its category of type-1 modules at `q = 1` (and, by
-the sign comparison of QuantumEnvelopingAlgebras 5.3, at `q = −1`) with rational modules of the
-split reductive group of the same root datum (its Layers 1 and 10), and by TemperleyLieb Layer 8, which derives the
-equivalences of Temperley–Lieb envelopes with `Rep(SL₂)`, `Rep(GL₂)` and `Rep(PGL₂)` from that
-comparison.
+The integration equivalence of §10A.2 (items 1 and 2) is consumed by QuantumGroupsAtRootsOfUnity
+Layer 1, which combines it with QuantumEnvelopingAlgebras 3.3 and 4.2 to identify, for every root
+datum, the finite-dimensional type-1 modules at `q = 1` (and, by the sign comparison of
+QuantumEnvelopingAlgebras 5.3, at `q = −1`) with rational modules of the split reductive group of
+the same root datum, and the specialized Weyl lattices with the Weyl modules of §10B.
 
 The classical group schemes of §§9B.5–9B.8 are consumed by the automorphic roadmaps that need
 split `Sp`, `SO` and `GSpin` with explicit tori, Borels and root data:
@@ -6872,13 +6861,11 @@ sections. OrthogonalTamagawaAndLatticeMass §0.1 sets `Spin` of rank zero to be 
   (integral enveloping forms and PBW).
 - S. Riche, [*Lectures on modular representation theory of reductive algebraic groups*](https://riche.perso.math.cnrs.fr/curso-riche-total.pdf),
   Chapter 1, §2.9.1, p. 50, and Remark 1.23, p. 27.
-- J. C. Jantzen, *Representations of Algebraic Groups*, Pure and Applied Mathematics 131,
-  Academic Press (1987), Part II, 1.12, pp. 184–185 (`Dist(G)` and its triangular basis; Kostant's
-  form in the semisimple simply connected case), 1.19, p. 191 (the action of `Dist(T)` on weight
-  spaces), and 1.20, pp. 192–194 (`G`-modules as locally finite `Dist(G)`-`T`-modules, and as
-  locally finite `Dist(G)`-modules for `G` semisimple simply connected over a field), for §10A.2.
 - J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003),
-  Part II, §§3.18–3.19, for the algebraic Steinberg module.
+  Part II, §§3.18–3.19, for the algebraic Steinberg module; Part II, 1.12 (`Dist(G)` and its
+  triangular basis), 1.19 (the action of `Dist(T)` on weight spaces) and 1.20 (`G`-modules as
+  locally finite `Dist(G)`-`T`-modules, and as locally finite `Dist(G)`-modules for `G`
+  semisimple simply connected), for §10A.2.
   For Layer 1.1, *Representations of Algebraic Groups I*, SFB/MPI 85-9 (1985),
   §§3.3–3.9 and 4.2–4.16, pp. 52–60 and 69–79a,
   [institutional preprint](https://archive.mpim-bonn.mpg.de/id/eprint/607/1/preprint_1985_9.pdf);
