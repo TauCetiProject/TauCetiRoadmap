@@ -197,6 +197,25 @@ class GenGoalsTest(unittest.TestCase):
             umbrella = gg.gu.Goal(t, after / "umbrellas" / "U.toml", {"root": "Alpha"})
             self.assertEqual(sorted(umbrella.slug.values()), ["Alpha.1.1"])
 
+    def test_archived_range(self) -> None:
+        # a range keeps its interior member once its roadmap is archived: §1.2 stays in the goal, done
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §§1.1–1.3.\n"
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n\n### 1.2 Middle\n\n### 1.3 Top\n\n### 1.4 Other\n"
+        goals = {"G": goal(("Alpha", ["1.1"]))}
+        before = self.tree("before", {"Alpha": alpha, "Beta": beta}, goals=goals)
+        self.assertEqual({s: (i["mark"], i["needs"]) for s, i in self.items(self.generate(before, "G")).items()},
+                         {"Beta.1.1": (" ", []), "Beta.1.2": (" ", []), "Beta.1.3": (" ", []),
+                          "Alpha.1.1": (" ", ["Beta.1.1", "Beta.1.2", "Beta.1.3"])})
+        after = self.tree("after", {"Alpha": alpha}, {"Beta": beta}, goals)
+        self.assertEqual({s: (i["area"], i["mark"], i["needs"]) for s, i in self.items(self.generate(after, "G")).items()},
+                         {"Beta.1.1": ("Completed/Beta", "x", []), "Beta.1.2": ("Completed/Beta", "x", []),
+                          "Beta.1.3": ("Completed/Beta", "x", []), "Alpha.1.1": ("Alpha", " ", [])})
+        graph = gg.stated_graph(gg.GoalTree(after))
+        by_slug = {s: u for u, s in graph.slug.items()}
+        self.assertEqual(graph.stated_edges[by_slug["Alpha.1.1"]],
+                         [by_slug["Beta.1.1"], by_slug["Beta.1.2"], by_slug["Beta.1.3"]])
+        self.assertEqual(graph.edges[by_slug["Alpha.1.1"]], [])
+
     def test_exclusion_through_two_goals(self) -> None:
         # FamClient.1.1 needs FamRoute Layer 1, whose only child, Layer 2, is a comparison layer. In both goals
         # the child is outside and the layer's own construction is the layer's item, which needs Alpha §1.2. The

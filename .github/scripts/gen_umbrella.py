@@ -1838,10 +1838,13 @@ class Tree:
         span = {id(c): (c.at, c.at + len(c.id)) if c.at is not None else (c.pos, ends[c.pos]) for c in cites}
         expanded = []
         for c in cites:
-            target = self.roadmaps[c.cited]
-            if c.range_of is None or target.completed:
+            if c.range_of is None:
                 continue
+            target = self.roadmaps[c.cited]
             ids = target.readme.expand_range(c.range_of, c.id, c.kind == "layer")
+            namesake = self.shadowed.get(c.cited)
+            if ids is None and namesake is not None:
+                ids = namesake.readme.expand_range(c.range_of, c.id, c.kind == "layer")
             if ids is None:
                 self.ranges_kept.append(f"{rm.name}:{c.line}: {c.cited} {c.range_of}–{c.id}")
                 continue
