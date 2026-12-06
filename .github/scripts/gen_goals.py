@@ -85,8 +85,8 @@ class GoalTree(Tree):
     """The roadmaps of a checkout with their ids. The units of an archived roadmap need nothing:
     it is done by declaration, so nothing its README cites is followed."""
 
-    def __init__(self, root: pathlib.Path):
-        super().__init__(root)
+    def __init__(self, root: pathlib.Path, gone=()):
+        super().__init__(root, gone)
         self.ids = Ids(root)
         if self.ids.problems:
             raise GoalError("roadmap ids are not usable (roadmap_ids.py): " + "; ".join(self.ids.problems))

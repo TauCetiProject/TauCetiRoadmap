@@ -375,6 +375,40 @@ substitution; Alpha §1.2 for the topology.
         done = self.items(self.generate(root, "G"))["Alpha.1.1"]
         self.assertEqual((done["mark"], "held" in done["clauses"]), ("x", False))
 
+    def test_missing_roadmap_holds(self) -> None:
+        # a CamelCase name cited as a roadmap's, with a sign and an id, that no roadmap has holds the item;
+        # a source (an author, a bibliography key, a name before a locator), library material and a Lean
+        # name in code font are not read as roadmaps
+        alpha = ("# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* MissingRoadmap §1.1.\n\n### 1.2 Second\n\n"
+                 "*Needs:* Kato §12.10; Mathlib `Finset.sum_comm`; Tau Ceti `Foo.bar`; BrionFlags §1.3; "
+                 "KnutsonBottSamelson §4, p. 4.\n\n"
+                 "### 2.1 Third\n\n*Needs:* Beta §1.1.\n\n## References\n\n- **[BrionFlags]** M. Brion, Flag varieties.\n")
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n"
+        root = self.tree("missing", {"Alpha": alpha, "Beta": beta}, goals={"G": goal(("Alpha", None))})
+        held = {s: (i["mark"], i["clauses"].get("held"), i["needs"]) for s, i in self.items(self.generate(root, "G")).items()}
+        self.assertEqual(held, {"Beta.1.1": (" ", None, []),
+                                "Alpha.1.1": ("~", "unresolved reference MissingRoadmap §1.1", []),
+                                "Alpha.1.2": (" ", None, []), "Alpha.2.1": (" ", None, ["Beta.1.1"])})
+        g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "G.toml")
+        self.assertIn("MissingRoadmap §1.1: no roadmap has that name", gg.diagnostics_text(g.tree, [g]))
+        text = "*Needs:* `ToroidalSpace` §2.1; McGerty2006 §2; TauCetiRoadmap.OtherMissing Layer 3."
+        self.assertEqual(gg.gu.unknown_names(text, [(0, len(text))], set()), {"OtherMissing"})
+        # a supplier deleted: a name another commit had (`gone`) is read as a roadmap's and holds its citer
+        shutil.rmtree(root / "TauCetiRoadmap" / "Beta")
+        (root / "goals" / "G-items.md").unlink(missing_ok=True)
+        g = gg.GoalFile(gg.GoalTree(root, gone={"Beta", "Alpha"}), root / "goals" / "G.toml")
+        self.assertEqual(self.items(g.text())["Alpha.2.1"]["clauses"].get("held"), "unresolved reference Beta §1.1")
+
+    def test_archived_section_that_does_not_exist(self) -> None:
+        # Completed/Beta defines §1.1 only: a citation of its §9.9 is unresolved and holds, its §1.1 is done
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §9.9.\n\n### 1.2 Second\n\n*Needs:* Beta §1.1.\n"
+        root = self.tree("archived9", {"Alpha": alpha}, {"Beta": "# Roadmap: beta\n\n### 1.1 Base\n"},
+                         goals={"G": goal(("Alpha", None))})
+        self.assertEqual({s: (i["mark"], i["clauses"].get("held"), i["needs"])
+                          for s, i in self.items(self.generate(root, "G")).items()},
+                         {"Beta.1.1": ("x", None, []), "Alpha.1.1": ("~", "unresolved reference Beta §9.9", []),
+                          "Alpha.1.2": (" ", None, [])})
+
     def test_members_cut_from_the_stated_graph(self) -> None:
         client = "# Roadmap: client\n\n### 1.1 Needs the route\n\n*Needs:* FamRoute Layer 1.\n"
         root = self.tree("graph", {**SUPPLIERS, "Fam/FamRoute": ROUTE, "Fam/FamClient": client,
