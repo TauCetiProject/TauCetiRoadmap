@@ -17,8 +17,6 @@ The forms stated here are:
 * long knots in `ℝ³` as smooth embeddings of `ℝ` that agree with the first coordinate axis
   outside a compact set, their compactly supported ambient isotopy, and the closure theorem
   (README §2.1);
-* the two-parallel-strand group `F(a, b) ∗_{ab = μ} G` of a knot group `G` as a Mathlib
-  `Monoid.PushoutI`, with the injectivity of its vertex groups (README §3.3);
 * the torus-knot group `⟨u, v | uᵖ = v^q⟩` and its identification with the knot group of
   Tau Ceti's `TauCeti.torusKnot` (README §4.1);
 * the two-generator group of the double twist knot `J(k, 2n)` (README §6.2), Riley's normal
@@ -28,8 +26,9 @@ The forms stated here are:
 The centre and central quotient of the torus-knot group are GeometricTopology §8.5.2's and are
 not restated here. The remaining headline results of the README are not stated because the
 declarations they are about do not exist yet and are themselves targets: the relative tangle
-carriers of Layer 1; the concatenation of long knots (README §2.1), whose embedding property is
-part of the construction; the meridian and longitude classes in `TauCeti.SmoothCircleEmbedding.KnotGroup`
+carriers and tangle exteriors of Layer 1, on which the amalgam presentation of the group of the
+exterior of parallel strands of a long knot (README §3.3) depends; the concatenation of long
+knots (README §2.1), whose embedding property is part of the construction; the meridian and longitude classes in `TauCeti.SmoothCircleEmbedding.KnotGroup`
 (README §4.1, §5.2); the satellite construction of GeometricTopology §4.11 and the pattern
 carriers of Layer 5 (amalgam, Schubert's genus formula, Seifert's Alexander polynomial
 formula); and the smooth knots `J(k, l)` of README §6.1.
@@ -103,42 +102,6 @@ theorem exists_closure_bijective :
   sorry
 
 end LongKnots
-
-/-! ## Layer 3: the two-parallel-strand group -/
-
-section TwoStrand
-
-variable (G : Type) [Group G]
-
-/-- The vertex groups of the two-parallel-strand amalgam: `F(a, b)` at `0` and `G` at `1`. -/
-abbrev twoStrandVertex : Fin 2 → Type
-  | 0 => FreeGroup (Fin 2)
-  | 1 => G
-
-instance twoStrandVertex.instGroup : ∀ i : Fin 2, Group (twoStrandVertex G i)
-  | 0 => inferInstanceAs (Group (FreeGroup (Fin 2)))
-  | 1 => inferInstanceAs (Group G)
-
-/-- The vertex maps of the two-parallel-strand amalgam: the edge group `ℤ` (written
-multiplicatively) goes to `ab` in `F(a, b)` and to the meridian `μ` in `G`. -/
-def twoStrandMaps (μ : G) : ∀ i : Fin 2, Multiplicative ℤ →* twoStrandVertex G i
-  | 0 => zpowersHom (FreeGroup (Fin 2)) (FreeGroup.of 0 * FreeGroup.of 1)
-  | 1 => zpowersHom G μ
-
-/-- The **two-parallel-strand group** `F(a, b) ∗_{ab = μ} G` (README §3.3). For `G` the knot
-group of `K` and `μ` a meridian, it is the fundamental group of the exterior of two parallel
-strands of a long knot with closure `K`. -/
-abbrev TwoStrandGroup (μ : G) : Type :=
-  Monoid.PushoutI (twoStrandMaps G μ)
-
-/-- If the meridian has infinite order, both vertex groups embed in the two-parallel-strand
-group (README §3.3). This is a sanity check of `TwoStrandGroup`, not a headline result: it is
-`Monoid.PushoutI.of_injective` once `n ↦ (ab)ⁿ` and `n ↦ μⁿ` are injective. -/
-theorem twoStrandGroup_of_injective (μ : G) (hμ : orderOf μ = 0) (i : Fin 2) :
-    Function.Injective (Monoid.PushoutI.of (φ := twoStrandMaps G μ) i) := by
-  sorry
-
-end TwoStrand
 
 /-! ## Layer 4: torus-knot groups -/
 
