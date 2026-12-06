@@ -9129,13 +9129,11 @@ Prove:
    stabilization of the genus-zero splitting by an isotopy of `S³` (Waldhausen's theorem, 9.1), and
    move the image of `B` back onto `B` by the disc theorem (Layer 3.3) inside its side of `S_k`.
    The result is a diffeomorphism of `S³` isotopic to the identity, equal to the identity near `B`
-   and carrying `S` to `S_k`; it is isotopic to the identity fixing a neighbourhood of `B`, with
-   no appeal to Cerf's theorem. Indeed a loop of orientation-preserving embeddings of balls in
-   `S³` is homotopic, by shrinking about the centres and orthonormalizing the frames, to a loop
-   of frames, which rotations of the balls about their centres, cut off in collars, lift to a
-   loop of diffeomorphisms of `S³`; the long exact sequence of the restriction fibration of
-   Layer 3.3 then makes the map from isotopy classes fixing the balls to isotopy classes in `S³`
-   injective. For
+   and carrying `S` to `S_k`. Its restriction to the complementary disc `S³ ∖ int B` fixes a collar
+   of the boundary, so it is isotopic to the identity fixing a neighbourhood of `B` by Cerf's
+   theorem in its disc form (3.4: the diffeomorphisms of `D³` fixing a boundary collar form a
+   connected space; Cerf, *Sur les difféomorphismes de la sphère de dimension trois*, Théorème 1,
+   through the restriction fibration of Layer 3.3). For
    `g ≥ 1`, `H` is ∂-reducible; the ∂-reduction lemma (9.1.1 item 8) gives a meridian disc `E` of
    `H` meeting `S` in one circle; cutting along `E` gives Heegaard surfaces of one or two
    handlebodies of smaller genus, standard by induction, and `S` is their boundary sum along `E`,
@@ -9172,7 +9170,8 @@ Prove:
   `k = 2`, `h = 2`.
 
 *Needs:* Layer 9.1.1, Layer 9.1 (Waldhausen's theorem), Layer 9.2 (Haken's lemma), Layer 1.1,
-Layer 3.3 (the disc theorem and the restriction fibration), Layer 2.1.
+Layer 3.3 (the disc theorem and the restriction fibration), Layer 3.4 (Cerf's theorem, disc form),
+Layer 2.1.
 
 ### 9.2 Heegaard genus, rank and Li's theorem
 
