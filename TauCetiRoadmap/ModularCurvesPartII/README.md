@@ -273,6 +273,14 @@ The theorem is `invariantDifferentialsAndPeriods`.
 
 ([NIST DLMF](https://dlmf.nist.gov/23.2), (23.2.11)–(23.2.17); its generators are half-periods, so η here is twice its quasi-period and the Legendre determinant is 2πi.)
 
+**Canonical-polarization pairing contract.** Consume
+AbelianSchemesAndArithmeticModuli A3.5–A3.7's exact identity
+`e_n^A(P,λ_E^can(Q))=e_n^E(P,Q)`, with `λ_E^can=φ_{O(0)}` the positive
+principal polarization and `e_n^E` the existing equation-normalized elliptic pairing.
+There is one elliptic Weil pairing in these comparisons; neither a negative
+polarization nor an inverse PEL pairing is substituted. Its Tate realization is
+A4.1's pairing. At the standard frame `(τ/n,1/n)ᵗ` its value is ζ_n.
+
 ### 1.5 The analytic Weil-pairing comparison
 
 Fix `Λ=Zω₁+Zω₂` with `Im(ω₂/ω₁)>0` and `N≥1`. With the Tau Ceti pairing `e_N(S,T)=τ_S^*g_T/g_T` of Silverman III.8, where `g_T` has divisor `[N]^*(T)−[N]^*(O)` and `τ_S` is translation `X↦X+S`, `e_N((aω₁+bω₂)/N,(cω₁+dω₂)/N)=exp(−2πi(ad−bc)/N)`. This is the imported algebraic Weil pairing evaluated on the corresponding torsion sections, and is compatible with homotheties, isogenies and their duals, and change of level. In particular on `Λ_τ=Z+Zτ` the standard ordered frame `(τ/N,1/N)ᵗ` has pairing `ζ_N=exp(2πi/N)`. The identity `e_N(τ/N,1/N)=ζ_N` calibrates the same pairing convention.
