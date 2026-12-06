@@ -31,7 +31,7 @@ https://github.com/TauCetiProject/TauCetiProgress for what that means.
 - **Layers 2 and 4** are partial. Partial zeta series have their change of modulus, but the named continuation `partialZeta` is missing. The [quadratic factorization of the continued ζ_K](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/DedekindZeta/Quadratic.html#TauCeti.LFunctions.dedekindZetaC_eq_riemannZeta_mul_LFunction) is proved, and the cyclotomic one is missing.
 - **Layer 3** is partial. It has the Epstein regression (§3.1), `dedekindZetaC`, and the unfolding, kernel, decay and pair of §§3.3–3.4. Missing are the completed partial zeta function, the continuation, residue and functional equation of ζ_K, its behaviour at s = 0, the normalization theorem and `dedekindZetaData`.
 - **Layer 6** is partial. Presentations (§6.1), the unit relation (§6.4) and the finite and residue characters (§6.7) are in place. Missing are the finite-order case, norm powers, conductor, cards, harmonic polynomial, theta kernels and functional equation.
-- **Layers 5 and 7** are partial only through the library's supplier contracts: presented Hecke series with their orthogonality, and the generic 3-4-1 criterion. None of their own milestones (§§5.1–5.4, 7.1–7.5) is proved.
+- **Layers 5 and 7** are partial only through the library's supplier contracts: presented Hecke series with their orthogonality, and the generic 3-4-1 criterion. None of their own milestones (§§5.1–5.5, 7.1–7.5) is proved.
 - **Layer 8** is partial. Mertens' product (§8.2) is done and the comparison cards (§8.1) are missing.
 
 ## The frontier
