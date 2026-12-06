@@ -1,7 +1,7 @@
 # Symplectic geometry and Hamiltonian mechanics
 
 Build the geometry of cotangent phase spaces, Lagrangian submanifolds, symmetry and reduction,
-moment-map convexity, completely integrable systems and contact geometry. The result is a reusable geometric library:
+momentum map convexity, completely integrable systems and contact geometry. The result is a reusable geometric library:
 canonical transformations, reduced spaces and torus fibrations carry smooth structures and symplectic
 forms, with transport, uniqueness, examples and computational formulas as well as existence theorems.
 
@@ -9,7 +9,7 @@ forms, with transport, uniqueness, examples and computational formulas as well a
 
 - [Cotangent bundles and Lagrangian geometry](CotangentLagrangian/README.md): Liouville forms,
   cotangent lifts, conormals, generating functions, correspondences, relative neighborhood theorems.
-- [Hamiltonian actions and symplectic reduction](HamiltonianReduction/README.md): group-level moment
+- [Hamiltonian actions and symplectic reduction](HamiltonianReduction/README.md): group-level momentum
   maps, global flux and Hamiltonian kernels, coadjoint orbits, free and locally free reduction, cotangent reduction and gauge geometry.
 - [Convexity, Duistermaat–Heckman and symplectic toric manifolds](ConvexityToric/README.md): fixed-point
   normal forms, Morse–Bott theory, convexity, measure/class variation, Delzant classification and orbifold examples.
@@ -37,7 +37,7 @@ The linear compatibility layer [C2.1](CotangentLagrangian/README.md#c21-compact-
 The canonical cotangent form is **ω = −dλ**, with λ_(q,p)(v)=p(dπ(v)) and ω=Σ dqᵢ∧dpᵢ.
 The Hamiltonian convention is **ι_(X_f)ω=df**, the bracket is **{f,g}=df(X_g)**, and
 X_{ {f,g} }=−[X_f,X_g]. Fundamental vector fields for a left group action satisfy
-([ξ,η])_M=−[ξ_M,η_M]. Moment maps satisfy d⟨μ,ξ⟩=ι_(ξ_M)ω and coadjoint equivariance
+([ξ,η])_M=−[ξ_M,η_M]. Momentum maps satisfy d⟨μ,ξ⟩=ι_(ξ_M)ω and coadjoint equivariance
 μ(gx)=Ad*_(g)μ(x), where (Ad*_(g)ν)(ξ)=ν(Ad_(g⁻¹)ξ).
 The default circle period is 2π, so integral weights pair integrally with Λ_Z=(2π)⁻¹ker(exp), and into 2πZ with the period lattice. S0 uses two period-1 time circles; R1a.3 also uses period-1 torus coordinates; [IntegrableSystems I2.0](IntegrableSystems/README.md#i20-positive-period-circles-and-families) supplies the single positive-period AddCircle atlas, oriented time form and normalization conversions. Its varying-period total form is specified separately from the closed fixed-period forms consumed by S0. Normalize Lebesgue measure on t* so the weight lattice Λ* dual to Λ_Z=(2π)⁻¹ker(exp) has covolume 1. Every measure comparison must retain these factors.
 
@@ -48,7 +48,7 @@ The default circle period is 2π, so integral weights pair integrally with Λ_Z=
   ConvexityToric T2 owns the Hamiltonian specialization and equivariant perfection.
 - [HamiltonianSystems](https://github.com/TauCetiProject/TauCetiRoadmap/pull/480) owns
   `SmoothTwoForm.IsHamiltonianVectorField`, `IsHamiltonian`, `hamiltonianVectorField`,
-  `poissonBracket`, `IsSymplecticMap`, infinitesimal actions and moment maps, conservation and
+  `poissonBracket`, `IsSymplecticMap`, infinitesimal actions and momentum maps, conservation and
   symplectic flows. Consume that API and build missing specializations in Tau Ceti
   in that shape. HF F2.1 supplies the shared contraction inverse and generic-form
   transport prerequisite; consume that construction here.
@@ -77,7 +77,7 @@ application. Contact-specific Darboux, Gray and neighborhood refinements remain 
 boundary and sign adapters to HeegaardFloer and DGFloer; their analytic and invariant endpoints
 remain with those owners.
 
-The dependency order is cotangent/Lagrangian and Hamiltonian foundations, then reduction; ConvexityToric T1 consumes LG6’s compact REAL data for its integral refinement, while T3/T4 consume RootSystems and HamiltonianReduction R2/R3. IntegrableSystems I2.0 constructs positive-period circle quotients before I2 uses period2π angle charts. S0–S2 consumes the generic TauCeti smooth free/proper quotient theorem and I2.0's period1 circle, then HeegaardFloer F2.1's compatible-structure family, LieGroupoidsPoisson G0.1's kernel distribution, AlgebraicTopology5–6 and DifferentialGeometry8–9; it precedes TaubesGromov's mapping-torus application. Quantization consumes these developments without defining another moment map or Liouville measure. The explicit suspension quotient/translation flow does not require a flux theorem; HamiltonianSystems/DG time-dependent complete flows enter the Hamiltonian and common-support applications at their actual uses.
+The dependency order is cotangent/Lagrangian and Hamiltonian foundations, then reduction; ConvexityToric T1 consumes LG6’s compact REAL data for its integral refinement, while T3/T4 consume RootSystems and HamiltonianReduction R2/R3. IntegrableSystems I2.0 constructs positive-period circle quotients before I2 uses period2π angle charts. S0–S2 consumes the generic TauCeti smooth free/proper quotient theorem and I2.0's period1 circle, then HeegaardFloer F2.1's compatible-structure family, LieGroupoidsPoisson G0.1's kernel distribution, AlgebraicTopology5–6 and DifferentialGeometry8–9; it precedes TaubesGromov's mapping-torus application. Quantization consumes these developments without defining another momentum map or Liouville measure. The explicit suspension quotient/translation flow does not require a flux theorem; HamiltonianSystems/DG time-dependent complete flows enter the Hamiltonian and common-support applications at their actual uses.
 
 This S0–S2 family is the definitive general smooth suspension API: it constructs the mapping torus, its seam-compatible block almost-complex structure, periodic-orbit images and the compact horizontal-image theorem. It is general symplectic geometry, not a four-dimensional gauge/counting result; TaubesGromov consumes it for its separate application.
 

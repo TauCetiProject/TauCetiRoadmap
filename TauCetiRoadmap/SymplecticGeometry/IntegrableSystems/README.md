@@ -613,11 +613,11 @@ stationary-action formulations carry these curve and variation hypotheses explic
 
 For a smooth regular Lagrangian L and a Lie group acting on Q whose lifted action on TQ preserves
 L, prove that Noether's quantity
-J_ξ(v) = ⟨FL(v), ξ_Q(π v)⟩ is constant along the Lagrangian flow and equals the cotangent-lift moment
+J_ξ(v) = ⟨FL(v), ξ_Q(π v)⟩ is constant along the Lagrangian flow and equals the cotangent-lift momentum
 map, Tau Ceti's `TauCeti.CotangentBundle.momentMap`, composed with FL, so that the Lagrangian
 conservation law agrees with the Hamiltonian one: for H on T*Q invariant under the lifted action,
 {⟨μ, ξ⟩, H} = −dH(ξ_(T*Q)) = 0, which is Tau Ceti's Noether theorem
-`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero_iff` for the moment map of
+`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero_iff` for the momentum map of
 `TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` (Cannas da Silva, Thm. 24.1, p. 147,
 for the Hamiltonian form). For an
 infinitesimal symmetry ξ_Q(t, q) whose variation of L equals the total derivative dB_ξ(t, q)/dt
@@ -641,7 +641,7 @@ Riemannian manifold has geodesics as base curves.
 ### Dependencies
 
 Tau Ceti's Legendre map, Cartan forms, cotangent bundle forms, kinetic energy, cotangent-lift
-moment map and Noether theorem; Mathlib's Levi–Civita connection; HopfRinow Layer 1. Nothing of
+momentum map and Noether theorem; Mathlib's Levi–Civita connection; HopfRinow Layer 1. Nothing of
 Layers 1, 2, 4 or 5.
 
 ## Layer 4: examples that exercise the full API
@@ -696,7 +696,7 @@ circular equilibria at the critical points of V_ℓ (`TauCeti.radialProjection`,
 `TauCeti.centralForceHamiltonian_eq_effectivePotential_iff`,
 `TauCeti.forall_hasDerivAt_circularMotion_iff`).
 
-Prove that L is the moment map of the cotangent lift of the rotation action of SO(2) on ℝ² ∖ {0}.
+Prove that L is the momentum map of the cotangent lift of the rotation action of SO(2) on ℝ² ∖ {0}.
 Prove global polar cotangent coordinates: the base diffeomorphism ℝ² ∖ {0} ≅ ℝ_(>0) × ℝ/2πℤ,
 q = r(cos θ, sin θ), lifts to a symplectomorphism of cotangent bundles with canonical coordinates
 (r, θ, p_r, L), λ = p_r dr + L dθ, in which H = p_r²/(2m) + L²/(2mr²) + V(r); so the level
@@ -1215,7 +1215,7 @@ orientation, time form and rescalings, tori with coordinate time forms, volume f
 the total family of circles and its pullback families with their forms (Tau Ceti), and Mathlib's
 topological `AddCircle` and its covering map; families of lattices and their tori (Tau Ceti); the
 Legendre map, energy, fibre Hessian, regularity, Cartan forms, mechanical Lagrangians, kinetic energy
-and the cotangent-lift moment map with the Hamiltonian Noether theorem (Tau Ceti); the central-force
+and the cotangent-lift momentum map with the Hamiltonian Noether theorem (Tau Ceti); the central-force
 Hamiltonian, angular momentum and its conservation, independence and integrability of (H, L), radial reduction, the Runge–Lenz vector,
 Kepler orbits, radial actions, periods and apsidal angles for Kepler and the isotropic oscillator,
 the oscillator action–angle parametrization, period lattice and resonance, and the unit-mass
@@ -1228,7 +1228,7 @@ Tau Ceti's manifold quotient API; generic forms, wedge, exterior derivative and 
 over chains are DifferentialGeometry Layers 0–1 and §8.4; flows and commuting flows
 DifferentialGeometry Layer 3 (§§3.2–3.5); Frobenius DifferentialGeometry Layer 4; cotangent forms,
 canonical transformations, generating functions and the chain dictionary CotangentLagrangian
-(Layer 3, §3.1); moment maps and regular reduced spaces HamiltonianReduction (Layers 1 and 3); the period
+(Layer 3, §3.1); momentum maps and regular reduced spaces HamiltonianReduction (Layers 1 and 3); the period
 and weight lattices of tori ConvexityToric §1.1, on the exponential of
 RepresentationTheory/LieGroups; geodesics and their flow HopfRinow Layer 1; regular fibres,
 Ehresmann's fibration theorem, sheaves and Čech comparisons, and the topological classification of
@@ -1331,7 +1331,7 @@ All the declarations below are proved at the pin.
   `TauCeti.CotangentBundle.kineticEnergy`, `TauCeti.CotangentBundle.momentMap`,
   `TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap` (on a finite-dimensional Hausdorff
   boundaryless Q, for a Hausdorff boundaryless Lie group on a complete model),
-  `TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero_iff` (Noether's theorem: for a moment
+  `TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero_iff` (Noether's theorem: for a momentum
   map of a nondegenerate form on a finite-dimensional manifold, {⟨μ, ξ⟩, f} = 0 exactly when the
   derivative of f along ξ_M vanishes).
 - *Oscillators and the free particle*: `TauCeti.oscillatorHamiltonian`, `TauCeti.oscillatorActionAngle`,
@@ -1374,8 +1374,8 @@ admissible, using neither finite dimension, nor a boundaryless model, nor symple
 
 ### From TauCetiRoadmap.SymplecticGeometry.HamiltonianReduction
 
-Layer 1 (smooth actions, moment maps and equivariance), group-level moment maps and the
-cotangent-lift moment map μ(q, p)(ξ) = p(ξ_Q(q)) with its equivariance, used in §4.2 here. Its
+Layer 1 (smooth actions, momentum maps and equivariance), group-level momentum maps and the
+cotangent-lift momentum map μ(q, p)(ξ) = p(ξ_Q(q)) with its equivariance, used in §4.2 here. Its
 Layer 3 (regular reduction and its universal property), regular reduced spaces, used for the
 reduction of the planar central-force system at L = ℓ in §4.2.
 

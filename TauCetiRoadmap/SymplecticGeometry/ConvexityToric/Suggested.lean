@@ -12,8 +12,8 @@ public import TauCeti.Geometry.Toric.Algebraic.Lattice
 The roadmap is README.md; this file is not the roadmap. It states the roadmap's
 headline theorems against the pinned APIs, with simple definitions on native carriers.
 The statable headlines are torus convexity with connected fibers,
-the word121 Bott–Samelson moment image and its exact polygon, toric orbit fibers,
-and the Delzant property of a symplectic toric moment image.
+the word121 Bott–Samelson momentum image and its exact polygon, toric orbit fibers,
+and the Delzant property of a symplectic toric momentum image.
 
 The remaining headlines require constructions absent at the pins:
 * The period/root comparison needs the compact adjoint-character and calibrated
@@ -53,7 +53,7 @@ variable {E H M EG HG T : Type*}
   [CommGroup T] [MulAction T M]
 
 /-- A Hamiltonian torus action: a smooth action (`ContMDiffSMul`) of a commutative Lie group
-`T` on `M` in which every element pulls `σ` back to itself, together with a group-level moment
+`T` on `M` in which every element pulls `σ` back to itself, together with a group-level momentum
 map in the sense of `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`. So each component `μ_ξ` is
 smooth with `σ_x(ξ_M x, v) = dμ_ξ(v)` for the fundamental field `ξ_M x = d(g ↦ g • x)_1 ξ`, and
 `μ` is coadjoint-equivariant, which for commutative `T` says `μ (g • x) = μ x`. The pinned
@@ -99,7 +99,7 @@ def moment (a b c : ℝ) (L₁ P L : Submodule ℂ V3) : Fin 3 → ℝ :=
 def initialPlane : Submodule ℂ V3 :=
   Submodule.span ℂ {EuclideanSpace.single 0 (1 : ℂ), EuclideanSpace.single 1 (1 : ℂ)}
 
-/-- The moment values of the eight torus-fixed flags, in the order of the table of README §3.3. -/
+/-- The momentum values of the eight torus-fixed flags, in the order of the table of README §3.3. -/
 def fixedMoment (a b c : ℝ) : Fin 8 → Fin 3 → ℝ :=
   ![![a+b+c,b,0], ![a+b,b+c,0], ![a+b+c,0,b], ![a+b,0,b+c],
     ![b+c,a+b,0], ![b,a+b+c,0], ![0,a+b+c,b], ![0,a+b,b+c]]
@@ -122,7 +122,7 @@ theorem fixedMoment_convexHull (a b c : ℝ)
 
 end BottSamelson
 
-/-! ## Layer 5: Delzant moment images -/
+/-! ## Layer 5: Delzant momentum images -/
 section ToricFibers
 variable {E H M EG HG T : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
@@ -131,7 +131,7 @@ variable {E H M EG HG T : Type*}
   {IT : ModelWithCorners ℝ EG HG} [TopologicalSpace T] [ChartedSpace HG T]
   [CommGroup T] [MulAction T M]
 
-/-- In a compact connected symplectic toric manifold, every nonempty moment fiber
+/-- In a compact connected symplectic toric manifold, every nonempty momentum fiber
 is exactly one torus orbit. -/
 theorem toric_fibers
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ EG]
@@ -156,7 +156,7 @@ structure IntegralFacetPresentation (N V : Type*) [AddCommGroup N]
 
 variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The moment image is in the dual of the cocharacter space. -/
+/-- The momentum image is in the dual of the cocharacter space. -/
 def IntegralFacetPresentation.pairing {d : ℕ} (P : IntegralFacetPresentation N V d)
     (j : Fin d) (x : StrongDual ℝ V) : ℝ := x (P.latticeMap (P.normal j))
 
@@ -182,7 +182,7 @@ structure IntegralFacetPresentation.IsDelzant [FiniteDimensional ℝ V] {d : ℕ
 
 
 /-- An effective Hamiltonian torus action of half the manifold dimension has a
-Delzant moment image for the actual normalized period lattice. -/
+Delzant momentum image for the actual normalized period lattice. -/
 theorem toricImage_delzant
     {E H M EG HG T : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

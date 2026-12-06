@@ -6,13 +6,13 @@ This roadmap builds prequantum circle and line bundles, the lifts of Hamiltonian
 
 The prequantum operator of a function f is iℏ times covariant differentiation along the Hamiltonian vector field of f, plus multiplication by f. The commutator of the operators of f and g is −iℏ times the operator of their Poisson bracket. When f is real and its Hamiltonian flow is complete, the operator on compactly supported smooth sections is essentially self-adjoint. Completeness cannot be dropped: on the cotangent bundle of a half-line, the momentum operator iℏ ∂/∂q has deficiency indices 0 and ∞.
 
-On a coadjoint orbit G/H through μ₀, the action of G lifts to a prequantization, with the inclusion as moment map, exactly when the whole stabilizer H, components included, has a smooth circle-valued character λ with λ(exp tξ) = exp(itμ₀(ξ)/ℏ) for every ξ in its Lie algebra. For the two-sphere of radius r as an SO(3) orbit, ordinary prequantization requires k = 2r/ℏ to be an integer. Every such k gives a lift of the SU(2) action, but SO(3) itself lifts exactly when k is even. On the flag manifold K/H, a coadjoint orbit of a compact connected Lie group K, the higher cohomology of the structure sheaf vanishes, and the holomorphic Picard group is isomorphic to H²(K/H; ℤ), with the fundamental lines of degree δᵢⱼ on the root curves.
+On a coadjoint orbit G/H through μ₀, the action of G lifts to a prequantization, with the inclusion as momentum map, exactly when the whole stabilizer H, components included, has a smooth circle-valued character λ with λ(exp tξ) = exp(itμ₀(ξ)/ℏ) for every ξ in its Lie algebra. For the two-sphere of radius r as an SO(3) orbit, ordinary prequantization requires k = 2r/ℏ to be an integer. Every such k gives a lift of the SU(2) action, but SO(3) itself lifts exactly when k is even. On the flag manifold K/H, a coadjoint orbit of a compact connected Lie group K, the higher cohomology of the structure sheaf vanishes, and the holomorphic Picard group is isomorphic to H²(K/H; ℤ), with the fundamental lines of degree δᵢⱼ on the root curves.
 
 Take the torus ℝ²/ℤ² with form 2πℏk dq∧dp, for an integer k > 0, and complex coordinate q + τp with Im τ > 0. The holomorphic sections of the theta line form a space of dimension exactly k, for all real characteristics. For the real polarization by the circles on which p is constant, exactly k leaves, the Bohr–Sommerfeld leaves, have trivial holonomy, and the sum of their parallel lines again has dimension k. Yet every smooth global polarized section vanishes. On ℂPⁿ with 2πℏk times the normalized Fubini–Study form, k ≥ 1, the holomorphic sections of O(k) have dimension binomial(n+k, n).
 
-The last part sets ℏ = 1 and takes a compact torus T acting holomorphically and Hamiltonianly on a compact connected Kähler manifold M of complex dimension d, with a positive T-linearized Hermitian holomorphic line bundle L. Let mₙ(λ) be the multiplicity of the weight λ in the holomorphic sections of Lⁿ. The measures with mass n⁻ᵈmₙ(λ) at each λ/n converge weakly to (2π)⁻ᵈ times the pushforward of the Liouville measure ωᵈ/d! by the moment map. If λ/n lies in a chamber of regular values with locally free levels, then for all sufficiently large n, mₙ(λ) is the index of an orbifold line bundle on the reduced space, which keeps its finite stabilizers. Uniformly for λ/n in a compact part of the chamber, the contribution of each component of the reduced space is jointly quasi-polynomial in n and λ. No general compact-group theorem that quantization commutes with reduction is asserted.
+The last part sets ℏ = 1 and takes a compact torus T acting holomorphically and Hamiltonianly on a compact connected Kähler manifold M of complex dimension d, with a positive T-linearized Hermitian holomorphic line bundle L. Let mₙ(λ) be the multiplicity of the weight λ in the holomorphic sections of Lⁿ. The measures with mass n⁻ᵈmₙ(λ) at each λ/n converge weakly to (2π)⁻ᵈ times the pushforward of the Liouville measure ωᵈ/d! by the momentum map. If λ/n lies in a chamber of regular values with locally free levels, then for all sufficiently large n, mₙ(λ) is the index of an orbifold line bundle on the reduced space, which keeps its finite stabilizers. Uniformly for λ/n in a compact part of the chamber, the contribution of each component of the reduced space is jointly quasi-polynomial in n and λ. No general compact-group theorem that quantization commutes with reduction is asserted.
 
-The roadmap builds on [SmoothBundlesConnections](../SmoothBundlesConnections/README.md), which proves that integral classes have prequantum lines, unique up to flat twists. Hamiltonian vector fields, Poisson brackets and moment maps are already in Tau Ceti. SymplecticGeometry provides cotangent bundles, coadjoint orbits and reduced spaces, and ComplexKahlerGeometry Dolbeault theory and the lines O(k). [SchubertGeometry](../SchubertGeometry/README.md) provides the flags and root curves, and its second part uses the Picard group computed here.
+The roadmap builds on [SmoothBundlesConnections](../SmoothBundlesConnections/README.md), which proves that integral classes have prequantum lines, unique up to flat twists. Hamiltonian vector fields, Poisson brackets and momentum maps are already in Tau Ceti. SymplecticGeometry provides cotangent bundles, coadjoint orbits and reduced spaces, and ComplexKahlerGeometry Dolbeault theory and the lines O(k). [SchubertGeometry](../SchubertGeometry/README.md) provides the flags and root curves, and its second part uses the Picard group computed here.
 
 Layers 1 to 3 build the bundles, operators and homogeneous lines. Layers 4 and 5 treat polarizations and the examples, and Layer 6 the torus multiplicities.
 
@@ -251,14 +251,14 @@ DifferentialGeometry Layer 3's flows and Layer 5's integration by parts.
 
 For the group-action statements assume M and the acting Lie group G
 connected and nonempty. The fundamental fields `ξ↦ξ_M` of the left action
-form a `TauCeti.InfinitesimalAction`, and a moment map μ, with
+form a `TauCeti.InfinitesimalAction`, and a momentum map μ, with
 `ι_(ξ_M)ω=dμ^ξ`, is a `TauCeti.SmoothTwoForm.IsMomentMap`. Its cocycle
 `c(ξ,η)={μ^ξ,μ^η}−μ^[ξ,η]` is `TauCeti.SmoothTwoForm.momentCocycle`; it is
 constant on connected M (`TauCeti.SmoothTwoForm.IsMomentMap.momentCocycle_eq`)
 and a Lie-algebra 2-cocycle
 (`TauCeti.SmoothTwoForm.IsMomentMap.momentCocycle_mem_twoCocycle`). Prove that
 the lift defect is `(c(ξ,η)/ℏ)V`; an equivariant μ has c=0.
-HamiltonianReduction R1 supplies the group-level moment-map defect, whose
+HamiltonianReduction R1 supplies the group-level momentum map defect, whose
 derivative at the identity is c. Prove lifted fundamental fields are complete using
 completeness of base group-action fields and the compact circle fibers.
 
@@ -297,12 +297,12 @@ and §3.2's maximal flows. In charts the local parameter
 uniqueness. Prove that for equivariant μ this pullback
 extension is isomorphic, as an extension with action, to the quotient Ĝ
 above. These constructions supply circle extensions for
-moment-map defects, with no arbitrary-cocycle integrability assertion.
+momentum map defects, with no arbitrary-cocycle integrability assertion.
 
 - The character χ of the covering kernel F multiplies under composition and controls
   descent to G; the pullback extension retains its action on the same bundle.
 - The local time-one lifts define the smooth extension structure, with the Lie bracket
-  dictated by the moment defect rather than by an arbitrary Lie-algebra cocycle.
+  dictated by the momentum defect rather than by an arbitrary Lie-algebra cocycle.
 
 **Checks.**
 
@@ -310,12 +310,12 @@ moment-map defects, with no arbitrary-cocycle integrability assertion.
 - For the SO(3) sphere with degree k, the SU(2) covering kernel acts by (−1)^k;
   degrees 1 and 2 give respectively −1 and 1, distinguishing failed and successful descent.
 - Let Circle act trivially on a point with ω=0, generator 1 with exp(t)=exp(it), and
-  constant moment map μ^1≡ℏ. Then −Y_ℏ=−V, so the cover ℝ acts on the fibre by
+  constant momentum map μ^1≡ℏ. Then −Y_ℏ=−V, so the cover ℝ acts on the fibre by
   p↦p·exp(−it). Every t∈ℝ fixes the point and t=π acts on the fibre by exp(−iπ)=−1, but on
   the covering kernel 2πℤ the character is exp(−2πi)=1, so the action descends to Circle.
   With μ^1≡ℏ/2 the value at 2π is exp(−πi)=−1 and the action does not descend.
 - For translations on (ℝ²,dq∧dp), μ^q=q and μ^p=p have defect 1;
-  the lifted extension has central bracket −1/ℏ, while the zero moment defect gives zero.
+  the lifted extension has central bracket −1/ℏ, while the zero momentum defect gives zero.
 
 *Needs:* §§2.1–2.2; HamiltonianReduction R1; Tau Ceti `TauCeti.InfinitesimalAction`,
 `TauCeti.SmoothTwoForm.IsMomentMap`, `TauCeti.SmoothTwoForm.momentCocycle`,
@@ -331,7 +331,7 @@ separate analytic core, completeness and global descent conditions.
 
 ### Dependencies
 
-Layer 1, Tau Ceti's Hamiltonian and moment-map API, HamiltonianReduction R1,
+Layer 1, Tau Ceti's Hamiltonian and momentum map API, HamiltonianReduction R1,
 the named spectral and smooth-flow contracts, and LieGroups Layers 4–5.
 
 ## Layer 3: Homogeneous prequantization and ordinary periods (Q2A)
@@ -367,7 +367,7 @@ equivalence: a G̃-linearized line descends to G exactly when every f∈F acts
 as the identity on every fibre. On a homogeneous line this is the restriction
 of its actual stabilizer character to F. Construct the descended action and
 its inverse pullback, including bundle, connection, holomorphic-structure and
-moment-map compatibility under their respective invariance hypotheses.
+momentum map compatibility under their respective invariance hypotheses.
 For compact connected homogeneous flags identify the difference between two
 linearizations of the same holomorphic line with an actual character of K,
 using constancy of holomorphic units. Do not assert this description for
@@ -395,9 +395,9 @@ K3's constancy of holomorphic functions on connected compact manifolds for the f
 ### 3.2 Coadjoint characters and period maps (Q2A.2)
 
  Work on HamiltonianReduction
-R2's actual homogeneous coadjoint orbit G/H, H=G_μ₀, with moment map the
+R2's actual homogeneous coadjoint orbit G/H, H=G_μ₀, with momentum map the
 coadjoint inclusion and KKS form ω(ξ_M,η_M)=μ([ξ,η]). A prequantum lift
-with this fixed moment map exists exactly when there is a smooth character
+with this fixed momentum map exists exactly when there is a smooth character
 λ:H→Circle with λ(exp(tξ))=exp(it μ₀(ξ)/ℏ) for every ξ∈Lie(H).
 The criterion involves the full H, including its components. This is the
 one-dimensional case of the stabilizer differential condition in Graham–Vogan,
@@ -407,7 +407,7 @@ higher-dimensional orbit data are not substituted for line characters. Construct
 directions, not just a differential condition: evaluate the lifted fibre
 action, and conversely put a=dt−⟨μ₀,θ_left⟩/ℏ on G×Circle. Prove it is
 basic for the principal character λ⁻¹, descends to the associated principal
-bundle, has curvature ω/ℏ and has Q2's lifted moment value. Prove uniqueness
+bundle, has curvature ω/ℏ and has Q2's lifted momentum value. Prove uniqueness
 of this invariant connection at fixed λ and fixed μ₀ by transitivity. Use
 the Maurer–Cartan equation with its factor 1/2 and explicitly compare the
 quotient tangent map, HR's positive left fundamental fields and Q2's signs.
@@ -436,15 +436,15 @@ orientation; a root-system name or a dimension count is not that transport.
 Use §3.3's actual root-curve generators of H₂(K/H;ℤ) to characterize ordinary
 prequantizability by these coroot periods. Specified-K equivariance instead
 requires the character of H, or equivalently the appropriate full Y-lattice
-condition with the stabilizer-root vanishing. Central moment components do
+condition with the stabilizer-root vanishing. Central momentum components do
 not change ω but do change this character condition. Twisting a
 linearization by a character η of K changes μ by ℏℓ_η in these conventions;
-keep the fixed-moment and variable-moment existence problems separate.
+keep the fixed-momentum and variable-momentum existence problems separate.
 
-- The invariant connection has the prescribed curvature and moment map, and evaluation
+- The invariant connection has the prescribed curvature and momentum map, and evaluation
   of its fibre action recovers exactly the character used in its construction.
 - Coroot periods detect ordinary integrality; the full cocharacter lattice detects the
-  prescribed-group lift. A central moment shift changes only the latter test.
+  prescribed-group lift. A central momentum shift changes only the latter test.
 - The SU(2)/Circle orbit curve of a positive root is S9.7's root curve with period
   μ₀(α∨)/ℏ; a Levi root gives a constant curve and period zero.
 
@@ -461,8 +461,8 @@ keep the fixed-moment and variable-moment existence problems separate.
   are 2, 2 and +1.
 - A torus or the trivial group has no roots and no root curves; a collapsed root
   with μ₀(α∨)=0 gives period zero, not a positive-area sphere.
-- On a point orbit of Circle, ω=0 for every central moment; moments 0 and 1
-  give characters 1 and z, whereas moment 1/2 fails exp(2πiμ)=1.
+- On a point orbit of Circle, ω=0 for every central momentum; momenta 0 and 1
+  give characters 1 and z, whereas momentum 1/2 fails exp(2πiμ)=1.
 
 *Needs:* §3.1; HamiltonianReduction R2; LieGroups Layer 6's maximal torus,
 compact real roots and rank-one representatives; ConvexityToric T1's
@@ -562,7 +562,7 @@ For semisimple K the forgetful map is injective, surjective for simply
 connected K, and has image the root lattice for adjoint K. A torus has point
 flags, ordinary Picard group 0, equivariant Picard group `X^*(K)` and zero
 forgetful map. A point orbit at central μ₀ has an ordinary trivial
-prequantization, but the prescribed moment still requires a character with
+prequantization, but the prescribed momentum still requires a character with
 the prescribed derivative. Include the trivial group, rank 0, full-Levi point
 case, products and finite central quotients; do not use a positive-dimensional
 sphere formula at radius 0.
@@ -589,7 +589,7 @@ determinant characters of U(N). O(k) is a=0,b=−k. On SU(N) its central
 the actual restriction and quotient maps, including SU(2)'s compatible pole
 choice. For U(n)/T verify ℤ^n→ℤ^n/ℤ(1,…,1), with determinant kernel;
 for coadjoint eigenvalues ordinary periods test differences divided by ℏ,
-whereas a fixed U(n) moment tests individual integral weights. Central shifts
+whereas a fixed U(n) momentum tests individual integral weights. Central shifts
 must be recorded. N=1 is a point with no degree generator; N=0 has empty
 projectivization, not an asserted ℂP^(−1) line classification.
 
@@ -819,7 +819,7 @@ symplectic prequantization. For ℂP¹ compare with LieGroups' full-flag
 Borel–Weil theorem; for n≥2 use K7's direct polynomial construction.
 For SU(2), `H⁰(O(k))≃Sym^k((ℂ²)*)`; use the invariant ε pairing for
 the explicit intertwiner with `Sym^k ℂ²`, and prove Q2's lift agrees
-with the natural action on O(k) with the normalized moment map.
+with the natural action on O(k) with the normalized momentum map.
 The dimension and polynomial realization are applications of
 ComplexKahlerGeometry K7.2. The L² and action comparisons are deductions
 from SmoothBundlesConnections B2.2, §4.3's Chern dictionary and §2.1's
@@ -919,19 +919,19 @@ Layers 1–4 and the named density, projective and theta suppliers.
 
 ## Layer 6: Equivariant distributions and chamber multiplicities (Q5)
 
-### 6.1 The geometric character and moment map
+### 6.1 The geometric character and momentum map
 
 Let a compact torus T act holomorphically and Hamiltonianly on a compact
 connected Kähler manifold M of complex dimension d, with positive T-linearized
 Hermitian holomorphic line L. Normalize the Chern connection by
 `F_∇=−iω` (the ℏ=1 specialization of Q1). For the character lattice Λ of T use
 `χ_λ(exp X)=exp(i⟨λ,X⟩)`, and use the lattice measure on `𝔱*` for which Λ
-has covolume one. Fix the moment map by
+has covolume one. Fix the momentum map by
 `d⟨μ,ξ⟩=ι_(ξ_M)ω` and Q2's compatible Kostant lift. Define the actual
 section representation by `(t·s)(x)=t_L(s(t⁻¹·x))`; `m_n(λ)` is the
-multiplicity of `χ_λ` in `H⁰(M,L^n)`. Prove the moment-map/Kostant/fixed-point
+multiplicity of `χ_λ` in `H⁰(M,L^n)`. Prove the momentum map/Kostant/fixed-point
 dictionary for these choices, including how twisting the linearization by a
-character translates the moment map and weight labels, so the moment-map sign
+character translates the momentum map and weight labels, so the momentum map sign
 and weight sign cannot be changed independently (Sjamaar, arXiv v1,
 §2.2, equation (2.3) and the following section-action formula, p. 24;
 replace his 2πΦ by μ).
@@ -948,7 +948,7 @@ replace his 2πΦ by μ).
 - Twisting this line by character 1 changes those weights to n,n−2,…,−n;
   at n=1 the two weights are 1 and −1, and their sum of multiplicities is 2.
 - For a point with fibre character κ, H⁰(L^n) is one line of weight nκ and
-  moment κ; its rescaled character is the point mass at κ.
+  momentum κ; its rescaled character is the point mass at κ.
 
 *Needs:* Layers 1–2 and 4; ComplexKahlerGeometry K4/K5b.1;
 IndexTheory I8.4's section-action convention; CompactGroups' character projections.
@@ -1140,7 +1140,7 @@ Equivalently the limit is `(2π)⁻ᵈ μ_*(ωᵈ/d!)`, with T4's raw
 Liouville Duistermaat–Heckman measure. The factor follows from
 `c₁(L)=[ω/(2π)]` and the lattice-covolume convention at ℏ=1. Q5 fixes
 ℏ=1; if retaining arbitrary ℏ, replace this Chern form by `ω/(2πℏ)` and
-scale the moment coordinate by `μ/ℏ` in the weight distribution. Prove this as
+scale the momentum coordinate by `μ/ℏ` in the weight distribution. Prove this as
 a distributional consequence of the equivariant Riemann–Roch expansion
 (Vergne, arXiv v1, Theorem 3.2, p. 5), using §6.2 to replace the index by H⁰. It does
 not by itself imply a pointwise estimate for one weight. The distribution
@@ -1149,7 +1149,7 @@ proper affine subspace; do not call such a pushforward an ambient density.
 
 - The rescaled measure uses the actual finite H⁰ character and scales mass by n⁻ᵈ
   for n≥1; its limit is the normalized pushforward measure, including singular support.
-- Character twists translate both the measure and its limiting moment image.
+- Character twists translate both the measure and its limiting momentum image.
 
 **Checks.**
 
@@ -1187,7 +1187,7 @@ q_B=|H_B|. The shifted line has generic stabilizer character
 when `χ_λ|_{H_B}=κ_Bⁿ`; admissible weights form a coset of
 `Ann(H_B)={λ∈Λ:χ_λ|_{H_B}=1}`, which has index q_B in Λ. Keep the orbifold
 line and this coset, or explicitly extend the character and twist/translate
-the linearization, moment map and weights back; never silently descend the
+the linearization, momentum map and weights back; never silently descend the
 original lift. Let `DH_B` be T4's raw Liouville pushforward density from this
 branch and put `ρ_B=(2π)⁻ᵈ DH_B`.
 
@@ -1245,7 +1245,7 @@ the commuting-flow construction above supplies it here.)
 
 Put Z_ξ=μ⁻¹(ξ) and define
 Mss_ξ={x∈M : closure(T_C·x) intersects Z_ξ}. Prove the global geometry of
-this moment-dependent open set, including its analytic complement and its
+this momentum-dependent open set, including its analytic complement and its
 regular-level saturation, before comparing its sections with those on M.
 Use Q5's independent equivariant Kodaira construction for a very-ample power
 E^m, m≥1, and the actual finite character decomposition of H⁰(M,E^m)^*.
@@ -1268,15 +1268,15 @@ smooth Hermitian metrics is a globally defined positive function on compact M.
 This comparison does not assume the Kodaira embedding is a symplectic isometry.
 Use K7's O(1) Chern normalization: if ω_FS has integral 1 on a projective
 line, its angular curvature form is 2πω_FS. The coordinate O(1) fibre weight
-is −a_j, so this potential has fixed-fibre moment values −a_j; the actual
-E^m moment is mn(μ−ξ). Keep these scale and dual-action signs explicit.
+is −a_j, so this potential has fixed-fibre momentum values −a_j; the actual
+E^m momentum is mn(μ−ξ). Keep these scale and dual-action signs explicit.
 
 Prove the finite-support criterion: x is semistable exactly when 0 lies in the
 convex hull of the a_j with z_j≠0. Construct the orbit-closure limits for its
 faces and the critical point on each minimal 0-containing face. On the
 quotient by its infinitesimal stabilizer the potential is proper and strictly
 convex, hence attains its minimum; on stabilizer directions the fixed-fibre
-character and Kostant equation give zero shifted moment. This supplies an
+character and Kostant equation give zero shifted momentum. This supplies an
 actual point of Z_ξ in the orbit closure, not only a combinatorial label.
 Conversely a separating cocharacter and the bounded metric comparison exclude
 such a point when 0 lies outside that hull. The unstable set is the finite
@@ -1368,7 +1368,7 @@ negative-gradient flow φ_t,
 
 `d/dt ‖s(φ_t x)‖²=4n‖μ(φ_t x)−ξ‖²‖s(φ_t x)‖²≥0`.
 
-Construct this flow using ConvexityToric T3's translated moment-square
+Construct this flow using ConvexityToric T3's translated momentum-square
 semiflow and prove that its stable locus for Z_ξ is exactly Mss_ξ. In the
 regular saturation compare it with exp(ia(t))x, a'(t)=−2η(exp(ia(t))x).
 The proper convex potential decreases along this equation, so a(t) stays in
@@ -1416,7 +1416,7 @@ and index. Do not apply extension across all of M in this case. Treat empty
 M by zero spaces, and rank-zero T by Mss_ξ=M and the identity comparisons.
 For a positive-dimensional action kernel use the T′ and character-twist
 transport specified below before the regular locally-free theorem; no
-ambient regular-level hypothesis is imposed on a lower-dimensional moment
+ambient regular-level hypothesis is imposed on a lower-dimensional momentum
 support. On ℂP¹ at an interior level, verify the saturation is ℂ× and its two
 missing fixed points illustrate the bounded extension across a divisor.
 
@@ -1437,7 +1437,7 @@ missing fixed points illustrate the bounded extension across a divisor.
   the bounded constant 1 does. On an empty shifted level invariant sections are zero,
   whereas rank-zero T gives the identity restriction on H⁰(M,L^n).
 
-*Needs:* §6.6; ConvexityToric T3's translated moment-square flow;
+*Needs:* §6.6; ConvexityToric T3's translated momentum-square flow;
 ComplexKahlerGeometry K3's locally bounded extension theorem;
 Sjamaar Theorem 2.15 and proof, pp. 27–28 (v1).
 
@@ -1588,7 +1588,7 @@ identity component and write the real differential of a character as
 on the descended line by the character `δ=κ·(β|_K)^{−1}`; keep this as the
 finite-kernel datum for the local theorem. Thus the Lie algebra action of T′
 is effective, and `r_eff=dim(T′)` is the effective Lie rank used by the local
-theorem. Prove the moment-map relation
+theorem. Prove the momentum map relation
 `μ=wt(β)+q^*μ′` and the actual section weight transport
 `m^T_n(nβ+q^*η)=m^{T′}_n(η)` for `η∈X*(T′)`, with zero multiplicity outside
 `nβ+q^*X*(T′)`. The residual admissibility is
@@ -1603,7 +1603,7 @@ trivial on K⁰. The descended T′-line and the residual character δ of K′ c
 from Mathlib `QuotientGroup.lift`, applied to the action of T on L′, which is
 trivial on K⁰, and to `κ·(β|_K)^{−1}`, which is trivial on K⁰; smoothness of
 the descended action follows from SmoothBundlesConnections B1.4's
-closed-subgroup quotient T→T/K⁰ and its local sections. The moment and weight
+closed-subgroup quotient T→T/K⁰ and its local sections. The momentum and weight
 transports are §6.1's twist rule for the character −β (Sjamaar, arXiv v1, §2.2,
 equation (2.3) and the section-action formula, p. 24).
 
@@ -1619,7 +1619,7 @@ original weights have zero multiplicity outside `nβ+q*X*(T′)`. The support-re
 is therefore the pushforward of the T′ limit under φ_β, on the annihilator
 lattice `X*(T′)=Ann(K⁰)` with its covolume-one measure. The differential
 support equation means `⟨μ,ξ⟩=⟨wt(κ|_{K⁰}),ξ⟩` for every
-`ξ∈Lie(K⁰)`. Prove this measure transport and the weight/moment translation
+`ξ∈Lie(K⁰)`. Prove this measure transport and the weight/momentum translation
 under β. If β is replaced by another extension,
 the difference is a character of T′; prove the induced translation of η and
 μ′ leaves this pushforward identity and its limit unchanged. Apply the preceding finite-kernel
@@ -1632,7 +1632,7 @@ stratification and coefficient formula.
 - The full base kernel acts by a single fibre character; extending its connected part
   and twisting produces a T/K⁰-linearized line, with residual finite character retained.
 - Weight transport and affine pushforward are exact for each n≥1 and independent of
-  the extension β after the corresponding translation of quotient weights and moment.
+  the extension β after the corresponding translation of quotient weights and momentum.
 
 **Checks.**
 
@@ -1744,7 +1744,7 @@ groupoids have no target here. Analytic Floer theory remains HeegaardFloer’s s
 
 This roadmap owns symplectic specializations of prequantum bundles, intrinsic
 Hamiltonian lifts and their quantum operators, homogeneous character and
-fixed-moment tests, polarized quantization, and the compact-torus distribution
+fixed-momentum tests, polarized quantization, and the compact-torus distribution
 and regular orbifold chamber theorems. Layer 3 owns the coadjoint period
 application of the compact rank-one maps and the ordinary holomorphic Picard
 application needed by the character/period dictionary. LieGroups Layers 5A and 6
@@ -1768,11 +1768,11 @@ supplier of the flag geometry.
 
 SmoothBundlesConnections B1–B6 owns principal/associated bundles, connections,
 curvature, holonomy, integral existence and flat twists. Hamiltonian vector
-fields, the symplectic Poisson bracket, infinitesimal actions, moment maps and
-the moment cocycle are already in Tau Ceti; LieGroupoidsPoisson §G4.1 and
+fields, the symplectic Poisson bracket, infinitesimal actions, momentum maps and
+the momentum cocycle are already in Tau Ceti; LieGroupoidsPoisson §G4.1 and
 §G4.2 own the Lie algebra of smooth functions under that bracket.
 SymplecticGeometry's CotangentLagrangian C1 and HamiltonianReduction R1–R3 own
-the cotangent, coadjoint and reduced manifolds and the group-level moment-map
+the cotangent, coadjoint and reduced manifolds and the group-level momentum map
 defect. DifferentialGeometry owns differential-form
 calculus, integration and flows. ComplexKahlerGeometry K1–K7 owns the type,
 Dolbeault, Hermitian and projective-section foundations. Orbifolds O1–O5 owns
@@ -1885,7 +1885,7 @@ supplies cotangent geometry. [HamiltonianReduction R1–R3](../SymplecticGeometr
 supplies group-level Hamiltonian actions, actual coadjoint homogeneous spaces,
 R2a's finite even-cell model, and regular reduced symplectic orbifolds.
 [ConvexityToric T1/T3/T4](../SymplecticGeometry/ConvexityToric/README.md)
-supplies the period/weight dictionary, translated moment-square gradient
+supplies the period/weight dictionary, translated momentum-square gradient
 convergence, and the raw Liouville Duistermaat–Heckman measure and free-chamber
 density, including its comparisons with full-isotropy reduced volumes. From T1
 this roadmap consumes, for a compact torus T, the cocharacter lattice
@@ -2015,4 +2015,4 @@ identifies its root-curve generators and their integral degree pairing.
   Representations*](https://arxiv.org/html/alg-geom/9304004), arXiv v1, Proposition 2.2, p. 19,
   Theorem 2.8, p. 22, Proposition 2.11, pp. 24–25 and Theorem 2.15, pp. 27–28, for semistability, the regular
   quotient, local line descent and the distinct global bounded-extension step.
-  Translate its Chern/moment normalization to the angular ℏ=1 convention above.
+  Translate its Chern/momentum normalization to the angular ℏ=1 convention above.

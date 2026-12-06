@@ -85,7 +85,7 @@ independently of Littlewood–Richardson counting; §2.5 uses it. Layer 4 builds
 honeycombs, overlay, PRV and saturation. Layer 5 builds puzzles and the facet
 theory of the boundary cone. Layer 6 builds the Grassmannian's Schubert
 cohomology, the puzzle rule and multiplicity-one stretching, after §§6.1–6.7.
-Layer 7 builds Hermitian spectra, the invariant-to-moment-zero bridge, the
+Layer 7 builds Hermitian spectra, the invariant-to-momentum-zero bridge, the
 real converse and the Horn recursion. Layer 8 specializes the generic path
 engine to type-A coordinate paths and tableau crystals; its component and
 tensor comparison precedes Layer 9's coherence comparison, while the
@@ -1689,7 +1689,7 @@ PolarDecomposition PD-A50–A53.
 - n = 0: the empty matrix has the empty spectrum and satisfies every zero-sum
   condition; n = 1: the spectrum of (a) is (a).
 
-### 7.2 Flag orbits, moment maps and the Segre comparison
+### 7.2 Flag orbits, momentum maps and the Segre comparison
 
 For an integral dominant λ form the compact flag orbit of the highest-weight
 line in the native Vλ, inside P(Vλ), with its Hermitian invariant norm.
@@ -1699,14 +1699,14 @@ dimensions. Build its charts, block-parabolic stabilizer, compact unitary
 homogeneous model and full-flag projection, and identify it with this
 highest-line orbit. Prove the smooth/complex projection and orbit
 embeddings; these partial-flag comparisons are targets here, beyond LieGroups
-Layer 8's full flags. Compute the projective norm-square moment map
+Layer 8's full flags. Compute the projective norm-square momentum map
 `⟨μ([z]),H⟩ = Re⟨z, dρ(H) z⟩ / ⟨z,z⟩` for Hermitian H; its orbit has spectrum
 λ. With ComplexKahlerGeometry's Fubini–Study class normalized to integral 1
 and HamiltonianReduction R1's `ι_ξ ω = dμ_ξ`, identify H with the Lie
 generator **−2πiH** (its action is exp(−2πitH)). The corresponding
 u(N)-dual functional pairs ξ by the Hermitian matrix `(i/(2π)) ξ`. Prove this
 scaling/sign dictionary and KKS equality; no unnormalized expectation is
-called the moment map for generator iH. Prove the central character supplies
+called the momentum map for generator iH. Prove the central character supplies
 the scalar part even though it acts trivially on projective points. Compare
 its KKS/Fubini–Study normalization with HamiltonianReduction R2 and
 ComplexKahlerGeometry K7, and the chamber/quotient dictionary with
@@ -1716,7 +1716,7 @@ well-definedness, equivariance, injective closed holomorphic embedding and
 its local inverse in nonzero-coordinate charts. Identify its O(−1) pullback
 with the tensor of the three tautological lines and its normalized
 Fubini–Study pullback with the sum of factor forms by the log-product norm
-formula. Prove its tensor moment map is the sum of the three factor maps.
+formula. Prove its tensor momentum map is the sum of the three factor maps.
 The line is in Vλ and sections of O(1) are dual; invariant nonvanishing is
 unchanged by dualizing all factors. Export the highest-line/Cartan-product
 coordinate comparison for every positive power, including determinant shifts
@@ -1733,21 +1733,21 @@ ClassicalGroups Layer 3.
 
 **Checks.**
 
-- GL₂, λ = (1,0): the orbit is ℂP¹, its moment map image under the diagonal
+- GL₂, λ = (1,0): the orbit is ℂP¹, its momentum map image under the diagonal
   torus is the segment from (1,0) to (0,1), whose first coordinate ranges
   over the unit interval, matching the Fubini–Study area 1, and every point
   of the orbit has spectrum (1,0); the generator convention iH in place of
   −2πiH would scale the image by 2π and flip it.
-- λ = (0,0): the orbit is a point with moment value 0; λ = (c,c): the orbit is
-  a point with moment value the scalar matrix cI, supplied by the central
+- λ = (0,0): the orbit is a point with momentum value 0; λ = (c,c): the orbit is
+  a point with momentum value the scalar matrix cI, supplied by the central
   character although the projective action is trivial.
-- The Segre image of three points is a point of P(Vλ⊗Vμ⊗Vν) whose moment map
+- The Segre image of three points is a point of P(Vλ⊗Vμ⊗Vν) whose momentum map
   is the sum of the three spectra realized as Hermitian matrices: for
   diagonal highest lines it is diag(λ) + diag(μ) + diag(ν).
 
-### 7.3 The invariant-to-moment-zero bridge
+### 7.3 The invariant-to-momentum-zero bridge
 
-Build the invariant-to-moment-zero direction of projective Kempf–Ness for
+Build the invariant-to-momentum-zero direction of projective Kempf–Ness for
 these flag products. Define its polynomial coordinate space in degree d as
 the dual of the cyclic span of `(vλ⊗vμ⊗vν)^d` in Sym^d(Vλ⊗Vμ⊗Vν) under
 GL(N)³. Construct that span and identify it with `V_(dλ)⊗V_(dμ)⊗V_(dν)` by
@@ -1770,7 +1770,7 @@ nonzero norm minimum by bounded minimizing sequences and finite-dimensional
 compactness. Prove closure is GL(N)-stable, the Segre/flag cone is closed,
 and the minimum represents a point of the same compact flag product. Polar
 decomposition and differentiation along all Hermitian directions show its
-moment map is 0. Build log-norm convexity, criticality/minimal-norm
+momentum map is 0. Build log-norm convexity, criticality/minimal-norm
 equivalence, unitary covariance and central-character normalizations on
 these orbits. The minimum can be in the closure rather than the original
 orbit. These arguments prove nonzero invariant on a weight dilation ⇒
@@ -2370,7 +2370,7 @@ saturation (Layer 4); puzzles, their boundary functionals, facets and
 gentle-loop rigidity (Layer 5); the finite complex Grassmannian's integral
 Schubert cohomology, Pieri, Giambelli, the quotient of the stable ring, the
 puzzle–honeycomb equivalence, the puzzle ring and multiplicity-one stretching
-(Layer 6); Hermitian spectra, the projective invariant-to-moment-zero bridge,
+(Layer 6); Hermitian spectra, the projective invariant-to-momentum-zero bridge,
 the Schubert compression inequality and the Horn recursion (Layer 7); the
 type-A path, tableau and Gelfand–Tsetlin crystals as specializations of the
 generic path engine, with the comparison maps between the type-A coordinate
@@ -2424,7 +2424,7 @@ It does not own, and does not restate:
   integral Chern classes (CharacteristicClasses C2–C3), Kähler structures of
   projective embeddings (ComplexKahlerGeometry K7), manifold Sard
   (DifferentialGeometry 10.2), finite min–max and Weyl perturbation
-  (PolarDecomposition PD-A50–A53), moment maps, coadjoint orbits and KKS
+  (PolarDecomposition PD-A50–A53), momentum maps, coadjoint orbits and KKS
   (HamiltonianReduction R1–R2), the compact chamber/quotient dictionary
   (ConvexityToric T3), normalized torus Haar measure (CompactGroups Layer 0),
   smooth periodic Fourier expansions with rapid seminorm decay
@@ -2668,7 +2668,7 @@ endomorphisms.
 
 ### From TauCetiRoadmap.HamiltonianReduction
 
-R1 (smooth actions, moment maps, equivariance and products) and R2
+R1 (smooth actions, momentum maps, equivariance and products) and R2
 (coadjoint orbits and KKS).
 
 ### From TauCetiRoadmap.ConvexityToric

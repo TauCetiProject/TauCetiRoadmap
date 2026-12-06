@@ -40,7 +40,7 @@ wall-crossing and Todd reconstruction theorems (1.6: the tempered lattice sum
 restriction comparison (2.7: the overgroup carriers are a declared ClassicalGroups
 gap); the excavation associator and the hive commutor as bijections and their cactus
 coherence (Layers 3 and 9: only their count consequences are stated); the Kempf–Ness
-bridge (7.3: no projective flag orbits with moment maps); the Horn recursion (7.5:
+bridge (7.3: no projective flag orbits with momentum maps); the Horn recursion (7.5:
 the Horn triples are a recursive construction target); and every type-A path and
 crystal theorem (Layer 8: no root operators on paths at the pins).
 -/

@@ -45,14 +45,14 @@ GeometricTopology §§1.1 and 1.3 (collars, gluing along the boundary). SmoothBu
 
 ### 1.1 The fixed-determinant moduli and the adapter from R5
 
-Consume HamiltonianReduction R5 for closed-surface connections, Sobolev gauges, central curvature, the smooth and rough quotient topologies and holonomy. Use the conventions above: anti-Hermitian matrices, covariant derivative `d + A`, the left action `g·A = gAg⁻¹ − (dg)g⁻¹`, on trace-free matrices the pairing `B(ξ,η) = −tr(ξη)/(4π²)` and the reduced form induced by `Ω(a,b) = ∫_X B(a∧b)`, and the determinant convention `c₁(det P) = [iF_δ/(2π)]`, so that the fixed-determinant equation is `F_A = (F_δ/r)·I_r`. R5 is stated for a fixed but arbitrary positive definite `Ad`-invariant inner product; construct the adapter that applies it with `B`, including its moment-map sign, curvature, Chern–Weil and integral-class normalizations.
+Consume HamiltonianReduction R5 for closed-surface connections, Sobolev gauges, central curvature, the smooth and rough quotient topologies and holonomy. Use the conventions above: anti-Hermitian matrices, covariant derivative `d + A`, the left action `g·A = gAg⁻¹ − (dg)g⁻¹`, on trace-free matrices the pairing `B(ξ,η) = −tr(ξη)/(4π²)` and the reduced form induced by `Ω(a,b) = ∫_X B(a∧b)`, and the determinant convention `c₁(det P) = [iF_δ/(2π)]`, so that the fixed-determinant equation is `F_A = (F_δ/r)·I_r`. R5 is stated for a fixed but arbitrary positive definite `Ad`-invariant inner product; construct the adapter that applies it with `B`, including its momentum map sign, curvature, Chern–Weil and integral-class normalizations.
 
 Define `M(P,δ)` as the space of central-curvature unitary connections on `P` whose induced connection on the determinant line is exactly `δ` (through `θ`), modulo determinant-one unitary gauge transformations. Keep three objects distinct: the ineffective finite center (the constant gauge transformations in `μ_r·I_r`, which act trivially), the effective quotient group, and the stabilizers of individual connections.
 
 - The constant central gauge transformations `μ_r·I_r` act trivially on the fixed-determinant central-curvature connections; for `g ≥ 1`, where these connections exist and have central stabilizers, they form the global ineffective kernel of the determinant-one gauge group.
 - At a connection whose trace-free stabilizer Lie algebra vanishes, the tangent space of `M(P,δ)` is the first cohomology `H¹_A` of the trace-free deformation complex `Ω⁰(su(P)) → Ω¹(su(P)) → Ω²(su(P))` with both maps `d_A`, and `Ω` is nondegenerate on it.
 
-*Needs:* HamiltonianReduction R5 (the surface quotient, moment map, central-curvature level and stabilizers); SmoothBundlesConnections B3–B4 (connections, curvature, the gauge group).
+*Needs:* HamiltonianReduction R5 (the surface quotient, momentum map, central-curvature level and stabilizers); SmoothBundlesConnections B3–B4 (connections, curvature, the gauge group).
 
 ### 1.2 The twisted relation model
 
@@ -139,7 +139,7 @@ The two normalizations compare as follows. The pairing `−tr₂(ξη) = 4π²·
 
 ### Dependencies
 
-Layer 0 (§1.5). HamiltonianReduction R5 (surface gauge theory, moment map, central-curvature level, stabilizers, surface duality, holonomy). SmoothBundlesConnections B2–B5 (bundles, connections, gauge group, holonomy). CharacteristicClasses C3.2 (Chern and Stiefel–Whitney classes). AlgebraicTopology §6.1 (cohomology with coefficients). Mathlib's special unitary group, commutators, conjugation action, orbit relation, primitive roots and quotient topology. Tau Ceti's compactness of `SU(r)` and its smooth symplectic forms.
+Layer 0 (§1.5). HamiltonianReduction R5 (surface gauge theory, momentum map, central-curvature level, stabilizers, surface duality, holonomy). SmoothBundlesConnections B2–B5 (bundles, connections, gauge group, holonomy). CharacteristicClasses C3.2 (Chern and Stiefel–Whitney classes). AlgebraicTopology §6.1 (cohomology with coefficients). Mathlib's special unitary group, commutators, conjugation action, orbit relation, primitive roots and quotient topology. Tau Ceti's compactness of `SU(r)` and its smooth symplectic forms.
 
 ## Layer 2: elementary connected bordism correspondences
 
@@ -433,7 +433,7 @@ InstantonFloerTheory IF9 consumes the rank-two odd-degree surface value `M(P,δ)
 
 ### From TauCetiRoadmap.SymplecticGeometry/HamiltonianReduction
 
-R5 (gauge actions over a surface): the affine space of smooth connections on a principal bundle with compact structure group over a closed connected oriented surface with its left gauge action `g·A = gAg⁻¹ − (dg)g⁻¹` and infinitesimal generator `−d_Aξ`, the form `Ω_A(a,b) = ∫_Σ B(a∧b)` for a fixed but arbitrary positive definite `Ad`-invariant inner product `B`, the moment map `⟨μ(A),ξ⟩ = ∫_Σ B(F_A,ξ)` with `ι_ξΩ = dμ_ξ`, `H^s` connections and `H^(s+1)` gauges for `s > 1` with their smooth/rough quotient comparison and continuous holonomy, the central-curvature level with its finite-dimensional Kuranishi thickening, the splitting `k = z ⊕ [k,k]`, the global ineffective kernel, the finite residual stabilizers on the locus where the semisimple stabilizer algebra vanishes, and the surface duality `H²_A ≅ (H⁰_A)*` on the adjoint local system. Layer 1 fixes `B = −tr(ξη)/(4π²)` and the fixed-determinant level; it does not restate the quotient.
+R5 (gauge actions over a surface): the affine space of smooth connections on a principal bundle with compact structure group over a closed connected oriented surface with its left gauge action `g·A = gAg⁻¹ − (dg)g⁻¹` and infinitesimal generator `−d_Aξ`, the form `Ω_A(a,b) = ∫_Σ B(a∧b)` for a fixed but arbitrary positive definite `Ad`-invariant inner product `B`, the momentum map `⟨μ(A),ξ⟩ = ∫_Σ B(F_A,ξ)` with `ι_ξΩ = dμ_ξ`, `H^s` connections and `H^(s+1)` gauges for `s > 1` with their smooth/rough quotient comparison and continuous holonomy, the central-curvature level with its finite-dimensional Kuranishi thickening, the splitting `k = z ⊕ [k,k]`, the global ineffective kernel, the finite residual stabilizers on the locus where the semisimple stabilizer algebra vanishes, and the surface duality `H²_A ≅ (H⁰_A)*` on the adjoint local system. Layer 1 fixes `B = −tr(ξη)/(4π²)` and the fixed-determinant level; it does not restate the quotient.
 
 ### From TauCetiRoadmap.SmoothBundlesConnections
 

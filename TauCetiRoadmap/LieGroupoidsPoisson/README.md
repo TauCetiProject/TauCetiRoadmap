@@ -35,7 +35,7 @@ carries a closed nondegenerate two-form `Ω` on its arrows with `m*Ω = pr₁*Ω
 inherits a Poisson structure. The symplectic integration theorem says that a Poisson manifold has a
 symplectic integration with connected and simply connected source fibres exactly when its cotangent
 algebroid is integrable, and that this integration is unique up to isomorphism. An equivariant
-Hamiltonian action of a Lie group `G` with moment map `μ` induces a symplectic action of the
+Hamiltonian action of a Lie group `G` with momentum map `μ` induces a symplectic action of the
 cotangent groupoid `T*G ⇉ 𝔤*`, from which the Hamiltonian action is recovered.
 
 Two foundational results are already stated in the companion Lean file. A smooth map between
@@ -1705,7 +1705,7 @@ Layers 2, 4 and 5; CotangentLagrangian C1; DifferentialGeometry Layer 1; LieGrou
 ### G7.1 Symplectic groupoid actions
 
 Assume `P` Hausdorff and second-countable. Define a symplectic groupoid action of `(Γ,Ω)` on `(P,ω)`
-with moment map `μ : P → M` as a §G3.1 action along `μ` whose graph
+with momentum map `μ : P → M` as a §G3.1 action along `μ` whose graph
 `{(g,p,g·p) : (g,p) in the action domain}` is Lagrangian in `(Γ,Ω) × (P,ω) × (P,−ω)`. Pin the
 pullback identity on the action domain `act*ω = pr_Γ*Ω + pr_P*ω`, with projections from the same
 fibre product (Crainic–Fernandes–Mărcuț, *Lectures on Poisson Geometry*, Definition 14.38 and
@@ -1788,18 +1788,18 @@ maps; invariant-function descent is §G3.1's.
 
 ### G7.3 Hamiltonian actions as cotangent-groupoid actions
 
-Prove that an equivariant Hamiltonian action of `G` on `(P,ω)` with moment map `μ` induces a
+Prove that an equivariant Hamiltonian action of `G` on `(P,ω)` with momentum map `μ` induces a
 symplectic action of `T*G ⇉ 𝔤*` (§G6.3) by `(g,ν)·p = g·p` when `ν = μ(p)`: the graph identity
-follows from the moment equation and equivariance, and conversely the Hamiltonian action is
+follows from the momentum equation and equivariance, and conversely the Hamiltonian action is
 recovered (Crainic–Fernandes–Mărcuț, *Lectures on Poisson Geometry*, Example 14.40, p. 388, through
 Proposition 14.45, p. 392, for connected `G`; the disconnected case by the graph identity on each
-component). The moment equation is HamiltonianSystems Layer 3's `ι_{Z_P}ω = d⟨μ,Z⟩`, so that
-`X_{⟨μ,Z⟩} = Z_P`; the opposite moment-map sign would replace `μ` by `−μ` throughout. At `ξ`
+component). The momentum equation is HamiltonianSystems Layer 3's `ι_{Z_P}ω = d⟨μ,Z⟩`, so that
+`X_{⟨μ,Z⟩} = Z_P`; the opposite momentum map sign would replace `μ` by `−μ` throughout. At `ξ`
 identify the isotropy with `G_ξ`, the action domain and induced action on `μ⁻¹(ξ)`, and match the orbit relations and quotient projections with those of ordinary reduction.
 HamiltonianReduction R4 consumes these identifications together with §G7.2 for the final comparison.
 
 - The `T*G`-action is symplectic in the sense of §G7.1 iff the `G`-action is Hamiltonian with
-  equivariant moment map `μ`.
+  equivariant momentum map `μ`.
 - `(T*G)_ξ = G_ξ` as Lie groups, and `μ⁻¹(ξ)/G_ξ` is §G7.2's quotient.
 - Equivariant symplectic maps intertwine the two descriptions.
 
@@ -1807,7 +1807,7 @@ HamiltonianReduction R4 consumes these identifications together with §G7.2 for 
 
 - `G` acting on `T*G` by the cotangent lift of left translation with `μ(g,ν) = Coad_g ν`: the
   induced `T*G`-action on `T*G` is left multiplication in the groupoid, and §G7.1's first Check
-  applies. The moment map is computed from the pinned sign: the lift preserves `θ`, so
+  applies. The momentum map is computed from the pinned sign: the lift preserves `θ`, so
   `ι_{ξ_P}(−dθ) = d(θ(ξ_P))` and `⟨μ(α_g),ξ⟩ = α_g(ξ_G(g)) = α_g(dR_g ξ) = ν(Ad_{g⁻¹}ξ)` for
   `α_g = ν ∘ dL_{g⁻¹}`, which is `(Coad_g ν)(ξ)`; with `ι_{Z_P}ω = −d⟨μ,Z⟩` one would get
   `−Coad_g ν`, which is not the target of §G6.3.
@@ -1957,7 +1957,7 @@ What this roadmap leaves to named roadmaps:
   kernel bundle and countability statement above is consumed from them.
 - [HamiltonianSystems](../HamiltonianSystems/README.md) owns Layer 1's Hamiltonian vector
   fields, the symplectic Poisson bracket and its laws, Layer 2's Hamiltonian flows and Layer 3's
-  infinitesimal actions, moment maps and cocycle, on Tau Ceti's pinned `SmoothTwoForm` carrier.
+  infinitesimal actions, momentum maps and cocycle, on Tau Ceti's pinned `SmoothTwoForm` carrier.
   This roadmap extends the bracket to degenerate Poisson structures and proves the symplectic
   identification through §G4.2a; it does not restate the shared Hamiltonian API.
 - [CotangentLagrangian](../SymplecticGeometry/CotangentLagrangian/README.md) C1 owns smooth
@@ -1965,7 +1965,7 @@ What this roadmap leaves to named roadmaps:
   owns the **groupoid** structures on `T*G` and `T*Γ`.
 - [HamiltonianReduction](../SymplecticGeometry/HamiltonianReduction/README.md) is a consumer of
   this roadmap (its R1 consumes §G4.2a and §G4.3, its R2 §G4.6A, its R3 the fibre-product
-  interfaces, its R4 §G7.2–§G7.4) and is therefore never a supplier here. It owns group moment
+  interfaces, its R4 §G7.2–§G7.4) and is therefore never a supplier here. It owns group momentum
   maps and the exact sequence of symplectic vector fields through `H¹_dR` (R1), the
   Kirillov–Kostant–Souriau form on coadjoint orbits and its pointwise sharp identity (R2), the
   generic descent of closed basic two-forms along surjective submersions, the ordinary reduced
@@ -2068,7 +2068,7 @@ second-countable manifold.
 (`ι_{X_F}ω = dF`), `poissonBracket ω F G = dF(X_G)`, and `X_{ {F,G} } = −[X_F,X_G]`. Layer 2:
 Hamiltonian flows and symplectomorphisms. Layer 3: `InfinitesimalAction` with
 `(⁅Z,Z'⁆)_M = −[Z_M,Z'_M]`, `IsMomentMap ω a μ` with the sign `ι_{Z_M}ω = d⟨μ,Z⟩` for every `Z`
-(so `X_{⟨μ,Z⟩} = Z_M`, and the moment map of the cotangent lift of left translation is
+(so `X_{⟨μ,Z⟩} = Z_M`, and the momentum map of the cotangent lift of left translation is
 `μ(g,ν) = Coad_g ν` in §G7.3), and the cocycle.
 
 **From TauCetiRoadmap.CotangentLagrangian.** C1: the smooth cotangent bundle of a Hausdorff
