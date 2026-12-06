@@ -14,7 +14,7 @@ None.
 ## References that do not resolve
 
 On a *Needs:* or *Prerequisites:* line or in a Dependencies subsection read for an item: the id
-names no unit of that roadmap, so the item does not wait for it.
+names no unit of that roadmap, so the item is held until the README is corrected.
 
 None.
 

@@ -36,7 +36,9 @@ roadmap = "AInfCohomology"        # no sections: the whole roadmap
 A root, a section or an excluded layer that does not resolve fails the check.
 
 A root in a roadmap under `Completed/` resolves. Its sections are items marked done, with an
-`archived:` clause, and need nothing: archival declares them complete.
+`archived:` clause, and need nothing: archival declares them complete. A section of an archived
+roadmap that an item cites is in the goal in the same way, done and never assigned; the citing
+item's `needs:` leaves it out, since it is satisfied.
 
 ## What is generated
 
@@ -46,9 +48,12 @@ Dependencies are read as for the umbrellas (`.github/scripts/README.md`, `gen_um
 two additions: a list joined by `or` on a *Needs:* line (`§2.1 or §2.4`) is a choice of route, none
 of which is a need, and a layer whose own text, outside its sections, states needs is an item for
 that text beside its sections. An item the README does not settle is marked `[~]` with a `held:`
-clause naming why (a choice of route, or a Dependencies sentence that names its layer's sections in
-more than one place); a recorded `[x]` outranks it. Membership is computed on the stated
-dependencies.
+clause naming why: a choice of route, a Dependencies sentence that names its layer's sections in
+more than one place, or a reference read as one of its needs that names a roadmap or a section in a
+form the reader takes as a reference but that resolves to nothing (`Beta §9.9` where Beta has no
+§9.9). A recorded `[x]` outranks a hold. A citation of an archived roadmap is no such reference: it
+is satisfied. Text that names no roadmap and no section, such as the library material a section
+uses, is not read as a reference at all. Membership is computed on the stated dependencies.
 
 Each item carries `fp:`, the first 12 hex digits of its section's fingerprint, and the file names
 the rule in a line `<!-- fingerprint-rule: 1 -->`. A section id says which section; the fingerprint
@@ -87,9 +92,12 @@ The items file carries no target-list marker, so a worker does not take work fro
 item's mark and any clause the generator does not write (`partial: #17`) are kept by slug when the
 file is regenerated, and are one state per section: what any list records for a section, a goal's
 items file or an umbrella's target list, is carried into every list that contains it. Two lists
-that record different state for one section fail the check, as does a slug that names two
-different sections under one area heading in two lists; change such a record in every list that
-has it.
+that record different state for one section fail the check; change such a record in every list
+that has it. A worker key, an item's area heading and slug, names one section across the lists, and
+a section has one key in all of them: the check fails on a slug that names two different sections
+under one area heading in two lists, and on a section that two lists name differently. An active
+roadmap's slugs start with its directory's name, as an umbrella's do, even when its
+`metadata.toml` sets an id; an archived roadmap's start with its id.
 
 ## An example
 

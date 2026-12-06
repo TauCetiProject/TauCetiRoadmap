@@ -27,8 +27,10 @@ units, read from the READMEs exactly as `gen_umbrella.py` reads them for an umbr
 format of a target list. The members are computed on the stated dependencies, before any is set
 aside to order the work: an edge dropped to break a cycle never removes a unit from the goal. A
 root in a roadmap under `Completed/` resolves; its units are items marked done (`[x]`, with an
-`archived:` clause), need nothing, and are never assignable. A citation of an archived roadmap from
-an active one needs nothing, as for an umbrella.
+`archived:` clause), need nothing, and are never assignable. A section of an archived roadmap that
+an active one cites is in the goal in the same way: the citation is a stated dependency, so it counts
+for membership, and it is satisfied, so `needs:` does not name it (an umbrella follows no such
+citation).
 
 The file carries no target-list marker, so the worker refuses it as a target list: it is published
 to be read and checked, not yet to be worked from. An item's mark and the clauses the generator
@@ -46,7 +48,8 @@ goals' items files (`shared_state`). What one list records for a section (`[x]`,
 `partial: #17`) is carried into every other list that contains it, the umbrellas' included; two
 lists that record different marks, or different values of one clause, fail the check. A worker key,
 an item's area heading and slug, must name one section in all the lists: `Fam.A1` cannot be `A1` in
-one goal and `Aα1` in another.
+one goal and `Aα1` in another; and a section must have one key in all of them, so an active roadmap's
+slugs start with its directory's name, as an umbrella's do, even when its `metadata.toml` sets an id.
 
     python3 .github/scripts/gen_goals.py           # check: exit 1 on a problem (`main`) or a stale
                                                    # generated file
@@ -155,14 +158,17 @@ class Closure(gu.Goal):
     (roadmap, layer id), `exceptions` the (slug, slug) edges set aside to order the work
     (`load_exceptions`). After construction `root_units` are the units the roots stand for, `units`
     the members, `stated_edges` what each states it needs, `edges` the stated needs less those set
-    aside, `dropped` the edges set aside, `uncovered` a cycle of `edges` in each strongly connected
-    component that remains, and `holds` why an item waits (`gen_umbrella.Goal.build`). A layer
-    with sections that states needs in its own text is an item for that text beside its sections,
-    and a list joined by `or` on a *Needs:* line is a choice of route, which holds the unit and
-    creates no need; umbrellas read neither so."""
+    aside and those on a unit of an archived roadmap, which are satisfied, `dropped` the edges set
+    aside, `uncovered` a cycle of `edges` in each strongly connected component that remains, and
+    `holds` why an item waits (`gen_umbrella.Goal.build`). A citation of an archived roadmap is
+    followed to the unit it names (`archived_target`). A layer with sections that states needs in its
+    own text is an item for that text beside its sections, and a list joined by `or` on a *Needs:*
+    line is a choice of route, which holds the unit and creates no need; a reference read as a need
+    that resolves to nothing holds the unit; umbrellas read none of these so."""
 
     own_text = True
     route_choice = True
+    hold_unresolved = True
 
     def __init__(self, tree: GoalTree, roots: list[tuple[Roadmap, list[str] | None]],
                  exclude: list[tuple[Roadmap, str]] = (), path: pathlib.Path | None = None,
@@ -196,7 +202,8 @@ class Closure(gu.Goal):
         self.dropped = [(u, v) for u in self.units for v in self.stated_edges[u]
                         if (self.slug[u], self.slug[v]) in aside]
         gone = set(self.dropped)
-        self.edges = {u: [v for v in self.stated_edges[u] if (u, v) not in gone] for u in self.units}
+        self.edges = {u: [v for v in self.stated_edges[u] if (u, v) not in gone and not v.roadmap.completed]
+                      for u in self.units}
         self.comps = [c for c in gu.strongly_connected(self.units, self.edges) if len(c) > 1]
         self.uncovered = [cycle_in(min(c, key=self.order), set(c), self.edges) for c in self.comps]
 
@@ -215,6 +222,13 @@ class Closure(gu.Goal):
                 out += work(self.section(rm, ident))
         self.root_units = list(dict.fromkeys(out))
         return self.root_units
+
+    def archived_target(self, r) -> tuple[Unit | None, tuple | None]:
+        if r.archived is None:
+            return None, None
+        rm, kind, ident, bare = r.archived
+        found = self.tree.resolve(rm, kind, ident, bare=bare)
+        return (None, None) if found is None else (found[0], (found[1], ident))
 
     def section(self, rm: Roadmap, ident: str) -> Unit:
         """The unit of `rm` that a root's section id names: `Layer k` (or `Layerk`) a layer, else a section
@@ -238,8 +252,9 @@ class Closure(gu.Goal):
         return (rm.completed, rm.area in self.root_areas, rm.area, rm.name, u.line)
 
     def name_units(self, all_keys) -> None:
-        """As `gen_umbrella.Goal.name_units`, with the roadmap's id in front of the slug, so that an
-        archived roadmap and an active one of the same directory name never share a slug."""
+        """As `gen_umbrella.Goal.name_units`. An active roadmap's slugs start with its directory's name,
+        as an umbrella's do, so that a section has one key in both; an archived roadmap's with its id, so
+        that it never shares a slug with an active roadmap of the same directory name."""
         self.name, self.aliases = {}, {}
         self.naming = collections.Counter({"alias": 0, "ordinal": 0, "cited": 0})
         slugs = {}
@@ -250,7 +265,7 @@ class Closure(gu.Goal):
                 key, how = max(pool, key=lambda k: (len(pool[k]), k)), "cited"
             self.naming[how] += 1
             self.name[u], self.aliases[u] = key, aliases
-            slug = gu.make_slug(self.tree.id_of[u.roadmap], *key)
+            slug = gu.make_slug(self.tree.id_of[u.roadmap] if u.roadmap.completed else u.roadmap.name, *key)
             if not gu.valid_slug(slug):
                 raise GoalError(f"{u.roadmap.rel}/README.md:{u.line}: the item's name {slug!r} is not a valid slug")
             if slug in slugs:
@@ -745,12 +760,13 @@ def items_text(closure: Closure, name: str, config: dict) -> str:
         "the sentences about it in the Dependencies subsection of its layer name (a sentence that names none "
         "of the layer's sections is about every one); for a layer without sections, also what its own "
         "Dependencies subsection names. `serves:` names the root roadmaps whose units need the item directly. Its slug is "
-        "the roadmap's id and the id its heading starts with. An item of a roadmap under Completed/ is done "
-        "by archival and needs nothing. Items are grouped by area, the areas of the roots last.",
+        "the roadmap's directory name, or the id of an archived roadmap, and the id its heading starts with. An item of a roadmap under Completed/ is done "
+        "by archival and needs nothing; an item that cites it is in the goal with it, and its `needs:` leaves "
+        "it out, since it is satisfied. Items are grouped by area, the areas of the roots last.",
         "An item marked `[~]` with a `held:` clause waits until its README says what it needs: its *Needs:* "
-        "line offers a choice of route (`A or B`, none of which is a need until the README chooses), or a "
-        "sentence of its layer's Dependencies subsection names the layer's sections in more than one place. "
-        "A recorded `[x]` outranks a hold.",
+        "line offers a choice of route (`A or B`, none of which is a need until the README chooses), a "
+        "sentence of its layer's Dependencies subsection names the layer's sections in more than one place, or "
+        "a reference read as one of its needs resolves to nothing. A recorded `[x]` outranks a hold.",
         "`fp:` is the start of the item's fingerprint under the rule the `fingerprint-rule` line names: a "
         "SHA-256 of the item's own text, its roadmap's opening material, its layer's introduction and "
         "Dependencies subsection, and the signatures of the `Suggested.lean` declarations its text names. It "
@@ -818,8 +834,8 @@ def diagnostics_text(tree: GoalTree, goals: list[GoalFile]) -> str:
             [f"- `{slug}` ({u.roadmap.rel}/README.md:{u.line}): {reason}. Goals: {', '.join(gs)}."
              for (_o, slug), (u, reason, gs) in sorted(held.items())])
     section("References that do not resolve", "On a *Needs:* or *Prerequisites:* line or in a Dependencies "
-            "subsection read for an item: the id names no unit of that roadmap, so the item does not wait for "
-            "it.",
+            "subsection read for an item: the id names no unit of that roadmap, so the item is held until the "
+            "README is corrected.",
             [f"- {located(tree, r.where)}: {r.what.replace(' (*Needs:*)', '').replace(' (Dependencies)', '')}: "
              f"{tree.why(r)}. Goals: {', '.join(gs)}."
              for _k, (r, gs) in sorted(unresolved.items())])
@@ -881,14 +897,16 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]]) -> list[str]:
     of them. What a list records for a section (a mark other than `[ ]`, a clause the generator does not
     write) is projected into every list that contains it, into each goal's `state`, a list keeping what it
     records itself; two lists that record different marks (`[x]`, `[~]`) or different values of one
-    clause (`partial: #17`, `partial: #18`) for a section conflict, and nothing is projected for it. The
-    problems, keys and conflicts, are returned."""
+    clause (`partial: #17`, `partial: #18`) for a section conflict, and nothing is projected for it. A
+    section must also have one key in all of them. The problems, keys and conflicts, are returned."""
     keys: dict[tuple[str, str], dict] = collections.defaultdict(dict)
+    keyed: dict[tuple[str, int], dict] = collections.defaultdict(dict)
     recorded: dict[tuple[str, int], list] = collections.defaultdict(list)
     for rel, g, area in lists:
         for u in g.units:
             section, slug = (u.roadmap.rel, u.line), g.slug[u]
             keys[(area(u), slug)].setdefault(section, []).append(rel)
+            keyed[section].setdefault((area(u), slug), []).append(rel)
             mark, kept = g.state.get(slug, (" ", []))
             if mark != " " or kept:
                 recorded[section].append((rel, mark, kept))
@@ -899,6 +917,12 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]]) -> list[str]:
                             + " and ".join(f"{rel}/README.md:{line} (in {', '.join(files)})"
                                            for (rel, line), files in sorted(sections.items()))
                             + "; a key must name one section in every list")
+    for (rel, line), named in sorted(keyed.items()):
+        if len(named) > 1:
+            problems.append(f"the worker keys of {rel}/README.md:{line} differ: "
+                            + " and ".join(f"`{slug}` under `## {area}` (in {', '.join(files)})"
+                                           for (area, slug), files in sorted(named.items()))
+                            + "; a section must have one key in every list")
     union = {}
     for section, recs in sorted(recorded.items()):
         marks = {m.lower() for _f, m, _k in recs if m != " "}
