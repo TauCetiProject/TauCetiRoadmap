@@ -110,23 +110,28 @@ format of a target list but without its marker, so the worker does not take
 work from it, unless the goal sets `assignable = true` and nothing refuses it
 (the goal resolves, its cycles are set aside, its exceptions are stated, and its
 keys and recorded state agree with every other list). Roots resolve through
-`roadmap_ids.py`; a root in `Completed/` gives items marked done. Its module docstring is the specification.
+`roadmap_ids.py`; a root in `Completed/`, or a section of one that an item
+cites, gives items marked done. Its module docstring is the specification.
 
-Goals read two things the umbrellas do not: a list joined by `or` on a
+Goals read three things the umbrellas do not: a list joined by `or` on a
 `*Needs:*` line is a choice of route, which holds the section and creates no
-need; and a layer with sections whose own text states needs is an item for
-that text. Their work is ordered on the stated graph less the edges
+need; a reference read as a need that resolves to nothing holds the section;
+and a layer with sections whose own text states needs is an item for that
+text. Their work is ordered on the stated graph less the edges
 `goals/cycle-exceptions.toml` sets aside, one reviewed list for every goal.
 
 A section has one state and one key across the umbrellas' target lists and
 the goals' items files: what one list records for it (`[x]`, `partial: #17`)
 is carried into the others, and an item's area heading and slug name one
-section in all of them.
+section in all of them, which has that one key in every list.
 
 Each item of an items file carries `fp:`, its section's fingerprint under
 `fingerprint-rule: 1`: a SHA-256 of the section's own text, its roadmap's
 opening material, its layer's introduction and Dependencies subsection, and the
-signatures of the `Suggested.lean` declarations the section names in code font.
+signatures of the `Suggested.lean` declarations the section names in code font
+(with the `variable`, `open` and other context commands in scope before them,
+and the fields and constructors of a structure, class or inductive type; not
+proofs).
 Editing one section changes its fingerprint only; editing a roadmap's
 conventions changes all of that roadmap's.
 
@@ -147,8 +152,11 @@ conventions changes all of that roadmap's.
   the example in `goals/README.md`, and writes nothing.
 
 [`goals.yml`](../workflows/goals.yml) runs `test_gen_goals.py` and the check on
-pull requests that touch them and uploads the graph as an artifact, and
-`sync-main.yml` regenerates the goals' files on `main` with the umbrellas. The
+pull requests that touch them and uploads the graph as an artifact; on every
+pull request that touches a roadmap it runs `--validate BASE`, which fails on a
+goal the change makes invalid but not on items files it leaves stale, and puts
+`--changed BASE` in the job summary. `sync-main.yml` regenerates the goals'
+files on `main` with the umbrellas. The
 check reads the umbrellas too, about twenty seconds with `GRH`; `stated_graph`, the dependencies
 of every unit of the checkout, about fifty.
 
@@ -226,7 +234,9 @@ roadmaps' READMEs:
   layer, with the slug
   `<Roadmap>.<id>` or `<Roadmap>.Layer<k>` (an id may go on with `:word` parts,
   `AI.0:integral.1`, whose colon the slug writes `-`), its `needs:`, and the roadmaps of
-  the goal that need it directly (`serves:`). `needs:` lists every stated
+  the goal that need it directly (`serves:`), and its section fingerprint
+  (`fp:`, under the rule the file's `fingerprint-rule` line names, the same as
+  in a goal's items file). `needs:` lists every stated
   dependency that survives cycle breaking. The slug comes from the item's own
   README alone: the id its heading starts with (other ids of the heading, such
   as `(A1.1)`, are aliases that citations resolve through, shown in brackets in

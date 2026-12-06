@@ -825,6 +825,7 @@ def compose_tree(root: pathlib.Path, cases: list[dict], script: pathlib.Path = S
     scripts = root / ".github" / "scripts"
     scripts.mkdir(parents=True, exist_ok=True)
     shutil.copy(script, scripts)
+    shutil.copy(SCRIPT.with_name("section_fingerprints.py"), scripts)
 
 
 def load_generator(script: pathlib.Path = SCRIPT) -> types.ModuleType:
@@ -835,6 +836,7 @@ def load_generator(script: pathlib.Path = SCRIPT) -> types.ModuleType:
     return module
 
 
+FP_CLAUSE = re.compile(rb"fp: [0-9a-f]{12}; ")
 NET_REPORT = re.compile(r"Fam/(\w+)/README\.md:(\d+): names FamRoute (?:Layer ([^\s,]+)|§([^.\s,]+)[^\s,]*),")
 
 
@@ -1099,6 +1101,7 @@ class GenUmbrellaTest(unittest.TestCase):
         scripts = root / ".github" / "scripts"
         scripts.mkdir(parents=True)
         shutil.copy(SCRIPT, scripts)
+        shutil.copy(SCRIPT.with_name("section_fingerprints.py"), scripts)
         for rel, text in (roadmaps if roadmaps is not None else {**FAMILY, **SUPPLIERS}).items():
             d = root / "TauCetiRoadmap" / rel
             d.mkdir(parents=True, exist_ok=True)
@@ -1433,7 +1436,8 @@ Delta §1.1; 1.5; Layer 2.
         assert (self.root / "umbrellas" / "GRH-targets.md").read_bytes() == first
         items = self.items()
         assert items["Alpha.2.1"]["mark"] == "x" and items["Alpha.2.2"]["mark"] == "~", items["Alpha.2.1"]
-        assert items["Alpha.2.3"]["clauses"] == "serves: FamOne; partial: #12, #34; needs: none", items["Alpha.2.3"]
+        assert re.fullmatch(r"serves: FamOne; partial: #12, #34; fp: [0-9a-f]{12}; needs: none",
+                            items["Alpha.2.3"]["clauses"]), items["Alpha.2.3"]
         code, output = self.run_script()
         assert code == 0, output
 
@@ -3157,7 +3161,7 @@ Gamma §2.1.
             assert needs == chain, (name, needs)
             code, output = self.run_script(root=root)
             assert code == 0 and "Umbrellas in sync" in output, output
-            files[name] = [(root / "umbrellas" / f).read_bytes() for f in ("GRH.toml", "GRH-targets.md")]
+            files[name] = self.files_of(root)
         assert files["alone"] == files["child"]
         code, output = self.run_script("--stats", root=self.root / "sole-child")
         assert "items: 3 (2 sections, 1 layers without sections)" in output, output
@@ -3230,7 +3234,8 @@ Gamma §2.1.
                f"FamRoute Layer PD ({COMPARISON})\n" in output, output
 
     def files_of(self, root: pathlib.Path) -> list[bytes]:
-        return [(root / "umbrellas" / name).read_bytes() for name in ("GRH.toml", "GRH-targets.md")]
+        """The umbrella's two files without the items' fingerprints, which follow the README's wording."""
+        return [FP_CLAUSE.sub(b"", (root / "umbrellas" / name).read_bytes()) for name in ("GRH.toml", "GRH-targets.md")]
 
     def test_a_reference_to_an_excluded_lettered_layer_is_followed(self) -> None:
         # `Layer A` in the roadmap and `FamRoute Layer A` in another, each the whole *Needs:* line, are followed

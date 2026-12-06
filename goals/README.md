@@ -39,7 +39,9 @@ roadmap = "AInfCohomology"        # no sections: the whole roadmap
 A root, a section or an excluded layer that does not resolve fails the check.
 
 A root in a roadmap under `Completed/` resolves. Its sections are items marked done, with an
-`archived:` clause, and need nothing: archival declares them complete.
+`archived:` clause, and need nothing: archival declares them complete. A section of an archived
+roadmap that an item cites is in the goal in the same way, done and never assigned; the citing
+item's `needs:` leaves it out, since it is satisfied.
 
 ## What is generated
 
@@ -49,9 +51,12 @@ Dependencies are read as for the umbrellas (`.github/scripts/README.md`, `gen_um
 two additions: a list joined by `or` on a *Needs:* line (`§2.1 or §2.4`) is a choice of route, none
 of which is a need, and a layer whose own text, outside its sections, states needs is an item for
 that text beside its sections. An item the README does not settle is marked `[~]` with a `held:`
-clause naming why (a choice of route, or a Dependencies sentence that names its layer's sections in
-more than one place); a recorded `[x]` outranks it. Membership is computed on the stated
-dependencies.
+clause naming why: a choice of route, a Dependencies sentence that names its layer's sections in
+more than one place, or a reference read as one of its needs that names a roadmap or a section in a
+form the reader takes as a reference but that resolves to nothing (`Beta §9.9` where Beta has no
+§9.9). A recorded `[x]` outranks a hold. A citation of an archived roadmap is no such reference: it
+is satisfied. Text that names no roadmap and no section, such as the library material a section
+uses, is not read as a reference at all. Membership is computed on the stated dependencies.
 
 Each item carries `fp:`, the first 12 hex digits of its section's fingerprint, and the file names
 the rule in a line `<!-- fingerprint-rule: 1 -->`. A section id says which section; the fingerprint
@@ -59,8 +64,12 @@ says what it asks for. Rule 1 is a SHA-256 over, in order and separated, the rul
 roadmap's opening material (its README before the first layer heading); the introduction of the
 section's layer (its text before its first section or nested layer) and the layer's Dependencies
 subsection; the section's own text, heading included, without the units nested in it; and the
-signatures, up to `:=`, of the declarations of the roadmap's `Suggested.lean` that the section names in
-code font, by full name or a tail of it at least as long as the name the declaration writes. For a
+signatures of the declarations of the roadmap's `Suggested.lean` that the section names in code font,
+by full name or a tail of it at least as long as the name the declaration writes. A declaration's
+signature is its text up to `:=` (or `where`, or its first `|`), all of it for a structure, class or
+inductive type, so that its fields and constructors count, after the commands in scope before it that
+open a namespace or section or change what a statement means (`variable`, `universe`, `open`,
+notation and the like); a proof is outside it. For a
 layer that is itself an item, its own text takes the section's place and the layer around it gives
 the introduction. Only line endings and white space at the end of a line or a part are ignored, so
 editing one section changes its fingerprint alone and editing a roadmap's conventions changes all of
@@ -90,9 +99,12 @@ Unless the goal is assignable, the items file carries no target-list marker, so 
 take work from it. An item's mark and any clause the generator does not write (`partial: #17`) are kept by slug when the
 file is regenerated, and are one state per section: what any list records for a section, a goal's
 items file or an umbrella's target list, is carried into every list that contains it. Two lists
-that record different state for one section fail the check, as does a slug that names two
-different sections under one area heading in two lists; change such a record in every list that
-has it.
+that record different state for one section fail the check; change such a record in every list
+that has it. A worker key, an item's area heading and slug, names one section across the lists, and
+a section has one key in all of them: the check fails on a slug that names two different sections
+under one area heading in two lists, and on a section that two lists name differently. An active
+roadmap's slugs start with its directory's name, as an umbrella's do, even when its
+`metadata.toml` sets an id; an archived roadmap's start with its id.
 
 ## Published goals
 
@@ -175,8 +187,27 @@ which prints the items file to standard output and writes nothing.
 `python3 .github/scripts/gen_goals.py` (the check) fails when a goal does not resolve, a cycle among
 its items is not set aside, an exception is not a stated dependency, two lists record different
 state for a section, a worker key names two sections, an assignable goal is refused (below), or a
-generated file differs from what the READMEs give. The items files are regenerated on `main` once a
-day.
+generated file differs from what the READMEs give.
+
+## Pull requests that change a roadmap
+
+A pull request that changes a README, a `Suggested.lean` or a `metadata.toml` under `TauCetiRoadmap/`
+or `Completed/`, or moves a roadmap to `Completed/`, is checked by the goals workflow as well
+(`.github/workflows/goals.yml`): `python3 .github/scripts/gen_goals.py --validate BASE`, on the
+pull request merged into `main` with `BASE` the `main` it merges into, fails when the change makes a
+goal invalid where it was not at `BASE`: a root that no longer resolves, a cycle among a goal's items
+that `cycle-exceptions.toml` does not break, a worker key that names two sections or a section under
+two keys, conflicting recorded state, or a reference among a goal's items that newly resolves to
+nothing. It does not fail because the generated items files are now stale: the author of a roadmap
+change does not regenerate them. The workflow's summary lists what `--changed BASE` reports, the
+sections whose fingerprint or title the change alters and the ids it removes or reassigns, for the
+reviewers.
+
+The items files on `main` are regenerated by the workflow that writes the umbrellas there
+(`sync-main.yml`), and land with them: at once while the merge queue is empty or stuck, and
+otherwise once the umbrellas were last written a day ago, or earlier with other generated files.
+Until then an items file describes the READMEs as they were: a worker reading it in that window
+reads the earlier needs and fingerprints.
 
 ## Working from a goal
 
@@ -199,7 +230,8 @@ while the goal has any of:
 
 - a cycle among its items that `cycle-exceptions.toml` does not break;
 - an edge in `cycle-exceptions.toml` whose unit is one of its items and which it does not state;
-- a worker key, area heading and slug, that names two sections across the published lists;
+- a worker key, area heading and slug, that names two sections across the published lists, or a
+  section that two lists give different keys;
 - a section whose state two lists record differently;
 - an excluded layer named where the reader does not read it.
 

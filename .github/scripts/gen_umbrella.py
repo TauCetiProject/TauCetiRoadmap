@@ -145,7 +145,9 @@ those pointing to an earlier unit first. So no dependency is dropped that could 
 on its own. The dropped ones are listed. `needs:` lists every stated
 dependency that survives: none is left out because another need implies it, since a need may
 be done (merged, or ticked) out of order. `serves:` names the roadmaps under the root whose
-units need the item directly.
+units need the item directly. `fp:` is the start of the item's section fingerprint
+(`section_fingerprints.py`), under the rule a `<!-- fingerprint-rule: N -->` line of the file names,
+the same in a goal's items file for the same section.
 
 The umbrella file's `description`, `goal`, `root` and `exclude_layers` are written by hand and
 kept as they are. Regeneration also keeps what an operator records in the target list: an
@@ -175,6 +177,8 @@ import re
 import sys
 import textwrap
 import tomllib
+
+from section_fingerprints import FP_RULE_LINE, FP_SHOWN, Fingerprints
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROADMAP_DIR = "TauCetiRoadmap"
@@ -1101,15 +1105,17 @@ class Ref:
     README. `target` is None when the id does not resolve (`why` then holds what the report
     needs to say why) or names a completed roadmap (`why` is "completed"). A reference to a
     lettered layer (`Layer A`), which no unit carries, has no target: `heading` holds the roadmap
-    and the line that defines the layer."""
+    and the line that defines the layer. A citation of a completed roadmap keeps in `archived` that
+    roadmap, the kind and id cited and whether it was bare, for a reader that follows it."""
 
-    __slots__ = ("pos", "target", "key", "citation", "where", "what", "why", "heading", "span")
+    __slots__ = ("pos", "target", "key", "citation", "where", "what", "why", "heading", "span", "archived")
 
     def __init__(self, pos, target, key, citation, where, what, why=None, heading=None):
         self.pos, self.target, self.key, self.citation = pos, target, key, citation
         self.where, self.what, self.why = where, what, why     # `Citer:line` and the id as cited
         self.heading = heading
         self.span = (pos, pos)          # the text of the occurrence: its id, or the range it is inside
+        self.archived = None
 
 
 class Roadmap:
@@ -1821,6 +1827,7 @@ class Tree:
         self.area_size = collections.Counter(r.area for r in self.roadmaps.values() if not r.completed)
         self.ranges_kept: list[str] = []
         self._why: dict[tuple, str] = {}
+        self.fingerprint = Fingerprints(root)
 
     def why(self, ref: Ref) -> str:
         """Why the id of `ref` does not resolve (computed for the report only)."""
@@ -1903,6 +1910,8 @@ class Tree:
             if target.completed or (r is None and namesake is not None
                                     and self.resolve(namesake, c.kind, c.id) is not None):
                 out.append(Ref(c.pos, None, None, True, where, what, "completed"))
+                out[-1].archived = (target if target.completed else namesake, c.kind, c.id,
+                                    c.form.split("+")[0] == "bare")
             elif r is None:
                 out.append(Ref(c.pos, None, None, True, where, what, (target, c.id, c.kind == "layer")))
             else:
@@ -2016,7 +2025,7 @@ def strongly_connected(nodes: list, edges: dict) -> list[list]:
 ITEM_LINE = re.compile(r"^\s*-\s*\[([ xX~])\]\s*(.*?)\s*$")
 ITEM_SLUG = re.compile(r"`([^`]+)`")
 ITEM_CLAUSES = re.compile(r"\(([^()]*)\)\s*$")
-OWN_CLAUSES = ("serves", "held", "needs")        # the clauses the generator writes
+OWN_CLAUSES = ("serves", "held", "fp", "needs")        # the clauses the generator writes
 # what separates a layer's title from its id: spaces around at most one colon, full stop or dash
 LAYER_TITLE_SEP = re.compile(r"[ \t]*(?:(?:--|[:.—–-])[ \t]*)?")
 
@@ -2401,6 +2410,7 @@ class Goal:
 
     own_text = False      # a layer with sections and a *Needs:* line of its own is also an item (`work`)
     route_choice = False  # a list joined by `or` on a *Needs:* line is no need and holds the unit (`clause_refs`)
+    hold_unresolved = False   # a reference read as a need that names no unit holds the unit (`build`)
 
     def __init__(self, tree: Tree, path: pathlib.Path, config: dict):
         self.tree, self.path, self.config = tree, path, config
@@ -2487,6 +2497,11 @@ class Goal:
         return list(dict.fromkeys(w for name in self.family
                                   for u in sorted(self.tree.roadmaps[name].units().values(), key=lambda u: u.line)
                                   for w in work(u) if not self.excluded(w)))
+
+    def archived_target(self, r: Ref) -> tuple[Unit | None, tuple | None]:
+        """(unit, key) that a citation of a completed roadmap (`Ref.archived`) is followed to: for an
+        umbrella none, since a completed roadmap is never a member."""
+        return None, None
 
     def order(self, u: Unit) -> tuple:
         """The fixed total order that breaks cycles: area (the root's last), roadmap, end of the
@@ -2756,19 +2771,23 @@ class Goal:
                         continue
                     self.excluded_needs.append((u, r))
                 else:
-                    if r.target is None:
+                    target, key = (r.target, r.key) if r.target is not None else self.archived_target(r)
+                    if target is None:
                         met[id(r)] = r
+                        if self.hold_unresolved and r.why != "completed":
+                            hold(u, "unresolved reference " + r.what.replace(" (*Needs:*)", "")
+                                 .replace(" (Dependencies)", ""))
                         continue
-                    if r.target is u:                     # a self-dependency, dropped
+                    if target is u:                       # a self-dependency, dropped
                         continue
-                    if r.target in mine:
+                    if target in mine:
                         self.own_layer += 1               # a unit never needs the layer it is in
                         continue
-                    if self.excluded(r.target):           # followed, as any need
+                    if self.excluded(target):             # followed, as any need
                         self.excluded_needs.append((u, r))
-                    needed = work(r.target)
-                    if needed == [r.target]:
-                        all_keys[r.target][r.key].add(rm.name)
+                    needed = work(target)
+                    if needed == [target]:
+                        all_keys[target][key].add(rm.name)
                 for v in needed:
                     out.append(v)
                     edge_rank[(u, v)] = min(edge_rank.get((u, v), rank), rank)
@@ -3133,6 +3152,7 @@ class Goal:
         if self.holds.get(u) and mark not in "xX":
             mark = "~"
             clauses.append("held: " + ", ".join(self.holds[u]))
+        clauses.append(f"fp: {self.tree.fingerprint(u)[:FP_SHOWN]}")
         needs = sorted(self.edges[u], key=self.file_order)
         clauses.append("needs: " + (", ".join(self.slug[v] for v in needs) if needs else "none"))
         return f"- [{mark}] `{self.slug[u]}` — {desc} ({'; '.join(clauses)})"
@@ -3161,13 +3181,18 @@ class Goal:
             f"{ROADMAP_DIR}/{root}/ whose units need the item directly. An item is done when its targets are "
             f"in the library. Its slug is the roadmap's name and the id its heading starts with; other ids of "
             f"the heading follow the id in brackets. The area {root} comes last.",
+            "`fp:` is the start of the item's fingerprint under the rule the `fingerprint-rule` line names: a "
+            "SHA-256 of the item's own text, its roadmap's opening material, its layer's introduction and "
+            "Dependencies subsection, and the signatures of the `Suggested.lean` declarations its text names. "
+            "It changes when what the item asks for may have changed, and not when another section is edited; "
+            "a goal's items file gives the same section the same fingerprint.",
             f"This file is generated by `{SCRIPT}` from the roadmaps' READMEs. Everything is regenerated "
             f"except an item's mark and the clauses the generator does not write, which are kept by slug; the "
             f"worker detects completed items from merged pull requests, and a tick records one in the file. "
             f"It is regenerated once a day, and at once when the umbrella's own files or the generator change. "
             f"A line starting with `>` records a dependency dropped to break a cycle.",
         ]
-        out = [f"# {title}", MARKER]
+        out = [f"# {title}", MARKER, FP_RULE_LINE]
         for i, p in enumerate(paragraphs):
             out += ([""] if i else []) + textwrap.wrap(p, WRAP, break_long_words=False, break_on_hyphens=False)
         by_area = collections.defaultdict(list)
