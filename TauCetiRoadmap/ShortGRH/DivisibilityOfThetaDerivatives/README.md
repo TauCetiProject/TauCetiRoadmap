@@ -102,7 +102,7 @@ ThetaFunctionsAndUnitsOfCMLattices constructs.
 | `ȷ, α, 𝔞₀, Ô, υ, s₀` | the Weil data of `E`, the lattice `E ∩ αÔ`, the integral finite adeles, the splitting character, the number `s₀` | 1.4 |
 | `π_M, π̄_M, M, p₀, p₁` | `M = p₀p₁` the level, `π̄_M ∈ 𝒪_K` of norm `M`, `π_M` its conjugate | OneSidedPrimeSumBoundsAndAdmissibleData §3.2; chosen places 1.5 |
 | `ω, χ₀, χ_M, w₀` | the residue characters at the chosen places, two characters of `U(1)`, the weight `w₀ = κ + Δ/2` | 1.5, 1.6 |
-| `π_p, v(π_p), q_p, ρ_p, γ_p` | `√−d` if `p = d` and `p` otherwise; `1/2` or `1`; `p²` if `p` is inert and `p` otherwise; `v(π_p)/(q_p − 1)`; `1/(p − 1) − ρ_p` | 2.1 |
+| `π_p, v(π_p), q_p, ρ_p, γ_p` | a uniformiser of `K_𝔭`: `√−d` if `p = d` and `p` otherwise; `1/2` or `1`; the residue cardinality of `K_𝔭`, `p²` if `p` is inert and `p` otherwise; `v(π_p)/(q_p − 1)`; `1/(p − 1) − ρ_p` | 2.1 |
 | `I_p°, I_p` | the odd `e ≥ 0` if `p` is inert, all `e ≥ 0` if `p = d`, none if `p` splits; the positive elements | 2.1 |
 | `C, Λ, t, a₁, σ, θ, x, y, g, T` | a CM lattice, its point of order two, the reduced theta function normalised as a theta function for `H`, `θ = ` normalised translate of `σ`, `x = ℘(z+t) − ℘(t)`, `y`, `g = −log θ`, the formal parameter | 2.1 |
 | `𝒪[[y]], 𝒪[[y(μz)]], θ^m(μz)` | integral series in `y`; integral series in the `y(μ_i z)`; `∏_jθ(μ_jz)^{m_j}` | 2.1, 2.5 |
@@ -121,11 +121,11 @@ ThetaFunctionsAndUnitsOfCMLattices constructs.
 ## Layer 1: The field `E` and its characters
 
 This layer is the arithmetic of `E = K(ζ)` that the jets and the lifts need: the ring of integers and the different
-with an imaginary generator (1.1); the decomposition of the primes prime to `q₁d` by a Frobenius element in
-`Φ × {±1}` (1.2) and the primes `≡ 1 (mod q₁d)`, which split completely (1.3); the Weil data of `E` and the number `s₀`
-whose conjugates over `K` have absolute value `(rd_E/√d)^{1/2}` (1.4); the chosen places above the level and their
-residue characters (1.5); two characters of `U(1)` of given weight and the finiteness of pairs (1.6); and the size of the
-different at the infinite places (1.7).
+with an imaginary generator (1.1); the decomposition of the primes prime to `q₁d` by their Frobenius elements in
+`Gal(E/ℚ) = Φ × {±1}` (1.2) and the primes `≡ 1 (mod q₁d)`, which split completely (1.3); the Weil data of `E` and
+the number `s₀` whose conjugates over `K` have absolute value `(rd_E/√d)^{1/2}` (1.4); the chosen places above the
+level and their residue characters (1.5); two characters of `U(1)` of given weight and the finiteness of pairs (1.6);
+and the size of the different at the infinite places (1.7).
 
 ### 1.1 The integers and the different of `E`
 
@@ -168,9 +168,13 @@ the Frobenius element `Fr_p = (u(χ_K(p)p), χ_K(p))`, and the inert primes writ
 `x ↦ x^{p^n}` of the Frobenius exactly when it does on `ζ` and on `β_K`, which generate `𝒪_E` (1.1); the place `u(a)`
 acts by `ζ ↦ ζ^a`, `(√−d)^p ≡ χ_K(p)√−d`, and the powers of `ζ` stay distinct modulo `w` because `p ∤ q₁`. The norm of
 `w` is the order of the Frobenius, and `p ∉ w²` because a square factor would divide the different, which contains
-`q₁d`.
+`q₁d`. Statement (f) is the case `n = 1`: a pair in `Φ × {±1}` acts modulo `w` as `x ↦ x^p` exactly when it is
+`Fr_p`; and every automorphism of `E` is such a pair, because the automorphisms over `K` have index two in
+`Gal(E/ℚ)` and complex conjugation is not one of them.
 
-Let `p ∤ q₁d` be prime, `w` a finite place of `E` above `p`, and `Fr_p := (u(χ_K(p)·p), χ_K(p)) ∈ Φ × {±1}`.
+A pair `(v, 1) ∈ Φ × {±1}` stands for the automorphism of `E` over `K` attached to `v`, and `(v, −1)` for its composite
+with complex conjugation; this identifies the group `Φ × {±1}` with `Gal(E/ℚ)`, which is abelian. Let `p ∤ q₁d` be
+prime, `w` a finite place of `E` above `p`, and `Fr_p := (u(χ_K(p)·p), χ_K(p)) ∈ Φ × {±1}`.
 (a) For `v ∈ Φ`: `v·w = w` if and only if `(v, 1)` is a power of `Fr_p`, and `v·w = w̄` if and only if `(v, −1)` is a
 power of `Fr_p`.
 (b) The norm of `w` is `p^m`, `m` the order of `Fr_p`, and `p` is unramified at `w`: `p ∈ w`, `p ∉ w²`.
@@ -181,10 +185,15 @@ an odd power of `u(−p)`; the norm of `w` is `p^{lcm(o, 2)}`, `o` the order of 
 `y ∈ 𝒪_E`, `y^{p^n} ≡ σ_n(ȳ) (mod p)`, where `σ_n` is the automorphism of `E` over `K` attached to `u(−p^n)`.
 (e) If a finite place `w` satisfies `w̄ = w`, then `β_Kβ̄_K ∉ w`, the prime `p` below `w` does not divide `q₁`, and
 `p ≡ −1 (mod 2^{s+1})`.
+(f) Read in `Gal(E/ℚ)`, `Fr_p` satisfies `Fr_p(y) ≡ y^p (mod w)` for every `y ∈ 𝒪_E`, and it is the only element of
+`Gal(E/ℚ)` that does: `Fr_p` is the arithmetic Frobenius at `w` (Mathlib `IsArithFrobAt`, over `ℤ`), that is, the
+Frobenius element of `p` in the abelian extension `E/ℚ`, the same at every place above `p`.
 
-*Needs:* 1.1; OneSidedPrimeSumBoundsAndAdmissibleData §2.2 (the places `Φ` of `E` and `u(ν)`, written `[ν]` there).
+*Needs:* 1.1; OneSidedPrimeSumBoundsAndAdmissibleData §2.2 (the places `Φ` of `E` and `u(ν)`, written `[ν]` there);
+Mathlib (`IsArithFrobAt`).
 
 [ShortProof], `New/Derivatives/Field/PrimeDecomposition` (`New.Parameters.frobElem`,
+`New.Parameters.map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow`,
 `New.Parameters.smul_eq_iff_exists_frobElem_pow`, `New.Parameters.q_eq_pow_orderOf_frobElem`,
 `New.Parameters.intValuation_natCast_eq_exp_neg_one`, `New.Parameters.exists_gal_smul_mem_iff`,
 `New.Parameters.exists_smul_eq_or_star`, `New.Parameters.smul_eq_self_iff_of_inert`,
@@ -238,8 +247,8 @@ idele classes of `E` with `υ(x̄) = υ(x)^{−1}` and `υ(x) = ∏_τ x_τ/|x_�
 purely imaginary `ȷ ∈ E` with `Im τ(ȷ) > 0` for every `τ` of the CM type and `(1 − ȷ^{−1})/2` an algebraic integer; and a
 finite idele `α` with `v_w(ȷαᾱ) = −v_w(𝔇_E)` at every finite place `w`; for a field `E` that contains a primitive root
 of unity of order `5040`. Every splitting character of such a field is `−1` at the chosen uniformiser of every finite
-place `w = w̄` (IdelicReciprocityCountsAndCyclotomicClassGroups §7.2 (b)); the formal proof records this among the
-Weil data, but it is a consequence and not a further condition. The elements `ȷ`, `α` above and some splitting
+place `w = w̄` (IdelicReciprocityCountsAndCyclotomicClassGroups §7.2 (b)); this value is a consequence of the
+conditions above, not a further condition. The elements `ȷ`, `α` above and some splitting
 character `υ` are Weil data for `E`.
 (d) Let `s₀` be the principal `f`-th root of `υ(α)^{−1}·|α|^{1/2}`, `|α|` the idele norm. Some positive power of `s₀`
 lies in `K`, `|α| = ∏_{v∈Φ} |P'(ζ)|_v`, and `|σ(s₀)|² = rd_E/√d` for every automorphism `σ` of `ℂ` over `K`.
@@ -372,9 +381,9 @@ geometric series.
 the odd entire function with `σ′(0) = 1` and
 `σ(z + l) = ε(l)·exp(H(l, z) + H(l, l)/2)·σ(z)` for `l ∈ Λ`, where `ε(l) = 1` if `l ∈ 2Λ` and `ε(l) = −1` otherwise. It is
 the classical Weierstrass sigma function `σ_W` of `Λ` times a Gaussian: `σ(z) = σ_W(z)·exp(−s₂z²/2)`, where `s₂` is the
-constant with `η(l) = s₂l + (π/A)l̄` for the quasi-periods `η` of `σ_W`. [ShortProof] calls `σ` the sigma function,
-the name that the literature gives to `σ_W`. The route does not use the classical `σ_W`: its second
-logarithmic derivative is `−℘`, not `−℘ − s₂`. Put:
+constant with `η(l) = s₂l + (π/A)l̄` for the quasi-periods `η` of `σ_W`. The sigma function of the literature is
+`σ_W`, which equals `σ` only when `s₂ = 0`. The route does not use the classical `σ_W`: its second logarithmic
+derivative is `−℘`, not `−℘ − s₂`. Put:
 `θ(z) := T^1_tσ(z)/T^1_tσ(0)`, `x(z) := ℘(z + t) − ℘(t)`,
 `y(z) := (℘′(z + t) − a₁x(z))/2`, and `g := −log θ`. Then `θ` is even, `θ(0) = 1`, `θ′(0) = 0`, `σ² = xθ²`, and
 `g″ = g″(0) + x`. Read in `ℂ_p` through `ι_p`, these are power series in `z`.
@@ -386,12 +395,14 @@ the title of this layer refer to the ring `𝒪[[y]]` and the formal parameter `
 group of the curve is a formal group law at its origin. `𝒪[[y]]` is the ring of functions of the formal group law of
 `y` (6.1 (a)).
 
-*Numbers at a prime.* For a prime `p`: `π_p := √−d` if `p = d` and `π_p := p` otherwise, of valuation `v(π_p) = 1/2`
-if `p = d` and `1` otherwise; `q_p := p²` if `p` is inert in `K` and `q_p := p` otherwise; `ρ_p := v(π_p)/(q_p − 1)`,
-which is `1/(p − 1)`, `1/(p² − 1)`, `1/(2p − 2)` for `p` split, inert, `p = d`; `γ_p := 1/(p − 1) − ρ_p`, which is
-`0`, `p/(p² − 1)`, `1/(2p − 2)`. `I_p°` is the set of odd `e ≥ 0` if `p` is inert, of all `e ≥ 0` if `p = d`, and is
-empty if `p` splits; `I_p` is the set of its positive elements. Then `γ_p = v(π_p)·Σ_{e∈I_p} p^{−e}`, `0 ≤ γ_p ≤ 1`,
-and a prime that does not split in `K` is odd and at least `13`.
+*Numbers at a prime.* For a prime `p`, let `K_𝔭` be the completion of `K` at a prime `𝔭` of `𝒪_K` above `p`. The
+uniformiser `π_p` chosen in `K_𝔭` is `√−d` if `p = d` and `p` otherwise, of valuation `v(π_p) = 1/2` if `p = d` and
+`1` otherwise, the inverse of the ramification index of `K_𝔭` over `ℚ_p`; the cardinality `q_p` of the residue field of
+`K_𝔭` is `p²` if `p` is inert in `K` and `p` otherwise; `ρ_p := v(π_p)/(q_p − 1)`, the valuation of the nonzero roots
+of `π_pX + X^{q_p}`, is `1/(p − 1)`, `1/(p² − 1)`, `1/(2p − 2)` for `p` split, inert, `p = d`; and
+`γ_p := 1/(p − 1) − ρ_p` is `0`, `p/(p² − 1)`, `1/(2p − 2)`. `I_p°` is the set of odd `e ≥ 0` if `p` is inert, of all
+`e ≥ 0` if `p = d`, and is empty if `p` splits; `I_p` is the set of its positive elements. Then
+`γ_p = v(π_p)·Σ_{e∈I_p} p^{−e}`, `0 ≤ γ_p ≤ 1`, and a prime that does not split in `K` is odd and at least `13`.
 
 **In standard terms.** By the identity `σ = σ_W·exp(−s₂z²/2)`, `θ(z) = exp(−s₂z²/2 − η(2t)z/2)·σ_W(z + t)/σ_W(t)`,
 where `η(2t)/2 = s₂t + (π/A)t̄` is the value at `t` of the logarithmic derivative of `σ_W`: `θ` is the Gaussian
@@ -549,7 +560,8 @@ derivatives of a series `G(y(μz))` are sums of `∂G·y′(μ_iz)·μ_i`, and `
 Let `E` be a CM field with a CM type and `n` a finite set. For `u ∈ E^n` the linear form `u†z := Σ_{(τ,c)} conj(τ(u_c))·z_{τ,c}`
 in variables `z_{τ,c}` (`τ` an infinite place, `c ∈ n`). A finite family `u_j ∈ E^n` with multiplicities `m_j ∈ ℕ` is a
 *resolution of the identity* if `z = Σ_j m_j(u_j†z)·u_j` for all `z ∈ ℂ^{Φ×n}` (the vector `u_j` read through the CM
-type). Facts:
+type), that is, if the frame operator (Tau Ceti `TauCeti.frameOperator`) of the family in which each `u_j` is taken
+`m_j` times is the identity. Facts:
 (a) *Parseval.* For a resolution, `Σ_j m_j·conj(u_j†z′)·(u_j†z) = Σ_x conj(z′_x)z_x`; and if the `ν_j ∈ 𝒪` are the
 images of `τ(u_{j,c})` for a fixed `x = (τ, c)`, then `Σ_j m_jν_j·(u_j†z) = z_x` with the forms read in `ℂ_p`.
 (b) An element `y ∈ E` integral above `p` is `α/N` with `α ∈ 𝒪_E` and `N ∈ ℕ` prime to `p`; it is integral under every
@@ -559,7 +571,7 @@ embedding `E → ℂ_p`, and so are the complex conjugates of its complex embedd
 derivatives.
 
 *Needs:* 2.1; ThetaFunctionsAndUnitsOfCMLattices §3.2 (for a CM lattice, `d` a prime `≡ 7 (mod 8)`: the ring `𝒪[[y]]` is stable under
-`d/dz`, so `y′ ∈ 𝒪[[y]]`).
+`d/dz`, so `y′ ∈ 𝒪[[y]]`); Tau Ceti `TauCeti.frameOperator`.
 
 [ShortProof], `New/Derivatives/FormalGroup/Resolution` (`New.dagger`, `New.IsResolution`,
 `New.IsResolution.sum_conj_mul`, `New.IsIntegralAbove`, `New.IsIntegralAbove.exists_mul_eq`,
@@ -811,8 +823,9 @@ for* a subgroup `Y ⊂ E^n` if it is entire and fixed by the *signed translation
 with real image `u` and every `z`, `semi(α^{−1}γ)·exp(−(Σ_x conj(u_x)z_x + Σ_x |u_x|²/2))·G(z + u) = G(z)`.
 
 *Tight frames.* A finite family `w_i ∈ 𝔞₀` with multiplicities `m_i ∈ ℕ` is a *tight frame of length `M`* if
-`Σ_i m_i·σ(w_i)·conj(τ(w_i)) = M·δ_{στ}` for all infinite places `σ, τ`. Taking each vector `k` times as often gives a
-tight frame of length `kM`; the union of two tight frames is one of the sum of the lengths.
+`Σ_i m_i·σ(w_i)·conj(τ(w_i)) = M·δ_{στ}` for all infinite places `σ, τ`, that is, the frame operator of the vectors
+`(τ(w_i))_τ`, each taken `m_i` times, is `M` times the identity. Taking each vector `k` times as often gives a tight
+frame of length `kM`; the union of two tight frames is one of the sum of the lengths.
 
 **In standard terms.** In the literature the adelic Weil representation of `V` (of its Heisenberg group and, through a
 splitting character, of its unitary group) is realised on the Schwartz–Bruhat functions on the adelic points `𝒳(𝔸)` of
@@ -844,7 +857,7 @@ adelic unitary points, and the theta functional `θ_V`, a continuous linear form
 `f(y) := θ_V(ϱ(y)f)` determine `f` and satisfy `β(γ′, x)·f(γ′ + x) = f(x)` for the adelic image `γ′` of a rational
 vector `γ` and every adelic `x`, with `β(x, y) = ψ(½ȷ·h(y, x))`; the finite part, every vector of which is fixed by the
 real vacuum projection `f ↦ ∫ exp(−|y|²/2)·ϱ(y)f dy`; and, when all signs are `+1` and `f` is fixed by the real vacuum
-projection, the function `Θ_f` is entire).
+projection, the function `Θ_f` is entire); Tau Ceti `TauCeti.frameOperator`.
 
 *Relation to the library.* The global Weil representation of a unitary pair, on a Schrödinger model with splitting
 characters, is stated in ThetaKernelsForUnitaryDualPairs §4.4a. That section does not give the model above, its vacuum
@@ -1006,7 +1019,8 @@ real `C`, where `‖w‖ = max_i |w_i|` and `|w|² = Σ_i |w_i|²`; [ShortProof]
 formula to a line, the derivatives of that integral at `0`, and (b) to (d) are proved in this section.
 
 *Relation to the library.* The Fock model of a real symplectic space, with its Bargmann transform, is stated in
-ThetaKernelsForUnitaryDualPairs §3.45; the integrated action on the adelic model above is not stated there.
+ThetaKernelsForUnitaryDualPairs §3.45; the adelic model above, with its integrated action, is that of
+WeilRepresentationsOnBanachSpacesOfData, as in 4.1.
 
 [ShortProof], `New/Derivatives/Vacuum/TightFrames` (`New.Space.iteratedDeriv_integral_exp_mul_realVac`,
 `New.Space.taylor_line_eq_subst_jetSeries`, `New.Space.eq_zero_of_jetSeries_eq_zero`, `New.mvPowerSeries_eq_of_forall_line`,
@@ -1149,10 +1163,11 @@ the action of `σ`. By the main theorem of complex multiplication (Shimura (1971
 ThetaFunctionsAndUnitsOfCMLattices §5.3 (b) attaches to `σ` is a finite idele of `K` whose inverse has Artin symbol
 `σ` on the maximal abelian extension of `K`, for the Artin map under which a uniformiser acts as the arithmetic
 Frobenius element; and conversely, for every finite idele `κ` with that Artin symbol, the last clause of §5.3 (b)
-holds with `β = κ⁻¹` and the scale that belongs to `κ` (ThetaFunctionsAndUnitsOfCMLattices §6.5 (b), (c)). This
-section asserts the existence of `B_σ` and does not record its relation to the Artin map. In the notation of the
-paragraph *In standard terms* of 4.1, the statement concerns the action of `σ` on the Taylor coefficients of the
-functions `𝔠_𝒳·exp(|z|²/2)·ϑ_𝒳(ϱ_𝒳(z)φ)` attached to the translates of `F` and of `F′`, the constant `𝔠_𝒳` included.
+holds with `β = κ⁻¹` and the scale that belongs to `κ` (ThetaFunctionsAndUnitsOfCMLattices §6.5 (b), (c)). The
+statement is the existence of `B_σ`, and its proof does not use the relation of `β` to the Artin map. In the notation
+of the paragraph *In standard terms* of 4.1, the statement concerns the action of `σ` on the Taylor coefficients of
+the functions `𝔠_𝒳·exp(|z|²/2)·ϑ_𝒳(ϱ_𝒳(z)φ)` attached to the translates of `F` and of `F′`, the constant `𝔠_𝒳`
+included.
 
 *Needs:* 4.1, 4.2, 4.4, 4.6; ThetaFunctionsAndUnitsOfCMLattices §5.3 (complex multiplication for theta functions, without the reciprocity
 law, for `d` a prime `≡ 7 (mod 8)`: if the lattice of `C` is `Ω₀𝒪_K` and `σ` is an automorphism of `ℂ` over `K`, there
@@ -1503,8 +1518,9 @@ each of twelve products of such series with `Θ` can be chosen, of degrees addin
 to at most `S_p + 2·Σ_τ v(B_τ(l_τ)) − Σ_τ v(l_τ!)`. The rate `γ_p` of 5.2 that the method uses is read on the formal
 group of the curve in 6.1.
 
-*Needs:* 1.5, 2.6, 4.2, 4.3, 4.3a, 5.1, 5.2, 5.3, 5.4; OneSidedPrimeSumBoundsAndAdmissibleData §3.2 (the data),
-§3.3 (a), (b) (`d ≤ k`), §4.1 (the local prime sums `s_p` and their total `S_p`).
+*Needs:* 1.5, 2.6, 4.2, 4.3, 4.3a, 5.1, 5.2, 5.3, 5.4;
+OneSidedPrimeSumBoundsAndAdmissibleData §3.2 (the data), §4.1 (the local prime sums `s_p` and their total `S_p`);
+OneSidedPrimeSumBoundsAndAdmissibleData §3.3 (a), (b) (`d ≤ k`).
 
 [ShortProof], `New/Derivatives/Sharpness/Cases` (`New.Parameters.resolutionForms`, `New.Data.resolutionVectors`,
 `New.Data.taylorScale`, `New.Data.norm_conj_piMBar_mul_jetScale_sq`, `New.Data.isResolution_resolutionVectors`,
@@ -1607,7 +1623,7 @@ this layer.
 ### 6.1 The formal group law of `y` and the rate `γ_p`
 
 *Origin:* comparison of 5.2 with the divisibility of the invariant derivatives of functions on a formal group, the
-subject of Katz (1981) named in 5.2; not part of the formal proof. [ShortProof] states no such comparison.
+subject of Katz (1981) named in 5.2; not part of the formal proof.
 
 *Method:* (a) ThetaFunctionsAndUnitsOfCMLattices §6.4 defines `Ê^y_C` as the conjugate by `𝔶_C` of the formal group
 law `Ê_C`, a formal group law over `ℤ[a₁]`, and its (b) gives `y(z₀ + z₁) = Ê^y_C(y(z₀), y(z₁))` and the integrality
@@ -1616,12 +1632,14 @@ of `Ê^y_C` at `ι_p`. Substituting `y(z₀), y(z₁)` for the variables is inje
 `F_y(Y₀, Y₁) = F_y(Y₁, Y₀)` follows from the commutativity of the addition of `z₀` and `z₁`. The identity
 `y(z₀ + z₁) = F_y(y(z₀), y(z₁))` says that `y` is a homomorphism from the additive formal group law to `F_y` with
 derivative `1` at `0`, that is, the exponential of `F_y`. The derivation `d/dz` commutes with the translations
-`z ↦ z + z₁`, which `y` carries to the translations of `F_y`, so it is the invariant derivation; it maps `𝒪[[y]]` into
-itself (ThetaFunctionsAndUnitsOfCMLattices §3.2 (b)). (b) The upper bound is 5.2 (a). For the lower bound, `h^{(n)}`
-lies in `𝒪[[y]]` and the constant term of a series of `𝒪[[y]]` is integral (ThetaFunctionsAndUnitsOfCMLattices §3.2
-(a), (b)), so `v(h^{(n)}(0)) ≥ 0`; and ThetaFunctionsAndUnitsOfCMLattices §4.3 (f), for some `ϖ′` with `v(ϖ′) = ρ_p`,
-makes `h(ϖ′z)` integral, so `v(coeff_n(h)) ≥ −n·ρ_p`; Legendre's bound `v(n!) ≥ n/(p − 1) − ⌊log_p max(n, 1)⌋ − 1` and
-`γ_p = 1/(p − 1) − ρ_p` (2.1) give `v(n!·coeff_n(h)) ≥ n·γ_p − ⌊log_p max(n, 1)⌋ − 1`. (c)
+`z ↦ z + z₁`, which `y` carries to the translations of `F_y`, so it is the invariant derivation: differentiating the
+identity in `z₀` at `0` gives `y′(z₁) = (∂F_y/∂Y₀)(0, y(z₁))`, so `G ↦ G(y)` carries `(∂F_y/∂Y₀)(0, Y)·dG/dY` to
+`d(G(y))/dz`; it maps `𝒪[[y]]` into itself (ThetaFunctionsAndUnitsOfCMLattices §3.2 (b)). (b) The upper bound is
+5.2 (a). For the lower bound, `h^{(n)}` lies in `𝒪[[y]]` and the constant term of a series of `𝒪[[y]]` is integral
+(ThetaFunctionsAndUnitsOfCMLattices §3.2 (a), (b)), so `v(h^{(n)}(0)) ≥ 0`; and ThetaFunctionsAndUnitsOfCMLattices
+§4.3 (f), for some `ϖ′` with `v(ϖ′) = ρ_p`, makes `h(ϖ′z)` integral, so `v(coeff_n(h)) ≥ −n·ρ_p`; Legendre's bound
+`v(n!) ≥ n/(p − 1) − ⌊log_p max(n, 1)⌋ − 1` and `γ_p = 1/(p − 1) − ρ_p` (2.1) give
+`v(n!·coeff_n(h)) ≥ n·γ_p − ⌊log_p max(n, 1)⌋ − 1`. (c)
 ThetaFunctionsAndUnitsOfCMLattices §6.4 (b) gives `𝒪[[ξ̂]] = 𝒪[[y]]` and the integrality of `𝔶_C` and of its
 compositional inverse. By §6.4 (a) of that roadmap `log_{Ê_C}(ξ̂) = z`, so substituting `ξ̂` for
 `ξ` carries the invariant derivation of `Ê_C`, the one dual to the expansion of `dx/(2y + a₁x)` (its §6.2 (c)), to
@@ -1634,21 +1652,24 @@ Let `C` be a CM lattice, `p` a prime and `ι_p` fixed, and read `y` in `ℂ_p[[z
   ThetaFunctionsAndUnitsOfCMLattices §6.4 read through `ι_p`, which has `y(z₀ + z₁) = F_y(y(z₀), y(z₁))` (its (b)).
   It is commutative and is the only series over `ℂ_p` with this identity, and `z ↦ y(z)` is its exponential over
   `ℂ_p`, so that `z`, as a series in `y`, is its logarithm and `dz` is its invariant differential with derivative `1`
-  at the origin. Through `G ↦ G(y)` its ring of functions `𝒪[[Y]]` is `𝒪[[y]]`, and its invariant derivation, the
-  derivation dual to that invariant differential, is `d/dz`: the `n`-th invariant derivative of `h ∈ 𝒪[[y]]` at the
-  origin is `h^{(n)}(0) = n!·coeff_n(h)`.
+  at the origin. Through `G ↦ G(y)` its ring of functions `𝒪[[Y]]` is `𝒪[[y]]`, and its invariant derivation
+  `(∂F_y/∂Y₀)(0, Y)·d/dY` (Tau Ceti `FormalGroup.invariantDerivation` of `F_y`, a Mathlib `FormalGroup` over `𝒪`), the
+  derivation dual to that invariant differential, is `d/dz` (Tau Ceti `FormalGroup.derivative_subst_exp`, for `F_y`
+  over `ℂ_p`, whose exponential is `y`): the `n`-th invariant derivative of `h ∈ 𝒪[[y]]` at the origin is
+  `h^{(n)}(0) = n!·coeff_n(h)` (Tau Ceti `FormalGroup.constantCoeff_iterate_invariantDerivation`).
 - (b) *The rate `γ_p`.* For every `n ≥ 0`, every `h ∈ 𝒪[[y]]` has
   `v(h^{(n)}(0)) ≥ max(0, n·γ_p − ⌊log_p max(n, 1)⌋ − 1)`, and some `h ∈ 𝒪[[y]]` has `v(h^{(n)}(0)) ≤ n·γ_p`.
 - (c) *On the curve.* By ThetaFunctionsAndUnitsOfCMLattices §6.4, `F_y` is the formal group law of the curve
   `W_C : y² + a₁xy = x³ + x`, formed at its origin in the parameter `ξ = −x/y`, carried to the point `(0, 0)` of order
   two by the translation by that point and written in the parameter `y`; the series `𝔶_C` of that section is an
   isomorphism over `𝒪`, with linear coefficient `1`, from the formal group law `Ê_C` of `W_C` in the parameter `ξ`
-  onto `F_y`. Along the uniformisation, `ξ` becomes the Taylor series `ξ̂` of `x/(y + a₁x)` and `𝒪[[ξ̂]] = 𝒪[[y]]`
-  (§6.4 (a), (b) of that roadmap), and the invariant differential `dx/(2y + a₁x)` of `W_C` becomes `dz` (its §6.2
-  (c)). So (b) holds on the formal group of `W_C` over `𝒪` at its origin: for every `n ≥ 0`, the least valuation of
-  the `n`-th derivatives at the origin of the series of `𝒪[[ξ]]`, for the invariant derivation dual to
-  `dx/(2y + a₁x)`, lies between `max(0, n·γ_p − ⌊log_p max(n, 1)⌋ − 1)` and `n·γ_p`. The reduction of `W_C` through
-  `ι_p` is an elliptic curve, ordinary if `p` splits in `K` and supersingular otherwise.
+  (Tau Ceti `WeierstrassCurve.formalGroup` of `W_C`, as in that section) onto `F_y`. Along the uniformisation, `ξ`
+  becomes the Taylor series `ξ̂` of `x/(y + a₁x)` and `𝒪[[ξ̂]] = 𝒪[[y]]` (§6.4 (a), (b) of that roadmap), and the
+  invariant differential `dx/(2y + a₁x)` of `W_C` becomes `dz` (its §6.2 (c)). So (b) holds on the formal group of
+  `W_C` over `𝒪` at its origin: for every `n ≥ 0`, the least valuation of the `n`-th derivatives at the origin of the
+  series of `𝒪[[ξ]]`, for the invariant derivation dual to `dx/(2y + a₁x)`, lies between
+  `max(0, n·γ_p − ⌊log_p max(n, 1)⌋ − 1)` and `n·γ_p`. The reduction of `W_C` through `ι_p` is an elliptic curve,
+  ordinary if `p` splits in `K` and supersingular otherwise.
 
 So, up to `⌊log_p max(n, 1)⌋ + 1`, `n·γ_p` is the divisibility of the `n`-th invariant derivatives at the origin of
 the functions on the formal group of the curve over `𝒪`, at every prime `p` and for every `ι_p`. At the primes of
@@ -1666,7 +1687,9 @@ formal group law `Ê_C` of `W_C`; `log_{Ê_C}(ξ̂) = z`;
 `y(z₀ + z₁) = Ê^y_C(y(z₀), y(z₁))`, with `Ê^y_C`, `𝔶_C` and its inverse integral at `ι_p` and `𝒪[[y]] = 𝒪[[ξ̂]]`; the
 reduction of `W_C` is an elliptic curve whose formal group has height one if `p` splits in `K` and two otherwise);
 TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1 (Legendre's bound
-`v_p(κ!) ≥ |κ|/(p − 1) − #ι·(⌊log_p max(|κ|, 1)⌋ + 1)`, the sharper form of (e)).
+`v_p(κ!) ≥ |κ|/(p − 1) − #ι·(⌊log_p max(|κ|, 1)⌋ + 1)`, the sharper form of (e)); Tau Ceti
+`FormalGroup.invariantDerivation`, `FormalGroup.derivative_subst_exp`,
+`FormalGroup.constantCoeff_iterate_invariantDerivation`, `WeierstrassCurve.formalGroup`.
 
 ## Downstream consumers
 

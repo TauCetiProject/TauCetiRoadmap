@@ -21,12 +21,14 @@ HolomorphicDiscreteSeriesOfUnitaryGroups (the real unitary groups and their disc
 IntegralRepresentationsOfGeneralLinearGroups (the weight representations and Green's characters),
 WeilRepresentationsOnBanachSpacesOfData (Weil data, isotropic splittings, Hecke operators at split places) and
 GaloisRepresentationsOfUnitaryEigenforms (Hecke eigenforms), and from earlier roadmaps HermitianFormsAndLattices,
-GeometryOfNumbersAndQuadraticArithmetic, AdelicAlgebraicGroups, DiscreteSeriesCoefficientsAndAutomorphicMetrics and
-RepresentationTheory/CompactGroups. Layer 8 rests on the general roadmaps AdelicAlgebraicGroups (adelic points, Siegel
-sets and heights), AnalyticNumberTheoryPartII (quotient measures), ArithmeticLocallySymmetricSpaces (automorphic forms
-and cusp forms), AutomorphicFormsOnReductiveGroups (discrete series, cuspidal automorphic representations and
-algebraic modular forms) and SmoothRepresentationsOfLocalGroups (Hecke algebras), and on
-HolomorphicDiscreteSeriesOfUnitaryGroups §§9.3, 9.4 for the discrete series of the real unitary groups.
+GeometryOfNumbersAndQuadraticArithmetic, AdelicAlgebraicGroups, DiscreteSeriesCoefficientsAndAutomorphicMetrics,
+AnalyticNumberTheoryPartII and RepresentationTheory/CompactGroups; Landherr's theorem (3.3), finite volume and the
+compactness of definite quotients (4.3, 4.4) are derived from theorems of these roadmaps. Layer 8 rests on the general
+roadmaps AdelicAlgebraicGroups (adelic points, Siegel sets and heights), AnalyticNumberTheoryPartII (quotient measures),
+ArithmeticLocallySymmetricSpaces (automorphic forms and cusp forms), AutomorphicFormsOnReductiveGroups (discrete series,
+cuspidal automorphic representations and algebraic modular forms) and SmoothRepresentationsOfLocalGroups (Hecke
+algebras), and on HolomorphicDiscreteSeriesOfUnitaryGroups §§9.3, 9.4 for the discrete series of the real unitary
+groups.
 
 Layer 1 is integration over quotients: an integral over an orbit space is taken on the whole space against a weight
 whose integral along every orbit is one, also for actions that do not come from a subgroup; it includes unfolding,
@@ -61,8 +63,9 @@ automorphic representations `Π` of the unitary groups of two hermitian spaces w
 their signs at the real places, whose archimedean component is the discrete series of parameter `l` (8.8). The second
 is the cuspidality, rapid decay and finite dimension of the forms of a cusp kernel (5.4); for the discrete-series
 kernels `e_l` with every `l_w` of gap `500n³` these forms are cusp forms with a discrete series at infinity (8.5). The
-third is Landherr's theorem for spaces with adelic frames (3.3 (a)), the case of Landherr's theorem for hermitian
-spaces isometric to the standard form at every finite place (8.2). The fourth is Mahler's criterion and the integral
+third is Landherr's theorem for spaces with adelic frames (3.3 (a)), derived from Landherr's theorem for hermitian
+spaces (HermitianFormsAndLattices §3.1), these spaces being those isometric to the standard form at every finite place
+(8.2). The fourth is Mahler's criterion and the integral
 over a definite quotient as a class sum (4.4), the latter for the quotient measure (8.1). The fifth is the
 identification of algebraic modular forms with the forms of a discrete-series type on the standard definite space
 (6.4 (a)), which realises them as automorphic forms (8.5).
@@ -94,7 +97,7 @@ Hermitian matrices and forms are conjugate-linear in the first variable: for a r
 | `∫_{H\X}`, cutoff | integration over a quotient by a weight of mass one on orbits | 1.1 |
 | `S_{Γ,K}(f), I_{Γ,K}(f)` | the weighted class sum and the class integral | 1.4 |
 | `λ(V), ht_V` | the first minimum (cut at `1`) and the height | 4.2 |
-| `mass(n)` | the mass of the standard space | 4.4 |
+| `mass(n)` | the mass of the genus of the standard lattice `𝓞_E^n` | 4.4 |
 | `e_l` | the discrete-series kernel of a doubled parameter `l = 2λ` | 5.1 |
 | cusp kernel | a minimal idempotent kernel on `G_∞(s)` with moment and decay | 5.1 |
 | `𝒜(V, e, K)` | the forms of type `e` and level `K` on `V` | 5.1 |
@@ -127,10 +130,13 @@ class with infinite stabiliser has weight zero.
 `adapted from`,
 `particular to this proof:`, `this roadmap's own formulation:`, or `definitions and conventions`) and
 `*Method of the formal proof:*`, which says how the shorter formal proof proves it; `[ShortProof]` names the file and
-declaration of that proof. The sections of Layer 8, which the formal proof does not contain, carry `*Proof route:*` in
-place of the method of the formal proof and have no `[ShortProof]` line. A contribution may state a result more
-generally or prove it otherwise. The names `New.…`
-after `[ShortProof]` are declarations of that proof, at the repository and commit given in the family index, not of
+declaration of that proof. Where a statement of Layers 1–7 is a consequence of a theorem of another roadmap (1.1 (f),
+3.3 (a), (b), 4.3 (c), 4.4 (b), and the class-field-theory input of the method of 7.9), its `*Origin:*` or its route
+names that theorem, and a `*Proof route:*` paragraph after the method gives the derivation from it: that derivation is
+the proof to formalise, and the method records the argument of the formal proof. The sections of Layer 8, which the
+formal proof does not contain, carry `*Proof route:*` in place of the method of the formal proof and have no
+`[ShortProof]` line. A contribution may state a result more generally or prove it otherwise. The names `New.…` after
+`[ShortProof]` are declarations of that proof, at the repository and commit given in the family index, not of
 Mathlib or Tau Ceti.
 
 ## Layer 1: Integration over quotients and class sums
@@ -141,7 +147,7 @@ Mathlib or Tau Ceti.
 (2007), as cited in Gentner and Last (2011), §2, and, classically, Bourbaki, *Intégration* VII (1963): here the
 integral over a quotient is a weighted integral on the space itself, for measurable actions that need not come from a
 subgroup, with existence of the weight and independence of it in place of existence and uniqueness of a quotient
-measure.
+measure. (f) is a consequence of the unfolding identity of AnalyticNumberTheoryPartII §5.3k.
 
 *Method of the formal proof:* (a) is Tonelli's theorem for the defining identity of a cutoff. (b) follows by unfolding
 twice: both distributions are computed from `μ` through (a). For a proper action a cutoff is the quotient of a
@@ -149,6 +155,19 @@ compactly supported bump by the integral of its translates; for a discrete subgr
 domain. Unimodularity compares the quotient integral of a right translate of the weight with that of the weight. The
 library has the unfolding identity in Mathlib's model with a fundamental domain and a measure on `G ⧸ Γ`
 (`QuotientGroup.integral_eq_integral_automorphize`); the bridge to the model here is not small.
+
+*Proof route:* (f) `B` may be taken Hausdorff, as AnalyticNumberTheoryPartII §5.3k requires. The open sets of `B`,
+hence its Borel sets, are unions of cosets of the closure `N` of `0`, and `B₀`, being discrete, meets `N` only in `0`
+and maps isomorphically onto a discrete cocompact subgroup of `B/N`. So `μ` and `G` come from `B/N`, and so does `F`
+after a change on a null set (which keeps `G(x) = ∑_{γ∈B₀} F(γ + x)` for almost every `x`, all that is used below);
+and `vol(B₀\B)`, `∫_B F dμ` and the mean of `G` are the same computed on `B/N`. Let `B` be Hausdorff. It is abelian,
+so `μ` is a left and right Haar measure, and the closed subgroup `B₀` with counting measure has the trivial modular
+character, as `B` does. §5.3k gives the `B`-invariant Radon measure `μ̄` on `B/B₀` with
+`∫_B f dμ = ∫_{B/B₀} ∑_{γ∈B₀} f(γ + x) dμ̄` for Borel `f ≥ 0` and for integrable `f`. For a cutoff `β` (which exists
+by (c)) this gives `vol(B₀\B) = ∫_B β dμ = μ̄(B/B₀)`, finite because `B/B₀` is compact and nonzero because `μ` is.
+For `f = F` it gives `∫_{B/B₀} G dμ̄ = ∫_B F dμ`, the series `∑_{γ∈B₀} F(γ + x)` converging absolutely, with sum
+`G(x)`, for `μ̄`-almost every coset. A `B`-invariant Radon measure on the compact group `B/B₀` is a Haar measure, so
+`μ̄` is `μ̄(B/B₀)` times the Haar probability measure, and dividing by `μ̄(B/B₀)` gives (f).
 
 Layers 1–7 integrate over orbit spaces and over quotients with this device, in their statements and in their proofs;
 they use no measure on the orbit space. For a closed unimodular subgroup of a unimodular group acting by left
@@ -201,8 +220,8 @@ that measure (8.1); for a discrete `Γ` in such a `G`, the identity of (d) is th
 `vol(Γ\G)` is the total mass of the quotient measure. The quotient integrals over `Γ_V\G(s)`, `Z_γ\G(s)` and
 `(Γ_W ∩ N_a)\N_a` in Layers 4–7 are of this kind.
 
-*Needs:* Mathlib `MeasureTheory.Measure.IsHaarMeasure`, `MeasureTheory.lintegral_prod` (Tonelli),
-`MeasureTheory.integral_prod` (Fubini).
+*Needs:* AnalyticNumberTheoryPartII §5.3k (quotient measures and unfolding, for (f)); Mathlib
+`MeasureTheory.Measure.IsHaarMeasure`, `MeasureTheory.lintegral_prod` (Tonelli), `MeasureTheory.integral_prod` (Fubini).
 
 [ShortProof], `Lib/Adelic/QuotientMeasure/Basic.lean` (`New.IsCutoff`, `New.IsCutoff.measurePreserving`,
 `New.identDistrib_orbitMeasure_of_unfold`, `New.identDistrib_orbitMeasure`, `New.hasCutoff_of_proper`,
@@ -356,7 +375,9 @@ number of infinite places, `r₂ = f`, `d_E` the discriminant and `rd_E = |d_E|^
 is its maximal totally real subfield, `x ↦ x̄` complex conjugation, and the `Φ_w` form a CM type. The *5040 condition*
 on a CM field `E` is that `E` contains a primitive root of unity of order `5040`.
 
-- The adele ring `𝔸` of `E` is identified with `ℂ^Φ × 𝔸_f` through `Φ` (each `E_w` is `ℂ` by `Φ_w`); `E → 𝔸` is the
+- The adele ring `𝔸` of `E` is Mathlib's `NumberField.AdeleRing (𝓞 E) E`, the product of
+  `NumberField.InfiniteAdeleRing E` and the finite adele ring `𝔸_f = IsDedekindDomain.FiniteAdeleRing (𝓞 E) E`; it is
+  identified with `ℂ^Φ × 𝔸_f` through `Φ` (the completion `E_w` at each infinite place is `ℂ` by `Φ_w`); `E → 𝔸` is the
   diagonal embedding, `Ô = ∏_w 𝒪_w ⊂ 𝔸_f` the integral finite adeles. For a finite place `w`: `E_w`, `𝒪_w`, `k_w`,
   `q_w = #k_w`, a uniformiser `ϖ_w`. For CM `E`, conjugation acts on `𝔸_f` and on `𝔸` componentwise, and a finite place
   `w` is *split* if `w̄ ≠ w`.
@@ -438,7 +459,10 @@ for unipotent groups: rational points are dense away from every nonempty set of 
 contain the infinite places), once `𝔸` is identified with the adele ring of `E` (2.1); the second sentence follows from
 it for the vector group `M_{n×m}`, because `M_{n×m}(𝔸_S)` is stable under `GL_n(𝔸)`. The formal proof proves the
 first sentence by the duality above instead. The equality of Poisson summation for Schwartz–Bruhat functions is
-AnalyticNumberTheoryPartII §5.3h; (b) is an inequality for functions that need not be of that class.
+AnalyticNumberTheoryPartII §5.3h; (b) is an inequality for functions that need not be of that class, and it does not
+follow from §5.3h: RemainingAndMainTermsOfSecondMoments §6.3 applies it to an integrable `F ≥ 0` that is lower
+semicontinuous only at finitely many rational points and whose Fourier transform is known only through a bound, for
+which `∑_{t∈E} F(t)` need not even converge.
 
 *Needs:* 1.1, 2.1, 2.2; AdelicAlgebraicGroups §4.2 (strong approximation for unipotent groups).
 
@@ -502,7 +526,11 @@ Let `E` be a CM field with a CM type `Φ` (2.1) and `n ≥ 1`.
   finite place. So `(E^n, h_J)` has signature `(p, n − p)` at every infinite place and is isometric to the standard
   form `⟨1, …, 1⟩` at every finite place. Here a *space* is the hermitian space `(E^n, h_J)` of the literature
   together with the frame `x`, and `G(s)` is, through `g ↦ xgx⁻¹`, the group of adelic points of the unitary group of
-  `(E^n, h_J)` over `E⁺` (8.2).
+  `(E^n, h_J)` over `E⁺` (8.2). The structure `FramedSpace` is such a pair with its two conditions, the frame condition
+  written as one identity in `M_n(𝔸)` whose right side is the sign form `signForm` (`diag(s)` at the infinite places,
+  `1_n` at the finite places), conjugation acting on `𝔸` (2.1) by Tau Ceti
+  `TauCeti.GlobalNumberFields.adeleGaloisAction`. At an infinite place `w`, `Φ_w` carries the conjugation of `E_w` to
+  complex conjugation and fixes the entries `±1`, so this is the condition above, and it does not depend on `Φ`.
 - Its *rational points*: `γ ↦ x⁻¹γx` embeds `U(J)(E⁺) = {γ ∈ GL_n(E) : γ*Jγ = J}` in `G(s)`; the image is `Γ_V`, and
   `Γ_{V,f}` is its image in `G_f`. Its *lattice* is `Λ_V = {y ∈ E^n : (x⁻¹y)_f ∈ Ô^n}`, and the *length* `‖y‖_V` is the
   Euclidean norm of the vector `((x⁻¹y)_{w,i})_{w,i} ∈ ℂ^{Φ×n}`.
@@ -518,8 +546,11 @@ Let `E` be a CM field with a CM type `Φ` (2.1) and `n ≥ 1`.
 
 **In standard terms.** Through `θ_V(g) = xgx⁻¹` (8.2 (a)), `G(s)`, `G_∞(s)`, `G_f` and `Γ_V` are the adelic,
 archimedean, finite adelic and rational points of the unitary group `U(J)` of `(E^n, h_J)` over `E⁺`, `K₀` is the
-stabiliser of the lattice `x_fÔ^n`, the closure of `Λ_V`, a level is an open subgroup of that stabiliser, integrals
-over `Γ_V\G(s)` are integrals against the quotient measure (8.1), and at a split place `ι_w` and `T_{w,j}` are read in
+stabiliser of the lattice `x_fÔ^n`, the closure of `Λ_V`, a level is an open subgroup of that stabiliser, the Haar
+measure of `G(s)` is the product of the Haar measure of `U(J)(𝔸_{E⁺,f})` that gives that stabiliser volume one and of
+the image on `U(J)(E⁺ ⊗_ℚ ℝ)` of the measures of HolomorphicDiscreteSeriesOfUnitaryGroups §1.1 (c) (it is not the
+Tamagawa measure of AdelicAlgebraicGroups §2.4, which this roadmap does not use), integrals over `Γ_V\G(s)` are
+integrals against the quotient measure (8.1), and at a split place `ι_w` and `T_{w,j}` are read in
 `U(J)(E⁺_v) ≅ GL_n(E_w)` (8.2 (b)). The hermitian spaces over `E` that have an adelic frame of signs `s` are exactly
 those isometric to the standard form at every finite place of `E⁺` and of signature `(p, n − p)`,
 `p = #{i : s_i = 1}`, at every real place (8.2 (c)); the unitary groups of other hermitian spaces do not occur in this
@@ -568,7 +599,9 @@ element of `G(s)`.
 *Origin:* adapted from Landherr (1936), the Hasse principle for Hermitian forms over a quadratic extension of number
 fields, and from Kneser (1969), §5.5: here for spaces that are isometric to the standard form at every finite place,
 with the same signs at all infinite places, over a CM field with the 5040 condition; with the representation of `1`
-by a possibly degenerate form and the Hasse principle for unitary cocycles of a cyclic extension of prime degree.
+by a possibly degenerate form and the Hasse principle for unitary cocycles of a cyclic extension of prime degree. The
+statements (a) and (b) are consequences of Landherr's theorem in the form of HermitianFormsAndLattices §3.1 and of the
+local–global principle for representations, HermitianFormsAndLattices §3.5 (a).
 
 *Method of the formal proof:* the route does not pass through quadratic forms over `E⁺`: its global inputs are the
 cyclic Hasse norm theorem and strong approximation (2.3). A totally positive element of `E⁺` that is locally a sum of
@@ -578,11 +611,31 @@ orthogonal frame with the prescribed signs, which is (a). For (c), Hilbert's the
 splitting, which (a) corrects to a unitary one. The library has Hasse's norm theorem for cyclic extensions
 (`TauCeti.ClassFieldTheory.cyclicHasseNorm`).
 
+*Proof route:* (a) By 3.2 (c), `J` and `J′` are invertible and hermitian. At every finite place `v`
+of `E⁺`, `x_v` and `x′_v` carry the standard form to `h_J` and to `h_{J′}` over `E ⊗_{E⁺} E⁺_v`, and at every real
+place, read in `ℂ` through `Φ_w`, `x_w` and `x′_w` carry `diag(s)` to `J` and to `J′`; so `P_v = x_vx′_v⁻¹` satisfies
+`P_v*JP_v = J′` at every place. HermitianFormsAndLattices §3.1, in its form for Gram matrices, for `E/E⁺` with
+complex conjugation as involution (its forms are conjugate-linear in the first variable, as here), gives `a ∈ GL_n(E)`
+with `a*Ja = J′`. Put `g = x⁻¹ax′`. Then `g*(x*Jx)g = x′*(a*Ja)x′ = x′*J′x′`, which is `x*Jx`, as both frames have
+the signs `s`; so `g ∈ G(s)` by 3.2 (c). Moreover `xg = ax′`, so `x′ = a⁻¹xg`, and for `γ ∈ U(J′)(E⁺)`,
+`x⁻¹(aγa⁻¹)x = (x⁻¹ax′)(x′⁻¹γx′)(x′⁻¹a⁻¹x) = g·(x′⁻¹γx′)·g⁻¹`. (b) The kernel `R = {v ∈ E^n : Kv = 0}` is a subspace
+over `E`; let the columns of `w ∈ M_{n×m}(E)` be a basis of a complement of `R`. Then `K_W = w*Kw` is hermitian and
+invertible, and `m ≥ 1` because `K ≠ 0`. Every `z ∈ 𝔸^n` is `r + wu` with `r ∈ R ⊗_E 𝔸` and `u ∈ 𝔸^m`, and
+`z*Kz = u*K_Wu` because `Kr = 0` and `r*K = (Kr)* = 0`. So `K_W` represents `1` over `𝔸`, hence at every place of
+`E⁺`: the line `⟨1⟩` embeds isometrically in `(E^m, h_{K_W})` at every place. HermitianFormsAndLattices §3.5 (a), with
+`U = ⟨1⟩` and `1 ≤ m`, gives a global embedding, that is, `u₀ ∈ E^m` with `u₀*K_Wu₀ = 1`; then `z₀ = wu₀` satisfies
+`z₀*Kz₀ = 1`. These two derivations do not use the 5040 condition. (c) as in the method line, with (a) derived as
+above. Hilbert's theorem 90 for `GL_n` over `E′/E` is the Galois descent of `E′`-vector spaces, Tau Ceti
+`TauCeti.MulSemiringAction.baseChangeInvariantsEquiv`, applied to `E′^n` with `σ` acting by `v ↦ s·σ(v)`, which is
+an action of the group of `E′/E` because of the condition on `s·σ(s)·…`: an `E`-basis of the invariants is an
+`E′`-basis of `E′^n`, and its matrix `h` satisfies `s·σ(h) = h`, so `s = hσ(h)⁻¹`.
+
 Let `E` be a CM field with the 5040 condition.
 
 (a) If `V = (J, x)` and `V′ = (J′, x′)` are spaces with adelic frames of the same signs `s`, there is `a ∈ GL_n(E)` with
 `a*Ja = J′`. Moreover `a` and `g ∈ G(s)` can be chosen with `x′ = a⁻¹xg` and `x⁻¹(aγa⁻¹)x = g·(x′⁻¹γx′)·g⁻¹` for all
-`γ ∈ U(J′)(E⁺)`; so the rational points of `V` and `V′` are conjugate in `G(s)`.
+`γ ∈ U(J′)(E⁺)`; so the rational points of `V` and `V′` are conjugate in `G(s)`. This is `FramedSpace.landherr`,
+where `g ∈ G(s)` is written as the preservation of the sign form, by 3.2 (c).
 
 (b) A hermitian `K ∈ M_n(E)`, not necessarily invertible, that represents `1` over `𝔸` (`z*Kz = 1` for some
 `z ∈ 𝔸^n`) represents `1` over `E`.
@@ -591,19 +644,14 @@ Let `E` be a CM field with the 5040 condition.
 with `s·σ(s)·…·σ^{[E′:E]−1}(s) = 1`. If `s = uσ(u)⁻¹` for some `u` in the finite adelic unitary group `U(1_n)(𝔸_{E′,f})`,
 then `s = gσ(g)⁻¹` for some `g ∈ U(1_n)(E′)`.
 
-HermitianFormsAndLattices §3.1 (Landherr's theorem for every quadratic extension of number fields) also implies (a),
-without the 5040 condition: two spaces with adelic frames of the same signs are isometric to the standard form at
-every finite place and have the same signature at every real place of `E⁺`, so `a` exists, and `g = x⁻¹ax′` then lies
-in `G(s)` by 3.2 (c). For invertible `K`, (b) is HermitianFormsAndLattices §3.5 (a) with `U = ⟨1⟩`; the degenerate
-case is not covered there.
-
 **In standard terms.** Through 8.2, (a) is the case of Landherr's theorem (HermitianFormsAndLattices §3.1), under the
 5040 condition, for hermitian spaces over `E` that are isometric to the standard form at every finite place of `E⁺`
 and have one signature `(p, n − p)` at every real place: two such spaces with the same `p` are isometric, an isometry
 `a` carries the unitary group `U(J′)` over `E⁺` onto `U(J)` by conjugation, and the second sentence of (a) writes this
 conjugation in `G(s)` through `θ_V` and `θ_{V′}`.
 
-*Needs:* 2.1, 2.3, 3.1, 3.2; Tau Ceti `TauCeti.ClassFieldTheory.cyclicHasseNorm`.
+*Needs:* 2.1, 3.1, 3.2; HermitianFormsAndLattices §3.1 (Landherr's theorem), §3.5 (a) (representations); Tau Ceti
+`TauCeti.MulSemiringAction.baseChangeInvariantsEquiv` (Galois descent of modules, for (c)).
 
 [ShortProof], `Lib/Adelic/Landherr.lean` (`New.Space.landherr`, `New.Space.exists_x_eq_and_ratEmbed_conj_eq`,
 `New.Core.exists_form_eq_one`, `New.Core.exists_rat_frame_of_adelic`, `New.exists_sq_add_sq_quadraticAlgebra`,
@@ -819,7 +867,10 @@ Let `E` be a CM field and `V` a space with an adelic frame of signs `s`. The *fi
 `λ(V) = min(1, min{‖y‖_V : 0 ≠ y ∈ Λ_V})`, and the *height* of `g ∈ G(s)` is `ht_V(g) = 1/λ(V·g) ≥ 1`. A function `F`
 on `G(s)` has *moderate growth* if `|F(g)| ≤ C·ht_V(g)^B` for some `C`, `B`, and *rapid decay* if `|F(g)|·ht_V(g)^B` is
 bounded for every `B`. Here the *height* is the inverse first minimum of the moved lattice; it is not a height in the
-sense of AdelicAlgebraicGroups §3.5, with which 8.3 compares it.
+sense of AdelicAlgebraicGroups §3.5, with which 8.3 compares it. That height does not serve in its place: it bounds
+`ht_V` from below only on Siegel sets, with constants that are not specified (8.3 (c)), while 5.4 (a), (c) and
+DeterminantsOfThetaLiftChains §5.5 (a) use thresholds in `λ(V)` with every constant explicit, and 7.3 (a), (b) bound
+their sums by a power of `ht_V` at every point of `G(s)`.
 
 (a) For `0 ≠ d ∈ 𝓞_E` in `𝔇`, every `u ∈ ℂ^{Φ×n}` lies within `(2fn)²/λ(V)` of the image of `(2/d)a` for some
 `a ∈ Λ_V`.
@@ -855,12 +906,31 @@ ArithmeticLocallySymmetricSpaces ALS.F.6, and rapid decay in the sense here is r
 *Origin:* adapted from Weil (1965), Proposition 8, the convergence criterion for theta integrals of classical groups,
 and from the reduction theory and finite volume of adele groups, Borel (1963), 4.5–5.8: here for unitary groups of
 hermitian spaces with an adelic frame over a CM field, for the count of rational `n × t` matrices in a compact set
-when `2t < n`, with finite volume (`t = 0`) and a reduction theory for `GL_n` over the adeles by dyadic profiles.
+when `2t < n`, with finite volume (`t = 0`) and a reduction theory for `GL_n` over the adeles by dyadic profiles. The
+statement (c) is a consequence of the finite volume of `G(F)\G(𝔸)^1`, AdelicAlgebraicGroups §3.4.
 
 *Method of the formal proof:* (a) comes from Minkowski's theorems (4.1), which bound a rational basis of the lattice of
 `y` once its columns are rescaled at the infinite places by suitable powers of `2`, the dyadic profile `x`. For (b) the
 quotient integral (1.1) is dominated by a sum over profiles of counts of rational matrices in rescaled boxes, and the
 counts of 4.1 (c) make this sum converge when `2t < n`; (c) is the case `t = 0`.
+
+*Proof route:* (c) Let `V = (J, x)` have signs `s` (`J` is invertible and hermitian by 3.2 (c)) and let `U = U(J)`
+be the unitary group of `(E^n, h_J)` over `E⁺` of HermitianFormsAndLattices §0.1, connected reductive and without
+nontrivial character over `E⁺` (its §0.2). Through `E ⊗_{E⁺} 𝔸_{E⁺} = 𝔸` (2.1), `U(𝔸_{E⁺})` is the closed
+subgroup `{h ∈ GL_n(𝔸) : h*Jh = J}` of `(Res_{E/E⁺}GL_n)(𝔸_{E⁺}) = GL_n(𝔸)` (AdelicAlgebraicGroups §§1.1, 1.4; Tau
+Ceti `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`), and its topology is the one induced from
+`M_n(𝔸)`, as `h⁻¹ = J⁻¹h*J` is continuous in the entries. Conjugation by `x` is a homeomorphism of `M_n(𝔸)` that
+carries `G(s) = {g : g*(x*Jx)g = x*Jx}` onto this group and `Γ_V` onto `U(E⁺)`, embedded diagonally; so it is an
+isomorphism of topological groups `G(s) → U(𝔸_{E⁺})` (the map `θ_V` of 8.2 (a)). By AdelicAlgebraicGroups §1.5
+(adelic groups of reductive groups are unimodular), `G(s)` is unimodular. So AnalyticNumberTheoryPartII §5.3k, for the
+Haar measure `μ` of 3.1 and counting measure on the discrete subgroup `Γ_V` (3.2 (a)), gives a quotient measure `μ̄`
+on `Γ_V\G(s)` with `∫_{G(s)} f dμ = ∫_{Γ_V\G(s)} ∑_{γ∈Γ_V} f(γg) dμ̄` for Borel `f ≥ 0`. For a left
+`Γ_V`-invariant Borel `F ≥ 0` and a cutoff `β` (1.1 (c)), `f = Fβ` has inner sum `F(g)·∑_{γ∈Γ_V} β(γg) = F(g)`, so
+the quotient integral `∫_{Γ_V\G} F` of 1.1 is `∫ F dμ̄`. As `U` has no nontrivial character over `E⁺`,
+`U(𝔸_{E⁺})^1 = U(𝔸_{E⁺})` (AdelicAlgebraicGroups §2.1, the norm-one subgroup), and AdelicAlgebraicGroups §3.4
+(finite volume of `G(F)\G(𝔸)^1` for connected linear algebraic groups) gives a finite quotient measure on
+`U(E⁺)\U(𝔸_{E⁺})`; conjugation by `x` carries `μ` to a Haar measure of `U(𝔸_{E⁺})`, so by the uniqueness in §5.3k
+that quotient measure corresponds to a positive multiple of `μ̄`, and `μ̄(Γ_V\G(s)) < ∞`; take `F = 1`.
 
 Let `E` be a CM field, `D(x) = diag(2_∞^{x_1}, …, 2_∞^{x_n})` for `x ∈ ℤ^n`.
 
@@ -872,15 +942,22 @@ compact `Ω ⊂ M_{n×t}(𝔸)` with `2t < n`, `∫_{U(J)(E⁺)\U(J)(𝔸)} #{ξ
 
 (c) `Γ_V\G(s)` has finite volume.
 
-AdelicAlgebraicGroups §3.4 (finite volume of `G(F)\G(𝔸)^1` for connected linear algebraic groups) gives (c), as
-`U(V)` has no characters over `E⁺` and so `U(V)(𝔸)^1 = U(V)(𝔸)`. ThetaKernelsForUnitaryDualPairs §5.7a (Weil's
-convergence criterion for unitary pairs), for a split `W` of dimension `2t`, gives (b) through its bound for majorants
-at `h = 1`; its hypothesis holds because `2t < n` and the Witt index of `V` is at most `n/2`. Both need `G(s)` and the
-quotient integral of 1.1 identified with `U(V)(𝔸)` and its quotient measure, which 8.2 and 8.1 do; they are general
-theorems that the formal
-proof avoids.
+**In standard terms.** Through `θ_V` (8.2 (a)), and with the quotient measure `μ̄` of the proof route of (c), (b) is
+the case `2t < n` of Weil's convergence criterion for unitary pairs, ThetaKernelsForUnitaryDualPairs §5.7a, for the
+pair `(U(V), U(W))` with `W` a split skew-hermitian space of dimension `2t` and `Y ⊂ W` a maximal isotropic subspace,
+at `h = 1` in the model adapted to `Y` (where `V ⊗_E Y = M_{n×t}(E)` and `𝕏₀ = 0`), applied to a Schwartz–Bruhat
+function `φ ≥ 1_Ω` (for instance `exp(1 − ‖ξ‖²/ϱ²)` at the infinite places, `ϱ > 0` the radius of a ball containing
+the archimedean projection of `Ω`, times the indicator of `q⁻¹M_{n×t}(Ô)` for an integer `q ≥ 1` such that
+`q⁻¹M_{n×t}(Ô)` contains the finite projection of `Ω`; such a `q` exists, as that projection is compact and the open
+sets `q⁻¹M_{n×t}(Ô)` cover `M_{n×t}(𝔸_f)` and grow under divisibility of `q`). Its hypothesis holds: the Witt index
+`r` of `(E^n, h_J)` satisfies `2r ≤ n`, so `n − r ≥ n/2 > t`. The proof of (b) here is the direct count of the method
+above.
 
-*Needs:* 1.1, 2.2, 2.4, 3.1, 4.1.
+*Needs:* 1.1, 2.1, 2.2, 2.4, 3.1, 3.2, 4.1; AnalyticNumberTheoryPartII §5.3k (quotient measures, for (c));
+AdelicAlgebraicGroups §1.1 (adelic points and their topology), §1.4 (restriction of scalars), §1.5 (adelic groups of
+reductive groups are unimodular), §2.1 (the norm-one subgroup), §3.4 (finite volume of `G(F)\G(𝔸)^1`), for (c);
+HermitianFormsAndLattices §0.1, §0.2 (the unitary group scheme, connected reductive without rational characters, for
+(c)); Tau Ceti `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`.
 
 [ShortProof], `Lib/Adelic/Reduction/FiniteVolume.lean` (`New.Core.exists_isCompact_profileBases`,
 `New.exists_isBoundedDualBasis`, `New.Space.quotMeasure`, `New.Space.lintegral_encard_ne_top`,
@@ -890,12 +967,25 @@ proof avoids.
 
 *Origin:* adapted from the reduction theory of adele groups, Borel (1963), 4.5–5.8, with the compactness criterion of
 Mahler and Godement in one direction: here for the adelic unitary group of a space with an adelic frame of any signs,
-and, for definite signs, the integral over the quotient written as a class sum.
+and, for definite signs, the integral over the quotient written as a class sum. (b) is a consequence of the
+compactness of the adelic quotients of anisotropic groups, AdelicAlgebraicGroups §3.4.
 
 *Method of the formal proof:* for (a), when the height is bounded the short bases of 4.2 can only have finitely many
 Gram matrices, and the bounded dual bases of 4.3 then place `g` in `Γ_V·C`. For (b), equal signs force a bound on the
 height, so (a) applies. For (d), the quotient is the union of the finitely many classes `Γ_{V,f}gK`, and 1.1 (d)
 unfolds the integral over each of them.
+
+*Proof route:* (b) Let all signs be equal, and let `U = U(J)` and the isomorphism of topological groups
+`G(s) → U(𝔸_{E⁺})`, `g ↦ xgx⁻¹`, be as in the proof route of 4.3. Then `h_J` is definite at every real place of `E⁺`,
+so `(E^n, h_J)` has no isotropic vector. Every cocharacter `λ : G_m → U` over `E⁺` is central: `E^n` is the direct
+sum of the weight spaces `V_a` of `λ`, and `h_J(V_a, V_b) = 0` unless `a + b = 0`, because `λ(t)` preserves `h_J`
+and `t̄ = t` for `t` in an `E⁺`-algebra; so a weight `a ≠ 0` would give isotropic vectors in `V_a`, and `λ` is
+trivial. AdelicAlgebraicGroups §3.4 (anisotropic groups have compact quotients) gives the compactness of
+`U(E⁺)\U(𝔸_{E⁺})^1`, which is `U(E⁺)\U(𝔸_{E⁺})` (proof route of 4.3); so `Γ_V\G(s)` is compact. For
+`s = (1, …, 1)`, the projection `G(s) → G_f` maps `Γ_V` onto `Γ_{V,f}`, so `Γ_{V,f}\G_f` is a continuous image of
+`Γ_V\G(s)`, hence compact. A level `K` is compact and open, being open in the compact `K₀`; the open double cosets
+`Γ_{V,f}gK` partition `G_f`, so finitely many of them cover the compact quotient, and each `Γ_{V,f} ∩ gKg⁻¹` is finite,
+being discrete (3.2 (a)) and compact. So `(Γ_{V,f}, K)` has finite type.
 
 Let `E` be a CM field and `V` a space with an adelic frame of signs `s`.
 
@@ -911,7 +1001,14 @@ suppose `f(g) = ∫_{G_∞} F(z, g) dz` is right invariant under a level `K`. Th
 `∫_{Γ_V\G} F = [K₀ : K]⁻¹·S_{Γ_{V,f},K}(f)`. For a smooth left `Γ_{V,f}`-invariant `y` on `G_f`,
 `I_{Γ_{V,f},K}(y) = [K₀ : K]·∫_{Γ_V\G} y(g_f) dg`.
 
-The *mass* of the standard space is `mass(n) = S_{Γ_{I_n,f},K₀}(1) = ∑_{Γ g K₀} 1/#(Γ_{I_n,f} ∩ gK₀g⁻¹)`.
+The *mass* `mass(n)` of the standard space is the mass `mass(L)` of HermitianFormsAndLattices (Conventions, *Genus,
+class, mass*; its §5.5) for the standard lattice `L = 𝓞_E^n` of the hermitian space `(E^n, h_{1_n})` over `E/E⁺`; it
+depends only on the genus of `L`. `G_f` is the group of finite adelic points of the unitary group of that space,
+`K₀` is the stabiliser of the closure `Ô^n` of `L`, and `Γ_{I_n,f}` is its group of rational points; so `mass(L)`,
+which is defined there as the mass of this stabiliser, is the class sum
+`mass(n) = S_{Γ_{I_n,f},K₀}(1) = ∑_{Γ g K₀} 1/#(Γ_{I_n,f} ∩ gK₀g⁻¹)`. By HermitianFormsAndLattices §§5.1, 5.5 it is
+also the sum of `1/#U(M)` over the classes `M` of the genus of `L`: the double coset of `g` is the class of
+`M = E^n ∩ gÔ^n`, and `U(M) = Γ_{I_n,f} ∩ gK₀g⁻¹`. The class sum is that mass, not a second definition of it.
 
 DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5a states the integration formula of (d), for `F` right invariant
 under `K` and the quotient measure on `G(F)\G(𝔸)`, and the mass with the relation `mass J′ = [J : J′]·mass J`, for
@@ -927,7 +1024,8 @@ groups of AdelicAlgebraicGroups §3.4 (Adelic reduction and arithmetic quotients
 formula over `U(J)(E⁺)\U(J)(𝔸_{E⁺})` for the quotient measure with `vol(x_fK₀x_f⁻¹) = 1` and mass one on
 `U(J)(E⁺ ⊗_ℚ ℝ) = θ_V(U(n)^Φ)`, and `mass(n)` is the mass of the definite unitary group `U(1_n)` at the level `K₀`.
 
-*Needs:* 1.1, 1.4, 1.5, 3.1, 3.2, 4.2, 4.3.
+*Needs:* 1.1, 1.4, 1.5, 3.1, 3.2, 4.2, 4.3; AdelicAlgebraicGroups §3.4 (anisotropic groups have compact quotients,
+for (b)); HermitianFormsAndLattices §5.1, §5.5 and its Conventions (*Genus, class, mass*), for `mass(n)`.
 
 [ShortProof], `Lib/Adelic/Reduction/DefiniteClassSums.lean` (`New.Space.mahler_criterion`,
 `New.Space.isCocompact_of_definite`, `New.Space.isCocompact_finitePart`, `New.Space.hasFiniteType_of_isLevel`,
@@ -946,7 +1044,10 @@ Let `E` be a CM field and `V` a space with an adelic frame of signs `s`.
   subgroup of `G_f` (a *level* of `F`). Here *automorphic* asks for no more than this; an automorphic form in the
   sense of ArithmeticLocallySymmetricSpaces ALS.F.6 is moreover smooth, right `K_∞`-finite, finite under the centre of
   the enveloping algebra and of moderate growth, as the forms of type `e_l` are when every `l_w` has gap `500n³` for
-  `s` (8.5 (a)).
+  `s` (8.5 (a)). That smaller class does not serve here: for integrable `α` on `G_∞(s)` that is not smooth, `R(α)F` is
+  continuous but in general neither smooth nor `K_∞`-finite (5.2 (b), (e), 5.4 (f)), and the theta lifts of
+  WeilRepresentationsOnBanachSpacesOfData §6.4 (b), built on a Banach space of data, are only shown to be continuous,
+  left invariant and of moderate growth.
 - For `k` on `G_∞(s)`, right convolution is `R(k)F(g) = ∫_{G_∞} k(z)F(g·z) dz`.
 - An *idempotent kernel* on a unimodular group `H` is a continuous integrable `e` with `e(g⁻¹) = conj e(g)`,
   `e(1) ≠ 0` and `∫_H e(z)e((zx)⁻¹y) dz = (e(x⁻¹)/e(1))·e(y)` for all `x, y` (so `e ∗ e = e`). A *cusp kernel of order
@@ -1113,7 +1214,9 @@ of ArithmeticLocallySymmetricSpaces ALS.F.6 (iii) and (i): rapid decay of cusp f
 decay in the sense of 4.2 by 8.3 (d), and finite dimension for a fixed ideal of finite codimension of the centre of
 the enveloping algebra, a fixed finite set of `K_∞`-types and a fixed level; and 8.5 (d) writes `𝒜(V, e_l, K)` through
 the cuspidal automorphic representations with archimedean component `π_l`. The explicit depth in the cusp of (a) and
-(c) has no counterpart there.
+(c) has no counterpart there: the rapid decay of ALS.F.6 (iii) has constants that depend on the level in an unspecified
+way, while DeterminantsOfThetaLiftChains §5.5 (a) applies (c) below the threshold `(δ/(M·κ(N)²))^n` and imposes a
+bound on `M·κ(N)²` among its hypotheses.
 
 *Needs:* 1.1, 3.1, 3.9, 4.1, 4.2, 4.4, 5.1, 5.2, 5.3.
 
@@ -1649,6 +1752,19 @@ gives `a ∈ L^×` with the prescribed signs at the roots (their product is one)
 `GL_n(𝔸_f)` satisfies `(Ux)*β(Ux) = x*(βδ(y))x`, and `β ↦ βδ(y)` changes the signs; `U` commutes with the centraliser
 of `y`.
 
+*Proof route:* the input from class field theory in the method is, for a CM field `L` with maximal totally real
+subfield `L⁺` and signs at the infinite places of `L` with product one, an `a ∈ L^×` with `φ(a)` real of the
+prescribed sign for every complex embedding `φ`, and a finite idele `z` of `L` with `a·z·z̄ = 1`. It is a consequence
+of the existence half of Landherr's theorem. Apply HermitianFormsAndLattices §3.2 with `n = 1` to `L/L⁺`, with the
+trivial class at every finite place of `L⁺` nonsplit in `L` and, at each real place of `L⁺` (all inert in `L`), the
+signature `(1, 0)` or `(0, 1)` according to the sign prescribed at the infinite place of `L` above it; its product
+formula is the hypothesis that the signs have product one. The line `⟨a⟩` that it gives has `a ∈ L⁺^×` of the
+prescribed sign at every real place of `L⁺`, and `a` is a norm from `L ⊗_{L⁺} L⁺_v` at every finite place `v` (at a
+split place every element is one). Choose `z_v` with `z_v z̄_v = a⁻¹` at each finite `v`, a unit wherever `L/L⁺` is
+unramified at `v` and `a` is a unit at `v`, which is all but finitely many places: at such an inert place the norm
+maps units onto units (Tau Ceti `TauCeti.map_normUnits_unitFiltration`, at depth `0`), and at a split place take
+`z_v = (a⁻¹, 1)`. Then `z = (z_v)` is a finite idele of `L` with `a·z·z̄ = 1`. The rest is as in the method line.
+
 Let `E` be a CM field. For `y ∈ GL_n(E)`, `ν ∈ ℚ^×` and a matrix `β ∈ M_n(E)`, `y` is an *elliptic similitude of `β`
 with multiplier `ν`* if its characteristic polynomial is irreducible, `y*βy = νβ`, and every complex root `r` of the
 characteristic polynomial under each `Φ_w` has `r r̄ = ν`. Number the roots at each `w`. For signs `ε = (ε_{w,i})`, a set
@@ -1661,19 +1777,13 @@ with `∏_{w,i} η_{μ,w,i} = 1`, there is a permutation `e` of the `GL_n(E)`-or
 type `(ε, ν, F)`; (b) `U` commutes with every `z ∈ GL_n(E)` that commutes with `y`; (c) `e` maps the orbit of `(qK, y, μ)`
 to that of `(UqK, y, μ)`.
 
-HermitianFormsAndLattices §3.2 with `n = 1`, for `L` over its maximal totally real subfield `L⁺`, with the trivial
-class at every finite place and the prescribed signs at the real places of `L⁺`, gives the element `a` of the
-background result below: it lies in `L⁺` and is a norm from `L` locally at every finite place. It does not state the
-idele `z`, a choice at each finite place of a solution of `z_v z̄_v = a⁻¹` that is a unit at almost all places.
-
-*Needs:* 2.1, 3.1; ShortGRH background (class field theory for a CM field `L` over its totally real subfield: for
-signs at the infinite places of `L` with product one, there are an `a ∈ L^×` with `φ(a)` real of the prescribed sign
-for every complex embedding `φ`, and a finite idele `z` of `L` with `a·z·z̄ = 1`; [ShortProof]
-`Lib/ClassField/Global/CMSplittingCharacters.lean` (`New.Cohomology.exists_sign_principalIdele_mul_norm_eq_one`)).
+*Needs:* 2.1, 3.1; HermitianFormsAndLattices §3.2 (existence with prescribed local invariants, for `n = 1`); Tau Ceti
+`TauCeti.map_normUnits_unitFiltration`.
 
 [ShortProof], `Lib/Adelic/TraceFormula/ChangingSigns.lean` (`New.Variety.IsEllipticSimilitude`,
 `New.Variety.HasSignType`, `New.Variety.exists_eigenbasis_diag_form`, `New.Variety.exists_aeval_hasSignType_mul_iff`,
-`New.Variety.exists_hasSignType_mul_iff`)
+`New.Variety.exists_hasSignType_mul_iff`); `Lib/ClassField/Global/CMSplittingCharacters.lean`
+(`New.Cohomology.exists_sign_principalIdele_mul_norm_eq_one`)
 
 ### 7.10 Comparison of traces under a simple-zero condition
 
@@ -2323,16 +2433,21 @@ globalization and actual discrete occurrences).
   the comparison of `c_λ`, `d(λ)` and `e_λ` with the discrete series: its §9.3 (a), (b), (d), §9.4 (a), (b), §9.5 (a)
   (Conventions, 8.5).
 - The unitary group scheme `U(V)` of a hermitian space: HermitianFormsAndLattices §0.1 (The group schemes `U(V)`,
-  `SU(V)` and `U(1)`) (8.2); the Witt decomposition of a hermitian space over a field: its §1.2 (3.5, 8.3);
+  `SU(V)` and `U(1)`) (4.3, 8.2); it is connected reductive without nontrivial rational character: its §0.2
+  (Reductive structure) (4.3, 4.4); the Witt decomposition of a hermitian space over a field: its §1.2 (3.5, 8.3);
   Sylvester's law of inertia at the real places: its §2.2 (Archimedean places) (8.2); Landherr's theorem: its §3.1
-  (3.3).
+  (3.3); its existence half, for lines: its §3.2 (7.9); the local–global principle for representations: its §3.5 (a)
+  (3.3); genus, class set and mass: its §5.1 (Genus and class set), §5.5 (Mass) (4.4).
 - Quotient measures on homogeneous spaces and the unfolding identity: AnalyticNumberTheoryPartII §5.3k (Quotient
-  measures and the two quotient conventions) (1.1, 8.1).
+  measures and the two quotient conventions) (1.1, 4.3, 8.1).
 - Adelic points of affine algebraic groups with their topology, restriction of scalars and the general linear group:
   AdelicAlgebraicGroups §1.1 (Affine points and integral models), §1.4 (Restriction of scalars and concrete groups)
-  (8.2); rational parabolic subgroups and admissible maximal compact subgroups, Siegel sets and their covering,
-  compactness of the quotients of anisotropic groups, and algebraic heights: its §3.1 (Rational parabolics and Iwasawa
-  integration), §3.4 (Adelic reduction and arithmetic quotients), §3.5 (Algebraic heights) (4.4, 8.3).
+  (4.3, 8.2); unimodularity of the adelic points of reductive groups: its §1.5 (Unimodularity and compact open levels)
+  (4.3); the norm-one subgroup: its §2.1 (Characters, logarithms and the split centre) (4.3); rational parabolic
+  subgroups and admissible maximal compact subgroups, Siegel sets and their covering, finite volume of arithmetic
+  quotients, compactness of the quotients of anisotropic groups, and algebraic heights: its §3.1 (Rational parabolics
+  and Iwasawa integration), §3.4 (Adelic reduction and arithmetic quotients), §3.5 (Algebraic heights) (4.3, 4.4, 8.3).
+- Weil's convergence criterion for unitary pairs: ThetaKernelsForUnitaryDualPairs §5.7a (4.3, In standard terms).
 - Automorphic forms, constant terms, cusp forms, their rapid decay and finite dimension, and the cuspidal spectrum:
   ArithmeticLocallySymmetricSpaces ALS.F.6 (Automorphic forms, constant terms and cusp forms) (5.1, 5.4, 8.3, 8.5).
 - Hecke operators on invariants: AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants) (1.4, 8.4);
@@ -2371,11 +2486,16 @@ globalization and actual discrete occurrences).
 - The Haar character of a distributive action, not computed on completions at the pins: `MeasureTheory.distribHaarChar`.
 - A number field is discrete and cocompact in its adeles: `TauCeti.GlobalNumberFields.discreteTopology_principalSubgroup`,
   `TauCeti.GlobalNumberFields.compactSpace_quotient_principalSubgroup`.
-- Hasse's norm theorem for cyclic extensions of number fields: `TauCeti.ClassFieldTheory.cyclicHasseNorm`.
+- Hasse's norm theorem for cyclic extensions of number fields, used by the method of 3.3:
+  `TauCeti.ClassFieldTheory.cyclicHasseNorm`.
+- Galois descent of modules along a finite Galois extension, which gives Hilbert's theorem 90 for `GL_n` (3.3 (c)):
+  `TauCeti.MulSemiringAction.baseChangeInvariantsEquiv`.
 - The norm of an unramified extension of nonarchimedean local fields maps units onto units, used for the frames at the
-  unramified places (8.2): `TauCeti.map_normUnits_unitFiltration`, at depth `0`.
+  unramified places (8.2) and for the idele `z` of 7.9: `TauCeti.map_normUnits_unitFiltration`, at depth `0`.
+- The adele ring of a number field and its two factors (2.1): `NumberField.AdeleRing`,
+  `NumberField.InfiniteAdeleRing`, `IsDedekindDomain.FiniteAdeleRing`.
 - Pulling back points along a surjective map of algebras is a closed embedding for the point topology, used for the
-  adelic points of `U(J) ⊂ Res_{E/E⁺}GL_n` (8.2): `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`.
+  adelic points of `U(J) ⊂ Res_{E/E⁺}GL_n` (4.3, 8.2): `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`.
 - An operator commuting with a group commutes with its group algebra, and the group-algebra map is compatible with
   push-forward: `Representation.commute_asAlgebraHom_of_forall_commute`, `MonoidAlgebra.lift_mapDomain`.
 

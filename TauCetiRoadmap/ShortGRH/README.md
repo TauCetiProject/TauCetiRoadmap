@@ -34,6 +34,11 @@ Mathlib's `RiemannHypothesis`. The further forms and consequences that
 GeneralizedRiemannHypothesisFromWindowBounds draws from them stay there. Where a section of
 RiemannHypothesisForDirichletLFunctions or of a general roadmap of the library states a result that
 this route uses, the roadmaps of this family cite that section rather than state the result again.
+Where a roadmap has its own statement and proof of a result that a standard theorem also gives,
+because that theorem rests on a hypothesis that the family does not assume, because the
+identification of its objects with those of the route is made only in a layer titled *Comparison
+with the standard theory*, or because citing it would remove no step of the proof, a paragraph
+headed **In standard terms** names the standard theorem, without making it a prerequisite.
 Among the differences of set-up: the analytic reduction asks for an upper bound for one weighted
 sum over primes at all large values of its length, where the reduction of
 RiemannHypothesisForDirichletLFunctions asks for bounds on windows `[Y, Y^λ]`; and the bound is read
@@ -195,19 +200,26 @@ the zeros, from the functional equation, then places the zeros in the critical s
 
 ## Origin and method of each statement
 
-Every section of a roadmap of the family that states something to prove carries two labels under
-its heading and, after its statement, a `*Needs:*` line and a pointer to `[ShortProof]`.
+Every section of a roadmap of the family that states something to prove carries two labels under its
+heading and, after its statement, a `*Needs:*` line and a pointer to `[ShortProof]`; a section of a
+comparison layer (below) has a pointer only where `[ShortProof]` proves one of its statements.
 
-- `*Origin:*` says where the statement comes from, in one of five forms: `published:`, with the
+- `*Origin:*` says where the statement comes from, in one of these forms: `published:`, with the
   source; `adapted from` a published result, with the source or, where none is given, the published
   theory in words, and with what is changed; `particular to this proof:`, for a statement that
   `[ShortProof]` introduces; `this roadmap's own formulation:`, for a statement that is neither
-  published nor a statement of `[ShortProof]`; and `definitions and conventions`.
+  published nor a statement of `[ShortProof]`; `definitions and conventions`; and `a consequence of`
+  a theorem of another roadmap or of the literature, which it names, for a statement derived from
+  that theorem. Where the statements of a section have different origins, a form may be given for
+  some of them, after their letters (`(a) is a consequence of …`). In a comparison layer (below)
+  the `*Origin:*` may instead describe in words the comparison that the section states, after
+  `comparison of`, `comparison with` or `particular to this roadmap:`, or with no label.
 - `*Method of the formal proof:*` says in a few sentences how `[ShortProof]` proves the statement:
   the ideas of its route, not its Lean.
 - `*Needs:*` names the sections that the statement rests on: bare ids for sections of the same
   roadmap, `<Roadmap> §k.n` for a section of another roadmap of this family, of
-  RiemannHypothesisForDirichletLFunctions or of another area. An entry
+  RiemannHypothesisForDirichletLFunctions or of another area, and `Mathlib` or `Tau Ceti` followed
+  by the name of a declaration for a result of one of those libraries. An entry
   `ShortGRH background (<form>; [ShortProof] <file> (<declarations>))` names a published result
   that `[ShortProof]` proves among its background results (its folder `src/Lib`) and that no roadmap
   section states yet in the form used. The words before the semicolon give the form that the route
@@ -218,6 +230,25 @@ its heading and, after its statement, a `*Needs:*` line and a pointer to `[Short
 - The pointer, `[ShortProof], <file> (<declarations>)`, names where `[ShortProof]` proves the
   statement. A statement may be more general than the one `[ShortProof]` proves; it then says in a
   closing sentence which case `[ShortProof]` proves.
+
+A `*Proof route:*` paragraph after the method line derives a statement from earlier sections and
+from theorems of other roadmaps when the statement is a consequence of such a theorem; that
+derivation is the proof the roadmap asks for, and the method line records how `[ShortProof]` proves
+the statement. A paragraph headed **In standard terms** after a statement gives its result on the
+standard objects of the literature, or names a standard theorem that implies it; it creates no
+dependency. Every roadmap of the family except DeterminantsOfThetaLiftChains and
+PairsOfFramesAtOnePlace ends with a layer titled *Comparison with the standard theory*, which
+relates the objects of the route to the standard ones and states results
+of the roadmap on the standard objects. Its sections carry `*Origin:*`, in place of the method line a
+paragraph that gives the proof (`*Proof route:*`; `*Route:*` or `*Method:*` in some roadmaps), and
+`*Needs:*`; a section has a pointer only where `[ShortProof]` proves one of its statements
+(SecondMomentsOfPoincareSeries §6.4). The umbrella of the family leaves these layers out, except
+for a section that a section of an earlier layer needs, with what it needs in turn.
+CrystallineRepresentationsAndKisinModules identifies its objects with the standard ones in the
+sections that study them, and its comparison layer gathers these identifications under the numbers
+by which other roadmaps cite them; its §3.1 (a), which
+AbelianSchemesWithThetaStructuresAndTheirCohomology §9.7 needs, identifies the criterion for
+crystalline representations that the route uses with the standard one.
 
 ## A route, not a source of code
 
@@ -319,8 +350,9 @@ library and from other roadmaps.
   form used.
 - [**Zero-free regions and primes in short windows**](ZeroFreeRegionsAndPrimesInShortWindows/README.md):
   the analytic number theory used: growth and zero-free region with a bound for the logarithmic
-  derivative, a Tauberian theorem with a rate, primes in a progression in a window uniformly in the
-  modulus, zero symmetry for all characters, the theta series of a character, zero density for
+  derivative and a Tauberian theorem with a rate (the route by which `[ShortProof]` proves the
+  prime number theorem for the remainders `R_q`), primes in a progression in a window uniformly in
+  the modulus, zero symmetry for all characters, the theta series of a character, zero density for
   quadratic twists and a prime twist without zeros in a box.
 - [**Theta functions and units of CM lattices**](ThetaFunctionsAndUnitsOfCMLattices/README.md):
   complex multiplication as used: CM lattices and their classes, the reduced theta function and the
@@ -360,10 +392,10 @@ library and from other roadmaps.
 - [**p-adic comparison for the cohomology of functors on test rings**](PadicComparisonForFunctorCohomology/README.md):
   the p-adic comparison statements that the route proves for its own cohomology in place of the
   primitive, crystalline and Hodge–Tate comparison theorems.
-- [**Crystalline representations and value-field modules over Kummer charts**](CrystallineRepresentationsAndKisinModules/README.md):
+- [**Crystalline representations and Breuil–Kisin modules over Kummer charts**](CrystallineRepresentationsAndKisinModules/README.md):
   the p-adic Hodge theory used: the crystalline predicate of PadicPeriodRings and its B_max
   criterion, Mathlib's de Rham rings and the maximal period rings supplied by PadicPeriodRings,
-  value-field modules over Kummer charts and frames, the limit theorem for crystalline
+  Breuil–Kisin modules over Kummer charts and frames, the limit theorem for crystalline
   representations, Bloch–Kato-type local conditions, Hodge–Tate cocharacters.
 - [**Abelian schemes with theta structures and their cohomology**](AbelianSchemesWithThetaStructuresAndTheirCohomology/README.md):
   moduli of abelian varieties as used: abelian schemes and isogenies, line bundles and theta

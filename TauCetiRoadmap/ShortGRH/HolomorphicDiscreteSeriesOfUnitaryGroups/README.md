@@ -47,7 +47,9 @@ four things:
   which 9.9 derives the decomposition of the `π_λ`-isotypic part of the completed Fock space.
 
 So most sections of Layers 4–8 are about one function, with explicit gaps and constants, where the literature has
-theorems about representations; Layer 9 states the corresponding results on the representations.
+theorems about representations; Layer 9 states the corresponding results on the representations. There, 9.5 (b)
+derives the value of the formal degree from Harish-Chandra's formula for the formal degree of a discrete series
+(DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3), with the compact-dual normalisation of `μ^c`.
 
 Layer 1 constructs the compact-dual Haar measure on the unitary group `U(J)` of a hermitian involution and computes
 fibre measures of the Gram map. Layer 2 treats the unitary group of `ϱ` hyperbolic planes plus a middle block: its
@@ -69,8 +71,8 @@ comparison). In turn it cites sections of `OneSidedPrimeSumBoundsAndAdmissibleDa
 `SiegelWeilAndRallisFormulasOnUnitaryGroups`, `PairsOfFramesAtOnePlace`,
 `IntegralRepresentationsOfGeneralLinearGroups` and `WeilRepresentationsOnBanachSpacesOfData`, and of
 `RepresentationTheory/ClassicalGroups` and `RepresentationTheory/CompactGroups`; for Layer 9 it cites
-`AutomorphicFormsOnReductiveGroups`, `VonNeumannAlgebras`, `EndoscopicTransferAndUnitaryTraceComparison`,
-`RepresentationTheory/LieGroups` and `AutomorphicBundles`.
+`AutomorphicFormsOnReductiveGroups`, `VonNeumannAlgebras`, `DiscreteSeriesCoefficientsAndAutomorphicMetrics`,
+`EndoscopicTransferAndUnitaryTraceComparison`, `RepresentationTheory/LieGroups` and `AutomorphicBundles`.
 
 ## Conventions and notation
 
@@ -168,7 +170,11 @@ is below the Gram fibre at `E`* if the image of `m` under `g ↦ gE` is below th
 constructing fibre measures. In the literature the fibre measures of `π` are measures `𝔪_t` carried by the fibres with
 `dx = ∫ 𝔪_t dt`; when such measures exist near `b` and depend continuously on `t` at `b`, a measure is below the fibre
 measure of `π` over `b` exactly when it is at most `𝔪_b` (9.10 (a)). For the Gram map on bases this makes
-`(vol U(r)/2^r)·μ^c_J` the fibre measure over `J` (9.10 (b)).
+`(vol U(r)/2^r)·μ^c_J` the fibre measure over `J` (9.10 (b)). The measure `μ^c_J` of (c) is the Haar measure of
+`U(J)` that DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3 normalises by the compact dual `U(n)`: the proof
+route of 9.5 (b) proves this for `J = diag ε` from 1.2 (c) and 1.4 (b); and 1.2 (b), with `a = u*`, `b = u` for a
+unitary `u` with `u*Ju = diag ε`, carries `μ^c_J` to `μ^c_{diag ε}`, while conjugation by `u` respects the
+normalisation of §8.3, which gives it for every `J`.
 
 *Needs:* none.
 
@@ -558,7 +564,12 @@ vector `x` and a continuous linear map `ℓ` from the smooth vectors to `ℂ^I` 
 `n ∈ 𝖴` and `ℓ(π(ι(h))x′) = π_K(h)·ℓ(x′)` for `h ∈ U(k)` (a Bessel functional for the Bessel subgroup `S = 𝖴·ι(U(k))`,
 with the character `ψ_∞ ∘ σ` of `𝖴` and the type `π_K`; compare GanGrossPrasadUnitaryGroups §1.2 (Bessel subgroups and
 their characters)), the function `y ↦ ℓ(π(y)x)` is continuous and has the two equivariances, so it is a Bessel
-function of type `π_K` exactly when it is bounded. A Bessel function in the sense here need not arise in this way.
+function of type `π_K` exactly when it is bounded. A Bessel function in the sense here need not arise in this way; it
+is any bounded strongly measurable function in the space induced from the representation `uι(h) ↦ ψ_∞(σ(u))·π_K(h)`
+of `S`. The family uses this wider notion, under the same name, in SecondMomentsOfPoincareSeries §3.3: in a cut pair,
+the cut of a Bessel function by a piecewise linear function of the Bessel length (§3.10 there), which vanishes off the
+cut and need not be smooth, must itself be a Bessel function of a type, whereas the functions of a Bessel model are
+smooth.
 
 *Needs:* 2.1–2.3.
 
@@ -964,7 +975,7 @@ coefficients of highest vectors; and the vanishing of coefficient maps on the fi
 
 ### 4.1 Parameters, products of principal minors and `c_λ`
 
-*Origin:* definitions and conventions.
+*Origin:* definitions and conventions, with equivalent criteria for the root cone in (c) and for smoothness in (e).
 
 *Method of the formal proof:* Harish-Chandra parameters are stored doubled, as integer vectors. All functions are
 products and quotients of principal minors, so they extend to (open sets of) complex matrices.
@@ -993,8 +1004,23 @@ It has *large gap `A`* if it has gap `500n³ + A`. The root `e_a − e_b` is pos
 - `κ_λ = |λ|² − |ρ|² = Σ_a (l_a² − (2ρ_a)²)/4`;
 - `dim(λ) = ∏_{l_b<l_a}(λ_a − λ_b)/∏_{i<n} i!`.
 
-The *root cone* of `l` is the set of `β ∈ ℤ^n` with `o·β ≤ 0` for every `o ∈ ℤ^n` such that `l_b < l_a` implies
-`o_a < o_b`.
+For a parameter with a gap, `λ` is regular and lies in `ρ + ℤ^n`, so it is a Harish-Chandra parameter of `G` for
+these positive roots in the sense of AutomorphicFormsOnReductiveGroups §2.4. In these terms `ρ` and `ρ_c` are the
+half-sums of the positive and of the compact positive roots; `Λ = λ + ρ_n − ρ_c`, with `ρ_n = ρ − ρ_c`, is the highest
+weight that AutomorphicFormsOnReductiveGroups §2.4 gives to the lowest compact type of the discrete series of parameter
+`λ`; and `κ_λ` is the scalar by which the Casimir operator `Ω` of 4.2 (a) acts on the Verma module of highest weight
+`λ − ρ`, that is under the infinitesimal character `χ_λ` of AutomorphicFormsOnReductiveGroups §2.2.
+
+The *root cone* of `l` is the set of non-negative integer combinations of the positive roots `e_a − e_b`
+(`l_b < l_a`); after the indices are relabelled so that `l` is decreasing, it is the cone that defines the dominance
+order of RepresentationTheory/ClassicalGroups §3.2. For `l` with distinct entries, as for a parameter with a gap,
+prove the equivalent criterion in which [ShortProof] states it: `β ∈ ℤ^n` lies in the root cone exactly when
+`o·β ≤ 0` for every `o ∈ ℤ^n` such that `l_b < l_a` implies `o_a < o_b`. List the indices as `a_1, …, a_n` with `l`
+decreasing. Adding a constant vector to `o` keeps the condition on `o`, which forces `Σ_a β_a = 0`; then
+`o·β = Σ_{k<n} (o_{a_k} − o_{a_{k+1}})·(β_{a_1} + ⋯ + β_{a_k})`, where the differences `o_{a_k} − o_{a_{k+1}}` are
+arbitrary negative integers, so the condition says that these partial sums are `≥ 0`; they are the coefficients of `β`
+on the simple roots `e_{a_k} − e_{a_{k+1}}`. Both directions are used: the statements below use the root cone, and the
+proofs of [ShortProof] use the criterion.
 
 (d) *Flensted-Jensen's function.* For matrices `a`, `z` put
 `Ξ_l(a, z) = (∫_K m_Λ(ak)·conj m_Λ(k)/m_{−(λ+ρ)}(k*zk) dk)/‖m_Λ‖²_K`.
@@ -1003,10 +1029,17 @@ For `g ∈ G` let `a_g` be its block diagonal part (the entries `g_{ab}` with `�
 compact form `l` with all signs `+1` gives `Λ = λ − ρ`.
 
 (e) *Smooth functions and right derivatives.* A function on `G` is *smooth* if it is the restriction of a smooth
-function on `M_n(ℂ)`. `Y ∈ 𝔲(diag ε)` acts by `(R_Y f)(x) = d/dt f(x exp tY)|_{t=0}`, extended complex-linearly to
-`𝔤𝔩_n(ℂ) = 𝔲 ⊕ i𝔲`. `U(𝔤)c_λ` is the span of the iterated right derivatives of `c_λ`. *Bumps* are smooth compactly
-supported functions on `G`. The *smearing* of a continuous `F` by a bump `α` is `g ↦ ∫ α(y⁻¹)F(gy) dy`; a right
-derivative of it falls on `α`.
+function on `M_n(ℂ)`. Prove the equivalent criterion: `G` is closed in `M_n(ℂ)` (the equation `g*·diag(ε)·g = diag(ε)`
+forces `g` to be invertible) and is a closed subgroup of the open subset `GL_n(ℂ)`, hence an embedded submanifold of
+`M_n(ℂ)` with its structure of Lie group (the closed-subgroup theorem, RepresentationTheory/LieGroups §2.2, Tau Ceti
+`TauCeti.Lie.isEmbeddedLieSubgroup_of_isClosed`), and a function on `G` is smooth in the sense above exactly when it
+is smooth on this Lie group. A restriction is smooth on the submanifold at once; conversely, a smooth function on the
+closed embedded submanifold extends to a smooth function on `M_n(ℂ)`, by extensions in slice charts glued with a
+smooth partition of unity of `M_n(ℂ)`. The second direction is the one that reads a smooth compactly supported
+function on the Lie group `G` as a bump in the sense below. `Y ∈ 𝔲(diag ε)` acts by
+`(R_Y f)(x) = d/dt f(x exp tY)|_{t=0}`, extended complex-linearly to `𝔤𝔩_n(ℂ) = 𝔲 ⊕ i𝔲`. `U(𝔤)c_λ` is the span of
+the iterated right derivatives of `c_λ`. *Bumps* are smooth compactly supported functions on `G`. The *smearing* of a
+continuous `F` by a bump `α` is `g ↦ ∫ α(y⁻¹)F(gy) dy`; a right derivative of it falls on `α`.
 
 (f) *Holomorphic functions of a weight.* Let `Φ` be a finite set, `o` injective, and `u = (u_τ)_{τ∈Φ}` with
 `u_τ ∈ ℤ^n`. A function `F` on `G^Φ` is *holomorphic of weight `u`* (for `o`) if there is `F′` on `M_n(ℂ)^Φ` that is
@@ -1026,7 +1059,7 @@ sign `+1` first and each `u_τ` `K`-dominant for `o`, the component along a high
 section of a homogeneous vector bundle on a product of copies of `G/K`, realised as the positive definite `p`-planes
 in a Grassmannian (9.8 (a), (b)).
 
-*Needs:* 1.1.
+*Needs:* 1.1; RepresentationTheory/LieGroups §2.2 (the closed-subgroup theorem), for the criterion of (e).
 
 [ShortProof], `Lib/DiscreteSeries/FlenstedJensen/Defs` (`New.weightMinors`, `New.HCParam.HasGap`,
 `New.HCParam.HasLargeGap`, `New.paramAddRho`, `New.HCParam.lowestKType`, `New.HCParam.casimirValue`,
@@ -1043,8 +1076,11 @@ in a Grassmannian (9.8 (a), (b)).
 *Method of the formal proof:* Representations of `U(J)` are on normed spaces with an invariant positive form, not on
 Hilbert spaces. `𝔤𝔩_n`-modules are linear maps from matrices to endomorphisms that respect commutators.
 
-(a) A *`𝔤𝔩_n`-module* is a complex vector space `M` with a linear map `X ↦ ρ(X)` from `M_n(ℂ)` to `End(M)` such that
-`ρ(XY − YX) = [ρ(X), ρ(Y)]`. `E_ab` acts by `ρ(E_ab)`. For a relation `r` on indices put
+(a) A *`𝔤𝔩_n`-module* is a module over the Lie algebra `M_n(ℂ)` with the commutator bracket: a complex vector space
+`M` with a linear map `X ↦ ρ(X)` from `M_n(ℂ)` to `End(M)` such that `ρ(XY − YX) = [ρ(X), ρ(Y)]`. In Mathlib this is
+`LieRingModule (Matrix n n ℂ) M` with `LieModule ℂ (Matrix n n ℂ) M`, for the commutator Lie ring
+`LieRing.ofAssociativeRing` and the Lie algebra `LieAlgebra.ofAssociativeAlgebra`, with `ρ(X)v = ⁅X, v⁆`. `E_ab` acts
+by `ρ(E_ab)`. For a relation `r` on indices put
 `Ω_r = Σ_{r(a,b)} E_abE_ba`. Then `Ω = Ω_⊤` is the Casimir operator, and `Ω_K = Ω_{ε_a=ε_b}` that of `𝔨`.
 
 (b) For a parameter `l` and `ν ∈ ℤ^n`, a vector `x` is *`K`-highest of weight `ν`* if `E_aax = ν_ax` for all `a`, and
@@ -1073,7 +1109,11 @@ A `𝔤𝔩_n`-module `M` with a linear `ι : M → X` is the *derivative of `π
 **In standard terms.** A *unitary representation of exponent `A`* in the sense of (e) acts on a normed space that need
 not be complete for `B`, by operators that need not be isometries of its norm; in the literature a unitary
 representation acts on a Hilbert space by unitary operators. Completing `X` for `B` passes from the first to the
-second, with the same derivatives and the same operators `π(f)` (9.1).
+second, with the same derivatives and the same operators `π(f)` (9.1). The completion does not replace `X` here: in
+8.6, and in WeilRepresentationsOnBanachSpacesOfData §7.2, the vectors `π(e_λ)v_P` must lie in the Fock space `𝓕` of
+8.1 (e): that roadmap inserts vectors of `𝓕` into its Banach space of data `𝒮(V)` (its §3.4), on which its theta
+lifts are defined (its §6.4), while on the completion they are only vectors of a Hilbert space; so (f) keeps the
+operators `π(f)` with values in `X`.
 
 *Needs:* 1.1, 4.1.
 
@@ -1778,14 +1818,12 @@ Let `l` have large gap `10n⁵` and `n ≥ 1`, and let `q_ε` be the number of p
 `(−1)^{q_ε}·Σ_{σ∈S_n} ∫_G e_λ(g⁻¹·diag(x∘σ)·g) dg = #{σ : ε∘σ = ε}·conj χ^{U(n)}_{λ−ρ}(diag x)`.
 
 The general theorem is DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3, which also gives (a) once `c_λ` is
-identified with the lowest-`K`-type coefficient of a discrete series and the measures are matched. The shorter proof
-needs only the statement above about one function.
+identified with the lowest-`K`-type coefficient of a discrete series and the measures are matched; 9.5 (b) carries
+this out. The shorter proof needs only the statement above about one function.
 
 **In standard terms.** By 9.3 and 9.5 (a), `deg_λ` is the formal degree `d(π_λ)` of the discrete series `π_λ` for
 `μ^c`, and `e_λ(g) = d(π_λ)·⟨π_λ(g)υ_λ, υ_λ⟩`. So (a) is the formula `d(π_λ) = dim(λ)` for `U(p, q)` and the Haar
-measure `μ^c` (9.5 (b)); DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3 gives the same value for the Haar
-measure normalised by the compact dual, so `μ^c` is that measure and (a) is the case of §8.3 for these parameters
-(9.5). By Harish-Chandra's character formula on the compact Cartan subgroup
+measure `μ^c` (9.5 (b)). By Harish-Chandra's character formula on the compact Cartan subgroup
 (EndoscopicTransferAndUnitaryTraceComparison §2.3 (c)), (b) is equivalent to 9.5 (c): the sum over the permutations
 `σ` of the orbital integrals of `e_λ` at `diag(x∘σ)` is the sum of the values there of the complex conjugate of the
 character of `π_λ`.
@@ -2186,21 +2224,22 @@ permutations `σ` with `ε∘σ = ε`. So `ℋ_λ ≅ π_μ` for such a `μ`, wh
 for the compact positive roots of `l`. By (b) and AutomorphicFormsOnReductiveGroups §2.2, `μ` is a permutation of `λ`,
 so `ν := μ + ρ(μ)`, with `ρ(μ)` the half-sum of the roots positive on `μ`, is the same permutation of `ν′ := λ + ρ`.
 The lowest `K`-type of `π_μ` has highest weight `ν − 2ρ_c` and occurs in `ℋ_λ`, so by (c)
-`β := ν − ν′ = (ν − 2ρ_c) − Λ` lies in the root cone of `l`; the vector `o = −(l + 2ρ)` in the definition of the root
-cone gives `⟨ν′, β⟩ ≥ 0`, and `|ν|² = |ν′|² + 2⟨ν′, β⟩ + |β|²` with `|ν| = |ν′|` gives `β = 0`. The regular vector
-`ν = ν′` lies in the chambers of `μ` and of `λ`, which therefore agree, so `ρ(μ) = ρ` and `μ = λ`. (A second route: a
-large gap implies the gap of (e), so `c_λ` is the coefficient of a unit vector `υ_λ` of `π_λ`, and `π_λ(g)υ_λ ↦ R(g)υ`
-preserves inner products and extends to a unitary `G`-isomorphism, both representations being generated by these
-vectors.) By (c), `V_Λ` occurs once in `ℋ_λ`; a smooth `K`-highest vector of weight `Λ` lies in the `V_Λ`-isotypic
-part, and those of that part form the line `ℂυ` (5.4 (b)). (e) Relabel the indices so that `l` is decreasing; this
-conjugates `G_ε` by a permutation matrix, preserves `μ^c` (1.2 (b)), and carries `c_λ`, `ρ`, `ρ_c` and `Λ` to the
-objects of the relabelled data, which are those of DiscreteSeriesCoefficientsAndAutomorphicMetrics §2.4a. For a
-positive definite `z ∈ G`, `z⁻¹ = diag(ε)·z·diag(ε)` and `det z = 1`, so by Jacobi's identity for complementary minors
-the trailing principal minor of `z` of size `n − i` equals the leading one `Δ_i(z)`, and the function `Φ_λ` of that
-section is `1/m_{−(λ+ρ)}` at these `z`. By 9.2 (a), (b), `m_Λ(k) = ⟨υ_λ, π_λ(k)υ_λ⟩` for `k ∈ K` and
-`‖m_Λ‖²_K = 1/dim V_Λ`, the `Λ`-isotypic subspace being irreducible under `K` by §2.4a (b). Then the identity of §2.4a
-(b) for `u = v = υ_λ` is, up to complex conjugation of both sides, the polar formula 5.3 (b) for `c_λ(k₁·exp X)` with
-`⟨υ_λ, π_λ(k₁·exp X)υ_λ⟩` in place of `c_λ(k₁·exp X)`; and `G = K·exp 𝔭`.
+`β := ν − ν′ = (ν − 2ρ_c) − Λ` lies in the root cone of `l`; as `ν′ = (l + 2ρ)/2` pairs positively with every
+positive root of `l` (4.1 (c)), `⟨ν′, β⟩ ≥ 0`, and `|ν|² = |ν′|² + 2⟨ν′, β⟩ + |β|²` with `|ν| = |ν′|` gives
+`β = 0`. The regular vector `ν = ν′` lies in the chambers of `μ` and of `λ`, which therefore agree, so `ρ(μ) = ρ` and
+`μ = λ`. (A second route: a large gap implies the gap of (e), so `c_λ` is the coefficient of a unit vector `υ_λ` of
+`π_λ`, and `π_λ(g)υ_λ ↦ R(g)υ` preserves inner products and extends to a unitary `G`-isomorphism, both
+representations being generated by these vectors.) By (c), `V_Λ` occurs once in `ℋ_λ`; a smooth `K`-highest vector of
+weight `Λ` lies in the `V_Λ`-isotypic part, and those of that part form the line `ℂυ` (5.4 (b)). (e) Relabel the
+indices so that `l` is decreasing; this conjugates `G_ε` by a permutation matrix, preserves `μ^c` (1.2 (b)), and
+carries `c_λ`, `ρ`, `ρ_c` and `Λ` to the objects of the relabelled data, which are those of
+DiscreteSeriesCoefficientsAndAutomorphicMetrics §2.4a. For a positive definite `z ∈ G`, `z⁻¹ = diag(ε)·z·diag(ε)` and
+`det z = 1`, so by Jacobi's identity for complementary minors the trailing principal minor of `z` of size `n − i`
+equals the leading one `Δ_i(z)`, and the function `Φ_λ` of that section is `1/m_{−(λ+ρ)}` at these `z`. By 9.2 (a),
+(b), `m_Λ(k) = ⟨υ_λ, π_λ(k)υ_λ⟩` for `k ∈ K` and `‖m_Λ‖²_K = 1/dim V_Λ`, the `Λ`-isotypic subspace being
+irreducible under `K` by §2.4a (b). Then the identity of §2.4a (b) for `u = v = υ_λ` is, up to complex conjugation of
+both sides, the polar formula 5.3 (b) for `c_λ(k₁·exp X)` with `⟨υ_λ, π_λ(k₁·exp X)υ_λ⟩` in place of
+`c_λ(k₁·exp X)`; and `G = K·exp 𝔭`.
 
 Let `ε` have `p` signs `+1` and `q` signs `−1`, `n = p + q ≥ 1`, `q₀ = min(p, q)`, `G = G_ε` and `K = K_ε`, with the
 Haar measure `μ^c` (1.2), and let `𝔷` be the centre of `U(𝔤)`, `𝔤 = 𝔤𝔩_n(ℂ)`. For a parameter `l = 2λ` that has a gap
@@ -2287,13 +2326,29 @@ from 6.1 (a) and 9.3 without Godement's theorem.
 
 ### 9.5 The formal degree and the character of `π_λ`
 
-*Origin:* comparison of `deg_λ` and of 7.4 with the formal degree and the character of `π_λ`, the formal degree as in
-Harish-Chandra, *Discrete series for semisimple Lie groups II* (1966), Thm 16, and Knapp (1986), Thm 12.7, on the
-Origin line of 7.4; not part of the formal proof.
+*Origin:* comparison of `deg_λ` and of 7.4 with the formal degree and the character of `π_λ`; (b) is the formula
+for the formal degree of DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3 (Harish-Chandra, *Discrete series for
+semisimple Lie groups II* (1966), Thm 16, and Knapp (1986), Thm 12.7, on the Origin line of 7.4) for these
+parameters; not part of the formal proof.
 
 *Proof route:* (a) Schur orthogonality for the square-integrable irreducible representation `π_λ` (VonNeumannAlgebras
-Layer 9), whose value at `y = y′ = υ_λ` is `∫|c_λ|² = 1/d(π_λ)` by 9.3 (d). (b) 7.4 (a) and 7.1 (b), with 9.2 (b) for
-`U(n)`. (c) By EndoscopicTransferAndUnitaryTraceComparison §2.3 (c), with `q(G) = pq` (`G/K` has real dimension
+Layer 9), whose value at `y = y′ = υ_λ` is `∫|c_λ|² = 1/d(π_λ)` by 9.3 (d). (b) From
+DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3. By (a), `d(π_λ) = deg_λ` for `μ^c`. `μ^c` is the Haar measure
+for which §8.3 states its formula. The compact dual containing `K` is `U(n)`: its Lie algebra is `𝔨 ⊕ i𝔭` for the
+decomposition `𝔲(diag ε) = 𝔨 ⊕ 𝔭` into block diagonal and off-diagonal parts, and `K` is a subgroup of `U(n)`. The
+chart `c_J` of 1.1 (c), `J = diag ε`, has `c_J(0) = 1` and differential `S ↦ JS` at `0`, and the density of `μ^c_J` in
+it is `1/vol U(n)` at `S = 0`. So the invariant volume form of the Haar measure `μ^c_J` (1.2 (c)) is, at the identity,
+the image of `dS/vol U(n)` under `S ↦ JS`; for `J = 1` that of `μ^c_1` is `dS/vol U(n)`. The map `X ↦ X_𝔨 + iX_𝔭`
+sends `JS` to the skew-hermitian matrix with entries `ε_aS_ab` where `ε_a = ε_b` and `iε_aS_ab` where `ε_a ≠ ε_b`: in
+the coordinates of `dS` this is a change of signs and rotations through a right angle, which preserves `dS`. As
+`μ^c_1` is the Haar probability measure of `U(n)` (1.4 (b)), `μ^c_J` corresponds to it under the identification of
+`𝔨 ⊕ 𝔭` with `𝔨 ⊕ i𝔭`, which is the normalisation of §8.3. `G` is connected, its connected real split centre is
+trivial, and the diagonal torus is a compact Cartan subgroup, so §8.3 gives
+`d(π_λ) = ∏_{α>0}|⟨λ, α^∨⟩|/∏_{α>0}⟨ρ, α^∨⟩`. For the positive roots `α = e_a − e_b`, `l_b < l_a`, of 4.1 (c),
+`α^∨ = e_a − e_b` and `⟨λ, α^∨⟩ = λ_a − λ_b > 0`; in the decreasing order of `l` the entries of `ρ` are
+`(n − 1)/2, (n − 3)/2, …, (1 − n)/2`, so `∏_{α>0}⟨ρ, α^∨⟩ = ∏_{i<n} i!` and `d(π_λ) = dim(λ)`. By 7.1 (b), with
+9.2 (b) for `U(n)`, `dim(λ)` is the dimension of the irreducible representation of `U(n)` of highest weight `λ − ρ`.
+(c) By EndoscopicTransferAndUnitaryTraceComparison §2.3 (c), with `q(G) = pq` (`G/K` has real dimension
 `2pq`), `ch π_λ` on the diagonal torus is `(−1)^{pq}` times the alternating sum of the characters `t ↦ t^{λ∘w}` over
 the permutations `w` with `ε∘w = ε`, divided by the Weyl denominator of the positive roots of `l`, which changes sign
 under each transposition of the coordinates. So the sum over `σ ∈ S_n` of `ch π_λ(diag(x∘σ))` is
@@ -2314,11 +2369,7 @@ highest weight `λ − ρ` (9.2 for all signs `+1`);
 `Σ_{σ∈S_n} ∫_G e_λ(g⁻¹·diag(x∘σ)·g) dμ^c(g) = Σ_{σ∈S_n} conj ch π_λ(diag(x∘σ))`, where `ch π_λ` is the character of
 `π_λ`, a function on the regular set (EndoscopicTransferAndUnitaryTraceComparison §2.3 (b)).
 
-DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3 gives `d(π_λ) = dim(λ)` for the Haar measure normalised by the
-compact dual `U(n)`; formal degrees being inversely proportional to Haar measures, (b) shows that `μ^c` is that
-normalisation.
-
-*Needs:* 4.1, 7.1, 7.4, 9.2, 9.3; VonNeumannAlgebras Layer 9 (Lattice modules and discrete series);
+*Needs:* 1.1, 1.2, 1.4, 4.1, 7.1, 7.4, 9.2, 9.3; VonNeumannAlgebras Layer 9 (Lattice modules and discrete series);
 EndoscopicTransferAndUnitaryTraceComparison §2.3 (Harish-Chandra's character theory for real reductive groups);
 DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3 (Formal degree of a discrete series).
 
@@ -2544,6 +2595,11 @@ and 3.7 are stated for it.
 - Characters and dimensions of the Weyl modules of one `GL_n` in characteristic zero,
   `TauCeti.diagramSchurPoly_mul_alternant`, `TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly` and
   `TauCeti.finrank_rationalWeylFDRep`, and Schur orthogonality, `ContRepresentation.schur_orthogonality_self` (7.1).
+- Lie modules over a Lie algebra, `LieRingModule` and `LieModule`, and the Lie algebra of an associative algebra with
+  the commutator bracket, `LieRing.ofAssociativeRing` and `LieAlgebra.ofAssociativeAlgebra` (Mathlib): the
+  `𝔤𝔩_n`-modules of 4.2 (a) are the Lie modules over `Matrix n n ℂ`.
+- The closed-subgroup theorem for a finite-dimensional real Lie group, `TauCeti.Lie.isEmbeddedLieSubgroup_of_isClosed`
+  (Tau Ceti), for the criterion of 4.1 (e).
 
 On Tau Ceti's main branch, later than the revision pinned here:
 
@@ -2565,6 +2621,11 @@ On Tau Ceti's main branch, later than the revision pinned here:
   and lowest compact types: AutomorphicFormsOnReductiveGroups §§2.1, 2.2, 2.4 (used by 9.3).
 - Square-integrable irreducible unitary representations, Schur orthogonality and the formal degree: VonNeumannAlgebras
   Layer 9 (used by 9.3 and 9.5).
+- Harish-Chandra's formula for the formal degree of a discrete series, for the Haar measure normalised by the compact
+  dual: DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3 (used by 9.5 (b)); the lowest-`K`-type coefficient of a
+  discrete series of `U(p, q)` with a gap: DiscreteSeriesCoefficientsAndAutomorphicMetrics §2.4a (b) (used by
+  9.3 (e)).
+- The closed-subgroup theorem: RepresentationTheory/LieGroups §2.2 (used by the criterion of 4.1 (e)).
 - The character of a discrete series on the compact Cartan subgroup: EndoscopicTransferAndUnitaryTraceComparison §2.3
   (used by 9.5).
 - Line bundles on flag manifolds and their sections as equivariant functions, Borel–Weil in degree zero, and the

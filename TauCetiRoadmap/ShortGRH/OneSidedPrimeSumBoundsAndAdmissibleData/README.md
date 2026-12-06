@@ -31,17 +31,19 @@ no L-function of a character modulo `q`, and none of its twist by `χ_K`, vanish
 bound of that size for one `d` makes the zeros of the two families cancel in `Re s > β` (7.4); the criterion 0.2 asks
 only the upper bound, for every prime `d` of a class, and separates the two families. The bookkeeping of Layer 1
 consists of upper-bound predicates named after standard notions: "the colength of `N` in `M` divides `z`" says, over a
-discrete valuation ring, that the length of `M/(M ∩ N)` is at most the valuation of `z`, and, over a valuation domain
+discrete valuation ring, that the length of `M/(M ∩ N)` is at most the valuation of `z`, over a valuation domain
 and for `M` free of finite rank, that `M ∩ N` contains a submodule of `M` whose elementary divisors have product
-dividing `z` (7.3); for the constant family of an algebraic number, "height at most `c`" bounds from above minus the
-mean of the logarithms of the absolute values of its conjugates, a quantity that is at most its Weil height and can be
-negative (7.2); and in the twisted lattice of a lattice on which a rational positive definite form is integral, a
-linearly independent family of rational vectors has index at most `δ` and covolume at most `c` exactly when `δ` is at
-least the logarithm of the index, in the lattice that the family spans, of the sublattice of its vectors that lie in
-the given lattice, and `c` is at least minus twice the Arakelov degree of the lattice that the family spans (7.1). The
-target lattice of 5.1 is a twisted lattice with several twists, for which no lattice of integral target forms is
-defined, and Theorems A, B and C are stated on its predicates. The objects of the route are one way to reach the end
-theorems, and the route's proofs are stated on them.
+dividing `z`, and over a valuation domain and for `M` finitely generated, that `z` lies in the zeroth Fitting ideal of
+`M/(M ∩ N)` (7.3); for the constant family of an algebraic number, "height at most `c`" bounds from above minus the
+mean of the logarithms of the absolute values of its conjugates, a quantity that is the normalised Arakelov degree of
+the fractional ideal that the number generates, is at most its Weil height and can be negative (7.2); and in the twisted
+lattice of a lattice on which a rational positive definite form is integral, a linearly independent family of rational
+vectors has index at most `δ` and covolume at most `c` exactly when `δ` is at least the logarithm of the index, in the
+lattice that the family spans, of the sublattice of its vectors that lie in the given lattice, and `c` is at least
+minus twice the Arakelov degree of the lattice that the family spans (7.1). The target lattice of 5.1 is a twisted
+lattice with several twists, for which no lattice of integral target forms is defined, and Theorems A, B and C are
+stated on its predicates. The objects of the route are one way to reach the end theorems, and the route's proofs are
+stated on them.
 
 The roadmaps of the family that prove the inputs are:
 `DivisibilityOfThetaDerivatives` (divisibility of jets of theta functions of CM lattices, the field and its characters,
@@ -63,8 +65,9 @@ normalised Poincaré maps, states Theorems A and B, and names Theorem C, which D
 states and proves. Layer 6 proves the main inequality and the one-sided bound, and from them the end theorems, which
 GeneralizedRiemannHypothesisFromWindowBounds §§5.1–5.3 state, in all their forms. Layer 7 compares twisted lattices,
 heights of families, colength bounds, the remainders `R_q` and the prime sums with lattices and their Arakelov
-degrees, norms and Weil heights of algebraic numbers, lengths over discrete valuation rings and elementary divisors
-over valuation domains, and Riesz sums and Riesz remainders of Dirichlet characters.
+degrees, norms, Arakelov degrees and Weil heights of algebraic numbers, lengths over discrete valuation rings,
+elementary divisors and Fitting ideals over valuation domains, and Riesz sums and Riesz remainders of Dirichlet
+characters.
 
 ## Conventions and notation
 
@@ -74,7 +77,10 @@ over valuation domains, and Riesz sums and Riesz remainders of Dirichlet charact
 proves it, as `[ShortProof], path (declaration)`, with the path relative to its directory `src/`; the names on that
 line, which begin `New.`, are declarations of [ShortProof] and not names of this roadmap or of its `Suggested.lean`.
 The sections of Layer 7 compare objects of the route with standard ones; [ShortProof] does not state them, so they
-carry `*Proof route:*` in place of the method and have no such last line. Theorems A and B (5.3, 5.4) are stated here
+carry `*Proof route:*` in place of the method and have no such last line. Where a section of Layers 0–6 has a
+`*Proof route*` paragraph after the method line (6.2), that paragraph gives the derivation that this roadmap asks for,
+from earlier sections, other roadmaps and the library, and its `*Needs:*` line cites what that derivation uses; the
+method line records how [ShortProof] proves the statement. Theorems A and B (5.3, 5.4) are stated here
 and proved from the sections named on their `*Needs:*` lines; Theorem C is DeterminantsOfThetaLiftChains §6.3. A
 section of another roadmap of the family is cited by number, `<Roadmap> §k.n`.
 
@@ -128,8 +134,8 @@ For a Dirichlet character `ψ`, `L(s, ψ)` is Mathlib's `DirichletCharacter.LFun
 | `gain_ℓ, err_ℓ, g_ℓ, c_B, c_ss, s𝔭, 𝒮_int` | the divisibility asked at `ℓ`, the allowed error, `⌊gain_ℓ − err_ℓ⌋`, `∏ ℓ^{−g_ℓ}`, the constant of the chain identity, the normalised Poincaré map translated by `s ∈ Ḡ`, the ramified source forms integral at every pair | 5.2 |
 | `‖·‖²_σ` | the squared norm of the conjugate by `σ ∈ Aut(ℂ)` | 1.3, 5.1 |
 | `disc(B), 𝒪_F·y` | the discriminant of a lattice `B ⊂ ℚ^C` (the Gram determinant of a basis for `G`); the `𝒪_F`-module spanned by a family `y` | 7.1 |
-| `habs(z)` | the absolute logarithmic Weil height of an algebraic number `z` | 7.2 |
-| `v_O, len_O` | the normalised valuation of a discrete valuation ring `O`; the length of an `O`-module | 7.3 |
+| `habs(z), deg^_n` | the absolute logarithmic Weil height of an algebraic number `z`; the normalised Arakelov degree of a hermitian line bundle | 7.2 |
+| `v_O, len_O, Fitt₀` | the normalised valuation of a discrete valuation ring `O`; the length of an `O`-module; the zeroth Fitting ideal of a finitely generated module | 7.3 |
 | `ψ°, 𝒢_ψ, 𝒵_χ` | the primitive character that induces `ψ`; the Riesz remainder of `ψ`; the sum over the zeros of the completed L-function of a primitive `χ` | 7.4 |
 
 ## Layer 0: the remainders `R_q` and the one-sided criterion
@@ -218,7 +224,10 @@ and those of the `L(s, ψ·(·/d))` cancel in `Re s > β`, counted with multipli
 application of Landau's theorem (PositivityOfDirichletSeriesWithKernels §6.4 (Meromorphic and one-sided forms)) to the
 transform of `R_{q₀}^{(d)}`, for a prime `d` chosen by ZeroFreeRegionsAndPrimesInShortWindows §3.5: it asks only the
 upper bound, but for every prime `d` of the class, and concludes that no `L(s, ψ)`, `ψ` modulo `q₀`, vanishes at a
-point `ρ ≠ 1` with `Re ρ > β`.
+point `ρ ≠ 1` with `Re ρ > β`. With the weight `Λ(n)` on the class of `1` modulo `q₀` in place of `λ_{q₀}(n)`, the
+transform would have no poles at the zeros of the twisted L-functions, and Landau's theorem would give the conclusion
+from one upper bound, with no choice of `d`; the bound of 6.2 is a bound for `R_{q₀}^{(d)}`, whose weight `λ_{q₀}`
+vanishes at the prime powers `n` with `χ_K(n) = 1`, among them all powers of the primes that split in `K`.
 
 *Needs:* 0.1; RiemannHypothesisStatementsAndConsequences §8.4a (the transform of a Riesz sum and its poles at zeros);
 PositivityOfDirichletSeriesWithKernels §6.4 (Landau's theorem in one-sided form); ZeroFreeRegionsAndPrimesInShortWindows §3.5 (for `β > 1/2`,
@@ -231,10 +240,10 @@ the class has no zero of any `L(s, ξ·(·/d))`, `ξ` modulo `N`, in `β ≤ Re 
 
 ## Layer 1: colength, heights and twisted lattices
 
-This layer is general: no data occur. A twisted lattice is a family of maps `Θ_ξ`, one for each twist `ξ`, out of one
-complex space; integrality at a pair `ι` is read through the twists allowed at its prime, while sizes are read through
-the trivial twist alone. The product formula, in the form of 1.2, turns the three kinds of bounds into the lower bound
-for a covolume of 1.4.
+This layer is general: no data occur in its statements. A twisted lattice is a family of maps `Θ_ξ`, one for each
+twist `ξ`, out of one complex space; integrality at a pair `ι` is read through the twists allowed at its prime, while
+sizes are read through the trivial twist alone. The product formula, in the form of 1.2, turns the three kinds of
+bounds into the lower bound for a covolume of 1.4.
 
 ### 1.1 Colength dividing an element
 
@@ -280,7 +289,8 @@ discrete: over them `𝒪_ι/(z)` has infinite length for every nonzero non-unit
 cannot be stated through a length there. Over a valuation domain, for `M` free of finite rank, `M ⊸_z N` holds exactly
 when there are a basis `Φ′_1, …, Φ′_n` of `M` and `a_1, …, a_n ∈ O` with `a_1⋯a_n | z` and every `a_iΦ′_i` in `N`,
 that is, when `M ∩ N` contains a submodule of `M` whose elementary divisors have product dividing `z` (7.3 (d)); (f)
-is one half of this equivalence for `M = O^ι`.
+is one half of this equivalence for `M = O^ι`. For finitely generated `M`, `M ⊸_z N` gives `z ∈ Fitt₀(M/(M ∩ N))`, the
+zeroth Fitting ideal, over every commutative ring, and over a valuation domain the two are equivalent (7.3 (e)).
 
 *Needs:* Mathlib `Ring.ord_eq_addVal` (over a discrete valuation ring, the length of `O/(z)` is the valuation of
 `z`; [ShortProof] `Lib/General/Algebra/FittingIdealsAndLengths.lean` (`New.relLength`,
@@ -318,7 +328,10 @@ The name is that of [ShortProof]. In the literature the height of an algebraic n
 degree of `z`; here "height at most `c`" is a predicate on families indexed by the pairs, which takes one multiplier
 `H` for all pairs, the largest absolute value of a conjugate of `H` and, at each prime, the largest of the
 `|ι(Hy_ι)|`, and for the constant family of an algebraic number `z` it bounds from above minus the mean of the
-logarithms of the absolute values of the conjugates of `z`, which can be negative (7.2).
+logarithms of the absolute values of the conjugates of `z`, which can be negative (7.2). Negative bounds occur: for the
+family of twists of DeterminantsOfThetaLiftChains §6.2 (a), its (c) bounds the height of `ι ↦ Z(1)/Z(ξ_ι)` by
+`d_T(b + f·a·(log b)⁴ − h_main)`, a negative number by 4.2 (f), 3.3 (a) and `d_T > 0` (5.4), and through 1.4 this
+bound carries the main term of Theorem C; a bound by a Weil height, which is nonnegative, cannot take its place.
 
 - (a) If `y` has height at most `c ≤ c′` and `|ι(y′_ι)| ≤ |ι(y_ι)|` for every `ι`, then `y′` has height at most `c′`;
   multiplying each `y_ι` by a real power `N_ι^{e_ι}` with `e_ι ∈ ℚ` and `N_ι` a positive integer prime to `ℓ(ι)` keeps
@@ -462,7 +475,11 @@ at every pair, `n′ = 0` and a basis `y` of `ℚ^C`, the conclusion, for all `c
 the inequality `disc(ℤ·y ∩ L) ≥ 1` for the lattice `ℤ·y ∩ L`, that is, its Arakelov degree is at most `0`; it is a
 consequence of the integrality of the discriminant of `L` (7.1 (d)). The other terms account for the completion of `y`
 to a basis by vectors of bounded size and denominators, and for reading integrality at `ι` through the twist `ξ_ι`
-while sizes are read through the trivial twist.
+while sizes are read through the trivial twist. In Theorem C (DeterminantsOfThetaLiftChains §6.3) the twist `ξ_ι`
+varies with the pair `ι`, and the family `ι ↦ Z(1)/Z(ξ_ι)` has height at most
+`b_vol = d_T(b + f·a·(log b)⁴ − h_main)` (§6.2 (a), (c) there), a negative number by 4.2 (f), 3.3 (a) and 5.4, which
+carries the main term `d_T·h_main`; with `ξ_ι = 1` at every pair that family is the constant `1`, whose height bounds
+are at least `0` by 1.2 (f), and the inequality has no main term.
 
 *Needs:* 1.2, 1.3.
 
@@ -956,8 +973,10 @@ of `S_ξ`, a form of level `J_m(ξ)` with its character being a form of the smal
 trivial. The target lattice is not defined through a lattice of target forms: a target form is tested for integrality
 at `ι` through its chains of lifts with the `m`-fold twists allowed at `ℓ(ι)`, and measured through the trivial twist;
 the target forms integral at `ι` form an `𝒪_ι`-module, but no lattice of integral target forms, and no index or
-covolume as a number, is defined, and Theorems A, B and C are stated on the predicates of 1.3. For the twisted lattice
-of a lattice, 7.1 states what these predicates are.
+covolume as a number, is defined, and Theorems A, B and C are stated on the predicates of 1.3. Theorem C reads
+integrality at each pair through a twist chosen for that pair, a twist being allowed only at the primes prime to the
+norm of its modulus, and draws its main term from these twists (1.4). For the twisted lattice of a lattice, 7.1 states
+what these predicates are.
 
 *Needs:* 1.3, 3.4; ThetaLiftChainsAndTheSeesawIdentity §§1.1, 2.7, 2.10, 2.15 (from §2.7 the target forms; from §2.15
 the chain `Θ_ξ` of `m` lifts on the target forms, there the lower chain, with its level `J_m(ξ)` and character on
@@ -1113,7 +1132,9 @@ forms `y_1, …, y_n` with `n ≥ (1 − 4/b²)d_T`, of index at most `δ` and c
 ### 6.2 The one-sided bound
 
 *Origin:* particular to this proof: an upper bound for `R_{q₀}` at every large point, with the exponent `−1/2 + ε`,
-from the main inequality at the data of that point and the prime number theorem at the second cut-off.
+from the main inequality at the data of that point and the prime number theorem at the second cut-off; the prime
+number theorem for `R_q` that (b) uses is a consequence of the prime number theorem in arithmetic progressions with an
+error term (ZerosOfLFunctions §8.7).
 
 *Method of the formal proof:* (a) by 4.2 (b), `R_{q₀}(x) = rem/(a·#Φ_b) + R_{q₀}(x₁) − (#Φ_a/#Φ_b)R₁(x₁)`; 6.1 gives
 `rem ≤ f·a·(log b)⁵/m`, and `f = φ(q₀)#Φ_a`, `#Φ_a ≤ #Φ_b log b`. (b) takes the data of 3.7 at `x`, with
@@ -1133,6 +1154,44 @@ holomorphic with `|F(s)| ≤ 8l^{25} + 2 ≤ l^{26}` for `l ≥ 10`: the hypothe
 integers to real `y` by 0.1 (c), `R(y) − R(⌊y⌋) ≤ 26/y` for `y ≥ 2`, and `⌊y⌋^u ≤ 2y^u` for `−1 ≤ u ≤ 0`, applying
 (b) with `min(1/200, ε/7)` in place of `ε`.
 
+*Proof route* (of the prime number theorem for `R_q` that (b) uses, from the prime number theorem in arithmetic
+progressions with an error term): let `B` be a natural number, `d` an odd prime, `q ≥ 1` prime to `d` and
+`R_q = R_q^{(d)}`, and for `r ≥ 1`, `a` prime to `r` and real `t` let `ψ(t; a, r) = Σ_{1≤n≤t, n≡a (mod r)} Λ(n)`.
+Step 1, primes in a class. The ray class group of `ℚ` for the finite modulus `r` and the real place is `(ℤ/r)^×`
+(Tau Ceti `TauCeti.GlobalNumberFields.ratModulusEquivZMod`), the ideal `(n)`, `n ≥ 1` prime to `r`, lying in the
+class of its absolute norm `n` (`TauCeti.GlobalNumberFields.coe_ratModulusEquivZMod_idealClass`); it has `φ(r)`
+elements, and as `(n)` has norm `n` and the weight of ZerosOfLFunctions §8.7 at the ideal `(p^k)` is `log p = Λ(p^k)`,
+the sum *rayClassPsi* of that section for this modulus and the class of `a` is `ψ(t; a, r)`. So ZerosOfLFunctions
+§8.7, at `K = ℚ`, gives `c₀ > 0` and, for these `r` and `a`, a constant `C` with
+`|ψ(t; a, r) − t/φ(r) + E(t)| ≤ C·t·exp(−c₀√log t)` for all large `t`, where the exceptional term `E(t)` is a finite
+sum of multiples of `t^β/β` over exceptional zeros `β < 1`, so that `|E(t)| ≤ C′t^{β₁}` for some `C′` and some
+`β₁ < 1` (that section: for a fixed modulus the exceptional terms are `O(t^β)` with `β < 1`). As
+`t^{β₁} ≤ t·exp(−c₀√log t)` once `(1 − β₁)log t ≥ c₀√log t`, `|ψ(t; a, r) − t/φ(r)| ≤ (C + C′)·t·exp(−c₀√log t)` for
+all large `t`. Step 2, the class of `1` with the twist. For `1 ≤ b < d` let `a_b` be the class modulo `qd` with
+`a_b ≡ 1 (mod q)` and `a_b ≡ b (mod d)`; it exists and is prime to `qd` by the Chinese remainder theorem, `d` not
+dividing `q`. An integer `n ≡ 1 (mod q)` has `χ_K(n) = 0` if `d | n` and `χ_K(n) = (b/d)` if `n ≡ a_b (mod qd)`, so
+by the definition of `λ_q` in 0.1, for real `t ≥ 1`,
+`𝓔_q(t) = Σ_{1≤n≤t} λ_q(n) − t/φ(q) = ψ(t; 1, q) − Σ_{1≤b<d} (b/d)·ψ(t; a_b, qd) − t/φ(q)`. As
+`Σ_{1≤b<d} (b/d) = 0`, Step 1 at the moduli `q` and `qd` gives `C₁` with `|𝓔_q(t)| ≤ C₁·t·exp(−c₀√log t)` for every
+`t ≥ 2`, `|𝓔_q(t)|` being at most a constant times `t` on bounded intervals by 0.1 (a) and Chebyshev's bound (Mathlib
+`Chebyshev.psi_le_const_mul_self`). Step 3, partial summation. Writing `1/n − 1/y = ∫_n^y t^{−2} dt` in the
+definition of 0.1 gives `R_q(y) = ∫_1^y 𝓔_q(t)t^{−2} dt − c_q` for `y ≥ 1`. For real `s > 1`, partial summation, with
+`Σ_{1≤n≤t} λ_q(n) = O(t)`, gives `Σ_{n≥1} λ_q(n)n^{−s} − s/(φ(q)(s − 1)) = s∫_1^∞ 𝓔_q(t)t^{−s−1} dt`. By
+orthogonality (Mathlib `DirichletCharacter.sum_characters_eq`), `λ_q(n) = φ(q)^{−1}Σ_ψ Λ(n)(ψ(n) − ψχ_K(n))` for
+`n ≥ 1`, the sum over the characters `ψ` modulo `q`; on `Re s > 1`, `Σ_{n≥1} Λ(n)ψ(n)n^{−s} = −L′/L(s, ψ)` (Mathlib
+`DirichletCharacter.LSeries_twist_vonMangoldt_eq`, `DirichletCharacter.LFunction_eq_LSeries`), which is
+`−E′_ψ/E_ψ(s)` if `ψ` is not principal and `1/(s − 1) − E′_ψ/E_ψ(s)` if it is; and no `ψχ_K` is principal, as some
+`n ≡ 1 (mod q)` prime to `d` has `χ_K(n) = −1`. So the left side is `G_q(s)`. Each `E_ψ` and each `E_{ψχ_K}` is
+entire and does not vanish at `1` (Mathlib `DirichletCharacter.differentiable_LFunction`,
+`DirichletCharacter.differentiable_LFunctionTrivChar₁`, `DirichletCharacter.LFunction_apply_one_ne_zero`,
+`DirichletCharacter.LFunctionTrivChar₁_apply_one_ne_zero`), so `G_q` is holomorphic at `1`; and by Step 2,
+`|𝓔_q(t)|t^{−2}` is integrable on `[1, ∞)`. Letting `s → 1⁺` through real values, dominated convergence gives
+`G_q(1) = ∫_1^∞ 𝓔_q(t)t^{−2} dt`, a real number, which is therefore `c_q = Re G_q(1)`. Hence
+`R_q(y) = −∫_y^∞ 𝓔_q(t)t^{−2} dt`, and for `y ≥ 2`, substituting `t = e^{w²}`,
+`|R_q(y)| ≤ C₁∫_y^∞ exp(−c₀√log t)t^{−1} dt = (2C₁/c₀²)(1 + c₀√log y)exp(−c₀√log y)`, which is at most
+`(log y)^{−B}` for all large `y`. At `q = q₀` and `q = 1`, prime to `d` by 2.1 (a), (d), this is the prime number
+theorem that (b) uses.
+
 Let `P = (q₀, d)` be parameters and `R_q = R_q^{(d)}`.
 
 - (a) For admissible data: `R_{q₀}(x) ≤ φ(q₀)(log b)⁶/m + |R_{q₀}(x₁)| + log b·|R₁(x₁)|`.
@@ -1143,15 +1202,17 @@ Let `P = (q₀, d)` be parameters and `R_q = R_q^{(d)}`.
 gives the two-sided bound `|R_{q₀}(y)| ≤ C_{q₀}·y^{−1/2}` for every `y ≥ 2`, with `C_{q₀}` depending on `q₀` and `d`,
 which implies (b) and (c). So (b) and (c) are consequences of the end theorems; the route proves them with no
 hypothesis on zeros, and 6.3 derives the end theorems from (c). The prime number theorem for `R_q` at the fixed moduli
-`q = q₀` and `q = 1` that the proof of (b) uses also follows from the Siegel–Walfisz theorem at the moduli `q` and
-`qd`, by orthogonality and partial summation (ZeroFreeRegionsAndPrimesInShortWindows §4.2 (a)); the route does not use
-that theorem.
+`q = q₀` and `q = 1` that the proof of (b) uses follows from the prime number theorem in arithmetic progressions with
+an error term at the fixed moduli `q` and `qd`, by orthogonality and partial summation (the *Proof route* above, as in
+ZeroFreeRegionsAndPrimesInShortWindows §4.2 (a)); [ShortProof] obtains it from the Tauberian theorem with a rate named
+in the method above.
 
-*Needs:* 0.1, 0.2, 2.1, 3.3, 3.7, 4.2, 6.1; ZeroFreeRegionsAndPrimesInShortWindows §2.1 (A Tauberian theorem with a
-rate), for `v ↦ R_q(e^v)` and `F(s) = G_q(s)/s` at `q = q₀` and `q = 1`; ZeroFreeRegionsAndPrimesInShortWindows §1.4
-(A zero-free region with a bound for the logarithmic derivative), (c), for the characters `ψ` modulo `q` and the
-characters `ψχ_K` modulo `qd`; RiemannHypothesisStatementsAndConsequences §8.4a (the transform of a Riesz sum, for the
-value of the constant).
+*Needs:* 0.1, 2.1, 3.3, 3.7, 4.2, 6.1; ZerosOfLFunctions §8.7 (counting in a ray class, at `K = ℚ`); Tau Ceti
+`TauCeti.GlobalNumberFields.ratModulusEquivZMod`, `TauCeti.GlobalNumberFields.coe_ratModulusEquivZMod_idealClass`;
+Mathlib `DirichletCharacter.sum_characters_eq`, `DirichletCharacter.LSeries_twist_vonMangoldt_eq`,
+`DirichletCharacter.LFunction_eq_LSeries`, `DirichletCharacter.differentiable_LFunction`,
+`DirichletCharacter.differentiable_LFunctionTrivChar₁`, `DirichletCharacter.LFunction_apply_one_ne_zero`,
+`DirichletCharacter.LFunctionTrivChar₁_apply_one_ne_zero`, `Chebyshev.psi_le_const_mul_self`.
 
 [ShortProof], `New/Reduction/OneSidedBound` (`New.Data.primeRemainder_le`, `New.eventually_exists_data_scales`,
 `New.eventually_abs_primeRemainder_exp_le`, `New.eventually_primeRemainder_natCast_le`,
@@ -1241,10 +1302,12 @@ are in its terms. In the twisted lattice of a lattice on which a rational positi
 and covolume bound the logarithm of an index from above and the Arakelov degree of a hermitian vector bundle from
 below, and for linearly independent families of rational vectors they are equivalent to these bounds (7.1). For the
 constant family of an algebraic number, "height at most `c`" bounds from above minus the mean of the logarithms of the
-absolute values of its conjugates, which is at most its Weil height (7.2). Over a discrete valuation ring the colength
-predicate is the bound for the length of a quotient, and over a valuation domain, for a free module of finite rank, it
-says that the intersection of the two modules contains a submodule whose elementary divisors have product dividing the
-given element (7.3). For an odd prime `d` that does not divide `q`, the remainder `R_q` is `y^{−1}` times a signed
+absolute values of its conjugates, which is the normalised Arakelov degree of the fractional ideal that the number
+generates and is at most its Weil height (7.2). Over a discrete valuation ring the colength predicate is the bound for
+the length of a quotient, over a valuation domain, for a free module of finite rank, it says that the intersection of
+the two modules contains a submodule whose elementary divisors have product dividing the given element, and over a
+valuation domain, for a finitely generated module, it says that the element lies in the zeroth Fitting ideal of the
+quotient (7.3). For an odd prime `d` that does not divide `q`, the remainder `R_q` is `y^{−1}` times a signed
 mean of Riesz remainders of Dirichlet characters, to which the explicit formula applies, with the bounds that
 zero-free half-planes give, and the prime sums of 4.1 are combinations of Riesz sums of characters (7.4). The target
 lattice of 5.1 is a twisted lattice with several twists, for which no lattice of integral target forms is defined, and
@@ -1336,9 +1399,9 @@ change), §1.3 (The Arakelov degree of a hermitian bundle); Tau Ceti
 
 ### 7.2 Heights of constant families, the norm and the Weil height
 
-*Origin:* this roadmap's own formulation: the predicate of 1.2 for a constant family, compared with the norm and with
-the absolute logarithmic Weil height of an algebraic number through the product formula. [ShortProof] states no such
-comparison.
+*Origin:* this roadmap's own formulation: the predicate of 1.2 for a constant family, compared with the norm, with the
+Arakelov degree of the fractional ideal that the number generates and with the absolute logarithmic Weil height of an
+algebraic number through the product formula. [ShortProof] states no such comparison.
 
 *Proof route:* The formula for `habs(z)` is `Habs(z) = H_{rel,F}(z)^{1/n}` of DiophantineApproximationAndTranscendence
 §0.2 written out, the place of `F` at `𝔮` in Mathlib's product being `|·|_𝔮^{[F_𝔮:ℚ_ℓ]}`. (a) The restriction of `ι`
@@ -1358,7 +1421,10 @@ formula for `z` gives the second form, and `Σ_η log|η(z)| ≤ Σ_η log⁺|η
 coprime positive integers `a`, `b`, take `H = ±1/a`, `α = −log a` and `h_ℓ` the exponent of `ℓ` in `b`; the other
 direction is (c) with `n = 1`. For the paragraph below,
 `−log|N_{F/ℚ}(z)| = Σ_η log|η(z^{−1})| ≤ n·habs(z^{−1}) = n·habs(z)`, the absolute heights of `z` and `z^{−1}` being
-equal (DiophantineApproximationAndTranscendence §0.2, `mahlerMeasure_inv`).
+equal (DiophantineApproximationAndTranscendence §0.2, `mahlerMeasure_inv`). (e) By ArakelovGeometryAndAbelianHeights
+§1.3 the Arakelov degree of a nonzero fractional ideal `𝔞` of `F` with the metrics `|η(x)|` is `−log N(𝔞)`, and
+`N(z𝒪_F) = |N_{F/ℚ}(z)|` (Mathlib `FractionalIdeal.absNorm_span_singleton`); divide by `n`, and apply (c) and, for
+`F = ℚ`, (d).
 
 Let `z ∈ ℂ^×` be algebraic, `F = ℚ(z) ⊂ ℂ` and `n = [F:ℚ]`; `η` runs over the embeddings `F → ℂ`. For a prime `𝔮` of
 `F` over `ℓ`, `|·|_𝔮` is the absolute value of `F` at `𝔮` that extends `|·|_ℓ`. Let `habs(z) = log Habs(z)`, `Habs`
@@ -1374,11 +1440,17 @@ sum over the primes of `F`. The *constant family* `z` is the family with `y_ι =
   `|N_{F/ℚ}(z)| ≥ e^{−nc}`, or equivalently, by the product formula, `n^{−1}Σ_𝔮 [F_𝔮:ℚ_ℓ] log|z|_𝔮 ≤ c`. In particular
   `habs(z) ≥ −c`.
 - (d) For `z ∈ ℚ^×`, the constant family `z` has height at most `c` exactly when `log|z| ≥ −c`.
+- (e) *The Arakelov degree.* `−n^{−1} log|N_{F/ℚ}(z)|` is the normalised Arakelov degree `deg^_n(z𝒪_F)` of the
+  fractional ideal `z𝒪_F` with the metrics `|η(x)|` at the embeddings `η : F → ℂ`, a hermitian line bundle over
+  `Spec 𝒪_F` (ArakelovGeometryAndAbelianHeights §1.1, §1.3). So if the constant family `z` has height at most `c`,
+  then `deg^_n(z𝒪_F) ≤ c`; for `z ∈ ℚ^×` the constant family `z` has height at most `c` exactly when
+  `deg^_n(zℤ) = −log|z|` is at most `c`.
 
-So for a constant family the predicate bounds from above `−n^{−1} log|N_{F/ℚ}(z)|`, which is at most `habs(z)` and can
-be negative; it gives no upper bound for `habs(z)`, the constant family `m`, for an integer `m ≥ 1`, having height at
-most `−log m` while `habs(m) = log m`. 1.2 (f) follows from (c), the largest of the `|σ(z)|` being at least their
-geometric mean. For a family that varies with the pair no standard height is defined.
+So for a constant family the predicate bounds from above `−n^{−1} log|N_{F/ℚ}(z)|`, the normalised Arakelov degree of
+`z𝒪_F` (e), which is at most `habs(z)` and can be negative; it gives no upper bound for `habs(z)`, the constant family
+`m`, for an integer `m ≥ 1`, having height at most `−log m` while `habs(m) = log m`. 1.2 (f) follows from (c), the
+largest of the `|σ(z)|` being at least their geometric mean. For a family that varies with the pair no standard height
+is defined.
 
 **Checks.**
 
@@ -1389,13 +1461,16 @@ geometric mean. For a family that varies with the pair no standard height is def
 *Needs:* 1.2 (its ShortGRH background: a complex number whose images under the pairs at one prime are bounded is
 algebraic, and every embedding of a number field into an algebraically closed field of the cardinality of `ℂ` extends
 to an isomorphism from `ℂ`); DiophantineApproximationAndTranscendence §0.2 (Mahler measure, house and absolute
-height); Mathlib `NumberField.prod_abs_eq_one`, `Algebra.norm_eq_prod_embeddings`.
+height); ArakelovGeometryAndAbelianHeights §1.1 (Hermitian vector bundles over the ring of integers), §1.3 (The
+Arakelov degree of a hermitian bundle); Mathlib `NumberField.prod_abs_eq_one`, `Algebra.norm_eq_prod_embeddings`,
+`FractionalIdeal.absNorm_span_singleton`.
 
 ### 7.3 Colength, elementary divisors and length
 
 *Origin:* this roadmap's own formulation: the predicate of 1.1 compared, over a discrete valuation ring, with the
-length of a quotient module and, over a valuation domain, with the elementary divisors of a submodule of a free module
-of finite rank. [ShortProof] proves the implications 1.1 (f) and 1.1 (g), and states no comparison.
+length of a quotient module, over a valuation domain, with the elementary divisors of a submodule of a free module of
+finite rank, and, for a finitely generated module, with the zeroth Fitting ideal of the quotient. [ShortProof] proves
+the implications 1.1 (f) and 1.1 (g), and states no comparison.
 
 *Proof route:* (a) If `z = 0`, the zero matrix carries every family into `N`, and its determinant divides `0`.
 Otherwise let `Φ_1, …, Φ_n ∈ M` and let `𝒦 ⊂ O^n` be the kernel of the map `O^n → M/(M ∩ N)` sending the `k`-th basis
@@ -1418,7 +1493,19 @@ the vectors `a_iΦ′_i` are the combinations, with the entries of `U₁^{−1}`
 `Σ_k A_{ik}Φ_k ∈ N`, and `det A` is a unit times `a_1⋯a_n`. Conversely, a basis `(Φ′_i)` and elements `a_i` as in (d)
 give the matrix `A = diag(a_1, …, a_n)·U₂`, with `U₂` the matrix of the `Φ′_i` in the basis `(Φ_k)`, which is
 invertible over `O`. For the rings `𝒪_ι`: if `z` is a nonzero non-unit, the ideals `{w ∈ 𝒪_ι : |ι(w)| ≤ t}`, for the
-values `t ∈ ℓ^ℚ` with `|ι(z)| ≤ t < 1`, form an infinite chain of ideals containing `z`.
+values `t ∈ ℓ^ℚ` with `|ι(z)| ≤ t < 1`, form an infinite chain of ideals containing `z`. (e) Let `Φ_1, …, Φ_n`
+generate `M`, and let `𝒦 ⊂ O^n` be the kernel of the surjection `π : O^n → M/(M ∩ N)` sending the `k`-th basis vector
+to the class of `Φ_k`; its elements are the vectors `a` with `Σ_k a_kΦ_k ∈ N`, every such combination lying in `M`.
+By Tau Ceti `TauCeti.fittingIdeal_eq_minorsIdeal_ker`, for `π` and the index `0`, and
+`Submodule.minorsIdeal_eq_span_det`, for the standard basis of `O^n`, `Fitt₀(M/(M ∩ N))` is the ideal generated by the
+determinants of the `n × n` matrices whose rows lie in `𝒦`. If `M ⊸_z N`, the definition of 1.1 applied to
+`Φ_1, …, Φ_n` gives such a matrix whose determinant divides `z`, so `z` lies in that ideal. Conversely, let `O` be a
+valuation domain and `z` an element of that ideal. If `z = 0`, the zero matrix, whose rows lie in `𝒦` and whose
+determinant divides `0`, serves as `A` below. Otherwise `z` is a combination of the determinants of finitely many such
+matrices, and one of these determinants, `det A`, divides the others, as of two elements of `O` one divides the other.
+So `det A | z`, the rows of `A` lie in `𝒦`, and the converse in (d) gives `M ⊸_z N`. For the endomorphism `y`,
+`y(M) + p^nM ⊂ M`, so that `M ∩ (y(M) + p^nM) = y(M) + p^nM`, and the definition of 1.1 is the first statement of (e)
+for `N = y(M) + p^nM` and `z = p^l`.
 
 Let `O`, `V`, `M`, `N ⊂ V` and `z ∈ O` be as in 1.1. In (a)–(c), `O` is a discrete valuation ring with normalised
 valuation `v_O` (`v_O(0) = ∞`), and `len_O` is the length of an `O`-module (Mathlib `Module.length`, with values in
@@ -1434,23 +1521,31 @@ valuation `v_O` (`v_O(0) = ∞`), and `len_O` is the length of an `O`-module (Ma
   domain, the converse holds. If moreover `Φ_1, …, Φ_n` is a basis of `M`, the two conditions are equivalent to: there
   are a basis `Φ′_1, …, Φ′_n` of `M` and `a_1, …, a_n ∈ O` with `a_1⋯a_n | z` and `a_iΦ′_i ∈ N` for every `i`; that
   is, `M ∩ N` contains a submodule of `M` with elementary divisors `a_1, …, a_n` whose product divides `z`.
+- (e) *Fitting ideals.* Let `M` be finitely generated, and write `Fitt₀(Q)` for the zeroth Fitting ideal of a finitely
+  generated `O`-module `Q` (Tau Ceti `TauCeti.fittingIdeal` with the index `0`). For every commutative ring `O`, if
+  `M ⊸_z N` then `z ∈ Fitt₀(M/(M ∩ N))`; if `O` is a valuation domain, the converse holds. So, for `p ∈ O` and real
+  `c`, if an endomorphism `y` of `V` is onto `M` modulo `p^n` up to colength `c`, then `y(M) ⊂ M` and
+  `p^l ∈ Fitt₀(M/(y(M) + p^nM))` for some integer `0 ≤ l ≤ c`; if `O` is a valuation domain, the converse holds.
 
 So over a discrete valuation ring the predicate is the standard bound for a colength, and over a valuation domain, for
 a free module of finite rank, it says that `M ∩ N` contains a submodule of `M` whose elementary divisors have product
-dividing `z`: it sees `N` only through such submodules, and of their elementary divisors only the product. Over the
-valuation rings `𝒪_ι` of the Conventions, whose valuation takes every rational value, `𝒪_ι/(z)` has infinite length
-for every nonzero non-unit `z`, so that no bound by a length is available there; the route states its colength bounds
-over them through the predicate, and (d) is their form on the standard objects.
+dividing `z`: it sees `N` only through such submodules, and of their elementary divisors only the product. For a
+finitely generated module over a valuation domain it says that `z` lies in the zeroth Fitting ideal of `M/(M ∩ N)`,
+and over every commutative ring it implies this (e). Over the valuation rings `𝒪_ι` of the Conventions, whose
+valuation takes every rational value, `𝒪_ι/(z)` has infinite length for every nonzero non-unit `z`, so that no bound
+by a length is available there; the route states its colength bounds over them through the predicate, and (d) and (e)
+are their forms on the standard objects.
 
 **Checks.**
 
 - Over `ℤ_p`, with `M = ℤ_p²` and `N = pℤ_p ⊕ ℤ_p`, `len(M/N) = 1`: `M ⊸_p N` holds, with the matrix `diag(p, 1)` for
-  the family of the two basis vectors, and `M ⊸_1 N` does not.
+  the family of the two basis vectors, and `M ⊸_1 N` does not; `Fitt₀(M/N) = pℤ_p` contains `p` and not `1`.
 - Over a valuation domain `O`, with `M = O`, the basis `1` and `N = zO`: by (d), `M ⊸_w N` holds exactly when `z`
-  divides `w`.
+  divides `w`, and `Fitt₀(O/zO) = zO`, as (e) requires.
 
 *Needs:* 1.1 (with its ShortGRH background: the Smith normal form of a square matrix over a valuation domain); Mathlib
-`Module.length`, `Ring.ord_eq_addVal`; Tau Ceti `Matrix.exists_smith_normal_form_of_isDiscreteValuationRing`.
+`Module.length`, `Ring.ord_eq_addVal`; Tau Ceti `Matrix.exists_smith_normal_form_of_isDiscreteValuationRing`,
+`TauCeti.fittingIdeal`, `TauCeti.fittingIdeal_eq_minorsIdeal_ker`, `Submodule.minorsIdeal_eq_span_det`.
 
 ### 7.4 The remainders `R_q` and the Riesz remainders of Dirichlet characters
 
@@ -1577,10 +1672,10 @@ poles in `Re s > 0`, its size and its explicit formula; Mathlib `DirichletCharac
 - the main inequality, the one-sided bound, the passage to all Dirichlet characters, and the derivation of the end
   theorems from 6.3 by this route (Layer 6);
 - the comparison of these objects with the standard theory (Layer 7): the twisted lattice of an integral lattice with
-  its index, covolume and Arakelov degree, heights of constant families against the norm and the Weil height, colength
-  against length over a discrete valuation ring and against elementary divisors over a valuation domain, and the
-  remainders `R_q` and the prime sums against Riesz sums and Riesz remainders of Dirichlet characters, with the bounds
-  that zero-free half-planes give.
+  its index, covolume and Arakelov degree, heights of constant families against the norm, the Arakelov degree and the
+  Weil height, colength against length over a discrete valuation ring and against elementary divisors and the zeroth
+  Fitting ideal over a valuation domain, and the remainders `R_q` and the prime sums against Riesz sums and Riesz
+  remainders of Dirichlet characters, with the bounds that zero-free half-planes give.
 
 ### Not owned here
 
@@ -1598,14 +1693,17 @@ poles in `Re s > 0`, its size and its explicit formula; Mathlib `DirichletCharac
   (PositivityOfDirichletSeriesWithKernels §6.4), and the equivalences between the forms of the hypothesis, which 6.4
   uses (RiemannHypothesisStatementsAndConsequences §§9.3, 9.4);
 - the analytic number theory of the route: the choice of a prime `d` whose twists have no zero in a box, which 0.2
-  uses, primes `≡ 1` modulo powers of a fixed modulus in logarithmic windows, which 3.7 uses, and the zero-free region
-  with a bound for the logarithmic derivative and the Tauberian theorem with a rate, from which 6.2 draws the prime
-  number theorem for `R_q` (ZeroFreeRegionsAndPrimesInShortWindows §§3.5, 2.2, 1.4, 2.1);
+  uses, and primes `≡ 1` modulo powers of a fixed modulus in logarithmic windows, which 3.7 uses
+  (ZeroFreeRegionsAndPrimesInShortWindows §§3.5, 2.2);
+- the prime number theorem in arithmetic progressions with an error term at a fixed modulus, from which 6.2 derives
+  the prime number theorem for `R_q` (ZerosOfLFunctions §8.7, at `K = ℚ`, with the ray class groups of `ℚ` of Tau
+  Ceti `TauCeti.GlobalNumberFields.ratModulusEquivZMod`);
 - the standard objects of Layer 7: hermitian vector bundles over rings of integers, their determinants and their
   Arakelov degree (ArakelovGeometryAndAbelianHeights §1.1 (Hermitian vector bundles over the ring of integers), §1.2
   (Sums, tensor products, duals, determinants, sub-bundles and base change), §1.3 (The Arakelov degree of a hermitian
   bundle)); the absolute height of an algebraic number (DiophantineApproximationAndTranscendence §0.2 (Mahler measure,
-  house and absolute height)); Riesz sums and the remainder of a primitive Dirichlet character with its transform and
+  house and absolute height)); Fitting ideals of finitely generated modules (Tau Ceti `TauCeti.fittingIdeal`); Riesz
+  sums and the remainder of a primitive Dirichlet character with its transform and
   its explicit formula (RiemannHypothesisStatementsAndConsequences §8.4a (Riesz sums and the explicit formula for the
   Riesz remainder)); and the comparison of algebraic modular forms and their gauge with the standard theory
   (AdelicUnitaryGroupsAndAlgebraicModularForms §8.6), which 5.1 cites.

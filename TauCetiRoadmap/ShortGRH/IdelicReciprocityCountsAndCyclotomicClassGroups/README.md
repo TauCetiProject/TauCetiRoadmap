@@ -77,8 +77,9 @@ roadmap every statement is for general number fields.
 
 **Fields and Galois groups.** `Ω` is one fixed algebraic closure of `ℚ`; every number field `K` is a subfield of `Ω`
 and `G_K = Gal(Ω/K)`, a profinite group. Several statements are made for a profinite group `Γ` that acts on `Ω` with
-open stabilisers as the Galois group of `Ω/K`; both `G_K` and each closed subgroup of `G_K`, over the fixed field of
-that subgroup, are of this kind. A *character* of `Γ` is a continuous homomorphism `χ : Γ → ℚ/ℤ` (`ℚ/ℤ` discrete); it
+open stabilisers as the Galois group of `Ω/K`: by field automorphisms, faithfully, fixing exactly `K` (Mathlib's
+`IsGaloisGroup Γ K Ω`); both `G_K` and each closed subgroup of `G_K`, over the fixed field of that subgroup, are of
+this kind. A *character* of `Γ` is a continuous homomorphism `χ : Γ → ℚ/ℤ` (`ℚ/ℤ` discrete); it
 factors through the topological abelianisation `Γ^ab = Γ/[Γ,Γ]⁻`. `c` is a fixed complex conjugation of `Ω` (an automorphism acting as
 complex conjugation under some embedding `Ω → ℂ`). For a CM field `E`, `E⁺` is its maximal totally real subfield,
 `x ↦ x̄` the conjugation (on `E`, its adeles and its places), `Φ` a CM type, given as one embedding `Φ_w : E → ℂ` for
@@ -103,8 +104,10 @@ lengths are `O`-lengths, not divided by the ramification index. `O(e)`, `(O/ℓ^
 `*Method of the formal proof:*` how the shorter formal proof proves it; `[ShortProof]` names the file (under `src/`)
 and declarations where it does. Where the library already has a result or a theory that a section transfers, the
 section says which declaration to build on. Sections cite the other roadmaps of this family by name, with the result
-in words where a section number is not fixed. Layer 11 has no counterpart in the formal proof: each of its sections
-gives a `*Proof route:*` from the sections it cites.
+in words where a section number is not fixed. Where a section of Layers 1–10 has a `*Proof route:*` paragraph after
+the method line (5.2, 9.1), that paragraph gives the derivation that this roadmap asks for, from earlier sections,
+other roadmaps and the library; the method line records how [ShortProof] proves the statement. Layer 11 has no
+counterpart in the formal proof: each of its sections gives a `*Proof route:*` from the sections it cites.
 
 ### Table of symbols
 
@@ -120,7 +123,7 @@ gives a `*Proof route:*` from the sections it cites.
 | `E, E⁺, Φ, x̄, g^c` | CM field, real subfield, CM type, conjugation, `cgc` | Conventions |
 | `χ_N, χ_ℓ` | cyclotomic characters modulo `N` and `ℓ`-adic | Conventions |
 | `Art_A` | local Artin map `K_v^× → D_A^ab` at a place `A` above `v` (uniformisers to geometric Frobenius) | 2.1 |
-| `Art_K` | global Artin map on finite ideles `𝔸_{K,f}^× → G_K^ab` | 2.2 |
+| `Art_K` | global Artin map `𝔸_{K,f}^× → G_K^ab` on finite ideles (the library's map, inverted) | 2.2 |
 | `Z(P), A_v` | Selmer cocycles allowed to ramify at `P`, allowed local cocycles | 3.1, 4.5 |
 | `γ_A` | a tame generator of inertia at `A` | 1.4 |
 | split places, `FrobeniiDetectRoots` | auxiliary primes split for `U`, with Frobenius elements in `U` | 4.1 |
@@ -200,7 +203,7 @@ conjugation, that `στ` is a Frobenius for `qq′` when `σ` is one for `q` and
 that `Γ` maps to itself; of the converse and of the transport along other equivariant maps §2.1 states only cases: the
 `f`-th power relative to an intermediate field, restriction to a finite Galois layer, and the local embedding.
 
-*Needs:* ArithmeticGaloisRepresentations §2.1 (absolute-value places); Mathlib
+*Needs:* ArithmeticGaloisRepresentations §2.1 (absolute-value places); Mathlib `IsGaloisGroup`,
 `InfiniteGalois.fixedField_fixingSubgroup`, `InfiniteGalois.fixingSubgroup_fixedField` (infinite Galois correspondence),
 `ValuationSubring`, `AbsoluteValue`.
 
@@ -486,8 +489,8 @@ group of `K`. Its restriction to each finite layer is the Artin map of that laye
 the only homomorphism with this property (`eq_absoluteArtinMap_of_forall_abelianizationRestrict`), its image is dense
 (`denseRange_absoluteArtinMap`) and its kernel is the intersection of the norm subgroups
 (`absoluteArtinMap_eq_zero_iff`). MordellLawrenceVenkatesh §1.8 states the same map on `𝔸_K^×` as a target,
-continuous and with the local Artin maps as its components, in the arithmetic normalisation. With the library, `Art_K`
-is this map on the ideles with archimedean components `1`, read in `G_K^ab` through a `K`-isomorphism of the separable
+continuous and with the local Artin maps as its components, in the arithmetic normalisation. `Art_K` is defined below
+as this map on the ideles with archimedean components `1`, read in `G_K^ab` through a `K`-isomorphism of the separable
 closure with `Ω` (two such differ by an inner automorphism, which is trivial on `G_K^ab`), and composed with
 inversion. Its local components are those of 2.1 by `globalArtinMap_local` in each finite layer, and the reciprocity
 law (b) comes from `globalArtinMap_principal` with the archimedean symbols of ClassFieldTheory §10.1 (`infiniteArtinAt`,
@@ -497,8 +500,13 @@ For the first statement of (c), Tau Ceti's main branch, later than the revision 
 compatibility of the finite layers (`TauCeti.ClassFieldTheory.globalArtinMap_ideleClassNormMap`), which gives it in the
 limit; the transport along endomorphisms of `Ω` is not stated there.
 
-Let `K` be a number field and `Art_K : 𝔸_{K,f}^× → G_K^ab` the homomorphism with `χ(Art_K(a)) = ∑_v χ(Art_v(a_v))` for
-every character `χ` of `G_K` (2.1 (d); the sum is finite). Prove:
+Let `K` be a number field and `r_K : 𝔸_K^× → G_K^ab` the absolute global Artin map of the library in the arithmetic
+normalisation, trivial on `K^×`, the limit of the maps of ClassFieldTheory §11.1 (Tau Ceti
+`TauCeti.ClassFieldTheory.ClassFormation.absoluteArtinMap` at `TauCeti.ClassFieldTheory.globalClassFormation K`, read
+on `C_K` through `TauCeti.ClassFieldTheory.globalGroundEquiv K`, on `𝔸_K^×` through the quotient map and in `G_K^ab`
+as above). Use `Art_K : 𝔸_{K,f}^× → G_K^ab`, `Art_K(a) = r_K(a′)^{−1}` with `a′` the idele with finite part `a` and
+archimedean components `1`. Prove the presentation `χ(Art_K(a)) = ∑_v χ(Art_v(a_v))` for every character `χ` of `G_K`
+(2.1 (d); the sum is finite); it is a theorem about this map, not the definition of a second one. Prove also:
 
 (a) `Art_K` is continuous, surjective, and `Art_K(ι_v(x)) = Art_v(x)`.
 
@@ -523,17 +531,16 @@ other finite place `v` either `χ(Art_v(x)) = 0`, or `χ` is unramified at `v` a
 group vanishes on the complex conjugations, on `D_A` for the places above `S` and on `I_A` for the places above the
 places outside `S`, then `z = 0`.
 
-**In standard terms.** Let `r_K : 𝔸_K^× → G_K^ab` be the Artin map of global class field theory in the arithmetic
-normalisation, trivial on `K^×` (ClassFieldTheory §11.1, in the absolute form named above). For a finite idele `a`,
-`Art_K(a) = r_K(a′)^{−1}`, where `a′` is the idele with finite part `a` and archimedean components `1`; (b) is the
-triviality of `r_K` on `K^×` read through the archimedean symbols (ClassFieldTheory §10.1), (a) and (c)–(e) are
-statements about `r_K` on these ideles, and (f) follows from (a), (b) and (d).
+**In standard terms.** `Art_K` is the Artin map `r_K` of global class field theory on the ideles with archimedean
+components `1`, composed with inversion; (b) is the triviality of `r_K` on `K^×` read through the archimedean symbols
+(ClassFieldTheory §10.1), (a) and (c)–(e) are statements about `r_K` on these ideles, and (f) follows from (a), (b)
+and (d).
 
 *Needs:* 1.3, 1.5, 2.1; ClassFieldTheory §§10.1, 11.1 (Brauer sequence, global Artin reciprocity); Tau Ceti
-`TauCeti.ClassFieldTheory.ClassFormation.absoluteArtinMap` at `TauCeti.ClassFieldTheory.globalClassFormation` (the
-absolute global Artin map `C_K → G_K^ab`); MordellLawrenceVenkatesh §1.8 (the same map on `𝔸_K^×`, continuous, with the
-local Artin maps as components); on Tau Ceti's main branch `TauCeti.ClassFieldTheory.globalArtinMap_ideleClassNormMap`
-(norm compatibility, for (c)).
+`TauCeti.ClassFieldTheory.ClassFormation.absoluteArtinMap` at `TauCeti.ClassFieldTheory.globalClassFormation`, with
+`TauCeti.ClassFieldTheory.globalGroundEquiv` (the absolute global Artin map `C_K → G_K^ab`); MordellLawrenceVenkatesh
+§1.8 (the same map on `𝔸_K^×`, continuous, with the local Artin maps as components); on Tau Ceti's main branch
+`TauCeti.ClassFieldTheory.globalArtinMap_ideleClassNormMap` (norm compatibility, for (c)).
 
 [ShortProof], `Lib/ClassField/Global/ArtinMap` (`New.abelianLift_artinMap_eq_finprod`, `New.continuous_artinMap`,
 `New.artinMap_locIdele`, `New.artinMap_map_adeleNorm`, `New.IsPlaceOver.range_abelianLift_comp_artinAt`,
@@ -618,13 +625,19 @@ linearly independent over `F` (Dedekind), so some `F`-combination of these sums,
 Hilbert 90, `Ω` with the action twisted by the cocycle has a nonzero invariant vector `x` by the first statement, and
 the cocycle is the coboundary of `x⁻¹`.
 
-Let a group `G` act on a field `F` by automorphisms, `j : Γ → G` a homomorphism, `U ⊂ G` a subgroup of finite index that
-is the fixer of its own fixed field `F^U`, and `τ` a representation of `Γ` on an `F`-vector space `V` that is
+Let a group `G` act on a field `F` by automorphisms, `j : Γ → G` a homomorphism, `U ⊂ G` a subgroup of finite index
+that is the fixer of its own fixed field `F^U`, and `τ` a representation of `Γ` on an `F`-vector space `V` that is
 semilinear along `j`: `τ(g)(a x) = (j(g)a)·τ(g)x`. Then every `y ∈ V` fixed by all `g` with `j(g) ∈ U` lies in the
-`F`-span of the vectors fixed by all of `Γ`. In particular (Hilbert 90) every continuous 1-cocycle of a profinite group
-acting on `Ω` as the Galois group of `Ω/K`, with values in `Ω^×`, is a coboundary.
+`F`-span of the vectors fixed by all of `Γ`. In particular (Hilbert 90) every continuous 1-cocycle of a profinite
+group acting on `Ω` as the Galois group of `Ω/K`, with values in `Ω^×`, is a coboundary. This last statement is the
+library's Hilbert 90 for `Gal(Ω/K)` (`TauCeti.isMulCoboundary₁_of_isMulCocycle₁_of_isLocallyConstant`;
+ProfiniteCohomology §9.5), carried to `Γ` by the map `Γ → Gal(Ω/K)` of 1.1, which is an isomorphism of topological
+groups: it is continuous by 1.1 (5), onto because its image is a closed subgroup with fixed field `K` (the
+correspondence of 1.1 (5) for `Gal(Ω/K)`), injective because the action is faithful, and `Γ` is compact; a continuous
+cocycle into the discrete group `Ω^×` is locally constant.
 
-*Needs:* 1.1.
+*Needs:* 1.1; ProfiniteCohomology §9.5 (Hilbert 90, in two steps); Tau Ceti
+`TauCeti.isMulCoboundary₁_of_isMulCocycle₁_of_isLocallyConstant`.
 
 [ShortProof], `Lib/ClassField/GaloisCohomology/KummerCyclicClasses` (`New.Period.mem_span_fixed`, `New.hilbert90_unitsRep`)
 
@@ -742,8 +755,11 @@ formula, the restrictions to `U` of the dual Selmer cocycles being relations.
 Let `K` be a number field, `m, N ≥ 1`, `U` an open normal subgroup of `G_K`, `I ⊂ G_K` a set and `ι` a finite index set.
 
 1. The *places above `N` and infinity* are the places `B` of `Ω` with `N ∈ 𝔪_B`, together with the infinite places of
-   `Ω`; `G_K` permutes them. The *`N`-units* of `Ω` are the `x ∈ Ω^×` that are units at every place `B` with `N ∉ 𝔪_B`;
-   `E_N(U)` is the group of `N`-units fixed by `U`, with its action of `G_K/U`.
+   `Ω`; `G_K` permutes them. `E_N(U)` is the group `𝒪_L[1/N]^×` of `S`-units of the fixed field `L` of `U`, for `S` the
+   set of primes of `L` dividing `N` (Mathlib `Set.unit`, `S.unit L`), with its action of `G_K/U`. The *`N`-units* of
+   `Ω` are the `x ∈ Ω^×` that are units at every place `B` with `N ∉ 𝔪_B`, and `E_N(U)` is the group of `N`-units fixed
+   by `U`, an element of `L^×` being a unit at the places of `Ω` not above `N` exactly when it is one at the primes of
+   `L` not dividing `N` (1.2 (a)).
 2. *Split places* `s` for `(m, N, I, U, ι)`: `U` fixes `μ_m` and `m | N`; distinct finite places `v_i` (`i ∈ ι`) not dividing
    `N`, places `A_i` of `Ω` above them and arithmetic Frobenius elements `φ_i ∈ U` at `A_i`; `I` is the union of the
    inertia groups above the places not dividing `N` other than the `v_i`; inertia above every place not dividing `N`
@@ -757,11 +773,13 @@ Let `K` be a number field, `m, N ≥ 1`, `U` an open normal subgroup of `G_K`, `
    for `X` nonempty `z` is a cocycle. `V` has *few cocycles with exponent `k`* if `0 < #Triv_{X,I}(V) ≤ #V^k`. Here `X` is
    the set of places above `N` and infinity.
 5. A finite `R[G]`-module `V` *satisfies `(n, U, z, a)`* if it is killed by `n`, `U` acts trivially on it, and `ρ(z) − a`
-   is injective on `V`. `V` is *Higman-projective* over `G/U` if it satisfies Higman's criterion of
+   is injective on `V`. `V` is *Higman-projective* over `G/U` if it satisfies the trace condition of
    AuxiliaryAlgebraAndAnalysisForThetaLifts §1.2 for `Δ = G/U`: some additive `τ : V → V` has `∑ gτg⁻¹ = 1`, the sum over
-   representatives of `G/U`.
+   representatives of `G/U`. For `V` killed by a prime `ℓ` this is, by the equivalent criterion there, projectivity
+   over `𝔽_ℓ[G/U]`; the statements of this layer use the trace condition itself.
 
-*Needs:* 1.1, 1.4, 1.5; AuxiliaryAlgebraAndAnalysisForThetaLifts §1.2 (Higman's criterion).
+*Needs:* 1.1, 1.2, 1.4, 1.5; AuxiliaryAlgebraAndAnalysisForThetaLifts §1.2 (the trace condition); Mathlib `Set.unit`
+(`S`-units).
 
 [ShortProof], `Lib/ClassField/GreenbergWiles/SelmerLevels` (`New.PlaceAboveLevel`, `New.IsLargeLevel.sUnits`,
 `New.IsLargeLevel.fixedSUnits`, `New.IsLargeLevel.SplitPlaces`, `New.IsLargeLevel.SplitPlaces.FrobeniiDetectRoots`,
@@ -776,10 +794,10 @@ field of an open normal subgroup, with linearly independent equivariant logarith
 count of equivariant maps to projective modules.
 
 *Method of the formal proof:* (a) is the `S`-unit theorem, with the logarithms at the places above `N` and infinity
-grouped by `Q`-orbits. (b) compares two lattices with an action of `Δ`, `A` modulo torsion and the permutation
-lattice on `Z`. For `V` satisfying Higman's criterion, the number of equivariant maps from a lattice to `V` is fixed by
-the characteristic polynomial of an integral matrix built from the action on the lattice and the map `τ` of the
-criterion (4.1 (5)); the forms `Λ_z` identify the two lattices after tensoring with `ℝ`, so the two polynomials agree.
+grouped by `Q`-orbits. (b) compares two lattices with an action of `Δ`, `A` modulo torsion and the permutation lattice
+on `Z`. For `V` satisfying the trace condition, the number of equivariant maps from a lattice to `V` is fixed by the
+characteristic polynomial of an integral matrix built from the action on the lattice and the map `τ` of the trace
+condition (4.1 (5)); the forms `Λ_z` identify the two lattices after tensoring with `ℝ`, so the two polynomials agree.
 
 (a) Let `Q` be an open normal subgroup of `G_K` and `X` the set of `Q`-orbits of places of `Ω` above `N` and infinity.
 Then `E_N(Q)` is finitely generated; there are additive maps `Λ_x : E_N(Q) × ℤ → ℝ`, `x ∈ X`, permuted by `G_K/Q` (acting
@@ -845,7 +863,8 @@ bounds every such `W`, and (a) gives equality for the Higman-projective ones; em
 module and using the last statement of 4.3, trivialised cocycles lift along exact sequences over that subgroup, and
 corestriction carries the lifting to `G_K`. Only then, over `G_K`, is `#Triv(W)/#W^{#ι+1}` multiplicative in exact
 sequences (4.3); it is `1` on Higman-projective modules by (a), hence `1` throughout by
-AuxiliaryAlgebraAndAnalysisForThetaLifts §1.2. A filtration of `V` by modules killed by `l` gives the bound.
+AuxiliaryAlgebraAndAnalysisForThetaLifts §1.2 in its form with the trace condition, applied for `Δ = G_K/U`. A
+filtration of `V` by modules killed by `l` gives the bound.
 
 Let `K` be a number field, `N ≥ 1` and `l` a prime.
 
@@ -865,10 +884,10 @@ the dual Selmer conditions `F_ι^⊥` are: no condition at the places above `N`,
 elsewhere. In (b), and in the second statement of (a), the element `z` fixes no nonzero vector of `V^*`, and the
 conclusion is equivalent to the vanishing of the dual Selmer group `H¹_{F_ι^⊥}(K, V^*)`; the route proves this
 vanishing, in the form of the count: in (b) from the central element and the Frobenius elements that detect roots, and
-in (a) from Higman's criterion and the hypothesis on the roots fixed by the `φ_i`.
+in (a) from the trace condition and the hypothesis on the roots fixed by the `φ_i`.
 
 *Needs:* 4.1, 4.2, 4.3; AuxiliaryAlgebraAndAnalysisForThetaLifts §1.2 (multiplicative functions trivial on the
-modules that satisfy Higman's criterion); Mathlib `Sylow.nonempty`, `Sylow.not_dvd_index` (on the finite quotient
+modules that satisfy the trace condition); Mathlib `Sylow.nonempty`, `Sylow.not_dvd_index` (on the finite quotient
 `G_K/U`).
 
 [ShortProof], `Lib/ClassField/GreenbergWiles/CocycleCounts` (`New.IsLargeLevel.SplitPlaces.card_trivialised_of_isHigmanProjective`,
@@ -969,11 +988,14 @@ The Selmer bounds use local Tate duality only as one divisibility, for groups of
 perfect duality modulo `ℓ^m`. Crystalline representations, their cocycles, Hodge–Tate jumps and the linear Frobenius
 are those of CrystallineRepresentationsAndKisinModules §3.1, with the crystalline predicate imported from
 PadicPeriodRings §4.3 and the auxiliary `B_max` criterion proved equivalent by
-CrystallineRepresentationsAndKisinModules §7.2(g). The predicate uses the comparison map and needs neither
+CrystallineRepresentationsAndKisinModules §3.1 (a). The predicate uses the comparison map and needs neither
 finite `ℚ_p`-dimension nor a chosen coefficient field. The hypothesis along a filter in 5.1 (2) uses
 `MaxAdmissibleAlong` of CrystallineRepresentationsAndKisinModules §3.1; its specializations to all elements
-and to elements near `1` are compared with crystalline and potentially crystalline representations in §7.2. 11.2 derives
-5.2 (a)–(d) from local Tate duality, the local Euler characteristic and the dimensions and orthogonality of the Bloch–Kato conditions.
+and to elements near `1` are compared with crystalline and potentially crystalline representations in §§3.1 and 3.5 of
+that roadmap. 5.2 proves (b) and (d) from local Tate duality and the local Euler characteristic for finite modules, (a)
+from the rank of the crystalline cocycles and (c) from (a) and (b); 11.2 derives these statements again from the
+dimensions and the orthogonality of the Bloch–Kato conditions, which also make the crystalline cocycles modulo `ℓ^m`
+exact annihilators of each other.
 
 ### 5.1 Classes of Galois lattices, cup-orthogonality and the dual defect
 
@@ -999,7 +1021,7 @@ character.
    class is potentially crystalline: the finite `O`-basis needs only finitely many periods fixed near `1` to express
    its vectors, all fixed by the inverse image of one `G_L`. Their `O`-multiples are fixed by the same subgroup and
    span, since the `O`-action commutes with the group action. Apply the comparison criterion of
-   CrystallineRepresentationsAndKisinModules §7.2 (g) over `L`; this uses finite generation over `O`, without
+   CrystallineRepresentationsAndKisinModules §3.1 (a) over `L`; this uses finite generation over `O`, without
    requiring `O[1/p]` to be a field.
 3. A *pairing* of `Y` and `L` modulo `p^m` is an `O`-linear `ψ : Y ⊗ L → O(1)` with `gψ − ψ = p^m c(g)` for a crystalline
    cocycle `c` of the Tate dual of `Y ⊗ L`, together with a `ℤ_p`-linear `f : O → ℤ_p`; it gives `Y × L → ℤ/p^m`. The
@@ -1019,9 +1041,9 @@ are cup-orthogonal.
 
 **In standard terms.** Let `Γ` be a topological group with an open embedding into `G_{ℚ_p}`, and `K` the fixed field
 of its image. For a potentially crystalline lattice `Y`, such as a lattice in a class, the action of `Γ` is
-continuous, and CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory; its 7.2 (d),
-(e) and 7.5) identifies the crystalline cocycles of `Y` with the continuous cocycles whose classes lie in the
-Bloch–Kato group `H¹_f(K, Y)` (11.2). The reduction modulo `p^m` of a pairing of (3) is an equivariant pairing
+continuous, and CrystallineRepresentationsAndKisinModules §3.5 (f), (g) with §4.1 (e), (f) identifies the
+crystalline cocycles of `Y` with the continuous cocycles whose classes lie in the Bloch–Kato group
+`H¹_f(K, Y)` (11.2). The reduction modulo `p^m` of a pairing of (3) is an equivariant pairing
 `Y/p^m × L/p^m → μ_{p^m}`, and by 11.2 (a) the cup product under it of two continuous cocycles is a 2-coboundary
 exactly when the cup product of their classes in `H²(K, μ_{p^m}) ≅ ℤ/p^m` vanishes. So, for `L` potentially
 crystalline, a crystalline cocycle of `L` lies in `L^{⊥𝒬}` exactly when, for every `m`, every `Y ∈ 𝒬` and every
@@ -1039,8 +1061,10 @@ frames, jumps, admissibility, linear Frobenius).
 
 ### 5.2 Local duality for crystalline cocycles
 
-*Origin:* adapted from local Tate duality (Serre (1997); Milne (2006)): here one divisibility, for groups of crystalline
-cocycles modulo `ℓ^m` of potentially crystalline lattices in perfect duality, with the sizes of the cocycle groups.
+*Origin:* adapted from local Tate duality (Serre (1997); Milne (2006)): here one divisibility, for groups of
+crystalline cocycles modulo `ℓ^m` of potentially crystalline lattices in perfect duality, with the sizes of the
+cocycle groups; (b) and (d) are consequences of local Tate duality and the local Euler characteristic for finite
+modules (ClassFieldTheory §5.1).
 
 *Method of the formal proof:* (a) adds the rank formula of CrystallineRepresentationsAndKisinModules §4.2 for `L` and
 for `L′`, whose jumps correspond under `u ↦ −u − 1` (§3.4 (e)). (b) and (c) rest on (d), a count of cocycles: when
@@ -1051,6 +1075,52 @@ library's perfect duality pairing and Euler characteristic formula (`TauCeti.Cla
 `TauCeti.ClassFieldTheory.eulerCharacteristic_mixed`), transferred by 1.3, also give the inequality (d). On Tau Ceti's
 main branch, later than the revision pinned here: `TauCeti.ClassFieldTheory.natCard_H1_eq_mul` (the Euler
 characteristic formula for the cohomology of a finite discrete module).
+
+*Proof route* (of (b) and (d) from local Tate duality and the local Euler characteristic for finite modules; of (a)
+from the rank of the crystalline cocycles; of (c) from (a) and (b)): let `K` be the fixed field of the image of `Γ`,
+so that `Γ ≅ G_K` and `[K : ℚ_ℓ] = n`, and `V̄ = L/ℓ^m L` (written `V` in (b) and (c)), of order `ℓ^{md}`. The
+coboundaries of `L` are crystalline cocycles, and a crystalline cocycle takes its values in `ℓ^m L` near `1`
+(CrystallineRepresentationsAndKisinModules §4.1 (a), (d)); so `Γ` acts on `V̄` through a finite quotient, and `V̄` is
+a finite discrete `G_K`-module; likewise for `L′`. The reduction of `b` and a primitive `ℓ^m`-th root of unity `ζ`,
+through `k ↦ ζ^k`, identify `V̄′ = L′/ℓ^m L′` with `V̄^* = Hom(V̄, μ_{ℓ^m})`.
+(1) *Cup products and the local pairing.* For finite discrete `Γ`-modules `X`, `Y` killed by `ℓ^m`, an equivariant
+bilinear map `β : X × Y → μ_{ℓ^m}` and continuous cocycles `x : Γ → X`, `y : Γ → Y`, the cochain
+`(g, h) ↦ β(x(g), g·y(h))` is a 2-cocycle with values in `μ_{ℓ^m}`. It is a coboundary with values in `ℚ̄_ℓ^×` exactly
+when it is one with values in `μ_{ℓ^m}`, as `H²(K, μ_{ℓ^m}) → H²(K, ℚ̄_ℓ^×)` is injective by the Kummer sequence and
+Hilbert 90 (`H¹(K, ℚ̄_ℓ^×) = 0`, 2.4); and `H²(K, μ_{ℓ^m}) ≅ ℤ/ℓ^m` (ClassFieldTheory §5.1). For `X = V̄^*`, `Y = V̄`
+and evaluation, the class of this cochain is the local Tate pairing of the classes of `x` and `y`
+(`TauCeti.ClassFieldTheory.tateDualityPairing`: the evaluation cup product followed by an identification of
+`H²(K, μ_{ℓ^m})` with `ℤ/ℓ^m`), which is perfect in complementary degrees
+(`TauCeti.ClassFieldTheory.tateDualityPairing_perfect`, `K` being a nonarchimedean local field in which `ℓ^m` is
+invertible). Exchanging the factors changes the class by a sign (ProfiniteCohomology §8.3), and in (c) the cup product
+through `b` of a lift depends only on its reduction. The cup products of (d), with values in `Ω^×`, are read in the
+same way, Hilbert 90 for `Ω` (2.4) making `H²(Γ, μ_n) → H²(Γ, Ω^×)` injective.
+For (a): by CrystallineRepresentationsAndKisinModules §4.2 (a), `Z_f(L)` is finitely generated over `ℤ_ℓ`, and it is
+torsion-free as a group of maps to `L`; so it is free of rank `d + n·#{u ∈ J : u < 0}`, `J` the multiset of the `d`
+jumps of `L` over `ℤ_ℓ` (§4.1 (b) there). By §3.4 (e) there, with `c = 1`, the jumps of `L′` are the `−u − 1`, `u ∈ J`,
+and `−u − 1 < 0` exactly when `u ≥ 0`; so the ranks of `Z_f(L)` and `Z_f(L′)` add up to `2d + nd`, and `[Z_f(T) : ℓ^m
+Z_f(T)] = ℓ^{m·rank Z_f(T)}` for `T = L, L′`.
+For (b): let `Ȳ` be the image of `Y` in `H¹(K, V̄^*)`. By (1), `Y^⊥` is the preimage in the continuous cocycles `Γ → V̄`
+of the annihilator of `Ȳ` under the local Tate pairing, so `#Y^⊥ = #B¹(Γ, V̄)·#H¹(K, V̄)/#Ȳ`, while `#Y ≤ #Ȳ·#B¹(Γ,
+V̄^*)`. With `#B¹(Γ, N) = #N/#H⁰(K, N)`, `#H²(K, V̄) = #H⁰(K, V̄^*)` (perfectness in degrees `0` and `2`) and the Euler
+characteristic `#H¹(K, V̄) = #H⁰(K, V̄)·#H²(K, V̄)·ℓ^{n·md}` (`TauCeti.ClassFieldTheory.eulerCharacteristic_mixed`),
+this gives `#Y^⊥·#Y ≤ #V̄·#V̄^*·ℓ^{mdn} = ℓ^{md(2+n)}`, and all these orders are powers of `ℓ`.
+For (c): let `H_f = H ∩ Z_f(L′)` and `Y_H` the group of the reductions modulo `ℓ^m` of its elements, continuous cocycles
+of `V̄′ = V̄^*` (§4.1 (d) there). By the hypothesis and (1), `S + q(Z_f(L)) ⊂ Y_H^⊥`. By §4.1 (d) there, `c ↦ q∘c` has
+kernel `ℓ^m Z_f(L)`, so `#q(Z_f(L)) = [Z_f(L) : ℓ^m Z_f(L)]`, and likewise `#Y_H = [H_f + ℓ^m Z_f(L′) : ℓ^m Z_f(L′)]`.
+By (b) and (a), `#Y_H^⊥·#Y_H` divides `[Z_f(L) : ℓ^m Z_f(L)]·[Z_f(L′) : ℓ^m Z_f(L′)]`; hence `[S : S ∩ q(Z_f(L))] = [S +
+q(Z_f(L)) : q(Z_f(L))]` divides `#Y_H^⊥/#q(Z_f(L))`, which divides `[Z_f(L′) : H_f + ℓ^m Z_f(L′)]`, a divisor of
+`[Z_f(L′) : H_f]` when that index is finite; when it is infinite, (c) asserts nothing, an infinite index being read as
+`0`.
+For (d): let `Γ = Gal(Ω/k)`. `k` is henselian, as `Γ` fixes `A`; so `Ω ∩ k̂ = k`, by Krasner's lemma `Ω·k̂` is an
+algebraic closure of `k̂`, and restriction is an isomorphism of topological groups from `Gal(Ω·k̂/k̂)` onto `Γ`, under
+which the continuous cocycles with values in `M` and in `Hom(M, Ω^×)` and their cup products correspond. `k̂` is finite
+over `ℚ_p`, `p` the residue characteristic, and the count of (b), with `M` in place of `V̄`, gives `#X·#W ≤ #B¹(Γ,
+Hom(M, Ω^×))·#B¹(Γ, M)·#H¹(k̂, M) = #M²·p^{[k̂ : ℚ_p]·v_p(#M)}`; the last factor is `#M^d` if `p = l`, as then `#(𝒪/l) =
+l^{[k̂ : ℚ_l]}`, and it is `1` if `p ≠ l`, as then `d = 0`. The two counts at the end of (d) follow from the Euler
+characteristic of `μ_n`, with `#H⁰ = #μ_n(k)` and `#H² = n`, and from Kummer theory for `Ω/k` (Hilbert 90, 2.4), `H¹(Γ,
+μ_n) ≅ k^×/k^{×n}`: `#(k^×/k^{×n}) = #μ_n(k)·n·#(𝒪/n)`, and the continuous cocycles `Γ → Ω^×` killed by `n`, which take
+their values in `μ_n`, number `#H¹(Γ, μ_n)·n/#μ_n(k) = n²·#(𝒪/n)`.
 
 Let `ℓ` be a prime, `Γ` a topological group with an open embedding into `G_{ℚ_ℓ}`, of index `n` (so `Γ` is the absolute
 Galois group of a finite extension of `ℚ_ℓ` of degree `n`), `O` as in the Conventions, `L`, `L′` potentially crystalline
@@ -1083,8 +1153,11 @@ exact annihilators of each other, (c) is one divisibility that this implies, (a)
 without the hypothesis on `Q`. Here *local duality for crystalline cocycles* names these consequences; local Tate
 duality itself is the perfectness of the cup-product pairing.
 
-*Needs:* 1.3, 5.1; CrystallineRepresentationsAndKisinModules §§3.4, 4.1, 4.2 (jump duality, reduction, rank formula);
-ClassFieldTheory §5.1 (local duality, for (d)).
+*Needs:* 1.3, 2.4, 5.1; CrystallineRepresentationsAndKisinModules §§3.4, 4.1, 4.2 (jump duality; coboundaries,
+reduction modulo `p^m` and its kernel; rank formula); ClassFieldTheory §5.1 (local duality, the local Euler
+characteristic, `H²(K, μ_n) ≅ ℤ/n`); ProfiniteCohomology §8.3 (Graded commutativity), §9.5 (Hilbert 90, in two steps),
+§9.6 (The Kummer sequence and isomorphism); Tau Ceti `TauCeti.ClassFieldTheory.tateDualityPairing`,
+`TauCeti.ClassFieldTheory.tateDualityPairing_perfect`, `TauCeti.ClassFieldTheory.eulerCharacteristic_mixed`.
 
 [ShortProof], `Lib/ClassField/LocalDuality/CrystallineDuality` (`New.Selmer.exists_perfect_pairing`,
 `New.Period.IsPotentiallyCrystalline.index_mul_index_dual`, `New.Period.IsCupOrthogonal`,
@@ -1280,8 +1353,10 @@ which is onto the norm-one ideles with kernel the ideles fixed by conjugation; o
 most two on those ideles is used.
 
 Let `υ` be a fixed splitting character of `E` (7.2). For a character `ν` of `[U(1)]` and `k ∈ ℤ`, let
-`ν_k(y) = ν(y/ȳ)·υ(y)^{−k}`. A Hecke character `χ` is *splitting of rank `k`* if it agrees with `υ^k` on the ideles fixed by
-conjugation.
+`ν_k(y) = ν(y/ȳ)·υ(y)^{−k}`. A Hecke character `χ` is *splitting of rank `k`* if its restriction to the ideles fixed by
+conjugation, the ideles of `E⁺`, is `η^k`, `η` the quadratic idele character of `E/E⁺` (7.2): the condition of Harris,
+Kudla and Sweet. As `υ = η` on those ideles (7.2 (b)), `χ` is splitting of rank `k` exactly when it agrees with `υ^k`
+there; (b) and (c) use this form.
 
 (a) A unitary Hecke character is a base change `y ↦ ν(y/ȳ)` if and only if it is trivial on the ideles fixed by
 conjugation.
@@ -1481,15 +1556,21 @@ the finite ideles determined at `S` and equal on the unit ideles to an indicator
 of the divisor map of 1.5 (a), and the Dirichlet series that results is identified with `L^S(s, ψ)` by the last
 statement of 8.1 (a).
 
-Let `ψ` be a character of the finite ideles of `K` with open kernel and `ψ(x)∏_w (Φ_w(x)/|Φ_w(x)|)^{n_w} = 1` on `K^×`, for
-integers `n_w`, where `Φ_w : K → ℂ` is a chosen embedding inducing the infinite place `w` (a Hecke character *of type
-`n`*); `|ψ| = 1`. Let `μ` be a Haar measure on the finite ideles, `V ∋ 1` open,
-`S` a set of places, and `f` a function on the finite ideles that vanishes unless `x` is integral outside `S` and a unit at
-`S`, with `f(u)ψ(u) = 1_V(u)` on the unit ideles, and whose value on integral ideles depends only on the components at
-`S`. Then `μ(Ô^× ∩ V) ≠ 0`, and for real `s > 1` the function `f(x)ψ(x)|x|^s` is integrable with integral
-`L^S(s, ψ)·μ(Ô^× ∩ V)`.
+For integers `n_w`, one for each infinite place `w`, with `Φ_w : K → ℂ` a chosen embedding inducing `w`, a *Hecke
+character of type `n`* is the restriction `ψ` to the finite ideles of a unitary Hecke character of `K` (Tau Ceti
+`TauCeti.GlobalNumberFields.HeckeCharacter`, of absolute value `1`) whose component at each infinite place `w` is
+`x_w ↦ (Φ_w(x_w)/|Φ_w(x_w)|)^{n_w}`, `Φ_w` read on `K_w`. Prove the presentation: these restrictions are exactly the
+characters `ψ` of the finite ideles with open kernel and `ψ(x)∏_w (Φ_w(x)/|Φ_w(x)|)^{n_w} = 1` on `K^×` (the extension
+is `ψ(x_f)·∏_w (Φ_w(x_w)/|Φ_w(x_w)|)^{n_w}`, and a continuous homomorphism from the compact open subgroup `Ô_K^×` to
+the circle has open kernel); such a `ψ` has `|ψ| = 1`, as `|ψ|` is trivial on `K^×` and on the open kernel, which
+together generate a subgroup of finite index (1.5 (c)). The proofs here use this form. Let `ψ` be a Hecke character of
+type `n`, `μ` a Haar measure on the finite ideles, `V ∋ 1` open, `S` a set of places, and `f` a function on the finite
+ideles that vanishes unless `x` is integral outside `S` and a unit at `S`, with `f(u)ψ(u) = 1_V(u)` on the unit
+ideles, and whose value on integral ideles depends only on the components at `S`. Then `μ(Ô^× ∩ V) ≠ 0`, and for real
+`s > 1` the function `f(x)ψ(x)|x|^s` is integrable with integral `L^S(s, ψ)·μ(Ô^× ∩ V)`.
 
-*Needs:* 1.5, 8.1.
+*Needs:* 1.5, 8.1; Tau Ceti `TauCeti.GlobalNumberFields.HeckeCharacter` (Hecke characters as continuous characters of
+the idele class group).
 
 [ShortProof], `Lib/ClassField/HeckeL/ContinuationAtOne` (`New.IsHeckeOfType.integral_mul_finIdeleAbs_rpow_eq_eulerProd_mul`,
 `New.IsHeckeOfType.tate_integral`, `New.IsHeckeOfType.norm_eq_one`, `New.IsHeckeOfType.norm_heckeCoeff_le`,
@@ -1603,6 +1684,12 @@ forms of weight `κ` fixed by the integral elements congruent to `1` modulo one 
 dimension, which the Hecke operators at the split places away from `v` keep and which is spanned by their eigenforms
 (AdelicUnitaryGroupsAndAlgebraicModularForms §6.3 (d)); any one of them will do.
 
+*Proof route* (of the first statement of (a)): the character `x ↦ ι(θ(x))·∏_τ (ι∘τ)_𝔸(x)^{n_τ}` of the finite ideles is
+continuous (`θ` has open kernel and each `(ι∘τ)_𝔸` is a continuous ring homomorphism, 1.2 (e)) and trivial on `K^×`,
+since `ι(θ(x))·∏_τ ι(τ(x))^{n_τ} = ι(θ(x)·∏_τ τ(x)^{n_τ}) = 1` by 7.5. By 2.3 (c) it is `μ∘Art_K` for a continuous
+`μ : G_K → ℚ̄_ℓ^×`, unique because `Art_K` is onto (2.2 (a)); put `r_θ = μ`. The character attached to a product is the
+product of the characters, so `θ ↦ r_θ` is a homomorphism.
+
 Let `K` be a totally complex number field, `ℓ` a prime and `ι : ℂ ≅ ℚ̄_ℓ` fixed.
 
 (a) *Existence.* There is a homomorphism `θ ↦ r_θ` from the algebraic Hecke characters of `K` (7.5) to the continuous
@@ -1615,10 +1702,16 @@ For a CM field `L ⊃ K`, the avatar of `θ∘N_{L/K}` is the restriction of `r_
 (b) For `E` a CM field containing a primitive `5040`-th root of unity, every split place `w` of `E` and every weight,
 there is an eigenform of that weight on the definite unitary group of rank one, spherical at `w`.
 
-AutomorphicGaloisRepresentationsPartII, Layer AG2.0 (the `l`-adic character of an algebraic Hecke character), gives,
-for every number field, the character of the first statement of (a) with its local components away from `ℓ` and its
-Hodge–Tate numbers; it states neither the restriction to `G_L` in (a) nor potential crystallinity and the action of
-inertia and Frobenius on the periods above `ℓ`.
+**In standard terms.** AutomorphicGaloisRepresentationsPartII, Layer AG2.0 (the `l`-adic character of an algebraic
+Hecke character), gives, for every number field, the character of the first statement of (a) with its local
+components away from `ℓ` and its Hodge–Tate numbers; it states neither the restriction to `G_L` in (a) nor potential
+crystallinity and the action of inertia and Frobenius on the periods above `ℓ`. `r_θ` is the character
+`r_{ℓ,ι⁻¹}(χ_θ)` of AG2.0 for `χ_θ(x) = θ(x_f)·∏_τ τ(x_∞)^{n_τ}` (`x_f` the finite part of the idele `x`, `τ(x_∞)` the
+image under `τ` of its component at the infinite place of `τ`), whose exponents are `a_τ = −n_τ`, with `ι⁻¹ : ℚ̄_ℓ ≅ ℂ`
+in place of the `ι` of AG2.0. The Artin map of AG2.0 sends uniformisers to geometric Frobenius elements; it is the
+arithmetic map `r_K` of 2.2 composed with inversion, the two agreeing, modulo every open subgroup of `G_K^ab`, on an
+open subgroup of the ideles and at the uniformisers of almost all places, hence everywhere by weak approximation; so
+it is `Art_K` on the ideles with archimedean components `1`.
 
 The local behaviour of `r_θ` at every finite place, those above `ℓ` included (for the crystalline case, after Conrad,
 *Lifting global representations with local properties*, App. B), is stated for CM fields containing a primitive
@@ -1922,8 +2015,10 @@ and odd `ℓ`, 11.3 (b) and (c) make the theorem a bound by `v_O(X)` for the len
 one integer at every prime is the route's own: it is not derived here from a standard theorem, and no comparison of
 `v_O(X)` with generalised Bernoulli numbers is stated.
 
-BernoulliBoundsForClassGroupEigenspaces §10.1 (b) and UniformWildKernelBounds §7.3 (a) bound minus parts of
-Tate–Shafarevich groups for odd primes only; the route uses this bound at every prime.
+BernoulliBoundsForClassGroupEigenspaces §10.1 (b) bounds the minus parts of the twisted Tate–Shafarevich groups at the
+odd primes not dividing `[E : ℚ]`, and UniformWildKernelBounds §7.3 (a) at the odd primes; the bound here holds at
+every prime, `2` and the divisors of `[E : ℚ]` included, and for cocycles, and CongruencesOfTwistedThetaLifts §§4.1,
+4.4 and 6.1 use it at every prime.
 
 *Needs:* 10.1, 10.2, 10.5, 10.6.
 
@@ -1940,7 +2035,7 @@ Bloch–Kato conditions (Layer 5), and modules of odd cocycles where it has clas
 Tate–Shafarevich groups (Layer 10). The standard theory is the reference. This layer states, for each statement of the
 route that records less, the standard theorem that implies it (11.1, 11.2), and the identification where the objects
 agree (11.1 (a), (f), 11.3). For "crystalline" and the crystalline cocycles `Z_f(T)` it uses
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory). The comparison of Selmer
+CrystallineRepresentationsAndKisinModules §§3.1, 3.5 and 4.1. The comparison of Selmer
 modules of cocycles in general with Selmer groups of classes is GaloisRepresentationsOfUnitaryEigenforms Layer 10
 (Comparison with the standard theory), its 10.7; 11.3 treats the odd modules and the components directly, oddness not
 being a local condition.
@@ -2099,11 +2194,11 @@ Let `ℓ`, `Γ`, `n`, `O`, `L`, `L′`, `b`, `m` and `q` be as in 5.2, `V̄ = L/
 `H¹_f(K, V) = ker(H¹(K, V) → H¹(K, B_cris ⊗ V))` be the Bloch–Kato group, `H¹_f(K, L)` its preimage in `H¹(K, L)`, and
 `A ⊂ H¹(K, V̄)` the image of `H¹_f(K, L)`; define `H¹_f(K, L′)` and `A′ ⊂ H¹(K, V̄′)` in the same way. The actions of
 `Γ` on `L` and on `L′` are continuous, as every potentially crystalline action on a finite free `ℤ_ℓ`-module is
-(CrystallineRepresentationsAndKisinModules §7.2 (e)). So `V` and `V′` are continuous representations of `G_K`, and
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory) applies to them through its
-7.2 (d): `V` and `V′` are potentially crystalline in Fontaine's sense (7.2 (c) there), hence de Rham (7.3 (d) there),
-and `Z_f(L)` is the group of continuous cocycles `Γ → L` whose class lies in `H¹_f(K, L)`, the map `c ↦ [c]` carrying
-it onto `H¹_f(K, L)` with kernel the coboundaries (7.5 (a), (b) there), and likewise for `L′`. Prove:
+(CrystallineRepresentationsAndKisinModules §3.5 (g)). So `V` and `V′` are continuous representations of `G_K`, and
+CrystallineRepresentationsAndKisinModules §§3.4, 3.5 and 4.1 apply to them through its 3.5 (f): `V` and `V′` are
+potentially crystalline in Fontaine's sense (3.5 (e) there), hence de Rham (3.4 (j) there), and `Z_f(L)` is the
+group of continuous cocycles `Γ → L` whose class lies in `H¹_f(K, L)`, the map `c ↦ [c]` carrying it onto
+`H¹_f(K, L)` with kernel the coboundaries (4.1 (e), (f) there), and likewise for `L′`. Prove:
 
 (a) *Cup products and the local pairing.* Let `X`, `Y` be finite discrete `Γ`-modules killed by `ℓ^m` and
 `β : X × Y → μ_{ℓ^m}` a bilinear map with `β(gx, gy) = g·β(x, y)`. For continuous cocycles `x : Γ → X` and
@@ -2130,9 +2225,10 @@ infinite index being read as `0`, which every integer divides.
 5.2 records less than (b): its (c) is one divisibility between indices, and it does not say that the reductions modulo
 `ℓ^m` of `Z_f(L)` and `Z_f(L′)` are exact annihilators of each other.
 
-*Needs:* 1.3, 2.4, 5.1, 5.2; CrystallineRepresentationsAndKisinModules §§4.1, 4.2 (reduction modulo `p^m`; finite
-generation of `Z_f`) and Layer 7 (Comparison with the standard theory), its 7.2, 7.3 and 7.5; PadicHodgeRegulators
-§1.5 (Dimensions of the Bloch–Kato subspaces), §1.6 (Local duality of the Bloch–Kato conditions);
+*Needs:* 1.3, 2.4, 5.1, 5.2; CrystallineRepresentationsAndKisinModules §§3.4, 3.5, 4.1, 4.2 (de Rham representations
+and jumps; crystalline representations and groups acting through `j`; `Z_f` against `H¹_f` and reduction modulo
+`p^m`; finite generation of `Z_f`); PadicHodgeRegulators §1.5 (Dimensions of the Bloch–Kato subspaces),
+§1.6 (Local duality of the Bloch–Kato conditions);
 ArithmeticGaloisDuality §R02.1.2 (Continuous cochains into inverse limits), §R02.1.3 (Lattices, rational and torsion
 coefficients), §R02.4.2 (The local terms: the local Tate pairing), §D7.7.2 (Compatibility of the local pairings for
 `T`, `V`, `W` and `W_M`); ClassFieldTheory §5.1 (local duality, the local Euler characteristic, `H²(K, μ_n) ≅ ℤ/n`);
@@ -2255,7 +2351,7 @@ and components).
   `TauCeti.ClassFieldTheory.geometricArtinMap`, `TauCeti.ClassFieldTheory.localSymbol_kummerClass_eq_zero_of_mem_unitFiltration`;
   read at places of `Ω` in 2.1, and at the places of `E⁺` that do not split in `E` in 7.2.
 - Local Tate duality and the Euler characteristic for finite modules: `TauCeti.ClassFieldTheory.tateDualityPairing_perfect`,
-  `TauCeti.ClassFieldTheory.eulerCharacteristic_mixed`; they give 5.2 (d) through 1.3.
+  `TauCeti.ClassFieldTheory.eulerCharacteristic_mixed`; they give 5.2 (b) and (d).
 - Frobenius, inertia and unramified characters of complete local fields: `TauCeti.inertiaSubgroup`,
   `TauCeti.exists_isArithFrobeniusLift`, `TauCeti.maximalUnramifiedGaloisGroupEquivZHat`; through 1.3 they give 1.4 (a)–(b).
 - Valuations of Gauss sums over every finite field: `TauCeti.stickelberger_congruence`,
@@ -2279,9 +2375,9 @@ the norm of idele classes from an intermediate field; for 2.2 (c)).
   of residue degree above one having density zero (`TauCeti.hasDirichletDensity_higherDegreePrimes`). Used in 4.5, 4.6,
   6.1 and 10.5.
 - Corestriction, Shapiro's lemma, cup products in low degrees, Hilbert 90 and Kummer theory for profinite groups:
-  ProfiniteCohomology Layers 6–9. Used through class field theory, and directly in 11.1 and 11.2 (graded commutativity
-  and the compatibility of cup products with connecting maps, §§8.3, 8.5; Hilbert 90 and the Kummer sequence, §§9.5,
-  9.6).
+  ProfiniteCohomology Layers 6–9. Used through class field theory, and directly in 2.4, 5.2, 11.1 and 11.2
+  (graded commutativity and the compatibility of cup products with connecting maps, §§8.3, 8.5; Hilbert 90 and the
+  Kummer sequence, §§9.5, 9.6).
 - The inflation–restriction sequence: ProfiniteCohomology §5.4 (Inflation-restriction). Used in 11.3.
 - Cohomology with lattice coefficients and the compatibility of the local pairings with the reduction of coefficients:
   ArithmeticGaloisDuality §R02.1.2 (Continuous cochains into inverse limits), §R02.1.3 (Lattices, rational and torsion
