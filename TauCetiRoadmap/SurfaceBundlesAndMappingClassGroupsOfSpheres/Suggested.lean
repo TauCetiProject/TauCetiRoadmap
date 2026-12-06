@@ -1,15 +1,7 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.GroupTheory.FreeGroup.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.Topology.Instances.AddCircle.Defs
-import Mathlib.Topology.FiberBundle.Basic
-import Mathlib.Topology.Homotopy.HomotopyGroup
+import Mathlib
 import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 import TauCeti.Topology.MappingTorus.Basic
-import TauCeti.Topology.Homotopy.Isotopy.Basic
 import TauCeti.Topology.Circle.MatrixAction
-import TauCeti.Topology.Circle.TorusHomotopy
 
 /-!
 # Surface bundles and mapping class groups of spheres: target signatures
@@ -22,12 +14,11 @@ when it states the same things.
 
 Stated here:
 
-* the isotopy classification of torus homeomorphisms, on Tau Ceti's linear homeomorphisms
-  `Matrix.GeneralLinearGroup.torusHomeomorph` of `Circle × Circle` (README §4.1, a restatement of
-  GeometricTopology §5.2 in the notation here);
 * the torus bundle `torusBundle A`, Tau Ceti's topological mapping torus of `A.torusHomeomorph`,
-  its fundamental group `ℤ² ⋊_A ℤ` (`torusBundleFundamentalGroup`, README §4.3), the theorem that
-  every torus bundle over the circle is one of them (`exists_homeomorph_torusBundle`, README §4.4)
+  its fundamental group `ℤ² ⋊_A ℤ` (`nonempty_mulEquiv_fundamentalGroup_torusBundle`, README §4.3),
+  the theorem that every fibre bundle over the circle, with any fibre, is a mapping torus
+  (`exists_homeomorph_mappingTorus`, README §5.3) and its torus case with a linear monodromy
+  (`exists_homeomorph_torusBundle`, README §4.4)
   and their classification up to homeomorphism by conjugacy of `A` or `A⁻¹` in `GL₂(ℤ)`
   (`nonempty_homeomorph_torusBundle_iff`, README §4.4);
 * the triviality of every fibre bundle over `[0, 1]`, for an arbitrary fibre
@@ -35,13 +26,20 @@ Stated here:
 * the short exact sequence of fundamental groups of a fibre bundle with path-connected fibre over a
   base with `π₂ = 0` (`fundamentalGroup_fiberBundle_exact`, README §5.4);
 * the action of the half twists on the free group in the convention of README §2.2
-  (`halfTwistHom`), the braid relations, faithfulness and the image (README §2.3).
+  (`halfTwistHom`), the braid relations, and the calibration of that convention against
+  GeometricTopology §4.2.8's Artin representation: faithfulness and the image (README §2.3).
 
-The mapping class groups of marked discs and spheres (README Layers 1 to 3) need a mapping class
-group of surfaces with boundary and marked points, and the monodromy of README Layers 5 and 6
-takes values in the isotopy classes `π₀G` of a structure group, built from `Homeomorph.Isotopy` of
-an open Mathlib pull request; neither has a Lean carrier at the pins, and the theorems about them
-are stated in the README only.
+The isotopy classification of torus homeomorphisms (every self-homeomorphism of `S¹ × S¹` is
+isotopic to `Matrix.GeneralLinearGroup.torusHomeomorph` of exactly one matrix) is
+GeometricTopology §5.2's, which README §4.1 uses, and is not stated here.
+
+The mapping class groups of marked and holed discs and spheres (README Layers 1 to 3) need a
+mapping class group of surfaces with boundary and marked points, and the monodromy of README
+Layers 5 and 6 takes values in the group `π₀G` of `G`-isotopy classes of a structure group (for
+`G = F ≃ₜ F`, SurfaceGroupCharacterVarieties §2.1's `Mod^±(F)`); none of these has a Lean carrier
+at the pins, so the theorems about monodromy and mapping classes are stated in the README only.
+The existence half of the classification over the circle needs no `π₀G` and is stated for every
+fibre.
 -/
 
 namespace TauCetiRoadmap.SurfaceBundlesAndMappingClassGroupsOfSpheres
@@ -50,14 +48,6 @@ open Matrix
 
 /-- The torus `S¹ × S¹`, the carrier of Tau Ceti's linear torus homeomorphisms. -/
 abbrev Torus : Type := Circle × Circle
-
-/-- Every self-homeomorphism of the torus is isotopic to the linear homeomorphism of exactly one
-matrix in `GL₂(ℤ)` (README §4.1, restating GeometricTopology §5.2; the uniqueness is Tau Ceti's
-`Homeomorph.existsUnique_homotopic_torusHomeomorph`). -/
-theorem existsUnique_isotopic_torusHomeomorph (f : Torus ≃ₜ Torus) :
-    ∃! A : GL (Fin 2) ℤ,
-      TauCeti.Isotopic (f : C(Torus, Torus)) (A.torusHomeomorph : C(Torus, Torus)) :=
-  sorry
 
 /-- The torus bundle over the circle attached to `A`, as Tau Ceti's mapping torus (which
 identifies `(φ x, t + 1)` with `(x, t)`) of the linear homeomorphism of `A`. In the transport
@@ -78,10 +68,20 @@ noncomputable def torusBundleGroupAction (A : GL (Fin 2) ℤ) :
 /-- The fundamental group of the torus bundle of `A` is `ℤ² ⋊ ℤ` with the generator acting by
 `A`. In `torusBundle A` the lift of the positive loop of the circle acts on the fibre group by
 `A⁻¹` (README §4.3); replacing that lift by its inverse gives the form stated here. -/
-theorem torusBundleFundamentalGroup (A : GL (Fin 2) ℤ) (x : torusBundle A) :
+theorem nonempty_mulEquiv_fundamentalGroup_torusBundle (A : GL (Fin 2) ℤ) (x : torusBundle A) :
     Nonempty (FundamentalGroup (torusBundle A) x ≃*
       SemidirectProduct (Multiplicative (Fin 2 → ℤ)) (Multiplicative ℤ)
         (torusBundleGroupAction A)) :=
+  sorry
+
+/-- Every fibre bundle over the circle, with an arbitrary fibre `F`, is homeomorphic over the
+circle to Tau Ceti's mapping torus of some self-homeomorphism of `F` (README §5.3, for the
+structure group `F ≃ₜ F`). -/
+theorem exists_homeomorph_mappingTorus {F : Type*} [TopologicalSpace F]
+    (E : UnitAddCircle → Type*) [TopologicalSpace (Bundle.TotalSpace F E)]
+    [∀ b, TopologicalSpace (E b)] [FiberBundle F E] :
+    ∃ (φ : F ≃ₜ F) (h : Bundle.TotalSpace F E ≃ₜ TauCeti.MappingTorus φ),
+      ∀ x, TauCeti.MappingTorus.proj φ (h x) = x.proj :=
   sorry
 
 /-- Every fibre bundle over the circle with fibre the torus is homeomorphic, over the circle, to
@@ -143,7 +143,10 @@ theorem exists_braidGroup_hom_halfTwistHom (n : ℕ) :
 
 /-- The half-twist representation is faithful, and its image consists of the automorphisms fixing
 the boundary word `x_{n−1} ⋯ x_0` and sending every generator to a conjugate of a generator
-(README §2.3, from GeometricTopology §4.2.8). -/
+(README §2.3). This is GeometricTopology §4.2.8's theorem (Artin.F) transported along
+`h_i = ι ∘ A_i⁻¹ ∘ ι` and the mirror automorphism of README §2.2: it is stated as the calibration
+of the half-twist convention against GeometricTopology's, not as Artin's theorem
+`B_n ≅ Mod(D_n)`, which needs a mapping class group of the marked disc. -/
 theorem halfTwistRep_injective_and_range (n : ℕ)
     (ψ : TauCeti.BraidGroup n →* MulAut (FreeGroup (Fin n)))
     (hψ : ∀ i, (ψ (TauCeti.BraidGroup.sigma i) : FreeGroup (Fin n) →* FreeGroup (Fin n)) =

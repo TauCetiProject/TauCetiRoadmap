@@ -21,7 +21,7 @@ The headline theorems are as follows.
   exact; and `Mod(S_{0,4}) ≅ PSL₂(ℤ) ⋉ (ℤ/2)²`, with pure subgroup free of rank two, essential
   curves in `S_{0,4}` classified by their slopes in `ℚ ∪ {∞}`.
 - *The torus.* Every self-diffeomorphism of `T² = ℝ²/ℤ²` is smoothly isotopic to the linear map
-  with the same matrix in `GL₂(ℤ)`, also through maps fixing a marked point when it fixes one (the
+  with the same matrix in `GL₂(ℤ)`, also through homeomorphisms fixing `0` when it fixes `0` (the
   topological statement is GeometricTopology's); consequently gluing manifolds along torus boundary
   components depends only on the matrix of the gluing map. The torus bundle `M_A`
   over the circle with monodromy `A ∈ GL₂(ℤ)` has `π₁(M_A) ≅ ℤ² ⋊_A ℤ`, every torus bundle over
@@ -41,7 +41,9 @@ The headline theorems are as follows.
 In Tau Ceti, the roadmap rests on the mapping class groups, Dehn twists, point-pushing and
 Birman exact sequence of MordellLawrenceVenkatesh Layer LV.5 (topological, with punctures) and
 GeometricTopology §1.7.2 (smooth, compact), with the conventions and pure Birman sequence of
-MappingClassGroupsAndCanonicalRepresentations Layer 0. It takes the algebraic Artin action of
+MappingClassGroupsAndCanonicalRepresentations Layer 0, and takes the mapping class group
+`Mod^±(X)` of an arbitrary space, the extension across punctures and the outer action on `π₁` from
+SurfaceGroupCharacterVarieties Layers 2 and 3. It takes the algebraic Artin action of
 `B_n` on `F_n` and its faithfulness from GeometricTopology §4.2.8, and builds on Tau Ceti's
 `TauCeti.BraidGroup`, `TauCeti.MappingTorus`, `TauCeti.SmoothMappingTorus` and
 `TauCeti.ContMDiffFiberBundle`. The fibration homotopy sequence and the Wang sequence come from
@@ -58,8 +60,9 @@ treats spheres: point-pushing, the presentation of `Mod(S_{0,n})` and the four-p
 Layer 4 treats the torus and torus bundles over the circle. Layer 5 develops transport, monodromy,
 the classification over the circle and the fundamental group of a fibre bundle with arbitrary
 fibre and structure group, and Layer 6 constructs and classifies such bundles over graphs and over
-surfaces with boundary, ending with surface fibres with parametrized holes. Layers 1 to 3 are independent of Layers 4
-to 6 except that §6.3 uses §1.2.
+surfaces with boundary, ending with surface fibres with parametrized holes. Layers 1 to 3 are
+independent of Layers 4 to 6 except that §3.4 uses §4.1, and Layers 5 and 6 use Layers 1 and 2 only
+in their surface instances (§1.2) and in §6.3 (§§1.2, 2.4).
 
 ## Conventions
 
@@ -69,9 +72,10 @@ to 6 except that §6.3 uses §1.2.
   disc. A *marked* surface `(F, P)` is a compact oriented surface `F` with a finite set `P` of
   interior points; by §1.1 its mapping class group is that of `F ∖ P`, and the README uses the two
   descriptions interchangeably.
-- **The model disc.** `D` is the closed disc of radius `n` about `(n − 1)/2` in `ℂ`, with marked
-  points `z_k = k` for `k = 0, …, n − 1` (indices from `0`, as in `TauCeti.BraidGroup`), and
-  base point `p = (n − 1)/2 − n i` on `∂D`, below all marked points. This matches the base
+- **The model disc.** `D` is the closed disc of radius `n + 1` about `(n − 1)/2` in `ℂ`, with
+  marked points `z_k = k` for `k = 0, …, n − 1` (indices from `0`, as in `TauCeti.BraidGroup`), and
+  base point `p = (n − 1)/2 − (n + 1) i` on `∂D`, below all marked points; for `n = 0` it is the
+  disc of radius `1` about `−1/2`. This matches the base
   configuration and half twist of ReductiveGroups 11A, whose points are `0, 1, …, n − 1`.
 - **Mapping class groups.** `Mod(Σ)` is MordellLawrenceVenkatesh §5.9's group: isotopy classes of
   orientation-preserving homeomorphisms fixing `∂Σ` pointwise, which may permute punctures, the
@@ -123,17 +127,22 @@ to 6 except that §6.3 uses §1.2.
 For a compact oriented surface `F` and a finite set `P` of interior points, define `Mod(F, P)` as
 the group of isotopy classes of orientation-preserving homeomorphisms of `F` fixing `∂F`
 pointwise and preserving `P` setwise, the isotopies fixing `∂F` pointwise and preserving `P`
-setwise (hence fixing it pointwise) at all times. Prove that restriction to `F ∖ P` is an
-isomorphism `Mod(F, P) ≅ Mod(F ∖ P)` onto MordellLawrenceVenkatesh §5.9's group, compatible with
-the permutation homomorphisms to `Equiv.Perm P`: a homeomorphism of `F ∖ P` extends uniquely to
-`F` (each puncture has a basis of once-punctured disc neighbourhoods, which homeomorphisms carry
-to such neighbourhoods), and an isotopy extends by continuity at the punctures (Farb–Margalit,
-§2.1, the paragraph *Punctures versus marked points*). Prove that the permutation
-homomorphism `Mod(Σ_{g,b,p}) → Equiv.Perm (Fin p)` is surjective, with kernel `PMod`, every
-transposition of two punctures being realized by a half twist (§1.3).
+setwise (hence fixing it pointwise) at all times.
 
-*Needs:* MordellLawrenceVenkatesh §§5.1, 5.9; MappingClassGroupsAndCanonicalRepresentations §0.2;
-Mathlib `Homeomorph`, `Equiv.Perm`.
+The extension across punctures is SurfaceGroupCharacterVarieties §2.2: for a compact Hausdorff
+space and a finite set `P` of points with connected punctured compact neighbourhoods (interior
+points of `F`), restriction `Homeo(F, P) → Homeo(F ∖ P)` is an isomorphism and every ambient
+isotopy of `F ∖ P` extends uniquely to one of `F` fixing `P` pointwise. The permutation
+homomorphism `Mod(Σ_{g,b,p}) → Equiv.Perm (Fin p)`, its surjectivity and its kernel `PMod` are
+SurfaceGroupCharacterVarieties §2.3 and MappingClassGroupsAndCanonicalRepresentations §0.2. This
+roadmap uses both and proves only the refinement with boundary: restriction to `F ∖ P` is an
+isomorphism `Mod(F, P) ≅ Mod(F ∖ P)` onto MordellLawrenceVenkatesh §5.9's group, the isotopies on
+both sides fixing `∂F` pointwise, compatible with the permutation homomorphisms to `Equiv.Perm P`.
+The extension of a homeomorphism or isotopy fixing `∂F` pointwise fixes `∂F` pointwise, since it
+agrees with the given one on `F ∖ P ⊇ ∂F`, and it preserves orientation.
+
+*Needs:* SurfaceGroupCharacterVarieties §§2.1–2.3; MordellLawrenceVenkatesh §§5.1, 5.9;
+MappingClassGroupsAndCanonicalRepresentations §0.2; Mathlib `Homeomorph`, `Equiv.Perm`.
 
 **Checks.**
 - For `F = S²` and `|P| = 3`, `Mod(F, P) → Equiv.Perm P` is an isomorphism onto `S_3` (§1.4), so
@@ -172,8 +181,15 @@ Let `F` be a compact connected oriented surface with boundary circles `C_1, …,
    `b` generated by the twists `T_{∂_j}` about curves parallel to the `C_j`, on which `Mod^∂`
    acts by permuting the generators through `π`: restrict to the pure part, which is
    MappingClassGroupsAndCanonicalRepresentations §0.4's capping sequence, and use the surjection
-   onto `Equiv.Perm (Fin b)`. The same holds for the stabilizer of one hole capped without a
-   marked point, which is the version used for discs in §2.4.
+   onto `Equiv.Perm (Fin b)`. The version used for discs in §2.4 keeps one circle `C_b`
+   uncapped: on the stabilizer `Mod^∂(F)_b`, which fixes `C_b` pointwise, capping the other
+   `b − 1` holes by marked discs gives a surjection onto the group of the capped surface fixing
+   `C_b` pointwise, whose kernel is free abelian of rank `b − 1` on the twists `T_{∂_j}`, `j < b`,
+   for every `g` and every `b ≥ 2`, the annulus included. Route: cap one hole at a time; at each
+   step the kernel of capping is generated by the twist about the capped hole
+   (MordellLawrenceVenkatesh §5.21), which has infinite order because it acts on an arc from that
+   hole to the fixed circle `C_b` by spinning it once around the hole; the twists commute, so the
+   iterated extension of copies of `ℤ` they generate is free abelian.
 
 *Needs:* §1.1; MordellLawrenceVenkatesh §§5.4, 5.9, 5.17, 5.21; MappingClassGroupsAndCanonicalRepresentations
 §0.4; GeometricTopology §11.2.1.
@@ -183,6 +199,8 @@ Let `F` be a compact connected oriented surface with boundary circles `C_1, …,
   generated by the class exchanging the two boundary circles; the core twist is trivial in
   `Mod^free(A)`, matching `Mod(S_{0,2}) ≅ ℤ/2` (§1.4). The exchanging class `([θ], t) ↦ ([−θ], 1 − t)`
   preserves orientation and does not lie in `Mod(A)`.
+- For the annulus with `C_2` kept uncapped, capping `C_1` maps `Mod^∂(A)_2 = Mod(A) ≅ ℤ` onto
+  `Mod(D_1) = 1` with kernel `ℤ` on `T_{∂_1}`, as the version with one uncapped circle states.
 - For the annulus, `2g − 2 + b = 0`: capping both holes maps `Mod^∂(A)` onto `Mod(S_{0,2}) ≅ ℤ/2`
   with kernel `Mod(A) ≅ ℤ`, generated by the core twist, which is the twist about either boundary
   circle; the kernel is not free abelian of rank `b = 2`, so the hyperbolicity hypothesis is
@@ -249,15 +267,18 @@ Prove:
 
 ### 2.1 The Artin homomorphism
 
-Define `artin : TauCeti.BraidGroup n →* Mod(D_n)` (a proposed name, as are `act` in §2.2 and
-`cap` in §3.2) by `TauCeti.BraidGroup.lift` from
+Define the Artin homomorphism `Art : TauCeti.BraidGroup n →* Mod(D_n)` by
+`TauCeti.BraidGroup.lift` from
 `i ↦ H_i`, the relations being §1.3's (the segments `[z_i, z_{i+1}]` and `[z_j, z_{j+1}]` are
-disjoint for `|i − j| ≥ 2` and share one endpoint for `|i − j| = 1`). Prove that `artin` composed
-with the permutation homomorphism of §1.1 is `TauCeti.BraidGroup.permHom`, so `artin` maps
+disjoint for `|i − j| ≥ 2` and share one endpoint for `|i − j| = 1`). Prove that `Art` composed
+with the permutation homomorphism of §1.1 is `TauCeti.BraidGroup.permHom`, so `Art` maps
 `TauCeti.BraidGroup.pureSubgroup n` to `PMod(D_n)`, and that it agrees with the push map of the
 configuration-space loops: the endpoint mapping class of an isotopy of `D` fixing `∂D` that moves
-the marked points along ReductiveGroups 11A's `halfTwistLoop n i` is `H_i`, so `artin` is the
-composite of 11A's `plane_braid` with the push map `π₁(Conf_n(int D)) → Mod(D_n)` (Birman,
+the marked points along ReductiveGroups 11A's `halfTwistLoop n i` is `H_i`, so `Art` is the
+push map `π₁(Conf_n(int D)) → Mod(D_n)` composed with the inverse of 11A's `plane_braid`
+(which goes from `π₁(Conf_n(ℂ))` to `TauCeti.BraidGroup n`), after identifying `Conf_n(ℂ)` with
+`Conf_n(int D)` by a radial homeomorphism `ℂ ≃ int D` about `(n − 1)/2` that is the identity on
+the disc of radius `n` containing the marked points (Birman,
 *Braids, links and mapping class groups*; Farb–Margalit, §9.1.3 and Theorem 9.1).
 
 *Needs:* §1.3; Tau Ceti `TauCeti.BraidGroup`, `TauCeti.BraidGroup.lift`,
@@ -268,18 +289,18 @@ ReductiveGroups 11A; MordellLawrenceVenkatesh §5.17 (isotopy extension for movi
 
 The marking of *Conventions* identifies `π₁(D_n, p)ᵐᵒᵖ` with `F_n = FreeGroup (Fin n)`
 (GeometricTopology §4.2.8, Artin.G, specialized to this base point and these meridians). Since
-mapping classes fix `p ∈ ∂D`, functoriality gives a homomorphism `act : Mod(D_n) →* MulAut F_n`.
-Prove the calibration: `act (H_i)` is the automorphism `halfTwistAut i` (a proposed name; its
-underlying endomorphism is `halfTwistHom i` of `Suggested.lean`) with
+mapping classes fix `p ∈ ∂D`, functoriality gives a homomorphism `Φ : Mod(D_n) →* MulAut F_n`.
+Prove the calibration: `Φ(H_i)` is the automorphism `h_i`, whose underlying endomorphism is
+`halfTwistHom i` of `Suggested.lean`, with
 
 `x_i ↦ x_{i+1}`, `x_{i+1} ↦ x_{i+1} x_i x_{i+1}⁻¹`, `x_j ↦ x_j` for `j ≠ i, i+1`,
 
 by tracking the images of the vertical arcs from `p`: `H_i` carries the arc to `z_i` onto an arc
 isotopic rel the marked points to the arc to `z_{i+1}`, and carries the arc to `z_{i+1}` onto an
-arc that first encircles `z_{i+1}` counterclockwise. Prove that `act` fixes the boundary word
+arc that first encircles `z_{i+1}` counterclockwise. Prove that `Φ` fixes the boundary word
 `x_{n−1} ⋯ x_0`. Relate it to GeometricTopology §4.2.8's Artin automorphisms
 `A_i : x_i ↦ x_i x_{i+1} x_i⁻¹, x_{i+1} ↦ x_i`: with `ι` the automorphism inverting every
-generator, `halfTwistAut i = ι ∘ A_i⁻¹ ∘ ι`, so `act ∘ artin = c_ι ∘ ρ_n ∘ m`, where `ρ_n` is
+generator, `h_i = ι ∘ A_i⁻¹ ∘ ι`, so `Φ ∘ Art = c_ι ∘ ρ_n ∘ m`, where `ρ_n` is
 GeometricTopology's Artin representation, `m` the mirror automorphism `σ_i ↦ σ_i⁻¹` of
 `TauCeti.BraidGroup n` (well defined by `TauCeti.BraidGroup.lift`, the braid relations being
 symmetric under inversion), and `c_ι` conjugation by `ι`.
@@ -288,24 +309,24 @@ symmetric under inversion), and `c_ι` conjugation by `ι`.
 `MulOpposite`, `FundamentalGroup`.
 
 **Checks.**
-- `halfTwistAut 0` on `F_2` fixes `x_1 x_0` and sends `x_0 x_1` to `x_1 x_1 x_0 x_1⁻¹`; the boundary
+- `h_0` on `F_2` fixes `x_1 x_0` and sends `x_0 x_1` to `x_1 x_1 x_0 x_1⁻¹`; the boundary
   word in this marking is `x_{n−1} ⋯ x_0`, not `x_0 ⋯ x_{n−1}`.
-- `halfTwistAut 0 ^ 2` is conjugation by `x_1 x_0`, the action of `T_{∂D} = H_0²` on `F_2`; the
+- `h_0²` is conjugation by `x_1 x_0`, the action of `T_{∂D} = H_0²` on `F_2`; the
   positive twist about a curve around all the points acts on loops from `p` by
   `γ ↦ c γ c⁻¹` with `c` the counterclockwise boundary word, read as a path from left to right.
-- `halfTwistAut i ≠ A_i`: `A_0` sends `x_1` to `x_0`, while `halfTwistAut 0` sends `x_1` to
+- `h_i ≠ A_i`: `A_0` sends `x_1` to `x_0`, while `h_0` sends `x_1` to
   `x_1 x_0 x_1⁻¹`.
 
 ### 2.3 Artin's theorem
 
-Prove that `artin` is an isomorphism for every `n` and that `act` is injective, with image the
+Prove that `Art` is an isomorphism for every `n` and that `Φ` is injective, with image the
 subgroup of automorphisms `φ` with `φ(x_{n−1} ⋯ x_0) = x_{n−1} ⋯ x_0` and
 `φ(x_j) = w_j x_{π j} w_j⁻¹` for some permutation `π` and words `w_j` (Farb–Margalit, §9.1.4,
 Theorem 9.1 and the paragraph after it, for `B_n ≅ Mod(D_n)`; Artin, *Theory of braids*,
 Theorem 14 for the faithfulness of the action on the free group and Theorems 15 and 16 for its
 image).
 
-Route. Injectivity of `artin`: `act ∘ artin = c_ι ∘ ρ_n ∘ m` is injective because `ρ_n` is
+Route. Injectivity of `Art`: `Φ ∘ Art = c_ι ∘ ρ_n ∘ m` is injective because `ρ_n` is
 (GeometricTopology §4.2.8, Artin.F). Surjectivity by induction on `n`, the cases `n ≤ 2` being
 §1.4. For `n ≥ 2`, `D_n` has `χ < 0`, so forgetting the last marked point gives the exact
 sequence `1 → π₁(D_n, z_n) → PMod(D_{n+1}) → PMod(D_n) → 1` (MappingClassGroupsAndCanonicalRepresentations
@@ -315,8 +336,8 @@ arc from `z_k` to `z_n` passing below the intermediate points (`Push(α) = T_a�
 bounding a once-marked disc), and `T_{c_{k,n}}` is the image of the pure braid generator
 `A_{k,n} = (σ_{n−1} ⋯ σ_{k+1}) σ_k² (σ_{n−1} ⋯ σ_{k+1})⁻¹` by §1.3. The standard inclusion
 `PMod(D_n) → PMod(D_{n+1})` (extending by the identity on a collar containing `z_n`) splits the
-forgetful map compatibly with `TauCeti.BraidGroup.strandIncl`, so the image of `artin` contains
-`PMod(D_{n+1})`, hence everything, by surjectivity of `permHom`. The image of `act` is then the
+forgetful map compatibly with `TauCeti.BraidGroup.strandIncl`, so the image of `Art` contains
+`PMod(D_{n+1})`, hence everything, by surjectivity of `permHom`. The image of `Φ` is then the
 image of `c_ι ∘ ρ_n`, which GeometricTopology §4.2.8 (Artin.F) characterizes; the
 characterization transports along `c_ι`, which maps the boundary word `x_0 ⋯ x_{n−1}` to
 `(x_{n−1} ⋯ x_0)⁻¹` up to inversion of words.
@@ -326,13 +347,13 @@ MordellLawrenceVenkatesh §5.20; GeometricTopology §4.2.8 (Artin.F); Tau Ceti
 `TauCeti.BraidGroup.strandIncl`, `TauCeti.BraidGroup.permHom_surjective`.
 
 **Checks.**
-- `n = 2`: `artin` sends the generator of `B_2 ≅ ℤ` to `H_0`, matching `Mod(D_2) ≅ ℤ` of §1.4.
+- `n = 2`: `Art` sends the generator of `B_2 ≅ ℤ` to `H_0`, matching `Mod(D_2) ≅ ℤ` of §1.4.
 - `n = 3`: `σ_0 σ_1 σ_0 = σ_1 σ_0 σ_1` maps to `H_0 H_1 H_0 = H_1 H_0 H_1`, and both act on `F_3` by
   `x_0 ↦ x_2`, `x_1 ↦ x_2 x_1 x_2⁻¹`, `x_2 ↦ x_2 x_1 x_0 x_1⁻¹ x_2⁻¹` (by evaluation).
 
 ### 2.4 The centre and framed braids
 
-Prove that `artin` sends the Garside square `Δ_n² = (σ_0 ⋯ σ_{n−2})^n` to `T_{∂D}`, and deduce
+Prove that `Art` sends the Garside square `Δ_n² = (σ_0 ⋯ σ_{n−2})^n` to `T_{∂D}`, and deduce
 from GeometricTopology §4.12 (centre generated by `Δ_n²` for `n ≥ 3`) that the centre of
 `Mod(D_n)` is infinite cyclic generated by `T_{∂D}` for `n ≥ 3`.
 
@@ -386,17 +407,17 @@ generator.
 
 ### 3.2 Capping the disc and the presentation of `Mod(S_{0,n})`
 
-Capping `∂D` by a disc with a marked point `∞` gives `cap : Mod(D_n) → Mod(S_{0,n+1})_∞`. Prove
-that `cap` is surjective with kernel `⟨T_{∂D}⟩` (MordellLawrenceVenkatesh §5.21), infinite cyclic
+Capping `∂D` by a disc with a marked point `∞` gives `κ : Mod(D_n) → Mod(S_{0,n+1})_∞`. Prove
+that `κ` is surjective with kernel `⟨T_{∂D}⟩` (MordellLawrenceVenkatesh §5.21), infinite cyclic
 for `n ≥ 2`, so `B_n/⟨Δ_n²⟩ ≅ Mod(S_{0,n+1})_∞` by §2.4. Prove the presentation, for `n ≥ 3`:
 
 `Mod(S_{0,n}) ≅ ⟨σ_0, …, σ_{n−2} | braid relations, (σ_0 ⋯ σ_{n−2})^n = 1,
 σ_0 σ_1 ⋯ σ_{n−2} σ_{n−2} ⋯ σ_1 σ_0 = 1⟩`,
 
 with `σ_i ↦ H_i` in `S² = ℂ ∪ {∞}` with the marked points `0, …, n − 1` (Magnus, 1934;
-Farb–Margalit, §5.1.3, the paragraph *Genus zero*). Route: the composite of `cap : B_n ≅ Mod(D_n) → Mod(S_{0,n+1})_∞` with
+Farb–Margalit, §5.1.3, the paragraph *Genus zero*). Route: the composite of `κ : B_n ≅ Mod(D_n) → Mod(S_{0,n+1})_∞` with
 the forgetful map `Mod(S_{0,n+1})_∞ → Mod(S_{0,n})` of §3.1 sends `σ_i` to `H_i` and is surjective.
-Its kernel is generated by `Δ_n²` (the kernel of `cap`) together with the preimage of
+Its kernel is generated by `Δ_n²` (the kernel of `κ`) together with the preimage of
 `Push(π₁(S_{0,n}, ∞))`, which is normally generated by the pushes `Push(c_j) = T_{d_j}`. In `D` the
 curve `d_0` encloses exactly `z_1, …, z_{n−1}`, so `T_{d_0}` is the image of the Garside square
 `(σ_1 ⋯ σ_{n−2})^{n−1}` of the last `n − 1` strands, and the identity
@@ -456,7 +477,7 @@ quotient map preserves orientation away from the `e_k`, with marked points `P = 
    `T_{c_{0/1}}`, which generate `PMod(S_{0,4})` by §3.1, and `PΓ(2)` is free of rank two on the
    images of `[[1, 2], [0, 1]]` and `[[1, 0], [2, 1]]`, so `PΓ(2) → PMod(S_{0,4})` is a surjection of
    free groups of rank two, hence an isomorphism (free groups of finite rank are Hopfian).
-4. **Braids.** Under `cap` of §3.2 for `n = 3`, the half twists `H_0, H_1` of `D_3` map to
+4. **Braids.** Under `κ` of §3.2 for `n = 3`, the half twists `H_0, H_1` of `D_3` map to
    `L̄_{[[1, 1], [0, 1]]}` and `L̄_{[[1, 0], [−1, 1]]}` for a suitable identification of the four
    points with `0, 1, 2, ∞`, recovering `B_3/⟨Δ_3²⟩ ≅ PSL(2, ℤ)` as the stabilizer of `[e_0]`.
 
@@ -478,8 +499,11 @@ quotient map preserves orientation away from the `e_k`, with marked points `P = 
 
 GeometricTopology §1.7.2 owns `Mod^±(T²) ≅ GL₂(ℤ)` (smooth, by the action on `H₁`), and
 GeometricTopology §5.2 states the topological isotopy classification (every self-homeomorphism of
-`S¹ × S¹` is isotopic to the homeomorphism of its matrix, from §1.7.2 with §11.2.1); SurfaceTopology
-Layer 9 states the topological and PL versions with the same matrix convention. On the topological
+`S¹ × S¹` is isotopic to the homeomorphism of its matrix, from §1.7.2 with §11.2.1). In the
+notation here, that classification says every self-homeomorphism of `T²` is isotopic
+(`TauCeti.Isotopic`) to a unique `L_A`, the uniqueness being
+`Homeomorph.existsUnique_homotopic_torusHomeomorph`; this roadmap uses it and does not build it.
+On the topological
 side Tau Ceti already has the linear homeomorphism
 `Matrix.GeneralLinearGroup.torusHomeomorph A` of `Circle × Circle`, with
 `(a, b) ↦ (a^{a₁₁} b^{a₁₂}, a^{a₂₁} b^{a₂₂})`, and the homotopy classification
@@ -492,10 +516,6 @@ Ceti `AddCircle.prodFundamentalGroupMulEquiv` identifying it with `ℤ²`) by `A
 
 - every self-diffeomorphism `f` of `T²` is smoothly isotopic (`TauCeti.Diffeotopy`) to `L_A` for
   the unique `A` with `f_* = A` on `H₁`, and `f` preserves orientation iff `det A = 1`;
-- (restatement, in the notation here, of GeometricTopology §5.2's classification, which this
-  roadmap consumes and does not build again) every self-homeomorphism of `T²` is isotopic
-  (`TauCeti.Isotopic`) to a unique `L_A`, the uniqueness being
-  `Homeomorph.existsUnique_homotopic_torusHomeomorph`;
 - a homeomorphism of `T²` fixing `0` is isotopic to `L_A` through homeomorphisms fixing `0`
   (Birman sequence for the torus: `Push` is trivial since `π₁` is abelian and translations give
   the isotopies; Farb–Margalit, §4.2), so `Mod^±(T², {0}) ≅ GL₂(ℤ)` as well.
@@ -611,11 +631,13 @@ Throughout, `F` is an arbitrary topological space and `E → B` a fibre bundle w
   of trivializations covering `B` whose coordinate changes `b ↦ (e'.coordChange e b)` take values
   in `G`; a *`G`-bundle* is a bundle with a maximal `G`-atlas, and an isomorphism of `G`-bundles
   is a homeomorphism over the base acting by elements of `G` in `G`-charts. A *`G`-isotopy* is an
-  isotopy of homeomorphisms in the sense of the open Mathlib pull request 44028
-  (`Homeomorph.Isotopy`: a homotopy through homeomorphisms whose inverses are also jointly
-  continuous) through elements of `G`, and `π₀G` is the group of `G`-isotopy classes. For
-  `G = (F ≃ₜ F)` every bundle is a `G`-bundle and `π₀G` is the absolute mapping class group
-  (`MappingClassGroup F` of the same pull request).
+  ambient isotopy (`TauCeti.AmbientIsotopy`, whose level-preserving total map is a homeomorphism)
+  all of whose slices lie in `G`; the final homeomorphisms of `G`-isotopies form a normal subgroup
+  `G₀` of `G` (by `TauCeti.AmbientIsotopy.trans` and `TauCeti.AmbientIsotopy.symm`, and
+  conjugation by elements of `G` as in SurfaceGroupCharacterVarieties §2.1), and `π₀G = G ⧸ G₀` is the group of `G`-isotopy classes. For
+  `G = (F ≃ₜ F)` every bundle is a `G`-bundle and `π₀G` is SurfaceGroupCharacterVarieties §2.1's
+  `Mod^±(F) = (F ≃ₜ F) ⧸ Homeo₀(F)`, which this roadmap uses and does not build again; what it
+  owns is `π₀G` for proper subgroups `G`.
 - **Smooth case.** For `F` a smooth manifold, possibly with boundary, a smooth bundle is a
   `TauCeti.ContMDiffFiberBundle` over a smooth base (total space `TauCeti.ManifoldTotalSpace`),
   transports are diffeomorphisms, isotopies are smooth (Tau Ceti `TauCeti.Diffeotopy`), and
@@ -656,21 +678,24 @@ transports (§5.1 over the square); `τ_{γ.trans δ}` is `G`-isotopic to `τ_δ
 `B` preserves `ρ` up to conjugacy; `ρ_{f*E} = ρ_E ∘ f_*` for continuous `f`; for `G ≤ G'`, the
 monodromy of the underlying `G'`-bundle is the image of `ρ` under `π₀G → π₀G'`; for smooth bundles
 transport may be taken smooth, and the smooth monodromy maps to the topological one under
-`π₀Diff(F) → π₀Homeo(F)`. For path-connected `F`, composing `ρ` with the action of the absolute
-mapping class group on `Out(π₁ F)` (the open Mathlib pull request 44611) gives the outer action
-of §5.4. Instances: an oriented surface bundle has monodromy in `Mod^free(F)`, a ∂-parametrized
+`π₀Diff(F) → π₀Homeo(F)`. For path-connected `F`, composing `ρ` (followed by
+`π₀G → Mod^±(F)`) with SurfaceGroupCharacterVarieties §3.3's outer action
+`Ψ_x : Mod^±(F) → Out(π₁(F, x))` gives the outer action of §5.4. Instances: an oriented surface bundle has monodromy in `Mod^free(F)`, a ∂-parametrized
 one in `Mod^∂(F)`, an arbitrary surface bundle in `Mod^±free(F)`.
 
-*Needs:* §5.1; Mathlib `FundamentalGroup`, `Path.Homotopic`; Tau Ceti `TauCeti.Isotopic`,
-`TauCeti.Diffeotopy`; §1.2 for the surface instances.
+*Needs:* §5.1; SurfaceGroupCharacterVarieties §§2.1, 3.3; Mathlib `FundamentalGroup`,
+`Path.Homotopic`; Tau Ceti `TauCeti.AmbientIsotopy`, `TauCeti.Isotopic`, `TauCeti.Diffeotopy`;
+§1.2 for the surface instances.
 
 **Checks.**
 - For the trivial bundle `B × F`, `ρ` is trivial for every `e`.
 - For `F` discrete, `G = Equiv.Perm F` (every bijection is a homeomorphism and isotopies are
   constant), `π₀G = Equiv.Perm F`, `E → B` is a covering and `ρ` is its permutation monodromy.
-- With the opposite convention `ρ(γ) = [e⁻¹ ∘ τ_γ⁻¹ ∘ e]` the map would still be a homomorphism for
-  Mathlib's product but would give the mapping torus of §5.3 the monodromy `[φ⁻¹]`; the convention
-  is pinned by the mapping-torus Check of §5.3.
+- With the opposite convention the map `γ ↦ ρ(γ)⁻¹ = [e⁻¹ ∘ τ_γ⁻¹ ∘ e]` would be an
+  anti-homomorphism for Mathlib's product, and would give the mapping torus of §5.3 the monodromy
+  `[φ⁻¹]`: for the three-sheeted covering of the figure-eight with `ρ(a) = (0 1)` and
+  `ρ(b) = (1 2)`, `ρ(ab)⁻¹ = (1 2)(0 1)` while `ρ(a)⁻¹ ρ(b)⁻¹ = (0 1)(1 2)`. The convention is
+  pinned by the mapping-torus Check of §5.3.
 
 ### 5.3 Bundles over the circle
 
@@ -733,13 +758,17 @@ specializes to surface fibres.
 ### 6.1 Bundles over graphs
 
 For a finite connected `TauCeti.SerreGraph` `Γ` and an edge labelling `φ : Γ.E → G` with
-`φ (Γ.rev e) = (φ e)⁻¹`, define the total space `E(Γ, φ)`: one copy of `F × [0, 1]` per geometric
-dart `e`, glued to one copy `F × {v}` per vertex by `(x, 0)_e ∼ (x, Γ.src e)` and
+`φ (Γ.rev e) = (φ e)⁻¹`, define the total space `E(Γ, φ)`: one copy of `F × [0, 1]` per dart
+`e`, glued to one copy `F × {v}` per vertex by `(x, 0)_e ∼ (x, Γ.src e)` and
 `(x, 1)_e ∼ (φ e x, Γ.tgt e)`, and with the copy of `Γ.rev e` identified with that of `e` by
-`(x, s)_e ∼ (φ e x, 1 − s)_{Γ.rev e}`. It is the total space of the graph of spaces of the
-GraphsOfSpaces roadmap (§§2.1, 2.2) with every vertex and edge space `F`, `α = id` and
-`ω = φ e`, and it lies over the realization `|Γ|`, the total space of the graph of points
-`GraphOfSpaces.points Γ` (§2.2 there); transport along `e` from `Γ.src e` to `Γ.tgt e` is `φ e`.
+`(x, s)_e ∼ (φ e x, 1 − s)_{Γ.rev e}`. Choose one dart `e` in each geometric edge (an orientation,
+`TauCeti.SerreGraph.IsOrientation`) and let `𝕏_φ` be the graph of spaces of the GraphsOfSpaces
+roadmap (§2.1) with every vertex and edge space `F`, `ω_e = φ e` and `ω_{rev e} = id` for the
+chosen darts, so that `α_e = id`. The map that is the identity on the vertex copies and on the
+cylinders of the chosen darts is a homeomorphism over `|Γ|` from `E(Γ, φ)` onto the total space
+of `𝕏_φ` (GraphsOfSpaces §2.2, by `TotalSpace.lift`); here `|Γ|` is the total space of the graph
+of points `GraphOfSpaces.points Γ` (§2.2 there). Transport along `e` from `Γ.src e` to
+`Γ.tgt e` is `φ e`.
 Prove that `E(Γ, φ) → |Γ|` is a `G`-bundle with fibre `F`, that its monodromy along an edge path
 `e_1 ⋯ e_k` (traversed in that order) is `[φ e_k] ⋯ [φ e_1]` in the convention of §5.2, that
 relabelling by `G`-isotopic homeomorphisms or changing `φ` by a vertex cochain with values in `G`
@@ -751,13 +780,14 @@ every homomorphism occurs, since `π₁(Γ, v₀)` is free on the edges off the 
 `Hom(π₁(Γ, v₀), π₀G)` modulo conjugation (Steenrod, §13, for the corresponding description of
 bundles with a discrete structure group). If `F` is path-connected and every `φ e` fixes
 `x₀ ∈ F`, then `v ↦ (x₀, v)` is a section, and GraphsOfSpaces §3.3 for this graph of spaces, with
-every vertex and edge group `π₁(F, x₀)`, gives `π₁(E(Γ, φ)) ≅ π₁(F, x₀) ⋊ π₁(Γ, v₀)`, the edge `e`
+every vertex and edge group `π₁(F, x₀)` and the basing at `x₀` with constant connecting paths,
+gives `π₁(E(Γ, φ)) ≅ π₁(F, x₀) ⋊ π₁(Γ, v₀)`, the edge `e`
 off the tree acting by `(φ e)_*`. The smooth version uses diffeomorphism labels and gives smooth
 bundles classified by `Hom(π₁(Γ, v₀), π₀Diff(F))` modulo conjugation.
 
-*Needs:* §§5.1, 5.2; GraphsOfSpaces §§2.1, 2.2, 3.3, 5.4 (graphs of spaces and their total
+*Needs:* §§5.1, 5.2; GraphsOfSpaces §§2.1, 2.2, 3.1, 3.3, 5.4 (graphs of spaces and their total
 spaces, the realization of a Serre graph, van Kampen and asphericity); FreeGroupsAndLimitGroups
-§2.2; Tau Ceti `TauCeti.SerreGraph`.
+§2.2; Tau Ceti `TauCeti.SerreGraph`, `TauCeti.SerreGraph.IsOrientation`.
 
 **Checks.**
 - The rose with one loop recovers the mapping torus of §5.3, with monodromy `[φ e]` along the
@@ -772,7 +802,7 @@ spaces, the realization of a Serre graph, van Kampen and asphericity); FreeGroup
 ### 6.2 Bundles over compact surfaces with boundary
 
 Let `B` be a compact connected smooth surface with nonempty boundary, presented as a disc with
-`r = 2g + b − 1` bands attached (GeometricTopology §1.7), with base point `b₀` in the disc.
+`r = 1 − χ(B)` bands attached (GeometricTopology §1.7), with base point `b₀` in the disc.
 Prove, for every `F` and `G`:
 
 1. **Construction.** For every homomorphism `ρ : π₁(B, b₀) → π₀G` (free on the core loops of the
@@ -856,7 +886,9 @@ Not in scope, with owners:
 
 - Mapping class groups in general, Dehn twists, change of coordinates, the Birman exact sequence,
   capping, Lickorish generation: MordellLawrenceVenkatesh Layer LV.5, GeometricTopology §1.7.2,
-  MappingClassGroupsAndCanonicalRepresentations Layer 0, SurfaceTopology Layer 9. This
+  MappingClassGroupsAndCanonicalRepresentations Layer 0. Mapping class groups `Mod^±(X)` of
+  arbitrary spaces, the extension across punctures, the permutation of punctures and the outer
+  action `Ψ_x : Mod^±(X) → Out(π₁(X, x))`: SurfaceGroupCharacterVarieties §§2.1–2.3, 3.3. This
   roadmap specializes them to genus zero and one.
 - `Mod^±(T²) ≅ GL₂(ℤ)` itself: GeometricTopology §1.7.2; the topological isotopy classification
   of torus homeomorphisms: GeometricTopology §5.2; the linear homeomorphisms and their homotopy
@@ -898,11 +930,7 @@ Downstream consumers:
 `MulOpposite`; `SemidirectProduct`; `HNNExtension`; `Matrix.GeneralLinearGroup`,
 `Matrix.SpecialLinearGroup`, `Matrix.ProjectiveSpecialLinearGroup`, `CongruenceSubgroup.Gamma`;
 `IsConj`; `FiberBundle`, `Bundle.Trivialization`; `UnitAddCircle`, `AddCircle.homeomorphCircle`; `Homeomorph`, `Diffeomorph`;
-`ModelWithCorners.boundary_prod`; `lebesgue_number_lemma`. Open Mathlib PRs 44028
-(`MappingClassGroup`, the name proposed there, as homeomorphisms modulo `Homeomorph.Isotopic`) and 44611 (its action on
-outer automorphisms of `π₁`) fix the shape of the absolute mapping class group and of
-`Homeomorph.Isotopy`, used for `π₀G` in Layers 5 and 6 and in §5.4; this roadmap follows them and
-replaces its own carrier by theirs if they land.
+`ModelWithCorners.boundary_prod`; `lebesgue_number_lemma`.
 
 ### From Tau Ceti
 
@@ -914,8 +942,10 @@ replaces its own carrier by theirs if they land.
 `TauCeti.SmoothMappingTorus.homeomorphMappingTorus`; `TauCeti.MappingTorus.wang_exact₁`,
 `TauCeti.MappingTorus.wangCokernelEquiv`; `TauCeti.ContMDiffFiberBundle`, `TauCeti.ManifoldTotalSpace`,
 `TauCeti.ManifoldTotalSpace.contMDiff_proj`; `TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`;
+`TauCeti.AmbientIsotopy`, `TauCeti.AmbientIsotopy.trans`, `TauCeti.AmbientIsotopy.symm`;
 `TauCeti.Isotopic`, `TauCeti.Diffeotopy`, `Homeomorph.alexanderIsotopyClosedBall`;
-`AddCircle.prodFundamentalGroupMulEquiv`; `AddCircle.instChartedSpace`; `TauCeti.SerreGraph`;
+`AddCircle.prodFundamentalGroupMulEquiv`; `AddCircle.instChartedSpace`; `TauCeti.SerreGraph`,
+`TauCeti.SerreGraph.IsOrientation`;
 `Matrix.GeneralLinearGroup.torusHomeomorph`, `Homeomorph.existsUnique_homotopic_torusHomeomorph`.
 
 ### From MordellLawrenceVenkatesh
@@ -924,6 +954,14 @@ Layer LV.5: §5.1 (surfaces of type `(g, b, p)`), §5.4 (classification), §5.7 
 neighbourhoods), §5.9 (`Mod`, with punctures), §5.10 (change of coordinates), §5.11 (Dehn twists),
 §5.13, §5.15 (asphericity), §5.17 (evaluation fibration, isotopy extension for points), §5.20 (Birman
 exact sequence), §5.21 (capping).
+
+### From SurfaceGroupCharacterVarieties
+
+§2.1 (`Homeo₀(X)` and `Mod^±(X) = (X ≃ₜ X) ⧸ Homeo₀(X)` for every space `X`, by ambient
+isotopies), used for `π₀G` with `G = F ≃ₜ F` in Layers 5 and 6; §2.2 (extension of homeomorphisms
+and ambient isotopies across finitely many punctures) and §2.3 (the permutation homomorphism, with
+kernel `PMod`), used in §1.1; §3.3 (the outer action `Ψ_x : Mod^±(X) → Out(π₁(X, x))`), used in
+§§5.2 and 5.4.
 
 ### From MappingClassGroupsAndCanonicalRepresentations
 
@@ -955,18 +993,13 @@ configuration-space description of `TauCeti.BraidGroup n` with counterclockwise 
 
 ### From GraphsOfSpaces
 
-§2.1 and §2.2 (graphs of spaces, their total spaces, and the realization `|Γ|` of a finite
-`TauCeti.SerreGraph` as the total space of `GraphOfSpaces.points Γ`), §3.3 (with §1.3, the van
+§2.1 and §2.2 (graphs of spaces with maps `ω_e` on every dart and `α_e = ω_{rev e}`, their total
+spaces with `TotalSpace.lift`, and the realization `|Γ|` of a finite `TauCeti.SerreGraph` as the
+total space of `GraphOfSpaces.points Γ`), §3.1 (basings), §3.3 (with §1.3, the van
 Kampen theorem, giving `π₁(|Γ|, v₀)` free on the edges off a spanning tree and `π₁` of the bundles
 of §6.1), §5.4 (asphericity of `|Γ|`), used in §§5.4 and 6.1; §6.3
 (`mappingTorusFundamentalGroupEquiv`, `π₁` of `TauCeti.MappingTorus φ` as `π₁(F, x₀) ⋊ ℤ`), used in
 §§4.3 and 5.4.
-
-### From SurfaceTopology
-
-Layer 9: the topological and PL torus mapping class groups (`mcg_torus_plus`, `mcg_torus_full`, the
-names proposed there), in
-the same matrix convention as GeometricTopology §1.7.2; cited for comparison only.
 
 ### From DifferentialGeometry
 
