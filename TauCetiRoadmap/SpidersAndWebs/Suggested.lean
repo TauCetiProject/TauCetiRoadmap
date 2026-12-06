@@ -3,28 +3,22 @@ import TauCeti.CategoryTheory.Monoidal.Envelope.Quotient
 import TauCeti.CategoryTheory.Monoidal.Pivotal.Basic
 
 /-!
-# Spiders and webs: target signatures
+# Spiders and webs: suggested signatures
 
-**This file is not the roadmap and is not exhaustive.** The definitive document is
-`README.md`. This file holds the headline acceptance signatures of the targets that can be stated
-against the pinned libraries, so that contributors and reviewers converge on names and
-signatures; discharging all of them finishes neither a layer nor the roadmap. `sorry` is allowed
-in this human-owned roadmap library: these are goals, not proofs.
+The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It states, each
+with `sorry`, the few targets of the README that are statable against the pinned Mathlib and
+Tau Ceti: the generated tensor ideal of §0.2 and its universal property, the objects of the
+category of §0.4, the quantum binomials of §1.1 and the minuscule paths of §1.4 with the Check
+counting them at `n = 2`. Its carriers are Tau Ceti's `TauCeti.MonoidalIdeal` and
+`TauCeti.MonoidalQuotient` and Mathlib's `HopfAlgebra` and `Polynomial.Chebyshev.S`.
 
-Everything below is stated against Tau Ceti's `TauCeti.MonoidalIdeal`,
-`TauCeti.MonoidalQuotient` and `TauCeti.PivotalCategory`. Only small definitions with real bodies
-are introduced (the generated tensor ideal, the `n`-bounded weights, minuscule paths and the
-generating morphisms of the free `SL_n` spider).
-
-Not stated here, because the carrier is a construction that does not exist at the pin:
+Headline theorems of the README that are not statable at the pins, with the missing carrier:
 
 * Layer 0: the monoidal structure on Mathlib's free `R`-linear category `CategoryTheory.Free R C`
-  (neither Mathlib nor Tau Ceti puts a `MonoidalCategory` instance on it), hence the
-  `MonoidalPreadditive` and `MonoidalLinear` instances on it, the strong monoidal structure on
-  `Free.embedding R C` and on `Free.lift R F`; the linear pivotal presentation `Pres_R(Σ, ρ)`
-  and its universal property, and the category of Hopf modules that are finitely generated
-  projective over a commutative ring.
-* Layer 1: the quantum exterior algebra over `ℤ[v, v⁻¹]`, the categories `Fund_R(SL_n)`,
+  (neither Mathlib nor Tau Ceti puts a `MonoidalCategory` instance on it), hence the linear
+  pivotal presentation `Pres_R(Σ, ρ)` and its universal property; the category structure on
+  `FGPHopfModuleCat R H`.
+* Layer 1: the quantum exterior algebra over `ℤ[v, v⁻¹]`, the categories `FundRep_R(SL_n)`,
   `Rep_q(G)` and `Tilt_q(G)` (QuantumGroupsAtRootsOfUnity), and the Hom-rank formula.
 * Layers 2–4: the spider `Sp_R(SL_n)`, the functor `Γ_n`, light and double ladders, clasps, the
   equivalence with tilting modules and the comparison with `TL(R, −δ)`.
@@ -36,7 +30,7 @@ namespace TauCetiRoadmap.SpidersAndWebs
 
 open CategoryTheory MonoidalCategory TauCeti
 
-universe v u
+universe w v u
 
 /-! ## Layer 0: generated tensor ideals -/
 
@@ -95,13 +89,32 @@ theorem tensorIdealSpan_hom_eq (S : ∀ X Y : C, Set (X ⟶ Y)) (X Y : C) :
 
 end GeneratedIdeal
 
-/-! ## Layer 1: `n`-bounded weights and minuscule paths -/
+/-! ## Layer 0: Hopf modules over a commutative ring -/
 
-/-- A `gl_m` weight `k : Fin m → ℤ` is **`n`-bounded** when every entry lies in `[0, n]`
-(Cautis–Kamnitzer–Morrison §4.1): these are the weights of `U̇(gl_m)` that survive in the
-quotient `U̇^n(gl_m)` (§5.1). -/
-def IsNBounded (n : ℕ) {m : ℕ} (k : Fin m → ℤ) : Prop :=
-  ∀ i, 0 ≤ k i ∧ k i ≤ n
+/-- An object of the category `FGPHopfModuleCat R H` of §0.4: a module over the Hopf `R`-algebra
+`H` whose underlying `R`-module is finitely generated and projective. The `R`-linear, monoidal,
+rigid and pivotal structures of §0.4 are not statable at the pins. -/
+structure FGPHopfModuleCat (R : Type u) [CommRing R] (H : Type v) [Ring H] [HopfAlgebra R H]
+    where
+  /-- The underlying type. -/
+  carrier : Type w
+  [isAddCommGroup : AddCommGroup carrier]
+  [isModule : Module H carrier]
+  [isModuleBase : Module R carrier]
+  [isScalarTower : IsScalarTower R H carrier]
+  [isFinite : Module.Finite R carrier]
+  [isProjective : Module.Projective R carrier]
+
+/-! ## Layer 1: quantum binomials and minuscule paths -/
+
+/-- **Quantum binomials in `δ`** (§1.1, Elias, Definition 2.3): for `m ∈ ℤ` and `k ∈ ℕ` the
+quotient `[m][m−1]⋯[m−k+1] / [k]!` is a polynomial in `δ`, unique since `ℤ[δ]` is a domain. Here
+`[j] = S_(j−1)(δ)` is Mathlib's rescaled Chebyshev polynomial of the second kind, which is
+`TauCeti.qInt` for `j ≥ 0` and satisfies `[−j] = −[j]`. -/
+theorem existsUnique_deltaBinomial (m : ℤ) (k : ℕ) :
+    ∃! p : Polynomial ℤ, p * ∏ i ∈ Finset.range k, Polynomial.Chebyshev.S ℤ (i : ℤ) =
+      ∏ i ∈ Finset.range k, Polynomial.Chebyshev.S ℤ (m - 1 - i) :=
+  sorry
 
 /-- A **minuscule path** for `GL_n` along the word `w = (a₁, …, a_d)` of exterior-power labels
 (§1.4): a choice of an `aᵢ`-element subset `Sᵢ ⊆ {0, …, n − 1}` for each step such that every
@@ -124,55 +137,5 @@ of `V^⊗2m` and the dimension of the Temperley–Lieb hom space `0 → 2m`. -/
 theorem card_minusculePath_two (m : ℕ) :
     Nat.card {p : MinusculePath 2 (2 * m) (fun _ ↦ 1) // p.weight = fun _ ↦ m} = catalan m :=
   sorry
-
-/-! ## Layer 2: generating morphisms of the free `SL_n` spider -/
-
-/-- A boundary point of an `SL_n` web: a label and an orientation (`true` for upward). -/
-abbrev Point := ℕ × Bool
-
-/-- The **generating morphisms of the free spider** `FSp(SL_n)` (§2.1, Cautis–Kamnitzer–Morrison
-§2.1), with labels read in `ℕ`; the well-typed generators are those satisfying `Gen.Valid`. Cups
-and caps are not generators: they are the duality data of the pivotal presentation (§0.3). -/
-inductive Gen (n : ℕ) : Type
-  /-- The merge `k, l → k + l` of upward strands. -/
-  | merge (k l : ℕ)
-  /-- The split `k + l → k, l` of upward strands. -/
-  | split (k l : ℕ)
-  /-- The tag turning an upward `k` strand into a downward `n − k` strand, with the tag on the
-  left (`true`) or the right (`false`) side. -/
-  | tag (k : ℕ) (left : Bool)
-  deriving DecidableEq
-
-namespace Gen
-
-variable {n : ℕ}
-
-/-- The source word of a generator. -/
-def source : Gen n → List Point
-  | merge k l => [(k, true), (l, true)]
-  | split k l => [(k + l, true)]
-  | tag k _ => [(k, true)]
-
-/-- The target word of a generator. -/
-def target : Gen n → List Point
-  | merge k l => [(k + l, true)]
-  | split k l => [(k, true), (l, true)]
-  | tag k _ => [(n - k, false)]
-
-/-- Well-typed generators: every label lies in `{1, …, n − 1}`. -/
-def Valid : Gen n → Prop
-  | merge k l => 1 ≤ k ∧ 1 ≤ l ∧ k + l ≤ n - 1
-  | split k l => 1 ≤ k ∧ 1 ≤ l ∧ k + l ≤ n - 1
-  | tag k _ => 1 ≤ k ∧ k ≤ n - 1
-
-instance (g : Gen n) : Decidable g.Valid := by
-  cases g <;> unfold Valid <;> infer_instance
-
-example : (merge 1 1 : Gen 3).target = [(2, true)] := rfl
-example : (tag 1 true : Gen 3).target = [(2, false)] := rfl
-example : (merge 1 1 : Gen 3).Valid := by decide
-example : ¬ (merge 1 2 : Gen 3).Valid := by decide
-
-end Gen
 
 end TauCetiRoadmap.SpidersAndWebs
