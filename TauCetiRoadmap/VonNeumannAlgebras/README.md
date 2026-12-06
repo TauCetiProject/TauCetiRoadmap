@@ -298,6 +298,8 @@ state, with n=1 and the zero algebra handled separately.
 
 ## Layer 1: Operator topologies and the bicommutant theorem
 
+### 1.1 Operator topologies on B(H)
+
 Use `ContinuousLinearMapWOT` and Mathlib's SOT `PointwiseConvergenceCLM`
 (`H →Lₚₜ[ℂ] H`), and develop compatible strong-star,
 ultraweak, and ultrastrong wrappers. The generic facts about the SOT and WOT of bounded maps
@@ -348,7 +350,9 @@ own locally convex structure for the ultraweak and ultrastrong wrappers) and
 `LinearEquiv.image_closure_of_convex`; BanachSpaceTheory B1's generic SOT/WOT facts listed above
 and its weak and weak-star continuity criteria by evaluation; Layer 0's C*-structure on `B(H)`.
 
-**Weak limits of projections.** On every infinite-dimensional complete complex
+### 1.2 Weak limits of projections
+
+On every infinite-dimensional complete complex
 Hilbert space H, prove that the WOT closure of the orthogonal projections in
 B(H) is exactly the positive contractions `0≤A≤1`; prove the same ultraweak
 closure statement using bounded-set agreement. Construct the approximating
@@ -376,7 +380,17 @@ weak-limit statement is made without it).
 State the WOT closure theorem on Mathlib's WOT copy and positive-operator order as
 `closure_isStarProjection_eq_positive_contractions`.
 *Needs:* Mathlib `IsStarProjection`, the positive-operator order, the continuous functional calculus
-for `sqrt(C(1−C))`, `H →WOT[ℂ] H`; the bounded-set agreement of WOT and ultraweak topologies above.
+for `sqrt(C(1−C))`, `H →WOT[ℂ] H`; §1.1's bounded-set agreement of WOT and ultraweak topologies
+and its bounded-ball metrizability.
+
+**Checks.**
+
+- On `H=ℂ` the scalar `1/2` is a positive contraction that is not a limit of projections
+  (the projections are `{0,1}`), so the infinite-dimensionality hypothesis of the projection
+  closure theorem cannot be dropped; on ℓ² the rank-one projections `P_n` onto `e_n` tend to
+  0 in WOT and SOT with `‖P_n‖=1`.
+
+### 1.3 The bicommutant theorem and Kaplansky density
 
 For every unital star subalgebra A of B(H), identify its WOT, SOT, ultraweak, and ultrastrong
 closures with A'' (Houdayer, Theorem 3.1, p. 12; Peterson, Theorem 2.5.6, p. 29; Jones, Theorem
@@ -414,7 +428,7 @@ unit ball of a unital star subalgebra A is the closed unit ball of A'', is
 functional calculus (the Kaplansky function `t↦2t/(1+t²)`); RepresentationTheory/SemisimpleAlgebras'
 finite double centralizer; Tau Ceti
 `StarSubalgebra.exists_forall_norm_sub_apply_lt_of_mem_centralizer_centralizer` and
-`VonNeumannAlgebra.adjoin`; the topologies above.
+`VonNeumannAlgebra.adjoin`; §1.1's topologies.
 
 **Checks.**
 
@@ -441,10 +455,6 @@ finite double centralizer; Tau Ceti
   ultraweak closedness, which the Krein–Šmulian theorem decides there (Tau Ceti's
   `Submodule.isClosed_iff_isClosed_inter_closedBall_zero_one`, read through the trace-class
   predual of V4.Core).
-- On `H=ℂ` the scalar `1/2` is a positive contraction that is not a limit of projections
-  (the projections are `{0,1}`), so the infinite-dimensionality hypothesis of the projection
-  closure theorem cannot be dropped; on ℓ² the rank-one projections `P_n` onto `e_n` tend to
-  0 in WOT and SOT with `‖P_n‖=1`.
 
 ### Examples
 
@@ -458,11 +468,13 @@ finite double centralizer; Tau Ceti
 
 ### Dependencies
 
+Each section states its needs; §§1.2 and 1.3 build on §1.1. The layer as a whole uses:
+
 - Mathlib `ContinuousLinearMapWOT`, `H →Lₚₜ[ℂ] H`, `banach_steinhaus`, positive-operator order.
 - Tau Ceti `StarSubalgebra.exists_forall_norm_sub_apply_lt_of_mem_centralizer_centralizer` and
-  `VonNeumannAlgebra.adjoin` (the von Neumann density theorem and generated algebras).
-- Layer 0 (C*-algebra structure on concrete algebras).
-- RepresentationTheory/SemisimpleAlgebras (finite-dimensional double centralizer).
+  `VonNeumannAlgebra.adjoin` (the von Neumann density theorem and generated algebras), in §1.3.
+- Layer 0 (C*-algebra structure on concrete algebras), in §1.1.
+- RepresentationTheory/SemisimpleAlgebras (finite-dimensional double centralizer), in §1.3.
 - Mathlib `geometric_hahn_banach_closed_point`, `ContinuousLinearMapWOT.instLocallyConvexSpace`,
   `UniformConvergenceCLM.locallyConvexSpace` and `UniformConvergenceCLM.continuousSMul` (local
   convexity and scalar continuity of the WOT and SOT), `LinearEquiv.image_closure_of_convex`
@@ -472,7 +484,7 @@ finite double centralizer; Tau Ceti
   the `ContinuousStar` instance of `H →WOT[ℂ] H`.
 - BanachSpaceTheory B1 (operator topologies: norm ⇒ SOT ⇒ WOT, norm boundedness of convergent
   sequences, bounded joint SOT continuity of products and its failure for nets; the weak-star
-  continuity criterion by evaluation on the predual side).
+  continuity criterion by evaluation on the predual side), in §1.1.
 
 ## Layer 2: Elementary algebra, corners, and tensors
 
@@ -3299,6 +3311,8 @@ Bost–Connes Theorem 5, Laca–Raeburn and Neshveyev are the sources (Reference
 
 ## Layer 11: Weights, Connes invariants, and continuous cores
 
+### 11.1 Weights, left Hilbert algebras and the centralizer corner
+
 Define faithful normal semifinite weights on the positive cone, domains `n_φ` and `m_φ`,
 GNS construction, support, semifiniteness, normal limits, scalar rescaling and restriction.
 Prove every von Neumann algebra admits such a weight, without σ-finiteness:
@@ -3353,8 +3367,8 @@ Theorem VIII.2.6, as used for the centralizer corner in
 [Hiai Remark 13.18](https://arxiv.org/html/2004.02383#S13.Thmthm18).
 The state version is compared with V10; no state-based regularization
 lemma is assumed for an unbounded weight.
-*Needs:* V10.StandardRealSubspaces, V10.ModularTheory and V10.Affiliation,
-V4.Normality's supports and normal functionals,
+*Needs:* §V10.StandardRealSubspaces, §V10.ModularTheory and §V10.Affiliation,
+§V4.Normality's supports and normal functionals,
 Layer 6's tracial weights, Tau Ceti's Stone theorem and Mathlib's Lax–Milgram theorem;
 Takesaki II, VI.1, VII.1–VII.2 and Theorem
 VIII.2.6, Rieffel–van Daele, §5, and Hiai, Remark 13.18, are the sources.
@@ -3373,6 +3387,8 @@ VIII.2.6, Rieffel–van Daele, §5, and Hiai, Remark 13.18, are the sources.
 - CentralizerCornerRestriction on `M₂(ℂ)` with the weight above and `p=e₁₁` (fixed by `σ^φ`)
   gives `θ_p=(2/3)·id` on `pMp=ℂ`, with trivial modular group, as the formula requires.
 
+### 11.2 Tensor products of weights
+
 Construct tensor-product n.s.f. weights on spatial von Neumann tensors
 from the algebraic tensor product of their full left Hilbert algebras,
 its left-Hilbert-algebra completion and full closure, then the
@@ -3384,7 +3400,9 @@ laws, the GNS tensor-product identification, and
 `σ_t^(φ⊗ψ)=σ_t^φ⊗σ_t^ψ`, with the corresponding modular-operator
 and conjugation formulas. Include finite matrix traces and the semifinite
 trace on B(H); use 0·∞=0 in the extended-positive evaluation formula.
-*Needs:* the full left Hilbert algebras above, V2's spatial tensor product, V6's traces.
+*Needs:* §11.1 (its full left Hilbert algebras), Layer 2's spatial tensor product, Layer 6's traces.
+
+### 11.3 The standard form
 
 Construct the standard form for every von Neumann algebra from this GNS
 representation: a Hilbert space H, conjugation J and natural cone
@@ -3409,9 +3427,11 @@ its history), using these standard forms, V4.Normality's faithful representation
 and full/cyclic commutant-projection reductions; include arbitrary
 representations and Hilbert-space multiplicities. A faithful normal state is not an assumption
 of this general standard-form theorem.
-*Needs:* the weight GNS construction above, V10.ModularTheory's natural cone, V4.Normality's
-amplification, V2's commutation theorem for `B(K)` factors; Takesaki II, IX.1.2 and
+*Needs:* §11.1 (the weight GNS construction), §V10.ModularTheory's natural cone, §V4.Normality's
+amplification, Layer 2's commutation theorem for `B(K)` factors; Takesaki II, IX.1.2 and
 IX.1.13–IX.1.18, and Hiai, §3 (Theorems 3.12–3.13), are the sources.
+
+### 11.4 Operator-valued weights and spatial derivatives
 
 Define the extended positive cone of N using additive homogeneous lower-semicontinuous
 functions on N_*⁺, and operator-valued weights M⁺→N̂⁺ by additivity, positive homogeneity,
@@ -3451,9 +3471,11 @@ spatial-derivative additive-form law and its
 orthogonal-support consequence
 `e(dφ′/dΨ)^(it)=(dφ/dΨ)^(it)` by the positive closed-form sum;
 use the faithful implementation to obtain the supported identity.
-*Needs:* Layer 2's central-support/kernel and compressed-commutant theorems, CentralizerCornerRestriction
-above, closed positive forms (built here on V10.ClosedOperators); Hiai, §8 (operator valued
-weights) and §13 (spatial derivatives), are the sources.
+*Needs:* Layer 2's central-support/kernel and compressed-commutant theorems, §11.1
+(CentralizerCornerRestriction), §V10.ClosedOperators for the closed positive forms built here; Hiai,
+§8 (operator valued weights) and §13 (spatial derivatives), are the sources.
+
+### 11.5 Relative modular operators
 
 Own **RelativeModularComparison** with numerator-first convention
 `Δ_(φ,ψ)`, for normal semifinite φ and faithful n.s.f. ψ.
@@ -3522,9 +3544,11 @@ supply the general-weight GNS construction. In
 additivity law, Proposition 13.16 the support law, Theorem 13.17 the
 implementation theorem, and Remark 13.18 the supported-power and
 supported-cocycle comparison.
-*Needs:* the general-weight standard form and cone uniqueness above, Layer 1's Kaplansky theorem,
-Layer 2's central-support kernel theorem, the spatial derivative above; Hiai, Proposition 3.8, §12,
+*Needs:* §11.3's general-weight standard form and cone uniqueness, §1.3 (Kaplansky's theorem),
+Layer 2's central-support kernel theorem, §11.4's spatial derivative; Hiai, Proposition 3.8, §12,
 Propositions 13.6, 13.14, 13.16, Theorem 13.17 and Remark 13.18.
+
+### 11.6 Connes cocycles and the outer modular flow
 
 First for two faithful n.s.f. weights φ and ψ, construct the faithful
 balanced weight `Φ(x)=φ(x₁₁)+ψ(x₂₂)` on M⊗M₂. Prove its two
@@ -3565,8 +3589,10 @@ and balanced-weight comparisons.
 Define Out(M) as automorphisms modulo inner ones. Using faithful n.s.f.
 weights, construct the canonical homomorphism ℝ→Out(M) and prove
 weight independence.
-*Needs:* CentralizerCornerRestriction, the spatial derivative and RelativeModularComparison above,
-V2's matrix amplification `M⊗M₂`; Hiai, §§7.2 and 12.2.
+*Needs:* §11.1 (CentralizerCornerRestriction), §11.4's spatial derivative and §11.5
+(RelativeModularComparison), Layer 2's matrix amplification `M⊗M₂`; Hiai, §§7.2 and 12.2.
+
+### 11.7 Weight perturbations and the Pedersen–Takesaki theorem
 
 For a faithful n.s.f. base weight φ and a positive self-adjoint operator h affiliated with the
 weight centralizer, define `φ_h(x)=lim_(ε↓0) φ(h_ε^(1/2)xh_ε^(1/2))` with `h_ε=h(1+εh)⁻¹`.
@@ -3594,10 +3620,10 @@ and that a modular flow is implemented by a strongly continuous
 one-parameter unitary group in M exactly when M is semifinite.
 Construct the trace from the density/inner modular implementation.
 Thus nontrivial outer modular action rules out semifiniteness.
-*Needs:* the cocycles and spatial derivatives above, V10.TracialLp's tracial Radon–Nikodym
-theorem, V10.Affiliation; Mathlib `Derivation`; Hiai, §9, and Takesaki II, Chapter VIII, §3, are
-the sources; the Kadison–Sakai theorem is Sakai, *C*-algebras and W*-algebras*, Theorem 4.1.6
-(cited by locator).
+*Needs:* §11.6's cocycles, §11.4's spatial derivatives, §11.1 (CentralizerCornerRestriction),
+§V10.TracialLp (its tracial Radon–Nikodym theorem), §V10.Affiliation; Mathlib `Derivation`;
+Hiai, §9, and Takesaki II, Chapter VIII, §3, are the sources; the Kadison–Sakai theorem is Sakai,
+*C*-algebras and W*-algebras*, Theorem 4.1.6 (cited by locator).
 
 **Checks.**
 
@@ -3614,6 +3640,8 @@ the sources; the Kadison–Sakai theorem is Sakai, *C*-algebras and W*-algebras*
   `Tr(h·)=φ_h` with h its density matrix, and the theorem reduces to the trace duality of the
   Conventions.
 
+### 11.8 Takesaki's conditional-expectation theorem
+
 For an n.s.f. weight φ and a unital von Neumann subalgebra N⊆M,
 prove Takesaki's conditional-expectation theorem (for a faithful normal state: Hiai, Theorem
 6.6; for a faithful normal semifinite weight: Takesaki II, Theorem IX.4.2, cited by locator): if
@@ -3624,8 +3652,10 @@ the converse, restriction/support and composition laws. Specialize to
 states and to traces, obtaining expectations onto every subalgebra of
 a finite tracial algebra. NoncommutativeIntegration I4 consumes this
 theorem and owns its Lp inclusions and contractive projections.
-*Needs:* the weight GNS and modular groups above, V7.Index's trace-preserving expectation as the
-tracial case, V10.KMS's centralizer.
+*Needs:* §11.1 (the weight GNS construction and modular groups), §V7.Index's trace-preserving
+expectation as the tracial case, §V10.KMS's centralizer.
+
+### 11.9 The invariants S and T, ratio sets and absorption
 
 Define T(M) as the kernel of the canonical homomorphism ℝ→Out(M),
 and S(M) as the intersection of modular spectra over faithful
@@ -3663,8 +3693,8 @@ and amplification returning from the corner. Prove the general
 finite-coordinate extraction and regrouping step of Araki–Woods Lemma7.5;
 binary absorption alone does not suffice for arbitrary matrix products.
 Deduce absorption of R_λ when λ and its powers are in r_∞(M,Ω).
-*Needs:* the cocycles and `Out(M)` above, V10.ModularTheory, Layer 2's incomplete tensor product and
-Layer 8's product automorphisms, V4.Normality; Connes 1973, §3 (the invariants S and T) and §3.6.1,
+*Needs:* §11.6's cocycles and `Out(M)`, §V10.ModularTheory, Layer 2's incomplete tensor product and
+Layer 8's product automorphisms, §V4.Normality; Connes 1973, §3 (the invariants S and T) and §3.6.1,
 Araki–Woods, Definition 3.2, Lemmas 5.4 and 7.5 and Theorem 7.6, are the sources.
 
 **Checks.**
@@ -3679,6 +3709,8 @@ Araki–Woods, Definition 3.2, Lemmas 5.4 and 7.5 and Theorem 7.6, are the sourc
   `{0}∪λ^ℤ`; for the one-coordinate ratio the subgroup generated is `λ^ℤ` already, but for the
   `M₃` product with `ρ=diag(1,λ,μ)/(1+λ+μ)` and irrational `log λ/log μ` the ratio set is `[0,∞)`,
   which the subgroup generated by one-coordinate ratios (`λ^ℤμ^ℤ`, countable) is not.
+
+### 11.10 Property L_μ and ITPFI factors of type III₁
 
 Define Connes's property L_μ for 0≤μ≤1/2: for each normal state φ
 and ε>0 there is a partial isometry u with `u²=0`,
@@ -3702,8 +3734,10 @@ divergent-mass criterion. Use general two-sided absorption to identify
 all separable-predual ITPFI III₁ factors with this model, including
 products with arbitrary finite matrix coordinate sizes. Prove the Powers
 and dense-ratio M₃ product computations, including divergent mass.
-*Needs:* the ratio-set and absorption theory above; Connes 1973, 3.5.4 (property `L_μ`), and
+*Needs:* §11.9's ratio-set and absorption theory; Connes 1973, 3.5.4 (property `L_μ`), and
 Araki–Woods, Theorem 7.6.
+
+### 11.11 Harmonic analysis: the double dual, characters and uniqueness
 
 For arbitrary locally compact Hausdorff abelian G, develop the shared
 harmonic-analysis layer using Mathlib `PontryaginDual`, Tau Ceti
@@ -3718,6 +3752,9 @@ Tau Ceti's `MeasureTheory.FiniteMeasure.ext_of_forall_pontryaginMeasureTransform
 Use V8.RegularL2's commutative reduced group C*-algebra `C*_r(G)`, the norm closure of
 `λ(L¹(G))` on L²(G). The targets below are built in the order stated; the embedding and character
 targets consume no Fourier inversion theorem.
+*Needs:* §V8.RegularL2; BanachAlgebras A7.CharactersAndUniqueness; Mathlib `PontryaginDual`; Tau
+Ceti `Analysis/Fourier/Pontryagin` and
+`MeasureTheory.FiniteMeasure.ext_of_forall_pontryaginMeasureTransform_eq_of_innerRegular`.
 
 **V11.DoubleDualEmbedding — point separation and the closed embedding.** Own the following
 inversion-free theorem: ev is an injective continuous group
@@ -3741,7 +3778,7 @@ image: ev(G) is a locally compact subgroup of the Hausdorff group dual(dual G); 
 compact dense subset of a Hausdorff space is open in it, so ev(G) is an open, hence closed,
 subgroup of its closure, and equals it. No character space of C*_r(G), unitization, Fourier
 uniqueness or double-dual surjectivity enters this proof.
-*Needs:* V8.RegularL2; Tau Ceti `ContRepresentation.exists_pontryaginMeasureTransform_eq_inner`
+*Needs:* §V8.RegularL2; Tau Ceti `ContRepresentation.exists_pontryaginMeasureTransform_eq_inner`
 and `TauCeti.PontryaginDual.continuous_coe_eval_const`; Mathlib `PontryaginDual` (compact-open topology,
 evaluation continuity) and regular Haar measure.
 
@@ -3764,7 +3801,7 @@ Plancherel below. Include the trivial group, where C*_r(G)=ℂ, Ω is one point 
 trivial character.
 *Needs:* BanachAlgebras §3.1 and A7.CharactersAndUniqueness; Mathlib `characterSpace`
 compactness, `Unitization.starLift`, `Unitization.fstHom` and `gelfandTransform_isometry`;
-V8.RegularL2.
+§V8.RegularL2.
 
 **V11.FourierUniqueness — on finite measures and on L¹.** The uniqueness theorems that
 inversion uses are consumed, not proved here. On G: for f∈L¹(G,μ), `f̂=0` forces f=0 almost
@@ -3795,15 +3832,11 @@ needs a countability or global σ-finiteness hypothesis. Include f=0 and the tri
   convention would make γ_φ the conjugate character `n↦w⁻ⁿ`. As ℤ is discrete, C*_r(ℤ) is unital
   and ∞ is isolated in Ω⁺, whereas for G=ℝ the algebra C*_r(ℝ) is nonunital and Ω⁺ is the
   one-point compactification of Ω≅ℝ.
-- For G=ℤ with counting measure the dual Haar measure is the normalized Haar measure m of 𝕋, of
-  total mass 1: `∫(Σ_k f(k)z^k)z^(−n)dm(z)=f(n)`, whereas arc length, of mass 2π, would give
-  `2πf(n)`.
-- For G=ℝ with Lebesgue measure and `γ_y(x)=e^(ixy)`, the dual Haar measure is `dy/(2π)`: for
-  `f=1_[0,1]`, `|f̂(y)|²=(sin(y/2)/(y/2))²` and `∫|f̂(y)|²dy/(2π)=1=‖f‖₂²`, as Plancherel
-  requires, whereas Lebesgue measure dy would give 2π.
 - Uniqueness needs regularity of the measures, not only finiteness: on G it is stated for finite
   regular complex measures, and on dual G for finite inner regular measures; it is not asserted
   for arbitrary finite Borel measures on a nonmetrizable group.
+
+### 11.12 Fourier inversion, Plancherel and Pontryagin duality
 
 Consume V11.FourierUniqueness before constructing inversion on its integrable domain, for
 f∈L¹ with f̂∈L¹(dual G), `f(x)=∫f̂(γ)conj(γ(x))dγ` a.e. for the dual Haar measure normalized by
@@ -3821,11 +3854,22 @@ naturality, and Fourier/Haar rescaling compatibilities. Give compact-support den
 harmonic-analysis layer is independent of the countability assumption on the normal
 crossed-product construction and supplies OperatorAlgebraDynamics D4's arbitrary-LCA Takai
 duality.
-*Needs:* V11.DoubleDualEmbedding, V11.UnitizationCharacters, V11.FourierUniqueness,
-V8.RegularL2; BanachAlgebras A7.CharactersAndUniqueness; Tau Ceti
+*Needs:* §§11.11, V11.DoubleDualEmbedding, V11.UnitizationCharacters and V11.FourierUniqueness,
+§V8.RegularL2; BanachAlgebras A7.CharactersAndUniqueness; Tau Ceti
 `ContRepresentation.exists_pontryaginMeasureTransform_eq_inner` and
 `MeasureTheory.FiniteMeasure.ext_of_forall_pontryaginMeasureTransform_eq_of_innerRegular`;
 Mathlib `PontryaginDual` and Haar measure; AmenableGroups Layer 7.
+
+**Checks.**
+
+- For G=ℤ with counting measure the dual Haar measure is the normalized Haar measure m of 𝕋, of
+  total mass 1: `∫(Σ_k f(k)z^k)z^(−n)dm(z)=f(n)`, whereas arc length, of mass 2π, would give
+  `2πf(n)`.
+- For G=ℝ with Lebesgue measure and `γ_y(x)=e^(ixy)`, the dual Haar measure is `dy/(2π)`: for
+  `f=1_[0,1]`, `|f̂(y)|²=(sin(y/2)/(y/2))²` and `∫|f̂(y)|²dy/(2π)=1=‖f‖₂²`, as Plancherel
+  requires, whereas Lebesgue measure dy would give 2π.
+
+### 11.13 Crossed products by locally compact groups and Takesaki duality
 
 Construct crossed products by second-countable locally compact groups with
 pointwise strong-star continuous normal actions on `L²(G,H)`, Haar and
@@ -3837,8 +3881,11 @@ construct dual actions and prove Takesaki duality
 `(M⋊G)^(dual G)=M` with its coefficient inclusion, first on Fourier
 coefficients and then on arbitrary bounded operators. Include the
 normalized averaging corner for finite abelian G.
-*Needs:* V8.LCHRegularNormalBridge, V8.RegularL2, the harmonic-analysis layer above,
-V4.Normality, Layer 2's spatial tensor product; Hiai, §10, and Takesaki II, Chapter X, are the sources.
+*Needs:* §§V8.LCHRegularNormalBridge and V8.RegularL2, the harmonic-analysis layer of §§11.11,
+V11.DoubleDualEmbedding, V11.UnitizationCharacters, V11.FourierUniqueness and 11.12, §V4.Normality,
+Layer 2's spatial tensor product; Hiai, §10, and Takesaki II, Chapter X, are the sources.
+
+### 11.14 Dual weights, the continuous core and the flow of weights
 
 Prove the dual-weight modular formulas for M⋊_σ^φℝ:
 `σ_t^(φ̂)(π(x))=π(σ_t^φ(x))` and `σ_t^(φ̂)(u_s)=u_s`,
@@ -3871,7 +3918,26 @@ For type III factors, prove the core is a factor
 exactly in type III₁, using the preceding center/flow description;
 then it is a type II∞ factor. Treat the zero algebra separately,
 whose core is zero. Define flows on standard measure algebras, conjugacy
-modulo null sets, ergodicity, transitivity and nonsingularity. For flow realization,
+modulo null sets, ergodicity, transitivity and nonsingularity.
+*Needs:* §11.13's crossed products and dual actions, §11.6 (Connes cocycles), §11.7's
+density/cocycle theorem, §11.4's operator-valued weights, §11.9 (the Connes spectrum), Layer 6's
+semifinite traces, §V4.0.Decomposition's measurable selection; Connes–Takesaki 1977 and Takesaki
+II, Chapter XII, §1, are the sources.
+
+**Checks.**
+
+- For `M=ℂ` the core is `L(ℝ)≅L∞(ℝ)` by Fourier transform, `u_t↦(σ↦e^(itσ))`, `h_φ(σ)=e^σ`,
+  `Tr(f)=∫f(σ)e^(−σ)dσ`, and `θ_s` is translation by s, so `Tr∘θ_s=e^s Tr`; with the dual
+  character `exp(−ist)` instead the scaling would read `e^(−s)`: this pins the sign convention.
+- For a semifinite factor with trace τ the core is `M⊗̄L∞(ℝ)`, its center `L∞(ℝ)`, and the flow of
+  weights is translation on ℝ; for `R_λ` the center of the core is `L∞(ℝ/(log λ)ℤ)` and the flow
+  is periodic with least period `|log λ|`.
+- The zero algebra has zero core; a nonzero type III algebra has a core with no finite central
+  summand (a finite summand would give a finite-trace corner of M).
+
+### 11.15 Measured equivalence relations and full groups
+
+For flow realization,
 construct countable nonsingular measured equivalence relations on standard probability
 spaces, their Radon–Nikodym cocycles, untwisted regular groupoid
 von Neumann algebras with Cartan expectation, Maharam extensions and
@@ -3895,7 +3961,29 @@ orderings, measurable successor maps and a conull limiting exhaustion;
 prove the converse for nonsingular transformations by measurable
 marker partitions and finite orbit intervals. Include finite orbit
 components and aperiodic components separately. FactorRigidity, Layer 7 (§7.1),
-consumes this relation API and owns its p.m.p. cost theory. Prove the modular spectrum/ratio-set and
+consumes this relation API and owns its p.m.p. cost theory.
+*Needs:* §11.14's flows, §V4.0.Decomposition's measurable selection.
+
+**Checks.**
+
+- The trivial relation (equality) on [0,1] has full group `{id}` and regular algebra `L∞[0,1]`;
+  the orbit relation of an irrational rotation `R_α` of the circle contains every `R_(nα)` in its
+  full group, and `d(R_(nα),id)=1` for n≠0, since a nontrivial rotation moves every point. The
+  uniform metric is therefore not the weak topology, in which `R_(n_kα)→id` along any `n_kα→0`
+  mod 1.
+- For the dyadic odometer T on `{0,1}^ℕ` with the product of fair coins, the tail relation is
+  hyperfinite with `R_n={(x,y): x_k=y_k for k>n}`, whose classes have `2ⁿ` points. T lies in no
+  `[R_n]`, since on `{x_1=⋯=x_n=1}` it changes coordinate n+1, but the map `T_n` adding 1 modulo
+  `2ⁿ` in the first n coordinates lies in `[R_n]` and agrees with T off that set, so
+  `d(T,T_n)=2^(−n)→0`, as `[R]=closure(⋃ₙ[R_n])` requires.
+- The orbit relation of the Bernoulli shift of F₂ on `{0,1}^(F₂)` is not hyperfinite: its regular
+  algebra `L∞(X)⋊F₂` contains `L(F₂)` with a trace-preserving conditional expectation, while V13
+  shows that a hyperfinite relation has an injective regular algebra, that injectivity passes to
+  expected subalgebras, and that `L(F₂)` is not injective.
+
+### 11.16 Flow realization and the discrete decomposition
+
+Prove the modular spectrum/ratio-set and
 continuous-core/associated-flow identifications. Prove every properly ergodic flow admits
 a free nonsingular ergodic ℤ-transformation with that associated flow, giving
 a III₀ factor. Construct a measurable cross-section with positive
@@ -3917,35 +4005,12 @@ it is II∞. Prove its semifinite centralizer
 and eigen-isometry Fourier decomposition,
 as a II∞ crossed product by a trace-scaling ℤ action, and specify equivalence by cocycle conjugacy: β_n=Ad(w_n)∘ηα_nη⁻¹ with
 `w_(n+m)=w_n(ηα_nη⁻¹)(w_m)`; prove this gives isomorphic crossed products.
-*Needs:* the crossed products and dual actions above, the Connes cocycles, V6's semifinite traces,
-V4.0.Decomposition's measurable selection, the measured equivalence relations of this layer;
-Connes–Takesaki 1977, Takesaki II, Chapter XII, §1, and Haagerup 1979, Theorems 1.2–1.3, are the
-sources.
+*Needs:* §11.14's continuous core and flow of weights, §11.15's measured equivalence relations,
+§11.13's crossed products, §11.6 (Connes cocycles), §11.7's weight perturbations, §11.9's ratio sets,
+Layer 6's semifinite traces, §V4.0.Decomposition's measurable selection; Connes–Takesaki 1977 and
+Haagerup 1979, Theorems 1.2–1.3, are the sources.
 
-**Checks.**
-
-- For `M=ℂ` the core is `L(ℝ)≅L∞(ℝ)` by Fourier transform, `u_t↦(σ↦e^(itσ))`, `h_φ(σ)=e^σ`,
-  `Tr(f)=∫f(σ)e^(−σ)dσ`, and `θ_s` is translation by s, so `Tr∘θ_s=e^s Tr`; with the dual
-  character `exp(−ist)` instead the scaling would read `e^(−s)`: this pins the sign convention.
-- For a semifinite factor with trace τ the core is `M⊗̄L∞(ℝ)`, its center `L∞(ℝ)`, and the flow of
-  weights is translation on ℝ; for `R_λ` the center of the core is `L∞(ℝ/(log λ)ℤ)` and the flow
-  is periodic with least period `|log λ|`.
-- The zero algebra has zero core; a nonzero type III algebra has a core with no finite central
-  summand (a finite summand would give a finite-trace corner of M).
-- The trivial relation (equality) on [0,1] has full group `{id}` and regular algebra `L∞[0,1]`;
-  the orbit relation of an irrational rotation `R_α` of the circle contains every `R_(nα)` in its
-  full group, and `d(R_(nα),id)=1` for n≠0, since a nontrivial rotation moves every point. The
-  uniform metric is therefore not the weak topology, in which `R_(n_kα)→id` along any `n_kα→0`
-  mod 1.
-- For the dyadic odometer T on `{0,1}^ℕ` with the product of fair coins, the tail relation is
-  hyperfinite with `R_n={(x,y): x_k=y_k for k>n}`, whose classes have `2ⁿ` points. T lies in no
-  `[R_n]`, since on `{x_1=⋯=x_n=1}` it changes coordinate n+1, but the map `T_n` adding 1 modulo
-  `2ⁿ` in the first n coordinates lies in `[R_n]` and agrees with T off that set, so
-  `d(T,T_n)=2^(−n)→0`, as `[R]=closure(⋃ₙ[R_n])` requires.
-- The orbit relation of the Bernoulli shift of F₂ on `{0,1}^(F₂)` is not hyperfinite: its regular
-  algebra `L∞(X)⋊F₂` contains `L(F₂)` with a trace-preserving conditional expectation, while V13
-  shows that a hyperfinite relation has an injective regular algebra, that injectivity passes to
-  expected subalgebras, and that `L(F₂)` is not injective.
+### 11.17 Dominant weights and integrability
 
 For separable-predual type III factors define infinite multiplicity
 of an n.s.f. weight by proper infiniteness of its centralizer. Prove
@@ -3966,9 +4031,9 @@ Include the weight-comparison/support and integrability theory of
 Takesaki II XII.4.4,4.18–4.21: construct the center-valued support
 in the balanced-weight algebra, its order/comparison theorem, and
 identify integrability with continuity of its translated support.
-*Needs:* the continuous decomposition and Takesaki duality above, V5's properly infinite
-stabilization, V4.0.Decomposition's measurable selection; Takesaki II, XII.4.4 and 4.18–4.21, and
-Connes–Takesaki 1977.
+*Needs:* §11.14's continuous decomposition and §11.13 (Takesaki duality), Layer 5's properly
+infinite stabilization, §V4.0.Decomposition's measurable selection; Takesaki II, XII.4.4 and
+4.18–4.21, and Connes–Takesaki 1977.
 
 ### Examples
 
@@ -3977,9 +4042,11 @@ Connes–Takesaki 1977.
 
 ### Dependencies
 
-- Layers 1, 2, 4–8 and 10, with V8.RegularL2 for the harmonic-analysis layer.
+Each section states its needs. The layer as a whole uses:
+
+- Layers 1, 2, 4–8 and 10, with V8.RegularL2 for the harmonic-analysis sections §§11.11–11.13.
 - AmenableGroups Layer 7; BanachAlgebras §3.1 and §7.5 (A7.CharactersAndUniqueness) for the
-  harmonic-analysis layer.
+  harmonic-analysis sections §§11.11–11.12.
 - Tau Ceti `TauCeti/Analysis/Fourier/Pontryagin` modules, in particular
   `ContRepresentation.exists_pontryaginMeasureTransform_eq_inner` and
   `MeasureTheory.FiniteMeasure.ext_of_forall_pontryaginMeasureTransform_eq_of_innerRegular`.

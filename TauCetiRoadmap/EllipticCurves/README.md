@@ -424,6 +424,8 @@ being distributed as bookkeeping. Its milestones:
 
 ### Layer 1: isogenies, the dual, the invariant differential, and formal groups (AEC II.2, III.4–6, IV)
 
+#### 1.1 The isogeny type
+
 - **The isogeny type** (stated verbatim in `Suggested.lean`, with `Isogeny.degree` defined outright; ⚠
   *mathlib-track* — this whole bullet is proven in the shared upstream development, consumed
   and deduplicated when its PRs land). The structure of the foundations section: `pullback`
@@ -432,6 +434,12 @@ being distributed as bookkeeping. Its milestones:
   finite, the inseparable case included), `deg φ ≥ 1` (stated in `Suggested.lean`), the separable and inseparable
   degrees, identity and composition with `deg (ψ ∘ φ) = deg ψ · deg φ` — the tower formula;
   under the scheme definition this was half the hard core, here it is field theory.
+
+*Needs:* Mathlib `WeierstrassCurve.Affine.CoordinateRing`, `WeierstrassCurve.Affine.FunctionField`,
+`integralClosure`, separable and inseparable degrees of field extensions.
+
+#### 1.2 The intermediate ring and the induced map on points
+
 - **The intermediate ring and the induced map on points.** The integral closure of
   `W₂.CoordinateRing` in `W₁.FunctionField` — geometrically, the functions regular away from
   the fibre `φ⁻¹(O₂)` — receives both coordinate rings, is **module-finite** over
@@ -450,6 +458,12 @@ being distributed as bookkeeping. Its milestones:
   count — the intermediate ring is locally free of rank `deg φ` over the coordinate ring, so
   every fibre over an affine point has `deg φ` points with multiplicity, and translation
   moves the kernel fibre onto one — is the alternate route Layers 2–3 may take.
+
+*Needs:* §1.1; Layer 0; Mathlib `ClassGroup`, `integralClosure`,
+`WeierstrassCurve.Affine.Point.toClass`.
+
+#### 1.3 The standard isogenies, the hom-group, and the degree form
+
 - **The standard isogenies: `[n]`, fully specified.** `[n] : Hom(E, E)` is defined for every
   `n : ℤ`, with `[0]` the carrier's zero map and `[n]` an `Isogeny` for `n ≠ 0`. The `x`-coordinate
   alone does not determine the map (`[n]` and `[−n]` share it), so the definition fixes
@@ -465,16 +479,6 @@ being distributed as bookkeeping. Its milestones:
   The `q`-power **Frobenius** `π_q` over `𝔽_q` (`pullback = (· ^ q)`; stated in `Suggested.lean` as
   `frobeniusIsogeny` with `degree_frobeniusIsogeny`), purely inseparable of degree `q`;
   `deg (1 − π_q) = #E(𝔽_q)` is the identity Layer 3 turns into the Hasse bound.
-- **Relative Frobenius, a milestone and not a one-liner.** Over an imperfect field, `p`-th
-  powering is semilinear rather than a `K`-algebra map, so the target is not a single arrow:
-  the **Frobenius twist** `W^{(p)}` with its coefficient description and base-change API; the
-  **relative Frobenius** `F_{W/K} : W → W^{(p)}` with its function-field pullback and its
-  point-level formula; iterated twists `W^{(p^r)}` and iterated relative Frobenius;
-  compatibility with base change; the factorisation of every isogeny as
-  `φ = φ_sep ∘ F_{W/K}^r` with uniqueness and the degree/separability formulas
-  (AEC II.2.12); and **Verschiebung** `V` as the dual of relative Frobenius, with
-  `V ∘ F = [p]` and `F ∘ V = [p]`. The dual construction and the finite-field theory below
-  consume every one of these.
 - **The hom-group and the degree form.** `Hom(W₁, W₂)`: **the carrier adjoins no `WithZero`** —
   the `F`-linear multiplicative maps `R(W₂) → K(W₁)` that are either the
   zero map or a conditioned `F`-algebra map. Into a field a multiplicative map satisfies
@@ -532,6 +536,26 @@ being distributed as bookkeeping. Its milestones:
   **quadraticity of the degree**: `deg` extends to a positive-definite quadratic form on
   `Hom(W₁, W₂)` (`deg [n] = n²`, the parallelogram law, bilinearity of
   `(φ, ψ) ↦ deg (φ ∔ ψ) − deg φ − deg ψ`) — the Abel-grade content behind Hasse.
+
+*Needs:* §§1.1, 1.2; Layer 0.5; Mathlib `WeierstrassCurve.DivisionPolynomial`,
+`WeierstrassCurve.VariableChange`.
+
+#### 1.4 Relative Frobenius
+
+- **Relative Frobenius, a milestone and not a one-liner.** Over an imperfect field, `p`-th
+  powering is semilinear rather than a `K`-algebra map, so the target is not a single arrow:
+  the **Frobenius twist** `W^{(p)}` with its coefficient description and base-change API; the
+  **relative Frobenius** `F_{W/K} : W → W^{(p)}` with its function-field pullback and its
+  point-level formula; iterated twists `W^{(p^r)}` and iterated relative Frobenius;
+  compatibility with base change; the factorisation of every isogeny as
+  `φ = φ_sep ∘ F_{W/K}^r` with uniqueness and the degree/separability formulas
+  (AEC II.2.12). The dual construction and the finite-field theory below
+  consume every one of these.
+
+*Needs:* §1.1; Layer 0.5; Mathlib `frobenius`.
+
+#### 1.5 The factorisation theorem
+
 - **The factorisation theorem** — made a milestone in its own right, because it is what
   the dual is built from and it is easy to state wrongly. It is typed on **isogenies**, since
   the zero homomorphism has no function-field pullback. Over **any** field `K`: for isogenies
@@ -547,6 +571,11 @@ being distributed as bookkeeping. Its milestones:
   trivial geometric point kernel, yet `K(W) ⊄ π^*K(W) = K(W)^p`, so `id` does not factor
   through it. (Scheme-theoretically the criterion reads `ker φ ⊆ ker ψ` as finite `K`-group
   schemes — recorded as a remark only; group schemes are not this roadmap's language.)
+
+*Needs:* §1.1; Mathlib `IntermediateField`, `Module.finrank_mul_finrank`.
+
+#### 1.6 The quotient by a finite subgroup
+
 - **The quotient by a finite subgroup — Vélu's formulas, no Riemann–Roch.** For a finite
   Galois-stable subgroup `Φ` of points, the quotient curve `W/Φ` and the isogeny `W → W/Φ`
   are **defined by Vélu's explicit formulas**: the translate-averaged coordinates
@@ -565,6 +594,11 @@ being distributed as bookkeeping. Its milestones:
   relative-Frobenius bullet above (AEC II.2.12), every quotient is a Frobenius power
   followed by a Vélu quotient by a set of points, so the two constructions together reach
   every isogeny.
+
+*Needs:* §§1.1, 1.4; Layer 0.5.
+
+#### 1.7 The dual isogeny
+
 - **The dual isogeny.** `φ̂` with `φ̂ ∘ φ = [deg φ]` and `φ ∘ φ̂ = [deg φ]` (AEC III.6.1–2),
   constructed by factoring `[deg φ]` through `φ` via the milestone above: for the **separable**
   part, base change to `Kˢᵉᵖ`, where `Kˢᵉᵖ(W₁)/φ^*Kˢᵉᵖ(W₂)` **is** Galois with group
@@ -588,10 +622,11 @@ being distributed as bookkeeping. Its milestones:
   is a ring and may be taken there instead; a general `φ : W₁ → W₂` has its dual in
   `Hom(W₂, W₁)` and gets it from the factorisation above. The construction of record is
   Silverman's factorisation — fully scheme-free.)
-- **`[n]`-surjectivity.** `[n]`'s surjectivity on `Kˢᵉᵖ`-points, for `n` **invertible in `K`** —
-  the invertibility makes `[n]` separable, and over a merely separably closed (possibly
-  imperfect) field only separable isogenies are surjective on points — is the first concrete
-  milestone (stated in `Suggested.lean`, `smul_surjective`), the counting input to Layer 2.
+
+*Needs:* §§1.3, 1.4, 1.5; Layers 0 and 0.5.
+
+#### 1.8 The invariant differential
+
 - **The invariant differential.** `ω = dx / (2y + a₁x + a₃)` as an element of Mathlib's
   `Ω[W.FunctionField⁄K]` (for elliptic `W` the denominator is nonzero in every characteristic);
   the pullback `φ^*` is `KaehlerDifferential.map` along `pullback`.
@@ -636,6 +671,21 @@ being distributed as bookkeeping. Its milestones:
   capstone genuinely consumes it: `HasseBound/Separability.lean` imports
   `Foundation/InvariantDifferentialPullback`, and `Foundation/EC/MulByIntUnramified.lean` is
   the `e = 1` input, citing AEC III.4.10(c) (§Provenance).
+
+*Needs:* §§1.1, 1.3; Layers 0 and 0.5; AlgebraicCurves §10.3; AlgebraicCurves Layer 0; Mathlib
+`KaehlerDifferential`, `Algebra.EssFiniteType.of_comp`.
+
+#### 1.9 `[n]`-surjectivity
+
+- **`[n]`-surjectivity.** `[n]`'s surjectivity on `Kˢᵉᵖ`-points, for `n` **invertible in `K`** —
+  the invertibility makes `[n]` separable, and over a merely separably closed (possibly
+  imperfect) field only separable isogenies are surjective on points — is the first concrete
+  milestone (stated in `Suggested.lean`, `smul_surjective`), the counting input to Layer 2.
+
+*Needs:* §§1.2, 1.3, 1.8.
+
+#### 1.10 The formal group
+
 - **The formal group — four milestones with four different hypothesis sets, not one.**
   (i) The elliptic formal group *law* `Ê` over the coefficient ring, from expanding the group
   law at `O` (AEC IV.1), as an instance of Mathlib's `RingTheory/FormalGroup`; `[m]` on `Ê`.
@@ -645,6 +695,14 @@ being distributed as bookkeeping. Its milestones:
   the kernel of reduction for an integral model (IV.6; consumed by Layers 3–4). These cannot
   share one typeclass bundle, and the existing sorry-free Stoll development (provenance) is
   the port source — refounded on Mathlib's formal-group-law layer, not rebuilt from nothing.
+
+*Needs:* Mathlib `RingTheory/FormalGroup`, `PowerSeries`.
+
+#### 1.11 Verschiebung
+
+- **Verschiebung** `V` as the dual of relative Frobenius, with `V ∘ F = [p]` and `F ∘ V = [p]`.
+
+*Needs:* §§1.3, 1.4, 1.7.
 
 ### Layer 2: torsion, the Weil pairing, and the Tate module (AEC III.6–8)
 
@@ -801,7 +859,10 @@ result. The **analytic** strand (the Tate curve) lives over a **complete rank-1 
 not necessarily discrete: `ℂ_p` belongs here. **Néron models are out of scope**: they are
 schemes over the valuation ring by nature, and everything below is stated and proved on a
 minimal Weierstrass equation, which is all AEC VII needs — the scheme packaging belongs to the
-future scheme-facing roadmap.
+future scheme-facing roadmap. No section is numbered 4.5, because Layers 4.5a and 4.5b carry that
+number.
+
+#### 4.1 The reduction predicates
 
 - **The reduction predicates, and what is not one (discrete strand).** Mathlib's
   good/multiplicative/split-multiplicative/additive classes over a DVR are used exactly as they
@@ -841,6 +902,12 @@ future scheme-facing roadmap.
     literature states its results under. API: the dichotomy (good reduction is exactly one of
     the two), compatibility with `frobeniusTrace` of the reduction, and behaviour under
     unramified base change.
+
+*Needs:* Layers 0.5 and 3; Mathlib `HasGoodReduction`, `HasMultiplicativeReduction`,
+`HasSplitMultiplicativeReduction`, `IsMinimal`, `WeierstrassCurve.minimal`.
+
+#### 4.2 The reduction filtration
+
 - **The reduction filtration (discrete strand).** Over a DVR `R` with fraction field `K` and
   residue field `k`, from a minimal Weierstrass equation (Mathlib's `WeierstrassCurve.minimal`):
   the **reduction map on points** — via the projective-coordinate representation, so that every
@@ -850,6 +917,11 @@ future scheme-facing roadmap.
   complete — Hensel's lemma gives the right-exactness), and the identification `Ê(𝔪) ≅ E₁(K)`
   connecting the formal group (Layer 1) to the kernel of reduction (VII.2.2, the formal group
   converging over complete `K`).
+
+*Needs:* §1.10; Mathlib `WeierstrassCurve.minimal`.
+
+#### 4.3 Néron–Ogg–Shafarevich
+
 - **Néron–Ogg–Shafarevich (discrete strand), in three separate statements.** (i) Good
   reduction `↔` unramified `T_ℓ`-action, for **`ℓ ≠ char k`** — the *residue* characteristic:
   `ℓ ≠ char K` is vacuous in mixed characteristic, and `T_p E` need not be unramified even
@@ -861,6 +933,11 @@ future scheme-facing roadmap.
   unramified there — so no bare "`E[N]`-criterion" is stated. Consumes the Tate module
   (Layer 2) and the filtration above; stated and proved on equations — precisely the part of
   the local theory that never needed the Néron model.
+
+*Needs:* §§4.1, 4.2; Layer 2.
+
+#### 4.4 Tate's algorithm
+
 - **Tate's algorithm (discrete strand) — an output type plus correctness theorems, not a
   bare datatype.** From a minimal Weierstrass equation over a Henselian (classically
   complete) DVR with **perfect** residue field: the enumerated output type — named
@@ -884,6 +961,11 @@ future scheme-facing roadmap.
   proof is uniform in the residue characteristic — is a
   **separate, related project**, cited (Saito) for context only; likewise the deeper
   Tamagawa-number theory once the point-level reduction map exists.
+
+*Needs:* §§4.1, 4.2; Mathlib `WeierstrassCurve.minimal`.
+
+#### 4.6 The Tate curve
+
 - **The Tate curve (analytic strand).** For `K` a complete rank-1 valued field (nondiscrete
   allowed — `ℂ_p` qualifies) and `q : Kˣ` with `|q| < 1` — ⚠ type `q` as a **unit**, since
   `q = 0` satisfies `|q| < 1` and makes `qᶻ` meaningless at negative exponents — the Tate curve `E_q` and its uniformisation — pinned as the
@@ -903,6 +985,8 @@ future scheme-facing roadmap.
   functions* (1995, circulated since 1959) and Roquette (1970) for a general complete
   rank-1 field (references). This strand consumes the rank-1 generalisation of Mathlib's
   reduction predicates flagged in the consume-section above.
+
+*Needs:* Layer 0.5; Mathlib `HasSplitMultiplicativeReduction`, `PowerSeries`.
 
 ### Layer 4.5a: invariant theory over a Dedekind domain (AEC VIII.8)
 
@@ -1263,6 +1347,8 @@ scheme-facing roadmap. This layer deliberately does not conflate the two.
 
 ### Layer 7: Selmer groups and Sha (AEC X.4)
 
+#### 7.1 Selmer structures, the Selmer group, and Sha
+
 - **Selmer structures, the Selmer group, and Sha.** Selmer theory is set up **for a general
   Galois module first**: a **Selmer structure** `𝓕` on a discrete
   `Gal(Kˢᵉᵖ/K)`-module `M` — local-condition subgroups `H¹_𝓕(K_v, M) ⊆ H¹(K_v, M)` for each
@@ -1292,6 +1378,45 @@ scheme-facing roadmap. This layer deliberately does not conflate the two.
   Weil–Châtelet group `WC(E/K) = H¹(Gal(Kˢᵉᵖ/K), E(Kˢᵉᵖ))` (AEC X.3) needs no geometry to
   define, and `Ш` is its everywhere-locally-trivial part; the geometric reading of its classes
   as curves belongs to the scheme-facing roadmap.
+- ⚠ **Dependency — what is actually missing.** Pinned Mathlib has the *abelian* group-
+  cohomology material: group cohomology with the explicit low-degree API, the long exact
+  sequence, Shapiro's lemma, and Hilbert 90 for **finite** extensions
+  (`Mathlib/RepresentationTheory/Homological/GroupCohomology/` — its own docstrings list
+  infinite Galois cohomology as future work), and continuous cohomology of topological
+  groups. It does **not** have the nonabelian `H¹` this roadmap needs: the file
+  `Mathlib/CategoryTheory/Sites/NonabelianCohomology/H1.lean` is degree-one cohomology of a
+  presheaf of groups in a Čech-like site setting, not continuous nonabelian cohomology of a
+  profinite group on a discrete group. That material is a prerequisite lane of its own,
+  needed by **Layer 5**, whose twist classification is the nonabelian statement: continuous
+  nonabelian `1`-cocycles, the coboundary equivalence, the pointed set `H¹_cts(G, A)`,
+  functoriality and restriction, and the reduction to finite quotients for profinite `G` and
+  discrete `A`. *This* layer's coefficient modules (`E[m]`, `E(Kˢᵉᵖ)`, and the
+  Cassels/local-duality material) are all abelian, so what it needs from below is instead
+  continuous cohomology with **forced-discrete coefficients**, as fixed at the head of this
+  layer. The finite-level comparison (`H¹` as the colimit over finite Galois quotients) and
+  inflation–restriction in that continuous setting are ProfiniteCohomology's (Layers 4 and
+  10, §9.4, §5.4). Beyond that, the **Galois-specific packaging**, none of it upstream yet:
+  profinite Galois groups acting continuously on discrete modules such as `E(Kˢᵉᵖ)`; the
+  Kummer/descent connecting map and exact sequence for `[m] : E → E`; and the **local–global
+  interface, made explicit**: the finite and infinite places with their completions; embeddings
+  `Kˢᵉᵖ → K_vˢᵉᵖ` (equivalently a decomposition-group construction) with independence of the
+  choice up to conjugacy; restriction maps on continuous cohomology; local Kummer maps and
+  the local-condition subgroups; unramified local cohomology; the finite set `S` of places
+  outside which the conditions are unramified; the global kernel defining `Sel_m`; and an
+  explicit finiteness route for `H¹(G_{K,S}, E[m])` — via finite extensions of bounded
+  degree and Hermite–Minkowski. The discreteness of coefficient modules is carried by
+  `TauCeti.ForcedDiscrete` (a type synonym, so no reliance on one topology instance
+  "winning" against a pre-existing one). The layer is stated against that packaging once it
+  exists. (***Proving*** BSD, which would relate `Ш` and the rank to
+  `L(E, s)`, is out of scope — it needs the analytic continuation of `L(E, s)` that Mathlib does
+  not have; the statement-only milestone of §7.3, with its analytic hypothesis, is what is in.)
+
+*Needs:* §1.3; Layers 0.5, 2 and 6; ProfiniteCohomology Layers 2, 3, 4 and 10; ProfiniteCohomology
+§§5.4, 9.4; Tau Ceti `TauCeti.ForcedDiscrete`, `TauCeti.ofDiscreteModule`; Mathlib
+`continuousCohomology`.
+
+#### 7.2 The BSD quotient and Cassels' isogeny-invariance
+
 - **Stretch: the BSD quotient and Cassels' isogeny-invariance.** The conjecture stays out, but
   **assuming `Ш(E/K)` finite** the *arithmetic* side of BSD is definable: the BSD quotient
   `Ω(E) · Reg(E/K) · #Ш(E/K) · ∏_p c_p / #E(K)_tors²` — the regulator from the canonical height
@@ -1335,7 +1460,14 @@ scheme-facing roadmap. This layer deliberately does not conflate the two.
   two-dimensional integral) and the unit group `{±1}` (with infinite units only the
   *product* of local periods is well-defined, via the product formula) — and by Dirichlet,
   unit rank `r₁ + r₂ − 1 = 0` with a real place forces `K = ℚ`; `h(ℚ) = 1` is the bonus,
-  not the reason. What *is* in scope beyond the arithmetic quotient is a **statement-only
+  not the reason.
+
+*Needs:* §§1.7, 1.8, 4.1, 4.4, 7.1; Layers 4.5a, 4.5b and 6; Mathlib `lintegral`,
+`ENNReal.toReal`.
+
+#### 7.3 The statement of BSD over `ℚ`
+
+- What *is* in scope beyond the arithmetic quotient is a **statement-only
   milestone**: full BSD over `ℚ`, as a stretch goal with its hypotheses pinned exactly. The
   analytic hypothesis must identify a continuation of the **actual Dirichlet series**: an
   analytic function on a connected open set containing both `s = 1` and a part of the
@@ -1346,38 +1478,8 @@ scheme-facing roadmap. This layer deliberately does not conflate the two.
   equation, with sign erased by absolute value, as fixed above),
   and `Ш(E/ℚ)` finiteness as hypothesis — the rank equality and the leading-coefficient
   identity against the quotient above. **Proving** anything about it stays out of scope.
-- ⚠ **Dependency — what is actually missing.** Pinned Mathlib has the *abelian* group-
-  cohomology material: group cohomology with the explicit low-degree API, the long exact
-  sequence, Shapiro's lemma, and Hilbert 90 for **finite** extensions
-  (`Mathlib/RepresentationTheory/Homological/GroupCohomology/` — its own docstrings list
-  infinite Galois cohomology as future work), and continuous cohomology of topological
-  groups. It does **not** have the nonabelian `H¹` this roadmap needs: the file
-  `Mathlib/CategoryTheory/Sites/NonabelianCohomology/H1.lean` is degree-one cohomology of a
-  presheaf of groups in a Čech-like site setting, not continuous nonabelian cohomology of a
-  profinite group on a discrete group. That material is a prerequisite lane of its own,
-  needed by **Layer 5**, whose twist classification is the nonabelian statement: continuous
-  nonabelian `1`-cocycles, the coboundary equivalence, the pointed set `H¹_cts(G, A)`,
-  functoriality and restriction, and the reduction to finite quotients for profinite `G` and
-  discrete `A`. *This* layer's coefficient modules (`E[m]`, `E(Kˢᵉᵖ)`, and the
-  Cassels/local-duality material) are all abelian, so what it needs from below is instead
-  continuous cohomology with **forced-discrete coefficients**, as fixed at the head of this
-  layer. The finite-level comparison (`H¹` as the colimit over finite Galois quotients) and
-  inflation–restriction in that continuous setting are ProfiniteCohomology's (Layers 4 and
-  10, §9.4, §5.4). Beyond that, the **Galois-specific packaging**, none of it upstream yet:
-  profinite Galois groups acting continuously on discrete modules such as `E(Kˢᵉᵖ)`; the
-  Kummer/descent connecting map and exact sequence for `[m] : E → E`; and the **local–global
-  interface, made explicit**: the finite and infinite places with their completions; embeddings
-  `Kˢᵉᵖ → K_vˢᵉᵖ` (equivalently a decomposition-group construction) with independence of the
-  choice up to conjugacy; restriction maps on continuous cohomology; local Kummer maps and
-  the local-condition subgroups; unramified local cohomology; the finite set `S` of places
-  outside which the conditions are unramified; the global kernel defining `Sel_m`; and an
-  explicit finiteness route for `H¹(G_{K,S}, E[m])` — via finite extensions of bounded
-  degree and Hermite–Minkowski. The discreteness of coefficient modules is carried by
-  `TauCeti.ForcedDiscrete` (a type synonym, so no reliance on one topology instance
-  "winning" against a pre-existing one). The layer is stated against that packaging once it
-  exists. (***Proving*** BSD, which would relate `Ш` and the rank to
-  `L(E, s)`, is out of scope — it needs the analytic continuation of `L(E, s)` that Mathlib does
-  not have; the statement-only milestone above, with its analytic hypothesis, is what is in.)
+
+*Needs:* §7.2; Mathlib's elliptic-curve `L`-series (`.../EllipticCurve/LFunction.lean`).
 
 ### Layer 8: selected `ℚ`-specific database adapters
 
