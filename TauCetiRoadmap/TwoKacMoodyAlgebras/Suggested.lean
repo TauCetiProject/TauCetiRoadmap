@@ -40,7 +40,7 @@ Not stated:
 * Integrable 2-representations, Rickard complexes and the braid relations (README Layer 3), the
   cyclotomic 2-representation and universality (Layer 4), and foamation (Layer 5). They lack `𝒰`,
   and foamation lacks the foam 2-category of the Foams roadmap.
-* The trace theorems (README §6.2). They lack `𝒰` and the trace of a linear 2-category (§0.6).
+* The trace theorems (README §6.2). They lack `𝒰` and the traces of a linear 2-category (§§0.6–0.7).
 -/
 
 noncomputable section

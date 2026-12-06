@@ -63,14 +63,15 @@ decomposition, and the cyclotomic quotients `R^Λ` with `K₀(R^Λ) ≅ V_𝒜(�
 two-sided, 2-categorical completion. **QuantumEnvelopingAlgebras** supplies `U̇` and its integral
 form with Lusztig's presentation, the target of the categorification theorem. **Foams** supplies
 graded linear 2-categories with formal shifts and the gl(N) foam 2-category, the target of
-foamation. **AnnularKhovanovHomology** supplies the horizontal trace of a linear bicategory and
-consumes foamation and the current-algebra identification; **TensorProductAlgebrasAndKnotHomology**
+foamation. **AnnularKhovanovHomology** consumes the horizontal trace of a linear bicategory,
+foamation and the current-algebra identification; **TensorProductAlgebrasAndKnotHomology**
 consumes the 2-representation theory for Webster's tensor product algebras.
 
 The layers, in build order:
 
 - **Layer 0** builds presentations of linear 2-categories by generators and relations, their
-  additive and Karoubi envelopes, split Grothendieck categories, and traces and vertical traces.
+  additive and Karoubi envelopes, split Grothendieck categories, traces, vertical traces and
+  horizontal traces.
 - **Layer 1** defines `𝒰` in Rouquier's and in Khovanov–Lauda's form, proves Brundan's
   isomorphism and its consequences, and builds symmetries, base change, the quiver Hecke action
   and divided powers.
@@ -305,9 +306,6 @@ powers to have classes.
   §2; Queffelec–Rose–Sartori §4.3's `vTr` and `vTr*`). A linear 2-functor induces a linear
   functor of vertical traces, and the Chern characters assemble into a functor
   `K₀(𝒞) ⊗ k → vTr(𝒞)`.
-- **Comparison with the horizontal trace.** The full subcategory of AnnularKhovanovHomology §5.1's
-  horizontal trace `hTr(𝒞, id)` on the objects `(λ, 1_λ)` is isomorphic to `vTr(𝒞)`: a morphism
-  `(λ, 1_λ) → (μ, 1_μ)` is a class of pairs `(Z, φ : Z ⇒ Z)` modulo sliding, which is `Tr(𝒞(λ, μ))`.
 - **Action on centres.** For a linear 2-functor `Φ : 𝒞 → LinCat k` and an object `λ`, write
   `Z(Φλ) = End(Id_(Φλ))`. If `𝒞` is cyclic in the sense of Beliakova–Habiro–Lauda–Webster §9.1
   (every 1-morphism has a biadjoint for which mates of 2-morphisms agree), then `vTr(𝒞)` acts on the
@@ -322,10 +320,47 @@ powers to have classes.
 - For the graded one-object category with endomorphisms `k[x]/(x²)`, `deg x = 2`: `Tr^• = k[x]/(x²)`
   (commutative), while `K₀ = 𝒜` and the Chern character hits only `k · [1]`; the class `[x]` is in
   degree `2` and is not in the image.
-- A one-object one-1-morphism bicategory (only `1_λ`) has `vTr = End(1_λ)`, which agrees with the
-  degenerate case in the Check of AnnularKhovanovHomology §5.1.
+- A one-object one-1-morphism bicategory (only `1_λ`) has `vTr = End(1_λ)`.
 
-*Needs:* 0.1, 0.4, 0.5; AnnularKhovanovHomology §5.1; HochschildHomologyAndHKR §3.1.
+*Needs:* 0.1, 0.4, 0.5; HochschildHomologyAndHKR §3.1.
+
+### 0.7 Horizontal traces
+
+- **Definition.** For a `k`-linear bicategory `𝒞` and a linear endo-2-functor `Σ` of it, the
+  **horizontal trace** `hTr(𝒞, Σ)` (Beliakova–Putyra–Wehrli, §3 and Definition 3.3;
+  Queffelec–Rose–Sartori, §4.3) is the `k`-linear category whose objects are pairs `(a, X)` of an
+  object `a` and a 1-morphism `X : a → Σa`; a morphism `(a, X) → (b, Y)` is a class of pairs
+  `(Z : a → b, φ : Σ(Z) ∘ X ⇒ Y ∘ Z)`, modulo the relation sliding a 2-morphism `Z ⇒ Z′` from one
+  side of `φ` to the other. Prove that composition is well defined, `k`-linear and associative.
+- **Trace classes.** Construct the *trace class* functor `[−] : End(a) → hTr(𝒞, Σ)` on each
+  endomorphism category, with the cyclicity isomorphisms `[Σ(G) ∘ F] ≅ [F ∘ G]` for `F : a → b`,
+  `G : b → Σa`, and their coherence.
+- **Functoriality and envelopes.** Prove functoriality of `hTr` in linear 2-functors commuting
+  with `Σ`, and its extension to the locally additive envelope of 0.4.
+- **Complexes.** A bounded complex in `End(a)` has a trace class in
+  `CochainComplex (hTr(𝒞, Σ)) ℤ`; homotopy equivalences go to homotopy equivalences, and the
+  cyclicity isomorphisms are chain isomorphisms, with the Koszul sign rule for the horizontal
+  composite of two complexes.
+- **The quantum twist.** For a graded linear bicategory (0.1) and a unit `q ∈ k`, define the twist
+  `Σ_q`, the identity on objects and 1-morphisms and `q^(−deg α) α` on a 2-morphism `α` of degree
+  `deg α` (Beliakova–Putyra–Wehrli, §3.7, equation (3.30)).
+- **Comparison with the vertical trace.** The full subcategory of `hTr(𝒞, id)` on the objects
+  `(λ, 1_λ)` is isomorphic to `vTr(𝒞)` of 0.6: a morphism `(λ, 1_λ) → (μ, 1_μ)` is a class of pairs
+  `(Z, φ : Z ⇒ Z)` modulo sliding, which is `Tr(𝒞(λ, μ))`.
+
+**Checks.**
+
+- For a monoidal linear category `M` viewed as a bicategory with one object `⋆`, whose 1-morphisms
+  are the objects of `M`, the trace with `Σ = id` has the pairs `(⋆, x)` as objects, and the
+  endomorphism module of `(⋆, 𝟙)` is the zeroth Hochschild homology `⊕_x End(x) / [f, g]` of `M`:
+  a morphism is a class of pairs `(x, φ : x → x)`, and sliding identifies `(x, g ∘ f)` with
+  `(y, f ∘ g)` for `f : x → y` and `g : y → x`.
+- A bicategory with one object and the identity 1-morphism only has a horizontal trace with one
+  object, whose endomorphisms are the 2-morphisms of that identity: the vertical trace of the last
+  Check of 0.6.
+
+*Needs:* 0.1, 0.4, 0.6; Foams §§3.1–3.2; Mathlib `CategoryTheory.Bicategory`,
+`CategoryTheory.Preadditive`, `CochainComplex`.
 
 ## Layer 1: the Kac–Moody 2-category (TKM1)
 
@@ -916,7 +951,7 @@ Over a field `k`, with homogeneous parameters.
 - **`gl_m`** (Queffelec–Rose–Sartori Thm. 4.3, after Beliakova–Habiro–Lauda–Webster Thm. 8.4 and
   Thm. 7.5). Over `ℂ`, `ρ` gives an isomorphism `U̇(sl_m[t]) ≅ vTr^•(𝒰(sl_m))`, and
   `U̇(gl_m[t])^(≥0) ≅ vTr^•(𝒰(gl_m)^(≥0))`, identity on objects, `x^±_(i,r)` to dotted `Eᵢ`, `Fᵢ`.
-  Composed with foamation (5.2) and the comparison of 0.6 with horizontal traces, this describes
+  Composed with foamation (5.2) and the comparison of 0.7 with horizontal traces, this describes
   the vertical trace of `NFoam` (consumed by AnnularKhovanovHomology §5.7).
 - **Action on centres** (Beliakova–Habiro–Lauda–Webster Props. 9.1–9.2, Cor. 9.3). `𝒰(P)` is cyclic
   in the sense of 0.6 for the biadjunction of §1.4 (after rescaling, §1.5), so `vTr^•(𝒰)` acts on
@@ -931,13 +966,14 @@ the image of the polynomial algebra in the `ξ_r`; `ξ₀1₀ ↦ 0 = ⟨h, 0⟩
 
 ## Downstream consumers
 
-- **TensorProductAlgebrasAndKnotHomology** (TauCetiRoadmap PR 4041) builds Webster's tensor product algebras `T^𝛌`, their
+- **TensorProductAlgebrasAndKnotHomology** builds Webster's tensor product algebras `T^𝛌`, their
   2-representations of `𝒰` categorifying tensor products, and the resulting knot invariants; it
   consumes Layers 1–4 (the 2-category, nondegeneracy, the control theorems, Rickard complexes and
   the cyclotomic 2-representations as the case of one tensor factor).
-- **AnnularKhovanovHomology** §5.7 consumes `𝒰(gl_m)`, its nonnegative quotients, foamation and
-  its eventual fullness (5.2) and the identification of the vertical trace of `𝒰(gl_m)` with the
-  current algebra (6.2); §5.8 consumes the action on `ℂᵐ ⊗ 𝒱` (6.1).
+- **AnnularKhovanovHomology** §5.1 consumes the horizontal traces of 0.7, their trace classes,
+  their extension to complexes and the twist `Σ_q`; §5.7 consumes `𝒰(gl_m)`, its nonnegative
+  quotients, foamation and its eventual fullness (5.2) and the identification of the vertical trace
+  of `𝒰(gl_m)` with the current algebra (6.2); §5.8 consumes the action on `ℂᵐ ⊗ 𝒱` (6.1).
 - **EquivariantGlNLinkHomology** and **GlNLinkHomologyFunctoriality** can use 5.3 to identify
   their crossing complexes with images of Rickard complexes; neither depends on it.
 
@@ -945,7 +981,8 @@ the image of the polynomial algebra in the `ξ_r`; `ξ₀1₀ ↦ 0 = ⟨h, 0⟩
 
 This roadmap owns: presentations of linear 2-categories by generators and relations, their
 locally additive and Karoubi envelopes, graded Krull–Schmidt for them, their split Grothendieck
-categories, traces of linear categories and vertical traces of linear bicategories (Layer 0); the
+categories, traces of linear categories and vertical and horizontal traces of linear bicategories
+(Layer 0); the
 2-category `𝒰` in both presentations and everything in Layers 1–3; the cyclotomic 2-representations
 as 2-representations and Rouquier's universality (Layer 4); `𝒰(gl_m)`, its quotients, foamation
 and the Rickard-to-crossing comparison (Layer 5); and the current algebras `C_k𝔤`, `Ċ_k𝔤`,
@@ -957,8 +994,7 @@ It does not own:
   `K₀(R^Λ) ≅ V_𝒜(Λ)` (KLRAlgebras); `U̇`, `U̇_𝒜` and Lusztig's presentation (QuantumEnvelopingAlgebras);
   the bar involution and based modules (QuantumGroupsAtRootsOfUnity);
 - graded enrichment and formal shifts of 2-categories, and the foam 2-categories (Foams);
-- horizontal traces (AnnularKhovanovHomology §5.1) and Hochschild homology of algebras
-  (HochschildHomologyAndHKR); currents `𝔤[t]` as Lie algebras (CohomologyOfGroupSchemesAndCurrentAlgebras);
+- Hochschild homology of algebras (HochschildHomologyAndHKR); currents `𝔤[t]` as Lie algebras (CohomologyOfGroupSchemesAndCurrentAlgebras);
 - crossing complexes of colored gl(N) link homology (EquivariantGlNLinkHomology);
 - Webster's tensor product algebras and the knot invariants built from them
   (TensorProductAlgebrasAndKnotHomology).
@@ -973,7 +1009,7 @@ cite this one.
 - The braid relations for pairs with `aᵢⱼaⱼᵢ ∈ {2, 3}` (Rouquier Conj. 5.19), which no published
   source proves.
 - Highest weight categories arising as 2-representations (category `𝒪`, cyclotomic Hecke algebras
-  via Brundan–Kleshchev), which rest on the StratifiedAlgebras roadmap (TauCetiRoadmap PR 3393).
+  via Brundan–Kleshchev), which rest on the StratifiedAlgebras roadmap.
 - Crystal structures on 2-representations (Lauda–Vazirani) and the based module structure of
   `K₀(𝒱^Λ)` (QuantumGroupsAtRootsOfUnity §6.1) beyond what Layer 2 states for `sl₂`.
 - Odd and super analogues, Heisenberg categorification, and categorified quantum groups at roots of
@@ -1022,20 +1058,15 @@ without their monoidal structure; §1.1 (Robert–Wagner evaluation), §2.2 (zer
 (vanishing above the rank), §4.1 (`NFoam`), §4.3 (`NFoam^prog`) and §6.6 (progressive spanning),
 used in Layer 5.
 
-### From the AnnularKhovanovHomology roadmap (TauCetiRoadmap PR 3778)
-
-§5.1: the horizontal trace `hTr(𝒞, Σ)` of a linear bicategory and its trace class functor, used in
-0.6 for the comparison with vertical traces.
-
-### From the EquivariantGlNLinkHomology roadmap (TauCetiRoadmap PR 3924)
+### From the EquivariantGlNLinkHomology roadmap
 
 §2.2: the crossing complexes over `Λ_N`, compared with images of Rickard complexes in 5.3.
 
-### From the QuantumGroupsAtRootsOfUnity roadmap (TauCetiRoadmap PR 3300)
+### From the QuantumGroupsAtRootsOfUnity roadmap
 
 §5.1: the bar involution `ψ` on `U̇_𝒜`, used in 2.4.
 
-### From the CohomologyOfGroupSchemesAndCurrentAlgebras roadmap (TauCetiRoadmap PR 3783)
+### From the CohomologyOfGroupSchemesAndCurrentAlgebras roadmap
 
 §4.1: the current Lie algebra `𝔤[t]` as `LieAlgebra.ExtendScalars` along `Polynomial`, used in 6.1.
 
@@ -1109,6 +1140,8 @@ structure of §1.4.
 - A. Beliakova, K. Habiro, A. Lauda and B. Webster, *Current algebras and categorified quantum
   groups*, J. Lond. Math. Soc. 95 (2017) 248–276, arXiv:1412.1417. (§§3.2–3.3, Thm. 3.1, Prop. 5.1,
   Thms. 6.1, 6.2, Cor. 6.3, Thms. 7.1–7.5, 8.1, 8.4, Props. 9.1–9.2, Cor. 9.3.)
+- A. Beliakova, K. Putyra and S. M. Wehrli, *Quantum link homology via trace functor I*, Invent.
+  Math. 215 (2019) 383–492, arXiv:1605.03523. (§3, Def. 3.3, §3.7, (3.30).)
 - A. Beliakova, Z. Guliyev, K. Habiro and A. Lauda, *Trace as an alternative decategorification
   functor*, Acta Math. Vietnam. 39 (2014) 425–480, arXiv:1409.1198. (Thms. 1.1, 1.3.)
 - A. Beliakova, K. Habiro, A. Lauda and M. Živković, *Trace decategorification of categorified
