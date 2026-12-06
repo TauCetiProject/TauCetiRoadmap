@@ -337,7 +337,7 @@ The public interface should expose the following named results:
 - `SerreGraph.Path`: Paths as lists of composable edges between two vertices, with nil, cons, append and reverse (reverse reverses the list and applies `rev`).
 - `SerreGraph.Path.IsReduced`: No backtracking: no edge immediately followed by its reverse.
 - `SerreGraph.Path.reduce`: Every path is homotopic (by removing backtracks) to a unique reduced path with the same ends.
-- `SerreGraph.Preconnected`, `SerreGraph.Connected`: The path-based predicates above are adapters to shared reachability and nonempty connectedness, respectively.
+- `SerreGraph.Preconnected`, `SerreGraph.Connected`: The path-based predicates above are adapters to shared reachability and nonempty connectedness, respectively; §2.1a proves the comparison.
 - `SerreGraph.IsTree`: Connected, nonempty, and every reduced closed path is empty.
 - `SerreGraph.IsTree.unique_reduced_path`: In a tree, between two vertices there is exactly one reduced path.
 - `SerreGraph.toQuiver`: A Serre graph gives a Quiver on `V` (hom-type from `u` to `w` the edges with those ends) with Mathlib's `HasInvolutiveReverse` structure given by `rev`.
@@ -346,7 +346,7 @@ The public interface should expose the following named results:
 - `SerreGraph.connected_ofSimpleGraph`: The dart adapter is connected iff `G` is Mathlib-connected, including when its vertex type is empty.
 - `SerreGraph.toGraph`: The underlying Mathlib `Graph` on `V` with all vertices and with edge identities the reversal orbits `E/{e ∼ rev e}`; incidence is the unordered pair of ends. Parallel edge pairs remain distinct.
 - `SerreGraph.ofGraph`: For a Mathlib `Graph`, use its actual vertex and edge subtypes and choose an ordering of the two ends of each edge; attach two darts (`e`, true), (`e`, false), reversing the sign. A loop also has two distinct darts. Different endpoint orderings give isomorphic Serre graphs, and forgetting reversal recovers the original `Graph` up to these subtype identifications.
-- `SerreGraph.reachable_toGraph`: Serre path reachability agrees with underlying-graph walk reachability. `SerreGraph.connected_toGraph` gives `Γ`.`toGraph.Connected ↔` Nonempty `V ∧ Γ`.Preconnected, equivalently `Γ`.`toGraph.Connected ↔ Γ`.Connected. This identifies connected components and connectedness. The map on paths forgets loop direction and is surjective, but need not injective. Group-valued path operations use Serre paths, where a loop and its inverse remain distinct.
+- `SerreGraph.reachable_toGraph`, proved in §2.1a: Serre path reachability agrees with underlying-graph walk reachability. `SerreGraph.connected_toGraph` gives `Γ`.`toGraph.Connected ↔` Nonempty `V ∧ Γ`.Preconnected, equivalently `Γ`.`toGraph.Connected ↔ Γ`.Connected. This identifies connected components and connectedness. The map on paths forgets loop direction and is surjective, but need not injective. Group-valued path operations use Serre paths, where a loop and its inverse remain distinct.
 
 **Checks.**
 
@@ -365,7 +365,7 @@ This interface is used by Layer 2 labelled graphs and Stallings foldings: the un
 
 Use [TREES] Chapter I, §2.1, Definition 1 (graphs with edge reversal), §2.2 (trees): Serre's graphs: vertices, edges, origin and terminus, and a fixed-point-free involution on edges; trees are connected nonempty graphs without circuits.; [FOLD] §2, Convention 2.1, p. 5: The graph underlying a graph of groups: vertices, edges with a fixed-point-free involution `e ↦ e⁻¹` and origin and terminus maps with `o(e) = t(e⁻¹)`, loops and multiple edges allowed.; [KM02] §2, Definition 2.1 and Convention 2.2, p. 2: `X`-digraphs with the formal inverse edges added give the same combinatorics of paths and reduced paths.
 
-*Needs:* Mathlib `Quiver`; Mathlib `SimpleGraph`; Mathlib `SimpleGraph.Dart`; Mathlib `Graph` (Mathlib/Combinatorics/Graph/Basic.lean); §2.1a (shared multigraph connectivity and Serre comparison), for the underlying-graph comparison.
+*Needs:* Mathlib `Quiver`; Mathlib `SimpleGraph`; Mathlib `SimpleGraph.Dart`; Mathlib `Graph` (Mathlib/Combinatorics/Graph/Basic.lean).
 
 ### 2.1a Shared multigraph connectivity and the Serre adapter
 
@@ -2183,7 +2183,9 @@ Derive (2) from (4), §8.6's discrimination and §5.11's `G`-domain open-set arg
 
 Sources: [VAR-I] §1, Theorem 1, p. 7, and §3, Form 2, p. 28 (fixed-coefficient quadratic embeddings); [LIFT] §5, Propositions 5.1–5.2, pp. 266–270 (general-position regular embeddings); [IFT] §§2.5–2.7, pp. 6–9 (full centralizers, commutation transitivity and quadratic forms); [SUBGROUPS] §5, Lemmas 19–21, pp. 36–37 (normal-form centralizers in ICE chains, used directly for finite centralizer data). The induction is on normalized fixed-coefficient carriers; the counterexample prevents applying [VAR-I] Theorem 2 or [VAR-II] Theorem 1 to the global radical under raw solvability alone.
 
-*Needs:* §8.8 (normalized carriers and saturated presentations); §6.8 (fixed-coefficient quadratic radicals); §6.9 (regular surface amalgams); §8.6 (centralizer-extension discrimination and root reduction); §§5.3, 5.11 (discrimination and irreducibility); §4.3 (normal forms and extension along a base embedding). §8.7 consumes (4).
+Statement (4) is consumed by §8.7.
+
+*Needs:* §8.8 (normalized carriers and saturated presentations); §6.8 (fixed-coefficient quadratic radicals); §6.9 (regular surface amalgams); §8.6 (centralizer-extension discrimination and root reduction); §§5.3, 5.11 (discrimination and irreducibility); §4.3 (normal forms and extension along a base embedding).
 
 ### Examples
 

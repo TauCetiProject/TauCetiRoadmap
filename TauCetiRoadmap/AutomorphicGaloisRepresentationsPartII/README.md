@@ -21,13 +21,13 @@ After preliminary layers on p-adic periods and on weights, five layers carry out
 | Layer | Output |
 | --- | --- |
 | AG2.0 | Weights, algebraic characters, coefficient fields and good-place attachment |
-| AG2.1a | Actual compact PEL/Kuga–Sato objects, coefficients, raw cohomology and traces |
+| AG2.1a | Actual compact PEL/Kuga–Sato objects, coefficients, raw cohomology, traces and the period comparison on the geometric summand |
 | AG2.1b | Mantovan/Igusa comparison, concentration and actual Galois constituents |
 | AG2.2 | Polarization twists, solvable base change and selected discrete sums |
-| AG2.3 | Definite families, effective patching, arbitrary regularity and common realization fields |
+| AG2.3 | Definite families, effective patching, arbitrary regularity, the Caraiani–Scholze discrete normalization and the Hodge comparison by descent |
 | AG2.4 | Ordinary boundary rigid cohomology, Hasse approximation and nonselfdual existence |
 | AG2.5 | Local normalization, semisimple comparison, monodromy bounds and full polarized compatibility |
-| AG2.6 | Coefficient-prime comparison, compatible systems and specialization comparisons |
+| AG2.6 | Coefficient-prime comparison, common realization fields, compatible systems, specialization comparisons and the `GSp₄` construction |
 | AG2.7 | Finite local realization, residual Hecke ideals, genericity and arithmetic exports |
 
 AG2.1 comprises its two mathematical producers AG2.1a and AG2.1b. The order below follows these layers; “Needs” records the finer proof order and names external stages explicitly. Internal links refer to each target’s mathematical layer. API and Check names lie in `TauCetiRoadmap.AutomorphicGaloisRepresentationsPartII` unless another namespace is displayed. The tests are required discriminating examples and counterexamples, including geometrically supplied cases; the matrix statements in `Suggested.lean` are the specified algebraic components of these targets.
@@ -52,7 +52,7 @@ For `a∈(ℤⁿ)_w` the purity weight is `W=w+n−1`. If the algebraic multipli
 
 Total oddness therefore requires `χ_v(−1)=(−1)^{n+w}`. The printed BLGGT sign without `w` agrees only for even `w`. Twisting `χ` by the CM quadratic character exchanges the two parity choices.
 
-Three coefficient fields serve different purposes. `M_π` is the rationality field of `π^∞` and the good Frobenius polynomials. A finite local `E_λ/ℚ_ℓ` realizes one member before a lattice is chosen. A possibly larger global `E` is a strong field whose completions realize all members. Rational traces alone need not split the Schur-index obstruction. The common-field argument uses two good distinct-root Frobenius polynomials of different residue characteristics, together with regular de Rham information. Consequently its prerequisite arrows can go from AG2.3 to a particular AG2.6 comparison, then back to a later AG2.6 export; the target-level dependency order is acyclic.
+Three coefficient fields serve different purposes. `M_π` is the rationality field of `π^∞` and the good Frobenius polynomials. A finite local `E_λ/ℚ_ℓ` realizes one member before a lattice is chosen. A possibly larger global `E` is a strong field whose completions realize all members. Rational traces alone need not split the Schur-index obstruction. The common-field argument uses two good distinct-root Frobenius polynomials of different residue characteristics, together with regular de Rham information. Consequently the common-field target is stated in AG2.6, after the polarized admissibility it uses and before the AG2.6 exports that use it.
 
 Good-place attachment, equality of semisimplified Weil parameters, dominance of monodromy partitions and full Frobenius-semisimple Weil–Deligne equality are separate conclusions. Full equality includes `N` in the polarized branch. For arbitrary nonselfdual CM forms at `v|ℓ` the conclusions are de Rham admissibility, the full labelled Hodge multiset, semisimplified compatibility and an upper bound for `N`. Spherical places are crystalline and Iwahori places semistable; general ramified monodromy equality is not asserted.
 
@@ -63,8 +63,8 @@ The imaginary quadratic field in the CS discrete-transfer setup is denoted `𝒦
 ## Layer AG2.P: finite-coefficient period and comparison interfaces
 
 This layer specializes supplied period functors and geometric objects to the finite local
-coefficient fields used in the automorphic construction. The rank-two and `GSp₄` comparisons
-state their independent inputs explicitly.
+coefficient fields used in the automorphic construction. The rank-two comparisons state their
+independent inputs explicitly; the `GSp₄` construction is downstream, at the end of AG2.6.
 
 ### Arithmetic p-adic monodromy over finite coefficient fields
 
@@ -233,8 +233,8 @@ polarization carriers with the common weight and multiplier character.
 
 Prove preservation of Weak and Strict under the supplied raw operations, retaining their
 member, polynomial and Hodge formulas. Finite restriction enlarges `S` by ramification;
-purity of a direct sum requires a common weight. Algebraic-character tensor uses the
-supplied tensor operation and the rank-one system from AG2.0's Hecke-character construction.
+purity of a direct sum requires a common weight. Preservation under algebraic-character
+tensor is stated downstream, in AG2.0, after the Hecke-character construction.
 Use the supplier's convention adapters: arithmetic Frobenius replaces `P_v(X)` by
 `X^n P_v(1/X)/P_v(0)`; on WD parameters invert the Frobenius matrix and its conjugation
 relation while keeping inertia and `N`. Changing to `HT(ε)=+1` negates numerical labels
@@ -262,9 +262,7 @@ for the relative splitting criteria and unramified sets used when finite restric
 enlarges `S`, and §2.4, for the Frobenius tower formula `Frob_w=Frob_v^{f(w|v)}` in the
 restricted polynomials;
 AG2.P: finite-coefficient periods;
-AG2.P: arithmetic p-adic monodromy, for coefficient-prime WD parameters;
-AG2.0: algebraic Galois characters,
-for the character-system operation.
+AG2.P: arithmetic p-adic monodromy, for coefficient-prime WD parameters.
 
 (Sources: ACC+, §7.1, pp.1084–1086;
 BLGGT, §5.1, pp.62–65;
@@ -319,104 +317,10 @@ AG2.P: finite-coefficient periods.
 [Carayol](https://www.numdam.org/article/ASENS_1986_4_19_3_409_0.pdf), §0.5, p.410,
 and Theorem A, pp.410–411.)
 
-### `GSp₄` construction and normalization
-
-The targets `gsp4SpinRealization`, `gsp4Construction`, `pilloniGsp4Construction` and
-`gsp4TransferDictionary` assume the exact symplectic classification contract of
-EndoscopicTransferAndUnitaryTraceComparison (Classification prerequisite targets,
-§§11.0g–11.0h) and its §11.1,
-including its independent `Sp₄/SO₅` classification, local intertwining relations, weighted
-twisted stabilization, transfer normalizations and similitude character. Section 13.2’s
-solvable-descent application takes an already constructed Galois realization as input;
-the construction here instead uses the following spin-parameter realization.
-
-Prove `gsp4SpinRealization` for cuspidal `GSp₄` representations over `ℚ` with discrete-series
-infinity component in the domains of CG, Proposition 6.8, and
-Pilloni, Theorem 5.1.7.1. From the conditional classification, determine
-the spin parameter and its isobaric constituents with their central characters and norm
-twists. For general type, §11.1 supplies a cuspidal regular algebraic essentially self-dual
-`GL₄` transfer after normalization. Apply the supplier with `Π` and its twisting character
-unitary, then restore the algebraic norm twists. Construct its Galois member by AG2.3’s totally real polarized existence target,
-including its identification with the normalized CM members after base change. For the remaining packet types, prove the explicit spin
-parameter decomposition into `GL₁` and regular algebraic `GL₂` constituents with Tate twists
-(Pilloni’s six-case discussion following Remark 5.1.7.1); realize them by AG2.0’s characters
-and the same general-rank construction, and take the specified semisimple sums. Prove
-`GSp₄-valuedness` with the required multiplier: in general type transport the symplectic
-sign of the polarized `GL₄` member, computing its totally odd multiplier from the source
-central-character parity; for reducible types construct the alternating pairing
-on the displayed summands, including pairings between dual constituents. This target
-owns the non-general-type decomposition and pairing argument. A self-duality isomorphism
-alone does not specify an alternating pairing. Prove the good spin polynomial,
-coefficient extension and uniqueness up to linear isomorphism for fixed embeddings.
-
-Apply this realization as `gsp4Construction` to the regular cuspidal coherent eigenform
-in CG Proposition 6.8, pp.38–39. Identify its cohomological automorphic representation
-by CG Theorem 5.2(1) and Remark 5.10, retaining the source level, central character and
-weight `(a,b)`, `a≥b≥3`. The coefficient field is finite over `ℚ_ℓ`; the multiplier is the
-source finite character times `ε^(−(a+b−3))`. At each good prime its monic polynomial
-is the degree-four spin Hecke polynomial. Prove Proposition 6.8(1)–(2),(5), using the
-`GL₄` local comparison on the absolutely irreducible/general-type branch and the constituent
-comparisons on the specified reducible domain. Retain absolute irreducibility in the
-full all-prime clause; no general-type transfer is asserted for an endoscopic form. In the
-general-type clause, full coefficient-prime WD comparison at places where the local component
-has no Iwahori-fixed vector assumes `ExtremelyRegularIrreducibility 4`, inherited from AG2.6’s
-totally-real polarized local descent; in the reducible types, a full coefficient-prime comparison
-for a rank-two constituent assumes `ExtremelyRegularIrreducibility 2`. Absolute
-irreducibility of the particular spin member discharges neither, since each quantifies over all
-extremely regular conjugate-self-dual cuspidal forms of its rank. The good-place construction,
-de Rhamness with its Hodge labels and the spherical and Iwahori comparisons do not use them.
-AG2.6 supplies the crystalline and ordinary conclusions with their additional hypotheses.
-
-For Pilloni’s cuspidal discrete-series `π` with parameter `(λ₁,λ₂;−λ₁−λ₂+3)`, apply the
-same spin realization as `pilloniGsp4Construction`. Its spherical eigenvalues generate
-a number field `E`, enlarged once to a strong realization field by AG2.6’s uniform strong
-realization and the character-twist dictionary. Each finite `λ` has a continuous semisimple
-`GSp₄(E_λ)` realization, unramified outside `Nℓ`, where `N` is the product of
-nonspherical primes, with `det(1−Xρ(Frob_q))=Θ_π(Q_q(X))` for `q∤Nℓ`.
-The multiplier retains the finite character and has exponent `ε^(λ₁+λ₂)` in the
-`geometric/HT` convention, consistently with the four Hodge labels of AG2.6.
-Prove `gsp4TransferDictionary` for the CG and Pilloni members: match Harish–Chandra
-parameters and spherical spin polynomials under `λ₁=1−a`, `λ₂=2−b`, using their
-coherent/automorphic identification and the conditional spin decomposition just specified.
-Retain the level, central-character and coefficient embeddings. This dictionary is owned
-here; §13.2 is not its construction theorem.
-
-**Checks.**
-
-- At `(a,b)=(3,3)`, the labels are `{0,1,2,3}`, the multiplier exponent is `−3` and
-  the determinant exponent `−6`, agreeing with their sum 6 and `HT(ε)=−1`.
-- Substitution `λ₁=1−a`, `λ₂=2−b` gives `{0,b−2,a−1,a+b−3}` entry by entry.
-- A Yoshida-type sum of two polarized rank-two constituents with common multiplier is
-  symplectic. It does not satisfy the absolute-irreducibility hypothesis of the all-prime clause.
-- A non-general-type spin parameter is realized by its constituent sum, not by a
-  cuspidal `GL₄` transfer. Without the symplectic classification contract this construction supplies
-  no classification-based existence assertion.
-- A general-type member with supercuspidal `π_p` at a coefficient prime `p` is absolutely
-  irreducible, yet its full WD comparison at `p` still needs `ExtremelyRegularIrreducibility 4`;
-  when the `GL₄` transfer has Iwahori-fixed vectors at `p` the BLGGT Iwahori comparison gives it
-  without that hypothesis.
-
-*Needs:* EndoscopicTransferAndUnitaryTraceComparison, Classification prerequisite targets (symplectic classification contract, §§11.0g–11.0h) and §11.1;
-AG2.0: algebraic Galois characters;
-AG2.2: polarization twists;
-AG2.3: totally real polarized existence;
-AG2.3: arbitrary regular existence;
-AG2.3: polarization sign;
-AG2.5: polarized local comparison;
-AG2.6: uniform strong realization;
-AG2.6: totally-real polarized local descent;
-PELModuli Layers M0–M4; ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7;
-ArithmeticGaloisRepresentations §§7.4–7.5; IntegralHeckeAndGaloisDeterminants §3a.1;
-AG2.P: finite-coefficient periods.
-
-(Sources: CG, Theorem 5.2(1), p.25; Remark 5.10, pp.33–34; Proposition 6.8 with proof,
-pp.38–39; Pilloni, §5.1.7, Theorem and Remark 5.1.7.1 and the
-following packet-type discussion, pp.22–23.)
-
 ### Examples
 
-The Tate line distinguishes the Hodge sign, the Tate curve distinguishes `N` from its
-semisimplification, and the regular weight `(3,3)` fixes the `GSp₄` determinant normalization.
+The Tate line distinguishes the Hodge sign, and the Tate curve distinguishes `N` from its
+semisimplification.
 
 ### Dependencies
 
@@ -722,13 +626,24 @@ Throughout this target, relevant regular algebraic CSD cuspidal `π` and normali
 
 (Sources: Liu, §3.1, Definition 3.1.1 and Lemma 3.1.2, pp. 138–139 (PDF pp. 32–33).)
 
+### Algebraic-character tensor of compatible data
+
+Prove preservation of `Weak` and `Strict` of AG2.P, “Arbitrary-rank compatible data and
+operations”, under tensor with the rank-one system of an algebraic Hecke character: use the
+supplied tensor operation of SmallRamificationAndAbelianVarietyBaseCases §5.0d and the
+rank-one system from this layer's Hecke-character construction, retaining the member,
+polynomial and Hodge formulas.
+
+*Needs:* AG2.P: Arbitrary-rank compatible data and operations; AG2.0: algebraic Galois
+characters; SmallRamificationAndAbelianVarietyBaseCases §5.0d.
+
 ### Examples
 
 For `Δ, a=(10,0)` has labels `{11,0}`; its good polynomial at 2 is `X²+24X+2¹¹`. The reciprocal polynomial distinguishes the geometric and arithmetic conventions. Its root-sum and root-product Check uses complex roots with sum `−24` and product `2¹¹`; no pair of rational roots has those values.
 
 ### Dependencies
 
-ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7; AutomorphicFormsOnReductiveGroups §5.7; GlobalNumberFields Layers 9–10; ClassFieldTheory Layer 11; IntegralHeckeAndGaloisDeterminants §3a.1; AG2.P.
+ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7; AutomorphicFormsOnReductiveGroups §5.7; GlobalNumberFields Layers 9–10; ClassFieldTheory Layer 11; IntegralHeckeAndGaloisDeterminants §3a.1; AG2.P; SmallRamificationAndAbelianVarietyBaseCases §5.0d for the character tensor of compatible data.
 ## Layer AG2.1a: Compact-unitary geometry and raw cohomology
 
 Construct the actual compact PEL tower and its Kuga–Sato powers with algebraic coefficients. First produce finite continuous geometric Galois actions and raw traces. Neither a virtual automorphic identity nor a later local correspondence can replace these geometric inputs.
@@ -942,13 +857,25 @@ Throughout this target, proper integral model; the actual ramified `O_{F_w}` cha
 
 (Sources: Shin, Proposition 5.2 and §5.2, pp. 32–34.)
 
+### Comparison on the geometric automorphic summand
+
+For the smooth proper PEL/Kuga–Sato realization supplied by AG2.1a, after the stated Schur projector, automorphic isotypic projector and Tate twist, apply `D_cris` and `D_dR` to the actual cohomological summand. The comparison maps are restrictions of geometric comparison and commute with the projectors and cup products. For the member attached to `π` use the `ST/END` transfer datum selected for `σ=π^∨` and `ξ_σ` of AG2.2,
+including its `GL₁/norm` corrections. At good reduction the summand is crystalline; its
+filtered de Rham realization gives `HT_τ={a_{π,τ,i}+n−i : 1≤i≤n}`. At strictly semistable reduction use the filtered `(φ,N)` comparison, with the same projectors. The passage is through a geometric realization, not an assumption that an arbitrary attached representation has period dimensions `n`.
+
+Throughout this target, aG2.1a first supplies the raw smooth proper PEL or Kuga–Sato realization, algebraic coefficient representation, cohomological degree, commuting Schur/isotypic idempotents, multiplicity and Tate twist. A statement of good-place attachment by itself does not supply these geometric data. The claimed good or strictly semistable reduction belongs to that realization and the specified local model. Comparison is applied to its cohomology before any admissibility conclusion about the attached representation.
+
+*Needs:* AutomorphicGaloisRepresentationsPartII AG2.1a; AG2.0: Hodge multiset; AG2.P: finite-coefficient periods and comparison; AG2.1a: Shin raw-cohomology adapter; AG2.1a: projector degree identity.
+
+(Sources: CH, §1.4–1.5, Theorem 1.4 and formula (1.6), pp.5–7.)
+
 ### Examples
 
 The odd-rank compact datum with `n=3` has dimension 2. For the trivial coefficient the empty relative-degree product is the identity, whereas a nonzero central exponent retains its Tate shift.
 
 ### Dependencies
 
-PELModuli §§M0.13, M0.16, M0.18, M0.23, M1.3, M1.7, M1.13, M2.2 and M2.8–M2.10; PELModuli M3–M4; EndoscopicTransferAndUnitaryTraceComparison §§7.6–7.10; EtaleCohomologyFoundations §§F.4.1–F.4.6; the coefficient dictionary of AG2.0.
+PELModuli §§M0.13, M0.16, M0.18, M0.23, M1.3, M1.7, M1.13, M2.2 and M2.8–M2.10; PELModuli M3–M4; EndoscopicTransferAndUnitaryTraceComparison §§7.6–7.10; EtaleCohomologyFoundations §§F.4.1–F.4.6; the coefficient dictionary of AG2.0; AG2.P for the comparison on the geometric automorphic summand.
 
 ## Layer AG2.1b: From trace identities to actual Galois constituents
 
@@ -1047,9 +974,9 @@ AG2.1a; EndoscopicTransferAndUnitaryTraceComparison §§10.18–10.27 and 10.30;
 
 ## Layer AG2.2: Polarization twists, base change and discrete sums
 
-The geometric theorem initially has Shin’s weight and field restrictions. Algebraic twisting passes from essential polarization to unitary type. Assemble discrete parameters only from supplied constituent representations, retaining every block multiplicity and parity/norm correction. The unrestricted constituents needed here are constructed in AG2.3.
+The geometric theorem initially has Shin’s weight and field restrictions. Algebraic twisting passes from essential polarization to unitary type. Assemble discrete parameters only from supplied constituent representations, retaining every block multiplicity and parity/norm correction. The unrestricted constituents fed into the discrete assembly are constructed downstream, in AG2.3, where the Caraiani–Scholze discrete normalization that uses them is stated.
 
-The algebraic-character construction requires the global `ψψ^c` prescription and its infinity/finite parity compatibility (the CHT08 Lemma 4.1.4 input to BLGGT's twisting proof); arbitrary local square roots cannot simply be extended globally. The `GSp₄` construction target in AG2.P supplies, under the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h, `GSp₄-valuedness` and the Iwahori, Klingen, paraspherical and inertia cases of CG Proposition 6.8(1)–(2),(5), and Pilloni Theorem 5.1.7.1(2),(5), before their comparisons can be imported.
+The algebraic-character construction requires the global `ψψ^c` prescription and its infinity/finite parity compatibility (the CHT08 Lemma 4.1.4 input to BLGGT's twisting proof); arbitrary local square roots cannot simply be extended globally. The `GSp₄` construction target at the end of AG2.6 supplies, under the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h, `GSp₄-valuedness` and the Iwahori, Klingen, paraspherical and inertia cases of CG Proposition 6.8(1)–(2),(5), and Pilloni Theorem 5.1.7.1(2),(5), before their comparisons can be imported.
 
 ### Geometric existence in the Shin-regular range
 
@@ -1112,16 +1039,6 @@ The required API is:
 
 (Sources: HLTT, Proposition 1.2 and Corollary 1.3, p. 31.)
 
-### The Caraiani–Scholze discrete normalization
-
-For an irreducible admissible `Π^S` in `BC^S[H_c(I_Mant^b,ℚ̄_ℓ)]_Sur` of CS Corollary 5.5.5, Corollary 5.5.2 chooses the specified transfer from `G_{n₁,n₂}`, with `Π⃗=ψ⊗Π₁⊗Π₂` and `n₁+n₂=N`. Let `r_i` be the representation for the L-algebraic parameter `Π_i|det|^{(1−n_i)/2}`. The character `|det|^{(n_i−N)/2}(ϖ∘N_{F/𝒦})^{ε(N−n_i)}` is L-algebraic, with Galois character `ε_i`. Then `r_{Π^S,ℓ}=⊕_{i=1}^2 r_i⊗ε_i` has rank `N`, is unramified outside the places above `S∪{ℓ}`, and at `v` above `q∈Spl_{𝒦/ℚ}` outside `S∪{ℓ}` has the displayed integral Hecke polynomial. The parity `ε` takes values 0 or 1 and `ϖ` has odd infinity exponent. This is the selected two-block cohomological transfer, not an assertion about every abstract discrete `GL_N` representation. The full local normalization at the specified split places is the separate Remark 5.5.6 comparison contract.
-
-Throughout this target, the exact cohomological surjection and transferred packet of Corollaries 5.5.2/5.5.5; published numbering; specified imaginary quadratic `𝒦`, source splitting set, `n₁+n₂=N` and odd `ϖ`.
-
-*Needs:* AG2.2: Galois assembly for discrete unitary transfer; AG2.0: attachment operations; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4; AG2.3: arbitrary regular existence.
-
-(Sources: CS, Corollary 5.5.5, pp. 745–746.)
-
 ### Attachment under cuspidal solvable base change
 
 If `F′/F` is solvable, `π′=BC_{F′/F}(π)` is cuspidal regular algebraic, and `r` is attached to `π`, then `(r|_{G_{F′}})^ss` is attached to `π′`. If another semisimple representation is attached to `π′`, good Frobenius polynomials identify it with this restriction. This is a specialization of automorphic base change and Galois restriction, distinct from the effective descent theorem used to construct `r` over `F`.
@@ -1134,15 +1051,15 @@ Throughout this target, existence and good-place Satake compatibility of the spe
 
 ### Examples
 
-One rank-one block of multiplicity two gives `rε⁻¹⊕rε⁻²` when `n=1`. Two labelled CS characters have the product of their two twisted linear Frobenius factors and retain a proper invariant summand.
+One rank-one block of multiplicity two gives `rε⁻¹⊕rε⁻²` when `n=1`.
 
 ### Dependencies
 
-AG2.0; AG2.1b; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4; the unrestricted constituents constructed in AG2.3.
+AG2.0; AG2.1b; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
 
 ## Layer AG2.3: Definite families, patching and arbitrary regularity
 
-A definite-unitary family interpolates determinant laws on a strongly regular classical locus. Finite-slope specialization, S-general solvable extensions and effective patching remove the initial restrictions. Polarization and its sign follow for the constructed representation. The common-field target additionally imports the regular Hodge theorem from AG2.6, rather than presuming trace-field descent.
+A definite-unitary family interpolates determinant laws on a strongly regular classical locus. Finite-slope specialization, S-general solvable extensions and effective patching remove the initial restrictions. Polarization and its sign follow for the constructed representation.
 
 Strongly regular density needs the definite-unitary classicality and density theorem recalled in CH, not only an abstract Fredholm construction. The inertial/monodromy family comparison in CH Theorem 2.3 uses the bounded local-type specialization argument of Bellaïche–Chenevier §6.5. It is an independent family interface and cannot be replaced by the later Varma nonselfdual theorem.
 
@@ -1366,25 +1283,33 @@ Throughout this target, the normalized polarized pair and algebraic twisting cha
 
 (Sources: BC, §1.3, Theorem 1.2 and Corollary 1.3, p. 1339 (PDF p. 4).)
 
-### A common finite field of realization in the polarized range
+### The Caraiani–Scholze discrete normalization
 
-The target `commonFiniteFieldOfRealization` has the following hypotheses and conclusion.
+For an irreducible admissible `Π^S` in `BC^S[H_c(I_Mant^b,ℚ̄_ℓ)]_Sur` of CS Corollary 5.5.5, Corollary 5.5.2 chooses the specified transfer from `G_{n₁,n₂}`, with `Π⃗=ψ⊗Π₁⊗Π₂` and `n₁+n₂=N`. Let `r_i` be the representation for the L-algebraic parameter `Π_i|det|^{(1−n_i)/2}`. The character `|det|^{(n_i−N)/2}(ϖ∘N_{F/𝒦})^{ε(N−n_i)}` is L-algebraic, with Galois character `ε_i`. Then `r_{Π^S,ℓ}=⊕_{i=1}^2 r_i⊗ε_i` has rank `N`, is unramified outside the places above `S∪{ℓ}`, and at `v` above `q∈Spl_{𝒦/ℚ}` outside `S∪{ℓ}` has the displayed integral Hecke polynomial. The parity `ε` takes values 0 or 1 and `ϖ` has odd infinity exponent. This is the selected two-block cohomological transfer, not an assertion about every abstract discrete `GL_N` representation. The full local normalization at the specified split places is the separate Remark 5.5.6 comparison contract.
 
-For the CH polarized `π`, there is a number field `E(π)` containing its trace field such that every coefficient-prime representation has a model over `E(π)_λ`. Obtain two auxiliary good Frobenius polynomials with `n` distinct roots and distinct residue characteristics, adjoin their roots to the trace field, and use ArithmeticGaloisRepresentations Layer 5 rational-eigenvalue descent at a place away from each coefficient prime. This is a field of realization, not an assertion that the minimal trace field itself is sufficient.
+Throughout this target, the exact cohomological surjection and transferred packet of Corollaries 5.5.2/5.5.5; published numbering; specified imaginary quadratic `𝒦`, source splitting set, `n₁+n₂=N` and odd `ϖ`.
 
-Throughout this target, cH regular de Rham/Hodge–Tate input used by the Serre Zariski-closure argument; uniform good polynomials and their number field; two auxiliary residue characteristics.
+*Needs:* AG2.2: Galois assembly for discrete unitary transfer; AG2.0: attachment operations; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4; AG2.3: arbitrary regular existence.
 
-*Needs:* AG2.3: arbitrary regular existence; AG2.0: Rationality of the good Hecke polynomials; ArithmeticGaloisRepresentations §5.7; AG2.P: finite-coefficient periods and comparison; AG2.6: polarized admissibility.
+(Sources: CS, Corollary 5.5.5, pp. 745–746.)
 
-(Sources: CH, Proposition 3.2.5 and proof, p. 12.)
+### Hodge comparison through deformation and descent
+
+The target `coefficientHodgeComparisonThroughDescent` has the following hypotheses and conclusion.
+
+For a conjugate-self-dual cohomological cuspidal `Π` over a CM field, the Chenevier–Harris construction passes de Rham, the prescribed regular Hodge multiset, crystallinity at spherical places and semistability at Iwahori places through their bounded family and cyclic patching. Theorem 2.3 varies weights at one chosen coefficient-prime place `v_0` and establishes admissibility at the other coefficient-prime places. Theorem 3.2.3 removes this exclusion by solvable base change and descent, arranging at least two coefficient-prime places. A convergent sequence of de Rham representations with unbounded Hodge weights is not the statement.
+
+*Needs:* AG2.1a: geometric period comparison; AG2.3: definite-unitary eigenvariety instance; AG2.3: family determinant; AG2.3: effective patching; AG2.3: solvable-index induction; LocallyAnalyticDistributions §§4.2, 4.15–4.16; AG2.P: finite-coefficient periods and comparison; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
+
+(Sources: CH, Theorem 2.3; §3.1; Theorem 3.2.3, pp.8–12.)
 
 ### Examples
 
-In rank one the character construction gives the finite-slope specialization. In higher rank a rational trace field need not realize the representation; the two distinct-residue-characteristic Frobenius polynomials give a larger simultaneous field.
+In rank one the character construction gives the finite-slope specialization. Two labelled CS characters have the product of their two twisted linear Frobenius factors and retain a proper invariant summand.
 
 ### Dependencies
 
-AG2.0–AG2.2; LocallyAnalyticDistributions §§4.2 and 4.15–4.16; IntegralHeckeAndGaloisDeterminants §4.2; ArithmeticGaloisRepresentations §§5.3 and 5.7. The final realization-field target also uses the particular AG2.6 Hodge comparison.
+AG2.0–AG2.2; LocallyAnalyticDistributions §§4.2 and 4.15–4.16; IntegralHeckeAndGaloisDeterminants §4.2; ArithmeticGaloisRepresentations §§5.3 and 5.7; for the Caraiani–Scholze normalization and the Hodge comparison through deformation and descent, AG2.P, AG2.1a's geometric period comparison and EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
 
 ## Layer AG2.4: Ordinary boundary cohomology and nonselfdual existence
 
@@ -1889,7 +1814,7 @@ For the semisimple Weil representation shared by the Galois and automorphic side
 
 Throughout this target, characteristic-zero algebraically closed field and semisimple Weil part; equivalence means a Weil-equivariant isomorphism carrying one `N` to the other.
 
-*Needs:* ArithmeticGaloisRepresentations §2.6; AG2.5: purity transfer from a semisimplified multiple; AG2.5: temperedness; AG2.5: purity from the double weight spectral sequence; AG2.6: Hodge comparison through deformation and descent.
+*Needs:* ArithmeticGaloisRepresentations §2.6; AG2.5: purity transfer from a semisimplified multiple; AG2.5: temperedness; AG2.5: purity from the double weight spectral sequence; AG2.3: Hodge comparison through deformation and descent.
 
 Source locators: TY, Lemma 1.4(2)–(4), proof of `(4)`, pp. 6–7, and Lemma 1.7, p. 9; Caraiani-away, Published typeset author copy `lgc1.pdf`, proof of Theorem 7.4, pp. 2410–2411; the preprint gives a shorter argument on p. 85.
 
@@ -1909,7 +1834,7 @@ For the RACSDC systems, specialize the normalized away-prime compatibility to th
 
 Throughout this target, relevant means the CSD cohomological infinity type of Liu Definition 1.1.3; the chosen automorphic coefficient field and embeddings; no universal use of Hypothesis 3.2.10.
 
-*Needs:* AG2.5: full away-prime comparison; AG2.0: Rationality of the good Hecke polynomials; AG2.2: Caraiani–Scholze discrete normalization.
+*Needs:* AG2.5: full away-prime comparison; AG2.0: Rationality of the good Hecke polynomials; AG2.3: Caraiani–Scholze discrete normalization.
 
 (Sources: Liu, Definition 1.1.3, p. 110; Proposition 3.2.4, Hypothesis 3.2.10 and Proposition 3.2.11, pp. 145–146 (PDF pp. 4, 39–40); BCGP25, Unnumbered RACSDC `GL_n` summary after equation (1.8.21), pp. 14–15; CS, Theorem 5.5.4, pp. 744–745; CS, Remark 5.5.6, p. 746, and §5.6, pp. 748–750.)
 
@@ -1929,11 +1854,11 @@ For `F=diag(1,2)`, both `N=0` and `N=E₁₂` satisfy `FN=(1/2)NF` and have the 
 
 ### Dependencies
 
-AG2.0–AG2.4; AG2.6: Hodge comparison through deformation and descent, for de Rhamness in the purity transfer; ArithmeticGaloisRepresentations §§2.4–2.6; LefschetzPencilsAndVanishingCycles LPV.6; EndoscopicTransferAndUnitaryTraceComparison §§10.18–10.27 and 10.30; EndoscopicTransferAndUnitaryTraceComparison Layer 14; DeligneWeightsAndPurity §§7.15 and 8.12.
+AG2.0–AG2.4, with AG2.3's Hodge comparison through deformation and descent for de Rhamness in the purity transfer; ArithmeticGaloisRepresentations §§2.4–2.6; LefschetzPencilsAndVanishingCycles LPV.6; EndoscopicTransferAndUnitaryTraceComparison §§10.18–10.27 and 10.30; EndoscopicTransferAndUnitaryTraceComparison Layer 14; DeligneWeightsAndPurity §§7.15 and 8.12.
 
 ## Layer AG2.6: Coefficient-prime comparison and compatible systems
 
-Apply period comparison to the actual projected summand, then extend through bounded families and solvable descent. The polarized and nonselfdual CM conclusions have different strengths. Assemble their members into the supplied `AutomorphicSystemData` carrier, keeping purity and polarization as branch predicates. Finally compare rank-two, tensor and `GSp₄` specializations.
+The period comparison on the actual projected summand (AG2.1a) and its extension through bounded families and solvable descent (AG2.3) are the starting point. The polarized and nonselfdual CM conclusions have different strengths. Assemble their members into the supplied `AutomorphicSystemData` carrier, keeping purity and polarization as branch predicates. Finally compare rank-two, tensor and `GSp₄` specializations.
 
 The at-`ℓ` tensor-square realization is a separate geometric input from the away-prime AG2.5 instance. Using CrystallineCohomology CR.6’s log-crystalline complexes, AG2.6 constructs the two-boundary sequence and proves projected stratum concentration. AHTW additionally requires quantitative local Shimura-cohomology annihilators (Theorem 2.5.7), bounded potentially semistable/crystalline pseudodeformation quotients with arbitrary residual multiplicities (Theorem 3.3.6), and the bounded-torsion/non-Siegel boundary argument. Generic-only concentration and fixed-representation deformation rings do not supply these interfaces; no general formal GAGA theorem is assumed. Its generic maximal-orbit argument is additional to Varma's partition order. Liu's minimal-field geometric identification retains Hypothesis 3.2.10; outside the proved low-rank range of Proposition 3.2.11 it remains conditional.
 
@@ -1964,18 +1889,6 @@ AG2.P: finite-coefficient periods.
 
 (Sources: ACC+, §7.1, pp.1084–1086.)
 
-### Comparison on the geometric automorphic summand
-
-For the smooth proper PEL/Kuga–Sato realization supplied by AG2.1a, after the stated Schur projector, automorphic isotypic projector and Tate twist, apply `D_cris` and `D_dR` to the actual cohomological summand. The comparison maps are restrictions of geometric comparison and commute with the projectors and cup products. For the member attached to `π` use the `ST/END` transfer datum selected for `σ=π^∨` and `ξ_σ` of AG2.2,
-including its `GL₁/norm` corrections. At good reduction the summand is crystalline; its
-filtered de Rham realization gives `HT_τ={a_{π,τ,i}+n−i : 1≤i≤n}`. At strictly semistable reduction use the filtered `(φ,N)` comparison, with the same projectors. The passage is through a geometric realization, not an assumption that an arbitrary attached representation has period dimensions `n`.
-
-Throughout this target, aG2.1a first supplies the raw smooth proper PEL or Kuga–Sato realization, algebraic coefficient representation, cohomological degree, commuting Schur/isotypic idempotents, multiplicity and Tate twist. A statement of good-place attachment by itself does not supply these geometric data. The claimed good or strictly semistable reduction belongs to that realization and the specified local model. Comparison is applied to its cohomology before any admissibility conclusion about the attached representation.
-
-*Needs:* AutomorphicGaloisRepresentationsPartII AG2.1a; AG2.0: Hodge multiset; AG2.P: finite-coefficient periods and comparison; AG2.1a: Shin raw-cohomology adapter; AG2.1a: projector degree identity.
-
-(Sources: CH, §1.4–1.5, Theorem 1.4 and formula (1.6), pp.5–7.)
-
 ### Geometric interpretation of the central-character dictionary
 
 Prove `centralCharacterGeometricComparison` for the smooth proper Shin PEL/Kuga realization
@@ -2002,19 +1915,9 @@ is the one for `π`, not for `σ`.
 AG2.1a: coefficient-cohomology identity;
 AG2.1b: actual constituents;
 AG2.P: finite-coefficient periods;
-DeligneWeightsAndPurity §7.15 (*Purity for proper smooth varieties and rational homology manifolds over a finite field*); AG2.6: geometric comparison.
+DeligneWeightsAndPurity §7.15 (*Purity for proper smooth varieties and rational homology manifolds over a finite field*); AG2.1a: geometric comparison.
 
 (Sources: Shin, Proposition 5.3(iii), p.35, and §6.2, Corollary 6.7, p.49.)
-
-### Hodge comparison through deformation and descent
-
-The target `coefficientHodgeComparisonThroughDescent` has the following hypotheses and conclusion.
-
-For a conjugate-self-dual cohomological cuspidal `Π` over a CM field, the Chenevier–Harris construction passes de Rham, the prescribed regular Hodge multiset, crystallinity at spherical places and semistability at Iwahori places through their bounded family and cyclic patching. Theorem 2.3 varies weights at one chosen coefficient-prime place `v_0` and establishes admissibility at the other coefficient-prime places. Theorem 3.2.3 removes this exclusion by solvable base change and descent, arranging at least two coefficient-prime places. A convergent sequence of de Rham representations with unbounded Hodge weights is not the statement.
-
-*Needs:* AG2.6: geometric period comparison; AG2.3: definite-unitary eigenvariety instance; AG2.3: family determinant; AG2.3: effective patching; AG2.3: solvable-index induction; LocallyAnalyticDistributions §§4.2, 4.15–4.16; AG2.P: finite-coefficient periods and comparison; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
-
-(Sources: CH, Theorem 2.3; §3.1; Theorem 3.2.3, pp.8–12.)
 
 ### Polarized admissibility at the coefficient prime
 
@@ -2022,7 +1925,7 @@ The target `polarizedCoefficientPrimeAdmissibility` has the following hypotheses
 
 Let `F` be CM and `(π,χ)` regular algebraic cuspidal polarized of weight a. For every `λ|ℓ` and `v|ℓ, r_{π,λ}|G_{F_v}` is de Rham with `HT_τ={a_{τ,i}+n−i}`. If `π_v` is spherical it is crystalline; if `π_v` has Iwahori-fixed vectors it is semistable. In the Iwahori case BLGGT Theorem 2.1.1(4) gives full Frobenius-semisimple WD comparison with `rec(π_v|det|^{(1−n)/2})`. The full comparison for general `π_v` is the separate Caraiani theorem below.
 
-*Needs:* AG2.6: Hodge comparison by descent; AG2.0: Hodge multiset; ArithmeticGaloisRepresentations §7.4; AG2.P: finite-coefficient periods and comparison.
+*Needs:* AG2.3: Hodge comparison by descent; AG2.0: Hodge multiset; ArithmeticGaloisRepresentations §7.4; AG2.P: finite-coefficient periods and comparison.
 
 (Sources: BLGGT, Theorem 2.1.1(3)–(4), pp.33–34.)
 
@@ -2076,7 +1979,7 @@ In Caraiani’s two-boundary semistable PEL model and its Kuga–Sato projector,
 
 Throughout this target, the even-rank AG2.6 coefficient-prime two-signature model includes the two distinguished coefficient-prime places, the closed two-index strata, cohomological multiplicity and coefficient-system projector/Tate twist. Its projected stratum concentration is proved before degeneration and purity are inferred. The log model used for comparison is proper, fine and saturated, log smooth and vertical over the standard log DVR, with special fiber of Cartier type. The second boundary uses its own divisors and `s` factors. With `m` smooth local coordinates, a nonempty (i,j)-stratum has dimension `2n+m−i−j`; carry this dimension and the Kuga–Sato/Tate shifts into the spectral sequence.
 
-*Needs:* AG2.6: geometric period comparison; CrystallineCohomology CR.6; WeightsInEtaleCohomology §3.4 (*The crystalline weight spectral sequence*); AG2.6: coefficient-prime two-signature model.
+*Needs:* AG2.1a: geometric period comparison; CrystallineCohomology CR.6; WeightsInEtaleCohomology §3.4 (*The crystalline weight spectral sequence*); AG2.6: coefficient-prime two-signature model.
 
 (Sources: Caraiani-p, §§2–4; Theorem 4.6, Remark 4.7, Proposition 5.1, pp.31–32; Caraiani-p-published, §3A, pp.1609–1611, including Lemma 3.2; comparison hypotheses immediately before Corollary 2.3, p.1609.)
 
@@ -3014,7 +2917,7 @@ The target `totallyRealPolarizedCoefficientPrimeComparison` has the following hy
 
 For a regular algebraic essentially self-dual cuspidal `π` over a totally real `F`, the attached BLGGT representation has the stated labelled Hodge weights, is de Rham, is crystalline at spherical coefficient-prime places and semistable at Iwahori places. Full coefficient-prime WD comparison is obtained from the polarized CM theorem by choosing a quadratic CM extension split at the target finite place, retaining cuspidality, matching the base-changed Galois representation, and comparing that unchanged local completion; for `n≥2` it therefore assumes `ExtremelyRegularIrreducibility n`. This also covers the totally-real members used by Newton–Thorne; no unrestricted nonpolarized totally-real assertion is added.
 
-*Needs:* AG2.3: totally real polarized existence; AG2.0: good-place attachment; AG2.0: Hodge multiset; AG2.6: full polarized comparison; AG2.6: Hodge comparison by descent; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
+*Needs:* AG2.3: totally real polarized existence; AG2.0: good-place attachment; AG2.0: Hodge multiset; AG2.6: full polarized comparison; AG2.3: Hodge comparison by descent; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
 
 (Sources: BLGGT, Theorem 2.1.1, pp.33–34; §2.1 terminology.)
 
@@ -3104,7 +3007,7 @@ The target `existsUniformStrongCoefficientField` has the following hypotheses an
 
 For a conjugate-self-dual cohomological cuspidal `Π` over CM `F`, there is one finite number field `E⊂ℂ` which is a strong coefficient field for all `λ`. Chenevier–Harris Proposition 3.2.5 enlarges the coefficient field `E_0` of good polynomials by roots of regular semisimple good Frobenius elements at two places of different residue characteristics. Each `λ` can use one place away from `ℓ`; a split regular Frobenius and `E_0`-valued traces split the semisimple descent obstruction. No assertion that the minimal rationality field itself is strong is included.
 
-*Needs:* AG2.6: polarized admissibility; AG2.6: Strong coefficient field; ArithmeticGaloisRepresentations §5.7 (*Realisation over finite fields and trace fields*); AG2.3: common realization field.
+*Needs:* AG2.6: polarized admissibility; AG2.6: Strong coefficient field; ArithmeticGaloisRepresentations §5.7 (*Realisation over finite fields and trace fields*); AG2.6: common realization field.
 
 (Sources: CH, Proposition 3.2.5, p.12; Liu, Remark 3.2.6, printed p.145.)
 
@@ -3164,7 +3067,7 @@ The target `gsp4CrystallineHodgeComparison` has the following hypotheses and con
 
 Assume the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h and AG2.P’s spin realization. In Calegari–Geraghty Proposition 6.8, for a cuspidal GSp4 eigenform `f` of good `p`-level and weight `(a,b)`, `a≥b≥3`, the `r_f` supplied by the `GSp₄` construction and AG2.P’s `gsp4TransferDictionary` is crystalline at `p` with `HT={0,b−2,a−1,W}, W=a+b−3`. If `f` is also an eigenform for the Hecke operators at `p, det(X−φ)=λ_f(Q_p(X))` in their monic convention. The eigenform-at-`p` condition specifies this polynomial; crystallinity in the proposition’s good-level setting does not depend on that additional condition.
 
-*Needs:* AutomorphicGaloisRepresentationsPartII AG2.2; AG2.P: GSp₄ construction and transfer; AG2.6: polarized admissibility.
+*Needs:* AutomorphicGaloisRepresentationsPartII AG2.2; AG2.6: GSp₄ construction and transfer; AG2.6: polarized admissibility.
 
 (Sources: CG, Proposition 6.8(3), author-copy pp.38–39.)
 
@@ -3174,7 +3077,7 @@ The target `ordinaryGsp4CoefficientPrimeShape` has the following hypotheses and 
 
 Retain the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h and AG2.P’s spin realization. Under CG Proposition 6.8(4), assume `f` is a `p`-Hecke eigenform and ordinary: its `T_{p,1}` and `Q_{p,2}` eigenvalues are units. The roots `α,β,γ,δ` of `λ_f(Q_p(X))` have valuations `0,b−2,a−1,W` and are distinct. `r_f|G_Qp` has the upper-triangular diagonal `unram(α), ε^{−(b−2)}unram(p^{−(b−2)}β), ε^{−(a−1)}unram(p^{−(a−1)}γ), ε^{−W}unram(p^{−W}δ)`. The parameters of the unramified characters are units. Distinctness follows from the four different valuations, not from ordinarity in an unspecified singular weight.
 
-*Needs:* AG2.6: GSp₄ crystalline Hodge comparison; AG2.P: finite-coefficient periods and comparison; AG2.P: GSp₄ construction and transfer.
+*Needs:* AG2.6: GSp₄ crystalline Hodge comparison; AG2.P: finite-coefficient periods and comparison; AG2.6: GSp₄ construction and transfer.
 
 (Sources: CG, Proposition 6.8(4), author-copy p.39.)
 
@@ -3182,17 +3085,125 @@ Retain the symplectic classification contract of EndoscopicTransferAndUnitaryTra
 
 Under the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h and AG2.P’s spin realization, Pilloni Theorem 5.1.7.1 for cuspidal `π` with discrete-series `π_∞` and parameter `(λ_1,λ_2;−λ_1−λ_2+3)` gives a de Rham representation with `HT={0,−λ_2,−λ_1,−λ_1−λ_2}`. At `p` outside the nonspherical set it is crystalline and `det(1−Xφ)=Θ_π(Q_p(X))`. Its geometric Frobenius and `HT(ε)=−1` conventions require reciprocal conversion `X^4Q_p(1/X)` to the monic polynomial. The similitude exponent is `ε^{λ_1+λ_2}`. Pilloni’s item (5) prints `χ_p^{−λ_1−λ_2}`, whereas item (3) pairs the Hodge weights to `−λ_1−λ_2`. Since `HT(χ_p)=−1`, the multiplier has exponent `λ_1+λ_2`; its finite-order factor has Hodge weight zero. For `(λ_1,λ_2)=(1−a,2−b)` this is CG’s `ε^{−(a+b−3)}`. Substitution `λ_1=1−a, λ_2=2−b` gives CG’s four Hodge numbers; identifying the automorphic representations also requires AG2.P’s `gsp4TransferDictionary` on its stated level and coefficient domain.
 
-*Needs:* AG2.6: GSp₄ crystalline Hodge comparison; AutomorphicGaloisRepresentationsPartII AG2.2; AG2.P: GSp₄ construction and transfer.
+*Needs:* AG2.6: GSp₄ crystalline Hodge comparison; AutomorphicGaloisRepresentationsPartII AG2.2; AG2.6: GSp₄ construction and transfer.
 
 (Sources: Pilloni, Theorem 5.1.7.1(3)–(5), Remark 5.1.7.1, author-copy pp.22–23.)
 
+### A common finite field of realization in the polarized range
+
+The target `commonFiniteFieldOfRealization` has the following hypotheses and conclusion.
+
+For the CH polarized `π`, there is a number field `E(π)` containing its trace field such that every coefficient-prime representation has a model over `E(π)_λ`. Obtain two auxiliary good Frobenius polynomials with `n` distinct roots and distinct residue characteristics, adjoin their roots to the trace field, and use ArithmeticGaloisRepresentations Layer 5 rational-eigenvalue descent at a place away from each coefficient prime. This is a field of realization, not an assertion that the minimal trace field itself is sufficient.
+
+It imports the regular Hodge theorem of this layer (polarized admissibility), rather than presuming trace-field descent.
+
+Throughout this target, cH regular de Rham/Hodge–Tate input used by the Serre Zariski-closure argument; uniform good polynomials and their number field; two auxiliary residue characteristics.
+
+*Needs:* AG2.3: arbitrary regular existence; AG2.0: Rationality of the good Hecke polynomials; ArithmeticGaloisRepresentations §5.7; AG2.P: finite-coefficient periods and comparison; AG2.6: polarized admissibility.
+
+(Sources: CH, Proposition 3.2.5 and proof, p. 12.)
+
+### `GSp₄` construction and normalization
+
+The targets `gsp4SpinRealization`, `gsp4Construction`, `pilloniGsp4Construction` and
+`gsp4TransferDictionary` assume the exact symplectic classification contract of
+EndoscopicTransferAndUnitaryTraceComparison (Classification prerequisite targets,
+§§11.0g–11.0h) and its §11.1,
+including its independent `Sp₄/SO₅` classification, local intertwining relations, weighted
+twisted stabilization, transfer normalizations and similitude character. Section 13.2’s
+solvable-descent application takes an already constructed Galois realization as input;
+the construction here instead uses the following spin-parameter realization.
+
+Prove `gsp4SpinRealization` for cuspidal `GSp₄` representations over `ℚ` with discrete-series
+infinity component in the domains of CG, Proposition 6.8, and
+Pilloni, Theorem 5.1.7.1. From the conditional classification, determine
+the spin parameter and its isobaric constituents with their central characters and norm
+twists. For general type, §11.1 supplies a cuspidal regular algebraic essentially self-dual
+`GL₄` transfer after normalization. Apply the supplier with `Π` and its twisting character
+unitary, then restore the algebraic norm twists. Construct its Galois member by AG2.3’s totally real polarized existence target,
+including its identification with the normalized CM members after base change. For the remaining packet types, prove the explicit spin
+parameter decomposition into `GL₁` and regular algebraic `GL₂` constituents with Tate twists
+(Pilloni’s six-case discussion following Remark 5.1.7.1); realize them by AG2.0’s characters
+and the same general-rank construction, and take the specified semisimple sums. Prove
+`GSp₄-valuedness` with the required multiplier: in general type transport the symplectic
+sign of the polarized `GL₄` member, computing its totally odd multiplier from the source
+central-character parity; for reducible types construct the alternating pairing
+on the displayed summands, including pairings between dual constituents. This target
+owns the non-general-type decomposition and pairing argument. A self-duality isomorphism
+alone does not specify an alternating pairing. Prove the good spin polynomial,
+coefficient extension and uniqueness up to linear isomorphism for fixed embeddings.
+
+Apply this realization as `gsp4Construction` to the regular cuspidal coherent eigenform
+in CG Proposition 6.8, pp.38–39. Identify its cohomological automorphic representation
+by CG Theorem 5.2(1) and Remark 5.10, retaining the source level, central character and
+weight `(a,b)`, `a≥b≥3`. The coefficient field is finite over `ℚ_ℓ`; the multiplier is the
+source finite character times `ε^(−(a+b−3))`. At each good prime its monic polynomial
+is the degree-four spin Hecke polynomial. Prove Proposition 6.8(1)–(2),(5), using the
+`GL₄` local comparison on the absolutely irreducible/general-type branch and the constituent
+comparisons on the specified reducible domain. Retain absolute irreducibility in the
+full all-prime clause; no general-type transfer is asserted for an endoscopic form. In the
+general-type clause, full coefficient-prime WD comparison at places where the local component
+has no Iwahori-fixed vector assumes `ExtremelyRegularIrreducibility 4`, inherited from AG2.6’s
+totally-real polarized local descent; in the reducible types, a full coefficient-prime comparison
+for a rank-two constituent assumes `ExtremelyRegularIrreducibility 2`. Absolute
+irreducibility of the particular spin member discharges neither, since each quantifies over all
+extremely regular conjugate-self-dual cuspidal forms of its rank. The good-place construction,
+de Rhamness with its Hodge labels and the spherical and Iwahori comparisons do not use them.
+AG2.6 supplies the crystalline and ordinary conclusions with their additional hypotheses.
+
+For Pilloni’s cuspidal discrete-series `π` with parameter `(λ₁,λ₂;−λ₁−λ₂+3)`, apply the
+same spin realization as `pilloniGsp4Construction`. Its spherical eigenvalues generate
+a number field `E`, enlarged once to a strong realization field by AG2.6’s uniform strong
+realization and the character-twist dictionary. Each finite `λ` has a continuous semisimple
+`GSp₄(E_λ)` realization, unramified outside `Nℓ`, where `N` is the product of
+nonspherical primes, with `det(1−Xρ(Frob_q))=Θ_π(Q_q(X))` for `q∤Nℓ`.
+The multiplier retains the finite character and has exponent `ε^(λ₁+λ₂)` in the
+`geometric/HT` convention, consistently with the four Hodge labels of AG2.6.
+Prove `gsp4TransferDictionary` for the CG and Pilloni members: match Harish–Chandra
+parameters and spherical spin polynomials under `λ₁=1−a`, `λ₂=2−b`, using their
+coherent/automorphic identification and the conditional spin decomposition just specified.
+Retain the level, central-character and coefficient embeddings. This dictionary is owned
+here; §13.2 is not its construction theorem.
+
+**Checks.**
+
+- At `(a,b)=(3,3)`, the labels are `{0,1,2,3}`, the multiplier exponent is `−3` and
+  the determinant exponent `−6`, agreeing with their sum 6 and `HT(ε)=−1`.
+- Substitution `λ₁=1−a`, `λ₂=2−b` gives `{0,b−2,a−1,a+b−3}` entry by entry.
+- A Yoshida-type sum of two polarized rank-two constituents with common multiplier is
+  symplectic. It does not satisfy the absolute-irreducibility hypothesis of the all-prime clause.
+- A non-general-type spin parameter is realized by its constituent sum, not by a
+  cuspidal `GL₄` transfer. Without the symplectic classification contract this construction supplies
+  no classification-based existence assertion.
+- A general-type member with supercuspidal `π_p` at a coefficient prime `p` is absolutely
+  irreducible, yet its full WD comparison at `p` still needs `ExtremelyRegularIrreducibility 4`;
+  when the `GL₄` transfer has Iwahori-fixed vectors at `p` the BLGGT Iwahori comparison gives it
+  without that hypothesis.
+
+*Needs:* EndoscopicTransferAndUnitaryTraceComparison, Classification prerequisite targets (symplectic classification contract, §§11.0g–11.0h) and §11.1;
+AG2.0: algebraic Galois characters;
+AG2.2: polarization twists;
+AG2.3: totally real polarized existence;
+AG2.3: arbitrary regular existence;
+AG2.3: polarization sign;
+AG2.5: polarized local comparison;
+AG2.6: uniform strong realization;
+AG2.6: totally-real polarized local descent;
+PELModuli Layers M0–M4; ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7;
+ArithmeticGaloisRepresentations §§7.4–7.5; IntegralHeckeAndGaloisDeterminants §3a.1;
+AG2.P: finite-coefficient periods.
+
+(Sources: CG, Theorem 5.2(1), p.25; Remark 5.10, pp.33–34; Proposition 6.8 with proof,
+pp.38–39; Pilloni, §5.1.7, Theorem and Remark 5.1.7.1 and the
+following packet-type discussion, pp.22–23.)
+
 ### Examples
 
-For `k=12` the rank-two Hodge multiset is `{0,11}`, with sum 11. The `GSp₄` regular weight `(3,3)` has labels `{0,1,2,3}`; neither determinant sum alone recovers its full labelled data nor ss WD comparison determines `N`.
+In higher rank a rational trace field need not realize the representation; the two distinct-residue-characteristic Frobenius polynomials give a larger simultaneous field. The regular weight `(3,3)` fixes the `GSp₄` determinant normalization. For `k=12` the rank-two Hodge multiset is `{0,11}`, with sum 11. The `GSp₄` regular weight `(3,3)` has labels `{0,1,2,3}`; neither determinant sum alone recovers its full labelled data nor ss WD comparison determines `N`.
 
 ### Dependencies
 
-AG2.P; AG2.0–AG2.5; CrystallineCohomology CR.6; WeightsInEtaleCohomology §§3.4 and 3.10; the quantitative and bounded targets stated in this layer; LocalGaloisDeformationRings §F.2.11.
+AG2.P; AG2.0–AG2.5; CrystallineCohomology CR.6; WeightsInEtaleCohomology §§3.4 and 3.10; the quantitative and bounded targets stated in this layer; LocalGaloisDeformationRings §F.2.11; for the `GSp₄` construction, EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h and §11.1, PELModuli Layers M0–M4, ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7, ArithmeticGaloisRepresentations §§7.4–7.5 and IntegralHeckeAndGaloisDeterminants §3a.1.
 
 ## Layer AG2.7: Residual representations, Hecke ideals and arithmetic exports
 
@@ -3486,7 +3497,7 @@ The required API is:
 
 - For positive `n_1,n_2`, the first block is a nonzero proper invariant subspace, so the block sum is not irreducible. In particular a two-character endoscopic sum cannot certify global irreducibility.
 
-*Needs:* AG2.2: Caraiani–Scholze discrete normalization; AutomorphicGaloisRepresentationsPartII AG2.5; AG2.0: algebraic Galois characters; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4; SmallRamificationAndAbelianVarietyBaseCases §5.0d; AG2.P: Arbitrary-rank compatible data and operations.
+*Needs:* AG2.3: Caraiani–Scholze discrete normalization; AutomorphicGaloisRepresentationsPartII AG2.5; AG2.0: algebraic Galois characters; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4; SmallRamificationAndAbelianVarietyBaseCases §5.0d; AG2.P: Arbitrary-rank compatible data and operations.
 
 (Sources: CS, Corollary 5.5.5 and Remark 5.5.6, printed pp.745–746.)
 

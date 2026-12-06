@@ -637,13 +637,9 @@ Checks for `IsCenteredOrderOne`:
 - `exp(z²)` fails at `ε=1/2`: at real `x` the bound would need `x²≤C(1+x^(3/2))` for all `x`, false for large `x` whatever `C`.
 - `1/Γ` satisfies it although no bound `exp(C(1+|z|))` holds: by reflection `|1/Γ(−n−1/2)|=Γ(n+3/2)/π`, which grows like `exp(n log n)`. A definition with `ε=0` (exponential type) would exclude it.
 
-`pairedHadamard_derivatives_positive`: let `f` satisfy `IsCenteredOrderOne f`, `f(−z)=δf(z)` with `δ∈{1,−1}`, have every zero on the imaginary axis, and be positive real at all sufficiently large positive real `x`. If `f` is not a polynomial, every derivative `f^(k)(x)` is strictly positive for `x>0`, and with `m` the order of `f` at 0 its Taylor coefficients of degrees `m+2j`, `j≥0`, are positive. Expand the paired product of §0.29a: each factor `1+z²/λ_j²` has nonnegative coefficients, so every coefficient of `f` is nonnegative; a nonpolynomial `f` has infinitely many factors, so every coefficient of degree `m+2j` is positive, and every derivative at `x>0` is a positive series.
+See [54][R54], Appendix B.1, order definition and (B.3), pp.902–903.
 
-`cosh(z)` has infinitely many purely imaginary zero pairs and strictly positive same-parity Taylor coefficients. The polynomial `1+z²` satisfies the pairing hypotheses but its fourth derivative is zero; nonpolynomiality is essential. Coefficients of degree below `m` vanish, including same-parity ones; positivity starts at degree `m`. Negating `cosh` preserves its zero locations and parity but makes its even derivatives negative; eventual positivity is essential.
-
-See [54][R54], Appendix B.1, order definition, (B.3), Proposition B.1 and its proof, pp.902–903.
-
-*Needs:* §0.29a; [ZerosOfLFunctions 0.1–0.2][R11].
+*Needs:* [ZerosOfLFunctions 0.1–0.2][R11].
 
 **§0.29a Pairing imaginary zeros.** `pairedHadamard_factorization`: under the hypotheses of §0.29 without nonpolynomiality, there are `m≥0`, `c>0` and a finite or countable multiset of positive reals `λ_j`, one for each positive-imaginary zero occurrence and with `Σ_jλ_j⁻²<∞`, such that `f(z)=c z^m∏_j(1+z²/λ_j²)` locally uniformly on `ℂ` and `δ=(−1)^m`. Finite and empty families are included.
 
@@ -658,6 +654,12 @@ See [54][R54], Appendix B.1, (B.3) and Proposition B.1, pp.902–903. *Needs:* �
 Checks: `1+z²` has fourth derivative zero; `z³(1+z²)` has zero coefficients below degree 3, including degree 1 of the same parity; `cosh z` has positive even coefficients and zero odd coefficients, while its odd derivatives are positive for `x>0`.
 
 See [54][R54], Appendix B.1, proof of Proposition B.1, pp.902–903. *Needs:* §0.29a.
+
+**§0.29c Strict positivity of derivatives.** `pairedHadamard_derivatives_positive`: let `f` satisfy `IsCenteredOrderOne f`, `f(−z)=δf(z)` with `δ∈{1,−1}`, have every zero on the imaginary axis, and be positive real at all sufficiently large positive real `x`. If `f` is not a polynomial, every derivative `f^(k)(x)` is strictly positive for `x>0`, and with `m` the order of `f` at 0 its Taylor coefficients of degrees `m+2j`, `j≥0`, are positive. Expand the paired product of §0.29a: each factor `1+z²/λ_j²` has nonnegative coefficients, so every coefficient of `f` is nonnegative; a nonpolynomial `f` has infinitely many factors, so every coefficient of degree `m+2j` is positive, and every derivative at `x>0` is a positive series.
+
+`cosh(z)` has infinitely many purely imaginary zero pairs and strictly positive same-parity Taylor coefficients. The polynomial `1+z²` satisfies the pairing hypotheses but its fourth derivative is zero; nonpolynomiality is essential. Coefficients of degree below `m` vanish, including same-parity ones; positivity starts at degree `m`. Negating `cosh` preserves its zero locations and parity but makes its even derivatives negative; eventual positivity is essential.
+
+See [54][R54], Appendix B.1, Proposition B.1 and its proof, pp.902–903. *Needs:* §0.29; §0.29a.
 
 ### 0.30 Rational Dirichlet-to-ray-class dictionary
 
@@ -2797,7 +2799,9 @@ Thus for `b=N+1/2, a=√b`, the finite main-sum cutoff includes `n` exactly at t
 - `cutoff(12π,1)=4`; doubling both `T` and `b` doubles cutoff, giving `cutoff(8π,2)=2`.
 - At `T=0` the displayed algebraic expression is 0, but none of its positive-domain denominator or saddle consequences applies. Increasing `b` strictly decreases cutoff when `T>0`.
 
-*Needs:* §§3.23a,c; `log/arcsinh` differentiation; integration by parts at∞; real square-root algebra. §3.23f's integrated exchange uses these estimates after this theorem has been proved, so the two theorems do not depend circularly on one another.
+§3.23f's integrated exchange uses these estimates after this theorem has been proved, so the two theorems do not depend circularly on one another.
+
+*Needs:* §§3.23a,c; `log/arcsinh` differentiation; integration by parts at∞; real square-root algebra.
 
 **§3.23f Divisor Voronoi identity, convergence and integrated exchange.** For each `x>0`, prove the endpoint Voronoi identity as the limit of partial sums in increasing positive integer `n`:
 
@@ -3386,7 +3390,7 @@ ZerosOfLFunctions and ImaginaryQuadraticClassNumber stand before this part and k
 
 This part owns Layers 0–3: quantitative refinement and arithmetic comparison. It consumes ArithmeticDirichletSeries Layers 1–10, LFunctions Layers 0–7 and ZerosOfLFunctions Layers 0–8 for order-one growth, Gamma estimates, degree-one zeros, rational explicit formulas and prime-number estimates.
 
-This part owns the entire-function theory it uses beyond ZerosOfLFunctions' order-one canonical products and entire logarithm: Weierstrass primary factors and products of every genus with equal-divisor factorization (§§0.15–0.15a), finite-order Hadamard factorization with its summability, good-circle estimate and polynomial-degree bound (§0.23), and centered order-one growth with the paired Hadamard theorem (§§0.29–0.29b). It also owns the analytic and arithmetic objects behind its Hecke, Artin and quadratic-period targets: the K-Bessel kernel (§2.1a); the level-one nonholomorphic Eisenstein series with its completion, Fourier expansion, continuation and critical-line cusp estimates (§2.1b); real quadratic reduced cycles, genus characters and Nielsen surfaces (§2.1c); Artin and Swan conductors with their integrality, induction formula and conductor–discriminant formula (§2.2a); Hecke's continuation and functional equation for every unitary idele-class character, by Hecke's theta method (§2.3a); finite-image Artin `L`-functions with their local factors, induction formula, one-dimensional comparison and Brauer continuation (§2.18a); the CM quadratic completion with its gamma correction (§2.22a); and the first-kind Bessel API on Mathlib's `Complex.besselJ` (§3.23b).
+This part owns the entire-function theory it uses beyond ZerosOfLFunctions' order-one canonical products and entire logarithm: Weierstrass primary factors and products of every genus with equal-divisor factorization (§§0.15–0.15a), finite-order Hadamard factorization with its summability, good-circle estimate and polynomial-degree bound (§0.23), and centered order-one growth with the paired Hadamard theorem (§§0.29–0.29c). It also owns the analytic and arithmetic objects behind its Hecke, Artin and quadratic-period targets: the K-Bessel kernel (§2.1a); the level-one nonholomorphic Eisenstein series with its completion, Fourier expansion, continuation and critical-line cusp estimates (§2.1b); real quadratic reduced cycles, genus characters and Nielsen surfaces (§2.1c); Artin and Swan conductors with their integrality, induction formula and conductor–discriminant formula (§2.2a); Hecke's continuation and functional equation for every unitary idele-class character, by Hecke's theta method (§2.3a); finite-image Artin `L`-functions with their local factors, induction formula, one-dimensional comparison and Brauer continuation (§2.18a); the CM quadratic completion with its gamma correction (§2.22a); and the first-kind Bessel API on Mathlib's `Complex.besselJ` (§3.23b).
 
 The finite-image Artin `L`-function of §2.18a (local factors on inertia invariants, induction at every finite place, the one-dimensional comparison with primitive Hecke functions, Brauer continuation with order `dim V^G` at 1) and the Artin conductors of §2.2a with their integrality, induction formula and conductor–discriminant formula have their single owner here; AdelicAlgebraicGroups and ArithmeticGaloisRepresentations consume them from here. LFunctions (Not owned here) leaves Artin representations, their local polynomials and conductors, Artin `L`-functions, Brauer induction and the Artin formalism to ArtinRepresentations. Of these, the objects just listed are owned here, stated for continuous finite-image representations of `Gal(F̄/F)` (§2.18a) and for representations of finite Galois groups with inflation invariance (§2.2a); ArtinRepresentations reads them on its carrier `ArtinRep F V`, the same object as in §2.18a, through finite Galois factorization: its Euler product with Artin's formalism, its continuation by Brauer induction with the order at 1, and its conductor–discriminant formula are transported from §§2.18a and 2.2a, not constructed again.
 

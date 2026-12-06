@@ -196,8 +196,9 @@ carries the real and `ℝ≥0∞` forms, bounds, complement and restriction laws
 Mathlib's binomial random graphs, graph language and bounded-formula realization; Tau Ceti's graph
 coding, configuration events and `SimpleGraph.Iso.toLanguageEquiv`; CountableStructureSpaces
 Layer 0 for `toStructure_toRelationalConfiguration` and Layer 2 for the graph events. These
-interfaces supply the extension-axiom probabilities of Layer 6 and the graphon mixture evaluations
-of Layer 9, and the graph-language adapters identify the age of the Rado graph in Layer 4.
+interfaces are used by Layer 6 for the extension-axiom probabilities and used by Layer 9 for the
+graphon mixture evaluations; the graph-language adapters are used by Layer 4 to identify the age of
+the Rado graph.
 
 ## Layer 1 — Representative families and amalgamation
 
@@ -256,7 +257,7 @@ This example pins the distinction; the class at `m = 0` consists of empty struct
 ### Dependencies
 
 Mathlib's `age`, `Hereditary`, `JointEmbedding`, `Amalgamation` and `IsFraisse`; Layer 0 for the
-finite-graph free amalgam. Layers 2–4 use the representative families and factorization.
+finite-graph free amalgam. The representative families and factorization are used by Layers 2–4.
 
 ## Layer 2 — Extension-rich chains and Fraïssé existence
 
@@ -346,8 +347,8 @@ of an infinite countable limit to `ℕ`. The existence theorem itself adds neith
 ### Dependencies
 
 Layer 1; Mathlib's direct limits, `DirectLimit.exists_fg_substructure_in_Sigma`, `age_directLimit`,
-`Structure.FG.countable_embedding` and the uniqueness of Fraïssé limits. Layers 3 and 4 use the
-existence theorem.
+`Structure.FG.countable_embedding` and the uniqueness of Fraïssé limits. The existence theorem is
+used by Layers 3 and 4.
 
 ## Layer 3 — Rooted extension, universality and comparison
 
@@ -395,8 +396,8 @@ theorems and do not assume that strengthening as an unstated supplier.
 ### Dependencies
 
 Layers 1–2; Mathlib's `IsExtensionPair`, `embedding_from_cg` and `equiv_between_cg`, and for the
-examples `isFraisse_finite_linear_order` and `isFraisseLimit_of_countable_nonempty_dlo`. Layers 4, 5
-and 8 use rooted universality.
+examples `isFraisse_finite_linear_order` and `isFraisseLimit_of_countable_nonempty_dlo`. Rooted
+universality is used by Layers 4, 5 and 8.
 
 ## Layer 4 — Graph extension axioms and the Rado graph
 
@@ -806,8 +807,8 @@ asserts that arbitrary-language ultrahomogeneity alone implies first-order isola
 ### Dependencies
 
 Layers 0, 3 and 4; Tau Ceti's finite EF games, back-and-forth relations, Karp's theorem, quantifier
-rank and atomic diagrams; Mathlib's complete types, list encoding and computability. Layers 7 and 8
-use the rank agreement, and Layer 7 the decision map.
+rank and atomic diagrams; Mathlib's complete types, list encoding and computability. The rank
+agreement is used by Layers 7 and 8; the decision map is used by Layer 7.
 
 ## Layer 6 — Witness counts and extension-failure estimates
 
@@ -888,7 +889,7 @@ is nonnegative, symmetric under `p ↦ 1 - p` and monotone in `d`.
 ### Dependencies
 
 0.2; 4.1 for the witness predicate, bounded extension and the extension sentences;
-StandardDistributions for the binomial law. Layers 7–9 use the failure bounds.
+StandardDistributions for the binomial law. The failure bounds are used by Layers 7–9.
 
 ## Layer 7 — FO asymptotics and almost-sure stabilization
 

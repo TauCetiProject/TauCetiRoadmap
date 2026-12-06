@@ -61,11 +61,11 @@ propositions.
 
 ## Scope and ownership
 
-This roadmap owns height classes and the extension of the Weil machine to generalized global fields, abelian canonical heights, bounded point metrics, local Weil functions, polarized function-field heights, fppf Kummer maps over arbitrary fields and function-field Kummer local conditions, the trace/Lang–Néron theorem, adelic points of varieties, arithmetic torsor descent, integral-point finiteness, stabilizers/Ueno loci, finite-rank Mordell–Lang and Bogomolov. Sections 5.17a–g own the arbitrary-dimensional arithmetic divisor action, adelic cycle heights, Hilbert–Samuel, Nakai, minima and variation needed here. Section 5.7a restricts FiniteFlatGroupsAndIntegralPadicHodgeTheory's Dieudonné anti-equivalence to connected formal p-divisible groups and compares its scalar normalizations and cotangent spaces; §§5.7b–d own the decomposition by weights of a commuting isogeny. The underlying isocrystal slope classification belongs to CrystallineCohomology §CR.4.7. The codimension-one arithmetic divisor and metrized-line dictionary belongs to ArakelovGeometryAndAbelianHeights §§1.8–1.10; §5.17a extends it to higher codimensions and iterated divisor actions. Northcott for projective space over a fixed number field and the affine height of a tuple belong to HeightsAndUnits; number-field line-bundle height classes and bounded-degree ample Northcott belong to ArakelovGeometryAndAbelianHeights §§1.12–1.14; absolute, bounded-degree and subspace heights belong to DiophantineApproximationAndTranscendence; number-field abelian Kummer/Selmer/Sha theory belongs to SelmerIwasawaCohomology §2.12a; the generic number-field product Subspace theorem belongs to SubspaceTheorem §6.2, with its absolute/projective adapter here; smooth-pair purity, smooth base change and the étale fundamental groupoid belong to EtaleCohomologyFoundations; the weak Lefschetz relative-cell and relative-homotopy theorems belong to AffineMorseLefschetz.
+This roadmap owns height classes and the extension of the Weil machine to generalized global fields, abelian canonical heights, bounded point metrics, local Weil functions, polarized function-field heights, fppf Kummer maps over arbitrary fields and function-field Kummer local conditions, the trace/Lang–Néron theorem, adelic points of varieties, arithmetic torsor descent, integral-point finiteness, stabilizers/Ueno loci, finite-rank Mordell–Lang and Bogomolov. Sections 5.17a–5.17g own the arbitrary-dimensional arithmetic divisor action, adelic cycle heights, Hilbert–Samuel, Nakai, minima and variation needed here. Section 5.7a restricts FiniteFlatGroupsAndIntegralPadicHodgeTheory's Dieudonné anti-equivalence to connected formal p-divisible groups and compares its scalar normalizations and cotangent spaces; §§5.7b–5.7d own the decomposition by weights of a commuting isogeny. The underlying isocrystal slope classification belongs to CrystallineCohomology §CR.4.7. The codimension-one arithmetic divisor and metrized-line dictionary belongs to ArakelovGeometryAndAbelianHeights §§1.8–1.10; §5.17a extends it to higher codimensions and iterated divisor actions. Northcott for projective space over a fixed number field and the affine height of a tuple belong to HeightsAndUnits; number-field line-bundle height classes and bounded-degree ample Northcott belong to ArakelovGeometryAndAbelianHeights §§1.12–1.14; absolute, bounded-degree and subspace heights belong to DiophantineApproximationAndTranscendence; number-field abelian Kummer/Selmer/Sha theory belongs to SelmerIwasawaCohomology §2.12a; the generic number-field product Subspace theorem belongs to SubspaceTheorem §6.2, with its absolute/projective adapter here; smooth-pair purity, smooth base change and the étale fundamental groupoid belong to EtaleCohomologyFoundations; the weak Lefschetz relative-cell and relative-homotopy theorems belong to AffineMorseLefschetz.
 
 Connected affine-group restricted-ramification finiteness is asserted over number fields (§3.3b). Section 3.8e owns the units modulo constants of a connected linear group over an algebraically closed field of characteristic zero, the reduction of its Picard group to that of its reductive quotient, and the splitting of both on a product with a smooth integral variety; the Picard group of that split reductive quotient, the character group of the fundamental group of its derived group, belongs to GroupSchemesOverABase §6.2. Section 3.8f owns the Galois-equivariant identification of units and Picard group with [T̂→T̂_sc]. Over global function fields only the proper finite-étale-torsor statement of §3.3a is used; no pseudo-reductive classification is assumed. Section 4.9 covers smooth function-field curves over arbitrary constants, regular curves over finite constants, and regular curves of geometric genus≥2 over arbitrary constants. Nonsmooth geometric-genus-zero-or-one curves over arbitrary infinite constants are excluded. General Brauer/Azumaya comparison is scoped to quasi-projective schemes with an ample bundle over an infinite field. Purity is used only for smooth pairs over a field, as supplied by EtaleCohomologyFoundations; absolute purity for arbitrary regular pairs is not used.
 
-ClassicalArithmeticCompletion on main owns stable equality and additive scalar extension on finite-projective K₀; §2.6b supplies its commutative tensor/rank refinements and Gabber stabilization. ArithmeticStatisticsPartI owns the pencil representation and invariant; Part II §1.12 owns oriented ideals, Fano torsors, orbit dictionaries and integral representatives; Part III §2.17 owns finite-congruence counts and finite-prime weighted upper bounds, with its quantitative geometric sieve supplying coefficient tails. Sections 3.18a–b supply coordinate-chart transport, the comparison of ordinary and stabilizer-weighted counts, and the particular masses and volume for the obstruction application. Section 3.18c owns the common isogeny Q invariant and Euler formula over number fields, including their prime-by-prime reduced-Sha terms.
+ClassicalArithmeticCompletion on main owns stable equality and additive scalar extension on finite-projective K₀; §2.6b supplies its commutative tensor/rank refinements and Gabber stabilization. ArithmeticStatisticsPartI owns the pencil representation and invariant; Part II §1.12 owns oriented ideals, Fano torsors, orbit dictionaries and integral representatives; Part III §2.17 owns finite-congruence counts and finite-prime weighted upper bounds, with its quantitative geometric sieve supplying coefficient tails. Sections 3.18a–3.18b supply coordinate-chart transport, the comparison of ordinary and stabilizer-weighted counts, and the particular masses and volume for the obstruction application. Section 3.18c owns the common isogeny Q invariant and Euler formula over number fields, including their prime-by-prime reduced-Sha terms.
 
 ## Conventions
 
@@ -83,7 +83,7 @@ Local module norm is |ϖ|=q⁻¹, ordϖ=1; logarithm radius is strictly r>e/(p�
 
 Names below abbreviate existing roadmaps, never new targets. Suggested signatures use Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and Tau Ceti `2fd255d997f47c0b5d834ee416c7015d55444ce5`. Library declarations retain their hypotheses at these pins.
 
-The direct group-theoretic prerequisites are ReductiveGroupsPartII and AdelicAlgebraicGroups, in that dependency order, and GroupSchemesOverABase, all three preceding this roadmap. Their exact contracts below supply the point topology in §§2.1–2.6, the Picard group of a split reductive group over a field in §§3.8e–f, the arithmetic lifting in §3.8f and the measures and reduction theory in §3.18b.
+The direct group-theoretic prerequisites are ReductiveGroupsPartII and AdelicAlgebraicGroups, in that dependency order, and GroupSchemesOverABase, all three preceding this roadmap. Their exact contracts below supply the point topology in §§2.1–2.6, the Picard group of a split reductive group over a field in §§3.8e–3.8f, the arithmetic lifting in §3.8f and the measures and reduction theory in §3.18b.
 
 - **ClassicalArithmeticCompletion** on main §§7.23–7.24, 7.42 supplies stable equality with a finite-free common summand and additive scalar extension along every unital ring map on native `SplitK0` of `finiteProjectiveModules`. Section 2.6b extends this supplied additive map to a ring map for commutative rings. Source: Weibel, *K-book* II §1 Proposition 1.1/Corollary 1.3, pp.1–2, §2.8, pp.12–13.
 
@@ -105,9 +105,9 @@ The direct group-theoretic prerequisites are ReductiveGroupsPartII and AdelicAlg
 - **ReductiveGroupsPartII (RG2)** §§RG2.0.1, RG2.0.3 owns evaluation topology on A→ₐ[R]B, presentation embeddings, coefficient functoriality, locally compact finite-type points, compact-open integral affine points and local-ring scheme charts with open units/continuous inversion. RG2 §RG2.1.5 owns z-extensions.
 - **AdelicAlgebraicGroups (AA)** §§2.4, 3 owns gauges/reduction/finite volume; §4.1 owns local simply connected H¹=1 including E₈, twisted Hasse injectivity and real-class realization; §4.2 owns strong approximation; §4.5 owns integral and finite-adelic abelianization lifting when the derived group is simply connected. The SL_n/μ₂ volume evaluation is §3.18b, not a consequence of finite volume alone.
 - **GroupSchemesOverABase** §6.2 supplies the Picard groups of a connected split reductive group and of its flag variety over a field; its exact contract is the subsection *From TauCetiRoadmap.GroupSchemesOverABase* below.
-- **SchemeAndStackFoundations (SF)** §§0.8–9 supplies spreading; §§1.13–17, 2.3 fppf torsors/contracted products/twisting; §§2.11, 2.15, 2.22 Kummer, Hochschild–Serre, scheme Brauer pullback, affine Azumaya comparison, henselian specialization and constant-units exact sequence including Pic(X̄)^G→Br(k). Its generic injectivity is regular affine, and its cohomological comparison is regular affine dimension≤2. Sections 2.6a–d extend comparison here. SF §§3.1–7 supplies curve genus/Riemann–Roch/Pic^d/Abel fibres; a projective bundle requires a split Picard gerbe. Its normalization, Hilbert/Chow, Serre/coherent and Cartier-cycle/projection/Bézout interfaces are used with the displayed hypotheses. **AlgebraicModuliForArithmeticGeometry (AM)** supplies relative Picard/Hilbert, bounded maps, relative Picard kernel and its section splitting (§§1.6,7.2–3,7.6.1–1a), and characteristic-zero resolution (§9.4).
+- **SchemeAndStackFoundations (SF)** §§0.8–9 supplies spreading; §§1.13–17, 2.3 fppf torsors/contracted products/twisting; §§2.11, 2.15, 2.22 Kummer, Hochschild–Serre, scheme Brauer pullback, affine Azumaya comparison, henselian specialization and constant-units exact sequence including Pic(X̄)^G→Br(k). Its generic injectivity is regular affine, and its cohomological comparison is regular affine dimension≤2. Sections 2.6a–2.6d extend comparison here. SF §§3.1–7 supplies curve genus/Riemann–Roch/Pic^d/Abel fibres; a projective bundle requires a split Picard gerbe. Its normalization, Hilbert/Chow, Serre/coherent and Cartier-cycle/projection/Bézout interfaces are used with the displayed hypotheses. **AlgebraicModuliForArithmeticGeometry (AM)** supplies relative Picard/Hilbert, bounded maps, relative Picard kernel and its section splitting (§§1.6,7.2–3,7.6.1–1a), and characteristic-zero resolution (§9.4).
 - **AbelianSchemesAndArithmeticModuli (AS)** A1.4–5 supplies rigidified seesaw/cube and [n]\*L; A2 supplies Poincaré/dual/Mumford map, ample presentations; A3 supplies finite-flat isogenies and finite-subgroup quotients; A5 complex uniformization/Riemann forms; A6.3–5 abelian images/subvarieties/complements. Section 1.0 adds positive-dimensional quotients. **NeronModelsAndSemistableAbelianVarieties (NM)** §§1.1, 1.8, 5.1 supplies mapping/good-model/Néron–Ogg–Shafarevich; §1.15 here adds general formal charts. **EllipticCurves (EC)** Layers 5–7 supplies elliptic heights/descent/Mordell–Weil and the finite discrete-module Selmer constructor, instantiated by SI §2.12a with number-field abelian Kummer images. **JacobianChallenge (JC)** Layer F supplies the Abel–Jacobi map of a curve with a rational base point and its Albanese universal property; JC's acceptance criteria require it to be a closed immersion for genus≥1. An embedding by a degree-one class without a rational point is reduced to this after a finite extension (§6.4). **JacobianChallengePartII** §3.2 supplies, over any field, the theta divisor θ_α of a degree-one divisor α, and §§3.3 and 3.9 the canonical twice-theta bundle Θ_X ≅ O(θ_α + [−1]\*θ_α), defined without α; §§5.10–5.11 take their L to be Θ_X.
-- **SelmerIwasawaCohomology (SI)** §2.12a supplies the number-field interfaces for `AbelianVariety.Points` and `AbelianVariety.torsion`, the abelian Kummer/Selmer/Sha carriers and their comparisons, finite isogeny Selmer groups and Sha[n], `finiteCotype_primaryDecomposition`, and the all-place `KummerLocal φ v` conditions with their dual-annihilator property and global-plus-local decomposition. It also supplies the real-conjugation adapter for AS A5.1: the antilinear tangent involution commutes with the exponential and preserves its kernel lattice; the lattice-torsion comparison is Galois-equivariant, and Poincaré duality respects these actions and conjugation on roots of unity. Sections 1.0a and 1.3–1.5 consume these interfaces. SI §4.29 supplies the canonical general abelian Cassels–Tate pairing `⟨,⟩_A : Ш(A/K) × Ш(A∨/K) → ℚ/ℤ`, its finite-coefficient formula with global-minus-local sign and G_m correction, its isogeny adjunction, n-torsion annihilators, divisible left/right radicals and finite perfect reduced primary pairings. Neither finite Sha nor a polarization is required for this pairing. Its elliptic specialization is the positive-`(O)` pullback, with the supplied elliptic carrier and sign comparisons. Sections 3.17a–d here own the torsor/divisor and Poincaré-biextension realizations, their identification with that pairing, and the Brauer–Manin and multiplication-cover applications. Sources: Milne ADT I, Remark 3.7 p.46, Proposition 6.9, Remarks 6.10–11, Theorem 6.13(a), pp.78–83; the cited supplier §§2.12a, 4.29.
+- **SelmerIwasawaCohomology (SI)** §2.12a supplies the number-field interfaces for `AbelianVariety.Points` and `AbelianVariety.torsion`, the abelian Kummer/Selmer/Sha carriers and their comparisons, finite isogeny Selmer groups and Sha[n], `finiteCotype_primaryDecomposition`, and the all-place `KummerLocal φ v` conditions with their dual-annihilator property and global-plus-local decomposition. It also supplies the real-conjugation adapter for AS A5.1: the antilinear tangent involution commutes with the exponential and preserves its kernel lattice; the lattice-torsion comparison is Galois-equivariant, and Poincaré duality respects these actions and conjugation on roots of unity. Sections 1.0a and 1.3–1.5 consume these interfaces. SI §4.29 supplies the canonical general abelian Cassels–Tate pairing `⟨,⟩_A : Ш(A/K) × Ш(A∨/K) → ℚ/ℤ`, its finite-coefficient formula with global-minus-local sign and G_m correction, its isogeny adjunction, n-torsion annihilators, divisible left/right radicals and finite perfect reduced primary pairings. Neither finite Sha nor a polarization is required for this pairing. Its elliptic specialization is the positive-`(O)` pullback, with the supplied elliptic carrier and sign comparisons. Sections 3.17a–3.17d here own the torsor/divisor and Poincaré-biextension realizations, their identification with that pairing, and the Brauer–Manin and multiplication-cover applications. Sources: Milne ADT I, Remark 3.7 p.46, Proposition 6.9, Remarks 6.10–11, Theorem 6.13(a), pp.78–83; the cited supplier §§2.12a, 4.29.
 
 **Checks.**
 
@@ -174,7 +174,7 @@ The same roadmap §§1.8–1.10 supplies `ArithmeticDivisor`, `ArithmeticChow1`,
 
 ### From TauCetiRoadmap.GroupSchemesOverABase
 
-GroupSchemesOverABase §6.2 supplies, for a connected split reductive group G over a field, the base change of a pinned model over ℤ as in its Convention 7, with split maximal torus T, simple roots Δ and Borel subgroup B⁻ ⊇ T of the negative roots, the exact sequence 0 → X\*(G) → X\*(T) → Pic(G/B⁻) → Pic(G) → 0, whose middle map is λ ↦ 𝓛(λ), the line bundle of its §6.1 without its linearisation, and whose last map is pullback along the quotient map; the basis of Pic(G/B⁻) ≅ ℤ^Δ ≅ P given by the divisors D_α, the closures of B⁺s_αB⁻/B⁻, which bound the big cell U⁺B⁻/B⁻, with 𝓛(λ) ↦ (⟨λ,α^∨⟩)_α, so that for λ dominant 𝓛(λ) has a section, unique up to a scalar, with divisor Σ_α⟨λ,α^∨⟩D_α; and Pic(G) ≅ P/X\*(T_der), where P = X\*(T_sc) is the weight lattice of the simply connected cover of the derived group. Over the algebraically closed field k̄ the reductive quotient of Ḡ is split, and by the isomorphism and existence theorems of ReductiveGroups Layer 9D it is the base change of the Layer 9B pinned model of its root datum, so the contract applies to it. Sections 3.8e–f use it in this field form only, pulled back along g ↦ g⁻¹B⁻ as in §3.8e: the reduction along the unipotent radical, the units, the product with X̄, Galois descent and the complex [T̂→T̂_sc] are owned there. Sources: the supplier's Popov 1974 §4 and Sansuc 1981 §6 locators.
+GroupSchemesOverABase §6.2 supplies, for a connected split reductive group G over a field, the base change of a pinned model over ℤ as in its Convention 7, with split maximal torus T, simple roots Δ and Borel subgroup B⁻ ⊇ T of the negative roots, the exact sequence 0 → X\*(G) → X\*(T) → Pic(G/B⁻) → Pic(G) → 0, whose middle map is λ ↦ 𝓛(λ), the line bundle of its §6.1 without its linearisation, and whose last map is pullback along the quotient map; the basis of Pic(G/B⁻) ≅ ℤ^Δ ≅ P given by the divisors D_α, the closures of B⁺s_αB⁻/B⁻, which bound the big cell U⁺B⁻/B⁻, with 𝓛(λ) ↦ (⟨λ,α^∨⟩)_α, so that for λ dominant 𝓛(λ) has a section, unique up to a scalar, with divisor Σ_α⟨λ,α^∨⟩D_α; and Pic(G) ≅ P/X\*(T_der), where P = X\*(T_sc) is the weight lattice of the simply connected cover of the derived group. Over the algebraically closed field k̄ the reductive quotient of Ḡ is split, and by the isomorphism and existence theorems of ReductiveGroups Layer 9D it is the base change of the Layer 9B pinned model of its root datum, so the contract applies to it. Sections 3.8e–3.8f use it in this field form only, pulled back along g ↦ g⁻¹B⁻ as in §3.8e: the reduction along the unipotent radical, the units, the product with X̄, Galois descent and the complex [T̂→T̂_sc] are owned there. Sources: the supplier's Popov 1974 §4 and Sansuc 1981 §6 locators.
 
 **Checks.**
 
@@ -184,7 +184,7 @@ GroupSchemesOverABase §6.2 supplies, for a connected split reductive group G ov
 
 ## How to read the build
 
-Layer 0 fixes normalizations and heights; Layer 1 adds Kummer/trace/finite generation. Layer 2 supplies adelic evaluation, Layer 3 torsor descent. Layer 4's Mordell theorem is the curve case of the subvariety theorem of §5.9, through the Abel–Jacobi embedding of §6.4; §§5.10–5.11 add Vojta's inequality for curves with Bombieri's explicit angle and Mumford's gap principle. Mordell's theorem for curves is §§4.6 and 6.4; citations of a Section 5.12 mean these. Layer 5's arithmetic positivity proves equidistribution before division-group Mordell–Lang and Bogomolov. Layer 6 assembles genus conclusions and conjectural propositions. Read §0.34 before §§0.31–33. `Suggested.lean` states Mordell–Weil, Mordell and Siegel finiteness, characteristic-zero Manin–Mumford, finite-rank Mordell–Lang and the genus-zero Hasse principle on native carriers; its module docstring identifies the geometric interfaces needed for the other headline statements.
+Layer 0 fixes normalizations and heights; Layer 1 adds Kummer/trace/finite generation. Layer 2 supplies adelic evaluation, Layer 3 torsor descent. Layer 4's Mordell theorem is the curve case of the subvariety theorem of §5.9, through the Abel–Jacobi embedding of §6.4; §§5.10–5.11 add Vojta's inequality for curves with Bombieri's explicit angle and Mumford's gap principle. Mordell's theorem for curves is §§4.6 and 6.4; citations of a Section 5.12 mean these. Layer 5's arithmetic positivity proves equidistribution before division-group Mordell–Lang and Bogomolov. Layer 6 assembles genus conclusions and conjectural propositions. Read §0.34 before §§0.31–0.33. `Suggested.lean` states Mordell–Weil, Mordell and Siegel finiteness, characteristic-zero Manin–Mumford, finite-rank Mordell–Lang and the genus-zero Hasse principle on native carriers; its module docstring identifies the geometric interfaces needed for the other headline statements.
 
 ## Layer 0: height classes, the Weil machine and canonical heights
 
@@ -226,7 +226,7 @@ Define `HeightClass X` as the native real quotient (X→ℝ)/`boundedFilterSubmo
 
 ### 0.4 Pullback of height classes
 
-For f:X→Y define linear `pullback f` by [h]↦[h∘f]; uniform bounds survive precomposition. API: `pullback_mk/id/add/smul/const` and `HeightClass.pullback_comp`; composition reverses and constant maps induce zero. Use native `mapQ_apply/id/comp`. Source: de Jong §14 Steps 1–7 pp.7–9. *Needs:* §§0.1–3.
+For f:X→Y define linear `pullback f` by [h]↦[h∘f]; uniform bounds survive precomposition. API: `pullback_mk/id/add/smul/const` and `HeightClass.pullback_comp`; composition reverses and constant maps induce zero. Use native `mapQ_apply/id/comp`. Source: de Jong §14 Steps 1–7 pp.7–9. *Needs:* §§0.1–0.3.
 
 **Checks.**
 
@@ -236,7 +236,7 @@ For f:X→Y define linear `pullback f` by [h]↦[h∘f]; uniform bounds survive 
 
 ### 0.5 Surjective maps detect height classes
 
-`HeightClass.pullback_injective_of_surjective`: surjective f:X→Y induces injective pullback. Lift by native `mkQ_surjective` and transport the bound along f. Source: de Jong §14 pp.7–9. *Needs:* §§0.3–4.
+`HeightClass.pullback_injective_of_surjective`: surjective f:X→Y induces injective pullback. Lift by native `mkQ_surjective` and transport the bound along f. Source: de Jong §14 pp.7–9. *Needs:* §§0.3–0.4.
 
 **Checks.**
 
@@ -331,7 +331,7 @@ For algebraic x_i∈ℂ, `absLogHeight_tuple_le`: max_i h(x_i)≤h([1:x₁:…:x
 
 ### 0.14 Linear coordinate changes
 
-`normalizedHeight_linearChange_bounded`: T∈GL_(n+1)(K) gives |h_K(Tx)−h_K(x)|≤C_T. For injective rectangular A, h_K(Ax)≤h_K(x)+C_A. Apply native `Height.logHeight_linearMap_apply_le`, §0.12 and T⁻¹. Over a number field the native relative height obeys the same bounded-change estimate. Source: Conrad §9 p.30. *Needs:* §§0.11–12.
+`normalizedHeight_linearChange_bounded`: T∈GL_(n+1)(K) gives |h_K(Tx)−h_K(x)|≤C_T. For injective rectangular A, h_K(Ax)≤h_K(x)+C_A. Apply native `Height.logHeight_linearMap_apply_le`, §0.12 and T⁻¹. Over a number field the native relative height obeys the same bounded-change estimate. Source: Conrad §9 p.30. *Needs:* §§0.11–0.12.
 
 **Checks.**
 
@@ -354,7 +354,7 @@ For generating families s, t of one bundle, own c_v≥0, zero at almost every fi
 
 ### 0.15 Morphisms to projective space
 
-`normalizedHeight_comp_forms`: projective morphisms φ:X→ℙⁿ, ψ:X→ℙᵐ with K-isomorphic O(1) pullbacks have boundedly different heights. Degree-d forms without common zero on ℙⁿ give h_K(fx)=dh_K(x)+O(1). Compare generators using §0.14a; alternatively native polynomial height bounds and Nullstellensatz give both inequalities. Sources: Conrad §9 p.31; de Jong §14 Steps 1–7 pp.7–9. *Needs:* §§0.11–14a.
+`normalizedHeight_comp_forms`: projective morphisms φ:X→ℙⁿ, ψ:X→ℙᵐ with K-isomorphic O(1) pullbacks have boundedly different heights. Degree-d forms without common zero on ℙⁿ give h_K(fx)=dh_K(x)+O(1). Compare generators using §0.14a; alternatively native polynomial height bounds and Nullstellensatz give both inequalities. Sources: Conrad §9 p.31; de Jong §14 Steps 1–7 pp.7–9. *Needs:* §§0.11–0.14a.
 
 **Checks.**
 
@@ -362,7 +362,7 @@ For generating families s, t of one bundle, own c_v≥0, zero at almost every fi
 
 ### 0.16 Weil's height machine
 
-Over a generalized global field K, extend the supplied number-field height machine to projective X/K by the unique homomorphism `weilHeight`:Pic(X)→HeightClass(X(K̄)) agreeing with h_K∘ι_L for very ample L. API: `veryAmple/tensor/pullback/projectiveSpace/baseChange/le_of_ample/unique`: O(d)↦d[h_K], base extension factor [K′:K], and |h_M|≤ch_L+O(1) for ample L, c>0. For a number field K this is `[K:ℚ]` times the supplied absolute `Height.weilClass`, transported to `HeightClass`; this comparison fixes the common interface. Differences of very ample bundles define general L; Segre additivity and §0.15 give independence/functoriality. Generation of L^N⊗M^±1 proves comparison. Sources: Conrad (9.1)/properties pp.30–31; de Jong §14 pp.7–9. *Needs:* §§0.2, 0.4, 0.11–15 and ArakelovGeometryAndAbelianHeights §1.13; native `logHeight_fun_mul_eq`; bundle suppliers.
+Over a generalized global field K, extend the supplied number-field height machine to projective X/K by the unique homomorphism `weilHeight`:Pic(X)→HeightClass(X(K̄)) agreeing with h_K∘ι_L for very ample L. API: `veryAmple/tensor/pullback/projectiveSpace/baseChange/le_of_ample/unique`: O(d)↦d[h_K], base extension factor [K′:K], and |h_M|≤ch_L+O(1) for ample L, c>0. For a number field K this is `[K:ℚ]` times the supplied absolute `Height.weilClass`, transported to `HeightClass`; this comparison fixes the common interface. Differences of very ample bundles define general L; Segre additivity and §0.15 give independence/functoriality. Generation of L^N⊗M^±1 proves comparison. Sources: Conrad (9.1)/properties pp.30–31; de Jong §14 pp.7–9. *Needs:* §§0.2, 0.4, 0.11–0.15 and ArakelovGeometryAndAbelianHeights §1.13; native `logHeight_fun_mul_eq`; bundle suppliers.
 
 **Checks.**
 
@@ -374,7 +374,7 @@ Over a generalized global field K, extend the supplied number-field height machi
 
 ### 0.17 Lower bounds off the base locus
 
-`weilHeight_bddBelow_off_baseLocus`: each representative for L is bounded below off supp coker(H⁰(L)⊗O→L), possibly empty. An ample bundle is globally bounded below via a generated positive power. Choose very ample M, L⊗M; products of sections show h_(L⊗M)≥h_M−C off that locus. Source: Conrad §9 p.31. *Needs:* §§0.15–16.
+`weilHeight_bddBelow_off_baseLocus`: each representative for L is bounded below off supp coker(H⁰(L)⊗O→L), possibly empty. An ample bundle is globally bounded below via a generated positive power. Choose very ample M, L⊗M; products of sections show h_(L⊗M)≥h_M−C off that locus. Source: Conrad §9 p.31. *Needs:* §§0.15–0.16.
 
 **Checks.**
 
@@ -407,7 +407,7 @@ For abelian A/K define `neronTateHeight` by §0.18 along [2], d=4 for symmetric 
 
 ### 0.20 Positivity and the height kernel
 
-For symmetric ample L over a generalized global field, ĥ_L≥0 by bounded below and n²-scaling. Over number fields, `neronTateHeight_eq_zero_iff_torsion`; bounded-degree torsion is finite. A zero-height multiplication orbit has bounded ample height in a fixed number field, hence is finite by ArakelovGeometryAndAbelianHeights §1.13; scaling kills torsion. One Northcott set contains all bounded-degree torsion. Source: Conrad pp.33–35 after Lemma 9.7. *Needs:* §§0.17–19 and ArakelovGeometryAndAbelianHeights §1.13, independently of Mordell–Weil.
+For symmetric ample L over a generalized global field, ĥ_L≥0 by bounded below and n²-scaling. Over number fields, `neronTateHeight_eq_zero_iff_torsion`; bounded-degree torsion is finite. A zero-height multiplication orbit has bounded ample height in a fixed number field, hence is finite by ArakelovGeometryAndAbelianHeights §1.13; scaling kills torsion. One Northcott set contains all bounded-degree torsion. Source: Conrad pp.33–35 after Lemma 9.7. *Needs:* §§0.17–0.19 and ArakelovGeometryAndAbelianHeights §1.13, independently of Mordell–Weil.
 
 **Checks.**
 
@@ -416,7 +416,7 @@ For symmetric ample L over a generalized global field, ĥ_L≥0 by bounded below
 
 ### 0.21 The symmetric bilinear form
 
-For symmetric L define `neronTateForm` b(P,Q)=ĥ(P+Q)−ĥ(P)−ĥ(Q). Parallelogram polarization gives symmetric ℤ-bilinearity. API: `self`=2ĥ, `comm`, `torsion`=0, Poincaré comparison b(P,φ_LQ), and `neronTateHeight_sum_le`: ĥ(Σ₁^mP_i)≤mΣĥ(P_i) for ample L. Positivity makes the real extension semidefinite. Sources: Conrad Theorem 9.10/Corollary 9.12 p.34; Xie–Yuan Lemma 5.3 proof. *Needs:* §§0.19–20; native `QuadraticMap.polarBilin`; AbelianSchemesAndArithmeticModuli A2.2 (Poincaré bundle).
+For symmetric L define `neronTateForm` b(P,Q)=ĥ(P+Q)−ĥ(P)−ĥ(Q). Parallelogram polarization gives symmetric ℤ-bilinearity. API: `self`=2ĥ, `comm`, `torsion`=0, Poincaré comparison b(P,φ_LQ), and `neronTateHeight_sum_le`: ĥ(Σ₁^mP_i)≤mΣĥ(P_i) for ample L. Positivity makes the real extension semidefinite. Sources: Conrad Theorem 9.10/Corollary 9.12 p.34; Xie–Yuan Lemma 5.3 proof. *Needs:* §§0.19–0.20; native `QuadraticMap.polarBilin`; AbelianSchemesAndArithmeticModuli A2.2 (Poincaré bundle).
 
 **Checks.**
 
@@ -428,7 +428,7 @@ For symmetric L define `neronTateForm` b(P,Q)=ĥ(P+Q)−ĥ(P)−ĥ(Q). Parallelo
 
 ### 0.22 Bounded point-metric families
 
-Fix a generated difference presentation of L on projective X/K, with sup metrics m⁰_v. `PointHeightMetricFamily` consists of continuous positive fibre norms m_v over completed algebraic closures, genuine-|·|_v homogeneous, Galois equivariant, finite-extension compatible, with uniform geometric log-ratio bounds d_v(m_v,m⁰_v)≤c_v≥0 and Σn_vc_v<∞. Empty X has unique datum/distance zero. API: frame-independent `dist`, one-place `complete`, `tensor` (subadditive distance), `dual` (isometry), `pullback` (nonincreasing), `ofGenerators/dist_ofGenerators_le`, and `height`: weighted −log norms over a finite field of definition, changing by ≤Σn_vd_v. Identify one-place metrics with bounded continuous equivariant real functions; sup completeness proves completeness. Section 0.14a compares presentations; tensor/dual/pullback preserve summability. Source: Gubler 2002 §5.1.2 p.96, Theorem 5.1.13 pp.100–101, §§5.2.15–18 pp.108–109, Example 5.3.20 p.117. *Needs:* §§0.11–16 and §0.14a's generated presentations.
+Fix a generated difference presentation of L on projective X/K, with sup metrics m⁰_v. `PointHeightMetricFamily` consists of continuous positive fibre norms m_v over completed algebraic closures, genuine-|·|_v homogeneous, Galois equivariant, finite-extension compatible, with uniform geometric log-ratio bounds d_v(m_v,m⁰_v)≤c_v≥0 and Σn_vc_v<∞. Empty X has unique datum/distance zero. API: frame-independent `dist`, one-place `complete`, `tensor` (subadditive distance), `dual` (isometry), `pullback` (nonincreasing), `ofGenerators/dist_ofGenerators_le`, and `height`: weighted −log norms over a finite field of definition, changing by ≤Σn_vd_v. Identify one-place metrics with bounded continuous equivariant real functions; sup completeness proves completeness. Section 0.14a compares presentations; tensor/dual/pullback preserve summability. Source: Gubler 2002 §5.1.2 p.96, Theorem 5.1.13 pp.100–101, §§5.2.15–18 pp.108–109, Example 5.3.20 p.117. *Needs:* §§0.11–0.16 and §0.14a's generated presentations.
 
 **Checks.**
 
@@ -439,7 +439,7 @@ Fix a generated difference presentation of L on projective X/K, with sup metrics
 
 ### 0.23 Canonical point metrics
 
-For projective X/K, f:X→X, θ:f\*L≅L^q, q>1, define `canonicalPointMetric` as the unique bounded metric making θ isometric. Φ(m)=(θ_\*f\*m)^(1/q) contracts by 1/q; native `ContractingWith.exists_fixedPoint` applies. API: `isometry`, `error` d_v(Φ^jm⁰,m̂)≤q^(−j)c_v/(1−1/q), c_v=d_v(m⁰,Φm⁰); `change_isomorphism` θ↦αθ scales m̂ by |α|_v^(−1/(q−1)); `abelian_tensor/sum`. Summable bounds, equivariance and extension compatibility survive the limit. Rigidified abelian cube gives q=4 symmetric, q=2 antisymmetric; general L uses the positive square root on L⁺⊗L⁻=L². Uniqueness gives tensor/dual/homomorphism pullback laws; the weighted sum is the Tate/Néron–Tate height. Source: Gubler 2002 Theorems 5.1.13, 5.3.13, 5.3.24/Remark 5.3.14/Examples 5.1.14–15, 5.3.20 pp.100–101, 114, 117–119. *Needs:* §§0.18–22; the cube (AS A1.4–5).
+For projective X/K, f:X→X, θ:f\*L≅L^q, q>1, define `canonicalPointMetric` as the unique bounded metric making θ isometric. Φ(m)=(θ_\*f\*m)^(1/q) contracts by 1/q; native `ContractingWith.exists_fixedPoint` applies. API: `isometry`, `error` d_v(Φ^jm⁰,m̂)≤q^(−j)c_v/(1−1/q), c_v=d_v(m⁰,Φm⁰); `change_isomorphism` θ↦αθ scales m̂ by |α|_v^(−1/(q−1)); `abelian_tensor/sum`. Summable bounds, equivariance and extension compatibility survive the limit. Rigidified abelian cube gives q=4 symmetric, q=2 antisymmetric; general L uses the positive square root on L⁺⊗L⁻=L². Uniqueness gives tensor/dual/homomorphism pullback laws; the weighted sum is the Tate/Néron–Tate height. Source: Gubler 2002 Theorems 5.1.13, 5.3.13, 5.3.24/Remark 5.3.14/Examples 5.1.14–15, 5.3.20 pp.100–101, 114, 117–119. *Needs:* §§0.18–0.22; the cube (AS A1.4–5).
 
 **Checks.**
 
@@ -453,7 +453,7 @@ For projective X/K, f:X→X, θ:f\*L≅L^q, q>1, define `canonicalPointMetric` a
 
 For Cartier D and §0.22 metric define `LocalWeilFunction` λ_(D,v)=−log m_v(s_D) off |D|; if s_D=fe, λ=−log|f|−log m_v(e). API: `add`, `pullback` (exact for transported metrics, otherwise summably bounded), `neronFunction` for canonical metrics, `principal`, `neronTateHeight_eq_sum_neronFunction`. If θ([2]\*s_D)=a_Ds_D^q, then λ̂(2P)=qλ̂(P)−log|a_D(P)|. Weighted finite-definition-field sums give h_L or ĥ_L. Principal rescalings cancel by the product formula; local constants cancel only if their weighted sum is zero.
 
-Elliptic conventions: ν_v=½λ_v^MS and λ_v^Sil=ν_v−log|Δ|_v/12. For t=−x/y, ν_v+log|t|_v→0 and ν_v(2P)=4ν_v(P)−log|ψ₂(P)|_v for P, 2P≠O; the Silverman equation adds log|Δ|_v/4. Sources: Gubler 2002 §§5.1.2, 5.2.15–18, 5.3.13–24 pp.96, 100–101, 108–109, 114, 117–119; Müller–Stoll §§2–3 Remark 3.1/Proposition 3.2 pp.2–4. *Needs:* §§0.16, 0.18–23.
+Elliptic conventions: ν_v=½λ_v^MS and λ_v^Sil=ν_v−log|Δ|_v/12. For t=−x/y, ν_v+log|t|_v→0 and ν_v(2P)=4ν_v(P)−log|ψ₂(P)|_v for P, 2P≠O; the Silverman equation adds log|Δ|_v/4. Sources: Gubler 2002 §§5.1.2, 5.2.15–18, 5.3.13–24 pp.96, 100–101, 108–109, 114, 117–119; Müller–Stoll §§2–3 Remark 3.1/Proposition 3.2 pp.2–4. *Needs:* §§0.16, 0.18–0.23.
 
 **Checks.**
 
@@ -475,7 +475,7 @@ Elliptic conventions: ν_v=½λ_v^MS and λ_v^Sil=ν_v−log|Δ|_v/12. For t=−
 
 ### 0.26 Silverman–Tate in families
 
-`AbelianScheme.silvermanTate`: for regular integral quasi-projective S/ℚ̄, S⊂S̄⊂ℙᵐ, abelian π:𝒜→S embedded in ℙⁿ×S, and generically symmetric L=O(1,1)|𝒜, |ĥ_(L_s)(P)−h(P)|≤c max(1,h_S̄(s)), c>0 uniform. Telescope §0.27 with c=c₁/3. Sources: DGH Theorem A.1 pp.36–40; GH (10.2) p.51. *Needs:* §§0.18–19, 0.27.
+`AbelianScheme.silvermanTate`: for regular integral quasi-projective S/ℚ̄, S⊂S̄⊂ℙᵐ, abelian π:𝒜→S embedded in ℙⁿ×S, and generically symmetric L=O(1,1)|𝒜, |ĥ_(L_s)(P)−h(P)|≤c max(1,h_S̄(s)), c>0 uniform. Telescope §0.27 with c=c₁/3. Sources: DGH Theorem A.1 pp.36–40; GH (10.2) p.51. *Needs:* §§0.18–0.19, 0.27.
 
 **Checks.**
 
@@ -483,7 +483,7 @@ Elliptic conventions: ν_v=½λ_v^MS and λ_v^Sil=ν_v−log|Δ|_v/12. For t=−
 
 ### 0.27 The family duplication bound
 
-Under §0.26, `AbelianScheme.duplication_estimate`: |h([2]P)−4h(P)|≤c₁max(1,h_S̄(s)), c₁>0. Close the graph; [2]\*L⊗L⁻⁴ is generically trivial. Section 0.27a and characteristic-zero resolution bound its boundary extension by finitely many effective base divisors avoiding s; the base height machine bounds them. Source: DGH Proposition A.2/proof pp.37–40. *Needs:* §§0.16–17, 0.25, 0.27a; resolution.
+Under §0.26, `AbelianScheme.duplication_estimate`: |h([2]P)−4h(P)|≤c₁max(1,h_S̄(s)), c₁>0. Close the graph; [2]\*L⊗L⁻⁴ is generically trivial. Section 0.27a and characteristic-zero resolution bound its boundary extension by finitely many effective base divisors avoiding s; the base height machine bounds them. Source: DGH Proposition A.2/proof pp.37–40. *Needs:* §§0.16–0.17, 0.25, 0.27a; resolution.
 
 **Checks.**
 
@@ -520,7 +520,7 @@ For smooth projective curve S/ℚ̄, K=ℚ̄(S), abelian π:𝒜→S° and gener
 
 ### 0.30 Generically finite maps and lower heights
 
-`weilHeight_dominant_lower_bound`: for dominant generically finite f:X′⇢X/ℚ̄ and ample compactification heights, ∃c>0, c′ and dense open U in its domain with h(fP)≥ch′(P)−c′. Resolve the graph; a multiple of the pulled-back ample bundle minus a fixed ample bundle has a section. Apply §0.17 off its base locus. Source: GH Proposition 9.1 proof p.49 (Silverman's height bound). *Needs:* §§0.16–17; birational geometry.
+`weilHeight_dominant_lower_bound`: for dominant generically finite f:X′⇢X/ℚ̄ and ample compactification heights, ∃c>0, c′ and dense open U in its domain with h(fP)≥ch′(P)−c′. Resolve the graph; a multiple of the pulled-back ample bundle minus a fixed ample bundle has a section. Apply §0.17 off its base locus. Source: GH Proposition 9.1 proof p.49 (Silverman's height bound). *Needs:* §§0.16–0.17; birational geometry.
 
 **Checks.**
 
@@ -635,7 +635,7 @@ Over number fields import SI §2.12a’s `KummerLocal` and its good-reduction/un
 
 ### 1.3 Kummer Selmer structures and Sha
 
-For an isogeny φ:A→B of abelian varieties over a number field K, use SI §2.12a’s Kummer Selmer structure, abelian Selmer group `Sel_φ(A/K)` and `Ш(A/K)` on the native point interfaces of §1.0a, with the supplier’s all-place `KummerLocal φ v` conditions. Its `Ш(A/K)` specializes the pinned `ContinuousCohomology.tateShafarevich` to discrete A(K^sep); use the supplied `mem_tateShafarevich` and `tateShafarevich_eq_ker_pi` API. Apply the supplied local `H¹` comparison for completed local fields, retaining real and complex places and SI §2.12a’s conjugation-equivariant lattice and real Tate comparisons. Use its Kummer membership, unramified-outside-finitely-many-places, finite-extension restriction and elliptic comparisons; write Sel^n and Sha[n] for its multiplication-isogeny specializations. Identify the fppf map of §1.1 with the supplied abelian Kummer connecting map, so geometric fibres and cohomological classes agree. These Sha carriers are also those of SI §4.29’s pairing consumed in §§3.17a–d. Sources: Poonen Definition 8.4.4/Remark 8.4.5 p.241; SI §2.12a; Milne ADT I §§3, 6. *Needs:* SelmerIwasawaCohomology §2.12a; §1.0a; §1.1 for the fppf comparison.
+For an isogeny φ:A→B of abelian varieties over a number field K, use SI §2.12a’s Kummer Selmer structure, abelian Selmer group `Sel_φ(A/K)` and `Ш(A/K)` on the native point interfaces of §1.0a, with the supplier’s all-place `KummerLocal φ v` conditions. Its `Ш(A/K)` specializes the pinned `ContinuousCohomology.tateShafarevich` to discrete A(K^sep); use the supplied `mem_tateShafarevich` and `tateShafarevich_eq_ker_pi` API. Apply the supplied local `H¹` comparison for completed local fields, retaining real and complex places and SI §2.12a’s conjugation-equivariant lattice and real Tate comparisons. Use its Kummer membership, unramified-outside-finitely-many-places, finite-extension restriction and elliptic comparisons; write Sel^n and Sha[n] for its multiplication-isogeny specializations. Identify the fppf map of §1.1 with the supplied abelian Kummer connecting map, so geometric fibres and cohomological classes agree. These Sha carriers are also those of SI §4.29’s pairing consumed in §§3.17a–3.17d. Sources: Poonen Definition 8.4.4/Remark 8.4.5 p.241; SI §2.12a; Milne ADT I §§3, 6. *Needs:* SelmerIwasawaCohomology §2.12a; §1.0a; §1.1 for the fppf comparison.
 
 **Checks.**
 
@@ -682,7 +682,7 @@ For every isogeny φ:A→B of abelian varieties over a number field K, apply SI 
 
 ### 1.7 Mordell–Weil
 
-`AbelianVariety.fg_points` in `Suggested.lean`: over number-field K, A(K) is finitely generated with finite torsion, hence ℤ^r⊕torsion. A symmetric ample height is nonnegative, quadratic and Northcott. Section 1.6 and the triangle bound satisfy native `AddCommGroup.fg_of_descent'`; §0.20 also gives torsion finiteness. Sources: Conrad Theorem 7.1/Corollary 7.2 pp.23–24; Poonen §8.4.5 p.242. *Needs:* §§0.18–21 and ArakelovGeometryAndAbelianHeights §1.13, 1.6.
+`AbelianVariety.fg_points` in `Suggested.lean`: over number-field K, A(K) is finitely generated with finite torsion, hence ℤ^r⊕torsion. A symmetric ample height is nonnegative, quadratic and Northcott. Section 1.6 and the triangle bound satisfy native `AddCommGroup.fg_of_descent'`; §0.20 also gives torsion finiteness. Sources: Conrad Theorem 7.1/Corollary 7.2 pp.23–24; Poonen §8.4.5 p.242. *Needs:* §§0.18–0.21 and ArakelovGeometryAndAbelianHeights §1.13, 1.6.
 
 **Checks.**
 
@@ -691,7 +691,7 @@ For every isogeny φ:A→B of abelian varieties over a number field K, apply SI 
 
 ### 1.8 Positive definiteness and regulators
 
-`neronTateHeight_posDef`: symmetric ample L over a number field is positive definite on A(K)⊗ℝ; the b_L-Gram determinant on A(K)/torsion is positive. Section 1.7 gives a lattice; Minkowski's cylinder argument excludes every real null direction of a semidefinite form with finite lattice sublevels. Source: Conrad Lemma 10.1/discussion pp.35–37. *Needs:* §§0.20–21, 1.7.
+`neronTateHeight_posDef`: symmetric ample L over a number field is positive definite on A(K)⊗ℝ; the b_L-Gram determinant on A(K)/torsion is positive. Section 1.7 gives a lattice; Minkowski's cylinder argument excludes every real null direction of a semidefinite form with finite lattice sublevels. Source: Conrad Lemma 10.1/discussion pp.35–37. *Needs:* §§0.20–0.21, 1.7.
 
 **Checks.**
 
@@ -785,7 +785,7 @@ Own `Variety.integralCurve_through_finite`: finitely many closed points of posit
 
 ### 1.10 Lang–Néron
 
-`fg_points_mod_trace`: A(K)/τTr(A)(k) is finitely generated for regular finitely generated K/k. Reduce by §1.9c to K=k(C), k algebraically closed; spread to 𝒜/U. Kummer and §1.9a give finite A(K)/m, m≥2 invertible. Trace points are divisible and have bounded height, hence canonical height zero; positivity kills cross terms. Section 1.9b gives finite quotient-height sublevels and native descent applies. Source: Conrad Theorem 7.1/Lemmas 7.3–5 pp.23–27. *Needs:* §§0.18–21, 1.9–c; precedes the kernel theorem.
+`fg_points_mod_trace`: A(K)/τTr(A)(k) is finitely generated for regular finitely generated K/k. Reduce by §1.9c to K=k(C), k algebraically closed; spread to 𝒜/U. Kummer and §1.9a give finite A(K)/m, m≥2 invertible. Trace points are divisible and have bounded height, hence canonical height zero; positivity kills cross terms. Section 1.9b gives finite quotient-height sublevels and native descent applies. Source: Conrad Theorem 7.1/Lemmas 7.3–5 pp.23–27. *Needs:* §§0.18–0.21, 1.9–c; precedes the kernel theorem.
 
 **Checks.**
 
@@ -794,7 +794,7 @@ Own `Variety.integralCurve_through_finite`: finitely many closed points of posit
 
 ### 1.10a Higher-dimensional bounded graphs
 
-`boundedHeight_finite_modTrace_polarized` extends §1.9b to regular finitely generated K/k, trdeg=δ≥1, polarization(V,N). Own `genericGraph_degree_le`: with N very ample, W_P⊂ℙⁿ×V has degree≤(h(P)+d)^δ, d=deg_NV. Its coordinate map is generically birational; δ general hyperplanes meet its isomorphism locus, with pullback degree≤h(P)+d. Bézout and AM §1.6 give finitely many flat finite-type graph families. Only then extend constants (§1.9c). For a joining parameter curve D, normalize the integral incidence curve over K; its map to D_K has degree-one fibres at the graph parameters, hence is degree one and an isomorphism. Apply the Jacobian/trace argument. Source: Conrad Theorem 10.2/Lemma 10.3/proof pp.37–40. *Needs:* §§0.10, 1.9b–c; Bézout/bounded families/normalization.
+`boundedHeight_finite_modTrace_polarized` extends §1.9b to regular finitely generated K/k, trdeg=δ≥1, polarization(V,N). Own `genericGraph_degree_le`: with N very ample, W_P⊂ℙⁿ×V has degree≤(h(P)+d)^δ, d=deg_NV. Its coordinate map is generically birational; δ general hyperplanes meet its isomorphism locus, with pullback degree≤h(P)+d. Bézout and AM §1.6 give finitely many flat finite-type graph families. Only then extend constants (§1.9c). For a joining parameter curve D, normalize the integral incidence curve over K; its map to D_K has degree-one fibres at the graph parameters, hence is degree one and an isomorphism. Apply the Jacobian/trace argument. Source: Conrad Theorem 10.2/Lemma 10.3/proof pp.37–40. *Needs:* §§0.10, 1.9b–1.9c; Bézout/bounded families/normalization.
 
 **Checks.**
 
@@ -851,7 +851,7 @@ Define `selmerSet` Sel₂(I) as locally soluble two-coverings over fixed number-
 
 ### 1.15 A complete elliptic descent calculation
 
-For E:y²=x(x−1)(x+1)/ℚ order factors (x,x−1,x+1). At S={2,∞}, H¹(G_(ℚ,S),E[2]) consists of 16 triples in {±1,±2}³ with square product. Reality leaves eight: d₁, d₂ have equal signs, d₃>0. Exclude (2,2,1), (−2,−2,1), (2,1,2), (−2,−1,2) at 2: negative val(x) makes all valuations equal; for integral x consecutive x, x±1 allow only the last two valuations odd. Remaining (1,1,1), (−1,−1,1), (1,2,2), (−1,−2,2) come from O, (0,0), (1,0), (−1,0). Thus `elliptic_two_descent_example` gives Sel²=(ℤ/2)², Sha[2]=0, rank=0, E(ℚ)=E[2](ℚ). Source: EC Layers 6–7's x−T descent with these computations. *Needs:* §§1.4–7.
+For E:y²=x(x−1)(x+1)/ℚ order factors (x,x−1,x+1). At S={2,∞}, H¹(G_(ℚ,S),E[2]) consists of 16 triples in {±1,±2}³ with square product. Reality leaves eight: d₁, d₂ have equal signs, d₃>0. Exclude (2,2,1), (−2,−2,1), (2,1,2), (−2,−1,2) at 2: negative val(x) makes all valuations equal; for integral x consecutive x, x±1 allow only the last two valuations odd. Remaining (1,1,1), (−1,−1,1), (1,2,2), (−1,−2,2) come from O, (0,0), (1,0), (−1,0). Thus `elliptic_two_descent_example` gives Sel²=(ℤ/2)², Sha[2]=0, rank=0, E(ℚ)=E[2](ℚ). Source: EC Layers 6–7's x−T descent with these computations. *Needs:* §§1.4–1.7.
 
 **Checks.**
 
@@ -884,7 +884,7 @@ For complete DVR O, g≥0, `IntegralCommutativeFormalGroup O g` bundles g native
 
 ### 1.16 The formal logarithm radius
 
-`formalLogarithm_smallIdeal_equiv`: over finite F/ℚ_p, e=ord_Fp, an integral g-dimensional commutative formal group has unique log with derivative identity. For integer r>e/(p−1), log and its inverse identify (𝔪^r)^g with addition. Integrating integral invariant differentials introduces denominator dividing n; ord_pn≤(n−1)/(p−1) gives nr−e ord_pn>r for nonlinear terms. The difference estimate makes log−id contracting; native contraction solves log x=y. Sources: Katz Appendix Lemma′ p.502; Mattuck Theorem 7 §§13–14 pp.114–118. *Needs:* §§1.15a–b; DVR series.
+`formalLogarithm_smallIdeal_equiv`: over finite F/ℚ_p, e=ord_Fp, an integral g-dimensional commutative formal group has unique log with derivative identity. For integer r>e/(p−1), log and its inverse identify (𝔪^r)^g with addition. Integrating integral invariant differentials introduces denominator dividing n; ord_pn≤(n−1)/(p−1) gives nr−e ord_pn>r for nonlinear terms. The difference estimate makes log−id contracting; native contraction solves log x=y. Sources: Katz Appendix Lemma′ p.502; Mattuck Theorem 7 §§13–14 pp.114–118. *Needs:* §§1.15a–1.15b; DVR series.
 
 **Checks.**
 
@@ -976,21 +976,17 @@ For finite-type K-algebra A, K a number field, define `AdelicPoints K A`=A→ₐ
 
 For global function field K with exact finite constants k and smooth projective curve C, nonempty finite S gives affine U=C∖S and Dedekind O_(K,S)=Γ(U,O) with finite residues, by Riemann–Roch. `GlobalFunctionFieldIntegralModel` repeats §2.2 over this ring: `ofGenerators/genericFibre/localize/eventually_model_eq`. AGD R02.3.2 supplies places; native completion/residue equivalences and compact-open integers supply local fields.
 
-`globalFieldModel_productLocalPoints`: separated finite-type 𝒳-points over (∏_T K_v)×∏_(v∉T)O_v equal the product of local/integral points. For local R_i partition indices according to a finite affine cover containing each closed-point image; the partition idempotents assemble affine maps. For injectivity use the quasi-compact diagonal: a quasi-compact locally closed subscheme of Spec∏R_i containing every factor scheme-theoretically is the whole scheme. Reduce its open to a finitely generated unit ideal, then its closed ideal to zero. Factor spectra are not an open cover.
-
-`globalFieldModel_adelicHomeomorph`: finite presentation commutes with the filtered union of these coefficient rings. Compact-open integral charts give open stage embeddings, model independence, local compactness/Hausdorffness; properness gives the full compact local product. API: `map/id/comp/proj/proper_homeomorph_pi`. Source: Conrad *Adelic topology* Theorems 3.4, 3.6/Remark 3.5/Corollary 3.7/Proposition 4.4 pp.5–11. *Needs:* §§2.2–4, 2.11's common construction; spreading; AlgebraicCurves 3, 5; RG2.0.1–3.
+`globalFieldModel_productLocalPoints`: separated finite-type 𝒳-points over (∏_T K_v)×∏_(v∉T)O_v equal the product of local/integral points. For local R_i partition indices according to a finite affine cover containing each closed-point image; the partition idempotents assemble affine maps. For injectivity use the quasi-compact diagonal: a quasi-compact locally closed subscheme of Spec∏R_i containing every factor scheme-theoretically is the whole scheme. Reduce its open to a finitely generated unit ideal, then its closed ideal to zero. Factor spectra are not an open cover. Source: Conrad *Adelic topology* Theorem 3.4 pp.5–6. *Needs:* §§2.2–2.3; spreading; AlgebraicCurves 3, 5.
 
 **Checks.**
 
 - For F_q(t), S={∞}, the t=0 integers are F_q[[t]]
 - models F_q[t][x] and F_q[t][x/t] differ there only.
-- P¹ gives the full product, with different charts needed at different places
-- G_m gives ideles, whose inclusion in additive adeles need not be an embedding.
 - S=∅ gives only k and cannot supply this spanning model.
 
 ### 2.4 Restricted-product description
 
-`restrictedProductHomeomorph`: X(𝔸_K)≃ₜ∏_(w|∞)X(K_w)×Πʳ_v[X(K_v),X₀(O_v)], model-independently. Finite generators give eventual integrality; conversely evaluations of a/m are adeles. Both are the relation locus in a finite adele power. API: `eventually_mem_integralPoints/mk_of_eventually/proj_mk`, model-change homeomorphism. Sources: Poonen Exercise 3.4(c) p.95; Conrad *Adelic topology* Theorem 3.6 pp.6–8. *Needs:* §§2.1–3; RG2.0.1; restricted-product finite products.
+`restrictedProductHomeomorph`: X(𝔸_K)≃ₜ∏_(w|∞)X(K_w)×Πʳ_v[X(K_v),X₀(O_v)], model-independently. Finite generators give eventual integrality; conversely evaluations of a/m are adeles. Both are the relation locus in a finite adele power. API: `eventually_mem_integralPoints/mk_of_eventually/proj_mk`, model-change homeomorphism. Sources: Poonen Exercise 3.4(c) p.95; Conrad *Adelic topology* Theorem 3.6 pp.6–8. *Needs:* §§2.1–2.3; RG2.0.1; restricted-product finite products.
 
 **Checks.**
 
@@ -1051,7 +1047,7 @@ For noetherian dim R=d, own `projective_freeSummand/projective_cancel` at rank>d
 
 `localEtale_finiteFree_domination`: local étale B/A, A local, admits finite free C/A and B→C_m at every maximal m. A monic separable presentation's universal splitting algebra gives C; root permutations are transitive on its closed fibre. Glue local bundles on semilocal C, push forward and spread by finite presentation (Lieblich Lemmas 3.1.3.5–6 p.10).
 
-`twistedBundle_affine_glue`: on two affine opens with affine intersection, stabilize twisted bundles P, Q to isomorphic positive direct sums on the intersection. Equalize ranks; §2.6b makes their nth powers free after ordinary tensor factors/copies. The ordinary Q∨⊗Q and P⊗Q∨ then have free nth powers, hence free positive direct sums; tensor tautologies identify the stabilizations. On an affine base the f admitting a bundle on D(f) form an ideal (this gluing gives f+g); local existence makes it the unit ideal. API: comparison/pullback, domination/gluing. Source: Lieblich Theorem 3.1.4.1/Corollary 3.1.4.2/Proposition 3.1.4.5 pp.11–13. *Needs:* §§2.6a–b; étale presentations/splitting algebras; native Azumaya injection.
+`twistedBundle_affine_glue`: on two affine opens with affine intersection, stabilize twisted bundles P, Q to isomorphic positive direct sums on the intersection. Equalize ranks; §2.6b makes their nth powers free after ordinary tensor factors/copies. The ordinary Q∨⊗Q and P⊗Q∨ then have free nth powers, hence free positive direct sums; tensor tautologies identify the stabilizations. On an affine base the f admitting a bundle on D(f) form an ideal (this gluing gives f+g); local existence makes it the unit ideal. API: comparison/pullback, domination/gluing. Source: Lieblich Theorem 3.1.4.1/Corollary 3.1.4.2/Proposition 3.1.4.5 pp.11–13. *Needs:* §§2.6a–2.6b; étale presentations/splitting algebras; native Azumaya injection.
 
 **Checks.**
 
@@ -1064,7 +1060,7 @@ For noetherian dim R=d, own `projective_freeSummand/projective_cancel` at rank>d
 
 `Brauer.quasiProjective_comparison`: Br_Az(X)≃H²_ét(X,G_m)_tors for quasi-projective finite-type X/infinite k, naturally. `TwistedModule.improve_free_codimension`: weight-one coherent modules, free outside codimension≥c and at finite T, produce one with bad codimension≥c+1. Choose n+1 modules F_i free at each other's codimension-c bad generic points, equalize/increase rank r, and map G₁=⊕F_i^⊕r^n to G₂=⊗F_i⊗L^N. Both have weight one. Surjectivity on their common free locus gives free kernel; at each selected bad point make its block an isomorphism, leaving a free kernel from the others. The forbidden determinantal cone has codimension nr^(n+1)+1>dimX.
 
-`Coherent.section_avoiding_cones_with_values`: ample twists realize specified realizable Hom values at finite closed points while avoiding a fibrewise cone of codimension>dimX on the free locus. Serre vanishing lifts values; generators vanishing there give a coefficient space whose forbidden incidence has smaller dimension. Infinite k gives a point off its image closure. Other n tensor factors being ordinary free makes the bad-point identity block realizable without residue Brauer vanishing. Iterate past dimX. API: comparison/pullback, improvement, section avoidance. Source: de Jong *Gabber* §§3.9–3.22 pp.5–9; this incidence replaces arithmetic Skolem avoidance. *Needs:* §§2.6a–c; coherent extension/Serre/ample twists/determinantal dimension.
+`Coherent.section_avoiding_cones_with_values`: ample twists realize specified realizable Hom values at finite closed points while avoiding a fibrewise cone of codimension>dimX on the free locus. Serre vanishing lifts values; generators vanishing there give a coefficient space whose forbidden incidence has smaller dimension. Infinite k gives a point off its image closure. Other n tensor factors being ordinary free makes the bad-point identity block realizable without residue Brauer vanishing. Iterate past dimX. API: comparison/pullback, improvement, section avoidance. Source: de Jong *Gabber* §§3.9–3.22 pp.5–9; this incidence replaces arithmetic Skolem avoidance. *Needs:* §§2.6a–2.6c; coherent extension/Serre/ample twists/determinantal dimension.
 
 **Checks.**
 
@@ -1116,7 +1112,7 @@ Define `pairing α x`=Σ_vinv_vα(x_v) in AddCircle(1:ℚ), `brauerSet α` its z
 
 ### 2.11 Adelic points of separated finite-type schemes
 
-For separated finite-type X/global K, define `adelicPoints X`=⋃_(T⊇S finite)∏_T X(K_v)×∏_(v∉T)𝒳(O_v) with direct-limit topology, using §2.3a. API: `diagonal/proj/map/id/comp`, `homeomorph_pi_of_proper`, `continuous_injective_of_open/isClosedEmbedding_of_closed`, model independence/affine agreement. Spread morphisms; properness makes every local point integral off S. Sources: Conrad Proposition 3.1/Theorem 3.6/§4 pp.5–11; Poonen Exercise 3.4 p.95. *Needs:* §§2.1–4; spreading.
+For separated finite-type X/global K, define `adelicPoints X`=⋃_(T⊇S finite)∏_T X(K_v)×∏_(v∉T)𝒳(O_v) with direct-limit topology, using §2.3a. API: `diagonal/proj/map/id/comp`, `homeomorph_pi_of_proper`, `continuous_injective_of_open/isClosedEmbedding_of_closed`, model independence/affine agreement. Spread morphisms; properness makes every local point integral off S. Sources: Conrad Proposition 3.1/Theorem 3.6/§4 pp.5–11; Poonen Exercise 3.4 p.95. *Needs:* §§2.1–2.4; spreading.
 
 **Checks.**
 
@@ -1149,7 +1145,7 @@ For separated finite-type X/global K, define `adelicPoints X`=⋃_(T⊇S finite)
 
 ### 2.13 The cohomological Brauer–Manin pairing
 
-For separated finite-type X/number field, Br X=H²_ét(X,G_m)_tors. Define `brauerManinPairing`:X(𝔸)→Br X→+ℚ/ℤ, `brauerManinSet B` and obstruction as in §2.9. Spread the cohomological class (§2.7); Br O_v=0 gives finite support without global Azumaya representability. API: `diagonal/constant/antitone/affine/continuous` for each fixed class. A model neighbourhood gives uniform vanishing outside finite S, so §2.12 proves continuity; no discrete-Hom continuity for all Br simultaneously is claimed. Source: Poonen Propositions 8.2.1–2/Corollary 8.2.6 pp.229–231. *Needs:* §§2.7, 2.10–12; cohomological limits/pullback; CFT 5, 10.
+For separated finite-type X/number field, Br X=H²_ét(X,G_m)_tors. Define `brauerManinPairing`:X(𝔸)→Br X→+ℚ/ℤ, `brauerManinSet B` and obstruction as in §2.9. Spread the cohomological class (§2.7); Br O_v=0 gives finite support without global Azumaya representability. API: `diagonal/constant/antitone/affine/continuous` for each fixed class. A model neighbourhood gives uniform vanishing outside finite S, so §2.12 proves continuity; no discrete-Hom continuity for all Br simultaneously is claimed. Source: Poonen Propositions 8.2.1–2/Corollary 8.2.6 pp.229–231. *Needs:* §§2.7, 2.10–2.12; cohomological limits/pullback; CFT 5, 10.
 
 **Checks.**
 
@@ -1161,7 +1157,7 @@ For separated finite-type X/number field, Br X=H²_ét(X,G_m)_tors. Define `brau
 
 ### 2.14 Closed orthogonality sets
 
-`isClosed_brauerManinSet`: orthogonality is closed, clopen for finitely generated B. Rational closure lies in it; for proper X a proper subset obstructs weak approximation. Intersect §2.13's clopen evaluation-zero fibres. Source: Poonen Corollary 8.2.11 p.232. *Needs:* §§2.12–13.
+`isClosed_brauerManinSet`: orthogonality is closed, clopen for finitely generated B. Rational closure lies in it; for proper X a proper subset obstructs weak approximation. Intersect §2.13's clopen evaluation-zero fibres. Source: Poonen Corollary 8.2.11 p.232. *Needs:* §§2.12–2.13.
 
 **Checks.**
 
@@ -1189,7 +1185,7 @@ For separated finite-type X/number field, Br X=H²_ét(X,G_m)_tors. Define `brau
 - For L=ℚ(√13,√17), the finite-layer `H³(Gal(L/ℚ), Lˣ)` is nonzero: every decomposition group is cyclic of order at most two, so the idele H² image in the cyclic order-four class H² has order two. The supplied vanishing concerns the absolute group only.
 - Over ℝ, `H³(Gal(ℂ/ℝ), ℂˣ)=0`, whereas `H²(Gal(ℂ/ℝ), ℂˣ)` has order two; vanishing in degree three does not remove the real Brauer invariant.
 
-Define `brauerZero X`=im(Br k→Br X), `brauerOne X`=ker(Br X→Br X_(k^s)). API: `zero_le_one/pullback/quotient_equiv`, zero Br₀ pairing, and constant-map injectivity when X(k)≠∅. For smooth geometrically integral X with constant geometric units, HS gives Br k→Br₁X→H¹(k,Pic X̄)→H³(k,G_m); over number fields AGD R02.4.4’s vanishing `H³(k,G_m)=0` kills the last term, giving Br₁/Br₀≃H¹(k,Pic). Azumaya interpretation needs §§2.6c–d. Sources: Poonen Theorem 6.7.5/Corollary 6.7.8 pp.195–196; Wittenberg *Zero-cycles* p.6. *Needs:* HS, §2.13, AGD R02.4.4 as consumed above; CFT 10.
+Define `brauerZero X`=im(Br k→Br X), `brauerOne X`=ker(Br X→Br X_(k^s)). API: `zero_le_one/pullback/quotient_equiv`, zero Br₀ pairing, and constant-map injectivity when X(k)≠∅. For smooth geometrically integral X with constant geometric units, HS gives Br k→Br₁X→H¹(k,Pic X̄)→H³(k,G_m); over number fields AGD R02.4.4’s vanishing `H³(k,G_m)=0` kills the last term, giving Br₁/Br₀≃H¹(k,Pic). Azumaya interpretation needs §§2.6c–2.6d. Sources: Poonen Theorem 6.7.5/Corollary 6.7.8 pp.195–196; Wittenberg *Zero-cycles* p.6. *Needs:* HS, §2.13, AGD R02.4.4 as consumed above; CFT 10.
 
 **Checks.**
 
@@ -1311,7 +1307,7 @@ Forms and their tensor powers restrict negatively to very-free curves, hence van
 
 `ramifiedBrauer_auxiliaryPlaces`: α∈Br U not extending to smooth geometrically integral X/number field K is detected by ambient-integral U(K_v)-points at infinitely many finite v, avoiding any finite set. Choose a nonzero boundary character (§2.16b), shrink its smooth divisor, remove other boundaries, spread its cyclic cover/uniformizer/chart. For divisor constants L and cover constants L′≠L, Chebotarev gives degree-one L-places with nonzero L′-Frobenius; Lang–Weil gives divisor points. If L′=L, choose large v split in the normal closure of L: base and connected cover have asymptotic q^dimD points, so not all fibres can split (that would multiply the cover count by its degree). Dimension zero uses constants.
 
-Subtract (χ,t); residue exactness extends the difference, with zero integral evaluation after spreading. A smooth chart lifts the residue point with t=ϖ, giving inv α=χ(Frob)≠0. API: `boundaryResidue_nonzero/auxiliaryPlaces_infinite/avoidFinite/auxiliaryPoint_integralOnAmbient/residueFormula`. Sources: Harari Theorem 2.1.1/§§2.2–2.4 pp.226–233; CT–Skorobogatov Theorem 12.6.1 pp.262–264. *Needs:* §§2.16b, 2.7–8, 2.11a; spreading; CFT 5; Chebotarev 10; IG.2.5 Lang–Weil.
+Subtract (χ,t); residue exactness extends the difference, with zero integral evaluation after spreading. A smooth chart lifts the residue point with t=ϖ, giving inv α=χ(Frob)≠0. API: `boundaryResidue_nonzero/auxiliaryPlaces_infinite/avoidFinite/auxiliaryPoint_integralOnAmbient/residueFormula`. Sources: Harari Theorem 2.1.1/§§2.2–2.4 pp.226–233; CT–Skorobogatov Theorem 12.6.1 pp.262–264. *Needs:* §§2.16b, 2.7–2.8, 2.11a; spreading; CFT 5; Chebotarev 10; IG.2.5 Lang–Weil.
 
 **Checks.**
 
@@ -1324,7 +1320,7 @@ Subtract (χ,t); residue exactness extends the difference, with zero integral ev
 
 `finiteBrauer_compensate`: for X, U as above, finite B⊂Br U, an X-adele orthogonal to B∩Br X and finite prescribed neighborhoods, there is a B-orthogonal U-adele in them. Enlarge S for infinity/spreading/U-integral existence. Outside S, ambient-integral evaluations annihilate B∩Br X. Put C=B/(B∩Br X); let R⊂C∨ consist of characters recurring infinitely often. Section 2.20b detects every nonzero c infinitely often; finiteness makes some R-character detect c, hence ⟨R⟩=C∨. Approximate inside U at S using density/constancy. The residual sum descends to C; express its negative as a sum in R, replace negative coefficients modulo orders and choose distinct fresh realizing places. Elsewhere use zero-evaluating U-integral points; finitely many ambient-integral exceptions still form a U-adele.
 
-`formalLemma_reduceToFinite`: if Br X/Br₀ and A/(A∩Br X) are finite, adjoin Br₀; torsion lifts of finite quotient generators generate finite B with A=B+(A∩Br₀). Constant pairing vanishes. API: `recurrentEvaluationCharacters/recurrentCharacters_generateDual`, compensation, finite reduction, neighborhood/S compatibility. Sources: Harari §2.6 pp.233–235; CT–Skorobogatov Theorem 12.6.3 pp.264–266. *Needs:* §§2.20a–b, 2.8, 2.10–12, 2.14; Lang–Weil; finite duality/torsion.
+`formalLemma_reduceToFinite`: if Br X/Br₀ and A/(A∩Br X) are finite, adjoin Br₀; torsion lifts of finite quotient generators generate finite B with A=B+(A∩Br₀). Constant pairing vanishes. API: `recurrentEvaluationCharacters/recurrentCharacters_generateDual`, compensation, finite reduction, neighborhood/S compatibility. Sources: Harari §2.6 pp.233–235; CT–Skorobogatov Theorem 12.6.3 pp.264–266. *Needs:* §§2.20a–2.20b, 2.8, 2.10–2.12, 2.14; Lang–Weil; finite duality/torsion.
 
 **Checks.**
 
@@ -1335,7 +1331,7 @@ Subtract (χ,t); residue exactness extends the difference, with zero integral ev
 
 ### 2.21 Harari's formal lemma
 
-`formal_lemma`: if X/number field is smooth proper geometrically rationally connected, V⊂X dense, A⊂Br V and A/(A∩Br X) finite, then V(𝔸)^A is dense in X(𝔸)^(A∩Br X). Sections 2.20a–c preserve every finite family of neighbourhoods. Source: Wittenberg *Zero-cycles* Corollary 2.2 proof p.8/CT–Skorobogatov 2000 Proposition 1.1. *Needs:* §§2.12, 2.14, 2.17, 2.20a–c.
+`formal_lemma`: if X/number field is smooth proper geometrically rationally connected, V⊂X dense, A⊂Br V and A/(A∩Br X) finite, then V(𝔸)^A is dense in X(𝔸)^(A∩Br X). Sections 2.20a–2.20c preserve every finite family of neighbourhoods. Source: Wittenberg *Zero-cycles* Corollary 2.2 proof p.8/CT–Skorobogatov 2000 Proposition 1.1. *Needs:* §§2.12, 2.14, 2.17, 2.20a–2.20c.
 
 **Checks.**
 
@@ -1367,7 +1363,7 @@ For cyclic L/K, degree r≥1, χ of exact order r, define `cyclicAlgebraClass χ
 
 ### 2.24 Global norms from invariant matrices
 
-`isNorm_prod_of_invariantMatrix`: for cyclic L/K, q_i∈K×, finite S, distinct e_i∉S, suppose inv_v(χ,q_i)=0 off S∪{e_i}, and b_vi=inv_v(χ,q_i) on S has both zero column sums and zero row sums. Reciprocity kills each exceptional invariant; distinctness isolates the factor, and rows kill the product at S. Thus ∏q_i is a global norm. Source: SS (5.7)–(5.10) pp.723–724. *Needs:* §§2.22–23.
+`isNorm_prod_of_invariantMatrix`: for cyclic L/K, q_i∈K×, finite S, distinct e_i∉S, suppose inv_v(χ,q_i)=0 off S∪{e_i}, and b_vi=inv_v(χ,q_i) on S has both zero column sums and zero row sums. Reciprocity kills each exceptional invariant; distinctness isolates the factor, and rows kill the product at S. Thus ∏q_i is a global norm. Source: SS (5.7)–(5.10) pp.723–724. *Needs:* §§2.22–2.23.
 
 **Checks.**
 
@@ -1378,14 +1374,13 @@ For cyclic L/K, degree r≥1, χ of exact order r, define `cyclicAlgebraClass χ
 
 ### 2.25 Brauer groups of complete intersections
 
-`brauer_completeIntersection`: smooth complete intersection X⊂P^N, dimX≥3, char k=0, has Br k≃Br X. Section 2.25a gives geometric Pic ℤ·O(1) and H²(μ_n) generated by c₁O(1); Kummer kills geometric Br. HS, H¹(k,ℤ)=0 and descended O(1) give injectivity/surjectivity without a point or H³(k,G_m)=0. Over number fields BM is vacuous; simple connectedness and §3.8 also make descent vacuous. Sources: Poonen Theorem 8.6.12 p.252; BLS §1 p.2. *Needs:* §§2.25a, 2.13, 2.16; §3.8 only for descent.
+`brauer_completeIntersection`: smooth complete intersection X⊂P^N, dimX≥3, char k=0, has Br k≃Br X. Section 2.25a gives geometric Pic ℤ·O(1) and H²(μ_n) generated by c₁O(1); Kummer kills geometric Br. HS, H¹(k,ℤ)=0 and descended O(1) give injectivity/surjectivity without a point or H³(k,G_m)=0. Over number fields BM is vacuous. Sources: Poonen Theorem 8.6.12 p.252; BLS §1 p.2. *Needs:* §§2.25a, 2.13, 2.16.
 
 **Checks.**
 
 - Cubic and quartic threefolds have full Brauer–Manin sets
 - no rational point is thereby asserted.
 - Surfaces are excluded
-- Brauer vanishing alone would not establish descent vacuity.
 
 ### 2.25a Complete-intersection Picard and finite coefficients
 
@@ -1411,7 +1406,7 @@ For cyclic L/K, degree r≥1, χ of exact order r, define `cyclicAlgebraClass χ
 
 ### 2.27 Iskovskikh's surface
 
-`iskovskikh_brauerManin`: the smooth proper model of y²+z²=(3−x²)(x²−2)/ℚ has adeles and empty BM set, detected by α=(3−x²,−1). The norm equation cancels residues. Hensel gives local points; invariants are zero at odd p and ∞, and 1/2 at 2, by unit/valuation calculations. Source: Poonen Propositions 8.2.14–15 pp.232–235. *Needs:* §§2.12–13, 2.16b; quaternion invariants/henselian comparison.
+`iskovskikh_brauerManin`: the smooth proper model of y²+z²=(3−x²)(x²−2)/ℚ has adeles and empty BM set, detected by α=(3−x²,−1). The norm equation cancels residues. Hensel gives local points; invariants are zero at odd p and ∞, and 1/2 at 2, by unit/valuation calculations. Source: Poonen Propositions 8.2.14–15 pp.232–235. *Needs:* §§2.12–2.13, 2.16b; quaternion invariants/henselian comparison.
 
 **Checks.**
 
@@ -1429,6 +1424,15 @@ For cyclic L/K, degree r≥1, χ of exact order r, define `cyclicAlgebraClass χ
 - the invariant is constant with value 1/2 at 2 and zero at infinity.
 - Empty local spaces give empty partitions
 - a compact point space can still have infinitely many points in a single partition cell.
+
+### 2.29 Adelic points over global function fields
+
+`globalFieldModel_adelicHomeomorph`: finite presentation commutes with the filtered union of these coefficient rings. Compact-open integral charts give open stage embeddings, model independence, local compactness/Hausdorffness; properness gives the full compact local product. API: `map/id/comp/proj/proper_homeomorph_pi`. Source: Conrad *Adelic topology* Theorems 3.4, 3.6/Remark 3.5/Corollary 3.7/Proposition 4.4 pp.5–11.. *Needs:* §§2.3a, 2.4, 2.11; spreading; ReductiveGroupsPartII §§RG2.0.1–RG2.0.3.
+
+**Checks.**
+
+- P¹ gives the full product, with different charts needed at different places
+- G_m gives ideles, whose inclusion in additive adeles need not be an embedding.
 
 ### Examples
 
@@ -1468,7 +1472,7 @@ For smooth affine k-group G, torsor Z→X, define `Torsor.eval(x)` as its fibre 
 
 ### 3.3 Selmer sets of torsors
 
-For global k, smooth affine G, torsor Z→X, `selmerSet={τ:∀v,τ_v∈eval(X(k_v))}`. API: membership, rational-point partition, base change, `finite_of_proper`, `uniformSplittingExtension`. Finiteness/uniform finite separable splitting require proper X and number-field k (§3.3b), or finite étale G over any global field (§3.3a); no connected function-field assertion. Split the finitely many viable torsors over one extension. Source: Poonen Definition 8.4.4/Theorem 8.4.6/Corollary 8.4.8 pp.241–242. *Needs:* §§3.1–4.
+For global k, smooth affine G, torsor Z→X, `selmerSet={τ:∀v,τ_v∈eval(X(k_v))}`. API: membership, rational-point partition, base change, `finite_of_proper`, `uniformSplittingExtension`. Finiteness/uniform finite separable splitting require proper X and number-field k (§3.3b), or finite étale G over any global field (§3.3a); no connected function-field assertion. Split the finitely many viable torsors over one extension. Source: Poonen Definition 8.4.4/Theorem 8.4.6/Corollary 8.4.8 pp.241–242. *Needs:* §§3.1–3.4.
 
 **Checks.**
 
@@ -1522,7 +1526,7 @@ For arbitrary smooth affine G-torsor over proper X, §3.3a bounds component clas
 
 ### 3.5 Descent obstruction sets
 
-For separated finite-type X/number field define `descentSet f={x:∃τ,∀v,eval(x_v)=τ_v}`; §3.8b identifies it with ⋃_τ f^τ(Z^τ(𝔸)), using only Selmer twists. `descentObstructionSet` intersects over smooth affine torsors; `etaleSet/connectedSet/pglSet` restrict groups. API: union, diagonal, pullback, family monotonicity, proper closedness (§§3.3b,3.8b). Definitions extend through §2.3a to function fields; comparisons/closedness here are number-field results. Source: Poonen Definition 8.4.14/(8.4.13) pp.244–245.
+For separated finite-type X/number field define `descentSet f={x:∃τ,∀v,eval(x_v)=τ_v}`; §3.8b identifies it with ⋃_τ f^τ(Z^τ(𝔸)), using only Selmer twists. `descentObstructionSet` intersects over smooth affine torsors; `etaleSet/connectedSet/pglSet` restrict groups. API: union, diagonal, pullback, family monotonicity, proper closedness (§§3.3b, 3.23). Definitions extend through §2.3a to function fields; comparisons/closedness here are number-field results. Source: Poonen Definition 8.4.14/(8.4.13) pp.244–245.
 
 **Checks.**
 
@@ -1534,7 +1538,7 @@ For separated finite-type X/number field define `descentSet f={x:∃τ,∀v,eval
 
 ### 3.6 PGL descent and Brauer–Manin
 
-Number field k, PGL_n-torsor f with Azumaya class b: `descentSet f=X(𝔸)^b`. Reciprocity patches local degree-n invariants to global n-torsion; period equals index over a global field (Poonen Theorem 1.5.36(iii)–(iv), p.26: a Grunwald–Wang cyclic extension with the required local degrees splits the class), giving a degree-n representative. Conversely global invariants sum zero. For regular quasi-projective X, §§2.6c–d represent every cohomological class, yielding `descent⊆PGL=Br`. Source: Poonen Lemma 8.5.2/Proposition 8.5.3 pp.245–246. *Needs:* §§2.6, 2.13, 3.5; PGL/Azumaya; CFT Layers 5 and 10; AGD R02.4.5b Grunwald–Wang.
+Number field k, PGL_n-torsor f with Azumaya class b: `descentSet f=X(𝔸)^b`. Reciprocity patches local degree-n invariants to global n-torsion; period equals index over a global field (Poonen Theorem 1.5.36(iii)–(iv), p.26: a Grunwald–Wang cyclic extension with the required local degrees splits the class), giving a degree-n representative. Conversely global invariants sum zero. For regular quasi-projective X, §§2.6c–2.6d represent every cohomological class, yielding `descent⊆PGL=Br`. Source: Poonen Lemma 8.5.2/Proposition 8.5.3 pp.245–246. *Needs:* §§2.6, 2.13, 3.5; PGL/Azumaya; CFT Layers 5 and 10; AGD R02.4.5b Grunwald–Wang.
 
 **Checks.**
 
@@ -1544,7 +1548,7 @@ Number field k, PGL_n-torsor f with Azumaya class b: `descentSet f=X(𝔸)^b`. R
 
 ### 3.7 The étale–Brauer set
 
-For smooth quasi-projective geometrically integral X/number field, define `etaleBrauerSet=⋂_(finite étale F,f)⋃_τ f^τ(Z^τ(𝔸)^Br)`; `etaleDescentSet` replaces Br by descent. API: diagonal, pullback, `etaleDescent⊆etaleBrauer⊆Br`, equality with Br if X̄ simply connected. Then geometric covers split; a constant-fibre twist gives copies of X. Source: Poonen §8.5.2 pp.246–247. *Needs:* §§3.2, 3.5–6; finite étale π₁.
+For smooth quasi-projective geometrically integral X/number field, define `etaleBrauerSet=⋂_(finite étale F,f)⋃_τ f^τ(Z^τ(𝔸)^Br)`; `etaleDescentSet` replaces Br by descent. API: diagonal, pullback, `etaleDescent⊆etaleBrauer⊆Br`, equality with Br if X̄ simply connected. Then geometric covers split; a constant-fibre twist gives copies of X. Source: Poonen §8.5.2 pp.246–247. *Needs:* §§3.2, 3.5–3.6; finite étale π₁.
 
 **Checks.**
 
@@ -1557,7 +1561,7 @@ For smooth quasi-projective geometrically integral X/number field, define `etale
 
 ### 3.8 Comparison and iteration
 
-`etaleBrauer_eq_etaleDescent_eq_descent` for smooth projective geometrically integral X/number field; `descent_descent_eq_descent` for smooth quasi-projective geometrically integral X. Proper forward inclusion uses §§3.8a–b, 3.6; reverse/general iteration use §§3.8c–f: universal covers, corrected products, compatible actions, invariant-Brauer lifting/component neutrality. Source: Poonen Theorems 8.5.4–5/Corollary 8.5.6 pp.247–248; Cao 2020 Theorems 1.1–2 pp.2152–2153, corrected by 2023 Theorem 2.1/Corollary 2.2 pp.3–5. *Needs:* §§3.5–7, 3.8a–f.
+`etaleBrauer_eq_etaleDescent_eq_descent` for smooth projective geometrically integral X/number field; `descent_descent_eq_descent` for smooth quasi-projective geometrically integral X. Proper forward inclusion uses §§3.8a–3.8b, 3.23, 3.6; reverse/general iteration use §§3.8c–3.8f: universal covers, corrected products, compatible actions, invariant-Brauer lifting/component neutrality. Source: Poonen Theorems 8.5.4–5/Corollary 8.5.6 pp.247–248; Cao 2020 Theorems 1.1–2 pp.2152–2153, corrected by 2023 Theorem 2.1/Corollary 2.2 pp.3–5. *Needs:* §§3.5–3.7, 3.8a–3.8f, 3.23, 3.24.
 
 **Checks.**
 
@@ -1578,18 +1582,11 @@ For smooth quasi-projective geometrically integral X/number field, define `etale
 
 ### 3.8b Integral lifts and compact finite-cover descent
 
-`torsor_adelicLift_of_localLifts`: smooth affine torsors/number field lift an adele iff locally everywhere. Spread with smooth connected identity and finite étale component quotient outside S. Its generic section extends integrally by properness; Lang–Hensel splits the remaining connected torsor. Thus almost all lifts are integral even for nonproper X. Twisting a fibre and smooth local lifting show evaluation locally constant; lifting images are closed, and this integral lemma identifies the adelic image.
-
-For proper X, §3.3b gives finitely many viable closed twist images. Own `proper_finiteCover_descent_iteration`: for finite étale f:Y→X,
-`X(𝔸)^descent=⋃_τ f^τ(Y^τ(𝔸)^descent).`
-Select among the finitely many twists one surviving every surjective domination; otherwise multiply one failing domination per twist. Above fixed x the finite local fibres have compact product. If no lift survives, a finite subcover by complements of closed descent images gives finitely many Y-torsors; their product and §3.8a contradict selection. Pullback gives the converse. API: integral lifts, closed/proper descent images, compatible twist, iteration. Source: Skorobogatov Lemma 2.2/Proposition 2.4/Corollaries 2.5–7/Theorem 1.1 proof pp.503–507. *Needs:* §§3.3b, 3.8a, 2.11a; RG2 §RG2.3.7 Lang/smooth torsors; components/Hensel. Integral lifting is independent of §3.3b.
+`torsor_adelicLift_of_localLifts`: smooth affine torsors/number field lift an adele iff locally everywhere. Spread with smooth connected identity and finite étale component quotient outside S. Its generic section extends integrally by properness; Lang–Hensel splits the remaining connected torsor. Thus almost all lifts are integral even for nonproper X. Twisting a fibre and smooth local lifting show evaluation locally constant; lifting images are closed, and this integral lemma identifies the adelic image. API: integral lifts. Source: Skorobogatov Lemma 2.2 pp.503–507. *Needs:* §2.11a; RG2 §RG2.3.7 Lang/smooth torsors; components/Hensel.
 
 **Checks.**
 
 - Unrelated local lifts do not alone establish an adele
-- the identity cover gives equality.
-- An infinite union need not be closed.
-- Fibre compactness uses a finite cover, not an arbitrary affine torsor.
 
 ### 3.8c Extended types and universal finite abelian covers
 
@@ -1597,7 +1594,7 @@ Smooth geometrically integral X/char0: `KDprime X=cone(G_m→τ≤1Rp_*G_m)[1]`,
 `H¹(k,S)→H¹(X,S)→Hom_D(M,KD′X)→H²(k,S)→H²(X,S).`
 Derived Hom of the triangle proves exactness: free M reduces to G_m powers; torsion uses a two-term free resolution and sheafwise power surjectivity. API: extended type, boundary, existence, twist invariance, pullback, constant-units comparison.
 
-For n≥2, a `UniversalNTorsor X n` means an S_X-torsor of Kummer-cone type M_X=H¹(X̄,μ_n)→KD′X and finite character group M_X (char0 spreading/CW comparison). API: unique constant twist, point-normalized uniqueness, π₁(X̄)^ab/n≅S_X(k̄), universal pushout to finite commutative n-killed groups. Kummer and torsion-free units/constants prove pushout. A k-point splits π₁ and supplies such a torsor. More generally X(𝔸)^Br₁≠∅ kills the existence obstruction by §3.9c and finite duality. No unconditional existence is asserted. Source: Harari–Skorobogatov *Open varieties* Propositions 1.1, 1.3 pp.3–6/Theorem 3.5/Corollary 3.6 pp.17–19; Cao 2020 Definition 2.1/Proposition 2.2 pp.2156–2157. *Needs:* Kummer/derived adjunction/HS; §3.9c; AGD; finite comparison/CW.
+For n≥2, a `UniversalNTorsor X n` means an S_X-torsor of Kummer-cone type M_X=H¹(X̄,μ_n)→KD′X and finite character group M_X (char0 spreading/CW comparison). API: unique constant twist, point-normalized uniqueness, π₁(X̄)^ab/n≅S_X(k̄), universal pushout to finite commutative n-killed groups. Kummer and torsion-free units/constants prove pushout. A k-point splits π₁ and supplies such a torsor. No unconditional existence is asserted; §3.24 gives existence when X(𝔸)^Br₁≠∅. Source: Harari–Skorobogatov *Open varieties* Propositions 1.1, 1.3 pp.3–6/Theorem 3.5/Corollary 3.6 pp.17–19; Cao 2020 Definition 2.1/Proposition 2.2 pp.2156–2157. *Needs:* Kummer/derived adjunction/HS; AGD; finite comparison/CW.
 
 **Checks.**
 
@@ -1646,7 +1643,7 @@ API: subgroup/pullback, normalized Sansuc exactness ker λ=p\*Br X for a G-torso
 - On GL₂ with T diagonal the big cell is again {a≠0}, e₁ is a and e₂ is det/a, so X\*(T)=ℤ²→ℤD is (m,n)↦m−n, with kernel ℤ·det, the units modulo constants; Pic GL_n=0 for every n since GL_n is the open complement of det=0 in the affine space of n×n matrices.
 - For a torus Δ=∅, the big cell is the whole group, Pic is 0, and the whole character group is the kernel term.
 
-Sources: Cao 2018 Lemma 3.6, Propositions 3.7, 3.9, Theorem 3.10 pp.15–18; Cao 2020 Propositions 3.1–4, Theorem 3.11, Proposition 3.12 pp.2162–2168 and §4 pp.2168–2170; Sansuc 1981 Lemma 6.5 p.39 (Rosenlicht's units), Lemma 6.6(i) p.40 (Pic of a product with a factor rational over k̄ that has a point), Proposition 6.10, (6.10.2) p.43 (the units/Pic sequence of a Zariski-locally trivial torsor). *Needs:* §§2.16b, 3.8c–d; ECF §F.0.2 étale fundamental groupoid; GroupSchemesOverABase §6.2 (Picard groups of a split reductive group over a field); ReductiveGroups Layers 6–7 (structure, Bruhat cells, central isogenies), Layer 9B (pinned models) and Layer 9D (isomorphism and existence theorems); scheme divisor localization, Laurent Pic, Kummer and HS. The units/Pic and residue adapters are owned here.
+Sources: Cao 2018 Lemma 3.6, Propositions 3.7, 3.9, Theorem 3.10 pp.15–18; Cao 2020 Propositions 3.1–4, Theorem 3.11, Proposition 3.12 pp.2162–2168 and §4 pp.2168–2170; Sansuc 1981 Lemma 6.5 p.39 (Rosenlicht's units), Lemma 6.6(i) p.40 (Pic of a product with a factor rational over k̄ that has a point), Proposition 6.10, (6.10.2) p.43 (the units/Pic sequence of a Zariski-locally trivial torsor). *Needs:* §§2.16b, 3.8c–3.8d; ECF §F.0.2 étale fundamental groupoid; GroupSchemesOverABase §6.2 (Picard groups of a split reductive group over a field); ReductiveGroups Layers 6–7 (structure, Bruhat cells, central isogenies), Layer 9B (pinned models) and Layer 9D (isomorphism and existence theorems); scheme divisor localization, Laurent Pic, Kummer and HS. The units/Pic and residue adapters are owned here.
 
 ### 3.8f Arithmetic lifting and component neutrality
 
@@ -1733,7 +1730,7 @@ For §3.9a over a number field, X(𝔸)≠∅, δ(λ)∈Sha²(T). For a∈Sha¹(
 ⟨δ(λ),a⟩=Σinv b(x_v).
 Thus Br₁-orthogonality kills δ. Use G_m→τ≤1Rp_\*G_m→Pic X̄[−1]; points split local H². Spread to arithmetic U, lift a to compact support, compose δ into H³_c(U,G_m). In the localization cone a global b and its local constants have boundary their tuple modulo Br k; trace is its invariant sum. Different lifts pair with the locally zero boundary. Use real complete Tate complexes.
 
-`extendedType_compactTrace` retains KD′/units and resolves finite multiplicative-type characters by two-term permutation/free modules. Derived Hom gives the same diagram; finite PT treats torsion, torus duality free terms. The locally trivial H²(S) obstruction is identified with its dual annihilator, so Br₁ kills it without constant units. API: local triviality, Brauer representative/constancy, trace identity, boundary vanishing, resolution independence. Source: Harari–Skorobogatov *Open varieties* Theorem 3.5/Corollary 3.6 pp.17–19; Harari–Szamuely *1-motives* Lemma 3.1/Proposition 3.3 pp.537–541. *Needs:* §§2.16, 3.9a–b; §3.8c's triangle only, not its existence conclusion; AGD D7.5/finite duality.
+`extendedType_compactTrace` retains KD′/units and resolves finite multiplicative-type characters by two-term permutation/free modules. Derived Hom gives the same diagram; finite PT treats torsion, torus duality free terms. The locally trivial H²(S) obstruction is identified with its dual annihilator, so Br₁ kills it without constant units. API: local triviality, Brauer representative/constancy, trace identity, boundary vanishing, resolution independence. Source: Harari–Skorobogatov *Open varieties* Theorem 3.5/Corollary 3.6 pp.17–19; Harari–Szamuely *1-motives* Lemma 3.1/Proposition 3.3 pp.537–541. *Needs:* §§2.16, 3.9a–3.9b; §3.8c's triangle; AGD D7.5/finite duality.
 
 **Checks.**
 
@@ -1745,7 +1742,7 @@ Thus Br₁-orthogonality kills δ. Use G_m→τ≤1Rp_\*G_m→Pic X̄[−1]; poi
 
 ### 3.10 Lifting through torus torsors
 
-Smooth geometrically integral X/number field, T-torsor Y: an adele orthogonal to a∪[Y] for all a∈H¹(k,T̂) lifts to a twist. Fibre classes lie in P¹(T); §3.9b globalizes their locally cup-orthogonal tuple; §3.8b gives integral lifts. For proper X, constant units, finite free Pic, §3.9c supplies a universal torsor whose identity type exhausts H¹(k,Pic X̄) in Br₁/Br₀. Thus `BrOneSet_eq_universalTorsorUnion`; reciprocity gives the converse. Source: Harari–Skorobogatov *Open varieties* Proposition 3.1 p.14; Harpaz–Wittenberg *Zero-cycles* Proposition 2.5 p.10. *Needs:* §§2.13, 2.16, 3.8b, 3.9a–c.
+Smooth geometrically integral X/number field, T-torsor Y: an adele orthogonal to a∪[Y] for all a∈H¹(k,T̂) lifts to a twist. Fibre classes lie in P¹(T); §3.9b globalizes their locally cup-orthogonal tuple; §3.8b gives integral lifts. For proper X, constant units, finite free Pic, §3.9c supplies a universal torsor whose identity type exhausts H¹(k,Pic X̄) in Br₁/Br₀. Thus `BrOneSet_eq_universalTorsorUnion`; reciprocity gives the converse. Source: Harari–Skorobogatov *Open varieties* Proposition 3.1 p.14; Harpaz–Wittenberg *Zero-cycles* Proposition 2.5 p.10. *Needs:* §§2.13, 2.16, 3.8b, 3.9a–3.9c.
 
 **Checks.**
 
@@ -1757,7 +1754,7 @@ Smooth geometrically integral X/number field, T-torsor Y: an adele orthogonal to
 
 `relativeBrauerOne f` consists of b∈Br Y with b̄∈im Br X̄. For a torus torsor between smooth geometrically integral char0 varieties,
 Br X→Br₁(Y/X)→^φH²(k,T̂)→^δH³(X,G_m).
-Units/Pic Leray and HS give exactness; φ kills pullbacks. Geometrically Y is birational to X×G_m^r, so proper-model/P¹ invariance gives Br_nrY⊂Br₁(Y/X). API: subgroup, pullback, edge/exactness, unramified inclusion. Source: Harpaz–Wittenberg *Zero-cycles* (2.4) p.9. *Needs:* §§2.16–17, 3.1, 3.8e; Leray/HS.
+Units/Pic Leray and HS give exactness; φ kills pullbacks. Geometrically Y is birational to X×G_m^r, so proper-model/P¹ invariance gives Br_nrY⊂Br₁(Y/X). API: subgroup, pullback, edge/exactness, unramified inclusion. Source: Harpaz–Wittenberg *Zero-cycles* (2.4) p.9. *Needs:* §§2.16–2.17, 3.1, 3.8e; Leray/HS.
 
 **Checks.**
 
@@ -1781,7 +1778,7 @@ Under §3.11, twisting by σ preserves δ and φ_σ(Br_nrY^σ) when H³(k,G_m)=0
 
 Number field, A=(f*)⁻¹Br_nrY, D=Sha²(T̂)∩φ(Br_nrY), x∈X(𝔸)^A with adelic lift: define `residualShaFunctional τ a=Σinv b_τ(y_v^τ)` for τ∈Sha¹(T), φ_τ(b_τ)=a. Section 3.12 identifies D across twists. Choices differ by A-pullbacks or cups with locally zero a, hence give zero. API: domain, choice independence, additivity, variation
 `ε_τ(a)=ε₀(a)+⟨a,τ⟩.`
-Inverse twisting has τ=−σ in the cited convention. Source: Harpaz–Wittenberg *Zero-cycles* Proposition 2.6 pp.10–11. *Needs:* §§3.10–12; AGD R02.4 perfect Sha²(T̂)×Sha¹(T).
+Inverse twisting has τ=−σ in the cited convention. Source: Harpaz–Wittenberg *Zero-cycles* Proposition 2.6 pp.10–11. *Needs:* §§3.10–3.12; AGD R02.4 perfect Sha²(T̂)×Sha¹(T).
 
 **Checks.**
 
@@ -1795,7 +1792,7 @@ Inverse twisting has τ=−σ in the cited convention. Source: Harpaz–Wittenbe
 
 Smooth geometrically integral X/number field, T-torsor Y, A=(f*)⁻¹Br_nrY:
 `X(𝔸)^A⊆⋃_τ f^τ((Y^τ)(𝔸)^Br_nr).`
-For proper X, A=Br X. Torsor cups die on Y, so §3.10 lifts x. Perfect Sha duality/§3.13 cancel ε on D. Extend the remaining edge-image functional to H²(k,T̂) using injectivity of ℚ/ℤ; adelic torus duality realizes it by t. Translation by t⁻¹ cancels via §3.12. Source: Harpaz–Wittenberg *Zero-cycles* Theorem 2.1/Propositions 2.5–7 pp.8–11. *Needs:* §§3.10–13, 2.18; AGD R02.4.6 torus duality and its P⁰(T) sequence.
+For proper X, A=Br X. Torsor cups die on Y, so §3.10 lifts x. Perfect Sha duality/§3.13 cancel ε on D. Extend the remaining edge-image functional to H²(k,T̂) using injectivity of ℚ/ℤ; adelic torus duality realizes it by t. Translation by t⁻¹ cancels via §3.12. Source: Harpaz–Wittenberg *Zero-cycles* Theorem 2.1/Propositions 2.5–7 pp.8–11. *Needs:* §§3.10–3.13, 2.18; AGD R02.4.6 torus duality and its P⁰(T) sequence.
 
 **Checks.**
 
@@ -1808,7 +1805,7 @@ For proper X, A=Br X. Torsor cups die on Y, so §3.10 lifts x. Perfect Sha duali
 
 Smooth proper geometrically rationally connected X/number field, dense V, T-torsor W→V:
 `X(𝔸)^Br⊆closure(⋃_τ f^τ((W^τ)(𝔸)^Br_nr)).`
-Own `torusCompactification_boundaryFinite`: A=(f*)⁻¹Br_nrW has finite A/(A∩Br X). Use the field-general equivariant compactification constructed below. Above each boundary divisor a multiplicity-one component has finite constant extension; residue pullback is restriction. Its kernel consists of characters factoring through that finite extension, hence is finite. Finitely many divisors and purity give the bound. Section 2.20a bounds Br X/Br₀; formal lemma gives V(𝔸)^A density; apply §3.14. Source: Harpaz–Wittenberg *Zero-cycles* Corollary 2.2 p.8; CT–Skorobogatov, *Descent on fibrations over P¹ revisited* (2000), Proposition 1.1/Lemma 3.1. *Needs:* §§2.16b, 2.20a–21, 3.14; compactification/flatness; ReductiveGroups characters; AnalyticToricGeometry fan combinatorics and complex specialization; the field-general construction and descent below.
+Own `torusCompactification_boundaryFinite`: A=(f*)⁻¹Br_nrW has finite A/(A∩Br X). Use the field-general equivariant compactification constructed below. Above each boundary divisor a multiplicity-one component has finite constant extension; residue pullback is restriction. Its kernel consists of characters factoring through that finite extension, hence is finite. Finitely many divisors and purity give the bound. Section 2.20a bounds Br X/Br₀; formal lemma gives V(𝔸)^A density; apply §3.14. Source: Harpaz–Wittenberg *Zero-cycles* Corollary 2.2 p.8; CT–Skorobogatov, *Descent on fibrations over P¹ revisited* (2000), Proposition 1.1/Lemma 3.1. *Needs:* §§2.16b, 2.20a–2.21, 3.14; compactification/flatness; ReductiveGroups characters; AnalyticToricGeometry fan combinatorics and complex specialization; the field-general construction and descent below.
 
 **Checks.**
 
@@ -1834,7 +1831,7 @@ Own `torusCompactification_splitField` and `torusCompactification_galoisDescent`
 
 ### 3.16 Universal torsors from Brauer points
 
-Smooth proper geometrically rationally connected X/number field: `exists_universalTorsor_of_brauerManin`, X(𝔸)^Br≠∅⇒a universal torsor exists. Section 2.20a gives constant units/finite free Pic; §3.9c kills identity-type obstruction. More generally Br₁ kills every torus type obstruction under §3.9a's units hypothesis. Source: Harpaz–Wittenberg *Zero-cycles* Theorems 6.1, 6.6/Proposition 7.8 proofs pp.20–27. *Needs:* §§2.20a, 3.9a–c.
+Smooth proper geometrically rationally connected X/number field: `exists_universalTorsor_of_brauerManin`, X(𝔸)^Br≠∅⇒a universal torsor exists. Section 2.20a gives constant units/finite free Pic; §3.9c kills identity-type obstruction. More generally Br₁ kills every torus type obstruction under §3.9a's units hypothesis. Source: Harpaz–Wittenberg *Zero-cycles* Theorems 6.1, 6.6/Proposition 7.8 proofs pp.20–27. *Needs:* §§2.20a, 3.9a–3.9c.
 
 **Checks.**
 
@@ -1884,7 +1881,7 @@ For an A-torsor X over a number field, with [X]∈Sha(A), apply SelmerIwasawaCoh
 
 ### 3.17c Picard-zero Brauer classes
 
-For locally soluble A-torsor X, `BrauerPic0 X` is the Br₁ preimage of im(H¹(k,A∨)→H¹(k,Pic X̄)); `BrauerPic0_n` uses H¹(k,A∨)[n], not Br(X)[n]. For β∈Sha(A∨), H³(G_m)=0 gives representative b and Σinv b(P_v)=CasselsTate([X],β) for the pairing supplied by SelmerIwasawaCohomology §§2.12a, 4.29, independent of P. Section 3.17a's lift restricts to the unique local constant; Br k and the Pic⁰→Pic kernel preserve the sum. General β has local difference given by Tate pairing, so point independence requires Sha. API: constants, divisibility monotonicity, representatives, CT equality, local difference, choices. Source: Milne I Remark 6.11 pp.80–81; Stoll pp.31–33. *Needs:* §§2.13, 2.16, 3.17a–b; AGD R02.4.4’s `H³(k,G_m)=0` (§2.16); SelmerIwasawaCohomology §§2.12a, 4.29; HS/Pic⁰; AGD D7.6.
+For locally soluble A-torsor X, `BrauerPic0 X` is the Br₁ preimage of im(H¹(k,A∨)→H¹(k,Pic X̄)); `BrauerPic0_n` uses H¹(k,A∨)[n], not Br(X)[n]. For β∈Sha(A∨), H³(G_m)=0 gives representative b and Σinv b(P_v)=CasselsTate([X],β) for the pairing supplied by SelmerIwasawaCohomology §§2.12a, 4.29, independent of P. Section 3.17a's lift restricts to the unique local constant; Br k and the Pic⁰→Pic kernel preserve the sum. General β has local difference given by Tate pairing, so point independence requires Sha. API: constants, divisibility monotonicity, representatives, CT equality, local difference, choices. Source: Milne I Remark 6.11 pp.80–81; Stoll pp.31–33. *Needs:* §§2.13, 2.16, 3.17a–3.17b; AGD R02.4.4’s `H³(k,G_m)=0` (§2.16); SelmerIwasawaCohomology §§2.12a, 4.29; HS/Pic⁰; AGD D7.6.
 
 **Checks.**
 
@@ -1897,7 +1894,7 @@ For locally soluble A-torsor X, `BrauerPic0 X` is the Br₁ preimage of im(H¹(k
 
 For an A-torsor X over a number field, n>0, own `nCoverSet_eq_BrauerPic0_n` on modified adeles (archimedean factors replaced by components), or its inverse image on ordinary adeles. The left set is the union of images of all n-coverings Y→X, empty if none are locally soluble. If X is locally soluble but no such Y is, [X]∉nSha; SelmerIwasawaCohomology §4.29 supplies β∈Sha(A∨)[n] with nonzero CasselsTate as applied in §3.17b, and §3.17c obstructs. Otherwise choose Q∈Y(𝔸). The fibre tuple d_Y(P_v)∈H¹(k_v,A[n]) is restricted-product by spreading. Finite-module PT, letting S increase, globalizes it iff it annihilates all global H¹(k,A∨[n]). By SelmerIwasawaCohomology §2.12a's all-place annihilators, Kummer changes of the lift of β pair to zero with local Kummer conditions; changing covering adds a global tuple. Local comparison identifies its cup with b(P_v)−b(πQ_v). The sum at πQ is zero: π* acts by [n] on Pic⁰, so π\*b is constant. Reciprocity proves both directions. Intersect over n for all multiplication covers.
 
-For genus one, Tsen kills geometric Br and NS=ℤ has H¹=0, so Br=BrauerPic0. If Sha(E)_div=0, the radical theorem of SelmerIwasawaCohomology §4.29 detects every nonzero locally soluble curve class; hence nonempty Br set implies a rational point. Finite Sha suffices. Source: Stoll Theorem 7.2/Corollary 7.3/Lemmas 7.5–6/Theorem 7.7 pp.29–34. *Needs:* §§1.12, 2.11, 3.1, 3.17a–c; SelmerIwasawaCohomology §§2.12a, 4.29; finite PT and scheme Tsen/curve Picard.
+For genus one, Tsen kills geometric Br and NS=ℤ has H¹=0, so Br=BrauerPic0. If Sha(E)_div=0, the radical theorem of SelmerIwasawaCohomology §4.29 detects every nonzero locally soluble curve class; hence nonempty Br set implies a rational point. Finite Sha suffices. Source: Stoll Theorem 7.2/Corollary 7.3/Lemmas 7.5–6/Theorem 7.7 pp.29–34. *Needs:* §§1.12, 2.11, 3.1, 3.17a–3.17c; SelmerIwasawaCohomology §§2.12a, 4.29; finite PT and scheme Tsen/curve Picard.
 
 **Checks.**
 
@@ -2013,7 +2010,7 @@ Sources: BGW Appendix A Theorems A.2–A.3, Corollary A.8 and proofs, pp.35–39
 
 ### 3.19 A genus-two descent
 
-`descent_example_genusTwo`: for X:y²=(x²+1)(x⁴+1) over ℚ, normalize the covers c w²=x⁴+1. Its divisor on X is even, so these are étale μ₂-torsors, including at branch zeros/infinity. Resultants force c∈{±1,±2}, positivity leaves precisely the viable classes 1, 2. The covers map to w²=x⁴+1 and 2w²=x⁴+1, birational to rank-zero elliptic curves Y²=X³−4X and Y²=X³−X respectively. Their two-descents give torsion (ℤ/2)². Thus X(ℚ) is (0,±1), (±1,±2), plus two points at infinity. For the first quartic use X=2(w+1)/x², Y=4(w+1)/x³ and extend over missing points by proper normal models. Source: Poonen §§8.3–8.3.1 pp.236–238. *Needs:* §§1.15, 3.2–3; EC Layer 6 two-descent for both curves.
+`descent_example_genusTwo`: for X:y²=(x²+1)(x⁴+1) over ℚ, normalize the covers c w²=x⁴+1. Its divisor on X is even, so these are étale μ₂-torsors, including at branch zeros/infinity. Resultants force c∈{±1,±2}, positivity leaves precisely the viable classes 1, 2. The covers map to w²=x⁴+1 and 2w²=x⁴+1, birational to rank-zero elliptic curves Y²=X³−4X and Y²=X³−X respectively. Their two-descents give torsion (ℤ/2)². Thus X(ℚ) is (0,±1), (±1,±2), plus two points at infinity. For the first quartic use X=2(w+1)/x², Y=4(w+1)/x³ and extend over missing points by proper normal models. Source: Poonen §§8.3–8.3.1 pp.236–238. *Needs:* §§1.15, 3.2–3.3; EC Layer 6 two-descent for both curves.
 
 **Checks.**
 
@@ -2042,13 +2039,37 @@ For a global field k, finite S and a nonisomorphic finite étale map Y→X of ge
 
 ### 3.21 Obstructions need not suffice
 
-Prove existence over ℚ of (a) a nice bielliptic surface with nonempty Br set, no rational point and empty étale–Brauer set, and (b) a nice quadric bundle with nonempty étale–Brauer set and no rational point. For (a) use the smooth proper model of (x²+1)y²=(x²+2)z²=3(t⁴−54t²−117t−243); its product-of-genus-one étale cover and twists give the obstruction. For (b) choose a curve C with finitely many rational points and an étale-simply-connected rational fibre over a local-solubility parameter but a Hasse-failing Châtelet fibre over every rational point. Pullback describes Br and finite covers from C, so the chosen adelic fibre survives them while no rational point can lie over C(ℚ). The exact choices and fibre computations are Poonen Theorem 8.6.5/Propositions 8.6.6–10 pp.250–252; (a) is Theorem 8.6.1/Remark 8.6.4 pp.248–250. *Needs:* §§2.23, 3.7–8, 4.6; scheme smooth proper models, Châtelet conic bundles and finite étale covers. The dependency on §4.6 uses only §5.9 and the Abel–Jacobi embedding of §6.4, whose inputs are Layers 0–1, §§5.1–5.4c, 5.9a–f and 5.17a and suppliers.
+Prove existence over ℚ of (a) a nice bielliptic surface with nonempty Br set, no rational point and empty étale–Brauer set, and (b) a nice quadric bundle with nonempty étale–Brauer set and no rational point. For (a) use the smooth proper model of (x²+1)y²=(x²+2)z²=3(t⁴−54t²−117t−243); its product-of-genus-one étale cover and twists give the obstruction. For (b) choose a curve C with finitely many rational points and an étale-simply-connected rational fibre over a local-solubility parameter but a Hasse-failing Châtelet fibre over every rational point. Pullback describes Br and finite covers from C, so the chosen adelic fibre survives them while no rational point can lie over C(ℚ). The exact choices and fibre computations are Poonen Theorem 8.6.5/Propositions 8.6.6–10 pp.250–252; (a) is Theorem 8.6.1/Remark 8.6.4 pp.248–250. *Needs:* §§2.23, 3.7–3.8, 4.6; scheme smooth proper models, Châtelet conic bundles and finite étale covers. The dependency on §4.6 uses only §5.9 and the Abel–Jacobi embedding of §6.4, whose inputs are Layers 0–1, §§5.1–5.4c, 5.9a–5.9f and 5.17a and suppliers.
 
 **Checks.**
 
 - Both respect X(ℚ)⊆X(𝔸)^ét, Br
 - (a) separates Br from étale–Br, while (b) separates étale–Br from existence.
 - Section 3.8 identifies (b)'s surviving set with descent as well.
+
+### 3.22 Descent on complete intersections
+
+Over number fields, for a smooth complete intersection X⊂P^N with dimX≥3 as in §2.25, simple connectedness (§2.25a) and §3.8 make descent vacuous. Source: Poonen Theorem 8.6.12 p.252. *Needs:* §§2.25, 2.25a, 3.8.
+
+**Checks.**
+
+- Brauer vanishing alone would not establish descent vacuity.
+
+### 3.23 Proper finite-cover descent iteration
+
+For proper X, §3.3b gives finitely many viable closed twist images. Own `proper_finiteCover_descent_iteration`: for finite étale f:Y→X,
+`X(𝔸)^descent=⋃_τ f^τ(Y^τ(𝔸)^descent).`
+Select among the finitely many twists one surviving every surjective domination; otherwise multiply one failing domination per twist. Above fixed x the finite local fibres have compact product. If no lift survives, a finite subcover by complements of closed descent images gives finitely many Y-torsors; their product and §3.8a contradict selection. Pullback gives the converse. API: closed/proper descent images, compatible twist, iteration. The integral lemma of §3.8b does not use §3.3b. Source: Skorobogatov Proposition 2.4/Corollaries 2.5–2.7/Theorem 1.1 proof pp.503–507. *Needs:* §§3.3b, 3.8a, 3.8b.
+
+**Checks.**
+
+- The identity cover gives equality.
+- An infinite union need not be closed.
+- Fibre compactness uses a finite cover, not an arbitrary affine torsor.
+
+### 3.24 Existence of universal finite abelian covers
+
+For X as in §3.8c, X(𝔸)^Br₁≠∅ kills the existence obstruction of a `UniversalNTorsor X n` by §3.9c and finite duality. Source: Harari–Skorobogatov *Open varieties* Theorem 3.5/Corollary 3.6 pp.17–19. *Needs:* §§3.8c, 3.9c; finite duality.
 
 ### Examples
 
@@ -2087,7 +2108,7 @@ Char0, smooth projective C′, C, g(C)≥2: `finite_nonconstant_hom`. Hurwitz bo
 
 ### 4.6 Mordell over number fields
 
-`mordell_finite`, stated in §6.4 and in `Suggested.lean`: smooth projective geometrically connected genus≥2 curves over number fields have finite rational points. It is the curve case of §5.9, through the Abel–Jacobi embedding of §6.4. Source: Poonen Theorem 9.5.1/Remark 9.5.2 p.286; Szpiro Theorem 1 p.84.
+`mordell_finite`, stated in §6.4 and in `Suggested.lean`: smooth projective geometrically connected genus≥2 curves over number fields have finite rational points. It is the curve case of §5.9, through the Abel–Jacobi embedding of §6.4. Source: Poonen Theorem 9.5.1/Remark 9.5.2 p.286; Szpiro Theorem 1 p.84. *Needs:* §§5.9, 6.4.
 
 **Checks.**
 
@@ -2097,7 +2118,7 @@ Char0, smooth projective C′, C, g(C)≥2: `finite_nonconstant_hom`. Hurwitz bo
 
 ### 4.7 Integral points
 
-Affine curve X/K, finite-type affine O_(K,S)-model 𝒳: `IntegralPoints 𝒳=𝒳(O_(K,S))⊂X(K)`. API: S-monotonicity, eventual model equality, isomorphism/pullback, G_m=S-units. Finite presentations spread comparisons; finiteness means every S/model, not identical sets at fixed S. Source: Szpiro Siegel statement p.84. *Needs:* §§2.2–3.
+Affine curve X/K, finite-type affine O_(K,S)-model 𝒳: `IntegralPoints 𝒳=𝒳(O_(K,S))⊂X(K)`. API: S-monotonicity, eventual model equality, isomorphism/pullback, G_m=S-units. Finite presentations spread comparisons; finiteness means every S/model, not identical sets at fixed S. Source: Szpiro Siegel statement p.84. *Needs:* §§2.2–2.3.
 
 **Checks.**
 
@@ -2125,7 +2146,7 @@ This is the absolute/projective adapter to SubspaceTheorem §6.2’s `NumberFiel
 
 ### 4.8 Siegel finiteness
 
-Smooth geometrically integral affine X/number field, completion genus g: every IntegralPoints 𝒳 is finite if g≥1, or g=0 with ≥3 geometric boundary points. Extend K/use Jacobian multiplication covers to obtain three rational boundary points; Chevalley–Weil controls integral lifts. Riemann–Roch pole spaces have bases with successive boundary vanishings. Choose each v's nearby boundary; resulting product estimates meet §4.7a. Its finitely many proper sections meet the curve finitely. Genus zero reduces to S-units. The statement `siegel_finite` in `Suggested.lean` uses native S-integer subalgebras spanning the affine coordinate algebra and counts boundary points over the algebraic closure. Source: Corvaja–Zannier Theorem 1/proof pp.267–271; Szpiro [Si] p.84. *Needs:* §§4.2, 4.7–7a; Riemann–Roch; DA S-units.
+Smooth geometrically integral affine X/number field, completion genus g: every IntegralPoints 𝒳 is finite if g≥1, or g=0 with ≥3 geometric boundary points. Extend K/use Jacobian multiplication covers to obtain three rational boundary points; Chevalley–Weil controls integral lifts. Riemann–Roch pole spaces have bases with successive boundary vanishings. Choose each v's nearby boundary; resulting product estimates meet §4.7a. Its finitely many proper sections meet the curve finitely. Genus zero reduces to S-units. The statement `siegel_finite` in `Suggested.lean` uses native S-integer subalgebras spanning the affine coordinate algebra and counts boundary points over the algebraic closure. Source: Corvaja–Zannier Theorem 1/proof pp.267–271; Szpiro [Si] p.84. *Needs:* §§4.2, 4.7–4.7a; Riemann–Roch; DA S-units.
 
 **Checks.**
 
@@ -2137,7 +2158,7 @@ Smooth geometrically integral affine X/number field, completion genus g: every I
 
 ### 4.9 Mordell over function fields
 
-Regular finitely generated K/k, k algebraically closed in K, trdeg>0: infinite points on smooth projective geometrically integral genus>1 X/K force K-constancy in char0, isotriviality in char p. For regular nonsmooth X this holds over one-variable finite-constant fields (§4.9c), or arbitrary constants with geometric genus≥2 (§4.9b). Infinite-constant geometric genus0/1 genus drop is excluded. Source: Poonen Theorem 9.5.10 pp.287–288, scoped here; Samuel Theorems 4–6 pp.59–62; Voloch Theorem 3 p.125. *Needs:* §§4.9a–c.
+Regular finitely generated K/k, k algebraically closed in K, trdeg>0: infinite points on smooth projective geometrically integral genus>1 X/K force K-constancy in char0, isotriviality in char p. For regular nonsmooth X this holds over one-variable finite-constant fields (§4.9c), or arbitrary constants with geometric genus≥2 (§4.9b). Infinite-constant geometric genus0/1 genus drop is excluded. Source: Poonen Theorem 9.5.10 pp.287–288, scoped here; Samuel Theorems 4–6 pp.59–62; Voloch Theorem 3 p.125. *Needs:* §§4.9a–4.9c.
 
 **Checks.**
 
@@ -2199,7 +2220,7 @@ For `ℙ¹\{0,1,∞}`, S-integral points satisfy the S-unit equation u+(1−u)=1
 
 ### Dependencies
 
-Layers 0–3; §§5.9 and 6.4 for §4.6; JacobianChallenge Layer F; SchemeAndStackFoundations §§3.1–3.7 and 4.13; TauCetiRoadmap.StableReduction Layer 2; AbelianSchemesAndArithmeticModuli §A3.2; ArithmeticGaloisDuality Layer R02.3; SubspaceTheorem §6.2 with the normalized absolute/projective adapter of §4.7a; DiophantineApproximationAndTranscendence for S-units. Function-field Mordell has its separate proof inputs.
+Layers 0–3 for §§4.2–4.3 and 4.7–4.9c; §§5.9 and 6.4 for §4.6; JacobianChallenge Layer F; SchemeAndStackFoundations §§3.1–3.7 and 4.13; TauCetiRoadmap.StableReduction Layer 2; AbelianSchemesAndArithmeticModuli §A3.2; ArithmeticGaloisDuality Layer R02.3; SubspaceTheorem §6.2 with the normalized absolute/projective adapter of §4.7a; DiophantineApproximationAndTranscendence for S-units. Function-field Mordell has its separate proof inputs.
 
 ## Layer 5: Cosets, finite rank and small points
 
@@ -2245,7 +2266,7 @@ Nonempty integral X⊂A over an algebraically closed field: `generatedByDifferen
 
 ### 5.4 The Ueno locus
 
-In char0 over k̄, `uenoLocus X=⋃{a+B⊂X:dimB>0}`. API: membership, translation, base change, closedness (§5.4c), complement `cosetFreeOpen`, and monotonicity (X′)°⊇X°∩X′ for closed X′⊆X. Integral X is entirely Ueno iff its stabilizer has positive dimension; reducible X is tested componentwise. Sources: Rémond *Décompte* Theorem 1.2/§4 pp.529–537; Faltings–Wüstholz §3. *Needs:* §§5.1–4c.
+In char0 over k̄, `uenoLocus X=⋃{a+B⊂X:dimB>0}`. API: membership, translation and base change. Integral X is entirely Ueno iff its stabilizer has positive dimension; reducible X is tested componentwise. Sources: Rémond *Décompte* Theorem 1.2/§4 pp.529–537; Faltings–Wüstholz §3. *Needs:* §§5.1–5.3.
 
 **Checks.**
 
@@ -2283,9 +2304,9 @@ Integrality gives E(u,v)=0 if ‖u‖‖v‖<1. The nonzero Pfaffian and uncross
 
 ### 5.4c Closedness and orthogonal complements
 
-The bounded finite directions from §§5.4a–b make the Ueno locus closed: for each B, cosets in X form the closed locus {a:a+B⊂X}, obtained by proper incidence; take its finite union. Define `orthogonalComplement B L=ker(i∨λ_L)⁰_red`. Poincaré reducibility gives an isogeny B×C→A of degree N with N≤(deg_L B/h!)², and
+The bounded finite directions from §§5.4a–5.4b make the Ueno locus closed: for each B, cosets in X form the closed locus {a:a+B⊂X}, obtained by proper incidence; take its finite union. Its complement is the open `cosetFreeOpen` X°, with monotonicity (X′)°⊇X°∩X′ for closed X′⊆X. Define `orthogonalComplement B L=ker(i∨λ_L)⁰_red`. Poincaré reducibility gives an isogeny B×C→A of degree N with N≤(deg_L B/h!)², and
 `binom(g,h) deg_L B deg_L C=N deg_L A.`
-Restrict λ_L to B; its kernel has size (deg_L B/h!)² and controls B∩C. Orthogonality kills mixed terms in the pullback of L, proving the identity. For each quotient image Y⊂A/B, generic translates cut a carrier in X of degree≤D^(d+2); induction supplies a bound for quotient degrees. Sources: Rémond §4, Lemmas 4.6–4.7 and Corollary 4.1 with its proof, pp.535–537; Bertrand, *Duality on tori and multiplicative dependence relations*, Théorème 3, for the controlled complement. The displayed orthogonal-complement identity follows from AS polarization duality and the ordinary degree projection formula. *Needs:* §§5.2–4b; AbelianSchemesAndArithmeticModuli §A6.5; ordinary degree projection.
+Restrict λ_L to B; its kernel has size (deg_L B/h!)² and controls B∩C. Orthogonality kills mixed terms in the pullback of L, proving the identity. For each quotient image Y⊂A/B, generic translates cut a carrier in X of degree≤D^(d+2); induction supplies a bound for quotient degrees. Sources: Rémond §4, Lemmas 4.6–4.7 and Corollary 4.1 with its proof, pp.535–537; Bertrand, *Duality on tori and multiplicative dependence relations*, Théorème 3, for the controlled complement. The displayed orthogonal-complement identity follows from AS polarization duality and the ordinary degree projection formula. *Needs:* §§5.2–5.4b; AbelianSchemesAndArithmeticModuli §A6.5; ordinary degree projection.
 
 **Checks.**
 
@@ -2308,7 +2329,7 @@ Restrict λ_L to B; its kernel has size (deg_L B/h!)² and controls B∩C. Ortho
 
 ### 5.6 Manin–Mumford in characteristic zero
 
-Algebraically closed char0, A abelian, X closed: `torsionClosure_isTorsionSubvariety`, the reduced closure of X∩A_tors is a finite union of torsion cosets. Spread over finite-type ℚ, use §§5.6a–d, extend scalars; quotient full stabilizers/induct on dimension. The `Suggested.lean` statement uses native closed supports and closed immersions of abelian varieties, with torsion translation points. Sources: Roessler *Note* Lemma 0 p.2 and §2 pp.6–10 for this route; Pink–Rössler 2002 Theorems 1.1 and 2.1 pp.539–540 for the original route through Serre's ramification theorem. *Needs:* §§5.1–6d.
+Algebraically closed char0, A abelian, X closed: `torsionClosure_isTorsionSubvariety`, the reduced closure of X∩A_tors is a finite union of torsion cosets. Spread over finite-type ℚ, use §§5.6a–5.6d, extend scalars; quotient full stabilizers/induct on dimension. The `Suggested.lean` statement uses native closed supports and closed immersions of abelian varieties, with torsion translation points. Sources: Roessler *Note* Lemma 0 p.2 and §2 pp.6–10 for this route; Pink–Rössler 2002 Theorems 1.1 and 2.1 pp.539–540 for the original route through Serre's ramification theorem. *Needs:* §§5.1–5.6d.
 
 **Checks.**
 
@@ -2341,7 +2362,7 @@ Finitely generated char0 E embeds faithfully in finite L/ℚ_p, p odd, with spec
 
 ### 5.6c Expanding Frobenius
 
-Good reduction over 𝔽_q gives an integral Frobenius polynomial with roots |α|=√q>1; AS Weil/Rosati and faithful prime-to-p Tate realization transfer it. Own `expandingInvariant_isTorsionCoset`: irreducible F-periodic X for an isogeny with |α|>1 is a torsion coset. Quotient StabX; cycle pullback degree then contradicts finite-stabilizer generic finiteness (each missing expanding factor has product>1). Periodic points are torsion since F^r−1 is an isogeny. Sources: Roessler *Note* Proposition 1, Corollary 2 and Theorem 5 pp.3–5; Pink–Rössler 2002 Theorem 2.2, Theorem 2.4 and Lemmas 2.5–2.6 pp.541–543. *Needs:* §§5.2–3; SF §§5.2, 5.6 cycle pushforward and intersection products; polarizations.
+Good reduction over 𝔽_q gives an integral Frobenius polynomial with roots |α|=√q>1; AS Weil/Rosati and faithful prime-to-p Tate realization transfer it. Own `expandingInvariant_isTorsionCoset`: irreducible F-periodic X for an isogeny with |α|>1 is a torsion coset. Quotient StabX; cycle pullback degree then contradicts finite-stabilizer generic finiteness (each missing expanding factor has product>1). Periodic points are torsion since F^r−1 is an isogeny. Sources: Roessler *Note* Proposition 1, Corollary 2 and Theorem 5 pp.3–5; Pink–Rössler 2002 Theorem 2.2, Theorem 2.4 and Lemmas 2.5–2.6 pp.541–543. *Needs:* §§5.2–5.3; SF §§5.2, 5.6 cycle pushforward and intersection products; polarizations.
 
 **Checks.**
 
@@ -2351,7 +2372,7 @@ Good reduction over 𝔽_q gives an integral Frobenius polynomial with roots |α
 
 ### 5.6d From local torsion to all torsion
 
-The Frobenius polynomial kills unramified prime-to-p torsion under arithmetic Frobenius. Its companion isogeny preserves the closure of torsion tuples in A^m; §5.6c/projection gives torsion cosets. Enlarge L to contain unramified formal torsion/A[p]; §5.6b puts remaining points in X∩(X−t), 0≠t∈A[p]. First quotient full StabX, then these intersections are proper. Finite t and dimension induction finish; quotients retain good reduction after extension. Source: Roessler *Note* §2, Propositions 7–8 pp.6–10. *Needs:* §§1.0, 1.8, 5.6a–c.
+The Frobenius polynomial kills unramified prime-to-p torsion under arithmetic Frobenius. Its companion isogeny preserves the closure of torsion tuples in A^m; §5.6c/projection gives torsion cosets. Enlarge L to contain unramified formal torsion/A[p]; §5.6b puts remaining points in X∩(X−t), 0≠t∈A[p]. First quotient full StabX, then these intersections are proper. Finite t and dimension induction finish; quotients retain good reduction after extension. Source: Roessler *Note* §2, Propositions 7–8 pp.6–10. *Needs:* §§1.0, 1.8, 5.6a–5.6c.
 
 **Checks.**
 
@@ -2361,7 +2382,7 @@ The Frobenius polynomial kills unramified prime-to-p torsion under arithmetic Fr
 
 ### 5.7 Positive-characteristic Manin–Mumford
 
-Algebraically closed char p, A with trivial geometric F̄_p-trace, X closed: the reduced torsion closure is a torsion subvariety. Generally a torsion-dense X combines a torsion translate, abelian direction, and an F̄_p-subvariety. Source: Pink–Rössler 2004 Theorems 3.1, 3.6 and 3.7 pp.5–7, §§8–9 pp.15–20. *Needs:* §§5.7a–d, 1.9a.
+Algebraically closed char p, A with trivial geometric F̄_p-trace, X closed: the reduced torsion closure is a torsion subvariety. Generally a torsion-dense X combines a torsion translate, abelian direction, and an F̄_p-subvariety. Source: Pink–Rössler 2004 Theorems 3.1, 3.6 and 3.7 pp.5–7, §§8–9 pp.15–20. *Needs:* §§5.7a–5.7d, 1.9a.
 
 **Checks.**
 
@@ -2375,7 +2396,7 @@ Algebraically closed char p, A with trivial geometric F̄_p-trace, X closed: the
 
 For perfect char-p k, FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.5, R07.2.8–R07.2.11 and R07.2.28a–R07.2.29 supply `DieudonneRing`, `DieudonneModule`, `dieudonnePDivisible` and `wittCovectors`, including p=2. Define `ConnectedDieudonneModule` as the full subcategory of their finite-free W(k)-modules with topologically nilpotent F. Restrict the supplied anti-equivalence to connected p-divisible groups and their associated finite-height formal groups: connectedness means F is nilpotent modulo p, and finite freeness identifies this with topological nilpotence. Inverting p uses native `WittVector.Isocrystal` and its morphisms/equivalences.
 
-Own the comparison with Fontaine's covector normalization M_B(G)=Hom(G,CW_k): the supplier's crystalline module is M(G)=σ\*M_B(G). The covector quotient M_B(G)/FM_B(G) identifies with the cotangent space ω_G; consequently M(G)/FM(G)=σ_k\*ω_G, with the scalar pullback retained. Transport the operators, morphisms, exactness, perfect-base change and isogeny finite-length cokernels through this comparison. Cartier duality is taken in the supplier's ambient category, since the dual of a connected group need not be connected. Sections 5.7b–d supply the additional commuting-isogeny weights. Source: Fontaine §§0.4–6 pp.3–6, III §§1, 4 pp.125–132, 143–151, especially Proposition 4.3 pp.146–147; the supplier §§R07.2.9–R07.2.11, R07.2.29 for scalar normalization. *Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.5, R07.2.8–R07.2.11, R07.2.28a–R07.2.29; §§1.15a–b; native Witt.
+Own the comparison with Fontaine's covector normalization M_B(G)=Hom(G,CW_k): the supplier's crystalline module is M(G)=σ\*M_B(G). The covector quotient M_B(G)/FM_B(G) identifies with the cotangent space ω_G; consequently M(G)/FM(G)=σ_k\*ω_G, with the scalar pullback retained. Transport the operators, morphisms, exactness, perfect-base change and isogeny finite-length cokernels through this comparison. Cartier duality is taken in the supplier's ambient category, since the dual of a connected group need not be connected. Sections 5.7b–5.7d supply the additional commuting-isogeny weights. Source: Fontaine §§0.4–6 pp.3–6, III §§1, 4 pp.125–132, 143–151, especially Proposition 4.3 pp.146–147; the supplier §§R07.2.9–R07.2.11, R07.2.29 for scalar normalization. *Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.5, R07.2.8–R07.2.11, R07.2.28a–R07.2.29; §§1.15a–1.15b; native Witt.
 
 **Checks.**
 
@@ -2403,7 +2424,7 @@ On a connected Dieudonné module over algebraically closed k of characteristic p
 
 `finiteJet_translationRigidity`: large translated jets of X_reg give a generically immersive Grassmannian map modulo full StabX. Faithful completion identifies equal completed ideals; noetherian stabilization supplies a finite jet, including infinitesimal directions. `periodicPoints_dense`: if φ has no root-of-unity eigenvalues, spread over a regular finite-field base. Graph/diagonal intersections have dimension≥base and are quasi-finite (φ^n−1 isogeny), hence dominate; finite-fibre bijectivity makes all such points periodic. Root-of-unity unipotence has finite order on each char-p jet; rigidity handles that part. Prime-to-p torsion detects generic stabilizer constancy.
 
-`formalInvariant_splitsWeights`: formally smooth φ-stable subschemes in ∏G_α split by weights. Lang on GL/additive jet quotients gives φ^s(x)=x^(p^r) on positive weight; first-monomial comparison kills unequal-weight maps, separating invertible weight zero. `formalFactors_algebraize`: complementary finite-neighborhood transporters form a descending chain of closed coefficient subschemes. Their defining ideals form an ascending chain in a fixed Noetherian coefficient ring and stabilize, including the scheme structure. A component completes to the formal factor modulo finite stabilizer; alternating sums generate A_α. Quotient ∏A_α→A's finite, possibly nonreduced kernel; φ^s becomes Frobenius^r followed by separable isogeny. Source: Pink–Rössler 2004 Propositions 4.5 and 5.1–5.4, §§6–7, Proposition 8.6, Lemma 8.7, Theorem 8.8 and Lemmas 9.1–9.2, pp.8–20. *Needs:* §§5.2–3, 5.7a–b; completions/Hilbert/normalization; RG2 §RG2.3.7; AS A3.3.
+`formalInvariant_splitsWeights`: formally smooth φ-stable subschemes in ∏G_α split by weights. Lang on GL/additive jet quotients gives φ^s(x)=x^(p^r) on positive weight; first-monomial comparison kills unequal-weight maps, separating invertible weight zero. `formalFactors_algebraize`: complementary finite-neighborhood transporters form a descending chain of closed coefficient subschemes. Their defining ideals form an ascending chain in a fixed Noetherian coefficient ring and stabilize, including the scheme structure. A component completes to the formal factor modulo finite stabilizer; alternating sums generate A_α. Quotient ∏A_α→A's finite, possibly nonreduced kernel; φ^s becomes Frobenius^r followed by separable isogeny. Source: Pink–Rössler 2004 Propositions 4.5 and 5.1–5.4, §§6–7, Proposition 8.6, Lemma 8.7, Theorem 8.8 and Lemmas 9.1–9.2, pp.8–20. *Needs:* §§5.2–5.3, 5.7a–5.7b; completions/Hilbert/normalization; RG2 §RG2.3.7; AS A3.3.
 
 **Checks.**
 
@@ -2417,7 +2438,7 @@ On a connected Dieudonné module over algebraically closed k of characteristic p
 
 `positiveWeight_descendsFiniteField`: positive pure-weight (A,X,φ) descends up to isogeny to F̄_p. The immersive jet map embeds X generically in a Grassmannian. Cyclic linear closure has bounded periodic orbits modulo its identity component; a nontrivial unipotent closure gives an impossible A¹ in A. Lang gives a semilinear fixed basis. Specializing/summing periodic translates gives an invariant ample divisor (finite stabilizer); its finitely generated section algebra and Proj descend X/⟨X−X⟩.
 
-`allTorsion_specialization`: on a constant-p-rank stratum, p^n-kernels have fixed geometric-component number, specializing bijectively after strict henselization; prime-to-p levels are étale. Dense all-torsion yields the companion-invariant variety. Sections 5.7b–c separate constant positive factors, mapping through the trace, from weight-zero abelian directions; trace zero kills the former. Source: Pink–Rössler 2004 §§6–7, 9 pp.10–15, 19–20. *Needs:* §§1.9a, 5.7a–c; AS flat torsion/ampleness.
+`allTorsion_specialization`: on a constant-p-rank stratum, p^n-kernels have fixed geometric-component number, specializing bijectively after strict henselization; prime-to-p levels are étale. Dense all-torsion yields the companion-invariant variety. Sections 5.7b–5.7c separate constant positive factors, mapping through the trace, from weight-zero abelian directions; trace zero kills the former. Source: Pink–Rössler 2004 §§6–7, 9 pp.10–15, 19–20. *Needs:* §§1.9a, 5.7a–5.7c; AS flat torsion/ampleness.
 
 **Checks.**
 
@@ -2438,7 +2459,7 @@ Let A be as in §5.6 or §5.7, V an irreducible quasi-projective variety over th
 
 ### 5.8a Automatic uniformity
 
-`automaticUniformity`: let k be algebraically closed, Y quasi-projective over k, and Ξ⊂Y(k). An irreducible subvariety of Y^m is Ξ-special when its intersection with Ξ^m is Zariski dense. Assume that, in every Cartesian power, every irreducible component of an intersection of two Ξ-special varieties which meets Ξ^m is itself Ξ-special. Then for every algebraic family Z⊂Y×B there is a constructible family whose fibres include all reduced closures of Z_b∩Ξ. Constructible input families follow by finite stratification. `denseSubsets_uniform`: finite-dimensional coefficient duals are spanned by finitely many Ξ-evaluations; Chevalley makes density constructible. Failure of finite uniform special descriptions gives, by first-order compactness with predicate Ξ, an elementary extension violating closure. Finite evaluation tests descend the contradiction. All powers/intersections then bound Hilbert data/component degrees. Compactness uses native first-order finite satisfiability, or is owned here; no stronger torsion theorem is assumed. Source: Scanlon, *Automatic uniformity*, §§2–3 pp.2–6, especially Theorem 2.4. *Needs:* logic compactness, Chevalley, §§5.6–7.
+`automaticUniformity`: let k be algebraically closed, Y quasi-projective over k, and Ξ⊂Y(k). An irreducible subvariety of Y^m is Ξ-special when its intersection with Ξ^m is Zariski dense. Assume that, in every Cartesian power, every irreducible component of an intersection of two Ξ-special varieties which meets Ξ^m is itself Ξ-special. Then for every algebraic family Z⊂Y×B there is a constructible family whose fibres include all reduced closures of Z_b∩Ξ. Constructible input families follow by finite stratification. `denseSubsets_uniform`: finite-dimensional coefficient duals are spanned by finitely many Ξ-evaluations; Chevalley makes density constructible. Failure of finite uniform special descriptions gives, by first-order compactness with predicate Ξ, an elementary extension violating closure. Finite evaluation tests descend the contradiction. All powers/intersections then bound Hilbert data/component degrees. Compactness uses native first-order finite satisfiability, or is owned here; no stronger torsion theorem is assumed. Source: Scanlon, *Automatic uniformity*, §§2–3 pp.2–6, especially Theorem 2.4. *Needs:* logic compactness, Chevalley, §§5.6–5.7.
 
 **Checks.**
 
@@ -2448,7 +2469,7 @@ Let A be as in §5.6 or §5.7, V an irreducible quasi-projective variety over th
 
 ### 5.9 Rational points on abelian subvarieties
 
-For an abelian variety A over a number field K and closed X⊂A, prove `rationalPointsClosure_cosets`: the reduced closure of X(K) is a finite union of translates of abelian subvarieties, each containing a K-point. In particular X outside its Ueno locus has finitely many K-points. Sections 5.9a–f supply the higher-dimensional gap argument; §1.7 supplies finite generation. Sources: Faltings, *Diophantine approximation on abelian varieties*, Theorem 1 pp.549–550; Rémond, *Inégalité de Vojta en dimension supérieure*, Theorem 1.2 pp.102–103. *Needs:* §§5.9a–f.
+For an abelian variety A over a number field K and closed X⊂A, prove `rationalPointsClosure_cosets`: the reduced closure of X(K) is a finite union of translates of abelian subvarieties, each containing a K-point. In particular X outside its Ueno locus has finitely many K-points. Sections 5.9a–5.9f supply the higher-dimensional gap argument; §1.7 supplies finite generation. Sources: Faltings, *Diophantine approximation on abelian varieties*, Theorem 1 pp.549–550; Rémond, *Inégalité de Vojta en dimension supérieure*, Theorem 1.2 pp.102–103. *Needs:* §§5.9a–5.9f.
 
 **Checks.**
 
@@ -2489,7 +2510,7 @@ Own `boundedProjectionPresentation`: a degree-D variety in ℙ^n has a finite li
 
 ### 5.9c Difference bundles outside the Ueno locus
 
-For integral Y_i⊂A not contained in their Ueno loci, m>d=max dim Y_i, and separated positive weights a_i, define β_a(x)=(a_i x_i−a_(i+1)x_(i+1))\_i. Put N_a=⊠L^(η_i a_i²), η endpoints 1 and interiors 2, and Q_(a,D)=β_a\*(⊠L)^D⊗N_a^(−εD), after clearing denominators. API: mixed intersection, cubic-theorem expansion, section lower bound. The Poincaré cross term has sign −Da_i a_(i+1). For m=d+1, the ordinary consecutive-difference map on the Y_i is generically finite: a positive-dimensional generic fibre would have a translating direction contained in every factor, hence in its Ueno locus. Top intersections therefore have a positive coefficient times ∏a_i^(2dimY_i). Bézout bounds every term lost to εN_a; choose ε≤u⁻¹(4m)^(−u)∏deg(Y_i)⁻¹, u=Σdim Y_i. Own `nefDifference_sections`: on an integral projective u-fold, u≥1, in characteristic zero, nef rational bundles M, N with N ample satisfy liminf_(D→∞)u!h⁰(D(M−tN))/D^u≥M^u−utM^(u−1)N for rational t≥0, with divisible D. First replace M by M+ηN, η>0, and make N very ample. A fixed effective N-divisor and the exact restriction sequences bound the loss on subtracting D(t+η)N by D(t+η) times the section dimension on that divisor. Multiplication by a nonzero section of N restricted to it bounds every successive restriction by the first. Serre vanishing and geometric Riemann–Roch give its leading coefficient ((M+ηN)^(u−1)N)/(u−1)!, while the ambient leading coefficient is (M+ηN)^u/u!. Let D tend to infinity before η tends to zero; reduced divisor components and their finite filtrations give the same degree bound. Apply this inequality to β_a\*(⊠L) and N_a. The preceding mixed-intersection estimate gives h⁰(Q_(a,D))≥D^u∏a_i^(2dimY_i)/(4u!) for large divisible D, with fixed weights before D→∞. Source: Rémond, *Vojta*, §5 pp.123–134, §6 pp.134–147. *Needs:* §§5.3–4c, 5.9b; AlgebraicModuli asymptotic coherent cohomology; theorem of the cube.
+For integral Y_i⊂A not contained in their Ueno loci, m>d=max dim Y_i, and separated positive weights a_i, define β_a(x)=(a_i x_i−a_(i+1)x_(i+1))\_i. Put N_a=⊠L^(η_i a_i²), η endpoints 1 and interiors 2, and Q_(a,D)=β_a\*(⊠L)^D⊗N_a^(−εD), after clearing denominators. API: mixed intersection, cubic-theorem expansion, section lower bound. The Poincaré cross term has sign −Da_i a_(i+1). For m=d+1, the ordinary consecutive-difference map on the Y_i is generically finite: a positive-dimensional generic fibre would have a translating direction contained in every factor, hence in its Ueno locus. Top intersections therefore have a positive coefficient times ∏a_i^(2dimY_i). Bézout bounds every term lost to εN_a; choose ε≤u⁻¹(4m)^(−u)∏deg(Y_i)⁻¹, u=Σdim Y_i. Own `nefDifference_sections`: on an integral projective u-fold, u≥1, in characteristic zero, nef rational bundles M, N with N ample satisfy liminf_(D→∞)u!h⁰(D(M−tN))/D^u≥M^u−utM^(u−1)N for rational t≥0, with divisible D. First replace M by M+ηN, η>0, and make N very ample. A fixed effective N-divisor and the exact restriction sequences bound the loss on subtracting D(t+η)N by D(t+η) times the section dimension on that divisor. Multiplication by a nonzero section of N restricted to it bounds every successive restriction by the first. Serre vanishing and geometric Riemann–Roch give its leading coefficient ((M+ηN)^(u−1)N)/(u−1)!, while the ambient leading coefficient is (M+ηN)^u/u!. Let D tend to infinity before η tends to zero; reduced divisor components and their finite filtrations give the same degree bound. Apply this inequality to β_a\*(⊠L) and N_a. The preceding mixed-intersection estimate gives h⁰(Q_(a,D))≥D^u∏a_i^(2dimY_i)/(4u!) for large divisible D, with fixed weights before D→∞. Source: Rémond, *Vojta*, §5 pp.123–134, §6 pp.134–147. *Needs:* §§5.3–5.4c, 5.9b; AlgebraicModuli asymptotic coherent cohomology; theorem of the cube.
 
 **Checks.**
 
@@ -2516,9 +2537,9 @@ Own `weightedGap_smallSection` and `weightedGap_jetLowerBound` on the arbitrary-
 
 For the jet estimate, use the controlled projections to choose étale multiblock parameters on the smooth loci, with all ramification denominators nonzero at the tuple. Construct divided derivatives in each block; bound implicit-derivative denominators linearly in derivative order, retaining the heights of the fixed defining equations, and control differentiated transition coefficients uniformly in the block degrees r_i=O(Da_i²). At the first nonzero weighted jet α=(α_i), all lower jets vanish, so frame changes contribute only the leading term. The product formula gives
 `h_Q(x)≥−h(F)−CΣ_i(|α_i|(h_i(x_i)+1)+r_i)−o_a(D)`,
-where h_i is the fixed projective point height on Y_i and o_a(D)/D→0 for each fixed weight tuple. API: multiblock local parameters, divided jets, frame/base-change compatibility, denominator and transition bounds, compatibility-matrix rank and row heights, the small section and its nonzero-jet lower bound. Points outside these parameter charts enter dimension descent on their proper exceptional loci. At nearly parallel points with balanced a_i²ĥ(x_i), Q's height is negative enough that this lower bound excludes every low-weight nonzero jet; hence the tuple has large index. Sections 5.10a–c specialize these constructions to curves and two blocks.
+where h_i is the fixed projective point height on Y_i and o_a(D)/D→0 for each fixed weight tuple. API: multiblock local parameters, divided jets, frame/base-change compatibility, denominator and transition bounds, compatibility-matrix rank and row heights, the small section and its nonzero-jet lower bound. Points outside these parameter charts enter dimension descent on their proper exceptional loci. At nearly parallel points with balanced a_i²ĥ(x_i), Q's height is negative enough that this lower bound excludes every low-weight nonzero jet; hence the tuple has large index. Sections 5.10a–5.10c specialize these constructions to curves and two blocks.
 
-A long chain of weighted index loci has a common component at two separated levels. Section 5.9a makes it a product of lower-degree factors with controlled weighted heights. Norm projection and factor-height bounds retain the selected tuple. Induct on dimension, replacing factors by those proper components, until a factor lies in the Ueno locus or a point has bounded height. All dimension/degree/height constants are chosen before the a_i; D tends to infinity only after the weights are fixed. Source: Rémond, *Vojta*, §§5–7 pp.123–150, especially Proposition 5.1, §§5.2–5.6 and Proposition 6.1/§§6.1–6.2; *Sur le théorème du produit*, §2 p.292 and §§3–5 pp.293–301; Faltings §3 pp.560–563. *Needs:* §§5.9a–d; DiophantineApproximationAndTranscendence §2.8 relative-field Siegel estimates; the product formula and local frames.
+A long chain of weighted index loci has a common component at two separated levels. Section 5.9a makes it a product of lower-degree factors with controlled weighted heights. Norm projection and factor-height bounds retain the selected tuple. Induct on dimension, replacing factors by those proper components, until a factor lies in the Ueno locus or a point has bounded height. All dimension/degree/height constants are chosen before the a_i; D tends to infinity only after the weights are fixed. Source: Rémond, *Vojta*, §§5–7 pp.123–150, especially Proposition 5.1, §§5.2–5.6 and Proposition 6.1/§§6.1–6.2; *Sur le théorème du produit*, §2 p.292 and §§3–5 pp.293–301; Faltings §3 pp.560–563. *Needs:* §§5.9a–5.9d; DiophantineApproximationAndTranscendence §2.8 relative-field Siegel estimates; the product formula and local frames.
 
 **Checks.**
 
@@ -2542,7 +2563,7 @@ For m=dim X+1 the preceding finite dimension descent yields constants C₁, C₂
 
 ### 5.10 Vojta's inequality for curves
 
-`vojta_inequality`: for a smooth projective genus-g≥2 curve over a number field, embedded in its Jacobian by a degree-one class (§5.10e), with `L = O(Theta + [−1]*Theta)` and angle pairing `b_L/2 = b_Theta`, there exist C₁, C₂ such that large points z, w with ‖w‖≥C₂‖z‖ satisfy ⟨z,w⟩≤(3/4)‖z‖‖w‖. Constants may depend on the curve and degree-one embedding with this fixed theta normalization; they are not effective unless the required auxiliary data is effective. Sections 5.10a–e give the proof. Source: Bombieri, *The Mordell conjecture revisited*, Theorem 1 and proof pp.637–638, with erratum p.473. *Needs:* §§5.10a–e; JacobianChallengePartII §§3.2, 3.3, 3.9.
+`vojta_inequality`: for a smooth projective genus-g≥2 curve over a number field, embedded in its Jacobian by a degree-one class (§5.10e), with `L = O(Theta + [−1]*Theta)` and angle pairing `b_L/2 = b_Theta`, there exist C₁, C₂ such that large points z, w with ‖w‖≥C₂‖z‖ satisfy ⟨z,w⟩≤(3/4)‖z‖‖w‖. Constants may depend on the curve and degree-one embedding with this fixed theta normalization; they are not effective unless the required auxiliary data is effective. Sections 5.10a–5.10e give the proof. Source: Bombieri, *The Mordell conjecture revisited*, Theorem 1 and proof pp.637–638, with erratum p.473. *Needs:* §§5.10a–5.10e; JacobianChallengePartII §§3.2, 3.3, 3.9.
 
 **Checks.**
 
@@ -2602,7 +2623,7 @@ Project C finitely to ℙ¹, degree N. Choose from a fixed finite set a generato
 
 With the theta normalization of §5.10, prove `b_L/2 = b_Theta` by additivity of canonical heights and `ĥ_([-1]*Theta)(z) = ĥ_Theta(−z)`; the odd part has zero polar form. On C² put Δ′=Δ−F₁−F₂ and V=d₁F₁+d₂F₂+dΔ′, so V²=2d₁d₂−2gd². Choose a fixed ample B=sF₁+sF₂−Δ′; projective degrees are δ_i=(d_i+sd)/N. Canonical heights give
 `h_V(z,w)=d₁‖z‖²/(2g)+d₂‖w‖²/(2g)−d⟨z,w⟩+O(d₁‖z‖+d₂‖w‖+d(‖z‖+‖w‖)).`
-The linear terms are retained. Fix rational 0<a<g²−g and positive parameter ratios with d₁d₂/d²=g+a and d₁‖z‖²≈d₂‖w‖². Choose positive integers d₁, d₂, d approximating these ratios, with d₁d₂>gd², at a sufficiently large common divisible scale; rounding preserves positivity and the strict inequality. Take all sufficiently large divisible scales after fixing the ratios, as in §5.10c. Sections 5.10b–d bound the index error, then large point heights absorb the linear errors. Let a and ε be small: the cosine bound approaches √(g+a)/g<3/4 for g≥2. A degree-one base divisor is obtained after a fixed finite extension; alternatively clear degrees in deg(P)Q−P. This is the erratum's effectivity correction. Source: Bombieri §3 p.618, §5 Lemmas 1–2 pp.621–622 (theta normalization and height comparison), and Theorem 1/proof, §10 pp.637–638; erratum p.473.
+The linear terms are retained. Fix rational 0<a<g²−g and positive parameter ratios with d₁d₂/d²=g+a and d₁‖z‖²≈d₂‖w‖². Choose positive integers d₁, d₂, d approximating these ratios, with d₁d₂>gd², at a sufficiently large common divisible scale; rounding preserves positivity and the strict inequality. Take all sufficiently large divisible scales after fixing the ratios, as in §5.10c. Sections 5.10b–5.10d bound the index error, then large point heights absorb the linear errors. Let a and ε be small: the cosine bound approaches √(g+a)/g<3/4 for g≥2. A degree-one base divisor is obtained after a fixed finite extension; alternatively clear degrees in deg(P)Q−P. This is the erratum's effectivity correction. Source: Bombieri §3 p.618, §5 Lemmas 1–2 pp.621–622 (theta normalization and height comparison), and Theorem 1/proof, §10 pp.637–638; erratum p.473.
 
 **Checks.**
 
@@ -2613,7 +2634,7 @@ The linear terms are retained. Fix rational 0<a<g²−g and positive parameter r
 
 ### 5.11 Mumford's gap
 
-For a genus-g≥2 curve `mumford_gap`: for a smooth projective genus-g≥2 curve over a number field, embedded in its Jacobian, with the theta-normalized norm of §5.10, distinct P, Q satisfy (‖P‖²+‖Q‖²)/(2g)−⟨P,Q⟩≥−c(1+‖P‖+‖Q‖). Pulling back the diagonal and comparing its height with the two coordinate divisor heights gives this inequality; the degree-zero comparison contributes the linear error by Cauchy–Schwarz. In a cone with cos(angle)>3/4, if 1≤‖Q‖/‖P‖<2 the quadratic coefficient is negative, uniformly: (1+r²)/(2gr)≤5/8<3/4. Thus for sufficiently large ‖P‖, successive distinct points in that cone have norm ratio≥2, so such a cone contains O(log T) points of norm≤T. Source: Bombieri §4 p.619, §5 Lemmas 1–2 pp.621–622, §10 p.639. *Needs:* §§0.18–21 and curve divisor heights.
+For a genus-g≥2 curve `mumford_gap`: for a smooth projective genus-g≥2 curve over a number field, embedded in its Jacobian, with the theta-normalized norm of §5.10, distinct P, Q satisfy (‖P‖²+‖Q‖²)/(2g)−⟨P,Q⟩≥−c(1+‖P‖+‖Q‖). Pulling back the diagonal and comparing its height with the two coordinate divisor heights gives this inequality; the degree-zero comparison contributes the linear error by Cauchy–Schwarz. In a cone with cos(angle)>3/4, if 1≤‖Q‖/‖P‖<2 the quadratic coefficient is negative, uniformly: (1+r²)/(2gr)≤5/8<3/4. Thus for sufficiently large ‖P‖, successive distinct points in that cone have norm ratio≥2, so such a cone contains O(log T) points of norm≤T. Source: Bombieri §4 p.619, §5 Lemmas 1–2 pp.621–622, §10 p.639. *Needs:* §§0.18–0.21 and curve divisor heights.
 
 **Checks.**
 
@@ -2624,7 +2645,7 @@ For a genus-g≥2 curve `mumford_gap`: for a smooth projective genus-g≥2 curve
 
 ### 5.13 Finite-rank Mordell–Lang
 
-For A over an algebraically closed characteristic-zero field, Γ≤A with finite rational rank, and closed X⊂A, the reduced closure of X∩Γ is a finite union of cosets a+B with a∈Γ. Descend generators of a division hull to a finitely generated E/ℚ; §§5.13a–c reduce to number fields without bounding degrees of division points. The statement `finiteRank_mordellLang` in `Suggested.lean` uses native point subgroups and reduced Zariski-closed supports, with no finite-generation assumption on Γ. Sources: Poonen, *Division group*, Theorem 1 p.2; Hindry Appendix I pp.597–599 (motivation for the specialization route). *Needs:* §§5.5, 5.13a–c.
+For A over an algebraically closed characteristic-zero field, Γ≤A with finite rational rank, and closed X⊂A, the reduced closure of X∩Γ is a finite union of cosets a+B with a∈Γ. Descend generators of a division hull to a finitely generated E/ℚ; §§5.13a–5.13c reduce to number fields without bounding degrees of division points. The statement `finiteRank_mordellLang` in `Suggested.lean` uses native point subgroups and reduced Zariski-closed supports, with no finite-generation assumption on Γ. Sources: Poonen, *Division group*, Theorem 1 p.2; Hindry Appendix I pp.597–599 (motivation for the specialization route). *Needs:* §§5.5, 5.13a–5.13c.
 
 **Checks.**
 
@@ -2657,7 +2678,7 @@ Own `finitelyGeneratedField_points_fg`, stated in `Suggested.lean` as `AbelianVa
 
 Own `kummerHilbert_specialization_injective`: finitely many C_j/E admit a dense set of closed specializations s on a common smooth k-model, κ(s) a number field, injective on all C_j(E). Choose ℓ prime to source torsion, extend generators and shrink. Preserve the finite Galois action simultaneously on ℓ-torsion and on division covers of all nonzero classes modulo ℓ. A Galois cover dominating these is made finite over affine space by Noether normalization; Hilbert irreducibility preserves its full permutation action, including the subgroup for E. Hence specialized Kummer classes stay nonzero and no new ℓ-torsion appears. If a nontorsion kernel point is ℓ^r y with y∉ℓC_j(E), target ℓ-torsion-freeness forces y to specialize to zero, contradicting its Kummer class. Prime-to-ℓ source torsion divides uniquely and specializes injectively.
 
-Extend along a valuation of Ē centred at s (a smooth flag provides one). Properness reduces every point. Torsion reduction is injective: all integers are invertible on this equicharacteristic-zero valuation ring, so each finite étale n-kernel has only its identity section reducing to identity after henselization. Thus reduction is injective on C_j(E)^div: nx in C_j(E) reduces to zero, giving nx=0 and then x=0. APIs: the two named targets, `divisionHull_specialization_injective`, simultaneous finite-family and prescribed-open versions. Source: Billingsley Proposition 7/Theorem 10 pp.5–6; these are the abelian/closed-point adapters of its Kummer argument. *Needs:* §§1.7, 1.9–10; IG.2.4 Hilbert irreducibility; scheme finite covers/valuative properness.
+Extend along a valuation of Ē centred at s (a smooth flag provides one). Properness reduces every point. Torsion reduction is injective: all integers are invertible on this equicharacteristic-zero valuation ring, so each finite étale n-kernel has only its identity section reducing to identity after henselization. Thus reduction is injective on C_j(E)^div: nx in C_j(E) reduces to zero, giving nx=0 and then x=0. APIs: the two named targets, `divisionHull_specialization_injective`, simultaneous finite-family and prescribed-open versions. Source: Billingsley Proposition 7/Theorem 10 pp.5–6; these are the abelian/closed-point adapters of its Kummer argument. *Needs:* §§1.7, 1.9–1.10; IG.2.4 Hilbert irreducibility; scheme finite covers/valuative properness.
 
 **Checks.**
 
@@ -2674,7 +2695,7 @@ Extend along a valuation of Ē centred at s (a smooth flag provides one). Prope
 
 Own `boundedDirections_relativeFiniteEtale`: for polarized abelian A/S with S integral of finite type over a characteristic-zero field and degree bound δ, its connected abelian subgroups of degree≤δ are parameterized, after shrinking integral S, by a finite étale scheme with universal subgroup. Only Hilbert polynomials (deg B/h!)n^h occur. In their projective relative Hilbert schemes, identity/inverse/addition stability are closed coefficient conditions, using Serre twists of universal ideals on proper flat products. A characteristic-zero subgroup is smooth: its formal logarithm turns its Hopf ideal into a linear ideal, since directional derivatives and division by degree eliminate every higher lowest term. Translation spreads smoothness. Proper smooth component spaces make connectedness open and closed. Fibres are finite by §5.4b. An infinitesimal subgroup deformation is B→Lie(A/B), constant by properness and zero at the identity, so the parameter scheme is unramified. Proper quasi-finite is finite; generic flatness gives étale. A finite extension splits its generic sections. This subsection spreads each resulting generic subgroup and the quotient of §1.0 to abelian schemes after shrinking S to a smooth normal open. Extend the quotient morphism there, identify its scheme-theoretic kernel with the spread subgroup, and prove the fibre and base-change identifications used below. Finite presentation spreads the equations and identities; properness, smoothness and connectedness hold after shrinking. Thus every retained fibre direction lifts together with its quotient.
 
-For `finiteRank_specialization_toNumberField`, fix a geometrically integral X of degree D densely meeting Γ₀^div over finitely generated E. Section 5.4a bounds every maximal coset direction in every retained fibre by one δ. Split the finite list above. Apply §5.13b simultaneously to A and all A/B. In a number-field fibre, §5.13a covers X_s∩Γ_(0,s)^div by finitely many maximal cosets. Each direction lifts to B. Two original points specializing into one coset have difference zero in (A/B)_s; its division-hull injection puts that difference in B already. Thus the original dense set is covered by finitely many generic B-cosets. Irreducibility puts X in one; dim B≤dim X because the special coset lies in X_s, so equality follows. Induct on components. Source: Rémond §4 pp.529–536 for the bounds; the relative Hilbert and simultaneous-quotient argument is the adapter here. *Needs:* §§1.0, 5.4a–b, 5.13a–b; scheme Hilbert/Serre/component spaces; AbelianSchemesAndArithmeticModuli §A6.25 `relativeHom` over locally Noetherian normal bases for morphism extension, and §§A6.3–A6.7 for generic-fibre subgroup theory; spreading subgroups, quotients, kernel identities and base-change comparisons is owned here.
+For `finiteRank_specialization_toNumberField`, fix a geometrically integral X of degree D densely meeting Γ₀^div over finitely generated E. Section 5.4a bounds every maximal coset direction in every retained fibre by one δ. Split the finite list above. Apply §5.13b simultaneously to A and all A/B. In a number-field fibre, §5.13a covers X_s∩Γ_(0,s)^div by finitely many maximal cosets. Each direction lifts to B. Two original points specializing into one coset have difference zero in (A/B)_s; its division-hull injection puts that difference in B already. Thus the original dense set is covered by finitely many generic B-cosets. Irreducibility puts X in one; dim B≤dim X because the special coset lies in X_s, so equality follows. Induct on components. Source: Rémond §4 pp.529–536 for the bounds; the relative Hilbert and simultaneous-quotient argument is the adapter here. *Needs:* §§1.0, 5.4a–5.4b, 5.13a–5.13b; scheme Hilbert/Serre/component spaces; AbelianSchemesAndArithmeticModuli §A6.25 `relativeHom` over locally Noetherian normal bases for morphism extension, and §§A6.3–A6.7 for generic-fibre subgroup theory; spreading subgroups, quotients, kernel identities and base-change comparisons is owned here.
 
 **Checks.**
 
@@ -2724,7 +2745,7 @@ Work over k̄ with reduced closed X⊂A_k̄. Define `torsionEnvelope X` by inter
 
 ### 5.17 Essential minimum
 
-For geometrically integral X over a number field (or a polarized function field, §0.10, where §1.11's trace correction applies), A polarized by symmetric ample L, define `essentialMinimum X=sup_(Y⊊X) inf_(x∈X∖Y) ĥ_L(x)`. Here x and proper closed Y are taken over an algebraic closure. API on geometrically integral X: nonnegativity, torsion-translation invariance, finite-extension compatibility with the relative-height scaling of §§0.9–11 and 0.33 (hence invariance for absolute number-field heights), and equality to the infimum of ε with {ĥ≤ε} geometrically dense. Source: Ullmo Theorem 1.1 p.1; Zhang *Small points* §1 pp.3–9. *Needs:* §§0.19–20.
+For geometrically integral X over a number field (or a polarized function field, §0.10, where §1.11's trace correction applies), A polarized by symmetric ample L, define `essentialMinimum X=sup_(Y⊊X) inf_(x∈X∖Y) ĥ_L(x)`. Here x and proper closed Y are taken over an algebraic closure. API on geometrically integral X: nonnegativity, torsion-translation invariance, finite-extension compatibility with the relative-height scaling of §§0.9–0.11 and 0.33 (hence invariance for absolute number-field heights), and equality to the infimum of ε with {ĥ≤ε} geometrically dense. Source: Ullmo Theorem 1.1 p.1; Zhang *Small points* §1 pp.3–9. *Needs:* §§0.19–0.20.
 
 **Checks.**
 
@@ -2782,7 +2803,7 @@ Source: Gillet–Soulé §§1.2–1.3, 2.1–2.2 pp.100–120, §3.2.1 pp.125–
 - On P¹ a trivial bundle with metric e^(−f), f smooth nonconstant and conjugation-invariant at infinity, is integrable but has signed curvature 2ddᶜf and degree zero. Changing another trivial metric by e^(−tf) changes the intersection by a nonzero multiple of t∫f ddᶜf; the unsigned degree-zero bound cannot apply.
 - The zero cycle is excluded from `cycleProbabilityMeasure`; its degree is zero.
 
-Source: Zhang *Small points* (1.1)–(1.3)/Theorems 1.4, 1.7 pp.3–8; *Positive line bundles* Lemma 6.5 pp.214–215. *Needs:* §§0.22–23, 5.17a; normalized graphs; CC C5.4.
+Source: Zhang *Small points* (1.1)–(1.3)/Theorems 1.4, 1.7 pp.3–8; *Positive line bundles* Lemma 6.5 pp.214–215. *Needs:* §§0.22–0.23, 5.17a; normalized graphs; CC C5.4.
 
 ### 5.17c Positive-bundle analytic estimates
 
@@ -2824,7 +2845,7 @@ For singular X resolve f:Ẋ→X over K only. Choose positive M and nonzero s₁
 - coefficient is 1/(d+1)!, a constant shift changes I by (d+1)t deg (d=1,t=1,deg=3 gives +6), whereas normalized height shifts by +1
 - I=0 alone gives no strict section.
 
-Source: Abbes–Bouche §§2–4/Proposition 5.3 pp.378–400; Zhang *Positive line bundles* Theorem 1.4/Lemmas 1.5–7/§1.8/Corollary 1.9 pp.189–193; *Small points* Theorem 1.7 pp.7–8. *Needs:* §§5.17a–c; Minkowski; coherent Hilbert/Serre; char0 resolution.
+Source: Abbes–Bouche §§2–4/Proposition 5.3 pp.378–400; Zhang *Positive line bundles* Theorem 1.4/Lemmas 1.5–7/§1.8/Corollary 1.9 pp.189–193; *Small points* Theorem 1.7 pp.7–8. *Needs:* §§5.17a–5.17c; Minkowski; coherent Hilbert/Serre; char0 resolution.
 
 ### 5.17e Lifting and arithmetic Nakai
 
@@ -2840,7 +2861,7 @@ Source: Abbes–Bouche §§2–4/Proposition 5.3 pp.378–400; Zhang *Positive l
 - an O_K-lattice need not have an O_K-basis
 - no effective threshold is asserted.
 
-Source: Zhang *Positive line bundles* Theorem 2.2/Lemmas 2.4–6 pp.193–197, Theorems 3.3, 3.5/Lemma 3.4 pp.198–202, Theorem 4.2/Lemmas 4.4, 4.6–7 pp.202–207. *Needs:* §§5.17c–d; section algebras/coherent filtrations/nef-plus-ample.
+Source: Zhang *Positive line bundles* Theorem 2.2/Lemmas 2.4–6 pp.193–197, Theorems 3.3, 3.5/Lemma 3.4 pp.198–202, Theorem 4.2/Lemmas 4.4, 4.6–7 pp.202–207. *Needs:* §§5.17c–5.17d; section algebras/coherent filtrations/nef-plus-ample.
 
 ### 5.17f Successive minima
 
@@ -2857,7 +2878,7 @@ Ample semipositive L: `successiveMinima_inequality`, e₁≥h_L(X)≥Σe_i/(d+1)
 - e₁=0 then forces cycle height zero.
 - A negative constant twist is relatively nef but can have negative arithmetic intersection.
 
-Source: Zhang *Positive line bundles* Theorem 5.2/Lemmas 5.3–4/proof 5.6 pp.208–211; *Small points* Theorems 1.10–11 pp.8–9. *Needs:* §§5.17a–e; section avoidance, continuity.
+Source: Zhang *Positive line bundles* Theorem 5.2/Lemmas 5.3–4/proof 5.6 pp.208–211; *Small points* Theorems 1.10–11 pp.8–9. *Needs:* §§5.17a–5.17e; section avoidance, continuity.
 
 ### 5.17g Canonical heights and variation
 
@@ -2890,7 +2911,7 @@ For geometrically integral X⊂A over a number field with symmetric ample L, den
 
 ### 5.19 Equidistribution on abelian varieties
 
-For a generic sequence (every proper closed subset contains only finitely many terms) in a geometrically integral X⊂A defined over a number field K with ĥ_L(x_n)→0, with Galois orbits over K, the Galois-orbit probability measures converge at each archimedean place to the normalized canonical curvature measure on X. Canonical point heights are nonnegative; §5.17f gives h(X)≥0 and essential minimum zero gives h(X)≤0. Section 5.17g now applies. This proves the equidistribution used in §§5.13a, 5.18 without assuming either theorem. Source: Szpiro–Ullmo–Zhang Theorem 3.1 pp.342–344 (smooth case); Zhang *Equidistribution* Theorem 2.1 pp.162–163 (ambient smooth positive metric, allowing singular X). *Needs:* §§5.17f–g.
+For a generic sequence (every proper closed subset contains only finitely many terms) in a geometrically integral X⊂A defined over a number field K with ĥ_L(x_n)→0, with Galois orbits over K, the Galois-orbit probability measures converge at each archimedean place to the normalized canonical curvature measure on X. Canonical point heights are nonnegative; §5.17f gives h(X)≥0 and essential minimum zero gives h(X)≤0. Section 5.17g now applies. This proves the equidistribution used in §§5.13a, 5.18 without assuming either theorem. Source: Szpiro–Ullmo–Zhang Theorem 3.1 pp.342–344 (smooth case); Zhang *Equidistribution* Theorem 2.1 pp.162–163 (ambient smooth positive metric, allowing singular X). *Needs:* §§5.17f–5.17g.
 
 **Checks.**
 
@@ -2945,7 +2966,7 @@ A smooth projective geometrically connected genus-zero curve over a number field
 
 ### 6.3 Genus one
 
-For a smooth projective geometrically connected genus-one C/K, its Jacobian E acts simply transitively and C(K)≠∅ iff [C]=0 in H¹(K,E). A chosen point identifies C with E and makes its point group finitely generated, finite iff rank zero. Local solubility puts [C] in Sha, without forcing zero. If Sha(E/K)_div=0, in particular if Sha is finite, the pairing and radicals supplied by SelmerIwasawaCohomology §§2.12a, 4.29, through §§3.17b–d, make Brauer–Manin the only obstruction to a point. No unconditional finiteness of Sha is used. Sources: Poonen Example 5.12.12/Proposition 5.12.14 pp.153–155, §8.3 pp.236–238; Stoll Corollary 7.4/Lemma 7.5 pp.30–31. *Needs:* §§1.7, 3.17, 3.17a–d, 3.18; SelmerIwasawaCohomology §§2.12a, 4.29.
+For a smooth projective geometrically connected genus-one C/K, its Jacobian E acts simply transitively and C(K)≠∅ iff [C]=0 in H¹(K,E). A chosen point identifies C with E and makes its point group finitely generated, finite iff rank zero. Local solubility puts [C] in Sha, without forcing zero. If Sha(E/K)_div=0, in particular if Sha is finite, the pairing and radicals supplied by SelmerIwasawaCohomology §§2.12a, 4.29, through §§3.17b–3.17d, make Brauer–Manin the only obstruction to a point. No unconditional finiteness of Sha is used. Sources: Poonen Example 5.12.12/Proposition 5.12.14 pp.153–155, §8.3 pp.236–238; Stoll Corollary 7.4/Lemma 7.5 pp.30–31. *Needs:* §§1.7, 3.17, 3.17a–3.17d, 3.18; SelmerIwasawaCohomology §§2.12a, 4.29.
 
 **Checks.**
 
@@ -2981,7 +3002,7 @@ Define `BombieriLangConjecture`: over every number field, a positive-dimensional
 - Sha finiteness holds for the trivial variety
 - as a group predicate it holds for ℤ/2 without asserting vanishing, and fails for ⊕ℕℤ/2 despite exponent two.
 
-*Needs:* §§0.16, 0.24, 1.3, 2.13, 6.2–4.
+*Needs:* §§0.16, 0.24, 1.3, 2.13, 6.2–6.4.
 
 ### Examples
 
@@ -2991,11 +3012,11 @@ For `y²=(x²+1)(x⁴+1)`, the genus-two descent in Layer 3 lists eight rational
 
 ### Dependencies
 
-Layers 0–5; JacobianChallenge Layer F; GlobalQuadraticForms Layer 5; EllipticCurves Layer 7; SchemeAndStackFoundations §§3.2 and 3.6. Conditional genus-one Brauer sufficiency uses the pairing and radical API supplied by SelmerIwasawaCohomology §§2.12a, 4.29, the vanishing of the divisible Sha subgroup (in particular finite Sha), and the Cassels–Tate/Brauer comparison of §§3.17a–d. The conjecture propositions supply no unconditional input to the other genus conclusions.
+Layers 0–5; JacobianChallenge Layer F; GlobalQuadraticForms Layer 5; EllipticCurves Layer 7; SchemeAndStackFoundations §§3.2 and 3.6. Conditional genus-one Brauer sufficiency uses the pairing and radical API supplied by SelmerIwasawaCohomology §§2.12a, 4.29, the vanishing of the divisible Sha subgroup (in particular finite Sha), and the Cassels–Tate/Brauer comparison of §§3.17a–3.17d. The conjecture propositions supply no unconditional input to the other genus conclusions.
 
 ## Downstream consumers
 
-ArithmeticStatisticsPartVI consumes the common Q invariant and all-place isogeny Euler formula of §3.18c, together with §§3.18a–b's chart and mass adapters. Its general parity and self-duality applications retain their own hypotheses.
+ArithmeticStatisticsPartVI consumes the common Q invariant and all-place isogeny Euler formula of §3.18c, together with §§3.18a–3.18b's chart and mass adapters. Its general parity and self-duality applications retain their own hypotheses.
 
 EffectiveDiophantineMethods uses explicit heights, Kummer local conditions, finite Brauer constraints and the genus classification for effective point bounds. Finiteness alone does not give a maximum point height. AnabelianGeometryAndNonabelianChabauty uses the abelian depth-one Kummer and Selmer interfaces and the arithmetic descent sets. GrossZagierAndArithmeticHeights uses canonical heights and the unhalved pairing, then supplies its intersection comparison. ArithmeticDynamics uses the Tate-limit and canonical-metric constructions; its dynamical intersection and equidistribution statements have their own hypotheses. Later roadmaps use the curve finiteness theorem of §§4.6 and 6.4.
 

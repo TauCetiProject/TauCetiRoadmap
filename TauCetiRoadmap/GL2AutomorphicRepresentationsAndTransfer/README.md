@@ -2008,7 +2008,7 @@ Use Frobenius-semisimple Weil–Deligne parameters and the R16.3 geometric recip
 - A primitive dyadic parameter restricted through a prime step uses the finite globalization
   argument, including degree two.
 
-*Needs:* R17.4/cyclic-base-change (weak phase); R16.3; R17.5/tunnell-primitive-globalization (finite primitive branch); R17.5/tetrahedral-artin; R17.5/octahedral-artin; AutomorphicLFunctionsAndLocalFactors AL.3.7.2; ClassFieldTheory Layer 11 (the reducible character branch).
+*Needs:* R17.4/cyclic-base-change (weak phase); R16.3; §R17.5.15 (Tunnell's primitive globalization, finite primitive branch); §R17.5.6 (tetrahedral Artin automorphy); §R17.5.7 (octahedral Artin automorphy); AutomorphicLFunctionsAndLocalFactors AL.3.7.2; ClassFieldTheory Layer 11 (the reducible character branch).
 
 *Source:* [ac89], Chapter 3, Definition 1.2 and Theorem 5.1, pp. 199, 212–213; [langlands80], §2, local result (e), p. 10; §7, Lemma 7.6, p. 68; §11, Lemma 11.8, p. 151; [carayol86], §§12.2.2–12.2.3, pp. 457–458. Globalize the finite primitive parameter after removing a norm twist, apply strong Artin to the arithmetic dual of that globalization, and compare weak base change with the all-place Artin class of the restricted finite representation by isobaric strong multiplicity one, then restore the twist. If the finite restriction is reducible, construct its two-character isobaric class by reciprocity. This argument treats every prime degree, including degree two.
 
@@ -2442,7 +2442,7 @@ Let `ρ:G_F→GL₂(C)` be continuous, irreducible and finite-image, with dihedr
 
 Include projective V₄ (n=2). The inducing character is not invariant under the nontrivial automorphism.
 
-*Needs:* R17.4/quadratic-induction; ArithmeticGaloisRepresentations Layer 4; ClassFieldTheory Layer 11; R16.4.
+*Needs:* §R17.4.16 (quadratic induction); ArithmeticGaloisRepresentations Layer 4; ClassFieldTheory Layer 11; R16.4.
 
 *Source:* [jl70-global], §12, Proposition 12.1, p. 206; [langlands80], Introduction, p. 4.
 
@@ -2480,7 +2480,7 @@ Recover each L-factor from this identity. For a unitary generic GL₂ representa
 
 For continuous finite-image irreducible `ρ:G_F→GL₂(ℂ)` with projective image A₄, construct its unique all-place cusp π with `rec(π_v)≅(ρ|W_Fv)^∨`. Over the cyclic cubic field E fixed by V₄, `ρ_E` is dihedral. Use the weak cyclic descent and fibers to descend its Galois-invariant automorphic class; determinant matching selects one cubic-twist descent `π_ps`. It has no self-twist. The Rankin–Selberg pole criterion identifies its cuspidal adjoint with cyclic induction of the V₄ character θ, since Ad ρ=Ind θ. At inert good places the remaining cube ambiguity would give order six in A₄, so `π_ps` matches ρ almost everywhere. All archimedean places split in E, giving the infinity hypothesis of artin-all-place-upgrade. That target proves equality everywhere. R17.4 supplies the GL₃ converse and pole inputs.
 
-*Needs:* R17.5/artin-all-place-upgrade; R17.5/dihedral-artin; R17.4/cyclic-descent; R17.4/cyclic-descent-fibers; R17.4/adjoint-lift; R17.4/cubic-character-induction; R17.4/gl3-recognition; ArithmeticGaloisRepresentations Layer 4; R16.5; R16.4; R16.3.
+*Needs:* R17.5/artin-all-place-upgrade; R17.5/dihedral-artin; §R17.4.4 (cyclic descent); §R17.4.6 (cyclic descent fibres); §R17.4.13 (adjoint lift); §R17.4.14 (cubic character induction); §R17.4.15 (GL₃ recognition); ArithmeticGaloisRepresentations Layer 4; R16.5; R16.4; R16.3.
 
 *Source:* [langlands80], §3(i), Theorem 3.3, p. 19; §3(i), pp. 16–17; §3(i), p. 18; §3(i), p. 19; §3 opening, p. 15.
 
@@ -2511,7 +2511,7 @@ This finite-group target is independent of a choice of Frobenius representative.
 - The exclusion is necessary: A=diag(exp(iπ/6),exp(−iπ/6)) and B=−A have determinant
   one, the same square and cube traces, and opposite nonzero traces; A has projective order six.
 
-*Needs:* R17.5/artin-all-place-upgrade; R17.5/tetrahedral-artin; R17.5/dihedral-artin; R17.4/cyclic-descent-fibers; R17.4/nonnormal-cubic-base-change (weak cubic base change only); R16.5; ArithmeticGaloisRepresentations Layer 4; R17.4/cyclic-descent; R17.4/cuspidality; R16.4; R16.3.
+*Needs:* R17.5/artin-all-place-upgrade; R17.5/tetrahedral-artin; R17.5/dihedral-artin; §R17.4.6 (cyclic descent fibres); §R17.4.17 (non-normal cubic base change; weak cubic base change only); R16.5; ArithmeticGaloisRepresentations Layer 4; §R17.4.4 (cyclic descent); §R17.4.5 (cuspidality); R16.4; R16.3.
 
 *Source:* [tunnell81], p.173, definition of π(ρ); Lemma and proof, p.174; Theorem and proof, pp.174–175; [langlands80], §3(ii), p.19. The finite-group comparison follows from p₂ and p₃ as above; [ddt], Theorem 3.14(a), gives the order-48 section used in its rational Check.
 

@@ -323,16 +323,9 @@ terms) and `v₂(a^k − b^k) = v₂(a² − b²) + v₂(k) − 1` for even `k` 
 with `v₂(a² − b²) = v₂(a + b) + v₂(a − b)`; Birkhoff–Vandiver 1904, Theorem III, p. 175, the
 `V₁ = 2M` case; Avcı 2023, Lemma 2.2 (2), p. 3).
 
-Prove the valuation of the cyclotomic value (Avcı 2023, Lemmas 2.11 and 2.12, p. 4; Roitman 1997,
-Proposition 2, p. 1914): for `n ≥ 1`, `v_p(Φ_n(a,b)) = v_p(a^d − b^d)` if `n = d`;
-`v_p(Φ_n(a,b)) = 1` if `n = d p^e` with `e ≥ 1`, except `(p, n) = (2, 2)` where
-`v₂(Φ_2(a,b)) = v₂(a + b)`; and `v_p(Φ_n(a,b)) = 0` otherwise. The route is §1.3 (`p ∣ Φ_n(a,b)`
-iff `n = d p^e` for some `e ≥ 0`) together with the formulas above through the factorization
-`a^n − b^n = ∏_{d' ∣ n} Φ_{d'}(a,b)` (at `n = d`, every other factor `Φ_{d'}` with `d' ∣ d`,
-`d' < d` is prime to `p`, so `v_p(Φ_d(a,b)) = v_p(a^d − b^d)`). Prove the natural/integer
-comparisons these statements use (Conventions 2 and 5). These results are independent of
-Layer 2.
-*Needs:* §§0.2, 1.1, 1.3; Mathlib `padicValNat.pow_sub_pow`, `padicValNat.pow_two_sub_pow`,
+Prove the natural/integer comparisons these statements use (Conventions 2 and 5). These results
+are independent of Layer 2.
+*Needs:* §§0.2, 1.1; Mathlib `padicValNat.pow_sub_pow`, `padicValNat.pow_two_sub_pow`,
 `padicValNat.mul`, `padicValNat.pow`, `Int.natAbs`, `padicValInt`.
 
 **Checks.**
@@ -340,13 +333,28 @@ Layer 2.
   `v₂(3^4 − 1) = v₂(80) = 4 = 3 + 2 − 1`; odd `k = 3`: `v₂(26) = 1 = v₂(3 − 1)`.
 - `p = 3`, `(a,b) = (4,1)`, `d = 1`: `v_3(4^3 − 1) = v_3(63) = 2 = v_3(3) + v_3(3)`;
   `v_3(4^2 − 1) = v_3(15) = 1 = v_3(3) + v_3(2)`.
-- `p = 3`, `(a,b) = (2,1)`, `d = 2`: `v_3(Φ_2(2,1)) = v_3(3) = 1 = v_3(2^2 − 1)`;
-  `v_3(Φ_6(2,1)) = v_3(3) = 1`; `v_3(Φ_18(2,1)) = v_3(57) = 1`; `v_3(Φ_4(2,1)) = v_3(5) = 0`;
-  `v_3(2^5 − 1) = v_3(31) = 0` since `2 ∤ 5`.
-- `p = 2`, `(a,b) = (3,1)`: `v₂(Φ_1) = v₂(2) = 1 = v₂(a − b)`; `v₂(Φ_2) = v₂(4) = 2 = v₂(a + b)`,
-  the exception; `v₂(Φ_4) = v₂(10) = 1`; `v₂(Φ_8(3,1)) = v₂(82) = 1`.
+- `p = 3`, `(a,b) = (2,1)`, `d = 2`: `v_3(2^5 − 1) = v_3(31) = 0` since `2 ∤ 5`.
 - A formula that applied the odd-`p` rule at `p = 2` would predict
   `v₂(3^2 − 1) = v₂(2) + v₂(2) = 2`, not `3`.
+
+### 1.5 Valuations of cyclotomic values
+
+For a prime `p` and coprime naturals `a > b > 0` with `¬ p ∣ a * b`, put
+`d = orderOf ((a : ZMod p) / b)`. Prove the valuation of the cyclotomic value (Avcı 2023, Lemmas
+2.11 and 2.12, p. 4; Roitman 1997, Proposition 2, p. 1914): for `n ≥ 1`,
+`v_p(Φ_n(a,b)) = v_p(a^d − b^d)` if `n = d`; `v_p(Φ_n(a,b)) = 1` if `n = d p^e` with `e ≥ 1`,
+except `(p, n) = (2, 2)` where `v₂(Φ_2(a,b)) = v₂(a + b)`; and `v_p(Φ_n(a,b)) = 0` otherwise. The
+route is §1.3 (`p ∣ Φ_n(a,b)` iff `n = d p^e` for some `e ≥ 0`) together with the formulas of
+§1.4 through the factorization `a^n − b^n = ∏_{d' ∣ n} Φ_{d'}(a,b)` (at `n = d`, every other
+factor `Φ_{d'}` with `d' ∣ d`, `d' < d` is prime to `p`, so `v_p(Φ_d(a,b)) = v_p(a^d − b^d)`).
+*Needs:* §§0.2, 1.3, 1.4; Mathlib `padicValNat.mul`, `padicValNat.pow`, `Int.natAbs`,
+`padicValInt`.
+
+**Checks.**
+- `p = 3`, `(a,b) = (2,1)`, `d = 2`: `v_3(Φ_2(2,1)) = v_3(3) = 1 = v_3(2^2 − 1)`;
+  `v_3(Φ_6(2,1)) = v_3(3) = 1`; `v_3(Φ_18(2,1)) = v_3(57) = 1`; `v_3(Φ_4(2,1)) = v_3(5) = 0`.
+- `p = 2`, `(a,b) = (3,1)`: `v₂(Φ_1) = v₂(2) = 1 = v₂(a − b)`; `v₂(Φ_2) = v₂(4) = 2 = v₂(a + b)`,
+  the exception; `v₂(Φ_4) = v₂(10) = 1`; `v₂(Φ_8(3,1)) = v₂(82) = 1`.
 
 ### Examples
 
