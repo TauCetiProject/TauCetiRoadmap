@@ -365,7 +365,7 @@ The three coefficient families `∑_(n≥0)T^n`, `log(1+T)`, and `∑_(k≥0)p^k
 
 ### Dependencies
 
-PadicDifferentialEquationsAndRigidCohomology §§RD.0.1–RD.0.3, RD.0.17–RD.0.18, RD.0.24, RD.0.26 and RD.0.36 supply the analytic carriers and theory used through §1.4; evaluation of summable families and completed tensor products give §1.2’s additional interfaces. Witt vectors, cyclotomic roots and the existing cyclotomic character enter only for the specialization to `F`. The relative period sheaves of Layer 2 do not enter the analytic construction.
+PadicDifferentialEquationsAndRigidCohomology §§RD.0.1–RD.0.3, RD.0.17–RD.0.18, RD.0.24, RD.0.26 and RD.0.36 supply the analytic carriers and theory used through §1.4; evaluation of summable families and completed tensor products give §1.2’s additional interfaces. Witt vectors, cyclotomic roots and the existing cyclotomic character enter only for the specialization to `F`. The analytic construction does not use Layer 2's relative period sheaves.
 
 ## Layer 2: Local period sheaves and primitive comparison
 
@@ -713,7 +713,7 @@ The two-line examples of §3.4 give equal total degrees with different stable-su
 
 ### Dependencies
 
-Layer 0 supplies regular periods and invariant fields; Layer 1 supplies analytic rings only for the later converse proof. Existing isocrystals and general filtered linear algebra are reused. LocalFieldsRamification, Layer `3`, and LocalGaloisGroups, Layers 5 and `7`, supply the arithmetic groups and cyclotomic orientation, while ClassFieldTheory supplies the arithmetic Artin map. LocalGaloisDeformationRings §1.7 supplies the ordinary predicate and elementary flag API specialized in §3.6. Algebraic representations of reductive groups are lower-tier inputs; PadicLocalLanglandsForGL2Qp §0.2 supplies the filtered `(φ,N)`-module carrier, weak admissibility, full faithfulness and the general residue-field Colmez–Fontaine equivalence; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.3 and R07.4.13 supply the realization on arbitrary objects, its dimension criterion and Kisin's proof. Layer 5 proves the bounded torsor-neutrality theorem using that general residue-field crystalline equivalence.
+Layer 0 supplies regular periods and invariant fields; Layer 1 supplies analytic rings only for the later converse proof. Existing isocrystals and general filtered linear algebra are reused. LocalFieldsRamification, Layer `3`, and LocalGaloisGroups, Layers 5 and `7`, supply the arithmetic groups and cyclotomic orientation, while ClassFieldTheory supplies the arithmetic Artin map. LocalGaloisDeformationRings §1.7 supplies the ordinary predicate and elementary flag API specialized in §3.6. Algebraic representations of reductive groups are lower-tier inputs; PadicLocalLanglandsForGL2Qp §0.2 supplies the filtered `(φ,N)`-module carrier, weak admissibility, full faithfulness and the general residue-field Colmez–Fontaine equivalence; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.3 and R07.4.13 supply the realization on arbitrary objects, its dimension criterion and Kisin's proof. That general residue-field crystalline equivalence is used by Layer 5 for the bounded torsor-neutrality theorem.
 
 ## Layer 4: Robba realizations, differential periods and B-pairs
 

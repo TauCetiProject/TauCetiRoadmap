@@ -1464,18 +1464,17 @@ and composition.  Pass to colimits to define stable `J_n : pi_n(SO) -> pi_n^S`.
 
 #### 4C.3 Change of framing
 
-*Needs:* 4C.2 and 4A.5; Section 5.1 smooth PT comparison.
+*Needs:* 4C.2 and 4A.5.
 
-Identify `J` with the change in Pontryagin--Thom class caused by changing a stable framing by
-an element of `pi_n(SO)`.  Prove compatibility with the `BSO` clutching description.
+Prove compatibility of stable `J` with the `BSO` clutching description.
 
-The stable J API includes additive and stabilization laws, compatibility with clutching,
-and the change-of-framing action proved after the smooth PT comparison in Layer 5.
+The stable J API includes additive and stabilization laws and compatibility with clutching.
+Its change-of-framing action is proved after the smooth PT comparison in Layer 5, in §5.2.
+Defining J by the sphere action precedes that comparison, so it is not circular. The
+seventh-degree numerical calibration belongs to Layer 9A.
 
 **Checks.**
 
-- The bounding framing on `S¹` has class zero. Twisting it by the generator of
-  `π₁(SO)` gives `J₁(1)=η`, the nonzero element of `π₁^S`.
 - StringOrientation S2.3 gives `J₃ : ℤ → ℤ/24` onto with kernel `24ℤ`.
 - The source of `J₆` is zero, so `coker J₆=π₆^S`.
 - The degree-seven Bott generator has e-invariant ±1/240 in Layer 9A, whereas its realified complex counterpart 2b has ±1/120. Halving an equality in ℚ/ℤ is not a unique operation.
@@ -1489,9 +1488,7 @@ generator distinguish the stable table from a zero-table model.
 
 ### Dependencies
 
-*Needs:* Sections 3A and 4A–4B for stable J and Bott; Layer 5 for the framing-action
-comparison only. Defining J by the sphere action precedes that comparison, so it is not
-circular. The seventh-degree numerical calibration belongs to Layer 9A.
+*Needs:* Sections 3A and 4A–4B for stable J and Bott.
 
 ## Layer 5: stable framings and Pontryagin--Thom
 
@@ -1681,6 +1678,18 @@ Its comparison API includes:
 Section 4C for the change-of-framing formula; GeometricTopology Layer 1 normal tubes.
 The classical finite collapse and inverse are Milnor §7, Theorems A–C, pp.43–44;
 the stable coefficient theorem is the named StringOrientation contract.
+
+### 5.2 Change of framing and stable J
+
+*Needs:* 4C.2; 5.1.4 smooth PT comparison and J action.
+
+Identify `J` with the change in Pontryagin--Thom class caused by changing a stable framing by
+an element of `pi_n(SO)`. This is the change-of-framing action of the stable J API of 4C.
+
+**Checks.**
+
+- The bounding framing on `S¹` has class zero. Twisting it by the generator of
+  `π₁(SO)` gives `J₁(1)=η`, the nonzero element of `π₁^S`.
 
 ### Examples
 

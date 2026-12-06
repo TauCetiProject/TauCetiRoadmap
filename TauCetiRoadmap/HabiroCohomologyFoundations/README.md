@@ -943,9 +943,9 @@ For smooth S over perfectly covered A, prove the canonical E∞-equivalence `qΩ
 
 For p prime, a≥1 and smooth S over perfectly covered A, define N^n `qW_{p^a}Ω` in degree i<n by `p^(n−1−i)V_p(qW_{p^{a−1}}Ω^i)`, and in degree i≥n by the full `qW_{p^a}Ω^i`. Verify a subcomplex and descending filtration compatible with products. At n=0 it is the whole complex. At degree zero the first two positive steps are im V_p and p·im V_p.
 
-(See QH Paragraph 3.21, §3, p.32.)
+(See QH Paragraph 3.21, §3, p.32.) Smooth agreement of the animated filtration is the theorem of §3.26, and its prismatic comparison is §3.28.
 
-*Needs:* QWittVectors §§7.2–7.6 and 10.1, §3.18 and EnhancedDerivedSheaves E5:animation; smooth agreement of the animated filtration is the theorem of §3.26, and its prismatic comparison is §3.28.
+*Needs:* QWittVectors §§7.2–7.6 and 10.1, §3.18 and EnhancedDerivedSheaves E5:animation.
 
 Use the following maps and laws:
 

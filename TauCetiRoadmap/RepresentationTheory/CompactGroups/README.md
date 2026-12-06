@@ -669,20 +669,11 @@ Bump, Ch. 16), by unitary diagonalization. *Needs:* Mathlib `Matrix.specialUnita
   `[[0, 1], [−1, 0]] ∈ SU(2)`), and `θ ∈ [0, π]` meets every conjugacy class exactly once.
 - `torusExp (π/2) = diag(i, −i)` has order `4`.
 
-### E.2 Classification of the irreducibles
+### E.2 The symmetric-power representations
 
 Define `TauCeti.SU2.symPowerModel n`, the representation of `SU(2)` on `Symⁿ(ℂ²)` carried to
-`EuclideanSpace ℂ (Fin (n + 1))` by the weight basis (Knapp, §IV.1, Example 4, p. 235). Prove
-that every finite-dimensional irreducible continuous representation of `SU(2)` is equivalent to
-the representation on `Symᵈ(ℂ²)` for exactly one `d`
-(`TauCeti.SU2.existsUnique_nonempty_equiv_symPower`; Kowalski, Thm 5.6.3, p. 243; Knapp,
-Thm 1.66, p. 62, through the passage from `SU(2)` to `sl(2, ℂ)` on p. 314).
-Peter-Weyl alone does not identify the irreducibles. Exhaustion has two routes: by highest
-weights, or by characters (the characters of the `Symᵈ(ℂ²)` span a uniformly dense subspace of
-the continuous class functions, so a further irreducible would have a character orthogonal to
-every class function, against §6.2). *Needs:* §2.3, §6.1-6.2, §E.1; for the character route also
-the character on the torus of §E.3 and Mathlib's Weierstrass theorem
-`polynomialFunctions_closure_eq_top`.
+`EuclideanSpace ℂ (Fin (n + 1))` by the weight basis (Knapp, §IV.1, Example 4, p. 235). Their
+classification is §E.5. *Needs:* Mathlib `Matrix.specialUnitaryGroup`; §E.1.
 
 - `symPowerModel n` is irreducible (`TauCeti.SU2.isIrreducible_symPowerModel`; Knapp,
   Problem IV.1, pp. 269-270).
@@ -701,7 +692,7 @@ Prove that the character of `Symⁿ(ℂ²)` at `torusExp θ` is `Σ_{k=0}^{n} e^
 (`TauCeti.SU2.character_symPower_torusExp_eq_sin_div_sin`, the Weyl character formula; Knapp,
 pp. 314-315 and Thm 5.113, p. 338) and to `(n+1) cosⁿ θ` when `sin θ = 0`, that is `n + 1` at
 `θ = 0` and `(−1)ⁿ (n+1)` at `θ = π` (`TauCeti.SU2.character_symPower_torusExp_of_sin_eq_zero`).
-*Needs:* §E.1, the representation on `Symⁿ(ℂ²)` defined in §E.2 (not the classification), §6.1.
+*Needs:* §E.1, the representation on `Symⁿ(ℂ²)` defined in §E.2, §6.1.
 
 **Checks.**
 - For `n = 1` at `θ = π/3`: `sin(2π/3)/sin(π/3) = 1 = 2 cos(π/3)`.
@@ -726,6 +717,19 @@ characters of the symmetric powers (`TauCeti.SU2.integral_character_symPower_mul
 - `f = χ₁ = 2 cos θ`: `(4/π) [sin³θ / 3]₀^π = 0`, the average of the character of a nontrivial
   irreducible.
 - `f = |χ₁|²`: `(8/π) ∫₀^π sin²θ cos²θ dθ = (8/π)(π/8) = 1`, the norm of an irreducible character.
+
+### E.5 Classification of the irreducibles
+
+Prove that every finite-dimensional irreducible continuous representation of `SU(2)` is
+equivalent to the representation on `Symᵈ(ℂ²)` of §E.2 for exactly one `d`
+(`TauCeti.SU2.existsUnique_nonempty_equiv_symPower`; Kowalski, Thm 5.6.3, p. 243; Knapp,
+Thm 1.66, p. 62, through the passage from `SU(2)` to `sl(2, ℂ)` on p. 314).
+Peter-Weyl alone does not identify the irreducibles. Exhaustion has two routes: by highest
+weights, or by characters (the characters of the `Symᵈ(ℂ²)` span a uniformly dense subspace of
+the continuous class functions, so a further irreducible would have a character orthogonal to
+every class function, against §6.2). *Needs:* §2.3, §6.1-6.2, §E.1, §E.2; for the character
+route also the character on the torus of §E.3 and Mathlib's Weierstrass theorem
+`polynomialFunctions_closure_eq_top`.
 
 ### Examples
 
@@ -851,7 +855,7 @@ Left to other roadmaps:
   (`Analysis/Fourier/AddCircle.lean`).
 - **`SU(2)`.** `Matrix.specialUnitaryGroup` (`LinearAlgebra/UnitaryGroup.lean`); Weierstrass
   approximation on an interval, `polynomialFunctions_closure_eq_top`
-  (`Topology/ContinuousMap/Weierstrass.lean`), for the character route of §E.2.
+  (`Topology/ContinuousMap/Weierstrass.lean`), for the character route of §E.5.
 
 ### From Tau Ceti
 
@@ -879,9 +883,10 @@ Paths are under `TauCeti/RepresentationTheory/` unless stated otherwise.
 | §6.4 | `ContRepresentation.isotypicProjector`, `ContRepresentation.isotypicProjector_apply`, `ContRepresentation.range_isotypicProjector`, `ContRepresentation.isotypicProjector_idempotent` (`Compact/Character/IsotypicProjection.lean`) |
 | §6.5 | `ContRepresentation.frobeniusSchurIndicator` (`Compact/FrobeniusSchur/Basic.lean`), `ContRepresentation.frobeniusSchurIndicator_trichotomy` (`Compact/FrobeniusSchur/Trichotomy.lean`), `ContRepresentation.frobeniusSchurIndicator_eq_one_iff`, `ContRepresentation.frobeniusSchurIndicator_eq_neg_one_iff` (`Compact/FrobeniusSchur/InvariantForm.lean`) |
 | §E.1 | `TauCeti.SU2.torusExp`, `TauCeti.SU2.mem_torus_iff_exists_torusExp`, `TauCeti.SU2.torusExp_add` (`SU2/Basic.lean`), `TauCeti.SU2.exists_isConj_torusExp` (`SU2/TorusConjugacy.lean`) |
-| §E.2 | `TauCeti.SU2.symPowerModel`, `TauCeti.SU2.isIrreducible_symPowerModel`, `TauCeti.SU2.existsUnique_nonempty_equiv_symPower` (`SU2/Exhaustion.lean`) |
+| §E.2 | `TauCeti.SU2.symPowerModel`, `TauCeti.SU2.isIrreducible_symPowerModel` (`SU2/Exhaustion.lean`) |
 | §E.3 | `TauCeti.SU2.character_symPower_torusExp` (`SU2/SymmetricPower.lean`), `TauCeti.SU2.character_symPower_torusExp_eq_sin_div_sin`, `TauCeti.SU2.character_symPower_torusExp_of_sin_eq_zero` (`SU2/Weyl/Character.lean`) |
 | §E.4 | `TauCeti.SU2.weyl_integration_formula`, `TauCeti.SU2.integral_character_symPower_mul_conj` (`SU2/Weyl/Integration.lean`), `TauCeti.SU2.weyl_integration_formula_normalized` (`SU2/Weyl/Orthogonality.lean`) |
+| §E.5 | `TauCeti.SU2.existsUnique_nonempty_equiv_symPower` (`SU2/Exhaustion.lean`) |
 
 Other roadmaps cite some of these objects by short names, which correspond as follows:
 

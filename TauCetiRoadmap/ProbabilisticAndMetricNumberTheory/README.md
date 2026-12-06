@@ -4622,7 +4622,7 @@ Hausdorff estimates alone do not supply their full generality.
 
 ### 4.1 Pointwise averages, truncated limsups and first hits
 
-The aim is native invariant conditional expectation for every L1 real observable. Start the proof with finite real truncations of a possibly infinite limsup and least positive threshold-crossing lengths.
+The aim is native invariant conditional expectation for every L1 real observable. The proof starts from the finite real truncations of a possibly infinite limsup and the least positive threshold-crossing lengths of §4.11.
 
 Prove `birkhoff_pointwise`. For a measure-preserving map T of a probability space and integrable f:Ω→ℝ, native
 birkhoffAverage ℝ T f N converges almost everywhere to the native conditional expectation of f on
@@ -4649,7 +4649,7 @@ For ε>0 choose finite orbit blocks with average above g_M−ε on a set whose m
 permitted block length grows. Color disjoint blocks along a long orbit; boundary and bad-set contributions are
 bounded by M times their frequency. Integrate using preservation. First let the long orbit length tend to
 infinity, then remove the bad set and ε. Use upperOrbitTruncation, firstOrbitHit and greedyOrbitBlocks with
-their measurable and finite-partition APIs below.
+their measurable and finite-partition APIs of §§4.11 and 4.2.
 
 *Needs:* Mathlib `birkhoffAverage`; §4.2 (finite coloring and signed convergence).
 
@@ -4674,98 +4674,6 @@ Identify the pointwise limit as conditional expectation on the invariant sigma-a
 invariant function almost surely constant; its integral is the integral of f.
 
 *Needs:* §4.1 (pointwise averages, truncated limsups and first hits); Mathlib `Ergodic`.
-
-Define upperOrbitTruncation. For arbitrary T:Ω→Ω, real f, L≥0 and x, define U_L(T,f,x) as the real value of
-min(limsup over n of ENNReal.ofReal(A_(n+1)f(x)), ENNReal.ofReal L). A_n is native birkhoffAverage real T f n.
-The minimum is finite even before any integrability assertion. ([Sarig2023](#references) Theorem 2.2,
-physical pp.45–48, finite coloring proof.)
-
-Its basic API consists of these facts.
-
-- For L≥0 the total real value lies between 0 and L.
-- It is measurable when T and f are measurable.
-- If f≥0 pointwise, the truncation is strictly invariant under T.
-
-Take the extended-nonnegative limsup along positive averaging lengths, truncate in ENNReal, then take its real
-value.
-
-**Checks.**
-
-- For f=0 and L≥0, U_L=0.
-
-- For f=constant c≥0, U_L=constant min(c,L); in particular c=3,L=2 gives 2.
-
-- For Ω=natural, T(k)=k+1, f(k)=k and L≥0, U_L(0)=L, although the untruncated limsup is infinite.
-
-*Needs:* Mathlib `birkhoffAverage`.
-
-Prove upperOrbitTruncation_bounds. For L≥0 and all T,f,x, 0≤U_L(T,f,x)≤L. ([Sarig2023](#references)
-Theorem 2.2, physical pp.45–48, finite coloring proof.)
-
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits).
-
-Prove upperOrbitTruncation_measurable. For measurable T and measurable real f, U_L(T,f,·) is measurable for
-every L≥0. ([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
-
-Every finite orbit average is measurable by finite sums and measurable iterates. Write the limsup as the
-countable infimum of countable suprema, then compose with minimum and ENNReal.toReal on its bounded range.
-
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits); Mathlib `birkhoffAverage`.
-
-Prove upperOrbitTruncation_comp. If f≥0 pointwise, then U_L(T,f,Tx)=U_L(T,f,x) for all x and L≥0.
-([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
-
-One route uses A_(n+1)f(x)=f(x)/(n+1)+n/(n+1) A_n f(Tx). For nonnegative averages and finite f(x), the extended limsup is
-unchanged by the vanishing additive term and factor tending to one; handle infinite limsup by arbitrary finite
-lower thresholds. Apply finite truncation.
-
-**Checks.**
-
-- The assertion is strict pointwise invariance; no almost-everywhere replacement is passed to
-  MeasurableSpace.invariants.
-
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits).
-
-Define firstOrbitHit. For an endomap T:Ω→Ω and real-valued f,c:Ω→real, define τ(T,f,c,x) as the least
-positive natural n with A_n f(x)>c(x), and 0 if no such n exists. It depends on no measure.
-([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
-
-Its basic API consists of these facts.
-
-- The sentinel is positive exactly when some positive averaging length crosses the threshold strictly.
-- At a positive sentinel value the corresponding average is strictly above the threshold.
-- For measurable T,f,c, the natural-valued sentinel is measurable.
-
-*Needs:* the well-ordering of positive natural lengths when the crossing set is nonempty and the zero sentinel
-otherwise.
-
-**Checks.**
-
-- For f=constant 2 and c=constant 1, τ=1.
-
-- For f=constant 2 and c=constant 2, τ=0; strict inequality matters.
-
-- On Bool with T negation, f(false)=0,f(true)=4,c=constant 1, τ(false)=2 and τ(true)=1.
-
-*Needs:* Mathlib `birkhoffAverage`.
-
-Prove firstOrbitHit_pos_iff. τ(T,f,c,x)>0 iff ∃n≥1, A_n f(x)>c(x). ([Sarig2023](#references) Theorem 2.2,
-physical pp.45–48, finite coloring proof.)
-
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits).
-
-Prove firstOrbitHit_average. If τ(T,f,c,x)>0, A_τ(x) f(x)>c(x). ([Sarig2023](#references) Theorem 2.2,
-physical pp.45–48, finite coloring proof.)
-
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits).
-
-Prove firstOrbitHit_measurable. For measurable T,f,c, τ(T,f,c,·) is measurable. ([Sarig2023](#references)
-Theorem 2.2, physical pp.45–48, finite coloring proof.)
-
-For n≥1, {τ=n} is {A_n>c} minus the finite union of earlier crossing sets. The zero fiber is the complement of
-the countable union of crossing sets; use the countable discrete Borel structure of natural numbers.
-
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits); Mathlib `birkhoffAverage`.
 
 ### 4.2 Finite coloring and signed convergence
 
@@ -4821,8 +4729,7 @@ lower bound on each blue block; invariance fixes its threshold at g(x). Each red
 contributes g(x) through the additional term. Ignore the nonnegative terminal sum; at least N−M points are
 covered.
 
-*Needs:* §4.2 (finite coloring and signed convergence); §4.1 (pointwise averages, truncated limsups and first
-hits).
+*Needs:* §4.2 (finite coloring and signed convergence); §4.11 (truncated limsups and first hits).
 
 **Integrated upper-limsup coloring inequality**. On a probability space, let T be measure preserving, f
 measurable, nonnegative and integrable, L≥0, ε>0, and τ=τ(T,f,U_L−ε). For N≥M≥1, ∫f ≥ `∫_{τ≤M}` U_L − ε − ML/N.
@@ -4837,8 +4744,7 @@ boundary loss by ML/N.
 
 - The finite bound remains valid for L=0; take N→∞ before M→∞.
 
-*Needs:* §4.2 (finite coloring and signed convergence); §4.1 (pointwise averages, truncated limsups and first
-hits); Mathlib `MeasureTheory.integral_map`.
+*Needs:* §4.2 (finite coloring and signed convergence); §4.11 (truncated limsups and first hits); Mathlib `MeasureTheory.integral_map`.
 
 **Removal of the bad-set and coloring boundary**. With the preceding hypotheses, ∫ U_L dμ ≤ ∫ f dμ for every
 L≥0. ([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
@@ -4847,8 +4753,7 @@ For fixed M,ε let N→∞ in the integrated inequality. Since τ is finite and 
 tends to U_L and is dominated by L; apply dominated convergence as M→∞. Let ε↓0. This supplies the
 birkhoff-coloring declaration without declaring it again.
 
-*Needs:* §4.2 (finite coloring and signed convergence); §4.1 (pointwise averages, truncated limsups and first
-hits); Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
+*Needs:* §4.2 (finite coloring and signed convergence); §4.11 (truncated limsups and first hits); Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Finite integrable lower orbit limit**. For measurable nonnegative integrable f on a probability-preserving
 system, the extended liminf of A_(n+1)f is finite almost everywhere, and its finite real representative ℓ is
@@ -4885,8 +4790,7 @@ Set θ=firstOrbitHit(T,−f,−ℓ−ε); it is positive on the invariant conull
 inequality; fixed M, N→∞ removes M²/N. As M→∞, `min(f,M)1_{θ≤M}→f` almost everywhere and is bounded by the
 integrable f. The exceptional complement has measure zero and is ignored throughout.
 
-*Needs:* §4.2 (finite coloring and signed convergence); §4.1 (pointwise averages, truncated limsups and first
-hits); Mathlib `MeasureTheory.integral_map`; Mathlib
+*Needs:* §4.2 (finite coloring and signed convergence); §4.11 (truncated limsups and first hits); Mathlib `MeasureTheory.integral_map`; Mathlib
 `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Almost-everywhere convergence for nonnegative observables**. For a probability-preserving T and nonnegative
@@ -6543,6 +6447,102 @@ and restricted Lebesgue measure.
 *Needs:* §4.10 (modular homogeneous-space consumers); §4.7 (metric digit laws and logarithmic constants); §4.4 (the
 gauss map, measure, digits and invariance).
 
+### 4.11 Truncated limsups and first hits
+
+The finite real truncation of a possibly infinite Birkhoff limsup and the least positive threshold-crossing length, with their measurability and invariance, on which the colorings of §4.2 run.
+
+Define upperOrbitTruncation. For arbitrary T:Ω→Ω, real f, L≥0 and x, define U_L(T,f,x) as the real value of
+min(limsup over n of ENNReal.ofReal(A_(n+1)f(x)), ENNReal.ofReal L). A_n is native birkhoffAverage real T f n.
+The minimum is finite even before any integrability assertion. ([Sarig2023](#references) Theorem 2.2,
+physical pp.45–48, finite coloring proof.)
+
+Its basic API consists of these facts.
+
+- For L≥0 the total real value lies between 0 and L.
+- It is measurable when T and f are measurable.
+- If f≥0 pointwise, the truncation is strictly invariant under T.
+
+Take the extended-nonnegative limsup along positive averaging lengths, truncate in ENNReal, then take its real
+value.
+
+**Checks.**
+
+- For f=0 and L≥0, U_L=0.
+
+- For f=constant c≥0, U_L=constant min(c,L); in particular c=3,L=2 gives 2.
+
+- For Ω=natural, T(k)=k+1, f(k)=k and L≥0, U_L(0)=L, although the untruncated limsup is infinite.
+
+*Needs:* Mathlib `birkhoffAverage`.
+
+Prove upperOrbitTruncation_bounds. For L≥0 and all T,f,x, 0≤U_L(T,f,x)≤L. ([Sarig2023](#references)
+Theorem 2.2, physical pp.45–48, finite coloring proof.)
+
+*Needs:* §4.11 (truncated limsups and first hits).
+
+Prove upperOrbitTruncation_measurable. For measurable T and measurable real f, U_L(T,f,·) is measurable for
+every L≥0. ([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
+
+Every finite orbit average is measurable by finite sums and measurable iterates. Write the limsup as the
+countable infimum of countable suprema, then compose with minimum and ENNReal.toReal on its bounded range.
+
+*Needs:* §4.11 (truncated limsups and first hits); Mathlib `birkhoffAverage`.
+
+Prove upperOrbitTruncation_comp. If f≥0 pointwise, then U_L(T,f,Tx)=U_L(T,f,x) for all x and L≥0.
+([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
+
+One route uses A_(n+1)f(x)=f(x)/(n+1)+n/(n+1) A_n f(Tx). For nonnegative averages and finite f(x), the extended limsup is
+unchanged by the vanishing additive term and factor tending to one; handle infinite limsup by arbitrary finite
+lower thresholds. Apply finite truncation.
+
+**Checks.**
+
+- The assertion is strict pointwise invariance; no almost-everywhere replacement is passed to
+  MeasurableSpace.invariants.
+
+*Needs:* §4.11 (truncated limsups and first hits).
+
+Define firstOrbitHit. For an endomap T:Ω→Ω and real-valued f,c:Ω→real, define τ(T,f,c,x) as the least
+positive natural n with A_n f(x)>c(x), and 0 if no such n exists. It depends on no measure.
+([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
+
+Its basic API consists of these facts.
+
+- The sentinel is positive exactly when some positive averaging length crosses the threshold strictly.
+- At a positive sentinel value the corresponding average is strictly above the threshold.
+- For measurable T,f,c, the natural-valued sentinel is measurable.
+
+*Needs:* the well-ordering of positive natural lengths when the crossing set is nonempty and the zero sentinel
+otherwise.
+
+**Checks.**
+
+- For f=constant 2 and c=constant 1, τ=1.
+
+- For f=constant 2 and c=constant 2, τ=0; strict inequality matters.
+
+- On Bool with T negation, f(false)=0,f(true)=4,c=constant 1, τ(false)=2 and τ(true)=1.
+
+*Needs:* Mathlib `birkhoffAverage`.
+
+Prove firstOrbitHit_pos_iff. τ(T,f,c,x)>0 iff ∃n≥1, A_n f(x)>c(x). ([Sarig2023](#references) Theorem 2.2,
+physical pp.45–48, finite coloring proof.)
+
+*Needs:* §4.11 (truncated limsups and first hits).
+
+Prove firstOrbitHit_average. If τ(T,f,c,x)>0, A_τ(x) f(x)>c(x). ([Sarig2023](#references) Theorem 2.2,
+physical pp.45–48, finite coloring proof.)
+
+*Needs:* §4.11 (truncated limsups and first hits).
+
+Prove firstOrbitHit_measurable. For measurable T,f,c, τ(T,f,c,·) is measurable. ([Sarig2023](#references)
+Theorem 2.2, physical pp.45–48, finite coloring proof.)
+
+For n≥1, {τ=n} is {A_n>c} minus the finite union of earlier crossing sets. The zero fiber is the complement of
+the countable union of crossing sets; use the countable discrete Borel structure of natural numbers.
+
+*Needs:* §4.11 (truncated limsups and first hits); Mathlib `birkhoffAverage`.
+
 ### Examples
 
 For T=id and f≡c, all positive-length averages equal c. The upper truncation at L is
@@ -6551,7 +6551,7 @@ the orbit at zero diverges, so the canonical real limit is zero while its nonneg
 upper truncation is L. A first-hit selector with threshold c−ε for a constant c and ε>0
 returns one. A zero-valued hit selector in the greedy coloring produces red singletons:
 M=2,N=3 gives three singleton red blocks, rather than an empty blue loop. These examples
-fix the finite defaults used in §§4.1–4.3. The identity map with Dirac probability at zero
+fix the finite defaults used in §§4.1–4.3 and 4.11. The identity map with Dirac probability at zero
 is both strongly mixing and exact: every event has mass zero or one. Thus neither
 definition should impose a nonatomicity hypothesis.
 

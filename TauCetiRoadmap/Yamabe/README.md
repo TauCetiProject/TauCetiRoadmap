@@ -437,7 +437,8 @@ name: `sphereYamabeConstant_mul_le`.
   `e^(−|x|²)` on ℝ³ has quotient `12√3π≈65.30>43.82`.
 - D¹,² is not H¹: in ℝ³, `U_(1,0)` has `∇U∈L²` and `U∈L⁶` but `U∉L²`, since `U²r²→2`.
 
-*Needs:* Tau Ceti's `TauCeti.D1p0` and bubble declarations; 2.2's argument.
+*Needs:* Tau Ceti's `TauCeti.D1p0` and bubble declarations; Isoperimetry Layers 2 and 5 and
+GeometricMeasureTheory Layer 2, the rearrangement inputs of the equality-case argument.
 
 ### 2.2 Equality cases
 

@@ -3006,10 +3006,6 @@ Its API includes: T≠0; Extract C and the positive integer multiplier at each s
 - GalochkinCondition 1 (zero matrix), with q_s=1.
 - ¬ GalochkinCondition 0 M for every M.
 
-For a ℚ̄(z)-independent G-function solution of y′=Gy and nonzero T with integral polynomial T and M=TG, put P_m=T^m B_m where y^(m)/m!=B_my. The least positive integral multiplier q_s of every P_m, m≤s, satisfies q_s≤C^s for s≥1. Divide the unnormalized iterate by m! exactly once. (B08, Thm. 4.4.3, p. 20, §5.2, pp. 21-22; B08, §4.4, Def. 4.4.1, p.20, §5.2, Lem. 5.2.1, p.22.)
-
-*Needs:* §5.4; §5.2.
-
 For a nonzero G-function of minimal order n over ℚ̄(z), a polynomial equation Σpᵢg^(i)=0 over ℚ̄[z] with p_n≠0 at that order is regular or regular singular at 0: ord₀(p_n)−ord₀(pᵢ)≤n−i whenever pᵢ≠0. (B08, Thm. 5.1.2, Prop. 5.3.1, pp. 21-24.)
 
 *Needs:* §5.1.
@@ -3035,10 +3031,6 @@ Let f′=Af over ℂ(z) with functionally independent coordinates, 0<ε<1 and po
 Let n≥1 and functionally independent f∈ℂ[[z]]ⁿ solve f′=Af over ℂ(z). For 0<ε<1 there is N₀ such that N≥N₀, nonzero polynomial vector P of degrees ≤N and ord₀(ΣPᵢfᵢ)≥(n−ε)N imply det(P,(D+Aᵗ)P,…,(D+Aᵗ)^(n−1)P)≠0. (B08, §6.2, Prop. 6.2.1, pp.26–28, Thm. 6.2.6, pp.28–29.)
 
 *Needs:* §5.1.
-
-Prove `andre_eFunction_equation`, André's theorem: every E-function satisfies a nonzero equation z^m y^(m)+Σk<m z^kq_k(z)y^(k)=0 with q_k∈ℚ̄[z], deg q_k≤m−k; its only singularities are 0 and ∞. (B08, Thm. 3.4.1, p. 14, §5.4, p. 25.)
-
-*Needs:* §5.2; §5.3.
 
 At every z₀≠0, the minimal equation of an E-function has a full holomorphic solution basis. Its singularities away from 0 are therefore apparent. (B06, Thm. 2.1, p. 3.)
 
@@ -3145,7 +3137,7 @@ rational-coefficient isEFunction_div_one_sub of §5.2 and André's holomorphic
 basis theorem above; this rational division proof bounds tails and denominators
 directly. (B06, Corollary 2.2, pp.3–4.)
 
-*Needs:* §5.2 rational division; André's theorem above.
+*Needs:* §5.2 rational division; André's holomorphic basis theorem above.
 
 Prove eFunction_minimal_equation_zero: for a nonzero E-function with
 f(ξ)=0, ξ∈ℚ̄×, every holomorphic local solution of its minimal equation
@@ -3208,10 +3200,6 @@ Mathlib derivative product rule and matrix inverse identities.)
 Apply the E-function theorem to distinct algebraic exponents βᵢ: exp βᵢ are ℚ̄-linearly independent. (B08, §3.3, Thm. 3.3.2, p. 13.)
 
 *Needs:* §3.2; §3.4.
-
-Prove `galochkin_chudnovsky`, the Galochkin–Chudnovsky theorem: for rational G-functions functionally independent over ℚ̄(z) and solving a rational differential system, some C>0 makes their values at a/b ℚ-independent whenever integers a≠0,b>0 satisfy b>C|a|^(n+1). (B08, Thm. 4.4.2, p. 20.)
-
-*Needs:* §5.3.
 
 Use `KaehlerDifferential`, `exists_isTranscendenceBasis`, `ringKrullDim`, `exists_integral_inj_algHom_of_fg`; `KaehlerDifferential`: `mvPolynomialBasis`, `isLocalizedModule`, `tensorKaehlerEquivOfFormallyEtale`; `Algebra.FormallyEtale.of_isSeparable`; `Algebra.IsAlgebraic.isSeparable_of_perfectField`; `Algebra.trdeg`; `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`; `MvPolynomial`: `ringKrullDim_of_isNoetherianRing`; `Submodule.span`; `Polynomial.coeToPowerSeries.ringHom`; `NumberField.house.exists_ne_zero_int_vec_house_le`.
 
@@ -3840,6 +3828,22 @@ The conjecture on algebraic independence of logarithms asserts that every finite
 *Needs:* §3.2; §3.3; §3.8.
 
 Use `Algebra.trdeg`; `AlgebraicIndependent`; `Complex.exp`.
+
+### 5.8 Chudnovsky's theorem
+
+For a ℚ̄(z)-independent G-function solution of y′=Gy and nonzero T with integral polynomial T and M=TG, put P_m=T^m B_m where y^(m)/m!=B_my. The least positive integral multiplier q_s of every P_m, m≤s, satisfies q_s≤C^s for s≥1. Divide the unnormalized iterate by m! exactly once. (B08, Thm. 4.4.3, p. 20, §5.2, pp. 21-22; B08, §4.4, Def. 4.4.1, p.20, §5.2, Lem. 5.2.1, p.22.)
+
+*Needs:* §5.2; §5.3; §5.4.
+
+### 5.9 André's theorem and the Galochkin–Chudnovsky theorem
+
+Prove `andre_eFunction_equation`, André's theorem: every E-function satisfies a nonzero equation z^m y^(m)+Σk<m z^kq_k(z)y^(k)=0 with q_k∈ℚ̄[z], deg q_k≤m−k; its only singularities are 0 and ∞. (B08, Thm. 3.4.1, p. 14, §5.4, p. 25.)
+
+*Needs:* §5.2; §5.3; §5.8.
+
+Prove `galochkin_chudnovsky`, the Galochkin–Chudnovsky theorem: for rational G-functions functionally independent over ℚ̄(z) and solving a rational differential system, some C>0 makes their values at a/b ℚ-independent whenever integers a≠0,b>0 satisfy b>C|a|^(n+1). (B08, Thm. 4.4.2, p. 20.)
+
+*Needs:* §5.3; §5.8.
 
 ### Examples
 

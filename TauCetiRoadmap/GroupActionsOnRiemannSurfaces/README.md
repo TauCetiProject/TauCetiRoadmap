@@ -926,11 +926,9 @@ exactly when `dim F_w = dim F_v`; equality of dimensions of arbitrary spaces is 
 Prove that v is generically full iff it has no proper generic extension. The route uses
 proper discontinuity of the closed-surface mapping-class action, finiteness of stabilizers,
 the Hurwitz bound, and the local finiteness of the extra-automorphism fixed loci; a proper
-fixed submanifold has smaller dimension. Apply the equal-dimension Fuchsian-inclusion
-classification of §5.3 and the kernel-extension conditions of §5.4. This is the all-signature
-genericity theorem, including branched quotients (Bujalance–Cirre–Conder §1, pp.1537–1538;
-Ries §3). *Needs:* §§3.4, 4.2–4.3, 5.1; TeichmullerGeometry §§3.3, 5.6, 8.4;
-§§5.3–5.4 for the explicit classification consequence.
+fixed submanifold has smaller dimension. This is the all-signature genericity theorem,
+including branched quotients (Bujalance–Cirre–Conder §1, pp.1537–1538; Ries §3).
+*Needs:* §§3.4, 4.2–4.3, 5.1; TeichmullerGeometry §§3.3, 5.6, 8.4.
 
 **Checks.**
 
@@ -1078,6 +1076,13 @@ the topological action class (Ries §3; Bujalance–Cirre–Conder §1).
   member has C₁₀; the latter datum is excluded by `0<3` for dimensions.
 - For `C₂,(1;2,2)` the generic extension has index two, order four and dimension two.
 - A datum extending v by index one leaves the generic group unchanged.
+
+### 5.6 The explicit genericity criterion
+
+Derive the explicit classification consequence of §5.2's criterion: apply the
+equal-dimension Fuchsian-inclusion classification of §5.3 and the kernel-extension
+conditions of §5.4 to the proper generic extensions of §5.2 (Bujalance–Cirre–Conder §1,
+pp.1537–1538). *Needs:* §§5.2–5.4.
 
 ### Examples
 

@@ -820,12 +820,6 @@ topology, from Tau Ceti's criterion for levelwise open embeddings
 (`TauCeti.fatRealization.isOpenEmbedding_map_of_range_eq_preimage`). This open-restriction equality
 is the primary statement.
 
-Consume §4.9's good-degeneracy (NDR) lemmas for these manifold nerves, the canonical weak
-equivalence from the fat to the thin realization and the comparison with the realization of the
-diagonal of the objectwise singular complex, and apply their naturality, product and
-realization-of-diagonal laws to the fat model and its coarse restriction maps. A realization of a
-discrete nerve is not substituted for these manifold nerves.
-
 Prove realization descent for the Čech nerve of a numerable surjective submersion: from local
 sections, a subordinate locally finite partition of unity and the barycentric contraction,
 construct the weak equivalence of the augmentation and its homotopies. Apply the comparison of
@@ -839,8 +833,8 @@ contractible, by the fibration comparison constructed here. A point `x` fixed by
 equivariant contraction to `x` is a sufficient local model; it moreover identifies `G` with `Γ_x`
 and gives an equivalence with `BΓ_x`. No converse about fixed points is used.
 
-*Needs:* §1.2; §4.9 (the generic fat/thin comparison block only); Tau Ceti's fat realization,
-topological nerve and open-restriction criterion; AlgebraicTopology §4.7.
+*Needs:* §1.2; Tau Ceti's fat realization, topological nerve and open-restriction criterion;
+AlgebraicTopology §4.7.
 
 **Checks.**
 - For the unit groupoid of a manifold `M`, every string of composable arrows is a string of
@@ -1004,8 +998,8 @@ C4.3.
 included, together with the globally collared corner models of §1.6, their labelled faces and
 intersections, and the closed restrictions to unions of faces. §4.3 constructs the primary fat
 carrier and its coarse restriction maps first; this section then constructs the comparison of
-good-degeneracy (proper simplicial) spaces on the underlying nerves, and §4.3 consumes the
-resulting natural comparison maps. Three models are kept distinct: the fat realization
+good-degeneracy (proper simplicial) spaces on the underlying nerves, whose natural comparison
+maps are used by §4.10. Three models are kept distinct: the fat realization
 `B_fat(S) = BΓ` of §4.3, the thin realization `B_top(S)` and the diagonal singular CW model `BS`
 below. The later supplement on local contractibility, sheaves, forms and principal torus bundles
 (§§4.9a–4.9c) is stated for boundaryless nerve manifolds, and separately for the torus bar spaces;
@@ -1340,6 +1334,16 @@ SmoothBundlesConnections B6.1–B6.3.
 - For `m = 0`, `T` is trivial, `B_join(T)` is contractible and every classifier is constant; the averaged
   character argument is empty and the bundle is the identity of the base.
 
+### 4.10 The fat model under the fat–thin comparison
+
+Consume §4.9's good-degeneracy (NDR) lemmas for the manifold nerves of §4.3, the canonical weak
+equivalence from the fat to the thin realization and the comparison with the realization of the
+diagonal of the objectwise singular complex, and apply their naturality, product and
+realization-of-diagonal laws to the fat model `BΓ` of §4.3 and its coarse restriction maps. A
+realization of a discrete nerve is not substituted for these manifold nerves.
+
+*Needs:* §4.3; §4.9 (the generic fat/thin comparison block only).
+
 ### Examples
 
 - For `[*/K]` the four models of this layer are: `BΓ` the fat bar realization, `B_top(S)` the thin bar
@@ -1352,7 +1356,7 @@ SmoothBundlesConnections B6.1–B6.3.
 
 Layers 1–3 (§§1.2, 1.6, 2.1, 2.3, 2.4, 3.3, 3.4). §4.3 constructs the fat carrier and its coarse
 restriction maps first; the generic block of §4.9 uses that carrier and owns the fat–thin and
-diagonal comparisons for the boundaryless and collared models, which §4.3 then consumes. §§4.4–4.8
+diagonal comparisons for the boundaryless and collared models, which are used by §4.10. §§4.4–4.8
 use Layer 3's covers and §2.4's averaging for the local-to-global comparison, §4.4a and the simplicial
 characteristic-class bridge. §§4.9a–4.9c add the boundaryless topology, sheaf, nerve-form and torus
 comparisons and compare them with §§4.4–4.8 without ConvexityToric's integration. External:

@@ -870,10 +870,10 @@ as the identity. For the central lift `e_B` of a block `B` of a splitting `p`-mo
 `k` and `e` in the centre of `k[G]`, `IsDefectGroup p e P` is the definition of base §6.2 on the
 same domain: `P` is a `p`-subgroup with `Br_P(e) ≠ 0`, written as a nonzero coefficient of `e` at
 some element of `C_G(P)`, and every `p`-subgroup `Q ≥ P` with this property equals `P`. The defect
-groups of a block of `O[G]` are those of its reduction modulo `m`. *Needs:*
-Mathlib `Representation.IsIrreducible`, `Representation.character`,
-`Representation.asAlgebraHom`, `MonoidAlgebra.mapRingHom`, `MonoidAlgebra.coeff`,
-`Subgroup.centralizer`, `IsPGroup`; base §§1.3, 4.2, 6.2.
+groups of a block of `O[G]` are those of its reduction modulo `m`. *Needs:* Mathlib
+`Representation.IsIrreducible`, `Representation.character`, `Representation.asAlgebraHom`,
+`MonoidAlgebra.mapRingHom`, `MonoidAlgebra.coeff`, `Subgroup.centralizer`, `IsPGroup`;
+ModularCharactersAndBlocks §§1.3, 4.2, 6.2.
 
 - At a splitting `p`-modular system the sets `blockCharacters e_B`, over the blocks `B` of `O[G]`,
   are nonempty and partition the irreducible `K`-characters of `G` (base §4.2).
@@ -927,10 +927,11 @@ Prove:
   the preceding statement (Martínez, §§3.1–3.2, pp. 17 and 19).
 
 The base §6.2 identifies the defect groups of `B` with the Sylow `p`-subgroups of `C_G(x)`, `x` in
-a defect class. *Needs:* base §§1.1, 1.3, 2.3, 2.4, 3.1, 4.1, 4.2, 6.2; for the change of system
-also base Conventions and §§7.1, 8.2, CharacterTheory §4.5 and Mathlib's completion of a number
-field at a finite place, `IsDedekindDomain.HeightOneSpectrum.adicCompletion`, with the extension
-property `UniformSpace.Completion.extension`; CharacterTheory §4.3; Tau Ceti
+a defect class. *Needs:* ModularCharactersAndBlocks §§1.1, 1.3, 2.3, 2.4, 3.1, 4.1, 4.2, 6.2; for
+the change of system also base Conventions, ModularCharactersAndBlocks §§7.1, 8.2, CharacterTheory
+§4.5 and Mathlib's completion of a number field at a finite place,
+`IsDedekindDomain.HeightOneSpectrum.adicCompletion`, with the extension property
+`UniformSpace.Completion.extension`; CharacterTheory §4.3; Tau Ceti
 `TauCeti.Representation.centralCharacter`,
 `TauCeti.Representation.centralCharacter_classSumCenter_mul_character_one`,
 `TauCeti.Representation.isIntegral_centralCharacter_classSumCenter`, `TauCeti.classSumCenter`.
@@ -1001,7 +1002,7 @@ unit for some `χ ∈ Irr(B)` (every Brauer character of `B` is a `ℤ`-combinat
 `p`-modular system, the block given as a primitive idempotent `b` of `Z(O[G])`, `Irr(B)` as
 `blockCharacters b`, and `D` a defect group of the reduction `c` of `b` in the sense of
 `IsDefectGroup`; it follows from the statement at a place by the change of system of §6.1. *Needs:*
-§6.1; base §§2.2, 2.4, 3.1, 4.2, 6.2.
+§6.1; ModularCharactersAndBlocks §§2.2, 2.4, 3.1, 4.2, 6.2.
 
 **Checks.**
 - `S₃`, `p = 2`: `B₀` has `a = d = 1` and degrees `1, 1`; the defect-zero block has `d = 0` and
@@ -1023,11 +1024,11 @@ defect `d(χ) = a − ν(χ(1))`, both natural numbers (by §6.2 and `χ(1) ∣ 
 `Irr₀(B) = {χ ∈ Irr(B) : h(χ) = 0}` (Martínez, §3.2, p. 18; Reynolds 1963, Introduction, p. 16).
 Prove: `h` and `Irr₀(B)` do not depend on the choice of the defect group; `Irr₀(B) ≠ ∅`;
 `h(χ) = 0 ⟺ d(χ) = d ⟺ ν(χ(1)) = a − d`; `d = max_{χ ∈ Irr(B)} d(χ)`, the numerical defect of
-Martínez, §3.2, p. 18. *Needs:* §6.2, and §6.1 for the change of system; base §6.2;
-Mathlib `padicValNat`; Tau Ceti `TauCeti.Representation.finrank_dvd_card`; for the change of place
-below, base §§1.1, 4.2, 6.2, CharacterTheory §4.4 and Mathlib
-`Ideal.exists_smul_eq_of_isGaloisGroup`; for the change of level below, base §§1.1, 1.3, 2.1, 2.3,
-2.4, 4.1, 4.2, 6.1, 6.2, 7.1, 8.2.
+Martínez, §3.2, p. 18. *Needs:* §6.2, and §6.1 for the change of system; ModularCharactersAndBlocks
+§6.2; Mathlib `padicValNat`; Tau Ceti `TauCeti.Representation.finrank_dvd_card`; for the change of
+place below, ModularCharactersAndBlocks §§1.1, 4.2, 6.2, CharacterTheory §4.4 and Mathlib
+`Ideal.exists_smul_eq_of_isGaloisGroup`; for the change of level below, ModularCharactersAndBlocks
+§§1.1, 1.3, 2.1, 2.3, 2.4, 4.1, 4.2, 6.1, 6.2, 7.1, 8.2.
 
 - `h(χ) + d(χ) = d`.
 - Heights are invariant under group isomorphisms and under conjugation of characters.
@@ -1122,7 +1123,7 @@ block); a block of defect zero has
 `χ(1)_p = |G|_p` has defect zero (base §6.2); for the Brauer correspondent `b'` of `B`, `D` is a
 defect group of `b'` and `Irr₀(b') = {ψ ∈ Irr(b') : ψ(1)_p = |N_G(D) : D|_p}` (Martínez, §3.2,
 p. 18; Martínez, Theorem 2.8, p. 14, for defect zero). *Needs:* §6.3, with its change of level for
-the blocks of `N_G(D)`; base §§4.3, 6.2, 7.1.
+the blocks of `N_G(D)`; ModularCharactersAndBlocks §§4.3, 6.2, 7.1.
 
 **Checks.**
 - The Brauer correspondent, `S₃`, `p = 2`, `D = ⟨t⟩` for a transposition `t`:
@@ -1170,8 +1171,8 @@ supports of distinct classes disjoint; the first because `𝒞⁺_x = |C_G(x) : 
 lies in the ideal `Tr_{D_x}^G(k[G]^{D_x}) ∩ Z(k[G])`, and in the local algebra `Z(k[G]) e_B` the
 element `𝒞⁺_x e_B` is a unit, so `e_B` lies in that ideal and the minimality characterisation of
 base §6.2 applies; the induced statement from the first applied in `H` to a class `ℒ ⊆ 𝒞 ∩ H` with
-`λ_b(ℒ⁺) ≠ 0`, `𝒞` a defect class of `b^G`. *Needs:* §6.1; §6.3 (the change of level, for the
-blocks of `H`); base §§6.1, 6.2, 7.1.
+`λ_b(ℒ⁺) ≠ 0`, `𝒞` a defect class of `b^G`. *Needs:* §6.1; §6.3 (the change of level, for the blocks
+of `H`); ModularCharactersAndBlocks §§6.1, 6.2, 7.1.
 
 **Checks.**
 - `S₃`, `p = 2`, `B₀`: at a transposition `λ_{B₀} = 3 ≡ 1` and `D_t = ⟨t⟩` contains a conjugate of
@@ -1216,9 +1217,9 @@ submodule of `Res_N W`, and induction is left adjoint to restriction (Mathlib
 `Rep.indResAdjunction`), so `Hom_G(Ind_N^G V, W) ≅ Hom_N(V, Res_N W) ≠ 0`; base §2.1 identifies the
 Brauer character of `Ind_N^G V` with `φ^G`; for the sixth, the second and
 `λ_{b^G}(𝒞⁺) = λ_b((𝒞 ∩ N)⁺) = λ_b(𝒞⁺)` for a `G`-class `𝒞 ⊆ N`, which is the definition of `b^G`
-(base §7.1). *Needs:* §6.1; §6.3 (the change of level, for the blocks of `N`); base §§0.2, 1.3, 2.1,
-2.4, 3.1, 4.2, 7.1, 8.2; InductionRestriction Layers 2 and 5; Tau Ceti
-`TauCeti.clifford_restrict_character`,
+(base §7.1). *Needs:* §6.1; §6.3 (the change of level, for the blocks of `N`);
+ModularCharactersAndBlocks §§0.2, 1.3, 2.1, 2.4, 3.1, 4.2, 7.1, 8.2; InductionRestriction Layers 2
+and 5; Tau Ceti `TauCeti.clifford_restrict_character`,
 `TauCeti.Representation.isSemisimpleRepresentation_comp_subtype`; Mathlib `Rep.indResAdjunction`.
 
 **Checks.**
@@ -1260,8 +1261,8 @@ by `π(e_B) e_{B̄} = e_{B̄}`, the identity. For the defect groups: `e_B ∈ Tr
 §6.2), and `π` sends `Tr_D^G(a)` to `|N : N ∩ D| · Tr_{DN/N}^{G/N}(ā)`, `ā` being `DN/N`-invariant;
 `π(e_B) ≠ 0` because it contains `e_{B̄}`, so the factor `|N : N ∩ D|` is a unit, and
 `e_{B̄} = e_{B̄} π(e_B)` lies in the ideal `Tr_{DN/N}^{G/N}(k[G/N]^{DN/N})`; the minimality
-characterisation of base §6.2 in `G/N` applies. *Needs:* base §§0.2, 1.3, 4.1, 4.2, 6.1, 6.2; for
-the last bullet, §6.3 (the change of level).
+characterisation of base §6.2 in `G/N` applies. *Needs:* ModularCharactersAndBlocks §§0.2, 1.3, 4.1,
+4.2, 6.1, 6.2; for the last bullet, §6.3 (the change of level).
 
 - `B` dominates `B̄` exactly when `λ_{B̄}(π(e_B)) = 1`, and then `λ_{B̄} ∘ π = λ_B` on `Z(k[G])`
   (Martínez, remark after Proposition 8.4, p. 52).
@@ -1305,8 +1306,8 @@ with blocks as primitive idempotents of the centres of `O[N]`, `O[T]` and `O[G]`
 is a defect group of `B'`; `existsUnique_fongReynolds` says that every block of `G` covering `b`
 receives the induced characters of exactly one block of `T` covering `b`. With
 `ψ^G(1) = |G : T| ψ(1)` they give `h(ψ^G) = h(ψ)`. *Needs:* §§6.2, 6.3 (with its change of level,
-for the blocks of `T` and `N`), 7.1, 7.2; base §§0.2, 1.2, 2.1, 7.1, 8.2; Tau Ceti
-`FDRep.cliffordCorrespondence`, `Subgroup.indClassFun`.
+for the blocks of `T` and `N`), 7.1, 7.2; ModularCharactersAndBlocks §§0.2, 1.2, 2.1, 7.1, 8.2;
+Tau Ceti `FDRep.cliffordCorrespondence`, `Subgroup.indClassFun`.
 
 - `B^G` is defined for `B` covering `b`, and covers `b`.
 - The correspondence is natural for conjugation by `G`.
@@ -1334,8 +1335,9 @@ and equals `B` (Martínez, Proposition 9.3, p. 59); a block with defect group `D
 block `b` of `Q C_G(Q)`, `b^G` is the unique block covering `b` (Martínez, Corollary 9.5,
 p. 60); and Fong's theorem: for a `G`-invariant block `b` of `N` and a block `B` covering `b` of
 maximal defect among those covering `b`, with defect group `P`, `p ∤ |G : P N|` and `P ∩ N` is a
-defect group of `b` (Martínez, Proposition 9.1, p. 57, and Theorem 9.2, p. 58). *Needs:*
-§6.3 (the change of level, for the blocks of `N` and `Q C_G(Q)`); §§7.1, 7.2; base §§6.2, 7.1.
+defect group of `b` (Martínez, Proposition 9.1, p. 57, and Theorem 9.2, p. 58). *Needs:* §6.3 (the
+change of level, for the blocks of `N` and `Q C_G(Q)`); §§7.1, 7.2; ModularCharactersAndBlocks
+§§6.2, 7.1.
 
 - Regularity depends only on `λ_B`, not on blocks of `N`; as `λ_{1⊗B}` extends `λ_B`, it is the
   same before and after the change of level of §6.3.
@@ -1367,7 +1369,7 @@ the Brauer correspondent of `B` (Martínez, Theorem 8.8, p. 53); and for a block
 with defect group `P` and stabiliser `N_G(P, b)` in `N_G(P)`, `b^G` has defect group `P` exactly
 when `p ∤ |N_G(P, b) : P C_G(P)|` (Martínez, Theorem 9.6, p. 60; Sambale, Theorem 1.18, p. 17).
 *Needs:* §6.3 (the change of level, for the blocks of `P C_G(P)` and `N_G(P)`); §§7.1, 7.2, 7.4,
-7.5; base §§6.2, 7.1.
+7.5; ModularCharactersAndBlocks §§6.2, 7.1.
 
 - The blocks of `G` with defect group `P` correspond to the `N_G(P)`-orbits of blocks of
   `P C_G(P)` with defect group `P` and inertial index prime to `p`.
@@ -1400,7 +1402,7 @@ For `χ ∈ Irr(B)` and `g ∈ G` whose `p`-part lies in no defect group of `B`,
 (Martínez, Theorem 8.10, p. 54; navarro-1998, Theorem 5.9). Route: write
 `χ(u v) = Σ_φ d^u_{χφ} φ(v)` with `u` the `p`-part; a nonzero `d^u_{χφ}`, `φ ∈ IBr(b)`, makes
 `(⟨u⟩, b)` a `B`-Brauer pair by the second main theorem, contained in a maximal one whose first
-component is a defect group. *Needs:* base §§5.1, 6.3, 7.2.
+component is a defect group. *Needs:* ModularCharactersAndBlocks §§5.1, 6.3, 7.2.
 
 **Checks.**
 - `S₃`, `p = 2`, the defect-zero block: `std(t) = 0` at a transposition.
@@ -1425,7 +1427,7 @@ because `p`-regular elements centralise `P`; so `θ` is unique and `IBr(B) = {θ
 `χ(g) = d_{χθ⁰} ξ(1)⁻¹ θ(g_{p'}) ξ(g_p)` by §8.1 and the direct product `⟨g_{p'}⟩ × P`, and
 `[χ, χ] = 1` gives `d_{χθ⁰} = ξ(1)`; surjectivity because `Φ_{θ⁰} = Σ_{χ ∈ Irr(B)} ξ_χ(1) χ`
 vanishes on `P ∖ 1`, so `Σ_χ ξ_χ(1) ξ_χ` is a multiple of the regular character of `P` (Reynolds
-1963, §2, p. 20). *Needs:* §§6.3, 7.3, 8.1; base §§3.1, 4.2, 6.2, 8.1.
+1963, §2, p. 20). *Needs:* §§6.3, 7.3, 8.1; ModularCharactersAndBlocks §§3.1, 4.2, 6.2, 8.1.
 
 - The canonical character `θ` is determined by `B`.
 - `θ` regarded as a character of `G/P` has defect zero.
@@ -1540,8 +1542,8 @@ validity for every block of every finite group `G` (in a fixed universe) at ever
 Conjecture 9.9, p. 61); by the change of system of §6.1 it is equivalent to the same proposition
 for every splitting `p`-modular system of every `G`. Prove its instances: blocks of defect zero
 and blocks with a normal defect group, where `N_G(D) = G` and `b' = B`. Cited and not planned: the
-property at `p = 2` (Ruhstorfer, Theorem A). *Needs:* §§6.1 (change of system), 6.3 (with
-its change of level, for `Irr₀(b')`), 6.4 (the Brauer correspondent); base §§6.2, 7.1.
+property at `p = 2` (Ruhstorfer, Theorem A). *Needs:* §§6.1 (change of system), 6.3 (with its change
+of level, for `Irr₀(b')`), 6.4 (the Brauer correspondent); ModularCharactersAndBlocks §§6.2, 7.1.
 
 - For a given `G`, the equality holds for every block at one place over `p` exactly when it holds
   for every block at every place over `p`, by the change of place of §6.3, which carries `B`, its
