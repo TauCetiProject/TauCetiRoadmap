@@ -1,5 +1,4 @@
 # GRH: items
-<!-- tauceti-targets:v1 -->
 <!-- fingerprint-rule: 1 -->
 
 Goal: The generalized Riemann hypothesis for Dirichlet L-functions, the end theorems of the roadmap
@@ -39,8 +38,8 @@ SiegelWeilAndRallisFormulasOnUnitaryGroups Layer 7; ThetaFunctionsAndUnitsOfCMLa
 ThetaLiftChainsAndTheSeesawIdentity Layer 4; WeilRepresentationsOnBanachSpacesOfData Layer 10;
 ZeroFreeRegionsAndPrimesInShortWindows Layer 4.
 
-This list is a work list: `tauceti work --goal GRH` takes its open items whose needs are done. An
-item of a roadmap under Completed/ is listed under its own heading, which a worker skips.
+This list is not yet a work list: it carries no target-list marker, so a worker refuses it. It
+publishes what the goal contains and in what order its items depend on each other.
 
 Each item is a section of a roadmap that the roots need, directly or through other items, or a layer
 that has no sections; a need of a layer that has sections is a need of each of its sections. A layer
