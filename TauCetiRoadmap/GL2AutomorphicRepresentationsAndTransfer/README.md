@@ -984,6 +984,14 @@ specified moduli and complex conventions, point-marked `Y₁(N)` corresponds to
 `K₁^{pt}(N)`, whereas the conventional newvector level `K₁(N)` corresponds to `Y_μ(N)`.
 The q-expansion contract below uses the latter multiplicative moduli problem.
 
+**Canonical-polarization pairing contract.** Consume
+AbelianSchemesAndArithmeticModuli A3.5–A3.7's exact identity
+`e_n^A(P,λ_E^can(Q))=e_n^E(P,Q)`, with `λ_E^can=φ_{O(0)}` the positive
+principal polarization and `e_n^E` the existing equation-normalized elliptic pairing.
+There is one elliptic Weil pairing in these comparisons; neither a negative
+polarization nor an inverse PEL pairing is substituted. Its Tate realization is
+A4.1's pairing. At the standard frame `(τ/n,1/n)ᵗ` its value is ζ_n.
+
 Prove the following comparison contract.
 
 1. **Arithmetic coefficient normalization.** For every integer `n≥1`, with `n_f` the finite
