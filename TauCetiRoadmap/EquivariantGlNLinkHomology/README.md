@@ -649,10 +649,12 @@ Proposition 2.13, whose right-hand side is printed with index `n − i`).
 
 ### 7.2 Reduced, colored and sloped filtration degrees
 
-- *Reduced degrees.* For `P` with simple roots and a root `α`, define `s̃_{P,α}(K)` as
-  `1/(2(N − 1))` times the filtration degree of the one-dimensional reduced homology of §6.3
-  (Lewark–Lobb, *New quantum obstructions*, Definition 2.6), stated for `K` itself (Conventions 8),
-  and prove that it is a knot invariant (§§4.2, 6.1).
+- *Reduced degrees.* For `P` with simple roots and a root `α`, define `s̃_{P,α}(K)` as the
+  filtration degree of the one-dimensional reduced homology of §6.3 divided by `N − 1`, and prove
+  that it is a knot invariant (§§4.2, 6.1). Lewark–Lobb (*New quantum obstructions*, Definition
+  2.6) take `1/(2(N − 1))` times the degree for the mirror (Conventions 8), so that their invariant
+  is `−1/2` times this one; with this normalization the unknot has `s̃_{P,α} = 0` and the
+  right-handed trefoil `2`.
 - *Colored degrees.* For a `1`-labelled knot with every strand recolored `m ∈ {1, …, N − 1}` and
   `P` with simple roots, define Wu's invariant `s_P^{(m)}(K)` from the average of the highest and
   lowest quantum filtration degrees of the `m`-colored knot (Wu, *Generic deformations*,
