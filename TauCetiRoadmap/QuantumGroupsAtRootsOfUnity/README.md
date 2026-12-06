@@ -117,7 +117,7 @@ themselves wait for the integral form `U_A`.
 
 ## Conventions
 
-- **Datum.** `G = (X, Y, (αᵢ), (hᵢ))` is a root datum of finite type (Lusztig 1993, §2.2, restated as McGerty, Definition 2.1): a
+- **Datum.** `G = (X, Y, (αᵢ), (hᵢ))` is a root datum of finite type (Lusztig 1993, Chapter 2, restated as McGerty, Definition 2.1): a
   QuantumEnvelopingAlgebras 0.1 `CartanDatum` whose Cartan matrix, in its row convention
   `aᵢⱼ = ⟨αⱼ, hᵢ⟩`, is of finite type. `X` and `Y` are full lattices; neither is replaced by the
   root or coroot lattice, and the Cartan matrix may be decomposable. It is the root datum of the
@@ -303,7 +303,7 @@ QuantumEnvelopingAlgebras 7.1 (stated there for odd nondivisible order; imposed 
 `ℓ`). Morphisms are graded `U_k`-linear maps. Here `U_k = k ⊗_A U_A` (QuantumEnvelopingAlgebras
 3.2) for the full root datum `G`, with toral generators `K_y` and binomials `[K_y; c choose m]` for
 every `y ∈ Y` (QuantumEnvelopingAlgebras 3.1); this is Lusztig's `U` of a root datum (Lusztig 1993,
-Chapter 3, and 31.1.3 for the presentation of `U̇` over a ring, as restated in McGerty, §2).
+Chapter 3, and 31.1.3 for the presentation of `U̇` over a ring, as restated in McGerty, Lemma 2.2).
 
 - These are equivalently the finite-dimensional unital `k U̇`-modules (QuantumEnvelopingAlgebras
   5.3).
@@ -329,7 +329,7 @@ Chapter 3, and 31.1.3 for the presentation of `U̇` over a ring, as restated in 
 
 `ch M ∈ AddMonoidAlgebra ℤ X` is additive, multiplicative and `W`-invariant.
 
-- Route: Lusztig's operators `T''_(i,1)` on integrable modules (Lusztig 1993, §5.2). Their
+- Route: Lusztig's operators `T''_(i,1)` on integrable modules (Lusztig 1993, Chapter 5). Their
   divided-power formula is integral, so their invertibility, proved in `U̇_A`, specializes.
 - A primitive vector (one killed by every `Eᵢ^(n)`, `n ≥ 1`) of non-dominant weight is zero.
 
@@ -468,7 +468,8 @@ Layer 0 for weights; QuantumEnvelopingAlgebras 0.1, 2.1, 2.3, 3.1–3.3, 4.1, 5.
   the positive roots, with the root vectors of QuantumEnvelopingAlgebras 2.2, whose rank-one
   factors are `Σ_n c_n F_β^(n) ⊗ E_β^(n)` with each `c_n` a unit of `A` times
   `(q_β − q_β⁻¹)^n [n]_(q_β)!`, hence in `A` (Jantzen 1996, Chapter 8). Lusztig 1993, Chapter 4
-  proves existence but not integrality.
+  proves existence; integrality in finite type is Lusztig 1993, 24.1.6, as cited by Bao–Wang
+  2016, §1.
 - The linearity and hexagon identities hold in `U̇_A^(⊗2)` and `U̇_A^(⊗3)`, so they specialize to
   every `k`.
 
@@ -483,7 +484,7 @@ Layer 0 for weights; QuantumEnvelopingAlgebras 0.1, 2.1, 2.3, 3.1–3.3, 4.1, 5.
 - `Rep_q(G)` is `SphericalCategory`. Proof: both traces are `tr(K_(∓2ρ) ∘ f)`. They agree on
   identities by `W`-invariance, and on nilpotent endomorphisms because those commute with `K`.
 - The twist of `TauCeti.pivotalBalancedEquiv` is ribbon and acts on `Δ(λ)` by `q^((λ, λ+2ρ))`
-  (Rowell, §3, with the same balancing convention `θ_(X⊗Y) = c_(Y,X) c_(X,Y) (θ_X ⊗ θ_Y)`).
+  (Rowell, §3, with the balancing convention `θ_(X⊗Y) = c_(Y,X) c_(X,Y) (θ_X ⊗ θ_Y)` of his §2).
   Route: with Tau Ceti's `balancedOfBraidedPivotal`, `θ` is the action of `u⁻¹ g`, where
   `u = Σ S(R₂) R₁` is the Drinfeld element. Evaluate `u` on the lowest-weight vector, where only
   `Θ₀` contributes, so that `u` acts by `q^(−(λ,λ))` and `g` by `q^((λ,2ρ))`; equivalently,
@@ -662,11 +663,11 @@ products is built from Layer 2's `Θ`.
 
 In the sources, Saito's PBW theorem for non-simply-laced types (5.3) uses Kashiwara's crystal
 lattice `L(∞)`, and Lusztig 1993 proves the compatibility of the canonical basis with Weyl
-lattices (5.5) geometrically (in its Part II, the geometric realization of `f`; the alternative
-cited there is Lusztig 1991, Lemma 6.4 and Theorem 11.7). KacMoody, Part II supplies both in
-finite type, through Kashiwara's global bases together with the unitriangularity of the bar
-involution on PBW bases (its 6.3): this layer consumes its contracts (P), (G1), (G2) and (W),
-listed under Exact supplier contracts.
+lattices (5.5) geometrically (Chapter 14, the signed basis of `f`, through the geometric
+realization of `f`; see also Lusztig 1991). KacMoody, Part II supplies both in finite type,
+through Kashiwara's global bases together with the unitriangularity of the bar involution on PBW
+bases (its 6.3): this layer consumes its contracts (P), (G1), (G2) and (W), listed under Exact
+supplier contracts.
 
 ### 5.1 The bar involution and `Θ`
 
@@ -718,7 +719,7 @@ applying `ψ`.
 Both are KacMoody, Part II's contract (P) (its 6.3), Saito's theorem in all finite types. With
 the unbarred `Tᵢ` of QuantumEnvelopingAlgebras the same holds for `ℤ[v]` and `v → 0`, but not for
 `ℤ[v⁻¹]`. In simply-laced types there is also the algebraic route of Lusztig 1990 (JAMS 3),
-§§2–3, and Lusztig 1993, 42.1.5. *Needs:* 5.1, 5.2; KacMoody, Part II 6.3;
+§§2–3, and Lusztig 1993, Chapter 42 (the ADE case). *Needs:* 5.1, 5.2; KacMoody, Part II 6.3;
 QuantumEnvelopingAlgebras 2.2, 3.2.
 
 **Checks.**
@@ -747,9 +748,8 @@ For `λ ∈ X⁺` put `𝐁(λ) := {b ∈ 𝐁 : b v_λ ≠ 0}`. Then:
 - each `b v_λ` is `ψ_λ`-invariant.
 
 This is KacMoody, Part II's contract (W) (its 6.3 and 6.4), through the global basis. The
-geometric proof is Lusztig 1993, Theorem 14.3.2 and Proposition 14.4.11, with Chapters 16–19
-(in particular 19.3.3, 19.3.5 and 22.1.7). *Needs:* 5.4; KacMoody, Part II 6.3, 6.4;
-QuantumEnvelopingAlgebras 4.1.
+geometric proof is Lusztig 1993, Chapter 14 (the signed basis of `f`), with Chapters 16–19.
+*Needs:* 5.4; KacMoody, Part II 6.3, 6.4; QuantumEnvelopingAlgebras 4.1.
 
 ### Dependencies
 
@@ -774,8 +774,8 @@ finite-dimensional type-1 `U`-module `M` with a `ℚ(v)`-basis `B` such that:
 - `B ∩ M_μ` is a basis of `M_μ` for every weight `μ`;
 - the `A`-span `M_A` of `B` is stable under `U̇_A`;
 - the antilinear involution `ψ_M` of `M` fixing every `b ∈ B` satisfies `ψ_M(u m) = ψ(u) ψ_M(m)`;
-- the `ℤ[v⁻¹]`-span of `B` and the image of `B` in it modulo `v⁻¹` form a basis at `∞` of `M`
-  (KacMoody, Part II's crystal lattices).
+- the `(ℚ[[v⁻¹]] ∩ ℚ(v))`-span of `B` and the image of `B` in it modulo `v⁻¹` form a basis at `∞`
+  of `M` (KacMoody, Part II's crystal lattices).
 
 A morphism of based modules `(M, B) → (M', B')` (27.1.3) is a `U`-linear map `f` with
 `f(B) ⊆ B' ∪ {0}` such that `B ∩ ker f` is a basis of `ker f`. Target:
@@ -788,7 +788,7 @@ A morphism of based modules `(M, B) → (M', B')` (27.1.3) is a `U`-linear map `
 
 ### 6.2 Tensor products of based modules
 
-(Lusztig 1993, 27.3.1–27.3.2 and 27.3.6, modelled on 24.1.2 and 24.3.3, which treat
+(Lusztig 1993, 27.3.1–27.3.2 and 27.3.6, modelled on 24.3.3, which treats
 `^ωΛ_(λ₁) ⊗ Λ_(λ₂)`; restated, and extended beyond finite type when one factor is `V(λ)`, as
 Bao–Wang 2016, Theorem 2.7 and the paragraph before Theorem 2.9.)
 For based modules `(M, B)` and `(M', B')`:
@@ -841,7 +841,8 @@ Let `R` be a commutative `A`-algebra, for instance a field `k` with `v ↦ q` fo
 - For `R = k` and `M = V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` (6.2), `R ⊗_A V_A(λ_j) = Δ(λ_j)` (1.3), so
   `Δ(λ₁) ⊗ ⋯ ⊗ Δ(λ_r)` has a Weyl filtration whose multiplicities are the generic ones. For
   `r = 2` they are the `N_(λμ)^ν` of 3.3: this is Layer 4's target in all types (Paradowski 1994,
-  Theorem 3.3; Kaneda 1998, Corollary 1.9). Dually, by 1.4, `∇(λ) ⊗ ∇(μ)` has a dual Weyl
+  Theorem 3.3; Kaneda 1998, Corollary 1.9; as cited by Andersen–Stroppel–Tubbenhauer,
+  supplementary notes, Claim 3.10.1). Dually, by 1.4, `∇(λ) ⊗ ∇(μ)` has a dual Weyl
   filtration.
 - For `R = ℤ` with `v ↦ 1`, `R ⊗_A V_A(λ)` is the Weyl lattice of the split group over `ℤ`
   (QuantumEnvelopingAlgebras 4.2), and the filtration of `V_ℤ(λ) ⊗_ℤ V_ℤ(μ)` by `ℤ`-direct summands
@@ -919,7 +920,7 @@ For `λ, μ ∈ X`, `μ` is strongly linked to `λ`, written `μ ↑ λ`, if the
 - Sources, with these hypotheses: for `q² ≠ 1` and `k` of any characteristic, Andersen 2003,
   Theorems 3.1 and 3.13 (strong linkage) and Theorem 4.3 and Corollary 4.4 (linkage), restated
   with these locators and hypotheses as the strong linkage theorem of Hodge–Karuppuchamy–Scott,
-  §2.5. Andersen's group, generated by the `s_(β, nℓ_β)` with `ℓ = ord(q²)` and
+  §2.5, Theorem 3. Andersen's group, generated by the `s_(β, nℓ_β)` with `ℓ = ord(q²)` and
   `ℓ_β = ℓ/gcd(ℓ, d_β)`, is the `W_ℓ` of 0.2 (Hodge–Karuppuchamy–Scott, §2.4.3); for even
   `ord(q)` see also Andersen–Stroppel–Tubbenhauer, Assumption 2.1, which refers the even case to
   Andersen 2003. For `q = 1` in characteristic `p` this is Jantzen 1987, Part II, 6.13 (strong
@@ -1175,8 +1176,8 @@ and `T(n)` is the tilting module of `SL₂` of highest weight `nω`.
   this is also 9.5. At `q = ±1` in characteristic `p` (so
   `ℓ = p`, `d_n = (±1)ⁿ(n+1)`) this is the Verlinde category `Ver_p`, by the rule
   `T(m) ⊗ Δ(1) = T(m−1) ⊕ T(m+1)` for `m < p − 2` and `T(p−3)` for `m = p − 2` modulo negligibles
-  (Andersen 2017, §4.8, Proposition on `T(m) ⊗ V`, and its Corollary comparing with the quantum
-  case).
+  (Andersen 2017, §4.8, Proposition 4.13 for `T(m) ⊗ V`, and Corollary 4.14 comparing with the
+  quantum case).
 - For `ℓ = ∞`, including `q = ±1` in characteristic `0`, `Rep_q(SL₂)` is semisimple with simple
   objects `Δ(n)`, `n ≥ 0`, and the Clebsch–Gordan rule
   `Δ(a) ⊗ Δ(b) ≅ ⊕_(c = |a−b|, |a−b|+2, …, a+b) Δ(c)` (3.3).
@@ -1278,7 +1279,7 @@ Layers 0–4 and 7–9, with 1.7; TemperleyLieb Layers 3 and 7; ReductiveGroups 
 
 ## Scope and ownership
 
-- **Root datum.** Every root datum of finite type (Lusztig 1993, §2.2), that is, every
+- **Root datum.** Every root datum of finite type (Lusztig 1993, Chapter 2), that is, every
   QuantumEnvelopingAlgebras 0.1 datum with a finite-type Cartan matrix: the root datum of any split
   connected reductive group, semisimple or not, simply connected, adjoint or intermediate, and
   with decomposable Cartan matrix. QuantumEnvelopingAlgebras builds `U`, `U_A`, `U̇_A`, `V_A(λ)`
@@ -1492,8 +1493,9 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 
 ## References
 
-- G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993. The
-  Chapter 27 locators of Layer 6 are as restated by Bao–Wang 2016, Bao–Song and Lan.
+- G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993.
+  Numbered locators are as restated by McGerty (31.1.3), Bao–Wang 2016 (4.1.2, 24.1.6, 24.3.3 and
+  Chapter 27), Bao–Song and Lan (Chapter 27).
 - G. Lusztig, *Canonical bases arising from quantized enveloping algebras*, J. Amer. Math. Soc. 3
   (1990), 447–498.
 - G. Lusztig, *Quivers, perverse sheaves, and quantized enveloping algebras*, J. Amer. Math. Soc. 4
@@ -1503,8 +1505,8 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
   (1991), 1–59.
 - H. H. Andersen, *Tensor products of quantized tilting modules*, Comm. Math. Phys. 149 (1992),
   149–159.
-- H. H. Andersen, *Simple modules for Temperley–Lieb algebras and related algebras*,
-  arXiv:1709.00248 (2017).
+- H. H. Andersen, *Simple modules for Temperley–Lieb algebras and related algebras*, J. Algebra
+  520 (2019), 276–308, arXiv:1709.00248. Numbering as in the arXiv source.
 - J. W. Barrett, B. W. Westbury, *Spherical categories*, Adv. Math. 143 (1999), 357–375.
 - C. M. Ringel, *The category of modules with good filtrations over a quasi-hereditary algebra has
   almost split sequences*, Math. Z. 208 (1991), 209–223.
