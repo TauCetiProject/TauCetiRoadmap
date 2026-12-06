@@ -560,10 +560,11 @@ A cusp is the typed value `cusp`, not an untyped infinity (Beardon, Chapters 9�
 
 ### Dependencies
 
-Layer 0 (the action, its isometries, proper discontinuity and the free locus). Layer 3's cusp points,
-cusp data and meridians for the cusp statements of §§2.2, 2.5 and 2.6, which use no polygon (see How
-to read the build). Tau Ceti: the Poincaré metric, the half-space model, Riemannian isometries and
-distance, polygons, side pairings, Poincaré's theorem, Dirichlet domains and triangle groups.
+Layer 0 (the action, its isometries, proper discontinuity and the free locus). The cusp points of
+§3.1, the cusp data of §3.2 and the meridians of the q-coordinate of §3.4 (Convention 6) for the
+cusp statements of §§2.2, 2.5 and 2.6, which use no polygon (see How to read the build). Tau Ceti:
+the Poincaré metric, the half-space model, Riemannian isometries and distance, polygons, side
+pairings, Poincaré's theorem, Dirichlet domains and triangle groups.
 Mathlib: `IsRiemannianManifold`, `MeasureTheory.covolume`, `ProperSpace ℍ`.
 
 ## Layer 3: cusps and q-coordinates

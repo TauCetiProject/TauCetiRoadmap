@@ -121,7 +121,9 @@ Prove senTowerEstimates for every infinitely ramified Galois extension `L_∞/F`
 
 *Source:* Serre, Local Fields, III §3, Proposition 7 (trace ideals); Brinon–Conrad §13.1, Lemmas 13.1.6 and 13.1.8, Proposition 13.1.9 and Lemma 13.1.10, pp. 201–205; §14.1, Lemma 14.1.4, p. 238. The trace-dual formula gives the rounded exponent, and the different estimates make its rounding error tend to zero in the tower.
 
-*Needs:* LocalFieldsRamification Layer 3 (different, finite ramification groups, Herbrand theory and Hasse–Arf for local fields) and RamificationOfCompleteDiscretelyValuedFields §4a.1 (the absolute upper filtration, as recorded in §0.3); ClassFieldTheory Layer 7 (unit-filtration reciprocity, as recorded above); Mathlib field trace, fractional ideals and discrete valuations. Both periodTraceIdeal and senTowerEstimates consume these inputs on their applicable domains. The general-base geometric reciprocity input belongs to §2 senUpperBreaks.
+The general-base geometric reciprocity input belongs to §2 senUpperBreaks, not to this section.
+
+*Needs:* LocalFieldsRamification Layer 3 (different, finite ramification groups, Herbrand theory and Hasse–Arf for local fields) and RamificationOfCompleteDiscretelyValuedFields §4a.1 (the absolute upper filtration, as recorded in §0.3); ClassFieldTheory Layer 7 (unit-filtration reciprocity, as recorded above); Mathlib field trace, fractional ideals and discrete valuations. Both periodTraceIdeal and senTowerEstimates consume these inputs on their applicable domains.
 
 **Checks.**
 

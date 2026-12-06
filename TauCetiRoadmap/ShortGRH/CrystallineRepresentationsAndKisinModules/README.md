@@ -648,9 +648,10 @@ whose classes lie in the Bloch–Kato group `H¹_f(K, V)` (7.5). The same holds 
 (7.2 (d)), as every potentially crystalline action on a finite free `ℤ_p`-module does (7.2 (e)), and for coefficients
 in `ℚ̄_p` (7.2 (f), 7.3 (c), 7.4 (e)).
 
-*Needs:* 1.5; PadicPeriodRings §§4.2–4.3 (the invariant functor and canonical crystalline predicate).
 The equivalence with the auxiliary criterion is a theorem of §7.2, not a definition or a prerequisite of the
 auxiliary development in Layers 3–6.
+
+*Needs:* 1.5; PadicPeriodRings §§4.2–4.3 (the invariant functor and canonical crystalline predicate).
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.tensorAction`, `New.Period.fixedPeriods`,
 `New.Period.IsAdmissible`, `New.Period.IsCrystalline`, `New.Period.IsPotentiallyCrystalline`, `New.Period.Dpcris`,
