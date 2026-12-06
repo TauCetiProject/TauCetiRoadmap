@@ -53,8 +53,8 @@ LATTICES_NEW = "# Roadmap: integral quadratic forms\n\n## Layer 1: finite quadra
                "### 1.1 Finite quadratic forms\n\n### 1.2 Signature mod 8\n\n*Needs:* 1.1; Alpha §1.2.\n"
 
 
-def goal(*roots: tuple[str, list[str] | None], exclude=(), description="A goal.", owner="someone") -> str:
-    out = [f'description = "{description}"', f'owner = "{owner}"']
+def goal(*roots: tuple[str, list[str] | None], exclude=(), description="A goal.") -> str:
+    out = [f'description = "{description}"']
     if exclude:
         out.append("exclude = [" + ", ".join(f'{{ roadmap = "{r}", layer = "{lay}" }}' for r, lay in exclude) + "]")
     for roadmap, sections in roots:
@@ -131,15 +131,15 @@ class GenGoalsTest(unittest.TestCase):
 
     def test_goal_files_that_do_not_resolve(self) -> None:
         cases = {
-            "NoOwner": ('description = "d"\n[[root]]\nroadmap = "Alpha"\n', "`owner` must be a non-empty string"),
+            "Owner": ('owner = "o"\n' + goal(("Alpha", None)), "unknown key owner"),
             "Extra": ('weight = 3\n' + goal(("Alpha", None)), "unknown key weight"),
             "RootKey": (goal(("Alpha", None)) + 'weight = 3\n', "a `[[root]]` has a string `roadmap`"),
-            "NoRoot": ('description = "d"\nowner = "o"\n', "at least one `[[root]]`"),
+            "NoRoot": ('description = "d"\n', "at least one `[[root]]`"),
             "EmptySections": (goal(("Alpha", [])), "must be a non-empty list"),
             "Unknown": (goal(("Omega", None)), "'Omega' names no roadmap"),
             "Section": (goal(("Alpha", ["7.7"])), "defines no section or layer '7.7'"),
             "Layer": (goal(("Alpha", None), exclude=[("Alpha", "4")]), "has no heading `Layer 4`"),
-            "BadExclude": ('description = "d"\nowner = "o"\nexclude = ["Alpha"]\n[[root]]\nroadmap = "Alpha"\n',
+            "BadExclude": ('description = "d"\nexclude = ["Alpha"]\n[[root]]\nroadmap = "Alpha"\n',
                            "`exclude` must be a list"),
         }
         root = self.tree("bad", SUPPLIERS, goals={k: v for k, (v, _) in cases.items()})
