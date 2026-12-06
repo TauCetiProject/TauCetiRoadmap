@@ -1,8 +1,6 @@
 module
 
-public import Mathlib.Geometry.Manifold.Instances.Sphere
-public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib
 public import TauCeti.Geometry.Diffeomorphism.Smale
 public import TauCeti.Geometry.Diffeomorphism.Disc
 public import TauCeti.Geometry.Diffeomorphism.Cerf
