@@ -2724,6 +2724,22 @@ Verify compatibility with the universal elliptic family/level interpretation thr
 
 This uses [8.9 Canonical reciprocity for full elliptic level](#89-canonical-reciprocity-for-full-elliptic-level); [4.12 Uniqueness of canonical models](#412-uniqueness-of-canonical-models); [8.8 Abelian-type tower from Layer 6](#88-abelian-type-tower-from-layer-6); [AdelicAlgebraicGroups, §5.2, GL₂ over ℚ and principal levels](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing), with the exact supplier contracts above.
 
+**Canonical-polarization pairing contract.** Consume
+AbelianSchemesAndArithmeticModuli A3.5–A3.7's exact identity
+`e_n^A(P,λ_E^can(Q))=e_n^E(P,Q)`, with `λ_E^can=φ_{O(0)}` the positive
+principal polarization and `e_n^E` the existing equation-normalized elliptic pairing.
+There is one elliptic Weil pairing in these comparisons; neither a negative
+polarization nor an inverse PEL pairing is substituted. Its Tate realization is
+A4.1's pairing. At the standard frame `(τ/n,1/n)ᵗ` its value is ζ_n.
+
+Use PELModuli M5.3's genus-one comparison with the same reference pairing,
+frame and multiplier: its fibre `ν_n(1)=ζ` is `Y(n,ζ)`, not an inverse-root fibre.
+This consumes M5.3's moduli and direct elliptic-family comparison, constructed
+from its integral definition and M2.8–M2.9, not the canonical-model assertions
+of PELModuli M4.3 or the Siegel-uniformization comparison of M3.9. The canonical
+reciprocity verification remains §§8.9–8.10 here. Thus the two canonical-model
+proofs are not used as prerequisites for each other.
+
 ### 8.11 Determinant is the Weil-pairing morphism
 
 Prove `GL2Modular.det_eq_weil_pairing` as follows. Let `ν = det: GL₂ → G_m, T = G_m, Y = ℝˣ/ℝ_{>0} ≅ {±1}` (Milne `(34): T(ℝ)^† = ℝ_{>0}, T(ℚ)^† = ℚ_{>0}`) and `μ = det∘μ_x`. Under `GL2Modular.full_level_iso`, the `ℚ`-morphism of §8.7, `Sh_{K(N)}(GL₂,H±) → Sh_{det K(N)}(G_m,{±1})`, is identified over `ℚ` with the ModularCurves determinant `det_N: Y_full(N)_Q → μ_N^prim, (E,P,Q) → e_N(P,Q)`. Here `det K(N) = ker(ℤ̂^× → (ℤ/N)^×), Sh_{det K(N)}(G_m,{±1}) ≅ (ℤ/N)^×` with Galois acting through the cyclotomic character, and its canonical `ℚ`-model is `μ_N^prim = Spec ℚ[z]/Φ_N(z)`, not the constant disjoint union of `φ(N) Q`-points. The strict one-point torus datum `(G_m,{det∘h})` of Section P.4 is not the target: at this level its Shimura set is `(ℤ/N)^×/{±1}`, with model the spectrum of the real subfield of `ℚ(ζ_N)`.
