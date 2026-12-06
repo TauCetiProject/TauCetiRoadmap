@@ -564,13 +564,43 @@ Layers 1–3; Mathlib `UniformFun`, `IsometryEquiv`; Tau Ceti `TauCeti.IsGeodesi
   spaces, proves it complete and extends isometric group actions to it; `GromovHyperbolic.lean`
   defines `Metric.IsGromovHyperbolicWith` in the Gromov-product form, whose four-point form
   (`Metric.isGromovHyperbolicWith_iff_four_point`) is `IsFourPointHyperbolic` here with constant
-  `2δ`. PaperLib does not prove that injective spaces or absolute retracts are hyperconvex,
-  geodesics, contractibility, the fixed-point theorem, minimality or uniqueness of the hull, or
-  hyperbolicity of the hull ((2) ⇒ (1) and (3) ⇒ (1) of 2.2, the "only if" half of 2.3, 3.1, 3.2,
-  4.3, 4.4 and 4.5 here). Its `PaperLib/Topology/MetricSpace/QuasiMetric/HyperconvexHull.lean` and
-  the formalisation of Fujii's arXiv:2005.05311 in `google-deepmind/formal-papers-2020` treat
-  `q`-hyperconvexity and injectivity of quasi-metric spaces, a different notion (`ℝ` with `|x − y|`
-  is not injective there).
+  `2δ`. `FiniteSubset.lean` defines absolute `C`-Lipschitz retracts among metric spaces of one
+  universe (`Metric.IsAbsoluteLipschitzRetract`) and proves `ℝ` and `ℓ^∞(Γ, ℝ)` absolute
+  `1`-Lipschitz retracts (`Metric.isAbsoluteLipschitzRetract_one_real`,
+  `Metric.isAbsoluteLipschitzRetract_one_lp_infty`), without relating the notion to
+  hyperconvexity. PaperLib does not prove that injective spaces or absolute retracts are
+  hyperconvex, geodesics, contractibility, the fixed-point theorem, minimality or uniqueness of the
+  hull, or hyperbolicity of the hull ((2) ⇒ (1) of 2.2, the "only if" half of 2.3, 3.1, 3.2, 4.3,
+  4.4 and 4.5 here). Its `PaperLib/Topology/MetricSpace/QuasiMetric/HyperconvexHull.lean` treats
+  `q`-hyperconvexity of quasi-metric spaces, a different notion.
+- *Prior formalization, other formal-papers repositories.* These are not dependencies of Tau Ceti;
+  where they prove a target in another shape, the statement remains a target here.
+  [google-deepmind/formal-papers-2020](https://github.com/google-deepmind/formal-papers-2020)
+  (commit `25d19ce0e`, Apache-2.0), formalising Fujii's arXiv:2005.05311, proves in
+  `arxiv/2005.05311/Papers/arxiv_2005_05311/Hyperconvex.lean` the Aronszajn–Panitchpakdi theorem
+  for metric spaces, `thm_AP : Metric.IsHyperconvex E ↔ IsMetricInjective E`, where injectivity
+  asks for `1`-Lipschitz extensions along isometric embeddings between metric spaces of the
+  universe of `E`; this is (1) ⇔ (2) of 2.2 for a metric space `Y` and metric test spaces of its
+  universe, while 2.2 here is for pseudometric `Y`, maps on subsets of pseudometric spaces of
+  universe `max u v`, and includes (3). The same file proves the Euclidean plane not hyperconvex
+  (`not_isHyperconvex_euclideanPlane`; the Check of 2.1). Its `InjectiveEnvelope.lean` proves
+  that injective envelopes for a class of embeddings in an abstract category are unique up to
+  isomorphism (`inj_hull_uniqueness`), not instantiated for metric spaces and without uniqueness
+  of the isomorphism (compare 4.4), and its `IsbellConvexity.lean` proves injectivity equivalent
+  to `q`-hyperconvexity for `T₀` quasi-metric spaces (`thm_KKO`), a different notion (`ℝ` with
+  `|x − y|` is not injective there). `google-deepmind/formal-papers-2023` (commit `757f8f128`),
+  formalising arXiv:2306.14303, proves in `NormalStructureApplications.lean` that every self-map
+  of `Metric.IsbellHull X`, for a compact metric space `X`, whose iterates are uniformly
+  `k`-Lipschitz along orbits with `k < √2` has a fixed point
+  (`fixedPt_isbellHull_of_lt_sqrt_two`); `1`-Lipschitz maps are such maps, so this is 3.2 for
+  tight spans of compact metric spaces, while 3.2 is for every bounded hyperconvex metric space.
+  `google-deepmind/formal-papers-2025` (commit `b815034cd`), formalising arXiv:2510.27491, proves
+  in `GromovHyperbolic.lean` that the tight span of the five-cycle is geodesic and
+  `½`-hyperbolic in that file's convention (`instIsGeodesicSpaceTightSpanC5`, `isDeltaHyperbolic_tightSpanC5`), single
+  instances of 3.1 and 4.5. `google-deepmind/formal-papers-2019` (commit `cfe79bb28`),
+  formalising arXiv:1909.07620, builds Isbell hulls of quantale-valued matrices and characterises
+  the directed tight span of a Lawvere metric space by minimal pairs of functions
+  (`IsbellHull.mem_directedTightSpan_iff`), an asymmetric construction not treated here.
 - *Prior formalization, atlas-lean.* The repository `facebookresearch/atlas-lean` (commit
   `f99a5a5dc`; its licence file restricts use for machine-learning development) defines
   `Metric.IsDeltaHyperbolic` in `MathlibExt/Topology/MetricSpace/GromovHyperbolic.lean`,
