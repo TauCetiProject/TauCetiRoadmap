@@ -1104,8 +1104,8 @@ theorem firstMainTheorem_gammaOne (N : ℕ) [NeZero N] :
 /-- KM 7.6.1 for `[Γ(pⁿ)]` (Layer 8.9): let a finite group `H` act on the pinned problem
 `ModuliProblem.gamma (Spec ℤ) (p ^ n)` through an injective homomorphism `φ` to `GL₂(ℤ/pⁿℤ)` and
 the pinned right action `ModuliProblem.gammaAction`, and let the image of `φ` either lie in the
-semi-Borel subgroup `{[[1,b],[0,d]]}`, the stabiliser of the first basis vector in the row-vector
-convention `(P,Q)g = (aP + cQ, bP + dQ)`, or be a product subgroup `H₁ × H₂` of the diagonal
+semi-Borel subgroup `{[[1,b],[0,d]]}`, the stabiliser of the second basis vector in the
+adjugate right-action convention `(P,Q)ᵗ·g = (dP−bQ,−cP+aQ)ᵗ` of README Convention 5, or be a product subgroup `H₁ × H₂` of the diagonal
 matrices. Then every Katz–Mazur quotient of `[Γ(pⁿ)]` by `H`, formed on the Drinfeld-basis data
 `gammaRelRepData`, is finite flat of constant positive rank over `Ell/ℤ` and regular of dimension
 two, and the projection from `[Γ(pⁿ)]` to it is finite flat of degree `|H|`. -/

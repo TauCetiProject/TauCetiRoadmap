@@ -192,22 +192,37 @@ docstring names the headline theorems that are not statable at the pins and what
    used over arbitrary bases. Naive pointwise structures are separate definitions and are compared
    with Drinfeld structures only when `N` is invertible on the base (KM 1.4.4 and §3.7).
 
-5. **Full level and actions.** Ordered bases are written as row vectors. For
+5. **Full level and actions.** Write an ordered basis as the column `F=(P,Q)ᵗ`.
+   Classical matrices act on the left by `gF=(aP+bQ,cP+dQ)ᵗ`. The finite-level right
+   action corresponding to adelic right translation is instead
 
    ```text
-   g = [[a,b],[c,d]] ∈ GL₂(ℤ/Nℤ),
+   F·g = adj(g)F = det(g)g⁻¹F = (dP−bQ, −cP+aQ)ᵗ,
+   g = [[a,b],[c,d]] ∈ GL₂(ℤ/Nℤ).
    ```
 
-   the right action is
+   Prove `adj(gh)=adj(h)adj(g)`, so `(F·g)·h=F·(gh)`, and
+   `det(adj(g))=det(g)`. Both the classical left action and the adelic right action
+   raise `e_N(P,Q)` to `det(g)`. On `SL₂` the latter is left multiplication by `g⁻¹`;
+   on `GL₂`, inversion alone has the wrong determinant law.
+   The standard complex frame is `F_τ=(τ/N,1/N)ᵗ`, of pairing `ζ_N=exp(2πi/N)`.
+   Left `γ∈SL₂(ℤ)` has period `γτ` and fibre map `z↦z/(cτ+d)`;
+   right `γ` has period `γ⁻¹τ` and fibre map `z↦z/(a−cτ)`.
+   The point projection retains `Q`, the cyclic projection retains `⟨Q⟩`, and the
+   multiplicative projection inverts `⟨Q⟩→μ_N`, `R↦e_N(P,R)`. Thus `α(e_N(P,Q))=Q`.
+   Their right stabilizers are respectively `a=1,c=0`, `c=0`, and `c=0,d=1`.
 
-   ```text
-   (P,Q)g = (aP + cQ, bP + dQ).
-   ```
+   Adopt these conventions in the existing `gammaAction`, `gammaNaiveAction`, their
+   coordinate lemmas, and the full-to-point maps `gammaNaiveToGammaOneNaive` and their
+   Drinfeld counterparts: refactor the actions to the displayed adjugate formula and
+   the projections to the second generator, updating their uses and proofs together.
+   Existing row-action formulas and first-generator projections require this refactor;
+   they are not evidence that the new convention is already implemented. Reuse the
+   existing carriers and names, without retaining competing actions or comparison shims.
 
-   The full ordered-basis scheme is denoted `Y_full(N)`. Its Weil-pairing determinant takes values
-   in `μ_N^prim`. For a chosen primitive root `ζ`, the corresponding fibre is denoted
-   `Y(N, ζ)`. Statements about connectedness or irreducibility would concern this fixed-pairing
-   fibre, not `Y_full(N)`.
+   The full ordered-basis scheme is `Y_full(N)`, with Weil-pairing determinant in
+   `μ_N^prim`; its fibre over a chosen primitive root `ζ` is `Y(N,ζ)`.
+   Connectedness and irreducibility refer to the fixed-pairing fibre.
 
 6. **Bases.** The integral level problems are defined over `ℤ`. The ring `ℤ[1/N]` is introduced
    only for naive level structures, étaleness, and the affine fine modular curves. A chosen
@@ -1926,7 +1941,7 @@ every residue field of `B` they are étale, finite and surjective over `Ell/B`
 (`hasProperty_etale_…`, `hasProperty_isFinite_…`, `hasProperty_surjective_…`; Loeffler,
 Proposition 3.8.2, states relative representability and étaleness of these two problems over
 `Ell/ℤ[1/N]`, and finiteness and surjectivity are the pinned theorems). `GL₂(ℤ/Nℤ)` acts on the right on `gammaNaive B N` in
-the row-vector convention of Convention 5 (`gammaNaiveAction`), freely over nonempty bases
+the adjugate right-action convention after Convention 5’s API refactor (`gammaNaiveAction`), freely over nonempty bases
 (`eq_one_of_gammaNaiveAction_hom_app_eq_self`).
 
 Owned here is the third problem. Over `ℤ[1/N]`, define a **naive `[Γ₀(N)]`-structure** as a finite
@@ -2610,12 +2625,16 @@ u₁(τ) = (ℂ/(ℤ+τℤ), 1/N),
 u_μ(τ) = (ℂ/(ℤ+τℤ), α_τ),     α_τ(exp(2πi/N)) = 1/N,
 ```
 
-Use the standard full-level frame `(P,Q)=(1/N,−τ/N)` on `E_τ`, with
-`e_N(P,Q)=exp(2πi/N)`. The point projection retains `P`; the multiplicative projection
-is the inverse of `⟨P⟩→μ_N`, `R↦e_N(R,Q)`, followed by inclusion in `E_τ[N]`.
+Use the standard full-level column frame `(P,Q)ᵗ=(τ/N,1/N)ᵗ` on `E_τ`, with
+`e_N(P,Q)=exp(2πi/N)`. Classical matrices act on the left and adelic matrices on the
+right by adjugation, as in Convention 5. The point projection retains `Q`; the multiplicative
+projection is the inverse of `⟨Q⟩→μ_N`, `R↦e_N(P,R)`, followed by inclusion in `E_τ[N]`.
 Both give the displayed standard marking at the same `τ`, on the same elliptic curve
 and with the same differential. Both cyclic projections retain `⟨1/N⟩`. These
-same-curve forgetful maps require no period-coordinate change or isogeny.
+same-curve forgetful maps require no period-coordinate change or isogeny. Under
+`t=exp(2πiz)`, this full frame is `(q^(1/N),ζ_N)ᵗ` on the Tate curve, with pairing
+`ζ_N`. Inverting `R↦e_N(P,R)` gives the canonical inclusion `μ_N↪Tate(q)`,
+and its differential is `dt/t=2πi dz`.
 
 Separately, the quotient-isogeny map corresponds to `τ ↦ −1/(Nτ)`:
 `W_N ∘ u₁ = u_μ ∘ w_N`, not `W_N ∘ u₁ = u_μ`. The analytic comparison proving this formula
@@ -2663,7 +2682,7 @@ representability over `ℤ[1/N]`.
 Define `μ_N^prim` by the cyclotomic polynomial `Φ_N`, and prove that over `ℤ[1/N]` it is the
 open-and-closed exact-order-`N` locus in `μ_N`, finite étale of rank `φ(N)`. Construct:
 
-- the right `GL₂(ℤ/Nℤ)`-action using the row-vector convention;
+- the adjugate right `GL₂(ℤ/Nℤ)`-action of Convention 5;
 - the determinant map
 
   ```text
@@ -2702,11 +2721,11 @@ components. No connectedness or irreducibility theorem is asserted.
   the representing scheme is empty and every clause of the statement holds vacuously.
 - `𝔸²_B ⟶ B` is affine and smooth and is not a relative curve: the clause on the relative
   dimension is what a statement with `Smooth` alone would lose.
-- For `g = [[0,1],[1,0]]`, `(P, Q)g = (Q, P)` and `det g = −1`, and the formula gives
-  `e_N(Q, P) = e_N(P, Q)⁻¹`, as alternation requires; for `g = [[a,0],[0,1]]` it gives
-  `e_N(aP, Q) = e_N(P, Q)^a`. A left action `(P, Q) ↦ (aP + bQ, cP + dQ)` would have the same
-  determinant law but would compose in the opposite order: `(PQ·g)·h = PQ·(gh)` holds for the row
-  action and fails for it when `g` and `h` do not commute.
+- Left multiplication by `[[0,1],[1,0]]` exchanges P and Q and inverts the pairing.
+  The right action of that matrix gives `(-Q,-P)`, also of inverse pairing.
+  Right `diag(a,1)` gives `(P,aQ)` and pairing `e_N(P,Q)^a`.
+  Check composition using adjugation; ordinary left multiplication is a left action,
+  and must not be substituted as the right action.
 
 *Needs:* for the representability of `Y_full(N)`, §§3.2, 3.3 and 3.5 with Tau Ceti
 `ModuliProblem.gammaNaive`, `isRigid_gammaNaive`, `gammaNaiveRelRepData` and its
@@ -2942,17 +2961,17 @@ that stack.
 
 ### 6.2 The standard quotient problems after inverting `N`
 
-State the seven identifications of KM 7.4.2, with the row-vector convention fixed above, and prove
+State the seven identifications of KM 7.4.2, with the adjugate right-action convention fixed above, and prove
 each of them after inverting `N`, where `[Γ₀(N)]` is the naive problem of Layer 3.2 and the other
 problems are identified with their naive forms by Layer 4.3.
 
 1. For `d∣N`, the map `(P,Q)↦((N/d)P,(N/d)Q)` identifies `[Γ(d)]` with `[Γ(N)]` modulo
    the subgroup congruent to the identity modulo `d`.
-2. The map `(P,Q)↦(P,Q mod P)` identifies balanced `[Γ₁(N)]` with the quotient by
+2. The map `(P,Q)↦(Q,P mod Q)` identifies balanced `[Γ₁(N)]` with the quotient by
    `{[[1,b],[0,1]]}`.
-3. The map `(P,Q)↦P` identifies `[Γ₁(N)]` with the quotient by
+3. The map `(P,Q)↦Q` identifies `[Γ₁(N)]` with the quotient by
    `{[[1,b],[0,d]] : d∈(ℤ/Nℤ)ˣ}`.
-4. The map `(P,Q)↦⟨P⟩` identifies `[Γ₀(N)]` with the quotient by the upper triangular Borel.
+4. The map `(P,Q)↦⟨Q⟩` identifies `[Γ₀(N)]` with the quotient by the upper triangular Borel.
 5. Forgetting the dual generator identifies `[Γ₁(N)]` as the quotient of balanced
    `[Γ₁(N)]` by `1×(ℤ/Nℤ)ˣ`.
 6. Forgetting both generators but retaining the kernel identifies `[Γ₀(N)]` as the quotient
@@ -2962,7 +2981,11 @@ problems are identified with their naive forms by Layer 4.3.
 
 The identifications over `ℤ` need the regularity theorems and are Layer 9.5.
 
-Record the diamond action on `[Γ₁(N)]` as `P↦aP`; inside `SL₂` it is `P↦d⁻¹P`, not `P↦dP`.
+Record the geometric diamond on a point-marked pair `(E,R)` as `R↦uR`. For an
+upper triangular right label `g=[[a,b],[0,d]]`, the retained generator transforms as
+`Q↦aQ`, whereas the multiplicative marking transforms as `α↦α∘[d⁻¹]`.
+A classical left label is inverse to the right label on `SL₂`; its lower-right entry d
+therefore gives `Q↦dQ` and `α↦α∘[d]`, agreeing with the classical diamond convention.
 After inverting `N`, prove the action of `det H` on determinant fibres, the naive quotient-rigidity
 criterion, and the semi-Borel rigid case for `N≥4` using KM 2.7.4. None is promoted to an integral
 Drinfeld-rigidity theorem.
@@ -2974,16 +2997,14 @@ Drinfeld-rigidity theorem.
 
 - The Borel `B = {[[a,b],[0,d]]}` has index `|GL₂(ℤ/Nℤ)|/|B| = N ∏_{p ∣ N}(1 + 1/p)`, the degree of
   `[Γ₀(N)]` of item 4; for `N = p` prime it is `(p² − 1)(p² − p)/((p − 1)² p) = p + 1`, the number of
-  lines in `𝔽_p²`. The lower triangular group, which fixes `⟨Q⟩` rather than `⟨P⟩` in the row
-  convention, has the same index, so the index does not detect the convention; item 4's map
-  `(P, Q) ↦ ⟨P⟩` does.
-- In `SL₂`, `[[a,0],[0,d]]` with `ad = 1` sends `(P, Q)` to `(aP, dQ)`, so the diamond operator
-  indexed by the lower-right entry `d` acts by `P ↦ d⁻¹P`; indexing it by `d` and acting by
-  `P ↦ dP` inverts every diamond operator.
+  lines in `𝔽_p²`. Under the adjugate right action the upper triangular group preserves
+  `⟨Q⟩`, while the lower triangular group preserves `⟨P⟩`; item 4 keeps `⟨Q⟩`.
+- Right `diag(a,d)` sends `(P,Q)ᵗ` to `(dP,aQ)ᵗ`. A classical left label
+  `diag(a,d)∈SL₂` instead sends it to `(aP,dQ)ᵗ`; its lower-right entry gives the
+  geometric diamond on Q without an extra inversion.
 
 **Further sources.** Česnavičius, §4.1.2 and Proposition 6.3, treat every subgroup `H` uniformly in
-the language of stacks. The seven cases are not listed there, and the row-vector convention has to
-be matched by hand.
+the language of stacks. The seven cases are not listed there; use the action and forgetful maps of Convention 5.
 
 ### 6.3 Coarse moduli schemes
 
@@ -3959,8 +3980,8 @@ KM 7.6.1:
 - for `p^n`, the quotients of `[Γ(p^n)]` by subgroups of the semi-Borel or by product
   subgroups `H₁×H₂` of the diagonal Cartan are regular of dimension two and finite flat
   over `Ell`; the projections from `[Γ(p^n)]` to those quotients are finite flat. The semi-Borel
-  is the group `{[[1,b],[0,d]]}` of Layer 6.2, item 3, the stabiliser of `P` in the convention
-  `(P,Q)g = (aP + cQ, bP + dQ)`. This clause is `regular_quotient_gamma_primePow` in
+  is the group `{[[1,b],[0,d]]}` of Layer 6.2, item 3, the stabiliser of `Q` under the adjugate right action
+  `(P,Q)ᵗ·g = (dP−bQ,−cP+aQ)ᵗ`. This clause is `regular_quotient_gamma_primePow` in
   `Suggested.lean`, for a finite group `H` mapping injectively to `GL₂(ℤ/pⁿℤ)` and acting through
   the pinned `gammaAction`, and for every Katz–Mazur quotient formed on `gammaRelRepData`: the
   quotient is finite flat of constant positive rank and regular of dimension two, and the
@@ -3974,9 +3995,10 @@ KM 7.6.1:
 
 **Checks.**
 
-- The pinned action sends the pair `(P, Q)` of a matrix `[[a,b],[c,d]]` to `(aP + cQ, bP + dQ)`,
-  so `[[1,b],[0,d]]` gives `(P, bP + dQ)` and fixes `P`, while the transpose `[[1,0],[c,d]]` gives
-  `(P + cQ, dQ)` and does not: the semi-Borel condition is on the entries `a = 1`, `c = 0`.
+- The canonical action of Convention 5 sends `(P,Q)ᵗ` to `(dP−bQ,−cP+aQ)ᵗ`.
+  Thus `[[1,b],[0,d]]` gives `(dP−bQ,Q)` and fixes Q; the semi-Borel condition
+  remains `a=1,c=0`. The existing action and coordinate API are refactored as part of
+  that convention, rather than using their former row formula in this contract.
 - `H = 1` gives `[Γ(pⁿ)]` and the full semi-Borel gives `[Γ₁(pⁿ)]` (Layer 6.2, item 3, over `ℤ` by
   Layer 9.5), both regular by Layer 8.8; the degree `|H| = pⁿ φ(pⁿ)` of the projection agrees with
   the ranks after inverting `p`: `p^{4n}(1 − 1/p)(1 − 1/p²)` for `[Γ(pⁿ)]` against
@@ -5245,7 +5267,7 @@ The following are consumed as they stand.
   `ModuliProblem.homLevel` of file `HomLevel.lean`), and `ModuliProblem.IsRigid.of_hom` (file
   `ModularCurve/ModuliProblem.lean`): the naive problems `[Γ₁(N)]` and `[Γ(N)]` over `Ell/B` for
   every base `B`, as fibrewise-injective homomorphisms from `ℤ/Nℤ` and from `(ℤ/Nℤ)²`; the right
-  action of `GL₂(ℤ/Nℤ)` on the latter in the row-vector convention of Convention 5, free over
+  action of `GL₂(ℤ/Nℤ)` on the latter in the adjugate right-action convention of Convention 5, free over
   nonempty bases; the forgetful map `[Γ(N)] ⟶ [Γ₁(N)]`; rigidity of the naive `A`-structures
   whenever `A` has elements `a`, `b` with `a² ≠ 1`, `b ≠ 1`, `b ≠ a^{±1}`, hence of `[Γ(N)]` for
   `N ≥ 3` and of `[Γ₁(N)]` for `N ≥ 4`, with no hypothesis on `B` (KM 2.7.2), and the transfer
