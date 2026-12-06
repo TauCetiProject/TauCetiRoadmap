@@ -3,12 +3,7 @@ import TauCeti.QuantumGroups.QuantumInteger.Chebyshev
 import TauCeti.Combinatorics.PlanarMatching.Basic
 import TauCeti.Algebra.TemperleyLieb.Trace
 import TauCeti.Algebra.TemperleyLieb.MarkovTrace
-import TauCeti.Algebra.TemperleyLieb.JonesWenzl
 import TauCeti.Algebra.Cellular.Basic
-import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BinaryForm.Basic
-import TauCeti.Algebra.Coalgebra.Subcomodule.Induced
-import TauCeti.Algebra.Coalgebra.Comodule.Finite.Abelian
-import TauCeti.Algebra.Coalgebra.Comodule.Finite.Monoidal
 
 /-!
 # Temperley–Lieb diagrams, categories and algebras: target signatures
@@ -49,28 +44,20 @@ Headline theorems of the README that are not statable at the pins, with the miss
 * the generic classification of the Karoubi envelope, Clebsch–Gordan, and the root-of-unity
   fusion quotients (Layer 7): no linear Temperley–Lieb category, hence no envelope of it, and no
   rigid structure on Tau Ceti's quotient `TauCeti.MonoidalQuotient`;
-* the monoidal equivalences of the Karoubi envelope at `δ = −2` with `Rep(SL₂)`, at `δ = +2` with
-  the twisted `Rep(SL₂)`, of the determinant-graded category with `Rep(GL₂)` and of the even part
-  with `Rep(PGL₂)` (Layer 8): no linear Temperley–Lieb category, no `Linear` instance on Tau
-  Ceti's comodule categories `TauCeti.FGComoduleCat`, and no monoidal extension of functors along
-  `Mat_` and `Karoubi`.
+* the evaluation functors of Layer 8 into Tau Ceti's comodule categories
+  `TauCeti.FGComoduleCat`, and the monoidal extension of functors along `Mat_` and `Karoubi`: no
+  linear Temperley–Lieb category and no `Linear` instance on the comodule categories.
 
-The Layer 8 statements below are stated on Tau Ceti's spin model
-`TauCeti.TemperleyLieb.spinRep` at `q = 1`, which is the evaluation representation at `δ = −2` on
-`(K²)^⊗n`: with `false` the first basis vector, its cap is `−ω` and its cup `e₀ ⊗ e₁ − e₁ ⊗ e₀`,
-for `ω(x, y) = x₀ y₁ − x₁ y₀` the determinant form, so each generator acts as the README's
-`η ∘ ω`. The last two, the Clebsch–Gordan rule and the classification of the simple objects of
-`Rep(SL₂)` (README §8.8), are stated in Tau Ceti's `TauCeti.FGComoduleCat` on the binary forms
-`TauCeti.SpecialLinear.binaryForms`, through `TauCeti.FGComoduleCat.of`; they need no linear
-Temperley–Lieb category.
+The equivalences of the Karoubi envelopes at `δ = ±2` with representations of `SL₂`, `GL₂` and
+`PGL₂`, the Rumer–Teller–Weyl basis, the Jones–Wenzl projections as symmetrizers and
+Clebsch–Gordan are not this roadmap's: they are corollaries of the comparison with tilting modules
+for `U_q(sl₂)` in QuantumGroupsAtRootsOfUnity's Layer 10, whose `Suggested.lean` states them.
 
 Conventions (see `README.md`): the loop parameter is `δ = q + q⁻¹`, a closed circle evaluates to
 `δ`; the Markov trace is unnormalized, `tr 1 = δ ^ n` on `n` strands. Tau Ceti's spin-model trace
 `TauCeti.TemperleyLieb.markovTrace` is stated for `δ = -(q + q⁻¹)`, the case `q ↦ -q` of this
 convention.
 -/
-
-universe u
 
 open CategoryTheory MonoidalCategory Limits
 
@@ -130,67 +117,6 @@ algebra is semisimple in characteristic zero and not in characteristic two. -/
 theorem isSemisimpleRing_iff_of_charZero (K : Type*) [Field K] [CharZero K] (δ : K) (n : ℕ) :
     IsSemisimpleRing (TauCeti.TemperleyLieb K δ n) ↔
       (∀ k ∈ Finset.Icc 1 n, TauCeti.qInt K δ k ≠ 0) ∨ (δ = 0 ∧ Odd n) :=
-  sorry
-
-/-! ## Layer 8: the classical case `δ = ±2` and representations of `SL₂` -/
-
-/-- **Faithfulness at `δ = −2`.** Over a field of characteristic zero, the spin model at `q = 1`,
-the representation of the algebra on `n` strands at `δ = −2` on `(K²)^⊗n`, is injective. This is
-§5.6 of the README at `A = 1`, where `[k] = (−1)^(k+1) k` is nonzero for every `k ≥ 1`. -/
-theorem injective_spinRep_one (K : Type*) [Field K] [CharZero K] {δ : K}
-    (hδ : δ = -(((1 : Kˣ) : K) + (((1 : Kˣ)⁻¹ : Kˣ) : K))) (n : ℕ) :
-    Function.Injective (TauCeti.TemperleyLieb.spinRep (n := n) (1 : Kˣ) hδ) :=
-  sorry
-
-/-- **The Rumer–Teller–Weyl theorem, on endomorphisms.** Over a field of characteristic zero, the
-image of the algebra on `n` strands at `δ = −2` in `End((K²)^⊗n)` is exactly the commutant of the
-diagonal action of `SL₂(K)`, the matrix of `g` on `(K²)^⊗n` having entries `∏ₗ g (s l) (t l)` at
-the spin configurations `s`, `t`. With `injective_spinRep_one`, the planar matchings on `2n` points
-are a basis of the `SL₂`-equivariant endomorphisms. -/
-theorem range_spinRep_one_eq_centralizer (K : Type*) [Field K] [CharZero K] {δ : K}
-    (hδ : δ = -(((1 : Kˣ) : K) + (((1 : Kˣ)⁻¹ : Kˣ) : K))) (n : ℕ) :
-    (TauCeti.TemperleyLieb.spinRep (n := n) (1 : Kˣ) hδ).range =
-      Subalgebra.centralizer K
-        (Set.range fun g : Matrix.SpecialLinearGroup Bool K ↦
-          Matrix.of fun s t : Fin n → Bool ↦ ∏ l, (g : Matrix Bool Bool K) (s l) (t l)) :=
-  sorry
-
-/-- **The Jones–Wenzl projection is the symmetrizer.** Over a field of characteristic zero, at
-`δ = −2` the spin model sends the Jones–Wenzl projection on `n` strands to
-`(n!)⁻¹ ∑_σ σ`, the projection of `(K²)^⊗n` onto its symmetric tensors `Sym^n K²`. Each generator
-acts as `s_i − 1`, with `s_i` the transposition of the factors `i`, `i + 1`. -/
-theorem spinRep_one_jonesWenzl (K : Type*) [Field K] [CharZero K] {δ : K}
-    (hδ : δ = -(((1 : Kˣ) : K) + (((1 : Kˣ)⁻¹ : Kˣ) : K))) (n : ℕ) :
-    TauCeti.TemperleyLieb.spinRep (n := n) (1 : Kˣ) hδ (TauCeti.TemperleyLieb.jonesWenzl δ n) =
-      (n.factorial : K)⁻¹ • ∑ σ : Equiv.Perm (Fin n),
-        Matrix.of fun s t : Fin n → Bool ↦ if s = t ∘ σ then (1 : K) else 0 :=
-  sorry
-
-/-- The binary forms of degree `d`, as an object of Tau Ceti's category `Rep(SL₂)` of
-finite-dimensional comodules over `O(SL₂)`: the subcomodule
-`TauCeti.SpecialLinear.binaryForms K d` of the polynomial functions on `K²`, with its inherited
-coaction. -/
-noncomputable abbrev binaryFormsRep (K : Type u) [Field K] (d : ℕ) :
-    TauCeti.FGComoduleCat.{u, u, u} K (TauCeti.SpecialLinear.coordinateHopfAlgebra K 2) :=
-  letI := TauCeti.SpecialLinear.polynomialComodule K 2
-  TauCeti.FGComoduleCat.of (TauCeti.SpecialLinear.binaryForms K d)
-
-/-- **Clebsch–Gordan for `SL₂`.** Over a field of characteristic zero,
-`Sym^a V ⊗ Sym^b V ≅ ⊞ Sym^c V` over `c = a + b, a + b − 2, …, |a − b|` in `Rep(SL₂)`, with the
-binary forms of degree `c` as `Sym^c V`. README §8.8, transported from §7.4 along §8.7. -/
-theorem nonempty_tensor_iso_biproduct_binaryFormsRep (K : Type u) [Field K] [CharZero K]
-    (a b : ℕ) :
-    Nonempty (binaryFormsRep K a ⊗ binaryFormsRep K b ≅
-      ⨁ fun c : Fin (min a b + 1) ↦ binaryFormsRep K (a + b - 2 * (c : ℕ))) :=
-  sorry
-
-/-- **The simple objects of `Rep(SL₂)`.** Over a field of characteristic zero, every simple
-finite-dimensional `SL₂`-comodule is isomorphic to the binary forms of exactly one degree.
-README §8.8. -/
-theorem existsUnique_nonempty_iso_binaryFormsRep (K : Type u) [Field K] [CharZero K]
-    (X : TauCeti.FGComoduleCat.{u, u, u} K (TauCeti.SpecialLinear.coordinateHopfAlgebra K 2))
-    [Simple X] :
-    ∃! d : ℕ, Nonempty (X ≅ binaryFormsRep K d) :=
   sorry
 
 end TauCetiRoadmap.TemperleyLieb
