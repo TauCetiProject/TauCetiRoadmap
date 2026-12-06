@@ -8,6 +8,11 @@ Layer 0 fixes the weight-one levels, their arithmetic Hecke data, dual coherent 
 
 ## Conventions
 
+In the Gross/CG18 Jacobian targets of Layer 8, source notation J₁(N*)
+means J_μ(N*)=Pic⁰(X_μ(N*)) with lower Albanese Hecke operators, as
+specified in SerreWeightAndLevelOptimisation §3.10. This convention also
+applies to the full conductor-level ideal and residual-isotypy supplier.
+
 Throughout O is the integers of a finite extension K/ℚₚ, with a chosen uniformizer π and finite residue field k of characteristic p ≥ 3. Rings and modules are unital; O and k are nonzero. A finite module means a finitely generated module; finite cardinality is stated separately. All complete Noetherian local O-algebras have the specified residue identification with k, and maps are continuous local O-algebra maps inducing that identification. The finite residue field and finite coefficient extension are essential to finiteness of torsion ideals and universal representation images. Equal-characteristic DVRs and infinite residue fields do not meet these hypotheses. Coefficient extensions may be enlarged finitely to split residual roots and tame characters. No assumption of O-flatness is imposed on a weight-one or Bianchi Hecke image or its patched arithmetic module.
 
 Fix separable closures and compatible embeddings for decomposition groups. Frobenius is arithmetic; the cyclotomic character ε sends good Frobenius at x to the residue cardinality. The unramified character λ(u) sends arithmetic Frobenius to u. Geometric local reciprocity has the inverse normalization: on a uniformizer its value is inverse arithmetic Frobenius. Thus if φ(Frob) = 2 over 𝔽₇, φ(Art_geom(ϖ)) = 4, and 2·4 = 1. In the Bianchi decomposition φε ⊕ φ⁻¹ the selected U eigenvalue from geometric reciprocity is φ(Frob)⁻¹; at residual norm one it selects the other arithmetic eigenline. This conversion is retained in every diamond/inertia comparison.
