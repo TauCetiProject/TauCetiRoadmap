@@ -119,8 +119,8 @@ class GoalTree(Tree):
     it is done by declaration, so nothing its README cites is followed. With `strict` off, ids that
     `roadmap_ids.py` would refuse are kept as they are, to read an older commit (`--changed`)."""
 
-    def __init__(self, root: pathlib.Path, strict: bool = True):
-        super().__init__(root)
+    def __init__(self, root: pathlib.Path, strict: bool = True, gone=()):
+        super().__init__(root, gone)
         self.ids = Ids(root)
         if self.ids.problems and strict:
             raise GoalError("roadmap ids are not usable (roadmap_ids.py): " + "; ".join(self.ids.problems))

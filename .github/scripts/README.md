@@ -115,7 +115,11 @@ cites, gives items marked done. Its module docstring is the specification.
 
 Goals read three things the umbrellas do not: a list joined by `or` on a
 `*Needs:*` line is a choice of route, which holds the section and creates no
-need; a reference read as a need that resolves to nothing holds the section;
+need; a reference read as a need that resolves to nothing holds the section,
+among them a section an archived roadmap does not define and a roadmap that
+does not exist (a CamelCase name right before a sign and a number in a
+statement of dependency that the README does not use as a source, or a name
+an earlier commit given to the reader had);
 and a layer with sections whose own text states needs is an item for that
 text. Their work is ordered on the stated graph less the edges
 `goals/cycle-exceptions.toml` sets aside, one reviewed list for every goal.
