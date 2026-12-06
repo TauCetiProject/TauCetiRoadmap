@@ -113,12 +113,18 @@ TemperleyLieb Layer 7.
 
 `Suggested.lean` suggests Lean forms for some targets. It models one simple factor with an
 arbitrary weight lattice `ℤΦ ⊆ X ⊆ P` (the full datum of QuantumEnvelopingAlgebras 0.1 is not at
-the pins). It gives real definitions for the data of Layer 0 (the alcove `C_ℓ`, Sawin's bound, the walls and translations of `W_ℓ`, and `d_λ`) and for
-the Kac–Walton numbers. It states the alcove and dimension facts of 0.3–0.4, the general theorem 9.1 for an abstract category with the hypotheses named
+the pins). It gives real definitions for the data of Layer 0 (the alcove `C_ℓ`, Sawin's bound, the walls and translations of `W_ℓ`, and `d_λ`), for
+the strong linkage relation `↑` of 7.2 and for the Kac–Walton numbers. It states the alcove and dimension facts of 0.3–0.4, that `μ ↑ λ` puts `μ` in the
+`W_ℓ`-dot orbit of `λ` (7.2), the general theorem 9.1 for an abstract category with the hypotheses named
 there, and the rank-one fusion rules of 10.1. The headline of 9.3–9.5, with the twist of 2.3, appears as
 the existence of a fusion category with simple classes `C_ℓ`, dimensions `d_λ(q)`, twists
 `q^((λ, λ+2ρ))` and Kac–Walton fusion rules. Statements about `Rep_q(G)` and `Tilt_q(G)`
-themselves wait for the integral form `U_A`.
+themselves wait for the integral form `U_A`. Five classical corollaries of 10.4–10.5, whose
+statements need no `U_A`, are stated on Tau Ceti's spin model and binary forms: the Temperley–Lieb
+algebra at `δ = −2` acts faithfully on `(k²)^⊗n` over every field, with image the commutant of the
+diagonal action of `SL₂(k)` over every infinite field; and in characteristic zero the Jones–Wenzl
+projection acts as the symmetrizer, the Clebsch–Gordan rule holds in `Rep(SL₂)`, and every simple
+object of `Rep(SL₂)` is isomorphic to the binary forms of exactly one degree.
 
 ## Conventions
 
