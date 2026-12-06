@@ -2,6 +2,9 @@ module
 
 public import Mathlib
 public import TauCeti.MeasureTheory.Measure.LevyConvergence
+public import TauCeti.Analysis.CompletelyMonotone.Laplace.Representation
+public import TauCeti.Analysis.CompletelyMonotone.Bernstein.OpenHalfLine
+public import TauCeti.Analysis.CompletelyMonotone.Limits
 
 /-!
 # Infinitely divisible laws and triangular arrays: target signatures
@@ -21,7 +24,11 @@ is convergence in `ProbabilityMeasure ℝ`; convergence in distribution of row s
 `TendstoInDistribution` with limit `id` on `(ℝ, ν)`. A triangular array has rows indexed by
 `Fin (m n)` on probability spaces `(Ω n, μ n)`, as in MathematicalStatisticsAsymptotic §1.2.
 Quantities that can be infinite (the mass of a Lévy measure, moments) are stated with `∫⁻` and
-`ℝ≥0∞`.
+`ℝ≥0∞`. In §6.4 a measure on `[0, ∞)` is a `Measure ℝ≥0`, its Laplace–Stieltjes transform is Tau
+Ceti's `TauCeti.laplaceTransform`, finiteness of the transform at every `s > 0` is integrability of
+the exponential kernel, and an asymptotic `f ~ c g` is stated as `f / g → c`. Slow variation is the
+pointwise condition of §6.1, with measurability of `L` assumed where the uniform convergence
+theorem is used (the power-series theorem).
 
 The implementation namespace of the README is `TauCeti`; the prototypes live in this roadmap's
 namespace.
@@ -51,6 +58,17 @@ attribute [local instance] Classical.propDecidable
 #check @Complex.isCoveringMap_exp
 #check @ProbabilityTheory.tendsto_choose_mul_pow_of_tendsto_mul_atTop
 #check @TauCeti.exists_probabilityMeasure_of_tendsto_charFun
+#check @isCompact_closure_of_isTightMeasureSet
+#check @MeasureTheory.ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto
+#check @Real.integral_rpow_mul_exp_neg_mul_Ioi
+#check @TauCeti.laplaceTransform
+#check @TauCeti.RepresentsLaplaceOnIoi
+#check @TauCeti.RepresentsLaplaceOnIoi.unique
+#check @TauCeti.RepresentsLaplaceOnIoi.isCompletelyMonotoneOnIoi
+#check @TauCeti.exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi
+#check @TauCeti.isCompletelyMonotoneOnIoi_of_tendsto
+#check @TauCeti.measure_compl_closedBall_le_sub_laplaceTransform_div
+#check @TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq
 
 /-! ## Layer 1: characteristic functions on the line -/
 
@@ -465,6 +483,62 @@ theorem tendsto_tail_div_truncSecondMoment {μ : Measure ℝ} [IsProbabilityMeas
         (∫⁻ y in {y | x < |y|}, ENNReal.ofReal (|y| ^ p) ∂μ) /
           ENNReal.ofReal (truncSecondMoment μ x)) atTop (𝓝 0)) ∧
       ∀ c : ℝ, IsSlowlyVarying (truncSecondMoment (μ.map fun y ↦ y - c)) := by
+  sorry
+
+/-! ### 6.4 Karamata's Tauberian theorem -/
+
+/-- The mass function `U x = μ [0, x]` of a measure `μ` on `ℝ≥0`; it is `0` for `x < 0`. It is
+real-valued, and finite when the exponential kernel is `μ`-integrable at some positive
+parameter. -/
+def massFunction (μ : Measure ℝ≥0) (x : ℝ) : ℝ := μ.real {p : ℝ≥0 | (p : ℝ) ≤ x}
+
+/-- 6.4 **Integration by parts.** If the exponential kernel at `t > 0` is `μ`-integrable, then
+`v ↦ U v e^{-tv}` is integrable on `(0, ∞)` and the Laplace–Stieltjes transform is
+`t ∫_0^∞ U v e^{-tv} dv`. -/
+theorem laplaceTransform_eq_mul_integral_massFunction {μ : Measure ℝ≥0} {t : ℝ} (ht : 0 < t)
+    (hμ : Integrable (fun p : ℝ≥0 ↦ Real.exp (-(t * p))) μ) :
+    IntegrableOn (fun v ↦ massFunction μ v * Real.exp (-(t * v))) (Ioi 0) ∧
+      TauCeti.laplaceTransform μ t =
+        t * ∫ v in Ioi (0 : ℝ), massFunction μ v * Real.exp (-(t * v)) := by
+  sorry
+
+/-- 6.4 **Continuity theorem.** If the transforms of measures `μ k` on `ℝ≥0`, each with
+integrable exponential kernel at every positive parameter, converge to `F t` at every `t > 0`,
+then there is a measure `ν` on `ℝ≥0` representing `F` on `(0, ∞)` in the sense of
+`TauCeti.RepresentsLaplaceOnIoi`, and the mass functions of `μ k` converge to that of `ν` at
+every point `v` that `ν` does not charge. -/
+theorem tendsto_massFunction_of_tendsto_laplaceTransform {μ : ℕ → Measure ℝ≥0} {F : ℝ → ℝ}
+    (hμ : ∀ k, ∀ t > (0 : ℝ), Integrable (fun p : ℝ≥0 ↦ Real.exp (-(t * p))) (μ k))
+    (hF : ∀ t > (0 : ℝ), Tendsto (fun k ↦ TauCeti.laplaceTransform (μ k) t) atTop (𝓝 (F t))) :
+    ∃ ν : Measure ℝ≥0, TauCeti.RepresentsLaplaceOnIoi ν F ∧
+      ∀ v : ℝ, ν {p : ℝ≥0 | (p : ℝ) = v} = 0 →
+        Tendsto (fun k ↦ massFunction (μ k) v) atTop (𝓝 (massFunction ν v)) := by
+  sorry
+
+/-- 6.4 **Karamata's Tauberian theorem.** Let `μ` be a measure on `ℝ≥0` whose exponential
+kernel is integrable at every positive parameter, `ρ ≥ 0`, and `L` slowly varying (no
+measurability is needed). Then, for every real `c`, `∫ e^{-sp} dμ / (s^{-ρ} L(1/s)) → c` as
+`s ↓ 0` iff `U x / (x^ρ L x) → c / Γ(1 + ρ)` as `x → ∞`, where `U` is the mass function of
+`μ`. -/
+theorem tendsto_laplaceTransform_div_iff {μ : Measure ℝ≥0}
+    (hμ : ∀ t > (0 : ℝ), Integrable (fun p : ℝ≥0 ↦ Real.exp (-(t * p))) μ)
+    {ρ : ℝ} (hρ : 0 ≤ ρ) {L : ℝ → ℝ} (hL : IsSlowlyVarying L) (c : ℝ) :
+    Tendsto (fun s ↦ TauCeti.laplaceTransform μ s / (s ^ (-ρ) * L s⁻¹)) (𝓝[>] 0) (𝓝 c) ↔
+      Tendsto (fun x ↦ massFunction μ x / (x ^ ρ * L x)) atTop
+        (𝓝 (c / Real.Gamma (1 + ρ))) := by
+  sorry
+
+/-- 6.4 **The Hardy–Littlewood–Karamata theorem for power series.** Let `a n ≥ 0` with
+`∑ a n x^n` convergent for `0 ≤ x < 1`, `ρ ≥ 0`, and `L` measurable and slowly varying. Then,
+for every real `c`, `∑ a n x^n / ((1 - x)^{-ρ} L(1/(1 - x))) → c` as `x ↑ 1` iff
+`(a 0 + ⋯ + a n) / (n^ρ L n) → c / Γ(1 + ρ)` as `n → ∞`. Measurability of `L` enters through the
+uniform convergence theorem, to compare `L` at the integers with `L` at all large reals. -/
+theorem tendsto_tsum_mul_pow_div_iff {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n)
+    (hsum : ∀ x ∈ Ico (0 : ℝ) 1, Summable fun n ↦ a n * x ^ n)
+    {ρ : ℝ} (hρ : 0 ≤ ρ) {L : ℝ → ℝ} (hLm : Measurable L) (hL : IsSlowlyVarying L) (c : ℝ) :
+    Tendsto (fun x ↦ (∑' n, a n * x ^ n) / ((1 - x) ^ (-ρ) * L (1 - x)⁻¹)) (𝓝[<] 1) (𝓝 c) ↔
+      Tendsto (fun n : ℕ ↦ (∑ k ∈ Finset.range (n + 1), a k) / ((n : ℝ) ^ ρ * L n)) atTop
+        (𝓝 (c / Real.Gamma (1 + ρ))) := by
   sorry
 
 /-! ## Layer 7: sums of independent identically distributed variables -/
