@@ -862,13 +862,14 @@ conditioned to stay positive.) Route, after M01, with `Y = −X`:
       the zero cutoff: `stopBefore T_a X` stays at `X(T_a−) = −a` from `T_a` on, and `K_{T_a}` of it is
       `X` killed at `T_a`, the first piece that 4 tests.
    2. Endpoint conditioning on determining tests (`H, H'` bounded continuous functions of finitely
-      many time integrals, 5.3, step 2; `f ≥ 0` continuous with compact support in `(0, ∞)`). The
-      laws `Q^t(· | |X_{t−}| < ε)`, conditioned on the endpoint before killing (under `Q^t` the
-      coordinate at `t` is already `0`; `X_{t−} = X_t` almost surely, no fixed jumps), converge weakly
-      to the bridge `B_t` of length `t` on `D([0, t];ℝ)`:
-      in total variation on `[0, t']`, `t' < t` (B96, Proposition VIII.11, with Scheffé's lemma), and
-      near `t` the conditioned path is a reversed conditioned path (B96, Lemma II.2), so stopping at
-      `t' ↑ t` costs little uniformly in `ε`; the pieces at the minimum are continuous at
+      many time integrals, 5.3, step 2; `f ≥ 0` continuous with compact support in `(0, ∞)`). On
+      `[0, t]` write `X` for the live process and `Y = K_t X` for the path killed at `t`, whose law is
+      `Q^t`; almost surely `Y(t−) = X_t` (no fixed jumps), so `Q^t(· | |X_{t−}| < ε)` conditions on
+      the live endpoint. The law of `X` given `|X_t| < ε` converges weakly to the bridge `B_t` of
+      length `t` on `D([0, t];ℝ)` (CUB, Theorem 1, pp. 4–5, for the stable transition densities of
+      1.4, jointly continuous with `p_t(0) > 0`; 6.1). On this event `X` and `Y` coincide before `t`
+      and their sup distance on `[0, t]` is `|X_t| < ε`, so the conditional law of `Y` has the same
+      limit `B_t`; the pieces at the minimum are continuous at
       `B_t`-almost every path (6.2). So `∫ dt f(t)p_t(0) Q^t(H(pre)H'(post) | |X_{t−}| < ε)` tends to
       the same integral under `B_t`. Rewritten by 1, with minimum `−y`, post-minimum piece `ω` and
       `t = T_y + u`, so the live endpoint is `X_{t−} = ω(u) − y`, conditioning contributes the exact weight
