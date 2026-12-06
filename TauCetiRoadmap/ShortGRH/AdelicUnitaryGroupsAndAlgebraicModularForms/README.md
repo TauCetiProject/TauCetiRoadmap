@@ -635,7 +635,8 @@ Let `E` be a CM field with the 5040 condition.
 (a) If `V = (J, x)` and `V′ = (J′, x′)` are spaces with adelic frames of the same signs `s`, there is `a ∈ GL_n(E)` with
 `a*Ja = J′`. Moreover `a` and `g ∈ G(s)` can be chosen with `x′ = a⁻¹xg` and `x⁻¹(aγa⁻¹)x = g·(x′⁻¹γx′)·g⁻¹` for all
 `γ ∈ U(J′)(E⁺)`; so the rational points of `V` and `V′` are conjugate in `G(s)`. This is `FramedSpace.landherr`,
-where `g ∈ G(s)` is written as the preservation of the sign form, by 3.2 (c).
+stated for every CM field, as the derivation of (a) above does not use the 5040 condition; there `g ∈ G(s)` is written
+as the preservation of the sign form, by 3.2 (c).
 
 (b) A hermitian `K ∈ M_n(E)`, not necessarily invertible, that represents `1` over `𝔸` (`z*Kz = 1` for some
 `z ∈ 𝔸^n`) represents `1` over `E`.

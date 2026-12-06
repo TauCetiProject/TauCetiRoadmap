@@ -82,15 +82,15 @@ structure FramedSpace (E : Type*) [Field E] [NumberField E] [IsCMField E] {n : �
       J.map (algebraMap E (AdeleRing (𝓞 E) E)) * (x : Matrix (Fin n) (Fin n) (AdeleRing (𝓞 E) E)) =
     signForm E s
 
-/-- **Landherr's theorem for spaces with adelic frames** (3.3 (a)). Let `E` be a CM field that
-contains a primitive root of unity of order `5040`, and let `V = (J, x)` and `V′ = (J′, x′)` be
-spaces with adelic frames of the same signs `s`. Then there is `a ∈ GL_n(E)` with `a*Ja = J′`.
-Moreover `a` and an element `g` of `G(s)`, an adelic matrix that preserves the sign form
-(3.2 (c)), can be chosen with `x′ = a⁻¹xg` and `x⁻¹(aγa⁻¹)x = g(x′⁻¹γx′)g⁻¹` for every
-`γ ∈ U(J′)(E⁺)`; so the rational points of `V` and `V′` are conjugate in `G(s)`. The README derives
-it from Landherr's theorem for hermitian spaces (HermitianFormsAndLattices §3.1). -/
+/-- **Landherr's theorem for spaces with adelic frames** (3.3 (a)). Let `E` be a CM field, and let
+`V = (J, x)` and `V′ = (J′, x′)` be spaces with adelic frames of the same signs `s`. Then there
+is `a ∈ GL_n(E)` with `a*Ja = J′`. Moreover `a` and an element `g` of `G(s)`, an adelic matrix
+that preserves the sign form (3.2 (c)), can be chosen with `x′ = a⁻¹xg` and
+`x⁻¹(aγa⁻¹)x = g(x′⁻¹γx′)g⁻¹` for every `γ ∈ U(J′)(E⁺)`; so the rational points of `V` and `V′`
+are conjugate in `G(s)`. The README derives it from Landherr's theorem for hermitian spaces
+(HermitianFormsAndLattices §3.1), without the 5040 condition under which 3.3 states it. -/
 theorem FramedSpace.landherr {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
-    {s : Fin n → ℤˣ} (h5040 : ∃ ζ : E, IsPrimitiveRoot ζ 5040) (V V' : FramedSpace E s) :
+    {s : Fin n → ℤˣ} (V V' : FramedSpace E s) :
     ∃ (a : GL (Fin n) E) (g : GL (Fin n) (AdeleRing (𝓞 E) E)),
       ((a : Matrix (Fin n) (Fin n) E).map (complexConj E)).transpose * V.J * a = V'.J ∧
       ((g : Matrix (Fin n) (Fin n) (AdeleRing (𝓞 E) E)).map
