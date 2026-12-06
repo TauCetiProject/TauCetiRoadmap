@@ -10,13 +10,14 @@ roadmap, is an honest functor: first on colored tangles and tangle cobordisms in
 colored links and link cobordisms in `ℝ³ × [0, 1]`, and, for links whose components are all
 labelled `1`, on links in `S³` and cobordisms in `S³ × [0, 1]`.
 
-The colored tangle complexes, their crossing complexes, the Reidemeister equivalences and the
-idempotent colorings of split specializations are those of the EquivariantGlNLinkHomology roadmap.
-This roadmap supplies the strict planar structure in which they live,
-fixes the scalars of the Reidemeister equivalences, and proves functoriality following
+The colored tangle diagrams, the complexes over the foam disk categories, the crossing and tangle
+complexes, the Reidemeister equivalences and the idempotent colorings of split specializations are
+those of the EquivariantGlNLinkHomology roadmap. This roadmap refines them to a strict DG planar
+structure, fixes the scalars of the Reidemeister equivalences, proves functoriality following
 Ehrig–Tubbenhauer–Wedrich (functoriality up to scalars by a rank-one argument, then the scalars
 computed on simple resolutions of a split specialization) and Morrison–Walker–Wedrich (the
-sweep-around move). The headline theorems are these.
+sweep-around move), and derives from the cobordism maps the concordance properties of the
+filtration invariants of EquivariantGlNLinkHomology. The headline theorems are these.
 
 - *Strict planar structure.* For every `N ≥ 1`, complexes over Foams' rank-`N` disk categories
   form a DG canopolis: each planar diagram acts by a DG multifunctor, a multilinear map of Hom
@@ -47,13 +48,24 @@ sweep-around move). The headline theorems are these.
   the standard closed surface of odd genus `g` gives `2^g T^((g−1)/2)` and that of even genus `0`.
   Viewing the projection plane from behind is a strict DG involution of the gl(2) planar structure,
   matching the tangle complexes and the movie functor up to explicit sign isomorphisms.
+- *Concordance invariants.* For a knot `K` and `P ∈ ℂ[x]` of degree `N ≥ 2` with simple roots, the
+  filtration degrees `j_r(K)` of EquivariantGlNLinkHomology satisfy
+  `|j_r(K₀) − j_r(K₁)| ≤ 2(N − 1)g` whenever `K₀` and `K₁` cobound a connected genus-`g` surface
+  in `S³ × [0, 1]`. For `P = xᴺ − 1` they are the degrees of the unknot shifted by
+  `(N − 1)·s_N(K)`, and `s_N` is a homomorphism from the smooth concordance group to
+  `(2/(N − 1))ℤ` with `|s_N(K)| ≤ 2g_s(K)`, equal to `2g_s(K)` on knots with a positive diagram
+  (Lobb), which gives the Milnor conjecture for every `N`; `s_2` is Rasmussen's `s`. The reduced
+  invariants `s̃_{P,α}` are slice-torus invariants (Lewark–Lobb), Wu's colored invariants satisfy
+  `|s_P^{(m)}(K)| ≤ 2m(N − m)g_s(K)`, and Lewark–Lobb's `ℷ_N(K)` has a slice-torus derivative at
+  `0`.
 
 The [Foams](../Foams/README.md) roadmap supplies the gl(N) foam monoidal 2-category, its circle
 algebras, its disk categories (canopolis) and its Bar-Natan categories; this roadmap is the
 link-homology functoriality component of the four-roadmap programme for type A functoriality
-described there. The EquivariantGlNLinkHomology roadmap supplies the colored complexes, their
-invariance and the split specializations, and uses Layer 1 here at every rank and the functors of
-Layers 5, 6 and 8 as its cobordism maps. The
+described there. The EquivariantGlNLinkHomology roadmap supplies the
+universal ring and its specializations, the complexes over the foam disk categories with Gaussian
+elimination and homology functors, colored tangle diagrams, the colored complexes, their
+invariance, the split specializations and the filtration invariants of knots. The
 [KhovanovHomology](../KhovanovHomology/README.md) roadmap supplies the tangle diagram carriers,
 the ordinary Khovanov complexes and the category of collared link cobordisms, and the
 KnottedSurfaceMovies roadmap the movie presentation and completeness
@@ -62,23 +74,25 @@ theorems for tangle cobordisms in a ball and their canopolis structure.
 pinned crossing convention, and [GeometricTopology](../GeometricTopology/README.md) collars,
 tubular neighbourhoods, isotopy extension, braid closures and the Wirtinger presentation. The
 SkeinLasagnaModules roadmap consumes the functor in `S³`, and the AnnularKhovanovHomology roadmap
-the complexes, Gaussian elimination and the view from behind. The rank-two `T`-family is the
+the complexes, Gaussian elimination and the view from behind, and the EquivariantKhovanovHomology
+roadmap the Bar-Natan–foam equivalence and the comparison `s_2 = s`. The rank-two `T`-family is the
 sign-fixed gl(2) form of the graded Lee theory `F[t]`, `h = 0`, of the EquivariantKhovanovHomology
-roadmap, which owns Lee's theorem and Rasmussen's invariant.
+roadmap, which owns Lee's theorem on Khovanov's cube and Rasmussen's invariant over every field.
 
-Layer 0 fixes the coefficients and the gl(N) foam input; Layer 1 builds the DG canopolis of
-complexes over the foam disk categories. Layer 2 sets up colored tangle diagrams and takes their
-complexes from EquivariantGlNLinkHomology, Layer 3 takes the Reidemeister equivalences, and Layer 4
-uses simple resolutions of a split specialization to normalize them. Layer 5 is the movie functor
-and the computation of its scalars, Layer 6 its geometric form for tangles and links in `ℝ³`, and
-Layer 8 the passage from `ℝ³` to `S³`. Layer 7 is the rank-two layer.
+Layer 0 fixes the coefficients and the gl(N) foam input; Layer 1 refines the complexes over the
+foam disk categories of EquivariantGlNLinkHomology to a strict DG canopolis. Layer 2 takes colored
+tangle diagrams and their complexes from EquivariantGlNLinkHomology, Layer 3 takes the
+Reidemeister equivalences, and Layer 4 uses simple resolutions of a split specialization to
+normalize them. Layer 5 is the movie functor and the computation of its scalars, Layer 6 its
+geometric form for tangles and links in `ℝ³`, and Layer 8 the passage from `ℝ³` to `S³`. Layer 7
+is the rank-two layer, and Layer 9 the concordance invariants.
 
 ## How to read the build
 
-Layers 0 and 1 are algebraic and depend only on Foams, DGAInfinity's DG vocabulary, Mathlib and Tau
-Ceti; §1.2 fixes exactly which equalities are strict, and every later layer uses only those. Layers 2
-and 3 consume EquivariantGlNLinkHomology Layers 2 and 3, which are built in the DG canopolis of
-Layer 1. Layers 4 and 5 are the core: the simple resolutions that fix the normalization of the
+Layers 0 and 1 are algebraic and depend only on Foams, DGAInfinity's DG vocabulary,
+EquivariantGlNLinkHomology Layer 1, Mathlib and Tau Ceti; §1.2 fixes exactly which equalities are
+strict, and every later layer uses only those. Layers 2 and 3 consume EquivariantGlNLinkHomology
+Layers 2 and 3 and transport them into the DG canopolis of Layer 1. Layers 4 and 5 are the core: the simple resolutions that fix the normalization of the
 Reidemeister equivalences, and the movie functor following Bar-Natan's strategy (functoriality up
 to a scalar, by a rank-one argument) and Ehrig–Tubbenhauer–Wedrich's (computing the scalar in a
 split specialization), which at `N = 2` is Blanchet's. Layer 5 is entirely combinatorial: its source
@@ -86,23 +100,25 @@ is a category of diagram movies modulo the movie moves. Layer 6 is the only plac
 surfaces enter Layers 0–7: it applies the movie presentation theorems to obtain functors on tangle
 cobordisms in `D² × [0, 1] × [0, 1]` and link cobordisms in `ℝ³ × [0, 1]`. Layer 8 needs Layer 6 and
 not Layer 7: it proves the sweep-around move by a chain-level argument on almost braid closures and
-then extends the functor to abstract 3-balls and 3-spheres. Layer 7 needs Layers 1–6; its
-chain-level comparison (§7.2) needs only Layer 2. Each subsection's *Needs:* line lists its inputs.
+then extends the functor to abstract 3-balls and 3-spheres. Layer 7 needs Layers 1–6 and, for the
+`S³` clause of §7.4, Layer 8; its chain-level comparison (§7.2) needs only §§2.2 and 7.1. Layer 9
+needs Layers 6–8 and EquivariantGlNLinkHomology Layers 4–7. Each subsection's *Needs:* line lists
+its inputs.
 
 ## Conventions
 
 | Item | Convention |
 | --- | --- |
-| Rank and labels | gl(N) with `N ≥ 2` from Layer 2 on (Layer 1 at every `N ≥ 1`). Tangle components are labelled in `{1, …, N}`; webs use labels `0, …, N`, with `0`-labelled edges erased (Foams §2.2) and webs or foams carrying a label above `N` zero (Foams §2.3, §4.1). Layer 7 has `N = 2` and labels `1`, `2` |
+| Rank and labels | gl(N) with `N ≥ 2` in Layer 0 and from Layer 2 on (Layer 1 at every `N ≥ 1`). Tangle components are labelled in `{1, …, N}`; webs use labels `0, …, N`, with `0`-labelled edges erased (Foams §2.2) and webs or foams carrying a label above `N` zero (Foams §2.3, §4.1). Layer 7 has `N = 2` and labels `1`, `2` |
 | Normalization | Foams' unit `σ = 1`, the normalization of Ehrig–Tubbenhauer–Wedrich |
 | Equivariant ring | `Λ_N = ℤ[e₁, …, e_N]`, `e_i` of foam degree `2i` (Foams' `Λ_N`) |
 | Coefficients | A commutative ring `R` with a ring map `φ : Λ_N → R`, equivalently the monic polynomial `φ(P_N)` of degree `N` (EquivariantGlNLinkHomology §1.1, Conventions 4). The split specialization `sp_Σ` of §0.1 computes scalars |
 | Circle algebras | An `a`-labelled circle has state module `A_(a,N){−a(N − a)}` (Foams §2.11); `A_(1,N) = Λ_N[x]/(P_N(x))`, `P_N(x) = Σᵢ (−1)ⁱ eᵢ xᴺ⁻ⁱ`, with trace `ε(xᴺ⁻¹) = 1` and `ε(xⁱ) = 0` for `i < N − 1` (EquivariantGlNLinkHomology, Conventions 3) |
 | Foam degree | Foams' internal degree `d`: a dot (the decoration `x`) has degree `2`, `e_i` degree `2i`; an `a`-labelled cup or cap has degree `−a(N − a)` and an `a`-labelled saddle degree `a(N − a)` (Ehrig–Tubbenhauer–Wedrich, Definition 2.12); Foams' shift `(M{a})_d = M_(d−a)` |
 | Quantum degree | `j := −d`. Thus `x` has quantum degree `−2` and `e_i` quantum degree `−2i`, as in EquivariantGlNLinkHomology, Conventions 2; at `N = 2` the unknot has homology in quantum degrees `±1`, with `1` in degree `+1`, as in KhovanovHomology. The quantum shift `⟨k⟩` of KhovanovHomology (raising quantum degrees by `k`) is Foams' `{−k}` |
-| Complexes | Cochain complexes, shape `ComplexShape.up ℤ`, differential of cochain degree `+1` |
-| Koszul signs | On a tensor product or a planar insertion with ordered inputs, `d(a ⊗ b) = da ⊗ b + (−1)^|a| a ⊗ db`, the sign of Mathlib's total complex and of KhovanovHomology §3.6. Ehrig–Tubbenhauer–Wedrich (Convention 3.1) use `(−1)^|b| da ⊗ b + a ⊗ db`; the two are identified by `a ⊗ b ↦ (−1)^(|a||b|) a ⊗ b` |
-| Reordering | The isomorphism `A ⊗ B ≅ B ⊗ A` is `(−1)^(ab)` times the swap on `Aᵃ ⊗ Bᵇ`; the swap of foam objects is unsigned |
+| Complexes | Cochain complexes, shape `ComplexShape.up ℤ`, differential of cochain degree `+1` (EquivariantGlNLinkHomology, Conventions 6) |
+| Koszul signs | On a tensor product or a planar insertion with ordered inputs, `d(a ⊗ b) = da ⊗ b + (−1)^|a| a ⊗ db`, the sign of Mathlib's total complex and of KhovanovHomology §3.6. Ehrig–Tubbenhauer–Wedrich (Convention 3.1) use `(−1)^|b| da ⊗ b + a ⊗ db`; the two are identified by `a ⊗ b ↦ (−1)^(|a||b|) a ⊗ b` (EquivariantGlNLinkHomology, Conventions 6) |
+| Reordering | The isomorphism `A ⊗ B ≅ B ⊗ A` is `(−1)^(ab)` times the swap on `Aᵃ ⊗ Bᵇ`; the swap of foam objects is unsigned (EquivariantGlNLinkHomology, Conventions 6) |
 | Crossings | The positive crossing is the one of DiagrammaticCoherence §1.4, with sign `TauCeti.OrientedPDCode.crossingSign` `+1` on PD-codes. Crossing complexes and their shifts are those of EquivariantGlNLinkHomology §2.2 (Ehrig–Tubbenhauer–Wedrich, Definition 3.3): at a positive crossing of two `1`-labelled strands the oriented smoothing sits in cochain degree `0` and the merge–split web in degree `1`, at a negative one in degrees `0` and `−1`, and the first Reidemeister curls are equivalent to the strand with no shift |
 | Composition | `f ≫ g` is first `f`, then `g`, for morphisms, chain maps and movies; in prose `g ∘ f := f ≫ g` |
 | Cobordisms | Smooth oriented compact surfaces, collared at the ends, each component carrying a label in `{1, …, N}`; boundary orientation outward normal first, `∂Σ = −L₀ ⊔ L₁`; slices are read as `(time, link)` (KhovanovHomology, Conventions) |
@@ -153,7 +169,7 @@ grading); Mathlib `MvPolynomial.eval₂Hom`, `MvPolynomial.esymm`, `Localization
 Instantiate the circle algebras of Foams §2.11 at `σ = 1`: the `a`-labelled circle has state module
 `A_(a,N){−a(N − a)}`; `A_(1,N) = Λ_N[x]/(P_N)` with basis `1, x, …, xᴺ⁻¹` and trace `ε(xᴺ⁻¹) = 1`,
 `ε(xⁱ) = 0` for `i < N − 1`; the opening, closing and saddle foams act by its unit, trace,
-multiplication and comultiplication. By Foams §1.3 a closed connected `1`-labelled surface of genus
+multiplication and comultiplication. Here `N ≥ 2` (Conventions). By Foams §1.3 a closed connected `1`-labelled surface of genus
 `g` evaluates to `ε(hᵍ(1))` for the handle operator `h = m ∘ Δ`. Since `A_(1,N)` is free of rank `N`
 with a perfect trace pairing, `ε(h(1)) = Σᵢ ε(bᵢ bᵢ^∨) = N` for dual bases `(bᵢ)`, `(bᵢ^∨)`: the
 torus evaluates to `N` and the sphere to `ε(1) = 0`. The rank-two values are in §7.4.
@@ -162,7 +178,8 @@ torus evaluates to `N` and the sphere to `ε(1) = 0`. The rank-two values are in
 
 **Checks.**
 - The torus value `N` has foam degree `0 = −(N − 1)χ(T²)`; the sphere value `0` is forced by degree,
-  since it has foam degree `−2(N − 1) < 0` and `Λ_N` vanishes in negative degrees.
+  since it has foam degree `−2(N − 1) < 0` and `Λ_N` vanishes in negative degrees. At `N = 1`,
+  outside this layer, `ε(1) = ε(xᴺ⁻¹) = 1` and the sphere has degree `0` and value `1`.
 
 ### 0.3 The gl(N) foam categories and local relations
 
@@ -202,25 +219,24 @@ rank-one argument of §5.3 and by the sweep-around argument of §8.2.
 
 ## Layer 1: complexes over the foam disk categories
 
-Every construction of this layer uses only Foams' disk categories, planar insertion and the
-coefficient ring. It is stated and proved for Foams' rank-`N` instance for every `N ≥ 1`, with
-`Λ_N` and specializations `φ : Λ_N → R`.
+Every construction of this layer uses only Foams' disk categories, planar insertion, the
+coefficient ring and the complexes of EquivariantGlNLinkHomology §1.5. It is stated and proved for
+Foams' rank-`N` instance for every `N ≥ 1`, with `Λ_N` and specializations `φ : Λ_N → R`.
+EquivariantGlNLinkHomology §1.5 works with Mathlib's cochain complexes, where planar insertion is
+an iterated total complex and its laws hold up to reindexing isomorphisms; this layer builds a DG
+model in which they hold as equalities, which Layers 5, 7 and 8 use.
 
 ### 1.1 Shifted additive envelopes and their canopolis
 
-For each profile `b` let `Can(b)⁰` be the degree-zero category of formal shifts of webs (Foams
-§4.1 and Layer 3) and `Mat(b)` its finite additive envelope, Mathlib's `CategoryTheory.Mat_`.
-Extend planar insertion of Foams §7.2 multilinearly to `Mat(b)`, with shifts adding, and prove the
-canopolis laws (identity, substitution, boundary transport, relabelling of inputs by the
-unsigned swap) for the extension, using Tau Ceti's monoidal structure on `CategoryTheory.Mat_`.
-For a specialization `φ : Λ_N → R` construct the scalar-change functors `Mat(b)_Λ_N → Mat(b)_R`,
-compatible with insertion and composition. Also form the idempotent completion
-`CategoryTheory.Idempotents.Karoubi` of `Mat(b)_R` with the extended insertion; EquivariantGlNLinkHomology
-§5.1 and Layer 4 here use it for split specializations.
+For each profile `b`, `Can(b)⁰` is the degree-zero category of formal shifts of webs and `Mat(b)`
+its finite additive envelope, Mathlib's `CategoryTheory.Mat_`, with planar insertion extended
+multilinearly, its canopolis laws, the scalar-change functors `Mat(b)_Λ_N → Mat(b)_R` and the
+idempotent completion `CategoryTheory.Idempotents.Karoubi` of `Mat(b)_R` with the extended
+insertion, all as constructed in EquivariantGlNLinkHomology §1.5. Layer 4 here uses the Karoubi
+completion for split specializations.
 
-*Needs:* Foams §§4.1, 7.1–7.3 and Layer 3; Mathlib `CategoryTheory.Mat_`,
-`CategoryTheory.Idempotents.Karoubi`; Tau Ceti `CategoryTheory.Mat_.instMonoidalCategory`,
-`CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`.
+*Needs:* EquivariantGlNLinkHomology §1.5; Foams §§4.1, 7.1–7.3 and Layer 3; Mathlib
+`CategoryTheory.Mat_`, `CategoryTheory.Idempotents.Karoubi`.
 
 ### 1.2 The dg canopolis of complexes
 
@@ -307,11 +323,12 @@ The following hold only up to homotopy, and nothing in this roadmap requires mor
   through that tangle, natural in the input only in `K(b)` (§5.2), not a DG natural transformation.
 
 Construct the comparison with Ehrig–Tubbenhauer–Wedrich's sign convention by the isomorphism of
-the conventions, with the iterated total complexes of Mathlib (`HomologicalComplex₂.total`) through
-the reindexing isomorphisms, and with the planar insertion of formal complexes of
-KhovanovHomology §3.6, whose totalization sign is the same.
+the conventions, with the totalized planar insertion of EquivariantGlNLinkHomology §1.5 (the
+iterated total complexes of Mathlib, `HomologicalComplex₂.total`) through the reindexing
+isomorphisms, and with the planar insertion of formal complexes of KhovanovHomology §3.6, whose
+totalization sign is the same.
 
-*Needs:* §1.1; Foams §7.2; DGAInfinity §§1.2, 5.2, 5.4; Tau Ceti `TauCeti.DGCategory`,
+*Needs:* §1.1; EquivariantGlNLinkHomology §1.5; Foams §7.2; DGAInfinity §§1.2, 5.2, 5.4; Tau Ceti `TauCeti.DGCategory`,
 `TauCeti.DGShiftClosure`, `TauCeti.DGAdditiveClosure`, `TauCeti.DGTwistedObject`,
 `TauCeti.DGTwistedObject.IsOneSided`, `TauCeti.tensorEnrichedCategory`,
 `TauCeti.dgComp_dgTensorHom`, `TauCeti.DGNatTrans`, `TauCeti.DGHomotopyCategory`,
@@ -329,21 +346,17 @@ KhovanovHomology §3.6, whose totalization sign is the same.
 
 ### 1.3 Gaussian elimination and simplification
 
-Prove Gaussian elimination in any additive category: if a complex contains a summand
-`b₁ → b₂` of its differential which is an isomorphism, the complex is homotopy equivalent to the
-complex with `b₁` and `b₂` removed and the remaining differential corrected by the standard formula,
-with explicit maps and homotopy, packaged as a Tau Ceti contraction `TauCeti.Contraction` of the
-complex onto the eliminated one (Bar-Natan, *Fast Khovanov homology computations*, Lemma 4.2).
-Prove its naturality under additive functors and under planar insertion. Combined with delooping
-(§0.3) this gives the simplification procedure used by EquivariantGlNLinkHomology §3.1 and in
-Layers 5 and 8 here. Mathlib has no such lemma; Tau Ceti has the contraction carrier with its
-homotopy equivalence `TauCeti.Contraction.homotopyEquiv` and the special three- and four-term
-cancellations `TauCeti.Contraction.ThreeTermCancellationData.toContraction` and
-`TauCeti.Contraction.FourTermCancellationData.toContraction`, but not the general lemma; state it
-beside them.
+Gaussian elimination in any additive category, packaged as a Tau Ceti contraction
+`TauCeti.Contraction` (Bar-Natan, *Fast Khovanov homology computations*, Lemma 4.2), is
+EquivariantGlNLinkHomology §1.5, with its naturality under additive functors and under totalized
+planar insertion. Transport it to `Kom(b)` through the comparison of §1.2, and prove its naturality
+under the DG multifunctors `𝒟_*` of §1.2: inserting the contraction data of one input, with the
+identity in the others, gives contraction data of the output, as an equality. Combined with
+delooping (§0.3) this gives the simplification procedure used in Layers 5 and 8 here.
 
-*Needs:* §1.2; Mathlib `HomotopyEquiv`, `CategoryTheory.Preadditive`; Tau Ceti
-`TauCeti.Contraction`, `TauCeti.Contraction.homotopyEquiv`.
+*Needs:* §1.2; EquivariantGlNLinkHomology §1.5; Mathlib `HomotopyEquiv`,
+`CategoryTheory.Preadditive`; Tau Ceti `TauCeti.Contraction`,
+`TauCeti.Contraction.homotopyEquiv`.
 
 **Checks.**
 - The complex `ℤ →(1) ℤ → 0` eliminates to the zero complex; `ℤ →(2) ℤ` does not eliminate, since
@@ -351,50 +364,46 @@ beside them.
 
 ### 1.4 Homology functors
 
-For the empty profile, compose with Foams' state-module functor `W ↦ ⊕_k Hom(∅{k}, W)` (with
-`End(id_∅) ≅ Λ_N`, Foams §4.1) to obtain an additive functor from `Mat(∅)` to finitely generated free
-graded `Λ_N`-modules, and from `K(∅)` to the homotopy category of bounded complexes of such modules.
-For `φ : Λ_N → R` prove that it commutes with scalar change, using `ModuleCat.extendScalars` and the
-freeness of Foams §2.8. When `R` is graded and `φ` is homogeneous, define the homology of a closed
-complex `C` with coefficients `φ` as the bigraded module whose `(i, j)` part is the cohomology in
-degree `i` of the quantum-degree-`j` part, where quantum degree is minus foam degree. For an
-arbitrary `φ`, such as the split specialization `sp_Σ`, the scalar change carries no grading; define
-the homology in degree `i` as the cohomology in degree `i`.
+Compose the comparison of §1.2 with the homology functors of EquivariantGlNLinkHomology §1.5
+(Foams' state-module functor on `Mat(∅)`, scalar change, and the bigraded homology when `R` is
+graded and `φ` homogeneous) to obtain the homology functor on `K(∅)`, to the homotopy category of
+bounded complexes of finitely generated free graded `Λ_N`-modules and to `R`-modules, compatible with
+scalar change. For an arbitrary `φ`, such as the split specialization `sp_Σ`, the scalar change
+carries no grading, and the homology in degree `i` is the cohomology in degree `i`.
 
-*Needs:* §§1.1–1.2; Foams §§2.1, 2.8, 2.10, 4.1; Mathlib `ModuleCat`, `ModuleCat.extendScalars`,
-`HomologicalComplex.homology`.
+*Needs:* §§1.1–1.2; EquivariantGlNLinkHomology §1.5; Foams §§2.1, 2.8, 2.10, 4.1; Mathlib
+`ModuleCat`, `ModuleCat.extendScalars`, `HomologicalComplex.homology`.
 
 ## Layer 2: colored tangle diagrams and their complexes
 
 ### 2.1 Colored oriented tangle diagrams
 
-A *colored tangle diagram* of rank `N` is an open model of KhovanovHomology §1.6 together with an
-orientation and a label in `{1, …, N}` on each component, compatible at crossings, and a numbering
-of its crossings. Its boundary profile is the word of signed labels read from the marked boundary
-point. Prove that every colored tangle diagram is `𝒟(X₁, …, X_k)` for a planar operation `𝒟` of
-Foams §7.2 and the one-crossing diagrams `Xᵢ`, the inputs ordered by the crossing numbering,
-uniquely up to planar equivalence, and that gluing of diagrams corresponds to substitution of
-operations. Define the crossing sign by the convention, and prove that on closed diagrams with all
-labels `1` it agrees with `TauCeti.OrientedPDCode.crossingSign` under the disc/band model of
-KhovanovHomology §1.6, and that every planar oriented PD-code (`TauCeti.PDCode.IsPlanar`) with a
-label function on its components gives a closed colored tangle diagram, unique up to planar
-equivalence.
+Colored tangle diagrams of rank `N` are those of EquivariantGlNLinkHomology §2.1: open models of
+KhovanovHomology §1.6 with an orientation and a label in `{1, …, N}` on each component and a
+numbering of crossings, with boundary profile the word of signed labels read from the marked
+boundary point, presented as `𝒟(X₁, …, X_k)` by a planar operation of Foams §7.2 and one-crossing
+diagrams uniquely up to planar equivalence, with gluing as substitution of operations, crossing
+signs agreeing with `TauCeti.OrientedPDCode.crossingSign` on `1`-labelled closed diagrams, and a
+closed colored tangle diagram for every planar oriented PD-code with labelled components. Layers 5
+and 6 use the presentation and the substitution law; Layer 8 uses the comparison with PD-codes.
 
-*Needs:* KhovanovHomology §§1.6, 1.8; Foams §7.2; DiagrammaticCoherence §1.4 (the positive
-crossing); Tau Ceti `TauCeti.OrientedPDCode`, `TauCeti.OrientedPDCode.Component`,
-`TauCeti.PDCode.IsPlanar`, `TauCeti.OrientedPDCode.crossingSign`.
+*Needs:* EquivariantGlNLinkHomology §2.1; KhovanovHomology §1.6; Foams §7.2; Tau Ceti
+`TauCeti.OrientedPDCode`, `TauCeti.OrientedPDCode.Component`, `TauCeti.PDCode.IsPlanar`,
+`TauCeti.OrientedPDCode.crossingSign`.
 
 ### 2.2 Crossing complexes and tangle complexes
 
 The crossing complexes are those of EquivariantGlNLinkHomology §2.2 (Ehrig–Tubbenhauer–Wedrich,
-Definition 3.3, with the differentials of their Figure 6 and the shifts of the conventions), and the
-tangle complex of `D = 𝒟(X₁, …, X_k)` is `⟦D⟧ := 𝒟_*(⟦X₁⟧, …, ⟦X_k⟧)` in `Kom(b)`
-(EquivariantGlNLinkHomology §2.3), with `⟦D⟧_φ` by scalar change and `KhR_N(D; φ)` for a closed
-diagram. This roadmap uses from them: independence of the presentation (an equality, by the
-substitution law of §1.2), renumbering acting by the relabelling isomorphisms of §1.2, gluing of
-diagrams as insertion of complexes (an equality), compatibility with scalar change, and that every
-term of a crossing complex in cochain degree `0` is the ladder web with a `0`-labelled rung, on
-which Layer 4 builds simple resolutions.
+Definition 3.3, with the differentials of their Figure 6 and the shifts of the conventions), placed
+in `Kom(b)` with their summands in a fixed order. Define the DG tangle complex of
+`D = 𝒟(X₁, …, X_k)` as `⟦D⟧ := 𝒟_*(⟦X₁⟧, …, ⟦X_k⟧)` in `Kom(b)`, with `⟦D⟧_φ` by scalar change,
+and prove that the comparison of §1.2 carries it to the tangle complex of EquivariantGlNLinkHomology
+§2.3, compatibly with the reindexing isomorphisms, so that `KhR_N(D; φ)` is the colored homology
+of EquivariantGlNLinkHomology §2.3. In the DG model: independence of the presentation is an
+equality, by the substitution law of §1.2; renumbering acts by the relabelling isomorphisms of
+§1.2; gluing of diagrams is insertion of complexes, an equality; and scalar change commutes with
+insertion. Every term of a crossing complex in cochain degree `0` is the ladder web with a
+`0`-labelled rung, on which Layer 4 builds simple resolutions.
 
 *Needs:* §§1.2, 1.4, 2.1; EquivariantGlNLinkHomology §§2.2–2.3.
 
@@ -412,8 +421,8 @@ For every oriented, colored variant of the first, second and third Reidemeister 
 (Ehrig–Tubbenhauer–Wedrich, Figure 10, all orientations, labels in `{1, …, N}` and strand heights),
 EquivariantGlNLinkHomology §3.1 constructs mutually inverse homotopy equivalences
 `f : ⟦D⟧ → ⟦D'⟧`, `g : ⟦D'⟧ → ⟦D⟧` over `Λ_N`, of degree zero, with integral coefficients
-(Ehrig–Tubbenhauer–Wedrich, Theorem 3.5 and Remark 3.6), compatible with specialization. This
-roadmap uses those homotopy classes and fixes in each a representative: §4.4 rescales `f` and `g` by
+(Ehrig–Tubbenhauer–Wedrich, Theorem 3.5 and Remark 3.6), compatible with specialization, which
+the comparison of §1.2 transports to `Kom(b)`. This roadmap uses those homotopy classes and fixes in each a representative: §4.4 rescales `f` and `g` by
 the units that make them act on simple resolutions by the specified foams of
 Ehrig–Tubbenhauer–Wedrich, Lemmas 3.18 and 3.19, and proves that the result is still integral (their
 Lemma 3.22). Henceforth *the* Reidemeister equivalences are these normalized ones; at the chain
@@ -488,10 +497,14 @@ foams for the first and second moves, the foams `F₃^±`, `G₃^±` for third m
 treatment of type (R3−) at the end of their §3.3). Fix the scalars as in those lemmas: the factor
 `r(A)` for first moves increasing the writhe, and the sign `(−1)^(min(a,b)(a−b))`, depending on
 which strand is pushed over, for second moves with parallel and with opposite orientations. Prove
-their Lemma 3.22: the rescaled equivalences are defined over
-`Λ_N`, being `±` the integral equivalences of EquivariantGlNLinkHomology §3.1, since the composite
-`z₁z₂` of the comparison scalars is `1` on a non-contractible complex. This completes the
-normalization of §3.1.
+their Lemma 3.22: the rescaled equivalences `f`, `g` are defined over `Λ_N`, being `±` the integral
+equivalences `f′ = z₁f`, `g′ = z₂g` of EquivariantGlNLinkHomology §3.1, since `z₁z₂ = 1` on a
+non-contractible complex. Their proof (p. 27) takes `z₁, z₂ ∈ ℤ` without argument; a priori they are
+nonzero scalars over the split specialization, and for writhe-increasing first moves, where the
+rescaled map acts on simple resolutions by `r(A)F₁` with `r(A)` not a unit of `ℤ`, integrality of
+`z₁` and `z₂` does not follow from the integrality of the foams. Prove `z₁, z₂ ∈ ℤ` for every move;
+this step is part of the target, and §5.4 depends on it. This completes the normalization of
+§3.1.
 
 *Needs:* §§3.1, 4.2–4.3.
 
@@ -548,7 +561,9 @@ identity. Reduce by invertible planar insertion of boundary crossings to a pairi
 *Khovanov's homology for tangles and cobordisms*, Lemmas 8.7–8.9), and compute the degree-zero
 endomorphisms of a pairing, a single web in cochain degree `0`, by bending it into a closed web of
 circles and delooping (§0.3): they are `ℤ` times the identity foam (Bar-Natan, Lemma 8.6;
-Ehrig–Tubbenhauer–Wedrich, Remark 2.16), since `Λ_N` vanishes in negative foam degree and is `ℤ` in
+Ehrig–Tubbenhauer–Wedrich, Remark 2.16, whose first bullet is stated for every vertex-free web but
+holds for those without closed components, such as pairings: a circle at `N = 2` has a
+three-dimensional space), since `Λ_N` vanishes in negative foam degree and is `ℤ` in
 degree `0`. Prove likewise that for each non-reversible movie move the morphisms of foam degree
 `−Σ_a a(N − a)χ`, the degree of the maps of the movie (§5.2), between its initial and final complexes
 form a free `ℤ`-module of rank one (the morphism spaces between frames differing by a Morse move,
@@ -571,8 +586,10 @@ induces a map of `KhR_N` well defined up to sign.
 ### 5.4 Computing the scalars
 
 Prove Ehrig–Tubbenhauer–Wedrich, Lemmas 4.9–4.10 and 4.12–4.20: after scalar change along `sp_Σ` to
-the Karoubi category of Layer 4, restricting both sides of each movie move MM6–MM15 to the simple
-resolution gives equal nonzero maps, for every label, orientation and height variant. Every
+the Karoubi category of Layer 4, restricting both sides of each movie move MM6–MM10 and MM12–MM15
+to the simple resolution gives equal nonzero maps, for every label, orientation and height
+variant. The two sides of MM11 are isotopic foams, so it holds without computation (they skip it
+for this reason, p. 37, before their Lemma 4.17). Every
 reordering isomorphism is the identity on simple resolutions, since these lie in cochain degree `0`
 (their Remark 4.11). The scalar change `ℤ → ℤ[1/Δ_Σ]` is injective, so the integers `a`, `b` of §5.3
 are equal (their Remark 4.21, which uses the integrality of Lemma 3.22, §4.4 here). Deduce the
@@ -582,7 +599,7 @@ are equal (their Remark 4.21, which uses the integrality of Lemma 3.22, §4.4 he
 *Needs:* §§4.3–4.4, 5.3.
 
 **Checks.**
-- For MM6 to MM15 the computation on simple resolutions must give equal nonzero maps; a computation
+- For MM6–MM10 and MM12–MM15 the computation on simple resolutions must give equal nonzero maps; a computation
   in which one side vanishes on the simple resolution would only show `b·0 = a·0`. Ordinary
   Khovanov homology fails exactly here: the two sides of some movie moves differ by `−1` there
   (Jacobsson, Lemma 5.2 and Table 1), which no rank-one argument can rule out.
@@ -715,7 +732,7 @@ By §6.2 the `T`-family `Kh_gl2(−; R[T])` is a functor to graded `R[T]`-module
 cobordisms in `ℝ³`, and in `S³` by Layer 8; its specializations at `T = 0` and `T = 1` are the
 Khovanov and Lee theories.
 
-*Needs:* §§0.1–0.2, 6.2; Foams §§0.8, 1.1, 1.3, 1.4, 2.11; Tau Ceti `TauCeti.Khovanov.coalgebra`;
+*Needs:* §§0.1–0.2, 6.2, Layer 8 (for links in `S³`); Foams §§0.8, 1.1, 1.3, 1.4, 2.11; Tau Ceti `TauCeti.Khovanov.coalgebra`;
 Mathlib `Polynomial`.
 
 **Checks.**
@@ -941,7 +958,8 @@ Throughout this layer `N ≥ 2` and every link and cobordism component is labell
 An *abstract 3-ball* is an oriented smooth 3-manifold `B` diffeomorphic to `ℝ³`, with the diffeomorphism
 not chosen. Let `M(B)` be the space of orientation-preserving diffeomorphisms `B → ℝ³`, with the weak
 Whitney topology of GeometricTopology §3.1, and `M(B, L)` those for which `L` has a generic projection.
-Prove `exists_diffeotopy_final_eq` and deduce that `M(B)` is path connected. Prove the two parts of
+Prove that every orientation-preserving diffeomorphism of `ℝ³` is the time-one map of a smooth
+diffeotopy (`exists_diffeotopy_final_eq`), and deduce that `M(B)` is path connected. Prove the two parts of
 Morrison–Walker–Wedrich, Lemma 4.1, in the form needed here: a path in `M(B)` between points of
 `M(B, L)` has a trace link cobordism in `ℝ³ × [0, 1]`, and homotopic paths rel endpoints give traces
 isotopic rel boundary. Both parts are the trace statements of KnottedSurfaceMovies §1.2 applied to
@@ -1015,14 +1033,149 @@ diagram, one meridian generator per arc; apply it through a diffeomorphism `S �
   sweep-around move would have nontrivial monodromy around this meridian, and the flat sections would
   be a proper submodule of a fibre.
 
+## Layer 9: concordance invariants
+
+Throughout this layer coefficients are `ℂ`, `N ≥ 2`, and knots carry the label `1`. Knots in `S³`
+and their filtration degrees are those of EquivariantGlNLinkHomology (its Conventions 7 and Layer
+7), and the map of a knot cobordism in `S³ × [0, 1]` is that of §8.3, which for cobordisms in the
+affine chart is the map of §6.2. A *slice-torus invariant* is a homomorphism `ν` from the smooth
+concordance group to `ℝ` with `ν(K) ≤ 2g_s(K)` for all `K` and `ν(T(p, q)) = (p − 1)(q − 1)` for
+coprime `p, q ≥ 1` (Lewark, *Rasmussen's spectral sequences and the sl_N-concordance invariants*,
+Definition in §1, normalized as there). In this normalization Rasmussen's `s` and `2τ` are
+slice-torus invariants. Lewark–Lobb normalize by `g_s` instead of `2g_s` and compute the homology
+of the mirror (EquivariantGlNLinkHomology, Conventions 8); every invariant below is stated in this
+roadmap's convention.
+
+### 9.1 Cobordism maps on split specializations
+
+For `P` split separable and `1`-labelled links, prove that the map of a movie of a cobordism `Σ`
+each of whose components meets the source link sends the generator `[v_c]` of the generalized Lee
+theorem (EquivariantGlNLinkHomology §5.3) to a unit multiple of `[v_{c'}]`, `c'` the coloring of
+the target induced by `Σ`, and kills `[v_c]` when `c` is not constant on the components of `Σ`: a
+split of a circle colored `λ` gives `∏_{μ≠λ}(λ − μ)` times the tensor of two `λ`-colored circles,
+a merge of circles colored `λ ≠ μ` gives `0`, and a death of a `λ`-colored circle gives
+`∏_{μ≠λ}(λ − μ)⁻¹` (Lobb, *A slice genus lower bound from sl(n) Khovanov–Rozansky homology*, §3,
+the Morse moves; Lewark–Lobb, *Upsilon-like concordance invariants from sl_n knot cohomology*,
+Proposition 4.9, for connected cobordisms between knots), from the Frobenius identities of
+EquivariantGlNLinkHomology §5.4 and the behaviour of Reidemeister maps there. Prove that for a
+constant coefficient system the movie maps are filtered of degree `(N − 1)χ` for the quantum
+filtration of EquivariantGlNLinkHomology §6.1, being base changes of maps of that quantum degree.
+
+*Needs:* §§5.4, 6.2; EquivariantGlNLinkHomology §§5.3–5.4, 6.1.
+
+### 9.2 Slice-genus bounds for the filtration degrees
+
+For `P` with simple roots, prove that for connected cobordisms of genus `g` between knots
+`|j_r(K₀) − j_r(K₁)| ≤ 2(N − 1)g` for `1 ≤ r ≤ N`, from the filtered cobordism maps of degree
+`(N − 1)χ = −2(N − 1)g` and §9.1, and hence that `|j_r(K) − (2r − N − 1)| ≤ 2(N − 1)g_s(K)`
+(Lewark–Lobb, *New quantum obstructions to sliceness*, Theorem 1.1, in the mirror convention
+there; Lobb, *A slice genus lower bound*, Theorem 1.1).
+
+*Needs:* §§8.3, 9.1; EquivariantGlNLinkHomology §7.1; KhovanovHomology §§7.1, 7.5; GeometricTopology
+Layer 6.1; Tau Ceti `TauCeti.KnotCobordism`, `TauCeti.cobordismDistance`, `TauCeti.sliceGenus`.
+
+### 9.3 The invariants `s_N`
+
+For `P = xᴺ − 1`, prove that the filtered homology of every knot is that of the unknot shifted by
+an even integer, written `(N − 1)·s_N(K)`: `j_r(K) = (N − 1)s_N(K) + 2r − N − 1` (Lobb, *A note on
+Gornik's perturbation of Khovanov–Rozansky homology*, Theorem 1.3, whose proof bounds
+`j_N − j_1` by the saddle cobordism from `K ⊔ U` to `K` (its Propositions 2.9 and 2.10)). Prove
+that `s_N` is a homomorphism from the smooth concordance group to `(2/(N − 1))ℤ` (Lobb, Theorem
+1.7, with the value group of Lewark's normalization), a slice-torus invariant:
+`|s_N(K)| ≤ 2g_s(K)` (Lobb, Corollary 1.4) and `s_N(K) = n − O + 1 = 2g_s(K)` for a knot with a
+positive diagram of `n` crossings and `O` Seifert circles (Lobb, Corollary 1.4; Lobb, *A slice
+genus lower bound*, §5.4). The normalization is Lewark's, `s_N = s'_N/(1 − N)` with `s'_N` the
+shift in the matrix factorization convention (Lewark, Proposition 2.6). Deduce, with
+GeometricTopology §4.11's braid presentation of `T(p, q)`, `s_N(T(p, q)) = (p − 1)(q − 1)` and,
+with the upper bound from the Seifert surface of the positive braid closure (GeometricTopology
+§4.3), the Milnor conjecture `g_s(T(p, q)) = (p − 1)(q − 1)/2`, a proof for every `N ≥ 2` from any
+invariant with the slice-torus bounds (`IsSliceTorusBound`,
+`sliceGenus_torusKnot_of_isSliceTorusBound`); the proof through `τ` (CombinatorialHeegaardFloer
+§§3.7, 3.10) is another route in the library. Deduce from Lewark's slice-torus theory: for
+quasi-positive knots `s_N = 2g_s` (Lewark, Proposition 5.6), the sharper slice-Bennequin
+inequality (Lewark, Theorem 5), and for alternating knots `s_N` equals Rasmussen's invariant,
+determined by the signature (Lewark, Corollary 5.9).
+
+*Needs:* §9.2; EquivariantGlNLinkHomology §§4.2, 7.1; GeometricTopology §§4.3, 4.11, Layer 6.1;
+Tau Ceti `TauCeti.torusKnot`, `TauCeti.unknot`, `TauCeti.BraidWord.closure`,
+`TauCeti.OrientedPDCode.seifertState`.
+
+**Checks.**
+- The right-handed trefoil, a positive diagram with `n = 3`, `O = 2`: `s_N = 2`, so the filtration
+  degrees are those of the unknot shifted by `2(N − 1)`; at `N = 2` they are `1` and `3`, that is
+  `s − 1` and `s + 1` with Rasmussen's `s = 2` (§9.4). The genus-one cobordism from the trefoil to
+  the unknot moves every `j_r` by exactly `2(N − 1)`, so the bound of §9.2 is attained.
+
+### 9.4 The rank-two case
+
+Let `s(K)` be Rasmussen's invariant over `ℚ`: one more than the least filtration degree of a
+nonzero class in the two-dimensional `H⁰` of Khovanov's cube of resolutions with Lee's Frobenius
+algebra `ℚ[X]/(X² − 1)`, filtered by quantum degree (Rasmussen, *Khovanov homology and the slice
+genus*, §3), that is, of the Bar-Natan complex of §7.2 with `e₁ ↦ 0`, `e₂ ↦ −1`, evaluated by
+Foams §1.3. Prove `s_2 = s`: the chain-level comparison of the gl(2) foam complex with Khovanov's
+Bar-Natan complex (§§7.1–7.2), base changed along the Lee specialization `e₁ ↦ 0`, `e₂ ↦ −1`
+(§7.4), is an isomorphism of complexes preserving both degrees, hence a filtered isomorphism
+between `⟦K⟧` at `P = x² − 1` over `ℚ` and Lee's complex. Deduce that for every separable
+quadratic `P` over `ℂ` the filtration degrees of EquivariantGlNLinkHomology §7.1 are `s − 1` and
+`s + 1` (Lewark–Lobb, *New quantum obstructions*, Theorem 1.2, which states `j₁ = 2s − 1`,
+`j₂ = 2s + 1` in its normalization and attributes the result to Mackaay–Turner–Vaz), since over `ℂ`
+every separable quadratic is an affine change of variable of `x² − 1` (EquivariantGlNLinkHomology
+§§1.2, 1.4, 6.3). The sources of this layer work over `ℂ`; Rasmussen's invariant over fields of
+positive characteristic is not a target here.
+
+*Needs:* §§7.1–7.2, 7.4, 9.3; EquivariantGlNLinkHomology §§1.2, 1.4, 6.3, 7.1; Foams §1.3.
+
+### 9.5 Reduced, colored and sloped invariants, and the equivariant summand
+
+- *Reduced invariants.* For `P` with simple roots and a root `α`, prove that the reduced invariant
+  `s̃_{P,α}` of EquivariantGlNLinkHomology §7.2 is a slice-torus invariant (Lewark–Lobb, *New
+  quantum obstructions*, Theorem 2.8), equal to `s_N` on quasi-positive, quasi-negative and
+  homogeneous knots (their Theorem 2.18), and that `s̃_{xᴺ − x, 0}` takes integer values (their
+  Theorem 2.22). Prove that the averaged invariant `(j_1 + ⋯ + j_N)/(2N(N − 1))` is a
+  quasi-homomorphism (their Proposition 2.15).
+- *Colored invariants.* For Wu's invariant `s_P^{(m)}` of EquivariantGlNLinkHomology §7.2, prove
+  `|s_P^{(m)}(K)| ≤ 2m(N − m)g_s(K)` (Wu, *Generic deformations of the colored sl(N)-homology for
+  links*, Theorem 1.17), the symmetries `s_P^{(m)} = s_P^{(N−m)}`, invariance under reversal and
+  sign change under mirror (Wu, Corollary 1.15), vanishing on amphicheiral knots (Wu, Corollary
+  1.16) and the Bennequin bound (Wu, Theorem 1.18).
+- *The invariant `ℷ_N`.* For `ℷ_N` of EquivariantGlNLinkHomology §7.2, prove that it is a
+  quasi-homomorphism (Lewark–Lobb, *Upsilon-like concordance invariants*, Theorem 1.4), that its
+  right derivative at `0` is a slice-torus invariant (their Theorem 1.5), the slice genus bounds
+  of their Theorem 1.7 and Proposition 1.8, and `ℷ_2(K)(t) = −s(K)t/2` (their Proposition 1.9, in
+  their normalization; §9.4).
+- *The equivariant invariant.* For the `U(N)`-equivariant theory over `ℂ ⊗ Λ_N`, prove that the
+  complex of a knot is the direct sum of an acyclic complex and finitely many indecomposable
+  non-acyclic summands, link invariants, exactly one of Euler characteristic `1`, the summand
+  `S_N(K)` (Lewark–Lobb, *Upsilon-like concordance invariants*, Proposition 5.2 and Definition
+  5.3), and that a connected genus-`g` cobordism induces a nonzero map of degree `Ng` between
+  these summands, an isomorphism for `g = 0`, with `S_N(K # K')` a summand of
+  `S_N(K) ⊗ S_N(K')` (their Theorem 5.5, in their grading). Every invariant of this layer for
+  `1`-labelled knots is determined by `S_N(K)`.
+
+*Needs:* §§9.1–9.4; EquivariantGlNLinkHomology §§4.1–4.2, 5.3–5.4, 6.1–6.3, Layer 7.
+
+### Examples
+
+- The unknot, the trefoils (`s_N = ±2`), the figure-eight knot (`s_N = 0`, alternating with
+  signature `0`), `T(2, 5)` (`s_N = 4`), `T(3, 4)` (`s_N = 6`), and the knot `12n₃₄₀` with
+  `s_2 = 0` and `s_3 = 1` (Lewark, Example 6.5), on which `s_3` is not an even integer.
+
+### Dependencies
+
+Layers 6–8. EquivariantGlNLinkHomology Conventions 7–8, §§1.2, 1.4, 4.1–4.2, 5.3–5.4, 6.1–6.3,
+Layer 7. KhovanovHomology §§7.1, 7.5. GeometricTopology §§4.3, 4.11, Layer 6.1. Foams §1.3. Tau
+Ceti: knot cobordisms, cobordism distance, slice genus, torus knots, the unknot, braid closures,
+Seifert states.
+
 ## Scope and ownership
 
 This roadmap is the functoriality component of the four-roadmap programme for type A
 functoriality named in Foams' scope section, for every rank `N` and every coloring by labels in
 `{1, …, N}`. It owns: the split specialization fixed for scalar computations and the consequences
-of Foams' relations listed in §0.3 (Layer 0); complexes and the DG and homotopy canopolis over the
-foam disk categories at every rank, Gaussian elimination and the homology functors (Layer 1);
-colored tangle diagrams (§2.1); the normalization of the Reidemeister equivalences by simple
+of Foams' relations listed in §0.3 (Layer 0); the strict DG and homotopy canopolis of complexes
+over the foam disk categories at every rank, with its comparison to the totalized complexes of
+EquivariantGlNLinkHomology and the naturality of Gaussian elimination under its multifunctors
+(Layer 1); the DG model of the colored tangle complexes (§2.2); the normalization of the Reidemeister equivalences by simple
 resolutions and its integrality (§§3.1, 4.3–4.4); the colored movie category and the movie functor,
 functoriality up to scalars and the computation of the scalars (Layer 5); the geometric functors on
 colored tangle cobordisms and links in `ℝ³`, with bidegrees, naturality in the coefficients,
@@ -1030,8 +1183,12 @@ monoidality and closed-surface values (Layer 6); the rank-two layer: the Bar-Nat
 the comparison with Khovanov homology and its sign fix, the `T`-family with its Khovanov and Lee
 specializations, the rank-two closed-surface values, and the view from behind on webs, foams,
 complexes, tangle complexes, movies and link cobordisms, with the mirror identity for gl(2) foam
-evaluation (Layer 7); and the functor on `1`-labelled links in abstract 3-balls and 3-spheres with the
-sweep-around move at every rank (Layer 8).
+evaluation (Layer 7); the functor on `1`-labelled links in abstract 3-balls and 3-spheres with the
+sweep-around move at every rank (Layer 8); and the concordance properties of the filtration
+invariants of EquivariantGlNLinkHomology: the behaviour of the Lee generators under cobordisms, the
+slice-genus bounds of the `j_r`, Lobb's `s_N` with the positive-knot theorem and the Milnor
+conjecture, the comparison `s_2 = s` over `ℚ`, the slice-torus and genus bounds of the reduced,
+colored and `ℷ_N` invariants, and the equivariant summand `S_N` (Layer 9).
 
 Outside this roadmap, with the reason:
 
@@ -1040,32 +1197,35 @@ Outside this roadmap, with the reason:
   almost-braid-closure argument of their §3 treat `1`-labelled crossings only, and the colored case
   is not proved in the literature cited here. Layer 8 is therefore stated for `1`-labelled links;
   §8.1 holds for colored links, and a colored sweep-around theorem would extend §8.3 verbatim.
-- The colored complexes, their invariance, Euler characteristics, symmetries and reduced theories,
-  and the split deformation theory (the EquivariantGlNLinkHomology roadmap, Layers 2–7, whose
-  §§2.2–2.3, 3.1–3.2 and 5.1–5.2 Layers 2–4 here consume).
+- The complexes over the foam disk categories with totalized insertion, Gaussian elimination and
+  homology functors, colored tangle diagrams, the colored complexes, their invariance, Euler
+  characteristics, symmetries and reduced theories, the split deformation theory, spectral
+  sequences and the definitions of the filtration invariants of knots (the
+  EquivariantGlNLinkHomology roadmap, Layers 1–7, which Layers 0–4 and 9 here consume).
 - The reflection of the time direction (Foams' spatial duality), which reverses composition; a
   view from behind for `N ≥ 3`, where seams of other types make the sign of the mirror identity
   depend on more than the seam circles; knotted webs and foams embedded in four-space;
   homotopy-coherent refinements of the functor; Lee homology of links, its spectral sequence, the
   Rasmussen invariant and the rank-two Frobenius extensions `A_{h,t}` in general, with their split
-  separable case (the EquivariantKhovanovHomology roadmap, built on KhovanovHomology's formal
-  complexes, which cites Layers 5, 6 and 8 here only for the boundary of its projective functor);
+  separable case, and Rasmussen's invariant over every field (the EquivariantKhovanovHomology
+  roadmap, built on KhovanovHomology's formal complexes);
   arc algebras and tangle bimodules (the KhovanovArcAlgebras roadmap); annular theories (the
   AnnularKhovanovHomology roadmap); and skein lasagna modules (the SkeinLasagnaModules roadmap).
 
 **Downstream consumers.**
 
-- The EquivariantGlNLinkHomology roadmap consumes Layer 1 at every rank, the colored tangle
-  diagrams of §2.1, the movie maps and functors of §§5.3–5.4 and 6.2 as its cobordism maps, the
-  functor in `S³` of Layer 8, and the comparison with Khovanov homology of §§7.1–7.2.
+- The EquivariantKhovanovHomology roadmap consumes the equivalence of Bar-Natan's category with
+  the gl(2) foam category of §7.1, for its splitting of complexes, and the invariants `s_N` and the
+  comparison `s_2 = s` over `ℚ` of §§9.3–9.4, for its comparison of `s^ℚ` with `s_2`.
 - The SkeinLasagnaModules roadmap consumes, at every `N`, the functor on links in abstract 3-balls
   and 3-spheres with the sweep-around move and the monoidality of §§8.1–8.3 (its instance of an
   abstract functorial link homology), the simple resolutions of §4.3 and the functor and
   monoidality of §6.2; at `N = 2` it also consumes the circle algebra, `T`-family and closed-surface
   values of §§7.4–7.5 and the comparison with Khovanov homology of §§7.1–7.3.
-- The AnnularKhovanovHomology roadmap consumes the complexes, homotopy canopolis and Gaussian
-  elimination of §§1.2–1.3, the tangle diagrams of §2.1 and the local Reidemeister equivalences of
-  §3.1. Its reflection of the Bar-Natan 2-category (its §5.2) is the view from behind of §7.6 on
+- The AnnularKhovanovHomology roadmap consumes the relations of §0.3, the envelopes, complexes,
+  homotopy canopolis and Gaussian elimination of §§1.1–1.3, the tangle diagrams of §2.1, the local
+  Reidemeister equivalences of §3.1, and the Bar-Natan–foam equivalence and chain-level comparison
+  of §§7.1–7.2. Its reflection of the Bar-Natan 2-category (its §5.2) is the view from behind of §7.6 on
   foams whose facets are all `1`-labelled, where the twisted mirror carries no sign, and its
   reflected tangle diagrams are those of §7.7 with all labels `1`; it needs no isomorphisms `θ_D`,
   because its differentials are saddles rather than zip and unzip foams.
@@ -1074,8 +1234,12 @@ Outside this roadmap, with the reason:
 algebras with their Frobenius structure and coefficient change, the monoidal 2-categories and their
 duality, the compiler and the canopolis, the Bar-Natan categories and KH4. EquivariantGlNLinkHomology
 owns the universal ring and its specializations, the split decompositions of circle algebras, the
-crossing complexes, colored tangle complexes and their homology, the Reidemeister equivalences up to
-homotopy, idempotent colorings and the splitting of complexes in split specializations.
+additive envelopes, complexes with totalized planar insertion, Gaussian elimination and homology
+functors, colored tangle diagrams, the crossing complexes, colored tangle complexes and their
+homology, the Reidemeister equivalences up to homotopy, symmetries and reduced homology, idempotent
+colorings and the splitting of complexes in split specializations, the generalized Lee theorem,
+the quantum filtration and spectral sequences, and the filtration invariants of knots as knot
+invariants.
 KhovanovHomology owns tangle diagram carriers (§1.6), the ordinary Khovanov complexes and homology,
 planar insertion of formal complexes (§3.6), smooth-link invariance (§4.6), the collared cobordism
 category, affine chart, movies and movie presentation theorem (§§7.1–7.5), the Euler count (§7.6)
@@ -1085,7 +1249,9 @@ completeness theorems, including the case of tangles in a ball (its Layers 1–4
 categories, their tensor products, shift and additive closures and twisted objects.
 DiagrammaticCoherence owns geometric tangles, their generic one-parameter families and the crossing
 convention (§§1.1–1.4). GeometricTopology owns collars, tubular neighbourhoods, the topology of
-diffeomorphism groups, isotopy extension, braid closures and the Wirtinger presentation.
+diffeomorphism groups, isotopy extension, braid closures, the Wirtinger presentation, the
+concordance group and slice genus, Seifert's algorithm and torus knots. CombinatorialHeegaardFloer
+owns `τ` and its proof of the Milnor conjecture, a second route beside §9.3.
 
 ## Exact supplier contracts
 
@@ -1116,6 +1282,10 @@ diffeomorphism groups, isotopy extension, braid closures and the Wirtinger prese
 - `CategoryTheory.Mat_.instMonoidalCategory` and
   `CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`, for additive and idempotent completions.
 - `TauCeti.Diffeotopy`, `TauCeti.Diffeotopy.final` and `TauCeti.SmoothLinkEmbedding`, for Layer 8.
+- `TauCeti.SmoothCircleEmbedding`, `TauCeti.finrank_euclideanSpace_fin_succ_fact`,
+  `TauCeti.KnotCobordism`, `TauCeti.cobordismDistance`, `TauCeti.sliceGenus`, `TauCeti.torusKnot`,
+  `TauCeti.unknot`, `TauCeti.BraidWord.closure` and `TauCeti.OrientedPDCode.seifertState`, for
+  Layer 9.
 - `TauCeti.DGCategory`, `TauCeti.DGShiftClosure`, `TauCeti.DGAdditiveClosure`,
   `TauCeti.DGTwistedObject`, `TauCeti.DGTwistedObject.IsOneSided`, `TauCeti.tensorEnrichedCategory`,
   `TauCeti.dgComp_dgTensorHom`, `TauCeti.DGNatTrans`, `TauCeti.DGHomotopyCategory` and
@@ -1126,18 +1296,21 @@ diffeomorphism groups, isotopy extension, braid closures and the Wirtinger prese
 | Supplier and section | Contract consumed | Used in |
 | --- | --- | --- |
 | [Foams, §0.1](../Foams/README.md) | Mirror reversal of cyclic orders on webs, extended in §7.6 to prefoams | §7.6 |
-| [Foams, §§0.8, 1.1–1.4, 2.1, 2.6–2.8, 2.10–2.11](../Foams/README.md) | Frobenius reconstruction, gl(N) evaluation, Bar-Natan evaluation, ordinary Khovanov specialization, state modules, local relations, planar reduction, freeness, specialization, circle algebras | Layer 0, §§1.4, 6.3, 7.4, 7.6 |
+| [Foams, §§0.8, 1.1–1.4, 2.1, 2.6–2.8, 2.10–2.11](../Foams/README.md) | Frobenius reconstruction, gl(N) evaluation, Bar-Natan evaluation, ordinary Khovanov specialization, state modules, local relations, planar reduction, freeness, specialization, circle algebras | Layer 0, §§1.4, 6.3, 7.4, 7.6, 9.4 |
 | [Foams, Layers 3–5, §§6.1, 7.1–7.4](../Foams/README.md) | `NFoam`, formal shifts, Bar-Natan categories, duality, elementary foams, canopolis, cut equivalences, KH4 | Layers 1, 5, 7 |
-| EquivariantGlNLinkHomology, Conventions 2–5, §§1.1, 1.3 | The universal ring, specializations as monic polynomials, grading conventions, split separable polynomials and the split decomposition of circle algebras | Layer 0, §4.1 |
-| EquivariantGlNLinkHomology, §§2.2–2.3, 3.1–3.2 | Crossing complexes, colored tangle complexes and homology `KhR_N`, integral Reidemeister equivalences up to homotopy, invariance | Layers 2–3 |
+| EquivariantGlNLinkHomology, Conventions 2–6, §§1.1, 1.3 | The universal ring, specializations as monic polynomials, grading, Koszul and reordering conventions, split separable polynomials and the split decomposition of circle algebras | Conventions, Layer 0, §4.1 |
+| EquivariantGlNLinkHomology, §1.5 | Additive envelopes and their Karoubi completion with planar insertion and scalar change, complexes with totalized insertion, Gaussian elimination, homology functors | Layer 1 |
+| EquivariantGlNLinkHomology, §§2.1–2.3, 3.1–3.2 | Colored tangle diagrams, crossing complexes, colored tangle complexes and homology `KhR_N`, integral Reidemeister equivalences up to homotopy, invariance | Layers 2–3 |
 | EquivariantGlNLinkHomology, §§5.1–5.2 | Idempotent colorings, splitting of crossing and tangle complexes, diagonality of Reidemeister equivalences | Layer 4 |
+| EquivariantGlNLinkHomology, Conventions 7–8, §§1.2, 1.4, 4.1–4.2, 5.3–5.4, 6.1–6.3, Layer 7 | Knots in `S³`, normalizations, changes of variable, the rank-two layer, mirror and reduced homology, the generalized Lee theorem and its generators, the quantum filtration, spectral sequences, generic deformations, the filtration invariants `j_r`, `s̃_{P,α}`, `s_P^{(m)}`, `ℷ_N` | Layer 9 |
 | [DGAInfinity, §§1.2, 5.2, 5.4](../DGAInfinity/README.md) | DG categories, functors and natural transformations, tensor products of DG categories, shift and additive closures, one-sided twisted objects, `H⁰` | §1.2 |
 | [KhovanovHomology, §§1.6, 1.8, 3.6–3.7](../KhovanovHomology/README.md) | Open models of tangle diagrams, local planar calculus, formal complexes and closed evaluation | Layers 2, 7 |
 | [KhovanovHomology, §4.6](../KhovanovHomology/README.md) | Smooth-link invariance pattern | §§3.2, 6.2 |
-| [KhovanovHomology, §§7.1–7.6, 7.8, 8.4](../KhovanovHomology/README.md) | Collared link cobordisms, affine chart, movies and movie moves, movie presentation, Euler count, projective functor, general position | Layers 5, 6, 7, 8 |
+| [KhovanovHomology, §§7.1–7.6, 7.8, 8.4](../KhovanovHomology/README.md) | Collared link cobordisms, affine chart, movies and movie moves, movie presentation, Euler count, projective functor, general position | Layers 5, 6, 7, 8, 9 |
 | KnottedSurfaceMovies, §§1.2, 3.1, 4.1–4.2, 4.4–4.5 | Tangle cobordisms in `D² × I × [0, 1]`, diagram movies and movie relations, planar insertion, the relative movie theorem for tangles in a ball, traces of paths | §§5.1, 6.1, 8.1 |
 | [DiagrammaticCoherence, §§1.1, 1.4](../DiagrammaticCoherence/README.md) | Geometric tangles, the positive crossing | §§2.1, 6.1 |
 | [GeometricTopology, §§1.5, 3.1, 3.3, 4.2, 4.4](../GeometricTopology/README.md) | Tubular neighbourhoods, topology of `Diff`, isotopy extension, braid closures, Wirtinger presentation | Layer 8 |
+| [GeometricTopology, §§4.3, 4.11, Layer 6.1](../GeometricTopology/README.md) | Seifert's algorithm, the braid presentation of `T(p, q)`, the concordance group and slice genus | Layer 9 |
 | [DifferentialGeometry, Layer 2](../DifferentialGeometry/README.md) | Orientations of manifolds | Layer 8 |
 
 ## References
@@ -1153,6 +1326,14 @@ diffeomorphism groups, isotopy extension, braid closures and the Wirtinger prese
 - [Vogel, *Functoriality of Khovanov homology*, J. Knot Theory Ramifications 29 (2020), arXiv:1505.04545v3][vog].
 - [Jacobsson, *An invariant of link cobordisms from Khovanov homology*, Algebr. Geom. Topol. 4 (2004), arXiv:math/0206303v2][jac].
 - [Robert–Wagner, *A closed formula for the evaluation of foams*, Quantum Topol. 11 (2020), arXiv:1702.04140v3][rw].
+- [Lobb, *A slice genus lower bound from sl(n) Khovanov–Rozansky homology*, Adv. Math. 222 (2009), arXiv:math/0702393v2][lobb-sg]; cited for Theorem 1.1, §3 and §5.4.
+- [Lobb, *A note on Gornik's perturbation of Khovanov–Rozansky homology*, Algebr. Geom. Topol. 12 (2012), arXiv:1012.2802v2][lobb-note]; cited for Theorems 1.3, 1.7, Corollary 1.4, Propositions 2.9, 2.10.
+- [Lewark, *Rasmussen's spectral sequences and the sl_N-concordance invariants*, Adv. Math. 260 (2014), arXiv:1310.3100v3][lew]; cited for the Definition of slice-torus invariants in §1, Theorem 5, Propositions 2.6, 5.6, Corollary 5.9, Example 6.5.
+- [Lewark–Lobb, *New quantum obstructions to sliceness*, Proc. Lond. Math. Soc. 112 (2016), arXiv:1501.07138v2][ll-nqo]; cited for Theorems 1.1, 1.2, 2.8, 2.18, 2.22, Proposition 2.15.
+- [Lewark–Lobb, *Upsilon-like concordance invariants from sl_n knot cohomology*, Geom. Topol. 23 (2019), arXiv:1707.00891v2][ll-ups]; cited for Theorems 1.4, 1.5, 1.7, 5.5, Propositions 1.8, 1.9, 4.9, 5.2, Definition 5.3.
+- [Wu, *Generic deformations of the colored sl(N)-homology for links*, Algebr. Geom. Topol. 11 (2011), arXiv:1011.2254v2][wu]; cited for Theorems 1.17, 1.18, Corollaries 1.15, 1.16.
+- [Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010), arXiv:math/0402131][ras]; cited for §3.
+- [Mackaay–Turner–Vaz, *A remark on Rasmussen's invariant of knots*, J. Knot Theory Ramifications 16 (2007), arXiv:math/0509692v2][mtv]; the erratum added to v2 withdraws the proof of its Theorem 4.2 (equality of Rasmussen invariants over `ℚ` and over `𝔽_p`); this roadmap uses only the characteristic-zero statement, through Lewark–Lobb, Theorem 1.2.
 - Bondal–Kapranov, *Enhanced triangulated categories*, Math. USSR Sb. 70 (1991), 93–107.
 - [Keller, *Deriving DG categories*, Ann. Sci. ÉNS 27 (1994), 63–102][kel].
 
@@ -1168,3 +1349,11 @@ diffeomorphism groups, isotopy extension, braid closures and the Wirtinger prese
 [jac]: https://arxiv.org/abs/math/0206303v2
 [rw]: https://arxiv.org/abs/1702.04140v3
 [kel]: http://www.numdam.org/item/ASENS_1994_4_27_1_63_0/
+[lobb-sg]: https://arxiv.org/abs/math/0702393v2
+[lobb-note]: https://arxiv.org/abs/1012.2802v2
+[lew]: https://arxiv.org/abs/1310.3100v3
+[ll-nqo]: https://arxiv.org/abs/1501.07138v2
+[ll-ups]: https://arxiv.org/abs/1707.00891v2
+[wu]: https://arxiv.org/abs/1011.2254v2
+[ras]: https://arxiv.org/abs/math/0402131
+[mtv]: https://arxiv.org/abs/math/0509692v2

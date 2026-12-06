@@ -1,16 +1,24 @@
 import Mathlib
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
+import TauCeti.Geometry.Manifold.Instances.Sphere
+import TauCeti.KnotTheory.Cobordism
+import TauCeti.KnotTheory.Slice.Genus
+import TauCeti.KnotTheory.SmoothCircle
+import TauCeti.KnotTheory.TorusKnot
 
 /-!
 # Functoriality of colored gl(N) link homology: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is README.md.
-This file states, against the pinned Mathlib and Tau Ceti, the statement of the roadmap that is
-statable there: the diffeomorphism input of Layer 8. A completed implementation must prove it
-using its actual constructions and also meet the README targets.
+This file states, against the pinned Mathlib and Tau Ceti, the statements of the roadmap that are
+statable there: the diffeomorphism input of Layer 8 and the deduction of the Milnor conjecture in
+Layer 9. A completed implementation must prove them using its actual constructions and also meet
+the README targets.
 
 * Section 8.1: every orientation-preserving diffeomorphism of `ℝ³` is the time-one map of a
   smooth diffeotopy.
+* Section 9.3: the Milnor conjecture from any real-valued knot invariant with the slice-torus
+  bounds, the form in which every `s_N` gives it.
 
 Layer 0 takes the equivariant ring, its specializations and the circle algebras from Foams §2.11
 and the EquivariantGlNLinkHomology roadmap, whose `Suggested.lean` states the specialization
@@ -30,6 +38,8 @@ headline theorems are not statable at the pins, and nothing is stated in their p
 * Functoriality in `S³` and the sweep-around move (Layer 8) need the category of collared link
   cobordisms of KhovanovHomology §7.1, its movie presentation (§7.5) and the traces and relative
   movie theorem of the KnottedSurfaceMovies roadmap (its §§1.2, 4.2).
+* The concordance invariants `s_N`, `s̃_{P,α}`, `s_P^{(m)}`, `ℷ_N` and `S_N` (Layer 9) need the
+  filtered complexes of the EquivariantGlNLinkHomology roadmap and the cobordism maps above.
 -/
 
 namespace TauCetiRoadmap.GlNLinkHomologyFunctoriality
@@ -49,5 +59,40 @@ theorem exists_diffeotopy_final_eq
     ∃ Φ : TauCeti.Diffeotopy 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (EuclideanSpace ℝ (Fin 3)),
       Φ.final = f := by
   sorry
+
+/-! ## Layer 9: slice-torus bounds and the Milnor conjecture -/
+
+section SliceTorus
+
+open TauCeti
+
+attribute [local instance] finrank_euclideanSpace_fin_succ_fact
+
+/-- Knots in `S³` (EquivariantGlNLinkHomology, Conventions 7). -/
+abbrev Knot : Type :=
+  SmoothCircleEmbedding (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
+
+/-- A real-valued knot invariant with the **slice-torus bounds** of README Layer 9: it changes by
+at most `2g` along a knot cobordism of genus `g`, vanishes on the unknot, and takes the value
+`(p − 1)(q − 1)` on positive torus knots. Every `s_N` (README §9.3) and every reduced invariant
+`s̃_{P,α}` (README §9.5) has these properties. -/
+structure IsSliceTorusBound (ν : Knot → ℝ) : Prop where
+  abs_sub_le : ∀ (K₀ K₁ : Knot) (g : ℕ), cobordismDistance K₀ K₁ ≤ g →
+    |ν K₀ - ν K₁| ≤ 2 * g
+  unknot : ν unknot = 0
+  torusKnot : ∀ (p q : ℤ) (hpq : IsCoprime p q), 1 ≤ p → 1 ≤ q →
+    ν (torusKnot p q hpq) = (p - 1) * (q - 1)
+
+/-- **The Milnor conjecture from a slice-torus bound** (README §9.3): if some knot invariant has the
+slice-torus bounds, then for coprime `p, q ≥ 2` the torus knot `T(p, q)` has slice genus
+`(p − 1)(q − 1)/2`: the lower bound is `ν(T(p, q))/2`, and the upper bound is the genus of the
+Seifert surface of the positive braid closure (GeometricTopology §§4.3, 4.11). The roadmap applies
+it to `s_N` for every `N ≥ 2`. -/
+theorem sliceGenus_torusKnot_of_isSliceTorusBound {ν : Knot → ℝ} (hν : IsSliceTorusBound ν)
+    {p q : ℤ} (hp : 2 ≤ p) (hq : 2 ≤ q) (hpq : IsCoprime p q) :
+    sliceGenus (torusKnot p q hpq) = (((p - 1) * (q - 1) / 2).toNat : ℕ∞) := by
+  sorry
+
+end SliceTorus
 
 end TauCetiRoadmap.GlNLinkHomologyFunctoriality
