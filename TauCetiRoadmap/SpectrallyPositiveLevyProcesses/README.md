@@ -252,14 +252,16 @@ Prove `isStoppingTime_firstPassageBelow`, the stopping-time lemma cited in 2.2, 
 4.2–4.4: if `coord` is adapted to a filtration `F` on `D` and `F_s` is independent, under a
 probability `Q`, of every increment `x_t − x_s`, `s ≤ t`, the same holds for `F₊`, and every
 `T_a`, `a ∈ ℝ`, is an `F₊`-stopping time. LevyProcesses 4.1 and 5.1 accept any such filtration;
-the canonical one qualifies when `coord` has independent increments (LevyProcesses 1.1 and a π–λ
-argument). Proved here: `{T_a < t} = ⋃_{r∈ℚ, r<t} {x_r < −a} ∈ F_t` by right-continuity, and
+the canonical one qualifies when `coord` has independent increments and `x_0 = 0` almost surely
+(LevyProcesses 1.1 and a π–λ argument); without the initial condition it can fail: for a Poisson
+process `N`, `X_t = N_1 + N_t` has independent increments, but `X_1 − X_0 = N_1 = X_0` is known at
+time `0`. Proved here: `{T_a < t} = ⋃_{r∈ℚ, r<t} {x_r < −a} ∈ F_t` by right-continuity, and
 Mathlib's `isStoppingTime_of_measurableSet_lt_of_isRightContinuous` gives `{T_a ≤ t} ∈ F₊_t`. For
 `s < t`, `A ∈ F₊_s` and `s_j ↓ s` in `(s, t]`, `A ∈ F_{s_j}` is independent of `x_t − x_{s_j}`,
 which tends to `x_t − x_s` on every path: `E[1_A g(x_t − x_s)] = Q(A) E g(x_t − x_s)` for bounded
 continuous `g`.
 
-**Checks.** `x(t) = −t`: `T_a = a`. Negative control: `x = −2·1_{[1,∞)}` has `T_1 = 1`, `x(1) = −2`.
+**Checks.** `x(t) = −t`: `T_a = max(a, 0)` for every real `a` (so `T_{−1} = 0`). Negative control: `x = −2·1_{[1,∞)}` has `T_1 = 1`, `x(1) = −2`.
 Negative control for the hull: `x(s) = −s` and `y(s) = −min(s, 1)` agree on `[0, 1]`, but
 `T_1(x) = 1` and `T_1(y) = ∞`, so `{T_1 ≤ 1}` is not in `σ(x_u, u ≤ 1)`.
 
@@ -856,17 +858,20 @@ conditioned to stay positive.) Route, after M01, with `Y = −X`:
       4.2's compensation formula `IsExcursionMeasure.lintegral_excursionPointMeasure`: almost every
       `t` lies in an excursion interval, with `g = T_{a−}` (`d = 0`, 4.3), so a test of the two
       pieces, integrated in `t`, sums `H(T_{a−}, stopBefore T_{a−} X, e_a)` over the excursions, with
-      `H(τ, w, ω) = ∫_0^{ζ(ω)} du F(τ, w, ω killed at u)`; given `T_a`, `stopBefore T_a X` is `X`
-      killed at `T_a`.
+      `H(τ, w, ω) = ∫_0^{ζ(ω)} du F(τ, K_τ w, ω killed at u)`, where `K_τ w(s) = w(s) 1{s < τ}` applies
+      the zero cutoff: `stopBefore T_a X` stays at `X(T_a−) = −a` from `T_a` on, and `K_{T_a}` of it is
+      `X` killed at `T_a`, the first piece that 4 tests.
    2. Endpoint conditioning on determining tests (`H, H'` bounded continuous functions of finitely
       many time integrals, 5.3, step 2; `f ≥ 0` continuous with compact support in `(0, ∞)`). The
-      laws `Q^t(· | |X_t| < ε)` converge weakly to the bridge `B_t` of length `t` on `D([0, t];ℝ)`:
+      laws `Q^t(· | |X_{t−}| < ε)`, conditioned on the endpoint before killing (under `Q^t` the
+      coordinate at `t` is already `0`; `X_{t−} = X_t` almost surely, no fixed jumps), converge weakly
+      to the bridge `B_t` of length `t` on `D([0, t];ℝ)`:
       in total variation on `[0, t']`, `t' < t` (B96, Proposition VIII.11, with Scheffé's lemma), and
       near `t` the conditioned path is a reversed conditioned path (B96, Lemma II.2), so stopping at
       `t' ↑ t` costs little uniformly in `ε`; the pieces at the minimum are continuous at
-      `B_t`-almost every path (6.2). So `∫ dt f(t)p_t(0) Q^t(H(pre)H'(post) | |X_t| < ε)` tends to
+      `B_t`-almost every path (6.2). So `∫ dt f(t)p_t(0) Q^t(H(pre)H'(post) | |X_{t−}| < ε)` tends to
       the same integral under `B_t`. Rewritten by 1, with minimum `−y`, post-minimum piece `ω` and
-      `t = T_y + u`, so `X_t = ω(u) − y`, conditioning contributes the exact weight
+      `t = T_y + u`, so the live endpoint is `X_{t−} = ω(u) − y`, conditioning contributes the exact weight
       `1{|ω(u) − y| < ε} p_t(0)/∫_{−ε}^{ε} p_t(z) dz`. For `supp f ⊆ [m, M] ⊂ (0, ∞)`,
       `2ε p_t(0)/∫_{−ε}^{ε} p_t → 1` uniformly in `t ∈ [m, M]` (joint continuity and
       `p_t(0) = t^{−1/α}p_1(0) > 0`, 1.4; for `√2 B` the ratio is not `1` at any `ε > 0`), and
