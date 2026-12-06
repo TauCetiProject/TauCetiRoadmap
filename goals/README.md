@@ -105,7 +105,7 @@ has it.
   only where this directory's reading does: layers with needs of their own text are items, and a
   choice of route holds its section.
 - **LMFDB** (`LMFDB.toml`, list `LMFDB-items.md`): the definitions and theorems that the objects
-  displayed and searched in the LMFDB rest on, as sections and layers of 27 roadmaps and the 808
+  displayed and searched in the LMFDB rest on, as sections and layers of 27 roadmaps and the 892
   items they need. It is not assignable: its list publishes what the goal contains and in what
   order, and no worker takes items from it. Much of what its sections ask is already in the
   library, and nothing yet records that per section.

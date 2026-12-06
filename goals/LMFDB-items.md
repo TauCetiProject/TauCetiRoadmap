@@ -10,30 +10,30 @@ states. Prove each item in the generality its README states, never by a shortcut
 the examples the database stores or for a labelled instance.
 
 Owner: TauCetiProject/roadmap-reviewers. Roots: EllipticCurves (Layer 4, Layer 6, Layer 7);
-ModularForms (Layer 0, Layer 1, Layer 4, Layer 5, 10A, 10B, 10C, Layer 11); FuchsianOrbifolds (2.1,
-2.3, 2.4, 2.5, 2.6, 4.2, 4.5, 5.1, 5.2, 5.3, 5.5, 5.6, 6.1); BelyiMaps (0.4, 0.6, 0.7, 1.4, 1.5,
-1.6, 3.4, 8.5, 8.6, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6); ModularCurves (0.1, 0.2, 0.3, 0.4, 0.5,
-0.6, 0.7, 0.8, 1.1, 1.2, 1.3, 1.4, 1.5, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.4, 3.5, 3.6, 4.1, 4.2,
-4.3, 5.1, 5.2, 6.1, 6.2, 6.3, 6.5, 8.4, 8.5, 8.8, 9.1, 9.2, 9.4); JacobianChallenge (B.1, B.4, C.1,
-C.2, D.1, D.3, D.4, D.6, D.7, E.1, E.2, E.3, E.4, E.5, E.6, E.7, F.1); ComplexManifolds (4.1);
-ComplexTori (1.1, 1.3); ComplexCurveModuli (0.4); ComplexKahlerGeometry (1.1, 1.3, 2.4, 5.5, 5.7,
-5.9, 5.10, 6.1, 6.3); AlgebraicCurves (10.5, 12C); EtaleCohomologyFoundations (F.4.0);
-StableReduction (Layer 0, Layer 1, Layer 2, Layer 3, Layer 4, Layer 5, Layer 6, Layer 7, 8.1, 8.2,
-8.3, 8.4, 8.5, 8.6, 8.7); SchemeAndStackFoundations (0.3, 0.4, 0.5, 0.6, 0.7, 0.9, 0.11, 0.12, 0.13,
-0.17, 0.18, 0.23, 1.1, 2.1, 2.2, 2.3, 2.6, 2.7, 2.9, 2.10, 2.11, 2.12, 2.18, 2.19, 2.20, 2.21, 3.1,
-3.2, 3.3, 3.4, 3.6, 3.7, 4.1, 4.7, 4.8, 4.9, 4.11, 4.12, 4.13, 4.14, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6,
-5.7, 5.8, 5.9, 5.10); ClassFieldTheory (Layer 5, Layer 10, Layer 11, Layer 12, Layer 13);
-ClassicalArithmeticCompletion (1.11, 1.12, 1.16, 1.19, 1.23, 1.33, 1.36, 1.38, 1.39, 1.46, 1.47,
-1.50, 1.53, 1.55, 1.60, 3.5, 3.25, 3.26, 3.42, 3.48, 5.4, 7.4, 7.6, 7.7, 7.8, 7.12, 7.20, 7.21,
-7.23, 7.24, 7.32, 7.40, 7.42, 7.48, 7.49, 7.54, 7.55, 7.56, 7.68, 7.72, 7.77); NewtonPolygons (6.2);
-GlobalNumberFields (Layer 11), archived in Completed/GlobalNumberFields;
-ImaginaryQuadraticClassNumber (1.1, 1.2, 1.3, 1.4, 2.1, 2.2); AlgebraicTopology (8.7);
-DifferentialGeometry (6.1); RootSystems (Layer 5); DiophantineApproximationAndTranscendence (3.1,
-3.6, 3.7, 4.1, 4.3, 4.4, 4.5); ThetaSeries (1.1, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 3.1,
-3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, Layer 5, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, Layer 7, 8.1, 8.2,
-8.3, 8.4, 8.5); IntegralLattices (Layer 0, Layer 2, 3D, 3F, N1, 4G, 6C, 6D, 6E, 6G, Layer 7, Layer
-9); MassFormula (3.2, 3.4, 3.6, 3.7, 4.1, 4.2, 4.3, 4.5, 4.6); Rank24LatticeConstructions (Layer 1,
-Layer 2, Layer 3, Layer 6).
+ModularForms (Layer 0, Layer 1, Layer 4, Layer 5, Layer 8, Layer 9, Layer 10, Layer 11);
+FuchsianOrbifolds (2.1, 2.3, 2.4, 2.5, 2.6, 4.2, 4.5, 5.1, 5.2, 5.3, 5.5, 5.6, 6.1); BelyiMaps (0.4,
+0.6, 0.7, 1.4, 1.5, 1.6, 3.4, 8.5, 8.6, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6); ModularCurves (0.1,
+0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.1, 1.2, 1.3, 1.4, 1.5, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.4,
+3.5, 3.6, 4.1, 4.2, 4.3, 5.1, 5.2, 6.1, 6.2, 6.3, 6.5, 8.4, 8.5, 8.8, 9.1, 9.2, 9.4, Layer 10);
+JacobianChallenge (B.1, B.4, C.1, C.2, D.1, D.3, D.4, D.6, D.7, E.1, E.2, E.3, E.4, E.5, E.6, E.7,
+F.1); ComplexManifolds (4.1); ComplexTori (1.1, 1.3); ComplexCurveModuli (0.4);
+ComplexKahlerGeometry (1.1, 1.3, 2.4, 5.5, 5.7, 5.9, 5.10, 6.1, 6.3); AlgebraicCurves (10.5, 12C);
+EtaleCohomologyFoundations (F.4.0); StableReduction (Layer 0, Layer 1, Layer 2, Layer 3, Layer 4,
+Layer 5, Layer 6, Layer 7, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7); SchemeAndStackFoundations (0.3, 0.4,
+0.5, 0.6, 0.7, 0.9, 0.11, 0.12, 0.13, 0.17, 0.18, 0.23, 1.1, 2.1, 2.2, 2.3, 2.6, 2.7, 2.9, 2.10,
+2.11, 2.12, 2.18, 2.19, 2.20, 2.21, 3.1, 3.2, 3.3, 3.4, 3.6, 3.7, 4.1, 4.7, 4.8, 4.9, 4.11, 4.12,
+4.13, 4.14, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10); ClassFieldTheory (Layer 5, Layer 10,
+Layer 11, Layer 12, Layer 13); ClassicalArithmeticCompletion (1.11, 1.12, 1.16, 1.19, 1.23, 1.33,
+1.36, 1.38, 1.39, 1.46, 1.47, 1.50, 1.53, 1.55, 1.60, 3.5, 3.25, 3.26, 3.42, 3.48, 5.4, 7.4, 7.6,
+7.7, 7.8, 7.12, 7.20, 7.21, 7.23, 7.24, 7.32, 7.40, 7.42, 7.48, 7.49, 7.54, 7.55, 7.56, 7.68, 7.72,
+7.77); NewtonPolygons (6.2); GlobalNumberFields (Layer 11), archived in
+Completed/GlobalNumberFields; ImaginaryQuadraticClassNumber (1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 3.1, 3.2,
+3.3, 3.4, 3.5, 3.6); AlgebraicTopology (8.7); DifferentialGeometry (6.1); RootSystems (Layer 5);
+DiophantineApproximationAndTranscendence (3.1, 3.6, 3.7, 4.1, 4.3, 4.4, 4.5); ThetaSeries (1.1, 1.6,
+2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, Layer 5, 6.1,
+6.2, 6.3, 6.4, 6.5, 6.6, Layer 7, 8.1, 8.2, 8.3, 8.4, 8.5); IntegralLattices (Layer 0, Layer 2, 3D,
+3F, N1, 4G, 6C, 6D, 6E, 6G, Layer 7, Layer 9); MassFormula (3.2, 3.4, 3.6, 3.7, 4.1, 4.2, 4.3, 4.5,
+4.6); Rank24LatticeConstructions (Layer 1, Layer 2, Layer 3, Layer 6).
 
 This list is not yet a work list: it carries no target-list marker, so a worker refuses it. It
 publishes what the goal contains and in what order its items depend on each other.
@@ -66,12 +66,55 @@ lists included. A line starting with `>` records a dependency that `goals/cycle-
 sets aside to order the work; the item it names stays in the goal. `goals/DIAGNOSTICS.md` lists what
 the reader could not settle.
 
+## AdicSpacesPartIII
+- [ ] `AdicSpacesPartIII.F0.7` — §F0.7 Grothendieck's existence theorem (fp: fafde86393cb; needs: DerivedModuleAlgebra.1.1, SchemeAndStackFoundations.4.10)
+
+## AlgebraicModuliForArithmeticGeometry
+- [ ] `AlgebraicModuliForArithmeticGeometry.1.1` — §1.1 Projective quotients and all integer twists (fp: d9e9781cdb80; needs: SchemeAndStackFoundations.0.3, SchemeAndStackFoundations.5.4, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
+- [ ] `AlgebraicModuliForArithmeticGeometry.1.1a` — §1.1a Signatures of the projective-bundle carriers (fp: d97942c9121e; needs: SchemeAndStackFoundations.0.3, SchemeAndStackFoundations.2.6, SchemeAndStackFoundations.4.12, SchemeAndStackFoundations.5.3, SchemeAndStackFoundations.5.4, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
+- [ ] `AlgebraicModuliForArithmeticGeometry.1.2` — §1.2 Cohomology and multiplication (fp: b40744a3cb9a; needs: SchemeAndStackFoundations.2.6, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
+- [ ] `AlgebraicModuliForArithmeticGeometry.1.3` — §1.3 Coherent quotients, Plücker and partial flags (fp: b81aca877f3c; needs: none)
+- [ ] `AlgebraicModuliForArithmeticGeometry.1.4` — §1.4 Relative very ampleness (fp: 5dd1e105ef59; needs: StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
+- [ ] `AlgebraicModuliForArithmeticGeometry.1.5` — §1.5 Hilbert polynomials and regularity (fp: 0e2839570187; needs: SchemeAndStackFoundations.4.12, SchemeAndStackFoundations.4.14, SchemeAndStackFoundations.5.1, SchemeAndStackFoundations.5.2, SchemeAndStackFoundations.5.3, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
+- [ ] `AlgebraicModuliForArithmeticGeometry.1.5a` — §1.5a Hilbert functions (fp: 25dfb2931746; needs: SchemeAndStackFoundations.0.3, SchemeAndStackFoundations.2.6, SchemeAndStackFoundations.4.12, SchemeAndStackFoundations.5.3, SchemeAndStackFoundations.5.4, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
+- [ ] `AlgebraicModuliForArithmeticGeometry.1.6` — §1.6 Chow parameters and numerical boundedness (fp: d54cc2f2bc4d; needs: SchemeAndStackFoundations.0.8, SchemeAndStackFoundations.0.9, SchemeAndStackFoundations.4.12, SchemeAndStackFoundations.5.1, SchemeAndStackFoundations.5.2, SchemeAndStackFoundations.5.3, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
+- [ ] `AlgebraicModuliForArithmeticGeometry.1.7` — §1.7 Determinantal and Frobenius loci (fp: a6a26b76f669; needs: none)
+- [ ] `AlgebraicModuliForArithmeticGeometry.1.7a` — §1.7a Finite coefficient transport (fp: fba2c3cb3db1; needs: SchemeAndStackFoundations.0.3, SchemeAndStackFoundations.2.6, SchemeAndStackFoundations.4.12, SchemeAndStackFoundations.5.3, SchemeAndStackFoundations.5.4, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
+- [ ] `AlgebraicModuliForArithmeticGeometry.2.1` — §2.1 Hilbert families and graph parameters (fp: 1643e90955e9; needs: SchemeAndStackFoundations.0.8, SchemeAndStackFoundations.4.14)
+- [ ] `AlgebraicModuliForArithmeticGeometry.2.1a` — §2.1a Nonflat test points (fp: 7d3197dfc46f; needs: AlgebraicModuliForArithmeticGeometry.1.1, AlgebraicModuliForArithmeticGeometry.1.1a, AlgebraicModuliForArithmeticGeometry.1.2, AlgebraicModuliForArithmeticGeometry.1.3, AlgebraicModuliForArithmeticGeometry.1.4, AlgebraicModuliForArithmeticGeometry.1.5, AlgebraicModuliForArithmeticGeometry.1.5a, AlgebraicModuliForArithmeticGeometry.1.6, AlgebraicModuliForArithmeticGeometry.1.7, AlgebraicModuliForArithmeticGeometry.1.7a, ComplexComparisonPartII.C1.9, SchemeAndStackFoundations.4.12, SchemeAndStackFoundations.4.14)
+- [ ] `AlgebraicModuliForArithmeticGeometry.2.2` — §2.2 Automorphisms and bounded quotients (fp: 930c7ee33f16; needs: AlgebraicModuliForArithmeticGeometry.1.3, AlgebraicModuliForArithmeticGeometry.1.5, AlgebraicModuliForArithmeticGeometry.2.1, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.2.18, SchemeAndStackFoundations.4.14)
+- [ ] `AlgebraicModuliForArithmeticGeometry.2.3` — §2.3 Coherent dévissage (fp: 41682dea97d2; needs: AdicSpacesPartIII.F0.7, SchemeAndStackFoundations.2.6, SchemeAndStackFoundations.4.12)
+- [ ] `AlgebraicModuliForArithmeticGeometry.3.1` — §3.1 Pullback coherence and fpqc descent (fp: 6b41dab6b30b; needs: SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11)
+- [ ] `AlgebraicModuliForArithmeticGeometry.3.2` — §3.2 Tensor overlap and coalgebra comparison (fp: 895c9df589a1; needs: none)
+- [ ] `AlgebraicModuliForArithmeticGeometry.3.3` — §3.3 Chosen affine pullbacks and equalizer coordinates (fp: 07eedfa10755; needs: none)
+- [ ] `AlgebraicModuliForArithmeticGeometry.3.3a` — §3.3a Signatures of the descent carriers (fp: f84bf6d788ef; needs: ReductiveGroupsPartII.RG2.0a.1, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.2, SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.1.17)
+- [ ] `AlgebraicModuliForArithmeticGeometry.3.4` — §3.4 Relative Hom and Weil restriction (fp: 516390fe8038; needs: ReductiveGroupsPartII.RG2.0a.1, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.2, SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.1.12, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.15, SchemeAndStackFoundations.1.16, SchemeAndStackFoundations.1.17, SchemeAndStackFoundations.1.18, SchemeAndStackFoundations.1.19, SchemeAndStackFoundations.1.20, SchemeAndStackFoundations.1.21, SchemeAndStackFoundations.1.22, SchemeAndStackFoundations.1.22a, SchemeAndStackFoundations.1.23, SchemeAndStackFoundations.1.24, SchemeAndStackFoundations.1.25)
+- [ ] `AlgebraicModuliForArithmeticGeometry.3.5` — §3.5 Geometric comparisons and polarized descent (fp: 2630598765fb; needs: AlgebraicModuliForArithmeticGeometry.3.1, ReductiveGroupsPartII.RG2.0a.1, SchemeAndStackFoundations.1.2, SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
+- [ ] `AlgebraicModuliForArithmeticGeometry.7.6.1` — §7.6.1 Relative classes and section rigidifications (fp: e792b602ecc6; needs: SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11)
+- [ ] `AlgebraicModuliForArithmeticGeometry.7.7` — §7.7 Ringed étale sites, invertible modules and derived objects (fp: c99ff0f7a7cf; needs: SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.2.1, SchemeAndStackFoundations.2.18)
+
+## ComplexComparisonPartII
+- [ ] `ComplexComparisonPartII.C-1.1` — §C-1.1 Analytic local models and scheme analytification (fp: 1262b9a7d363; needs: RealAnalyticGeometry.3.2, ReductiveGroups.3A.5c, ReductiveGroups.3A.5d, ReductiveGroups.3A.5e, ComplexKahlerGeometry.3.1, ComplexKahlerGeometry.3.2, ComplexKahlerGeometry.3.3, ComplexKahlerGeometry.3.4, ComplexKahlerGeometry.3.5, ComplexKahlerGeometry.4.1, ComplexKahlerGeometry.4.2, ComplexKahlerGeometry.4.3, ComplexKahlerGeometry.4.4, ComplexKahlerGeometry.4.5)
+- [ ] `ComplexComparisonPartII.C-1.2` — §C-1.2 Complex analytic quotients and completed stalks (fp: 402f331aad50; needs: AlgebraicModuliForArithmeticGeometry.3.1, AlgebraicModuliForArithmeticGeometry.3.2, AlgebraicModuliForArithmeticGeometry.3.3, AlgebraicModuliForArithmeticGeometry.3.3a, AlgebraicModuliForArithmeticGeometry.3.4, AlgebraicModuliForArithmeticGeometry.3.5, AlgebraicModuliForArithmeticGeometry.7.6.1, ComplexComparisonPartII.C-1.1, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10)
+- [ ] `ComplexComparisonPartII.C0.1` — §C0.1 Coherent analytic modules (fp: d8ddc4ffdbe5; needs: ComplexComparisonPartII.C-1.1, RealAnalyticGeometry.3.2, ComplexKahlerGeometry.4.1, ComplexKahlerGeometry.4.2, ComplexKahlerGeometry.4.3, ComplexKahlerGeometry.4.4, ComplexKahlerGeometry.4.5)
+- [ ] `ComplexComparisonPartII.C0.2` — §C0.2 Coherent analytic ideals and nilpotent quotients (fp: b2a803d78e44; needs: ComplexComparisonPartII.C-1.1, RealAnalyticGeometry.3.2)
+- [ ] `ComplexComparisonPartII.C0.3` — §C0.3 Holomorphic vector bundles and locally free modules (fp: 5c5db624d6fc; needs: ComplexComparisonPartII.C-1.1, RealAnalyticGeometry.3.2, ComplexKahlerGeometry.4.1, ComplexKahlerGeometry.4.2, ComplexKahlerGeometry.4.3, ComplexKahlerGeometry.4.4, ComplexKahlerGeometry.4.5)
+- [ ] `ComplexComparisonPartII.C0.4` — §C0.4 Coherent analytification (fp: 6864ad57a86a; needs: ComplexComparisonPartII.C-1.1, ComplexComparisonPartII.C-1.2)
+- [ ] `ComplexComparisonPartII.C0.5` — §C0.5 The exchange map for higher direct images (fp: c5893ff86c5e; needs: SchemeAndStackFoundations.2.1)
+- [ ] `ComplexComparisonPartII.C0.7` — §C0.7 Coherent analytification on algebraic spaces (fp: e59b68d4329a; needs: AlgebraicModuliForArithmeticGeometry.3.1, AlgebraicModuliForArithmeticGeometry.3.2, AlgebraicModuliForArithmeticGeometry.3.3, AlgebraicModuliForArithmeticGeometry.3.3a, AlgebraicModuliForArithmeticGeometry.3.4, AlgebraicModuliForArithmeticGeometry.3.5, AlgebraicModuliForArithmeticGeometry.7.7, ComplexComparisonPartII.C-1.2, ComplexComparisonPartII.C0.1, ComplexComparisonPartII.C0.2, ComplexComparisonPartII.C0.3, ComplexComparisonPartII.C0.4, ComplexComparisonPartII.C0.5, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.2.2)
+- [ ] `ComplexComparisonPartII.C1.9` — §C1.9 Projective and proper coherent GAGA (fp: d01fdb454ed4; needs: AlgebraicModuliForArithmeticGeometry.1.2, AlgebraicModuliForArithmeticGeometry.2.3, AlgebraicModuliForArithmeticGeometry.3.5, ComplexComparisonPartII.C-1.1, ComplexComparisonPartII.C-1.2, ComplexComparisonPartII.C0.3, ComplexComparisonPartII.C0.7, ComplexKahlerGeometry.3.1, SchemeAndStackFoundations.2.2, SchemeAndStackFoundations.2.6, SchemeAndStackFoundations.4.12)
+- [ ] `ComplexComparisonPartII.C4.4` — §C4.4 Holomorphic maps out of proper schemes (fp: 3882a0adbad5; needs: AlgebraicModuliForArithmeticGeometry.2.1, AlgebraicModuliForArithmeticGeometry.2.1a, AlgebraicModuliForArithmeticGeometry.2.2, AlgebraicModuliForArithmeticGeometry.2.3, AlgebraicModuliForArithmeticGeometry.3.1, AlgebraicModuliForArithmeticGeometry.3.2, AlgebraicModuliForArithmeticGeometry.3.3, AlgebraicModuliForArithmeticGeometry.3.3a, AlgebraicModuliForArithmeticGeometry.3.4, AlgebraicModuliForArithmeticGeometry.3.5, ComplexComparisonPartII.C-1.2, ComplexComparisonPartII.C1.9, SchemeAndStackFoundations.1.1)
+
+## DerivedModuleAlgebra
+- [ ] `DerivedModuleAlgebra.1.1` — §1.1 Derived limits of towers (fp: 76df0ab67917; needs: none)
+
 ## FormalLaurentPuiseux
 - [ ] `FormalLaurentPuiseux.L1` — §L1 formal substitutions and coordinate groups (serves: AlgebraicCurves, NewtonPolygons; fp: 83d0d03bb900; needs: none)
 - [ ] `FormalLaurentPuiseux.L2` — §L2 continuous derivations and one-forms (serves: AlgebraicCurves; fp: 1888622c27c3; needs: none)
 - [ ] `FormalLaurentPuiseux.L3` — §L3 residue, primitives and coefficient duality (serves: AlgebraicCurves; fp: 651cf6b3586e; needs: none)
 
 ## GeometricTopology
+- [ ] `GeometricTopology.1.5` — §1.5 Tubular neighbourhoods (fp: e5cefad4318d; needs: none)
 - [ ] `GeometricTopology.1.6` — §1.6 PL manifolds through charts (fp: 4d624af5a788; needs: none)
 - [ ] `GeometricTopology.11.1` — §11.1 The realization and its CW structure (fp: e038c71e972d; needs: none)
 - [ ] `GeometricTopology.11.3` — §11.3 Smooth triangulations and combinatorial manifolds (serves: AlgebraicTopology; fp: 5b5f19371043; needs: GeometricTopology.1.6, GeometricTopology.11.1)
@@ -119,6 +162,9 @@ the reader could not settle.
 - [ ] `GrothendieckEulerForms.3.6` — §3.6 Graded resolutions (serves: SchemeAndStackFoundations; fp: f2980e2f7ac5; needs: GrothendieckEulerForms.2.6, GrothendieckEulerForms.3.1, GrothendieckEulerForms.3.2, GrothendieckEulerForms.3.3, GrothendieckEulerForms.3.4, GrothendieckEulerForms.3.5)
 - [ ] `GrothendieckEulerForms.3.7` — §3.7 Linear resolutions and the Koszul boundary (serves: SchemeAndStackFoundations; fp: f28091375e68; needs: GrothendieckEulerForms.3.5, GrothendieckEulerForms.3.6)
 
+## ModularCurvesPartII
+- [ ] `ModularCurvesPartII.1.1` — §1.1 The normalized lattice Weierstrass model (serves: ImaginaryQuadraticClassNumber; fp: ca16d2aab749; needs: ComplexComparisonPartII.C4.4)
+
 ## PDE
 - [ ] `PDE.1.1` — §1.1 [A1] Weak derivatives and Sobolev classes on intervals (serves: ComplexCurveModuli; fp: 4cd3c74a3b19; needs: none)
 - [ ] `PDE.1.3` — §1.3 [A3] Agreement with the Bessel-potential scale (serves: ComplexKahlerGeometry; fp: 22ce7ad34021; needs: PDE.2.3)
@@ -130,6 +176,26 @@ the reader could not settle.
 
 ## PseudodifferentialOperators
 - [ ] `PseudodifferentialOperators.P1.0` — §P1.0 Differential-operator core (serves: ComplexKahlerGeometry; fp: 43f509d89aa5; needs: ComplexKahlerGeometry.5.1)
+
+## RealAnalyticGeometry
+- [ ] `RealAnalyticGeometry.0.1` — §0.1 Analytic germs on a manifold and their complexification (fp: a08a88e1fabc; needs: none)
+- [ ] `RealAnalyticGeometry.0.2` — §0.2 Chartwise analytic submanifolds (fp: e54b7314b5a2; needs: RealAnalyticGeometry.0.1, ComplexKahlerGeometry.3.1)
+- [ ] `RealAnalyticGeometry.3.0` — §3.0 [R3.0] Global complexification and tubes (fp: 1f5c662ca36e; needs: GeometricTopology.1.5, RealAnalyticGeometry.0.1, RealAnalyticGeometry.0.2, ComplexKahlerGeometry.3.1)
+- [ ] `RealAnalyticGeometry.3.1` — §3.1 [R3.1] Weighted estimates, Stein criteria and approximation (fp: 66ea04cfe9bf; needs: RealAnalyticGeometry.3.0, ComplexKahlerGeometry.4.1, ComplexKahlerGeometry.4.2, ComplexKahlerGeometry.4.3, ComplexKahlerGeometry.4.4, ComplexKahlerGeometry.4.5, ComplexKahlerGeometry.5.1, ComplexKahlerGeometry.5.9, ComplexKahlerGeometry.6.1)
+- [ ] `RealAnalyticGeometry.3.2` — §3.2 [R3.2] Coherent Cartan theory from compact generation (fp: 23e3f20c2778; needs: RealAnalyticGeometry.3.1, ComplexKahlerGeometry.2.1, ComplexKahlerGeometry.2.2, ComplexKahlerGeometry.2.3, ComplexKahlerGeometry.2.4, ComplexKahlerGeometry.2.5, ComplexKahlerGeometry.3.1, ComplexKahlerGeometry.3.2, ComplexKahlerGeometry.3.3, ComplexKahlerGeometry.3.4, ComplexKahlerGeometry.3.5, ComplexKahlerGeometry.4.1, ComplexKahlerGeometry.4.2, ComplexKahlerGeometry.4.3, ComplexKahlerGeometry.4.4, ComplexKahlerGeometry.4.5)
+
+## ReductiveGroups
+- [ ] `ReductiveGroups.Layer0` — Layer 0: the functor of points and the three-way dictionary (fp: 40732b4143a8; needs: SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.15)
+- [ ] `ReductiveGroups.Layer1` — Layer 1: representations = comodules (fp: ba0d2fa140bf; needs: ReductiveGroups.Layer0)
+- [ ] `ReductiveGroups.1.1` — §1.1 Rational cohomology and algebraic induction (fp: 5d1a9f572f4e; needs: ReductiveGroups.Layer0)
+- [ ] `ReductiveGroups.Layer2` — Layer 2: Lie algebra and the adjoint representation (fp: 98260de6721d; needs: ReductiveGroups.Layer0, ReductiveGroups.Layer1, ReductiveGroups.1.1)
+- [ ] `ReductiveGroups.3A.5b` — §3A.5b Points with values in a local topological algebra (fp: 1a42f6169ae2; needs: none)
+- [ ] `ReductiveGroups.3A.5c` — §3A.5c Classical complex points (fp: f4e3b54aa988; needs: ReductiveGroups.3A.5b, SchemeAndStackFoundations.4.12)
+- [ ] `ReductiveGroups.3A.5d` — §3A.5d Smooth charts (fp: f026323eb867; needs: ReductiveGroups.3A.5c, SchemeAndStackFoundations.0.8)
+- [ ] `ReductiveGroups.3A.5e` — §3A.5e The complex Lie group G[ℂ] (fp: 9fe31003cad1; needs: ReductiveGroups.Layer1, ReductiveGroups.1.1, ReductiveGroups.Layer2, ReductiveGroups.3A.5b, ReductiveGroups.3A.5c, ReductiveGroups.3A.5d)
+
+## ReductiveGroupsPartII
+- [ ] `ReductiveGroupsPartII.RG2.0a.1` — §RG2.0a.1 the functor and its representing algebra (fp: e95c1fc4f50c; needs: ReductiveGroups.Layer0)
 
 ## RiemannianManifoldsWithConvexBoundary
 - [ ] `RiemannianManifoldsWithConvexBoundary.1.1` — §1.1 Tangent, inward and outward directions (fp: dad911ca255c; needs: DifferentialGeometry.5.1)
@@ -205,9 +271,9 @@ the reader could not settle.
 - [ ] `AlgebraicCurves.8.9` — §8.9 Completion and the local-field boundary (serves: BelyiMaps; fp: 7d35ad598829; needs: AlgebraicCurves.5.7, AlgebraicCurves.8.6, AlgebraicCurves.8.7, AlgebraicCurves.8.8)
 - [ ] `AlgebraicCurves.8.10` — §8.10 Composita (serves: BelyiMaps; fp: 18b70ef61864; needs: AlgebraicCurves.6.5, AlgebraicCurves.7.2)
 - [ ] `AlgebraicCurves.8.11` — §8.11 Inseparable extensions and genus estimates (serves: BelyiMaps; fp: ae5d122f6d1b; needs: AlgebraicCurves.6.3, AlgebraicCurves.8.5)
-- [ ] `AlgebraicCurves.9.1` — §9.1 Ω[F⁄k] is one-dimensional (fp: 2c3be42b6803; needs: AlgebraicCurves.0.1, AlgebraicCurves.0.2, AlgebraicCurves.0.3, AlgebraicCurves.0.4, AlgebraicCurves.0.5, AlgebraicCurves.1.1, AlgebraicCurves.1.2, AlgebraicCurves.2.1, AlgebraicCurves.2.2, AlgebraicCurves.2.3, AlgebraicCurves.3.1, AlgebraicCurves.3.2, AlgebraicCurves.3.3, AlgebraicCurves.3.4, AlgebraicCurves.3.5, AlgebraicCurves.3.6)
-- [ ] `AlgebraicCurves.9.2` — §9.2 Local expansions and residues (fp: a78b1d5233a3; needs: FormalLaurentPuiseux.L1, FormalLaurentPuiseux.L2, FormalLaurentPuiseux.L3, AlgebraicCurves.5.7, AlgebraicCurves.9.1)
-- [ ] `AlgebraicCurves.9.3` — §9.3 The comparison theorem and the residue theorem (fp: 29de36160340; needs: AlgebraicCurves.5.7, AlgebraicCurves.7.3, AlgebraicCurves.9.1, AlgebraicCurves.9.2)
+- [ ] `AlgebraicCurves.9.1` — §9.1 Ω[F⁄k] is one-dimensional (serves: ModularCurves; fp: 2c3be42b6803; needs: AlgebraicCurves.0.1, AlgebraicCurves.0.2, AlgebraicCurves.0.3, AlgebraicCurves.0.4, AlgebraicCurves.0.5, AlgebraicCurves.1.1, AlgebraicCurves.1.2, AlgebraicCurves.2.1, AlgebraicCurves.2.2, AlgebraicCurves.2.3, AlgebraicCurves.3.1, AlgebraicCurves.3.2, AlgebraicCurves.3.3, AlgebraicCurves.3.4, AlgebraicCurves.3.5, AlgebraicCurves.3.6)
+- [ ] `AlgebraicCurves.9.2` — §9.2 Local expansions and residues (serves: ModularCurves; fp: a78b1d5233a3; needs: FormalLaurentPuiseux.L1, FormalLaurentPuiseux.L2, FormalLaurentPuiseux.L3, AlgebraicCurves.5.7, AlgebraicCurves.9.1)
+- [ ] `AlgebraicCurves.9.3` — §9.3 The comparison theorem and the residue theorem (serves: ModularCurves; fp: 29de36160340; needs: AlgebraicCurves.5.7, AlgebraicCurves.7.3, AlgebraicCurves.9.1, AlgebraicCurves.9.2)
 - [ ] `AlgebraicCurves.10.5` — §10.5 Smooth plane curves (fp: 18cb434e81da; needs: AlgebraicCurves.7.4, AlgebraicCurves.8.2, AlgebraicCurves.9.3, AlgebraicCurves.12B.0)
 - [ ] `AlgebraicCurves.12B.0` — §12B.0 The early regular model, regular constants and smooth-model base change (serves: BelyiMaps; fp: cabb5093f339; needs: AlgebraicCurves.0.1, AlgebraicCurves.0.2, AlgebraicCurves.0.3, AlgebraicCurves.0.4, AlgebraicCurves.0.5, AlgebraicCurves.1.1, AlgebraicCurves.1.2, AlgebraicCurves.2.1, AlgebraicCurves.2.2, AlgebraicCurves.2.3, AlgebraicCurves.3.1, AlgebraicCurves.3.2, AlgebraicCurves.3.3, AlgebraicCurves.3.4, AlgebraicCurves.3.5, AlgebraicCurves.3.6, AlgebraicCurves.4.1, AlgebraicCurves.4.2, AlgebraicCurves.4.3, AlgebraicCurves.4.4, AlgebraicCurves.5.1, AlgebraicCurves.5.2, AlgebraicCurves.5.3, AlgebraicCurves.5.4, AlgebraicCurves.5.5, AlgebraicCurves.5.6, AlgebraicCurves.5.7, AlgebraicCurves.7.1, AlgebraicCurves.8.1)
 - [ ] `AlgebraicCurves.12B.0a` — §12B.0a generic regular constants (serves: BelyiMaps; fp: 9345ad03b1c9; needs: AlgebraicCurves.0.1, AlgebraicCurves.0.2, AlgebraicCurves.0.3, AlgebraicCurves.0.4, AlgebraicCurves.0.5, AlgebraicCurves.1.1, AlgebraicCurves.1.2, AlgebraicCurves.2.1, AlgebraicCurves.2.2, AlgebraicCurves.2.3, AlgebraicCurves.3.1, AlgebraicCurves.3.2, AlgebraicCurves.3.3, AlgebraicCurves.3.4, AlgebraicCurves.3.5, AlgebraicCurves.3.6, AlgebraicCurves.4.1, AlgebraicCurves.4.2, AlgebraicCurves.4.3, AlgebraicCurves.4.4, AlgebraicCurves.5.1, AlgebraicCurves.5.2, AlgebraicCurves.5.3, AlgebraicCurves.5.4, AlgebraicCurves.5.5, AlgebraicCurves.5.6, AlgebraicCurves.5.7, AlgebraicCurves.7.1, AlgebraicCurves.8.1)
@@ -354,10 +420,10 @@ the reader could not settle.
 - [ ] `ClassFieldTheory.5.1` — §5.1 Mathematical interface (serves: SchemeAndStackFoundations; fp: 6f5f904d0bf6; needs: ClassFieldTheory.0.1)
 - [ ] `ClassFieldTheory.6.1` — §6.1 Mathematical interface (fp: b82176bd4ce3; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.3.1, ClassFieldTheory.4.1, ClassFieldTheory.5.1)
 - [ ] `ClassFieldTheory.7.1` — §7.1 Local reciprocity and conductor comparisons (fp: a16025a86b72; needs: ClassFieldTheory.5.1, ClassFieldTheory.6.1)
-- [ ] `ClassFieldTheory.10.1` — §10.1 Mathematical interface (fp: f8dd261e72a8; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.4.1, ClassFieldTheory.5.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1)
-- [ ] `ClassFieldTheory.11.1` — §11.1 Mathematical interface (fp: d7e18065ba50; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.3.1, ClassFieldTheory.4.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1, ClassFieldTheory.10.1)
-- [ ] `ClassFieldTheory.12.1` — §12.1 Mathematical interface (fp: e1f284d8cf73; needs: ClassFieldTheory.4.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1)
-- [ ] `ClassFieldTheory.13.1` — §13.1 Class fields and the global comparisons (fp: c35aa50f5ec7; needs: ClassFieldTheory.7.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.12.1)
+- [ ] `ClassFieldTheory.10.1` — §10.1 Mathematical interface (serves: ImaginaryQuadraticClassNumber; fp: f8dd261e72a8; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.4.1, ClassFieldTheory.5.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1)
+- [ ] `ClassFieldTheory.11.1` — §11.1 Mathematical interface (serves: ImaginaryQuadraticClassNumber; fp: d7e18065ba50; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.3.1, ClassFieldTheory.4.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1, ClassFieldTheory.10.1)
+- [ ] `ClassFieldTheory.12.1` — §12.1 Mathematical interface (serves: ImaginaryQuadraticClassNumber; fp: e1f284d8cf73; needs: ClassFieldTheory.4.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1)
+- [ ] `ClassFieldTheory.13.1` — §13.1 Class fields and the global comparisons (serves: ImaginaryQuadraticClassNumber; fp: c35aa50f5ec7; needs: ClassFieldTheory.7.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.12.1)
 
 ## ClassicalArithmeticCompletion
 - [ ] `ClassicalArithmeticCompletion.1.11` — §1.11 The norm of a prime not dividing n is one modulo n (fp: c8d26b250b05; needs: none)
@@ -569,6 +635,12 @@ the reader could not settle.
 - [ ] `ImaginaryQuadraticClassNumber.1.4` — §1.4 Orders and conductor comparisons (fp: 21051c7d5d37; needs: ImaginaryQuadraticClassNumber.1.1, ImaginaryQuadraticClassNumber.1.2, ImaginaryQuadraticClassNumber.1.3)
 - [ ] `ImaginaryQuadraticClassNumber.2.1` — §2.1 The quadratic character (fp: a1ca404c026d; needs: ImaginaryQuadraticClassNumber.1.2)
 - [ ] `ImaginaryQuadraticClassNumber.2.2` — §2.2 Analytic specialization and the exact constants (fp: 95b8b4618101; needs: ImaginaryQuadraticClassNumber.2.1)
+- [ ] `ImaginaryQuadraticClassNumber.3.1` — §3.1 Modular functions and the imaginary-quadratic CM dictionary (fp: 04da58941beb; needs: ModularCurvesPartII.1.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.12.1, ClassFieldTheory.13.1, ImaginaryQuadraticClassNumber.1.1, ImaginaryQuadraticClassNumber.1.2, ImaginaryQuadraticClassNumber.1.3, ImaginaryQuadraticClassNumber.1.4, ModularForms.10D)
+- [ ] `ImaginaryQuadraticClassNumber.3.2` — §3.2 Siegel functions with exact phases (fp: 22fc1d3b180e; needs: ImaginaryQuadraticClassNumber.3.1)
+- [ ] `ImaginaryQuadraticClassNumber.3.3` — §3.3 Level-two norms and the genuine small-power CM comparison (fp: 5056152757a4; needs: ImaginaryQuadraticClassNumber.3.1, ImaginaryQuadraticClassNumber.3.2)
+- [ ] `ImaginaryQuadraticClassNumber.3.4` — §3.4 Effective analytic bounds and the two easy splitting branches (fp: 0f7730671c08; needs: ImaginaryQuadraticClassNumber.3.1, ImaginaryQuadraticClassNumber.3.3)
+- [ ] `ImaginaryQuadraticClassNumber.3.5` — §3.5 An explicit integer equation, effective bounds and exact exhaustion (fp: 6111d59cac21; needs: ImaginaryQuadraticClassNumber.3.3)
+- [ ] `ImaginaryQuadraticClassNumber.3.6` — §3.6 Recovering D and the field theorem (fp: 1fef4ad9be05; needs: ImaginaryQuadraticClassNumber.1.2, ImaginaryQuadraticClassNumber.1.3, ImaginaryQuadraticClassNumber.1.4, ImaginaryQuadraticClassNumber.3.1, ImaginaryQuadraticClassNumber.3.2, ImaginaryQuadraticClassNumber.3.3, ImaginaryQuadraticClassNumber.3.4, ImaginaryQuadraticClassNumber.3.5)
 
 ## IntegralLattices
 - [ ] `IntegralLattices.Layer0` — Layer 0: the native foundation (fp: f98ae60131ec; needs: none)
@@ -648,29 +720,30 @@ the reader could not settle.
 - [ ] `ModularCurves.0.7` — §0.7 Parameter spaces for subgroup schemes (fp: 98b474c93148; needs: ModularCurves.0.2)
 - [ ] `ModularCurves.0.8` — §0.8 Full sets, A-structures, and generators (fp: 822145cc125e; needs: ModularCurves.0.1, ModularCurves.0.6)
 - [ ] `ModularCurves.0.9` — §0.9 Henselisation, regularity, and flatness (fp: 3abb12dedabe; needs: ModularCurves.0.2)
-- [ ] `ModularCurves.1.1` — §1.1 Projective Weierstrass models (fp: d26a9b640f18; needs: none)
-- [ ] `ModularCurves.1.2` — §1.2 The points dictionary (fp: e51514beddbb; needs: ModularCurves.0.5, ModularCurves.1.1)
-- [ ] `ModularCurves.1.3` — §1.3 Pole sheaves, Weierstrass coordinates, and variable changes (fp: 965f7ec02df6; needs: JacobianChallenge.B.4, ModularCurves.0.1, ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2)
-- [ ] `ModularCurves.1.4` — §1.4 The scheme-theoretic group law (fp: 976ed289bfc8; needs: ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3)
-- [ ] `ModularCurves.1.5` — §1.5 The cubic polarisation and elliptic descent (fp: 1e84fb0df5da; needs: ModularCurves.0.1, ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3, ModularCurves.1.4)
-- [ ] `ModularCurves.2.1` — §2.1 Group homomorphisms, multiplication maps, and their degree (fp: 7ce1933a4399; needs: ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.1.5)
-- [ ] `ModularCurves.2.2` — §2.2 Isogenies and quotients (fp: dcbbf56d355f; needs: JacobianChallenge.C.1, JacobianChallenge.C.2, ModularCurves.0.1, ModularCurves.0.2, ModularCurves.0.3, ModularCurves.0.5, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.1.5, ModularCurves.2.1)
-- [ ] `ModularCurves.2.3` — §2.3 The factorisation dual (fp: 7c1099cdb856; needs: ModularCurves.0.2)
-- [ ] `ModularCurves.2.4` — §2.4 Picard duality and comparison of the duals (fp: d5d2314a4ed9; needs: JacobianChallenge.C.1, JacobianChallenge.C.2, ModularCurves.0.1, ModularCurves.0.5, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.2.3)
-- [ ] `ModularCurves.2.5` — §2.5 Cartier–Nishi duality and the Weil pairing (fp: 05bb262ea60c; needs: ModularCurves.0.1, ModularCurves.0.2, ModularCurves.2.4)
-- [ ] `ModularCurves.2.6` — §2.6 Endomorphism degree and trace (fp: e4e6d2077710; needs: ModularCurves.0.5, ModularCurves.2.1, ModularCurves.2.2, ModularCurves.2.3, ModularCurves.2.4)
-- [ ] `ModularCurves.3.1` — §3.1 Moduli problems over Ell/R (fp: 6c60005a288d; needs: ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.1.5)
-- [~] `ModularCurves.3.2` — §3.2 Naive level structures (held: route choice ModularCurves §0.8 or ModularCurves Layer 4; fp: 2dc3f6f72f94; needs: ModularCurves.0.3, ModularCurves.0.4, ModularCurves.0.7, ModularCurves.2.1)
-- [ ] `ModularCurves.3.3` — §3.3 Rigidity of naive level structures (fp: f70789d4bcc9; needs: ModularCurves.2.1, ModularCurves.2.6, ModularCurves.3.1, ModularCurves.3.2)
-- [ ] `ModularCurves.3.4` — §3.4 The Weierstrass presentation (fp: 82d5ac0ed5af; needs: ModularCurves.0.5, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.1.5, ModularCurves.3.1)
-- [ ] `ModularCurves.3.5` — §3.5 Rigidifiers and KM 4.7.0 (fp: 4caab4318e72; needs: ModularCurves.0.3, ModularCurves.0.5, ModularCurves.1.5, ModularCurves.3.1, ModularCurves.3.2, ModularCurves.3.3, ModularCurves.3.4)
-- [ ] `ModularCurves.3.6` — §3.6 Regularity of a moduli problem (fp: f731f05a060b; needs: ModularCurves.0.9, ModularCurves.3.1, ModularCurves.3.5)
-- [ ] `ModularCurves.4.1` — §4.1 Exact order and cyclic subgroups (fp: b216ba7fc78f; needs: ModularCurves.0.1, ModularCurves.0.2, ModularCurves.0.8, ModularCurves.2.1)
-- [ ] `ModularCurves.4.2` — §4.2 The four level structures (fp: 7e9799f325e6; needs: ModularCurves.0.1, ModularCurves.0.2, ModularCurves.0.8, ModularCurves.2.1, ModularCurves.2.2, ModularCurves.2.4, ModularCurves.2.5, ModularCurves.4.1)
-- [ ] `ModularCurves.4.3` — §4.3 Comparison with naive level structures (fp: 482309e3a9fc; needs: ModularCurves.2.5, ModularCurves.3.2, ModularCurves.3.3, ModularCurves.4.1, ModularCurves.4.2)
-- [ ] `ModularCurves.4.4` — §4.4 Relative representability of [Γ[N]], [Γ₁[N]], and balanced [Γ₁[N]] (fp: 5b2175050002; needs: ModularCurves.0.1, ModularCurves.0.2, ModularCurves.0.6, ModularCurves.0.8, ModularCurves.2.1, ModularCurves.2.2, ModularCurves.2.3, ModularCurves.2.4, ModularCurves.2.5, ModularCurves.3.1, ModularCurves.4.1, ModularCurves.4.2, ModularCurves.4.3)
-- [ ] `ModularCurves.5.1` — §5.1 Tate normal form and Y₁[N] for N≥4 (fp: db3258216c57; needs: ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.2.1, ModularCurves.3.2, ModularCurves.3.5)
-- [ ] `ModularCurves.5.2` — §5.2 Full ordered bases and fixed pairing (fp: d418a5673138; needs: ModularCurves.3.2, ModularCurves.3.3, ModularCurves.3.5)
+- [ ] `ModularCurves.1.1` — §1.1 Projective Weierstrass models (serves: ModularForms; fp: d26a9b640f18; needs: none)
+- [ ] `ModularCurves.1.2` — §1.2 The points dictionary (serves: ModularForms; fp: e51514beddbb; needs: ModularCurves.0.5, ModularCurves.1.1)
+- [ ] `ModularCurves.1.3` — §1.3 Pole sheaves, Weierstrass coordinates, and variable changes (serves: ModularForms; fp: 965f7ec02df6; needs: JacobianChallenge.B.4, ModularCurves.0.1, ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2)
+- [ ] `ModularCurves.1.4` — §1.4 The scheme-theoretic group law (serves: ModularForms; fp: 976ed289bfc8; needs: ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3)
+- [ ] `ModularCurves.1.5` — §1.5 The cubic polarisation and elliptic descent (serves: ModularForms; fp: 1e84fb0df5da; needs: ModularCurves.0.1, ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3, ModularCurves.1.4)
+- [ ] `ModularCurves.2.1` — §2.1 Group homomorphisms, multiplication maps, and their degree (serves: ModularForms; fp: 7ce1933a4399; needs: ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.1.5)
+- [ ] `ModularCurves.2.2` — §2.2 Isogenies and quotients (serves: ModularForms; fp: dcbbf56d355f; needs: JacobianChallenge.C.1, JacobianChallenge.C.2, ModularCurves.0.1, ModularCurves.0.2, ModularCurves.0.3, ModularCurves.0.5, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.1.5, ModularCurves.2.1)
+- [ ] `ModularCurves.2.3` — §2.3 The factorisation dual (serves: ModularForms; fp: 7c1099cdb856; needs: ModularCurves.0.2)
+- [ ] `ModularCurves.2.4` — §2.4 Picard duality and comparison of the duals (serves: ModularForms; fp: d5d2314a4ed9; needs: JacobianChallenge.C.1, JacobianChallenge.C.2, ModularCurves.0.1, ModularCurves.0.5, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.2.3)
+- [ ] `ModularCurves.2.5` — §2.5 Cartier–Nishi duality and the Weil pairing (serves: ModularForms; fp: 05bb262ea60c; needs: ModularCurves.0.1, ModularCurves.0.2, ModularCurves.2.4)
+- [ ] `ModularCurves.2.6` — §2.6 Endomorphism degree and trace (serves: ModularForms; fp: e4e6d2077710; needs: ModularCurves.0.5, ModularCurves.2.1, ModularCurves.2.2, ModularCurves.2.3, ModularCurves.2.4)
+- [ ] `ModularCurves.3.1` — §3.1 Moduli problems over Ell/R (serves: ModularForms; fp: 6c60005a288d; needs: ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.1.5)
+- [~] `ModularCurves.3.2` — §3.2 Naive level structures (serves: ModularForms; held: route choice ModularCurves §0.8 or ModularCurves Layer 4; fp: 2dc3f6f72f94; needs: ModularCurves.0.3, ModularCurves.0.4, ModularCurves.0.7, ModularCurves.2.1)
+- [ ] `ModularCurves.3.3` — §3.3 Rigidity of naive level structures (serves: ModularForms; fp: f70789d4bcc9; needs: ModularCurves.2.1, ModularCurves.2.6, ModularCurves.3.1, ModularCurves.3.2)
+- [ ] `ModularCurves.3.4` — §3.4 The Weierstrass presentation (serves: ModularForms; fp: 82d5ac0ed5af; needs: ModularCurves.0.5, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.1.5, ModularCurves.3.1)
+- [ ] `ModularCurves.3.5` — §3.5 Rigidifiers and KM 4.7.0 (serves: ModularForms; fp: 4caab4318e72; needs: ModularCurves.0.3, ModularCurves.0.5, ModularCurves.1.5, ModularCurves.3.1, ModularCurves.3.2, ModularCurves.3.3, ModularCurves.3.4)
+- [ ] `ModularCurves.3.6` — §3.6 Regularity of a moduli problem (serves: ModularForms; fp: f731f05a060b; needs: ModularCurves.0.9, ModularCurves.3.1, ModularCurves.3.5)
+- [ ] `ModularCurves.4.1` — §4.1 Exact order and cyclic subgroups (serves: ModularForms; fp: b216ba7fc78f; needs: ModularCurves.0.1, ModularCurves.0.2, ModularCurves.0.8, ModularCurves.2.1)
+- [ ] `ModularCurves.4.2` — §4.2 The four level structures (serves: ModularForms; fp: 7e9799f325e6; needs: ModularCurves.0.1, ModularCurves.0.2, ModularCurves.0.8, ModularCurves.2.1, ModularCurves.2.2, ModularCurves.2.4, ModularCurves.2.5, ModularCurves.4.1)
+- [ ] `ModularCurves.4.3` — §4.3 Comparison with naive level structures (serves: ModularForms; fp: 482309e3a9fc; needs: ModularCurves.2.5, ModularCurves.3.2, ModularCurves.3.3, ModularCurves.4.1, ModularCurves.4.2)
+- [ ] `ModularCurves.4.4` — §4.4 Relative representability of [Γ[N]], [Γ₁[N]], and balanced [Γ₁[N]] (serves: ModularForms; fp: 5b2175050002; needs: ModularCurves.0.1, ModularCurves.0.2, ModularCurves.0.6, ModularCurves.0.8, ModularCurves.2.1, ModularCurves.2.2, ModularCurves.2.3, ModularCurves.2.4, ModularCurves.2.5, ModularCurves.3.1, ModularCurves.4.1, ModularCurves.4.2, ModularCurves.4.3)
+- [ ] `ModularCurves.5.1` — §5.1 Tate normal form and Y₁[N] for N≥4 (serves: ModularForms; fp: db3258216c57; needs: ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.2.1, ModularCurves.3.2, ModularCurves.3.5)
+- [ ] `ModularCurves.5.2` — §5.2 Full ordered bases and fixed pairing (serves: ModularForms; fp: d418a5673138; needs: ModularCurves.3.2, ModularCurves.3.3, ModularCurves.3.5)
+- [ ] `ModularCurves.5.3` — §5.3 The twisted curve Y[ρ] (serves: ModularForms; fp: be96267467e1; needs: ModularCurves.0.3, ModularCurves.0.4, ModularCurves.0.5, ModularCurves.2.5, ModularCurves.3.3, ModularCurves.5.2)
 - [ ] `ModularCurves.6.1` — §6.1 Katz–Mazur quotient problems (fp: 7f7a66ebf051; needs: ModularCurves.0.3, ModularCurves.0.5, ModularCurves.3.1, ModularCurves.3.4, ModularCurves.3.5, ModularCurves.4.3, ModularCurves.4.4)
 - [ ] `ModularCurves.6.2` — §6.2 The standard quotient problems after inverting N (fp: f8e7c2eb3ded; needs: ModularCurves.2.5, ModularCurves.3.2, ModularCurves.3.3, ModularCurves.4.3, ModularCurves.5.2, ModularCurves.6.1)
 - [ ] `ModularCurves.6.3` — §6.3 Coarse moduli schemes (fp: 26e45e6cccc8; needs: ModularCurves.0.3, ModularCurves.3.1, ModularCurves.3.2, ModularCurves.3.5, ModularCurves.5.2, ModularCurves.6.1)
@@ -695,6 +768,11 @@ the reader could not settle.
 - [ ] `ModularCurves.9.2` — §9.2 Generator schemes and the cyclicity theorem (fp: 5fe5d060dc97; needs: ModularCurves.0.2, ModularCurves.0.8, ModularCurves.4.1)
 - [ ] `ModularCurves.9.3` — §9.3 The cyclicity theorem at prime-power level (fp: bb82aae0d4a2; needs: ModularCurves.0.8, ModularCurves.4.1, ModularCurves.4.3, ModularCurves.7.1, ModularCurves.7.2, ModularCurves.7.3, ModularCurves.8.4, ModularCurves.8.6, ModularCurves.8.7, ModularCurves.8.8, ModularCurves.9.2)
 - [ ] `ModularCurves.9.4` — §9.4 The cyclicity locus and [Γ₀[N]] (fp: 6faf21077858; needs: ModularCurves.0.9, ModularCurves.3.2, ModularCurves.3.6, ModularCurves.4.2, ModularCurves.4.3, ModularCurves.4.4, ModularCurves.8.8, ModularCurves.9.1, ModularCurves.9.2, ModularCurves.9.3)
+- [ ] `ModularCurves.10.1` — §10.1 The compactified coarse curve (serves: ModularForms; fp: 63ce7658ab2c; needs: ModularCurves.5.1, ModularCurves.6.3, ModularCurves.6.4, ModularCurves.6.5)
+- [ ] `ModularCurves.10.2` — §10.2 The cusp locus and the formal-cusp package (serves: ModularForms; fp: 30ce12303df3; needs: ModularCurves.0.1, ModularCurves.2.2, ModularCurves.3.2, ModularCurves.10.1)
+- [ ] `ModularCurves.10.3` — §10.3 The ramification table of X₁[N] → X₀[N] (serves: ModularForms; fp: 38a24a67f849; needs: AlgebraicCurves.9.1, AlgebraicCurves.9.2, AlgebraicCurves.9.3, JacobianChallenge.C.1, JacobianChallenge.C.2, ModularCurves.6.2, ModularCurves.6.3, ModularCurves.6.4, ModularCurves.10.1, ModularCurves.10.2, ModularCurves.10.5)
+- [ ] `ModularCurves.10.4` — §10.4 The Shimura covering (serves: ModularForms; fp: c5b41961618a; needs: ModularCurves.6.3, ModularCurves.6.4, ModularCurves.10.1, ModularCurves.10.2, ModularCurves.10.3, ModularCurves.10.5)
+- [ ] `ModularCurves.10.5` — §10.5 Smoothness of X_H and geometric-fibre base change (serves: ModularForms; fp: 863df13700fd; needs: ModularCurves.0.1, ModularCurves.6.4, ModularCurves.10.1, ModularCurves.10.2)
 > Set aside to order the work: `ModularCurves.0.2` needs `ModularCurves.0.3`.
 
 ## ModularForms
@@ -704,9 +782,16 @@ the reader could not settle.
 - [ ] `ModularForms.3.1` — §3.1 Descent of the oldspace indexing (fp: 91245234348d; needs: none)
 - [ ] `ModularForms.4.1` — §4.1 The conductor of a good eigenform (fp: 22b9b7e3191e; needs: ModularForms.3.1, ModularForms.5.1)
 - [ ] `ModularForms.5.1` — §5.1 Arbitrary levels and finitely many exceptional primes (fp: 3bf460b30654; needs: none)
+- [ ] `ModularForms.8.0` — §8.0 Characteristic-zero arithmetic forms and analytic comparison (fp: b90addf41f84; needs: ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.1.5, ModularCurves.2.1, ModularCurves.2.2, ModularCurves.2.3, ModularCurves.2.4, ModularCurves.2.5, ModularCurves.2.6, ModularCurves.3.1, ModularCurves.3.2, ModularCurves.3.3, ModularCurves.3.4, ModularCurves.3.5, ModularCurves.3.6, ModularCurves.4.1, ModularCurves.4.2, ModularCurves.4.3, ModularCurves.4.4, ModularCurves.5.1, ModularCurves.5.2, ModularCurves.5.3, ModularForms.0.1, ModularForms.10D)
+- [ ] `ModularForms.8.1` — §8.1 Rational descent and the weight-one lattice (fp: 3c5f041e95e3; needs: ModularForms.8.0)
+- [ ] `ModularForms.8.2` — §8.2 Galois stability and rational Hecke algebras (fp: 1540faaaf2ae; needs: ModularForms.5.1, ModularForms.8.0, ModularForms.8.1)
+- [ ] `ModularForms.9.1` — §9.1 Galois transport and self-duality (fp: 1a27a6e1ddbc; needs: ModularForms.8.2)
+- [ ] `ModularForms.9.2` — §9.2 Character twists and inner twists (fp: 5b6c0f1e86d1; needs: ModularForms.4.1, ModularForms.5.1, ModularForms.8.0, ModularForms.8.1, ModularForms.8.2)
+- [ ] `ModularForms.9.3` — §9.3 Trace forms and orbit separation (fp: 7c65dd1276a8; needs: ModularForms.8.2)
 - [ ] `ModularForms.10A` — §10A Arithmetic specialization of the quotient (fp: 8d3381151b76; needs: FuchsianOrbifolds.0.1, FuchsianOrbifolds.0.2, FuchsianOrbifolds.0.3, FuchsianOrbifolds.0.4, FuchsianOrbifolds.0.5, FuchsianOrbifolds.1.1, FuchsianOrbifolds.1.2, FuchsianOrbifolds.1.3, FuchsianOrbifolds.1.4, FuchsianOrbifolds.1.5, FuchsianOrbifolds.2.1, FuchsianOrbifolds.2.2, FuchsianOrbifolds.2.3, FuchsianOrbifolds.2.4, FuchsianOrbifolds.2.5, FuchsianOrbifolds.2.6, FuchsianOrbifolds.3.1, FuchsianOrbifolds.3.2, FuchsianOrbifolds.3.3, FuchsianOrbifolds.3.4, FuchsianOrbifolds.3.5, FuchsianOrbifolds.4.1, FuchsianOrbifolds.4.2, FuchsianOrbifolds.4.3, FuchsianOrbifolds.4.4, FuchsianOrbifolds.4.5, FuchsianOrbifolds.5.1, FuchsianOrbifolds.5.2, FuchsianOrbifolds.5.3, FuchsianOrbifolds.5.4, FuchsianOrbifolds.5.5, FuchsianOrbifolds.5.6, FuchsianOrbifolds.5.7, FuchsianOrbifolds.4a.1, FuchsianOrbifolds.4a.2, FuchsianOrbifolds.6.1, FuchsianOrbifolds.6.2, FuchsianOrbifolds.6.3, FuchsianOrbifolds.6.4, FuchsianOrbifolds.6.5)
 - [ ] `ModularForms.10B` — §10B Compact-Riemann-surface cohomology (serves: BelyiMaps; fp: 78189dd7039c; needs: FuchsianOrbifolds.4.1, FuchsianOrbifolds.4.2, FuchsianOrbifolds.4.3, FuchsianOrbifolds.4.4, FuchsianOrbifolds.4.5, FuchsianOrbifolds.5.1, FuchsianOrbifolds.5.2, FuchsianOrbifolds.5.3, FuchsianOrbifolds.5.4, FuchsianOrbifolds.5.5, FuchsianOrbifolds.5.6, FuchsianOrbifolds.5.7)
 - [ ] `ModularForms.10C` — §10C Automorphy sheaves and exact dimensions (fp: 81e71d491828; needs: ModularForms.1.1, ModularForms.3.1, ModularForms.5.1, ModularForms.10A, ModularForms.10B)
+- [ ] `ModularForms.10D` — §10D Uniformisation of the level moduli and algebraicity of sections (serves: ImaginaryQuadraticClassNumber; fp: 1d527b73fdcd; needs: FuchsianOrbifolds.3.1, FuchsianOrbifolds.3.2, FuchsianOrbifolds.3.3, FuchsianOrbifolds.3.4, FuchsianOrbifolds.3.5, FuchsianOrbifolds.4.1, FuchsianOrbifolds.4.2, FuchsianOrbifolds.4.3, FuchsianOrbifolds.4.4, FuchsianOrbifolds.4.5, ModularCurves.10.1, ModularCurves.10.2, ModularCurves.10.3, ModularCurves.10.4, ModularCurves.10.5, ModularForms.10A)
 - [ ] `ModularForms.11.1` — §11.1 Period comparison and the trace identity (fp: 74030643f26b; needs: none)
 
 ## NewtonPolygons
@@ -802,6 +887,7 @@ the reader could not settle.
 - [ ] `SchemeAndStackFoundations.0.5` — §0.5 Pseudo-coherent modules (fp: ea8e9ea3df5c; needs: none)
 - [ ] `SchemeAndStackFoundations.0.6` — §0.6 Reflexive sheaves, reflexive hulls and Hartogs (fp: d6fe16177b36; needs: SchemeAndStackFoundations.0.4, SchemeAndStackFoundations.0.17)
 - [ ] `SchemeAndStackFoundations.0.7` — §0.7 Local dimension and dimension theory of schemes of finite type over a field (fp: 10ba84a88d47; needs: none)
+- [ ] `SchemeAndStackFoundations.0.8` — §0.8 Flatness over Dedekind bases, spreading out, étale coordinates and quasi-sections (fp: c688bb66e1e8; needs: SchemeAndStackFoundations.0.7)
 - [ ] `SchemeAndStackFoundations.0.9` — §0.9 Limits of schemes, Noetherian approximation and spreading out (serves: JacobianChallenge; fp: cd1a3db99ab7; needs: SchemeAndStackFoundations.0.4)
 - [ ] `SchemeAndStackFoundations.0.11` — §0.11 Descent along field extensions, absolute integral closure, unramified morphisms (serves: JacobianChallenge; fp: 8e8c8c791715; needs: SchemeAndStackFoundations.0.9)
 - [ ] `SchemeAndStackFoundations.0.12` — §0.12 Étale neighbourhoods and the henselization of a pair (fp: f7e417893bd6; needs: SchemeAndStackFoundations.0.9, SchemeAndStackFoundations.0.21)
@@ -814,6 +900,7 @@ the reader could not settle.
 - [ ] `SchemeAndStackFoundations.0.23` — §0.23 Universal homeomorphisms (fp: 824eb5428d43; needs: none)
 - [ ] `SchemeAndStackFoundations.0.23a` — §0.23a Étale topological invariance (fp: b10b8be50ead; needs: none)
 - [ ] `SchemeAndStackFoundations.1.1` — §1.1 Descent of quasi-coherent modules and of sheaves (serves: JacobianChallenge; fp: 73ab61786dd1; needs: none)
+- [ ] `SchemeAndStackFoundations.1.2` — §1.2 Fppf descent of quasi-finite morphisms and of algebraic spaces (fp: 687e42530de3; needs: SchemeAndStackFoundations.1.3)
 - [ ] `SchemeAndStackFoundations.1.3` — §1.3 Representable diagonals, étale atlases and the algebraic-space predicate (fp: 18564d634789; needs: none)
 - [ ] `SchemeAndStackFoundations.1.4` — §1.4 The category of algebraic spaces (fp: a0bae3fdd041; needs: SchemeAndStackFoundations.1.3)
 - [ ] `SchemeAndStackFoundations.1.5` — §1.5 Étale equivalence relations and the quotient sheaf (fp: 7bdd77d48429; needs: SchemeAndStackFoundations.1.3)
@@ -821,11 +908,23 @@ the reader could not settle.
 - [ ] `SchemeAndStackFoundations.1.7` — §1.7 Points of an algebraic space (fp: 8baec8171ccf; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.6)
 - [ ] `SchemeAndStackFoundations.1.8` — §1.8 Fibre products and étale-local properties of morphisms (fp: d69c6262f09b; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.6)
 - [ ] `SchemeAndStackFoundations.1.9` — §1.9 Separation and properness (fp: ce269bd68ea4; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8)
+- [ ] `SchemeAndStackFoundations.1.10` — §1.10 The small étale site of an algebraic space (fp: 789d29591f4a; needs: SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9)
+- [ ] `SchemeAndStackFoundations.1.11` — §1.11 Quasi-coherent modules on an algebraic space (fp: c28da4954355; needs: SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.10)
+- [ ] `SchemeAndStackFoundations.1.12` — §1.12 Two algebraic spaces that are not schemes (fp: 8a406ad3b28c; needs: SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9)
 - [ ] `SchemeAndStackFoundations.1.13` — §1.13 Group algebraic spaces and actions (fp: 26929152954d; needs: SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.8)
 - [ ] `SchemeAndStackFoundations.1.14` — §1.14 Groupoids in algebraic spaces and stabilizers (fp: 0e08e24249a5; needs: SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.13)
+- [ ] `SchemeAndStackFoundations.1.15` — §1.15 Torsors, torsor classes and the multiplicative group (fp: 27e32ccaab94; needs: SchemeAndStackFoundations.1.2, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.2.3, SchemeAndStackFoundations.2.11)
+- [ ] `SchemeAndStackFoundations.1.16` — §1.16 Contracted products and twisting (fp: 04c75caea8ee; needs: SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.15)
+- [ ] `SchemeAndStackFoundations.1.17` — §1.17 Categorical and geometric quotients, and Artin's bootstrap (fp: f6e5f206ef3f; needs: SchemeAndStackFoundations.0.3, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.15)
 - [ ] `SchemeAndStackFoundations.1.18` — §1.18 Stacks in groupoids, stackification and 2-fibre products (fp: 329e6e4c1d9f; needs: SchemeAndStackFoundations.1.1)
 - [ ] `SchemeAndStackFoundations.1.19` — §1.19 Representable morphisms, algebraic stacks and Deligne–Mumford stacks (fp: 83bc159dabee; needs: SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.18)
 - [ ] `SchemeAndStackFoundations.1.20` — §1.20 Inertia, the setoid criterion, properties of morphisms and presentations (fp: 987e291c83c5; needs: SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.18, SchemeAndStackFoundations.1.19)
+- [ ] `SchemeAndStackFoundations.1.21` — §1.21 Quotient stacks, line bundles with a section, root stacks (fp: 1bb03fa66785; needs: SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.15, SchemeAndStackFoundations.1.19, SchemeAndStackFoundations.1.20)
+- [ ] `SchemeAndStackFoundations.1.22` — §1.22 Quasi-coherent modules on stacks (fp: 05aff443b9b2; needs: SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.1.18, SchemeAndStackFoundations.1.20, SchemeAndStackFoundations.1.21)
+- [ ] `SchemeAndStackFoundations.1.22a` — §1.22a Cohomologically affine morphisms and linearly reductive group schemes (fp: d012668b4293; needs: SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.1.18, SchemeAndStackFoundations.1.22, SchemeAndStackFoundations.2.6)
+- [ ] `SchemeAndStackFoundations.1.23` — §1.23 Moduli functors, fine and coarse moduli spaces, Keel–Mori, tame stacks (fp: 7d6ea8da4f44; needs: SchemeAndStackFoundations.1.17, SchemeAndStackFoundations.1.19, SchemeAndStackFoundations.1.20, SchemeAndStackFoundations.1.22, SchemeAndStackFoundations.1.22a)
+- [ ] `SchemeAndStackFoundations.1.24` — §1.24 Semilinear automorphisms, Galois descent, conjugators and crossed modules (fp: 13fd6f9d940e; needs: none)
+- [ ] `SchemeAndStackFoundations.1.25` — §1.25 Galois gerbs (fp: 6f06f8a81845; needs: SchemeAndStackFoundations.1.24)
 - [ ] `SchemeAndStackFoundations.2.1` — §2.1 Pullback and higher direct images on sites (fp: e6c1e77177e4; needs: SchemeAndStackFoundations.0.23a)
 - [ ] `SchemeAndStackFoundations.2.2` — §2.2 Leray and Čech spectral sequences (serves: JacobianChallenge; fp: 06afc53790ec; needs: SchemeAndStackFoundations.2.1)
 - [ ] `SchemeAndStackFoundations.2.3` — §2.3 Torsors and the first cohomology: the carrier of torsor classes (fp: cf79123db938; needs: none)
@@ -850,6 +949,7 @@ the reader could not settle.
 - [ ] `SchemeAndStackFoundations.4.7` — §4.7 The formal spectrum and adic thickening systems (fp: ab81be01297f; needs: SchemeAndStackFoundations.4.1)
 - [ ] `SchemeAndStackFoundations.4.8` — §4.8 Formal completion and coherent formal modules (fp: 6bb016287153; needs: SchemeAndStackFoundations.4.7)
 - [ ] `SchemeAndStackFoundations.4.9` — §4.9 The theorem on formal functions and Stein factorisation (serves: JacobianChallenge; fp: bd86fbdb9b8b; needs: SchemeAndStackFoundations.0.1, SchemeAndStackFoundations.2.6, SchemeAndStackFoundations.4.8)
+- [ ] `SchemeAndStackFoundations.4.10` — §4.10 Grothendieck's existence theorem and algebraization (fp: a5b20a9f8f37; needs: SchemeAndStackFoundations.4.7, SchemeAndStackFoundations.4.8, SchemeAndStackFoundations.4.9)
 - [ ] `SchemeAndStackFoundations.4.11` — §4.11 Modifications and strict transforms (fp: dc6941035f33; needs: SchemeAndStackFoundations.0.9, SchemeAndStackFoundations.2.7, StableReduction.4.1, StableReduction.4.2, StableReduction.4.3, StableReduction.4.4, StableReduction.4.5)
 - [ ] `SchemeAndStackFoundations.4.12` — §4.12 Generic flatness, flattening, domination and Chow's lemma (serves: JacobianChallenge; fp: 2433fc2a0ec7; needs: SchemeAndStackFoundations.0.9, SchemeAndStackFoundations.4.11, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8, StableReduction.4.1, StableReduction.4.2, StableReduction.4.3, StableReduction.4.4, StableReduction.4.5)
 - [ ] `SchemeAndStackFoundations.4.13` — §4.13 Regular schemes, resolution of curves, Serre's criterion, Bertini (fp: 5fc1fe9ac105; needs: none)

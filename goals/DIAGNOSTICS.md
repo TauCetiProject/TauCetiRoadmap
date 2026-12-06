@@ -305,20 +305,30 @@ names no unit of that roadmap, so the item does not wait for it.
 - TauCetiRoadmap/AdicSpacesPartII/README.md:9717: AdicSpacesPartII §6.3: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/AdicSpacesPartII/README.md:10020: ModularCurves Layer 2B: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/AdicSpacesPartIII/README.md:2283: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AdicSpacesPartIII/README.md:2448: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdicSpacesPartIII/README.md:2448: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH, LMFDB.
 - TauCetiRoadmap/AdicSpacesPartIII/README.md:2821: AlgebraicVectorBundles Layer L0A: not in the README. Goals: GRH.
 - TauCetiRoadmap/AdicSpacesPartIII/README.md:2821: AlgebraicVectorBundles Layer L0B: not in the README. Goals: GRH.
 - TauCetiRoadmap/AdicSpacesPartIII/README.md:10931: PivotalSpherical Layer 0: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/AdicSpacesPartIII/README.md:10979: PivotalSpherical Layer 0: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:181: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:437: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:463: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:487: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:508: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1620: ModularCurves §0F: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1630: ModularCurves §0C: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1650: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1660: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:181: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:437: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:463: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:487: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:508: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:588: GroebnerGeometry §G2: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:588: GroebnerGeometry §G4: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:800: ModularCurves §0G: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:822: ModularCurves §0G: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:844: ModularCurves §0G: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:860: ModularCurves §0G: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:886: ModularCurves §0G: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1620: ModularCurves §0F: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1630: ModularCurves §0C: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1650: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1660: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1668: ModularCurves §0C: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1668: ModularCurves §0E: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1668: ModularCurves §0F: mentioned in the README, never defined. Goals: LMFDB.
 - TauCetiRoadmap/AlgebraicTopology/README.md:3521: AlgebraicTopology §8.8a: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/AlgebraicTopology/README.md:3616: AlgebraicTopology §8.8b: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ArithmeticGaloisRepresentations/README.md:277: ArithmeticGaloisRepresentations §F.4.0: mentioned in the README, never defined. Goals: GRH.
@@ -403,6 +413,16 @@ names no unit of that roadmap, so the item does not wait for it.
 - TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:2009: CotangentLagrangian §C2.0: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:2009: CotangentLagrangian §C2.1: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/RepresentationTheory/LieHighestWeight/README.md:584: GroebnerGeometry §G4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ModularCurvesPartII/README.md:155: ModularCurves Layer 1A: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularCurvesPartII/README.md:155: ModularCurves Layer 1D: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:684: ModularCurves §9A: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:684: ModularCurves §9B: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §0E: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §1C: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §3N: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §4C: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §5A: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §9E: mentioned in the README, never defined. Goals: LMFDB.
 - TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:465: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:1778: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/PadicMeasuresIwasawaAlgebras/README.md:2921: NewtonPolygons §6.3: mentioned in the README, never defined. Goals: GRH.
@@ -419,8 +439,10 @@ names no unit of that roadmap, so the item does not wait for it.
 - TauCetiRoadmap/PseudodifferentialOperators/README.md:411: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
 - TauCetiRoadmap/PseudodifferentialOperators/README.md:448: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
 - TauCetiRoadmap/QuadraticFormInvariants/README.md:2165: QuadraticFormInvariants §2.8: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/ReductiveGroups/README.md:1340: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/ReductiveGroups/README.md:1372: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/RealAnalyticGeometry/README.md:1468: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: LMFDB.
+- TauCetiRoadmap/RealAnalyticGeometry/README.md:1558: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: LMFDB.
+- TauCetiRoadmap/ReductiveGroups/README.md:1340: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/ReductiveGroups/README.md:1372: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH, LMFDB.
 - TauCetiRoadmap/ReductiveGroups/README.md:1703: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ReductiveGroups/README.md:1751: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ReductiveGroups/README.md:1802: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
@@ -430,7 +452,7 @@ names no unit of that roadmap, so the item does not wait for it.
 - TauCetiRoadmap/ReductiveGroups/README.md:6116: GroebnerGeometry §G5: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ReductiveGroups/README.md:6142: GroebnerGeometry §G5: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ReductiveGroups/README.md:6142: LieHighestWeight Layer 4: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/ReductiveGroupsPartII/README.md:705: ModularCurves Layer 0F: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroupsPartII/README.md:705: ModularCurves Layer 0F: mentioned in the README, never defined. Goals: GRH, LMFDB.
 - TauCetiRoadmap/ReductiveGroupsPartII/README.md:1217: ChevalleyGroups §C3: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ReductiveGroupsPartII/README.md:3672: ChevalleyGroups §C3: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ReductiveGroupsPartII/README.md:6504: ChevalleyGroups §C2: mentioned in the README, never defined. Goals: GRH.
