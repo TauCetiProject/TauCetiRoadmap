@@ -9,20 +9,580 @@ FILE`.
 
 Marked `[~]` with a `held:` clause in the items files until the README says what the item needs.
 
-None.
+- `BordismFormalGroups.1.5` (TauCetiRoadmap/BordismFormalGroups/README.md:374): route choice BordismFormalGroups §F2 or BordismFormalGroups §F3. Goals: GRH.
+- `PadicLocalLanglandsForGL2Qp.0.5` (TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:160): Dependencies line 182 names sections of the layer in more than one place. Goals: GRH.
+- `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:3916): Dependencies line 5414 names sections of the layer in more than one place. Goals: GRH.
+- `ReductiveGroups.9A.1c` (TauCetiRoadmap/ReductiveGroups/README.md:4385): Dependencies line 5414 names sections of the layer in more than one place. Goals: GRH.
+- `ReductiveGroups.9A.5` (TauCetiRoadmap/ReductiveGroups/README.md:4480): Dependencies line 5414 names sections of the layer in more than one place. Goals: GRH.
 
 ## References that do not resolve
 
 On a *Needs:* or *Prerequisites:* line or in a Dependencies subsection read for an item: the id
 names no unit of that roadmap, so the item does not wait for it.
 
-None.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:670: ModularCurves §2D: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1047: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1088: ModularCurves §0B: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1096: ModularCurves §2D: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1096: ModularCurves §2E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1578: ModularCurves §0B: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1578: ModularCurves §7E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:187: AdelicAlgebraicGroups §AA.0.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:233: AdelicAlgebraicGroups §RG2.0: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:250: AdelicAlgebraicGroups §AA.0.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:282: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:288: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:333: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:357: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:384: AdelicAlgebraicGroups §AA.0.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:399: AdelicAlgebraicGroups §AA.0.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:418: AdelicAlgebraicGroups §AA.0.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:418: AdelicAlgebraicGroups §AA.0.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:451: AdelicAlgebraicGroups §AA.0.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:502: AdelicAlgebraicGroups §AA.0.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:609: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:632: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:642: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:657: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:689: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:700: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:707: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:707: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:714: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:724: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:724: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:724: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:733: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:733: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:733: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:751: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:751: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:776: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:776: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:786: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:804: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:804: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:814: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:814: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:835: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:853: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:866: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:901: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:933: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:948: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:956: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:956: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:956: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1013: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1019: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1019: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1019: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1025: AdelicAlgebraicGroups §AA.0.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1025: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1032: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1032: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1048: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1048: AdelicAlgebraicGroups §AA.5.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1142: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1170: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1193: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1193: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1193: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1216: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1228: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1255: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1255: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1255: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1276: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1280: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1286: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1286: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1308: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1326: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1326: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1326: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1326: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1386: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1443: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1443: AdelicAlgebraicGroups §AA.2.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1488: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1488: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1488: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1488: AdelicAlgebraicGroups §AA.2.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1515: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1515: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1515: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1515: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1515: AdelicAlgebraicGroups §AA.2.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1609: AdelicAlgebraicGroups §AA.2.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1633: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1633: AdelicAlgebraicGroups §AA.2.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1655: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1699: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1699: AdelicAlgebraicGroups §AA.2.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1724: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1724: AdelicAlgebraicGroups §AA.0.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1724: AdelicAlgebraicGroups §AA.2.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1744: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1744: AdelicAlgebraicGroups §AA.2.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1752: AdelicAlgebraicGroups §AA.2.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1765: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1765: AdelicAlgebraicGroups §AA.2.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1765: AdelicAlgebraicGroups §AA.2.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1799: AdelicAlgebraicGroups §AA.0.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1799: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1812: AdelicAlgebraicGroups §AA.0.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1812: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1851: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1851: AdelicAlgebraicGroups §AA.2.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1851: AdelicAlgebraicGroups §AA.2.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1885: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1885: AdelicAlgebraicGroups §AA.2.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:1885: AdelicAlgebraicGroups §AA.2.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2009: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2045: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2045: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2095: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2095: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2121: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2121: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2133: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2149: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2149: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2149: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2163: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2163: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2170: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2170: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2647: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2673: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2673: AdelicAlgebraicGroups §AA.3.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2673: AdelicAlgebraicGroups §AA.3.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2682: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2682: AdelicAlgebraicGroups §AA.3.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2690: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2690: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2690: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2690: AdelicAlgebraicGroups §AA.3.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2694: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2705: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2723: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2723: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2750: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2750: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2750: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2750: AdelicAlgebraicGroups §AA.2.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2771: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2771: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2771: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2797: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2811: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2825: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2825: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2839: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2839: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2839: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2839: AdelicAlgebraicGroups §AA.2.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2839: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2844: AdelicAlgebraicGroups §AA.2.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2857: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2866: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2880: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2880: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2880: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2898: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2898: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2943: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2943: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2943: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2943: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2943: AdelicAlgebraicGroups §AA.2.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2990: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:2994: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3081: AdelicAlgebraicGroups §AA.3.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3103: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3103: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3117: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3117: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3117: AdelicAlgebraicGroups §AA.3.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3138: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3138: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3138: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3138: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3138: AdelicAlgebraicGroups §AA.3.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3168: AdelicAlgebraicGroups §AA.3.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3174: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3174: AdelicAlgebraicGroups §AA.3.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3183: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3195: AdelicAlgebraicGroups §AA.3.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3201: AdelicAlgebraicGroups §AA.3.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3201: AdelicAlgebraicGroups §AA.3.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3206: AdelicAlgebraicGroups §AA.3.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3212: AdelicAlgebraicGroups §AA.3.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3217: AdelicAlgebraicGroups §AA.3.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3229: AdelicAlgebraicGroups §AA.3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3229: AdelicAlgebraicGroups §AA.3.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3801: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3801: AdelicAlgebraicGroups §AA.4.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3825: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3825: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3856: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3856: AdelicAlgebraicGroups §AA.4.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3862: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3862: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3862: AdelicAlgebraicGroups §AA.4.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3886: AdelicAlgebraicGroups §AA.4.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3893: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3905: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3912: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3912: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3912: AdelicAlgebraicGroups §AA.4.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3925: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3942: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3951: AdelicAlgebraicGroups §AA.4.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:3997: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4020: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4020: AdelicAlgebraicGroups §AA.4.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4039: AdelicAlgebraicGroups §AA.4.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4039: AdelicAlgebraicGroups §AA.4.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4048: AdelicAlgebraicGroups §AA.4.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4068: AdelicAlgebraicGroups §AA.1.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4080: AdelicAlgebraicGroups §AA.4.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4080: AdelicAlgebraicGroups §AA.4.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4101: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4101: AdelicAlgebraicGroups §AA.4.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4114: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4114: AdelicAlgebraicGroups §AA.4.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4161: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4186: AdelicAlgebraicGroups §AA.4.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4191: AdelicAlgebraicGroups §AA.4.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4195: AdelicAlgebraicGroups §AA.4.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4204: AdelicAlgebraicGroups §AA.4.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4221: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4252: AdelicAlgebraicGroups §AA.4.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4268: AdelicAlgebraicGroups §AA.4.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4287: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4287: AdelicAlgebraicGroups §AA.4.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4300: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4300: AdelicAlgebraicGroups §AA.4.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4318: AdelicAlgebraicGroups §AA.0.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4318: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4362: AdelicAlgebraicGroups §AA.4.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4394: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4412: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4431: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4450: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4450: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4450: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4450: AdelicAlgebraicGroups §AA.4.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4458: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4458: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4458: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4458: AdelicAlgebraicGroups §AA.4.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4462: AdelicAlgebraicGroups §AA.2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4462: AdelicAlgebraicGroups §AA.4.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4475: AdelicAlgebraicGroups §AA.4.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4475: AdelicAlgebraicGroups §AA.4.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4492: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4492: AdelicAlgebraicGroups §AA.4.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4492: AdelicAlgebraicGroups §AA.4.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4531: AdelicAlgebraicGroups §AA.4.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4552: AdelicAlgebraicGroups §AA.4.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4567: AdelicAlgebraicGroups §AA.1.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4567: AdelicAlgebraicGroups §AA.4.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4849: AdelicAlgebraicGroups §AA.1.4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4849: AdelicAlgebraicGroups §AA.2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4882: AdelicAlgebraicGroups §AA.5.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4906: AdelicAlgebraicGroups §AA.5.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4920: AdelicAlgebraicGroups §AA.5.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4924: AdelicAlgebraicGroups §AA.5.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4931: AdelicAlgebraicGroups §AA.4.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:4931: AdelicAlgebraicGroups §AA.5.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:5137: AdelicAlgebraicGroups §AA.1.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdelicAlgebraicGroups/README.md:5137: AdelicAlgebraicGroups §AA.1.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdicSpacesPartII/README.md:9717: AdicSpacesPartII §6.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdicSpacesPartII/README.md:10020: ModularCurves Layer 2B: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdicSpacesPartIII/README.md:2283: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdicSpacesPartIII/README.md:2448: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AdicSpacesPartIII/README.md:2821: AlgebraicVectorBundles Layer L0A: not in the README. Goals: GRH.
+- TauCetiRoadmap/AdicSpacesPartIII/README.md:2821: AlgebraicVectorBundles Layer L0B: not in the README. Goals: GRH.
+- TauCetiRoadmap/AdicSpacesPartIII/README.md:10931: PivotalSpherical Layer 0: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/AdicSpacesPartIII/README.md:10979: PivotalSpherical Layer 0: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:181: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:437: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:463: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:487: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:508: ModularCurves §0G: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1620: ModularCurves §0F: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1630: ModularCurves §0C: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1650: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:1660: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicTopology/README.md:3521: AlgebraicTopology §8.8a: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AlgebraicTopology/README.md:3616: AlgebraicTopology §8.8b: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ArithmeticGaloisRepresentations/README.md:277: ArithmeticGaloisRepresentations §F.4.0: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:746: LieHighestWeight Layer 4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:839: AdelicAlgebraicGroups §AA.3.7: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:866: AdelicAlgebraicGroups §AA.3.7: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:866: ArithmeticLocallySymmetricSpaces §AA.3.7: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:597: BordismFormalGroups §F1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:760: GeneralizedCohomology §G2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:847: GeneralizedCohomology §G4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:1280: BordismFormalGroups §G2.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:1755: BordismFormalGroups §G3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:1848: BordismFormalGroups §F1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:3198: GeneralizedCohomology §G4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:3453: GeneralizedCohomology §G2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:244: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:544: SmoothBundlesConnections §B6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:909: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:949: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:949: SmoothBundlesConnections §B4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:975: SmoothBundlesConnections §B5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:1035: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:1668: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:1668: SmoothBundlesConnections §B4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:65: GroebnerGeometry §G4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:80: GroebnerGeometry §G4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:143: ModularCurves §7D: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:143: SchemeAndStackFoundations §SF.4: not in the README. Goals: GRH.
+- TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:270: DerivedModuleAlgebra §1.T: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:842: ModularCurves §4D: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/DerivedDeRhamCohomology/README.md:566: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/DerivedDeRhamCohomology/README.md:740: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/DerivedDeRhamCohomology/README.md:762: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/DifferentialGeometry/README.md:2788: DifferentialGeometry §10.4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/EtaleCohomologyFoundations/README.md:904: ModularCurves Layer 4D: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/EtaleCohomologyFoundations/README.md:1234: EtaleCohomologyFoundations §F.0: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/EtaleCohomologyFoundations/README.md:1234: EtaleCohomologyFoundations §F.2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/EtaleCohomologyFoundations/README.md:1272: ModularCurves Layer 4D: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/EtaleCohomologyFoundations/README.md:1469: EtaleCohomologyFoundations §F.2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/EtaleCohomologyFoundations/README.md:1526: EtaleCohomologyFoundations §F.2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/EtaleCohomologyFoundations/README.md:1648: EtaleCohomologyFoundations §F.2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/EtaleCohomologyFoundations/README.md:1714: EtaleCohomologyFoundations §F.2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/EtaleCohomologyFoundations/README.md:2174: EtaleCohomologyFoundations §F.2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:302: ModularCurves Layer 0D: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:470: ModularCurves Layer 0C: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:518: ModularCurves Layer 0B: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:564: ModularCurves Layer 0B: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:1365: ModularCurves Layer 0C: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/GeneralizedCohomology/README.md:2068: GeneralizedCohomology §G1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/GeneralizedCohomology/README.md:2114: GeneralizedCohomology §G1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/GeneralizedCohomology/README.md:2825: GeneralizedCohomology §G1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/GeneralizedCohomology/README.md:3163: GeneralizedCohomology §G1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/GeneralizedCohomology/README.md:3163: GeneralizedCohomology §G2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/GeneralizedCohomology/README.md:3163: GeneralizedCohomology §G3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/GeneralizedCohomology/README.md:3163: GeneralizedCohomology §G4.0a: mentioned in the README, never defined. Goals: GRH, GRH.
+- TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:406: AdelicAlgebraicGroups §AA.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:417: AdelicAlgebraicGroups §AA.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:642: AdelicAlgebraicGroups §AA.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:865: IntegralLattices §2C: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:896: AdelicAlgebraicGroups §AA.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:896: AdelicAlgebraicGroups §AA.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:929: AdelicAlgebraicGroups §AA.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:929: AdelicAlgebraicGroups §AA.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:1026: GeometryOfNumbersAndQuadraticArithmetic §3.3.7: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/IntegralIwasawaTheory/README.md:273: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/IntegralLattices/README.md:956: IntegralLattices §0D: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/IntegralLattices/README.md:978: IntegralLattices §0D: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/IntegralLattices/README.md:1840: IntegralLattices §0D: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/IntegralWeylModulesOfGeneralLinearGroups/README.md:46: GroebnerGeometry §G5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md:181: EtaleCohomologyFoundations §F.0: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/KleinianGroups/README.md:420: KleinianGroups §AA.3.4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:1497: CotangentLagrangian §C2.0: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:2009: CotangentLagrangian §C2.0: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:2009: CotangentLagrangian §C2.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/RepresentationTheory/LieHighestWeight/README.md:584: GroebnerGeometry §G4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:465: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:1778: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/PadicMeasuresIwasawaAlgebras/README.md:2921: NewtonPolygons §6.3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/PadicPeriodRings/README.md:39: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/PadicPeriodRings/README.md:311: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/PerfectoidSpaces/README.md:2625: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/PerfectoidSpaces/README.md:2741: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:183: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:220: PseudodifferentialOperators §B3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:220: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:311: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:368: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:368: SmoothBundlesConnections §B4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:411: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:448: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/QuadraticFormInvariants/README.md:2165: QuadraticFormInvariants §2.8: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroups/README.md:1340: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroups/README.md:1372: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroups/README.md:1703: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroups/README.md:1751: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroups/README.md:1802: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroups/README.md:5552: ReductiveGroups §F.0.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroups/README.md:5556: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroups/README.md:5684: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroups/README.md:6116: GroebnerGeometry §G5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroups/README.md:6142: GroebnerGeometry §G5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroups/README.md:6142: LieHighestWeight Layer 4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroupsPartII/README.md:705: ModularCurves Layer 0F: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroupsPartII/README.md:1217: ChevalleyGroups §C3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroupsPartII/README.md:3672: ChevalleyGroups §C3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroupsPartII/README.md:6504: ChevalleyGroups §C2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroupsPartII/README.md:6507: ChevalleyGroups §C2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroupsPartII/README.md:6509: ChevalleyGroups §C2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ReductiveGroupsPartII/README.md:6512: ChevalleyGroups §C4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences/README.md:1409: RiemannHypothesisStatementsAndConsequences Layer 4: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences/README.md:1409: RiemannHypothesisStatementsAndConsequences Layer 5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/RiemannianGeometry/README.md:518: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/RiemannianGeometry/README.md:518: SmoothBundlesConnections §B5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/RiemannianGeometry/README.md:2356: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/RiemannianGeometry/README.md:2356: SmoothBundlesConnections §B4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/SmoothBundlesConnections/README.md:997: DifferentialGeometry §5.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/SpinGeometry/README.md:1483: SmoothBundlesConnections §B1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/SpinGeometry/README.md:1483: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:237: AlgebraicTopology §2.2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:358: AlgebraicTopology §1.26: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:617: GeneralizedCohomology §1.10: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:617: GeneralizedCohomology §1.8: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:755: AlgebraicTopology §2.22: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:763: GeneralizedCohomology §2.15: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:763: GeneralizedCohomology §2.16: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:763: GeneralizedCohomology §2.18: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:777: GeneralizedCohomology §2.18: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:777: GeneralizedCohomology §2.23: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1170: AlgebraicTopology §3.17: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1170: AlgebraicTopology §3.18: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1196: AlgebraicTopology §3.18: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1204: AlgebraicTopology §3.16: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1591: AlgebraicKTheory §1.17: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1591: AlgebraicKTheory §1.31: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1591: AlgebraicKTheory §3.12: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1591: AlgebraicKTheory §3.15: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1591: AlgebraicKTheory §3.25: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1591: AlgebraicKTheory §3.27: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1591: AlgebraicKTheory §3.28: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1591: AlgebraicKTheory §4.13: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1591: AlgebraicKTheory §4.6: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:2213: GeneralizedCohomology §2.17: not in the README. Goals: GRH.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:2213: GeneralizedCohomology §2.18: not in the README. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:1978: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:1978: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2037: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2067: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2110: VonNeumannAlgebras §V4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2110: VonNeumannAlgebras §V5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2110: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2136: VonNeumannAlgebras §V3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2175: VonNeumannAlgebras §V5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2175: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2227: VonNeumannAlgebras §V5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2227: VonNeumannAlgebras §V7: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2264: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2264: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2421: VonNeumannAlgebras §V5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2454: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2464: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2508: VonNeumannAlgebras §V8: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2529: VonNeumannAlgebras §V8: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:3356: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:3454: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:3525: VonNeumannAlgebras §V1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:3666: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:3666: VonNeumannAlgebras §V8: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:3840: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/ZerosOfLFunctions/README.md:2270: ZerosOfLFunctions §6.4b: mentioned in the README, never defined. Goals: GRH.
 
 ## Dependencies set aside
 
 Listed in `goals/cycle-exceptions.toml`: stated, and set aside only to order the work.
 
-None.
+- `AdicSpacesPartII.R0.19` needs `PerfectoidSpaces.P2.19` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.19` needs `PerfectoidSpaces.P3.17a.3` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.20` needs `PerfectoidSpaces.P2.19` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.20` needs `PerfectoidSpaces.P3.17a.3` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.10` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.11` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.12` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.15` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.16` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.18` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.19` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.8` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.9` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P3.17a.3` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
+- `AlgebraicTopology.4.8` needs `AlgebraicTopology.4.4` (TauCetiRoadmap/AlgebraicTopology/README.md:1176). Goals: GRH.
+- `AlgebraicTopology.6.0` needs `AlgebraicTopology.6.1` (TauCetiRoadmap/AlgebraicTopology/README.md:1830). Goals: GRH.
+- `BordismFormalGroups.1.5` needs `BordismFormalGroups.3.1` (TauCetiRoadmap/BordismFormalGroups/README.md:458). Goals: GRH.
+- `ClassFieldTheory.8.1` needs `FunctionFieldArithmetic.4.2` (TauCetiRoadmap/ClassFieldTheory/README.md:1092). Goals: GRH.
+- `ClassicalGroups.2.1` needs `SchurWeyl.8.1` (TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:265). Goals: GRH.
+- `ClassicalGroups.2.1` needs `SchurWeyl.8.2` (TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:265). Goals: GRH.
+- `ClassicalGroups.2.1` needs `SchurWeyl.8.3` (TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:265). Goals: GRH.
+- `ClassicalGroups.2.3` needs `SchurWeyl.8.1` (TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:284). Goals: GRH.
+- `ClassicalGroups.2.3` needs `SchurWeyl.8.2` (TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:284). Goals: GRH.
+- `ClassicalGroups.2.3` needs `SchurWeyl.8.3` (TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:284). Goals: GRH.
+- `ComplexKahlerGeometry.5.1` needs `PseudodifferentialOperators.P1.0` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:1341). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.1` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.2` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.4` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.5` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.3` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.6` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.7` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.8` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.5.9` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.1` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.2` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.3` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.4` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.7.2` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
+- `DiophantineApproximationAndTranscendence.0.0` needs `DiophantineApproximationAndTranscendence.0.4` (TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:66). Goals: GRH.
+- `DiophantineApproximationAndTranscendence.0.0` needs `DiophantineApproximationAndTranscendence.2.5` (TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:66). Goals: GRH.
+- `DiophantineApproximationAndTranscendence.2.1` needs `DiophantineApproximationAndTranscendence.2.8` (TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:811, TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:817, TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:821). Goals: GRH.
+- `EnhancedDerivedSheaves.0.1` needs `EnhancedDerivedSheaves.E1.3` (TauCetiRoadmap/EnhancedDerivedSheaves/README.md:312). Goals: GRH.
+- `EnhancedDerivedSheaves.0.2` needs `EnhancedDerivedSheaves.0.1` (TauCetiRoadmap/EnhancedDerivedSheaves/README.md:347). Goals: GRH.
+- `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.2` (TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202). Goals: GRH.
+- `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.3` (TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202). Goals: GRH.
+- `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.4` (TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202). Goals: GRH.
+- `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.5` (TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202). Goals: GRH.
+- `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.6` (TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202). Goals: GRH.
+- `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.7` (TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202). Goals: GRH.
+- `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.8` (TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202). Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.2.4.2` needs `GeometryOfNumbersAndQuadraticArithmetic.2.4` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:401). Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.2.9.5` needs `GeometryOfNumbersAndQuadraticArithmetic.2.9` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:610). Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.2.9.7` needs `GeometryOfNumbersAndQuadraticArithmetic.2.9` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:626). Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.3.2.4` needs `GeometryOfNumbersAndQuadraticArithmetic.3.2` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:743). Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.3.3.4` needs `GeometryOfNumbersAndQuadraticArithmetic.3.3` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:896). Goals: GRH.
+- `GeometryOfNumbersAndQuadraticArithmetic.4.4.5` needs `GeometryOfNumbersAndQuadraticArithmetic.4.4` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:1568). Goals: GRH.
+- `LFunctions.2.1` needs `LFunctions.3.4` (TauCetiRoadmap/LFunctions/README.md:438). Goals: GRH.
+- `LFunctions.5.4` needs `LFunctions.6.10` (TauCetiRoadmap/LFunctions/README.md:972). Goals: GRH.
+- `LFunctions.6.5` needs `LFunctions.6.9` (TauCetiRoadmap/LFunctions/README.md:1180). Goals: GRH.
+- `LFunctions.6.6` needs `LFunctions.6.9` (TauCetiRoadmap/LFunctions/README.md:1212). Goals: GRH.
+- `LieGroups.4.2` needs `LieGroups.5.1` (TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:672). Goals: GRH.
+- `LieGroups.4.3` needs `LieGroups.5.1` (TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:714). Goals: GRH.
+- `ModularCurves.0.2` needs `ModularCurves.0.3` (TauCetiRoadmap/ModularCurves/README.md:434). Goals: GRH.
+- `PadicPeriodRings.1.3` needs `PadicPeriodRings.2` (TauCetiRoadmap/PadicPeriodRings/README.md:124). Goals: GRH.
+- `QuadraticFormInvariants.6C` needs `QuadraticFormInvariants.7C` (TauCetiRoadmap/QuadraticFormInvariants/README.md:1662). Goals: GRH.
+- `ReductiveGroups.7C.1` needs `ReductiveGroups.Layer7` (TauCetiRoadmap/ReductiveGroups/README.md:3226). Goals: GRH.
+- `ReductiveGroups.7C.2` needs `ReductiveGroups.Layer7` (TauCetiRoadmap/ReductiveGroups/README.md:3226). Goals: GRH.
+- `ReductiveGroups.7C.3` needs `ReductiveGroups.Layer7` (TauCetiRoadmap/ReductiveGroups/README.md:3226). Goals: GRH.
+- `ReductiveGroups.7C.4` needs `ReductiveGroups.Layer7` (TauCetiRoadmap/ReductiveGroups/README.md:3226). Goals: GRH.
+- `ReductiveGroups.9B.1` needs `ReductiveGroups.9B` (TauCetiRoadmap/ReductiveGroups/README.md:4625). Goals: GRH.
+- `ReductiveGroups.9B.2` needs `ReductiveGroups.9B` (TauCetiRoadmap/ReductiveGroups/README.md:4702). Goals: GRH.
+- `ReductiveGroups.Layer7` needs `ReductiveGroups.7C.5` (TauCetiRoadmap/ReductiveGroups/README.md:3076, TauCetiRoadmap/ReductiveGroups/README.md:3148). Goals: GRH.
+- `ReductiveGroupsPartII.RG2.1.5` needs `ReductiveGroupsPartII.LayerRG2.3` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369). Goals: GRH.
+- `ReductiveGroupsPartII.RG2.1.5` needs `ReductiveGroupsPartII.RG2.3.1` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369). Goals: GRH.
+- `ReductiveGroupsPartII.RG2.1.5` needs `ReductiveGroupsPartII.RG2.3.3` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369). Goals: GRH.
+- `ReductiveGroupsPartII.RG2.1.5` needs `ReductiveGroupsPartII.RG2.3.4` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369). Goals: GRH.
+- `ReductiveGroupsPartII.RG2.1.5` needs `ReductiveGroupsPartII.RG2.3.5` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369). Goals: GRH.
+- `ReductiveGroupsPartII.RG2.1.5` needs `ReductiveGroupsPartII.RG2.3.6` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369). Goals: GRH.
+- `ReductiveGroupsPartII.RG2.1.5` needs `ReductiveGroupsPartII.RG2.3.7` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369). Goals: GRH.
+- `ReductiveGroupsPartII.RG2.2.3` needs `ReductiveGroupsPartII.RG2.3.3` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:2952). Goals: GRH.
+- `ReductiveGroupsPartII.RG2.3.7` needs `ReductiveGroupsPartII.LayerRG2.4` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048). Goals: GRH.
+- `ReductiveGroupsPartII.RG2.3.7` needs `ReductiveGroupsPartII.RG2.4.1` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048). Goals: GRH.
+- `ReductiveGroupsPartII.RG2.3.7` needs `ReductiveGroupsPartII.RG2.4.2` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048). Goals: GRH.
+- `ReductiveGroupsPartII.RG2.3.7` needs `ReductiveGroupsPartII.RG2.4.4` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048). Goals: GRH.
+- `RiemannHypothesisStatementsAndConsequences.8.4a` needs `RiemannHypothesisStatementsAndConsequences.11.1` (TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences/README.md:296). Goals: GRH.
+- `RootSystems.1.1` needs `RootSystems.1.2` (TauCetiRoadmap/RepresentationTheory/RootSystems/README.md:155). Goals: GRH.
+- `SchemeAndStackFoundations.0.13` needs `SchemeAndStackFoundations.0.14` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:1556). Goals: GRH.
+- `SchemeAndStackFoundations.1.7` needs `SchemeAndStackFoundations.1.20` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:3002). Goals: GRH.
+- `SchemeAndStackFoundations.2.18` needs `SchemeAndStackFoundations.2.20` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:5353). Goals: GRH.
+- `SchemeAndStackFoundations.5.2` needs `SchemeAndStackFoundations.5.4` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:8265). Goals: GRH.
+- `StableHomotopyKTheory.6.1` needs `StableHomotopyKTheory.6.2` (TauCetiRoadmap/StableHomotopyKTheory/README.md:2213). Goals: GRH.
 
 ## Cycles nothing sets aside
 

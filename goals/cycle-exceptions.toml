@@ -1,0 +1,560 @@
+# The dependencies set aside when the work of a goal is ordered: the stated graph less these edges
+# must have no cycle among the items of any goal, and the same edge is set aside in every goal that
+# contains it. An edge set aside stays a stated dependency: it never removes a section from a goal.
+# Reviewed by hand; `gen_goals.py` fails on a cycle these do not break and on an edge a goal does not
+# state.
+#
+# Above each edge: where its README states it, and the cycle it closes, from the unit it needs back to
+# the unit.
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P2.19 -> PerfectoidSpaces.P1.32 -> AdicEtaleGeometry.A4.5 -> AdicEtaleGeometry.A1.2 -> AdicSpacesPartIII.R3.3 -> AdicSpacesPartII.R1.6 -> AdicSpacesPartII.R0.19 -> PerfectoidSpaces.P2.19
+[[edge]]
+unit = "AdicSpacesPartII.R0.19"
+needs = "PerfectoidSpaces.P2.19"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P3.17a.3 -> PerfectoidSpaces.P3.17a.2 -> AdicEtaleGeometry.A1.2 -> AdicSpacesPartIII.R3.3 -> AdicSpacesPartII.R1.6 -> AdicSpacesPartII.R0.19 -> PerfectoidSpaces.P3.17a.3
+[[edge]]
+unit = "AdicSpacesPartII.R0.19"
+needs = "PerfectoidSpaces.P3.17a.3"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P2.19 -> PerfectoidSpaces.P1.32 -> AdicEtaleGeometry.A4.5 -> AdicEtaleGeometry.A1.2 -> AdicSpacesPartIII.R3.3 -> AdicSpacesPartII.R1.6 -> AdicSpacesPartII.R0.20 -> PerfectoidSpaces.P2.19
+[[edge]]
+unit = "AdicSpacesPartII.R0.20"
+needs = "PerfectoidSpaces.P2.19"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P3.17a.3 -> PerfectoidSpaces.P3.17a.2 -> AdicEtaleGeometry.A1.2 -> AdicSpacesPartIII.R3.3 -> AdicSpacesPartII.R1.6 -> AdicSpacesPartII.R0.20 -> PerfectoidSpaces.P3.17a.3
+[[edge]]
+unit = "AdicSpacesPartII.R0.20"
+needs = "PerfectoidSpaces.P3.17a.3"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P2.10 -> PerfectoidSpaces.P2.9 -> PerfectoidSpaces.P2.8 -> AdicSpacesPartII.R0.9 -> PerfectoidSpaces.P2.10
+[[edge]]
+unit = "AdicSpacesPartII.R0.9"
+needs = "PerfectoidSpaces.P2.10"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P2.11 -> PerfectoidSpaces.P2.9 -> PerfectoidSpaces.P2.8 -> AdicSpacesPartII.R0.9 -> PerfectoidSpaces.P2.11
+[[edge]]
+unit = "AdicSpacesPartII.R0.9"
+needs = "PerfectoidSpaces.P2.11"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P2.12 -> PerfectoidSpaces.P2.9 -> PerfectoidSpaces.P2.8 -> AdicSpacesPartII.R0.9 -> PerfectoidSpaces.P2.12
+[[edge]]
+unit = "AdicSpacesPartII.R0.9"
+needs = "PerfectoidSpaces.P2.12"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P2.15 -> PerfectoidSpaces.P2.9 -> PerfectoidSpaces.P2.8 -> AdicSpacesPartII.R0.9 -> PerfectoidSpaces.P2.15
+[[edge]]
+unit = "AdicSpacesPartII.R0.9"
+needs = "PerfectoidSpaces.P2.15"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P2.16 -> PerfectoidSpaces.P2.10 -> PerfectoidSpaces.P2.9 -> PerfectoidSpaces.P2.8 -> AdicSpacesPartII.R0.9 -> PerfectoidSpaces.P2.16
+[[edge]]
+unit = "AdicSpacesPartII.R0.9"
+needs = "PerfectoidSpaces.P2.16"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P2.18 -> PerfectoidSpaces.P2.9 -> PerfectoidSpaces.P2.8 -> AdicSpacesPartII.R0.9 -> PerfectoidSpaces.P2.18
+[[edge]]
+unit = "AdicSpacesPartII.R0.9"
+needs = "PerfectoidSpaces.P2.18"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P2.19 -> PerfectoidSpaces.P1.32 -> AdicEtaleGeometry.A4.5 -> AdicEtaleGeometry.A1.2 -> AdicSpacesPartIII.R3.3 -> AdicSpacesPartII.R1.6 -> AdicSpacesPartII.R0.9 -> PerfectoidSpaces.P2.19
+[[edge]]
+unit = "AdicSpacesPartII.R0.9"
+needs = "PerfectoidSpaces.P2.19"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P2.8 -> AdicSpacesPartII.R0.9 -> PerfectoidSpaces.P2.8
+[[edge]]
+unit = "AdicSpacesPartII.R0.9"
+needs = "PerfectoidSpaces.P2.8"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P2.9 -> PerfectoidSpaces.P2.8 -> AdicSpacesPartII.R0.9 -> PerfectoidSpaces.P2.9
+[[edge]]
+unit = "AdicSpacesPartII.R0.9"
+needs = "PerfectoidSpaces.P2.9"
+
+# TauCetiRoadmap/AdicSpacesPartII/README.md:8074
+# cycle: PerfectoidSpaces.P3.17a.3 -> PerfectoidSpaces.P3.17a.2 -> AdicEtaleGeometry.A1.2 -> AdicSpacesPartIII.R3.3 -> AdicSpacesPartII.R1.6 -> AdicSpacesPartII.R0.9 -> PerfectoidSpaces.P3.17a.3
+[[edge]]
+unit = "AdicSpacesPartII.R0.9"
+needs = "PerfectoidSpaces.P3.17a.3"
+
+# TauCetiRoadmap/AlgebraicTopology/README.md:1176
+# cycle: AlgebraicTopology.4.4 -> AlgebraicTopology.4.8 -> AlgebraicTopology.4.4
+[[edge]]
+unit = "AlgebraicTopology.4.8"
+needs = "AlgebraicTopology.4.4"
+
+# TauCetiRoadmap/AlgebraicTopology/README.md:1830
+# cycle: AlgebraicTopology.6.1 -> AlgebraicTopology.6.0 -> AlgebraicTopology.6.1
+[[edge]]
+unit = "AlgebraicTopology.6.0"
+needs = "AlgebraicTopology.6.1"
+
+# TauCetiRoadmap/BordismFormalGroups/README.md:458
+# cycle: BordismFormalGroups.3.1 -> BordismFormalGroups.1.5 -> BordismFormalGroups.3.1
+[[edge]]
+unit = "BordismFormalGroups.1.5"
+needs = "BordismFormalGroups.3.1"
+
+# TauCetiRoadmap/ClassFieldTheory/README.md:1092
+# cycle: FunctionFieldArithmetic.4.2 -> ClassFieldTheory.8.1 -> FunctionFieldArithmetic.4.2
+[[edge]]
+unit = "ClassFieldTheory.8.1"
+needs = "FunctionFieldArithmetic.4.2"
+
+# TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:265
+# cycle: SchurWeyl.8.1 -> ClassicalGroups.2.1 -> SchurWeyl.8.1
+[[edge]]
+unit = "ClassicalGroups.2.1"
+needs = "SchurWeyl.8.1"
+
+# TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:265
+# cycle: SchurWeyl.8.2 -> SchurWeyl.8.1 -> ClassicalGroups.2.1 -> SchurWeyl.8.2
+[[edge]]
+unit = "ClassicalGroups.2.1"
+needs = "SchurWeyl.8.2"
+
+# TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:265
+# cycle: SchurWeyl.8.3 -> ClassicalGroups.2.1 -> SchurWeyl.8.3
+[[edge]]
+unit = "ClassicalGroups.2.1"
+needs = "SchurWeyl.8.3"
+
+# TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:284
+# cycle: SchurWeyl.8.1 -> ClassicalGroups.2.3 -> SchurWeyl.8.1
+[[edge]]
+unit = "ClassicalGroups.2.3"
+needs = "SchurWeyl.8.1"
+
+# TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:284
+# cycle: SchurWeyl.8.2 -> SchurWeyl.8.1 -> ClassicalGroups.2.3 -> SchurWeyl.8.2
+[[edge]]
+unit = "ClassicalGroups.2.3"
+needs = "SchurWeyl.8.2"
+
+# TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:284
+# cycle: SchurWeyl.8.3 -> ClassicalGroups.2.3 -> SchurWeyl.8.3
+[[edge]]
+unit = "ClassicalGroups.2.3"
+needs = "SchurWeyl.8.3"
+
+# TauCetiRoadmap/ComplexKahlerGeometry/README.md:1341
+# cycle: PseudodifferentialOperators.P1.0 -> ComplexKahlerGeometry.5.1 -> PseudodifferentialOperators.P1.0
+[[edge]]
+unit = "ComplexKahlerGeometry.5.1"
+needs = "PseudodifferentialOperators.P1.0"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.4.1 -> CrystallineRepresentationsAndKisinModules.3.2 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.4.1
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.4.1"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.4.2 -> CrystallineRepresentationsAndKisinModules.3.4 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.4.2
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.4.2"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.4.4 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.4.4
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.4.4"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.4.5 -> CrystallineRepresentationsAndKisinModules.3.4 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.4.5
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.4.5"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.5.3 -> CrystallineRepresentationsAndKisinModules.3.3 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.5.3
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.5.3"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.5.6 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.5.6
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.5.6"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.5.7 -> CrystallineRepresentationsAndKisinModules.3.4 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.5.7
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.5.7"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.5.8 -> CrystallineRepresentationsAndKisinModules.5.6 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.5.8
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.5.8"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.5.9 -> CrystallineRepresentationsAndKisinModules.5.8 -> CrystallineRepresentationsAndKisinModules.5.6 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.5.9
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.5.9"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.6.1 -> CrystallineRepresentationsAndKisinModules.5.3 -> CrystallineRepresentationsAndKisinModules.3.3 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.6.1
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.6.1"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.6.2 -> CrystallineRepresentationsAndKisinModules.3.4 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.6.2
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.6.2"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.6.3 -> CrystallineRepresentationsAndKisinModules.3.3 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.6.3
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.6.3"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.6.4 -> CrystallineRepresentationsAndKisinModules.3.2 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.6.4
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.6.4"
+
+# TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651
+# cycle: CrystallineRepresentationsAndKisinModules.7.2 -> CrystallineRepresentationsAndKisinModules.3.1 -> CrystallineRepresentationsAndKisinModules.7.2
+[[edge]]
+unit = "CrystallineRepresentationsAndKisinModules.3.1"
+needs = "CrystallineRepresentationsAndKisinModules.7.2"
+
+# TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:66
+# cycle: DiophantineApproximationAndTranscendence.0.4 -> DiophantineApproximationAndTranscendence.0.0 -> DiophantineApproximationAndTranscendence.0.4
+[[edge]]
+unit = "DiophantineApproximationAndTranscendence.0.0"
+needs = "DiophantineApproximationAndTranscendence.0.4"
+
+# TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:66
+# cycle: DiophantineApproximationAndTranscendence.2.5 -> DiophantineApproximationAndTranscendence.0.0 -> DiophantineApproximationAndTranscendence.2.5
+[[edge]]
+unit = "DiophantineApproximationAndTranscendence.0.0"
+needs = "DiophantineApproximationAndTranscendence.2.5"
+
+# TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:811, TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:817, TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:821
+# cycle: DiophantineApproximationAndTranscendence.2.8 -> DiophantineApproximationAndTranscendence.2.5 -> DiophantineApproximationAndTranscendence.2.1 -> DiophantineApproximationAndTranscendence.2.8
+[[edge]]
+unit = "DiophantineApproximationAndTranscendence.2.1"
+needs = "DiophantineApproximationAndTranscendence.2.8"
+
+# TauCetiRoadmap/EnhancedDerivedSheaves/README.md:312
+# cycle: EnhancedDerivedSheaves.E1.3 -> EnhancedDerivedSheaves.0.1 -> EnhancedDerivedSheaves.E1.3
+[[edge]]
+unit = "EnhancedDerivedSheaves.0.1"
+needs = "EnhancedDerivedSheaves.E1.3"
+
+# TauCetiRoadmap/EnhancedDerivedSheaves/README.md:347
+# cycle: EnhancedDerivedSheaves.0.1 -> EnhancedDerivedSheaves.0.2 -> EnhancedDerivedSheaves.0.1
+[[edge]]
+unit = "EnhancedDerivedSheaves.0.2"
+needs = "EnhancedDerivedSheaves.0.1"
+
+# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
+# cycle: GeneralAlgebraicKTheory.7.2 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.2
+[[edge]]
+unit = "GeneralAlgebraicKTheory.1.8"
+needs = "GeneralAlgebraicKTheory.7.2"
+
+# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
+# cycle: GeneralAlgebraicKTheory.7.3 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.3
+[[edge]]
+unit = "GeneralAlgebraicKTheory.1.8"
+needs = "GeneralAlgebraicKTheory.7.3"
+
+# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
+# cycle: GeneralAlgebraicKTheory.7.4 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.4
+[[edge]]
+unit = "GeneralAlgebraicKTheory.1.8"
+needs = "GeneralAlgebraicKTheory.7.4"
+
+# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
+# cycle: GeneralAlgebraicKTheory.7.5 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.5
+[[edge]]
+unit = "GeneralAlgebraicKTheory.1.8"
+needs = "GeneralAlgebraicKTheory.7.5"
+
+# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
+# cycle: GeneralAlgebraicKTheory.7.6 -> GeneralAlgebraicKTheory.7.4 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.6
+[[edge]]
+unit = "GeneralAlgebraicKTheory.1.8"
+needs = "GeneralAlgebraicKTheory.7.6"
+
+# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
+# cycle: GeneralAlgebraicKTheory.7.7 -> GeneralAlgebraicKTheory.2.6 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.7
+[[edge]]
+unit = "GeneralAlgebraicKTheory.1.8"
+needs = "GeneralAlgebraicKTheory.7.7"
+
+# TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
+# cycle: GeneralAlgebraicKTheory.7.8 -> GeneralAlgebraicKTheory.4.3 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.8
+[[edge]]
+unit = "GeneralAlgebraicKTheory.1.8"
+needs = "GeneralAlgebraicKTheory.7.8"
+
+# TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:401
+# cycle: GeometryOfNumbersAndQuadraticArithmetic.2.4 -> GeometryOfNumbersAndQuadraticArithmetic.2.4.2 -> GeometryOfNumbersAndQuadraticArithmetic.2.4
+[[edge]]
+unit = "GeometryOfNumbersAndQuadraticArithmetic.2.4.2"
+needs = "GeometryOfNumbersAndQuadraticArithmetic.2.4"
+
+# TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:610
+# cycle: GeometryOfNumbersAndQuadraticArithmetic.2.9 -> GeometryOfNumbersAndQuadraticArithmetic.2.9.5 -> GeometryOfNumbersAndQuadraticArithmetic.2.9
+[[edge]]
+unit = "GeometryOfNumbersAndQuadraticArithmetic.2.9.5"
+needs = "GeometryOfNumbersAndQuadraticArithmetic.2.9"
+
+# TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:626
+# cycle: GeometryOfNumbersAndQuadraticArithmetic.2.9 -> GeometryOfNumbersAndQuadraticArithmetic.2.9.7 -> GeometryOfNumbersAndQuadraticArithmetic.2.9
+[[edge]]
+unit = "GeometryOfNumbersAndQuadraticArithmetic.2.9.7"
+needs = "GeometryOfNumbersAndQuadraticArithmetic.2.9"
+
+# TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:743
+# cycle: GeometryOfNumbersAndQuadraticArithmetic.3.2 -> GeometryOfNumbersAndQuadraticArithmetic.3.2.4 -> GeometryOfNumbersAndQuadraticArithmetic.3.2
+[[edge]]
+unit = "GeometryOfNumbersAndQuadraticArithmetic.3.2.4"
+needs = "GeometryOfNumbersAndQuadraticArithmetic.3.2"
+
+# TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:896
+# cycle: GeometryOfNumbersAndQuadraticArithmetic.3.3 -> GeometryOfNumbersAndQuadraticArithmetic.3.3.4 -> GeometryOfNumbersAndQuadraticArithmetic.3.3
+[[edge]]
+unit = "GeometryOfNumbersAndQuadraticArithmetic.3.3.4"
+needs = "GeometryOfNumbersAndQuadraticArithmetic.3.3"
+
+# TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:1568
+# cycle: GeometryOfNumbersAndQuadraticArithmetic.4.4 -> GeometryOfNumbersAndQuadraticArithmetic.4.4.5 -> GeometryOfNumbersAndQuadraticArithmetic.4.4
+[[edge]]
+unit = "GeometryOfNumbersAndQuadraticArithmetic.4.4.5"
+needs = "GeometryOfNumbersAndQuadraticArithmetic.4.4"
+
+# TauCetiRoadmap/LFunctions/README.md:438
+# cycle: LFunctions.3.4 -> LFunctions.3.3 -> LFunctions.3.2 -> LFunctions.2.1 -> LFunctions.3.4
+[[edge]]
+unit = "LFunctions.2.1"
+needs = "LFunctions.3.4"
+
+# TauCetiRoadmap/LFunctions/README.md:972
+# cycle: LFunctions.6.10 -> LFunctions.5.4 -> LFunctions.6.10
+[[edge]]
+unit = "LFunctions.5.4"
+needs = "LFunctions.6.10"
+
+# TauCetiRoadmap/LFunctions/README.md:1180
+# cycle: LFunctions.6.9 -> LFunctions.6.8 -> LFunctions.6.6 -> LFunctions.6.5 -> LFunctions.6.9
+[[edge]]
+unit = "LFunctions.6.5"
+needs = "LFunctions.6.9"
+
+# TauCetiRoadmap/LFunctions/README.md:1212
+# cycle: LFunctions.6.9 -> LFunctions.6.8 -> LFunctions.6.6 -> LFunctions.6.9
+[[edge]]
+unit = "LFunctions.6.6"
+needs = "LFunctions.6.9"
+
+# TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:672
+# cycle: LieGroups.5.1 -> LieGroups.4.3 -> LieGroups.4.2 -> LieGroups.5.1
+[[edge]]
+unit = "LieGroups.4.2"
+needs = "LieGroups.5.1"
+
+# TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:714
+# cycle: LieGroups.5.1 -> LieGroups.4.3 -> LieGroups.5.1
+[[edge]]
+unit = "LieGroups.4.3"
+needs = "LieGroups.5.1"
+
+# TauCetiRoadmap/ModularCurves/README.md:434
+# cycle: ModularCurves.0.3 -> ModularCurves.0.2 -> ModularCurves.0.3
+[[edge]]
+unit = "ModularCurves.0.2"
+needs = "ModularCurves.0.3"
+
+# TauCetiRoadmap/PadicPeriodRings/README.md:124
+# cycle: PadicPeriodRings.2 -> PadicPeriodRings.1.3 -> PadicPeriodRings.2
+[[edge]]
+unit = "PadicPeriodRings.1.3"
+needs = "PadicPeriodRings.2"
+
+# TauCetiRoadmap/QuadraticFormInvariants/README.md:1662
+# cycle: QuadraticFormInvariants.7C -> QuadraticFormInvariants.6C -> QuadraticFormInvariants.7C
+[[edge]]
+unit = "QuadraticFormInvariants.6C"
+needs = "QuadraticFormInvariants.7C"
+
+# TauCetiRoadmap/ReductiveGroups/README.md:3226
+# cycle: ReductiveGroups.Layer7 -> ReductiveGroups.7C.1 -> ReductiveGroups.Layer7
+[[edge]]
+unit = "ReductiveGroups.7C.1"
+needs = "ReductiveGroups.Layer7"
+
+# TauCetiRoadmap/ReductiveGroups/README.md:3226
+# cycle: ReductiveGroups.Layer7 -> ReductiveGroups.7C.2 -> ReductiveGroups.Layer7
+[[edge]]
+unit = "ReductiveGroups.7C.2"
+needs = "ReductiveGroups.Layer7"
+
+# TauCetiRoadmap/ReductiveGroups/README.md:3226
+# cycle: ReductiveGroups.Layer7 -> ReductiveGroups.7C.3 -> ReductiveGroups.Layer7
+[[edge]]
+unit = "ReductiveGroups.7C.3"
+needs = "ReductiveGroups.Layer7"
+
+# TauCetiRoadmap/ReductiveGroups/README.md:3226
+# cycle: ReductiveGroups.Layer7 -> ReductiveGroups.7C.4 -> ReductiveGroups.Layer7
+[[edge]]
+unit = "ReductiveGroups.7C.4"
+needs = "ReductiveGroups.Layer7"
+
+# TauCetiRoadmap/ReductiveGroups/README.md:4625
+# cycle: ReductiveGroups.9B -> ReductiveGroups.9B.1 -> ReductiveGroups.9B
+[[edge]]
+unit = "ReductiveGroups.9B.1"
+needs = "ReductiveGroups.9B"
+
+# TauCetiRoadmap/ReductiveGroups/README.md:4702
+# cycle: ReductiveGroups.9B -> ReductiveGroups.9B.2 -> ReductiveGroups.9B
+[[edge]]
+unit = "ReductiveGroups.9B.2"
+needs = "ReductiveGroups.9B"
+
+# TauCetiRoadmap/ReductiveGroups/README.md:3076, TauCetiRoadmap/ReductiveGroups/README.md:3148
+# cycle: ReductiveGroups.7C.5 -> ReductiveGroups.Layer7 -> ReductiveGroups.7C.5
+[[edge]]
+unit = "ReductiveGroups.Layer7"
+needs = "ReductiveGroups.7C.5"
+
+# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
+# cycle: ReductiveGroupsPartII.LayerRG2.3 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.LayerRG2.3
+[[edge]]
+unit = "ReductiveGroupsPartII.RG2.1.5"
+needs = "ReductiveGroupsPartII.LayerRG2.3"
+
+# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
+# cycle: ReductiveGroupsPartII.RG2.3.1 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.RG2.3.1
+[[edge]]
+unit = "ReductiveGroupsPartII.RG2.1.5"
+needs = "ReductiveGroupsPartII.RG2.3.1"
+
+# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
+# cycle: ReductiveGroupsPartII.RG2.3.3 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.RG2.3.3
+[[edge]]
+unit = "ReductiveGroupsPartII.RG2.1.5"
+needs = "ReductiveGroupsPartII.RG2.3.3"
+
+# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
+# cycle: ReductiveGroupsPartII.RG2.3.4 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.RG2.3.4
+[[edge]]
+unit = "ReductiveGroupsPartII.RG2.1.5"
+needs = "ReductiveGroupsPartII.RG2.3.4"
+
+# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
+# cycle: ReductiveGroupsPartII.RG2.3.5 -> ReductiveGroupsPartII.RG2.2.1 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.RG2.3.5
+[[edge]]
+unit = "ReductiveGroupsPartII.RG2.1.5"
+needs = "ReductiveGroupsPartII.RG2.3.5"
+
+# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
+# cycle: ReductiveGroupsPartII.RG2.3.6 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.RG2.3.6
+[[edge]]
+unit = "ReductiveGroupsPartII.RG2.1.5"
+needs = "ReductiveGroupsPartII.RG2.3.6"
+
+# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2369
+# cycle: ReductiveGroupsPartII.RG2.3.7 -> ReductiveGroupsPartII.RG2.4.3 -> ReductiveGroupsPartII.RG2.1.5 -> ReductiveGroupsPartII.RG2.3.7
+[[edge]]
+unit = "ReductiveGroupsPartII.RG2.1.5"
+needs = "ReductiveGroupsPartII.RG2.3.7"
+
+# TauCetiRoadmap/ReductiveGroupsPartII/README.md:2952
+# cycle: ReductiveGroupsPartII.RG2.3.3 -> ReductiveGroupsPartII.RG2.2.3 -> ReductiveGroupsPartII.RG2.3.3
+[[edge]]
+unit = "ReductiveGroupsPartII.RG2.2.3"
+needs = "ReductiveGroupsPartII.RG2.3.3"
+
+# TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048
+# cycle: ReductiveGroupsPartII.LayerRG2.4 -> ReductiveGroupsPartII.RG2.3.7 -> ReductiveGroupsPartII.LayerRG2.4
+[[edge]]
+unit = "ReductiveGroupsPartII.RG2.3.7"
+needs = "ReductiveGroupsPartII.LayerRG2.4"
+
+# TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048
+# cycle: ReductiveGroupsPartII.RG2.4.1 -> ReductiveGroupsPartII.RG2.3.7 -> ReductiveGroupsPartII.RG2.4.1
+[[edge]]
+unit = "ReductiveGroupsPartII.RG2.3.7"
+needs = "ReductiveGroupsPartII.RG2.4.1"
+
+# TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048
+# cycle: ReductiveGroupsPartII.RG2.4.2 -> ReductiveGroupsPartII.RG2.3.7 -> ReductiveGroupsPartII.RG2.4.2
+[[edge]]
+unit = "ReductiveGroupsPartII.RG2.3.7"
+needs = "ReductiveGroupsPartII.RG2.4.2"
+
+# TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048
+# cycle: ReductiveGroupsPartII.RG2.4.4 -> ReductiveGroupsPartII.RG2.3.7 -> ReductiveGroupsPartII.RG2.4.4
+[[edge]]
+unit = "ReductiveGroupsPartII.RG2.3.7"
+needs = "ReductiveGroupsPartII.RG2.4.4"
+
+# TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences/README.md:296
+# cycle: RiemannHypothesisStatementsAndConsequences.11.1 -> RiemannHypothesisStatementsAndConsequences.8.4a -> RiemannHypothesisStatementsAndConsequences.11.1
+[[edge]]
+unit = "RiemannHypothesisStatementsAndConsequences.8.4a"
+needs = "RiemannHypothesisStatementsAndConsequences.11.1"
+
+# TauCetiRoadmap/RepresentationTheory/RootSystems/README.md:155
+# cycle: RootSystems.1.2 -> RootSystems.1.1 -> RootSystems.1.2
+[[edge]]
+unit = "RootSystems.1.1"
+needs = "RootSystems.1.2"
+
+# TauCetiRoadmap/SchemeAndStackFoundations/README.md:1556
+# cycle: SchemeAndStackFoundations.0.14 -> SchemeAndStackFoundations.0.13 -> SchemeAndStackFoundations.0.14
+[[edge]]
+unit = "SchemeAndStackFoundations.0.13"
+needs = "SchemeAndStackFoundations.0.14"
+
+# TauCetiRoadmap/SchemeAndStackFoundations/README.md:3002
+# cycle: SchemeAndStackFoundations.1.20 -> SchemeAndStackFoundations.1.7 -> SchemeAndStackFoundations.1.20
+[[edge]]
+unit = "SchemeAndStackFoundations.1.7"
+needs = "SchemeAndStackFoundations.1.20"
+
+# TauCetiRoadmap/SchemeAndStackFoundations/README.md:5353
+# cycle: SchemeAndStackFoundations.2.20 -> SchemeAndStackFoundations.2.18 -> SchemeAndStackFoundations.2.20
+[[edge]]
+unit = "SchemeAndStackFoundations.2.18"
+needs = "SchemeAndStackFoundations.2.20"
+
+# TauCetiRoadmap/SchemeAndStackFoundations/README.md:8265
+# cycle: SchemeAndStackFoundations.5.4 -> SchemeAndStackFoundations.5.2 -> SchemeAndStackFoundations.5.4
+[[edge]]
+unit = "SchemeAndStackFoundations.5.2"
+needs = "SchemeAndStackFoundations.5.4"
+
+# TauCetiRoadmap/StableHomotopyKTheory/README.md:2213
+# cycle: StableHomotopyKTheory.6.2 -> StableHomotopyKTheory.6.1 -> StableHomotopyKTheory.6.2
+[[edge]]
+unit = "StableHomotopyKTheory.6.1"
+needs = "StableHomotopyKTheory.6.2"

@@ -76,11 +76,11 @@ short words such as "the" and "of", kept in order in the other. It is meant for
 reading on a pull request that edits READMEs; it always exits zero.
 
 `goals/cycle-exceptions.toml`, written by hand and reviewed, lists the dependencies set aside to
-order the work, each an `[[edge]]` with the `unit` and the unit it `needs`, by slug. The same edge is
-set aside in every goal that contains it; the item it names stays in the goal, and the items file
-lists it with `>`. A cycle among a goal's items that the file does not break fails the check, naming
-its edges. The file is added with the first goal whose items hold a cycle; without it nothing is set
-aside.
+order the work, each an `[[edge]]` with the `unit` and the unit it `needs`, by slug, under a comment
+giving where the README states it and the cycle it closes. The same edge is set aside in every goal
+that contains it; the item it names stays in the goal, and the items file lists it with `>`. A cycle
+among a goal's items that the file does not break fails the check, naming its edges. Without the file
+nothing is set aside.
 
 `goals/DIAGNOSTICS.md`, generated, lists for the goals' items what the reader could not settle: held
 items, references that do not resolve, the edges set aside and the cycles left.
@@ -95,9 +95,19 @@ that record different state for one section fail the check, as does a slug that 
 different sections under one area heading in two lists; change such a record in every list that
 has it.
 
+## Published goals
+
+- **GRH** (`GRH.toml`, list `GRH-items.md`): the Riemann hypothesis for Dirichlet L-functions, every
+  roadmap under `TauCetiRoadmap/ShortGRH/` less their comparison layers. It is the goal of the
+  umbrella `umbrellas/GRH`, which keeps working: `tauceti work --roadmap-only GRH --roadmap-targets
+  umbrellas/GRH-targets.md` works from the umbrella's list and `tauceti work --goal GRH` from this
+  one, and what either records for a section is carried into the other. The goal's list differs
+  only where this directory's reading does: layers with needs of their own text are items, and a
+  choice of route holds its section.
+
 ## An example
 
-This directory holds no goal yet. A goal of two sections of one roadmap, as it would be written:
+A goal of two sections of one roadmap, as it would be written:
 
 ```toml
 description = "Analytic substitution and the identity and maximum principles for restricted power series, with everything they rest on."
