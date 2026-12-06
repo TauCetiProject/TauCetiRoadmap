@@ -270,6 +270,7 @@ body:
         - EntropyMethodAndProductConcentration
         - EquiangularLinesAndTwoGraphs
         - Equidistribution
+        - Equipments
         - EquivariantIntersectionTheory
         - ErdosProgressionPowers
         - EtaleCohomologyFoundations
@@ -510,6 +511,7 @@ body:
         - LocallyAnalyticDistributionsPartII
         - LocallyAnalyticRepresentationsOfLocalGroups
         - LocallyCompactAbelianGroups
+        - LocallyConvexDuality
         - LogPluricanonicalForms
         - LogSobolevForMarkovChains
         - LogicAndDefinabilityInNumberTheory
