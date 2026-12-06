@@ -103,6 +103,78 @@ needs = "AlgebraicTopology.4.4"
 unit = "AlgebraicTopology.6.0"
 needs = "AlgebraicTopology.6.1"
 
+# TauCetiRoadmap/BelyiMaps/README.md:4215
+# cycle: BelyiMaps.11.2 -> BelyiMaps.10.6 -> BelyiMaps.10.5 -> BelyiMaps.11.2
+[[edge]]
+unit = "BelyiMaps.10.5"
+needs = "BelyiMaps.11.2"
+
+# TauCetiRoadmap/BelyiMaps/README.md:4215
+# cycle: BelyiMaps.11.3 -> BelyiMaps.11.2 -> BelyiMaps.10.6 -> BelyiMaps.10.5 -> BelyiMaps.11.3
+[[edge]]
+unit = "BelyiMaps.10.5"
+needs = "BelyiMaps.11.3"
+
+# TauCetiRoadmap/BelyiMaps/README.md:4215
+# cycle: BelyiMaps.11.4 -> BelyiMaps.10.7 -> BelyiMaps.10.6 -> BelyiMaps.10.5 -> BelyiMaps.11.4
+[[edge]]
+unit = "BelyiMaps.10.5"
+needs = "BelyiMaps.11.4"
+
+# TauCetiRoadmap/BelyiMaps/README.md:4215
+# cycle: BelyiMaps.11.5 -> BelyiMaps.11.3 -> BelyiMaps.11.2 -> BelyiMaps.10.6 -> BelyiMaps.10.5 -> BelyiMaps.11.5
+[[edge]]
+unit = "BelyiMaps.10.5"
+needs = "BelyiMaps.11.5"
+
+# TauCetiRoadmap/BelyiMaps/README.md:4215
+# cycle: BelyiMaps.11.6 -> BelyiMaps.10.7 -> BelyiMaps.10.6 -> BelyiMaps.10.5 -> BelyiMaps.11.6
+[[edge]]
+unit = "BelyiMaps.10.5"
+needs = "BelyiMaps.11.6"
+
+# TauCetiRoadmap/BelyiMaps/README.md:4215
+# cycle: BelyiMaps.11.7 -> BelyiMaps.11.2 -> BelyiMaps.10.6 -> BelyiMaps.10.5 -> BelyiMaps.11.7
+[[edge]]
+unit = "BelyiMaps.10.5"
+needs = "BelyiMaps.11.7"
+
+# TauCetiRoadmap/BelyiMaps/README.md:3530
+# cycle: BelyiMaps.14.1 -> BelyiMaps.11.7 -> BelyiMaps.11.2 -> BelyiMaps.10.6 -> BelyiMaps.9.1C -> BelyiMaps.14.1
+[[edge]]
+unit = "BelyiMaps.9.1C"
+needs = "BelyiMaps.14.1"
+
+# TauCetiRoadmap/BelyiMaps/README.md:3530
+# cycle: BelyiMaps.14.2 -> BelyiMaps.11.3 -> BelyiMaps.11.2 -> BelyiMaps.10.6 -> BelyiMaps.9.1C -> BelyiMaps.14.2
+[[edge]]
+unit = "BelyiMaps.9.1C"
+needs = "BelyiMaps.14.2"
+
+# TauCetiRoadmap/BelyiMaps/README.md:3530
+# cycle: BelyiMaps.14.3 -> BelyiMaps.11.7 -> BelyiMaps.11.2 -> BelyiMaps.10.6 -> BelyiMaps.9.1C -> BelyiMaps.14.3
+[[edge]]
+unit = "BelyiMaps.9.1C"
+needs = "BelyiMaps.14.3"
+
+# TauCetiRoadmap/BelyiMaps/README.md:3530
+# cycle: BelyiMaps.14.4 -> BelyiMaps.14.1 -> BelyiMaps.11.7 -> BelyiMaps.11.2 -> BelyiMaps.10.6 -> BelyiMaps.9.1C -> BelyiMaps.14.4
+[[edge]]
+unit = "BelyiMaps.9.1C"
+needs = "BelyiMaps.14.4"
+
+# TauCetiRoadmap/BelyiMaps/README.md:3530
+# cycle: BelyiMaps.14.5 -> BelyiMaps.14.1 -> BelyiMaps.11.7 -> BelyiMaps.11.2 -> BelyiMaps.10.6 -> BelyiMaps.9.1C -> BelyiMaps.14.5
+[[edge]]
+unit = "BelyiMaps.9.1C"
+needs = "BelyiMaps.14.5"
+
+# TauCetiRoadmap/BelyiMaps/README.md:3530
+# cycle: BelyiMaps.14.6 -> BelyiMaps.14.1 -> BelyiMaps.11.7 -> BelyiMaps.11.2 -> BelyiMaps.10.6 -> BelyiMaps.9.1C -> BelyiMaps.14.6
+[[edge]]
+unit = "BelyiMaps.9.1C"
+needs = "BelyiMaps.14.6"
+
 # TauCetiRoadmap/BordismFormalGroups/README.md:458
 # cycle: BordismFormalGroups.3.1 -> BordismFormalGroups.1.5 -> BordismFormalGroups.3.1
 [[edge]]
@@ -270,6 +342,12 @@ needs = "EnhancedDerivedSheaves.E1.3"
 [[edge]]
 unit = "EnhancedDerivedSheaves.0.2"
 needs = "EnhancedDerivedSheaves.0.1"
+
+# TauCetiRoadmap/FuchsianOrbifolds/README.md:561
+# cycle: FuchsianOrbifolds.3.3 -> FuchsianOrbifolds.2.2 -> FuchsianOrbifolds.3.3
+[[edge]]
+unit = "FuchsianOrbifolds.2.2"
+needs = "FuchsianOrbifolds.3.3"
 
 # TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202
 # cycle: GeneralAlgebraicKTheory.7.2 -> GeneralAlgebraicKTheory.1.8 -> GeneralAlgebraicKTheory.7.2

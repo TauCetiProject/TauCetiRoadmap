@@ -14,6 +14,8 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:3916): Dependencies line 5414 names sections of the layer in more than one place. Goals: GRH.
 - `ReductiveGroups.9A.1c` (TauCetiRoadmap/ReductiveGroups/README.md:4385): Dependencies line 5414 names sections of the layer in more than one place. Goals: GRH.
 - `ReductiveGroups.9A.5` (TauCetiRoadmap/ReductiveGroups/README.md:4480): Dependencies line 5414 names sections of the layer in more than one place. Goals: GRH.
+- `ModularCurves.3.2` (TauCetiRoadmap/ModularCurves/README.md:1902): route choice ModularCurves §0.8 or ModularCurves Layer 4. Goals: LMFDB.
+- `Rank24LatticeConstructions.3.1` (TauCetiRoadmap/Rank24LatticeConstructions/README.md:483): route choice Rank24LatticeConstructions §2.1 or Rank24LatticeConstructions §2.2. Goals: LMFDB.
 
 ## References that do not resolve
 
@@ -332,15 +334,15 @@ names no unit of that roadmap, so the item does not wait for it.
 - TauCetiRoadmap/BordismFormalGroups/README.md:1848: BordismFormalGroups §F1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/BordismFormalGroups/README.md:3198: GeneralizedCohomology §G4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/BordismFormalGroups/README.md:3453: GeneralizedCohomology §G2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/ComplexKahlerGeometry/README.md:244: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/ComplexKahlerGeometry/README.md:544: SmoothBundlesConnections §B6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/ComplexKahlerGeometry/README.md:909: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/ComplexKahlerGeometry/README.md:949: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/ComplexKahlerGeometry/README.md:949: SmoothBundlesConnections §B4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/ComplexKahlerGeometry/README.md:975: SmoothBundlesConnections §B5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/ComplexKahlerGeometry/README.md:1035: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/ComplexKahlerGeometry/README.md:1668: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/ComplexKahlerGeometry/README.md:1668: SmoothBundlesConnections §B4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:244: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:544: SmoothBundlesConnections §B6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:909: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:949: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:949: SmoothBundlesConnections §B4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:975: SmoothBundlesConnections §B5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:1035: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:1668: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/ComplexKahlerGeometry/README.md:1668: SmoothBundlesConnections §B4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
 - TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:65: GroebnerGeometry §G4: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:80: GroebnerGeometry §G4: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md:143: ModularCurves §7D: mentioned in the README, never defined. Goals: GRH.
@@ -382,9 +384,18 @@ names no unit of that roadmap, so the item does not wait for it.
 - TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:929: AdelicAlgebraicGroups §AA.3: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:1026: GeometryOfNumbersAndQuadraticArithmetic §3.3.7: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/IntegralIwasawaTheory/README.md:273: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/IntegralLattices/README.md:956: IntegralLattices §0D: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/IntegralLattices/README.md:978: IntegralLattices §0D: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/IntegralLattices/README.md:1840: IntegralLattices §0D: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/IntegralLattices/README.md:630: IntegralLattices §0A: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:630: IntegralLattices §0G: in a heading or label, in a form the reader does not take as its definition. Goals: LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:956: IntegralLattices §0D: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:978: IntegralLattices §0D: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:1840: IntegralLattices §0D: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:2595: IntegralLattices §0F: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:2595: IntegralLattices §0G: in a heading or label, in a form the reader does not take as its definition. Goals: LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:2595: IntegralLattices §2B: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:2675: IntegralLattices §0F: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:2675: IntegralLattices §0G: in a heading or label, in a form the reader does not take as its definition. Goals: LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:2675: IntegralLattices §2B: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:2770: GlobalQuadraticForms Layer 0: mentioned in the README, never defined. Goals: LMFDB.
 - TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/IntegralWeylModulesOfGeneralLinearGroups/README.md:46: GroebnerGeometry §G5: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md:181: EtaleCohomologyFoundations §F.0: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/KleinianGroups/README.md:420: KleinianGroups §AA.3.4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
@@ -399,14 +410,14 @@ names no unit of that roadmap, so the item does not wait for it.
 - TauCetiRoadmap/PadicPeriodRings/README.md:311: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/PerfectoidSpaces/README.md:2625: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/PerfectoidSpaces/README.md:2741: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/PseudodifferentialOperators/README.md:183: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/PseudodifferentialOperators/README.md:220: PseudodifferentialOperators §B3: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/PseudodifferentialOperators/README.md:220: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/PseudodifferentialOperators/README.md:311: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/PseudodifferentialOperators/README.md:368: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/PseudodifferentialOperators/README.md:368: SmoothBundlesConnections §B4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/PseudodifferentialOperators/README.md:411: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/PseudodifferentialOperators/README.md:448: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:183: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:220: PseudodifferentialOperators §B3: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:220: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:311: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:368: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:368: SmoothBundlesConnections §B4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:411: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:448: SmoothBundlesConnections §B3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, LMFDB.
 - TauCetiRoadmap/QuadraticFormInvariants/README.md:2165: QuadraticFormInvariants §2.8: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ReductiveGroups/README.md:1340: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ReductiveGroups/README.md:1372: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
@@ -432,7 +443,7 @@ names no unit of that roadmap, so the item does not wait for it.
 - TauCetiRoadmap/RiemannianGeometry/README.md:518: SmoothBundlesConnections §B5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/RiemannianGeometry/README.md:2356: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/RiemannianGeometry/README.md:2356: SmoothBundlesConnections §B4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/SmoothBundlesConnections/README.md:997: DifferentialGeometry §5.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/SmoothBundlesConnections/README.md:997: DifferentialGeometry §5.5: mentioned in the README, never defined. Goals: GRH, LMFDB.
 - TauCetiRoadmap/SpinGeometry/README.md:1483: SmoothBundlesConnections §B1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/SpinGeometry/README.md:1483: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/StableHomotopyKTheory/README.md:237: AlgebraicTopology §2.2: mentioned in the README, never defined. Goals: GRH.
@@ -505,8 +516,20 @@ Listed in `goals/cycle-exceptions.toml`: stated, and set aside only to order the
 - `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.8` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
 - `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P2.9` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
 - `AdicSpacesPartII.R0.9` needs `PerfectoidSpaces.P3.17a.3` (TauCetiRoadmap/AdicSpacesPartII/README.md:8074). Goals: GRH.
-- `AlgebraicTopology.4.8` needs `AlgebraicTopology.4.4` (TauCetiRoadmap/AlgebraicTopology/README.md:1176). Goals: GRH.
-- `AlgebraicTopology.6.0` needs `AlgebraicTopology.6.1` (TauCetiRoadmap/AlgebraicTopology/README.md:1830). Goals: GRH.
+- `AlgebraicTopology.4.8` needs `AlgebraicTopology.4.4` (TauCetiRoadmap/AlgebraicTopology/README.md:1176). Goals: GRH, LMFDB.
+- `AlgebraicTopology.6.0` needs `AlgebraicTopology.6.1` (TauCetiRoadmap/AlgebraicTopology/README.md:1830). Goals: GRH, LMFDB.
+- `BelyiMaps.10.5` needs `BelyiMaps.11.2` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
+- `BelyiMaps.10.5` needs `BelyiMaps.11.3` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
+- `BelyiMaps.10.5` needs `BelyiMaps.11.4` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
+- `BelyiMaps.10.5` needs `BelyiMaps.11.5` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
+- `BelyiMaps.10.5` needs `BelyiMaps.11.6` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
+- `BelyiMaps.10.5` needs `BelyiMaps.11.7` (TauCetiRoadmap/BelyiMaps/README.md:4215). Goals: LMFDB.
+- `BelyiMaps.9.1C` needs `BelyiMaps.14.1` (TauCetiRoadmap/BelyiMaps/README.md:3530). Goals: LMFDB.
+- `BelyiMaps.9.1C` needs `BelyiMaps.14.2` (TauCetiRoadmap/BelyiMaps/README.md:3530). Goals: LMFDB.
+- `BelyiMaps.9.1C` needs `BelyiMaps.14.3` (TauCetiRoadmap/BelyiMaps/README.md:3530). Goals: LMFDB.
+- `BelyiMaps.9.1C` needs `BelyiMaps.14.4` (TauCetiRoadmap/BelyiMaps/README.md:3530). Goals: LMFDB.
+- `BelyiMaps.9.1C` needs `BelyiMaps.14.5` (TauCetiRoadmap/BelyiMaps/README.md:3530). Goals: LMFDB.
+- `BelyiMaps.9.1C` needs `BelyiMaps.14.6` (TauCetiRoadmap/BelyiMaps/README.md:3530). Goals: LMFDB.
 - `BordismFormalGroups.1.5` needs `BordismFormalGroups.3.1` (TauCetiRoadmap/BordismFormalGroups/README.md:458). Goals: GRH.
 - `ClassFieldTheory.8.1` needs `FunctionFieldArithmetic.4.2` (TauCetiRoadmap/ClassFieldTheory/README.md:1092). Goals: GRH.
 - `ClassicalGroups.2.1` needs `SchurWeyl.8.1` (TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:265). Goals: GRH.
@@ -515,7 +538,7 @@ Listed in `goals/cycle-exceptions.toml`: stated, and set aside only to order the
 - `ClassicalGroups.2.3` needs `SchurWeyl.8.1` (TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:284). Goals: GRH.
 - `ClassicalGroups.2.3` needs `SchurWeyl.8.2` (TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:284). Goals: GRH.
 - `ClassicalGroups.2.3` needs `SchurWeyl.8.3` (TauCetiRoadmap/RepresentationTheory/ClassicalGroups/README.md:284). Goals: GRH.
-- `ComplexKahlerGeometry.5.1` needs `PseudodifferentialOperators.P1.0` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:1341). Goals: GRH.
+- `ComplexKahlerGeometry.5.1` needs `PseudodifferentialOperators.P1.0` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:1341). Goals: GRH, LMFDB.
 - `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.1` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
 - `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.2` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
 - `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.4.4` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
@@ -530,11 +553,12 @@ Listed in `goals/cycle-exceptions.toml`: stated, and set aside only to order the
 - `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.3` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
 - `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.6.4` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
 - `CrystallineRepresentationsAndKisinModules.3.1` needs `CrystallineRepresentationsAndKisinModules.7.2` (TauCetiRoadmap/ShortGRH/CrystallineRepresentationsAndKisinModules/README.md:651). Goals: GRH.
-- `DiophantineApproximationAndTranscendence.0.0` needs `DiophantineApproximationAndTranscendence.0.4` (TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:66). Goals: GRH.
-- `DiophantineApproximationAndTranscendence.0.0` needs `DiophantineApproximationAndTranscendence.2.5` (TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:66). Goals: GRH.
-- `DiophantineApproximationAndTranscendence.2.1` needs `DiophantineApproximationAndTranscendence.2.8` (TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:811, TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:817, TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:821). Goals: GRH.
+- `DiophantineApproximationAndTranscendence.0.0` needs `DiophantineApproximationAndTranscendence.0.4` (TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:66). Goals: GRH, LMFDB.
+- `DiophantineApproximationAndTranscendence.0.0` needs `DiophantineApproximationAndTranscendence.2.5` (TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:66). Goals: GRH, LMFDB.
+- `DiophantineApproximationAndTranscendence.2.1` needs `DiophantineApproximationAndTranscendence.2.8` (TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:811, TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:817, TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md:821). Goals: GRH, LMFDB.
 - `EnhancedDerivedSheaves.0.1` needs `EnhancedDerivedSheaves.E1.3` (TauCetiRoadmap/EnhancedDerivedSheaves/README.md:312). Goals: GRH.
 - `EnhancedDerivedSheaves.0.2` needs `EnhancedDerivedSheaves.0.1` (TauCetiRoadmap/EnhancedDerivedSheaves/README.md:347). Goals: GRH.
+- `FuchsianOrbifolds.2.2` needs `FuchsianOrbifolds.3.3` (TauCetiRoadmap/FuchsianOrbifolds/README.md:561). Goals: LMFDB.
 - `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.2` (TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202). Goals: GRH.
 - `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.3` (TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202). Goals: GRH.
 - `GeneralAlgebraicKTheory.1.8` needs `GeneralAlgebraicKTheory.7.4` (TauCetiRoadmap/GeneralAlgebraicKTheory/README.md:202). Goals: GRH.
@@ -554,7 +578,7 @@ Listed in `goals/cycle-exceptions.toml`: stated, and set aside only to order the
 - `LFunctions.6.6` needs `LFunctions.6.9` (TauCetiRoadmap/LFunctions/README.md:1212). Goals: GRH.
 - `LieGroups.4.2` needs `LieGroups.5.1` (TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:672). Goals: GRH.
 - `LieGroups.4.3` needs `LieGroups.5.1` (TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:714). Goals: GRH.
-- `ModularCurves.0.2` needs `ModularCurves.0.3` (TauCetiRoadmap/ModularCurves/README.md:434). Goals: GRH.
+- `ModularCurves.0.2` needs `ModularCurves.0.3` (TauCetiRoadmap/ModularCurves/README.md:434). Goals: GRH, LMFDB.
 - `PadicPeriodRings.1.3` needs `PadicPeriodRings.2` (TauCetiRoadmap/PadicPeriodRings/README.md:124). Goals: GRH.
 - `QuadraticFormInvariants.6C` needs `QuadraticFormInvariants.7C` (TauCetiRoadmap/QuadraticFormInvariants/README.md:1662). Goals: GRH.
 - `ReductiveGroups.7C.1` needs `ReductiveGroups.Layer7` (TauCetiRoadmap/ReductiveGroups/README.md:3226). Goals: GRH.
@@ -578,10 +602,10 @@ Listed in `goals/cycle-exceptions.toml`: stated, and set aside only to order the
 - `ReductiveGroupsPartII.RG2.3.7` needs `ReductiveGroupsPartII.RG2.4.4` (TauCetiRoadmap/ReductiveGroupsPartII/README.md:5048). Goals: GRH.
 - `RiemannHypothesisStatementsAndConsequences.8.4a` needs `RiemannHypothesisStatementsAndConsequences.11.1` (TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/RiemannHypothesisStatementsAndConsequences/README.md:296). Goals: GRH.
 - `RootSystems.1.1` needs `RootSystems.1.2` (TauCetiRoadmap/RepresentationTheory/RootSystems/README.md:155). Goals: GRH.
-- `SchemeAndStackFoundations.0.13` needs `SchemeAndStackFoundations.0.14` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:1556). Goals: GRH.
-- `SchemeAndStackFoundations.1.7` needs `SchemeAndStackFoundations.1.20` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:3002). Goals: GRH.
-- `SchemeAndStackFoundations.2.18` needs `SchemeAndStackFoundations.2.20` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:5353). Goals: GRH.
-- `SchemeAndStackFoundations.5.2` needs `SchemeAndStackFoundations.5.4` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:8265). Goals: GRH.
+- `SchemeAndStackFoundations.0.13` needs `SchemeAndStackFoundations.0.14` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:1556). Goals: GRH, LMFDB.
+- `SchemeAndStackFoundations.1.7` needs `SchemeAndStackFoundations.1.20` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:3002). Goals: GRH, LMFDB.
+- `SchemeAndStackFoundations.2.18` needs `SchemeAndStackFoundations.2.20` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:5353). Goals: GRH, LMFDB.
+- `SchemeAndStackFoundations.5.2` needs `SchemeAndStackFoundations.5.4` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:8265). Goals: GRH, LMFDB.
 - `StableHomotopyKTheory.6.1` needs `StableHomotopyKTheory.6.2` (TauCetiRoadmap/StableHomotopyKTheory/README.md:2213). Goals: GRH.
 
 ## Cycles nothing sets aside
