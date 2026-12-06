@@ -627,15 +627,20 @@ is closed and nonempty, hence its least element), `cyclicShiftFun`, `cyclicShift
   rotation of `w` that codes a tree.
 
 *Comparison with SkorokhodSpace 3.4.* SkorokhodSpace 3.4 owns the Vervaat transform
-`CadlagUnit.vervaat` on `D([0,1];ℝ)`, with its first-minimum time, its measurability, and its
-continuity where the infimum is reached at a single interior time; its scope leaves out the
-transform on `C([0,1])`. Prove that the two agree: for every `g ∈ C(I, ℝ)`, the càdlàg path
+`CadlagUnit.vervaat` on `D([0,1];ℝ)`, with its first-minimum time and its measurability. It proves
+the transform continuous (`CadlagUnit.continuousAt_vervaat`) at a càdlàg path `f` with `f(0) = 0`,
+continuous at `1`, whose infimum is reached, as a value or a left limit, at a single time, which
+lies in `(0, 1)` and at which `f` is continuous. Its scope leaves out the transform on `C([0,1])`.
+Prove that the two agree: for every `g ∈ C(I, ℝ)`, the càdlàg path
 (`CadlagUnit.ofContinuous`, SkorokhodSpace 1.3) of `V g` is `CadlagUnit.vervaat` of the càdlàg path
 of `driftCorrected g`. (Proved here: for the continuous loop `ĝ = driftCorrected g`, the time `g₁`
 of SkorokhodSpace 3.4 is `firstArgmin ĝ`, and since `ĝ(0) = ĝ(1)` its two cases read
 `ĝ({g₁ + t}) − ĝ(g₁)`.) Through the closed embedding of SkorokhodSpace 1.3, the measurability of `V`
-and its continuity at a loop whose minimum is interior would also follow from SkorokhodSpace 3.4;
-the routes above prove them directly, without the Skorokhod space. What 4.1 adds is the drift
+on all of `C(I, ℝ)` would also follow from SkorokhodSpace 3.4, and so would its continuity at a loop
+`g` (`g(0) = g(1)`) with a unique interior minimum: apply `CadlagUnit.continuousAt_vervaat` to the
+càdlàg path of `ĝ − ĝ(0)`, which starts at `0`, is continuous, and has the same minimizing times and
+the same Vervaat transform as `ĝ`, since subtracting a constant changes neither. The routes above
+prove both directly, without the Skorokhod space. What 4.1 adds is the drift
 correction, continuity when the minimum is at `0 ≡ 1`, and the identity with the discrete transform
 for interpolated paths.
 
@@ -812,9 +817,9 @@ Aldous's normalization `T_{2e}`.) The distance from the root to `p(s)` is `2 e(s
 
 ### Dependencies
 
-Layer 4 uses Layer 2 (2.2, 2.4), StochasticCalculus 0.1, 1.2, 1.4, 6.1 and 6.2,
-BienaymeGaltonWatsonTrees 2.1, 2.3 and 2.5, and Mathlib's Gaussian processes and measures with
-density.
+Layer 4 uses Layer 2 (2.1, 2.2, 2.4), StochasticCalculus 0.1, 1.2, 1.4, 6.1 and 6.2,
+BienaymeGaltonWatsonTrees 2.1, 2.3 and 2.5, SkorokhodSpace 1.3 and 3.4 (for the comparison of 4.1),
+and Mathlib's Gaussian processes and measures with density.
 
 ## Layer 5: invariance principles and Aldous's theorem
 
@@ -1429,6 +1434,15 @@ Items are cited as "layer.item"; `Suggested.lean` imports its `Suggested.lean`.
 ### From TauCetiRoadmap.ArcwiseConnectedness
 
 - 4.1: `injective_subpath`, `exists_injective_path_of_chain`; 4.2: `JoinedIn.exists_injective_path`.
+
+### From TauCetiRoadmap.SkorokhodSpace
+
+- 1.3: `CadlagUnit.ofContinuous` (a continuous path as a càdlàg path); the remark after the
+  comparison of 4.1 also cites `CadlagUnit.isClosedEmbedding_ofContinuous`.
+- 3.4: `CadlagUnit.vervaat`, compared with `vervaat` in 4.1; the same remark cites
+  `CadlagUnit.continuousAt_vervaat` and the measurability of `CadlagUnit.vervaat`.
+- 2.1: `tendsto_map_of_ae_continuousAt`, noted in Layer 5 as an alternative to
+  MathematicalStatisticsAsymptotic 2.2 for `V`; not used by the routes.
 
 ### From TauCetiRoadmap.FreeGroupsAndLimitGroups
 
