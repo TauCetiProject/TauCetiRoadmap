@@ -2999,9 +2999,8 @@ p. 5297); `points_atlas_surjective` (an étale atlas is surjective on points, Le
 p. 5298, and open on points, Lemma 66.4.6 (03BX) (3), p. 5299); `opensEquiv` (open subspaces of
 `F`, the representable open immersions into `F`, correspond to the opens of `|F|`; Lemma 66.4.8
 (03BZ) (1), p. 5300); `points_pullback` (the map `|F ×_H G| → |F| ×_{|H|} |G|` is surjective;
-Lemma 66.4.3 (03H4), p. 5298). *Needs:*
-§1.3, §1.6; Mathlib `TopCat`, `Scheme.residueField`.
-The stack extension of this construction is `Stacks.points` in §1.20.
+Lemma 66.4.3 (03H4), p. 5298). The stack extension of this construction is `Stacks.points` in
+§1.20. *Needs:* §1.3, §1.6; Mathlib `TopCat`, `Scheme.residueField`.
 
 **Checks.**
 - `|h_{Spec k}|` is one point.
@@ -5350,9 +5349,9 @@ restriction and refinement of `B` give the same solution up to the unique compat
 isomorphism, with identity and composition compatibility. Source:
 [Stacks, Situation 20.45.3 (0D67)](https://stacks.math.columbia.edu/tag/0D67), p. 1896, and
 [Theorem 20.45.8 (0D6C), the BBD gluing lemma](https://stacks.math.columbia.edu/tag/0D6C),
-pp. 1899–1900. *Needs:* `derivedHom_isSheaf`, the ambient derived category and the restriction
-comparisons above. This is the object-gluing input to §2.20, distinct from §1.1's descent of module
-sheaves.
+pp. 1899–1900. This is the object-gluing input to §2.20, distinct from §1.1's descent of module
+sheaves. *Needs:* `derivedHom_isSheaf`, the ambient derived category and the restriction
+comparisons above.
 
 **Checks.**
 - On `ℙ¹_k` the standard affine restrictions of `O(−2)[1]=Ω¹[1]`, with coordinates
