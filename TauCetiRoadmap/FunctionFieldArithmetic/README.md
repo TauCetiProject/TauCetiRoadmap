@@ -414,7 +414,7 @@ For a nonzero rational differential `ω` with local conductor exponents `n_v = o
 `Σ_v n_v d_v = 2g − 2` by `TauCeti.degree_weilDifferentialDivisor`), let `μ_{ω,v}` be the Haar
 measure on `K_v` that is self-dual for the pairing `(a, b) ↦ ψ_{ω,v}(ab)` (AutomorphicLFunctionsAndLocalFactors
 §AL.0.3.1, with conductor `ν = n_v` by §AL.0.6.1), and `μ_ω` their restricted product on `𝔸_K`
-(AdelicAlgebraicGroups Layer AA.0), the self-dual measure of §AL.0.6.1. The local volume
+(AdelicAlgebraicGroups Layer 0), the self-dual measure of §AL.0.6.1. The local volume
 `μ_{ω,v}(O_v) = q_v^(−n_v/2)`, the annihilator `π_v^(−n_v) O_v` of `O_v`, the behaviour under
 `ω ↦ fω`, the comparison with the measure `μ_int` giving every `O_v` volume one and the quotient
 volume `μ_ω(𝔸_K/K) = 1` are those supplier statements. Prove selfDual_global_volumes: for every
@@ -434,7 +434,7 @@ p. 10, the volume formulas before (9) and formula (10); see the remark on source
 below.)
 
 *Needs:* Layer 2.1; AutomorphicLFunctionsAndLocalFactors §§AL.0.3.1 and AL.0.6.1;
-AdelicAlgebraicGroups Layer AA.0; Tau Ceti `degree_weilDifferentialDivisor`.
+AdelicAlgebraicGroups Layer 0; Tau Ceti `degree_weilDifferentialDivisor`.
 
 **Checks.**
 
@@ -507,7 +507,7 @@ On `𝔽_q(t)`, `ω = dt`: `μ_ω(A(m∞)) = q^(m+1)`, which for `m ≥ 0` is `q
 ### Dependencies
 
 AutomorphicLFunctionsAndLocalFactors §§AL.0.1.7–AL.0.1.8, §AL.0.3.1 and §AL.0.6.1 *Curve additive
-analysis*; AdelicAlgebraicGroups Layer AA.0; AlgebraicCurves Layers 4 and 5; Tau Ceti
+analysis*; AdelicAlgebraicGroups Layer 0; AlgebraicCurves Layers 4 and 5; Tau Ceti
 `degree_weilDifferentialDivisor`, `riemannRochSpace`, `repartitionSpace`, `adeleFiltration`,
 `diagonalRepartitions`, `finrank_quotient_repartitionSpace`, `Divisor.indexOfSpecialty`,
 `repartitionToFiniteAdeles`, `denseRange_repartitionToFiniteAdeles`,
@@ -2142,7 +2142,7 @@ so the integral is defined in `R`. Define
 with vector-group quotients on which `P` acts linearly (Morris I, §5.4, p. 104, after SGA 3 XXVI,
 Proposition 2.1, and Borel–Tits, Théorème 3.17), and the compactness of `K∖𝔸` (§AL.0.6.1) gives compactness of `N(K)∖N(𝔸)`; the
 quotient measure is built in stages from these vector-group quotients and AdelicAlgebraicGroups
-Layer AA.0's Haar products. (Böckle–Harris–Khare–
+Layer 0's Haar products. (Böckle–Harris–Khare–
 Thorne, §8.1, definition of `C_cusp(U, R)`, p. 34, for `G` split semisimple over `𝔽_q`;
 Ciubotaru–Harris, *On the generalized Ramanujan and Arthur conjectures over function fields*, §3,
 p. 8, for semisimple `G`; Morris, *Eisenstein series for reductive
@@ -2153,7 +2153,7 @@ lattice has volume `q^(deg D + 1 − g)`, and every compact open subgroup of `�
 divisor lattices with `p`-power indices, so `μ(J) ∈ ℤ[1/p]`); AutomorphicLFunctionsAndLocalFactors
 §AL.0.6.1 *Curve additive analysis* (compactness of `K∖𝔸`, the covolume-one self-dual measure,
 rational unipotent quotients and integration in stages);
-AdelicAlgebraicGroups Layer AA.0;
+AdelicAlgebraicGroups Layer 0;
 ReductiveGroupsPartII Layer RG2.4 (parabolic subgroups and decompositions).
 
 **Checks.**
@@ -2390,7 +2390,7 @@ operator at `∞` acts by `1`.
 
 Layers 0.1–0.2 and 2; AutomorphicLFunctionsAndLocalFactors §AL.0.6.1, §AL.R.3, §§AL.3.4.1–AL.3.4.2
 and §AL.3.14.1; ArithmeticGaloisDuality §R02.3.2;
-AdelicAlgebraicGroups Layer AA.0; ReductiveGroupsPartII Layer RG2.4; SmoothRepresentationsOfLocalGroups
+AdelicAlgebraicGroups Layer 0; ReductiveGroupsPartII Layer RG2.4; SmoothRepresentationsOfLocalGroups
 §SR.4.1; Tau Ceti `AlgHom.convGroupOfSemiring`, `ReductiveAffineGroupSchemeCat`, the point-topology
 declarations of §6.1 (the `TauCeti.PointTopology` instances and homeomorphism named in its
 *Needs* line and `BialgHom.continuous_mapDomain`) and `degree_weilDifferentialDivisor`; Mathlib
@@ -3229,7 +3229,7 @@ It leaves the following to the roadmaps that state them, and states none of them
   and their points in topologically nilpotent elements are also in the pinned Tau Ceti.
 - **ReductiveGroupsPartII**: §RG2.3.7 Lang's theorem, Layer RG2.4 Iwasawa and Cartan
   decompositions. **SmoothRepresentationsOfLocalGroups**: §SR.4.1 the Satake transform and
-  isomorphism, §SR.4.4 unramified unitary groups. **AdelicAlgebraicGroups**: Layer AA.0
+  isomorphism, §SR.4.4 unramified unitary groups. **AdelicAlgebraicGroups** Layer 0
   restricted products of Haar measures (stated for countable families of second countable
   locally compact groups, so it applies to function fields unchanged).
 - **GeometryOfNumbersAndQuadraticArithmetic**, §3.2: Hermitian local densities, the normalized
@@ -3608,7 +3608,7 @@ algebra with `Z[q_v^(±1/2)]`-coefficients and its compatibility with parabolic 
 
 ### From TauCetiRoadmap.AdelicAlgebraicGroups
 
-AdelicAlgebraicGroups Layer AA.0 supplies restricted products of Haar measures for
+AdelicAlgebraicGroups Layer 0 supplies restricted products of Haar measures for
 countable families of second countable locally compact groups. The places of a finite-
 constant-field function field satisfy these hypotheses.
 

@@ -3932,7 +3932,7 @@ Construct the rigidified Picard sheaf from divisors prime to D modulo functions 
 
 The construction follows [Jean-Pierre Serre](#reference-serre-generalized-jacobians), Chapter V §1, no. 6, pp. 81–82; §2, nos. 7–9, pp. 82–89; §3, nos. 12–17, especially Theorem 3, pp. 91–98; §4, nos. 20–22, pp. 102–107. The torsion sequence follows from this extension and the supplied abelian-variety torsion theorem.
 
-*Needs:* JacobianChallenge D–F (proper Picard/Jacobian and Abel maps); SchemeAndStackFoundations SF.2–SF.3 (fppf sheaves, descent, divisors and Picard objects); AlgebraicModuliForArithmeticGeometry §§7.3–7.6 (Picard sheaves and rigidified line bundles); AbelianSchemesAndArithmeticModuli §A3.2 (multiplication and finite étale torsion); ReductiveGroups Layer 4 (tori); ReductiveGroupsPartII §RG2.0a (affine restriction of scalars).
+*Needs:* JacobianChallenge D–F (proper Picard/Jacobian and Abel maps); SchemeAndStackFoundations Layers 2–3 (fppf sheaves, descent, divisors and Picard objects); AlgebraicModuliForArithmeticGeometry §§7.3–7.6 (Picard sheaves and rigidified line bundles); AbelianSchemesAndArithmeticModuli §A3.2 (multiplication and finite étale torsion); ReductiveGroups Layer 4 (tori); ReductiveGroupsPartII §RG2.0a (affine restriction of scalars).
 
 #### Étale cohomology of curves with `μ_n` coefficients
 
@@ -4034,7 +4034,7 @@ For a separable closure k_s inside an algebraic closure k̄ of any field k, impo
 - For V=0 the map F−1 is the unique surjection 0→0. For V=k and F=0 it is −id with kernel zero; for `F(a)=a^p` its kernel is F_p and every equation `a^p−a=b` has a root. Over F_p itself F−1 is zero and is not surjective, so algebraic closedness cannot be dropped.
 - For `k=F₂(t)` and `k′=F₂(t^(1/2))`, the radicial degree-2 projection induces equivalent étale sites and identical finite-coefficient cohomology, although its field extension is not separable. For the separable extension `F₄/F₂`, the arithmetic fundamental groups instead map by an index-2 inclusion; an ordinary homeomorphism of one-point spectra is insufficient.
 
-*Needs:* SchemeAndStackFoundations §§0.23a, 2.11 and SF.3 (coherent curve cohomology); EtaleCohomologyFoundations §F.0.4; finite-dimensional semilinear algebra and additive polynomial maps; §1.4 finite-cover effacement.
+*Needs:* SchemeAndStackFoundations §§0.23a, 2.11 and Layer 3 (coherent curve cohomology); EtaleCohomologyFoundations §F.0.4; finite-dimensional semilinear algebra and additive polynomial maps; §1.4 finite-cover effacement.
 
 #### Geometric smooth-curve finite-cover effacement
 
@@ -4102,7 +4102,7 @@ First treat geometrically connected C. Pass from k_s to k̄ using the preceding 
 - P¹ fails over an algebraically closed field: for any invertible prime ℓ its comparison in degree two is `0→F_ℓ`, not an isomorphism.
 - A positive-genus smooth proper curve over `F₂(t)` is included even though k_s is imperfect; topological invariance handles k̄/k_s. An elliptic curve over F₄ viewed as a connected F₂-curve has two geometric components, each of genus one, and is included as well.
 
-*Needs:* §1.3 the finite-coefficient predicate; §1.4 finite-cover effacement; §1.6 the raw comparison; §1.9 geometric effacement, characteristic-p vanishing, inseparable transport and separable-closure invariance; AlgebraicCurves Layers 0 and 12 (constant fields and the scheme dictionary); SchemeAndStackFoundations SF.0, SF.3 and §4.9 (normality, curve affineness, coherent base change and Stein factorization); EtaleCohomologyFoundations §F.0.4; §1.1 change of geometric base point.
+*Needs:* §1.3 the finite-coefficient predicate; §1.4 finite-cover effacement; §1.6 the raw comparison; §1.9 geometric effacement, characteristic-p vanishing, inseparable transport and separable-closure invariance; AlgebraicCurves Layers 0 and 12 (constant fields and the scheme dictionary); SchemeAndStackFoundations Layers 0, 3 and §4.9 (normality, curve affineness, coherent base change and Stein factorization); EtaleCohomologyFoundations §F.0.4; §1.1 change of geometric base point.
 
 #### One cover kills a finite family of positive-degree classes
 
@@ -4419,7 +4419,7 @@ Prove compatibility with pullback, cup products, Tate twists, trace and supporte
 - For `X=ℙ¹`, `H²` is `ℚ_p(−1)`: covariant crystalline Frobenius is `pσ` and `Fil¹` is the whole line. The dual Tate line has Frobenius `p⁻¹σ`.
 - For the smooth pair `(ℙ¹,{0,∞})`, `H¹` of `𝔾_m` is `ℚ_p(−1)`, and dlog z is its logarithmic de Rham class. Omitting the boundary from the de Rham complex incorrectly makes this class disappear.
 
-*Needs:* [De Rham exactness and Hodge–Tate grading](#20-linear-periods-and-word-coordinates); CrystallineCohomology §§CR.2.3, CR.3.2–CR.3.4, CR.3:duality.1 and Layers CR.5–CR.6; EtaleCohomologyFoundations §§F.4–F.6; SchemeAndStackFoundations Layer SF.2.
+*Needs:* [De Rham exactness and Hodge–Tate grading](#20-linear-periods-and-word-coordinates); CrystallineCohomology §§CR.2.3, CR.3.2–CR.3.4, CR.3:duality.1 and Layers CR.5–CR.6; EtaleCohomologyFoundations §§F.4.0–F.4.6, F.5, F.6; SchemeAndStackFoundations Layer 2.
 
 #### Finite étale and Tate-module comparison for the generalized Jacobian
 
@@ -4435,7 +4435,7 @@ Spread the pointed pair to a finitely generated characteristic-zero subfield and
 
 Sources: [Jean-Pierre Serre](#reference-serre-generalized-jacobians), Chapter V §3, no. 19, Proposition 11 and its corollary, pp. 99–101, for the Abel map on homology; ComplexComparisonPartII §§C6.2–C6.3 for Riemann existence and finite-coefficient comparison. The Tate-module statements follow by inverse limits and duality.
 
-*Needs:* [Generalized Jacobian of a reduced boundary](#generalized-jacobian-of-a-reduced-boundary); ComplexComparisonPartII §§C6.2–C6.3; EtaleCohomologyFoundations §§F.0–F.4 (finite covers, field-extension invariance and adic limits); SchemeAndStackFoundations SF.3 (spreading out); AbelianSchemesAndArithmeticModuli §A4.4 for the proper specialization.
+*Needs:* [Generalized Jacobian of a reduced boundary](#generalized-jacobian-of-a-reduced-boundary); ComplexComparisonPartII §§C6.2–C6.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 (finite covers, field-extension invariance and adic limits); SchemeAndStackFoundations Layer 3 (spreading out); AbelianSchemesAndArithmeticModuli §A4.4 for the proper specialization.
 
 #### Filtered de Rham comparison for the generalized Jacobian
 
@@ -4465,7 +4465,7 @@ Its API identifies each derived reduction modulo tʳ with the corresponding fini
 - Two distinct endpoints give two evaluations on the same algebra; replacing them with a single augmentation does not define the two-sided path bar construction.
 - Reduction modulo t followed by passage to cohomology retains derived base change. Replacing a complex by its cohomology before reduction is not the definition.
 
-*Needs:* [Linear geometric period comparisons](#linear-geometric-period-comparisons); PadicPeriodRings §1.5 and §4.1; SchemeAndStackFoundations Layer SF.2; CrystallineCohomology §CR.5.4; DerivedModuleAlgebra §§1.2–1.6 (derived completion, quotient towers and reduction maps).
+*Needs:* [Linear geometric period comparisons](#linear-geometric-period-comparisons); PadicPeriodRings §1.5 and §4.1; SchemeAndStackFoundations Layer 2; CrystallineCohomology §CR.5.4; DerivedModuleAlgebra §§1.2–1.6 (derived completion, quotient towers and reduction maps).
 
 #### Word algebra and shuffle coordinates
 
@@ -6358,7 +6358,7 @@ For a field K, a smooth pro-variety is a K-scheme exhibited as a cofiltered inve
 - The inverse system of nonempty opens of a smooth geometrically connected curve C has limit `Spec K(C)`; shrinking past a fixed finite branch set makes a given generically étale finite cover étale.
 - The system with transition t↦t² on `G_m` has degree 2, not 1, so is not a birational presentation. Also `G_m` itself has `2·0−2+2=0` and is not a hyperbolic target.
 
-*Needs:* SchemeAndStackFoundations SF.0–SF.2 (scheme limits, finite-presentation descent and finite étale base change); Layer 1, arithmetic paths; [Geometrically pro-p arithmetic quotient](#geometrically-pro-p-arithmetic-quotient).
+*Needs:* SchemeAndStackFoundations Layers 0–2 (scheme limits, finite-presentation descent and finite étale base change); Layer 1, arithmetic paths; [Geometrically pro-p arithmetic quotient](#geometrically-pro-p-arithmetic-quotient).
 
 #### Reconstruction for open curves and birational limits
 

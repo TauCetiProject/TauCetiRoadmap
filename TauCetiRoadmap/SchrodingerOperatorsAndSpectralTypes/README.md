@@ -917,8 +917,8 @@ action of the scalar operator `Δ` on test densities, `⟨Δu, φ dvol_g⟩ = �
   the scalar case);
 - on `C²` functions `u ∈ L²(X)` with `Δu ∈ L²(X)`, `Δ_max u` is the classical `Δu`.
 
-*Needs:* 3.2; ComplexKahlerGeometry K5a (`BundleDistribution`, distributional action, `H^s_loc`,
-interior regularity); PseudodifferentialOperators P1.0; Mathlib
+*Needs:* 3.2; ComplexKahlerGeometry K5a (`BundleDistribution`, `H^s_loc`, interior regularity) and
+K5a.DistributionalAction (distributional action); PseudodifferentialOperators P1.0; Mathlib
 `LinearPMap.mem_adjoint_domain_of_exists`.
 
 **Checks.**

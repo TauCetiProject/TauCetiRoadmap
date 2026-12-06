@@ -8071,8 +8071,8 @@ foundations use Mathlib and Tau Ceti; R0.20's tilde-limit criteria use R0.7's fi
 Banach spaces of countable type. Continuous differentials (R0.15) and the lifting definitions
 (R0.16) lead to the local structure theory (R0.17), all under Huber's standing class
 (*huber-standing-class*, R0.1) in its space-level form (*locally-huber-standard*, R0.6). The theorem *affinoid-fibre-product* assumes sheafiness explicitly; this layer
-establishes that hypothesis in the noetherian case. PerfectoidSpaces P2 and P3.17a.3
-are downstream applications that establish the hypothesis for perfectoid and sousperfectoid inputs. From Mathlib it uses `MaximalSpectrum`, `IsJacobsonRing`,
+establishes that hypothesis in the noetherian case, and the applications downstream in PerfectoidSpaces
+P2 and P3.17a.3 establish it for perfectoid and sousperfectoid inputs. From Mathlib it uses `MaximalSpectrum`, `IsJacobsonRing`,
 `spectralNorm_unique`, `MvPowerSeries.gaussNorm`, `Module.Finite`, `RingHom.Finite`,
 `RingHom.FiniteType`, `RingHom.FinitePresentation`, `Algebra.IsIntegral`, `integralClosure`,
 `moduleTopology` and `IsModuleTopology`, `UniformSpace.Completion`, `IsAdicComplete`,
@@ -9727,7 +9727,7 @@ with separatedness of its image under `r_K`; no discrete-valuation assumption is
 and identifies the supplier's Kiehl properness with quasi-compactness and the locally owned
 `IsPartiallyProper` predicate. The bridge `RigidSpace.IsInner` is the supplier's
 relative-compactness relation `U ⋐_Y V` (RigidAnalyticGeometry §6.3, with affinoid `U ⊆ V`
-over an affinoid base); `RigidSpace.IsQuasiCompact` is its §6.3 predicate, requiring a
+over an affinoid base); `RigidSpace.IsQuasiCompact` is the predicate of RigidAnalyticGeometry §6.3, requiring a
 finite admissible affinoid cover over each affinoid target open. Neither is a second local
 construction.
 
@@ -10017,7 +10017,7 @@ identifies `E^ad` with `E^ad/E[n]^ad`; for `E` with a `K`-rational subgroup `C` 
 characteristic `p` with `C = ker(Frobenius)` the quotient map is the analytified relative
 Frobenius, finite flat of degree `p` and purely inseparable. *Needs:*
 *analytification-group-objects*; *analytification-finite*; *analytification-surjective*;
-*analytification-fibre-products*; *finite-locally-free-quotient*; ModularCurves layer 2B (the
+*analytification-fibre-products*; *finite-locally-free-quotient*; ModularCurves layer 2.2 (the
 quotient of an elliptic curve by a finite locally free subgroup); Tau Ceti
 `TauCeti.AlgebraicGeometry.AbelianVariety`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff`.
 Lean: README target.

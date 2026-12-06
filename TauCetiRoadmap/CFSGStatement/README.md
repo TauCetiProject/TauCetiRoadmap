@@ -123,7 +123,7 @@ The basic API is the specialization of C2 and C4:
 - Over K the positive and negative simple root subgroups generate Gᶜ_d. Hence equality of
   homomorphisms out of Gᶜ_d can be tested on both signs of the simple roots.
 
-*Needs:* native valid indices and closures; RootSystems Layer 6; ChevalleyGroups C2 and C4.
+*Needs:* native valid indices and closures; RootSystems Layer 6; ChevalleyGroups Layers 2 and 4.
 
 **Checks.**
 
@@ -168,7 +168,7 @@ The specialization API and character-compatibility target are:
   for the two factors and its contravariant composition law, not from an arbitrary abstract
   endomorphism of torus points.
 
-*Needs:* Layer 1; native diagram symmetry membership and datum Steinberg map; ChevalleyGroups C5,
+*Needs:* Layer 1; native diagram symmetry membership and datum Steinberg map; ChevalleyGroups Layer 5,
 “Field maps,” “Graph automorphisms” and “Character maps are data.”
 
 **Checks.**
@@ -203,7 +203,7 @@ The API and character-compatibility target are:
   `TauCeti.ValidLieTypeIndex.datumSteinberg` on both branches.
 
 *Needs:* Layer 1; native exceptional exponents, length permutations and datum Steinberg maps;
-ChevalleyGroups C5, “Exceptional isogenies” and the character composition law.
+ChevalleyGroups Layer 5, “Exceptional isogenies” and the character composition law.
 
 **Checks.**
 
@@ -272,7 +272,7 @@ step. The two-dimensional zero-weight space of the F₄ module retains the suppl
 basis and root normalizations throughout the comparison.
 
 *Needs:* Layers 1–2; the native model assembly and its family root, torus and Steinberg maps;
-ReductiveGroups 9A and 9B's explicit carriers; ChevalleyGroups C4 “Points,” C5, C6 and C7.
+ReductiveGroups 9A, 9B and 9B.9's explicit carriers; ChevalleyGroups §4.4 (“Points”), Layers 5, 6 and 7.
 
 **Checks.**
 

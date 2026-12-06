@@ -179,27 +179,24 @@ Use:
 
 ### 1.8 Stable pairings and the sphere sign
 
-Use GeneralizedCohomology G2.4's derived smash, unit and sphere symmetry. For the levelwise K-theory pairings `E_r∧F_s→G_{r+s}` constructed in Layer 7 and extended in Layer 13, retain the suspension squares including sphere interchange. Construct the K-theory pairing comparison, comparing these maps with maps of the supplied derived smash and identifying their stage-independent bilinear `π_iE⊗π_jF→π_{i+j}G`. Transport associativity, units and symmetry from the specified K-theory diagrams; the supplied integer-sphere symmetry contributes `(−1)^{ij}`. Prove compatibility with §1.7 and the supplied derived sequential colimits. Binary pairings do not assert an `E∞` structure.
+Use GeneralizedCohomology G2.4's derived smash, unit and sphere symmetry. For levelwise pairings `E_r∧F_s→G_{r+s}` of §1.7's sequential diagrams, retain the suspension squares including sphere interchange. Construct the pairing comparison, comparing these maps with maps of the supplied derived smash and identifying their stage-independent bilinear `π_iE⊗π_jF→π_{i+j}G`. Transport associativity, units and symmetry from specified diagrams of level pairings; the supplied integer-sphere symmetry contributes `(−1)^{ij}`. Prove compatibility with §1.7 and the supplied derived sequential colimits. Binary pairings do not assert an `E∞` structure. Its application to the K-theory pairings of Layer 7 is §7.9; their extension in Layer 13 has the same form.
 
 (May, Chapter 25 §2, pp.221–223, ring-prespectrum definition and graded-ring lemma;Waldhausen, §1.5, p.342.)
 
 Use:
 
-- Comparison of K-theory level pairings with the supplied derived smash, retaining their integer-graded products and coherences.
+- Comparison of level pairings with the supplied derived smash, retaining their integer-graded products and coherences.
 - The arithmetic unit `(−1)^(ij)` in `ℤ×` satisfies the zero-degree, symmetry and degree-addition formulas used in the pairing identities.
 
 **Checks.**
 
-- Through the K-theory pairing comparison, the tensor product of k-spaces of ranks 2 and 3 has rank 6 in `K₀(k)` (§§7.4, 7.6).
-- Through the K-theory pairing comparison, the degree-zero unit `[R]` for a commutative ring R acts as the identity on its K-groups (§7.4).
-- The transported external product `{[t],[R]}` has Laurent boundary `+[R]`; replacing t by `t⁻¹` gives `−[R]` (§9.17).
 - Exchanging two one-spheres acts by `−1` on their two-sphere smash.
 - Exchanging a one-sphere and a two-sphere acts by +1.
 - `(−1)^((−1)·1)=−1`, so the formula uses integer degrees and not truncated natural subtraction.
 - In characteristic two, the integer sign maps to `−1=1` in `𝔽₂`.
 - An odd-degree square is annihilated by 2; it is not asserted to be zero without excluding 2-torsion.
 
-*Needs:* §1.7; GeneralizedCohomology G2.4–G2.7 for derived smash, integer-sphere interchange and stable comparison; Mathlib tensor products of abelian groups. Layer 7 supplies the K-theory-specific biexact maps to which this adapter applies.
+*Needs:* §1.7; GeneralizedCohomology G2.4–G2.7 for derived smash, integer-sphere interchange and stable comparison; Mathlib tensor products of abelian groups. No K-theory pairing is an input.
 
 ### Examples
 
@@ -1515,13 +1512,31 @@ B is finite-dimensional over F′ and may be nonreduced. F′/F may be infinite 
 
 *Needs:* §4.3; §7.7; §3.1.
 
+### 7.9 K-theory pairings through the derived smash
+
+For the levelwise K-theory pairings `E_r∧F_s→G_{r+s}` constructed in §§7.2–7.4, apply §1.8's pairing comparison: retain their suspension squares including sphere interchange, compare these maps with maps of the supplied derived smash, and identify their stage-independent bilinear `π_iE⊗π_jF→π_{i+j}G` with §7.4's product. Transport associativity, units and symmetry from the specified K-theory diagrams of §7.3.
+
+(May, Chapter 25 §2, pp.221–223, ring-prespectrum definition and graded-ring lemma;Waldhausen, §1.5, p.342.)
+
+Use:
+
+- Comparison of K-theory level pairings with the supplied derived smash, retaining their integer-graded products and coherences.
+
+**Checks.**
+
+- Through the K-theory pairing comparison, the tensor product of k-spaces of ranks 2 and 3 has rank 6 in `K₀(k)` (§§7.4, 7.6).
+- Through the K-theory pairing comparison, the degree-zero unit `[R]` for a commutative ring R acts as the identity on its K-groups (§7.4).
+- The transported external product `{[t],[R]}` has Laurent boundary `+[R]`; replacing t by `t⁻¹` gives `−[R]` (§9.17).
+
+*Needs:* §1.8; §7.2; §7.3; §7.4; §7.6 for the rank check; §9.17 for the Laurent-boundary check.
+
 ### Examples
 
 The tensor pairing of ranks 2 and 3 has rank 6. The unit 1 has zero `K₁` class and therefore gives a zero degree-raising operation. A finite field extension transfer sends `[L]` to `[L:k][k]`, including inseparable extensions.
 
 ### Dependencies
 
-Layers 1–6, tensor products and exact or Waldhausen biexact functors.
+Layers 1–6, tensor products and exact or Waldhausen biexact functors. §7.9 also uses §9.17 for its Laurent-boundary check.
 
 ## Layer 8: Relative theory and low-degree excision
 

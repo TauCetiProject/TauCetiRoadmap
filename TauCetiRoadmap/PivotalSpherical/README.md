@@ -278,7 +278,7 @@ right and double left duals are inverse to each other, and need not be isomorphi
 - For any pivotal structure with components `j`, `j ≫ jᘁᘁ` composed with `(radfordIso C).inv` lies
   in `Aut (LaxMonoidalFunctor.of (𝟭 C))` ([EGNO] Remark 7.19.4, p. 177).
 
-*Needs:* 6.1, 6.6; Layer 0.
+*Needs:* 6.1, 6.6; Tau Ceti's duals and double duals.
 
 ### 6.8 The pivotalization
 
@@ -427,7 +427,7 @@ contributes `ω(g⁻¹, g, g⁻¹)⁻¹ = ω(g, g⁻¹, g) = ω(g, g^{n-1}, g)`;
 
 ### Dependencies
 
-Layer 2; supplier contracts of Layers 1 and 7.
+Layer 2; supplier contracts of Layer 7; Tau Ceti's pivotal structures.
 
 ## Layer 9: gradings and the universal grading group
 

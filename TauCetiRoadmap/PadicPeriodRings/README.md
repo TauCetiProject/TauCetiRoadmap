@@ -36,7 +36,7 @@ Names in this README are target names relative to TauCetiRoadmap.PadicPeriodRing
 - `Γ = Ẑ` acting on `C = ℤ_p` with `σ` acting by `1 + p` (through the `ℤ_p`-factor of `Ẑ`): `(σ − 1)C = pℤ_p`, so `H¹ = ℤ/p`, finite although `C` is torsion free.
 - `p` odd, `Γ = Ẑ`, `C = ℚ_p` with `σ` acting by `2 ∈ ℤ_p^×`: `σ − 1` is invertible, so `H¹ = 0`, while for the trivial action `H¹ = Hom_cont(Ẑ, ℚ_p) ≅ ℚ_p`, through the `ℤ_p`-factor of `Ẑ`. In the previous check the invariants vanish while `H¹ = ℤ/p`, so `H¹` is the coinvariants and not the invariants. For `p = 2` no continuous action of `Ẑ` on `ℚ₂` has `σ` acting by 2: the image of the compact group `Ẑ` in `ℚ₂^×` is compact, hence lies in `ℤ₂^×`, which does not contain 2.
 
-*Needs:* Mathlib topology, finite modules and continuous cocycles; the pinned `TauCeti.zHat` API (provenance ProfiniteArithmetic); ProfiniteCohomology Layers 3 and 5; the pinned `TauCeti.exists_continuous_lift` (lifting continuous cochains along the surjections onto the discrete quotients `C/p^mC`); PerfectoidTowers P9.0 (inverse-limit cochains and canonical compact-coefficient comparison); EtaleCohomologyFoundations §F.4.0 (stable lattices); DerivedModuleAlgebra §1.T.1 (Mittag–Leffler vanishing, six-term exactness and Milnor for degreewise-surjective complex towers), §1.1 and §§1.2–1.5 for the module derived limit/completion description under their stated hypotheses. The Banach-coefficient calculation required for `C_K` is the separate target in §§1.4 and 2; finite-type procyclic cohomology does not assert that calculation.
+*Needs:* Mathlib topology, finite modules and continuous cocycles; the pinned `TauCeti.zHat` API (provenance ProfiniteArithmetic); ProfiniteCohomology Layers 3 and 5; the pinned `TauCeti.exists_continuous_lift` (lifting continuous cochains along the surjections onto the discrete quotients `C/p^mC`); PerfectoidTowers P9.0 (inverse-limit cochains and canonical compact-coefficient comparison); EtaleCohomologyFoundations §F.4.0 (stable lattices); Tau Ceti's module towers (Mittag–Leffler vanishing, six-term exactness and Milnor for degreewise-surjective complex towers); DerivedModuleAlgebra §1.1 and §§1.2–1.5 for the module derived limit/completion description under their stated hypotheses. The Banach-coefficient calculation required for `C_K` is the separate target in §§1.4 and 2; finite-type procyclic cohomology does not assert that calculation.
 
 ### 0.2 Inflation–restriction and finite descent for topological coefficients
 
@@ -121,7 +121,9 @@ Prove senTowerEstimates for every infinitely ramified Galois extension `L_∞/F`
 
 *Source:* Serre, Local Fields, III §3, Proposition 7 (trace ideals); Brinon–Conrad §13.1, Lemmas 13.1.6 and 13.1.8, Proposition 13.1.9 and Lemma 13.1.10, pp. 201–205; §14.1, Lemma 14.1.4, p. 238. The trace-dual formula gives the rounded exponent, and the different estimates make its rounding error tend to zero in the tower.
 
-*Needs:* LocalFieldsRamification Layer 3 (different, finite ramification groups, Herbrand theory and Hasse–Arf for local fields) and RamificationOfCompleteDiscretelyValuedFields §4a.1 (the absolute upper filtration, as recorded in §0.3); ClassFieldTheory Layer 7 (unit-filtration reciprocity, as recorded above); Mathlib field trace, fractional ideals and discrete valuations. Both periodTraceIdeal and senTowerEstimates consume these inputs on their applicable domains. The general-base geometric reciprocity input belongs to §2 senUpperBreaks.
+The general-base geometric reciprocity input belongs to §2 senUpperBreaks, not to this section.
+
+*Needs:* LocalFieldsRamification Layer 3 (different, finite ramification groups, Herbrand theory and Hasse–Arf for local fields) and RamificationOfCompleteDiscretelyValuedFields §4a.1 (the absolute upper filtration, as recorded in §0.3); ClassFieldTheory Layer 7 (unit-filtration reciprocity, as recorded above); Mathlib field trace, fractional ideals and discrete valuations. Both periodTraceIdeal and senTowerEstimates consume these inputs on their applicable domains.
 
 **Checks.**
 
@@ -308,7 +310,7 @@ Mathlib `PadicComplex` through the chosen embedding of `K̄`.
 
 *Source:* Brinon–Conrad, Lemma 3.2.6 and proof, pp. 36–37; Theorem 14.3.4, pp. 253–254, for its character application.
 
-*Needs:* PadicFieldCompletion; RamificationOfCompleteDiscretelyValuedFields §§4a.1 and 4a.3 (inertia and the completed maximal unramified comparison over a perfect residue field, as recorded in §0.3); Mathlib finitely generated modules, tensor products and faithful flatness; §0.2 (finite descent); DerivedModuleAlgebra §1.T.1 (Mittag–Leffler exactness for the finite-length uniformizer-quotient modules). Semilinear module descent over the supplied completed field is the target here.
+*Needs:* PadicFieldCompletion; RamificationOfCompleteDiscretelyValuedFields §§4a.1 and 4a.3 (inertia and the completed maximal unramified comparison over a perfect residue field, as recorded in §0.3); Mathlib finitely generated modules, tensor products and faithful flatness; §0.2 (finite descent); Tau Ceti's module towers (Mittag–Leffler exactness for the finite-length uniformizer-quotient modules). Semilinear module descent over the supplied completed field is the target here.
 
 **Checks.**
 

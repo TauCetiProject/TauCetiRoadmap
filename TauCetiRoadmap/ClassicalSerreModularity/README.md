@@ -587,7 +587,7 @@ For `p=5`, the numerical auxiliary candidate `q=409` has residues `1,1,4` modulo
 
 ### Dependencies
 
-ArithmeticGaloisRepresentations Layers 2–4, I.3 and Chebotarev Layer 10 supply the early good-dihedral and auxiliary-prime results. The solvable-image refinement uses the additional lifting and optimization inputs in its own Needs clause.
+§I.3, ArithmeticGaloisRepresentations Layers 2–4 and Chebotarev Layer 10 supply the early good-dihedral and auxiliary-prime results. The solvable-image refinement uses the additional lifting and optimization inputs in its own Needs clause.
 
 ## Layer R33.1: Rank-two unitary forms and twist-two vanishing
 

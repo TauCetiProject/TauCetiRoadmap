@@ -1839,7 +1839,7 @@ inverse correspondence of this layer at `J_ref`, and prove uniformity on every c
 gap-preserving family used. Different normal labels are not assumed to connect to the reference
 through such a family; they use the enlarged wall models and their isolation and degree
 comparison.
-*Needs:* §0.1, §1.3, §2.1, §7.35; SymplecticGeometry/CotangentLagrangian C4; SeibergWittenTheory
+*Needs:* §0.1, §1.3, §2.1, §7.35; SymplecticGeometry/CotangentLagrangian Layer 4; SeibergWittenTheory
 SW7.1; HeegaardFloer §2.2 and §4.4; AnalyticStableMaps §2.18–§2.21.
 
 ### 7.37 Quantitative unforced recovery

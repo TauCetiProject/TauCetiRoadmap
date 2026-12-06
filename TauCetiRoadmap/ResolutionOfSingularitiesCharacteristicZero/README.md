@@ -200,7 +200,7 @@ For finite normalized order µ at the distinguished cosupport point, after produ
 
 ### 1.10 Affine order and marked sums
 
-*Needs:* §§1.2, 1.4; GroebnerGeometry G4's ordinary ideal-power associated-graded core; Mathlib localizations, ideal powers and regular local rings.
+*Needs:* §§1.2, 1.4; GroebnerGeometry Layer 4's ordinary ideal-power associated-graded core; Mathlib localizations, ideal powers and regular local rings.
 
 Define the ideal order at a prime p of an ideal I as the supremum of the integers n for which the localized ideal lies in the n-th maximal-ideal power. Prove that the unit and zero ideals have orders zero and infinity, respectively, and that positive-mark cosupport is the order-threshold set. This affine carrier is separate from the global marked-ideal sheaf but agrees on affine regular charts. An affine marked ideal retains its ideal and a positive integer mark. On a ring with regular localizations, prove that `(I,d)` and `(Iᵏ,kd)` have the same cosupport, and that cosupport is closed on a regular ring of finite type over a characteristic-zero field. The marked sum of `(I,a)` and `(J,b)` has ideal `Iᵇ+Jᵃ` and mark `ab`; prove that its cosupport is the intersection of the two cosupports under regular localizations. The powers have the opposite marks as exponents. (Bierstone–Milman 1997, §4.1–4.2, p. 241 and Construction 4.23, p. 247; the sum uses the common-mark calculation, and its order comparison uses the regular local associated graded ring.)
 

@@ -97,7 +97,7 @@ Definition 1.2.4, p. 120, with proof in §1.2.7, p. 121 (cup-product comparison 
 Kato2004 §§9.1–9.3 gives the same field convention and direct dual map.
 
 *Needs:* PadicPeriodRings §§2–4; ArithmeticGaloisDuality §R02.1.2 and its supplier PerfectoidTowers §P9.0
-for continuous cochains and inverse-limit comparisons on their stated domains; DerivedModuleAlgebra §1.T.1
+for continuous cochains and inverse-limit comparisons on their stated domains; Tau Ceti's module towers
 for the Milnor sequence of towers of complexes; NoncommutativeAndEquivariantIwasawa §F.6 for the finite-field
 specialization only. The cochain and limit machinery from ArithmeticGaloisDuality, PerfectoidTowers and
 DerivedModuleAlgebra has no finite-`K` assumption. Lifting along
@@ -217,7 +217,7 @@ and prove the following ordered adjunction using finite local Tate duality. For 
 
 See Kato1993, Chapter II, Proposition 1.2.3, p. 119 (cup-product isomorphism), Definition 1.2.4 and §1.2.5, p. 120 (dual exponential and topology), and §§1.2.6–1.2.7, p. 121 (graded comparison and proof). The base convention is on p. 115; §1.4, p. 124 adds the finite-residue-field hypothesis for Theorem 1.4.1(4), the transpose/adjunction identification. Kato2004 §§9.1–9.3, pp. 186–188 gives the same direct definition. For the ordered finite-field adjunction also see Berger2003 Introduction, p. 2; Berger2003 §II, p. 13; LZ2014 §2.4, p.5; Theorem B.6 and proof, pp.39–40.
 
-*Needs:* §§1.0–1.2; PadicPeriodRings §§2,4.1–4.2; ArithmeticGaloisDuality §R02.1.2, PerfectoidTowers §P9.0 and DerivedModuleAlgebra §1.T.1 for the continuous-cochain and inverse-limit machinery, with the period-specific hypotheses proved here as in Kato1993 §1.2.7. Only the finite-field comparison and adjunction use NoncommutativeAndEquivariantIwasawa §F.6 and ArithmeticGaloisDuality local Tate duality.
+*Needs:* §§1.0–1.2; PadicPeriodRings §§2,4.1–4.2; ArithmeticGaloisDuality §R02.1.2, PerfectoidTowers §P9.0 and Tau Ceti's module towers for the continuous-cochain and inverse-limit machinery, with the period-specific hypotheses proved here as in Kato1993 §1.2.7. Only the finite-field comparison and adjunction use NoncommutativeAndEquivariantIwasawa §F.6 and ArithmeticGaloisDuality local Tate duality.
 
 **Checks.**
 

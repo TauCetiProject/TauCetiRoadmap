@@ -191,7 +191,7 @@ classes, Poincaré duality, the projection formula, étale Gauss–Bonnet and th
 blow-up decomposition, F.0.4 for the invariance of étale cohomology under the
 universal homeomorphism X→Y and F.2.5 for the localization sequence of
 compact-support cohomology; GlobalQuadraticForms §5.5 for Hasse–Minkowski isotropy;
-ModularCurves §2B for the norm along the quotient map in case (b);
+ModularCurves §2.2 for the norm along the quotient map in case (b);
 NeronModelsAndSemistableAbelianVarieties §5.3e for Ogg's formula in step 3.
 Step 1 also constructs the vector-field-to-pencil
 argument used in Martin v3, proof of Corollary 1.1, p.40, citing

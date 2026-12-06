@@ -787,7 +787,7 @@ The geometric period norms are `|Σ[x_n]p^n|_ρ=sup |x_n|ρ^n`. Put `r=−log_p�
 
 The API is the four aliases `FilteredBundle.schemeCurve`, `analyticEquivalence`, `robbaEquivalence` and `untiltCompletion`, carrying §1.0c's compatibility on morphisms, twists, duals and tensor products, together with the regularity, completed-local-ring and torsion-extension statements above. Every filtered modification below uses the curve and its comparisons through these aliases.
 
-*Needs:* PhiGammaModulesAndIwasawaCohomology §1.0c (schematic curve, bundle and coherent comparisons and `B_dR^+` completion at `d=1`, `R=C^♭`); `TauCetiRoadmap.AdicSpaces` Layers 0–6 (annuli and adic quotient); SchemeAndStackFoundations §0.3 (graded rings and Proj), §1.1 (vector-bundle descent); `TauCetiRoadmap.AlgebraicVectorBundles` Layers L0A–L0B; `TauCetiRoadmap.PadicPeriodRings` §§3 and 4.1; AInfCohomology §AI.2.3 (extended Robba coefficients).
+*Needs:* PhiGammaModulesAndIwasawaCohomology §1.0c (schematic curve, bundle and coherent comparisons and `B_dR^+` completion at `d=1`, `R=C^♭`); `TauCetiRoadmap.AdicSpaces` Layers 0–6 (annuli and adic quotient); SchemeAndStackFoundations §0.3 (graded rings and Proj), §1.1 (vector-bundle descent); `TauCetiRoadmap.AlgebraicVectorBundles` Layers 1–2; `TauCetiRoadmap.PadicPeriodRings` §§3 and 4.1; AInfCohomology §AI.2.3 (extended Robba coefficients).
 
 **Checks.**
 

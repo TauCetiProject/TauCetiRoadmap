@@ -778,7 +778,7 @@ action and existence of connections, §2.4's finite averages and invariant parti
 without assuming such frames. Use SmoothBundlesConnections B4.1 for curvature, the Bianchi identity
 and pullback of connections; the descent equations on the orbifold are proved here.
 
-*Needs:* §1.2; §2.4; SmoothBundlesConnections B2 (associated bundles and fibre metrics), B3.1 and
+*Needs:* §1.2; §2.4; SmoothBundlesConnections Layer 2 (associated bundles and fibre metrics), §B3.1 and
 B4.1.
 
 **Checks.**

@@ -1747,7 +1747,7 @@ Finite locally free includes flatness and finite presentation, and `M` may be no
 
 For the proof, use ModularCurves §0B’s Cartier duality on `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme S` over an arbitrary base scheme `S`, with its biduality, rank and arbitrary-base-change comparisons, which §0B glues from Tau Ceti’s affine dualities along `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeIso`; on affine bases compare with the pinned Hopf-algebra duality. For an algebraic-space base `B`, apply this supplier on affine étale charts and glue by its base-change comparison and Layer 3 descent; this chart-gluing bridge is part of the present target; then push out a `D(M)`-torsor by each character to obtain the corresponding Picard homomorphism; then use fppf-local splitting of extensions of `M` by `Gₘ` to reverse this construction as in Raynaud 6.2.1; then apply Leray for `D(M)` to distinguish sheaf points, globally realized torsors and pointed rigidifications.
 
-*Needs:* ModularCurves §0B (Cartier duality on `FiniteFlatCommGroupScheme S` over an arbitrary base scheme and its base-change comparison), AlgebraicModuliForArithmeticGeometry Layer 3 descent, Tau Ceti `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeIso` and `TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.cartierDuality`, SchemeAndStackFoundations §§2.3–2.4, §C3.2d.4 `picard_brauer_obstruction`, §C3.2d.2 `relative_picard_algebraicSpace`, SchemeAndStackFoundations Layer 1.
+*Needs:* ModularCurves §0.2 (Cartier duality on `FiniteFlatCommGroupScheme S` over an arbitrary base scheme and its base-change comparison), AlgebraicModuliForArithmeticGeometry Layer 3 descent, Tau Ceti `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeIso` and `TauCeti.FiniteLocallyFreeBicommutativeHopfAlgCat.cartierDuality`, SchemeAndStackFoundations §§2.3–2.4, §C3.2d.4 `picard_brauer_obstruction`, §C3.2d.2 `relative_picard_algebraicSpace`, SchemeAndStackFoundations Layer 1.
 
 **Checks.**
 
@@ -2968,7 +2968,8 @@ complex coordinate opens, retaining plurisubharmonicity and their distributional
 (Demailly, I §2.A–B, pp. 13–16, I §2.D.3, p. 19, I (3.20), p. 25; III (1.1)–(1.14),
 pp. 129–133, (1.21)–(1.22), pp. 135–136; III (2.2)–(2.3) and proof, pp. 138–140).
 *Needs:* ComplexKahlerGeometry K5a's `BundleTest`, `BundleDistribution`, density bundle,
-real/complex and chart comparisons, restriction/gluing and distributional operator action;
+real/complex and chart comparisons and restriction/gluing, and K5a.DistributionalAction's
+distributional operator action;
 DifferentialGeometry Layers 0–2 and 5 (forms, orientation, partitions of unity,
 integration and Stokes); Mathlib `TestFunction`, `Distribution`, `Distribution.lineDerivCLM`,
 `Distribution.ofFun`, `Distribution.delta`, convolution and Radon measures.
@@ -4070,7 +4071,7 @@ path changes, tensor operations and coefficient changes commute with this equiva
 over `ℂ`, with Proposition 2.4 and Corollary 2.6 (retyped pp. 243–244) for components and §3 for
 finite/étale analytification.
 *Needs:* §C-1.1; §§C6.0–C6.1; §C4.5 `analyticConnectednessComparison`;
-EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`,
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`,
 `VanishingCycles.constructibleEtale`; UniversalCovers Stages 0–2; the coherent algebraization tools
 of C0–C2 and C4 for the finite-cover analytic algebraization constructed in this target.
 
@@ -4131,7 +4132,7 @@ smooth schemes), and XVI §4, Théorème 4.1, p. 638 (comparison of direct image
 Milne, *Lectures on Étale Cohomology*, §21, Theorems 21.1, 21.5, Definition 21.7 and
 Proposition 21.8, pp. 130–134, for the smooth induction.
 *Needs:* §§C6.0–C6.2 and §C-1.1;
-EtaleCohomologyFoundations §§F.0–F.3 (the constructible/ctf categories, cohomology, base-change,
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3 (the constructible/ctf categories, cohomology, base-change,
 local-acyclicity, fibre-transport, dimension, finiteness and ordinary Künneth contracts above);
 SchemeAndStackFoundations §§2.1–2.2 (site functors and Leray);
 EnhancedDerivedSheaves §§0.1–0.4 and EtaleCohomologyFoundations §0.7 / `ClassicalAlgebraic.supportLocalization`.
@@ -4217,8 +4218,8 @@ abstract field automorphisms of `ℂ` do not supply continuous maps on the class
 
 *Source:* SGA 4 XVII §§3–5; SGA 4½, *Théorèmes de finitude*, §§1–2;
 SGA 4 XVI §4's comparison applied to a proper compactification.
-*Needs:* EtaleCohomologyFoundations §§G.1–G.3, §§C6.0–C6.3; §C-1.1’s analytic
-properness API; EtaleCohomologyFoundations §§F.2–F.3 /
+*Needs:* §§C6.0–C6.3; EtaleCohomologyFoundations §§G.1–G.3; §C-1.1’s analytic
+properness API; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3 /
 `VanishingCycles.etaleCompactSupports`, `VanishingCycles.compactSupportCohomology`,
 `VanishingCycles.compactSupportFiniteness`, `VanishingCycles.etaleKunnethCompactSupport`;
 EtaleCohomologyFoundations §§0.7–0.8 / `ClassicalAlgebraic.supportLocalization`,
@@ -4269,7 +4270,7 @@ torsion sheaf, for clause (ii)); SGA 4 XVII
 Théorème 5.3.3 and Variante 5.3.4(i), pp. 704–705, for clause (iii); SGA 4 XII for the
 base-change arrows and XVII §§3–5 for the lower-shriek functor; the stalk proof uses
 §§C6.3–C6.4 and proper/lower-shriek base change.
-*Needs:* §§C6.0–C6.4; EtaleCohomologyFoundations §§F.2–F.3 /
+*Needs:* §§C6.0–C6.4; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3 /
 `VanishingCycles.properBaseChange`, `VanishingCycles.smoothBaseChange`,
 `VanishingCycles.localAcyclicity`, `VanishingCycles.lisseDirectImageTransport`,
 `VanishingCycles.etaleCompactSupports`, `VanishingCycles.etaleFiniteness`,
@@ -4374,7 +4375,7 @@ path-dependent transport separate from Frobenius or any identification of unrela
 *Source:* Bhatt–Scholze, *The pro-étale topology for schemes*, §§5–6, especially §§6.5,
 6.7–6.8 (normalized realization, continuity and rationalization), combined with
 §§C6.3–C6.5's finite comparisons and §C6.1's finite topological cochain construction.
-*Needs:* §§C6.0–C6.5; EtaleCohomologyFoundations §F.4 /
+*Needs:* §§C6.0–C6.5; EtaleCohomologyFoundations §§F.4.0–F.4.6 /
 `VanishingCycles.normalizedAdicSystems`, `VanishingCycles.classicalAdicRealization`,
 `VanishingCycles.etaleProetaleAdicComparison`, `VanishingCycles.adicFiniteness`,
 `VanishingCycles.rationalAdicRealization`, `VanishingCycles.adicFunctoriality`;

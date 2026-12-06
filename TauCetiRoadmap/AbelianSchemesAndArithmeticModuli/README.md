@@ -477,7 +477,7 @@ differential and the fibrewise trivial canonical bundle give genus one; it uses 
 Weierstrass and pole-sheaf construction and its unique pointed group law, and in the converse
 direction the elliptic proper smooth group scheme; invariant forms compare the differential bundles (Faltings–Chai I.1.1–1.2, pp. 1–2). Over `K[ε]` the comparison preserves
 the whole pointed scheme and its differential, not only the reduced fibre. *Needs:* A0.1 (including its field adapters),
-A1.3; ModularCurves 1C, 1D.
+A1.3; ModularCurves 1.3, 1.4.
 
 ### A1.7 Torsion restrictions of rigidified line bundles
 
@@ -667,7 +667,7 @@ the two factors the intrinsic Weil pairings of A3.5 are inverse to each other, n
 uses the twofold rigidified universal property, fibrewise biduality from Layer E extended by A1.2,
 and records the evaluation/Cartier sign for A3 (Faltings–Chai I.1, pp. 3–5; Conrad, *Polarizations*,
 §1, pp. 1–5, and §3, p. 8). A line bundle pulled back from the base is excluded by the two
-rigidifications. *Needs:* A0.2, A0.3, A1.2, A2.1; JacobianChallenge Layer E; ModularCurves 2D.
+rigidifications. *Needs:* A0.2, A0.3, A1.2, A2.1; JacobianChallenge Layer E; ModularCurves 2.4.
 
 **Checks.**
 
@@ -1044,7 +1044,7 @@ of the sheaf coequalizer (Faltings–Chai I.1.7–1.9, pp. 4–7). The API is Ab
 AbelianQuotient.kernel_rank (`ker q = H` and `rk q = rk H`). `Suggested.lean` states existence,
 the scheme-theoretic kernel, the rank and the universal property as
 `AbelianScheme.exists_abelianQuotient`. *Needs:* A2.1, A3.1;
-ModularCurves 0E; SchemeAndStackFoundations §§1.5–1.6 (quotient sheaves), SchemeAndStackFoundations §§1.13 and 1.15
+ModularCurves 0.5; SchemeAndStackFoundations §§1.5–1.6 (quotient sheaves), SchemeAndStackFoundations §§1.13 and 1.15
 (the induced group law and the `H`-torsor `q`), SchemeAndStackFoundations §1.17 (`artinBootstrap`); AlgebraicModuliForArithmeticGeometry §3.5
 (`ModuliDescent.finiteQuotientComparison`).
 
@@ -1085,7 +1085,7 @@ the inverse under exchange of factors is checked on the normalized biextension (
 p. 5; Conrad, *Polarizations*, §1, pp. 2–5, and Remark 2.4, p. 7). For `n` invertible these are perfect
 pairings of finite étale group schemes with target `μ_n`; for `n = p` in characteristic `p` the
 finite-flat pairing is kept although geometric points do not detect it. *Needs:* A2.2, A3.3;
-ModularCurves 0B; Tau Ceti `cartierDualBaseChangeIso` over affine bases.
+ModularCurves 0.2; Tau Ceti `cartierDualBaseChangeIso` over affine bases.
 
 For elliptic curves compare the Cartier–Nishi construction and its evaluation convention with
 ModularCurves 2D–2E through dual_elliptic. For the same intrinsic pairing `e_n`, the two
@@ -1093,7 +1093,7 @@ self-duality pullbacks satisfy `e_n(x, ι_E y) = e_n(x, λ_E y)^{-1}`. Carry thi
 the theta commutator comparison in A3.6 and the polarized pairing in A3.7, and through
 ModularCurves 2E's weilPairing_eq_equationLevel over fields with `n` invertible. The comparison
 retains the order of the Poincaré trivializations as well as the inversion of the dual argument.
-*Needs:* ModularCurves 2D–2E in addition to the inputs above.
+*Needs:* ModularCurves 2.4–2.5 in addition to the inputs above.
 
 ### A3.6 Theta groups and polarized descent
 
@@ -1162,7 +1162,7 @@ commutator),
 ThetaGroup.descend (a splitting over a finite locally free `H` gives the descended rigidified line
 bundle on `A/H` with its pullback identification) and ThetaGroup.baseChange (an isomorphism of
 central extensions preserving the scalar inclusion, commutator and witness). *Needs:* A0.3, A2.3,
-A2.4, A2.5, A3.3, A3.5; ModularCurves 2E (the shared finite-flat pairing carrier);
+A2.4, A2.5, A3.3, A3.5; ModularCurves 2.5 (the shared finite-flat pairing carrier);
 SchemeAndStackFoundations §§1.1 and 1.15 (sheaves and torsors); EquivariantIntersectionTheory §§1.1,
 1.4 (linearized invertible sheaves and their descent).
 
@@ -1575,7 +1575,7 @@ henselian local base whose connected parts are finite flat at every level, the c
 sequence of ModularCurves 7E PD-2 applied levelwise; not asserted over arbitrary bases) (Katz,
 *Serre–Tate local moduli*, §§1.1–1.2, pp. 139–146; Faltings–Chai I.3, pp. 14–15). The general theory
 of `p`-divisible groups beyond the interfaces of A4.5–A4.5a belongs to FiniteFlatGroupsAndIntegralPadicHodgeTheory,
-which imports it. *Needs:* A3.2, A3.5; ModularCurves 0B, 7E.
+which imports it. *Needs:* A3.2, A3.5; ModularCurves 0.2, 7.1.
 
 **Checks.**
 
@@ -1614,7 +1614,7 @@ Its broader flat-affine Frobenius and Verschiebung of R07.1.1 agree with these c
 on finite locally free groups, including naturality, base change and `VF = [p] = FV`.
 A4.12 owns compatible mixed-characteristic polarized tower lifting with a prescribed
 level-one group; its construction uses A4.CR.7.2's deformation theory.
-*Needs:* A4.5; ModularCurves 0B, 0E; SchemeAndStackFoundations §0.29
+*Needs:* A4.5; ModularCurves 0.2, 0.5; SchemeAndStackFoundations §0.29
 (`SchemeFrobenius.relativeFrobenius`, `SchemeFrobenius.schemeFrobeniusTwist`).
 
 **Checks.**
@@ -1925,7 +1925,7 @@ required lift as a quotient (A3.3); structures are transported by duality and th
 positivity is checked on the special fibre (Katz, *Serre–Tate local moduli*, Theorem 1.2.1 and its
 proof, pp. 143–146). ModularCurves 7F ST-1 is the elliptic case. An automorphism of the
 Barsotti–Tate lift that is the identity on the special fibre comes from a unique automorphism of the
-abelian scheme. *Needs:* A3.3, A3.4, A4.5, A4.7; ModularCurves 7F.
+abelian scheme. *Needs:* A3.3, A3.4, A4.5, A4.7; ModularCurves 7.5.
 
 ### A4.10 Ordinary Serre–Tate coordinates
 
@@ -2855,7 +2855,7 @@ locally Noetherian approximations, with the polarizations and their equations re
 For `E` with
 `j = 1728` over `ℂ`, `Aut(E, λ) = μ₄` and `[i]` acts nontrivially on `E[3]`. *Needs:* A1.2, A3.4, A3.8, A6.7,
 A6.11, A6.14; A0.3(4) (`homAndIsomSchemes`), A2.2, A2.6;
-AlgebraicModuli Layer 5 §5.2; ModularCurves 0E (approximation and descent).
+AlgebraicModuli Layer 5 §5.2; ModularCurves 0.5 (approximation and descent).
 
 Prove the algebraic tool eq_one_of_root_of_unity: over a field `F` of characteristic
 zero, if `π` is integral over `ℤ`, `n : ℤ` satisfies `3 ≤ n`, `ζ = 1 + nπ`, and

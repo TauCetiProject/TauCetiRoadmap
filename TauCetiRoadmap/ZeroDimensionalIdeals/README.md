@@ -136,7 +136,7 @@ Route.
   standard, and all five conditions hold.
 
 *Needs:* Tau Ceti `MonomialOrder.standardMonomials`, `MonomialOrder.isGroebnerBasis_self`,
-`MonomialOrder.IsGroebnerBasis.basisQuotient` (GroebnerGeometry G1); Mathlib
+`MonomialOrder.IsGroebnerBasis.basisQuotient` (GroebnerGeometry Layer 1); Mathlib
 `MvPolynomial.zeroLocus`, `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`, `minpoly`,
 `Algebra.finite_adjoin_of_finite_of_isIntegral`, `linearIndependent_monoidHom`,
 `Module.Finite.finite_basis`, `Module.Finite.of_basis`, `MvPolynomial.algebraTensorAlgEquiv`,
@@ -596,7 +596,7 @@ a member is divisible by the leading monomial of another, so it is the reduced b
 *Needs:* Tau Ceti `MonomialOrder.IsReducedGroebnerBasis`, `MonomialOrder.lex` conventions,
 `MonomialOrder.isGroebnerBasis_self`, `MonomialOrder.IsGroebnerBasis.basisQuotient`,
 `MonomialOrder.isGroebnerBasis_iff_forall_exists_degree_le_degree`,
-`MonomialOrder.existsUnique_isReducedGroebnerBasis` (GroebnerGeometry G1); Mathlib `minpoly`,
+`MonomialOrder.existsUnique_isReducedGroebnerBasis` (GroebnerGeometry Layer 1); Mathlib `minpoly`,
 `minpoly.natDegree_le`, `Polynomial.card_roots'`, `Algebra.adjoin_singleton_eq_range_aeval`,
 `Module.finrank_eq_nat_card_basis`.
 

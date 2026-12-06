@@ -264,7 +264,7 @@ the converse is false and is not claimed. `Suggested.lean` states
 - `h = 0` is strictly positive only in the zero algebra, where `closure(0·A·0) = 0 = A`.
 
 *Needs:* Mathlib `CStarAlgebra.approximateUnit`, `Filter.IsIncreasingApproximateUnit`;
-VonNeumannAlgebras V0 for positive functionals.
+VonNeumannAlgebras Layer 0 for positive functionals.
 
 ### 1.5 Approximate identities in algebraic left ideals (C1.5)
 
@@ -424,7 +424,7 @@ II.6.3.2). Include functorial restriction and the nonunital case through the uni
   larger algebra `M₂(C[0,1])` it has the pure extensions `f ↦ ⟪ξ, f(0)ξ⟫`, `ξ` a unit vector,
   and the non-pure extension `f ↦ tr(f(0))/2`.
 
-*Needs:* BanachSpaceTheory B1–B2 (Hahn–Banach, Krein–Milman); VonNeumannAlgebras V0 (states,
+*Needs:* BanachSpaceTheory B1–B2 (Hahn–Banach, Krein–Milman); VonNeumannAlgebras Layer 0 (states,
 positivity criteria).
 
 ### 2.2 Irreducible representations and Kadison transitivity (C2.2)
@@ -472,7 +472,7 @@ orientation.
   For `T = S` and `E = span(e₀, e₁)` no self-adjoint interpolant exists, since it would need
   `⟪e₀, a e₁⟫ = ⟪a e₀, e₁⟫ = 1` while `a e₁ = e₂`; the self-adjoint clause needs `T` self-adjoint.
 
-*Needs:* VonNeumannAlgebras V0 (GNS, states), V1 (Kaplansky density, bicommutant); Mathlib
+*Needs:* VonNeumannAlgebras Layer 0 (GNS, states), Layer 1 (Kaplansky density, bicommutant); Mathlib
 `cfc` for the clipping; Layer 1 §1.3 for ideals in the restriction statements.
 
 ### 2.3 Representations containing compact operators (C2.3)
@@ -643,7 +643,7 @@ III.5.2.11).
 - `A = C[0,1]`, `I = {f : f(0) = 0}`: `A** = I** ⊕ ℂ`, the summand `ℂ = (A/I)**` being the
   characteristic function of `{0}` in the universal enveloping algebra.
 
-*Needs:* VonNeumannAlgebras V0, V1, V4; BanachAlgebras A4; BanachSpaceTheory B1.
+*Needs:* VonNeumannAlgebras Layers 0, 1, 4; BanachAlgebras A4; BanachSpaceTheory B1.
 
 ### 2.9 Open projections and the multiplier algebra in the bidual (C2.9)
 
@@ -669,7 +669,7 @@ the universal one.
 - `A = C[0,1]`, `a = x`: the support of `x` is the characteristic function of `(0,1]`, equal to
   the support of `closure(xAx) = {f : f(0) = 0}`; `x` is not strictly positive.
 
-*Needs:* §1.3, §1.4, §1.7, §2.8; VonNeumannAlgebras V1, V2.
+*Needs:* §1.3, §1.4, §1.7, §2.8; VonNeumannAlgebras Layers 1, 2.
 
 ### 2.10 Endpoint matrix algebras and their primitive spaces (C2.10)
 
@@ -741,7 +741,7 @@ converges to both endpoints. These are computations on the stated continuous-sec
 
 ### Dependencies
 
-VonNeumannAlgebras V0 (states, GNS, V0.SeparableFaithful), V1, V2, V4; BanachAlgebras A1, A4;
+VonNeumannAlgebras Layer 0 (states, GNS, §V0.SeparableFaithful), Layers 1, 2, 4; BanachAlgebras A1, A4;
 BanachSpaceTheory B1–B2; Mathlib `TwoSidedIdeal`, `cfc`, `CStarMatrix`. Within this roadmap:
 Layer 1 §§1.3, 1.4, 1.6, 1.7.
 
@@ -906,7 +906,7 @@ descends to a positive contraction whose left-action identity gives commutation 
   model `T ∈ π(A)′′` would propose `a ↦ Ta` for an arbitrary positive contraction `T`, which is
   not even positive unless `T` is scalar.
 
-*Needs:* VonNeumannAlgebras V0 (GNS); Mathlib `ContinuousLinearMap.adjoint`,
+*Needs:* VonNeumannAlgebras Layer 0 (GNS); Mathlib `ContinuousLinearMap.adjoint`,
 `Submodule.topologicalClosure`; §1.4 (approximate units).
 
 ### 4.3 Choi's criterion and Kraus decompositions (C4.3)
@@ -1025,7 +1025,7 @@ von Neumann tensor product of V2.
 - `K(H) ⊙ K(K) → K(H ⊗₂ K)`: a tensor of rank-one operators is rank one, and `φ ⊗ 0 = 0` for
   every `φ`, with norm `‖φ‖·0`.
 
-*Needs:* §5.1; VonNeumannAlgebras V2, V4 (polar decomposition in the bidual); Mathlib
+*Needs:* §5.1; VonNeumannAlgebras Layer 2, Layer 4 (polar decomposition in the bidual); Mathlib
 `C₀(X, A)`.
 
 ### 5.3 Operator-space tensor products (C5.3)
@@ -1190,7 +1190,7 @@ maps of the semidiscreteness definition distinct from arbitrary completely posit
   positive contractions whose composites converge in point norm to the identity, and the min and
   max norms on `K(H) ⊙ B` agree for every `B`.
 
-*Needs:* §5.1, §5.2, §6.1; VonNeumannAlgebras V13b, V1 (Kaplansky), V4; BanachSpaceTheory
+*Needs:* §5.1, §5.2, §6.1; VonNeumannAlgebras V13b, Layer 1 (Kaplansky), Layer 4; BanachSpaceTheory
 B1–B2; BanachAlgebras A6.
 
 ### 6.3 Haagerup's Grothendieck inequality and normal virtual diagonals (C6.3)
@@ -1246,7 +1246,7 @@ form space.
   states arbitrary. For `u = 0` every choice works, and the zero algebra is excluded by the
   nontriviality hypothesis because it has no state.
 
-*Needs:* §5.3 (Haagerup norm); VonNeumannAlgebras V4, V5, V10–V11, V13b; BanachAlgebras A6;
+*Needs:* §5.3 (Haagerup norm); VonNeumannAlgebras Layers 4, 5, 10–11, §V13b; BanachAlgebras A6;
 BanachSpaceTheory B1–B2.
 
 ### 6.4 Normal dual bimodules and Connes amenability (C6.4)
@@ -1271,7 +1271,7 @@ hypotheses on nuclear algebras.
 - `B(ℓ²)` is Connes-amenable (it is injective) but not amenable as a Banach algebra, since it is
   not nuclear (§6.1); the weak-star continuity restriction on derivations is essential.
 
-*Needs:* §6.3; BanachAlgebras A6; VonNeumannAlgebras V4.
+*Needs:* §6.3; BanachAlgebras A6; VonNeumannAlgebras Layer 4.
 
 ### 6.5 Permanence and explicit approximations (C6.5)
 
@@ -1473,7 +1473,7 @@ quasidiagonal image. A faithful representation is essential when its image meets
   quasidiagonal on every `H`; a definition without the vector condition `‖Pξ − ξ‖ < ε` would be
   satisfied by `P = 0` everywhere.
 
-*Needs:* Mathlib `IsStarProjection`, `IsCompactOperator`; VonNeumannAlgebras V1 (strong
+*Needs:* Mathlib `IsStarProjection`, `IsCompactOperator`; VonNeumannAlgebras Layer 1 (strong
 convergence).
 
 ### 8.2 Voiculescu's noncommutative Weyl–von Neumann theorem (C8.2)
@@ -1502,7 +1502,7 @@ sum `WithLp 2 (H × K)`, with `directSumOperator` and `conjugate` as the two ope
   of different rank are at distance at least `1`, so no sequence of unitaries makes the difference
   tend to zero.
 
-*Needs:* §8.1, §2.3; VonNeumannAlgebras V0; Mathlib `WithLp 2 (H × K)`, `LinearIsometryEquiv`.
+*Needs:* §8.1, §2.3; VonNeumannAlgebras Layer 0; Mathlib `WithLp 2 (H × K)`, `LinearIsometryEquiv`.
 
 ### 8.3 The matrix-map criterion, permanence and stable finiteness (C8.3)
 
@@ -1757,7 +1757,7 @@ directed set by a countable model. This uses §5.4's single bounded-product/quot
   quotients (IV.3.4.11) and implies exactness (IV.3.4.13); `C*(F₂)`, which is not exact, has
   none of C, C′.
 
-*Needs:* §2.8, §5.1, §5.4, Layer 3; VonNeumannAlgebras V1, V4.
+*Needs:* §2.8, §5.1, §5.4, Layer 3; VonNeumannAlgebras Layers 1, 4.
 
 ### 9.7 Consequences: exactness under quotients and inductive limits (C9.7)
 

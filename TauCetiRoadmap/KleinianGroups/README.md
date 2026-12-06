@@ -329,7 +329,7 @@ Define `bianchi` and `bianchiGamma` as in the conventions. Prove `bianchi_comp_a
 
 ### 3.2 Discreteness
 
-Prove `isDiscrete_bianchi`, the imaginary-quadratic case of AA.3.4, the discreteness of
+Prove `isDiscrete_bianchi`, the imaginary-quadratic case of AdelicAlgebraicGroups §3.4, the discreteness of
 `Reduction.levelArithmetic`, at `x = 1` and the compact open level `∏_{v finite} SL₂(𝒪_v)`,
 whose rational preimage is `SL(2, 𝒪_F)`. The adapter: `ι` identifies `F_∞` with `ℂ`, and
 discreteness passes to `PSL(2, ℂ)` through the finite centre of `SL(2, ℂ)`.
@@ -526,14 +526,14 @@ covolume (bianchi F ι) = |d_F|^(3/2) · ζ_F(2) / (4π²).
 The route is the Tamagawa number of `SL₂`:
 
 1. *Local volumes.* For the standard model of `SL₂` over `𝒪_F` and its standard gauge form,
-   `|ω|_v(SL₂(𝒪_v)) = 1 − q_v⁻²` at every finite `v` (AA.2.4, corrected volumes), so by
+   `|ω|_v(SL₂(𝒪_v)) = 1 − q_v⁻²` at every finite `v` (AdelicAlgebraicGroups §2.4, corrected volumes), so by
    `TauCeti.dedekindZeta_eulerProduct_hasProd` at `s = 2`, with the finite places indexed by
    `HeightOneSpectrum (𝓞 F)`, the product over finite `v` is `ζ_F(2)⁻¹`.
-2. *Strong approximation.* `SL₂` is simply connected and `SL₂(ℂ)` is noncompact, so by AA.4.2
+2. *Strong approximation.* `SL₂` is simply connected and `SL₂(ℂ)` is noncompact, so by AdelicAlgebraicGroups §4.2
    `SL₂(𝔸_F) = SL₂(F) · (SL₂(ℂ) × ∏_v SL₂(𝒪_v))`, and
    `SL₂(F)\SL₂(𝔸_F)` is `SL₂(𝒪_F)\SL₂(ℂ) × ∏_v SL₂(𝒪_v)` as a measure space.
 3. *Tamagawa number one.* `τ(SL₂) = 1` (EndoscopicTransferAndUnitaryTraceComparison §6.2) with
-   `τ = |d_F|^(−3/2) ∏_v |ω|_v` (AA.2.4, `λ_v = ρ = 1`) gives
+   `τ = |d_F|^(−3/2) ∏_v |ω|_v` (AdelicAlgebraicGroups §2.4, `λ_v = ρ = 1`) gives
    `|ω|_∞(SL₂(𝒪_F)\SL₂(ℂ)) = |d_F|^(3/2) ζ_F(2)`.
 4. *Archimedean comparison.* There is `c > 0` with `|ω|_∞({g | g • (0, 1) ∈ E}) = c · volume E`
    for every measurable `E ⊆ ℍ³`, both sides being `SL₂(ℂ)`-invariant Radon measures on
@@ -561,7 +561,7 @@ The route is the Tamagawa number of `SL₂`:
 ### Dependencies
 
 Layers 1 and 3. PolylogarithmFunctions §§1.5 and 1.7 and Mathlib's log-sine integrals for
-§4.2. AA.2.4, AA.4.2 and EndoscopicTransferAndUnitaryTraceComparison §6.2
+§4.2. AdelicAlgebraicGroups §2.4, §4.2 and EndoscopicTransferAndUnitaryTraceComparison §6.2
 for §4.6. The index law of §4.4 uses the countability and fundamental-domain hypotheses of §1.3,
 not `isDiscrete_bianchi`.
 
@@ -641,7 +641,7 @@ Layers 1, 3 and 4; GeometricTopology §7.1 for §5.2.
 ## Downstream consumers
 
 - **AdelicAlgebraicGroups** cites `isDiscrete_bianchi` (§3.2) as its imaginary-quadratic
-  application of AA.3.4.
+  application of AdelicAlgebraicGroups §3.4.
 - **ArithmeticLocallySymmetricSpaces** cites `properlyDiscontinuousSMul_of_discrete` (§1.1) as
   its outbound proper-action boundary.
 - **BianchiModularForms** and **MaassForms** use `bianchi`, the Bianchi domains and the
@@ -679,8 +679,8 @@ Boundaries with other roadmaps:
   quotient is the volume of a fundamental domain, and the identification of `Isom(ℍ³)` with
   `PSL₂(ℂ) ⋊ ℤ/2`. The homomorphism of `exists_toIsom` is the `PSL₂(ℂ)` factor of that
   identification, transported along the half-space congruence of §0.2.
-- **AdelicAlgebraicGroups** owns arithmetic discreteness (AA.3.4), Tamagawa measures and the
-  local volumes of `SL_n` (AA.2.4) and strong approximation (AA.4.2).
+- **AdelicAlgebraicGroups** owns arithmetic discreteness (AdelicAlgebraicGroups §3.4), Tamagawa measures and the
+  local volumes of `SL_n` (AdelicAlgebraicGroups §2.4) and strong approximation (AdelicAlgebraicGroups §4.2).
   **EndoscopicTransferAndUnitaryTraceComparison §6.2** owns `τ(S) = 1` for simply connected
   semisimple `S`. Humbert's formula (§4.6) combines these; this roadmap adds the archimedean
   comparison; the Euler product of `ζ_F(2)` is Tau Ceti's.
@@ -775,10 +775,10 @@ and `Isom(ℍ³) ≅ PSL₂(ℂ) ⋊ ℤ/2`.
 
 ### From AdelicAlgebraicGroups AA.2.4, AA.3.4, AA.4.2
 
-AA.2.4: the Tamagawa measure `τ_G = |d_F|^(−d/2) ρ_G⁻¹ ∏_v λ_v |ω|_v` with the local
+AdelicAlgebraicGroups §2.4: the Tamagawa measure `τ_G = |d_F|^(−d/2) ρ_G⁻¹ ∏_v λ_v |ω|_v` with the local
 normalizations `dx`, `2 dx dy` and `vol(𝒪_v) = 1`; for `SL₂`, whose character lattice is zero,
 `λ_v = ρ_G = 1`; the corrected volume `#SL₂(k_v) q_v⁻³ = 1 − q_v⁻²`; and the Tamagawa number
-`τ(G) = vol(G(F)\G(𝔸_F))`. AA.3.4: discreteness of `Reduction.levelArithmetic`. AA.4.2,
+`τ(G) = vol(G(F)\G(𝔸_F))`. AdelicAlgebraicGroups §3.4: discreteness of `Reduction.levelArithmetic`. AdelicAlgebraicGroups §4.2,
 *strong-approximation-sufficiency*: an absolutely almost simple simply connected group with
 noncompact `G_S` has strong approximation with respect to `S`.
 

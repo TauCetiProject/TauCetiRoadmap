@@ -1006,7 +1006,7 @@ OperatorIdeals OI-B29–B41 and PolarDecomposition PD-A36; Mathlib
 `LinearMap.dualEmbedding_surjective`, `LinearMap.rightDualEquiv`, `SeparatingDual`, `WStarAlgebra`,
 Banach–Alaoglu and `WeakDual.metrizable_of_isCompact` (a compact subset of the weak dual of a
 separable normed space is metrizable);
-V0's GNS representations and state separation for Sakai's theorem;
+Layer 0's GNS representations and state separation for Sakai's theorem;
 Reed–Simon I §VI.6 is the source for the canonical trace and the trace-class duality.
 
 **Checks.**
@@ -1037,7 +1037,7 @@ Define countable decomposability (sigma-finiteness) by countability of every
 orthogonal family of nonzero projections. The zero algebra satisfies this
 definition. Define faithfulness of a positive functional by
 `φ(x)=0, x≥0 ⇒ x=0`. The zero algebra has no state, by V0's norm-one definition.
-*Needs:* V0's state carrier, the predual of V4.Core, Mathlib's order on `B(H)`.
+*Needs:* Layer 0's state carrier, the predual of V4.Core, Mathlib's order on `B(H)`.
 
 **Checks.**
 
@@ -1122,7 +1122,7 @@ This theorem about a given functional has no typeI₂ exclusion or charge-extens
 input. V12.J uses it for its scalar-extension and positive-map comparisons;
 Enriched's predual-adjoint construction establishes its own normality directly.
 *Needs:* V4.Core (trace-class quotient predual, faithful ultraweakly continuous representation),
-V0's positive functionals, Mathlib's positive order, Cauchy–Schwarz for positive functionals and
+Layer 0's positive functionals, Mathlib's positive order, Cauchy–Schwarz for positive functionals and
 Riesz representation on `H`; Peterson, Theorem 4.3.3 and Corollary 4.3.4, pp. 62–63, is the source.
 
 **V4.Normality — consequences of the positive criterion.**
@@ -1158,7 +1158,7 @@ unitary that fixes the GNS vector Ω_φ and satisfies this covariance, since suc
 `[x]=π_φ(x)Ω_φ` to `π_φ(α(x))Ω_φ=[α(x)]`. Prove every normal star homomorphism is
 represented by amplification, reducing projection and spatial identification
 of its image, with kernel a central summand.
-*Needs:* V4.Core, V4.PositivePredual, V0's GNS, Layer 1's topologies and Kaplansky theorem, Layer 2's
+*Needs:* V4.Core, V4.PositivePredual, Layer 0's GNS, Layer 1's topologies and Kaplansky theorem, Layer 2's
 tensor embeddings and corner restriction for their normality, Mathlib
 orthogonal projections for the Radon–Nikodym operator in the commutant, Tau Ceti
 `TauCeti.CStarAction.gnsImplementingGroup` and `TauCeti.CStarAction.gnsCovariantRepresentation`
@@ -1206,7 +1206,7 @@ on M_n is not faithful, while its GNS representation is faithful.
 For a faithful normal state on an already given von Neumann algebra, prove
 its GNS cyclic vector is separating for the represented image; the C*-state
 counterexample above does not remove that normality hypothesis.
-*Needs:* V0's GNS uniqueness, Layer 1's generated algebras, Mathlib `ContinuousMap` bump functions,
+*Needs:* Layer 0's GNS uniqueness, Layer 1's generated algebras, Mathlib `ContinuousMap` bump functions,
 `lp` direct sums and `Matrix`.
 
 **V4.0 — Measurable fields, spectral representation and central decomposition.**
@@ -1244,7 +1244,7 @@ measurable Gram–Schmidt on fundamental sections, scalar integration and
 Hilbert completion; this sublayer has no PVM, normal-operator or central-
 decomposition input. V4.0.Multiplication consumes it.
 *Needs:* Mathlib measurable functions into separable Hilbert spaces, `MeasureTheory.Lp`,
-Radon–Nikodym derivatives, `gramSchmidt`; V2's completed tensors for constant fields; no
+Radon–Nikodym derivatives, `gramSchmidt`; Layer 2's completed tensors for constant fields; no
 projection-valued-measure or normal-operator input.
 
 **Checks.**
@@ -1425,7 +1425,7 @@ abelian von Neumann algebra on a nonzero separable Hilbert space is star isomorp
 remark after EP10, p. 23).
 *Needs:* V2.BorelCalculus (Borel calculus, null filter, vector L² identity, bounded
 convergence) and V4.0.Multiplication (control measure, essentially bounded symbols),
-V2's single-generator construction, V1's Kaplansky theorem and bounded-set metrizability, Mathlib
+Layer 2's single-generator construction, Layer 1's Kaplansky theorem and bounded-set metrizability, Mathlib
 `L∞(K,μ)`, `essSup`, `ContinuousLinearMap.holderL` and `StandardBorelSpace`; V4.Normality
 wherever normality is asserted.
 
@@ -1480,8 +1480,8 @@ and zero measure. Uncountable counting measure models ℓ∞(I); do not
 replace it by a faithful finite control. This general target uses no
 standard-Borel or countable-multiplicity conclusion for its arbitrary
 X_i or index set.
-*Needs:* V4.Normality's supports and normal functionals, V0's GNS, Mathlib `gelfandStarTransform`,
-`RealRMK.rieszMeasure` and `RealRMK.integral_rieszMeasure`, V2's given-measure MASA theorem;
+*Needs:* V4.Normality's supports and normal functionals, Layer 0's GNS, Mathlib `gelfandStarTransform`,
+`RealRMK.rieszMeasure` and `RealRMK.integral_rieszMeasure`, Layer 2's given-measure MASA theorem;
 the strictly localizable disjoint union is built here.
 
 **V4.AbelianRepresentationMultiplicity — terminal application.** For
@@ -1546,7 +1546,7 @@ these later classification applications.
   of V4.AbelianClassification.
 - V2.BorelCalculus and V4.0.Fields for V4.0.Multiplication; V4.0.Multiplication and
   OptimalTransport Layers 2 and 8.2 for V4.0.Decomposition.
-- V2's single generator and given-measure multiplication/MASA theorem, V2.BorelCalculus, Layer
+- Layer 2's single generator and given-measure multiplication/MASA theorem, V2.BorelCalculus, Layer
   1's Kaplansky theorem and bounded-set metrizability, Mathlib `L∞` and `essSup`, commutative
   Gelfand duality and `RealRMK.rieszMeasure` for V4.AbelianClassification, V4.AbelianLocalizable
   and V4.AbelianRepresentationMultiplicity.
@@ -1642,8 +1642,8 @@ Corollary 2.4.11, p. 39, Proposition 4.1.6, p. 61, and the matrix-unit construct
 proof of Proposition 2.4.13, p. 39; the latter construction only uses equivalence and
 orthogonality of the chosen projections). Prove a concrete diffuse factor contains no nonzero compact operator, by finite-rank
 spectral projection extraction and the minimal-projection criterion.
-*Needs:* the comparison theory above, V2.BorelCalculus (for `f_ε(a)`), V2's membership results,
-V3's connecting corner, Mathlib `IsSimpleRing`; the sources named at each claim.
+*Needs:* the comparison theory above, V2.BorelCalculus (for `f_ε(a)`), Layer 2's membership results,
+Layer 3's connecting corner, Mathlib `IsSimpleRing`; the sources named at each claim.
 
 Prove a unital star homomorphism between II₁ factors is injective, and a surjective one
 is a normal isomorphism, strongly continuous on norm-bounded sets.
@@ -1770,7 +1770,7 @@ weights, including the zero trace on the zero algebra.
 Prove finite-trace projection exhaustion, restriction, corner and tensor
 comparisons. These tracial-weight definitions precede V10's Lp construction;
 V11 builds general nontracial weights in the same vocabulary.
-*Needs:* V5's central splitting and center-valued trace, V4.Normality's normal functionals and
+*Needs:* Layer 5's central splitting and center-valued trace, V4.Normality's normal functionals and
 supports, the type decomposition below for the semifinite pieces, Mathlib `ℝ≥0∞`.
 
 For a faithful normal tracial state τ construct L²(M,τ) as the
@@ -1789,7 +1789,7 @@ separating for `π_τ(M)''`, and the GNS unitary `[x]↦xΩ`, which carries `π_
 operator unit ball for the L² metric and its strong-topology equivalence on bounded sets. Construct
 the hyperfinite tensor model from the compatible algebras `M_(2^n)(ℂ)` and product trace; prove its
 GNS closure is a II₁ factor.
-*Needs:* V0's GNS, V4.Normality, V5's trace, Tau Ceti `TauCeti.CStarAction.isKMSState_zero_iff`
+*Needs:* Layer 0's GNS, V4.Normality, Layer 5's trace, Tau Ceti `TauCeti.CStarAction.isKMSState_zero_iff`
 and `TauCeti.CStarAction.IsKMSState.eq_zero_of_apply_toPreGNS_one_eq_zero` for the separating
 property, Mathlib `Matrix` for the `M_(2^n)(ℂ)` tower.
 
@@ -1798,7 +1798,7 @@ the finite square-integrable ideal with inner product ⟨x,y⟩=τ(x*y). Build i
 left/right actions and `JΛ_τ(x)=Λ_τ(x*)`; the unit vector Ω
 is present only when τ(1)<∞. Prove the commutant and finite-corner
 approximation identities for this general trace representation.
-*Needs:* the semifinite trace above and V0's GNS on the square-integrable ideal.
+*Needs:* the semifinite trace above and Layer 0's GNS on the square-integrable ideal.
 
 Define type II∞ as a factor with finite diffuse nonzero projections and infinite
 identity: `IsTypeIIInfinity` asks that M be a factor that is not finite (some isometry of M is
@@ -1834,7 +1834,7 @@ the same positive-cone vocabulary. For V4.0.Decomposition central decompositions
 each type-I/II/III central projection is diagonal and its measurable
 support consists almost everywhere of fibers of that type. Include
 the type-Iₙ and II₁/II∞ subdivisions.
-*Needs:* V5's comparison theory and halving lemma, V3's type I classification, V4.Normality's
+*Needs:* Layer 5's comparison theory and halving lemma, Layer 3's type I classification, V4.Normality's
 density operators, V4.0.Decomposition for the fibrewise statement, Mathlib `ℝ≥0∞`.
 
 **Checks.**
@@ -1882,7 +1882,7 @@ combine V2's corner-factor theorem with injectivity on the center under
 z↦zp to prove factoriality in both directions. This is a projection/
 corner theorem before V11; it does not identify finite with infinite
 semifinite corners. V10.AffineType consumes this comparison.
-*Needs:* V2's central-support/kernel theorem, corner-factor theorem and polar-part membership (PolarDecomposition PD-B24); the
+*Needs:* Layer 2's central-support/kernel theorem, corner-factor theorem and polar-part membership (PolarDecomposition PD-B24); the
 finite-projection definitions above.
 
 **V6.LatticeTypes — internal projection-logic type criteria.** Consume
@@ -1920,7 +1920,7 @@ part. Treat the zero central part separately, with no homogeneous
 multiplicity assigned to it. On a factor κ is the cardinality of any
 maximal orthogonal atom family. Derive these characterizations from V3/V6's
 actual central decomposition. No state reconstruction is an input.
-*Needs:* V5.LatticeFinite, V3's abelian and minimal projections, the central type decomposition
+*Needs:* V5.LatticeFinite, Layer 3's abelian and minimal projections, the central type decomposition
 above; Mathlib `IsModularLattice` and Boolean algebras.
 
 
@@ -1975,8 +1975,8 @@ and use the disjoint sum of the lifted index sets. Construct the canonical
 isometries for these lifts and prove all action, trace and dimension
 comparisons below invariant under them. Do not assume that every index type
 lives in one fixed small universe or replace a large Hilbert basis by ℕ.
-*Needs:* V4.Normality's vector decomposition and amplification, V6's standard left and right
-actions, V2's completed tensors, Mathlib `lp (fun j : J => G) 2`.
+*Needs:* V4.Normality's vector decomposition and amplification, Layer 6's standard left and right
+actions, Layer 2's completed tensors, Mathlib `lp (fun j : J => G) 2`.
 
 **V7.AmplificationTrace — the normalized product trace.** (The canonical trace on the commutant
 of a tracial module: Anantharaman–Popa, Proposition 8.4.2, p. 128.) For every J identify
@@ -2034,7 +2034,7 @@ to its off-diagonal block times T^(1/2) in the common disjoint-sum
 amplification. Deduce independence of an orthonormal basis in the
 amplification Hilbert space. This argument uses the diagonal construction
 and zero-padding laws, not a prior dimension-invariance theorem.
-*Needs:* V6's tracial GNS and `JMJ=M′`, V2's matrix amplification and tensors, V6's
+*Needs:* Layer 6's tracial GNS and `JMJ=M′`, Layer 2's matrix amplification and tensors, Layer 6's
 semifinite-trace vocabulary, Mathlib `ENNReal.tsum_comm`.
 
 **V7.Dimension — embedding and index-set independence.** (Anantharaman–Popa, Definition 8.5.4,
@@ -2064,7 +2064,7 @@ weight independent of U,J, on every positive bounded commutant operator,
 not only on1; its value at1 is dim_N(H). When that value is finite and
 nonzero, normalize by it for the commutant's tracial state. There is no
 normalization by ∞ and no such state on the zero algebra.
-*Needs:* V7.AmplificationTrace, V7.StandardAmplifications, V2's partial isometries.
+*Needs:* V7.AmplificationTrace, V7.StandardAmplifications, Layer 2's partial isometries.
 
 **V7.SumsAndCorners — dimension laws.** For every set-indexed family of
 normal modules (H_i), construct the normal action on its orthogonal Hilbert
@@ -2107,8 +2107,8 @@ cyclic/separating-vector criteria at dimension≤1/≥1, with the zero module
 and the stated finite-commutant hypotheses handled separately where used.
 These finite-factor statements use V4–V6 and the present trace/comparison
 construction; they do not consume V10's later Lp theory or V11.
-*Needs:* V7.Dimension and V7.AmplificationTrace, V5's projection comparison, V6's corner traces,
-V4–V6 for the finite-commutant statements.
+*Needs:* V7.Dimension and V7.AmplificationTrace, Layer 5's projection comparison, Layer 6's corner traces,
+Layers 4–6 for the finite-commutant statements.
 
 **V7.CountableAndTypeI — agreement and classification scope.** For a
 separable normal module, compare its countable standard model with the
@@ -2133,7 +2133,7 @@ general module equivalence with the full arbitrary-cardinality multiplicity
 Hilbert space; the common value∞ does not identify distinct uncountable
 multiplicities. Prove compatibility with all preceding finite-factor
 dimension, corner and direct-sum APIs.
-*Needs:* V7.Dimension, V7.SumsAndCorners, V3's type I classification, V6's II∞ characterization.
+*Needs:* V7.Dimension, V7.SumsAndCorners, Layer 3's type I classification, Layer 6's II∞ characterization.
 
 **V7.Index — unrestricted normal inclusions.** For a unital inclusion of
 II₁ factors N⊆M as von Neumann algebras, restrict the standard normal
@@ -2172,7 +2172,7 @@ with the free left-module rank k², m,k≥1.
 For every index set I prove `dim_N(S_I)=∑'_(i∈I)1` directly from its
 identity range projection, and transport this value along any supplied
 N-linear unitary. This general corollary has no group-theoretic input.
-*Needs:* V7.Dimension, V6's standard form and `JMJ=M′`, V5's trace, V4.Normality; the induced
+*Needs:* V7.Dimension, Layer 6's standard form and `JMJ=M′`, Layer 5's trace, V4.Normality; the induced
 commutant trace of V7.Dimension for the restriction-of-scalars law.
 
 This layer owns elementary dimension, index and bimodule theory; Subfactors owns its basic
@@ -2226,7 +2226,7 @@ preserving because the counting measure is left invariant, and `groupVonNeumannA
 von Neumann algebra `λ(Γ)''` it generates, Tau Ceti's `VonNeumannAlgebra.adjoin` of its range.
 *Needs:* Layer 1's bicommutant theorem, Mathlib `lp`, `MeasureTheory.Lp.compMeasurePreservingₗᵢ`,
 `MeasureTheory.Measure.count` and `DiscreteMeasurableSpace`, `MonoidAlgebra`, `fourierBasis` on
-`L²(𝕋)`, `Matrix` for `L(ℤ/n)`; V5's trace and comparison; V7 for the index identity; field
+`L²(𝕋)`, `Matrix` for `L(ℤ/n)`; Layer 5's trace and comparison; Layer 7 for the index identity; field
 embeddings (`IsAlgClosed` lifting) for the direct-finiteness descent.
 
 - `leftRegular Γ` is a homomorphism from Γ to the unitary group of ℓ²(Γ), with
@@ -2261,8 +2261,8 @@ hyperfinite II₁ factor R of V6 and a free group F_I on an uncountable set I, p
 inclusion R⊂R⊗̄L(F_I) has index ∞, computed on the actual amplification `L²(R)⊗̂ℓ²(F_I)`; no
 isometry into a separable amplification is required. V9's formal-degree/covolume and
 commuting-action applications use the same dimension, with their stated hypotheses.
-*Needs:* V8.SubgroupCosets's coset unitary, the group factors of this layer, V2's spatial tensor
-product, V6's hyperfinite model, V7.Index's index and Layer 7's identity-range corollary.
+*Needs:* V8.SubgroupCosets's coset unitary, the group factors of this layer, Layer 2's spatial tensor
+product, Layer 6's hyperfinite model, V7.Index's index and Layer 7's identity-range corollary.
 
 Define normal group actions, fixed-point algebras, inner/outer automorphisms, spatial
 implementation, and proper outerness by vanishing intertwiners. Prove equivalence of proper
@@ -2420,7 +2420,7 @@ Consume V8's arbitrary-discrete-group regular crossed-product, coefficient, expe
 Do not identify the product sigma-algebra with the full product-topology Borel sigma-algebra for uncountable Γ. If a compact-product Haar presentation is used, prove its measure/completion/Lp comparison separately through finite cylinders and regularity before transporting any statement. The probability-product construction already suffices for this full arbitrary-discrete-group theorem.
 *Needs:* Mathlib `Measure.infinitePi`, `infinitePi_pi`, `eq_infinitePi`, `infinitePi_map_piCongrLeft`,
 `ProbabilityTheory.iIndepFun_infinitePi`; the crossed-product, expectation and free/ergodic factor
-APIs of this layer; V5's trace.
+APIs of this layer; Layer 5's trace.
 
 Work out these examples with freeness, ergodicity, and factor type proved rather than merely
 named: translation of ℤ on ℤ (B(ℓ²ℤ)); irrational rotations; restricted direct sum of a finite
@@ -2451,7 +2451,7 @@ semifinite-trace restriction argument. Prove a crossed product of a II∞ factor
 coefficient form belongs to the crossed product (without claiming arbitrary Fourier
 operator sums converge strongly). Prove the lower-semicontinuity
 lemmas for norms and extended traces needed by that argument.
-*Needs:* the crossed products above, V6's semifinite traces and type criteria, Mathlib `ErgodicSMul`
+*Needs:* the crossed products above, Layer 6's semifinite traces and type criteria, Mathlib `ErgodicSMul`
 and continued fractions (`GenContFract`) for the boundary coding; the horocycle flow and Mautner
 phenomenon are built here on RepresentationTheory's unitary representations.
 
@@ -2461,7 +2461,7 @@ Hilbert-space amplification is the spatial tensor product of the original commut
 B(K). For a separable-predual finite factor, finite-trace submodules of an uncountable standard
 amplification have separable range; deduce that this amplification has no nonseparable submodule with finite commutant. These examples carry no blanket separability
 assumption from the classification milestones.
-*Needs:* the group factors above, V2's tensors, V7.Dimension.
+*Needs:* the group factors above, Layer 2's tensors, V7.Dimension.
 
 ### Examples
 
@@ -2506,7 +2506,7 @@ For an ICC lattice compute its range-projection trace and prove
 `dim_(LΓ) H_π = d_π · covol(Γ)` (Goodman–de la Harpe–Jones, §3.3); prove covariance under Haar
 rescaling.
 *Needs:* Mathlib's fundamental-domain, covolume and quotient-Haar declarations named above, Haar
-measure on `SL₂(ℝ)` and on the Heisenberg group; V8's group factors and V7.Dimension for
+measure on `SL₂(ℝ)` and on the Heisenberg group; Layer 8's group factors and V7.Dimension for
 `dim_(LΓ)`; RepresentationTheory's unitary representations of locally compact groups and Schur's
 lemma for the irreducibility and orthogonality statements.
 
@@ -2526,7 +2526,7 @@ when these are finite factors prove `dim_(M(K,G/H)) L²(G)=covol(K)/covol(H)`. F
 1/θ. Compare K=(1+θ)ℤ: its quotient action agrees under the generator identification,
 but its physical L²(ℝ) module has dimension 1+θ, so these representations are not
 unitarily equivalent. Prove the Haar-rescaling invariance of each covolume ratio.
-*Needs:* the lattice theory above, V7.Dimension and V7.SumsAndCorners, V8's crossed products and
+*Needs:* the lattice theory above, V7.Dimension and V7.SumsAndCorners, Layer 8's crossed products and
 commutant computations, weighted Bergman spaces (built here on Mathlib's `MeasureTheory.Lp` and
 holomorphic functions on the upper half-plane) and `UpperHalfPlane`; Goodman–de la Harpe–Jones,
 §3.3, for the discrete-series formal degree and the coupling-constant computations.
@@ -2705,7 +2705,7 @@ the actual everywhere-defined composition T f_ε(T)=e_ε. The domain
 inclusion follows from ∫t²|f_ε(t)|²dμ_ξ(t)≤‖ξ‖² for every ξ;
 apply the just-proved product rule. This is not a formal product of
 unbounded operators.
-*Needs:* V10.ClosedOperators, V2's projection lattice and `M₂(M)`, V4.Normality.
+*Needs:* V10.ClosedOperators, Layer 2's projection lattice and `M₂(M)`, V4.Normality.
 
 **Checks.**
 
@@ -2740,7 +2740,7 @@ decomposition of h and V10.Affiliation's membership of its polar partial
 isometry in M. Consume V4.PositivePredual's four-positive-term
 decomposition for surjectivity of this isometric predual identification.
 *Needs:* V10.ClosedOperators, V10.Affiliation, V4.Normality's dominated density, V4.PositivePredual,
-V6's tracial L² and `JMJ=M′`; Anantharaman–Popa, §§7.2–7.4, pp. 101–117, and Hiai, §5, are the
+Layer 6's tracial L² and `JMJ=M′`; Anantharaman–Popa, §§7.2–7.4, pp. 101–117, and Hiai, §5, are the
 sources for the affiliated algebra and the predual as L¹.
 
 **Checks.**
@@ -2817,9 +2817,9 @@ implementations, and every normal star isomorphism between algebras in standard 
 has a unique implementing unitary preserving J and P (Hiai, Theorems 3.12 and 3.13). Develop these objects before the spatial derivative in V11.
 Prove the
 finite-dimensional density-matrix formulas and the tracial specialization.
-*Needs:* V10.StandardRealSubspaces, V4.Core, V4.PositivePredual, V4.Normality, V0 and V1
+*Needs:* V10.StandardRealSubspaces, V4.Core, V4.PositivePredual, V4.Normality, Layers 0 and 1
 for the bounded modular theorem; V10.ClosedOperators and V10.Affiliation for the comparison
-and natural cone; V6 for the tracial comparison, V2's infinite tensor product and V8's
+and natural cone; Layer 6 for the tracial comparison, Layer 2's infinite tensor product and Layer 8's
 nonsingular crossed products for the examples; Mathlib complex analysis and Fourier
 inversion on ℝ. Rieffel–van Daele, §§4 and 6, and Jones 2015, Lemma 8.2.1 and §§13.1–13.2,
 are the proof sources; Hiai, §§2–3, and Takesaki II, Chapters VI and IX, also supply
@@ -2909,7 +2909,7 @@ cyclic permutation groups. Prove ergodicity by the finite-coordinate tail 0–1 
 for these faithful product measures, and deduce factoriality by V8. Compute the nonsingular group-measure-space
 modular data after choosing a probability measure in the measure class,
 in terms of Radon–Nikodym derivatives.
-*Needs:* V2's incomplete tensor product, V8's nonsingular crossed products and Radon–Nikodym
+*Needs:* Layer 2's incomplete tensor product, Layer 8's nonsingular crossed products and Radon–Nikodym
 unitaries, V10.ModularTheory; Mathlib product measures.
 
 **V10.KMS — strip characterization and finite-dimensional entire extension.**
@@ -3085,7 +3085,7 @@ Keep this arithmetic pair distinct from the type-A Hecke tower.
 modules (the ring structure on `𝕋 ⊤ H ℂ`,
 `HeckeCosetModule.single_mul_single`, `DoubleCoset.multiplicity`, `HeckeAntiInvolution.ofAmbient`,
 `HeckeCosetModule.mul_comm_of_antiInvolution`), V10.ModularTheory and V10.KMS, Mathlib `lp` on
-coset spaces and Smith normal form over ℤ (`Module.Basis.SmithNormalForm`); V1's bicommutant theorem
+coset spaces and Smith normal form over ℤ (`Module.Basis.SmithNormalForm`); Layer 1's bicommutant theorem
 and V4.Normality for the radial restriction.
 
 **V10.AffineHecke — the canonical type-III example.** Use slope-first
@@ -3266,7 +3266,7 @@ through the full multiplicative/moment/GNS comparison above. For
 `σ_t^BC(s_n)=n^(it)s_n`, prove `σ_t^φ=σ_(-t)^BC` in V10.KMS's
 positive-strip convention, using the explicitly declared ρ_BC/λ_BC
 transport. Hecke operators on modular forms remain ModularForms' scope.
-*Needs:* V10.AffineAP, V10.AffineHecke, V10.KMS, V6.FullCornerType, V8's measure-to-type criterion
+*Needs:* V10.AffineAP, V10.AffineHecke, V10.KMS, V6.FullCornerType, Layer 8's measure-to-type criterion
 and crossed products, GlobalNumberFields Layer 4; Mathlib Dirichlet characters and `ZMod` units;
 Bost–Connes Theorem 5, Laca–Raeburn and Neshveyev are the sources (References).
 
@@ -3355,7 +3355,7 @@ The state version is compared with V10; no state-based regularization
 lemma is assumed for an unbounded weight.
 *Needs:* V10.StandardRealSubspaces, V10.ModularTheory and V10.Affiliation,
 V4.Normality's supports and normal functionals,
-V6's tracial weights, Tau Ceti's Stone theorem and Mathlib's Lax–Milgram theorem;
+Layer 6's tracial weights, Tau Ceti's Stone theorem and Mathlib's Lax–Milgram theorem;
 Takesaki II, VI.1, VII.1–VII.2 and Theorem
 VIII.2.6, Rieffel–van Daele, §5, and Hiai, Remark 13.18, are the sources.
 
@@ -3451,7 +3451,7 @@ spatial-derivative additive-form law and its
 orthogonal-support consequence
 `e(dφ′/dΨ)^(it)=(dφ/dΨ)^(it)` by the positive closed-form sum;
 use the faithful implementation to obtain the supported identity.
-*Needs:* V2's central-support/kernel and compressed-commutant theorems, CentralizerCornerRestriction
+*Needs:* Layer 2's central-support/kernel and compressed-commutant theorems, CentralizerCornerRestriction
 above, closed positive forms (built here on V10.ClosedOperators); Hiai, §8 (operator valued
 weights) and §13 (spatial derivatives), are the sources.
 
@@ -3522,8 +3522,8 @@ supply the general-weight GNS construction. In
 additivity law, Proposition 13.16 the support law, Theorem 13.17 the
 implementation theorem, and Remark 13.18 the supported-power and
 supported-cocycle comparison.
-*Needs:* the general-weight standard form and cone uniqueness above, V1's Kaplansky theorem,
-V2's central-support kernel theorem, the spatial derivative above; Hiai, Proposition 3.8, §12,
+*Needs:* the general-weight standard form and cone uniqueness above, Layer 1's Kaplansky theorem,
+Layer 2's central-support kernel theorem, the spatial derivative above; Hiai, Proposition 3.8, §12,
 Propositions 13.6, 13.14, 13.16, Theorem 13.17 and Remark 13.18.
 
 First for two faithful n.s.f. weights φ and ψ, construct the faithful
@@ -3663,8 +3663,8 @@ and amplification returning from the corner. Prove the general
 finite-coordinate extraction and regrouping step of Araki–Woods Lemma7.5;
 binary absorption alone does not suffice for arbitrary matrix products.
 Deduce absorption of R_λ when λ and its powers are in r_∞(M,Ω).
-*Needs:* the cocycles and `Out(M)` above, V10.ModularTheory, V2's incomplete tensor product and
-V8's product automorphisms, V4.Normality; Connes 1973, §3 (the invariants S and T) and §3.6.1,
+*Needs:* the cocycles and `Out(M)` above, V10.ModularTheory, Layer 2's incomplete tensor product and
+Layer 8's product automorphisms, V4.Normality; Connes 1973, §3 (the invariants S and T) and §3.6.1,
 Araki–Woods, Definition 3.2, Lemmas 5.4 and 7.5 and Theorem 7.6, are the sources.
 
 **Checks.**
@@ -3838,7 +3838,7 @@ construct dual actions and prove Takesaki duality
 coefficients and then on arbitrary bounded operators. Include the
 normalized averaging corner for finite abelian G.
 *Needs:* V8.LCHRegularNormalBridge, V8.RegularL2, the harmonic-analysis layer above,
-V4.Normality, V2's spatial tensor product; Hiai, §10, and Takesaki II, Chapter X, are the sources.
+V4.Normality, Layer 2's spatial tensor product; Hiai, §10, and Takesaki II, Chapter X, are the sources.
 
 Prove the dual-weight modular formulas for M⋊_σ^φℝ:
 `σ_t^(φ̂)(π(x))=π(σ_t^φ(x))` and `σ_t^(φ̂)(u_s)=u_s`,
@@ -4007,8 +4007,8 @@ general position on all of H, as `exists_linearIsometryEquiv_withLp_of_generalPo
 a positive contraction b on L with `ker b=ker(1−b)=0` and a unitary `H≃L⊕L` carrying p to
 `diag(1,0)` and q to `[[b,√(b(1−b))],[√(b(1−b)),1−b]]`. The general-position part of an arbitrary
 pair is such a pair on a reducing subspace, so this is the remainder statement above.
-*Needs:* V2's projection lattice, parallelogram law and polar-part membership (PolarDecomposition PD-B24), V2's spatial tensor
-`B⊗̄M₂`, V3's matrix units.
+*Needs:* Layer 2's projection lattice, parallelogram law and polar-part membership (PolarDecomposition PD-B24), Layer 2's spatial tensor
+`B⊗̄M₂`, Layer 3's matrix units.
 
 For a von Neumann algebra M define an operator-norm-bounded sequence (x_n)
 to be predual-centralizing when `‖x_n φ−φx_n‖_(M_*)→0` for every φ∈M_*,
@@ -4020,7 +4020,7 @@ centralizing condition with `‖[x_n,a]‖₂→0` for every a∈M, and equivale
 of the bounded σ-strong* and L² zero-convergence conditions. Use this
 definition also for `R_(0,1)` in V13. See
 [Connes, §II](https://alainconnes.org/wp-content/uploads/automorphismes.pdf).
-*Needs:* V4's predual bimodule actions and strong-star topology, V6's tracial L².
+*Needs:* Layer 4's predual bimodule actions and strong-star topology, Layer 6's tracial L².
 
 **Checks.**
 
@@ -4044,7 +4044,7 @@ existence of a nontrivial bounded central sequence and with the usual finite-set
 approximation formulation (Anantharaman–Popa, Theorem 15.2.3, p. 262, with Remarks 15.2.2,
 p. 262, for the finite-set and sequential forms; Jones, §§16.1–16.2, pp. 113–114). These property Γ equivalences are factor statements;
 they are not asserted for arbitrary tracial algebras.
-*Needs:* V6's tracial L² and bounded-set topology, V5's trace; the ultraproduct below for the
+*Needs:* Layer 6's tracial L² and bounded-set topology, Layer 5's trace; the ultraproduct below for the
 Dixmier equivalence.
 
 - On a II₁ factor the tracial state in `HasPropertyGamma` is the unique one, so the predicate
@@ -4073,8 +4073,8 @@ ordinary central sequences from ultrafilter centrality. Construct noncommuting t
 sequences in R. Use finite-prefix expectations and matrix-unit
 commutation to prove `R_ω′∩R^ω=R`, and deduce the scalar center
 and diffuseness of R_ω, hence its II₁ factoriality.
-*Needs:* V6's tracial L² completeness of the unit ball and hyperfinite tensor model, V5.Dixmier,
-V5's comparison, Mathlib `Ultrafilter` limits.
+*Needs:* Layer 6's tracial L² completeness of the unit ball and hyperfinite tensor model, V5.Dixmier,
+Layer 5's comparison, Mathlib `Ultrafilter` limits.
 
 **Checks.**
 
@@ -4104,7 +4104,7 @@ rank ≥2, of any cardinality (Δ the reduced words ending in a nonzero power of
 α=g, β=h and γ=h⁻¹ for a second generator h: Jones, p. 115), and deduce that its factor lacks Γ,
 `not_hasPropertyGamma_groupVonNeumannAlgebra_freeGroup` (Jones, Theorem 16.3.2, p. 115), and is
 not R. These ultrapower and central-sequence APIs precede V13's automorphism and flow classification; V12.J is a separate Jordan reconstruction submilestone.
-*Needs:* V8's group factors and Fourier coefficients, the central-sequence definitions above,
+*Needs:* Layer 8's group factors and Fourier coefficients, the central-sequence definitions above,
 Mathlib `FreeGroup` reduced words.
 
 ### 12.J Projection logic, normal Jordan maps and reconstruction
@@ -4131,7 +4131,7 @@ to Jordan *-maps, and add equivalence with preservation of arbitrary
 orthogonal projection sums, using V4.PositivePredual and normal-functional
 separation. These inputs have no typeI₂ or charge-extension hypothesis; this
 map API and Enriched do not consume Scalar. No separability or σ-finiteness is imposed on this net-based layer.
-*Needs:* V2's projection lattice, V4.Normality, V4.PositivePredual; Mathlib `SymAlg`, `IsCommJordan`,
+*Needs:* Layer 2's projection lattice, V4.Normality, V4.PositivePredual; Mathlib `SymAlg`, `IsCommJordan`,
 `Invertible`, `OrderIso`.
 
 **Checks.**
@@ -4199,7 +4199,7 @@ dimension n its weight rises by n·C), apply V12.J.Frame and subtract C·Id; spl
 functions into real and imaginary parts. Prove the frame constants and phase/ray compatibility
 in this reduction. This sublayer follows V12.J.Frame, V0–V6 and V4.PositivePredual. This is the
 only generic von Neumann charge-extension owner.
-*Needs:* V12.J.Frame, V0–V6 (matrix units, corners, type decomposition, the II₁ trace),
+*Needs:* V12.J.Frame, Layers 0–6 (matrix units, corners, type decomposition, the II₁ trace),
 V4.PositivePredual; Bunce–Wright, *The Mackey–Gleason problem*, is the source.
 
 **Checks.**
@@ -4351,8 +4351,8 @@ different multiplicative/antimultiplicative behavior on central pieces; it
 need not have one global C₂ grading. Spatial *-implementations in standard
 form consume V11 separately; the Jordan conclusion alone does not assert a
 unitary/antiunitary normalizer in an arbitrary original representation.
-*Needs:* V12.J.Maps, V2's central projections and central support, V5's equivalence and finiteness
-transport, V6's type decomposition.
+*Needs:* V12.J.Maps, Layer 2's central projections and central support, Layer 5's equivalence and finiteness
+transport, Layer 6's type decomposition.
 
 **Checks.**
 
@@ -4424,7 +4424,7 @@ passes to expected subalgebras, corners and type-I amplifications by
 extending and compressing these projections. This layer uses V0–V3, V4.Core and V4.Normality for
 concrete representations, positive functionals and matrix algebras; it
 does not use C*-tensor norms, nuclearity or semidiscreteness.
-*Needs:* V0–V3, V4.Core, V4.Normality; Mathlib `CompletelyPositiveMap`, `CStarMatrix`, matrix
+*Needs:* Layers 0–3, V4.Core, V4.Normality; Mathlib `CompletelyPositiveMap`, `CStarMatrix`, matrix
 positivity and Banach–Alaoglu for point-ultraweak compactness.
 
 **Checks.**
@@ -4480,8 +4480,8 @@ functoriality for inclusions `A₀⊆A`, `B₀⊆B`: `A₀⊗_min B₀⊆A⊗_mi
 behaviour (exactness) is not asserted here. For a von Neumann algebra M⊆B(H) with commutant M′
 this gives the concrete `M⊗_min M′⊆B(H)⊗_min M′⊆B(H⊗̂H)` used below, with the same norm on
 `M⊙M′` whichever of the two completions it is read in.
-*Needs:* V2's completed Hilbert tensors, bounded operator tensor maps and vector-functional
-slice maps; V0's states and GNS; Mathlib's continuous functional calculus and spectral
+*Needs:* Layer 2's completed Hilbert tensors, bounded operator tensor maps and vector-functional
+slice maps; Layer 0's states and GNS; Mathlib's continuous functional calculus and spectral
 permanence for `max σ(a)`; Mathlib's geometric Hahn–Banach separation
 (`geometric_hahn_banach_closed_point` in the weak-star topology of `A*`); BanachSpaceTheory B1's
 weak-star continuity criterion by evaluation (the separating functional is evaluation at an
@@ -4524,8 +4524,8 @@ M contains a self-adjoint unitary `u_n=2e_n−1` with `τ(e_n)=1/2`, and these a
 central in `‖·‖₂`, exactly on `⋃A_n` and by Kaplansky density on M (Jones, §16.2, pp. 113–114,
 for the tensor model). With V12's free-group theorem this shows that `L(F_n)`, n≥2, is not
 hyperfinite.
-*Needs:* V6's tracial L² and hyperfinite model, V5's trace and comparison, V3's matrix units,
-V8's group factors for `L(S_∞)`.
+*Needs:* Layer 6's tracial L² and hyperfinite model, Layer 5's trace and comparison, Layer 3's matrix units,
+Layer 8's group factors for `L(S_∞)`.
 
 **Checks.**
 
@@ -4612,8 +4612,8 @@ Prove their operator-algebra averaging implications: injectivity of
 group algebras and nonsingular crossed products of injective bases. Establish the Rokhlin tower theorem for aperiodic invertible probability-preserving
 maps and use it to construct finite-dimensional approximants for ergodic ℤ crossed products.
 Include polynomial-growth groups as amenable examples.
-*Needs:* V13a, V13b.SpatialNorm, V11's standard form (`M′≃Mᵒᵖ`), V4's predual and the weak
-topology `σ(M_*,M)`, V6's L² (Powers–Størmer), AmenableGroups Layers 5–7, V8's crossed products,
+*Needs:* V13a, V13b.SpatialNorm, Layer 11's standard form (`M′≃Mᵒᵖ`), Layer 4's predual and the weak
+topology `σ(M_*,M)`, Layer 6's L² (Powers–Størmer), Layer 8's crossed products, AmenableGroups Layers 5–7,
 Mathlib's trace norm on `M_n(ℂ)_*`; the sources named at the criterion.
 
 **Checks.**
@@ -4663,7 +4663,7 @@ an actual finite-dimensional subfactor of M. Prove the local-to-nested
 criterion by approximate matrix-unit conjugacy and a summable error
 schedule, obtaining an increasing dense sequence of actual matrix
 subalgebras of M.
-*Needs:* V12's tracial ultrapower, V5.Dixmier's averaging in relative commutants, V2's polar
+*Needs:* Layer 12's tracial ultrapower, V5.Dixmier's averaging in relative commutants, Layer 2's polar
 decomposition, the CP factorizations above; Haagerup 1985, Theorem 2.2, Lemmas 3.1–3.4,
 Proposition 3.5, Theorem 4.2, Proposition 5.2 and Theorem 5.3; Anantharaman–Popa, §11.1.
 
@@ -4675,7 +4675,7 @@ factor to approximate the prescribed operators in
 `‖x‖_φ#=sqrt(φ(x*x+xx*)/2)`. Prove the Elliott–Woods local-to-nested
 matrix criterion, with state seminorms and exact containment correction.
 This argument includes properly infinite algebras with center.
-*Needs:* V5's properly infinite isometries, V1's Kaplansky theorem, V4's normal states and their
+*Needs:* Layer 5's properly infinite isometries, Layer 1's Kaplansky theorem, Layer 4's normal states and their
 seminorms; Haagerup 1985, §2.
 
 Handle separable finite nonfactor algebras by Takesaki III XVI.1.9's
@@ -4694,7 +4694,7 @@ Prove the finite-algebra injective/hyperfinite equivalence with its
 separable-predual hypothesis. Type-III classification is not an input
 to any of these approximation arguments.
 *Needs:* the finite trace criterion and the properly infinite theorem above, V4.0.Decomposition,
-V5's measurable trivialization, V6's type decomposition; Takesaki III, XVI.1.9.
+Layer 5's measurable trivialization, Layer 6's type decomposition; Takesaki III, XVI.1.9.
 
 Establish the general injectivity/semidiscreteness theorem before using
 factor classification. Use the injectivity permanence proved above. Prove semidiscreteness passes from
@@ -4717,7 +4717,7 @@ the complementary unit with a normal state when making the approximants
 unital. Conversely obtain an expectation from the semidiscrete CP nets
 by extension and point-ultraweak compactness. No sequential approximation
 or factor classification is assumed in this general equivalence.
-*Needs:* V13a's permanence, V13b.SpatialNorm's criterion, V11's continuous decomposition and
+*Needs:* V13a's permanence, V13b.SpatialNorm's criterion, Layer 11's continuous decomposition and
 Takesaki duality, V7.Index's trace-preserving expectation, AmenableGroups Layer 6 (ℝ with the
 discrete topology is amenable), V4.Normality's supports; Runde, 6.4.14 and 6.4.24–6.4.25, and
 Takesaki III, XV.3.
@@ -4726,7 +4726,7 @@ Using V11's general standard form and J-conjugation, prove that M is
 injective iff its commutant is injective in any faithful normal
 representation. Supply invariance under normal spatial isomorphisms,
 type-I amplification and full corners when changing representations.
-*Needs:* V11's standard form and `J`; V13a's injectivity permanence.
+*Needs:* Layer 11's standard form and `J`; V13a's injectivity permanence.
 
 Now combine the general injectivity/semidiscreteness equivalence with
 the classification-independent finite and properly infinite approximation
@@ -4767,8 +4767,8 @@ matrix coefficients by the mean; prove measurability, boundedness,
 range, positivity, idempotence and norm one, then compose with a
 projection onto the decomposable type-I algebra. No measurable
 quotient space of nonsmooth classes is assumed.
-*Needs:* V11's measured equivalence relations, Cartan expectation and Radon–Nikodym cocycles,
-V13a's Tomiyama theorem, V4's predual separation; Connes–Feldman–Weiss, Definitions 5–6 and
+*Needs:* Layer 11's measured equivalence relations, Cartan expectation and Radon–Nikodym cocycles,
+V13a's Tomiyama theorem, Layer 4's predual separation; Connes–Feldman–Weiss, Definitions 5–6 and
 Proposition 7.
 
 Prove Connes–Feldman–Weiss hyperfiniteness without an ergodicity
@@ -4784,7 +4784,7 @@ Prove the reverse implication by finite-class averaging and compactness.
 Consume V11's single-transformation comparison. These are measured
 principal-relation theorems, with the untwisted operator-algebra
 comparison just stated.
-*Needs:* the amenability definition above, V11's single-transformation comparison and hyperfinite
+*Needs:* the amenability definition above, Layer 11's single-transformation comparison and hyperfinite
 relations; Connes–Feldman–Weiss, Lemmas 8–9 and Theorem 10; Anantharaman–Popa, §12.5,
 pp. 208–212, for the probability-preserving case.
 
@@ -4813,7 +4813,7 @@ uniqueness by ordinary bicentralizer triviality and the product-state criterion 
 (Haagerup 2016, Theorems 1.1–1.2, p. 2). Construct all models and prove
 classification exhaustive. Develop these prerequisites before applying
 the classification assertions.
-*Needs:* every preceding item of this layer and V11's discrete and continuous decompositions.
+*Needs:* every preceding item of this layer and Layer 11's discrete and continuous decompositions.
 
 
 - Define approximate innerness by pointwise predual-norm closure of inner
@@ -4844,10 +4844,10 @@ the classification assertions.
   conjugacy. Supply the central sequence/stability and successive
   finite-corner intertwining used in Takesaki XVII.3.12 and the
   Connes–Takesaki stability upgrade.
-  *Needs:* V12's central sequences and ultrapower `R_ω`, V4.0.Decomposition's Polish structures,
-  V11's trace-scaling automorphisms; Connes 1975 (outer conjugacy), Connes, *Periodic
+  *Needs:* Layer 12's central sequences and ultrapower `R_ω`, V4.0.Decomposition's Polish structures,
+  Layer 11's trace-scaling automorphisms; Connes 1975 (outer conjugacy), Connes, *Periodic
   automorphisms*, Theorems 5.1 and 6.2, and Takesaki III, XVII.3.12.
-- For III₀, use the already proved AFD equivalence and V11's continuous
+- For III₀, use the already proved AFD equivalence and Layer 11's continuous
   decompositions. Identify the semifinite core as `Z(core)⊗̄R_(0,1)`.
   Disintegrate its dual flow into measurable automorphism cocycles
   on R_(0,1), and compute their trace modules from global trace scaling
@@ -4862,8 +4862,8 @@ the classification assertions.
 for these strongly continuous ℝ-actions, after changing null-set
 representatives, and apply it to the Borel corrections. Prove the resulting cocycle-conjugate core actions have
   isomorphic crossed products, giving the forward classification.
-  The converse is V11's functorial flow transport.
-  Consume V11's measurable cross-sections, nonsingular suspensions
+  The converse is Layer 11's functorial flow transport.
+  Consume Layer 11's measurable cross-sections, nonsingular suspensions
   and free odometer/skew-product realization of properly ergodic flows.
   Prove these relation models AF by their finite-subgroupoid exhaustion. Prove Krieger's orbit-equivalence theorem for these ergodic
   AF groupoids through full-group closure and modulus cohomology,
@@ -4872,7 +4872,7 @@ representatives, and apply it to the Borel corrections. Prove the resulting cocy
   build a faithful lacunary weight of infinite multiplicity from a
   lacunary flow cross-section, its semifinite centralizer and discrete
   ℤ-decomposition, retaining its nonconstant central trace cocycle.
-  *Needs:* the AFD equivalence above, V11's continuous decomposition, flows, cross-sections and
+  *Needs:* the AFD equivalence above, Layer 11's continuous decomposition, flows, cross-sections and
   odometer realization, the Rokhlin tower of this layer; Takesaki III, XIII.3.26, 3.29, 3.34 and
   XVIII.2.1–2.7.
 - For a faithful normal state φ define the asymptotic centralizer as uniformly bounded
@@ -4893,7 +4893,7 @@ representatives, and apply it to the Borel corrections. Prove the resulting cocy
   asymptotic-centralizer comparison; the subalgebras themselves are transported by the state-comparison
   maps rather than identified literally. Prove Haagerup's theorem
   B(M,φ)=ℂ1 for injective III₁ factors with separable predual.
-  Consume V11's dominant weights. For type III₁ their centralizers
+  Consume Layer 11's dominant weights. For type III₁ their centralizers
   are II∞ with scalar relative commutant;
   identify the injective centralizer with R_(0,1), and average over its
   increasing compact matrix-unitary groups. Develop modular spectral-
@@ -4966,8 +4966,8 @@ representatives, and apply it to the Borel corrections. Prove the resulting cocy
   the converse by finite-head expectations. Consume V11's ITPFI
   III₁ uniqueness and the concrete R_∞ model constructed there.
   The product approximants and ITPFI uniqueness give M≃R_∞.
-  *Needs:* V11's dominant weights, ITPFI uniqueness and the `R_∞` model, V4's predual norms,
-  V12's ultraproducts (the Hilbert-space version is built here), V2's incomplete tensor product;
+  *Needs:* Layer 11's dominant weights, ITPFI uniqueness and the `R_∞` model, Layer 4's predual norms,
+  Layer 12's ultraproducts (the Hilbert-space version is built here), Layer 2's incomplete tensor product;
   Haagerup 1987, §§1–2, Haagerup 2016, Theorems 1.1–1.2, 2.8, 3.1, 4.2, 5.1 and Lemmas 5.4–5.6,
   Connes–Størmer 1978, Connes–Woods 1985, §7, and Haagerup 1989, §2.
 
@@ -4995,7 +4995,7 @@ representatives, and apply it to the Borel corrections. Prove the resulting cocy
 
 ### Dependencies
 
-- Layers 0–8, 11 and 12, with V2's completed Hilbert tensors and bounded operator tensor maps for
+- Layers 0–8, 11 and 12, with Layer 2's completed Hilbert tensors and bounded operator tensor maps for
   V13b.SpatialNorm.
 - AmenableGroups Layers 5–7.
 

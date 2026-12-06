@@ -830,15 +830,12 @@ kernel of `p` is central (`TauCeti.UniversalCover.ker_projHom_le_center`) and di
 of `G` are the continuous homomorphisms out of `G̃` that kill `ker p`
 (`TauCeti.UniversalCover.homEquivKerProjHom`, with its Lie-map form
 `TauCeti.UniversalCover.lieMap_homEquivKerProjHom_symm`). This construction is independent of Lie's
-third theorem and is the input Layer 4 draws on. Prove the refinement of §4.3 to connected sources:
-for connected `G`, a Lie-algebra homomorphism `f : 𝔤 → 𝔤'` is `lieMap φ` for a smooth `φ : G →* G'`
-if and only if the homomorphism `G̃ → G'` integrating `f ∘ lieMap p` (§4.3) is trivial on `ker p`,
-and then `φ` is unique.
-*Needs:* §4.3 for the refinement to connected sources; Tau Ceti as named.
+third theorem and of all of Layer 4, and is the input Layer 4 draws on; the refinement of §4.3 to
+connected sources that it makes possible is §5.5.
+*Needs:* Tau Ceti as named.
 
 **Checks.**
-- `G = Circle`: `G̃ = ℝ`, `ker p = 2πℤ ≅ π₁(S¹) = ℤ`, and the homomorphism `x ↦ cx` of Lie algebras
-  descends to `Circle → Circle` exactly for integer `c`, as in §4.3.
+- `G = Circle`: `G̃ = ℝ` and `ker p = 2πℤ ≅ π₁(S¹) = ℤ`.
 - `G = SO(3)`: `G̃ = SU(2)` and `ker p = {±1}`, central of order two.
 
 ### 5.2 Centres, adjoint quotients and marked global forms
@@ -955,6 +952,18 @@ possibly infinite-dimensional scope and the Casimir comparison.
 - On `G = ℝ`, with `X = d/dx`, the element `X²` acts on `C^∞(ℝ)` by `d²/dx² ≠ 0`, but by `0` on the
   polynomials of degree at most one: faithfulness needs the action on all smooth functions, not on
   a finite-dimensional space of them.
+
+### 5.5 Integration on connected sources
+
+Prove the refinement of §4.3 to connected sources: for connected `G` with universal cover
+`p : G̃ →* G` (§5.1), a Lie-algebra homomorphism `f : 𝔤 → 𝔤'` is `lieMap φ` for a smooth
+`φ : G →* G'` if and only if the homomorphism `G̃ → G'` integrating `f ∘ lieMap p` (§4.3) is trivial
+on `ker p`, and then `φ` is unique.
+*Needs:* §4.3; §5.1.
+
+**Checks.**
+- `G = Circle`, `G̃ = ℝ`, `ker p = 2πℤ`: the homomorphism `x ↦ cx` of Lie algebras descends to
+  `Circle → Circle` exactly for integer `c`, as in §4.3.
 
 ### Examples
 
@@ -1494,7 +1503,7 @@ representatives, conjugation and multiplication cocycle. Identify `P` with `G_�
 universal property and prove naturality under faithful representations. This compact case uses no
 general theorem of Layer 9.
 (Bump, Parts I–III.)
-*Needs:* §§2.3, 4.1, 5.1, 7.3; CompactGroups §§1.2, 5.2; CotangentLagrangian C2.0; Tau Ceti as named.
+*Needs:* §§2.3, 4.1, 5.1, 7.3; CompactGroups §§1.2, 5.2; CotangentLagrangian §2.0; Tau Ceti as named.
 
 **Checks.**
 - `G = Circle`, `ρ` the identity character on `V = ℂ`: `K = U(1)`, `P = U(1) · exp(i · iℝ) = U(1) · ℝ_{>0} = ℂˣ`,
@@ -2006,7 +2015,7 @@ those results. The compact semisimple finite-centre branch is a separate applica
 integrated positive Cartan involution and its adjoint model, with its own finite-cover hypotheses. A
 circle with inversion and compact fixed group `{±1}` is not such compatible central data.
 (Knapp, Ch. VI, §3.)
-*Needs:* §9.1; CotangentLagrangian C2.0–C2.1 for the matrix applications; Tau Ceti as named.
+*Needs:* §9.1; CotangentLagrangian §2.0 and C2.1 for the matrix applications; Tau Ceti as named.
 
 **Checks** for the Cartan datum (`FiniteCartanMatrixModel`, `CartanInvolution`).
 - `G = H = GL_n(ℝ)`, `π = id`, `θ` the transpose-inverse: `K = O(n)`, `𝔭` the symmetric matrices, and
@@ -2209,7 +2218,7 @@ and 7), GeometricQuantization (Layers 6, 7 and 8), GeneralizedCohomology (Layer 
 This roadmap owns the targets of the layers above: the derivative of the exponential map (§1.4); the
 Lie algebra of an arbitrary subgroup (§2.1), the transport of the matrix groups to Mathlib's names and
 the simple connectedness of `SU(2)` (§§2.3–2.4); the Baker–Campbell–Hausdorff series (§3.3); the
-integration theorems (§§4.1–4.4, 5.1); centres, adjoint groups and connected integrations (§5.2); the
+integration theorems (§§4.1–4.4, 5.1, 5.5); centres, adjoint groups and connected integrations (§5.2); the
 nilpotent BCH groups (§5.3); central characters (§5.4); the compact invariant metric (§5A.1); the
 equivalence of tori with their exponential lattices and the maximal-torus theorems, the compact
 root system, the rank-one representatives, the Weyl group comparison and the Weyl integration
