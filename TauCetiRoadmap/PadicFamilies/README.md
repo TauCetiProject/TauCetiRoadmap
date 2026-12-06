@@ -30,6 +30,17 @@ For odd `p`, put `Γ_w = 1 + pℤ_p` and `Λ_w = 𝒪[[Γ_w]]`. Choosing `γ_w =
 
 The cyclotomic variable is independent of the weight variable. Write `[z]_cyc` for the group element in `𝒪[[ℤ_p^×]]` and `D_ℓ` for the Hecke diamond in a family coefficient algebra. These are different elements even when both are denoted by angle brackets in a source. With right coefficient actions, transposed differentiation has its determinant twist, and an application of `Θ^{k+1}` shifts the `U_p`-slope by `k + 1`. A fixed-radius Banach dual, its completed scalar extension and the full continuous dual over the scalar-extended function algebra are distinguished.
 
+The notation X₁(Np^r), Y₁(Np^r), J₁(Np^r) in §§1.1, 1.3 and 4.1–4.2
+refers to the point model, its compactification and its Pic⁰. Use the point
+forgetful transitions (E,P)↦(E,pP) and the source adjoint cohomological
+Hecke action of IntegralIwasawaTheory §9.0. The covariant ordinary Tate
+quotient in §4.2 uses the corresponding adjoint operator U_p. This fixes
+the étale realization before the dual and universal-character comparison
+to Ochiai’s representation. Section 0.1’s multiplicative Igusa tower has its
+own canonical Tate marking. Compare finite levels by the specified W_N
+and operator adjoints; W_N takes point forgetful maps to quotient-by-α(μ_p)
+maps, so retain those transition maps in every family comparison.
+
 The homology tower uses trace maps. A family period is a coordinate map `θ^± : M^± ≅ 𝕋`; its inverse at 1 is the chosen basis. Thus `θ′ = uθ` multiplies the scalar measure by `u`, while its inverse basis is multiplied by `u⁻¹`. The saturated cohomological eigensymbol line is dual to a homology eigenquotient only after an integral pairing and control theorem, with the coefficient lattice specified. Rational Eichler–Shimura alone gives no assertion about an integral unit ratio.
 
 A refinement `f_β` has **critical slope** when `v_p(β) = k + 1` for weight `k + 2`. Criticality concerns failure of the classical specialisation on its eigenspace, and `θ`-criticality concerns the image of `Θ^{k+1}`. They are distinct definitions. Local assertions at a decent point refer to the local Hecke algebra and its actual ramification index, not to an arbitrary rank-one sheaf generator. In Galois applications, the EPW Hecke normalisation and Ochiai's cohomological normalisation are related only by the explicit dual, Tate, Teichmüller and universal-character comparison in Layer 4. Frobenius conventions are pinned there before Euler factors or local ordinary characters are compared.
@@ -602,6 +613,8 @@ The `q`-expansion principle is stated with `A`-flat cokernel, not only injectivi
 See [Hida](#hida), §1, (1.6)–(1.9), pp. 238–239 (Numdam PDF pages 9–10; printed page = PDF page + 229); [Hida](#hida), §1, (1.8a–c), p. 239 (Numdam PDF page 10; printed page = PDF page + 229).
 
 This uses `ModularCurvesPartII`, §§3.1–3.5 and 5.17; `ModularCurvesPartII`, §§3.6–3.7 and 4.1–4.4; `ModularCurvesPartII`, §§7.1–7.6.
+
+*Needs for §0.1:* ModularCurves §5.1a; ModularCurvesPartII §§3.8–3.9, 5.17.
 
 ### 0.2 `p`-adic modular forms are limits of classical forms (Katz)
 

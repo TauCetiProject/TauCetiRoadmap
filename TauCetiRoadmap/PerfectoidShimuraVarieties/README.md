@@ -20,8 +20,10 @@ Layer 0 fixes finite towers, right actions, central kernels and infinite diamond
 
 `Suggested.lean` contains no headline theorem signatures at the pins. The Siegel, Hodge-type and pre-abelian representability theorems, Hilbert tower comparisons, and toroidal and abelian-type period-map theorems require Shimura models and towers, perfectoid spaces, diamonds, geometric Hodge–Tate filtrations and coefficient torsors. These objects are absent from the pinned libraries. Tau Ceti's adic spaces and Mathlib's module-valued Grassmannians and period rings supply foundations for their construction.
 
-For the generic level maps T_f, the parameter f is the endomorphism
-precomposed with a level trivialization. In the GL₂ realization of §5.1,
+For the Siegel GSp level maps written T_f in the precomposition convention,
+the parameter f is the tautological lattice endomorphism precomposed with
+a level trivialization. Layer 0’s abstract T_γ remains the canonical
+Shimura right translation [x,a]↦[x,aγ]. In the GL₂ realization of §5.1,
 the group-labelled right translation R_u equals T_(ρ(u)), with
 ρ(u)=det(u)u⁻ᵗ. Source formulas in the parameter f and canonical group labels
 u are distinguished throughout; the standard torsion frame is (τ/N,1/N)ᵗ.
@@ -1513,7 +1515,7 @@ Use the standard α coordinates F=(α(e₁),α(e₂))ᵗ throughout this compari
 The generic T_f of Layer 0 is precomposition by f; for this GL₂ realization
 canonical R_u=T_(ρ(u)). Thus BHW's source action α↦α∘γ^∨ is R_(γᵗ),
 and T_(γ^∨) denotes the generic level-map parameter, not right translation
-by that same matrix label. Apply this distinction in §§3.6, 5.3–5.4 and 5.11.
+by that same matrix label. Sections 3.6, 5.3–5.4 and 5.11 use this dictionary.
 
 
 For `(GL_2, ℍ^±)`, a tame level `K^p` prime to `p` that is the adelic form of one of Heuer's rigidifying tame levels `Γ(N) ⊆ Γ^p ⊆ GL_2(ℤ/N)`, namely `K^p = K(N)^p` with `N ≥ 3` or `K^p = K₁(N)^p` with `N ≥ 4` (`Γ₁(3)` is not rigidifying: `(−2 1; −3 1) ∈ Γ₁(3)` has order 3), and `K_p = K(pᵐ)`. For `K^p = K(N)^p` the Layer 0 tower over `C` is identified with the analytified full-level modular curves of ShimuraVarieties §8.10 (moduli of `(E, P, Q)` with an ordered full `Npᵐ`-basis), compatibly with level maps and Hecke correspondences (ShimuraVarieties §8.21); for `K₁(N)^p` it is the quotient of the `K(N)^p`-tower by the finite group `K₁(N)^p/K(N)^p` (HodgeTateAndCanonicalSubgroups §2.2). The infinite-level diamond `S^{*◇}_{K^p,∞}` is represented by `𝒳*_{Γ(p^∞)} ×_{Spa ℚ_p} Spa C`, where `𝒳*_{Γ(p^∞)}` is Scholze's perfectoid modular curve over `ℚ_p^cycl` (Layer 1 with `g = 1`), on which the Weil-pairing root is the fixed compatible system (§1.2); after fixing `ℚ_p^cycl → C` this is `ℤ_p^× × (𝒳*_{Γ(p^∞)} ⊗̂_{ℚ_p^cycl} C)`, which is also the `GL_2`-space of Heuer and BHW (moduli of `(E, μ, α)` with `α` unrestricted) taken over `C`, and `𝒳*_{Γ(p^∞)} ⊗̂_{ℚ_p^cycl} C` alone is the part over one compatible system `ζ` of p-power roots of unity. The `(R, R⁺)`-points of `S^◇_{K^p,∞}` for perfectoid `(R, R⁺)` over `(C, O_C)` are triples (`E`, tame level, `α: ℤ_p² ≅ T_pE`), with no condition on the Weil pairing of `α`. Under this identification the right translation by u∈GL₂(ℤ_p) is α↦α∘ρ(u), with ρ(u)=det(u)u⁻ᵗ; BHW's left action γ·α=α∘γ^∨ is therefore canonical right translation by γᵗ, since ρ(γᵗ)=γ^∨. Components: for `K^p = K(N)^p, π₀` of the infinite-level tower is `lim_m (ℤ/Npᵐ)^× = (ℤ/N)^× × ℤ_p^×`, identified through the Weil pairing with compatible systems of primitive `Npᵐ-th` roots of unity (ShimuraVarieties §8.11) (for `K₁(N)^p` it is `ℤ_p^×`); the fibre over a fixed compatible system `ζ` is the fixed-pairing tower of ShimuraVarieties §8.12 (connected at each level), its deck group over level `K(p)` is the image of `SL_2`-type congruence subgroups, and `GL_2(ℤ_p)` acts on `π₀` through `det`. For `K^p = K(N)^p` the tower is a `GL_2(ℤ_p)`-torsor over the level-`K^pGL_2(ℤ_p)` curve, because `K^pGL_2(ℤ_p)` is neat and `Z(ℚ) ∩ K^pGL_2(ℤ_p) = {1}` (Layer 0 §0.3).
@@ -1597,7 +1599,8 @@ The API retains the three specified towers (geometric, intermediate and arithmet
 - For `F = ℚ` the three towers and `β₁, β₂` are identities between copies of the modular tower.
 - Take `F = ℚ(√5), p = 3` (inert), `n = 1` and tame `μ_N` level with `N ≥ 4` prime to 3, in a fixed polarization component. The Weil-pairing component label of `β₁` lies in `(ℤ/3)^×` inside `(𝒪_F/3)^× ≅ 𝔽₉^×`: its image has order 2 and the target has order 8, so `β₁` misses pairing components. At `n = 0` the residue-unit obstruction is trivial; `[F : ℚ] = 2` alone does not ensure nonsurjectivity at every level.
 - For `γ = diag(u, 1), γ^∨ = diag(1, u)`, so the level action of `γ` multiplies the second basis vector by `u`.
-- The level action of `γ` equals the Layer 0 right translation `T_{γ^∨}` under `α ↔ λ⁻¹ ∘ (α ⊗ id)` (BHW Remark 5.5).
+- The source Hilbert level action of `γ` equals Siegel tautological
+  precomposition by `γ^∨`; compare its Shimura group label through §5.1’s ρ, under `α ↔ λ⁻¹ ∘ (α ⊗ id)` (BHW Remark 5.5).
 
 *Needs:* §0.6; §2.2; §2.5; §4.5; HilbertModularVarietiesAndShimuraCurves H4; HilbertModularVarietiesAndShimuraCurves H3; HodgeTateAndCanonicalSubgroups §§2.3, 2.2; ShimuraData §§5.3, 5.4.
 
@@ -1771,7 +1774,7 @@ Over `F=ℚ`, the Hilbert groups are `GL₂` and all three towers reduce to thei
 
 ### Dependencies
 
-The exact local prerequisites and supplier sections are the *Needs:* ModularCurves §5.1a; AbelianSchemesAndArithmeticModuli A3.7; clauses above.
+The exact local prerequisites and supplier sections are the *Needs:* clauses above.
 
 ## Layer 6: general period maps and abelian descent
 

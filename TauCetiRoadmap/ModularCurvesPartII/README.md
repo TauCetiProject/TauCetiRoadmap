@@ -34,8 +34,9 @@ The point projection retains Q, the cyclic projection retains `⟨Q⟩`, and the
 multiplicative projection inverts `⟨Q⟩→μ_N`, `R↦e_N(P,R)`, giving
 `α(e_N(P,Q))=Q`. Their right stabilizers are respectively `a=1,c=0`, `c=0`
 and `c=0,d=1`, defining `K₁^{pt}`, `K₀` and conventional `K₁`.
-Use these same actions and projections in ModularCurves Convention 5 and its
-existing full-level API; no second frame or separate forgetful comparison is inserted.
+ModularCurves Convention 5 uses these same actions and projections. Refactor
+the existing full-level action API to this convention before exporting these
+comparisons, updating its in-repository consumers together.
 
 
 **Point and multiplicative levels.** In compact-level notation use
@@ -2474,26 +2475,22 @@ an unlabelled identification with the point curve. In the μ_p-kernel branch,
 φ(t)=t^p gives marking ζ↦ζ^p and differential p dt/t; the other p branches
 have unchanged marking and give the trace in q^(1/p). With the 1/p normalization
 these are p^(k−1)⟨p⟩_μ f(q^p) and the coefficient extraction Σ a_(pn)q^n.
-The lower Albanese action of this correspondence is denoted (T_p^μ)_*;
-§13.2's cotangent comparison identifies it with this classical weight-two operator.
-
-The rational quotient-isogeny W_N of ModularCurves §5.1a extends uniquely to
-X₁(N)≅X_μ(N) over ℤ[1/N], using generalized quotient/contraction and normality.
-For a p-isogeny f:E→E₁, functoriality gives
-`e_N(fR,fT)=e_N(R,T)^p`. Its induced quotient isogeny f_N between the
-W_N curves satisfies `α₁=f_N∘α∘[p⁻¹]`. Therefore the W_N-transported
-point correspondence has the scaled marking f_N∘α∘[p⁻¹], and prove
+For a∈(ℤ/N)× define I_a^μ(E,α)=(E,α∘[a]). The rational map W_N of
+ModularCurves §5.1a extends to X₁(N)≅X_μ(N) over ℤ[1/N] by generalized
+quotient/contraction and normality. For a p-isogeny f, the pairing identity
+e_N(fR,fT)=e_N(R,T)^p shows that the induced quotient isogeny f_N has
+α₁=f_N∘α∘[p⁻¹]. Prove the equality of isogeny correspondences
 
 ```text
-W_N (T_p^1)_* W_N⁻¹ = ⟨p⁻¹⟩_(μ,*) (T_p^μ)_*.
+W_N ∘ T_p^1 = I_(p⁻¹)^μ ∘ T_p^μ ∘ W_N.
 ```
 
-Here (T_p^1)_* is the point-model lower operator of §13.2. This identity
-compares two specified isogeny correspondences; it does not redefine the
-arithmetic operator or alter the full-level frame.
+The point correspondence thus has scaled target marking f_N∘α∘[p⁻¹].
+Section 13.2 constructs the induced Jacobian operators; §17.2 states their
+transport and Frobenius relations.
 
-These targets use ModularCurves §§2.5 and 5.1a, §§3.14, 5.17 and 9.2 here,
-and ModularForms §§8.0 and 10D for the Tate coefficient normalization.
+*Additional inputs:* ModularCurves §§2.5, 5.1a; §§3.14, 5.17 here;
+ModularForms §§8.0, 10D for Tate coefficient normalization.
 
 ### 9.2 Diamond operators
 
@@ -4569,6 +4566,7 @@ For a finite commutative `ℓ`-group `Δ` over a commutative local ring O with `
 - **A2**: Scheme representability of abelian algebraic spaces (A2.1, `raynaudRepresentability`), dual abelian schemes and the Poincaré bundle (A2.2) and polarizations (A2.5). Section 13.1 uses JacobianChallengePartII §§1.2–1.4's canonical relative Jacobian polarization and proves the norm/pullback transpose identity; the underlying line-bundle norm is SchemeAndStackFoundations §3.5.
 - **A3**: Polarized Weil pairings (A3.7).
 - **A4**: The integral `ℓ`-adic Tate module (A4.1): actual `ℓ`-power torsion, its inverse limit of rank 2g and its Weil pairing. In characteristic p the weight-two special-fibre calculation uses Frobenius and Verschiebung from MC7E and the connected–étale structure of A4 over a perfect field. The curve-Picard Kummer comparison `T_ℓPic⁰≅H¹_et(−,ℤ_ℓ(1))` is §13.5's `jacobianTateModule_kummer`.
+- **A5.2**: Riemann-form positivity and its elliptic specialization for the canonical genus-one datum in §3.8.
 - **A5**: Lattice uniformization of complex abelian varieties (A5.1, `AbelianLattice`), specialized to dimension one in §1.2; analytic families of complex tori and the algebraic comparison (A5.6), whose locally constant polarization type holds for one-dimensional families with their standard principal polarization; and the Siegel universal family (A5.8, `SiegelFamily`), whose genus-one case carries the marking of §3.13.
 - **A6**: Faithfulness on Tate modules (A6.2), Poincaré complete reducibility (A6.5), finite freeness of Hom (A6.7, `homFreeFinite`) and relative Hom with normal-base extension (A6.25, `relativeHom`). A6.5 enters the Tate-module comparisons of §16.3 and §16.5 and the oldform isogeny of §16.6; the abelian-subvariety quotient itself is CyclotomicClassGroupsAndStickelberger §4.3's.
 

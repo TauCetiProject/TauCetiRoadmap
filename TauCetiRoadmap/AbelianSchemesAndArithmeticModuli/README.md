@@ -1113,7 +1113,7 @@ e_n^A(P,j_E(Q)) = e_n^E(P,Q)⁻¹.
 Prove these as group-scheme pairing identities, with arbitrary base change.
 On E[n]×Pic⁰(E)[n], e_n^A is the inverse of ModularCurves §2.5's
 Cartier–Nishi pairing, which uses τ_P^*g/g and the Picard identification j_E.
-Thus the two polarizations and both evaluation formulas are individually specified.
+Thus the two Picard maps j_E and λ_E^can and both evaluation formulas are specified.
 Compare with TauCeti.Isogeny.weilPairing over separably closed fields with n
 invertible. Keep usual evaluation biduality and verify inverse-under-factor-exchange
 for this defined pairing. The exchange law is Conrad, Polarizations §3, p.8;
@@ -1251,6 +1251,7 @@ attached to λ; its elliptic specialization is e_n^E(P,Q), with the same argumen
 - For a principal polarization of a supersingular elliptic curve in characteristic `2`,
   `E[2]` is connected of rank `4`; a local representative supplies the central extension witness,
   and a check on geometric points alone cannot supply it.
+
 ### A3.8 Full level structures
 
 Define FullLevel A N for an abelian scheme `A/S` of relative dimension `g` and `N ≥ 1` invertible
@@ -2308,7 +2309,19 @@ ComplexComparisonPartII C−1.1–C−1.3, C1.9 (`properSchemeGagaPushforward`),
 C3.3, C5.1 (`properDeRhamBetti`), C5.2 (`relativeBettiLocalSystem`, `GaussManin`,
 `relativeDeRhamBetti`).
 
-**Torsion-pairing comparison.** For the polarization λ represented by the Riemann
+
+
+**Checks.**
+
+- `E × (ℤ/2)` over a point is proper and smooth, and admits an ample pullback line bundle,
+  but its disconnected fibre excludes it: the exponential misses the second component.
+- Constant periods on a manifold give the product family `T × (V/Λ)` with its zero section.
+- Integral changes of lattice basis give the same quotient family and satisfy the gluing cocycle;
+  a period matrix with deficient real rank gives no compact fibre.
+
+### A5.6a Torsion-pairing comparison
+
+For the polarization λ represented by the Riemann
 form E of A5.2 on `V/Λ`, prove, for `x,y∈Λ` and `n≥1`,
 
 ```text
@@ -2316,13 +2329,11 @@ e_{λ,n}(x/n,y/n) = exp(2πi E(x,y)/n).
 ```
 
 This uses the existing pairing of A3.5–A3.7 and the polarized analytic–algebraic
-comparison of A5; it is a comparison target, not an alternative definition of e.
+comparison of A5.
 On `ℤ+τℤ`, E has `E(τ,1)=1`, so the standard frame `(τ/n,1/n)` has value ζ_n.
 In PEL notation `φ=2πi ψ` and `E=−ψ`, the formula is `exp(−φ(x,y)/n)`.
-Export this sign and its integral and rational Tate-module versions for PELModuli;
-its level-reference pairing must use the same sign. This target also uses A3.7
-and the polarization comparison in A5's equivalence theorem; none of A3.5–A3.7
-depends on this analytic comparison.
+Export the formula and its integral and rational Tate-module versions for
+PELModuli. Prove it from A3.7 and A5’s polarized analytic–algebraic equivalence.
 
 **Check.** On E_τ=ℂ/(ℤ+τℤ), Im τ>0,
 e_(λ_E^can,3)(τ/3,1/3)=e_3^E(τ/3,1/3)=exp(2πi/3).
@@ -2333,14 +2344,6 @@ Appell–Humbert factors of automorphy in A5.3, gives the displayed exponential;
 Conrad, Polarizations §3, p.8, distinguishes evaluation orders. In genus one
 this agrees with ModularForms §10D's direct theta-product calculation.
 
-
-**Checks.**
-
-- `E × (ℤ/2)` over a point is proper and smooth, and admits an ample pullback line bundle,
-  but its disconnected fibre excludes it: the exponential misses the second component.
-- Constant periods on a manifold give the product family `T × (V/Λ)` with its zero section.
-- Integral changes of lattice basis give the same quotient family and satisfy the gluing cocycle;
-  a period matrix with deficient real rank gives no compact fibre.
 
 ### A5.7 Degree-one realization conventions
 

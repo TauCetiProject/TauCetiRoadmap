@@ -380,6 +380,12 @@ this localization equivalence (Rhodes–Shemanske, 12 June 1998 manuscript, §3.
 
 The comparison API includes:
 
+- The elliptic-function-field isomorphism and its valuation compatibility.
+- The algebraic isogeny for every finite-index lattice inclusion, its kernel,
+  quotient property and dual.
+- The full Tate-frame calibration e_N(q^(1/N),ζ_N)=ζ_N and the marked W_N
+  family and differential formulas.
+
 - Preservation of identity, multiplication and degree by the integral comparison.
 - Positive Smith representatives using SLₙ(ℤ) changes of basis, with invariance under
   simultaneous sign changes.
@@ -1210,7 +1216,10 @@ its even and odd parts: the even part is rational in ℘ (whose quotient by ±1
 has degree two), and the odd part divided by ℘′ is even. Prove that analytic
 orders are the corresponding valuations and that translation and [N] match
 the algebraic maps. For Λ⊂Λ′ of finite index n, use this function-field
-comparison to algebraize the identity-induced torus map as an isogeny
+comparison and AlgebraicCurves §12C’s function-field/morphism correspondence for
+smooth projective curves to algebraize the identity-induced torus map.
+Prove it preserves zero and the group law by equality on complex points,
+so it is an isogeny
 E_Λ→E_(Λ′) with kernel Λ′/Λ. Its quotient property is ModularCurves §2.2's,
 and the dual is induced by u↦nu, since both composites are [n]. These are
 targets here preceding the theta calibration and W_N comparison. They require
@@ -1279,6 +1288,12 @@ Tate curve and the Fuchsian compactification.
 
 The comparison API includes:
 
+- The elliptic-function-field isomorphism and its valuation compatibility.
+- The algebraic isogeny for every finite-index lattice inclusion, its kernel,
+  quotient property and dual.
+- The full Tate-frame calibration e_N(q^(1/N),ζ_N)=ζ_N and the marked W_N
+  family and differential formulas.
+
 - The lattice–modular comparison for every even weight at least four, with the constants
   2ζ(2m), and homogeneity g₂(αΛ) = α⁻⁴g₂(Λ), g₃(αΛ) = α⁻⁶g₃(Λ).
 - The uniformisation bijection is a group isomorphism and identifies the N-torsion with
@@ -1324,9 +1339,10 @@ The comparison API includes:
   multiplying back by s⁴ returns a section regular at P. Equality of algebraic and analytic
   orders is what excludes a spurious pole there.
 
-*Needs:* §10A for the degree of j and X(1) ≃ ℙ¹; FuchsianOrbifolds Layers 3–4 for cusp
+*Needs:* AlgebraicCurves §12C for the function-field/morphism correspondence for
+smooth projective curves; §10A for the degree of j and X(1) ≃ ℙ¹; FuchsianOrbifolds Layers 3–4 for cusp
 coordinates and X₁(N)^an; ModularCurves §§1.3, 2.2–2.5, 3.2, 5.1–5.2, 6.1–6.2,
-4C, 0E and 9E and Layer 10 for variable changes, differentials, the algebraic Weil
+Layers 4C, 0E, 9E and 10 for variable changes, differentials, the algebraic Weil
 pairing, point and multiplicative level structures, both fine curves, finite frame
 quotients, descent, the coarse j-line and the Tate curve;
 Mathlib ℘, the lattice sums, the j-invariant isomorphism theorem, the Eisenstein series, and
@@ -1346,6 +1362,9 @@ The constants 2ζ(4) and 2ζ(6) with the identity 1728·64 = 27·4096, and the o
 automorphism at level 3, test the lattice–modular comparison and the fineness threshold.
 
 ### Dependencies
+
+AlgebraicCurves §12C supplies the function-field/morphism anti-equivalence
+used in §10D to construct the lattice-inclusion isogeny.
 
 The geometric chain is independent of primitive-associate uniqueness until the newspace
 identity. The topological genus and its comparison must not be proved from the dimension

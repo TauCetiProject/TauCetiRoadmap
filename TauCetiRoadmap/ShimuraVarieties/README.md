@@ -122,7 +122,7 @@ symplectic realization is `ρ(A)=det(A)A⁻ᵗ`, with period map `ℓ_τ(x,y)=x�
 These are the g=1 specialization of AbelianSchemesAndArithmeticModuli A5.8's
 period and lattice representation, extended from SL₂ to GL₂ by det(A).
 The positive-polarization Riemann form has E(e₁,e₂)=1. The Siegel datum form
-is ψ=−E, so ψ(e₁,e₂)=−1, as in §5.0 and PELModuli M0.3.
+is ψ=−E, so ψ(e₁,e₂)=−1, as in §5.0 and PELModuli M5.1; E=−ψ is PELModuli M0.11.
 Thus `ℓ_i(ρ(h_i(z))v)=zℓ_i(v)`. Sections 5.0 and 8.13 construct the moduli
 and adelic lattice comparisons using this representation. The standard full
 frame is `(τ/N,1/N)ᵗ`, with the actions of Conventions.
@@ -1372,17 +1372,6 @@ Earlier constructions used here are 0.5 Finite analytic component decomposition;
 
 **Target.** `TauCeti.Shimura.rational_siegel_moduli`. Construct the rational polarized moduli input used here, using AbelianSchemesAndArithmeticModuli `A0`–`A6` and SchemeAndStackFoundations' representability and quotient machinery. For `g≥1`, a rational symplectic space `(V,ψ)` of dimension `2g`, an integral symplectic lattice and compact open `K⊂GSp(V,ψ)(𝔸_f)`, specify the moduli functor of polarized abelian schemes up to quasi-isogeny, with positive rational polarization ray and a `K`-orbit of symplectic finite-adelic realization isomorphisms. Include its equivalent integral moduli charts with fixed polarization type and sufficiently small integral level. Construct the smooth quasi-projective `ℚ`-scheme at fine/neat levels, its universal abelian family on fine integral charts, changes of lattice and level, and coarse finite quotients at other levels by §3.4a. A coarse level carries no universal abelian family assertion. These rational Siegel contracts concern the characteristic-zero moduli problem and its complex families. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), §6 and Theorem 8.17 in the symplectic case, pp.66–70,88–91.)
 
-**Canonical-polarization pairing contract.** Consume
-AbelianSchemesAndArithmeticModuli A3.5–A3.7's exact identity
-`e_n^A(P,λ_E^can(Q))=e_n^E(P,Q)`, with `λ_E^can=φ_{O(0)}` the positive
-principal polarization and `e_n^E` the existing equation-normalized elliptic pairing.
-There is one elliptic Weil pairing in these comparisons; neither a negative
-polarization nor an inverse PEL pairing is substituted. Its Tate realization is
-A4.1's pairing. At the standard frame `(τ/n,1/n)ᵗ` its value is ζ_n.
-
-The genus-one polarization and frame comparison is constructed in §5.0.
-PELModuli M5.2 checks its agreement with M5.3's integral genus-one model;
-this is a comparison exported to that consumer, not an input here.
 
 
 **Checks.**
@@ -1410,6 +1399,18 @@ and fixed pairing); AdelicAlgebraicGroups §5.2 (`GL₂` over `ℚ` and principa
 - At genus one all elliptic curves carry the canonical principal polarization, including the universal full-level family.
 - Both classical left multiplication and adelic right adjugation raise the Weil pairing to the matrix determinant; exchanging P and Q inverts it.
 - The genus-zero terminal datum and `Spec ℚ` are constructed directly, without a nonempty full-CM algebra.
+
+**Canonical-polarization pairing contract.** Consume
+AbelianSchemesAndArithmeticModuli A3.5–A3.7's exact identity
+`e_n^A(P,λ_E^can(Q))=e_n^E(P,Q)`, with `λ_E^can=φ_{O(0)}` the positive
+principal polarization and `e_n^E` the existing equation-normalized elliptic pairing.
+Its Tate realization is
+A4.1's pairing. At the standard frame `(τ/n,1/n)ᵗ` its value is ζ_n.
+
+The genus-one Siegel chart identifies the family, full column frame and
+multiplier with Y_full(n). Export it for the equality of comparisons in
+PELModuli M5.3a.
+
 
 ### 5.1 CM types, reflex fields and reflex norms
 
@@ -2591,7 +2592,8 @@ Expose the following operations and laws.
 - In Type take apex and endpoints `ℕ`, first leg `n↦2n` and second leg `n↦n+1`. Using `TypeCat.ofHom` for the two functions, at `n=3` the native span evaluates the ordered legs to 6 and 4 respectively. These ordered evaluations distinguish the legs.
 - For two endomorphisms `p1,p2` of a supplied apex with `p1` distinct from `p2`, the first-leg evaluation is not `p2`. A construction that swaps the two legs fails this test.
 - After `Over.pullback(b)`, evaluation at the first WalkingSpan arrow is `Over.pullback(b).map(p1)`.
-- For `GL₂, K = GL₂(ℤ̂)` and `g` equal to `diag(p,1)` at a prime `p` and the identity elsewhere, `J = K ∩ gKg⁻¹` is the preimage of the lower-triangular subgroup `mod p`, which stabilizes the line spanned by `e₂`; its index in `K` is `p+1 = |P¹(𝔽_p)|`, and both legs of the Hecke span have degree `p+1` over the coarse `j`-line, the classical `T_p`.
+- For `GL₂, K = GL₂(ℤ̂)` and `g` equal to `diag(p,1)` at a prime `p` and the identity elsewhere, `J = K ∩ gKg⁻¹` is the preimage of the lower-triangular subgroup `mod p`, which stabilizes the tautological line spanned by `e₂`
+  (the `e₁` line in the ρ realization); its index in `K` is `p+1 = |P¹(𝔽_p)|`, and both legs of the Hecke span have degree `p+1` over the coarse `j`-line, the classical `T_p`.
 - The transpose-`T₂/T₂` composite over `ℂ` is the nodal fibre product of §1.5, whose off-diagonal component has two normalization points above `(0,0)`. Field extension of the actual canonical composite retains this node.
 - Under an effective-free common target, `P` is normal and the normalization comparison is an isomorphism. At coarse level the same conclusion is excluded by the preceding `T₂` check.
 - `J` is `K` intersect `gKg⁻¹`, not `K` intersect `g⁻¹Kg`.
@@ -2840,7 +2842,7 @@ This uses [§P.4](#p4-levels-and-basic-examples) and [§5.0](#50-rational-polari
 
 ### 8.14 Gamma-one modular curve comparison
 
-Prove `GL2Modular.gamma1_iso` as follows. For `N≥4`, the canonical `ℚ`-scheme at the point stabilizer `K₁^{pt}(N)` of §P.4 is `ℚ`-isomorphic to the fine curve `Y₁(N)_ℚ` representing `(E,P)` with `P` of exact order `N`. The comparison is induced by the full-level forgetful map and preserves its specified point and its complex `Γ₁(N)` uniformization.
+Prove `GL2Modular.gamma1_iso` as follows. For `N≥4`, the canonical `ℚ`-scheme at the point stabilizer `K₁^{pt}(N)` of §P.4 is `ℚ`-isomorphic to the fine curve `Y₁(N)_ℚ` representing `(E,R)` with `R` of exact order `N`. The comparison is induced by the full-level forgetful map and preserves its specified point and its complex `Γ₁(N)` uniformization.
 
 Thus `Y₁(N)` here is the point-marked curve attached to `K₁^{pt}(N)`, not to the
 conventional subgroup `K₁(N)` with `d≡1`. Its standard complex parametrization remains
@@ -2904,8 +2906,7 @@ supplied by ModularCurves §§5.1–5.1a, not reconstructed here.
 Choose a full principal level M divisible by N with M≥3. ModularCurves
 §§6.1–6.2 supply the finite quotient moduli: the point quotient retains Q,
 and its eighth quotient identification gives the multiplicative structure
-α(e_N(P,Q))=Q. Use these identifications, rather than constructing another
-multiplicative quotient here. ModularCurvesPartII §§3.8–3.9 and 5.17 identify
+α(e_N(P,Q))=Q. Use these quotient identifications. ModularCurvesPartII §§3.8–3.9 and 5.17 identify
 it with Y_H for H=K₁(N) and supply the level reduction from M to N.
 Together with §§8.3 and 8.10, their fine analytic quotient comparison proves
 both isomorphisms. Use the point and multiplicative versions of
@@ -3276,7 +3277,8 @@ The following contracts specify mathematical inputs, within the scope of their n
 
 **[ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison).** Uniformisation `E(ℂ) ≅ ℂ/Λ` with `H₁(E,ℤ) = Λ`, compatible with Tate modules and full level-`N` bases, and the analytic formula for the scheme-theoretic Weil pairing; in particular the reference root `ζ_ref = e_N(τ/N, 1/N)` of the standard full frame on `ℂ/(ℤ τ + ℤ), Im τ > 0`, is independent of `τ` (this calibration fixes the root convention of Layer 8).
 
-**[ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level).** Analytic uniformization of the full ordered level `N ≥ 3`, fixed-pairing, `Γ₁ (N ≥ 4)` and coarse `Γ₀` (every `N > 0`) curves as isomorphisms, with the ordered-basis determinant identified with the chosen root of unity. Import [AdelicAlgebraicGroups §5.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels) separately for its adelic/analytic component calculation. Their comparison is constructed here in §§5.0 and 8.9–8.13, including the genus-one moduli identification, full-level components and determinant/Weil-pairing laws.
+**[ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level).** Analytic uniformization of the full ordered level `N ≥ 3`, fixed-pairing, point `Γ₁ (N ≥ 4)`, multiplicative `Y_μ(N)` with its canonical
+Tate marking and dt/t, and coarse `Γ₀` (every `N > 0`) curves as isomorphisms, with the ordered-basis determinant identified with the chosen root of unity. Import [AdelicAlgebraicGroups §5.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels) separately for its adelic/analytic component calculation. Their comparison is constructed here in §§5.0 and 8.9–8.13, including the genus-one moduli identification, full-level components and determinant/Weil-pairing laws.
 
 **[ModularCurvesPartII, §§6.1–6.2 and 4.8, compact comparison and cusp parameters](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#61-compact-analyticalgebraic-modular-comparison).** Cusp labels, effective stabilizers and widths, analytic parameter `exp(2 π i z/w)` and its transformation under level maps.
 

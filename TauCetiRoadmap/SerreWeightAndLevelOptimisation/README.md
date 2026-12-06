@@ -621,7 +621,7 @@ All Hecke normalisations are the q-expansion normalisation T*_q used by Edixhove
 
 Realise the eigensystem in the supplied ordinary p-divisible group. Identify the connected and étale characters with the Hecke eigenvalues. Transport the normalization to the arithmetic residual representation, preserving the extension.
 
-*Needs:* `GL2AutomorphicRepresentationsAndTransfer:§§R16.3.1–R16.3.5, R17.6.4`, `AlgebraicModularFormsAndSerreWeights:R15.1`, `FiniteFlatGroupsAndIntegralPadicHodgeTheory:R07.5`.
+*Needs:* AlgebraicModularFormsAndSerreWeights §§2.8–2.9;  `GL2AutomorphicRepresentationsAndTransfer:§§R16.3.1–R16.3.5, R17.6.4`, `AlgebraicModularFormsAndSerreWeights:R15.1`, `FiniteFlatGroupsAndIntegralPadicHodgeTheory:R07.5`.
 
 **Checks.**
 
@@ -785,13 +785,15 @@ Two implications are inclusions by level raising. Strip `ℓ-powers` and optimis
 
 ### 3.10 Ordinary connected and étale Tate sequence
 
-J1(N*) here denotes Pic⁰ of the point-marked X₁(N*) used by Gross and CG18,
-with ModularCurvesPartII §13.2's indicated Picard/Albanese operator convention.
-It is not a renaming of J_μ(N*). The comparison with §3.1's arithmetic eigensystem
-uses the complex τ coordinate and, for a comparison of algebraic Hodge sections,
-the root-dependent same-family map v_ζ over a cyclotomic extension. Retain that
-descent and the stated Hecke adjoints; no rational infinity cusp is assumed.
-
+In §§3.10–3.13, the source notation J1(N*) denotes
+J_μ(N*)=Pic⁰(X_μ(N*)), the multiplicative model used by Gross §2 and
+CG18 §3.2.1. Use the lower Albanese operators (T_ℓ^μ)_* and
+⟨a⟩_(μ,*), and the rational multiplicative Tate cusp. These are the
+arithmetic q-expansion operators of ModularCurvesPartII §§9.1 and 13.2.
+The ℚ-isomorphism W_(N*) identifies this object with the point-model
+Jacobian carrying the upper Picard operators: W T_ℓ^(1,*) W⁻¹=(T_ℓ^μ)_*
+and W ⟨a⟩₁^* W⁻¹=⟨a⟩_(μ,*). The same-τ root-dependent map v_ζ
+is a separate cyclotomic comparison.
 
 In CG18’s weight-two Jacobian J1(N*) at the residual ideal m, with `p≥3`, local ordinary p-divisible group G and full Hecke algebra `T_m`, there is a `T_m-stable` exact sequence `0→T_pG⁰→T_pG→T_pGᵉ→0`. In the Picard/Hecke normalization used in CG18, `T_pG⁰` is free of rank one over `T_m` and `T_pGᵉ≅Hom_Zp(T_pG⁰,Z_p)`. This does not assert that `T_pG` is free of rank two over `T_m`, nor that `T_m` is Gorenstein. ([Benedict H. Gross](https://www.math.purdue.edu/~tongliu/seminar/Mlift/Gross.pdf), Propositions 12.9–12.10, pp. 492–493. Ordinary p-divisible group and Hecke action.) ([Frank Calegari and David Geraghty](https://math.uchicago.edu/~fcale/papers/CG.pdf), Proof of Theorem 4.8, author pp. 65–66. The exact Tate sequence, rank-one connected part and `Z_p-dual` étale part in the consumer’s normalization.)
 
@@ -801,7 +803,7 @@ Take the ordinary connected–étale decomposition from the supplied p-divisible
 
 Ordinarity is a hypothesis of this sequence, including when the source first reduces its argument to the scalar unramified ordinary branch. The dual `Hom_Zp(T_pG⁰,Z_p)` need not be free of rank one over `T_m`. A rank-two free `T_m-module` conclusion would impose a self-duality/Gorenstein input absent here. The ramified nonordinary multiplicity-one branch uses the imported geometric multiplicity result instead of this ordinary sequence.
 
-*Needs:* `FiniteFlatGroupsAndIntegralPadicHodgeTheory:§§R07.1.7–R07.1.9`, `ModularCurvesPartII:§§13.5, 14.13–14.15`, §3.1.
+*Needs:* ModularCurvesPartII §§9.1–9.2, 13.2, 17.2; `FiniteFlatGroupsAndIntegralPadicHodgeTheory:§§R07.1.7–R07.1.9`, `ModularCurvesPartII:§§13.5, 14.13–14.15`, §3.1.
 
 **Checks.**
 

@@ -948,22 +948,25 @@ The API:
 
 ### 3.3 Eisenstein zeta forms and Betti periods
 
-Use the one-dimensional Hecke quotient S(f) of ModularForms §§8.0–8.2's
-coefficient-rational arithmetic space M_k^arith(N,F), geometrically sections
-on Y_μ(N) for N≥4 with the all-cusp conditions, and the
-two-dimensional rational quotient `V_F(f)` of `H¹(Y₁(N), Sym^(k−2)H)`; each rational
-complex-conjugation eigenspace has dimension one. Define periodMap
-`per_f : S(f) → V_ℂ(f)` by integration and Poincaré duality, with the supplied
-Hecke quotient; it is not an arbitrary isomorphism between spaces of dimension one
-and two (Kato 6.3–6.5, pp. 161–163). The period pairing is that of
-`ModularSymbolsPadicLFunctions` §0.7. Here Y₁(N) in Betti cohomology is the
-point-marked model of ModularCurves, with its complex parametrization u₁.
-Evaluate arithmetic forms on u_μ and identify the complex families by
-v_ζ:(E,α)↦(E,α(ζ)), ζ=exp(2πi/N); this preserves τ and 2πi du=dt/t.
-Thus the integration map is specified over ℂ without claiming that a
-coefficient-rational form is a rational section on the point model over F.
-For an algebraic comparison over F, base change to F(ζ) and retain its
-cyclotomic descent action. No W_N isogeny or Fricke factor enters this period map.
+Use Kato §6.3's one-dimensional Hecke quotient S(f) of the
+point-model space M_k(X₁(N)/F), with its all-cusp conditions, and the
+two-dimensional rational quotient V_F(f) of H¹(Y₁(N), Sym^(k−2)H).
+Each rational complex-conjugation eigenspace has dimension one. Define
+periodMap per_f:S(f)→V_ℂ(f) by integration and Poincaré duality with
+the supplied Hecke quotient (Kato 6.3–6.5, pp.161–163). The period pairing
+is that of ModularSymbolsPadicLFunctions §0.7, using the point-model
+complex parametrization u₁.
+
+Compare S(f) with ModularForms §8.0's coefficient-rational multiplicative
+line only after adjoining ζ_N, using v_ζ:(E,α)↦(E,α(ζ_N)). This map
+preserves τ and dt/t=2πi du. For nebentypus χ, the point-rational line,
+written in the coefficient-normalized analytic basis [f], has descent
+σ_a(c)=χ(a)c. Thus it is F·G(χ̄°)[f], where χ° is the primitive character
+of conductor c|N inducing χ and
+G(χ̄°)=Σ_(x mod c) χ̄°(x)ζ_c^x. This nonzero Gauss sum satisfies
+σ_aG(χ̄°)=χ(a)G(χ̄°). This identifies the two rational structures after
+cyclotomic base change and fixes the point-model meaning of S(f) in
+§§3.1, 5.3–5.4 and the de Rham filtration comparisons below.
 
 For `M, N ≥ 1`, `M + N ≥ 5`, critical `1 ≤ r, r′ ≤ k−1` with one of them `k − 1`,
 define archimedeanEisensteinZeta (Kato's zeta modular form `z_(M,N)(k,r,r′)`,

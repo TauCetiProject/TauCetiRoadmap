@@ -60,6 +60,11 @@ the README:
   Hecke tower with its local characters and the Deligne–Ribet p-adic L-function.
   The Eisenstein comparison of §3.8 also requires determinant-fixed pseudo-deformation
   rings and the quaternionic Hecke quotient.
+* The local export in §6.3 retains the source theorem
+  B(V)_(l.alg) = Sym^(a-b-1) tensor det^(b+1) tensor pi_p^gen(V).
+  Its canonical corollary pulls back every GL2 factor by inverse transpose,
+  giving B^can(V)_(l.alg) = Sym^(a-b-1) tensor det^(-a) tensor pi_p^(gen,can)(V),
+  with the same Galois input and distinct-weight hypotheses.
 * Emerton's refined, Banach, mod-p and homological local–global theorems (§§4.4–4.7)
   require those completed towers and local Langlands families, with their coadmissible
   tensor products. The definite quaternionic theorem (§4.9), Pan's block compatibility

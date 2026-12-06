@@ -1115,8 +1115,8 @@ of the diagonal Cartan. Every specified Katz–Mazur quotient is finite flat of 
 positive rank and regular of dimension two; its projection is finite flat of degree |H|.
 The column-frame target in the README uses precomposition by ρ(g)=adj(g)ᵗ and retains
 its second generator. The README's source-coordinate dictionary transports this regularity
-statement to that action; this compiled prototype uses the pinned first-vector action and projection
-for the pinned action. -/
+statement to that action. This compiled prototype uses the pinned
+first-vector action and projection. -/
 theorem regular_quotient_gamma_primePow (p : ℕ) [Fact p.Prime] (n : ℕ) [NeZero (p ^ n)]
     {P' : ModuliProblem (Spec intRing.{u})} {H : Type u} [Group H] [Finite H]
     (φ : H →* (GL (Fin 2) (ZMod (p ^ n)))ᵐᵒᵖ) (_hφ : Function.Injective φ)

@@ -181,7 +181,7 @@ The construction has the following API.
 - For residual U-polynomial (X−1)(X−2) over F₅ the ideals U−1 and U−2 select different factors.
 - For a coefficient calculation at j = 1, x = 2, n = 1, diamond 3, a₂ = 4 and a₀ = 1, the nondivisible-index contribution is zero and the output coefficient is 4. Unguarded natural division would add 3a₀ and give 7.
 
-*Needs:* §0.1; IntegralHeckeAndGaloisDeterminants §§2.1–2.2 (images and local factors); AlgebraicModularFormsAndSerreWeights §§2.1, 2.5, 2.12 (integral q-expansions and coherent Hecke); SerreModularityByCompatibleSystems `S5/qualitative-serre-theorem` (qualitative residual modularity); SerreWeightAndLevelOptimisation §3.13 (minimal Katz witness).
+*Needs:* AlgebraicModularFormsAndSerreWeights §§1.1, 2.8–2.9; ModularCurvesPartII §5.17; ModularForms §8.0;  §0.1; IntegralHeckeAndGaloisDeterminants §§2.1–2.2 (images and local factors); AlgebraicModularFormsAndSerreWeights §§2.1, 2.5, 2.12 (integral q-expansions and coherent Hecke); SerreModularityByCompatibleSystems `S5/qualitative-serre-theorem` (qualitative residual modularity); SerreWeightAndLevelOptimisation §3.13 (minimal Katz witness).
 
 ### 0.3 Dual coherent homology
 
@@ -1185,16 +1185,14 @@ A proof route uses these inputs. The group algebra O[Φ] is finite flat Gorenste
 
 ### 8.5 Diamond-quotient Jacobians
 
-In this Jacobian statement X₁(N*) is the point-marked compactification from
-ModularCurvesPartII, as in CG18, and J_H is its point-model diamond quotient.
-It is distinct from the multiplicative realization used for arithmetic
-q-expansions in §0.2. Import the point-model Galois, Picard and Hecke conventions
-of the cited multiplicity theorem. Relate its analytic eigensystem to ModularForms
-§8.0 using the same τ parametrization after adjoining ζ_(N*); do not infer
-rationality of its infinity cusp or Hodge section from the coefficient field.
+Here X_μ(N*) is the multiplicative compactification used by Gross §2
+and CG18 §3.2.1, and J_H is the Jacobian of X_μ(N*)/H. Use the lower
+Albanese operators (T_ℓ^μ)_* and ⟨a⟩_(μ,*). Its Hodge sections and
+rational Tate cusp realize the arithmetic eigensystem of §0.2. Under the
+ℚ-isomorphism W_(N*), this is the point-model Jacobian with upper Picard
+operators, as specified in SerreWeightAndLevelOptimisation §3.10.
 
-
-For the same conductor-minimal residual datum, let H be the kernel of the full residual diamond character at m on (ℤ/N*ℤ)ˣ, let X_H(N*) = X₁(N*)/H, and let J_H(N*) be its Jacobian with induced Hecke ideal m_H. Assume p≠3 and ρ̄ is not induced from a character of ℚ(√−3). Under gap:carayol-diamond-quotient, J_H(N*)[m_H] is a sum of r copies of ρ̄, with r equal to the full-level multiplicity: r = 2 in the unramified scalar case and r = 1 otherwise (CG18, Remark 4.12, p. 366; cg18 line 2807). Its scalar branch uses the same matched type-three input and gap:scalar-variable-global-type and the local-family/component-comparison contracts of §8.2.
+For the same conductor-minimal residual datum, let H be the kernel of the full residual diamond character at m on (ℤ/N*ℤ)ˣ, let X_H(N*) = X_μ(N*)/H, and let J_H(N*) be its Jacobian with induced Hecke ideal m_H. Assume p≠3 and ρ̄ is not induced from a character of ℚ(√−3). Under gap:carayol-diamond-quotient, J_H(N*)[m_H] is a sum of r copies of ρ̄, with r equal to the full-level multiplicity: r = 2 in the unramified scalar case and r = 1 otherwise (CG18, Remark 4.12, p. 366; cg18 line 2807). Its scalar branch uses the same matched type-three input and gap:scalar-variable-global-type and the local-family/component-comparison contracts of §8.2.
 
 O is the ring of integers in a finite extension of Q_p, p≥3, with uniformizer π, fraction field K and finite residue field k; all CNL maps are continuous local O-algebra maps inducing the identity on k.
 
@@ -1206,7 +1204,7 @@ A proof route uses these inputs. Import the Gross/Edixhoven/Buzzard/Wiese altern
 - At nonscalar repeated Frobenius [[1,1],[0,1]], the discriminant is 0 but the known nonexceptional multiplicity is one; scalar I has the same polynomial and the type-three branch has multiplicity two.
 - For p = 3 or induction from ℚ(√−3), the diamond-quotient comparison has a failed hypothesis; the full-level multiplicities 1 or 2 alone give no quotient multiplicity.
 
-*Needs:* §8.1; §8.4; gap:scalar-variable-global-type (unrestricted scalar branch); SerreWeightAndLevelOptimisation §§3.10–3.13 (Gross sequence, known multiplicities and minimal witness). gap:carayol-diamond-quotient.
+*Needs:* ModularCurvesPartII §§5.17, 9.1–9.2, 13.2, 17.2; ModularForms §8.0;  §8.1; §8.4; gap:scalar-variable-global-type (unrestricted scalar branch); SerreWeightAndLevelOptimisation §§3.10–3.13 (Gross sequence, known multiplicities and minimal witness). gap:carayol-diamond-quotient.
 
 ### Examples
 
@@ -1294,7 +1292,7 @@ Sections 2.1–2.2 provide represented algebra images, annihilator quotients and
 
 ### From TauCetiRoadmap.ModularCurvesPartII
 
-Section 17.2 supplies the good-reduction Eichler–Shimura relation F²−T_ℓF+ℓ⟨ℓ⟩ = 0 on the Jacobian and on prime-to-ℓ torsion for arithmetic Frobenius at ℓ away from the level. It retains the diamond term at Γ₁ level. Section 8.4 uses this geometric relation with the separately requested full-ideal Cayley–Hamilton annihilation.
+Section 17.2 supplies the multiplicative-model relation D_μF²−(T_ℓ^μ)_*F+[ℓ]=0 on J_μ and its prime-to-ℓ torsion, where D_μ=⟨ℓ⟩_(μ,*) and F is the ℓ-power Frobenius. This is Gross’s Albanese normalization. The point-model lower relation F²−(T_ℓ^1)_*F+[ℓ]⟨ℓ⟩_(1,*)=0 is a separate statement. Section 8.4 uses this geometric relation with the separately requested full-ideal Cayley–Hamilton annihilation.
 
 ### From TauCetiRoadmap.LocalGaloisDeformationRings
 
@@ -1379,6 +1377,12 @@ Section 1.5 states CG18 Lemma 4.14: for a number field F, a finite field k of ch
 ### From TauCetiRoadmap.ClassFieldTheory
 
 Layer 7 supplies arithmetic and geometric Artin maps, norm/conductor compatibility and the uniformizer inversion convention. Layers 11–12 supply global reciprocity, ray-class finiteness and the norm-index/class-field correspondence. These imply in §§7.2 and 7.3 that a torsion-free abelian pro-p extension unramified at every p-adic place and outside finitely many other primes is trivial: the allowed local p-primary unit quotients and the class group are finite. Section 4.6 uses the full order h = pᵇ relation for ray-class splitting; the p-th-power test alone is insufficient for b > 1. The reciprocity witness 2 ↔ 4 over 𝔽₇ is retained at every use of a geometric local character.
+
+### Convention comparison inputs
+
+ModularForms §8.0 supplies coefficient-rational arithmetic forms on Y_μ;
+ModularCurvesPartII §§5.17, 9.1–9.2, 13.2 and 17.2 supply X_μ, its lower
+Albanese arithmetic Hecke operators, and D_μF²−T_μF+[ℓ]=0 for §§0.2 and 8.4–8.5.
 
 ## References
 

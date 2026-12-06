@@ -99,7 +99,8 @@ rest of `5` after `3` and `4.5`; `6.3–6.5` last.
    calculations of Layer 2.7. These fix the Galois and subgroup coordinates.
 
    Fix the modular realization at its definition: the associated level frame is
-   the pairing-dual column `F=(-B,A)ᵗ`. ModularCurves' chosen action is
+   the column `F=(-B,A)ᵗ`, dual to (A,B) under R↦e_N(R,·),
+   normalized by e_N(A,B). ModularCurves' chosen action is
    `F·g=adj(g)F`; direct evaluation gives `σF=adj(R(σ))F=F·R(σ)`.
    The pairing is unchanged since `e_N(-B,A)=e_N(A,B)`. Thus the same subgroup H
    labels the imported modular curve and the Galois image, with no change of
@@ -1714,11 +1715,7 @@ arithmetic with Layers 0–4.
 
 ### 5.2 Points of `X_H` and Galois images
 
-For the source row basis (A,B), the column F=(−B,A)ᵗ is its dual under
-R↦e_N(R,·), normalized by e_N(A,B). Row precomposition (A,B)h carries F
-to F·h=adj(h)F. Thus the H-orbits here and ModularCurvesPartII §3.9's
-φH̄ use the same matrix label. This source-coordinate dictionary leaves
-our standard full frame (τ/N,1/N)ᵗ fixed.
+Use the source-coordinate and level-frame dictionary of Pinned convention 2.
 
 
 Let `K` be a number field and `IsFullDet H`.

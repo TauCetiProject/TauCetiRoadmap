@@ -138,11 +138,11 @@ descent gerbe, the Hodge line and finiteness; it uses M1–M2 and not M3–M5.
   AbelianSchemesAndArithmeticModuli A3.5–A3.7. For an elliptic curve and its canonical
   positive principal polarization require `e_n^λ(P,Q)=e_n^E(P,Q)` exactly, with the
   same arguments and the implemented equation pairing. The notation `e_n^λ` records
-  a polarization on a general abelian scheme; it is not an inverse PEL convention.
+  a polarization on a general abelian scheme.
   With the positivity notation above, `E=−ψ` and `φ=2πiψ`, its analytic value is
   `exp(−φ(x,y)/n)` on lattice classes `x/n,y/n`. Thus the reference finite pairing
   on L is the reduction of `−φ`, not φ. Keep the usual Tate-twist target and
-  multiplier map; no cyclotomic inversion is inserted in the elliptic comparison.
+  multiplier map and elliptic comparison.
 - **Rational forms and uniformization.** Complex uniformization uses the full similitude group and
   the union over the classes of `ker¹(ℚ, G)`. On the full real orbit `X` of `h` the Riemann form is
   `E = −ε(h′) q_g ψ`: the sign `ε(h′) ∈ {±1}` makes `E(h′(√−1)x, x) > 0` for `x ≠ 0`, and the positive
@@ -1431,17 +1431,23 @@ of `Isom((L/nL)_S, A[n]) × Isom(((ℤ/n)(1))_S, μ_n)` cut out by `O`-linearity
 `e_n^λ(α_n x,α_n y)=ν_n(−⟨x,y⟩ mod n)`, with reduction maps for `m | n`.
 Here the minus is the uniform reference-lattice pairing fixed by the analytic
 identity e_n^λ(x/n,y/n)=exp(−φ(x,y)/n) on the normalized component ε=q_g=1,
-with φ=⟨·,·⟩. On the full orbit M3.5 has E=−ε(h′)q_gψ, so A5.6 gives
+with φ=⟨·,·⟩. On the full orbit M3.5 has E=−ε(h′)q_gψ, so A5.6a gives
 exp(−ε(h′)q_gφ(x,y)/n); the level multiplier retains that scalar. The finite
 reference sign is the same on the group-scheme levels and their inverse system.
-AbelianSchemesAndArithmeticModuli A5.6 proves the polarized analytic formula;
+AbelianSchemesAndArithmeticModuli A5.6a proves the polarized analytic formula;
 no analytic uniformization is a prerequisite for defining the level problem.
 The source is the pro-constant coefficient system `((L/nL)_S, ((ℤ/n)(1))_S)`;
 the target Tate systems are `(A[n])_n` and `(μ_n)_n`. The pairing comes from
 AbelianSchemesAndArithmeticModuli A4.1 `AbelianTate.dualPairing`, composed with `T(λ)`;
 its finite terms are A3.7's polarized Weil pairings. The roots of unity are Tau Ceti
-`RootsOfUnityGroup.groupScheme`. In the cited Lan definition the reference form
-is written without this minus; the source-to-here identification is ⟨·,·⟩_Lan=−⟨·,·⟩.
+`RootsOfUnityGroup.groupScheme`. Lan’s λ-Weil pairing is the fibre-evaluation character β, whereas
+A3.5 defines e_n^A=β⁻¹. The source dictionary is therefore
+e_(n,Lan)^λ=(e_(n,here)^λ)⁻¹, with the same reference form, h and
+similitude character ν. This accounts for the minus in our displayed
+level equation; it does not negate the PEL form or alter positivity.
+See also [Lan, Comparison between analytic and algebraic constructions of toroidal
+compactifications of PEL-type Shimura varieties](https://www.kwlan.org/articles/cpt-ana-alg.pdf),
+§1.1(2)(b) and §2.2, pp.9–10.
 (Lan, Definition 1.3.6.1, pp. 132–134, and Definition 1.3.7.4,
 pp. 141–142; Kottwitz, §5, p. 390).
 
@@ -2780,14 +2786,6 @@ ShimuraVarieties Layers 0–1; SchemeAndStackFoundations §§1.3 and 1.6 (étale
   the element `k = ((1,0),(3/2,1))` lies in `K` but does not preserve `L`.
   Representatives `1,k` of the same coset give distinct lattices with the raw
   formula. Choosing `L_K = aℤ²` makes the formula invariant.
-- `uniformization_g1`: for `g=1`, write `D_r=diag(r,1)` and use the
-  column frame `F_τ=(τ/n,1/n)ᵗ`. The component r is `F_τ·D_r=(τ/n,r/n)ᵗ`,
-  of Weil pairing `ζ_n^r`; its multiplier satisfies `ν_n(1)=ζ_n^r`.
-  Both values are the same element, with `ζ_n=exp(2πi/n)`.
-  The standard component r=1 maps directly to `Y(n,ζ_n)`, with the same τ and
-  differential. Classical left γ has period γτ; adelic right γ has period γ⁻¹τ
-  because the right frame action is adjugation, as specified in M5.1 and M5.3.
-  At n=3, τ=i, require `e_3^λ(i/3,1/3)=e_3^E(i/3,1/3)=ζ₃`.
 
 - `periodMap_constant`: a constant polarized PEL family with constant level on a connected analytic
   open has constant `per`; its Hodge filtration is constant in a flat marking.
@@ -3264,8 +3262,8 @@ its principal form is `Matrix.J`, and its determinant is `(∏ d_i)²`.
 Replacing `J` by `−J` makes the associated real form negative definite in positive genus.
 In M1.7, M1.13 and M3.5, matrices acting on L are tautological elements
 of GL(L) in the basis (e,f); a matrix a there gives the lattice aL.
-For genus-one comparisons with ShimuraVarieties' GL₂ labels, fix the realization of its
-similitude group by the representation `ρ(g)=ν(g)g⁻ᵗ` on the displayed lattice.
+For genus-one comparisons with ShimuraVarieties’ GL₂ labels, fix the
+realization of the principal Siegel datum’s similitude group by the representation `ρ(g)=ν(g)g⁻ᵗ` on the displayed lattice.
 It preserves the similitude character and is a group isomorphism onto that
 symplectic similitude group; verify its Hodge map at the reference complex structure.
 This is the polarized dual realization, chosen at datum construction. In genus one
@@ -3273,8 +3271,7 @@ it is `ρ(g)=det(g)g⁻ᵗ`, `h_i(a+bi)=[[a,b],[-b,a]]`, and the period map is
 `ℓ_τ(x,y)=xτ+y`. A level isomorphism is precomposed with `ρ(g)`, so its column
 of images transforms as `ρ(g)ᵗF=ν(g)g⁻¹F`; in genus one this is `adj(g)F`.
 Classical left γ acts by γ on the column frame and by γτ on the period.
-Prove these identities at the datum and level definitions, not by adding a
-basis swap or transpose correction to M5.3. Abstract group translation and the
+Prove these identities at the datum and level definitions. Abstract group translation and the
 level-precomposition law of M1.4 remain the general conventions.
 For nonprincipal type D retain its actual lattice similitude group and its
 rational comparison; a nonintegral rational coordinate change is not asserted
@@ -3340,11 +3337,6 @@ SchemeAndStackFoundations §1.23.
   preserving the polarization and level (it is the identity on `E[2]`). Thus the coarse
   arithmetic quotient forgets a stabilizer even in characteristic zero; the stack is not a scheme.
 
-In genus one, check that this rational Siegel-functor comparison agrees with
-M5.3's integral genus-one isomorphism after ℚ-base change, including the reference
-pairing, full frame and multiplier. This is an additional compatibility target
-using M5.3, not a supplier of the construction of M5.3.
-
 ### M5.3 Genus one: comparison with the modular curves
 
 Prove `genusOneComparison`: for `g=1`, `D=(1)` and `n≥3`, construct the
@@ -3360,7 +3352,7 @@ e_n^λ(P,Q)=e_n^E(P,Q)=ν_n(1).
 Here `−⟨e₁,f₁⟩=1` in M1.4's reference pairing. Thus the fibre `ν_n(1)=ζ`
 is `Y(n,ζ)` over the cyclotomic base, with the identical root and no inversion.
 Use AbelianSchemesAndArithmeticModuli A3.5–A3.7's literal elliptic compatibility;
-do not replace λ by its negative or modify the equation pairing.
+retain the positive λ and the equation pairing.
 One-dimensional abelian schemes are elliptic curves, with their unique principal
 polarization, so λ is determined; liftability is automatic for the self-dual L.
 Universal elliptic curves, differentials and arbitrary base changes agree.
@@ -3371,7 +3363,7 @@ The standard complex frame is `(τ/n,1/n)ᵗ` on `E_τ`, with pairing ζ_n.
 For every determinant component r it is `(τ/n,r/n)ᵗ`; the component action is
 ModularCurvesPartII §4.5's `D_r g D_(r det g)⁻¹` formula.
 Prove the comparison equivariant for these actions and their determinant
-multipliers. A mere appeal to a row/column transpose does not specify this law.
+multipliers.
 
 For n≥4 the point quotient retains Q and has right stabilizer
 `K₁^{pt}(n)={a=1,c=0}`; the multiplicative quotient inverts
@@ -3395,20 +3387,39 @@ ModularCurvesPartII §§1.5, 3.13–3.14, 4.5; ModularForms §§8.0 and 10D.
 
 - At n=3, τ=i, `P=i/3`, `Q=1/3`, both the PEL pairing and the implemented
   elliptic pairing are ζ₃, and `ν_3(1)=ζ₃`; the fibre is `Y(3,ζ₃)`.
-- Exchanging P and Q inverts the single pairing and changes the frame and
-  multiplier. Such an exchange is not inserted into the genus-one comparison.
+- Exchanging P and Q inverts the pairing and changes the frame and multiplier.
 - Right `diag(a,1)` gives `(P,aQ)ᵗ`, raises the pairing and multiplier by a,
   and leaves the multiplicative marking fixed.
 - `genusOne_universal`: universal objects and differential lines agree; the
   multiplicative Tate expansion is over the original coefficient field.
 
-*Sources:* Lan, Definition 1.3.6.1 (principal levels, with reference form
-−⟨·,·⟩ in this normalization); Milne, Introduction to Shimura varieties,
+*Sources:* Lan, Definition 1.3.6.1 (principal levels, with the pairing dictionary
+of M1.4); Milne, Introduction to Shimura varieties,
 Proposition 6.3, pp.70–71 (Siegel moduli and right precomposition);
 Conrad, Polarizations, Remark 2.4 and Example 2.5, p.7 (elliptic positive polarization).
-*Additional inputs:* M1.7, ModularCurves §§5.1a, 6.2; ModularCurvesPartII
-§§1.5, 3.13–3.14, 4.5; ModularForms §§8.0, 10D; AbelianSchemesAndArithmeticModuli
-A3.5–A3.7, A4.1 and A5. The integral comparison is independent of M3.9 and M4.3.
+The integral comparison uses the inputs listed above and is independent of M3.9 and M4.3.
+
+- `uniformization_g1`: for `g=1`, write `D_r=diag(r,1)` and use the
+  column frame `F_τ=(τ/n,1/n)ᵗ`. The component r is `F_τ·D_r=(τ/n,r/n)ᵗ`,
+  of Weil pairing `ζ_n^r`; its multiplier satisfies `ν_n(1)=ζ_n^r`.
+  Both values are the same element, with `ζ_n=exp(2πi/n)`.
+  The standard component r=1 maps directly to `Y(n,ζ_n)`, with the same τ and
+  differential. Classical left γ has period γτ; adelic right γ has period γ⁻¹τ
+  because the right frame action is adjugation, as specified in M5.1 and M5.3.
+  At n=3, τ=i, require `e_3^λ(i/3,1/3)=e_3^E(i/3,1/3)=ζ₃`.
+
+
+### M5.3a Compatibility of the two genus-one comparisons
+
+Prove equality of the two maps A_(1,1,n)⊗ℚ→Y_full(n)_ℚ:
+M5.3 after ℚ-base change, and M5.2 followed by ShimuraVarieties §5.0’s
+genus-one Siegel-chart comparison. Match the reference pairing, full column
+frame and multiplier.
+
+**Check.** On F_τ=(τ/n,1/n)ᵗ, both maps retain that frame and the same
+primitive-root multiplier.
+
+*Needs:* M5.2, M5.3; ShimuraVarieties §5.0.
 
 ### M5.4 The principal Hilbert datum
 
@@ -3456,7 +3467,7 @@ the displayed trace and complex-structure formulas; positivity is Lan's Conditio
 - `hilbert_rat`: for `F=ℚ`, the existing `hilbertConventionMap` identifies its
   displayed positive pair `(J,ψ)` with M5.1's principal Siegel pair `(-J,-ψ)`.
   Their full Shimura data and multipliers agree under that specified datum isomorphism;
-  this source-coordinate comparison is not inserted in the modular forgetful maps.
+  the modular forgetful maps use the specified column frame directly.
 - `hilbert_realQuadratic`: for `F = ℚ(√5)`, `𝔡 = (√5)`, the lattice `O_F ⊕ (1/√5)O_F` is self-dual, the
   good primes at level `n` are those not dividing `5n`, and the moduli space has relative dimension `2`
   with reflex field `ℚ`.
@@ -4257,6 +4268,13 @@ named in *Built in other roadmaps and cited*, with these precise readings:
   levels and finite group quotients.
 - ShimuraVarieties Layers 0–3 are stated for Shimura data with `G` connected. The PEL arithmetic quotients
   for disconnected `G` or when SV3 fails reduce to their connected-component statements by M3.3.
+
+### Convention comparison inputs
+
+ModularCurvesPartII §§1.5, 3.13–3.14 and 4.5 supply the analytic pairing,
+marked-family action formulas, open uniformization and Tate charts for M5.3.
+ModularForms §§8.0 and 10D supply the arithmetic Hodge rational structure
+and its independent elliptic/Tate pairing and differential calibration.
 
 ## References
 
