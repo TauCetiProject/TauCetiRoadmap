@@ -493,10 +493,10 @@ the reader could not settle.
 - [ ] `BanachAlgebras.A7.CharactersAndUniqueness` — §A7.CharactersAndUniqueness Conway, VII.9.6 and VII.9.10 (fp: 6c9a5f8e56da; needs: AmenableGroups.1.1, AmenableGroups.1.2, AmenableGroups.1.3, AmenableGroups.1.4, AmenableGroups.1.5, AmenableGroups.1.6, AmenableGroups.7.1, AmenableGroups.7.2, AmenableGroups.7.3, AmenableGroups.7.4, AmenableGroups.7.5, AmenableGroups.7.6, AmenableGroups.7.7, AmenableGroups.7.8, BanachAlgebras.1.1, BanachAlgebras.1.2, BanachAlgebras.1.3, BanachAlgebras.A1.PositiveFunctionals, BanachAlgebras.1.4, BanachAlgebras.A1.SwappedStarExample, BanachAlgebras.3.1, BanachAlgebras.3.2, BanachAlgebras.4.1, BanachAlgebras.4.2, BanachAlgebras.A4.DoubleCentralizers, BanachAlgebras.4.3, BanachAlgebras.4.4, BanachAlgebras.6.1, BanachAlgebras.6.2, BanachSpaceTheory.B5)
 
 ## BanachSpaceTheory
-- [ ] `BanachSpaceTheory.B1` — §B1 Duality and weak topologies (fp: 976d662029a4; needs: none)
-- [ ] `BanachSpaceTheory.B2` — §B2 Weak compactness and reflexivity (fp: 6298e9226640; needs: none)
-- [ ] `BanachSpaceTheory.B4` — §B4 Approximation and Banach tensor products (fp: 3a2f943e41da; needs: none)
-- [ ] `BanachSpaceTheory.B5` — §B5 Function spaces and weak compactness (fp: c21a4437d3c3; needs: none)
+- [ ] `BanachSpaceTheory.B1` — §B1 Duality and weak topologies (fp: 25b5567e63df; needs: none)
+- [ ] `BanachSpaceTheory.B2` — §B2 Weak compactness and reflexivity (fp: 40e62b001db0; needs: none)
+- [ ] `BanachSpaceTheory.B4` — §B4 Approximation and Banach tensor products (fp: 9b3a229448cf; needs: none)
+- [ ] `BanachSpaceTheory.B5` — §B5 Function spaces and weak compactness (fp: 949ee3564b8a; needs: none)
 
 ## BordismFormalGroups
 - [~] `BordismFormalGroups.1.2` — §1.2 [F1.2] Lazard ring, cocycle lemma and Hopf algebroid (held: unresolved reference BordismFormalGroups §F1; fp: 0761a7fce249; needs: none)
@@ -866,8 +866,8 @@ the reader could not settle.
 ## ExplicitCharacterSumsAndSieves
 - [ ] `ExplicitCharacterSumsAndSieves.0.4` — §0.4 the character interval sum and its maximum (fp: 4a350a113907; needs: none)
 - [ ] `ExplicitCharacterSumsAndSieves.0.6` — §0.6 reduction to the primitive character (fp: 3262410e693e; needs: ExplicitCharacterSumsAndSieves.0.4)
-- [ ] `ExplicitCharacterSumsAndSieves.3.1` — §3.1 the Gauss-sum expansion of a character interval sum (fp: ec5e90f6089f; needs: ExplicitCharacterSumsAndSieves.0.4)
-- [ ] `ExplicitCharacterSumsAndSieves.3.2` — §3.2 the classical explicit Pólya–Vinogradov inequality (serves: ZeroFreeRegionsAndPrimesInShortWindows; fp: 25bf2616e290; needs: ExplicitCharacterSumsAndSieves.0.6, ExplicitCharacterSumsAndSieves.3.1)
+- [ ] `ExplicitCharacterSumsAndSieves.3.1` — §3.1 the Gauss-sum expansion of a character interval sum (fp: c7594ee7679e; needs: ExplicitCharacterSumsAndSieves.0.4)
+- [ ] `ExplicitCharacterSumsAndSieves.3.2` — §3.2 the classical explicit Pólya–Vinogradov inequality (serves: ZeroFreeRegionsAndPrimesInShortWindows; fp: 2f1ec62db0ee; needs: ExplicitCharacterSumsAndSieves.0.6, ExplicitCharacterSumsAndSieves.3.1)
 
 ## ExplicitZetaBounds
 - [ ] `ExplicitZetaBounds.6.1a` — §6.1a Landau's iterated Perron identity (fp: 3fe03312831b; needs: none)
