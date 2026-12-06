@@ -272,7 +272,7 @@ step. The two-dimensional zero-weight space of the F₄ module retains the suppl
 basis and root normalizations throughout the comparison.
 
 *Needs:* Layers 1–2; the native model assembly and its family root, torus and Steinberg maps;
-ReductiveGroups 9A and 9B's explicit carriers; ChevalleyGroups C4 “Points,” C5, C6 and C7.
+ReductiveGroups 9A, 9B and 9B.9's explicit carriers; ChevalleyGroups C4 “Points,” C5, C6 and C7.
 
 **Checks.**
 

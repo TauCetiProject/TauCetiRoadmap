@@ -262,7 +262,7 @@ Classification by `H¹(F, G_ad)`: standard twisting (§1.1, nonabelian `H¹` wit
 - The outer form `U(n)` of `GL_n` attached to a quadratic extension is not an inner twist of `GL_n` for `n ≥ 2: ψ⁻¹σ(ψ)` involves transpose-inverse.
 - Every maximal torus of `D^×` transfers to an elliptic maximal torus of `GL₂`.
 
-*Needs:* §1.1; `TauCetiRoadmap.ReductiveGroups` Layer 7 (structure theory); `TauCetiRoadmap.ReductiveGroups` §§9B and 9B.3 (pinned Chevalley–Demazure group schemes, their diagram automorphisms and pinned comparison); `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.1.5 (arithmetic invariants: `π₁, z`-extensions and the Kottwitz homomorphism); `TauCetiRoadmap.ProfiniteCohomology` Layer 9 (the Galois interface: Hilbert 90 and Kummer theory).
+*Needs:* §1.1; `TauCetiRoadmap.ReductiveGroups` Layer 7 (structure theory); `TauCetiRoadmap.ReductiveGroups` §§9B, 9B.3 and 9B.9 (pinned Chevalley–Demazure group schemes, their diagram automorphisms and pinned comparison); `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.1.5 (arithmetic invariants: `π₁, z`-extensions and the Kottwitz homomorphism); `TauCetiRoadmap.ProfiniteCohomology` Layer 9 (the Galois interface: Hilbert 90 and Kummer theory).
 
 ### 1.7 `z`-pairs for endoscopic data
 
@@ -1054,7 +1054,7 @@ The interface consists of the following operations and identities.
 - For `G = T` a torus, `W = 1, 𝔠 = 𝔱` and `χ` is the identity.
 - `χ` is not smooth away from `𝔤^reg`: for `G = SL₂, χ = −det` has vanishing differential at `X = 0`, which is not regular.
 
-*Needs:* `TauCetiRoadmap.ReductiveGroups` Layer 7 (structure theory); `TauCetiRoadmap.ReductiveGroups` Layer 2 (Lie algebra and the adjoint representation); `TauCetiRoadmap.ReductiveGroups` §§9B and 9B.3 (pinned Chevalley–Demazure group schemes, their diagram automorphisms and pinned comparison); §1.3; Mathlib `Matrix.charpoly`; Mathlib `Matrix.charpoly_monic`; Mathlib `Polynomial.discr`.
+*Needs:* `TauCetiRoadmap.ReductiveGroups` Layer 7 (structure theory); `TauCetiRoadmap.ReductiveGroups` Layer 2 (Lie algebra and the adjoint representation); `TauCetiRoadmap.ReductiveGroups` §§9B, 9B.3 and 9B.9 (pinned Chevalley–Demazure group schemes, their diagram automorphisms and pinned comparison); §1.3; Mathlib `Matrix.charpoly`; Mathlib `Matrix.charpoly_monic`; Mathlib `Polynomial.discr`.
 
 ### 3.4 The Kostant section
 
@@ -1088,7 +1088,7 @@ For the characteristic bound stated here use [S. Riche — On the Kostant sectio
 - In `SL₄` over `𝔽₅` take `e` with upper-diagonal entries 1 and `f` with lower-diagonal entries (3,4,3). They belong to an `sl₂`-triple, but `det(xI−e−tf)=x⁴−10tx²+9t²`. Its derivative at `t=0` is zero modulo 5, so the tangent direction `f` in `𝔤^f` is killed by `dχ`. Thus `e+𝔤^f` is not the required slice, even though `5∤|S₄|`. A graded complement, or the GL companion section with trace coefficient zero, avoids this failure.
 - For `X=ℙ¹`, `G=SL₂` in odd characteristic and `D=O(2)=O(1)²`, the Kostant torsor has associated rank-two bundle `O(−1)⊕O(1)`. Its Higgs field is `[[0,1],[a,0]]` for `a∈H⁰(O(4))`. A map `Tot O(4)→Tot(O(2)³)` over `X` has all three coordinates in `H⁰(O(2))`, independent of `a`, since `H⁰(O(2−4m))=0` for `m≥1`; it cannot section the characteristic map. The torsor supplies the required `O(4)` entry.
 
-*Needs:* §3.3; `TauCetiRoadmap.ReductiveGroups` §§9B and 9B.3 (pinned Chevalley–Demazure group schemes, their diagram automorphisms and pinned comparison); `TauCetiRoadmap.ReductiveGroups` Layer 2 (Lie algebra and the adjoint representation); Mathlib `Matrix.charpoly`.
+*Needs:* §3.3; `TauCetiRoadmap.ReductiveGroups` §§9B, 9B.3 and 9B.9 (pinned Chevalley–Demazure group schemes, their diagram automorphisms and pinned comparison); `TauCetiRoadmap.ReductiveGroups` Layer 2 (Lie algebra and the adjoint representation); Mathlib `Matrix.charpoly`.
 
 ### 3.5 The regular centralizer group scheme
 

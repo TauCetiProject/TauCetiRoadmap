@@ -6263,7 +6263,7 @@ for `Q^∨(Σ)` inside the translation lattice; [Conrad RGS], Theorems 6.1.16(2)
 pp. 196–197, for the pinned group realizing the specified root datum). *Needs:*
 *dominant-coinvariant-cocharacters*; *iwahori-weyl-exact-sequences*; RG2.1
 *echelonnage-root-system*; *translation-length-formula*; *length-and-bruhat-order*;
-*admissible-set*; ReductiveGroups layer 7; ReductiveGroups §§9B and 9B.3 (the pinned Chevalley
+*admissible-set*; ReductiveGroups layer 7; ReductiveGroups §§9B, 9B.3 and 9B.9 (the pinned Chevalley
 construction and pinned diagram automorphisms); ReductiveGroups Layer 9D (forms of a split model,
 for the unramified descent).
 *Lean:* none (README-only).
