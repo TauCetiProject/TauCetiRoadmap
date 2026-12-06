@@ -120,7 +120,7 @@ text. Their work is ordered on the stated graph less the edges
 A section has one state and one key across the umbrellas' target lists and
 the goals' items files: what one list records for it (`[x]`, `partial: #17`)
 is carried into the others, and an item's area heading and slug name one
-section in all of them.
+section in all of them, which has that one key in every list.
 
 - `python3 .github/scripts/gen_goals.py` exits non-zero if a goal does not
   resolve, a cycle among a goal's items is not set aside, an exception is not

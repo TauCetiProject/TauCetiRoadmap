@@ -41,7 +41,8 @@ goals' items files (`shared_state`). What one list records for a section (`[x]`,
 `partial: #17`) is carried into every other list that contains it, the umbrellas' included; two
 lists that record different marks, or different values of one clause, fail the check. A worker key,
 an item's area heading and slug, must name one section in all the lists: `Fam.A1` cannot be `A1` in
-one goal and `Aα1` in another.
+one goal and `Aα1` in another; and a section must have one key in all of them, so an active roadmap's
+slugs start with its directory's name, as an umbrella's do, even when its `metadata.toml` sets an id.
 
     python3 .github/scripts/gen_goals.py           # check: exit 1 on a problem (`main`) or a stale
                                                    # generated file
@@ -234,8 +235,9 @@ class Closure(gu.Goal):
         return (rm.completed, rm.area in self.root_areas, rm.area, rm.name, u.line)
 
     def name_units(self, all_keys) -> None:
-        """As `gen_umbrella.Goal.name_units`, with the roadmap's id in front of the slug, so that an
-        archived roadmap and an active one of the same directory name never share a slug."""
+        """As `gen_umbrella.Goal.name_units`. An active roadmap's slugs start with its directory's name,
+        as an umbrella's do, so that a section has one key in both; an archived roadmap's with its id, so
+        that it never shares a slug with an active roadmap of the same directory name."""
         self.name, self.aliases = {}, {}
         self.naming = collections.Counter({"alias": 0, "ordinal": 0, "cited": 0})
         slugs = {}
@@ -246,7 +248,7 @@ class Closure(gu.Goal):
                 key, how = max(pool, key=lambda k: (len(pool[k]), k)), "cited"
             self.naming[how] += 1
             self.name[u], self.aliases[u] = key, aliases
-            slug = gu.make_slug(self.tree.id_of[u.roadmap], *key)
+            slug = gu.make_slug(self.tree.id_of[u.roadmap] if u.roadmap.completed else u.roadmap.name, *key)
             if not gu.valid_slug(slug):
                 raise GoalError(f"{u.roadmap.rel}/README.md:{u.line}: the item's name {slug!r} is not a valid slug")
             if slug in slugs:
@@ -431,7 +433,7 @@ def items_text(closure: Closure, name: str, config: dict) -> str:
         "the sentences about it in the Dependencies subsection of its layer name (a sentence that names none "
         "of the layer's sections is about every one); for a layer without sections, also what its own "
         "Dependencies subsection names. `serves:` names the root roadmaps whose units need the item directly. Its slug is "
-        "the roadmap's id and the id its heading starts with. An item of a roadmap under Completed/ is done "
+        "the roadmap's directory name, or the id of an archived roadmap, and the id its heading starts with. An item of a roadmap under Completed/ is done "
         "by archival and needs nothing; an item that cites it is in the goal with it, and its `needs:` leaves "
         "it out, since it is satisfied. Items are grouped by area, the areas of the roots last.",
         "An item marked `[~]` with a `held:` clause waits until its README says what it needs: its *Needs:* "
@@ -564,14 +566,16 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]]) -> list[str]:
     of them. What a list records for a section (a mark other than `[ ]`, a clause the generator does not
     write) is projected into every list that contains it, into each goal's `state`, a list keeping what it
     records itself; two lists that record different marks (`[x]`, `[~]`) or different values of one
-    clause (`partial: #17`, `partial: #18`) for a section conflict, and nothing is projected for it. The
-    problems, keys and conflicts, are returned."""
+    clause (`partial: #17`, `partial: #18`) for a section conflict, and nothing is projected for it. A
+    section must also have one key in all of them. The problems, keys and conflicts, are returned."""
     keys: dict[tuple[str, str], dict] = collections.defaultdict(dict)
+    keyed: dict[tuple[str, int], dict] = collections.defaultdict(dict)
     recorded: dict[tuple[str, int], list] = collections.defaultdict(list)
     for rel, g, area in lists:
         for u in g.units:
             section, slug = (u.roadmap.rel, u.line), g.slug[u]
             keys[(area(u), slug)].setdefault(section, []).append(rel)
+            keyed[section].setdefault((area(u), slug), []).append(rel)
             mark, kept = g.state.get(slug, (" ", []))
             if mark != " " or kept:
                 recorded[section].append((rel, mark, kept))
@@ -582,6 +586,12 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]]) -> list[str]:
                             + " and ".join(f"{rel}/README.md:{line} (in {', '.join(files)})"
                                            for (rel, line), files in sorted(sections.items()))
                             + "; a key must name one section in every list")
+    for (rel, line), named in sorted(keyed.items()):
+        if len(named) > 1:
+            problems.append(f"the worker keys of {rel}/README.md:{line} differ: "
+                            + " and ".join(f"`{slug}` under `## {area}` (in {', '.join(files)})"
+                                           for (area, slug), files in sorted(named.items()))
+                            + "; a section must have one key in every list")
     union = {}
     for section, recs in sorted(recorded.items()):
         marks = {m.lower() for _f, m, _k in recs if m != " "}

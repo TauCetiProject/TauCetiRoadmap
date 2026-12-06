@@ -409,6 +409,29 @@ substitution; Alpha §1.2 for the topology.
         (root / "goals" / "Both.toml").write_text(goal(("Fam", ["A1", "Aα1"])), encoding="utf-8")
         self.assertIn("two items would be named Fam.A1", self.error(root, "Both"))
 
+    def test_a_section_has_one_key_in_every_list(self) -> None:
+        # the active roadmap Alpha has the id StableAlpha: an umbrella rooted at its area and a goal rooted at
+        # StableAlpha give its sections the same key, `Alpha.1.1` under `## Alpha`; a list that names a section
+        # under another key fails the check
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n"
+        root = self.tree("stable", {"Alpha": alpha}, goals={"G": goal(("StableAlpha", None))},
+                         metadata={"TauCetiRoadmap/Alpha": 'topic = "math.NT"\nid = "StableAlpha"\n'})
+        (root / "umbrellas").mkdir()
+        (root / "umbrellas" / "U.toml").write_text('root = "Alpha"\n', encoding="utf-8")
+        tree = gg.GoalTree(root)
+        g = gg.GoalFile(tree, root / "goals" / "G.toml")
+        umbrella = gg.gu.Goal(tree, root / "umbrellas" / "U.toml", {"root": "Alpha"})
+        self.assertEqual(list(g.closure.slug.values()), ["Alpha.1.1"])
+        self.assertEqual(list(umbrella.slug.values()), ["Alpha.1.1"])
+        lists = [("umbrellas/U-targets.md", umbrella, lambda u: u.roadmap.area),
+                 ("goals/G-items.md", g.closure, g.closure.area_of)]
+        self.assertEqual(gg.shared_state(lists), [])
+        lists[1] = ("goals/G-items.md", g.closure, lambda u: "Elsewhere")
+        self.assertEqual(gg.shared_state(lists), [
+            "the worker keys of TauCetiRoadmap/Alpha/README.md:3 differ: `Alpha.1.1` under `## Alpha` (in "
+            "umbrellas/U-targets.md) and `Alpha.1.1` under `## Elsewhere` (in goals/G-items.md); a section must "
+            "have one key in every list"])
+
     def test_one_state_per_section_across_lists(self) -> None:
         # goals A and B both contain Alpha.1.1 and an umbrella does too: `partial: #17`, recorded in A, is
         # carried into B and into the umbrella's target list; a list's own record stays; B recording
