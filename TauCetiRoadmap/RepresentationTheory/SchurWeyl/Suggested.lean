@@ -33,7 +33,18 @@ balanced-tensor presentation of each Schur functor
 (Layer 8); the orthogonal first fundamental theorem over infinite fields of characteristic different from
 two and the complex reverse centralizer, the harmonic
 tensors and the orthogonal shape spaces `E_λ` with their nonvanishing criterion, irreducibility and
-the harmonic decomposition (Layer 9).
+the harmonic decomposition (Layer 9); the multilinear trace functions as traces of permutations,
+the kernel of `K[S_N] → End((Kⁿ)^{⊗N})`, the vanishing of equivariant maps between different
+tensor powers, the first and second fundamental theorems for tuples of matrices in characteristic
+zero, the equality of the `SL_n` and `GL_n` invariants, the trace generation of the invariants of
+`SL_n^g`, the Razmyslov degree bound and Sibirskii's bound for `2 × 2` matrices, Donkin's
+generation by characteristic coefficients over every commutative ring with the surjectivity of
+restriction to `SL_n^m`, the multilinear Cayley–Hamilton identity, the trace polynomials of words in
+`SL_n`, the integral invariants of tuples of `2 × 2` matrices with the polynomial ring for pairs of
+matrices, the centralizer of a matrix with invertible discriminant and the trace of the adjoint
+action, the invariants of quiver representations by traces (Le Bruyn–Procesi) and by
+characteristic coefficients (Donkin) of oriented cycles, the matrix semi-invariants as
+determinants, and the matrix invariants of the orthogonal and symplectic groups (Layer 10).
 
 Not statable at the pins, and therefore not stated: the stable ring `Λ_R` with its Hall form,
 `ω`, the free elementary generators and the stable Frobenius characteristic (no inverse-limit
@@ -45,7 +56,13 @@ its cell modules and the trace filtration (no Brauer-algebra carrier exists; onl
 combinatorics and the orthogonal and symplectic generator actions do); the symplectic first
 fundamental theorem, the symplectic harmonic classification `ℓ(λ) ≤ l` and the symplectic
 multiplicity spaces (only the two-strand `TauCeti.symplecticCupCap` exists, no cup-cap at an
-arbitrary pair of slots).
+arbitrary pair of slots). Of Layer 10, the invariants of `GL_n^g` (§10.6) are not stated: the
+conjugation action on the determinant localization has no carrier at the pins. Nor are the
+Nagata–Higman theorem (Mathlib has no powers in a non-unital algebra to state `x ^ n = 0`),
+the base change and Vaccarino comparisons of §10.8 (they need the scheme invariants as a functor of
+the coefficient ring) or Zubkov's relations (no carrier for the symbolic ring `N_σ`). The
+`PGL_n` statement of §10.4 is the `GL_n` statement, since the action factors through
+`Matrix.ProjGenLinGroup`.
 -/
 
 namespace TauCetiRoadmap.RepresentationTheory.SchurWeyl
@@ -58,7 +75,7 @@ open scoped TensorProduct DirectSum
 /-- **The Specht sign-transpose isomorphism** `S^λ ⊗ sgn_n ≅ S^{λᵗ}` in `FDRep ℚ (Perm (Fin n))`,
 with `sgn_n` the one-dimensional sign representation (Fulton–Harris, Lecture 4, Exercise 4.4;
 James, Chapter 4 and Theorem 8.15). -/
-theorem spechtModule_tensor_sign_iso {n : ℕ} (μ : n.Partition) :
+theorem nonempty_spechtModule_tensor_sign_iso {n : ℕ} (μ : n.Partition) :
     Nonempty (MonoidalCategoryStruct.tensorObj (TauCeti.spechtModule (R := ℚ) μ)
         (FDRep.ofLinearCharacter (TauCeti.signLinearCharacter ℚ (Fin n)))
       ≅ TauCeti.spechtModule (R := ℚ) μ.conjugate) := sorry
@@ -88,20 +105,20 @@ noncomputable def inducedSpecht {a b : ℕ} (lam : a.Partition) (mu : b.Partitio
 
 /-- Transposing the two inducing shapes and the output shape preserves the induced Specht
 multiplicity space (James, Theorem 16.4; the sign projection formula). -/
-theorem inducedSpechtTranspose {a b : ℕ} (lam : a.Partition) (mu : b.Partition)
+theorem nonempty_inducedSpecht_transpose_equiv {a b : ℕ} (lam : a.Partition) (mu : b.Partition)
     (nu : (a + b).Partition) :
     Nonempty (Representation.IntertwiningMap (TauCeti.spechtModule (R := ℚ) nu).ρ (inducedSpecht lam mu)
       ≃ₗ[ℚ] Representation.IntertwiningMap (TauCeti.spechtModule (R := ℚ) nu.conjugate).ρ
         (inducedSpecht lam.conjugate mu.conjugate)) := sorry
 
 /-- Transposing both factors of an internal Specht tensor product cancels the two sign twists. -/
-theorem kroneckerDoubleTranspose {n : ℕ} (lam mu : n.Partition) :
+theorem nonempty_kronecker_double_transpose_iso {n : ℕ} (lam mu : n.Partition) :
     Nonempty (MonoidalCategoryStruct.tensorObj
       (TauCeti.spechtModule (R := ℚ) lam.conjugate) (TauCeti.spechtModule (R := ℚ) mu.conjugate) ≅
       MonoidalCategoryStruct.tensorObj (TauCeti.spechtModule (R := ℚ) lam) (TauCeti.spechtModule (R := ℚ) mu)) := sorry
 
 /-- Transposing one factor of an internal Specht tensor product twists the product by sign. -/
-theorem kroneckerSingleTranspose {n : ℕ} (lam mu : n.Partition) :
+theorem nonempty_kronecker_single_transpose_iso {n : ℕ} (lam mu : n.Partition) :
     Nonempty (MonoidalCategoryStruct.tensorObj
       (TauCeti.spechtModule (R := ℚ) lam.conjugate) (TauCeti.spechtModule (R := ℚ) mu) ≅
       MonoidalCategoryStruct.tensorObj
@@ -416,5 +433,431 @@ theorem harmonicTensors_decomposition (n q : ℕ)
               (fun lam : {lam : q.Partition // OrthAdmissible n lam} =>
                 TensorProduct.map LinearMap.id ((TauCeti.spechtModuleℂ lam.1).ρ σ))
             ∘ₗ e.toLinearMap := sorry
+
+/-! ## Layer 10: invariants of matrices under simultaneous conjugation -/
+
+section MatrixInvariants
+
+universe u
+
+/-- The coordinate ring `K[M_n^m]` of `m`-tuples of `n × n` matrices: the variable `(i, a, b)` is
+the `(a, b)` entry of the `i`-th matrix. -/
+abbrev TupleCoord (K : Type*) [CommRing K] (m n : ℕ) := MvPolynomial (Fin m × Fin n × Fin n) K
+
+/-- The generic `m`-tuple of `n × n` matrices over `K[M_n^m]`. -/
+noncomputable def genericTuple (K : Type*) [CommRing K] (m n : ℕ) (i : Fin m) :
+    Matrix (Fin n) (Fin n) (TupleCoord K m n) :=
+  Matrix.of fun a b => MvPolynomial.X (i, a, b)
+
+/-- Evaluation of a coordinate function at an `S`-valued tuple of matrices. -/
+noncomputable def evalTuple {K S : Type*} [CommRing K] [CommRing S] [Algebra K S] {m n : ℕ}
+    (A : Fin m → Matrix (Fin n) (Fin n) S) : TupleCoord K m n →ₐ[K] S :=
+  MvPolynomial.aeval fun p => A p.1 p.2.1 p.2.2
+
+/-- Simultaneous conjugation by `g` on coordinate functions: `f ↦ (X ↦ f(g X g⁻¹))`, the action of
+`g⁻¹` for the convention `(g · f)(X) = f(g⁻¹ X g)`; the fixed subalgebras are the same. -/
+noncomputable def conjSubst {K : Type*} [CommRing K] {m n : ℕ} (g : GL (Fin n) K) :
+    TupleCoord K m n →ₐ[K] TupleCoord K m n :=
+  evalTuple fun i => (g : Matrix (Fin n) (Fin n) K).map (algebraMap K (TupleCoord K m n)) *
+    genericTuple K m n i * ((g⁻¹ : GL (Fin n) K) : Matrix (Fin n) (Fin n) K).map
+      (algebraMap K (TupleCoord K m n))
+
+/-- The functions fixed by simultaneous conjugation by every element of `GL_n(K)`. -/
+noncomputable def matrixInvariants (K : Type*) [CommRing K] (m n : ℕ) :
+    Subalgebra K (TupleCoord K m n) :=
+  ⨅ g : GL (Fin n) K, AlgHom.equalizer (conjSubst g) (AlgHom.id K _)
+
+/-- The functions fixed by simultaneous conjugation by every element of `SL_n(K)`. -/
+noncomputable def slMatrixInvariants (K : Type*) [CommRing K] (m n : ℕ) :
+    Subalgebra K (TupleCoord K m n) :=
+  ⨅ g : Matrix.SpecialLinearGroup (Fin n) K,
+    AlgHom.equalizer (conjSubst (Matrix.SpecialLinearGroup.toGL g)) (AlgHom.id K _)
+
+/-- The trace of the word `w` in the generic matrices. -/
+noncomputable def wordTrace (K : Type*) [CommRing K] (m n : ℕ) (w : FreeMonoid (Fin m)) :
+    TupleCoord K m n :=
+  Matrix.trace (FreeMonoid.lift (genericTuple K m n) w)
+
+/-- **The first fundamental theorem for matrices** (Procesi 1976; Razmyslov 1974): over a field
+of characteristic zero, the functions on `m`-tuples of `n × n` matrices invariant under
+simultaneous conjugation are generated by the traces of words in the generic matrices. -/
+theorem matrixInvariants_eq_adjoin_wordTrace (K : Type*) [Field K] [CharZero K] (m n : ℕ) :
+    matrixInvariants K m n = Algebra.adjoin K (Set.range (wordTrace K m n)) := sorry
+
+/-- Over an infinite field, `SL_n` and `GL_n` have the same invariants on matrix tuples. -/
+theorem slMatrixInvariants_eq (K : Type*) [Field K] [Infinite K] (m n : ℕ) :
+    slMatrixInvariants K m n = matrixInvariants K m n := sorry
+
+/-- `i` is the least element of its `σ`-cycle. -/
+def IsCycleMin {N : ℕ} (σ : Equiv.Perm (Fin N)) (i : Fin N) : Prop :=
+  ∀ j, σ.SameCycle i j → i ≤ j
+
+instance {N : ℕ} (σ : Equiv.Perm (Fin N)) : DecidablePred (IsCycleMin σ) := fun _ => by
+  unfold IsCycleMin; infer_instance
+
+/-- The product `w i * w (σ i) * w (σ² i) * ⋯` along the `σ`-cycle of `i`. -/
+noncomputable def cycleWord {M : Type*} [Monoid M] {N : ℕ} (σ : Equiv.Perm (Fin N))
+    (w : Fin N → M) (i : Fin N) : M :=
+  ((List.range (Function.minimalPeriod σ i)).map fun r => w ((σ ^ r) i)).prod
+
+/-- The multilinear trace function `tr_σ(X₁, …, X_N)`: the product over the cycles
+`(i, σ i, σ² i, …)` of `σ` of `tr(X_i X_{σ i} X_{σ² i} ⋯)`. -/
+noncomputable def cycleTrace {R : Type*} [CommRing R] {n N : ℕ} (σ : Equiv.Perm (Fin N))
+    (X : Fin N → Matrix (Fin n) (Fin n) R) : R :=
+  ∏ i ∈ Finset.univ.filter (IsCycleMin σ), Matrix.trace (cycleWord σ X i)
+
+/-- **Multilinear invariants are traces of permutations**: `tr_σ(X)` is the trace of
+`σ⁻¹ ∘ (X₁ ⊗ ⋯ ⊗ X_N)` on `(Rⁿ)^{⊗N}`, with `σ` acting through `TauCeti.permTensorAction`. -/
+theorem trace_permTensorAction_comp_map {R : Type*} [CommRing R] {n N : ℕ}
+    (σ : Equiv.Perm (Fin N)) (X : Fin N → Matrix (Fin n) (Fin n) R) :
+    LinearMap.trace R _ (TauCeti.permTensorAction R n N σ⁻¹ ∘ₗ
+        PiTensorProduct.map fun j => Matrix.toLin' (X j)) = cycleTrace σ X := sorry
+
+/-- The antisymmetrizer of the first `n + 1` letters in `K[S_N]`. -/
+noncomputable def firstAntisymmetrizer (K : Type*) [CommRing K] {n N : ℕ} (h : n + 1 ≤ N) :
+    MonoidAlgebra K (Equiv.Perm (Fin N)) :=
+  ∑ τ : Equiv.Perm (Fin (n + 1)),
+    (((Equiv.Perm.sign τ : ℤˣ) : ℤ) : K) • MonoidAlgebra.single (τ.viaEmbedding (Fin.castLEEmb h)) 1
+
+/-- **The kernel of `K[S_N] → End((Kⁿ)^{⊗N})`** in characteristic zero, for `N > n`: the
+two-sided ideal generated by the antisymmetrizer of `n + 1` letters, the sum of the isotypic
+components of the shapes with more than `n` rows. -/
+theorem ker_permTensorActionAlgHom (K : Type*) [Field K] [CharZero K] {n N : ℕ}
+    (h : n + 1 ≤ N) :
+    LinearMap.ker (TauCeti.permTensorActionAlgHom K n N).toLinearMap =
+      Submodule.span K {x | ∃ a b, x = a * firstAntisymmetrizer K h * b} := sorry
+
+/-- **Mixed tensors**: over an infinite field there is no nonzero `GL_n`-equivariant map
+`(Kⁿ)^{⊗p} → (Kⁿ)^{⊗q}` for `p ≠ q`. -/
+theorem intertwiningMap_tensorPowerRep_eq_zero (K : Type*) [Field K] [Infinite K] (n : ℕ)
+    {p q : ℕ} (hpq : p ≠ q)
+    (f : Representation.IntertwiningMap (TauCeti.tensorPowerRep K n p)
+      (TauCeti.tensorPowerRep K n q)) :
+    f.toLinearMap = 0 := sorry
+
+/-- The polynomial ring on trace symbols `t_w`, one for each word `w`, maps onto the invariants. -/
+noncomputable def traceSymbolMap (K : Type*) [CommRing K] (m n : ℕ) :
+    MvPolynomial (FreeMonoid (Fin m)) K →ₐ[K] TupleCoord K m n :=
+  MvPolynomial.aeval (wordTrace K m n)
+
+/-- The fundamental trace identity in `n + 1` words:
+`∑_{σ ∈ S_{n+1}} sgn(σ) ∏_{cycles} t_{w_i w_{σ i} ⋯}`. -/
+noncomputable def fundamentalTraceIdentity (K : Type*) [CommRing K] (m n : ℕ)
+    (w : Fin (n + 1) → FreeMonoid (Fin m)) : MvPolynomial (FreeMonoid (Fin m)) K :=
+  ∑ σ : Equiv.Perm (Fin (n + 1)), (((Equiv.Perm.sign σ : ℤˣ) : ℤ) : K) •
+    ∏ i ∈ Finset.univ.filter (IsCycleMin σ), MvPolynomial.X (cycleWord σ w i)
+
+/-- The relations: `t_1 = n`, cyclicity `t_{uv} = t_{vu}`, and the fundamental trace identities. -/
+noncomputable def traceRelations (K : Type*) [CommRing K] (m n : ℕ) :
+    Ideal (MvPolynomial (FreeMonoid (Fin m)) K) :=
+  Ideal.span ({MvPolynomial.X 1 - MvPolynomial.C (n : K)} ∪
+    Set.range (fun p : FreeMonoid (Fin m) × FreeMonoid (Fin m) =>
+      MvPolynomial.X (p.1 * p.2) - MvPolynomial.X (p.2 * p.1)) ∪
+    Set.range (fundamentalTraceIdentity K m n))
+
+/-- **The second fundamental theorem for matrices** (Procesi 1976; Razmyslov 1974): in
+characteristic zero every relation among traces of words follows from `t_1 = n`, cyclicity and
+the fundamental trace identity. -/
+theorem ker_traceSymbolMap (K : Type*) [Field K] [CharZero K] (m n : ℕ) :
+    RingHom.ker (traceSymbolMap K m n) = traceRelations K m n := sorry
+
+/-- Invariance of a coordinate function under the group scheme `GL_n` acting by simultaneous
+conjugation, tested on points with values in every `R`-algebra `S` in the universe of `R`. -/
+def IsSchemeConjInvariant {R : Type u} [CommRing R] {m n : ℕ} (f : TupleCoord R m n) : Prop :=
+  ∀ (S : Type u) [CommRing S] [Algebra R S] (P : GL (Fin n) S)
+    (A : Fin m → Matrix (Fin n) (Fin n) S),
+    evalTuple (fun i => (P : Matrix (Fin n) (Fin n) S) * A i *
+      ((P⁻¹ : GL (Fin n) S) : Matrix (Fin n) (Fin n) S)) f = evalTuple A f
+
+/-- The scheme invariants `R[M_n^m]^{GL_n}`. -/
+noncomputable def schemeMatrixInvariants (R : Type u) [CommRing R] (m n : ℕ) :
+    Subalgebra R (TupleCoord R m n) where
+  carrier := {f | IsSchemeConjInvariant f}
+  mul_mem' := by
+    intro a b ha hb S _ _ P A
+    simp only [map_mul, ha S P A, hb S P A]
+  add_mem' := by
+    intro a b ha hb S _ _ P A
+    simp only [map_add, ha S P A, hb S P A]
+  algebraMap_mem' := by
+    intro r S _ _ P A
+    simp only [AlgHom.commutes]
+
+/-- Invariance of a coordinate function on the closed subscheme `SL_n^m`, tested on tuples of
+determinant-one matrices. -/
+def IsSLTupleConjInvariant {R : Type u} [CommRing R] {m n : ℕ} (f : TupleCoord R m n) : Prop :=
+  ∀ (S : Type u) [CommRing S] [Algebra R S] (P : GL (Fin n) S)
+    (A : Fin m → Matrix (Fin n) (Fin n) S), (∀ i, (A i).det = 1) →
+    evalTuple (fun i => (P : Matrix (Fin n) (Fin n) S) * A i *
+      ((P⁻¹ : GL (Fin n) S) : Matrix (Fin n) (Fin n) S)) f = evalTuple A f
+
+/-- The ideal of `SL_n^m` in `R[M_n^m]`. -/
+noncomputable def detOneIdeal (R : Type*) [CommRing R] (m n : ℕ) : Ideal (TupleCoord R m n) :=
+  Ideal.span (Set.range fun i => (genericTuple R m n i).det - 1)
+
+/-- **Invariants of `SL_n^m` in characteristic zero** (Procesi 1976): every
+function on `SL_n^m` invariant under simultaneous conjugation by `GL_n`
+agrees on `SL_n^m` with a polynomial in the traces of words in the generic matrices. -/
+theorem exists_wordTrace_of_isSLTupleConjInvariant (K : Type u) [Field K] [CharZero K] (m n : ℕ)
+    (f : TupleCoord K m n) (hf : IsSLTupleConjInvariant f) :
+    ∃ p ∈ Algebra.adjoin K (Set.range (wordTrace K m n)), f - p ∈ detOneIdeal K m n := sorry
+
+/-- **Integral invariants of `2 × 2` matrices** (Procesi 1984; Donkin 1992;
+Domokos–Kuzmin–Zubkov 2002): over every commutative ring, the scheme invariants of `m`-tuples of
+`2 × 2` matrices are generated by the traces of words and the determinants. -/
+theorem schemeMatrixInvariants_fin_two (R : Type u) [CommRing R] (m : ℕ) :
+    schemeMatrixInvariants R m 2 = Algebra.adjoin R
+      (Set.range (wordTrace R m 2) ∪ Set.range fun i => (genericTuple R m 2 i).det) := sorry
+
+/-- The five rank-two generators `tr A, tr B, det A, det B, tr AB`. -/
+noncomputable def rankTwoGenerators (R : Type*) [CommRing R] : Fin 5 → TupleCoord R 2 2 :=
+  ![(genericTuple R 2 2 0).trace, (genericTuple R 2 2 1).trace, (genericTuple R 2 2 0).det,
+    (genericTuple R 2 2 1).det, (genericTuple R 2 2 0 * genericTuple R 2 2 1).trace]
+
+/-- **Pairs of `2 × 2` matrices over every ring**: `R[M_2²]^{GL_2}` is the polynomial ring on
+`tr A, tr B, det A, det B, tr AB`. -/
+theorem schemeMatrixInvariants_two_two (R : Type u) [CommRing R] :
+    schemeMatrixInvariants R 2 2 = Algebra.adjoin R (Set.range (rankTwoGenerators R)) ∧
+      AlgebraicIndependent R (rankTwoGenerators R) := sorry
+
+/-- **Restriction to `SL_n^m` is surjective on invariants, over every ring** (§10.8 item 4, through
+Donkin's good filtration of `k[M_n^m]`): every function on `SL_n^m` invariant under simultaneous
+conjugation by the group scheme `GL_n` agrees on `SL_n^m` with a `GL_n`-scheme invariant of
+`m`-tuples of `n × n` matrices. -/
+theorem exists_schemeMatrixInvariants_of_isSLTupleConjInvariant (R : Type u) [CommRing R]
+    (m n : ℕ) (f : TupleCoord R m n) (hf : IsSLTupleConjInvariant f) :
+    ∃ g ∈ schemeMatrixInvariants R m n, f - g ∈ detOneIdeal R m n := sorry
+
+/-- **The Razmyslov bound** (§10.7): in characteristic zero the invariants of `m`-tuples of
+`n × n` matrices are generated by the traces of words of length at most `n²`. -/
+theorem matrixInvariants_eq_adjoin_wordTrace_length_le (K : Type*) [Field K] [CharZero K]
+    (m n : ℕ) :
+    matrixInvariants K m n =
+      Algebra.adjoin K (wordTrace K m n '' {w | w.toList.length ≤ n ^ 2}) := sorry
+
+/-- **`2 × 2` matrices in characteristic zero** (Sibirskii; §10.7 with `N(2) = 3`): traces of words
+of length at most three generate. -/
+theorem matrixInvariants_two_eq_adjoin_wordTrace_length_le_three (K : Type*) [Field K]
+    [CharZero K] (m : ℕ) :
+    matrixInvariants K m 2 = Algebra.adjoin K (wordTrace K m 2 '' {w | w.toList.length ≤ 3}) := sorry
+
+/-- The characteristic coefficient `σ_j(Y)`, with `det(t + Y) = ∑_j t^(n - j) σ_j(Y)`: so
+`σ_0 = 1`, `σ_1 = tr` and `σ_n = det`. -/
+noncomputable def charCoeff {S : Type*} [CommRing S] {n : ℕ} (Y : Matrix (Fin n) (Fin n) S)
+    (j : ℕ) : S :=
+  (-1) ^ j * Y.charpoly.coeff (n - j)
+
+/-- The characteristic coefficient `σ_j(w)` of the word `w` in the generic matrices. -/
+noncomputable def charCoeffWord (R : Type*) [CommRing R] (m n : ℕ) (j : ℕ)
+    (w : FreeMonoid (Fin m)) : TupleCoord R m n :=
+  charCoeff (FreeMonoid.lift (genericTuple R m n) w) j
+
+/-- **Donkin's theorem over every commutative ring** (§10.8 item 1): the scheme invariants of
+`m`-tuples of `n × n` matrices are generated by the characteristic coefficients of words. -/
+theorem schemeMatrixInvariants_eq_adjoin_charCoeffWord (R : Type u) [CommRing R] (m n : ℕ) :
+    schemeMatrixInvariants R m n = Algebra.adjoin R
+      {f | ∃ j ∈ Finset.Icc 1 n, ∃ w : FreeMonoid (Fin m), f = charCoeffWord R m n j w} :=
+  sorry
+
+/-- The left side of the multilinear Cayley–Hamilton identity: the sum over `τ ∈ S_(n+1)` of
+`sgn(τ)` times the product of the traces along the cycles of `τ` not containing `0`, times the
+product `X_(τ 0) X_(τ² 0) ⋯` along the cycle of `0`, with `X_0 = 1`. -/
+noncomputable def multilinearCayleyHamiltonSum {R : Type*} [CommRing R] {n : ℕ}
+    (X : Fin n → Matrix (Fin n) (Fin n) R) : Matrix (Fin n) (Fin n) R :=
+  let Y : Fin (n + 1) → Matrix (Fin n) (Fin n) R := Fin.cons 1 X
+  ∑ τ : Equiv.Perm (Fin (n + 1)), (((Equiv.Perm.sign τ : ℤˣ) : ℤ) : R) •
+    ((∏ i ∈ Finset.univ.filter (fun i => IsCycleMin τ i ∧ i ≠ 0),
+        Matrix.trace (cycleWord τ Y i)) • cycleWord τ Y 0)
+
+/-- **The multilinear Cayley–Hamilton identity** over every commutative ring (§10.9 item 2). -/
+theorem multilinearCayleyHamilton {R : Type*} [CommRing R] {n : ℕ}
+    (X : Fin n → Matrix (Fin n) (Fin n) R) : multilinearCayleyHamiltonSum X = 0 := sorry
+
+/-- **Trace polynomials of words in `SL_n`** (§10.9 item 3): the trace of every word in `m`
+elements of `SL_n(R)` is a fixed integer polynomial, independent of `R`, in the traces of positive
+words and the characteristic coefficients `σ_j` of the generators. -/
+theorem exists_tracePolynomial_SL (m n : ℕ) (w : FreeGroup (Fin m)) :
+    ∃ P : MvPolynomial (FreeMonoid (Fin m) ⊕ (Fin m × ℕ)) ℤ,
+      ∀ (R : Type) [CommRing R] (A : Fin m → Matrix.SpecialLinearGroup (Fin n) R),
+        ((FreeGroup.lift A w : Matrix.SpecialLinearGroup (Fin n) R) :
+            Matrix (Fin n) (Fin n) R).trace =
+          MvPolynomial.eval₂ (Int.castRingHom R)
+            (Sum.elim
+              (fun u => (FreeMonoid.lift (fun i => (A i : Matrix (Fin n) (Fin n) R)) u).trace)
+              (fun p => charCoeff (A p.1 : Matrix (Fin n) (Fin n) R) p.2)) P := sorry
+
+/-- **Centralizers under an invertible discriminant** (§10.11 item 1): if the characteristic
+polynomial of `g` has invertible discriminant, the matrices commuting with `g` are the polynomials
+in `g`. -/
+theorem centralizer_eq_adjoin_of_isUnit_discr {R : Type*} [CommRing R] {n : ℕ}
+    (g : Matrix (Fin n) (Fin n) R) (hg : IsUnit g.discr) :
+    Subalgebra.centralizer R {g} = Algebra.adjoin R {g} := sorry
+
+/-- **The trace of the adjoint action** (§10.11 item 2): conjugation by `A` on `M_n(R)` has trace
+`tr A · tr A⁻¹`. -/
+theorem trace_conjLinear {R : Type*} [CommRing R] {n : ℕ} (A : GL (Fin n) R) :
+    LinearMap.trace R (Matrix (Fin n) (Fin n) R)
+        (LinearMap.mulLeft R (A : Matrix (Fin n) (Fin n) R) ∘ₗ
+          LinearMap.mulRight R ((A⁻¹ : GL (Fin n) R) : Matrix (Fin n) (Fin n) R)) =
+      (A : Matrix (Fin n) (Fin n) R).trace *
+        ((A⁻¹ : GL (Fin n) R) : Matrix (Fin n) (Fin n) R).trace := sorry
+
+/-! ### Quiver representations (§10.12) -/
+
+section QuiverInvariants
+
+variable {V A : Type*} [Fintype V] [DecidableEq V] [Fintype A]
+
+/-- The coordinate ring `K[Rep(Q, α)]` of the representations of dimension vector `α` of the quiver
+with arrows `a : s a → t a`: the variable `⟨a, i, j⟩` is the `(i, j)` entry of the matrix of `a`. -/
+abbrev QuiverCoord (K : Type*) [CommRing K] (s t : A → V) (α : V → ℕ) :=
+  MvPolynomial (Σ a : A, Fin (α (t a)) × Fin (α (s a))) K
+
+/-- The generic matrix of the arrow `a`. -/
+noncomputable def quiverGenericMatrix (K : Type*) [CommRing K] (s t : A → V) (α : V → ℕ) (a : A) :
+    Matrix (Fin (α (t a))) (Fin (α (s a))) (QuiverCoord K s t α) :=
+  Matrix.of fun i j => MvPolynomial.X ⟨a, i, j⟩
+
+/-- The block matrix `X̃_a` of size `N = Σ_v α v`, with the generic matrix of `a` in the block
+`(t a, s a)` and zero elsewhere. -/
+noncomputable def quiverBlockMatrix (K : Type*) [CommRing K] (s t : A → V) (α : V → ℕ) (a : A) :
+    Matrix (Σ v, Fin (α v)) (Σ v, Fin (α v)) (QuiverCoord K s t α) :=
+  fun p q => if h : p.1 = t a ∧ q.1 = s a then
+      quiverGenericMatrix K s t α a (Fin.cast (congrArg α h.1) p.2) (Fin.cast (congrArg α h.2) q.2)
+    else 0
+
+/-- The base change `X_a ↦ g_(t a) X_a g_(s a)⁻¹` on coordinate functions. -/
+noncomputable def quiverConjSubst {K : Type*} [CommRing K] {s t : A → V} {α : V → ℕ}
+    (g : ∀ v, GL (Fin (α v)) K) : QuiverCoord K s t α →ₐ[K] QuiverCoord K s t α :=
+  MvPolynomial.aeval fun p =>
+    let gt : Matrix (Fin (α (t p.1))) (Fin (α (t p.1))) K := (g (t p.1) : GL _ K)
+    let gs : Matrix (Fin (α (s p.1))) (Fin (α (s p.1))) K := ((g (s p.1))⁻¹ : GL _ K)
+    let Y : Matrix (Fin (α (t p.1))) (Fin (α (s p.1))) (QuiverCoord K s t α) :=
+      gt.map (algebraMap K (QuiverCoord K s t α)) * quiverGenericMatrix K s t α p.1 *
+        gs.map (algebraMap K (QuiverCoord K s t α))
+    Y p.2.1 p.2.2
+
+/-- The invariants `I(Q, α)` of `GL(α) = ∏_v GL_(α v)(K)`. -/
+noncomputable def quiverInvariants (K : Type*) [CommRing K] (s t : A → V) (α : V → ℕ) :
+    Subalgebra K (QuiverCoord K s t α) :=
+  ⨅ g : ∀ v, GL (Fin (α v)) K, AlgHom.equalizer (quiverConjSubst g) (AlgHom.id K _)
+
+/-- The characteristic coefficient `σ_j(Y)` of a square matrix with any finite index type, with
+`det(t + Y) = ∑_j t^(card - j) σ_j(Y)`; meaningful for `j ≤ card`. -/
+noncomputable def charCoeffIdx {S ι : Type*} [CommRing S] [Fintype ι] [DecidableEq ι]
+    (Y : Matrix ι ι S) (j : ℕ) : S :=
+  (-1) ^ j * Y.charpoly.coeff (Fintype.card ι - j)
+
+/-- **Le Bruyn–Procesi** (§10.12 item 1): in characteristic zero the invariants of quiver
+representations are generated by the traces of words in the block matrices, that is, by the traces
+of the oriented cycles. -/
+theorem quiverInvariants_eq_adjoin_trace (K : Type*) [Field K] [CharZero K] (s t : A → V)
+    (α : V → ℕ) :
+    quiverInvariants K s t α = Algebra.adjoin K
+      (Set.range fun w : FreeMonoid A => (FreeMonoid.lift (quiverBlockMatrix K s t α) w).trace) :=
+  sorry
+
+/-- **Donkin's theorem for quivers** (§10.12 item 2): over every infinite field the invariants of
+quiver representations are generated by the characteristic coefficients of words in the block
+matrices, that is, of the oriented cycles. -/
+theorem quiverInvariants_eq_adjoin_charCoeff (K : Type*) [Field K] [Infinite K] (s t : A → V)
+    (α : V → ℕ) :
+    quiverInvariants K s t α = Algebra.adjoin K
+      {f | ∃ j ∈ Finset.Icc 1 (∑ v, α v), ∃ w : FreeMonoid A,
+        f = charCoeffIdx (FreeMonoid.lift (quiverBlockMatrix K s t α) w) j} :=
+  sorry
+
+end QuiverInvariants
+
+/-- The substitution `X_i ↦ g X_i h⁻¹` of the Kronecker quiver. -/
+noncomputable def kroneckerSubst {K : Type*} [CommRing K] {m n : ℕ}
+    (g h : GL (Fin n) K) : TupleCoord K m n →ₐ[K] TupleCoord K m n :=
+  evalTuple fun i => (g : Matrix (Fin n) (Fin n) K).map (algebraMap K (TupleCoord K m n)) *
+    genericTuple K m n i * ((h⁻¹ : GL (Fin n) K) : Matrix (Fin n) (Fin n) K).map
+      (algebraMap K (TupleCoord K m n))
+
+/-- The matrix semi-invariants `K[M_n^m]^(SL_n × SL_n)`. -/
+noncomputable def kroneckerSemiInvariants (K : Type*) [CommRing K] (m n : ℕ) :
+    Subalgebra K (TupleCoord K m n) :=
+  ⨅ gh : Matrix.SpecialLinearGroup (Fin n) K × Matrix.SpecialLinearGroup (Fin n) K,
+    AlgHom.equalizer (kroneckerSubst (Matrix.SpecialLinearGroup.toGL gh.1)
+      (Matrix.SpecialLinearGroup.toGL gh.2)) (AlgHom.id K _)
+
+/-- **Matrix semi-invariants as determinants** (§10.12 item 4; Derksen–Weyman, Domokos–Zubkov,
+Schofield–Van den Bergh): over an infinite field, `K[M_n^m]^(SL_n × SL_n)` is generated by the
+`det(X_1 ⊗ T_1 + ⋯ + X_m ⊗ T_m)`. -/
+theorem kroneckerSemiInvariants_eq_adjoin_det (K : Type*) [Field K] [Infinite K] (m n : ℕ) :
+    kroneckerSemiInvariants K m n = Algebra.adjoin K
+      {f | ∃ (d : ℕ) (T : Fin m → Matrix (Fin d) (Fin d) K),
+        f = (∑ i, Matrix.kroneckerMap (· * ·) (genericTuple K m n i)
+          ((T i).map (algebraMap K (TupleCoord K m n)))).det} :=
+  sorry
+
+/-! ### Orthogonal and symplectic groups (§10.13) -/
+
+/-- Coordinates on `m`-tuples of square matrices indexed by `ι`. -/
+abbrev IdxTupleCoord (K : Type*) [CommRing K] (m : ℕ) (ι : Type*) := MvPolynomial (Fin m × ι × ι) K
+
+/-- The generic `m`-tuple of matrices indexed by `ι`. -/
+noncomputable def idxGenericTuple (K : Type*) [CommRing K] (m : ℕ) (ι : Type*) (i : Fin m) :
+    Matrix ι ι (IdxTupleCoord K m ι) :=
+  Matrix.of fun a b => MvPolynomial.X (i, a, b)
+
+/-- Simultaneous conjugation `X ↦ g X g'` on coordinate functions, `g'` the inverse of `g`. -/
+noncomputable def idxConjSubst {K : Type*} [CommRing K] {m : ℕ} {ι : Type*} [Fintype ι]
+    (g g' : Matrix ι ι K) : IdxTupleCoord K m ι →ₐ[K] IdxTupleCoord K m ι :=
+  MvPolynomial.aeval fun p => (g.map (algebraMap K (IdxTupleCoord K m ι)) *
+    idxGenericTuple K m ι p.1 * g'.map (algebraMap K (IdxTupleCoord K m ι))) p.2.1 p.2.2
+
+/-- The invariants of `O_n(K) = {g | g gᵀ = 1}` acting by simultaneous conjugation. -/
+noncomputable def orthMatrixInvariants (K : Type*) [CommRing K] (m n : ℕ) :
+    Subalgebra K (IdxTupleCoord K m (Fin n)) :=
+  ⨅ g : {g : Matrix (Fin n) (Fin n) K // g * g.transpose = 1},
+    AlgHom.equalizer (idxConjSubst g.1 g.1.transpose) (AlgHom.id K _)
+
+/-- The invariants of `Sp_(2l)(K) = Matrix.symplecticGroup (Fin l) K` acting by simultaneous
+conjugation; the inverse of `g` is `-J gᵀ J`. -/
+noncomputable def sympMatrixInvariants (K : Type*) [CommRing K] (m l : ℕ) :
+    Subalgebra K (IdxTupleCoord K m (Fin l ⊕ Fin l)) :=
+  ⨅ g : Matrix.symplecticGroup (Fin l) K,
+    AlgHom.equalizer (idxConjSubst g.1 (-(Matrix.J (Fin l) K * g.1.transpose * Matrix.J (Fin l) K)))
+      (AlgHom.id K _)
+
+/-- The word `w` in the letters `X_i` (`Sum.inl i`) and `X_i^*` (`Sum.inr i`), for an adjoint
+operation `adj`. -/
+noncomputable def adjointWord {K : Type*} [CommRing K] {m : ℕ} {ι : Type*} [Fintype ι]
+    [DecidableEq ι]
+    (adj : Matrix ι ι (IdxTupleCoord K m ι) → Matrix ι ι (IdxTupleCoord K m ι))
+    (w : FreeMonoid (Fin m ⊕ Fin m)) : Matrix ι ι (IdxTupleCoord K m ι) :=
+  FreeMonoid.lift (Sum.elim (idxGenericTuple K m ι) fun i => adj (idxGenericTuple K m ι i)) w
+
+/-- **Matrix invariants of `O_n`** (§10.13 item 1; Procesi, Zubkov): over an infinite field with
+`2 ≠ 0`, generated by the characteristic coefficients of words in the `X_i` and `X_iᵀ`. -/
+theorem orthMatrixInvariants_eq_adjoin_charCoeff (K : Type*) [Field K] [Infinite K]
+    (hK : (2 : K) ≠ 0) (m n : ℕ) :
+    orthMatrixInvariants K m n = Algebra.adjoin K
+      {f | ∃ j ∈ Finset.Icc 1 n, ∃ w : FreeMonoid (Fin m ⊕ Fin m),
+        f = charCoeffIdx (adjointWord Matrix.transpose w) j} :=
+  sorry
+
+/-- **Matrix invariants of `O_n` in characteristic zero** (§10.13 item 1; Procesi 1976): traces
+of words in the `X_i` and `X_iᵀ` generate. -/
+theorem orthMatrixInvariants_eq_adjoin_trace (K : Type*) [Field K] [CharZero K] (m n : ℕ) :
+    orthMatrixInvariants K m n = Algebra.adjoin K
+      (Set.range fun w : FreeMonoid (Fin m ⊕ Fin m) => (adjointWord Matrix.transpose w).trace) :=
+  sorry
+
+/-- **Matrix invariants of `Sp_(2l)`** (§10.13 item 1; Procesi, Zubkov): over every infinite
+field, generated by the characteristic coefficients of words in the `X_i` and their symplectic
+adjoints `X_i^* = -J X_iᵀ J`. -/
+theorem sympMatrixInvariants_eq_adjoin_charCoeff (K : Type*) [Field K] [Infinite K] (m l : ℕ) :
+    sympMatrixInvariants K m l = Algebra.adjoin K
+      {f | ∃ j ∈ Finset.Icc 1 (2 * l), ∃ w : FreeMonoid (Fin m ⊕ Fin m),
+        f = charCoeffIdx (adjointWord (fun X => -((Matrix.J (Fin l) K).map
+          (algebraMap K (IdxTupleCoord K m (Fin l ⊕ Fin l))) * X.transpose *
+          (Matrix.J (Fin l) K).map (algebraMap K (IdxTupleCoord K m (Fin l ⊕ Fin l))))) w) j} :=
+  sorry
+
+end MatrixInvariants
 
 end TauCetiRoadmap.RepresentationTheory.SchurWeyl
