@@ -102,7 +102,7 @@ attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 `S³` has slice genus `(p − 1)(q − 1)/2` (Kronheimer–Mrowka, *Gauge theory for embedded surfaces I*;
 Rasmussen, *Khovanov homology and the slice genus*, Corollary 1, whose route through Rasmussen's
 invariant the roadmap follows; the library's other proofs go through `τ` and through the `sl(N)`
-invariants `s_N` of the EquivariantGlNLinkHomology roadmap). -/
+invariants `s_N` of the GlNLinkHomologyFunctoriality roadmap). -/
 theorem sliceGenus_torusKnot {p q : ℤ} (hp : 2 ≤ p) (hq : 2 ≤ q) (hpq : IsCoprime p q) :
     sliceGenus (torusKnot p q hpq) = (((p - 1) * (q - 1) / 2).toNat : ℕ∞) := by
   sorry
