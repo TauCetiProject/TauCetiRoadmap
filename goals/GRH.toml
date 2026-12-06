@@ -1,5 +1,4 @@
 description = "The generalized Riemann hypothesis for Dirichlet L-functions, the end theorems of the roadmap family ShortGRH: for every Dirichlet character χ and every s with Re s > 1/2, L(s, χ) ≠ 0 unless χ is principal and s = 1. For the trivial character this is the Riemann hypothesis for the Riemann zeta function, Mathlib's `RiemannHypothesis`. Follow the roadmaps; results may be generalised and proved by other routes, and the formal Lean proof is not to be copied. Only where a roadmap of that family is demonstrably wrong or misses a step, and the formal proof shows what is right, correct it in a form consistent with the formal proof and say so in the pull request."
-owner = "TauCetiProject/roadmap-reviewers"
 assignable = true
 # The roots are the roadmaps under TauCetiRoadmap/ShortGRH/. The layer of each titled "Comparison
 # with the standard theory" is outside the goal unless the goal needs it.

@@ -10,16 +10,16 @@ proved by other routes, and the formal Lean proof is not to be copied. Only wher
 family is demonstrably wrong or misses a step, and the formal proof shows what is right, correct it
 in a form consistent with the formal proof and say so in the pull request.
 
-Owner: TauCetiProject/roadmap-reviewers. Roots: ShortGRH (all of it);
-OneSidedPrimeSumBoundsAndAdmissibleData (all of it); DivisibilityOfThetaDerivatives (all of it);
-ThetaLiftChainsAndTheSeesawIdentity (all of it); CompositeThetaLiftsAndShortForms (all of it);
-SecondMomentsOfPoincareSeries (all of it); RemainingAndMainTermsOfSecondMoments (all of it);
-PairsOfFramesAtOnePlace (all of it); DeterminantsOfThetaLiftChains (all of it);
-NormsOfThetaLiftsAndExchangeIdentities (all of it); CongruencesOfTwistedThetaLifts (all of it);
-SelmerBoundsForAnticyclotomicTwists (all of it); AdelicUnitaryGroupsAndAlgebraicModularForms (all of
-it); ZeroFreeRegionsAndPrimesInShortWindows (all of it); ThetaFunctionsAndUnitsOfCMLattices (all of
-it); IdelicReciprocityCountsAndCyclotomicClassGroups (all of it); CohomologyOfFunctorsOnTestRings
-(all of it); HolomorphicDiscreteSeriesOfUnitaryGroups (all of it);
+Roots: ShortGRH (all of it); OneSidedPrimeSumBoundsAndAdmissibleData (all of it);
+DivisibilityOfThetaDerivatives (all of it); ThetaLiftChainsAndTheSeesawIdentity (all of it);
+CompositeThetaLiftsAndShortForms (all of it); SecondMomentsOfPoincareSeries (all of it);
+RemainingAndMainTermsOfSecondMoments (all of it); PairsOfFramesAtOnePlace (all of it);
+DeterminantsOfThetaLiftChains (all of it); NormsOfThetaLiftsAndExchangeIdentities (all of it);
+CongruencesOfTwistedThetaLifts (all of it); SelmerBoundsForAnticyclotomicTwists (all of it);
+AdelicUnitaryGroupsAndAlgebraicModularForms (all of it); ZeroFreeRegionsAndPrimesInShortWindows (all
+of it); ThetaFunctionsAndUnitsOfCMLattices (all of it);
+IdelicReciprocityCountsAndCyclotomicClassGroups (all of it); CohomologyOfFunctorsOnTestRings (all of
+it); HolomorphicDiscreteSeriesOfUnitaryGroups (all of it);
 IntegralRepresentationsOfGeneralLinearGroups (all of it); GaloisRepresentationsOfUnitaryEigenforms
 (all of it); AuxiliaryAlgebraAndAnalysisForThetaLifts (all of it);
 PadicComparisonForFunctorCohomology (all of it); CrystallineRepresentationsAndKisinModules (all of

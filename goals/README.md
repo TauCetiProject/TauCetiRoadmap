@@ -10,7 +10,6 @@ and published beside it. A goal restates no mathematics, so it cannot drift from
 
 ```toml
 description = "Foundations for the p-adic Simpson correspondence"
-owner = "github-login"
 exclude = [{ roadmap = "AInfCohomology", layer = "AI.6" }]
 
 [[root]]
@@ -22,8 +21,8 @@ roadmap = "AInfCohomology"        # no sections: the whole roadmap
 ```
 
 - **`description`** says what the goal is for and whom it serves.
-- **`owner`** is a login or a team to contact about the goal. It is not an approval rule: changes
-  to goal files are approved as roadmap changes are.
+- There is no owner field: `git blame` on the goal file says who set each root, and changes to
+  goal files are approved as roadmap changes are.
 - **`[[root]]`**, one or more. `roadmap` is the roadmap's id, its directory's name, or its path
   (`Completed/IntegralLattices`); see "Filing a roadmap" in the [README](../README.md) for ids.
   A name that could mean an archived roadmap or an active one is an error: write the id or the
@@ -111,7 +110,6 @@ A goal of two sections of one roadmap, as it would be written:
 
 ```toml
 description = "Analytic substitution and the identity and maximum principles for restricted power series, with everything they rest on."
-owner = "github-login"
 assignable = true
 
 [[root]]
@@ -130,7 +128,7 @@ follows the roadmap's README, so today's may differ):
 Goal: Analytic substitution and the identity and maximum principles for restricted power series,
 with everything they rest on.
 
-Owner: github-login. Roots: RestrictedPowerSeries (2.2, 2.4).
+Roots: RestrictedPowerSeries (2.2, 2.4).
 
 This list is a work list: `tauceti work --goal RestrictedPowerSeriesPrinciples` takes its open items
 whose needs are done. An item of a roadmap under Completed/ is listed under its own heading, which a
