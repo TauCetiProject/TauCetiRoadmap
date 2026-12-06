@@ -432,7 +432,7 @@ the density of `SL₂(K)⁴` in `SL₂⁴`, invariant on `SL₂³` under the gro
   points, and both readings on points need `K` infinite.
 
 *Needs:* Tau Ceti `Matrix.sq_eq_trace_smul_sub_det_smul_one_fin_two` (the sum); SchurWeyl
-§10.8 items 2 and 4 and §10.10 at `m = 3` (the invariants of triples); Mathlib `AlgebraicIndependent`,
+§10.8 items 2 and 4 and §10.10 at `m = 3` (the invariants of triples), §10.7 (the characteristic-zero `GL₂` step); Mathlib `AlgebraicIndependent`,
 `IsLocalization.height_map_of_disjoint`, `Ideal.eq_span_singleton_of_height_eq_one`,
 `Ideal.Quotient.mkₐ`, `MvPolynomial.eval`.
 
@@ -543,7 +543,7 @@ at most three of them (Vogt1889, n° 4; Goldman2009, §5.7, whose term printed `
   of products of at most three of `A, B, C, D` in all cyclic orders (a rank computation at random
   points of `SL₂(𝔽_{2^16})⁴`).
 
-*Needs:* §§0.1, 0.3, 0.4; SchurWeyl §10.9 (item 3 at `n = 2`); NonabelianLevelStructures §5.1
+*Needs:* §§0.1, 0.3, 0.4; SchurWeyl §10.9 (item 3 at `n = 2`; item 4 and §10.7 for the commentary over a `ℚ`-algebra only); NonabelianLevelStructures §5.1
 (uniqueness in item 1); Mathlib `FreeGroup`, `FreeGroup.lift`, `FreeGroup.Red`, `MvPolynomial.aeval`, `Finset.sort`.
 
 ### 0.6 The adjoint trace and the squared trace
@@ -2818,7 +2818,7 @@ words and the characteristic coefficients of the generators), §10.11 (item 1: o
 commutative ring the centralizer of a matrix whose characteristic polynomial has invertible
 discriminant is the algebra of polynomials in it; item 2: the trace of `X ↦ A X A⁻¹` on `M_n(R)` is
 `tr A · tr A⁻¹`, and on `𝔰𝔩_n(R)` one less). §§10.8 and 10.10 are used in §0.3, §10.9 item 3 in §0.5,
-§10.11 item 2 in §0.6 and item 1 in §0.8, each at `n = 2`. The identities of §0.1 and the sum
+§10.11 item 2 in §0.6 and item 1 in §0.8, each at `n = 2`. §10.7 (Sibirskii's generators) and §10.9 item 4 enter only the commentary of §0.5 over a `ℚ`-algebra and the characteristic-zero `GL₂` step of §0.3's proof sketch. The identities of §0.1 and the sum
 formula of §0.3 are the rank-two cases of §10.9 items 1–2 and are proved directly.
 
 ### From TauCetiRoadmap.NonabelianLevelStructures
