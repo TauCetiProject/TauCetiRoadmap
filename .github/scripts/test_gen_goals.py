@@ -162,7 +162,7 @@ def worker_read(text: str) -> tuple[dict[str, tuple[str, list[str], list[str]]],
     return items, problems
 
 
-def goal(*roots: tuple[str, list[str] | None], exclude=(), description="A goal.", owner="someone",
+def goal(*roots: tuple[str, list[str] | None], exclude=(), description="A goal.",
          assignable: bool | None = None) -> str:
     out = [f'description = "{description}"']
     if assignable is not None:
