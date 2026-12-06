@@ -175,7 +175,7 @@ finite presentation, the points of the base over which the fibre is smooth of re
 `d` and geometrically integral form a locally constructible set. EGA IV₃, Théorème 9.7.7, and
 Stacks, Lemma 37.30.3 (05F9). -/
 theorem goodLocus_constructible {X S : Scheme.{u}} (q : X ⟶ S) [LocallyOfFinitePresentation q]
-    [QuasiCompact q] (d : ℕ) :
+    [QuasiCompact q] [QuasiSeparated q] (d : ℕ) :
     Topology.IsLocallyConstructible {s : S | SmoothOfRelativeDimension d
       (q.fiberToSpecResidueField s) ∧ GeometricallyIntegral (q.fiberToSpecResidueField s)} := by
   sorry
@@ -217,8 +217,8 @@ structure SmoothnessCertificate {R : Type*} [CommRing R] {n c : ℕ}
 nonsingular scheme: at every nonzero common zero over any extension field of `k`, some maximal
 minor of the Jacobian is nonzero. -/
 theorem SmoothnessCertificate.nonsingular {R : Type*} [CommRing R] {n c : ℕ}
-    {F : Fin c → MvPolynomial (Fin (n + 1)) R} (cert : SmoothnessCertificate F) {k K : Type*}
-    [Field k] [Field K] [Algebra k K] (φ : R →+* k) (hN : φ cert.N ≠ 0) (b : Fin (n + 1) → K)
+    {F : Fin c → MvPolynomial (Fin (n + 1)) R} (cert : SmoothnessCertificate F) {k L : Type*}
+    [Field k] [Field L] [Algebra k L] (φ : R →+* k) (hN : φ cert.N ≠ 0) (b : Fin (n + 1) → L)
     (hb : b ≠ 0) (hF : ∀ a, aeval b (map φ (F a)) = 0) :
     ∃ e, aeval b (jacobianMinor (fun a => map φ (F a)) e) ≠ 0 := by
   sorry
@@ -315,13 +315,16 @@ theorem projectiveHypersurface_eq_projectivePlaneCurve {R : Type u} [CommRing R]
     projectiveHypersurface hG = TauCeti.AlgebraicGeometry.projectivePlaneCurve hG :=
   rfl
 
-/-- The hypersurface is the complete intersection of the single form `F` (`c = 1`). -/
-theorem projectiveHypersurface_eq_projectiveCompleteIntersection {R : Type u} [CommRing R]
+/-- The hypersurface ideal is the complete-intersection ideal of the single form `F` (`c = 1`), so
+`projectiveHypersurface hF` and its structure morphism to `Spec R` rewrite to those of
+`projectiveCompleteIntersection`. -/
+theorem hypersurfaceIdeal_eq_completeIntersectionIdeal {R : Type u} [CommRing R]
     {n d : ℕ} {F : MvPolynomial (Fin (n + 1)) R} (hF : F.IsHomogeneous d) :
-    projectiveHypersurface hF =
-      projectiveCompleteIntersection (F := ![F]) (d := ![d]) (fun a => by
+    hypersurfaceIdeal hF =
+      completeIntersectionIdeal (F := ![F]) (d := ![d]) (fun a => by
         fin_cases a; exact hF) := by
-  sorry
+  ext1
+  simp [hypersurfaceIdeal, completeIntersectionIdeal]
 
 /-- **A certified hypersurface is smooth over a ring in which `N` is a unit**: the case `c = 1` of
 `smoothOfRelativeDimension_projectiveCompleteIntersection`, where the minors are the partial

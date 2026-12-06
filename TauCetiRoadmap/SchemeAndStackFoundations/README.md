@@ -487,7 +487,11 @@ comparison of §4.7.
 `GradedAlgebra`, `Submodule.baseChange`; `exists_integral_inj_algHom_of_fg` and
 `exists_finite_inj_algHom_of_fg` (`Mathlib/RingTheory/NoetherNormalization.lean`, Noether
 normalization over every field, with parameters that need not be linear in the generators),
-`AlgebraicIndependent`, `MvPolynomial.funext`, `AlgebraicGeometry.IsFinite.SpecMap_iff`. Everything
+`AlgebraicIndependent`, `MvPolynomial.funext`, `AlgebraicGeometry.IsFinite.SpecMap_iff`;
+`Scheme.Hom.isConstructible_image` (`Mathlib/AlgebraicGeometry/Morphisms/FinitePresentation.lean`,
+Chevalley's theorem) and `WeierstrassCurve.HasGoodReduction`
+(`Mathlib/AlgebraicGeometry/EllipticCurve/Reduction.lean`, a property of a minimal equation), for
+§0.9a. Everything
 named is used with its Mathlib meaning and never rebuilt.
 
 The local-cohomology supplier is `localCohomology` in
@@ -609,7 +613,21 @@ twisting-sheaf cohomology of projective space in
 `TauCeti/AlgebraicGeometry/Cohomology/ProjectiveSpace/` and
 `TauCeti/AlgebraicGeometry/Cohomology/ProjectiveLine/NegativeTwist.lean`, for §2.6;
 `AlgebraicGeometry.Scheme.muToGm` (`TauCeti/AlgebraicGeometry/Sites/Big/StructureSheaf.lean:217`,
-the inclusion `μ_n → 𝔾_m`), for §2.9; and the declarations cited by name, file and
+the inclusion `μ_n → 𝔾_m`), for §2.9;
+`TauCeti.AlgebraicGeometry.projectivePlaneCurve`, `projectivePlaneCurve.smoothOfRelativeDimension`
+and `projectivePlaneCurve.genus_eq` (`TauCeti/AlgebraicGeometry/Curves/PlaneCurve/`: the plane
+curve `Proj (R[X₀, X₁, X₂] ⧸ (G))`, its smoothness of relative dimension one and its genus
+`(d − 1)(d − 2)/2` when nonsingular and irreducible), `TauCeti.irreducible_of_isHomogeneous` and
+`MvPolynomial.exists_ne_zero_forall_aeval_eq_zero` (`TauCeti/RingTheory/MvPolynomial/CommonZero.lean`:
+irreducibility of a nonsingular form in at least three variables, and a nonzero common zero of
+at most `n` forms in `n + 1` variables over an algebraically closed field),
+`MvPolynomial.locally_isStandardSmoothOfRelativeDimension_quotient` and
+`Algebra.PreSubmersivePresentation.isStandardSmoothOfRelativeDimension_localizationAway`
+(`TauCeti/RingTheory/Smooth/`: smoothness of a hypersurface away from its singular locus, and of a
+submersive presentation localized at its Jacobian), `Proj.isPullback_baseChange`
+(`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.lean`) and
+`Scheme.Hom.genericPoint_eq_of_isDominant` (`TauCeti/AlgebraicGeometry/Morphisms/Dominant.lean`),
+for §§0.9a–0.9b; and the declarations cited by name, file and
 line in §§0.1–0.5, 0.7, 0.10, 0.16–0.18, 0.20, 0.21, 0.23, 0.24, 0.27, 0.29, 0.30, 1.1, 1.3, 2.1, 2.3,
 2.5, 2.6, 2.9, 2.17, 3.1, 3.2, 3.3, 4.1, 4.11, 4.13, 5.1 and 5.9,
 with the hypotheses stated there. In particular, scheme Frobenius takes characteristic `p` as
@@ -1331,9 +1349,10 @@ point `s` of the base, the *reduction* of the model at `s` is the fibre `𝒳_s 
 `P`* when `P (q.fiberToSpecResidueField s)`, and `s` is then a *good point*; the others are *bad*.
 At a maximal ideal `𝔭` of `O_K` above `p` this is reduction modulo `𝔭`. These words are relative
 to a chosen model. Absolute good reduction of a curve over the fraction field of a discrete
-valuation ring, the existence of a smooth proper model, is Mathlib's
-`WeierstrassCurve.HasGoodReduction` for Weierstrass equations and HyperellipticCurves §3.5's
-HasGoodReduction for hyperelliptic equations; `hasGoodReduction_of_model` below compares the two.
+valuation ring is the existence of a smooth proper model; for Weierstrass equations it is Mathlib's
+`WeierstrassCurve.HasGoodReduction` of a minimal equation (`W.minimal R`). The HyperellipticCurves
+roadmap (§3.5), a consumer of this roadmap, identifies it with its own HasGoodReduction for
+hyperelliptic equations.
 SieveMethodsAndPrimePatterns §5.4 says "bad-reduction primes" for the bad maximal ideals of a fixed
 integral model, as here; its Lang–Weil estimate for a fixed model over `O[1/m]` rests on §0.8's
 `generic_fibre_spreading`, of which `exists_good_model` below is the form for models.
@@ -1380,8 +1399,7 @@ smooth, proper, geometrically integral reduction of dimension `n`. On the Lean s
 `finite_setOf_not_good` states the smooth geometrically integral case for a scheme of finite
 presentation over a Dedekind domain. Prove `hasGoodReduction_of_model`: if `X` has a smooth proper
 model over `R_f`, `R` Dedekind, then for every maximal `𝔭 ∌ f` the base change of the model to the
-discrete valuation ring `R_𝔭` is a smooth proper model of `X`, so `X` has good reduction at `𝔭` in
-the sense of HyperellipticCurves §3.5; for a Weierstrass equation `W` over `R` whose
+discrete valuation ring `R_𝔭` is a smooth proper model of `X`; for a Weierstrass equation `W` over `R` whose
 discriminant `Δ(W)` is a unit of `R_f`, `W` is minimal at every `𝔭 ∌ f` (its discriminant has
 valuation `0`) and satisfies Mathlib's `WeierstrassCurve.HasGoodReduction` there.
 
@@ -1433,21 +1451,27 @@ locally constructible (§0.8's `fibre_locus_constructible`; EGA IV₃, Théorèm
 Proposition 9.9.4, p. 93), as are the level sets of `s ↦ dim 𝒳_s` (Stacks, Lemma 37.30.3 (05F9)),
 of the number of geometrically irreducible components (Lemma 37.27.7 (055B)) and of the number of
 geometrically connected components (Lemma 37.28.6 (055I)), and the set where `𝒳_s` is smooth of
-relative dimension `d`. For the last, on the open smooth locus `W ⊆ 𝒳` of `q` the relative
-dimension is locally constant, so `W` is a disjoint union of opens `W_e` on which `q` is smooth of
-relative dimension `e`; the set is the smooth-fibre locus minus the images of the `W_e`, `e ≠ d`,
-which are constructible by Chevalley. A finite intersection of these sets is locally
+relative dimension `d`. For the last, the sets
+`U_e = {x ∈ 𝒳 : dim_x 𝒳_{q(x)} ≤ e}` are open (Stacks, Morphisms, Lemma 29.29.4 (02FZ); EGA IV₃,
+Théorème 13.1.3) and retrocompact, `q` being locally of finite presentation (Lemma 29.29.6 (02G0)),
+so `U_{d−1} ∪ (𝒳 ∖ U_d)` (with `U_{−1} = ∅`) is locally constructible; the set is the smooth-fibre
+locus minus its image under `q`, which is locally constructible by Chevalley (Lemma 29.23.2
+(054J), applied over the affine opens of `S`). The flat smooth locus of `q` cannot replace the
+`U_e`: for `k[t, x] ⧸ (tx)` over `k[t]` every fibre is smooth, while `q` is smooth only over
+`t ≠ 0`. A finite intersection of these sets is locally
 constructible. For `S = Spec R` with `R` Dedekind, a constructible subset of `S` is either a
 finite set of maximal ideals or contains the generic point and is cofinite; so the set of good
-primes for any such property is finite or cofinite, and cofinite exactly when the generic fibre
-is good.
+primes for any such property is finite or cofinite; it contains the generic point exactly when
+the generic fibre is good, and is then cofinite. (Over `ℤ_(p)`, the closed point
+`Spec 𝔽_p → Spec ℤ_(p)` has good set the closed point, which is cofinite, and empty generic
+fibre.)
 
 Complete intersections with an explicit certificate. Fix `c ≤ n` and homogeneous
 `F = (F_1, …, F_c)` in `R[X₀, …, Xₙ]` of degrees `d_1, …, d_c`. The *projective complete
 intersection* `projectiveCompleteIntersection hF` is `Proj (R[X₀, …, Xₙ] ⧸ (F_1, …, F_c))`, graded by
 total degree; it is proper over `Spec R` (Tau Ceti's instance
 `IsProper (Proj I.quotientGrading ↘ Spec (.of R))`,
-`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/PolynomialQuotient.lean:57`), and its base change
+`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/PolynomialQuotient.lean`), and its base change
 along `R → k` is the scheme of the `F_a` mapped to `k` (Tau Ceti's `Proj.isPullback_baseChange`,
 §0.3, with `R[X] ⧸ (F) ⊗_R k ≅ k[X] ⧸ (F_k)`). The name records the intended case; no regularity
 is assumed in the definition. Write `Jac(F)` for the `c × (n + 1)` Jacobian matrix
@@ -1457,12 +1481,13 @@ is an element `N ∈ R`, an exponent `m` and explicit polynomials `a_{ia}, b_{ie
 `N · X_i^m = Σ_a a_{ia} F_a + Σ_e b_{ie} Δ_e(F)` for every `i`; it is checked by expanding
 polynomials, with no field arithmetic. The *hypersurface* case is `c = 1`: `Δ_e(F)` is then the
 partial derivative `∂F/∂X_{e 0}`, `projectiveHypersurface hF` (`Proj (R[X] ⧸ (F))`) agrees with
-`projectiveCompleteIntersection` of `![F]`, and for `n = 2` it is by definition Tau Ceti's
+`projectiveCompleteIntersection` of `![F]`, as schemes over `Spec R`, because the ideals agree
+(`hypersurfaceIdeal_eq_completeIntersectionIdeal`), and for `n = 2` it is by definition Tau Ceti's
 `TauCeti.AlgebraicGeometry.projectivePlaneCurve hG`
-(`TauCeti/AlgebraicGeometry/Curves/PlaneCurve/Basic.lean:101`). Prove:
+(`TauCeti/AlgebraicGeometry/Curves/PlaneCurve/Basic.lean`). Prove:
 
 - `SmoothnessCertificate.nonsingular`: for a ring map `φ : R → k` to a field with `φ(N) ≠ 0`,
-  every nonzero common zero of the `F_{a,k}` in `K^{n+1}`, for any extension `K/k`, has a nonzero
+  every nonzero common zero of the `F_{a,k}` in `L^{n+1}`, for any extension `L/k`, has a nonzero
   maximal minor `Δ_e(F_k)`, so `Jac(F_k)` has rank `c` there (evaluate the identity at the point).
 - `smoothOfRelativeDimension_projectiveCompleteIntersection`: if `N` is a unit of `R`, the scheme
   is smooth of relative dimension `n − c` over `Spec R`. On the chart `D₊(X_i)`, setting `X_i = 1`
@@ -1475,16 +1500,16 @@ partial derivative `∂F/∂X_{e 0}`, `projectiveHypersurface hF` (`Proj (R[X] �
   `S ⊆ {j ≠ i}`, is invertible, the presentation with relations `g_a` and relation variables `S`
   is submersive of dimension `n − c`, and Tau Ceti's
   `Algebra.PreSubmersivePresentation.isStandardSmoothOfRelativeDimension_localizationAway`
-  (`TauCeti/RingTheory/Smooth/Jacobian.lean:42`) applies. This is the `c`-equation form of Tau
+  (`TauCeti/RingTheory/Smooth/Jacobian.lean`) applies. This is the `c`-equation form of Tau
   Ceti's `MvPolynomial.locally_isStandardSmoothOfRelativeDimension_quotient`
-  (`TauCeti/RingTheory/Smooth/Hypersurface.lean:71`), which is the case `c = 1` and is used for
+  (`TauCeti/RingTheory/Smooth/Hypersurface.lean`), which is the case `c = 1` and is used for
   plane curves in `TauCeti.AlgebraicGeometry.projectivePlaneCurve.smoothOfRelativeDimension`
-  (`Curves/PlaneCurve/Smooth.lean:92`). The characteristic may divide the `d_a`.
+  (`Curves/PlaneCurve/Smooth.lean`). The characteristic may divide the `d_a`.
 - `geometricallyIntegral_projectiveCompleteIntersection_map`: for `c < n`, every `d_a ≥ 1` and
   `φ(N) ≠ 0`, the scheme of `F_k` is geometrically integral over `k`. Over an algebraically closed
   extension `Ω` it is nonempty (Tau Ceti's dimension theorem
   `MvPolynomial.exists_ne_zero_forall_aeval_eq_zero`,
-  `TauCeti/RingTheory/MvPolynomial/CommonZero.lean:70`, as `c < n + 1`), every irreducible
+  `TauCeti/RingTheory/MvPolynomial/CommonZero.lean`, as `c < n + 1`), every irreducible
   component has dimension at least `n − c` (Krull's height theorem), and by the previous items it
   is smooth of dimension `n − c` at every point; so it is equidimensional of dimension
   `n − c ≥ 1`, `F_{1,Ω}, …, F_{c,Ω}` is a regular sequence in `Ω[X]` (Cohen–Macaulayness of the
@@ -1516,10 +1541,10 @@ Hypersurfaces are the instance `c = 1`: the certificate is `N · X_i^m = a_i F +
 the reduction at `𝔭 ∌ N` is smooth of relative dimension `n − 1`, and for `n ≥ 2`, `d ≥ 1`
 geometrically integral (`smoothOfRelativeDimension_projectiveHypersurface`,
 `geometricallyIntegral_projectiveHypersurface_map`; for `c = 1` irreducibility also follows from
-Tau Ceti's `TauCeti.irreducible_of_isHomogeneous`, `CommonZero.lean:183`). For `n = 2` and
+Tau Ceti's `TauCeti.irreducible_of_isHomogeneous`, in the same file). For `n = 2` and
 `d ≥ 1` a certificate therefore makes the reduction of the plane curve at every `𝔭 ∌ N` a smooth,
 proper, geometrically integral curve, of genus `(d − 1)(d − 2)/2` by Tau Ceti's
-`TauCeti.AlgebraicGeometry.projectivePlaneCurve.genus_eq` (`Curves/PlaneCurve/Genus.lean:135`),
+`TauCeti.AlgebraicGeometry.projectivePlaneCurve.genus_eq` (`Curves/PlaneCurve/Genus.lean`),
 whose hypotheses are the nonsingularity of the first item and the irreducibility of the third.
 The certificate takes the place of the classical discriminant of a form: the roadmap does not
 define the discriminant polynomial and does not need it. *Needs:* §§0.3, 0.7–0.9, 2.6; Tau
@@ -1577,7 +1602,7 @@ geometrically integral case), `jacobianMinor`, the structure `SmoothnessCertific
 `projectiveCompleteIntersection` with `smoothOfRelativeDimension_projectiveCompleteIntersection`,
 `geometricallyIntegral_projectiveCompleteIntersection_map` and `smoothReduction_iff_certificate`
 (stated with "some certificate has `N ∉ 𝔭`" for `𝔡_F ⊄ 𝔭`), and the hypersurface instances
-`hypersurfaceIdeal`, `projectiveHypersurface`, `projectiveHypersurface_eq_projectiveCompleteIntersection`,
+`hypersurfaceIdeal`, `projectiveHypersurface`, `hypersurfaceIdeal_eq_completeIntersectionIdeal`,
 `smoothOfRelativeDimension_projectiveHypersurface` and
 `geometricallyIntegral_projectiveHypersurface_map`. The names `exists_model`, `model_inherits`,
 `exists_good_model`, `goodReduction_almost_all`, `hasGoodReduction_of_model`,
@@ -1621,14 +1646,13 @@ quasi-separated, and let `Φ : C → X` be dominant. For every dense `S ⊆ T`, 
 nonempty open of `C` (`Φ` dominant); choose a nonempty affine open `V ⊆ Φ^{-1}(U)`; `π(V)` is
 constructible by Chevalley and contains `π` of the generic point of `C`, which is the generic point
 of `T` (`π` dominant, Tau Ceti's `Scheme.Hom.genericPoint_eq_of_isDominant`,
-`TauCeti/AlgebraicGeometry/Morphisms/Dominant.lean:90`), so it contains a nonempty open of `T`,
+`TauCeti/AlgebraicGeometry/Morphisms/Dominant.lean`), so it contains a nonempty open of `T`,
 which meets `S`. Taking `T` a curve, `π` a family of curves and `S` a countable dense set of closed
 points (any infinite set of closed points of an irreducible curve) gives countably many curves
 `Φ(C_t)` with dense union; for `X` a surface and `Φ(C_t)` of dimension one they are infinitely
 many distinct curves unless `Φ` contracts the family, and `dense_iUnion_curves` applies directly.
-This is the density step of a spread-out family of rational curves `Φ : ℙ¹ × T → S` on a surface,
-as in the EllipticSurfacesAndUniruledness roadmap, §2.4, which cites
-`dense_iUnion_image_fiber` and `dense_iUnion_curves` here.
+This is the density step of a spread-out family of rational curves `Φ : ℙ¹ × T → X` on a surface
+`X`, the kind of family argument made in the EllipticSurfacesAndUniruledness roadmap, §2.4.
 
 Specialization. A nonempty Zariski open condition on a parameter space is met by some member of
 any Zariski-dense family of points: this is `Dense.inter_open_nonempty` in Mathlib and is not
