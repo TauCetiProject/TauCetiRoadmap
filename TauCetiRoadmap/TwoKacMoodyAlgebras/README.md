@@ -925,7 +925,7 @@ the image of the polynomial algebra in the `ξ_r`; `ξ₀1₀ ↦ 0 = ⟨h, 0⟩
 
 ## Downstream consumers
 
-- **TensorProductAlgebrasAndKnotHomology** builds Webster's tensor product algebras `T^𝛌`, their
+- **TensorProductAlgebrasAndKnotHomology** (TauCetiRoadmap PR 4041) builds Webster's tensor product algebras `T^𝛌`, their
   2-representations of `𝒰` categorifying tensor products, and the resulting knot invariants; it
   consumes Layers 1–4 (the 2-category, nondegeneracy, the control theorems, Rickard complexes and
   the cyclotomic 2-representations as the case of one tensor factor).
