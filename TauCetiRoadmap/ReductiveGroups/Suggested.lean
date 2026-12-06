@@ -76,7 +76,7 @@ conjugacy of Borel subgroups, `TauCeti.HopfIdeal.IsBorelOverAlgClosed.exists_con
 Layer 9A's signed Lie algebra of an ADE lattice over `ℤ` with its Jacobi identity and Serre
 presentation, `Matrix.ShellLieAlgebra.lieRing` and `Matrix.ShellLieAlgebra.serreLift_surjective`,
 and the folded Serre frame of a diagram automorphism,
-`Matrix.ShellLieAlgebra.isSerreSystem_folded`; and Layer 9B's special isogenies of the short-root
+`Matrix.ShellLieAlgebra.isSerreSystem_folded`; and §9B.9's special isogenies of the short-root
 `G₂` and `F₄` carriers, `TauCeti.G2ShortRoot.PrimeField.specialIsogenyHom_comp_self` and
 `TauCeti.F4ShortRoot.PrimeField.specialIsogenyHom_comp_self`.
 

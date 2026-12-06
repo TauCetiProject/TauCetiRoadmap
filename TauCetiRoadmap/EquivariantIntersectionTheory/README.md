@@ -370,7 +370,7 @@ remark after it for Chern classes and the product on smooth `X`, Proposition 3 f
 sequence), all deduced from SchemeAndStackFoundations §§5.2–5.6 applied to the mixed spaces of 2.1,
 which inherit Convention 5 (invariant closed and open subschemes, and equivariant vector bundles,
 of a quasi-projective `X` with a linearised ample sheaf are again of that kind). Homotopy
-invariance for vector bundles is `chow_affine_bundle` of SchemeAndStackFoundations §5.2, which
+invariance for vector bundles is `chow_affine_bundle` of SchemeAndStackFoundations §5.13, which
 covers total spaces of locally free sheaves only. For a torsor `E` under `V`, let
 `0 → V → Ṽ → O → 0` be the extension it defines, so that `E` is the preimage of `1` in `Ṽ` and
 `E = ℙ(Ṽ) ∖ ℙ(V)` in the projective bundles of lines; the localisation sequence (§5.2) for
@@ -380,7 +380,7 @@ extension `Ṽ` descends with `E`. This is the argument of Fulton 1998, Theorem 
 projective completion `ℙ(V ⊕ 1)`, run on a nonsplit extension. Prove invariance under change of
 presentation: if `[X/G] ≅ [Y/H]` with `X` and `Y` smooth, then `A^*_G(X) ≅ A^*_H(Y)` as graded
 rings, graded by codimension, by the double fibration of Edidin–Graham 1998, Proposition 9.
-*Needs:* 2.1; 1.4; SchemeAndStackFoundations §§5.2–5.6.
+*Needs:* 2.1; 1.4; SchemeAndStackFoundations §§5.2–5.6, 5.13.
 
 **Checks.**
 

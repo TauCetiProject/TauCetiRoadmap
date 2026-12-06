@@ -3525,14 +3525,14 @@ application, the resulting inverse-on-Hom proof, and its Belyi ramification cons
 AlgebraicCurves' Layer 8 package for **algebraic** constant extensions is consumed only at that
 scope; it is not substituted for transcendental constant extension. No full faithfulness of
 all curve morphisms, or of constant extension from an arbitrary number field, is claimed. No
-new generic carrier is defined here.
+new generic carrier is defined here. The supplier items listed below have no premise in Layers
+9.2–14 of this roadmap.
 
 *Prerequisites:* AlgebraicCurves Layers 0 and 6 (finite separable function fields and
 normalized places), its Layer 8 item 2 and its Layer 12 items 12B.0a, 12B.0b and 12B.0d;
 Mathlib tensor products, fraction fields, algebraic extensions and flat base change. For the
 local formulas the residue extensions are separable (here the closed-point residues are the
-algebraically closed characteristic-zero constant field). These supplier items have no premise
-in Layers 9.2–14 of this roadmap.
+algebraically closed characteristic-zero constant field).
 
 #### 9.2 The meromorphic function field
 
@@ -4196,7 +4196,7 @@ subgroups and its inequality clause carries hypotheses. Statement 3 is the whole
 `σ ∈ Aut(ℂ)`, let `(F, ℂ(t) ↪ F)^σ` be the conjugate pair — the same abstract field with
 its `ℂ`-algebra structure precomposed by `σ⁻¹` and the same distinguished `t`. That
 construction is **defined here**, for the abstract group `Aut(ℂ)`; Layer 11 restricts it to
-`Gal(ℚ̄/ℚ)` and adds nothing to it. Set
+`Gal(ℚ̄/ℚ)`, adds nothing to it, and consumes it there. Set
 
 ```text
 U(F, t) := {σ ∈ Aut(ℂ) | (F, t)^σ ≅ (F, t) as pairs} ,
@@ -4213,8 +4213,7 @@ three group-theoretic statements, and **(2.1) Definition** for `M(X, t)`, there 
 the commuting square `t ∘ f_σ = Proj(σ) ∘ t^σ`.
 
 *Prerequisites:* Layer 9.1; Mathlib field automorphisms, `IntermediateField`, infinite
-Galois theory. The conjugation of pairs is defined here for the abstract group `Aut(ℂ)`;
-Layer 11 restricts it to `Gal(ℚ̄/ℚ)` and consumes it there.
+Galois theory.
 
 *Tau Ceti:* statement 1 as `TauCeti.IsAlgClosed.fixedField_top_eq_bot`, statement 2 as
 `IntermediateField.fixingSubgroup_fixedField_of_fixingSubgroup_le`, statement 3 as

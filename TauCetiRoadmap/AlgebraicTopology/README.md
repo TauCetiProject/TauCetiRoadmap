@@ -99,8 +99,9 @@ Items map to sections as follows.
   `TauCeti.noRetraction_diskBoundary` and `TauCeti.brouwerFixedPoint_*` (supplier contracts).
 - Stage 3 items 1–5 are §§3.1–3.5.
 - Stage 4 items 1–8 are §§4.1–4.8; item 8 is compact generation and the pointed adjunction.
-  §4.9 is the realization of a product of simplicial sets, and §4.10 is connected maps,
-  weak equivalences and CW approximation.
+  §4.9 is the realization of a product of simplicial sets, §4.10 is connected maps,
+  weak equivalences and CW approximation, and §4.11 compares the raw quotients of §4.4 with
+  the convenient smash and suspension of §4.8.
 - Stage 5 items 1–7 are §§5.1–5.7; the Serre-fibration predicate used by item 5 is Tau
   Ceti's (supplier contracts). §5.0 is the spectral sequence of a filtered complex, and §5.8
   the equivalence of pointed connected covers with subgroups of the fundamental group.
@@ -550,10 +551,12 @@ For the two arcs of S¹, the intersection map sends (a,b) to (a+b,−a−b); its
 This layer consumes Layers 2 and 3. Use the native cellular complex and its
 relative-CW carrier, with its Hausdorff and exact-coproduct hypotheses; module
 coefficients satisfy the categorical exactness assumptions. Extend its API below.
-The coreflection portion of §4.8 (the compact-generation functor, its adjunction and
-counit comparisons) uses only Mathlib and Tau Ceti and precedes §§4.4 and 4.5, which consume it;
-the rest of §4.8 consumes §4.4. §4.9 consumes §§4.5, 4.7 and 4.8. §4.10 consumes Layers 2–3,
-§4.5's mapping cylinders and Tau Ceti's homotopy groups, with no input from Layer 8.
+§4.8 (the compact-generation functor, its adjunction and counit comparisons, and the pointed
+adjunction of the convenient category) uses only Mathlib and Tau Ceti and precedes §§4.4 and 4.5,
+which consume it. §4.9 consumes §§4.5, 4.7 and 4.8. §4.10 consumes Layers 2–3,
+§4.5's mapping cylinders and Tau Ceti's homotopy groups, with no input from Layer 8. §4.11
+compares the raw quotients of §4.4 with the convenient smash and suspension of §4.8 and consumes
+both.
 
 ### 4.1 Cellular chain groups
 
@@ -667,8 +670,8 @@ Own the pointed quotient carrier X/B: collapse
    with kZ using only Layer 4.8's coreflection, compact and CW
    compact-generation/locally-compact-product API. Pin their inverse to the
    actual inclusion/coreflection counit, with quotient/basepoint naturality.
-   Layer 4.8 owns the comparison of these kified raw quotients with the pointed
-   convenient smash and suspension, and consumes the k-counit comparisons of this
+   §4.11 owns the comparison of these kified raw quotients with the pointed
+   convenient smash and suspension of §4.8, and consumes the k-counit comparisons of this
    item for it.
    RiemannianGeometry R3 consumes the raw reduced-suspension quotient map and the
    reduced-suspension sphere homeomorphism.
@@ -1148,20 +1151,14 @@ Hatcher, Appendix, pp.523–524 and Theorem A.6, p.524.
   `TauCeti.instDeltaGeneratedSpaceCWComplex` and Mathlib's instances that delta-generated
   spaces are sequential and sequential spaces compactly generated, and for Hausdorff locally
   compact spaces from Mathlib's weakly-locally-compact instance.
-- Prove the pointed exponential law and relative homotopy compatibility. Own the three
-  comparisons of raw quotients with their convenient counterparts: the compact based smash
-  with the convenient smash, the compact reduced suspension with the convenient suspension,
-  and the reduced suspension of a pointed Hausdorff CW complex with the convenient
-  suspension, each through the Kelley coreflection of the raw quotient supplied by 4.4.
-  Transport the adjunction through those comparisons, preserving basepoints and interval
-  order, naturality and homotopies relative to a specified based subspace.
+- Prove the pointed exponential law and relative homotopy compatibility. The comparisons of
+  §4.4's raw quotients with the convenient smash and suspension, and the adjunction transported
+  through them, are §4.11's.
 
 **Checks.**
 
 - For a point, k(*)=* and both triangle composites are id; an empty-space model gives ∅ instead.
 - For I=[0,1], the counit sends 0 to 0 and 1 to 1; reversing it exchanges the two endpoints.
-- For S⁰ pointed at one vertex, S⁰∧S¹≅S¹ and adjunction identifies degree +1
-  with the loop t↦exp(2πit), of winding +1; reflection gives winding −1.
 - The two-point Sierpiński space has opens ∅,{1},{0,1}; its compact generation
   has the same three opens and is still not Hausdorff. Compact generation alone
   cannot supply the separation hypothesis of the CW comparisons.
@@ -1169,19 +1166,14 @@ Hatcher, Appendix, pp.523–524 and Theorem A.6, p.524.
   the last retains both coordinates, excluding a projection as the comparison.
 - Exponentials give C(∅,I)=*, C(*,I)=I and C(S⁰,I)=I². Under evaluation,
   the pair (0,1) takes the two vertices to 0 and 1; a constant-map model loses it.
-- Pointed smash gives *∧S¹=* and S⁰∧S¹=S¹; reduced suspension gives
-  Σ*=*, ΣS⁰=S¹ and ΣS¹=S², with reduced H₂ respectively 0,0,ℤ.
-  An unreduced suspension of the point is an interval, not this one-point quotient.
 
 *Needs:* Mathlib `GeneratedByTopCat.adj` with its instances,
 `TopologicalSpace.generatedBy_eq_coinduced`, `Topology.ContinuousMapGeneratedBy.curryEquiv`,
 `CompactlyGenerated`, `CompactlyGenerated.compactlyGeneratedToTop`,
 `TopologicalSpace.compactlyGenerated`, compact-open topology, quotient topology,
 and native continuous maps and homotopies. CW comparison additionally uses Tau Ceti's
-`TauCeti.instDeltaGeneratedSpaceCWComplex`. The coreflection portion uses no other item
-of this layer; §§4.4 and 4.5 consume it. The raw-quotient comparisons use §4.4,
-whose construction needs only that coreflection portion, not the transported
-adjunction. No Hurewicz, EM model or stabilization is an input.
+`TauCeti.instDeltaGeneratedSpaceCWComplex`. No other item of this layer is an input;
+§§4.4, 4.5 and 4.11 consume it. No Hurewicz, EM model or stabilization is an input.
 
 ### 4.9 Realization of a product of simplicial sets
 
@@ -1274,6 +1266,27 @@ Consume the
 - Two points are approximated by two points, which a single path-connected approximation
   cannot do.
 
+### 4.11 Raw quotients and the convenient smash and suspension
+
+*Needs:* §4.4's compact based smash, compact reduced suspension and reduced suspension of a
+pointed Hausdorff CW complex, with their Kelley comparisons and sphere identifications; §4.8's
+convenient smash and suspension and its pointed suspension–loop adjunction.
+
+Own the three comparisons of raw quotients with their convenient counterparts: the compact
+based smash with the convenient smash, the compact reduced suspension with the convenient
+suspension, and the reduced suspension of a pointed Hausdorff CW complex with the convenient
+suspension, each through the Kelley coreflection of the raw quotient supplied by §4.4.
+Transport §4.8's adjunction through those comparisons, preserving basepoints and interval
+order, naturality and homotopies relative to a specified based subspace.
+
+**Checks.**
+
+- For S⁰ pointed at one vertex, S⁰∧S¹≅S¹ and adjunction identifies degree +1
+  with the loop t↦exp(2πit), of winding +1; reflection gives winding −1.
+- Pointed smash gives *∧S¹=* and S⁰∧S¹=S¹; reduced suspension gives
+  Σ*=*, ΣS⁰=S¹ and ΣS¹=S², with reduced H₂ respectively 0,0,ℤ.
+  An unreduced suspension of the point is an interval, not this one-point quotient.
+
 
 ### Examples
 
@@ -1281,7 +1294,7 @@ The degree-m two-cell attachment has differential multiplication by m. At m=0 it
 
 ### Dependencies
 
-*Needs:* Layers 2–3; native CW cells, relative skeleta and homotopies; Layer 4.8 only for kified products and suspension.
+*Needs:* Layers 2–3; native CW cells, relative skeleta and homotopies; Layer 4.8 only for kified products and suspension, and §4.11 for their comparison with §4.4's raw quotients.
 ## Layer 5: bundles, covers, products, and finite-cover descent
 
 Fibrations in this layer are Tau Ceti's Serre fibrations,
@@ -1832,8 +1845,10 @@ their naturality and cofinal comparisons, and `TauCeti.ModuleTower.homotopyLimit
 (supplier contracts); Mathlib `CochainComplex.mappingCone`, `Homotopy` and
 `HomologicalComplex.extend`. The topological adapters also need Layers 2–3 relative
 singular chains and §§4.1–4.3 cellular chains, differentials and their comparison with singular chains; the homotopy-square maps need nothing
-topological. The direct local-system version is constructed in §6.1 from its raw
-cochains before its cohomology comparison.
+topological.
+
+The direct local-system version is constructed in §6.1 from its raw cochains before its
+cohomology comparison.
 
 **Homotopy-square maps.** Let R be an associative unital ring and let K and L be towers
 of ℤ-graded cochain complexes of R-modules, with transitions φᴷₙ : Kₙ₊₁ → Kₙ and
@@ -3898,7 +3913,7 @@ compact-source theorem applies to Z. The ambient space K is not a substitute for
 Y the Sierpiński space the conclusion holds with Z a point. The relative n-ad and
 based-loop forms below retain the relative data.
 
-*Needs:* §4.8 and §4.5 for mapping-space CW type; §§4.9, 4.10, 8.5 and 8.10 for EM loops.
+*Needs:* §4.8 and §4.5 for mapping-space CW type; §§4.9, 4.10, 4.11, 8.5 and 8.10 for EM loops.
 
 **Mapping-space CW type and ordinary EM loops.**
     **8.11a. Mapping-space and based-loop CW type.** This independent block uses the earlier CW/pair
@@ -4045,7 +4060,7 @@ based-loop forms below retain the relative data.
     quotient, sending every representative (b,t) to that same (b,t) class,
     with the collapsed meridian at the same basepoint. Prove naturality and
     transport the suspension/connecting maps through this homeomorphism
-    using Layer 4.4's CW reduced-suspension Kelley comparison, then Layer 4.8's
+    using Layer 4.4's CW reduced-suspension Kelley comparison, then §4.11's
     comparison with the convenient suspension. This gives the reduced suspension
     ΣB=B∧S¹ with S¹ last; σ_right is the positive cross product with the
     interval generator u with ⟨u,[I,∂I]⟩=+1; the chain boundary is [1]−[0]. In degree zero the unreduced construction
@@ -4085,7 +4100,7 @@ based-loop forms below retain the relative data.
     Prove σ sends the distinguished universal class to the class whose adjoint
     induces identity under the native last-coordinate shift. Consume
     Layer 4.8's foundation-only suspension–loop adjunction
-    transported through Layer 4.4's raw-quotient comparisons
+    transported through §4.11's comparisons of Layer 4.4's raw quotients
     and §4.9's simplicial-realization product comparison for addition.
     Only after 8.11a's independent CW-type proof, consume
     §4.10's CW approximation and 8.5 to upgrade the EM loop weak
@@ -4657,7 +4672,7 @@ supplement or the categorical Lusternik–Schnirelmann supplement unless named e
 | 8.9 primary relative obstructions | 4, 5.5 fibre transport, ordinary 6 cellular cochains, 8.1–8.7 | 8.8b |
 | 8.10 ordinary representability | 4, ordinary 6, 8.3 including the degree-one Hurewicz isomorphism, 8.6, 8.8c, 8.9, 4.9's simplicial-realization product comparison and Layer 4.8 kification and Layer 4.4 normalized comparisons; for arbitrary Eilenberg–MacLane spaces Tau Ceti's weak-equivalence lifting, homology invariance, universal coefficients and Hurewicz/Kronecker naturality | 7 |
 | 8.11a mapping-space and based-loop CW type | Earlier CW/pair foundations (4) and Layer 4.8 compact-generation/product API and Layer 4.4 normalized comparisons; no 8.10 or the EM loop comparison input | 7 |
-| 8.11b ordinary EM loops | 4.10's CW approximation, 8.5, 8.10, 8.11a, Layer 4.8 compact generation and foundational adjunction, with Layer 4.4 normalized comparisons, 4.9's simplicial-realization product comparison | 7 |
+| 8.11b ordinary EM loops | 4.10's CW approximation, 8.5, 8.10, 8.11a, Layer 4.8 compact generation and foundational adjunction, with Layer 4.4 normalized comparisons and 4.11's raw-quotient comparisons, 4.9's simplicial-realization product comparison | 7 |
 | 8.12 classical EM comparisons | 8.8a, 8.8b, 8.10 and Tau Ceti's `AddCircle` Eilenberg–MacLane instance and circle comparison; no projective carrier | 7 |
 | 8.13 smooth low-codimension representatives | 8.7 finite CW type, 8.10 and 8.12 for the circle classifying map, and its own smoothing of maps into compact manifolds, parametric transversality and relative transversality (Mathlib `exists_embedding_euclidean_of_compact` and `Continuous.exists_contMDiff_approx_and_eqOn`, GeometricTopology Layer 1 tubular neighbourhoods, Tau Ceti's slice-chart implicit function theorem and flat Morse–Sard theorem) | 7 and 8.11b |
 | 8.14–8.16 applications | 4.1 lifted CW structures, 6.1 universal coefficients, 6.3 noncompact top-degree vanishing and Tau Ceti's compact-manifold vanishing, 8.1–8.8 and 8.10; 8.14 additionally ClassifyingSpaces items 1.1 and 1.2 for its case n=1; 8.16 additionally 4.4, 6.5 and 5.5's homotopy lifting for Serre fibrations | 7 and 8.13 |

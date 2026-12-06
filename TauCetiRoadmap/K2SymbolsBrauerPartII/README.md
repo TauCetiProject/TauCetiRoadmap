@@ -801,7 +801,7 @@ The supplied cofiber exactness identifies the integral-reduction image with the 
 
 For a field, K₁(F)=Fˣ and K₁(F)[m]=μ_m(F). Thus the additional quotient is often nonzero, even where the degree-two Galois symbol is an isomorphism on K₂(F)/m. There is no canonical identification of the entire finite-coefficient group with that quotient. No splitting of this extension or choice of a lift of μ_m is needed for the Chern comparison. Reduction of an integral K₁ product is defined from the K-spectrum map and is sufficient; a binary product on arbitrary finite K-classes is not an input to the result below.
 
-*Needs:* GeneralAlgebraicKTheory §§1.7–1.8 and Layer 5; KTheoryFiniteLocalFields §1.1; AlgebraicKTheory §2.3 for K₁(F)=Fˣ; KTheoryLowDegrees §8.1 for determinant/unit-class normalization; GeneralAlgebraicKTheory §§3.12–3.14 for the absolute K₁ comparison on the common classical carrier.
+*Needs:* GeneralAlgebraicKTheory §§1.7–1.8, 7.9 and Layer 5; KTheoryFiniteLocalFields §1.1; AlgebraicKTheory §2.3 for K₁(F)=Fˣ; KTheoryLowDegrees §8.1 for determinant/unit-class normalization; GeneralAlgebraicKTheory §§3.12–3.14 for the absolute K₁ comparison on the common classical carrier.
 
 **Checks.**
 
