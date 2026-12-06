@@ -40,7 +40,7 @@ Build the site and cohomology inputs §§2.1–2.3,2.6,2.9,2.12,2.10–2.11 befo
 §4.12's Chow lemma; its strict-transform package uses
 supported sections and the existing blow-up API. In Layer 5, build pushforward, flat
 pullback and localization (§5.2), then projective bundles (§5.4), then the affine-bundle
-isomorphism of §5.2, then Gysin maps and products (§§5.5–5.6). The blow-up decomposition
+isomorphism of §5.13, then Gysin maps and products (§§5.5–5.6). The blow-up decomposition
 of §5.7 precedes GRR (§5.8).
 
 ## Scope and ownership
@@ -1615,7 +1615,7 @@ instance `TauCeti.IsFiniteEtaleSplit.of_henselianLocalRing` and
 `Algebra.IsFiniteSplit.of_henselianLocalRing` (finite étale algebras split;
 `TauCeti/RingTheory/Henselian/Etale.lean`). Prove *henselian_smooth_lifting* (Elkik): for a
 henselian pair `(R, I)` and a smooth `R`-algebra `A`, every `R`-algebra map `A → R/I` lifts to
-`A → R` (Stacks, Lemma 15.13.3 (0H74), p. 1229). *Needs:* §0.12, §0.13; Tau Ceti
+`A → R` (Stacks, Lemma 15.13.3 (0H74), p. 1229). *Needs:* §0.12; Tau Ceti
 `TauCeti.henselianRing_iff_forall_comp_surjective`, `TauCeti.HenselianRing.comp_bijective`,
 `TauCeti.HenselianRing.bijOn_quotient_mk_isIdempotentElem`,
 `TauCeti.HenselianRing.injOn_quotient_mk_map_isIdempotentElem`,
@@ -2999,9 +2999,8 @@ p. 5297); `points_atlas_surjective` (an étale atlas is surjective on points, Le
 p. 5298, and open on points, Lemma 66.4.6 (03BX) (3), p. 5299); `opensEquiv` (open subspaces of
 `F`, the representable open immersions into `F`, correspond to the opens of `|F|`; Lemma 66.4.8
 (03BZ) (1), p. 5300); `points_pullback` (the map `|F ×_H G| → |F| ×_{|H|} |G|` is surjective;
-Lemma 66.4.3 (03H4), p. 5298). *Needs:*
-§1.3, §1.6; Mathlib `TopCat`, `Scheme.residueField`.
-The stack extension of this construction is `Stacks.points` in §1.20.
+Lemma 66.4.3 (03H4), p. 5298). The stack extension of this construction is `Stacks.points` in
+§1.20. *Needs:* §1.3, §1.6; Mathlib `TopCat`, `Scheme.residueField`.
 
 **Checks.**
 - `|h_{Spec k}|` is one point.
@@ -5350,9 +5349,9 @@ restriction and refinement of `B` give the same solution up to the unique compat
 isomorphism, with identity and composition compatibility. Source:
 [Stacks, Situation 20.45.3 (0D67)](https://stacks.math.columbia.edu/tag/0D67), p. 1896, and
 [Theorem 20.45.8 (0D6C), the BBD gluing lemma](https://stacks.math.columbia.edu/tag/0D6C),
-pp. 1899–1900. *Needs:* `derivedHom_isSheaf`, the ambient derived category and the restriction
-comparisons above. This is the object-gluing input to §2.20, distinct from §1.1's descent of module
-sheaves.
+pp. 1899–1900. This is the object-gluing input to §2.20, distinct from §1.1's descent of module
+sheaves. *Needs:* `derivedHom_isSheaf`, the ambient derived category and the restriction
+comparisons above.
 
 **Checks.**
 - On `ℙ¹_k` the standard affine restrictions of `O(−2)[1]=Ω¹[1]`, with coordinates
@@ -8254,23 +8253,18 @@ is flat of relative dimension `n`, `g' : X' → X` is proper, and `f^* g_* = g'_
 two pushforwards are `g_*` and `g'_*`, each shifting dimension as stated
 (`flatPullback_properPushforward`). Prove `localization_exact`: for `Y ⊆ X` closed with complement
 `U`, `CH_k(Y) → CH_k(X) → CH_k(U) → 0` is exact (Fulton 1998, Proposition 1.8; Stacks, Section 42.19
-(02RV)). This subsection owns `chow_affine_bundle`: for the total space `p : E → X` of a finite
-locally free sheaf `E` of constant rank `r` (Tau Ceti's `TauCeti.AlgebraicGeometry.totalSpaceScheme X`
-applied to an object of `FiniteLocallyFreeSheaf.FixedRank X r`),
-`p^* : CH_k(X) → CH_{k+r}(E)` is an isomorphism. Construct surjectivity here by localization and
-the affine case (Fulton 1998, Proposition 1.9); construct injectivity using the projective
-completion `ℙ(E ⊕ 1)` and §5.4's projective bundle theorem (Theorem 3.3(a); Stacks,
-Lemma 42.36.3 (02TY), with the dual convention of this layer). This construction
-precedes and uses no Gysin map. §5.5 consumes this isomorphism and identifies its inverse with
-zero-section Gysin. *Needs:* §5.1 and, for injectivity, §5.4 (which uses only the pushforward,
-flat-pullback and localization targets here); Mathlib `AlgebraicCycle.map`, `IsProper`, `Flat`,
-`Scheme.Hom.residueDegree`; Tau Ceti `totalSpaceScheme`, `FiniteLocallyFreeSheaf.FixedRank`.
+(02RV)). For the total space `p : E → X` of a finite locally free sheaf `E` of constant rank `r`
+(Tau Ceti's `TauCeti.AlgebraicGeometry.totalSpaceScheme X` applied to an object of
+`FiniteLocallyFreeSheaf.FixedRank X r`), prove that `p^* : CH_k(X) → CH_{k+r}(E)` is surjective,
+by localization and the affine case (Fulton 1998, Proposition 1.9). Its injectivity, and with it
+the isomorphism `chow_affine_bundle`, are §5.13's. *Needs:* §5.1; Mathlib `AlgebraicCycle.map`,
+`IsProper`, `Flat`, `Scheme.Hom.residueDegree`; Tau Ceti `totalSpaceScheme`,
+`FiniteLocallyFreeSheaf.FixedRank`.
 
 **Checks.**
 - For `ℙ¹ → Spec k`, `f_*[P] = [κ(P) : k][pt]`.
 - On `𝔸¹`, `[0] ∼ 0` but `deg [0] = 1`; the pushforward along
   `𝔸¹ → Spec k` is not defined on `CH_0`.
-- For `pr : X × 𝔸¹ → X`, `pr^*` is the isomorphism `CH_k(X) ≅ CH_{k+1}(X × 𝔸¹)`.
 - For `g : Spec k' → Spec k` finite of degree `d` and `f : 𝔸¹_k → Spec
   k`, both sides of `f^* g_* = g'_* f'^*` on `[pt]` are `d [𝔸¹_k]`.
 - `CH_0(𝔸¹) → CH_0(𝔾_m) → 0` with kernel generated by `[0] = 0`.
@@ -8381,7 +8375,7 @@ Prove `specialization_eq_cartier_lift` for every lift of the open flat pullback,
 `specialization_pushforward` for proper maps of closed pairs, and
 `specializationCycle_locallyFinite` for locally finite input supports. No pullback along `M → Y`
 is used: that morphism need not be flat. Use the locally finite rational equivalence of §5.1
-throughout. Here `homotopy_invariance` is an alias for §5.2's `chow_affine_bundle`, on the same
+throughout. Here `homotopy_invariance` is an alias for §5.13's `chow_affine_bundle`, on the same
 carriers, Tau Ceti's `totalSpaceScheme` on `FiniteLocallyFreeSheaf.FixedRank X r`; its inverse is
 supplied before Gysin is defined.
 After constructing Gysin, prove *zeroSection_gysin_eq_homotopy_inverse*: for the zero section of
@@ -8391,7 +8385,7 @@ external product *Chow.externalProduct* (`CH_k(X) ⊗ CH_l(Y) → CH_{k+l}(X ×_
 `functoriality` (`(j i)^! = i^! j^!`; Theorem 6.5), *divisor_case* (agreement with §5.3 for `d =
 1`), `gysin_self_intersection` (`i^! i_* α = c_d(N) ∩ α` for `α ∈ CH_*(X)` and
 `N = N_{X/Y}` on `X`) (Fulton 1998, Theorems 6.2, 6.3, 6.5). *Needs:*
-§0.2, §0.3, §5.2, §5.3, §5.4; Mathlib `reesAlgebra`, `RingTheory.Sequence.IsRegular`; StableReduction Layer
+§0.2, §0.3, §5.2, §5.3, §5.4, §5.13; Mathlib `reesAlgebra`, `RingTheory.Sequence.IsRegular`; StableReduction Layer
 4; Tau Ceti `totalSpaceScheme`.
 
 A regular immersion need not be closed. It is an immersion `i : X → Y` that is a closed regular
@@ -8997,6 +8991,21 @@ Theorem 12.3, Example 12.3.1). *Needs:* §5.2, §5.3, §5.6.
   asserted since `1 + 1 < 3`.
 - The twisted cubic and a plane have scheme-theoretic intersection of length three,
   which need not consist of three distinct points.
+
+### 5.13 Homotopy invariance for vector bundles
+
+This subsection owns `chow_affine_bundle`: for the total space `p : E → X` of a finite locally free
+sheaf `E` of constant rank `r` (Tau Ceti's `TauCeti.AlgebraicGeometry.totalSpaceScheme X` applied to
+an object of `FiniteLocallyFreeSheaf.FixedRank X r`), `p^* : CH_k(X) → CH_{k+r}(E)` is an
+isomorphism. Surjectivity is §5.2's; construct injectivity using the projective completion
+`ℙ(E ⊕ 1)` and §5.4's projective bundle theorem (Fulton 1998, Theorem 3.3(a); Stacks, Lemma 42.36.3
+(02TY), with the dual convention of this layer). This construction precedes and uses no Gysin map.
+§5.5 consumes this isomorphism and identifies its inverse with zero-section Gysin. *Needs:* §5.2
+(flat pullback, localization and the surjectivity of `p^*`); §5.4 (`chow_basis`); Tau Ceti
+`totalSpaceScheme`, `FiniteLocallyFreeSheaf.FixedRank`.
+
+**Checks.**
+- For `pr : X × 𝔸¹ → X`, `pr^*` is the isomorphism `CH_k(X) ≅ CH_{k+1}(X × 𝔸¹)`.
 
 ### Examples
 

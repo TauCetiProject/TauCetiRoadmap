@@ -147,7 +147,7 @@ owner of the general result and the part used here.
 | `TauCetiRoadmap.NumberFieldArithmetic`, Layer 5 | Localisation of the different, completions and decomposition degrees |
 | `Tau Ceti NumberFieldArithmetic, Layer 6` | Compatibility of local ramification with global inertia |
 | `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §§R07.1.2, R07.1.7, R07.1.20, R07.1.23, R07.1.34–R07.1.39 | Étale Galois modules, Cartier duality, flat closure, simplicity, Oort–Tate order-p classification, Katz–Mazur extensions and gluing of Hom and Ext |
-| `ModularCurves`, Layers 0B–0C | Finite locally free closed subgroups, representable fppf quotients and exactness, used in the finite-flat filtrations |
+| `ModularCurves`, Layers 0B–0C and 0.10 | Finite locally free closed subgroups, representable fppf quotients and exactness, used in the finite-flat filtrations |
 | `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §R07.G5, `admissible-global-ext-vanishing` / `admissibleConnectedEtaleFiltration` | All-prime global Ext vanishing and the admissible connected–étale filtration over `ℤ`; §3.3 specializes at `ℓ = 2` after §3.2 establishes admissibility |
 | `FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.6.5` | Fontaine's strict different bound for a finite flat group scheme killed by p |
 | `AbelianSchemesAndArithmeticModuli A2` | Polarizations and isogenies to the dual abelian variety |

@@ -398,7 +398,7 @@ This variant is over a number ring or its localisation, with archimedean data as
 2.4.2. Prove that for a nondyadic nonarchimedean local field and nondegenerate unimodular lattice of rank at least two, the proper stabilizer spinor norm image is R×K×².
 (Source: Schulze-Pillot2021v2, §9.2, Lemma 9.19, printed pp.126–127.)
 Tau Ceti's `TauCeti.QuadraticMap.map_spinorNorm_comap_integralOrthogonalSubgroup_eq_unitSquareClasses` is the case `K_v = ℚ_p`, `p` odd, for the lattice spanned by an orthogonal basis of unit norms of rank at least two; this target is the statement over any nondyadic local field and any unimodular lattice, whose image `R×K×²` is the group of unit square classes.
-*Needs:* 2.4 `ProperSpinorGenus.orbit`, QuadraticFormInvariants Layer 6.
+*Needs:* 2.4.5 `ProperSpinorGenus.orbit`, QuadraticFormInvariants Layer 6.
 
 2.4.3. Prove that local spinor norms of an adelic proper isometry assemble to an idele square class: almost all coordinates are units since its components stabilize unimodular local lattices.
 (Source: Schulze-Pillot2021v2, §9.2, Definition/Lemma 9.20, printed p.127.)
@@ -414,7 +414,7 @@ Use the actual local-field image of the spin covering; no blanket surjectivity o
 The basic theory includes use of global SO and the finite adelic spin image; Orbit relation is reflexive, symmetric and transitive; forgetting orientation and the spin-image restriction.
 (Source: Schulze-Pillot2021v2, §9.2, Definitions 9.9,9.13 and Remark 9.14, printed pp.124–126.)
 This variant takes the spin image at each finite place of a number field, rather than only over `ℚ`; no surjectivity of `Spin → SO` on local points is assumed.
-*Needs:* 2.4 `IntegralGenus.localIsometry`, RepresentationTheory/SpinRepresentations Layer 2, Tau Ceti `CliffordAlgebra.range_spinToSpecialOrthogonal_eq_ker_spinorNorm` and `OrthogonalCompactOpens.finiteAdelicSpinToSpecialOrthogonal`, AdelicAlgebraicGroups AA.1.
+*Needs:* 2.4.1 `IntegralGenus.localIsometry`, RepresentationTheory/SpinRepresentations Layer 2, Tau Ceti `CliffordAlgebra.range_spinToSpecialOrthogonal_eq_ker_spinorNorm` and `OrthogonalCompactOpens.finiteAdelicSpinToSpecialOrthogonal`, AdelicAlgebraicGroups AA.1.
 **Checks.**
 
 - For q=xy, `τ_(1,1)τ_(1,2)=diag(2,1/2)` has spinor norm [2]; over Q₂ this is not in the spin image.
@@ -607,7 +607,7 @@ The basic theory includes composition of the perfect sesquilinear form in its se
 
 2.9.5. Prove that for γ≠0 with involution(γ)=ηγ, scalar twisting induces an additive equivalence Wε(F/F0)→Wηε(F/F0), with inverse twist by `γ^−1`.
 (Source: Kurinczuk–Skodlerack–Stevens, §3.4, printed p.14.)
-*Needs:* 2.9 `signedHermitianTwist`, 2.9.4.
+*Needs:* 2.9.3 `signedHermitianTwist`, 2.9.4.
 
 Construct `signedHermitianTransfer` (2.9.6): for finite E/F with extending involutions and a nonzero involution-equivariant F-linear map λ:E→F, restriction of scalars with λ∘h gives a perfect ε-hermitian form. It sends a hyperbolic E-plane to [E:F] hyperbolic F-planes and induces a Witt homomorphism.
 The basic theory includes transfer of an actual sesquilinear field form using a nonzero equivariant functional; evaluation as λ(h(v,w)); a hyperbolic plane transfers to [E:F] hyperbolic planes; the induced additive map on the exact Witt quotients.
@@ -623,7 +623,7 @@ The basic theory includes transfer of an actual sesquilinear field form using a 
 
 2.9.7. Prove that for a self-dual extension E=F[β] with involution β↦−β, the image of the signed Witt transfer does not depend on the nonzero equivariant functional λ.
 (Source: Kurinczuk–Skodlerack–Stevens, Proposition 3.13(i) and proof, printed p.15.)
-*Needs:* 2.9 `signedHermitianTransfer`, 2.9.5.
+*Needs:* 2.9.6 `signedHermitianTransfer`, 2.9.5.
 
 2.9.8. Prove that for the self-dual extension, transfer sends the unique maximal anisotropic Witt class to the target maximal class.
 (Source: Kurinczuk–Skodlerack–Stevens, Proposition 3.13(ii) and printed proof, printed p.15; Skodlerack–Stevens, *Intertwining semisimple characters for p-adic classical groups*, Theorem 4.4, Proposition 4.6 and Lemma 4.7 with proofs, printed pp.13–14, supply the cited transfer argument.)
@@ -740,7 +740,7 @@ Construct `normalizedSiegelPolynomial` (3.2.4): for an integral nondegenerate un
 q≥2 and the extension is unramified quadratic. The interpolating polynomial and its integral coefficients require a proof, not a generic choice of a function through finitely many values.
 The basic theory includes the integral normalized density polynomial; evaluation at `(−q)^−k` to recover the specified density ratio; polynomial equals 1 for a self-dual lattice; integral hermitian isometries preserve the polynomial.
 (Source: Li–Zhang2019v3, §3.2, physical p.16.)
-*Needs:* 3.2 `choYamauchiWeight` (build 3.2.5 first), 2.7 integral overlattices and their finite dual quotient, `primitive_hermitian_smooth_count`, `hermitian_saturation_density_sum`, 3.1 `finite_hermitian_isometry_formula`. The primitive count factor is the self-dual denominator times `m_q(t(L′);(−q)^−k)`; the saturation factor is `((−q)^−k)^{2ℓ}`. Thus the finite sum proves interpolation and integral coefficients without using interpolation to define its summands. Hironaka's polynomial-existence theorem is not an additional unproved input to this route.
+*Needs:* 3.2.5 `choYamauchiWeight`, 2.7 integral overlattices and their finite dual quotient, `primitive_hermitian_smooth_count`, `hermitian_saturation_density_sum`, 3.1 `finite_hermitian_isometry_formula`. The primitive count factor is the self-dual denominator times `m_q(t(L′);(−q)^−k)`; the saturation factor is `((−q)^−k)^{2ℓ}`. Thus the finite sum proves interpolation and integral coefficients without using interpolation to define its summands. Hironaka's polynomial-existence theorem is not an additional unproved input to this route.
 **Checks.**
 
 - For a rank-one lattice with valuation a, `D_L(X)=Σ_{i=0}^a(−X)^i`.
@@ -893,7 +893,7 @@ This variant is over a number ring; its index comparison is a separate target.
 3.3.4. Let q be totally positive over a totally real number field, G=SO(q), and `K_f` the integral stabilizer of a fixed lattice in its finite adelic genus. For compatible product Haar measures with convergent product `vol(K_f)`, proper mass equals `vol(G(K)\G(A))/(vol(G(K∞))·vol(K_f))`. Every double-coset contribution is the reciprocal order of the proper integral stabilizer.
 Use proper SO classes and weights consistently. Local measures, archimedean measure and the convergent product are fixed before numerical evaluation. The numerator is not replaced by 2 until a separate Tamagawa-number theorem is supplied; low-rank tori have separate behavior.
 (Source: double-coset integration in Gan–Hanke–Yu §7, printed pp.118–119; Benoist physical pp.5–7 supplies the quotient/Haar convention.)
-*Needs:* 3.3 `genusMass`, AdelicAlgebraicGroups AA.2, AdelicAlgebraicGroups AA.3.
+*Needs:* 3.3.3 `genusMass`, AdelicAlgebraicGroups AA.2, AdelicAlgebraicGroups AA.3.
 **Checks.**
 
 - Rescaling one local Haar measure changes the numerator and local factor compatibly.
@@ -1554,6 +1554,7 @@ Use the same inner-product and intrinsic dimension on both sides. The sharp uppe
 Define `latticeGaussianSum` (4.4.4): for s>0 define `ρ_s(x)=exp(-π||x||²/s²)` and `ρ_s(L+u)=Σ_{x∈L}ρ_s(x+u)`, using the countable sum of real values. For s>0 it is a value of Tau Ceti's coset theta series `ZLattice.thetaCoset` (ThetaSeries 3B): prove `thetaCoset_eq_latticeGaussianSum`, `thetaCoset L u (i/s²) = ρ_s(L+u)`, since `exp(π i (i/s²)‖x+u‖²) = ρ_s(x+u)`; `latticeGaussianSum_translate` is then the descent `ZLattice.thetaCoset_eq_of_sub_mem` of `thetaCoset` to `u + L`.
 The basic theory includes the countable Gaussian sum on the lattice subtype; the sum in rank zero is 1; integral shifts preserve the sum; Simultaneous positive scaling of L,u,s preserves the sum.
 (Source: Regev2004, Lecture 11, p.2, the definition of `ρ_s` and equations (1)–(2).)
+*Needs:* Tau Ceti `ZLattice.thetaCoset` and `ZLattice.thetaCoset_eq_of_sub_mem`.
 **Checks.**
 
 - For rank zero the sum is 1.
@@ -1565,7 +1566,7 @@ The basic theory includes the countable Gaussian sum on the lattice subtype; the
 
 4.4.5. Prove that for a full discrete lattice and s>0, the Gaussian and every polynomial-weighted Gaussian are absolutely summable over lattice translates. This is Tau Ceti's `ZLattice.summable_poisson_left` (ThetaSeries 1E) for the Schwartz Gaussian `SchwartzMap.gaussian` at `b = π/s²` (ThetaSeries 1F) and its polynomial multiples.
 (Source: Regev2004, Lecture 11, p.2, equations (1)–(2), whose use of the Poisson summation formula needs this summability.)
-*Needs:* 4.4 `latticeGaussianSum`, Tau Ceti `ZLattice.summable_poisson_left` and `SchwartzMap.gaussian`.
+*Needs:* 4.4.4 `latticeGaussianSum`, Tau Ceti `ZLattice.summable_poisson_left` and `SchwartzMap.gaussian`.
 
 4.4.6. Prove `ρ_s(L+u)=covol(L)^(-1)s^n Σ_{y∈L*}ρ_(1/s)(y) exp(2πi<y,u>)`; in particular `ρ_s(L)=covol(L)^(-1)s^nρ_(1/s)(L*)`. This is Tau Ceti's lattice Poisson summation `SchwartzMap.tsum_eq_tsum_dual_fourier` (ThetaSeries 1A) for the Gaussian `ρ_s`, whose transform under `TauCeti.fourier_gaussian_of_im_pos` at `τ = i/s²` is `s^nρ_(1/s)`; Mathlib's Fourier convention puts the phase e(+⟨y,u⟩) on the dual side, and since the Gaussian is even `SchwartzMap.tsum_eq_tsum_dual_fourier_of_even` gives the same identity with the opposite phase.
 (Source: Regev2004, Lecture 11, p.2, equations (1)–(2).)

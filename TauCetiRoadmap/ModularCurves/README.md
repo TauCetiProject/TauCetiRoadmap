@@ -251,7 +251,8 @@ This layer contains the general algebraic geometry used by the later layers: rel
 Cartier divisors, finite locally free group schemes and Cartier duality, quotients by finite groups
 and finite locally free equivalence relations, finite étale schemes, descent, Hom-schemes, the
 relative Grassmannian, Katz–Mazur's full sets of sections, and henselisation, regularity and
-flatness.
+flatness. §0.10 forms the quotient of a group scheme by a closed finite locally free subgroup, which
+uses both §0.2 and §0.3.
 
 ### 0.1 Relative effective Cartier divisors
 
@@ -388,10 +389,8 @@ homomorphism (supplier contracts). Scheme-theoretic kernels of arbitrary homomor
 group schemes, their description as the fibre over the identity section, and their compatibility with base
 change are Tau Ceti's (`TauCeti.GroupScheme.isPullback_kernel_scheme`,
 `TauCeti.GroupScheme.kernelBaseChangeIso`); do not assert that such a kernel is always finite
-locally free: its rank can jump. For a closed finite locally free subgroup `C ⊆ G`, construct the fppf
-quotient under the representability hypotheses of Layer 0.3 and prove that the resulting sequence
-is exact as a sequence of fppf sheaves. Construct separately the constant finite group scheme and
-the diagonalizable group scheme:
+locally free: its rank can jump. The quotient by a closed finite locally free subgroup is §0.10's.
+Construct separately the constant finite group scheme and the diagonalizable group scheme:
 
 ```text
 G_S = ⨆_{g∈G} S ≅ Spec_S(∏_{g∈G} 𝒪_S),
@@ -431,7 +430,7 @@ it says that `[N]`, the `N`-th power of the identity in the group of endomorphis
 endomorphism. This is the input which turns a Drinfeld point of exact order `N` into an
 `N`-torsion section and which makes the factorisation construction of the dual isogeny possible.
 
-*Needs:* §0.3 for the fppf quotient; Mathlib's affine group schemes and Hopf algebras
+*Needs:* Mathlib's affine group schemes and Hopf algebras
 (`AlgebraicGeometry/Group/Affine.lean`) and `Scheme.Hom.isLocallyConstant_finrank`; Tau Ceti
 `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme`, `TauCeti.GroupScheme.isPullback_kernel_scheme`,
 `TauCeti.GroupScheme.kernelBaseChangeIso`, `FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDuality`
@@ -1116,6 +1115,15 @@ Checks for the strict henselisation:
 `TauCeti.IsRegularLocalRing.isCohenMacaulay`, `TauCeti.AlgebraicGeometry.IsRegular.of_flat_of_surjective`,
 `TauCeti.HenselianLocalRing.comp_bijective` (the étale-retraction ingredient of Stacks 04GG) and the
 strict-henselisation carriers named above. Nothing outside Layer 0 is used.
+
+### 0.10 Quotients by finite locally free subgroups
+
+For a group scheme `G` as in §0.2 and a closed finite locally free subgroup `C ⊆ G`, construct the
+fppf quotient under the representability hypotheses of §0.3 and prove that the resulting sequence
+is exact as a sequence of fppf sheaves.
+
+*Needs:* §0.2 for the group schemes, their closed subgroups and kernels; §0.3 for the fppf
+quotient.
 
 ### Examples
 
@@ -4217,7 +4225,7 @@ none of the assertions below is made. `N ≥ 5` prime is a standing hypothesis o
 §§10.3 and 10.4 use Mazur's normalisation `n = num((N−1)/12)` and his Table 1, which are stated
 for prime level, and no composite-level assertion is made here. Per-item hypotheses beyond
 membership: the smoothness, cusp, Cartier-divisor, and geometric-fibre base-change milestones of
-§§10.1–10.2 are asserted for **every** member of the class; §10.3 concerns the two ends
+§§10.1–10.2 and 10.5 are asserted for **every** member of the class; §10.3 concerns the two ends
 (`X₁(N) → X₀(N)`); §10.4 takes `H` the unique subgroup of `Δ` of order `gcd(N−1, 12)/2`.
 
 `Suggested.lean` states no theorem of this layer: the diamond action of `(ℤ/Nℤ)ˣ` on `Y₁(N)`, and
@@ -4227,7 +4235,7 @@ normalisation (`Scheme.Hom.normalization` with `toNormalization`, `fromNormaliza
 between relative normalisations over a common target is Tau Ceti's `Scheme.Hom.normalizationMap`;
 neither is restated.
 
-The modular conclusions of §§10.1–10.4 are stated on their actual input objects. The projective
+The modular conclusions of §§10.1–10.5 are stated on their actual input objects. The projective
 `j`-line over `ℤ[1/N]` is Tau Ceti's `TauCeti.AlgebraicGeometry.projectiveLine`, with its affine chart
 `projectiveLine.polynomialChartι` and its infinity section `projectiveLine.infinitySection`;
 construct the quotient `Y₁(N)/H` with its coarse-moduli/quotient identification and the
@@ -4256,14 +4264,13 @@ The milestones are the modular-curve statements: `fromNormalization` is **finite
 situation (Tau Ceti's `isFinite_fromNormalization_of_isJapanese` gives finiteness of the
 normalisation of an integral scheme with Japanese rings of sections in a finite extension of its
 function field, applied at the generic points of `Y_H`); the restriction of `X_H`
-over `𝔸¹_j` is identified with `Y_H`; `X_H` is a smooth proper relative curve over `ℤ[1/N]` —
-smooth on the interior `Y_H` by Layer 6.4's quotient-smoothness theorem (KM, Notes Added in
-Proof) applied to `Y₁(N)` with its diamond action, and smooth along the boundary by §10.2's
-formal-cusp calculation, **two separate inputs**, the first of which is a theorem consumed
-from Layer 6.4 and not a consequence of regularity and flatness — with,
+over `𝔸¹_j` is identified with `Y_H`; `X_H` is proper over `ℤ[1/N]`, being finite over `ℙ¹_j`
+— with,
 as everywhere in this roadmap, **no** connectedness or irreducibility assertion (Scope and ownership, and
 the fixed-pairing warning of Layer 5.2 stands); and `Y_H ⊆ X_H` is the open complement of the
-fibre over `j = ∞`. **The uniqueness statement is the literal universal property of
+fibre over `j = ∞`. Smoothness of `X_H` over `ℤ[1/N]` is not a milestone of this section: it needs
+the boundary calculation of §10.2 and is stated in §10.5. **The uniqueness statement is the literal
+universal property of
 normalisation — `normalizationDesc` and `normalization.hom_ext` — and nothing stronger**:
 every integral factorisation of `Y_H ⟶ ℙ¹_j` receives a unique morphism *from* `X_H`. It is
 **not** the case that every normal scheme finite over `ℙ¹_j` extending the `j`-map is
@@ -4282,42 +4289,12 @@ Thus the comparison is `∅ ⟶ Spec k`, not an isomorphism. The integral extens
 `k[t] ⊆ k[x]`, `t = x²`, is not a counterexample for relative normalisation: before and
 after base change its relative normalisation is the source, even when that source is
 nonreduced. (i) **Smooth base change is supplied**: Mathlib's comparison morphism
-`normalizationPullback` is an isomorphism for smooth `g`, by an instance. (ii) The
-stronger statement this roadmap needs is exactly one theorem, stated now and **in Mathlib's
-direction**: **geometric-fibre base change** — for every algebraically closed field `k` with
-`char k ∤ N`, the canonical comparison
-`Norm_{ℙ¹_k}(Y_H ×_{ℤ[1/N]} k) ⟶ X_H ×_{ℤ[1/N]} k` (the arrow `normalizationPullback`
-produces: normalisation of the base change *to* base change of the normalisation) is an
-isomorphism, compatibly with the open immersion of `Y_{H,k}`, with the cusp subscheme of
-§10.2, with the compactified `X₁(N) → X₀(N)` morphism of §10.3, and with the group action
-defining the inertia there. The displayed inverse `X_{H,k} ≅ Norm_{ℙ¹_k}(Y_{H,k})` is a
-corollary, not the canonical map. Passing to a residue characteristic is not smooth, so
-(i) does not give this, and §10.3's fibrewise table stands on (ii). **Order matters, and
-this theorem comes last**: its proof consumes §10.2's formal-cusp package, so the internal
-order of §§10.1–10.2 is — define `X_H`; prove `fromNormalization` finite and identify
-the restriction over `𝔸¹_j` with `Y_H`; carry out the formal-cusp calculation; deduce that
-`Cusps_H` is a relative effective Cartier divisor, that `X_H` is smooth along the boundary,
-and hence that `Y_{H,k}` stays schematically dense in every geometric fibre; bring in the
-interior smoothness of `Y_H` — Layer 6.4's quotient-smoothness theorem (KM, Notes Added in
-Proof) applied to `Y₁(N)` with its diamond action — which together with the boundary
-smoothness just proved makes all of `X_H` smooth over `ℤ[1/N]`; only then prove
-this comparison, in four explicit steps: the comparison is the identity over the
-schematically dense open `Y_{H,k}`; it is finite; both schemes are normal, with every
-component meeting that open; and the resulting finite birational map is an isomorphism
-component by component. The normality of the source uses normality of `Y_{H,k}` — the base
-change of the interior smoothness — and the relative integral-closure construction; that of
-the target uses the smoothness of `X_H` assembled in the previous step. Do not
-apply a finite-birational criterion to an arbitrary nonreduced source or one with extra
-components. The density statement also needs its relative hypothesis: because the cusp
-divisor is Cartier and flat over the base, its local nonzerodivisor equations remain
-nonzerodivisors after base change. Mere schematic dominance of an open immersion does
-not imply density in every geometric fibre, as `D(t) ↪ Spec k[t]` shows. "The universal
-property applies" produces the morphism — these four steps are what make it an isomorphism.
-No base-change statement for more general `R → R'` is promised — KM 8.5's
-coarse-moduli base change and base change of normalisation are different assertions, and
-hypotheses sufficient for the first are not automatically sufficient for the second.
+`normalizationPullback` is an isomorphism for smooth `g`, by an instance, and that is the only
+base-change statement of this section. (ii) Passing to a residue characteristic is not smooth, so
+(i) does not give the comparison on geometric fibres; that is the theorem of §10.5, which stands on
+§10.2.
 
-*Needs:* §§0.1, 5.1, 6.3–6.5, and §10.2 for the boundary; Mathlib `Scheme.Hom.normalization`,
+*Needs:* §§5.1, 6.3–6.5; Mathlib `Scheme.Hom.normalization`,
 `toNormalization`, `fromNormalization`, `normalizationDesc`, `normalization.hom_ext`,
 `normalizationPullback` with its `IsIso` instance for smooth base change; Tau Ceti
 `TauCeti.AlgebraicGeometry.projectiveLine`, `projectiveLine.polynomialChartι`,
@@ -4329,7 +4306,7 @@ hypotheses sufficient for the first are not automatically sufficient for the sec
 - For the qcqs open immersion `D(t) ↪ Spec k[t]` the relative normalisation is `Spec k[t]`, and
   after base change to `t = 0` the source is empty while the base change of the normalisation is
   `Spec k`: normalisation does not commute with arbitrary base change, which is why the
-  geometric-fibre comparison is a theorem with four steps and not bookkeeping.
+  geometric-fibre comparison of §10.5 is a theorem with four steps and not bookkeeping.
 - Adjoining a disjoint copy of `ℙ¹_j` to `X_H` gives a normal scheme, finite over `ℙ¹_j` and
   receiving `Y_H` over the `j`-line, that is not `X_H`: the universal property characterises `X_H`
   by maps out of it, and an isomorphism characterisation needs `Y_H` schematically dense and
@@ -4350,7 +4327,7 @@ rank `(N − 1)/|H|`, `m_H := (N − 1)/(2|H|)` geometric cusps of each width, f
 problem of this layer (the class fixed above, `N ≥ 5` prime);
 **`Cusps_H` is a relative effective Cartier divisor in `X_H`**, and `X_H` is smooth along it
 — finite étaleness alone does not record what the formal-completion and schematic-density
-arguments need, and this is the statement §10.1's geometric-fibre comparison stands on
+arguments need, and this is the statement §10.5's geometric-fibre comparison stands on
 (from the formal parameters, equivalently from the cusp sections being codimension-one
 regular immersions in a smooth relative curve);
 for `[Γ₀(N)]` with `N` prime, the splitting
@@ -4454,7 +4431,7 @@ form of record. What remains owned by this layer is the
 fibrewise constancy of the two Euler characteristics and the assembly across
 characteristics.
 
-*Needs:* §§6.2–6.4, 10.1–10.2; Tau Ceti `WeierstrassCurve.autGroup`, `finite_autGroup`,
+*Needs:* §§6.2–6.4, 10.1–10.2, 10.5; Tau Ceti `WeierstrassCurve.autGroup`, `finite_autGroup`,
 `WeierstrassCurve.eq_one_or_eq_negVariableChange_of_smul_eq`, `TauCeti.hurwitz_genus_formula`,
 `TauCeti.Place.differentExponent_eq_finsum_card_ramificationGroup_sub_one`; AlgebraicCurves Layer 9
 (the comparison of Weil and Kähler differentials) and Layer 12 (the dictionary between function
@@ -4490,7 +4467,7 @@ geometric stabilisers. At the cusps the inertia is trivial by §10.3's cusp unra
 which is §10.3's milestone, not a consequence of the affine covering being étale. *Flatness*: killing inertia proves nothing about flatness, and in residue
 characteristics `2` and `3` invertibility of the degree is unavailable as an excuse. The route
 recorded here is the smooth-curves route: `X₂(N)` and `X₀(N)` are smooth proper relative curves
-over `ℤ[1/N]` (§§10.1–10.2 applied to their level problems), the quotient morphism is finite,
+over `ℤ[1/N]` (§§10.1–10.2 and 10.5 applied to their level problems), the quotient morphism is finite,
 **miracle flatness** for a finite morphism between smooth relative curves gives flat, and
 finite + flat + unramified is finite étale. (Proving the `G/H`-action free as a *scheme* action
 and quoting the finite-étale torsor theorem would also give the statement, but it has to argue
@@ -4499,7 +4476,7 @@ freeness at the cusp sections, which the smooth-curves route avoids.) This formu
 the Shimura subgroup of `J₀(N)`, which is where this roadmap stops and the Mazur interface
 under Scope and ownership hands over.
 
-*Needs:* §§6.3–6.4, 10.1–10.3; Tau Ceti `Scheme.Hom.flat_stalkMap_of_isCohenMacaulay_of_quasiFiniteAt`
+*Needs:* §§6.3–6.4, 10.1–10.3, 10.5; Tau Ceti `Scheme.Hom.flat_stalkMap_of_isCohenMacaulay_of_quasiFiniteAt`
 and `TauCeti.IsRegularLocalRing.isCohenMacaulay` (miracle flatness); Stacks Tag 00R4.
 
 **Checks.**
@@ -4510,6 +4487,61 @@ and `TauCeti.IsRegularLocalRing.isCohenMacaulay` (miracle flatness); Stacks Tag 
   be ramified at the elliptic points whenever `N ≡ 1 mod 4` or `N ≡ 1 mod 3`.
 - `H` of order `gcd(N − 1, 12)/2` contains every inertia group: for `N = 13` it is all of
   `(ℤ/13ℤ)ˣ/{±1}`, of order `6`, which contains the inertia of orders `2` and `3`.
+
+### 10.5 Smoothness of `X_H` and geometric-fibre base change
+
+This section is placed last by its number and comes third in the order of proof: it stands on
+§§10.1–10.2, and §§10.3–10.4 stand on it.
+
+**Smoothness.** `X_H` is a smooth proper relative curve over `ℤ[1/N]`, for every standard problem
+of this layer. There are **two separate inputs**: `X_H` is smooth on the interior `Y_H` by
+Layer 6.4's quotient-smoothness theorem (KM, Notes Added in Proof) applied to `Y₁(N)` with its
+diamond action, a theorem consumed from Layer 6.4 and not a consequence of regularity and flatness;
+and it is smooth along the boundary by §10.2's formal-cusp calculation. Properness is §10.1's.
+
+**Geometric-fibre base change**, one theorem, stated **in Mathlib's direction**: for every
+algebraically closed field `k` with `char k ∤ N`, the canonical comparison
+`Norm_{ℙ¹_k}(Y_H ×_{ℤ[1/N]} k) ⟶ X_H ×_{ℤ[1/N]} k` (the arrow `normalizationPullback`
+produces: normalisation of the base change *to* base change of the normalisation) is an
+isomorphism, compatibly with the open immersion of `Y_{H,k}` and with the cusp subscheme of
+§10.2. The comparison is natural in the source: it commutes with the morphisms of normalisations
+that `Scheme.Hom.normalizationMap` induces from morphisms over the `j`-line, which is what makes
+it compatible with the compactified `X₁(N) → X₀(N)` morphism and with the group action defining
+the inertia once §10.3 has constructed them. The displayed inverse
+`X_{H,k} ≅ Norm_{ℙ¹_k}(Y_{H,k})` is a corollary, not the canonical map. §10.3's fibrewise table
+stands on this theorem. **Order matters**: with `X_H` defined, `fromNormalization` finite and the
+restriction over `𝔸¹_j` identified with `Y_H` (§10.1), and with the formal-cusp calculation done
+and `Cusps_H` a relative effective Cartier divisor along which `X_H` is smooth (§10.2), deduce
+that `Y_{H,k}` stays schematically dense in every geometric fibre; assemble the smoothness of all
+of `X_H` as above; only then prove
+this comparison, in four explicit steps: the comparison is the identity over the
+schematically dense open `Y_{H,k}`; it is finite; both schemes are normal, with every
+component meeting that open; and the resulting finite birational map is an isomorphism
+component by component. The normality of the source uses normality of `Y_{H,k}` — the base
+change of the interior smoothness — and the relative integral-closure construction; that of
+the target uses the smoothness of `X_H` assembled in the previous step. Do not
+apply a finite-birational criterion to an arbitrary nonreduced source or one with extra
+components. The density statement also needs its relative hypothesis: because the cusp
+divisor is Cartier and flat over the base, its local nonzerodivisor equations remain
+nonzerodivisors after base change. Mere schematic dominance of an open immersion does
+not imply density in every geometric fibre, as `D(t) ↪ Spec k[t]` shows. "The universal
+property applies" produces the morphism — these four steps are what make it an isomorphism.
+No base-change statement for more general `R → R'` is promised — KM 8.5's
+coarse-moduli base change and base change of normalisation are different assertions, and
+hypotheses sufficient for the first are not automatically sufficient for the second.
+
+*Needs:* §§0.1, 6.4, 10.1, 10.2; Mathlib `normalizationPullback`; Tau Ceti
+`Scheme.Hom.normalizationMap`.
+
+**Checks.**
+
+- For `X₀(N)` the cusp divisor is `[∞] + N[0]` (§10.2), cut out locally by a nonzerodivisor that
+  stays a nonzerodivisor in every fibre over `ℤ[1/N]`, so `Y₀(N)_k` is dense in `X₀(N)_k` for every
+  `k` with `char k ∤ N`; in `D(t) ↪ Spec k[t]` over `k[t]` the complement `t = 0` is a whole fibre,
+  not flat over the base, and density fails there.
+- Smoothness of `Y_H` alone does not give the comparison: it gives normality of the source
+  `Norm_{ℙ¹_k}(Y_{H,k})`, while normality of the target `X_{H,k}` is smoothness along the boundary,
+  the §10.2 input.
 
 ### Examples
 
@@ -4548,9 +4580,9 @@ owner named wherever a target is consumed rather than built:
    layer, standing on 1;
 4. interior smoothness: every `Y_H` is a smooth affine relative curve over `ℤ[1/N]` — consumed
    from Layer 6.4, whose quotient-smoothness theorem (KM, Notes Added in Proof, pp. 508–509) is
-   applied to `Y₁(N)` with its diamond action; with 2 and 3 this makes all of `X_H` smooth,
-   which is the normality of the target used in 5;
-5. the geometric-fibre base-change theorem for the normalisation (§10.1, in the four steps
+   applied to `Y₁(N)` with its diamond action; with 2 and 3 this makes all of `X_H` smooth
+   (§10.5), which is the normality of the target used in 5;
+5. the geometric-fibre base-change theorem for the normalisation (§10.5, in the four steps
    stated there) — this layer, standing on 3 and 4;
 6. extension of the Galois covering over the fixed `j`-line using 2 and the normalisation
    universal property; separately, extension of `w_N` using the formal-cusp package in 1,
@@ -4586,7 +4618,7 @@ position.
   (generalized elliptic curves, integral compactifications and the analytic comparison are built
   there); its §6.5 discharges the connectedness hypothesis of §5.3 for `Y(ρ)`.
 - FiniteFlatGroupsAndIntegralPadicHodgeTheory consumes the finite locally free group schemes,
-  quotients, finite étale schemes and descent of §§0.2–0.5, the elliptic quotients of §2.2 and the
+  quotients, finite étale schemes and descent of §§0.2–0.5 and 0.10, the elliptic quotients of §2.2 and the
   torsion towers of §§7.1 and 7.3, cited by the labels 0B–0E, 2B and 7E.
 - EtaleCohomologyFoundations §F.3a consumes Layer 0.9's strict henselisation of a discrete
   valuation ring (`StrictHenselization.isDiscreteValuationRing_algebra`, strictly henselian by
@@ -4736,7 +4768,8 @@ the moduli theory of Katz and Mazur built on it:
   Shimura covering;
 - the general scheme theory of Layer 0 that these use and that is not in the libraries: the
   geometric-fibre and limit forms of the relative Cartier criterion, difference divisors and the
-  degree of inverse images (§0.1); Cartier duality and quotients over a non-affine base (§0.2);
+  degree of inverse images (§0.1); Cartier duality over a non-affine base (§0.2) and quotients by
+closed finite locally free subgroups (§0.10);
   Hopf–Galois torsors and the gluing of quotients by finite locally free equivalence relations
   (§0.3); sections and descent of finite étale schemes (§0.4); the remaining forms of descent and
   spreading out (§0.5); Hom-schemes over a non-affine base (§0.6); the relative Grassmannian with

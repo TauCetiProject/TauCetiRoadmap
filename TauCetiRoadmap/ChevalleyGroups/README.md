@@ -456,10 +456,10 @@ Prove functoriality of the points in `A`, and define the `q`-power Frobenius of
 Identify `G_D` with the Chevalley–Demazure group scheme of ReductiveGroups §9B at the semisimple
 root datum of type `t` with character lattice `Λ(D)`, by an isomorphism of group schemes over `ℤ`
 matching root subgroups and tori, through the change-of-data isomorphisms of §§9B.2–9B.3 there.
-Transport along it §9B's certification that this group scheme is split reductive with the
+Transport along it §9B.1's certification that this group scheme is split reductive with the
 specified root datum, and, for `G_sc(t)`, the simple connectivity of its fibres over fields in the
 sense of `TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty`, to the point interface of this
-layer. *Needs:* §§2.2–2.6; ReductiveGroups §9B (the Chevalley–Demazure construction and
+layer. *Needs:* §§2.2–2.6; ReductiveGroups §§9B and 9B.1 (the Chevalley–Demazure construction and
 §§9B.2–9B.3); Tau Ceti `TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty`.
 
 ### Examples
@@ -1127,7 +1127,7 @@ is odd, `n_{α_i}(1)` goes to `x_β(c) x_{−β}(−c₋) x_β(c)`, the rank-one
 simple roots are a basis of `P`, so a torus point removes the difference between the signs of the
 two maps; two homomorphisms out of `E(k) = G_sc(t)(k)` (§4.4) that agree on the simple root
 subgroups are equal (§5.5). That `τ` is an isogeny with infinitesimal kernel belongs to
-ReductiveGroups Layer 9. *Needs:* §2.9, §4.4, §§5.4–5.5, §5.7; ReductiveGroups §9B (special
+ReductiveGroups Layer 9. *Needs:* §2.9, §4.4, §§5.4–5.5, §5.7; ReductiveGroups §9B.9 (special
 isogenies).
 
 **Checks.**
