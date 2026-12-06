@@ -2405,6 +2405,7 @@ class Goal:
 
     own_text = False      # a layer with sections and a *Needs:* line of its own is also an item (`work`)
     route_choice = False  # a list joined by `or` on a *Needs:* line is no need and holds the unit (`clause_refs`)
+    hold_unresolved = False   # a reference read as a need that names no unit holds the unit (`build`)
 
     def __init__(self, tree: Tree, path: pathlib.Path, config: dict):
         self.tree, self.path, self.config = tree, path, config
@@ -2768,6 +2769,9 @@ class Goal:
                     target, key = (r.target, r.key) if r.target is not None else self.archived_target(r)
                     if target is None:
                         met[id(r)] = r
+                        if self.hold_unresolved and r.why != "completed":
+                            hold(u, "unresolved reference " + r.what.replace(" (*Needs:*)", "")
+                                 .replace(" (Dependencies)", ""))
                         continue
                     if target is u:                       # a self-dependency, dropped
                         continue

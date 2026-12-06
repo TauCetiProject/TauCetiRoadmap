@@ -328,6 +328,34 @@ substitution; Alpha §1.2 for the topology.
         self.assertEqual((chosen["mark"], "held" in chosen["clauses"], chosen["needs"]),
                          (" ", False, ["Alpha.1.1", "Route.1.3"]))
 
+    def test_unresolved_reference_holds(self) -> None:
+        # Alpha's §1.1 needs Beta §9.9, which Beta does not define: the item is held, with the reference and
+        # where it is written; a citation of an archived roadmap and library material are no such reference,
+        # and a recorded `[x]` outranks the hold
+        alpha = ("# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §9.9.\n\n### 1.2 Second\n\n"
+                 "*Needs:* Mathlib `Finset.sum_comm`; Old §1.1.\n\n## Layer 2: more\n\n### 2.1 Third\n\n"
+                 "### Dependencies\n\n§2.1 uses Beta §7.7.\n")
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n"
+        old = "# Roadmap: old\n\n### 1.1 Done\n"
+        root = self.tree("unresolved", {"Alpha": alpha, "Beta": beta}, {"Old": old},
+                         goals={"G": goal(("Alpha", None))})
+        g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "G.toml")
+        text = g.text()
+        items = self.items(text)
+        self.assertEqual({s: (i["mark"], i["clauses"].get("held"), i["needs"]) for s, i in items.items()}, {
+            "Old.1.1": ("x", None, []),
+            "Alpha.1.1": ("~", "unresolved reference Beta §9.9", []),
+            "Alpha.1.2": (" ", None, []),
+            "Alpha.2.1": ("~", "unresolved reference Beta §7.7", [])})
+        diagnostics = gg.diagnostics_text(g.tree, [g])
+        self.assertIn("- `Alpha.1.1` (TauCetiRoadmap/Alpha/README.md:3): unresolved reference Beta §9.9. Goals: G.",
+                      diagnostics)
+        self.assertIn("- TauCetiRoadmap/Alpha/README.md:5: Beta §9.9: ", diagnostics)
+        items_path = root / "goals" / "G-items.md"
+        items_path.write_text(text.replace("- [~] `Alpha.1.1`", "- [x] `Alpha.1.1`"), encoding="utf-8")
+        done = self.items(self.generate(root, "G"))["Alpha.1.1"]
+        self.assertEqual((done["mark"], "held" in done["clauses"]), ("x", False))
+
     def test_members_cut_from_the_stated_graph(self) -> None:
         client = "# Roadmap: client\n\n### 1.1 Needs the route\n\n*Needs:* FamRoute Layer 1.\n"
         root = self.tree("graph", {**SUPPLIERS, "Fam/FamRoute": ROUTE, "Fam/FamClient": client,

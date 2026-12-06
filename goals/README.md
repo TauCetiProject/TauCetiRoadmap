@@ -48,9 +48,12 @@ Dependencies are read as for the umbrellas (`.github/scripts/README.md`, `gen_um
 two additions: a list joined by `or` on a *Needs:* line (`§2.1 or §2.4`) is a choice of route, none
 of which is a need, and a layer whose own text, outside its sections, states needs is an item for
 that text beside its sections. An item the README does not settle is marked `[~]` with a `held:`
-clause naming why (a choice of route, or a Dependencies sentence that names its layer's sections in
-more than one place); a recorded `[x]` outranks it. Membership is computed on the stated
-dependencies.
+clause naming why: a choice of route, a Dependencies sentence that names its layer's sections in
+more than one place, or a reference read as one of its needs that names a roadmap or a section in a
+form the reader takes as a reference but that resolves to nothing (`Beta §9.9` where Beta has no
+§9.9). A recorded `[x]` outranks a hold. A citation of an archived roadmap is no such reference: it
+is satisfied. Text that names no roadmap and no section, such as the library material a section
+uses, is not read as a reference at all. Membership is computed on the stated dependencies.
 
 `goals/cycle-exceptions.toml`, written by hand and reviewed, lists the dependencies set aside to
 order the work, each an `[[edge]]` with the `unit` and the unit it `needs`, by slug. The same edge is
