@@ -754,21 +754,24 @@ construction `B(M, C, N)`: the direct-sum totalization of
 `⨁_{n ≥ 0} ⨁_{X_0, …, X_n} M(X_n) ⊗ sC(X_{n−1}, X_n) ⊗ ⋯ ⊗ sC(X_0, X_1) ⊗ N(X_0)` with the bar
 differential, its signs fixed by the suspension of DGAInfinity Convention 8, and its augmentation
 to the coend `M ⊗_C N`. Extend it to bimodules, so that `B(M, C, N)` is a `(D, E)`-bimodule for a
-`(D, C)`-bimodule `M` and a `(C, E)`-bimodule `N`. That `B(C, C, N) → N` is a quasi-isomorphism
-(the bar resolution) is the dg case of the counit bar resolution of EnhancedDerivedSheaves
-E5:abstract.6, for the adjunction between left `C`-modules and families of complexes indexed by the
-objects of `C` (restriction, with left adjoint `P ↦ ⊕_X C(X, −) ⊗ P(X)`): objectwise, the extra
-degeneracy induced by the unit is a contracting homotopy of the augmented complex, the strict form
-of the splitting there, and the normalized form of `B(C, C, N)` is the realization whose layers are
-`F dⁿ G(N)[n]`, with `d` the cokernel of the unit, here the reduced Hom complexes `C(X, X)/k·id` in
-the inner slots. Prove this identification rather than a separate resolution argument. Prove that
+`(D, C)`-bimodule `M` and a `(C, E)`-bimodule `N`. Prove that `B(C, C, N) → N` is a
+quasi-isomorphism (the bar resolution) over every commutative ring `k`: objectwise, the extra
+degeneracy induced by the identities is a contracting homotopy of the augmented complex. When `C` is
+concentrated in degree `0` (a `k`-linear category) with `k`-flat Hom modules and the unit
+`k → C(X, X)` split for every `X`, identify it with
+the counit bar resolution of EnhancedDerivedSheaves E5:abstract.6 (its fourth Check) for the
+adjunction between left `C`-modules and families of complexes indexed by the objects of `C`
+(restriction, with left adjoint `P ↦ ⊕_X C(X, −) ⊗ P(X)`): the normalized form of `B(C, C, N)` is
+then the realization whose layers are `F dⁿ G(N)[n]`, with the reduced Hom complexes
+`C(X, X)/k·id` in the inner slots. Prove that
 `B(M, C, N)` computes DGAInfinity's derived tensor
 product `M ⊗^L_C N` when `C` is homotopically flat over `k` and `M` or `N` is objectwise
 homotopically flat (Drinfeld, 1.3.1 and 3.6(i)), and the associativity
 `B(B(M, C, N), D, P) ≃ B(M, C, B(N, D, P))` in derived categories. For one-object categories,
 identify `B(M, A, N)` with DGAInfinity's bar tensor product restricted to DG algebras
 (DGAInfinity §2.4).
-*Needs:* DGAInfinity Convention 8, §§1.3, 2.4, 5.1; EnhancedDerivedSheaves E5:abstract.6.
+*Needs:* DGAInfinity Convention 8, §§1.3, 2.4, 5.1; EnhancedDerivedSheaves E5:abstract.6 (for the
+identification under flatness only).
 
 **Checks.**
 - For `C = k[x]` in degree zero, `B(C, C, C)` is the two-sided bar resolution of `k[x]` and is
@@ -1060,8 +1063,9 @@ epimorphisms and base change, product-totalized derived ends and transformation 
 their Morita invariance, and the truncation formality and rigidity of DG categories whose Hom
 cohomology is concentrated in one degree of a weight grading (Layer 6).
 
-The general counit bar resolution of an adjunction, of which the bar resolution of §6.1 is the
-dg case, belongs to EnhancedDerivedSheaves E5:abstract.6.
+The general counit bar resolution of an adjunction, with which the bar resolution of §6.1 is
+identified for `k`-linear categories with flat Hom modules and split units, belongs to EnhancedDerivedSheaves
+E5:abstract.6.
 
 **What is already in the library.** Mathlib supplies Ore localization of monoids, rings and
 modules, homogeneous localization, the centre of a category, localization of categories at a class
@@ -1174,7 +1178,8 @@ functors).
 ### From EnhancedDerivedSheaves
 
 E5:abstract.6 (the counit bar resolution of an adjunction, its layers `F dⁿ G[n]` in the stable case
-and its dg form through the dg nerve), for the bar resolution of §6.1.
+and its dg form through the dg nerve), for the identification in §6.1 of the bar resolution with
+the counit bar resolution when `C` is a `k`-linear category with flat Hom modules and split units.
 
 ### From InfinityCategoryTheory
 
