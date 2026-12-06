@@ -1,10 +1,4 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.GroupTheory.Coprod.Basic
-import Mathlib.GroupTheory.PresentedGroup
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.SmoothAmbientIsotopy.Basic
 import TauCeti.KnotTheory.KnotGroup
@@ -76,13 +70,34 @@ def LongKnot.Isotopic (K K' : LongKnot) : Prop :=
     (∀ (t : unitInterval) (x : R3), x ∉ C → Φ (t, x) = x) ∧
     ∀ s : ℝ, Φ.final (K.toEmbedding s) = K'.toEmbedding s
 
-/-- **Closure of long knots** (README §2.1). The closure map induces a bijection from isotopy
-classes of long knots to smooth ambient isotopy classes of oriented knots in `S³`. The README
-specifies the map (inverse stereographic projection followed by closing the arc through the
-point at infinity); this form records only its two properties. -/
+/-- The north pole `e₃` of `S³ ⊂ ℝ⁴`. -/
+def northPole : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
+  ⟨EuclideanSpace.single 3 1, by simp⟩
+
+/-- `2x` for `x ∈ ℝ³`, as a point of the hyperplane `x₃ = 0` orthogonal to the north pole. -/
+def twiceToEquator (x : R3) : (ℝ ∙ (northPole : EuclideanSpace ℝ (Fin 4)))ᗮ :=
+  ⟨!₂[2 * x 0, 2 * x 1, 2 * x 2, 0], by
+    rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
+    simp [northPole, EuclideanSpace.inner_single_left]⟩
+
+/-- Inverse stereographic projection from the north pole,
+`x ↦ (2x, ‖x‖² - 1) / (‖x‖² + 1)` (README, Conventions). -/
+def invStereo (x : R3) : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
+  stereoInvFun (norm_eq_of_mem_sphere northPole) (twiceToEquator x)
+
+/-- The real parameter `t = i (1 + z) / (1 - z)` of a point `z ≠ 1` of the circle, inverting
+`t ↦ (t - i) / (t + i)` (README §2.1). -/
+def circleParam (z : Circle) : ℝ :=
+  (Complex.I * (1 + (z : ℂ)) / (1 - (z : ℂ))).re
+
+/-- **Closure of long knots** (README §2.1). The closure `cl K` is inverse stereographic
+projection of `K`, reparametrized by `Circle` through `t ↦ (t - i) / (t + i)`; away from `z = 1`
+this pins `cl K`, and by continuity it pins it everywhere. The closure induces a bijection from
+isotopy classes of long knots to smooth ambient isotopy classes of oriented knots in `S³`. -/
 theorem exists_closure_bijective :
     ∃ cl : LongKnot →
         TauCeti.SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1),
+      (∀ K (z : Circle), z ≠ 1 → cl K z = invStereo (K.toEmbedding (circleParam z))) ∧
       (∀ K K', K.Isotopic K' ↔ TauCeti.SmoothEmbedding.SmoothAmbientIsotopic (cl K) (cl K')) ∧
       ∀ J, ∃ K, TauCeti.SmoothEmbedding.SmoothAmbientIsotopic (cl K) J := by
   sorry
@@ -117,7 +132,8 @@ abbrev TwoStrandGroup (μ : G) : Type :=
   Monoid.PushoutI (twoStrandMaps G μ)
 
 /-- If the meridian has infinite order, both vertex groups embed in the two-parallel-strand
-group (README §3.3). -/
+group (README §3.3). This is a sanity check of `TwoStrandGroup`, not a headline result: it is
+`Monoid.PushoutI.of_injective` once `n ↦ (ab)ⁿ` and `n ↦ μⁿ` are injective. -/
 theorem twoStrandGroup_of_injective (μ : G) (hμ : orderOf μ = 0) (i : Fin 2) :
     Function.Injective (Monoid.PushoutI.of (φ := twoStrandMaps G μ) i) := by
   sorry
@@ -190,7 +206,8 @@ def rileyValue (w : FreeGroup (Fin 2)) (l : Rˣ) (u : R) : R :=
 
 /-- **Riley's criterion for `J(k, 2n)`** (README §6.4). Over a field of characteristic zero,
 Riley's assignment extends to the group of `J(k, 2n)` exactly when the Riley value of `wₖ⁻ⁿ`
-vanishes: the relation `a wₖⁿ = wₖⁿ b` reads `v a = b v` for `v = wₖ⁻ⁿ`. -/
+vanishes: the relation `a wₖⁿ = wₖⁿ b` reads `v a = b v` for `v = wₖ⁻ⁿ`
+(Macasieb–Petersen–van Luijk, Propositions 2.2 and 3.7). -/
 theorem exists_lift_doubleTwist_iff {K : Type*} [Field K] [CharZero K] (k n : ℤ) (l : Kˣ)
     (u : K) :
     (∃ ρ : DoubleTwistGroup k n →* Matrix.SpecialLinearGroup (Fin 2) K,

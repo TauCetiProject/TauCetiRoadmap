@@ -44,12 +44,14 @@ the [GraphsOfSpaces](../GraphsOfSpaces/README.md) roadmap, whose van Kampen theo
 for gluing along a collared boundary piece computes every amalgam here; on the `SL₂` trace
 identities of [SurfaceGroupCharacterVarieties](../SurfaceGroupCharacterVarieties/README.md)
 (Layer 0), whose
-Chebyshev powers drive the recursion for the Riley polynomial; and on Tau Ceti's knot groups, torus
-knots, solid-torus neighbourhoods and van Kampen theorem. The
-[GraphManifolds](../GraphManifolds/README.md) roadmap owns the Seifert structures of
-cable spaces and torus-knot exteriors, which this roadmap uses as checks on its group
-presentations. The hyperbolic structures and character varieties of the knots `J(k, l)` belong to
-the GeometricTopologyPartII roadmap, which consumes Layer 6.
+Chebyshev powers drive the recursion for the Riley polynomial; on
+[KnottedSurfaceMovies](../KnottedSurfaceMovies/README.md) (Layer 1.1), whose tangles in a
+3-manifold rel boundary points, with isotopy rel boundary, specialize to the tangles in the
+cylinder and the ball here; on [DiagrammaticCoherence](../DiagrammaticCoherence/README.md)
+(Layer 1.1), whose geometric gluing laws give stacking and juxtaposition of tangles; and on Tau
+Ceti's knot groups, torus knots, solid-torus neighbourhoods and van Kampen theorem. The hyperbolic
+structures and character varieties of the knots `J(k, l)` belong to the GeometricTopologyPartII
+roadmap, which consumes Layer 6.
 
 Layer 1 builds tangles in the cylinder and in the ball, their exteriors and closures. Layer 2
 builds long knots and string links and the closure theorems. Layer 3 computes fundamental groups
@@ -68,8 +70,9 @@ Alexander polynomial and Riley's polynomial.
   `TauCeti.SmoothEmbedding.SmoothAmbientIsotopic` and
   `TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic` through a `TauCeti.Diffeotopy`. `S³` is
   `Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1`, and `ℝ³ ∪ {∞}` is identified with `S³` by
-  inverse stereographic projection from the north pole `e₃` (Mathlib `stereographic'`), which
-  preserves orientation for the orientations of GeometricTopology's Conventions. The unknot is
+  inverse stereographic projection from the north pole `e₃`,
+  `x ↦ (2x, ‖x‖² − 1)/(‖x‖² + 1)` with `ℝ³` the hyperplane of vanishing last coordinate (Mathlib
+  `stereoInvFun` evaluated at `2x`; `invStereo` in `Suggested.lean`), which preserves orientation for the orientations of GeometricTopology's Conventions. The unknot is
   `TauCeti.unknot`; the exterior of a knot or link is GeometricTopology 5.1's `X_K`, built on
   `TauCeti.knotExterior` and `TauCeti.linkExterior`.
 - **The cylinder and the ball.** `C = D² × [0, 1]` with `D²` the closed unit disc of `ℂ`; its
@@ -84,8 +87,11 @@ Alexander polynomial and Riley's polynomial.
   1-manifold (a disjoint union of closed intervals and circles) meeting `∂C` exactly in the marked
   points of the faces, transversally, and vertical (of the form `{pᵢ} × [0, ε)` or
   `{pᵢ} × (1 − ε, 1]`) in collars of the faces. This is GeometricTopology 4.2.8's relative tangle
-  (Artin.T). Tangles are oriented by their parametrizations and compared by **relative isotopy**:
-  ambient isotopy of `C` through diffeomorphisms fixed on a neighbourhood of `∂C`. No tangle type
+  (Artin.T), and it is the tangle in `M = C` rel `E` = the marked points, in the oriented setting,
+  of KnottedSurfaceMovies' Conventions (the marked points lie away from the corners of `C`).
+  Tangles are oriented by their parametrizations and compared by **relative isotopy**: ambient
+  isotopy of `C` through diffeomorphisms fixed on a neighbourhood of `∂C`, which is
+  KnottedSurfaceMovies' isotopy rel boundary. No tangle type
   is privileged beyond these carriers; combinatorial presentations (diagrams, braid words, the
   Conway words of GeometricTopology 4.10) are related to them by realization maps.
 - **Long knots.** A long knot is a smooth embedding `ℝ → ℝ³` equal to the first coordinate axis
@@ -113,19 +119,18 @@ Alexander polynomial and Riley's polynomial.
   around the **axis** `A = {w = 0}`, an unknot. Under `ι_V` the longitude `λ_V` has linking
   number `0` with the core and the meridian `μ_V` is a meridian of the core (Check in 5.1); with
   these orientations `μ_A` is isotopic to `λ_V` and `λ_A` to `μ_V` on the common torus.
-- **Patterns and satellites.** A pattern is a knot `P` in the interior of `V` with `P` meeting
-  every meridian disc of `V`; its **winding number** `w(P)` is the algebraic intersection number
+- **Patterns and satellites.** A pattern is a knot `P` in the interior of `V`; its **winding number** `w(P)` is the algebraic intersection number
   of `P` with `D² × {1}`, and its **wrapping number** `w_geom(P)` is the least number of points
   in which a meridian disc of `V` meets `P` (GeometricTopology 4.11, where these are called
   algebraic winding and geometric wrapping). The satellite `P(J)` of GeometricTopology 4.11 is
   `h(P)` for a framed solid-torus neighbourhood `h : V → S³` of the companion `J` carrying `λ_V`
   to the preferred longitude of `J` and `μ_V` to a positive meridian. The pattern link is
   `ι_V(P) ∪ A`, and `P(U)` is the satellite with the unknot as companion, the knot `ι_V(P)`.
-- **Cables.** Following GraphManifolds §3.2, for `q ≥ 1` and `p` coprime to `q` the
-  `(p, q)` cable pattern is the curve of class `p μ_V + q λ_V` on the concentric torus `|z| = 1/2`
-  of `V`, of winding number `q`, and `C_{p,q}(J)` is the satellite with this pattern. For `q ≥ 2`
-  the cable space is GraphManifolds' `C(p, q)`, which that roadmap defines only for `q ≥ 2`; for
-  `q = 1` the cable curve is isotopic to the core of `V` and the cable space is `T² × [0, 1]`.
+- **Cables.** For `q ≥ 1` and `p` coprime to `q` the `(p, q)` cable pattern is the curve of class
+  `p μ_V + q λ_V` on the concentric torus `|z| = 1/2` of `V`, of winding number `q`, and
+  `C_{p,q}(J)` is the satellite with this pattern. The **cable space** `C(p, q)` is `V` minus an open
+  tube around the cable curve, for every `q ≥ 1`; for `q = 1` the cable curve is isotopic to the
+  core of `V` and `C(p, 1) ≅ T² × [0, 1]`.
 - **Whitehead doubles.** The Whitehead pattern `W_(ε,m)` is GeometricTopology 4.11's; the
   zero-twist positive-clasp pattern link is Tau Ceti's `TauCeti.whiteheadLink`.
 - **Double twist knots.** `J(k, l)`, for integers `k, l`, is the link of
@@ -145,43 +150,55 @@ Alexander polynomial and Riley's polynomial.
 
 ### 1.1 Tangles in the cylinder and in the ball
 
-Define an `(m, n)`-tangle in `C` as in the Conventions, with `m` marked points on the bottom face
-and `n` on the top, together with its endpoint data: the matching of the `m + n` endpoints by the
-arcs, the number of closed components, and the orientation sign of each endpoint. Prove:
+An `(m, n)`-tangle in `C` is a tangle in `M = C` rel the `m` marked points of the bottom face and
+the `n` of the top, in the sense of KnottedSurfaceMovies §1.1 (Conventions); a tangle in `B³` is
+a tangle in `M = B³` rel a fixed finite set of marked points on the equator. KnottedSurfaceMovies
+§1.1 proves, for every compact 3-manifold `M`, that relative isotopy is an equivalence relation,
+invariant under reparametrization of the components and equal to "joined by a path of tangles",
+and that diffeomorphisms fixed near `∂M` act; these are used here in the cases `M = C` and
+`M = B³` and are not reproved. Record the endpoint data of a tangle: the matching of the `m + n`
+endpoints by the arcs, the number of closed components, and the orientation sign of each
+endpoint. Prove:
 
-- relative isotopy is an equivalence relation, invariant under reparametrization of the
-  components preserving orientation, and it preserves the endpoint data;
+- relative isotopy preserves the endpoint data;
 - **stacking**: an `(l, m)`-tangle below an `(m, n)`-tangle, rescaled to `D² × [0, 1/2]` and
-  `D² × [1/2, 1]`, is an `(l, n)`-tangle; stacking is well defined on relative isotopy classes,
-  associative up to relative isotopy, with the vertical tangle `{p₁, …, pₙ} × [0, 1]` as two-sided
-  unit;
-- **juxtaposition**: placing tangles side by side, after shrinking `D²` affinely into the left and
-  right halves of the disc along the real axis, is well defined on classes and associative, with the empty tangle as
-  unit, and stacking and juxtaposition satisfy the interchange law;
+  `D² × [1/2, 1]`, is an `(l, n)`-tangle; **juxtaposition** places tangles side by side after
+  shrinking `D²` affinely into the left and right halves of the disc along the real axis. Fix a
+  homeomorphism from the box of the coupon-free spatial realizations of DiagrammaticCoherence §1.1
+  (strands in a box, ports on its lower and upper faces) onto `C`, preserving height, carrying the
+  ports to the `pᵢ` and the left and right halves of the box to those of `C`, and smooth away from
+  the four vertical edges of the box, which tangles and isotopies may be taken to avoid. Prove
+  that it carries that section's vertical and
+  horizontal gluing to stacking and juxtaposition up to relative isotopy, and deduce from that
+  section's geometric associativity, unit and interchange laws that stacking and juxtaposition
+  are well defined on relative isotopy classes, associative, with the vertical tangle
+  `{p₁, …, pₙ} × [0, 1]` and the empty tangle as units, and satisfy the interchange law;
 - geometric braids (GeometricTopology 4.2.8, Artin.P) are tangles, and two braids are relatively
   isotopic as tangles iff they are isotopic as braids (Artin.T); so the braid group
   `TauCeti.BraidGroup n` embeds in the monoid of `(n, n)`-tangle classes under stacking, with
   image consisting of units;
-- **ball tangles**: a tangle in `B³` is a compact properly embedded smooth 1-manifold meeting
-  `∂B³` transversally in a fixed finite set of marked points on the equator, normal to `∂B³` near
-  them, compared by isotopy fixed near `∂B³`; a corner smoothing `C ≅ B³` carrying the faces'
-  marked points to the equatorial points in a fixed cyclic order induces a bijection of relative
-  isotopy classes between `(m, n)`-tangles in `C` and tangles in `B³` with `m + n` marked points,
-  independent of the smoothing up to relative isotopy. The four-ended ball tangles of
-  GeometricTopology 4.10 are the case `m = n = 2`, with the cyclic port order NW, NE, SE, SW of
-  GeometricTopology 4.6.5.
+- **ball tangles**: a corner smoothing `C ≅ B³` carrying the faces' marked points to the
+  equatorial points in a fixed cyclic order induces, through the action of diffeomorphisms of
+  KnottedSurfaceMovies §1.1, a bijection of relative isotopy classes between `(m, n)`-tangles in
+  `C` and tangles in `B³` with `m + n` marked points, independent of the smoothing up to relative
+  isotopy. The four-ended ball tangles of GeometricTopology 4.10 are the case `m = n = 2`, with the
+  cyclic port order NW, NE, SE, SW of GeometricTopology 4.6.5.
 
 The tangle categories (with cups, caps, framings and coherence) are DiagrammaticCoherence's; this
-roadmap uses only the monoid structures above and the comparison with braids.
+roadmap uses only the stacking and juxtaposition monoids, their comparison with braids and the
+comparison of cylinder and ball tangles.
 
 **Checks.**
-- *Braids are units, tangles need not be.* The braid `σ₁ ∈ B₂` has inverse `σ₁⁻¹` under stacking;
-  a `(2, 2)`-tangle consisting of a cap on the bottom and a cup on the top has no inverse, since
-  stacking preserves the number of arcs joining the bottom to the top.
+- *Braids are units, tangles need not be.* The braid `σ₁ ∈ B₂` has inverse `σ₁⁻¹` under stacking.
+  A stack has at most as many arcs joining the bottom to the top as each of its factors, so every
+  stack with the `(2, 2)`-tangle consisting of a cap on the bottom and a cup on the top has none
+  and is not the vertical tangle: that tangle has no inverse.
 - *Pure braid.* `σ₁²` is not relatively isotopic to the vertical tangle (GeometricTopology
   4.2.8, Check *Pure braid*), although its endpoint matching is trivial.
 
-*Needs:* GeometricTopology 1.1 (collars), 1.5 (tubular neighbourhoods), 3.3 (relative isotopy
+*Needs:* KnottedSurfaceMovies §1.1 (tangles rel boundary points, isotopy rel boundary,
+diffeomorphism action); DiagrammaticCoherence §1.1 (spatial realizations, gluing laws);
+GeometricTopology 1.1 (collars), 1.5 (tubular neighbourhoods), 3.3 (relative isotopy
 extension), 4.2.8 (geometric braids, Artin.T); Tau Ceti `TauCeti.SmoothEmbedding`,
 `TauCeti.Diffeotopy`, `TauCeti.BraidGroup`; Mathlib `modelWithCornersEuclideanQuadrant`.
 
@@ -261,17 +278,19 @@ GeometricTopology 4.2.8 (Artin action, based markings), 4.10 (closures of four-e
 
 Define long knots and their isotopy as in the Conventions (`LongKnot`, `LongKnot.Isotopic`).
 Define the **closure** `cl(K)` of a long knot `K`: the image of `K ∪ {∞}` under inverse
-stereographic projection, which is a smooth circle embedding after reparametrizing `ℝ ∪ {∞}` by
-`Circle` through `t ↦ (t − i)/(t + i)` and smoothing the arc near `∞` inside a ball meeting `K`
-only in the axis; its smooth ambient isotopy class is independent of the smoothing. Prove:
+stereographic projection, reparametrized by `Circle` through `t ↦ (t − i)/(t + i)`, so that
+`cl(K)(z)` is the projection of `K(t)` with `t = i(1 + z)/(1 − z)` for `z ≠ 1`, and `cl(K)(1)` is the
+north pole. It is a smooth circle embedding with no smoothing needed: near `z = 1`, `K` is the axis,
+and with `z = e^{−iθ}`, `t = cot(θ/2)`, the projection of `(t, 0, 0)` is `sin θ e₀ + cos θ e₃` (coordinates
+indexed by `Fin 4`), a smooth parametrization of a great circle. Prove:
 
 - **cylinder form**: compressing `ℝ³` radially onto the open cylinder fixing a neighbourhood of
   the support identifies long knots up to isotopy with `(1, 1)`-tangles in `C` without closed
   components up to relative isotopy;
 - **closure theorem**: `cl` induces a bijection from isotopy classes of long knots to smooth
   ambient isotopy classes of oriented knots in `S³` (`exists_closure_bijective`). Surjectivity:
-  every knot is isotopic to one containing a short segment of a great circle, and the point
-  antipodal to its midpoint can be moved to the north pole. Injectivity: an ambient isotopy of
+  every knot is isotopic to one containing a short segment of a great circle, and the midpoint of
+  that segment can be moved to the north pole, the segment staying on a great circle through it. Injectivity: an ambient isotopy of
   `S³` between closures can be made to fix a neighbourhood of `∞` and of the axis there, by
   isotopy extension and the connectedness of the space of framed points of a knot together with
   the contractibility of the space of germs of arcs through a point (GeometricTopology 3.3);
@@ -298,7 +317,7 @@ only in the axis; its smooth ambient isotopy class is independent of the smoothi
 *Needs:* GeometricTopology 1.5, 3.3, 4.1, 4.3.4, 5.1; Tau Ceti `TauCeti.SmoothCircleEmbedding`,
 `TauCeti.SmoothEmbedding.SmoothAmbientIsotopic`, `TauCeti.Diffeotopy`, `TauCeti.unknot`,
 `TauCeti.SmoothCircleEmbedding.greatCircle`, `TauCeti.SmoothCircleEmbedding.KnotGroup`; Mathlib
-`stereographic'`.
+`stereoInvFun`.
 
 ### 2.2 String links
 
@@ -440,9 +459,9 @@ point on the torus off the knot. Prove:
   `v^c u^d`; the conjugacy class does not depend on `(c, d)`, since changing `(c, d)` to
   `(c + kq, d − kp)` multiplies by the central `v^{kq} u^{−kp} = 1`, and it is the one whose
   image in `H₁` is `1` among the classes `v^c u^d` (Burde–Zieschang, Proposition 3.28(b));
-- **longitude and fibre**: `h = uᵖ = v^q` is central and is the class of a regular fibre of the
-  Seifert fibration of GraphManifolds §3.3; the preferred longitude is
-  `λ = h μ^{−pq}`, so the fibre slope is `pq μ + λ`, matching that section; the peripheral subgroup is
+- **longitude**: `h = uᵖ = v^q` is central and is the class of a parallel copy of the knot on the
+  Clifford torus, which has linking number `pq` with the knot; so the preferred longitude is
+  `λ = h μ^{−pq}`, the class `h` has slope `pq μ + λ`, and the peripheral subgroup is
   `⟨μ, h⟩ ≅ ℤ²`;
 - **symmetries**: the presentations of `T(p, q)`, `T(q, p)`, `T(p, −q)` and `T(−p, −q)` are related
   by the generator maps induced by GeometricTopology 4.11's isotopy `T(p, q) ≅ T(q, p)`, mirror and
@@ -459,8 +478,7 @@ point on the torus off the knot. Prove:
 - *Cinquefoil.* `(p, q) = (2, 5)` recovers GeometricTopology 4.4.7's group `⟨a, b | a² = b⁵⟩`.
 - *Wrong meridian.* `u` itself has image `q` in `H₁`, so for `|q| ≥ 2` it is not a meridian.
 
-*Needs:* GraphsOfSpaces 6.2; GeometricTopology 4.4.7, 4.4.9, 4.11, 5.1;
-GraphManifolds 3.3; Tau Ceti `TauCeti.torusKnot`,
+*Needs:* GraphsOfSpaces 6.2; GeometricTopology 4.4.7, 4.4.9, 4.11, 5.1; Tau Ceti `TauCeti.torusKnot`,
 `TauCeti.rightHandedTrefoil_eq_torusKnot`, `TauCeti.mirror_torusKnot`, `TauCeti.reverse_torusKnot`,
 `TauCeti.SmoothCircleEmbedding.KnotGroup`; Mathlib `PresentedGroup`.
 
@@ -487,9 +505,8 @@ have isomorphic groups iff `{|p|, |q|} = {|p'|, |q'|}`.
 
 ### 4.3 Cable-space groups
 
-GraphManifolds §3.2 owns the cable space `C(p, q)` (`q ≥ 2`, `p` coprime to `q`) as a
-Seifert fibred space. Here prove, for every `q ≥ 1` (the case `q = 1` being `T² × [0, 1]`, see the
-Checks), the presentation relative to its two boundary tori: with `x` the core of the
+For the cable space `C(p, q)` of the Conventions prove, for every `q ≥ 1` (the case `q = 1` being
+`T² × [0, 1]`, see the Checks), the presentation relative to its two boundary tori: with `x` the core of the
 inner solid torus `|z| ≤ 1/2` of `V` and `m, l` the meridian `μ_V` and longitude `λ_V` of the
 outer torus, joined to a base point on the concentric torus,
 `π₁(C(p, q)) ≅ ⟨x, m, l | [m, l] = 1, x^q = m^p l^q⟩`, by GraphsOfSpaces 6.2 applied
@@ -499,9 +516,6 @@ annulus whose core is `x^q` on one side and `m^p l^q` on the other. Prove:
 - the outer peripheral subgroup is `⟨m, l⟩ ≅ ℤ²`, the inner one (the boundary of the neighbourhood
   of the cable curve) is generated by the meridian of the cable curve and `x^q`, and the
   regular fibre `x^q` is central;
-- for `q ≥ 2`, comparison with GraphManifolds' §2.7 presentation of a Seifert piece
-  over an annulus with one exceptional fibre of multiplicity `q`, by an explicit isomorphism
-  matching the fibre classes;
 - filling the outer torus along `l` (the solid torus `S³ ∖ ι_V(int V)`, whose meridian is `λ_V`)
   gives `⟨x, m | x^q = m^p⟩`, the group of `T(q, p)` of 4.1 with `u = x`, `v = m`.
 
@@ -512,7 +526,7 @@ annulus whose core is `x^q` on one side and `m^p l^q` on the other. Prove:
   `H₁(V ∖ K) = ℤ μ_K ⊕ ℤ λ_V` the meridian `m = μ_V` is `q μ_K`, since a meridian disc of `V` meets
   the cable curve `q` times with the same sign: winding number `q`.
 
-*Needs:* §4.1; GraphsOfSpaces 6.2; GraphManifolds 2.7, 3.2.
+*Needs:* §4.1; GraphsOfSpaces 6.2.
 
 ## Layer 5: satellites
 
@@ -554,8 +568,7 @@ Prove:
 
 1. **Decomposition.** `X_{P(J)} = h(V ∖ int N(P)) ∪ X_J`, glued along `h(∂V) = ∂X_J`, and through
    `ι_V` this is `X_{ι_V(P) ∪ A} ∪ X_J` glued by the boundary homeomorphism sending `μ_A` to `λ_J`
-   and `λ_A` to `μ_J` (GeometricTopology 1.3's gluing along boundary tori, the topological form
-   being GraphManifolds 1.3's); the result depends up to diffeomorphism only on the
+   and `λ_A` to `μ_J` (GeometricTopology 1.3's gluing along boundary tori); the result depends up to diffeomorphism only on the
    isotopy class of `P` in `V` and the knot type of `J`.
 2. **The amalgam.** With a base point on the companion torus,
    `π₁(X_{P(J)}) ≅ π₁(X_{ι_V(P) ∪ A}) ∗_{ℤ²} π₁(X_J)` (Mathlib `Monoid.PushoutI` over the two
@@ -578,8 +591,7 @@ Prove:
   `P(J) = K # J`, and the amalgam reduces to the shared-meridian amalgamation of GeometricTopology
   4.4.8's Hypothesis 4.4.8b.
 
-*Needs:* §5.1; GraphsOfSpaces 5.1, 6.2; GeometricTopology 1.3, 4.11, 5.1;
-GraphManifolds 1.3; Tau Ceti `TauCeti.GraphOfGroups.π₁Tree.of_injective_segment`;
+*Needs:* §5.1; GraphsOfSpaces 5.1, 6.2; GeometricTopology 1.3, 4.11, 5.1; Tau Ceti `TauCeti.GraphOfGroups.π₁Tree.of_injective_segment`;
 Mathlib `Monoid.PushoutI`.
 
 ### 5.3 Nontriviality and Schubert's genus formula
@@ -624,16 +636,16 @@ Prove:
 - *Winding one.* For `q = 1` the cable pattern is isotopic to the core, its relative genus is `0`,
   and the formula returns `g(J)`.
 
-*Needs:* §§5.1–5.2; GeometricTopology 4.3, 4.3.4 (compression, genus), 4.11, 8.1; GraphManifolds
-3.2.
+*Needs:* §§5.1–5.2; GeometricTopology 4.3, 4.3.4 (compression, genus), 4.11, 8.1.
 
 ### 5.4 Seifert's formula for the Alexander polynomial
 
 Prove `Δ_{P(J)}(t) ≐ Δ_{P(U)}(t) · Δ_J(t^{w(P)})` (Seifert 1950; Lickorish, Theorem 6.15, as restated in McConkey–Seaton, Introduction, equation (1)), with `≐`
 equality up to the units `±tᵏ` of `ℤ[t^{±1}]`, and with GeometricTopology 4.4's Conway
-normalization equality on the nose. Route: the infinite cyclic cover of `X_{P(J)}` restricted to
-`X_J` is `gcd`-many copies (`|w|` sheets glued cyclically) of the `w`-fold cyclic cover of the
-infinite cyclic cover of `X_J`, and the Mayer–Vietoris sequence of the decomposition 5.2 over
+normalization equality on the nose. Route: the map `π₁(X_J) → ℤ` induced by
+the abelianization of `X_{P(J)}` is `w` times the abelianization of `X_J` (5.2), so the preimage of
+`X_J` in the infinite cyclic cover of `X_{P(J)}` is `|w|` copies of the infinite cyclic cover of
+`X_J` when `w ≠ 0`, and `ℤ` copies of `X_J` when `w = 0`; and the Mayer–Vietoris sequence of the decomposition 5.2 over
 `ℤ[t^{±1}]` gives `H₁(X̃_{P(J)}) ≅ H₁(X̃_{P(U)}) ⊕ H₁(X̃_J) ⊗_{ℤ[s^{±1}]} ℤ[t^{±1}]` with
 `s = t^w`; for `w = 0` the second summand is `H₁(X̃_J)/(s − 1) = 0` tensored trivially, and the
 order is `Δ_J(1) = 1`.
@@ -654,17 +666,15 @@ solid torus neighbourhood of `Pᵢ`; the iterated satellite `P_r(⋯(P₁(J)))` 
 tori `T₁, …, T_r`. Prove that its exterior is the total space, up to homotopy, of a graph of spaces
 over a path with vertex spaces the pattern spaces and `X_J` and edge spaces the tori
 (GraphsOfSpaces 6.1), so its group is the iterated amalgam over `ℤ²`, with all vertex
-groups embedded when `J` is nontrivial and every `w_geom(Pᵢ) ≥ 1`; iterated cables of torus knots
-have graph-manifold exteriors (GraphManifolds 3.2), whose JSJ structure is
-GraphManifolds'.
+groups embedded when `J` is nontrivial and every `w_geom(Pᵢ) ≥ 1`.
 
 **Checks.**
 - *Iterated cable.* `C_{p₂,q₂}(C_{p₁,q₁}(U))`, `q₁, q₂ ≥ 2`, has group
   `⟨x₁, m₁ | x₁^{q₁} = m₁^{p₁}⟩ ∗_{ℤ²} π₁(C(p₂, q₂))` (4.3), the companion meridian `μ₁`
-  (conjugate to `m₁^c x₁^d` with `p₁c + q₁d = 1`, 4.1) identified with `m₂ = μ_V` and the companion
+  (conjugate to `m₁^c x₁^d` with `q₁c + p₁d = 1`, by 4.1 applied to `T(q₁, p₁)`) identified with `m₂ = μ_V` and the companion
   longitude `x₁^{q₁} μ₁^{−p₁q₁}` with `l₂ = λ_V`.
 
-*Needs:* §§5.2, 4.1, 4.3; GraphsOfSpaces 6.1; GraphManifolds 3.2.
+*Needs:* §§5.2, 4.1, 4.3; GraphsOfSpaces 6.1.
 
 ## Layer 6: twist and double twist knots
 
@@ -746,11 +756,12 @@ twists and one with `n` full twists. Prove:
   and `|σ| = 2` when `mn > 0`, `σ = 0` when `mn ≤ 0` (GeometricTopology 6.2); this closed form
   agrees, through the dictionary of 6.1, with the polynomial that GeometricTopology 4.4.8 item 3
   computes for every two-bridge knot, which is the comparison to prove;
-- `J(2m, 2n)` is fibred iff `|mn| = 1` (an alternating knot is fibred iff its Alexander polynomial
+- `J(2m, 2n)` is fibred iff `|mn| ≤ 1` (an alternating knot is fibred iff its Alexander polynomial
   is monic, Burde–Zieschang, Proposition 13.26(c); every two-bridge knot has an alternating diagram,
   its 4-plat with continued fraction entries of one sign, Burde–Zieschang, Propositions 12.13 and
   12.15), so the
-  fibred ones among them are the trefoils and the figure-eight (compare MPvL §7, after Lemma 7.3).
+  nontrivial fibred ones among them are the trefoils and the figure-eight, and for `mn = 0` the knot
+  is the unknot, fibred by a disc (compare MPvL §7, after Lemma 7.3).
 
 **Checks.**
 - *Values.* `J(2, 2)`: `t − 1 + t⁻¹`; `J(2, −2)`: `−t + 3 − t⁻¹`; `J(2, 4)`: `2t − 3 + 2t⁻¹`; `J(4, 2)`:
@@ -767,15 +778,17 @@ For a word `v ∈ F(a, b)` and a commutative ring `R`, let `ρ_{λ,u}` be the ho
 
 1. **Riley normal form.** For a field `K` and a group `G` generated by two conjugate elements `a, b`,
    every representation `ρ : G → SL₂(K̄)` with `ρ(a)ρ(b) ≠ ρ(b)ρ(a)` is conjugate in `SL₂(K̄)` to
-   `ρ_{λ,u}` for some `λ ∈ K̄ˣ`, `u ∈ K̄`, with `λ + λ⁻¹ = tr ρ(a)` and `u = tr ρ(a b⁻¹) − 2`; `(λ, u)`
-   and `(λ⁻¹, u)` give conjugate representations in `GL₂(K̄)` but possibly not in `SL₂(K̄)` (MPvL
-   Proposition 2.1 and Remark 2.3; `exists_conj_rileyA_rileyB`); `ρ_{λ,u}` is irreducible iff
-   `u ≠ 0`.
+   `ρ_{λ,u}` for some `λ ∈ K̄ˣ`, `u ∈ K̄`, with `λ + λ⁻¹ = tr ρ(a)` and `u = tr ρ(a b⁻¹) − 2` (MPvL Proposition 2.1;
+   `exists_conj_rileyA_rileyB`). The pairs `(λ, u)` and `(λ⁻¹, u)` give representations with the
+   same character; when `ρ_{λ,u}` factors through `G` and `u ≠ 0` they are conjugate in
+   `SL₂(K̄)`, and for `u = 0`, `λ² ≠ 1` they are not conjugate even in `GL₂(K̄)`. A `ρ_{λ,u}` that
+   factors through `G` is irreducible iff `u ≠ 0`; on the free group `F(a, b)` this fails, since
+   `ρ_{λ,u}` is reducible also at `u = λ² + λ⁻² − 2`.
 2. **Riley's criterion.** For the two-bridge word `v` of a relation `v a = b v` in which the
    exponents of `v` are palindromic (in particular `v = wₖ⁻ⁿ` for `J(k, 2n)`), the four entries of
    `ρ(v) A − B ρ(v)` generate the ideal `(F_v)` of `ℚ[λ^{±1}, u]`, and the `(1, 2)` entry of
    `A ρ(v)⁻¹ − ρ(v)⁻¹ B` is a unit `±λ^{2j}` times `F_v` (MPvL Proposition 2.2, whose proof cites
-   Riley 1984, Theorem 1). Hence over a field of characteristic zero, `ρ_{λ,u}` factors through `⟨a, b | va = bv⟩` iff
+   Riley 1984, Theorem 1; for `v = wₖ⁻ⁿ`, MPvL Proposition 3.7). Hence over a field of characteristic zero, `ρ_{λ,u}` factors through `⟨a, b | va = bv⟩` iff
    `F_v(λ, u) = 0` (`exists_lift_doubleTwist_iff`).
 3. **Integrality and symmetry.** `F_v ∈ ℤ[u, y]` with `y = λ² + λ⁻²`
    (`exists_mvPolynomial_rileyValue_doubleTwist` for `v = wₖ⁻ⁿ`; MPvL Proposition 2.2 gives
@@ -792,8 +805,9 @@ For a word `v ∈ F(a, b)` and a commutative ring `R`, let `ρ_{λ,u}` be the ho
    `ρ(wₖ)ⁿ = S_{n−1}(zₖ) ρ(wₖ) − S_{n−2}(zₖ) I` (SurfaceGroupCharacterVarieties §0.4) gives that
    the `(1, 2)` entry of
    `A ρ(wₖ)ⁿ − ρ(wₖ)ⁿ B` is `S_{n−1}(zₖ) eₖ − S_{n−2}(zₖ)`, and this is a unit `±λ^{2j}` times
-   `F_{wₖ^{−n}}`. For `k = 2`: `z₂ = u² + (2 − y) u + 2` and `e₂ = u + 1 − y` (in `ℤ[u, y]`). For
-   `k = 4` the same recursion, in coordinate-free form, is the double-twist identity of that
+   `F_{wₖ^{−n}}` (MPvL Proposition 3.7, with their `f_j = S_{j−1}`). For `k = 2`:
+   `z₂ = u² + (2 − y) u + 2` and `e₂ = y − 1 − u` (in `ℤ[u, y]`). For every `k` the same recursion,
+   in coordinate-free form, is the `(1, 2)` entry of the third double-twist identity of that
    roadmap's §0.7.
 6. **Consequences.** If `J(k, 2n)` has determinant `p > 1`, then for every `λ ∈ ℂˣ` with
    `Δ(λ²) ≠ 0` the polynomial `F(λ, ·)` has degree `(p − 1)/2 ≥ 1` (item 3) and no root at `u = 0`
@@ -821,13 +835,15 @@ powers, double-twist identities); the trace coordinates of pairs of SurfaceGroup
 
 ## Scope and ownership
 
-This roadmap owns: tangles in the cylinder and in the ball as relative embeddings, their stacking
-and juxtaposition monoids, exteriors, homology and closures, with the closure formula for groups
+This roadmap owns: the endpoint data of tangles in the cylinder and in the ball, the definition of
+stacking and juxtaposition in the cylinder and its comparison with DiagrammaticCoherence's gluing,
+the comparison with braids and of cylinder with ball tangles, tangle exteriors, their homology and
+closures, with the closure formula for groups
 (Layer 1); long knots, the closure bijection and monoid isomorphism, string links and their
 closures (Layer 2); the side-wall basing, string-link groups and the parallel-strand groups of
 long knots with their peripheral words (Layer 3); the presentation, meridian, longitude and
-peripheral subgroup of torus-knot groups, and the presentation of cable-space groups relative to
-their boundary tori (Layer 4); pattern spaces, incompressibility of the two sides of a
+peripheral subgroup of torus-knot groups, and cable patterns, cable spaces and the presentation of
+cable-space groups relative to their boundary tori (Layer 4); pattern spaces, incompressibility of the two sides of a
 companion torus, the decomposition and amalgam of satellite exteriors, nontriviality of
 satellites, relative Seifert surfaces and Schubert's genus formula, Seifert's Alexander polynomial
 formula, and iterated satellites (Layer 5); the links `J(k, l)`, their two-bridge dictionary,
@@ -839,18 +855,22 @@ It does not own:
 
 - knots, links, ambient isotopy, Reidemeister and Markov theorems, braid groups and the Artin
   action, Seifert surfaces and genus, the Alexander polynomial, rational tangles and two-bridge
-  knots and their groups `G(p, q)`, torus knots, the definition of satellites, cables and
-  Whitehead doubles as knots, the genus of Whitehead doubles and their essential companion tori,
+  knots and their groups `G(p, q)`, torus knots, the definition of satellites and Whitehead
+  doubles as knots, the genus of Whitehead doubles and their essential companion tori,
   Schubert's bridge-number bound, Dehn's lemma, the loop theorem, knot exteriors with their smooth
   structure, and the centre, central quotient and recognition of torus-knot groups, restated in 4.2
   (GeometricTopology Layers 1, 4, 5, 8, in particular 4.4.8, 4.11 and 8.5.2);
-- the tangle categories with cups, caps and framings, and their coherence theorems
-  (DiagrammaticCoherence); diagrammatic tangles in Khovanov homology (KhovanovHomology);
+- tangles in a compact 3-manifold rel boundary points, isotopy rel boundary as an equivalence
+  relation and the action of diffeomorphisms (KnottedSurfaceMovies §1.1);
+- the geometric gluing of spatial diagrams with its associativity, unit and interchange laws
+  (DiagrammaticCoherence §1.1), and the tangle categories with cups, caps and framings, and their
+  coherence theorems (DiagrammaticCoherence); diagrammatic tangles in Khovanov homology (KhovanovHomology);
 - van Kampen for graphs of spaces and gluing along collared boundary pieces (the GraphsOfSpaces
   roadmap);
 - normal forms in amalgams and HNN extensions (FreeGroupsAndLimitGroups Layer 4, Mathlib);
 - Seifert fibred structures of cable spaces and torus-knot exteriors, graph manifolds and their
-  JSJ structure (the GraphManifolds roadmap; GeometricTopology 8.4–8.5);
+  JSJ structure (the GraphManifolds roadmap; GeometricTopology 8.4–8.5); the cable spaces of this
+  roadmap are the topological spaces, with their groups, and carry no Seifert structure here;
 - character varieties of knot groups, the character curves of `J(k, l)`, the canonical component,
   hyperbolicity of `J(k, l)`, trace fields and `A`-polynomials (the GeometricTopologyPartII
   roadmap, Layers 2–7); character varieties of free and surface groups and Fricke
@@ -866,8 +886,6 @@ It does not own:
 - The GeometricTopologyPartII roadmap consumes §§6.1–6.3 (the knots `J(k, l)`, their
   two-bridge form, presentations and Alexander polynomials) in its §7.3 and §6.4 (Riley's normal
   form, criterion and polynomial) in its §§7.1–7.2, in the variables `m = λ`, `r = u + 2`.
-- SurfaceGroupCharacterVarieties uses the word `w₄` of §6.2 in its
-  §0.7.
 
 ## Exact supplier contracts
 
@@ -880,7 +898,7 @@ subgroup); `Monoid.Coprod` (free products); `PresentedGroup`, `PresentedGroup.of
 `MulEquiv.inv'`; `Matrix.SpecialLinearGroup`, `Matrix.det_fin_two`; `Polynomial.Chebyshev.S` with
 `Polynomial.Chebyshev.S_add_two`, `Polynomial.Chebyshev.S_neg_one`; `LaurentPolynomial`;
 `FundamentalGroup`, `FundamentalGroup.mul_def`, `FundamentalGroup.map`; `EuclideanSpace`,
-`EuclideanSpace.single`, `stereographic'`, `modelWithCornersEuclideanQuadrant`,
+`EuclideanSpace.single`, `stereoInvFun`, `modelWithCornersEuclideanQuadrant`,
 `modelWithCornersSelf`.
 
 ### From Tau Ceti
@@ -922,13 +940,6 @@ a bicollared subspace, as a graph of spaces), §6.2 (`π₁` of a gluing along c
 is the `Monoid.PushoutI` of the induced maps, with no injectivity hypothesis; self-gluings give the
 generalized HNN group).
 
-### From GraphManifolds
-
-§1.3 (topological gluing along boundary tori), §2.7 (presentation of `π₁` of a Seifert piece),
-§3.2 (cable spaces `C(p, q)` for `q ≥ 2`, the convention `p μ + q λ` of winding number `q`, and the
-cable exterior `X_J ∪ C(p, q)`), §3.3 (the Seifert structure of torus-knot exteriors, with fibre slope
-`pq μ + λ`).
-
 ### From AlgebraicTopology
 
 Layer 1.4 (two-open van Kampen, as Tau Ceti's `TauCeti.isPushout_fundamentalGroup`).
@@ -937,17 +948,26 @@ Layer 1.4 (two-open van Kampen, as Tau Ceti's `TauCeti.isPushout_fundamentalGrou
 
 Layer 4.3 (normal form theorem for amalgams and free products).
 
+### From KnottedSurfaceMovies
+
+§1.1: tangles in a compact 3-manifold `M` rel a finite set `E ⊂ ∂M` (Conventions 1–2), isotopy rel
+boundary as an equivalence relation invariant under reparametrization and equal to "joined by a
+path of tangles", and the action of diffeomorphisms fixed near `∂M`; used for `M = C` and
+`M = B³` in §1.1.
+
 ### From DiagrammaticCoherence
 
-The tangle categories of Layers 1 and 7 are the categorical home of the tangles of Layer 1; this
-roadmap's tangles are the same geometric carriers (GeometricTopology 4.2.8's relative tangles) and
-it constructs no categories.
+§1.1: coupon-free spatial realizations in a box, their vertical and horizontal gluing, and the
+geometric associativity, unit and interchange laws up to relative isotopy, transported to the
+cylinder in §1.1. The tangle categories of Layers 1 and 7 are the categorical home of the tangles
+of Layer 1; this roadmap's tangles are the same geometric carriers (GeometricTopology 4.2.8's
+relative tangles) and it constructs no categories.
 
 ### From SurfaceGroupCharacterVarieties
 
 §0.1 (Cayley–Hamilton and the basic trace identities), §0.4 (`Aⁿ = S_{n−1}(tr A) A − S_{n−2}(tr A)`
-for `A ∈ SL₂(R)`, every `n ∈ ℤ`), used in item 5 of §6.4; §0.7 (the double-twist identities), the
-coordinate-free form of that recursion for `k = 4`; §7.5 (trace coordinates `(tr A, tr B, tr AB)`
+for `A ∈ SL₂(R)`, every `n ∈ ℤ`), used in item 5 of §6.4; §0.7 (the double-twist identities, which state the matrix identities for the same words `wₖ`),
+the coordinate-free form of that recursion for every `k`; §7.5 (trace coordinates `(tr A, tr B, tr AB)`
 of pairs in `SL₂` and the Fricke identity), for the trace readings of §6.4.
 
 ## References
@@ -971,8 +991,9 @@ of pairs in `SL₂` and the Fricke identity), for the trace readings of §6.4.
   (Alexander polynomial of satellites).
 - M. L. Macasieb, K. L. Petersen and R. M. van Luijk, *On character varieties of two-bridge knot
   groups*, Proc. Lond. Math. Soc. 103 (2011), 473–507, arXiv 0902.2195 (locators to the arXiv
-  version): §1 and Figure 1 (the knots `J(k, l)`), §2.2 (Propositions 2.1, 2.2, Remark 2.3), §2.3
-  (equations (4)–(6), Figure 4 and the 4-plat table), Lemma 7.3 (Alexander polynomials).
+  version): §1 and Figure 1 (the knots `J(k, l)`), §2.2 (Propositions 2.1, 2.2), §2.3
+  (equations (4)–(6), Figure 4 and the 4-plat table), Proposition 3.7 (the Riley polynomial of
+  `J(k, 2n)` by the Chebyshev recursion), Lemma 7.3 (Alexander polynomials).
 - R. Riley, *Nonabelian representations of 2-bridge knot groups*, Quart. J. Math. Oxford 35 (1984),
   191–208, Theorem 1 (locator as cited in the proof of
   Macasieb–Petersen–van Luijk, Proposition 2.2).
