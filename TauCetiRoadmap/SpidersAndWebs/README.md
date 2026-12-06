@@ -398,7 +398,7 @@ neighbour. Prove that every rung is the image of a divided power `E_i^(r) 1_λ` 
 Proposition 5.1.2; the relations of their §4.1). Prove that every morphism of `Sp^+_R(SL_n)` is a
 linear combination of ladders, after adding uprights labelled `0` and `n` (their Theorem 5.3.1, a
 diagrammatic argument valid over every `ℤ[δ]`-algebra), and that every ladder is a linear
-combination of ladders in which all `F` rungs precede all `E` rungs (Elias, Proposition 2.17).
+combination of ladders in which all `F` rungs precede all `E` rungs (Elias, Proposition 2.16).
 
 *Needs:* §§2.1–2.2; QuantumEnvelopingAlgebras 5.3 for the `GL_m` datum.
 
@@ -456,8 +456,8 @@ mirror `LL̄`, and the double ladders `LL̄_(y,f) ∘ LL_(w,e)` (Definition 2.37
 
 - **Spanning** (Elias, Theorem 2.39, the strong double ladder theorem): every hom space of
   `Sp^+_R(SL_n)` is spanned by double ladders. The route is the filtration by `I_(≤λ)` and
-  `J_(≤λ)` (Definition before Claim 2.21; Claims 2.21–2.22 prove they agree), the neutral ladder
-  lemma (Lemma 2.24) and §2.3.
+  `J_(≤λ)` (Elias, Definition 2.20; Claims 2.21–2.22 prove they agree), the neutral ladder
+  lemma (Elias, Lemma 2.23) and §2.3.
 - **Independence over `A`** (Elias, Theorem 2.57): the images under `Γ_n` of the double ladders
   between `w` and `y` are linearly independent over `A` and remain so over every field that is an
   `A`-algebra; each sends a distinguished basis vector of the source to one of the target with
@@ -712,9 +712,10 @@ variable (Conventions), the `A₂` spider (one oriented generating object, a sou
 trivalent vertex), the `B₂` spider (two self-dual generating objects, labelled `1` and `2`, and one
 trivalent vertex) and the `G₂` spider (two self-dual generating objects, a trivalent vertex on
 three `1`-edges and a vertex joining two `1`-edges and a `2`-edge), with the relations of
-Kuperberg §4 in the normalization of Sikora–Westbury: the `A₂` rules `S₁–S₇` of §5, the `B₂` rules
-`S₁–S₁₈` of Definition 6.1 and the `G₂` rules `S₁–S₈` of §7 (where the sign of Kuperberg's pentagon
-relation is corrected, Sikora–Westbury §7). A web is **non-elliptic** when it has no faces with
+Kuperberg §4 in the normalization of Sikora–Westbury: the `A₂` rules `S₁–S₇` of §5, the `B₂`
+relations `T₁–T₆` of Definition 6.1 (refined in §6 to the rules `S₁–S₁₈`) and the `G₂` rules
+`S₁–S₈` of Definition 7.1 (where the signs of rule `S₇`, Kuperberg's pentagon relation, are
+corrected, Sikora–Westbury §7). A web is **non-elliptic** when it has no faces with
 fewer than `6` sides in type `A₂`, and the analogous conditions of Kuperberg §4 in types `B₂` and
 `G₂`.
 
@@ -801,7 +802,7 @@ the coideal property, not monoidal categories.
 
 ### 9.2 The web categories
 
-Define Sartori–Tubbenhauer's `Web_A` (Definition 2.2, upward `gl` webs, which is `Web(GL_•)` of
+Define Sartori–Tubbenhauer's `Web_A` (Definition 2.3, upward `gl` webs, which is `Web(GL_•)` of
 §6.1 with arbitrary labels), the type `BD` web category `Web_D` (Definition 3.2, a
 `Web_A`-module category over `ℂ_q[z^(±1)]`) and the type `C` web category `Web_C`
 (Definition 4.1), as quotients of upward presentations (§0.3) acted on by `Web_A`.
@@ -975,10 +976,10 @@ Paths are under `TauCeti/`.
   Corollary 6.2.3) and the introduction (§§1.1, 1.3).
 - B. Elias, [*Light ladders and clasp conjectures* (arXiv:1510.06840)](https://arxiv.org/abs/1510.06840):
   extended webs and `Fund` over `ℤ[δ]`-algebras (Definitions 2.2, 2.3, 2.5, Remark 2.4), IO ladders
-  (Proposition 2.17), Claims 2.21–2.22, the neutral ladder lemma (Lemma 2.24), weight subsequences
-  (Definition 2.25), light and double ladders (Definitions 2.36–2.37, Theorem 2.39), linear
-  independence (Theorem 2.57), the equivalence over every `ℤ[q, q⁻¹]`-algebra (Theorem 2.58, whose
-  proof is a sketch quoting standard facts), clasps (Definition 3.1, Propositions 3.2, 3.5, 3.10,
+  (Proposition 2.16), the filtrations (Definition 2.20, Claims 2.21–2.22), the neutral ladder
+  lemma (Lemma 2.23), weight subsequences (Definition 2.25), light and double ladders
+  (Definitions 2.36–2.37, Theorem 2.39), linear independence (Theorem 2.57), the equivalence over
+  every `ℤ[q, q⁻¹]`-algebra (Theorem 2.58, whose proof is a sketch quoting standard facts), clasps (Definition 3.1, Propositions 3.2, 3.5, 3.10,
   Corollary 3.6) and the clasp conjecture (Conjecture 3.16, excluded).
 - G. Kuperberg, [*Spiders for rank 2 Lie algebras* (arXiv:q-alg/9712003)](https://arxiv.org/abs/q-alg/9712003),
   Comm. Math. Phys. 180 (1996), 109–151, arXiv numbering: the combinatorial spiders (§4),
@@ -986,14 +987,14 @@ Paths are under `TauCeti/`.
 - A. Sikora and B. Westbury, [*Confluence theory for graphs*
   (arXiv:math/0609832)](https://arxiv.org/abs/math/0609832), Algebr. Geom. Topol. 7 (2007),
   439–478: the linear diamond lemma for graphs (§§2–3), `A₂` (Corollaries 5.1–5.2), `B₂`
-  (Definition 6.1, Theorem 6.2, Proposition 6.3), `G₂` (§7, Theorem 7.2, and the sign correction
-  to Kuperberg's pentagon relation).
+  (Definition 6.1, Theorem 6.2, Proposition 6.3), `G₂` (§7, Definition 7.1, Theorem 7.2, and the
+  sign correction to Kuperberg's pentagon relation, rule `S₇`).
 - E. Bodish, B. Elias, D. E. V. Rose and L. Tatham, [*Type C webs*
   (arXiv:2103.14997)](https://arxiv.org/abs/2103.14997): Definitions 1.1 and 1.3, Remark 1.2,
   Theorem 1.4, Propositions 2.5 and 2.6, Remark 3.8.
 - A. Sartori and D. Tubbenhauer, [*Webs and q-Howe dualities in types BCD*
   (arXiv:1701.02932)](https://arxiv.org/abs/1701.02932), Trans. Amer. Math. Soc. 371 (2019),
-  7387–7431: Theorems A and B, Remark 1.2, Definitions 2.2, 3.2, 4.1, 5.6, 5.10, 5.14,
+  7387–7431: Theorems A and B, Remark 1.2, Definitions 2.3, 3.2, 4.1, 5.6, 5.10, 5.14,
   Propositions 6.7 and 6.12, Theorems 7.1–7.4, Definitions 7.8 and 7.9, Proposition 7.11.
 - D. Tubbenhauer, P. Vaz and P. Wedrich, [*Super q-Howe duality and web categories*
   (arXiv:1504.05069)](https://arxiv.org/abs/1504.05069), Algebr. Geom. Topol. 17 (2017),
