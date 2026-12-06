@@ -57,15 +57,20 @@ proves Mertens' product.
 Layer 0 is a predicate on Tau Ceti's record. Layer 1 needs only Mathlib and Tau Ceti. Layer 3
 consumes Layer 1, and Layer 2 only in §3.8, and proves the continuation of `ζ_K` and of the partial
 zeta functions of the ideal classes. Layers 5 and 6 are built together: the definitions of Layer 5,
-its Gauss sums (§5.3) and the card `heckeData` (§5.4) come first; Layer 6 uses only them, with
-Layers 0, 1 and 3; and the continuation of the presented series (§5.1), the orthogonality on the
-continued functions (§5.2) and the continuation and functional equation of the completed
-L-function (§5.5) of a finite-order Hecke character are the finite-order case of the
-Grossencharacter kernel (§§6.9–6.10). The continuation to the whole plane of the partial zeta
-functions of an arbitrary modulus, which §2.1 states, comes from Tau Ceti's orthogonality of the
-series and the continuation of §5.1. Layer 7 uses the continuations of Layers 3, 5
-and 6, and Layer 8 the cards of Layers 3 to 6. Each *Needs:* line lists what its statement and its
-route use, so that a target proved another way is not blocked behind an unrelated one.
+its Gauss sums of primitive residue characters (§5.3) and the card `heckeData` (§5.4) come first;
+Layer 6 uses only them, with Layers 0, 1 and 3; and the continuation of the presented series
+(§5.1), the orthogonality on the continued functions (§5.2) and the continuation and functional
+equation of the completed L-function (§5.5) of a finite-order Hecke character are the finite-order
+case of the Grossencharacter kernel (§§6.9–6.10). Inside Layer 6 the cards of §6.6 are definitions
+only, since a canonical continuation says nothing until a continuation exists. The kernel law
+(§6.8) carries its own constant, of absolute value `1` by the Gauss sum (§6.11); with it the
+functional-equation pair continues the completed series (§6.9), and only then does §6.9 prove
+Dirichlet agreement and identify the root number of the card with that constant, and §6.13 compare
+the canonical completions with the Mellin transforms. The continuation to the whole plane of the
+partial zeta functions of an arbitrary modulus, which §2.1 states, comes from Tau Ceti's
+orthogonality of the series and the continuation of §5.1. Layer 7 uses the continuations of Layers
+3, 5 and 6, and Layer 8 the cards of Layers 3 to 6. Each *Needs:* line lists what its statement and
+its route use, so that a target proved another way is not blocked behind an unrelated one.
 
 The roadmap-level dependencies are
 
@@ -119,12 +124,14 @@ between them. Chebotarev consumes the same two suppliers and is not a dependency
    Their product `∏_{𝔭 ∣ 𝔪₀} (1 − N𝔭^(−s))` is Tau Ceti's
    `TauCeti.LFunctions.finiteEulerCorrection 𝔪 s`, a product over `𝔪.support`; it is `1` only for
    a trivial finite part, and it is the single name for these factors wherever they recur.
-8. **Primitive scope.** A primitive conductor, root number, completion, Gauss sum or card takes
-   Tau Ceti's `TauCeti.LFunctions.PrimitiveRayClassCharacter`, which carries the conductor, a
-   character at that modulus and its primitivity together. A presentation modulus is never stored
-   as an arithmetic conductor, and a character never carries two conductors. An imprimitive series
-   is the presented series with a finite Euler-factor correction to the primitive one; it has no
-   second completed card.
+8. **Primitive scope.** A primitive conductor, root number, completion or card of a ray class
+   character takes Tau Ceti's `TauCeti.LFunctions.PrimitiveRayClassCharacter`, which carries the
+   conductor, a character at that modulus and its primitivity together. A Gauss sum takes a nonzero
+   ideal `𝔪₀` and a primitive character of `𝓞/𝔪₀` (§5.3), because the residue character of an
+   algebraic Hecke character need not be that of a ray class character. A presentation modulus is
+   never stored as an arithmetic conductor, and a character never carries two conductors. An
+   imprimitive series is the presented series with a finite Euler-factor correction to the primitive
+   one; it has no second completed card.
 9. **Grossencharacter presentation.** The idele class character is the primary object; the
    weight, the infinity type and the modulus condition are equations in it, so a presentation is
    determined by its Hecke character. The analytic card is that of the unitary part. A datum fixed
@@ -870,7 +877,8 @@ a presented series with an induced one and with the primitive one, on `Re s > 1`
 the cancellation of a nontrivial character, which continues its series to `Re s > 1 − 1/n`, a
 half-plane containing `Re s = 1`; and the orthogonality relation for the series (supplier
 contracts). The presented series depends on the presentation, the primes dividing `𝔪₀` being
-omitted; the completion, Gauss sum, root number and card take the primitive carrier.
+omitted; the completion, root number and card take the primitive carrier, and the Gauss sum a
+primitive character of a residue ring.
 
 ### 5.1 The presented series on the plane
 
@@ -915,31 +923,38 @@ correction appears; the correction appears only when the principal-character ter
 
 ### 5.3 Gauss sums
 
-Define `gaussSum K ψ ρ y`, Neukirch's `τ_𝔪(χ_f, y) = ∑_{x mod 𝔪₀, (x, 𝔪₀) = 1} χ_f(x) e^(2πi Tr(xy))`
-(Neukirch VII (6.3)), for a primitive ray class character `ψ` of conductor `𝔪`, a character `ρ` of
-the residue ring `𝓞/𝔪₀` (Mathlib's `MulChar`) and `y ∈ K`: a finite sum over the residue units,
-the character read on the residue class itself and only the trace needing a representative. The
-theorems below take for `ρ` the **residue character of `ψ`**: for `a` prime to `𝔪₀`,
-`ρ(a mod 𝔪₀) = ψ([(a)]) ∏_{w ∈ 𝔪∞} sgn(w(a))`. It is Hecke's residue character `χ_f` of the
-finite-order presentation of `ψ` (§6.7, `existsUnique_residueCharacter`), whose archimedean value at
-`a` is that product of signs. ⚠ It is not the coefficient of the presented series at a
-representative: that coefficient is `0` at the element `0`, which may represent the one residue
-class at conductor one, where (6.4) at `a = 0` would then read `1 = 0`. Prove:
+Define `gaussSum K 𝔪₀ ρ y`, Neukirch's
+`τ_𝔪(χ_f, y) = ∑_{x mod 𝔪₀, (x, 𝔪₀) = 1} χ_f(x) e^(2πi Tr(xy))` (Neukirch VII (6.3)), for a
+nonzero ideal `𝔪₀` of `𝓞`, a character `ρ` of the residue ring `𝓞/𝔪₀` (Mathlib's `MulChar`) and
+`y ∈ K`: a finite sum over the residue units, the character read on the residue class itself and
+only the trace needing a representative. Call `ρ` **primitive** (`IsPrimitiveResidueCharacter`)
+if it factors through `𝓞/𝔫` for no ideal `𝔫 ⊋ 𝔪₀`: for every such `𝔫` there is `b ∈ 𝓞` prime to
+`𝔪₀` with `b ≡ 1 mod 𝔫` and `ρ(b) ≠ 1` (Neukirch VII §6, the definition following (6.2)). Prove:
 
 - `gaussSum_eq_sum`: for `y ∈ 𝔪₀⁻¹𝔡⁻¹` — the dual of `𝔪₀`, on which `Tr(xy) mod ℤ` depends only on
   `x mod 𝔪₀` — any system of representatives gives the sum.
-- `gaussSum_mul` (Neukirch (6.4), first half): for `y ∈ 𝔪₀⁻¹𝔡⁻¹` and every `a ∈ 𝓞`,
+- `gaussSum_mul` (Neukirch (6.4), first half): for `ρ` primitive, `y ∈ 𝔪₀⁻¹𝔡⁻¹` and every `a ∈ 𝓞`,
   `τ(ρ, a y) = conj(ρ(a)) τ(ρ, y)`. Reindexing by `x ↦ x a⁻¹` produces the **inverse** value,
   Mathlib's `gaussSum_mulShift_eq` convention, and the equation covers the vanishing case
   `(a, 𝔪₀) ≠ 1`, where `a` is not a unit mod `𝔪₀` and `ρ` vanishes, by primitivity.
-- `norm_gaussSum` (Neukirch (6.4), second half): `|τ(ρ, y)| = √N(𝔪₀)` when moreover the integral
-  ideal `y 𝔪₀ 𝔡` is prime to `𝔪₀`.
-- `gaussSum_of_finitePart_eq_top`: at conductor one the residue ring has one element, a unit where
+- `norm_gaussSum` (Neukirch (6.4), second half): for `ρ` primitive and `y ∈ 𝔪₀⁻¹𝔡⁻¹`,
+  `|τ(ρ, y)| = √N(𝔪₀)` when moreover the integral ideal `y 𝔪₀ 𝔡` is prime to `𝔪₀`.
+- `gaussSum_of_finitePart_eq_top`: for `𝔪₀ = 𝓞` the residue ring has one element, a unit where
   every character is `1`, and the Gauss sum is `1` at every `y ∈ 𝔡⁻¹`.
 
-The root number is pinned by the transformation law of the kernel (§6.8), of which Neukirch's
-`W(χ) = [i^(Tr p) N((md/|md|)^p)]⁻¹ τ(χ_f)/√N(𝔪)` (VII (8.5), his `τ(χ_f)` being the Gauss sum of
-(7.4) in ideal-number normalization) is the evaluation.
+Neukirch states (6.4) for every primitive character of `(𝓞/𝔪)ˣ`, and so do these theorems: their
+consumer (§§6.8 and 6.11) is the residue character of an algebraic Hecke character (§6.7), which
+need not be the residue character of a ray class character. For a primitive ray class character
+`ψ` of conductor `𝔪` that residue character is, for `a` prime to `𝔪₀`,
+`ρ(a mod 𝔪₀) = ψ([(a)]) ∏_{w ∈ 𝔪∞} sgn(w(a))`: Hecke's residue character `χ_f` of the finite-order
+presentation of `ψ` at its conductor (`existsUnique_residueCharacter`), primitive by
+`residueCharacter_isPrimitive` (§6.7). ⚠ It is not the coefficient of the presented series at a
+representative: that coefficient is `0` at the element `0`, which may represent the one residue
+class at conductor one, where (6.4) at `a = 0` would then read `1 = 0`.
+
+The constant of the transformation law of the kernel (§6.8) is Neukirch's
+`W(χ) = [i^(Tr p) N((md/|md|)^p)]⁻¹ τ(χ_f)/√N(𝔪)` (VII (8.4)–(8.5), his `τ(χ_f)` being the Gauss sum
+of (7.4) in ideal-number normalization), and §6.9 identifies it with the root number of the card.
 *Needs:* Tau Ceti `PrimitiveRayClassCharacter`, `idealClass`; Mathlib `MulChar`, `Algebra.trace`,
 `FractionalIdeal.dual`, `differentIdeal`, `gaussSum_mulShift_eq`. It needs nothing from the
 kernel.
@@ -955,6 +970,12 @@ kernel.
   modulo `7` with `ρ(3) = ω` has `τ(ρ, 3/7) = ω⁻¹ τ(ρ, 1/7)`.
 - Without the domain hypothesis the vanishing case is false: over `ℚ` with the even character mod
   `5`, `a = 5` and `y = 1/25 ∉ (1/5)ℤ` would force `τ(ρ, 1/5) = 0`, against `|τ(ρ, 1/5)| = √5`.
+- A primitive character that comes from no ray class character: over `ℚ(i)` the units represent
+  every class of `(𝓞/(1 + i)³)ˣ`, so `(α) ↦ uα`, with `u` the unit for which `uα ≡ 1 mod (1 + i)³`,
+  is an algebraic Hecke character of conductor `(1 + i)³`. Its residue character is `u ↦ u⁻¹` on
+  that group, `−i` at `i`, and primitive, since `−1 ≡ 1 mod 2` while `ρ(−1) = −1`; so
+  `|τ(ρ, y)| = √8`. The residue character of a ray class character of `ℚ(i)`, which has no real
+  place, is `1` at every unit.
 
 ### 5.4 The completed L-function and its functional equation
 
@@ -1002,7 +1023,8 @@ For a primitive ray class character `ψ` and the card `heckeData K ψ` of §5.4,
 Zero-distribution consumers use these named theorems rather than recover them from the
 construction.
 *Needs:* §5.4 (`heckeData`, `completedHeckeLFunction`, `heckeRootNumber`); §§6.9–6.10
-(`grossencharacterFEPair`, `completedHeckeLFunction_eq_mellin`).
+(`grossencharacterFEPair`, `rootNumber_eq_of_heckeMellinTotal_inv`, `norm_rootNumber`,
+`completedHeckeLFunction_eq_mellin`).
 
 ### Examples
 
@@ -1215,15 +1237,20 @@ by recentering, `Λ(χ, s) = Λ_unit(χ, s − σ)`: with primitive conductor `A
 - `grossencharacterData_congr`, `unitaryCompletion_congr`, `rootNumber_congr`: the card, the unitary
   completion and the root number are functions of the Hecke character alone; `lFunctionC` is not,
   by `lFunctionC_eq_primitive` (§6.12).
-- `grossencharacterData_hasDirichletAgreement`.
 
-The absolute value of the root number is §6.11's, and the root number of the inverse §6.12's.
+⚠ This section proves nothing analytic about the card. Tau Ceti's `ofSeries` takes the canonical
+continuation of the completed series and the root number `Λ(2) / conj Λ(−1)`, both `0` when no
+continuation exists, so agreement with the Dirichlet series is not definitional: it needs the
+continuation, which the kernel of §6.8 supplies. Dirichlet agreement, the continuation, the
+functional equation and the identification of `rootNumber` with the constant of the kernel law are
+§6.9's; the absolute value of that constant is §6.11's, the root number of the inverse §6.12's,
+and the comparison of the canonical completions with the Mellin transforms §6.13's.
 
 ⚠ The full completion is not the completed function of an analytic card when the shift is
 nonzero: its critical line is `Re s = 1/2 + σ`, and its equation (`completed_one_sub`, §6.9)
 relates `Λ(χ, s)` to `Λ(χ⁻¹, 1 − s)`, the full completion of the inverse, whose shift is `−σ` and
 whose critical line is `Re s = 1/2 − σ`.
-*Needs:* §§6.1, 6.5; Layer 0 (`AnalyticLFunctionData.ofSeries`, `HasDirichletAgreement`); Tau Ceti
+*Needs:* §§6.1, 6.5; Layer 0 (`AnalyticLFunctionData.ofSeries`); Tau Ceti
 `HeckeCharacter.idealCharacter`, `HeckeCharacter.finiteConductor`, `ContinuousInfinityType`.
 
 ### 6.7 The finite character, the residue character and the harmonic polynomial
@@ -1250,6 +1277,16 @@ odd theta series would vanish by pairing `a` with `−a`. Prove:
   ring has one element, a unit, where the residue character is `1`, so the coefficient does not
   descend through `0`. Conductor-one characters, the trivial one and the Dedekind zeta function
   among them, stay in the programme.
+- `residueCharacter_isPrimitive`: for a presentation whose modulus has finite part the finite
+  conductor `𝔣₀` — a presentation at its conductor in particular — the residue character is
+  primitive mod `𝔣₀` in the sense of §5.3 (Neukirch VII (6.2) and the definition of the conductor
+  after it). At `a` prime to `𝔣₀`, triviality on the principal idele of `a`, read through
+  `toHeckeCharacter_primeIdele` at the primes not dividing `𝔣₀` and through `archimedeanValue` at
+  the infinite places, gives `finiteCharacter K χ a = ∏_{v ∣ 𝔣₀} χ_v(a)⁻¹`, the supplier's local
+  components at the primes of `𝔣₀`; so `ρ` factors through `𝓞/𝔫` exactly when each `χ_v` is
+  trivial on `1 + 𝔭_v^(n_v)`, which for `𝔫 ⊋ 𝔣₀` the minimality of the exponents of `𝔣₀` excludes
+  (the supplier's `conductorExponent_le_iff` and `pow_dvd_finiteConductor_iff`). This is the input
+  of the Gauss sum of §§6.8 and 6.11.
 - `finiteCharacter_unit`: on a unit the finite character is the full archimedean value, Neukirch's
   `χ_f(ε) χ_∞(ε) = 1`.
 - `existsUnique_finiteCharacterK`: the finite character extends uniquely and multiplicatively to
@@ -1266,8 +1303,11 @@ sign of `u_w^(ε_w)` at a real place being cancelled by the sign in `archimedean
 Hecke's lemma `mixedFourier_harmonicFactor_mul_archGaussian`: the polynomial times the Gaussian is
 a Fourier eigenfunction up to `(−i)^(Tr p)` and the weights `y_w^(−P_w)` (Neukirch VII (3.5)–(3.6) at
 `z = i y`).
-*Needs:* §§6.1, 6.4; Layer 1 (`archGaussian`, `mixedFourier_archGaussian`); Tau Ceti
-`mixedFourier`, `primeToSubgroup`, `IsCongrOne`; Mathlib `MulChar`, `Ideal.Quotient.mk`.
+*Needs:* §§6.1, 6.4; for `residueCharacter_isPrimitive`, §6.3 (`toHeckeCharacter_primeIdele`),
+§6.5 (`primitiveConductor`) and §5.3 (primitivity); Layer 1 (`archGaussian`,
+`mixedFourier_archGaussian`); Tau Ceti `mixedFourier`, `primeToSubgroup`, `IsCongrOne`,
+`HeckeCharacter.finiteComponent`, `HeckeCharacter.conductorExponent_le_iff`,
+`HeckeCharacter.pow_dvd_finiteConductor_iff`; Mathlib `MulChar`, `Ideal.Quotient.mk`.
 
 **Checks.**
 
@@ -1306,33 +1346,44 @@ complex place, `2^(2s + P/2 − 1) Γ_ℂ(2s + P/2) |z|^(−4s − P)`, whose `|
 of `χ_f(a) N(a^p) = χ_u((a)) ∏_w |a_w|^(P_w)`; that cancellation is why the gamma shifts of the card
 are `ε_w` and `|k_w|/2`. Prove `heckeMellinKernel_one`: the kernel of the trivial character is the
 Dedekind kernel `mellinKernel`. Define the per-class completion `unitaryPartialCompletion K χ 𝔞`,
-Neukirch's `Λ(𝔎, χ, s)` (VII §8) for the unitary weight of the presentation, with the conductor
-power and gamma factor of the card (`unitaryPartialCompletion_eq_tsum` on `Re s > 1`), the total
-kernel `heckeMellinTotal`, the sum over a system of class representatives prime to the conductor
-of `χ_u(rep c)⁻¹` times the kernels, and its constant term `heckeMellinConstant`,
-`ε(χ) a₀ ∑_c χ_u(rep c)⁻¹`, which vanishes unless `χ_u` is trivial. Prove:
+Neukirch's `Λ(𝔎, χ, s)` (VII §8) for the unitary weight of the presentation: the canonical
+continuation of the **per-class completed series**
+`(|d_K| N𝔣₀)^(s/2) γ(s) ∑_{𝔟 𝔞 principal} χ_u(𝔟) N𝔟^(−s)`, with the conductor power and gamma
+factor `γ` of the card. Define the total kernel
+`heckeMellinTotal`, the sum over a system of class representatives prime to the conductor of
+`χ_u(rep c)⁻¹` times the kernels, and its constant term `heckeMellinConstant`,
+`ε(χ) a₀ ∑_c χ_u(rep c)⁻¹`, which vanishes unless `χ_u` is trivial. Everything below is about the
+kernels and the series on `Re s > 1`; none of it reads the canonical completions of §6.6 or the
+canonical `unitaryPartialCompletion`. Prove:
 
-- `unitaryPartialCompletion_eq_mellin` (Neukirch (8.3)): for a presentation at its conductor, `𝔞`
-  prime to it and `Re s > 1`,
-  `Λ(𝔎, χ_u, s) = χ_u(𝔞)⁻¹ ∫_0^∞ (f_D(χ, 𝔞, u) − ε(χ) a₀) u^((s + Tr p/n)/2) du/u`; the
-  Mellin variable is shifted by `Tr p / n` because the weight `N(y^(p/2))` is `N(x^(p/2)) t^(Tr p / 2n)`
-  in the coordinates of `surfaceScale`.
+- `mellin_heckeMellinKernel` (Neukirch (8.3)): for a presentation at its conductor, `𝔞` prime to it
+  and `Re s > 1`, `∫_0^∞ (f_D(χ, 𝔞, u) − ε(χ) a₀) u^((s + Tr p/n)/2) du/u` is `χ_u(𝔞)` times the
+  per-class completed series at `s`; the Mellin variable is shifted by `Tr p / n` because the weight
+  `N(y^(p/2))` is `N(x^(p/2)) t^(Tr p / 2n)` in the coordinates of `surfaceScale`.
 - `heckeMellinTotal_congr`: for a presentation at its conductor, the total kernel does not depend
   on the representatives; replacing `𝔞` by `c 𝔞` multiplies the kernel by `χ_u((c))` and the class
   factor by its inverse.
-- `unitaryCompletion_eq_sum` and `unitaryCompletion_eq_mellin`: for a presentation at its conductor
-  (`primitiveConductor K χ = 𝔪`) and `Re s > 1`, the unitary completion is the sum of the per-class
-  completions and `Λ(χ_u, s) = ∫_0^∞ (F_D(χ, u) − a₀(χ)) u^((s + Tr p/n)/2) du/u`. Every Hecke
-  character has such a presentation (`primitiveConductor_dvd_iff`), and `unitaryCompletion_congr`
-  carries the identity to every other presentation.
+- `mellin_heckeMellinTotal`: for a presentation at its conductor (`primitiveConductor K χ = 𝔪`) and
+  `Re s > 1`, `∫_0^∞ (F_D(χ, u) − a₀(χ)) u^((s + Tr p/n)/2) du/u` is the **completed series of the
+  card**, `(|d_K| N𝔣₀)^(s/2) γ(s) L(χ_u, s)` with the coefficients of `grossencharacterData`: the
+  class factors cancel the `χ_u(rep c)` of `mellin_heckeMellinKernel`, and the per-class series sum
+  to the series of the card. Every Hecke character has such a presentation
+  (`primitiveConductor_dvd_iff`), and `grossencharacterData_congr` carries the identity to every
+  other presentation.
 - `continuousOn_heckeMellinTotal` and `heckeMellinTotal_sub_const_isBigO`: the total kernel is
   continuous on `(0, ∞)` and exponentially close to its constant term (Neukirch (8.4)).
 - `heckeMellinTotal_inv` (Neukirch (8.4)): for a presentation `χ` at its conductor and the
-  presentation `ψ` of the inverse Hecke character,
-  `F_D(χ, 1/u) = W(χ) u^(1/2 + Tr p/n) F_{D⁻¹}(χ⁻¹, u)`, from Hecke's lemma and the theta
-  transformation (7.7) with its Gauss sum (§5.3). The constant is the root number: this law pins
-  `rootNumber`, and Neukirch's closed form of (8.5) is its evaluation. ⚠ The right side is the
-  inverse character, which for a unitary character is the conjugate.
+  presentation `ψ` of the inverse Hecke character, there is exactly one constant `W` with
+  `F_D(χ, 1/u) = W u^(1/2 + Tr p/n) F_{D⁻¹}(ψ, u)` for every `u > 0`. It exists by Hecke's lemma and
+  the theta transformation (7.7) with its Gauss sum (§5.3, for the residue character of §6.7,
+  primitive mod `𝔣₀` by `residueCharacter_isPrimitive`), which produce it as Neukirch's
+  `[i^(Tr p) N((md/|md|)^p)]⁻¹ τ(χ_f)/√N(𝔣₀)`. It is unique because `F_{D⁻¹}(ψ, ·)` is not
+  identically zero: by `mellin_heckeMellinTotal` for `ψ` its Mellin transform minus constant is
+  the completed series of the card of `ψ`, whose Dirichlet series has first coefficient `1`. This
+  constant is defined by the kernels alone; the theorems below take it as an argument with this
+  property (Convention 9), and §6.9 identifies it with `rootNumber K χ` only after the
+  continuation. ⚠ The right side is the inverse character, which for a unitary character is the
+  conjugate.
 
 *Needs:* §§6.6–6.7; §5.3 (`gaussSum`, `gaussSum_mul`, `norm_gaussSum`) for `heckeMellinTotal_inv`;
 Layer 1 (`archGaussian`, `latticeTheta_inv`, `surfaceHaar`, `surfaceHaar_of_isUnitFundamentalDomain`),
@@ -1363,23 +1414,44 @@ Layer 3 (`mellinKernel`, `mellinConstant`, `idealUnit`, `IsClassRepresentatives`
 ### 6.9 Continuation and functional equation of the card
 
 Define `grossencharacterFEPair`, the instance of Tau Ceti's `FEPairWithLevel` for a presentation
-`χ` at its conductor and the presentation `ψ` of the inverse Hecke character: `f = F_D(χ, ·)` and
-`g = F_{D⁻¹}(ψ, ·)` on `(0, ∞)`, level `1`, weight `1/2 + Tr p/n`, `ε = W(χ)`, each hypothesis of the
-pair discharged from a named property of the kernel (local integrability from
-`continuousOn_heckeMellinTotal`, the law from `heckeMellinTotal_inv`, the rapid decay from
-`heckeMellinTotal_sub_const_isBigO`, `ε ≠ 0` from `norm_rootNumber`). Prove
-`grossencharacterFEPair_completed`: its `Λ` at `(s + Tr p/n)/2` is the unitary completion at `s`
-on `Re s > 1` — Mathlib's `hasMellin` when `Tr p = 0`, and its strong-pair form when `Tr p > 0`,
-where both constants vanish. Prove `grossencharacterData_hasContinuation` and
-`grossencharacterData_hasFunctionalEquation`, and the completed functional equation
-`completed_one_sub`: `Λ(χ, s) = W(χ) Λ(ψ, 1 − s)` at every `s` at which the polar divisors of the
-two unitary cards, read at `s − σ`, vanish, with `completed_one_sub_eventuallyEq` its germ form at
-every point (for the unitary part, Hecke, *Eine neue Art von Zetafunktionen II*, §6, (45), p. 35;
-Neukirch VII (8.5)). The integral norm powers show why the hypotheses are needed:
-`Λ(N^m, s) = Λ_K(s − m)` has poles at `m` and `1 + m`.
-*Needs:* §6.8, §6.11 (`norm_rootNumber`); Tau Ceti `TauCeti.FEPairWithLevel` with `Λ_eq`,
-`Λ_eventuallyEq`, `TauCeti.isBigO_rpow_of_isBigO_exp_neg`; Mathlib `WeakFEPair.hasMellin`,
-`IsStrongFEPair.hasMellin`.
+`χ` at its conductor, the presentation `ψ` of the inverse Hecke character and the constant `W` of
+their kernel law (`heckeMellinTotal_inv`): `f = F_D(χ, ·)` and `g = F_{D⁻¹}(ψ, ·)` on `(0, ∞)`,
+level `1`, weight `1/2 + Tr p/n`, `ε = W`, each hypothesis of the pair discharged from a named
+property of the kernel (local integrability from `continuousOn_heckeMellinTotal`, the law from
+`heckeMellinTotal_inv`, the rapid decay from `heckeMellinTotal_sub_const_isBigO`, `ε ≠ 0` from
+`norm_of_heckeMellinTotal_inv`, §6.11). Prove `grossencharacterFEPair_completed`: its `Λ` at
+`(s + Tr p/n)/2` is the completed series of the card at `s` on `Re s > 1`, by
+`mellin_heckeMellinTotal` — Mathlib's `hasMellin` when `Tr p = 0`, and its strong-pair form when
+`Tr p > 0`, where both constants vanish. Then, in this order, prove:
+
+- `grossencharacterData_hasDirichletAgreement`, by Tau Ceti's `hasDirichletAgreement_ofSeries`: the
+  witness is the meromorphic normal form of `s ↦ Λ((s + Tr p/n)/2)`, which agrees with the
+  completed series on `Re s > 1`, where it is analytic; the first coefficient is `1` and the degree
+  is `n`.
+- `grossencharacterData_hasContinuation`: the canonical completed function is that normal form
+  (`meromorphicContinuation_eqOn` and uniqueness of continuation), so it has the poles of `Λ`:
+  simple poles at `0` and `1` exactly when the unitary part is trivial, the constant terms
+  vanishing otherwise.
+- `rootNumber_eq_of_heckeMellinTotal_inv`: `rootNumber K χ = W`. The pair's `Λ_eq` gives
+  `Λ(χ_u, s) = W Λ(ψ_u, 1 − s)` off the poles, and `Λ(ψ_u, s) = conj Λ(χ_u, conj s)` because the
+  card of `ψ` has the conjugate coefficients and the same conductor and gamma shifts; so
+  `Λ(χ_u, 2) = W conj Λ(χ_u, −1)`, and `Λ(χ_u, 2) ≠ 0` by the Euler product, its conductor power and
+  its gamma factor. Tau Ceti's `ofSeries_rootNumber` then reads `rootNumber K χ = W`.
+- `norm_rootNumber`: `|W(χ)| = 1` for the root number of the card, from the identification and
+  §6.11.
+- `grossencharacterData_hasFunctionalEquation`, and the completed functional equation
+  `completed_one_sub`: `Λ(χ, s) = W(χ) Λ(ψ, 1 − s)` at every `s` at which the polar divisors of the
+  two unitary cards, read at `s − σ`, vanish, with `completed_one_sub_eventuallyEq` its germ form at
+  every point (for the unitary part, Hecke, *Eine neue Art von Zetafunktionen II*, §6, (45), p. 35;
+  Neukirch VII (8.5)). The integral norm powers show why the hypotheses are needed:
+  `Λ(N^m, s) = Λ_K(s − m)` has poles at `m` and `1 + m`.
+
+*Needs:* §6.6 (`grossencharacterData`), §6.8 (`mellin_heckeMellinTotal`, `heckeMellinTotal_inv`),
+§6.11 (`norm_of_heckeMellinTotal_inv`); Tau Ceti `TauCeti.FEPairWithLevel` with `Λ_eq`,
+`Λ_eventuallyEq`, `TauCeti.isBigO_rpow_of_isBigO_exp_neg`,
+`AnalyticLFunctionData.hasDirichletAgreement_ofSeries`, `AnalyticLFunctionData.ofSeries_rootNumber`,
+`meromorphicContinuation_eqOn`, `EulerProductData`; Mathlib `WeakFEPair.hasMellin`,
+`IsStrongFEPair.hasMellin`, `toMeromorphicNFOn`.
 
 ### 6.10 The finite-order case
 
@@ -1387,16 +1459,23 @@ Prove `completedHeckeLFunction_eq_mellin`: for a primitive ray class character `
 presentation `χ` of its Hecke character at the conductor (§6.1), which has trivial angular
 frequencies and `Tr p` the number of odd real places, `completedHeckeLFunction ψ` is the Mellin
 transform at `(s + Tr p/n)/2` of `heckeMellinTotal` of `χ` minus its constant term, on `Re s > 1`.
-This is how §5.5 continues §5.4's completed function and gives it its functional equation.
-*Needs:* §§6.8–6.9; §5.4 (`heckeData`, `completedHeckeLFunction`).
+The completed series of `heckeData ψ` is that of the card of `χ`, with the same coefficients,
+conductor and gamma shifts, so `mellin_heckeMellinTotal` and the continuation of §6.9 are the
+witness that Tau Ceti's `meromorphicContinuation_eqOn` needs. This is how §5.5 continues §5.4's
+completed function and gives it its functional equation.
+*Needs:* §§6.8–6.9; §5.4 (`heckeData`, `completedHeckeLFunction`); Tau Ceti
+`meromorphicContinuation_eqOn`.
 
 ### 6.11 The absolute value of the root number
 
-Prove `norm_rootNumber`: `|W(χ)| = 1`. The root number is the constant of the kernel law
-`heckeMellinTotal_inv` (§6.8), whose evaluation is Neukirch's closed form
-`W(χ) = [i^(Tr p) N((md/|md|)^p)]⁻¹ τ(χ_f)/√N(𝔪)` (VII (8.5)); the bracket has absolute value `1`
-and `|τ(χ_f)| = √N(𝔪)` (`norm_gaussSum`, §5.3).
-*Needs:* §6.8 (`heckeMellinTotal_inv`), §5.3 (`norm_gaussSum`).
+Prove `norm_of_heckeMellinTotal_inv`: the constant `W` of the kernel law `heckeMellinTotal_inv`
+(§6.8) has `|W| = 1`; in particular `W ≠ 0`, which the pair of §6.9 needs. Its evaluation is
+Neukirch's closed form `W(χ) = [i^(Tr p) N((md/|md|)^p)]⁻¹ τ(χ_f)/√N(𝔣₀)` (VII (8.4)–(8.5)); the
+bracket has absolute value `1`, and `|τ(χ_f)| = √N(𝔣₀)` by `norm_gaussSum` (§5.3) for the residue
+character, primitive mod `𝔣₀` by `residueCharacter_isPrimitive` (§6.7). The root number of the card
+is `W` only by §6.9, which then gives it absolute value `1` (`norm_rootNumber`).
+*Needs:* §6.7 (`residueCharacter_isPrimitive`), §6.8 (`heckeMellinTotal_inv`), §5.3
+(`norm_gaussSum`).
 
 ### 6.12 The presented L-function on the plane, and the root number of the inverse
 
@@ -1407,9 +1486,38 @@ this is the statement that the series continues, and the continuation is that of
 presentation `χ₀` of the same Hecke character at the conductor, the presented series is the
 primitive series times `∏_{𝔭 ∣ 𝔪₀, 𝔭 ∤ 𝔣₀} (1 − χ₀,u(𝔭) N𝔭^(σ − s))`, on the half-plane and as
 germs. Prove `rootNumber_inv`: the presentation of the inverse Hecke character has root number
-`W(χ)⁻¹`, which for the unitary part is `conj W(χ)`; applied twice it returns `W(χ)`.
-*Needs:* §§6.5–6.6, §6.9 (`grossencharacterData_hasContinuation`, `completed_one_sub`), §6.11;
-Tau Ceti `EulerProductData`, `TauCeti.eventuallyEq_of_meromorphic_of_eqOn_halfPlane`.
+`W(χ)⁻¹`, which for the unitary part is `conj W(χ)`; applied twice it returns `W(χ)`. By
+`rootNumber_eq_of_heckeMellinTotal_inv` both root numbers are constants of kernel laws, and the
+two laws composed give their product `1`.
+*Needs:* §§6.5–6.6, §6.8 (`heckeMellinTotal_inv`), §6.9 (`grossencharacterData_hasContinuation`,
+`completed_one_sub`, `rootNumber_eq_of_heckeMellinTotal_inv`), §6.11; Tau Ceti `EulerProductData`,
+`TauCeti.eventuallyEq_of_meromorphic_of_eqOn_halfPlane`.
+
+### 6.13 The canonical completions as Mellin transforms
+
+For a presentation `χ` at its conductor, `Re s > 1` and a system of class representatives prime to
+the conductor, prove the comparisons of the canonical functions with the series and the kernels:
+
+- `unitaryCompletion_eq_mellin`: `Λ(χ_u, s) = ∫_0^∞ (F_D(χ, u) − a₀(χ)) u^((s + Tr p/n)/2) du/u`,
+  from `mellin_heckeMellinTotal` (§6.8) and `grossencharacterData_hasDirichletAgreement` (§6.9);
+  `unitaryCompletion_congr` carries it to every other presentation.
+- `unitaryPartialCompletion_eq_tsum`: for `𝔞` prime to the conductor,
+  `unitaryPartialCompletion K χ 𝔞` is the per-class completed series of §6.8. The per-class
+  completion continues by the per-class form of the kernel law, Neukirch VII (8.4)–(8.5), which
+  relates the class of `𝔞` to the class of `(𝔞 𝔣₀ 𝔡)⁻¹`, and `meromorphicContinuation_eqOn`
+  identifies it with the canonical continuation.
+- `unitaryPartialCompletion_eq_mellin` (Neukirch (8.3)): `Λ(𝔎, χ_u, s)` is
+  `χ_u(𝔞)⁻¹ ∫_0^∞ (f_D(χ, 𝔞, u) − ε(χ) a₀) u^((s + Tr p/n)/2) du/u`, from `mellin_heckeMellinKernel`
+  and `unitaryPartialCompletion_eq_tsum`.
+- `unitaryCompletion_eq_sum`: the unitary completion is the sum of the per-class completions, by
+  the two agreements with the series.
+
+⚠ Each of these reads a canonical continuation, which is `0` when no continuation exists, so none
+of them precedes the continuation of §6.9.
+*Needs:* §6.6 (`unitaryCompletion`, `unitaryCompletion_congr`), §6.8 (`unitaryPartialCompletion`,
+`mellin_heckeMellinKernel`, `mellin_heckeMellinTotal`), §6.9
+(`grossencharacterData_hasDirichletAgreement`); Tau Ceti `meromorphicContinuation_eqOn`; Mathlib
+`mellin`.
 
 ### Examples
 
@@ -1455,7 +1563,8 @@ Tau Ceti: `HeckeCharacter` with `shift`, `unitaryPart`, `infinityType`, `finiteC
 `isFiniteOrder_iff_exists_rayClassCharacter`; `ContinuousInfinityType`, `AlgebraicInfinityType` with
 `toContinuous`, `ideleCongruenceSubgroup`, `IsCongrOne`, `primeToSubgroup`, `ideleNorm`,
 `narrowModulus`; `UnitaryIdealWeight`, `normCoeff`, `EulerProductData`; `TauCeti.FEPairWithLevel`,
-`AnalyticLFunctionData.ofSeries`. Layer 0 (the card), Layer 1 (`archGaussian`, the unit
+`AnalyticLFunctionData.ofSeries` with `hasDirichletAgreement_ofSeries` and `ofSeries_rootNumber`,
+`meromorphicContinuation_eqOn`. Layer 0 (the card), Layer 1 (`archGaussian`, the unit
 fundamental domains and their volume), Layer 3 (`mellinKernel`, `mellinConstant`, `idealUnit`,
 `IsClassRepresentatives`), Layer 5 (`heckeLFunctionC` of the supplier, `gaussSum`, `heckeData`).
 
@@ -1861,7 +1970,7 @@ presented Hecke L-functions, the orthogonality on the continued functions, Gauss
 completed L-function, root number and functional equation of a primitive ray class character
 (§§5.1–5.5); the presentations of algebraic Hecke characters, their L-functions, conductors, cards,
 finite and residue characters, harmonic polynomials, theta kernels, completions and functional
-equations (§§6.1–6.12); the nonvanishing on `Re s = 1` and the boundary data (§§7.1–7.5); the
+equations (§§6.1–6.13); the nonvanishing on `Re s = 1` and the boundary data (§§7.1–7.5); the
 comparison cards and Mertens' product (§§8.1–8.2).
 
 **Already in the Tau Ceti library and consumed here.** The following targets of this plan are
@@ -2015,7 +2124,10 @@ Paths are under `TauCeti/`. All the declarations below are proved at the pin.
   polar divisor symmetric under `s ↦ 1 − conj s`, `Λ(s) = ε Λ^∨(1 − s)` off both polar loci) with
   `HasDirichletAgreement.dual`, `HasMeromorphicContinuation.dual`, `HasFunctionalEquation.dual` and
   `HasFunctionalEquation.eventuallyEq`; `ofSeries` (completed function the canonical continuation of
-  `N^(s/2) γ(s) L(s)` from `Re s > 1`, root number `Λ(2) / conj Λ(−1)`) with `ofSeries_eq`;
+  `N^(s/2) γ(s) L(s)` from `Re s > 1`, root number `Λ(2) / conj Λ(−1)`, both `0` when no
+  continuation exists) with `ofSeries_eq`, `ofSeries_rootNumber` and
+  `hasDirichletAgreement_ofSeries` (Dirichlet agreement given a normal-form continuation of the
+  completed series);
   `EqOffZero` (`Data/Comparison.lean`); `ArithmeticLFunctionData`, `NormalizationTranslation` with
   `NormalizationTranslation.of`, `existsUnique`, `analytic_degree`, `analytic_eq_of_weight_zero`
   and `hasFunctionalEquation_iff` (`Data/Normalization.lean`); `riemannZetaData` with its three
