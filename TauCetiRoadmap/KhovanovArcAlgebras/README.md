@@ -666,7 +666,8 @@ prove (Brundan–Stroppel II, Theorems 5.3 and 5.6, Corollaries 5.4, 5.5, 5.7 an
   `C^rev_Λ(−q)⁻¹ = P_Λ(q)ᵀ P_Λ(q)`.
 
 Route: a quasi-hereditary algebra whose left and right standard modules have linear projective
-resolutions is Koszul (Ágoston–Dlab–Lukács, Theorem 1), with the right standard modules obtained
+resolutions is Koszul (Ágoston–Dlab–Lukács, Theorem 1, as applied in Brundan–Stroppel II, proof of
+Theorem 5.6), with the right standard modules obtained
 through `*`.
 
 *Needs:* §§3.5, 4.1; Foams §1.4 (degree reversal); GrothendieckEulerForms §3.7
@@ -816,7 +817,8 @@ family of orthogonal idempotents summing to `1`, and `Ā = A_{<0}`. Define the *
 complex** `C̄_n = A ⊗_{A₀ᵉ} Ā^{⊗_{A₀} n}`, with the Hochschild boundary, concretely the span of the
 cyclic words `a₀ ⊗ a₁ ⊗ ⋯ ⊗ aₙ` with `a₀ ∈ e_{i₀} A e_{i₁}`, `a_r ∈ e_{i_r} Ā e_{i_{r+1}}` and
 `i_{n+1} = i₀`. Prove that the quotient map from normalized chains to `C̄` is a quasi-isomorphism
-preserving internal degree (Loday, *Cyclic homology*, §1.2). Route: `A₀` is separable over `k`
+preserving internal degree (Loday, *Cyclic homology*, the normalized and relative Hochschild
+complexes). Route: `A₀` is separable over `k`
 with separability idempotent `∑ e_i ⊗ e_i`, which gives a contracting homotopy of the kernel.
 
 Prove the **weight bound**: if `Ā` is concentrated in degrees `≤ −d < 0`, then `C̄_n` vanishes in
@@ -909,7 +911,7 @@ Proposition. For a finite-dimensional algebra `A` of finite global dimension wit
 `A/r ≅ k × ⋯ × k`, `r` the Jacobson radical, and a subalgebra `E` with `A = E ⊕ r`, the inclusion
 `E → A` is an isomorphism of mixed complexes in the mixed derived category, hence on Hochschild and
 cyclic homology. In characteristic `0` the vanishing is also Igusa, *Notes on the no loops
-conjecture*, Corollary 5.7, from Goodwillie's theorem. Route:
+conjecture*, Corollary 5.7 (as cited in Keller, §2.5), from Goodwillie's theorem. Route:
 
 - **reduction to Keller's hypotheses**: `A_{<0}` is a nilpotent ideal with semisimple quotient
   `A₀`, so it is the radical and `E = A₀` is a complement. Extend scalars to an algebraic closure
@@ -919,7 +921,8 @@ conjecture*, Corollary 5.7, from Goodwillie's theorem. Route:
   `A ⊗ k̄` by its basic algebra `fAf`, for a full idempotent `f` of degree `0` taking one primitive
   idempotent of `A₀ ⊗ k̄` from each isotypic block: Hochschild homology is Morita invariant
   (DGAInfinity Layers 6 and 8, compared with the ungraded complexes by HochschildHomologyAndHKR
-  §6.3; Loday, §1.2), and the Morita equivalence given by the degree-zero idempotent `f` preserves
+  §6.3; Loday, *Cyclic homology*, Morita invariance), and the Morita equivalence given by the
+  degree-zero idempotent `f` preserves
   the internal degree;
 - **Keller's argument**: let `X = ⨁ S_i` be the sum of the simple modules and `Y = ⨁ P_i^*` the sum
   of the duals of their projective covers. Finite global dimension makes `X` perfect,
@@ -1327,29 +1330,35 @@ for Layer 5, `TauCeti/RingTheory/HochschildHomology/Graded/` for Layer 6 and
 ## References
 
 - M. Khovanov, *A functor-valued invariant of tangles*, Algebr. Geom. Topol. 2 (2002), 665–741,
-  arXiv:math/0103190. §§2.1, 2.4–2.9, 3.5, 5.2, 6.7; Theorems 1–2; Propositions 1–4, 8, 9, 20–24,
-  32, 33.
+  arXiv:math/0103190v2 (the published AGT version; numbering as there). §§2.1, 2.4–2.9, 3.5, 5.2,
+  6.7; Theorems 1–2; Propositions 1–4, 8, 9, 20–24, 32, 33.
 - M. Khovanov, *Crossingless matchings and the cohomology of (n,n) Springer varieties*, Commun.
-  Contemp. Math. 6 (2004), 561–577, arXiv:math/0202110. Theorems 1–4, Corollary 1, §3.
+  Contemp. Math. 6 (2004), 561–577, arXiv:math/0202110v1 (numbering as in this version). Theorems
+  1–4, Corollary 1, §3.
 - M. Khovanov, *Link homology and Frobenius extensions*, Fund. Math. 190 (2006), 179–190,
-  arXiv:math/0411447. The system `F₅` and Proposition 5.
+  arXiv:math/0411447v2 (numbering as in this version). The system `F₅` and Proposition 5.
 - J. Brundan and C. Stroppel, *Highest weight categories arising from Khovanov's diagram algebra I:
-  cellularity*, Mosc. Math. J. 11 (2011), 685–722, arXiv:0806.1532. §§2–6; Lemmas 2.1–2.4,
-  4.1–4.2; Theorems 3.1, 4.4, 5.1–5.3, 6.1–6.3; Corollaries 3.2, 3.3, 4.5, 4.6, 5.4; Remark 3.5.
-- J. Brundan and C. Stroppel, *Highest weight categories arising from Khovanov's diagram algebra
-  II: Koszulity*, Transform. Groups 15 (2010), 1–45, arXiv:0806.3472. Theorems 3.1–3.6, 4.2, 4.7,
-  5.3, 5.6, 6.2; Corollaries 4.3, 4.4, 4.8, 4.9, 5.4, 5.5, 5.7, 5.9, 6.3, 6.4.
+  cellularity*, Mosc. Math. J. 11 (2011), 685–722, arXiv:0806.1532v3 (numbering, including equation
+  numbers, as in this version). §§2–6; Lemmas 2.1–2.4, 4.1–4.2; Theorems 3.1, 4.4, 5.1–5.3, 6.1–6.3;
+  Corollaries 3.2, 3.3, 4.5, 4.6, 5.4; Remark 3.5.
+- J. Brundan and C. Stroppel, *Highest weight categories arising from Khovanov's diagram algebra II:
+  Koszulity*, Transform. Groups 15 (2010), 1–45, arXiv:0806.3472v2 (numbering, including equation
+  numbers, as in this version). Theorems 3.1–3.6, 4.2, 4.7, 5.3, 5.6, 6.2; Corollaries 4.3, 4.4,
+  4.8, 4.9, 5.4, 5.5, 5.7, 5.9, 6.3, 6.4.
 - M. Ehrig, C. Stroppel and D. Tubbenhauer, *Generic gl2-foams, web and arc algebras*,
-  arXiv:1601.08010. Theorem 3.7; Proposition 3.15.
+  arXiv:1601.08010v3 (numbering as in this version). Theorem 3.7; Proposition 3.15.
 - M. Mackaay, *The sl_N-web algebras and dual canonical bases*, J. Algebra 409 (2014), 54–100,
-  arXiv:1308.0566. Definition 5.3; Proposition 5.4; Theorem 7.7; Corollary 7.10.
+  arXiv:1308.0566v2 (numbering as in this version). Definition 5.3; Proposition 5.4; Theorem 7.7;
+  Corollary 7.10.
 - M. Mackaay, W. Pan and D. Tubbenhauer, *The sl3-web algebra*, Math. Z. 277 (2014), 401–479,
-  arXiv:1206.2118. Definitions 3.1, 3.8; Theorem 3.9.
+  arXiv:1206.2118v5 (numbering as in this version). Definitions 3.1, 3.8; Theorem 3.9.
 - I. Ágoston, V. Dlab and E. Lukács, *Quasi-hereditary extension algebras*, Algebr. Represent.
-  Theory 6 (2003), 97–117. Theorem 1.
-- J.-L. Loday, *Cyclic homology*, 2nd ed., Grundlehren 301, Springer, 1998. §§1.1–1.2.
-- B. Keller, *Invariance and localization for cyclic homology of DG algebras*, J. Pure Appl.
-  Algebra 123 (1998), 223–273. §2.5, Proposition (finite-dimensional algebras of finite global
-  dimension).
-- K. Igusa, *Notes on the no loops conjecture*, J. Pure Appl. Algebra 69 (1990), 161–176.
-  Corollary 5.7.
+  Theory 6 (2003), 97–117. Theorem 1, as cited in Brundan–Stroppel II (arXiv:0806.3472v2), proof of
+  Theorem 5.6.
+- J.-L. Loday, *Cyclic homology*, 2nd ed., Grundlehren 301, Springer, 1998. The chapter on
+  Hochschild homology (normalized and relative complexes, Morita invariance), cited without section
+  numbers.
+- B. Keller, *Invariance and localization for cyclic homology of DG algebras*, J. Pure Appl. Algebra
+  123 (1998), 223–273. §2.5, Proposition (finite-dimensional algebras of finite global dimension).
+- K. Igusa, *Notes on the no loops conjecture*, J. Pure Appl. Algebra 69 (1990), 161–176. Corollary
+  5.7, as cited in Keller, §2.5.
