@@ -2690,7 +2690,7 @@ Throughout this result, `N≥3`; full `H±` datum and principal adelic level; no
 
 Use §§8.9 and 4.12 to descend the complex moduli identification to a `ℚ`-isomorphism.
 
-Use the existing AA.5 principal-level component calculation and ModularCurvesPartII §3.14 comparison to identify its complex effect with the double-quotient formula.
+Use the existing AA.5 principal-level component calculation and ModularCurvesPartII §3.14 comparison to identify its complex effect with the double-quotient formula. Choose the standard full-level marking `(P,Q)=(1/N,−τ/N)`, of pairing `ζ_N`, so its projections give the standard point and multiplicative markings on `E_τ` without changing `τ` or the differential.
 
 Verify compatibility with the universal elliptic family/level interpretation through §5.0.
 
@@ -2756,7 +2756,7 @@ Throughout this result, the source `K(N)` is normalized by `GL₂(ℤ̂)`; full-
 
 Write the level as `η:V(𝔸_f)→V_f(E)`. Milne 6.3 identifies it with `[ah,a η]`. Replacing `η` by `η` composed with `u` changes `a η` to `(a η)u`.
 
-Evaluate precomposition on the two standard column generators: columns of `u` give `aP+cQ` and `bP+dQ`. Thus the ordered basis is a row with right multiplication.
+Evaluate precomposition on the two standard column generators: columns of `u` give `aP+cQ` and `bP+dQ`. Thus the ordered basis is a row with right multiplication. In the standard complex frame `(1/N,−τ/N)`, an integral determinant-one row label `γ` acts by `τ↦γ⁻¹τ=(dτ−b)/(a−cτ)`, with fibre multiplier `(a−cτ)⁻¹`. Thus a usual left-action label is the inverse row label; forgetful maps retain the original parameter and differential.
 
 Use ModularCurves Weil-pairing bilinearity for the determinant exponent. For nonintegral `g` use ModularCurvesPartII §§7.1a, 7.3–7.4 and 9.1–9.3 isogeny/Hecke comparison and the actual intersection-level span.
 
@@ -2798,8 +2798,10 @@ Require compatibility with the specified complex uniformization: in the supplied
 The diagram from this analytic quotient to the analytification of the canonical model
 and then through `mu_iso` agrees with this `μ_N`-marked uniformization, including the
 local families, rather than merely identifying the underlying complex curves. Use the
-complex comparison of ModularForms §10D, with the frame transports of
-ModularCurvesPartII §3.14 when passing from full level. Neither choosing a root of unity
+complex comparison of ModularForms §10D and the standard full frame
+`(1/N,−τ/N)` of ModularCurvesPartII §3.14. Its point and multiplicative projections
+retain the same elliptic curve, parameter `τ` and differential. No extra S change
+is inserted on passing from full level. Neither choosing a root of unity
 to identify markings on the same curve nor composing `gamma1_iso` with Atkin–Lehner
 specifies this comparison: the algebraic map `W_N : Y₁(N) ≅ Y_μ(N)` of ModularCurves §5.1a
 satisfies `W_N ∘ u₁ = u_μ ∘ (τ ↦ −1/(Nτ))` in their standard complex parameters.
@@ -3159,7 +3161,7 @@ The following contracts specify mathematical inputs, within the scope of their n
 
 **[InverseGaloisAndArithmeticFundamentalGroups, §§IG.2.4 and IG.2.7, Hilbert specialization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md#ig27-weak-approximation-local-conditions-and-norm-pullbacks).** Use Hilbert subsets defined by integral finite étale covers and Hilbert specialization with local conditions over `ℚ`. For the incidence `W → V` retain the constant field `E(D)`: its geometric irreducibility is over `E(D)`, so `W×_{E(D)}L` remains integral for each finite `L/E(D)`. Connected specialization of that cover at `v∈V(Q)` in the prescribed real open gives linear disjointness over `E(D)`. No geometric irreducibility of `W/Q` is required.
 
-**[ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison).** Uniformisation `E(ℂ) ≅ ℂ/Λ` with `H₁(E,ℤ) = Λ`, compatible with Tate modules and full level-`N` bases, and the analytic formula for the scheme-theoretic Weil pairing; in particular the reference root `ζ_ref = e_N(τ/N, 1/N)` on `ℂ/(ℤ τ + ℤ), Im τ > 0`, is independent of `τ` (this calibration fixes the root convention of Layer 8).
+**[ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison).** Uniformisation `E(ℂ) ≅ ℂ/Λ` with `H₁(E,ℤ) = Λ`, compatible with Tate modules and full level-`N` bases, and the analytic formula for the scheme-theoretic Weil pairing; in particular the reference root `ζ_ref = e_N(1/N, −τ/N)` of the standard full frame on `ℂ/(ℤ τ + ℤ), Im τ > 0`, is independent of `τ` (this calibration fixes the root convention of Layer 8).
 
 **[ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level).** Analytic uniformization of the full ordered level `N ≥ 3`, fixed-pairing, `Γ₁ (N ≥ 4)` and coarse `Γ₀` (every `N > 0`) curves as isomorphisms, with the ordered-basis determinant identified with the chosen root of unity. Import [AdelicAlgebraicGroups §5.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels) separately for its adelic/analytic component calculation. Their comparison is constructed here in §§5.0 and 8.9–8.13, including the genus-one moduli identification, full-level components and determinant/Weil-pairing laws.
 
