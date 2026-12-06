@@ -1,7 +1,6 @@
 module
 
-public import Mathlib.Geometry.Manifold.Instances.Sphere
-public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib
 public import TauCeti.AlgebraicTopology.UniversalCover.LensSpace.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.FiniteVolume
 public import TauCeti.LowDimTopology.DehnSurgery.Filling
@@ -12,10 +11,6 @@ public import TauCeti.Geometry.Manifold.Haken
 public import TauCeti.Geometry.Manifold.Orientation.Atlas
 public import TauCeti.Geometry.Manifold.Instances.AddCircle
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
-public import Mathlib.RepresentationTheory.Semisimple
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.Topology.IsLocalHomeomorph
 public import TauCeti.Geometry.Manifold.SMulGroupoid
 public import TauCeti.Geometry.Manifold.Instances.LensSpace
 
