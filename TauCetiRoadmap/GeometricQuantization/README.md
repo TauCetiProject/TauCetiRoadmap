@@ -121,8 +121,8 @@ connections and their loop holonomy in every example.
   the line-holonomy multiplier is exp(−i/2), while curvature change is zero;
   a change with period 2πℏ has multiplier 1.
 
-*Needs:* SmoothBundlesConnections B2/B3/B4/B5/B6.3–B6.5;
-CotangentLagrangian C1; DifferentialGeometry Layers 5–8.
+*Needs:* SmoothBundlesConnections Layers 2–5 and §§B6.3–B6.5;
+CotangentLagrangian Layer 1; DifferentialGeometry Layers 5–8.
 
 ### Examples
 
@@ -185,7 +185,7 @@ convention and replace the curvature scale 2π by 1/ℏ before comparing signs.
 *Needs:* Layer 1; Tau Ceti `TauCeti.SmoothTwoForm.hamiltonianVectorField`,
 `TauCeti.SmoothTwoForm.poissonBracket` and
 `TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_poissonBracket`;
-DifferentialGeometry §1.4's Cartan calculus; SmoothBundlesConnections B3/B4.
+DifferentialGeometry §1.4's Cartan calculus; SmoothBundlesConnections Layers 3 and 4.
 
 ### 2.2 Operators and their complete-flow domains
 
@@ -321,7 +321,7 @@ moment-map defects, with no arbitrary-cocycle integrability assertion.
 `TauCeti.SmoothTwoForm.IsMomentMap`, `TauCeti.SmoothTwoForm.momentCocycle`,
 `TauCeti.SmoothTwoForm.IsMomentMap.momentCocycle_eq` and
 `TauCeti.SmoothTwoForm.IsMomentMap.momentCocycle_mem_twoCocycle`;
-LieGroups Layers 4–5; SmoothBundlesConnections B4's constant gauge subgroup;
+LieGroups Layers 4–5; SmoothBundlesConnections Layer 4's constant gauge subgroup;
 DifferentialGeometry Layers 3–4 and Tau Ceti `ODE.exists_contDiffAt_picard_solution`.
 
 ### Examples
@@ -754,7 +754,7 @@ The positive `T^(0,1)` choice and Chern normalization are retained.
 - For a point leaf every loop has holonomy 1 and its parallel line is the fibre;
   the identity polarized map pulls a section back to itself.
 
-*Needs:* §§4.1–4.2; SmoothBundlesConnections B5; DifferentialGeometry Layer 4;
+*Needs:* §§4.1–4.2; SmoothBundlesConnections Layer 5; DifferentialGeometry Layer 4;
 ComplexKahlerGeometry K4's Koszul–Malgrange theorem for the complex branch.
 
 ### Examples
@@ -806,7 +806,7 @@ not a polarization-preserving observable in this construction.
   its derivative is −φ′=(i/ℏ)(iℏφ′), fixing the flow direction.
 
 *Needs:* Layers 1, 2 and 4; DifferentialGeometry Layer 5's density integration;
-CotangentLagrangian C1 and SmoothBundlesConnections B2 for the bundle/L² comparisons.
+CotangentLagrangian Layer 1 and SmoothBundlesConnections Layer 2 for the bundle/L² comparisons.
 
 ### 5.2 Kähler projective examples
 

@@ -681,7 +681,7 @@ The arithmetic-form API includes:
 - At N = 2 the auxiliary level is 5, not 4: Γ₁(2) ∩ Γ₁(4) = Γ₁(4) is not Γ₁(2M) for a
   level M coprime to 2, and the descent condition would not be a condition on a μ₁₀-structure.
 
-*Needs:* ModularCurves Layers 1–5 and §§9A–9B for elliptic families, level moduli,
+*Needs:* ModularCurves Layers 1–5 and §§6.1–6.2 for elliptic families, level moduli,
 isogenies and descent, §4C and §0E for the auxiliary-level descent, and Layer 10 for the
 Tate curve over ℤ[1/N₀]((q)); §10D for the uniformisation, the complex Tate curve and the
 algebraicity of holomorphic sections; Mathlib differential, tensor and power-series carriers;
@@ -1236,7 +1236,7 @@ The comparison API includes:
   orders is what excludes a spurious pole there.
 
 *Needs:* §10A for the degree of j and X(1) ≃ ℙ¹; FuchsianOrbifolds Layers 3–4 for cusp
-coordinates and X₁(N)^an; ModularCurves §§1C, 3N, 5A, 4C, 0E and 9E and Layer 10 for variable
+coordinates and X₁(N)^an; ModularCurves §§1.3, 3.2, 5.1, 3.5, 0.5 and 6.5 and Layer 10 for variable
 changes, level structures, the fine curve, descent, the coarse j-line and the Tate curve;
 Mathlib ℘, the lattice sums, the j-invariant isomorphism theorem, the Eisenstein series, and
 the implicit-function, open-mapping and removable-singularity theorems. The lattice–modular

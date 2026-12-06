@@ -178,7 +178,7 @@ Here S arbitrary; E quasi-coherent finite type.
 
 For the proof, both constructions represent invertible quotients of `f*E`, modulo target isomorphism. Apply the universal properties in both directions and prove identity by uniqueness.
 
-*Needs:* `ProjectiveBundles.projectiveBundle`, ModularCurves §0G, `coherentGrassmannian`.
+*Needs:* `ProjectiveBundles.projectiveBundle`, ModularCurves §0.7, `coherentGrassmannian`.
 
 ### 1.1a Signatures of the projective-bundle carriers
 
@@ -434,7 +434,7 @@ The API provides:
 
 For `S=Spec R` and `E` the sheaf of a finite `R`-module `M`, `Gr_d(E)` is proper over `Spec R`, and of finite presentation when `M` is finitely presented: it is the closed subscheme of the Grassmannian of `R^N` cut out by the relations of a presentation `R^N→M`, and that Grassmannian is projective, hence proper, and finitely presented over `Spec R` by ModularCurves §0G. Its functor on affine `Spec R`-schemes is Mathlib's `Module.Grassmannian.functor R M d` through `coherentGrassmannian`, naturally in the `R`-algebra.
 
-*Needs:* ModularCurves §0G, Mathlib `AlgebraicGeometry.Scheme.Modules`, Mathlib `Module.Grassmannian`, Mathlib `Module.Grassmannian.functor`, Mathlib `AlgebraicGeometry.tilde`, `ProjectiveBundles.projectiveBundle`, Mathlib `SheafOfModules.IsFiniteType`, Mathlib `SheafOfModules.IsFinitePresentation`, Mathlib `SheafOfModules.IsLocallyFree`.
+*Needs:* ModularCurves §0.7, Mathlib `AlgebraicGeometry.Scheme.Modules`, Mathlib `Module.Grassmannian`, Mathlib `Module.Grassmannian.functor`, Mathlib `AlgebraicGeometry.tilde`, `ProjectiveBundles.projectiveBundle`, Mathlib `SheafOfModules.IsFiniteType`, Mathlib `SheafOfModules.IsFinitePresentation`, Mathlib `SheafOfModules.IsLocallyFree`.
 
 **Checks.**
 
@@ -460,7 +460,7 @@ For the proof, the graph charts are affine spaces of dimension `d(n−d)` and co
 trivializing `E`; the tangent space at a quotient `q` is computed by first-order deformations of
 `q` over the dual numbers, which are the maps `K → Q`.
 
-*Needs:* ModularCurves §0G, Mathlib `Module.Grassmannian`, Mathlib `AlgebraicGeometry.Smooth`.
+*Needs:* ModularCurves §0.7, Mathlib `Module.Grassmannian`, Mathlib `AlgebraicGeometry.Smooth`.
 
 **Checks.**
 
@@ -484,7 +484,7 @@ The API provides:
 
 For the coordinate formula, trivialize a rank-d quotient `Rⁿ→Rᵈ` and apply its exterior power to each wedge of standard basis vectors with increasing column indices. Multilinearity and alternation give the determinant of the selected `d×d` submatrix. A change of quotient basis multiplies every coordinate by the same unit determinant, so the resulting line quotient is independent of that basis. Normalize a unit minor to the identity block to identify the exterior-quotient map with the graph chart; expand the six `2×2` determinants for the displayed matrix. These polynomial identities commute with arbitrary ring maps and hold in every characteristic. These three identities (minors are the exterior-power coordinates, a change of quotient basis scales all minors by its determinant, and minors commute with ring change) are proved here from Mathlib's exterior powers and determinants. For the scheme-theoretic image, let `Z ⊂ P(∧^d E)` be cut out by the quadratic Plücker relations, which the image satisfies. On the open set where the coordinate `p_I` is a unit, the relations express each `p_J/p_I` as the `J`-minor of the graph matrix whose entries are the coordinates `p_{(I∖{i})∪{j}}/p_I`, by induction on `|J∖I|` using the relation that exchanges one index; so `Z` meets that open set in the graph chart `A^{d(n−d)}`, and `Z` equals the image.
 
-*Needs:* `coherentGrassmannian`, `ProjectiveBundles.projectiveBundle`, ModularCurves §0G, Mathlib `Matrix.det`, Mathlib `Matrix.submatrix` and `Matrix.det_fin_two`.
+*Needs:* `coherentGrassmannian`, `ProjectiveBundles.projectiveBundle`, ModularCurves §0.7, Mathlib `Matrix.det`, Mathlib `Matrix.submatrix` and `Matrix.det_fin_two`.
 
 **Checks.**
 
@@ -505,7 +505,7 @@ The API provides:
 - Flags and universal steps commute with arbitrary base change.
 - For the free rank-n sheaf over `Spec R` and a strictly increasing admissible list a, points over the identity correspond to tuples of quotient-rank `n−aᵢ Grassmannian` data with nested kernels.
 
-*Needs:* `coherentGrassmannian`, `grassmannSmoothness`, ModularCurves §0G, Mathlib `SheafOfModules.IsLocallyFree`, Mathlib `SheafOfModules.IsFinitePresentation`.
+*Needs:* `coherentGrassmannian`, `grassmannSmoothness`, ModularCurves §0.7, Mathlib `SheafOfModules.IsLocallyFree`, Mathlib `SheafOfModules.IsFinitePresentation`.
 
 **Checks.**
 
@@ -585,7 +585,7 @@ polynomial. The Artinian-length extension `hilbertSerre`, the sheaf-Euler compar
 polynomial minor and flag straightening supplies algebraic presentations; §1.3 constructs the
 quotient-functor Grassmannians, flags and their Plücker geometry.
 
-*Needs:* GroebnerGeometry G2 and G4; Mathlib `Polynomial.eq_hilbertPoly_of_forall_coeff_eq_eval`.
+*Needs:* GroebnerGeometry Layers 2 and 4; Mathlib `Polynomial.eq_hilbertPoly_of_forall_coeff_eq_eval`.
 
 Define `hilbertPolynomial`. For a projective k-scheme X, an ample invertible L, and a coherent sheaf F, define `P_(F,L)∈Q[t]` by `P(m)=χ(X,F⊗L^m)` for every integer m, where χ is the finite alternating sum of cohomology dimensions. This agrees with the eventual section-dimension polynomial. Short exact sequences add P, tensoring F by `L^a` replaces `P(t)` by `P(t+a)`, and extension of k preserves P. If L is very ample, dim support F is the degree of P for nonzero F, and r! times its leading coefficient is its positive degree.
 
@@ -797,7 +797,7 @@ The API provides:
 - A ring map kills the ideal iff it kills every selected minor.
 - The ideal of the base-changed matrix is the extended ideal.
 
-*Needs:* Mathlib `Matrix.det`, Mathlib `AlgebraicGeometry.IsClosedImmersion`, Mathlib `AlgebraicGeometry.Scheme.Modules`, ModularCurves §0G.
+*Needs:* Mathlib `Matrix.det`, Mathlib `AlgebraicGeometry.IsClosedImmersion`, Mathlib `AlgebraicGeometry.Scheme.Modules`, ModularCurves §0.7.
 
 **Checks.**
 
@@ -819,7 +819,7 @@ The API provides:
 - Compose the actual closed inclusion, the first relative-product projection and the Grassmannian structure map.
 - For the free rank-n sheaf over a field, points over the identity correspond to pairs of quotient kernels whose intersection has dimension at least k.
 
-*Needs:* `coherentGrassmannian`, `rankLocus`, ModularCurves §0G, Mathlib `SheafOfModules.IsLocallyFree`, Mathlib `SheafOfModules.IsFinitePresentation`.
+*Needs:* `coherentGrassmannian`, `rankLocus`, ModularCurves §0.7, Mathlib `SheafOfModules.IsLocallyFree`, Mathlib `SheafOfModules.IsFinitePresentation`.
 
 **Checks.**
 
@@ -841,7 +841,7 @@ The API provides:
 - Every morphism on which this pulled-back composite vanishes factors uniquely through the zero scheme.
 - In the rank-two line-graph chart, with Φ matrix `[[a,b],[c,d]]`, the zero-map equation is `c+d t^p-t(a+b t^p)=0`, since the Frobenius-pulled line has generator `(1,t^p)`.
 
-*Needs:* `coherentGrassmannian`, `rankLocus` (at `r=0`), ModularCurves §0G, Mathlib `AlgebraicGeometry.Scheme.Modules.pullback`, Mathlib `AlgebraicGeometry.Scheme.Modules.pullbackComp`, Mathlib `AlgebraicGeometry.IsClosedImmersion`, Mathlib `SheafOfModules.IsLocallyFree`, Mathlib `SheafOfModules.IsFinitePresentation`, Mathlib `SheafOfModules.IsFiniteType`.
+*Needs:* `coherentGrassmannian`, `rankLocus` (at `r=0`), ModularCurves §0.7, Mathlib `AlgebraicGeometry.Scheme.Modules.pullback`, Mathlib `AlgebraicGeometry.Scheme.Modules.pullbackComp`, Mathlib `AlgebraicGeometry.IsClosedImmersion`, Mathlib `SheafOfModules.IsLocallyFree`, Mathlib `SheafOfModules.IsFinitePresentation`, Mathlib `SheafOfModules.IsFiniteType`.
 
 **Checks.**
 
@@ -857,7 +857,7 @@ Here Finite truncations with explicit source and target bounds ensuring τ maps 
 
 For the proof, describe τ on the finite monomial basis by `u^j↦u^(pj)`; its matrix entries are 0 or 1 and it is R-linear. If source and target truncations differ, use the corresponding two quotient Grassmannians and their zero-map incidence; then apply the O-linear invariant-locus construction of ModularCurves §0G when the same cutoff is preserved. Use larger target quotients otherwise; no new Grassmann representability is required.
 
-*Needs:* ModularCurves §0G, `incidenceLocus`, `flagBundle`, `rankLocus`, Mathlib `Matrix.mulVecLin`.
+*Needs:* ModularCurves §0.7, `incidenceLocus`, `flagBundle`, `rankLocus`, Mathlib `Matrix.mulVecLin`.
 
 **Checks.**
 
@@ -883,7 +883,7 @@ The rank-zero bundle has empty projectivization. An invertible bundle has `P(L)=
 
 ### Dependencies
 
-Mathlib graded rings, projective spectra and the module Grassmannian; AlgebraicVectorBundles L0C (symmetric and exterior powers, determinants); SchemeAndStackFoundations §0.3 (relative Proj), §2.6 (projective-space cohomology and Serre vanishing), §4.12 (generic flatness) and §§5.3–5.4 (Chern classes, projective bundles of locally free sheaves); StableReduction Layer 2; ModularCurves §0G.
+Mathlib graded rings, projective spectra and the module Grassmannian; AlgebraicVectorBundles L0C (symmetric and exterior powers, determinants); SchemeAndStackFoundations §0.3 (relative Proj), §2.6 (projective-space cohomology and Serre vanishing), §4.12 (generic flatness) and §§5.3–5.4 (Chern classes, projective bundles of locally free sheaves); StableReduction Layer 2; ModularCurves §0.7.
 
 ## Layer 2: Hom, Isom and coherent dévissage
 
@@ -1617,7 +1617,7 @@ Here the hypotheses of ModularCurves §0F and of ReductiveGroupsPartII RG2.0a.1 
 
 For the proof, read the two representing properties as natural bijections into the same test-section set; then compose the bijections to construct the unique Yoneda isomorphism preserving the evaluation section; then prove the overlap and base-change equations by evaluation uniqueness; preserve Spec contravariance when comparing the ring-side adjunction.
 
-*Needs:* `ModuliDescent.weilRestriction_algebraicity`, `ModuliDescent.weilRestriction_baseChange`, ModularCurves §0F, ReductiveGroupsPartII RG2.0a.1 (*weil-restriction-representing-algebra*), ReductiveGroupsPartII RG2.0a.1 (*weil-restriction-base-change*).
+*Needs:* `ModuliDescent.weilRestriction_algebraicity`, `ModuliDescent.weilRestriction_baseChange`, ModularCurves §0.6, ReductiveGroupsPartII RG2.0a.1 (*weil-restriction-representing-algebra*), ReductiveGroupsPartII RG2.0a.1 (*weil-restriction-base-change*).
 
 Prove `ModuliDescent.finiteQuotientComparison`. Let `R⇉U` be an equivalence relation of schemes in ModularCurves §0C’s affine or invariant-affine-cover effective finite locally free quotient domain. Let `q:U→Q_MC` be its supplied quotient, with q faithfully flat locally of finite presentation and `R≅U×_{Q_MC}U`. The fppf quotient sheaf `U/R` (SchemeAndStackFoundations §1.5) is canonically `h_{Q_MC}`, with the same map from U. This is natural for maps of effective relations and commutes with base changes for which the construction of ModularCurves §0C applies. When s,t are also etale this identifies the étale-relation quotient of SchemeAndStackFoundations §1.6. For a free finite constant group action with the required invariant affine cover it identifies the torsor quotient. No such sheaf-quotient comparison is asserted for actions with stabilizers.
 
@@ -1627,7 +1627,7 @@ Here the relation is effective, with its actual kernel-pair identification and f
 
 For the proof, the fppf cover q is locally surjective as a sheaf map and its kernel pair is `h_R`. Thus `h_Q` is the coequalizer sheaf of `h_R⇉h_U`; then use the universal property of the quotient sheaf (SchemeAndStackFoundations §1.5) to obtain the unique isomorphism preserving q; then morphisms of relations and allowed base changes commute by this uniqueness; on the etale subdomain use the same coequalizer to identify the etale quotient.
 
-*Needs:* ModularCurves §0C, SchemeAndStackFoundations §1.5, SchemeAndStackFoundations §1.6.
+*Needs:* ModularCurves §0.3, SchemeAndStackFoundations §1.5, SchemeAndStackFoundations §1.6.
 
 Prove `ModuliDescent.coherentPresentationDescent`. Let X be a locally Noetherian algebraic space, `U→X` an etale surjective scheme presentation and `R=U×_X U` with source and target s,t. Restriction induces an equivalence between coherent `O_X`-modules and pairs consisting of a coherent module M on U and an isomorphism `t* M≅s* M` satisfying the diagonal and triple-overlap equations. Morphisms are all module maps commuting with this isomorphism, including zero and noninvertible maps. The equivalence is exact, independent of the presentation, and natural under base changes `X′→X` for which `X′` is locally Noetherian. Invertible modules give the rank-one restriction of the specified finite locally free equivalence.
 
@@ -1647,7 +1647,7 @@ Here the base cover is fppf; all object and line-bundle cocycle identifications 
 
 For the proof, descend the underlying algebraic space by SchemeAndStackFoundations §1.2 and the invertible module by `spaceFpqcQuasicoherentDescent` and `finiteLocallyFreeDescent`, using the specified lift of the object cocycle to `L′`; then fpqc locality of relative ampleness (0D3C) makes the descended space a scheme over S; properness and finite presentation descend independently. Then full faithfulness of object and module descent gives the unique comparison between any two descended pairs with the given local identity; it preserves the polarization map and all compatible morphisms and sections; then pull back the local identity under refinement or base change. Uniqueness identifies the resulting comparison with the directly constructed one, giving unit and composition coherence.
 
-*Needs:* §3.1 (`spaceFpqcQuasicoherentDescent`, `finiteLocallyFreeDescent`), SchemeAndStackFoundations §1.2, SchemeAndStackFoundations §1.11, SchemeAndStackFoundations §§1.4, 1.8 and 1.9 (schemes among algebraic spaces, fppf-local properties of morphisms, properness), ModularCurves §0E, StableReduction Layer 2.
+*Needs:* §3.1 (`spaceFpqcQuasicoherentDescent`, `finiteLocallyFreeDescent`), SchemeAndStackFoundations §1.2, SchemeAndStackFoundations §1.11, SchemeAndStackFoundations §§1.4, 1.8 and 1.9 (schemes among algebraic spaces, fppf-local properties of morphisms, properness), ModularCurves §0.5, StableReduction Layer 2.
 
 Prove `ModuliDescent.finiteModuliDescentComparison`. For an fppf cover `S′→S` and a finite locally free group scheme `G′/S′` with descent datum by group isomorphisms, take the descended finite locally free group `G/S` of ModularCurves §0E. If one also supplies a compatible finite locally free closed subgroup `H′→G′`, a compatible torsor under `G′`, and a finite tuple of compatible sections and morphisms of these objects satisfying specified equations, compare the simultaneous descent of ModularCurves §0E with descent of algebraic spaces and of quasi-coherent modules (SchemeAndStackFoundations §§1.2, 1.11). There is a unique isomorphism of the descended tuples preserving the specified local identifications, the group operations, subgroup immersion, torsor action, sections and all the equations. It commutes coherently with arbitrary base change and with forgetting any of the extra data. This stage supplies the comparison, not a second construction of any finite flat group or level-structure moduli scheme.
 
@@ -1657,7 +1657,7 @@ Here Every scheme declared finite locally free is finite, flat and locally of fi
 
 For the proof, use ModularCurves §0E for the group, subgroup, torsor and section descent. View these schemes through the fully faithful embedding of schemes into algebraic spaces (SchemeAndStackFoundations §1.4); then the descended spaces of SchemeAndStackFoundations §1.2 agree with these schemes by full faithfulness of descent. Transport the operations and maps through the unique isomorphisms; then check every equation on the fppf cover, where the comparison is the identity; faithfulness reflects it globally. For subgroup properties and finite local freeness use their supplied descent interfaces; then the same local-identity characterization proves compatibility with forgetting data and arbitrary base change.
 
-*Needs:* ModularCurves §0E, SchemeAndStackFoundations §1.2, `finiteLocallyFreeDescent`.
+*Needs:* ModularCurves §0.5, SchemeAndStackFoundations §1.2, `finiteLocallyFreeDescent`.
 
 ### Examples
 
@@ -1665,7 +1665,7 @@ For multiplication by 2 on Z, pulling back the inclusion `2Z→Z` to `Z/2` makes
 
 ### Dependencies
 
-Tau Ceti's quasi-coherent pullback and tilde comparison (`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback`, `TauCeti.AlgebraicGeometry.tildeFunctorCompPullbackIso`); Mathlib module descent and comonadicity; SchemeAndStackFoundations §1.1 (quasi-coherent descent), §§1.2–1.11 (algebraic spaces, their étale sites and quasi-coherent modules) and §1.17 (Artin's bootstrap); ModularCurves §§0C, 0E and 0F; ReductiveGroupsPartII RG2.0a.1.
+Tau Ceti's quasi-coherent pullback and tilde comparison (`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback`, `TauCeti.AlgebraicGeometry.tildeFunctorCompPullbackIso`); Mathlib module descent and comonadicity; SchemeAndStackFoundations §1.1 (quasi-coherent descent), §§1.2–1.11 (algebraic spaces, their étale sites and quasi-coherent modules) and §1.17 (Artin's bootstrap); ModularCurves §§0.3, 0.5 and 0.6; ReductiveGroupsPartII RG2.0a.1.
 
 ## Layer 4: gerbes, bands and profinite stages
 
@@ -8388,7 +8388,7 @@ Prove `ArithmeticModuli.auxiliary_level_comparison`. A representable auxiliary-l
 
 For the proof, apply representability to inject `Aut(ℓ)` into `Aut(pℓ)` and identify the preserving subgroup using the moduli definition; then compare with the epimorphism and kernel for rigidification; then use SchemeAndStackFoundations §1.20 only after the full inertia vanishes; import the concrete representability and Galois-rigidifier hypotheses from ModularCurves §4C.
 
-*Needs:* `ArithmeticModuli.Rigidification.stabilizer_kernel`, SchemeAndStackFoundations §1.19, SchemeAndStackFoundations §1.20, ModularCurves §4C.
+*Needs:* `ArithmeticModuli.Rigidification.stabilizer_kernel`, SchemeAndStackFoundations §1.19, SchemeAndStackFoundations §1.20, ModularCurves §3.5.
 
 Define `rigidLevelStructure`. A level functor on a moduli problem `P`: a representable finite étale surjective `P_N → P` equipped with an action of a fixed finite étale S-group G, making `P_N → P` a G-torsor over the stack P; pullbacks, the torsor action and their cocycles are part of the datum. Each fibre over `x/T` is consequently a `G_T`-torsor with the induced `Aut(x)`-action. The level is *rigid* if an automorphism of `x` fixing a point of `P_N(x)` is the identity.
 
@@ -8406,12 +8406,12 @@ The API provides:
 - Over a base where 2 is invertible, level `2` is not, `[-1]` fixes `E[2]`
 - Has `μ_p ⊂ E[p]` for an ordinary elliptic curve in characteristic p, so full p-torsion level does not furnish the finite étale torsor required by this definition. Fibrewise torsor structures without a compatible global G-action do not supply the quotient of the next theorem.
 (ModularCurves §4C supplies the elliptic level rigidifier and the elliptic examples.)
-*Needs:* SchemeAndStackFoundations §1.15 (torsors), SchemeAndStackFoundations §§1.18–1.19 (stacks in groupoids, representable morphisms), SchemeAndStackFoundations §1.23, ModularCurves §4C, ModularCurves §0E.
+*Needs:* SchemeAndStackFoundations §1.15 (torsors), SchemeAndStackFoundations §§1.18–1.19 (stacks in groupoids, representable morphisms), SchemeAndStackFoundations §1.23, ModularCurves §3.5, ModularCurves §0.5.
 The definition is generic in `P`. Its abelian instance (rigidity of full level `N ≥ 3` on polarized abelian schemes, which needs the abelian-scheme carrier, finiteness of polarized automorphism groups and the rigidity lemma for families) is a target of AbelianSchemesAndArithmeticModuli, which applies `rigidLevelStructure`; it is not an input here, and the elliptic checks do not supply it. The unpolarized-product check uses only elliptic curves: on A = E × E in characteristic zero the automorphism `(P,Q)` ↦ (P+NQ,Q), with matrix `(1,N;0,1)`, is nonidentity but fixes `A[N]`, so the level functor on products of elliptic curves with all automorphisms is not rigid; a polarization is needed in the abelian instance.
 
 Prove `levelRemovalQuotient`. If the level of §5.2 is rigid and `P` is algebraic with finite inertia, then `P_N` is an algebraic space with a finite étale `G`-action, `[P_N/G] ≃ P` ("removal of level"), `P_N → P` is the finite étale cover by the fine space ("addition of level"), and the coarse space of `P` is the quotient space `P_N/G`, a scheme when `P_N` is quasi-projective over `S`.
 (SchemeAndStackFoundations §§1.17, 1.21 and 1.23; ModularCurves §0C and §4C. The quotient-stack equivalence is descent of the specified G-torsor, not a consequence of a mere fibrewise free action.)
-*Needs:* §5.1, §5.2, SchemeAndStackFoundations §1.15 (torsor descent), SchemeAndStackFoundations §1.17, SchemeAndStackFoundations §1.20 (the setoid criterion), SchemeAndStackFoundations §1.21, SchemeAndStackFoundations §1.23, ModularCurves §0C.
+*Needs:* §5.1, §5.2, SchemeAndStackFoundations §1.15 (torsor descent), SchemeAndStackFoundations §1.17, SchemeAndStackFoundations §1.20 (the setoid criterion), SchemeAndStackFoundations §1.21, SchemeAndStackFoundations §1.23, ModularCurves §0.3.
 
 ### 5.3 Finite correspondences
 
@@ -9834,7 +9834,7 @@ Here the arithmetic definition, the deformation theory and the algebraicity of t
 
 For the proof, pull each general comparison through the supplied equivalence of framed groupoids, including arrows and universal objects; then for already algebraic M apply complete-local restriction; for a candidate category fibred in groupoids prove effectivity separately before applying `artin_stack_criterion`; then apply the effective-versal theorem with all hypotheses checked. Use only the precise automorphism-rigidity and parameter interfaces supplied for the chosen level.
 
-*Needs:* `completedAtlasPresentation_equivalence`, `algebraicStackRestriction_equivalence`, `effectiveVersal_algebraization`, `ParameterFormalExports`, Layer 5, SchemeAndStackFoundations §4.10, `artin_stack_criterion`, `artin_space_criterion`, ModularCurves §7B, ModularCurves §7D.
+*Needs:* `completedAtlasPresentation_equivalence`, `algebraicStackRestriction_equivalence`, `effectiveVersal_algebraization`, `ParameterFormalExports`, Layer 5, SchemeAndStackFoundations §4.10, `artin_stack_criterion`, `artin_space_criterion`, ModularCurves §8.2, ModularCurves §7.4.
 
 ### Examples
 

@@ -84,7 +84,7 @@ Suggested home: `TauCeti/NumberTheory/Quaternion/`, with subdirectories `Ramific
   R17.1.5 of the GL₂ transfer roadmap; the Brauer-group inputs are class field theory Layer 10 and
   the Hilbert symbol is quadratic form invariants 6C. Layer 0 consumes all three.
 - **Strong approximation and reduction theory** are adelic algebraic groups
-  AA.3.4, AA.4.2 and, for `SL₁` of an algebra satisfying Eichler's condition, classical arithmetic
+  AdelicAlgebraicGroups §3.4, §4.2 and, for `SL₁` of an algebra satisfying Eichler's condition, classical arithmetic
   completion 7.44; **the idele double-coset description of locally free rank-one lattices** over
   an arithmetic order and **the reduced-norm images of maximal orders** are classical arithmetic
   completion 7.78 and 7.60.
@@ -202,7 +202,7 @@ The roadmaps consumed are: [quadratic form invariants](../QuadraticFormInvariant
 (Layers 1 and 5), [classical arithmetic completion](../ClassicalArithmeticCompletion/README.md)
 (Layer 7, items 7.4, 7.20, 7.21, 7.44, 7.56, 7.60, 7.72, 7.77, 7.78, 7.98),
 [Fuchsian orbifolds](../FuchsianOrbifolds/README.md) (Layers 0–5), [arithmetic Fuchsian groups](../ArithmeticFuchsianGroups/README.md) (§§1.1, 1.2, 1.4), [theta series](../ThetaSeries/README.md) (Layer 7),
-[adelic algebraic groups](../AdelicAlgebraicGroups/README.md) (AA.3.4, AA.4.2, AA.4.6, AA.5.3),
+[adelic algebraic groups](../AdelicAlgebraicGroups/README.md) (AdelicAlgebraicGroups §3.4, §4.2, §4.6, §5.3),
 [GL₂ automorphic representations and transfer](../GL2AutomorphicRepresentationsAndTransfer/README.md)
 (R17.1.5, R17.3, R17.3.8d) and
 [Hilbert modular varieties and Shimura curves](../HilbertModularVarietiesAndShimuraCurves/README.md)
@@ -338,9 +338,9 @@ milestone under *Scope and ownership*.
   with a number field, its algebraic closure and the natural Galois actions; they construct
   no moduli space and make no assertion that an arbitrary complex curve point descends.
 - **From adelic algebraic groups:** §4.4 “Nested-level map on double cosets” and
-  “Finite-index bound for level changes” for §3.9; AA.3.4 `class-number-finite` (`Reduction.finite_classes`),
-  AA.4.2 `quaternion-norm-one-strong-approximation` (`D¹(𝔸_{F,f}) = D¹(F)·D¹(F_v)·U^{v,1}` for a
-  split finite place `v`), AA.4.6 `quaternion-norm-images` (`Nrd(D^×) = F^×_{>Ω 0}`), and AA.5.3:
+  “Finite-index bound for level changes” for §3.9; AdelicAlgebraicGroups §3.4 `class-number-finite` (`Reduction.finite_classes`),
+  AdelicAlgebraicGroups §4.2 `quaternion-norm-one-strong-approximation` (`D¹(𝔸_{F,f}) = D¹(F)·D¹(F_v)·U^{v,1}` for a
+  split finite place `v`), AdelicAlgebraicGroups §4.6 `quaternion-norm-images` (`Nrd(D^×) = F^×_{>Ω 0}`), and AdelicAlgebraicGroups §5.3:
   *quaternion-class-sets* (the class set `Cl(U) = D^× \ D_f^× / U` of a quaternion algebra is
   finite for every compact open `U`, with representatives and surjective refinement maps),
   *definite-quaternion-stabilizers* (for totally definite `D` and compact `U` the stabilizers
@@ -1293,11 +1293,11 @@ completions is its 7.72; both are consumed. Prove the quaternion reading: a righ
 locally free of rank one over O iff it is a proper invertible lattice (3.1), so that 7.78 reads
 `Cls O ≃ B^× \ B̂^× / Ô^×` (`[V, 27.6.8]`, bijection (27.6.9)), and the reduced-norm identity
 `nrd(B ∩ α̂Ô) = F ∩ nrd(α̂)R̂`. At an Eichler order `O` this identification is Hilbert modular
-varieties §R18.5.16a item 6, consumed; the statement here is for every order. This is the comparison with adelic algebraic groups AA.5.3's class
+varieties §R18.5.16a item 6, consumed; the statement here is for every order. This is the comparison with adelic algebraic groups §5.3's class
 set `Cl(U)` (*quaternion-class-sets*) at `U = Ô^×` and, for totally definite `B`, with Hilbert
 modular varieties R18.3.1's central quotient of `Cl(U)` by the finite ideles of the centre; this milestone states
 the comparison and proves it, and it is the only place a second description of `Cls O` appears.
-*Needs:* 3.1, 3.2; global number fields Layers 4, 6; CAC 7.72, 7.78; AA.5.3;
+*Needs:* 3.1, 3.2; global number fields Layers 4, 6; CAC 7.72, 7.78; AdelicAlgebraicGroups §5.3;
 HilbertModularVarietiesAndShimuraCurves §R18.5.16a for the Eichler case.
 
 ### 3.5 Finiteness of class and type sets
@@ -1305,14 +1305,14 @@ HilbertModularVarietiesAndShimuraCurves §R18.5.16a for the Eichler case.
 The acceptance theorem `finite_classSet` is stated for the ring of integers of every number field.
 
 Prove `Cls O` and `Typ O` finite for every order over `𝓞 F` (`[V, 17.7.1]`): through 3.4 and adelic
-algebraic groups AA.3.4 `class-number-finite` for `G = B^×` with the compact open `Ô^×`, which is
-AA.5.3 *quaternion-class-sets* at `U = Ô^×`. For a maximal order over a totally real field the
+algebraic groups AdelicAlgebraicGroups §3.4 `class-number-finite` for `G = B^×` with the compact open `Ô^×`, which is
+AdelicAlgebraicGroups §5.3 *quaternion-class-sets* at `U = Ô^×`. For a maximal order over a totally real field the
 finiteness of `Typ O` is ArithmeticFuchsianGroups §1.4's finiteness of maximal-order types,
 consumed; the statement here extends it to every order over every number field, through the
 surjection `Cls O → Typ O` of 3.2. Over `ℚ` and `B` definite, prove `O^× = O¹` is finite:
-`O^× = B^× ∩ Ô^×` is the stabilizer of AA.5.3 *definite-quaternion-stabilizers* at `x = 1`, and
+`O^× = B^× ∩ Ô^×` is the stabilizer of AdelicAlgebraicGroups §5.3 *definite-quaternion-stabilizers* at `x = 1`, and
 `nrd` is positive on `B`. Prove every class is represented by an integral ideal of norm
-`≤ (8/π²)·discrd O` (`[V, 17.5.6]`). *Needs:* 3.4; AA.3.4; AA.5.3; ArithmeticFuchsianGroups §1.4 for the maximal-order case.
+`≤ (8/π²)·discrd O` (`[V, 17.5.6]`). *Needs:* 3.4; AdelicAlgebraicGroups §3.4; AdelicAlgebraicGroups §5.3; ArithmeticFuchsianGroups §1.4 for the maximal-order case.
 
 ### 3.6 Two-sided ideals, the normalizer and `Pic_R(O)`
 
@@ -1437,7 +1437,7 @@ Layer 1; ClassicalArithmeticCompletion §§7.72, 7.78; AdelicAlgebraicGroups §�
 
 ## Layer 4: indefinite algebras — Eichler's theorems from strong approximation
 
-Here `R = 𝓞 F` and `B` is indefinite (0.5). The input is adelic algebraic groups AA.4.2:
+Here `R = 𝓞 F` and `B` is indefinite (0.5). The input is adelic algebraic groups §4.2:
 `B¹ = ker nrd` is dense in `B̂¹` (Voight `[V, 28.5.3]`), consumed, never reproved.
 
 ### 4.1 Eichler's theorem on the class set
@@ -1452,10 +1452,10 @@ locally norm-maximal.
 Prove that `nrd` induces a bijection `Cls O → Cl_{G(O)} R` (`[V, 28.5.5]`), and for locally
 norm-maximal `O` (every Eichler order, 1.9) a bijection `Cls O → Cl_Ω R`, the ray class group of
 `R` with positivity at the real ramified places `Ω` (`[V, 28.5.17]`, p. 475, `[V, 17.8.3]`). The
-strong-approximation input is adelic algebraic groups AA.4.2 and, in the form
+strong-approximation input is adelic algebraic groups §4.2 and, in the form
 `J(B)′ = B^×′·(J(B)′ ∩ U(O))` for `B` satisfying Eichler's condition (for a quaternion algebra,
 indefiniteness, 0.5), classical arithmetic completion 7.44; both are consumed. Deduce: `# Cls O = # Cl_Ω R`; if `# Cl⁺ R = 1` then every
-proper invertible right ideal of an Eichler order is principal. *Needs:* 3.2, 3.4, 1.9; AA.4.2; CAC 7.44;
+proper invertible right ideal of an Eichler order is principal. *Needs:* 3.2, 3.4, 1.9; AdelicAlgebraicGroups §4.2; CAC 7.44;
 GNF Layer 2 (ray class groups: Tau Ceti `RayClassGroup`, `Modulus`, `IsCongrOne`).
 
 **Checks.**
@@ -1495,11 +1495,11 @@ The rational Eichler unit theorem is `exists_unit_nrd_eq_neg_one`.
 Prove Eichler's norm theorem: for nonzero n ∈ R positive at Ω there is an integral `α ∈ B^×` with
 `nrd α = n` (`[V, 28.6.1]`); for `O` Eichler with `Cl_Ω R = 1`, `nrd(O^×) = R^×_{>Ω 0}` (`[V, 28.6.4]`);
 over `ℚ` every locally norm-maximal order has a unit of reduced norm `−1` (`[V, 28.6.10]`), so
-`[O^× : O¹] = 2`. The global norm image `nrd(B^×) = F^×_{>Ω 0}` is AA.4.6 and classical
+`[O^× : O¹] = 2`. The global norm image `nrd(B^×) = F^×_{>Ω 0}` is AdelicAlgebraicGroups §4.6 and classical
 arithmetic completion 7.60, and the local images — `nrd(B_𝔭^×) = F_𝔭^×`, `nrd(O_𝔭^×) = R_𝔭^×` for
 `O_𝔭` maximal, `ℝ_{>0}` at a ramified real place — are 7.60; all consumed. The local image of an
 Eichler order at `𝔭 | 𝔐` is 1.9, and this milestone proves the three global statements above.
-*Needs:* 4.1, 1.9; AA.4.6; CAC 7.60.
+*Needs:* 4.1, 1.9; AdelicAlgebraicGroups §4.6; CAC 7.60.
 
 **Checks.**
 
@@ -1592,9 +1592,9 @@ For `B/ℚ` definite of discriminant `D`: for `O` maximal, `∑_{[J]} 1/w_J = φ
 (`[V, 25.1.1]`); for `O` Eichler of level `M`, `∑ 1/w_J = φ(D)ψ(M)/12` (`[V, 25.3.18]`); for any
 `O` with `discrd O = N`, `∑ 1/w_J = (N/12)∏_{p|N} λ(O,p)` (`[V, 25.3.19]`). The proof route is the
 zeta function of the order (`[V, 25.2–25.3]`, Theorem 26.2.12 applied to the norm form on a lattice
-in `ℝ⁴`), or, for the passage between levels, adelic algebraic groups AA.5.3's identity
+in `ℝ⁴`), or, for the passage between levels, adelic algebraic groups §5.3's identity
 `∑_{Cls U'} 1/|Γ'_x| = ([U:U']/[ℚ^× ∩ U : ℚ^× ∩ U'])∑_{Cls U} 1/|Γ_x|`, which with 1.9's index
-`ψ(M)` reduces the Eichler case to the maximal case. Either route proves the same formula. *Needs:* 5.1, 3.4, 1.9, 2.4; AA.5.3.
+`ψ(M)` reduces the Eichler case to the maximal case. Either route proves the same formula. *Needs:* 5.1, 3.4, 1.9, 2.4; AdelicAlgebraicGroups §5.3.
 
 **Checks.**
 
@@ -2866,11 +2866,11 @@ untwisted, one pair for each `S`: two classes, the LMFDB's `39.1` being the pair
   1.13 needs 0.7, 1.7 and 1.12.
   **Layer 2** (Gorenstein, Bass) needs Layer 1 only and is independent of Layer 3.
 - **Layer 3** (ideals, class sets, idelic dictionary, finiteness) needs Layer 1; 3.4 needs CAC
-  7.72, 7.78, global number fields Layers 4–6 and AA.5.3; 3.5 needs AA.3.4, AA.5.3 and
+  7.72, 7.78, global number fields Layers 4–6 and AdelicAlgebraicGroups §5.3; 3.5 needs AdelicAlgebraicGroups §3.4, §5.3 and
   ArithmeticFuchsianGroups §1.4; 3.4 and 3.9 consume HilbertModularVarietiesAndShimuraCurves
   §§R18.5.16a–R18.5.16b; 3.6 and 4.6 consume ArithmeticFuchsianGroups §1.2; 3.8 needs 1.13.
-- **Layer 4** (indefinite) needs Layer 3, AA.4.2, AA.4.6 and CAC 7.44, 7.60, 7.98. **Layer 5** (mass)
-  needs Layer 3, 2.4, AA.5.3 and, for the weights of Eichler orders in 5.1,
+- **Layer 4** (indefinite) needs Layer 3, AdelicAlgebraicGroups §4.2, §4.6 and CAC 7.44, 7.60, 7.98. **Layer 5** (mass)
+  needs Layer 3, 2.4, AdelicAlgebraicGroups §5.3 and, for the weights of Eichler orders in 5.1,
   HilbertModularVarietiesAndShimuraCurves §R18.5.16a; Layers 4 and 5 are independent of each other.
 - **Layer 6** (embeddings) needs Layers 1, 3; 6.4 needs 3.5; 6.5 needs 4.3 in the indefinite
   case; 6.6 needs Layer 5.

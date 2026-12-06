@@ -681,7 +681,7 @@ Checks of the comparison include the constant `−B_k/(2k)`, the first coefficie
 
 ### 4.3 Shared abelian arithmetic and the modular residual extension
 
-*Needs:* For abelian quotients and their universal maps: Tau Ceti native abelian varieties; JacobianChallenge Layers A and E, ample bundles, duality and polarization; ModularCurves Layer 0C, finite flat quotients; Poincaré complement and projective quotient descent constructed in this subsection.
+*Needs:* For abelian quotients and their universal maps: Tau Ceti native abelian varieties; JacobianChallenge Layers A and E, ample bundles, duality and polarization; ModularCurves Layer 0.3, finite flat quotients; Poincaré complement and projective quotient descent constructed in this subsection.
 
 *Needs:* For the Albanese modular quotient and Hecke API: the abelian quotient construction in this subsection; JacobianChallenge Layers D–F, Jacobians and Albanese maps; ModularCurves Layers 4–10, X₁(N) and Hecke correspondences; ModularForms Layers 0, 2, 4 and 8, weight-two newforms and coefficient fields.
 
@@ -785,15 +785,15 @@ The residual representation is unramified outside p. Its image is finite because
 
 ### 4.4 Shared local structure and splitting at p
 
-*Needs:* For small-ramification prolongation and its boundary: ModularCurves Layers 0B–0C, finite locally free group schemes and generic fibers; LocalFieldsRamification Layers 0–4, DVRs and absolute ramification.
+*Needs:* For small-ramification prolongation and its boundary: ModularCurves Layers 0.2–0.3, finite locally free group schemes and generic fibers; LocalFieldsRamification Layers 0–4, DVRs and absolute ramification.
 
-*Needs:* For schematic closures, quotients and scalar-stable connected–étale sequences: ModularCurves Layers 0B–0C, 0.10 and 7E PD-2; Mathlib torsion-free flatness over Dedekind domains; the small-ramification full-faithfulness result in this subsection for scalar extension.
+*Needs:* For schematic closures, quotients and scalar-stable connected–étale sequences: ModularCurves Layers 0.2–0.3, 0.10 and 7.1 PD-2; Mathlib torsion-free flatness over Dedekind domains; the small-ramification full-faithfulness result in this subsection for scalar extension.
 
 *Needs:* For lattice realization and preservation of good reduction: §4.3, geometric Tate realization and abelian quotients; the schematic-closure and finite flat quotient comparisons in this subsection; JacobianChallenge Layer E, isogenies.
 
-*Needs:* For Barsotti–Tate groups, truncation, base change and duality: ModularCurves Layers 0B–0C, finite locally free group schemes and Cartier duality; JacobianChallenge Layer E, multiplication kernels for abelian schemes.
+*Needs:* For Barsotti–Tate groups, truncation, base change and duality: ModularCurves Layers 0.2–0.3, finite locally free group schemes and Cartier duality; JacobianChallenge Layer E, multiplication kernels for abelian schemes.
 
-*Needs:* For formal realization, tangent dimension and Tate freeness: the Barsotti–Tate levels in this subsection; ModularCurves 7E PD-2, connected–étale sequence; Tau Ceti `TauCeti.TateModule` and `nonempty_linearEquiv_of_natCard`; connected coordinate-algebra limits and formal groups constructed here.
+*Needs:* For formal realization, tangent dimension and Tate freeness: the Barsotti–Tate levels in this subsection; ModularCurves 7.1 PD-2, connected–étale sequence; Tau Ceti `TauCeti.TateModule` and `nonempty_linearEquiv_of_natCard`; connected coordinate-algebra limits and formal groups constructed here.
 
 *Needs:* For the covariant and constant-dual Hodge–Tate comparisons: the formal realization, dimension identity and Cartier pairing in this subsection; PadicPeriodRings §§1.4 and 2, `tateSen_H0` and `tateSen_H1` with norm-topology continuous coefficients.
 

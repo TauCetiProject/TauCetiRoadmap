@@ -548,7 +548,7 @@ structure or carrier for it.
 | --- | --- | --- | --- |
 | 3H, 4B, 6A | Global Quadratic Forms | `hasseMinkowski_equivalent`, `equivalent_of_locallyEquivalent` | global equivalence of rational quadratic spaces from local equivalence; the localizations and the local classification at the places are native |
 | 5B | Global Quadratic Forms | §7.3, `exists_globalForm_of_isAdmissible` | a regular rational quadratic form on `ℚⁿ` whose system of local invariants (rank, discriminant, Hasse signs at the finite places, positive index at the real place) is a prescribed admissible system; the local Hasse invariants and the Hilbert product formula that 5B feeds into it are native (§*From Tau Ceti*) |
-| N0 | Restricted Products | Layers 1–3 | the generic restricted products, compact open reference families and rational diagonals are native (§*From Tau Ceti*), and B7 consumes them from there; Restricted Products is cited for its change-of-family and away-`S` statements. ⚠ Quotient measures and Tamagawa normalization are **not** exported by Restricted Products and are not cited here; the generic quotient integration and Tamagawa normalization are AdelicAlgebraicGroups Layer 2 (AA.2.3 rational quotients, AA.2.4 gauge forms and Tamagawa normalization), their orthogonal gauge is OTM §1.2, and they reach the lattice mass only through `OrthogonalTamagawaAndLatticeMass` |
+| N0 | Restricted Products | Layers 1–3 | the generic restricted products, compact open reference families and rational diagonals are native (§*From Tau Ceti*), and B7 consumes them from there; Restricted Products is cited for its change-of-family and away-`S` statements. ⚠ Quotient measures and Tamagawa normalization are **not** exported by Restricted Products and are not cited here; the generic quotient integration and Tamagawa normalization are AdelicAlgebraicGroups Layer 2 (§2.3 rational quotients, §2.4 gauge forms and Tamagawa normalization), their orthogonal gauge is OTM §1.2, and they reach the lattice mass only through `OrthogonalTamagawaAndLatticeMass` |
 | 4B, 4C, 4F | Orthogonal and Spin Groups | 0C, 2C, 2F; `orthogonalBaseChangeReal`, `spinorNorm_reflection` | the bilinear/quadratic dictionary, the real base change and the spinor norm of a single reflection; the groups, the spinor norm of a pair of reflections, the `p`-adic base change, the transvection homomorphism and its Spin lift, the compact-open families and the finite adelic groups are native (§*From Tau Ceti*). ⚠ `strongApproximation_finiteAdelicSpin` and the orthogonal volume theorem are **not** exports of Orthogonal and Spin Groups and are not cited; its README states that only `OrthogonalTamagawaAndLatticeMass` may export them |
 | 6C, 6G | Root Systems | Layer 3 §3.1, the classification of irreducible root systems by Dynkin type, and `Nat.card P.weylGroup` | the rank-eight root system with the `E8` Cartan matrix is of type `E8` |
 
@@ -629,7 +629,7 @@ cancellation failure, of parity.
 
 ### Dependencies
 
-Layer 0 has no milestones; every row of §*From Tau Ceti* labelled 0A–0G is consumed
+Layer 0 has no milestones; every row of §*From Tau Ceti* labelled for this layer is consumed
 as stated there.
 
 ## Layer 1: finite quadratic forms, the Gauss-sum invariant, and signature mod 8
@@ -954,7 +954,7 @@ of their constituents are (`IsJordanSplitting.equivalent_iff_equivalent_restrict
 The target is the general dyadic classification by O'Meara's fundamental invariants: for each
 constituent its scale, rank and type, together with the norm groups and weights (O'Meara §93,
 93:28 and 93:29). *Needs:* 3B; T the native unimodular classification and single-train
-reduction; the scale and norm ideals of 0D.
+reduction; the native scale and norm ideals (`scaleIdeal`, `normIdeal`).
 
 **Checks.**
 
@@ -975,7 +975,7 @@ SPLAG Chapter 15, §7). The theorem is that two symbols describe isometric latti
 sign walking and oddity fusion relate them, and the canonical form is the corrected one of
 Allcock–Gal–Mark (Theorems 6.2 and 6.3, p. 20, and Corollary 6.4, p. 21, there, which prove the
 canonical symbol a complete invariant, with Theorem 5.1, p. 16, for the unimodular constituents,
-which are determined by dimension, type, sign and oddity). *Needs:* 3D; 0D.
+which are determined by dimension, type, sign and oddity). *Needs:* 3D; the native scale and norm ideals (`scaleIdeal`, `normIdeal`).
 
 **Checks.**
 
@@ -1837,7 +1837,7 @@ nondegenerate symmetric form over `ℚ_p` is not alternating, and over the discr
 `2β(x, y) = β(x + y, x + y) − β(x, x) − β(y, y)`. This is proved here. When `Q(v) = β(v, v)/2` is
 a `p`-adic unit it is Tau Ceti's `reflectionOrthogonal_mem_integralOrthogonalSubgroup`, whose
 unit-norm hypothesis fails for `⟨3⟩` at `3` and for `⟨1⟩` and `⟨4⟩` at `2`, where no vector has
-`Q(v)` a unit. *Needs:* 0D; T `localStabilizer_eq_integralOrthogonalSubgroup`,
+`Q(v)` a unit. *Needs:* T `scaleIdeal`, `normIdeal`; T `localStabilizer_eq_integralOrthogonalSubgroup`,
 `reflectionOrthogonal_mem_integralOrthogonalSubgroup` for the unit-norm case.
 
 **Checks.**
@@ -2592,7 +2592,7 @@ completion criterion of Rank-24 lattice constructions, Layer 3. That roadmap con
 is not consumed by it; a consumer that holds both obtains the unconditional separation of the 24
 by discharging the hypothesis there. The milestone states no completeness theorem in rank 24
 (that the 24 exhaust the genus is OTM §4.2's, from the mass) and no characterization of the Leech
-lattice beyond its rootlessness. *Needs:* the native rows 0F, 0G and 2B, and the native rank-24
+lattice beyond its rootlessness. *Needs:* the native orthogonal sums, root lattices and representation numbers, and the native rank-24
 declarations of §*From Tau Ceti*.
 
 **Checks.**
@@ -2615,7 +2615,8 @@ declarations of §*From Tau Ceti*.
 `{x ∈ ℤ⁸ ∪ (ℤ+½)⁸ : ∑ x ∈ 2ℤ}` are isometric (Serre V.1.4.3; Conway–Sloane, SPLAG Chapter 4).
 The proof gives Tau Ceti one `E₈` and one isometry, rather than two unrelated lattices; the native
 `typeE₈IsometryD8Plus` is that isometry for the spinor coset of `D₈`, and the milestone identifies
-the coordinate model above with `D₈⁺`. *Needs:* 0G, 1K, 2B.
+the coordinate model above with `D₈⁺`. *Needs:* the native root lattices, `D₈⁺ ≅ E₈` and representation
+numbers (§*From Tau Ceti*).
 
 **Checks.**
 
@@ -2682,8 +2683,8 @@ and 240 roots; `U³ ⊕ E₈(−1)²` is the K3 lattice `Λ_{K3}` of signature `
 | 6B | native (`exists_isEven_isUnimodular_isPosDef_iff`); no prerequisites here |
 | 6C | native (`IsPosDef.nonempty_isometry_of_isUnimodular_of_finrank_le_nine`, `IsPosDef.nonempty_isometry_typeE₈RootLattice_of_isEven`); no prerequisites here |
 | 6D | native (`sameGenus_e8PowLattice_checkerboardPlusLattice`, `isEmpty_isometry_e8PowLattice_checkerboardPlusLattice`); no prerequisites here |
-| 6E | T `Isometry.map_span_vectorsOfNorm`, `RootfulNiemeierType.lattice`, `RootfulNiemeierType.components_multiset_injective`, `leechLattice`, `vectorsOfNorm_two_leechLattice`; the native rows 0F, 0G, 2B |
-| 6F | L 0G, 2B |
+| 6E | T `Isometry.map_span_vectorsOfNorm`, `RootfulNiemeierType.lattice`, `RootfulNiemeierType.components_multiset_injective`, `leechLattice`, `vectorsOfNorm_two_leechLattice`; the native orthogonal sums, root lattices and representation numbers |
+| 6F | T the native root lattices and representation numbers |
 | 6G | native (`card_isometry_typeE₈RootLattice`); no prerequisites here |
 | 6H | native (`nonempty_isometry_orthogonalSum_hyperbolicPlane_e8PowLattice`, `not_forall_nonempty_isometry_of_orthogonalSum`); no prerequisites here |
 
@@ -2767,7 +2768,7 @@ and `u, y` is a `⟨1⟩ ⊕ ⟨−1⟩` basis. Every projection, basis map and 
 normal form is an isometry and not an equality of signatures. Neither strong approximation for
 `Spin` nor a positive definite mass is a premise of this proof. Its inputs are 3C, the native
 local classification and Hilbert product formula (`hilbertSymbol_productFormula`), and Global
-Quadratic Forms Layers 0–6 for Hasse–Minkowski (Serre V.2.2 and V.3.3; Milnor–Husemoller,
+Quadratic Forms Layers 4–6, over its Tau Ceti foundations, for Hasse–Minkowski (Serre V.2.2 and V.3.3; Milnor–Husemoller,
 Chapter II).
 
 **Characteristic signature and the general signature-neighbour corollary, after the odd

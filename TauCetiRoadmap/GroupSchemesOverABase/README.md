@@ -160,7 +160,7 @@ over `ULift ℤ` at `Multiplicative M`, and `diagonalizableMap S φ : D_S(M) ⟶
 over every point, and that over `Spec R` it is isomorphic to Tau Ceti's group scheme over `R`
 (SGA 3, Exp. VIII, 2.1 a), b)). For `M` finite, `D_S(M)` is isomorphic, as a group over `S`, to
 the diagonalizable group `Spec_S O_S[M]` of ModularCurves 0B, by the identity of the group
-algebras over each affine open, and `D_S(ℤ/N)` to its `μ_N`. *Needs:* 0.1; ModularCurves 0B;
+algebras over each affine open, and `D_S(ℤ/N)` to its `μ_N`. *Needs:* 0.1; ModularCurves 0.2;
 Tau Ceti `TauCeti.DiagonalizableGroup.groupScheme`, `TauCeti.DiagonalizableGroup.groupSchemeMap`.
 
 **Checks.**
@@ -230,7 +230,7 @@ of SchemeAndStackFoundations §2.9. *Needs:* 1.1; SchemeAndStackFoundations §2.
 
 For `M` finite, `D_S(M)` is the Cartier dual of the constant group `M` over `S` in the sense of
 ModularCurves 0B; over `Spec R` this is Tau Ceti's `TauCeti.DiagonalizableGroup.cartierDualIso`,
-and over `S` its base change. *Needs:* 1.1; ModularCurves 0B; Tau Ceti
+and over `S` its base change. *Needs:* 1.1; ModularCurves 0.2; Tau Ceti
 `TauCeti.DiagonalizableGroup.cartierDualIso`.
 
 **Checks.**
@@ -322,7 +322,7 @@ sense of SGA 3, Exp. X, 5.1. Prove that `H ↦ X*(H)` is an anti-equivalence bet
 multiplicative type over `S` and such sheaves, compatible with base change, with inverse
 `F ↦ D_S(F)` built by étale descent (ModularCurves 0E) (SGA 3, Exp. X, 5.6 and 5.9). For `S`
 connected, `H` is diagonalizable iff `X*(H)` is constant. *Needs:* 2.2, 1.2;
-SchemeAndStackFoundations §2.9; ModularCurves 0E.
+SchemeAndStackFoundations §2.9; ModularCurves 0.5.
 
 **Checks.**
 
@@ -1010,7 +1010,7 @@ laws there are consumed, not reproved. Over `S`, `𝓛(λ)` is relatively ample 
 fibre, that is iff `⟨λ, α^∨⟩ > 0` for every `α ∈ Δ` (SchubertGeometry S3, first item; Jantzen,
 II.4.4). Translation by a representative `n₀` of `w₀` gives `G/B⁺ ≅ G/B⁻`, `gB⁺ ↦ g n₀⁻¹ B⁻`, which
 pulls `𝓛(μ)` back to the `B⁺`-line of character `w₀μ`: the comparison with sources whose flags are
-`G/B⁺`. *Needs:* ReductiveGroups Layer 9D (`Bor(G)`), §8.1, 9B; ModularCurves 0E;
+`G/B⁺`. *Needs:* ReductiveGroups Layer 9D (`Bor(G)`), §8.1, 9B; ModularCurves 0.5;
 EquivariantIntersectionTheory 1.1; SchubertGeometry S3.
 
 **Checks.**
@@ -1077,7 +1077,7 @@ and `W` its Weyl group. 7.4 and 7.5 assume moreover that `G` is semisimple.
 `T/W = Spec_S (O_T)^W`, the quotient by the finite constant group `W` (ModularCurves 0C). Since
 `ℤ[X*(T)]^W` is a polynomial ring over `ℤ[X*(G)]` on the orbit sums of the fundamental weights
 lifted to `X*(T)` (Bourbaki, Lie VI, §3, no. 4, Thm. 1, for `ℤ[P]^W`), `T/W` is smooth over `S`
-and its formation commutes with base change. *Needs:* ModularCurves 0C; ReductiveGroups 9B and 9B.1.
+and its formation commutes with base change. *Needs:* ModularCurves 0.3; ReductiveGroups 9B and 9B.1.
 
 **Checks.**
 

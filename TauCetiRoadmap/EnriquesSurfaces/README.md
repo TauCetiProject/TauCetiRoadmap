@@ -220,7 +220,7 @@ Identify the Picard torsion separately, in particular the nontrivial canonical c
 
 Dolgachev, §3, pp. 8–10; the integral refinement uses the stated coefficient and duality suppliers.
 
-*Needs:* §§1.2–1.3; K3Surfaces K1–K2; EtaleCohomologyFoundations F.0.3, F.2, F.4–F.6; ComplexComparisonPartII C6.3, C6.5–C6.6.
+*Needs:* §§1.2–1.3; K3Surfaces K1–K2; EtaleCohomologyFoundations F.0.3, F.2.1–F.2.7, F.4.0–F.4.6, F.5, F.6; ComplexComparisonPartII C6.3, C6.5–C6.6.
 
 ### 1.5 Integral normal form and functorial marking
 

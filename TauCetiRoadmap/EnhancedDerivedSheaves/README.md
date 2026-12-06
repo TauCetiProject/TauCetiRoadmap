@@ -1865,7 +1865,7 @@ GeneralizedCohomology G2 supplies the concrete spectral models; BordismFormalGro
 
 ### Dependencies
 
-The abstract `HR`/module comparison uses Layers E1, E5:abstract and E5:presentability and Mathlib (`DerivedCategory`, `ModuleCat`). The concrete spectra comparison also uses GeneralizedCohomology G2 and BordismFormalGroups F6.5's generic model and operadic sub-lanes. Its tower specialization uses GeneralizedCohomology G3.8–G3.9 and E2:towers, and the point-site completion specialization follows E4.2. These comparisons require no chromatic or Tate application.
+The abstract `HR`/module comparison uses Layers E1, E5:abstract and E5:presentability and Mathlib (`DerivedCategory`, `ModuleCat`). The concrete spectra comparison also uses GeneralizedCohomology Layer 2 and BordismFormalGroups F6.5's generic model and operadic sub-lanes. Its tower specialization uses GeneralizedCohomology G3.8–G3.9 and E2:towers, and the point-site completion specialization follows E4.2. These comparisons require no chromatic or Tate application.
 
 ## Layer E5:animation: Animated commutative algebra
 

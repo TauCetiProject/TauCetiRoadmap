@@ -575,7 +575,7 @@ and Hilbert 90 for `G_m`, `TauCeti.hilbert90`). *Needs:* M0.7, M0.8;
 TauCetiRoadmap.AdelicAlgebraicGroups §4.1 (coordinate/geometric torsor comparison, local triviality and the real Hasse
 principle for semisimple simply connected groups); the continuous Hilbert-90 library supplier;
 TauCetiRoadmap.ClassFieldTheory Layer 13; TauCetiRoadmap.ReductiveGroups Layer 6;
-TauCetiRoadmap.ModularCurves §0E; SchemeAndStackFoundations §§1.15 and 2.3;
+TauCetiRoadmap.ModularCurves §0.5; SchemeAndStackFoundations §§1.15 and 2.3;
 ShimuraVarieties §P.5 `TauCeti.Shimura.real_approximation_tori`.
 
 **Checks.**
@@ -2039,7 +2039,7 @@ maps (AlgebraicModuliForArithmeticGeometry §8.3, `FramedDeformation`, `familyVe
 For a larger geometric residue field, first make the specified coefficient base change and choose
 a `k`-rational lift on the base-changed chart; its completion is not identified with the original stalk.
 *Needs:* M1.7, M2.1; AbelianSchemesAndArithmeticModuli A4.7; AlgebraicModuliForArithmeticGeometry
-Layer 8; SchemeAndStackFoundations §§4.2, 4.4 and 4.6 (`ArtinLocalAlg`, Schlessinger's theorem, deformations of smooth schemes and line bundles); TauCetiRoadmap.ModularCurves §7D.
+Layer 8; SchemeAndStackFoundations §§4.2, 4.4 and 4.6 (`ArtinLocalAlg`, Schlessinger's theorem, deformations of smooth schemes and line bundles); TauCetiRoadmap.ModularCurves §7.4.
 
 **Checks.**
 
@@ -3323,7 +3323,7 @@ convention between row and column vectors (ShimuraVarieties §§8.11–8.13 pin 
 `u ∈ GL₂(ℤ/n)` raises both pairings to `det u`, so the component dictionary `ζ ↦ ζ⁻¹`
 commutes with this action (Lan, Definition 1.3.6.1,
 p. 133; Milne, Theorem 6.11, p. 74, and the remark on full level `N`, p. 75). *Needs:* M1.5, M5.2;
-AbelianSchemesAndArithmeticModuli A1, A3.5–A3.7; TauCetiRoadmap.ModularCurves §2E, §3C, §5B;
+AbelianSchemesAndArithmeticModuli A1, A3.5–A3.7; TauCetiRoadmap.ModularCurves §2.5, §4.2, §5.2;
 ModularCurvesPartII §1.5 (Conrad, *Modular curves*, Example 7.15 and Proposition 7.16, p. 17).
 
 **Checks.**
@@ -3619,7 +3619,7 @@ with flat base change. In general apply `keel_mori` directly to the finite
 inertia stack of M2.8 and M2.4; existence of a neat prime-to-`□` cover is
 not needed. For the all-prime Siegel problem use the compatible presentations
 after localizing at `3` and `4` from M6.3. *Needs:* M6.2, M6.3, M6.4; SchemeAndStackFoundations §1.23 (`keel_mori`, `IsCoarseModuliSpace`);
-AlgebraicModuliForArithmeticGeometry Layer 5; TauCetiRoadmap.ModularCurves §9E.
+AlgebraicModuliForArithmeticGeometry Layer 5; TauCetiRoadmap.ModularCurves §6.5.
 
 **Checks.**
 

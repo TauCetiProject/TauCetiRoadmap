@@ -490,7 +490,7 @@ Brauer induction and Deligne's globalization and transfer argument (§§4–7): 
 extension from character constants, prove independence of the induction expression by
 transferring relations to global finite-image representations, and compare their scalar
 Hecke functional equations. The global meromorphic assembly is AdelicAlgebraicGroups
-AA.2.4, convergence-factors, together with LFunctions Layers 3 and 5; finite-order
+§2.4, convergence-factors, together with LFunctions Layers 3 and 5; finite-order
 character globalization is ArithmeticGaloisRepresentations §2.7. This route does not use
 the local product theorem of §6.1 as an input.
 
@@ -551,7 +551,7 @@ Basic API:
   standard real sign character gives i and the conjugate character gives −i.
 
 *Needs:* AutomorphicLFunctionsAndLocalFactors AL.3.10.3 (equal-characteristic local constants); Layers 1.5–1.6, 2.1; ArithmeticGaloisRepresentations §§2.4, 2.5a, 2.7;
-ClassFieldTheory Layers 7 and 9; AdelicAlgebraicGroups AA.2.4, convergence-factors;
+ClassFieldTheory Layers 7 and 9; AdelicAlgebraicGroups §2.4, convergence-factors;
 LFunctions Layers 3 and 5. The archimedean constants use Deligne 1973 §5.
 
 ### Examples
@@ -573,7 +573,7 @@ prime ideal `𝔭 = v.asIdeal`), `Q` a prime of `𝓞 K` over `𝔭`, `I_Q := Q.
 
 Define localPolynomialAt ρ v : ℂ[X] as (LinearMap.charpoly ((W σ).restrict (W.comp I_Q.subtype).invariants)).reverse
 for `Q` any prime over `𝔭` and `σ` any `IsArithFrobAt (𝓞 F) σ Q` (Tau Ceti `exists_isArithFrobAt`),
-and compare its evaluated reciprocal with the factor of AdelicAlgebraicGroups AA.2.4,
+and compare its evaluated reciprocal with the factor of AdelicAlgebraicGroups §2.4,
 artin-local-factors. Transport that target's choice independence and inflation invariance
 through this comparison. The new identity is between its determinant on inertia invariants
 and the reversed characteristic polynomial used for the local polynomial table.
@@ -598,7 +598,7 @@ places; the Frobenius direction is the one fixed in Conventions.
 *Needs:* Mathlib `IsArithFrobAt`, `Ideal.inertia`, `MulAction.stabilizer`; Tau Ceti
 `exists_isArithFrobAt`, `isArithFrobAt_eq_of_isUnramifiedAt`, `artinSymbol`,
 `Frobenius/Restriction.lean`, `decompositionEquiv`, `card_ramificationGroup_eq_card_lowerRamificationGroup`,
-`decompositionHom_eq_frobeniusAlgEquiv`, `finite_ramifiedPrimes`; Layers 1.2, 2.2; AdelicAlgebraicGroups AA.2.4, artin-local-factors.
+`decompositionHom_eq_frobeniusAlgEquiv`, `finite_ramifiedPrimes`; Layers 1.2, 2.2; AdelicAlgebraicGroups §2.4, artin-local-factors.
 
 **Checks.**
 
@@ -609,7 +609,7 @@ places; the Frobenius direction is the one fixed in Conventions.
 ### 3.2 Induction and the local polynomial
 
 For a finite extension L/F and an Artin representation τ of L, transport the
-all-prime induction identity of AdelicAlgebraicGroups AA.2.4, artin-local-factors,
+all-prime induction identity of AdelicAlgebraicGroups §2.4, artin-local-factors,
 through §3.1's polynomial comparison. It gives
 `P_v(Ind τ,X) = ∏_{w|v} P_w(τ,X^(f(w/v)))`. For τ=1 this is
 `∏_{w|v}(1-X^(f(w/v)))`, including ramified v. The adapter identifies the norm relation
@@ -619,7 +619,7 @@ This is the induction identity of Neukirch VII §10, (10.4), at each finite plac
 including the ramified ones.
 
 *Needs:* [completed number-field arithmetic](../../Completed/NumberFieldArithmetic/README.md)
-Layer 1.4; Layers 1.5, 2.2, 3.1; AdelicAlgebraicGroups AA.2.4, artin-local-factors.
+Layer 1.4; Layers 1.5, 2.2, 3.1; AdelicAlgebraicGroups §2.4, artin-local-factors.
 
 ### 3.3 Complex conjugation and the archimedean data
 
@@ -656,7 +656,7 @@ artinLSeries ρ s := ∏' v, localEulerFactorAt ρ v s on `Re s > 1`. Prove abso
 convergence and multipliability for `Re s > 1` (the product is dominated by `ζ_F(Re s)^{dim V}`),
 agreement with the norm-regrouped Dirichlet series `Σ_𝔞 a_ρ(𝔞) N𝔞^{−s}` of that roadmap, and
 nonvanishing on `Re s > 1`. Transport the **formalism** from AdelicAlgebraicGroups
-AA.2.4, artin-local-factors, through the carrier and polynomial comparisons; the regular
+§2.4, artin-local-factors, through the carrier and polynomial comparisons; the regular
 representation decomposition gives the zeta factorization:
 
 - artinLSeries (prod ρ ρ') = artinLSeries ρ · artinLSeries ρ' (additivity);
@@ -685,7 +685,7 @@ The formalism and irreducible zeta factorization are Neukirch VII §10, (10.4)�
 `TauCeti.character_eq_sum_nsmul_irreducibleCharacter`, `indTrivialIso`, `ratDirichletEquiv`; Mathlib
 `NumberField.dedekindZeta`, `LSeries`; [class field theory](../ClassFieldTheory/README.md)
 Layers 11, 13 (`globalArtinMap`, `globalArtinMap_local`, `kroneckerWeber`); [L-functions](../LFunctions/README.md)
-Layer 5 (`heckeLFunctionC`, *Primitive versus presented*); AdelicAlgebraicGroups AA.2.4,
+Layer 5 (`heckeLFunctionC`, *Primitive versus presented*); AdelicAlgebraicGroups §2.4,
 artin-local-factors; Layers 3.1–3.2.
 
 **Checks.**
@@ -728,7 +728,7 @@ Layer 4 (`relDiscr`, the discriminant tower); Layers 1.5, 2.3, 3.1.
 ### 3.6 The comparison with adelic convergence factors
 
 For a continuous finite-image complex representation, prove that §3.1's polynomial
-adapter gives exactly the factor of AdelicAlgebraicGroups AA.2.4, artin-local-factors.
+adapter gives exactly the factor of AdelicAlgebraicGroups §2.4, artin-local-factors.
 Identify its primitive and imprimitive Hecke presentations including each Euler correction;
 then identify the meromorphic assemblies by equality on Re(s)>1. The comparison is from
 the earlier Artin-factor development into this carrier.
@@ -743,7 +743,7 @@ the earlier Artin-factor development into this carrier.
 The normalization being compared is Neukirch VII §10, (10.1) and (10.4); the primitive
 versus presented correction is also explained in Martinet 1977, Ch. I §2, pp. 3–4.
 
-*Needs:* AdelicAlgebraicGroups AA.2.4, artin-local-factors and convergence-factors;
+*Needs:* AdelicAlgebraicGroups §2.4, artin-local-factors and convergence-factors;
 LFunctions Layer 5, primitive versus presented characters; Layers 3.1–3.4.
 
 ### Examples
@@ -752,7 +752,7 @@ For the conductor-23 S₃ representation, P₂=1+X+X² and P₂₃=1−X.
 
 ### Dependencies
 
-Layers 1–2; AdelicAlgebraicGroups AA.2.4; the conductor and local-global comparison contracts in §§3.1–3.6.
+Layers 1–2; AdelicAlgebraicGroups §2.4; the conductor and local-global comparison contracts in §§3.1–3.6.
 
 ## Layer 4: continuation, the functional equation and the root number
 
@@ -1074,7 +1074,7 @@ Basic API:
 - In characteristic 2 the coefficient map sends both elements of ℤ/2 to 1, so the
   local invariant is 0 and the correction factor is 1.
 
-*Needs:* Layer 2.4; GeneralizedCohomology G5, item 4; OrthogonalSpinGroups Layer 1A–1E; ProfiniteCohomology Layers 2–3 and 6, explicit H², comparison and inflation; ClassFieldTheory Layer 5, local invariant.
+*Needs:* Layer 2.4; GeneralizedCohomology G5.4; OrthogonalSpinGroups Layer 1A–1E; ProfiniteCohomology Layers 2–3 and 6, explicit H², comparison and inflation; ClassFieldTheory Layer 5, local invariant.
 
 ### 6.4 The root number of a `p`-adic field
 
@@ -2010,7 +2010,7 @@ The layer numbering is a dependency order. The useful extra information:
 
 - **Layer 1** comes first and is arithmetic-free; 1.1–1.4 are independent of 1.5–1.6.
 - **Layer 2** needs Layer 1; 2.3 imports conductor theory, while 2.4 constructs higher-rank
-  constants from ArithmeticGaloisRepresentations §2.7, AdelicAlgebraicGroups AA.2.4 and
+  constants from ArithmeticGaloisRepresentations §2.7, AdelicAlgebraicGroups §2.4 and
   LFunctions Layers 3 and 5; equal-characteristic constants come from AutomorphicLFunctionsAndLocalFactors AL.3.10.3. Its transfer route is independent of Layer 6.
 - **Layer 3** needs Layers 1 and 2; 3.3 is independent of 3.1–3.2; 3.4 needs 3.1–3.2 and the
   class field theory and L-functions roadmaps' Layer 5 only for the one-dimensional comparison;
@@ -2041,7 +2041,7 @@ The layer numbering is a dependency order. The useful extra information:
   independence of the Frobenius lift, the local Euler factor, its behaviour under direct sums,
   unramified twists, induction and inflation, and the comparison with the arithmetic Frobenius
   characteristic polynomial at an unramified `ρ`.
-- **Global local data** (Layer 3): adapters to AdelicAlgebraicGroups AA.2.4 for the local polynomial `P_v(ρ, X)` of a global `ρ` at a finite
+- **Global local data** (Layer 3): adapters to AdelicAlgebraicGroups §2.4 for the local polynomial `P_v(ρ, X)` of a global `ρ` at a finite
   place `v` through the decomposition group of a prime above `v` in the Artin field, the ramified
   set and the ramified primes of the Artin field, Frobenius characteristic polynomials at
   unramified places, the local polynomial at a real place (the `±1`-eigenspace dimensions of
@@ -2162,7 +2162,7 @@ The layer numbering is a dependency order. The useful extra information:
   near `Re s = 1` of the incomplete Artin L-function) and §2.39 (Aramata–Brauer). The predicates
   `ArtinHolomorphy` and ArtinConjecture of its §2.41 are the same propositions as Layer 8.1
   here, read on the unique meromorphic continuation; Layer 8.1 records the agreement.
-- From the [adelic algebraic groups roadmap](../AdelicAlgebraicGroups/README.md) AA.2.4,
+- From the [adelic algebraic groups roadmap](../AdelicAlgebraicGroups/README.md) AdelicAlgebraicGroups §2.4,
   *artin-local-factors*: inertia-fixed arithmetic-Frobenius factors, choice independence,
   direct sums, induction including ramified places, and Artin–Hecke comparison with the
   finite correction for imprimitive ray-class presentations. Its *convergence-factors*

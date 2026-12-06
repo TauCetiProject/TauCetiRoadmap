@@ -299,7 +299,7 @@ Theorem 34, p. 37: order invertible implies étale.)
 (finite étale Galois categories and geometric fibre functors); Mathlib
 `AlgebraicGeometry.AffineScheme.equivCommRingCat`; Mathlib `CommAlgCat.FiniteEtale`; Mathlib
 `CategoryTheory.PreGaloisCategory.functorToContAction`; Tau Ceti
-`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`; TauCetiRoadmap.ModularCurves Layers 0D
+`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`; TauCetiRoadmap.ModularCurves Layers 0.4
 (the field dictionary and transport of group objects) and `0E` (descent of the twisted form).
 
 **Checks.**
@@ -435,7 +435,7 @@ cotangent et déformations II*, LNM `283`, VII.4.2.5); Pilloni 2020, §10.2, pro
 groups; BCGP 2021, §4.5.1 (pp. 99–100), §4.5.6 (p. 101) and the proof of Lemma 4.5.9 (p. 102),
 arXiv:1812.09269v3: the same rigidity used without reference for the Hecke correspondences at `p`.)
 
-*Needs:* TauCetiRoadmap.ModularCurves Layer 0B; SchemeAndStackFoundations §4.1 (thickenings,
+*Needs:* TauCetiRoadmap.ModularCurves Layer 0.2; SchemeAndStackFoundations §4.1 (thickenings,
 formally smooth and formally étale morphisms, the infinitesimal lifting criterion); Tau Ceti
 `TauCeti.multiplicativeTypeCommHopfAlgProperty`.
 
@@ -467,7 +467,7 @@ with kernel `G_1` of rank `p^h`. (Stix 2012, §9.1.1–9.1.3, Lemma 61, Proposit
 pp. 54–55: the statement and proof.)
 
 *Needs:* AbelianSchemesAndArithmeticModuli §A4.5 (`BarsottiTate`); TauCetiRoadmap.ModularCurves
-Layer 0C.
+Layer 0.3.
 
 **Checks.**
 
@@ -515,7 +515,7 @@ The API:
   representation; these are different limits.
 
 *Needs:* AbelianSchemesAndArithmeticModuli §A4.5 (`BarsottiTate`); Tau Ceti
-`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`; TauCetiRoadmap.ModularCurves Layers 0B and `0E`;
+`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`; TauCetiRoadmap.ModularCurves Layers 0.2 and `0E`;
 §R07.1.5.
 
 **Checks.**
@@ -561,7 +561,7 @@ The API:
 *Needs:* §R07.1.6; §R07.1.5; Tau Ceti
 `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDuality`; Tau Ceti
 `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeIso`;
-TauCetiRoadmap.ModularCurves Layer 0B.
+TauCetiRoadmap.ModularCurves Layer 0.2.
 
 **Checks.**
 
@@ -647,7 +647,7 @@ p. 38: the finite-level sequence; Stix 2012, §9.2(5), p. 56: the tower-level st
 §8.1.1, Proposition 40(4), p. 39: the splitting in the opposite order.)
 
 *Needs:* §R07.1.6; §R07.1.5; AbelianSchemesAndArithmeticModuli §A4.5
-(`BarsottiTate.connectedEtale`); TauCetiRoadmap.ModularCurves Layers 0C and `7E`; Mathlib
+(`BarsottiTate.connectedEtale`); TauCetiRoadmap.ModularCurves Layers 0.3 and `7E`; Mathlib
 `HenselianLocalRing`.
 
 **Checks.**
@@ -682,7 +682,7 @@ paragraph after Proposition 4.6.2 and facts (1)–(2), supplies the definition a
 owned by AbelianSchemesAndArithmeticModuli §A4.5a.
 
 *Needs:* AbelianSchemesAndArithmeticModuli §A4.5a (`TruncatedBT` and its basic API);
-TauCetiRoadmap.ModularCurves Layers 0B, 0C and 0.10 (finite locally free groups, quotients and ranks).
+TauCetiRoadmap.ModularCurves Layers 0.2, 0.3 and 0.10 (finite locally free groups, quotients and ranks).
 
 **Checks.**
 
@@ -734,7 +734,7 @@ of Lemma 10.1.1 and footnote `14`, p. 57: the fibrewise criterion, proved for `n
 case asserted and attributed to Fargues.)
 
 *Needs:* AbelianSchemesAndArithmeticModuli §A4.5a (`TruncatedBT`); §R07.1.1;
-DerivedModuleAlgebra §0.4 (the full cotangent complex); TauCetiRoadmap.ModularCurves Layer 0B;
+DerivedModuleAlgebra §0.4 (the full cotangent complex); TauCetiRoadmap.ModularCurves Layer 0.2;
 Tau Ceti `Module.Flat.of_flat_fiber` (fibrewise flatness of finitely presented modules).
 
 **Checks.**
@@ -1362,7 +1362,7 @@ coordinate algebra of `𝒢` it is zero. A generic sub-Hopf algebra instead desc
 a quotient group: its intersection with the integral coordinate algebra constructs
 a quotient Hopf order, rather than the closed subgroup `ℋ` in this target.
 
-*Needs:* TauCetiRoadmap.ModularCurves Layer 0C; Mathlib `IsDiscreteValuationRing`; Tau Ceti
+*Needs:* TauCetiRoadmap.ModularCurves Layer 0.3; Mathlib `IsDiscreteValuationRing`; Tau Ceti
 `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`.
 
 **Checks.**
@@ -1398,7 +1398,7 @@ sequence follows by taking compatible `p`-power lifts in `Q` and recording their
 in `H`. (Tate 1967, §2, pp. 160–165: levels, isogenies and Tate modules; Stix 2012, §9.1,
 pp. 55–56: the sheaf definition and isogenies; ModularCurves Layer 0C: finite quotients.)
 
-*Needs:* §R07.1.5; §R07.1.6; §R07.1.8; §R07.1.20; ModularCurves Layer 0C.
+*Needs:* §R07.1.5; §R07.1.6; §R07.1.8; §R07.1.20; ModularCurves Layer 0.3.
 
 **Checks.**
 
@@ -1427,7 +1427,7 @@ whose kernels are distinct generically but have the same nonzero reduction, as i
 the closure and the shift; pp. 182–183, immediately after that proof: Serre's counterexample.)
 
 *Needs:* §R07.1.20; §R07.1.8; §R07.1.5; §R07.1.9; §R07.1.16; §R07.1.19;
-TauCetiRoadmap.ModularCurves Layers 2B and `7E` (elliptic quotients and torsion towers).
+TauCetiRoadmap.ModularCurves Layers 2.2 and `7E` (elliptic quotients and torsion towers).
 
 **Checks.**
 
@@ -1509,7 +1509,7 @@ vanishes, since the ring of `𝒢` embeds in that of `𝒢_K` (flatness). (Oort�
 flatness of closures on which the
 correspondence rests.)
 
-*Needs:* §R07.1.20; TauCetiRoadmap.ModularCurves Layers 0B and `0D`; Tau Ceti
+*Needs:* §R07.1.20; TauCetiRoadmap.ModularCurves Layers 0.2 and `0D`; Tau Ceti
 `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`.
 
 **Checks.**
@@ -1772,7 +1772,7 @@ coordinate form of the ring map to group endomorphisms, with its contravariant
 direction fixed by relative `Spec`.
 
 *Needs:* Tau Ceti `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`; TauCetiRoadmap.ModularCurves
-Layer 0B.
+Layer 0.2.
 
 **Checks.**
 
@@ -1806,7 +1806,7 @@ isomorphic because `u_{i+1}` can be solved from `u_i^{q−1} =` (unit) by hensel
 §1.4, Théorème 1.4.1, p. 255: the classification; Raynaud 1974, §1.5, Corollaires 1.5.1–1.5.2, pp.
 257–258: the local and strictly henselian forms.)
 
-*Needs:* §R07.1.27; TauCetiRoadmap.ModularCurves Layer 0E.
+*Needs:* §R07.1.27; TauCetiRoadmap.ModularCurves Layer 0.5.
 
 Over a mixed-characteristic DVR with `v(p)=e`, package the local equations as
 `FVectorScheme.normalForm`, recording the cyclic eigenlines, `γ_iδ_i=w`,
@@ -2101,7 +2101,7 @@ Oort–Tate 1970, §3, Lemma 4, p. 17: part `(i)`; Oort–Tate 1970, Introductio
 
 *Needs:* §R07.1.34; §R07.1.23; TauCetiRoadmap.ClassFieldTheory Layers 7 and `11` (the local and
 global Artin maps);
-TauCetiRoadmap.ModularCurves Layer 0E.
+TauCetiRoadmap.ModularCurves Layer 0.5.
 
 **Checks.**
 
@@ -2157,7 +2157,7 @@ closure of its generic fibre (§R07.1.20), so `K = M^⊥` and `J^D/M^⊥ ≅ M^D
 the reader). (Pilloni 2020, §14.3, Lemma 14.3.2, p. 94: `J^D/M^⊥ = M^D` for schematic closures over
 `O_K`.)
 
-*Needs:* §R07.1.20; §R07.1.24; TauCetiRoadmap.ModularCurves Layer 0B.
+*Needs:* §R07.1.20; §R07.1.24; TauCetiRoadmap.ModularCurves Layer 0.2.
 
 **Checks.**
 
@@ -2288,7 +2288,7 @@ finite projective modules, finite locally free group schemes and `p`-divisible g
 `p`-completely faithfully flat maps; Stacks Project, Tag 0D4B: finite projective modules over a
 `p`-complete ring as compatible systems modulo `p^n`.)
 
-*Needs:* §R07.1.6; TauCetiRoadmap.ModularCurves Layer 0E; Mathlib `Module.Projective`.
+*Needs:* §R07.1.6; TauCetiRoadmap.ModularCurves Layer 0.5; Mathlib `Module.Projective`.
 
 **Checks.**
 
@@ -2365,7 +2365,7 @@ with schematic closures. Sources: Mazur 1977, I §1(a)–(c), (f), pp.43–47,
 including Proposition 1.3; §R07.1.20 supplies the finite-flat closure over `U`.
 
 *Needs:* §§R07.1.2, R07.1.20, R07.1.24, R07.1.34–R07.1.35, R07.1.38;
-ModularCurves Layers 0C–0E; SchemeAndStackFoundations §1.2 (quasi-finite descent).
+ModularCurves Layers 0.3–0.5; SchemeAndStackFoundations §1.2 (quasi-finite descent).
 
 **Checks.**
 
@@ -2391,7 +2391,7 @@ at characteristic `ℓ` can be larger. The length depends on the generic module,
 `δ` on the marked fibre at `P`, and `α` on the integral model at `ℓ`.
 Source: Mazur 1977, I §1(f)–(g), pp.47–49.
 
-*Needs:* §R07.G1; §§R07.1.2, R07.1.9; ModularCurves Layer 7E (finite-level
+*Needs:* §R07.G1; §§R07.1.2, R07.1.9; ModularCurves Layer 7.1 (finite-level
 connected–étale sequences).
 
 **Checks.**
@@ -2633,7 +2633,7 @@ its local generic connected subgroup is the restriction of the global subgroup
 Sources: Mazur 1977, II §17, amalgam definition and Lemma 17.3, pp.130–131;
 ModularCurves Layers 0C and 0.10 supply the finite-flat quotient used in this construction.
 
-*Needs:* §§R07.G1, R07.G7; §§R07.1.9, R07.1.20; ModularCurves Layers 0B–0C and 0.10.
+*Needs:* §§R07.G1, R07.G7; §§R07.1.9, R07.1.20; ModularCurves Layers 0.2–0.3 and 0.10.
 
 **Checks.**
 
@@ -7460,7 +7460,7 @@ peu-ramifiée equivalence, including the dyadic maximal-model argument, agreemen
 API at odd primes, and the local-weight application.
 
 *Needs:* ArithmeticGaloisRepresentations §1.4; §R07.1.24a; §R07.1.30; §R07.5.6;
-TauCetiRoadmap.ModularCurves Layer 0E (effective descent).
+TauCetiRoadmap.ModularCurves Layer 0.5 (effective descent).
 
 **Checks.**
 
@@ -7499,7 +7499,7 @@ prolongs over a finite étale `R` by §R07.5.6a's `k`-linear Kummer construction
 §2.8, Proposition 4, p. 189: Proposition 4 (`k = 2` iff `det|_I = χ` and finite at `p`); Serre 1987, §2.8,
 proof of Proposition 4, p. 190: the 'if' direction and its two cases.)
 
-*Needs:* §R07.1.26; §R07.5.6a; §R07.1.32; §R07.1.30; TauCetiRoadmap.ModularCurves Layer 0E.
+*Needs:* §R07.1.26; §R07.5.6a; §R07.1.32; §R07.1.30; TauCetiRoadmap.ModularCurves Layer 0.5.
 
 **Checks.**
 
@@ -8197,7 +8197,7 @@ thickening, citing Illusie VII.4.2.5–4.2.6; Scholze 2015, Corollary III.2.2 an
 the deformation theory of rings.)
 
 *Needs:* DerivedModuleAlgebra §0.4 (the full cotangent complex); DerivedModuleAlgebra §0.8
-(the transitivity triangle); TauCetiRoadmap.ModularCurves Layer 0B.
+(the transitivity triangle); TauCetiRoadmap.ModularCurves Layer 0.2.
 
 **Checks.**
 
@@ -8383,7 +8383,7 @@ named form. Sources: Stix 2012, Theorem 33, p.35; Raynaud 1974,
 Corollaires 2.2.3 and 3.3.6, pp.261, 268; Serre 1987, §2.8, pp.189–190.
 
 *Needs:* §R07.1.24; §R07.1.24a; §R07.1.30; §R07.1.31; §R07.1.32;
-§R07.1.38; §R07.1.2; §R07.5.6a; TauCetiRoadmap.ModularCurves Layer 0E.
+§R07.1.38; §R07.1.2; §R07.5.6a; TauCetiRoadmap.ModularCurves Layer 0.5.
 
 **Checks.**
 

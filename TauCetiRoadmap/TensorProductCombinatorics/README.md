@@ -363,7 +363,7 @@ nonzero columns are allowed. Without unimodularity, [2] has the parity count
 on the positive ray; do not replace the theorem by an unconditional ordinary
 polynomial statement for every integer matrix. *Needs:* §1.3; Mathlib
 `Matrix.IsTotallyUnimodular`; Tau Ceti `TauCeti.IsConvexPolyhedron`;
-GroebnerGeometry G2.
+GroebnerGeometry Layer 2.
 
 - A pointed column cone has an integral covector positive on every column.
 - Under a positive height every fibre is finite and every real fibre compact.

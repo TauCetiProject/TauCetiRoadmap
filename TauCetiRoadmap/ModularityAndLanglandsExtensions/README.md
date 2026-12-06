@@ -622,7 +622,7 @@ Fix `N>1`,`M=ℚ(ζ_N)`↪coefficients, and smooth `T₀=ℙ¹∖(µ_N∪{∞})`
 
 ([Qian], §3, Lemmas 3.1–3.10, pp.10–21; [Qian, ordinarity], §1, pp.1–2; [Qian's thesis], Lemma 3.0.11, pp.53–55.)
 
-*Needs:* EtaleCohomologyFoundations §§F.2.1–F.2.2, F.4 and F.10, proper smooth base change and trace formula; PH, proper smooth de Rham comparison; representation-theoretic finite-group projectors over coefficients in which `|H₀|` is invertible.
+*Needs:* EtaleCohomologyFoundations §§F.2.1–F.2.2, F.4.0–F.4.6 and F.10.1–F.10.5, proper smooth base change and trace formula; PH, proper smooth de Rham comparison; representation-theoretic finite-group projectors over coefficients in which `|H₀|` is invertible.
 
 ### 2.10 Equivariant semistable models and the log-monodromy comparison
 
@@ -867,7 +867,7 @@ The frame cocycle lies in GL₂ with cyclotomic determinant; after choosing a fi
 - Full level is not cyclic level: at q=7, the full-level index and number of cusps are 168 and 24, so the genus is 1+168/12−24/2=3; X₀(7) has genus 0. At q=3,5 the paired E[q]-twists have genus 0 and the identity point, but the full-level and cyclic-level moduli problems still differ.
 - Over a splitting field at q=7, changing a frame by diag(2,1) sends its pairing value ζ₇ to ζ₇² and is not symplectic; diag(2,4) preserves it because 2·4=1 in 𝔽₇. At q=2 the automorphism [−1] fixes every level point, so the fine q≥3 interface cannot be extended to q=2.
 
-*Needs:* C-MODULI: EllipticCurveModularityImaginaryQuadratic §0.2 and ModularCurvesPartII §§5.13–5.14; ModularCurves §§0E, 5B–5C and Layer 10; ModularCurvesPartII §§4.10 and 6.4–6.5 for fixed-pairing connectedness and comparison; ModularForms Layer 10B for the full-level genus calculation; PMCS §§2.8–2.10 and 2.23 for point selection and local Galois conditions.
+*Needs:* C-MODULI: EllipticCurveModularityImaginaryQuadratic §0.2 and ModularCurvesPartII §§5.13–5.14; ModularCurves §§0.5, 5.2–5.3 and Layer 10; ModularCurvesPartII §§4.10 and 6.4–6.5 for fixed-pairing connectedness and comparison; ModularForms Layer 10B for the full-level genus calculation; PMCS §§2.8–2.10 and 2.23 for point selection and local Galois conditions.
 
 ### 2.24 The p–r switch for symmetric powers over CM fields (BCGNT Proposition 6.2.3)
 
