@@ -872,39 +872,54 @@ def assess(root: pathlib.Path, tree: GoalTree, exceptions: frozenset, extra: pat
 LINE_NO = re.compile(r"(README\.md):\d+")
 
 
-def unresolved_holds(goals: list[GoalFile]) -> set[tuple[str, str, str]]:
-    """(goal, item, reason) of each item a reference that resolves to nothing holds."""
-    return {(g.stem, g.closure.slug[u], r) for g in goals for u, rs in g.closure.holds.items() for r in rs
-            if r.startswith("unresolved reference")}
+UNRESOLVED = "unresolved reference "
+
+
+def unresolved_holds(goals: list[GoalFile]) -> set[tuple[str, str, str, str]]:
+    """(goal, item, reason, its README's directory) of each item a reference that resolves to nothing holds."""
+    return {(g.stem, g.closure.slug[u], r, u.roadmap.rel) for g in goals for u, rs in g.closure.holds.items()
+            for r in rs if r.startswith(UNRESOLVED)}
+
+
+def unresolved_in(tree: GoalTree, rel: str) -> set[str]:
+    """The references of the README at `rel` that resolve to nothing, as a `held:` clause names them."""
+    rm = tree.by_rel.get(rel)
+    if rm is None or rm.completed:
+        return set()
+    return {gu.held_reason(r.what.replace(" (*Needs:*)", "").replace(" (Dependencies)", ""))
+            for r in tree.refs(rm) if r.target is None and isinstance(r.why, tuple)}
 
 
 def validate(base: str | None) -> int:
     """`--validate [BASE]`: whether the goals are valid at this checkout, whatever the generated files say.
     Every problem the check reports, a stale generated file aside, is listed; with BASE, a commit of the
     local repository, only a problem the goals do not have at BASE, or an item that a reference resolving to
-    nothing holds here and not there, fails it. A place's line number is not compared, so an edit that moves
-    a problem down its README does not make it new."""
-    def assessment(root: pathlib.Path, strict: bool) -> tuple[list[str], set]:
+    nothing holds, where that README at BASE has the same reference resolving to something or not at all,
+    fails it. A place's line number is not compared, so an edit that moves a problem down its README does
+    not make it new; an item a new goal brings in, held for a reference BASE already could not resolve, is
+    not newly held."""
+    def assessment(root: pathlib.Path, strict: bool) -> tuple[list[str], set, GoalTree | None]:
         try:
             tree = GoalTree(root, strict)
             goals, problems, _w, _o = assess(root, tree, load_exceptions(root))
         except GoalError as e:
-            return [str(e)], set()
-        return problems, unresolved_holds(goals)
+            return [str(e)], set(), None
+        return problems, unresolved_holds(goals), tree
 
-    problems, held = assessment(ROOT, True)
-    before, held_before = set(), set()
+    problems, held, _tree = assessment(ROOT, True)
+    before, newly_held = set(), []
     if base is not None:
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 checkout_at(ROOT, base, pathlib.Path(tmp), lists=True)
-                was, held_before = assessment(pathlib.Path(tmp), False)
+                was, _held, old = assessment(pathlib.Path(tmp), False)
+                known = {rel: unresolved_in(old, rel) if old else set() for rel in {h[3] for h in held}}
         except GoalError as e:
             print(f"error: {e}", file=sys.stderr)
             return 1
         before = {LINE_NO.sub(r"\1", p) for p in was}
+        newly_held = sorted(h[:3] for h in held if h[2][len(UNRESOLVED):] not in known[h[3]])
     new = [p for p in problems if LINE_NO.sub(r"\1", p) not in before]
-    newly_held = sorted(held - held_before) if base is not None else []
     against = f" (new: not so at {base})" if base is not None else ""
     if problems:
         print(f"What the goals check finds{against}:")
