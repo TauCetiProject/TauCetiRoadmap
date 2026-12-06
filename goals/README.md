@@ -200,7 +200,9 @@ which prints the items file to standard output and writes nothing.
 `python3 .github/scripts/gen_goals.py` (the check) fails when a goal does not resolve, a cycle among
 its items is not set aside, an exception is not a stated dependency, two lists record different
 state for a section, a worker key names two sections, an assignable goal is refused (below), or a
-generated file differs from what the READMEs give.
+generated file differs from what the READMEs give: with exit status 1 when a generated file differs,
+and 3 when the files are as generated and only a goal's problem remains. `--fix` exits 3 when it wrote
+every file and a goal has a problem, and 1 when it could not write them.
 
 ## Pull requests that change a roadmap
 
@@ -223,8 +225,11 @@ Until then an items file on `main` describes the READMEs as they were.
 
 The branch `lists` has them current. After every push to `main`, `publish-lists.yml` commits there
 `main`'s tree with the items files and the umbrellas' target lists regenerated, and a file
-`.lists-source` holding the commit of `main` the tree was made from. A reader of that branch has
-READMEs and lists of one commit; a worker reads it when `TAUCETI_ROADMAP_LISTS_REF=lists` is set.
+`.lists-source` holding the commit of `main` the tree was made from. It publishes only a tree whose
+lists both generators wrote in full and whose checks pass, a goal with a problem written without its
+target-list marker; a run that cannot fails, visibly, and the branch keeps the lists of an earlier
+commit with that commit's READMEs. A reader of that branch has READMEs and lists of one commit; a
+worker reads it when `TAUCETI_ROADMAP_LISTS_REF=lists` is set.
 The branch is not a descendant of `main` and nothing is merged from it.
 
 ## Working from a goal

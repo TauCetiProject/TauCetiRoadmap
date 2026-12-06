@@ -9,7 +9,8 @@ name: Publish lists
 # After every push to `main` this workflow commits there `main`'s tree with the lists regenerated
 # and a file `.lists-source` holding the commit of `main` it was made from, so whoever reads the
 # branch reads READMEs and lists of one commit and can tell which. The copies on `main` stay, and
-# sync-main.yml keeps them as before.
+# sync-main.yml keeps them as before. A run that cannot regenerate or check the lists fails and
+# publishes nothing, so `.lists-source` always names the commit the lists were made from.
 #
 # The branch is written with the workflow's own token, which starts no other workflow. It must be
 # outside any ruleset that restricts creating or updating branches. Nothing is merged from it.
@@ -40,29 +41,10 @@ jobs:
           ref: main
           persist-credentials: false
 
-      # As in sync-main.yml: umbrella files that fail their own check are not published, so the
-      # branch then carries the umbrellas `main` has.
-      - name: Regenerate the umbrellas
-        id: umbrellas
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          python3 .github/scripts/gen_umbrella.py --fix
-          python3 .github/scripts/gen_umbrella.py
-
-      - name: Regenerate the goals
-        env:
-          UMBRELLAS: ${{ steps.umbrellas.outcome }}
-        run: |
-          set -euo pipefail
-          python3 .github/scripts/gen_goals.py --fix || echo "::warning::gen_goals.py reports a problem; see its output"
-          if [ "$UMBRELLAS" != success ]; then
-            echo "::warning::the umbrellas did not regenerate; publishing the umbrellas of main"
-            git checkout -q HEAD -- umbrellas
-            git clean -qfd -- umbrellas
-          fi
-
-      - name: Publish
+      # Regenerates both kinds of list, checks the final tree and publishes it (publish_lists.sh). If a
+      # generator fails, or the tree fails a check, the job fails and `lists` keeps its tip: the branch
+      # holds one commit's READMEs and lists, or an older commit's, never a mixture.
+      - name: Regenerate and publish
         env:
           GH_TOKEN: ${{ github.token }}
           GIT_AUTHOR_NAME: github-actions[bot]

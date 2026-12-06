@@ -144,7 +144,11 @@ conventions changes all of that roadmap's.
   a stated dependency, two lists record different state for a section, a
   worker key names two sections, an assignable goal is refused, or an items
   file, `goals/DIAGNOSTICS.md` or the state an umbrella's target list carries from the goals is stale;
-  `--fix` writes them; `--stats` prints counts; `--graph FILE` writes the
+  it exits 1 when a file is stale or cannot be generated and 3 when every file
+  is as generated and a goal has a problem;
+  `--fix` writes them, and exits 3 when it wrote every file and found a
+  problem (an assignable goal's list is then written without its marker) and 1
+  when it could not write them all; `--stats` prints counts; `--graph FILE` writes the
   stated graph of every roadmap as JSON (units, edges with their places,
   holds, edges set aside, the cycles left, unresolved references);
   `--changed BASE` lists, for the roadmaps whose files differ from the commit
@@ -507,7 +511,9 @@ makes the queue rebuild every candidate, and roadmaps merge many times a day,
 so the umbrellas on `main` may lag the roadmaps by a day or more. The
 [`publish-lists`](../workflows/publish-lists.yml) workflow keeps them current on the branch `lists`:
 after every push to `main` it commits there `main`'s tree with the umbrellas and the goals' items
-files regenerated (`publish_lists.sh`), and a file `.lists-source` naming the commit of `main`. The
+files regenerated (`publish_lists.sh`), and a file `.lists-source` naming the commit of `main`, once
+both generators have written every file and both checks pass on the result (`gen_goals.py` exiting 3
+is a warning); otherwise the run fails and `lists` keeps its tip. The
 [`umbrellas`](../workflows/umbrellas.yml) workflow checks pull requests that touch
 `umbrellas/` or the generator, at the pull request's head commit: it runs
 `test_gen_umbrella.py`, which runs the generator on throwaway trees, and then the

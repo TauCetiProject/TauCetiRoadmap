@@ -57,9 +57,10 @@ an item's area heading and slug, must name one section in all the lists: `Fam.A1
 one goal and `Aα1` in another; and a section must have one key in all of them, so an active roadmap's
 slugs start with its directory's name, as an umbrella's do, even when its `metadata.toml` sets an id.
 
-    python3 .github/scripts/gen_goals.py           # check: exit 1 on a problem (`main`) or a stale
-                                                   # generated file
-    python3 .github/scripts/gen_goals.py --fix     # write the items files
+    python3 .github/scripts/gen_goals.py           # check: exit 1 on a stale generated file, 3 on a
+                                                   # problem (`main`) alone
+    python3 .github/scripts/gen_goals.py --fix     # write the items files: exit 3 when it wrote them
+                                                   # all and found a problem, 1 when it could not
     python3 .github/scripts/gen_goals.py --stats   # counts and problems; writes nothing
     python3 .github/scripts/gen_goals.py --graph FILE   # the stated graph of every roadmap, as JSON
     python3 .github/scripts/gen_goals.py --changed BASE # sections changed since the commit BASE
@@ -869,6 +870,10 @@ def assess(root: pathlib.Path, tree: GoalTree, exceptions: frozenset, extra: pat
     return goals, problems, withdrawn, own_targets
 
 
+# the exit status of the check and `--fix` when every generated file is as the READMEs give it and the
+# goals have problems: a goal with one carries no target-list marker, so nothing is assigned from it
+PROBLEMS_ONLY = 3
+
 LINE_NO = re.compile(r"(README\.md):\d+")
 
 
@@ -994,11 +999,13 @@ def main(argv: list[str]) -> int:
             + " is no longer an item; what the file recorded for it is dropped"
             for g in goals for slug, mark, kept in g.closure.vanished]
     outputs = withdrawn
+    unwritten = False
     for g in goals:
         try:
             outputs.append((g.items_path, g.text()))
         except GoalError as e:
             problems.append(f"{GOAL_DIR}/{g.path.name}: {e}")
+            unwritten = True
     outputs.append((ROOT / GOAL_DIR / DIAGNOSTICS, diagnostics_text(tree, goals)))
     # an umbrella's target list is written here only for the state the goals project into it
     outputs += [(g.path.with_name(g.targets_name), text) for g, own in own_targets
@@ -1026,7 +1033,7 @@ def main(argv: list[str]) -> int:
             print(line, file=sys.stderr)
         for p in problems:
             print(f"error: {p}", file=sys.stderr)
-        return 1 if problems else 0
+        return 1 if unwritten else PROBLEMS_ONLY if problems else 0
     drift = []
     for path, text in outputs:
         rel = path.relative_to(ROOT).as_posix()
@@ -1047,8 +1054,10 @@ def main(argv: list[str]) -> int:
         for d in drift:
             print(f"  - {d}")
         print(f"\nThey are generated, not edited by hand. Run\n  python3 {SCRIPT} --fix\nto regenerate them.")
-    if problems or drift:
+    if drift or unwritten:
         return 1
+    if problems:
+        return PROBLEMS_ONLY
     print("Goals in sync: " + (", ".join(f"{g.stem} ({len(g.closure.units)} items)" for g in goals) or "none") + ".")
     return 0
 
