@@ -788,6 +788,27 @@ theorem other : True := by
         self.assertEqual(changed("n = n := rfl", "n = n := by rfl"), [])
         self.assertEqual(changed("  open Nat in\n  trivial", "  exact trivial"), [])
         self.assertEqual(changed("variable {m : Nat}", "variable {m : Int}"), [])
+        # the same inside an indented namespace: a context command after a declaration at its indentation is
+        # in scope for the next one, while a tactic block's `open ... in`, indented past its theorem, is not
+        lean = """import Mathlib
+
+namespace Demo
+  theorem seed : True := trivial
+  variable {n : Nat}
+  theorem same : n = n := rfl
+
+  theorem other : True := by
+    open Nat in
+    trivial
+end Demo
+"""
+        path.write_text(lean, encoding="utf-8")
+        first = self.fingerprints(root, "All")
+        self.assertEqual(changed("variable {n : Nat}", "variable {n : Int}"), ["Lean.1.1"])
+        self.assertEqual(changed("n = n := rfl", "n = n := by rfl"), [])
+        self.assertEqual(changed("    open Nat in\n    trivial", "    exact trivial"), [])
+        self.assertEqual(gg.lean_signatures(lean)["Demo.same"][0],
+                         "namespace Demo\n  variable {n : Nat}\n  theorem same : n = n")
 
     def test_umbrella_and_goal_share_fingerprints(self) -> None:
         # an umbrella's target list and a goal's items file give one section one fingerprint, under one rule
