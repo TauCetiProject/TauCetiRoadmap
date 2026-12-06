@@ -390,8 +390,9 @@ the classification of 6D through the quadratic-field square-class identity, not 
 defect tables of 6B; the defect and integral-basis computations of 6B precede the explicit
 symbol tables of 6C. Sublayer 6E compares the two Hasse invariants and needs Layer 5 and 6D. The
 identification of the Hasse invariant with the invariant map of local class field theory needs
-Layer 7B and Class Field Theory's Layer 5, and is stated in 6E but built after Layer 7B; likewise
-the comparison of the symbol with the cohomological pairing in 6C is built after Layer 7C.
+Layer 7B and Class Field Theory's Layer 5, and is stated in 6E but built after Layer 7B. The
+comparison of the symbol with the cohomological pairing, listed as 6C's item 13, is 7C's local
+identification and is built there.
 
 Layer 7A depends on Layer 0 and on 6A; Layer 7B on Layers 5 and 7A and on the semisimple-algebras
 roadmap's Layer 6; Layer 7C on Layers 2 and 7B, and on 6C's definition of the symbol for its
@@ -1661,9 +1662,12 @@ it one.
 
 *Needs:* 6A and 6B; Layer 2's four-fold criterion; Layer 0's descent principle and Layer 3's
 chain-induction lemmas and binary quaternion lemma; Mathlib's `legendreSym` and
-`TauCeti/NumberTheory/LegendreSymbol/SquareClass.lean` for item 9; Layer 7C's cup-norm theorem and
-its identification with Class Field Theory's local symbol, for item 13; TauCetiRoadmap.ClassFieldTheory
+`TauCeti/NumberTheory/LegendreSymbol/SquareClass.lean` for item 9; TauCetiRoadmap.ClassFieldTheory
 Layers 5 and 14 for the local symbol of item 13 and the reciprocity of item 14.
+
+Item 13 is 7C's identification with Class Field Theory's local symbol, which runs through the
+cup-norm theorem; it is recorded here with the symbol, and its Tau Ceti declaration is consumed as it
+stands.
 
 ### 6D. The classification and its corollaries
 
@@ -1841,8 +1845,8 @@ Tau Ceti's `TauCeti/NumberTheory/LocalField/` (`Uniformizer`, `Squares`, `Square
 `TauCeti/FieldTheory/GaloisCohomology/MuTwo/LocalSymbol.lean` and, for the normalized invariant
 `TauCeti.ClassFieldTheory.h2MuEquivZMod` of 6E's second milestone,
 `TauCeti/NumberTheory/ClassFieldTheory/Brauer/RootsOfUnity.lean`; Layers 0 to 5 of this roadmap,
-with 6E's second milestone after Layer 7B and 6C's item 13 after Layer 7C; no other part of Layer 6
-needs Layer 7; TauCetiRoadmap.LocalFieldsRamification Layers 0 to 2;
+with 6E's second milestone after Layer 7B; 6C's item 13 is 7C's local identification, built
+there; no other part of Layer 6 needs Layer 7; TauCetiRoadmap.LocalFieldsRamification Layers 0 to 2;
 TauCetiRoadmap.ClassFieldTheory Layers 5 and 14.
 
 ## Layer 7: the Brauer group in Galois cohomology
