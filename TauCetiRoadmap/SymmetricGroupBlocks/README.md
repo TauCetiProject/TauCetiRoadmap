@@ -327,6 +327,21 @@ Thus `μ = ν`. Since the nonzero cell form quotients exhaust the simples,
 the cell form of `λ` is nonzero exactly for restricted `λ` and then has
 quotient `D_λ`.
 
+Dualizing Murphy’s integral cell module recovers James’s row Specht
+lattice, compatibly with change of coefficients. In the cell module’s
+tableau basis the additive Jucys–Murphy element `X_j` acts triangularly,
+with diagonal entry the content of the box containing `j`. The addable
+boxes of a shape have distinct contents, so over `ℚ` the joint eigenvalues
+recover the tableau one box at a time. This gives the Okounkov–Vershik
+seminormal line for each path in the symmetric-group tower (§2.1).
+Modulo `p`, several tableaux of shape `λ` can share a residue sequence.
+The dimension of its simultaneous generalized eigenspace counts them
+(§2.4), on both the cell module and its dual since inversion fixes each
+`X_j`. The sum over sequences ending in `i` is the `i`-restriction in
+Kleshchev’s modular branching rule
+(SymmetricGroupBranchingAndEquivalences, Layer 0).
+[Okounkov–Vershik on tableau paths](https://arxiv.org/abs/math/0503040)
+
 **Checks.** At `p = 2`, `S^((1,1))` is the trivial module with zero form
 quotient: `D^((1,1)) = 0`, while `D_((1,1)) = D^((2))`. The cell form
 `x_(2)² = 2 x_(2)` vanishes there, and `(2)` is not 2-restricted. At
@@ -637,7 +652,8 @@ The module-theoretic entries are `TauCeti.jordanHolderMultiplicity`,
 For the normalization comparison in §2.1, specialize the additive recursion
 of §1.6 at `q = 1`. The classical polynomial, centre and block
 calculations take place in the group algebra. For §1.5 use the cellular
-basis and cell modules of §1.2 and the cellular simples of §1.4, again at
+basis and cell modules of §1.2, the cellular simples of §1.4 and the
+triangular action of the additive elements on the tableau basis in §1.6, at
 `q = 1`. Apply Graham–Lehrer, Proposition 3.6, to the cell order of §1.2
 to obtain the dominance bound used to identify these simples. The value
 `q = −1` also has `Q = 1` and differs by the sign twist
