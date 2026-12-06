@@ -586,7 +586,8 @@ least `−1`, of any span, by the remark on the centering after Theorem 8.3.1, p
 with `aₙ = n^(1/α) L(n)` as in 1.3; `g(0) > 0` because the support of `ν` is `ℝ` for `α ≥ 1`
 (StandardDistributions 15.4). The constant depends on the norming through `ν`: if
 `E exp(−λZ) = exp(λ^α)` for `Z` of law `ν`, inversion gives `g(0) = 1/(α Γ(1 − 1/α))`
-(`1/(2√π)` at `α = 2`); the norming `σ√n` gives instead `ν = N(0, 1)` and `g(0) = 1/√(2π)`.
+(`1/(2√π)` at `α = 2`); when the steps have finite positive variance `σ²`, the norming `σ√n`
+gives instead `ν = N(0, 1)` and `g(0) = 1/√(2π)`.
 Derivation: by BienaymeGaltonWatsonTrees 3.5 (`natCast_mul_bgwLaw_vertexCount`),
 `n P(|T| = n) = P(Sₙ = −1)` for the walk with steps
 `ξᵢ − 1`; the step law has `HasMaximalSpan (−1) d`, as in the route of BienaymeGaltonWatsonTrees
