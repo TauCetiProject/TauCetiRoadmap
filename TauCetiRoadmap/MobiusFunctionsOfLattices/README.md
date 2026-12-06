@@ -552,7 +552,7 @@ EulerianPosetsAndCdIndex (1.1, 3.1); Mathlib `LowerSet`,
   one (the graded step of the route of 2.1); a locally finite upper semimodular lattice with no
   `ℕ`-valued grading, such as `ℤ`, is outside 2.3.
 - Not treated here: the Möbius algebra [EC1, Thm. 3.9.2] (the crosscut theorem [EC1, Cor. 3.9.4]
-  is proved in atlas-lean, see below);
+  is proved in atlas-lean and in google-deepmind/formal-papers, see below);
   characteristic polynomials and the identity `∑_π μ(0̂, π) x^(#π) = x (x − 1) ⋯ (x − n + 1)`
   for partitions [EC1, (3.38)]; the flag h-vector of the subspace lattice [EC1, Thm. 3.13.3];
   R-labelings of supersolvable and of semimodular lattices [EC1, Examples 3.14.4 and 3.14.5],
@@ -586,8 +586,64 @@ EulerianPosetsAndCdIndex (1.1, 3.1); Mathlib `LowerSet`,
   `CslibFrontier/Foundations/Combinatorics/SetPartition/JoinMatrix.lean`,
   `Cslib.SetPartition.mu_top`: on `Setoid α`, `μ(x, ⊤) = (−1)^(b−1) (b − 1)!` for a partition `x`
   with `b` blocks, which is the case `π = ⊤` of 4.1, by counting maps rather than by Weisner's
-  theorem. None of these has semimodular lattices or Rota's sign theorem, general partition
-  intervals with their closed form, distributive lattices beyond `Finset ι`, or R-labelings.
+  theorem.
+
+  The repository `google-deepmind/formal-papers` (commit `73c76b4ba`, Apache-2.0) proves in its
+  library `PaperLib` the following. `PaperLib/Order/MobiusInversion/ZetaPolynomial.lean`,
+  `IncidenceAlgebra.mu_pi_apply`: `μ(x, y) = ∏_i μ(x i, y i)` for a finite product of locally finite
+  posets, with coefficients in any commutative ring. This is 1.2, proved there at our generality;
+  that repository is not a dependency of Tau Ceti, so the statement remains a target here.
+  `PaperLib/Order/MobiusInversion/RLabeling.lean`,
+  `IncidenceAlgebra.signed_mu_eq_card_fallingChains`: for an R-labeling with values in a linear
+  order of a locally finite poset ranked by `rk`, `(−1)^(rk b − rk a) μ(a, b)` is the number of
+  maximal chains of `[a, b]` with strictly decreasing labels, for every `a ≤ b`. This is 6.2, for
+  every interval rather than `[0̂, 1̂]`, with its own definitions of R-labelings and of chains
+  (finite sets rather than maps from `Fin (n + 1)`); it is proved there up to that translation, and
+  since that repository is not a dependency of Tau Ceti, 6.2 remains a target here.
+  `PaperLib/Combinatorics/OrderPolytope/FlagHVector.lean`,
+  `Order.cast_card_jordanHolderSet_descentSet_eq_flagHCount` with
+  `Order.linearExtensionDescentSetEquivJordanHolderSet`: for a natural labelling of a finite poset,
+  the linear extensions with descent set `S` are counted by `flagHCount`, a flag h-vector of the
+  lattice of lower sets defined through families of lower sets of given sizes. This is 6.3 up to the
+  translation between that definition and our `flagH` of `LowerSet Q`, which is built from chains;
+  6.3 remains a target here for the same reason. In other forms or generality, PaperLib has:
+  `IncidenceAlgebra.mu_orderIso` (`PaperLib/GroupTheory/Subgroup/MobiusIndex.lean`), invariance of
+  `μ` under an order isomorphism of the whole posets, and `IncidenceAlgebra.mu_subtype_Icc`
+  (`PaperLib/Order/MobiusInversion/Inversion.lean`), `μ` computed inside a closed interval, which
+  together give 1.1, not stated there; `isUpperModularLattice_iff_isWeakUpperModularLattice`
+  (`PaperLib/Order/ModularLattice/BirkhoffKuroshOreSemimod/SemimodularGeometricLattice.lean`), the
+  equivalence of 2.1 for lattices of finite dimension (`FiniteDimensionalOrder`), where 2.1 assumes
+  local finiteness, which neither implies nor follows from finite dimension;
+  `Matroid.rota_flatMobius_sign_pos` (`PaperLib/Combinatorics/MatroidHodge/WhitneyPolynomial.lean`),
+  Rota's sign theorem in the strict form `0 < (−1)^(r(F) − r(G)) μ(G, F)` for the lattice of flats
+  of a finite matroid, a finite geometric lattice, where 2.3 treats graded upper semimodular locally
+  finite lattices, in which `μ` can vanish; `IncidenceAlgebra.mu_submodule_of_le`
+  (`PaperLib/LinearAlgebra/FiniteDimensional/SubspaceMobius.lean`),
+  `μ(U, W) = (−1)^m q^(m choose 2)` in the subspace lattice of a finite-dimensional space over a
+  finite division ring, where 3.1 computes `μ` inside the interval, over a field, with `V`
+  arbitrary; in the same file `IncidenceAlgebra.mu_bot_eq_zero_of_sSup_atoms_ne`, `μ(⊥, x) = 0` in a
+  locally finite complete lattice when `x` is not the supremum of the atoms below it;
+  `IncidenceAlgebra.mu_finpartition_int` (`PaperLib/Order/Partition/Mobius.lean`), the closed form
+  of 4.1, `μ(P, Q) = (−1)^(#P − #Q) ∏_{B ∈ Q} (k_B − 1)!`, `k_B` the number of blocks of `P` in `B`,
+  on `Finpartition s` for a finite set `s`, where 4.1 is stated on `Setoid α`; the crosscut theorem
+  (`IncidenceAlgebra.mu_bot_top_eq_sum_powerset_of_isLowerCrossCut` and its upper form) and
+  `IncidenceAlgebra.mu_bot_top_eq_zero_of_sup_atomFinset_lt_top`
+  (`PaperLib/Combinatorics/Enumerative/CrossCut.lean`), `μ(⊥, ⊤) = 0` in a bounded locally finite
+  lattice when the join of the atoms is below `⊤`, the case `[s, t] = [⊥, ⊤]` of 5.1; and
+  `IncidenceAlgebra.mu_distribLattice_apply`
+  (`PaperLib/Order/MobiusInversion/CrapoComplement.lean`), at the generality of 5.2: in a locally
+  finite distributive lattice `μ(u, v)` is `(−1)^k`, `k` the number of atoms of `[u, v]`, when
+  `u ≤ v` and `[u, v]` is relatively complemented, and `0` otherwise, where 5.2 has the condition
+  that `v` is the join of the atoms of `[u, v]`, whose equivalence with relative complementation is
+  not proved there. The repository `google-deepmind/formal-papers-2024` (commit `6af5c4815`,
+  Apache-2.0), in `arxiv/2406.18932/Papers/arxiv_2406_18932/`, proves `abIndex_eq_sum_statMon_empty`
+  (`ExtendedAbExpansion.lean`): for an R-labeling of a finite bounded graded poset the ab-index is
+  the sum over maximal chains of the monomials recording their descents, from which 6.1, the count
+  for each `S`, follows by comparing coefficients, a step not taken there; and
+  `neg_one_pow_mul_posetMu_eq_card_isStrictlyDec` (`StanleyMobius.lean`), the statement of 6.2 for
+  every interval of a finite graded poset, with its own Möbius function `posetMu`. None of these
+  repositories states the coatom recurrence 2.2, Rota's sign theorem beyond lattices of flats of
+  matroids, or 6.1 as a count for each `S`.
 
 ## Exact supplier contracts
 
