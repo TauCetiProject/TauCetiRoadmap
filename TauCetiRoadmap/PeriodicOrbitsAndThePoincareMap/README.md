@@ -713,16 +713,22 @@ differentiability of the Poincaré map.
 
 Prior formalization. Immler and Traut formalized the variational equation and the
 differentiability of the Poincaré map in Isabelle/HOL (References). In Lean, the public
-repository lonaparte/powerlib-personal, read at commit `9821952`, proves without `sorry`, for a
+repository lonaparte/powerlib-personal, read at commit `6d95383`, proves without `sorry`, for a
 `C¹` field on `Fin n → ℝ` with the sup norm (globally Lipschitz, or cut off near the orbit in its
 `_local` versions) and the section through `x_*(0)` orthogonal to the velocity: the return time
 and the Poincaré map with derivative the monodromy deflated along the velocity, and Brauer's
 identity `χ_{DΠ}(X) (X − 1) = X χ_M(X)` (`theorem/Periodic/PoincareSection.lean`,
-`powerlib.Periodic.PoincareSection.exists_poincareMap`); the Andronov–Witt theorem with an
-asymptotic phase and an exponential rate, and orbital instability from a multiplier of modulus
-greater than `1` (`theorem/Periodic/AndronovWitt.lean`,
-`powerlib.Periodic.AndronovWitt.andronov_witt_of_multipliers`, `andronov_witt_local`,
-`orbit_unstable`); that stability, respectively local asymptotic stability, of the Poincaré map
+`powerlib.Periodic.PoincareSection.exists_poincareMap`); the Andronov–Witt theorem
+(`theorem/Periodic/AndronovWitt.lean`,
+`powerlib.Periodic.AndronovWitt.andronov_witt_of_multipliers`): for `f` of class `C¹` and
+globally Lipschitz and a `T`-periodic solution `x_*` with `f (x_*(0)) ≠ 0`, if `1` is a simple
+root of the characteristic polynomial of the monodromy and every other complex eigenvalue has
+modulus less than `1`, then solutions starting near the orbit approach it at an exponential rate,
+with an asymptotic phase; `andronov_witt_local` drops the Lipschitz condition and adds that these
+solutions exist for all positive times. Its multiplier hypothesis is that of 3.4 and its
+conclusion is a quantitative form of asymptotic orbital stability, for a field on all of
+`Fin n → ℝ`; 3.4 states the qualitative conclusion for a `C¹` field on a manifold. The same file
+proves orbital instability from a multiplier of modulus greater than `1` (`orbit_unstable`); that stability, respectively local asymptotic stability, of the Poincaré map
 gives orbital stability, respectively attraction of nearby solutions
 (`theorem/Periodic/AndronovWittCritical.lean`,
 `powerlib.Periodic.AndronovWittCritical.orbit_stable_of_poincareMap`,
@@ -731,6 +737,28 @@ gives orbital stability, respectively attraction of nearby solutions
 about solutions on `ℝⁿ` with one choice of section; the statements here are on a manifold, for
 every transverse section given as a level set, with orbital stability in the neighbourhood filter
 of the orbit, both directions of the equivalence with the Poincaré map, and no asymptotic phase.
+The Apache-2.0 repository FormalCommons/symplectic-geometry, read at commit `ef40bb2`, proves
+without `sorry`, in `SymplecticGeometry/Geometry/Manifold/VectorField/Pullback.lean`, for an open
+subset `U` of a manifold `M` and a vector field `V` on `M`: a curve in `U` is an integral curve of
+the restriction of `V` to `U` exactly when, read in `M`, it is an integral curve of `V`
+(`VectorField.isMIntegralCurveOn_mpullback_subtypeVal_iff`, with the version for a field on `U`
+extended by zero, `VectorField.isMIntegralCurveOn_subtypeVal_comp_extendSectionByZero_iff`); and
+the restriction of a field that is `C^m` on `U` is a `C^m` field on `U`
+(`VectorField.contMDiff_mpullback_subtypeVal`). With `M = E` the first reduces
+`isMIntegralCurveOn_fieldOn_iff` (2.1) to the comparison, in the model space, of integral curves
+with solutions of `x′ = f(x)`, which it does not state; the second is one direction of
+`contMDiff_fieldOn_iff` in manifold form, and 2.1 adds the converse and the translation to
+`ContDiffOn ℝ n f U`. That repository is not a dependency of Tau Ceti, so 2.1 is stated here.
+The Apache-2.0 collection google-deepmind/formal-papers, read at commit `73c76b4`, proves without
+`sorry` Liouville's formula for a global flow of class `C²` of a `C¹` field on a
+finite-dimensional space and for Tau Ceti's flow of a globally Lipschitz `C¹` field
+(`PaperLib/Analysis/ODE/LiouvilleFlow.lean`, `ODE.det_fderiv_flow_eq_exp_integral_trace`,
+`ODE.det_fderiv_flowOfLipschitz_eq_exp_integral_trace`); 2.4 is the formula for the maximal flow
+on an open set. The same collection proves that the monodromy matrix of a nonconstant periodic
+solution of a `C¹` field on an open subset of `EuclideanSpace ℝ (Fin n)` fixes the velocity, so
+that `1` is a root of its characteristic polynomial
+(`PaperLib/Dynamics/Flow/FirstOrderAveraging/PoincareNonintegrability/Criterion.lean`,
+`PaperLib.Dynamics.IsNonconstantPeriodicOrbit.isRoot_charpoly_one`), a step of 2.3.
 No Lean formalization of the planar divergence criterion (3.5) as a stability statement or of
 the persistence theorem (4.1) was found in Mathlib, Tau Ceti, the roadmaps on main or in open
 pull requests, or in the public collections atlas-lean, LeanPool, cslib-frontier, physlib,
