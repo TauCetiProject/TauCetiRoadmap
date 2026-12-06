@@ -9234,9 +9234,9 @@ Let `F` be a compact connected oriented smooth surface of genus `g` with `b` bou
 `χ(F) = 2 − 2g − b < 0`, and write `ξ(F) = 3g − 3 + b`. A **curve** is a smooth embedded circle in
 the interior of `F`, the image of a `TauCeti.SmoothCircleEmbedding`; it is **essential** when it
 bounds no embedded disc in `F` and cobounds no embedded annulus with a boundary circle of `F`
-(the essential two-sided curves of SurfaceTopology Layer 9's proposed `IsEssential`, transported along
-Layer 11.2.1's comparison of smooth and topological surfaces; on an oriented surface every curve
-is two-sided). A **multicurve** is a finite set of pairwise disjoint essential curves no two of
+(two-sidedness and cutting along a curve are Layer 1.7.2's, and on an oriented surface every
+curve is two-sided; Layer 11.2.1's comparison of smooth and topological surfaces lets the
+topological arguments of the references apply to smooth curves). A **multicurve** is a finite set of pairwise disjoint essential curves no two of
 which cobound an embedded annulus. A **pair of pants** is a compact connected surface of genus
 `0` with three boundary circles, diffeomorphic to the smoothing of `TauCeti.planarSurface 2`. A
 **pants decomposition** of `F` is a multicurve `P` such that every component of the surface `F_P`
@@ -9317,7 +9317,6 @@ carries the cuffs of one onto the cuffs of the other. Prove:
 
 *Needs:* Layer 1.7 (classification and genus), Layer 1.7.2 (cutting, mapping class groups,
 `Mod⁺(T²)`), Layer 11.2.1 (smooth and topological curves), Layer 5.1 (slopes on a torus);
-SurfaceTopology Layer 9 (essential curves and cutting, in the topological and PL setting);
 TeichmullerGeometry §5.5 (the bigon criterion on closed surfaces); Tau
 Ceti `TauCeti.SmoothCircleEmbedding`, `TauCeti.planarSurface`; Mathlib `SimpleGraph`,
 `SimpleGraph.Connected`.
@@ -9424,7 +9423,7 @@ and rank-versus-genus declarations of the supplier contracts.
 Layers 9.1.1–9.1.3 and 9.4 also need Layer 3.3 (isotopy extension and the disc theorem), Layer 8.1
 (Dehn's lemma and Alexander's theorem), Layer 11.2.1, GraphsOfSpaces §6.1 and
 FreeGroupsAndLimitGroups §4.7; Layer 9.3 needs only Layers 1.7, 1.7.2, 5.1 and 11.2.1 and
-SurfaceTopology Layer 9.
+TeichmullerGeometry §5.5.
 
 ## Layer 10: foliations of 3-manifolds
 
@@ -10596,8 +10595,8 @@ This roadmap leaves the following to other roadmaps.
   moves and the connectivity of disc systems under slides are HeegaardFloer's (its §6.1) and
   CombinatorialHeegaardFloer's, which consume Layer 9; the van Kampen theorem for graphs of spaces
   and bicollared splittings is GraphsOfSpaces' (its §6.1, consumed by Layer 9.1.2),
-  and Bass–Serre theory is FreeGroupsAndLimitGroups' (its Layer 4); the PL and topological theory of
-  curves, cutting and mapping classes of surfaces is SurfaceTopology's (its Layer 9);
+  and Bass–Serre theory is FreeGroupsAndLimitGroups' (its Layer 4); essential curves, cutting
+  and pants decompositions of smooth surfaces are this roadmap's (Layers 1.7.2 and 9.3);
   Fenchel–Nielsen coordinates and the hyperbolic geometry of pants are TeichmullerGeometry's (its
   Layer 7).
 - **Knot tables and computation.** Tabulated volumes, knot tables and finite enumerations are
@@ -11273,14 +11272,6 @@ GraphsOfSpaces cites this roadmap only as a downstream consumer.
 §4.7 (*The Bass–Serre tree of a graph of groups*): the Bass–Serre tree and its vertex and edge
 stabilizers, the conjugates of the vertex and edge groups. Layer 9.1.2 consumes it for the
 uniqueness of the vertex group containing a nontrivial element when the edge groups are trivial.
-
-### From TauCetiRoadmap.SurfaceTopology
-
-SurfaceTopology Layer 9 (*Curves, cutting, and mapping class groups*): simple closed curves and
-proper arcs in compact topological surfaces, its proposed `IsEssential`, `IsSeparating` and
-`IsTwoSided`, and cutting along curves with its Euler characteristic and boundary counts. Layer 9.3
-identifies its smooth essential curves and cutting with these through Layer 11.2.1, and consumes
-nothing else from that roadmap.
 
 ### From TauCetiRoadmap.TeichmullerGeometry
 
