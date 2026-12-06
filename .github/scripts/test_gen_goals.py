@@ -880,6 +880,10 @@ theorem other : True := by
         code, output = validate(alpha.replace("*Needs:* Beta §1.1;", "*Needs:* 1.2; Beta §1.1;") + "\n*Needs:* 1.1.\n")
         self.assertEqual(code, 1, output)
         self.assertIn("new: goals/G.toml: a cycle among its items", output)
+        # a new goal that holds an item for a reference BASE already could not resolve is not newly invalid
+        (root / "goals" / "H.toml").write_text(goal(("Alpha", ["1.1"])), encoding="utf-8")
+        self.assertEqual(run("--validate", "HEAD")[0], 0)
+        (root / "goals" / "H.toml").unlink()
         # without BASE, every problem fails it
         readme.write_text(alpha.replace("### 1.1 First", "### 1.3 First"), encoding="utf-8")
         self.assertEqual(run("--validate")[0], 1)
