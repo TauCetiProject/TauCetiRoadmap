@@ -20,7 +20,7 @@ algebra:
   over a Noetherian ring from the tensor automorphisms of scalar extension on its finitely
   generated comodules. It extends Tau Ceti's `TauCeti.Tannaka.fgPointTensorIsoEquiv`, which is the
   case of a base field.
-* `tensorAutDualNumberKerMulEquivDerivation` (§1.4): the kernel of reduction from tensor
+* `exists_tensorAutDualNumberKerMulEquivDerivation` (§1.4): the kernel of reduction from tensor
   automorphisms over `B[ε]` to tensor automorphisms over `B` is the module of derivations at the
   identity point, that is, the tangent space at the identity of the group scheme (Tau Ceti's
   `TauCeti.tangentKer`), now read off the fiber functor.
@@ -58,28 +58,44 @@ variable (R H : Type u) [CommRing R] [IsNoetherianRing R] [CommRing H] [HopfAlge
 
 /-- **Reconstruction of a flat affine group scheme over a Noetherian ring** (README §1.2).
 For a Noetherian ring `R`, a flat commutative Hopf `R`-algebra `H` and a commutative
-`R`-algebra `A`, the `A`-points of `Spec H` are the tensor automorphisms of scalar extension to
-`A` on finitely generated right `H`-comodules. Over a field this is Tau Ceti's
+`R`-algebra `A`, the map sending an `A`-point of `Spec H` to its tensor automorphism of scalar
+extension to `A` on finitely generated right `H`-comodules (Tau Ceti's
+`TauCeti.Tannaka.fgPointTensorIsoHom`) is bijective. Over a field this is Tau Ceti's
 `TauCeti.Tannaka.fgPointTensorIsoEquiv`. Route: Serre 1968, §1.5, Proposition 2 and its
 Corollary (p.40), writes every comodule as the filtered union of its finitely generated
 subcomodules; this applies to the regular comodule `H`, and the matrix-coefficient argument of the
 field case then goes through. -/
+theorem fgPointTensorIsoHom_bijective (A : Type u) [CommRing A] [Algebra R A] :
+    Function.Bijective (TauCeti.Tannaka.fgPointTensorIsoHom R H A) :=
+  sorry
+
+/-- The equivalence of `fgPointTensorIsoHom_bijective`: the `A`-points of `Spec H` are the tensor
+automorphisms of scalar extension to `A` on finitely generated `H`-comodules. -/
 noncomputable def pointsMulEquivTensorAut (A : Type u) [CommRing A] [Algebra R A] :
     WithConv (H →ₐ[R] A) ≃*
       Aut (TauCeti.FGComoduleCat.scalarExtensionMonoidalFunctor R H A) :=
-  sorry
+  MulEquiv.ofBijective (TauCeti.Tannaka.fgPointTensorIsoHom R H A)
+    (fgPointTensorIsoHom_bijective R H A)
 
 /-- **The tangent space at the identity from the fiber functor** (README §1.4). For a
 commutative `R`-algebra `B`, the kernel of base change of tensor automorphisms along the
 reduction `B[ε] → B` is isomorphic to the additive group of derivations of `H` at the identity
 `B`-point (written multiplicatively), that is, to Tau Ceti's tangent kernel
-`TauCeti.tangentKer R H B`. Route: compose `pointsMulEquivTensorAut` at `B[ε]` and at `B`, which
-commute with base change, with `TauCeti.derivationMulEquivTangentKer`. -/
-noncomputable def tensorAutDualNumberKerMulEquivDerivation (B : Type u) [CommRing B]
+`TauCeti.tangentKer R H B`, by an isomorphism sending a derivation `d` to the tensor automorphism
+of the `B[ε]`-point `h ↦ ε(h) + d(h) ε`. Route: compose `pointsMulEquivTensorAut` at `B[ε]` and
+at `B`, which commute with base change, with `TauCeti.derivationMulEquivTangentKer`. -/
+theorem exists_tensorAutDualNumberKerMulEquivDerivation (B : Type u) [CommRing B]
     [Algebra R B] :
-    (TauCeti.Tannaka.tensorAutMapValueHom R H (DualNumber B) B
+    ∃ e : (TauCeti.Tannaka.tensorAutMapValueHom R H (DualNumber B) B
         (TrivSqZeroExt.fstHom R B B)).ker ≃*
-      Multiplicative (Derivation R H (TauCeti.Bialgebra.CounitAlgebra R H B)) :=
+      Multiplicative (Derivation R H (TauCeti.Bialgebra.CounitAlgebra R H B)),
+      ∀ (d : Multiplicative (Derivation R H (TauCeti.Bialgebra.CounitAlgebra R H B)))
+        (g : WithConv (H →ₐ[R] DualNumber B)),
+        (∀ h : H, TrivSqZeroExt.fst (g.ofConv h) = algebraMap R B (Coalgebra.counit h) ∧
+          TrivSqZeroExt.snd (g.ofConv h) =
+            TauCeti.Bialgebra.CounitAlgebra.algEquivSelf R H B (d.toAdd h)) →
+        ((e.symm d : Aut (TauCeti.FGComoduleCat.scalarExtensionMonoidalFunctor R H
+          (DualNumber B)))) = TauCeti.Tannaka.fgPointTensorIso R H (DualNumber B) g :=
   sorry
 
 end KnownGroup

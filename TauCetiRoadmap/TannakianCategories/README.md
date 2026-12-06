@@ -190,8 +190,8 @@ pp.39–40; §2.2, Proposition 3 and Corollary, p.41.)
 Prove that for every commutative `R₀`-algebra `A`, sending a point `g : H → A` to its action on
 scalar extensions is a group isomorphism from `G(A)` (convolution group `WithConv (H →ₐ[R₀] A)`) to
 the tensor automorphisms of scalar extension to `A` on finitely generated comodules, natural in `A`.
-This is `pointsMulEquivTensorAut` in `Suggested.lean`; over a field it is Tau Ceti's
-`TauCeti.Tannaka.fgPointTensorIsoEquiv` and `TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor`.
+This is `fgPointTensorIsoHom_bijective` and `pointsMulEquivTensorAut` in `Suggested.lean`; over a
+field it is Tau Ceti's `TauCeti.Tannaka.fgPointTensorIsoEquiv` and `TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor`.
 Under the resolution property prove the same with `Rep^proj_{R₀}(G)` in place of finitely generated
 comodules.
 
@@ -246,7 +246,7 @@ For a commutative `R₀`-algebra `B` define the **tensor derivations** of the sc
 `D_{M ⊗ N} = D_M ⊗ 1 + 1 ⊗ D_N` under the monoidal structure isomorphisms and `D_{𝟙} = 0`. Prove
 that `D ↦ 1 + εD` is an isomorphism from the additive group of tensor derivations onto the kernel of
 reduction `Aut^⊗(ω_{B[ε]}) → Aut^⊗(ω_B)`, that this kernel is isomorphic to the derivations of `H`
-at the identity `B`-point (`tensorAutDualNumberKerMulEquivDerivation` in `Suggested.lean`, through
+at the identity `B`-point (`exists_tensorAutDualNumberKerMulEquivDerivation` in `Suggested.lean`, through
 Tau Ceti's `TauCeti.tangentKer` and `TauCeti.derivationMulEquivTangentKer`), and that the commutator
 of tensor derivations corresponds to Tau Ceti's Lie bracket on
 `Derivation R₀ H (TauCeti.Bialgebra.CounitAlgebra R₀ H B)`.
