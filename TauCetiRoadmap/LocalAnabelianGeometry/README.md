@@ -211,12 +211,14 @@ proved without a norm: for `u` in `U(K,1)` some `u^{p^k}` is deep, so `log u = p
 and the deep case is `log_mul_of_mem_unitFiltration`. Second, the converse to vanishing on roots of
 unity: the kernel is the group of `p`-power roots of unity of `K`
 (`log_eq_zero_iff`), and it induces a `ℚ_p`-linear isomorphism `U(K,1) ⊗_{ℤ_p} ℚ_p ≃ K`
-(`deepUnitExpLogEquiv` and `exists_mem_unitFiltration_log_eq_smul`). Third, the `ℤ_p`-module
-structure: here and below an abelian
-pro-`p` group `A` is a `ℤ_p`-module by `x ↦ x ^ᶻ a` through the `ℤ_p`-component of `Ẑ`
-(`zpowHat_eq_padicPow_component`); this `Module ℤ_[p] (Additive A)` structure is a target, with
-continuity of the action and naturality in continuous homomorphisms. For `L/K` finite, `log`
-commutes with `K ⊆ L` and with the Galois action.
+(`deepUnitExpLogEquiv` and `exists_mem_unitFiltration_log_eq_smul`). Third, `ℤ_p`-linearity: here
+and below an abelian pro-`p` group `A` carries Tau Ceti's `IsProP.module`, the
+`Module ℤ_[p] (Additive A)` acting by `IsProP.padicPow`, which is `x ↦ x ^ᶻ a` through the
+`ℤ_p`-component of `Ẑ` (`zpowHat_eq_padicPow_component`); its continuity is
+`IsProP.continuousSMul_module` and its naturality `IsProP.map_padicPow`. The target is that `log` on
+all of `U(K,1)` is `ℤ_p`-linear for this structure; Tau Ceti has it only on deep units and for the
+structure transported through the logarithm (`log_padicInt_smul_deepUnit`). For `L/K` finite,
+`log` commutes with `K ⊆ L` and with the Galois action.
 
 **Checks.**
 
@@ -227,7 +229,7 @@ commutes with `K ⊆ L` and with the Galois action.
 
 *Needs:* ColemanIntegration L0.13; Tau Ceti `log_mul_of_mem_unitFiltration`, `deepUnitExpLogEquiv`,
 `exists_mem_unitFiltration_log_eq_smul`, `hasSum_log_of_mem_unitFiltration_one`,
-`zpowHat_eq_padicPow_component`.
+`log_padicInt_smul_deepUnit`, `zpowHat_eq_padicPow_component`, `IsProP.module`.
 
 ### 0.6 Open subgroups of units span
 
@@ -326,8 +328,10 @@ For a profinite group `G`, let `I(G)` be the intersection of the open subgroups 
 `I(G)` (Tau Ceti's `IsProPSylow`, `Profinite/Sylow/Basic.lean`). A continuous isomorphism
 `G ≃ₜ* G'` carries `I(G)` onto `I(G')` and `P(G)` onto `P(G')`. Hoshi defines both on groups
 isomorphic to some `G_K` by conditions on `e` of open normal subgroups [Hoshi 2021, Def. 3.5]. The
-Sylow form used here also applies to `G_K^2`, which does not contain the image of the maximal
-tamely ramified extension of `K`.
+Sylow form used here also applies to `G_K^2`. A definition of `P(G)` by ramification indices of
+tame extensions would not: in `G_K^2` the open subgroup `H` cut out by a non-abelian tame extension
+`L` does not contain `G^[1]`, so `e(H^ab)` does not compute `e_L`; that definition needs
+`G_K^{m+1}` with `m ≥ 2` [Hyeon 2025, Remark after Lem. 4.1].
 
 *Needs:* 1.1; Tau Ceti `IsProPSylow`.
 
@@ -361,7 +365,7 @@ and `ε = ε_p`. For `H ∈ 𝓗_m(G)` give `H` the restricted filtration `F.res
 `H^ab`. Define
 
 ```text
-(𝒪_{k^m})_+(G) = p^{−ε} · ⋃_{H ∈ 𝓗_m(G)} (image of U'(H) in (k^m)_+(G)),
+(𝒪_{k^m})_+(G) = p^{−ε} · ⟨ image of U'(H) in (k^m)_+(G) : H ∈ 𝓗_m(G) ⟩_{ℤ_p},
 (ℂ_{k^m})_+(G) = (p-adic completion of (𝒪_{k^m})_+(G)) ⊗_{ℤ_p} ℚ_p .
 ```
 
@@ -633,8 +637,8 @@ inclusion. This is the Lubin–Tate character of `E` restricted to `G_K`
 
 `ρ` is uniformizing if and only if `d^{−1}_K(ρ) = [E : K]` and
 `d^0_K(ρ) = [E : K]([K : ℚ_p] − 1)`, for `ρ` viewed as a `ℚ_p`-representation on `E`
-[Mochizuki 2012, Prop. 3.3; Hyeon 2025, Prop. 5.5]. If `ρ` is uniformizing with `ι`, it is locally
-algebraic with `m_ι = 1` and `m_τ = 0` otherwise, so `HT_ι = −1` and `HT_τ = 0`
+[Hyeon 2025, Prop. 5.5; compare Mochizuki 2012, Prop. 3.3]. If `ρ` is uniformizing with `ι`, it is
+locally algebraic with `m_ι = 1` and `m_τ = 0` otherwise, so `HT_ι = −1` and `HT_τ = 0`
 (FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.3), and 4.2 gives the numbers. Conversely the
 two numbers add up to `dim_{ℚ_p} E`, so `ρ` is Hodge–Tate (4.1), hence locally algebraic, and 4.2
 leaves exactly one `τ` with `HT_τ = −1` and all others `0`.
@@ -732,7 +736,7 @@ uniformizing for `K'` with some `ι'`. On a common open subgroup `ι = ι' ∘ �
 
 If two ring isomorphisms `θ_1, θ_2 : K^{m+1} ≃+* K'^{m+1}` both induce the same
 `α_{m+1} : G_K^{m+1} ≃ G_{K'}^{m+1}` by conjugation, then `θ_1|_K = θ_2|_K`, and `θ_1 = θ_2` when
-`m ≥ 1` [Hyeon 2025, Thm. 1.5(1)–(2)]. The automorphism `γ = θ_2⁻¹θ_1` of `K^{m+1}` commutes with
+`m ≥ 1` [Hyeon 2025, Thm. 1.5(i)–(ii)]. The automorphism `γ = θ_2⁻¹θ_1` of `K^{m+1}` commutes with
 `G_K^{m+1}`, so it preserves `K`, and `Art_K(γ x) = Art_K(x)` (`artinMap_congr`) gives
 `γ|_K = id` (`injective_artinMap`). Then `γ ∈ Z(G_K^{m+1})`, trivial for `m ≥ 1`
 (`center_solvableQuotient_eq_bot`, FilteredLocalGaloisGroups §3.4). The same argument with
@@ -830,7 +834,7 @@ is a ring isomorphism `θ : K^{m+1} ≃+* K'^{m+1}` with `α_{m+1}(σ) = θ σ �
 [Mochizuki 1997, Thm. 4.2; Neukirch–Schmidt–Wingberg, (12.2.7)] The map of FilteredLocalGaloisGroups
 §2.4, from field isomorphisms `K ≃+* K'` to `Out_Filt(G_K, G_{K'}; S)`, is bijective for
 `S = (0, ∞)` and for `S = [0, ∞)`. More precisely, for a continuous isomorphism
-`α : G_K ≃ₜ* G_{K'}` the following are equivalent [Mochizuki 2012, Thm. 3.5(ii)]:
+`α : G_K ≃ₜ* G_{K'}` the following are equivalent [Mochizuki 2012, Thm. 3.5(ii), Cor. 3.7]:
 
 1. `α` is `(0, ∞)`-filtered;
 2. `α` is `[0, ∞)`-filtered;
@@ -850,8 +854,8 @@ a field isomorphism of the algebraic closures.
 ### Examples
 
 1. **Inner automorphisms only.** Every `(0, ∞)`-filtered automorphism of `G_{ℚ_p}` is inner (6.4,
-   `ℚ_p` having no nontrivial automorphisms). Without the filtration this fails: `G_{ℚ_p}` has
-   outer automorphisms [Neukirch–Schmidt–Wingberg, VII §5].
+   `ℚ_p` having no nontrivial automorphisms). Without the filtration this fails: for `p` odd,
+   `G_{ℚ_p}` has outer automorphisms [Neukirch–Schmidt–Wingberg, VII §5; Hoshi 2013, Rem. 3.3.1].
 
 ### Dependencies
 
@@ -863,7 +867,7 @@ This roadmap owns:
 
 - the `p`-adic model of `G_K`, the continuous transfer `G^ab → H^ab` of an open subgroup, its
   reciprocity form, the comparison of the unit filtration with the upper filtration in `G_K^ab`,
-  the kernel, image and `ℤ_p`-module structure of the logarithm on principal units (its product
+  the kernel, image and `ℤ_p`-linearity of the logarithm on principal units (its product
   law is ColemanIntegration L0.13), and the spanning lemma for open subgroups of
   units (Layer 0);
 - the group-theoretic constructions on abstract (filtered) profinite groups (Layer 1), and their
@@ -988,6 +992,9 @@ Ceti:
 ### From the rest of Tau Ceti
 
 - `TauCeti.zHat` and `TauCeti.zpowHat` (`zpowHat_eq_padicPow_component` on pro-`p` groups).
+- `TauCeti.IsProP.module`, `IsProP.continuousSMul_module` and `IsProP.map_padicPow`
+  (`TauCeti/Topology/Algebra/Group/Profinite/ProP/PadicPow.lean`): the `ℤ_p`-module structure of
+  an abelian pro-`p` group, its continuity and its naturality.
 - `TauCeti.continuous_transfer` (`TauCeti/Topology/Algebra/Group/Transfer.lean`): Mathlib's
   `MonoidHom.transfer` from an open finite-index subgroup preserves continuity; `transfer_transfer`
   and `transfer_apply_of_mulEquiv` (`TauCeti/GroupTheory/Transfer/Basic.lean`).
@@ -1015,14 +1022,16 @@ correspondence, `AdicCompletion`, `cyclotomicCharacter`, `NormedSpace.log`.
   J. London Math. Soc. (2) **112** (2025), e70402 — Props. 3.1–3.2, Lem. 4.1, Props. 4.2–4.3,
   Lem. 5.1, Def. 5.2, Prop. 5.3, Ex. 5.4, Prop. 5.5, Cor. 5.6, Lem. 6.1, Thms. 1.4–1.5.
 - S. Mochizuki, *Topics in absolute anabelian geometry I: generalities*, J. Math. Sci. Univ. Tokyo
-  **19** (2012), 139–242 — §3: Def. 3.1, Props. 3.2–3.3, Thm. 3.5 (criteria for geometricity).
+  **19** (2012), 139–242 — §3: Def. 3.1, Props. 3.2–3.3, Thm. 3.5 (criteria for geometricity),
+  Cor. 3.7.
 - Y. Hoshi, *A note on the geometricity of open homomorphisms between the absolute Galois groups of
-  p-adic local fields*, Kodai Math. J. **36** (2013), 284–298 — Def. 1.2, Lem. 1.4, Thm. 3.3.
+  p-adic local fields*, Kodai Math. J. **36** (2013), 284–298 — Def. 1.2, Lem. 1.4, Thm. 3.3,
+  Rem. 3.3.1.
 - Y. Hoshi, *Introduction to mono-anabelian geometry*, Publ. Math. Besançon Algèbre Théorie
   Nr. (2021), 5–44 — §3: Lem. 3.4, Def. 3.5, Prop. 3.6, Def. 3.10, Prop. 3.11.
 - J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of number fields*, 2nd ed., Grundlehren
-  **323**, Springer, 2008 — VII §5 (outer automorphisms of `G_{ℚ_p}`), XII §2, (12.2.7) and its
-  footnote (continuity of automorphisms).
+  **323**, Springer, 2008 — VII §5 (outer automorphisms of `G_{ℚ_p}`, `p` odd), XII §2, (12.2.7)
+  and its footnote (continuity of automorphisms).
 - J.-P. Serre, *Local Fields*, GTM 67 — VII §8 (transfer), XI §3 (functoriality of reciprocity),
   XV §2 (the unit filtration).
 - J.-P. Serre, *Abelian ℓ-adic representations and elliptic curves*, III, Appendix, §5 — locally
