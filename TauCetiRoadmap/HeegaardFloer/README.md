@@ -1056,7 +1056,7 @@ This is equality in the specified current presentation, not equality of
 arbitrary raw parametrized chains. Trivialize the negative orientation
 lines by the supplied complex orientations;
 even negative ranks make the internal shift (−1)^λ∂ equal ∂. Export
-the invariant regular moment-map current differential comparison and its integral
+the invariant regular momentum map current differential comparison and its integral
 homology consequence, retaining torsion, under precisely these hypotheses.
 
 Construct the obstruction to removing those hypotheses as an explicit compact
@@ -1072,7 +1072,7 @@ restriction of `Ω=2π(π₁*ω_FS,2+ε π₂*ω_FS,1)`, 0<ε<1, is a
 Kähler form, by positivity of the product form on this complex submanifold.
 The circle action is
 `([z₀:z₁:z₂],[a:b])↦([e^(it)z₀:z₁:e^(−it)z₂],[e^(it)a:e^(−it)b])`.
-Prove it preserves B and Ω and verify, with df=ι_XΩ, the actual moment map
+Prove it preserves B and Ω and verify, with df=ι_XΩ, the actual momentum map
 `f=−(|z₀|²−|z₂|²)/(Σ_j|z_j|²)−ε(|a|²−|b|²)/(|a|²+|b|²)`.
 The factors2π and the chosen circle parameter are part of this normalization.
 At E's lower pole `([0:1:0],[1:0])` (u=v=0) and upper pole
@@ -1089,12 +1089,12 @@ repair. Its integral homology is nevertheless perfect by the even-index
 ordinary Morse attachments. This explicit projective example does not
 construct a generic symplectic-blowup or Hamiltonian-perfection API.
 
-No moment-map perfection theorem, equivariant Thom/Euler construction or
+No momentum map perfection theorem, equivariant Thom/Euler construction or
 symplectic-blowup API is an input or a target here: the invariant
 regular-current statement above retains every one of its regularity and
 presentation hypotheses, supplies no invariant regular Bott metric, and
 implies no vanishing of raw parametrized-chain differentials. Its comparison
-with ConvexityToric T2's compact moment-map attachment and rational
+with ConvexityToric T2's compact momentum map attachment and rational
 perfection theorem is a downstream comparison target, on M.7's homology model and
 M.8's critical-value filtration (see Downstream consumers).
 
@@ -4956,7 +4956,7 @@ None is an input to this roadmap.
   **ComplexCurveModuli** uses the genus-zero domain model of F2.6a.
   **GromovWittenTheory** uses the F1/F2 analytic substrate directly as well
   as the stable-map and domain constructions of those two roadmaps.
-- **ConvexityToric T2** obtains moment-map perfection from MorseTheory M5
+- **ConvexityToric T2** obtains momentum map perfection from MorseTheory M5
   and characteristic classes. Compare with M.7–M.8 only under the actual
   invariant regular-current hypotheses there. **CotangentLagrangian C4**
   and **HamiltonianReduction** use relative Moser constructions;

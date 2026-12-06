@@ -2216,7 +2216,7 @@ GeometricQuantization consumes B3–B6 for prequantum bundles and connection-pre
 Hermitian `L²` spaces and B4.2's bundle maps covering base diffeomorphisms; it owns polarized
 sections and quantization operators. [HamiltonianReduction](../SymplecticGeometry/HamiltonianReduction/README.md)
 consumes B1.1's descent, B1.4's quotients and homogeneous spaces, and B3–B5 for gauge spaces and
-curvature moment maps. [LieGroupoidsPoisson](../LieGroupoidsPoisson/README.md) consumes B1.0's
+curvature momentum maps. [LieGroupoidsPoisson](../LieGroupoidsPoisson/README.md) consumes B1.0's
 fibre products and kernel bundles over Tau Ceti's regular fibres and kernel distributions, B1.1's
 division and descent on presented bundles, B1.4's
 quotient atlas, B2's complexification, B3.2's Atiyah bundle sequence, B5.2's flat-bundle dictionary

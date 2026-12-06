@@ -1358,7 +1358,7 @@ caps. These use Layers 1–4 and raw totally real strip analysis, not the mixed 
 them to prove paired monotonicity, that the Maslov image lies in 4ℤ, and orientability of the strip
 determinant families. Prove the minimum-4 computation in the nontrivial disc-class case, and retain
 the vanishing-disc case and the zero-dimensional torus and point cases separately. The
-finite-dimensional endpoint is not obtained solely from curvature being a moment map.
+finite-dimensional endpoint is not obtained solely from curvature being a momentum map.
 
 For the **general two-component admissible embedded pair** the integral symplectic target is the
 coherently oriented pair-strip complex. For every path class p : α → β in the Lagrangian path space

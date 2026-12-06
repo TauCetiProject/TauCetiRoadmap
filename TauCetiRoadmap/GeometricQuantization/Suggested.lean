@@ -24,10 +24,10 @@ these pins with only simple definitions on existing carriers:
 * Layer 2: lifting a Hamiltonian action of the simply connected covering group to
   the prequantum bundle, descent of the lift exactly when the covering kernel
   acts trivially, and the smooth circle extension integrating a non-equivariant
-  moment map need that principal connection and the group of
+  momentum map need that principal connection and the group of
   connection-preserving automorphisms of the bundle. The pinned Lie-algebra
-  moment cocycle is not this group-level extension.
-* Layer 3: homogeneous character/descent equivalence and fixed-moment coadjoint
+  momentum cocycle is not this group-level extension.
+* Layer 3: homogeneous character/descent equivalence and fixed-momentum coadjoint
   integrality need smooth homogeneous associated lines on the actual closed-
   subgroup quotient, their lifted actions and their invariant connections.
 * Layer 3: the period, ordinary Picard and global-form comparisons need actual
@@ -53,7 +53,7 @@ these pins with only simple definitions on existing carriers:
   eigenbundles and equivariant characteristic forms of the same line and tangent
   bundles. The pinned APIs do not supply these carriers.
 * Layer 6: the global distribution limit needs multiplicities of the actual
-  H⁰(M,L^n) representation and its Kostant-normalized moment map.
+  H⁰(M,L^n) representation and its Kostant-normalized momentum map.
 * Layer 6: chamber quasi-polynomials and uniform asymptotics need the reduced
   orbifold line, its Dolbeault index and inertia-sector characteristic forms,
   retaining ineffective isotropy and joint degree-weight residue classes.

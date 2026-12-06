@@ -45,7 +45,7 @@ torus, so neither the cone family near the origin nor the affine-chart cover can
 in the naive sense.
 
 Singular toric analytic spaces, infinite fans, general analytification, coherent toric sheaves,
-intersection theory, symplectic moment maps, and special deformation retractions are outside the
+intersection theory, symplectic momentum maps, and special deformation retractions are outside the
 roadmap.
 
 The roadmap is complete when Tau Ceti supplies all of the following.

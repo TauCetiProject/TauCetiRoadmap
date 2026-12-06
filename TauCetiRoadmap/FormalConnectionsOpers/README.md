@@ -1995,7 +1995,7 @@ structure to the cotangent sheaf. On affine ordinary charts verify agreement wit
 
 *Needs:* Mathlib `LieRinehartAlgebra`, `KaehlerDifferential`; §1.1; §5.2.
 
-### 7.2 The affine Poisson bracket, moment map and Hamiltonian reduction (F7.2)
+### 7.2 The affine Poisson bracket, momentum map and Hamiltonian reduction (F7.2)
 
 Choose a nondegenerate invariant form `κ` on the finite semisimple algebra; for the dual-group
 critical-centre interface fix `κ = κ₀∨`, the invariant extension of the inverse original Cartan
@@ -2009,7 +2009,7 @@ construction uses no completed enveloping algebra or quantum-centre theorem. Wit
 Hamiltonian anchor of `dH_x` is `+∇_ad x = x′ + [A, x]`. The tangent vector labelled by a left gauge
 `x` instead acts by `−∇_ad x = [x, A] − x′`; consequently the cotangent-to-gauge identification
 sends `dH_x` to the gauge tangent labelled `−x`. Prove these signs and the resulting bracket
-compatibility explicitly. Construct the `N((t))` moment map, identify its `f`-level with
+compatibility explicitly. Construct the `N((t))` momentum map, identify its `f`-level with
 `f + 𝔟((t))`, prove its action free (Frenkel, Lemma 4.2.2, p. 112, and the paragraph preceding
 Lemma 8.3.2, p. 247), and construct Hamiltonian reduction and the induced continuous
 bracket on `Fun Op(D×)` (Frenkel, Lemma 8.3.2, for the coincidence with the vertex
@@ -2021,7 +2021,7 @@ Establish `Aut(O)` equivariance.
   `A ↦ (B ↦ Res κ(A, B) dt + 1)` identifies `Conn` with the level-one hyperplane of the dual of
   the central extension.
 - The Hamiltonian vector field of `H_x` at `A` is `∇_ad x = x′ + [A, x]`.
-- The moment map for the `N((t))` gauge action is the projection `A ↦ A mod 𝔟((t))` paired with
+- The momentum map for the `N((t))` gauge action is the projection `A ↦ A mod 𝔟((t))` paired with
   `𝔫((t))` through `κ`; the level `f` is the oper locus, the action on it is free, and the reduced
   bracket is the Drinfeld–Sokolov bracket.
 
@@ -2239,7 +2239,7 @@ Prove formal smoothness of source and target by the oper transversality lifting 
 square-zero extension of `R` (Frenkel–Gaitsgory, Proposition 4.1.1, p. 37, proved in §4.2,
 pp. 37–38).
 Construct its source-tangent-at-unit Tate algebroid, bracket first by `N((t))`-reduction of the
-`Conn` action algebroid `𝔤((t)) ⊗^! Fun(Conn)`, with moment constraints and bracket descent, and
+`Conn` action algebroid `𝔤((t)) ⊗^! Fun(Conn)`, with momentum constraints and bracket descent, and
 the anchor (Frenkel–Gaitsgory, Lemmas 4.3.1–4.3.2, p. 39, proof of 4.3.2 p. 40). Identify it with
 the source-tangent-at-unit carrier by formal smoothness, and with right-invariant relative vector
 fields. For the left gauge action on `Conn`, constant gauge labels have the opposite of the native
