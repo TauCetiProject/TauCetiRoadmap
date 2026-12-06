@@ -557,8 +557,9 @@ proof is the induction: start with `Z = Y`, which is 1-connected, and `n = 2`; t
 that `π_2 Y` is uniquely 2-divisible and gives a 2-connected `Z'` with `H̃_*(Z'; 𝔽₂) = 0` and
 `π_k Z' ≅ π_k Y` for `k ≥ 3`; applying it to `Z'` with `n = 3`, and so on, shows that every
 `π_i(Y)`, `i ≥ 2`, is uniquely 2-divisible, and `π_1 Y = 0`. Only this direction is used. A
-uniquely 2-divisible group has `G ⊗ ℤ/2 = 0`, which is how Layer 10 item 5 applies it. *Needs:*
-the one-step lemma.
+uniquely 2-divisible group has `G ⊗ ℤ/2 = 0`, which is how Layer 10 item 5 applies it. This is
+the statement of Dwyer's Lemma 6.2, which M. Damian (private communication, 2026) indicates as the
+repair of the source's proof of Theorem 5.15. *Needs:* the one-step lemma.
 
 **Checks (Eilenberg–MacLane spaces and mod-2 vanishing).**
 - `K(ℤ, 1) = S¹` up to weak equivalence and `K(ℤ/2, 1) = ℝP^∞`; `H̃_*(ℝP^∞; 𝔽₂) ≠ 0`, and
@@ -3127,7 +3128,9 @@ the spectral sequence with `E²_{p,q} = SH_p(W; H_q(𝓕))`, the classical sympl
 coefficients in the local system `H_q(𝓕)` (Theorem 3.49(i)), which converges to `SH_*(W; 𝓕)`
 when either `H_*(𝓕)` is bounded below and `SH_*(W; H_q(𝓕))` is bounded below uniformly in `q`,
 or both are bounded above in the same sense (Theorem 3.49(ii), conditions (A) and (B),
-`bdho-cotangent` lines 2956–2967). *Needs:* items 3–6, Layer 7 item 5, Layer 6 item 2.
+`bdho-cotangent` lines 2956–2967). The abutment printed in the source's Theorem 3.49(ii) omits the
+coefficients; it is `SH_*(W; 𝓕)` (M. Damian, private communication, 2026). *Needs:* items
+3–6, Layer 7 item 5, Layer 6 item 2.
 
 **Checks.**
 - For `𝓕` concentrated in degree `0` this is Layer 7 item 5's symplectic homology with local
@@ -3255,7 +3258,12 @@ AlgebraicTopology §4.10.
   the source's Lemma 4.5. Part 1 of the source's Lemma 4.5, the retraction of the Moore loops of
   length `≤ L` onto the unit-speed ones, is false on the Moore carrier (conventions) and is not
   consumed by the source: its only use, in the proof of Lemma 4.15, is `geoʳ ∘ evᵣ ≃ id` on the
-  compact set `⋃_x π ∘ Im ∘ q̄_x(𝓜̄(x))`, which the compact-family lemma supplies.
+  compact set `⋃_x π ∘ Im ∘ q̄_x(𝓜̄(x))`, which the compact-family lemma supplies. M. Damian
+  (private communication, 2026) indicates another repair: the inclusion of the loops parametrized
+  proportionally to arc length is a homotopy equivalence (Anosov, Theorems 2–3; Goresky–Hingston,
+  Proposition 2.2), combined with the comparison of `H¹` and continuous loops (Chataur,
+  Proposition 2.3.1). That route works with `H¹` loops of period `1` in the `H¹` topology, which
+  this roadmap does not build, so the compact-family lemma is kept.
 
 **Checks.**
 - For `Q = S¹` the `E²` pages of both sides for `𝓕 = C_*(Ω𝓛S¹)` agree componentwise, with
@@ -4724,6 +4732,15 @@ topology, every class `A ∈ H₂(X; ℤ)` and every `k ≥ 0`:
 - G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I: Layer 2.
 - R. Palais, *Local triviality of the restriction map for embeddings*, Comment. Math. Helv. 34
   (1960): Layer 1 item 6.
+- D. V. Anosov, *Certain homotopies in the space of closed curves*, Math. USSR Izv. 17 (1981),
+  423–453, Theorems 2–4: Layer 9 item 3 (the alternative repair of Lemma 4.5).
+- M. Goresky, N. Hingston, *Loop products and closed geodesics*, Duke Math. J. 150 (2009),
+  117–209, Proposition 2.2: Layer 9 item 3 (the alternative repair of Lemma 4.5).
+- D. Chataur, *A bordism approach to string topology*, Int. Math. Res. Not. 2005, no. 46,
+  2829–2875, Proposition 2.3.1: Layer 9 item 3 (the alternative repair of Lemma 4.5).
+- W. G. Dwyer, *The centralizer decomposition of BG*, in *Algebraic Topology: New Trends in
+  Localization and Periodicity*, Progr. Math. 136, Birkhäuser, 1996, 167–184, Lemma 6.2: Layer 1
+  item 4 (mod-2 vanishing).
 - M. Audin, M. Damian, *Morse Theory and Floer Homology*, Universitext, Springer, 2014 (the
   authors' online edition), Chapters 6–11: Layer 7 items 1–4.
 - D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. 7 (1999), §§1.4–1.5, 2.4–2.7,
