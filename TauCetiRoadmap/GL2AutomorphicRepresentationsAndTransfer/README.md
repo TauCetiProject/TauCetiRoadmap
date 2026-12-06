@@ -1031,7 +1031,12 @@ Prove the following comparison contract.
    ```
 
    This equality uses the specified complex comparison
-   `α_τ(exp(2πi/N))=1/N` and `dt/t=2πi du` of ModularForms §§8.0 and 10D. Prove
+   `α_τ(exp(2πi/N))=1/N` and `dt/t=2πi du` of ModularForms §§8.0 and 10D. When passing
+   from full level, use `(P,Q)=(1/N,−τ/N)` with pairing `exp(2πi/N)`: retaining `P`
+   and taking the inverse Weil-pairing character both give the stated standard marking
+   on the same `E_τ`. The point, multiplicative and cyclic forgetful maps preserve `τ`
+   and `du`; no period-coordinate change or quotient-isogeny map is part of this
+   newvector-to-q-expansion comparison. Prove
    compatibility with field extension and with every embedding `σ:E↪ℂ`: conjugating the
    section and its q-expansion gives the primitive form corresponding to the transported
    normalized newvector in item 2, with coefficients `σ(a_n(f))`. For `N≤3`, state the same
