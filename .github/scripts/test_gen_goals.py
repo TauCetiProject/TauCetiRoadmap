@@ -838,6 +838,52 @@ theorem other : True := by
         code, output = run("--changed", "no-such-commit")
         self.assertEqual(code, 1, output)
 
+    def test_validate(self) -> None:
+        # `--validate BASE` fails on what a change makes invalid, and not on generated files gone stale or on a
+        # problem BASE already has
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §1.1; Beta §8.8.\n\n### 1.2 Second\n"
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n"
+        root = self.tree("validate", {"Alpha": alpha, "Beta": beta}, goals={"G": goal(("Alpha", ["1.1"]))})
+        run = self.command(root)
+        self.assertEqual(run("--fix")[0], 0)
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        readme = root / "TauCetiRoadmap" / "Alpha" / "README.md"
+
+        def validate(text: str) -> tuple[int, str]:
+            readme.write_text(text, encoding="utf-8")
+            try:
+                return run("--validate", "HEAD")
+            finally:
+                readme.write_text(alpha, encoding="utf-8")
+
+        self.assertEqual(run("--validate", "HEAD"), (0, "The goals are valid, and no item is newly held against "
+                                                         "HEAD.\n"))
+        # an edit that leaves the items file stale: the check fails, validation does not
+        code, output = validate(alpha.replace("### 1.1 First\n", "### 1.1 First\n\nMore text.\n"))
+        self.assertEqual(code, 0, output)
+        readme.write_text(alpha.replace("### 1.1 First\n", "### 1.1 First\n\nMore text.\n"), encoding="utf-8")
+        self.assertIn("goals/G-items.md: differs from the generated file", run()[1])
+        readme.write_text(alpha, encoding="utf-8")
+        # a newly unresolved reference; the one BASE has (Beta §8.8) is not new
+        code, output = validate(alpha.replace("*Needs:* Beta §1.1;", "*Needs:* Beta §9.9;"))
+        self.assertEqual(code, 1, output)
+        self.assertIn("  - G: `Alpha.1.1`: unresolved reference Beta §9.9\n", output)
+        self.assertNotIn("§8.8", output)
+        # a root that no longer resolves, and a cycle nothing sets aside
+        code, output = validate(alpha.replace("### 1.1 First", "### 1.3 First"))
+        self.assertEqual(code, 1, output)
+        self.assertIn("  - new: goals/G.toml: root Alpha: TauCetiRoadmap/Alpha/README.md defines no section or "
+                      "layer '1.1'", output)
+        code, output = validate(alpha.replace("*Needs:* Beta §1.1;", "*Needs:* 1.2; Beta §1.1;") + "\n*Needs:* 1.1.\n")
+        self.assertEqual(code, 1, output)
+        self.assertIn("new: goals/G.toml: a cycle among its items", output)
+        # without BASE, every problem fails it
+        readme.write_text(alpha.replace("### 1.1 First", "### 1.3 First"), encoding="utf-8")
+        self.assertEqual(run("--validate")[0], 1)
+
     def test_assignable(self) -> None:
         # an assignable goal with a held route choice, a cycle set aside, an archived root and a recorded clause
         route = "# Roadmap: route\n\n### 1.1 A\n\n*Needs:* 1.2 or 1.3; Alpha §1.2.\n\n### 1.2 B\n\n" \

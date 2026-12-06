@@ -152,8 +152,11 @@ conventions changes all of that roadmap's.
   the example in `goals/README.md`, and writes nothing.
 
 [`goals.yml`](../workflows/goals.yml) runs `test_gen_goals.py` and the check on
-pull requests that touch them and uploads the graph as an artifact, and
-`sync-main.yml` regenerates the goals' files on `main` with the umbrellas. The
+pull requests that touch them and uploads the graph as an artifact; on every
+pull request that touches a roadmap it runs `--validate BASE`, which fails on a
+goal the change makes invalid but not on items files it leaves stale, and puts
+`--changed BASE` in the job summary. `sync-main.yml` regenerates the goals'
+files on `main` with the umbrellas. The
 check reads the umbrellas too, about twenty seconds with `GRH`; `stated_graph`, the dependencies
 of every unit of the checkout, about fifty.
 

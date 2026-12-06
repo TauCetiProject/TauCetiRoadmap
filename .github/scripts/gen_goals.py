@@ -63,6 +63,8 @@ slugs start with its directory's name, as an umbrella's do, even when its `metad
     python3 .github/scripts/gen_goals.py --stats   # counts and problems; writes nothing
     python3 .github/scripts/gen_goals.py --graph FILE   # the stated graph of every roadmap, as JSON
     python3 .github/scripts/gen_goals.py --changed BASE # sections changed since the commit BASE
+    python3 .github/scripts/gen_goals.py --validate [BASE]  # exit 1 on a problem (one BASE does not
+                                                        # have), whatever the generated files say
     python3 .github/scripts/gen_goals.py --items FILE   # the items file of the goal file FILE, which
                                                         # may be anywhere, on standard output
 
@@ -361,12 +363,14 @@ def similar_titles(a: str, b: str) -> bool:
     return 2 * kept >= min(len(wa), len(wb))
 
 
-def checkout_at(root: pathlib.Path, base: str, into: pathlib.Path) -> None:
+def checkout_at(root: pathlib.Path, base: str, into: pathlib.Path, lists: bool = False) -> None:
     """The READMEs, `Suggested.lean` and `metadata.toml` files of the roadmaps at commit `base`, written under
-    `into` at their paths. Reads the local repository only."""
+    `into` at their paths; with `lists`, also every file of `goals/` and `umbrellas/`. Reads the local
+    repository only."""
     git = ["git", "-C", str(root)]
+    whole = (GOAL_DIR, gu.UMBRELLA_DIR) if lists else ()
     try:
-        listing = subprocess.run(git + ["ls-tree", "-r", "-z", base, "--", gu.ROADMAP_DIR, gu.COMPLETED_DIR],
+        listing = subprocess.run(git + ["ls-tree", "-r", "-z", base, "--", gu.ROADMAP_DIR, gu.COMPLETED_DIR, *whole],
                                  check=True, capture_output=True).stdout
     except subprocess.CalledProcessError as e:
         raise GoalError(f"--changed {base}: {e.stderr.decode(errors='replace').strip()}") from None
@@ -374,7 +378,7 @@ def checkout_at(root: pathlib.Path, base: str, into: pathlib.Path) -> None:
     for entry in filter(None, listing.split(b"\0")):
         meta, _tab, path = entry.partition(b"\t")
         _mode, kind, sha = meta.split()
-        if kind == b"blob" and path.rsplit(b"/", 1)[-1].decode() in FP_FILES:
+        if kind == b"blob" and (path.rsplit(b"/", 1)[-1].decode() in FP_FILES or path.split(b"/")[0].decode() in whole):
             wanted.append((sha.decode(), path.decode()))
     if not wanted:
         return
@@ -808,51 +812,16 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]], concerns: dict[str, l
     return problems
 
 
-def main(argv: list[str]) -> int:
-    graph_file = extra = None
-    if argv[:1] in (["--graph"], ["--changed"]) and len(argv) == 2:
-        mode, graph_file = argv
-    elif argv[:1] == ["--items"] and len(argv) == 2:
-        mode, extra = argv[0], pathlib.Path(argv[1]).resolve()
-    elif len(argv) > 1 or (argv and argv[0] not in ("--fix", "--stats")):
-        print(f"usage: python3 {SCRIPT} [--fix | --stats | --graph FILE | --changed BASE | --items FILE]", file=sys.stderr)
-        return 2
-    else:
-        mode = argv[0] if argv else "check"
-    if mode == "--changed":
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                checkout_at(ROOT, graph_file, pathlib.Path(tmp))
-                found = changed_sections(GoalTree(pathlib.Path(tmp), strict=False), GoalTree(ROOT, strict=False))
-        except GoalError as e:
-            print(f"error: {e}", file=sys.stderr)
-            return 1
-        print(f"Sections changed since {graph_file}" + (":\n" if found else ": none."))
-        for line in found:
-            print(line)
-        return 0
+def assess(root: pathlib.Path, tree: GoalTree, exceptions: frozenset, extra: pathlib.Path | None = None):
+    """The goals of the checkout at `root` (and the goal file `extra`, kept anywhere), read and checked
+    against each other and the umbrellas, as (goals, problems, withdrawn, own_targets): the goals that
+    resolve, what the check reports besides a stale generated file, the items files of goals that no longer
+    resolve less their target-list marker, and each umbrella with its target list as its own generator
+    writes it."""
     problems: list[str] = []
     goals: list[GoalFile] = []
-    try:
-        tree = GoalTree(ROOT)
-        exceptions = load_exceptions(ROOT)
-    except GoalError as e:
-        print(f"error: {e}", file=sys.stderr)
-        return 1
-    if mode == "--graph":
-        graph_file = pathlib.Path(graph_file)
-        graph = stated_graph(tree, exceptions=exceptions)
-        data = graph_json(tree, graph)
-        graph_file.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        held = collections.Counter(r.split(" ", 2)[0] + (" choice" if r.startswith("route") else "")
-                                   for h in data["holds"] for r in h["reasons"])
-        print(f"wrote {graph_file}: {len(data['units'])} units, {len(data['edges'])} stated edges, "
-              f"{len(data['holds'])} held ({', '.join(f'{n} {k}' for k, n in sorted(held.items()))}), "
-              f"{len(data['set_aside'])} set aside, {len(data['cycles'])} cycles not set aside, "
-              f"{len(data['unresolved'])} references that do not resolve")
-        return 0
     withdrawn: list[tuple[pathlib.Path, str]] = []
-    paths = goal_paths(ROOT)
+    paths = goal_paths(root)
     for path in paths + ([extra] if extra and extra not in paths else []):
         try:
             goals.append(GoalFile(tree, path, exceptions))
@@ -873,7 +842,7 @@ def main(argv: list[str]) -> int:
     stale: dict[str, list[str]] = {}
     problems += exception_problems(goals, exceptions, stale)
     umbrellas = []
-    for path in sorted((ROOT / gu.UMBRELLA_DIR).glob("*.toml")):
+    for path in sorted((root / gu.UMBRELLA_DIR).glob("*.toml")):
         try:
             config = gu.load_config(path)
             if config is not None:
@@ -897,6 +866,106 @@ def main(argv: list[str]) -> int:
         if g.config.get("assignable") and g.refused:
             problems.append(f"{GOAL_DIR}/{g.path.name}: `assignable = true` is refused while the goal has "
                             + ", ".join(g.refused) + "; its items file carries no target-list marker until then")
+    return goals, problems, withdrawn, own_targets
+
+
+LINE_NO = re.compile(r"(README\.md):\d+")
+
+
+def unresolved_holds(goals: list[GoalFile]) -> set[tuple[str, str, str]]:
+    """(goal, item, reason) of each item a reference that resolves to nothing holds."""
+    return {(g.stem, g.closure.slug[u], r) for g in goals for u, rs in g.closure.holds.items() for r in rs
+            if r.startswith("unresolved reference")}
+
+
+def validate(base: str | None) -> int:
+    """`--validate [BASE]`: whether the goals are valid at this checkout, whatever the generated files say.
+    Every problem the check reports, a stale generated file aside, is listed; with BASE, a commit of the
+    local repository, only a problem the goals do not have at BASE, or an item that a reference resolving to
+    nothing holds here and not there, fails it. A place's line number is not compared, so an edit that moves
+    a problem down its README does not make it new."""
+    def assessment(root: pathlib.Path, strict: bool) -> tuple[list[str], set]:
+        try:
+            tree = GoalTree(root, strict)
+            goals, problems, _w, _o = assess(root, tree, load_exceptions(root))
+        except GoalError as e:
+            return [str(e)], set()
+        return problems, unresolved_holds(goals)
+
+    problems, held = assessment(ROOT, True)
+    before, held_before = set(), set()
+    if base is not None:
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                checkout_at(ROOT, base, pathlib.Path(tmp), lists=True)
+                was, held_before = assessment(pathlib.Path(tmp), False)
+        except GoalError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        before = {LINE_NO.sub(r"\1", p) for p in was}
+    new = [p for p in problems if LINE_NO.sub(r"\1", p) not in before]
+    newly_held = sorted(held - held_before) if base is not None else []
+    against = f" (new: not so at {base})" if base is not None else ""
+    if problems:
+        print(f"What the goals check finds{against}:")
+    for p in problems:
+        print(f"  - {'new: ' if base is not None and p in new else ''}{p}")
+    if not problems and not newly_held:
+        print("The goals are valid" + (f", and no item is newly held against {base}" if base is not None else "") + ".")
+    if newly_held:
+        print(f"\nItems that a reference resolving to nothing holds, not held so at {base}:")
+        for stem, slug, reason in newly_held:
+            print(f"  - {stem}: `{slug}`: {reason}")
+    return 1 if (new if base is not None else problems) or newly_held else 0
+
+
+def main(argv: list[str]) -> int:
+    graph_file = extra = None
+    if argv[:1] in (["--graph"], ["--changed"], ["--validate"]) and len(argv) == 2:
+        mode, graph_file = argv
+    elif argv == ["--validate"]:
+        mode = argv[0]
+    elif argv[:1] == ["--items"] and len(argv) == 2:
+        mode, extra = argv[0], pathlib.Path(argv[1]).resolve()
+    elif len(argv) > 1 or (argv and argv[0] not in ("--fix", "--stats")):
+        print(f"usage: python3 {SCRIPT} [--fix | --stats | --graph FILE | --changed BASE | --validate [BASE] | "
+              "--items FILE]", file=sys.stderr)
+        return 2
+    else:
+        mode = argv[0] if argv else "check"
+    if mode == "--changed":
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                checkout_at(ROOT, graph_file, pathlib.Path(tmp))
+                found = changed_sections(GoalTree(pathlib.Path(tmp), strict=False), GoalTree(ROOT, strict=False))
+        except GoalError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        print(f"Sections changed since {graph_file}" + (":\n" if found else ": none."))
+        for line in found:
+            print(line)
+        return 0
+    if mode == "--validate":
+        return validate(graph_file)
+    try:
+        tree = GoalTree(ROOT)
+        exceptions = load_exceptions(ROOT)
+    except GoalError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    if mode == "--graph":
+        graph_file = pathlib.Path(graph_file)
+        graph = stated_graph(tree, exceptions=exceptions)
+        data = graph_json(tree, graph)
+        graph_file.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        held = collections.Counter(r.split(" ", 2)[0] + (" choice" if r.startswith("route") else "")
+                                   for h in data["holds"] for r in h["reasons"])
+        print(f"wrote {graph_file}: {len(data['units'])} units, {len(data['edges'])} stated edges, "
+              f"{len(data['holds'])} held ({', '.join(f'{n} {k}' for k, n in sorted(held.items()))}), "
+              f"{len(data['set_aside'])} set aside, {len(data['cycles'])} cycles not set aside, "
+              f"{len(data['unresolved'])} references that do not resolve")
+        return 0
+    goals, problems, withdrawn, own_targets = assess(ROOT, tree, exceptions, extra)
     if mode == "--items":
         for p in problems:
             print(f"error: {p}", file=sys.stderr)
