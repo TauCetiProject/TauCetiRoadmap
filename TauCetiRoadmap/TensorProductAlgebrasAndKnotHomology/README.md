@@ -110,7 +110,7 @@ the canonical bases.
    *minuscule* if every weight of `V(λ)` lies in the Weyl group orbit of `λ` (Webster §8.1). Categories in Layers 6–8
    are graded by `(1/D)ℤ` (Webster §7), and their Grothendieck groups are modules over
    `𝒜_D = ℤ[q^{1/D}, q^{−1/D}]`.
-10. **Complexes.** Derived categories are Mathlib's `CategoryTheory.DerivedCategory` of the
+10. **Complexes.** Derived categories are Mathlib's `DerivedCategory` of the
     relevant abelian category; Webster's category `C^↑` of complexes (Webster, Def. 4.8) is the full
     subcategory of the derived category of graded modules described in Layer 4.4. Homological
     shift `[1]` is Mathlib's shift.
@@ -523,7 +523,7 @@ periodic resolution `⋯ → A⟨4⟩ → A⟨2⟩ → A → 𝕜`, of class `(1
   it for every tensor product categorification).
 - Stringy words and projective covers (Webster, Def. 5.16, Prop. 5.17).
 
-*Needs:* 4.2, 5.1; KacMoodyPartII §§0.3, 2.3, 3.4 (`B(λ)` as a crystal).
+*Needs:* 4.2, 5.1; KacMoodyPartII §§0.3, 2.3, 3.2 (`B(λ)`).
 
 **Check.** `sl₂`, `λ = (ω, ω)`: four simple modules up to shift, labelled by
 `B(ω) ⊗ B(ω) = {b₊ ⊗ b₊, b₊ ⊗ b₋, b₋ ⊗ b₊, b₋ ⊗ b₋}`; `f̃` sends the simple module of `T^λ(0)` to the
@@ -559,7 +559,7 @@ From here on `𝔤` is finite-dimensional simple and categories are `(1/D)ℤ`-g
   is `ℜ𝔖′` (Webster, Prop. 6.21).
 
 *Needs:* Layers 1–5; StratifiedAlgebras S5.1–S5.2; QuantumGroupsAtRootsOfUnity §2.2; Mathlib
-`CategoryTheory.DerivedCategory`.
+`DerivedCategory`.
 
 **Check.** `sl₂`, `λ = (ω, ω)`: `[𝔹₁]` on the weight `2ω` space acts by `v^{1/2}` (`(ω, ω) = 1/2`), and
 on the weight `0` space it has eigenvalues `v^{1/2}` and `−v^{−3/2}` (on `V(2ω)` and `V(0)`), the
@@ -722,8 +722,8 @@ The category `O` side of this subsection (BGG and parabolic category `O` for `gl
 projective, twisting and Enright–Shelton functors, Koszul gradings) is supplied by a roadmap on
 category `O`, named under Exact supplier contracts.
 
-*Needs:* Layers 4–8; the category `O` roadmap of Exact supplier contracts; TypeAHeckeAlgebras
-(cyclotomic Hecke algebras, Webster, Thm. 9.5 and Prop. 9.6); KLRAlgebras §6.2.
+*Needs:* Layers 4–8; the category `O` and Brundan–Kleshchev roadmaps of Exact supplier contracts
+(Webster, Thm. 9.5 and Prop. 9.6 use the latter); KLRAlgebras §6.2.
 
 ## Layer 10: canonical bases
 
@@ -810,7 +810,7 @@ on them is welcome, and a roadmap specifying one of them cites this one for the 
 
 `RingQuot`, `FreeAlgebra`, `MvPolynomial`, `DirectSum.Decomposition`, `Module.Finite`,
 `Module.Free`, `LinearIndependent`, `Submodule.span`, `IsIdempotentElem`, `Equiv.swap`,
-`Finset.card_equiv`, `CategoryTheory.DerivedCategory`, `CategoryTheory.Functor` and the
+`Finset.card_equiv`, `DerivedCategory`, `CategoryTheory.Functor` and the
 `CategoryTheory.Adjunction` API.
 
 ### From Tau Ceti
@@ -850,7 +850,7 @@ Layer 0 (Cartan data), §2.1 (the Weyl group, reduced words, `w₀`).
 ### From TauCetiRoadmap.KacMoodyPartII
 
 §0.3 (abstract crystals), §1.2 (`V(λ)` and its universal property), §2.3 (the tensor product theorem
-for crystals and the tensor product rule), §3.4 (`B(λ)`), §5.2 (integral forms), Layer 5 (global
+for crystals and the tensor product rule), §3.2 (`B(λ)`), §5.2 (integral forms), Layer 5 (global
 bases), at the parameter `v = q⁻¹` of KLRAlgebras, Conventions.
 
 ### From TauCetiRoadmap.QuantumEnvelopingAlgebras
@@ -906,16 +906,14 @@ complexes).
 
 §11.2 (Koszulity and the Koszul dual).
 
-### From TauCetiRoadmap.TypeAHeckeAlgebras
-
-Cyclotomic Hecke algebras, for the Brundan–Kleshchev comparison used in 9.4 (Webster, Thm. 9.5,
-Prop. 9.6).
-
 ### From roadmaps not yet written
 
 - *A roadmap on BGG category `O`*: BGG and parabolic category `O` for `gl_N` (and for `gl_{n|m}`),
   projective functors, twisting and Enright–Shelton functors, and the Koszul grading
   (Beilinson–Ginzburg–Soergel, Backelin). Layer 9.4 and the Koszulity item of 9.3 consume it.
+- *A roadmap on the Brundan–Kleshchev isomorphism* between cyclotomic KLR algebras in type `A` and
+  blocks of cyclotomic Hecke algebras, which KLRAlgebras names among its downstream consumers.
+  Layer 9.4 consumes it (Webster, Thm. 9.5, Prop. 9.6).
 - *A roadmap on geometric KLR algebras*: Varagnolo–Vasserot's and Rouquier's realization of KLR and
   weighted KLR algebras as convolution algebras in equivariant Borel–Moore homology of quiver flag
   varieties, and the decomposition theorem argument identifying indecomposable projectives with
