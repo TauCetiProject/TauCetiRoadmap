@@ -111,12 +111,15 @@ roadmap's slugs start with its directory's name, as an umbrella's do, even when 
 - **GRH** (`GRH.toml`, list `GRH-items.md`): the Riemann hypothesis for Dirichlet L-functions, every
   roadmap under `TauCetiRoadmap/ShortGRH/` less their comparison layers. It is the goal of the
   umbrella `umbrellas/GRH`, which keeps working: `tauceti work --roadmap-only GRH --roadmap-targets
-  umbrellas/GRH-targets.md` works from the umbrella's list and `tauceti work --goal GRH` from this
-  one, and what either records for a section is carried into the other. The goal's list differs
-  only where this directory's reading does: layers with needs of their own text are items, and a
-  choice of route holds its section.
+  umbrellas/GRH-targets.md` works from the umbrella's list, and what either list records for a
+  section is carried into the other. The goal's list differs only where this directory's reading
+  does: layers with needs of their own text are items, sections of archived roadmaps stay as done
+  items, and a choice of route or an unresolved reference holds its section. It is not assignable:
+  twenty of the edges `cycle-exceptions.toml` sets aside are prerequisites their sections state
+  for part of their own text, so those sections are to be split in their READMEs first, as
+  `AlgebraicTopology` §4.8 was.
 - **LMFDB** (`LMFDB.toml`, list `LMFDB-items.md`): the definitions and theorems that the objects
-  displayed and searched in the LMFDB rest on, as sections and layers of 27 roadmaps and the 892
+  displayed and searched in the LMFDB rest on, as sections and layers of 27 roadmaps and the 917
   items they need. It is not assignable: its list publishes what the goal contains and in what
   order, and no worker takes items from it. Much of what its sections ask is already in the
   library, and nothing yet records that per section.
