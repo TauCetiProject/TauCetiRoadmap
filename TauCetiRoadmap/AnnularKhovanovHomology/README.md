@@ -476,11 +476,12 @@ Proposition 3).
 
 The increasing filtration `F_k` of the Khovanov complex in each quantum degree is finite. Apply the
 spectral sequence of a filtered complex of SpectralSequencesAndConvergence §5.1 to the decreasing
-reindexing `F^p = F_(−p)`. Prove that its first page is the annular homology, that it converges
+reindexing `F^p = F_(−p)` (Roberts, Lemma 1, for this spectral sequence). Prove that its first
+page is the annular homology, that it converges
 strongly to Khovanov homology with the induced filtration (§5.3 of that roadmap, degreewise finite
 filtrations), that `d₁ = 0` (the differential has no component of odd annular degree), and that the
 pages from the first on are invariants of annular links, by §3.5 and the functoriality of the
-spectral sequence in filtered homotopy equivalences (Roberts, Lemma 1). Deduce, over a field, that
+spectral sequence in filtered homotopy equivalences. Deduce, over a field, that
 `dim AKh^{h,q,*}(L) ≥ dim Kh^{h,q}(L)` for every `(h, q)`.
 
 Define the *annular state sum* of `D`, in `ℤ[q^±, s^±]`, as the sum over enhanced states of
@@ -687,7 +688,7 @@ vectors and Lie modules.
 ### 5.1 Horizontal traces of linear bicategories
 
 Define, for an `R`-linear bicategory `𝒞` and an endobifunctor `Σ` of it, the horizontal trace
-`hTr(𝒞, Σ)` (Beliakova–Putyra–Wehrli, §§3–4; Queffelec–Rose–Sartori, §4.3): objects are pairs
+`hTr(𝒞, Σ)` (Beliakova–Putyra–Wehrli, §3 and Definition 3.3; Queffelec–Rose–Sartori, §4.3): objects are pairs
 `(a, X)` of an object `a` and a 1-morphism `X : a → Σa`; a morphism `(a, X) → (b, Y)` is a class of
 pairs `(Z : a → b, φ : Σ(Z) ∘ X ⇒ Y ∘ Z)`, modulo the relation sliding a 2-morphism `Z ⇒ Z′` from one
 side of `φ` to the other. Prove that composition is well defined, `R`-linear and associative, and
@@ -1527,66 +1528,73 @@ representation and its faithfulness); TemperleyLiebOperatorAlgebras §2.1 (the s
 
 ## References
 
-Locators of works with an arXiv link follow the numbering of the arXiv version.
+Locators of works with an arXiv link follow the numbering of the arXiv version named in the entry,
+against which they were checked.
 
 - M. M. Asaeda, J. H. Przytycki, A. S. Sikora,
   [Categorification of the Kauffman bracket skein module of I-bundles over surfaces](https://arxiv.org/abs/math/0409414),
-  Algebr. Geom. Topol. 4 (2004), 1177–1210: Theorem 2.1 (the skein module and its basis of
+  Algebr. Geom. Topol. 4 (2004), 1177–1210 (arXiv:math/0409414v2): Theorem 2.1 (the skein module and its basis of
   multicurves), Theorem 5.1 (`d² = 0`), Theorem 6.2 (invariance), Theorem 8.1 and Corollary 8.2 (the
   Euler characteristic).
 - L. P. Roberts, [On knot Floer homology in double branched covers](https://arxiv.org/abs/0706.0741),
-  Geom. Topol. 17 (2013): §2 (the sutured annular complex and the image of the core), Lemma 1 (the
+  Geom. Topol. 17 (2013) (arXiv:0706.0741v2): §2 (the sutured annular complex and the image of the core), Lemma 1 (the
   spectral sequence to Khovanov homology).
 - J. E. Grigsby, A. M. Licata, S. M. Wehrli,
   [Annular Khovanov homology and knotted Schur–Weyl representations](https://arxiv.org/abs/1505.04386),
-  Compos. Math. 154 (2018): §4.2.1 (the `V`/`V*` assignment), Propositions 1–3 and 9, §9.1 with
+  Compos. Math. 154 (2018) (arXiv:1505.04386v1): §4.2.1 (the `V`/`V*` assignment), Propositions 1–3 and 9, §9.1 with
   Remark 11 and Proposition 13 (classical Schur–Weyl duality).
 - D. Auroux, J. E. Grigsby, S. M. Wehrli,
   [Sutured Khovanov homology, Hochschild homology, and the Ozsváth–Szabó spectral sequence](https://arxiv.org/abs/1303.1986),
-  Trans. Amer. Math. Soc. 367 (2015): §4.2 (the algebras `A_m` and their bimodules), Theorem 5.1.
+  Trans. Amer. Math. Soc. 367 (2015) (arXiv:1303.1986v1): §4.2 (the algebras `A_m` and their bimodules), Theorem 5.1.
 - A. Beliakova, K. Putyra, S. M. Wehrli,
   [Quantum link homology via trace functor I](https://arxiv.org/abs/1605.03523), Invent. Math. 215
-  (2019): §§3–4 (horizontal traces of endobicategories), §3.7, equation (3.30) (the twist `Σ_q`),
+  (2019) (arXiv:1605.03523v2): §3 with Definition 3.3 (horizontal traces of endobicategories), §3.7, equation (3.30) (the twist `Σ_q`),
   Theorem B and §6.3 (quantum annular homology).
 - H. Queffelec, D. E. V. Rose,
   [Sutured annular Khovanov–Rozansky homology](https://arxiv.org/abs/1506.08188), Trans. Amer.
-  Math. Soc. 370 (2018): §3.2 (horizontal traces), Lemma 4.1, Propositions 4.2 and 4.4 and
+  Math. Soc. 370 (2018) (arXiv:1506.08188v1): §3.2 (horizontal traces), Lemma 4.1, Propositions 4.2 and 4.4 and
   Corollary 4.5 (the annular `sl₂` theory through traces), §5 with Proposition 5.1, Lemma 5.2,
   Conjecture 5.4, Definition 5.5, Corollary 5.7 and Proposition 5.9 (annular `sl_N` homology, its
   `sl_N` action and Euler characteristic), Theorem 6.2 and Corollary 6.3 (the spectral sequence).
 - H. Queffelec, D. E. V. Rose, A. Sartori,
-  [Annular evaluation and link homology](https://arxiv.org/abs/1802.04131): Theorem 3.2 (annular
+  [Annular evaluation and link homology](https://arxiv.org/abs/1802.04131)
+  (arXiv:1802.04131v1): Theorem 3.2 (annular
   evaluation), Theorems 3.5–3.6, Proposition 3.7, Remark 3.8 and Theorem 3.9 (annular invariants and
   the functors `Υ_(𝒱,T)`), §4.3 (horizontal and vertical traces), §4.4 with Proposition 4.2,
   Theorem 4.3 and Lemma 4.4 (traces of foam categories), Theorem 4.1 (foamation), §5.4 (the other
   annular theories).
 - L. Rozansky,
-  [A categorification of the stable SU(2) Witten–Reshetikhin–Turaev invariant of links in S²×S¹](https://arxiv.org/abs/1011.1958):
+  [A categorification of the stable SU(2) Witten–Reshetikhin–Turaev invariant of links in S²×S¹](https://arxiv.org/abs/1011.1958)
+  (arXiv:1011.1958v1):
   Theorems 2.2 and 2.4 (links in `S² × S¹` as closures of tangles), Theorems 6.3 and 6.8 (the stable
   limit and the Hochschild description, over `ℚ`).
 - L. Rozansky,
   [An infinite torus braid yields a categorified Jones–Wenzl projector](https://arxiv.org/abs/1005.3266),
-  Fund. Math. 225 (2014): §2.2.3 (stabilization of torus braid complexes on any number of strands),
+  Fund. Math. 225 (2014) (arXiv:1005.3266v1): §2.2.3 (stabilization of torus braid complexes on any number of strands),
   §§3–4 (the infinite twist).
 - M. Willis, [Khovanov homology for links in #^r(S²×S¹)](https://arxiv.org/abs/1812.06584), Michigan
-  Math. J. 70 (2021): Theorems 1.1 and 3.9 (invariance up to overall grading shifts).
+  Math. J. 70 (2021) (arXiv:1812.06584v2): Theorems 1.1 and 3.9 (invariance up to overall grading shifts).
 - J. E. Grigsby, Y. Ni, [Sutured Khovanov homology distinguishes braids from other tangles](https://arxiv.org/abs/1305.2183),
-  Math. Res. Lett. 21 (2014): Propositions 2.4–2.5 (the top annular grading).
+  Math. Res. Lett. 21 (2014) (arXiv:1305.2183v2): Propositions 2.4–2.5 (the top annular grading).
 - H. R. Morton, *Threading knot diagrams*, Math. Proc. Cambridge Philos. Soc. 99 (1986): closed braids
   in the solid torus.
 - J. H. Przytycki, [Fundamentals of Kauffman bracket skein modules](https://arxiv.org/abs/math/9809113),
-  Kobe J. Math. 16 (1999): Theorem 2.3(b) and Theorem 3.1 (the skein module of `F × I` is free on
+  Kobe J. Math. 16 (1999) (arXiv:math/9809113v1): Theorem 2.3(b) and Theorem 3.1 (the skein module of `F × I` is free on
   the multicurves of `F`).
 - M. Khovanov, P. Seidel, [Quivers, Floer cohomology, and braid group actions](https://arxiv.org/abs/math/0006056),
-  J. Amer. Math. Soc. 15 (2002): §1b (the algebras `A_m`), §2d (the braid complexes).
+  J. Amer. Math. Soc. 15 (2002) (arXiv:math/0006056v2): §1b (the algebras `A_m`), §2d (the braid complexes).
+- A. Beliakova, M. Hogancamp, K. K. Putyra, S. M. Wehrli,
+  [On the functoriality of sl(2) tangle homology](https://arxiv.org/abs/1903.12194), Algebr. Geom.
+  Topol. 23 (2023) (arXiv:1903.12194v2): Theorem A (the 2-functor `E : BN × ℤ → Foam`, orienting
+  flat tangles and surfaces canonically, is an equivalence of bicategories onto gl(2) foams).
 - E. Gorsky, M. Hogancamp, P. Wedrich,
   [Derived traces of Soergel categories](https://arxiv.org/abs/2002.06110), Int. Math. Res. Not.
-  IMRN (2022): §5.5 with Definition 5.15 (the cyclic bar complex), Definition 5.5, Propositions 5.6
+  IMRN (2022) (arXiv:2002.06110v2): §5.5 with Definition 5.15 (the cyclic bar complex), Definition 5.5, Propositions 5.6
   and 5.8 and Theorem 5.19 (generation), §6.4 with Definition 6.16 and Remark 6.17 (the dg
   horizontal trace of a strict monoidal dg category), Remark 6.18 and Lemma 6.19 (relation with the
   underived trace), Proposition 6.20 (Hochschild chains), Lemma 6.21 and Remark 6.22 (traciators),
   Lemma 6.25 (pretriangulated hulls).
 - H. Queffelec, P. Wedrich,
   [Khovanov homology and categorification of skein modules](https://arxiv.org/abs/1806.03416),
-  Quantum Topol. 12 (2021): Definition 4.1 and Lemma 4.2 (movies of link cobordisms in
+  Quantum Topol. 12 (2021) (arXiv:1806.03416v1): Definition 4.1 and Lemma 4.2 (movies of link cobordisms in
   `S × [0, 1]²` and their movie moves supported over discs).
