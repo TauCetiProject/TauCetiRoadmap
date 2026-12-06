@@ -1184,6 +1184,14 @@ Riemann surfaces is biholomorphic (the open mapping theorem, and the nonvanishin
 of an injective holomorphic function), so Γ₁(N)\ℍ ≅ Y_μ(N)(ℂ) as Riemann surfaces, and the
 analytic order of a regular function at a point equals its algebraic order.
 
+**Canonical-polarization pairing contract.** Consume
+AbelianSchemesAndArithmeticModuli A3.5–A3.7's exact identity
+`e_n^A(P,λ_E^can(Q))=e_n^E(P,Q)`, with `λ_E^can=φ_{O(0)}` the positive
+principal polarization and `e_n^E` the existing equation-normalized elliptic pairing.
+There is one elliptic Weil pairing in these comparisons; neither a negative
+polarization nor an inverse PEL pairing is substituted. Its Tate realization is
+A4.1's pairing. At the standard frame `(τ/n,1/n)ᵗ` its value is ζ_n.
+
 For comparisons from full level, use the column frame `F_z=(P,Q)ᵗ=(z/N,1/N)ᵗ`,
 with `e_N(P,Q)=exp(2πi/N)`. Retaining `Q` gives the point-marked family; inverting
 `⟨Q⟩→μ_N`, `R↦e_N(P,R)`, gives `α_z`, with `α_z(e_N(P,Q))=Q`.
