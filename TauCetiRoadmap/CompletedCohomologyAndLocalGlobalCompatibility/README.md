@@ -4,9 +4,24 @@
 
 This roadmap builds it for modular curves, quaternionic Shimura curves and definite quaternion algebras, with the Hecke algebra and its Galois representation. Its subject, p-adic local–global compatibility, is how two-dimensional Galois representations occur in it. Every theorem keeps its source's hypotheses, small primes included.
 
-Emerton's main theorem concerns a continuous irreducible two-dimensional E-representation V of G_ℚ, ramified at finitely many primes and promodular: it comes from a point of the completed Hecke algebra. Suppose its reduction V̄ is absolutely irreducible and V̄|G_ℚp is not isomorphic to `χ ⊗ (1 ∗; 0 ε̄)` for any character χ, with ε̄ the mod p cyclotomic character. Then for some finite set Σ of primes containing p there is a nonzero map `B^can(V|G_ℚp) ⊗ ⊗′_{ℓ∉Σ} π_ℓ^can(V) → Hom_{G_ℚ}(V, Ĥ¹_E)`, equivariant for GL₂(ℚ_p) × GL₂(𝔸_f^Σ). Here B^can and π_ℓ^can are the inverse-transpose pullbacks of the supplied local correspondences of §1.0. When V|G_ℚp is neither a sum of two characters nor an extension of a character by itself, every such map is injective. If moreover the semisimplification of V̄|G_ℚp is not two copies of one character, then `Hom_{G_ℚ}(V, Ĥ¹_E) ≅ B^can(V|G_ℚp) ⊗ ⊗′_{ℓ≠p} π_ℓ^can(V)`, equivariantly for GL₂(𝔸_f).
+Emerton’s main theorem is stated here in the standard arithmetic normalization.
+Let V be a continuous irreducible two-dimensional E-representation of G_ℚ,
+ramified at finitely many primes, such that U=V^∨ is promodular in the
+cohomological Hecke realization. Assume the absolutely irreducible residual
+representation and local exclusions of §4.5. For some finite Σ containing p,
+there is a nonzero map
+`Π(V|G_ℚp) ⊗ ⊗′_{ℓ∉Σ} π_ℓ(V) → Hom_{G_ℚ}(V^∨, Ĥ¹_E)`.
+Under the stated local hypothesis it is injective; with p-distinguished
+residual representation it is the full adelic isomorphism. Π is the shared
+Colmez correspondence, and §1.0 proves the precise comparison with Emerton’s
+source normalization.
 
-For the mod p version, let p > 2 and ρ̄: G_ℚ → GL₂(k) be absolutely irreducible and modular, with ρ̄|G_ℚp of neither shape `χ ⊗ (1 ∗; 0 1)` nor `χ ⊗ (1 ∗; 0 ε̄)`. Then, for mod p cohomology H¹_k, `Hom_{G_ℚ}(ρ̄, H¹_k)` is, as a GL₂(𝔸_f)-representation, the restricted tensor product of the mod p local Langlands representation π̄^can=κ*π̄ of ρ̄|G_ℚp with the κ-pullbacks of the Emerton–Helm representations of ρ̄|G_ℚℓ for ℓ ≠ p. The GL₂(ℤ_p)-socle of π̄^can recovers the κ-transformed Serre weights; the conductor of the factor away from p recovers Serre's level.
+For the mod p version, let p>2 and V̄ be a two-dimensional arithmetic
+representation with Ū=V̄^∨ absolutely irreducible and modular. With the
+local exclusions of §4.6, the standard local factors give
+`Π̄(V̄_p) ⊗ ⊗′_(ℓ≠p) π_ℓ(V̄_ℓ) ≅ Hom_(G_ℚ)(V̄^∨,H¹_k)`.
+Their GL₂(ℤ_p)-socle gives W_std(V̄_p). Source weight labels are compared
+in §§0.2, 1.0 and 2.3–2.4.
 
 The patched module M∞ of Caraiani–Emerton–Gee–Geraghty–Paškūnas–Shin is built for GL_n(F), F/ℚ_p finite, p ∤ 2n. Emerton and Paškūnas show that its support is a union of components of the patched deformation ring, in general not all of them. For GL₂(ℚ_p) and p odd, Tung proves that every component of the potentially semistable deformation ring of each locally algebraic type meets this support, with the Breuil–Mézard identities. At p = 2, under explicit global hypotheses, Tung proves the analogous support theorem and deduces the 2-adic Breuil–Mézard conjecture for every ρ̄: G_ℚ2 → GL₂(k).
 
@@ -31,7 +46,14 @@ Layer 0 adapts the local correspondences to cohomology and builds Scholze's func
   ρ_f has weights (k−1,0), and the cohomological factor V_f=ρ_f^∨ has weights
   (0,1−k). In §6.3, a>b are weights of V, not of its dual.
 - `V_f` denotes the cohomological Galois factor of an eigenform, with geometric Frobenius polynomial `X² − a_ℓ(f)X + χ(ℓ)ℓ^{k−1}`. Its dual is the usual arithmetic-Frobenius representation with the same polynomial. Pan’s quaternionic determinant `ψε^{-1}` and Tung’s `ψ_Tε` are kept in their own conventions; identifying their characters and reciprocal Hecke operators is the normalisation comparison specified below.
-- B denotes the p-adic local Langlands correspondence for `GL₂(ℚ_p)` in Kisin's deformation-theoretic formulation; `π_ℓ(V)` for `ℓ ≠ p` is Emerton's modified local Langlands representation (the generic one in the Tate normalisation). The smooth factor `π_p^gen(V)` in §§0.3 and 6.3 is the Breuil–Schneider/Colmez factor transported from PadicLocalLanglandsForGL2Qp §1.7, including its full reducible principal series when the crystalline parameter is nongeneric.
+- Π(V) is the standard Colmez correspondence already supplied by
+  PadicLocalLanglandsForGL2Qp, with central character det(V)ε⁻¹ and
+  covariant Montréal recovery V_Col(Π(V))=V. The standard arithmetic
+  smooth factor is π_ℓ(V), with the generic Tate normalization fixed in §1.0.
+  Source formulas use B_Em(U)=Π(U(1)), π_ℓ^Em(U)=π_ℓ(U(1)), and
+  MF=V_Col(−1). The source variable U is cohomological; V=U^∨ is arithmetic.
+  The public local–global target is Hom_(G_ℚ)(V^∨,Ĥ¹_E).
+
 - A residual representation ρ̄ is p-distinguished if `ρ̄|G_{ℚ_p}` is not, after semisimplification, the sum of two copies of one character; Assumption 3.3.1 excludes `ρ̄|G_{ℚ_p} ≅ χ ⊗ (1 ∗; 0 ε̄)`.
 - Every theorem keeps its source's hypotheses, including small primes: Emerton's main results need ρ̄ absolutely irreducible and the exclusions above, his mod p theorem needs `p > 2`, Tung treats all odd p and `p = 2` separately, and Pan assumes p odd and excludes a block at `p = 3`.
 
@@ -71,9 +93,14 @@ Construct Emerton’s ordinary-parts functor `Ord_B` on admissible representatio
 
 *Needs:* PadicLocalLanglandsForGL2Qp §§0.1, 0.3 (shared dualities and admissible Banach category); CompletedCohomologyPartII §§3.13–3.16; SmoothRepresentationsOfLocalGroups SR.0–SR.2; OverconvergentAutomorphicForms §0.6 (generic Jacquet functor and its normalization).
 
+The standard mod-p and Banach factors Π̄(V̄), Π(V) in the modular
+exports are the carriers of PadicLocalLanglandsForGL2Qp. Sections 0.2–0.4
+also construct the explicitly labelled Emerton adapter on those carriers
+for source deformation, quaternionic and homological comparisons.
+
 ### 0.2 Mod-p local Langlands and the Montréal functor
 
-Transport the finite-length correspondence of PadicLocalLanglandsForGL2Qp §§3.3 and 5.7 through the following cohomological adapter. Colmez’s Montréal functor MF (and Paškūnas’s normalisation V̌) on admissible finite-length G-representations is exact and compatible with central characters. For ρ̄: `G_{ℚ_p} → GL_2(k)` not a twist of (1 ∗; 0 ε̄), the transported π̄ satisfies `MF(π̄) ≅ ρ̄`, has central character `det(ρ̄)`ε̄ and has no finite-dimensional subobject or quotient (Emerton lg Theorem 3.3.2). For irreducible ρ̄ retain the explicit supersingular correspondence attached to `Ind ω_2^{r+1}`, used in DLB Lemme 5.6 and the socle description of Serre weights. Needed by: §4.1, §4.6, §5.3, §5.4, §5.6, §6.4.
+Transport the finite-length correspondence of PadicLocalLanglandsForGL2Qp §§3.3 and 5.7 through the following cohomological adapter. Emerton’s source-normalized Montréal functor MF (and Paškūnas’s normalisation V̌) on admissible finite-length G-representations is exact and compatible with central characters. For ρ̄: `G_{ℚ_p} → GL_2(k)` not a twist of (1 ∗; 0 ε̄), the transported π̄ satisfies `MF(π̄) ≅ ρ̄`, has central character `det(ρ̄)`ε̄ and has no finite-dimensional subobject or quotient (Emerton lg Theorem 3.3.2). Retain the source supersingular classification with its source weight labels. Needed by: §4.1, §4.6, §5.3, §5.4, §5.6, §6.4.
 
 Import the Montréal functor of PadicLocalLanglandsForGL2Qp §3.2 on the fixed-central-character finite-length category, with its compact and residually finite-length Banach extensions, and the dictionary between blocks and residual Galois representations: the bijection `B ↔ ρ̄_B` of its §5.2, with the block identifications of its §5.6. Construct here its adapter to the cohomological normalisation and transport the supplied full mod-p correspondence for two-dimensional local Galois representations, with twists, central characters, subquotients and the supersingular classification as API (EM11 §§3.2–3.4). Maintain the distinction between Colmez’s covariant convention and the compact-dual convention V̌. Write V_Col for the covariant Galois functor of PadicLocalLanglandsForGL2Qp §3.2: `V_Col(π) ≅ MF(π)(ε)`. For the compact dual M of a smooth representation with central character ψ, M has central character `ψ⁻¹` and `V̌(M) = V_Col(M^∨)^∨(ψε)`. These are the normalisation comparisons of Nakamura Lemma B.23, p. 100, on the imported functor, including after its specified inverse-limit extensions.
 
@@ -85,15 +112,22 @@ Import the Montréal functor of PadicLocalLanglandsForGL2Qp §3.2 on the fixed-c
 - For π̄ in the excluded cyclotomic-extension range, the no-finite-dimensional-subquotient assertion is not applied.
 - A scalar residual restriction and a split sum of distinct characters remain distinct cases; the correspondence does not make their endomorphism algebras equal.
 
+The standard torsion correspondence is Π̄(V̄) from the shared roadmap,
+with V_Col(Π̄(V̄))=V̄ and central character det(V̄)ε̄⁻¹. Prove the adapter
+Π̄(ρ̄^∨)≅κ*π̄_Em(ρ̄), where π̄_Em is the π̄ of this section.
+For V̄=Ind ω₂^(r+1), up to the specified unramified twist, the standard
+Π̄(V̄) has Sym^r k² in its K-socle, as used in DLB Lemme 5.6.
+Section 0.5 supplies the source-to-standard Serre-weight comparison.
+
 ### 0.3 Banach local Langlands, algebraic vectors and compact types
 
-Transport the local contracts of PadicLocalLanglandsForGL2Qp §§3.7–3.8 and 4.1–4.4 to §0.2’s cohomological convention, with the following hypotheses and conclusions. (i) Topological irreducibility of `B(V)` for absolutely irreducible V (Emerton lg Proposition 3.3.24; Colmez Theorem 0.17(ii)); (ii) Colmez’s non-vanishing of locally algebraic vectors for de Rham V with distinct Hodge–Tate weights (Theorem VI.6.18) and the description `B(V)_{l.alg} ≅ Sym^{a−b−1} ⊗ det^{b+1} ⊗ π_p^gen(V)` in the crystabelline and semistable cases (Theorem VI.6.50) and its dependence only on `π_p^gen(V)` and the weights (Theorem VI.6.42); (iii) Berger–Breuil (Sur quelques représentations potentiellement cristallines de GL₂(ℚ_p), Définition 4.2.4, Théorème 4.3.1, p. 38, and Corollaires 5.3.1–5.3.3, p. 52): for crystalline, absolutely irreducible and non-exceptional V, so that `π_p^gen(V)` is an unramified principal series and the crystalline Frobenius eigenvalues are distinct, `B(V)` is the universal unitary completion of its correctly normalised locally algebraic factor, giving the extension property for maps from that factor for unitary Banach Π; (iv) Colmez’s locally algebraic vectors for potentially semistable V in the form used by Tung (Corollary 4.3). The potentially crystalline, non-crystabelline case of Emerton lg Theorem 3.3.22 is the global argument of §6.3. Use §0.3’s locally algebraic vectors, Berger–Breuil completion and Henniart types in their precise local ranges. Keep the a,b convention, including the normalisation bridge below. Crystalline applications at p=2 and at exceptional double-root parameters use the nonspecial crystalline completion comparison below. Needed by: §4.5, §4.4, §4.9, §4.11, §5.4, §6.1, §6.3.
+Transport the local contracts of PadicLocalLanglandsForGL2Qp §§3.7–3.8 and 4.1–4.4 to §0.2’s cohomological convention, with the following hypotheses and conclusions. (i) Topological irreducibility of `B_Em(V)` for absolutely irreducible V (Emerton lg Proposition 3.3.24; Colmez Theorem 0.17(ii)); (ii) Colmez’s non-vanishing of locally algebraic vectors for de Rham V with distinct Hodge–Tate weights (Theorem VI.6.18) and the description `B_Em(V)_{l.alg} ≅ Sym^{a−b−1} ⊗ det^{b+1} ⊗ π_p^{gen,Em}(V)` in the crystabelline and semistable cases (Theorem VI.6.50) and its dependence only on `π_p^{gen,Em}(V)` and the weights (Theorem VI.6.42); (iii) Berger–Breuil (Sur quelques représentations potentiellement cristallines de GL₂(ℚ_p), Définition 4.2.4, Théorème 4.3.1, p. 38, and Corollaires 5.3.1–5.3.3, p. 52): for crystalline, absolutely irreducible and non-exceptional V, so that `π_p^{gen,Em}(V)` is an unramified principal series and the crystalline Frobenius eigenvalues are distinct, `B_Em(V)` is the universal unitary completion of its correctly normalised locally algebraic factor, giving the extension property for maps from that factor for unitary Banach Π; (iv) Colmez’s locally algebraic vectors for potentially semistable V in the form used by Tung (Corollary 4.3). The potentially crystalline, non-crystabelline case of Emerton lg Theorem 3.3.22 is the global argument of §6.3. Use §0.3’s locally algebraic vectors, Berger–Breuil completion and Henniart types in their precise local ranges. Keep the a,b convention, including the normalisation bridge below. Crystalline applications at p=2 and at exceptional double-root parameters use the nonspecial crystalline completion comparison below. Needed by: §4.5, §4.4, §4.9, §4.11, §5.4, §6.1, §6.3.
 
-Transport the supplied Banach correspondence to `B(V)` on the domain of EM11 Definition 3.3.15: V has a stable O-lattice whose reduction satisfies Assumption 3.3.1 and whose deformation lies in `Def^{crys}`. Retain admissibility, unitarity, functoriality on that domain, twists that remain in it, central character `det(V)ε` in the cohomological convention, duality and Montréal recovery. For absolutely irreducible V at every p, transport Colmez’s supplied functor from Théorème 0.17 and Remarque 0.18 of Représentations de GL₂(ℚ_p) et (φ,Γ)-modules and its all-prime extension/recovery from Colmez–Dospinescu–Paškūnas, The p-adic local Langlands correspondence for GL₂(ℚ_p), Theorem 1.1, with the dual convention explicitly transported to this one. The reducible and small-prime applications of the deformation construction retain the lattice/`Def^{crys}` hypotheses; DLB §5.1’s family retains absolute residual local irreducibility. Use PadicLocalLanglandsForGL2Qp §4.1’s locally algebraic subspace, the sum of images of equivariant maps from finite-dimensional algebraic representations tensored with smooth representations; transport its naturality and finite-dimensional algebraic-twist comparisons to the cohomological convention. Import the common supercuspidal type of PadicLocalLanglandsForGL2Qp §4.4: for every nonarchimedean local field F, including dyadic ones, and every supercuspidal inertial class of `GL₂(F)`, the irreducible `K_F = GL₂(O_F)`-type over algebraically closed characteristic-zero coefficients whose Hom into an irreducible smooth π has dimension one in that class and zero outside it, with invariance under unramified twist. Construct only the cohomological type scalar-extension comparison: §4.4’s Hom comparison `E′ ⊗_E Hom_{K_F}(σ, π) ≅ Hom_{K_F}(E′ ⊗_E σ, E′ ⊗_E π)` for absolutely irreducible models over a sufficiently large finite E containing a field of definition for the type and its inertial class, and its faithfully flat descent of the occurrence criterion, transported to §0.2’s cohomological convention. No second occurrence theorem is stated here. Prove the reducible Banach structure comparison, in the cohomological convention, on the domain of Definition 3.3.15 for an ordered extension `0→χ₁→V→χ₂→0`, with central character `χ₁χ₂ε` and Montréal recovery of that extension: EM11 Proposition 3.4.2 gives the principal-series extension when `χ₁χ₂⁻¹≠ε`, with splitting exactly when V splits; Proposition 3.4.5 gives the three-step filtration when `χ₁χ₂⁻¹=ε`. Carry the stable-lattice and residual exclusions in both statements, including at small primes. These are separate cohomological structure comparisons; the global extension of the locally algebraic formula is §6.3 (EM11 §§3.3–3.4; DLB §5.1).
+Transport the supplied Banach correspondence to `B_Em(V)` on the domain of EM11 Definition 3.3.15: V has a stable O-lattice whose reduction satisfies Assumption 3.3.1 and whose deformation lies in `Def^{crys}`. Retain admissibility, unitarity, functoriality on that domain, twists that remain in it, central character `det(V)ε` in the cohomological convention, duality and Montréal recovery. For absolutely irreducible V at every p, transport Colmez’s supplied functor from Théorème 0.17 and Remarque 0.18 of Représentations de GL₂(ℚ_p) et (φ,Γ)-modules and its all-prime extension/recovery from Colmez–Dospinescu–Paškūnas, The p-adic local Langlands correspondence for GL₂(ℚ_p), Theorem 1.1, with the dual convention explicitly transported to this one. The reducible and small-prime applications of the deformation construction retain the lattice/`Def^{crys}` hypotheses; DLB §5.1’s family retains absolute residual local irreducibility. Use PadicLocalLanglandsForGL2Qp §4.1’s locally algebraic subspace, the sum of images of equivariant maps from finite-dimensional algebraic representations tensored with smooth representations; transport its naturality and finite-dimensional algebraic-twist comparisons to the cohomological convention. Import the common supercuspidal type of PadicLocalLanglandsForGL2Qp §4.4: for every nonarchimedean local field F, including dyadic ones, and every supercuspidal inertial class of `GL₂(F)`, the irreducible `K_F = GL₂(O_F)`-type over algebraically closed characteristic-zero coefficients whose Hom into an irreducible smooth π has dimension one in that class and zero outside it, with invariance under unramified twist. Construct only the cohomological type scalar-extension comparison: §4.4’s Hom comparison `E′ ⊗_E Hom_{K_F}(σ, π) ≅ Hom_{K_F}(E′ ⊗_E σ, E′ ⊗_E π)` for absolutely irreducible models over a sufficiently large finite E containing a field of definition for the type and its inertial class, and its faithfully flat descent of the occurrence criterion, transported to §0.2’s cohomological convention. No second occurrence theorem is stated here. Prove the reducible Banach structure comparison, in the cohomological convention, on the domain of Definition 3.3.15 for an ordered extension `0→χ₁→V→χ₂→0`, with central character `χ₁χ₂ε` and Montréal recovery of that extension: EM11 Proposition 3.4.2 gives the principal-series extension when `χ₁χ₂⁻¹≠ε`, with splitting exactly when V splits; Proposition 3.4.5 gives the three-step filtration when `χ₁χ₂⁻¹=ε`. Carry the stable-lattice and residual exclusions in both statements, including at small primes. These are separate cohomological structure comparisons; the global extension of the locally algebraic formula is §6.3 (EM11 §§3.3–3.4; DLB §5.1).
 
 Construct the nonspecial crystalline completion comparison, the cohomological adapter of PadicLocalLanglandsForGL2Qp §§3.8 and 4.3, for every prime p: for a trianguline parameter `s = (δ₁, δ₂, ℒ) ∈ S_irr ∩ S_*^cris` which is nonspecial in CDP §3.3.4, identify `Π(s)` with the universal unitary completion of `B^alg(δ₁,δ₂)`. In particular, every continuous E-linear G-map from this locally algebraic factor to a unitary E-Banach representation extends uniquely to `Π(s)`. Transport the Galois and central-character convention through §0.2 and the algebraic weight through the stated Hodge–Tate convention. For §4.9’s crystalline absolutely irreducible ρ with distinct weights `a < b` and spherical irreducible smooth factor `σ_p`, this factor is `σ_p ⊗ Sym^{b−a−1}E² ⊗ det^a`. Nonspecial does not exclude the exceptional double-root crystalline parameter. Source: Colmez–Dospinescu–Paškūnas (CDP), Theorem 3.23(a), §3.3.4, pp. 25–26, including the exceptional-case proof at p=2.
 
-The smooth factor `π_p^gen(V)` is the generic Breuil–Schneider/Colmez factor of the Weil–Deligne parameter, with monodromy retained, transported through PadicLocalLanglandsForGL2Qp §1.7 and the cohomological/dual normalisation above. For a zero-monodromy parameter that is a character twist of an unramified pair with Frobenius eigenvalue ratio `p` or `p⁻¹`, retain the full reducible principal series, an extension of a determinant character by its Steinberg twist, rather than its one-dimensional Langlands quotient. For nonzero monodromy use the corresponding Steinberg factor; for an irreducible parameter it is the supercuspidal factor. The bridge to irreducible classical local Langlands applies in its generic range. Source: Breuil–Schneider, *First steps towards p-adic Langlands functoriality*, §1, pp. 2–3, and §4, pp. 14–17; Colmez §VI.6.11, p. 192.
+The smooth factor `π_p^{gen,Em}(V)` is the generic Breuil–Schneider/Colmez factor of the Weil–Deligne parameter, with monodromy retained, transported through PadicLocalLanglandsForGL2Qp §1.7 and the cohomological/dual normalisation above. For a zero-monodromy parameter that is a character twist of an unramified pair with Frobenius eigenvalue ratio `p` or `p⁻¹`, retain the full reducible principal series, an extension of a determinant character by its Steinberg twist, rather than its one-dimensional Langlands quotient. For nonzero monodromy use the corresponding Steinberg factor; for an irreducible parameter it is the supercuspidal factor. The bridge to irreducible classical local Langlands applies in its generic range. Source: Breuil–Schneider, *First steps towards p-adic Langlands functoriality*, §1, pp. 2–3, and §4, pp. 14–17; Colmez §VI.6.11, p. 192.
 
 **Checks.**
 
@@ -105,12 +139,12 @@ The smooth factor `π_p^gen(V)` is the generic Breuil–Schneider/Colmez factor 
 - For reducible V retain its extension class: a split sum and a nonsplit extension have the same semisimplification but are different recovery targets.
 - After extending E to an algebraic closure, the cohomological type scalar-extension comparison and §4.4’s multiplicity-one theorem give Hom multiplicity one for the type in its inertial class and zero for a different inertial class.
 
-- For absolutely irreducible V, `B(V)` is topologically irreducible; a direct sum of two characters must not be forced into that case.
+- For absolutely irreducible V, `B_Em(V)` is topologically irreducible; a direct sum of two characters must not be forced into that case.
 - For a de Rham V with distinct weights the locally algebraic subspace is nonzero, whereas coincident weights do not satisfy this criterion.
 - A scalar character twist changes the determinant and central character as prescribed, including the cyclotomic factor.
 - The zero representation has no nonzero locally algebraic vectors; a finite-dimensional algebraic representation tensored with a smooth one is entirely locally algebraic.
 - A character of infinite analytic weight is not made algebraic by declaring its vectors smooth.
-- For a crystalline, irreducible, non-exceptional V with unramified smooth factor, Berger–Breuil recovers `B(V)` as the universal unitary completion; the exceptional double-root case uses the nonspecial crystalline completion comparison, rather than Corollaires 5.3.1–5.3.3. The potentially crystalline non-crystabelline case retains the separate argument of §6.3.
+- For a crystalline, irreducible, non-exceptional V with unramified smooth factor, Berger–Breuil recovers `B_Em(V)` as the universal unitary completion; the exceptional double-root case uses the nonspecial crystalline completion comparison, rather than Corollaires 5.3.1–5.3.3. The potentially crystalline non-crystabelline case retains the separate argument of §6.3.
 - By §4.4, a supercuspidal representation contains its type exactly once; a representation with a different inertial class does not contain it.
 - By §4.4’s unramified-twist invariance, twisting preserves the type while changing the Frobenius parameter; the type alone does not determine that parameter.
 - The trivial smooth type tests the unramified class and is not a substitute for a ramified supercuspidal type.
@@ -122,6 +156,21 @@ The smooth factor `π_p^gen(V)` is the generic Breuil–Schneider/Colmez factor 
 (i) Kisin’s theorem (Emerton lg Theorem 3.3.13): `Def^*(π̄) → Def(ρ̄)` fully faithful, restricting to an equivalence `Def^{crys}(π̄) ≅ Def^{crys}(ρ̄)` (and `Def^{crys} = Def` under Assumption 3.3.1, Emerton Remark 3.3.14); (ii) the universal deformation `π_p` of `π̄_p` over `R_p` when `End(ρ̄_p) = k`, and for absolutely irreducible `ρ̄_p` the orthonormalizable admissible family `Π^{univ}` with `Π^{univ} ⊗ k(𝔭) ≅ Π(𝔭)` (DLB §13); (iii) Paškūnas’s blocks of the category of compact `O[[GL_2(ℤ_p)]]`-modules with G-action and central character, the projective envelope `P_B` of the sum of the block simples, with `E_B = End(P_B)` finite over the image of the central pseudo-deformation map (Pan Theorems 3.4.5–3.4.6, Corollary 3.4.12); no general integral centre isomorphism is assumed, the finite generation of `Hom(P_B, M)` over `E_B` for admissible duals (Paškūnas, Image of Colmez’s functor, Proposition 4.17), Theorem 1.10 of that paper (irreducible subquotients of a specialisation at an absolutely irreducible point are isomorphic), and the projective envelope P̃ of the dual of the socle of `π̄_p` with `R_p ≅ End(P̃)` and `π_p^* ≅ P̃` (Nakamura Proposition B.26); (iv) the 2-adic versions used by Tung. Use Kisin’s deformation comparison for (i) and Nakamura’s projective-envelope identification under `p ≥ 5` and its two residual exclusions. Use the finite central map at small p, with its stated p-torsion qualifications; Pan Corollary 3.4.12 only supplies a finite central map for a product block, not an integral centre isomorphism. Match these precise ranges, including dyadic comparison, in every use. Import the dual-envelope and removal-of-envelope comparisons from PadicLocalLanglandsForGL2Qp §§5.8–5.9 for `p ≥ 3`, with `End(ρ̄_p)=k` and both twists of `(ε̄ *; 0 1)` and `(1 *; 0 ε̄)` excluded. Its §5.8 also supplies the universal family for absolutely irreducible residual representations at every prime. Needed by: §4.1, §4.4, §4.7, §4.8, §4.9, §4.10, §4.11, §5.4, §5.6.
 
 Import the blocks B of PadicLocalLanglandsForGL2Qp §§2.2–2.3 and 5.1 with their projective envelopes `P_B`, `E_B = End(P_B)`, the centre `Z_B` and reconstruction, and its §§5.6, 5.12 block-centre map `ι_B` with the `p = 2, 3` qualifications and the full Weil–Deligne type identification of its §5.12. Import the deformation functors of π̄ on local Artinian O-algebras with residue k and their continuous complete-local extensions, Kisin’s comparison and the common envelope identifications from its §§5.7–5.9. Import also §5.8’s all-prime orthonormalizable universal family for absolutely irreducible `ρ̄_p`, with `MF(Π^{univ}) ≅ ρ^{univ}`, central character `det(ρ^{univ})ε` and its continuous coefficient-change and fibre comparisons. Construct here only the cohomological coefficient, continuous-dual and determinant adapters and Paškūnas’s product blocks for `∏_{v|p} GL₂(ℚ_p)` with their finite central map. Their API includes tangent and coefficient-change maps, twists, central-character restriction, continuous duality, envelope lifting and uniqueness, and specialisation at primes. The universal deformation requires scalar residual endomorphisms; the orthonormalizable universal family in DLB §13 retains absolute local irreducibility. Product blocks retain their finite central map; no general integral centre isomorphism is asserted. Tung-2 §6 uses the `p = 2` blocks of PadicLocalLanglandsForGL2Qp §§2.2–2.3 and 5.1. The envelope comparisons retain the integral fixed-character input of Paškūnas 2016 §2.2, Propositions 2.8–2.14 and Theorem 2.22, pp. 8–16, at `p = 3`; the all-prime family retains DLB §13, p. 69’s absolute residual irreducibility.
+
+For an arithmetic deformation R_A, the standard family Π(R_A) and its
+recovery V_Col(Π(R_A))=R_A use the shared Colmez construction. Its residual
+representation is Π̄(R̄). Retain the shared absolute-irreducibility or stated
+source deformation-domain hypotheses for its existence. The following
+duality identifies it with the modular source adapter.
+
+For the modular standard factors, construct the involution of fixed-rank
+Galois deformation functors U_A↦U_A^∨, with the induced canonical
+isomorphism R_(ρ̄_p^∨)≅R_(ρ̄_p). Fixed determinants are inverted and
+residual scalar endomorphisms are preserved. Under this isomorphism the
+standard Colmez family of the arithmetic dual has underlying representation
+κ*π_p^Em. Compare its projective envelope and block with the shared standard
+Colmez envelope using the same equivalence; retain both compact-dual
+variance and the stated cyclotomic-extension exclusions.
 
 **Checks.**
 
@@ -140,7 +189,13 @@ Import the blocks B of PadicLocalLanglandsForGL2Qp §§2.2–2.3 and 5.1 with th
 
 Supply the local Serre-weight Hecke module and its identification with `Hom_K(V,π̄)` in EM11 §3.5, Definitions 3.5.2–3.5.4 and Lemma 3.5.5, pp. 31–32. `H(V) ≅ k[T,Z,Z^{-1}]`; the explicit geometric-Frobenius action for reducible `ρ̄_p` and `T = 0` for absolutely irreducible `ρ̄_p` must use the cohomological weight convention obtained from AlgebraicModularFormsAndSerreWeights §§4.2–4.5 by the dual and Frobenius dictionary of the Conventions. The Montréal and supersingular definitions of §0.2 alone do not state this Hecke-module comparison. Needed by: §2.4, §4.4.
 
-Define the local Serre-weight set `W(ρ̄_p)` on the carrier of isomorphism classes of irreducible k-representations of GL₂(𝔽_p), inflated to K. Its representatives are `(Sym^r k²)^dual ⊗ det^s` with `0≤r≤p−1`, `0≤s≤p−2`. Use the cohomological inertia/extension recipe in EM11 §3.5, pp. 31–32: the two niveau-two weights in the absolutely irreducible case, and the reducible extension criterion, including the peu-ramifiée condition for determinant weights. Retain the chosen coefficient field over which the required characters are defined, with scalar-extension descent. Under Assumption 3.3.1 prove the Serre-weight socle comparison: membership is equivalent to nonzero `Hom_K(V,π̄)`, with the Hecke-module identification of Lemma 3.5.5. For every irreducible Serre weight V, define its compact-induction Hecke action and the resulting module on `Hom_K(V, π̄)`. Require evaluation, character twists, the T and invertible Z actions and the comparison with the predicted Galois weights as API, with the geometric-Frobenius convention of §3.2 (EM11 Definitions 3.5.2–3.5.4 and Lemma 3.5.5).
+Define the local Serre-weight set `W_Em(ρ̄_p)` on the carrier of isomorphism classes of irreducible k-representations of GL₂(𝔽_p), inflated to K. Its representatives are `(Sym^r k²)^dual ⊗ det^s` with `0≤r≤p−1`, `0≤s≤p−2`. Use the cohomological inertia/extension recipe in EM11 §3.5, pp. 31–32: the two niveau-two weights in the absolutely irreducible case, and the reducible extension criterion, including the peu-ramifiée condition for determinant weights. Retain the chosen coefficient field over which the required characters are defined, with scalar-extension descent. Under Assumption 3.3.1 prove the Serre-weight socle comparison: membership is equivalent to nonzero `Hom_K(V,π̄)`, with the Hecke-module identification of Lemma 3.5.5. For every irreducible Serre weight V, define its compact-induction Hecke action and the resulting module on `Hom_K(V, π̄)`. Require evaluation, character twists, the T and invertible Z actions and the comparison with the predicted Galois weights as API, with the geometric-Frobenius convention of §3.2 (EM11 Definitions 3.5.2–3.5.4 and Lemma 3.5.5).
+
+Define the standard label by W_std(V̄)=κ*W_Em(V̄^∨) and prove its
+agreement with the standard Colmez K-socle in the stated range. For the
+actual source recipe, κ*((Sym^r k²)^∨⊗det^s)=Sym^r k²⊗det^(−s),
+with 0≤r≤p−1. This identity is on residual weights; integral coefficient
+systems retain the literal pulled-back lattices as in §1.0.
 
 **Checks.**
 
@@ -309,8 +364,9 @@ The determinant in ρ belongs to the realization of its torsion frames.
 
 For every source local factor M, coefficient type, family, compact dual and
 fixed-central-character block used in the modular lane, write M^can=κ*M.
-In particular B^can(V)=κ*B(V), π_ℓ^can(V)=κ*π_ℓ(V). B and π in §0 remain the
-suppliers' specified local normalizations. Source deformation/evaluation maps
+For local Langlands, use the standard factors Π and π_ℓ identified below;
+B_Em and π_ℓ^Em in §0 are the explicitly labelled source adapters.
+Source deformation/evaluation maps
 are transported on every representation factor; their Galois factors and
 coefficient rings are unchanged. κ* is an exact involutive equivalence, commutes
 with completed tensor products, duals and coefficient limits, and takes K-fixed
@@ -319,9 +375,8 @@ and the modular exports of Layer 6. The definite/quaternionic source actions
 are their separately specified actions; comparisons to this modular lane must
 apply κ* on the GL₂ factors rather than identifying the two actions.
 
-In particular B^can(V) has central character (det(V)ε)⁻¹ and
-π̄^can(ρ̄) has (det(ρ̄)ε̄)⁻¹. Its Galois recovery functor is the supplied
-source recovery functor precomposed by κ*, not the unmodified source functor.
+The central character of κ*B_Em(U) is (det(U)ε)⁻¹. Its recovery
+under V_Col is U^∨, by the standard-factor identity below.
 A source central character Ω becomes Ω⁻¹, and at the diagonal torus
 (χ₁⊗χ₂) becomes χ₁⁻¹⊗χ₂⁻¹. κ exchanges upper and lower Borels; converting
 back to the upper Borel exchanges the two characters as well. Transport
@@ -337,6 +392,33 @@ The same formula for Serre weights reads s↦−r−s modulo p−1. Type lattice
 use the literal κ-pullback; rational symmetric-power identifications are not
 asserted to be integral perfect pairings.
 
+**Standard arithmetic local factors.** Write Π(V) for the existing
+Colmez correspondence of PadicLocalLanglandsForGL2Qp, with
+V_Col(Π(V))=V and central character det(V)ε⁻¹. The source adapter is
+B_Em(U)=Π(U(1)), since V_Col=MF(1). At ℓ≠p define the standard
+arithmetic smooth factor on the supplied modified generic local-Langlands
+carrier by π_ℓ(V)=π_ℓ^Em(V(−1)); retain its full generic representation
+at a nongeneric parameter and prove its compatibility with this twist.
+Use the analogous normalization π_p^gen for the smooth factor of Π.
+
+Prove κ(g)=det(g)⁻¹JgJ⁻¹ for J=[[0,1],[-1,0]]. For the source factors
+B_Em(U) and π_ℓ^Em(U), the central character is det(U)ε, so twisting
+compatibility gives
+
+```text
+κ*B_Em(U) ≅ B_Em(U^∨(−1)) = Π(U^∨),
+κ*π_ℓ^Em(U) ≅ π_ℓ^Em(U^∨(−1)) = π_ℓ(U^∨).
+```
+
+These are natural isomorphisms on the supplied local carriers, including
+coefficient change and the specified integral lattices. Thus the public
+arithmetic representation is V=U^∨ and the cohomological Galois factor is
+V^∨. Standard local factors Π(V),π_ℓ(V) carry their usual group actions.
+The κ notation records the comparison with source actions and coefficient
+types; it is not a redefinition of the standard local correspondences.
+For residual factors, Π̄(ρ̄^∨)≅κ*π̄_Em(ρ̄), with central character
+(det(ρ̄)ε̄)⁻¹. The standard Serre weights satisfy W_std(ρ̄^∨)=κ*W_Em(ρ̄).
+
 At a spherical prime ℓ, let T_ℓ,S_ℓ be the canonical double cosets of
 diag(ℓ,1),diag(ℓ,ℓ). The source operators obey
 
@@ -347,8 +429,11 @@ A_ℓ := S_ℓ⁻¹ T_ℓ = T_ℓ^Em,    D_ℓ := S_ℓ⁻¹ = S_ℓ^Em.
 
 Use A_ℓ,D_ℓ for the arithmetic/source-normalized Hecke algebra, residual ideals,
 classical eigenvalues and Galois polynomials in the modular lane below.
-Thus geometric Frobenius on the retained cohomological V has polynomial
+Thus geometric Frobenius on the cohomological U has polynomial
 `X²−A_ℓX+ℓD_ℓ`; equivalently `S_ℓX²−T_ℓX+ℓ` annihilates it.
+The arithmetic V=U^∨ has the same polynomial at arithmetic Frobenius.
+The Hecke labels, residual ideals and q-expansion comparisons retain these
+specified operators when the local factors are written in standard notation.
 At ramified levels transport the actual double coset through κ; the spherical
 formula alone does not identify an ordinary U operator.
 
@@ -694,7 +779,7 @@ and compact-support comparison. Here W denotes the canonical fibre
 representation, so the source representation is κ*W. Ext with Ĥ⁰ vanishes
 except in degrees 0,3, and those terms vanish unless W is one-dimensional.
 For a cuspidal newform f, deduce the canonical embedding
-`V_f⊗π^can(V_f)⊗Sym^(k−2)E² ↪ Ĥ¹_(*,E)`.
+`V_f⊗π(ρ_f)⊗Sym^(k−2)E² ↪ Ĥ¹_(*,E)`.
 
 The comparison holds only in cohomological degree one; it uses the explicit `Ĥ^0`, the vanishing `Ĥ^n = 0` for `n ≥ 2` and `Ĥ^2_c = 0` (§1.3). A formal interchange of invariants and inverse limits is not used. Locally algebraic means: the orbit map of the vector is locally a polynomial in the matrix entries and `det^{−1}` on a compact open subgroup of `GL_2(ℚ_p)`; this is stronger than locally analytic. `(Sym^{k−2}E^2 ⊗ det^n)_{k≥2,n∈ℤ}` is a complete set of irreducible algebraic representations of `GL_2` over E.
 
@@ -704,7 +789,7 @@ A proof proceeds as follows.
 2. Proposition 4.3.1 of EM06: `Ĥ^0` restricted to `Z(ℚ_p) × SL_2(ℚ_p)` is the tensor product of its restriction to the centre with the trivial `SL_2`-representation; a Künneth argument and vanishing of positive z-Ext for `C(ℤ_p^×, E)` give `Ext^i_{gl_2}(W̌`, `Ĥ^0_{la}) ≅ Hom_z(E(χ^{-1}), Ĥ^0_{la}) ⊗ H^i(sl_2, W`); Whitehead’s lemmas give (i) (EM06 Corollary 4.3.2).
 3. Feed (i) and the vanishing of `H^n(V_W)` for `n > 1` into the spectral sequence to get (ii) (EM06 (4.3.3)–(4.3.5)); `Ĥ^2_c = 0` gives (iii) (EM06 (4.3.7)–(4.3.8)).
 4. Sum (ii)/(iii) over the irreducible `W = Sym^{k−2} ⊗ det^n` and identify `Hom_{gl_2}(W̌, −) ⊗` W̌ with the W̌-isotypic locally algebraic vectors; E_can(n) records the transported determinant character and its unchanged Galois twist (EM-PAMQ Theorem 7.4.2).
-5. For a newform f, `H^1_*(V_k)_E` contains `V_f ⊗ π^can(V_f) G_ℚ × GL_2(𝔸_f)-equivariantly` (EM-PAMQ Theorem 2.5.1): the Galois factor is the rank-two realisation of AutomorphicGaloisRepresentations §1.5 (newform rank two realisation) and the `GL_2(𝔸_f)-factor` is identified with π^can(V_f) after §1.0 by local–global compatibility away from p (AutomorphicGaloisRepresentations §4.3) and at p (Saito, §§4.5–4.6); ModularCurvesPartII §14.1 supplies the source coefficient system on cofinal levels; §1.0 transports it to V_k^can on the canonical levels. Both Y_μ(N) at K₁(N) and point Y₁(N) at K₁^{pt}(N) are identified by that finite-level comparison, not by their names. The Manin–Drinfeld splitting of `H^1_c → H^1_par` allows either support (EM-PAMQ Corollary 7.4.3).
+5. For a newform f, `H^1_*(V_k)_E` contains `V_f ⊗ π(ρ_f) G_ℚ × GL_2(𝔸_f)-equivariantly` (EM-PAMQ Theorem 2.5.1): the Galois factor is the rank-two realisation of AutomorphicGaloisRepresentations §1.5 (newform rank two realisation) and the `GL_2(𝔸_f)-factor` is identified with π(ρ_f) after §1.0 by local–global compatibility away from p (AutomorphicGaloisRepresentations §4.3) and at p (Saito, §§4.5–4.6); ModularCurvesPartII §14.1 supplies the source coefficient system on cofinal levels; §1.0 transports it to V_k^can on the canonical levels. Both Y_μ(N) at K₁(N) and point Y₁(N) at K₁^{pt}(N) are identified by that finite-level comparison, not by their names. The Manin–Drinfeld splitting of `H^1_c → H^1_par` allows either support (EM-PAMQ Corollary 7.4.3).
 
 **Checks.**
 
@@ -760,15 +845,23 @@ EM06, Theorem 2.1.5, p. 22: The completed cohomology of a tower of finite comple
 
 ### 2.3 Global Serre weights and good weights
 
+The weights W_gl and W_Em in §§2.3–2.4 retain Emerton’s source labels.
+A source weight W acts on the canonical tower through κ*W. Accordingly
+the global occurrence test below is Hom_K(κ*W,H¹_can), and the action
+of the source compact-induction Hecke algebra H(W) is transported through
+H(W)≅H(κ*W). For the source top-derivative statement, pull the away-p
+action back by κ before applying the supplied source derivative. Standard
+physical weights are κ*W and are compared with W_std(ρ̄_p^∨) in §4.6.
 
-For a modular absolutely irreducible residual representation ρ̄ and `K = GL_2(ℤ_p)`, `W_gl(ρ̄)` is the set of Serre weights V for which `Hom_K(V,H^1_{k,ρ̄,Σ})` is nonzero. This is equivalent to nonzero `Hom_K(V,H^1_{k,ρ̄,Σ}[m])`. Write a Serre weight as `(Sym^r k²)^dual ⊗ det^s`, with `0 ≤ r ≤ p−1` and `0 ≤ s ≤ p−2`. An occurring weight is good if `r < p−1`, or if `r = p−1` and `det^s` does not belong to `W_gl(ρ̄)`. The local representation-valued weight set and compact-Hecke module are §0.5; AlgebraicModularFormsAndSerreWeights §§4.2–4.3 supply the tame and extension-sensitive wild numerical weight tables, with §4.5’s renormalized twists; this section defines global occurrence and its good-weight predicate.
+
+For a modular absolutely irreducible residual representation ρ̄ and `K = GL_2(ℤ_p)`, `W_gl(ρ̄)` is the set of Serre weights V for which `Hom_K(κ*V,H^1_{k,ρ̄,Σ})` is nonzero. This is equivalent to nonzero `Hom_K(κ*V,H^1_{k,ρ̄,Σ}[m])`. Write a Serre weight as `(Sym^r k²)^dual ⊗ det^s`, with `0 ≤ r ≤ p−1` and `0 ≤ s ≤ p−2`. An occurring weight is good if `r < p−1`, or if `r = p−1` and `det^s` does not belong to `W_gl(ρ̄)`. The local representation-valued weight set and compact-Hecke module are §0.5; AlgebraicModularFormsAndSerreWeights §§4.2–4.3 supply the tame and extension-sensitive wild numerical weight tables, with §4.5’s renormalized twists; this section defines global occurrence and its good-weight predicate.
 
 The cohomology is the non-Eisenstein mod-ϖ tower with its smooth K-action; m is the residual maximal ideal of `T_{ρ̄,Σ}`. The representation ρ̄ is absolutely irreducible and modular. These definitions require neither local non-scalarity nor a weight-part converse.
 
 The construction has the following API:
 
 - The set `W_gl(ρ̄)` defined by nonzero K-equivariant maps into `H^1_{k,ρ̄,Σ}`.
-- `V ∈ W_gl(ρ̄)` if and only if `Hom_K(V,H^1_{k,ρ̄,Σ}[m]) ≠ 0`.
+- `V ∈ W_gl(ρ̄)` if and only if `Hom_K(κ*V,H^1_{k,ρ̄,Σ}[m]) ≠ 0`.
 - For `V ∈ W_gl(ρ̄)`, the predicate `r < p−1` or (r `= p−1` and `det^s ∉ W_gl(ρ̄)`).
 
 **Checks.**
@@ -784,7 +877,7 @@ A proof proceeds as follows.
 
 1. Define occurrence using §0.5’s Serre-weight carrier and the mod-ϖ arithmetic tower.
 2. Every vector of the relevant Hom module is killed by a power of m; a nonzero such module has nonzero m-socle, giving the equivalent occurrence test (EM11 Remark 5.7.2, p. 63).
-3. Define goodness by the two explicit cases of EM11 Definition 5.7.5, p. 64. No assertion of `W_gl = W(ρ̄_p)` enters the definition.
+3. Define goodness by the two explicit cases of EM11 Definition 5.7.5, p. 64. No assertion of `W_gl = W_Em(ρ̄_p)` enters the definition.
 
 **Checks.**
 
@@ -799,9 +892,9 @@ Use §1.0’s canonical factors and coefficient types in this comparison.
 ### 2.4 Serre-weight bounds and genericity in mod-p cohomology
 
 
-For an absolutely irreducible modular ρ̄ unramified outside Σ, use `W_gl(ρ̄)` and good weights as defined in §2.3. Write `V = (Sym^r k^2)^dual ⊗ det^s`, `0 ≤ r ≤ p−1` and `0 ≤ s ≤ p−2`. Call V good if `r < p−1`, or `r = p−1` and `det^s` does not also occur globally. Then (1) `W_gl(ρ̄) ⊂ W(ρ̄_p)`. If `ρ̄_p` is non-scalar, (2) for every good V in `W_gl`, the away-from-p top derivative of the Hecke-socle part of `Hom_K(V,H^1_{k,ρ̄,Σ}[m])` is ρ̄ `⊗ soc_H(V) m(V,ρ̄_p)`, in EM11’s Hecke-module notation; (3) for every V in `W_gl`, `Hom_K(V,H^1_{k,ρ̄,Σ}[m])` is generic as `a G_{Σ_0}`-representation. These are the three assertions of EM11 Theorem 5.7.7. Their precise small-weight reduction and multiplicity-one/Ihara inputs are the small-weight and good-weight supplier specifications above; neither the upper bound (1) nor the good-weight qualification can be replaced by a full weight-part converse.
+For an absolutely irreducible modular ρ̄ unramified outside Σ, use `W_gl(ρ̄)` and good weights as defined in §2.3. Write `V = (Sym^r k^2)^dual ⊗ det^s`, `0 ≤ r ≤ p−1` and `0 ≤ s ≤ p−2`. Call V good if `r < p−1`, or `r = p−1` and `det^s` does not also occur globally. Then (1) `W_gl(ρ̄) ⊂ W_Em(ρ̄_p)`. If `ρ̄_p` is non-scalar, (2) for every good V in `W_gl`, the source away-from-p top derivative, after the specified κ-pullback, of the Hecke-socle part of `Hom_K(κ*V,H^1_{k,ρ̄,Σ}[m])` is ρ̄ `⊗ soc_H(V) m(V,ρ̄_p)`, in EM11’s Hecke-module notation; (3) for every V in `W_gl`, `Hom_K(κ*V,H^1_{k,ρ̄,Σ}[m])` is generic as `a G_{Σ_0}`-representation. These are the three assertions of EM11 Theorem 5.7.7. Their precise small-weight reduction and multiplicity-one/Ihara inputs are the small-weight and good-weight supplier specifications above; neither the upper bound (1) nor the good-weight qualification can be replaced by a full weight-part converse.
 
-`K = GL_2(ℤ_p)`; `W(ρ̄_p)` and the Hecke module `m(V,ρ̄_p)` use EM11 §5.7’s conventions. The non-scalar condition is needed for (2)–(3), not for the inclusion (1). The good-weight condition removes an overlapping determinant weight at `r = p−1`. Import the local Serre-weight Hecke algebra `H(V) = End_G(c-Ind_K^G V) ≅ k[T,Z,Z^{-1}]` and the module `m(V,ρ̄_p)` with the cohomological convention of EM11 Definitions 3.5.2–3.5.4: for absolutely irreducible `ρ̄_p` it is one-dimensional with `T = 0` and `Z = det(ρ̄_p)(p)`; for reducible `ρ̄_p` and `V = (Sym^r k²)^dual ⊗ det^s` it is `Hom_{I_p}(ε̄^s,ρ̄_p)`, T acts by geometric Frobenius and Z by `det(ρ̄_p)(p)`. Here evaluation at p uses local reciprocity, not a choice of an element named p in the Galois group. This compact-Hecke module and its socle comparison are the construction targets of §0.5.
+`K = GL_2(ℤ_p)`; `W_Em(ρ̄_p)` and the Hecke module `m(V,ρ̄_p)` use EM11 §5.7’s conventions. The non-scalar condition is needed for (2)–(3), not for the inclusion (1). The good-weight condition removes an overlapping determinant weight at `r = p−1`. Import the local Serre-weight Hecke algebra `H(V) = End_G(c-Ind_K^G V) ≅ k[T,Z,Z^{-1}]` and the module `m(V,ρ̄_p)` with the cohomological convention of EM11 Definitions 3.5.2–3.5.4: for absolutely irreducible `ρ̄_p` it is one-dimensional with `T = 0` and `Z = det(ρ̄_p)(p)`; for reducible `ρ̄_p` and `V = (Sym^r k²)^dual ⊗ det^s` it is `Hom_{I_p}(ε̄^s,ρ̄_p)`, T acts by geometric Frobenius and Z by `det(ρ̄_p)(p)`. Here evaluation at p uses local reciprocity, not a choice of an element named p in the Galois group. This compact-Hecke module and its socle comparison are the construction targets of §0.5.
 
 A proof proceeds as follows.
 
@@ -824,9 +917,9 @@ Use §1.0’s canonical factors and coefficient types in this comparison.
 ### 2.5 Classical eigensystems and newforms in completed cohomology
 
 
-Let `T(Σ) = O[A_ℓ`, `D_ℓ]_{ℓ∉Σ}` be the abstract spherical Hecke algebra and λ: `T(Σ) → E′ a` system of Hecke eigenvalues over a finite extension E′/E. Then: (a) the λ-part of `(Ĥ^1(K^p)_{E′})_{l.alg}` is nonzero if and only if λ, up to the cyclotomic twist of §2.1, is the eigensystem of a classical eigenform of weight `k ≥ 2` and source tame level κ(K^p) (cuspidal or Eisenstein); (b) for a cuspidal newform f of weight k and conductor N prime to p, with `λ_f` its eigensystem, `Ĥ^1(κ(K_1^Em(N)^p))_{E′}[λ_f]_{l.alg} ≅ V_f ⊗ Sym^{k−2}(E′^2) ⊗ π_p^can(V_f)` as `G_ℚ × GL_2(ℚ_p)`-representations, where `π_p^can(V_f)` is κ* of the source local component at p of the automorphic representation of f; (c) on the point curve at canonical K₁^{pt}(N), A_ℓ restricts to the classical weight-two T_ℓ under ModularCurvesPartII §§10.4 and 14.5. On the multiplicative curve at canonical K₁(N), canonical T_ℓ itself is the arithmetic q-expansion operator and A_ℓ=⟨ℓ⟩_μ⁻¹T_ℓ. At that μ level the retained V_f belongs to the conjugate eigensystem f̄; (d) every eigensystem λ with `Ĥ^1(K^p)_{E′}[λ] ≠ 0` is promodular in the sense of EM-PAMQ Definition 7.3.15, and attached to it is a two-dimensional odd continuous `G_ℚ`-representation over E′ unramified outside Σ, unique up to semisimplification.
+Let `T(Σ) = O[A_ℓ`, `D_ℓ]_{ℓ∉Σ}` be the abstract spherical Hecke algebra and λ: `T(Σ) → E′ a` system of Hecke eigenvalues over a finite extension E′/E. Then: (a) the λ-part of `(Ĥ^1(K^p)_{E′})_{l.alg}` is nonzero if and only if λ, up to the cyclotomic twist of §2.1, is the eigensystem of a classical eigenform of weight `k ≥ 2` and source tame level κ(K^p) (cuspidal or Eisenstein); (b) for a cuspidal newform f of weight k and conductor N prime to p, with `λ_f` its eigensystem, `Ĥ^1(κ(K_1^Em(N)^p))_{E′}[λ_f]_{l.alg} ≅ V_f ⊗ Sym^{k−2}(E′^2) ⊗ π_p^gen(ρ_f)` as `G_ℚ × GL_2(ℚ_p)`-representations, where `π_p^gen(ρ_f)` is κ* of the source local component at p of the automorphic representation of f; (c) on the point curve at canonical K₁^{pt}(N), A_ℓ restricts to the classical weight-two T_ℓ under ModularCurvesPartII §§10.4 and 14.5. On the multiplicative curve at canonical K₁(N), canonical T_ℓ itself is the arithmetic q-expansion operator and A_ℓ=⟨ℓ⟩_μ⁻¹T_ℓ. At that μ level the retained V_f belongs to the conjugate eigensystem f̄; (d) every eigensystem λ with `Ĥ^1(K^p)_{E′}[λ] ≠ 0` is promodular in the sense of EM-PAMQ Definition 7.3.15, and attached to it is a two-dimensional odd continuous `G_ℚ`-representation over E′ unramified outside Σ, unique up to semisimplification.
 
-The arithmetic Hecke normalisation is that of ModularCurvesPartII §§10.4 and 14.5, expressed by A_ℓ,D_ℓ through §1.0; geometric Frobenius at ℓ has characteristic polynomial `X^2 − A_ℓX + ℓD_ℓ` on the Galois factor. In (b), π_p^can(V_f) is the κ-pullback of the source generic smooth representation attached to f; p ∤ N is used only to identify the `K_p-type`.
+The arithmetic Hecke normalisation is that of ModularCurvesPartII §§10.4 and 14.5, expressed by A_ℓ,D_ℓ through §1.0; geometric Frobenius at ℓ has characteristic polynomial `X^2 − A_ℓX + ℓD_ℓ` on the Galois factor. In (b), π_p^gen(ρ_f) is the κ-pullback of the source generic smooth representation attached to f; p ∤ N is used only to identify the `K_p-type`.
 
 A proof proceeds as follows.
 
@@ -836,7 +929,7 @@ A proof proceeds as follows.
 
 **Checks.**
 
-- Worked example: for the weight-two newform f of level 11 and `p = 5` (good ordinary), `Ĥ^1(κ(K_1^Em(11)^p))_E[λ_f]_{l.alg} ≅ V_f ⊗ π_p^can(V_f)` where π_p^can(V_f) is the κ-pullback of the source unramified principal series. The Galois Frobenius parameters, not the raw Satake labels after κ, are the roots of `X^2 − a_5(f)X + 5`, `a_5(f) = 1`, and the Hecke operator `A_ℓ` acts on it by `a_ℓ(f)` for ℓ ∤ 55 in the normalisation of ModularCurvesPartII §10.4.
+- Worked example: for the weight-two newform f of level 11 and `p = 5` (good ordinary), `Ĥ^1(κ(K_1^Em(11)^p))_E[λ_f]_{l.alg} ≅ V_f ⊗ π_p^gen(ρ_f)` where π_p^gen(ρ_f) is the κ-pullback of the source unramified principal series. The Galois Frobenius parameters, not the raw Satake labels after κ, are the roots of `X^2 − a_5(f)X + 5`, `a_5(f) = 1`, and the Hecke operator `A_ℓ` acts on it by `a_ℓ(f)` for ℓ ∤ 55 in the normalisation of ModularCurvesPartII §10.4.
 - Non-example: an eigensystem of a weight-one form does not occur in the locally algebraic vectors, although it occurs in `Ĥ^1` as a promodular eigensystem (EM-PAMQ Remark 7.3.14).
 
 *Needs:* §1.1; §1.2; §2.1; ModularCurvesPartII §14.5 (weight two shimura isomorphism); ModularCurvesPartII §§10.3–10.4 (analytic comparison of correspondences); AutomorphicGaloisRepresentations §1.5 (lambda adic representation of a weight k eigenform); AutomorphicGaloisRepresentations §4.3 (hecke versus langlands normalization and local global compatibility); IntegralHeckeAndGaloisDeterminants IHG.3 (rank-two modular normalization); `mathlib:CuspForm`; `mathlib:ModularForm.`
@@ -845,14 +938,14 @@ EM-PAMQ, Definitions 7.3.1–7.3.5, Remark 7.3.14, Definition 7.3.15, Propositio
 
 In source notation, EM-PAMQ, Corollary 7.4.3, p. 70: A cuspidal newform contributes `V_f ⊗ π(V_f) ⊗ (Sym^{k−2})^∨` to `Ĥ^1`.
 
-After §1.0, EM11, §7.4, pp.97–98 gives at a classical point of conductor N, `Ĥ^1(κ(K_1^Em(N)^p))[𝔭]_{l.alg} ≅ ρ(𝔭) ⊗ Sym^{a−b−1}E² ⊗ det^{−a} ⊗ π_p^{gen,can}(V)`, by EM-PAMQ Theorem 7.4.2 (EM11 prints `det^b` here, a slip for the `det^{b+1}` of its Theorem 3.3.22; see §6.3).
+After §1.0, EM11, §7.4, pp.97–98 gives at a classical point of conductor N, `Ĥ^1(κ(K_1^Em(N)^p))[𝔭]_{l.alg} ≅ ρ(𝔭) ⊗ Sym^{a−b−1}E² ⊗ det^{−a} ⊗ π_p^gen((V)^∨)`, by EM-PAMQ Theorem 7.4.2 (EM11 prints `det^b` here, a slip for the `det^{b+1}` of its Theorem 3.3.22; see §6.3).
 
 Here K_1^Em(N) denotes the level subgroup in the cited source theorem.
 Its canonical image is κ(K_1^Em(N)), including in the displayed primitive-level
 formula. Emerton’s source level is {c≡0,d≡1} (EM11 p.98); its image is
 {b≡0,d≡1}. Conjugation by
 J=[[0,1],[-1,0]] identifies it with K₁^{pt}, not conventional K₁. The finite-level point identification is the displayed J conjugation. Conventional canonical K₁ still gives Y_μ; its multiplicity statement
-uses the invariants of π^can at that subgroup and does not assume they are the
+uses the invariants of the standard π(ρ_f) at that subgroup and does not assume they are the
 same labelled source newvector line. The canonical tower uses the frame of §1.0. All-level local–global compatibility has no such label ambiguity.
 
 ### 2.6 Completed homology with coefficients recovers classical cohomology
@@ -1031,7 +1124,7 @@ The construction has the following API:
 - If ρ̄ does not occur at any level `K_{Σ_0}`, no level is allowable and the limit defining `T_{ρ̄,Σ}` is over the empty system; Emerton’s definition presupposes ρ̄ modular.
 - `T_{ρ̄,Σ}` is not finite over O: classical points of infinitely many distinct weights occur in `Spec T_{ρ̄,Σ}[1/p]` and are Zariski dense (§3.6), so `T_{ρ̄,Σ}[1/p]` has infinitely many maximal ideals, unlike each finite-level `T(K_pK_{Σ_0})_ρ̄`.
 
-EM11, §5.2–5.3 and §6: `T_{ρ̄,Σ}` is the coefficient ring of `ρ^m_Σ`, `π^m_Σ` and the multiplicity module `X(θ)`. PAN-I, §6.1.1: Pan’s big Hecke algebra `T(K^p)` with its Galois determinant. NAK, §2.1.2: Nakamura’s zeta morphisms are `T_{ρ̄,Σ}`-linear. GL2ModularityLifting §§10.1–10.6 (through Layer 3): Pan’s completed Hecke quotient (input CC2).
+EM11, §5.2–5.3 and §6: `T_{ρ̄,Σ}` is the coefficient ring of `ρ^m_Σ`, `π^{m,Em}_Σ` and the multiplicity module `X(θ)`. PAN-I, §6.1.1: Pan’s big Hecke algebra `T(K^p)` with its Galois determinant. NAK, §2.1.2: Nakamura’s zeta morphisms are `T_{ρ̄,Σ}`-linear. GL2ModularityLifting §§10.1–10.6 (through Layer 3): Pan’s completed Hecke quotient (input CC2).
 
 A proof proceeds as follows.
 
@@ -1079,7 +1172,7 @@ The construction has the following API:
 - Pushing `D_{K^p}` along the projection `T(K^p) → T(K^p)_m` onto one local factor gives the determinant whose characteristic polynomials are the images of `X² − A_ℓX + ℓD_ℓ`, and the other factors are killed; at a factor with reducible residual determinant no representation over `T(K^p)_m` is asserted. The ring `T(K^p)` itself is never zero: it acts faithfully on `Ĥ^1(K^p)_O`, which contains the nonzero `H^1(Y(K_pK^p), O)` for small `K_p`.
 - For a residually reducible maximal ideal the trace `D(Frob_ℓ) = A_ℓ` need not come from a representation over `T_m`; requiring one would exclude Pan’s Eisenstein case.
 
-EM11, §6.1: `ρ^m_Σ|G_{ℚ_p}` determines the deformation `π^m_Σ` of π̄ through Kisin’s equivalence, and `ρ^m_Σ|G_{ℚ_ℓ}` the family `π_{Σ_0}(ρ^m_Σ)`. EM11, Proposition 5.5.3: `Ĥ^1_{O,ρ̄,Σ} ≅ ρ^m_Σ ⊗ U_Σ`. PAN-I, §6.1.1: The determinant `D_S` over `T(K^p)` and the representations `ρ_λ` at its points. GL2ModularityLifting §§9.1–9.3 (through Layer 3): Tung’s Hecke-valued representation with determinant `ψ_T ε` (input CC2), kept separate from Pan’s `ψε^{-1}` normalisation.
+EM11, §6.1: `ρ^m_Σ|G_{ℚ_p}` determines the deformation `π^{m,Em}_Σ` of π̄ through Kisin’s equivalence, and `ρ^m_Σ|G_{ℚ_ℓ}` the family `π_{Σ_0}(ρ^m_Σ)`. EM11, Proposition 5.5.3: `Ĥ^1_{O,ρ̄,Σ} ≅ ρ^m_Σ ⊗ U_Σ`. PAN-I, §6.1.1: The determinant `D_S` over `T(K^p)` and the representations `ρ_λ` at its points. GL2ModularityLifting §§9.1–9.3 (through Layer 3): Tung’s Hecke-valued representation with determinant `ψ_T ε` (input CC2), kept separate from Pan’s `ψε^{-1}` normalisation.
 
 A proof proceeds as follows.
 
@@ -1391,43 +1484,51 @@ Dospinescu–Le Bras give the definite quaternionic comparison over `ℚ` using 
 ### 4.1 Local Langlands families over the completed Hecke algebra
 
 
-Let ρ̄ be absolutely irreducible and modular and let `ρ̄_p` satisfy EM11 Assumption 3.3.1. Write `T = T_{ρ̄,Σ}`. (a) Kisin’s fully faithful functor gives the admissible orthonormalizable T-family `π^m_Σ` deforming Colmez’s π̄ with `MF(π^m_Σ) ≅ ρ^m_Σ|G_{ℚ_p}` and central character `det(ρ^m_Σ|G_{ℚ_p})ε`. Its closed characteristic-zero fibres are `B(ρ(𝔭)|G_{ℚ_p})`. (b) For `ℓ ∈ Σ_0`, denote the torsion-free smooth co-Whittaker T-family by `W_ℓ`; its minimal-prime fibres are the generic contragredient local Langlands representations. Put `W_{Σ_0} = (⊗_{ℓ∈Σ_0} W_ℓ)_{T-torsion-free}` and `Π_{Σ_0} = W_{Σ_0}^{smooth O-dual}`. Thus W is Nakamura’s `π^m_{Σ_0}`, while Π is Nakamura’s `π̃^m_{Σ_0}` and Emerton’s `π_{Σ_0}(ρ^m_Σ)`, a coadmissible module. SmoothRepresentationsOfLocalGroups §SR.5.2 constructs the family over a reduced, p-torsion-free complete local Noetherian coefficient ring with algebraically closed residue field; the finite-residue-field descent below descends it to T, whose residue field k is finite, keeping the prescribed generic minimal-prime fibres. Prove the additional integral smooth-dual mod-ϖ m-torsion compatibility specified above; it does not follow by dualising arbitrary base change. Subject to that exact compatibility, for `p > 2`, `(Π_{Σ_0}/ϖ)[m] ≅ ⊗_ℓ π(ρ̄|G_{ℚ_ℓ})`; the `p = 2` statement retains Remark 6.1.3’s weaker formulation. (c) `Φ_{Σ_0}(W_{Σ_0}) ≅ T` and `End_{T[G_{Σ_0}]}(M ⊗_T W_{Σ_0}) ≅ End_T(M)` for every T-module M (the product co-Whittaker comparison below). These assertions concern W, not Π.
+Let ρ̄ be absolutely irreducible and modular and let `ρ̄_p` satisfy EM11 Assumption 3.3.1. Write `T = T_{ρ̄,Σ}`. (a) Kisin’s fully faithful functor gives the admissible orthonormalizable T-family `π^{m,Em}_Σ` deforming the source π̄_Em with `MF(π^{m,Em}_Σ) ≅ ρ^m_Σ|G_{ℚ_p}` and central character `det(ρ^m_Σ|G_{ℚ_p})ε`. Its closed characteristic-zero fibres are `B_Em(ρ(𝔭)|G_{ℚ_p})`. (b) For `ℓ ∈ Σ_0`, denote the torsion-free smooth co-Whittaker T-family by `W_ℓ`; its minimal-prime fibres are the generic contragredient local Langlands representations. Put `W_{Σ_0} = (⊗_{ℓ∈Σ_0} W_ℓ)_{T-torsion-free}` and `Π_{Σ_0}^Em = W_{Σ_0}^{smooth O-dual}`. Thus W is Nakamura’s `π^m_{Σ_0}`, while Π is Nakamura’s `π̃^m_{Σ_0}` and Emerton’s `π_{Σ_0}(ρ^m_Σ)`, a coadmissible module. SmoothRepresentationsOfLocalGroups §SR.5.2 constructs the family over a reduced, p-torsion-free complete local Noetherian coefficient ring with algebraically closed residue field; the finite-residue-field descent below descends it to T, whose residue field k is finite, keeping the prescribed generic minimal-prime fibres. Prove the additional integral smooth-dual mod-ϖ m-torsion compatibility specified above; it does not follow by dualising arbitrary base change. Subject to that exact compatibility, for `p > 2`, `(Π_{Σ_0}^Em/ϖ)[m] ≅ ⊗_ℓ π_ℓ^Em(ρ̄|G_{ℚ_ℓ})`; the `p = 2` statement retains Remark 6.1.3’s weaker formulation. (c) `Φ_{Σ_0}(W_{Σ_0}) ≅ T` and `End_{T[G_{Σ_0}]}(M ⊗_T W_{Σ_0}) ≅ End_T(M)` for every T-module M (the product co-Whittaker comparison below). These assertions concern W, not Π.
 
-Assumption 3.3.1 on `ρ̄_p` is needed for Colmez’s π̄ and Kisin’s equivalence; when `End(ρ̄_p) ≠ k`, Def(π̄) is not representable and `π^m_Σ` is defined through the subfunctor `Def^*(π̄)` ↪ `Def(ρ̄_p)`. In (b) the residue characteristic of the coefficients is `p ≠ ℓ`; the `p = 2` mod-p statement is weaker (EM11 Remark 6.1.3: an embedding, an isomorphism when `ρ̄|G_{ℚ_ℓ}` is non-scalar). `ρ^m_Σ|G_{ℚ_p}` lies in `Def^{crys}(ρ̄_p)` because crystalline points are Zariski dense (§3.6); this is what makes Kisin’s equivalence applicable.
+Assumption 3.3.1 on `ρ̄_p` is needed for the source π̄_Em and Kisin’s equivalence; when `End(ρ̄_p) ≠ k`, Def(π̄) is not representable and `π^{m,Em}_Σ` is defined through the subfunctor `Def^*(π̄)` ↪ `Def(ρ̄_p)`. In (b) the residue characteristic of the coefficients is `p ≠ ℓ`; the `p = 2` mod-p statement is weaker (EM11 Remark 6.1.3: an embedding, an isomorphism when `ρ̄|G_{ℚ_ℓ}` is non-scalar). `ρ^m_Σ|G_{ℚ_p}` lies in `Def^{crys}(ρ̄_p)` because crystalline points are Zariski dense (§3.6); this is what makes Kisin’s equivalence applicable.
 
-These π^m_Σ, W_ℓ and Π_(Σ₀) are the source families. Construct explicitly
-π^{m,can}_Σ=κ*π^m_Σ, W_ℓ^can=κ*W_ℓ and Π_(Σ₀)^can=κ*Π_(Σ₀).
-Then π^{m,can}_Σ deforms π̄^can, has central character
-(det(ρ^m_Σ|G_(ℚ_p))ε)⁻¹ and closed fibres π^can(𝔭):=B^can(ρ(𝔭)|G_(ℚ_p)).
-Define MF^can=MF∘κ*, so MF^can(π^{m,can}_Σ)=ρ^m_Σ|G_(ℚ_p).
-Use the pulled-back derivative Φ^can=Φ∘κ* for W^can. Transport the
-smooth-dual and residual-fibre identifications too. These canonical families
-are the ones appearing in the global evaluation maps of §§4.2–4.6.
+These π^{m,Em}_Σ, W_ℓ and Π_{Σ_0}^Em are the source families. Put
+R_Σ=(ρ^m_Σ)^∨ and R= (ρ^m)^∨ when Σ is suppressed. Construct the standard arithmetic families on the same
+supplied carriers by
+
+```text
+Π_{p,Σ}^m = κ*π^{m,Em}_Σ,
+W_ℓ^m = κ*W_ℓ,       Π_{Σ_0}^m = κ*Π_{Σ_0}^Em.
+```
+
+Prove Π_{p,Σ}^m deforms Π̄(ρ̄_p^∨), has central character
+(det(ρ^m_Σ)ε)⁻¹=det(R_Σ)ε⁻¹, closed fibres Π(R_Σ(𝔭)|G_(ℚ_p)), and
+V_Col(Π_{p,Σ}^m)=R_Σ|G_(ℚ_p). Its smooth factors and their compact duals
+are the standard factors of R_Σ; construct their identification using §1.0
+and the source families’ uniqueness. Retain the pulled-back derivative
+Φ^std=Φ∘κ* for the W family. These are the families in §§4.2–4.7;
+the cohomological Galois factor remains ρ^m_Σ=R_Σ^∨.
 
 The construction has the following API:
 
 - π̄, the admissible smooth k[G]-representation with `MF(π̄) ≅ ρ̄_p` (imported from §0.2).
-- `π^m_Σ`, the deformation of π̄ over `T_{ρ̄,Σ}` with `MF(π^m_Σ) ≅ ρ^m_Σ|G_{ℚ_p}` and central character `det(ρ^m_Σ|G_{ℚ_p})ε`.
-- `κ(𝔭) ⊗ π^m_Σ ≅ B(ρ(𝔭)|G_{ℚ_p})` at closed points 𝔭 of `Spec T_{ρ̄,Σ}[1/p]`.
-- `π^m_Σ` is unique up to isomorphism among deformations of π̄ with the given MF and central character.
-- `W_ℓ`, `W_{Σ_0} = (⊗ W_ℓ)_{T-torsion-free}`, and `Π_{Σ_0} = W_{Σ_0}^{smooth O-dual}`; the latter is Emerton’s coadmissible `π_{Σ_0}(ρ^m_Σ)`.
+- `π^{m,Em}_Σ`, the deformation of π̄ over `T_{ρ̄,Σ}` with `MF(π^{m,Em}_Σ) ≅ ρ^m_Σ|G_{ℚ_p}` and central character `det(ρ^m_Σ|G_{ℚ_p})ε`.
+- `κ(𝔭) ⊗ π^{m,Em}_Σ ≅ B_Em(ρ(𝔭)|G_{ℚ_p})` at closed points 𝔭 of `Spec T_{ρ̄,Σ}[1/p]`.
+- `π^{m,Em}_Σ` is unique up to isomorphism among deformations of π̄ with the given MF and central character.
+- `W_ℓ`, `W_{Σ_0} = (⊗ W_ℓ)_{T-torsion-free}`, and `Π_{Σ_0}^Em = W_{Σ_0}^{smooth O-dual}`; the latter is Emerton’s coadmissible `π_{Σ_0}(ρ^m_Σ)`.
 - At a minimal prime a, `κ(a) ⊗_T W_ℓ` is the generic contragredient local Langlands representation of `ρ^m_Σ|G_{ℚ_ℓ} ⊗ κ(a)`.
-- Under the integral smooth-dual comparison specified above, for `p > 2`, `(Π_{Σ_0}/ϖ)[m] ≅ ⊗_ℓ π(ρ̄|G_{ℚ_ℓ})`.
+- Under the integral smooth-dual comparison specified above, for `p > 2`, `(Π_{Σ_0}^Em/ϖ)[m] ≅ ⊗_ℓ π_ℓ^Em(ρ̄|G_{ℚ_ℓ})`.
 - For the co-Whittaker module `W_{Σ_0}`, `End_{T[G_{Σ_0}]}(M ⊗_T W_{Σ_0}) ≅ End_T(M)`.
 
 **Checks.**
 
-- For `Σ_0 =` ∅, `W_{Σ_0} = T` with trivial group action, whereas `Π_{Σ_0}` is the continuous O-dual `T′ = Hom_{O-cont}(T,O)`, with T given its maximal-ideal-adic topology. A definition identifying both families with T fails this test.
-- `π^m_Σ/m_T ≅ π̄`; for `ρ̄_p` absolutely irreducible, π̄ is a supersingular irreducible representation and `π^m_Σ` is topologically irreducible at every closed point with `ρ(𝔭)|G_{ℚ_p}` irreducible.
+- For `Σ_0 =` ∅, `W_{Σ_0} = T` with trivial group action, whereas `Π_{Σ_0}^Em` is the continuous O-dual `T′ = Hom_{O-cont}(T,O)`, with T given its maximal-ideal-adic topology. A definition identifying both families with T fails this test.
+- `π^{m,Em}_Σ/m_T ≅ π̄`; for `ρ̄_p` absolutely irreducible, π̄ is a supersingular irreducible representation and `π^{m,Em}_Σ` is topologically irreducible at every closed point with `ρ(𝔭)|G_{ℚ_p}` irreducible.
 - `W_ℓ` is the descent by the finite-residue-field descent of the torsion-free co-Whittaker family that SmoothRepresentationsOfLocalGroups §SR.5.2 supplies over `T^{nr}`; `Π_ℓ` is its smooth O-dual. Their derivative and base-change APIs are applied on the W side.
-- π(𝔭) is a Banach representation, not the smooth local Langlands representation `π_p(ρ(𝔭))`; its locally algebraic vectors recover the latter only for de Rham ρ(𝔭) with distinct weights.
+- π_Em(𝔭) is the source Banach fibre. On the de Rham distinct-weight domain, its locally algebraic vectors have the source algebraic factor and the full generic smooth factor of §0.3.
 
-EM11, Conjecture 6.1.6 and Theorem 6.2.13: `ρ^m_Σ ⊗ π^m_Σ ⊗̃ π_{Σ_0}(ρ^m_Σ)` is the source of the refined local–global isomorphism. NAK, Theorem 2.2 and Corollary 2.5: The same three families give the dual description of completed Borel–Moore homology. §4.3: θ ranges over deformations of π̄ such as `π^m_Σ`.
+EM11, Conjecture 6.1.6 and Theorem 6.2.13: `ρ^m_Σ ⊗ π^{m,Em}_Σ ⊗̃ π_{Σ_0}(ρ^m_Σ)` is the source of the refined local–global isomorphism. NAK, Theorem 2.2 and Corollary 2.5: The same three families give the dual description of completed Borel–Moore homology. §4.3: θ ranges over deformations of π̄ such as `π^{m,Em}_Σ`.
 
 A proof proceeds as follows.
 
 1. (a): apply §0.4 (kisin deformation comparison) to `ρ^m_Σ|G_{ℚ_p}`. Its fully faithful crystalline deformation comparison under Assumption 3.3.1 is the precise supplier; crystalline density places the Hecke representation in that subfunctor. The general complete-local coefficient category is imported from CompletedCohomologyPartII Layer 3.
-2. `π(𝔭) = B(ρ(𝔭)|G_{ℚ_p})` at closed points is the definition of B in the deformation-theoretic correspondence (EM11 Definition 6.1.1, Remark 3.3.19).
+2. `π_Em(𝔭) = B_Em(ρ(𝔭)|G_{ℚ_p})` at closed points is the definition of B in the deformation-theoretic correspondence (EM11 Definition 6.1.1, Remark 3.3.19).
 3. (b): apply the finite-residue-field descent to each `ρ^m_Σ|G_{ℚ_ℓ}`; tensor and take the torsion-free quotient to obtain W, then form its smooth O-dual Π. EM11 Theorem 4.4.1 characterises Π. For the mod-p formula use only the additional integral smooth-dual compatibility for Theorem 6.1.2; an arbitrary dual base change does not supply this compatibility.
 4. (c): for one prime the free rank-one derivative and arbitrary-coefficient endomorphism theorem are SmoothRepresentationsOfLocalGroups §§SR.5.1, SR.5.3 (NAK Lemma B.10); for the product over `Σ_0` apply the product co-Whittaker comparison. No such formula is asserted for `M ⊗ Π`.
 
@@ -1448,26 +1549,26 @@ The two away-from-p extension targets are the following.
 **Checks.**
 
 - At a closed point of weight k, the source family has algebraic factor
-  Sym^(k−2)E²⊗det^(2−k), while π^{m,can}_Σ has factor Sym^(k−2)E²,
+  Sym^(k−2)E²⊗det^(2−k), while Π_{p,Σ}^m has factor Sym^(k−2)E²,
   with both smooth factors related by κ*. At k=4 their scalar actions
   are u⁻² and u² respectively, in agreement with §6.3.
 
-- Non-example: for `ρ̄_p a` twist of a non-split extension of ε̄ by 1 (excluded by Assumption 3.3.1), the expected `B(V)` is longer than the Colmez correspondence predicts (EM11 Remark 6.1.23), so the family in (a) is not defined.
+- Non-example: for `ρ̄_p a` twist of a non-split extension of ε̄ by 1 (excluded by Assumption 3.3.1), the expected `B_Em(V)` is longer than the Colmez correspondence predicts (EM11 Remark 6.1.23), so the family in (a) is not defined.
 
 *Needs:* §3.2; §3.6; SmoothRepresentationsOfLocalGroups §§SR.5.1–SR.5.3; CompletedCohomologyPartII §3.13 (orthonormalizable and profree modules); `mathlib:Module.Flat`; PadicLocalLanglandsForGL2Qp §§3.2, 5.2 and 5.6 (Montréal functor and block–residual-representation bijection); §0.2 (montreal on irreducibles); §0.4 (kisin deformation comparison).
 
-EM11, Assumption 3.3.1, Theorem 3.3.2, p. 24; Theorem 3.3.13, p. 26; Remark 3.3.19, p. 27: Colmez’s π̄ attached to `ρ̄_p`, Kisin’s deformation-theoretic equivalence between crystalline deformations of π̄ and of `ρ̄_p`, and the compatibility of B with the explicit correspondence.
+EM11, Assumption 3.3.1, Theorem 3.3.2, p. 24; Theorem 3.3.13, p. 26; Remark 3.3.19, p. 27: the source π̄_Em attached to `ρ̄_p`, Kisin’s deformation-theoretic equivalence between crystalline deformations of π̄ and of `ρ̄_p`, and the compatibility of B with the explicit correspondence.
 
-EM11, §6.1 opening paragraphs, Definition 6.1.1, Theorem 6.1.2 and Remark 6.1.3, pp. 66–67: The deformation `π^m_Σ` of π̄ over `T_{ρ̄,Σ}` with `MF(π^m_Σ) ≅ ρ^m_Σ|G_{ℚ_p}`, its fibres π(𝔭), the family `π_{Σ_0}(ρ^m_Σ)` and its mod ϖ m-torsion for `p > 2`.
+EM11, §6.1 opening paragraphs, Definition 6.1.1, Theorem 6.1.2 and Remark 6.1.3, pp. 66–67: The deformation `π^{m,Em}_Σ` of π̄ over `T_{ρ̄,Σ}` with `MF(π^{m,Em}_Σ) ≅ ρ^m_Σ|G_{ℚ_p}`, its fibres π_Em(𝔭), the family `π_{Σ_0}(ρ^m_Σ)` and its mod ϖ m-torsion for `p > 2`.
 
 EM11, Theorem 4.4.1, Definition 4.4.2, Proposition 4.4.3, pp. 42–44: Uniqueness and properties of the coadmissible family `π_{Σ_0}(ρ)` attached to a Galois representation over a reduced complete local ring (Emerton–Helm).
 
-NAK, §2.2, pp. 19–20: Under `ρ̄_p` ≇ `χ ⊗` (1 ∗; 0 ε), `p ≥ 3` and `End(ρ̄_p) = F`: the deformation `π^m_p` of `π̄_p` with `MF(π^m_p) ≅ ρ^m|G_{ℚ_p}`, the co-Whittaker `π^m_ℓ`, `π^m_{Σ_0}` as maximal torsion-free quotient, and `Φ_{Σ_0}(π^m_{Σ_0}) ≅ T_{ρ̄,Σ}`.
+NAK, §2.2, pp. 19–20: Under `ρ̄_p` ≇ `χ ⊗` (1 ∗; 0 ε), `p ≥ 3` and `End(ρ̄_p) = F`: the deformation `π^{m,Em}_p` of `π̄_p` with `MF(π^{m,Em}_p) ≅ ρ^m|G_{ℚ_p}`, the co-Whittaker `π^m_ℓ`, `π^m_{Σ_0}` as maximal torsion-free quotient, and `Φ_{Σ_0}(π^m_{Σ_0}) ≅ T_{ρ̄,Σ}`.
 
 ### 4.2 Fibres of the away-from-p family (Mazur’s principle in families)
 
 
-Under the hypotheses of §4.1, for every closed point 𝔭 `∈ Spec T_{ρ̄,Σ}[1/p]` there is an isomorphism `Π^{can}_{Σ_0}(ρ^m_Σ)[𝔭] ≅ Π^{can}_{Σ_0}(ρ(𝔭)°)`, hence `E ⊗_O Π^{can}_{Σ_0}(ρ^m_Σ)[𝔭] ≅ ⊗_{ℓ∈Σ_0} π_ℓ^can(ρ(𝔭)|G_{ℚ_ℓ})` (Emerton’s Conjecture 6.1.4, proved as his Theorem 6.2.4). Equivalently: if `Σ_0^{ng} ⊂ Σ_0` is the set of ℓ at which ρ(𝔭) is a non-generic principal series and χ makes `χ ⊗ ρ(𝔭)` unramified on `Σ_0^{ng}`, then `χ ⊗ ρ(𝔭)` is promodular of tame level divisible only by primes in `Σ_0 ∖ Σ_0^{ng}`.
+Under the hypotheses of §4.1, for every closed point 𝔭 `∈ Spec T_{ρ̄,Σ}[1/p]` there is an isomorphism `Π_{Σ_0}^m(R_Σ)[𝔭] ≅ Π_{Σ_0}^m((ρ(𝔭)°)^∨)`, hence `E ⊗_O Π_{Σ_0}^m(R_Σ)[𝔭] ≅ ⊗_{ℓ∈Σ_0} π_ℓ((ρ(𝔭)|G_{ℚ_ℓ})^∨)` (Emerton’s Conjecture 6.1.4, proved as his Theorem 6.2.4). Equivalently: if `Σ_0^{ng} ⊂ Σ_0` is the set of ℓ at which ρ(𝔭) is a non-generic principal series and χ makes `χ ⊗ ρ(𝔭)` unramified on `Σ_0^{ng}`, then `χ ⊗ ρ(𝔭)` is promodular of tame level divisible only by primes in `Σ_0 ∖ Σ_0^{ng}`.
 
 The proof removes one prime `ℓ ∈ Σ_0^{ng}` at a time and uses that `ρ(𝔭)(Frob_ℓ)` has eigenvalue ratio `ℓ^{±1}`, so is not scalar. It uses the semistable model of `X(K_pK_{Σ_0}K_0^Σ)` at ℓ, the Néron model of its Jacobian, and the Eisenstein property of the component group (Ribet), after localising at the non-Eisenstein m.
 
@@ -1487,14 +1588,14 @@ A proof proceeds as follows.
 
 *Needs:* §4.1; §4.3; §3.5; ModularCurvesPartII §17.4–17.7 (modular monodromy); ModularCurvesPartII §17.4–17.7 (character degeneracy sequences); ModularCurvesPartII §17.2 (special fibre eichler shimura); ModularCurvesPartII §11.5 (one factor mixed level model).
 
-EM11, Conjecture 6.1.4 and Remark 6.1.5, p. 67; Theorem 6.2.4 and its proof with (6.2.5)–(6.2.11), pp. 72–75; Remark 6.2.12, p. 75: The fibres of `Π^{can}_{Σ_0}(ρ^m_Σ)` at closed points are the expected local representations; the proof is a p-adic form of Mazur’s principle using the Néron model of the Jacobian at a semistable prime and the Eisenstein component group.
+EM11, Conjecture 6.1.4 and Remark 6.1.5, p. 67; Theorem 6.2.4 and its proof with (6.2.5)–(6.2.11), pp. 72–75; Remark 6.2.12, p. 75: The fibres of `Π_{Σ_0}^m(R_Σ)` at closed points are the expected local representations; the proof is a p-adic form of Mazur’s principle using the Néron model of the Jacobian at a semistable prime and the Eisenstein component group.
 
 ### 4.3 The multiplicity module `X(θ)`
 
 
-Under the hypotheses of §4.1, let θ be a deformation of π̄^can over `T_{ρ̄,Σ}` (an admissible G-representation on an orthonormalizable `T_{ρ̄,Σ}`-module) such that `θ(𝔭) ≅ π^can(𝔭)` at every allowable closed point (Emerton’s Assumption 6.3.1; `θ = π^{m,can}_Σ` qualifies, and `θ ≅ π^{m,can}_Σ` when `End_G(π̄^can) = k`). Define `X(θ) = Hom_{T_{ρ̄,Σ}[G_ℚ×G]-cont}(ρ^m_Σ ⊗_{T_{ρ̄,Σ}} θ, Ĥ^1_{O,ρ̄,Σ})`, continuity for the m-adic topology on the source and the inductive-limit topology on the target, with the `T_{ρ̄,Σ}`-linear action of `G_{Σ_0}` induced from `Ĥ^1_{O,ρ̄,Σ}`. For a coadmissible `T_{ρ̄,Σ}[G_{Σ_0}]`-submodule `Y ⊂ X(θ)` the evaluation map `ev_Y`: `ρ^m_Σ ⊗ θ ⊗̃ Y → Ĥ^1_{O,ρ̄,Σ}` uses Emerton’s completed tensor product `⊗̃` (Definition C.43: `⊗̃ = colim_H` of ϖ-adically completed tensor products with the H-invariants, `H ⊂ G_{Σ_0}` open). Then `X(θ)` is a smooth, cofinitely generated and coadmissible representation of `G_{Σ_0}` over `T_{ρ̄,Σ}` (Definitions C.23, C.32); `X(θ)_{ctf}` denotes its maximal cotorsion-free submodule (Definition C.37) and closures and saturations are in the sense of Definitions C.6 and C.28. For 𝔭 closed, `E ⊗ X(θ)[𝔭] ≠ 0`, giving a nonzero `G_ℚ × G`-map `ρ(𝔭) ⊗ π^can(𝔭) → Ĥ^1_{E,ρ̄,Σ}[𝔭]` (Emerton’s Remark 6.4.3).
+Under the hypotheses of §4.1, let θ be a deformation of Π̄(ρ̄_p^∨) over `T_{ρ̄,Σ}` (an admissible G-representation on an orthonormalizable `T_{ρ̄,Σ}`-module) such that `θ(𝔭) ≅ Π(ρ(𝔭)^∨|G_{ℚ_p})` at every allowable closed point (Emerton’s Assumption 6.3.1; `θ = Π_{p,Σ}^m` qualifies, and `θ ≅ Π_{p,Σ}^m` when `End_G(Π̄(ρ̄_p^∨)) = k`). Define `X(θ) = Hom_{T_{ρ̄,Σ}[G_ℚ×G]-cont}(ρ^m_Σ ⊗_{T_{ρ̄,Σ}} θ, Ĥ^1_{O,ρ̄,Σ})`, continuity for the m-adic topology on the source and the inductive-limit topology on the target, with the `T_{ρ̄,Σ}`-linear action of `G_{Σ_0}` induced from `Ĥ^1_{O,ρ̄,Σ}`. For a coadmissible `T_{ρ̄,Σ}[G_{Σ_0}]`-submodule `Y ⊂ X(θ)` the evaluation map `ev_Y`: `ρ^m_Σ ⊗ θ ⊗̃ Y → Ĥ^1_{O,ρ̄,Σ}` uses Emerton’s completed tensor product `⊗̃` (Definition C.43: `⊗̃ = colim_H` of ϖ-adically completed tensor products with the H-invariants, `H ⊂ G_{Σ_0}` open). Then `X(θ)` is a smooth, cofinitely generated and coadmissible representation of `G_{Σ_0}` over `T_{ρ̄,Σ}` (Definitions C.23, C.32); `X(θ)_{ctf}` denotes its maximal cotorsion-free submodule (Definition C.37) and closures and saturations are in the sense of Definitions C.6 and C.28. For 𝔭 closed, `E ⊗ X(θ)[𝔭] ≠ 0`, giving a nonzero `G_ℚ × G`-map `ρ(𝔭) ⊗ Π(ρ(𝔭)^∨|G_{ℚ_p}) → Ĥ^1_{E,ρ̄,Σ}[𝔭]` (Emerton’s Remark 6.4.3).
 
-θ must satisfy Assumption 6.3.1 (fibres π^can(𝔭) at allowable points); then `θ(𝔭)^{ss} ≅ π^can(𝔭)^{ss}` at every closed point. In the fibre identity replace θ(𝔭) by π^can(𝔭) only at allowable points or with a supplied isomorphism; the separate nonzero canonical map follows by taking θ=π^{m,can}_Σ (Emerton Lemma 6.3.3). Coadmissibility is Emerton’s notion for smooth representations of `G_{Σ_0}` over the complete local ring `T_{ρ̄,Σ}` (Appendix C); it is not the Schneider–Teitelbaum notion for locally analytic representations.
+θ must satisfy Assumption 6.3.1 (fibres Π(ρ(𝔭)^∨|G_{ℚ_p}) at allowable points); then `θ(𝔭)^{ss} ≅ Π(ρ(𝔭)^∨|G_{ℚ_p})^{ss}` at every closed point. In the fibre identity replace θ(𝔭) by Π(ρ(𝔭)^∨|G_{ℚ_p}) only at allowable points or with a supplied isomorphism; the separate nonzero canonical map follows by taking θ=Π_{p,Σ}^m (Emerton Lemma 6.3.3). Coadmissibility is Emerton’s notion for smooth representations of `G_{Σ_0}` over the complete local ring `T_{ρ̄,Σ}` (Appendix C); it is not the Schneider–Teitelbaum notion for locally analytic representations.
 
 The construction has the following API:
 
@@ -1508,13 +1609,13 @@ The construction has the following API:
 
 **Checks.**
 
-- For arbitrary θ, the closed fibre formula retains θ(𝔭); equality of semisimplifications is not an isomorphism. At an allowable point the supplied isomorphism with π^can(𝔭) permits substitution.
+- For arbitrary θ, the closed fibre formula retains θ(𝔭); equality of semisimplifications is not an isomorphism. At an allowable point the supplied isomorphism with Π(ρ(𝔭)^∨|G_{ℚ_p}) permits substitution.
 
-- For every closed point 𝔭 of `Spec T_{ρ̄,Σ}[1/p]`, `X(π^{m,can}_Σ)[𝔭] ⊗ E ≠ 0`.
+- For every closed point 𝔭 of `Spec T_{ρ̄,Σ}[1/p]`, `X(Π_{p,Σ}^m)[𝔭] ⊗ E ≠ 0`.
 - If `Ĥ^1_{O,ρ̄,Σ}` were replaced by 0, `X(θ) = 0` and ev is the zero map; the definition is additive in the target.
 - Under §3.5, `X(θ) ≅ Hom_{T[G]-cont}(θ, U_Σ)`.
 
-EM11, Theorems 6.4.9, 6.4.16, 6.4.20 and Corollary 6.4.13: The refined local–global compatibility is the statement that `ev_{X(θ)_{ctf}}` is an isomorphism with `X(θ)_{ctf} ≅ Π^{can}_{Σ_0}(ρ^m_Σ)`. EM11, Theorem 6.2.1 and Remark 7.4.2: The nonzero map `ρ(𝔭) ⊗ π^can(𝔭) → Ĥ^1[𝔭]` at every closed point is the input of Theorem 1.2.1(1) and of the global proof of Theorem 3.3.22. §4.2: The embedding of ρ(𝔭) into `Ĥ^1(K_{Σ_0})_{E,ρ̄}[𝔭]` starts Mazur’s principle.
+EM11, Theorems 6.4.9, 6.4.16, 6.4.20 and Corollary 6.4.13: The refined local–global compatibility is the statement that `ev_{X(θ)_{ctf}}` is an isomorphism with `X(θ)_{ctf} ≅ Π_{Σ_0}^m(R_Σ)`. EM11, Theorem 6.2.1 and Remark 7.4.2: The nonzero map `ρ(𝔭) ⊗ Π(ρ(𝔭)^∨|G_{ℚ_p}) → Ĥ^1[𝔭]` at every closed point is the input of Theorem 1.2.1(1) and of the global proof of Theorem 3.3.22. §4.2: The embedding of ρ(𝔭) into `Ĥ^1(K_{Σ_0})_{E,ρ̄}[𝔭]` starts Mazur’s principle.
 
 A proof proceeds as follows.
 
@@ -1532,7 +1633,7 @@ A proof proceeds as follows.
 
 EM11, Assumption 6.3.1, Remark 6.3.2, Lemma 6.3.3, Definition 6.3.4, Theorem 6.3.12 and its proof, pp. 76–78: The multiplicity module `X(θ)` of continuous `T_{ρ̄,Σ}[G_ℚ ×` G]-maps from `ρ^m_Σ ⊗ θ` into `Ĥ^1_{O,ρ̄,Σ}`, its smoothness and coadmissibility as `a G_{Σ_0}`-representation over `T_{ρ̄,Σ}`.
 
-EM11, Proposition 6.4.2, Remark 6.4.3, Definitions 6.4.1 and 6.4.4, pp. 81–83: Evaluation maps from coadmissible submodules, `X(θ)_{ctf}`, and the nonzero map `ρ(𝔭) ⊗ π^can(𝔭) → Ĥ^1_{E,ρ̄,Σ}[𝔭]` at every closed point.
+EM11, Proposition 6.4.2, Remark 6.4.3, Definitions 6.4.1 and 6.4.4, pp. 81–83: Evaluation maps from coadmissible submodules, `X(θ)_{ctf}`, and the nonzero map `ρ(𝔭) ⊗ Π(ρ(𝔭)^∨|G_{ℚ_p}) → Ĥ^1_{E,ρ̄,Σ}[𝔭]` at every closed point.
 
 EM11, Appendix C, Definitions C.6, C.23, C.28, C.32, C.37, C.43, Proposition C.36, pp. 103–115: Saturation, coadmissible and cofinitely generated smooth representations over a complete local ring, closures, cotorsion-free submodules and the completed tensor product `⊗̃`.
 
@@ -1547,21 +1648,27 @@ Algebraic multiplicity evaluation uses `Representation.IntertwiningMap` directly
 ### 4.4 Emerton’s refined local–global compatibility
 
 
-Let ρ̄ be modular and absolutely irreducible, with `ρ̄_p` satisfying Assumption 3.3.1 and p-distinguished. Prove the following two conclusions: (i) if `End(ρ̄_p) = k`, there is a T-linear `G_ℚ × G × G_{Σ_0}`-equivariant isomorphism `ρ^m_Σ ⊗_T π^{m,can}_Σ ⊗̃_T Π^{can}_{Σ_0} ≅ Ĥ^1_{O,ρ̄,Σ}`, with `X(π^{m,can}_Σ)_{ctf} ≅ Π^{can}_{Σ_0}` (EM11 Theorem 6.4.16 and Corollary 6.4.13); (ii) if `ρ̄_p` is a sum of distinct characters, Theorem 6.4.20 constructs some deformation θ with the required closed fibres and proves `ρ^m_Σ ⊗_T θ ⊗̃_T Π^{can}_{Σ_0} ≅ Ĥ^1_{O,ρ̄,Σ}`, with `X(θ)_{ctf} ≅ Π^{can}_{Σ_0}`. Part (ii), Conjecture 6.1.9, suffices for Theorem 1.2.1(2); it does not identify θ with the canonical `π^{m,can}_Σ`. The canonical conclusion in case (ii) is conditional on an additional isomorphism `θ ≅ π^{m,can}_Σ` compatible with the local deformation. In Nakamura’s `p ≥ 3`, `End(ρ̄_p) = k` setting, part (i) reads `ρ^m ⊗ π^{m,can}_p ⊗̃ π̃^{m,can}_{Σ_0} ≅ Ĥ^1_{ρ̄,Σ}`, where `π̃^{m,can}_{Σ_0} = Π^{can}_{Σ_0}`.
+Let ρ̄ be modular and absolutely irreducible, with `ρ̄_p` satisfying Assumption 3.3.1 and p-distinguished. Prove the following two conclusions: (i) if `End(ρ̄_p) = k`, there is a T-linear `G_ℚ × G × G_{Σ_0}`-equivariant isomorphism `ρ^m_Σ ⊗_T Π_{p,Σ}^m ⊗̃_T Π_{Σ_0}^m ≅ Ĥ^1_{O,ρ̄,Σ}`, with `X(Π_{p,Σ}^m)_{ctf} ≅ Π_{Σ_0}^m` (EM11 Theorem 6.4.16 and Corollary 6.4.13); (ii) if `ρ̄_p` is a sum of distinct characters, Theorem 6.4.20 constructs some deformation θ with the required closed fibres and proves `ρ^m_Σ ⊗_T θ ⊗̃_T Π_{Σ_0}^m ≅ Ĥ^1_{O,ρ̄,Σ}`, with `X(θ)_{ctf} ≅ Π_{Σ_0}^m`. Part (ii), Conjecture 6.1.9, suffices for Theorem 1.2.1(2); it does not identify θ with the canonical `Π_{p,Σ}^m`. The canonical conclusion in case (ii) is conditional on an additional isomorphism `θ ≅ Π_{p,Σ}^m` compatible with the local deformation. In Nakamura’s `p ≥ 3`, `End(ρ̄_p) = k` setting, part (i) reads `ρ^m ⊗ Π_p^m ⊗̃ Π_{Σ_0}^m ≅ Ĥ^1_{ρ̄,Σ}`, where `Π_{Σ_0}^m = Π_{Σ_0}^m`.
 
-Assumption 3.3.1 and p-distinguishedness are retained. Scalar endomorphisms give the canonical family in (i). For split distinct characters, only the θ-family form (ii) is used; no representability argument identifies it with `π^{m,can}_Σ`. The converse direction of Corollary 6.4.13 (ev an isomorphism ⇒ (6.4.14)) needs `ρ̄_p` non-scalar (Assumption 5.7.3), which p-distinguishedness implies. This theorem uses no globalisation by Serre’s conjecture beyond the hypothesis that ρ̄ is modular.
+Assumption 3.3.1 and p-distinguishedness are retained. Scalar endomorphisms give the canonical family in (i). For split distinct characters, only the θ-family form (ii) is used; no representability argument identifies it with `Π_{p,Σ}^m`. The converse direction of Corollary 6.4.13 (ev an isomorphism ⇒ (6.4.14)) needs `ρ̄_p` non-scalar (Assumption 5.7.3), which p-distinguishedness implies. This theorem uses no globalisation by Serre’s conjecture beyond the hypothesis that ρ̄ is modular.
+
+The source comparison (LG_Em), obtained by the inverse equivalence of
+§1.0, is ρ^m_Σ⊗π_Σ^(m,Em)⊗̃Π_(Σ₀)^Em≅Ĥ¹_Em under the same scalar-endomorphism
+hypotheses. In the split-distinct branch retain the source θ_Em family
+and its stated fibres. These source forms use the source tower and are the
+inputs for Nakamura’s homological and zeta constructions.
 
 A proof proceeds as follows.
 
 1. Use the evaluation criterion of Theorem 6.4.9: faithfulness of a coadmissible Y and mod-ϖ m-torsion injectivity of `ev_Y` imply `ev_Y` is an isomorphism and `Y = X(θ)_{ctf}`. Density of allowable fibres supplies surjectivity (Theorem 6.4.7). The tensor lemmas are used with nonzero `ρ^m_Σ ⊗ θ`; C.52 additionally requires the composite embedding to be injective with saturated image. The zero tensor factor and a non-injective composite do not satisfy these hypotheses.
-2. For `End(ρ̄_p) = k`, Theorem 6.4.16 reduces injectivity to the maps out of π̄^can using Lemma 6.4.15. An irreducible socle alone does not prove every nonzero map injective: the Serre-weight upper bound and genericity in Theorem 5.7.7 exclude the possible quotient images, as in the proof on p. 88. These are explicit inputs of §2.4.
-3. Distinct characters (Theorem 6.4.20, §6.5): at allowable points with `κ(𝔭) = E`, ρ(𝔭)° `⊗` π^can(𝔭)° `≅ F_{Σ_0}(M(𝔭)_O)` (Proposition 6.5.2), built into a deformation θ of π̄^can by gluing over allowable ideals (Definitions 6.4.4, 6.5.6; Propositions 6.5.11, 6.5.13); conclude Conjecture 6.1.9.
-4. Corollary 6.4.13 identifies `X(θ)_{ctf}` with `Π^{can}_{Σ_0}` under non-scalarity. Remark 6.1.11 identifies θ with `π^{m,can}_Σ` only when the deformation functor is representable, in particular in the scalar-endomorphism case. For split distinct characters retain θ unless an identification with the canonical deformation is supplied.
-5. Nakamura’s form is the same statement with `Π^{can}_{Σ_0}(ρ^m_Σ)` written as the contragredient of the maximal torsion-free quotient of `⊗ π̃^m_ℓ` (NAK Theorem 2.2).
+2. For `End(ρ̄_p) = k`, Theorem 6.4.16 reduces injectivity to the maps out of Π̄(ρ̄_p^∨) using Lemma 6.4.15. An irreducible socle alone does not prove every nonzero map injective: the Serre-weight upper bound and genericity in Theorem 5.7.7 exclude the possible quotient images, as in the proof on p. 88. These are explicit inputs of §2.4.
+3. Distinct characters (Theorem 6.4.20, §6.5): at allowable points with `κ(𝔭) = E`, ρ(𝔭)° `⊗` Π(ρ(𝔭)^∨|G_{ℚ_p})° `≅ F_{Σ_0}(M(𝔭)_O)` (Proposition 6.5.2), built into a deformation θ of Π̄(ρ̄_p^∨) by gluing over allowable ideals (Definitions 6.4.4, 6.5.6; Propositions 6.5.11, 6.5.13); conclude Conjecture 6.1.9.
+4. Corollary 6.4.13 identifies `X(θ)_{ctf}` with `Π_{Σ_0}^m` under non-scalarity. Remark 6.1.11 identifies θ with `Π_{p,Σ}^m` only when the deformation functor is representable, in particular in the scalar-endomorphism case. For split distinct characters retain θ unless an identification with the canonical deformation is supplied.
+5. Nakamura’s form is the same statement with `Π_{Σ_0}^m(R_Σ)` written as the contragredient of the maximal torsion-free quotient of `⊗ π̃^m_ℓ` (NAK Theorem 2.2).
 
 **Checks.**
 
-- For `ρ̄_p` absolutely irreducible (so `End(ρ̄_p) = k` and ρ̄ p-distinguished), `Ĥ^1_{O,ρ̄,Σ} ≅ ρ^m ⊗ π^{m,can} ⊗̃ Π^{can}_{Σ_0}(ρ^m)`, and at every closed point 𝔭, `Ĥ^1_{E,ρ̄,Σ}[𝔭] ≅ ρ(𝔭) ⊗ B^can(ρ(𝔭)|G_{ℚ_p}) ⊗ Π^{can}_{Σ_0}(ρ(𝔭))`.
+- For `ρ̄_p` absolutely irreducible (so `End(ρ̄_p) = k` and ρ̄ p-distinguished), `Ĥ^1_{O,ρ̄,Σ} ≅ ρ^m ⊗ Π_p^m ⊗̃ Π_{Σ_0}^m(R)`, and at every closed point 𝔭, `Ĥ^1_{E,ρ̄,Σ}[𝔭] ≅ ρ(𝔭) ⊗ Π((ρ(𝔭)|G_{ℚ_p})^∨) ⊗ Π_{Σ_0}^m(R_Σ(𝔭))`.
 - Non-example: for `ρ̄_p ≅ χ ⊗ χ` (scalar) the theorem is not proved; Emerton expects a mod p multiplicity two phenomenon there (Remark 6.1.22).
 
 *Needs:* §4.3; §4.1 (finite-residue-field descent and product co-Whittaker comparison); §4.2; §3.6; §3.5; §0.3; §0.4 (kisin deformation comparison); SmoothRepresentationsOfLocalGroups §§SR.5.1–SR.5.3; §2.4.
@@ -1570,29 +1677,66 @@ EM11, Conjectures 6.1.6 and 6.1.9, Remark 6.1.11, p. 67–68; Theorem 6.2.13, p.
 
 EM11, Theorems 6.4.7, 6.4.9, 6.4.11, Corollary 6.4.13, Lemma 6.4.15, Theorems 6.4.16 and 6.4.20, pp. 84–89; §6.5, Proposition 6.5.2, pp. 89–94: The evaluation-map criterion, the identification of `X(θ)_{ctf}`, and the proofs in the trivial-endomorphism and distinct-character cases.
 
-NAK, Theorem 2.2, p. 20: Emerton’s refined local–global compatibility in the form `ρ^m ⊗ π^{m,can}_p ⊗̃ π̃^{m,can}_{Σ_0} ≅ Ĥ^1_{ρ̄,Σ}`, under (a) `ρ̄_p` ≇ `χ ⊗` (1 ∗; 0 ε), (b) `p ≥ 3`, (c) `End(ρ̄_p) = F`.
+NAK, Theorem 2.2, p. 20: Emerton’s refined local–global compatibility in the form `ρ^m ⊗ Π_p^m ⊗̃ Π_{Σ_0}^m ≅ Ĥ^1_{ρ̄,Σ}`, under (a) `ρ̄_p` ≇ `χ ⊗` (1 ∗; 0 ε), (b) `p ≥ 3`, (c) `End(ρ̄_p) = F`.
 
 ### 4.5 Emerton’s local–global compatibility theorem
 
 
-Throughout, B^can=κ*B and π_ℓ^can=κ*π_ℓ, where B and π_ℓ are the supplied local correspondences; the source π_ℓ uses Tate’s normalisation and, for a classical representation that is not generic, takes the generic constituent ordering instead. The object of study is a two-dimensional E-linear representation V of `G_ℚ` that is continuous, irreducible and promodular and is ramified at only finitely many primes; V̄ denotes its residual representation. Two conditions are imposed on V̄: (a) absolute irreducibility, and (b) for no k-valued character χ of `G_{ℚ_p}` is `V̄|G_{ℚ_p}` isomorphic to `χ ⊗` (1 ∗; 0 ε̄), whether ∗ vanishes or not. Conclusion (1): one can choose a finite set Σ of primes, containing p and all primes at which V ramifies, together with a nonzero map `B^can(V|G_{ℚ_p}) ⊗ (⊗′_{ℓ∉Σ} π_ℓ^can(V)) → Hom_{E[G_ℚ]}(V, Ĥ^1_E)` equivariant for `GL_2(ℚ_p) × GL_2(𝔸_f^Σ)`; when `V|G_{ℚ_p}` does not split as a sum of two characters and is not a self-extension of a single character, any map of this kind is an embedding. Conclusion (2): once V̄ is also p-distinguished, i.e. `V̄|G_{ℚ_p}` ≇ `χ ⊗` (1 ∗; 0 1), one obtains an isomorphism `B^can(V|G_{ℚ_p}) ⊗ (⊗′_{ℓ≠p} π_ℓ^can(V)) ≅ Hom_{E[G_ℚ]}(V, Ĥ^1_E)` that is `GL_2(𝔸_f)`-equivariant. In that p-distinguished setting, the structure of the V̄-localised summand of `Ĥ^1_E`, together with that of its unit ball, is what §4.4 describes.
+Let V be a continuous irreducible two-dimensional E-representation of G_ℚ,
+ramified at finitely many primes, and put U=V^∨. Assume U is promodular in
+§2.5’s cohomological Hecke realization. Require V̄ absolutely irreducible and
+V̄|G_(ℚ_p) not a twist of (1 ∗;0 ε̄); duality preserves this exclusion up to
+a character twist. The local factors are the standard Π(V_p),π_ℓ(V) of
+§1.0, on the supplied shared carriers. Prove:
 
-V must be promodular; the theorem itself does not invoke Serre’s conjecture. The two residual hypotheses are distinct: (b) for (1), the stronger p-distinguishedness for (2); the embedding clause of (1) has its own hypothesis on V (not V̄). (1) is only `GL_2(ℚ_p) × GL_2(𝔸_f^Σ)`-equivariant, for an unspecified finite Σ; only (2) gives full `GL_2(𝔸_f)-equivariance`. Emerton’s Remark 1.1.2: the unrestricted conjecture is expected to fail when `V|G_{ℚ_p}` is a twist of an extension of the cyclotomic character by the trivial character (B must then be longer, Remark 6.1.23); hypothesis (b) excludes the residual shape of that case.
+1. For some finite Σ containing p and the ramified primes, a nonzero
+   GL₂(ℚ_p)×GL₂(𝔸_f^Σ)-equivariant map
+   `Π(V|G_(ℚ_p)) ⊗ ⊗′_(ℓ∉Σ) π_ℓ(V) → Hom_(E[G_ℚ])(V^∨,Ĥ¹_E)`.
+   It is injective when V_p is neither a sum of two characters nor a
+   self-extension of one character.
+2. If V̄_p is also p-distinguished, the full GL₂(𝔸_f)-equivariant isomorphism
+   `Π(V|G_(ℚ_p)) ⊗ ⊗′_(ℓ≠p) π_ℓ(V) ≅ Hom_(E[G_ℚ])(V^∨,Ĥ¹_E)`.
+
+These retain Emerton’s hypotheses on U=V^∨: irreducibility, the excluded
+cyclotomic-extension range, p-distinguishedness and the characteristic-zero
+embedding hypothesis are invariant under the indicated duality and character
+twists. Promodularity is required of the actual cohomological factor U;
+it is not deduced from oddness here. Section 4.4 describes the integral
+family at the residual label Ū=V̄^∨. The source B_Em may be longer in the
+excluded case of EM11 Remark 6.1.23; that exclusion is retained.
+
 
 A proof proceeds as follows.
 
-1. V corresponds to a closed point 𝔭 `∈ Spec T_{ρ̄,Σ}[1/p]` with ρ̄ `= V̄` (promodularity and Σ large).
-2. Nonzero map: Remark 6.4.3 (§4.3) gives `ρ(𝔭) ⊗ π^can(𝔭) → Ĥ^1_{E,ρ̄,Σ}[𝔭]` nonzero, and `π^can(𝔭) = B^can(V|G_{ℚ_p})` (EM11 Theorem 6.2.1).
-3. Embedding: if `V|G_{ℚ_p}` is irreducible, B is topologically irreducible (Proposition 3.3.24, from §0.3); otherwise `V|G_{ℚ_p}` is a non-split extension of distinct characters and B is a non-split extension described in Propositions 3.4.2/3.4.5; a non-injective map factors through its parabolic-induction quotient (using §1.1’s absence of one-dimensional subrepresentations (EM11 Lemma 5.1.3): `Ĥ^1_E` has no one-dimensional G-subrepresentations), and the adjunction `Hom_G(Ind_{B̄}^G U,Π) ≅ Hom_T(U,Ord_B Π)` of §0.1, with `Ind_B^G χ ≅ Ind_{B̄}^G χ^w` for unnormalised induction and the same Weyl-conjugation of characters in the EM11 ordinary-parts comparison, plus the abelian Galois action on `Ord_B(Ĥ^1)/Ord_B(Ĥ^1)^{ab,S}` (Corollary 5.6.13) shows such maps vanish (EM11 Proposition 6.2.2; the ordinary-parts functor and its adjunction are supplied by §0.1).
-4. Pass from `Hom(V, Ĥ^1_{E,ρ̄,Σ}[𝔭])` to `Hom(V, Ĥ^1_E)` by §3.5(b) and add the unramified places by the argument of EM-PAMQ Proposition 7.8.7 (EM11 proof of Theorem 1.2.1, pp. 75–76).
-5. (2): Theorem 6.2.4 (§4.2) and Theorem 6.2.13 (§4.4) give Conjectures 6.1.4 and 6.1.9, and Proposition 6.1.17 with Lemma 6.1.19 deduces Conjecture 1.1.1 for V.
+1. The cohomological U=V^∨ gives a closed point 𝔭 of
+   Spec T_(ρ̄,Σ)[1/p], with ρ̄=Ū and ρ(𝔭)=U.
+2. Section 4.3’s evaluation map gives
+   U⊗Π(U^∨|G_(ℚ_p))→Ĥ¹_E[𝔭]. Section 1.0 identifies its local
+   factor with the supplied standard Π(V_p). Apply tensor–Hom adjunction.
+3. For injectivity, apply the source argument of EM11 Proposition 6.2.2
+   through §1.0’s exact equivalence. It uses irreducibility or the specified
+   nonsplit principal-series extension, §0.1’s ordinary-parts adjunction
+   with the transported Borel, §1.1’s absence of one-dimensional subobjects
+   and EM11 Corollary 5.6.13’s abelian Galois action. The hypotheses on U_p
+   and V_p are equivalent under duality.
+4. Section 3.5 embeds the localised multiplicity space into Hom(U,Ĥ¹_E).
+   Add the unramified places by EM-PAMQ Proposition 7.8.7, using
+   κ*π_ℓ^Em(U)=π_ℓ(V) and the same residual Hecke label.
+5. Under p-distinguishedness, §§4.2 and 4.4 give the refined isomorphism;
+   tensor–Hom adjunction yields conclusion (2).
 
 **Checks.**
 
-- For `V = V_f` attached to a newform of weight `k ≥ 2` and level prime to p with V̄ absolutely irreducible and `V̄|G_{ℚ_p}` absolutely irreducible, (2) gives `Hom(V_f, Ĥ^1_E) ≅ B^can(V_f|G_{ℚ_p}) ⊗ ⊗′_{ℓ≠p} π_ℓ^can(V_f)`.
-- Non-example: if `V|G_{ℚ_p} = χ ⊕ χ′` is a sum of two characters, (1) only gives a nonzero map; injectivity can fail because B is then a sum of two principal series whose map may kill one summand.
+- For arithmetic V=ρ_f, the cohomological factor is V^∨=V_f.
+  At an eligible classical point,
+  Hom_(G_ℚ)(ρ_f^∨,Ĥ¹_E)≅Π(ρ_f|G_(ℚ_p))⊗⊗′_(ℓ≠p)π_ℓ(ρ_f).
+- The standard local factor has central character det(V)ε⁻¹.
+  The source factor for U=V^∨ has character det(U)ε, whose inverse
+  is exactly det(V)ε⁻¹.
+- A sum of two characters is outside the embedding clause; a nonzero
+  map alone does not assert injectivity in that case.
 
-*Needs:* §4.4; §4.2; §4.3; §3.5; §1.1; §0.1; §0.3.
+*Needs:* §1.0; §4.4; §4.2; §4.3; §3.5; §1.1; §0.1; §0.3.
 
 EM11, Theorem 1.2.1, pp. 3–4: The main theorem with its two residual hypotheses, the nonzero (resp. injective) map in (1) and the isomorphism in (2) under p-distinguishedness.
 
@@ -1602,20 +1746,32 @@ EM11, Remark 1.1.2, p. 2; Remark 6.1.23, pp. 70–71: The expected failure of th
 
 ### 4.6 Mod p local–global compatibility and Serre’s adelic reformulation
 
+Let H¹_k be the p-level colimit on the canonical tower. Let V̄:G_ℚ→GL₂(k)
+be arithmetic and put ρ̄=V̄^∨. Assume ρ̄ absolutely irreducible and modular,
+p>2 and ρ̄_p of neither excluded shape χ⊗(1 ∗;0 1) nor χ⊗(1 ∗;0 ε̄).
+Prove the standard GL₂(𝔸_f)-equivariant isomorphism
 
-Let `H^1_k = colim_{K_f} H^1_ét(Y(K_f)_{ℚ̄}, k)` with its `G_ℚ × GL_2(𝔸_f)`-action, and let ρ̄: `G_ℚ → GL_2(k)` be absolutely irreducible and modular. Suppose `p > 2` and `ρ̄|G_{ℚ_p}` ≇ `χ ⊗` (1 ∗; 0 1) and ≇ `χ ⊗` (1 ∗; 0 ε̄) for every k-valued χ. Then there is a k-linear `GL_2(𝔸_f)`-equivariant isomorphism π̄^can `⊗_k (⊗′_{ℓ≠p} π^can(ρ̄|G_{ℚ_ℓ})) ≅ Hom_{k[G_ℚ]}(ρ̄, H^1_k)`, where π̄^can is the κ-pullback of the source representation attached to `ρ̄|G_{ℚ_p}` by the mod p local Langlands correspondence and `π^can(ρ̄|G_{ℚ_ℓ})` by the mod p local Langlands correspondence for `GL_2(ℚ_ℓ)` in families (Emerton–Helm); equivalently ρ̄ `⊗ π̄^can ⊗ ⊗′_{ℓ≠p} π^can(ρ̄|G_{ℚ_ℓ}) ≅ H^1_{k,ρ̄}[m]`. Taking invariants under compact open subgroups recovers classical mod p multiplicity one results; the `GL_2(ℤ_p)-socle` of π̄^can recovers the canonical Serre weights κ*W of §1.0 and the conductor of the away-from-p factor Serre’s level, answering Serre’s question 3.4(2) for these ρ̄.
+```text
+Π̄(V̄_p) ⊗ ⊗′_(ℓ≠p) π_ℓ(V̄_ℓ) ≅ Hom_(k[G_ℚ])(V̄^∨,H¹_k),
+V̄^∨ ⊗ Π̄(V̄_p) ⊗ ⊗′_(ℓ≠p) π_ℓ(V̄_ℓ) ≅ H¹_(k,ρ̄)[m].
+```
 
-`p > 2` is required: the `p = 2` statement is expected but unproved because the mod 2 local Langlands correspondence in families at `ℓ ≠ 2` is incompletely understood (Emerton Remarks 1.2.7, 6.1.3, 6.1.21). The two excluded local shapes are those of Theorem 1.2.3(c); Emerton conjectures the first removable for `p > 3` (Remark 1.2.9). The hypothesis ‘modular’ is used as stated; its replacement by ‘odd’ uses the full Serre conjecture (Khare–Wintenberger, Kisin), a globalisation dependence recorded in §6.5.
+Π̄ is the supplied standard mod-p Colmez correspondence, and the away-p
+factors are the standard arithmetic modified local-Langlands factors in
+families of §§0.2 and 4.1. Their GL₂(ℤ_p)-socle gives W_std(V̄_p),
+with W_std(V̄_p)=κ*W_Em(ρ̄_p). The restriction p>2 and all local
+exclusions are retained. Replacing modularity of ρ̄ by oddness invokes the
+full Serre theorem, as recorded in §6.5.
 
 A proof proceeds as follows.
 
 1. Theorem 6.2.13 (§4.4) gives Conjecture 6.1.9 for every `Σ_0` (p-distinguishedness is the first exclusion).
-2. Reduce (6.1.10) mod ϖ, take m-torsion, use Lemma C.45 and the mod p fibre of `Π^{can}_{Σ_0}(ρ^m_Σ)` for `p > 2` (§4.1(b)) to get ρ̄ `⊗ π̄^can ⊗ Π^{can}_{Σ_0}(ρ̄) ≅ H^1_{k,ρ̄,Σ}[m]`; pass to the limit over `Σ_0` (EM11 Proposition 6.1.20, proof of Theorem 1.2.6).
+2. Reduce (6.1.10) mod ϖ, take m-torsion, use Lemma C.45 and the mod p fibre of `Π_{Σ_0}^m(R_Σ)` for `p > 2` (§4.1(b)) to get ρ̄ `⊗ Π̄(ρ̄_p^∨) ⊗ Π_{Σ_0}^m(ρ̄^∨) ≅ H^1_{k,ρ̄,Σ}[m]`; pass to the limit over `Σ_0` (EM11 Proposition 6.1.20, proof of Theorem 1.2.6).
 3. The proof uses only the more straightforward classical multiplicity one theorems, not level lowering at p, companion forms, or the harder part of Wiles’s Theorem 2.1(ii) (EM11 Remarks 1.2.8, 6.2.15).
 
 **Checks.**
 
-- For `ρ̄|G_{ℚ_p}` absolutely irreducible, π̄^can is supersingular and its `GL_2(ℤ_p)-socle` is the set of Serre weights `κ*W(ρ̄)`, so taking `GL_2(ℤ_p)K^p`-invariants twisted by a Serre weight σ shows `Hom_{GL_2(ℤ_p)}(σ, H^1_{k,ρ̄}[m]) ≠ 0` exactly for `σ ∈ κ*W(ρ̄)`.
+- For `ρ̄|G_{ℚ_p}` absolutely irreducible, Π̄(ρ̄_p^∨) is supersingular and its `GL_2(ℤ_p)-socle` is the set of Serre weights `W_std(ρ̄^∨)`, so taking `GL_2(ℤ_p)K^p`-invariants twisted by a Serre weight σ shows `Hom_{GL_2(ℤ_p)}(σ, H^1_{k,ρ̄}[m]) ≠ 0` exactly for `σ ∈ W_std(ρ̄^∨)`.
 - For `ρ̄|G_{ℚ_p}` scalar (excluded) Emerton predicts multiplicity two (Remark 6.1.22).
 
 *Needs:* §4.4; §4.1; §0.2; §0.5 (the local Serre-weight set and its Hecke-module comparison); §2.4.
@@ -1629,13 +1785,14 @@ SERRE87, §3.4, question (2), p. 198: Serre asks whether his conjecture admits a
 ### 4.7 Dual local–global compatibility for completed homology
 
 
-Assume (a) `ρ̄_p` ≇ `χ ⊗` (1 ∗; 0 ε), (b) `p ≥ 3`, (c) `End_k(ρ̄_p) = k`, ρ̄ odd absolutely irreducible unramified outside `Σ ∪ {∞}`. Let `H̃^{BM}_{1,ρ̄,Σ}` be the ρ̄-part of completed Borel–Moore homology at levels `K_{Σ_0}` (the Pontryagin–Schikhof dual of `Ĥ^1_{c,ρ̄,Σ} ≅ Ĥ^1_{ρ̄,Σ}`). Then: (1) there is `a T_{ρ̄,Σ}[G_ℚ × G_Σ]`-linear topological isomorphism `H̃^{BM}_{1,ρ̄,Σ} ≅ (π^{m,can}_p)^* ⊗_{T} (ρ^m)^* ⊗_T π^{m,can}_{Σ_0}`; (2) for A complete local noetherian, deformations ρ of ρ̄_p and canonical π=κ*π^Em of κ*π̄_p over A and a co-Whittaker `A[G_{Σ_0}]`-module `V` in the sense of the product co-Whittaker comparison, `End^cont_{A[G_{ℚ_p}×G_Σ]}(π^* ⊗_A ρ^* ⊗_A V) = A`; hence `End^cont_{T[G_ℚ×G_Σ]}(H̃^{BM}_{1,ρ̄,Σ}) = End^cont_{T[G_{ℚ_p}×G_Σ]}(H̃^{BM}_{1,ρ̄,Σ}) = T_{ρ̄,Σ}` and the isomorphism of (1) is unique up to `T_{ρ̄,Σ}^×`; (3) under the stronger (a)′ `ρ̄_p` ≇ `χ ⊗` (1 ∗; `0 ε^{±1}`), (b)′ `p ≥ 5` and (c), with `R_p` the universal deformation ring of `ρ̄_p` and P̃^can the projective envelope of the dual of the socle of `κ*π̄_p` (`R_p ≅ End(P̃^can)`), `H̃^{BM}_{1,ρ̄,Σ} ≅` (P̃^can `⊗̂_{R_p} (ρ^m)^*) ⊗_T π^{m,can}_{Σ_0}`.
+Assume (a) `ρ̄_p` ≇ `χ ⊗` (1 ∗; 0 ε), (b) `p ≥ 3`, (c) `End_k(ρ̄_p) = k`, ρ̄ odd absolutely irreducible unramified outside `Σ ∪ {∞}`. Let `H̃^{BM}_{1,ρ̄,Σ}` be the ρ̄-part of completed Borel–Moore homology at levels `K_{Σ_0}` (the Pontryagin–Schikhof dual of `Ĥ^1_{c,ρ̄,Σ} ≅ Ĥ^1_{ρ̄,Σ}`). Then: (1) there is `a T_{ρ̄,Σ}[G_ℚ × G_Σ]`-linear topological isomorphism `H̃^{BM}_{1,ρ̄,Σ} ≅ (Π_p^m)^* ⊗_{T} R_Σ ⊗_T W_{Σ_0}^m`; (2) for A complete local noetherian, deformations ρ of ρ̄_p and standard π=Π(ρ^∨), compared with κ*π^Em, deforming Π̄(ρ̄_p^∨) over A and a co-Whittaker `A[G_{Σ_0}]`-module `V` in the sense of the product co-Whittaker comparison, `End^cont_{A[G_{ℚ_p}×G_Σ]}(π^* ⊗_A ρ^* ⊗_A V) = A`; hence `End^cont_{T[G_ℚ×G_Σ]}(H̃^{BM}_{1,ρ̄,Σ}) = End^cont_{T[G_{ℚ_p}×G_Σ]}(H̃^{BM}_{1,ρ̄,Σ}) = T_{ρ̄,Σ}` and the isomorphism of (1) is unique up to `T_{ρ̄,Σ}^×`; (3) under the stronger (a)′ `ρ̄_p` ≇ `χ ⊗` (1 ∗; `0 ε^{±1}`), (b)′ `p ≥ 5` and (c), with `R_p` the deformation ring of `ρ̄_p`, identified by §0.4’s duality with that of `ρ̄_p^∨` and P̃^std the projective envelope of the dual of the socle of `Π̄(ρ̄_p^∨)` (`R_p ≅ End(P̃^std)`), `H̃^{BM}_{1,ρ̄,Σ} ≅` (P̃^std `⊗̂_{R_p} (ρ^m)^*) ⊗_T W_{Σ_0}^m`.
 
-Also export the source form, on the source carrier retained by §2.6:
+Also export the source forms (1_Em)–(2_Em), on the source carrier retained
+by §2.6:
 
 ```text
-H̃_(1,Em,ρ̄,Σ)^BM ≅ (π_p^m)^* ⊗_T (ρ^m)^* ⊗_T W_(Σ₀),
-End_(T[G_ℚ×G_Σ])(H̃_(1,Em,ρ̄,Σ)^BM)=T.
+(1_Em) H̃_(1,Em,ρ̄,Σ)^BM ≅ (π_p^{m,Em})^* ⊗_T (ρ^m)^* ⊗_T W_(Σ₀),
+(2_Em) End_(T[G_ℚ×G_Σ])(H̃_(1,Em,ρ̄,Σ)^BM)=T.
 ```
 
 Here W_(Σ₀)=π_(Σ₀)^m is §4.1’s source co-Whittaker family. These are
@@ -1643,13 +1800,13 @@ Nakamura’s Corollary 2.5 and Corollary 2.7 with the same hypotheses as
 (1)–(2). Applying κ* on all GL₂ factors gives the canonical statements
 above; Kato and AutomorphicCongruences use the displayed source export.
 
-Nakamura’s hypotheses (a)–(c), resp. (a)′–(b)′–(c); `End(ρ̄_p) = k` makes `Def(π̄_p)` representable and `π^{m,can}_p` the pullback of the universal deformation. The duals are continuous T-linear duals; coadmissible modules (Nakamura Appendix B.2.4) are used for `π^{m,can}_{Σ_0}`.
+Nakamura’s hypotheses (a)–(c), resp. (a)′–(b)′–(c); `End(ρ̄_p) = k` makes `Def(π̄_p)` representable and `Π_p^m` the pullback of the universal deformation. The duals are continuous T-linear duals; the coadmissible module is Π_{Σ_0}^m and its smooth co-Whittaker dual factor is W_{Σ_0}^m, as in §4.1 and Nakamura Appendix B.2.4.
 
 A proof proceeds as follows.
 
 1. (1): dualise §4.4 in Nakamura’s form, using the identification `H̃^{BM}_{1,ρ̄,Σ} ≅ (Ĥ^1_{c,ρ̄,Σ})^d ≅ (Ĥ^1_{ρ̄,Σ})^d` (NAK Lemma 2.4 and §2.1.4) and Nakamura’s Lemma B.16 on duals of completed tensor products with coadmissible modules (NAK Corollary 2.5); the tame-level duality is CompletedCohomologyPartII §3.9 (tame level borel moore duality).
 2. (2): by the product co-Whittaker comparison (§4.1), the extension to `G_{Σ_0}` of Lemma B.10 (endomorphisms of co-Whittaker modules after coefficient tensoring, SmoothRepresentationsOfLocalGroups §SR.5.3), reduce to `End(π^* ⊗ ρ^*) = A`, which follows from `End(ρ̄_p) = k`, `End(π̄_p) = k` (Emerton Remark 3.3.14) and Schikhof duality (NAK Lemma 2.6, Corollary 2.7).
-3. (3): `π^{m,can}_p = π_p^can ⊗_{R_p} T`, where `π_p^can=κ*π_p` and `π_p` is the source universal deformation. Thus `(π^{m,can}_p)^* ≅ (π_p^can)^* ⊗̂_{R_p} T` and `(π_p^can)^* ≅ P̃^can` by Nakamura’s Proposition B.26 (Paškūnas’s theory, supplied by §0.4) (NAK Corollary 2.8).
+3. (3): `Π_p^m = Π_p^univ ⊗_{R_p} T`, where `Π_p^univ=κ*π_p^Em` and `π_p^Em` is the source universal deformation. Thus `(Π_p^m)^* ≅ (Π_p^univ)^* ⊗̂_{R_p} T` and `(Π_p^univ)^* ≅ P̃^std` by Nakamura’s Proposition B.26 (Paškūnas’s theory, supplied by §0.4) (NAK Corollary 2.8).
 
 **Checks.**
 
@@ -1658,10 +1815,10 @@ A proof proceeds as follows.
 
 *Needs:* §4.4; §4.1 (finite-residue-field descent and product co-Whittaker comparison); §2.6; §1.4; CompletedCohomologyPartII §3.9 (tame level borel moore duality); CompletedCohomologyPartII §3.8 (tame level completed modules); SmoothRepresentationsOfLocalGroups §§SR.5.1–SR.5.3; §0.4; §0.4 (dual of universal deformation); §0.4 (removing projective envelope).
 
-NAK, Corollary 2.5, Lemma 2.6, p. 25; Corollary 2.7, Corollary 2.8 and its proof, p. 26: The dual local–global isomorphism for completed Borel–Moore homology, the computation of its endomorphisms as `T_{ρ̄,Σ}` (so the isomorphism is unique up to units), and its description through Paškūnas’s projective envelope P̃^can under the stronger hypotheses.
+NAK, Corollary 2.5, Lemma 2.6, p. 25; Corollary 2.7, Corollary 2.8 and its proof, p. 26: The dual local–global isomorphism for completed Borel–Moore homology, the computation of its endomorphisms as `T_{ρ̄,Σ}` (so the isomorphism is unique up to units), and its description through Paškūnas’s projective envelope P̃^std under the stronger hypotheses.
 
-In these modular evaluation and factorization theorems θ, π^{m,can}_Σ and
-Π^{can}_{Σ_0} are the κ-pullbacks of the source families constructed in §§0, 4.1.
+In these modular evaluation and factorization theorems θ, Π_{p,Σ}^m and
+Π_{Σ_0}^m are the κ-pullbacks of the source families constructed in §§0, 4.1.
 The same transport is applied to both arguments of Hom and to its evaluation map,
 including compact duals. For example X^can(κ*θ)=κ*_(Σ₀)X^Em(θ), since the
 p-factor Hom is unchanged after transporting both actions. Source proofs involving
@@ -1673,7 +1830,7 @@ of §1.0. Galois factors ρ^m and all residual exclusions retain their stated me
 
 In the setting of §1.6 for `F = ℚ` and B̄ split at p, let r̄: `G_{ℚ,Σ} → GL_2(k)` be modular of tame level `K^p` with `r̄|G_{ℚ_p}` absolutely irreducible, `m ⊂ T̃_Σ` the corresponding maximal ideal and `A = T̃_{Σ,m}` (§3.7). Let `Π^{univ}` be the orthonormalizable admissible A[G]-module with continuous G-action such that `Π^{univ} ⊗_A k(𝔭) ≅ Π(𝔭)` for every 𝔭 `∈` MaxSpec A[1/p] (local Langlands in families for absolutely irreducible `r̄_p`), and π̄ `= Π^{univ}/mΠ^{univ}`, a smooth irreducible k-representation. Define `M = Hom^cont_{A[G]}(Π^{univ}, C^0(X, O)_m)`, with the m-adic topology on `Π^{univ}` and the subspace topology on `C^0(X, O)_m`, and its Schikhof dual `M^* = Hom_O(M, O)` with the topology of pointwise convergence. Then M is O-flat, separated and complete for the p-adic topology, `M = Hom^cont_O(M^*, O)`; `M^*` is a finitely generated A-module; for 𝔭 `∈` MaxSpec A[1/p], M[𝔭][1/p] `= k(𝔭) ⊗_{A/𝔭}` M[𝔭] `≅ Hom^cont_G(Π(𝔭), C^0(X)[𝔭]) ≅ Hom^cont_{A[G]}(Π(𝔭), C^0(X)_m)` is finite-dimensional, dual to `M^* ⊗_A k(𝔭)`, and nonzero iff 𝔭 `∈` Supp `M^*[1/p]`.
 
-`r̄|G_{ℚ_p}` absolutely irreducible (DLB’s Hypothèse); this makes π̄ irreducible and `Π^{univ}` exist as stated. `Π^{univ}` is a local object supplied by §0.4 (the deformation of π̄ over the universal deformation ring of `r̄_p`, base-changed to A).
+`r̄|G_{ℚ_p}` absolutely irreducible (DLB’s Hypothèse); this makes π̄ irreducible and `Π^{univ}` exist as stated. `Π^{univ}` is §0.4’s standard Colmez family of the arithmetic deformation r_A|G_(ℚ_p), with V_Col(Π^{univ})=r_A|G_(ℚ_p) and π̄=Π̄(r̄_p). Its central character is det(r_A)ε⁻¹. This is DLB §5.1’s Π(r(𝔭)) and §13’s family, with DLB’s existing group action.
 
 The construction has the following API:
 
@@ -2190,28 +2347,32 @@ The global locally algebraic formula requires the full auxiliary CM weight-occur
 
 ### 6.1 Promodularity and the Fontaine–Mazur and Kisin consequences
 
+This section uses U for Emerton’s cohomological representation and V=U^∨
+for its arithmetic dual. Its standard local factor is Π(V_p), and its
+multiplicity space is Hom(U,Ĥ¹_E)=Hom(V^∨,Ĥ¹_E).
 
-Corollary 1.2.2 takes as input a promodular V, namely a continuous irreducible two-dimensional representation over E that is ramified at only finitely many primes, whose reduction V̄ meets the residual hypotheses of §4.5: V̄ is absolutely irreducible and `V̄|G_{ℚ_p}` ≇ `χ ⊗` (1 ∗; 0 ε̄). For such V it draws two conclusions from the local behaviour at p. (1) When `V|G_{ℚ_p}` is trianguline, some twist of V is the Galois representation of a finite-slope overconvergent p-adic cuspidal eigenform. (2) When `V|G_{ℚ_p}` is de Rham with distinct Hodge–Tate weights and does not split as two characters having isomorphic reductions, some twist of V is the Galois representation of a classical cuspidal eigenform, of some weight `k ≥ 2`. Promodularity itself is supplied by Theorem 1.2.3 (Böckle, Diamond–Flach–Guo, Khare–Wintenberger, Kisin). Its input is a continuous, irreducible, odd, two-dimensional V over E whose ramification lies in a finite set Σ, subject to (a) `p > 2`, (b) absolute irreducibility of `V̄|G_{ℚ(ζ_p)}`, and (c) for no k-valued χ is `V̄|G_{ℚ_p}` isomorphic either to `χ ⊗` (1 ∗; 0 1) or to `χ ⊗` (1 ∗; 0 ε̄); its output is that V is promodular and every prime dividing its tame level lies in `Σ∖{p}`. Theorem 1.2.4 puts the two together: assuming (a)–(c), the conclusions of Corollary 1.2.2 remain valid with no promodularity hypothesis, which is Kisin’s conjecture when `V|G_{ℚ_p}` is trianguline and the Fontaine–Mazur conjecture when it is de Rham.
 
-Corollary 1.2.2 uses the promodularity hypothesis; Theorem 1.2.3 supplies it, but its proof uses Serre’s conjecture (Khare–Wintenberger, Kisin) to know that V̄ is modular (EM11 §7.3), so Theorem 1.2.4 inherits that dependence (§6.5). Corollary 1.2.2(2) has an extra hypothesis absent from Theorem 1.2.4; under (c) a sum of two characters with isomorphic reductions has `V̄|G_{ℚ_p} a` twist of `1 ⊕ 1`, which (c) excludes (a deduction, not stated in the source). Kisin’s parallel result replaces (c) by `V̄|G_{ℚ_p}` ≇ `χ ⊗` (ε̄ ∗; 0 1) (Emerton Remark 1.2.5); the two are different statements. Conclusions are up to twist; (1) relies on the proof of EM-PAMQ Theorem 7.5.8, which is only sketched there, and Emerton replaces it by an equidimensionality argument (EM11 §7.2).
+Corollary 1.2.2 takes as input a promodular U, namely a continuous irreducible two-dimensional representation over E that is ramified at only finitely many primes, whose reduction Ū meets the residual hypotheses of §4.5: Ū is absolutely irreducible and `Ū|G_{ℚ_p}` ≇ `χ ⊗` (1 ∗; 0 ε̄). For such U it draws two conclusions from the local behaviour at p. (1) When `U|G_{ℚ_p}` is trianguline, some twist of U is the Galois representation of a finite-slope overconvergent p-adic cuspidal eigenform. (2) When `U|G_{ℚ_p}` is de Rham with distinct Hodge–Tate weights and does not split as two characters having isomorphic reductions, some twist of U is the Galois representation of a classical cuspidal eigenform, of some weight `k ≥ 2`. Promodularity itself is supplied by Theorem 1.2.3 (Böckle, Diamond–Flach–Guo, Khare–Wintenberger, Kisin). Its input is a continuous, irreducible, odd, two-dimensional U over E whose ramification lies in a finite set Σ, subject to (a) `p > 2`, (b) absolute irreducibility of `Ū|G_{ℚ(ζ_p)}`, and (c) for no k-valued χ is `Ū|G_{ℚ_p}` isomorphic either to `χ ⊗` (1 ∗; 0 1) or to `χ ⊗` (1 ∗; 0 ε̄); its output is that U is promodular and every prime dividing its tame level lies in `Σ∖{p}`. Theorem 1.2.4 puts the two together: assuming (a)–(c), the conclusions of Corollary 1.2.2 remain valid with no promodularity hypothesis, which is Kisin’s conjecture when `U|G_{ℚ_p}` is trianguline and the Fontaine–Mazur conjecture when it is de Rham.
+
+Corollary 1.2.2 uses the promodularity hypothesis; Theorem 1.2.3 supplies it, but its proof uses Serre’s conjecture (Khare–Wintenberger, Kisin) to know that Ū is modular (EM11 §7.3), so Theorem 1.2.4 inherits that dependence (§6.5). Corollary 1.2.2(2) has an extra hypothesis absent from Theorem 1.2.4; under (c) a sum of two characters with isomorphic reductions has `Ū|G_{ℚ_p} a` twist of `1 ⊕ 1`, which (c) excludes (a deduction, not stated in the source). Kisin’s parallel result replaces (c) by `Ū|G_{ℚ_p}` ≇ `χ ⊗` (ε̄ ∗; 0 1) (Emerton Remark 1.2.5); the two are different statements. Conclusions are up to twist; (1) relies on the proof of EM-PAMQ Theorem 7.5.8, which is only sketched there, and Emerton replaces it by an equidimensionality argument (EM11 §7.2).
 
 A proof proceeds as follows.
 
-1. Corollary 1.2.2(2) (EM11 Theorem 7.1.1): if `V|G_{ℚ_p}` is not a direct sum of characters, the distinct Hodge–Tate weights exclude a self-extension, so Theorem 1.2.1(1) gives an embedding of `B^can(V|G_{ℚ_p})` tensored with its away-from-p factor. If `V|G_{ℚ_p} = χ₁ ⊕ χ₂`, the corollary requires distinct reductions of χ₁ and χ₂. This gives p-distinguishedness, so use the isomorphism of Theorem 1.2.1(2). In either case fix a nonzero vector in the away-from-p factor to obtain a G-equivariant embedding `B^can(V|G_{ℚ_p}) → Hom(V, Ĥ^1_E)`. By Colmez (EM11 Theorem 3.3.21, supplied by §0.3) `B^can(V|G_{ℚ_p})_{l.alg} ≠ 0`, so `Hom(V, (Ĥ^1_E)_{l.alg}) ≠ 0` and §2.1 gives a classical form.
-2. Corollary 1.2.2(1) (EM11 Theorem 7.2.1): pass to locally analytic Jacquet modules `J_B`; for trianguline V each Jordan–Hölder factor of `B^can(V)^{an}` has nonzero Jacquet module, so the eigensystem of V appears in `Spec A(K^p)_ρ̄`, which is equidimensional of dimension two by §3.5a’s eigenvariety dimension theorem under §1.4(d), and identified with finite-slope eigenforms by the finite-slope comparison; hence V is a twist of a finite-slope overconvergent eigenform (the Jacquet functor is supplied by §0.1).
-3. Theorem 1.2.3 (EM11 §7.3): Serre’s conjecture gives V̄ modular; Böckle’s Corollary 3.8 handles `V̄|G_{ℚ_p}` absolutely reducible and the finite flat case; Diamond–Flach–Guo’s extensions of Wiles–Taylor–Wiles–Diamond and Ramakrishna to arbitrary absolutely irreducible `V̄|G_{ℚ_p}` give the rest; the p-adic Langlands correspondence plays no role.
+1. Corollary 1.2.2(2) (EM11 Theorem 7.1.1): if `U|G_{ℚ_p}` is not a direct sum of characters, the distinct Hodge–Tate weights exclude a self-extension, so Theorem 1.2.1(1) gives an embedding of `Π((U|G_{ℚ_p})^∨)` tensored with its away-from-p factor. If `U|G_{ℚ_p} = χ₁ ⊕ χ₂`, the corollary requires distinct reductions of χ₁ and χ₂. This gives p-distinguishedness, so use the isomorphism of Theorem 1.2.1(2). In either case fix a nonzero vector in the away-from-p factor to obtain a G-equivariant embedding `Π((U|G_{ℚ_p})^∨) → Hom(U, Ĥ^1_E)`. By Colmez (EM11 Theorem 3.3.21, supplied by §0.3) `Π((U|G_{ℚ_p})^∨)_{l.alg} ≠ 0`, so `Hom(U, (Ĥ^1_E)_{l.alg}) ≠ 0` and §2.1 gives a classical form.
+2. Corollary 1.2.2(1) (EM11 Theorem 7.2.1): pass to locally analytic Jacquet modules `J_B`; for trianguline U each Jordan–Hölder factor of `Π(U^∨)^{an}` has nonzero Jacquet module, so the eigensystem of U appears in `Spec A(K^p)_ρ̄`, which is equidimensional of dimension two by §3.5a’s eigenvariety dimension theorem under §1.4(d), and identified with finite-slope eigenforms by the finite-slope comparison; hence U is a twist of a finite-slope overconvergent eigenform (the Jacquet functor is supplied by §0.1).
+3. Theorem 1.2.3 (EM11 §7.3): Serre’s conjecture gives Ū modular; Böckle’s Corollary 3.8 handles `Ū|G_{ℚ_p}` absolutely reducible and the finite flat case; Diamond–Flach–Guo’s extensions of Wiles–Taylor–Wiles–Diamond and Ramakrishna to arbitrary absolutely irreducible `Ū|G_{ℚ_p}` give the rest; the p-adic Langlands correspondence plays no role.
 4. Theorem 1.2.4 combines Theorem 1.2.3 with Corollary 1.2.2.
 
 **Checks.**
 
-- For `V = V_f ⊗ ψ` with f classical and ψ a finite-order character, all hypotheses can be checked and the conclusion recovers f up to twist.
+- For `U = V_f ⊗ ψ` with f classical and ψ a finite-order character, all hypotheses can be checked and the conclusion recovers f up to twist.
 - For a split local representation `χ₁ ⊕ χ₂` with distinct Hodge–Tate weights and distinct reductions, classicality uses Theorem 1.2.1(2). Part (1)’s embedding clause does not apply to this split representation.
 - A local self-extension of χ has χ’s Hodge–Tate weight twice; it cannot enter the distinct-weight nonsplit branch. A split sum with isomorphic reductions fails the corollary’s separate split-case hypothesis.
 - Non-example: for `p = 2` Theorem 1.2.3 is not available, so Theorem 1.2.4 gives nothing at `p = 2`.
 
 *Needs:* §4.5; §2.1; §1.4; §6.2; §0.1; §0.3; §3.5a (Jacquet spectrum and finite-slope comparison); PadicFamilies §§2.4–2.10.
 
-EM11, Corollary 1.2.2, Theorems 1.2.3–1.2.4, Remark 1.2.5, pp. 4–5: The Fontaine–Mazur and Kisin consequences for promodular V, the promodularity theorem with hypotheses (a)–(c), and their combination.
+EM11, Corollary 1.2.2, Theorems 1.2.3–1.2.4, Remark 1.2.5, pp. 4–5: The Fontaine–Mazur and Kisin consequences for promodular U, the promodularity theorem with hypotheses (a)–(c), and their combination.
 
 EM11, Theorems 7.1.1 and 7.2.1 with proofs, pp. 94–95; §7.3, pp. 95–96: Proofs of the two parts of Corollary 1.2.2 from Theorem 1.2.1, Colmez’s non-vanishing of locally algebraic vectors and Jacquet modules; the proof of Theorem 1.2.3 from Serre’s conjecture, Böckle and Diamond–Flach–Guo.
 
@@ -2221,6 +2382,11 @@ EM11, Theorems 7.1.1 and 7.2.1 with proofs, pp. 94–95; §7.3, pp. 95–96: Pro
 Let ρ̄: `G_ℚ → GL_2(k)` be absolutely irreducible, odd and modular, unramified outside `Σ = Σ_0 ∪ {p}`. Assume (1) `p ≥ 3`, (2) `ρ̄|G_{ℚ(ζ_p)}` absolutely irreducible, (3) `ρ̄|G_{ℚ_p}` is neither `χ ⊗` (1 ∗; 0 1) nor `χ ⊗` (1 ∗; 0 ε̄) for any k-valued χ. Then the surjection `φ_Σ`: `R_{ρ̄,Σ} → T_{ρ̄,Σ}` of §3.3 is an isomorphism. In particular every deformation of ρ̄ unramified outside Σ is promodular, and `T_{ρ̄,Σ}` is a complete intersection of relative dimension three over O when `R_{ρ̄,Σ}` is unobstructed.
 
 ρ̄ modular is a hypothesis; replacing it by ρ̄ odd uses Serre’s conjecture (Khare–Wintenberger, Kisin). The relative-dimension remark holds only in the unobstructed case (`H^2(G_{ℚ,Σ}`, ad ρ̄) `=` 0); it is not used elsewhere.
+
+Under §0.4’s duality of deformation functors, this also identifies the
+deformation ring of the arithmetic residual dual ρ̄^∨ with the same
+completed Hecke algebra. The representation parameter is dualised; the
+Hecke operators A_ℓ,D_ℓ and residual ideal are those of §1.0.
 
 A proof proceeds as follows.
 
@@ -2239,69 +2405,119 @@ NAK, Theorem 2.1 and its proof, pp. 17–18: Under `p ≥ 3`, `ρ̄|G_{ℚ(ζ_p)
 
 EM11, §7.3, pp. 95–96: The proof of Theorem 1.2.3 through Böckle’s deformation-theoretic method and Diamond–Flach–Guo.
 
-### 6.3 Locally algebraic vectors of B(V) and B^can(V) by a global argument
+### 6.3 Locally algebraic vectors in the standard Colmez correspondence
 
-Export the source local theorem on the carrier B(V) of §0.3:
-
-```text
-B(V)_(l.alg) ≅ Sym^(a−b−1)E² ⊗ det^(b+1) ⊗ π_p^gen(V).
-```
-
-The canonical global proof below supplies its equivalent κ-pullback corollary:
+Let V be a continuous two-dimensional E-representation of G_(ℚ_p), de Rham
+with distinct Hodge–Tate weights a<b, on the domain of the supplied Colmez
+correspondence. Prove, with its full generic smooth factor,
 
 ```text
-B^can(V)_(l.alg) ≅ Sym^(a−b−1)E² ⊗ det^(−a) ⊗ π_p^(gen,can)(V).
+Π(V)_(l.alg) ≅ Sym^(b−a−1)E² ⊗ det^a ⊗ π_p^gen(V).
 ```
 
-Both exports have the same Galois input V, hypotheses and coefficient field.
-Consumers of the source local correspondence use the first equation directly;
-the canonical modular tower uses the second.
+The Π(V) carrier, locally algebraic subspace and smooth normalization are
+those of PadicLocalLanglandsForGL2Qp §§1.7, 3.7–3.8 and 4.1. For a
+nongeneric crystalline parameter, retain the full reducible principal series,
+including its monodromy data, rather than replacing it by the one-dimensional
+classical quotient. Colmez supplies the crystabelline and semistable cases;
+the potentially crystalline non-crystabelline case is the global argument here.
+Retain the integral-lattice and deformation-domain hypotheses of §0.3 in the
+reducible cases and at small primes.
 
-Let `V_E` be a continuous two-dimensional representation of `G_{ℚ_p}` over E, de Rham with distinct Hodge–Tate weights `a > b`, and either absolutely irreducible or in the domain of EM11 Definition 3.3.15 on which §0.3 constructs B. After establishing the normalisation comparison specified below, the target is `B^can(V_E)_{l.alg} ≅ Sym^{a−b−1}E^2 ⊗ det^{−a} ⊗ π_p^{gen,can}(V_E)`, G-equivariantly, where `π_p^{gen,can}(V_E)` is §0.3’s generic Breuil–Schneider/Colmez smooth factor of the Weil–Deligne parameter, transported through PadicLocalLanglandsForGL2Qp §1.7 and the normalisation bridge below. For a nongeneric crystalline parameter it retains the full reducible principal series, rather than the one-dimensional classical Langlands quotient (Breuil–Schneider §1, pp. 2–3, §4, pp. 14–17; Emerton’s Theorem 3.3.22). For `V_E` crystabelline or a twist of semistable this is Colmez’s Theorem VI.6.50; for `V_E` potentially crystalline but not crystabelline Emerton’s proof is global: realise a representation `V′_E` with the same Weil–Deligne representation and Hodge–Tate weights (up to unramified twist and extension of scalars) as a classical eigenform’s local component at p, with the prescribed type σ, and compare the locally algebraic vectors of `Ĥ^1(κ(K_1^Em(N)^p))_{E,ρ̄,Σ}[𝔭]` computed by EM-PAMQ Theorem 7.4.2 with those of `ρ(𝔭) ⊗ B^can(ρ(𝔭)|G_{ℚ_p})` given by Theorem 1.2.1. Only a nonzero `G_ℚ × G`-map `ρ(𝔭) ⊗ B^can(ρ(𝔭)|G_{ℚ_p}) → Ĥ^1[𝔭]` is needed (Emerton’s Remark 7.4.2). Potentially crystalline, non-crystabelline `V_E` are absolutely irreducible: a reducible de Rham `V_E` is an extension of de Rham characters, which become crystalline over an abelian extension L, and potential crystallinity then makes inertia of L act unipotently and through a finite quotient on the Weil–Deligne representation, hence trivially. So the global argument stays inside the domain.
+Also export Emerton’s source form on the adapter B_Em(U)=Π(U(1)):
+for U of weights A>B,
 
-The global proof is placed here, after Layer 4, and is exported to consumers of Kisin’s Hypothesis (1.2.6) (input LL3 of GL2ModularityLifting); §0.3 states Colmez’s local cases without using this global result. Colmez’s non-vanishing `B^can(V_E)_{l.alg} ≠ 0` (Theorem VI.6.18) and the irreducibility of B for irreducible `V_E` (Emerton Proposition 3.3.24) are local inputs (§0.3). The global realisation uses an auxiliary modular ρ̄ with `ρ̄|G_{ℚ_p}` irreducible (the reduction of the induction of a Grössencharacter of an imaginary quadratic field in which p is inert) having a chosen Serre weight W, and the weight part of Serre’s conjecture for that ρ̄ (Emerton Remark 5.7.4 notes this is its only use in the paper); it does not invoke Khare–Wintenberger for the representation under study. Applying §1.0 to the source locally algebraic formula of EM11 gives the displayed formula; the source is Theorem 3.3.22, p. 28. In its §7.4 proof on pp. 97–98 the exponent b in the displayed formula and lattice is a source slip; the source uses b+1 in both. Applying κ* gives −a here and the transported smooth factor. The auxiliary CM-induced residual representation requires R17.5’s prescribed Hecke-character existence theorem, with its S-unit character-extension hypotheses.
+```text
+B_Em(U)_(l.alg) ≅ Sym^(A−B−1)E² ⊗ det^(B+1) ⊗ π_p^{gen,Em}(U).
+```
 
-Put `n = a−b−1 ≥ 0` and `A_{a,b}^{can} = Symⁿ E² ⊗ det^{−a}`. For the minimal K-type σ, `K = GL₂(ℤ_p)`, choose a K-stable O-lattice σ₀ and set `τ₀ = Symⁿ O² ⊗ det^{−a} ⊗ σ₀` and `τ = E ⊗_O τ₀`. Negative determinant powers are integral on K because its determinant is an O-unit. The normalization comparison is the K-equivariant scalar-extension map `E ⊗_O τ₀ → A_{a,b}^{can} ⊗_E σ`, induced by the lattice inclusions; prove it is an isomorphism. For every modular weight k ≥ 2, prove the G-equivariant isomorphism `A_{0,1−k}^{can} → Sym^{k−2}E²`: at a=0 this is the identity on the displayed canonical Sym-power. Its comparison with the source is induced by the alternating pairing `E² → (E²)^∨ ⊗ det` and its symmetric power over E. It identifies the classical factor in §2.1 with the algebraic factor in the global comparison. No integral perfectness of the symmetric-power pairing is asserted. The comparison respects extension of E and uses the same smooth factor π at both ends. Thus the G-equivariant global map to be established is `B^can(V_E)_{l.alg} → A_{a,b}^{can} ⊗ π_p^{gen,can}(V_E)`, with the K-type selected by τ₀; the source det^(b+1) factor and its canonical det^(−a) factor are related by κ*, with both smooth factors transported.
+Indeed U(1) has weights B+1<A+1, and
+π_p^gen(U(1))=π_p^{gen,Em}(U). This source export is the one used by
+consumers of Kisin’s Hypothesis (1.2.6); its normalization and the standard
+export are both explicit. EM11 Theorem 3.3.22, pp.27–28, has exponent B+1;
+the exponent B in its §7.4 proof and type lattice is a source slip.
+
+Put n=b−a−1 and A_(a,b)=SymⁿE²⊗det^a. For a minimal K-type σ of
+π_p^gen(V), K=GL₂(ℤ_p), choose a K-stable O-lattice σ₀ and set
+τ₀=SymⁿO²⊗det^a⊗σ₀. Prove the K-equivariant scalar-extension isomorphism
+E⊗_Oτ₀≅A_(a,b)⊗σ induced by the lattice inclusions. Negative determinant
+powers are integral on K because its determinant is a unit. The lattice is
+specified directly; no integral perfectness of a symmetric-power pairing is
+asserted. For V=ρ_f with weights (0,k−1), the algebraic factor is literally
+Sym^(k−2)E², the factor in §2.1’s canonical classical cohomology.
+
+For the global proof, write U=V^∨, so the cohomological factor has weights
+−b<−a. Its source algebraic factor is
+SymⁿE²⊗det^(1−b). Section 1.0’s κ-pullback gives SymⁿE²⊗det^a,
+since −n−(1−b)=a. It identifies the source coefficient type with the
+standard factor above over E; integral comparisons retain their actual
+lattices. Both smooth factors are compared by the same §1.0 identity.
 
 A proof proceeds as follows.
 
-1. By Colmez (Theorem VI.6.42) `B^can(V_E)_{l.alg}` depends only on `π_p^{gen,can}(V_E)` and the weights, so it suffices to treat one `V′_E` with the same generic smooth factor and weights; `π_p^{gen,can}(V_E)` is cuspidal since `V_E` is potentially crystalline and not crystabelline (EM11 §7.4, p. 97).
-2. Choose a minimal type σ of `π_p^{gen,can}(V_E)` and its K-stable lattice σ₀, and use precisely `τ₀ = Sym^{a−b−1}O² ⊗ det^{−a} ⊗ σ₀`; choose a constituent Serre weight W of `τ_0/ϖ`. The auxiliary CM-induced modular ρ̄ has irreducible local restriction and κ*W in its source Serre-weight set, equivalently W in the canonical set of §2.3. The full weight-part input used in EM11 Remark 5.7.4 and p. 97 then gives occurrence of W in the localised cohomology. Lift using Layer 1’s injectivity and choose a characteristic-zero Hecke point where `Hom_K(τ,Ĥ^1_E)[𝔭]` is nonzero. Use the full auxiliary CM weight-occurrence contract above; a minimal-weight theorem alone does not assert this occurrence.
-3. The nonzero τ-type vectors make 𝔭 classical; §0.3 (henniart types) identifies its smooth local factor up to unramified twist. This uses PadicLocalLanglandsForGL2Qp §4.4’s occurrence theorem through §0.3’s cohomological type scalar-extension comparison.
-4. The classical comparison computes the locally algebraic cohomology at that point. The nonzero map of Remark 6.4.3 is injective because B is topologically irreducible; local nonvanishing then identifies its locally algebraic factor with the classical one. Use the scalar-extension and contragredient comparisons above to identify the algebraic factor, retaining exponent −a throughout.
+1. Colmez’s local nonvanishing, irreducibility and dependence on the generic
+   smooth factor and Hodge–Tate weights reduce the remaining case to a
+   realization with the same parameter, up to unramified twist and finite
+   coefficient extension. Potentially crystalline non-crystabelline V is
+   absolutely irreducible: de Rham characters become crystalline over an
+   abelian extension, and finite unipotent inertia on a potentially crystalline
+   extension is trivial. Thus the global argument stays on the supplied domain.
+2. Choose a constituent Serre weight W of τ₀/ϖ. The auxiliary CM-induced
+   cohomological representation ρ̄ has irreducible local restriction and κ*W
+   in its source weight set W_Em(ρ̄_p), equivalently W in W_std(ρ̄_p^∨).
+   Construct it using the prescribed inert-p Hecke character and the full
+   weight-occurrence input of §2.4, with the character-extension hypotheses
+   of GL2AutomorphicRepresentationsAndTransfer R17.5. This is Emerton’s
+   auxiliary modular CM representation, not a globalisation of the V under study.
+3. Lift its τ-type using §1.4’s injectivity and choose a classical Hecke point
+   with Hom_K(τ,Ĥ¹_E)[𝔭]≠0. The type-occurrence comparison of §0.3 and
+   PadicLocalLanglandsForGL2Qp §4.4 identifies its standard smooth factor
+   up to unramified twist. Section 2.5 computes its algebraic factor as A_(a,b).
+4. Section 4.5 gives the nonzero map
+   ρ(𝔭)⊗Π(ρ(𝔭)^∨|G_(ℚ_p))→Ĥ¹_E[𝔭]. Irreducibility makes the local map
+   injective; Colmez’s local nonvanishing and the classical calculation then
+   identify the locally algebraic vectors with A_(a,b)⊗π_p^gen(V).
+   Apply the displayed source adapter to obtain the B_Em export.
+
+This uses the weight part of Serre’s conjecture for the auxiliary CM-induced
+representation, as in EM11 Remark 5.7.4 and §7.4, pp.97–98. It does not use
+Khare–Wintenberger to globalise V. The auxiliary Hecke character has the
+specified S-unit character-extension hypotheses of R17.5.
 
 **Checks.**
 
-- The `p=5` filtered module of §0.3 has distinct weights and absolutely irreducible crystalline V, but nongeneric zero-monodromy parameter. Its formula uses the full reducible principal series; the determinant-character quotient would give the nonunitarisable `Sym²` factor detected by `diag(p,p⁻¹)`.
-- At (a,b)=(0,−3), n=2, the canonical algebraic factor is Sym² E²;
-  the scalar u=6 acts by 36. The source factor acts by 1/36. The smooth
-  central characters are inverted too, as required by κ*.
-- At (a,b)=(0,−1) the factor is E; at (0,−2) it is E² with scalar u.
-- For a weight-k classical V_f, the canonical factor is
-  Sym^(k−2)E²⊗π_p^{gen,can}(V_f). At k=4 its algebraic scalar is u².
-- Non-example: for `V_E` de Rham with equal Hodge–Tate weights, `B^can(V_E)_{l.alg} = 0` (Colmez’s converse); the theorem needs distinct weights.
-- For `p > 2`, `V_E = 1 ⊕ ε` is de Rham with distinct weights, but its residual characters differ, so every stable lattice splits with reduction `1 ⊕ ε̄`, which Assumption 3.3.1 excludes; as `V_E` is also reducible, B is not constructed there and the formula is not asserted.
+- At weights (0,1), the algebraic factor is E; at (0,2), it is E².
+- At weights (0,3), it is Sym²E² and uI acts by u². For general a<b,
+  its scalar exponent is a+b−1, agreeing with det(V)ε⁻¹ near 1.
+- Source weights (A,B)=(0,−3) give Π(U^∨) at weights (0,3).
+  The source factor has scalar u⁻² and its κ-pullback has scalar u².
+- The p=5 nongeneric crystalline example of §0.3 retains the full principal
+  series; replacing it by its character quotient gives the nonunitarisable
+  algebraic Sym² factor detected by diag(p,p⁻¹).
+- Equal Hodge–Tate weights have no locally algebraic vectors, by Colmez’s
+  converse; the distinct-weight hypothesis is retained.
+- Reducible cyclotomic-extension cases excluded by §0.3’s deformation domain
+  are not supplied by this global proof.
 
-*Needs:* §4.3; §2.5; §2.1; §3.6; §1.4; §0.3 (locally algebraic vectors); §0.3 (henniart types).
+*Needs:* §4.5; §4.3; §2.5; §2.4; §2.1; §3.6; §1.4; §0.3;
+PadicLocalLanglandsForGL2Qp §§1.7, 3.7–3.8, 4.1 (carriers and factors),
+4.2 (local nonvanishing and filtration independence only), 4.4;
+GL2AutomorphicRepresentationsAndTransfer R17.5 (prescribed local induction).
 
-After inverse-transpose transport, EM11, Theorems 3.3.21–3.3.22 and Remark 3.3.23, pp.27–28; §7.4 with (7.4.1) and Remark 7.4.2, pp.96–98 yield: `B^can(V_E)_{l.alg} ≅ Sym^{a−b−1} ⊗ det^{−a} ⊗ π_p^{gen,can}(V_E)` for de Rham `V_E` with distinct weights; Colmez proves the crystabelline and semistable cases and Emerton the remaining potentially crystalline case by the global comparison.
-
-This export uses §1.0's exact equivalence throughout. Pulling it back again
-by κ recovers §0.3's source-normalized B(V) formula, including the nongeneric
-smooth representation and type lattice. Consumers using the source local
-correspondence may use that recovered theorem; they must not mix its smooth
-factor with the canonical Sym-power formula.
+*Sources:* EM11 Theorems 3.3.21–3.3.22 and Remark 3.3.23, pp.27–28;
+§7.4 with (7.4.1) and Remark 7.4.2, pp.96–98; Colmez VI.6.18,
+VI.6.42 and VI.6.50, through the shared local contracts.
 
 ### 6.4 Globalising a supercuspidal π on a definite quaternion algebra
 
 
-Let π be an irreducible supercuspidal smooth representation of `GL_2(ℚ_p)` over L (with trivial central character on a fixed uniformiser up to twist), B̄ the definite quaternion algebra over `ℚ` of discriminant ℓ (ℓ `≠ p`, ramified at ℓ and ∞), and Σ, `K^p` as in §1.6. Then there is a quaternionic modular form f of weight 2 for `B̄^*` such that, with π(f) its automorphic representation, `π(f)_p ≅ π ⊗` (ξ∘det) for an unramified character ξ, and `r̄_f`: `G_ℚ → GL_2(F̄_p)` is absolutely irreducible on `G_{ℚ_p}` (Dospinescu–Le Bras Theorem 5.5). The proof uses: (Lemma 5.6) for a minimal `GL_2(ℤ_p)-type σ` of π, `a GL_2(ℤ_p)-stable` lattice `σ_0` and a Serre weight W in the socle of `σ̄_0`, there is a quaternionic form g whose residual `r̄_p` is absolutely irreducible with W in the `GL_2(ℤ_p)-socle` of the mod p local Langlands π̄ of `r̄_p`, obtained as the Jacquet–Langlands transfer of the weight-two CM form attached to a Hecke character of an imaginary quadratic F in which p and ℓ are inert; and (Hecke) the automorphic induction of a Hecke character χ of F with `χ_∞(z) = z^{-1}`, not factoring through the norm, is a weight-two cusp form whose component at an inert prime is the local automorphic induction and whose p-adic Galois representation is the induction of the Galois character of χ.
+Let π be an irreducible supercuspidal smooth representation of `GL_2(ℚ_p)` over L (with trivial central character on a fixed uniformiser up to twist), B̄ the definite quaternion algebra over `ℚ` of discriminant ℓ (ℓ `≠ p`, ramified at ℓ and ∞), and Σ, `K^p` as in §1.6. Then there is a quaternionic modular form f of weight 2 for `B̄^*` such that, with π(f) its automorphic representation, `π(f)_p ≅ π ⊗` (ξ∘det) for an unramified character ξ, and `r̄_f`: `G_ℚ → GL_2(F̄_p)` is absolutely irreducible on `G_{ℚ_p}` (Dospinescu–Le Bras Theorem 5.5). The proof uses: (Lemma 5.6) for a minimal `GL_2(ℤ_p)-type σ` of π, `a GL_2(ℤ_p)-stable` lattice `σ_0` and a Serre weight W in the socle of `σ̄_0`, there is a quaternionic form g whose residual `r̄_p` is absolutely irreducible with W in the `GL_2(ℤ_p)-socle` of the standard mod-p local Langlands Π̄(r̄_p), obtained as the Jacquet–Langlands transfer of the weight-two CM form attached to a Hecke character of an imaginary quadratic F in which p and ℓ are inert; and (Hecke) the automorphic induction of a Hecke character χ of F with `χ_∞(z) = z^{-1}`, not factoring through the norm, is a weight-two cusp form whose component at an inert prime is the local automorphic induction and whose p-adic Galois representation is the induction of the Galois character of χ.
 
 The CM form is constructed from a Hecke character with prescribed reduction at p and supercuspidal local induction at ℓ; this globalisation uses class field theory and automorphic induction only, not Serre’s conjecture. DLB’s proof of Lemma 5.6 prints `η̄_p` where the condition is on the Galois character attached to χ (the Galois-character convention); this section uses the corrected condition. Require the local–global character-extension theorem of R17.5/prescribed-local-induction with the infinity type, residual inert-p character and regular inert-ℓ character specified here.
 
 A proof proceeds as follows.
 
-1. Reduce to `W = Sym^r F_p^2` (0 `≤ r ≤ p −` 1); by the explicit mod p local Langlands correspondence it suffices that `r̄_p ≅ Ind_{ℚ_{p^2}}^{ℚ_p} ω_2^{r+1}` up to unramified twist (supplied by §0.2).
+1. Reduce to `W = Sym^r F_p^2` (0 `≤ r ≤ p −` 1); by the explicit standard mod-p Colmez correspondence of §0.2 it suffices that `r̄_p ≅ Ind_{ℚ_{p^2}}^{ℚ_p} ω_2^{r+1}` up to unramified twist (supplied by §0.2).
 2. Choose F imaginary quadratic with p and ℓ inert and a Hecke character χ with `χ_∞(z) = z^{-1}`, Galois character reducing to `ω_2^{r+1}` at p up to unramified twist, and `χ_ℓ` with supercuspidal local induction; its automorphic induction is a weight-two cusp form (GL2AutomorphicRepresentationsAndTransfer R17.5 (prescribed local induction), applied over `ℚ` with the prescribed place p, `L_p = ℚ_{p^2}`, and with `v = ℓ` where `L/ℚ` is not split and `ξ_ℓ` does not factor through the norm, so the component at ℓ is supercuspidal), discrete series at ℓ, which transfers to `B̄^*` by global Jacquet–Langlands (R17.3/global-jl) (DLB Lemme 5.6).
 3. From g, use §4.9 (or its weak form Proposition 13.5), exactness of `Hom_{GL_2(ℤ_p)}(−, C^0(X(K^p), O/ϖ^n)_m)` (§1.7(b)) and the multiplicity-one occurrence of PadicLocalLanglandsForGL2Qp §4.4’s supercuspidal type, through §0.3’s cohomological type scalar-extension comparison, to produce f with `π(f)_p ≅ π ⊗` ξ∘det (DLB Théorème 5.5 and its proof, after Emerton and the proof of Théorème 5.1 in Breuil’s Bourbaki exposé 1031).
 4. GL2AutomorphicRepresentationsAndTransfer R17.3 (supercuspidal globalization) concerns a different CDN setting and is not used. The `ℚ` weight-two CM route instead uses /prescribed-local-induction with the specified character-extension hypotheses.
@@ -2541,7 +2757,7 @@ The following are exact extensions of supplier interfaces and are targets of thi
 
   **Checks.** A good boundary weight requires the determinant-weight exclusion; zero coefficient modules give zero derivatives; finite-dimensional away-from-p subobjects are excluded only after non-Eisenstein localization.
 
-- **Small-weight local description.** For an eigenform f of weight k with `2 ≤ k ≤ p+1`, nebentypus χ and level prime to p, with residual representation ρ̄_f and `T_p`-eigenvalue `a_p` modulo ϖ: in Edixhoven’s normalisation of ρ̄_f, if `a_p ≢ 0` then `ρ̄_f|G_{ℚ_p}` is reducible, an extension of the unramified character with Frobenius value `a_p` by `ω^{k−1}` times the unramified character with Frobenius value `χ(p)/a_p` (Deligne); if `a_p ≡ 0` then `ρ̄_f|G_{ℚ_p}` is irreducible with `ρ̄_f|I_p ≅ ω_2^{k−1} ⊕ ω_2^{p(k−1)}` (Fontaine). Prove both, transport them to the cohomological convention of §3.2 by the dual and Frobenius dictionary of the Conventions, and deduce in the convention of EM11 §3.5 that the Serre weight `(Sym^{k−2}k²)^∨` lies in `W(ρ̄_p)` and that `T ↦ a_p mod ϖ` occurs in `m((Sym^{k−2}k²)^∨, ρ̄_p)`, as used in the proof of EM11 Theorem 5.7.7(1), p. 65 (Edixhoven, The weight in Serre’s conjectures on modular forms, Invent. Math. 109 (1992), Theorems 2.5 and 2.6, author DVI pp. 5–6, with the proof of Theorem 2.6 in §6, pp. 16–22; Theorem 2.5 is proved in Gross, A tameness criterion, Duke Math. J. 61 (1990)). AlgebraicModularFormsAndSerreWeights §§3.1, 3.3 and 3.10 supply the Hasse invariant, theta operator and twisted supersingular periodicity, and §§4.2–4.3 supply the tame and extension-sensitive wild numerical weight tables; their minimal-weight statement does not control `T_p` and is not a substitute. Needed by: §2.4.
+- **Small-weight local description.** For an eigenform f of weight k with `2 ≤ k ≤ p+1`, nebentypus χ and level prime to p, with residual representation ρ̄_f and `T_p`-eigenvalue `a_p` modulo ϖ: in Edixhoven’s normalisation of ρ̄_f, if `a_p ≢ 0` then `ρ̄_f|G_{ℚ_p}` is reducible, an extension of the unramified character with Frobenius value `a_p` by `ω^{k−1}` times the unramified character with Frobenius value `χ(p)/a_p` (Deligne); if `a_p ≡ 0` then `ρ̄_f|G_{ℚ_p}` is irreducible with `ρ̄_f|I_p ≅ ω_2^{k−1} ⊕ ω_2^{p(k−1)}` (Fontaine). Prove both, transport them to the cohomological convention of §3.2 by the dual and Frobenius dictionary of the Conventions, and deduce in the convention of EM11 §3.5 that the Serre weight `(Sym^{k−2}k²)^∨` lies in `W_Em(ρ̄_p)` and that `T ↦ a_p mod ϖ` occurs in `m((Sym^{k−2}k²)^∨, ρ̄_p)`, as used in the proof of EM11 Theorem 5.7.7(1), p. 65 (Edixhoven, The weight in Serre’s conjectures on modular forms, Invent. Math. 109 (1992), Theorems 2.5 and 2.6, author DVI pp. 5–6, with the proof of Theorem 2.6 in §6, pp. 16–22; Theorem 2.5 is proved in Gross, A tameness criterion, Duke Math. J. 61 (1990)). AlgebraicModularFormsAndSerreWeights §§3.1, 3.3 and 3.10 supply the Hasse invariant, theta operator and twisted supersingular periodicity, and §§4.2–4.3 supply the tame and extension-sensitive wild numerical weight tables; their minimal-weight statement does not control `T_p` and is not a substitute. Needed by: §2.4.
 
   **Checks.** Weights 2 and p+1 retain their endpoint hypotheses; the `T_p` eigenvalue is retained with the local weight, since `a_p ≢ 0` and `a_p ≡ 0` give reducible and irreducible local representations in the same weight; numerical minimal weight alone does not determine the Hecke module.
 

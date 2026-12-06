@@ -730,7 +730,8 @@ Use Nakamura’s source-normalized completed Borel–Moore homology and
 coefficient lattice W=(Sym^(k−2)ℤ_p²)^∨ from
 CompletedCohomologyAndLocalGlobalCompatibility §2.6. Its canonical version
 is obtained by κ-pullback of both the tower and W; the source zeta morphism
-and the formulas here retain the source action and adjoint Hecke operators.
+and the formulas here retain the source action and adjoint Hecke operators. The full source homology factorization is the export
+(1_Em)–(2_Em) of CompletedCohomologyAndLocalGlobalCompatibility §4.7.
 
 Put `Σ = prime(Np)`, let `n ≥ 1` be prime to Np and c ≥ 2 prime to 6Nnp. Define
 fullLevelZeta as the `ℤ_p`-linear map from `Sym^(k−2)(ℤ_p²)^*` to the Iwasawa
