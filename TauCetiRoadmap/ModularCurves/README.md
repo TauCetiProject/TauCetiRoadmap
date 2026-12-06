@@ -22,7 +22,9 @@ rank is `N ∏_{p ∣ N} (1 + 1/p)`.
 The second concerns fine moduli. A relatively representable, affine and rigid moduli problem is
 representable. Hence, for `N ≥ 3`, ordered bases of `E[N]` over `ℤ[1/N]` are classified by an
 elliptic curve over an affine scheme `Y_full(N)` smooth of relative dimension one over `ℤ[1/N]`,
-and for `N ≥ 4` points of order `N` are classified likewise by `Y₁(N)`.
+and for `N ≥ 4` points of order `N` are classified likewise by `Y₁(N)`. Embeddings
+`μ_N ↪ E[N]` are classified by a second fine curve `Y_μ(N)`, isomorphic to `Y₁(N)` over
+`ℤ[1/N]` by quotienting elliptic curves by the marked cyclic subgroup.
 
 The third concerns coarse moduli. For every commutative ring `R`, the coarse moduli scheme of
 elliptic curves over `R`-schemes is the affine line `Spec R[j]`, the classifying map being the
@@ -2462,7 +2464,8 @@ The relative representability of `[Γ₀(N)]` is §9.4.
 ## Layer 5: affine fine modular curves after inverting `N`
 
 The sources of this layer are KM 2.7.2, 3.7.1, 4.7.0 and Corollary 4.7.2, and Loeffler 3.3.4, 3.3.6, 3.4.4
-and §3.8. It builds the fine affine curves over `ℤ[1/N]`: `Y₁(N)` for `N ≥ 4`, the full
+and §3.8; for the multiplicative marking, Fütterer, Chapter II §3.4. It builds the fine affine
+curves over `ℤ[1/N]`: `Y₁(N)` and `Y_μ(N)` for `N ≥ 4`, the full
 ordered-basis curve `Y_full(N)` for `N ≥ 3` with its determinant, and the twisted curve `Y(ρ)`.
 
 ### 5.1 Tate normal form and `Y₁(N)` for `N≥4`
@@ -2559,6 +2562,71 @@ is smooth where the level is invertible and that its locus without automorphisms
 every level; `Y₁(N)` is the locus of elliptic curves in the case `Γ₁(N)`. These are more general in
 the level and include the cusps. None of them contains the universal property of the Tate normal
 form over a base, for which KM remains the locator.
+
+### 5.1a Multiplicative level and `Y_μ(N)`
+
+Work over `B = Spec ℤ[1/N]`, with arbitrary base changes from `B`. Define the multiplicative
+level problem on `Ell/B`: a structure on `E/S` is a closed immersion of group schemes
+`α : μ_{N,S} ↪ E[N]`; its pullback is the base-changed immersion, and an isomorphism of
+marked elliptic curves carries one immersion to the other. This problem is defined for every
+`N ≥ 1`; fine representability below requires `N ≥ 4`.
+
+1. **Quotient-isogeny equivalence.** Construct an equivalence between the groupoids of
+   point-marked and multiplicatively marked elliptic curves over every `B`-scheme, compatible
+   with arbitrary base change. For `(E,P)`, put `C = ⟨P⟩ ≅ (ℤ/Nℤ)_S` and
+   `φ : E ⟶ E′ = E/C`. Cartier–Nishi duality identifies `ker φ̂` with `Cᴰ ≅ μ_N` and gives
+   the marking on `E′`. Fix its sign by the identity
+
+   ```text
+   α(e_N(P,Q)) = φ(Q)      (Q ∈ E[N], fppf locally on S).
+   ```
+
+   Conversely quotient `(E,α)` by `α(μ_N)` and use the dual kernel, identified with
+   `μ_Nᴰ ≅ (ℤ/Nℤ)_S`, to obtain a point of exact order `N`. Prove that the two constructions
+   are inverse up to natural marked isomorphism, with the signs fixed by the displayed
+   pairing identity. This equivalence changes the elliptic curve: it is over base schemes,
+   not over `Ell/B`.
+2. **Fine curve and universal family.** For `N ≥ 4`, transport §5.1 through this equivalence
+   to construct `Y_μ(N)` with its universal elliptic curve `π_μ : E_μ ⟶ Y_μ(N)` and universal
+   immersion `μ_N ↪ E_μ[N]`. Prove the representing property, uniqueness, and arbitrary
+   base-change compatibility. The induced Atkin–Lehner isomorphism
+   `W_N : Y₁(N) ≅ Y_μ(N)` is over `B`, without choosing a primitive root of unity.
+   Deduce affineness and smoothness of relative dimension one from §5.1. Identify
+   `W_N^*E_μ` with the quotient of the universal point-marked elliptic curve by its marked
+   cyclic subgroup; the universal families are related by a degree-`N` isogeny.
+3. **Differentials and actions.** Form the invertible sheaf
+   `ω_μ = e_μ^*Ω¹_{E_μ/Y_μ(N)}` from the invariant differentials of Layer 1. Pullback by
+   the universal quotient isogeny identifies `W_N^*ω_μ ≅ ω₁`, since `N` is invertible;
+   prove compatibility with base change and tensor powers. Define diamonds by
+   `⟨a⟩₁(E,P) = (E,aP)` and `⟨a⟩_μ(E,α) = (E,α ∘ [a])` for `a ∈ (ℤ/Nℤ)ˣ`, and prove
+   `W_N ∘ ⟨a⟩₁ = ⟨a⁻¹⟩_μ ∘ W_N`.
+
+**Complex-normalisation contract.** The algebraic isomorphism `W_N` must be distinguished
+from the root-dependent identification `(E,P) ↦ (E,α)` with `α(ζ_N) = P`, which keeps `E`
+fixed. With the standard complex parametrizations
+
+```text
+u₁(τ) = (ℂ/(ℤ+τℤ), 1/N),
+u_μ(τ) = (ℂ/(ℤ+τℤ), α_τ),     α_τ(exp(2πi/N)) = 1/N,
+```
+
+the quotient-isogeny map corresponds to `τ ↦ −1/(Nτ)`:
+`W_N ∘ u₁ = u_μ ∘ w_N`, not `W_N ∘ u₁ = u_μ`. The analytic comparison proving this formula
+belongs to ModularForms §10D; it is not a prerequisite of items 1–3. In particular the
+arithmetic forms of ModularForms §8.0 use `E_μ` and `ω_μ`, with the canonical multiplicative
+marking on `Tate(q)` at their standard cusp. ModularForms §8.0 owns the identification of
+its rules with sections of powers of `ω_μ` subject to its all-cusp conditions; this roadmap
+supplies the fine moduli object and its universal differential line.
+
+**Checks.** For `N ≥ 4` over `ℂ`, quotienting `(ℂ/(ℤ+τℤ),1/N)` produces the lattice
+`(1/N)ℤ+τℤ`, which after scaling by `N` is `ℤ+Nτℤ`. Scaling further by `−1/(Nτ)` gives
+`ℤ−(1/(Nτ))ℤ`, the lattice at `w_Nτ`. This detects an erroneous identity comparison.
+The subgroup `α(μ_N)` need not have a generator over the base: a primitive root is needed
+for the same-curve identification, but not for the quotient-isogeny construction.
+
+*Needs:* §§0.1–0.2, 1.4, 2.1–2.5, 3.1–3.3 and 5.1. Source: Fütterer, Chapter II §3.4,
+pp. 95–96, for the isomorphism between the point and multiplicative models and its
+Atkin–Lehner interpretation.
 
 ### 5.2 Full ordered bases and fixed pairing
 
@@ -2745,7 +2813,7 @@ does not remove the transcendental input named in Scope and ownership.
 
 ### Dependencies
 
-Layers 0–3 (§§0.3–0.5, 1.1–1.4, 2.1, 2.5, 3.2–3.3, 3.5), and §4.3 for the Drinfeld form of §5.1
+Layers 0–3 (§§0.1–0.5, 1.1–1.4, 2.1–2.5, 3.1–3.3, 3.5), and §4.3 for the Drinfeld form of §5.1
 item 4. Tau Ceti: the Tate normal form and `Y₁(N)`, the level-three normal form, the naive level
 problems and their rigidity, finite étale schemes over a field, affine invariant quotients, and the
 algebraic reduction of geometric irreducibility.
@@ -5526,6 +5594,9 @@ above, while these three contracts are consumed as the statements of JacobianCha
   - the Notes Added in Proof on alternation of the Weil pairing, the dimension convention of 4.12,
     and the descent of regularity along finite flat surjections used in 6.6.1 and 7.5.1,
     pp. 505–510, and the reference list, pp. 512–513.
+- M. Fütterer, [*Motivic p-adic L-functions for families of modular forms*](https://www.mathi.uni-heidelberg.de/~mfuetterer/texts/diss_fuetterer.pdf),
+  doctoral thesis, Heidelberg, 2018, Chapter II §3.4, pp. 95–96: the point and multiplicative
+  models and the Atkin–Lehner isomorphism.
 - D. Loeffler, *Modular Curves*, graduate lecture notes. Relevant references include 3.3.4,
   3.3.6, 3.4.4, 3.7.4, and §3.8.
 - P. Deligne and M. Rapoport, *Les schémas de modules de courbes elliptiques*, in *Modular Functions
