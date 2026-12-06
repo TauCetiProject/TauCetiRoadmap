@@ -207,7 +207,7 @@ units); `ModularCurves` §§2A, 5B; `ModularCurvesPartII` §§3.14, 8.1–8.5; M
 The matrix σ here acts by classical left multiplication σ(e₁,e₂)ᵗ.
 This is the right label adj(σ) in ModularCurvesPartII §5.15, not its right
 label σ. Consequently the row of torsion coefficients changes by (α,β)σ,
-as in the Check below; this source action uses no change of frame.
+as in the Check below.
 
 
 Prove siegelGaloisDistribution with the full-level convention of the
@@ -1036,7 +1036,7 @@ with the period lines of `ModularSymbolsPadicLFunctions` §1.1 (made explicit in
   `(1,1)`, and for the trivial character with `c = 5, d = 7` the factors are `25 − 5 = 20` and
   `49 − 7 = 42`; the exponents of 0.1, which would give 24 and 48, do not apply here.
 
-*Needs:* 3.2; `PadicFamilies` §4.0.1; `ModularForms` Layers 7 and 9;
+*Needs:* ModularForms §8.0; ModularCurves §5.1a;  3.2; `PadicFamilies` §4.0.1; `ModularForms` Layers 7 and 9;
 `ModularSymbolsPadicLFunctions` §§0.7, 1.1; `AutomorphicGaloisRepresentations`
 §§1.2, 1.5.
 
@@ -3078,6 +3078,11 @@ and skew-symmetry of unit symbols over commutative rings (§§6.4, 6.7–6.9) an
 sign comparison of §8.1.
 
 ### From ModularForms
+
+Section 8.0 supplies the coefficient-rational multiplicative Hodge line.
+ModularCurves §5.1a supplies v_ζ and its cyclotomic descent comparison
+with the point-rational line S(f), used in §3.3.
+
 
 Layer 0: Eisenstein series with character and the level-`Γ(N)` translation to
 Mathlib's `eisensteinSeries`. Layer 7: the newform L-function with its Euler

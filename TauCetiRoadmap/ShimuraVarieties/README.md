@@ -1408,7 +1408,7 @@ Its Tate realization is
 A4.1's pairing. At the standard frame `(τ/n,1/n)ᵗ` its value is ζ_n.
 
 The genus-one Siegel chart identifies the family, full column frame and
-multiplier with Y_full(n). Export it for the equality of comparisons in
+multiplier with Y_full(n). It is the genus-one Siegel-chart map in the equality of comparisons of
 PELModuli M5.3a.
 
 

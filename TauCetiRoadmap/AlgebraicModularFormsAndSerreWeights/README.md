@@ -337,8 +337,9 @@ The rational geometric realization of this coefficient space is ModularForms
 Write X_μ(N)=X_(K₁(N)) for its compactification in ModularCurvesPartII §5.17.
 Use that model for the geometric lattice compared with L_q and for the
 Γ₁ coefficient-rational structure in §2.9. That section’s general subgroup
-version has its own cusp width; the realization by X_(K₁(N)) uses the
-specified rescaling f(τ)↦f(Nτ) when starting from a Γ(N) parameter. At primes dividing N the notation means
+version has its own cusp width. For f on Γ(N), the rescaling
+g(τ)=f(Nτ) has level Γ₀(N²)∩Γ₁(N), so its realization is through
+X_(K₁(N²)) and the intermediate quotient at that subgroup. At primes dividing N the notation means
 the supplied normal proper level model and its rigidifying descent; it does not
 assert that μ_N-embeddings alone give the bad-level integral moduli functor.
 After adjoining ζ_N, evaluation α↦α(ζ_N) compares multiplicative

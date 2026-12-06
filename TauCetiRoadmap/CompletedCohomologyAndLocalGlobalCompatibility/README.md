@@ -302,9 +302,8 @@ ShimuraVarieties. Include the coefficient-type comparison and right translations
 Ĥ_can = κ*Ĥ_Em,       (κ*M)(g)=M(κ(g)),       κ²=id.
 ```
 
-This is a comparison of the literature's labelled tower with the canonical
-tower, not an additional twist in the latter's definition. Keep κ distinct
-from ρ: κ changes determinant to its inverse; ρ preserves determinant.
+The pullback κ* compares the source-labelled tower with the canonical tower.
+κ changes determinant to its inverse; ρ preserves determinant.
 No multiplication by det(g) is inserted into abstract Shimura right translation.
 The determinant in ρ belongs to the realization of its torsion frames.
 
@@ -350,7 +349,6 @@ Use A_ℓ,D_ℓ for the arithmetic/source-normalized Hecke algebra, residual ide
 classical eigenvalues and Galois polynomials in the modular lane below.
 Thus geometric Frobenius on the retained cohomological V has polynomial
 `X²−A_ℓX+ℓD_ℓ`; equivalently `S_ℓX²−T_ℓX+ℓ` annihilates it.
-No Galois dual or Tate twist is introduced merely to restore a bare T-label.
 At ramified levels transport the actual double coset through κ; the spherical
 formula alone does not identify an ordinary U operator.
 
@@ -853,9 +851,7 @@ Here K_1^Em(N) denotes the level subgroup in the cited source theorem.
 Its canonical image is κ(K_1^Em(N)), including in the displayed primitive-level
 formula. Emerton’s source level is {c≡0,d≡1} (EM11 p.98); its image is
 {b≡0,d≡1}. Conjugation by
-J=[[0,1],[-1,0]] identifies it with K₁^{pt}, not conventional K₁. State that
-finite-level identification explicitly before replacing it by a named point
-curve. Conventional canonical K₁ still gives Y_μ; its multiplicity statement
+J=[[0,1],[-1,0]] identifies it with K₁^{pt}, not conventional K₁. The finite-level point identification is the displayed J conjugation. Conventional canonical K₁ still gives Y_μ; its multiplicity statement
 uses the invariants of π^can at that subgroup and does not assume they are the
 same labelled source newvector line. The abstract canonical tower and frame
 are unchanged. All-level local–global compatibility has no such label ambiguity.
@@ -868,7 +864,7 @@ coefficient representation and tower. First prove the cited formulas on those
 source objects. Then construct their canonical counterparts by applying κ*
 to W, the completed homology and the local-system action simultaneously,
 with source tame level κ(K^p). Write W^can=κ*W and use the pulled-back
-coefficient formula for the canonical global comparisons in §4.5. For Kato’s
+coefficient formula for the canonical global comparisons in §4.7. For Kato’s
 imported coefficient W=(Sym^(k−2)ℤ_p²)^∨, retain the literal lattice W^can=κ*((Sym^(k−2)ℤ_p²)^∨).
 Its rational realization is Sym^(k−2)E²; no integral perfectness of
 the symmetric-power pairing is asserted, as in §1.0. The source theorem remains available on its own carrier.
@@ -1566,7 +1562,7 @@ A proof proceeds as follows.
 
 **Checks.**
 
-- For `ρ̄_p` absolutely irreducible (so `End(ρ̄_p) = k` and ρ̄ p-distinguished), `Ĥ^1_{O,ρ̄,Σ} ≅ ρ^m ⊗ π^m ⊗̃ Π^{can}_{Σ_0}(ρ^m)`, and at every closed point 𝔭, `Ĥ^1_{E,ρ̄,Σ}[𝔭] ≅ ρ(𝔭) ⊗ B^can(ρ(𝔭)|G_{ℚ_p}) ⊗ Π^{can}_{Σ_0}(ρ(𝔭))`.
+- For `ρ̄_p` absolutely irreducible (so `End(ρ̄_p) = k` and ρ̄ p-distinguished), `Ĥ^1_{O,ρ̄,Σ} ≅ ρ^m ⊗ π^{m,can} ⊗̃ Π^{can}_{Σ_0}(ρ^m)`, and at every closed point 𝔭, `Ĥ^1_{E,ρ̄,Σ}[𝔭] ≅ ρ(𝔭) ⊗ B^can(ρ(𝔭)|G_{ℚ_p}) ⊗ Π^{can}_{Σ_0}(ρ(𝔭))`.
 - Non-example: for `ρ̄_p ≅ χ ⊗ χ` (scalar) the theorem is not proved; Emerton expects a mod p multiplicity two phenomenon there (Remark 6.1.22).
 
 *Needs:* §4.3; §4.1 (finite-residue-field descent and product co-Whittaker comparison); §4.2; §3.6; §3.5; §0.3; §0.4 (kisin deformation comparison); SmoothRepresentationsOfLocalGroups §§SR.5.1–SR.5.3; §2.4.
@@ -1634,7 +1630,19 @@ SERRE87, §3.4, question (2), p. 198: Serre asks whether his conjecture admits a
 ### 4.7 Dual local–global compatibility for completed homology
 
 
-Assume (a) `ρ̄_p` ≇ `χ ⊗` (1 ∗; 0 ε), (b) `p ≥ 3`, (c) `End_k(ρ̄_p) = k`, ρ̄ odd absolutely irreducible unramified outside `Σ ∪ {∞}`. Let `H̃^{BM}_{1,ρ̄,Σ}` be the ρ̄-part of completed Borel–Moore homology at levels `K_{Σ_0}` (the Pontryagin–Schikhof dual of `Ĥ^1_{c,ρ̄,Σ} ≅ Ĥ^1_{ρ̄,Σ}`). Then: (1) there is `a T_{ρ̄,Σ}[G_ℚ × G_Σ]`-linear topological isomorphism `H̃^{BM}_{1,ρ̄,Σ} ≅ (π^{m,can}_p)^* ⊗_{T} (ρ^m)^* ⊗_T π^{m,can}_{Σ_0}`; (2) for A complete local noetherian, deformations ρ of ρ̄_p and canonical π=κ*π^Em of κ*π̄_p over A and a co-Whittaker `A[G_{Σ_0}]`-module `V` in the sense of the product co-Whittaker comparison, `End^cont_{A[G_{ℚ_p}×G_Σ]}(π^* ⊗_A ρ^* ⊗_A V) = A`; hence `End^cont_{T[G_ℚ×G_Σ]}(H̃^{BM}_{1,ρ̄,Σ}) = End^cont_{T[G_{ℚ_p}×G_Σ]}(H̃^{BM}_{1,ρ̄,Σ}) = T_{ρ̄,Σ}` and the isomorphism of (1) is unique up to `T_{ρ̄,Σ}^×`; (3) under the stronger (a)′ `ρ̄_p` ≇ `χ ⊗` (1 ∗; `0 ε^{±1}`), (b)′ `p ≥ 5` and (c), with `R_p` the universal deformation ring of `ρ̄_p` and P̃^can the projective envelope of the dual of the socle of `π̄_p (R_p ≅ End(P̃^can)`), `H̃^{BM}_{1,ρ̄,Σ} ≅` (P̃^can `⊗̂_{R_p} (ρ^m)^*) ⊗_T π^{m,can}_{Σ_0}`.
+Assume (a) `ρ̄_p` ≇ `χ ⊗` (1 ∗; 0 ε), (b) `p ≥ 3`, (c) `End_k(ρ̄_p) = k`, ρ̄ odd absolutely irreducible unramified outside `Σ ∪ {∞}`. Let `H̃^{BM}_{1,ρ̄,Σ}` be the ρ̄-part of completed Borel–Moore homology at levels `K_{Σ_0}` (the Pontryagin–Schikhof dual of `Ĥ^1_{c,ρ̄,Σ} ≅ Ĥ^1_{ρ̄,Σ}`). Then: (1) there is `a T_{ρ̄,Σ}[G_ℚ × G_Σ]`-linear topological isomorphism `H̃^{BM}_{1,ρ̄,Σ} ≅ (π^{m,can}_p)^* ⊗_{T} (ρ^m)^* ⊗_T π^{m,can}_{Σ_0}`; (2) for A complete local noetherian, deformations ρ of ρ̄_p and canonical π=κ*π^Em of κ*π̄_p over A and a co-Whittaker `A[G_{Σ_0}]`-module `V` in the sense of the product co-Whittaker comparison, `End^cont_{A[G_{ℚ_p}×G_Σ]}(π^* ⊗_A ρ^* ⊗_A V) = A`; hence `End^cont_{T[G_ℚ×G_Σ]}(H̃^{BM}_{1,ρ̄,Σ}) = End^cont_{T[G_{ℚ_p}×G_Σ]}(H̃^{BM}_{1,ρ̄,Σ}) = T_{ρ̄,Σ}` and the isomorphism of (1) is unique up to `T_{ρ̄,Σ}^×`; (3) under the stronger (a)′ `ρ̄_p` ≇ `χ ⊗` (1 ∗; `0 ε^{±1}`), (b)′ `p ≥ 5` and (c), with `R_p` the universal deformation ring of `ρ̄_p` and P̃^can the projective envelope of the dual of the socle of `κ*π̄_p` (`R_p ≅ End(P̃^can)`)), `H̃^{BM}_{1,ρ̄,Σ} ≅` (P̃^can `⊗̂_{R_p} (ρ^m)^*) ⊗_T π^{m,can}_{Σ_0}`.
+
+Also export the source form, on the source carrier retained by §2.6:
+
+```text
+H̃_(1,Em,ρ̄,Σ)^BM ≅ (π_p^m)^* ⊗_T (ρ^m)^* ⊗_T W_(Σ₀),
+End_(T[G_ℚ×G_Σ])(H̃_(1,Em,ρ̄,Σ)^BM)=T.
+```
+
+Here W_(Σ₀)=π_(Σ₀)^m is §4.1’s source co-Whittaker family. These are
+Nakamura’s Corollary 2.5 and Corollary 2.7 with the same hypotheses as
+(1)–(2). Applying κ* on all GL₂ factors gives the canonical statements
+above; Kato and AutomorphicCongruences use the displayed source export.
 
 Nakamura’s hypotheses (a)–(c), resp. (a)′–(b)′–(c); `End(ρ̄_p) = k` makes `Def(π̄_p)` representable and `π^{m,can}_p` the pullback of the universal deformation. The duals are continuous T-linear duals; coadmissible modules (Nakamura Appendix B.2.4) are used for `π^{m,can}_{Σ_0}`.
 
@@ -1642,7 +1650,7 @@ A proof proceeds as follows.
 
 1. (1): dualise §4.4 in Nakamura’s form, using the identification `H̃^{BM}_{1,ρ̄,Σ} ≅ (Ĥ^1_{c,ρ̄,Σ})^d ≅ (Ĥ^1_{ρ̄,Σ})^d` (NAK Lemma 2.4 and §2.1.4) and Nakamura’s Lemma B.16 on duals of completed tensor products with coadmissible modules (NAK Corollary 2.5); the tame-level duality is CompletedCohomologyPartII §3.9 (tame level borel moore duality).
 2. (2): by the product co-Whittaker comparison (§4.1), the extension to `G_{Σ_0}` of Lemma B.10 (endomorphisms of co-Whittaker modules after coefficient tensoring, SmoothRepresentationsOfLocalGroups §SR.5.3), reduce to `End(π^* ⊗ ρ^*) = A`, which follows from `End(ρ̄_p) = k`, `End(π̄_p) = k` (Emerton Remark 3.3.14) and Schikhof duality (NAK Lemma 2.6, Corollary 2.7).
-3. (3): `π^{m,can}_p = π_p ⊗_{R_p} T` with `π_p` universal, so `(π^{m,can}_p)^* ≅ π_p^* ⊗̂_{R_p} T`, and `π_p^* ≅ P̃^can` by Nakamura’s Proposition B.26 (Paškūnas’s theory, supplied by §0.4) (NAK Corollary 2.8).
+3. (3): `π^{m,can}_p = π_p^can ⊗_{R_p} T`, where `π_p^can=κ*π_p` and `π_p` is the source universal deformation. Thus `(π^{m,can}_p)^* ≅ (π_p^can)^* ⊗̂_{R_p} T` and `(π_p^can)^* ≅ P̃^can` by Nakamura’s Proposition B.26 (Paškūnas’s theory, supplied by §0.4) (NAK Corollary 2.8).
 
 **Checks.**
 
@@ -1666,7 +1674,7 @@ of §1.0. Galois factors ρ^m and all residual exclusions retain their stated me
 
 In the setting of §1.6 for `F = ℚ` and B̄ split at p, let r̄: `G_{ℚ,Σ} → GL_2(k)` be modular of tame level `K^p` with `r̄|G_{ℚ_p}` absolutely irreducible, `m ⊂ T̃_Σ` the corresponding maximal ideal and `A = T̃_{Σ,m}` (§3.7). Let `Π^{univ}` be the orthonormalizable admissible A[G]-module with continuous G-action such that `Π^{univ} ⊗_A k(𝔭) ≅ Π(𝔭)` for every 𝔭 `∈` MaxSpec A[1/p] (local Langlands in families for absolutely irreducible `r̄_p`), and π̄ `= Π^{univ}/mΠ^{univ}`, a smooth irreducible k-representation. Define `M = Hom^cont_{A[G]}(Π^{univ}, C^0(X, O)_m)`, with the m-adic topology on `Π^{univ}` and the subspace topology on `C^0(X, O)_m`, and its Schikhof dual `M^* = Hom_O(M, O)` with the topology of pointwise convergence. Then M is O-flat, separated and complete for the p-adic topology, `M = Hom^cont_O(M^*, O)`; `M^*` is a finitely generated A-module; for 𝔭 `∈` MaxSpec A[1/p], M[𝔭][1/p] `= k(𝔭) ⊗_{A/𝔭}` M[𝔭] `≅ Hom^cont_G(Π(𝔭), C^0(X)[𝔭]) ≅ Hom^cont_{A[G]}(Π(𝔭), C^0(X)_m)` is finite-dimensional, dual to `M^* ⊗_A k(𝔭)`, and nonzero iff 𝔭 `∈` Supp `M^*[1/p]`.
 
-`r̄|G_{ℚ_p}` absolutely irreducible (DLB’s Hypothèse); this makes π̄ irreducible and `Π^{univ}` exist as stated. `Π^{univ}` is a local object supplied by §0.4 (the deformation of π̄^can over the universal deformation ring of `r̄_p`, base-changed to A).
+`r̄|G_{ℚ_p}` absolutely irreducible (DLB’s Hypothèse); this makes π̄ irreducible and `Π^{univ}` exist as stated. `Π^{univ}` is a local object supplied by §0.4 (the deformation of π̄ over the universal deformation ring of `r̄_p`, base-changed to A).
 
 The construction has the following API:
 
@@ -1898,7 +1906,7 @@ In the setting of §5.1, for a K-stable O-lattice σ° in a locally algebraic ty
 In this paragraph and its checks, h denotes the cited source Hodge type
 HT_src=−HT, with HT_src(ε)=−1. The normative weights remain minus
 filtration jumps, with HT(ε)=+1. Convert source h to −h before using a
-normative Hodge–Tate weight target. Keep algebraic highest weight λ_alg distinct from source Hodge type h. CEGGPS, p. 14, sets `π_alg(r)=L_ξ⊗E` with `ξ_i=−a_{n+1−i}` for r regular of weight a, whose Hodge–Tate weights are `a_i+n−i` (p. 13). Hence at each embedding for GLₙ, `h_i=−λ_alg,n+1−i+n−i` with HT(ε)=−1. For GL₂ over ℚ_p, λ_alg=(a,b) corresponds to h=(1−b,−a). Thus (0,0) gives Barsotti–Tate h=(1,0), det gives h=(0,−1), and the standard representation, algebraic (1,0), gives h=(1,−1). Tung writes λ=(a,b) for Hodge–Tate weights with HT(ε)=1 and `σ(λ)=Sym^{a−b−1}E²⊗det^b`, of algebraic highest weight (a−1,b); in the convention here that σ has h=(1−b,1−a), so Tung’s representations of type σ are the twists by ε of those of Hodge type h, and his typed rings are transported along this twist. σ potentially crystalline `(σ^{cr})` in CEGGPS; Tung’s and Pyvovarov’s potentially semistable variants σ(λ, τ) give the same statements with ‘regular locus of the support’ in (2). Genericity of `π_sm(r_x)` is needed in (5). The rank-one and single-copy conclusions retain §5.1’s multiplicity-one datum; for other tame levels keep the actual automorphic multiplicity in both conclusions.
+normative Hodge–Tate weight target. Keep algebraic highest weight λ_alg distinct from source Hodge type h. CEGGPS, p. 14, sets `π_alg(r)=L_ξ⊗E` with `ξ_i=−a_{n+1−i}` for r regular of weight a, whose Hodge–Tate weights are `a_i+n−i` (p. 13). Hence at each embedding for GLₙ, `h_i=−λ_alg,n+1−i+n−i` with HT_src(ε)=−1. For GL₂ over ℚ_p, λ_alg=(a,b) corresponds to h=(1−b,−a). Thus (0,0) gives Barsotti–Tate h=(1,0), det gives h=(0,−1), and the standard representation, algebraic (1,0), gives h=(1,−1). Tung writes λ=(a,b) for Hodge–Tate weights with HT(ε)=1 and `σ(λ)=Sym^{a−b−1}E²⊗det^b`, of algebraic highest weight (a−1,b); in the convention here that σ has h=(1−b,1−a), so Tung’s representations of type σ are the twists by ε of those of Hodge type h, and his typed rings are transported along this twist. σ potentially crystalline `(σ^{cr})` in CEGGPS; Tung’s and Pyvovarov’s potentially semistable variants σ(λ, τ) give the same statements with ‘regular locus of the support’ in (2). Genericity of `π_sm(r_x)` is needed in (5). The rank-one and single-copy conclusions retain §5.1’s multiplicity-one datum; for other tame levels keep the actual automorphic multiplicity in both conclusions.
 
 A proof proceeds as follows.
 
@@ -1911,9 +1919,9 @@ A proof proceeds as follows.
 
 - At an unramified tame GL₂ place, replacing maximal compact level by Iwahori gives two invariants in a generic unramified principal series. The rank-one/single-copy conclusions require the multiplicity-one level and projector of §5.1.
 - Algebraic highest weight (1,0) is the two-dimensional standard representation, with nontrivial diag(u,1) action; it is not the trivial algebraic factor.
-- For σ_alg = det, λ_alg=(1,1) gives h=(0,−1): the Barsotti–Tate Hodge type (1,0) twisted by ε, since HT(ε)=−1. The undualised formula `λ_alg+(1,0)` would give (2,1) and fails this test.
+- For σ_alg = det, λ_alg=(1,1) gives h=(0,−1): the Barsotti–Tate Hodge type (1,0) twisted by ε, since HT_src(ε)=−1. The undualised formula `λ_alg+(1,0)` would give (2,1) and fails this test.
 
-- For trivial algebraic highest weight `λ_alg=(0,0)` and trivial inertial type, with corresponding Hodge type `h=(1,0)` in the convention HT(ε)=−1 (Barsotti–Tate), `R^□(σ)` is the crystalline Barsotti–Tate ring and `M_∞(σ°)` is the classical patched module of Kisin’s method.
+- For trivial algebraic highest weight `λ_alg=(0,0)` and trivial inertial type, with corresponding Hodge type `h=(1,0)` in the convention HT_src(ε)=−1 (Barsotti–Tate), `R^□(σ)` is the crystalline Barsotti–Tate ring and `M_∞(σ°)` is the classical patched module of Kisin’s method.
 - For the type-specialisation functor on compact modules, the regular model `M=S_∞[[K]]` gives `M(σ°)≅S_∞⊗_Oσ°` (with the right-action convention of §2.8). Thus its `S_∞-rank` is `rank_Oσ°`, not that rank times an index of K. This tests the functor, independently of the arithmetic quotient theorem.
 - Replacing a lattice σ° by ϖσ° gives an isomorphic integral type module via multiplication by ϖ, hence the same rational typed module and the same faithful acting quotient `R_∞(σ)`.
 - On the zero compact module the typed functor gives zero for every type, and the faithful image ring is the zero ring. The nonzero rank-one arithmetic conclusion therefore requires a point of the support, not merely a point of `R_∞(σ)′`.

@@ -22,7 +22,7 @@ The ordinary frame action φ↦φ∘g used below is the Convention-5 right
 label ρ_n(g)=adj(g)ᵗ of ModularCurves, since ρ_n²=id. Its inverse action
 is therefore the supplier right action at label ρ_n(g⁻¹). The PGL₂ orbits
 and PSL₂ stabilizers are preserved under this inner change of group labels;
-the project's standard full frame and forgetful maps retain Convention 5.
+ModularCurves Convention 5 fixes the full frame and forgetful maps.
 
 Unless a subsection says otherwise, p is a prime greater than 5, k is algebraically closed of characteristic zero, and a curve is a nonempty smooth geometrically connected quasiprojective k-curve. Its genus and gonality are those of its smooth proper model. The projective-frame comparisons and algebraic special strata require only p>3; the subgroup-index argument allows every prime, and the self-twist argument assumes p>3. Integral image curves are reduced and irreducible. An effective one-cycle has positive integral component weights; the zero cycle is allowed and every linear estimate is zero on it. A projected constant map contributes zero as a one-cycle.
 

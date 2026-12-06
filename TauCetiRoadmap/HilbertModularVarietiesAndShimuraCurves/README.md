@@ -1196,14 +1196,15 @@ Match full and Γ₀ levels through the specified period representation and proj
 
 *Proof route.* Use the imported rational group equalities and identify the c lattice by its chosen positive generator. Use the direct multiplicative comparison, and ModularCurves §5.1a's specified inverse
 only for the separate point-model statement. In full level use ShimuraVarieties §P.4's
-ρ(A)=det(A)A⁻ᵗ. The tame upper-triangular K₀(c,N) and last-row K₁(c,N)
-projections retain Q and ⟨Q⟩ as appropriate. The source p-level action of
+ρ(A)=det(A)A⁻ᵗ. Tame K₀(c,N) retains ⟨Q⟩; last-row K₁(c,N)
+retains the multiplicative marking α with α(e_N(P,Q))=Q. The point Q
+is retained by K₁^{pt}, which is a separate level. The source p-level action of
 H4.4 is γ·α=α∘adj(γ) on A∨[pⁿ]; for F=(αe₁,αe₂)ᵗ it is canonical
 right γᵗ. Thus H4.13’s upper-triangular source Γ₀(pᵐ,pⁿ) retains ⟨P⟩,
 whereas canonical upper-triangular K₀ retains ⟨Q⟩. Its comparison uses
 the genuine right J=[[0,1],[-1,0]] translation. At the Tate cusp
 F=(q^(1/pⁿ),ζ_(pⁿ)), these are respectively ⟨q^(1/pⁿ)⟩ and μ_(pⁿ).
-Keep this source p-level dictionary separate from the direct tame Y_μ map.
+The direct tame Y_μ map preserves its multiplicative marking α.
 Compare every p-level forgetful/isogeny map with §§8.1–8.5, 8.22 and §§3.1, 3.14, 8.1; retain the field of a selected root component.
 
 (Source: [BHW23](#references) Definitions 5.2–5.7 and Remark 5.8, pp.1741–1744, specialized to `F=ℚ.`)

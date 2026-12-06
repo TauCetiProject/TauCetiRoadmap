@@ -380,12 +380,6 @@ this localization equivalence (Rhodes–Shemanske, 12 June 1998 manuscript, §3.
 
 The comparison API includes:
 
-- The elliptic-function-field isomorphism and its valuation compatibility.
-- The algebraic isogeny for every finite-index lattice inclusion, its kernel,
-  quotient property and dual.
-- The full Tate-frame calibration e_N(q^(1/N),ζ_N)=ζ_N and the marked W_N
-  family and differential formulas.
-
 - Preservation of identity, multiplication and degree by the integral comparison.
 - Positive Smith representatives using SLₙ(ℤ) changes of basis, with invariance under
   simultaneous sign changes.
@@ -604,7 +598,7 @@ requires cusp forms on both sides of the companion equation.
 For N≥1, k≥1 and a characteristic-zero field K, define an arithmetic modular form
 on Γ₁(N) as a rule on elliptic families E over K-algebras with an embedding
 α:μ_N↪E[N], taking values in the k-th tensor power of the invariant-differential line
-ω_E=e*Ω¹_(E/A), compatible with isomorphisms and every base change of K-algebras.
+ω_E of ModularCurves §1.3, constructed by gluing its Weierstrass differential lines, compatible with isomorphisms and every base change of K-algebras.
 Impose holomorphy at every cusp; its arithmetic meaning is the absence of negative
 powers in every Tate expansion after adjoining the required roots of unity and cusp
 parameter. The cusp subspace additionally has constant term zero in every such
@@ -613,7 +607,7 @@ expansion. Denote these spaces by M_k^arith(N,K) and S_k^arith(N,K)
 
 **Fine-moduli section contract.** For N ≥ 4 use the multiplicatively marked fine curve
 Y_μ(N) of ModularCurves §5.1a, with its universal elliptic curve π_μ and differential line
-ω_μ = e_μ*Ω¹_(E_μ/Y_μ(N)). Evaluation on the universal family and pullback to classified
+ω_μ=ω_(E_μ/Y_μ(N)) constructed in ModularCurves §1.3. Evaluation on the universal family and pullback to classified
 families give inverse K-linear maps between the rules above before imposing cusp conditions
 and H⁰(Y_μ(N)_K, ω_μ^⊗k), compatible with every extension of characteristic-zero fields.
 Under these maps, M_k^arith(N,K) is the subspace whose Tate expansions at every cusp have
@@ -1739,6 +1733,13 @@ Paths in this list start at `TauCeti/NumberTheory/` unless written in full.
   spaces and their dimension count; `ModularForms/LevelOne/TraceFormula/` supplies the
   determinant-matrix module, explicit element, exchange relations and ambient trace
   reduction. §11.1 completes the comparison and assembles the classical trace identity.
+
+### From TauCetiRoadmap.AlgebraicCurves
+
+Section 12C supplies the function-field/morphism anti-equivalence on regular
+projective curves. Section 10D uses its fully faithful functor to algebraize
+the elliptic-function-field embedding associated to a finite-index lattice
+inclusion, and then checks the origin and group law.
 
 ### From TauCetiRoadmap.FuchsianOrbifolds
 

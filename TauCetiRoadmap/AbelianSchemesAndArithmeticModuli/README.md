@@ -2328,17 +2328,17 @@ form E of A5.2 on `V/Λ`, prove, for `x,y∈Λ` and `n≥1`,
 e_{λ,n}(x/n,y/n) = exp(2πi E(x,y)/n).
 ```
 
-This uses the existing pairing of A3.5–A3.7 and the polarized analytic–algebraic
-comparison of A5.
+This compares A3.5–A3.7’s pairing with A5.3’s Appell–Humbert factors
+on A5.1’s lattice torsion.
 On `ℤ+τℤ`, E has `E(τ,1)=1`, so the standard frame `(τ/n,1/n)` has value ζ_n.
 In PEL notation `φ=2πi ψ` and `E=−ψ`, the formula is `exp(−φ(x,y)/n)`.
-Export the formula and its integral and rational Tate-module versions for
-PELModuli. Prove it from A3.7 and A5’s polarized analytic–algebraic equivalence.
+The integral and rational Tate-module versions of this identity have the
+same sign, by passage to the compatible torsion limits of A4.1.
 
 **Check.** On E_τ=ℂ/(ℤ+τℤ), Im τ>0,
 e_(λ_E^can,3)(τ/3,1/3)=e_3^E(τ/3,1/3)=exp(2πi/3).
 
-*Needs:* A5.1 (AbelianLattice.tate), A5.2–A5.3 and A3.5–A3.7.
+*Needs:* A5.1 (AbelianLattice.tate), A5.2–A5.3, A3.5–A3.7 and A4.1.
 *Source:* The Poincaré divisor evaluation of A3.5, applied to the
 Appell–Humbert factors of automorphy in A5.3, gives the displayed exponential;
 Conrad, Polarizations §3, p.8, distinguishes evaluation orders. In genus one

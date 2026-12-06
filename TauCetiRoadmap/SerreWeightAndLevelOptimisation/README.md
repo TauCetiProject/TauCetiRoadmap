@@ -795,15 +795,15 @@ Jacobian carrying the upper Picard operators: W T_ℓ^(1,*) W⁻¹=(T_ℓ^μ)_*
 and W ⟨a⟩₁^* W⁻¹=⟨a⟩_(μ,*). The same-τ root-dependent map v_ζ
 is a separate cyclotomic comparison.
 
-In CG18’s weight-two Jacobian J1(N*) at the residual ideal m, with `p≥3`, local ordinary p-divisible group G and full Hecke algebra `T_m`, there is a `T_m-stable` exact sequence `0→T_pG⁰→T_pG→T_pGᵉ→0`. In the Picard/Hecke normalization used in CG18, `T_pG⁰` is free of rank one over `T_m` and `T_pGᵉ≅Hom_Zp(T_pG⁰,Z_p)`. This does not assert that `T_pG` is free of rank two over `T_m`, nor that `T_m` is Gorenstein. ([Benedict H. Gross](https://www.math.purdue.edu/~tongliu/seminar/Mlift/Gross.pdf), Propositions 12.9–12.10, pp. 492–493. Ordinary p-divisible group and Hecke action.) ([Frank Calegari and David Geraghty](https://math.uchicago.edu/~fcale/papers/CG.pdf), Proof of Theorem 4.8, author pp. 65–66. The exact Tate sequence, rank-one connected part and `Z_p-dual` étale part in the consumer’s normalization.)
+In CG18’s weight-two Jacobian J1(N*) at the residual ideal m, with `p≥3`, local ordinary p-divisible group G and full Hecke algebra `T_m`, there is a `T_m-stable` exact sequence `0→T_pG⁰→T_pG→T_pGᵉ→0`. For Pic⁰(X_μ) with the lower Albanese Hecke operators specified above, `T_pG⁰` is free of rank one over `T_m` and `T_pGᵉ≅Hom_Zp(T_pG⁰,Z_p)`. This does not assert that `T_pG` is free of rank two over `T_m`, nor that `T_m` is Gorenstein. ([Benedict H. Gross](https://www.math.purdue.edu/~tongliu/seminar/Mlift/Gross.pdf), Propositions 12.9–12.10, pp. 492–493. Ordinary p-divisible group and Hecke action.) ([Frank Calegari and David Geraghty](https://math.uchicago.edu/~fcale/papers/CG.pdf), Proof of Theorem 4.8, author pp. 65–66. The exact Tate sequence, rank-one connected part and `Z_p-dual` étale part in the consumer’s normalization.)
 
-CG18 §4.1 hypotheses: `ρ` absolutely irreducible, minimal conductor among twists; `p≥3`; `N*=N` if `k(ρ)=2` and Np otherwise. Full Hecke algebra includes `T_p`; ordinary local factor and the Picard duality convention are fixed.
+CG18 §4.1 hypotheses: `ρ` absolutely irreducible, minimal conductor among twists; `p≥3`; `N*=N` if `k(ρ)=2` and Np otherwise. Full Hecke algebra includes `T_p`; ordinary local factor and the Picard variety’s duality convention are fixed.
 
 Take the ordinary connected–étale decomposition from the supplied p-divisible theory. Identify the connected Tate module through q-expansion duality. Use the Jacobian pairing to identify its `Z_p-dual`, rather than infer a free `T_m-dual`.
 
 Ordinarity is a hypothesis of this sequence, including when the source first reduces its argument to the scalar unramified ordinary branch. The dual `Hom_Zp(T_pG⁰,Z_p)` need not be free of rank one over `T_m`. A rank-two free `T_m-module` conclusion would impose a self-duality/Gorenstein input absent here. The ramified nonordinary multiplicity-one branch uses the imported geometric multiplicity result instead of this ordinary sequence.
 
-*Needs:* ModularCurvesPartII §§9.1–9.2, 13.2, 17.2; `FiniteFlatGroupsAndIntegralPadicHodgeTheory:§§R07.1.7–R07.1.9`, `ModularCurvesPartII:§§13.5, 14.13–14.15`, §3.1.
+*Needs:* ModularCurvesPartII §13.4;  ModularCurvesPartII §§9.1–9.2, 13.2, 17.2; `FiniteFlatGroupsAndIntegralPadicHodgeTheory:§§R07.1.7–R07.1.9`, `ModularCurvesPartII:§§13.5, 14.13–14.15`, §3.1.
 
 **Checks.**
 

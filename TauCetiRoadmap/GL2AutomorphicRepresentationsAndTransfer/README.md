@@ -1037,20 +1037,7 @@ N>0; χ(−1)=−1; existing primitive newform carrier with k=1 and exact conduc
 *Source:* [getz15], §6.4 Lemma 6.19 and Remark 6.20, pp.32–33, for descent;
 §6.5, pp.33–34, for the limit module, with the Casimir normalization of R16.2.13.
 
-### Examples
-
-For one embedding, (k,m)=(2,0) gives the trivial line and (3,1) gives the two-dimensional standard representation with scalar exponent three. Weights (2,3) have incompatible parity for one common w. At weight one the real parameter is 1⊕sgn and the full O(2) representation remains irreducible.
-
-### Dependencies
-
-R16.2–R16.5; AutomorphicFormsOnReductiveGroups §§7.2–7.3; ModularForms Layers 3–4,
-§§8.0–8.2 and 10D; ModularCurves Convention 5, §§2.5, 5.1a and 6.2;
-AutomorphicLFunctionsAndLocalFactors AL.2.2, AL.3.3.5 and AL.3.7.3;
-AdelicAlgebraicGroups AA.1.5 and AA.5.2; AutomorphicSpectralTheory §§0.48–0.49;
-R16.4/cohomological-rationality; R16.1/finite-level-comparison;
-ArithmeticGaloisRepresentations Layer 2 and §2.7.
-
-### R16.6.2a Normalized newvectors and the Hecke-field q-expansion on Y_μ(N)
+### R16.6.7 Normalized newvectors and the Hecke-field q-expansion on Y_μ(N)
 
 Let f be a normalized primitive newform of weight k≥1, level N>0 and nebentypus χ.
 Use R16.6.1 for k≥2 and R16.6.6 for k=1. Let π be its unitary automorphic
@@ -1070,7 +1057,7 @@ K₁(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : c ≡ 0, d ≡ 1 (mod N) }
 ```
 
 The local groups are those of R16.1.3 and AL.2.2.1. Its finite image
-is levelGamma1Mu, and ModularCurvesPartII §3.8 identifies its curve with
+is levelGamma1Mu, and ModularCurvesPartII §§3.9 and 5.17 identify its curve with
 Y_μ(N). The subgroup K₁^{pt}(N)={a≡1,c≡0} has finite image levelGamma1
 and stabilizes the point projection Q. The finite K₁ quotient is the
 multiplicative level problem of ModularCurves Convention 5 and §§5.1a, 6.2.
@@ -1175,6 +1162,20 @@ formula (11.1.2), p.183, for the Whittaker product and Proposition 11.1.1
 for multiplicity one. The local inputs are the Casselman and
 essential-vector sources of AL.2.2 and AL.3.3.5; the geometric inputs are the
 arithmetic-form and Tate-expansion sources of ModularForms §8.0.
+
+
+### Examples
+
+For one embedding, (k,m)=(2,0) gives the trivial line and (3,1) gives the two-dimensional standard representation with scalar exponent three. Weights (2,3) have incompatible parity for one common w. At weight one the real parameter is 1⊕sgn and the full O(2) representation remains irreducible.
+
+### Dependencies
+
+R16.2–R16.5; AutomorphicFormsOnReductiveGroups §§7.2–7.3; ModularForms Layers 3–4,
+§§8.0–8.2 and 10D; ModularCurves Convention 5, §§2.5, 5.1a and 6.2;
+AutomorphicLFunctionsAndLocalFactors AL.2.2, AL.3.3.5 and AL.3.7.3;
+AdelicAlgebraicGroups AA.1.5 and AA.5.2; AutomorphicSpectralTheory §§0.48–0.49;
+R16.4/cohomological-rationality; R16.1/finite-level-comparison;
+ArithmeticGaloisRepresentations Layer 2 and §2.7.
 
 
 ## Layer R17.1: Quaternionic local transfer
@@ -3239,7 +3240,7 @@ and diamond comparisons.
 R16.1/finite-level-comparison adapts that dictionary to the matrix and level conventions here;
 R16.4/cohomological-rationality compares the supplied finite-part rational models with classical
 Hecke fields, and R16.6 compares the supplied primitive correspondence with local newvectors
-and conductors. R16.6.2a identifies the normalized finite Whittaker newvector with the
+and conductors. R16.6.7 identifies the normalized finite Whittaker newvector with the
 Hecke-field q-expansion on the multiplicatively marked curve: ModularCurves §5.1a supplies
 the curve and universal differential line, and ModularForms §§8.0–8.1 and 10D supply
 arithmetic sections, coefficient descent and the specified complex/Tate comparison.
@@ -3430,7 +3431,7 @@ At Tau Ceti `2fd255d9`, import the following APIs rather than reproducing them.
 
 ### From roadmaps
 
-For R16.6.2a, ModularCurves Convention 5 and §§2.5, 6.2 supply the finite frame action,
+For R16.6.7, ModularCurves Convention 5 and §§2.5, 6.2 supply the finite frame action,
 Weil pairing and multiplicative quotient; §5.1a supplies `Y_μ(N)` for `N≥4`, its universal elliptic
 curve and differential line. ModularForms §§8.0–8.2 and 10D supply the arithmetic
 rules-to-sections equivalence with all-cusp conditions, descent through coefficients and
@@ -3441,7 +3442,7 @@ AutomorphicLFunctionsAndLocalFactors AL.2.2.4–AL.2.2.5 supply the attained min
 and value-one Casselman vector; AL.3.3.5 supplies its essential-vector restriction.
 AdelicAlgebraicGroups AA.1.5 and AA.5.2 identify the product of local last-row levels
 with the global subgroup. The Hecke-field/Whittaker/q-expansion comparison itself is
-R16.6.2a's target here. No ShimuraVarieties comparison is imported for it.
+R16.6.7's target here. No ShimuraVarieties comparison is imported for it.
 
 ReductiveGroupsPartII, RG2.0 and RG2.4, supplies rational point topologies, integral points,
 Iwasawa/Cartan coordinates and the local modulus. AdelicAlgebraicGroups, AA.0
@@ -3635,7 +3636,7 @@ matrix-unit and coefficient-map vocabulary is used throughout.
 - [rt11] A. Raghuram and N. Tanabe, [*Notes on the arithmetic of Hilbert modular forms*](https://tildesites.bowdoin.edu/~ntanabe/hilbert_arithmetic.pdf),
   J. Ramanujan Math. Soc. 26 (2011), 261–319. §3.2.3, Lemma 3.11 and §3.3.1,
   Proposition 3.14 (printed pp.16,19 of the linked preprint) give the semilinear action
-  and normalized-newvector compatibility used in R16.6.2a.
+  and normalized-newvector compatibility used in R16.6.7.
 [jl70] H. Jacquet and R. P. Langlands, Automorphic forms on GL(2). LNM 114 (1970); locators cite the IAS retypeset edition (2026).
 [jl70-ubc] The same work as [jl70]; locators cite the pagination of the UBC Digital Mathematics Archive retypesetting.
 [casselman73]: https://doi.org/10.1007/BF01428197 "W. Casselman, On some results of Atkin and Lehner. Math. Ann. 201 (1973), 301–314."

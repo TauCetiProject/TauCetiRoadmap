@@ -1757,11 +1757,10 @@ canonical-polarization pairing fixed by AbelianSchemesAndArithmeticModuli A3.7).
 
 Specialise each construction (HilbertModularVarietiesAndShimuraCurves H5 identifies the groups and moduli problems with the modular ones). Compare tame levels directly with ModularCurves §5.1a's Y_μ(N) at conventional
 `K₁(N)={c=0,d=1}`. The point-marked Y₁(N) is instead at `K₁^{pt}(N)={a=1,c=0}`.
-Cartier dualizing a μ_N embedding gives a quotient of the dual torsion group, not
-an order-N point on the same curve. The separate quotient-isogeny W_N between
-point and multiplicative moduli is not part of this Hilbert-to-modular specialization.
-Use the same frame and the direct multiplicative projection, with unchanged τ and
-Tate differential, as in the finite-level supplier.
+Cartier dualizing a μ_N embedding gives a quotient of the dual torsion
+group. The direct tame-level comparison preserves the column frame,
+τ and Tate differential of the finite-level supplier. The point model
+is compared by the specified quotient-isogeny W_N.
 
 ([BHW], §5.1.1, Remark 5.5, p. 19.)
 

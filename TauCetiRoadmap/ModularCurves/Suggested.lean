@@ -144,8 +144,8 @@ under field extension (Layer 5.3).
 Headline theorems not statable at the pins, and what each lacks:
 
 * the multiplicative level problem, its finite étale relative moduli, fine Y_μ(N),
-  universal Hodge line and quotient-isogeny comparison (README §5.1a): the
-  finite-flat μ_N-embedding and invariant-differential interfaces; the balanced
+  universal Hodge line and quotient-isogeny comparison (README §5.1a) require
+  finite-flat μ_N-embeddings and the invariant differential line of §1.3; the balanced
   orientation is β_C(P̄)(R)=e_N(P,R), with determinant e_N(P,Q);
 
 

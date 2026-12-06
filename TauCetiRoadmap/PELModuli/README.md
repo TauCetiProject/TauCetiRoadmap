@@ -3397,17 +3397,6 @@ ModularCurvesPartII §§1.5, 3.13–3.14, 4.5; ModularForms §§8.0 and 10D.
 of M1.4); Milne, Introduction to Shimura varieties,
 Proposition 6.3, pp.70–71 (Siegel moduli and right precomposition);
 Conrad, Polarizations, Remark 2.4 and Example 2.5, p.7 (elliptic positive polarization).
-The integral comparison uses the inputs listed above and is independent of M3.9 and M4.3.
-
-- `uniformization_g1`: for `g=1`, write `D_r=diag(r,1)` and use the
-  column frame `F_τ=(τ/n,1/n)ᵗ`. The component r is `F_τ·D_r=(τ/n,r/n)ᵗ`,
-  of Weil pairing `ζ_n^r`; its multiplier satisfies `ν_n(1)=ζ_n^r`.
-  Both values are the same element, with `ζ_n=exp(2πi/n)`.
-  The standard component r=1 maps directly to `Y(n,ζ_n)`, with the same τ and
-  differential. Classical left γ has period γτ; adelic right γ has period γ⁻¹τ
-  because the right frame action is adjugation, as specified in M5.1 and M5.3.
-  At n=3, τ=i, require `e_3^λ(i/3,1/3)=e_3^E(i/3,1/3)=ζ₃`.
-
 
 ### M5.3a Compatibility of the two genus-one comparisons
 
@@ -3416,8 +3405,18 @@ M5.3 after ℚ-base change, and M5.2 followed by ShimuraVarieties §5.0’s
 genus-one Siegel-chart comparison. Match the reference pairing, full column
 frame and multiplier.
 
-**Check.** On F_τ=(τ/n,1/n)ᵗ, both maps retain that frame and the same
-primitive-root multiplier.
+**Checks.**
+
+- `genusOne_components`: for `g=1`, write `D_r=diag(r,1)` and use the
+  column frame `F_τ=(τ/n,1/n)ᵗ`. The component r is `F_τ·D_r=(τ/n,r/n)ᵗ`,
+  of Weil pairing `ζ_n^r`; its multiplier satisfies `ν_n(1)=ζ_n^r`.
+  Both values are the same element, with `ζ_n=exp(2πi/n)`.
+  The standard component r=1 maps directly to `Y(n,ζ_n)`, with the same τ and
+  differential. Classical left γ has period γτ; adelic right γ has period γ⁻¹τ
+  because the right frame action is adjugation, by the level law above.
+  At n=3, τ=i, require `e_3^λ(i/3,1/3)=e_3^E(i/3,1/3)=ζ₃`.
+
+- On F_τ=(τ/n,1/n)ᵗ, both maps retain that frame and the same primitive-root multiplier.
 
 *Needs:* M5.2, M5.3; ShimuraVarieties §5.0.
 
@@ -4272,7 +4271,7 @@ named in *Built in other roadmaps and cited*, with these precise readings:
 ### Convention comparison inputs
 
 ModularCurvesPartII §§1.5, 3.13–3.14 and 4.5 supply the analytic pairing,
-marked-family action formulas, open uniformization and Tate charts for M5.3.
+marked-family action formulas, open uniformization and level maps for M5.3.
 ModularForms §§8.0 and 10D supply the arithmetic Hodge rational structure
 and its independent elliptic/Tate pairing and differential calibration.
 

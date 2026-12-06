@@ -12,6 +12,12 @@ In the Gross/CG18 Jacobian targets of Layer 8, source notation J₁(N*)
 means J_μ(N*)=Pic⁰(X_μ(N*)) with lower Albanese Hecke operators, as
 specified in SerreWeightAndLevelOptimisation §3.10. This convention also
 applies to the full conductor-level ideal and residual-isotypy supplier.
+Write η̄_m for the residual weight-two diamond character, viewed as a
+Galois character through arithmetic reciprocity. It satisfies
+η̄_m=det(ρ̄)ε̄_cyc⁻¹. Thus the Galois constituent on this multiplicative
+Jacobian is ρ̄_μ:=ρ̄⊗η̄_m⁻¹=ρ̄^∨(1). The Hecke eigenvalues and
+multiplicities are unchanged; ε continues to denote the cyclotomic character.
+
 
 Throughout O is the integers of a finite extension K/ℚₚ, with a chosen uniformizer π and finite residue field k of characteristic p ≥ 3. Rings and modules are unital; O and k are nonzero. A finite module means a finitely generated module; finite cardinality is stated separately. All complete Noetherian local O-algebras have the specified residue identification with k, and maps are continuous local O-algebra maps inducing that identification. The finite residue field and finite coefficient extension are essential to finiteness of torsion ideals and universal representation images. Equal-characteristic DVRs and infinite residue fields do not meet these hypotheses. Coefficient extensions may be enlarged finitely to split residual roots and tame characters. No assumption of O-flatness is imposed on a weight-one or Bianchi Hecke image or its patched arithmetic module.
 
@@ -153,17 +159,13 @@ The construction has the following API.
 
 ### 0.2 Weight-one arithmetic Hecke data
 
-The X₁(Q) here is the Taylor–Wiles level object defined in §0.1, not notation
-for the classical curve at integer level Q. For its arithmetic coherent modules,
-use the multiplicative realization of the conductor level and the stated
-Taylor–Wiles and harmless-prime levels, from AlgebraicModularFormsAndSerreWeights
-§§1.1, 2.8–2.9 and ModularCurvesPartII §5.17. Its characteristic-zero arithmetic
-sections are ModularForms §8.0's sections on Y_μ, with their specified descent.
-The geometric operator must give the displayed q-expansion with the canonical
-multiplicative Tate marking. If a point-level source presentation is used,
-compare after adjoining the tame level roots and retain the cyclotomic descent;
-coefficient rationality alone is not rationality on a point-marked curve.
-
+X₁(Q) denotes the Taylor–Wiles level object of §0.1. Its arithmetic
+coherent modules use the multiplicative realization at conductor level,
+with the specified Taylor–Wiles and harmless-prime structures, from
+AlgebraicModularFormsAndSerreWeights §§1.1, 2.8–2.9 and
+ModularCurvesPartII §5.17. Its characteristic-zero arithmetic sections
+are ModularForms §8.0’s Y_μ sections with canonical multiplicative
+Tate marking and the stated q-expansion operator.
 
 On H⁰(X₁(Q),(ωⁿ)_(K/O)) and its finite π^m-torsion use normalized operators with q-expansion a_j(T_x f)=a_(xj)(f)+x^(n−1)⟨x⟩a_(j/x)(f) for x∤NprQ. The arithmetic Hecke datum is the image of the polynomial algebra on these T_x, the diamonds, and U_x for x∈Q; its anaemic image omits U_x. At weight one let m_∅ be the residual ideal supplied by the minimal Katz eigenform and m_Q add U_x−α_x. Take finite π^m images and then the inverse limit. The resulting local images are finite O-algebras; flatness is not imposed.
 
@@ -1174,15 +1176,20 @@ A proof route uses these inputs. Construct the map by the universal character tw
 
 ### 8.4 Scalar-Frobenius multiplicity two
 
-Under the restricted scalar hypotheses of the type-three target, J₁(N*)[m]≅ρ̄⊕ρ̄ as k[G_Q]-modules. More generally this conclusion follows whenever the matching full localized ordinary Hecke algebra is finite flat Cohen–Macaulay of type three and the Gross sequence/isotypy hypotheses hold. The unrestricted scalar conclusion retains the nonharmless self-extension primes and assumes gap:scalar-variable-global-type, together with the local family of gap:scalar-variable-determinant and the matching component comparison of gap:scalar-conductor-comparison. Generic-fibre identification alone supplies no integral type.
+Under the restricted scalar hypotheses of the type-three target, J₁(N*)[m]≅ρ̄_μ⊕ρ̄_μ as k[G_Q]-modules. More generally this conclusion follows whenever the matching full localized ordinary Hecke algebra is finite flat Cohen–Macaulay of type three and the Gross sequence/isotypy hypotheses hold. The unrestricted scalar conclusion retains the nonharmless self-extension primes and assumes gap:scalar-variable-global-type, together with the local family of gap:scalar-variable-determinant and the matching component comparison of gap:scalar-conductor-comparison. Generic-fibre identification alone supplies no integral type.
 
 O is the ring of integers in a finite extension of Q_p, p≥3, with uniformizer π, fraction field K and finite residue field k; all CNL maps are continuous local O-algebra maps inducing the identity on k.
 
-A proof route uses these inputs. The group algebra O[Φ] is finite flat Gorenstein; tensoring preserves canonical-module type three. Hence Hom_Zp(T_m,Z_p)/m has residue dimension three. The Gross sequence gives dim_k G⁰[m]=3 and dim_k Gᵉ[m]=1, but m-torsion is only left exact. It yields 3≤dim_k G[m]≤4. Use the Cayley–Hamilton annihilation input of gap:jacobian-residual-isotypy (SerreWeightAndLevelOptimisation §§3.10–3.12), with the good-reduction relation of ModularCurvesPartII §17.2. Apply IntegralHeckeAndGaloisDeterminants §1.6, Cayley–Hamilton recognition of isotypic modules, after reduction to k: at this full non-Eisenstein Hecke ideal, J₁(N*)[m] is a direct sum of copies of the absolutely irreducible ρ̄. Reconstruction of one rank-two representation alone does not establish the needed annihilation. Its dimension is even, hence four and the multiplicity is two. Do not assert that the full Tate module is free of rank two over the non-Gorenstein Hecke algebra. (CG18, Theorem 4.8 and closing calculation, pp. 361–366; cg18 line 2801.) The lower bound, multiplicity at least two in the scalar case, is Wiese's and is supplied by SerreWeightAndLevelOptimisation §3.12 (Wiese 2007, Corollary 4.4; wiese07 line 337; CG18, Remark 4.9, p. 361; cg18 line 2604); the target here is the upper bound.
+A proof route uses these inputs. The group algebra O[Φ] is finite flat Gorenstein; tensoring preserves canonical-module type three. Hence Hom_Zp(T_m,Z_p)/m has residue dimension three. The Gross sequence gives dim_k G⁰[m]=3 and dim_k Gᵉ[m]=1, but m-torsion is only left exact. It yields 3≤dim_k G[m]≤4. Use the Cayley–Hamilton annihilation input of gap:jacobian-residual-isotypy (SerreWeightAndLevelOptimisation §§3.10–3.12), with the good-reduction relation of ModularCurvesPartII §17.2. Apply IntegralHeckeAndGaloisDeterminants §1.6, Cayley–Hamilton recognition of isotypic modules, after reduction to k: at this full non-Eisenstein Hecke ideal, J₁(N*)[m] is a direct sum of copies of the absolutely irreducible ρ̄_μ=ρ̄^∨(1). Reconstruction of one rank-two representation alone does not establish the needed annihilation. Its dimension is even, hence four and the multiplicity is two. Do not assert that the full Tate module is free of rank two over the non-Gorenstein Hecke algebra. (CG18, Theorem 4.8 and closing calculation, pp. 361–366; cg18 line 2801.) The lower bound, multiplicity at least two in the scalar case, is Wiese's and is supplied by SerreWeightAndLevelOptimisation §3.12 (Wiese 2007, Corollary 4.4; wiese07 line 337; CG18, Remark 4.9, p. 361; cg18 line 2604); the target here is the upper bound.
 
 **Checks.**
 
-- Taking m-torsion yields only the interval 3≤dimension≤4; the evenness of ρ̄-isotypy must force dimension four.
+- For residual diamond η̄_m(ℓ)=−1, the multiplicative Jacobian polynomial is
+  X²+a_ℓX−ℓ, whereas ρ̄ has X²−a_ℓX−ℓ. Twisting by η̄_m⁻¹ gives the
+  former and preserves its two-dimensionality and multiplicity.
+
+
+- Taking m-torsion yields only the interval 3≤dimension≤4; the evenness of ρ̄_μ-isotypy must force dimension four.
 - The Gross bounds give dimensions in {3,4}; a sum of two-dimensional residual constituents has even dimension, so the intersection {3,4}∩2ℤ is {4} and the multiplicity is 4/2 = 2.
 - For a type-three local order the canonical module needs three generators; replacing it by a free line would give 1 and incorrectly impose a Gorenstein hypothesis.
 
@@ -1197,7 +1204,7 @@ rational Tate cusp realize the arithmetic eigensystem of §0.2. Under the
 ℚ-isomorphism W_(N*), this is the point-model Jacobian with upper Picard
 operators, as specified in SerreWeightAndLevelOptimisation §3.10.
 
-For the same conductor-minimal residual datum, let H be the kernel of the full residual diamond character at m on (ℤ/N*ℤ)ˣ, let X_H(N*) = X_μ(N*)/H, and let J_H(N*) be its Jacobian with induced Hecke ideal m_H. Assume p≠3 and ρ̄ is not induced from a character of ℚ(√−3). Under gap:carayol-diamond-quotient, J_H(N*)[m_H] is a sum of r copies of ρ̄, with r equal to the full-level multiplicity: r = 2 in the unramified scalar case and r = 1 otherwise (CG18, Remark 4.12, p. 366; cg18 line 2807). Its scalar branch uses the same matched type-three input and gap:scalar-variable-global-type and the local-family/component-comparison contracts of §8.2.
+For the same conductor-minimal residual datum, let H be the kernel of the full residual diamond character at m on (ℤ/N*ℤ)ˣ, let X_H(N*) = X_μ(N*)/H, and let J_H(N*) be its Jacobian with induced Hecke ideal m_H. Assume p≠3 and ρ̄ is not induced from a character of ℚ(√−3). Under gap:carayol-diamond-quotient, J_H(N*)[m_H] is a sum of r copies of ρ̄_μ=ρ̄^∨(1), with r equal to the full-level multiplicity: r = 2 in the unramified scalar case and r = 1 otherwise (CG18, Remark 4.12, p. 366; cg18 line 2807). Its scalar branch uses the same matched type-three input and gap:scalar-variable-global-type and the local-family/component-comparison contracts of §8.2.
 
 O is the ring of integers in a finite extension of Q_p, p≥3, with uniformizer π, fraction field K and finite residue field k; all CNL maps are continuous local O-algebra maps inducing the identity on k.
 
@@ -1297,6 +1304,9 @@ Sections 2.1–2.2 provide represented algebra images, annihilator quotients and
 
 ### From TauCetiRoadmap.ModularCurvesPartII
 
+Sections 5.17, 9.1–9.2 and 13.2 supply X_μ and its lower Albanese
+arithmetic Hecke operators for §§0.2, 8.4–8.5.
+
 Section 17.2 supplies the multiplicative-model relation D_μF²−(T_ℓ^μ)_*F+[ℓ]=0 on J_μ and its prime-to-ℓ torsion, where D_μ=⟨ℓ⟩_(μ,*) and F is the ℓ-power Frobenius. This is Gross’s Albanese normalization. The point-model lower relation F²−(T_ℓ^1)_*F+[ℓ]⟨ℓ⟩_(1,*)=0 is a separate statement. Section 8.4 uses this geometric relation with the separately requested full-ideal Cayley–Hamilton annihilation.
 
 ### From TauCetiRoadmap.LocalGaloisDeformationRings
@@ -1339,7 +1349,7 @@ Sections 3.4 and 3.13 supply field-valued Katz weight-one unramifiedness for p >
 
 Section 3.14 supplies injectivity of each individual ordinary projection of Hasse multiplication on fine tame level L ≥ 5 with p∤L and distinct nonzero residual roots α,β. On the whole localized weight-one module, Tₚ−(α+β) and ⟨p⟩−αβ are nilpotent. For O/πᵐ, choose a Hasse power of weight h with all-cusp expansion 1, pʰ = 0 and the stated cyclotomic-power congruences; the target has weight h+1. Apply this theorem to the fine proof model of §0.1, then use §1.3 for its conductor descent. No injection of the entire doubled source into one ordinary factor is asserted (CG20, Lemma 8.14, pp. 865–866; cg20 line 2540).
 
-What SerreWeightAndLevelOptimisation must provide (gap:jacobian-residual-isotypy): Provide annihilation of J₁(N*)[p^∞]_m by the Cayley–Hamilton ideal of its Hecke-valued determinant at the full conductor-minimal non-Eisenstein ideal m, compatibly with the good-reduction Eichler–Shimura relation of ModularCurvesPartII §17.2.
+What SerreWeightAndLevelOptimisation must provide (gap:jacobian-residual-isotypy): Provide annihilation of J₁(N*)[p^∞]_m by the Cayley–Hamilton ideal of the Hecke-valued determinant whose arithmetic-Frobenius polynomial is X²−D_μ⁻¹(T_ℓ^μ)_*X+ℓD_μ⁻¹, at the full conductor-minimal non-Eisenstein ideal m. Its residual representation is ρ̄_μ=ρ̄^∨(1). Compatibility with ModularCurvesPartII §17.2 uses precisely that multiplicative-model polynomial (Gross, before Proposition 12.8, p.490).
 
 What SerreWeightAndLevelOptimisation must provide (gap:carayol-diamond-quotient): Provide the Carayol diamond-quotient comparison with p≠3 and the Q(√−3)-induction exclusion.
 
@@ -1383,11 +1393,9 @@ Section 1.5 states CG18 Lemma 4.14: for a number field F, a finite field k of ch
 
 Layer 7 supplies arithmetic and geometric Artin maps, norm/conductor compatibility and the uniformizer inversion convention. Layers 11–12 supply global reciprocity, ray-class finiteness and the norm-index/class-field correspondence. These imply in §§7.2 and 7.3 that a torsion-free abelian pro-p extension unramified at every p-adic place and outside finitely many other primes is trivial: the allowed local p-primary unit quotients and the class group are finite. Section 4.6 uses the full order h = pᵇ relation for ray-class splitting; the p-th-power test alone is insufficient for b > 1. The reciprocity witness 2 ↔ 4 over 𝔽₇ is retained at every use of a geometric local character.
 
-### Convention comparison inputs
+### From TauCetiRoadmap.ModularForms
 
-ModularForms §8.0 supplies coefficient-rational arithmetic forms on Y_μ;
-ModularCurvesPartII §§5.17, 9.1–9.2, 13.2 and 17.2 supply X_μ, its lower
-Albanese arithmetic Hecke operators, and D_μF²−T_μF+[ℓ]=0 for §§0.2 and 8.4–8.5.
+Section 8.0 supplies coefficient-rational arithmetic forms on Y_μ for §0.2.
 
 ## References
 

@@ -1235,7 +1235,7 @@ with transition (E,P)↦(E,pP), trace maps, and the adjoint cohomological
 Hecke action of Sharifi, Remarks 3.2.1–3.2.2 and 3.5.2. In particular,
 §9.2's inverse diamonds, unramified U_p quotient and
 X_∞^(ω^(1−k))(1) refer to that source tower. Its modular-symbol
-comparison uses the discrete Γ₁ quotient. At each finite level W_N
+comparison uses the discrete Γ₁ quotient. At each finite level W_(Np^r)
 carries the point adjoint operator to the multiplicative arithmetic
 operator, by ModularCurvesPartII §§9.1–9.2 and 17.2. Under W, the point
 forgetful transition becomes quotient by α(μ_p) on the multiplicative
@@ -1252,7 +1252,7 @@ Construct the normalized full ordinary Eisenstein family on each even nonexcepti
 - A unit analytic constant term gives a zero localized cuspidal Eisenstein quotient, while the full Eisenstein line retains first coefficient 1.
 - Trace goes from the higher modular-curve level to the lower one and commutes with Hecke operators away from Np. Pullback has the opposite direction and cannot replace the trace in the inverse limit.
 
-*Needs:* ModularCurvesPartII §§5.17, 9.1–9.2, 17.2;  ModularForms Layers 0–8; ModularCurves for its compactified modular curves and finite level maps; EtaleCohomologyFoundations §§F.0–F.4 and 0.11 for adic cohomology, traces and curve duality; PadicMeasuresIwasawaAlgebras §§1 and 4 for the weight algebra; §5.0 for the normalized constant term.
+*Needs:* ModularCurvesPartII §13.4;  ModularCurvesPartII §§5.17, 9.1–9.2, 17.2;  ModularForms Layers 0–8; ModularCurves for its compactified modular curves and finite level maps; EtaleCohomologyFoundations §§F.0–F.4 and 0.11 for adic cohomology, traces and curve duality; PadicMeasuresIwasawaAlgebras §§1 and 4 for the weight algebra; §5.0 for the normalized constant term.
 
 ### 9.1 The rational ordinary Eisenstein quotient
 
@@ -1922,7 +1922,7 @@ This roadmap does not prove Leopoldt or Greenberg for arbitrary number fields, d
 
 **Hecke and matrix algebra.** ModularForms Layers 0–8 supply rational modular forms, q-expansions, Hecke operators, integral Hecke lattices and finite Hecke pairings. IntegralHeckeAndGaloisDeterminants Layer 6 supplies generalized matrix algebras, the global distinct-character Ribet mechanism, and `IntegralRibet.local_ribet`, its coincident-character weighted local variant, including the finite containing lattice and induced-adic-topology hypotheses. The distinct-character theorem there has global outputs; §9.6 adds its weighted local extension and verifies the arithmetic lattice input. Section 9.0 proves ordinary control and the normalized rational Eisenstein family; §§9.1–9.2 prove full-form duality and the trace-limit ordinary Tate module at the Eisenstein localization. Sections 9.3–9.5 construct the all-prime finite-weight Hilbert objects and Galois representations with their ordinary local compatibility. Their residual, degree, coefficient and level hypotheses are stated in those sections.
 
-### Convention comparison inputs
+### From TauCetiRoadmap.ModularCurvesPartII
 
 ModularCurvesPartII §§5.17, 9.1–9.2 and 17.2 supply the two compactified
 models and their finite-level W_N/Hecke/diamond comparison for §9.0. The

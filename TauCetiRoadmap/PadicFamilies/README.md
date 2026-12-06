@@ -34,7 +34,9 @@ The notation X₁(Np^r), Y₁(Np^r), J₁(Np^r) in §§1.1, 1.3 and 4.1–4.2
 refers to the point model, its compactification and its Pic⁰. Use the point
 forgetful transitions (E,P)↦(E,pP) and the source adjoint cohomological
 Hecke action of IntegralIwasawaTheory §9.0. The covariant ordinary Tate
-quotient in §4.2 uses the corresponding adjoint operator U_p. This fixes
+quotient in §4.2 uses the lower (Albanese) operator (U_p)_* of
+ModularCurvesPartII §13.2, which under Kummer T_pJ=H¹(1) is the
+source cohomological π₂*π₁^* operator. This fixes
 the étale realization before the dual and universal-character comparison
 to Ochiai’s representation. Section 0.1’s multiplicative Igusa tower has its
 own canonical Tate marking. Compare finite levels by the specified W_N
@@ -1016,7 +1018,7 @@ Without `p`-distinguishedness `M^±_m` need not be free; the family period is th
 
 See [EPW](#epw), §4.1, Proposition 4.1.1, p. 28 (arXiv v1; printed page = PDF page).
 
-This uses §1.2; §1.1; §0.17; `ModularCurvesPartII`, §§13.1–13.6 and 14.13–14.15.
+This uses ModularCurves §5.1a; ModularCurvesPartII §§13.2, 13.4; §1.2; §1.1; §0.17; `ModularCurvesPartII`, §§13.1–13.6 and 14.13–14.15.
 
 ### 1.4 Family periods as trivialisations of an invertible module
 
@@ -2331,7 +2333,7 @@ This construction concerns ordinary elliptic modular families over `ℚ`. The un
 
 See [Ochiai](#ochiai), §1, pp. 114–116 (Hida's nearly ordinary Hecke algebra, condition (F) and the basic properties 1)–3) of the Hida deformation); [EPW](#epw), §2.3, Theorem 2.3.1, p. 10.
 
-This uses §0.17; §1.9; §1.1; §1.2; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module); `ModularCurvesPartII`, §17.2 (The Eichler–Shimura relation); `IntegralHeckeAndGaloisDeterminants`, §4.2 (finite-quotient witnesses and interpolation); `PadicMeasuresIwasawaAlgebras`, §§0.1 and 1 (measures and completed group algebras).
+This uses ModularCurves §5.1a; ModularCurvesPartII §§13.2, 13.4; §0.17; §1.9; §1.1; §1.2; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module); `ModularCurvesPartII`, §17.2 (The Eichler–Shimura relation); `IntegralHeckeAndGaloisDeterminants`, §4.2 (finite-quotient witnesses and interpolation); `PadicMeasuresIwasawaAlgebras`, §§0.1 and 1 (measures and completed group algebras).
 
 ### 4.2 The ordinary filtration of the big Galois representation at `p`
 
@@ -2355,7 +2357,7 @@ The modular-curve supplier provides the Jacobian and its ordinary special-fibre 
 
 See [Ochiai](#ochiai), §1, p. 116, basic properties 4)–5); [EPW](#epw), §2.3, Theorem 2.3.4(3), p. 13.
 
-This uses §4.1; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module).
+This uses ModularCurves §5.1a; ModularCurvesPartII §§13.2, 13.4; §4.1; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module).
 
 ### 4.3 Greenberg and Bloch–Kato Selmer groups of the nearly ordinary deformation
 

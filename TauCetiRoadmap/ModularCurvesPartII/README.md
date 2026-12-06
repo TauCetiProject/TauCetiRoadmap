@@ -34,9 +34,8 @@ The point projection retains Q, the cyclic projection retains `⟨Q⟩`, and the
 multiplicative projection inverts `⟨Q⟩→μ_N`, `R↦e_N(P,R)`, giving
 `α(e_N(P,Q))=Q`. Their right stabilizers are respectively `a=1,c=0`, `c=0`
 and `c=0,d=1`, defining `K₁^{pt}`, `K₀` and conventional `K₁`.
-ModularCurves Convention 5 uses these same actions and projections. Refactor
-the existing full-level action API to this convention before exporting these
-comparisons, updating its in-repository consumers together.
+ModularCurves Convention 5 fixes these actions and projections: §§3.2 and
+4.2 supply the frame action, and §§6.2 and 9.5 supply the point projection.
 
 
 **Point and multiplicative levels.** In compact-level notation use
@@ -50,7 +49,7 @@ corresponds to `K₁^{pt}(N)`, not conventional `K₁(N)`; the latter correspond
 ModularCurves §5.1a's `Y_μ(N)` after inverting `N`.
 Write X_μ(N) for the normal proper compactification X_H of §5.17 at H=K₁(N),
 restricted to ℤ[1/N] when using its multiplicative moduli interpretation. Its open
-is Y_μ(N). X₁(N) continues to mean the point-marked compactification. The discrete `Γ₁(N)⊂SL₂(ℤ)` is the
+is Y_μ(N). X₁(N) denotes the point-marked compactification. The discrete `Γ₁(N)⊂SL₂(ℤ)` is the
 common inverse image of the two finite subgroups, and its notation is unchanged.
 
 **Weil pairing.** The pairing is Tau Ceti's `e_N(S,T)=τ_S^*g_T/g_T` (Silverman III.8). On `ℂ/(ℤ+ℤτ)` with `τ∈ℍ`, `e_N(τ/N,1/N)=ζ_N=e^{2πi/N}` and `e_N(1/N,τ/N)=ζ_N⁻¹`. The open uniformization of a fixed-pairing curve is `Γ(N) \ ℍ → Y(N,ζ_N)`, `τ↦(ℂ/Λ_τ,(τ/N,1/N)ᵗ)`. Complex conjugation inverts pairing values.
@@ -1134,7 +1133,7 @@ The theorem is `openLevelUniformization`.
 - For `N≥3` the fixed-pairing curve is connected; the unrestricted full curve has `φ(N)` components.
 - Every local inverse preserves the analytic structure sheaf.
 - At `N=5`, classical left T sends `(2i/5,1/5)ᵗ` to `((2i+1)/5,1/5)ᵗ`;
-  right T gives `((2i−1)/5,1/5)ᵗ`. The two labels must not be conflated.
+  right T gives `((2i−1)/5,1/5)ᵗ`.
 - Retaining P instead of Q on F_τ gives the point v₁(−1/τ) through z↦z/τ.
   The frame (−τ/N,1/N)ᵗ=F_τ·diag(1,−1) has the same point and marking
   α_τ∘[−1]; its marked family sign is detected on odd Hodge powers.
@@ -1882,8 +1881,7 @@ For `H=K₁(N)` and `N≥4`, also identify `Y_H[1/N]` and its coarse space with
 ModularCurves §5.1a's `Y_μ(N)` by §3.9. Preserve the universal elliptic curve,
 multiplicative marking, base change and maps from full level. The point case in (c) is
 `H=K₁^{pt}(N)`. The direct `μ_N`-embedding interpretation here is over `ℤ[1/N]`;
-it makes no additional assertion identifying the integral normalization at primes
-dividing `N` with a naive `μ_N`-embedding moduli problem.
+at primes dividing N, the integral curve is the supplied normalization.
 
 H open; n with `Γ(n)⊂H`.
 
@@ -2118,8 +2116,7 @@ impose holomorphy at cusps. Prove agreement of this section-space identification
 §3.14's multiplicative uniformization and the Tate frame `dt/t=2πi dz`, including
 base change and the canonical `μ_N` marking on `Tate(q)` at infinity. The section
 contract and characteristic-zero analytic comparison are imported from ModularForms
-§§8.0 and 10D, not independently reconstructed here. This does not assert that the
-point-marked `Y₁(N)` has the same rational standard Tate marking.
+§§8.0 and 10D. The point-marked infinity presentation uses the chosen ζ_N.
 
 The line is on the moduli stack or on a fine locus with universal curve. For a coarse curve, descend only when its stabilizers act trivially on the relevant fibre; otherwise use the invariant section-space formulation of MF10C.
 
@@ -2460,8 +2457,6 @@ The public interface should expose:
 - `N=11,p=2` gives degree 3; `N=10,p=5` gives degree 5.
 - In characteristic p a leg can be inseparable on one component. Counting geometric points is not a degree computation.
 
-*Needs:* [§3.1](#31-integral-full-point-and-cyclic-level-structures); [§3.2](#32-proper-flat-integral-level-stacks); [§3.5](#35-fine-loci-and-bad-level-inertia); [§3.7](#37-power-isogenies-at-the-boundary); [§3.15](#315-compactified-level-maps-and-their-degrees); [§4.1](#41-formal-level-structures-at-cusps); [§5.2](#52-integral-coarse-modular-curves); [ModularCurves Layer 2B](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularCurves#2b-isogenies-and-quotients); `AlgebraicModuliForArithmeticGeometry §5.3/ArithmeticModuli.FiniteCorrespondence`; `AlgebraicModuliForArithmeticGeometry §5.3/ArithmeticModuli.FiniteCorrespondence.coarse_finite`.
-
 ([Conrad, generalized elliptic curves](https://math.stanford.edu/~conrad/papers/kmpaper.pdf), Theorem 4.4.3, pp.43–46; [Česnavičius, modular description](https://arxiv.org/pdf/1511.07475v2), Lemma 4.7.1, p.49; [Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Chapter 5 §5.2, pp.71–72.)
 
 **Multiplicative-level good-prime correspondence.** For p∤N, define the
@@ -2489,7 +2484,7 @@ The point correspondence thus has scaled target marking f_N∘α∘[p⁻¹].
 Section 13.2 constructs the induced Jacobian operators; §17.2 states their
 transport and Frobenius relations.
 
-*Additional inputs:* ModularCurves §§2.5, 5.1a; §§3.14, 5.17 here;
+*Needs:* [§3.1](#31-integral-full-point-and-cyclic-level-structures); [§3.2](#32-proper-flat-integral-level-stacks); [§3.5](#35-fine-loci-and-bad-level-inertia); [§3.7](#37-power-isogenies-at-the-boundary); [§3.15](#315-compactified-level-maps-and-their-degrees); [§4.1](#41-formal-level-structures-at-cusps); [§5.2](#52-integral-coarse-modular-curves); [ModularCurves Layer 2B](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularCurves#2b-isogenies-and-quotients); `AlgebraicModuliForArithmeticGeometry §5.3/ArithmeticModuli.FiniteCorrespondence`; `AlgebraicModuliForArithmeticGeometry §5.3/ArithmeticModuli.FiniteCorrespondence.coarse_finite`. ModularCurves §§2.5, 5.1a; §§3.14, 5.17 here;
 ModularForms §§8.0, 10D for Tate coefficient normalization.
 
 ### 9.2 Diamond operators
@@ -2561,7 +2556,7 @@ of the full frame. After adjoining ζ, prove w_ζ=v_ζ∘W_N, with the forward
 pairing identity of ModularCurves §5.1a and v_ζ(E,α)=(E,α(ζ)). Its action
 on differential lines is the specified quotient-isogeny pullback. Thus the
 root-dependent Fricke map and the rational point-to-multiplicative isomorphism
-are related without changing the standard full frame.
+are related using the standard full frame of §3.13.
 
 ### 9.4 Exact-divisor Atkin–Lehner operators
 
@@ -3506,8 +3501,8 @@ Through the finite-pair adapter of [§14.4a](#144a-the-modular-borelserre-pair-a
 The frame comparison uses the single standard column frame `(τ/N,1/N)ᵗ` of
 §§3.13–3.14, with classical left multiplication and matrix-labelled right adjugation throughout.
 Its level generators correspond to the homology basis `(τ,1)`; the positive period
-basis of §1.4 remains `(1,τ)`, with the pairing sign fixed in §1.5.
-A classical left γ has multiplier `(cτ+d)⁻¹`; an matrix-labelled right γ in SL₂ has multiplier
+basis of §1.4 is `(1,τ)`, with the pairing sign fixed in §1.5.
+A classical left γ has multiplier `(cτ+d)⁻¹`; a matrix-labelled right γ in SL₂ has multiplier
 `(a−cτ)⁻¹`. Forgetting to point, multiplicative or cyclic level has identity period
 and family map. On relative `H¹` take dual pullbacks and on `L_r` take their `Sym^r`.
 Use these coefficient maps directly in the support, level and Hecke diagrams.
@@ -4221,6 +4216,9 @@ Establish this as follows. On the ordinary dense locus, the good-prime isogeny c
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Theorem 5.16 and proof, pp. 74–79; [Anni–Siksek, Modular elliptic curves over real abelian fields and the generalized Fermat equation](https://msp.org/ant/2016/10-6/ant-v10-n6-p.pdf), equation (14), p.1163, for the X₀(11) model.)
 
 **Multiplicative model and arithmetic normalization.** For N≥5 and p∤N,
+define the lower Jacobian operators from §9.1’s correspondence by
+(T_p^μ)_*:=π₂*π₁^* on Pic⁰(X_μ(N)), with π₂* the norm map, and define
+⟨a⟩_(μ,*):=(I_a^μ)_* for I_a^μ(E,α)=(E,α∘[a]). After reduction,
 put J_(μ,p)=Pic⁰(X_μ(N)_Fp), let F_μ be its p-power Frobenius and V_μ
 its Verschiebung, and let D_μ=⟨p⟩_(μ,*) be the lower diamond. Prove
 
@@ -4561,12 +4559,18 @@ The finite-normal recognition criterion is imported from ModularCurves Layer 10,
 
 For a finite commutative `ℓ`-group `Δ` over a commutative local ring O with `ℓ` nonunit, Tau Ceti supplies `TauCeti.MonoidAlgebra.isLocalRing_of_isPGroup` and `isLocalHom_lift_one_of_isPGroup` in `TauCeti/Algebra/MonoidAlgebra/LocalRing.lean`. `TauCeti.MonoidAlgebra.augmentation` and `TauCeti.MonoidAlgebra.ker_augmentation_eq_span` in `TauCeti/Algebra/MonoidAlgebra/Exactness.lean` identify the maximal ideal as the inverse image of the maximal ideal of O, generated by it and `[δ]−1`. With `Δ` trivial this is O; for `Δ=C₂` and odd `ℓ` the trivial and sign factors prevent locality. Together with Mathlib `Module.free_of_flat_of_isLocalRing` this is the algebra input to the finite projective Taylor–Wiles module.
 
+### AdelicAlgebraicGroups
+
+Section 5.2 supplies the compact GL₂ levels, their reductions and the
+adelic/analytic component calculation used in §§3.8–3.9. In particular,
+K₁(N) is the last-row subgroup. Sections 3.8–3.9 here define the point
+subgroup K₁^pt(N) and identify both curve quotients in the specified ρ realization.
+
 ### AbelianSchemesAndArithmeticModuli
 
 - **A2**: Scheme representability of abelian algebraic spaces (A2.1, `raynaudRepresentability`), dual abelian schemes and the Poincaré bundle (A2.2) and polarizations (A2.5). Section 13.1 uses JacobianChallengePartII §§1.2–1.4's canonical relative Jacobian polarization and proves the norm/pullback transpose identity; the underlying line-bundle norm is SchemeAndStackFoundations §3.5.
 - **A3**: Polarized Weil pairings (A3.7).
 - **A4**: The integral `ℓ`-adic Tate module (A4.1): actual `ℓ`-power torsion, its inverse limit of rank 2g and its Weil pairing. In characteristic p the weight-two special-fibre calculation uses Frobenius and Verschiebung from MC7E and the connected–étale structure of A4 over a perfect field. The curve-Picard Kummer comparison `T_ℓPic⁰≅H¹_et(−,ℤ_ℓ(1))` is §13.5's `jacobianTateModule_kummer`.
-- **A5.2**: Riemann-form positivity and its elliptic specialization for the canonical genus-one datum in §3.8.
 - **A5**: Lattice uniformization of complex abelian varieties (A5.1, `AbelianLattice`), specialized to dimension one in §1.2; analytic families of complex tori and the algebraic comparison (A5.6), whose locally constant polarization type holds for one-dimensional families with their standard principal polarization; and the Siegel universal family (A5.8, `SiegelFamily`), whose genus-one case carries the marking of §3.13.
 - **A6**: Faithfulness on Tate modules (A6.2), Poincaré complete reducibility (A6.5), finite freeness of Hom (A6.7, `homFreeFinite`) and relative Hom with normal-base extension (A6.25, `relativeHom`). A6.5 enters the Tate-module comparisons of §16.3 and §16.5 and the oldform isogeny of §16.6; the abelian-subvariety quotient itself is CyclotomicClassGroupsAndStickelberger §4.3's.
 
@@ -4653,7 +4657,7 @@ For a finite commutative `ℓ`-group `Δ` over a commutative local ring O with `
   its universal elliptic curve, `μ_N` marking, differential line and arbitrary-base-change
   interface, and the quotient-isogeny comparison with point-marked `Y₁(N)`. Sections
   3.9 and 5.17 identify it with the open level-`K₁(N)` moduli here, preserving the
-  universal family; no second fine curve is constructed.
+  universal family.
 - **Layer 5B**: Ordinary full ordered-basis moduli `Y_full(N)` for `N≥3` over `ℤ[1/N]`, its determinant to `μ_N^{prim}`, and the fine fibres `Y(N,ζ)`. Connectedness is proved in Layers 4 and 6 here.
 - **Layer 5C**: The paired finite-module symplectic-frame twist `Y(ρ)/ℚ` for `N≥3`, with smooth finite-type quotient/descent and conditional geometric irreducibility. Its three comparison contracts are discharged in Layers 4 and 6 here.
 - **Layer 7B**: Use the existing Katz–Mazur ordinary local/deformation-ring and regularity statements at bad primes, with their stated hypotheses; this is the local algebra input to the cyclic-isogeny construction of §11.2.
@@ -4679,8 +4683,8 @@ For a finite commutative `ℓ`-group `Δ` over a commutative local ring O with `
   canonical Tate marking and differential `dt/t=2πi dz`. Sections 3.14 and 7.1 compare
   their imported geometric families and lines with these supplied interfaces. The
   Atkin–Lehner parameter change is imported with this complex comparison. The subgroup
-  dictionary is fixed by entry conditions in §3.8 and does not require a result from
-  ShimuraVarieties; its canonical-model comparison consumes this roadmap.
+  dictionary is fixed by entry conditions in §3.8. ShimuraVarieties consumes
+  §3.9’s moduli comparison in its canonical-model identification.
 
 - **Layer 10A**: Use the analytic congruence quotient and compactification, effective cusp widths, local finite stabilizer charts, branched maps and orbit/genus input.
 - **Layer 10B**: Use compact Riemann-surface integral homology, bilinear period relation/positivity, canonical cohomology and the genus computation; the genus formula is supplied there.
