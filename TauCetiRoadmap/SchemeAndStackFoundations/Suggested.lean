@@ -315,9 +315,9 @@ theorem projectiveHypersurface_eq_projectivePlaneCurve {R : Type u} [CommRing R]
     projectiveHypersurface hG = TauCeti.AlgebraicGeometry.projectivePlaneCurve hG :=
   rfl
 
-/-- The hypersurface ideal is the complete-intersection ideal of the single form `F` (`c = 1`), so
-`projectiveHypersurface hF` and its structure morphism to `Spec R` rewrite to those of
-`projectiveCompleteIntersection`. -/
+/-- The hypersurface ideal is the complete-intersection ideal of the single form `F` (`c = 1`).
+Along it the scheme `Proj (hypersurfaceIdeal hF).quotientGrading` and its structure morphism to
+`Spec R` rewrite to those of `projectiveCompleteIntersection`. -/
 theorem hypersurfaceIdeal_eq_completeIntersectionIdeal {R : Type u} [CommRing R]
     {n d : ℕ} {F : MvPolynomial (Fin (n + 1)) R} (hF : F.IsHomogeneous d) :
     hypersurfaceIdeal hF =
