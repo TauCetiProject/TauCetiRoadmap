@@ -1011,6 +1011,8 @@ Prove the following comparison contract.
    Prove that it intertwines right translation, lands in the `ψ_f`-Whittaker model of
    `σπ_alg`, and carries `W_alg°` to the normalized newvector of that conjugate model.
    The correction matrix belongs to `K₁(N)`, which proves preservation of value one;
+   under the geometric adjugate action it sends `(P,Q)` to `(P,t_σ⁻¹Q)` and fixes
+   the multiplicative marking, consistently with the rational Tate expansion;
    uniqueness of the Casselman line identifies the vector. On diagonal arguments it
    commutes with `diag(n_f,1)`, so right `K₁(N)`-invariance gives
    `T_σ W_alg°(diag(n_f,1)) = σ(W_alg°(diag(n_f,1)))`.
@@ -1032,9 +1034,10 @@ Prove the following comparison contract.
 
    This equality uses the specified complex comparison
    `α_τ(exp(2πi/N))=1/N` and `dt/t=2πi du` of ModularForms §§8.0 and 10D. When passing
-   from full level, use `(P,Q)=(1/N,−τ/N)` with pairing `exp(2πi/N)`: retaining `P`
-   and taking the inverse Weil-pairing character both give the stated standard marking
-   on the same `E_τ`. The point, multiplicative and cyclic forgetful maps preserve `τ`
+   from full level, use the column frame `(P,Q)ᵗ=(τ/N,1/N)ᵗ` with pairing
+   `exp(2πi/N)`. Classical matrices act by left multiplication, and adelic right
+   translation by `F·g=adj(g)F=det(g)g⁻¹F`. Retaining `Q` and inverting the character
+   `⟨Q⟩→μ_N`, `R↦e_N(P,R)`, both give the stated standard marking on the same `E_τ`. The point, multiplicative and cyclic forgetful maps preserve `τ`
    and `du`; no period-coordinate change or quotient-isogeny map is part of this
    newvector-to-q-expansion comparison. Prove
    compatibility with field extension and with every embedding `σ:E↪ℂ`: conjugating the
