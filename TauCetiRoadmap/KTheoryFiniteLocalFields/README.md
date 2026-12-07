@@ -144,7 +144,7 @@ Use C₂'s representation ring to distinguish compact augmentation kernel from d
 
 ### Dependencies
 
-The supplied represented KU, Bott periodicity, finite-group completion and finite-field comparison; EllipticCohomology E2.1–E2.2's height-one spectrum, stabilizer action and cooperations; BordismFormalGroups F6.1's Bousfield localization; general spectra, Milnor sequences, cohomology and classifying-space foundations. Sections 0.1–0.3 precede the finite-field refinements; §§0.4–0.5 are used only for §6.12's local homotopy type. Representation induction supplies the module calculations in §0.5; stable finite-cover transfers are constructed there; its two completion comparisons are targets there.
+The supplied represented KU, Bott periodicity, finite-group completion and finite-field comparison; EllipticCohomology Layer 2 items 1–2's height-one spectrum, stabilizer action and cooperations; BordismFormalGroups F6.1's Bousfield localization; general spectra, Milnor sequences, cohomology and classifying-space foundations. Sections 0.1–0.3 precede the finite-field refinements; §§0.4–0.5 are used only for §6.12's local homotopy type. Representation induction supplies the module calculations in §0.5; stable finite-cover transfers are constructed there; its two completion comparisons are targets there.
 
 ## Layer 1: finite fields over the supplied Brauer–Quillen comparison
 

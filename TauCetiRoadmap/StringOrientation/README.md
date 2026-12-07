@@ -395,7 +395,7 @@ equivalence to S1's finite-rank diagram.
 - `π₈τ_(≥8)ko=ℤ=π₈BString` and `π₄=0` on both sides.
 - Rationally, `H*(BString;ℚ)=ℚ[p₂,p₃,…]`: degree 4 is zero, degree 8 is spanned by p₂.
 
-*Needs:* S1.2, S1.4; EllipticCohomology E5; GeneralizedCohomology G3.8, G5.0, G5.3.
+*Needs:* S1.2, S1.4; EllipticCohomology Layer 5; GeneralizedCohomology G3.8, G5.0, G5.3.
 
 ### 2.2 Geometric String bordism (S2.2)
 
@@ -508,7 +508,7 @@ and export the sign conversion.
   and `π₉(S⁶)` are both ℤ/24; stating the stem on `S⁴` would be false.
 
 *Needs:* S1.4, S2.1, S2.2; IndexTheory I7; SpinGeometry G4.1; GeneralizedCohomology
-G2 item 5, G5.0, G5.6; EllipticCohomology E4.S and E5 (third stable stem).
+G2 item 5, G5.0, G5.6; EllipticCohomology E4.S and Layer 5 (third stable stem).
 
 ### Examples
 
@@ -1158,7 +1158,7 @@ Corollary 2, line 146).
   dimension 3), which the OP²-bundle ideal, concentrated in degrees ≥16, misses;
   so 6 must be inverted.
 
-*Needs:* S5.2–S5.4; S4.2; EllipticCohomology E5.
+*Needs:* S5.2–S5.4; S4.2; EllipticCohomology Layer 5.
 
 ### Examples
 
@@ -1241,7 +1241,7 @@ multiplication by d₂ on `π_*tmf_(2)` and by d₃ on `π_*tmf_(3)` is injectiv
   opposite convention `Ric=−g/4`.
 - Orders: `24=8·3`, `192·3=576=72·8`.
 
-*Needs:* S2.3, S6.1; EllipticCohomology E4, E5, E6; Tau Ceti
+*Needs:* S2.3, S6.1; EllipticCohomology Layers 4–6; Tau Ceti
 `CovariantDerivative.ricciTensor`.
 
 ### Examples
