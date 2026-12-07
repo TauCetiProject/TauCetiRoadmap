@@ -553,7 +553,7 @@ a times its Rayleigh quotient. For k≥3, if λ₁(a_k Δ⁺ + Scal) > 0 with
 positive eigenfunction φ, then by 0.4 the metric `φ^(4/(k−2)) g` has scalar curvature
 `λ₁ φ^(−4/(k−2)) > 0` (Lee–Parker, equation (1.1)).
 
-*Needs:* UnboundedOperators UO-D06; VariationalMethods V2.3, V5.1;
+*Needs:* UnboundedOperators UO-D06; VariationalMethods §2.3, §5.1;
 ComplexKahlerGeometry K5a; RiemannianGeometry R5c item 1; 0.4.
 
 **Checks.**
