@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.CategoryTheory.DG.QuasiEquivalence
 
 /-!
 # Localization of DG algebras and DG categories: target signatures
@@ -19,11 +20,18 @@ Stated here:
   morphisms as fractions with denominators in `S`. Once the torsion objects are known to form a
   triangulated subcategory, the three fraction statements follow from Tau Ceti's approximation
   lemmas for Verdier localizations; they are stated because together they are the fraction
-  theorem.
+  theorem;
+* truncation formality (README §6.7), without the action of the grading group `Γ`: a DG category
+  over a commutative ring, with integers `ω X` on its objects such that the cohomology of each Hom
+  complex `Hom(X, Y)` vanishes outside degree `ω X - ω Y`, is joined by a zigzag of two
+  quasi-equivalences to a DG category whose Hom complexes are concentrated in the corresponding
+  single degrees.
 
 The graded version of the central localization (central elements of nonzero cohomological or
 internal degree, README §§5.1, 5.4) is stated in the README only: Mathlib's `CatCenter` is the
-ungraded centre, and no graded centre of a shifted category exists at the pins.
+ungraded centre, and no graded centre of a shifted category exists at the pins. The
+`Γ`-equivariance of the formality zigzag of README §6.7 is stated in the README only: the pins
+have no group actions on DG categories.
 
 Headlines not statable at the pins, and the carrier each lacks:
 
@@ -40,13 +48,14 @@ Headlines not statable at the pins, and the carrier each lacks:
 * derived ends, transformation complexes and their Morita invariance, and the rigidity of
   transformation complexes and quasi-functors out of a category with Hom cohomology in one
   δ-degree (README §§6.5, 6.6, 6.8): no derived category of bimodules over a DG category, and no
-  `Hqe` or quasi-functors. The truncation formality of README §6.7 is statable over Tau Ceti's DG
-  categories, but this file imports only Mathlib, which has no DG categories.
+  `Hqe` or quasi-functors.
 -/
 
 namespace TauCetiRoadmap.LocalizationOfDGCategories
 
 open CategoryTheory Limits Pretriangulated OreLocalization
+
+/-! ## Layer 0: graded Ore localization and graded centres -/
 
 section GradedOre
 
@@ -81,6 +90,8 @@ theorem isInternal_oreLocalizationGrading [GradedRing 𝒜] (S : Submonoid A) [O
   sorry
 
 end GradedOre
+
+/-! ## Layer 5: localization at central Hom-cohomology denominators -/
 
 section CentralLocalization
 
@@ -151,5 +162,33 @@ theorem isIso_map_app
   sorry
 
 end CentralLocalization
+
+/-! ## Layer 6: bar constructions, derived coends and ends, base change, formality and rigidity -/
+
+section Formality
+
+open TauCeti
+
+universe v u
+
+/-- **Truncation formality** (README §6.7, without the action of `Γ`). Let `C` be a DG category
+over a commutative ring `R`, with integers `ω X` on its objects, such that the cohomology of every
+Hom complex `Hom(X, Y)` vanishes outside degree `ω X - ω Y` (its cohomology is concentrated in
+δ-degree `0`). Then `C` is formal: a zigzag `C ← T → D` of quasi-equivalences joins it to a DG
+category `D` with integers `ωD` on its objects, agreeing with `ω` along the zigzag, whose Hom
+complexes vanish outside degree `ωD X - ωD Y` and so have zero differential. No flatness over `R`
+is assumed. In the README's proof `T` is the truncation `τ^{δ≤0} C`, `D` is `H^{δ=0} C` and both
+functors are the identity on objects. -/
+theorem exists_quasiEquivalence_zigzag_of_isZero_homology {R : Type v} [CommRing R]
+    {C : Type u} [DGCategory R C] (ω : C → ℤ)
+    (h : ∀ (X Y : C) (n : ℤ), n ≠ ω X - ω Y → IsZero ((dgHomComplex R X Y).homology n)) :
+    ∃ (T : Type u) (_ : DGCategory R T) (D : Type u) (_ : DGCategory R D)
+      (F : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) T C)
+      (G : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) T D) (ωD : D → ℤ),
+      F.IsQuasiEquivalence ∧ G.IsQuasiEquivalence ∧ (∀ X : T, ωD (G.obj X) = ω (F.obj X)) ∧
+        ∀ (X Y : D) (n : ℤ), n ≠ ωD X - ωD Y → IsZero ((dgHomComplex R X Y).X n) :=
+  sorry
+
+end Formality
 
 end TauCetiRoadmap.LocalizationOfDGCategories

@@ -43,18 +43,20 @@ subcategory, on the objects of `C`, of the Drinfeld quotient of the pretriangula
 the cones of `S`; the homotopy category of its pretriangulated envelope is the Verdier quotient by
 those cones, and its derived category is that of the `S`-local `C`-modules.
 
-The fourth is formality and rigidity for a chosen grading. Let `C` be a DG category graded by an
-abelian group `Γ`, with a weight `w : Γ → ℤ` defining the degree `δ = n + w(γ)` of a morphism of
-cohomological degree `n` and internal degree `γ`; for a bigraded category with homological degree
-`h` and quantum degree `q` this is the diagonal grading `δ = h + q`. If the Hom cohomology of `C` is
-concentrated in δ-degree `0`, then over every commutative ring `C` is formal: truncation gives a
-zigzag of quasi-equivalences between `C` and its cohomology category. If in addition the
-cohomology is projective over `k`, the transformation complexes, computed as product-totalized
-derived ends, between functors out of `C` into Homs without negative δ-cohomology have no
-negative δ-cohomology and have the natural transformations of cohomology functors in δ-degree
-`0`; so such functors and transformations, in one or several variables, are determined by their
-cohomology up to contractible choice. Transformation complexes are invariant under Morita
-equivalence, so they are computed on generators.
+The fourth is formality and rigidity for a chosen grading. Let `C` be a DG category on which an
+abelian group `Γ` acts, with a weight: a homomorphism `w : Γ → ℤ` and integers `ω(X)` on the
+objects with `ω(X⟨γ⟩) = ω(X) + w(γ)`, defining the degree `δ = n + ω(Y) − ω(X)` of a morphism
+`X → Y` of cohomological degree `n`. For a bigraded category with homological degree `h`, quantum
+degree `q` and `ω` the quantum shift of the objects, this is the diagonal grading `δ = h + q`. If
+the Hom cohomology of `C` is concentrated in δ-degree `0`, then over every commutative ring `C` is
+formal: truncation gives a zigzag of quasi-equivalences between `C` and its cohomology category.
+If in addition the cohomology is projective over `k`, the transformation complexes, computed as
+product-totalized derived ends, between functors out of `C` into Homs without negative
+δ-cohomology have no negative δ-cohomology and have the natural transformations of cohomology
+functors in δ-degree `0`; so such functors and transformations, in one or several variables, are
+determined by their cohomology up to contractible choice. Transformation complexes, formed over
+the derived enveloping category `C ⊗^L Cᵒᵖ`, are invariant under Morita equivalence, so they are
+computed on generators.
 
 [DGAInfinity](../DGAInfinity/README.md) supplies the DG algebras, categories and modules, derived
 module categories and derived tensor products, pretriangulated envelopes, perfect modules,
@@ -121,14 +123,20 @@ close the specification.
    whose signs use a total degree is translated once, through a named regrading. A central
    element of bidegree `(n, γ)` is a family `s_X ∈ H^{n,γ}(X, X)` with `s_{X⟨δ⟩} = s_X⟨δ⟩` and
    `s_Y ∘ f = (−1)^{n|f|} f⟨γ⟩ ∘ s_X` for `f` of cohomological degree `|f|`. A **weight** is a
-   homomorphism `w : Γ → ℤ`; the **δ-degree** of a morphism of cohomological degree `n` in
-   `Hom(X, Y⟨γ⟩)` is `n + w(γ)`. It is used only in §§6.7–6.8, only to state vanishing and
+   homomorphism `w : Γ → ℤ` together with integers `ω(X)` on the objects with
+   `ω(X⟨γ⟩) = ω(X) + w(γ)`; such `ω` exist exactly when `w` vanishes on the stabilizer of every
+   object, and are then fixed by arbitrary values on one object of each orbit. The **δ-degree** of
+   a morphism `X → Z` of cohomological degree `n` is `n + ω(Z) − ω(X)`, which is `n + w(γ)` in
+   `Hom(X, Y⟨γ⟩)` when `ω(Y) = ω(X)`. It is used only in §§6.7–6.8, only to state vanishing and
    truncation, and never in signs.
 8. **Homotopical flatness.** A complex `P` of `k`-modules is homotopically flat when `P ⊗_k E` is
    acyclic for every acyclic `E`; a DG category is homotopically flat when all its Hom complexes
    are (Drinfeld, 3.3). Over a field every complex is homotopically flat. Statements that compute
    Hom complexes by explicit tensor formulas carry this hypothesis or pass to a homotopically flat
-   replacement (§1.3); statements about derived categories do not need it.
+   replacement (§1.3); statements about derived categories of modules do not need it. Derived
+   categories of bimodules over the strict `Cᵒᵖ ⊗ C` are not invariant under quasi-equivalence
+   without it (§6.6, Checks), so quasi-functors (§1.4) are formed over `C ⊗^L Dᵒᵖ` and derived
+   ends (§6.5) over `C ⊗^L Cᵒᵖ`, that is, after a homotopically flat replacement.
 9. **Homotopy categories of DG algebras and DG categories.** `Ho(dgAlg)` is the localization of
    the category of unital DG `k`-algebras at the quasi-isomorphisms, `Hqe` that of the category of
    small DG categories and DG functors at the quasi-equivalences
@@ -839,14 +847,18 @@ End^Π(C, M) = ∏_{s ≥ 0} ∏_{a_0, …, a_s} Hom_k(sC(a_{s−1}, a_s) ⊗ �
 the **product** totalization, with the Hochschild differential (the internal differentials, the
 actions of `C` on `M` at the two ends and composition of adjacent arguments), its signs fixed by
 the suspension of DGAInfinity Convention 8, together with the inclusion of the strict end
-`∫_a M(a, a)` (families `m_a ∈ M(a, a)` with `f m_a = ± m_b f`) as the cocycles of the column
-`s = 0` killed by the first Hochschild differential. Prove that `End^Π(C, M)` is the complex of
-bimodule maps `Hom_{C-C}(B(C, C, C), M)` out of the bar resolution of §6.1, so that, when the Hom
-complexes of `C` are cofibrant over `k` (for instance after the replacement of §1.3, or over a
-field), it computes `RHom(C, M)` in DGAInfinity's derived category of `C`-bimodules (§5.1 there),
-the **derived end** `∫^R_a M(a, a)`; and the duality with §6.1:
-for a right `C`-module `M` and a left `C`-module `N`, `Hom_k(B(M, C, N), E)` is `End^Π` of the
-`C`-bimodule `(a, b) ↦ Hom_k(M(b) ⊗ N(a), E)`, so that derived ends of `Hom_k(−, E)` are the duals of derived
+`∫_a M(a, a)` (families `m_a ∈ M(a, a)` with `f m_a = ± m_b f`) as the subcomplex of the column
+`s = 0` on which the component of the differential into the column `s = 1` vanishes. Prove that
+`End^Π(C, M)` is the complex of bimodule maps `Hom_{C-C}(B(C, C, C), M)` out of the bar
+resolution of §6.1, so that, when the Hom complexes of `C` are cofibrant over `k` (for instance
+over a field), it computes `RHom(C, M)` in DGAInfinity's derived category of `C`-bimodules (§5.1
+there). For an arbitrary `C`, the **derived end** `∫^R_a M(a, a)` is this `RHom` formed over
+`C ⊗^L Cᵒᵖ` (Convention 8): `RHom(C̃, M)` for a cofibrant replacement `C̃ → C` that is the
+identity on objects (§1.3), whose Hom complexes are cofibrant, with `M` restricted to `C̃`,
+modelled by `End^Π(C̃, M)`. Prove that it is independent of the replacement and is `RHom(C, M)`
+when `C` is homotopically flat; and prove the duality with §6.1: for a right `C`-module `M` and a
+left `C`-module `N`, `Hom_k(B(M, C, N), E)` is `End^Π` of the `C`-bimodule
+`(a, b) ↦ Hom_k(M(b) ⊗ N(a), E)`, so that derived ends of `Hom_k(−, E)` are the duals of derived
 coends. For `M = C` this is DGAInfinity §8.1's full Hochschild cochain complex in classical
 indexing.
 
@@ -878,9 +890,12 @@ functors, and all of `T(C, C′)` when `C` is cofibrant (§1.3). For a `Γ`-grad
 Let `F : C → D` be a quasi-fully faithful DG functor that is a derived Morita equivalence
 (DGAInfinity §6.3): for instance the inclusion
 of a set of objects whose closure under shifts, cones and retracts is `D`, such as `C` inside its
-pretriangulated envelope or its perfect hull (DGAInfinity §§5.4–5.5). Prove that restriction along
-`F ⊗ Fᵒᵖ` is an equivalence of derived categories of bimodules carrying the diagonal `D` to `C`,
-and hence that for every `D`-bimodule `M` restriction
+pretriangulated envelope or its perfect hull (DGAInfinity §§5.4–5.5). Prove that, for `C` and `D`
+homotopically flat, restriction along `F ⊗ Fᵒᵖ` is an equivalence of derived categories of
+bimodules carrying the diagonal `D` to `C`; for arbitrary `C` and `D` this applies to a lift of `F`
+to cofibrant replacements that are the identity on objects (§1.3), again quasi-fully faithful and a
+derived Morita equivalence. Hence, over every commutative ring `k`, for every `D`-bimodule `M` the
+restriction of derived ends (§6.5)
 
 ```text
 ∫^R_D M → ∫^R_C M(F−, F−)
@@ -894,7 +909,7 @@ quasi-fully faithful. The case `M = D` is DGAInfinity §8.1's Morita invariance 
 Hochschild cochain complex (Keller, *Derived invariance of higher structures on the Hochschild
 complex*; Toën, Section 8.1), which is cited and not reproved; the general coefficient is proved
 here by the same argument.
-*Needs:* §6.5; DGAInfinity §§5.1, 5.4–5.5, 6.3, 8.1.
+*Needs:* §§1.3, 6.5; DGAInfinity §§5.1, 5.4–5.5, 6.3, 8.1.
 
 **Checks.**
 - The inclusion of the one-object category of `k` into the `k`-linear category with objects `k`
@@ -905,40 +920,56 @@ here by the same argument.
   direction (the unital map `k → M₂(k)` is not full); the
   theorem is stated for restriction along a DG functor, and passes to such bimodules through the
   two-object category, into which both include.
+- *Flatness of the enveloping category.* Over `k = ℤ`, a cofibrant DG algebra `A` with a
+  quasi-isomorphism `A → ℤ/2` gives a quasi-equivalence of one-object categories; take
+  `M = ℤ/2`. Over the strict `(ℤ/2)ᵒᵖ ⊗ ℤ/2 = ℤ/2`, `RHom(ℤ/2, ℤ/2)` is `ℤ/2` in degree `0`,
+  while over `Aᵒᵖ ⊗ A`, which computes `ℤ/2 ⊗^L ℤ/2` with cohomology `𝔽₂[e]/(e²)`, `|e| = −1`,
+  `RHom(A, ℤ/2)` has cohomology `𝔽₂[u]`, `|u| = 2`. So `RHom` over the strict enveloping category
+  of a category that is not homotopically flat is not invariant; the derived end of §6.5 is
+  `𝔽₂[u]` on both sides.
 
 ### 6.7 Formality of categories with cohomology in a single degree
 
-Fix a `Γ`-graded DG category `C` and a weight `w : Γ → ℤ` (Convention 7): the **δ-degree** of a
-morphism of cohomological degree `n` in `Hom(X, Y⟨γ⟩)` is `δ = n + w(γ)`. The differential raises
-`δ` by one and composition adds it; for a bigraded category with homological degree `h` and
-internal degree `q` this is the diagonal grading `δ = h + q`, and for `Γ = 0` it is the
-cohomological degree. Write `H^{δ=m} C` for the `Γ`-graded `k`-linear category with
-`H^{δ=m}(X, Y⟨γ⟩) = H^{m − w(γ)} Hom(X, Y⟨γ⟩)`.
+Fix a `Γ`-graded DG category `C` with a weight `(w, ω)` (Convention 7): the **δ-degree** of a
+morphism `X → Z` of cohomological degree `n` is `δ = n + ω(Z) − ω(X)`. The differential raises
+`δ` by one, composition adds it and the action of `Γ` preserves it; for a bigraded category with
+homological degree `h`, internal degree `q` and `ω` the internal shift of the objects this is the
+diagonal grading `δ = h + q`, and for `Γ = 0` and `ω = 0` it is the cohomological degree. Write
+`H^{δ=m}(X, Z) = H^{m + ω(X) − ω(Z)} Hom(X, Z)`, and `H^{δ=0} C` for the category with the objects
+of `C`, the Homs `H^{δ=0}(X, Z)` and the induced action of `Γ`.
 
 Prove, over every commutative ring `k` and with no flatness hypothesis: if the Hom cohomology of
-`C` is concentrated in δ-degree `0`, that is `H^n Hom(X, Y⟨γ⟩) = 0` whenever `n + w(γ) ≠ 0`,
+`C` is concentrated in δ-degree `0`, that is `H^n Hom(X, Z) = 0` whenever `n ≠ ω(X) − ω(Z)`,
 then `C` is **formal**: the zigzag of `Γ`-equivariant DG functors, the identity on objects,
 
 ```text
 C ← τ^{δ≤0} C → H^{δ=0} C
 ```
 
-consists of quasi-equivalences, where `τ^{δ≤0} C(X, Y⟨γ⟩)` is the part of δ-degree `< 0` plus the
-δ-degree-`0` cocycles (the standard truncation of each Hom complex at the degree `−w(γ)`), a DG
+consists of quasi-equivalences, where `τ^{δ≤0} C(X, Z)` is the part of δ-degree `< 0` plus the
+δ-degree-`0` cocycles (the standard truncation of `Hom(X, Z)` at the degree `ω(X) − ω(Z)`), a DG
 subcategory because composition adds δ-degrees and the product of a cocycle with a cocycle is a
 cocycle, and the second functor kills δ-degree `< 0` and the δ-degree-`0` coboundaries, a DG ideal
 because `d(x) z = d(x z)` for a cocycle `z` of δ-degree `0`. The target `H^{δ=0} C` has zero
-differential, so it is a `Γ`-graded `k`-linear category regarded as a DG category; for `Γ = 0` it is
-`H⁰(C)` with Homs in degree zero. More generally, if the Hom cohomology of `C` vanishes in
-δ-degrees `< 0`, the same truncation gives a quasi-equivalence `τ^{δ≤0} C → H^{δ=0} C` and a DG
-functor `τ^{δ≤0} C → C`, the identity on objects, inducing the inclusion of the δ-degree-`0` part on
-cohomology. For one-object categories this is the statement that a DG algebra with cohomology
-concentrated in degree `0` is quasi-isomorphic, through `τ^{≤0} A`, to `H⁰(A)`; over a field it is
-also DGAInfinity's formality (`TauCeti.AInfinityAlgebra.IsFormal`, §3.1), because a minimal `A∞`
-algebra concentrated in degree `0` has `m_n = 0` for `n ≠ 2` (DGAInfinity §3.5, Checks), and that
-route is cited and not repeated; the truncation zigzag is the form needed over a general `k`, for
-categories and for the δ-grading.
-*Needs:* Convention 7; DGAInfinity §§1.2, 3.1, 3.5; Tau Ceti `TauCeti.DGFullSubcategory`,
+differential, its Hom from `X` to `Z` sitting in the single cohomological degree `ω(X) − ω(Z)`; for
+`Γ = 0` and `ω = 0` it is `H⁰(C)` with Homs in degree zero. More generally, if the Hom
+cohomology of `C` vanishes in δ-degrees `< 0`, the same truncation gives a quasi-equivalence
+`τ^{δ≤0} C → H^{δ=0} C` and a DG functor `τ^{δ≤0} C → C`, the identity on objects, inducing the
+inclusion of the δ-degree-`0` part on cohomology. For one-object categories this is the statement
+that a DG algebra with cohomology concentrated in degree `0` is quasi-isomorphic, through
+`τ^{≤0} A`, to `H⁰(A)`; over a field it is also DGAInfinity's formality
+(`TauCeti.AInfinityAlgebra.IsFormal`, §3.1), because a minimal `A∞` algebra concentrated in
+degree `0` has `m_n = 0` for `n ≠ 2` (DGAInfinity §3.5, Checks), and that route is cited and not
+repeated; the truncation zigzag is the form needed over a general `k`, for categories and for the
+δ-grading. [Suggested.lean](Suggested.lean) states the theorem without the action of `Γ`, which
+its hypothesis does not involve, as
+`TauCetiRoadmap.LocalizationOfDGCategories.exists_quasiEquivalence_zigzag_of_isZero_homology`: a
+zigzag of two quasi-equivalences joins `C` to a DG category with integers on its objects, agreeing
+with `ω` along the zigzag, whose Hom complexes vanish outside the degrees these integers
+prescribe; the `Γ`-equivariance of the zigzag and its being the identity on objects are stated in
+the README only, the pins having no group actions on DG categories.
+*Needs:* Convention 7; DGAInfinity §§1.2, 3.1, 3.5; Tau Ceti `TauCeti.DGCategory`,
+`TauCeti.dgHomComplex`, `TauCeti.DGFullSubcategory`,
 `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`.
 
 **Checks.**
@@ -946,27 +977,37 @@ categories and for the δ-grading.
   cohomology `ℤ/2` in degree `0` only, and the zigzag is the single quasi-isomorphism
   `ℤ[ε]/(ε²) → ℤ/2`. Its cohomology is not projective over `ℤ`, so no contraction onto cohomology
   and no minimal model in DGAInfinity's sense is available, while the truncation argument applies.
-- *The δ-grading is needed.* The `ℤ`-graded category of §5.4's Check, with `t` of bidegree `(−2, 2)`
-  and `w = id`, has `H^{n,γ} ≠ 0` only for `n = −γ`, so its cohomology is concentrated in
-  δ-degree `0` while its cohomological degrees `−2j` are unbounded below. Every Γ-graded DG
-  category with this cohomology is formal by the theorem, though no statement about cohomology
-  concentrated in one cohomological degree applies.
+- *The δ-grading is needed.* The `ℤ`-graded category of §5.4's Check, with `t` of bidegree
+  `(−2, 2)`, `w = id` and `ω(X⟨a⟩) = a`, has `Hom(X⟨a⟩, X⟨b⟩) = k·tʲ` in cohomological degree
+  `a − b = −2j` when `b − a = 2j ≥ 0`, and zero otherwise, so its cohomology is concentrated in
+  δ-degree `0` while its cohomological degrees `−2j` are unbounded below. Every `ℤ`-graded DG
+  category with this cohomology and weight is formal by the theorem, though no statement about
+  cohomology concentrated in one cohomological degree applies.
+- *The weight lives on objects.* In the same category, a degree read off a morphism and `γ` alone,
+  `n + w(γ)` for a morphism in `Hom(X, Y⟨γ⟩)`, is not well defined: `id_X` lies in
+  `Hom(X, (X⟨−1⟩)⟨1⟩)` and would get degree `1`, `t ∈ Hom(X, X⟨2⟩) = Hom(X, (X⟨1⟩)⟨1⟩)` degree
+  `−1`. Asking all Hom cohomology to sit in that degree `0` would demand `H⁰ End(X) = 0`, false
+  here; in any category with a weight `w ≠ 0` it would make every object zero in `H⁰(C)`.
 - *Concentration is needed.* The Heisenberg algebra `Λ(a, b, c)`, `dc = ab`, has cohomology in
   several degrees and a nonvanishing triple Massey product (DGAInfinity Layer 8, Examples), so it is
   not formal.
 
 ### 6.8 Rigidity of transformation complexes and of functors
 
-Keep the weight `w` of §6.7, and let `C` be a `Γ`-graded DG category whose Hom cohomology is
-concentrated in δ-degree `0` and whose cohomology modules `H^{δ=0}(X, Y⟨γ⟩)` are projective over
-`k` (automatic over a field). Prove the **rigidity lemma**: for every `Γ`-graded `C`-bimodule `M`
-with `H^n M(a, b⟨γ⟩) = 0` whenever `n + w(γ) < 0`, the derived end `∫^R M` of §6.5 has no
-cohomology in negative δ-degree, and its δ-degree-`0` cohomology is the group of families
-`(m_a ∈ H^{δ=0} M(a, a⟨γ⟩))_a` natural with respect to `H^{δ=0} C`. Route: by §§6.6–6.7 (the
-functors of the formality zigzag are quasi-equivalences, so restriction along them preserves
-derived ends) replace `C` by the `k`-linear `H^{δ=0} C`, whose Homs are projective and each
-concentrated in one degree, hence cofibrant, so that `End^Π` computes the derived end. Filter `End^Π` by the number `s` of
-arguments: the filtration is complete because the totalization is a product; the column `s` takes
+Keep the weight `(w, ω)` of §6.7, and let `C` be a `Γ`-graded DG category whose Hom cohomology is
+concentrated in δ-degree `0` and whose cohomology modules `H^{δ=0}(X, Z)` are projective over `k`
+(automatic over a field). For a `Γ`-graded `C`-bimodule `M`, an element of `M(a, b)` of
+cohomological degree `n` has δ-degree `n + ω(b) − ω(a)`, and `H^{δ=0} M(a, b)` is
+`H^{ω(a) − ω(b)} M(a, b)`; an element of cohomological degree `n` of the derived end of
+`M⟨γ⟩ = M(−, −⟨γ⟩)`, whose cochains of arity zero are families `m_a ∈ M(a, a⟨γ⟩)`, has δ-degree
+`n + w(γ)`. Prove the **rigidity lemma**: for every `Γ`-graded `C`-bimodule `M` with
+`H^n M(a, b) = 0` whenever `n < ω(a) − ω(b)`, the derived ends `∫^R M⟨γ⟩` of §6.5, `γ ∈ Γ`, have no
+cohomology in negative δ-degree, and the δ-degree-`0` cohomology of `∫^R M⟨γ⟩` is the group of
+families `(m_a ∈ H^{δ=0} M(a, a⟨γ⟩))_a` natural with respect to `H^{δ=0} C`. Route: by §§6.6–6.7
+(the functors of the formality zigzag are quasi-equivalences, so restriction along them preserves
+derived ends) replace `C` by `H^{δ=0} C`, whose Homs are projective and each concentrated in one
+degree, hence cofibrant, so that `End^Π` computes the derived end. Filter `End^Π` by the number `s`
+of arguments: the filtration is complete because the totalization is a product; the column `s` takes
 `s` arguments of δ-degree `−1` (after suspension), so in δ-degree `n` it meets `M` only in
 δ-degree `n − s`, and its cohomology, `Hom` out of projectives into `H(M)`, vanishes in δ-degrees
 `n < s`. So nothing contributes in negative δ-degree, and in δ-degree `0` only the column `s = 0`
@@ -977,15 +1018,18 @@ claimed to.
 Deduce, for `C` as above and a `Γ`-graded DG category `C′`:
 
 1. *Transformations.* For `Γ`-equivariant DG functors `U, V : C → C′` with
-   `H^n C′(U a, V b⟨γ⟩) = 0` whenever `n + w(γ) < 0`, `Nat^R(U, V)` has no negative δ-cohomology
-   and `H^{δ=0} Nat^R(U, V)` is the group of natural transformations `H^{δ=0} U → H^{δ=0} V` of
-   functors `H^{δ=0} C → H^{δ=0} C′`, degree by degree in `Γ`. So every such natural
-   transformation lifts to a closed δ-degree-`0` element of `Nat^R(U, V)`, any two lifts differ by
-   a coboundary, and the lifts of a fixed transformation form, under the Dold–Kan correspondence
-   applied to `τ^{δ≤0} Nat^R(U, V)`, a contractible space.
-2. *Functors.* Let `C′_{≥0} ⊆ C′` be a full DG subcategory with `H^n C′_{≥0}(x, y⟨γ⟩) = 0` whenever
-   `n + w(γ) < 0`. Then `H^{δ=0}` gives a bijection from isomorphism classes of `Γ`-equivariant
-   quasi-functors `C → C′_{≥0}` to isomorphism classes of `Γ`-graded `k`-linear functors
+   `H^n C′(U a, V b) = 0` whenever `n < ω(a) − ω(b)`, the complexes `Nat^R(U, V⟨γ⟩)`, the derived
+   ends of `M⟨γ⟩` for `M(a, b) = C′(U a, V b)`, have no negative δ-cohomology, and
+   `H^{δ=0} Nat^R(U, V⟨γ⟩)` is the group of natural transformations, of cohomological degree
+   `−w(γ)`, from `H^* U` to `H^* V⟨γ⟩` restricted to `H^{δ=0} C`. So every such natural
+   transformation lifts to a closed δ-degree-`0` element of `Nat^R(U, V⟨γ⟩)`, any two lifts differ
+   by a coboundary, and the lifts of a fixed transformation form, under the Dold–Kan
+   correspondence applied to `τ^{δ≤0} Nat^R(U, V⟨γ⟩)`, a contractible space.
+2. *Functors.* Let `C′_{≥0} ⊆ C′` be a full DG subcategory stable under `Γ`, with a weight `ω′` for
+   the same `w` such that `H^n C′_{≥0}(x, y) = 0` whenever `n < ω′(x) − ω′(y)`. Then `H^{δ=0}`
+   gives a bijection from isomorphism classes of `Γ`-equivariant quasi-functors `C → C′_{≥0}` that
+   preserve weights (sending every `a` to an object isomorphic in `H⁰(C′_{≥0})` to one of weight
+   `ω(a)`) to isomorphism classes of weight-preserving `Γ`-equivariant graded `k`-linear functors
    `H^{δ=0} C → H^{δ=0} C′_{≥0}`; the DG category of such quasi-functors (§6.5) has no negative
    δ-cohomology, and its δ-degree-`0` cohomology category is equivalent to the category of those
    functors and their natural transformations. Existence: compose
@@ -994,15 +1038,19 @@ Deduce, for `C` as above and a `Γ`-graded DG category `C′`:
    uniqueness: by item 1 an isomorphism on `H^{δ=0}` lifts to a closed transformation that is an
    objectwise isomorphism in `H⁰(C′)`, hence an isomorphism of quasi-functors.
 3. *Several variables.* For two such categories, the derived tensor product `C₁ ⊗^L C₂` (§1.3,
-   `Γ₁ × Γ₂`-graded with the weight `w₁ + w₂`) is quasi-equivalent by §6.7 to
+   `Γ₁ × Γ₂`-graded with the weight `w₁ + w₂` and `ω(X₁, X₂) = ω₁(X₁) + ω₂(X₂)`) is
+   quasi-equivalent by §6.7 to
    `H^{δ=0} C₁ ⊗ H^{δ=0} C₂` (Tau Ceti's `TauCeti.tensorEnrichedCategory`), which has zero
    differential, projective Homs and δ-degree `0` only, so it is again such a category, and items
    1 and 2 apply to multifunctors and to transformations between them. In particular data on
    `H^{δ=0}` made of functors in several variables, natural transformations between their
-   composites and identities among those transformations (for instance a monoidal or braided
-   structure on `H^{δ=0} C′_{≥0}`) lift to quasi-functors and closed transformations, the
-   identities holding up to coboundaries, and the lift with all its higher homotopies is unique up
-   to contractible choice.
+   composites and identities among those transformations lift to quasi-functors and closed
+   transformations, the identities holding up to coboundaries, and the lift with all its higher
+   homotopies is unique up to contractible choice. For instance a monoidal or braided structure on
+   `H^{δ=0} C`, for `C` as above, with a product that adds weights and is equivariant along the
+   addition `Γ × Γ → Γ`, lifts to `C`. The structure must live on a category of this kind, not
+   merely on a target as in item 2, because its constraints compare composites of functors out of
+   `C ⊗^L C ⊗^L C`.
 
 *Needs:* §§6.5–6.7; Convention 7; DGAInfinity §§1.2, 1.3; Tau Ceti
 `TauCeti.tensorEnrichedCategory`.
@@ -1012,9 +1060,9 @@ Deduce, for `C` as above and a `Γ`-graded DG category `C′`:
   (cohomology in degree `−1`), `∫^R M = k⟦1⟧` has cohomology in degree `−1`: transformations of
   negative degree exist as soon as the target has negative cohomology.
 - *Only the δ-grading is rigid in the bigraded example.* For the category of §6.7's second Check
-  and `M = C`, the cohomological degree of `Nat^R(id, id⟨γ⟩)` is unbounded below (it contains
-  `tʲ` in degree `−2j`), while its δ-degrees are `≥ 0`; rigidity in the cohomological grading
-  fails and holds in the δ-grading.
+  and `M = C`, the cohomological degrees of the complexes `Nat^R(id, id⟨γ⟩)` are unbounded below
+  (`Nat^R(id, id⟨2j⟩)` contains `tʲ` in degree `−2j`, of δ-degree `0`), while their cohomology sits
+  in δ-degrees `≥ 0`; rigidity in the cohomological grading fails and holds in the δ-grading.
 - *Item 2 needs `C′_{≥0}`.* For `C = k` and `C′` the one-object category of `k[u]`, `|u| = −2`, zero
   differential, the quasi-functors `k → C′` are the objects of `H⁰(C′)`, but the endomorphisms of
   the unique one in `H^*` contain `u` in degree `−2`, so `Fun^R(k, C′)` has negative cohomology and
@@ -1040,7 +1088,8 @@ Deduce, for `C` as above and a `Γ`-graded DG category `C′`:
    the cone and the Verdier quotient of `Dᵇ(kQ)` by the simple module that is the cone of the arrow,
 equivalent to `Dᵇ(k)`, agree (§§4.3–4.4).
 6. **Formality in the diagonal grading.** For the `ℤ`-graded category of the Check of §5.4 with
-   weight `w = id`, every `ℤ`-graded DG category with that bigraded cohomology is formal (§6.7),
+   weight `w = id` and `ω(X⟨a⟩) = a`, every `ℤ`-graded DG category with that bigraded cohomology
+   and weight is formal (§6.7),
    and the transformation complexes between functors out of it into categories without negative
    δ-cohomology are concentrated in δ-degrees `≥ 0`, with the natural transformations of
    cohomology functors in δ-degree `0` (§6.8).
@@ -1136,10 +1185,11 @@ Paths are under `TauCeti/`.
   `TauCeti.DGRightModuleCat`, `TauCeti.DGRightModuleCat.quasiIsos`,
   `TauCeti.DGRightModuleCat.restrictScalars`, `TauCeti.DGRightModuleCat.extendScalars`,
   `TauCeti.DGRightModuleCat.extendRestrictScalarsAdj`.
-- DG categories (`CategoryTheory/DG/`): `TauCeti.DGCategory`, `TauCeti.DGHomotopyCategory`,
-  `TauCeti.DGFullSubcategory`, `TauCeti.DGSingleObj`, `TauCeti.DGEnd`, `TauCeti.dgYoneda`,
-  `TauCeti.dgRepresentable`, `TauCeti.DGShiftClosure`, `TauCeti.DGTwistedObject`,
-  `TauCeti.DGTwistedObject.oneSided`, `TauCeti.DGNatTrans`, `TauCeti.DGFunctor.instDGCategory`;
+- DG categories (`CategoryTheory/DG/`): `TauCeti.DGCategory`, `TauCeti.dgHomComplex`,
+  `TauCeti.DGHomotopyCategory`, `TauCeti.DGFullSubcategory`, `TauCeti.DGSingleObj`,
+  `TauCeti.DGEnd`, `TauCeti.dgYoneda`, `TauCeti.dgRepresentable`, `TauCeti.DGShiftClosure`,
+  `TauCeti.DGTwistedObject`, `TauCeti.DGTwistedObject.oneSided`, `TauCeti.DGNatTrans`,
+  `TauCeti.DGFunctor.instDGCategory`;
   `CategoryTheory.EnrichedFunctor.IsQuasiFullyFaithful`,
   `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence` (`CategoryTheory/DG/QuasiEquivalence.lean`);
   `TauCeti.tensorEnrichedCategory` (`CategoryTheory/Enriched/TensorProduct.lean`).
