@@ -115,7 +115,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 
 ## AdicSpacesPartII
 - [ ] `AdicSpacesPartII.R0.0` — §R0.0 Locally spectral spaces and locally spectral maps (fp: 58e8d0b48b67; needs: none)
-- [ ] `AdicSpacesPartII.R0.1a` — §R0.1a adic rings of finite ideal type (fp: 5f79b8eea99c; needs: none)
+- [ ] `AdicSpacesPartII.R0.1a` — §R0.1a adic rings of finite ideal type (fp: 0376b4dba8da; needs: none)
 - [ ] `AdicSpacesPartII.R0.1b` — §R0.1b noetherianity of adic completions (fp: 00f1cbdace5a; needs: AdicSpacesPartII.R0.1a)
 - [ ] `AdicSpacesPartII.R0.1` — §R0.1 ring-level inputs (fp: 53feaa5f4c98; needs: AdicSpacesPartII.R0.1b)
 - [ ] `AdicSpacesPartII.R0.2` — §R0.2 sheafiness of rings of noetherian type (fp: 8dc968d841a8; needs: StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)

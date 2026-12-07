@@ -24,10 +24,12 @@ FP_RULE = 1
 FP_RULE_LINE = f"<!-- fingerprint-rule: {FP_RULE} -->"
 FP_SHOWN = 12          # hex digits of the `fp:` clause
 FP_SEP = "\n\x1e\n"    # between the parts hashed; it occurs in no README
+# an instance's priority stands before its optional name: `instance (priority := 100) name`
 LEAN_DECL = re.compile(
-    r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*\n?[ \t]*)*(?:(?:private|protected|noncomputable|partial|unsafe|nonrec)[ \t]+)*"
-    r"(?P<kw>class[ \t]+inductive|class[ \t]+abbrev|theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque"
-    r"|axiom)\b(?:[ \t]+(?P<name>[^\s(\[{⦃:]+))?", re.M)
+    r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*\n?[ \t]*)*(?:(?:private|protected|public|noncomputable|partial|unsafe|nonrec)"
+    r"[ \t]+)*(?P<kw>class[ \t]+inductive|class[ \t]+abbrev|theorem|lemma|def|abbrev|instance|structure|class|inductive"
+    r"|opaque|axiom)\b(?:(?<=instance)[ \t]*\([ \t]*priority[ \t]*:=[^()\n]*\))?(?:[ \t]+(?P<name>[^\s(\[{⦃:]+))?",
+    re.M)
 LEAN_SCOPE = re.compile(r"^[ \t]*(?:(?:noncomputable|public)[ \t]+)?(?P<kw>namespace|section|end)\b[ \t]*(?P<name>[^\s-]*)",
                         re.M)
 # commands that change what a later declaration's statement means; of these only `open ... in` and

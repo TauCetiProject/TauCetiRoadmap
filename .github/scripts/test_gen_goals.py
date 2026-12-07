@@ -888,6 +888,39 @@ end Demo
             first = self.fingerprints(root, "All")
             self.assertEqual(changed("variable {n : Nat}", "variable {n : Int}"), ["Lean.1.1"])
 
+    def test_lean_headers_with_priority_or_visibility(self) -> None:
+        # an instance's priority before its name, and `public`, leave the declaration named
+        readme = "# Roadmap: lean\n\n## Layer 1: pins\n\n### 1.1 Huber\n\n`IsAdicRing.isHuberRing` holds.\n\n" \
+                 "### 1.2 Same\n\n`same` holds.\n"
+        lean = """namespace IsAdicRing
+instance (priority := 100) isHuberRing [IsAdicRing A] : IsHuberRing A := by
+  exact inferInstance
+end IsAdicRing
+
+public theorem same (n : Nat) : n = n := rfl
+"""
+        sigs = gg.lean_signatures(lean)
+        self.assertEqual(sigs["IsAdicRing.isHuberRing"][0], "namespace IsAdicRing\n"
+                         "instance (priority := 100) isHuberRing [IsAdicRing A] : IsHuberRing A")
+        self.assertEqual(sigs["same"][0], "public theorem same (n : Nat) : n = n")
+        root = self.tree("headers", {"Lean": readme}, goals={"All": goal(("Lean", None))})
+        path = root / "TauCetiRoadmap" / "Lean" / "Suggested.lean"
+        path.write_text(lean, encoding="utf-8")
+        first = self.fingerprints(root, "All")
+
+        def changed(old: str, new: str) -> list[str]:
+            self.assertIn(old, lean)
+            path.write_text(lean.replace(old, new), encoding="utf-8")
+            try:
+                fps = self.fingerprints(root, "All")
+            finally:
+                path.write_text(lean, encoding="utf-8")
+            return sorted(s for s in first if fps[s] != first[s])
+
+        self.assertEqual(changed("[IsAdicRing A] :", "[IsAdicRing A] [IsNoetherianRing A] :"), ["Lean.1.1"])
+        self.assertEqual(changed("exact inferInstance", "infer_instance"), [])
+        self.assertEqual(changed("(n : Nat)", "(n : Int)"), ["Lean.1.2"])
+
     def test_umbrella_and_goal_share_fingerprints(self) -> None:
         # an umbrella's target list and a goal's items file give one section one fingerprint, under one rule
         root = self.tree("shared-fp", {"Fp": FINGERPRINTED}, goals={"All": goal(("Fp", None))})
