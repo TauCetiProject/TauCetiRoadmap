@@ -1307,10 +1307,10 @@ closed. If `Z⁰` is reductive then `Z` is linearly reductive (ReductiveGroups L
 for groups that need not be connected: in characteristic zero an affine group is linearly reductive
 exactly when its identity component is reductive), so `𝔤` is semisimple. Conversely if
 `𝔤` is a semisimple `Z`-module, the unipotent radical `R_u(Z⁰)`, normal in `Z`, has nonzero fixed
-vectors on each simple summand (ReductiveGroups Layer 5), which form a `Z`-submodule, so it acts
+vectors on each simple summand (ReductiveGroups §5.1), which form a `Z`-submodule, so it acts
 trivially; so `R_u(Z⁰) ⊆ ker(Ad) = Z(G)` (gap:adjoint-kernel, `G` being connected and `k` of
 characteristic zero), which is of multiplicative type (ReductiveGroups Layer 6) and contains no
-nontrivial unipotent subgroup (ReductiveGroups Layer 5).
+nontrivial unipotent subgroup (ReductiveGroups §5.1).
 
 **Checks.**
 
@@ -1351,7 +1351,7 @@ unipotent part `y_u ≠ 1` (ReductiveGroups Layer 4) gives `y_u^n = exp(n log y_
 `k` having characteristic zero (ReductiveGroups Layer 5P); if every point is semisimple, a Borel
 subgroup `B` of `Z⁰/C` is nontrivial, since otherwise `Z⁰/C = (Z⁰/C)/B` would be complete
 (ReductiveGroups Layer 7) as well as affine and connected, hence a point, and `B = B_u ⋊ T` with
-`B_u = 1` (ReductiveGroups Layer 5) is a nontrivial torus, which has the point `(2, 1, …, 1)`. A lift
+`B_u = 1` (ReductiveGroups §5.3) is a nontrivial torus, which has the point `(2, 1, …, 1)`. A lift
 `z ∈ Z⁰(k)` of that point, which exists over the algebraically closed `k`, makes the closure of
 `⟨F, z⟩` contain `C` and infinitely many cosets `zⁿC`, so its identity component is strictly larger
 than `C`, a contradiction. Hence `C = Z⁰`, and adding to the generators of `F` one point of each of
