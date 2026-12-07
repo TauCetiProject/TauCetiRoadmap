@@ -1144,9 +1144,9 @@ reviewers, can act on it without guessing.
 - **Say what kind of change it is.** Each section has a fingerprint, a hash of the text that defines
   what it requires: its own text, the roadmap's opening material and conventions, its layer's
   introduction and Dependencies, and the `Suggested.lean` signatures it names. A pull request that
-  changes the fingerprint of an existing section records in
-  [`goals/fingerprint-changes.toml`](goals/README.md#changes-to-what-a-section-requires) which of
-  two kinds the change is:
+  changes the fingerprint of an existing section records which of two kinds the change is, in a
+  file of its own under
+  [`goals/fingerprint-changes/`](goals/README.md#changes-to-what-a-section-requires):
   - **editorial**: what must be proved is unchanged, as when a citation is renumbered
     (`[Serre, §3.2]` becomes `[Serre, §3.4]`), a statement is reworded, or a typo is fixed.
     Completion recorded against the earlier text carries forward.
@@ -1155,10 +1155,12 @@ reviewers, can act on it without guessing.
     The section is open for its new text, and what depends on it waits for evidence of that text.
 
   Run `python3 .github/scripts/check_fingerprint_changes.py --base main`: it lists the sections
-  whose fingerprint the change alters and prints the entries to add, one per section or one for a
-  whole roadmap, as for an edit of its conventions. Set each entry's `kind`, and add the entries to
-  the pull request. The goals workflow fails while a changed section is unclassified. A new section
-  needs no entry.
+  whose fingerprint the change alters, prints the entries to add, one per section or one for a
+  whole roadmap, as for an edit of its conventions, and suggests a file name. Save them as
+  `goals/fingerprint-changes/NAME.toml`, with a short name no other file has, and replace each
+  entry's `kind = "editorial or strengthened"` with your choice: the check refuses that placeholder.
+  The goals workflow fails while a changed section is unclassified. A new section needs no entry, and
+  a file is never edited once it has landed.
 
 ## How changes are made
 

@@ -212,7 +212,7 @@ reads the earlier needs and fingerprints.
 
 Completion recorded against a section's fingerprint says nothing about another fingerprint, so a
 pull request that changes the fingerprint of an existing section says which kind of change it is, in
-`goals/fingerprint-changes.toml`:
+a file of its own, `goals/fingerprint-changes/NAME.toml`:
 
 - **`editorial`**: a correction, a rewording, a renumbering or a moved citation that leaves what must
   be proved unchanged. Completion recorded against the earlier text carries forward.
@@ -221,8 +221,11 @@ pull request that changes the fingerprint of an existing section says which kind
   text.
 
 The file is written by hand, from the entries the check prints, and its reviewer is the reviewer of
-the pull request. An entry is either one section or every section of one roadmap that the change
-alters:
+the pull request. Its author chooses its name: short, made of letters, digits, `.`, `_` and `-`, and
+not the name of a file already there; the check suggests one, the first roadmap the change alters
+and a hash of the changes (`RestrictedPowerSeries-4f0c2a91.toml`). One file per change keeps two pull
+requests from ever editing the same file. An entry is either one section or every section of one
+roadmap that the change alters:
 
 ```toml
 [[section]]
@@ -262,19 +265,22 @@ completion is not its own. Sections of a roadmap under `Completed/` need none: t
 archival. Only fingerprints of the current rule are compared; entries of an earlier rule stay as
 history.
 
-The file is **append-only history**: an entry is never edited or removed, and an entry a pull
-request adds must classify something in that pull request. To find what to add, run
+The files are **history**: a file is never edited or removed once it has landed, and every entry of
+the file a pull request adds must classify something in that pull request. An entry of any file
+classifies a change it matches. To find what to add, run
 
 ```
 python3 .github/scripts/check_fingerprint_changes.py --base main
 ```
 
-which lists each section whose fingerprint differs from `main` and is not classified, and prints the
-entries that would classify it with `kind = "strengthened"`; change the kind to `editorial` where
-what must be proved is unchanged. It prints a `[[section]]` entry for each section of a roadmap with
-ten or fewer, and a `[[roadmap]]` entry for each roadmap. In CI the `sections` job of the goals
+which lists each section whose fingerprint differs from `main` and is not classified, and prints a
+file name and the entries that would classify it, each with `kind = "editorial or strengthened"`.
+That placeholder is refused, so an entry pasted unedited classifies nothing: replace it with
+`editorial` or `strengthened` in each. It prints a `[[section]]` entry for each section of a roadmap
+with ten or fewer, and a `[[roadmap]]` entry for each roadmap. In CI the `sections` job of the goals
 workflow runs it against the `main` the pull request merges into, and fails while a change is
-unclassified, an entry of `main` was edited, or an added entry classifies nothing.
+unclassified or a kind is unchosen, a file of `main` was edited or removed, or an added entry
+classifies nothing.
 
 Nothing reads the classifications yet: they are recorded now so that completion can be carried
 across these changes when evidence of completion is computed from recorded fingerprints.

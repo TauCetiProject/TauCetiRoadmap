@@ -11,9 +11,10 @@ Read [`CONTRIBUTING.md`](../CONTRIBUTING.md) as well before opening or reviewing
 
 An edit that changes a section's fingerprint is classified in the same pull request, as `editorial`
 (what must be proved is unchanged) or `strengthened` (the section requires more, or lost a result it
-rested on), in `goals/fingerprint-changes.toml`. Run
-`python3 .github/scripts/check_fingerprint_changes.py --base main` for the entries to add, and set
-each one's kind by reading the change; never mark a change `editorial` to make the check pass. The
+rested on), in a new file `goals/fingerprint-changes/NAME.toml`. Run
+`python3 .github/scripts/check_fingerprint_changes.py --base main` for the entries to add and a file
+name, and replace each entry's placeholder kind by reading the change; never mark a change
+`editorial` to make the check pass, and never edit a file that has already landed. The
 rule and its examples are under **Changing a section** in the README.
 
 ## Reviewing a pull request

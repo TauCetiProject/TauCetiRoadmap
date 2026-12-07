@@ -142,7 +142,7 @@ access by posting `awaiting-review` on its own line in a new PR comment; see
 [Changing labels by comment](#changing-labels-by-comment).
 
 **A roadmap pull request touches only its own directory under `TauCetiRoadmap/`**, and
-`goals/fingerprint-changes.toml` when it changes what an existing section requires (below). Four files
+a new file under `goals/fingerprint-changes/` when it changes what an existing section requires (below). Four files
 list the roadmaps, and all four are derived from the set of directories that contain a
 `README.md`: the "Roadmaps" list in `README.md`, the `area` dropdown in each of the two issue
 templates, and the root `TauCetiRoadmap.lean`. The first three are regenerated and committed by
@@ -159,8 +159,9 @@ before you push.
 
 **A change to an existing section's fingerprint is classified in the same pull request**, as
 `editorial` or `strengthened`, as described under [Changing a section](README.md#changing-a-section).
-Run `python3 .github/scripts/check_fingerprint_changes.py --base main` for the entries to add; the
-goals workflow fails while one is missing. Reviewers check that each `editorial` entry really leaves
+Run `python3 .github/scripts/check_fingerprint_changes.py --base main` for the entries to add, save
+them in a new file `goals/fingerprint-changes/NAME.toml` (the check suggests a name), and choose each
+entry's kind; the goals workflow fails while one is missing or unchosen. Reviewers check that each `editorial` entry really leaves
 what must be proved unchanged.
 
 ## The review workflow: labels
