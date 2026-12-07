@@ -805,7 +805,9 @@ over a field), §0.17–0.18 (Cohen–Macaulay schemes, Serre's criterion); Math
 ## Layer 7: contact loci, minimal log discrepancies and Mustaţă's theorem in characteristic zero
 
 Throughout, `k` is an algebraically closed field of characteristic zero. Results that the sources
-prove over `ℂ` or over an uncountable field hold over `k` by the base-field invariance of 7.4.
+prove over `ℂ` or over an uncountable field hold over `k` by the base-field invariance of 7.4,
+applied to `k₀ ⊆ k` and `k₀ ⊆ ℂ` for a countable algebraically closed subfield `k₀ ⊆ k` over which
+the data are defined.
 
 ### 7.1 Cylinders in arc spaces of smooth varieties
 
@@ -970,8 +972,10 @@ Mather–Jacobian versions and canonical singularities, computed from these numb
 resolution (above), are therefore unchanged, and so are normality, the local complete intersection
 property and rational singularities (flat base change). The sources of 7.5–7.7 work over `ℂ`
 (Mustaţă 2002; Ein–Mustaţă–Yasuda; Ein–Mustaţă 2004; de Fernex–Docampo; Ishii 2013) or over an
-uncountable `k` (Ein–Mustaţă 2009, §7; Ein–Ishii, §2); their statements hold over every `k`, both
-sides of each being unchanged on passing to an uncountable algebraically closed extension of `k`.
+uncountable `k` (Ein–Mustaţă 2009, §7; Ein–Ishii, §2); their statements hold over every `k`. The
+varieties, ideals and closed subsets of each statement are defined over a countable algebraically
+closed subfield `k₀ ⊆ k`, which embeds in `ℂ`; both sides of each are unchanged under `k₀ ⊆ k`
+and under `k₀ ⊆ ℂ`, and `ℂ` is uncountable, so the statement passes from `ℂ` to `k`.
 
 *Needs:* 4.2, 4.4; MultiplierIdealsOfPairsAndPointSeparation §9.10a (divisors over `X`,
 discrepancies, log resolutions); NashBlowups §§2.1–2.2 (the Nash blowup);
