@@ -36,14 +36,15 @@ and its 2-representations. Its headline theorems are these.
   categories an action is determined by functors, a quiver Hecke action and the `sl₂` relations on
   the Grothendieck group, and Chuang–Rouquier's `sl₂`-categorifications are exactly the integrable
   2-representations of `𝒰(sl₂)`. The Rickard complex `Θᵢ` is a self-equivalence of the bounded
-  homotopy category of every integrable 2-representation, acting on `K₀` by the simple reflection,
-  and the `Θᵢ` satisfy the braid relations for pairs with `aᵢⱼaⱼᵢ ≤ 1`.
+  homotopy category of every integrable 2-representation, acting on `K₀` by the simple reflection
+  up to a sign on each weight space, and the `Θᵢ` satisfy the braid relations for pairs with
+  `aᵢⱼaⱼᵢ ≤ 1`.
 - *Cyclotomic quotients are universal* (Kang–Kashiwara, Kashiwara, Webster, Rouquier). For
-  dominant `Λ`, the categories of projective modules over the cyclotomic KLR algebras `R^Λ(β)` form
-  an integrable 2-representation of `𝒰`, with induction and restriction biadjoint, categorifying
-  the integrable module of extremal weight `Λ`; Rouquier's universal 2-representation `L(Λ)` is
-  the deformed cyclotomic quotient over `k[zᵢ,ᵣ]`, and the centre of its extremal object is that
-  polynomial ring.
+  finite `I`, linearly independent simple roots and dominant `Λ`, the categories of projective
+  modules over the cyclotomic KLR algebras `R^Λ(β)` form an integrable 2-representation of `𝒰`,
+  with induction and restriction biadjoint, categorifying the integrable module of extremal weight
+  `Λ`; Rouquier's universal 2-representation `L(Λ)` is the deformed cyclotomic quotient over
+  `k[zᵢ,ᵣ]`, and the centre of its extremal object is that polynomial ring.
 - *Categorified skew Howe duality* (Cautis–Kamnitzer–Morrison, Lauda–Queffelec–Rose,
   Queffelec–Rose, Mackaay–Stošić–Vaz). For every `m` and `N`, a graded 2-functor from `𝒰(gl_m)`,
   factoring through its `N`-bounded nonnegative quotient, to the gl(N) foam 2-category of the Foams
@@ -55,7 +56,8 @@ and its 2-representations. Its headline theorems are these.
   degree-zero part of `𝒰` is an isomorphism for every symmetrizable datum. The trace of `𝒰` with
   2-morphisms of all degrees, the vertical trace, is the idempotented current algebra `U̇(𝔤[t])`
   in simply laced finite type; for `gl_m` this gives the action of `U̇(gl_m[t])` used by annular
-  link homology, and in general the trace acts on the centre of every 2-representation.
+  link homology, and in simply laced type, or whenever `tᵢⱼ = tⱼᵢ`, the trace acts on the centre
+  of every 2-representation.
 
 The roadmap builds on four neighbours. **KLRAlgebras** supplies the Cartan data, the parameters,
 the KLR algebras `R(ν)` with their basis theorem, induction, restriction and the Serre
@@ -94,8 +96,9 @@ The layers, in build order:
   of `X`, nor independence of the `αᵢ` or of the `hᵢ`. (Rouquier, *2-Kac–Moody algebras*, §4.1.2,
   takes `X` free of finite rank with `i ↦ αᵢ` and `i ↦ αᵢ∨` injective; his construction in §4.1.3
   uses `X` only through the `αᵢ` and the pairings `⟨αᵢ∨, λ⟩`, Remark 4.4.)
-  Results that need more say so: the nondegeneracy theorem and Layer 4 assume the `αᵢ` linearly
-  independent; the categorification theorem assumes finite `I` and a `CartanDatum` of
+  Results that need more say so: the nondegeneracy theorem assumes the `αᵢ` linearly independent,
+  and Layer 4 assumes this and finite `I`; the categorification theorem assumes finite `I` and a
+  `CartanDatum` of
   QuantumEnvelopingAlgebras §0.1, which is a Kac–Moody root datum with `hᵢ = ⟨−, coroot i⟩`. For
   `J ⊆ I` the restriction of a root datum to `J`, with the same `X`, is a root datum. The `gl_m`
   datum is `I = {1, …, m − 1}`, `X = ℤ^m`, `αᵢ = εᵢ − εᵢ₊₁`, `hᵢ = εᵢ* − εᵢ₊₁*`; the `sl₂` datum is
@@ -184,11 +187,16 @@ strong transformations and modifications are Mathlib's, with linear components.
 - A graded `k`-linear bicategory is one whose hom-categories are enriched in graded `k`-modules,
   compatibly with horizontal composition, in the sense of Foams §3.1–3.2 (the `GrMod` instance);
   its degree-zero bicategory and its shifted enlargement are those of Foams §3.2–3.3.
-- The opposite `𝒞^opp` keeps objects and 1-morphisms and reverses 2-morphisms (Brundan, §2), and
-  is Mathlib's `Bicategory` opposite on 2-cells; record the identification.
+- The opposite `𝒞^opp` keeps objects and 1-morphisms and reverses 2-morphisms (Brundan, §2): it
+  is the 2-cell dual of MatesDoubleCategories §M3.2, whose hom-categories are the opposites of
+  those of `𝒞` and whose associators and unitors are the inverses of those of `𝒞`, strict when `𝒞`
+  is. Prove that it is linear when `𝒞` is (Mathlib `CategoryTheory.Linear.oppositeCategory` on
+  each hom-category). Mathlib's opposite bicategory
+  (`Mathlib/CategoryTheory/Bicategory/Opposites.lean`) is the 1-cell dual, which reverses
+  1-morphisms and keeps 2-morphisms; it is not `𝒞^opp`.
 
 *Needs:* Mathlib bicategories, strict bicategories, pseudofunctors, linear categories; Foams
-§§3.1–3.3.
+§§3.1–3.3; MatesDoubleCategories §M3.2.
 
 ### 0.2 Linear 2-computads and the free linear 2-category
 
@@ -461,17 +469,32 @@ both of degree `2`, are negatives of each other: `End(1₀)` in degree `2` is sp
   2-morphism is cyclic up to the units of (1.26): the right mate of `x` equals its left mate, and
   by (1.13) and (1.26) the right mate of a crossing, multiplied by `tᵢⱼ⁻¹`, equals its left mate
   multiplied by `tⱼᵢ⁻¹`. When `tᵢⱼ = tⱼᵢ` for all pairs with `dᵢⱼ > 0`, `𝒰(P)` is cyclic in the
-  sense of 0.6 (Cautis–Lauda, item (2) of the Remark at the end of §2.3); in general it is cyclic after rescaling the
-  parameters (§1.5) to such a choice. When `𝒰(P)` is cyclic, each monoidal category `𝒰(λ, λ)`
+  sense of 0.6 for this biadjunction (Cautis–Lauda, item (2) of the Remark at the end of §2.3).
+  The rescaling of §1.5 multiplies `tᵢⱼ/tⱼᵢ` by `μᵢ^(aᵢⱼ)μⱼ^(−aⱼᵢ)`, as for KLR algebras
+  (KLRAlgebras §1.3). It reaches such a choice when the Dynkin graph is a forest that can be rooted
+  so that each child `j` of a vertex `i` has `aⱼᵢ = −1`, in particular in finite type. For
+  simply laced data it multiplies `tᵢⱼ/tⱼᵢ` by `μⱼ/μᵢ`, so the product of the `tᵢⱼ/tⱼᵢ` around a
+  cycle of the Dynkin graph does not change, and no rescaling reaches such a choice when that
+  product is not `1` (Check). When `𝒰(P)` is cyclic, each monoidal category `𝒰(λ, λ)`
   (Mathlib `CategoryTheory.EndMonoidal`) is rigid and pivotal, a `TauCeti.PivotalCategory` in the
   conventions of PivotalSpherical.
-- **Bubbles.** For `r ≥ 0` the dotted bubbles are the degree-`2dᵢr` endomorphisms of `1_λ` of the
-  two orientations; (1.20)–(1.22) extend them to all `r ∈ ℤ` uniquely, and their generating series
-  are mutually inverse.
+- **Bubbles.** Brundan's (1.20)–(1.22) index the dotted bubbles by their number `r` of dots. For
+  `r ≥ 0` the bubble built from `η′`, `ε` and the one built from `η`, `ε′`, with `r` dots on the
+  `Eᵢ` strand, are endomorphisms of `1_λ` of degrees `2dᵢ(r + 1 − ⟨hᵢ, λ⟩)` and
+  `2dᵢ(r + 1 + ⟨hᵢ, λ⟩)`; (1.20)–(1.22) extend both families to all `r ∈ ℤ` uniquely (the fake
+  bubbles, `r < 0`), and their generating series are mutually inverse. Section 2.1 indexes the
+  same bubbles by degree.
 
-**Check.** For `A₂` with `t₁₂ = 1`, `t₂₁ = −1` (KLRAlgebras §1.1 Check), the left and right mates
-of a crossing of colours `1` and `2` differ by the sign `t₁₂t₂₁⁻¹ = −1`, so `𝒰(P)` is not cyclic for
-these parameters, while the rescaling of §1.5 to `t₁₂ = t₂₁ = 1` makes it cyclic.
+**Checks.**
+
+- For `A₂` with `t₁₂ = 1`, `t₂₁ = −1` (KLRAlgebras §1.1 Check), the left and right mates of a
+  crossing of colours `1` and `2` differ by the sign `t₁₂t₂₁⁻¹ = −1`, so `𝒰(P)` is not cyclic for
+  the biadjunction of §1.4 for these parameters, while the rescaling of §1.5 to `t₁₂ = t₂₁ = 1`
+  makes it cyclic.
+- Affine `A₂^(1)` (`aᵢⱼ = −1` for `i ≠ j`), `t₁₂ = −1`, every other `tᵢⱼ = 1`, `s = 0`, over a
+  field of characteristic `≠ 2`: rescaling multiplies `t₁₂/t₂₁`, `t₂₃/t₃₂` and `t₃₁/t₁₃` by
+  `μ₂/μ₁`, `μ₃/μ₂` and `μ₁/μ₃`, so their product stays `−1`, while `tᵢⱼ = tⱼᵢ` for all pairs would
+  make it `1`. No rescaling makes these parameters satisfy the hypothesis above.
 
 *Needs:* 1.2, 1.3, 1.5 (Theorem 2.3); PivotalSpherical Conventions.
 
@@ -684,8 +707,8 @@ Throughout, `I` is finite, `(X, α, h)` comes from a `CartanDatum` of QuantumEnv
 - **Theorem** (Rouquier Thm. 5.22, from Chuang–Rouquier Thm. 5.27). `sl₂`-categorifications on
   `V` are equivalent to integrable 2-representations of `𝒰(sl₂)` on `V` (with the weight
   decomposition by the action on `K₀`), through the comparison of the affine and nil affine Hecke
-  algebras after completion at `X = a` (Rouquier §3.1). In the isotypic case the action factors
-  through Rouquier's `Ā` (Thm. 5.23).
+  algebras after completion at `X = a` (Rouquier Thms. 3.16 and 3.19, §3.2.6, as recalled after
+  his Def. 5.20). In the isotypic case the action factors through Rouquier's `Ā′` (Thm. 5.23).
 - **Consequences** (Chuang–Rouquier): the divided powers `E^(a)`, `F^(b)` are direct summands of
   `Eᵃ`, `Fᵇ` with `Eᵃ ≅ (E^(a))^(⊕a!)` (§5.2.2, Lemma 5.13), hence exact; the isomorphisms
   `EF1_λ ≅ FE1_λ ⊕ 1_λ^(⊕λ)` (`λ ≥ 0`) and their mirrors hold on `V` (Thm. 5.27); `E`, `F` induce an
@@ -699,33 +722,41 @@ Throughout, `I` is finite, `(X, α, h)` comes from a `CartanDatum` of QuantumEnv
 ### 3.4 Rickard complexes and braid group actions
 
 - For an integrable 2-representation on additive categories and `λ` with `n = ⟨hᵢ, λ⟩`, the
-  **Rickard complex** `Θᵢ1_λ` is the bounded complex of 1-morphisms of `𝒰̇` with terms
+  **Rickard complex** `Θᵢ1_λ` is the complex of 1-morphisms of `𝒰̇` with terms
   `Fᵢ^(n+s)Eᵢ^(s)1_λ` in cohomological degree `−s` (`n ≥ 0`, `s ≥ 0`), with differential
   `Fᵢ^(n+s)Eᵢ^(s) → Fᵢ^(n+s−1)FᵢEᵢEᵢ^(s−1) → Fᵢ^(n+s−1)Eᵢ^(s−1)` built from the inclusion and
   projection of divided powers and the counit `ε′ : FᵢEᵢ ⇒ 1` of the left adjunction (§1.4); and
-  for `n ≤ 0` the mirror complex with terms `Eᵢ^(−n+s)Fᵢ^(s)1_λ` and the counit `ε : EᵢFᵢ ⇒ 1`
-  (Chuang–Rouquier §6.1; Rouquier §5.3.2). It maps `λ` to `sᵢ(λ) = λ − nαᵢ`. In the graded case the
-  terms carry the shifts that make every differential of degree zero, normalized so that the term
-  `s = 0` is unshifted.
-- **Invertibility** (Chuang–Rouquier Thm. 6.4 for `sl₂`-categorifications, on `K^b` and `D^b`;
-  Rouquier Thm. 5.18 for integrable 2-representations, with the reduction to Chuang–Rouquier
-  through Rouquier Lemma 5.17). `Θᵢ` is a self-equivalence of `K^b(V)`, and on the Grothendieck
-  group of an `sl₂`-categorification `[Θᵢ]` acts as the simple reflection (Chuang–Rouquier
-  Thm. 6.4).
+  for `n ≤ 0` the mirror complex with terms `Eᵢ^(−n+s)Fᵢ^(s)1_λ` and the counit `ε : EᵢFᵢ ⇒ 1`.
+  For `n ≤ 0` this is Chuang–Rouquier's complex (§6.1), and for `n ≥ 0` theirs for the
+  `sl₂`-categorification with `Eᵢ` and `Fᵢ` exchanged and weights negated. Rouquier §5.3.2 takes
+  the terms `Fᵢ^(n+s)Eᵢ^(s)1_λ` for every `n` in degree `+s`, and Queffelec–Rose (2.42)–(2.43)
+  the terms above in degree `+s`, both with differentials built from the units. It maps `λ` to
+  `sᵢ(λ) = λ − nαᵢ`. In the graded case the terms carry the shifts that make every differential of
+  degree zero, normalized so that the term `s = 0` is unshifted. The complex is bounded above but
+  not below: in `𝒰̇(sl₂)` every `F^(s)E^(s)1₀` is nonzero (2.4). On each object of an integrable
+  2-representation only finitely many terms are nonzero (Chuang–Rouquier Remark 6.2), so `Θᵢ` acts
+  on bounded complexes.
+- **Invertibility** (Chuang–Rouquier Thm. 6.4 for `sl₂`-categorifications, on `K^b` and `D^b`,
+  applied as above; for integrable 2-representations through Rouquier's reduction to that case,
+  Lemma 5.17, as in his proof of Thm. 5.18 for his complex). `Θᵢ` is a self-equivalence of
+  `K^b(V)`, and on the Grothendieck group of an `sl₂`-categorification `[Θᵢ]` acts on each weight
+  space as the simple reflection up to a sign (Chuang–Rouquier Lemma 6.1, Thm. 6.4).
 - **Braid relations for simply laced pairs** (Cautis–Kamnitzer, *Braiding via geometric Lie
   algebra actions*, Thm. 6.3; Cautis, *Clasp technology*, Prop. 5.1, for `sl_n`). If `aᵢⱼ = aⱼᵢ = 0`, then
   `ΘᵢΘⱼ ≅ ΘⱼΘᵢ`; if `aᵢⱼ = aⱼᵢ = −1`, then `ΘᵢΘⱼΘᵢ ≅ ΘⱼΘᵢΘⱼ`, as functors on `K^b` of every
   integrable 2-representation of `𝒰` for these parameters (after the rescaling of §1.5 to
   Cautis–Kamnitzer's). Hence a weak action of the braid group of a simply laced Coxeter graph.
-  Queffelec–Rose Lemma 4.7 is the commutation of these complexes with `Eⱼ`, `Fⱼ` used in Layer 5.
+  Queffelec–Rose Lemma 4.7 is the commutation with `Eⱼ`, `Fⱼ` of their complexes (2.42)–(2.43),
+  shifted as in their (4.1)–(4.2).
 - For `{aᵢⱼ, aⱼᵢ} = {−1, −2}` or `{−1, −3}` the braid relation is Chuang–Rouquier's conjecture
   (Rouquier Conj. 5.19), and is not a target (Scope).
 
 **Checks.**
 
 - `sl₂`, `λ = 0`: the term `s = 0` is `1₀`, and in a 2-representation on which `E` and `F` vanish
-  at weight `0`, `Θ1₀ = 1₀`. At `λ = 1` the terms are `F1₁` in degree `0` and `F^(2)E1₁` in degree
-  `−1`, both from weight `1` to weight `−1`.
+  at weight `0`, `Θ1₀ = 1₀`. At `λ = 1` the terms in degrees `0` and `−1` are `F1₁` and
+  `F^(2)E1₁`, both from weight `1` to weight `−1`; on the minimal categorification of `V(1)` only
+  the first is nonzero, since `E` kills weight `1`.
 - On `K₀` of the minimal categorification of `V(1)` (two weights `±1`, one-dimensional each),
   `[Θ]` exchanges the two weight vectors up to sign, as the simple reflection does.
 
@@ -733,9 +764,19 @@ Throughout, `I` is finite, `(X, α, h)` comes from a `CartanDatum` of QuantumEnv
 
 ## Layer 4: cyclotomic and universal 2-representations (TKM4)
 
-Throughout, the `αᵢ` are linearly independent in `X`, and `Λ ∈ X` is dominant: `Λᵢ = ⟨hᵢ, Λ⟩ ≥ 0`
-for all `i`. The cyclotomic algebras `R^Λ(β)` are those of KLRAlgebras §6.2, for the function
-`i ↦ Λᵢ`.
+Throughout, `I` is finite, the `αᵢ` are linearly independent in `X`, and `Λ ∈ X` is dominant:
+`Λᵢ = ⟨hᵢ, Λ⟩ ≥ 0` for all `i`. The cyclotomic algebras `R^Λ(β)` are those of KLRAlgebras §6.2, for
+the function `i ↦ Λᵢ`.
+
+The sources take `X` free of finite rank with the `αᵢ` and the `hᵢ` linearly independent
+(Kang–Kashiwara §2; Rouquier, *Quiver Hecke algebras*, §4.1.1). Their statements apply here
+because each statement of this layer concerns one coset `λ₀ + ⊕ᵢ ℤαᵢ` of `X`, and a
+2-representation is the direct sum of its parts on these cosets (*Quiver Hecke algebras*, §4.3.5).
+Independence of the `αᵢ` makes `λ₀ + β ↦ β` a bijection from the coset to the root lattice, and
+the generators and relations of `𝒰` on the coset involve only the integers
+`⟨hᵢ, λ₀ + β⟩ = ⟨hᵢ, λ₀⟩ + Σⱼ βⱼaᵢⱼ`. The free datum `X′ = ℤ^I ⊕ ℤ^I`, with basis `ϖᵢ`, `uᵢ`,
+`hⱼ(ϖᵢ) = δᵢⱼ`, `hⱼ(uᵢ) = 0` and `αᵢ = Σⱼ aⱼᵢϖⱼ + uᵢ`, is of the sources' kind and realizes these
+integers at `λ₀′ = Σᵢ ⟨hᵢ, λ₀⟩ϖᵢ`, so `𝒰` on the coset of `λ₀` is `𝒰` on the coset of `λ₀′`.
 
 ### 4.1 The cyclotomic 2-representation
 
@@ -793,11 +834,25 @@ Place `R^Λ(β)`-modules in weight `−Λ + β` (the lowest-weight convention of
 - **Universality** (*Quiver Hecke algebras* Thm. 4.25). The canonical map `Z_Λ → k_Λ` is an
   isomorphism, and `L(Λ)` (idempotent completed) is equivalent to `B(Λ)` as 2-representations.
   Hence `𝒱^Λ ≃ L(Λ) ⊗_(Z_Λ) k` with `z_(i,r) ↦ 0`.
-- **Structure of integrable 2-representations** (Rouquier Thm. 5.8, Cor. 5.7; *Quiver Hecke
-  algebras* Thm. 4.19, Thm. 4.22, Prop. 4.18, Prop. 4.20). An idempotent-complete integrable
-  2-representation in which every object is killed by long enough products of `E`'s (automatic in
-  finite type, Prop. 4.20) has a finite filtration by sub-2-representations whose subquotients are
-  `⊕_Λ L(Λ) ⊗_(Z_Λ) M_(Λ,r)` for `Z_Λ`-linear categories `M_(Λ,r)`.
+- **2-representations generated by lowest weight objects** (Rouquier Cor. 5.7; *Quiver Hecke
+  algebras* §4.3.4, Prop. 4.18). If `V` is an idempotent-complete integrable 2-representation and
+  every object of `V` is a direct summand of `X M` for a 1-morphism `X` of `𝒰` and an object `M`
+  with `Fᵢ M = 0` for all `i`, the morphisms `L(Λ) ⊗_(Z_Λ) V_(−Λ)^lw → V` extending
+  `v_Λ ⊗ M ↦ M` give an equivalence `⊕_Λ (L(Λ) ⊗_(Z_Λ) V_(−Λ)^lw)^i ≃ V`, the sum over dominant `Λ`
+  and `(−)^i` the idempotent completion. Every idempotent-complete full sub-2-representation `W` of
+  `(L(Λ) ⊗_(Z_Λ) M)^i` is `(L(Λ) ⊗_(Z_Λ) N)^i` for the full subcategory `N` of `M^i` matching
+  `W_(−Λ)`.
+- **Structure of integrable 2-representations** (*Quiver Hecke algebras* Thm. 4.19, Prop. 4.20,
+  Thm. 4.22; Rouquier Thm. 5.8). If every object `M` of a 2-representation `V` is killed by long
+  enough products of `F`'s (`F_(i₁)⋯F_(i_r)M = 0` for all `i₁, …, i_r` once `r` is large enough),
+  then `V` is integrable and has an exhaustive filtration `0 = V{0} ⊂ V{1} ⊂ ⋯`, `⋃_r V{r} = V`, by
+  full sub-2-representations closed under direct summands, with
+  `(V{r+1}/V{r})^i ≃ ⊕_Λ (L(Λ) ⊗_(Z_Λ) M_(Λ,r))^i` for `Z_Λ`-linear categories `M_(Λ,r)`. In finite
+  type every integrable 2-representation satisfies the hypothesis (Prop. 4.20). The filtration can
+  be taken with a single `L(Λ_r)` in each subquotient when the weights of `V` lie in finitely many
+  sets `μ + Σᵢ ℕαᵢ` (Thm. 4.22), and finite when `V` is idempotent complete and integrable and the
+  chains `λ₁ < λ₂ < ⋯` of weights with `−λₐ` dominant and `V_(λₐ) ≠ 0`, ordered by `ℕ`-combinations
+  of the `αᵢ`, have bounded length (Rouquier Thm. 5.8).
 
 **Check.** `sl₂`, `Λ = 1`: `k_Λ = k[z]`, the relation on the first strand is `y + z = 0`, so
 `H₁(Λ) = k[z][y]/(y + z) ≅ k[z]` and `H₂(Λ) = 0`; `Z_Λ = End(v_Λ) ≅ k[z]`, and setting `z = 0`
@@ -835,9 +890,10 @@ relation `E₁F₁1_(1,0) ≅ F₁E₁1_(1,0) ⊕ 1_(1,0)` of §1.6 becomes `E�
 Fix `N ≥ 1`. Let `NFoam` be the gl(N) foam 2-category of Foams §4.1, over `Λ_N` (graded), in the
 nonnegative-label instance, and `NFoam^prog` its progressive sub-2-category (Foams §4.3).
 
-- **Theorem** (Queffelec–Rose Lemma 3.7, Lemma 3.8, Thm. 3.9; Queffelec–Rose–Sartori Thm. 4.1;
-  Lauda–Queffelec–Rose Prop. 3.3 for `N = 2`; Cautis–Kamnitzer–Morrison for the decategorified
-  functor). For every `m ≥ 1` there is a graded linear 2-functor
+- **Theorem** (Queffelec–Rose Lemma 3.7, Lemma 3.8, Thm. 3.9, into their foam 2-category for
+  `N ≥ 2`; Queffelec–Rose–Sartori Thm. 4.1, into their `∞Foam`, for `m ≥ 2`; Lauda–Queffelec–Rose
+  Prop. 3.3 for `N = 2`; Cautis–Kamnitzer–Morrison for the decategorified functor). For every
+  `m ≥ 1` there is a graded linear 2-functor
   `Φ_m : 𝒰(gl_m) → NFoam^prog ⊆ NFoam` with `Φ_m(a) = (+a₁, …, +a_m)` for `a ∈ ℕ^m` and the zero
   object otherwise; `Φ_m(Eᵢ1_a)` the ladder web which splits the `(i + 1)`-st strand into
   `1`- and `(aᵢ₊₁ − 1)`-labelled strands and merges the `1`-labelled strand into the `i`-th, and
@@ -869,19 +925,28 @@ nonnegative-label instance, and `NFoam^prog` its progressive sub-2-category (Foa
 
 ### 5.3 Rickard complexes and crossing complexes
 
-- For `a = (a, b) ∈ ℕ²` define the shifted Rickard complexes
-  `Θ̃1_(a,b) = Θ1_(a−b)[min(a, b)]⟨−min(a, b)⟩` and `Θ̃⁻¹1_(a,b) = Θ⁻¹1_(a−b)[−min(a, b)]⟨min(a, b)⟩`
-  (Queffelec–Rose (4.1)–(4.2), with Rickard complexes from 3.4), and `Θ̃ᵢ^(±1)` in `𝒰̇(gl_m)`.
-- **Theorem.** `Φ_m(Θ̃ᵢ^(±1)1_a)` is a complex of ladder webs whose terms are those of the crossing
-  complex of EquivariantGlNLinkHomology §2.2 for the labels `(aᵢ, aᵢ₊₁)` and the corresponding
-  sign; prove that it is isomorphic, as a complex over `NFoam` over `Λ_N`, to that crossing
-  complex (Ehrig–Tubbenhauer–Wedrich Def. 3.3), the isomorphism being a unit multiple of the
-  identity on each term. The braid relations of 3.4 in `K^b(𝒰̇(gl_m))` and Queffelec–Rose
-  Lemma 4.7 transport along `Φ_m`.
+- For `a ∈ ℕ^m` and `1 ≤ i < m`, `Θᵢ1_a` is the Rickard complex of 3.4 at the weight `a`, from `a`
+  to `sᵢa` (`aᵢ` and `aᵢ₊₁` exchanged), and `Θᵢ⁻¹1_a` is the left adjoint of `Θᵢ1_(sᵢa)`, whose
+  terms are the left adjoints of those of `Θᵢ1_(sᵢa)` in the negated degrees; it is the inverse of
+  `Θᵢ1_(sᵢa)` on `K^b` of integrable 2-representations (3.4). Both are taken in `𝒰̇(gl_m)^(≥0)`,
+  where their terms with `s > min(aᵢ, aᵢ₊₁)` vanish. Queffelec–Rose (4.1)–(4.2) shift their own
+  complexes, which have the opposite homological convention (3.4); these complexes need no
+  homological shift.
+- **Theorem.** Over `NFoam` over `Λ_N`, `Φ_m(Θᵢ1_a)` is isomorphic, up to an overall shift of
+  quantum degree, to the crossing complex of EquivariantGlNLinkHomology §2.2 for the labels
+  `(aᵢ, aᵢ₊₁)` and the negative crossing, and `Φ_m(Θᵢ⁻¹1_a)` to the one for the positive crossing:
+  the term `s`, in cohomological degree `−s`, respectively `s`, corresponds to the term `k = s` of
+  Ehrig–Tubbenhauer–Wedrich Def. 3.3, a ladder web with rungs labelled `|aᵢ − aᵢ₊₁| + s` and `s`.
+  The braid relations of 3.4, in `K^b(𝒰̇(gl_m)^(≥0))`, transport along `Φ_m`, and so does
+  Queffelec–Rose Lemma 4.7 for their complexes.
 
-**Check.** `(a, b) = (1, 1)`: `Θ̃1_(1,1) = Θ1₀[1]⟨−1⟩` has terms `1_(1,1)` and `F₁E₁1_(1,1)`, and
-under `Φ₂` the oriented smoothing and the merge–split web with a `2`-labelled rung, the two terms of
-the `(1, 1)` crossing complex of EquivariantGlNLinkHomology §2.2.
+**Check.** `(a, b) = (1, 1)`: in `𝒰̇(gl₂)^(≥0)` the terms `s ≥ 2` of `Θ1_(1,1)` vanish, since
+`E₁^(s)1_(1,1)` ends at `(1 + s, 1 − s)`, so `Θ1_(1,1)` has the terms `F₁E₁1_(1,1)⟨1⟩` in
+degree `−1` and `1_(1,1)` in degree `0` (`ε′` has degree `1` at weight `0`), with differential
+`ε′`. Under `Φ₂` they are the merge–split web with a `2`-labelled edge and the oriented smoothing,
+in the degrees of the negative `(1, 1)` crossing complex of EquivariantGlNLinkHomology §2.2, whose
+differential also goes from the merge–split web to the smoothing. Queffelec–Rose's shift
+`[min(a, b)] = [1]` would move them to degrees `−2` and `−1`.
 
 *Needs:* 5.1, Layers 1–3; Foams §§1.1, 2.2, 2.3, 4.1, 4.3, 6.6; EquivariantGlNLinkHomology §2.2.
 
@@ -889,7 +954,10 @@ the `(1, 1)` crossing complex of EquivariantGlNLinkHomology §2.2.
 
 ### 6.1 Current algebras
 
-Let the Cartan datum be simply laced: `aᵢⱼ ∈ {0, −1}` for `i ≠ j` and all `dᵢ = 1`.
+Let the Cartan datum be simply laced: `aᵢⱼ ∈ {0, −1}` for `i ≠ j`, so that the Cartan matrix is
+symmetric, and all `dᵢ = 1`, the normalization `(αᵢ, αᵢ) = 2` of Beliakova–Habiro–Lauda–Webster
+under which the gradings of 6.1 and 6.2 agree. The current algebra and Drinfeld's presentation
+involve only the Cartan matrix `A`.
 
 - **The current algebra** (Beliakova–Habiro–Lauda–Webster §3.2). `C_ℚ𝔤` is the `ℚ`-algebra
   generated by `x^±_(i,r)`, `ξ_(i,r)` (`i ∈ I`, `r ≥ 0`) modulo (C1)–(C6b): `[ξ_(i,r), ξ_(j,s)] = 0`,
@@ -900,14 +968,18 @@ Let the Cartan datum be simply laced: `aᵢⱼ ∈ {0, −1}` for `i ≠ j` and 
   powers `(x^±_(i,r))^n/n!`, and `C_k𝔤 = C_ℤ𝔤 ⊗ k`. The idempotented form `Ċ_k𝔤` is the
   `k`-linear category with objects `X` and `Ċ_k𝔤(λ, μ) = C_k𝔤/I`, `I` the left and right ideal
   making `ξ_(i,0)` act by `⟨hᵢ, λ⟩` on the right and `⟨hᵢ, μ⟩` on the left (§3.3). Grade by
-  `deg x^±_(i,r) = deg ξ_(i,r) = 2r`.
+  `deg x^±_(i,r) = deg ξ_(i,r) = 2r`. The same presentation over any commutative ring `k`, with
+  generators `CurrentGen` (`xpm` for `x^±_(i,r)`) and relations `CurrentRel`, is `CurrentAlgebra`;
+  over a field of characteristic zero it is `C_k𝔤`.
 - **Drinfeld's presentation** (Beliakova–Habiro–Lauda–Webster Thm. 3.1). For finite type and `k` a
   field of characteristic zero, `x^±_(i,r) ↦ x^±_i ⊗ tʳ`, `ξ_(i,r) ↦ hᵢ ⊗ tʳ` is an isomorphism
   `C_k𝔤 ≅ U(𝔤 ⊗ k[t])`, where `𝔤` is Mathlib's `Matrix.ToLieAlgebra k A`, `𝔤 ⊗ k[t]` is
   CohomologyOfGroupSchemesAndCurrentAlgebras §4.1's `𝔤[t]` (Mathlib
   `LieAlgebra.ExtendScalars.instBaseLieAlgebra` on `Polynomial k ⊗[k] 𝔤`), and `U` is Mathlib's
-  `UniversalEnvelopingAlgebra`. It does not hold outside finite type (Beliakova–Habiro–Lauda–Webster,
-  after Thm. 3.1), which is why the definition by generators and relations is primary.
+  `UniversalEnvelopingAlgebra` (`drinfeld_presentation`, with `chevE`, `chevF`, `chevH` the
+  generators `eᵢ`, `fᵢ`, `hᵢ` of `Matrix.ToLieAlgebra k A`). It does not hold outside finite type
+  (Beliakova–Habiro–Lauda–Webster, after Thm. 3.1), which is why the definition by generators and
+  relations is primary.
 - **`gl_m`.** `U̇(gl_m[t])` and its nonnegative quotient `U̇(gl_m[t])^(≥0)`: the idempotented
   enveloping algebra of `gl_m ⊗ k[t]` (`gl_m` the Lie algebra `Matrix (Fin m) (Fin m) k` with
   Mathlib's commutator bracket `LieRing.ofAssociativeRing`) on weights `a ∈ ℤ^m`, and its quotient by the `1_a` with some
@@ -954,9 +1026,12 @@ Over a field `k`, with homogeneous parameters.
   Composed with foamation (5.2) and the comparison of 0.7 with horizontal traces, this describes
   the vertical trace of `NFoam` (consumed by AnnularKhovanovHomology §5.7).
 - **Action on centres** (Beliakova–Habiro–Lauda–Webster Props. 9.1–9.2, Cor. 9.3). `𝒰(P)` is cyclic
-  in the sense of 0.6 for the biadjunction of §1.4 (after rescaling, §1.5), so `vTr^•(𝒰)` acts on
-  the centres `Z(V_λ)` of every 2-representation; in type `ADE` with `tᵢⱼ⁻¹tⱼᵢ = −1` the centres of
-  the cyclotomic 2-representations are the duals of the local and global Weyl modules.
+  in the sense of 0.6 for the biadjunction of §1.4 when `tᵢⱼ = tⱼᵢ` for all pairs with `dᵢⱼ > 0`
+  (§1.4), and for simply laced data and every choice of the `tᵢⱼ` for the biadjoint structure of
+  the isomorphic 2-category of Beliakova–Habiro–Lauda–Webster §4 (Prop. 9.2). In either case
+  `vTr^•(𝒰)` acts on the centres `Z(V_λ)` of every 2-representation; in type `ADE` with
+  `tᵢⱼ⁻¹tⱼᵢ = −1` the centres of the cyclotomic 2-representations are the duals of the local and
+  global Weyl modules.
 
 **Check.** `sl₂`, `λ = 0`: `vTr^•(𝒰)(0, 0)` contains `Tr(End(1₀)) = End(1₀) = Π₀` (commutative),
 the image of the polynomial algebra in the `ξ_r`; `ξ₀1₀ ↦ 0 = ⟨h, 0⟩`.
@@ -994,6 +1069,7 @@ It does not own:
   `K₀(R^Λ) ≅ V_𝒜(Λ)` (KLRAlgebras); `U̇`, `U̇_𝒜` and Lusztig's presentation (QuantumEnvelopingAlgebras);
   the bar involution and based modules (QuantumGroupsAtRootsOfUnity);
 - graded enrichment and formal shifts of 2-categories, and the foam 2-categories (Foams);
+- the 2-cell dual of a bicategory (MatesDoubleCategories §M3.2);
 - Hochschild homology of algebras (HochschildHomologyAndHKR); currents `𝔤[t]` as Lie algebras (CohomologyOfGroupSchemesAndCurrentAlgebras);
 - crossing complexes of colored gl(N) link homology (EquivariantGlNLinkHomology);
 - Webster's tensor product algebras and the knot invariants built from them
@@ -1022,7 +1098,8 @@ cite this one.
 `CategoryTheory.Bicategory`, `CategoryTheory.Bicategory.Strict`, `CategoryTheory.Pseudofunctor`,
 `CategoryTheory.StrictPseudofunctor`, `CategoryTheory.Bicategory.Adjunction`,
 `CategoryTheory.FreeBicategory`, `CategoryTheory.EndMonoidal`, `CategoryTheory.Cat`, `CategoryTheory.Paths`, `Quiver.Path`,
-`CategoryTheory.Preadditive`, `CategoryTheory.Linear`, `CategoryTheory.Functor.Linear`,
+`CategoryTheory.Preadditive`, `CategoryTheory.Linear`, `CategoryTheory.Linear.oppositeCategory`,
+`CategoryTheory.Functor.Linear`,
 `CategoryTheory.Mat_`, `CategoryTheory.Idempotents.Karoubi`, `HomotopyCategory`, `CochainComplex`,
 `RingQuot`, `FreeAlgebra`, `Polynomial`, `Matrix.ToLieAlgebra`, `UniversalEnvelopingAlgebra`,
 `LieAlgebra.ExtendScalars.instBaseLieAlgebra`, `LieRing.ofAssociativeRing`.
@@ -1070,6 +1147,12 @@ used in Layer 5.
 
 §4.1: the current Lie algebra `𝔤[t]` as `LieAlgebra.ExtendScalars` along `Polynomial`, used in 6.1.
 
+### From TauCetiRoadmap.MatesDoubleCategories
+
+§M3.2: the 2-cell dual of a bicategory, with its `Bicategory` instance (hom-categories the
+opposites, associators and unitors the inverses) and the transfer of strictness, used as the
+opposite `𝒞^opp` of 0.1 in the Chevalley involution of §1.5.
+
 ### From TauCetiRoadmap.DGAInfinity
 
 §1.2 (dg categories) and §5.4 (the pretriangulated envelope), for 2-representations on dg
@@ -1087,10 +1170,11 @@ structure of §1.4.
 ## References
 
 - R. Rouquier, *2-Kac–Moody algebras*, arXiv:0812.5023. (§4.1 definitions, Prop. 4.2, Remark 4.4;
-  §5 2-representations, Def. 5.1, Thms. 5.8, 5.16, 5.18, 5.22, 5.23, 5.25, 5.27, Conj. 5.19.)
+  §3.2.6 Thms. 3.16, 3.19; §5 2-representations, Def. 5.1, Cor. 5.7, Thms. 5.8, 5.16, Lemma 5.17,
+  §5.3.2, Thms. 5.18, 5.22, 5.23, 5.25, 5.27, Conj. 5.19.)
 - R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, Algebra Colloq. 19 (2012) 359–410,
-  arXiv:1112.3619. (§4.3 Thms. 4.11, 4.12, Cor. 4.13, Lemma 4.16, Props. 4.18, 4.20, Thms. 4.19,
-  4.22; §4.4 Thms. 4.24, 4.25.)
+  arXiv:1112.3619. (§4.1.1; §4.3 Thms. 4.11, 4.12, Cor. 4.13, Lemma 4.16, §4.3.4, Props. 4.18,
+  4.20, §4.3.5, Thms. 4.19, 4.22; §4.4 Thms. 4.24, 4.25.)
 - J. Brundan, *On the definition of Kac–Moody 2-category*, Math. Ann. 364 (2016) 353–372,
   arXiv:1501.00350. (Def. 1.1, Main Theorem, (1.1)–(1.26), Lemmas 2.1–2.2, Thm. 2.3, Thm. 3.2,
   Thm. 4.3, Thm. 5.3.)
@@ -1110,7 +1194,7 @@ structure of §1.4.
   no. 1191, arXiv:1309.3796. (Thm. 3.17, Prop. 3.21, in the numbering of arXiv v3.)
 - J. Chuang and R. Rouquier, *Derived equivalences for symmetric groups and sl₂-categorification*,
   Ann. of Math. 167 (2008) 245–298, arXiv:math/0407205. (§§5.1–5.3, Lemma 5.13,
-  Thms. 5.24, 5.27, Cor. 5.28, §6.1, Thm. 6.4.)
+  Thms. 5.24, 5.27, Cor. 5.28, §6.1, Lemma 6.1, Remark 6.2, Thm. 6.4.)
 - S. Cautis and J. Kamnitzer, *Braiding via geometric Lie algebra actions*, Compos. Math. 148
   (2012) 464–506, arXiv:1001.0619. (Thm. 6.3.)
 - S. Cautis, *Clasp technology to knot homology via the affine Grassmannian*, Math. Ann. 363 (2015)
@@ -1119,7 +1203,7 @@ structure of §1.4.
   (2012) 501–524, arXiv:1111.5898. (Thms. 3.2, 3.5.)
 - S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, Invent. Math. 190 (2012) 699–742, arXiv:1102.4677.
-  (Thms. 4.5, 5.1, 5.2, 6.2, Rem. 4.20.)
+  (§2, Thms. 4.5, 5.1, 5.2, 6.2, Rem. 4.20.)
 - S. Cautis, J. Kamnitzer and S. Morrison, *Webs and quantum skew Howe duality*, Math. Ann. 360
   (2014) 351–390, arXiv:1210.6437.
 - A. Lauda, H. Queffelec and D. Rose, *Khovanov homology is a skew Howe 2-representation of
@@ -1127,8 +1211,8 @@ structure of §1.4.
   (Prop. 3.3.)
 - H. Queffelec and D. Rose, *The sl_n foam 2-category: a combinatorial formulation of
   Khovanov–Rozansky homology via categorical skew Howe duality*, Adv. Math. 302 (2016) 1251–1339,
-  arXiv:1405.5920. (Def. 2.4, Prop. 2.5, Lemmas 3.7–3.8, Thm. 3.9, Props. 3.21–3.22, Rem. 3.24,
-  (4.1)–(4.2), Lemma 4.7.)
+  arXiv:1405.5920. (Def. 2.4, Prop. 2.5, (2.42)–(2.43), Lemmas 3.7–3.8, Thm. 3.9,
+  Props. 3.21–3.22, Rem. 3.24, (4.1)–(4.2), Lemma 4.7.)
 - H. Queffelec, D. Rose and A. Sartori, *Annular evaluation and link homology*, arXiv:1802.04131.
   (§4.3, Thm. 4.1, Prop. 4.2, Thm. 4.3, Lemma 4.4.)
 - M. Mackaay, M. Stošić and P. Vaz, *A diagrammatic categorification of the q-Schur algebra*,
@@ -1138,8 +1222,8 @@ structure of §1.4.
 - L.-H. Robert and E. Wagner, *A closed formula for the evaluation of foams*, Quantum Topol. 11
   (2020) 411–487, arXiv:1702.04140. (Prop. 4.2.)
 - A. Beliakova, K. Habiro, A. Lauda and B. Webster, *Current algebras and categorified quantum
-  groups*, J. Lond. Math. Soc. 95 (2017) 248–276, arXiv:1412.1417. (§§3.2–3.3, Thm. 3.1, Prop. 5.1,
-  Thms. 6.1, 6.2, Cor. 6.3, Thms. 7.1–7.5, 8.1, 8.4, Props. 9.1–9.2, Cor. 9.3.)
+  groups*, J. Lond. Math. Soc. 95 (2017) 248–276, arXiv:1412.1417. (§§3.2–3.3, Thm. 3.1, §4,
+  Prop. 5.1, Thms. 6.1, 6.2, Cor. 6.3, Thms. 7.1–7.5, 8.1, 8.4, §9.2, Props. 9.1–9.2, Cor. 9.3.)
 - A. Beliakova, K. Putyra and S. M. Wehrli, *Quantum link homology via trace functor I*, Invent.
   Math. 215 (2019) 383–492, arXiv:1605.03523. (§3, Def. 3.3, §3.7, (3.30).)
 - A. Beliakova, Z. Guliyev, K. Habiro and A. Lauda, *Trace as an alternative decategorification
