@@ -467,7 +467,7 @@ Use the completed cotangent calculation and the exact sequence of roots of unity
 
 ### AI.0:integral.2 Integral crystalline coefficients and perfectoid regularity
 
-**Integral crystalline coefficient interface**. Use the p-completed PD envelope `A_crys` of `(A_inf,ker θ)` from DerivedDeRhamCohomology §PD.7, with its `θ` augmentation and Witt residue map. Show the common coefficient maps commute and the Frobenius extends; no rational period-ring comparison is needed to construct this integral prefix.
+**Integral crystalline coefficient interface**. Use the p-completed PD envelope `A_crys` of `(A_inf,ker θ)` from DerivedDeRhamCohomology §PD.7, with its `θ` augmentation and Witt residue map. On `O_C`, use §PD.7's canonical identification with PadicPeriodRings §§4.1–4.3's `A_cris(O_C)`, preserving the structure map, completion and theta; `A_crys` is the same absolute coefficient ring, not another definition. Show the common coefficient maps commute and the Frobenius extends; no rational period-ring comparison is needed to construct this integral prefix.
 
 PD structure extends the canonical structure on `p` where required; `C` as above.
 

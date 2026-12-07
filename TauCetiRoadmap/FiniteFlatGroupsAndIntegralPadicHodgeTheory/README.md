@@ -986,16 +986,16 @@ This roadmap and its consumers call these supplied objects `aCris` (the carrier 
 `bCris_toBDR` (its period map to `B_dR`), `bCris_frobenius` (its Frobenius) and
 `bCris_generatorIndependent` (the generator-change identifications). They are:
 
-- The `O_{ℂ_p}` carrier `A_cris` of PadicPeriodRings §§4.1–4.3.
+- The `O_{ℂ_p}` carrier `A_cris` of PadicPeriodRings §§5.1–4.3.
 - Its supplied canonical PD `A_inf`-algebra isomorphism from the completed explicit model,
-  preserving `θ_cris` and the logarithmic period; §4.1 supplies compatibility with `G_K`,
+  preserving `θ_cris` and the logarithmic period; §5.1 supplies compatibility with `G_K`,
   Frobenius and the `B_dR^+` map.
-- The supplied localization `B_cris`, obtained by inverting `p` and `t` (§4.1).
-- The supplied injective Galois-compatible period map `B_cris → B_dR` (§4.1).
+- The supplied localization `B_cris`, obtained by inverting `p` and `t` (§5.1).
+- The supplied injective Galois-compatible period map `B_cris → B_dR` (§5.1).
 - The supplied `σ`-semilinear Frobenius of `B_cris`, commuting with `G_K` and sending `t` to
-  `pt` (§4.1).
+  `pt` (§5.1).
 - The supplied canonical identifications under changes of primitive kernel generator or Tate
-  generator (§§3, 4.1).
+  generator (Layers 4–5).
 
 **Checks on the imported interface.**
 
