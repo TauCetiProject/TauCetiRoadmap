@@ -1783,7 +1783,9 @@ the homogeneous problem for `w` with forcing `ℓ − B(g̃, ·)`.
 - `B` is continuous on `H¹(Ω) × H¹(Ω)` with norm at most `Λ + ‖b‖_∞ + ‖c‖_∞`.
 - For `a` almost everywhere symmetric, `B` is symmetric exactly when `b = 0` (pinned
   `energyFormH1_comm_of_isSymm_ae` for the reverse direction). Symmetry of `B` does not force
-  symmetry of `a`: a constant antisymmetric part changes nothing (see the checks).
+  symmetry of `a`: on `H¹₀(Ω)` a constant antisymmetric part changes nothing (see the checks).
+  On `H¹(Ω)` it adds a boundary term: for `a = [[1, −1], [1, 1]]`, `b = c = 0` on `(0, 1)²`,
+  `B(x₁, x₂) = 1` and `B(x₂, x₁) = −1`.
 - For `c ≥ 0` and `b = 0`, `B` is coercive on `H¹₀(Ω)` of a bounded `Ω` with constant
   `λ/(1 + C_P²)`, `C_P` the Poincaré constant `‖u‖_{L²} ≤ C_P‖∇u‖_{L²}`: from
   `B(u,u) ≥ λ‖∇u‖²` and `‖u‖²_{H¹} ≤ (1 + C_P²)‖∇u‖²`. The pinned
@@ -2444,8 +2446,10 @@ State the global Dirichlet theorem on bounded `C^{1,1}` domains in every dimensi
 problem `−aⁱʲ∂ᵢⱼu = f`, `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`, has a unique solution for every
 `f ∈ Lᵖ(Ω)` with `‖u‖_{W^{2,p}(Ω)} ≤ C(n, p, Λ/λ, Ω, η)‖f‖_{Lᵖ(Ω)}` (Chiarenza–Frasca–Longo,
 *Trans. Amer. Math. Soc.* 336 (1993), Theorem 4.4, whose assumption (A) fixes `n ≥ 3` and `a`
-symmetric; Krylov's whole-space estimate above removes both restrictions). The lower dimensions
-also have direct routes, not needed for the theorem: for `n = 1` the problem on an interval is
+symmetric). Symmetry is no restriction, since only `(a + aᵀ)/2` enters, with the same `λ, Λ`
+(Conventions) and a VMO modulus no larger than that of `a`. Krylov's estimate holds on all of
+`ℝⁿ` and gives no boundary estimate, so the dimensions below `3` have their own routes: for
+`n = 1` the problem on an interval is
 `u'' = −f/a` with `1/a ∈ L^∞`, solved by two integrations with the boundary values fixing the
 constants, so the estimate holds for every bounded measurable `a ≥ λ` with no VMO hypothesis;
 for `n = 2` and continuous `a` the theorem is Gilbarg–Trudinger, Theorem 9.15, whose proof
