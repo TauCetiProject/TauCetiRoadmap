@@ -188,7 +188,7 @@ For a compact Deligne–Mumford target `M̄_(g,n)` with the adapter of ComplexCu
 - `M̄_(0,4) → M̄_(0,3)` forgetting the fourth mark: `π_* 1 = 0` since the degree of `π_* 1` is `−2`, and `π_* [pt] = 1` for a point class of the cross-ratio sphere; a definition of `π_*` by unweighted coarse integration gives the same values here because all isotropy is trivial.
 - The self-clutching `ξ : M̄_(0,3) → M̄_(1,1)` onto the boundary point: `ξ_* 1` is the class with `∫^wt_(M̄_(1,1)) (ξ_* 1) ⌣ 1 = ∫^wt_(M̄_(0,3)) 1 = 1`, so `ξ_* 1 = 2[pt]^∨` in terms of the coarse point class, twice the unweighted pushforward of the point.
 
-*Needs:* §0.4; ComplexCurveModuli Layer 8; Orbifolds O5 items 1 and 4; TopologicalSheafCohomology §1.2; CharacteristicClasses C1.2b; AlgebraicTopology Stage 6 item 2.
+*Needs:* §0.4; ComplexCurveModuli Layer 8; Orbifolds §5.1, §5.4; TopologicalSheafCohomology §1.2; CharacteristicClasses C1.2b; AlgebraicTopology Stage 6 item 2.
 
 ### 2.2 The operation `I_(g,n,A)`
 
@@ -248,7 +248,7 @@ Prove the compatibility of the complex orientation of `TX`, the real Cauchy–Ri
 - A map with a nontrivial automorphism acting trivially on the stabilized domain, such as a degree-2 cover of a line in `ℂP²` with no marks: source isotropy `ℤ/2`, target `M̄_(0,0)` undefined, numerical operation weighted by `1/2`.
 - The reflection atlas of ImplicitAtlases §1.1 is not locally orientable and is excluded by the orientation data before any weight is assigned.
 
-*Needs:* AnalyticStableMaps §8.1, §9.1; ImplicitAtlases §1.1, §3.1; Orbifolds O5 item 1; ComplexCurveModuli Layer 8.
+*Needs:* AnalyticStableMaps §8.1, §9.1; ImplicitAtlases §1.1, §3.1; Orbifolds §5.1; ComplexCurveModuli Layer 8.
 
 ### 3.2 The Hodge bundle on nodal stable domains
 
@@ -300,7 +300,7 @@ For general `g` retain the full top Euler class `c_(mg)(𝔼_g^∨ ⊠ TX)` and 
 - The normalization of Kontsevich–Manin (2.10) on `ℂP¹` with `δ = pt`: `H²(|M̄_(1,1)|; ℚ)` is spanned by `[pt]^∨`, of weighted integral `1/2`, and `∫^wt λ₁ = 1/24`, so `λ₁ = (1/12)[pt]^∨` and `I_(1,1,0)(pt) = −(1/12)[pt]^∨`, of weighted integral `−1/24` as above; reading `1/24` as the coefficient of `[pt]^∨` would give `−(1/24)[pt]^∨` and the value `−1/48`.
 - The expansion for `m = 2`: `c₂(L ⊗ V) = c₂(V) + c₁(L)c₁(V) + c₁(L)²`; for `L = 𝔼₁^∨` on `M̄_(1,1)` the last term is `λ₁² = 0` by dimension, and the middle term pairs to zero over `X` against the insertion `1`.
 
-*Needs:* §3.1–§3.3; ImplicitAtlases §5.6; CharacteristicClasses C2 items 1 and 3, C3 item 2; AlgebraicTopology Stage 7 item 1; ComplexCurveModuli Layer 8; Orbifolds O5 item 5.
+*Needs:* §3.1–§3.3; ImplicitAtlases §5.6; CharacteristicClasses C2 items 1 and 3, C3 item 2; AlgebraicTopology Stage 7 item 1; ComplexCurveModuli Layer 8; Orbifolds §5.5.
 
 ### Examples
 
@@ -400,7 +400,7 @@ For non-basic `I_(g,n,A)` and a degree-two last insertion `δ` prove the class-v
 - `ℂP²`, conics: `⟨I_(0,6,2ℓ)(pt, pt, pt, pt, pt, H)⟩ = ⟨2ℓ, H⟩ ⟨I_(0,5,2ℓ)(pt, pt, pt, pt, pt)⟩ = 2 · 1 = 2`, with insertion degrees `22 = d_(0,6,2ℓ)` and `20 = d_(0,5,2ℓ)`, both classes of codimension zero, the right factor counting the single conic through five general points. A model in which the factor is `1` for every nonzero `A` passes the line Check above and gives `1` here.
 - `A = 0`: `⟨0, δ⟩ = 0`, so `π_* I_(g,n,0)(…, δ) = 0`, consistent with §5.4 where the `δ`-insertion is pulled back from `X` and integrates to zero along the fibre.
 
-*Needs:* §5.1, §2.1–§2.2; ComplexCurveModuli §§7.1–7.2; Orbifolds O5 item 5.
+*Needs:* §5.1, §2.1–§2.2; ComplexCurveModuli §§7.1–7.2; Orbifolds §5.5.
 
 ### 5.4 Mapping to a point
 
@@ -491,7 +491,7 @@ On the compact weighted target define, for a separating clutching map `φ_S` and
 - `φ_S : M̄_(1,1) × M̄_(1,1) → M̄_(2,0)` with `n = 0`, `g₁ = g₂ = 1`, at two glued non-isomorphic pointed elliptic curves: no automorphism exchanges the components, the two ordered preimages are distinct, and source and target stabilizers are both `ℤ/2 × ℤ/2`, degree `2 · 4/4 = 2`. `φ_S : M̄_(0,3) × M̄_(1,1) → M̄_(1,2)`: one preimage, source and target stabilizers of order `2`, degree `1 · 2/2 = 1`.
 - `ξ : M̄_(0,3) → M̄_(1,1)`: the boundary point of `M̄_(1,1)` has isotropy of order `2`, the source is a point with trivial isotropy, and `ξ_* 1 = 2 [pt]^∨` as computed in §2.1.
 
-*Needs:* §2.1; ComplexCurveModuli §7.3, D8; Orbifolds O5 item 5; CharacteristicClasses C2 item 1.
+*Needs:* §2.1; ComplexCurveModuli §7.3, D8; Orbifolds §5.5; CharacteristicClasses C2 item 1.
 
 ### 6.5 The spine formula and the capped trace
 
@@ -519,7 +519,7 @@ For the node-matching step consume the two-space evaluation chart and joint mode
 - Two marks on lines in `ℂP²` with the diagonal: the joint model has normal coordinate in `T_x ℂP²`, real dimension `4`. On the locus of smooth-domain maps with distinct marks the fibre over the diagonal is empty, a line being embedded; on `M̄_(0,2)(ℂP², ℓ)`, of complex dimension `4`, the fibre is the collision-bubble stratum (a line with a constant sphere carrying both marks, parametrized by a line and a point on it) of complex dimension `3`, not the expected `2`. The intersection is excess, so neither emptiness nor transversality is used; this is why the constrained models of AnalyticStableMaps §12.1 enter, whose own emptiness Check holds only on the smooth-domain locus.
 - The Künneth comparison for `M̄_(0,3) × M̄_(1,1)`: `H^*(pt) ⊗ H^*(M̄_(1,1); ℚ)` with the weighted pairing `1 · (1/2)` of the product, the product of the factor weights.
 
-*Needs:* §6.5, §2.1; AnalyticStableMaps §12.1; ImplicitAtlases §6.4–§6.5, §7.3; Orbifolds O5 item 1; AlgebraicTopology Stage 5 item 1; TopologicalSheafCohomology §1.2; §0.3.
+*Needs:* §6.5, §2.1; AnalyticStableMaps §12.1; ImplicitAtlases §6.4–§6.5, §7.3; Orbifolds §5.1; AlgebraicTopology Stage 5 item 1; TopologicalSheafCohomology §1.2; §0.3.
 
 ### Examples
 
@@ -594,7 +594,7 @@ Construct the domain cotangent line `L̄_i` on the stable pointed-curve groupoid
 - `M̄_(0,5)`: `∫ ψ̄₁² = 1` and `∫ ψ̄₁ ψ̄₂ = 2`, the values `(n − 3)!/∏ k_i!` for `n = 5`; the comparison `L̄₁^((5)) ≅ π^* L̄₁^((4)) ⊗ 𝒪(D_(1,5))` gives `ψ̄₁^((5)) = a + D` with `a = π^* ψ̄₁^((4))` and `D = [D_(1,5)]`; from `∫ a² = 0`, `∫ a D = ∫_(M̄_(0,4)) ψ̄₁ = 1` and `∫ D² = −1`, `∫ ψ̄₁² = 0 + 2 − 1 = 1`, and `∫ ψ̄₁ ⌣ D = 1 − 1 = 0`, as the restriction law requires (mark `1` lies on the three-pointed component of `D_(1,5)`, where the cotangent class is pulled back from the point `M̄_(0,3)`).
 - `M̄_(1,1)`: `∫^wt ψ̄₁ = 1/24 = ∫^wt λ₁`; the coarse unweighted integral would be `1/12`.
 
-*Needs:* ComplexCurveModuli Layer 5, §7.1 and §7.3; CharacteristicClasses C3 item 2; Orbifolds O4, O5 item 1.
+*Needs:* ComplexCurveModuli Layer 5, §7.1 and §7.3; CharacteristicClasses C3 item 2; Orbifolds Layer 4, §5.1.
 
 ### 8.2 The cotangent line on the stable-map groupoid and the class `ψ_i`
 

@@ -1101,7 +1101,7 @@ For `2g − 2 + n > 0` construct the map `(st, ev)` from the moduli space to `|M
 - For `2g − 2 + n ≤ 0` no map to a coarse Deligne–Mumford space is defined; the unmarked sphere class maps to `X^0`, a point, only.
 - `(g, n) = (0, 5)`: `|M̄_(0,5)|` has real dimension `6g − 6 + 2n = 4` and trivial generic isotropy, so the weighted pairing on it is the ordinary one; for the constant class the map `(st, ev)` is the identity on the first factor times the diagonal `X → X⁵` on the second.
 
-*Needs:* §11.1, §13.2; ComplexCurveModuli Layer 5, Layer 6, Layer 8; Orbifolds O1–O5.
+*Needs:* §11.1, §13.2; ComplexCurveModuli Layer 5, Layer 6, Layer 8; Orbifolds Layers 1–5.
 
 ### 13.4 Exports to Gromov–Witten theory
 

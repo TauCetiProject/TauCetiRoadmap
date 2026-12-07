@@ -1207,7 +1207,7 @@ branch and put `ρ_B=(2π)⁻ᵈ DH_B`.
   an empty level contributes zero sections and zero index.
 
 *Needs:* Layers 1–2; §§6.1–6.3; HamiltonianReduction R3;
-Orbifolds O4/O5 and ConvexityToric T4.
+Orbifolds Layers 4–5 and ConvexityToric T4.
 
 ### 6.6 Global complexified action and shifted semistability
 
@@ -1350,7 +1350,7 @@ T versus T_C invariant-section comparison.
 *Needs:* §§6.1–6.3/6.5; §2.3's complete-field integration;
 LieGroups Layers 6–7 and ConvexityToric T1; DifferentialGeometry Layer 3;
 ComplexKahlerGeometry
-K3/K4/K7; HamiltonianReduction R3; Orbifolds O1/O2/O4.
+K3/K4/K7; HamiltonianReduction R3; Orbifolds Layers 1, 2, 4.
 
 ### 6.7 Shifted Kostant bound and global extension
 
@@ -1518,7 +1518,7 @@ Dolbeault quasi-isomorphism is required or asserted by slice gluing alone.
   on an empty orbifold all groups and the index are zero. For O(n) on ℂP¹,
   twisting by K⁻¹=O(2) gives positive degree n+2 for n≥1.
 
-*Needs:* §§6.2/6.5–6.7; Orbifolds O4/O5; ComplexKahlerGeometry K5a/K5b/K6.0;
+*Needs:* §§6.2/6.5–6.7; Orbifolds Layers 4–5; ComplexKahlerGeometry K5a/K5b/K6.0;
 IndexTheory I6/I7.3 and PseudodifferentialOperators P1–P2 for the smooth elliptic
 floor, extended here to invariant finite charts; Meinrenken Theorem 2.1, p. 5 (v2).
 

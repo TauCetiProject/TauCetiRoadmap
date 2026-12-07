@@ -819,7 +819,7 @@ introduced.
 - Fibre integration over S¹ sends `du∧dθ` to `2π du` and `dθ∧du` to `−2π du`; the
   X-first orientation would give the opposite signs.
 
-*Needs:* Orbifolds O2 item 6; Mathlib `DiffeologicalSpace`, `Diffeology.IsPlot`,
+*Needs:* Orbifolds §2.6; Mathlib `DiffeologicalSpace`, `Diffeology.IsPlot`,
 `Diffeology.DSmooth`, `DiffeologicalSpace.CorePlotsOn`,
 `DiffeologicalSpace.ofCorePlotsOn`, `Diffeology.IsDTopologyCompatible`,
 `Diffeology.IsContDiffCompatible`, `ContMDiffMap`; DifferentialGeometry.
