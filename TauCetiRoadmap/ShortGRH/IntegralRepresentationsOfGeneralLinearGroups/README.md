@@ -1166,7 +1166,7 @@ of `GL_n(k)` for every `n`.
 `Lift_ℤ(β_θ, B)`; taking `k′ = k` and (b), `β_θ|_{GL_n(k)}` is a virtual character of `GL_n(k)` for every `n`.
 
 FiniteReductiveGroups §5.6 (b) also gives the last clause of (d) through Deligne–Lusztig characters; the lift itself is used
-in 5.4.
+in 5.4 and in the method line of 5.3.
 
 *Needs:* 4.2, 4.3, 5.1.
 
@@ -1733,9 +1733,8 @@ in the basis that `P_κ` gives it.
 (d) *The hook number.* `H(κ)` is the product over `τ` of the products of the hook lengths of the Young diagrams with
 rows `λ_κ(τ, 0) ≥ λ_κ(τ, 1) ≥ ⋯`.
 
-*Needs:* 1.1, 1.3 (a)–(d), 2.1 (b), (e), 2.2 (a), 2.3 (a), (c), 2.4 (a), (d); RepresentationTheory/ClassicalGroups
-§0.4 (Complete reducibility over `ℂ`), §3.3 (Highest weight and the classification), §4.1 (Schur products and
-representation multiplicities), §4.2 (Characters are Schur polynomials), §4.3 (The rational character is Laurent);
+*Needs:* 1.1, 1.3 (a)–(d), 2.1 (b), (e), 2.2 (a), 2.3 (a), (c), 2.4 (a), (d) and step (1) of its proof route;
+RepresentationTheory/ClassicalGroups §3.3 (Highest weight and the classification);
 IntegralWeylModulesOfGeneralLinearGroups (Conventions), §0.1 (Standard bideterminant basis and saturation), §3.1 (The
 Fischer norm of a product of leading minors), §3.2 (The Fischer norm of `v_λ` and the slopes of the Weyl and dual Weyl
 lattices).
@@ -1811,7 +1810,7 @@ give distinct orbits; and `τ_P|_{GL_d(k)} = (−1)^{d−1}R_{T_{(d)}}(θ_P)` is
 to the Green datum with value the partition `(1)` at the orbits of the `θ_{P_i}` and the empty partition elsewhere,
 and its degree is `∏_{1≤i≤r}(q^i − 1)/∏_{1≤i≤s}(q^{d_i} − 1)`.
 
-*Needs:* 4.1 (c), 4.3 (b), 4.4, 5.3, 7.2 (a); FiniteReductiveGroups §5.2 (Green's cuspidal characters), §5.4 (b), (d)
+*Needs:* 4.1 (c), 4.3 (b), 4.4, 5.3; FiniteReductiveGroups §5.2 (Green's cuspidal characters), §5.4 (b), (d)
 (The characteristic map of a label), §5.6 (b) (Uniformity and Green functions).
 
 ### 7.4 The inverse of the constant function and the Steinberg character
@@ -2135,7 +2134,7 @@ the space of maps of the multiplicity-free branching rule.
 
 The proof routes of the statements of Layers 1–6 that are derived from the standard theory take results from these
 general roadmaps: RepresentationTheory/CompactGroups §§0.1, 2.2, 2.3, 3.1, 4.1, 6.2 (in 2.4) and ReductiveGroups
-Layer 7c (in 4.4 and 5.3); and from this roadmap of the family RiemannHypothesisForDirichletLFunctions:
+Layer 7c (in 4.4, and in 5.3 through 4.4); and from this roadmap of the family RiemannHypothesisForDirichletLFunctions:
 FiniteReductiveGroups §§5.2, 5.4, 5.6 (in 4.4 and 5.3). Otherwise no section of Layers 1–6 takes a result from a
 roadmap outside this family. They cite these background roadmaps of the family:
 AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 1.5, 3.1, 6.1 (in 2.3 and 6.1),
@@ -2143,14 +2142,15 @@ HolomorphicDiscreteSeriesOfUnitaryGroups §4.1 (a) (in 2.4), GaloisRepresentatio
 (d) (in 5.1 and 6.1), WeilRepresentationsOnBanachSpacesOfData §9.1 (in 6.1, 6.5 and 6.8) and
 AuxiliaryAlgebraAndAnalysisForThetaLifts §2.2 (b) (in 6.8).
 
-Layer 7 takes results from these general roadmaps: RepresentationTheory/ClassicalGroups §§0.4, 3.3, 4.1, 4.2, 4.3, 6.1
-(in 7.1 and 7.9); ReductiveGroups Layer 7c (in 7.2); SmoothRepresentationsOfLocalGroupsPartII §4.1 (in 7.4);
+Layer 7 takes results from these general roadmaps: RepresentationTheory/ClassicalGroups §§3.3, 6.1 (in 7.1 and 7.9);
+ReductiveGroups Layer 7c (in 7.2); SmoothRepresentationsOfLocalGroupsPartII §4.1 (in 7.4);
 SmoothRepresentationsOfLocalGroups §§SR.0.3, SR.2.1, SR.2.2, SR.2a.1, SR.3a.1, SR.3.3, SR.4.1, SR.4.2, SR.4.3 (in 7.6,
 7.7 and 7.8); AutomorphicSpectralTheory §7.0b (in 7.8). It also rests on these roadmaps of the family
 RiemannHypothesisForDirichletLFunctions: IntegralWeylModulesOfGeneralLinearGroups (Conventions), §§0.1, 3.1, 3.2 (in
 7.1), FiniteReductiveGroups §§4.6 (b), 5.2, 5.4, 5.6 (b), 5.11 (a), (b), (d) (in 7.3, 7.4 and 7.5) and
 LocalFactorsOfTwistsAndTypes §2.1 (b), (d) (in 7.6). The paragraphs **In standard terms** also name
-ReductiveGroupsPartII Layers RG2.3 and RG2.4 (in 6.2) and SmoothRepresentationsOfLocalGroups §SR.2.3 (in 6.5).
+RepresentationTheory/ClassicalGroups §4.2 (in 1.3), ReductiveGroupsPartII Layers RG2.3 and RG2.4 (in 6.2) and
+SmoothRepresentationsOfLocalGroups §SR.2.3 (in 6.5).
 
 ## What the library already provides
 
