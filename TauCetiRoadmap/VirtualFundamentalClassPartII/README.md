@@ -1622,7 +1622,7 @@ those of 2.1–2.2. Prove:
   components, so that no reducedness of `Y` is used and its multiplicities enter `β`; on a smooth
   ambient kresch1999b Theorem 3.1 is a statement about `β` (p. 10, lines 334–336 name the rational
   equivalence of this proof). VirtualFundamentalClass §2.5's rational equivalence is Vistoli's
-  (behrend-fantechi1997 Propositions 3.3–3.4), which vistoli1989 Lemmas 3.16 and 4.6 (p. 641, lines 1172–1174
+  (behrend-fantechi1997 Propositions 3.3–3.4), which vistoli1989 Lemmas 3.16 and 4.6 (pp. 641 and 648, lines 1172–1174
   and 1451–1470) build on a reduced equidimensional scheme by normalising a blow-up; there it has the
   same boundary as `β`, and no statement here uses that the two agree in `W_*`;
 - `β(Y′, X)` commutes with smooth base change `Y_1 → Y` (kresch1999b Proposition 2.1, p. 6, lines 205–207, and
