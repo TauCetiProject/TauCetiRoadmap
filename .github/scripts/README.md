@@ -185,10 +185,14 @@ kind:
   that has neither such a line nor a Dependencies subsection;
 - `UNSECTIONED: path:line: <layer>: N characters`: a layer without sections
   longer than `--layer-limit` (8000 by default), which cannot be cited or
-  scheduled in parts.
+  scheduled in parts;
+- `SLUG: path:line: *slug*: <why>`: a slug in italics in a statement of
+  dependency that no unit of the README, or more than one, defines, so that it
+  creates no need (it may name another roadmap's statement).
 
 CYCLE, UNRESOLVED and HELD are errors and exit 1; NO-NEEDS and UNSECTIONED are
-warnings unless `--strict`. A last line counts the findings by kind.
+warnings unless `--strict`, and SLUG is never an error. A last line counts the
+findings by kind.
 
 Before opening a pull request, check the roadmaps it changes, each named by an
 id, a directory name or a path:
@@ -239,7 +243,11 @@ roadmaps' READMEs:
   about, `*Needs (dimension):*`): bare ids and `Layer k` of its own roadmap
   (among bare ids, any of the shape of the README's own section labels that do
   not read as ids on their own: `V6` and `V4.Other` where a section is labelled
-  `**V4.Core — ...**`), and
+  `**V4.Core — ...**`), slugs of its own (a hyphenated name in italics,
+  `*local-haar-character*`, needs the one unit whose heading has it in a
+  parenthesis or that defines it right after a bold label, `**Normalized local
+  Haar measures.** (*local-haar-character*)`; a slug no unit or several units
+  define needs nothing, and `check_sections.py` lists it as `SLUG`), and
   citations of other roadmaps (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
   `Name Layers 3 and 5`, `Name A5.3`; a name may also be written
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,

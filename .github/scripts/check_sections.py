@@ -16,11 +16,14 @@ kind:
     NO-NEEDS: path:line: <unit>                 no *Needs:* or *Prerequisites:* line (a sectionless
                                                 layer: neither one nor a Dependencies subsection)
     UNSECTIONED: path:line: <layer>: N characters   a layer without sections longer than --layer-limit
+    SLUG: path:line: *slug*: <why>             a slug in italics in a statement of dependency that no unit
+                                                of the README, or more than one, defines: it creates no need
 
 A cycle is printed once per group of mutually reachable units with a member in a roadmap asked about:
 a shortest cycle of the group, with the README line of each edge. The edges `goals/cycle-exceptions.toml`
 sets aside are not followed. CYCLE, UNRESOLVED and HELD are errors; NO-NEEDS and UNSECTIONED are warnings
-unless `--strict`. The exit status is 1 when an error is printed, 2 on a usage error.
+unless `--strict`; SLUG is never an error, as a slug may name another roadmap's statement. The exit status
+is 1 when an error is printed, 2 on a usage error.
 
 With `--base REV`, a commit of the local repository, it reads the READMEs at REV as well and prints only
 the findings that are new in a README whose text differs from REV: a cycle group with a unit of such a
@@ -52,7 +55,7 @@ from roadmap_ids import Ids, Unresolved
 ROOT = gg.ROOT
 SCRIPT = ".github/scripts/check_sections.py"
 LAYER_LIMIT = 8000
-KINDS = ("CYCLE", "UNRESOLVED", "HELD", "NO-NEEDS", "UNSECTIONED")
+KINDS = ("CYCLE", "UNRESOLVED", "HELD", "NO-NEEDS", "UNSECTIONED", "SLUG")
 ERRORS = {"CYCLE", "UNRESOLVED", "HELD"}
 LINE_IN_REASON = re.compile(r"\bline \d+")
 
@@ -138,6 +141,12 @@ def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int, gone=
             out.append(Finding("UNSECTIONED", rm.rel, u.line,
                                f"UNSECTIONED: {readme(rm)}:{u.line}: {slug[u]}: {size} characters",
                                frozenset({slug[u]}), frozenset({rm.rel})))
+    for rm in active:
+        tree.refs(rm)
+        for line, name, n in rm.slug_misses:
+            why = "no unit of the README defines it" if n == 0 else f"{n} units of the README define it"
+            out.append(Finding("SLUG", rm.rel, line, f"SLUG: {readme(rm)}:{line}: *{name}*: {why}",
+                               frozenset({name}), frozenset({rm.rel})))
     merged: dict[str, Finding] = {}
     for f in out:
         if f.text in merged:
@@ -154,7 +163,7 @@ def readmes_at(root: pathlib.Path, top: str = gu.ROADMAP_DIR) -> dict[str, bytes
 
 
 def is_error(f: Finding, strict: bool, new_readmes: set[str] = frozenset()) -> bool:
-    return f.kind in ERRORS or strict or f.rel in new_readmes
+    return f.kind in ERRORS or f.kind != "SLUG" and (strict or f.rel in new_readmes)
 
 
 def summary(found: list[Finding], errors: int, what: str) -> str:

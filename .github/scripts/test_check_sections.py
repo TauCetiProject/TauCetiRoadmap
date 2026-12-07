@@ -141,16 +141,18 @@ class CheckSectionsTest(unittest.TestCase):
 
     def test_command(self) -> None:
         clean = "# Roadmap: clean\n\n### 1.1 One\n\n*Needs:* none.\n\n### 1.2 Two\n\n*Needs:* 1.1.\n"
-        warned = clean + "\n### 1.3 Three\n"
+        warned = clean.replace("*Needs:* 1.1.", "*Needs:* 1.1; *other-target*.") + "\n### 1.3 Three\n"
         root = self.tree("command", {"Alpha": ALPHA, "Beta": BETA, "Clean": clean, "Warned": warned})
         run, _env = self.command(root)
         code, output = run("--roadmap", "Clean")
         self.assertEqual(code, 0, output)
         self.assertIn("check_sections: TauCetiRoadmap/Clean: 0 CYCLE, 0 UNRESOLVED, 0 HELD, 0 NO-NEEDS, "
-                      "0 UNSECTIONED; 0 errors.", output)
+                      "0 UNSECTIONED, 0 SLUG; 0 errors.", output)
         code, output = run("--roadmap", "Warned")
         self.assertEqual(code, 0, output)
         self.assertIn("NO-NEEDS: TauCetiRoadmap/Warned/README.md:11: Warned.1.3\n", output)
+        self.assertIn("SLUG: TauCetiRoadmap/Warned/README.md:9: *other-target*: no unit of the README defines it\n",
+                      output)
         self.assertEqual(run("--roadmap", "Warned", "--strict")[0], 1)
         code, output = run("--all", "--layer-limit", "400")
         self.assertEqual(code, 1, output)
@@ -166,7 +168,7 @@ class CheckSectionsTest(unittest.TestCase):
         self.commit(root, env)
         code, output = run("--base", "HEAD")
         self.assertEqual((code, output), (0, "check_sections: new against HEAD in 0 changed READMEs: 0 CYCLE, "
-                                             "0 UNRESOLVED, 0 HELD, 0 NO-NEEDS, 0 UNSECTIONED; 0 errors.\n"))
+                                             "0 UNRESOLVED, 0 HELD, 0 NO-NEEDS, 0 UNSECTIONED, 0 SLUG; 0 errors.\n"))
         # pre-existing findings in a touched README pass, even moved down the file
         self.write(root, "Alpha", ALPHA.replace("## Layer 1: base\n", "## Layer 1: base\n\nMore text.\n"))
         code, output = run("--base", "HEAD")
@@ -198,7 +200,7 @@ class CheckSectionsTest(unittest.TestCase):
         self.write(root, "Alpha", ALPHA.replace("*Needs:* Beta §9.9.", "*Needs:* Beta §8.8."))
         code, output = run("--base", "HEAD", "--roadmap", "Beta")
         self.assertEqual((code, output.splitlines()[-1]), (0, "check_sections: new against HEAD in 0 changed READMEs: "
-                         "0 CYCLE, 0 UNRESOLVED, 0 HELD, 0 NO-NEEDS, 0 UNSECTIONED; 0 errors."), output)
+                         "0 CYCLE, 0 UNRESOLVED, 0 HELD, 0 NO-NEEDS, 0 UNSECTIONED, 0 SLUG; 0 errors."), output)
         code, output = run("--base", "HEAD", "--roadmap", "Gamma")
         self.assertEqual(code, 1, output)
         self.assertEqual(output.splitlines()[0], "NO-NEEDS: TauCetiRoadmap/Gamma/README.md:3: Gamma.1.1")
@@ -352,7 +354,6 @@ Kato §1.4 and the bound, 1.3.
         ])
 
 
-
     def test_own_labels(self) -> None:
         # a label of the README's own that does not read as a section id (`V4.Core`) is read where a bare id is,
         # and after an author's comma; one of its shape that names nothing is unresolved (`V4.Missing`, `V6`)
@@ -375,6 +376,51 @@ Kato §1.4 and the bound, 1.3.
             (11, "Alpha §V4.Core", "section line 5"),
             (11, "Alpha §V6", None),
         ])
+
+
+    def test_slugs(self) -> None:
+        # a hyphenated slug in italics names the one unit of the README that defines it, in a heading's parenthesis
+        # or right after a bold label; one defined nowhere or twice creates no need and is reported, never as an
+        # error; an italic word is no slug, one right after a citation is the cited roadmap's, and a cue governs one
+        text = """# Roadmap: alpha
+
+## Layer 1: one
+
+### 1.1 One (*first-target*)
+
+*Needs:* *second-target*; *first-target*; *twice-defined*; *nowhere-defined*; *emphasis*.
+
+### 1.2 Two
+
+**The second statement.** (*second-target*) Text.
+
+**Again.** *twice-defined* Text.
+
+*Needs:* *first-target*.
+
+### 1.3 Three
+
+**Once more.** (*twice-defined*) Text.
+
+*Needs:* nothing without *fourth-target*; Beta §1.1 *first-target*.
+
+### 1.4 Four (*fourth-target*)
+
+*Needs:* *twice-defined* in 1.3, as *third-target*.
+
+**Third.** (*third-target*)
+"""
+        root = self.tree("slugs", {"Alpha": text, "Beta": BETA})
+        readme = "TauCetiRoadmap/Alpha/README.md"
+        self.assertEqual([f.text for f in cs.findings(root, {"TauCetiRoadmap/Alpha"}, 8000)], [
+            f"CYCLE: Alpha.1.1 -> Alpha.1.2 -> Alpha.1.1 ({readme}:7; {readme}:15)",
+            f"SLUG: {readme}:7: *nowhere-defined*: no unit of the README defines it",
+            f"SLUG: {readme}:7: *twice-defined*: 2 units of the README define it",
+            f"SLUG: {readme}:25: *twice-defined*: 2 units of the README define it",
+        ])
+        self.assertEqual([r for r in self.needs_read(root, "Alpha") if r[0] >= 21], [
+            (21, "Alpha *fourth-target*", "section line 23"), (21, "Beta §1.1", "section line 3"),
+            (25, "Alpha §1.3", "section line 17"), (25, "Alpha *third-target*", "section line 23")])
 
 
 if __name__ == "__main__":

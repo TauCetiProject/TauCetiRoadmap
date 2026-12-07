@@ -1147,6 +1147,7 @@ class Roadmap:
         self.statements: dict[tuple[str, int], list] = {}   # (source, start) -> its clauses
         self.cite_spans: list[tuple[int, int, str]] = []    # (start, end, roadmap) of each citation
         self.plain = ""                                     # the text as `Tree.refs` reads it
+        self.slug_misses: list[tuple[int, str, int]] = []   # (line, slug, units defining it) of an unread slug
         self._heads = self._kinds = self._deps = self._leading = None
 
     def heading_rows(self) -> list[tuple[int, int]]:
@@ -1889,6 +1890,28 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
     return out
 
 
+# a target named by a slug in italics (`*local-haar-character*`): hyphenated, so that no italic word is one
+SLUG = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)+"
+SLUG_CITE = re.compile(r"(?<![\w*`])\*(" + SLUG + r")\*(?![\w*`])")
+# where a slug is defined: in a heading's parenthesis, or right after a bold label, in a parenthesis or not
+# (`**Normalized local Haar measures.** (*local-haar-character*)`)
+SLUG_IN_HEADING = re.compile(r"\(\*(" + SLUG + r")\*\)")
+SLUG_AFTER_BOLD = re.compile(r"\*\*[^*\n]+\*\*[ \t]*\n?[ \t]*\(?\*(" + SLUG + r")\*(?![\w*])")
+
+
+def slug_definitions(rm: Roadmap) -> dict[str, set]:
+    """Each slug the README defines, with the units whose text holds a definition of it."""
+    rm.units()
+    out: dict[str, set] = collections.defaultdict(set)
+    for no, kind, label, _rest in rm.readme.rows:
+        if kind == "heading":
+            for m in SLUG_IN_HEADING.finditer(label):
+                out[m.group(1)].add(rm.owner[no])
+    for m in SLUG_AFTER_BOLD.finditer(rm.plain):
+        out[m.group(1)].add(rm.owner[bisect.bisect_right(rm.readme.starts, m.start())])
+    return {slug: units - {None} for slug, units in out.items()}
+
+
 OWN_LABEL = r"\d+[a-z]?(?:\.[0-9A-Za-z]+)*"     # after a letter prefix
 
 
@@ -2031,6 +2054,25 @@ class Tree:
         own = own_labels(rm)
         spans = [("*Needs:*", no, a, b) for no, a, b in rm.needs]
         spans += [("Dependencies", no, a, b) for no, _lvl, a, b in rm.dependency_subsections()]
+        # a slug of the README's own that one unit defines is that unit; right after a citation it is the
+        # cited roadmap's (`RG2.3.7 *lang-theorem*`)
+        slugs = slug_definitions(rm)
+        cited_to = {e for _s, e in cite_pos}
+        rm.slug_misses = []
+        for source, no, a, b in spans:
+            for m in SLUG_CITE.finditer(text, a, b):
+                if a + len(text[a:m.start()].rstrip()) in cited_to:
+                    continue
+                units = slugs.get(m.group(1), set())
+                if len(units) != 1:
+                    rm.slug_misses.append((bisect.bisect_right(rd.starts, m.start()), m.group(1), len(units)))
+                    continue
+                u = next(iter(units))
+                out.append(Ref(m.start(), u, u.own, False, f"{rm.name}:{no}",
+                               f"{rm.name} *{m.group(1)}* ({source})"))
+                out[-1].span = m.span()
+                cite_pos.append(m.span())
+        cite_pos.sort()
         rm.statements = {}
         for source, no, a, b in spans:
             clauses = statement_clauses(text, a, b, self.names | unknown, cite_pos, after_of, own)
