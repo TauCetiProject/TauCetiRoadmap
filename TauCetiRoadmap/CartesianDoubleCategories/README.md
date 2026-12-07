@@ -68,7 +68,18 @@ names. Among them `Suggested.lean` declares `PseudoDoubleCategoryStruct`,
 `PseudoDoubleCategory`, `Globular`, `Companion`, `Conjoint`, `LooseProduct`, `LocalProduct`,
 `LooseCoproduct`, `LocalCoproduct`, `Tabulator`, `HasTabulators`, `IsUnitPure`, `IsInclusion`,
 `HasBeckChevalley` and `IsCommuter`; the first five restate Equipments 0.1 and 2.1 with all
-their laws, because that file cannot import the implementation of Equipments.
+their laws, because that file cannot import the implementation of Equipments. It also declares
+`Globular.IsInvertible` (a globular cell with a two-sided inverse), `Tabulator.strongCell` and
+`Tabulator.IsStrong` (the comparison `l^* ⊙ r_! ⟶ m` of 2.2 and its invertibility),
+`beckChevalleyCell` (the comparison `bc` of 3.1) and `slide` (the globular cell `α_!` of 4.1).
+Its six theorems are:
+
+- `exists_localProduct_of_looseProduct`, the formula for `m ∧ n` of 1.2;
+- `exists_localCoproduct_of_looseCoproduct`, the formula for `m ∨ n` of 1.3;
+- `mono_of_isInclusion`, the first half of item 1 of the theorem of 2.4;
+- `isPullback_of_tabulator`, item 2 of the theorem of 3.2;
+- `isInvertible_beckChevalleyCell_of_isStrong`, item 3 of the theorem of 3.2;
+- `isCommuter_of_isInvertible`, the statement of 4.1 that an invertible cell is a commuter.
 
 ## Layer 0: cartesian and cocartesian double categories
 
@@ -557,7 +568,10 @@ is a tabulator of the kernel `f_! ⊙ f^*`; strongness gives
 **API.** An equipment is *functionally complete* (`IsFunctionallyComplete`) when it has
 strong monic tabulators; a flat equipment with strong tabulators is functionally complete by
 2.1. In a unit-pure equipment with strong tabulators, `f` is an inclusion iff `Mono f`, as a
-`simp`-normal equivalence.
+`simp`-normal equivalence. Lambert [La22, Definition 4.8] states the condition on the legs
+`l`, `r` of a tabulator `T` not as joint monicity but as `(l_! ⊙ l^*) ∧ (r_! ⊙ r^*) ≅ U_T`,
+which says that `⟨l, r⟩ : T ⟶ a × b` is an inclusion; in a unit-pure cartesian equipment with
+strong tabulators the two conditions are equivalent, by the theorem.
 
 **Checks.**
 
@@ -704,7 +718,8 @@ Beck–Chevalley condition, `β` is invertible whenever both squares are pullbac
 
 The proof applies the identification of Equipments 3.4 and the fact that loose composition of
 cells preserves invertible globular cells, which follows from functoriality of `hcomp` and the
-interchange law (Equipments 0.1). The source proves the statement by citation.
+interchange law (Equipments 0.1). The source asserts the statement in one sentence, without the
+identification.
 
 **API.** The same statement for the comparison `∐_{h,k} ((f, g)^* n) ⟶ (p, q)^* (∐_{u,v} n)`
 with `n : x' ⇸ y'`, which uses the two squares in the other orientation; the special cases in
