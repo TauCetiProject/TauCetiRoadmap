@@ -1877,9 +1877,9 @@ Let `R` be a commutative ring, `n ≥ 1` and `g ∈ M_n(R)`. Prove:
    `M_n(R)` is `R[g] = Algebra.adjoin R {g}`, free over `R` with basis `1, g, …, g^(n−1)`. For
    `g ∈ GL_n(R)` its centralizer in `GL_n(R)` is the group of units of `R[g]`, and in `SL_n(R)` the
    elements of `R[g]` of determinant one.
-2. `trace_conjLinear`: for `A ∈ GL_n(R)`, the `R`-linear map `c_A : X ↦ A X A⁻¹` of `M_n(R)` has
-   trace `tr A · tr A⁻¹`, and its restriction to `𝔰𝔩_n(R) = ker tr` (the carrier of Mathlib's
-   `LieAlgebra.SpecialLinear.sl (Fin n) R`) has trace `tr A · tr A⁻¹ − 1`.
+2. `exists_trace_conj_sl`: for `A ∈ GL_n(R)`, the `R`-linear map `c_A : X ↦ A X A⁻¹` of `M_n(R)`
+   maps `𝔰𝔩_n(R) = ker tr` (the carrier of Mathlib's `LieAlgebra.SpecialLinear.sl (Fin n) R`) into
+   itself, and its restriction there has trace `tr A · tr A⁻¹ − 1`.
 
 The route. Item 1: over a field `k`, a separable characteristic polynomial `χ_g` has `n` distinct
 roots in an algebraic closure `k̄`, so `g` is diagonalizable over `k̄` with distinct eigenvalues; a
@@ -1892,14 +1892,16 @@ injective after reduction to every residue field, hence split injective; the ind
 `M_n(R)/R[g] → M_n(R)`, `X ↦ g X − X g`, is likewise injective modulo every maximal ideal (by the
 dimension count over the residue field), hence injective, so the kernel of `X ↦ g X − X g` is
 `R[g]`. The statements for `GL_n` and `SL_n` follow, since an inverse of an element of `R[g]` lies
-in `R[g]` by Cayley–Hamilton. Item 2: `c_A = LinearMap.mulLeft R A ∘ₗ LinearMap.mulRight R A⁻¹`,
-whose matrix in the basis of matrix units is a Kronecker product of `A` and `(A⁻¹)ᵀ`, of trace
-`tr A · tr A⁻¹` (Mathlib `Matrix.trace_kronecker`); the matrix unit `E₁₁` spans a complement of
-`𝔰𝔩_n(R)` over every `R` (`tr E₁₁ = 1`), on which `c_A` induces the identity of
-`M_n(R)/𝔰𝔩_n(R) ≅ R` because `tr(A X A⁻¹) = tr X`. *Needs:* Mathlib `Matrix.discr`,
+in `R[g]` by Cayley–Hamilton. Item 2: `c_A = LinearMap.mulLeft R A ∘ₗ LinearMap.mulRight R A⁻¹`
+has trace `tr A · tr A⁻¹` on `M_n(R)` (Tau Ceti `Matrix.trace_mulLeft_comp_mulRight` at
+`B = A⁻¹`) and preserves `𝔰𝔩_n(R)` because `tr(A X A⁻¹) = tr X`; `𝔰𝔩_n(R)` is free with basis the
+`E_ij`, `i ≠ j`, and the `E_ii − E_nn`, `i < n`; the matrix unit `E₁₁` spans a complement of it
+over every `R` (`tr E₁₁ = 1`), and `c_A` induces the identity of `M_n(R)/𝔰𝔩_n(R) ≅ R`, so the
+trace on `M_n(R)` is the trace on `𝔰𝔩_n(R)` plus `1`. *Needs:* Tau Ceti
+`Matrix.trace_mulLeft_comp_mulRight`; Mathlib `Matrix.discr`,
 `Polynomial.discr`, `Subalgebra.centralizer`, `Algebra.adjoin`, `minpoly`,
 `Matrix.aeval_self_charpoly`, `LinearMap.trace`, `LinearMap.mulLeft`,
-`LinearMap.mulRight`, `Matrix.trace_kronecker`, `LieAlgebra.SpecialLinear.sl`.
+`LinearMap.mulRight`, `Matrix.traceLinearMap`, `LieAlgebra.SpecialLinear.sl`.
 
 **Checks.**
 
@@ -2148,7 +2150,7 @@ Vaccarino's ring, the good filtration of `k[M_n^m]` and the surjectivity of rest
 words in `GL_n` and `SL_n`, the good filtration of `ℤ[M_2^m]` in the sense of
 IntegralHeckeAndGaloisDeterminants §6.4, the invariants of tuples of `2 × 2` matrices over every
 commutative ring with the polynomial ring for pairs, the centralizer of a matrix with invertible
-discriminant and the trace of the adjoint action on `𝔤𝔩_n` and `𝔰𝔩_n`, the invariants of quiver
+discriminant and the trace of the adjoint action on `𝔰𝔩_n`, the invariants of quiver
 representations (Le Bruyn–Procesi, Donkin) with the reduction to matrix tuples and the
 determinantal description of semi-invariants, and the matrix invariants of `O_n` and `Sp_(2l)`
 with the relations for `O_n` (Layer 10, §§10.1–10.13). Neither QuiverRepresentations nor
@@ -2204,7 +2206,9 @@ character theory of `SL_2` (characters of representations, irreducibility throug
 traces) belongs to GeometricTopologyPartII §§2.1–2.2; the Amitsur–Levitzki theorem belongs to
 AmitsurLevitzki; the centralizer of one endomorphism of a vector space, cyclic vectors and the
 double commutant to CommutingMatricesAndSchursBound Layers 1–2, of which §10.11 is the extension
-to commutative rings under an invertible discriminant; rational cohomology of affine group schemes
+to commutative rings under an invertible discriminant; the trace `tr A · tr B` of `X ↦ A X B` on
+`M_n(R)` is already in Tau Ceti (`Matrix.trace_mulLeft_comp_mulRight`), and §10.11 item 2 uses it;
+rational cohomology of affine group schemes
 to ReductiveGroups §1.1; good filtrations of rational modules of split reductive groups over a
 field, with Donkin's criterion and their acyclicity, to LanglandsParameterStacks §4.1. Not
 treated: the exact value of the Nagata–Higman index beyond the values quoted in §10.7, degree
@@ -2250,7 +2254,7 @@ and is the form consumers use in `Λ_R`. Projection to `d < n` need not preserve
   `AlgebraicIndependent`, `RingHom.ker`, `Ideal.span`, `Ideal.Quotient.mkₐ`, `Module.Flat`,
   `FreeMonoid.toList`, `FreeGroup.lift`, `MvPolynomial.eval₂`, `Polynomial.coeff`,
   `Matrix.adjugate`, `Matrix.discr` (`Matrix.discr_fin_two`), `Polynomial.discr`,
-  `Matrix.trace_kronecker`, `LinearMap.mulLeft`, `LinearMap.mulRight`,
+  `Matrix.traceLinearMap`, `LinearMap.mulLeft`, `LinearMap.mulRight`,
   `LieAlgebra.SpecialLinear.sl`.
 
 ### From Tau Ceti
@@ -2370,12 +2374,15 @@ with its parity and composition bounds, `TauCeti.BrauerDiagram.relabel`, `TauCet
 (`= −2l`) and `TauCeti.piTensorProductMap_comp_symplecticCup`.
 
 Layer 10, matrix inputs and invariant theory (`LinearAlgebra/Matrix/Trace/FinTwo.lean`,
-`LinearAlgebra/Matrix/GeneralLinearGroup/InnerAut.lean`, `Algebra/Bialgebra/ComoduleAlgebra.lean`,
+`LinearAlgebra/Matrix/Trace/LinearMap.lean`, `LinearAlgebra/Matrix/GeneralLinearGroup/InnerAut.lean`,
+`Algebra/Bialgebra/ComoduleAlgebra.lean`,
 `Algebra/Bialgebra/ComoduleAlgebra/LinearlyReductive.lean`,
 `Algebra/AlgebraicGroup/GeneralLinear/Coordinate/HopfAlgebra.lean`,
 `Algebra/AlgebraicGroup/GeneralLinear/LinearlyReductive/Basic.lean`):
 `Matrix.sq_eq_trace_smul_sub_det_smul_one_fin_two` (`A² = (tr A) A − (det A) 1`),
 `Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two` (the Fricke commutator identity),
+`Matrix.trace_mulLeft_comp_mulRight` (over a commutative semiring, `X ↦ A X B` on `M_n` has trace
+`tr A · tr B`; §10.11 item 2),
 `Matrix.ProjGenLinGroup.innerAut_bijective` (the points of `PGL_n` over a local ring are the
 algebra automorphisms of `M_n`), `TauCeti.ComoduleAlgebra.coinvariants` (the equalizer of the
 coaction and `a ↦ a ⊗ 1`), `TauCeti.ComoduleAlgebra.comap_map_coinvariants`,

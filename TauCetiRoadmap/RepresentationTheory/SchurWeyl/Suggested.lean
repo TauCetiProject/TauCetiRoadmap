@@ -43,7 +43,7 @@ every commutative ring with base change and the surjectivity of restriction to `
 multilinear Cayley–Hamilton identity, the trace polynomials of words in
 `SL_n`, the integral invariants of tuples of `2 × 2` matrices with the polynomial ring for pairs of
 matrices, the centralizer of a matrix with invertible discriminant and the trace of the adjoint
-action, the invariants of quiver representations by traces (Le Bruyn–Procesi) and by
+action on `𝔰𝔩_n`, the invariants of quiver representations by traces (Le Bruyn–Procesi) and by
 characteristic coefficients (Donkin) of oriented cycles, the matrix semi-invariants as
 determinants, and the matrix invariants of the orthogonal and symplectic groups (Layer 10).
 
@@ -59,7 +59,13 @@ fundamental theorem, the symplectic harmonic classification `ℓ(λ) ≤ l` and 
 multiplicity spaces (only the two-strand `TauCeti.symplecticCupCap` exists, no cup-cap at an
 arbitrary pair of slots). Of Layer 10, the invariants of `GL_n^g` (§10.6) are not stated: the
 conjugation action on the determinant localization has no carrier at the pins. Nor are Zubkov's
-relations (no carrier for the symbolic ring `N_σ`). The Vaccarino comparison of §10.8 item 3 is
+relations (no carrier for the symbolic ring `N_σ`), the relations for `O_n` of §10.13 item 2 (no
+carrier for its symbolic ring `N_σ` or for Lopatin's elements `σ_(t,r)`), the determinantal
+spanning set of the semi-invariants of a general quiver of §10.12 item 4, of which only the
+Kronecker case `kroneckerSemiInvariants_eq_adjoin_det` is stated (no carrier gives the matrix over
+`K[Rep(Q, α)]` obtained by substituting the generic representation into a map of the additive
+category of paths of `Q`), or the vanishing of `Hⁱ(GL_n, R[M_n^m])` for `i > 0` of §10.8 item 4
+(no carrier for the rational cohomology of `GL_n`). The Vaccarino comparison of §10.8 item 3 is
 not stated separately: Vaccarino's isomorphism is IntegralHeckeAndGaloisDeterminants §0.4's, and
 the equality of `ℤ[M_n^m]^{GL_n}` with its subring `E_X(n)` follows at once from
 `schemeMatrixInvariants_eq_adjoin_charCoeffWord` at `R = ℤ`, since `E_X(n)` consists of invariants
@@ -714,14 +720,18 @@ theorem centralizer_eq_adjoin_of_isUnit_discr {R : Type*} [CommRing R] {n : ℕ}
     (g : Matrix (Fin n) (Fin n) R) (hg : IsUnit g.discr) :
     Subalgebra.centralizer R {g} = Algebra.adjoin R {g} := sorry
 
-/-- **The trace of the adjoint action** (§10.11 item 2): conjugation by `A` on `M_n(R)` has trace
-`tr A · tr A⁻¹`. -/
-theorem trace_conjLinear {R : Type*} [CommRing R] {n : ℕ} (A : GL (Fin n) R) :
-    LinearMap.trace R (Matrix (Fin n) (Fin n) R)
-        (LinearMap.mulLeft R (A : Matrix (Fin n) (Fin n) R) ∘ₗ
-          LinearMap.mulRight R ((A⁻¹ : GL (Fin n) R) : Matrix (Fin n) (Fin n) R)) =
-      (A : Matrix (Fin n) (Fin n) R).trace *
-        ((A⁻¹ : GL (Fin n) R) : Matrix (Fin n) (Fin n) R).trace := sorry
+/-- **The trace of the adjoint action on `𝔰𝔩_n`** (§10.11 item 2): for `n ≥ 1`, conjugation
+`X ↦ A X A⁻¹` by `A ∈ GL_n(R)` maps `𝔰𝔩_n(R) = ker tr` into itself, and its restriction there has
+trace `tr A · tr A⁻¹ − 1`. -/
+theorem exists_trace_conj_sl {R : Type*} [CommRing R] {n : ℕ} (hn : 1 ≤ n) (A : GL (Fin n) R) :
+    ∃ f : LinearMap.ker (Matrix.traceLinearMap (Fin n) R R) →ₗ[R]
+        LinearMap.ker (Matrix.traceLinearMap (Fin n) R R),
+      (∀ X, (f X : Matrix (Fin n) (Fin n) R) =
+        (A : Matrix (Fin n) (Fin n) R) * (X : Matrix (Fin n) (Fin n) R) *
+          ((A⁻¹ : GL (Fin n) R) : Matrix (Fin n) (Fin n) R)) ∧
+      LinearMap.trace R _ f =
+        (A : Matrix (Fin n) (Fin n) R).trace *
+          ((A⁻¹ : GL (Fin n) R) : Matrix (Fin n) (Fin n) R).trace - 1 := sorry
 
 /-! ### Quiver representations (§10.12) -/
 
