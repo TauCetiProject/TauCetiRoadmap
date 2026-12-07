@@ -26,11 +26,13 @@ with incompressible torus boundary is a graph manifold exactly when all its JSJ 
 fibred; Waldhausen's uniqueness of the minimal decomposition up to isotopy and his classification,
 by decorated decomposition graphs, of the graph manifolds that are neither Seifert fibred nor torus
 bundles over the circle; and, for Neumann's plumbing graphs,
-that every graph manifold is plumbed and, for graphs whose vertices all have genus `≥ 0`, that
-`H₁` of a closed plumbed manifold is the cokernel of the intersection matrix plus free parts, that
-the moves of Neumann's oriented plumbing calculus preserve the plumbed manifold, and Neumann's
-theorem that two such graphs give orientation-preservingly homeomorphic closed manifolds exactly
-when they are related by these moves, with a unique normal form.
+that every graph manifold is plumbed, that Neumann's moves preserve the plumbed manifold, and, for
+graphs whose vertices all have genus `≥ 0`, that `H₁` of a closed plumbed manifold is the cokernel
+of the intersection matrix plus free parts and Neumann's theorem that two such graphs give
+orientation-preservingly homeomorphic closed manifolds exactly when they are related by the moves
+of his oriented calculus. Under his full calculus every plumbing graph without arrows reduces to a
+normal form, unique up to isomorphism, which can have vertices of negative genus when the graph
+has none.
 
 Six neighbours matter most. [GeometricTopology](../GeometricTopology/README.md) supplies Seifert
 fibred spaces with their base orbifolds and classification (Layer 8.4), knot exteriors and Dehn
@@ -342,7 +344,9 @@ Let `M = M₁ ∪_φ M₂` along boundary tori `T₁ ⊆ ∂M₁`, `T₂ ⊆ ∂
 carrying the fibre slope of `T₁` to that of `T₂`. Prove: the Seifert fibrations glue to a Seifert
 fibration of `M` (the fibred collars of §2.1 match after an isotopy of `φ` to a fibre-preserving
 map); for a boundary section `τ` on `T₁` and boundary sections `σ₁`, `σ₂` on the other boundary
-tori, `e(M; σ₁, σ₂) = e(M₁; σ₁, τ) + e(M₂; σ₂, φ(τ))`. The same holds for a self-gluing
+tori, `e(M; σ₁, σ₂) = e(M₁; σ₁, τ) + e(M₂; σ₂, φ(τ))` (the sections of §2.3 over the two pieces
+glue along `τ`, and `e` is the sum of `−βᵢ/αᵢ` over the fibred solid tori removed from both). The
+same holds for a self-gluing
 `M₁ / φ` between two boundary tori of one piece, with `e(M₁/φ; σ) = e(M₁; σ, τ, φ(τ))`.
 
 **Checks.**
@@ -438,7 +442,10 @@ neighbourhood of a regular fibre, equivalently the exterior in `D² × S¹` of a
 `p μ + q λ` on a concentric torus. Prove: base an annulus, one exceptional fibre of multiplicity `q`;
 on the outer torus the fibre slope is `p μ + q λ`; on the inner torus the fibre slope is the
 framing of the cable curve induced by the concentric torus, and its meridian `μ_K` is a boundary
-section; for an outer section `σ = a μ + b λ` (`a q − b p = 1`), `e(C(p, q); σ, μ_K) = b / q`. A
+section; for an outer section `σ = a μ + b λ` (`a q − b p = 1`), `e(C(p, q); σ, μ_K) = b / q`
+(a section of `V(p, q)` minus its core with outer slope `σ` meets the cable curve once, since
+`σ · h = 1`, so it has inner slope `μ_K`; the core has Seifert pair `(q, −b)` relative to `σ`,
+§2.2). A
 cable of a knot `J ⊂ S³` has exterior `X_J ∪ C(p, q)` glued along `∂X_J`, so iterated cables of
 torus knots have graph-manifold exteriors (GeometricTopology 4.11 owns satellites and cables as
 knots).
@@ -701,7 +708,19 @@ boundary sections).
 
 Neumann's full list of moves R0–R8 ([Neu81], Proposition 2.1, as cited in Shirane [Shi24], §2.2)
 includes moves that create or absorb vertices of negative genus, among them R2 (`ℝP²`-absorption)
-and R4 (unoriented handle absorption) (Van Why [VW25], §2.4). The oriented calculus that
+and R4 (unoriented handle absorption) (Van Why [VW25], §2.4). For every plumbing graph of §5.1
+without arrows, whatever its genera, prove that each of R0–R7 preserves `M(Γ)` up to
+orientation-preserving homeomorphism; the reduction to normal form in §6.4 needs R2. In R2
+([VW25], §2.4, item (2)), a genus-`0` vertex of weight `δ` with exactly three edges, one to a vertex
+`v` and one to each of two genus-`0` leaves of weights `2δ₁`, `2δ₂` (`δᵢ = ±1`,
+`δ = (δ₁ + δ₂)/2`), is deleted with the two leaves, and the surface of `v` is replaced by its
+connected sum with `ℝP²`, the weight of `v` unchanged. Route: the three deleted vertices plumb to
+the twisted `I`-bundle `K` over the Klein bottle, fibred over the disc with two cone points of
+order `2`, with relative Euler number `δ − (δ₁ + δ₂)/2 = 0` at the edge to `v`. So the section of
+`K` at that edge is its rational longitude (§§1.2, 2.4), which is the fibre of the fibration of `K`
+over the Möbius band, and Convention 9 glues the fibre of `v` to it. Convention 9 glues the section
+of `v` to a fibre of the first fibration, which bounds a horizontal Möbius band of the second, so
+the weight is kept (§§2.5, 2.8). The oriented calculus that
 Némethi–Szilárd [NS12], §4.2.1, select from it is for graphs whose vertices all have genus `≥ 0`
 ([NS12], §4.1.1). For such graphs, prove that each of its moves preserves `M(Γ)` up to
 orientation-preserving homeomorphism: R0(a) (reverse the signs of the non-loop edges
@@ -719,7 +738,7 @@ the neighbours' weights change by `−ε`.
 - *Blow-down.* The chain `(−1)` gives `S³`, the empty graph's manifold; the chain `(−2, −1)` blows
   down to `(−1)`, both `S³`.
 
-*Needs:* §§5.2, 2.5, 1.4.
+*Needs:* §§5.2, 1.2, 1.4, 2.4, 2.5, 2.8.
 
 ## Layer 6: Waldhausen's classification and the JSJ decomposition
 
@@ -800,19 +819,27 @@ determined by their fundamental groups.
 
 Prove Neumann's theorem [Neu81] for plumbing graphs whose vertices all have genus `≥ 0`: closed
 plumbed manifolds `M(Γ)`, `M(Γ')` are orientation-preservingly homeomorphic exactly when `Γ` and
-`Γ'` are related by the moves of §5.6 and their inverses ([Neu81], (3.2)(i), as cited in [NS12],
-§§4.1.1 and 4.2.1); every plumbing graph reduces to
-Neumann's normal form ([Neu81], §4 and Theorem 4.1), and two graphs in normal form give
-orientation-preservingly homeomorphic manifolds exactly when they are isomorphic ([Neu81],
-Theorem 4.2), as restated in Van Why [VW25], Definition 2.14, Lemma 2.16 and Theorem 2.17, whose
-statement leaves the orientation implicit. The proof consumes Waldhausen's classification (§6.3)
-through §5.5.
+`Γ'` are related by the moves of the oriented calculus of §5.6 and their inverses ([Neu81],
+(3.2)(i), as cited in [NS12], §§4.1.1 and 4.2.1). Prove the normal form for every plumbing graph
+of §5.1 without arrows, whatever its genera: every such graph reduces to Neumann's normal form by
+the moves R0–R7 of §5.6 and their inverses ([Neu81], §4 and Theorem 4.1), and two graphs in normal
+form give orientation-preservingly homeomorphic manifolds exactly when they are isomorphic
+([Neu81], Theorem 4.2), as restated in Van Why [VW25], Definition 2.14, Lemma 2.16 and Theorem
+2.17, whose statement leaves the orientation implicit. The normal form of a graph whose genera are
+all `≥ 0` can have a vertex of negative genus. The proof consumes Waldhausen's classification
+(§6.3) through §5.5.
 
 **Checks.**
 - *Orientation.* The chains `(−4, −2)` and `(−2, −2, −3)` are in normal form and not isomorphic.
   They give `L(7, 2)` and `L(7, 5)` (`7/2 = 4 − 1/2`, `7/5 = 2 − 1/(2 − 1/3)`; [VW25],
   Lemma 2.12), which are homeomorphic by an orientation-reversing map, `5 ≡ −2 (mod 7)`, and not
   by an orientation-preserving one, `5 ≢ 2, 4 (mod 7)`.
+- *Negative genus.* Join a vertex of genus `1` and weight `k` to a genus-`0` vertex of weight `−1`
+  carrying two genus-`0` leaves of weight `−2`. All genera are `≥ 0`, and R2 (`δ₁ = δ₂ = −1`)
+  turns the graph into one vertex of genus `−3` (the connected sum of the torus with `ℝP²`, which
+  has three cross-caps) and weight `k`. That graph has no edge and is in normal form ([VW25],
+  Definition 2.14), so it is the normal form; the oriented calculus keeps all genera `≥ 0` and
+  never reaches it.
 
 *Needs:* §§5.5, 5.6, 6.2, 6.3.
 
