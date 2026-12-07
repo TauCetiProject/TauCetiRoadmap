@@ -7,17 +7,20 @@ import TauCeti.CategoryTheory.Monoidal.Pivotal.Basic
 
 The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It states, each
 with `sorry`, the few targets of the README that are statable against the pinned Mathlib and
-Tau Ceti: the generated tensor ideal of §0.2 and its universal property, the objects of the
-category of §0.4, the quantum binomials of §1.1 and the minuscule paths of §1.4 with the Check
-counting them at `n = 2`. Its carriers are Tau Ceti's `TauCeti.MonoidalIdeal` and
-`TauCeti.MonoidalQuotient` and Mathlib's `HopfAlgebra` and `Polynomial.Chebyshev.S`.
+Tau Ceti: the generated tensor ideal of §0.2 and its universal property, the category of §0.4,
+the quantum binomials of §1.1 and the minuscule paths of §1.4 with the Check counting them at
+`n = 2`. Its carriers are Tau Ceti's `TauCeti.MonoidalIdeal` and `TauCeti.MonoidalQuotient` and
+Mathlib's `HopfAlgebra`, `ModuleCat`, `ObjectProperty.FullSubcategory` and
+`Polynomial.Chebyshev.S`.
 
 Headline theorems of the README that are not statable at the pins, with the missing carrier:
 
 * Layer 0: the monoidal structure on Mathlib's free `R`-linear category `CategoryTheory.Free R C`
   (neither Mathlib nor Tau Ceti puts a `MonoidalCategory` instance on it), hence the linear
-  pivotal presentation `Pres_R(Σ, ρ)` and its universal property; the category structure on
-  `FGPHopfModuleCat R H`.
+  pivotal presentation `Pres_R(Σ, ρ)` and its universal property; the comparison of §0.4 with
+  `TauCeti.FiniteHopfModuleCat` compatibly with all structure, since the `R`-linear, monoidal,
+  rigid and pivotal structures on `FGPHopfModuleCat R H` are constructions of the roadmap that the
+  pins do not provide (its category structure is that of a full subcategory of `ModuleCat H`).
 * Layer 1: the quantum exterior algebra over `ℤ[v, v⁻¹]`, the categories `FundRep_R(SL_n)`,
   `Rep_q(G)` and `Tilt_q(G)` (QuantumGroupsAtRootsOfUnity), and the Hom-rank formula.
 * Layers 2–4: the spider `Sp_R(SL_n)`, the functor `Γ_n`, light and double ladders, clasps, the
@@ -30,7 +33,7 @@ namespace TauCetiRoadmap.SpidersAndWebs
 
 open CategoryTheory MonoidalCategory TauCeti
 
-universe w v u
+universe v u
 
 /-! ## Layer 0: generated tensor ideals -/
 
@@ -91,19 +94,19 @@ end GeneratedIdeal
 
 /-! ## Layer 0: Hopf modules over a commutative ring -/
 
-/-- An object of the category `FGPHopfModuleCat R H` of §0.4: a module over the Hopf `R`-algebra
-`H` whose underlying `R`-module is finitely generated and projective. The `R`-linear, monoidal,
-rigid and pivotal structures of §0.4 are not statable at the pins. -/
-structure FGPHopfModuleCat (R : Type u) [CommRing R] (H : Type v) [Ring H] [HopfAlgebra R H]
-    where
-  /-- The underlying type. -/
-  carrier : Type w
-  [isAddCommGroup : AddCommGroup carrier]
-  [isModule : Module H carrier]
-  [isModuleBase : Module R carrier]
-  [isScalarTower : IsScalarTower R H carrier]
-  [isFinite : Module.Finite R carrier]
-  [isProjective : Module.Projective R carrier]
+/-- **The category `FGPHopfModuleCat R H`** of §0.4: the full subcategory of `ModuleCat H` on the
+modules over the Hopf `R`-algebra `H` whose restriction of scalars to `R` is finitely generated
+and projective, with carriers in the universe of `R`. Over a field this is the object property of
+`TauCeti.FiniteHopfModuleCat` together with projectivity, which holds there for every module. The
+`R`-linear, monoidal, rigid and pivotal structures of §0.4 are constructions of the roadmap. -/
+def FGPHopfModuleCat (R : Type u) [CommRing R] (H : Type v) [Ring H] [HopfAlgebra R H] :=
+  ObjectProperty.FullSubcategory (fun M : ModuleCat.{u} H =>
+    Module.Finite R ((ModuleCat.restrictScalars (algebraMap R H)).obj M) ∧
+      Module.Projective R ((ModuleCat.restrictScalars (algebraMap R H)).obj M))
+
+instance (R : Type u) [CommRing R] (H : Type v) [Ring H] [HopfAlgebra R H] :
+    Category (FGPHopfModuleCat R H) :=
+  inferInstanceAs (Category (ObjectProperty.FullSubcategory _))
 
 /-! ## Layer 1: quantum binomials and minuscule paths -/
 
