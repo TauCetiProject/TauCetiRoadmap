@@ -262,7 +262,7 @@ of this system. Lean names: `isLocallyConformallyFlat_of_weylTensor_eq_zero`,
   `diag(1/2,−1/2,−1/2)`.
 
 *Needs:* the Tau Ceti conformal-curvature declarations; DifferentialGeometry 4.3;
-RiemannianGeometry R1.1 item 3.
+RiemannianGeometry §1.1 item 3.
 
 ### 0.6 The developing map
 

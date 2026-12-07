@@ -891,7 +891,7 @@ symmetric spaces and the universal Riemannian cover of a connected symmetric spa
   curvature would accept this space.
 
 *Needs:* Tau Ceti Riemannian isometries and parallel curvature; HopfRinow; RiemannianGeometry
-R1.2.
+§1.2.
 
 ### 5.2 The symmetric space `G/K` as a manifold
 
@@ -955,7 +955,7 @@ Manifolds*, Ch. 2.)
 - `SL₃(ℝ)/SO(3)`: the plane spanned by `diag(1, −1, 0)` and `diag(1, 1, −2)` is flat, so the
   curvature is not strictly negative.
 
-*Needs:* §5.1, §5.2; RiemannianGeometry R1.3 and R4.4; HopfRinow.
+*Needs:* §5.1, §5.2; RiemannianGeometry §1.3 and R4.4; HopfRinow.
 
 ### 5.4 Convexity, Cartan's fixed-point theorem and maximal compact subgroups
 
