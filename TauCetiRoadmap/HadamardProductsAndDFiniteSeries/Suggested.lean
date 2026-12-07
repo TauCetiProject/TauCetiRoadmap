@@ -1,40 +1,46 @@
-module
-
-public import Mathlib.RingTheory.Algebraic.Integral
-public import Mathlib.RingTheory.MvPowerSeries.Equiv
-public import Mathlib.RingTheory.MvPowerSeries.Inverse
-public import Mathlib.RingTheory.PowerSeries.Derivative
-public import Mathlib.RingTheory.PowerSeries.Inverse
-public import Mathlib.RingTheory.PowerSeries.Substitution
-public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Mathlib.Order.Filter.AtTopBot.Basic
-public import Mathlib.Algebra.Module.Submodule.Bilinear
-public import Mathlib.Algebra.Polynomial.Taylor
-public import Mathlib.FieldTheory.Finite.Basic
-public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-public import Mathlib.RingTheory.AdicCompletion.Completeness
-public import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
-public import TauCeti.Algebra.Module.Torsion.Basic
-public import TauCeti.RingTheory.PowerSeries.DFinite
-public import TauCeti.RingTheory.PowerSeries.Derivative
+import Mathlib
+import TauCeti.Algebra.Module.Torsion.Basic
+import TauCeti.RingTheory.PowerSeries.DFinite
+import TauCeti.RingTheory.PowerSeries.Derivative
 
 /-!
 # Hadamard products and D-finite series: target signatures
 
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
-checklist. It states, against the pinned Mathlib and Tau Ceti and with `sorry` except as noted
-next, the headlines of the README that carry a Lean name, each with every conclusion the README
-attaches to it, together with the definitions their statements need. Six of them are definitional
-API lemmas of the owned definitions (`coeff_hadamard`, `hadamardBilin_apply`, `coeff_diagonal`,
-`diagonalLinearMap_apply`, `diagonal_powerSeries`, `mem_dfiniteSubalgebra`); they are proved
-here and fix the intended `simp` normal forms. The README's other headlines are targets of the
-same standing, stated there in prose with their locators or proof routes, and are not stated
-here, each being a one-line consequence of named targets or of Tau Ceti: sums, negation and
-scalar multiples of P-recursive sequences (5.1, from `isDFinite_iff_isPRecursive` and Tau Ceti's
-closure lemmas); the subring of rational series in several variables (2.3, from the closure
-items); the closure of the D-finite subalgebra under Hadamard products and the rescaling of
-D-finite series (6.1, from `IsDFinite.hadamard` and 5.1); and the D-finiteness of rational series
-(6.2, from `Sequences.IsRational.isAlgebraic` and `isDFinite_of_isAlgebraic`).
+checklist. It states, against the pinned Mathlib and Tau Ceti, the statements of the README that
+carry a Lean name, each with every conclusion the README attaches to it, together with the
+definitions they need. Its theorems are of three kinds.
+
+* The headline theorems, with `sorry`: the shift characterization of rational series (2.1,
+  `Sequences.isRational_iff_finiteDimensional_shifts`); Hadamard products of rational series (2.2,
+  `Sequences.IsRational.hadamard`); the closure of algebraic series under rescaling, inversion,
+  substitution, differentiation and algebraic extension of the coefficient field (3.1);
+  rational ⊙ algebraic (4.1, `Sequences.IsRational.isAlgebraic_hadamard`); the diagonal theorem
+  (4.2, `MvPowerSeries.IsRational.isAlgebraic_diagonal`); D-finite iff P-recursive and termwise
+  products (5.1, `PowerSeries.isDFinite_iff_isPRecursive`, `IsPRecursive.mul`); the orders of
+  equations for sums and products (5.2, `PowerSeries.exists_equation_add_le`,
+  `PowerSeries.exists_equation_mul_le`); and the closure theorems 6.1–6.3
+  (`PowerSeries.IsDFinite.hadamard`, `PowerSeries.isDFinite_of_isAlgebraic`,
+  `PowerSeries.exists_equation_le_natDegree`, `PowerSeries.IsDFinite.subst`).
+* Supporting targets, with `sorry`, which the routes of the headline theorems use: the diagonals
+  of `f(x) g(y)` and of `f(x y)` (1.2); arbitrary denominators and rescaling of rational series
+  (2.1); the inverse and the one-variable case of rational series in several variables (2.3);
+  the binomial identity (4.1); and shifts, tails and partial sums of P-recursive sequences (5.1).
+* Proved API, which asks an implementer for nothing and fixes the intended forms: every other
+  theorem of the file. These are the coefficient lemmas and the algebraic identities of the
+  Hadamard product (1.1), the coefficient lemma, bundled form, unit and one-variable case of
+  the diagonal (1.2), `Sequences.IsRational.map` (2.1), polynomials, sums, negatives and
+  products of rational series in several variables (2.3), `Sequences.IsRational.isAlgebraic`
+  (3.1), `isPRecursive_of_charP` (5.1), and `PowerSeries.isDFinite_of_charP`,
+  `PowerSeries.IsDFinite.of_derivative` and `PowerSeries.mem_dfiniteSubalgebra` (5.2).
+
+The README also names one-line consequences of these statements, in prose, which are not
+stated here: sums, negation and scalar multiples of P-recursive sequences (5.1, from
+`isDFinite_iff_isPRecursive` and Tau Ceti's closure lemmas); the subring of rational series in
+several variables (2.3, from the closure items); the closure of the D-finite subalgebra under
+Hadamard products and the rescaling of D-finite series (6.1, from `IsDFinite.hadamard` and
+5.1); and the D-finiteness of rational series (6.2, from `Sequences.IsRational.isAlgebraic` and
+`isDFinite_of_isAlgebraic`).
 
 Conventions of the README are used throughout. Series are Mathlib's `PowerSeries` and
 `MvPowerSeries`; a polynomial `p ∈ k[X]` acts on `K⟦X⟧` through Mathlib's algebra structure
@@ -48,8 +54,6 @@ statement that substitutes carries the hypothesis `constantCoeff g = 0`. Definit
 `sorry`. The prototypes live in the namespace `TauCetiRoadmap.HadamardProductsAndDFiniteSeries`,
 with Mathlib-style namespaces inside it; in Tau Ceti they live in the namespace `TauCeti`.
 -/
-
-@[expose] public section
 
 noncomputable section
 
@@ -104,39 +108,39 @@ theorem hadamardBilin_apply (f g : R⟦X⟧) : hadamardBilin f g = hadamard f g 
 
 /-- 1.1: commutativity. -/
 theorem hadamard_comm (f g : R⟦X⟧) : hadamard f g = hadamard g f := by
-  sorry
+  ext n; simp [mul_comm]
 
 /-- 1.1: associativity. -/
 theorem hadamard_assoc (f g h : R⟦X⟧) :
     hadamard (hadamard f g) h = hadamard f (hadamard g h) := by
-  sorry
+  ext n; simp [mul_assoc]
 
 /-- 1.1: the geometric series `∑ Xⁿ = (1 - X)⁻¹` is the identity of the Hadamard product. -/
 theorem mk_one_hadamard (f : R⟦X⟧) : hadamard (mk 1) f = f := by
-  sorry
+  ext n; simp
 
 /-- 1.1: the constant series `1` is not the identity: it keeps only the constant term. -/
 theorem one_hadamard (f : R⟦X⟧) : hadamard 1 f = C (constantCoeff f) := by
-  sorry
+  ext n; simp [coeff_one, coeff_C]; split_ifs <;> simp_all
 
 /-- 1.1: a monomial picks out one coefficient. -/
 theorem monomial_hadamard (n : ℕ) (a : R) (f : R⟦X⟧) :
     hadamard (monomial n a) f = monomial n (a * coeff n f) := by
-  sorry
+  ext k; by_cases h : k = n <;> simp [coeff_monomial, h]
 
 /-- 1.1: the Hadamard product with the geometric series `∑ cⁿ Xⁿ` is the rescaling `f(c X)`. -/
 theorem mk_pow_hadamard (c : R) (f : R⟦X⟧) : hadamard (mk (c ^ ·)) f = rescale c f := by
-  sorry
+  ext n; simp
 
 /-- 1.1: the Hadamard product with `∑ n Xⁿ` is the Euler operator `X d/dX`. -/
 theorem mk_natCast_hadamard (f : R⟦X⟧) :
     hadamard (mk fun n ↦ (n : R)) f = X * d⁄dX f := by
-  sorry
+  ext n; cases n <;> simp [coeff_derivative, mul_comm]
 
 /-- 1.1: ring homomorphisms of the coefficients commute with Hadamard products. -/
 theorem map_hadamard {S : Type*} [CommSemiring S] (φ : R →+* S) (f g : R⟦X⟧) :
     map φ (hadamard f g) = hadamard (map φ f) (map φ g) := by
-  sorry
+  ext n; simp
 
 end Hadamard
 
@@ -174,7 +178,14 @@ theorem diagonalLinearMap_apply (F : MvPowerSeries σ R) :
 
 /-- 1.2: the diagonal of `1` is `1` as soon as there is a variable. -/
 theorem diagonal_one [Nonempty σ] : diagonal (1 : MvPowerSeries σ R) = 1 := by
-  sorry
+  classical
+  ext n
+  have h : (∑ i : σ, Finsupp.single i n) = 0 ↔ n = 0 := by
+    refine ⟨fun h ↦ ?_, by rintro rfl; simp⟩
+    obtain ⟨i⟩ := ‹Nonempty σ›
+    simpa using DFunLike.congr_fun h i
+  rw [diagonal, PowerSeries.coeff_mk, MvPowerSeries.coeff_one, PowerSeries.coeff_one]
+  simp only [h]
 
 /-- 1.2: in one variable the diagonal is the identity. -/
 @[simp]
@@ -219,7 +230,9 @@ theorem isRational_iff_finiteDimensional_shifts {f : K⟦X⟧} :
 /-- 2.1: rationality is preserved by field homomorphisms of the coefficients. -/
 theorem IsRational.map {L : Type*} [Field L] (φ : K →+* L) {f : K⟦X⟧} (hf : IsRational f) :
     IsRational (_root_.PowerSeries.map φ f) := by
-  sorry
+  obtain ⟨P, Q, hQ, h⟩ := hf
+  refine ⟨P.map φ, Q.map φ, by simpa using hQ, ?_⟩
+  rw [Polynomial.polynomial_map_coe, Polynomial.polynomial_map_coe, ← map_mul, h]
 
 /-- 2.1: rationality is preserved by rescaling `f(a X)`. -/
 theorem IsRational.rescale (a : K) {f : K⟦X⟧} (hf : IsRational f) :
@@ -246,21 +259,32 @@ def IsRational (F : MvPowerSeries σ K) : Prop :=
 
 /-- 2.3: polynomials are rational. -/
 theorem isRational_coe (P : MvPolynomial σ K) : IsRational (P : MvPowerSeries σ K) := by
-  sorry
+  exact ⟨P, 1, one_ne_zero, by simp⟩
 
 /-- 2.3: sums of rational series are rational. -/
 theorem IsRational.add {F G : MvPowerSeries σ K} (hF : IsRational F) (hG : IsRational G) :
     IsRational (F + G) := by
-  sorry
+  obtain ⟨P₁, Q₁, hQ₁, h₁⟩ := hF
+  obtain ⟨P₂, Q₂, hQ₂, h₂⟩ := hG
+  refine ⟨P₁ * Q₂ + Q₁ * P₂, Q₁ * Q₂, mul_ne_zero hQ₁ hQ₂, ?_⟩
+  simp only [MvPolynomial.coe_add, MvPolynomial.coe_mul, ← h₁, ← h₂]
+  ring
 
 /-- 2.3: negatives of rational series are rational. -/
 theorem IsRational.neg {F : MvPowerSeries σ K} (hF : IsRational F) : IsRational (-F) := by
-  sorry
+  obtain ⟨P, Q, hQ, h⟩ := hF
+  refine ⟨-P, Q, hQ, ?_⟩
+  rw [mul_neg, h]
+  exact (map_neg (MvPolynomial.coeToMvPowerSeries.ringHom (R := K)) P).symm
 
 /-- 2.3: products of rational series are rational. -/
 theorem IsRational.mul {F G : MvPowerSeries σ K} (hF : IsRational F) (hG : IsRational G) :
     IsRational (F * G) := by
-  sorry
+  obtain ⟨P₁, Q₁, hQ₁, h₁⟩ := hF
+  obtain ⟨P₂, Q₂, hQ₂, h₂⟩ := hG
+  refine ⟨P₁ * P₂, Q₁ * Q₂, mul_ne_zero hQ₁ hQ₂, ?_⟩
+  simp only [MvPolynomial.coe_mul, ← h₁, ← h₂]
+  ring
 
 /-- 2.3: Mathlib's inverse (`0` off the units) of a rational series is rational. -/
 theorem IsRational.inv {F : MvPowerSeries σ K} (hF : IsRational F) : IsRational F⁻¹ := by
@@ -279,7 +303,15 @@ end MvPowerSeries
 /-- 3.1: rational series are algebraic. -/
 theorem Sequences.IsRational.isAlgebraic {K : Type*} [Field K] {f : PowerSeries K}
     (hf : Sequences.IsRational f) : IsAlgebraic K[X] f := by
-  sorry
+  obtain ⟨P, Q, hQ, h⟩ := hf
+  refine ⟨Polynomial.C Q * Polynomial.X - Polynomial.C P, fun h0 ↦ hQ ?_, ?_⟩
+  · have h1 := congrArg (fun p ↦ p.coeff 1) h0
+    simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X_one, mul_one,
+      Polynomial.coeff_C_succ, sub_zero, Polynomial.coeff_zero] at h1
+    simp [h1]
+  · rw [map_sub, map_mul, Polynomial.aeval_C, Polynomial.aeval_C, Polynomial.aeval_X,
+      PowerSeries.algebraMap_apply', PowerSeries.algebraMap_apply', Algebra.algebraMap_self,
+      PowerSeries.map_id, id, id, mul_comm, h, sub_self]
 
 namespace PowerSeries
 
@@ -374,7 +406,12 @@ theorem IsPRecursive.sum_range {a : ℕ → K} (ha : IsPRecursive k a) :
 /-- 5.1: over a field of characteristic `p`, every sequence is P-recursive. -/
 theorem isPRecursive_of_charP (p : ℕ) [Fact p.Prime] [CharP k p] (a : ℕ → K) :
     IsPRecursive k a := by
-  sorry
+  refine ⟨0, fun _ ↦ Polynomial.X ^ p - Polynomial.X, ?_, fun n ↦ ?_⟩
+  · exact Polynomial.X_pow_sub_X_ne_zero (Fact.out : p.Prime).one_lt
+  · have h : (n : k) ^ p = n := by
+      have h := congrArg (ZMod.castHom (dvd_refl p) k) (ZMod.pow_card (n : ZMod p))
+      rwa [map_pow, map_natCast] at h
+    simp [h]
 
 end PRecursive
 
@@ -394,11 +431,23 @@ theorem isDFinite_iff_isPRecursive {f : K⟦X⟧} :
 
 /-- 5.2: over a field of characteristic `p`, every series is D-finite, since `(d/dX)ᵖ = 0`. -/
 theorem isDFinite_of_charP (p : ℕ) [Fact p.Prime] [CharP k p] (f : K⟦X⟧) : IsDFinite k f := by
-  sorry
+  have hp : (d⁄dX)^[p] f = 0 := by
+    ext n
+    have : (p : K) = 0 := by
+      rw [← map_natCast (algebraMap k K), CharP.cast_eq_zero, map_zero]
+    obtain ⟨c, hc⟩ := Nat.factorial_dvd_ascFactorial (n + 1) p
+    obtain ⟨d, hd⟩ := (Fact.out : p.Prime).dvd_factorial.mpr le_rfl
+    simp [coeff_iterate_derivative, hc, hd, this]
+  refine ⟨p, fun i ↦ if i = Fin.last p then 1 else 0, by simp, ?_⟩
+  rw [Fin.sum_univ_castSucc]
+  simp [hp, Fin.castSucc_ne_last]
 
 /-- 5.2: a series whose derivative is D-finite is D-finite (closure under integration). -/
 theorem IsDFinite.of_derivative {f : K⟦X⟧} (hf : IsDFinite k (d⁄dX f)) : IsDFinite k f := by
-  sorry
+  obtain ⟨n, p, hp, h⟩ := hf
+  refine ⟨n + 1, Fin.cons 0 p, by simpa [Fin.last, Fin.cons] using hp, ?_⟩
+  rw [Fin.sum_univ_succ]
+  simpa using h
 
 variable (k K) in
 /-- 5.2: the D-finite series form a `k`-subalgebra of `K⟦X⟧`. -/
@@ -464,9 +513,7 @@ theorem IsDFinite.subst {f g : K⟦X⟧} (hf : IsDFinite K f) (hg : IsAlgebraic 
 
 end PowerSeries
 
-/-! ## Supplier contracts
-
-Tau Ceti, at the pin. -/
+-- Names of the pinned Tau Ceti that the README cites.
 
 #check @PowerSeries.IsDFinite
 #check @PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span
@@ -479,7 +526,7 @@ Tau Ceti, at the pin. -/
 #check @PowerSeries.smul_derivative_mem
 #check @Submodule.exists_smul_mem_of_forall_exists_smul_mem
 
-/-! Mathlib, at the pin. -/
+-- Names of the pinned Mathlib that the README cites.
 
 #check @PowerSeries.mk
 #check @PowerSeries.coeff_mk

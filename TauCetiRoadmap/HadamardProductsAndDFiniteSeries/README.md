@@ -49,11 +49,22 @@ adds to the D-finite API: characteristic `p`, integration, the subalgebra and th
 equations for sums and products. Layer 6 proves the closure of D-finite series under Hadamard
 products and algebraic substitution and that algebraic series are D-finite.
 
-[Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and with
-`sorry` except for six definitional API lemmas that are proved, the headlines below that carry a
-Lean name, each with every conclusion this README attaches to it, together with the definitions
-their statements need. It is not an exhaustive acceptance test: the other headlines of this README
-are targets of the same standing, stated in prose with their locators or proof routes.
+[Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti, the statements
+below that carry a Lean name, each with every conclusion this README attaches to it, together
+with the definitions they need. The headline theorems are the shift characterization of rational
+series (2.1), Hadamard products of rational series (2.2), the closure of algebraic series under
+rescaling, inversion, substitution, differentiation and algebraic extension of the coefficient
+field (3.1), rational ⊙ algebraic (4.1), the diagonal theorem (4.2), D-finite iff P-recursive and
+termwise products (5.1), the orders of equations for sums and products (5.2), and the closure
+theorems 6.1–6.3. They are stated there with `sorry`, and so are the supporting targets that
+their routes use: the diagonals of `f(x) g(y)` and of `f(x y)` (1.2), arbitrary denominators and
+rescaling (2.1), the inverse and the one-variable item of 2.3, the binomial identity (4.1), and
+shifts, tails and partial sums (5.1). The other statements with a Lean name are API of the
+definitions and are proved there: every item of 1.1; the coefficient lemma, linearity, unit and
+one-variable items of 1.2; coefficient fields in 2.1; polynomials and ring operations in 2.3; the
+rational item of 3.1; positive characteristic in 5.1 and 5.2; and integration and membership in
+the subalgebra in 5.2. `Suggested.lean` is not an exhaustive acceptance test: the consequences
+that this README states in prose, with their routes, are to be proved as well.
 
 Suggested home: `TauCeti/RingTheory/PowerSeries/Hadamard.lean` (Layer 1),
 `TauCeti/RingTheory/PowerSeries/Rational.lean` (Layer 2),
@@ -361,8 +372,8 @@ commutes with the map (1.1), so by 3.1 (coefficient fields) it suffices to work 
 on the degree of a denominator `Q ≠ 0` (2.1). If `Q` has no root other than `0`, `Q = c Xᵏ` and
 `f` is a polynomial, and `hadamard f g` is a polynomial. Otherwise split off the full power
 `(X − β)ᵐ` at a root `β ≠ 0` (Mathlib `Polynomial.pow_mul_divByMonic_rootMultiplicity_eq`); by
-Bézout for the coprime factors, `f` is a sum of a series with denominator of smaller degree and a
-`K`-combination of the series `(1 − β⁻¹X)^{−j−1} = ∑ C(j + n, j) β⁻ⁿ Xⁿ`, `j < m`, plus a
+Bézout for the coprime factors, `f` is a sum of a series with denominator of smaller degree and an
+`L`-combination of the series `(1 − β⁻¹X)^{−j−1} = ∑ C(j + n, j) β⁻ⁿ Xⁿ`, `j < m`, plus a
 polynomial. The binomial identity, divided by `j!` (characteristic `0`), writes the Hadamard
 product of the latter with `g` through rescaling, multiplication by `Xʲ` and differentiation,
 which preserve algebraicity (3.1).
@@ -382,9 +393,10 @@ which preserve algebraicity (3.1).
   the diagonal of a rational series in two variables is algebraic [EC2, Theorem 6.3.3, p. 195;
   Me, Proposition 3.7, p. 103].
 
-*Proof route.* Stanley proves the theorem in characteristic `0` with Puiseux series and remarks that
-it holds over every field; the route here replaces Puiseux's theorem by Weierstrass preparation over
-the complete local ring `A = K⟦t⟧`, which holds in every characteristic. Let `Q F = P` with `Q ≠ 0`.
+*Proof route.* Stanley proves the theorem in characteristic `0` with Puiseux series and remarks, in
+the first paragraph of the proof [EC2, p. 195], that it holds over every field; the route here
+replaces Puiseux's theorem by Weierstrass preparation over the complete local ring `A = K⟦t⟧`,
+which holds in every characteristic. Let `Q F = P` with `Q ≠ 0`.
 If `y ∣ Q`, write `Q = y Q′`; then `y` divides `P = y (Q′ F)` in `K⟦x, y⟧`, hence in
 `MvPolynomial (Fin 2) K` by comparing coefficients, and cancelling the non-zero-divisor `y` gives
 `Q′ F = P / y`; repeating, one may assume `y ∤ Q`. Let `φ : A⟦s⟧ → K⟦x, y⟧` be the injective ring
@@ -757,8 +769,11 @@ Boundaries with neighbouring roadmaps:
   scope; this roadmap's Hadamard products are formal.
 - The roadmap TransferMatrixMethod owns the rational generating functions of transfer
   matrices; 2.2 is a closure theorem for rational series and does not use them.
-- Hypergeometric terms, Gosper's and Zeilberger's algorithms and Wilf–Zeilberger pairs, which
-  produce P-recursive sequences, are not part of this roadmap.
+- The roadmap HypergeometricTermsAndCreativeTelescoping owns hypergeometric terms (its Layer 1),
+  Gosper's algorithm (Layer 3), Sister Celine's and Zeilberger's theorems (5.1, 5.3), the
+  recurrences they give for definite sums (5.5) and Wilf–Zeilberger pairs (Layer 6). Those sums
+  are P-recursive sequences; P-recursive sequences in general, their closure properties and their
+  equivalence with D-finite series are 5.1 here. Neither roadmap uses the other.
 
 Boundary in one sentence: a closure, algebraicity or D-finiteness statement about formal power
 series under Hadamard products, diagonals, substitution or the passage between the rational,
@@ -886,8 +901,12 @@ commutative `k`-algebra `K`, unless another file is named:
 
 ## References
 
+Page numbers are the printed pages of the editions listed. For [EC1] and [EC2] they are those of
+the Cambridge University Press books (Cambridge Studies in Advanced Mathematics 49 and 208), not
+of any other version of the text.
+
 - [EC1] R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Cambridge University
-  Press, 2012. Used: §4.2, Proposition 4.2.5, p. 471.
+  Press, 2012; Chapter 4 begins on p. 464. Used: §4.2, Proposition 4.2.5, p. 471.
 - [EC2] R. P. Stanley, *Enumerative Combinatorics, Volume 2*, 2nd ed., Cambridge University
   Press, 2024. Used: Definition 6.1.1, p. 174; pp. 175–176; Proposition 6.1.11, p. 182, and
   (6.12), p. 183; Definition 6.3.1, p. 194; Example 6.3.2, pp. 194–195; Theorem 6.3.3, p. 195,
