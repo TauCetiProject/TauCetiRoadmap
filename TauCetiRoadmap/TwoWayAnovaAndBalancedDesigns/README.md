@@ -21,8 +21,9 @@ The headline theorems are these.
 - *Interaction.* For two proportional factors with `a` and `b` levels that occur, the
   interaction space has dimension `(a − 1)(b − 1)` and the interaction sum of squares is
   `∑ (ȳ_{cell} − ȳ_{row} − ȳ_{column} + ȳ)²`. For any cell means, the sums of squares of rows,
-  columns, interaction and error are independent, and with `n > ab` the interaction and
-  main-effect `F` statistics have exact noncentral `F` laws on `n − ab` error degrees of freedom.
+  columns, interaction and error are independent, and with `a, b ≥ 2` (for a main effect, at
+  least two levels of that factor) and `n > ab` the interaction and main-effect `F` statistics
+  have exact noncentral `F` laws on `n − ab` error degrees of freedom.
 - *Tukey's test for nonadditivity.* In the additive two-factor model with proportional
   frequencies, `a, b ≥ 2` and `ν = n − a − b + 1 ≥ 2`, Tukey's one-degree-of-freedom statistic
   has exactly the Fisher–Snedecor law with degrees `1` and `ν − 1`, whatever the additive mean.
@@ -127,16 +128,16 @@ Definition: `additiveSpace f = 𝟙 ⊔ ⨆ₖ factorSpace (f k)` for a family `
 Route. For one factor `f`, the vectors `1_a` over the levels that occur are nonzero and pairwise
 orthogonal and span the factor space, which therefore has dimension `m_f`; and
 `(P_{factorSpace f} y)ᵢ = ȳ_{f i}`, because `i ↦ ȳ_{f i}` lies in the factor space and
-`∑_{f i = a} (yᵢ − ȳ_a) = 0` makes `y − (ȳ_{f i})ᵢ` orthogonal to every `1_a`. (These are the
-first bullet of GaussianLinearModels, 4.1, stated there in the README without a Lean statement
-or a route; the proof is given here.) Since
+`∑_{f i = a} (yᵢ − ȳ_a) = 0` makes `y − (ȳ_{f i})ᵢ` orthogonal to every `1_a` (this is the
+first target of GaussianLinearModels, 4.1). Since
 `1` lies in the factor space, it is the orthogonal sum of `𝟙` and the effect space, so the effect
 space has dimension `m_f − 1` and `(P_{effectSpace f} y)ᵢ = ȳ_{f i} − ȳ`. Hence
 `L = 𝟙 ⊔ ⨆ₖ effectSpace (f k)`, and these subspaces are pairwise orthogonal: the effect spaces
 lie in `𝟙ᗮ`, and two of them are orthogonal by 1.1. So `P_L = P_𝟙 + ∑ₖ P_{effectSpace (f k)}`
 and the dimensions add.
 
-*Needs:* 1.1; Mathlib `Submodule.starProjection_comp_starProjection_of_le`,
+*Needs:* 1.1; GaussianLinearModels, 4.1 (first target); Mathlib
+`Submodule.starProjection_comp_starProjection_of_le`,
 `Submodule.finrank_add_finrank_orthogonal`,
 `Submodule.sup_orthogonal_inf_of_hasOrthogonalProjection`.
 
@@ -189,8 +190,8 @@ second identity.
 
 ### Dependencies
 
-1.1 uses Mathlib only; 1.2 uses 1.1 and the projection formula of GaussianLinearModels, 4.1,
-reproved in its route; 1.3 uses 1.2.
+1.1 uses Mathlib only; 1.2 uses 1.1 and the projection formula of GaussianLinearModels, 4.1
+(first target); 1.3 uses 1.2.
 
 ## Layer 2: exact laws in the additive layout
 
@@ -433,7 +434,8 @@ lengths is `‖P_{span w(y)} y‖² = ⟪w(y), y⟫²/‖w(y)‖² = tukeySS f g
   `ν = n − a − b + 1 ≥ 2`, and let `Yᵢ = m + α(f i) + β(g i) + σ Zᵢ` with `σ ≠ 0` and any `m`,
   `α`, `β`. Then `tukeySS f g Y / ((R(Y) − tukeySS f g Y)/(ν − 1))` has the law `F(1, ν − 1)`.
 
-(Proved here. Oehlert, §9.2.4, pp. 217–218, step 5, states the test for a preliminary additive
+(Proved here. The statistic was introduced by Tukey (1949) for one observation per cell.
+Oehlert, §9.2.4, pp. 217–218, step 5, states the test for a preliminary additive
 model; the classical layout is one observation per cell, `ν = (a − 1)(b − 1)`.) Route, by
 conditioning on the estimated main effects. Write `E_f`, `E_g` for the effect spaces of `f`, `g`
 and `M = Lᗮ`, of dimension `ν` (1.2).
@@ -479,7 +481,8 @@ and `M = Lᗮ`, of dimension `ν` (1.2).
   statistic is `358801/1317 ≈ 272.4` on degrees `1` and `3`, as expected for data close to a
   product of row and column effects.
 - `ν ≥ 2` is used: for `a = b = 2` with one observation per cell, `ν = 1`, `M` is a line spanned
-  by `w(Y)`, so `tukeySS = R` and the statistic is `0/0`; for `y = [[1, 2], [3, 6]]` both are `1`.
+  by `w(Y)`, so `tukeySS = R` and the denominator of the statistic is `0/0`; for
+  `y = [[1, 2], [3, 6]]` both are `1`.
 - Additivity is used: if `μ ∉ L`, then `P_M μ ≠ 0` and `R(Y)/σ²` has the noncentral law
   `χ²(ν; ‖P_M μ‖²/σ²)` (GaussianLinearModels, 3.2), so Step 3 of the route fails.
 
@@ -502,7 +505,8 @@ projection laws.
 
 Definitions: `IsLatinSquare L` for `L : R × C → T`, every row `c ↦ L (r, c)` and every column
 `r ↦ L (r, c)` bijective; `AreOrthogonalSquares L M` for `L : R × C → T` and `M : R × C → T'`,
-`x ↦ (L x, M x)` bijective; `squaresResidualSS L y`, the residual sum of squares of the fit
+`x ↦ (L x, M x)` bijective (the notions of MathematicalStatisticsFoundations, 9.5, on cells
+`R × C`); `squaresResidualSS L y`, the residual sum of squares of the fit
 `ȳ + (ȳ_r − ȳ) + (ȳ_c − ȳ) + ∑ₖ (ȳ_{L k (r, c)} − ȳ)` for a family `L : K → R × C → T`.
 
 - **Exact `F` laws** (`hasLaw_noncentralF_latinSquares`). Let `R`, `C`, `T` be finite, `R`
@@ -524,7 +528,7 @@ squares is pairwise proportional with `s` levels each, and `squaresResidualSS L 
 `residualSS`. Then 2.2 applies with `ν = s² − 1 − (κ + 2)(s − 1) = (s − 1)(s − 1 − κ) ≥ s − 1 ≥ 1`,
 and the mean is additive in the family.
 
-*Needs:* 2.2.
+*Needs:* 2.2; MathematicalStatisticsFoundations, 9.5 (the notions).
 
 **Checks.**
 
@@ -540,15 +544,15 @@ and the mean is additive in the family.
 
 - `K` with one element is the Latin square, with error degrees `(s − 1)(s − 2)` as in Oehlert;
   two elements give the Graeco-Latin square, with `(s − 1)(s − 3)`.
-- MathematicalStatisticsFoundations, 9.5, describes the squares `(i, j) ↦ i + a j` in `ZMod s`
-  for prime `s` and distinct nonzero `a`; they are Latin and pairwise orthogonal, so 5.1 applies
-  to `κ ≤ s − 2` of them.
+- MathematicalStatisticsFoundations, 9.5, gives as instances of its notions the squares
+  `(i, j) ↦ i + a j` in `ZMod s` for prime `s` and distinct nonzero `a`; they are Latin and
+  pairwise orthogonal, so 5.1 applies to `κ ≤ s − 2` of them.
 - The row and column statistics have the laws of 2.2 applied to the row or column factor: the same
   degrees `s − 1` and `(s − 1)(s − 1 − κ)`, with their own noncentralities.
 
 ### Dependencies
 
-5.1 uses 2.2.
+5.1 uses 2.2 and the notions of MathematicalStatisticsFoundations, 9.5.
 
 ## Scope and ownership
 
@@ -556,26 +560,29 @@ and the mean is additive in the family.
 orthogonality criterion; the additive decomposition of a pairwise proportional family, its sums
 of squares and exact laws (Layers 1 and 2); the interaction space and sum of squares of two
 proportional factors and the exact laws of the two-way layout with interaction (Layer 3); Tukey's
-sum of squares, its regression form and its exact law (Layer 4); Latin squares, orthogonal Latin
-squares and their exact analysis (Layer 5). The definitions `factorSpace`, `effectSpace`,
-`IsProportional`, `additiveSpace`, `residualSS`, `interactionSpace`, `interactionSS`, `tukeySS`,
-`IsLatinSquare`, `AreOrthogonalSquares` and `squaresResidualSS` are owned here.
+sum of squares, its regression form and its exact law (Layer 4); the exact analysis of Latin
+squares and of sets of mutually orthogonal Latin squares (Layer 5). The definitions
+`factorSpace`, `effectSpace`, `IsProportional`, `additiveSpace`, `residualSS`,
+`interactionSpace`, `interactionSS`, `tukeySS` and `squaresResidualSS` are owned here.
 
 **Taken from GaussianLinearModels and not restated.** The least-squares geometry and nested
 models (1.4), means of quadratic forms (2.2), Cochran's theorem with a mean (3.2) and the
 variance ratio (3.6), and the one-way layout (4.1), whose `groupMean`, `withinSS` and `betweenSS`
-are copied verbatim. Its balanced two-way additive layout (4.4) is the case of Layer 2 described
-in the Examples of Layer 1. Its projection formula for group-constant vectors (4.1, first
-bullet) is stated there in the README only, with no Lean statement, so it is proved in the route
-of 1.2.
+are copied verbatim, with its projection formula for group-constant vectors (4.1, first
+target), used in 1.2. Its balanced two-way additive layout (4.4) is the case of Layer 2 described
+in the Examples of Layer 1.
 
-**Elsewhere.** MathematicalStatisticsFoundations, 9.5, describes Latin squares over `ZMod s` and
-mutually orthogonal ones for prime `s`; existence of Latin squares and of orthogonal sets is not
-a target here. Random and mixed effects, variance components and the intraclass correlation on
-the subspaces of Layers 1 and 3 are not treated here. Not treated: unbalanced layouts with
-non-proportional frequencies (sequential and adjusted sums of squares), whose failure of
-orthogonality is the "only if" of 1.1; three-factor interactions; multiple comparisons; the
-randomization distribution of the `F` statistic; incomplete block designs.
+**Elsewhere.** The notions of a Latin square and of orthogonal Latin squares belong to
+MathematicalStatisticsFoundations, 9.5 ("Latin squares of order `s` and their orthogonality"),
+with the squares `(i, j) ↦ i + a j` over `ZMod s` as its instances; that roadmap states them in
+its README and declares no Lean definition for them. `IsLatinSquare` and `AreOrthogonalSquares`
+in `Suggested.lean` are these notions written on cells `R × C` with separate types of rows,
+columns and symbols, so that 5.1 can be stated. Existence of Latin squares and of orthogonal sets
+is not a target here. Random and mixed effects, variance components and the intraclass
+correlation on the subspaces of Layers 1 and 3 are not treated here. Not treated: unbalanced
+layouts with non-proportional frequencies (sequential and adjusted sums of squares), whose
+failure of orthogonality is the "only if" of 1.1; three-factor interactions; multiple
+comparisons; the randomization distribution of the `F` statistic; incomplete block designs.
 
 **Prior formal work.** Pinned Mathlib and Tau Ceti contain no factor space, interaction space,
 Tukey statistic or Latin square; on main, Latin squares appear only in the README of
@@ -647,6 +654,9 @@ All in `TauCeti/Probability/Distributions/`.
 ### From TauCetiRoadmap.GaussianLinearModels
 
 - `groupMean`, `withinSS`, `betweenSS` (4.1), copied verbatim.
+- 4.1, first target (README): for `g : ι → G`, the vectors constant on the groups form a
+  subspace `L` whose dimension is the number of nonempty groups, and
+  `(P_L y)ᵢ = groupMean g y (g i)`.
 - 3.2, `hasLaw_pi_norm_sq_starProjection_add_stdGaussian`: for `Z` of law `stdGaussian F`, a
   vector `v` and pairwise orthogonal subspaces `K i`, the vector `(‖P_{K i}(v + Z)‖²)ᵢ` has the
   product law of `χ²(dim K i; ‖P_{K i} v‖²)`.
@@ -656,6 +666,13 @@ All in `TauCeti/Probability/Distributions/`.
 - 2.2 (README): for errors of mean zero and covariance `σ²` times the identity,
   `E‖P_K Y‖² = σ² dim K + ‖P_K μ‖²`; used in the Examples of Layer 3 only.
 
+### From TauCetiRoadmap.MathematicalStatisticsFoundations
+
+- 9.5 (README): the notions of a Latin square of order `s` and of the orthogonality of two such
+  squares. `IsLatinSquare` and `AreOrthogonalSquares` state them, in the standard sense (each
+  symbol once in every row and every column; each pair of symbols in exactly one cell), on
+  cells `R × C`.
+
 ## References
 
 - G. W. Oehlert, *A First Course in Design and Analysis of Experiments*, W. H. Freeman, 2000;
@@ -663,3 +680,6 @@ All in `TauCeti/Probability/Distributions/`.
   [users.stat.umn.edu/~gary/book/fcdae.pdf](http://users.stat.umn.edu/~gary/book/fcdae.pdf).
   Locators give the section and the printed page: §8.6 (pp. 179–181), §9.2.4 (pp. 217–218),
   §13.3.3 (pp. 327–328), §13.4 (pp. 343–344).
+- J. W. Tukey, One degree of freedom for non-additivity, *Biometrics* 5 (1949), no. 3,
+  232–242, [doi:10.2307/3001938](https://doi.org/10.2307/3001938): the original proposal of the
+  statistic of Layer 4, for a two-way table with one observation per cell.
