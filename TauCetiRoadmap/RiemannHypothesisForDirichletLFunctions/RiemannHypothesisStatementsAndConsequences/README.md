@@ -1409,8 +1409,8 @@ compatibility with the primitive sources and the cards are stated here.
 *Needs:* 10.3 (`PrimitiveDirichletCharacter`); AnalyticNumberTheoryPartI §0.30 (the rational
 dictionary); LFunctions Layer 0 `EqOffZero`, `ofSeries`, with Tau Ceti
 `TauCeti.LFunctions.AnalyticLFunctionData.ofSeries_eq_normalized` and
-`TauCeti.LFunctions.ofSeries_riemannZetaData`; LFunctions Layer 3
-`eventuallyEq_of_meromorphic_of_eqOn_halfPlane`; LFunctions Layer 4 `dirichletData`, with Tau Ceti
+`TauCeti.LFunctions.ofSeries_riemannZetaData`; LFunctions Layer 3, with Tau Ceti
+`TauCeti.eventuallyEq_of_meromorphic_of_eqOn_halfPlane`; LFunctions Layer 4 `dirichletData`, with Tau Ceti
 `TauCeti.LFunctions.dirichletData_hasDirichletAgreement`,
 `TauCeti.LFunctions.dirichletData_hasMeromorphicContinuation`,
 `TauCeti.LFunctions.dirichletData_hasFunctionalEquation` and
