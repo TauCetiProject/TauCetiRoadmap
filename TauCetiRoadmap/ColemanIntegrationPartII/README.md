@@ -309,7 +309,7 @@ Assume X smooth proper connected over ℂ_p; U a Coleman wide open with n≥1 om
 
 Each W_r is again X^an minus closed discs about Z. Cover X^an by W_r and slightly larger open discs B_i⊇D_i meeting W_r in annuli. The local homotopies of ColemanIntegration L1.9 identify the logarithmic disc, punctured disc and annulus complexes over ℂ_p: division of Laurent coefficients by n preserves convergence on smaller annuli, and the surviving classes are ℂ_p in degree zero and ℂ_p·dt/t in degree one. Proper GAGA on X and quasi-Stein acyclicity of W_r and B_i give the Čech comparison of the logarithmic complex of (X,Z) with O(W_r)→Ω¹(W_r); restriction maps between strict neighborhoods are therefore isomorphisms, and the colimit is c_U. The residue of an annular expansion equals the sum of residues in the omitted disc, which is the residue at its point of Z; this gives the end-residue law, and the residue theorem of AlgebraicCurves gives the boundary sequence. For second-kind ω the primitive F_e extends meromorphically into D_e, so the same disc residue theorem identifies the end sum with the algebraic residue formula for the cup product. Over finite K the complexes are defined over K and c_U is their scalar extension; the algebraically extended complex has H¹ equal to `H¹_dR(Y_K/K) ⊗_K ℂ_p` by L1.9 and flatness, and both comparisons are restriction maps. Frobenius preserves the algebraically extended subcomplex, where it is the scalar extension of the PadicDifferentialEquationsAndRigidCohomology §RD.6.1 operator, and the inclusion is a φ*-equivariant isomorphism on H¹.
 
-*Needs:* ColemanIntegration L1.9, L1.17a, RigidAnalyticGeometry §§1.3, 6.2, 7.3, 8.1, 8.4, AlgebraicCurves Layer 9 (proper residue theorem), PadicDifferentialEquationsAndRigidCohomology §§RD.6.1, RD.6.88.
+*Needs:* ColemanIntegration L1.9, L1.17a, RigidAnalyticGeometry §§1.3, 6.2, 7.3, 8.1, AdicSpacesPartIII §R3.7, AlgebraicCurves Layer 9 (proper residue theorem), PadicDifferentialEquationsAndRigidCohomology §§RD.6.1, RD.6.88.
 
 **Checks.**
 
@@ -430,7 +430,7 @@ Assume K/ℚ_p finite, p any prime; a fixed branch; X smooth, proper, geometrica
 
 Kernel-of-d equals constants on each connected annulus by Coleman uniqueness. Apply §1.2 to c=h+d a and add a_v to the primitives, producing c−d a=h. Connectedness of the dual graph gives uniqueness modulo one scalar.
 
-*Needs:* §1.2, §2.1, §3.0b1, StableReduction Layers 0–1, RigidAnalyticGeometry §§2.3, 6.2, §3.0c.
+*Needs:* §1.2, §2.1, §3.0b1, StableReduction Layers 0–1, RigidAnalyticGeometry §§2.3, 6.2; §3.0c.
 
 **Checks.**
 
