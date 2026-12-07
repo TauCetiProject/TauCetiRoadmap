@@ -1,0 +1,458 @@
+# Roadmap: enriched categories
+
+**Summary.** This roadmap develops the theory of categories enriched in a monoidal category `V`: functor
+categories and the Yoneda lemma, tensors and cotensors, weighted limits and colimits, Kan extensions, and
+the category of small `V`-categories.
+
+It builds on Mathlib's enriched categories and on Tau Ceti's category of enriched categories and tensor
+product of enriched categories.
+
+- **The 2-category of `V`-categories (Layer 1).** Natural transformations, underlying categories, tensor
+  product and opposite, change of base, adjunctions and equivalences.
+- **Representables (Layer 2).** `V` as a `V`-category, representable functors, the weak Yoneda lemma.
+- **Functor categories (Layer 3).** Ends, the `V`-category of `V`-functors, the Yoneda lemma.
+- **Tensors and cotensors (Layer 4).** Tensored and cotensored `V`-categories and closed actions of `V`.
+- **Weighted limits and colimits (Layer 5).**
+- **Kan extensions (Layer 6).** Pointwise Kan extensions and the adjoints of restriction.
+- **Small `V`-categories (Layer 7).** `V`-graphs, free `V`-categories, colimits and local presentability.
+- **Instances (Layer 8).** Ordinary, simplicial, linear and differential graded categories.
+
+**Headline theorems.**
+- For a small `V`-category `C` and `V` symmetric monoidal closed and complete, `V`-functors `C ⥤ D` form a
+  `V`-category, and the Yoneda lemma holds in it (§3.2, §3.3).
+- A tensored and cotensored `V`-category is the same as a category with a closed action of `V` (§4.2).
+- For a tensored, cotensored `V`-category with small limits and colimits, restriction of diagrams along a
+  `V`-functor has both `V`-adjoints, computed pointwise (§6.2).
+- The category of small `V`-categories is cocomplete, and locally presentable when `V` is (§7.2).
+
+## How to read the build
+
+Layers 1 and 2 need no limits in `V` and collect the 2-categorical vocabulary. Layer 3 builds the functor
+`V`-category by ends in `V`; it is the foundation of Layers 5 and 6. Layer 4 is independent of Layer 3
+except for its last section. Layer 5 defines weighted limits by representability in `V` and reduces them to
+conical limits and cotensors. Layer 6 computes Kan extensions by weighted colimits. Layer 7 studies the
+ordinary category of all small `V`-categories. Layer 8 identifies the general notions with the ones in the
+libraries for particular `V`.
+
+## Conventions
+
+Locators such as (Kelly, §3.7) refer to the editions listed under [References](#references).
+
+Every statement to prove, define or construct carries a label `X.Y.Z` — its section, then its position
+within that section — and a single labeled statement, cited as `§4.2.1`, is one target.
+
+- **The base.** `V` is a monoidal category. Layer 1 needs `V` monoidal, braided for opposites and tensor
+  products; from Layer 2 on `V` is symmetric monoidal closed (Mathlib `SymmetricCategory`,
+  `MonoidalClosed`); from Layer 3 on `V` has the small limits used, and from Layer 4 on small colimits.
+  Check: sets, simplicial sets, modules over a commutative ring and cochain complexes of such modules are
+  symmetric monoidal closed, complete and cocomplete; the last two are not Cartesian.
+- **Order of composition.** Mathlib's `eComp : (X ⟶[V] Y) ⊗ (Y ⟶[V] Z) ⟶ (X ⟶[V] Z)` is diagrammatic, and all
+  formulas follow it.
+  Check: for `V` abelian groups and a one-object `V`-category with endomorphism group `R`, `eComp` sends
+  `r ⊗ s` to the endomorphism "first `r`, then `s`".
+- **Sizes.** A `V`-category has a type of objects in a universe `u` and hom objects in `V`; it is *small*
+  when its objects form a small type relative to the limits `V` has. Functor `V`-categories `[C, D]` are
+  formed for small `C`.
+- **`V`-natural transformations.** A `V`-natural transformation between `V`-functors is Mathlib's
+  `EnrichedNatTrans`, a family of maps `𝟙_ V ⟶ (F X ⟶[V] G X)` with the `V`-naturality square. It is not a
+  natural transformation of the underlying ordinary functors in general.
+  Check: for `V` cochain complexes, a `V`-natural transformation has components closed of degree 0 and
+  commuting with all morphisms of every degree up to the Koszul sign; a natural transformation of
+  underlying functors is only required to commute with closed degree 0 morphisms.
+- **Tensors and cotensors.** `K ⊙ X` and `K ⋔ X` denote the tensor and the cotensor of an object `X` of a
+  `V`-category by an object `K` of `V`: `(K ⊙ X ⟶[V] Y) ≅ (ihom K).obj (X ⟶[V] Y) ≅ (X ⟶[V] K ⋔ Y)`.
+  Check: in `V` itself `K ⊙ X = K ⊗ X` and `K ⋔ X = (ihom K).obj X`; in simplicial sets `Δ[1] ⋔ X` is the
+  path object.
+
+## Layer 1: The 2-category of `V`-categories
+
+### 1.1 Functors and natural transformations
+
+**1.1.1.** Prove: `V`-natural transformations compose vertically and horizontally and form, with
+`V`-categories and `V`-functors, a strict 2-category; Mathlib's `EnrichedNatTrans`, `GradedNatTrans` at the
+unit of the center and Tau Ceti's `UnitGradedNatTrans` are in natural bijection, compatibly with
+composition. (Kelly, §1.2.)
+
+**1.1.2.** Prove: the underlying-category construction is a 2-functor to categories; a `V`-natural
+transformation has an underlying natural transformation, and this is injective when `𝟙_ V` is a separator.
+(Kelly, §1.3.)
+
+*Needs:* §1.1.1; Mathlib `ForgetEnrichment`.
+
+### 1.2 Tensor product, opposite, change of base
+
+**1.2.1.** Prove, for braided `V`: the tensor product of `V`-categories is functorial in both variables and,
+for symmetric `V`, symmetric and associative up to isomorphism with unit the one-object `V`-category on
+`𝟙_ V`; the opposite is an involution compatible with it. (Kelly, §1.4.)
+
+*Needs:* Tau Ceti `tensorEnrichedCategory`; Mathlib `Enriched/Opposite.lean`.
+
+**1.2.2.** Prove: change of base along a lax monoidal functor `V ⥤ W` is a 2-functor from `V`-categories to
+`W`-categories, compatible with composition of lax monoidal functors and with underlying categories; a
+monoidal adjunction induces a 2-adjunction. (Kelly, §1.10; HTT, Rem. A.1.4.3.)
+
+*Needs:* §1.1.1; Mathlib `TransportEnrichment`.
+
+### 1.3 Adjunctions and equivalences
+
+**1.3.1.** Define `V`-adjunctions and `V`-equivalences as adjunctions and equivalences in the 2-category of
+§1.1.1, and `V`-fully faithful functors. Prove: a `V`-adjunction is the same as a family of isomorphisms
+`(F X ⟶[V] Y) ≅ (X ⟶[V] G Y)` that is `V`-natural in both variables; a `V`-functor is a `V`-equivalence
+exactly when it is `V`-fully faithful and essentially surjective on underlying categories. (Kelly, §1.11.)
+
+*Needs:* §1.1.1, §1.1.2.
+
+**Checks.**
+
+- For `V` sets all notions reduce to the ordinary ones through Mathlib's `enrichedCategoryTypeEquivCategory`.
+- For `V` abelian groups, a `V`-functor between one-object `V`-categories is a ring homomorphism, and it is
+  a `V`-equivalence exactly when it is an isomorphism; Morita equivalent rings are not `V`-equivalent as
+  one-object categories.
+
+### Dependencies
+
+Mathlib, Tau Ceti.
+
+## Layer 2: Closed `V` and representable functors
+
+### 2.1 Representables
+
+**2.1.1.** Construct, for `V` symmetric monoidal closed: the `V`-functors `C(X, −) : C ⥤ V` and
+`C(−, X) : Cᵒᵖ ⥤ V`, and the hom `V`-functor `Cᵒᵖ ⊗ C ⥤ V`; prove their compatibility with Mathlib's
+`eHomFunctor` on underlying categories. (Kelly, §1.6, §1.8.)
+
+*Needs:* §1.2.1; Mathlib `MonoidalClosed.enrichedCategorySelf`.
+
+**2.1.2.** Define extraordinary `V`-natural families `K ⟶ T(X, X)` and `T(X, X) ⟶ K` for `T : Cᵒᵖ ⊗ C ⥤ V`,
+and prove their composition calculus with ordinary `V`-natural transformations. (Kelly, §1.7.)
+
+### 2.2 The weak Yoneda lemma
+
+**2.2.1.** Prove: for a `V`-functor `F : C ⥤ V` and an object `X`, `V`-natural transformations
+`C(X, −) ⟶ F` are in bijection with maps `𝟙_ V ⟶ F X`. Hence the representing object of a representable
+`V`-functor is unique up to unique isomorphism, and a `V`-functor `G : D ⥤ C` has a left `V`-adjoint exactly
+when each `C(X, G −)` is representable. (Kelly, §§1.9–1.11.)
+
+*Needs:* §2.1.1, §1.3.1.
+
+### Dependencies
+
+Layer 1.
+
+## Layer 3: Ends and functor categories
+
+### 3.1 Ends in `V`
+
+**3.1.1.** Define the end of a `V`-functor `T : Cᵒᵖ ⊗ C ⥤ V`, for small `C`, as a universal extraordinary
+`V`-natural family, and construct it as an equalizer of products of internal homs. Prove Fubini and the
+interchange of ends with `(ihom K).obj`. (Kelly, §2.1.)
+
+*Needs:* §2.1.2; Mathlib `end_`.
+
+### 3.2 The functor `V`-category
+
+**3.2.1.** Construct, for a small `V`-category `C` and a `V`-category `D`, the `V`-category `[C, D]` on a type
+synonym of `EnrichedFunctor V C D`, with hom objects the ends of `D(F X, G X)`. Prove: its underlying
+category is the category of `V`-functors and `V`-natural transformations; evaluation is a `V`-functor
+`[C, D] ⊗ C ⥤ D`; for `C` the free `V`-category on an ordinary small category `J`, `[C, D]` is `J ⥤ D` with
+Mathlib's `enrichedHom`. (Kelly, §2.2, §2.5.)
+
+*Needs:* §3.1.1, §1.1.1; Mathlib `Enriched/FunctorCategory.lean`.
+
+**3.2.2.** Prove the isomorphism of `V`-categories `[C ⊗ D, E] ≅ [C, [D, E]]`, natural in the three
+variables. (Kelly, §2.3.)
+
+*Needs:* §3.2.1, §1.2.1.
+
+### 3.3 The Yoneda lemma
+
+**3.3.1.** Prove: for `F : C ⥤ V` and an object `X` of a small `V`-category `C`, the hom object
+`[C, V](C(X, −), F)` is isomorphic to `F X`, `V`-naturally in `X` and `F`; the Yoneda embedding
+`Cᵒᵖ ⥤ [C, V]` is `V`-fully faithful. (Kelly, §2.4.)
+
+*Needs:* §3.2.1, §2.2.1.
+
+**Checks.**
+
+- For `V` sets, `[C, D]` is the functor category and §3.3.1 is the Yoneda lemma.
+- For `V` cochain complexes, the degree 0 cycles of the hom complex of `[C, D]` are the `V`-natural
+  transformations of the Conventions.
+
+### Dependencies
+
+Layers 1, 2.
+
+## Layer 4: Tensors and cotensors
+
+### 4.1 Definitions
+
+**4.1.1.** Define `HasTensor K X`, `HasCotensor K X` and the classes `HasTensors V C`, `HasCotensors V C` by
+the representability statements of the Conventions. Prove: tensors and cotensors are unique up to unique
+isomorphism and functorial in both variables; `V` has both; `Cᵒᵖ` has tensors exactly when `C` has
+cotensors; `(K ⊗ L) ⊙ X ≅ K ⊙ (L ⊙ X)` and `𝟙_ V ⊙ X ≅ X`. (Kelly, §3.7; HTT, §A.1.4.)
+
+*Needs:* §2.2.1.
+
+### 4.2 Closed actions
+
+**4.2.1.** Prove: for a `V`-category `C` with tensors and cotensors, the underlying category carries a left
+action of `V` (Mathlib `MonoidalLeftAction`) by tensors, each `− ⊙ X` has a right adjoint `C(X, −)` and each
+`K ⊙ −` a right adjoint `K ⋔ −`. Conversely, a category with a left action of `V` such that each `− ⊙ X`
+and each `K ⊙ −` has a right adjoint is the underlying category of a tensored and cotensored `V`-category,
+unique up to isomorphism; the two constructions are inverse. (Hovey, Defs 4.1.6, 4.1.12, 4.1.13; Kelly,
+§1.11, §3.7.)
+
+*Needs:* §4.1.1, §1.3.1.
+
+**4.2.2.** Prove: for `V`-categories with tensors, a `V`-functor `F` has natural comparison maps
+`K ⊙ F X ⟶ F (K ⊙ X)`; an ordinary functor between underlying categories with such maps, compatible with the
+action, underlies a unique `V`-functor; a `V`-functor between tensored and cotensored `V`-categories whose
+underlying functor has a left adjoint has a left `V`-adjoint exactly when it preserves cotensors. (Kelly,
+§1.11, §3.7; HTT, Rems A.3.1.8, A.3.1.9 for simplicial sets.)
+
+*Needs:* §4.2.1.
+
+**4.2.3.** Prove: for small `C` and `D` with tensors or cotensors, `[C, D]` has them levelwise.
+
+*Needs:* §3.2.1, §4.1.1.
+
+**Checks.**
+
+- The category of groups, enriched in sets, has tensors `K ⊙ G` the `K`-fold free product and cotensors the
+  `K`-fold product.
+- For `V` abelian groups and `C` the one-object category on a ring `R`, the tensor `ℤ/2 ⊙ ∗` exists exactly
+  when `Hom(ℤ/2, R)` is isomorphic to `R` as a module over `R`, which fails for `R = ℤ`.
+
+### Dependencies
+
+Layers 1, 2; §4.2.3 uses Layer 3.
+
+## Layer 5: Weighted limits and colimits
+
+### 5.1 Definitions
+
+**5.1.1.** Define, for a weight `W : J ⥤ V` on a small `V`-category `J` and `F : J ⥤ C`, the weighted limit
+`{W, F}` by `C(X, {W, F}) ≅ [J, V](W, C(X, F −))`, and the weighted colimit `W ∗ F` for `W : Jᵒᵖ ⥤ V` dually.
+Prove: uniqueness, functoriality in `W` and `F`, and the Yoneda isomorphisms `{J(j, −), F} ≅ F j`,
+`J(−, j) ∗ F ≅ F j`. (Kelly, §3.1.)
+
+*Needs:* §3.2.1, §3.3.1.
+
+**5.1.2.** Prove: cotensors, tensors, ends and coends in a `V`-category, and conical limits and colimits,
+are weighted limits and colimits; the conical ones agree with Mathlib's `HasConicalLimit`. (Kelly, §3.7,
+§3.8, §3.10.)
+
+*Needs:* §5.1.1, §4.1.1.
+
+### 5.2 Calculus
+
+**5.2.1.** Prove: weighted limits are preserved by representables and by right `V`-adjoints; weighted limits
+in `[C, D]` are computed levelwise; iterated weighted limits satisfy Fubini; `W ↦ {W, F}` sends weighted
+colimits of weights to weighted limits. (Kelly, §3.2, §3.3.)
+
+*Needs:* §5.1.1.
+
+**5.2.2.** Prove: a `V`-category with cotensors and conical limits of small shapes has all small weighted
+limits, with `{W, F}` the end of `W j ⋔ F j`; dually for colimits. (Kelly, §3.10.)
+
+*Needs:* §5.1.2, §5.2.1.
+
+**5.2.3.** Prove: for `V` sets, weighted limits are Mathlib's unenriched weighted limits and conical limits
+are limits. (Kelly, §3.4.)
+
+**Checks.**
+
+- In simplicial sets, enriched over themselves, the limit of a cospan weighted by `Δ[0] ⟶ Δ[1] ⟵ Δ[0]` is
+  the homotopy pullback built from the path object; the conical limit is the pullback.
+- Conical limits do not suffice: in a `V`-category without cotensors, `{W, F}` for `J` a point and `W = K`
+  is the cotensor `K ⋔ F`.
+
+### Dependencies
+
+Layers 1–4.
+
+## Layer 6: Kan extensions
+
+### 6.1 Pointwise Kan extensions
+
+**6.1.1.** Define the left Kan extension of `F : C ⥤ D` along `u : C ⥤ C'` by the weighted colimits
+`C'(u −, c') ∗ F`, and the right Kan extension dually. Prove: when these exist they are Kan extensions in
+the 2-category of `V`-categories; for `u` `V`-fully faithful the unit is an isomorphism. (Kelly, §4.1,
+§4.2, §4.3.)
+
+*Needs:* §5.1.1.
+
+### 6.2 Adjoints of restriction
+
+**6.2.1.** Prove: for a `V`-functor `u : C ⥤ C'` between small `V`-categories and `D` with small weighted
+colimits, restriction `u^* : [C', D] ⥤ [C, D]` has a left `V`-adjoint `u_!` given by §6.1.1; with small
+weighted limits it has a right `V`-adjoint `u_*`; `u_!` and `u_*` are `V`-fully faithful when `u` is.
+(Kelly, §4.4.)
+
+*Needs:* §6.1.1, §5.2.2, §3.2.1.
+
+**6.2.2.** Prove: for a small `V`-category `C`, `[Cᵒᵖ, V]` is the free `V`-cocompletion: for cocomplete `D`,
+left Kan extension along the Yoneda embedding is an equivalence from `[C, D]` to the cocontinuous
+`V`-functors `[Cᵒᵖ, V] ⥤ D`. Every `V`-functor `Cᵒᵖ ⥤ V` is the colimit of representables weighted by
+itself. (Kelly, §4.4.)
+
+*Needs:* §6.2.1, §3.3.1.
+
+### Dependencies
+
+Layers 1–5.
+
+## Layer 7: The category of small `V`-categories
+
+### 7.1 Graphs and free categories
+
+**7.1.1.** Define `V`-graphs with a fixed or varying set of objects, the forgetful functor from small
+`V`-categories, and its left adjoint, the free `V`-category on a `V`-graph, for `V` with coproducts
+preserved by `⊗` in each variable. Prove: the forgetful functor is monadic. (Wolff; Kelly–Lack; HTT,
+§A.3.2.)
+
+*Needs:* Tau Ceti `EnrichedCat.category`.
+
+**7.1.2.** Prove: `V`-categories with object set `S` are the monoids in the monoidal category of
+`S × S`-indexed families of objects of `V` under matrix multiplication; the functor from small
+`V`-categories to sets sending a category to its objects is a bifibration, with cartesian lifts the
+pullbacks of hom objects and cocartesian lifts along a map of sets `S ⟶ S'` computed by free constructions.
+(Muro, §2, §3; Dwyer–Kan, §7 for simplicial sets.)
+
+*Needs:* §7.1.1; Mathlib `Mon`.
+
+### 7.2 Colimits
+
+**7.2.1.** Prove: for `V` cocomplete with `⊗` cocontinuous in each variable, the category of small
+`V`-categories is cocomplete; coproducts are disjoint unions; filtered colimits are computed on objects
+and on hom objects when `⊗` preserves filtered colimits. (Kelly–Lack; Wolff.)
+
+*Needs:* §7.1.1.
+
+**7.2.2.** Prove: if `V` is locally presentable and closed, the category of small `V`-categories is locally
+presentable. (Kelly–Lack.)
+
+*Needs:* §7.2.1, §7.1.2; ModelCategoryTheory, Part AccessibleLimits §5.2.2.
+
+**7.2.3.** Define, for an object `K` of `V`, the `V`-category `[1]_K` with objects `0`, `1`, hom objects
+`𝟙_ V`, `K`, the initial object and `𝟙_ V`, and `[0]_V`. Prove: a pushout of a `V`-category `C` along
+`[1]_K ⟶ [1]_L` induced by `K ⟶ L` has the objects of `C`, and each of its hom objects is a sequential
+colimit of pushouts of maps built from `K ⟶ L` and hom objects of `C` by tensor products. (HTT, §A.3.2,
+proof of Prop. A.3.2.4; Muro, §5.)
+
+*Needs:* §7.2.1.
+
+**Checks.**
+
+- For `V` sets these are the statements that the category of small categories is locally finitely
+  presentable and that adjoining a morphism to a category produces words alternating new and old
+  morphisms.
+- For `V` abelian groups, `K = 0`, `L = ℤ` and `C` the one-object category on a ring `R` with both objects
+  of `[1]_K` sent to its object, the pushout of §7.2.3 is the ring `R⟨x⟩` of non-commutative polynomials,
+  filtered by the degree in `x`.
+
+### Dependencies
+
+Layers 1, 4.
+
+## Layer 8: Instances
+
+### 8.1 Comparisons with existing notions
+
+**8.1.1.** Prove: for `V` sets, `[C, D]`, tensors, cotensors, weighted limits and Kan extensions are the
+ordinary functor categories, copowers, powers, weighted limits and Kan extensions of Mathlib.
+
+**8.1.2.** Prove: for `V` simplicial sets, `SSet` and `SimplicialObject D`, for `D` with the needed limits and
+colimits, are tensored and cotensored over simplicial sets, compatibly with Mathlib's `SimplicialCategory`
+instances.
+
+*Needs:* §4.2.1; Mathlib `SimplicialCategory/SimplicialObject.lean`.
+
+**8.1.3.** Prove: for `V` modules over a commutative ring `R`, `V`-categories with their underlying
+categories are Mathlib's `Linear R` categories, and `V`-functors are `R`-linear functors.
+
+**8.1.4.** Prove: for `V` cochain complexes of modules over a commutative ring, `V`-categories are Tau Ceti's
+`DGCategory`, the `V`-category `[C, D]` is its differential graded category of differential graded functors,
+and §3.3.1 is `TauCeti.dgYoneda`.
+
+*Needs:* §3.2.1, §3.3.1; Tau Ceti `DGCategory`.
+
+**8.1.5.** Prove: the tensors and cotensors of pointed simplicial sets and of symmetric spectra constructed
+in Tau Ceti are tensors and cotensors in the sense of §4.1.1.
+
+*Needs:* §4.1.1.
+
+### Dependencies
+
+Layers 1–6.
+
+## Downstream consumers
+
+ModelCategoryTheory, Part MonoidalModelCategories uses Layers 1–6; Part EnrichedHomotopyTheory uses Layers
+3, 6 and 7; Part BousfieldLocalization uses Layers 4 and 6.
+
+## Scope and ownership
+
+Already in the library, cited and not planned: Mathlib's `EnrichedCategory`, `EnrichedFunctor`,
+`GradedNatTrans`, `EnrichedNatTrans`, `TransportEnrichment`, `ForgetEnrichment`, `EnrichedOrdinaryCategory`
+with `eHomFunctor`, the opposite `V`-category for braided `V`, the bicategory `EnrichedCat`, the enriched hom
+of ordinary functors into an enriched ordinary category, conical limits, `MonoidalClosed.enrichedCategorySelf`,
+`SimplicialCategory`, `Linear`, monoidal actions; Tau Ceti's `EnrichedCat.category`, unit-graded natural
+transformations, `tensorEnrichedCategory`, and its library of differential graded categories.
+
+Not in this roadmap: model structures on enriched categories and on enriched diagram categories
+(ModelCategoryTheory, Parts MonoidalModelCategories and EnrichedHomotopyTheory); the theory specific to
+differential graded and `A∞`-categories (DGAInfinity); density, sketches and locally bounded categories;
+enriched bicategories.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `CategoryTheory/Enriched/Basic.lean`: `EnrichedCategory`, `eId`, `eComp`, `EnrichedFunctor`,
+  `EnrichedFunctor.comp`, `GradedNatTrans`, `EnrichedNatTrans`, `TransportEnrichment`, `ForgetEnrichment`,
+  `enrichedCategoryTypeEquivCategory`. `Enriched/Ordinary/Basic.lean`: `EnrichedOrdinaryCategory`,
+  `eHomEquiv`, `eHomFunctor`. `Enriched/Opposite.lean`. `Enriched/EnrichedCat.lean`: `EnrichedCat`.
+  `Enriched/FunctorCategory.lean`: `enrichedHom`, `functorEnrichedHom`.
+  `Enriched/Limits/HasConicalLimits.lean`: `HasConicalLimit`, `HasConicalLimitsOfShape`.
+- `CategoryTheory/Monoidal/Closed/`: `MonoidalClosed`, `ihom`, `MonoidalClosed.enrichedCategorySelf`.
+  `CategoryTheory/Monoidal/Action/`: `MonoidalLeftAction`. `CategoryTheory/Monoidal/Mon.lean`: `MonObj`,
+  `Mon`.
+- `CategoryTheory/Limits/Shapes/End.lean`: `end_`, `coend`. `CategoryTheory/Limits/Weighted/`: unenriched
+  weighted limits.
+- `AlgebraicTopology/SimplicialCategory/Basic.lean`: `SimplicialCategory`. `CategoryTheory/Linear/Basic.lean`:
+  `Linear`.
+- `CategoryTheory/Presentable/`: `IsLocallyPresentable`.
+
+### From Tau Ceti
+
+- `TauCeti/CategoryTheory/Enriched/EnrichedCat.lean`: `CategoryTheory.EnrichedCat.category`.
+- `TauCeti/CategoryTheory/Enriched/NaturalTransformation.lean`: `TauCeti.UnitGradedNatTrans`, its identity
+  and composition.
+- `TauCeti/CategoryTheory/Enriched/TensorProduct.lean`: `TauCeti.tensorEnrichedCategory`.
+- `TauCeti/CategoryTheory/DG/`: `TauCeti.DGCategory`, the differential graded category of differential
+  graded functors, `TauCeti.dgYoneda`; used in Layer 8 only.
+
+### From TauCetiRoadmap
+
+None. §7.2.2 uses ModelCategoryTheory, Part AccessibleLimits §5.2.2.
+
+## References
+
+- **Kelly.** G. M. Kelly, *Basic Concepts of Enriched Category Theory*, Reprints in Theory and Applications
+  of Categories 10 (2005), [TAC reprint](http://www.tac.mta.ca/tac/reprints/articles/10/tr10.pdf). §§1.2–1.11,
+  §§2.1–2.5, §§3.1–3.4, §3.7, §3.8, §3.10, §§4.1–4.4. Cited by section.
+- **Hovey.** Mark Hovey, *Model Categories*, Mathematical Surveys and Monographs 63, American Mathematical
+  Society, 1999. Defs 4.1.6, 4.1.12, 4.1.13.
+- **Kelly–Lack.** G. M. Kelly and Stephen Lack, *V-Cat is locally presentable or locally bounded if V is so*,
+  Theory Appl. Categ. 8 (2001), 555–575,
+  [journal copy](http://www.tac.mta.ca/tac/volumes/8/n23/8-23abs.html). Cited by locator only.
+- **Wolff.** Harvey Wolff, *V-cat and V-graph*, J. Pure Appl. Algebra 4 (1974), 123–135. Cited by locator
+  only.
+- **Muro.** Fernando Muro, *Dwyer–Kan homotopy theory of enriched categories*, J. Topol. 8 (2015), 377–413,
+  [arXiv:1201.1575](https://arxiv.org/abs/1201.1575). §2, §3, §5.
+- **Dwyer–Kan.** W. G. Dwyer and D. M. Kan, *Simplicial localizations of categories*, J. Pure Appl. Algebra
+  17 (1980), 267–284. §7; cited by locator only.
+- **HTT.** Jacob Lurie, *Higher Topos Theory*, author's PDF, version of 9 April 2017,
+  [math.ias.edu/~lurie/papers/HTT.pdf](https://www.math.ias.edu/~lurie/papers/HTT.pdf). Rem. A.1.4.3, §A.1.4,
+  Rems A.3.1.8, A.3.1.9, §A.3.2.
