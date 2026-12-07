@@ -2653,17 +2653,15 @@ surfaces such as `S¹×[0,∞)` are outside this theorem; closed surfaces use La
 one-disc normal form needs connectedness: two disjoint discs are not isotopic to a connected
 one-disc band surface.
 
-**Raw Seifert surfaces and genus minima.** For a nonempty oriented link diagram with n
+**Raw Seifert surfaces.** For a nonempty oriented link diagram with n
 crossings, s Seifert circles and μ components, the raw canonical surface has s discs and n
 bands; with c components, each with boundary, of total genus G, prove `2G+s+μ=n+2c` and
 `χ_raw=s−n`. Join the components by c−1 disjoint oriented interior tubes preserving the
 boundary link, giving a connected surface of genus G with `χ_connected=s−n−2(c−1)`; route each
 tube arc from a transverse polygonal path by sliding its intersections along surface arcs to
 free boundary intervals and detouring around their collars, with prescribed endpoint normal
-sides and general position against earlier arcs. For a knot `2g(S_D)+s=n+1`. Define the
-canonical genus `g_can(K)`, the least genus of a Seifert-algorithm surface of a diagram of K,
-and prove attainment, isotopy invariance and `g(K)≤g_can(K)` for 4.3's ordinary genus; one
-canonical surface need not realize either minimum.
+sides and general position against earlier arcs. For a knot `2g(S_D)+s=n+1`. The canonical
+genus and its comparison with ordinary genus are 4.3.6's.
 
 **Checks.**
 
@@ -2677,8 +2675,7 @@ canonical surface need not realize either minimum.
 
 *Needs:* Layer 1.5 (collars and tubes), Layers 1.7 and 11.2.1 (classification and smooth/PL
 comparison), Layer 3.3 (supported isotopy extension), Layer 4.2 (realized diagrams and local
-Reidemeister moves), Layer 4.3's Seifert and linking carriers; 4.3.4's ordinary genus only
-for `g(K)≤g_can(K)`, the realization and routing prefix preceding 4.3.4; native `Graph`,
+Reidemeister moves), Layer 4.3's Seifert and linking carriers; native `Graph`,
 `Equiv.Perm`, finite matching/orbit quotients and `ZMod 2` linear maps. The
 finite-presentation, embedded-spine and relative straightening comparisons are built here.
 
@@ -2718,11 +2715,11 @@ ambient isotopic relative to the boundary.
 ### 4.3.4 Surface compression and ordinary genus additivity
 
 Ordinary genus is the attained minimum over all connected compact oriented embedded spanning
-surfaces, distinct from 4.3.2's canonical genus; nothing here assumes surfaces canonical or
+surfaces, distinct from 4.3.6's canonical genus; nothing here assumes surfaces canonical or
 canonical genus additive. The route is Lickorish, Theorem 2.4 and its proof (innermost-circle
 surgery), with compression from Lickorish, Chapter 2, and Hatcher, *Notes on Basic 3-Manifold
 Topology*, §1.1. Surfaces exist by 4.3.2's disc-band, raw-surface and routing prefix, which
-needs no minimum genus; 4.3.2's genus-minimum comparisons consume this section.
+needs no minimum genus; 4.3.6's genus-minimum comparison consumes this section.
 
 1. **Actual compression.** For F a compact connected orientable surface embedded in `S³` (or
    a marked ball in `ℝ³`) and D an embedded disc with `∂D⊂int F`, `int D∩F=∅` and relative
@@ -2835,6 +2832,15 @@ Alexander formula applies; signature comparisons are 6.2's.
 band surfaces, spines, Euler identities and integral homology; native BraidWord, Matrix,
 IntegralSquareMatrix, Fin and finite graph/tree APIs. The consecutive-band basis and every
 Collins entry formula are owned here.
+
+### 4.3.6 Canonical genus
+
+**Canonical genus.** Define the canonical genus `g_can(K)`, the least genus of a Seifert-algorithm
+surface of a diagram of K, and prove attainment, isotopy invariance and `g(K)≤g_can(K)` for 4.3's
+ordinary genus; one canonical surface need not realize either minimum.
+
+*Needs:* 4.3.2 (raw Seifert surfaces of diagrams); 4.3.4 (ordinary genus, attained); Layer 4.2 (realized
+diagrams and local Reidemeister moves).
 
 ### 4.4 The Alexander module and the Alexander polynomial
 
