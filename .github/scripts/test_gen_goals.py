@@ -399,6 +399,23 @@ substitution; Alpha §1.2 for the topology.
         g = gg.GoalFile(gg.GoalTree(root, gone={"Beta", "Alpha"}), root / "goals" / "G.toml")
         self.assertEqual(self.items(g.text())["Alpha.2.1"]["clauses"].get("held"), "unresolved reference Beta §1.1")
 
+    def test_missing_qualified_roadmap_holds(self) -> None:
+        # with the package prefix any name is a roadmap's, a single word or an acronym too, in code font or not
+        for line, what in (("TauCetiRoadmap.Missing §1.1", "Missing §1.1"), ("TauCetiRoadmap.PDE §1.1", "PDE §1.1"),
+                           ("`TauCetiRoadmap.PDE` §1.1", "PDE §1.1"), ("TauCetiRoadmap.PDE Layer 2", "PDE Layer 2"),
+                           ("TauCetiRoadmap.Missing2006 §1.1", "Missing2006 §1.1")):
+            with self.subTest(line=line):
+                alpha = f"# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* {line}.\n"
+                root = self.tree("qualified", {"Alpha": alpha}, goals={"G": goal(("Alpha", None))})
+                g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "G.toml")
+                self.assertEqual(self.items(g.text())["Alpha.1.1"]["clauses"].get("held"), f"unresolved reference {what}")
+                self.assertIn(f"{what}: no roadmap has that name", gg.diagnostics_text(g.tree, [g]))
+                shutil.rmtree(root)
+        # outside a statement of dependency, or a Lean name under the prefix, it is no citation
+        text = "*Needs:* `TauCetiRoadmap.Foo.bar` §1; TauCetiRoadmap.Foo.Suggested §2; Mathlib.PDE §3."
+        self.assertEqual(gg.gu.unknown_names(text, [(0, len(text))], set()), set())
+        self.assertEqual(gg.gu.unknown_names("TauCetiRoadmap.PDE §1.1", [], set()), set())
+
     def test_archived_section_that_does_not_exist(self) -> None:
         # Completed/Beta defines §1.1 only: a citation of its §9.9 is unresolved and holds, its §1.1 is done
         alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §9.9.\n\n### 1.2 Second\n\n*Needs:* Beta §1.1.\n"
