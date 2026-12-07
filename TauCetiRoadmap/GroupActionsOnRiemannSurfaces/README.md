@@ -571,7 +571,7 @@ entries equal to one discarded, and quotient genus h_K determined by
 `2g−2 = |K|(2h_K−2 + Σ_(j,x) (1−1/e_(j,x)))`.
 Prove independence of representatives, the exact-period assertion and compatibility with
 successive subgroup restrictions (Bujalance–Cirre–Conder §2, pp.1539–1540).
-*Needs:* §§2.3–2.5; §1.4; ComplexCurveModuli D0 item 4.
+*Needs:* §§2.3–2.5; §1.4; ComplexCurveModuli §0.4.
 
 **Checks.**
 
@@ -785,7 +785,7 @@ quotient construction of §2.6. Its moduli image has dimension `3h−3+r` (Bujal
 §2, p.1540; TeichmullerGeometry §8.4 for the dimension).
 For `G=1` this is all of Teich(Σ_g), of dimension `3g−3`. For `|G|≥2`, §1.4 gives
 `dim≤2g−1−h≤3g−3`, with equality only for the genus-two hyperelliptic involution.
-*Needs:* §§1.2, 2.3–2.6, 3.4; TeichmullerGeometry §§5.6, 8.4; ComplexCurveModuli D0.
+*Needs:* §§1.2, 2.3–2.6, 3.4; TeichmullerGeometry §§5.6, 8.4; ComplexCurveModuli Layer 0.
 
 **Checks.**
 

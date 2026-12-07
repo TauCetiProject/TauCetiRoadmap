@@ -694,7 +694,7 @@ the dimension and the proper action are TeichmullerGeometry §§2.4 and 3.1–3.
 surfaces one route
 uses ComplexCurveModuli D0.4's complete finite-area hyperbolic metrics, D0.5's properness and
 Fenchel–Nielsen coordinates, which identify `T(g, n)` with `ℝ^{6g−6+2n}`. *Needs:* §0.2;
-TeichmullerGeometry §§2.4, 3.1–3.3, 5.1, 5.2, 5.6; ComplexCurveModuli D0.4, D0.5, D5;
+TeichmullerGeometry §§2.4, 3.1–3.3, 5.1, 5.2, 5.6; ComplexCurveModuli §0.4, §0.5, Layer 5;
 SchemeAndStackFoundations §4.15.
 
 **Checks.**
@@ -1396,7 +1396,7 @@ multiplication, the trace and the codifferential of the classifying map, and tha
 semistable parabolic bundle `E⋆` of parabolic degree zero and nonzero `v ∈ H⁰(E ⊗ ω_C(D))`, if
 `u ↦ tr(v ⊗ u)` has rank `ρ` on `H⁰(E^∨ ⊗ ω_C)`, then `rk E ≥ g − ρ` (Landesman–Litt,
 Proposition 5.2.3, p. 31, by §5.3's parabolic Clifford bound with `c = 1`, `δ = ρ`). *Needs:*
-§§5.2–5.4; ComplexKahlerGeometry K5 (Serre duality); ComplexCurveModuli D3.4 (Kodaira–Spencer map).
+§§5.2–5.4; ComplexKahlerGeometry K5 (Serre duality); ComplexCurveModuli §3.4 (Kodaira–Spencer map).
 
 **Checks.**
 

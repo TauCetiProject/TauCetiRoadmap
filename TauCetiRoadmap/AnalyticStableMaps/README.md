@@ -213,7 +213,7 @@ Take a nodal domain in the sense of ComplexCurveModuli D1, presented by the pinn
 - A constant unmarked sphere component has isotropy `PSL(2,ℂ)`, positive-dimensional; a constant unmarked torus component has isotropy containing the torus translations.
 - A map on a one-node two-sphere domain whose two component maps disagree at the node is not a prestable map; the matching condition is a hypothesis of the definition, not a consequence.
 
-*Needs:* ComplexCurveModuli D1; §0.1; Tau Ceti `FlagPairData`, `Marking`, `GluedCurve.lift`, `GluedCurve.continuous_lift`, `AuxiliaryIso`, `AuxiliaryAut`, `unorderedAuxiliaryIsomorphismGroupoid`; Mathlib `AlgebraicTopology.singularHomologyFunctor`.
+*Needs:* ComplexCurveModuli Layer 1; §0.1; Tau Ceti `FlagPairData`, `Marking`, `GluedCurve.lift`, `GluedCurve.continuous_lift`, `AuxiliaryIso`, `AuxiliaryAut`, `unorderedAuxiliaryIsomorphismGroupoid`; Mathlib `AlgebraicTopology.singularHomologyFunctor`.
 
 ### 1.2 The stability theorem
 
@@ -229,7 +229,7 @@ Prove that the isotropy group of a prestable map is finite if and only if every 
 - Maps into a target of dimension 0 are constant, so stability is pointed stability of the domain, and no codimension-two disc exists; the construction is never invoked there.
 - A constant unmarked component of genus two has a finite biholomorphism group (at most `84(g − 1) = 84` elements), so it is pointed stable with no special point, as `2g − 2 + n = 2 > 0` says; a criterion demanding three special points on every constant component would wrongly exclude it.
 
-*Needs:* §1.1, §0.5; ComplexCurveModuli D0 items 3 and 5; Tau Ceti `AuxiliaryAut.finite_iff`, `AuxiliaryAut.ofComponent`, `AuxiliaryAut.ofComponent_injective`, `Diffeomorph.fixingSubgroup`, `Diffeomorph.finite_fixingSubgroup_iff_two_lt_encard`, `Diffeomorph.finite_fixingSubgroup_iff_nonempty`; Mathlib `MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero`.
+*Needs:* §1.1, §0.5; ComplexCurveModuli §0.3 and §0.5; Tau Ceti `AuxiliaryAut.finite_iff`, `AuxiliaryAut.ofComponent`, `AuxiliaryAut.ofComponent_injective`, `Diffeomorph.fixingSubgroup`, `Diffeomorph.finite_fixingSubgroup_iff_two_lt_encard`, `Diffeomorph.finite_fixingSubgroup_iff_nonempty`; Mathlib `MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero`.
 
 ### Examples
 
@@ -276,7 +276,7 @@ On each fixed normalization stratum of ComplexCurveModuli D1, with the prestable
 - A junk self-node with `z = z'` is not a node of any domain of ComplexCurveModuli D1 (flags are distinct points); a carrier that admitted it would impose no condition, which is why the node set is taken from D1 rather than from an arbitrary pair of maps into the surface.
 - For `k = 1`, `p = 2` on a surface, `kp = 2` and point evaluation is not continuous: the hypothesis `kp > 2` is used.
 
-*Needs:* ComplexCurveModuli D1, D4; Tau Ceti `Wkp` with the W1p, trace, extension, Rellich–Kondrachov, Morrey and density modules; PseudoholomorphicCurveAnalysis PH4.1, PH6.1; HeegaardFloer F0.0; PDE Layer 1; Mathlib `ContinuousLinearMap.isClosed_ker`, `ContinuousLinearMap.pi`; §2.1.
+*Needs:* ComplexCurveModuli Layer 1, Layer 4; Tau Ceti `Wkp` with the W1p, trace, extension, Rellich–Kondrachov, Morrey and density modules; PseudoholomorphicCurveAnalysis PH4.1, PH6.1; HeegaardFloer F0.0; PDE Layer 1; Mathlib `ContinuousLinearMap.isClosed_ker`, `ContinuousLinearMap.pi`; §2.1.
 
 ### 2.3 Domain deformations, transitions and derivative budgets
 
@@ -288,7 +288,7 @@ For a finite-dimensional smooth domain deformation parameter (a Teichmüller or 
 - For the sphere with three marked anchors the residual group is trivial; with two anchors it is `ℂ^*`, positive-dimensional, and the slice is incomplete.
 - On a torus, fixing one anchor leaves the finite group of lattice automorphisms, of order 2, 4 or 6.
 
-*Needs:* ComplexCurveModuli D3 item 5, D4; §2.2.
+*Needs:* ComplexCurveModuli §3.5, D4; §2.2.
 
 ### 2.4 Smooth zero-node application carriers (M2.0)
 
@@ -300,7 +300,7 @@ Construct the unaugmented smooth-source carriers independently of the nodal map 
 - The Sobolev completion of smooth maps in a fixed class is separable for `p < ∞`; for `p = ∞` it is not, which is why `p < ∞` is required.
 - For a nonconstant map u from the fixed sphere `OnePoint ℂ`, the Möbius transformations φ with `u∘φ = u` form the finite group `Aut(u)` of §1.2: trivial for the degree-one parametrization of a line, `{±1}` for `z ↦ z²` composed with that parametrization. A carrier that first divided the sphere by its whole Möbius group and then imposed the equation would lose this residual isotropy, and one that imposed no quotient at all would carry the six-dimensional `PSL(2,ℂ)` orbit as spurious tangent directions.
 
-*Needs:* ComplexCurveModuli D0 items 1, 3 and 5, D3 item 5, D5; HeegaardFloer F2.6a; §2.1, §2.2.
+*Needs:* ComplexCurveModuli §§0.1a–0.1f, §0.3 and §0.5, D3 item 5, D5; HeegaardFloer F2.6a; §2.1, §2.2.
 
 ### 2.5 The early smooth unaugmented index (M2.0a)
 
@@ -312,7 +312,7 @@ Before augmentation or nodal gluing, apply the closed index of §0.2 to the bund
 - `(a_g, t_g) = (6, 0), (2, 2), (0, 6)` for `g = 0, 1, 2`, and `m(2−2g) + 2c₁ − a_g + t_g + 2r = d_r` in each case: for `g = 0`, `2m + 2c₁ − 6 + 2r = (m−3)·2 + 2c₁ + 2r`; for `g = 1`, `2c₁ − 2 + 2 + 2r = 2c₁ + 2r`; for `g = 2`, `−2m + 2c₁ + 6 + 2r = (m−3)(−2) + 2c₁ + 2r`.
 - For a constant unmarked sphere the infinitesimal action on the map alone is not injective; the quotient-dimension statement is not made.
 
-*Needs:* §0.2, §0.3, §2.4; ComplexCurveModuli D0 item 3, D3 item 5.
+*Needs:* §0.2, §0.3, §2.4; ComplexCurveModuli §0.3, D3 item 5.
 
 ### 2.6 All-genus localized universal surjectivity
 
@@ -324,7 +324,7 @@ On the smooth somewhere-injective carrier of §2.4 prove that the derivative of 
 - For a doubly covered curve `u = v∘π` with `d = 2`, a J-variation pairs equally with the two sheets, so the argument fails: the cokernel element antisymmetric under the deck transformation is not reached, which is why somewhere injectivity is a hypothesis.
 - With `j̇ = 2jη` and `η = 0` the domain-variation term vanishes and the statement reduces to the fixed-j one.
 
-*Needs:* §0.2, §2.1, §2.4; PseudoholomorphicCurveAnalysis PH3.5, PH6.3; Tau Ceti Fredholm adjoint and closed-range modules; HeegaardFloer F2.4; ComplexCurveModuli D3 item 5.
+*Needs:* §0.2, §2.1, §2.4; PseudoholomorphicCurveAnalysis PH3.5, PH6.3; Tau Ceti Fredholm adjoint and closed-range modules; HeegaardFloer F2.4; ComplexCurveModuli §3.5.
 
 ### 2.7 Universal anchor-slice projections
 
@@ -336,7 +336,7 @@ Choose finitely many auxiliary anchors in injective regular source discs, away f
 - One anchor on a torus: `2 − 2 = 0` again; the finite lattice stabilizer remains and is eliminated separately.
 - Orienting the normal space by `du` at a critical point would fail; anchors are chosen at regular injective points, so `du` is injective there.
 
-*Needs:* §2.6, §2.4, §2.2; ComplexCurveModuli D3 item 5; Mathlib `ContinuousLinearMap.IsFredholm`.
+*Needs:* §2.6, §2.4, §2.2; ComplexCurveModuli §3.5; Mathlib `ContinuousLinearMap.IsFredholm`.
 
 ### 2.8 The proper Hausdorff solution quotient
 
@@ -348,7 +348,7 @@ Prove properness of the biholomorphism and reparametrization action on the smoot
 - The degree-two map `z ↦ z²` lies outside this carrier: its isotropy is `{±1}`, and on the whole nonconstant locus the quotient near it would be an orbifold chart; trivial isotropy on the somewhere-injective carrier is why the quotient here is a manifold.
 - For a genus-two source the full diffeomorphism action is proper by ComplexCurveModuli D0 item 5 without any hypothesis on the map.
 
-*Needs:* §2.7; HeegaardFloer F2.6b; ComplexCurveModuli D0 items 3 and 5.
+*Needs:* §2.7; HeegaardFloer F2.6b; ComplexCurveModuli §0.3 and §0.5.
 
 ### 2.9 The minimal unmarked generic-J theorem
 
@@ -385,7 +385,7 @@ Construct the universal-curve and configuration-space comparisons and the proper
 - Two marks on a sphere colliding is excluded by distinctness; the configuration space is open.
 - Two marks on a line in `ℂP²`: dimension `4 + 2·2 = 8`, and evaluation is a diffeomorphism onto the complement of the diagonal in `ℂP² × ℂP²`, since two distinct points lie on exactly one line; a shift of 1 per mark would give 6, and a 6-manifold cannot map diffeomorphically onto an open subset of an 8-manifold.
 
-*Needs:* §2.9, §0.3; ComplexCurveModuli D5.
+*Needs:* §2.9, §0.3; ComplexCurveModuli Layer 5.
 
 ### 2.12 Projection-specific finite-regularity budgets
 
@@ -551,7 +551,7 @@ Define a closed connected simple curve u to be *super-rigid* when `d_0(u) = 0`, 
 - At `Σ × {p}` in `Σ × F` (§2.23) with `g ≥ 1`, `n > 1`, `coker D_u^N = H^{0,1}(Σ) ⊗_ℂ T_pF ≠ 0`, so the criterion gives nonregularity, as §2.23 proves directly.
 - An embedded sphere of self-intersection −1 in a four-manifold (`m = 2`, `c₁ = 1`): `d_0 = −2 + 2 = 0`, and for every φ of degree d, `N_{u∘φ} = φ*N_u` is a line bundle of degree `−d < 0`, so `ker D_{u∘φ}^N = 0` by PH7.2's line-bundle zero count (a nonzero kernel element has isolated zeros of positive order summing to the degree). It is super-rigid for every J for which it is J-holomorphic.
 
-*Needs:* §0.6–§0.8, §2.4, §2.5, §2.6, §2.9; ComplexCurveModuli D3 item 5; PseudoholomorphicCurveAnalysis PH6.3, PH7.2; Wendl 2010, Theorem 3, Corollaries 3.13 and 3.17, Lemmas 3.14–3.15; Wendl 2023, Proposition 2.2 and Definition 2.3 (sources, by locator).
+*Needs:* §0.6–§0.8, §2.4, §2.5, §2.6, §2.9; ComplexCurveModuli §3.5; PseudoholomorphicCurveAnalysis PH6.3, PH7.2; Wendl 2010, Theorem 3, Corollaries 3.13 and 3.17, Lemmas 3.14–3.15; Wendl 2023, Proposition 2.2 and Definition 2.3 (sources, by locator).
 
 ### Examples
 
@@ -578,7 +578,7 @@ For a chosen finite stabilization by auxiliary labels, prove that the image of a
 - A nonconstant component contracted to a point would have image in an exact ball of arbitrarily small radius, hence energy below the threshold of §3.4 and hence be constant: contradiction, so only constant components contract.
 - An assertion that every ghost component individually stays stable after each contraction step is false for an inserted bubble with exactly two retained flags; the whole-tree count is what is used.
 
-*Needs:* ComplexCurveModuli D7 items 1–2, D5; §3.4; §1.1.
+*Needs:* ComplexCurveModuli §§7.1–7.2, D5; §3.4; §1.1.
 
 ### 3.2 The Hausdorff-graph topology and Hausdorffness
 
@@ -594,7 +594,7 @@ Define the topology on isomorphism classes of stable maps by Hausdorff-graph nei
 - Two nonisomorphic maps with the same image, such as the degree-one and degree-two parametrizations of a line, have disjoint neighbourhoods: the graphs carry the parametrization and multiplicity.
 - A sequence whose domain complex structures degenerate without a node forming in the map, such as a constant torus with `τ → i∞`, has no limit in the stable-map space of the constant class with `n = 0`, consistent with that space being empty.
 
-*Needs:* ComplexCurveModuli D5, D6, D7 item 1; §3.1; Mathlib Hausdorff metric on compact subsets.
+*Needs:* ComplexCurveModuli Layer 5, Layer 6, §7.1; §3.1; Mathlib Hausdorff metric on compact subsets.
 
 ### 3.3 Global second countability
 
@@ -606,7 +606,7 @@ Before compactness, prove that the coarse stable-map space is second countable: 
 - A countable union of second-countable open subsets is second countable; a union over the uncountably many incidence choices would not be, which is why incidence enters only the openness proof.
 - Without second countability, sequential compactness would not give compactness: the long line is sequentially compact and not compact.
 
-*Needs:* ComplexCurveModuli D5; §3.2; Mathlib Vietoris topology on compact subsets, second countability of countable unions.
+*Needs:* ComplexCurveModuli Layer 5; §3.2; Mathlib Vietoris topology on compact subsets, second countability of countable unions.
 
 ### 3.4 Interior regularity, monotonicity and the energy threshold
 
@@ -630,7 +630,7 @@ Before Layer 4, construct on each map or prestable limit the map-stable anchor a
 - A constant sphere with two original marks attached to a nonconstant component at a node: the temporary comparison mark stabilizes it, forgetting contracts it, and the two marks land on the nonconstant component, which the anchors keep stable.
 - Erasing anchor labels after contraction changes no domain: a procedure that forgot anchors through `forgetAuxiliarySet` again would contract the nonconstant unmarked sphere, which is wrong.
 
-*Needs:* ComplexCurveModuli D7 item 1; §0.5, §1.2, §3.2.
+*Needs:* ComplexCurveModuli §7.1; §0.5, §1.2, §3.2.
 
 ### 3.6 The simultaneous covering and the global parametrization
 
@@ -642,7 +642,7 @@ On each closed stable marked normalization choose a finite pants, disc and annul
 - On a genus-two surface the cokernel has complex dimension 3; a core-supported Beltrami representative that vanished on one component of a two-component normalization would miss that component's differentials, which is why every component carries a core.
 - Covering condition (e) for a persistent node: the contracting circle is fixed and the structures on the two punctured sides are n-independent, which the plumbing coordinate `zw = ρ_n` with `ρ_n → 0` satisfies by construction.
 
-*Needs:* ComplexCurveModuli D0 item 2, D3 item 5, D4, D6 item 1; ComplexKahlerGeometry K5; §3.5.
+*Needs:* ComplexCurveModuli §0.2, D3 item 5, D4, D6 item 1; ComplexKahlerGeometry K5; §3.5.
 
 ### 3.7 All-genus Gromov compactness
 
@@ -660,7 +660,7 @@ Prove, for fixed (g, n, β) and compact X with a compact smooth tame family `J_p
 - The conic degeneration of §3.8 has `a = 2`, `2ħ ≤ 2L`, one edge and no ghost, within the bounds `#edges ≤ 6 − 3 = 3`; its weighted degrees are `−2 + 1 + 3 = 2` each, summing to `4 = 2·0 − 2 + 0 + 3·2`.
 - The constant class with `(g, n) = (0, 2)` gives the empty space; `(1, 0)` likewise; `(0, 3)` gives X itself.
 
-*Needs:* §3.2–§3.6, §0.1, §1.2; ComplexCurveModuli D1, D4, D5, D6, D7 item 1; HeegaardFloer F2.3; Tau Ceti `NodalGluing.dualGraph`, `NodalGluing.logCanonicalDegree_dualGraph`, `DualGraph.arithmeticGenus_add_card_vertex`, `DualGraph.IsStable.card_vertex_le`, `DualGraph.IsStable.card_edge_le`, `DualGraph.DegreeDecoration.IsStable`, `DualGraph.DegreeDecoration.isStable_congr`, `DualGraph.DegreeDecoration.isStable_iff_weightedLogCanonicalDegree_pos`, `DualGraph.DegreeDecoration.sum_weightedLogCanonicalDegree`.
+*Needs:* §3.2–§3.6, §0.1, §1.2; ComplexCurveModuli Layer 1, Layer 4, Layer 5, Layer 6, §7.1; HeegaardFloer F2.3; Tau Ceti `NodalGluing.dualGraph`, `NodalGluing.logCanonicalDegree_dualGraph`, `DualGraph.arithmeticGenus_add_card_vertex`, `DualGraph.IsStable.card_vertex_le`, `DualGraph.IsStable.card_edge_le`, `DualGraph.DegreeDecoration.IsStable`, `DualGraph.DegreeDecoration.isStable_congr`, `DualGraph.DegreeDecoration.isStable_iff_weightedLogCanonicalDegree_pos`, `DualGraph.DegreeDecoration.sum_weightedLogCanonicalDegree`.
 
 ### 3.8 A nodal conic limit in the complex projective plane
 
@@ -728,7 +728,7 @@ Construct finite-dimensional smooth obstruction spaces of sections of `Λ^(0,1) 
 - For the product curve of §2.23 with `g = 1`, `n = 2`, the cokernel has real dimension 2 and a one-dimensional complex forcing space supported on an annulus of Σ surjects onto it.
 - Inducing from a trivial representation over a group of order 2 acting ineffectively gives a representation of dimension `2·dim E` on which the group acts by swapping, not the trivial representation.
 
-*Needs:* §4.1, §4.2; ComplexCurveModuli D6 item 4; Tau Ceti Sobolev density modules; Mathlib `Representation`.
+*Needs:* §4.1, §4.2; ComplexCurveModuli §6.4; Tau Ceti Sobolev density modules; Mathlib `Representation`.
 
 ### Examples
 
@@ -756,7 +756,7 @@ Construct Pardon's thickening datum `(D_α, r_α, Γ_α, M_α, E_α, λ_α)` (ar
 - A map whose image meets `∂D_α` is not transverse to `D_α`, even if all interior intersections are transverse: the boundary condition is part of the definition.
 - Two intersection points on a self-intersecting component with the same image point are two distinct auxiliary marks.
 
-*Needs:* ComplexCurveModuli D6 item 4; §1.2, §3.2, §3.5, §4.3; Mathlib `MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero`.
+*Needs:* ComplexCurveModuli §6.4; §1.2, §3.2, §3.5, §4.3; Mathlib `MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero`.
 
 ### 5.2 The topology of the thickened spaces
 
@@ -780,7 +780,7 @@ Construct the comparison between Pardon's local model (arXiv:1309.2370, §B.1) a
 - For an unmarked sphere component `ℓ = 3`: six real constraints against six real automorphism directions, an isomorphism by rank-2 du at the three points; with only two incidence marks the comparison would leave a `ℂ^*` of automorphisms and the two regularities would differ.
 - Adding a fourth rigidifying mark without its moving compensation would overconstrain the fixed-domain operator by 2; the comparison treats it as moving data.
 
-*Needs:* §5.1, §5.2; ComplexCurveModuli D4, D5.
+*Needs:* §5.1, §5.2; ComplexCurveModuli Layer 4, Layer 5.
 
 ### Examples
 
@@ -808,7 +808,7 @@ Own Pardon's §§B.2–B.8 as concrete analysis on the carriers of Layers 2–5.
 - For `ξ(s, t) = e^(−μs)w` with `|w| = 1` and `μ > δ`: its value at the node is 0 and its average over the circle `s = 0` is w. The asymptotic convention gives the finite squared norm `π(1 + μ² + … + μ^(2k))/(μ − δ)`; a convention taking the constant mode from the circle `s = 0` would integrate `|e^(−μs)w − w|² → 1` against `e^(2δs)` and give infinite norm, so it would admit only the sections whose node value equals their `s = 0` average, a closed subspace of real codimension 2m per end, instead of the space `W^(k,p)_δ ⊕ (node constants)` of §4.2.
 - On a neck of length `2R` with the middle-centred weight `e^(2δ(R − |s|))`, a section equal to `c₁` at one end and `c₂` at the other with a linear interpolation has weighted norm of order `|c₁ − c₂| e^(δR) R^(−1)` up to constants depending on δ only: the deviation `(c₂ − c₁)s/(2R)` from the middle constant mode contributes approximately `2π·|c₁ − c₂|²/(4R²)·e^(2δR)/(2δ³) = π|c₁ − c₂|² e^(2δR)/(4δ³R²)` to the squared norm and the derivative `(c₂ − c₁)/(2R)` approximately `2π·|c₁ − c₂|²/(4R²)·e^(2δR)/δ = π|c₁ − c₂|² e^(2δR)/(2δR²)`, the factor 2π being the length of the circle as in the end Check above. This is unbounded as `R → ∞`: sections with unmatched constants are not uniformly small, which is why the shared node constant is retained.
 
-*Needs:* §4.2, §5.1; ComplexCurveModuli D3 item 5, D4, D5; Tau Ceti `Wkp`.
+*Needs:* §4.2, §5.1; ComplexCurveModuli §3.5, D4, D5; Tau Ceti `Wkp`.
 
 ### 6.2 The finite-evaluation complement and the right inverse
 
@@ -938,7 +938,7 @@ Consume the same finite-action and unordered-auxiliary chart of ComplexCurveModu
 - The extra group for `J∖I = {α}` with `Γ_α = S_3` acts freely on the preimage of the regular locus by permuting the three auxiliary marks, since a thickened map with chosen identifications has no automorphism fixing them.
 - A base point with isotropy `ℤ/2` (the degree-two cover) remains a point with isotropy `ℤ/2` in every `X_I`; freeness of the extra group does not make the total action free.
 
-*Needs:* §5.1–§5.3, §7.3, Layer 8; ComplexCurveModuli D6 item 4; ImplicitAtlases §1.1–§1.4.
+*Needs:* §5.1–§5.3, §7.3, Layer 8; ComplexCurveModuli §6.4; ImplicitAtlases §1.1–§1.4.
 
 ### 9.2 The regular locus, the atlas and the functional
 
@@ -1007,7 +1007,7 @@ Construct the continuous evaluation map to `X^n`, the graph and permutation acti
 - Forgetting a mark on a nonconstant sphere with one mark: the target is the unmarked nonconstant sphere, map-stable and pointed-unstable; the forget map is defined and continuous.
 - Forgetting a mark that lies on a constant two-flag bridge between two nonconstant components contracts the bridge and identifies the two node points, as the anchor adapter prescribes.
 
-*Needs:* §3.5, §3.7, §1.2; ComplexCurveModuli D5, D7 item 1.
+*Needs:* §3.5, §3.7, §1.2; ComplexCurveModuli Layer 5, §7.1.
 
 ### 11.2 Clutching and the universal family
 
@@ -1020,7 +1020,7 @@ Construct external and self-clutching on evaluation-equal fibre products, tracki
 - A constant sphere with marks `1`, `*` and `**` has log-canonical degree `−2 + 0 + 3 = 1`; self-clutching at `*` and `**` leaves valence 2 (the loop counted twice) and one mark, `−2 + 2 + 1 = 1`, so the ghost stays stable. A count that took the valence of a loop as 1 would give 0 and wrongly declare the self-clutched constant map unstable.
 - The self-clutched map has an extra `ℤ/2` factor from the flag swap when the two marks are interchanged by an automorphism of the map, and none otherwise.
 
-*Needs:* §11.1, §5.1, §3.7; ComplexCurveModuli D7 item 3; Tau Ceti `NodalGluing.dualGraph`, `DualGraph.Iso`, `DualGraph.Iso.arithmeticGenus_eq`, `DualGraph.Iso.logCanonicalDegree_vertexEquiv`, `DualGraph.clutch`, `DualGraph.selfClutch`, `DualGraph.arithmeticGenus_clutch`, `DualGraph.arithmeticGenus_selfClutch`, `DualGraph.DegreeDecoration.isStable_clutch_iff`, `DualGraph.DegreeDecoration.isStable_selfClutch_iff`.
+*Needs:* §11.1, §5.1, §3.7; ComplexCurveModuli §7.3; Tau Ceti `NodalGluing.dualGraph`, `DualGraph.Iso`, `DualGraph.Iso.arithmeticGenus_eq`, `DualGraph.Iso.logCanonicalDegree_vertexEquiv`, `DualGraph.clutch`, `DualGraph.selfClutch`, `DualGraph.arithmeticGenus_clutch`, `DualGraph.arithmeticGenus_selfClutch`, `DualGraph.DegreeDecoration.isStable_clutch_iff`, `DualGraph.DegreeDecoration.isStable_selfClutch_iff`.
 
 ### Examples
 
@@ -1054,7 +1054,7 @@ For clutching, stabilization and forgetting applications supply their joint matc
 - When the new point collides with an old mark, the collision chart inserts a three-flag constant sphere, on which the old forcing vanishes because it was supported away from the old mark.
 - A forcing that did not vanish near the old marks would not descend through the inserted ghost, and the endpoint would not carry a forgetting map; the support condition is used.
 
-*Needs:* §12.1, §11.1, Layers 9–10; ComplexCurveModuli D7 item 2; ImplicitAtlases §5.2–§5.3, §6.4.
+*Needs:* §12.1, §11.1, Layers 9–10; ComplexCurveModuli §7.2; ImplicitAtlases §5.2–§5.3, §6.4.
 
 ### Examples
 
@@ -1101,7 +1101,7 @@ For `2g − 2 + n > 0` construct the map `(st, ev)` from the moduli space to `|M
 - For `2g − 2 + n ≤ 0` no map to a coarse Deligne–Mumford space is defined; the unmarked sphere class maps to `X^0`, a point, only.
 - `(g, n) = (0, 5)`: `|M̄_(0,5)|` has real dimension `6g − 6 + 2n = 4` and trivial generic isotropy, so the weighted pairing on it is the ordinary one; for the constant class the map `(st, ev)` is the identity on the first factor times the diagonal `X → X⁵` on the second.
 
-*Needs:* §11.1, §13.2; ComplexCurveModuli D5, D6, D8; Orbifolds O1–O5.
+*Needs:* §11.1, §13.2; ComplexCurveModuli Layer 5, Layer 6, Layer 8; Orbifolds O1–O5.
 
 ### 13.4 Exports to Gromov–Witten theory
 

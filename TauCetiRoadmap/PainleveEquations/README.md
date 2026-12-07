@@ -887,7 +887,7 @@ Construct restriction, gluing, gauge-conjugation and change-of-marking functors,
 
 Construct the finite-type framed representation/Stokes varieties and their affine quotients using §1.3, and apply §1.2 analytification and the exponent pullbacks. Use reductive invariant theory at the reductive framing-group stages and explicit descent at the other quotient stages, retaining the local unipotent Stokes groups. Prove root/deck isotopy, ramified descent, stabilizer compatibility, holomorphicity and Hausdorff/local-compactness on every admitted stratum. Express the constructed quotient universal properties using SchemeAndStackFoundations §1.17.
 
-*Needs:* Internal: 1.2, 1.3, 3.2, 4.1; [Quotient predicates](#supplier-quotient-predicates) (1.17); [Covering spaces and universal covers](#supplier-covers) (Stage 0.2–0.4; Stage 1.5; Stage 2.6–2.8); [Smooth bundle and connection foundations](#supplier-smooth) (B1.5; B5.0; B5.2); [Marked-curve charts](#supplier-curves) (ComplexCurveModuli D0.3, D3–D5; SchemeAndStackFoundations 4.15); [Reductive GIT](#supplier-reductive-git).
+*Needs:* Internal: 1.2, 1.3, 3.2, 4.1; [Quotient predicates](#supplier-quotient-predicates) (1.17); [Covering spaces and universal covers](#supplier-covers) (Stage 0.2–0.4; Stage 1.5; Stage 2.6–2.8); [Smooth bundle and connection foundations](#supplier-smooth) (B1.5; B5.0; B5.2); [Marked-curve charts](#supplier-curves) (ComplexCurveModuli §0.3, Layers 3–5; SchemeAndStackFoundations 4.15); [Reductive GIT](#supplier-reductive-git).
 
 ### 4.3 Riemann–Hilbert and compatibility on the whole phase space
 

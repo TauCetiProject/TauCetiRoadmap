@@ -1196,7 +1196,7 @@ one of them by the diffeomorphism and point-pushing results of §0.1. The chart 
 form a second-countable complex manifold B, their countable disjoint union. Neither an equality
 of chart and quotient topologies nor a finite atlas is a premise of this selection; the quotient,
 chart and Deligne–Mumford topologies are compared in Layer 6, after the arrow groupoid exists.
-*Needs:* §5.1, §5.2, §0.1.
+*Needs:* §5.1, §5.2, §§0.1a–0.1f.
 
 ### 5.4 The arrow space
 

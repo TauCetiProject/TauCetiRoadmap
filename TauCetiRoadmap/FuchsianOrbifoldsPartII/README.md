@@ -133,7 +133,7 @@ The construction has the following API.
 
 Boundary components contribute +t to −χorb. A cusp counts once in s and zero times in t.
 
-*Needs:* §0.3; FuchsianOrbifolds Layer 4 and Layer 5, item 1; ComplexCurveModuli D0.1; AlgebraicTopology Stage 7.
+*Needs:* §0.3; FuchsianOrbifolds Layer 4 and Layer 5, item 1; ComplexCurveModuli §§0.1a–0.1f; AlgebraicTopology Stage 7.
 
 ### 0.5 Gauss–Bonnet with geodesic boundary
 
@@ -434,7 +434,7 @@ The construction has the following API.
 
 The double carries the cone orders; it is not the double of the unmarked coarse surface. The complete hyperbolic structure is constructed from reflected charts and polygons.
 
-*Needs:* §0.6; §0.4; ComplexCurveModuli D0.4 and D6.2; FuchsianOrbifolds Layer 1; FuchsianOrbifolds Layer 2; ConformalMapping L4; AlgebraicTopology Stage 7.
+*Needs:* §0.6; §0.4; ComplexCurveModuli §0.4 and §6.2; FuchsianOrbifolds Layer 1; FuchsianOrbifolds Layer 2; ConformalMapping L4; AlgebraicTopology Stage 7.
 
 ### 3.2 Conformal orbifold conjugacy
 
