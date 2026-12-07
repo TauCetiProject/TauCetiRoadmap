@@ -298,7 +298,7 @@ by a definitionally equal type.
 
 ### Dependencies
 
-Layers 1–2; all model rows above; ChevalleyGroups C4–C7 and ReductiveGroups 9A–9B.
+Layers 1–2; all model rows above; ChevalleyGroups C4–C7 and ReductiveGroups 9A, 9B and 9B.9.
 The generic realization and specialization theorems remain with their suppliers.
 
 ## Layer 4: canonical candidates and transport

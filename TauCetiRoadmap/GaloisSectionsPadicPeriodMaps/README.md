@@ -852,7 +852,7 @@ The API includes the following facts.
 - P¹(F) is covered by the two compact coordinate discs |t|≤1 and |1/t|≤1, with the second containing infinity. For the extension of |p|=p⁻¹, the points p⁻ⁿ in A¹(F) have |p⁻ⁿ|=pⁿ, unbounded, so no finite union of compact coordinate discs covers them all. Local étale charts exist in both cases; proper compactness supplies the finite cover.
 - Condition (i) holds under full monodromy by the model-free extension of MordellLawrenceVenkatesh §3.18; (ii) is proved type by type in Layers 7 and 8.
 
-*Needs:* §6.2; §6.1; §5.2; §5.3; §2.1; §2.3; TauCetiRoadmap.HeightsRationalPointsAndObstructions §§2.3a, 2.11, proper local-point compactness and product topology, and §2.11a, local étale charts; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract.
+*Needs:* §6.2; §6.1; §5.2; §5.3; §2.1; §2.3; TauCetiRoadmap.HeightsRationalPointsAndObstructions §§2.3a, 2.11 and 2.29, proper local-point compactness and product topology, and §2.11a, local étale charts; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract.
 
 ### 6.4 The projected adelic locus and the rational points lie in the S-good locus
 
@@ -985,7 +985,7 @@ For A=ℚₚ the unique coefficient point has index 1 and forces type (c), never
 
 ### Dependencies
 
-TauCetiRoadmap.HeightsRationalPointsAndObstructions §§2.3a, 2.11, proper local-point compactness and product topology, and §2.11a, local étale charts; TauCetiRoadmap.WeightsInEtaleCohomology Layer R34.1 and §R34.2, geometric-Frobenius purity and integrality; TauCetiRoadmap.PadicHodgeTheory §§3.3–3.5, 5.1, 5.3, 7.3, 8.1–8.2 and the horizontal-period contract; TauCetiRoadmap.ArithmeticGaloisRepresentations §§1.3, 1.12, 2.1, induction, Mackey and local restriction; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.8 and the characteristic-zero local-fibre contract. Internal dependencies are specified in each subsection.
+TauCetiRoadmap.HeightsRationalPointsAndObstructions §§2.3a, 2.11 and 2.29, proper local-point compactness and product topology, and §2.11a, local étale charts; TauCetiRoadmap.WeightsInEtaleCohomology Layer R34.1 and §R34.2, geometric-Frobenius purity and integrality; TauCetiRoadmap.PadicHodgeTheory §§3.3–3.5, 5.1, 5.3, 7.3, 8.1–8.2 and the horizontal-period contract; TauCetiRoadmap.ArithmeticGaloisRepresentations §§1.3, 1.12, 2.1, induction, Mackey and local restriction; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.8 and the characteristic-zero local-fibre contract. Internal dependencies are specified in each subsection.
 
 ## Layer 7: Finiteness for points of types (a) and (b)
 
@@ -1425,7 +1425,7 @@ Sections 1.3 and 1.12 supply induction from open subgroups, restriction and the 
 
 ### From `TauCetiRoadmap.HeightsRationalPointsAndObstructions`
 
-Sections 2.3–2.4 supply scheme adelic points and independence of integral models; §§2.3a and 2.11 supply the proper local-point compactness and product topology, including the analytic topology of each archimedean factor X(K_u). Section 2.11a supplies local étale charts and smooth openness. Sections 3.1–3.5 supply evaluation of torsors, twists, local matching and the finite étale descent set, with twisting convention eval(x)=ξ for a lift to the ξ-twist. The modified adelic carrier, its projection, its finite-cover locus and the global-section equivalence are constructed here (§§0.4–0.5).
+Sections 2.3–2.4 supply scheme adelic points and independence of integral models; §§2.3a, 2.11 and 2.29 supply the proper local-point compactness and product topology, including the analytic topology of each archimedean factor X(K_u). Section 2.11a supplies local étale charts and smooth openness. Sections 3.1–3.5 supply evaluation of torsors, twists, local matching and the finite étale descent set, with twisting convention eval(x)=ξ for a lift to the ξ-twist. The modified adelic carrier, its projection, its finite-cover locus and the global-section equivalence are constructed here (§§0.4–0.5).
 
 ### From `TauCetiRoadmap.PadicHodgeTheory`
 
