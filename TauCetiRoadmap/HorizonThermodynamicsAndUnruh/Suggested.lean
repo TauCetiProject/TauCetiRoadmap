@@ -24,7 +24,8 @@ requires:
 None of those carriers is available at the pinned Tau Ceti commit (pinned Tau Ceti has a
 fermionic Fock space in `TauCeti/Algebra/Lie/GeneralLinear/Fock.lean`, whereas what is missing
 here is the bosonic Fock space over a one-particle Hilbert space with its Weyl operators and
-Haag–Kastler net, together with the weakly continuous `V10.KMS` condition). The wedge and de Sitter thermal-state theorems are stated by no other roadmap;
+Haag–Kastler net, together with the weakly continuous `V10.KMS` condition).
+The wedge and de Sitter thermal-state theorems are stated by no other roadmap;
 Layer `1.4` states the first, while the second is outside this roadmap. Accordingly, the
 declarations below formalize the supporting kinematic, strip-sign, and algebraic consistency
 checks (`Conventions` and `Checks` in `README.md`) against `Mathlib`, with proofs left as `sorry`.
