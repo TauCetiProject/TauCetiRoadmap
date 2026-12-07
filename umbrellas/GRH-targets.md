@@ -110,7 +110,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 
 ## AdicSpacesPartII
 - [ ] `AdicSpacesPartII.R0.0` — §R0.0 Locally spectral spaces and locally spectral maps (fp: 150c4b0e155e; needs: none)
-- [ ] `AdicSpacesPartII.R0.1a` — §R0.1a adic rings of finite ideal type (fp: 466a6da4e8a7; needs: none)
+- [ ] `AdicSpacesPartII.R0.1a` — §R0.1a adic rings of finite ideal type (fp: 96016f77107f; needs: none)
 - [ ] `AdicSpacesPartII.R0.1b` — §R0.1b noetherianity of adic completions (fp: e912e04deef8; needs: AdicSpacesPartII.R0.1a)
 - [ ] `AdicSpacesPartII.R0.1` — §R0.1 ring-level inputs (fp: f48fbe208ec3; needs: AdicSpacesPartII.R0.1b)
 - [ ] `AdicSpacesPartII.R0.2` — §R0.2 sheafiness of rings of noetherian type (fp: 70183294c4b7; needs: StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
@@ -373,13 +373,13 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `ArithmeticGaloisRepresentations.5.13` — §5.13 Function fields over finite fields (fp: 327728cedf76; needs: AlgebraicCurves.0.1, AlgebraicCurves.0.2, AlgebraicCurves.0.3, AlgebraicCurves.0.4, AlgebraicCurves.0.5, AlgebraicCurves.2.1, AlgebraicCurves.2.2, AlgebraicCurves.2.3, AlgebraicCurves.6.1, AlgebraicCurves.6.2, AlgebraicCurves.6.3, AlgebraicCurves.6.4, AlgebraicCurves.6.5, AlgebraicCurves.8.2, AlgebraicCurves.12E, ArithmeticGaloisRepresentations.5.1, ArithmeticGaloisRepresentations.5.3, EtaleCohomologyFoundations.F.0.2, ModularCurves.0.5, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.24, SchemeAndStackFoundations.5.11)
 
 ## ArithmeticLocallySymmetricSpaces
-- [ ] `ArithmeticLocallySymmetricSpaces.ALS.F.1` — §ALS.F.1 Real points of linear algebraic groups and their maximal compact subgroups (fp: b58b1252a658; needs: AdelicAlgebraicGroups.1.4, LieGroups.2.1, LieGroups.2.2, LieGroups.2.3, LieGroups.2.4, LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5)
-- [ ] `ArithmeticLocallySymmetricSpaces.ALS.F.5` — §ALS.F.5 Lie algebra cochains, relative cochains and invariant forms (fp: b0e5b1722144; needs: ArithmeticLocallySymmetricSpaces.ALS.F.1, DifferentialGeometry.0.1, DifferentialGeometry.0.2, DifferentialGeometry.0.3, DifferentialGeometry.0.4, DifferentialGeometry.6.1, DifferentialGeometry.6.2, DifferentialGeometry.6.3, DifferentialGeometry.6.4, LieGroups.2.1, LieGroups.2.2, LieGroups.2.3, LieGroups.2.4)
-- [ ] `ArithmeticLocallySymmetricSpaces.ALS.F.6` — §ALS.F.6 Automorphic forms, constant terms and cusp forms (fp: 587dff58c807; needs: AdelicAlgebraicGroups.1.3, AdelicAlgebraicGroups.2.1, AdelicAlgebraicGroups.3.4, AdelicAlgebraicGroups.3.6, ArithmeticLocallySymmetricSpaces.ALS.F.1, LieHighestWeight.7.1, LieHighestWeight.7.2, SmoothRepresentationsOfLocalGroups.SR.0.1, SmoothRepresentationsOfLocalGroups.SR.0.2, SmoothRepresentationsOfLocalGroups.SR.0.3, SmoothRepresentationsOfLocalGroups.SR.0.4)
-- [ ] `ArithmeticLocallySymmetricSpaces.ALS.F.7` — §ALS.F.7 Algebraic weights and cohomological representations at infinity (fp: 0ce39913d0f6; needs: ArithmeticLocallySymmetricSpaces.ALS.F.5, ArithmeticLocallySymmetricSpaces.ALS.F.6, LieHighestWeight.5.1, LieHighestWeight.7.1, LieHighestWeight.7.2, LieHighestWeight.9.1, LieHighestWeight.9.2, LieHighestWeight.9.3)
-- [ ] `ArithmeticLocallySymmetricSpaces.ALS.0.1` — §ALS.0.1 Cartan involutions of real reductive groups (fp: 0c4c2eba60be; needs: LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5)
-- [ ] `ArithmeticLocallySymmetricSpaces.ALS.0.2` — §ALS.0.2 Real points and the Lie-theoretic Cartan datum (fp: 0ffe63eed560; needs: AdelicAlgebraicGroups.1.4, AdelicAlgebraicGroups.2.1, ArithmeticLocallySymmetricSpaces.ALS.F.1, ArithmeticLocallySymmetricSpaces.ALS.0.1, LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5)
-- [ ] `ArithmeticLocallySymmetricSpaces.ALS.0.3` — §ALS.0.3 Maximal compact subgroups from Cartan involutions (fp: 56aea93be3da; needs: ArithmeticLocallySymmetricSpaces.ALS.F.1, ArithmeticLocallySymmetricSpaces.ALS.0.1, ArithmeticLocallySymmetricSpaces.ALS.0.2, LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5)
+- [ ] `ArithmeticLocallySymmetricSpaces.ALS.F.1` — §ALS.F.1 Real points of linear algebraic groups and their maximal compact subgroups (fp: 3433e15b32cf; needs: AdelicAlgebraicGroups.1.4, LieGroups.2.1, LieGroups.2.2, LieGroups.2.3, LieGroups.2.4, LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5)
+- [ ] `ArithmeticLocallySymmetricSpaces.ALS.F.5` — §ALS.F.5 Lie algebra cochains, relative cochains and invariant forms (fp: 44c8c06b8e0e; needs: ArithmeticLocallySymmetricSpaces.ALS.F.1, DifferentialGeometry.0.1, DifferentialGeometry.0.2, DifferentialGeometry.0.3, DifferentialGeometry.0.4, DifferentialGeometry.6.1, DifferentialGeometry.6.2, DifferentialGeometry.6.3, DifferentialGeometry.6.4, LieGroups.2.1, LieGroups.2.2, LieGroups.2.3, LieGroups.2.4)
+- [ ] `ArithmeticLocallySymmetricSpaces.ALS.F.6` — §ALS.F.6 Automorphic forms, constant terms and cusp forms (fp: 46fe0316ec39; needs: AdelicAlgebraicGroups.1.3, AdelicAlgebraicGroups.2.1, AdelicAlgebraicGroups.3.4, AdelicAlgebraicGroups.3.6, ArithmeticLocallySymmetricSpaces.ALS.F.1, LieHighestWeight.7.1, LieHighestWeight.7.2, SmoothRepresentationsOfLocalGroups.SR.0.1, SmoothRepresentationsOfLocalGroups.SR.0.2, SmoothRepresentationsOfLocalGroups.SR.0.3, SmoothRepresentationsOfLocalGroups.SR.0.4)
+- [ ] `ArithmeticLocallySymmetricSpaces.ALS.F.7` — §ALS.F.7 Algebraic weights and cohomological representations at infinity (fp: 6397a82bea44; needs: ArithmeticLocallySymmetricSpaces.ALS.F.5, ArithmeticLocallySymmetricSpaces.ALS.F.6, LieHighestWeight.5.1, LieHighestWeight.7.1, LieHighestWeight.7.2, LieHighestWeight.9.1, LieHighestWeight.9.2, LieHighestWeight.9.3)
+- [ ] `ArithmeticLocallySymmetricSpaces.ALS.0.1` — §ALS.0.1 Cartan involutions of real reductive groups (fp: d71f2100432f; needs: LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5)
+- [ ] `ArithmeticLocallySymmetricSpaces.ALS.0.2` — §ALS.0.2 Real points and the Lie-theoretic Cartan datum (fp: 25515f74bf9a; needs: AdelicAlgebraicGroups.1.4, AdelicAlgebraicGroups.2.1, ArithmeticLocallySymmetricSpaces.ALS.F.1, ArithmeticLocallySymmetricSpaces.ALS.0.1, LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5)
+- [ ] `ArithmeticLocallySymmetricSpaces.ALS.0.3` — §ALS.0.3 Maximal compact subgroups from Cartan involutions (fp: 039fc7d281cc; needs: ArithmeticLocallySymmetricSpaces.ALS.F.1, ArithmeticLocallySymmetricSpaces.ALS.0.1, ArithmeticLocallySymmetricSpaces.ALS.0.2, LieGroups.9.1, LieGroups.9.2, LieGroups.9.3, LieGroups.9.4, LieGroups.9.5)
 
 ## ArithmeticStatisticsPartIV
 - [ ] `ArithmeticStatisticsPartIV.3.2` — §3.2 Gaussian coefficients (serves: WeilRepresentationsOnBanachSpacesOfData; fp: ce1f9a56b5f9; needs: none)
@@ -636,11 +636,11 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `DerivedDeRhamCohomology.1.20` — §1.20 Ext groups in the category of complexes (fp: 7e7bc157e200; needs: none)
 - [ ] `DerivedDeRhamCohomology.1.21` — §1.21 The weak Postnikov tower lemma (fp: c3b0a73ee391; needs: DerivedModuleAlgebra.1.1)
 - [ ] `DerivedDeRhamCohomology.1.22` — §1.22 Valid exchanges of completion and derived operations (fp: be8458ddbf6a; needs: DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.3)
-- [ ] `DerivedDeRhamCohomology.PD.1` — §PD.1 Divided powers from identities on generators, and gluing on sums (fp: 4b582e27ce30; needs: none)
-- [ ] `DerivedDeRhamCohomology.PD.2` — §PD.2 Extension along principal ideals, flat maps and localisation (fp: 214abb947a13; needs: none)
-- [ ] `DerivedDeRhamCohomology.PD.4` — §PD.4 The divided power filtration and PD nilpotence (fp: 51edb195af4f; needs: none)
-- [ ] `DerivedDeRhamCohomology.PD.5` — §PD.5 Compatibility with a base, canonical divided powers and square-zero thickenings (fp: c07fdb64d72b; needs: DerivedDeRhamCohomology.PD.1, DerivedDeRhamCohomology.PD.2, DerivedModuleAlgebra.0.DP.2, DerivedModuleAlgebra.0.DP.3)
-- [ ] `DerivedDeRhamCohomology.PD.6` — §PD.6 Divided power envelopes (fp: 15d8075de0f3; needs: DerivedDeRhamCohomology.PD.2, DerivedDeRhamCohomology.PD.4, DerivedDeRhamCohomology.PD.5, DerivedModuleAlgebra.0.DP.3, DerivedModuleAlgebra.0.K.1, DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.2, DerivedModuleAlgebra.1.3, DerivedModuleAlgebra.1.4, DerivedModuleAlgebra.1.5)
+- [ ] `DerivedDeRhamCohomology.PD.1` — §PD.1 Divided powers from identities on generators, and gluing on sums (fp: 8faab35a27c2; needs: none)
+- [ ] `DerivedDeRhamCohomology.PD.2` — §PD.2 Extension along principal ideals, flat maps and localisation (fp: 16de0d58ff5e; needs: none)
+- [ ] `DerivedDeRhamCohomology.PD.4` — §PD.4 The divided power filtration and PD nilpotence (fp: e126bf44575a; needs: none)
+- [ ] `DerivedDeRhamCohomology.PD.5` — §PD.5 Compatibility with a base, canonical divided powers and square-zero thickenings (fp: 8ac501e39522; needs: DerivedDeRhamCohomology.PD.1, DerivedDeRhamCohomology.PD.2, DerivedModuleAlgebra.0.DP.2, DerivedModuleAlgebra.0.DP.3)
+- [ ] `DerivedDeRhamCohomology.PD.6` — §PD.6 Divided power envelopes (fp: 461c42694368; needs: DerivedDeRhamCohomology.PD.2, DerivedDeRhamCohomology.PD.4, DerivedDeRhamCohomology.PD.5, DerivedModuleAlgebra.0.DP.3, DerivedModuleAlgebra.0.K.1, DerivedModuleAlgebra.1.1, DerivedModuleAlgebra.1.2, DerivedModuleAlgebra.1.3, DerivedModuleAlgebra.1.4, DerivedModuleAlgebra.1.5)
 
 ## DerivedModuleAlgebra
 - [ ] `DerivedModuleAlgebra.0.DP.1` — §0.DP.1 Homogeneous and multiplicative laws (fp: 21db31a6e713; needs: none)
@@ -1065,11 +1065,11 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `IntegralLattices.3D` — §3D The dyadic case (fp: a372031a8b5a; needs: IntegralLattices.3A)
 - [ ] `IntegralLattices.3F` — §3F The genus (fp: aa79eda04f4e; needs: IntegralLattices.3E)
 - [ ] `IntegralLattices.3H` — §3H The rational form of a genus (fp: b437c3668251; needs: IntegralLattices.3F)
-- [ ] `IntegralLattices.B2` — §B2 Forms and ideal classes (fp: e384b78f40b2; needs: none)
-- [ ] `IntegralLattices.B3` — §B3 Compatibility, the genus, and the ring class field (fp: 4ebeb14e7e3b; needs: IntegralLattices.3C, IntegralLattices.3F, IntegralLattices.B4)
-- [ ] `IntegralLattices.B4` — §B4 Automorphisms, ambiguous classes, and the Pell criterion (fp: 2da1f8156bd4; needs: none)
-- [ ] `IntegralLattices.B5` — §B5 Reduction of forms, and the class number (fp: 473731145d30; needs: IntegralLattices.B3)
-- [ ] `IntegralLattices.B6` — §B6 The norm-one torus and its points (fp: b3834f97ed2a; needs: IntegralLattices.B4, IntegralLattices.3A)
+- [ ] `IntegralLattices.B2` — §B2 Forms and ideal classes (fp: 0316d9c857f2; needs: none)
+- [ ] `IntegralLattices.B3` — §B3 Compatibility, the genus, and the ring class field (fp: 6d2ea07351ac; needs: IntegralLattices.3C, IntegralLattices.3F, IntegralLattices.B4)
+- [ ] `IntegralLattices.B4` — §B4 Automorphisms, ambiguous classes, and the Pell criterion (fp: 600f0278aa93; needs: none)
+- [ ] `IntegralLattices.B5` — §B5 Reduction of forms, and the class number (fp: 8ad45c9c07fc; needs: IntegralLattices.B3)
+- [ ] `IntegralLattices.B6` — §B6 The norm-one torus and its points (fp: f38e6b5eb756; needs: IntegralLattices.B4, IntegralLattices.3A)
 - [ ] `IntegralLattices.N0` — §N0 Integral and rational carriers (fp: 577c9c7913f4; needs: IntegralLattices.3A)
 - [ ] `IntegralLattices.N1` — §N1 Local integral spinor images (fp: b4de074099d4; needs: IntegralLattices.3C, IntegralLattices.3D, IntegralLattices.B2, IntegralLattices.B5, IntegralLattices.N0, IntegralLattices.3E, IntegralLattices.4A)
 - [ ] `IntegralLattices.4B` — §4B Stabilizers and the adelic dictionary (fp: f87625f41c6a; needs: IntegralLattices.3C, IntegralLattices.3D, IntegralLattices.3H, IntegralLattices.B2, IntegralLattices.B3, IntegralLattices.B6, IntegralLattices.N0, IntegralLattices.N1, IntegralLattices.3A)
@@ -1088,15 +1088,15 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `InverseGaloisAndArithmeticFundamentalGroups.IG.0.T3` — §IG.0.T3 Rational constructible trace formula for all powers (fp: 929654b64cb6; needs: EtaleCohomologyFoundations.F.10.2b, InverseGaloisAndArithmeticFundamentalGroups.IG.0.T2)
 
 ## JacobianChallenge
-- [ ] `JacobianChallenge.A.1` — §A.1 Invertible sheaves and the Picard group (fp: cc13f99f11d8; needs: none)
-- [ ] `JacobianChallenge.A.2` — §A.2 Divisors on a curve (fp: ee4bb11818c9; needs: JacobianChallenge.A.1)
-- [ ] `JacobianChallenge.A.3` — §A.3 Degree (fp: 24ad07103c0c; needs: none)
-- [ ] `JacobianChallenge.B.1` — §B.1 Coherent sheaves and cohomology (fp: 57d9db44c2bd; needs: SchemeAndStackFoundations.4.12)
-- [ ] `JacobianChallenge.B.2` — §B.2 Serre duality through the trace (fp: 33014c6b9cd7; needs: JacobianChallenge.A.2, JacobianChallenge.B.1)
-- [ ] `JacobianChallenge.B.3` — §B.3 One genus (fp: 57eef3ee30f9; needs: JacobianChallenge.B.1, JacobianChallenge.B.2)
-- [ ] `JacobianChallenge.B.4` — §B.4 Riemann–Roch and Serre duality for line bundles (fp: 1d5f68e15d57; needs: JacobianChallenge.A.3, JacobianChallenge.B.1, JacobianChallenge.B.2, JacobianChallenge.B.3)
-- [ ] `JacobianChallenge.C.1` — §C.1 Coherent higher direct images under proper morphisms (fp: d3e0ed248140; needs: JacobianChallenge.B.1, SchemeAndStackFoundations.4.12)
-- [ ] `JacobianChallenge.C.2` — §C.2 Flat base change, semicontinuity, cohomology and base change (fp: afb726038f05; needs: JacobianChallenge.C.1)
+- [ ] `JacobianChallenge.A.1` — §A.1 Invertible sheaves and the Picard group (fp: acff7eae1b1e; needs: none)
+- [ ] `JacobianChallenge.A.2` — §A.2 Divisors on a curve (fp: ae29396a1d17; needs: JacobianChallenge.A.1)
+- [ ] `JacobianChallenge.A.3` — §A.3 Degree (fp: 0db4212b19a4; needs: none)
+- [ ] `JacobianChallenge.B.1` — §B.1 Coherent sheaves and cohomology (fp: 8cce4816fe85; needs: SchemeAndStackFoundations.4.12)
+- [ ] `JacobianChallenge.B.2` — §B.2 Serre duality through the trace (fp: 0087fd4463c2; needs: JacobianChallenge.A.2, JacobianChallenge.B.1)
+- [ ] `JacobianChallenge.B.3` — §B.3 One genus (fp: a951ef1116af; needs: JacobianChallenge.B.1, JacobianChallenge.B.2)
+- [ ] `JacobianChallenge.B.4` — §B.4 Riemann–Roch and Serre duality for line bundles (fp: c9a844264569; needs: JacobianChallenge.A.3, JacobianChallenge.B.1, JacobianChallenge.B.2, JacobianChallenge.B.3)
+- [ ] `JacobianChallenge.C.1` — §C.1 Coherent higher direct images under proper morphisms (fp: 52dc1659f380; needs: JacobianChallenge.B.1, SchemeAndStackFoundations.4.12)
+- [ ] `JacobianChallenge.C.2` — §C.2 Flat base change, semicontinuity, cohomology and base change (fp: d8b4d8454ed4; needs: JacobianChallenge.C.1)
 
 ## LFunctions
 - [ ] `LFunctions.0.1` — §0.1 Average coefficient growth (fp: b7dd5b1a599f; needs: none)

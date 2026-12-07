@@ -44,10 +44,10 @@ names what its *Needs:* or *Prerequisites:* lines name or, for a section that ha
 sentences about it in the Dependencies subsection of its layer name (a sentence that names none of
 the layer's sections is about every one); for a layer without sections, also what its own
 Dependencies subsection names. `serves:` names the root roadmaps whose units need the item directly.
-Its slug is the roadmap's directory name, or the id of an archived roadmap, and the id its heading
-starts with. An item of a roadmap under Completed/ is done by archival and needs nothing; an item
-that cites it is in the goal with it, and its `needs:` leaves it out, since it is satisfied. Items
-are grouped by area, the areas of the roots last.
+Its slug is the roadmap's id and the id its heading starts with. An item of a roadmap under
+Completed/ is done by archival and needs nothing; an item that cites it is in the goal with it, and
+its `needs:` leaves it out, since it is satisfied. Items are grouped by area, the areas of the roots
+last.
 
 An item marked `[~]` with a `held:` clause waits until its README says what it needs: its *Needs:*
 line offers a choice of route (`A or B`, none of which is a need until the README chooses), a
@@ -627,10 +627,10 @@ the reader could not settle.
 - [ ] `IntegralLattices.3C` — §3C Odd p (fp: a61b8579723e; needs: IntegralLattices.3A, IntegralLattices.3E)
 - [~] `IntegralLattices.3D` — §3D The dyadic case (held: unresolved reference IntegralLattices §0D; fp: a372031a8b5a; needs: IntegralLattices.3A)
 - [ ] `IntegralLattices.3F` — §3F The genus (fp: aa79eda04f4e; needs: IntegralLattices.3E)
-- [ ] `IntegralLattices.B2` — §B2 Forms and ideal classes (fp: e384b78f40b2; needs: none)
-- [ ] `IntegralLattices.B3` — §B3 Compatibility, the genus, and the ring class field (fp: 4ebeb14e7e3b; needs: IntegralLattices.3C, IntegralLattices.3F, IntegralLattices.B4)
-- [ ] `IntegralLattices.B4` — §B4 Automorphisms, ambiguous classes, and the Pell criterion (fp: 2da1f8156bd4; needs: none)
-- [ ] `IntegralLattices.B5` — §B5 Reduction of forms, and the class number (fp: 473731145d30; needs: IntegralLattices.B3)
+- [ ] `IntegralLattices.B2` — §B2 Forms and ideal classes (fp: 0316d9c857f2; needs: none)
+- [ ] `IntegralLattices.B3` — §B3 Compatibility, the genus, and the ring class field (fp: 6d2ea07351ac; needs: IntegralLattices.3C, IntegralLattices.3F, IntegralLattices.B4)
+- [ ] `IntegralLattices.B4` — §B4 Automorphisms, ambiguous classes, and the Pell criterion (fp: 600f0278aa93; needs: none)
+- [ ] `IntegralLattices.B5` — §B5 Reduction of forms, and the class number (fp: 8ad45c9c07fc; needs: IntegralLattices.B3)
 - [~] `IntegralLattices.N0` — §N0 Integral and rational carriers (held: unresolved reference IntegralLattices §0D; fp: 577c9c7913f4; needs: IntegralLattices.3A)
 - [ ] `IntegralLattices.N1` — §N1 Local integral spinor images (fp: b4de074099d4; needs: IntegralLattices.3C, IntegralLattices.3D, IntegralLattices.B2, IntegralLattices.B5, IntegralLattices.N0, IntegralLattices.3E, IntegralLattices.4A)
 - [ ] `IntegralLattices.4G` — §4G Kneser neighbors (fp: 23d696317599; needs: IntegralLattices.4A)
@@ -648,33 +648,33 @@ the reader could not settle.
 - [ ] `IntegralLattices.4A` — §4A [4C] Class, genus and spinor genus (fp: b039021416cd; needs: none)
 
 ## JacobianChallenge
-- [ ] `JacobianChallenge.A.1` — §A.1 Invertible sheaves and the Picard group (fp: cc13f99f11d8; needs: none)
-- [ ] `JacobianChallenge.A.2` — §A.2 Divisors on a curve (fp: ee4bb11818c9; needs: JacobianChallenge.A.1)
-- [ ] `JacobianChallenge.A.3` — §A.3 Degree (fp: 24ad07103c0c; needs: none)
-- [ ] `JacobianChallenge.B.1` — §B.1 Coherent sheaves and cohomology (fp: 57d9db44c2bd; needs: SchemeAndStackFoundations.4.12)
-- [ ] `JacobianChallenge.B.2` — §B.2 Serre duality through the trace (fp: 33014c6b9cd7; needs: JacobianChallenge.A.2, JacobianChallenge.B.1)
-- [ ] `JacobianChallenge.B.3` — §B.3 One genus (fp: 57eef3ee30f9; needs: JacobianChallenge.B.1, JacobianChallenge.B.2)
-- [ ] `JacobianChallenge.B.4` — §B.4 Riemann–Roch and Serre duality for line bundles (serves: ModularCurves; fp: 1d5f68e15d57; needs: JacobianChallenge.A.3, JacobianChallenge.B.1, JacobianChallenge.B.2, JacobianChallenge.B.3)
-- [ ] `JacobianChallenge.C.1` — §C.1 Coherent higher direct images under proper morphisms (serves: ModularCurves; fp: d3e0ed248140; needs: JacobianChallenge.B.1, SchemeAndStackFoundations.4.12)
-- [ ] `JacobianChallenge.C.2` — §C.2 Flat base change, semicontinuity, cohomology and base change (serves: ModularCurves; fp: afb726038f05; needs: JacobianChallenge.C.1)
-- [ ] `JacobianChallenge.C.3` — §C.3 The theorem on formal functions, consumed (fp: 14eca45e0bc9; needs: JacobianChallenge.C.1, SchemeAndStackFoundations.4.9)
-- [ ] `JacobianChallenge.C.4` — §C.4 The Hilbert scheme of points of a curve (fp: b960acd869a0; needs: JacobianChallenge.A.2, JacobianChallenge.C.2)
-- [ ] `JacobianChallenge.D.1` — §D.1 The Picard functor, sheaf and rigidified functor (fp: 6e42f9d16bca; needs: JacobianChallenge.A.1, JacobianChallenge.C.2, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.2.2, SchemeAndStackFoundations.2.11)
-- [ ] `JacobianChallenge.D.2` — §D.2 The Picard scheme as a named representing object (fp: 7d8618b10e07; needs: JacobianChallenge.D.1)
-- [ ] `JacobianChallenge.D.3` — §D.3 Hilbert quotients for Picard charts (fp: 815af6d6a2b6; needs: JacobianChallenge.C.2, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.4.14)
-- [ ] `JacobianChallenge.D.4` — §D.4 Projective Picard representability (fp: 7443698574b2; needs: JacobianChallenge.C.1, JacobianChallenge.C.2, JacobianChallenge.C.3, JacobianChallenge.D.1, JacobianChallenge.D.2, JacobianChallenge.D.3, SchemeAndStackFoundations.0.9, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.4.9, SchemeAndStackFoundations.4.14)
-- [ ] `JacobianChallenge.D.5` — §D.5 The degree-zero piece and the Abel maps of the curve (fp: 9cb6301e609c; needs: JacobianChallenge.B.4, JacobianChallenge.C.2, JacobianChallenge.C.4, JacobianChallenge.D.2, JacobianChallenge.D.4, SchemeAndStackFoundations.0.9)
-- [ ] `JacobianChallenge.D.6` — §D.6 The curve's neutral component and smoothness (fp: 7474fb92ce8a; needs: JacobianChallenge.B.1, JacobianChallenge.B.4, JacobianChallenge.C.2, JacobianChallenge.C.4, JacobianChallenge.D.4, JacobianChallenge.D.5)
-- [ ] `JacobianChallenge.D.7` — §D.7 Properness and projectivity of the curve's Pic⁰ (fp: a735d0bc24ee; needs: JacobianChallenge.C.4, JacobianChallenge.D.4, JacobianChallenge.D.5, JacobianChallenge.D.6)
-- [ ] `JacobianChallenge.D.8` — §D.8 The Jacobian over any field (fp: 5b6d9b44cd62; needs: JacobianChallenge.D.2, JacobianChallenge.D.4, JacobianChallenge.D.5, JacobianChallenge.D.6, JacobianChallenge.D.7, SchemeAndStackFoundations.0.11)
-- [ ] `JacobianChallenge.E.1` — §E.1 Cube and square (fp: fa5dd929aeda; needs: JacobianChallenge.A.1, JacobianChallenge.C.2)
-- [ ] `JacobianChallenge.E.2` — §E.2 Abelian varieties and projectivity (fp: 5341458d52b8; needs: JacobianChallenge.E.1)
-- [ ] `JacobianChallenge.E.3` — §E.3 The higher-dimensional Picard functor and dual (fp: 6bb412c99063; needs: JacobianChallenge.D.1, JacobianChallenge.D.4, JacobianChallenge.E.1, JacobianChallenge.E.2)
-- [ ] `JacobianChallenge.E.4` — §E.4 Duality API (fp: 9975cc1c426c; needs: JacobianChallenge.E.3)
-- [ ] `JacobianChallenge.E.5` — §E.5 Polarizations and theta (fp: 83c2e8b2596f; needs: JacobianChallenge.D.5, JacobianChallenge.D.8, JacobianChallenge.E.1, JacobianChallenge.E.3, JacobianChallenge.E.4)
-- [ ] `JacobianChallenge.E.6` — §E.6 Abel-map Picard pullback and autoduality (fp: c093063484d5; needs: JacobianChallenge.D.5, JacobianChallenge.D.8, JacobianChallenge.E.3, JacobianChallenge.E.4, JacobianChallenge.E.5)
-- [ ] `JacobianChallenge.E.7` — §E.7 Multiplication and characteristic p (fp: 03ca1a360ba8; needs: JacobianChallenge.E.1, JacobianChallenge.E.2)
-- [ ] `JacobianChallenge.F.1` — §F.1 Abel–Jacobi and the Albanese property (fp: e2d6a75ed9b6; needs: JacobianChallenge.D.5, JacobianChallenge.D.8, JacobianChallenge.E.4, JacobianChallenge.E.6)
+- [ ] `JacobianChallenge.A.1` — §A.1 Invertible sheaves and the Picard group (fp: acff7eae1b1e; needs: none)
+- [ ] `JacobianChallenge.A.2` — §A.2 Divisors on a curve (fp: ae29396a1d17; needs: JacobianChallenge.A.1)
+- [ ] `JacobianChallenge.A.3` — §A.3 Degree (fp: 0db4212b19a4; needs: none)
+- [ ] `JacobianChallenge.B.1` — §B.1 Coherent sheaves and cohomology (fp: 8cce4816fe85; needs: SchemeAndStackFoundations.4.12)
+- [ ] `JacobianChallenge.B.2` — §B.2 Serre duality through the trace (fp: 0087fd4463c2; needs: JacobianChallenge.A.2, JacobianChallenge.B.1)
+- [ ] `JacobianChallenge.B.3` — §B.3 One genus (fp: a951ef1116af; needs: JacobianChallenge.B.1, JacobianChallenge.B.2)
+- [ ] `JacobianChallenge.B.4` — §B.4 Riemann–Roch and Serre duality for line bundles (serves: ModularCurves; fp: c9a844264569; needs: JacobianChallenge.A.3, JacobianChallenge.B.1, JacobianChallenge.B.2, JacobianChallenge.B.3)
+- [ ] `JacobianChallenge.C.1` — §C.1 Coherent higher direct images under proper morphisms (serves: ModularCurves; fp: 52dc1659f380; needs: JacobianChallenge.B.1, SchemeAndStackFoundations.4.12)
+- [ ] `JacobianChallenge.C.2` — §C.2 Flat base change, semicontinuity, cohomology and base change (serves: ModularCurves; fp: d8b4d8454ed4; needs: JacobianChallenge.C.1)
+- [ ] `JacobianChallenge.C.3` — §C.3 The theorem on formal functions, consumed (fp: d046bb51e0e7; needs: JacobianChallenge.C.1, SchemeAndStackFoundations.4.9)
+- [ ] `JacobianChallenge.C.4` — §C.4 The Hilbert scheme of points of a curve (fp: 06d4f8413714; needs: JacobianChallenge.A.2, JacobianChallenge.C.2)
+- [ ] `JacobianChallenge.D.1` — §D.1 The Picard functor, sheaf and rigidified functor (fp: 3e63c2873572; needs: JacobianChallenge.A.1, JacobianChallenge.C.2, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.2.2, SchemeAndStackFoundations.2.11)
+- [ ] `JacobianChallenge.D.2` — §D.2 The Picard scheme as a named representing object (fp: c6bbb808a06e; needs: JacobianChallenge.D.1)
+- [ ] `JacobianChallenge.D.3` — §D.3 Hilbert quotients for Picard charts (fp: dc7b6a2a0ab5; needs: JacobianChallenge.C.2, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.4.14)
+- [ ] `JacobianChallenge.D.4` — §D.4 Projective Picard representability (fp: 4eab37d9acd0; needs: JacobianChallenge.C.1, JacobianChallenge.C.2, JacobianChallenge.C.3, JacobianChallenge.D.1, JacobianChallenge.D.2, JacobianChallenge.D.3, SchemeAndStackFoundations.0.9, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.4.9, SchemeAndStackFoundations.4.14)
+- [ ] `JacobianChallenge.D.5` — §D.5 The degree-zero piece and the Abel maps of the curve (fp: 6d1822206b51; needs: JacobianChallenge.B.4, JacobianChallenge.C.2, JacobianChallenge.C.4, JacobianChallenge.D.2, JacobianChallenge.D.4, SchemeAndStackFoundations.0.9)
+- [ ] `JacobianChallenge.D.6` — §D.6 The curve's neutral component and smoothness (fp: c3b1f728c203; needs: JacobianChallenge.B.1, JacobianChallenge.B.4, JacobianChallenge.C.2, JacobianChallenge.C.4, JacobianChallenge.D.4, JacobianChallenge.D.5)
+- [ ] `JacobianChallenge.D.7` — §D.7 Properness and projectivity of the curve's Pic⁰ (fp: ddc7b2d9a241; needs: JacobianChallenge.C.4, JacobianChallenge.D.4, JacobianChallenge.D.5, JacobianChallenge.D.6)
+- [ ] `JacobianChallenge.D.8` — §D.8 The Jacobian over any field (fp: 9bd73dd1a812; needs: JacobianChallenge.D.2, JacobianChallenge.D.4, JacobianChallenge.D.5, JacobianChallenge.D.6, JacobianChallenge.D.7, SchemeAndStackFoundations.0.11)
+- [ ] `JacobianChallenge.E.1` — §E.1 Cube and square (fp: abe9e5ac305a; needs: JacobianChallenge.A.1, JacobianChallenge.C.2)
+- [ ] `JacobianChallenge.E.2` — §E.2 Abelian varieties and projectivity (fp: 97ebc3f19aa6; needs: JacobianChallenge.E.1)
+- [ ] `JacobianChallenge.E.3` — §E.3 The higher-dimensional Picard functor and dual (fp: 9c14615eb0aa; needs: JacobianChallenge.D.1, JacobianChallenge.D.4, JacobianChallenge.E.1, JacobianChallenge.E.2)
+- [ ] `JacobianChallenge.E.4` — §E.4 Duality API (fp: 5822f5b65127; needs: JacobianChallenge.E.3)
+- [ ] `JacobianChallenge.E.5` — §E.5 Polarizations and theta (fp: 8d68d2034ee5; needs: JacobianChallenge.D.5, JacobianChallenge.D.8, JacobianChallenge.E.1, JacobianChallenge.E.3, JacobianChallenge.E.4)
+- [ ] `JacobianChallenge.E.6` — §E.6 Abel-map Picard pullback and autoduality (fp: fc6aa2dacbb5; needs: JacobianChallenge.D.5, JacobianChallenge.D.8, JacobianChallenge.E.3, JacobianChallenge.E.4, JacobianChallenge.E.5)
+- [ ] `JacobianChallenge.E.7` — §E.7 Multiplication and characteristic p (fp: 65ece5ef413b; needs: JacobianChallenge.E.1, JacobianChallenge.E.2)
+- [ ] `JacobianChallenge.F.1` — §F.1 Abel–Jacobi and the Albanese property (fp: 5c5729ed9924; needs: JacobianChallenge.D.5, JacobianChallenge.D.8, JacobianChallenge.E.4, JacobianChallenge.E.6)
 
 ## MassFormula
 - [ ] `MassFormula.3.2` — §3.2 Almost every Eisenstein polynomial is separable (fp: 1b60b48511ce; needs: none)

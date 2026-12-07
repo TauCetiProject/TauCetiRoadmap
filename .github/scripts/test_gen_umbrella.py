@@ -26,6 +26,7 @@ import types
 import unittest
 
 SCRIPT = pathlib.Path(__file__).resolve().with_name("gen_umbrella.py")
+IDS = SCRIPT.with_name("roadmap_ids.py")
 ITEM = re.compile(r"^- \[(?P<mark>[ x~])\] `(?P<slug>[^`]+)` — (?P<desc>[^()]*) \((?P<clauses>[^()]*)\)$")
 
 # The root family: an index and two roadmaps, linked in the order FamTwo, FamOne.
@@ -826,6 +827,7 @@ def compose_tree(root: pathlib.Path, cases: list[dict], script: pathlib.Path = S
     scripts.mkdir(parents=True, exist_ok=True)
     shutil.copy(script, scripts)
     shutil.copy(SCRIPT.with_name("section_fingerprints.py"), scripts)
+    shutil.copy(IDS, scripts)
 
 
 def load_generator(script: pathlib.Path = SCRIPT) -> types.ModuleType:
@@ -1102,6 +1104,7 @@ class GenUmbrellaTest(unittest.TestCase):
         scripts.mkdir(parents=True)
         shutil.copy(SCRIPT, scripts)
         shutil.copy(SCRIPT.with_name("section_fingerprints.py"), scripts)
+        shutil.copy(IDS, scripts)
         for rel, text in (roadmaps if roadmaps is not None else {**FAMILY, **SUPPLIERS}).items():
             d = root / "TauCetiRoadmap" / rel
             d.mkdir(parents=True, exist_ok=True)
