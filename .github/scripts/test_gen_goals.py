@@ -1006,11 +1006,11 @@ end Demo
         self.assertEqual(code, 1, output)
         self.assertIn("  - G: `Alpha.1.1`: unresolved reference MissingRoadmap §1.1\n", output)
         # so is one of a single word or an acronym under the package prefix
-        for name in ("Missing", "PDE"):
+        for name, ident in (("Missing", "1.1"), ("PDE", "1.1"), ("Missing", "P1.18")):
             code, output = validate(alpha.replace("*Needs:* Beta §1.1;",
-                                                  f"*Needs:* Beta §1.1; TauCetiRoadmap.{name} §1.1;"))
+                                                  f"*Needs:* Beta §1.1; TauCetiRoadmap.{name} §{ident};"))
             self.assertEqual(code, 1, output)
-            self.assertIn(f"  - G: `Alpha.1.1`: unresolved reference {name} §1.1\n", output)
+            self.assertIn(f"  - G: `Alpha.1.1`: unresolved reference {name} §{ident}\n", output)
 
     def test_assignable(self) -> None:
         # an assignable goal with a held route choice, a cycle set aside, an archived root and a recorded clause
