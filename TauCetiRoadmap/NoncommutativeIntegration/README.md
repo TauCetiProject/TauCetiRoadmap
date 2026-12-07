@@ -946,7 +946,7 @@ reduction `[[0,x],[x*,0]]` of nonselfadjoint elements; pass to arbitrary Haageru
 approximates a general finite algebra by matrix algebras. In `Suggested.lean`,
 `matrix_ball_carlen_lieb_low` and `matrix_ball_carlen_lieb_high` state the two inequalities on
 `CStarMatrix (Fin d) (Fin d) ℂ` with the gauge `matrixLpGauge`, for every d.
-*Needs:* §2.5, §3.3, §3.4, §5.3; CStarAlgebras C4; BanachSpaceTheory B2; Mathlib
+*Needs:* §2.5, §3.3, §3.4, §5.3; CStarAlgebras Layer 4; BanachSpaceTheory B2; Mathlib
 `UniformConvexSpace`; Ricard–Xu, §§1–2; Hiai, Propositions 5.11 and 11.26.
 
 **Checks.**
@@ -997,7 +997,7 @@ the same norm `(∑‖a_k‖₂²)^(1/2)`. In `Suggested.lean`, on `CStarMatrix 
 `matrixLpGauge p x` is `tr(|x|^p)^(1/p)` with the unnormalized trace, `columnSquare a` and
 `rowSquare a` are the two square functions, and `rowColumnSumGauge p a` is the sum norm
 `inf_(a=b+c)(C_p(b)+R_p(c))`.
-*Needs:* §1.5, §2.5, §3.4, §4.3, §4.4; VonNeumannAlgebras Layer 2; CStarAlgebras C3 and C5;
+*Needs:* §1.5, §2.5, §3.4, §4.3, §4.4; VonNeumannAlgebras Layer 2; CStarAlgebras Layer 3 and Layer 5;
 Mathlib `CStarMatrix`, `CFC.sqrt`, `CFC.nnrpow`, `Matrix.trace`; Pisier–Xu 1997, §1.
 
 **Checks.**
@@ -1085,7 +1085,7 @@ Identify the commutative specialization with the classical scalar and Hilbert-sp
 Khintchine inequality. In `Suggested.lean`, `matrix_khintchine_one` states the inequality on
 `CStarMatrix (Fin d) (Fin d) ℂ` with `(√3)⁻¹·rowColumnSumGauge 1 a≤randomSumGauge 1 a≤rowColumnSumGauge 1 a`
 for every d, n and a.
-*Needs:* §2.1 (p=1 duality), §6.1, §6.2; CStarAlgebras C3; VonNeumannAlgebras V4.Core; Pisier,
+*Needs:* §2.1 (p=1 duality), §6.1, §6.2; CStarAlgebras Layer 3; VonNeumannAlgebras V4.Core; Pisier,
 GT, §9; Haagerup–Musat 2007, §2.
 
 **Checks.**

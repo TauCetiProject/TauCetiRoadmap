@@ -313,7 +313,7 @@ Source: RicciFlow R1–R5 for the supplied compact initial-value API.
 - Restriction followed by comparison recovers the same metric on the smaller interval.
 - Changing total representatives outside the stated interval preserves the restricted flow.
 
-*Needs:* 1.3; RicciFlow R1–R5; native connection uniqueness.
+*Needs:* 1.3; RicciFlow Layers 1–5; native connection uniqueness.
 
 ### 2.2. Localized Shi estimates
 
@@ -984,7 +984,7 @@ and the proof of Lemma 19.2 for the filling functional.
 - Scaling the ambient metric by Q>0 scales filling area by Q.
 - The filling functional is defined on nullhomotopic loops; a winding-one product ramp is outside that domain.
 
-*Needs:* 9.1; RiemannianGeometry immersion area; GeometricMeasureTheory G1–G2; PDE weak
+*Needs:* 9.1; RiemannianGeometry immersion area; GeometricMeasureTheory Layers 1–2; PDE weak
 compactness.
 
 ### 9.3. Variational disks and null-loop annuli

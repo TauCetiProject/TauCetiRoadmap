@@ -322,7 +322,7 @@ First prove the arithmetic evaluation estimate: for the fixed rational family an
 
 *Proof route.* Choose the common-weight cusp family once. Compare its modular-origin height with stable height, then apply the arithmetic value estimate to a nonzero coordinate in the chosen Fourier trivialization. The constants include the fixed family and cannot vary with the variety.
 
-*Needs:* the fixed-coordinate arithmetic value estimate in this subsection; ArakelovGeometryAndAbelianHeights §3.4; AutomorphicBundles §§B4.2, B4.9, B5.1a (B5.13 for g=1) and its fixed-family contract; ArakelovGeometryAndAbelianHeights §§5.7–5.8.
+*Needs:* the fixed-coordinate arithmetic value estimate in this subsection; ArakelovGeometryAndAbelianHeights §3.4; AutomorphicBundles §§11.2, 11.9, 12.2 (B5.13 for g=1) and its fixed-family contract; ArakelovGeometryAndAbelianHeights §§5.7–5.8.
 
 **Checks.**
 
@@ -334,7 +334,7 @@ For each g and 0<δ≤1 there is C_(g,δ)>0. Let τ=x+iy represent a ppav A/k, w
 
 *Proof route.* Apply the fixed-family decay estimate |u(τ)|≤M exp(−c tr y) in exactly the stated weak region. The nonzero value bound of §2.5 gives tr y≤C D max(1,h_F(A)); positivity gives y_i≤tr y. Real parts do not enter either estimate.
 
-*Needs:* §2.5; AutomorphicBundles §§B4.2, B5.1a (B5.13 for g=1) and its fixed-family contract; ArakelovGeometryAndAbelianHeights §§5.7–5.8.
+*Needs:* §2.5; AutomorphicBundles §§11.2, 12.2 (B5.13 for g=1) and its fixed-family contract; ArakelovGeometryAndAbelianHeights §§5.7–5.8.
 
 **Checks.**
 

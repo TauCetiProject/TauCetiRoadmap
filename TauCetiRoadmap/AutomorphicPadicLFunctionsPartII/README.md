@@ -486,7 +486,7 @@ One proof route is to use C1 local regularization and its homotopy to compare sm
 - For d=1 and Λ=2ℤ+iℤ, covol_Leb=2, C=−π/2 and vol=πi·dx∧dy. A Lebesgue Dirac would give πi at a test function equal to 1 near t, whereas δ_t relative to Haar probability is twice that Dirac and gives 2πi. The current derivative has value 2πi·h(t) on a test supported near t, so the Lebesgue reading fails when h(t)=1.
 - In real dimension two at (p,q)=(1,0), Stokes gives ∫η∧dω=−∫dη∧ω; the differential sign is −1. Reversing the order of the two one-forms reverses their wedge sign.
 
-*Needs:* §3.1; Hyperfunctions HF2.AnalyticPreparation.CurrentResolution; AbelianSchemesAndArithmeticModuliPartII P3.2/P3.4; ComplexComparisonPartII C1.1 (gap:borel-bundle-currents); ComplexComparisonPartII C5.4 (gap:current-residue-trace).
+*Needs:* §3.1; Hyperfunctions §§2.0c–2.0d; AbelianSchemesAndArithmeticModuliPartII P3.2/P3.4; ComplexComparisonPartII C1.1 (gap:borel-bundle-currents); ComplexComparisonPartII C5.4 (gap:current-residue-trace).
 
 ### 3.3 Generalized Eisenstein–Kronecker series
 

@@ -386,7 +386,7 @@ continuity of θ.
 - Chart comparison: for φ(y) = 2y on ℝ² and μ = H¹⌞L, φ_*μ = ½ H¹⌞L, with multiplicity
   1/J_L(2·id) = 1/2.
 
-(Simon1983 line 2276–2374; Federer1969 3.2; Maggi2012 Part II.) *Needs:* GeometricMeasureTheory G2
+(Simon1983 line 2276–2374; Federer1969 3.2; Maggi2012 Part II.) *Needs:* GeometricMeasureTheory Layer 2
 (approximate tangent planes of rectifiable sets, area formula); GeometricCurrents G2 (chart
 comparison of rectifiable sets and Hᵏ); Tau Ceti `TauCeti.CountablyRectifiable`; Mathlib
 `Besicovitch.ae_tendsto_rnDeriv`; HopfRinow Layer 2 (normal balls).
@@ -448,7 +448,7 @@ line 166–175).
   H¹-null set, not at every point of W ∖ Γ.
 
 (Simon1983 line 774–788, 2204–2207, 2861–2897, 7318–7326.) *Needs:* Layer 1.3, Layer 2.1;
-GeometricMeasureTheory G2; GeometricCurrents G2; Tau Ceti `TauCeti.CountablyRectifiable` and its
+GeometricMeasureTheory Layer 2; GeometricCurrents G2; Tau Ceti `TauCeti.CountablyRectifiable` and its
 closure lemmas; Mathlib `Vitali.exists_disjoint_subfamily_covering_enlargement`.
 
 ### 2.3 The varifold of a C¹ submanifold
@@ -490,7 +490,7 @@ identification of the mass measure of the integration current of Σ with its Rie
 - The image of a figure-eight curve is not an embedded submanifold at its crossing point, so [·] is
   not defined there, while v(image, 1) is a rectifiable varifold whose crossing point is H¹-null.
 
-(Simon1983 line 2861–2867, 1855–1859.) *Needs:* Layer 2.2; GeometricMeasureTheory G2 (area formula,
+(Simon1983 line 2861–2867, 1855–1859.) *Needs:* Layer 2.2; GeometricMeasureTheory Layer 2 (area formula,
 injective case; agreement with C¹ graphs); GeometricCurrents G2 (chart comparison of Hᵏ); Tau Ceti
 `TauCeti.riemannianVolume`, `TauCeti.eq_riemannianVolume_iff`; Mathlib `LinearMap.normDet_comp`.
 
@@ -560,7 +560,7 @@ transported by GeometricCurrents G2's chart comparison and the chain rule for J.
   formula would give infinite mass to the segment {0} × [0, 1]: properness is necessary.
 
 (Simon1983 line 7443–7454, 2903–2933; Federer1969 3.2; Allard1972 Section 3.) *Needs:* Layer 1.1–1.4, Layer 2.2; Mathlib
-`LinearMap.normDet`; GeometricMeasureTheory G2 (area formula); GeometricCurrents G2 (chart
+`LinearMap.normDet`; GeometricMeasureTheory Layer 2 (area formula); GeometricCurrents G2 (chart
 comparison).
 
 ### 3.2 Dilations and normal-coordinate blow-ups

@@ -1503,7 +1503,7 @@ extension (Forster, Lectures on Riemann Surfaces, §§1.9, 1.12–1.16).
 - The quotient z/z extends with value 1 at 0; its totalized value 0 is a removable-value error, rather than a pole.
 - The zero function gives the constant finite map 0, whereas the constant-infinity map is the separate case; order ⊤ must not be treated as a negative pole order.
 
-*Needs:* Tau Ceti sphere-atlas contract; Mathlib `MeromorphicOn`, `meromorphicOrderAt`; ConformalMapping L0.
+*Needs:* Tau Ceti sphere-atlas contract; Mathlib `MeromorphicOn`, `meromorphicOrderAt`; ConformalMapping Layer 0.
 
 ### 2.2 The native analytic projective line
 
@@ -2176,7 +2176,7 @@ Either the complex sphere case, or the complete algebraically closed nontriviall
 
 Openness follows from the local definition. For backward invariance restrict to inverse neighborhoods; for forward invariance use openness of the finite holomorphic/rational map and its local normal form. For iterate invariance write each exponent as mn+i; the finitely many rational maps f^i have uniform Lipschitz bounds in chordal metrics. PGL₂ maps and inverses have finite chordal Lipschitz constants, so they transport the local uniform condition.
 
-*Needs:* [Classical Fatou and Julia sets](#218-classical-fatou-and-julia-sets); FuchsianOrbifolds §layer-5-compact-surface-degree-theory-and-fuchsian-applications; Layer 2, Nonarchimedean potential theory and local degrees; [Conjugation of rational maps by PGL₂](#025-conjugation-of-rational-maps-by-pgl₂).
+*Needs:* [Classical Fatou and Julia sets](#218-classical-fatou-and-julia-sets); FuchsianOrbifolds Layer 5; Layer 2, Nonarchimedean potential theory and local degrees; [Conjugation of rational maps by PGL₂](#025-conjugation-of-rational-maps-by-pgl₂).
 
 ([Benedetto2010](#benedetto-aws-2010), Proposition 4.21, pp.38–39 — Proves the nonarchimedean invariance and conjugacy laws together; [Lyubich1983](#lyubich1983), §3, pp.354–355 — Uses the corresponding complex normal-family invariances.)
 
@@ -2448,7 +2448,7 @@ f∈C(z), algebraic degree d≥2, acting holomorphically on the compact Riemann 
 
 Meromorphic Montel bounds the permanent omitted values of forward images of a Julia neighborhood by two; backward invariance of this finite omitted set puts it in E. Exceptional cycles are superattracting and lie in F. If J were empty, compactness would give a uniformly convergent subsequence of global iterates. Uniformly close sphere maps are homotopic, contradicting deg(f^n)=d^n. Backward density and E⊂F rule out isolated Julia points. For uniform blowing up choose a repelling periodic point in U by the density theorem. A small V⊆U satisfies f^p(V)⊃V for its period p. Enlarge K to compact L outside E with f(L)⊃L using invariant exceptional-neighborhood bases. Montel for f^p and equality of exceptional sets under iteration show `⋃_{j≥0}f^{pj}(V)` covers L. These open sets increase, so a single one covers L. Applying f(L)⊃L gives the claimed inclusion for every sufficiently large exponent. For normality of all inverse branches, locally choose a periodic orbit of at least three points avoiding the domain neighborhood. Every inverse branch omits this orbit, since its forward image is outside the orbit. Montel applies; disjointness of branch images is not the omitted-value hypothesis. If U meets J and an inverse-branch subsequence of increasing order has a nonconstant limit, Hurwitz gives a neighborhood Y of the limiting image of a Julia point with Y contained in each branch image of a smaller domain U′. Complete invariance and closedness put that limiting image in J. Thus `f^{m_j}(Y)⊆U′,` contradicting uniform blowing up to a nonexceptional point outside U′. Normality then gives uniform shrinking on compact V. There are d^m branches when m≤ℓ. At each later step at most τ of the mutually disjoint branch images contain a critical value; the rest each admit d further branches. Induction gives `d^m−σ_m≤τ∑_{i=1}^{m−ℓ}d^i≤2τd^{m−ℓ}.`
 
-*Needs:* [Classical Fatou and Julia sets](#218-classical-fatou-and-julia-sets); [Classical invariance laws](#228-classical-invariance-laws); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); FuchsianOrbifolds §layer-5-compact-surface-degree-theory-and-fuchsian-applications; [the spherical-normality contract](#28-spherical-meromorphic-montel); `ArzelaAscoli.isCompact_of_equicontinuous`; Layer 2, Meromorphic maps to the sphere; [Repelling periodic points are dense in Julia](#235-repelling-periodic-points-are-dense-in-julia); ConformalMapping Layers, L0 (the local mapping engine).
+*Needs:* [Classical Fatou and Julia sets](#218-classical-fatou-and-julia-sets); [Classical invariance laws](#228-classical-invariance-laws); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); FuchsianOrbifolds Layer 5; [the spherical-normality contract](#28-spherical-meromorphic-montel); `ArzelaAscoli.isCompact_of_equicontinuous`; Layer 2, Meromorphic maps to the sphere; [Repelling periodic points are dense in Julia](#235-repelling-periodic-points-are-dense-in-julia); ConformalMapping Layers, L0 (the local mapping engine).
 
 ([Lyubich1983](#lyubich1983), §3, Propositions 1–4, pp.354–358 — Proposition 1 uses the repelling-periodic density theorem for uniform compact blowing up; Propositions 2–3 give normality and shrinking with a Julia point in the domain; Proposition 4 gives the stated branch-count deficit.)
 
@@ -2617,7 +2617,7 @@ f∈C(z), algebraic degree d≥2, acting holomorphically on the compact Riemann 
 
 Finite local-degree branches make Aψ continuous even across critical values and give ||A||≤1, positivity and A1=1. First use a compact L⊆P¹(C)∖E with f⁻¹L⊆L. Inverse-branch counting and normality prove equicontinuity of A_L^nψ. At critical preimages use continuous roots; at a nonexceptional period-r point the return multiplicity t<d^r makes the remaining branch weight (t/d^r)^k tend to zero. Arzelà–Ascoli gives relatively compact orbits in C(L). Use the almost-periodic Banach contraction splitting of Lyubich §2. Peripheral eigenfunctions must be constant and eigenvalue 1: a modulus maximizer and backward-density force equality on J. The transient part tends to zero. The exceptional cycles have forward-invariant neighborhood bases. Every compact K outside E lies in such a compact backward-invariant L. Julia is contained in each L by backward density. The measures constructed on different L agree by evaluating the same transfer limit at a fixed Julia point, so uniform convergence descends to K. The positive normalized limit functional on C(L) is represented by a Radon probability using native Riesz–Markov. Duality gives balance and normalized preimage convergence. Construct the same limit on L=J, which is compact, backward invariant and disjoint from E. Independence of L gives ν=ν_J, hence supp ν⊆J. Conversely, for nonnegative ψ on J positive at a chosen Julia point, uniform blowing up makes A^Nψ strictly positive everywhere on J; compactness gives a positive minimum. The limit functional is therefore positive on ψ, proving J⊆supp ν. A maximal positive atom of a balanced invariant probability must have full local degree along its forward orbit; the finite critical set then forces a finite grand orbit, so the atom would belong to E, disjoint from J. Thus ν is atom-free.
 
-*Needs:* [Complex blowing up and inverse branches](#247-complex-blowing-up-and-inverse-branches); FuchsianOrbifolds §layer-5-compact-surface-degree-theory-and-fuchsian-applications; `ArzelaAscoli.isCompact_of_equicontinuous`; `MeasureTheory.ProbabilityMeasure`; `RealRMK.rieszMeasure`; Layer 2, Meromorphic maps to the sphere; `RealRMK.integral_rieszMeasure`.
+*Needs:* [Complex blowing up and inverse branches](#247-complex-blowing-up-and-inverse-branches); FuchsianOrbifolds Layer 5; `ArzelaAscoli.isCompact_of_equicontinuous`; `MeasureTheory.ProbabilityMeasure`; `RealRMK.rieszMeasure`; Layer 2, Meromorphic maps to the sphere; `RealRMK.integral_rieszMeasure`.
 
 ([Lyubich1983](#lyubich1983), Theorem 1 with Lemmas 1–2, pp.358–362; Theorem 2, pp.362–364; §2, pp.352–354 — Proves the transfer limit, support and normalized preimage convergence via almost-periodic splitting.)
 
@@ -3039,7 +3039,7 @@ f∈C(z), algebraic degree d≥2, acting holomorphically on the compact Riemann 
 
 The corresponding measure is atom-free, hence μ(E)=0 because E is finite. For each continuous ψ, balance says ∫A^nψ dμ=∫ψ dμ. Transfer convergence holds at every point outside E and |A^nψ|≤||ψ||; dominated convergence identifies ∫ψdμ with ∫ψdν. Equality of Radon measures on continuous tests proves μ=ν. The same reasoning proves uniqueness for every exceptional-null balanced probability. Support equality and preimage convergence now transport through the equality.
 
-*Needs:* [The canonical measure at an archimedean place](#266-the-canonical-measure-at-an-archimedean-place); [The archimedean canonical measure: mass, invariance, no atoms](#274-the-archimedean-canonical-measure-mass-invariance-no-atoms); [Lyubich transfer limit](#256-lyubich-transfer-limit); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); PDE §lane-c-maximum-principles-and-potential-theory; `MeasureTheory.Measure.support`; `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`.
+*Needs:* [The canonical measure at an archimedean place](#266-the-canonical-measure-at-an-archimedean-place); [The archimedean canonical measure: mass, invariance, no atoms](#274-the-archimedean-canonical-measure-mass-invariance-no-atoms); [Lyubich transfer limit](#256-lyubich-transfer-limit); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); PDE Layer 3; `MeasureTheory.Measure.support`; `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`.
 
 ([BakerRumely2004v2](#baker-rumely-2006), Theorem 2.1, p.4; Proposition 3.36(B), p.18 — The potential-theoretic measure is identified with Lyubich’s measure in the archimedean case; balance and the exceptional-null preimage characterization give the comparison; [Lyubich1983](#lyubich1983), Theorems 1–2, pp.358–364 — The transfer limit identifies the balanced exceptional-null measure; [DKYv2](#demarco-krieger-ye-2020), §2.4, p.9 — Legendre Lattès specialization and local canonical-measure normalization; this consuming family is not a proof of the general rational-map theorem.)
 
@@ -3111,7 +3111,7 @@ f∈C(z), algebraic degree d≥2, acting holomorphically on the compact Riemann 
 
 Pushforward invariance follows by duality from balance. Critical points have zero mass since ν is atom-free. Use §2.7's graph-measure conditional kernel over the inverse fibres; almost every fibre has d distinct noncritical points, each conditional weight 1/d. The fibre entropy is log d. Apply §2.7's fibre-entropy lower bound to obtain hν(f)≥log d; combine with its compact metric measure-to-topological inequality and the native topological entropy result to obtain equality.
 
-*Needs:* [Complex canonical measure comparison and support](#280-complex-canonical-measure-comparison-and-support); [Degree and topological entropy](#267-degree-and-topological-entropy); FuchsianOrbifolds §layer-5-compact-surface-degree-theory-and-fuchsian-applications; [Measure entropy and maximizing measures](#27-measure-entropy-and-maximizing-measures).
+*Needs:* [Complex canonical measure comparison and support](#280-complex-canonical-measure-comparison-and-support); [Degree and topological entropy](#267-degree-and-topological-entropy); FuchsianOrbifolds Layer 5; [Measure entropy and maximizing measures](#27-measure-entropy-and-maximizing-measures).
 
 ([Lyubich1983](#lyubich1983), Proposition 5 and Theorem 4, pp.366–367; Theorem 7, pp.375–376 — Computes fibre weights and entropy, then matches the topological upper bound.)
 
@@ -3127,7 +3127,7 @@ Separate complex and nonarchimedean specializations of the same power map; d≥2
 
 The corresponding escape-rate formula is log max(|z|,1). Its complex normalized Laplacian is angular probability on the unit circle; its nonarchimedean Laplacian is Gauss Dirac minus infinity Dirac. Iterates converge to 0 or infinity off the complex unit circle, while radial perturbations on the circle are eventually separated. Use good reduction for the nonarchimedean conclusions and exceptional classification for the characteristic-p warning.
 
-*Needs:* [The power map z ↦ z^d on the projective line](#027a-the-power-map-z--zd-on-the-projective-line); [Good reduction implies `G_{F,v}` = log ‖·‖_v](#237-good-reduction-implies-g_fv--log-_v); [Good reduction gives `µ_{f,v}` = `δ_{ζ_{0,1}}`](#277-good-reduction-gives-µ_fv--δ_ζ_01); [Empty classical Julia set at good reduction](#234-empty-classical-julia-set-at-good-reduction); [Gauss Julia set at good reduction](#268-gauss-julia-set-at-good-reduction); [Complex canonical measure comparison and support](#280-complex-canonical-measure-comparison-and-support); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); PDE §lane-c-maximum-principles-and-potential-theory.
+*Needs:* [The power map z ↦ z^d on the projective line](#027a-the-power-map-z--zd-on-the-projective-line); [Good reduction implies `G_{F,v}` = log ‖·‖_v](#237-good-reduction-implies-g_fv--log-_v); [Good reduction gives `µ_{f,v}` = `δ_{ζ_{0,1}}`](#277-good-reduction-gives-µ_fv--δ_ζ_01); [Empty classical Julia set at good reduction](#234-empty-classical-julia-set-at-good-reduction); [Gauss Julia set at good reduction](#268-gauss-julia-set-at-good-reduction); [Complex canonical measure comparison and support](#280-complex-canonical-measure-comparison-and-support); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); PDE Layer 3.
 
 ([Benedetto2010](#benedetto-aws-2010), Proposition 4.22, p.39 and Proposition 6.23, p.68 — Computes the contrasting classical and Berkovich good-reduction behavior; [DKYv2](#demarco-krieger-ye-2020), §2.4, p.9 — Legendre Lattès specialization and local canonical-measure normalization; this consuming family is not a proof of the general rational-map theorem.)
 
@@ -3648,7 +3648,7 @@ q rational; local mass assertions require at most simple affine poles. Affine lo
 
 Use RatFunc ℂ; polynomial numerator/denominator and multiplicity give pole orders. The dz² notation is a coordinate label, with the stated inversion rule. Represent evaluation away from poles by numerator/denominator; the arbitrary values at the finite poles do not change the integral. Near a simple pole use |q(z)|≤C/|z−a| and polar integration; cover the bounded closure by finitely many pole discs and regular compact pieces.
 
-*Needs:* `RatFunc`; AlgebraicCurves §layer-1-the-rational-function-field.
+*Needs:* `RatFunc`; AlgebraicCurves Layer 1.
 
 ([gao-ou](#gao-ou), §2.1, pp.2–3; §2.3, pp.9–10 — Local mass for simple poles and separate double-pole coefficients.)
 
@@ -4730,7 +4730,7 @@ k a field of characteristic zero; d≥2,n≥1. Geometric integrality and affine 
 
 Use the coordinate ring and its geometric-integrality endpoint, refined by [3.70 From analytic branches to the algebraic dynatomic curve](#370-from-analytic-branches-to-the-algebraic-dynatomic-curve) below. Monicity makes A finite over k[c]. Use AlgebraicCurves Layers 0,2,12 to form the function field and its unique regular projective model; characteristic zero makes the regular model smooth. Extend c and x as rational functions on the model; the field inclusion k(c)⊂F gives π₁, of degree deg_x Φ*. Uniqueness of the model gives the normalization and base-change comparisons.
 
-*Needs:* [From analytic branches to the algebraic dynatomic curve](#370-from-analytic-branches-to-the-algebraic-dynatomic-curve); [The dynatomic curve Y₁(n) of the family x^d + c](#369-the-dynatomic-curve-y₁n-of-the-family-xd--c); [The degree of Φ*ₙ](#364-the-degree-of-φₙ); AlgebraicCurves §layer-0-function-fields-constant-fields-and-places; AlgebraicCurves §layer-2-affine-models--the-dedekind-bridge; AlgebraicCurves §layer-8-constant-field-extensions-galois-ramification-and-inseparability-; AlgebraicCurves §layer-12-the-dictionary--function-fields--curves-and-the-comparison-contracts.
+*Needs:* [From analytic branches to the algebraic dynatomic curve](#370-from-analytic-branches-to-the-algebraic-dynatomic-curve); [The dynatomic curve Y₁(n) of the family x^d + c](#369-the-dynatomic-curve-y₁n-of-the-family-xd--c); [The degree of Φ*ₙ](#364-the-degree-of-φₙ); AlgebraicCurves Layer 0; AlgebraicCurves Layer 2; AlgebraicCurves Layer 8; AlgebraicCurves Layer 12.
 
 ([fps](#fps), §2, pp.3–5 — Projective normalization, rotation and geometric irreducibility; [doyle](#doyle), §1, pp.1–2 — Smooth projective X₁(n) as normalization, in characteristic zero.)
 
@@ -4775,7 +4775,7 @@ Characteristic zero field k; d≥2,n≥1. Use the open exact-period locus for th
 
 The ring automorphism extends to the fraction field; its n-th power is identity. Generic exact period gives order exactly n. Import AlgebraicCurves Layer 11 fixed-field degree theorem and Layer 12 dictionary to define the quotient model and finite maps. Over an algebraic closure, q identifies precisely the rotation orbits; descent of that orbit is Galois stability. A rational lift requires trivial Galois action on the marked points, an additional condition.
 
-*Needs:* [Smooth projective models of marked dynatomic curves](#374-smooth-projective-models-of-marked-dynatomic-curves); [Characteristic zero: formal period n and exact period m < n force n = m·r](#361-characteristic-zero-formal-period-n-and-exact-period-m--n-force-n--mr); AlgebraicCurves §layer-6-extensions-of-function-fields; AlgebraicCurves §layer-11-automorphisms-and-the-hurwitz-bound; AlgebraicCurves §layer-12-the-dictionary--function-fields--curves-and-the-comparison-contracts.
+*Needs:* [Smooth projective models of marked dynatomic curves](#374-smooth-projective-models-of-marked-dynatomic-curves); [Characteristic zero: formal period n and exact period m < n force n = m·r](#361-characteristic-zero-formal-period-n-and-exact-period-m--n-force-n--mr); AlgebraicCurves Layer 6; AlgebraicCurves Layer 11; AlgebraicCurves Layer 12.
 
 ([fps](#fps), §2, pp.3–5; Theorem 2 p.6 — Quotient by rotation, field degree and Galois-stable cycles; [doyle](#doyle), §1, p.2 — X₀(n) and quotient map by the order-n automorphism.)
 
@@ -4903,7 +4903,7 @@ k algebraically closed, char 0; n≥1. Ramification of the normalized curve is u
 
 Use parabolic-parameter-transversality and the local branch descriptions to count primitive and satellite branch parameters via multiplier/cyclotomic factors. Morton Proposition 9 proves the affine coordinate ring is the integral closure and computes finite different exponents, including the satellite contribution n−e. At infinity use c=u² and the distinct Laurent expansions of periodic roots (Morton Proposition 10); for F₀ use primitive binary necklaces and their complement stabilizers. Characteristic zero is tame, so import different exponent e−1 from AlgebraicCurves Layer 7; sum contributions with residue degree 1. The quotient is unramified at satellite parameters, not at primitive ones.
 
-*Needs:* [Projective quotient by cycle rotation](#376-projective-quotient-by-cycle-rotation); [Primitive binary necklaces at infinity](#315-primitive-binary-necklaces-at-infinity); [Transversality at unicritical parabolic parameters](#349-transversality-at-unicritical-parabolic-parameters); [Periodic ray landing and unicritical parabolic structure](#335-periodic-ray-landing-and-unicritical-parabolic-structure); AlgebraicCurves §layer-7-the-different-and-the-hurwitz-genus-formula.
+*Needs:* [Projective quotient by cycle rotation](#376-projective-quotient-by-cycle-rotation); [Primitive binary necklaces at infinity](#315-primitive-binary-necklaces-at-infinity); [Transversality at unicritical parabolic parameters](#349-transversality-at-unicritical-parabolic-parameters); [Periodic ray landing and unicritical parabolic structure](#335-periodic-ray-landing-and-unicritical-parabolic-structure); AlgebraicCurves Layer 7.
 
 ([morton96](#morton96), §3, Propositions 9–10, pp.337–339; Theorems 11,13, pp.339–343 — Finite different and infinity contributions; [fps](#fps), §2, p.5 — Quadratic specialization.)
 
@@ -4961,7 +4961,7 @@ The coordinate functions and morton Elliptic Equation are over any field K; the 
 
 Insert the symmetric H equation and complete the square to derive the elliptic equation after multiplying by ζ⁴. Solve the rational equations for ζ,υ with the guarded denominators; the quadratic T²−ζT+υ recovers the unordered pair. Treat ζ=0,2 by polynomial substitution before division. Field invariants and AlgebraicCurves give the projective quotient if used, without adding its rational point computation.
 
-*Needs:* [The symmetric curve for two marked 3-cycles](#381-the-symmetric-curve-for-two-marked-3-cycles); AlgebraicCurves §layer-11-automorphisms-and-the-hurwitz-bound; AlgebraicCurves §layer-12-the-dictionary--function-fields--curves-and-the-comparison-contracts.
+*Needs:* [The symmetric curve for two marked 3-cycles](#381-the-symmetric-curve-for-two-marked-3-cycles); AlgebraicCurves Layer 11; AlgebraicCurves Layer 12.
 
 ([morton92](#morton92), §3 Lemma 6, equations (33)–(36), p.363 — Map, inverse coordinates and exceptional points.)
 
@@ -4993,7 +4993,7 @@ n≥1; char 0; smooth projective models, not affine curves or singular plane clo
 
 Base change to an algebraic closure preserves genus by AlgebraicCurves Layer 8. Apply the Hurwitz genus formula to both finite separable parameter maps using [3.82 Ramification of the quadratic parameter maps](#382-ramification-of-the-quadratic-parameter-maps) and genus 0 of ℙ¹. Insert the necklace formula for eₙ and simplify over ℚ. This also proves integrality and nonnegativity; no truncated natural subtraction is used.
 
-*Needs:* [Ramification of the quadratic parameter maps](#382-ramification-of-the-quadratic-parameter-maps); AlgebraicCurves §layer-1-the-rational-function-field; AlgebraicCurves §layer-3-divisors-ld-riemanns-theorem-and-the-genus; AlgebraicCurves §layer-7-the-different-and-the-hurwitz-genus-formula; AlgebraicCurves §layer-8-constant-field-extensions-galois-ramification-and-inseparability-.
+*Needs:* [Ramification of the quadratic parameter maps](#382-ramification-of-the-quadratic-parameter-maps); AlgebraicCurves Layer 1; AlgebraicCurves Layer 3; AlgebraicCurves Layer 7; AlgebraicCurves Layer 8.
 
 ([fps](#fps), §2, p.5, formulas and Table 1 — Both formulas and numerical checks; [morton96](#morton96), §3, Theorems 11,13, pp.339–343 — Hurwitz proof supplying the formulas.)
 

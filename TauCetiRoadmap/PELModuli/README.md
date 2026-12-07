@@ -1870,7 +1870,7 @@ Rosati, determinant and descended-level conditions) and `PELModuli.productFamily
 family functor of an orthogonal product datum is pairs of families with common multiplier and
 compatible product level, after base change to the common reflex base). *Needs:* M0.7, M1.7;
 AbelianSchemesAndArithmeticModuli A1, A2.6, A6.14, A6.18; AlgebraicModuliForArithmeticGeometry Layer 2;
-NeronModelsAndSemistableAbelianVarieties R11.1.
+NeronModelsAndSemistableAbelianVarieties Layer 1.
 
 **Checks.**
 
@@ -2004,7 +2004,7 @@ the Hilbert polynomial of the graphs; relative rigidity makes the functor unrami
 over a discrete valuation ring homomorphisms extend by the Néron property
 (NeronModelsAndSemistableAbelianVarieties R11.1) and the polarization extends the inverse, giving the
 valuative criterion; proper and quasi-finite is finite. *Needs:* M1.7, M2.1;
-AlgebraicModuliForArithmeticGeometry Layer 2; NeronModelsAndSemistableAbelianVarieties R11.1;
+AlgebraicModuliForArithmeticGeometry Layer 2; NeronModelsAndSemistableAbelianVarieties Layer 1;
 AbelianSchemesAndArithmeticModuli §§A2.5 and A2.6 (polarizations, the graph bundle and its Hilbert polynomial).
 
 **Checks.**

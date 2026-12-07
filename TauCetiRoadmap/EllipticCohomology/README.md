@@ -160,7 +160,7 @@ and derived torsion terms in the trace/duality comparison; do not replace
 them with a perfect H⁰/H¹ pairing or a cohomological-dimension-one claim.
 
 *Needs:* SchemeAndStackFoundations §§1.18–1.22's descent and quasi-coherent
-modules; §4.15's stable genus-one stack; E1.1's moduli comparison.
+modules; SchemeAndStackFoundations §4.15's stable genus-one stack; E1.1's moduli comparison.
 The site, cohomology and duality constructions use the atlas/cobar route
 of Goerss §3 and CDvN §4.1, with the integral stabilizers retained.
 
@@ -424,7 +424,7 @@ above test the stack, Hodge and formal-deformation constructions.
 
 ### Dependencies
 
-E1 uses the algebraic supplier contracts above; its analytic comparison
+Layer 1 uses the algebraic supplier contracts above; its analytic comparison
 uses its Tate chart after that chart is constructed.
 
 ## Layer 2: E2. Elliptic theories and local spectral realization
@@ -482,7 +482,7 @@ construction targets precede the elliptic gluing.
    field. State each residue-field/Galois action explicitly.
 
 *Needs:* BordismFormalGroups Layer 5's Lubin–Tate deformation and Layer 6's
-   K(h)-localization; E1.5's perfect-field descent; E2.3's obstruction
+   K(h)-localization; E1.5's perfect-field descent; Layer 2 item 3's obstruction
    machinery for the realization proof (Goerss Theorem 3.6).
 
    **Checks.**
@@ -513,7 +513,7 @@ construction targets precede the elliptic gluing.
 
 *Needs:* GeneralizedCohomology Layer 2's commutative spectra and cell models;
    BordismFormalGroups Layer 4's projective resolutions/cooperations and Layer 6's
-   completed local categories; E2.1's continuous modules (DFHH Chapters
+   completed local categories; Layer 2 item 1's continuous modules (DFHH Chapters
    7–8, especially the universal-deformation realization).
 
    **Checks.**
@@ -568,9 +568,9 @@ construction targets precede the elliptic gluing.
      is a scheme. For odd p inversion is already nontrivial on μ_p, which
      is why level 1 suffices there.
 
-*Needs:* E1.5's ordinary/Tate deformation charts; E2.1's continuous
-   actions and E2.3's cotangent resolutions; the canonical-subgroup
-   construction in this E2.4 (Goerss §4.5, Theorem 4.13).
+*Needs:* E1.5's ordinary/Tate deformation charts; Layer 2 item 1's continuous
+   actions and Layer 2 item 3's cotangent resolutions; the canonical-subgroup
+   construction in this Layer 2 item 4 (Goerss §4.5, Theorem 4.13).
 
    For odd p realize the finite p-level model and lift its (ℤ/p)×
    action coherently by the group-cohomology obstruction tower; prove
@@ -600,7 +600,7 @@ construction targets precede the elliptic gluing.
    diagram by contractible mapping-space components. Compare with
    completed K-theory on the Tate curve.
 
-*Needs:* E2.4's Igusa θ-algebra and E2.1's KO/cooperation comparison;
+*Needs:* Layer 2 item 4's Igusa θ-algebra and E2.1's KO/cooperation comparison;
    BordismFormalGroups Layer 6's K(1)-local norm theorem; GeneralizedCohomology
    G3.8's completions (DFHH Chapter 12 §7 and Appendix A).
 
@@ -665,7 +665,7 @@ construction targets precede the elliptic gluing.
    category before identifying this gluing with O^top.
 
 *Needs:* ModularCurves §5.2's ordered full-level cover; E1.5's
-   deformation/algebraization and E2.1–E2.4's local realizations;
+   deformation/algebraization and Layer 2 items 1–4's local realizations;
    BordismFormalGroups Layer 6's fracture squares; GeneralizedCohomology
    G3.8's derived limits (DFHH Chapter 12 §8, Lemmas 8.3–8.6 and §9).
 
@@ -730,7 +730,7 @@ by E2.4's ordinary Tate/K-theory model. Landweber
 exactness supplies the represented theory comparison; these realization
 and gluing theorems supply its commutative spectral refinement.
 
-*Needs:* E2.1–E2.5's comparison diagrams, E2.6's represented theories
+*Needs:* Layer 2 items 1–5's comparison diagrams, E2.6's represented theories
 and E1.2's site/Hodge descent;
 the ordinary Tate model for the nodal chart (DFHH Chapter 12 §§8–9).
 
@@ -741,7 +741,7 @@ Tate Frobenius tests distinguish the local models at every prime.
 
 ### Dependencies
 
-E2 uses E1, G2/G3.8 and F4–F6. The obstruction machinery in E2.3
+Layer 2 uses Layer 1, GeneralizedCohomology Layer 2/GeneralizedCohomology §3.8 and BordismFormalGroups Layers 4–6. The obstruction machinery in E2.3
 precedes its realization applications in E2.2 and E2.4–E2.5.
 
 ## Layer 3: E3. The elliptic sheaf and global spectra
@@ -753,7 +753,7 @@ compatibility with the local realizations. Prove the homotopy-sheaf
 identifications π_(2k)O^top≃ω^k and π_(2k+1)O^top=0, with products.
 The sheaf is locally even-periodic; its global sections need not be.
 
-*Needs:* E2's local E∞ realizations, transition homotopies and hypercover
+*Needs:* Layer 2's local E∞ realizations, transition homotopies and hypercover
 models; E1.2's small étale site and Hodge descent (Goerss Theorem 1.2).
 
 The local sheaf has the following API:
@@ -778,7 +778,7 @@ descent spectral sequences H^s(M,ω^k)⇒π_(2k−s)RΓ(M,O^top),
 with naturality, edge maps, products, filtration, all convergence and
 lim¹ conditions.
 
-*Needs:* E3's sheaf and hyperdescent; E1.2's derived sections;
+*Needs:* Layer 3's sheaf and hyperdescent; E1.2's derived sections;
 GeneralizedCohomology G3.8's connective covers and tower limits
 (Goerss §1, descent spectral sequence following Theorem 1.2).
 
@@ -809,8 +809,8 @@ q-expansion to KO[[q]] and the periodic punctured-boundary map to
 KO((q)), together with their KU complexification maps. Prove restriction to
 the boundary and rational/algebraic modular-form comparisons.
 
-*Needs:* E1.5's formal Tate chart; E2.4's Tate/K-theory realization;
-E3's restriction maps; GeneralizedCohomology G2.8's commutative-ring
+*Needs:* E1.5's formal Tate chart; Layer 2 item 4's Tate/K-theory realization;
+Layer 3's restriction maps; GeneralizedCohomology G2.8's commutative-ring
 localization and G3.8's derived inverse limits (DFHH Chapter 12;
 Ando–Hopkins–Rezk Theorem 6.1 for the orientation comparison).
 
@@ -842,7 +842,7 @@ above test sheaf grading, global sections and the completed boundary.
 
 ### Dependencies
 
-E3 uses E1 sites, E2 realizations, G2.8 localization and G3.8 limits
+Layer 3 uses Layer 1 sites, Layer 2 realizations, GeneralizedCohomology §2.8 localization and GeneralizedCohomology §3.8 limits
 and covers; it does not require the E4 coefficient computation.
 
 ## Layer 4: E4. Coefficients and connective/periodic comparisons
@@ -861,8 +861,8 @@ base change and product pairings. Consume E1's depth-two Hartogs
 comparison for H⁰. Include these groups and their differentials/extensions in the compactified
 descent calculation. Identify the connective cover through E3's actual map.
 
-*Needs:* E1's local cohomology, Hodge line, cobar comparison and integral
-duality; E3's actual global-section and connective-cover maps (CDvN §4.1).
+*Needs:* Layer 1's local cohomology, Hodge line, cobar comparison and integral
+duality; Layer 3's actual global-section and connective-cover maps (CDvN §4.1).
 
 **Checks.**
 - The cubic coefficient ring has generator weights 1,2,3,4,6 and hence
@@ -936,7 +936,7 @@ spectral sphere and its p-localizations, not a private stable-stem carrier.
 *Needs:* BordismFormalGroups Layer 4's BP/MU cobar resolutions, sphere
 convergence, Moore connecting maps and coherent Toda systems. E4.S.2
 uses E4.S.1's κ,η,ν,ε detections; E4.S.3 uses that chosen κ̄ system;
-E4.S.4 uses F4's 3-local BP resolution, independently of the 2-local
+E4.S.4 uses BordismFormalGroups Layer 4's 3-local BP resolution, independently of the 2-local
 calculation (CDvN Proposition 5.4, Lemmas 5.6–5.8 and Proposition 7.2).
 
 **Checks.**
@@ -1014,7 +1014,7 @@ assumed as a native supplier.
 
 *Needs:* GeneralizedCohomology Layer 2's enriched spectra and §G3.8's derived
 limits; BordismFormalGroups Layer 4's finite MU-projectives, comodules and
-resolutions; E1/E2's sheaf and localization constructions (Pstrągowski
+resolutions; Layer 1/Layer 2's sheaf and localization constructions (Pstrągowski
 §§4–5; CDvN §§2–3; synthetic-descent Definitions 1.9–1.10).
 
 The synthetic constructions have the following API:
@@ -1142,7 +1142,7 @@ internal degree 2k gives H^s(P⊗ω^k), and degree 2k+1 gives
 H^s(Q⊗ω^k); their tensor/symmetry comparisons use the displayed twist.
 Only the structure-sheaf pushforwards used below have Q=0.
 
-*Needs:* E1's cubic/elliptic cobar and descent resolutions; E4.A's
+*Needs:* Layer 1's cubic/elliptic cobar and descent resolutions; E4.A's
 parity adapter, local Cτ comparison and derived tensor (CDvN §4.1).
 
 **Checks.**
@@ -1188,7 +1188,7 @@ and zero otherwise; it is the Q=0 case of the full parity dictionary.
 In the νMU-local Cτ-module branch prove its E∞ algebra identification
 with i of the elliptic derived pushforward, with its actual unit.
 
-*Needs:* E3's sheaf and descent; E4.A's synthetic localization and
+*Needs:* Layer 3's sheaf and descent; E4.A's synthetic localization and
 full/even pushforward comparison (synthetic-descent Corollaries 4.15,
 4.17; CDvN §4.1).
 
@@ -1459,7 +1459,7 @@ connective map and Δ²⁴ localization. Its target allows poles at the cusp;
 the holomorphic target is the connective map's target.
 
 *Needs:* E4.S's sphere inputs, E4.U's normalization, E4.A's independent
-DSS/Gap and higher systems; E3's global spectra and q-expansion;
+DSS/Gap and higher systems; Layer 3's global spectra and q-expansion;
 BordismFormalGroups Layers 4 and 6 (Bauer §8; Hopkins Proposition 4.6).
 
 **Checks.**
@@ -1596,9 +1596,9 @@ the constant-term map KO[[q]]→KO, q↦0 (Ando–Hopkins–Rezk Theorem 6.1).
   Atiyah–Bott–Shapiro sequence of Theorem 6.1 (Ando–Hopkins–Rezk
   Example 5.15).
 
-*Needs:* E5.1's MString and units; E2.4's Igusa
-realization and θ operations; E3's KO[[q]] and constant-term map;
-E4's coefficients and normalized q-expansions; GeneralizedCohomology
+*Needs:* E5.1's MString and units; Layer 2 item 4's Igusa
+realization and θ operations; Layer 3's KO[[q]] and constant-term map;
+Layer 4's coefficients and normalized q-expansions; GeneralizedCohomology
 G5.5-ABS; ModularForms Layer 2(b)'s Hecke action; Mathlib `AbstractMeasure`
 and `AbstractMeasure.dirac_apply`;
 PadicMeasuresIwasawaAlgebras §§1.6 and 2.1's character integration and
@@ -1694,7 +1694,7 @@ independently of these sevenfold computations.
 
 *Needs:* GeneralizedCohomology G2.5's Freudenthal comparison and G5's
 bundle classifiers; Mathlib `Matrix.orthogonalGroup`; E4.S's sphere
-inputs and E4's tmf coefficients; E5.1's bstring, E5.2's orientation σ
+inputs and Layer 4's tmf coefficients; E5.1's bstring, E5.2's orientation σ
 and the loop Thom construction below (Devalapurkar Construction 3.1, Proposition 3.2
 and Proposition 5.9). The independent sevenfold systems additionally
 use BordismFormalGroups Layer 4 and the James filtration. The Steenrod
@@ -1749,9 +1749,9 @@ geometric ideal, belong to a consumer; this roadmap supplies the
 spectrum, the orientation and the q-expansion/torsion comparisons they
 require.
 
-*Needs:* E6's DA(1) complex and tmf-module comparison; B and its
+*Needs:* Layer 6's DA(1) complex and tmf-module comparison; B and its
 Thom filtration above; BordismFormalGroups Layer 4's BP and idempotent machinery;
-E4's coefficients and coherent detections (Devalapurkar §§4–5).
+Layer 4's coefficients and coherent detections (Devalapurkar §§4–5).
 
 **Checks.**
 - Rationally B has generators of degrees 8 and 12, and DA(1) has
@@ -1771,7 +1771,7 @@ moments and the q=0 Hirzebruch series distinguish the orientation data.
 
 ### Dependencies
 
-The MString construction uses G2–G5; orientation uses E2–E4 and
+The MString construction uses G2–G5; orientation uses Layers 2–4 and
 PadicMeasuresIwasawaAlgebras §§1.6 and 2.1; the B-side
 surjectivity argument also uses the independently constructed E6 DA(1)
 comparison. The sevenfold calculations are not surjectivity inputs.
@@ -1793,7 +1793,7 @@ level-one compactification and its E3 ordinary-étale sheaf. Construct
 their comparison on level one, preserving the Tate/K-theory model and
 its transition maps, before identifying the level sheaf pullbacks.
 
-*Needs:* E1.3's nodal charts and E3's level-one sheaf; the log charts,
+*Needs:* E1.3's nodal charts and Layer 3's level-one sheaf; the log charts,
 sites and spectral extension constructed here (Hill–Lawson §2 and
 Theorem 5.17).
 
@@ -1820,7 +1820,7 @@ compactifications. Prove their pullback/descent relation to the
 level-one stable compactification. Prove forgetful and change-of-level
 maps, descent under deck groups and boundary K-theory comparisons.
 *Needs:* ModularCurves §5.2's level moduli and Layer 10's coarse
-compactification; E1's level-one stack; E6's log site and E3's sheaf
+compactification; Layer 1's level-one stack; Layer 6's log site and Layer 3's sheaf
 (Hill–Lawson §3 and Theorems 5.17, 6.1).
 
 **Checks.**

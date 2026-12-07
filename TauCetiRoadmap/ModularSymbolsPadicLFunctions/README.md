@@ -1724,7 +1724,7 @@ local deformation problem. The good-`p` comparison is [Bellaïche] Lemma 2.11(ii
   gives crystalline determinant `p⁻¹` in these conventions.
 
 *Needs:* §3.0 (Local analytic Hecke charts); §0.6 (Hom-side symbols and geometric cohomology);
-AlgebraicModularFormsAndSerreWeights R15.5A.2;
+AlgebraicModularFormsAndSerreWeights §6.2;
 IntegralHeckeAndGaloisDeterminants §§0.5, 1.3 and 1.5 (pseudocharacters, henselian
 irreducible reconstruction and coefficient descent); ArithmeticGaloisRepresentations §7.2 (Adjoint);
 LocalGaloisDeformationRings §§F.1.1–F.1.10 and 1.15 (deformations and characteristic-zero
@@ -1801,7 +1801,7 @@ Sources: [Bellaïche] §§2.1–2.2, Proposition 2.12, Definition 1 and Proposit
 Galois and crystalline-period adapter for the local chart; CM adjoint-Selmer vanishing);
 ModularCurvesPartII §§7.1, 9.1–9.3 and 11.1 (ordinary modular geometry and isogeny correspondences),
 and §§14.1–14.4a and 14.8 (coefficient systems and modular isogeny transport);
-AlgebraicModularFormsAndSerreWeights R15.5A.2 (the classical higher-weight attachment);
+AlgebraicModularFormsAndSerreWeights §6.2 (the classical higher-weight attachment);
 ArithmeticGaloisRepresentations §7.2 (Adjoint, trace pairing and Schur's lemma);
 SelmerIwasawaCohomology §§2.1–2.2 (Selmer data and kernel);
 PadicPeriodRings §1.5 (The topological de Rham period rings).
@@ -2279,7 +2279,7 @@ pp. 5–7, for weight two over totally real coefficient fields; [PS] Theorem 5.1
 Proposition 6.3, pp. 28–29). The identity isomorphism acts trivially on each signed algebraic eigenline.
 *Needs:* §0.5 (Modular symbols commute with flat base change); §1.1 (Period lines); §1.2 (Algebraicity of
 critical values); §2.4 (Stevens' control theorem); §3.3 (Comparing critical and arithmetic L-functions
-through families); ModularForms Layer 8G.
+through families); ModularForms §8.2.
 
 **Checks.**
 

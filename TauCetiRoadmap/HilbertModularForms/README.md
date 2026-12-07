@@ -1292,7 +1292,7 @@ R16.1, finite-level comparison, for the adelic carrier).
   scalar 1/2 and acts by 1/16, whereas its inverse acts by 16. In weight two both are 1.
 
 *Needs:* §§0.3, 2.3, 2.5, 3.3, 6.1; GL2AutomorphicRepresentationsAndTransfer R16.1.6
-and its finite-level comparison. R16.6.1 supplies the ℚ specialization only.
+and its finite-level comparison. GL2AutomorphicRepresentationsAndTransfer §R16.6.1 supplies the ℚ specialization only.
 
 ### 6.3 Hecke compatibility
 

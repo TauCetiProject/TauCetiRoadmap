@@ -1099,8 +1099,8 @@ categorical realisation theorem.
   not a fusion category of the Vec type; dimensions in UTL_δ are the quantum integers `[r+1]`, not
   integers in general.
 
-*Needs:* 3.1, 3.2; CategoricalOperatorAlgebras CA1a, CA2a; CStarAlgebras C5 (spatial tensor
-product), C1–C4; TemperleyLieb Layer 3 (rigid and pivotal structure).
+*Needs:* 3.1, 3.2; CategoricalOperatorAlgebras CA1a, CA2a; CStarAlgebras Layer 5 (spatial tensor
+product), Layers 1–4; TemperleyLieb Layer 3 (rigid and pivotal structure).
 
 ### 3.4 Envelopes, simple objects and unitary fusion rules
 

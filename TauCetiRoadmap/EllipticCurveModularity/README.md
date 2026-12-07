@@ -648,7 +648,7 @@ residual characteristics.
 
 *Needs:* EllipticCurveModularityTotallyReal §§4.2 and 4.4,
 GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2 and
-AutomorphicGaloisRepresentations §3.10, for existence; ModularForms Layers 4, 5 and 8G;
+AutomorphicGaloisRepresentations §3.10, for existence; ModularForms Layers 4, 5 and §8.2;
 Mathlib `Algebra.norm` and `Algebra.norm_eq_zero_iff`.
 Attachment uniqueness and rationality use only the attached-form hypothesis.
 
@@ -1384,7 +1384,7 @@ nonvanishing example tests the normalization of the completed L-function.
 theorem of R29.3 for the unconditional statements; ModularCurvesPartII §§16.3–16.7 and §17.3;
 FaltingsFinitenessAndIsogenyTheorems §§R28.6.2–R28.6.3; ArithmeticGaloisRepresentations
 §6.1; AbelianSchemesAndArithmeticModuli A4.1 and A6.5; RepresentationTheory/SemisimpleAlgebras Layer 3;
-ModularForms Layers 4, 7 and 8G; JacobianChallenge Layer F; EllipticCurves Layer 3
+ModularForms Layers 4, 7 and §8.2; JacobianChallenge Layer F; EllipticCurves Layer 3
 for Hasse's bound; ArithmeticDirichletSeries Layers 1, 2 and 5 for ideal
 norm fibres, convolution and convergence; Mathlib `NumberTheory/LSeries/Convolution.lean` and
 `NumberTheory/LSeries/Deriv.lean` for elliptic summability and holomorphy.

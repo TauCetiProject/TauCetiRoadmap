@@ -1898,7 +1898,7 @@ Over perfect `(A,I)`, let C consist of symmetric monoidal `G:Sm_(A/I)→D̂(A)` 
 
 (BS22, Theorem 18.2; p. 122; BS22, Theorem 18.2, the sentence after it; p. 122; BS22, Lemma 18.3 and its proof; p. 122; BS22, §18, introduction; p.122.)
 
-*Needs:* PrismaticCohomology §2.1, PerfectoidSpaces §P4.15.3, PrismaticCohomology §2.17, PrismaticCohomology §1.19, PrismaticCohomology §1.4, PrismaticCohomology §0.65, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.55, PrismaticCohomology §0.81, DerivedDeRhamCohomology §§5.1–5.7, EnhancedDerivedSheaves §E5:abstract.1, §5.13, §5.23, PrismaticCohomology §0.56.
+*Needs:* PrismaticCohomology §2.1, PerfectoidSpaces §P4.15.3, PrismaticCohomology §2.17, PrismaticCohomology §1.19, PrismaticCohomology §1.4, PrismaticCohomology §0.65, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.55, PrismaticCohomology §0.81, DerivedDeRhamCohomology §§5.1–5.7, EnhancedDerivedSheaves §E5:abstract.1; §5.13, §5.23, PrismaticCohomology §0.56.
 
 **Checks.**
 

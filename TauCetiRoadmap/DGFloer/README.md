@@ -1658,7 +1658,7 @@ completeness, and it reaches no other contact form defining `ξ`.
 *Needs:* Tau Ceti's closed characteristics, contact type, contact forms and Reeb vector fields,
 Tau Ceti `TauCeti.IsContactType.isContactForm_mpullback`,
 `TauCeti.mpullback_globalFlow_comp_eq_symplectization`, `TauCeti.IsLiouvilleDomain.injOn_flowOf`
-and `TauCeti.IsLiouvilleDomain.flowOf_notMem`, ContactGeometry CG4 (the Liouville collar of the
+and `TauCeti.IsLiouvilleDomain.flowOf_notMem`, ContactGeometry Layer 4 (the Liouville collar of the
 contact-type step), DifferentialGeometry Layers 0–1 and 3, item 2.
 
 **Checks.**
@@ -1812,7 +1812,7 @@ every dimension under the standing aspherical and atoroidal hypotheses (Barraud�
 Layer 0 item 1 consumes their oriented product-face fundamental-chain systems. The regular
 analytic loci additionally carry the differentiable charts, tangent-kernel identifications,
 evaluation and action maps and determinant comparisons used in constructing those spaces;
-topological corners alone do not supply that analysis. *Needs:* item 1, HeegaardFloer F0, F1 and
+topological corners alone do not supply that analysis. *Needs:* item 1, HeegaardFloer F0, Layer 3 and
 F2.2–F2.5, Layer 0 item 1.
 
 **Checks.**
@@ -1830,7 +1830,7 @@ F2.2–F2.5, Layer 0 item 1.
 Construct coherent orientations through determinant lines of stabilized Cauchy–Riemann
 operators (HeegaardFloer F1); prove the gluing sign `(−1)^{dim V₂ · ind D₁}` (the source's Lemma
 3.1) and the boundary-orientation comparison on `𝓜(x, z) × 𝓜(z, y)` (Proposition 3.3).
-*Needs:* item 2, HeegaardFloer F1 (determinant lines).
+*Needs:* item 2, HeegaardFloer Layer 3 (determinant lines).
 
 **Checks.**
 - With `dim V₂ = 0` or `ind D₁` even the gluing sign is `+1`.
@@ -1976,7 +1976,7 @@ On the actual aspherical overlap, where Γ=0, retain the path-level dictionary g
   is `0` and the index is `1`, equal to the spectral flow `+1` of `B = tanh s` from `−1` to `1`;
   the sign convention `ind D = SF(B)` is fixed by this instance, and `−SF(B)` would give `−1`.
 
-*Needs:* PseudoholomorphicCurveAnalysis PH3, PH4.2, PH5.1–PH5.2, PH6.3 and PH7.2; HeegaardFloer F0, F1.1–F1.5, F2.1–F2.5 and F2.6a–d; MorseNovikov N1; Layer 6 items 0–2; conventions (sign dictionary); Salamon §§1.4 and 2.4.
+*Needs:* PseudoholomorphicCurveAnalysis PH3, §4.2, §§5.1–5.2, §6.3 and §7.2; HeegaardFloer F0, F1.1–F1.5, F2.1–F2.5 and F2.6a–d; MorseNovikov N1; Layer 6 items 0–2; conventions (sign dictionary); Salamon §§1.4 and 2.4.
 
 ### 7.C.1 Capped loop cover, periods and the time-dependent variational equation
 
@@ -2065,7 +2065,7 @@ For an arbitrary symplectomorphism ψ, construct the **linear seam application**
   `LJz = (−4, −4) = −2aJz`, as `LJz = 2bz − 2aJz` predicts, whereas a `C_J` commuting with `J`
   would give `LJz = 0`.
 
-*Needs:* 7.C.0–7.C.1; PseudoholomorphicCurveAnalysis PH4.2 and PH5.1; HeegaardFloer F0, F1.1–F1.4, F2.2a and F2.2c; Salamon §§2.1–2.7; Floer–Hofer–Salamon Lemma 6.5.
+*Needs:* 7.C.0–7.C.1; PseudoholomorphicCurveAnalysis §4.2 and §5.1; HeegaardFloer F0, F1.1–F1.4, §4.2 and §4.2; Salamon §§2.1–2.7; Floer–Hofer–Salamon Lemma 6.5.
 
 ### 7.C.2a Ordered determinant kernels, count functionals and family conventions
 
@@ -2107,7 +2107,7 @@ Prove the simultaneous Morse/Fredholm realization of this complete system, inclu
   functional, and at `(i, j) = (0, 1)` is `−1`, which with the family factor gives the
   degree-one inverse-homotopy readout `(−1)^{n+1}` stated above.
 
-*Needs:* 7.C.2; 7.C.1a; HeegaardFloer F1 (determinant lines).
+*Needs:* 7.C.2; 7.C.1a; HeegaardFloer Layer 3 (determinant lines).
 
 ### 7.C.2b Raw individual continuation sections
 
@@ -2155,7 +2155,7 @@ Consume HeegaardFloer F2.2a and F2.2c for the two-map unique-continuation and ac
 
 For a supplied domain-parametrized problem with specified variation space, fixed regions, collision strata and face restrictions, group sphere attachments by their actual common structure in the chosen tame or compatible lane. Wherever the structure depends only on t, every equal-t attachment belongs to the same group, including distinct s or domain points. Fixed pole groups use J₀. Free domain attachment points admit independent localized directions only when those directions belong to the supplied variation space. Apply the common-J theorem within a group and prove the resulting conditional combined range and restriction laws. Actual continuation/PSS applications instantiate this theorem after their carriers and strata exist: fixed end/tail groups consume the selected t-families, free groups consume their actual interior directions, and relative true faces consume their previously selected face data. Their collision, matching, smooth-selection and corner laws are construction outputs of those applications. The grouped theorem uses the selected lane’s actual tangent space and coefficient/coercivity bounds; a compatible-only range theorem is not an input to the arbitrary-tame conclusion.
 
-*Needs:* HeegaardFloer F2.2a, F2.2c and F2.6a–d; 7.C.2b(i).
+*Needs:* HeegaardFloer §4.2, §4.2 and F2.6a–d; 7.C.2b(i).
 
 #### 7.C.2b(v) Compact exhaustion within each actual stratum
 
@@ -2478,7 +2478,7 @@ For a non-time-invariant cylinder, `u_s` and `u_t` are linearly independent as g
   one-dimensional and the translation-quotient count `r − 1` applies, giving `0` at `r = 1`; the
   two-dimensional orbit, and the exclusion at `r = 1`, concern only the non-time-invariant locus.
 
-*Needs:* 7.C.5; PseudoholomorphicCurveAnalysis PH5.1.
+*Needs:* 7.C.5; PseudoholomorphicCurveAnalysis §5.1.
 
 ### 7.C.5b PSS maps and equivalence
 
@@ -2718,7 +2718,7 @@ Construct J/K continuation with fixed nondegenerate ends, actual energy/support 
 
 *Needs:* Layer 6 item 1; Layer 7 items 1–2; 7.C.1–7.C.4 and 7.C.6 (cylinder analysis,
 continuation and support, instantiated with the seam); 7.C.2 (the linear seam application and
-the Hamiltonian untwisting); MorseNovikov N1; HeegaardFloer F1 (the relative index and
+the Hamiltonian untwisting); MorseNovikov N1; HeegaardFloer Layer 3 (the relative index and
 determinant); Layer 2 item 1; Lee I §3.1.
 
 ### 7.T Floer–Novikov torsion and its periodic-flow correction
@@ -2789,7 +2789,7 @@ Construct the Chern comparison for the positive-compatible vertical bundle (V,I)
   has `−1`: the reflected cylinder sweeps the same class on the native ordered domain and the
   negative class on the source-ordered one, so the two carriers must be kept apart.
 
-*Needs:* 7.T.1; 7.C.2a (orientation conventions); 7.C.0 (the action dictionary); MorseNovikov N4.
+*Needs:* 7.T.1; 7.C.2a (orientation conventions); 7.C.0 (the action dictionary); MorseNovikov Layer 4.
 
 ### 7.T.3 w⁺ raw cylinders and regular-data theorem
 
@@ -2838,7 +2838,7 @@ Use N4's actual `Localization(nonZeroDivisors)` and finite characteristic-zero f
   field components, and a complex acyclic on one and not the other has `τ_F = (a⁻¹, 0)`, which
   is why `τ_F` lives in the whole total quotient and not in its units.
 
-*Needs:* MorseNovikov N1 and N4; 7.T.3.
+*Needs:* MorseNovikov N1 and Layer 4; 7.T.3.
 
 ### 7.T.5 Periodic formal flow and rational zeta
 
@@ -2933,7 +2933,7 @@ Construct cutoff-compatible endpoint/event-limit matrices and their supported ch
   and `ζ` factors of a death cancel only to all orders (their first-order truncations multiply
   to `1 − β²e^{2A}`, not to `1`); the Type II cancellation is an all-order statement.
 
-*Needs:* 7.T.4–7.T.6; MorseNovikov N1 and N4; Hutchings §7.5.
+*Needs:* 7.T.4–7.T.6; MorseNovikov N1 and Layer 4; Hutchings §7.5.
 
 ### 7.T.8 Corrected Hamiltonian-connected invariant
 
@@ -2980,7 +2980,7 @@ whose image under `i_(−P_X)` is the constructed completed I_F for every regula
 These checks do not assert an integral zeta formula, a quantitative fixed-point bound, a
 nonabelian `s`-cobordism theorem or equality with a general genus-one curve count. Lee I,
 §§2.1–2.3, 3.3 and 4–6, and Lee II give the degenerate gluing and orientation constructions.
-*Needs:* 7.T.8, MorseNovikov N1 and N4, HamiltonianReduction R1a.2 (the identity component
+*Needs:* 7.T.8, MorseNovikov N1 and Layer 4, HamiltonianReduction R1a.2 (the identity component
 `Symp₀` and its topology, for the transport of `f` and `C`).
 
 ### Examples
@@ -2999,7 +2999,7 @@ nonabelian `s`-cobordism theorem or equality with a general genus-one curve coun
 ### Dependencies
 
 PseudoholomorphicCurveAnalysis PH1–PH7; HeegaardFloer Lanes F0–F2 and Lane M; Tau Ceti's local
-compactness of pseudoholomorphic curves; MorseNovikov N1 and N4;
+compactness of pseudoholomorphic curves; MorseNovikov N1 and Layer 4;
 MorseTheory M4; SymplecticGeometry S0; CharacteristicClasses
 C3.2; Layer 6; Tau Ceti's Moore loops; Layer 0 item 1 (for the fundamental chains consumed by Layer 8).
 Source: Salamon, *Lectures on Floer homology*, §§1.4–1.5, 2.4, 3.2–3.4 and 4.2; Audin–Damian,

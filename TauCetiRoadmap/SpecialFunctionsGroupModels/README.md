@@ -548,7 +548,7 @@ the change of variables `θ ↦ circleAct g θ` with that density.
   `0.07657 65538 + 2.81150 02548 i`; `ν` and `−ν` give equivalent representations, but only
   `−(2τ + 1)` makes `W` itself the intertwiner.
 
-*Needs:* 1.1–1.3; Mathlib `haarAddCircle`, `fourierLp`; NoncompactQuantumSymmetry M4 (the fixed
+*Needs:* 1.1–1.3; Mathlib `haarAddCircle`, `fourierLp`; NoncompactQuantumSymmetry Layer 7 (the fixed
 conjugacy, the compact picture and the consumed facts).
 
 ### 2.2 The complementary series
@@ -585,7 +585,7 @@ The ratio is the recursion `w(n + 1)/w(n) = (n + 1 + τ)/(n − τ)` of the Gamm
   at `τ = −0.8` (`ν = 0.6`): `w(2)/w(0) = 1/6 = a_4(0.6)`.
 - Negative control: the product at `ν = 2τ + 1` is the reciprocal, `3/7` at `τ = −0.3`, `j = 1`.
 
-*Needs:* 2.1; Mathlib `Real.Gamma`; NoncompactQuantumSymmetry M4 and M5.
+*Needs:* 2.1; Mathlib `Real.Gamma`; NoncompactQuantumSymmetry Layer 7 and Layer 8.
 
 ### 2.3 The holomorphic discrete series
 
@@ -658,7 +658,7 @@ invariance forces to be null or conull. The dilation `f ↦ f(c ·)`, `c > 0`, i
 - Negative control: `T_0` is the dilation representation of `ℝ_{>0}` on `L²(dx/x)`, which is
   reducible (the Mellin transform diagonalizes it).
 
-*Needs:* 1.2–1.3; NoncompactQuantumSymmetry M2 for the classification bullet.
+*Needs:* 1.2–1.3; NoncompactQuantumSymmetry Layer 5 for the classification bullet.
 
 ### 2.5 The Schrödinger representation
 
@@ -696,7 +696,7 @@ representation with `schrodingerCocycle g x = e^{i(z + y x)}`, so
   `e^{i(z + uy + xy/2)}`, which differs from `U(x, y, z)` by the factor `e^{ixy/2}`; the
   dictionary needs the shift `z ↦ z − xy/2`.
 
-*Needs:* 1.2–1.3; Mathlib `Real.fourier_real_eq_integral_exp_smul`; NoncompactQuantumSymmetry M2;
+*Needs:* 1.2–1.3; Mathlib `Real.fourier_real_eq_integral_exp_smul`; NoncompactQuantumSymmetry Layer 5;
 MetaplecticAutomorphicForms 0.17 and 1.2; SmoothBanachRepresentations Layer 2.
 
 ### 2.6 Sphere models of the motion groups
@@ -878,7 +878,7 @@ Sources: Vilenkin–Klimyk §6.4.1 (6)–(15), pp. 299–300, §2.1.5 (1)–(2),
   `conj(m − τ) = m + 1 + τ`.
 - Negative control: `J₊` defined with `−iA₂` in place of `+iA₂` is `J₋`, which lowers `m`.
 
-*Needs:* 2.1; SmoothBanachRepresentations 0.2, 3.1; NoncompactQuantumSymmetry M0.
+*Needs:* 2.1; SmoothBanachRepresentations 0.2, 3.1; NoncompactQuantumSymmetry Layer 3.
 
 ### 4.2 Casimir eigenvalue
 

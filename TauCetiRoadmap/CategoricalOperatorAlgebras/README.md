@@ -222,8 +222,8 @@ additive Karoubi completion alone does not supply infinite W* sums.
   countably many copies of ℂ: the two completions differ.
 
 *Needs:* Mathlib `Category`, `Preadditive`, `Linear`, biproducts,
-`Karoubi`, `CStarModule`, `MulOpposite`; CStarAlgebras C1–C5;
-HilbertModules H1–H3; VonNeumannAlgebras Layer 4.
+`Karoubi`, `CStarModule`, `MulOpposite`; CStarAlgebras Layers 1–5;
+HilbertModules Layers 1–3; VonNeumannAlgebras Layer 4.
 
 ### CA1b. Analytic bicategories and correspondences
 
@@ -278,7 +278,7 @@ reversed tensor coherence.
   two objects, so the reversal is an inverse up to unitary 2-cells. A
   reversal taken to be ℂⁿ itself would not even compose for n≥2.
 
-*Needs:* CA1a; Mathlib `Bicategory`, `CStarModule`; HilbertModules H3;
+*Needs:* CA1a; Mathlib `Bicategory`, `CStarModule`; HilbertModules Layer 3;
 Subfactors Layer 1 (1.1–1.2).
 
 ### Examples
@@ -770,7 +770,7 @@ supplies the dual pair; constructing its Q-system is owned here.
 *Needs:* CA1a, CA1b, CA2a; Mathlib `MonObj`, `Mon`, `EndMonoidal`, and for
 the one-object comparison `Bimod`, `Bimod.tensorBimod` and
 `Bimod.monBicategory`;
-HilbertModules H2; Subfactors 2.4–2.5, 5.1.
+HilbertModules Layer 2; Subfactors 2.4–2.5, 5.1.
 
 ### Examples
 
@@ -893,7 +893,7 @@ of all Hilbert-space operators in an analytic representation.
 `MonObj.mopMonObj`, `MonoidalLeftAction`,
 `MonoidalRightAction.monoidalOppositeRightAction`,
 `MonoidalLeftAction.leftActionOfMonoidalOppositeRightAction`; Tau Ceti
-`TauCeti.freeMod`, `TauCeti.freeModAdjunction`; CStarAlgebras C4;
+`TauCeti.freeMod`, `TauCeti.freeModAdjunction`; CStarAlgebras Layer 4;
 VonNeumannAlgebras Layer 4.
 
 ### Examples
@@ -1324,8 +1324,8 @@ so the planar quotient comparison in CA8 is faithful.
   restricted to countable graphs has no instance here. The
   compact-intersection statement is not claimed for it.
 
-*Needs:* CA1a, CA1b; HilbertModules H2–H3; FreeProbability F3–F4;
-CStarAlgebras C1; OperatorKTheory K1–K6.
+*Needs:* CA1a, CA1b; HilbertModules Layers 2–3; FreeProbability Layers 3–4;
+CStarAlgebras Layer 1; OperatorKTheory K1–K6.
 
 ### Examples
 
@@ -1513,9 +1513,9 @@ examples with their corner/K-theory data.
   `Ind(E)=(3,3/2)`, central and not scalar; for `E(a,b)=(a+b)/2` the
   index is `2·1`. A count of basis elements gives 2 in both cases.
 
-*Needs:* CA1b, CA2a, CA2b, CA7; HilbertModules H3; Subfactors 2.1–2.5,
+*Needs:* CA1b, CA2a, CA2b, CA7; HilbertModules Layer 3; Subfactors 2.1–2.5,
 3.2–3.3, 6.1–6.4, 7.1–7.2, 8.1–8.2;
-FreeProbability F2, F4; OperatorKTheory K1–K2.
+FreeProbability Layer 2, Layer 4; OperatorKTheory K1–K2.
 
 ### Examples
 

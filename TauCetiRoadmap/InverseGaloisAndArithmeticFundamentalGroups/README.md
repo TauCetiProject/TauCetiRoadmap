@@ -438,7 +438,7 @@ integral models and the full rational constructible category.
 *Needs:* *Integral, isogeny and rational `ℤ_p`-local systems*;
 Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`;
 Supplied by EtaleCohomologyFoundations §§F.4.0–F.4.6 / `VanishingCycles.normalizedAdicSystems`.
-The rational category is supplied by its §F.4 / `VanishingCycles.rationalAdicRealization`.
+The rational category is supplied by its EtaleCohomologyFoundations §F.4.5 / `VanishingCycles.rationalAdicRealization`.
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 The adic inputs require invertible `ℓ`, coherent derived reductions and uniform cohomological/Tor

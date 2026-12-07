@@ -946,7 +946,7 @@ summands of §7.6 (`CentralCharacterAlgebraicModularForm`), using §1.3's parall
 for the finite central image, and prove the realisation of each summand from ALS.F.6(iv) for the
 compact-modulo-centre quotient (Loeffler, Proposition 3.8.1, p. 22, which also fixes an embedding
 of its coefficient field into `ℂ`). *Needs:* §2.4; AutomorphicFormsOnReductiveGroups §§7.5–7.6;
-ALS.F.6; Tau Ceti `TauCeti.SU2.symPower`.
+ArithmeticLocallySymmetricSpaces §ALS.F.6; Tau Ceti `TauCeti.SU2.symPower`.
 
 - Combining the two theorems gives `M(U,L_{n,v})` and the automorphic side as the two scalar
   extensions of the single `E`-rational space `M_E(U,λ)`, with matching Hecke actions up to §1.3's
@@ -978,7 +978,7 @@ KleinianGroups' upper half-space `H^3` by the orbit map of the base point, equiv
 (ALS.0.6) is the Bianchi threefold, with components `Γ_x\H^3`, `Γ_x=GL₂(F)∩xUx⁻¹` (ALS.0.7),
 indexed by `Fˣ\𝔸_{F,f}ˣ/det(U)` (§2.4). At `U=GL₂(Ô_F)` and the trivial class the image of
 `GL₂(𝒪_F)` in `PSL₂(ℂ)` contains KleinianGroups' `bianchi` group `PSL₂(𝒪_F)` with finite index.
-*Needs:* §2.4; ALS.0.4, 0.6–0.8; KleinianGroups Layers 0 and 3.
+*Needs:* §2.4; ArithmeticLocallySymmetricSpaces §ALS.0.4, §ALS.0.6, §ALS.0.7, §ALS.0.8; KleinianGroups Layers 0 and 3.
 
 **Weight `(k,k)`.** For `k≥0` let `V_{k,k}=Sym^k(ℂ²)⊗conj(Sym^k(ℂ²))`, with `conj` the
 complex-conjugate representation (`GL₂(ℂ)` acting through `g↦ḡ`), the `V_λ` of `Res_{F/ℚ}GL₂`

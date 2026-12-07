@@ -770,7 +770,7 @@ One proof route is the following. The product charts of the smooth-chart compari
 - For 𝔸¹_ℂ→Spec ℂ, Čech degree n is ℂ^(n+1), contractible, and the augmentation is an equivalence to a point.
 - The identity of Gₘ gives its constant Čech nerve: the augmentation induces the identity on π₁=ℤ. The map ∅→Spec ℂ is smooth but not surjective and has empty realization, so surjectivity cannot be omitted.
 
-*Needs:* §5.2; Orbifolds O4-N, item 3; ComplexComparisonPartII §C-1.1 (smooth-chart comparison of `complexSchemeAnalytification`); GeneralizedCohomology §G2.1; AlgebraicTopology Stage 8 (gap:multisimplicial-diagonal).
+*Needs:* §5.2; Orbifolds §4.3, item 3; ComplexComparisonPartII §C-1.1 (smooth-chart comparison of `complexSchemeAnalytification`); GeneralizedCohomology §G2.1; AlgebraicTopology Stage 8 (gap:multisimplicial-diagonal).
 
 ### 5.3b Analytic descent for étale hypercovers
 

@@ -82,7 +82,7 @@ Construct the category of actual connection-preserving arrows, its isomorphisms,
 - Under the noncritical time change `τ=2t`, the vector field normalized to project to `∂_τ` is one half of the vector field normalized to project to `∂_t`.
 - A fiber product connection can be defined along a ramified time map; this alone asserts neither completeness nor invertibility of its first-jet observation map.
 
-*Needs:* [Smooth bundle and connection foundations](#supplier-smooth) (B1.5; B5.0; B5.2); [Complex manifolds, holomorphic bundles and observations](#supplier-complex) (K1; K3.0; K3.HolomorphicStalk; K3.MeromorphicGermField; K4; K7.1).
+*Needs:* [Smooth bundle and connection foundations](#supplier-smooth) (SmoothBundlesConnections §B1.5, §B5.0, §B5.2); [Complex manifolds, holomorphic bundles and observations](#supplier-complex) (K1; K3.0; K3.HolomorphicStalk; K3.MeromorphicGermField; K4; K7.1).
 
 The construction applies to every submersion and splitting satisfying the stated manifold and regularity hypotheses.
 
@@ -175,7 +175,7 @@ Construct endpoint transport, prove concatenation, reversal and homotopy invaria
 
 In a submersion chart express the horizontal splitting as the graph field f:E×F→(E→L[ℝ]F). Prove that zero curvature gives the native IsFrobeniusIntegrableAt condition. Apply TauCeti.exists_frobenius_flat_coordinate at smooth regularity and transport its actual OpenPartialHomeomorph and inverse back to the manifold. Prove compatibility of these product charts by horizontal uniqueness, then carry out the finite homotopy subdivision and gluing. For the holomorphic category use the local holomorphic solution-family construction of 0.3. The smooth real theorem is a named input; its nonlinear global adapter and all coherence maps are proved here.
 
-*Needs:* Internal: 0.1, 0.2, 0.3; [Covering spaces and universal covers](#supplier-covers) (Stage 0.2–0.4; Stage 1.5; Stage 2.6–2.8); [Smooth bundle and connection foundations](#supplier-smooth) (B1.5; B5.0; B5.2); [Native real Frobenius product coordinates](#supplier-frobenius) (TauCeti.exists_frobenius_flat_coordinate).
+*Needs:* Internal: 0.1, 0.2, 0.3; [Covering spaces and universal covers](#supplier-covers) (Stage 0.2–0.4; Stage 1.5; Stage 2.6–2.8); [Smooth bundle and connection foundations](#supplier-smooth) (SmoothBundlesConnections §B1.5, §B5.0, §B5.2); [Native real Frobenius product coordinates](#supplier-frobenius) (TauCeti.exists_frobenius_flat_coordinate).
 
 Flat-connection and covering theory give the transport and descent theorem. IIS06 gives geometric monodromy applications; the symplectic isomonodromy setting of BOA01 also uses the preservation hypotheses of §0.6.
 
@@ -887,7 +887,7 @@ Construct restriction, gluing, gauge-conjugation and change-of-marking functors,
 
 Construct the finite-type framed representation/Stokes varieties and their affine quotients using §1.3, and apply §1.2 analytification and the exponent pullbacks. Use reductive invariant theory at the reductive framing-group stages and explicit descent at the other quotient stages, retaining the local unipotent Stokes groups. Prove root/deck isotopy, ramified descent, stabilizer compatibility, holomorphicity and Hausdorff/local-compactness on every admitted stratum. Express the constructed quotient universal properties using SchemeAndStackFoundations §1.17.
 
-*Needs:* Internal: 1.2, 1.3, 3.2, 4.1; [Quotient predicates](#supplier-quotient-predicates) (1.17); [Covering spaces and universal covers](#supplier-covers) (Stage 0.2–0.4; Stage 1.5; Stage 2.6–2.8); [Smooth bundle and connection foundations](#supplier-smooth) (B1.5; B5.0; B5.2); [Marked-curve charts](#supplier-curves) (ComplexCurveModuli D0.3, D3–D5; SchemeAndStackFoundations 4.15); [Reductive GIT](#supplier-reductive-git).
+*Needs:* Internal: 1.2, 1.3, 3.2, 4.1; [Quotient predicates](#supplier-quotient-predicates) (1.17); [Covering spaces and universal covers](#supplier-covers) (Stage 0.2–0.4; Stage 1.5; Stage 2.6–2.8); [Smooth bundle and connection foundations](#supplier-smooth) (SmoothBundlesConnections §B1.5, §B5.0, §B5.2); [Marked-curve charts](#supplier-curves) (ComplexCurveModuli §0.3, Layers 3–5; SchemeAndStackFoundations 4.15); [Reductive GIT](#supplier-reductive-git).
 
 ### 4.3 Riemann–Hilbert and compatibility on the whole phase space
 
@@ -1070,7 +1070,7 @@ Construct R_∂, R_∂^⊥ and δ inside Pic(S), their pairings with the declare
 
 For the possibly nonreduced anticanonical Y, verify projectivity, flatness and finite presentation for the admitted family and prove the universal-functions condition. Apply the supplied relative Picard space and identity-component criterion with the affine H² vanishing and dimension calculation of §1.5. Compute the identity component with normalization, units and successive nilpotent-thickening exact sequences, and prove the additive-group comparison defining additive type. Construct Θ(−log D) as derivations preserving the reduced-boundary ideal, with D=Yred SNC; multiplicities belong to Y, not to the SNC predicate. Prove the relative Picard lattice/intersection and deformation comparisons on the actual surface family. SchemeAndStackFoundations §5.9 supplies intersection pairings for surfaces over fields or arithmetic surfaces. Construct the family comparison over the admitted bases using these pairings and the supplied relative Picard space.
 
-*Needs:* Internal: 1.5; [Relative Picard spaces and identity components](#supplier-relative-picard) (ComplexComparisonPartII §C3.2d.2–§C3.2d.3 and §C3.2f.1–§C3.2f.2); [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (3.4; 4.11; 4.17; 5.9–5.10); [Algebraic vector bundles and finite locally free sheaves](#supplier-bundles) (L0A–L0C; L1A–L1B; L2A–L2B).
+*Needs:* Internal: 1.5; [Relative Picard spaces and identity components](#supplier-relative-picard) (ComplexComparisonPartII §C3.2d.2–§C3.2d.3 and §C3.2f.1–§C3.2f.2); [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (SchemeAndStackFoundations §3.4, §4.11, §4.17, §5.9, §5.10); [Algebraic vector bundles and finite locally free sheaves](#supplier-bundles) (L0A–L0C; L1A–L1B; L2A–L2B).
 
 ### 5.2 PVI compactification and the boundary classification
 
@@ -1084,7 +1084,7 @@ Classify the eight affine boundary diagrams of additive pairs in §5.1 using STT
 - Compare the complement of det φ = 0 with the stable connection family, including the PVI exceptional curves.
 - Check the pole multiplicities of the rational two-form against Y, including components of multiplicity greater than one.
 
-*Needs:* Internal: 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 5.1; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (3.4; 4.11; 4.17; 5.9–5.10); [Quot/Hilbert and parameter schemes](#supplier-quot) (4.14).
+*Needs:* Internal: 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 5.1; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (SchemeAndStackFoundations §3.4, §4.11, §4.17, §5.9, §5.10); [Quot/Hilbert and parameter schemes](#supplier-quot) (4.14).
 
 ### 5.3 The boundary deformation space and time direction
 
@@ -1145,7 +1145,7 @@ Construct the profile-specific symmetry root data in R_∂^⊥, the marked-pair 
 - A reflection squared must give the original marked family with its comparison arrow, not merely the same boundary diagram.
 - A birational formula with a pole on an invariant curve is not an automorphism of that curve until a regular extension is proved.
 
-*Needs:* Internal: 3.6, 3.7, 3.12, 5.1, 5.2, 5.3, 5.4; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (3.4; 4.11; 4.17; 5.9–5.10).
+*Needs:* Internal: 3.6, 3.7, 3.12, 5.1, 5.2, 5.3, 5.4; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (SchemeAndStackFoundations §3.4, §4.11, §4.17, §5.9, §5.10).
 
 ### 5.6 Invariant rational curves and Riccati dynamics
 
@@ -1164,7 +1164,7 @@ Construct restriction of h to the invariant curve family and prove that its proj
 - A family of curves can be permuted by continuation around the time base; a local invariant curve does not automatically give a globally labeled subfamily.
 - A rational solution need not lie on a Riccati curve; ST04 §6.2 supplies this distinction. The classification above concerns interior nodal curves and their invariant Riccati dynamics.
 
-*Needs:* Internal: 3.9, 3.10, 3.11, 3.12, 5.1, 5.2, 5.3, 5.4, 5.5; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (3.4; 4.11; 4.17; 5.9–5.10); [Quot/Hilbert and parameter schemes](#supplier-quot) (4.14); [Complex manifolds, holomorphic bundles and observations](#supplier-complex) (K1; K3.0; K3.HolomorphicStalk; K3.MeromorphicGermField; K4; K7.1).
+*Needs:* Internal: 3.9, 3.10, 3.11, 3.12, 5.1, 5.2, 5.3, 5.4, 5.5; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (SchemeAndStackFoundations §3.4, §4.11, §4.17, §5.9, §5.10); [Quot/Hilbert and parameter schemes](#supplier-quot) (4.14); [Complex manifolds, holomorphic bundles and observations](#supplier-complex) (K1; K3.0; K3.HolomorphicStalk; K3.MeromorphicGermField; K4; K7.1).
 
 ### Examples
 

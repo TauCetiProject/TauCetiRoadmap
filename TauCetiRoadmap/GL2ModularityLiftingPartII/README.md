@@ -144,7 +144,7 @@ The construction has the following API.
 - If ρ̄(Frob_r) has eigenvalue ratio r, reject r even when r∤Np.
 - In the Chebotarev class (1,2) at p = 3, the residual eigenvalue ratio is 1 while r and r⁻¹ both equal 2 modulo 3, so the required inequalities hold. The cyclotomic value 1 would instead fail r ≢ 1.
 
-*Needs:* AlgebraicModularFormsAndSerreWeights §R15.1 (geometric forms, small-level descent and logarithmic Kodaira–Spencer); GlobalGaloisDeformations §§5.1–5.8 (Taylor–Wiles selection); LocalGaloisDeformationRings §§2.1–2.5, 2.19 (minimal away-p conditions). gap:conductor-rigidified-descent. Tau Ceti `NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`, `NumberField.Chebotarev.infinite_frobeniusPrimeSet`.
+*Needs:* AlgebraicModularFormsAndSerreWeights Layer 1 (geometric forms, small-level descent and logarithmic Kodaira–Spencer); GlobalGaloisDeformations §§5.1–5.8 (Taylor–Wiles selection); LocalGaloisDeformationRings §§2.1–2.5, 2.19 (minimal away-p conditions). gap:conductor-rigidified-descent. Tau Ceti `NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`, `NumberField.Chebotarev.infinite_frobeniusPrimeSet`.
 
 ### 0.2 Weight-one arithmetic Hecke data
 
@@ -256,7 +256,7 @@ The construction has the following API.
 - For inertia μ_e acting by q↦ζq, a χ_i eigenspace of functions is q^iO[[q^e]], with the inverse character paired in W.
 - When q_base=q_cover^e, the compactified character extension need not equal naive pullback; do not infer such an isomorphism from agreement on the open curve.
 
-*Needs:* §0.5; AlgebraicModularFormsAndSerreWeights §R15.1 (geometric forms, small-level descent and logarithmic Kodaira–Spencer).
+*Needs:* §0.5; AlgebraicModularFormsAndSerreWeights Layer 1 (geometric forms, small-level descent and logarithmic Kodaira–Spencer).
 
 ### 0.7 Local freeness and coefficient base change
 
@@ -272,7 +272,7 @@ A proof route uses these inputs. On the open curve use finite étale torsor desc
 - For tame e = 5 and character exponent i = 2, the invariant line is q²O[[q⁵]], free of rank 1, and reduction gives q²k[[q⁵]] of the same rank.
 - For a free Cₚ-torsor the descent of its regular upstairs trivial line is a line downstairs, even when p divides |Cₚ|. On the unrelated trivial Cₚ-module k the group norm is multiplication by p = 0, so averaging would give the wrong descent.
 
-*Needs:* §0.6; AlgebraicModularFormsAndSerreWeights §R15.1 (geometric forms, small-level descent and logarithmic Kodaira–Spencer).
+*Needs:* §0.6; AlgebraicModularFormsAndSerreWeights Layer 1 (geometric forms, small-level descent and logarithmic Kodaira–Spencer).
 
 ### 0.8 Cusp duality for type bundles
 
@@ -363,7 +363,7 @@ The construction has the following API.
 - For x=2,T=0,d=3 over Q the upper-right entry is 6 and lower-left −1/2, excluding the transposed formula.
 - If α=xβ, the specialized pairing determinant is zero; the construction alone does not assert ψ invertible.
 
-*Needs:* §0.2; §0.3; AlgebraicModularFormsAndSerreWeights §§2.1, 2.5, 2.12 (integral q-expansions and coherent Hecke); AlgebraicModularFormsAndSerreWeights §R15.1 (geometric forms, small-level descent and logarithmic Kodaira–Spencer); Mathlib `Matrix.det_fin_two`, `Matrix.charpoly`, `Matrix.aeval_self_charpoly`. gap:conductor-rigidified-descent.
+*Needs:* §0.2; §0.3; AlgebraicModularFormsAndSerreWeights §§2.1, 2.5, 2.12 (integral q-expansions and coherent Hecke); AlgebraicModularFormsAndSerreWeights Layer 1 (geometric forms, small-level descent and logarithmic Kodaira–Spencer); Mathlib `Matrix.det_fin_two`, `Matrix.charpoly`, `Matrix.aeval_self_charpoly`. gap:conductor-rigidified-descent.
 
 ### 1.2 Selected-root oldform comparison
 
@@ -395,7 +395,7 @@ A proof route uses these inputs. The determinant is x⁻¹(α−xβ)(β−xα), 
 - Over 𝔽₅ take x = 2, α = β = 1. The determinant is 2⁻¹(1−2)² = 3, while U = [[2,2],[2,0]] has (U−1)² = 0 and U−1 ≠ 0; its one local factor contains two old copies.
 - For x = 2, α = 2, β = 1 over 𝔽₅, α = xβ and the pairing determinant is 0; an auxiliary prime away from Np alone is insufficient.
 
-*Needs:* §1.1; AlgebraicModularFormsAndSerreWeights §R15.1 (geometric forms, small-level descent and logarithmic Kodaira–Spencer). gap:conductor-rigidified-descent.
+*Needs:* §1.1; AlgebraicModularFormsAndSerreWeights Layer 1 (geometric forms, small-level descent and logarithmic Kodaira–Spencer). gap:conductor-rigidified-descent.
 
 ### 1.4 Coherent diamond-cover descent
 
@@ -411,7 +411,7 @@ A proof route uses these inputs. Use AlgebraicModularFormsAndSerreWeights §R15.
 - At Δ = 1, S = O, Tor₁ over S with O is zero, and augmentation coinvariants are the original module; the edge segment ends with 0.
 - For the toy coefficient module k over O[Cₚ] with trivial action, Tor₁ with O is k and cannot be discarded merely because the cover is finite; this tests the edge term, not an assertion that k is the arithmetic module.
 
-*Needs:* §0.3; §1.1; AlgebraicModularFormsAndSerreWeights §R15.1 (geometric forms, small-level descent and logarithmic Kodaira–Spencer). gap:diamond-cover-cartan-leray.
+*Needs:* §0.3; §1.1; AlgebraicModularFormsAndSerreWeights Layer 1 (geometric forms, small-level descent and logarithmic Kodaira–Spencer). gap:diamond-cover-cartan-leray.
 
 ### 1.5 Balanced coherent homology
 

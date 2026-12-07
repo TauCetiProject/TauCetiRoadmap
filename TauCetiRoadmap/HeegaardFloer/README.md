@@ -2187,7 +2187,7 @@ the norms and composition estimates in the form F0/F2 use.
 - For k=1,p=3 the multiplication threshold is kp=3>2; k=1,p=2 gives 2 and does not satisfy the advertised embedding/algebra premise.
 - On the infinite cylinder, the constant section has infinite L² norm, while e^(−sqrt(1+s²)) is square-integrable; a finite-chart construction must not silently admit all constants on the ends.
 
-*Needs:* PH1, PH6.1; DifferentialGeometry Layer 0's bundle calculus.
+*Needs:* PseudoholomorphicCurveAnalysis Layer 1, PseudoholomorphicCurveAnalysis §6.1; DifferentialGeometry Layer 0's bundle calculus.
 
 ### 3.2 Interior estimates, planar operators and the similarity principle (F1.2)
 
@@ -2243,7 +2243,7 @@ These direct disc constructions use no closed-surface RR theorem.
 - In the full kernel a₀+a₁z+conj(a₁)z²+conj(a₀)z³, vanishing center and first jet force a₀=a₁=0 and hence h=0.
 - With ∂̄=(∂s+i∂t)/2, ∂̄conj z=1 and ∂̄z=0; omitting the factor 1/2 would give 2 for the first value.
 
-*Needs:* PH2.3–PH2.4, PH3, PH6.1, PH6.3, PH7.2's disc computation; Mathlib's Cauchy integral
+*Needs:* PseudoholomorphicCurveAnalysis §§2.3–2.4, PseudoholomorphicCurveAnalysis Layer 3, PseudoholomorphicCurveAnalysis §6.1, PseudoholomorphicCurveAnalysis §6.3, PseudoholomorphicCurveAnalysis §7.2's disc computation; Mathlib's Cauchy integral
 formula and one-variable complex analysis; the Hölder boundary problem and its Neumann-series
 perturbation are owned here.
 
@@ -2515,7 +2515,7 @@ the moduli-space dimension and orientation applications.
 - On the disc with constant real boundary, n=1, χ=1 and μ=0 give index 1, agreeing with the real constant kernel.
 - For the boundary line e^(3iθ/2)ℝ, μ=3 and the disc index is 4, agreeing with the four real coefficients in the F1.2 kernel; using twice the native Maslov index would give 7.
 
-*Needs:* PH6–PH7; F1.2's local estimates and similarity principle; F1.3–F1.4; CharacteristicClasses C2.3 and C3.2; AlgebraicTopology Stage 7.1 and Stage 8.7; F0.0's determinant gluing.
+*Needs:* PseudoholomorphicCurveAnalysis Layers 6–7; F1.2's local estimates and similarity principle; F1.3–F1.4; CharacteristicClasses C2.3 and C3.2; AlgebraicTopology Stage 7.1 and Stage 8.7; F0.0's determinant gluing.
 
 ### Examples
 
@@ -2745,7 +2745,7 @@ Construct Oh's boundary-injectivity for totally real boundary separately.
 - For u₀(z)=(z,0), u₁(ζ)=(ζ²,0), the coincidence factorization is φ(ζ)=ζ², whose derivative at 0 is 0; the second branch need not be immersed.
 - The constant zero map has an entire disc of zeros and critical points, so the nonconstant hypothesis excludes it from the isolated-zero statement.
 
-*Needs:* F1.2's vector similarity principle (PH3.5) and PH5.1's elliptic regularity; F1.1's Sobolev adapters; McDuff–Salamon Lemmas 2.4.1–2.4.3 (source, by locator).
+*Needs:* F1.2's vector similarity principle (PseudoholomorphicCurveAnalysis §3.5) and PseudoholomorphicCurveAnalysis §5.1's elliptic regularity; F1.1's Sobolev adapters; McDuff–Salamon Lemmas 2.4.1–2.4.3 (source, by locator).
 
 ### 4.3 Compactness (F2.3)
 
@@ -3017,7 +3017,7 @@ The constructions above have the following compatibility laws.
 - The parametrization t↦(t²−1, t(t²−1)) of the nodal cubic is simple (d=1) but not injective, since t=±1 both map to the origin; its noninjective set {±1} is finite and the two branches at the node are separate Γ-classes, so simplicity is weaker than injectivity.
 - A constant sphere has no simple factor and the theorem is not applied to it; a definition applying the factorization to it would need d=0, and a definition taking B to be Crit(u) alone would miss the noncritical partner of a critical point for z↦z²(z−1) composed with a line.
 
-*Needs:* F2.2a–c; F2.3's removal of singularities; F2.6a's genus-zero identification and `PSL(2,ℂ)` action; Tau Ceti `FiniteHolomorphicMap` and `degree`; FuchsianOrbifolds Layer 5; F0.0's determinant orientation; F1.1's reparametrization regularity; Wendl Proposition 4.3 (source).
+*Needs:* §4.2; F2.3's removal of singularities; F2.6a's genus-zero identification and `PSL(2,ℂ)` action; Tau Ceti `FiniteHolomorphicMap` and `degree`; FuchsianOrbifolds Layer 5; F0.0's determinant orientation; F1.1's reparametrization regularity; Wendl Proposition 4.3 (source).
 
 ### 4.6c Energy and compactness (F2.6c)
 
@@ -3306,7 +3306,7 @@ Its total area is a. Pass ε→0 and r′→r to obtain r≤R. Product-sphere
 compactifications require their full spherical-area subgroup calculation;
 large unrelated factor areas alone do not establish the same area gap.
 
-*Needs:* F2.1's relative compatible-structure extension; F1's line
+*Needs:* F2.1's relative compatible-structure extension; Layer 3's line
 Riemann–Roch; F2.6c–d's compactness and evaluation degree; F2.2's
 holomorphic monotonicity with local multiplicity.
 
@@ -3631,7 +3631,7 @@ Hamiltonian invariance carries those allowed-family witnesses.
 - A constant strip at a generator inside {ρ<R} has energy 0 and stays there; exactness alone would also hold for constants placed arbitrarily far out in the ambient end, so fixed asymptotics matter.
 - For a subharmonic radial function with boundary and asymptotic values at most R, an interior maximum R+1 contradicts the maximum principle; a formula with the opposite Laplacian sign would not give this conclusion.
 
-*Needs:* F1–F2's local estimates, removal and fixed-domain compactness (F2.3); the Liouville-domain geometry stated here; PDE Lane C.13's maximum principle; Abouzaid–Seidel Lemma 7.2 (source).
+*Needs:* Layers 3–4's local estimates, removal and fixed-domain compactness (F2.3); the Liouville-domain geometry stated here; PDE Lane C.13's maximum principle; Abouzaid–Seidel Lemma 7.2 (source).
 
 ### 5.2 Action, energy, the strip complex and invariance (F3)
 
@@ -3976,7 +3976,7 @@ its later link-hypercube or bordered pairing theorems.
 - For a balanced sphere class with b basepoints the Maslov index is 2b: at b=1 it is 2, at b=2 it is 4.
 - The twisted differential 1+t becomes 0 at t=1, so augmentation restores two generators; it cannot be applied to quotient homology as though it were exact.
 
-*Needs:* F4.A–C; CombinatorialHeegaardFloer Lane H; F1–F2's local estimates for the bigon/rectangle count; Ozsváth–Stipsicz–Szabó Theorems 10.2–10.4 (sources).
+*Needs:* F4.A–C; CombinatorialHeegaardFloer Lane H; Layers 3–4's local estimates for the bigon/rectangle count; Ozsváth–Stipsicz–Szabó Theorems 10.2–10.4 (sources).
 
 ### 6.5 Symmetric-product geometry and the Lagrangian realization (F4.1)
 
@@ -4468,7 +4468,7 @@ The constructions above have the following compatibility laws.
   limits. Level translations change the a-coordinate, not these V-points.
 
 *Needs:* F5.0's labelled-domain, stabilization and plumbing interfaces;
-F1's weighted-end estimates and zero-mode matching; F2's local energy,
+Layer 3's weighted-end estimates and zero-mode matching; Layer 4's local energy,
 monotonicity and removal results; F4.C's admissibility for the exclusions
 in the HF count; F5.1's corrected indices, degree and boundary conditions.
 The topology and stability use domain data before the regular-count
@@ -4894,7 +4894,7 @@ theorem and its proof](https://arxiv.org/html/2111.14962v4).
 - In 𝔽₂[[U]], (1+U)(1+U+U²+⋯)=1, whereas no polynomial is an inverse of 1+U in 𝔽₂[U].
 - For the two-term acyclic pair with differential 1 and h=−1, dh+hd=−id=ip−id for i=p=0; the opposite homotopy sign gives +id over ℤ.
 
-*Needs:* F4.5's flavors, triangles and surgery maps; F5's multi-diagram hypercubes; CombinatorialHeegaardFloer Lane L; Zemke (source).
+*Needs:* F4.5's flavors, triangles and surgery maps; Layer 7's multi-diagram hypercubes; CombinatorialHeegaardFloer Lane L; Zemke (source).
 
 ### 8.3 Grid homology equals knot Floer homology (R3)
 

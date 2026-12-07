@@ -2020,8 +2020,8 @@ G6.1; G3.3's curvature compatibility; SmoothBundlesConnections Layer 5's
 curvature, with Tau Ceti's `CovariantDerivative.curvatureOperator` for
 R^E; RiemannianGeometry R1's orthonormal geodesic frames (item 4) for the
 normal-frame calculation; the
-differential-operator contract P1.0 whose owner the supplier section
-names, with P1's Bochner connection; ComplexKahlerGeometry §5.7's
+differential-operator contract PseudodifferentialOperators §P1.0 whose owner the supplier section
+names, with PseudodifferentialOperators Layer 1's Bochner connection; ComplexKahlerGeometry §5.7's
 Laplace-type theory.
 
 **Checks.**
@@ -2243,7 +2243,7 @@ This symmetry is asserted for the untwisted spin operator. A general
 Hermitian twist W has no asserted quaternionic kernel or even complex index;
 a compatible quaternionic symmetry for a twist requires its own intertwining
 data. IndexTheory I7.5 consumes the numerical Â/signature comparison; it
-is not an input to this construction. *Needs:* SpinRepresentations L7's
+is not an input to this construction. *Needs:* SpinRepresentations Layer 7's
 real Clifford classification; Tau Ceti
 `Representation.IsQuaternionicStructure`; Mathlib `Quaternion.ofComplex`;
 G5.1; G6.0; G6.1's domains and chiral adjoints; ComplexKahlerGeometry

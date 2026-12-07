@@ -3567,7 +3567,7 @@ the test object; log étale if the solution is moreover unique. Fibre products a
 category (integralizing when needed). Its API: the lifting property; for strict `f`, log smooth iff smooth; and stable under fine base change (Kato, Definitions 3.1–3.3, pp. 200–201; Proposition 3.8, p. 203, for the strict
 case; (2.8), p. 199, for fine fibre products). *Needs:* CrystallineCohomology
 CR.5:log-algebra.2–.3, “Log fiber products” and “Log smooth morphisms”; `FineLogChart`;
-CR.5.1, “Logarithmic differentials”; Mathlib `Algebra.FormallySmooth`.
+CrystallineCohomology §CR.5.1, “Logarithmic differentials”; Mathlib `Algebra.FormallySmooth`.
 
 **Checks.**
 
@@ -3633,7 +3633,7 @@ Define `RegularSingular`: an integrable algebraic connection `(E, ∇)` (finite 
 smooth variety `U` of finite type over `ℂ` is regular singular if for every smooth curve `C` with a map
 `C → U`, the pulled-back connection has, at each point at infinity of the smooth completion of `C`, a
 lattice on which it has at most a logarithmic pole (Deligne 1970, II.4.1–4.6, printed pp. 85–91).
-*Needs:* CrystallineCohomology CR.1.3's ordinary connection carrier; `DivisorialLog`; CR.5.1, “Logarithmic differentials”;
+*Needs:* CrystallineCohomology CR.1.3's ordinary connection carrier; `DivisorialLog`; CrystallineCohomology §CR.5.1, “Logarithmic differentials”;
 C4.5 `affineCurveCompletionInterface` on affine curve charts.
 
 The internal order is the curve-condition definition, the analytic `CanonicalLogExtension`, then

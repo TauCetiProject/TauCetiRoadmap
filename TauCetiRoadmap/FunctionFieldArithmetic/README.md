@@ -1325,7 +1325,7 @@ Conversely, the rigidified bundle associated to `div f` with `f ≡ 1 mod m` is 
 so any such factorization kills that divisor. This proof uses no fundamental-group
 invariance for affine bundles.
 
-*Needs:* §4.6; §AL.3.10.4, *Ramified rank-one curve reciprocity* (the finite-field Abel map);
+*Needs:* §4.6; AutomorphicLFunctionsAndLocalFactors §AL.3.10.4, *Ramified rank-one curve reciprocity* (the finite-field Abel map);
 JacobianChallenge Layers A–C (coherent cohomology and base change);
 SchemeAndStackFoundations §§1.1 and 3.7 (descent and ordinary Abel maps); Tau Ceti
 `TauCeti.homDescentEquiv` (descent of morphisms along the Abel map and to `k`).
@@ -1371,7 +1371,7 @@ ray-class isomorphism. The inverse direction for the rigidification must not be 
 without also inverting its section. (Conrad, §2 and Theorem 3.2, pp. 1–4; Guignard,
 §4.7, pp. 1317–1318.)
 
-*Needs:* §AL.3.10.4, *Ramified rank-one curve reciprocity*; §4.6; AlgebraicCurves Layers 3–5
+*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.3.10.4, *Ramified rank-one curve reciprocity*; §4.6; AlgebraicCurves Layers 3–5
 (divisors and approximation).
 
 **Checks.**
@@ -1405,7 +1405,7 @@ character. Geometric Frobenius has the opposite translation. The rank-one local-
 convention in §AL.3.10.4 evaluates a character on inverse arithmetic Artin, so it inverts
 these deck eigenvalues. (Conrad, Theorem 3.2, p. 4.)
 
-*Needs:* §AL.3.10.4, *Ramified rank-one curve reciprocity*; ArithmeticGaloisDuality §R02.3.2;
+*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.3.10.4, *Ramified rank-one curve reciprocity*; ArithmeticGaloisDuality §R02.3.2;
 §§4.6–4.8; ReductiveGroupsPartII RG2.3.7 for the supplied Lang isogeny.
 
 **Checks.**

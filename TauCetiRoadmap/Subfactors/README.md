@@ -654,7 +654,7 @@ Prove the consequences used later.
 - At `δ = √2` (m = 4), `[4] = 0`, and the trace vanishes on `f_3` without becoming negative.
 
 *Needs:* 3.1 and the normal form, Markov uniqueness, quantum integers, Jones–Wenzl projections and trace radical of 3.2; Tau Ceti
-`lift`, `lift_e`, `hom_ext`; CStarAlgebras C5; VonNeumannAlgebras V4.Normality, Layer 6.
+`lift`, `lift_e`, `hom_ext`; CStarAlgebras Layer 5; VonNeumannAlgebras V4.Normality, Layer 6.
 
 ### 3.4 The Temperley–Lieb action in the Jones tower
 
@@ -1297,7 +1297,7 @@ reconstruction, not inputs to it.
 - For the Temperley–Lieb planar algebra the embedding lands in the loop algebra of `A_∞` with
   `μ(n) = [n+1]` at `δ ≥ 2`.
 
-*Needs:* 8.1; 2.4; 7.1; FreeProbability F3–F4.
+*Needs:* 8.1; 2.4; 7.1; FreeProbability Layers 3–4.
 
 ### 8.3 Burns's realisation of rigid planar algebras
 

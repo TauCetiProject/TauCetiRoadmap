@@ -534,7 +534,7 @@ One proof route is to consume FormalConnectionsOpers F4.3's restriction, generat
 - For GL₂ the quotient coordinates can be trace and determinant, and their zero fibre is the nilpotent cone. The centre gives a direct counterexample to using the Killing form as a nondegenerate reductive form.
 - Computed values for torus; sl₂; gl₂ invariant form: quotient t→t identity, zero fibre point; sl₂ quotient coordinate a²+bc; trace form on gl₂ nondegenerate while Killing form vanishes on scalar centre.
 
-*Needs:* ReductiveGroups Layers 8–9 and the Lie-isogeny-forms contract; NilpotentOrbits N1 and N5.0; FormalConnectionsOpers F4.3; ReductiveGroups Layer 2; ReductiveGroups Layer 7; §2.2; §3.2; SchemeAndStackFoundations §§0.4, 0.7–0.9, 0.17–0.21, 4.13.
+*Needs:* ReductiveGroups Layers 8–9 and the Lie-isogeny-forms contract; NilpotentOrbits Layer 1 and §5.0; FormalConnectionsOpers F4.3; ReductiveGroups Layer 2; ReductiveGroups Layer 7; §2.2; §3.2; SchemeAndStackFoundations §§0.4, 0.7–0.9, 0.17–0.21, 4.13.
 
 ### 6.2 The Springer resolution
 
@@ -558,7 +558,7 @@ The construction has the following API.
 - μ⁻¹(0)=F; for a nonzero regular nilpotent in SL₂ the fibre is a single reduced flag.
 - Computed values for torus; SL₂ zero; E₁₂: point→point; zero fibre P¹; regular nilpotent reduced fibre one flag, total space O(−2) dimension 2.
 
-*Needs:* NilpotentOrbits N1 and N7; FormalConnectionsOpers F4.3; §2.1; §6.1; ReductiveGroups Layer 7; §1.2.
+*Needs:* NilpotentOrbits Layer 1 and Layer 7; FormalConnectionsOpers F4.3; §2.1; §6.1; ReductiveGroups Layer 7; §1.2.
 
 ### 6.3 Cotangent and conormal identifications
 
@@ -573,7 +573,7 @@ One proof route is as follows. Compute T*_(gB)F=Ad(g)b⊥=Ad(g)u. The natural mo
 - For a positive-rank torus T*F is a point while g̃=t has positive dimension. For SL₂ the signed pair (−ψ,ψ) has moment sum zero; the unsigned pair need not.
 - Computed values for SL₂; two cotangent factors; torus: dim T*F=2; product 4 and moment −ψ+ψ=0 versus 2ψ; torus cotangent point versus g̃×g̃ dimension 2r.
 
-*Needs:* NilpotentOrbits N7; §6.2; §6.1; §1.3; ReductiveGroups Layer 2 and the Lie-isogeny-forms contract.
+*Needs:* NilpotentOrbits Layer 7; §6.2; §6.1; §1.3; ReductiveGroups Layer 2 and the Lie-isogeny-forms contract.
 
 ### 6.4 The reduced Steinberg variety
 
@@ -1180,7 +1180,7 @@ The construction has the following API.
 - For the A₃ example w=s₂s₁s₃s₂ and y=s₂, P_(y,w)(q)=1+q has values 1 at q=0, 2 at q=1 and 3 at q=2. Only q=1 is the composition multiplicity used in this theorem; replacing the polynomial by its constant term loses that multiplicity (BR12 Remark 2.14.3, p. 575, BR12 line 1756). In the stalk theorem the same polynomial says that the intersection complex of X_w has one-dimensional stalk cohomology in two degrees two apart along the cell of s₂, whereas the shifted constant sheaf has it in one degree; X_w is singular there.
 - For SL₂ the de Rham functor sends O_F to C_(P¹)[1], the delta module at the B-fixed point to the skyscraper C in degree 0, and the localised M_s, the !-extension of O from the big cell A¹, to j_!C_(A¹)[1], whose stalk at the fixed point is 0. With IC(X_s)=C_(P¹)[1] and IC(X_e) the skyscraper, the stalk Euler characteristics at the fixed point give m_(s,e)·1+m_(s,s)·(−1)=0 and m_(s,s)=1, so m_(s,e)=1=P_(e,s)(1). Normalizing DR without the shift [N] would put O_F in degree 0 and give the wrong signs.
 
-*Needs:* §11.1; §11.2; §10.3; §10.4; §9.2; §9.5; §9.6; §9.7; §9.9; ReductiveGroups Layer 7; TypeAHeckeAlgebras H1; ComplexComparisonPartII §C-1.1 and C5.6; EtaleDualityAndPerverseSheaves §§3.5 and 5.3; the Hecke/KL, de Rham and stalk constructions of this subsection.
+*Needs:* §11.1; §11.2; §10.3; §10.4; §9.2; §9.5; §9.6; §9.7; §9.9; ReductiveGroups Layer 7; TypeAHeckeAlgebras Layer 1; ComplexComparisonPartII §C-1.1 and C5.6; EtaleDualityAndPerverseSheaves §§3.5 and 5.3; the Hecke/KL, de Rham and stalk constructions of this subsection.
 
 
 ### 11.4 The three integral cycle bases

@@ -857,7 +857,7 @@ A proof can proceed as follows. Identify the normal bundle of X(ℝ)⊂X(ℂ) wi
 - The Klein bottle has nonzero w₁ but deg w₁²=0=χ mod 2. In the connected-sum-of-two-projective-planes basis, the pairing is diag(1,1) and w₁=(1,1), whose square is 1+1=0. For RP² the corresponding matrix is (1), giving square 1; for the torus it is the alternating matrix [[0,1],[1,0]], with characteristic element 0.
 - A closed disk has w₁=0 and χ=1; it has boundary and is excluded from the surface evaluation theorem.
 
-*Needs:* TauCetiRoadmap.CharacteristicClasses §§C2.3 and C3.2; TauCetiRoadmap.TangentialBordism §B4 item 3; §9.2; TauCetiRoadmap.MotivesAndAlgebraicCycles §7.6b (gap:steenrod-conjugated-real-pushforward); TauCetiRoadmap.AlgebraicTopology Stage 6; TauCetiRoadmap.AlgebraicTopology Stage 7; TauCetiRoadmap.GeometricTopology Layer 1.
+*Needs:* TauCetiRoadmap.CharacteristicClasses §§C2.3 and C3.2; TauCetiRoadmap.TangentialBordism §4.3; §9.2; TauCetiRoadmap.MotivesAndAlgebraicCycles §7.6b (gap:steenrod-conjugated-real-pushforward); TauCetiRoadmap.AlgebraicTopology Stage 6; TauCetiRoadmap.AlgebraicTopology Stage 7; TauCetiRoadmap.GeometricTopology Layer 1.
 
 ### 12.2 Transverse mod-two surface loops
 
@@ -924,7 +924,7 @@ A proof can proceed as follows. Rational averaging identifies equivariant rank w
 - This determines rank only; it does not assert that integral H_G³ is torsion free.
 - The alternating even traces are 1−1+1−1=0. Fixed-point-free Lefschetz gives −Tr(σ∣H³)=0. With a+b=60 and a−b=0, the invariant and anti-invariant dimensions both equal 30. This calculation gives no information about integral 2-torsion. Over ℝ, x₀⁴+⋯+x₄⁴=0 is a smooth real-empty quartic, so this also witnesses the ordinary closed-manifold specialization; the same equation is real-empty over every real closed field.
 
-*Needs:* TauCetiRoadmap.MotivesAndAlgebraicCycles §7.6a; TauCetiRoadmap.AlgebraicTopology Stage 7; §7.2; TauCetiRoadmap.EtaleDualityAndPerverseSheaves §4.7; the semialgebraic fixed-point trace contract of MotivesAndAlgebraicCycles §7.6b; TauCetiRoadmap.MorseNovikov N6 for the ℝ specialization.
+*Needs:* TauCetiRoadmap.MotivesAndAlgebraicCycles §7.6a; TauCetiRoadmap.AlgebraicTopology Stage 7; §7.2; TauCetiRoadmap.EtaleDualityAndPerverseSheaves §4.7; the semialgebraic fixed-point trace contract of MotivesAndAlgebraicCycles §7.6b; TauCetiRoadmap.MorseNovikov Layer 6 for the ℝ specialization.
 
 ### Examples
 

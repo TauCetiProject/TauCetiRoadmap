@@ -55,7 +55,7 @@ Let `P` be a normalized PVM on a measurable space `X`, on the carrier `TauCeti.P
 
 Define the unbounded integral using the SAST PVM and diagonal scalar measures; prove its exact domain, linearity, action on spectral cutoffs, and norm-square identity (Teschl (2009), §3.1: the domain (3.25), the cutoffs (3.26) and the graph limit (3.27), p.91, and Theorem 3.2, p.92). Teschl states the construction for PVMs on `ℝ` in a separable space (his standing assumption, §1.2, p.42); it uses no property of the measurable space and no separability, and is carried out here for every `X` and every H. For x in the domain and every y, prove that f is integrable for the variation of the polarized measure `μ_(y,x)=P.polarizedComplexMeasure y x`, with `∫|f| d|μ_(y,x)|≤‖y‖(∫|f|² dμˣ)^(1/2)` from `|μ_(y,x)|(B)≤‖P(B)y‖‖P(B)x‖`, and that `⟪y,f[P]x⟫=∫ f dμ_(y,x)`; with the domain this characterizes `f[P]`. The headline `existsUnique_spectralIntegral` states existence and uniqueness of the partial operator with this domain and these matrix elements, together with density, closedness, the norm-square identity and the adjoint clause of §1.2.
 
-*Needs:* Mathlib Lp and scalar integration; Tau Ceti's `TauCeti.ProjValMeasure` API (SelfAdjointSpectralTheory SA-B14, SA-B21, SA-B40, SA-B44–B45 and SA-B49–B53); HilbertModules H6 graph closure.
+*Needs:* Mathlib Lp and scalar integration; Tau Ceti's `TauCeti.ProjValMeasure` API (SelfAdjointSpectralTheory SA-B14, SA-B21, SA-B40, SA-B44–B45 and SA-B49–B53); HilbertModules Layer 6 graph closure.
 
 **API.**
 
@@ -73,7 +73,7 @@ Define the unbounded integral using the SAST PVM and diagonal scalar measures; p
 
 Prove `f[P]* = conjugate(f)[P]` with equality of domains, and prove `f[P]` is normal (Teschl (2009), Theorem 3.2, (3.29), p.92); `existsUnique_spectralIntegral` states the adjoint clause (the adjoint has the same domain and the matrix elements of `conj f`). For `f` real P-almost everywhere, prove self-adjointness. Conversely, every self-adjoint partial operator A equals `id[P_A]`, with equality of domains and actions (Teschl Theorem 3.7, p.96). This is not proved again here: VonNeumannAlgebras V10.ClosedOperators proves `⟪ξ,Aη⟫=∫t dμ^A_(ξ,η)(t)` on the domain `{η : ∫t² dμ^A_η<∞}` for its own spectral measure of A, and SelfAdjointSpectralTheory SA-E44 identifies that measure with `P_A`, because it satisfies the resolvent formula SA-E05: the bounded integral of `(z−s)⁻¹` maps into the domain and inverts `zI−A`, using `μ_(y,g[P]x)=g·μ_(y,x)` for bounded g (Teschl (2009), (3.23), p.91). With that identification the domain and the matrix elements of A are those that characterize `id[P_A]` in §1.1. Prove only this transport.
 
-*Needs:* §1.1; SelfAdjointSpectralTheory SA-E01, SA-E05 and SA-E44; VonNeumannAlgebras V10.ClosedOperators spectral representation; HilbertModules H6 adjoint pairing.
+*Needs:* §1.1; SelfAdjointSpectralTheory SA-E01, SA-E05 and SA-E44; VonNeumannAlgebras V10.ClosedOperators spectral representation; HilbertModules Layer 6 adjoint pairing.
 
 ### 1.2a Affiliated-calculus comparison (UO-A02a)
 
@@ -87,7 +87,7 @@ For Borel `f,g`, prove `(f+g)[P]` extends the sum on `dom f[P] ∩ dom g[P]`, an
   `dom(f[P]g[P]) = dom g[P] ∩ dom((fg)[P])`
   with `f[P]g[P]=(fg)[P]` on that domain is planned by VonNeumannAlgebras V10.Affiliation as the spectral multiplier product rule of its affiliated calculus (every self-adjoint operator is affiliated with `B(H)`); transport it to SAST's `P_A` through UO-A02a (§1.2a) rather than proving it again (Teschl Lemma 3.5, (3.39), p.94, is the same law). Own here the scalar-multiple, conjugation, positivity, inverse-symbol and iterated-product corollaries, each with explicit domain equalities.
 
-*Needs:* §1.1–§1.2 and §1.2a; VonNeumannAlgebras V10.Affiliation product rule; HilbertModules H6 natural sum/composition domains.
+*Needs:* §1.1–§1.2 and §1.2a; VonNeumannAlgebras V10.Affiliation product rule; HilbertModules Layer 6 natural sum/composition domains.
 
 ### 1.4 Pushforward and recovery (UO-A04)
 
@@ -117,7 +117,7 @@ Following Teschl (2009), §3.1, equation (3.14) and the inverse construction on 
 
 Prove `supp P_A=σ(A)` in the spectral-support sense (Teschl (2009), Theorem 3.8 and Corollary 3.9, p.97); consume SAST SA-E08 for `P_A(B)=0` on Borel resolvent regions. Give the natural spectral truncations as a graph core of `A`; prove `⋃ₙ ran P_A({|f|≤n})` is a graph core for `f(A)` on its domain, using the finite second spectral moment that defines that domain.
 
-*Needs:* §1.1–§1.3; SelfAdjointSpectralTheory SA-E08; HilbertModules H6 graph cores.
+*Needs:* §1.1–§1.3; SelfAdjointSpectralTheory SA-E08; HilbertModules Layer 6 graph cores.
 
 ### 1.7 Multiplier model (UO-A07)
 
@@ -174,7 +174,7 @@ The positive and signed density adapters are interfaces to Mathlib's measure the
 
 **Acceptance examples.** Exact norm of `A P_A([−α,α])` as the essential supremum of `|λ|` on that spectral window (zero when the projection is zero); self-adjoint operators agreeing on a dense subspace versus the uniqueness of a self-adjoint operator vanishing on a dense subspace; Borel reindexing of point and continuous spectrum; continuous spectral-family transport under a continuous function; and spectral projections of a diagonal multiplication operator.
 
-*Needs:* §1.1–§1.3 and §1.7; HilbertModules H6 continuous calculus.
+*Needs:* §1.1–§1.3 and §1.7; HilbertModules Layer 6 continuous calculus.
 
 ### Examples
 
@@ -198,7 +198,7 @@ Prove they are self-adjoint and strongly commute through the two marginal PVMs, 
 
 Develop closedness, scalar multiplication, adjoints, resolvents, restrictions to reducing subspaces (Tau Ceti's `LinearPMap.IsReducing`, with self-adjoint reduced parts by `LinearPMap.IsReducing.isSelfAdjoint_restrict`), kernels, eigenspaces, and the polar decomposition of a closed normal operator, specializing VNA V10's general polar decomposition. Identify V10's `|T|=(T*T)^(1/2)` with the UO-A01 spectral square root by uniqueness of positive square roots and equality of their actual domains; then prove the normal-operator domain equalities. Prove the closed symmetric normal criterion: a closed symmetric operator is normal exactly when it is self-adjoint (normality as in Teschl (2009), p.91, after (3.27); the polar decomposition of a closed operator as in Teschl Problem 3.11, p.99).
 
-*Needs:* HilbertModules H6 closed adjoints; VonNeumannAlgebras Layer 10 polar decomposition; §1.1–§1.3 for the square-root comparison.
+*Needs:* HilbertModules Layer 6 closed adjoints; VonNeumannAlgebras Layer 10 polar decomposition; §1.1–§1.3 for the square-root comparison.
 
 **API.**
 
@@ -241,7 +241,7 @@ WOT and SOT coincide as relative topologies on the unitary group when the limit 
 
 For the B03 operator example, prove the regular quotient is a Hausdorff, second-countable smooth surface with the displayed translation atlas and descended flat Riemannian metric. Supply its `RiemannianBundle` and `IsContinuousRiemannianBundle` instances, the Borel measurable-space structure with `BorelSpace M`, and `LindelofSpace` from second countability, together with the smooth-manifold instance required by native `TauCeti.riemannianVolume`. Prove the translation-chart orientation and area form `dx∧dy` descend, with its positive measure agreeing with the descended flat Riemannian volume. Translation charts have Gram determinant one, so use the native chart-volume characterization `eq_riemannianVolume_iff` to identify that measure with Lebesgue measure transported from `int M₁`, after removing the finitely many glued boundary arcs and punctures, which are null. Keep completion and genus in the separate UO-B03a acceptance target below. On `H=L²(M,dx dy)` put `D=C_c^∞(M)` and use the chart fields `X₀=∂ₓ`, `Y₀=∂ᵧ`. Prove D dense and invariant, integration-by-parts skew-symmetry and `X₀Y₀=Y₀X₀` there. Own Nelson Lemma 10.1's flow criterion: for a smooth divergence-free field, if the **closures** `E_t,E_(-t)` of the sets where the respective partial flows are undefined are null for some `t>0`, then its restriction to `C_c^∞` is essentially skew-adjoint. Prove this from the measure-preserving partial flows and their contraction extensions. For each `(a,b)`, show those exceptional closures for `aX₀+bY₀` are finite unions of straight segments leading to the removed vertices, in both time directions for each finite t; include vertical directions and the zero field. Thus every real linear combination is essentially skew-adjoint on D. Put `X=cl(X₀)`, `Y=cl(Y₀)`, `A=−iX`, `B=−iY`; prove these are self-adjoint and D is a graph core for each. Their Stone groups are `e^(itA)=e^(tX)` and `e^(isB)=e^(sY)`. Fix the pullback convention `e^(tX)u=u∘φ_t^x`, so supports move by `φ_(-t)^x`, and likewise for Y. Under the pullback convention fixed here, the positive-exponential products `e^Xe^Yu` and `e^Ye^Xu` each have support in `(2,3)×(2,3)`; `(3,3)` is the regular corner of that target square. The distinct-support witness uses inverse flows: for a nonzero smooth u compactly supported in `(0,1)²`, calculate that `e^(-X)e^(-Y)u` is supported in `(0,1)×(1,2)`, while `e^(-Y)e^(-X)u` is supported in `(1,2)×(0,1)`. The nonzero images have disjoint supports, so these groups and hence their spectral PVMs do not commute. This supplies the common invariant graph-core counterexample with essential self-adjointness proved from the flow criterion.
 
-*Needs:* SelfAdjointSpectralTheory SA-D17 and SA-D20; SA-E01 for `P_A` (form (i), and the bounded functions `f[P_A]` of the route); SA-E05 and SA-E08 for the resolvent as a bounded spectral integral; SA-E26 and SA-E43; Tau Ceti's unitary C₀-groups and Stone's theorem `IsSelfAdjoint.existsUnique_isUnitary_complexGenerator_eq_I_smul`; Mathlib's Fuglede theorem `IsStarNormal.commute_star_right`; for Teschl's Lemmas 4.4–4.5, Mathlib's Stone–Weierstrass theorem `ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints` and compactly supported approximation `MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le` against the regular measure `μ_A^x+μ_A^(Cx)` (`MeasureTheory.Measure.Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure`), with Tau Ceti's `TauCeti.ProjValMeasure.norm_sq_integral_apply`, or, for the Borel-set route, Mathlib's π–λ theorem `MeasurableSpace.induction_on_inter` with `Real.borel_eq_generateFrom_Ioo_rat` and `Real.isPiSystem_Ioo_rat` and Tau Ceti's `TauCeti.ProjValMeasure.tendsto_integral_apply_filter_of_dominated_convergence`, `TauCeti.ProjValMeasure.proj_compl`, `TauCeti.ProjValMeasure.hasSum_proj_of_pairwise_disjoint`, `TauCeti.BoundedBorelFunction.denseRange_ofSimpleFunc` and `TauCeti.ProjValMeasure.continuous_integral`; §1.1–§1.2; for the counterexamples and comparisons, Mathlib's closed graph theorem `LinearMap.continuous_of_isClosed_graph`, `banach_steinhaus`, `RiemannianBundle` and `IsContinuousRiemannianBundle`, Tau Ceti's `TauCeti.riemannianVolume` with `eq_riemannianVolume_iff`, PDE integration by parts for the flow example, and the translation-surface construction in this section.
+*Needs:* SelfAdjointSpectralTheory SA-D17 and SA-D20; SelfAdjointSpectralTheory §E.1 for `P_A` (form (i), and the bounded functions `f[P_A]` of the route); SelfAdjointSpectralTheory §E.1 and SelfAdjointSpectralTheory §E.2 for the resolvent as a bounded spectral integral; SelfAdjointSpectralTheory §E.5 and SelfAdjointSpectralTheory §E.5; Tau Ceti's unitary C₀-groups and Stone's theorem `IsSelfAdjoint.existsUnique_isUnitary_complexGenerator_eq_I_smul`; Mathlib's Fuglede theorem `IsStarNormal.commute_star_right`; for Teschl's Lemmas 4.4–4.5, Mathlib's Stone–Weierstrass theorem `ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints` and compactly supported approximation `MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le` against the regular measure `μ_A^x+μ_A^(Cx)` (`MeasureTheory.Measure.Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure`), with Tau Ceti's `TauCeti.ProjValMeasure.norm_sq_integral_apply`, or, for the Borel-set route, Mathlib's π–λ theorem `MeasurableSpace.induction_on_inter` with `Real.borel_eq_generateFrom_Ioo_rat` and `Real.isPiSystem_Ioo_rat` and Tau Ceti's `TauCeti.ProjValMeasure.tendsto_integral_apply_filter_of_dominated_convergence`, `TauCeti.ProjValMeasure.proj_compl`, `TauCeti.ProjValMeasure.hasSum_proj_of_pairwise_disjoint`, `TauCeti.BoundedBorelFunction.denseRange_ofSimpleFunc` and `TauCeti.ProjValMeasure.continuous_integral`; §1.1–§1.2; for the counterexamples and comparisons, Mathlib's closed graph theorem `LinearMap.continuous_of_isClosed_graph`, `banach_steinhaus`, `RiemannianBundle` and `IsContinuousRiemannianBundle`, Tau Ceti's `TauCeti.riemannianVolume` with `eq_riemannianVolume_iff`, PDE integration by parts for the flow example, and the translation-surface construction in this section.
 
 **API.**
 
@@ -347,7 +347,7 @@ Approximate eigenvectors do not characterize point spectrum: multiplication by x
 
 Define essential spectrum both as spectrum after deleting isolated eigenvalues of finite multiplicity and as failure of Fredholmness of `A−λ` with its closed domain/range data. Prove equivalence for self-adjoint `A`, stability under unitary equivalence, and the spectral-projection characterization using finite rank on compact intervals away from the essential spectrum. The first definition and the spectral-projection form are Teschl's (Teschl (2009), p.145: the discrete and essential spectrum and their spectral-projection descriptions (6.27)–(6.28)), with the Weyl criterion (Lemma 6.17, p.145) and invariance under compact and resolvent-compact perturbations (Lemma 6.18 and Theorem 6.19, p.146). The Fredholm characterization is proved here from (6.28) and Lemma 6.17. If `P_A((λ−ε,λ+ε))` has finite rank, `A−λ` is boundedly invertible on the complementary spectral subspace, so its kernel is finite-dimensional and its range is closed of finite codimension. Conversely, if `A−λ` is Fredholm it is bounded below on the orthogonal complement of its finite-dimensional kernel, which an orthonormal singular Weyl sequence contradicts. For nonreal λ both conditions hold, since `A−λ` is invertible. The definitions `discreteSpectrum` and `essentialSpectrum` apply to every complex partial operator A: `discreteSpectrum A` is the set of isolated points of `LinearPMap.spectrum A` that are eigenvalues with finite-dimensional eigenspace `ker(λI−A)`, the kernel of Tau Ceti's shift `LinearPMap.smulSub λ A`, and `essentialSpectrum A` is the complement of `discreteSpectrum A` in the spectrum. The headline `notMem_essentialSpectrum_iff` states the Fredholm characterization for self-adjoint A on a complete space: λ lies outside `essentialSpectrum A` exactly when the shift `LinearPMap.smulSub λ A : dom A→H`, `x↦λx−Ax`, has finite-dimensional kernel and closed range of finite codimension. For a bounded self-adjoint T, regarded as a total partial operator, prove that `essentialSpectrum` of T is OperatorKTheory §8.4's Fredholm essential spectrum of T on `H →L[ℂ] H`, a different declaration on the bounded carrier: by the headline both are the set of λ for which `T−λ` is not Fredholm.
 
-*Needs:* §3.1; HilbertModules H6 closed range; finite-dimensional projection/range theory; OperatorKTheory §8.4 for the bounded comparison.
+*Needs:* §3.1; HilbertModules Layer 6 closed range; finite-dimensional projection/range theory; OperatorKTheory §8.4 for the bounded comparison.
 
 **API.**
 
@@ -416,7 +416,7 @@ Consume H6's Hilbert-space API for `dom S* = dom S ⊕ N₊ ⊕ N₋`, the bound
 
 For closed densely defined symmetric S, prove `dim_H ker(S*−z)` is constant on each open half-plane and invariant under the resolvent/Cayley identifications; `dim_H` is BanachSpaceTheory B5's Hilbert dimension, the cardinality of a Hilbert basis, which B5 proves independent of the basis. Define n₊,n₋ as the Hilbert dimensions of `N₊=ker(S*−i)` and `N₋=ker(S*+i)`. Import HilbertModules H6’s existence criterion for closed densely defined symmetric S: a self-adjoint extension exists iff its deficiency Hilbert spaces N₊,N₋ are unitarily isomorphic (Teschl (2009), Theorem 2.26, p.82, and Lemma 2.27, p.83; the surjectivity criterion below is Lemma 2.3, p.63). B5's unitary classification turns this into the cardinal criterion: a self-adjoint extension exists iff n₊=n₋, including infinite cardinals; the unitary criterion itself is an H6 input and the classification a B5 input. Use `finrank` only in the finite-dimensional case. Use SAST SA-A21, Tau Ceti's `LinearPMap.isSelfAdjoint_of_surjective_addSub`, for the sufficient criterion that a symmetric operator with both `S+i` and `S−i` surjective is self-adjoint, with no separate density hypothesis; use SA-D17, Tau Ceti's `IsSelfAdjoint.mem_resolventSet_of_im_ne_zero`, for the converse resolvent/surjectivity statement for self-adjoint S. State the closed symmetric hypotheses and prove the resulting equivalence.
 
-*Needs:* BanachSpaceTheory B5 Hilbert dimension and unitary classification; PolarDecomposition PD-B29 and PD-B32; HilbertModules H6 unitary extension criterion; SelfAdjointSpectralTheory SA-A21 and SA-D17 (Tau Ceti's `LinearPMap.isSelfAdjoint_of_surjective_addSub` and `IsSelfAdjoint.mem_resolventSet_of_im_ne_zero`).
+*Needs:* BanachSpaceTheory B5 Hilbert dimension and unitary classification; PolarDecomposition PD-B29 and PD-B32; HilbertModules Layer 6 unitary extension criterion; SelfAdjointSpectralTheory SA-A21 and SA-D17 (Tau Ceti's `LinearPMap.isSelfAdjoint_of_surjective_addSub` and `IsSelfAdjoint.mem_resolventSet_of_im_ne_zero`).
 
 **API.**
 
@@ -442,7 +442,7 @@ For a closed symmetric S, prove the spectrum is either all of `ℂ`, the closed 
 
 In the four spectrum-set alternatives the nonreal spectrum of a closed symmetric operator is residual spectrum. A nonreal shift of a closed symmetric operator is injective with closed range; if it is spectral its range is proper and therefore not dense, so it belongs to residual spectrum under Layer 3's disjoint convention. For the Hilbert-dimension comparison in the deficiency proof, use the bounded restriction `P_N|M:M→N` between closed Hilbert subspaces with M∩N⊥={0}. Its polar factor is isometric on all M because its initial space is (ker T)⊥=M, with final space closure(range T)⊆N. This supplies the Hilbert-cardinal inequality; a bare algebraic injection is not substituted for this argument. Use [Polar Decomposition PD-B23–34's complete-space bounded rectangular stage](../PolarDecomposition/README.md), specifically PD-B29's initial-space identity and PD-B32's final-space identity, together with BanachSpaceTheory B5's basis independence of Hilbert dimension: the isometry carries a Hilbert basis of M to an orthonormal family in N, which extends to a Hilbert basis of N.
 
-*Needs:* §4.1; SelfAdjointSpectralTheory resolvent theory; HilbertModules H6 closed symmetric range estimates.
+*Needs:* §4.1; SelfAdjointSpectralTheory resolvent theory; HilbertModules Layer 6 closed symmetric range estimates.
 
 ### 4.3 Extensions by partial isometries (UO-D02)
 
@@ -455,13 +455,13 @@ For the graph-domain decomposition consume H6's existing scalar graph-domain dec
 
 In the closedness proof for the deficiency spaces, ψ_n+iA*ψ→0 and ψ_n→ψ imply `ψ+iA*ψ=0`, hence A*ψ=iψ and iA*ψ=−ψ. For the decomposition, a vector ξ graph-orthogonal to D(A) satisfies−A*ξ∈D(A*) and−(A*)²ξ=ξ, so ξ∈D((A*)²). The required factorization is `((A*)²+I)ξ=(A*+i)(A*−i)ξ=0`, with the square `(A*)²`, not the double adjoint `A**`. Set η=(A*−i)ξ. It lies in K_minus=ker(A*+i). For ψ∈K_minus the scalar identity gives `⟨ψ,η⟩=−i⟨ψ,ξ⟩_graph=0`. Taking ψ=η proves η=0; then ξ∈K_plus and its graph orthogonality to K_plus kills ξ. Membership in K_plus and orthogonality to the different K_minus would not be that zero criterion. This proof confirms the already-owned decomposition; it is not a new extension theory. On each deficiency summand the graph inner product is twice the ambient inner product. In the extension-domain bijection, the mixed boundary terms vanish by adjoint identities with a D(A) component, not merely by graph orthogonality. A bounded partial-isometry formulation on all K_plus means the map is zero off its closed initial space; equivalently use UO-D02's isometry from that closed initial subspace into K_minus. Keep initial and final spaces distinct.
 
-*Needs:* HilbertModules H6 deficiency decomposition and Cayley correspondence; §4.1.
+*Needs:* HilbertModules Layer 6 deficiency decomposition and Cayley correspondence; §4.1.
 
 ### 4.4 Conjugations (UO-D03)
 
 If a conjugation J preserves `dom S` and commutes with S, prove the deficiency spaces are antiunitarily identified and n₊=n₋ (Teschl (2009), Theorem 2.28, p.83); transport the extension parameter and characterize the J-invariant self-adjoint extensions. Use the boundary form rather than informal endpoint intuition.
 
-*Needs:* HilbertModules H6 adjoint/domain transport; §4.1 and §4.3.
+*Needs:* HilbertModules Layer 6 adjoint/domain transport; §4.1 and §4.3.
 
 **API.**
 
@@ -493,7 +493,7 @@ For the+i interval derivative set `C=√(2/(e²−1))`, `φ₊=Ceˣ`, `φ₋=eCe
 
 Make the notion of a boundary value precise using D04's existing Hilbert quotient `B_A=D(A*)/D(A)` with the quotient of the Hilbert graph norm. Prove pullback identifies continuous complex-linear functionals on B_A isometrically with graph-continuous boundary values vanishing on D(A). Equip their space with its dual Hilbert structure; the Riesz representing-vector map is conjugate-linear under the declared convention. Its Hilbert-basis dimension is `dim_H N₊+dim_H N₋`; use finrank only when both defects are finite. A finite plus defect alone does not make the other finite. Every closed extension quotient is the common kernel of its continuous annihilator. In the finite balanced(n,n) case prove self-adjoint extension quotients are exactly common kernels of n independent quotient-dual functionals whose WHOLE common kernel is boundary-isotropic. Such a kernel has dimension n and is boundary-self-orthogonal. Constraint lists related by invertible row recombination define the same extension. A single nonzero functional kernel has dimension2n−1 and cannot be isotropic for n>1. In the interval example kerβ₀ alone is nonsymmetric, but kerβ₀∩kerβ₁=H¹_0 is symmetric. In the n=1 example a single unit-phase trace constraint defines a self-adjoint extension. These are explicit dual/presentation adapters to D04 and PDE traces, not a second boundary carrier.
 
-*Needs:* HilbertModules H6 boundary form; §4.3–§4.4; PDE Sobolev traces and Green formula; LieGroups Layers 2 and 5 for finite matrix parameters.
+*Needs:* HilbertModules Layer 6 boundary form; §4.3–§4.4; PDE Sobolev traces and Green formula; LieGroups Layers 2 and 5 for finite matrix parameters.
 
 **API.**
 
@@ -511,7 +511,7 @@ Make the notion of a boundary value precise using D04's existing Hilbert quotien
 
 For `S=−i d/dx` on `L²(0,∞)` with domain `H₀¹(0,∞)`, prove the deficiency indices are `(1,0)`, no self-adjoint extension exists, and the spectrum is the closed lower half-plane (Teschl (2009), Problem 2.27, p.84, in the `+i` sign). For the same expression on `L²(0,1)` with minimal domain `H₀¹(0,1)`, consume HilbertModules H7's deficiency indices `(1,1)` and its parametrization of the self-adjoint extensions `D_λ`, `λ∈𝕋`, by `α₊=λα₋`; do not prove them again. Prove here that, for the positive normalized deficiency vectors `φ₊=Ce·e^{−x}` spanning `ker(S*−i)` and `φ₋=Ce^{x}` spanning `ker(S*+i)`, `C=√(2/(e²−1))`, the domain of `D_λ` is `{u∈H¹(0,1) : u(1)=e^{iθ}u(0)}` with `e^{iθ}=(λ+e)/(1+eλ)`: the vector `λφ₊+φ₋` has `u(0)=C(1+eλ)≠0` and `u(1)=C(λ+e)`, and both domains contain `H₀¹(0,1)` with codimension one in `H¹(0,1)`. The map `λ↦(λ+e)/(1+eλ)` is a bijection of the unit circle. Prove that the spectrum of the realization with `u(1)=e^{iθ}u(0)` is `{θ+2πk:k∈ℤ}`, the eigenfunctions being `e^{i(θ+2πk)x}`. At `λ=1` the condition is periodic, `θ=0`, and the spectrum `2πℤ` is `−i` times V10's spectrum `2πiℤ` for `Tf=f′` with periodic domain; at `λ=−1` it is antiperiodic, with spectrum `π+2πℤ`. Compute the minimal/maximal adjoints and the resolvents on their actual domains; consume V10’s interval derivative calculations after multiplying the expression by `−i`. These generic examples exercise the H6 classification through H7's interval example; the split-line derivative and the endpoint-zero interval derivative of the Worked examples are further acceptance cases, with their domains stated exactly.
 
-*Needs:* §4.1, §4.3 and §4.5; HilbertModules H7 interval example (indices and `D_λ`); VonNeumannAlgebras Layer 10 interval derivatives; PDE H¹ traces and weak ODEs.
+*Needs:* §4.1, §4.3 and §4.5; HilbertModules Layer 7 interval example (indices and `D_λ`); VonNeumannAlgebras Layer 10 interval derivatives; PDE H¹ traces and weak ODEs.
 
 ### 4.7 Closed forms and the Friedrichs extension (UO-D06)
 
@@ -744,13 +744,13 @@ The transpose integral is `∫conj(K(y,x))φ(y)dy`, not `∫K(y,x)φ(y)dy`; Herm
 
 Give the exact norm as `‖A_K‖=sup_{‖f‖₂≤1}(∫|∫K(x,y)f(y)dy|²dx)^(1/2)`, and distinguish it from the generally nonsharp HS/Schur upper bounds. Supply a concrete exact-norm realization: for u,v∈L²(ℝ), `K(x,y)=u(x)conj(v(y))` represents native `InnerProductSpace.rankOne ℂ u v`, so `‖A_K‖=‖u‖₂‖v‖₂`, including zero vectors. For v=u prove positivity and norm ‖u‖₂². For two orthonormal u₁,u₂, the sum of their positive rank-one kernels gives an orthogonal projection with operator norm1 and HS-kernel norm√2, explicitly showing why the bound is not an exact norm formula. This realizes native positivity/rank-one APIs in the existing kernel carrier; it does not assert an arbitrary measurable-kernel adjoint or build a second integral-operator library.
 
-*Needs:* HilbertModules H6 and SelfAdjointSpectralTheory SA-C39 graph cores; §4.1 for deficiency-zero tests; Mathlib Tonelli, Fubini and Lp for kernel examples.
+*Needs:* HilbertModules Layer 6 and SelfAdjointSpectralTheory SA-C39 graph cores; §4.1 for deficiency-zero tests; Mathlib Tonelli, Fubini and Lp for kernel examples.
 
 ### 5.2 Analytic-vector calculus (UO-E02)
 
 Prove closure of analytic vectors under linear combinations on a common invariant subspace, eigenvectors are analytic, and analytic vectors are C-infinity (analytic vectors as in Flato–Simon–Snellman–Sternheimer (1972), introduction, p.424). Establish exponential power-series identities and invariance of the analytic domain on its convergence interval.
 
-*Needs:* HilbertModules H6 iterated domains; native norm-summable series; §1.1 for the spectral exponential comparison.
+*Needs:* HilbertModules Layer 6 iterated domains; native norm-summable series; §1.1 for the spectral exponential comparison.
 
 **API.**
 
@@ -778,7 +778,7 @@ Give a restriction example on the existing generic multiplier/derivative carrier
 
 For a deficiency proof of Nelson's theorem, prove the direct-sum adjoint of A⊕(−A) by testing each coordinate; its deficiency spaces have cardinals n₊+n₋ in opposite orders, and zero defects of the doubled operator force both original defects zero. For a symmetric B with balanced defects choose a self-adjoint extension S of its closure. An analytic B-vector remains analytic for S, with S^nψ=B^nψ, and e^(itS) preserves all its power norms. Thus `F(z)=⟨φ,e^(izS)ψ⟩` is holomorphic on the connected strip |Imz|<r by local norm-series expansions around every real point. If φ∈ker(B*+i), then `⟨φ,B^nψ⟩=i^n⟨φ,ψ⟩` and `F^(n)(0)=(−1)^nF(0)`. The identity theorem gives F(t)=e^(−t)F(0) for all real t; unitarity and t→−∞ force F(0)=0. Density kills that deficiency space, and balanced defects kill the other. This uses the existing Nelson/deficiency/spectral owners.
 
-*Needs:* §5.2; §4.1 and HilbertModules H6 for the deficiency proof; §2.3 and §2.5 for the joint-PVM conclusion; SelfAdjointSpectralTheory SA-E43 for group identification.
+*Needs:* §5.2; §4.1 and HilbertModules Layer 6 for the deficiency proof; §2.3 and §2.5 for the joint-PVM conclusion; SelfAdjointSpectralTheory SA-E43 for group identification.
 
 **API.**
 
@@ -797,7 +797,7 @@ For a deficiency proof of Nelson's theorem, prove the direct-sum adjoint of A⊕
 
 Consume SAST SA-C55, implemented as Tau Ceti's `IsSelfAdjoint.add_of_isRelativelyBounded`, for the Kato–Rellich conclusion: a symmetric V with `dom A⊆dom V` and A-bound `b<1`, in Tau Ceti's lettering `‖Vx‖≤a‖x‖+b‖Ax‖`, preserves self-adjointness of self-adjoint A on `dom A` (Teschl (2009), Theorem 6.4, p.135). Prove Weyl's theorem: self-adjoint A and B whose resolvents differ by a compact operator at one point of `ρ(A)∩ρ(B)` have the same essential spectrum (Teschl (2009), Theorem 6.19, p.146). Then call V A-compact when `dom A⊆dom V` and `V(A−i)⁻¹` is compact, equivalently `V R_A(i)` in the convention `R_A(z)=(zI−A)⁻¹`; prove that an A-compact V has A-bound zero (Teschl (2009), Lemma 6.22, p.148), so that `A+V` is self-adjoint on `dom A` for symmetric V, that A-compactness passes to `A+V` (Lemma 6.23, p.148), and that the resolvent difference `R_(A+V)(z)−R_A(z)` is compact, which gives invariance of the essential spectrum by Weyl's theorem. Prove the bounded compact case as a corollary and keep point/discrete eigenvalue motion separate from essential-spectrum invariance.
 
-*Needs:* Tau Ceti's `IsSelfAdjoint.add_of_isRelativelyBounded` (SelfAdjointSpectralTheory SA-C55) and `LinearPMap.resolvent`; Mathlib `IsCompactOperator`; §3.2; HilbertModules H6 graph norm; compact-operator norm limits.
+*Needs:* Tau Ceti's `IsSelfAdjoint.add_of_isRelativelyBounded` (SelfAdjointSpectralTheory SA-C55) and `LinearPMap.resolvent`; Mathlib `IsCompactOperator`; §3.2; HilbertModules Layer 6 graph norm; compact-operator norm limits.
 
 **API.**
 
@@ -821,7 +821,7 @@ For m=1 and a unit u₀∈ker(A−λ₀), prove the unique eigenvalue λ(z) insi
 
 For m>1 also build the finite-multiplicity real-parameter layer: transport P(t)H real-analytically to the fixed m-dimensional initial eigenspace, using an orthonormal frame obtained from `P(t)|_(P(0)H)` and its positive Gram-matrix inverse square root. Prove the finite-dimensional Rellich theorem that a one-real-parameter real-analytic Hermitian matrix family admits local real-analytic eigenvalues and a real-analytic orthonormal eigenbasis (Kato (1995), Chapter II, §6); use it to produce m real-analytic eigenvalue/eigenvector branches for T(t), counted with multiplicity and without imposing increasing eigenvalue order through crossings, with graph-norm-analytic eigenvectors. Include the degenerate first-derivative comparison with the eigenvalues of `P(0)B|_(P(0)H)`. Keep this local real-parameter theorem distinct from global analyticity of the full spectral set or branch claims for arbitrary non-self-adjoint analytic families. These local theorems describe how an isolated eigenvalue of A moves under the perturbation tB. The headline `exists_realAnalytic_eigenvalue_branches` states the branch theorem for every finite multiplicity m, m=1 included: if λ₀ is an isolated point of the spectrum of A with m-dimensional eigenspace `ker(λ₀I−A)`, the kernel of `LinearPMap.smulSub λ₀ A`, there are r,δ>0 and functions `λ_k:ℝ→ℝ` and `v_k:ℝ→H`, k<m, real analytic on `(−r,r)`, with `λ_k(0)=λ₀`, such that for `|t|<r` the `v_k(t)` are orthonormal vectors of D(A) with `Av_k(t)+tBv_k(t)=λ_k(t)v_k(t)`, the spectrum of `A+tB` in the disc of radius δ about λ₀ is `{λ_k(t)}`, and every eigenvector of `A+tB` for an eigenvalue in that disc lies in the span of the `v_k(t)`. Both headlines record analyticity of the eigenvectors as H-valued functions; their graph-norm analyticity is the further target above.
 
-*Needs:* §5.4; Tau Ceti unbounded resolvent identities; BanachAlgebras A2 bounded Riesz idempotents; finite-dimensional Hermitian matrix theory for the Rellich branch.
+*Needs:* §5.4; Tau Ceti unbounded resolvent identities; BanachAlgebras Layer 2 bounded Riesz idempotents; finite-dimensional Hermitian matrix theory for the Rellich branch.
 
 **API.**
 
@@ -869,7 +869,7 @@ For closed densely defined operators A and B, construct the closure of the algeb
 
 For analytic independent factor vectors the binomial norm-series estimate bounds the tensor-sum analytic series by the product of the two factor series at a radius below both. Finite elementary-tensor sums retain a common smaller radius. This proves the analytic-vector tensor lemma. Its later arbitrary factor graph-core domain instead uses the existing independent polynomial/power-core adapter with degree1 in each factor and F02's full joint(s+t)-moment closure. No analytic premise on every Coulomb C_c∞ vector is inferred. Transport the resulting core by the stated coordinate unitary. These are adapters on the existing tensor carrier and factor-core theorem.
 
-*Needs:* HilbertModules H6 closed graphs; VonNeumannAlgebras Layer 2 completed Hilbert tensors and §V2.RectangularL2; VonNeumannAlgebras V10.ClosedOperators polar decomposition for the general adjoint identity.
+*Needs:* HilbertModules Layer 6 closed graphs; VonNeumannAlgebras Layer 2 completed Hilbert tensors and §V2.RectangularL2; VonNeumannAlgebras V10.ClosedOperators polar decomposition for the general adjoint identity.
 
 **API.**
 

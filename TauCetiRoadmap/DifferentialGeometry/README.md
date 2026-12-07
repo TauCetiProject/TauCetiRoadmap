@@ -2348,7 +2348,7 @@ their outward-first orientations, the integral of top forms, coordinate area, an
 manifold theorems are constructed independently before that comparison;
 neither consumes it as a prerequisite. *Needs:* Tau Ceti's `TauCeti.Green.green_ac_winding`,
 `TauCeti.Green.green_ac_winding_sum`, `TauCeti.Contour.Cycle.green_winding`,
-`TauCeti.Green.green_ac_index_one` and `TauCeti.Green.green_ac_flux`; nothing of layers 0–5.5
+`TauCeti.Green.green_ac_index_one` and `TauCeti.Green.green_ac_flux`; nothing of layers 0–5
 and 12.
 
 **Acceptance examples.** Tau Ceti proves them (`Analysis/Green/Examples/` and

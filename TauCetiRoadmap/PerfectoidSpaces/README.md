@@ -11000,9 +11000,9 @@ state the rooted-quotient construction and the universal surjective perfectoid q
 Layer P1 (P1.3, P1.10, P1.20, P1.24, P1.28); layer P2 (P2.3, P2.5, P2.10, P2.11, P2.16); layer P3
 (P3.7); P0.2 for the almost setup; P4.4 and the targets built on it use the completed direct limit
 of P5.1–P5.3, which depends only on P1 and P2. Other roadmaps, by subsection: P4.2 uses
-AdicSpacesPartII R0.6 (`AdicSpace.QuasiCompact`); P4.5 uses R0.5 (Banach tensors over a field);
-P4.16 uses R0.8 (`AdicSpace.IsClosedImmersion`) and AdicSpaces 0.6 (the open mapping theorem); P4.19
-uses R0.6 and R0.10 (`AdicSpace.IsSeparated`); P4.20 uses R0.10
+AdicSpacesPartII R0.6 (`AdicSpace.QuasiCompact`); P4.5 uses AdicSpacesPartII §R0.5 (Banach tensors over a field);
+P4.16 uses AdicSpacesPartII §R0.8 (`AdicSpace.IsClosedImmersion`) and AdicSpaces 0.6 (the open mapping theorem); P4.19
+uses AdicSpacesPartII §R0.6 and AdicSpacesPartII §R0.10 (`AdicSpace.IsSeparated`); P4.20 uses AdicSpacesPartII §R0.10
 (`AdicSpace.IsSeparated.iff_valuativeCriterion`); the carrier comparisons of P4.2, P4.11, P4.16 and
 P4.19 use AdicEtaleGeometry A1.16 (`YonedaAdicSpace.ofAdicSpace` and its point and open-immersion
 comparisons). P4.15.1 consumes DerivedModuleAlgebra §§0.1–0.4, 0.14 and 1.1–1.9

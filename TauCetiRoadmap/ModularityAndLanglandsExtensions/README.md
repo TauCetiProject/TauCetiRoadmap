@@ -65,7 +65,7 @@ For `n = 2` and `π` attached to an elliptic curve `E/ℚ`: `L(R_π, s) = L(E, s
 
 ([ACC+], §7.1, paragraph after the proof of Lemma 7.1.10 (before Thm. 7.1.11), p. 200 (Annals p. 1095).)
 
-*Needs:* [PMCS §1.15, system L-functions](../PotentialModularityAndCompatibleSystems/README.md); [Polarization]; AG2.2; AL.2.
+*Needs:* [PMCS §1.15, system L-functions](../PotentialModularityAndCompatibleSystems/README.md); [Polarization]; AutomorphicGaloisRepresentationsPartII Layer AG2.2; AutomorphicLFunctionsAndLocalFactors Layer AL.2.
 
 ### 0.2 Automorphic Galois representations in Newton–Thorne's sense
 
@@ -90,7 +90,7 @@ The predicate depends only on `ρ` up to isomorphism and is independent of `ι` 
 
 ([NT Hilbert], §2 ('Some comforting lemmas'), opening paragraph immediately before Lemma 2.1, p. 9.)
 
-*Needs:* AG2.0 (polarized automorphic representation); AG2.2.
+*Needs:* AutomorphicGaloisRepresentationsPartII Layer AG2.0 (polarized automorphic representation); AutomorphicGaloisRepresentationsPartII Layer AG2.2.
 
 ### 0.3 The four predicted Hodge numbers
 
@@ -202,7 +202,7 @@ The proved rank-two cases are [SMC Layers S6–S7](../SerreModularityByCompatibl
 
 ([KW09], §10.2, pp. 20–21 (author copy results.pdf); GL2AutomorphicRepresentationsAndTransfer R16.4.4 and R17.5.5, with the latter’s local recognition input from Bushnell–Henniart, §27.1–8, pp.170–176.)
 
-*Needs:* AutomorphicFormsOnReductiveGroups §5.8/anemic-eigensystems; GL2AutomorphicRepresentationsAndTransfer R16.4.4/r16-4-strong-multiplicity-one and R17.5.5/r17-5-artin-all-place-upgrade; AL.2 (global Godement–Jacquet theory); AL.3 (strong multiplicity one); AL.3 (Rankin–Selberg boundary nonvanishing); AdelicAlgebraicGroups §2.4, convergence-factors; AnalyticNumberTheoryPartI §§2.18, 2.31; Chebotarev, Layer 10.
+*Needs:* AutomorphicFormsOnReductiveGroups §5.8/anemic-eigensystems; GL2AutomorphicRepresentationsAndTransfer R16.4.4/r16-4-strong-multiplicity-one and R17.5.5/r17-5-artin-all-place-upgrade; AutomorphicLFunctionsAndLocalFactors Layer AL.2 (global Godement–Jacquet theory); AutomorphicLFunctionsAndLocalFactors Layer AL.3 (strong multiplicity one); AutomorphicLFunctionsAndLocalFactors Layer AL.3 (Rankin–Selberg boundary nonvanishing); AdelicAlgebraicGroups §2.4, convergence-factors; AnalyticNumberTheoryPartI §§2.18, 2.31; Chebotarev, Layer 10.
 
 ### 1.3 Irregular odd compatible systems arise from weight-one newforms (Khare–Wintenberger, Theorem 10.1(ii))
 
@@ -263,7 +263,7 @@ Construction: finite and archimedean LLC; uniqueness by isobaric strong multipli
 
 ([NT I], Introduction, 'Context', p. 1.)
 
-*Needs:* SR §SR.5.2; [AutomorphicLFunctionsAndLocalFactors, Representation prerequisites: archimedean GL_n parameters](../AutomorphicLFunctionsAndLocalFactors/README.md); AL.3 (strong multiplicity one); AL.3 (Rankin–Selberg boundary nonvanishing).
+*Needs:* SR §SR.5.2; [AutomorphicLFunctionsAndLocalFactors, Representation prerequisites: archimedean GL_n parameters](../AutomorphicLFunctionsAndLocalFactors/README.md); AutomorphicLFunctionsAndLocalFactors Layer AL.3 (strong multiplicity one); AutomorphicLFunctionsAndLocalFactors Layer AL.3 (Rankin–Selberg boundary nonvanishing).
 
 ### 1.7 The finite-field projective image condition
 
@@ -327,7 +327,7 @@ Proof route: Pilloni–Stroh companion forms, finite-slope gluing and modularity
 
 ([BCGP], Proof of Prop. 10.1.3, §10.1, p. 266; [Pilloni–Stroh], Thm. 0.3, §0, printed p. 2.)
 
-*Needs:* [§1.2]; [§1.8]; GL2T R17.5.
+*Needs:* [§1.2]; [§1.8]; GL2AutomorphicRepresentationsAndTransfer Layer R17.5.
 
 ### 1.10 Symmetric power lifts `Sym^{n−1}π` over a number field
 
@@ -364,7 +364,7 @@ Used in Newton–Thorne II, Appendix A, for icosahedral weight-one forms.
 
 ([NT II], Appendix A, proof of Thm. A.1, p. 28; [Ramakrishnan](#reference-ramakrishnan-2000), §3, Thm. M, p. 54 (Ann. of Math. 152; arXiv:math/0007203v1).)
 
-*Needs:* [§1.6]; AL.3 (strong multiplicity one); AL.3 (Rankin–Selberg boundary nonvanishing).
+*Needs:* [§1.6]; AutomorphicLFunctionsAndLocalFactors Layer AL.3 (strong multiplicity one); AutomorphicLFunctionsAndLocalFactors Layer AL.3 (Rankin–Selberg boundary nonvanishing).
 
 ### 1.12 The statement `SP_n` (Newton–Thorne, Conjecture B)
 
@@ -398,7 +398,7 @@ For `π` attached to a non-CM elliptic curve over `ℚ`, `Sym³π` is cuspidal o
 
 ([NT I], Introduction, 'Context', p. 1; [KS02], Introduction, Thm. A, p. 838 `(= Thm. 5.1)` (Ann. of Math. 155; arXiv:math/0409607v1); Introduction, Thm. B, PDF pp.2–3 (printed pp.838–839).)
 
-*Needs:* [GL2AutomorphicRepresentationsAndTransfer §R17.4.13](../GL2AutomorphicRepresentationsAndTransfer/README.md); [§1.6]; AL.4.
+*Needs:* [GL2AutomorphicRepresentationsAndTransfer §R17.4.13](../GL2AutomorphicRepresentationsAndTransfer/README.md); [§1.6]; AutomorphicLFunctionsAndLocalFactors Layer AL.4.
 
 ### 1.14 Kim: the symmetric fourth power `GL₂ → GL₅`
 
@@ -416,7 +416,7 @@ For `π` attached to a non-CM elliptic curve over `ℚ`, `Sym⁴π` is cuspidal 
 
 ([Kim03], Introduction, Thm. B, PDF p.2 (printed p.140); §7.1 p.167 and Thm. 7.3.1 p.168.)
 
-*Needs:* [§1.13]; EndoscopicTransferAndUnitaryTraceComparison §§11.0f and 11.0h (exterior-square transfer); AL.4.
+*Needs:* [§1.13]; EndoscopicTransferAndUnitaryTraceComparison §§11.0f and 11.0h (exterior-square transfer); AutomorphicLFunctionsAndLocalFactors Layer AL.4.
 
 ### 1.15 Symmetric powers of `GL₂` of rank at most five (`SP_n` for `n ≤ 5`)
 
@@ -502,7 +502,7 @@ Degree shifting: transport CrystallineLocalGlobalCompatibilityCM §§6.6–6.13�
 
 ([Caraiani–Newton], §§1.2–1.3 pp.13–19; Prop. 2.2.8, p.28; Prop. 2.2.17, p.32; Prop. 2.3.11, pp.38–39; Cor. 4.1.9 pp.56–57; Props. 4.2.2 and 4.2.8, pp.58–65; Prop. 4.2.13 and its separating-character proof, pp.67–71.)
 
-*Needs:* CrystallineLocalGlobalCompatibilityCM §§1.1–1.8, 2.3–2.4, 5.7–5.8, 6.6–6.13 and 7.4; IntegralHeckeAndGaloisDeterminants §1.6, compatible local compression with its full determinant-law and corner hypotheses; AG2 §AG2.6. IgusaVarietiesAndTorsionConcentration IG.7.15 supplies middle-degree torsion-freeness and boundary surjectivity under its field, good-level and ambient decomposed-generic hypotheses; no all-degree concentration is used.
+*Needs:* CrystallineLocalGlobalCompatibilityCM §§1.1–1.8, 2.3–2.4, 5.7–5.8, 6.6–6.13 and 7.4; IntegralHeckeAndGaloisDeterminants §1.6, compatible local compression with its full determinant-law and corner hypotheses; AutomorphicGaloisRepresentationsPartII Layer AG2.6. IgusaVarietiesAndTorsionConcentration §7.15 supplies middle-degree torsion-freeness and boundary surjectivity under its field, good-level and ambient decomposed-generic hypotheses; no all-degree concentration is used.
 
 ### 2.4 Crystalline and semistable-ordinary integral Hecke representations
 
@@ -780,7 +780,7 @@ Proof route: symplectic induction and [§2.14], prescribed ordinary lifts [§2.1
 
 ([BLGGT], §3.3, Prop. 3.3.1, pp. 47–48.)
 
-*Needs:* AG2.0 (polarized Galois representation); §§2.2 and 2.14–2.15; GGD, symplectic induction.
+*Needs:* AutomorphicGaloisRepresentationsPartII Layer AG2.0 (polarized Galois representation); §§2.2 and 2.14–2.15; GGD, symplectic induction.
 
 ### 2.18 Ordinary auxiliary primes with full residual elliptic image
 
@@ -823,7 +823,7 @@ Proof route: corrected `λ′` monodromy and semisimplicity, then Varma’s maxi
 
 ([Qian's thesis], Lemma 4.0.3 and its proof, Ch. 4, pp. 64–65 (thesis, PDF pp. 71–72); published Lemma 4.3, Invent. p. 1273; [Qian], Lemma 3.10(4) and its proof, pp. 20–21.)
 
-*Needs:* PAI Layer 2, soluble automorphy comparisons; AG2.2; AG2.5.
+*Needs:* PAI Layer 2, soluble automorphy comparisons; AutomorphicGaloisRepresentationsPartII Layer AG2.2; AutomorphicGaloisRepresentationsPartII Layer AG2.5.
 
 ### 2.21 Galois ordinarity from automorphic ordinarity (ACC+ Corollary 5.5.2; Qian Remark 4.4)
 
@@ -886,7 +886,7 @@ Proof route: [§2.5] at p (seed `S_UA`, (13),(15)–(16)), then at r ((14),(17),
 
 ([BCGNT], Prop. 6.2.3 and proof, §6.2, pp. 61–63 (published pp. 54–57) PDF p.62.)
 
-*Needs:* [all-place cyclic automorphic induction and descent](#automorphic-induction-and-its-cuspidality-criterion); AutomorphicSpectralTheory §7.1 (cyclic base change and descent); ET §§6.24, 6.26–6.29 (the exact lifting targets of Layer 2); AL.3 (strong multiplicity one); AL.3 (Rankin–Selberg boundary nonvanishing); §2.5.
+*Needs:* [all-place cyclic automorphic induction and descent](#automorphic-induction-and-its-cuspidality-criterion); AutomorphicSpectralTheory §7.1 (cyclic base change and descent); ET §§6.24, 6.26–6.29 (the exact lifting targets of Layer 2); AutomorphicLFunctionsAndLocalFactors Layer AL.3 (strong multiplicity one); AutomorphicLFunctionsAndLocalFactors Layer AL.3 (Rankin–Selberg boundary nonvanishing); §2.5.
 
 ### 2.25 Lifts with potentially diagonalizable local conditions (Theorem 4.3.1)
 
@@ -912,7 +912,7 @@ Fontaine–Laffaille check: `ℓ_i` unramified in `F⁺` and labelled intervals 
 
 ([BLGGT], §4.5, Thm. 4.5.1 and proof, pp. 59–60.)
 
-*Needs:* AG2.0 (polarized Galois representation); PAI Layer 2, soluble automorphy comparisons; §§2.16–2.17.
+*Needs:* AutomorphicGaloisRepresentationsPartII Layer AG2.0 (polarized Galois representation); PAI Layer 2, soluble automorphy comparisons; §§2.16–2.17.
 
 ### 2.27 Potential ordinary automorphy of symplectic residual representations with prescribed disjointness (ACC+ Proposition 7.2.3)
 
@@ -1075,7 +1075,7 @@ Proof route: potential automorphy, pure local–global comparison and Brauer ind
 
 ([BLGGT], §5.4, Cor. 5.4.3 and proof, pp. 74–75.)
 
-*Needs:* PMCS §1.15 (system L-functions); PMCS §1.16 (Galois Grothendieck ring); AG2.2; AL.2; `Matrix.trace`.
+*Needs:* PMCS §1.15 (system L-functions); PMCS §1.16 (Galois Grothendieck ring); AutomorphicGaloisRepresentationsPartII Layer AG2.2; AutomorphicLFunctionsAndLocalFactors Layer AL.2; `Matrix.trace`.
 
 ### 2.41 A potentially diagonalizable polarized representation lies in a compatible system (Theorem 5.5.1)
 
@@ -1087,7 +1087,7 @@ Check: use the exact virtual-character criterion `(A,A)=1` and `dim A≥0`.
 
 ([BLGGT], §5.5, Thm. 5.5.1 and proof, pp. 79–81.)
 
-*Needs:* [§2.26], CM potential automorphy; §2.33 for the totally real specialization; PAI Layer 2, soluble automorphy comparisons; PMCS §1.16 (Galois Grothendieck ring); PMCS §1.17, the common monodromy component field, including its component-kernel independence and constituent coefficient descent; AG2.2.
+*Needs:* [§2.26], CM potential automorphy; §2.33 for the totally real specialization; PAI Layer 2, soluble automorphy comparisons; PMCS §1.16 (Galois Grothendieck ring); PMCS §1.17, the common monodromy component field, including its component-kernel independence and constituent coefficient descent; AutomorphicGaloisRepresentationsPartII Layer AG2.2.
 
 ### 2.42 Simultaneous potential automorphy of pure regular polarized systems
 
@@ -1123,7 +1123,7 @@ The pole at the fixed point `s=1` requires equality of unitary cuspidal represen
 
 ([BLGGT], §5.5, Thm. 5.5.2 and proof, pp. 81–82.)
 
-*Needs:* [§2.36]; AL.3; PMCS §1.16 (Galois Grothendieck ring); AutomorphicGaloisRepresentationsPartII AG2.2 and AG2.6, good-prime construction, away-prime comparison and polarized admissibility/Iwahori comparison.
+*Needs:* [§2.36]; AutomorphicLFunctionsAndLocalFactors Layer AL.3; PMCS §1.16 (Galois Grothendieck ring); AutomorphicGaloisRepresentationsPartII AG2.2 and AG2.6, good-prime construction, away-prime comparison and polarized admissibility/Iwahori comparison.
 
 ### 2.44 An automorphic symmetric-power seed for the auxiliary elliptic curve (Qian Proposition 4.1; ACC+ Corollary 7.2.4)
 
@@ -1323,7 +1323,7 @@ LIR route: maximal parabolics,opposite signs,multiplicity-one non-tempered Jacqu
 
 ([AGIKMS], Thms. 1.8.1 p.27 and 1.9.1 p.28; Lemma 1.10.2, Hypothesis 1.10.4 and Thm. 1.10.5, pp.31–33; operator comparisons §§2–3, pp.33–78; sign Cor. 4.4.5, p.91, and Cor. 4.5.3, p.97; packet and LIR proofs §§5–7, pp.97–137; Appendix A.2/A.4, pp.139–145.)
 
-*Needs:* EndoscopicTransferAndUnitaryTraceComparison §§11.0a–11.0c (weighted fundamental lemma and stabilization), §§11.0d and 11.0g (tempered packets and their intertwining relations) and §§4.7, 4.10, 5.2, 6.18; AutomorphicSpectralTheory AS.6; SR, normalized induction and Jacquet modules. The additional inner-form/archimedean comparisons needed by a particular classification must accompany that classification; this local theorem supplies neither by itself.
+*Needs:* EndoscopicTransferAndUnitaryTraceComparison §§11.0a–11.0c (weighted fundamental lemma and stabilization), §§11.0d and 11.0g (tempered packets and their intertwining relations) and §§4.7, 4.10, 5.2, 6.18; AutomorphicSpectralTheory Layer 6; SR, normalized induction and Jacquet modules. The additional inner-form/archimedean comparisons needed by a particular classification must accompany that classification; this local theorem supplies neither by itself.
 
 ### 3.3 Twisted square factors on the unitary boundary
 
@@ -1352,7 +1352,7 @@ Route: Belt5.2/6.2’s exterior integral/local nonzero choices (2.2),entire in o
 
 ([Shahidi 1997](#reference-shahidi-1997), Thm. 1.1 p.312, even-rank proof §2 pp.313–317, odd-rank reduction §3 pp.317–320 and the completed functional equation Thm. 4.1 p.321; [Belt](#reference-belt-square), Thm. 2.2 p.5, proofs pp.30–32 and 36–37; Thm. 5.2 and proof pp.41–42, Thm. 6.2 p.45; [BCGP], proof of Lemma 8.3.2, p.247.)
 
-*Needs:* AL.4, unramified L-group factors, and AL.3, Rankin–Selberg continuation/poles; SR, normalized induction and meromorphic intertwiners; AutomorphicSpectralTheory, Eisenstein-series functional equations. The integral continuation comparison is owned here; AL.4 supplies its unramified Euler factors.
+*Needs:* AutomorphicLFunctionsAndLocalFactors Layer AL.4, unramified L-group factors, and AL.3, Rankin–Selberg continuation/poles; SR, normalized induction and meromorphic intertwiners; AutomorphicSpectralTheory, Eisenstein-series functional equations. The integral continuation comparison is owned here; AutomorphicLFunctionsAndLocalFactors Layer AL.4 supplies its unramified Euler factors.
 
 ### 3.4 Symplectic and orthogonal type of a self-dual cuspidal representation
 
@@ -1396,7 +1396,7 @@ BCGP 2.4.6 check: `χ₁×χ₂⋊σ` is irreducible iff `χ₁`,`χ₂`,`χ₁�
 
 ([BCGP], §2.3, p. 18; Proof of Prop. 2.4.22, §2.4.21, p. 25; [Gan–Takeda, GSp₄], Main Thm., parts (i)–(vii), pp. 1842–1843; discussion following it, p. 1843.)
 
-*Needs:* SR §SR.5.2; GL2T R16.3; [§3.1].
+*Needs:* SR §SR.5.2; GL2AutomorphicRepresentationsAndTransfer Layer R16.3; [§3.1].
 
 ### 3.6 The determinant constraint on sign vectors
 
@@ -1440,7 +1440,7 @@ Unramified check: `χ₁×χ₂⋊σ` matches `ρ` with Satake parameters scaled
 
 ([BCGP], Def. 2.3.1, §2.3 PDF p.19; Remark 2.3.2, §2.3, p. 19; §2.3, after Remark 2.3.3, p. 19.)
 
-*Needs:* ClassFieldTheory, Layer 7; GL2T R16.3
+*Needs:* ClassFieldTheory, Layer 7; GL2AutomorphicRepresentationsAndTransfer Layer R16.3
 
 ### 3.8 Discrete global Arthur parameters of a quasi-split classical group
 
@@ -1472,7 +1472,7 @@ For `SO₃≅PGL₂`, `1⊠ν₂` is discrete with trivial-representation packet
 
 ([Arthur], §1.4, (1.4.3)–(1.4.9), pp. 30–35; §1.5, (1.5.6)–(1.5.7), pp. 46–47 (2011 manuscript); [Mok15], §2.3, p. 15.)
 
-*Needs:* [§3.4]; AL.3 (strong multiplicity one); AL.3 (Rankin–Selberg boundary nonvanishing); SR §SR.5.2.
+*Needs:* [§3.4]; AutomorphicLFunctionsAndLocalFactors Layer AL.3 (strong multiplicity one); AutomorphicLFunctionsAndLocalFactors Layer AL.3 (Rankin–Selberg boundary nonvanishing); SR §SR.5.2.
 
 ### 3.9 Discrete automorphic representations of `GSp₄`: symplectic type, general type and transfer
 
@@ -1587,7 +1587,7 @@ This is the descent input of BCGP Lemma 8.3.2, p.247.
 
 ([BCGP], Proof of Lemma 8.3.2, §8.3, p. 247.)
 
-*Needs:* AL.4; §§3.3 and 3.9.
+*Needs:* AutomorphicLFunctionsAndLocalFactors Layer AL.4; §§3.3 and 3.9.
 
 ### 3.16 Inner forms of unitary groups beyond generic parameters (Kaletha–Mínguez–Shin–White)
 
@@ -1905,7 +1905,7 @@ Thus an absolutely irreducible residual realization is symplectic.
 
 ([Calegari–Geraghty](#reference-cg-2020), Lemma 6.4 and its Hecke-equivariant injection, arXiv v1 pp.27–28; Proposition 6.8, pp.29–30; Lemma 6.9 and proof, p.30, publ. p.840. [Bellaïche–Chenevier, The sign of Galois representations attached to automorphic forms for unitary groups](https://arxiv.org/pdf/0804.2860v1), Theorem 1.2, p.2, and the sign comparison on p.3.)
 
-*Needs:* [§3.26]; AutomorphicSpectralTheory §7.1 (cyclic base change and descent); ET §§6.24, 11.0d–11.0e and 11.1 with the symplectic classification contract of §§11.0g–11.0h; AG2.2; AlgebraicModularFormsAndSerreWeights §5.10, Deligne–Serre eigenvalue lifting. The imaginary-quadratic unitary descent and pairing transport have the field scope specified in this target.
+*Needs:* [§3.26]; AutomorphicSpectralTheory §7.1 (cyclic base change and descent); ET §§6.24, 11.0d–11.0e and 11.1 with the symplectic classification contract of §§11.0g–11.0h; AutomorphicGaloisRepresentationsPartII Layer AG2.2; AlgebraicModularFormsAndSerreWeights §5.10, Deligne–Serre eigenvalue lifting. The imaginary-quadratic unitary descent and pairing transport have the field scope specified in this target.
 
 ### 3.31 Global packets with a holomorphic limit of discrete series at infinity are of general, Yoshida or Saito–Kurokawa type
 
@@ -2080,7 +2080,7 @@ Proof route: decompose using the nine-class character table and the central cong
 
 ([NT II], Appendix A, Thm. A.1 and proof, p.28; [Wang](#reference-wang-icosahedral), §1 Prop. 1.1 and Cors. 1.2–1.3, pp.5–8, and Prop. 3.1/Thm. D and their proofs, pp.12–14. The reduction is credited there to Kim's non-normal quintic induction paper; no proof of the quintic induction itself is required here.)
 
-*Needs:* [§1.10]; [§1.11](#111-ramakrishnan-the-automorphic-tensor-product-gl₂--gl₂--gl₄); [§1.13]; [§1.14]; ClassFieldTheory; GL2T R17.5.
+*Needs:* [§1.10]; [§1.11](#111-ramakrishnan-the-automorphic-tensor-product-gl₂--gl₂--gl₄); [§1.13]; [§1.14]; ClassFieldTheory; GL2AutomorphicRepresentationsAndTransfer Layer R17.5.
 
 ### 4.14 Equidistribution from L-functions (Kedlaya Theorem 24.2 and the Weyl criterion)
 
@@ -2106,7 +2106,7 @@ Proof route: NT Lemma 2.1/Clozel 3.13, coefficient conjugation and compatible Fr
 
 ([NT Hilbert], Lemma 2.1, §2, p. 9; proof pp. 9–10; [Clozel], Thm. 3.13, p. 112, proof pp. 112–129.)
 
-*Needs:* [§1.10], only the all-place predicate and low-rank identities; AG2.2; Chebotarev, Layer 10. This theorem supplies the Galois equivalence in §1.10.
+*Needs:* [§1.10], only the all-place predicate and low-rank identities; AutomorphicGaloisRepresentationsPartII Layer AG2.2; Chebotarev, Layer 10. This theorem supplies the Galois equivalence in §1.10.
 
 ### 4.16 Large residual image for a density-one set of primes (Clozel–Thorne, Lemma 7.5)
 
@@ -2122,7 +2122,7 @@ This is an automorphic-system adapter to PAI §2.12 `rank_two_large_residual_ima
 
 ([CT17], §7, Lemma 7.5 and proof, manuscript p. 48.)
 
-*Needs:* PAI §§2.12 and 2.26, rank-two density-one large image; AG2.2, the automorphic compatible system and its labelled Hodge numbers.
+*Needs:* PAI §§2.12 and 2.26, rank-two density-one large image; AutomorphicGaloisRepresentationsPartII Layer AG2.2, the automorphic compatible system and its labelled Hodge numbers.
 
 ### 4.17 The completed symmetric power L-function `Λ(Sym^n E, s)`
 
@@ -2167,7 +2167,7 @@ Proof route: Clozel Lemme 4.9 pp.144–145 (also p.112 before 3.13; AF §5.5). S
 
 ([BCGNT], Def. 1.6.1 (Parallel Weight) and the following paragraph, §1.6 Notation, p. 13 (= Def. 1.5.1, §1.5, published p. 11: arXiv numbering and pagination differ); [Clozel], Lemme 4.9 and proof, pp. 144–145.)
 
-*Needs:* AF Layers 5–6; AG2.0 (RA of weight `λ`); §4.19.
+*Needs:* AF Layers 5–6; AutomorphicGaloisRepresentationsPartII Layer AG2.0 (RA of weight `λ`); §4.19.
 
 ### 4.19 Purity from potential weak automorphy of symmetric powers (BCGNT Lemma 6.1.3)
 
@@ -2177,7 +2177,7 @@ Proof route: Jacquet–Shalika on the unitary cuspidal constituents gives `|α|^
 
 ([BCGNT], Lemma 6.1.3 and proof (Jacquet–Shalika bound [JS81, Cor. 2.5]), §6.1, p. 58 (published p. 52).)
 
-*Needs:* AL.3, Whittaker realizations and parameter estimates; PMCS §§1.7–1.8 (operations on systems).
+*Needs:* AutomorphicLFunctionsAndLocalFactors Layer AL.3, Whittaker realizations and parameter estimates; PMCS §§1.7–1.8 (operations on systems).
 
 ### 4.21 Purity and potential automorphy of symmetric powers when `det r_λ = ε^{−m}` (BCGNT Theorem 6.2.1)
 
@@ -2187,7 +2187,7 @@ Proof route: BCGNT 6.2.4 gives arbitrarily high weakly automorphic powers unrami
 
 ([BCGNT], Thm. 6.2.1 and proof, Remark 6.2.2, §6.2, pp. 59–60 (published p. 53); ACC+ inputs also in the proof of Thm. 7.1.1, arXiv p. 69 (published p. 61).)
 
-*Needs:* [§2.38](#238-potential-weak-automorphy-of-symmetric-powers-of-rank-two-systems-over-cm-fields-bcgnt-theorem-624) (the exact lifting targets of Layer 2); PMCS §1.21 (density-one residual irreducibility); [§4.19]; AG2.5.
+*Needs:* [§2.38](#238-potential-weak-automorphy-of-symmetric-powers-of-rank-two-systems-over-cm-fields-bcgnt-theorem-624) (the exact lifting targets of Layer 2); PMCS §1.21 (density-one residual irreducibility); [§4.19]; AutomorphicGaloisRepresentationsPartII Layer AG2.5.
 
 ### 4.22 Reductions for symmetric powers: Clozel–Thorne's Theorem 7.1, Lemma 7.4, Proposition 7.6 and Newton–Thorne's Proposition 6.1
 
@@ -2290,7 +2290,7 @@ Proof route: [§2.31], the tensor trick and [§2.37](#237-conditional-potential-
 
 ([Calegari–Geraghty](#reference-cg-2018), Thm. 1.1(2), §1, p. 3 = Invent. p. 300; reduction in §10, p. 97 = Invent. p. 428.)
 
-*Needs:* §§2.31, 2.37 and 4.14; PMCS §1.16, Brauer decomposition and partial L-functions of virtual classes; AL.2; AL.3.
+*Needs:* §§2.31, 2.37 and 4.14; PMCS §1.16, Brauer decomposition and partial L-functions of virtual classes; AutomorphicLFunctionsAndLocalFactors Layer AL.2; AutomorphicLFunctionsAndLocalFactors Layer AL.3.
 
 ### 4.33 Purity and potential automorphy of symmetric powers of rank-two systems over CM fields (BCGNT Theorem 7.2.1 = Theorem C)
 
@@ -2343,7 +2343,7 @@ Proof route: `SU₂` irreducibles are `Sym^m`, `m≥0`, and the Weyl measure is 
 
 ([Kedlaya], §§24.4–24.5, Conjecture 24.4 and Thms. 24.5–24.6, printed pp. 134–135.)
 
-*Needs:* [§2.18]; [§2.39]; [§4.14]; PAI §2.3, soluble descent; PMCS §1.16, Brauer decomposition and partial L-functions of virtual classes; AL.2; AL.3; RepresentationTheory.CompactGroups, Layers 5–6 and §§E.2–E.5 (`SU(2)` irreducibles, Weyl integration and the classification of the irreducibles).
+*Needs:* [§2.18]; [§2.39]; [§4.14]; PAI §2.3, soluble descent; PMCS §1.16, Brauer decomposition and partial L-functions of virtual classes; AutomorphicLFunctionsAndLocalFactors Layer AL.2; AutomorphicLFunctionsAndLocalFactors Layer AL.3; RepresentationTheory.CompactGroups, Layers 5–6 and §§E.2–E.5 (`SU(2)` irreducibles, Weyl integration and the classification of the irreducibles).
 
 ### 4.38 The Ramanujan conjecture in parallel weight over imaginary CM fields (BCGNT Theorem A = Theorem 7.1.1)
 
@@ -2353,7 +2353,7 @@ Proof route: Clozel’s cross-sums and parallel differences give an algebraic we
 
 ([BCGNT], Thm. 7.1.1 and proof, §7.1, pp. 68–69 (published p. 61); Thm. A, §1, arXiv p. 3 (published p. 3).)
 
-*Needs:* [§4.33]; [§4.18]; AG2.2; AG2.5; §4.21.
+*Needs:* [§4.33]; [§4.18]; AutomorphicGaloisRepresentationsPartII Layer AG2.2; AutomorphicGaloisRepresentationsPartII Layer AG2.5; §4.21.
 
 ### 4.39 The Sato–Tate group `ST(π)` of a non-CM regular algebraic `GL₂` representation over a CM field
 
@@ -2465,7 +2465,7 @@ Proof route: each nontrivial ST irreducible is a `Sym^{n−1}⊗det^k` twist. [�
 
 ([BCGNT], Thm. 7.2.3, §7.2, p. 70 (published p. 62); Thm. B, §1, arXiv p. 3 (published p. 3).)
 
-*Needs:* [§4.39](#439-the-satotate-group-stπ-of-a-non-cm-regular-algebraic-gl₂-representation-over-a-cm-field); AL.3 (strong multiplicity one); AL.3 (Rankin–Selberg boundary nonvanishing); §§4.25 and 4.33.
+*Needs:* [§4.39](#439-the-satotate-group-stπ-of-a-non-cm-regular-algebraic-gl₂-representation-over-a-cm-field); AutomorphicLFunctionsAndLocalFactors Layer AL.3 (strong multiplicity one); AutomorphicLFunctionsAndLocalFactors Layer AL.3 (Rankin–Selberg boundary nonvanishing); §§4.25 and 4.33.
 
 ### 4.43 The Ramanujan bound for Hecke eigenvalues on parabolic cohomology of Bianchi groups (BCGNT Theorem F)
 
@@ -2554,7 +2554,7 @@ Proof route: unfold the GRS residual Fourier–Jacobi coefficients for nonvanish
 
 ([JZ20], §1.1, p. 6; published p. 744; §7.2, p. 75; published p. 809.)
 
-*Needs:* [§3.8]; [§5.1], only forward generic transfer; AutomorphicSpectralTheory, Layer AS.6 (invariant trace formula).
+*Needs:* [§3.8]; [§5.1], only forward generic transfer; AutomorphicSpectralTheory, Layer 6 (invariant trace formula).
 
 ### 5.5 Local descent to `Mp_{2n}` and globalisation of square-integrable representations of `GL_{2n}` (Gan–Ichino Appendix A)
 
@@ -2648,7 +2648,7 @@ The targets below identify the geometric inputs to the singular-support and Whit
 
 ([Fargues–Scholze], Def. III.1.2 and Prop. III.1.3 pp.88–89, Thm. III.2.4 pp.91–92 and Thm. IV.1.19 pp.112–113; Def. VI.9.1 and Prop. VI.9.4 pp.226–230, Props. VI.10.1–VI.10.3 pp.230–234, Thm. VI.11.1 and proof pp.235–239; Prop. VII.3.1 pp.257–258, Def. VII.6.1 pp.268–269, Props. VII.7.1–VII.7.4 pp.271–274; Prop. IX.2.1, Thm. IX.2.2 and Cors. IX.2.3–IX.2.4 pp.321–324.)
 
-*Needs:* AutomorphicGaloisRepresentationsPartII §§AG2.6.11, AG2.6.12, **Relative Fargues–Fontaine curves and degree-one divisors** and **Bundle strata, lisse categories and the geometric Hecke action**, with the target names above; EnhancedDerivedSheaves E0 and E5, equivalences of stable categories and their Ind-completions; SR.0d, the neutral derived smooth comparison.
+*Needs:* AutomorphicGaloisRepresentationsPartII §§AG2.6.11, AG2.6.12, **Relative Fargues–Fontaine curves and degree-one divisors** and **Bundle strata, lisse categories and the geometric Hecke action**, with the target names above; EnhancedDerivedSheaves E0 and E5, equivalences of stable categories and their Ind-completions; SmoothRepresentationsOfLocalGroups Layer SR.0d, the neutral derived smooth comparison.
 
 ### 5.8 The Weil cocycle stack and its coherent support
 
@@ -2756,7 +2756,7 @@ Proof route: Jacquet–Shalika on unitary constituents and local symmetric-power
 
 ([ACC+], §1, paragraph after Thm. 1.0.2, p. 3.)
 
-*Needs:* [§5.2]; [§1.10]; AL.3, Whittaker realizations and parameter estimates; AutomorphicSpectralTheory §7.1, cyclic base change; [EndoscopicTransferAndUnitaryTraceComparison §6.24, its all-place compatibility](../EndoscopicTransferAndUnitaryTraceComparison/README.md).
+*Needs:* [§5.2]; [§1.10]; AutomorphicLFunctionsAndLocalFactors Layer AL.3, Whittaker realizations and parameter estimates; AutomorphicSpectralTheory §7.1, cyclic base change; [EndoscopicTransferAndUnitaryTraceComparison §6.24, its all-place compatibility](../EndoscopicTransferAndUnitaryTraceComparison/README.md).
 
 ### Examples
 

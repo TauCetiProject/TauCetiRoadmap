@@ -2319,7 +2319,7 @@ IX.4.1, Proposition IX.5.3 and Proposition IX.6.5, pp.327–333; Theorem I.10.1,
   no nonzero invariant while its dual has one (the span of `x²,y²` is stable with trivial
   quotient). So `θ*V≇V^∨` integrally, and only `θ*` enters the integral action.
 
-*Needs:* §AG2.6.12; LanglandsParameterStacks LP1.7–LP1.8 and LP4.1–LP4.3; SmoothRepresentationsOfLocalGroups SR.6.1–SR.6.3; SchemeAndStackFoundations, quotient stacks; EnhancedDerivedSheaves E5; ReductiveGroupsPartII RG2.5; ClassFieldTheory Layer 9.
+*Needs:* §AG2.6.12; LanglandsParameterStacks §§1.7–1.8 and §§6.1–6.3; SmoothRepresentationsOfLocalGroups SR.6.1–SR.6.3; SchemeAndStackFoundations, quotient stacks; EnhancedDerivedSheaves E5; ReductiveGroupsPartII RG2.5; ClassFieldTheory Layer 9.
 
 ### AG2.6.14 Minuscule local Shimura spaces and their Hecke realization
 

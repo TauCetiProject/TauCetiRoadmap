@@ -2871,8 +2871,8 @@ rather than the full fiber product, is the blowup of the extended ideal: both ar
 open chart in the localization by `f_i`. Source: the construction used in KPX Corollary 6.3.6, pp.67–68, with
 this qualification on its base-change language; the Rees-chart proof and its universal property supply the
 geometric carrier needed there.
-*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §§8.1
-and 8.4 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
+*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §8.1
+and AdicSpacesPartIII §R3.7 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
 algebras and projective charts.
 
 For `φ:C→D` between locally free coherent sheaves, assume its cokernel has constant generic rank `r` on `X`.
@@ -2887,8 +2887,8 @@ invertible non-zero-divisor generator of `Fitt_r` force the image to be free, by
 maximal nonzero minor. The unrestricted further-pullback assertion in KPX Corollary 6.3.6(1), p.67, requires
 this qualification, as the dual-number example below shows. The generic-rank criterion and free-summand shift
 use the native Fitting ideal API; no new Fitting-ideal carrier is defined.
-*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §§8.1
-and 8.4 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
+*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §8.1
+and AdicSpacesPartIII §R3.7 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
 algebras and projective charts.
 
 For a bounded-above locally free complex with constant generic ranks of its cohomology and cokernels,
@@ -2900,8 +2900,8 @@ unrestricted ordinary fiber-product assertion is false. Every step is a modifica
 componentwise dominant over the preceding step; hence the non-zero-divisor condition just established
 preserves the flat images already obtained. In the bounded `[0,2]` situation the finite sequence makes `H⁰`
 locally free and `H¹,H²` of Tor dimension at most one. Include the corresponding `M/t_σ` complexes from §7.1.
-*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §§8.1
-and 8.4 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
+*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §8.1
+and AdicSpacesPartIII §R3.7 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
 algebras and projective charts.
 
 

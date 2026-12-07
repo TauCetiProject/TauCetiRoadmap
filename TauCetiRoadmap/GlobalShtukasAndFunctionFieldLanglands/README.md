@@ -1620,7 +1620,7 @@ For split G and a good place v∈U∖|N|, f(g1,g2)=χV(g1g2⁻¹) and γ∈Gal(F
 
 Source: [VL](#references), §10, Lemma 10.2, p. 135; §11, Remarks 11.6 and 11.8, pp. 142–143; §0.7, pp. 36–37.
 
-*Needs:* [§1.12 *Normalized spherical Satake*](#112-normalized-spherical-satake); [§3.6 *Hecke operators from Frobenius*](#36-hecke-operators-from-frobenius); [§5.1 *Global excursion operators*](#51-global-excursion-operators); IntegralHeckeAndGaloisDeterminants IHG.1 (*Semisimple reconstruction of field determinants*); IntegralHeckeAndGaloisDeterminants IHG.0 (*A determinant is determined by its trace when d! is invertible*); FunctionFieldArithmetic §5.8 (degree-sensitive Chebotarev for finite Galois extensions of F, with the constant-field congruence).
+*Needs:* [§1.12 *Normalized spherical Satake*](#112-normalized-spherical-satake); [§3.6 *Hecke operators from Frobenius*](#36-hecke-operators-from-frobenius); [§5.1 *Global excursion operators*](#51-global-excursion-operators); IntegralHeckeAndGaloisDeterminants Layer 1 (*Semisimple reconstruction of field determinants*); IntegralHeckeAndGaloisDeterminants Layer 0 (*A determinant is determined by its trace when d! is invertible*); FunctionFieldArithmetic §5.8 (degree-sensitive Chebotarev for finite Galois extensions of F, with the constant-field congruence).
 
 ### 5.4 Excursions on full compact cohomology
 

@@ -2260,7 +2260,7 @@ Record the comparison: the complex points of Hilbert modular varieties R18.1.3's
 `Sh_U(G_B, X_B)` for `U = Ô^×` are `B^×_{>0}\(ℍ × B̂^×)/Ô^×`, which by 4.3 (`B̂^× = B^×Ô^×` up to
 norms, class number one) is `Γ¹(O)\ℍ` when restricted to the component of the identity, with
 `φ(1) = 1` component. This identifies `X_0(D;N)` with that curve's complex points; nothing about
-the field of definition is proved here. *Needs:* 8.1, 4.3; R18.1.3.
+the field of definition is proved here. *Needs:* 8.1, 4.3; HilbertModularVarietiesAndShimuraCurves §R18.1.3.
 
 ### 8.9 CM points as embeddings
 

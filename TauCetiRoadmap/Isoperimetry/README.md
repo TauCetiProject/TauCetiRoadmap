@@ -227,7 +227,7 @@ perimeter under `L¹` convergence gives `P(S_e s) ≤ liminf P(S_e s_j) ≤ P(s)
 Minkowski content of a smooth set with the measure of its frontier and the limit argument are
 part of the target. Perimeter nonincrease obtained by approximation does not give the
 slice-by-slice comparison that rigidity needs; that is §4.1–§4.2.
-*Needs:* GeometricMeasureTheory G6 (perimeter of `C¹` domains); Tau Ceti
+*Needs:* GeometricMeasureTheory Layer 6 (perimeter of `C¹` domains); Tau Ceti
 `MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`,
 `TauCeti.perimeter_steinerSymmetrization_le_liminf`,
 `TauCeti.volume_steinerSymmetrization_symmDiff_le`, `TauCeti.nullMeasurableSet_steinerSymmetrization`,
@@ -293,7 +293,7 @@ with empty interior has `|K| = 0`, `P(K) = 0` and `frontier K = K`. When its aff
 hyperplane, the right derivative of its outer parallel volume is `2 Hⁿ⁻¹(K)`, positive and
 finite, so it is neither the perimeter `0` nor the boundary area `Hⁿ⁻¹(K)`; when its affine span
 has dimension at most `n − 2`, the derivative, the perimeter and `Hⁿ⁻¹(K)` all vanish.
-*Needs:* GeometricMeasureTheory G2, G5 and G6; Tau Ceti
+*Needs:* GeometricMeasureTheory Layer 2, Layer 5 and Layer 6; Tau Ceti
 `Convex.hasDerivWithinAt_measureReal_add_smul_closedBall`,
 `TauCeti.hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_one_eq`,
 `TauCeti.hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_two_le`,
@@ -368,7 +368,7 @@ signed area with `σ` times the area under a constant winding number, and of the
 area with the signed area of the arclength parametrization, conclude. The length statement is
 Mathlib's invariance of variation under monotone reparametrization, and the trace and the inside
 are equal sets.
-*Needs:* GeometricMeasureTheory G1 and G6; Tau Ceti `TauCeti.IsJordanCurve`,
+*Needs:* GeometricMeasureTheory Layer 1 and Layer 6; Tau Ceti `TauCeti.IsJordanCurve`,
 `TauCeti.signedArea_eq_intCast_mul_volume_real_of_windingNumber_eq`,
 `TauCeti.rectifiableSignedArea_eq_signedArea_naturalParameterization`,
 `BoundedVariationOn.image_naturalParameterization_Icc`,
@@ -433,7 +433,7 @@ Lebesgue measurable; these are Tau Ceti's and Mathlib's. *Route.* Build the comp
 GeometricMeasureTheory G2 and G5: the tangential area formula for the projection onto `e⊥` on the
 rectifiable set `∂*s`, De Giorgi's structure theorem `|D1_s| = Hⁿ⁻¹ ⌊ ∂*s`, and Tau Ceti's slicing
 inequality `∫_{e⊥} P(s_y) dy ≤ P(s)`.
-*Needs:* GeometricMeasureTheory G2 (area formula on rectifiable sets) and G5 (structure theorem);
+*Needs:* GeometricMeasureTheory Layer 2 (area formula on rectifiable sets) and Layer 5 (structure theorem);
 Tau Ceti `TauCeti.reducedBoundary`, `TauCeti.outerNormal`, `TauCeti.orthogonalLineEquiv`,
 `TauCeti.measurePreserving_orthogonalLineEquiv`, `TauCeti.ae_nullMeasurableSet_lineSection`,
 `TauCeti.volume_eq_lintegral_volume_lineSection`, `TauCeti.lintegral_perimeter_lineSection_le`,
@@ -532,7 +532,7 @@ sharp inequality concludes (for `|s| = 0` the left side is `0`). In the equality
 between the two sides of the sharp inequality, so §4.3 applies. Literal equality with a ball is
 not asserted for arbitrary representatives, and the converse is not asserted for every null
 modification: the frontier is sensitive to null sets.
-*Needs:* §4.3; GeometricMeasureTheory G5; Tau Ceti
+*Needs:* §4.3; GeometricMeasureTheory Layer 5; Tau Ceti
 `MeasureTheory.NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow`;
 Mathlib `MeasureTheory.Measure.euclideanHausdorffMeasure`.
 
@@ -642,7 +642,7 @@ Lipschitz coarea formula (GeometricMeasureTheory G2) on each side, GeometricMeas
 bound `P(E) ≤ Hⁿ⁻¹(frontier E)` applied to the open set `{h > t}`, whose frontier lies in
 `{h = t}` because `h` is continuous, so that `P({h > t}) ≤ Hⁿ⁻¹({h = t})`, Jensen's inequality
 on each level with the weight `‖∇h‖⁻¹ dHⁿ⁻¹`, and the sharp inequality for the levels.
-*Needs:* GeometricMeasureTheory G2 and G5; Tau Ceti
+*Needs:* GeometricMeasureTheory Layer 2 and Layer 5; Tau Ceti
 `TauCeti.lipschitzWith_toReal_schwarzRearrangement`, `LocallyLipschitzOn.hasWeakFDerivOn_fderiv`,
 `LocallyLipschitzOn.lintegral_perimeter_eq_setLIntegral_enorm_fderiv`,
 `MeasureTheory.NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow`.
@@ -854,7 +854,7 @@ give the inequality, and its equality case, a circle traversed once at constant 
 carried back to the original curve through the trace, without imposing constant speed on the
 original parametrization. The converse holds for every continuous simple parametrization of a
 circle, rectifiable or not a priori (Tau Ceti).
-*Needs:* §3.1, §4.3, §4.5, §6.1; GeometricMeasureTheory G1 and G6; Tau Ceti
+*Needs:* §3.1, §4.3, §4.5, §6.1; GeometricMeasureTheory Layer 1 and Layer 6; Tau Ceti
 `MeasureTheory.NullMeasurableSet.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow`,
 `TauCeti.IsJordanCurve.interior_filledHull`, `TauCeti.IsJordanCurve.closure_filledHull_sdiff`,
 `TauCeti.IsJordanCurve.frontier_filledHull_sdiff`, `HasConstantSpeedOnWith.mul_integral_norm_deriv_sq`,

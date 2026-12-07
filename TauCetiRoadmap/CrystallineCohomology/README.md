@@ -7505,7 +7505,7 @@ Frobenius and linearization* (Layer CR.3); *Finite étale crystalline transfer a
 EnhancedDerivedSheaves Layer E1 (*Derived sheaf tensor*); *Witt schemes on locally p-nilpotent schemes*
 (CR.4.6); *Finite and infinite crystalline de Rham–Witt comparison*
 (Layer CR.4); SchemeAndStackFoundations §2.7 (`supportedSubsheaf`,
-`localCohomologySheaf`, `rHZ_adjunction`, `supports_localization_triangle`); Layer 2
+`localCohomologySheaf`, `rHZ_adjunction`, `supports_localization_triangle`); SchemeAndStackFoundations Layer 2
 (*Coherent Grothendieck duality*, from which this target constructs the supported
 closed-immersion comparison; *Tor-independent base change for quasi-coherent complexes*).
 

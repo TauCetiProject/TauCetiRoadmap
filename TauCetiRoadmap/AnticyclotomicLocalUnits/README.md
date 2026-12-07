@@ -66,7 +66,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - For a primitive order-25 character χ, χ⁻¹ has the same conductor exponent 3. The two sign sets are disjoint, and their union contains χ and χ⁻¹.
 - At level zero the quotient Gal(Ψ_0/Φ) is trivial and has just the trivial character, with conductor ideal O=p⁰O; assigning conductor exponent 1 puts it in the wrong sign.
 
-*Needs:* LubinTateFormalModulesAndQuasiCanonicalLifts LT.2, LT.8.
+*Needs:* LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2, Layer 8.
 
 ### 0.2 The principal-unit limit and its omega component
 
@@ -133,7 +133,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - On the ω-eigenspace at a tame d, the combined factor is ω(d)·ω(d)⁻¹=1. Without the twist it remains ω(d).
 - For h(v)=b, evaluation at −v is −b and evaluation at the nonbasis vector pv is pb. The latter is not an equivalence O→O, since 1 is outside its image.
 
-*Needs:* §0.2; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2.
+*Needs:* §0.2; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2.
 
 ### 0.5 The twisted anticyclotomic quotient
 
@@ -165,7 +165,7 @@ At p=5, [Φ_0:Φ]=24 and Ψ_0=Φ; the first wild anticyclotomic degree is 5. The
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: Mathlib normal basis; PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality); LubinTateFormalModulesAndQuasiCanonicalLifts LT.2, LT.8; `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification Layer 1; ProfiniteArithmetic §1.3; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; IntegralIwasawaTheory §7.2 (gap:general-unit-norm-control); LubinTateFormalModulesAndQuasiCanonicalLifts LT.2; SelmerIwasawaCohomology §3.0 (gap:quadratic-coefficient-coordinates).
+The subsection *Needs:* lines give the internal dependencies. External inputs: Mathlib normal basis; PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality); LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2, Layer 8; `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification Layer 1; ProfiniteArithmetic §1.3; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; IntegralIwasawaTheory §7.2 (gap:general-unit-norm-control); LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2; SelmerIwasawaCohomology §3.0 (gap:quadratic-coefficient-coordinates).
 
 ## Layer 1: Coleman derivatives and signed units
 
@@ -193,7 +193,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - For v′=−v the interpolating value f_u([−1]_F(v′_n)) is u_n. For the additive formal group transported by Z=X+X², the formal inverse begins −Z+2Z², so coordinate negation alone gives the wrong quadratic term.
 - If [p]w_(n+1)=w_n, then [−p]w_(n+1)=−w_n, whereas v_n=[(−1)^n]w_n satisfies [−p]v_(n+1)=v_n. At n=0 the two outputs are −w_0 and w_0.
 
-*Needs:* §0.2; ColemanPowerSeries Layer 1; IntegralIwasawaTheory §7.1; `PowerSeries.derivative`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0–LT.2.
+*Needs:* §0.2; ColemanPowerSeries Layer 1; IntegralIwasawaTheory §7.1; `PowerSeries.derivative`; LubinTateFormalModulesAndQuasiCanonicalLifts Layers 0–2.
 
 ### 1.2 The Coates–Wiles derivatives
 
@@ -220,7 +220,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - At p=5 let ζ have order 3 in O, with ζ∉ℚ₅, and let d act on the ℤ₅-module O by multiplication by ζ. In O⊗_ℤ₅ O the vector z=(1⊗1+ζ⊗ζ⁻¹+ζ²⊗ζ⁻²)/3 satisfies dz=ζz and has multiplication image 1. Each displayed pure summand fails dz=ζz, so restricting the recipe to pure eigenvectors misses this nonzero vector. Applying the ambient sum followed by the projector retains z.
 - On a genuine omega eigenvector z_ω, the twisted tame average has multiplier (p²−1)⁻¹Σ_d ω(d)⁻¹ω(d)=1; on a different tame character its multiplier is 0. At p=5 these sums are 24/24=1 and 0/24=0, fixing the inverse weight in the projected-generator formula.
 
-*Needs:* §1.1; §0.2; §0.4; PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality); `PowerSeries.coeff`; `PowerSeries.constantCoeff`; `PowerSeries.derivative`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0.
+*Needs:* §1.1; §0.2; §0.4; PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality); `PowerSeries.coeff`; `PowerSeries.constantCoeff`; `PowerSeries.derivative`; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 0.
 
 ### 1.3 Character Coates–Wiles derivatives
 
@@ -283,7 +283,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - If W=O[ζ_p] and E=Φ(ζ_p), the nonzero tensor ζ_p⊗1−1⊗ζ_p in E⊗_O W maps to zero under scalar multiplication into C_p. A scalar-kernel basis argument without a comparison hypothesis fails this case.
 - For W=O² and a tensor z=x⊗(1,0)+y⊗(0,1), δ_χ,W(z)=(δ_χ(x),δ_χ(y)); it is (0,0) exactly when both coordinates are zero.
 
-*Needs:* §1.3; §1.4; §0.1; PadicMeasuresIwasawaAlgebras §§4.2–4.3; NonordinaryCMSpecialValues NCM.5.
+*Needs:* §1.3; §1.4; §0.1; PadicMeasuresIwasawaAlgebras §§4.2–4.3; NonordinaryCMSpecialValues §§6.1–6.4, 5.6, 5.7.
 
 ### Examples
 
@@ -291,7 +291,7 @@ At p=5 the trivial Euler factor is 6/5. A plus element with δ-value 1 has δ_1=
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality); ColemanPowerSeries Layer 1; IntegralIwasawaTheory §7.1; `PowerSeries.derivative`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0–LT.2; `PowerSeries.coeff`; `PowerSeries.constantCoeff`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0; PadicMeasuresIwasawaAlgebras §§4.2–4.3; NonordinaryCMSpecialValues NCM.5.
+The subsection *Needs:* lines give the internal dependencies. External inputs: PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality); ColemanPowerSeries Layer 1; IntegralIwasawaTheory §7.1; `PowerSeries.derivative`; LubinTateFormalModulesAndQuasiCanonicalLifts Layers 0–2; `PowerSeries.coeff`; `PowerSeries.constantCoeff`; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 0; PadicMeasuresIwasawaAlgebras §§4.2–4.3; NonordinaryCMSpecialValues §§6.1–6.4, 5.6, 5.7.
 
 ## Layer 2: Formal Kummer duality and reciprocity
 
@@ -318,7 +318,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - At L=Φ and k=1, λ identifies F(Φ) with pO, so the left term F(Φ)/πF(Φ) has cardinal |pO/p²O|=p², equal to 25 at p=5. The transition Q mod π↦[π]Q mod π² is nonzero for a primitive Q, whereas reduction of [π]Q modulo π is zero.
 - At p=5 the dual coefficient trace 𝔽₂₅→𝔽₅ takes 1 to 2 and 3 to 1, hence is surjective. The coefficient pairing takes (1,1) to 2, rather than 1; omitting the trace or treating it as an identity gives the wrong normalization.
 
-*Needs:* §0.4; ClassFieldTheory Layer 5; ArithmeticGaloisDuality §§R02.1.2–R02.1.3; Tau Ceti affine Cartier duality; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2.
+*Needs:* §0.4; ClassFieldTheory Layer 5; ArithmeticGaloisDuality §§R02.1.2–R02.1.3; Tau Ceti affine Cartier duality; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2.
 
 ### 2.2 Vanishing of universal formal norms
 
@@ -332,7 +332,7 @@ A proof route is as follows. For an absolutely unramified base Hazewinkel gives 
 
 - At height 2 the unramified depth sequence at n=1,2,3,4 is 1,2,2,3. At n=0 the formal trace is the identity, so its image has depth 1, and the positive-level formula is not evaluated with natural subtraction at zero. A height-one multiplicative group retains nonzero universal norms; a ramified finite base requires its own estimate.
 
-*Needs:* §2.1; ArithmeticGaloisDuality §§R02.1.2–R02.1.3; PadicMeasuresIwasawaAlgebras §5.2; LubinTateFormalModulesAndQuasiCanonicalLifts LT.9.
+*Needs:* §2.1; ArithmeticGaloisDuality §§R02.1.2–R02.1.3; PadicMeasuresIwasawaAlgebras §5.2; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 9.
 
 ### 2.3 The two-variable Kummer pairing
 
@@ -382,7 +382,7 @@ A proof route is as follows. Use finite explicit reciprocity with the π-adic Ta
 
 - On replacing m by m+1 the trace numerator πA and denominator π^(m+2+k) give A/π^(m+1+k). At p=5,m=k=0 these are −A/5 on both sides. A zero point or a zero unit gives value 0 modulo O.
 
-*Needs:* LubinTateFormalModulesAndQuasiCanonicalLifts LT.0; §2.4; §1.2; §1.3.
+*Needs:* LubinTateFormalModulesAndQuasiCanonicalLifts Layer 0; §2.4; §1.2; §1.3.
 
 ### Examples
 
@@ -390,7 +390,7 @@ For the trivial finite group the norm and restriction are identities, so Kummer 
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: ClassFieldTheory Layer 5; ArithmeticGaloisDuality §§R02.1.2–R02.1.3; Tau Ceti affine Cartier duality; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2; PadicMeasuresIwasawaAlgebras §5.2; LubinTateFormalModulesAndQuasiCanonicalLifts LT.9; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; CompletedCohomologyPartII §§3.1–3.2; PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality).
+The subsection *Needs:* lines give the internal dependencies. External inputs: ClassFieldTheory Layer 5; ArithmeticGaloisDuality §§R02.1.2–R02.1.3; Tau Ceti affine Cartier duality; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2; PadicMeasuresIwasawaAlgebras §5.2; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 9; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; CompletedCohomologyPartII §§3.1–3.2; PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality).
 
 ## Layer 3: Signed formal points and annihilators
 
@@ -418,7 +418,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - For the same base point and a nontrivial order-p character, Σ_(i=0)^(p−1)ζ^i a=0, so λ_χ(y)=0.
 - At p=5 the point normalization at m=1 is 1/5 and the unit normalization at n=1 is 1/25. For an order-5 value ζ, point covariance has ζ, whereas derivative covariance has ζ⁴.
 
-*Needs:* §0.1; §2.4; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0, LT.8.
+*Needs:* §0.1; §2.4; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 0, Layer 8.
 
 ### 3.2 Signed formal-point modules
 
@@ -459,7 +459,7 @@ A proof route is as follows. Compare the actual logarithm on a sufficiently deep
 
 - For G_0=1 the regular representation has dimension 1 over Φ. For G_1=C₅ it has dimension 5 with rational character orbit dimensions 1 and 4; for G_2=C₂₅ they are 1,4,20. Integral Fourier denominators divide 1,5,25.
 
-*Needs:* §3.1; §3.2; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0; Mathlib normal basis.
+*Needs:* §3.1; §3.2; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 0; Mathlib normal basis.
 
 ### 3.4 The sum of the signed divisible-point modules
 
@@ -523,7 +523,7 @@ At p=5 the regular representations through levels 0,1,2 have dimensions 1,5,25 o
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: LubinTateFormalModulesAndQuasiCanonicalLifts LT.0, LT.8; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0; Mathlib normal basis; PadicMeasuresIwasawaAlgebras §§4.2–4.5.
+The subsection *Needs:* lines give the internal dependencies. External inputs: LubinTateFormalModulesAndQuasiCanonicalLifts Layer 0, Layer 8; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 0; Mathlib normal basis; PadicMeasuresIwasawaAlgebras §§4.2–4.5.
 
 ## Layer 4: The early CM optimal unit
 
@@ -544,7 +544,7 @@ A proof route is as follows. Choose 1≤a≤p−1 with (−a/p)=−1, and 0≤k�
 - At p=3 the route takes a=1 and k=2, so a+kp=7 and d=−7: modulo 3 the discriminant is 2, a nonsquare, so (3) is prime in ℚ(√−7), and 3∤1. At p=2 no field qualifies: if (2)=PQ with P,Q prime and (2) itself prime, then (2) contains P or Q and is contained in both, so it equals that factor; cancelling the nonzero principal ideal (2) makes the other factor the unit ideal, which is not prime. Hence the hypothesis p≠2 cannot be dropped.
 - The complete small-prime discriminant choices and the class numbers 1,2,3 are computed in the worked examples. At p=53, sqrt(424)(2+log(424))/π_real≈52.7612<53, and the corresponding ratio is decreasing.
 
-*Needs:* §0.1; ImaginaryQuadraticClassNumber H1.3, H2.1–H2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues NCM.0, NCM.2.
+*Needs:* §0.1; ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 3.1–3.6.
 
 ### 4.2 Projection of the early CM zeta class
 
@@ -569,7 +569,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - On a basis element [g] of R[Gal(L_r/K)], evaluation is ν(g), not ν(g)⁻¹; on [1] it is 1. Augmentation on the H factor sends each [h] to 1.
 - At p=5, the Δ average divides by 24, whereas the point trace has 6 terms. The identity basis element [1] evaluates to 1 under ν and every [h] in the H factor augments to 1.
 
-*Needs:* §4.1; §2.3; §0.4; NonordinaryCMSpecialValues NCM.1–NCM.2.
+*Needs:* §4.1; §2.3; §0.4; NonordinaryCMSpecialValues §§2.7, 2.8, 2.9, 2.10, 3.1–3.6.
 
 ### 4.3 Wiles reciprocity in dual-exponential form
 
@@ -584,7 +584,7 @@ A proof route is as follows. Apply PadicHodgeRegulators §1.4 with its ordered p
 - On the trivial representation the supplied dual exponential sends log χ_cyc to 1. At p=5,n=0 the finite coefficient multiplying δ_0 is −1/5; at n=1 it is 1/25. Replacing it by 1 or −1/25 changes the normalization.
 - At p=5 take u=6∈ℤ₅ˣ⊂Oˣ, with N_(Φ/ℚ₅)(6)=36 and log₅(6)=5−25/2+125/3−⋯ of valuation 1, so nonzero. Arithmetic reciprocity gives log χ_cyc(Art_Φ(6))=log₅(36⁻¹)=−2log₅(6). The supplier's ordered pairing gives P(κ_Kum(6),log χ_cyc)=log χ_cyc(rec_geo(6))=2log₅(6), and reversing the two degree-one entries gives −2log₅(6). On the de Rham side, with d₁ the supplier's invariant basis of D_dR(ℚ₅(1)) over Φ, κ_Kum(6)=exp(log₅(6)·d₁) and exp*(log χ_cyc)=1, so the trace pairing is Tr_(Φ/ℚ₅)(log₅(6))=2log₅(6), agreeing with P. Reading the supplier identity with Art_Φ in place of rec_geo would give −2log₅(6) on the duality side against +2log₅(6) on the de Rham side, a sign error in the derivative comparison.
 
-*Needs:* §4.2; §1.3; §2.1; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues NCM.0–NCM.2; §2.5.
+*Needs:* §4.2; §1.3; §2.1; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 2.7, 2.8, 2.9, 2.10, 3.1–3.6; §2.5.
 
 ### 4.4 CM-class derivative values and sign
 
@@ -598,7 +598,7 @@ A proof route is as follows. Combine early CM reciprocity with §4.3. The root-n
 
 - For χ=1 and φ(p)=−p the removed Euler factor is 1−(−p)/p²=1+1/p=6/5 at p=5. An exact-order-5 χ has even conductor 2 and root sign +; exact order 25 has conductor 3 and sign −, so its scalar central value is 0.
 
-*Needs:* §4.2; §4.3; §1.3; §1.5; NonordinaryCMSpecialValues NCM.3, NCM.5.
+*Needs:* §4.2; §4.3; §1.3; §1.5; NonordinaryCMSpecialValues §§1.2–1.5, 6.1–6.4, 5.6, 5.7.
 
 ### 4.5 A plus unit with unit derivative
 
@@ -612,7 +612,7 @@ A proof route is as follows. Use NonordinaryCMSpecialValues NCM.4 to choose a no
 
 - In a finite free coefficient ring, if each coordinate derivative has valuation at least 1 then the whole tensor derivative lies in pW and has valuation at least 1. A unit derivative has valuation 0, so at least one coordinate has valuation 0. The ramified scalar-kernel counterexample of §1.5 prevents doing this before tensor membership.
 
-*Needs:* §4.4; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues NCM.4–NCM.5.
+*Needs:* §4.4; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues §§5.1–5.7, 6.1–6.4.
 
 ### Examples
 
@@ -620,7 +620,7 @@ For p=5 take discriminant −7 and h=1. Exact order l means conductor l², and �
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: ImaginaryQuadraticClassNumber H1.3, H2.1–H2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues NCM.0, NCM.2; NonordinaryCMSpecialValues NCM.1–NCM.2; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues NCM.0–NCM.2; §2.5; NonordinaryCMSpecialValues NCM.3, NCM.5; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues NCM.4–NCM.5.
+The subsection *Needs:* lines give the internal dependencies. External inputs: ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 3.1–3.6; NonordinaryCMSpecialValues §§2.7, 2.8, 2.9, 2.10, 3.1–3.6; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 2.7, 2.8, 2.9, 2.10, 3.1–3.6; §2.5; NonordinaryCMSpecialValues §§1.2–1.5, 6.1–6.4, 5.6, 5.7; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues §§5.1–5.7, 6.1–6.4.
 
 ## Layer 5: A primitive modular formal point
 
@@ -638,7 +638,7 @@ A proof route is as follows. Use the trace-zero existence theorem in the finite-
 
 - For y²+y=x³ over 𝔽₅ the point count is 6, so a₅=0; over 𝔽₁₁ it is 12, so a₁₁=0. For y²=x³−x over 𝔽₇ it is 8, so a₇=0. These lift to the indicated conductor-27 and conductor-32 isogeny classes.
 
-*Needs:* EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3 (gap:supersingular-trace-classes); LubinTateFormalModulesAndQuasiCanonicalLifts LT.4.
+*Needs:* EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3 (gap:supersingular-trace-classes); LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4.
 
 ### 5.2 The optimal parametrization has separable reduction
 
@@ -666,7 +666,7 @@ A proof route is as follows. Scalar multiplication preserves every geometric pri
 
 - At p=5 the two traces ±10 give scalars ±5 and point counts 16,36. The trace −10 representative has Frobenius −5 and parameter −5, while trace +10 gives +5 and parameter +5; the printed parameter ∓p reverses these. On a point of order 6 the scalar −5 acts as 1; on a point of order 7 it acts as 2, preserving the subgroup without fixing the point.
 
-*Needs:* LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurves Layers 8–9; §5.1.
+*Needs:* LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4; ModularCurves Layers 8–9; §5.1.
 
 ### 5.4 Applying the supersingular mass and twist counts
 
@@ -772,7 +772,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - Ā with a_(p²)=−2p yields parameter −p; assigning +p reverses the required Honda sign.
 - For p=5 the rescaling multiplier is 36≡1 modulo 5. A multiplier 5 has reduction derivative 0 and destroys the disk isomorphism.
 
-*Needs:* §5.8; §5.2; §5.3; `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4 (gap:formal-point-completion-realization).
+*Needs:* §5.8; §5.2; §5.3; `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4 (gap:formal-point-completion-realization).
 
 ### Examples
 
@@ -780,7 +780,7 @@ At p=5 use the conductor-27 class: μ=36, exceptional fibre bound 12, different 
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3 (gap:supersingular-trace-classes); LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 9; ModularCurvesPartII §§5.2–5.3, 13.7 (gap:integral-congruence-comparison); LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurves Layers 8–9; ModularCurvesPartII §12.1 (`gammaZeroPrime_mass`); EllipticCurves Layer 3 (gap:supersingular-trace-classes); SchemeAndStackFoundations §3.2; ModularCurvesPartII §§5.2–5.3; ModularForms Layer 10B; ModularCurves Layer 8; ModularCurves Layer 5; ModularCurvesPartII §§3.2, 3.9, 5.2–5.3 (gap:mixed-level-disk-comparison); `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4 (gap:formal-point-completion-realization).
+The subsection *Needs:* lines give the internal dependencies. External inputs: EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3 (gap:supersingular-trace-classes); LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 9; ModularCurvesPartII §§5.2–5.3, 13.7 (gap:integral-congruence-comparison); LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4; ModularCurves Layers 8–9; ModularCurvesPartII §12.1 (`gammaZeroPrime_mass`); EllipticCurves Layer 3 (gap:supersingular-trace-classes); SchemeAndStackFoundations §3.2; ModularCurvesPartII §§5.2–5.3; ModularForms Layer 10B; ModularCurves Layer 8; ModularCurves Layer 5; ModularCurvesPartII §§3.2, 3.9, 5.2–5.3 (gap:mixed-level-disk-comparison); `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4 (gap:formal-point-completion-realization).
 
 ## Layer 6: The optimal local trace system
 
@@ -810,7 +810,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - Every x_s is in the range of the existing formal-point map, not merely an arbitrary elliptic point.
 - At p=5 the primed field degrees for s=0,1,2 are 1,6,30, whereas the first LT field degree is 24. The same modular image at s=0 is Q, not a tame trace of x_1.
 
-*Needs:* §5.9; ModularCurves Layer 8; LubinTateFormalModulesAndQuasiCanonicalLifts LT.5–LT.8.
+*Needs:* §5.9; ModularCurves Layer 8; LubinTateFormalModulesAndQuasiCanonicalLifts Layers 5–8.
 
 ### 6.2 The optimal local-point system
 
@@ -835,7 +835,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - If Q were zero the resulting y would fail the primitive acceptance condition; the construction records the nonzero primitive input.
 - At p=5 the tame trace has 6 terms. Its zero-level value y_0 is 0, although y=6Q remains primitive and is nonzero. Replacing Δ′ by Δ gives 24 terms and the wrong field.
 
-*Needs:* §6.1; LubinTateFormalModulesAndQuasiCanonicalLifts LT.8–LT.9.
+*Needs:* §6.1; LubinTateFormalModulesAndQuasiCanonicalLifts Layers 8–9.
 
 ### 6.3 Hecke traces of the supplied lattice neighbors
 
@@ -849,7 +849,7 @@ A proof route is as follows. Use the supplied inward/outward lattice orbits, tra
 
 - At p=5,s=1 the outward lines in 𝔽₅² are (1,0),(1,1),(1,2),(1,3),(1,4), with determinant b−a≠0 for a≠b, and the inward line is (0,1). Omitting θ makes all five scalar lattices equal.
 
-*Needs:* §6.1; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 8; LubinTateFormalModulesAndQuasiCanonicalLifts LT.7/lattice-neighbors; ModularCurvesPartII §9.11 (gap:good-model-hecke-comparison).
+*Needs:* §6.1; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 8; LubinTateFormalModulesAndQuasiCanonicalLifts §7.6; ModularCurvesPartII §9.11 (gap:good-model-hecke-comparison).
 
 ### 6.4 The optimal point trace relations
 
@@ -885,7 +885,7 @@ At p=5 the primed degrees 1,6,30,150 give tame-fixed degrees 1,5,25. The first f
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: ModularCurves Layer 8; LubinTateFormalModulesAndQuasiCanonicalLifts LT.5–LT.8; LubinTateFormalModulesAndQuasiCanonicalLifts LT.8–LT.9; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; LubinTateFormalModulesAndQuasiCanonicalLifts LT.7/lattice-neighbors; ModularCurvesPartII §9.11 (gap:good-model-hecke-comparison); ModularCurvesPartII §9.11 (gap:good-model-hecke-comparison).
+The subsection *Needs:* lines give the internal dependencies. External inputs: ModularCurves Layer 8; LubinTateFormalModulesAndQuasiCanonicalLifts Layers 5–8; LubinTateFormalModulesAndQuasiCanonicalLifts Layers 8–9; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; LubinTateFormalModulesAndQuasiCanonicalLifts §7.6; ModularCurvesPartII §9.11 (gap:good-model-hecke-comparison); ModularCurvesPartII §9.11 (gap:good-model-hecke-comparison).
 
 ## Layer 7: Minus-point cohomology and freeness
 

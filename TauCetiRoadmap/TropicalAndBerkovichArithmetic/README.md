@@ -1616,11 +1616,11 @@ For the construction, use face localization to compare the formulas on chart ove
 - For A¹, N_ℝ(Δ)=ℝ∪{+∞}; the origin maps to +∞ and ζ(0,1) to 0. The map T↦T² sends a finite coordinate w to 2w and +∞ to +∞, fixing the sign and the boundary convention.
 - For P¹, N_ℝ(Δ)=[−∞,+∞] is compact; 0 maps to +∞ and ∞ to −∞ because the second chart uses T⁻¹. For the single ray ℝ≥0·(1,0) in ℝ², the space is (ℝ∪{+∞})×ℝ, with no infinite second coordinate; adding endpoints in every direction would be wrong.
 
-*Needs:* [0.22 Berkovich analytification](#022-berkovich-analytification); [0.17 Affinoid algebras over valued fields](#017-affinoid-algebras-over-valued-fields); AnalyticToricGeometry Layer 0 and §4.0 small-fan extension and valued toric comparisons for Y_Δ, face/orbit charts and toric morphisms.
+*Needs:* [0.22 Berkovich analytification](#022-berkovich-analytification); [0.17 Affinoid algebras over valued fields](#017-affinoid-algebras-over-valued-fields); AnalyticToricGeometry Layer 0; §4.0 small-fan extension and valued toric comparisons for Y_Δ, face/orbit charts and toric morphisms.
 
 [Matthew Baker, Sam Payne, Joseph Rabinoff, Nonarchimedean geometry, tropicalization, and metrics on curves](https://arxiv.org/abs/1104.0320v3), §4.2, p. 14. The monoid charts, open face gluing, extended map and dense torus stratum specify the analytic construction used in Layer 5.
 
-*Needs:* [0.22 Berkovich analytification](#022-berkovich-analytification); [0.18 Valued base change of spectra](#018-valued-base-change-of-spectra); AnalyticToricGeometry Layer 0 and §4.0 small-fan extension and valued toric comparisons.
+*Needs:* [0.22 Berkovich analytification](#022-berkovich-analytification); [0.18 Valued base change of spectra](#018-valued-base-change-of-spectra); AnalyticToricGeometry Layer 0; §4.0 small-fan extension and valued toric comparisons.
 
 [Walter Gubler, A guide to tropicalizations](https://gubler.app.uni-regensburg.de/Publikationen/1108.6126.pdf), §2.1, p. 3; Definition 3.2 and Propositions 3.6–3.7, p. 7. Seminorm tropicalization, field-extension invariance and classical-point closure after algebraically closed nontrivial extension.
 
@@ -1733,7 +1733,7 @@ Prove *tropical multiplicity formula*. For the standing smooth curve over algebr
 
 For the proof, for a value-group-rational tropical point, pass to its polyhedral analytic fiber and canonical reduction. The Shilov components account for the initial-degeneration generic lengths. For a curve, a finite annular projection identifies each relative component degree with its integral expansion factor. Sum over the noncontracted preimage edges; contracted components contribute zero. Extend to other points by valued base change. Use the canonical-reduction degree and scheme-length comparison constructed in the relative-multiplicity target.
 
-*Needs:* AnalyticToricGeometry Layer 0 and §4.0 small-fan extension and valued toric comparisons; [4.5 Relative point and edge multiplicities](#45-relative-point-and-edge-multiplicities); [3.7 Slope formula for rational functions](#37-slope-formula-for-rational-functions).
+*Needs:* AnalyticToricGeometry Layer 0; §4.0 small-fan extension and valued toric comparisons; [4.5 Relative point and edge multiplicities](#45-relative-point-and-edge-multiplicities); [3.7 Slope formula for rational functions](#37-slope-formula-for-rational-functions).
 
 [Matthew Baker, Sam Payne, Joseph Rabinoff, Nonarchimedean geometry, tropicalization, and metrics on curves](https://arxiv.org/abs/1104.0320v3), Theorem 1.3, pp. 2–3; Proposition 5.4, Theorem 5.8 and Corollary 5.9, pp. 21–23. The curve multiplicity formula is proved by the comparison of analytic edge degrees and initial generic lengths. The finite-map reduction argument is specified in the relative-multiplicity construction.
 
@@ -1816,7 +1816,7 @@ Provide the following interface:
 
 For the construction, define lattice length by primitive integral direction, use intrinsic shortest paths on both graph realizations, and separate edgewise expansion from global topology.
 
-*Needs:* [3.1 Metric graphs with loops and vertex genus](#31-metric-graphs-with-loops-and-vertex-genus); [4.1 Torus tropicalization](#41-torus-tropicalization); [4.5 Relative point and edge multiplicities](#45-relative-point-and-edge-multiplicities); AnalyticToricGeometry Layer 0 and §4.0 small-fan extension and valued toric comparisons.
+*Needs:* [3.1 Metric graphs with loops and vertex genus](#31-metric-graphs-with-loops-and-vertex-genus); [4.1 Torus tropicalization](#41-torus-tropicalization); [4.5 Relative point and edge multiplicities](#45-relative-point-and-edge-multiplicities); AnalyticToricGeometry Layer 0; §4.0 small-fan extension and valued toric comparisons.
 
 [Matthew Baker, Sam Payne, Joseph Rabinoff, Nonarchimedean geometry, tropicalization, and metrics on curves](https://arxiv.org/abs/1104.0320v3), §5.15, Remark 5.16 and Lemma 5.17, pp. 24–25. Faithfulness and the warning to use the graph’s intrinsic metric, not an ambient skeleton shortcut.
 
@@ -1842,7 +1842,7 @@ Prove *faithful tropicalization and expansion factors*. Given a finite graph Γ 
 
 For the proof, cover the finite embedded graph by finitely many closed skeletal segments. Use unit-slope functions to make the expansion gcd one, and add finitely many separating coordinates for pairs in distinct graph neighborhoods. The resulting toric refinement is locally isometric and injective on the compact graph, hence faithful.
 
-*Needs:* [2.2 Skeleton of a semistable decomposition](#21-semistable-vertex-sets-and-their-skeleta); AnalyticToricGeometry Layer 0 and §4.0 small-fan extension and valued toric comparisons; [5.2 Faithful tropicalization on a graph](#52-faithful-tropicalization-on-a-graph); [5.3 Functions separating edges and vertices](#53-functions-separating-edges-and-vertices).
+*Needs:* [2.2 Skeleton of a semistable decomposition](#21-semistable-vertex-sets-and-their-skeleta); AnalyticToricGeometry Layer 0; §4.0 small-fan extension and valued toric comparisons; [5.2 Faithful tropicalization on a graph](#52-faithful-tropicalization-on-a-graph); [5.3 Functions separating edges and vertices](#53-functions-separating-edges-and-vertices).
 
 [Matthew Baker, Sam Payne, Joseph Rabinoff, Nonarchimedean geometry, tropicalization, and metrics on curves](https://arxiv.org/abs/1104.0320v3), Theorem 1.1, p. 2; Theorems 5.20–5.21 and proofs, p. 26. The finite-graph existence theorem follows from finitely many separating unit-slope coordinates. Use the residue lifting, annular approximation and rational sublevel constructions specified in the preceding separating-functions target.
 

@@ -296,7 +296,7 @@ The construction has the following API.
 
 - At n=0 and p=2 the fiber BA₅ of BA₅→* is connected and π-finite, but A₅ is simple of order 60, so its Postnikov tower has no refinement into layers B^kC_ℓ with ℓ prime. In Sp_ℚ the criterion applies directly: ΩBA₅ is a 60-point set, |ΩBA₅|=60 is invertible in ℚ, and Hℚ⊗Σ∞BA₅=0, in agreement with the vanishing of the reduced rational homology of a finite group. At n=1 the same map is excluded, since BA₅ is not 1-connected.
 
-*Needs:* GeneralAlgebraicKTheoryPartII §4.4 (ring acyclicity, for nil-conservativity), §4.14 (fiberwise comparison), §4.22 (localized norms) and §4.24 (telescopic Tate vanishing); EllipticCohomology E2 with gap:all-height-morava-realization; BordismFormalGroups Layers 1, 3 and 5 (p-series, regular residue cofibers and Weierstrass preparation), §F6.2–F6.3 (nilpotence, type and finite localization), and §F6.5 (finite-group norms, coherent local systems, and Kan extensions with their pointwise formula and composition); EnhancedDerivedSheaves E3 (coherent mates); StableHomotopyKTheory §3.18 (Postnikov towers); the Beck–Chevalley lemma, canonical norms, cardinalities, bootstrap, dimension formula and Ravenel–Wilson computation in this subsection.
+*Needs:* GeneralAlgebraicKTheoryPartII §4.4 (ring acyclicity, for nil-conservativity), §4.14 (fiberwise comparison), §4.22 (localized norms) and §4.24 (telescopic Tate vanishing); EllipticCohomology Layer 2 with gap:all-height-morava-realization; BordismFormalGroups Layers 1, 3 and 5 (p-series, regular residue cofibers and Weierstrass preparation), §F6.2–F6.3 (nilpotence, type and finite localization), and §F6.5 (finite-group norms, coherent local systems, and Kan extensions with their pointwise formula and composition); EnhancedDerivedSheaves E3 (coherent mates); StableHomotopyKTheory §3.18 (Postnikov towers); the Beck–Chevalley lemma, canonical norms, cardinalities, bootstrap, dimension formula and Ravenel–Wilson computation in this subsection.
 
 ### 4.3 The sharp connectivity bound in periodic vanishing
 
@@ -386,7 +386,7 @@ This notion of faithful spectral Galois extension is used with the actual base a
 
 - For the trivial S₃-torsor, B=∏_(S₃)A has 6 factors, B⊗_A B has 36 factors and ∏_(S₃)B has 36 factors. Homotopy fixed points recover A and projection to one factor makes base change conservative.
 
-*Needs:* EllipticCohomology E1/E3/E6 (smooth level stacks, Γ(N) sheaves, sections and deck-group descent for all N≥1); ModularCurves §4.3 (naive level comparison with N inverted), §3.5 (level-three torsor) and §5.2 (ordered-basis schemes and their right action for N≥3); EllipticCohomology gap:elliptic-spectral-affineness and EnhancedDerivedSheaves gap:spectral-ringed-sites.
+*Needs:* EllipticCohomology Layers 1, 3 and 6 (smooth level stacks, Γ(N) sheaves, sections and deck-group descent for all N≥1); ModularCurves §4.3 (naive level comparison with N inverted), §3.5 (level-three torsor) and §5.2 (ordered-basis schemes and their right action for N≥3); EllipticCohomology gap:elliptic-spectral-affineness and EnhancedDerivedSheaves gap:spectral-ringed-sites.
 
 ### Examples
 

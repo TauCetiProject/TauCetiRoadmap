@@ -99,7 +99,7 @@ functionals, polarization, finite families and their matrix positivity. For a ri
   `‖R_ξ‖ ≤ 1`, and subtracial iff the left coefficient `x ↦ ⟨xξ,ξ⟩` is dominated by `τ_M`.
 - `φ_ξ` is covariant under unitary equivalence of correspondences.
 
-*Needs:* Subfactors §S1 (correspondences, bounded vectors); Mathlib `Algebra.TensorProduct.lift`,
+*Needs:* Subfactors Layer 1 (correspondences, bounded vectors); Mathlib `Algebra.TensorProduct.lift`,
 `CompletelyPositiveMap`.
 
 ### 1.2 The correspondence of a normal CP map
@@ -120,7 +120,7 @@ interior tensor product after normal completion.
   correspondence `L²(M)⊗L²(M)` of dimension 16; the identity correspondence has dimension 4.
 - For `φ = 0` the correspondence is `0` and `ξ_φ = 0`, so the degenerate case is not excluded.
 
-*Needs:* §1.1; CStarAlgebras §C4; HilbertModules §H3; Subfactors §S1 (fusion).
+*Needs:* §1.1; CStarAlgebras Layer 4; HilbertModules Layer 3; Subfactors Layer 1 (fusion).
 
 ### 1.3 Weak containment
 
@@ -159,7 +159,7 @@ containment.
   in one copy without embedding into it. For `M = L(F₂)` the coarse correspondence does not weakly
   contain `L²(M)`.
 
-*Needs:* §§1.1–1.2; CStarAlgebras §C5 (minimal and maximal norms); VonNeumannAlgebras §V13b
+*Needs:* §§1.1–1.2; CStarAlgebras Layer 5 (minimal and maximal norms); VonNeumannAlgebras §V13b
 (commuting-representation minimal-norm criterion).
 
 ### Examples
@@ -192,7 +192,7 @@ the II₁ factor case.
 - For `M = ℂ⊕ℂ ⊇ Q = ℂ1` the basic construction is `M₂(ℂ)`, not `ℂ⊕ℂ`; for `Q = ℂ⊕ℂ` it is `ℂ⊕ℂ`.
 
 *Needs:* VonNeumannAlgebras Layer 11 (trace-preserving expectations onto every subalgebra of a finite
-algebra), Layer 6 (tracial standard form); Subfactors §S2 (factor case, for comparison).
+algebra), Layer 6 (tracial standard form); Subfactors Layer 2 (factor case, for comparison).
 
 ### 2.2 Relative amenability
 
@@ -240,7 +240,7 @@ contradicts absence of an amenable direct summand, even when `e ∈ P'` rather t
 - There is a largest `z ∈ Z(P)` with `Pz` amenable, and `P(1−z)` has no nonzero amenable direct
   summand.
 
-*Needs:* §2.2; Subfactors §S1 (bounded vectors).
+*Needs:* §2.2; Subfactors Layer 1 (bounded vectors).
 
 ### Examples
 
@@ -343,7 +343,7 @@ Property (T) of `M` is the case `B = M`.
   Layer 3.2 and the group-algebra comparison above, while `ℤ²⋊SL₂(ℤ)` lacks property (T) because it
   surjects onto the infinite Haagerup group `SL₂(ℤ)`.
 
-*Needs:* §3.1; Layer 1; CStarAlgebras §C4 (Schwarz inequality, used through Layer 4.2's subunital
+*Needs:* §3.1; Layer 1; CStarAlgebras Layer 4 (Schwarz inequality, used through Layer 4.2's subunital
 form).
 
 ### 3.4 Spectral gap and fullness
@@ -448,7 +448,7 @@ pointwise in `L²` whose `L²` implementers are compact (Anantharaman–Popa, De
 - `id` on a diffuse `M` is not an admissible approximant: its implementer `1` on infinite-dimensional
   `L²(M)` is not compact.
 
-*Needs:* §4.1; Layer 1; CStarAlgebras §C4 (Stinespring).
+*Needs:* §4.1; Layer 1; CStarAlgebras Layer 4 (Stinespring).
 
 ### 4.3 Relative Haagerup approximation
 
@@ -513,7 +513,7 @@ choosing a finite matrix realization.
 - For `Λ ≤ Γ`, `L(Γ) ≺_(L(Γ)) L(Λ)` iff `[Γ:Λ] < ∞`; for `Λ = {1}` and `Γ` infinite the unitaries
   `u_g` witness nonintertwining.
 
-*Needs:* Layer 2.1; Subfactors §S1; VonNeumannAlgebras Layers 5–7.
+*Needs:* Layer 2.1; Subfactors Layer 1; VonNeumannAlgebras Layers 5–7.
 
 ### 5.2 Rigidity against Haagerup approximation
 
@@ -931,7 +931,7 @@ direct summand in a tracial free product `M₁*M₂`, `P'∩p(M₁*M₂)^ωp ⊆
 relative-coarse localization. Prove that a diffuse subalgebra of `M₁` has no corner intertwining
 into `M₂` inside `M₁*M₂` (Lemma 19.1.4). No property (T) of `P` is assumed.
 
-*Needs:* Layers 2.3, 3.4, 5, 8.1; FreeProbability §§F3–F4; VonNeumannAlgebras Layers 2, 12.
+*Needs:* Layers 2.3, 3.4, 5, 8.1; FreeProbability Layers 3–4; VonNeumannAlgebras Layers 2, 12.
 
 ### 10.3 Solidity and primeness of `L(F_n)`
 

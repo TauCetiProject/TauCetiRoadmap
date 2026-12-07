@@ -652,7 +652,7 @@ One proof route is as follows. Compute the smooth characteristic cycle with shif
 - The standard SL₂ module has weights −1,1 in one Weyl orbit; Sym² has weights −2,0,2 in two orbits and is not minuscule.
 - A conormal with coefficient two has fibre multiplicity two; reducedness is necessary for the one-orbit weight conclusion.
 
-*Needs:* §3.2; §4.2; §4.3; Tau Ceti `TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`; LieHighestWeightPartII §N2; minuscule-weight-table contract.
+*Needs:* §3.2; §4.2; §4.3; Tau Ceti `TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`; LieHighestWeightPartII Layer 2; minuscule-weight-table contract.
 
 ### 4.6 Simplicity modulo the centre
 
@@ -686,7 +686,7 @@ One proof route is as follows. Use the minuscule table specified by the minuscul
 - For n=2,d=28, N=56 and the divisibility-by-6 premise fails; no surface exclusion follows.
 - The zero weight is minuscule in every type, E₈ included, and gives a one-dimensional representation; since N=n!d≥6 it cannot be the distinguished representation, so classifying only nonzero minuscule weights loses no case.
 
-*Needs:* §4.6; §4.5; §3.1; Tau Ceti `TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`; LieHighestWeight Layer 6; LieHighestWeight Layer 8; SpinRepresentations Layer 4; LieHighestWeightPartII §N2; minuscule-weight-table contract.
+*Needs:* §4.6; §4.5; §3.1; Tau Ceti `TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`; LieHighestWeight Layer 6; LieHighestWeight Layer 8; SpinRepresentations Layer 4; LieHighestWeightPartII Layer 2; minuscule-weight-table contract.
 
 ### 4.8 Inversion symmetry and the classical form
 

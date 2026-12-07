@@ -665,7 +665,7 @@ DLMF §8.13(i). For real `a ≥ 0`, `γ*(a, x) ≠ 0` for all real `x`. For `a <
 
 On `−1 < a < 0`, `x₋` is strictly decreasing and satisfies 8.13.1.
 
-*Needs:* 1.1, 1.4, 2.4; the intermediate value theorem and Rolle's theorem; 8.2.14 and 8.8.4
+*Needs:* 1.1, 1.4, 2.4; the intermediate value theorem and Rolle's theorem; §1.1 and §2.4
 for the sign changes.
 
 ### 6.2 `a`-zeros
@@ -882,7 +882,7 @@ DLMF 6.13.1, 6.14.1, 6.14.4. `Ei` has exactly one positive zero `x₀`
 `x₀ ∈ (0.3725074107, 0.3725074108)`. Prove 6.14.1 for
 `Re a > −1` (with the limit at `a = 0`) and 6.14.4.
 
-*Needs:* 8.2–8.3; the intermediate value theorem and interval arithmetic on the series 6.6.2.
+*Needs:* 8.2–8.3; the intermediate value theorem and interval arithmetic on the series §8.3.
 
 ### Examples
 

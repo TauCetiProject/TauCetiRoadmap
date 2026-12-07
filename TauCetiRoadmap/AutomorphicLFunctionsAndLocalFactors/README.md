@@ -417,7 +417,7 @@ For an irreducible admissible `GLₙ` cuspidal module, specialize **AutomorphicF
 
 (Source: Cogdell, Fields lectures, Lecture 3, Theorems 3.2, 3.4 and 3.6, pp.22–26; Lafforgue, VI §1d, pp.157–158 and Appendix B §2b, pp.230–232.)
 
-*Needs:* **AutomorphicFormsOnReductiveGroups**, §§3.4–3.5, restricted tensors and Flath factorization, with §§2.3–2.7 at infinity; ALS.F.6; GlobalNumberFields layers 5–6; SmoothRepresentationsOfLocalGroups SR.1–SR.4; AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3; ArithmeticGaloisDuality §R02.3.2 for function-field ideles, idele classes and degree; Curve additive analysis (AL.0.6.1) for their carrier and function-field measure comparisons; Archimedean Whittaker comparisons (AL.R.1) at infinity.
+*Needs:* **AutomorphicFormsOnReductiveGroups**, §§3.4–3.5, restricted tensors and Flath factorization, with §§2.3–2.7 at infinity; ArithmeticLocallySymmetricSpaces §ALS.F.6; GlobalNumberFields layers 5–6; SmoothRepresentationsOfLocalGroups SR.1–SR.4; AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3; ArithmeticGaloisDuality §R02.3.2 for function-field ideles, idele classes and degree; Curve additive analysis (AL.0.6.1) for their carrier and function-field measure comparisons; Archimedean Whittaker comparisons (AL.R.1) at infinity.
 
 ### AL.R.4 `GLₙ` isobaric sums
 
@@ -427,7 +427,7 @@ Over a number field construct the isobaric Langlands sum of a finite multiset of
 
 (Source: Langlands, Propositions 1–2, pp.203–207, for automorphic constituents of cuspidal induction, together with the supplied local Langlands classification for the specified quotient; Cogdell, Fields lectures, Lecture 9, pp.75–76, for cuspidal support.)
 
-*Needs:* Archimedean Whittaker comparisons (AL.R.1); Restricted tensor realizations (AL.R.3); SR.2–SR.3 normalized induction and Langlands quotients; SmoothRepresentationsOfLocalGroups SR.4 and **IntegralHeckeAndGaloisDeterminants**, §3a.1, *Normalized Satake coefficients for GLn*, for the unramified Satake polynomials.
+*Needs:* Archimedean Whittaker comparisons (AL.R.1); Restricted tensor realizations (AL.R.3); SmoothRepresentationsOfLocalGroups Layers SR.2–SR.3 normalized induction and Langlands quotients; SmoothRepresentationsOfLocalGroups SR.4 and **IntegralHeckeAndGaloisDeterminants**, §3a.1, *Normalized Satake coefficients for GLn*, for the unramified Satake polynomials.
 
 ### Examples
 
@@ -1242,7 +1242,7 @@ Work under the following hypotheses. Smoothness and admissibility as in SR.3; no
 
 (Source: Bernstein–Zelevinsky, §5, Theorem 5.16 and Corollary 5.17, p.50, proof in §7, pp.57–62; Cogdell, Fields lectures, Lecture 4, Theorem 4.1, printed p.32.)
 
-*Needs:* **SmoothRepresentationsOfLocalGroups**, SR.2.3 *whittaker-functionals* in every rank, for the Whittaker functionals `Hom_U(V, ψ)`, their Frobenius-reciprocity description and, for `n=2`, the uniqueness theorem; SR.3; SR.5.1 *mirabolic-derivatives* and SR.5.3 *highest-derivative-adapter*.
+*Needs:* **SmoothRepresentationsOfLocalGroups**, SR.2.3 *whittaker-functionals* in every rank, for the Whittaker functionals `Hom_U(V, ψ)`, their Frobenius-reciprocity description and, for `n=2`, the uniqueness theorem; SmoothRepresentationsOfLocalGroups Layer SR.3; SmoothRepresentationsOfLocalGroups §SR.5.1 *mirabolic-derivatives* and SmoothRepresentationsOfLocalGroups §SR.5.3 *highest-derivative-adapter*.
 
 #### AL.3.1.2 The Whittaker realization
 
@@ -1396,7 +1396,7 @@ Let F be a nonarchimedean local field, `n≥1`, and `π` an irreducible admissib
 
 (Source: Humphries, Godement–Jacquet tests, §2, p.2, Theorems 3.2 and 3.7, pp.3–4, citing JPSS, Théorèmes (4)–(5); Cogdell, Fields lectures, Lecture 6, Theorem 6.3, printed pp.49–50, for the last-row `K₁` form; Atobe–Kondo–Yasuda, Theorem 1.1, pp.3–4, and Theorems 2.1–2.2, for the characteristic-zero comparison with their general newforms, generic case λ=(0,…,0,c); Casselman, *On some results of Atkin and Lehner*, Theorem 1 and §3, for GL₂.)
 
-*Needs:* GL₂ newvectors (AL.2.2) for rank two; Local Whittaker uniqueness (AL.3.1.1); The Whittaker realization (AL.3.1.2); The local Rankin–Selberg integrals (AL.3.2.1); The Rankin–Selberg local L-factor (AL.3.2.3); The local Rankin–Selberg functional equation (AL.3.3.2), for the existence of c, dimension one, the essential test and the epsilon-conductor comparison; SR.5.1 *mirabolic-derivatives* and SR.5.3 *highest-derivative-adapter* for their specified derivative contracts; ClassFieldTheory layer 7.
+*Needs:* GL₂ newvectors (AL.2.2) for rank two; Local Whittaker uniqueness (AL.3.1.1); The Whittaker realization (AL.3.1.2); The local Rankin–Selberg integrals (AL.3.2.1); The Rankin–Selberg local L-factor (AL.3.2.3); The local Rankin–Selberg functional equation (AL.3.3.2), for the existence of c, dimension one, the essential test and the epsilon-conductor comparison; SmoothRepresentationsOfLocalGroups §SR.5.1 *mirabolic-derivatives* and SmoothRepresentationsOfLocalGroups §SR.5.3 *highest-derivative-adapter* for their specified derivative contracts; ClassFieldTheory layer 7.
 
 #### AL.3.3.6 The unramified Rankin–Selberg test
 
@@ -1610,7 +1610,7 @@ For a regular algebraic cuspidal `GLₙ` representation over a number field in t
 
 (Source: Clozel, *Motifs et formes automorphes*, §3, Théorème 3.13; Raghuram, §2.5.2.1–§2.5.2.3, pp.24–25, rational Whittaker and geometric models.)
 
-*Needs:* **AutomorphicFormsOnReductiveGroups**, §5.7, Clozel rationality and exact-field finite-part descent; Restricted tensor realizations (AL.R.3); Generic finite-place newforms (AL.3.3.5); ALS.F.7 and ALS.5b.1/ALS.5b.5; Global Whittaker factorization (AL.3.4.2); The analytic proof of strong multiplicity one (AL.3.7.1) and Strong multiplicity one for isobaric sums (AL.3.7.2).
+*Needs:* **AutomorphicFormsOnReductiveGroups**, §5.7, Clozel rationality and exact-field finite-part descent; Restricted tensor realizations (AL.R.3); Generic finite-place newforms (AL.3.3.5); ArithmeticLocallySymmetricSpaces §ALS.F.7 and §ALS.5b.1/§ALS.5b.5; Global Whittaker factorization (AL.3.4.2); The analytic proof of strong multiplicity one (AL.3.7.1) and Strong multiplicity one for isobaric sums (AL.3.7.2).
 
 ### AL.3.8 Central periods
 
@@ -1736,7 +1736,7 @@ For `K=𝔽_q(X)` and `ℓ≠char(𝔽_q)`, every completion `K_v` is a nonarchi
 
 (Source: Deligne, *Les constantes des équations fonctionnelles des fonctions L*, §4.5, pp.537–539, and §8.12, p.572, conductor and norm twist; Serre, *Local Fields*, Ch. IV §2 and Ch. XV §2, ramification and unit filtration; Lafforgue, Appendix B §1a, pp.220–221, local pair factors at the places of a function field; Lafforgue, VI §1a–§1c, Theorems VI.1–VI.2, Lemmas VI.4 and VI.7, pp.152–157; Appendix B, Lemma B.3, Theorems B.8–B.10 and B.13 and proof, pp.221–241; VI §1e, p.159, strong multiplicity one.)
 
-*Needs:* Local Whittaker uniqueness (AL.3.1.1); The Rankin–Selberg local L-factor (AL.3.2.3); Nonarchimedean factors under normalized induction (AL.3.3.1); The local Rankin–Selberg functional equation (AL.3.3.2); The unramified Rankin–Selberg test (AL.3.3.6); The GL(n) cuspidal Fourier expansion (AL.3.4.1), its function-field reconstruction on the curve carriers; ArithmeticGaloisRepresentations Layer 3, especially §§3.1–3.3 and 3.5, for the equal-characteristic Artin/Swan invariant and its integrality; ArithmeticGaloisDuality §R02.3.2 for function-field ideles, idele classes, degree and local-compatible arithmetic reciprocity; Curve additive analysis (AL.0.6.1); the function-field part of Restricted tensor realizations (AL.R.3); SR.1–SR.4 for smooth representations, induction and spherical parameters; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6, F.10.1–F.10.5 for scheme cohomology and local/global traces. Ramified local factor and twist comparisons are constructed before the global converse proof and before rank induction.
+*Needs:* Local Whittaker uniqueness (AL.3.1.1); The Rankin–Selberg local L-factor (AL.3.2.3); Nonarchimedean factors under normalized induction (AL.3.3.1); The local Rankin–Selberg functional equation (AL.3.3.2); The unramified Rankin–Selberg test (AL.3.3.6); The GL(n) cuspidal Fourier expansion (AL.3.4.1), its function-field reconstruction on the curve carriers; ArithmeticGaloisRepresentations Layer 3, especially §§3.1–3.3 and 3.5, for the equal-characteristic Artin/Swan invariant and its integrality; ArithmeticGaloisDuality §R02.3.2 for function-field ideles, idele classes, degree and local-compatible arithmetic reciprocity; Curve additive analysis (AL.0.6.1); the function-field part of Restricted tensor realizations (AL.R.3); SmoothRepresentationsOfLocalGroups Layers SR.1–SR.4 for smooth representations, induction and spherical parameters; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6, F.10.1–F.10.5 for scheme cohomology and local/global traces. Ramified local factor and twist comparisons are constructed before the global converse proof and before rank induction.
 
 #### AL.3.10.4 Ramified rank-one curve reciprocity
 

@@ -668,7 +668,7 @@ One proof route is the following. Apply the finite-family section-neighbourhood 
 - In ℙ², two identical lines give codimension 1 with two equations and are not an input with c=codim Y=2. Two distinct lines meeting in a point have c=2 and dim Y=0.
 - Over the imperfect field k₀=𝔽ₚ(t), xᵖ−t defines a reduced degree-p point, but after adjoining t^(1/p) its equation is (x−t^(1/p))ᵖ. Its geometric reduction has length 1, while the base-changed model has length p. The reduced geometric structure need not descend. This is an algebraic descent Check; it does not assert density of 𝔽ₚ(t) in a perfectoid field (STACKS, tags 020I and 035X; STACKS line 223 and line 229).
 
-*Needs:* §5.3; §6.3; SchemeAndStackFoundations §0.7 (dimension and height bounds); §4.13, gap:ample-generic-cuts (cuts over the infinite dense field); §§5.3–5.4 (Chern classes and degree); AbelianSchemesAndArithmeticModuli §A2.7 `ampleIntersectionPositive` (nonemptiness of positive-dimensional ample cuts).
+*Needs:* §5.3; §6.3; SchemeAndStackFoundations §0.7 (dimension and height bounds); SchemeAndStackFoundations §4.13, gap:ample-generic-cuts (cuts over the infinite dense field); SchemeAndStackFoundations §§5.3–5.4 (Chern classes and degree); AbelianSchemesAndArithmeticModuli §A2.7 `ampleIntersectionPositive` (nonemptiness of positive-dimensional ample cuts).
 
 ### Examples
 

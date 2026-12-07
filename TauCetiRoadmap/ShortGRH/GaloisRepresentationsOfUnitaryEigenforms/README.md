@@ -1997,8 +1997,8 @@ matching and twisted character transfer); `AutomorphicLFunctionsAndLocalFactors 
 `AutomorphicGaloisRepresentationsPartII` AG2.2 (Twisting an essentially self-dual form into unitary type), §AG2.5.14
 (Caraiani’s full away-prime compatibility), §AG2.5.8 (Temperedness of regular unitary-type cuspidal forms);
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §14.1` (Polarized
-away-prime comparison), §15.1 (Trivial-monodromy comparison at the coefficient prime for parameters induced from
-unramified extensions), §16.1 (Galois representations of definite unitary groups).
+away-prime comparison), BaseChangeAndGaloisRepresentationsForUnitaryGroups §15.1 (Trivial-monodromy comparison at the coefficient prime for parameters induced from
+unramified extensions), BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1 (Galois representations of definite unitary groups).
 
 ### 10.6 Weak base change and base change through `GL_n`
 

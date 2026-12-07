@@ -222,7 +222,7 @@ The tube-filtered variant replaces the algebraic filtered term by overconvergent
 
 Independence of the embedding uses the Poincaré lemma for smooth morphisms of embeddings and invariance under proper morphisms of compactifications (HuberKings Proposition 2.1.6, HuberKings line 495; BesserI line 1116–1119), with dagger forms identified with forms on strict neighbourhoods (HuberKings Proposition 2.1.7, HuberKings line 532). For proper X take X̄=Y=X and P=X_K: then I=0, the tube is X_K^an, the filtered component of κ_r is analytification, and proper GAGA on each Ω^j gives the equivalence on the finite stupid filtration.
 
-*Needs:* §2.1; contract `relative-hodge`; contract `rigid-realizations`; ColemanIntegration §L3.Fb.1; EtaleCohomologyFoundations §§G.2–G.3; AdicSpacesPartIV §§F1.5,F1.7; RigidAnalyticGeometry §§8.1,8.4; EnhancedDerivedSheaves §§0.1–0.4; Mathlib `CochainComplex.mappingCone`.
+*Needs:* §2.1; contract `relative-hodge`; contract `rigid-realizations`; ColemanIntegration §L3.Fb.1; EtaleCohomologyFoundations §§G.2–G.3; AdicSpacesPartIV §§F1.5,F1.7; RigidAnalyticGeometry §8.1; AdicSpacesPartIII §R3.7; EnhancedDerivedSheaves §§0.1–0.4; Mathlib `CochainComplex.mappingCone`.
 
 **Checks.**
 
@@ -619,7 +619,7 @@ For every i≥0, prove coherence of R^iu_rig j†O and bijectivity of c_i in eac
 
 Apply relative-rigid-projective-finiteness in (a) and relative-rigid-log-finiteness in (b). Independently apply relative-hodge to the proper de Rham or compactification log-de Rham complex to obtain algebraic finiteness and all filtered-connection hypotheses of 6.2. With coherence established in all degrees, use geometric base change and the absolute/logarithmic comparison to prove c_i invertible and horizontal. Then apply 6.2; rigid coherence supplies no substitute for algebraic finiteness.
 
-*Needs:* §6.1; §6.2; §6.3; contract `relative-rigid-coefficients`; contract `relative-rigid-projective-finiteness`; contract `relative-rigid-log-finiteness`; contract `relative-hodge`; contract `rigid-realizations`; RigidAnalyticGeometry §8.4.
+*Needs:* §6.1; §6.2; §6.3; contract `relative-rigid-coefficients`; contract `relative-rigid-projective-finiteness`; contract `relative-rigid-log-finiteness`; contract `relative-hodge`; contract `rigid-realizations`; AdicSpacesPartIII §R3.7.
 
 **Checks.**
 

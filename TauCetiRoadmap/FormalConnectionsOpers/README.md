@@ -572,7 +572,7 @@ connection isomorphisms with isomorphisms of fibres at `t = 0`.
 
 *Needs:* ComplexComparisonPartII C−1.1 (including its identification of the underlying space of
 `X^an` with `X(ℂ)`), C0.3, C0.4, C5.1, C5.2; ReductiveGroups 3A.5b–3A.5d; ComplexKahlerGeometry
-K3.0, K4; ComplexManifolds Milestones 1, 2, 7; AnalyticToricGeometry L2, L3G, L3, L6; Mathlib
+K3.0, K4; ComplexManifolds Milestones 1, 2, 7; AnalyticToricGeometry Layer 2, Layer 3G, Layer 3, Layer 6; Mathlib
 standard-smooth presentations, `AlgebraicGeometry.Spec.homEquivAlgHom`, Nullstellensatz lemmas;
 Tau Ceti `TauCeti.SchemePointTopology.affineHomeomorph`, gluing with
 `TauCeti.maximalAtlas_chartedSpaceOfIsOpenEmbedding_eq`, and `regularAffinePointHomeomorph`;
@@ -1864,7 +1864,7 @@ ind-scheme comparisons nor their cycle calculations.
   fibrations, of dimension `1 = ℓ(s_i)`; the cell of `1` is the base point, of dimension `0`, and
   the cell of `s₀ s₁` has dimension `2`, with closure containing both `ℙ¹`s.
 
-*Needs:* §3A.5; §§3A.3–3A.4; ReductiveGroups Layers 7, 9; AffineMorseLefschetz A4; §1.2.
+*Needs:* §3A.5; §§3A.3–3A.4; ReductiveGroups Layers 7, 9; AffineMorseLefschetz Layers 4–5; §1.2.
 
 ### 6.4 Deformed affine Springer fibres and the regular-point argument (F6.4)
 
