@@ -513,6 +513,23 @@ substitution; Alpha §1.2 for the topology.
         g = gg.GoalFile(gg.GoalTree(root, gone={"Beta", "Alpha"}), root / "goals" / "G.toml")
         self.assertEqual(self.items(g.text())["Alpha.2.1"]["clauses"].get("held"), "unresolved reference Beta §1.1")
 
+    def test_missing_qualified_roadmap_holds(self) -> None:
+        # with the package prefix any name is a roadmap's, a single word or an acronym too, in code font or not
+        for line, what in (("TauCetiRoadmap.Missing §1.1", "Missing §1.1"), ("TauCetiRoadmap.PDE §1.1", "PDE §1.1"),
+                           ("`TauCetiRoadmap.PDE` §1.1", "PDE §1.1"), ("TauCetiRoadmap.PDE Layer 2", "PDE Layer 2"),
+                           ("TauCetiRoadmap.Missing2006 §1.1", "Missing2006 §1.1")):
+            with self.subTest(line=line):
+                alpha = f"# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* {line}.\n"
+                root = self.tree("qualified", {"Alpha": alpha}, goals={"G": goal(("Alpha", None))})
+                g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "G.toml")
+                self.assertEqual(self.items(g.text())["Alpha.1.1"]["clauses"].get("held"), f"unresolved reference {what}")
+                self.assertIn(f"{what}: no roadmap has that name", gg.diagnostics_text(g.tree, [g]))
+                shutil.rmtree(root)
+        # outside a statement of dependency, or a Lean name under the prefix, it is no citation
+        text = "*Needs:* `TauCetiRoadmap.Foo.bar` §1; TauCetiRoadmap.Foo.Suggested §2; Mathlib.PDE §3."
+        self.assertEqual(gg.gu.unknown_names(text, [(0, len(text))], set()), set())
+        self.assertEqual(gg.gu.unknown_names("TauCetiRoadmap.PDE §1.1", [], set()), set())
+
     def test_archived_section_that_does_not_exist(self) -> None:
         # Completed/Beta defines §1.1 only: a citation of its §9.9 is unresolved and holds, its §1.1 is done
         alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §9.9.\n\n### 1.2 Second\n\n*Needs:* Beta §1.1.\n"
@@ -860,6 +877,13 @@ end Demo
         self.assertEqual(changed("    open Nat in\n    trivial", "    exact trivial"), [])
         self.assertEqual(gg.lean_signatures(lean)["Demo.same"][0],
                          "namespace Demo\n  variable {n : Nat}\n  theorem same : n = n")
+        # a context command indented deeper than the command before it, or than column zero, is still in scope
+        for lean in ("  variable {n : Nat}\n  theorem same : n = n := rfl\n",
+                     "namespace Demo\ntheorem seed : True := trivial\n  variable {n : Nat}\n"
+                     "  theorem same : n = n := rfl\nend Demo\n"):
+            path.write_text(lean, encoding="utf-8")
+            first = self.fingerprints(root, "All")
+            self.assertEqual(changed("variable {n : Nat}", "variable {n : Int}"), ["Lean.1.1"])
 
     def test_umbrella_and_goal_share_fingerprints(self) -> None:
         # an umbrella's target list and a goal's items file give one section one fingerprint, under one rule
@@ -972,6 +996,12 @@ end Demo
         code, output = validate(alpha.replace("*Needs:* Beta §1.1;", "*Needs:* Beta §1.1; MissingRoadmap §1.1;"))
         self.assertEqual(code, 1, output)
         self.assertIn("  - G: `Alpha.1.1`: unresolved reference MissingRoadmap §1.1\n", output)
+        # so is one of a single word or an acronym under the package prefix
+        for name in ("Missing", "PDE"):
+            code, output = validate(alpha.replace("*Needs:* Beta §1.1;",
+                                                  f"*Needs:* Beta §1.1; TauCetiRoadmap.{name} §1.1;"))
+            self.assertEqual(code, 1, output)
+            self.assertIn(f"  - G: `Alpha.1.1`: unresolved reference {name} §1.1\n", output)
 
     def test_assignable(self) -> None:
         # an assignable goal with a held route choice, a cycle set aside, an archived root and a recorded clause
