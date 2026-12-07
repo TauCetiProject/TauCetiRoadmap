@@ -962,7 +962,7 @@ For every Newton class `b` of the compact datum, define `Mant_{b,μ}(ρ)` by the
 
 Throughout this target, mantovan’s cohomology, smooth derived Ext, towers and actions for the chosen compact Drinfeld model; the dimension twist is included.
 
-*Needs:* §AG2.1a.8 (Raw nearby-cycle and stratum traces); EndoscopicTransferAndUnitaryTraceComparison §§7.6–7.10; SmoothRepresentationsOfLocalGroups SR.0 / derived-extension.
+*Needs:* §AG2.1a.8 (Raw nearby-cycle and stratum traces); EndoscopicTransferAndUnitaryTraceComparison §§7.6–7.10; SmoothRepresentationsOfLocalGroups §SR.0d.1 (derived category of smooth representations and its Ext).
 
 (Sources: Shin, §2.2, Mantovan functor (2.1), p. 9; Proposition 5.2, p. 34.)
 
@@ -1972,7 +1972,7 @@ filtered de Rham realization gives `HT_τ={a_{π,τ,i}+n−i : 1≤i≤n}`. At s
 
 Throughout this target, aG2.1a first supplies the raw smooth proper PEL or Kuga–Sato realization, algebraic coefficient representation, cohomological degree, commuting Schur/isotypic idempotents, multiplicity and Tate twist. A statement of good-place attachment by itself does not supply these geometric data. The claimed good or strictly semistable reduction belongs to that realization and the specified local model. Comparison is applied to its cohomology before any admissibility conclusion about the attached representation.
 
-*Needs:* §AG2.1a.1 (compact unitary PEL instance); §AG2.1a.3 (corrected Kuga–Sato coefficient projector); §AG2.0.6 (Hodge multiset); §AG2.P.2 (finite-coefficient periods and comparison); §AG2.1a.2 (Shin raw-cohomology adapter); §AG2.1a.4 (projector degree identity).
+*Needs:* §AG2.1a.1 (compact unitary PEL instance); §AG2.1a.3 (corrected Kuga–Sato coefficient projector); §AG2.0.6 (Hodge multiset); §AG2.P.2 (finite-coefficient periods and comparison); §AG2.1a.2 (Shin raw-cohomology adapter); §AG2.1a.4 (projector degree identity); §AG2.2.1 (Shin-regular geometric existence).
 
 (Sources: CH, §1.4–1.5, Theorem 1.4 and formula (1.6), pp.5–7.)
 
