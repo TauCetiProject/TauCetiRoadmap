@@ -239,7 +239,7 @@ identifies T_n with tr̂ through `presentedTLEquiv`.
 Return to the cup. The positive form ε^n T_n(x†x) on TL_n(εd) is, for either
 sign, the pullback of Subfactors 3.2's form T_n(y†y) on TL_n(d), through the
 identity or through s. Deduce that d lies in `jonesLoopParameters` by
-Subfactors 3.2's pullback criterion, that the kernel of Φ_R on TL_n(εd) is the
+Subfactors 3.3's pullback criterion, that the kernel of Φ_R on TL_n(εd) is the
 trace radical, carried through s when ε=−1, and that Φ_R induces injective
 *-homomorphisms Q_n→End(X^⊗n), compatible with strand inclusions and
 precomposed with s⁻¹ when ε=−1. Both presentations send the normalized

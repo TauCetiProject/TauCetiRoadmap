@@ -518,7 +518,7 @@ relation `e_i² = δe_i` exactly when δ is real.
 *Needs:* Tau Ceti `e_ne_zero_two`, `strandIncl` and the presentation in the Tau Ceti supplier
 contract; Mathlib `FreeAlgebra`, `RingQuot.lift`, `MulOpposite`.
 
-### 3.2 Markov uniqueness, Jones–Wenzl projections and Jones's positivity theorem
+### 3.2 Markov uniqueness, Jones–Wenzl projections and the trace form
 
 Prove the following structural facts from the three defining relations, for every δ ∈ ℂ unless a
 hypothesis is stated.
@@ -550,52 +550,20 @@ For real δ define the Hermitian form `H_n(x, y) = T_n(x† y)`.
 - The trace radical `R_n = {x : T_n(xy) = 0 for all y}` is a two-sided ideal stable under `†`. It
   is distinct from the Jacobson radical.
 
-The headline is Jones's theorem, `markovTrace_nonneg_iff`: for `δ > 0`, the value
-`T_n(x† x)` is real and nonnegative for every n and x exactly when δ lies in
-`jonesLoopParameters = {2cos(π/m) : m ≥ 3} ∪ [2,∞)` (ibid., Theorem 4.3.17, printed p. 150, for
-necessity). The refinement `markovTrace_nonneg_iff_lt_floor` covers inadmissible δ with
-`0 < δ < 2`. Write `δ = 2cos θ` with `0 < θ < π/2` and put `k = ⌊π/θ⌋`. Then `T_n` is positive
-semidefinite exactly when `n < k` (ibid., Lemma 4.3.8, printed p. 147, and §4.4).
-
-The proof route has three parts.
-
-- **Necessity.** The quantum integers `[j] = sin(jθ)/sin θ` are positive for `j ≤ k`, and
-  `[k+1] < 0`. So `f_k` exists, it is `†`-invariant, and `T_k(f_k† f_k) = T_k(f_k) = [k+1] < 0`.
-  Its image at level `n ≥ k` has trace `δ^(n−k)[k+1] < 0`. The trigonometric case analysis covers
-  rational `θ/π` that are not reciprocals of integers.
-- **Sufficiency.** For admissible δ, 3.3 gives a *-representation `π_n` of `TL_n` with a positive
-  trace `τ_n` and `τ_n ∘ π_n = T_n`, so `T_n(x† x) = τ_n(π_n(x)* π_n(x)) ≥ 0`. At `δ = 2` there is
-  no division by `q − q⁻¹`: the weights are `[t+1] = t+1`.
-- **Below the first bad level.** For `n < k` the same construction on paths of length at most n on
-  the half-line uses only the weights `[1], …, [n+1]`, all positive, and Markov uniqueness up to
-  level n identifies its trace with `T_n`.
-
-Prove the consequences used later.
-
-- Cauchy–Schwarz holds for `H_n`, and `{x : H_n(x,x) = 0} = R_n`.
-- **Pullback criterion.** Let `ρ_n` be compatible *-homomorphisms from `TL_n(ℂ,δ)` into
-  *-algebras `B_n` carrying positive tracial functionals `σ_n` with `σ_n ∘ ρ_n = δ⁻ⁿ T_n`. Then δ
-  is admissible. Injectivity of `ρ_n` is not needed.
+Jones's positivity theorem, its proof and its consequences are stated in 3.3, after the path models
+that give sufficiency.
 
 **Checks.**
 
-- At `δ = 1/2`, `f_2 = 1 − δ⁻¹e` is a self-adjoint idempotent with `T_2(f_2) = δ² − 1 = −3/4`.
-  Here `θ = arccos(1/4)` and `k = ⌊π/θ⌋ = 2`.
-- At `δ = 0`, `T_n = 0` for `n > 0` and `T_0` is the identity. So the forms are trivially
-  positive semidefinite while `0 ∉ jonesLoopParameters`, which is why the hypothesis `δ > 0` is
-  needed.
-- At negative δ, `T_1(1) = δ < 0`.
-- For δ just below `√2`, `k = 3`: `T_2(f_2) = δ² − 1 > 0`, while `T_3(f_3) = [4] = δ³ − 2δ < 0`.
-- At `δ = √2` (m = 4), `[4] = 0`, and the trace vanishes on `f_3` without becoming negative.
 - The recursion gives `f_2 = 1 − δ⁻¹U_1` and `T_2(f_2) = δ² − δ⁻¹·δ = δ² − 1 = [3]`. A
   recursion with coefficient `[j+1]/[j]` instead gives `1 − δU_1`, which is not idempotent
   unless `δ² = 1`.
 
-*Needs:* 3.1; 3.3 for sufficiency; Tau Ceti `markovTrace`, `markovTrace_one`,
+*Needs:* 3.1; Tau Ceti `markovTrace`, `markovTrace_one`,
 `markovTrace_mul_comm`, `markovTrace_strandIncl`, `markovTrace_strandIncl_mul_e_last`; Mathlib
 `Real.arccos`.
 
-### 3.3 Positive path models, Jones quotients and their C*-tower
+### 3.3 Positive path models, Jones's positivity theorem, Jones quotients and their C*-tower
 
 Let Γ be the half-line graph with vertices `0, 1, 2, …` when `δ ≥ 2`, and the Dynkin graph
 `A_(m−1)` with vertices `0, …, m−2` when `δ = 2cos(π/m)`, `m ≥ 3`. Vertex t has weight `[t+1]`,
@@ -636,6 +604,33 @@ For every admissible δ, apply it to `Q_n`, and prove the following.
 - The GNS representation on `L²(B_δ, τ)` is faithful. Its weak closure carries the normal
   extension of τ and the extended expectations (VonNeumannAlgebras V4.Normality, V6).
 
+**Jones's positivity theorem.** The headline is Jones's theorem, `markovTrace_nonneg_iff`: for `δ > 0`, the value
+`T_n(x† x)` is real and nonnegative for every n and x exactly when δ lies in
+`jonesLoopParameters = {2cos(π/m) : m ≥ 3} ∪ [2,∞)` (ibid., Theorem 4.3.17, printed p. 150, for
+necessity). The refinement `markovTrace_nonneg_iff_lt_floor` covers inadmissible δ with
+`0 < δ < 2`. Write `δ = 2cos θ` with `0 < θ < π/2` and put `k = ⌊π/θ⌋`. Then `T_n` is positive
+semidefinite exactly when `n < k` (ibid., Lemma 4.3.8, printed p. 147, and §4.4).
+
+The proof route has three parts.
+
+- **Necessity.** The quantum integers `[j] = sin(jθ)/sin θ` are positive for `j ≤ k`, and
+  `[k+1] < 0`. So `f_k` exists, it is `†`-invariant, and `T_k(f_k† f_k) = T_k(f_k) = [k+1] < 0`.
+  Its image at level `n ≥ k` has trace `δ^(n−k)[k+1] < 0`. The trigonometric case analysis covers
+  rational `θ/π` that are not reciprocals of integers.
+- **Sufficiency.** For admissible δ, the path model above gives a *-representation `π_n` of `TL_n` with a positive
+  trace `τ_n` and `τ_n ∘ π_n = T_n`, so `T_n(x† x) = τ_n(π_n(x)* π_n(x)) ≥ 0`. At `δ = 2` there is
+  no division by `q − q⁻¹`: the weights are `[t+1] = t+1`.
+- **Below the first bad level.** For `n < k` the same construction on paths of length at most n on
+  the half-line uses only the weights `[1], …, [n+1]`, all positive, and Markov uniqueness up to
+  level n identifies its trace with `T_n`.
+
+Prove the consequences used later.
+
+- Cauchy–Schwarz holds for `H_n`, and `{x : H_n(x,x) = 0} = R_n`.
+- **Pullback criterion.** Let `ρ_n` be compatible *-homomorphisms from `TL_n(ℂ,δ)` into
+  *-algebras `B_n` carrying positive tracial functionals `σ_n` with `σ_n ∘ ρ_n = δ⁻ⁿ T_n`. Then δ
+  is admissible. Injectivity of `ρ_n` is not needed.
+
 **Checks.**
 
 - At `δ = 1` (m = 3), Γ = `A_2` has vertices 0 and 1, there is one n-step path from 0 for each
@@ -649,8 +644,16 @@ For every admissible δ, apply it to `Q_n`, and prove the following.
 - The Markov formula at `n = 1`, `x = 1`: `τ_2(p_1) = δ⁻¹ T_2(U_1) = δ⁻¹·δ = 1 = δ⁻¹ τ_1(1)`, since
   `τ_1(1) = δ`. The factor `δ⁻²` belongs to the normalised traces only: `tr_2(p_1) = δ⁻² =
   δ⁻² tr_1(1)`. At `n = 2`, `x = U_1`: `τ_3(ι(U_1) p_2) = δ⁻¹ T_2(U_1) = 1 = δ⁻¹ τ_2(U_1)`.
+- At `δ = 1/2`, `f_2 = 1 − δ⁻¹e` is a self-adjoint idempotent with `T_2(f_2) = δ² − 1 = −3/4`.
+  Here `θ = arccos(1/4)` and `k = ⌊π/θ⌋ = 2`.
+- At `δ = 0`, `T_n = 0` for `n > 0` and `T_0` is the identity. So the forms are trivially
+  positive semidefinite while `0 ∉ jonesLoopParameters`, which is why the hypothesis `δ > 0` is
+  needed.
+- At negative δ, `T_1(1) = δ < 0`.
+- For δ just below `√2`, `k = 3`: `T_2(f_2) = δ² − 1 > 0`, while `T_3(f_3) = [4] = δ³ − 2δ < 0`.
+- At `δ = √2` (m = 4), `[4] = 0`, and the trace vanishes on `f_3` without becoming negative.
 
-*Needs:* 3.1 and the normal form, Markov uniqueness and quantum integers of 3.2; Tau Ceti
+*Needs:* 3.1 and the normal form, Markov uniqueness, quantum integers, Jones–Wenzl projections and trace radical of 3.2; Tau Ceti
 `lift`, `lift_e`, `hom_ext`; CStarAlgebras C5; VonNeumannAlgebras V4.Normality, V6.
 
 ### 3.4 The Temperley–Lieb action in the Jones tower
@@ -683,7 +686,7 @@ Prove Jones's index restriction
 [M:N] ∈ {4cos²(π/m) : m ≥ 3} ∪ [4,∞]
 ```
 
-for every II₁ subfactor, from the pullback criterion of 3.2 applied to 3.4 (Jones–Sunder,
+for every II₁ subfactor, from the pullback criterion of 3.3 applied to 3.4 (Jones–Sunder,
 Theorem 2.3.8 for the restriction clause). Infinite index lies in the extended interval, and only
 the finite case uses δ and the action. The restriction does not depend on realisation. At finite
 index prove the following.
@@ -702,7 +705,7 @@ index prove the following.
 - `δ² ∈ [4,∞)` exactly when `δ ≥ 2`. This matches the two clauses of `jonesLoopParameters`
   under `d = δ²`.
 
-*Needs:* 2.2, 3.2, 3.4.
+*Needs:* 2.2, 3.2, 3.3, 3.4.
 
 ### Examples
 
@@ -936,7 +939,7 @@ the whole shaded operad, and give normal forms. The relations are:
 
 A subfactor planar algebra is connected, finite-dimensional at each level, positive and
 spherical, with common circle value δ. Derive its finite C*-box algebras and Markov tower.
-Construct the universal Temperley–Lieb box action, compare its closure trace, and apply 3.2's
+Construct the universal Temperley–Lieb box action, compare its closure trace, and apply 3.3's
 pullback criterion directly. Build the Temperley–Lieb and finite-group planar algebras as tangle
 algebras.
 
@@ -1785,7 +1788,7 @@ antisymmetric Fock space, quasi-free states and Bogoliubov functoriality for uni
   Exercise 4.2.6, printed p. 146, the Markov property (3.2); Exercise 4.3.3 and Lemma 4.3.4,
   printed pp. 146–147, the quantum integers (3.2); Definition 4.3.10, Proposition 4.3.14 and
   Exercises 4.3.15–4.3.16, printed pp. 148–149, the Jones–Wenzl projections (3.2); Lemma 4.3.8
-  and Theorem 4.3.17, printed pp. 147 and 150 (3.2); §4.4, (TB1)–(TB7), printed pp. 154–155,
+  and Theorem 4.3.17, printed pp. 147 and 150 (3.3); §4.4, (TB1)–(TB7), printed pp. 154–155,
   the tree bases and semisimplicity (3.3); §4.5, Definition 4.5.1 and Facts 4.5.5, printed
   pp. 158–159, the root-of-unity quotient (3.3).
 - Jones, *Planar algebras I*, arXiv:math/9909027, §§1–4 and Theorems 4.2.1 and 4.3.1 (6.1, 6.4).

@@ -3894,7 +3894,7 @@ algebra.
 **Positive analytic comparison.** For real t>0 take u=√t>0, so δ=u+u⁻¹≥2; for k≥3 take
 u=exp(πi/k), t=exp(2πi/k), δ=2cos(π/k), the other roots transported by the sign isomorphism
 `u ↦ −u`. At these δ, with the native trace at q=−u and Subfactors §3.1's adjoint fixing every
-E_i, consume Jones's positivity theorem `markovTrace_nonneg_iff` (Subfactors §3.2): the form
+E_i, consume Jones's positivity theorem `markovTrace_nonneg_iff` (Subfactors §3.3): the form
 (x,y)↦tr_n(xy*) on TL_n(ℂ,δ) is positive semidefinite; its radical R_n is the trace radical, a
 two-sided ideal (§3.2); the quotient Q_n=TL_n/R_n is a finite direct sum of matrix algebras on
 which tr_n descends to a faithful normalized positive trace, and R_n=0 for δ≥2, so for real t>0
