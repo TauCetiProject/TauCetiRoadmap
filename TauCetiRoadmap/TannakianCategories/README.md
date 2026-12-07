@@ -135,7 +135,8 @@ modules (SchemeAndStackFoundations §1.1, `qcoh_fpqc_descent`).
 
 - On `C = Vect_fd(k)` with `ω` the scalar extension over `R`, `Aut^⊗_R(ω)` is the trivial group
   scheme and `Aut^⊗_k(ω)` is the trivial groupoid `Spec(R ⊗_k R) ⇒ Spec R`.
-- The zero natural transformation is not a tensor morphism, since it does not preserve the unit.
+- Over a nonzero `R`, the zero natural transformation is not a tensor morphism, since it does not
+  preserve the unit.
 
 ### 0.3 The stack of fiber functors
 
@@ -323,7 +324,7 @@ NonsymmetricTannakaReconstruction, Conventions (corings, bialgebroids, Hopf alge
 - For `S = Spec k`, a `k`-groupoid acting on `S` is an affine group scheme and `Rep(S : G)` is
   `Rep_k(G)`.
 - The trivial groupoid `S × S ⇒ S` has `L = B ⊗_k B`; its representations are `B`-modules with
-  descent data along `k → B`, equivalent to finite-dimensional `k`-vector spaces.
+  descent data along `k → B`, equivalent for `B ≠ 0` to finite-dimensional `k`-vector spaces.
 - For a finite Galois extension `B = k'` with group `Γ`, the groupoid `Spec k' × Γ ⇒ Spec k'`
   (constant group scheme acting through the Galois action) has `L = k' ⊗_k k' ≅ ∏_Γ k'`.
 
@@ -457,19 +458,25 @@ torsors); §1.3 for the neutral comparison.
 For an affine group scheme `G` over `k`, prove that `Φ ↦ Φ_k(G_r)` (evaluation at `G` as a right
 torsor) is a tensor equivalence `Rep_k(TORS(G)) ≃ Rep_k(G)` (Deligne–Milne, Example 3.6, p.32). For
 an affine gerbe `𝒢` over `k` construct the morphism of gerbes `𝒢 → FIB(Rep_k(𝒢))`, attaching to an
-object `Q` over `Spec R` the fiber functor `F ↦ F(Q)`, and prove it is an equivalence when `𝒢` is
-algebraic (its automorphism group schemes are of finite type) or when its band is defined by an
-affine group scheme over `k` (Deligne–Milne, 3.14, p.35, citing Saavedra Rivano III 3.2.5).
-Consequently, `C ↦ FIB(C)` and `𝒢 ↦ Rep_k(𝒢)` are mutually inverse between tensor-equivalence
-classes of algebraic Tannakian categories over `k` and equivalence classes of algebraic affine
-gerbes over `k`. For a commutative algebraic group scheme `A` over `k`, the algebraic Tannakian
-categories whose gerbe is an `A`-gerbe are thereby classified, up to band-preserving equivalence of
-gerbes, by `H²_fpqc(k, A)`, through the classification of AlgebraicModuliForArithmeticGeometry
-§4.20 (whose cohomological hypotheses are verified for `(Aff_k, fpqc)` and commutative affine
-`A` as part of this target).
+object `Q` over `Spec R` the fiber functor `F ↦ F(Q)`, and prove it is an equivalence (Deligne
+1990, (3.2.1) and 3.4–3.6, pp.129–131, with Théorème 1.12(iii); Deligne–Milne, 3.14, p.35, gives
+the cases of an algebraic `𝒢` and of a band defined by an affine group scheme over `k`, citing
+Saavedra Rivano III 3.2.5, and leaves the general case as a question). *Route.* Choose an object
+`Q` of `𝒢` over the spectrum `S` of a field; its groupoid of `k`-automorphisms `G_Q` is affine and
+faithfully flat over `S × S`, and evaluation at `Q` identifies `Rep_k(𝒢)` with `Rep(S : G_Q)`
+(Deligne 1990, (3.2.1), 3.4 and 3.6), a tensor category over `k` with the forgetful fiber functor
+`ω_Q` (§2.1), hence Tannakian. The morphism sends `Q` to `ω_Q` and induces `G_Q → Aut^⊗_k(ω_Q)`,
+an isomorphism by §2.2(iii); a morphism of gerbes that is an isomorphism on the automorphism sheaf
+of one object over a nonempty base is an equivalence (Deligne 1990, 3.5). Consequently,
+`C ↦ FIB(C)` and `𝒢 ↦ Rep_k(𝒢)` are mutually inverse between tensor-equivalence classes of
+Tannakian categories over `k` and equivalence classes of affine gerbes over `k`. For a commutative
+affine group scheme `A` over `k`, the Tannakian categories whose gerbe is an `A`-gerbe are thereby
+classified, up to band-preserving equivalence of gerbes, by `H²_fpqc(k, A)`, through the
+classification of AlgebraicModuliForArithmeticGeometry §4.20 (whose cohomological hypotheses are
+verified for `(Aff_k, fpqc)` and commutative affine `A` as part of this target).
 
-*Needs:* §3.2; AlgebraicModuliForArithmeticGeometry §§4.1–4.2, 4.6 and 4.12 (gerbes, bandings,
-descended bands, object descent) and §4.20 (the `H²` classification of banded gerbes).
+*Needs:* §§2.1–2.2, 3.2; AlgebraicModuliForArithmeticGeometry §§4.1–4.2, 4.6 and 4.12 (gerbes,
+bandings, descended bands, object descent) and §4.20 (the `H²` classification of banded gerbes).
 
 **Checks.**
 
@@ -759,8 +766,8 @@ algebroids, their representation categories, Deligne's reconstruction theorem (d
 nonsymmetric reconstruction over a base, with faithful flatness over an arbitrary field) with its
 converse, disjoint sums, fpqc local isomorphism of fiber functors, and the fundamental group `π(C)`
 (Layer 2); non-neutral Tannakian categories, the affine gerbe of fiber functors, representations of
-gerbes, the classification of algebraic Tannakian categories by algebraic affine gerbes, algebraic
-Tannakian categories and their neutralization over finite extensions (Layer 3); modules in a tensor
+gerbes, the classification of Tannakian categories by affine gerbes, algebraic Tannakian
+categories and their neutralization over finite extensions (Layer 3); modules in a tensor
 category, scalar extension, faithfully flat descent of representation categories, the stack
 `R ↦ C_R`, finite and Galois descent of Tannakian categories, super fiber functors and Deligne's
 theorem on tensor categories of moderate growth, Deligne's dimension criterion as its corollary, and
@@ -878,8 +885,8 @@ is the Verlinde category `Ver_p`; used in §4.4.
 - P. Deligne, *Catégories tannakiennes*, in The Grothendieck Festschrift, Vol. II, Progr. Math. 87,
   Birkhäuser, 1990, pp.111–195.
   [Author scan](https://publications.ias.edu/sites/default/files/60_categoriestanna.pdf). §1 (1.6,
-  1.9–1.16, pp.113–118), 2.5 (p.122), 2.10 (p.124), 2.13 (p.125), 3.11, §§4–6, Théorème 7.1
-  (p.165), §8 (8.11–8.13, p.181).
+  1.9–1.16, pp.113–118), 2.5 (p.122), 2.10 (p.124), 2.13 (p.125), (3.2.1) and 3.4–3.6
+  (pp.129–131), 3.11, §§4–6, Théorème 7.1 (p.165), §8 (8.11–8.13, p.181).
 - P. Deligne and J. S. Milne,
   [*Tannakian categories*](https://www.jmilne.org/math/xnotes/tc2018.pdf), revised version of LNM
   900 (1982), dated November 4, 2018. Propositions 1.9, 1.13, 1.16; Theorem 3.2 and Remark 3.3,
