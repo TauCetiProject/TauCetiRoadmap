@@ -2625,13 +2625,13 @@ bounded subgroup of `G(K)¹` is the stabilizer of a point (the converse fails: f
 stabilizer of an interior point of an edge is the Iwahori, which is not maximal); for `G` simply
 connected semisimple the maximal bounded subgroups are the maximal parahorics, the stabilizers of
 vertices, and their conjugacy classes correspond to the vertices of a closed chamber, since `G(K)`
-acts type-preservingly when `G` is simply connected. (4) Fixed points of a compact `H ⊂ G(E)`
-persist in `B(G,E')` for every finite `E'/E`, through the equivariant map of
-*building-field-extension-embedding*. The proposed Lean statement is
+acts type-preservingly when `G` is simply connected. Clause (4), the persistence of fixed points
+under finite extensions, is RG2.2.3 *fixed-points-under-field-extension*, stated after the
+extension embedding. The proposed Lean statement is
 *Building.exists_fixedPoint_of_bounded* (a subgroup
 of `G(K)` with a bounded orbit fixes a point of `B`) ([Bruhat–Tits I], 3.2.1–3.2.4 and Thm 3.3.1
 with Cors. 3.3.2–3.3.3, pp. 63–65; [Garrett], §§14.6–14.8, pp. 229–236). *Needs:*
-*building-metric*; *building-field-extension-embedding* for (4).
+*building-metric*.
 *Lean:* none (README-only).
 
 **Checks.**
@@ -2844,6 +2844,12 @@ root-group filtrations. Construction and transitivity do not use a fixed-point e
 - `Building.pointsExtension_apply` — the image of `g` takes the value `g(a) ∈ K ⊆ K'` on the element
   presenting `1 ⊗ a`.
 
+**Fixed points under finite extensions.** (*fixed-points-under-field-extension*) This is clause (4)
+of RG2.2.1 *bruhat-tits-fixed-point-theorem*, in its notation. (4) Fixed points of a compact
+`H ⊂ G(E)` persist in `B(G,E')` for every finite `E'/E`, through the equivariant map of
+*building-field-extension-embedding*. *Needs:* *building-field-extension-embedding*.
+*Lean:* none (README-only).
+
 **Unramified descent of the building.** (*unramified-descent-of-building*) Let `K` be henselian,
 discretely valued, with perfect residue field, `K^sh` its strict henselization and
 `Σ := Gal(K^sh/K)`. The `G(K)`-equivariant isometry `j : B(G,K) → B(G,K^sh)` has as image the
@@ -2871,14 +2877,14 @@ actions on reductive groups and buildings*, Invent. Math. 147 (2002), Thm. 2.1, 
 disconnected (inversion on `G_m` has fixed points `μ_2`), which is why the reductivity clause
 concerns the identity component only. If `k = K` is henselian and discretely valued, `Θ` acts on
 `B(H,K)` by transport of structure, by isometries for a `Θ`-invariant scalar product, compatibly
-with the action of `H(K)` ([Bruhat–Tits II], 4.2.12, p. 92; [Prasad], §2.4, p. 6). In Lean,
+with the action of `H(K)` ([Bruhat–Tits II], 4.2.12, p. 92; [Prasad], §2.4, p. 6). The model
+clause is *finite-group-fixed-points-model* of RG2.3.3. In Lean,
 `TameDescent.smooth_fixedPoints` (a surjective Hopf map `H → H'` onto a smooth `H'` whose `R`-points
 are the `Θ`-fixed points of `H(R)` for every `k`-algebra `R`; its signature also covers any
 smooth affine finite-type group over a commutative ring with `|Θ|` invertible) ([Edixhoven], Props. 3.1 and 3.4,
-pp. 293–294). *Needs (field clause):* ReductiveGroups layer 6;
-RG2.0a *tame-fixed-points-of-weil-restriction*. *Needs (building action):* *building*;
-*building-independence-of-choices*; a `Θ`-invariant scalar product. The model clause is
-*finite-group-fixed-points-model* of RG2.3.3.
+pp. 293–294). *Needs:* ReductiveGroups layer 6; RG2.0a *tame-fixed-points-of-weil-restriction*
+(these two for the field clause); *building*; *building-independence-of-choices*; a `Θ`-invariant
+scalar product (for the building action).
 *Lean:* `TameDescent.smooth_fixedPoints` (the smooth fixed-group assertion).
 
 **Checks.**
@@ -4084,6 +4090,7 @@ point inside an alcove of `GL_2` is not (*SmoothModel.iwahori_not_reductive*), a
 maximal torus containing the semisimple part `g_s`, `g` lies in the parahoric of a hyperspecial
 vertex of `B(G, F)` ([Kisin–Zhou], Lem. 6.2.1 and its proof, Rem. 6.2.2, arXiv p. 57). *Needs:*
 RG2.2.1 *bruhat-tits-fixed-point-theorem*; RG2.2.3 *building-field-extension-embedding*;
+RG2.2.3 *fixed-points-under-field-extension*;
 *hyperspecial-vertices*; *neron-finite-type-and-connected-models*; ReductiveGroups layer 7.
 *Lean:* none (README-only).
 
@@ -4985,7 +4992,7 @@ RG2.2.3 *weil-restriction-building*, the stabilizer models correspond: the one f
 `Res_{O_{K'}/O_K}` of the one for `G'`, a consequence of the identification of fixers and of the
 characterization of `𝒢_Ω` by its strictly henselian points ([Kisin–Pappas–Zhou], §2.1.2, p. 11;
 [Bruhat–Tits II], 4.2.12 and 4.2.9, pp. 91–93). *Needs:* RG2.2.3 *weil-restriction-building*;
-*bruhat-tits-group-scheme*; *extension-principle*.
+*bruhat-tits-group-scheme*; *extension-principle*; RG2.0a *integral-weil-restriction*.
 *Lean:* none (README-only).
 
 **Twisted Levi subgroups and their buildings.** (*twisted-levi-subgroup*) A smooth closed subgroup
@@ -5025,9 +5032,10 @@ ReductiveGroups layer 7.
 
 ### RG2.3.9 Kottwitz kernels of tori and their Néron models
 
-`torus_ker_connected` and `torus_ft_iff` describe the Kottwitz map of a torus through its Néron
-models: `ker κ_T` is the group of integral points of the connected Néron model `𝒯°`, and the integral
-points of the finite-type Néron model `𝒯` are `κ_T^{-1}((X_*(T)_I)_tors)` ([Haines–Rapoport],
+For `L` and `T` as in RG2.1 *kottwitz-homomorphism-torus*, `torus_ker_connected` and `torus_ft_iff`
+describe the Kottwitz map of a torus through its Néron models: `ker κ_T` is the group of integral
+points of the connected Néron model `𝒯°`, and the integral points of the finite-type Néron model
+`𝒯` are `κ_T^{-1}((X_*(T)_I)_tors)` ([Haines–Rapoport],
 proof of Lemma 5, p. 3, citing [Rapoport]; [Pappas–Rapoport], §5.a, p. 20; [Bruhat–Tits II],
 4.4.12, pp. 110–111; [Kisin–Zhou], §2.4.1, pp. 12–13, over `Ŏ`). *Needs:*
 *neron-finite-type-and-connected-models*; RG2.1 *kottwitz-homomorphism-torus*.
@@ -5147,9 +5155,9 @@ With the parahoric subgroups of RG2.3 in hand, this layer defines the Iwahori–
 `W̃ = N(K)/Z(K)_0` with its exact sequences, its length function and its Bruhat order, and proves the
 Iwahori–Bruhat decomposition together with the affine Tits system of the subgroup generated by the
 parahorics (the abstract BN-pair theory is Tau Ceti's `TitsSystem`), the Kottwitz quotient
-`G(K) → Ω` and the surjectivity of the Kottwitz map on rational points, the parahoric double-coset
-formula, the multiplication and the cardinalities of Iwahori double cosets, and the finiteness of a
-compact double coset with its index formula (the Cartan double-coset set itself is infinite). It then
+`G(K) → Ω`, the parahoric double-coset formula, the multiplication and the cardinalities of Iwahori
+double cosets, and the finiteness of a compact double coset with its index formula (the Cartan
+double-coset set itself is infinite). It then
 treats dominant inertia-coinvariant cocharacters, the length formula for translations, the dominant
 normal form and the `μ`-admissible sets, the Cartan and Iwasawa decompositions at a special point
 in their exact generality, unimodularity, the parabolic modulus and the Iwasawa integration
@@ -5559,14 +5567,14 @@ root datum). *Needs:* RG2.3 *moy-prasad-filtration*; RG2.3 *parahoric-subgroup*;
 
 **Cardinalities of Iwahori double cosets.** (*double-coset-cardinalities*) Let `I` be the Iwahori of a
 `σ`-stable alcove, `Ĭ` and `Ĭ_n` the corresponding groups over `L`, `I_n` (`n ≥ 1`) its Moy–Prasad
-subgroups, and `ℓ̆` the length of `W̃_L` restricted to `W̃_E = (W̃_L)^σ`. First, `#(IẇI/I) = q^{ℓ̆(w)}`;
+subgroups, and `ℓ̆` the length of `W̃_L` restricted to `W̃_E = (W̃_L)^σ`. Then `#(IẇI/I) = q^{ℓ̆(w)}`;
 for `s ∈ S̃`, `ℓ(s) = 1` while `ĬṡĬ/Ĭ` is an affine space over `κ̄` of dimension `ℓ̆(s)`, and
 `ℓ̆(s) = 1` iff the `σ`-orbit of `s` in `S̃_L` is a singleton; `ℓ̆ = ℓ` when `G` is residually split, in
-particular when `G` is split. This ordinary Iwahori count does not assume
-*positive-depth-intersection-presentation*; the counts at positive level `n` are RG2.4.5's
-([He 2018], Lem. 4.5, p. 13, Lem. 4.6, pp. 13–14, and the proof of Thm 5.3, p. 16;
-[Richarz], Proposition 1.11, p. 122, and Remark 1.13, p. 124 (arXiv pp. 4–5)). These are statements of
-this document. *Needs:* *simple-cell-multiplication*; *length-and-bruhat-order*.
+particular when `G` is split ([He 2018], the proof of Thm 5.3, p. 16; [Richarz], Proposition 1.11,
+p. 122, and Remark 1.13, p. 124 (arXiv pp. 4–5)). These are statements of this document. This
+ordinary Iwahori count does not assume *positive-depth-intersection-presentation*.
+The counts at positive level `n` are RG2.4.5's. *Needs:* *simple-cell-multiplication*;
+*length-and-bruhat-order*.
 *Lean:* none (README-only).
 
 **Finiteness of compact double cosets.** (*compact-double-coset-finiteness*) Let `G` be a
@@ -6316,7 +6324,8 @@ centralizer of a maximal split torus and `Γ = Gal(ℚ̄_p/ℚ_p)`, both `X_*(T)
 extension; the general form of the second statement is derived here from [Richarz], Lem. 1.3, p. 119,
 and Rem. 1.5, p. 120 (arXiv pp. 2–3), with [Haines–Rapoport], Lem. 17, p. 9); [Kisin], Lem. (1.2.3)
 and Lem. (1.2.4), p. 13 of the linked preprint). *Needs:* *kottwitz-quotient*;
-*iwahori-weyl-exact-sequences*; *frobenius-fixed-coset-lifting*; RG2.1
+*iwahori-weyl-exact-sequences*; RG2.3.7 *lang-theorem*; RG2.3.7 *smooth-model-reduction*; RG2.3.3
+*parahoric-kottwitz-characterization*; RG2.4.4 *cartan-decomposition*; RG2.1
 *kottwitz-homomorphism*.
 *Lean:* none (README-only).
 
