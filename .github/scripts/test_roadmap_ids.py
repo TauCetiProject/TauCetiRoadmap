@@ -84,6 +84,18 @@ class RoadmapIdsTest(unittest.TestCase):
         self.assertIn("TauCetiRoadmap/Gamma/metadata.toml: `id` must be a letter", output)
         self.assertIn("TauCetiRoadmap/Delta/metadata.toml: `id` must be a letter", output)
 
+    def test_directory_name_as_id(self) -> None:
+        # a directory name that is the id is held to the id grammar; a declared id excuses it
+        for name in ("1Alpha", "Bad-Name", "Alpha "):
+            self.roadmap(f"TauCetiRoadmap/{name}")
+        self.roadmap("TauCetiRoadmap/Odd-Name", 'topic = "math.NT"\nid = "OddName"\n')
+        code, output = self.check()
+        self.assertEqual(code, 1, output)
+        problems = [line for line in output.splitlines() if line.startswith("  - ")]
+        self.assertEqual(len(problems), 3, output)
+        for name in ("1Alpha", "Bad-Name", "Alpha "):
+            self.assertIn(f"TauCetiRoadmap/{name}: the directory name {name!r} is the id", output)
+
     def test_archival_keeps_the_id(self) -> None:
         # a roadmap is archived, and a new roadmap later takes its directory name
         self.roadmap("TauCetiRoadmap/Lattices", readme=FORMS)
