@@ -336,8 +336,9 @@ the chosen places; the lattices of that section are here those spanned over the 
 of `V` and of `V′`, which are self-dual because the form is the unit form in the frame at every finite place. So the
 conclusion of 2.2 is a consequence of §13.8a whenever the hypotheses of that section hold as well, which 2.2 does not
 require: `r` odd, `E` unramified over `E⁺` at every finite place, and any two entries of every `λ_v` at least `100r⁴`
-apart, whatever the signs of their coordinates. On the data, for `V = Y₀` and `V′ = W_j`, `r` is odd and `E/E⁺` is
-unramified at every finite place, but the last condition fails: the target parameter has the `k − 1` consecutive
+apart, whatever the signs of their coordinates. On the data, for `V = Y₀` and `V′ = W_j`, `r` is odd
+(OneSidedPrimeSumBoundsAndAdmissibleData §3.3 (b)) and `E/E⁺` is unramified at every finite place (5.4, proof route),
+but the last condition fails: the target parameter has the `k − 1` consecutive
 entries `k/2 − 1, …, 1 − k/2` (ThetaLiftChainsAndTheSeesawIdentity §2.4). 2.2 does not determine the multiplicity of
 each representation.
 
@@ -1000,9 +1001,9 @@ continuous in their parameters, which gives density of `𝖴(E)` in `𝖴(𝔸_f
 block `diag(1_κ, −N)`, whose hyperbolic basis `e_0, …, e_{ϱ−1}` is the basis `e₁, …, e_ϱ` of 3.1, over `𝔸_f` and over
 `E` every element of `𝖴` is a product `ν_0(v_0, β_0)⋯ν_{ϱ−1}(v_{ϱ−1}, β_{ϱ−1})` of Heisenberg elements, with `v_a` in
 the span of the basis vectors of floor above `a` and `β_a` skew. The entries of the product are polynomials in the
-coordinates of the `v_a` and in the `β_a`, with coefficients in the image of `E`: over `𝔸_f` the product is continuous
-in the parameters, and at parameters in `E` it is the image of an element of `𝖴(E)`. `E` is dense in `𝔸_f` (Tau Ceti
-`IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`), and the `t − t̄`, `t ∈ E`, are dense in the skew elements of
+coordinates of the `v_a`, their conjugates and the `β_a`, with coefficients in the image of `E`: over `𝔸_f` the product
+is continuous in the parameters, and at parameters in `E` it is the image of an element of `𝖴(E)`. `E` is dense in
+`𝔸_f` (Tau Ceti `IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`), and the `t − t̄`, `t ∈ E`, are dense in the skew elements of
 `𝔸_f`, since `β = τβ − conj(τβ)` for skew `β`. So `𝖴(E)` is dense in `𝖴(𝔸_f)`; writing the elements in the lattice basis
 of 4.1 is conjugation by one invertible matrix over `𝔸_f`, a homeomorphism. This is the first clause of (b). For the
 second, `K(M)` is open in `G(𝔸_f)`: `K`, the set of the points whose entries and whose inverse's entries are integral,
@@ -1024,7 +1025,8 @@ is `r·Σ_b h(v, f_b)j_{b−1}`.
 every class `c` there are a class `d` and a rational `γ ∈ R` that is a term over `(c, s, d)`.
 
 **In standard terms.** Statement (b) is strong approximation away from the infinite places (AdelicAlgebraicGroups §4.2,
-for unipotent groups) for `𝖴`, read as a group over `E⁺` by restriction of scalars from `E`.
+for unipotent groups) for `𝖴` as a unipotent group over `E⁺`, whose points over `E⁺` and over the finite adeles of `E⁺`
+are the elements of `𝖴` with entries in `E` and in `𝔸_f`.
 
 *Needs:* 4.1, 4.2; HolomorphicDiscreteSeriesOfUnitaryGroups §2.3 (the Heisenberg elements and the factorisation of `𝖴`);
 Tau Ceti `IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`
