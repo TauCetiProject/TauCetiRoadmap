@@ -474,7 +474,7 @@ theorem washnitzerAlgebra.existsUnique_isMaximal_comap [NonarchimedeanRing K]
 
 end Washnitzer
 
-/-! ### F1.2 Dagger algebras
+/-! ### F1.2–F1.3 Dagger algebras
 (*dagger-algebra*, *dagger-noether-normalisation*, *dagger-completion-comparison*,
 *dagger-weak-completeness*, *dagger-finite-extension*) -/
 

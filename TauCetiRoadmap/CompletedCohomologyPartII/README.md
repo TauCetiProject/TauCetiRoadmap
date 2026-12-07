@@ -670,7 +670,7 @@ The API consists of the following maps and identities.
 - In the circle tower `H̃₀=O`, `H̃₁=0`: pushforward in `H₁` multiplies by p.
 - A cusp relative class is retained by BM.
 
-*Needs:* §0.2, §3.1; ALS §§ALS.2.1–ALS.2.3, and §ALS.1.6 with the finite triangulation of §ALS.2.4 for the finite cellular model; Mathlib `TopModuleCat.isLimit`.
+*Needs:* §0.2, §3.1; ALS §§ALS.2.1–ALS.2.3, and §ALS.1.6 with the finite triangulation of §ALS.2.11 for the finite cellular model; Mathlib `TopModuleCat.isLimit`.
 
 ### 3.4 Completed group-algebra action
 
