@@ -1575,7 +1575,8 @@ reciprocity law; the route of 5.3 does not use it.
 *Needs:* 1.1, 1.4, 1.5, 2.1, 5.2, 5.3, 6.2; ShimuraVarieties §5.10 (Main theorem of complex multiplication);
 ComplexMultiplicationAndExplicitReciprocity §2.2 (Reflex ideals, torsion and polarization);
 ModularCurvesPartII §1.2 (Pointed elliptic uniformization);
-Mathlib `IsDedekindDomain.FiniteAdeleRing` (finite adeles of `K`).
+Mathlib `IsDedekindDomain.FiniteAdeleRing` (finite adeles of `K`); Tau Ceti
+`IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap` (`K` is dense in `𝔸_{K,f}`).
 
 ### 6.6 Kronecker's limit formula and the Chowla–Selberg formula
 
