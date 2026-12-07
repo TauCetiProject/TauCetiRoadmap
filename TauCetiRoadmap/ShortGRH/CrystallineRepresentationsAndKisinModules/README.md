@@ -210,9 +210,9 @@ pinned here, has the kernel of `θ` for the integers of a complete algebraically
 
 - Use `A_max`, `B_max⁺ = A_max[1/p]` and `B_max = B_max⁺[1/log[ε]]` supplied by PadicPeriodRings §§3.1–3.3, 5.1–5.6 for
   `C = ℂ_p`; `B⁺` is notation for this `B_max⁺`. Their Frobenius, Galois actions and maps are the supplied ones.
-  In particular use `TauCeti.Perfectoid.AMax` and `TauCeti.Perfectoid.BMaxPlus` from
-  [`TauCeti/RingTheory/Perfectoid/AMax.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/Perfectoid/AMax.lean),
-  specialized to `O_C^♭` and the cyclotomic element `ε`; the presentation theorem below does not define another carrier.
+  Use the canonical ideal-based `TauCeti.Perfectoid.AMax` and `BMaxPlus` required by PadicPeriodRings §5.2, with `I=ker θ`. The cyclotomic constructions from
+  [`TauCeti/RingTheory/Perfectoid/AMax.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/Perfectoid/AMax.lean)
+  supply their explicit presentations at `ξ=xi p ε`; they do not determine the public carrier by a choice of generator. Use the supplied presentation equivalences and compatibility with all structure maps.
   Prove the presentation of this same `A_max` as the `p`-adic completion of `A_inf[X]/(pX − ξ)` by sending
   `X` to `ξ/p`. Use the regularity of `ξ` modulo `p` from 1.2 to identify the quotient with
   `A_inf[ξ/p] ⊆ A_inf[1/p]`. This presentation is a theorem, not the definition of a second carrier.

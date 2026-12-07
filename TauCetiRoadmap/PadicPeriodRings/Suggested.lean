@@ -242,12 +242,14 @@ end DeRham
 
 /-! ## The principal Fontaine envelope
 
-The following pinned prototypes describe the same carriers as Tau Ceti’s
-`TauCeti.periodPDEnvelope` and `TauCeti.periodPDEnvelopeCompletion`; implementations
-use that existing API, as specified in README Layer 4, rather than copying these definitions.
-README §§4.3 and 5.1 require the public Fontaine specializations `Perfectoid.ACris`,
-`Perfectoid.BCrisPlus` and `Perfectoid.BCris` and refactoring of period-ring interfaces
-to those names; the general envelope construction keeps its general name.
+The following pinned prototypes describe the existing general principal constructions
+`TauCeti.periodPDEnvelope` and `TauCeti.periodPDEnvelopeCompletion`.
+README Layer 4 requires generator-independent Fontaine carriers defined from the theta-kernel
+ideal, with these principal constructions retained as presentations for every generator.
+The public `Perfectoid.ACris`, `BCrisPlus`, `AMax` and `BMaxPlus` do not select a generator;
+period-ring interfaces use those canonical carriers and their presentation comparisons.
+`Perfectoid.BCris` additionally uses the supplied logarithmic period.
+
 -/
 
 section Envelope
