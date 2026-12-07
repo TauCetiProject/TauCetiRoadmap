@@ -265,6 +265,22 @@ class CheckSectionsTest(unittest.TestCase):
         self.assertEqual(code, 1, output)
         self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §1.1: ", output)
 
+    def test_archived_renamed(self) -> None:
+        # archived under another directory name, Beta keeps its id but not the name its citers use
+        delta = "# Roadmap: delta\n\n### 1.1 Uses beta\n\n*Needs:* Beta §1.1.\n"
+        root = self.tree("renamed", {"Beta": BETA, "Delta": delta})
+        (root / "TauCetiRoadmap" / "Beta" / "metadata.toml").write_text('id = "StableBeta"\n', encoding="utf-8")
+        run, env = self.command(root)
+        self.commit(root, env)
+        (root / "Completed").mkdir()
+        shutil.move(root / "TauCetiRoadmap" / "Beta", root / "Completed" / "Beta")
+        self.assertEqual(run("--base", "HEAD")[0], 0)
+        shutil.move(root / "Completed" / "Beta", root / "Completed" / "RenamedBeta")
+        code, output = run("--base", "HEAD")
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §1.1: no roadmap has that name"
+                      " (the id was removed by TauCetiRoadmap/Beta/README.md)\n", output)
+
     def test_archived_supplier(self) -> None:
         # an already archived README that renumbers or loses a cited id breaks its active citers as an active one does
         delta = "# Roadmap: delta\n\n### 1.1 Uses beta\n\n*Needs:* Beta §1.1.\n"

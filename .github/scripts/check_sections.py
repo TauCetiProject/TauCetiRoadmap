@@ -29,7 +29,8 @@ same unit (and reference or reason), line numbers aside. When a changed README l
 has, the READMEs that cite its roadmap are read too, and a reference of theirs to the lost id is new,
 with the README that removed it named at the end of the line. A README the change deletes loses every id
 it had, and its roadmap's name is still read where it is cited; one moved to `Completed/` (the archived
-roadmap with its id) loses only the ids the archived README does not define. A README already in `Completed/`
+roadmap with its id) under the same directory name loses only the ids the archived README does not define,
+and under another name is a deletion. A README already in `Completed/`
 that the change edits or deletes loses ids in the same way, though it is not itself checked. With `--roadmap`, only the named
 roadmaps' READMEs are compared, and no other README is read for a lost id. A README that REV does not have is held to
 everything: every finding in it is new, and its NO-NEEDS and UNSECTIONED findings are errors.
@@ -184,15 +185,16 @@ def citing(now: dict[str, bytes], names: set[str]) -> set[str]:
 
 
 def archived_as(old_root: pathlib.Path, rels: set[str]) -> dict[str, str]:
-    """Of the roadmap directories `rels` of the checkout at `old_root`, those archived in this checkout:
-    each to the `Completed/` directory that now has its id."""
+    """Of the roadmap directories `rels` of the checkout at `old_root`, those archived in this checkout
+    under the same directory name: each to the `Completed/` directory that now has its id. A citation
+    names a roadmap by its directory, so one archived under another name is gone to its citers."""
     if not rels:
         return {}
     then, now = Ids(old_root), Ids(ROOT)
     out = {}
     for rel in rels:
         e = then.by_rel.get(rel)
-        found = [c for c in now.candidates(e.id) if c.completed and c.id == e.id] if e else []
+        found = [c for c in now.candidates(e.id) if c.completed and c.id == e.id and c.name == e.name] if e else []
         if len(found) == 1:
             out[rel] = found[0].rel
     return out
