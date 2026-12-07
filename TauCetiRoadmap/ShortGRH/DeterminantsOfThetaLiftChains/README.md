@@ -1837,6 +1837,15 @@ is injective), §7.6 (characters tame for a modulus and their values on determin
 the standard lattice onto the invertible matrices modulo a modulus), §8.5 (partial L-values of characters of `[U(1)]`
 on the real line).
 
+SiegelWeilAndRallisFormulasOnUnitaryGroups §2.7 (constancy of automorphic functions on a unitary group with a
+hyperbolic plane), §§4.4, 4.5 (sharp finite data modulo a modulus; the Rallis inner product formula for sharp data,
+with target rank more than twice the source rank, and injectivity of the lift), §§5.1, 5.3 (coefficients along the
+centre of a radical, partial means and shears; a singular function is governed by its unimodular coefficients),
+§§6.8, 6.9 (the constant term along an added line; continuation to a real half-line and the functional equation in
+absolute values); IntegralRepresentationsOfGeneralLinearGroups §2.4 (polarisation of products of determinants), §3.1
+(the pairing of dual weights), §3.4 (integral branching from `GL(n + 1)` to `GL(n) × GL(1)`, equivariant over every
+field of characteristic `0`, with the columns of height below a given `q` not counted in its bound).
+
 ### From roadmaps outside the family
 
 HermitianFormsAndLattices §1.1 (Witt extension); ThetaKernelsForUnitaryDualPairs §3.45, §4.4a (the Fock model; the
