@@ -16,7 +16,7 @@
 ### 1.1 Saturation at `d = 2, 3` and gate opening at `d = 4` (`CM_two`, `CM_three`, `CM_four_pos`)
 
 Prove `CM 2 = 0`, `CM 3 = 0`, and `0 < CM 4` directly from `CoherenceConstantSq`.
-*Source:* New framework definition building on `TightBindingMassConstantAndVelocityThreshold` (`CoherenceConstantSq`).
+*Source:* New framework definition building on `TightBindingAlphaModelDimensionlessConstants` (`CoherenceConstantSq`).
 
 ### 1.2 Boundary-bit availability (`one_le_bitsAvailable_four_iff`)
 
@@ -51,7 +51,7 @@ For `0 ≤ κ` and `v, x : Fin N → ℝ`, prove `(darkRingTransfer N κ v).IsHe
 
 - This roadmap owns the *Tight-Binding Alpha Model* definitions and theorems (`CM`, `bitsAvailable`, `sphereGeodesicCurvature`, `sphereGaussianCurvature`, `sphereChordStep`, `cosmologicalConstantBits`, `softCoupling`, `darkRingTransfer`) formalized over `Mathlib`.
 - It explicitly distinguishes standard background ingredients (Bekenstein–Hawking bit area, de Sitter horizon area `12 π / Λ`) from the framework-specific definitions and results introduced here.
-- Upstream suppliers: `TightBindingMassConstantAndVelocityThreshold` (dimensionless mass constant `CoherenceConstantSq`), `HorizonThermodynamicsAndUnruh` (`planckLengthSq`, `bitArea`, boundary-bit area law).
+- Upstream suppliers: `TightBindingAlphaModelDimensionlessConstants` (dimensionless constant `CoherenceConstantSq`), `HorizonThermodynamicsAndUnruh` (`planckLengthSq`, `bitArea`, boundary-bit area law).
 
 ## References
 
