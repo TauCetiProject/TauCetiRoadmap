@@ -822,7 +822,7 @@ strict degree thresholds applies to degree one.
 Mathlib discriminants, root discriminants, Minkowski, real analysis and number-field signatures; Tau
 Ceti positive definiteness and local unit filtrations; LocalFieldsRamification Layers 1, 3 and 4,
 PadicExtensionFamilies §§2.3, 3.3 and 7.1–7.3, NumberFieldArithmetic Layers 5–6, ClassFieldTheory Layers 7 and 13, ArithmeticGaloisRepresentations
-Layer 4, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.6.5, and §1.0.
+Layer 4, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.6.5; and §1.0.
 
 ## Layer 2: The Tate–Serre base cases
 
