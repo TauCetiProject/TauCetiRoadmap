@@ -1648,9 +1648,13 @@ includes nonemptiness and path connectedness. No orientation is assumed:
 Tau Ceti's `TauCeti.HomologicalOrientation.ofSimplyConnectedSpace` extends
 a local orientation at one point to a homological orientation o, and
 `TauCeti.HomologicalOrientation.fundamentalClassEquiv` identifies ℤ with
-H₄(M;ℤ) by c ↦ c·[M]. The Euler characteristic χ(M) is Tau Ceti's
-`TauCeti.eulerChar M`, which is defined for spaces of finite CW type
-(`TauCeti.FiniteCWType`) and equals the alternating sum of the rational
+H₄(M;ℤ) by c ↦ c·[M]. The first takes M and its model space in one
+universe and the second takes both in `Type`. For M in another universe
+the model space is lifted by `ULift`, as in AlgebraicTopology 6.4, and
+Tau Ceti's `TauCeti.singularHomologyIsoOfSimplyConnectedSpace`, which needs
+no orientation, gives H₄(M;ℤ)≅ℤ with coefficients `ULift ℤ`. The Euler
+characteristic χ(M) is Tau Ceti's `TauCeti.eulerChar M`, which is defined
+for spaces of finite CW type (`TauCeti.FiniteCWType`) and equals the alternating sum of the rational
 Betti numbers (`TauCeti.eulerChar_eq_finsum_finrank_singularHomology`).
 The Suggested signatures carry `[TauCeti.FiniteCWType M]` as an instance
 argument so that χ(M) can be written; item 1 discharges it.
@@ -1671,17 +1675,20 @@ argument so that χ(M) can be written; item 1 discharges it.
    universal coefficients and Hurewicz, in this order.
    - Hₖ(M;ℤ)=0 for k>4 by AlgebraicTopology 6.3's vanishing above the
      dimension (Hatcher, Theorem 3.26(c), p.236), H₀(M;ℤ)≅ℤ by path
-     connectedness, and H₄(M;ℤ)≅ℤ by `fundamentalClassEquiv`.
+     connectedness, and H₄(M;ℤ)≅ℤ as above.
    - H₁(M;ℤ)≅π₁(M)ᵃᵇ=0 by Tau Ceti's
-     `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv` (AlgebraicTopology 8.3).
+     `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv` for M in `Type`, and in
+     every universe by AlgebraicTopology 8.3's vanishing of the reduced
+     homology of a simply connected space below degree two.
    - The universal coefficient splitting
      `TopCat.singularUniversalCoefficientEquiv` gives
      Hⁿ⁺¹(M;ℤ)≅Ext(Hₙ(M;ℤ),ℤ)×Hom(Hₙ₊₁(M;ℤ),ℤ) (Hatcher, Theorem 3.2,
      p.195). With H₀ free and H₁=0 this gives H¹(M;ℤ)=0 and
      H²(M;ℤ)≅Hom(H₂(M;ℤ),ℤ).
    - AlgebraicTopology 6.4's `poincareDuality_of_isFundamentalClass`
-     with R=ℤ and μ=[M] (Hatcher, Theorem 3.30, p.241) gives
-     H₃(M;ℤ)≅H¹(M;ℤ)=0 and H³(M;ℤ)≅H₁(M;ℤ)=0. The universal coefficient
+     with R the integers lifted to the universe of M and μ=[M] (Hatcher,
+     Theorem 3.30, p.241) gives H₃(M;ℤ)≅H¹(M;ℤ)=0 and
+     H³(M;ℤ)≅H₁(M;ℤ)=0. The universal coefficient
      splitting in degree three then gives Ext(H₂(M;ℤ),ℤ)=0. Since
      H₂(M;ℤ) is finitely generated
      (`TauCeti.finite_singularHomology_of_finiteCWType`), it is
@@ -1732,8 +1739,9 @@ argument so that χ(M) can be written; item 1 discharges it.
      two rank-zero forms, gives an oriented homeomorphism M≅S⁴.
 
    Freedman–Quinn prove the same statement by another route, as
-   Corollary 7.1B (printed p. 102), from the five-dimensional topological
-   h-cobordism theorem applied to the cone on M with a ball removed;
+   Corollary 7.1B (Corollary 7.2.1, printed p. 106, in the 2013 reformat),
+   from the five-dimensional topological h-cobordism theorem applied to the
+   cone on M with a ball removed;
    here §3.8, which this layer already owns, makes that second route
    unnecessary.
 
@@ -3099,8 +3107,9 @@ exotic, its homeomorphism to S⁴ is a homotopy equivalence
 (`Homeomorph.toHomotopyEquiv`) and the conjecture fails for M with its
 given atlas. Conversely, a smooth M homotopy equivalent to S⁴ and not
 diffeomorphic to it is homeomorphic to S⁴ by §3.10's
-`nonempty_homeomorph_sphere_four`, hence exotic. The second direction is
-the only use of topological surgery in this subsection.
+`nonempty_homeomorph_sphere_four`, hence exotic. This direction and the
+backward direction of the next equivalence use topological surgery, through
+§3.10; the forward directions do not.
 
 Prove `exists_isExoticFourSphere_iff_exists_eulerChar_eq_two`, the smooth
 recognition form: an exotic four-sphere exists exactly when some closed
@@ -3117,7 +3126,7 @@ standard reformulations without deciding it.
 **Checks.**
 
 - S⁴ with Mathlib's atlas is not exotic: the identity is a
-  diffeomorphism (`not_isExoticFourSphere_sphere`).
+  diffeomorphism.
 - An exotic four-sphere is not an exotic ℝ⁴ in the sense of §8.3: it is
   compact with H₄=ℤ, while ℝ⁴ is contractible and noncompact.
 - The fake example of §3.10, S¹×S³ # S²×S², is a closed smooth manifold
@@ -3255,8 +3264,9 @@ is §3.10's `nonempty_homeomorph_sphere_four`. The definition of an exotic
 four-sphere and its relation to Mathlib's smooth statement
 `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere` are §8.4's; neither
 the smooth four-dimensional Poincaré conjecture nor its negation is a
-target. The van Kampen theorem for unions is the GraphsOfSpaces
-roadmap's (§6.2), and nothing in this roadmap depends on it.
+target. The two-open van Kampen theorem is AlgebraicTopology §1.4's, and
+its form for gluing along collared boundary pieces is the GraphsOfSpaces
+roadmap's (§6.2), on which nothing in this roadmap depends.
 
 ## Exact supplier contracts
 
@@ -3333,9 +3343,13 @@ homology; `TopCat.singularUniversalCoefficientEquiv`, the split universal
 coefficient sequence Hⁿ⁺¹≅Ext(Hₙ,M)×Hom(Hₙ₊₁,M) over a hereditary ring;
 `TopCat.singularHomologyKunnethShortComplex_shortExact`, the Künneth short
 exact sequence; `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv`, the
-isomorphism π₁(X,x)ᵃᵇ≅H₁(X;ℤ) for path-connected X;
-`TauCeti.HomologicalOrientation.ofSimplyConnectedSpace` and
-`TauCeti.HomologicalOrientation.fundamentalClassEquiv`; and
+isomorphism π₁(X,x)ᵃᵇ≅H₁(X;ℤ) for path-connected X in `Type`;
+`TauCeti.HomologicalOrientation.ofSimplyConnectedSpace`, for M and its model
+space in one universe, and
+`TauCeti.HomologicalOrientation.fundamentalClassEquiv`, for both in `Type`;
+`TauCeti.singularHomologyIsoOfSimplyConnectedSpace`, Hₙ(M;N)≅N for a compact
+Hausdorff simply connected n-manifold M, n>0, and a module N, with M, its
+model space, N and its ring in one universe; and
 `TauCeti.simplyConnectedSpace_sphere_euclideanSpace`. From Mathlib use
 `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere`,
 `ContinuousMap.HomotopyEquiv.simplyConnectedSpace`,
@@ -3555,8 +3569,9 @@ Appl. Math. 18 (1965); Serre, *Trees*, Springer (1980); Moise, *Geometric
 Topology in Dimensions 2 and 3*, GTM 47 (1977); Munkres, *Obstructions to the
 smoothing of piecewise-differentiable homeomorphisms*, Ann. of Math. 72
 (1960); Whitehead, *Manifolds with transverse fields in Euclidean space*,
-Ann. of Math. 73 (1961); Freedman–Quinn, Corollary 7.1B, printed p. 102,
-for the four-dimensional topological Poincaré conjecture; Dold–Whitney, *Classification of oriented sphere
+Ann. of Math. 73 (1961); Freedman–Quinn, Corollary 7.1B, which is
+Corollary 7.2.1, printed p. 106, in the 2013 reformat, for the
+four-dimensional topological Poincaré conjecture; Dold–Whitney, *Classification of oriented sphere
 bundles over a 4-complex*, Ann. of Math. 69 (1959), 667–677; Hanner, *Some
 theorems on absolute neighborhood retracts*, Ark. Mat. 1 (1951); and Gompf,
 *Three exotic ℝ⁴'s and other anomalies*, J. Differential Geom. 18 (1983).

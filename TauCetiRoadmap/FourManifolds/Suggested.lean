@@ -187,9 +187,9 @@ theorem nonempty_homotopyEquiv_sphere_four_of_eulerChar_eq_two (M : Type u)
   sorry
 
 /-- **The four-dimensional topological Poincaré conjecture** (Freedman; Freedman–Quinn,
-Corollary 7.1B): a Hausdorff topological four-manifold homotopy equivalent to `S⁴` is
-homeomorphic to it. This is the case `n = 4` of the `proof_wanted`
-`ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere` of Mathlib's
+Corollary 7.1B, which is Corollary 7.2.1 in the 2013 reformat): a Hausdorff topological
+four-manifold homotopy equivalent to `S⁴` is homeomorphic to it. This is the case `n = 4` of
+the `proof_wanted` `ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere` of Mathlib's
 `Wanted/Geometry/Manifold/PoincareConjecture.lean`. Compactness is a consequence: a connected
 noncompact four-manifold has `H₄ = 0`. -/
 theorem nonempty_homeomorph_sphere_four (M : Type u) [TopologicalSpace M] [T2Space M]
@@ -249,11 +249,6 @@ def IsExoticFourSphere (M : Type*) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] [IsManifold (𝓡 4) ∞ M] : Prop :=
   Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1) ∧
     IsEmpty (M ≃ₘ⟮𝓡 4, 𝓡 4⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1)
-
-/-- The standard four-sphere is not exotic: its identity is a diffeomorphism. -/
-theorem not_isExoticFourSphere_sphere :
-    ¬ IsExoticFourSphere (Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1) := by
-  sorry
 
 /-- **The smooth four-dimensional Poincaré conjecture fails exactly when an exotic four-sphere
 exists.** The smooth conjecture is Mathlib's
