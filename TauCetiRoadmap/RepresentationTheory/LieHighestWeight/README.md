@@ -1473,6 +1473,8 @@ defined over `K`, including nonclosed fields. The formally real / compact divisi
 are a **separate `K=ℝ` real-form track** and are compared with split models only after
 the stated scalar extension; “formally real” is never asserted over algebraically closed `K`.
 
+### 8.1 The split octonions
+
 - **The split octonions `𝕆`.** Consume the actual native `TauCeti.Octonion K`
   Zorn-vector-matrix carrier, product, conjugation, norm and trace from
   `TauCeti/Algebra/Octonion/Basic.lean`. Construct the split Cayley–Dickson doubling
@@ -1482,6 +1484,11 @@ the stated scalar extension; “formally real” is never asserted over algebrai
   alternative/Moufang comparison laws on the doubling presentation. The doubling interface is transported through this comparison. The compact
   division octonions are the separate real form and are not `Der`-matched with split
   `LieAlgebra.g₂ ℝ`.
+
+*Needs:* Tau Ceti `TauCeti.Octonion` with its product, conjugation, norm and trace.
+
+### 8.2 `G₂` as the derivations of the split octonions
+
 - **`G₂ = Der(𝕆)`.** The derivation algebra of the split `𝕆` is a `14`-dimensional simple Lie algebra of
   type `G₂`, with its `7`-dimensional **fundamental representation** the imaginary octonions `Im 𝕆`
   (`TauCeti.Octonion.imaginaryLieSubmodule`). Use `TauCeti.derivationLieAlgebra K (TauCeti.Octonion K)` with its native
@@ -1501,6 +1508,14 @@ the stated scalar extension; “formally real” is never asserted over algebrai
   the split Cartan and normalized generators required at the start of this layer.
   Baez §4.1, Theorem 4, p. 37 concerns the compact real derivations instead;
   their 7-dimensional imaginary module is discussed immediately after that theorem.
+
+*Needs:* Layer 7's normalized presentation; Tau Ceti `TauCeti.derivationLieAlgebra`,
+`TauCeti.Octonion.imaginaryLieSubmodule`, `TauCeti.Octonion.cartanSubalgebra`,
+`TauCeti.Octonion.lieBasis`, `TauCeti.Octonion.g₂ToDerivationLieAlgebra` and
+`TauCeti.Octonion.g₂ToDerivationLieAlgebra_surjective`; Mathlib `LieAlgebra.g₂`.
+
+### 8.3 The split Albert algebra and `F₄`
+
 - **The split Albert algebra `H₃(𝕆)` and `F₄ = Der(H₃(𝕆))`.** Consume the native
   `TauCeti.AlbertAlgebra K` coordinate carrier and symmetrized product from
   `TauCeti/Algebra/AlbertAlgebra/Basic.lean`, with its actual cyclic off-diagonal layout,
@@ -1546,6 +1561,15 @@ the stated scalar extension; “formally real” is never asserted over algebrai
 
   Over ℝ this native carrier remains split. The separate division-octonion
   construction below supplies the formally real compact Albert carrier.
+
+*Needs:* §8.1's octonion comparison; Layer 7's normalized presentation; Tau Ceti
+`TauCeti.AlbertAlgebra` with its trace, cyclic determinant and
+`TauCeti.AlbertAlgebra.finrank_traceZeroLieSubmodule`, `TauCeti.derivationLieAlgebra`,
+`TauCeti.F4ShortRoot.serreRepresentation` and
+`TauCeti.F4ShortRoot.serreRepresentationBaseChange`; Mathlib `LieAlgebra.f₄`.
+
+### 8.4 The compact real algebra suppliers
+
 - **The compact real algebra suppliers.** This algebraic sublane of Layer 8 is
   independent of Layers 0–7's representation/classification results and of projective
   geometry. The carrier is native (From Tau Ceti): `TauCeti.CayleyDickson A` is the
@@ -1631,6 +1655,13 @@ This algebra sublane is a prerequisite of the late compact `G₂` application in
 LieGroups Layer 7, not a conclusion of it. In particular, the positive norm and cross
 product are constructed before any compact group, root system, or representation
 classification is used.
+
+*Needs:* Tau Ceti `TauCeti.CayleyDickson`, `TauCeti.DivisionOctonionReal`, `TauCeti.Octonion`,
+`TauCeti.Octonion.finrank_derivationLieAlgebra`, `TauCeti.derivationLieAlgebra` and
+`TauCeti.derivationLieAlgebraCongr`; Mathlib `Quaternion`, `WithLp` and `TensorProduct`.
+
+### 8.5 The formally real Albert supplier
+
 - **The formally real Albert supplier.** On the division octonions just specified,
   construct the compact Albert algebra, written J below, with scalar diagonal `Fin 3 → ℝ` and cyclic
   off-diagonal `Fin 3 → TauCeti.DivisionOctonionReal` in the same Hermitian positions as native
@@ -1822,13 +1853,16 @@ classification is used.
     preceding comparisons. The source and target have complex dimension 52.
 
   *Needs:* finite-dimensional Leibniz kernels and flat scalar extension for base
-  change; the product-preserving equivalence for transport; Layer 8's split F₄
+  change; the product-preserving equivalence for transport; §8.3's split F₄
   identification only for the final type comparison.
 
-  *Needs:* the division octonions above; native `TauCeti.AlbertAlgebra` layout,
-  `TauCeti.derivationLieAlgebra` and `TauCeti.derivationLieAlgebraCongr`;
-  Mathlib `Algebra.TensorProduct` and `QuadraticForm.baseChange`; Layer 8's
-  split F4 identification for the complexified compact Albert derivation algebra.
+*Needs:* §8.4's division octonions; native `TauCeti.AlbertAlgebra` layout, `TauCeti.Octonion`,
+`TauCeti.derivationLieAlgebra` and `TauCeti.derivationLieAlgebraCongr`;
+Mathlib `Algebra.TensorProduct` and `QuadraticForm.baseChange`; §8.3's
+split F₄ identification for the complexified compact Albert derivation algebra.
+
+### 8.6 The `E`-series and the split-field comparison route
+
 - **The `E`-series `E₆, E₇, E₈`, as explicit constructions.** Two different constructions produce these,
   and the roadmap keeps them apart rather than conflating them:
     - **The Vinberg `ℤ/3`-model of split `E₈`.** `𝔢₈ = 𝔰𝔩₉ ⊕ ⋀³(K⁹) ⊕ ⋀³(K⁹)^*` of dimension
@@ -1924,6 +1958,16 @@ classification is used.
   - The E-series dimensions are 52+26=78, 52+81=133 and
     (9²−1)+2·binom(9,3)=80+168=248, agreeing with rank plus root count.
     Replacing Λ³(K⁹) by Λ²(K⁹) would give 80+72=152 and fails.
+
+*Needs:* §§8.1–8.3 for the split composition and Albert algebras and the G₂/F₄ derivation
+models; §§8.4–8.5 for the compact derivations in the checks and the Leibniz-kernel scalar
+extension; Layer 7 (`serreLift_injective_of_base` and the presentation isomorphism);
+RootSystems Layers 1–6; Tau Ceti `TauCeti.finrank_prod_sl_exteriorPower_dual`,
+`TauCeti.E6Minuscule`, `TauCeti.E7Minuscule`, `TauCeti.DynkinType.lieAlgebraBaseChange`,
+`TauCeti.DynkinType.hasCartanType_baseChange`, `TauCeti.exists_isSerreSystem_of_base` and
+`TauCeti.DynkinType.numRoots`; Mathlib `LieAlgebra.SpecialLinear.sl`, `exteriorPower`,
+`RootPairing.GeckConstruction.basis`, `LieAlgebra.Basis.equivOfReindex` and
+`RootPairing.Base.equivOfCartanMatrixEq`.
 
 ### Examples
 
