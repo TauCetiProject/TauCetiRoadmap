@@ -47,8 +47,9 @@ sphere theorem and the knot-group theorem (Layer 8.1), the Kneser–Milnor theor
 Waldhausen's theorem (Layer 8.3), Radó's triangulation theorem (Layer 11.2.1) and Moise's
 triangulation theorem (Layer 11.2) are targets of this roadmap. Levine's homology-concordance
 theorem (Layer 6.4) is reduced here to Levine's satellite theorem, whose proof is
-GeometricTopology, Part II's. The proofs of the Smale conjecture and of Cerf's theorem
-(Layer 3.4), the cyclic surgery theorem (Layer 5.4), the Gordon–Luecke theorem in its filling
+GeometricTopology, Part II's. The proofs of Cerf's theorem and of the Smale conjecture
+(Layer 3.4) are CerfTheory's and DiffeomorphismGroupsOfThreeManifolds'. The proofs of the
+cyclic surgery theorem (Layer 5.4), the Gordon–Luecke theorem in its filling
 form (Layer 5.3) and on complements (Layer 8.1), the JSJ theorem (Layer 8.5), and of Thurston's
 Euler class inequality on irreducible manifolds and Yazdi's theorem (Layer 10.3) are
 GeometricTopology, Part II's, which starts from these statements; the closed hyperbolic form of

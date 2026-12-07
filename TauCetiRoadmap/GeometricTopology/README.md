@@ -53,9 +53,10 @@ The end theorems are resolved problems from Kirby's list of problems in low-dime
 and classical theorems of surface and three-manifold topology, which the roadmap's definitions
 make it possible to state. Several are stated here and proved
 elsewhere. The Smale conjecture, Hatcher's theorem, says that the inclusion of the orthogonal
-group O(4) into the diffeomorphism group of `S³` is a homotopy equivalence. GeometricTopology,
-Part II starts where this roadmap stops, and proves the Smale conjecture and the JSJ theorem from
-the statements made here. The Poincaré conjecture, that every closed simply connected
+group O(4) into the diffeomorphism group of `S³` is a homotopy equivalence;
+DiffeomorphismGroupsOfThreeManifolds proves it. GeometricTopology, Part II starts where this
+roadmap stops, and proves the JSJ theorem from the statements made here. The Poincaré conjecture,
+that every closed simply connected
 three-manifold is homeomorphic to `S³`, is stated with geometrization; their proofs by Ricci flow
 belong to RicciFlow and Poincare3D. `Suggested.lean` states the headline theorems in Lean.
 
@@ -1444,10 +1445,11 @@ orientation-preserving diffeomorphism of `S³` extends over `D⁴`, by the radia
 orthogonal map along the isotopy. State Hatcher's theorem, the Smale conjecture: the inclusion
 `O(4) → Diff(S³)` is a homotopy equivalence (Hatcher, *A proof of the Smale conjecture*, Ann.
 of Math. 117 (1983), 553–607). The statement is the pinned `TauCeti.SmaleConjecture` and
-`Suggested.lean` states it as `smale_conjecture`. Both proofs are GeometricTopology, Part II's,
-by Hatcher's route from the restriction fibration of Layer 3.3: for a marked disc `D³ ⊂ S³`,
-`Diff(S³)` is `O(4)` times the diffeomorphisms of `D³` fixing a boundary collar, contractible by
-the parametric straightening of spheres and discs.
+`Suggested.lean` states it as `smale_conjecture`. Neither proof is this roadmap's. CerfTheory
+§5.3 proves Cerf's theorem, and DiffeomorphismGroupsOfThreeManifolds Layer 3 proves the Smale
+conjecture by Hatcher's route from the restriction fibration of Layer 3.3: for a marked disc
+`D³ ⊂ S³`, `Diff(S³)` is `O(4)` times the diffeomorphisms of `D³` fixing a boundary collar,
+contractible by the parametric straightening of spheres and discs.
 
 In the orientation-free form, `TauCeti.CerfTheorem` says that `π₀(O(4)) → π₀(Diff(S³))` is
 surjective (Cerf, *Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)*,
@@ -10573,7 +10575,9 @@ This roadmap leaves the following to other roadmaps.
 - **Proofs of the end theorems owned elsewhere.** The proof of geometrization, hence of the
   Poincaré conjecture, is Ricci-flow analysis (RicciFlow); Poincare3D, which consumes this
   roadmap, owns the Ricci-surgery proof of the Poincaré theorem and states its smooth forms,
-  including Mathlib's `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3` (Layer 8.6). The proof of Freedman's theorem is
+  including Mathlib's `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3` (Layer 8.6).
+  CerfTheory §5.3 proves Cerf's theorem and DiffeomorphismGroupsOfThreeManifolds Layer 3 the
+  Smale conjecture, both as Layer 3.4 states them. The proof of Freedman's theorem is
   the disc embedding theorem in dimension four (FourManifolds), which also owns the
   dimension-four case of the annulus theorem and the existence of normal bundles for
   locally flat surfaces in topological four-manifolds stated in Layer 2.1. Manolescu's theorem is proved by
@@ -10586,8 +10590,7 @@ This roadmap leaves the following to other roadmaps.
   of four-manifolds; this roadmap states nothing on that manifold, and Layer 11.2 cites it from the
   literature, as a Check, for why its theorems carry a dimension bound.
 - **GeometricTopology, Part II** starts where this roadmap stops, at the statements and
-  carriers of the end theorems, and owns their proofs that this roadmap does not: Cerf's
-  theorem and Hatcher's proof of the Smale conjecture (from Layers 3.1–3.3), the cyclic
+  carriers of the end theorems, and owns their proofs that this roadmap does not: the cyclic
   surgery theorem (from Layers 5.2 and 8, through the Culler–Shalen theory of essential
   surfaces at ideal points of the character variety), Thurston's hyperbolic Dehn surgery theorem
   stated in Layer 7.3 (from Layers 5.2 and 7.1–7.3, through the deformation space of the holonomy
