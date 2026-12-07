@@ -3648,7 +3648,7 @@ q rational; local mass assertions require at most simple affine poles. Affine lo
 
 Use RatFunc ℂ; polynomial numerator/denominator and multiplicity give pole orders. The dz² notation is a coordinate label, with the stated inversion rule. Represent evaluation away from poles by numerator/denominator; the arbitrary values at the finite poles do not change the integral. Near a simple pole use |q(z)|≤C/|z−a| and polar integration; cover the bounded closure by finitely many pole discs and regular compact pieces.
 
-*Needs:* `RatFunc`; AlgebraicCurves §layer-1-the-rational-function-field.
+*Needs:* `RatFunc`; AlgebraicCurves Layer 1.
 
 ([gao-ou](#gao-ou), §2.1, pp.2–3; §2.3, pp.9–10 — Local mass for simple poles and separate double-pole coefficients.)
 
@@ -4730,7 +4730,7 @@ k a field of characteristic zero; d≥2,n≥1. Geometric integrality and affine 
 
 Use the coordinate ring and its geometric-integrality endpoint, refined by [3.70 From analytic branches to the algebraic dynatomic curve](#370-from-analytic-branches-to-the-algebraic-dynatomic-curve) below. Monicity makes A finite over k[c]. Use AlgebraicCurves Layers 0,2,12 to form the function field and its unique regular projective model; characteristic zero makes the regular model smooth. Extend c and x as rational functions on the model; the field inclusion k(c)⊂F gives π₁, of degree deg_x Φ*. Uniqueness of the model gives the normalization and base-change comparisons.
 
-*Needs:* [From analytic branches to the algebraic dynatomic curve](#370-from-analytic-branches-to-the-algebraic-dynatomic-curve); [The dynatomic curve Y₁(n) of the family x^d + c](#369-the-dynatomic-curve-y₁n-of-the-family-xd--c); [The degree of Φ*ₙ](#364-the-degree-of-φₙ); AlgebraicCurves §layer-0-function-fields-constant-fields-and-places; AlgebraicCurves §layer-2-affine-models--the-dedekind-bridge; AlgebraicCurves §layer-8-constant-field-extensions-galois-ramification-and-inseparability-; AlgebraicCurves §layer-12-the-dictionary--function-fields--curves-and-the-comparison-contracts.
+*Needs:* [From analytic branches to the algebraic dynatomic curve](#370-from-analytic-branches-to-the-algebraic-dynatomic-curve); [The dynatomic curve Y₁(n) of the family x^d + c](#369-the-dynatomic-curve-y₁n-of-the-family-xd--c); [The degree of Φ*ₙ](#364-the-degree-of-φₙ); AlgebraicCurves Layer 0; AlgebraicCurves Layer 2; AlgebraicCurves Layer 8; AlgebraicCurves Layer 12.
 
 ([fps](#fps), §2, pp.3–5 — Projective normalization, rotation and geometric irreducibility; [doyle](#doyle), §1, pp.1–2 — Smooth projective X₁(n) as normalization, in characteristic zero.)
 
@@ -4775,7 +4775,7 @@ Characteristic zero field k; d≥2,n≥1. Use the open exact-period locus for th
 
 The ring automorphism extends to the fraction field; its n-th power is identity. Generic exact period gives order exactly n. Import AlgebraicCurves Layer 11 fixed-field degree theorem and Layer 12 dictionary to define the quotient model and finite maps. Over an algebraic closure, q identifies precisely the rotation orbits; descent of that orbit is Galois stability. A rational lift requires trivial Galois action on the marked points, an additional condition.
 
-*Needs:* [Smooth projective models of marked dynatomic curves](#374-smooth-projective-models-of-marked-dynatomic-curves); [Characteristic zero: formal period n and exact period m < n force n = m·r](#361-characteristic-zero-formal-period-n-and-exact-period-m--n-force-n--mr); AlgebraicCurves §layer-6-extensions-of-function-fields; AlgebraicCurves §layer-11-automorphisms-and-the-hurwitz-bound; AlgebraicCurves §layer-12-the-dictionary--function-fields--curves-and-the-comparison-contracts.
+*Needs:* [Smooth projective models of marked dynatomic curves](#374-smooth-projective-models-of-marked-dynatomic-curves); [Characteristic zero: formal period n and exact period m < n force n = m·r](#361-characteristic-zero-formal-period-n-and-exact-period-m--n-force-n--mr); AlgebraicCurves Layer 6; AlgebraicCurves Layer 11; AlgebraicCurves Layer 12.
 
 ([fps](#fps), §2, pp.3–5; Theorem 2 p.6 — Quotient by rotation, field degree and Galois-stable cycles; [doyle](#doyle), §1, p.2 — X₀(n) and quotient map by the order-n automorphism.)
 
@@ -4903,7 +4903,7 @@ k algebraically closed, char 0; n≥1. Ramification of the normalized curve is u
 
 Use parabolic-parameter-transversality and the local branch descriptions to count primitive and satellite branch parameters via multiplier/cyclotomic factors. Morton Proposition 9 proves the affine coordinate ring is the integral closure and computes finite different exponents, including the satellite contribution n−e. At infinity use c=u² and the distinct Laurent expansions of periodic roots (Morton Proposition 10); for F₀ use primitive binary necklaces and their complement stabilizers. Characteristic zero is tame, so import different exponent e−1 from AlgebraicCurves Layer 7; sum contributions with residue degree 1. The quotient is unramified at satellite parameters, not at primitive ones.
 
-*Needs:* [Projective quotient by cycle rotation](#376-projective-quotient-by-cycle-rotation); [Primitive binary necklaces at infinity](#315-primitive-binary-necklaces-at-infinity); [Transversality at unicritical parabolic parameters](#349-transversality-at-unicritical-parabolic-parameters); [Periodic ray landing and unicritical parabolic structure](#335-periodic-ray-landing-and-unicritical-parabolic-structure); AlgebraicCurves §layer-7-the-different-and-the-hurwitz-genus-formula.
+*Needs:* [Projective quotient by cycle rotation](#376-projective-quotient-by-cycle-rotation); [Primitive binary necklaces at infinity](#315-primitive-binary-necklaces-at-infinity); [Transversality at unicritical parabolic parameters](#349-transversality-at-unicritical-parabolic-parameters); [Periodic ray landing and unicritical parabolic structure](#335-periodic-ray-landing-and-unicritical-parabolic-structure); AlgebraicCurves Layer 7.
 
 ([morton96](#morton96), §3, Propositions 9–10, pp.337–339; Theorems 11,13, pp.339–343 — Finite different and infinity contributions; [fps](#fps), §2, p.5 — Quadratic specialization.)
 
@@ -4961,7 +4961,7 @@ The coordinate functions and morton Elliptic Equation are over any field K; the 
 
 Insert the symmetric H equation and complete the square to derive the elliptic equation after multiplying by ζ⁴. Solve the rational equations for ζ,υ with the guarded denominators; the quadratic T²−ζT+υ recovers the unordered pair. Treat ζ=0,2 by polynomial substitution before division. Field invariants and AlgebraicCurves give the projective quotient if used, without adding its rational point computation.
 
-*Needs:* [The symmetric curve for two marked 3-cycles](#381-the-symmetric-curve-for-two-marked-3-cycles); AlgebraicCurves §layer-11-automorphisms-and-the-hurwitz-bound; AlgebraicCurves §layer-12-the-dictionary--function-fields--curves-and-the-comparison-contracts.
+*Needs:* [The symmetric curve for two marked 3-cycles](#381-the-symmetric-curve-for-two-marked-3-cycles); AlgebraicCurves Layer 11; AlgebraicCurves Layer 12.
 
 ([morton92](#morton92), §3 Lemma 6, equations (33)–(36), p.363 — Map, inverse coordinates and exceptional points.)
 
@@ -4993,7 +4993,7 @@ n≥1; char 0; smooth projective models, not affine curves or singular plane clo
 
 Base change to an algebraic closure preserves genus by AlgebraicCurves Layer 8. Apply the Hurwitz genus formula to both finite separable parameter maps using [3.82 Ramification of the quadratic parameter maps](#382-ramification-of-the-quadratic-parameter-maps) and genus 0 of ℙ¹. Insert the necklace formula for eₙ and simplify over ℚ. This also proves integrality and nonnegativity; no truncated natural subtraction is used.
 
-*Needs:* [Ramification of the quadratic parameter maps](#382-ramification-of-the-quadratic-parameter-maps); AlgebraicCurves §layer-1-the-rational-function-field; AlgebraicCurves §layer-3-divisors-ld-riemanns-theorem-and-the-genus; AlgebraicCurves §layer-7-the-different-and-the-hurwitz-genus-formula; AlgebraicCurves §layer-8-constant-field-extensions-galois-ramification-and-inseparability-.
+*Needs:* [Ramification of the quadratic parameter maps](#382-ramification-of-the-quadratic-parameter-maps); AlgebraicCurves Layer 1; AlgebraicCurves Layer 3; AlgebraicCurves Layer 7; AlgebraicCurves Layer 8.
 
 ([fps](#fps), §2, p.5, formulas and Table 1 — Both formulas and numerical checks; [morton96](#morton96), §3, Theorems 11,13, pp.339–343 — Hurwitz proof supplying the formulas.)
 
