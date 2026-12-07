@@ -17,7 +17,8 @@ kind:
                                                 layer: neither one nor a Dependencies subsection)
     UNSECTIONED: path:line: <layer>: N characters   a layer without sections longer than --layer-limit
     SLUG: path:line: *slug*: <why>             a slug in italics in a statement of dependency that no unit
-                                                of the README, or more than one, defines: it creates no need
+                                                of the README defines: it creates no need (a slug that more
+                                                than one unit defines is UNRESOLVED)
 
 A cycle is printed once per group of mutually reachable units with a member in a roadmap asked about:
 a shortest cycle of the group, with the README line of each edge. The edges `goals/cycle-exceptions.toml`
@@ -143,9 +144,8 @@ def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int, gone=
                                frozenset({slug[u]}), frozenset({rm.rel})))
     for rm in active:
         tree.refs(rm)
-        for line, name, n in rm.slug_misses:
-            why = "no unit of the README defines it" if n == 0 else f"{n} units of the README define it"
-            out.append(Finding("SLUG", rm.rel, line, f"SLUG: {readme(rm)}:{line}: *{name}*: {why}",
+        for line, name in rm.slug_misses:
+            out.append(Finding("SLUG", rm.rel, line, f"SLUG: {readme(rm)}:{line}: *{name}*: no unit of the README defines it",
                                frozenset({name}), frozenset({rm.rel})))
     merged: dict[str, Finding] = {}
     for f in out:

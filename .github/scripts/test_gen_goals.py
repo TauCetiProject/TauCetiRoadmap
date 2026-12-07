@@ -513,6 +513,15 @@ substitution; Alpha §1.2 for the topology.
         g = gg.GoalFile(gg.GoalTree(root, gone={"Beta", "Alpha"}), root / "goals" / "G.toml")
         self.assertEqual(self.items(g.text())["Alpha.2.1"]["clauses"].get("held"), "unresolved reference Beta §1.1")
 
+    def test_ambiguous_slug_holds(self) -> None:
+        # a slug two units of the README define holds its citer, which an assignable goal does not offer as open
+        alpha = ("# Roadmap: alpha\n\n### 1.1 Consumer\n\n*Needs:* *same-target*.\n\n"
+                 "### 1.2 First (*same-target*)\n\n*Needs:* none.\n\n### 1.3 Second (*same-target*)\n\n*Needs:* none.\n")
+        root = self.tree("ambiguous-slug", {"Alpha": alpha}, goals={"G": goal(("Alpha", ["1.1"]), assignable=True)})
+        item = self.items(self.generate(root, "G"))["Alpha.1.1"]
+        self.assertEqual((item["mark"], item["clauses"].get("held"), item["needs"]),
+                         ("~", "unresolved reference Alpha *same-target*", []))
+
     def test_archived_section_that_does_not_exist(self) -> None:
         # Completed/Beta defines §1.1 only: a citation of its §9.9 is unresolved and holds, its §1.1 is done
         alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §9.9.\n\n### 1.2 Second\n\n*Needs:* Beta §1.1.\n"

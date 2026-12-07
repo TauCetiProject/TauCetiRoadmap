@@ -187,8 +187,9 @@ kind:
   longer than `--layer-limit` (8000 by default), which cannot be cited or
   scheduled in parts;
 - `SLUG: path:line: *slug*: <why>`: a slug in italics in a statement of
-  dependency that no unit of the README, or more than one, defines, so that it
-  creates no need (it may name another roadmap's statement).
+  dependency that no unit of the README defines, so that it creates no need (it
+  may name another roadmap's statement); one that more than one unit defines
+  is UNRESOLVED.
 
 CYCLE, UNRESOLVED and HELD are errors and exit 1; NO-NEEDS and UNSECTIONED are
 warnings unless `--strict`, and SLUG is never an error. A last line counts the
@@ -246,8 +247,9 @@ roadmaps' READMEs:
   `**V4.Core — ...**`), slugs of its own (a hyphenated name in italics,
   `*local-haar-character*`, needs the one unit whose heading has it in a
   parenthesis or that defines it right after a bold label, `**Normalized local
-  Haar measures.** (*local-haar-character*)`; a slug no unit or several units
-  define needs nothing, and `check_sections.py` lists it as `SLUG`), and
+  Haar measures.** (*local-haar-character*)`; a slug no unit defines needs
+  nothing, and `check_sections.py` lists it as `SLUG`; one several units define
+  resolves to none of them and holds its item, as an id that does not resolve), and
   citations of other roadmaps (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
   `Name Layers 3 and 5`, `Name A5.3`; a name may also be written
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,

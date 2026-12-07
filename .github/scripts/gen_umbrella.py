@@ -1186,6 +1186,10 @@ class Unit:
         self.parent: Unit | None = None
 
 
+# why a slug that several units of its README define resolves to none of them: a tuple, as an unresolved id's why is
+AmbiguousSlug = collections.namedtuple("AmbiguousSlug", "roadmap slug units")
+
+
 class Ref:
     """A reference from a README to a unit: a citation of another roadmap's id (`citation`), or
     an id of the README's own roadmap on a `*Needs:*` or `*Prerequisites:*` line; `pos` is where it
@@ -1219,7 +1223,7 @@ class Roadmap:
         self.statements: dict[tuple[str, int], list] = {}   # (source, start) -> its clauses
         self.cite_spans: list[tuple[int, int, str]] = []    # (start, end, roadmap) of each citation
         self.plain = ""                                     # the text as `Tree.refs` reads it
-        self.slug_misses: list[tuple[int, str, int]] = []   # (line, slug, units defining it) of an unread slug
+        self.slug_misses: list[tuple[int, str]] = []   # (line, slug) of a slug no unit of the README defines
         self._heads = self._kinds = self._deps = self._leading = None
 
     def heading_rows(self) -> list[tuple[int, int]]:
@@ -2020,6 +2024,9 @@ class Tree:
 
     def why(self, ref: Ref) -> str:
         """Why the id of `ref` does not resolve (computed for the report only)."""
+        if isinstance(ref.why, AmbiguousSlug):
+            lines = sorted(u.line for u in ref.why.units)
+            return f"{len(lines)} units of the README define it (lines {', '.join(map(str, lines))})"
         rm, ident, layer = ref.why
         if isinstance(rm, str):
             return "no roadmap has that name"
@@ -2136,8 +2143,8 @@ class Tree:
         own = own_labels(rm)
         spans = [("*Needs:*", no, a, b) for no, a, b in rm.needs]
         spans += [("Dependencies", no, a, b) for no, _lvl, a, b in rm.dependency_subsections()]
-        # a slug of the README's own that one unit defines is that unit; right after a citation it is the
-        # cited roadmap's (`RG2.3.7 *lang-theorem*`)
+        # a slug of the README's own that one unit defines is that unit, one that several define resolves to none;
+        # right after a citation it is the cited roadmap's (`RG2.3.7 *lang-theorem*`)
         slugs = slug_definitions(rm)
         cited_to = {e for _s, e in cite_pos}
         rm.slug_misses = []
@@ -2146,12 +2153,16 @@ class Tree:
                 if a + len(text[a:m.start()].rstrip()) in cited_to:
                     continue
                 units = slugs.get(m.group(1), set())
-                if len(units) != 1:
-                    rm.slug_misses.append((bisect.bisect_right(rd.starts, m.start()), m.group(1), len(units)))
+                what = f"{rm.name} *{m.group(1)}* ({source})"
+                if not units:
+                    rm.slug_misses.append((bisect.bisect_right(rd.starts, m.start()), m.group(1)))
                     continue
-                u = next(iter(units))
-                out.append(Ref(m.start(), u, u.own, False, f"{rm.name}:{no}",
-                               f"{rm.name} *{m.group(1)}* ({source})"))
+                if len(units) > 1:
+                    out.append(Ref(m.start(), None, None, False, f"{rm.name}:{no}", what,
+                                   AmbiguousSlug(rm, m.group(1), frozenset(units))))
+                else:
+                    u = next(iter(units))
+                    out.append(Ref(m.start(), u, u.own, False, f"{rm.name}:{no}", what))
                 out[-1].span = m.span()
                 cite_pos.append(m.span())
         cite_pos.sort()

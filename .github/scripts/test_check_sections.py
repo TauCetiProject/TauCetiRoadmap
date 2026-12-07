@@ -154,6 +154,14 @@ class CheckSectionsTest(unittest.TestCase):
         self.assertIn("SLUG: TauCetiRoadmap/Warned/README.md:9: *other-target*: no unit of the README defines it\n",
                       output)
         self.assertEqual(run("--roadmap", "Warned", "--strict")[0], 1)
+        twice = clean.replace("### 1.1 One", "### 1.1 One (*other-target*)") + "\n### 1.3 Three (*other-target*)\n\n" \
+            "*Needs:* none.\n\n### 1.4 Four\n\n*Needs:* *other-target*.\n"
+        self.write(root, "Twice", twice)
+        code, output = run("--roadmap", "Twice", "--strict")
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Twice/README.md:17: Twice *other-target*: 2 units of the README "
+                      "define it (lines 3, 11)\n", output)
+        shutil.rmtree(root / "TauCetiRoadmap" / "Twice")
         code, output = run("--all", "--layer-limit", "400")
         self.assertEqual(code, 1, output)
         for kind in cs.KINDS:
@@ -380,8 +388,9 @@ Kato §1.4 and the bound, 1.3.
 
     def test_slugs(self) -> None:
         # a hyphenated slug in italics names the one unit of the README that defines it, in a heading's parenthesis
-        # or right after a bold label; one defined nowhere or twice creates no need and is reported, never as an
-        # error; an italic word is no slug, one right after a citation is the cited roadmap's, and a cue governs one
+        # or right after a bold label; one defined nowhere creates no need and is reported, never as an error (it may
+        # be another roadmap's); one defined twice is unresolved; an italic word is no slug, one right after a
+        # citation is the cited roadmap's, and a cue governs one
         text = """# Roadmap: alpha
 
 ## Layer 1: one
@@ -412,15 +421,17 @@ Kato §1.4 and the bound, 1.3.
 """
         root = self.tree("slugs", {"Alpha": text, "Beta": BETA})
         readme = "TauCetiRoadmap/Alpha/README.md"
+        twice = "Alpha *twice-defined*: 2 units of the README define it (lines 9, 17)"
         self.assertEqual([f.text for f in cs.findings(root, {"TauCetiRoadmap/Alpha"}, 8000)], [
             f"CYCLE: Alpha.1.1 -> Alpha.1.2 -> Alpha.1.1 ({readme}:7; {readme}:15)",
+            f"UNRESOLVED: {readme}:7: {twice}",
+            f"UNRESOLVED: {readme}:25: {twice}",
             f"SLUG: {readme}:7: *nowhere-defined*: no unit of the README defines it",
-            f"SLUG: {readme}:7: *twice-defined*: 2 units of the README define it",
-            f"SLUG: {readme}:25: *twice-defined*: 2 units of the README define it",
         ])
         self.assertEqual([r for r in self.needs_read(root, "Alpha") if r[0] >= 21], [
             (21, "Alpha *fourth-target*", "section line 23"), (21, "Beta §1.1", "section line 3"),
-            (25, "Alpha §1.3", "section line 17"), (25, "Alpha *third-target*", "section line 23")])
+            (25, "Alpha *twice-defined*", None), (25, "Alpha §1.3", "section line 17"),
+            (25, "Alpha *third-target*", "section line 23")])
 
 
     def test_later_use(self) -> None:
