@@ -1,36 +1,11 @@
-module
-
-public import Mathlib.Algebra.Group.ForwardDiff
-public import Mathlib.Algebra.LinearRecurrence
-public import Mathlib.Combinatorics.Derangements.Finite
-public import Mathlib.Combinatorics.Enumerative.Catalan.Basic
-public import Mathlib.Combinatorics.Enumerative.DyckWord
-public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-public import Mathlib.Combinatorics.Enumerative.Partition.GenFun
-public import Mathlib.Combinatorics.SimpleGraph.Acyclic
-public import Mathlib.Data.List.Cycle
-public import Mathlib.Data.Nat.Choose.Sum
-public import Mathlib.Data.Nat.Totient
-public import Mathlib.Data.Sym.Sym2
-public import Mathlib.GroupTheory.GroupAction.Quotient
-public import Mathlib.GroupTheory.Perm.Centralizer
-public import Mathlib.GroupTheory.Perm.Cycle.Basic
-public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-public import Mathlib.Order.Partition.Finpartition
-public import Mathlib.RingTheory.PowerSeries.Exp
-public import Mathlib.RingTheory.PowerSeries.Expand
-public import Mathlib.RingTheory.PowerSeries.Inverse
-public import Mathlib.RingTheory.PowerSeries.Log
-public import Mathlib.RingTheory.PowerSeries.PiTopology
-public import Mathlib.RingTheory.PowerSeries.Substitution
-public import Mathlib.Topology.Algebra.InfiniteSum.Defs
-public import Mathlib.Topology.Instances.Rat
-public import TauCeti.Algebra.LinearRecurrence.ClosedForm
-public import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra
-public import TauCeti.Combinatorics.NoncrossingPartition.Narayana
-public import TauCeti.Combinatorics.Young.HookLength.Formula
-public import TauCeti.RingTheory.PowerSeries.Expand
-public import TauCeti.RingTheory.PowerSeries.Log
+import Mathlib
+import TauCeti.Algebra.LinearRecurrence.ClosedForm
+import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra
+import TauCeti.Combinatorics.NoncrossingPartition.Narayana
+import TauCeti.Combinatorics.Young.HookLength.Formula
+import TauCeti.RingTheory.LaurentSeries.RamificationIndex
+import TauCeti.RingTheory.PowerSeries.Expand
+import TauCeti.RingTheory.PowerSeries.Log
 
 /-!
 # Symbolic method and combinatorial classes: suggested forms
@@ -38,8 +13,22 @@ public import TauCeti.RingTheory.PowerSeries.Log
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
 checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the headlines
 of the README that carry a Lean name, each with every conclusion the README attaches to it,
-together with the definitions their statements need. The README's other headlines are targets of
-the same standing, stated there in prose with their locators or proof routes:
+together with the definitions their statements need. The headline theorems are:
+- Layer 1: `Finset.sum_subset_eq_iff`, `Finset.sum_superset_eq_iff`, `sum_choose_eq_iff`,
+  `egf_mul_egf`, `IncidenceAlgebra.sum_Iic_eq_iff`, `TauCeti.RamificationIndex.mu_apply`;
+- Layer 2: `PowerSeries.exists_mul_mk_eq_iff`, `PowerSeries.exists_eq_eval_iff`,
+  `PowerSeries.eval_one_eq_factorial_mul_leadingCoeff`;
+- Layer 3: `CombinatorialClass.ogf_sum_and_ogf_prod`, `ogf_seq`, `hasProd_ogf_mset`, `ogf_mset`,
+  `hasProd_ogf_pset`, `ogf_pset`, `two_mul_ogf_sym2`, `ogf_cyc`, and `card_cycle_length_mul`;
+- Layer 4: `LabelledClass.egf_sum_and_egf_prod`, `egf_seq`, `count_set`, `egf_set`, `egf_cyc`;
+- Layer 5: `ogf_rootedTrees`, `count_rootedTrees_add_count_edgeRootedTrees`,
+  `two_mul_ogf_freeTrees`;
+- Layer 6: `card_triangulations`, `card_avoids_231`, `standardCount_rect_two`,
+  `card_dyckWord_numPeaks`, `narayana_genFun`.
+
+The one proved declaration is the helper `TauCeti.RamificationIndex.mem_divisors`. The README's
+other headlines are targets of the same standing, stated there in prose with their locators or
+proof routes:
 - the exponential form `B(x) = eˣ A(x)` of binomial inversion (1.2), one instance of
   `egf_mul_egf` with `a = 1`;
 - the classification by fixed points `n! = ∑ C(n, k) D_k` (1.3), from the count of permutations
@@ -49,7 +38,7 @@ the same standing, stated there in prose with their locators or proof routes:
 - the dual form of Möbius inversion with finite principal filters (1.4), the order dual of
   `IncidenceAlgebra.sum_Iic_eq_iff`;
 - arithmetic Möbius inversion as Möbius inversion on the divisor poset (1.5),
-  `DivisorPoset.mu_apply` with `IncidenceAlgebra.sum_Iic_eq_iff`;
+  `TauCeti.RamificationIndex.mu_apply` with `IncidenceAlgebra.sum_Iic_eq_iff`;
 - the quotient form `∑ f(n) xⁿ = P(x)/Q(x)` over a field (2.1), `exists_mul_mk_eq_iff` with the
   inverse of `Q`;
 - the exponential-polynomial closed form over a field of characteristic `0` in which `Q` splits
@@ -58,9 +47,8 @@ the same standing, stated there in prose with their locators or proof routes:
   `eval_one_eq_factorial_mul_leadingCoeff` and `P = (1 - x)^{d-e} P_e` when `deg f = e < d`;
 - the length-restricted sequences SEQₖ(A) with generating function `A(x)^k` (3.2), the product
   rule iterated;
-- the exponential generating function `exp (A(x))` of `SET(A)` and the restricted constructions
-  SETₖ and CYCₖ (4.3, 4.4), `count_set` with the exponential formula of
-  ExponentialFormulaAndLabelledStructures 1.1 and the `k`-block parts of the routes;
+- the restricted constructions SETₖ and CYCₖ (4.3, 4.4), from the `k`-block form of the
+  exponential formula of ExponentialFormulaAndLabelledStructures 1.1;
 - the compositional formula (4.5), one summation over the `k`-block exponential formula of
   ExponentialFormulaAndLabelledStructures 1.1;
 - Pólya's equation in product form and the equality of the rooted-tree counts with those of
@@ -78,10 +66,9 @@ products of power series are taken in Mathlib's coefficientwise topology
 every statement about a count assumes the finiteness it needs. The exponential generating function
 `egf` and the block-product sum `blockProductSum` are verbatim copies of
 ExponentialFormulaAndLabelledStructures 1.1, and `LinearRecurrence.ofMonic` is a local copy of
-the definition stated in ClassicalArithmeticCompletion 2.27. The definitions carry no `sorry`.
+the definition stated in ClassicalArithmeticCompletion 2.27. The divisor poset of 1.5 is Tau Ceti's
+`TauCeti.RamificationIndex`. The definitions and instances carry no `sorry`.
 -/
-
-@[expose] public section
 
 noncomputable section
 
@@ -156,63 +143,68 @@ theorem IncidenceAlgebra.sum_Iic_eq_iff {𝕜 α : Type*} [Ring 𝕜] [PartialOr
       ∀ x, f x = ∑ y ∈ Iic x, _root_.IncidenceAlgebra.mu 𝕜 y x * g y := by
   sorry
 
-/-- 1.5 The positive integers ordered by divisibility. -/
-@[ext]
-structure DivisorPoset where
-  /-- The positive integer underlying an element of the divisor poset. -/
-  toPNat : ℕ+
+/-! ### 1.5 The divisor poset
 
-namespace DivisorPoset
+The positive integers ordered by divisibility are Tau Ceti's `TauCeti.RamificationIndex`
+(`TauCeti/RingTheory/LaurentSeries/RamificationIndex.lean`), a structure wrapping `ℕ+` with
+`PartialOrder` (`TauCeti.RamificationIndex.le_iff_dvd`) and `OrderBot` instances. The
+declarations below add decidability, the intervals and the Möbius function. -/
 
-/-- The positive integer `n` as an element of the divisor poset. -/
-def ofPNat (n : ℕ+) : DivisorPoset := ⟨n⟩
+namespace TauCeti.RamificationIndex
 
-instance : DecidableEq DivisorPoset := fun a b =>
-  decidable_of_iff (a.toPNat = b.toPNat) DivisorPoset.ext_iff.symm
+open _root_.TauCeti.RamificationIndex
 
-instance : PartialOrder DivisorPoset where
-  le a b := (a.toPNat : ℕ) ∣ b.toPNat
-  le_refl a := dvd_refl _
-  le_trans _ _ _ := dvd_trans
-  le_antisymm a b hab hba := DivisorPoset.ext (PNat.coe_injective (Nat.dvd_antisymm hab hba))
+instance : DecidableEq _root_.TauCeti.RamificationIndex := fun a b =>
+  decidable_of_iff (a.toPNat = b.toPNat) _root_.TauCeti.RamificationIndex.ext_iff.symm
 
-/-- In the divisor poset, `a ≤ b` means that `a` divides `b`. -/
-theorem le_def {a b : DivisorPoset} : a ≤ b ↔ (a.toPNat : ℕ) ∣ b.toPNat := Iff.rfl
+instance : DecidableLE _root_.TauCeti.RamificationIndex := fun a b =>
+  decidable_of_iff ((a.toPNat : ℕ) ∣ b.toPNat) (by rw [le_iff_dvd, PNat.dvd_iff])
 
-instance : DecidableLE DivisorPoset := fun _ _ => decidable_of_iff _ le_def.symm
-
-/-- The divisors of `n`, as elements of the divisor poset. -/
-def divisors (n : DivisorPoset) : Finset DivisorPoset :=
+/-- 1.5 The divisors of `n`, as elements of the divisor poset. -/
+def divisors (n : _root_.TauCeti.RamificationIndex) : Finset _root_.TauCeti.RamificationIndex :=
   (n.toPNat : ℕ).divisors.attach.map
     ⟨fun d => ⟨⟨d.1, Nat.pos_of_mem_divisors d.2⟩⟩, fun d d' h =>
       Subtype.ext (by injection h with h; exact congrArg PNat.val h)⟩
 
-/-- The divisors of `n` are the elements below `n`. -/
-theorem mem_divisors {a n : DivisorPoset} : a ∈ divisors n ↔ a ≤ n := by
-  rw [le_def, divisors, Finset.mem_map]
+/-- 1.5 The divisors of `n` are the elements below `n` (proved). -/
+theorem mem_divisors {a n : _root_.TauCeti.RamificationIndex} : a ∈ divisors n ↔ a ≤ n := by
+  rw [le_iff_dvd, PNat.dvd_iff, divisors, Finset.mem_map]
   constructor
   · rintro ⟨d, -, rfl⟩
     exact Nat.dvd_of_mem_divisors d.2
   · intro h
     exact ⟨⟨a.toPNat, Nat.mem_divisors.2 ⟨h, n.toPNat.ne_zero⟩⟩, Finset.mem_attach _ _, rfl⟩
 
-instance : LocallyFiniteOrder DivisorPoset :=
-  LocallyFiniteOrder.ofIcc DivisorPoset (fun a b => (divisors b).filter (a ≤ ·)) fun a b x => by
-    rw [Finset.mem_filter, mem_divisors, and_comm]
-
-/-- The bottom element of the divisor poset is `1`. -/
-instance : OrderBot DivisorPoset where
-  bot := ⟨1⟩
-  bot_le a := show ((1 : ℕ+) : ℕ) ∣ (a.toPNat : ℕ) from one_dvd _
+/-- 1.5 The intervals of the divisor poset: `[a, b]` is the set of the divisors of `b` that are
+multiples of `a`. -/
+instance : LocallyFiniteOrder _root_.TauCeti.RamificationIndex :=
+  LocallyFiniteOrder.ofIcc _root_.TauCeti.RamificationIndex
+    (fun a b => (divisors b).filter (a ≤ ·)) fun a b x => by
+      rw [Finset.mem_filter, mem_divisors, and_comm]
 
 /-- 1.5 The Möbius function of the divisor poset is the number-theoretic Möbius function of the
 quotient (Stanley EC1, Example 3.8.4, pp. 267–268). -/
 theorem mu_apply {𝕜 : Type*} [Ring 𝕜] (m n : ℕ+) :
-    _root_.IncidenceAlgebra.mu 𝕜 (ofPNat m) (ofPNat n) =
+    _root_.IncidenceAlgebra.mu 𝕜 (⟨m⟩ : _root_.TauCeti.RamificationIndex) ⟨n⟩ =
       if (m : ℕ) ∣ n then (ArithmeticFunction.moebius ((n : ℕ) / m) : 𝕜) else 0 := by
   sorry
 
-end DivisorPoset
+end TauCeti.RamificationIndex
+
+#check @_root_.TauCeti.RamificationIndex
+#check @_root_.TauCeti.RamificationIndex.le_iff_dvd
+#check @IncidenceAlgebra.moebius_inversion_bot
+#check @IncidenceAlgebra.mu_toDual
+#check @IncidenceAlgebra.sum_Icc_mu_left
+#check @IncidenceAlgebra.sum_Iic_sum_Iic_mu_mul
+#check @ArithmeticFunction.coe_moebius_mul_coe_zeta
+#check @ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq
+#check @Finset.sum_powerset_neg_one_pow_card
+#check @fwdDiff_iter_eq_sum_shift
+#check @shift_eq_sum_fwdDiff_iter
+#check @Nat.add_choose_mul_factorial_mul_factorial
+#check @PowerSeries.coeff_mul
+#check @numDerangements
 
 end Inversion
 
@@ -252,6 +244,12 @@ theorem PowerSeries.eval_one_eq_factorial_mul_leadingCoeff {K : Type*} [Field K]
       PowerSeries.mk (fun n => p.eval (n : K)) = P) :
     P.eval 1 = p.natDegree.factorial * p.leadingCoeff := by
   sorry
+
+#check @Polynomial.reverse
+#check @LinearRecurrence.IsSolution
+#check @LinearRecurrence.isSolution_iff_exists_eq_sum_eval_mul_pow
+#check @Polynomial.fwdDiff_iter_eq_zero_of_degree_lt
+#check @Polynomial.fwdDiff_iter_degree_eq_factorial
 
 end Rational
 
@@ -375,7 +373,8 @@ theorem ogf_pset (R : Type*) [CommRing R] [Algebra ℚ R] (hA : A.FiniteSizes)
     A.pset.ogf R = (PowerSeries.exp R).subst (PowerSeries.signedPolyaExponent (A.ogf R)) := by
   sorry
 
-/-- 3.4 Unordered pairs (Flajolet–Sedgewick, Theorem I.3, p. 84, and Note I.44, (76), p. 72):
+/-- 3.4 Unordered pairs (Flajolet–Sedgewick, the display for `MSET₂` on p. 83, before
+Theorem I.3, and Note I.44, (76), p. 72):
 `2 · MSET₂(A)(x) = A(x)² + A(x²)`. -/
 theorem two_mul_ogf_sym2 (R : Type*) [CommRing R] (hA : A.FiniteSizes) :
     A.sym2.FiniteSizes ∧
@@ -394,11 +393,28 @@ end CombinatorialClass
 
 /-- 3.5 Necklaces by Burnside's lemma: `n` times the number of `n`-bead necklaces over a
 `k`-letter alphabet, a necklace being a cycle of length `n` (words up to rotation), is
-`∑_{d ∣ n} φ(d) k^{n/d}` (Flajolet–Sedgewick, Theorem I.1, p. 27, the class of `k` atoms). -/
+`∑_{d ∣ n} φ(d) k^{n/d}` (Flajolet–Sedgewick, (64)–(65), p. 64, stated for `k = 2`, with `2`
+replaced by `m` for an `m`-ary alphabet on the same page). -/
 theorem card_cycle_length_mul (k n : ℕ) :
     n * Nat.card {c : Cycle (Fin k) // c.length = n} =
       ∑ d ∈ n.divisors, d.totient * k ^ (n / d) := by
   sorry
+
+#check @PowerSeries.expand
+#check @PowerSeries.expand_apply
+#check @PowerSeries.coeff_expand
+#check @PowerSeries.subst
+#check @PowerSeries.HasSubst.X_pow
+#check @PowerSeries.logOf
+#check @Nat.multichoose
+#check @Nat.Partition.hasProd_genFun
+#check @PowerSeries.logOf_mul
+#check @PowerSeries.subst_exp_logOf
+#check @PowerSeries.logOf_one_sub_C_mul_X
+#check @PowerSeries.hasProd_expand
+#check @PowerSeries.coeff_tprod_expand
+#check @MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group
+#check @Nat.sum_totient
 
 end Unlabelled
 
@@ -475,6 +491,13 @@ theorem count_set (hA : A.FiniteSizes) (n : ℕ) :
     A.set.FiniteSizes ∧ A.set.count n = blockProductSum A.count n := by
   sorry
 
+/-- 4.3 The labelled set construction (Flajolet–Sedgewick, Theorem II.1, pp. 103–104): if `A`
+has no object on the empty label set, `SET(A)(x) = exp (A(x))`. -/
+theorem egf_set (R : Type*) [CommRing R] [Algebra ℚ R] (hA : A.FiniteSizes)
+    (h0 : A.count 0 = 0) :
+    A.set.FiniteSizes ∧ A.set.egf R = (PowerSeries.exp R).subst (A.egf R) := by
+  sorry
+
 /-- 4.4 The labelled cycle construction (Flajolet–Sedgewick, Theorem II.1, pp. 103–104):
 if `A` has no object on the empty label set, `CYC(A)(x) = log (1/(1 - A(x)))`. -/
 theorem egf_cyc (R : Type*) [CommRing R] [Algebra ℚ R] (hA : A.FiniteSizes)
@@ -483,6 +506,15 @@ theorem egf_cyc (R : Type*) [CommRing R] [Algebra ℚ R] (hA : A.FiniteSizes)
   sorry
 
 end LabelledClass
+
+#check @PowerSeries.logOf_eq
+#check @PowerSeries.coeff_log
+#check @PowerSeries.coeff_subst'
+#check @Equiv.Perm.card_of_cycleType_singleton
+#check @Equiv.Perm.isCycle_iff_exists_isCycleOn
+#check @Equiv.Perm.IsCycle.cycleType
+#check @Equiv.Perm.card_cycleType_eq_one
+#check @Equiv.Perm.sum_cycleType
 
 end Labelled
 
@@ -547,6 +579,9 @@ theorem two_mul_ogf_freeTrees (R : Type*) [CommRing R] :
       2 * freeTrees.ogf R = 2 * rootedTrees.ogf R - rootedTrees.ogf R ^ 2 +
         (rootedTrees.ogf R).subst (PowerSeries.X ^ 2 : PowerSeries R) := by
   sorry
+
+#check @SimpleGraph.IsTree
+#check @SimpleGraph.Iso
 
 end Trees
 
@@ -631,64 +666,14 @@ theorem narayana_genFun {G : PowerSeries (Polynomial ℤ)}
           PowerSeries.X * PowerSeries.C Polynomial.X = 0 := by
   sorry
 
-end Catalan
-
-/-! ## Route tools from the pinned libraries -/
-
-section RouteTools
-
--- Mathlib
-#check @IncidenceAlgebra.moebius_inversion_bot
-#check @IncidenceAlgebra.mu_toDual
-#check @IncidenceAlgebra.sum_Icc_mu_left
-#check @ArithmeticFunction.coe_moebius_mul_coe_zeta
-#check @ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq
-#check @Finset.sum_powerset_neg_one_pow_card
-#check @fwdDiff_iter_eq_sum_shift
-#check @shift_eq_sum_fwdDiff_iter
-#check @Polynomial.fwdDiff_iter_eq_zero_of_degree_lt
-#check @Polynomial.fwdDiff_iter_degree_eq_factorial
-#check @Equiv.Perm.card_of_cycleType_singleton
-#check @Equiv.Perm.isCycle_iff_exists_isCycleOn
-#check @Equiv.Perm.IsCycle.cycleType
-#check @Equiv.Perm.card_cycleType_eq_one
-#check @Equiv.Perm.sum_cycleType
-#check @PowerSeries.expand
-#check @PowerSeries.expand_apply
-#check @PowerSeries.coeff_expand
-#check @Polynomial.reverse
-#check @LinearRecurrence.IsSolution
-#check @Nat.add_choose_mul_factorial_mul_factorial
-#check @PowerSeries.coeff_mul
-#check @PowerSeries.subst
-#check @PowerSeries.HasSubst.X_pow
-#check @PowerSeries.logOf
-#check @PowerSeries.logOf_eq
-#check @PowerSeries.coeff_log
-#check @PowerSeries.coeff_subst'
-#check @Nat.Partition.hasProd_genFun
-#check @MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group
-#check @Nat.sum_totient
-#check @Nat.multichoose
-#check @numDerangements
-#check @SimpleGraph.IsTree
-#check @SimpleGraph.Iso
-#check @YoungDiagram.ofRowLens
-#check @DyckWord.card_dyckWord_semilength_eq_catalan
 #check @catalan_succ
--- Tau Ceti
-#check @IncidenceAlgebra.sum_Iic_sum_Iic_mu_mul
-#check @LinearRecurrence.isSolution_iff_exists_eq_sum_eval_mul_pow
-#check @PowerSeries.logOf_mul
-#check @PowerSeries.subst_exp_logOf
-#check @PowerSeries.logOf_one_sub_C_mul_X
+#check @DyckWord.card_dyckWord_semilength_eq_catalan
+#check @YoungDiagram.ofRowLens
+#check @YoungDiagram.hookLength
 #check @TauCeti.standardCount
 #check @TauCeti.standardCount_mul_prod_hookLength
-#check @YoungDiagram.hookLength
 #check @TauCeti.NoncrossingPartition.card_fin_mul_card_parts_eq
-#check @PowerSeries.hasProd_expand
-#check @PowerSeries.coeff_tprod_expand
 
-end RouteTools
+end Catalan
 
 end TauCetiRoadmap.SymbolicMethodAndCombinatorialClasses

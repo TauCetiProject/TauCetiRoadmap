@@ -31,8 +31,10 @@ constructions on them, and proves:
 
 The roadmap builds on Mathlib's formal power series, substitution, exponential and logarithm,
 incidence algebras and Dyck words, and on Tau Ceti's power-series logarithm, linear-recurrence
-closed forms and hook-length formula. It consumes the exponential formula of
-ExponentialFormulaAndLabelledStructures for the labelled set construction,
+closed forms, hook-length formula and type of positive integers ordered by divisibility. It
+consumes the exponential formula of
+[ExponentialFormulaAndLabelledStructures](../ExponentialFormulaAndLabelledStructures/README.md)
+for the labelled set construction,
 [ClassicalArithmeticCompletion](../ClassicalArithmeticCompletion/README.md) for the linear
 recurrence of a polynomial, and relates its rooted trees to the Butcher trees of
 [RungeKuttaOrderTheoryAndBSeries](../RungeKuttaOrderTheoryAndBSeries/README.md).
@@ -55,8 +57,10 @@ Layers 1, 2 and 6 use no other layer; Layer 4 uses 1.2.
   `exp` or `log` are over a commutative `ℚ`-algebra `R`. Infinite products of series are taken in
   Mathlib's coefficientwise topology `PowerSeries.WithPiTopology`.
 - **Exponential generating functions.** `egf a = ∑ aₙ xⁿ / n!`, a verbatim copy of the
-  definition of ExponentialFormulaAndLabelledStructures 1.1, with the block-product sum
-  `blockProductSum c n = ∑_π ∏_{B ∈ π} c(#B)` over the set partitions `π` of `Fin n`.
+  definition of
+  [ExponentialFormulaAndLabelledStructures](../ExponentialFormulaAndLabelledStructures/README.md)
+  1.1, with the block-product sum `blockProductSum c n = ∑_π ∏_{B ∈ π} c(#B)` over the set
+  partitions `π` of `Fin n`, copied likewise.
 - **Counts.** A count is `Nat.card` of a type, which is `0` for an infinite type. Every theorem
   about counts assumes `FiniteSizes` of the classes it starts from and concludes it for the
   classes it builds.
@@ -182,31 +186,38 @@ forward implication in the case with a bottom element.
 
 ### 1.5 The divisor poset
 
-*Needs:* Mathlib `ArithmeticFunction.moebius`, `ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq`,
+*Needs:* Tau Ceti `TauCeti.RamificationIndex`, `TauCeti.RamificationIndex.le_iff_dvd`; Mathlib
+`ArithmeticFunction.moebius`, `ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq`,
 `ArithmeticFunction.coe_moebius_mul_coe_zeta`, `IncidenceAlgebra.mu`; 1.4.
 
-- **Definition** (`DivisorPoset`, `DivisorPoset.ofPNat`). The positive integers ordered by
-  divisibility, as a structure wrapping `ℕ+`, with `PartialOrder`, `DecidableLE`,
-  `LocallyFiniteOrder` and `OrderBot` instances (the interval `[m, n]` is the set of multiples of
-  `m` dividing `n`, and the bottom element is `1`).
-- **Its Möbius function** (`DivisorPoset.mu_apply`). `μ(m, n) = μ(n/m)` if `m ∣ n`, the
-  number-theoretic Möbius function of the quotient, and `0` otherwise, over every ring (Stanley
-  EC1, Example 3.8.4, pp. 267–268).
+The divisor poset, the positive integers ordered by divisibility, is Tau Ceti's
+`TauCeti.RamificationIndex`: a structure wrapping `ℕ+`, with `PartialOrder` (`m ≤ n` means
+`m ∣ n`, `TauCeti.RamificationIndex.le_iff_dvd`) and `OrderBot` (the bottom element is `1`)
+instances. No second type is introduced; the targets below are stated on it.
+
+- **Decidability and intervals** (`TauCeti.RamificationIndex.divisors`,
+  `TauCeti.RamificationIndex.mem_divisors`). `DecidableEq`, `DecidableLE` and `LocallyFiniteOrder`
+  instances on `TauCeti.RamificationIndex`: the interval `[m, n]` is the set of multiples of `m`
+  dividing `n`, cut out of the finite set `divisors n` of the divisors of `n`, whose members are
+  the elements below `n` (`mem_divisors`, proved in `Suggested.lean`).
+- **Its Möbius function** (`TauCeti.RamificationIndex.mu_apply`). `μ(m, n) = μ(n/m)` if `m ∣ n`,
+  the number-theoretic Möbius function of the quotient, and `0` otherwise, over every ring
+  (Stanley EC1, Example 3.8.4, pp. 267–268).
 - **Arithmetic Möbius inversion** as Möbius inversion on the divisor poset: for `f, g` on the
   positive integers, `g(n) = ∑_{d ∣ n} f(d)` for all `n` if and only if
   `f(n) = ∑_{d ∣ n} μ(n/d) g(d)` for all `n`, by `IncidenceAlgebra.sum_Iic_eq_iff` of 1.4 with
-  `DivisorPoset.mu_apply` and `DivisorPoset.mem_divisors` (the principal ideal `Iic n` is the
-  set of divisors of `n`). A prose corollary; Mathlib's
-  `ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq` is the same statement on `ℕ`, which serves
-  as a Check.
+  `mu_apply` and `mem_divisors` (the principal ideal `Iic n` is the set of divisors of `n`). A
+  prose corollary; Mathlib's `ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq` is the same
+  statement on `ℕ`, which serves as a Check.
 
 Route for `mu_apply`: the function `(m, n) ↦ [m ∣ n] μ(n/m)` satisfies the defining recurrence of
 `μ`, since `∑_{m ∣ d ∣ n} μ(d/m) = ∑_{e ∣ n/m} μ(e) = [n = m]` (Mathlib's
 `ArithmeticFunction.coe_moebius_mul_coe_zeta`); conclude by uniqueness of the inverse of `ζ`.
 
 **Checks.**
-- `[2, 12] = {2, 4, 6, 12}` and `Iic 12` has the `6` elements `1, 2, 3, 4, 6, 12`.
-- Negative control: `2 ≤ 3` holds in `ℕ+` but not in `DivisorPoset`.
+- `[2, 12] = {2, 4, 6, 12}`.
+- `divisors 12` and `Iic 12` are the `6` elements `1, 2, 3, 4, 6, 12`.
+- Negative control: `2 ≤ 3` holds in `ℕ+` but not in `TauCeti.RamificationIndex`.
 - `μ(2, 12) = μ(6) = 1`, `μ(1, 12) = μ(12) = 0`, `μ(5, 30) = 1`, `μ(1, 30) = −1`, `μ(3, 5) = 0`;
   the poset recursion and the formula agree for all `m, n ≤ 60`.
 - Negative control: `μ(2, 12) = 1` while `μ(12) = 0`, so `μ(m, n)` is not `μ(n)`.
@@ -215,8 +226,8 @@ Route for `mu_apply`: the function `(m, n) ↦ [m ∣ n] μ(n/m)` satisfies the 
 
 ### Dependencies
 
-Layer 1 needs Mathlib, Tau Ceti's converse Möbius inversion and, for the prose corollary 1.3,
-PoissonApproximation 4.2.
+Layer 1 needs Mathlib, Tau Ceti's converse Möbius inversion and `TauCeti.RamificationIndex` (1.5)
+and, for the prose corollary 1.3, PoissonApproximation 4.2.
 
 ## Layer 2: Rational generating functions
 
@@ -430,7 +441,8 @@ the convergence of the product forms, with the factors written as `PowerSeries.e
   `Sym2 A.Carrier`, repetition allowed, sized by the sum of sizes.
 - **Unordered pairs** (`CombinatorialClass.two_mul_ogf_sym2`). If `A` has finite sizes, so does
   `MSET₂(A)`, and `2 · MSET₂(A)(x) = A(x)² + A(x²)` over every commutative ring
-  (Flajolet–Sedgewick, Theorem I.3, p. 84, and Note I.44, (76), p. 72).
+  (Flajolet–Sedgewick, the display for `MSET₂` on p. 83, before Theorem I.3, and Note I.44, (76),
+  p. 72).
 
 Route: ordered pairs `(a, b)` map two-to-one onto unordered pairs with `a ≠ b` and one-to-one
 onto the diagonal, which has series `A(x²)`.
@@ -484,7 +496,9 @@ expanded series are possible route tools in 3.3.
 
 ### 4.1 Labelled classes, sums and products
 
-*Needs:* ExponentialFormulaAndLabelledStructures 1.1 (the exponential generating function); 1.2.
+*Needs:*
+[ExponentialFormulaAndLabelledStructures](../ExponentialFormulaAndLabelledStructures/README.md)
+1.1 (the exponential generating function); 1.2.
 
 - **Definitions** (`LabelledClass`, `LabelledClass.count`, `LabelledClass.FiniteSizes`,
   `LabelledClass.egf`, `LabelledClass.sum`, `LabelledClass.prod`). A labelled class is a family
@@ -541,11 +555,16 @@ formula); 4.1.
 - **Counted by block products** (`LabelledClass.count_set`). If `A` has finite sizes, so does
   `SET(A)`, and `SET(A).count n = blockProductSum A.count n` (Flajolet–Sedgewick, Theorem II.1,
   pp. 103–104).
-- **The exponential generating function.** If moreover `A` has no object on the empty label set,
-  `SET(A)(x) = exp A(x)`, and the objects whose partition has `k` blocks have series `A(x)^k/k!`
-  (the construction SETₖ); prose corollary of `count_set` and the exponential formula of
-  ExponentialFormulaAndLabelledStructures 1.1, whose hypothesis `c(0) = 0` is the hypothesis on
-  `A₀`.
+- **The labelled set construction** (`LabelledClass.egf_set`). If `A` has finite sizes and no
+  object on the empty label set, then `SET(A)` has finite sizes and `SET(A)(x) = exp A(x)`
+  (Flajolet–Sedgewick, Theorem II.1, pp. 103–104).
+- **Sets of `k` components.** Under the same hypotheses, the objects whose partition has `k`
+  blocks have series `A(x)^k/k!` (the construction SETₖ): the `k`-block form of the exponential
+  formula of ExponentialFormulaAndLabelledStructures 1.1 with `c = A.count`. A prose corollary.
+
+Route for `egf_set`: `count_set`, then the exponential formula of
+ExponentialFormulaAndLabelledStructures 1.1 with `c = A.count`, whose hypothesis `c(0) = 0` is
+the hypothesis on `A₀`.
 
 **Checks.**
 - `SET(U)` counts set partitions: Bell numbers `1, 1, 2, 5, 15, 52, 203`, the coefficients of
@@ -553,6 +572,11 @@ formula); 4.1.
 - `SET(Z).count n = 1` for every `n`, `n = 0` included.
 - Negative control: with sets of blocks replaced by sequences of blocks, `Z` gives `n!` instead
   of `1`.
+- For the class with counts `0, 1, 2, 1, 3, 0, 5, 2`, `SET` has counts
+  `1, 1, 3, 8, 32, 126, 621, 3125` for `n = 0, …, 7`, by enumeration and from `exp A(x)`.
+- Negative control: `A = 1 + Z` has `SET(A).count n = 1` for every `n`, as for `Z`, since blocks
+  are nonempty, while `exp (1 + x)` has constant coefficient `e`; the hypothesis on `A₀` is
+  needed.
 
 ### 4.4 Labelled cycles
 
@@ -865,28 +889,33 @@ in prose: the exponential form of binomial inversion (1.2), the classification o
 by fixed points (1.3), the dual form of Möbius inversion (1.4), arithmetic Möbius inversion on
 the divisor poset (1.5), the quotient form over a field (2.1), the closed form over a field of
 characteristic `0` (2.2), the exact-degree criterion `P(1) ≠ 0` (2.3), sequences of fixed length
-(3.2), the exponential generating function of `SET(A)` and the
-constructions SETₖ and CYCₖ (4.3, 4.4), the compositional formula (4.5), the product form
-and the agreement with Butcher trees (5.2), the other patterns of length `3` (6.2), and the sum
-and symmetry of the Narayana numbers (6.4).
+(3.2), the constructions SETₖ and CYCₖ (4.3, 4.4), the compositional formula (4.5), the product
+form and the agreement with Butcher trees (5.2), the other patterns of length `3` (6.2), and the
+sum and symmetry of the Narayana numbers (6.4).
 
 Owned here:
 - subset and binomial inversion, the product of exponential generating functions, Möbius inversion
-  with finite principal ideals without assuming a bottom element, and the divisor poset with its
-  Möbius function;
+  with finite principal ideals without assuming a bottom element, and the decidability, the
+  intervals and the Möbius function of the divisor poset, on Tau Ceti's type;
 - rational generating functions over a commutative ring and the polynomial case with the value
   `P(1)`;
 - unlabelled classes with `SEQ`, `MSET`, `PSET`, `MSET₂` and `CYC`, the dilation sums, and the
   necklace count;
-- labelled classes with the labelled product, `SEQ`, `SET` (as block products) and `CYC`;
+- labelled classes with the labelled product, `SEQ`, `SET` (as block products and in exponential
+  form) and `CYC`;
 - the four classes of unlabelled trees, Pólya's equation in exponential form, the dissymmetry
   theorem and Otter's formula;
 - triangulations, pattern containment and `231`-avoidance, the rectangular Young diagram and the
   tableaux of shape `(n, n)`, and the Narayana numbers with peaks and their generating function.
 
 Consumed, not restated:
-- ExponentialFormulaAndLabelledStructures 1.1 (the exponential formula, `c(0) = 0`, in full and
-  in the `k`-block form) for 4.3, 4.4 and 4.5. It owns set partitions, Stirling and Bell numbers,
+- Tau Ceti's `TauCeti.RamificationIndex`, the positive integers ordered by divisibility with
+  their partial order and bottom element, which
+  [FormalLaurentPuiseux](../FormalLaurentPuiseux/README.md) (Conventions, item 9) uses as its
+  ramification indices. Section 1.5 states its targets on that type and defines no other.
+- [ExponentialFormulaAndLabelledStructures](../ExponentialFormulaAndLabelledStructures/README.md)
+  1.1 (the exponential formula, `c(0) = 0`, in full and in the `k`-block form) for 4.3, 4.4 and
+  4.5. It owns set partitions, Stirling and Bell numbers,
   labelled graph classes and permutations with restricted cycle lengths (2.3); the derangement
   case of 2.3, the series `(1 − x) · egf D = e^{−x}`, is only a Check of 1.3 here.
 - [PoissonApproximation](../PoissonApproximation/README.md) 4.2 (permutations with `j` fixed
@@ -905,6 +934,15 @@ Consumed, not restated:
   `Fin n`, and their agreement with `θ_n` is a prose corollary.
 
 Nearby owners, not used by any route:
+- BellPolynomialsAndRiordanArrays 5.1 owns the Faà di Bruno formula
+  `n! [tⁿ] f(g) = ∑_k k! [tᵏ] f · B_{n,k}(g)` over every commutative ring, for `g(0) = 0`, with the
+  partial Bell polynomial `B_{n,k}` of its 4.1, the sum over the partitions of `Fin n` into `k`
+  blocks of the product of the variables indexed by the block sizes. Over a commutative
+  `ℚ`-algebra, with the sequences `k! [tᵏ] f` and `m! [tᵐ] g` in the roles of `f` and `g` of 4.5,
+  its sum over `k` is the sum over all set partitions of 4.5, so the compositional formula of 4.5
+  is the set-partition form of that statement. The form with Bell polynomials over every
+  commutative ring is owned there; the set-partition form with exponential generating functions
+  is owned here, as a prose corollary of the exponential formula.
 - MobiusFunctionsOfLattices owns the Möbius functions of finite products (1.2), of the boolean
   algebra (an Example of 1.2), of subspace lattices (3.1) and of the partition lattice (4.1); the
   divisor poset is not treated there.
@@ -975,6 +1013,10 @@ Nearby owners, not used by any route:
 
 ### From Tau Ceti
 
+- `TauCeti.RamificationIndex` (`TauCeti/RingTheory/LaurentSeries/RamificationIndex.lean`): the
+  structure with the one field `toPNat : ℕ+`, with `PartialOrder` and `OrderBot` instances,
+  `n ≤ m ↔ n.toPNat ∣ m.toPNat` (`TauCeti.RamificationIndex.le_iff_dvd`) and `⊥ = ⟨1⟩`; the
+  carrier of 1.5.
 - `IncidenceAlgebra.sum_Iic_sum_Iic_mu_mul`: for `𝕜` a non-associative ring and `α` a locally finite
   partial order with finite principal ideals, `∑_{y ≤ x} ∑_{z ≤ y} μ(z, y) g(z) = g(x)`; used
   in 1.4.
@@ -998,7 +1040,8 @@ Nearby owners, not used by any route:
 
 ### From ExponentialFormulaAndLabelledStructures
 
-The definitions `egf` and `blockProductSum`, copied verbatim, and 1.1, the exponential formula:
+[ExponentialFormulaAndLabelledStructures](../ExponentialFormulaAndLabelledStructures/README.md):
+the definitions `egf` and `blockProductSum`, copied verbatim, and 1.1, the exponential formula:
 for `c` with `c(0) = 0` in a commutative `ℚ`-algebra, the partitions with `k` blocks contribute
 `n! [xⁿ] C^k/k!` and `egf (blockProductSum c) = exp (egf c)`. Used in 4.1, 4.3, 4.4, 4.5.
 
@@ -1047,7 +1090,8 @@ own gap list rather than to this roadmap; it is a source, not the specification:
   COMB.PowerSeries.sum_choose_eq_iff_egf_eq, COMB.factorial_eq_sum_choose_mul_numDerangements and
   COMB.PowerSeries.one_sub_X_mul_egf_numDerangements (1.3).
 - COMB/GeneratingFunctions/Mobius.lean: COMB.IncidenceAlgebra.sum_Iic_eq_iff (1.4); the structure
-  COMB.PNatDvd with COMB.PNatDvd.mu_apply (1.5), the same construction as `DivisorPoset`; and the
+  COMB.PNatDvd with COMB.PNatDvd.mu_apply (1.5), a separate wrapper of `ℕ+` where 1.5 uses
+  `TauCeti.RamificationIndex`; and the
   boolean and partition-lattice values COMB.IncidenceAlgebra.mu_finset and
   COMB.Finpartition.mu_bot_top, which belong to MobiusFunctionsOfLattices.
 - COMB/GeneratingFunctions/Rational.lean: COMB.PowerSeries.exists_mul_mk_eq_iff (2.1, with the
@@ -1091,7 +1135,8 @@ own gap list rather than to this roadmap; it is a source, not the specification:
   Encyclopedia of Mathematics and its Applications 67, Cambridge University Press, 1998. Used:
   §4.1, (3), p. 278; (5) and the series of rooted and free trees, p. 279; Theorem 1, (7), p. 280.
 - P. Flajolet and R. Sedgewick, *Analytic Combinatorics*, Cambridge University Press, 2009. Used:
-  Theorem I.1, p. 27; (64)–(65), p. 64; (73), p. 71; Note I.44, (76), p. 72; Theorem I.3, p. 84;
+  Theorem I.1, p. 27; (64)–(65), p. 64; (73), p. 71; Note I.44, (76), p. 72; the display for
+  `MSET₂`, p. 83; Theorem I.3, p. 84;
   Theorem II.1, pp. 103–104; (57), p. 481; Note VII.26, (59), pp. 481–482.
 - R. L. Graham, D. E. Knuth and O. Patashnik, *Concrete Mathematics*, 2nd ed., Addison-Wesley,
   1994. Used: (7.75), p. 366.
