@@ -806,7 +806,7 @@ Tau Ceti `HeckeRing.GL2.Newform.satakeParameters_eq_pair_iff` and
 `HeckeRing.GL2.Newform.eq_of_forall_notMem_eigenvalue_eq`;
 ArithmeticGaloisRepresentations §§2.1–2.2 (places and Frobenius) and
 ArithmeticGaloisRepresentations §§5.3–5.4 (recognition, and its rank-two form).
-AlgebraicModularFormsAndSerreWeights R15.6 owns the residual `ArisesFrom` witness;
+AlgebraicModularFormsAndSerreWeights Layer 7 owns the residual `ArisesFrom` witness;
 these characteristic-zero adapters do not replace it.
 
 *Source:* [cogdell-fields], Theorem 9.3 and proof, pp.74–75; [casselman73], §2 Theorem 2,
@@ -989,7 +989,7 @@ At p∤N set `(A_p,B_p)=p^((k−1)/2)(α_p,β_p)`; their sum is `a_p` and produc
 
 Classical arithmetic Frobenius convention stated; `χ_cyc(arithmetic Frob_p)=p`; unitary R16.1/finite-level-comparison πf, integer k≥2.
 
-*Needs:* R16.3/tate-unitary-normalization; R16.6/classical-hecke-and-level; R16.6/hilbert-algebraic-weights; ArithmeticGaloisRepresentations §2.4; AlgebraicModularFormsAndSerreWeights R15.5A.2 (§6.2, classical eigenforms of weight at least two).
+*Needs:* R16.3/tate-unitary-normalization; R16.6/classical-hecke-and-level; R16.6/hilbert-algebraic-weights; ArithmeticGaloisRepresentations §2.4; AlgebraicModularFormsAndSerreWeights §6.2 (§6.2, classical eigenforms of weight at least two).
 
 *Source:* [nt26], §1.2 recᵀ and Hodge–Tate conventions, p. 8.
 
@@ -2700,7 +2700,7 @@ raw eigenvalue is `2^(−5)(−24)=−3/4`; the central operator acts by `2¹⁰
 and by 1 on `π_unit,2`; an Eisenstein boundary class has zero cuspidal projection; k=1 is excluded
 from the prescribed symmetric coefficient system.
 
-*Needs:* AlgebraicModularFormsAndSerreWeights R15.5A.1
+*Needs:* AlgebraicModularFormsAndSerreWeights §6.1
 (classical rank-two cohomological summand);
 R16.4/cohomological-rationality; R16.6; AutomorphicLFunctionsAndLocalFactors
 AL.2.2 (GL₂ newvectors).
@@ -2796,7 +2796,7 @@ The API consists of ramified Frobenius-semisimple compatibility with N; equality
 
 **Checks.** An unramified Steinberg twist has conductor one despite unramified semisimple Weil action; supercuspidals retain Swan conductor; reduction can lower conductor. For Δ at p=2, ℓ≠2, the algebraic multiplicity has raw Hecke eigenvalue −24; undoing its determinant twist gives the unitary eigenvalue −3/4 before the local Weil–Deligne formula is applied. For trace specialization, (a,d)=(1,pᵐ), m>0, uses the ordinary stalk, (2,3) has a length-two fixed scheme without an extra factor two, and (3,2) uses the dual stalk. Equal orders are excluded: the identity correspondence has a positive-dimensional fixed locus.
 
-*Needs:* §R17.6.3a (proper curve correspondence trace); §R17.6.3b (contracting curve local term); AlgebraicModularFormsAndSerreWeights R15.5A.2
+*Needs:* §R17.6.3a (proper curve correspondence trace); §R17.6.3b (contracting curve local term); AlgebraicModularFormsAndSerreWeights §6.2
 (classical higher-weight attachment); R16.3; R16.6/classical-hecke-and-level; ArithmeticGaloisRepresentations §§3.1–3.6 and ArithmeticGaloisRepresentations §§1.9 and 5.3 (independence of the stable lattice, recognition); §R17.5.16 (prescribed local induction); §R17.4.17 (non-normal cubic base change). R17.6/proper-curve-correspondence-trace and R17.6/contracting-curve-local-term supply the ramified trace; parabolic comparison and field-change identification are subsidiary targets here.
 
 *Source:* [ddt], Theorem 3.1(d)–(e), p.86 (weight two); [carayol86], Theorems (A)–(B), pp.409–412; §§2.2, 4.9, 11.1–9, 12.2, pp.419–420, 426, 449–454, 457–458; [langlands73], Proposition 3.1 p.27, Theorems 7.1 and 7.5 pp.67, 70, Proposition 7.12 pp.89–90, Lemma 7.14 pp.94–98 (author pagination); [varshavsky05], §1.2.2 pp.8–9, Corollary 1.2.6 p.10, §1.5.7 p.16, Definition 2.1.1 and Theorem 2.1.3 pp.17–18; [rt97], pp.302–306.
@@ -2846,8 +2846,8 @@ Fix λ|2 in Q̄⊂ℂ. Let `g=Σb(n)q^n∈Prim₁(2^νNr,χ)`, χ²=1, ν∈{0,2
 
 `ρ_h` means the semisimple residual representation at the fixed place, with good-prime traces and determinants of h.
 
-*Needs:* AlgebraicModularFormsAndSerreWeights R15.5 (§5.10); AlgebraicModularFormsAndSerreWeights R15.5 (§5.14); ArithmeticGaloisRepresentations §§3.1–3.6; ArithmeticGaloisRepresentations Layer 5; R17.6/classical-conductor-comparison; AlgebraicModularFormsAndSerreWeights R15.6 (§7.4–§7.5); ModularForms Layer 4; ModularForms Layer 6; AlgebraicModularFormsAndSerreWeights R15.5A.3
-(classical weight-one attachment); AlgebraicModularFormsAndSerreWeights R15.5A.2
+*Needs:* AlgebraicModularFormsAndSerreWeights Layer 5 (§5.10); AlgebraicModularFormsAndSerreWeights Layer 5 (§5.14); ArithmeticGaloisRepresentations §§3.1–3.6; ArithmeticGaloisRepresentations Layer 5; R17.6/classical-conductor-comparison; AlgebraicModularFormsAndSerreWeights Layer 7 (§7.4–§7.5); ModularForms Layer 4; ModularForms Layer 6; AlgebraicModularFormsAndSerreWeights §6.4
+(classical weight-one attachment); AlgebraicModularFormsAndSerreWeights §6.2
 (classical higher-weight attachment).
 
 *Source:* [rt97], §1, Lemma, p. 302; §1, p. 301; §1, proof of the Lemma, step (iii), p. 302; §1, preliminary remark, p. 302; §1, Case 2 (ν=2), formula (3), p. 303.
@@ -2909,8 +2909,8 @@ do not imply independence of the auxiliary level.
 *Needs:* ModularCurves Layer 5.2 (full-level representability), Layer 6.1 (prime-to-level quotient
 problems) and Layer 0.5 (effective descent of sections and morphisms);
 SchemeAndStackFoundations §1.1 (fpqc descent of quasi-coherent modules);
-AlgebraicModularFormsAndSerreWeights R15.1–R15.2 (Katz sections and q-expansion principle),
-R15.6 (recognition); ModularForms Layers 3–4 (oldforms).
+AlgebraicModularFormsAndSerreWeights Layers 1–2 (Katz sections and q-expansion principle),
+Layer 7 (recognition); ModularForms Layers 3–4 (oldforms).
 
 *Source:* [wiese04], §3, Proposition 7, p.129, Corollary 8, p.130, and proof of Theorem 9,
 p.131; Proposition 4 and Corollary 5, pp.128–129, for the oldform operators.
@@ -2921,7 +2921,7 @@ For Wiese-dihedral `r̄:G_ℚ→GL₂(F̄₂)` unramified at2, odd conductor N a
 
 Katz forms use Wiese's non-compactified Γ₁(N) definition; N is invertible in F̄₂. Unramifiedness at two is equivalent to the minimal weight being one.
 
-*Needs:* R17.6/katz-coprime-level-descent; ModularForms Layers 3–4; R17.6/wiese-odd-lift; R17.5/q-weight-one; AlgebraicModularFormsAndSerreWeights R15.1 (§1.1); AlgebraicModularFormsAndSerreWeights R15.1 (§1.2); AlgebraicModularFormsAndSerreWeights R15.2 (§2.1); AlgebraicModularFormsAndSerreWeights R15.2; R16.6; ArithmeticGaloisRepresentations Layer 5; AlgebraicModularFormsAndSerreWeights R15.2 (§2.5); AlgebraicModularFormsAndSerreWeights R15.6 (§7.7).
+*Needs:* R17.6/katz-coprime-level-descent; ModularForms Layers 3–4; R17.6/wiese-odd-lift; R17.5/q-weight-one; AlgebraicModularFormsAndSerreWeights Layer 1 (§1.1); AlgebraicModularFormsAndSerreWeights Layer 1 (§1.2); AlgebraicModularFormsAndSerreWeights Layer 2 (§2.1); AlgebraicModularFormsAndSerreWeights Layer 2; R16.6; ArithmeticGaloisRepresentations Layer 5; AlgebraicModularFormsAndSerreWeights Layer 2 (§2.5); AlgebraicModularFormsAndSerreWeights Layer 7 (§7.7).
 
 *Source:* [wiese04], Theorem 9, p. 130; proof of Theorem 9, p. 131; Proposition 7, p. 129; Introduction, p. 124.
 
@@ -2936,7 +2936,7 @@ and its residue map. Integral representatives of the good-prime q-coefficients a
 nebentypus reduce to both trace and determinant of the given representation. These are
 the characteristic polynomials characterizing its semisimple residual attachment.
 
-*Needs:* R17.6/solvable-dihedral; R17.6/wiese-odd-lift; R17.5/q-weight-one; AlgebraicModularFormsAndSerreWeights R15.5 (§5.14); AlgebraicModularFormsAndSerreWeights R15.6 (§7.4–§7.5).
+*Needs:* R17.6/solvable-dihedral; R17.6/wiese-odd-lift; R17.5/q-weight-one; AlgebraicModularFormsAndSerreWeights Layer 5 (§5.14); AlgebraicModularFormsAndSerreWeights Layer 7 (§7.4–§7.5).
 
 *Source:* [wiese04], proof of Theorem 1, p. 131; Introduction, p. 123; Lemma 3, p. 127.
 
@@ -2946,7 +2946,7 @@ From an odd characteristic-zero dihedral weight-one form reducing to r̄, or the
 
 At an odd ℓ the factor `ℓ^(k−1)` is one modulo two, so the Hasse shift preserves that eigencharacter. Use the cusp-sheaf H¹ vanishing and integral character conditions in AlgebraicModularFormsAndSerreWeights R15.5.
 
-*Needs:* R17.6/qualitative-residual-modularity; R17.6/unramified-katz; AlgebraicModularFormsAndSerreWeights R15.3 (§3.1); AlgebraicModularFormsAndSerreWeights R15.5 (§5.10); AlgebraicModularFormsAndSerreWeights R15.5 (§5.14); AlgebraicModularFormsAndSerreWeights R15.6 (§7.4–§7.5); ArithmeticGaloisRepresentations Layer 5; AlgebraicModularFormsAndSerreWeights R15.2 (§2.3); AlgebraicModularFormsAndSerreWeights R15.6 (§7.7); AlgebraicModularFormsAndSerreWeights R15.5A.2
+*Needs:* R17.6/qualitative-residual-modularity; R17.6/unramified-katz; AlgebraicModularFormsAndSerreWeights Layer 3 (§3.1); AlgebraicModularFormsAndSerreWeights Layer 5 (§5.10); AlgebraicModularFormsAndSerreWeights Layer 5 (§5.14); AlgebraicModularFormsAndSerreWeights Layer 7 (§7.4–§7.5); ArithmeticGaloisRepresentations Layer 5; AlgebraicModularFormsAndSerreWeights Layer 2 (§2.3); AlgebraicModularFormsAndSerreWeights Layer 7 (§7.7); AlgebraicModularFormsAndSerreWeights §6.2
 (classical higher-weight attachment).
 
 *Source:* [wiese04], Introduction, p. 124; proof of Lemma 11, p. 132.

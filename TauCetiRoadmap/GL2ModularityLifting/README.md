@@ -1095,7 +1095,7 @@ Level prime to p: `ρ̄` arises from `Γ₁(Np^a)` for some `a ≥ 0`, hence fro
 
 ([KW II](<https://www.math.ucla.edu/~shekhar/papers/proofs.pdf>) §10.2, p. 92; [KW II](<https://www.math.ucla.edu/~shekhar/papers/proofs.pdf>) Proof of Theorem 6.1, solvable-image paragraph, p. 54.)
 
-*Needs:* §1.2; §1.3; SerreWeightAndLevelOptimisation §3.7; SerreWeightAndLevelOptimisation §4.2; SerreWeightAndLevelOptimisation §4.7; SerreWeightAndLevelOptimisation §§6.6–6.11; AlgebraicModularFormsAndSerreWeights Layer R15.6, “Residual modularity and the classical target”; AlgebraicModularFormsAndSerreWeights Layer R15.2, “Integral q-expansion and coherent Hecke theory”; AlgebraicModularFormsAndSerreWeights Layer R15.5, “Deligne–Serre eigenvalue lifting”; GL2AutomorphicRepresentationsAndTransfer §§R17.4.1–R17.4.11, R17.6.19.
+*Needs:* §1.2; §1.3; SerreWeightAndLevelOptimisation §3.7; SerreWeightAndLevelOptimisation §4.2; SerreWeightAndLevelOptimisation §4.7; SerreWeightAndLevelOptimisation §§6.6–6.11; AlgebraicModularFormsAndSerreWeights Layer 7, “Residual modularity and the classical target”; AlgebraicModularFormsAndSerreWeights Layer 2, “Integral q-expansion and coherent Hecke theory”; AlgebraicModularFormsAndSerreWeights Layer 5, “Deligne–Serre eigenvalue lifting”; GL2AutomorphicRepresentationsAndTransfer §§R17.4.1–R17.4.11, R17.6.19.
 
 ### 5.6 Patching on a chosen local component
 
@@ -1663,7 +1663,7 @@ Provide the following operations and compatibility statements.
 
 ([DP](<https://arxiv.org/pdf/2108.07577v2>) Theorem 1.4, p. 4 (arXiv v2).)
 
-*Needs:* AlgebraicModularFormsAndSerreWeights Layer R15.6, “S-type and modularity predicates”; hypotheses LL1–LL3 and CC4–CC5 for the proof (Conditional arithmetic hypotheses); LocalGaloisDeformationRings §3.1; AutomorphicGaloisRepresentations §§4.5–4.7, 4.9; §1.1; `TauCeti.Multiquadratic.oddPrimeDiscriminant`; ArithmeticGaloisRepresentations §1.5; ArithmeticGaloisRepresentations §1.6; ArithmeticGaloisRepresentations §§1.5–1.9.
+*Needs:* AlgebraicModularFormsAndSerreWeights Layer 7, “S-type and modularity predicates”; hypotheses LL1–LL3 and CC4–CC5 for the proof (Conditional arithmetic hypotheses); LocalGaloisDeformationRings §3.1; AutomorphicGaloisRepresentations §§4.5–4.7, 4.9; §1.1; `TauCeti.Multiquadratic.oddPrimeDiscriminant`; ArithmeticGaloisRepresentations §1.5; ArithmeticGaloisRepresentations §1.6; ArithmeticGaloisRepresentations §§1.5–1.9.
 
 ### 7.2 The dyadic modularity-lifting proposition
 
@@ -1685,7 +1685,7 @@ Provide the following operations and compatibility statements.
 
 ([DP](<https://arxiv.org/pdf/2108.07577v2>) Theorem 1.5, p. 4 (arXiv v2).)
 
-*Needs:* AlgebraicModularFormsAndSerreWeights Layer R15.6, “S-type and modularity predicates”; hypotheses CC1, CC4–CC5 for the proof (Conditional arithmetic hypotheses); LocalGaloisDeformationRings §3.1; AutomorphicGaloisRepresentations §§4.5–4.7, 4.9; §1.1; ArithmeticGaloisRepresentations §1.5; ArithmeticGaloisRepresentations §1.6; ArithmeticGaloisRepresentations §§1.5–1.9.
+*Needs:* AlgebraicModularFormsAndSerreWeights Layer 7, “S-type and modularity predicates”; hypotheses CC1, CC4–CC5 for the proof (Conditional arithmetic hypotheses); LocalGaloisDeformationRings §3.1; AutomorphicGaloisRepresentations §§4.5–4.7, 4.9; §1.1; ArithmeticGaloisRepresentations §1.5; ArithmeticGaloisRepresentations §1.6; ArithmeticGaloisRepresentations §§1.5–1.9.
 
 ### 7.3 The residually reducible lifting proposition
 

@@ -1134,7 +1134,7 @@ Use `SerreWeightAndLevelOptimisation` §2.13 for tame-conductor descent and its 
 - If the local representation is split unramified with two distinct characters, interchanging the quotient changes the prescribed residual `U_p` eigenvalue. A witness for one ordering does not discharge the other.
 - At `p=3` the coefficient field and characteristic-zero character may change while the residual identification and ordered ordinary quotient remain fixed.
 
-*Needs:* `SerreWeightAndLevelOptimisation`, §§2.13, 3.1, 3.5–3.7 and Layer 4; `AlgebraicModularFormsAndSerreWeights`, R15.5 (eigenvalue lifting); `ModularForms`, Layer 4.
+*Needs:* `SerreWeightAndLevelOptimisation`, §§2.13, 3.1, 3.5–3.7 and Layer 4; `AlgebraicModularFormsAndSerreWeights`, Layer 5 (eigenvalue lifting); `ModularForms`, Layer 4.
 
 ### 1.9 The reduced Hida algebra `T_Σ` of a residual representation and its branches
 

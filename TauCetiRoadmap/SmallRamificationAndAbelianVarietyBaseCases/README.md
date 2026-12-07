@@ -2640,7 +2640,7 @@ exceptional local type; it is not added to the exclusion theorem.
 ### Dependencies
 
 Layers 2–4; the targets of §5.0; ArithmeticGaloisRepresentations Layers 1, 4 and 6;
-AlgebraicModularFormsAndSerreWeights R15.4 and R15.5A.2; GL2AutomorphicRepresentationsAndTransfer
+AlgebraicModularFormsAndSerreWeights Layer 4 and §6.2; GL2AutomorphicRepresentationsAndTransfer
 R17.3.1, R17.3.10, R17.4.10 and R17.6.4, R17.6.17–R17.6.19; NeronModelsAndSemistableAbelianVarieties
 §§5.1–5.3 and 6.10; AbelianSchemesAndArithmeticModuli A2–A3 and A6; ShimuraVarieties §§8.1–8.5
 and 8.18–8.19; LocalGaloisDeformationRings §0.3 / `RankTwoOrdinaryEndpoints` and §§5.4–5.5;
