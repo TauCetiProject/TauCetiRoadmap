@@ -271,8 +271,10 @@ finite-dimensional (the background result of the *Needs:* line).
 For `w` split off the level, `T_{w,i}` is the Hecke operator on invariants of AutomorphicFormsOnReductiveGroups §0.6 for
 the double coset of `diag(ϖ_w 1_i, 1)` and the vectors fixed by `GL_r(𝒪_w)`, the component of `J_M` at the place of
 `E⁺` below `w`. The formal proof writes `𝕋` through the elements of `ℂ[G^M]` whose image in `ℂ[G_f]` maps the vectors
-fixed by `J_M` to vectors fixed by `J_M` in every representation of `G_f`, which act on these vectors as their coset
-functions in `𝕋` (6.1), and through the algebra of the families of their operators on the principal forms of all `V`.
+fixed by `J_M` to vectors fixed by `J_M` in every representation of `G_f`; these are the elements of the algebra
+`𝔄(G^M, J^M)` of AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (b), a representation of `G^M` extending to `G_f`
+with `G_ch` acting trivially and an element of `ℂ[G^M]` commuting with `J_ch`, and they act on these vectors as their
+coset functions in `𝕋`; and through the algebra of the families of their operators on the principal forms of all `V`.
 
 *Needs:* ThetaLiftChainsAndTheSeesawIdentity §2.5 (the group `Ḡ` over the chosen places, there `𝖦`), §2.7 (the forms of
 principal level and the level `J_M`); AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (the Hecke algebra of a Hecke
@@ -1691,13 +1693,11 @@ the `J_M`-fixed vectors of the representations of `G_f` as in AdelicUnitaryGroup
 and `T_{w,i}` is the operator of the double coset `J^M d_{w,i} J^M` (2.1a (a)). The formal proof writes it through the
 elements `a` of `ℂ[G^M]` whose image in `ℂ[G_f]` maps `J_M`-fixed vectors to `J_M`-fixed vectors in every
 representation of `G_f`. These are the elements of the algebra `𝔄(G^M, J^M)` of
-AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (b), as a representation of `G^M` extends to `G_f` with `G_ch` acting
-trivially and an element of `ℂ[G^M]` commutes with `J_ch`; and `a` acts on these vectors as its coset function
-`a ⋆ 1_{J^M} ∈ 𝕋`. With the Haar measure of `G^M` for which `J^M` has volume `1`, SmoothRepresentationsOfLocalGroups
-§SR.1.2 identifies `𝕋` with the algebra, under convolution, of the compactly supported functions on `G^M` invariant on
-both sides under `J^M`, and on a smooth representation `π` of `G^M` the double coset `J^MgJ^M` acts on the `J^M`-fixed
-vectors as `v ↦ ∫_{J^MgJ^M} π(g′)v dg′` (AdelicUnitaryGroupsAndAlgebraicModularForms §1.4, In standard terms). This
-section states nothing further.
+AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (b), acting as their coset functions (2.1). With the Haar measure of
+`G^M` for which `J^M` has volume `1`, SmoothRepresentationsOfLocalGroups §SR.1.2 identifies `𝕋` with the algebra, under
+convolution, of the compactly supported functions on `G^M` invariant on both sides under `J^M`, and on a smooth
+representation `π` of `G^M` the double coset `J^MgJ^M` acts on the `J^M`-fixed vectors as `v ↦ ∫_{J^MgJ^M} π(g′)v dg′`
+(AdelicUnitaryGroupsAndAlgebraicModularForms §1.4, In standard terms). This section states nothing further.
 
 ### 6.2 Equal traces on the good forms and multiplicities of representations
 
