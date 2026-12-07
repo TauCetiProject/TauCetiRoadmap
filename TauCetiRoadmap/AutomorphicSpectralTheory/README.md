@@ -2527,7 +2527,7 @@ A reflected compatible rank-one parameter family has half the norm squared of th
 
 ### Dependencies
 
-The associate model uses direct integrals and continued unitary intertwiner fields. The isometric packet map of §4.2 uses the norm identities of §§3.7–3.8; onto completeness, §4.3, also uses the elementary decomposition of §1.10 and all residual flags. The finite-multiplicity extension is built on the supplied cuspidal finiteness. Compact quotient kernels use the measurable kernel and trace API. Function-field discrete-pair classification, torus covers and spherical sections form the separate branch specified in How to read the build; critical modular integrals use the cusp decay of AnalyticNumberTheoryPartI §2.1b and §4.18 at every cusp endpoint.
+The associate model uses direct integrals and continued unitary intertwiner fields. The isometric packet map of §4.2 uses the norm identities of §§3.7–3.8; onto completeness, §4.3, also uses the elementary decomposition of §1.10 and all residual flags. The finite-multiplicity extension is built on the supplied cuspidal finiteness. Compact quotient kernels use the measurable kernel and trace API. Function-field discrete-pair classification, torus covers and spherical sections form the separate branch specified in How to read the build; critical modular integrals use the cusp decay of AnalyticNumberTheoryPartI §2.1b; and §4.18 at every cusp endpoint.
 
 ## Layer 5: Weighted cohomology and cuspidal support
 
