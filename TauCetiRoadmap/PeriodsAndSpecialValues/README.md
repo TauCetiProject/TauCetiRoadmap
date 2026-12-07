@@ -757,7 +757,7 @@ The interface includes the following facts.
 - Over a DVR, [O --π^a--> O] in degrees 0, 1 is perfect and acyclic after inverting π, and its determinant lattice is π^a·O.
 - The residue field 𝔽₂ over R=ℤ₂[C₂] has infinite projective dimension: R has Krull dimension 1 while its maximal ideal (2,g−1) has cotangent dimension 2, so R is not regular (Stacks, Tag 00OC, regular-local-ring criterion). Its self-Ext¹ has dimension 2, whereas H¹(C₂,𝔽₂) has dimension 1; these are different Ext groups. Thus this finite module is not perfect and has no perfect-complex determinant.
 
-*Needs:* Layers PS.3.1–PS.3.2; ArithmeticGaloisDuality D7 (Tate-modified cochains, finiteness and perfectness); NoncommutativeAndEquivariantIwasawa §F.3 (ordinary-real comparison and determinant correction); SelmerIwasawaCohomology L2 (Selmer groups and complexes, condition-change triangles, lattice-change cones); TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1.
+*Needs:* Layers PS.3.1–PS.3.2; ArithmeticGaloisDuality D7 (Tate-modified cochains, finiteness and perfectness); NoncommutativeAndEquivariantIwasawa §F.3 (ordinary-real comparison and determinant correction); SelmerIwasawaCohomology Layer 2 (Selmer groups and complexes, condition-change triangles, lattice-change cones); TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1.
 
 ### PS.4.2 The finite lattice correction
 
@@ -787,7 +787,7 @@ The interface includes the following facts.
 - A finite H¹ = O/π contributes +1 to the exponent of the lattice, not −1.
 - A unit differential gives O; a zero differential is excluded, since the complex is then not acyclic after inverting π.
 
-*Needs:* Layer PS.4.1; TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1 (rational trivialization and characteristic divisor); ArithmeticGaloisDuality D7 (derived tensor and Tor); SelmerIwasawaCohomology L3 (Selmer determinant).
+*Needs:* Layer PS.4.1; TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1 (rational trivialization and characteristic divisor); ArithmeticGaloisDuality D7 (derived tensor and Tor); SelmerIwasawaCohomology Layer 3 (Selmer determinant).
 
 ### PS.4.3 Local Euler and Tamagawa corrections
 
@@ -811,7 +811,7 @@ The interface includes the following facts.
 - For v=ℓ≠p and V=ℚ_p(1), geometric Frobenius has eigenvalue ℓ⁻¹, so RΓ_f is acyclic because 1−ℓ⁻¹≠0. Full local cohomology has dim H¹=dim H²=1 by Kummer theory and local duality; replacing RΓ by this finite complex loses both groups.
 - At v | p, omitting the tangent quotient breaks the Bloch–Kato comparison triangle: for V = ℚ_p(1) over ℚ_p, dim H¹_f = 1 = dim H⁰ + dim t_V with H⁰ = 0 and t_V one-dimensional, whereas the triangle without t_V predicts 0.
 
-*Needs:* Layers PS.4.2 and PS.1.1; SelmerIwasawaCohomology L2 and L4 (Bloch–Kato condition); AutomorphicLFunctionsAndLocalFactors AL.5; TauCetiRoadmap EllipticCurves Layer 4.
+*Needs:* Layers PS.4.2 and PS.1.1; SelmerIwasawaCohomology Layer 2 and Layer 4 (Bloch–Kato condition); AutomorphicLFunctionsAndLocalFactors AL.5; TauCetiRoadmap EllipticCurves Layer 4.
 
 ### PS.4.4 The real dyadic restriction
 
@@ -1008,7 +1008,7 @@ The interface includes the following facts.
 - The unit pair ℚ(0) has V_∞^+ ≠ 0 and D_∞⁰ = D_∞, so it fails weight ≤ −3 at i = 0.
 - For E : y² = x³ − 2, P = (3, 5) has 2P with x-coordinate 129/100, which is not integral, so P has infinite order (Nagell–Lutz). For h¹(E)(1), of weight −1, D_∞ has dimension 2 and D_∞⁰ and V_∞^+ are complementary lines, so D_∞/(D_∞⁰ + V_∞^+) = 0, while the Kummer map puts E(ℚ) ⊗ ℚ_p ≠ 0 into H¹_f(ℚ, V_p) (BK Proposition 5.4). No triple exists for this pair.
 
-*Needs:* MotivesAndAlgebraicCycles MC.2 (realization equivalence); the explicit regulator comparisons of the triple; SelmerIwasawaCohomology L2 (Galois Selmer groups) and §§4.7, 4.9 (small-weight comparison and finite condition); FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5 (period sequences and realizations).
+*Needs:* MotivesAndAlgebraicCycles MC.2 (realization equivalence); the explicit regulator comparisons of the triple; SelmerIwasawaCohomology Layer 2 (Galois Selmer groups) and §§4.7, 4.9 (small-weight comparison and finite condition); FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5 (period sequences and realizations).
 
 ### PS.6.2 Bloch–Kato points, the Tamagawa measure and Sha
 
@@ -1051,7 +1051,7 @@ The interface includes the following facts.
 - The global torsion is H⁰(ℚ, T ⊗ ℚ/ℤ) (BK Lemma 5.10); the numerator in the conjecture is the dual torsion H⁰(ℚ, T^* ⊗ ℚ/ℤ(1)), a different group.
 - For V = D = Φ = 0 and T = 0, every point group and Sha are zero, the quotient has total mass 1, and Tam(T) = 1.
 
-*Needs:* Layer PS.6.1; SelmerIwasawaCohomology L2 and L4; Mathlib MeasureTheory.Measure.haarMeasure, MeasureTheory.Measure.infinitePi.
+*Needs:* Layer PS.6.1; SelmerIwasawaCohomology Layer 2 and Layer 4; Mathlib MeasureTheory.Measure.haarMeasure, MeasureTheory.Measure.infinitePi.
 
 ### PS.6.3 The elliptic fundamental-line adapter
 
@@ -1132,7 +1132,7 @@ The interface includes the following facts.
 - ⊕_p ℤ/p has finite p-primary parts but is infinite, so primary finiteness does not witness the predicate.
 - Scaling the top form by a nonzero rational a changes the product measure by ∏_v |a|_v = 1.
 
-*Needs:* Layers PS.6.1–PS.6.2 and PS.4.1; SelmerIwasawaCohomology L2 and L4.
+*Needs:* Layers PS.6.1–PS.6.2 and PS.4.1; SelmerIwasawaCohomology Layer 2 and Layer 4.
 
 ### PS.6.6 The Rankin–Selberg Beilinson–Bloch–Kato prediction
 
@@ -1158,7 +1158,7 @@ The interface includes the following facts.
 - For n=2 the even and odd dimensions are (2,3), the tensor has dimension 6 and twist 2; for n=3 they are (4,3), tensor dimension 12 and twist 3. Swapping the labels while retaining the parity-dependent polarizations fails.
 - Extending E to a finite strong field preserves a fixed Selmer dimension after scalar extension; it does not make a prime admissible. The zero tensor representation is outside the relevant cuspidal data.
 
-*Needs:* Layer PS.1.7; SelmerIwasawaCohomology L2 and L4; AutomorphicLFunctionsAndLocalFactors AL.3; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6.
+*Needs:* Layer PS.1.7; SelmerIwasawaCohomology Layer 2 and Layer 4; AutomorphicLFunctionsAndLocalFactors AL.3; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6.
 
 ### PS.6.7 Transport of a Beilinson–Bloch–Kato witness
 
