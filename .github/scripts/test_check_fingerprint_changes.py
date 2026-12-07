@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""Regression tests for `check_fingerprint_changes.py`, run on throwaway repository trees.
+
+    python3 .github/scripts/test_check_fingerprint_changes.py
+"""
+
+from __future__ import annotations
+
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import check_fingerprint_changes as cf
+
+SCRIPTS = ("check_fingerprint_changes.py", "gen_goals.py", "gen_umbrella.py", "roadmap_ids.py",
+           "section_fingerprints.py")
+
+ALPHA = """# Roadmap: alpha
+
+## Conventions
+
+Rings are commutative.
+
+## Layer 1: base
+
+### 1.1 First
+
+*Needs:* none.
+
+State the first result, as in [Serre, §3.2].
+
+### 1.2 Second
+
+*Needs:* 1.1.
+
+### 1.3 Third
+
+*Needs:* 1.2.
+"""
+BETA = "# Roadmap: beta\n\n### 1.1 Base\n\n*Needs:* none.\n"
+RECORD = "goals/fingerprint-changes.toml"
+ENTRY = re.compile(r"^\[\[(section|roadmap)\]\]\n(?:\w+ = .*\n?)+", re.M)
+
+
+class CheckFingerprintChangesTest(unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = pathlib.Path(tmp.name) / "repo"
+        for rel, text in (("Alpha", ALPHA), ("Beta", BETA)):
+            self.write(rel, text)
+        (self.root / "goals").mkdir()
+        scripts = self.root / ".github" / "scripts"
+        scripts.mkdir(parents=True)
+        for name in SCRIPTS:
+            shutil.copy(HERE / name, scripts)
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        self.env.update(HOME=str(self.root), GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+        self.commit()
+
+    def write(self, rel: str, text: str) -> None:
+        d = self.root / "TauCetiRoadmap" / rel
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "README.md").write_text(text, encoding="utf-8")
+
+    def record(self, text: str) -> None:
+        (self.root / RECORD).write_text(text, encoding="utf-8")
+
+    def commit(self) -> None:
+        git = ["git", "-C", str(self.root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        if not (self.root / ".git").exists():
+            subprocess.run(git + ["init", "-q"], check=True, env=self.env)
+        subprocess.run(git + ["add", "-A"], check=True, env=self.env)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True, env=self.env)
+
+    def run_check(self) -> tuple[int, str]:
+        r = subprocess.run([sys.executable, "-B", str(self.root / ".github/scripts/check_fingerprint_changes.py"),
+                            "--base", "HEAD"], capture_output=True, text=True, env=self.env, cwd=self.root)
+        return r.returncode, r.stdout + r.stderr
+
+    @staticmethod
+    def suggested(output: str, table: str) -> list[str]:
+        return [m.group(0).strip() for m in ENTRY.finditer(output) if m.group(1) == table]
+
+    def test_unchanged(self) -> None:
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("0 sections of 0 roadmaps change fingerprint against HEAD", output)
+
+    def test_section_entry(self) -> None:
+        self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.4]"))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertRegex(output, r"UNCLASSIFIED: TauCetiRoadmap/Alpha/README\.md:9: Alpha\.1\.1: "
+                                 r"fp [0-9a-f]{12} → [0-9a-f]{12} \(own text\)\n")
+        self.assertNotIn("Alpha.1.2", output)
+        [entry] = self.suggested(output, "section")
+        self.assertIn('kind = "strengthened"', entry)
+        for kind in ("editorial", "strengthened"):
+            self.record(entry.replace('"strengthened"', f'"{kind}"') + "\n")
+            code, output = self.run_check()
+            self.assertEqual(code, 0, output)
+            self.assertIn(f"1 section of 1 roadmap change fingerprint against HEAD: "
+                          f"{int(kind == 'editorial')} editorial, {int(kind == 'strengthened')} strengthened, "
+                          "0 unclassified; 0 problems", output)
+        # committed, the entry classifies nothing later: a further edit of the same section starts elsewhere
+        self.commit()
+        self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.4], over any field"))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:9: Alpha.1.1", output)
+        [later] = self.suggested(output, "section")
+        self.assertNotEqual(later, entry)
+        self.assertIn(re.search(r"to_fp = \"\w+\"", entry).group(0).replace("to_fp", "from_fp"), later)
+
+    def test_stale_target(self) -> None:
+        self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.4]"))
+        [entry] = self.suggested(self.run_check()[1], "section")
+        self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.5]"))
+        self.record(entry + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:9: Alpha.1.1", output)
+        self.assertIn("ERROR: goals/fingerprint-changes.toml: an entry this change adds classifies nothing in it: "
+                      "[[section]] Alpha.1.1", output)
+
+    def test_bulk_entry(self) -> None:
+        # a conventions edit changes every section of the roadmap, and one entry records it
+        self.write("Alpha", ALPHA.replace("Rings are commutative.", "Rings are commutative and unital."))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        for n, line in (("Layer1", 7), ("1.1", 9), ("1.2", 15), ("1.3", 19)):
+            self.assertIn(f"UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:{line}: Alpha.{n}: ", output)
+        self.assertIn("(opening material)", output)
+        [bulk] = self.suggested(output, "roadmap")
+        self.assertIn('roadmap = "Alpha"', bulk)
+        self.assertIn("sections = 4", bulk)
+        self.record(bulk.replace('"strengthened"', '"editorial"') + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("4 sections of 1 roadmap change fingerprint against HEAD: 4 editorial", output)
+        # the set has grown since the digest was computed: nothing is classified by it
+        self.write("Alpha", ALPHA.replace("Rings are commutative.", "Rings are commutative and unital.")
+                   .replace("*Needs:* 1.2.", "*Needs:* 1.2.\n\nAlso for modules."))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("4 unclassified", output)
+        self.assertIn("an entry this change adds classifies nothing in it: [[roadmap]] Alpha", output)
+        # a [[section]] entry takes one section out of the set, and the bulk entry covers the rest
+        [section] = [e for e in self.suggested(self.run_check()[1], "section") if "Alpha.1.3" in e]
+        self.record(section + "\n")
+        code, output = self.run_check()
+        [rest] = self.suggested(output, "roadmap")
+        self.assertIn("sections = 3", rest)
+        self.record(section + "\n\n" + rest.replace('"strengthened"', '"editorial"') + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("3 editorial, 1 strengthened, 0 unclassified", output)
+        # a wrong count beside the right digest
+        self.record(section + "\n\n" + rest.replace("sections = 3", "sections = 4") + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("says sections = 4; its digest is of 3", output)
+
+    def test_long_listing(self) -> None:
+        # past ten sections of a roadmap, the listing counts the rest and the bulk entry is the only one offered
+        many = "# Roadmap: many\n\nConventions.\n\n" + "".join(f"### 1.{n} S{n}\n\n*Needs:* none.\n\n"
+                                                              for n in range(1, 13))
+        self.write("Many", many)
+        self.commit()
+        self.write("Many", many.replace("Conventions.", "Other conventions."))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertEqual(output.count("UNCLASSIFIED: TauCetiRoadmap/Many/"), 10)
+        self.assertIn("UNCLASSIFIED: … and 2 more sections of Many\n", output)
+        self.assertEqual(self.suggested(output, "section"), [])
+        [bulk] = self.suggested(output, "roadmap")
+        self.assertIn("sections = 12", bulk)
+
+    def test_record_problems(self) -> None:
+        self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.4]"))
+        [entry] = self.suggested(self.run_check()[1], "section")
+        self.record(entry.replace('"strengthened"', '"cosmetic"') + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("kind 'cosmetic' is neither \"editorial\" nor \"strengthened\"", output)
+        self.record(entry + "\n" + entry.replace('"strengthened"', '"editorial"') + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("Alpha.1.1", output)
+        self.assertIn("is classified both editorial and strengthened", output)
+        self.record(entry + "\nreviewer = \"someone\"\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("wants fp_rule, from_fp, key, kind, to_fp and optionally note", output)
+        self.record(entry + '\nnote = "moved citation"\n')
+        self.assertEqual(self.run_check()[0], 0)
+
+    def test_append_only(self) -> None:
+        self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.4]"))
+        [entry] = self.suggested(self.run_check()[1], "section")
+        self.record(entry + "\n")
+        self.commit()
+        self.record(entry.replace('"strengthened"', '"editorial"') + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("the change removes or edits an entry HEAD has; the file is append-only: [[section]] Alpha.1.1",
+                      output)
+
+    def test_new_removed_and_archived(self) -> None:
+        # a new section and a new roadmap need no entry; a removed section is check_sections.py's business
+        self.write("Alpha", ALPHA.replace("### 1.3 Third\n\n*Needs:* 1.2.\n", "### 1.4 Fourth\n\n*Needs:* 1.2.\n"))
+        self.write("Gamma", "# Roadmap: gamma\n\n### 1.1 New\n\n*Needs:* none.\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("0 sections of 0 roadmaps", output)
+        # moving Beta to Completed/ while editing it asks for nothing: archived sections are done
+        self.write("Alpha", ALPHA)
+        shutil.rmtree(self.root / "TauCetiRoadmap" / "Beta")
+        (self.root / "Completed" / "Beta").mkdir(parents=True)
+        (self.root / "Completed" / "Beta" / "README.md").write_text(BETA + "\nMore.\n", encoding="utf-8")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+
+    def test_retitled(self) -> None:
+        # a title is part of the text: an edited title is a change to classify, a new one says so
+        self.write("Alpha", ALPHA.replace("### 1.2 Second", "### 1.2 The second"))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertRegex(output, r"Alpha\.1\.2: fp \w+ → \w+ \(own text\)\n")
+        self.write("Alpha", ALPHA.replace("### 1.2 Second", "### 1.2 Quadratic reciprocity"))
+        code, output = self.run_check()
+        self.assertIn("the id now names another section, “Second” → “Quadratic reciprocity”", output)
+
+    def test_not_a_goal(self) -> None:
+        self.record("")
+        self.assertEqual(cf.gg.goal_paths(self.root), [])
+
+    def test_digest(self) -> None:
+        a = cf.Change("A", "A.1", "r", 1, "0" * 12, "1" * 12, (), None)
+        b = cf.Change("A", "A.2", "r", 2, "2" * 12, "3" * 12, (), None)
+        self.assertEqual(cf.bulk_digest([a, b]), cf.bulk_digest([b, a]))
+        self.assertNotEqual(cf.bulk_digest([a, b]), cf.bulk_digest([a]))
+        self.assertNotEqual(cf.bulk_digest([a]), cf.bulk_digest([a], rule=2))
+
+
+if __name__ == "__main__":
+    unittest.main()

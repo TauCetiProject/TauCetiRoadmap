@@ -16,11 +16,13 @@ name: Goals
 # `sections` runs on the same merge commit: it fails when the change brings a new cycle, an unresolved
 # reference or a hold into a README it touches, or leaves a new README with a section that states no
 # need or a long layer without sections (`check_sections.py --base BASE`), and writes what it finds to
-# the job summary.
+# the job summary. It also fails when the change alters the fingerprint of a section of an active roadmap
+# that goals/fingerprint-changes.toml does not classify as editorial or strengthened, or edits an entry
+# of that file (`check_fingerprint_changes.py --base BASE`).
 #
-# `check` runs when the pull request touches anything besides roadmaps: the generator's tests pass, and
-# the committed items files and goals/DIAGNOSTICS.md equal what the generator makes of the roadmaps of
-# the pull request's own head commit. The stated graph of every roadmap is uploaded as an artifact,
+# `check` runs when the pull request touches anything besides roadmaps and goals/fingerprint-changes.toml:
+# the generator's tests pass, and the committed items files and goals/DIAGNOSTICS.md equal what the
+# generator makes of the roadmaps of the pull request's own head commit. The stated graph of every roadmap is uploaded as an artifact,
 # `goals-graph`.
 
 on:
@@ -35,6 +37,8 @@ on:
       - ".github/scripts/gen_umbrella.py"
       - ".github/scripts/check_sections.py"
       - ".github/scripts/test_check_sections.py"
+      - ".github/scripts/check_fingerprint_changes.py"
+      - ".github/scripts/test_check_fingerprint_changes.py"
       - ".github/scripts/section_fingerprints.py"
       - ".github/scripts/roadmap_ids.py"
       - ".github/workflows/sync-main.yml"
@@ -61,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           changed=$(git diff --name-only HEAD^1 HEAD)
-          if grep -qvE '^(TauCetiRoadmap|Completed)/' <<< "$changed"; then
+          if grep -qvE '^(TauCetiRoadmap/|Completed/|goals/fingerprint-changes\.toml$)' <<< "$changed"; then
             echo "generated=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -98,6 +102,17 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
 
+      - name: Check that every changed fingerprint is classified
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          { echo "## Fingerprint changes"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          python3 .github/scripts/check_fingerprint_changes.py --base HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY" \
+            || status=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
   check:
     needs: validate
     if: ${{ !cancelled() && needs.validate.outputs.generated == 'true' }}
@@ -115,6 +130,9 @@ jobs:
 
       - name: Test the section check
         run: python3 .github/scripts/test_check_sections.py
+
+      - name: Test the fingerprint-change check
+        run: python3 .github/scripts/test_check_fingerprint_changes.py
 
       - name: Check the goals against the roadmaps
         run: python3 .github/scripts/gen_goals.py
