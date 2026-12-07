@@ -661,7 +661,6 @@ def drop_ambiguous(cites: list[Cite], own_ids: set[str]) -> list[Cite]:
 # whole text: `## Layer 1: C#` is titled `Layer 1: C#`, `## Layer 1: C ##` is titled `Layer 1: C`
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*(?:(?<=[ \t])#+)?\s*$")
 BOLD = re.compile(r"^\s*(?:[-*+]\s+|\d+\.\s+)?\*\*(.+?)\*\*(.*)$")
-FENCE = re.compile(r"^\s*(```|~~~)")
 KEYWORD = r"(?:(?:Layer|Section|Part|Step|Stage|Target|Theorem|Appendix)\s+)"
 # where an id ends: a colon ends it unless a lower-case word follows (`AI.0:integral.1`)
 END_OF_ID = r"(?=$|[\s,;)—–]|:(?![a-z])|\.(?:\s|$)|\*)"
@@ -735,13 +734,11 @@ def _first_sentence(s: str) -> str:
 
 
 def definitions(readme: str) -> list[tuple[int, str, str, str]]:
-    """The README's lines outside code fences, as (line number, 'heading' | 'bold' | 'other',
-    label, rest)."""
-    out, fenced = [], False
-    for no, line in enumerate(readme.split("\n"), 1):
-        if FENCE.match(line):
-            fenced = not fenced
-            continue
+    """The README's lines outside fenced code blocks, which pair as the dependency reader pairs them
+    (`fenced_lines`), as (line number, 'heading' | 'bold' | 'other', label, rest)."""
+    out = []
+    lines = readme.split("\n")
+    for no, (line, fenced) in enumerate(zip(lines, fenced_lines(lines)), 1):
         if fenced:
             continue
         h = HEADING.match(line)
@@ -1886,7 +1883,7 @@ class Tree:
         out: list[Ref] = []
         own_ids = {i for _, i in rd.ordered_ids()}
         text = named_in_words(plain_names(rd.text, self.names), self.words, rm.name)
-        text = blank_fences(text)                         # a fenced block is an example, not a statement
+        text = blank_fences(text, fenced_lines(rd.lines))  # a fenced block is an example, not a statement
         rm.needs = needs_spans(rd)
         statements = [(a, b) for _no, a, b in rm.needs] + [(a, b) for _no, _l, a, b in rm.dependency_subsections()]
         unknown = unknown_names(text, statements, self.names) | (set(WORDS.findall(text)) & self.gone)
@@ -2111,32 +2108,41 @@ NET_PAREN_LIST = re.compile(r"\([ \t]*[0-9A-Za-z.]+(?:[ \t]*(?:,|\band\b|\bor\b|
 NET_THIS_ROADMAP = re.compile(r"[ \t\n]*(?:(?:of|from|in)[ \t\n]+this[ \t\n]+roadmap\b|above\b|below\b)", re.I)
 NET_LINK = re.compile(r"\[([^\[\]\n]*)\](?:\([^)\n]*\)|\[[^\]\n]*\])?")    # `[text](#anchor)`, `[text][key]`
 FENCE_OPEN = re.compile(r" {0,3}(`{3,}|~{3,})(.*)$")
-FENCE_CLOSE = re.compile(r" {0,3}(`{3,}|~{3,})[ \t]*$")
+FENCE_CLOSE = re.compile(r" {0,3}(`{3,}|~{3,})[ \t]*\r?$")
 
 
-def blank_fences(text: str) -> str:
-    """`text` with each fenced code block blanked, line breaks kept, as CommonMark reads them line by line:
-    a block opens at a line of at most three spaces and three backticks or more (with no backtick after
-    them on the line) or three tildes or more, and closes at the first later line of at most three spaces
-    and a fence of the same character, at least as long, with nothing after it but spaces; a block that
-    no line closes runs to the end of the text, as in CommonMark."""
-    out, start, fence, pos = [], None, None, 0
-    for line in text.split("\n"):
+def fenced_lines(lines: list[str]) -> list[bool]:
+    """Whether each line belongs to a fenced code block, its fences included, as CommonMark reads them line
+    by line: a block opens at a line of at most three spaces and three backticks or more (with no backtick
+    after them on the line) or three tildes or more, and closes at the first later line of at most three
+    spaces and a fence of the same character, at least as long, with nothing after it but spaces or tabs
+    (and the carriage return of a CRLF line break); a block that no line closes runs to the end of the text,
+    as in CommonMark. A fence indented four spaces or more, as in a nested list item, or behind a list marker
+    or a quote mark is no fence here, though CommonMark may read one inside its list item or quote, so the
+    lines of its block are read as text. The heading scanner (`definitions`) and the dependency reader
+    (`Tree.refs`, through `blank_fences`) both take a README's blocks from these flags of its own lines."""
+    out, fence = [], None
+    for line in lines:
         if fence is None:
             m = FENCE_OPEN.match(line)
             if m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
-                start, fence = pos, m.group(1)
+                fence = m.group(1)
+            out.append(fence is not None)
         else:
+            out.append(True)
             m = FENCE_CLOSE.match(line)
             if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
-                out.append((start, pos + len(line)))
                 fence = None
-        pos += len(line) + 1
-    if fence is not None:
-        out.append((start, len(text)))
-    for a, b in reversed(out):
-        text = text[:a] + re.sub(r"[^\n]", " ", text[a:b]) + text[b:]
-    return text
+    return out
+
+
+def blank_fences(text: str, fenced: list[bool]) -> str:
+    """`text` with each line that `fenced` flags blanked, line breaks kept. The reader passes the flags of the
+    README's own lines (`fenced_lines`): its preprocessing (`plain_names`, `named_in_words`) keeps the number
+    of lines, and the lines of a name it rewrites across a line break are both in a block or both outside one,
+    so a block is blanked where the heading scanner skips it. A text with another number of lines than
+    `fenced` is an error."""
+    return "\n".join(" " * len(line) if f else line for line, f in zip(text.split("\n"), fenced, strict=True))
 # the label named in a sentence, not opening a statement: before a noun (`the *Needs:* lines`) or after a
 # determiner (`each *Needs:* sentence`, `its *Prerequisites:* clause`)
 NET_LABEL_AS_WORD = re.compile(r"\s*(?:lines?|clauses?|lists?|sentences?|items?|entry|entries|paragraphs?|labels?)\b")

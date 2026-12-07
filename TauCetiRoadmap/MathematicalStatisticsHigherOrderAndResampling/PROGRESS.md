@@ -1,0 +1,12 @@
+# Progress log: MathematicalStatisticsHigherOrderAndResampling
+
+An append-only record of what landed on the MathematicalStatisticsHigherOrderAndResampling roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"a028481c6b1444e747495899571ed62d5cdc50c4","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#5796"],"roadmap":"MathematicalStatisticsHigherOrderAndResampling","to_sha":"1b93b9e6a15c1cfd5c5d717ba8b86c513806ba1b"}-->
+## MathematicalStatisticsHigherOrderAndResampling: 2026-11-26 to 2026-12-05 (`a028481` to `1b93b9e`)
+
+The roadmap's first headline result is in: [Pólya's theorem](https://taucetiproject.org/docs/TauCeti/Probability/Cdf/Polya.html#MeasureTheory.ProbabilityMeasure.tendsto_kolmogorovDist_iff_tendsto), which says that when the limiting law on the real line has a continuous distribution function, weak convergence of probability measures along a countably generated filter is the same as uniform convergence of their distribution functions, that is, convergence in the Kolmogorov distance (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/5796). The roadmap needs it to show that the Kolmogorov and bounded Lipschitz forms of conditional convergence in law agree, which is how bootstrap consistency for real statistics will be stated. The converse direction, from Kolmogorov convergence to [weak convergence](https://taucetiproject.org/docs/TauCeti/Probability/Cdf/Polya.html#MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_kolmogorovDist), is proved for every limiting law, as the roadmap asks.
+
+The proof follows van der Vaart's finite-grid argument, which is proved here as a [lemma of its own](https://taucetiproject.org/docs/TauCeti/Probability/Cdf/Polya.html#ProbabilityTheory.exists_finset_kolmogorovDist_le_add): against a law with continuous distribution function, agreement on finitely many points controls the whole supremum. A byproduct is that, for such a limit, Kolmogorov convergence is also [equivalent to pointwise convergence of distribution functions](https://taucetiproject.org/docs/TauCeti/Probability/Cdf/Polya.html#ProbabilityTheory.tendsto_kolmogorovDist_iff_forall_tendsto_cdf). The rest of Layer 1 is still open: the remaining facts about the Kolmogorov distance, the bounded Lipschitz distance, and conditional convergence in law of random laws.
