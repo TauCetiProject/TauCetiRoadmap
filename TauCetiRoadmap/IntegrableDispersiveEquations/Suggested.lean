@@ -6,7 +6,7 @@ public import Mathlib
 # Integrable dispersive equations: target signatures
 
 The roadmap is `README.md`, and this file is not the roadmap. It states, against the pinned Mathlib,
-the headline theorems of the README's summary that its definitions can express.
+the headline theorems of the README's summary.
 
 * `IsSchwartzKdVSolution` and `IsSchwartzNLSSolution μ` restate the Schwartz solutions of
   FourierRestrictionSpacesAndKdV, there `IsSchwartzSolution 1 1` (with `u¹` written `u` and the
@@ -21,20 +21,28 @@ the headline theorems of the README's summary that its definitions can express.
   `k ≠ 0`, defined from Wronskians as in the Conventions; `boundStates q` is the set of `κ > 0` with
   `W(f₋(·, iκ), f₊(·, iκ)) = 0`, and the norming constant `c₊` at `κ` is determined by
   `∫ f₊(x, iκ)² dx = c₊^{−2}`.
-* `nSolitonMatrix` and `nSolitonPosition` are the matrix `A` of §6.3 and the positions of §6.4;
+* `marchenkoKernel q t` is the kernel `F(·; t)` of §6.2 built from the right data of `q`, and
+  `IsMarchenkoSolution F K` is the Marchenko equation of §4.3, for `y ≥ x`.
+* `nSolitonMatrix` and `nSolitonPosition` are the matrix `A` of §6.3 and the positions of §6.4.
+* `sigmaPoly q n` is the polynomial `σ_n` of §7.1 evaluated on `q`.
+* `IsZSJost` is the pair of Volterra equations of `M` and `N` in §8.1, `zsJost` chooses their
+  bounded solutions for `r = σq̄`, and `zsA` and `zsB` are `a` and `b` of §§8.1–8.2.
   `nlsSolitonVec` and `nlsSolitonMatrix` are `γ` and `Γ` of §9.4.
 
-Stated in the README only, because they need objects these definitions do not provide:
-* the Marchenko equation (§4.2), the reconstruction (§4.3), the solution of KdV by inverse
-  scattering (§6.2) and the characterization of the scattering data (Layer 5), which need the `L²`
-  Fourier transform of `R₊` and the conditions (D1)–(D4);
-* the trace formulas of every order (§7.2) and the conserved quantities `H_n` (§7.3), which need the
-  polynomials `σ_n`; here the cases `n = 0, 1` of §7.2 and `n = 3` of §7.3 are stated;
-* Gardner's bracket and the KdV hierarchy (§7.4), which need variational derivatives of local
-  functionals;
-* the Zakharov–Shabat scattering theory and NLS by inverse scattering (Layers 8–9), which need the
-  Jost solutions of the Zakharov–Shabat system; here the sech soliton of §9.3 and the N-solitons of
-  §9.4, as solutions, are stated.
+`isJostVolterra_poschlTeller` is a sanity check of `volterraKernel` and of the two Volterra
+equations (§2.2, Checks), not a headline theorem. `integral_sq_eq_trace_formula` and
+`integral_kdvH3_eq_of_isSchwartzKdVSolution` are the cases `n = 1` of §7.2 and `n = 3` of §7.3,
+kept as instances of the statements for every `n`.
+
+Stated in the README only:
+* the characterization of the scattering data (Layer 5), whose conditions (D2) and (D4) concern a
+  representative of an `L²` transform, and Gardner's bracket and the KdV hierarchy (§7.4), which
+  need variational derivatives of local functionals;
+* the intermediate steps of the inverse problems: transformation operators and the Marchenko
+  equation for potentials in `L¹₁` (§§4.1–4.3), and the triangular representation, the
+  Gelfand–Levitan–Marchenko equations and the reconstruction of NLS (§§8.3–9.2). Their consequences
+  stated here are `ae_eq_of_scatteringData_eq`,
+  `exists_isMarchenkoSolution_of_isSchwartzKdVSolution` and `zsData_of_isSchwartzNLSSolution`.
 -/
 
 @[expose] public section
@@ -218,6 +226,29 @@ theorem normingConstant_of_isSchwartzKdVSolution {u : ℝ → 𝓢(ℝ, ℝ)}
         (Real.exp (-8 * κ ^ 3 * t) : ℂ) * ∫ x, jostPlus (u 0) (Complex.I * κ) x ^ 2 := by
   sorry
 
+/-- The kernel `F(x; t) = Σ_j c_j²e^{8κ_j³t − κ_j x} + (2π)^{−1}∫R₊(k)e^{8ik³t + ikx} dk` of §6.2,
+from the right data of `q`, with `c_j² = (∫ f₊(x, iκ_j)² dx)^{−1}`. -/
+def marchenkoKernel (q : ℝ → ℝ) (t x : ℝ) : ℂ :=
+  (∑ᶠ κ ∈ boundStates q,
+      (∫ y, jostPlus q (Complex.I * κ) y ^ 2)⁻¹ * (Real.exp (8 * κ ^ 3 * t - κ * x) : ℂ)) +
+    (2 * Real.pi : ℂ)⁻¹ *
+      ∫ k : ℝ, reflectionPlus q k * Complex.exp (Complex.I * (8 * k ^ 3 * t + k * x))
+
+/-- `K` solves the Marchenko equation `K(x, y) + F(x + y) + ∫_x^∞ K(x, s)F(s + y) ds = 0` of §4.3
+for `y ≥ x` (at `y = x` by continuity), with `K(x, ·)` integrable on `(x, ∞)`. -/
+def IsMarchenkoSolution (F : ℝ → ℂ) (K : ℝ → ℝ → ℂ) : Prop :=
+  ∀ x, IntegrableOn (K x) (Ioi x) ∧
+    ∀ y, x ≤ y → K x y + F (x + y) + ∫ s in Ioi x, K x s * F (s + y) = 0
+
+/-- §6.2: along a Schwartz solution of KdV, `u(t, x) = −2 d/dx K(x, x; t)`, where `K(·, ·; t)`
+solves the Marchenko equation with the kernel `F(·; t)` of the data of `u(0)`. By §4.3 the solution
+is unique, and the equation at `y = x` fixes `K(x, x)`. -/
+theorem exists_isMarchenkoSolution_of_isSchwartzKdVSolution {u : ℝ → 𝓢(ℝ, ℝ)}
+    (hu : IsSchwartzKdVSolution u) (t : ℝ) :
+    ∃ K : ℝ → ℝ → ℂ, IsMarchenkoSolution (marchenkoKernel (u 0) t) K ∧
+      ∀ x, (u t x : ℂ) = -2 * deriv (fun y ↦ K y y) x := by
+  sorry
+
 /-- The matrix `A(t, x)` of §6.3, with entries
 `c_j c_l e^{4(κ_j³ + κ_l³)t − (κ_j + κ_l)x}/(κ_j + κ_l)`. -/
 def nSolitonMatrix {N : ℕ} (κ c : Fin N → ℝ) (t x : ℝ) : Matrix (Fin N) (Fin N) ℝ :=
@@ -263,6 +294,30 @@ theorem tendstoUniformly_nSoliton_atBot {N : ℕ} {κ c : Fin N → ℝ} (hκ : 
 
 /-! ## Layer 7: trace formulas and conserved quantities -/
 
+/-- The polynomials `σ_n` of §7.1 evaluated on `q`: `σ₁ = q` and
+`σ_{n+1} = −σ_n′ − Σ_{m=1}^{n−1}σ_mσ_{n−m}`, where `σ₀ = 0` absorbs the ends of the sum. -/
+def sigmaPoly (q : ℝ → ℝ) : ℕ → ℝ → ℝ
+  | 0 => 0
+  | 1 => q
+  | n + 2 => fun x ↦ -deriv (sigmaPoly q (n + 1)) x -
+      ∑ m : Fin (n + 2), sigmaPoly q m.1 x * sigmaPoly q (n + 1 - m.1) x
+decreasing_by all_goals omega
+
+/-- §7.2 for every `n`: there are finitely many bound states, and `∫σ_{2n+1}` equals
+`−(2^{2n+2}/(2n + 1))Σ_jκ_j^{2n+1} − ((−1)ⁿ2^{2n}/π)∫k^{2n}log(1 − |R₊(k)|²) dk`. -/
+theorem integral_sigma_eq_trace_formula (q : 𝓢(ℝ, ℝ)) (n : ℕ) :
+    (boundStates q).Finite ∧ ∫ x, sigmaPoly q (2 * n + 1) x =
+      -(2 ^ (2 * n + 2) / (2 * n + 1 : ℝ)) * ∑ᶠ κ ∈ boundStates q, κ ^ (2 * n + 1) -
+        (-1) ^ n * 2 ^ (2 * n) / Real.pi *
+          ∫ k : ℝ, k ^ (2 * n) * Real.log (1 - Complex.normSq (reflectionPlus q k)) := by
+  sorry
+
+/-- §7.3 for every `n`: `H_n = (−1)ⁿ∫σ_{2n+1}` is conserved by Schwartz solutions of KdV. -/
+theorem integral_sigma_eq_of_isSchwartzKdVSolution {u : ℝ → 𝓢(ℝ, ℝ)}
+    (hu : IsSchwartzKdVSolution u) (n : ℕ) (t : ℝ) :
+    ∫ x, sigmaPoly (u t) (2 * n + 1) x = ∫ x, sigmaPoly (u 0) (2 * n + 1) x := by
+  sorry
+
 /-- §7.2 for `n = 1`: there are finitely many bound states, and
 `∫q² = (16/3)Σ_j κ_j³ − (4/π)∫k²log(1 − |R₊(k)|²) dk`. -/
 theorem integral_sq_eq_trace_formula (q : 𝓢(ℝ, ℝ)) :
@@ -276,6 +331,42 @@ theorem integral_kdvH3_eq_of_isSchwartzKdVSolution {u : ℝ → 𝓢(ℝ, ℝ)}
     (hu : IsSchwartzKdVSolution u) (t : ℝ) :
     ∫ x, (iteratedDeriv 2 (u t) x ^ 2 + 10 * u t x * deriv (u t) x ^ 2 + 5 * u t x ^ 4) =
       ∫ x, (iteratedDeriv 2 (u 0) x ^ 2 + 10 * u 0 x * deriv (u 0) x ^ 2 + 5 * u 0 x ^ 4) := by
+  sorry
+
+/-! ## Layers 8–9: the Zakharov–Shabat data along NLS -/
+
+/-- The Volterra equations of §8.1, with `Q = [[0, q], [r, 0]]`, for bounded `M` and `N`:
+`M(x) = (1, 0) + ∫_{−∞}^x diag(1, e^{2iζ(x − y)})Q(y)M(y) dy` and
+`N(x) = (0, 1) − ∫_x^∞ diag(e^{2iζ(y − x)}, 1)Q(y)N(y) dy`. -/
+def IsZSJost (q r : ℝ → ℂ) (ζ : ℂ) (M N : ℝ → ℂ × ℂ) : Prop :=
+  BddAbove (range fun x ↦ ‖M x‖) ∧ BddAbove (range fun x ↦ ‖N x‖) ∧ ∀ x,
+    (M x).1 = 1 + ∫ y in Iio x, q y * (M y).2 ∧
+    (M x).2 = ∫ y in Iio x, Complex.exp (2 * Complex.I * ζ * (x - y)) * r y * (M y).1 ∧
+    (N x).1 = -∫ y in Ioi x, Complex.exp (2 * Complex.I * ζ * (y - x)) * q y * (N y).2 ∧
+    (N x).2 = 1 - ∫ y in Ioi x, r y * (N y).1
+
+/-- The bounded solutions `(M, N)` of §8.1 for `r = σq̄`, unique for `q ∈ L¹` and `Im ζ ≥ 0`. -/
+def zsJost (σ : ℝ) (q : ℝ → ℂ) (ζ : ℂ) : (ℝ → ℂ × ℂ) × (ℝ → ℂ × ℂ) :=
+  Classical.epsilon fun p ↦ IsZSJost q (fun x ↦ σ * starRingEnd ℂ (q x)) ζ p.1 p.2
+
+/-- `a(ζ) = det(φ, ψ) = M₁N₂ − M₂N₁`, at `x = 0`, for `r = σq̄` (§8.1). -/
+def zsA (σ : ℝ) (q : ℝ → ℂ) (ζ : ℂ) : ℂ :=
+  ((zsJost σ q ζ).1 0).1 * ((zsJost σ q ζ).2 0).2 - ((zsJost σ q ζ).1 0).2 * ((zsJost σ q ζ).2 0).1
+
+/-- `b(ξ) = det(ψ̄, φ)` for real `ξ` and `r = σq̄`; by the symmetry of §8.2 it is
+`conj(N₂)M₂ − σ conj(N₁)M₁` at `x = 0`. -/
+def zsB (σ : ℝ) (q : ℝ → ℂ) (ξ : ℝ) : ℂ :=
+  starRingEnd ℂ ((zsJost σ q ξ).2 0).2 * ((zsJost σ q ξ).1 0).2 -
+    σ * starRingEnd ℂ ((zsJost σ q ξ).2 0).1 * ((zsJost σ q ξ).1 0).1
+
+/-- §9.1: along a Schwartz solution `u = √2 q` of `i∂ₜu + ∂ₓ²u = σ|u|²u`, `σ = ±1`, the
+coefficient `a(ζ)` does not move for `Im ζ ≥ 0`, and `b(ξ, t) = b(ξ, 0)e^{4iξ²t}`. -/
+theorem zsData_of_isSchwartzNLSSolution {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) {u : ℝ → 𝓢(ℝ, ℂ)}
+    (hu : IsSchwartzNLSSolution σ u) (t : ℝ) :
+    (∀ ζ : ℂ, 0 ≤ ζ.im →
+      zsA σ (fun x ↦ u t x / Real.sqrt 2) ζ = zsA σ (fun x ↦ u 0 x / Real.sqrt 2) ζ) ∧
+    ∀ ξ : ℝ, zsB σ (fun x ↦ u t x / Real.sqrt 2) ξ =
+      zsB σ (fun x ↦ u 0 x / Real.sqrt 2) ξ * Complex.exp (4 * Complex.I * ξ ^ 2 * t) := by
   sorry
 
 /-! ## Layer 9: solitons of the focusing cubic Schrödinger equation -/

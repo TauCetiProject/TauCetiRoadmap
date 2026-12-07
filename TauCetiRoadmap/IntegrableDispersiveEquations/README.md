@@ -24,10 +24,11 @@ The headline theorems are:
 - **Conservation laws.** Along Schwartz solutions, KdV has infinitely many conserved quantities, the
   integrals of a sequence of polynomials in `u` and its derivatives. They Poisson commute for
   Gardner's bracket, and they generate the KdV hierarchy.
-- **NLS by inverse scattering.** For Schwartz data of the defocusing equation, and for generic
-  Schwartz data of the focusing equation, the solution is reconstructed from scattering data that
-  evolve by explicit factors. The one-eigenvalue reflectionless solutions of the focusing equation
-  are the travelling sech solitons, and the N-eigenvalue ones are the N-solitons.
+- **NLS by inverse scattering.** For Schwartz data of the defocusing equation, and for Schwartz data
+  of the focusing equation whose coefficient `a` has no real zeros and only simple zeros, the
+  solution is reconstructed from scattering data that evolve by explicit factors. The one-eigenvalue
+  reflectionless solutions of the focusing equation are the travelling sech solitons, and the
+  N-eigenvalue ones are the N-solitons.
 
 The roadmap uses **DiracScatteringAndNonlinearFourierTransform** for linear differential equations
 with integrable coefficients and for outer functions on the half-plane,
@@ -96,9 +97,12 @@ Zakharov–Shabat system and NLS.
   eigenfunction in `C²(ℝ) ∩ L²(ℝ)`. `IsL11` is `L¹₁`, `volterraKernel` is `D_k` of §2.2,
   `IsJostVolterra` and `IsJostVolterraLeft` are the Volterra equations of `m₊` and `m₋`, and
   `jostPlus` and `jostMinus` are `f₊` and `f₋`. `wronskianAt` is `W`, `transmission` and
-  `reflectionPlus` are `T` and `R₊`, and `boundStates` is the set of the `κ_j`. `nSolitonMatrix` and
-  `nSolitonPosition` are the matrix `A` of §6.3 and the positions of §6.4, and `nlsSolitonVec` and
-  `nlsSolitonMatrix` are `γ` and `Γ` of §9.4.
+  `reflectionPlus` are `T` and `R₊`, and `boundStates` is the set of the `κ_j`. `marchenkoKernel` is
+  the kernel `F(·; t)` of §6.2, and `IsMarchenkoSolution` is the Marchenko equation of §4.3.
+  `nSolitonMatrix` and `nSolitonPosition` are the matrix `A` of §6.3 and the positions of §6.4, and
+  `sigmaPoly` gives the polynomials `σ_n` of §7.1. `IsZSJost` is the pair of Volterra equations of
+  `M` and `N` in §8.1, `zsJost` chooses their bounded solutions, and `zsA` and `zsB` are `a` and `b`
+  for `r = σq̄`. `nlsSolitonVec` and `nlsSolitonMatrix` are `γ` and `Γ` of §9.4.
 
 ## Layer 1: Lax pairs and isospectrality
 
@@ -852,7 +856,7 @@ with `u(0) = u₀` (FourierRestrictionSpacesAndKdV §5.2). Put
 `t ∈ ℝ`:
 - `(Re^{8ik³t}; κ; c_je^{4κ_j³t})` satisfies (D1)–(D4) of Layer 5;
 - `u(t, x) = −2 d/dx K(x, x; t)`, where `K(x, ·; t)` is the solution of the Marchenko equation of
-  §4.3 with `F(·; t)`.
+  §4.3 with `F(·; t)` (`exists_isMarchenkoSolution_of_isSchwartzKdVSolution`).
 
 These are Gardner, Greene, Kruskal and Miura (1974), §2.4, (2.24)–(2.26), p. 106, and Marchenko
 (1986), (4.2.10′)–(4.2.12), p. 325. Both state the recipe for a solution that is assumed to exist
@@ -1001,7 +1005,8 @@ every `n ≥ 0`,
 `∫σ_{2n+1} dx = −(2^{2n+2}/(2n + 1))Σ_jκ_j^{2n+1} − ((−1)ⁿ2^{2n}/π)∫k^{2n}log(1 − |R₊(k)|²) dk`. For
 `n = 0, 1, 2` this reads `∫q = −4Σκ_j − π^{−1}∫log(1 − |R₊|²)`,
 `∫q² = (16/3)Σκ_j³ − (4/π)∫k²log(1 − |R₊|²)` and
-`∫(q′² + 2q³) = −(64/5)Σκ_j⁵ − (16/π)∫k⁴log(1 − |R₊|²)`. `Suggested.lean` states the case `n = 1`
+`∫(q′² + 2q³) = −(64/5)Σκ_j⁵ − (16/π)∫k⁴log(1 − |R₊|²)`. `Suggested.lean` states every `n`
+(`integral_sigma_eq_trace_formula`) and, as an instance, the case `n = 1`
 (`integral_sq_eq_trace_formula`).
 
 These are Zakharov and Faddeev (1971), (25) and p. 26, and Ablowitz and Segur (1981), (1.6.22),
@@ -1028,8 +1033,9 @@ representation of §3.3 at `k = iy`, `y → ∞`. The Blaschke factors give
 For real `q ∈ 𝓢(ℝ)` put `H_n(q) = (−1)ⁿ∫σ_{2n+1}(q) dx`. Then `H₀ = ∫q`, `H₁ = ∫q²`,
 `H₂ = ∫(q′² + 2q³)` and `H₃ = ∫(q″² + 10qq′² + 5q⁴)`. Let `u` be a Schwartz solution of (KdV).
 For `n = 1, 2`, FourierRestrictionSpacesAndKdV §5.1 shows that `H_n(u(t))` does not depend on `t`.
-Prove that `H_n(u(t))` does not depend on `t` for every other `n ≥ 0`. `Suggested.lean` states the
-case `n = 3` (`integral_kdvH3_eq_of_isSchwartzKdVSolution`).
+Prove that `H_n(u(t))` does not depend on `t` for every other `n ≥ 0`. `Suggested.lean` states
+every `n` (`integral_sigma_eq_of_isSchwartzKdVSolution`) and, as an instance, the case `n = 3`
+(`integral_kdvH3_eq_of_isSchwartzKdVSolution`).
 
 These are the conservation laws of Miura, Gardner and Kruskal (1968), pp. 1205–1206, in other units,
 and of Zakharov and Faddeev (1971), pp. 18 and 26. Route: `T(·, t)` does not depend on `t` by §6.1,
@@ -1331,6 +1337,8 @@ following.
   on `t`.
 - `b(ξ, t) = b(ξ, 0)e^{4iξ²t}`, `ρ(ξ, t) = ρ(ξ, 0)e^{4iξ²t}` and, under (A),
   `C_j(t) = C_j(0)e^{4iζ_j²t}`.
+
+`Suggested.lean` states the laws for `a` and `b` (`zsData_of_isSchwartzNLSSolution`).
 
 These are Zakharov and Shabat (1972), (12)–(13), p. 63, and Ablowitz, Kaup, Newell and Segur (1974),
 (3.5)–(3.8), p. 261, with `A_−(ζ) = −2iζ²` from (3.27). Ablowitz and Segur (1981), (1.4.6a) and
