@@ -829,12 +829,15 @@ products.
 1. If `p` has coproducts along every map of the base, satisfying Frobenius, and satisfying
    Beck–Chevalley for every pullback square of the base, then `p` is a regular fibration.
 2. If moreover `p` has distributive fibred finite coproducts, then `p` is a coherent fibration.
-3. If moreover `p` has fibred exponentials and products along every map of the base, then `p` is a
-   first-order fibration, and its products satisfy Beck–Chevalley for every pullback square.
+3. If `p` has coproducts along every map of the base satisfying Beck–Chevalley for every pullback
+   square, fibred finite coproducts, fibred exponentials, and products along every map of the
+   base, then `p` is a first-order fibration, and its products satisfy Beck–Chevalley for every
+   pullback square. Frobenius and distributivity are not hypotheses of (3): they follow from the
+   fibred exponentials, as in 4.1.
 
 The base is not assumed to have pullbacks: the hypotheses quantify over the squares for which
-`IsPullback` holds. The proof of (1) is 2.6 and 3.1; of (3), 2.3 for Beck–Chevalley of the
-products.
+`IsPullback` holds. The proof of (1) is 2.6 and 3.1; of (3), 2.5 for Frobenius, 1.2's first Check
+for distributivity, and 2.3 for Beck–Chevalley of the products.
 
 The theorem is applied to fibrations over a product base `B₁ × B₂`. Mathlib has the monoidal
 structure `prodMonoidal` on a product of monoidal categories and no `CartesianMonoidalCategory`
@@ -1037,8 +1040,8 @@ fibre `Over I`, and prove that reindexing along `u` is isomorphic to `Over.pullb
 
 **Checks.**
 
-- `Eq(J)` in the codomain fibration is `Δ_J : J ⟶ J ⊗ J` as an object of `Over (J ⊗ J)`, and its
-  image in `Sub(C)` is the diagonal subobject of 3.2.
+- The coproduct of `⊤` along `Δ_J` in the codomain fibration is `Δ_J : J ⟶ J ⊗ J` as an object of
+  `Over (J ⊗ J)`, and its image in `Sub(C)` is the diagonal subobject of 3.2.
 - For `C = Type` and families `X` over `I`, `Y` over `J`, both sides of Frobenius at `u : I → J`
   are isomorphic over `J` to the type `Σ i, Y (u i) × X i` with the map `u ∘ Sigma.fst`.
 

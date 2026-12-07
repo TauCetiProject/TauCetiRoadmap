@@ -368,14 +368,15 @@ theorem isCoherentFibration_of_coproductAlong [IsPreorderFibration p]
     IsCoherentFibration p :=
   sorry
 
-/-- Layer 4.2 (3): with fibred exponentials and products along every map in addition, a
-first-order fibration, whose products satisfy Beck–Chevalley for every pullback square. -/
+/-- Layer 4.2 (3): coproducts along every map satisfying Beck–Chevalley for every pullback
+square, fibred finite coproducts, fibred exponentials and products along every map make a
+first-order fibration, whose products satisfy Beck–Chevalley for every pullback square.
+Frobenius and distributivity are not hypotheses: they follow from the fibred exponentials, by
+`CoproductAlong.isFrobenius_iff_isIso_expComparison` and because `X ⊗ -` is a left adjoint. -/
 theorem isFirstOrderFibration_of_coproductAlong [∀ I : 𝒮, MonoidalClosed (HasFibers.Fib p I)]
     [IsPreorderFibration p] [HasFibredFiniteProducts p] [HasFibredFiniteCoproducts p]
     [PreservesFibredExponentials p]
-    (hD : ∀ I : 𝒮, IsCartesianDistributive (HasFibers.Fib p I))
     (h : ∀ {I J : 𝒮} (u : I ⟶ J), Nonempty (CoproductAlong p u))
-    (hF : ∀ {I J : 𝒮} {u : I ⟶ J} (c : CoproductAlong p u), c.IsFrobenius)
     (hBC : ∀ {K I L J : 𝒮} {r : K ⟶ I} {v : K ⟶ L} {u : I ⟶ J} {s : L ⟶ J}
       (sq : IsPullback r v u s), SatisfiesBeckChevalleyCoproduct p sq.w)
     (hP : ∀ {I J : 𝒮} (u : I ⟶ J), Nonempty (ProductAlong p u)) :
