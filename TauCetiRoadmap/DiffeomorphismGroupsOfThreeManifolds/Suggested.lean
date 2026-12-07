@@ -13,6 +13,8 @@ public import TauCeti.Topology.CWComplex.Classical.CWType
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Topology
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar
 public import TauCeti.Geometry.Manifold.Riemannian.GeometricStructure.Basic
+public import TauCeti.Geometry.Manifold.Instances.LensSpace
+public import TauCeti.Geometry.Manifold.ConnectedSum.Prime
 
 /-!
 # Diffeomorphism groups of three-manifolds: target signatures
@@ -42,13 +44,18 @@ Stated here against Mathlib and Tau Ceti, the targets admitted with `sorry`:
   `Bundle.ContMDiffRiemannianMetric.chartCInftyTopology` (README §§7.2–7.3): the space of metrics
   of positive scalar curvature on a closed orientable three-manifold, and the space of hyperbolic
   metrics on a closed three-manifold, are each empty or contractible;
-* Hatcher's theorem `Diff(S² × S¹) ≃ O(2) × O(3) × ΩSO(3)` (README §8.1).
+* Hatcher's theorem `Diff(S² × S¹) ≃ O(2) × O(3) × ΩSO(3)` (README §8.1);
+* Bamler and Kleiner's theorem `Diff(RP³ # RP³) ≃ O(1) × O(3)` (README §8.1), for a manifold that
+  `TauCeti.IsConnectedSumOf` exhibits as a connected sum of two copies of the lens space
+  `TauCeti.LensSpace 2 ℓ`, which is `RP³`.
 
-Not statable at the pins: `Diff(RP³ # RP³)` of README §8.1 (Tau Ceti has
-`TauCeti.ConnectedSum` but no smooth `RP³`); the space `Met_CC(M)` of README §7.2 of metrics
-locally isometric to the round `S³` or to the round cylinder `S² × ℝ`; the Nil metrics of
-README §8.2; and the space of embedded spheres of README §3.1 and the embedding spaces of
-README §1.2, which need GeometricTopology §3.3's topology on `Emb(N, M)`.
+Not statable at the pins: the existence, uniqueness and stability of singular Ricci flows of
+README §6.1, which need Ricci flow spacetimes (a four-manifold with a time function and a metric on
+the spatial subbundle evolving by Ricci flow), a carrier neither Mathlib nor Tau Ceti has; the
+space `Met_CC(M)` of README §7.2 of metrics locally isometric to the round `S³` or to the round
+cylinder `S² × ℝ`; the Nil metrics of README §8.2; and the space of embedded spheres of README
+§3.1 and the embedding spaces of README §1.2, which need GeometricTopology §3.3's topology on
+`Emb(N, M)`.
 -/
 
 @[expose] public section
@@ -236,7 +243,7 @@ theorem generalizedSmaleConjecture
 
 end GeneralizedSmale
 
-/-! ## Layer 8: `S² × S¹` -/
+/-! ## Layer 8: `S² × S¹` and `RP³ # RP³` -/
 
 /-- **Hatcher's theorem for `S² × S¹`** (README §8.1; Hatcher 2003): `Diff(S² × S¹)` is homotopy
 equivalent to `O(2) × O(3) × ΩSO(3)`. -/
@@ -246,6 +253,18 @@ theorem nonempty_homotopyEquiv_diff_sphere_prod_circle :
         (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) ∞)
       (Matrix.orthogonalGroup (Fin 2) ℝ × Matrix.orthogonalGroup (Fin 3) ℝ ×
         Path (1 : Matrix.specialOrthogonalGroup (Fin 3) ℝ) 1)) := by
+  sorry
+
+/-- **Bamler–Kleiner, `RP³ # RP³`** (README §8.1; Bamler–Kleiner 2019, Theorem 1.5): if `M` is a
+connected sum of two copies of `RP³`, the lens space `L(2, 1)` (for `m = 2` the only choice of
+`ℓ`), then `Diff(M)` is homotopy equivalent to `O(1) × O(3)`. -/
+theorem nonempty_homotopyEquiv_diff_of_isConnectedSumOf_lensSpace_two
+    {M : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+    (ℓ : Fin 2 → (ZMod 2)ˣ)
+    (hM : TauCeti.IsConnectedSumOf (𝓡 3) ⊤ M (TauCeti.LensSpace 2 ℓ) (TauCeti.LensSpace 2 ℓ)) :
+    Nonempty (ContinuousMap.HomotopyEquiv (TauCeti.Diff (𝓡 3) M ∞)
+      (Matrix.orthogonalGroup (Fin 1) ℝ × Matrix.orthogonalGroup (Fin 3) ℝ)) := by
   sorry
 
 end TauCetiRoadmap.DiffeomorphismGroupsOfThreeManifolds

@@ -60,7 +60,8 @@ groups and the equivalence between contractibility of the space of constant curv
 the generalized Smale conjecture, in every dimension at least two. Layer 3 is Hatcher's proof of
 the Smale conjecture. Layer 4 proves the Hatcher–Ivanov theorem and Layer 5 McCullough and Soma's
 theorem, with the least-area annuli it uses.
-Layer 6 fixes the interface with singular Ricci flows and builds continuous families of them.
+Layer 6 builds singular Ricci flows, Kleiner and Lott's limits of Ricci flow with surgery, with
+Bamler and Kleiner's uniqueness and stability, and continuous families of them.
 Layer 7 proves Bamler and Kleiner's theorems on spaces of metrics and the generalized Smale
 conjecture. Layer 8 treats `S² × S¹`, `RP³ # RP³` and the Nil manifolds, and assembles the
 classification for prime manifolds.
@@ -82,9 +83,11 @@ classification for prime manifolds.
    diffeomorphisms equal to the identity on some neighbourhood of `A`, with the subspace topology
    (not the colimit topology over neighbourhoods). `Diff⁺(M)` is the orientation-preserving
    subgroup of GeometricTopology §3.1. `Diff₀(M)` is the path component of the identity.
-3. **Embedding spaces.** For compact `N` and boundaryless `M`, `Emb(N, M)` is GeometricTopology
-   §3.3's space of smooth embeddings with the weak `C^∞` topology; `Emb(N, M, A)` the subspace of
-   embeddings equal to a fixed one on `A ⊆ N`. The space of embedded spheres `𝒮(M)` is the orbit
+3. **Embedding spaces.** For compact `N`, `Emb(N, M)` is the space of smooth embeddings with the
+   weak `C^∞` topology, GeometricTopology §3.3's when `M` is boundaryless; `Emb(N, M, A)` the
+   subspace of embeddings equal to a fixed one on `A ⊆ N`, and `Emb(N, M, 𝓝A)` those equal to it
+   near `A`. When `M` has boundary, the embeddings in `Emb(N, M, A)` and `Emb(N, M, 𝓝A)` also map
+   `N ∖ A` into the interior of `M`. The space of embedded spheres `𝒮(M)` is the orbit
    space `Emb(S², M) / Diff(S²)` with the quotient topology.
 4. **Homotopy notions.** A continuous map `f : X → Y` is a homotopy equivalence when
    `∃ e : ContinuousMap.HomotopyEquiv X Y, e.toFun = f`: the named map, not merely some map, as in
@@ -195,7 +198,16 @@ fibre the diffeomorphisms fixing `N`. Prove:
 - **Relative restriction.** For compact `N ⊆ M` and closed `A ⊆ M` disjoint from `N`, the
   restriction `Diff(M, A) → Emb(N, M ∖ A)` is a locally trivial bundle over its image, a union of
   path components, with fibre `Diff(M, A ∪ N)`; and the same with `𝓝A` and `𝓝N` in place of `A`
-  and `N`. Hence the long exact sequences of homotopy groups.
+  and `N`. The same holds, for `M` possibly with boundary and a compact `N ⊆ M`, possibly with
+  corners, meeting `∂M` only inside a closed `B ⊆ N`, for the restriction
+  `Diff(M, 𝓝(∂M ∪ B)) → Emb(N, M, 𝓝B)` to the embeddings equal to the inclusion near `B` (fibre
+  `Diff(M, 𝓝(∂M ∪ N))`), and for the restriction `Emb(N, M, 𝓝B) → Emb(N′, M, 𝓝(B ∩ N′))` to a
+  compact `N′ ⊆ N` of the same kind (fibre the embeddings of `N` equal to the inclusion near
+  `B ∪ N′`). Route: GeometricTopology §3.3's local sections, built in the interior of `M` away from
+  a neighbourhood of `B` on which the nearby embeddings agree with the inclusion; the second map is
+  trivialized by letting the local sections of the first act. With the collars below, the forms
+  fixed on `B` and `∂M` rather than near them, which §§3.1 and 4.2 use, have the same homotopy
+  fibre sequences. Hence the long exact sequences of homotopy groups.
 - **Collars.** The inclusion `Diff(M, 𝓝∂M) → Diff(M, ∂M)` is a homotopy equivalence for compact
   `M` with boundary. Route: a family of diffeomorphisms fixing `∂M` carries a fixed collar to a
   family of collars agreeing on `∂M`; GeometricTopology §1.1's uniqueness of collars, in its
@@ -209,8 +221,8 @@ fibre the diffeomorphisms fixing `N`. Prove:
   rescaling `f_t(x) = t⁻¹ f(t x)` in a chart, `t ∈ (0, 1]`, tends to the identity as `t → 0`
   uniformly with all derivatives near `p` when `Df_p = 1`, and a cut-off of this homotopy is
   continuous in families.
-- **Discs.** `Emb(Dⁿ, M)` deformation retracts onto the frame bundle of `M`, through the map
-  `e ↦ (e(0), De_0)` (shrink the disc to its centre, then linearize); for `M = ℝⁿ`,
+- **Discs.** The map `e ↦ (e(0), De_0)` from `Emb(Dⁿ, M)` to the frame bundle of `M` is a
+  homotopy equivalence (shrink the disc to its centre, then linearize); for `M = ℝⁿ`,
   `Emb(Dⁿ, ℝⁿ) ≃ GL_n(ℝ) ≃ O(n)`.
 
 **Checks.**
@@ -242,8 +254,8 @@ which is homotopy equivalent to `Diff(Sⁿ, 𝓝{e})` (§1.2, linearization) and
   `smaleConjecture_iff_contractibleSpace_discDiff_three`: `TauCeti.SmaleConjecture ↔
   ContractibleSpace (TauCeti.DiscDiff 3)`.
 - **The ball.** The restriction `Diff(Dⁿ) → Diff(Sⁿ⁻¹)` is a locally trivial bundle over its image
-  with fibre `Diff(Dⁿ, ∂)` (§1.2). Its image contains `O(n)`, so if `O(n) → Diff(Sⁿ⁻¹)` and
-  `Diff(Dⁿ, ∂) ≃ ∗` then `O(n) → Diff(Dⁿ)` is a homotopy equivalence.
+  with fibre `Diff(Dⁿ, ∂)` (§1.2). Its image contains `O(n)`, so if `O(n) → Diff(Sⁿ⁻¹)` is a
+  homotopy equivalence and `Diff(Dⁿ, ∂) ≃ ∗` then `O(n) → Diff(Dⁿ)` is a homotopy equivalence.
 - **Dimensions one and two.** For `n = 1`, `Diff(D¹, ∂) ≃ ∗` (§1.1, Checks) gives `Diff(S¹) ≃ O(2)`,
   agreeing with GeometricTopology §3.4. For `n = 2`, GeometricTopology §3.4's Smale theorem
   `Diff(D², ∂) ≃ ∗` gives `Diff(S²) ≃ O(3)` and `Diff(D²) ≃ O(2)`, the forms consumed below.
@@ -487,45 +499,82 @@ space and fibre `Emb(D²₊, D³, ∂D²₊)`, which by parametrized disjunction
 
 ### 3.2 Cutting a family of spheres
 
-Given a family `g_t : S² → ℝ³`, `t ∈ Sᵏ`, with images `M_t`, prove (Hatcher 1983, §§1–4):
+Given a family of embeddings `g_t : S² → ℝ³`, `t ∈ Sᵏ`, with images `M_t`, prove (Hatcher 1983,
+§§1–4):
 
-- **Normalization.** After a deformation, the height function `z` restricted to `M_t` has, for all
-  `t`, only singularities of the types occurring generically in `k`-parameter families, and there
-  is a finite family of horizontal planes `P_i = {z = a_i}` and closed balls `B_i` covering the
-  parameter sphere such that `M_t` is transverse to `P_i` for `t ∈ B_i`, with the planes distinct.
-  Route: Sard's theorem in each parameter, openness of transversality and compactness of `Sᵏ`, as
-  in Hatcher 1999 (Step 1 of the proof of Theorem 1) and Hatcher 2003 (the choice of slices `N_i`
-  and balls `B_i`, conditions (1)–(4)).
-- **Surgery.** For `t ∈ B_i` the circles of `M_t ∩ P_i` bound discs in `P_i`; order all such
-  circles over all `i` by a function `φ_t` continuous on each `B_i` with innermost-first and
-  injectivity properties (Hatcher 1999, Step 1, conditions (1)–(3)), and surger `M_t` along the
-  discs in the order given by `φ_t`, truncating the surgeries outside slightly smaller balls by
-  bump functions. The result is a family, over `Sᵏ`, of finite systems of disjoint spheres, each
-  meeting every relevant plane in no circles and so lying in a slab between consecutive planes
-  (Hatcher's **primitive spheres**).
-- **Reassembly.** A family of balls bounded by the primitive spheres, over the same parameter sphere
-  `Sᵏ` and compatible with the surgery relations, assembles into a family of balls bounded by the
-  original spheres.
+- **Elementary surfaces and primitive spheres** (Hatcher 1983, §1 and the Definition in §2). A
+  family `S_t ⊆ ℝ³` of compact embedded surfaces with continuously chosen normal orientations,
+  over a compact parameter space, is a family of **elementary surfaces** when every boundary circle
+  of `S_t` lies in a horizontal plane, every vertical line meets `S_t` in a connected or empty set,
+  and, with `S_t^±` the parts where the oriented normal has strictly positive or strictly negative
+  vertical component and `π` the vertical projection to a horizontal plane, the sets of pairs
+  `(π(x), t)` with `x ∈ S_t^+` and with `x ∈ S_t^−` have disjoint closures, and the closures of the
+  sets of pairs `(x, t)` with `x ∈ S_t^±` miss the pairs with `x ∈ ∂S_t`. A family of spheres with
+  corners `Σ_t` is a family of **primitive spheres** when it contains a family of elementary
+  surfaces `S_t` whose complement in `Σ_t` is a finite disjoint union of horizontal discs, its
+  **faces**, the corners lying along `∂S_t`.
+- **Normalization** (Hatcher 1983, Propositions 1.1 and 1.2). There are a family of
+  diffeomorphisms `f_t` of `ℝ³` and finitely many closed balls `B_i ⊆ Sᵏ` whose interiors cover
+  `Sᵏ`, each with horizontal planes `P_{i1}, …, P_{in_i}` at increasing heights, no two of all the
+  planes `P_{ij}` equal, such that for `t ∈ B_i` the sphere `f_t(M_t)` lies between `P_{i1}` and
+  `P_{in_i}` and its parts between consecutive planes `P_{ij}` and `P_{i,j+1}` form families of
+  elementary surfaces over `B_i`. After replacing `g_t` by `f_t ∘ g_t`, the parametrizations can
+  be changed, keeping the image spheres fixed, so that the circles in which `M_t` meets the planes
+  `P_{ij}` with `t ∈ B_i` pull back to round circles in `S²`. Route: level-preserving
+  diffeomorphisms straightening to vertical lines the trajectories of a vector field with positive
+  vertical component, equal on `M_t` to the gradient of the height plus a vertical correction near
+  the horizontal points, make vertical segments shorter than a uniform `δ` meet the spheres in
+  connected sets; then planes less than `δ` apart, transverse to the sphere over a ball of
+  parameters, compactness of `Sᵏ`, and a deformation making the spheres vertical near the planes.
+  For the round circles, the space of disjoint round circles in `S²` minus finitely many round
+  discs, each bounding a disc there, is homotopy equivalent by inclusion to the space of all such
+  smooth circles, by Smale's `Diff(D², ∂) ≃ ∗` (GeometricTopology §3.4), and the roundings extend
+  inductively over the intersections of the balls.
+- **Surgery** (Hatcher 1983, §2). Let `C_t` be the set of circles of `M_t ∩ P_{ij}` over the `i`
+  with `t ∈ B_i`. Choose `Φ_t : C_t → (−1, 1)`, smooth in `t`, injective on the circles of each
+  plane and larger on a circle than on any circle enclosing it in its plane, positive on the
+  circles of the planes of `B_i` for `t` in a smaller closed ball `B_i′ ⊆ int B_i` (the interiors of
+  the `B_i′` still covering `Sᵏ`), and negative on them for `t ∈ ∂B_i` (conditions (1)–(3)). For
+  `(t, u) ∈ Sᵏ × [0, 1]`, form `Σ_{tu}` from `M_t` by surgery along the horizontal disc bounded by
+  each circle `c` with `Φ_t(c) > u`, removing a thin vertical annulus around `c` and capping by two
+  parallel horizontal discs. Its **factors**, the closures of the pieces of `M_t` cut along the
+  surgered circles, the removed annuli excepted, each capped by the horizontal discs its boundary
+  circles bound, vary only by isotopy over each stratum of the stratification of `Sᵏ × [0, 1]` cut
+  out by the graphs `u = Φ_t(c)`. At `u = 0` they are families of primitive spheres over the strata
+  of `Sᵏ × {0}`, and their number can change from one stratum to the next.
+- **Reassembly** (Hatcher 1983, Proposition 4.1, with the spherical models of §3 as domains).
+  Model the factors of `Σ_{tu}` in `S³ ⊇ S²`: the pieces of the round `S²` corresponding under `g_t`
+  to the pieces of `M_t`, capped by spherical discs, bound balls in `S³`, glued along their faces
+  as the factors are. A family over `Sᵏ` of maps from the model at `u = 0` to `ℝ³` that embed each
+  of its balls and agree with `g_t` on the part of `S²` it contains extends over `u ∈ [0, 1]`; at
+  `u = 1` the model is a ball bounded by `S²`, and the extension is a family of embeddings
+  `D³ → ℝ³` extending `g_t`.
 
 **Checks.**
-- *One sphere, one plane.* A round sphere cut by its equatorial plane surgers into two spheres,
-  the upper and lower hemispheres capped by the equatorial disc.
+- *One sphere, three planes.* For a round sphere made vertical near its equator, with planes
+  below it, through its equator and above it, the parts between consecutive planes are its two
+  halves, each elementary, and surgery along the equator gives two primitive spheres, the halves
+  capped by the equatorial disc. Between a plane below the sphere and one above it, with none in
+  between, a vertical line through the sphere meets it in two points: the sphere is not
+  elementary there, so the planes through it are needed.
 - *Ordering matters.* Two nested circles in one plane must be surgered innermost first, or the
-  surgery disc of the outer circle meets the sphere; this is condition (2) on `φ_t`.
+  surgery disc of the outer circle meets the sphere; this is condition (1) on `Φ_t`.
 
 *Needs:* §3.1; DifferentialGeometry layers 3 and 10 (flows, Sard's theorem);
 DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversality);
-GeometricTopology §§1.1, 1.5, 3.3.
+GeometricTopology §§1.1, 1.5, 3.3, 3.4.
 
 ### 3.3 Filling primitive spheres
 
-Prove that a family, over `Sᵏ`, of systems of primitive spheres bounds a family of systems of disjoint
-balls (Hatcher 1983, §§5–13). Route: replace the height function by the projection of each
-primitive sphere onto a horizontal plane, and organize the sphere by the images of the fold curves
-of this projection; deform the family so as to simplify these curves, treating separately the
-pieces where no direct deformation exists, with every choice made continuously in `t`, first
-locally in the parameter and then over all of `Sᵏ`. The two-dimensional input is Smale's `Diff(D², ∂) ≃ ∗` (GeometricTopology §3.4), applied
-in the horizontal slices.
+Prove that the factors at `u = 0` of §3.2, families of primitive spheres over the strata of `Sᵏ`,
+admit the family of maps that the reassembly of §3.2 requires: a family over all of `Sᵏ`,
+continuous across the strata where faces appear and disappear, embedding the ball bounded by each
+factor (Hatcher 1983, §§5–13; §13 constructs the family). Route: replace the height function by the
+projection of each primitive sphere onto a horizontal plane, and organize the sphere by the images
+of the fold curves of this projection; deform the family so as to simplify these curves, treating
+separately the pieces where no direct deformation exists, with every choice made continuously in
+`t`, first locally in the parameter and then over all of `Sᵏ`. The two-dimensional input is
+Smale's `Diff(D², ∂) ≃ ∗` (GeometricTopology §3.4), applied in the horizontal slices.
 
 **Checks.**
 - *`k = 0` again.* For a single primitive sphere no continuous choices are needed, and the argument is
@@ -717,10 +766,12 @@ immersed annuli in `X̂` with the same boundary. Prove:
 - **Least-area surfaces** (Freedman, Hass and Scott, *Least area incompressible surfaces in
   3-manifolds*, Invent. Math. 71 (1983), in the two forms used in the proof of McCullough–Soma,
   Lemma 2.1): an embedded incompressible torus in a closed orientable irreducible Riemannian
-  three-manifold is homotopic to an embedded torus of least area among the tori homotopic to it;
-  and in each solid torus `V_n(α)` of the route below, whose boundary has nonnegative mean
-  curvature, the given non-contractible simple loops `d_n^±` on the two ends of the boundary are
-  joined by a properly embedded least-area annulus.
+  three-manifold that bounds no twisted I-bundle over a Klein bottle is homotopic to an embedded
+  torus of least area among the tori homotopic to it (without that hypothesis a least-area map in
+  its homotopy class may double cover a one-sided Klein bottle); and in each solid torus `V_n(α)`
+  of the route below, whose boundary has nonnegative mean curvature, the given non-contractible
+  simple loops `d_n^±` on the two ends of the boundary are joined by a properly embedded
+  least-area annulus.
 - **Bounded deviation** (McCullough–Soma, Lemma 2.1, a
   strengthening of Soma, *Scott's rigidity theorem for Seifert fibered spaces; revisited*, Trans.
   Amer. Math. Soc. 358 (2006), Lemma 2.1): for every nonempty compact `K ⊆ Met(M)` there is
@@ -730,7 +781,10 @@ immersed annuli in `X̂` with the same boundary. Prove:
 
 Route (McCullough–Soma, proof of Lemma 2.1): by residual finiteness pass to a finite cover in
 which the three geodesic segments dividing `O` into two triangles lift to simple closed geodesics;
-their preimage tori in the intermediate cover have least-area representatives (first input),
+their preimage tori in the intermediate cover, a circle bundle over a closed orientable hyperbolic
+surface, bound no twisted I-bundle over a Klein bottle (each side is a product of a circle with a
+compact surface of negative Euler characteristic, whose fundamental group is not virtually
+abelian), so they have least-area representatives (first input),
 whose lifts are least-area annuli with a deviation uniform over `K` by compactness of `K`
 (Arzelà–Ascoli, with the injectivity radius bounded below on `K`). For a general `α`, the annuli
 over the lifted geodesics disjoint from `α` cut out an increasing union of solid tori `V_n(α)`
@@ -744,6 +798,15 @@ since its compact subannuli are least-area and so miss the cutting annuli.
   product metric, and `A_α = α × S¹` is a least-area annulus associated to `α` of every deviation
   `C > 0`: the nearest-point projection of `ℍ²` onto `α`, times the identity of `S¹`, does not
   increase area and fixes `A_α`.
+- *Klein bottles.* Let `M` be the quotient of `T² × ℝ/4ℤ` by the free orientation-preserving
+  involution `(x, y, s) ↦ (x + 1/2, −y, −s)`, with the metric `f(s)²(dx² + dy²) + ds²`,
+  `f(s) = 2 − cos(πs/2)`. The image `T` of `T² × {1}` is an incompressible torus bounding twisted
+  I-bundles over the Klein bottles over `s = 0` and `s = 2`. A torus homotopic to `T` lifts with
+  degree one onto the `T²` factor, and projecting to that factor does not increase area
+  (`f ≥ 1`), so its area is at least `1`, with equality only inside the Klein bottle over `s = 0`;
+  the embedded tori over `s ∈ (0, 2)` have areas `f(s)²`, tending to `1` as `s → 0`, and the value
+  `1` is attained only by the double cover of that Klein bottle. No embedded torus homotopic to `T`
+  has least area, so the first input needs its hypothesis.
 
 *Needs:* §2.1; GeometricTopology §§8.3, 8.4, 8.6; RiemannianGeometry/MinimalSurfaces MS5 and MS7
 (compactness of minimal surfaces with bounded area and curvature, and the curvature estimate for
@@ -784,36 +847,89 @@ fiberings and the Smale conjecture (§9).
 
 Layers 2 and 4; GeometricTopology Layer 8.
 
-## Layer 6: families of singular Ricci flows
+## Layer 6: singular Ricci flows and their families
 
-### 6.1 The supplier interface
+### 6.1 Singular Ricci flows
 
-The analytic theory of three-dimensional Ricci flow through singularities is not built here. This
-layer fixes the statements consumed, each a target of a singular Ricci flow roadmap building on
-Poincare3D Layers 2–7, and listed with their locators under *Exact supplier contracts, From
-singular Ricci flows*:
+Build three-dimensional Ricci flow through singularities on Ricci flow with surgery (Poincare3D
+Layers 2–7). As in Kleiner–Lott, whose standing convention this is, the three-manifolds of this
+section are orientable; §7.3 reaches nonorientable manifolds through their orientation double
+covers.
 
-- Ricci flow spacetimes, `ε`-canonical neighbourhood assumptions and `(ε, T)`-completeness
-  (Bamler–Kleiner 2019, Definitions 3.9, 3.12, 3.14), singular Ricci flows (Definition 3.15);
-- existence of a singular Ricci flow from every compact orientable Riemannian three-manifold
-  (Kleiner–Lott, *Singular Ricci flows I*, Acta Math. 219 (2017), whose standing convention is
-  that all manifolds are orientable; Bamler–Kleiner 2019, Theorem 3.16) and its
-  uniqueness up to isometry (Bamler–Kleiner, *Uniqueness and stability of Ricci flow through
-  singularities*, Acta Math. 228 (2022), Theorem 1.3 and Corollary 1.4);
-- stability: closeness of initial data gives closeness of the flows on compact parts of
-  spacetime (Bamler–Kleiner 2022, Theorems 1.5 and 1.7);
-- the classification and compactness of three-dimensional `κ`-solutions (Bamler–Kleiner 2019,
-  Theorems 3.2–3.3, after Brendle and Bamler–Kleiner);
-- preservation of positive scalar curvature, finite extinction time for manifolds whose prime
-  factors are not aspherical, and properness of the curvature scale (Bamler–Kleiner 2019,
-  Theorems 3.28, 3.30, 3.31);
-- the structure theorem: a time slice has at most one component that is not a punctured sphere,
-  and the convergence of singular flows (Bamler–Kleiner 2017, Theorems 2.14–2.16); for hyperbolic
-  initial manifolds, the long-time convergence of the thick part to the hyperbolic metric
-  (Bamler–Kleiner 2017, §6, Lemma 6.1 and its inputs); for Nil
-  initial data, the structure theorem for singular Ricci flows (Bamler–Kleiner 2023, Theorem 2.6)
-  and the immortality and almost-flatness of Ricci flow from almost-flat initial data (Theorem 2.8,
-  Guzhvina's theorem).
+- **Ricci flow spacetimes** (Bamler–Kleiner 2019, Definitions 3.9, 3.12 and 3.18). Define a Ricci
+  flow spacetime as a smooth four-manifold `𝓜` with boundary, a time function `t : 𝓜 → [0, ∞)`
+  without critical points and with `t⁻¹(0) = ∂𝓜`, a vector field `∂_t` with `∂_t t = 1`, and a
+  smooth inner product `g` on `ker dt` with `L_{∂_t} g = −2 Ric(g)`, where `Ric(g)` restricts on
+  each time slice `𝓜_t = t⁻¹(t)` to the Ricci tensor of `g_t`; a Ricci flow `(g_t)_{t ∈ [0, T)}`
+  on `M` gives the spacetime `M × [0, T)`. With the curvature scale
+  `ρ = min(R₊^{−1/2}, (c₀ |Rm|)^{−1/2})`, `c₀ > 0` a fixed universal constant, call `𝓜` complete
+  when every path of finite length in one time slice, and every integral curve of `∂_t` or `−∂_t`,
+  along which `ρ` stays bounded below converges at its open end.
+- **Singular Ricci flows** (Bamler–Kleiner 2019, Definitions 3.13–3.15). A Riemannian
+  three-manifold satisfies the `ε`-canonical neighbourhood assumption at `x` when, for some
+  `κ > 0`, some `κ`-solution `(M̄, ḡ_t)_{t ≤ 0}` (Definition 3.1, Poincare3D §4.1's ancient
+  `κ`-solutions), a point `x̄` with `ρ(x̄, 0) = 1` and a scale `λ > 0`, an embedding of the ball
+  `B(x̄, ε⁻¹)` of `(M̄, ḡ_0)` sending `x̄` to `x` pulls `λ⁻² g` back to within `ε` of `ḡ_0` in
+  `C^{[ε⁻¹]}`. A singular Ricci flow is a complete Ricci flow spacetime with compact initial slice
+  such that, for every `ε > 0` and `T < ∞`, there is `r > 0` with the `ε`-canonical neighbourhood
+  assumption at every `x` with `t(x) ≤ T` and `ρ(x) < r`.
+- **Existence** (Kleiner–Lott, *Singular Ricci flows I*, Acta Math. 219 (2017), Theorem 1.1;
+  Bamler–Kleiner 2019, Theorem 3.16): every compact orientable Riemannian three-manifold is
+  isometric to the initial slice of a singular Ricci flow. Route: Kleiner–Lott's compactness
+  theorem for the spacetimes of Ricci flows with surgery (their Theorem 1.3), applied to the flows
+  of Poincare3D Layer 7 as the surgery scale tends to zero.
+- **Uniqueness** (Bamler–Kleiner, *Uniqueness and stability of Ricci flow through singularities*,
+  Acta Math. 228 (2022), Theorem 1.3 and Corollary 1.4; Bamler–Kleiner 2019, Theorem 3.17): every
+  isometry between the initial slices of two singular Ricci flows extends to a diffeomorphism of
+  the spacetimes carrying `t`, `∂_t` and `g` to `t`, `∂_t` and `g`.
+- **Stability** (Bamler–Kleiner 2022, Theorems 1.5 and 1.7, Corollary 1.6): under the
+  completeness and canonical neighbourhood hypotheses of those theorems, for `δ > 0` and `T < ∞`
+  there is `ε > 0` such that a diffeomorphism `φ` between open parts of two initial slices,
+  defined wherever `|Rm| < ε⁻²` and with `|φ* g′₀ − g₀| ≤ ε`, extends to a time-preserving
+  diffeomorphism `φ̂` moving by the harmonic map heat flow, defined wherever `t ≤ T` and
+  `|Rm| < δ⁻²`, with `|φ̂* g′ − g| ≤ δ`; Theorem 1.7 weights these bounds by powers of the
+  curvature. The spacetimes of Ricci flows with surgery from one compact initial metric converge
+  to its singular Ricci flow as the surgery scale tends to zero (Corollary 1.6).
+- **`κ`-solutions** (Bamler–Kleiner 2019, Theorem 3.2, after Brendle and Bamler–Kleiner): every
+  three-dimensional `κ`-solution is homothetic to the round shrinking cylinder or its
+  `ℤ/2`-quotient, to a quotient of the round shrinking sphere, or to the Bryant soliton (the
+  rotationally symmetric steady gradient soliton on `ℝ³`), or lives on `S³` or `RP³` and is
+  invariant under an `O(3)`-action whose principal orbits are two-spheres. Their pointed
+  compactness (Theorem 3.3) is Poincare3D §4.2's.
+- **Scalar curvature, extinction and properness** (Bamler–Kleiner 2019, Theorems 3.28, 3.30 and
+  3.31): if `R > 0` (or `R ≥ 0`) on the initial slice of a singular Ricci flow, the same holds on
+  all of `𝓜`; if `M` is a connected sum of spherical space forms and copies of `S² × S¹` and
+  `K ⊆ Met(M)` is compact, there is `T` such that every singular Ricci flow with initial slice
+  isometric to some `(M, h)`, `h ∈ K`, has empty time slices from `T` on; and
+  `{x ∈ 𝓜 : ρ(x) ≥ r, t(x) ≤ T}` is compact for all `r, T > 0`.
+- **Structure and convergence** (Bamler–Kleiner 2017, Theorems 2.15 and 2.16; Bamler–Kleiner 2023,
+  Theorem 2.6): every component of a time slice of a singular Ricci flow is a compact
+  three-manifold with finitely many points removed, all but finitely many being punctured
+  three-spheres; filling the punctures and discarding the spheres gives a compact manifold whose
+  prime summands only disappear as time increases, and which is irreducible and aspherical after a
+  time bounded in terms of upper bounds for the curvature and volume and a lower bound for the
+  injectivity radius of the initial slice. If the initial slice is diffeomorphic to a spherical
+  space form other than `S³` and `RP³`, then before some time `ω` exactly one component of each
+  time slice is a punctured copy of it, unpunctured near `ω`, and its metrics converge modulo
+  rescaling to curvature `1` as `t → ω`; if it is diffeomorphic to a closed hyperbolic manifold,
+  the time slices converge modulo rescaling to a hyperbolic metric on it as `t → ∞`; if it has
+  Nil geometry, then for every
+  `ε > 0` the flow is non-singular and `ε`-almost-flat (`sup |Rm| · diam² ≤ ε`) from a time
+  `T(g₀, ε)` on, continuous in the initial metric `g₀` in the `C²` topology. If initial metrics
+  `h_j → h_∞` smoothly, their singular Ricci flows converge on every region
+  `{t ≤ T, |Rm| ≤ C}` through time-preserving diffeomorphisms.
+- **Near hyperbolic and almost flat metrics** (Bamler–Kleiner 2017, §6, properties (i)–(iii)
+  before Lemma 6.1, after Ye and Bamler; Bamler–Kleiner 2023, Theorem 2.8 and Lemma 2.9,
+  Guzhvina's theorem): every hyperbolic metric on a closed three-manifold has a neighbourhood in
+  `Met(M)` on whose metrics the Ricci flow exists for all time and converges modulo rescaling, in
+  `C^∞`, to a hyperbolic metric depending continuously on the initial metric; and for every `n`
+  and `ε > 0` there is `δ > 0` such that the Ricci flow of a closed `δ`-almost-flat `n`-manifold
+  exists for all time and stays `ε`-almost-flat.
+
+*Needs:* Poincare3D Layers 2–7 (Ricci flow with surgery, ancient `κ`-solutions and their
+compactness, canonical neighbourhoods); RicciFlow Layer 3 (maximal Ricci flows on closed
+manifolds and Shi's estimates) and §7.1 (Hamilton's convergence theorem); GeometricTopology §8.2
+(prime decomposition); §2.1.
 
 ### 6.2 Continuous families
 
@@ -832,7 +948,7 @@ metrics, the singular Ricci flows of the fibres form a continuous family of Ricc
 
 ### Dependencies
 
-Poincare3D Layers 2–7 through the singular Ricci flow supplier; Layers 1–2.
+Poincare3D Layers 2–7; RicciFlow Layer 3 and §7.1; GeometricTopology §8.2; Layers 1–2.
 
 ## Layer 7: Bamler and Kleiner's theorems
 
@@ -874,14 +990,17 @@ is. Deduce, for every closed connected orientable three-manifold `M`:
 Route: a map `Sᵏ → Met_PSC(M)` extends to `Dᵏ⁺¹ → Met(M)` (contractible, §2.1); Theorem 9.1 with
 `(K, L) = (Dᵏ⁺¹, ∅)` deforms it rel nothing into conformally flat PSC metrics, and the PSC clause
 keeps the boundary in `Met_PSC`; weak contractibility and CW type (§2.1) give contractibility. For
-`Met_CC`, take `L = Sᵏ`.
+`Met_CC`, take `L = Sᵏ`, so that the deformation fixes the boundary sphere and ends in conformally
+flat metrics, and then normalize conformally (Bamler–Kleiner 2019, Lemma 9.2 and the proof of
+Theorem 1.2): on a quotient of the round sphere or of the round cylinder, every conformally flat
+metric `g` has a conformal factor `e^{2φ}` with `e^{2φ} g` locally isometric to the round model,
+unique on a quotient of the cylinder, and on a quotient of the sphere the unique one minimizing
+`∫ e^{−φ} dμ_g`; this `φ` depends continuously on `g` in the `C^∞` topology and is `0` on
+`Met_CC(M)`, so multiplying by `e^{2φ}` gives a null-homotopy in `Met_CC(M)`.
 
 **Checks.**
 - *`T³`.* `Met_PSC(T³)` is empty (Schoen–Yau and Gromov–Lawson, PositiveScalarCurvature), consistent
   with "empty or contractible".
-- *Higher dimensions.* The analogue fails in higher dimensions: Hitchin's exotic spheres carry
-  metrics of positive scalar curvature in different path components of `Met_PSC`
-  (PositiveScalarCurvature §6.2), so the theorem is three-dimensional.
 
 *Needs:* §7.1; §§1.1, 2.1; PositiveScalarCurvature Layers 1–3; Poincare3D Layers 12–13.
 
@@ -959,10 +1078,12 @@ families of balls. Deduce:
   (smooth loops, homotopy equivalent to continuous loops), whence
   `nonempty_homotopyEquiv_diff_sphere_prod_circle`; the same for the nonorientable `S²`-bundle over
   `S¹`;
-- for `M = P₁ # P₂` with `P_i` irreducible, `Diff(M)` is homotopy equivalent to the stabilizer of a
-  splitting sphere;
-- `Diff(RP³ # RP³) ≃ O(1) × O(3)`, from the previous item and Layer 7 for `RP³` (Bamler–Kleiner
-  2019, Theorem 1.5 and the remark after it).
+- for `M = P₁ # P₂` with each `P_i` irreducible and not diffeomorphic to `S³`, `Diff(M)` is
+  homotopy equivalent to the stabilizer of a splitting sphere;
+- `Diff(RP³ # RP³) ≃ O(1) × O(3)` (`nonempty_homotopyEquiv_diff_of_isConnectedSumOf_lensSpace_two`,
+  for any `M` that `TauCeti.IsConnectedSumOf` exhibits as a connected sum of two copies of the lens
+  space `TauCeti.LensSpace 2 ℓ`, which is `RP³`), from the previous item and Layer 7 for `RP³`
+  (Bamler–Kleiner 2019, Theorem 1.5 and the remark after it).
 
 **Checks.**
 - *Not a Lie group.* `H₂ᵢ(ΩSO(3); ℤ) ≠ 0` for all `i`, so `Diff(S² × S¹)` is not homotopy equivalent
@@ -970,12 +1091,14 @@ families of balls. Deduce:
 - *`π₀`.* `π₀ Diff(S² × S¹) ≅ π₀ O(2) × π₀ O(3) × π₀ ΩSO(3) ≅ (ℤ/2)³`, the last factor generated by
   the Gluck twist (CerfTheory §6.2, Checks).
 
-*Needs:* Layers 3, 7; §§1.1–1.2; GeometricTopology §§1.4, 8.2.
+*Needs:* Layers 3, 7; §§1.1–1.2; GeometricTopology §§1.4, 8.2; Tau Ceti `TauCeti.IsConnectedSumOf`,
+`TauCeti.LensSpace`.
 
 ### 8.2 Nil manifolds
 
 Prove (Bamler–Kleiner, *Diffeomorphism groups of prime 3-manifolds*, J. reine angew. Math. (2024),
-arXiv:2108.03302, Theorem 1.1): for a closed connected three-manifold `M` with
+arXiv:2108.03302, Theorem 1.1, with the hypothesis of its abstract and of its Lemmas 2.4, 2.5, 2.7
+and 3.1 that `M` is not Haken): for a closed connected three-manifold `M` that is not Haken, with
 `TauCeti.HasGeometricStructure M .nil` and a Nil metric `g₀`, `Isom(M, g₀) → Diff(M)` is a homotopy
 equivalence. Route (Bamler–Kleiner 2023, §§2–3): the unit-volume Nil metrics on `M` are unique up
 to isometry and scaling (Lemma 2.4), the metric form of §2.4 holds (Lemma 2.5), large-diameter
@@ -984,7 +1107,15 @@ initial data (Lemma 2.9), a continuous projection of almost-flat metrics onto Ni
 Ricci flows of Nil metrics (Lemma 2.13), and
 extension over balls (Lemmas 3.1–3.2), following §7.3.
 
-*Needs:* Layer 6; Layers 2, 3; §7.3; GeometricTopology §8.6.
+**Checks.**
+- *A Haken Nil manifold.* The Heisenberg manifold `H(ℝ)/H(ℤ)`, `H` the upper unitriangular
+  `3 × 3` matrices, has Nil geometry and is a torus bundle over the circle with monodromy
+  `[[1, 1], [0, 1]]`, so it is Haken; its `π₀ Diff` is `Out(H(ℤ))` (GeometricTopologyPartII §8.3),
+  which maps onto `GL₂(ℤ)` and is infinite, while `Isom(M, g₀)`, a compact Lie group, has finitely
+  many components. The hypothesis "not Haken" is needed; such manifolds fall under Layer 4 (§8.3).
+
+*Needs:* Layer 6; Layers 2, 3; §7.3; GeometricTopology §8.6; GeometricTopologyPartII §8.3 (for the
+Checks).
 
 ### 8.3 Assembly
 
@@ -1041,9 +1172,12 @@ This roadmap owns:
 - fibre-preserving diffeomorphisms of Haken Seifert fibred manifolds, the space of Seifert
   fiberings, the least-area tori and annuli of Freedman–Hass–Scott in the forms McCullough and Soma
   use, least-area annuli of bounded deviation, and McCullough and Soma's theorem (Layer 5);
-- continuous families of singular Ricci flows (§6.2), and Bamler and Kleiner's rounding, partial
-  homotopies, deformation theorem, contractibility of `Met_PSC`, `Met_CC` and `Met_{−1}` and the
-  generalized Smale conjecture (Layer 7);
+- three-dimensional singular Ricci flows: Ricci flow spacetimes, Kleiner and Lott's existence
+  theorem, Bamler and Kleiner's uniqueness and stability, the classification of `κ`-solutions, the
+  structure and convergence theorems, the Ricci flow near hyperbolic and almost flat metrics, and
+  continuous families of singular Ricci flows (Layer 6);
+- Bamler and Kleiner's rounding, partial homotopies, deformation theorem, contractibility of
+  `Met_PSC`, `Met_CC` and `Met_{−1}` and the generalized Smale conjecture (Layer 7);
 - Hatcher's sphere-disjunction theorem, `Diff(S² × S¹)`, `Diff(RP³ # RP³)`, the Nil case and the
   assembly for prime manifolds (Layer 8).
 
@@ -1060,9 +1194,8 @@ It does not own:
   the Ehresmann–Thurston principle, and the lens space classification (GeometricTopologyPartII);
 - metric ANRs and CW type of mapping spaces (AlgebraicTopology §8.11a); the topology on metrics,
   `PositiveScalarMetrics`, Myers–Steenrod and Gromov–Lawson surgery (PositiveScalarCurvature);
-- Ricci flow on closed manifolds (RicciFlow), Ricci flow with surgery and the reconstruction
-  theorem (Poincare3D), and the analytic theory of singular Ricci flows listed in §6.1, which
-  belongs to a singular Ricci flow roadmap building on Poincare3D;
+- Ricci flow on closed manifolds and Hamilton's convergence theorem (RicciFlow); Ricci flow with
+  surgery, the pointed compactness of `κ`-solutions and the reconstruction theorem (Poincare3D);
 - Watanabe's theorem (GeometricTopology §3.4 states it; its proof is outside this roadmap) and
   the homotopy type of `Diff(Dⁿ, ∂)` for `n ≥ 4`; Morlet's theorem `Diff(Dⁿ, ∂) ≃ Ωⁿ⁺¹(PL_n/O_n)`
   and smoothing theory; pseudo-isotopy and the stable range; diffeomorphism groups of non-prime
@@ -1108,7 +1241,9 @@ Consumers of this roadmap:
 `TauCeti.degreeAtRegularValue`, `TauCeti.Orientable`,
 `TauCeti.IsPossiblyNonorientableHakenThreeManifold`,
 `TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold`, `TauCeti.IsSeifertFibered`,
-`TauCeti.ModelGeometry`, `TauCeti.HasGeometricStructure`, `TauCeti.GeometrizationConjecture`.
+`TauCeti.ModelGeometry`, `TauCeti.HasGeometricStructure`, `TauCeti.GeometrizationConjecture`,
+`TauCeti.IsConnectedSumOf`, `TauCeti.LensSpace` (the quotient of the unit sphere of `ℂᵏ⁺¹` by
+the lens group, a smooth manifold modelled on `EuclideanSpace ℝ (Fin (2k + 1))`).
 
 ### From TauCetiRoadmap.GeometricTopology
 
@@ -1146,21 +1281,18 @@ metric and smooth isometries), Layer 3 (Gromov–Lawson surgery and connected su
 
 ### From TauCetiRoadmap.Poincare3D
 
-Layers 2–7 (complete pointed limits, noncollapse, `κ`-solutions, canonical neighbourhoods, Ricci
-flow with surgery), as the base of the singular Ricci flow supplier; Layers 12–13 (reconstruction:
-a closed orientable three-manifold with a metric of positive scalar curvature is a connected sum of
-spherical space forms and copies of `S² × S¹`).
+Layers 2–7 (complete pointed limits, noncollapse, ancient `κ`-solutions and §4.2's pointed
+compactness of them, canonical neighbourhoods, Ricci flow with surgery), on which §6.1 builds
+singular Ricci flows; Layers 12–13 (reconstruction: a closed orientable three-manifold with a
+metric of positive scalar curvature is a connected sum of spherical space forms and copies of
+`S² × S¹`).
 
-### From singular Ricci flows
+### From TauCetiRoadmap.RicciFlow
 
-A singular Ricci flow roadmap, building on Poincare3D Layers 2–7, supplies exactly:
-Bamler–Kleiner 2019, Definitions 3.1, 3.9, 3.12–3.15, 3.18, 3.22 and Theorems 3.2, 3.3, 3.16,
-3.17, 3.28, 3.30, 3.31; Bamler–Kleiner 2022 (Acta), Theorem 1.3, Corollary 1.4, Theorems 1.5 and
-1.7, Corollary 1.6; Kleiner–Lott 2017 (existence and the structure of singular Ricci flows);
-Bamler–Kleiner 2017, Theorems 2.14–2.16 and the inputs of Lemma 6.1 on long-time behaviour of
-hyperbolic initial data; Bamler–Kleiner 2023, Theorem 2.6 (structure) and Theorem 2.8 (Guzhvina's
-almost-flat stability). No such roadmap exists yet;
-these statements are the boundary.
+Layer 3 (maximal Ricci flows on closed manifolds, Shi's derivative estimates, continuation) and
+§7.1 (Böhm–Wilking and Hamilton: the flow of a metric with 2-positive curvature operator, in
+dimension three one of positive Ricci curvature, converges modulo rescaling to constant positive
+curvature), as inputs of §6.1.
 
 ### From TauCetiRoadmap.RiemannianGeometry, DifferentialGeometry, DeRhamCohomologyAndDuality
 
@@ -1207,12 +1339,12 @@ DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversalit
 - R. H. Bamler and B. Kleiner, *Ricci flow and diffeomorphism groups of 3-manifolds*, J. Amer. Math.
   Soc. 36 (2023), 563–589; [arXiv:1712.06197](https://arxiv.org/abs/1712.06197) (cited as
   Bamler–Kleiner 2017, arXiv v1 numbering: Conjecture 1.1, Theorem 1.2, Lemmas 2.1–2.2, Definition
-  2.3, Theorems 2.14–2.16, Lemmas 3.1–3.2, Proposition 4.1, Lemma 4.3, Lemma 6.1).
+  2.3, Theorems 2.15–2.16, Lemmas 3.1–3.2, Proposition 4.1, Lemma 4.3, §6 with Lemma 6.1).
 - R. H. Bamler and B. Kleiner, *Ricci flow and contractibility of spaces of metrics*,
   [arXiv:1909.08710](https://arxiv.org/abs/1909.08710) (2019) (cited as Bamler–Kleiner 2019, arXiv
-  v1 numbering: Theorems 1.1–1.6, Definitions 3.15, 4.4, 4.16, 4.19, 4.30, 7.4, Theorems 3.2, 3.3,
-  3.16, 3.17, 3.28, 3.30, 3.31, 4.1–4.3, 5.12, 8.1, 9.1, Propositions 6.15, 6.18, 7.5, 7.9, Lemmas
-  4.20, 4.33–4.35, 6.16, 6.20, 8.5, Corollary 4.24).
+  v1 numbering: Theorems 1.1–1.6, Definitions 3.1, 3.9, 3.12–3.15, 3.18, 4.4, 4.16, 4.19, 4.30,
+  7.4, Theorems 3.2, 3.3, 3.16, 3.17, 3.28, 3.30, 3.31, 4.1–4.3, 5.12, 8.1, 9.1, Propositions 6.15,
+  6.18, 7.5, 7.9, Lemmas 4.20, 4.33–4.35, 6.16, 6.20, 8.5, 9.2, Corollary 4.24).
 - R. H. Bamler and B. Kleiner, *Diffeomorphism groups of prime 3-manifolds*, J. reine angew. Math.
   (published online 2023), doi:10.1515/crelle-2023-0069; [arXiv:2108.03302](https://arxiv.org/abs/2108.03302)
   (cited as Bamler–Kleiner 2023, arXiv numbering: Theorem 1.1, Lemmas 2.4, 2.5, 2.7, 2.9, 2.13,
@@ -1221,7 +1353,7 @@ DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversalit
   Math. 228 (2022), 1–215; [arXiv:1709.04122](https://arxiv.org/abs/1709.04122) (Theorem 1.3,
   Corollaries 1.4 and 1.6, Theorems 1.5 and 1.7).
 - B. Kleiner and J. Lott, *Singular Ricci flows I*, Acta Math. 219 (2017), 65–134;
-  [arXiv:1408.2271](https://arxiv.org/abs/1408.2271).
+  [arXiv:1408.2271](https://arxiv.org/abs/1408.2271) (Theorems 1.1 and 1.3).
 - J. Cerf, *Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)*, Lecture Notes in
   Math. 53, Springer (1968).
 - S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626.
