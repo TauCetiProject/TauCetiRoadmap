@@ -482,9 +482,9 @@ Kato §1.4 and the bound, 1.3.
         self.assertEqual([f.text for f in cs.findings(root, {"TauCetiRoadmap/Alpha"}, 8000)], [])
 
     def test_hyphenated_ids(self) -> None:
-        # after a sign, a hyphenated id the cited roadmap defines is read whole, its hyphen also written as a minus
-        # (`§C−1.2`), in a list and a range; a plain hyphen between two ids it defines is a range (`§A-3`), and a
-        # dash in an id it does not define is read as before (`§B-2` is §B to §2, `§B−2` is §B)
+        # after a sign, a hyphenated id is read whole, its hyphen also written as a minus (`§C−1.2`), in a list and
+        # a range; a plain hyphen between two ids the cited roadmap defines is a range (`§A-3`); a hyphenated id it
+        # does not define stays whole, and unresolved (`§B-2`, `§B−2`)
         alpha = """# Roadmap: alpha
 
 ### 1.1 One
@@ -525,8 +525,25 @@ Kato §1.4 and the bound, 1.3.
             (5, "Beta §C-1.2", "section line 7"),
             (9, "Beta §A", "section line 17"), (9, "Beta §3", "section line 19"),
             (9, "Beta §A-3", "section line 21"),
-            (9, "Beta §B", None), (9, "Beta §2", None), (9, "Beta §B", None),
+            (9, "Beta §B-2", None), (9, "Beta §B-2", None),
         ])
+
+    def test_hyphenated_id_removed(self) -> None:
+        # Beta renumbers §C-1.1 and keeps §C: a citation of §C-1.1, with a minus or a hyphen, stays a citation of that
+        # id, unresolved, and is new against the commit before
+        alpha = "# Roadmap: alpha\n\n### 1.1 One\n\n*Needs:* Beta §C−1.1.\n\n### 1.2 Two\n\n*Needs:* Beta §C-1.1.\n"
+        beta = "# Roadmap: beta\n\n### C Background\n\n*Needs:* none.\n\n### C-1.1 Actual supplier\n\n*Needs:* none.\n"
+        root = self.tree("hyphen-removed", {"Alpha": alpha, "Beta": beta})
+        self.assertEqual(self.needs_read(root, "Alpha"), [(5, "Beta §C-1.1", "section line 7"),
+                                                          (9, "Beta §C-1.1", "section line 7")])
+        run, env = self.command(root)
+        self.commit(root, env)
+        self.write(root, "Beta", beta.replace("C-1.1", "C-1.2"))
+        self.assertEqual(self.needs_read(root, "Alpha"), [(5, "Beta §C-1.1", None), (9, "Beta §C-1.1", None)])
+        code, output = run("--base", "HEAD")
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Alpha/README.md:5: Beta §C-1.1: ", output)
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Alpha/README.md:9: Beta §C-1.1: ", output)
 
 
     def test_range_heading(self) -> None:

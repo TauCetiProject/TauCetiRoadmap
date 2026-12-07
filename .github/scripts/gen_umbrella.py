@@ -206,8 +206,8 @@ UNRESOLVED_SHOWN = 20
 #   marked    `**Name** §1.1`, `` `Name` §1.1 ``
 #   reverse   `§3.4 of Name`, `Layer 9 of Name`
 # A section id with a hyphen, or a minus in its place (`§C-1.1`, `C−1.1–C−1.3`), is read whole
-# where the cited README defines it (`read_citations`). Every id it returns is looked up in the
-# cited README; one that README does not define is reported and needs nothing.
+# after a sign (`read_citations`). Every id it returns is looked up in the cited README; one that
+# README does not define is reported and needs nothing.
 
 # An id may go on with `:word` parts, a word of lower-case letters and hyphens, each followed by
 # further `.n` parts: `AI.0:integral.1`, `Layer AI.0:integral`, `E5:cotangent-export.2`.
@@ -328,8 +328,8 @@ def _continue(text: str, pos: int, first: str, kind: str, signed: bool, before_o
     or picks parts of it (`Name A7.RegularL2 (§7.3)`), and its ids are not read. An id followed by
     `of Name`, `before_of` (`of_name`), is left to that form (`Name §2.1 or §3.4 of Other` is Other's
     §3.4). A section id at an offset where `hyphenated` finds a hyphenated id is that id."""
-    def widened(t, k):
-        h = hyphenated(t.start()) if hyphenated and k == "section" and t else None
+    def widened(t, k, signed):
+        h = hyphenated(t.start(), signed) if hyphenated and k == "section" and t else None
         return (h[0], t.start(), h[1]) if h else (t.group(0), t.start(), t.end()) if t else None
 
     out, prev = [], first
@@ -346,7 +346,8 @@ def _continue(text: str, pos: int, first: str, kind: str, signed: bool, before_o
             # a spaced dash before a lettered id is a dash of the sentence (`Layer 9 – A priori bounds`)
             lettered = LETTERED_ID_RE.match(text, q) if kind == "layer" and not s and r.group(0).strip() == \
                 r.group(0) else None
-            t = widened(lettered or (SIGNED_TOK_RE if s else TOK_RE).match(text, s.end() if s else q), kind)
+            t = widened(lettered or (SIGNED_TOK_RE if s else TOK_RE).match(text, s.end() if s else q), kind,
+                        signed or bool(s))
             if t and (lettered or _accept(t[0], prev, kind, signed or bool(s))) \
                     and not OWN_AFTER.match(text, t[2]) and not (before_of and before_of.match(text, t[2])):
                 out.append((kind, t[0].rstrip("."), t[1], prev, "range"))
@@ -379,7 +380,7 @@ def _continue(text: str, pos: int, first: str, kind: str, signed: bool, before_o
                 lettered = None if lettered and sep.group(0).strip() == "," and \
                     LETTERED_IN_PROSE.match(text, lettered.end()) else lettered
                 t = lettered or HYPH_OR_TOK_RE.match(text, q)
-            t = widened(t, new_kind)
+            t = widened(t, new_kind, new_signed)
             if not t or OWN_AFTER.match(text, t[2]) or before_of and before_of.match(text, t[2]):
                 continue
             tok = t[0].rstrip(".")
@@ -470,22 +471,24 @@ def read_citations(text: str, names: set[str], citer: str, known=None) -> list[C
     """Every id the README `text` of `citer` cites among the roadmaps `names`, one Cite per
     occurrence. Only names that occur in the text can match, so the patterns are built from
     those, and only lines holding one of them are scanned. `known(name, id)`, when given, says
-    whether the roadmap `name` defines the section `id`: a section id written with a hyphen, or
-    with a minus or Unicode hyphen in its place (`§C-1.1`, `§C−1.1`), is read whole when the cited
-    roadmap defines it, unless it defines both sides of a plain hyphen as well (`§A-3`, a range
-    when `A` and `3` are sections); otherwise the sign reads up to the dash, as before."""
+    whether the roadmap `name` defines the section `id`, and turns on the reading of hyphenated ids:
+    after a sign, a section id written with a hyphen, or with a minus or Unicode hyphen in its place
+    (`§C-1.1`, `§C−1.1`), is read whole, defined or not, unless a plain hyphen stands between two
+    ids the cited roadmap defines (`§A-3`, a range when `A` and `3` are sections); without a sign
+    (the bare form) it is read whole only where the cited roadmap defines it."""
     present = present_names(text, names, citer)
     if not present:
         return []
 
     def hyphenated(name: str):
-        def at(pos: int):
+        def at(pos: int, signed: bool = True):
             m = DASHED_RE.match(text, pos) if known else None
             if not m:
                 return None
             ident = m.group(0).translate(AS_HYPHEN)
             head, _, tail = ident.partition("-")
-            if not known(name, ident) or m.group(0)[len(head)] == "-" and known(name, head) and known(name, tail):
+            if m.group(0)[len(head)] == "-" and known(name, head) and known(name, tail) \
+                    or not signed and not known(name, ident):
                 return None
             return ident, m.end()
         return at
@@ -573,7 +576,7 @@ def read_citations(text: str, names: set[str], citer: str, known=None) -> list[C
                     npos = -npos
                 if form == "bare":
                     tok, end = m.group("tok").rstrip("."), m.end("tok")
-                    h = hyphenated(name)(off + m.start("tok"))
+                    h = hyphenated(name)(off + m.start("tok"), False)
                     if h:
                         tok, end = h[0], h[1] - off
                     if not _bare_ok(tok) or OWN_AFTER.match(line, end):

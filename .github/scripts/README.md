@@ -254,11 +254,14 @@ roadmaps' READMEs:
   `Name Layers 3 and 5`, `Name A5.3`; a name may also be written
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,
   `L-functions Layer 3` for `LFunctions Layer 3`, case, spaces and hyphens
-  ignored). A section id with a hyphen (`Name §C-1.1`, `Name §§C-1.1–C-1.3`),
-  which may be written as a minus (`Name §C−1.1`), is read whole where the
-  cited roadmap defines it, unless a plain hyphen stands between two of its
-  ids (`Name §A-3` with sections `A` and `3`), which is a range; a dashed id it
-  does not define is read up to the dash. A parenthesis that holds only ids is read as the list it holds
+  ignored). After a sign, a section id with a hyphen (`Name §C-1.1`,
+  `Name §§C-1.1–C-1.3`), which may be written as a minus or a Unicode hyphen
+  (`Name §C−1.1`), is read whole, whether or not the cited roadmap defines it:
+  one it does not define is unresolved, never read as the shorter id before
+  the dash. A minus or Unicode hyphen never joins a range; a plain hyphen does
+  only between two ids the cited roadmap defines (`Name §A-3` with sections `A`
+  and `3`). Without a sign (`Name C-1.1`) a hyphenated id is read whole only
+  where the cited roadmap defines it. A parenthesis that holds only ids is read as the list it holds
   (`(Layers 3 or 5)`), one whose first id has no sign only when its ids are
   joined by `,`, `;`, `and`, `&` or a dash (`(1-T)`, `(2-D)`, `(1 or 8)` and
   `(§9.1, GRH)` stay asides); one after another roadmap's id locates or details it
