@@ -245,8 +245,9 @@ for the vector of group labels `p ↦ g p` gives `D_a = (N⁽³⁾ − Σ nᵢ�
   `(2, 2, 3)` with `(1, 1, 1, 1, 2, 2, 3)`: `269/35`; and sixty random layouts with `N ≤ 7`.
 - Degenerate cases: all values equal, `Var = 0` (sizes `(2, 2, 1)`); one group, `J = 0`; `N = 2`
   with `v = (5, 5)`: `J = 1/2` and variance `0`, the formula's first quotient being `0/0 = 0`.
-- The formula equals the three-term form `A/72 + B/(36N(N − 1)(N − 2)) + C/(8N(N − 1))` in which
-  it is often quoted, on every layout above.
+- The formula equals the three-term form `A/72 + B/(36 N⁽³⁾) + C/(8 N⁽²⁾)` in which it is often
+  quoted, with `A = N⁽²⁾(2N + 5) − Σ nᵢ⁽²⁾(2nᵢ + 5) − Σ t⁽²⁾(2t + 5)`, `B = (Σ nᵢ⁽³⁾)(Σ t⁽³⁾)` and
+  `C = (Σ nᵢ⁽²⁾)(Σ t⁽²⁾)`, on every layout above and on 3000 random layouts with `N ≤ 30`.
 
 ### 3.2 The moments under an exchangeable law
 
@@ -404,16 +405,22 @@ and if `(E J − (N² − Σ nᵢ²)/4)/N^{3/2} → ∞`, then for every real `c
 exceeds `(N² − Σ nᵢ²)/4 + c √(jonckheereNullVariance)` tends to `1`.
 
 Lean: `jonckheere_consistency`. Source: Terpstra, §5, Theorem IV, pp. 331–332, proves
-consistency under his condition (b), the same rate; the variance bound here is coarser than his
-(5.4) and has a shorter proof. (Proved here.) The mean: the pair `(Xₚ, X_q)` has the law
-`Q p ⊗ Q q`. The variance: `J` is a sum of `M ≤ N²/2` pair scores with values in `[0, 1]`; by
-Mathlib `variance_sum` its variance is the sum of their covariances; two scores whose pairs are
-disjoint are independent, and every covariance is at most `1/4` (Cauchy–Schwarz, each variance
-being at most `1/4`). A fixed pair shares an index with at most `2N − 3` pairs, itself included,
-so `Var J ≤ M(2N − 3)/4 ≤ N³/4`. The power: the hypothesis forces `N ≥ 1` eventually, and then
-`v ≤ 5N³/72`. Write `D = E J − (N² − Σ nᵢ²)/4`. Eventually `D > |c|√v`, and the event
-`J ≤ (N² − Σ nᵢ²)/4 + c√v` is contained in `|J − E J| ≥ D − |c|√v`, of probability at most
-`(N³/4)/(D − |c|√v)²` by Chebyshev's inequality (Mathlib `meas_ge_le_variance_div_sq`), which
+consistency under his condition (b), the same rate. The variance bound here holds without
+continuity and has a shorter proof; it is not comparable with his (5.4), which bounds the variance
+by `¼ Σ_{i<j} nᵢ nⱼ (nᵢ + nⱼ − 1) + 2 Σ_{i<j<k} nᵢ nⱼ n_k`. Expanding, (5.4) minus `N³/4` equals
+`(2N³ + 10 Σ nᵢ³ + 3 Σ nᵢ² − 18 N Σ nᵢ² − 3N²)/24`, so `N³/4` is the smaller bound exactly when
+this numerator is positive: for `N ≥ 10` groups of size one, for ten or more groups of equal size,
+and for nine equal groups of size at least `3`. (5.4) is the smaller one for `1 ≤ N ≤ 9` groups of
+size one, for at most eight nonempty groups of equal size (two groups of size `m`: `m²(2m − 1)/4`
+against `2m³`) and for nine equal groups of size `1` or `2`. (Proved here.) The mean: the pair
+`(Xₚ, X_q)` has the law `Q p ⊗ Q q`. The variance: `J` is a sum of `M ≤ N²/2` pair scores with
+values in `[0, 1]`; by Mathlib `variance_sum` its variance is the sum of their covariances; two
+scores whose pairs are disjoint are independent, and every covariance is at most `1/4`
+(Cauchy–Schwarz, each variance being at most `1/4`). A fixed pair shares an index with at most
+`2N − 3` pairs, itself included, so `Var J ≤ M(2N − 3)/4 ≤ N³/4`. The power: the hypothesis forces
+`N ≥ 1` eventually, and then `v ≤ 5N³/72`. Write `D = E J − (N² − Σ nᵢ²)/4`. Eventually `D > |c|√v`,
+and the event `J ≤ (N² − Σ nᵢ²)/4 + c√v` is contained in `|J − E J| ≥ D − |c|√v`, of probability at
+most `(N³/4)/(D − |c|√v)²` by Chebyshev's inequality (Mathlib `meas_ge_le_variance_div_sq`), which
 tends to `0` because `(D − |c|√v)/N^{3/2} ≥ D/N^{3/2} − |c|√(5/72) → ∞`.
 
 *Needs:* 2.2 (the null quantities); Mathlib `variance_sum`, `meas_ge_le_variance_div_sq`,
@@ -423,6 +430,12 @@ tends to `0` because `(D − |c|√v)/N^{3/2} ≥ D/N^{3/2} − |c|√(5/72) →
 
 - Exact summation for independent non-identical laws on `{0, 1, 2}` and five layouts with
   `N ≤ 5`: the mean formula, `Var J ≤ M(2N − 3)/4` and `Var J ≤ N³/4`.
+- Comparison with (5.4), exactly in rational arithmetic on 313930 size vectors (every multiset of at
+  most twelve sizes in `{0, …, 8}` and random ones with up to thirty groups): the expansion holds on
+  each. Groups of size one: `177` against `729/4` at `N = 9`, `1005/4` against `250` at `N = 10`,
+  `913/2` against `432` at `N = 12`; equal groups: `N³/4` is the smaller for nine groups of size
+  `3` to `59` and for ten to thirteen groups of size `1` to `59`, and never for at most eight equal
+  groups.
 - Normal shifts: if group `i` has law `N(θᵢ, 1)` with `θ` increasing, `E J − E₀ J` is
   `Σ_{i<j} nᵢ nⱼ (Φ((θⱼ − θᵢ)/√2) − 1/2)`; with fixed `k`, fixed `θ` and sizes proportional to
   `N` it is of order `N²`, and the test is consistent.
