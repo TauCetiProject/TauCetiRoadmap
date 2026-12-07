@@ -174,8 +174,8 @@ block of black letters right of the red letter `r` (and of the letters left of a
 **Checks.**
 
 - `sl₂`, `λ = (ω, ω)`: the words of weight `0` are `(1, i, 2)` and `(1, 2, i)` (red labels in
-  boldface omitted), with `p(1, i, 2) = Fv ⊗ v` and `p(1, 2, i) = F(v ⊗ v) = Fv ⊗ K⁻¹v + v ⊗ Fv
-  = q Fv ⊗ v + v ⊗ Fv` (`K` acts on `v` by `v^{1} = q⁻¹`, so `K⁻¹v = q v`); and `s(1, i, 2) = Fv ⊗ v`,
+  boldface omitted), with `p(1, i, 2) = Fv ⊗ v` and `p(1, 2, i) = F(v ⊗ v) = Fv ⊗ K⁻¹v + v ⊗ Fv`,
+  which is `q Fv ⊗ v + v ⊗ Fv` (`K` acts on `v` by `v¹ = q⁻¹`, so `K⁻¹v = q v`); and `s(1, i, 2) = Fv ⊗ v`,
   `s(1, 2, i) = v ⊗ Fv`.
 - `sl₂`, `λ = (2ω)`, black content `2α`: the only non-violating word without divided powers is
   `(1, i, i)`, with `p(1, i, i) = s(1, i, i) = F²v = [2]F^(2)v`, and `[2] = q + q⁻¹` is not a unit of
@@ -952,7 +952,7 @@ on them is welcome, and a roadmap specifying one of them cites this one for the 
 ### From TauCetiRoadmap.KLRAlgebras
 
 `SymmetrizedCartanMatrix`, `KLRParameters`, `KLRParameters.Q`, `KLRParameters.IsHomogeneous`,
-`braidDefect`, `evalComm`, `height`, `CyclotomicKLRAlgebra`, imported from its `Suggested.lean`.
+`braidDefect`, `evalComm`, `height`, `CyclotomicKLRAlgebra`, of which `Suggested.lean` keeps local copies.
 §1.1 (the relations and the universal parameter ring `k_C`), §1.2 (the grading and the anti-involution
 `ω`), §1.3 (rescaling and the sign comparison with Khovanov–Lauda), Layer 2 (the polynomial
 representation and its faithfulness), Layer 3 (induction and restriction), §4.2 (simple modules and

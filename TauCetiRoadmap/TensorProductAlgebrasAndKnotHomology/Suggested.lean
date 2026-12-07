@@ -6,14 +6,13 @@ Authors: The Tau Ceti contributors
 import Mathlib
 import TauCeti.GroupTheory.Perm.Coxeter
 import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Basic
-import TauCetiRoadmap.KLRAlgebras.Suggested
 
 /-!
 # Tensor product algebras and knot homology: target signatures
 
 This file is not the roadmap: the roadmap is `README.md`, which is definitive. This file is read
 as suggested forms, never as an exhaustive checklist. It states some of the roadmap's targets
-against the pinned Mathlib and Tau Ceti and the suggested KLRAlgebras signatures, each with
+against the pinned Mathlib and Tau Ceti and local copies of KLRAlgebras' definitions, each with
 `sorry`, on carriers the README builds. One thing is proved: the transposition of two adjacent
 letters of a Stendhal word that are not both red is again a Stendhal word (`StendhalSeq.swap`, via
 `swap_adj_of_lt`), so that the relation `σ_p e(w) = e(s_p w) σ_p` can be stated.
@@ -44,8 +43,54 @@ noncomputable section
 namespace TauCetiRoadmap.TensorProductAlgebrasAndKnotHomology
 
 open MvPolynomial
-open TauCetiRoadmap.KLRAlgebras (SymmetrizedCartanMatrix KLRParameters height evalComm braidDefect
-  CyclotomicKLRAlgebra)
+
+/-! ## Local copy: KLRAlgebras, Conventions and §1.1 -/
+
+/-- Local copy of KLRAlgebras, Conventions: a generalized Cartan matrix with a symmetrizer. -/
+structure SymmetrizedCartanMatrix (ι : Type*) where
+  cartan : Matrix ι ι ℤ
+  symmetrizer : ι → ℕ
+  cartan_self (i : ι) : cartan i i = 2
+  cartan_nonpos {i j : ι} : i ≠ j → cartan i j ≤ 0
+  symmetrizer_pos (i : ι) : 0 < symmetrizer i
+  symmetrizer_mul_cartan (i j : ι) :
+    (symmetrizer i : ℤ) * cartan i j = symmetrizer j * cartan j i
+
+section KLR
+
+variable {ι : Type*} [DecidableEq ι]
+/-- Local copy of KLRAlgebras §1.1: units `tᵢⱼ` (`tᵢⱼ = tⱼᵢ` if `aᵢⱼ = 0`), scalars `sᵢⱼ^(pq)`. -/
+structure KLRParameters (D : SymmetrizedCartanMatrix ι) (k : Type*) [CommRing k] where
+  t : ι → ι → kˣ
+  s : ι → ι → ℕ → ℕ → k
+  t_symm_of_cartan_eq_zero {i j : ι} : D.cartan i j = 0 → t i j = t j i
+  s_symm (i j : ι) (p q : ℕ) : s i j p q = s j i q p
+
+variable {D : SymmetrizedCartanMatrix ι} {k : Type*} [CommRing k]
+/-- Local copy of KLRAlgebras §1.1: `sᵢⱼ^(pq) = 0` unless `p dᵢ + q dⱼ = −dᵢ aᵢⱼ`, where it enters `Q`. -/
+def KLRParameters.IsHomogeneous (P : KLRParameters D k) : Prop :=
+  ∀ i j (p q : ℕ), i ≠ j → (p : ℤ) < -D.cartan i j → (q : ℤ) < -D.cartan j i → P.s i j p q ≠ 0 →
+    (p * D.symmetrizer i + q * D.symmetrizer j : ℤ) = -(D.symmetrizer i * D.cartan i j)
+
+/-- Local copy of KLRAlgebras §1.1: `Qᵢⱼ(u, v)`, with `u = X 0` and `v = X 1`. -/
+def KLRParameters.Q (P : KLRParameters D k) (i j : ι) : MvPolynomial (Fin 2) k :=
+  if i = j then 0
+  else if D.cartan i j = 0 then C (P.t i j : k)
+  else C (P.t i j : k) * X 0 ^ (-D.cartan i j).toNat +
+    (∑ p ∈ Finset.range (-D.cartan i j).toNat, ∑ q ∈ Finset.range (-D.cartan j i).toNat,
+      C (P.s i j p q) * X 0 ^ p * X 1 ^ q) +
+    C (P.t j i : k) * X 1 ^ (-D.cartan j i).toNat
+/-- Local copy of KLRAlgebras §1.1: `(Q(x₂, x₁) − Q(x₀, x₁))/(x₂ − x₀)`, without division. -/
+def braidDefect (Q : MvPolynomial (Fin 2) k) : MvPolynomial (Fin 3) k :=
+  ∑ m ∈ Q.support, C (Q.coeff m) *
+    (∑ a ∈ Finset.range (m 0), X 2 ^ a * X 0 ^ (m 0 - 1 - a)) * X 1 ^ (m 1)
+/-- Local copy of KLRAlgebras §1.1: evaluation, monomials read left to right (commuting arguments). -/
+def evalComm {n : ℕ} {A : Type*} [Semiring A] [Algebra k A] (P : MvPolynomial (Fin n) k)
+    (a : Fin n → A) : A :=
+  ∑ m ∈ P.support, algebraMap k A (P.coeff m) * ((List.finRange n).map fun x => a x ^ m x).prod
+/-- Local copy of KLRAlgebras, Conventions: the height of `ν ∈ Q⁺`. -/
+def height (ν : ι →₀ ℕ) : ℕ := ν.sum fun _ m => m
+end KLR
 
 /-! ## Layer 1: Stendhal words and the presentation -/
 
@@ -316,6 +361,16 @@ Checks). A sanity check on the presentation, not a target in its own right. -/
 theorem subsingleton_of_isEmpty (lam₀ : Fin 0 → ι → ℕ) (hν : ν ≠ 0) :
     Subsingleton (TensorProductAlgebra P lam₀ ν) :=
   sorry
+
+/-- Local copy of KLRAlgebras §6.2 on `T̃^∅(ν)`, which is `R(ν)` (with no red letter, `StendhalRel`
+is KLRAlgebras' `Rel`): the cyclotomic relation `y₁^(Λ(i₁)) e(𝐢) = 0`. -/
+inductive CycRel (Λ : ι → ℕ) :
+    TildeTensorProductAlgebra P ![] ν → TildeTensorProductAlgebra P ![] ν → Prop
+  | cyc (h : 0 < height ν + 0) (w : StendhalSeq ν 0) (i : ι) (hi : w.letter ⟨0, h⟩ = .inl i) :
+      CycRel Λ (tgen P ![] ν (.dot ⟨0, h⟩) ^ Λ i * tgen P ![] ν (.idem w)) 0
+
+/-- Local copy of KLRAlgebras §6.2: the cyclotomic quotient `R^Λ(ν)`. -/
+abbrev CyclotomicKLRAlgebra (Λ : ι → ℕ) : Type _ := RingQuot (CycRel P ν Λ)
 
 /-- The cyclotomic case (Webster, *Knot invariants and higher representation theory*, Thm. 4.18;
 README §1.4): with one red strand labelled `Λ`, `T^{(Λ)}(ν) ≅ R^Λ(ν)`, over every commutative ring
