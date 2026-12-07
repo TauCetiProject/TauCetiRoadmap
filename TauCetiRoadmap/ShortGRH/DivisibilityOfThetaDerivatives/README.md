@@ -769,11 +769,12 @@ is the product over `τ` of the determinants of the first `|n|` columns of `y_τ
 `|n| < |n′|`, and `1` if `|n| = |n′|`.
 (b) For every `F` and all `i′`, `i` there are integral matrices `y_τ` with `v(J_κ(F)_{i′,i}) ≥ v(jet_{P_y}(F))`.
 
-*Needs:* 3.1; IntegralWeylModulesOfGeneralLinearGroups §0.1 (the standard bideterminant basis over an integral
-domain, here over the residue field of `𝒪`); IntegralRepresentationsOfGeneralLinearGroups §§1.1, 1.2, 1.3 (the Schur matrix `S_κ(z)` of a family of matrices
-`z_τ` in the bases of standard fillings of the dual Weyl modules of `∏_τ GL`: the expansion
-`Σ_i S_κ(z)_{i′,i}·b_i(y)·Det_κ(y) = b′_{i′}(zy)` of a standard product of minors of `zy`, and the linear independence
-over a field of the standard products of minors times `Det_κ`).
+*Needs:* 3.1; IntegralRepresentationsOfGeneralLinearGroups §§1.1, 1.2, 1.3 (the Schur matrix `S_κ(z)` of a family of
+matrices `z_τ` in the bases of standard fillings of the dual Weyl modules of `∏_τ GL`: the expansion
+`Σ_i S_κ(z)_{i′,i}·b_i(y)·Det_κ(y) = b′_{i′}(zy)` of a standard product of minors of `zy`; and, by its §1.2 (d), (f),
+the products of minors of the chosen standard fillings, or of the semistandard ones (the standard bideterminants), times
+powers of the determinants are a basis of the semi-invariants of their weight over every commutative ring, here over the
+residue field of `𝒪`).
 
 [ShortProof], `New/Derivatives/Divisibility/Count` (`New.exists_norm_le_norm_sum_mul_eval`, `New.minorProd_eq_sum`,
 `New.exists_norm_schurJet_le_norm_jet_minorProd`)
@@ -1734,7 +1735,9 @@ TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1 (Legendre's bound
 
 - the parameters, the field `E` with its places, the admissible data and their sizes, the constant `C_P`, and the local
   prime sums `s_p` with their total `S_p`: OneSidedPrimeSumBoundsAndAdmissibleData §§2.1–2.3, 3.1–3.3, 4.1;
-- the standard bideterminant basis of dual Weyl modules: IntegralWeylModulesOfGeneralLinearGroups §0.1;
+- the Schur matrices of families of matrices, and the bases of products of minors of dual Weyl modules over every
+  commutative ring, among them the standard bideterminants: IntegralRepresentationsOfGeneralLinearGroups
+  §§1.1 (f), 1.2 (d), (f), 1.3 (a);
 - Legendre's bound for the valuation of a factorial, and the integrality of the exponential of a series whose
   coefficients have valuation at least `1/(p − 1)`: TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1;
 - the Chowla–Selberg formula, as a class mean and with a unit: ThetaFunctionsAndUnitsOfCMLattices §§5.4, 5.5 (its
@@ -1765,11 +1768,13 @@ and its total `S_p`).
 
 ### From other roadmaps
 
-IntegralWeylModulesOfGeneralLinearGroups §0.1 (the standard bideterminants are a basis of the dual Weyl module over an
-integral domain; used in 3.4 over the residue field of `𝒪`); TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1
-(`v_p(κ!) ≥ |κ|/(p − 1) − #ι·(⌊log_p max(|κ|, 1)⌋ + 1)`; used in 3.3; and (c) at radius `0` in its form up to `κ`:
-the coefficients of `exp(B)` up to `κ` are integral when `B(0) = 0` and those of `B` up to `κ` have valuation at least
-`1/(p − 1)`; used in 2.4).
+IntegralRepresentationsOfGeneralLinearGroups §1.1 (f), §1.3 (a) (the Schur matrix `S_κ(z)` and the expansion
+`b′_{i′}(zy) = Σ_i S_κ(z)_{i′,i}·b_i(y)·Det_κ(y)`; used in 3.4); its §1.2 (d), (f) (the products of minors of the chosen
+standard fillings, or of the semistandard ones (the standard bideterminants), times powers of the determinants are a
+basis of the semi-invariants of their weight over every commutative ring; used in 3.4 over the residue field of `𝒪`);
+TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1 (`v_p(κ!) ≥ |κ|/(p − 1) − #ι·(⌊log_p max(|κ|, 1)⌋ + 1)`; used in 3.3;
+and (c) at radius `0` in its form up to `κ`: the coefficients of `exp(B)` up to `κ` are integral when `B(0) = 0` and
+those of `B` up to `κ` have valuation at least `1/(p − 1)`; used in 2.4).
 
 ## References
 
