@@ -910,10 +910,11 @@ class Readme:
             return no, lines[no - 1], title, how
         if layer:
             return None
-        # a paragraph labelled by the id (`2.2.3. Prove ...`): the title is its first clause
+        # a paragraph labelled by the id (`2.2.3. Prove ...`): the title is its first clause. The id
+        # has a digit: a letter before a full stop opens a reference as well (`- J. Milnor, ...`)
         idx = self.index()
         para = None
-        if ident in idx["para"]:
+        if has_digit(ident) and ident in idx["para"]:
             para = re.compile(r"\s*(?:[-*+]\s+)?§?" + re.escape(ident) + r"[.:]\s+(\S.*)")
         found = self._first(("para",), ident, para.match) if para else None
         if found:

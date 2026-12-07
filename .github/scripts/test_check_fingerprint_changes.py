@@ -343,6 +343,10 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         self.record("\n\n".join(self.chosen(e, "editorial") for e in entries.values()) + "\n")
         code, output = self.run_check()
         self.assertEqual(code, 0, output)
+        # an unbolded letter before a full stop opens a reference, not an item
+        rd = cf.gg.gu.Readme("# Roadmap: alpha\n\n### 1.1 Sources\n\n- J. Milnor, *Morse theory*.\n- 1.1.2. Prove it.\n")
+        self.assertIsNone(rd.find_definition("J", False))
+        self.assertIsNotNone(rd.find_definition("1.1.2", False))
         self.assertIn("2 editorial, 0 strengthened, 0 unclassified; 0 problems", output)
 
     def test_not_a_goal(self) -> None:
