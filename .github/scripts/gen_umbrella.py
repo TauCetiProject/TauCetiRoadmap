@@ -434,18 +434,22 @@ def present_names(text: str, names: set[str], citer: str) -> set[str]:
     return (set(WORDS.findall(text)) & names) - {citer}
 
 
+CITATION_SIGN = r"[ \t]+(?:§§?[ \t]?|Sections?[ \t]+|Layers?[ \t]+)\d"
 UNKNOWN_CITATION = re.compile(r"(?<![\w.`])(?:TauCetiRoadmap\.)?([A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+)(?<!\d{4})(?![\w`])"
-                              r"[ \t]+(?:§§?[ \t]?|Sections?[ \t]+|Layers?[ \t]+)\d")
+                              + CITATION_SIGN)
+QUALIFIED_CITATION = re.compile(r"(?<![\w.])`?TauCetiRoadmap\.([A-Z][A-Za-z0-9]*)(?:`|(?![\w`]))" + CITATION_SIGN)
 
 
 def unknown_names(text: str, statements: list[tuple[int, int]], names: set[str]) -> set[str]:
-    """The names, not of a roadmap among `names`, that the README `text` cites as a roadmap's: a
-    CamelCase name, not in code font and not ending in a year, followed by a section or layer sign
-    and a number inside a statement of dependency (`MissingRoadmap §1.1`), which the README does not
-    use as a source: a bibliography key (`[BrionFlags]`) or a name before a locator, directly or
-    after its id (`BrionFlags Proposition 1.4.3`, `BrionFlags §1.1, pp. 4–5`)."""
+    """The names, not of a roadmap among `names`, that the README `text` cites as a roadmap's inside
+    a statement of dependency: any name with the package prefix followed by a section or layer sign
+    and a number (`TauCetiRoadmap.PDE §1.1`, also in code font), and a CamelCase name, not in code
+    font and not ending in a year, followed by such a sign (`MissingRoadmap §1.1`) that the README
+    does not use as a source: a bibliography key (`[BrionFlags]`) or a name before a locator, directly
+    or after its id (`BrionFlags Proposition 1.4.3`, `BrionFlags §1.1, pp. 4–5`)."""
     found = {m.group(1) for a, b in statements for m in UNKNOWN_CITATION.finditer(text, a, b)} - names
-    return {n for n in found if not re.search(
+    qualified = {m.group(1) for a, b in statements for m in QUALIFIED_CITATION.finditer(text, a, b)} - names
+    return qualified | {n for n in found if not re.search(
         r"\[" + n + r"\](?!\()|(?<![\w.])" + n + r"(?:[ \t]+§§?[ \t]?[\w.]+)?,?[ \t]+(?i:" + NET_LOCATOR.pattern + ")",
         text)}
 
@@ -1882,10 +1886,10 @@ class Tree:
         own_ids = {i for _, i in rd.ordered_ids()}
         text = named_in_words(plain_names(rd.text, self.names), self.words, rm.name)
         text = blank_fences(text)                         # a fenced block is an example, not a statement
-        rm.plain = text
         rm.needs = needs_spans(rd)
         statements = [(a, b) for _no, a, b in rm.needs] + [(a, b) for _no, _l, a, b in rm.dependency_subsections()]
         unknown = unknown_names(text, statements, self.names) | (set(WORDS.findall(text)) & self.gone)
+        text = rm.plain = plain_names(text, unknown)
         cites = drop_ambiguous(read_citations(text, self.names | unknown, rm.name), own_ids)
         present = present_names(text, self.names | unknown, rm.name)
         after_of = re.compile(of_name(name_alternation(present))) if present else None    # as the citations
