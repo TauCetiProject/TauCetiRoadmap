@@ -154,7 +154,7 @@ Fields", pp. 287–296). Lean name: `polar_jacobian_ode`.
   fails for `|v| > π`, where the distance is `2π − |v|`.
 
 *Needs:* HopfRinow's Gauss lemma and radial distance; `isJacobiFieldOn_mfderiv_riemannianExp`
-and R2's geodesic variations; R3; DifferentialGeometry 12.4; GeometricMeasureTheory Layer 1.
+and RiemannianGeometry §R2's geodesic variations; RiemannianGeometry §R3; DifferentialGeometry 12.4; GeometricMeasureTheory Layer 1.
 
 ### 1.2 Normal strips
 
@@ -197,7 +197,7 @@ pp. 138–145; Lee, 2nd ed., "Tubular Neighborhoods and Fermi Coordinates", pp. 
   plane annular sector of angle θ about a circle of radius ρ, `Area = θ/2 · (ρ² − (ρ − t)²)`
   equals `(s₁ − s₀)(t − t²/(2ρ))`.
 
-*Needs:* `SmoothEmbedding.normalExp` and its tube; `alongCurveWithin`; R2's Jacobi fields;
+*Needs:* `SmoothEmbedding.normalExp` and its tube; `alongCurveWithin`; RiemannianGeometry §R2's Jacobi fields;
 DifferentialGeometry 12.4; GeometricMeasureTheory Layer 1.
 
 ### 1.3 Distance to an arc
@@ -220,7 +220,7 @@ strip. The formulas do not extend across a focal point or a competing nearest-po
 - Plane circle of radius ρ with inward normal: `t` is the distance to the circle for
   `0 ≤ t < ρ`, and the centre is the focal point where the identification stops.
 
-*Needs:* 1.2; R4.2; HopfRinow's local minimizing geodesics.
+*Needs:* 1.2; RiemannianGeometry §R4; HopfRinow's local minimizing geodesics.
 
 ### 1.4 Polar length and area
 
@@ -314,7 +314,7 @@ minimizing normals, using Rademacher's theorem for the distance in charts.
 - Unit sphere, σ the equator and D the closed northern hemisphere, with `ℓ ≥ π/2`: `c ≡ π/2`,
   the pole being the focal point of every normal geodesic.
 
-*Needs:* 1.2, 1.3; R6; R4.2; `LipschitzWith.ae_differentiableAt`; DifferentialGeometry 10.2.
+*Needs:* 1.2, 1.3; RiemannianGeometry §R6; RiemannianGeometry §R4; `LipschitzWith.ae_differentiableAt`; DifferentialGeometry 10.2.
 
 ### 2.2 Integration formula and coarea
 
@@ -396,7 +396,7 @@ Fenchel is a different theorem. Lean name:
   `α = −π/2`, `Σα = 2π`.
 - Figure eight: not a Jordan curve, total turning `0`.
 
-*Needs:* R4.9.6a, with its orientation comparison; `TauCeti.Contour.windingNumber`;
+*Needs:* RiemannianGeometry §R4.9.6a, with its orientation comparison; `TauCeti.Contour.windingNumber`;
 ConformalMapping Layer 5 for the Jordan separation.
 
 ### 3.2 Gauss–Bonnet for disks with corners
