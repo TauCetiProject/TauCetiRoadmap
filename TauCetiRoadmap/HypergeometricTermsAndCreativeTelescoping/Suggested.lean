@@ -1,31 +1,25 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Finprod
-public import Mathlib.Algebra.Group.ForwardDiff
-public import Mathlib.Algebra.MvPolynomial.Basic
-public import Mathlib.Algebra.Polynomial.Monic
-public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.Algebra.Polynomial.Taylor
-public import Mathlib.FieldTheory.SplittingField.Construction
-public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Mathlib.Order.Filter.AtTopBot.Basic
-public import Mathlib.RingTheory.Coprime.Basic
-public import Mathlib.RingTheory.Localization.FractionRing
-public import Mathlib.RingTheory.Polynomial.Basic
-public import Mathlib.RingTheory.Polynomial.Pochhammer
-public import Mathlib.RingTheory.Polynomial.Resultant.Basic
-public import Mathlib.SetTheory.Cardinal.Finite
-public import Mathlib.Topology.Algebra.InfiniteSum.ConditionalInt
+import Mathlib
 
 /-!
 # Hypergeometric terms and creative telescoping: target signatures
 
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
-checklist. It states, against the pinned Mathlib and each with `sorry`, the
-headlines of the README that carry a Lean name, each with every conclusion the README attaches
-to it, together with the definitions their statements need. The README's other headlines are
-targets of the same standing, stated there in prose with their locators or proof routes, and are
-not stated here: the defining iffs and evaluation lemmas of the definitions, the closure of
+checklist. It states, against the pinned Mathlib, the headlines of the README that carry a Lean
+name, each with every conclusion the README attaches to it, together with the definitions their
+statements need. The headline theorems are Gosper's theorem
+(`IsGosperForm.isGosperSummable_iff`, with the decision theorem
+`IsGosperForm.isGosperSummable_iff_exists_natDegree_le`), Sister Celine's and Zeilberger's theorems
+(`ProperHypergeometricTerm.exists_annihilator`,
+`ProperHypergeometricTerm.exists_telescoper`) with the specialization theorem
+`HasShiftQuotients.exists_telescoping`, and the Wilf–Zeilberger certification theorem
+(`IsWZPair.hasSum_symmetricIcc_eq`, `IsWZPair.tsum_eq`, `tendsto_sum_range_sub_of_wz`) with the
+companion identity `IsWZPair.tendsto_sum_Ico_companion`. The targets are stated with `sorry`.
+Five API lemmas are proved: `RatFunc₂.polyShift_injective`, which makes `RatFunc₂.shift` well
+defined, and four that hold by unfolding a definition, `gosperOp_apply`,
+`isHypergeometricTerm_pow`, `isHypergeometricTerm_factorial` and
+`isHypergeometricTerm_ascPochhammer_eval`. The README's other targets are of the same standing,
+stated there in prose with their locators or proof routes, and are not stated here: the
+defining iffs and evaluation lemmas of the definitions, the closure of
 hypergeometric terms under scalars and quotients (one step from `mul` and `inv`), the invariance
 under eventual equality (one step from `isHypergeometricTerm_iff_eventually`), the resultant
 form of shift-coprimality (one step from Mathlib's `Polynomial.resultant_eq_zero_iff`), the sum
@@ -53,8 +47,6 @@ statement that divides carries the hypothesis that the divisor is nonzero where 
 Definitions carry no `sorry`. The prototypes live in the namespace
 `TauCetiRoadmap.HypergeometricTermsAndCreativeTelescoping`.
 -/
-
-@[expose] public section
 
 noncomputable section
 
@@ -120,24 +112,24 @@ theorem IsHypergeometricTerm.isHypergeometricTerm_add_iff [CharZero K] {s t : �
       ∃ P Q : K[X], P ≠ 0 ∧ Q ≠ 0 ∧ ∀ k : ℕ, P.eval (k : K) * s k = Q.eval (k : K) * t k := by
   sorry
 
-/-- 1.3: geometric sequences. -/
-theorem isHypergeometricTerm_pow [CharZero K] (z : K) : IsHypergeometricTerm fun k ↦ z ^ k := by
-  sorry
+/-- 1.3: geometric sequences, with `(p, q) = (1, z)` (proved API). -/
+theorem isHypergeometricTerm_pow [CharZero K] (z : K) : IsHypergeometricTerm fun k ↦ z ^ k :=
+  ⟨1, C z, one_ne_zero, fun k ↦ by simp [pow_succ, mul_comm]⟩
 
 /-- 1.3: values of a polynomial. -/
 theorem isHypergeometricTerm_eval [CharZero K] (P : K[X]) :
     IsHypergeometricTerm fun k ↦ P.eval (k : K) := by
   sorry
 
-/-- 1.3: factorials. -/
+/-- 1.3: factorials, with `(p, q) = (1, X + 1)` (proved API). -/
 theorem isHypergeometricTerm_factorial [CharZero K] :
-    IsHypergeometricTerm fun k ↦ (k.factorial : K) := by
-  sorry
+    IsHypergeometricTerm fun k ↦ (k.factorial : K) :=
+  ⟨1, X + 1, one_ne_zero, fun k ↦ by simp [Nat.factorial_succ]⟩
 
-/-- 1.3: rising factorials `(a)ₖ`. -/
+/-- 1.3: rising factorials `(a)ₖ`, with `(p, q) = (1, X + a)` (proved API). -/
 theorem isHypergeometricTerm_ascPochhammer_eval [CharZero K] (a : K) :
-    IsHypergeometricTerm fun k ↦ (ascPochhammer K k).eval a := by
-  sorry
+    IsHypergeometricTerm fun k ↦ (ascPochhammer K k).eval a :=
+  ⟨1, X + C a, one_ne_zero, fun k ↦ by simp [ascPochhammer_succ_eval, mul_comm, add_comm]⟩
 
 /-- 1.3: binomial coefficients `C(n, k)` as functions of `k`. -/
 theorem isHypergeometricTerm_choose [CharZero K] (n : ℕ) :
@@ -265,10 +257,10 @@ theorem IsHypergeometricTerm.exists_eval_mul_eq_eval_mul [CharZero K] {z t : ℕ
 def gosperOp (a b : K[X]) : K[X] →ₗ[K] K[X] :=
   LinearMap.mulLeft K a ∘ₗ taylor 1 - LinearMap.mulLeft K (b.comp (X - 1))
 
-/-- 3.3: the defining equation of `gosperOp`. -/
+/-- 3.3: the defining equation of `gosperOp` (proved API). -/
 theorem gosperOp_apply (a b x : K[X]) :
     gosperOp a b x = a * x.comp (X + 1) - b.comp (X - 1) * x := by
-  sorry
+  simp [gosperOp, taylor_apply]
 
 /-- 3.3: rational solutions of Gosper's equation are polynomials
 (Petkovšek–Wilf–Zeilberger, Theorem 5.2.1, p. 78). -/
@@ -621,9 +613,7 @@ theorem IsWZPair.tendsto_sum_Ico_companion {F G : ℕ → ℤ → E} (h : IsWZPa
     Tendsto (fun L : ℕ ↦ ∑ j ∈ Ico (-(L : ℤ)) k, (f j - F 0 j)) atTop (𝓝 (g k)) := by
   sorry
 
-end Layer6
-
-/-! ## Supplier names used in the README -/
+-- The Mathlib names that the README gives in code font.
 
 #check @Polynomial.eq_zero_of_infinite_isRoot
 #check @Polynomial.resultant_eq_zero_iff
@@ -649,5 +639,7 @@ end Layer6
 #check @SummationFilter.symmetricIcc
 #check @SummationFilter.hasSum_symmetricIcc_iff
 #check @tendsto_nhds_unique
+
+end Layer6
 
 end TauCetiRoadmap.HypergeometricTermsAndCreativeTelescoping

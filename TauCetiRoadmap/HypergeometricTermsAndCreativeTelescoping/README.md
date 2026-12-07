@@ -53,8 +53,8 @@ antidifferences, Gosper's equation, soundness and completeness, degree bounds an
 theorem. Layer 4 introduces rational functions of two variables, bivariate hypergeometric terms
 and proper hypergeometric terms. Layer 5 proves Sister Celine's and Zeilberger's theorems,
 specializes rational telescoping identities to values, and derives the recurrence of a definite
-sum. Layer 6 is the theory of WZ pairs. Layers 1–3 and 4 are independent; Layer 5 uses 4 and
-Layer 6 uses 5.
+sum. Layer 6 is the theory of WZ pairs. Layers 1–3 and 4 are independent, and Layer 5 uses 4.
+The definition and the theorems of Layer 6 use no other layer; only its remarks refer to Layer 5.
 
 ## Conventions
 
@@ -579,6 +579,17 @@ A function `F : ℕ → ℤ → K` realizes the data when `HasShiftQuotients F (
   `k > n`, and `F(n, k) = C(n, k) F(n, 0)` for `0 ≤ k ≤ n`; the first relation at `k = 0` gives
   `F(n + 1, 0) = F(n, 0)`.
 - For the binomial data, `ρ(2, 1) = ρ(1, 1)(n + 1, k) ρ(1, 0)`.
+- The data `P = 1`, numerator `(1, 1, 0)`, denominators `(1, 0, 0)`, `(0, 1, 0)`, base `1` (that
+  is, `(n + k)!/(n! k!)`) have `ρ(1, 0) = (n + k + 1)/(n + 1)` and `ρ(0, 1) = (n + k + 1)/(k + 1)`,
+  and `C(n + k, k)`, zero for `k < 0`, realizes them (checked for `n < 10`, `−14 ≤ k < 12`): the
+  denominator `k!` gives the zero at `k = −1`.
+- Negative control for "realizes": the data `P = 1`, numerator `(1, 1, 0)`, no denominator,
+  base `1` (that is, `(n + k)!`) have `ρ(1, 0) = ρ(0, 1) = n + k + 1`, so a realizing `F` has
+  `F(n, k + 1) = (n + k + 1) F(n, k)` and `F(n + 1, k) = (n + k + 1) F(n, k)` on `ℕ × ℤ`. At
+  `k = −n − 1` the first gives `F(n, −n) = 0`, hence `F(n, k) = 0` whenever `n + k ≥ 0`. The
+  function equal to `(n + k)!` for `n + k ≥ 0` and to `0` elsewhere does not realize the data: at
+  `k = −n − 1` the relation reads `1 = 0 · 0`. A numerator factorial whose boundary no
+  denominator factorial cancels excludes the classical term.
 - `linearForm (1, −1, 0) = n − k`.
 - `evalNK 1 (−1) (linearForm (2, 3, 5)) = 2 − 3 + 5 = 4`.
 - Negative control for the order of the entries of `linearForm`: `linearForm (1, 0, 0) = n`,
@@ -697,7 +708,9 @@ holds for every `k ∈ ℤ`: at an `n` with `D(n, k) ≠ 0` for all `k`, the spe
 `G(n, k) = U(n, k) F(n, k)/V(n, k)` qualifies; at the other `n` the identity is a separate
 hypothesis, to be verified at the finitely many `k` on the curve (or for a corrected `G`), as in
 the Checks below. The finite support of `F(n + j, ·)` and `G(n, ·)` is a hypothesis in either
-case.
+case. A classical term that does not realize its data, such as `(n + k)!` extended by zero
+(Checks of 4.3), is outside 5.4, and the value identity is then verified for it directly at every
+`k`; the theorem asks for nothing else.
 
 **Checks.**
 - `∑ₖ C(n, k) = 2ⁿ` from `a = (2, −1)` with the corrected `G(n, k) = C(n, k − 1)` of 5.4, which
@@ -719,7 +732,7 @@ Layer 4; Mathlib.
 
 ### 6.1 WZ pairs
 
-*Needs:* 5.3, 5.4.
+*Needs:* none for the definition; 5.3, 5.4 for the remark on telescopers only.
 
 - **Definition** (`IsWZPair`; Petkovšek–Wilf–Zeilberger, (7.1.2), p. 124), for `F G : ℕ → ℤ → E`
   with values in an additive commutative group: `F(n + 1, k) − F(n, k) = G(n, k + 1) − G(n, k)`
@@ -740,7 +753,7 @@ Layer 4; Mathlib.
 
 ### 6.2 The certification theorem
 
-*Needs:* 5.5, 6.1; Mathlib `SummationFilter.symmetricIcc`,
+*Needs:* 6.1; 5.5 for the remark on finite support only; Mathlib `SummationFilter.symmetricIcc`,
 `SummationFilter.hasSum_symmetricIcc_iff`, `Finset.sum_Ico_eq_sub`, `tendsto_nhds_unique`.
 
 - **Symmetric form** (`IsWZPair.hasSum_symmetricIcc_eq`; Petkovšek–Wilf–Zeilberger,
@@ -785,7 +798,7 @@ Layer 4; Mathlib.
 
 ### Dependencies
 
-Layer 5.
+Mathlib only for the definition and the theorems; Layer 5 for the remarks of 6.1 and 6.2.
 
 ## Downstream consumers
 
@@ -805,8 +818,11 @@ Layer 5.
 
 The roadmap is complete when Tau Ceti proves every target above. `Suggested.lean` states the
 headlines that carry a Lean name, each with every conclusion the README attaches to it; it is not
-an exhaustive acceptance test, and the other headlines are targets of the same standing, stated
-in prose.
+an exhaustive acceptance test, and the other targets are of the same standing, stated in prose.
+Five API lemmas are proved there: `RatFunc₂.polyShift_injective`, and `gosperOp_apply`,
+`isHypergeometricTerm_pow`, `isHypergeometricTerm_factorial` and
+`isHypergeometricTerm_ascPochhammer_eval`, which hold by unfolding a definition. The other
+declarations with a Lean name are the targets.
 
 Owned here:
 - hypergeometric terms of one variable with their eventual behaviour, closure properties,
@@ -833,8 +849,10 @@ Not owned here:
   forms of sums of falling powers.
 - rational generating functions of sequences with constant-coefficient recurrences
   ([ClassicalArithmeticCompletion][CAC] 2.59), the D-finite power series of Tau Ceti with their
-  closure properties, and P-recursive sequences in general; Layer 5 produces P-recursive sums but
-  proves no closure property of P-recursive sequences.
+  closure properties, and P-recursive sequences in general, which the roadmap
+  HadamardProductsAndDFiniteSeries defines in its 5.1, with their closure properties and their
+  equivalence with D-finite series; Layer 5 produces P-recursive sums but proves no closure
+  property of P-recursive sequences.
 
 **The boundary in one sentence:** this roadmap owns the general theory of hypergeometric terms
 and the existence, decision and certification theorems of Gosper, Zeilberger, Sister Celine and
