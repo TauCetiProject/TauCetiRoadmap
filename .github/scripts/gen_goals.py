@@ -359,14 +359,14 @@ def defined_lines(rm: Roadmap) -> dict[int, tuple]:
     """line -> its definition (`gen_umbrella.Readme.find_definition`) for every line of `rm`'s README that
     some id resolves to: the structural units' and those a citation or a goal's root can reach besides, an
     item of a numbered list (`P.n`), a labelled paragraph, a heading or label that names its id only in a
-    parenthesis, a paragraph naming it before a colon. Every id with a digit that the README could define
-    is tried, so the result does not depend on what cites it. A word without one (`Stage`) is no id, though
-    a citation may misread it as one."""
+    parenthesis, a paragraph naming it before a colon. Every id (`gen_umbrella.is_id`) that the README
+    could define is tried, a lettered one (`**A. First result.**`, which a root or `§A` names) as well as
+    one with a digit, so the result does not depend on what cites it."""
     rd = rm.readme
     idx = rd.index()
     tries = {(c, False) for k in ("hplain", "hkey", "hparen", "bplain", "bkey", "bparen", "para", "lead")
-             for c in idx[k] if gu.has_digit(c)}
-    tries |= {(c, True) for k in ("hlayer", "blayer") for c in idx[k] if gu.has_digit(c)}
+             for c in idx[k] if gu.is_id(c)}
+    tries |= {(c, True) for k in ("hlayer", "blayer") for c in idx[k] if gu.is_id(c)}
     # `P.n` is looked for among the numbered lines after P's label and before the next line starting `#`
     hashes = [no for no, line in enumerate(rd.lines, 1) if line.startswith("#")]
 

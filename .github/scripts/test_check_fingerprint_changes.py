@@ -314,6 +314,37 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("4 editorial, 0 strengthened, 0 unclassified; 0 problems", output)
 
+    def test_lettered_item(self) -> None:
+        # a lettered label is an item a goal publishes, as a root or through a signed citation
+        lettered = ("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n"
+                    "**A. First result.**\n\nProve first.\n")
+        self.write("Alpha", lettered)
+        self.write("Beta", "# Roadmap: beta\n\n### 1.1 Base\n\n*Needs:* Alpha §A.\n")
+        self.commit()
+        self.write("Alpha", lettered.replace("Prove first.", "Prove first over any field."))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        for key, line in (("1.1", 3), ("A", 7)):
+            self.assertIn(f"UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:{line}: Alpha.{key}: ", output)
+        entries = {re.search(r'key = "([^"]+)"', e).group(1): e for e in self.suggested(output, "section")}
+        self.assertEqual(sorted(entries), ["Alpha.1.1", "Alpha.A"])
+        tree = cf.gg.GoalTree(self.root)
+        for name, root in (("Root", 'roadmap = "Alpha"\nsections = ["A"]'), ("Cited", 'roadmap = "Beta"')):
+            path = self.root / "goals" / f"{name}.toml"
+            path.write_text(f'description = "{name}."\n\n[[root]]\n{root}\n', encoding="utf-8")
+            closure = cf.gg.GoalFile(tree, path).closure
+            [u] = [u for u in closure.units if closure.slug[u] == "Alpha.A"]
+            self.assertIn(f'to_fp = "{tree.fingerprint(u)[:cf.gg.FP_SHOWN]}"', entries["Alpha.A"])
+            path.unlink()
+        self.record(self.chosen(entries["Alpha.1.1"], "editorial") + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:7: Alpha.A: ", output)
+        self.record("\n\n".join(self.chosen(e, "editorial") for e in entries.values()) + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("2 editorial, 0 strengthened, 0 unclassified; 0 problems", output)
+
     def test_not_a_goal(self) -> None:
         self.record("")
         self.assertEqual(cf.gg.goal_paths(self.root), [])
