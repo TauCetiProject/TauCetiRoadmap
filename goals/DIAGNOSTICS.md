@@ -114,7 +114,7 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `IntegralLattices.3D` (TauCetiRoadmap/IntegralLattices/README.md:943): unresolved reference IntegralLattices §0D. Goals: GRH.
 - `IntegralLattices.N0` (TauCetiRoadmap/IntegralLattices/README.md:1800): unresolved reference IntegralLattices §0D. Goals: GRH.
 - `InverseGaloisAndArithmeticFundamentalGroups.IG.0.T2` (TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md:160): unresolved reference EtaleCohomologyFoundations §F.0. Goals: GRH.
-- `ModularCurvesPartII.1.1` (TauCetiRoadmap/ModularCurvesPartII/README.md:131): unresolved reference ModularCurves Layer 1A, unresolved reference ModularCurves Layer 1D. Goals: LMFDB.
+- `ModularCurvesPartII.1.1` (TauCetiRoadmap/ModularCurvesPartII/README.md:160): unresolved reference ModularCurves Layer 1A, unresolved reference ModularCurves Layer 1D. Goals: LMFDB.
 - `NoncommutativeAndEquivariantIwasawa.F.2` (TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:447): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
 - `NoncommutativeAndEquivariantIwasawa.F.3` (TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:1743): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
 - `PadicLocalLanglandsForGL2Qp.0.5` (TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:160): Dependencies line 182 names sections of the layer in more than one place. Goals: GRH.
@@ -187,9 +187,8 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `IntegralLattices.6D` (TauCetiRoadmap/IntegralLattices/README.md:2523): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B, unresolved reference GlobalQuadraticForms Layer 0. Goals: LMFDB.
 - `IntegralLattices.6E` (TauCetiRoadmap/IntegralLattices/README.md:2558): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B. Goals: LMFDB.
 - `IntegralLattices.6G` (TauCetiRoadmap/IntegralLattices/README.md:2630): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B, unresolved reference GlobalQuadraticForms Layer 0. Goals: LMFDB.
-- `ModularCurves.3.2` (TauCetiRoadmap/ModularCurves/README.md:1927): route choice ModularCurves §0.8 or ModularCurves Layer 4. Goals: LMFDB.
-- `ModularForms.8.0` (TauCetiRoadmap/ModularForms/README.md:592): unresolved reference ModularCurves §9A, unresolved reference ModularCurves §9B. Goals: LMFDB.
-- `ModularForms.10D` (TauCetiRoadmap/ModularForms/README.md:1115): unresolved reference ModularCurves §1C, unresolved reference ModularCurves §3N, unresolved reference ModularCurves §5A, unresolved reference ModularCurves §4C, unresolved reference ModularCurves §0E, unresolved reference ModularCurves §9E. Goals: LMFDB.
+- `ModularCurves.3.2` (TauCetiRoadmap/ModularCurves/README.md:1979): route choice ModularCurves §0.8 or ModularCurves Layer 4. Goals: LMFDB.
+- `ModularForms.10D` (TauCetiRoadmap/ModularForms/README.md:1139): unresolved reference ModularCurves Layer 4C, unresolved reference ModularCurves Layer 0E, unresolved reference ModularCurves Layer 9E. Goals: LMFDB.
 - `Rank24LatticeConstructions.3.1` (TauCetiRoadmap/Rank24LatticeConstructions/README.md:483): route choice Rank24LatticeConstructions §2.1 or Rank24LatticeConstructions §2.2. Goals: LMFDB.
 
 ## References that do not resolve
@@ -586,16 +585,11 @@ names no unit of that roadmap, so the item is held until the README is corrected
 - TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md:181: EtaleCohomologyFoundations §F.0: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:1507: CotangentLagrangian §C2.0: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/RepresentationTheory/LieHighestWeight/README.md:584: GroebnerGeometry §G4: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/ModularCurvesPartII/README.md:155: ModularCurves Layer 1A: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularCurvesPartII/README.md:155: ModularCurves Layer 1D: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:684: ModularCurves §9A: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:684: ModularCurves §9B: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §0E: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §1C: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §3N: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §4C: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §5A: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §9E: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularCurvesPartII/README.md:184: ModularCurves Layer 1A: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularCurvesPartII/README.md:184: ModularCurves Layer 1D: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:1339: ModularCurves Layer 0E: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:1339: ModularCurves Layer 4C: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:1339: ModularCurves Layer 9E: mentioned in the README, never defined. Goals: LMFDB.
 - TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:465: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:1778: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/PadicMeasuresIwasawaAlgebras/README.md:2921: NewtonPolygons §6.3: mentioned in the README, never defined. Goals: GRH.
