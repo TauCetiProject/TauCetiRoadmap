@@ -3669,6 +3669,73 @@ Gamma §2.1.
         assert "followed: TauCetiRoadmap/Fam/FamOther/README.md:16: FamOther.1.1 needs FamRoute §8.1, in FamRoute " \
                f"Layer 8 ({COMPARISON})\n" in output and "needs of them from the goal, followed: 1\n" in output, output
 
+    def test_headings_pair_fences_as_the_reader_does(self) -> None:
+        # the heading scanner and the reader take the blocks of a README from its own lines: a block of four backticks
+        # holding a line of three ends at the next line of four, so the *Needs:* paragraph and the heading after it
+        # are live; backticks do not close a tilde fence, nor does a shorter fence or one with text after it close a
+        # fence, and a longer one does; three backticks with a backtick after them open nothing, nor does a fence at
+        # four spaces; an empty block hides nothing; an unclosed one runs to the end; a heading in a block defines no
+        # unit and a *Needs:* line in one needs nothing; a fence closes before a CRLF line break; a roadmap's name
+        # in code font after backticks, the README's own name in words on a line of a block, or a name in words
+        # whose line break the reader moves, changes no block of the reader. Each line with text is a row of
+        # `definitions` exactly when the reader's text keeps it
+        def other(body, eol="\n"):
+            readme = "# Roadmap: other\n\n### 1.1 Cites the route\n\n" + body
+            return adversarial_family(**{"Fam/FamOther": readme.replace("\n", eol)})
+        fixture = "````markdown\n```\n````\n\n*Needs:* FamRoute §8.1."
+        alpha, after = "*Needs:* Alpha §1.2.\n\n", "\n\n### 1.3 After the block\n\n*Needs:* FamRoute §9.1.\n"
+        live = {"FamOther.1.1": ["FamRoute.8.1"], "FamOther.1.3": ["FamRoute.9.1"]}
+        behind = {"FamOther.1.1": ["Alpha.1.2"], "FamOther.1.3": ["FamRoute.9.1"]}
+        cases = [("four backticks holding three", other(fixture + after), live),
+                 ("a tilde fence holding backticks", other(alpha + "~~~\n```\n### 1.2 Inside\n~~~" + after), behind),
+                 ("a shorter closing fence", other(alpha + "````\n```\n### 1.2 Inside\n````" + after), behind),
+                 ("a longer closing fence", other(alpha + "```\n### 1.2 Inside\n`````" + after), behind),
+                 ("a closing fence with text after it", other(alpha + "```\n``` text\n### 1.2 Inside\n```" + after),
+                  behind),
+                 ("a backtick after three", other(alpha + "```x``` is code." + after), behind),
+                 ("a fence at four spaces", other(alpha + "    ```\n### 1.2 Not in a block\n    ```" + after),
+                  {**behind, "FamOther.1.2": []}),
+                 ("an empty block", other(alpha + "```\n```" + after), behind),
+                 ("a heading and a *Needs:* line in a block",
+                  other(alpha + "```markdown\n### 1.2 An example\n\n*Needs:* FamRoute §8.1.\n```" + after), behind),
+                 ("an unclosed block", other(alpha + "```" + after), {"FamOther.1.1": ["Alpha.1.2"]}),
+                 ("CRLF line breaks", other(alpha + "```\nexample\n```" + after, "\r\n"), behind),
+                 ("a name in code font after backticks", other("``` `Alpha`\n\n*Needs:* FamRoute §8.1." + after), live),
+                 ("the README's own name in words in a block",
+                  other("~~~\n~~~ Fam-Other\n§1.1 is an example\n~~~\n\n*Needs:* FamRoute §8.1." + after), live),
+                 ("a name in words across a line break",
+                  other("*Needs:* Fam\nRoute §8.1.\n\n```\nexample\n```" + after), live)]
+        generator = load_generator()
+        for n, (name, family, units) in enumerate(cases):
+            root = self.root / f"heading-fence{n}"
+            self.tree(root, family, UMBRELLA)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0, (name, output)
+            got = {slug: sorted(item["needs"]) for slug, item in self.items_of(root).items()
+                   if slug.startswith("FamOther.")}
+            assert got == units, (name, got)
+            tree = generator.Tree(root)
+            rm = tree.roadmaps["FamOther"]
+            tree.refs(rm)
+            rows, plain = {no for no, *_ in rm.readme.rows}, rm.plain.split("\n")
+            assert all((no in rows) == bool(plain[no - 1].strip()) for no, line in enumerate(rm.readme.lines, 1)
+                       if line.strip()), name
+        # with the supplier excluded the live need is followed, and a name of its layer that the reader does not read
+        # fails the check
+        root = self.root / "heading-fence-excluding"
+        self.tree(root, other(fixture + after), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and self.items_of(root)["FamOther.1.1"]["needs"] == ["FamRoute.8.1"], output
+        code, output = self.run_script("--stats", root=root)
+        assert "followed: TauCetiRoadmap/Fam/FamOther/README.md:9: FamOther.1.1 needs FamRoute §8.1, in FamRoute " \
+               f"Layer 8 ({COMPARISON})\n" in output, output
+        root = self.root / "heading-fence-unread"
+        self.tree(root, other("````markdown\n```\n````\n\n*Needs:* FamRoute's Layer 8.\n"), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 1 and "TauCetiRoadmap/Fam/FamOther/README.md:9: names FamRoute Layer 8," in output, output
+        code, output = self.run_script(root=root)
+        assert code == 1 and "in a form the generator does not read" in output, output
+
     def test_a_title_that_matches_no_heading_is_named(self) -> None:
         # an `exclude_layers` title that no layer heading has excludes nothing and is no error; `--stats` names it
         root = self.root / "unmatched"
