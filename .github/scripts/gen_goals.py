@@ -55,8 +55,8 @@ goals' items files (`shared_state`). What one list records for a section (`[x]`,
 `partial: #17`) is carried into every other list that contains it, the umbrellas' included; two
 lists that record different marks, or different values of one clause, fail the check. A worker key,
 an item's area heading and slug, must name one section in all the lists: `Fam.A1` cannot be `A1` in
-one goal and `Aα1` in another; and a section must have one key in all of them, so an active roadmap's
-slugs start with its directory's name, as an umbrella's do, even when its `metadata.toml` sets an id.
+one goal and `Aα1` in another; and a section must have one key in all of them, so every list starts
+a slug with the roadmap's id, an umbrella's included.
 
     python3 .github/scripts/gen_goals.py           # check: exit 1 on a problem (`main`) or a stale
                                                    # generated file
@@ -162,6 +162,23 @@ def layer_span(rm: Roadmap, layer: str) -> tuple[int, int, str, str] | None:
     return None
 
 
+def lettered_layer(rm: Roadmap, line: int) -> Unit | None:
+    """The lettered layer (`## Layer A`) defined at `line`, which no unit carries, as a layer whose
+    text runs as `gen_umbrella.Goal` reads it for a citation; None when `line` defines no such layer."""
+    row = next(((kind, label) for no, kind, label, _r in rm.readme.rows if no == line), None)
+    if row is None or row[0] not in ("heading", "bold") \
+            or not gu.LETTERED_ID_RE.fullmatch(gu.layer_heading_id(row[1]) or ""):
+        return None
+    heads = dict(rm.heading_rows())
+    if line in heads:
+        end = next((no - 1 for no, lvl in heads.items() if no > line and lvl <= heads[line]), len(rm.readme.lines))
+    else:
+        end = next((no - 1 for no, kind, label, _r in rm.readme.rows
+                    if no > line and (kind == "heading" or kind == "bold" and gu.layer_heading_id(label))),
+                   len(rm.readme.lines))
+    return Unit(rm, line, heads.get(line, 7), None, "layer", end, False, "heading")
+
+
 class Closure(gu.Goal):
     """The units that a list of roots needs, read as `gen_umbrella.Goal` reads an umbrella's root
     family: `roots` is a list of (roadmap, ids or None for the whole roadmap), `exclude` a list of
@@ -229,7 +246,12 @@ class Closure(gu.Goal):
                         for w in work(u) if not self.excluded(w)]
                 continue
             for ident in sections:
-                out += work(self.section(rm, ident))
+                u = self.section(rm, ident)
+                got = work(u)
+                if u.kind == "layer" and u.own is None and got == [u]:
+                    raise GoalError(f"root {self.tree.id_of[rm]}: {rm.rel}/README.md:{u.line}: "
+                                    f"layer {ident!r} holds no section")
+                out += got
         self.root_units = list(dict.fromkeys(out))
         return self.root_units
 
@@ -242,7 +264,7 @@ class Closure(gu.Goal):
 
     def section(self, rm: Roadmap, ident: str) -> Unit:
         """The unit of `rm` that a root's section id names: `Layer k` (or `Layerk`) a layer, else a section
-        or, failing that, a layer of that id."""
+        or, failing that, a layer of that id. A lettered layer is the layer its heading defines."""
         word = ident.strip()
         tries = [("section", word)]
         if word.startswith("Layer") and word[5:].strip():
@@ -250,7 +272,7 @@ class Closure(gu.Goal):
         for kind, i in tries:
             r = self.tree.resolve(rm, kind, i, bare=True)
             if r is not None:
-                return r[0]
+                return lettered_layer(rm, r[0].line) or r[0]
         raise GoalError(f"root {self.tree.id_of[rm]}: {rm.rel}/README.md defines no section or layer {ident!r}")
 
     def order(self, u: Unit) -> tuple:
@@ -262,9 +284,8 @@ class Closure(gu.Goal):
         return (rm.completed, rm.area in self.root_areas, rm.area, rm.name, u.line)
 
     def name_units(self, all_keys) -> None:
-        """As `gen_umbrella.Goal.name_units`. An active roadmap's slugs start with its directory's name,
-        as an umbrella's do, so that a section has one key in both; an archived roadmap's with its id, so
-        that it never shares a slug with an active roadmap of the same directory name."""
+        """As `gen_umbrella.Goal.name_units`: a slug starts with the roadmap's id, so an archived roadmap
+        and an active one of the same directory name never share a slug."""
         self.name, self.aliases = {}, {}
         self.naming = collections.Counter({"alias": 0, "ordinal": 0, "cited": 0})
         slugs = {}
@@ -275,7 +296,7 @@ class Closure(gu.Goal):
                 key, how = max(pool, key=lambda k: (len(pool[k]), k)), "cited"
             self.naming[how] += 1
             self.name[u], self.aliases[u] = key, aliases
-            slug = gu.make_slug(self.tree.id_of[u.roadmap] if u.roadmap.completed else u.roadmap.name, *key)
+            slug = gu.make_slug(self.tree.id_of[u.roadmap], *key)
             if not gu.valid_slug(slug):
                 raise GoalError(f"{u.roadmap.rel}/README.md:{u.line}: the item's name {slug!r} is not a valid slug")
             if slug in slugs:
@@ -295,7 +316,8 @@ class Closure(gu.Goal):
         A worker reads the line's last parenthesis as its clauses, split at `;`, so no clause may hold a
         parenthesis or a `;`."""
         fp = f"fp: {self.tree.fingerprint(u)[:FP_SHOWN]}; "
-        values = list(self.holds.get(u, ())) + self.state.get(self.slug[u], (" ", []))[1]
+        kept = self.state.get(self.slug[u], (" ", []))[1]
+        values = list(self.holds.get(u, ())) + kept
         if u.roadmap.completed:
             values.append(u.roadmap.rel)
             kind, ident = self.name[u]
@@ -303,7 +325,8 @@ class Closure(gu.Goal):
             if self.aliases[u]:
                 label += " [" + ", ".join(self.aliases[u]) + "]"
             desc = gu.description(label, self.title(u), ": " if kind == "layer" else " ")
-            line = f"- [x] `{self.slug[u]}` — {desc} (archived: {u.roadmap.rel}; {fp}needs: none)"
+            clauses = [f"archived: {u.roadmap.rel}", *kept, fp[:-2], "needs: none"]
+            line = f"- [x] `{self.slug[u]}` — {desc} ({'; '.join(clauses)})"
         else:
             line = super().item(u)
         bad = [v for v in values if CLAUSE_BREAK.search(v)]
@@ -398,23 +421,28 @@ def checkout_at(root: pathlib.Path, base: str, into: pathlib.Path, lists: bool =
 def changed_sections(old: GoalTree, new: GoalTree) -> list[str]:
     """What changed in the roadmaps between two checkouts, unit by unit: ids whose fingerprint changed,
     with the parts that changed and whether the title did; ids removed; ids whose title changed beyond
-    editing (`similar_titles`), reported as reassigned. A roadmap is matched by its path, or else by its
-    id, which an archived roadmap keeps; only roadmaps whose files differ are read."""
+    editing (`similar_titles`), reported as reassigned. A roadmap is matched by its id, which an archived
+    roadmap keeps, when each checkout has one roadmap of that id, or else by its path; only roadmaps whose
+    files differ are read."""
     def files(tree: GoalTree, rm: Roadmap) -> list[bytes | None]:
         return [(tree.root / rm.rel / f).read_bytes() if (tree.root / rm.rel / f).is_file() else None
                 for f in FP_FILES]
 
     old_all = sorted(list(old.roadmaps.values()) + list(old.shadowed.values()), key=lambda r: r.rel)
     new_all = sorted(list(new.roadmaps.values()) + list(new.shadowed.values()), key=lambda r: r.rel)
-    old_by_rel = {rm.rel: rm for rm in old_all}
-    paired = {rm: old_by_rel[rm.rel] for rm in new_all if rm.rel in old_by_rel}
+    old_by_id, new_by_id = (collections.defaultdict(list) for _ in range(2))
+    for tree, rms, by_id in ((old, old_all, old_by_id), (new, new_all, new_by_id)):
+        for rm in rms:
+            by_id[tree.id_of[rm]].append(rm)
+    paired = {rm: old_by_id[new.id_of[rm]][0] for rm in new_all
+              if len(new_by_id[new.id_of[rm]]) == 1 and len(old_by_id[new.id_of[rm]]) == 1}
     taken = set(paired.values())
+    old_by_rel = {rm.rel: rm for rm in old_all}
     for rm in new_all:
-        if rm not in paired:
-            same = [o for o in old_all if o not in taken and old.id_of[o] == new.id_of[rm]]
-            if len(same) == 1:
-                paired[rm] = same[0]
-                taken.add(same[0])
+        o = old_by_rel.get(rm.rel)
+        if rm not in paired and o is not None and o not in taken:
+            paired[rm] = o
+            taken.add(o)
     out = [f"- {o.rel}: the roadmap is removed" for o in old_all if o not in taken]
     labels = ("layer introduction or Dependencies", "own text", "Lean signatures")
     for rm in new_all:
@@ -607,7 +635,7 @@ def items_text(closure: Closure, name: str, config: dict, assignable: bool = Fal
         "the sentences about it in the Dependencies subsection of its layer name (a sentence that names none "
         "of the layer's sections is about every one); for a layer without sections, also what its own "
         "Dependencies subsection names. `serves:` names the root roadmaps whose units need the item directly. Its slug is "
-        "the roadmap's directory name, or the id of an archived roadmap, and the id its heading starts with. An item of a roadmap under Completed/ is done "
+        "the roadmap's id and the id its heading starts with. An item of a roadmap under Completed/ is done "
         "by archival and needs nothing; an item that cites it is in the goal with it, and its `needs:` leaves "
         "it out, since it is satisfied. Items are grouped by area, the areas of the roots last.",
         "An item marked `[~]` with a `held:` clause waits until its README says what it needs: its *Needs:* "
