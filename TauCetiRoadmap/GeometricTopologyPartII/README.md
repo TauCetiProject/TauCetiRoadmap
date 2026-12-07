@@ -1498,11 +1498,13 @@ Gompf–Stipsicz, *4-Manifolds and Kirby Calculus*, for `n = 2`.) Prove:
 - For `B_v = Sⁿ`, oriented rank-`n` bundles over `Sⁿ` are classified by their clutching class in
   `π_{n−1}(SO(n))` (Steenrod, *The Topology of Fibre Bundles*), and the tangent disc bundle
   `D(TSⁿ)` has Euler number `χ(Sⁿ) = 1 + (−1)ⁿ`.
-- **Instances.** HomotopySpheres 6B's `E₈` plumbing `P⁴ᵏ` of eight tangent disc bundles of `S²ᵏ`,
-  with intersection form that of `TauCeti.e8Plumbing`, is the case `n = 2k`, `B_v = S²ᵏ`,
-  `Γ = E₈`, and item 4 is the homotopy-sphere recognition there for `k ≥ 2`; FourManifolds §1.6's
-  `E₈` plumbing is the case `n = 2` (§12.2). Those roadmaps build their plumbings directly; they are
-  cited here and not edited.
+- **Instances.** The `E₈` plumbing `P⁴ᵏ` of eight disc bundles of `TS²ᵏ` along the `E₈` tree is
+  the case `n = 2k`, `B_v = S²ᵏ`, `Γ = E₈`. With `TS²ᵏ` oriented to have Euler number `−2` and
+  every sign `+1`, `A_𝒫` is the intersection matrix of `TauCeti.e8Plumbing` (`−2` on the diagonal,
+  `1` on the seven edges), the negative of the `E₈` Cartan matrix of the Check below, which takes
+  the opposite orientation; item 4 shows that `∂P⁴ᵏ` is a homotopy `(4k − 1)`-sphere for `k ≥ 2`.
+  FourManifolds §1.6's `E₈` plumbing is the case `n = 2` (§12.2); that roadmap builds it directly
+  and is cited here, not edited.
 
 **Checks.**
 - *Odd `n`.* For `n = 1`, plumbing two copies of the annulus `S¹ × D¹` at one point with sign `+1`
@@ -1634,8 +1636,7 @@ criterion and polynomial with its Chebyshev recursion (the TanglesLongKnotsAndSa
 generation by traces and characteristic coefficients for every `n` and over every ring, and the
 relations among them (SchurWeyl Layer 10); Horowitz's reduction of `SL₂` word traces
 to products of distinct generators (SurfaceGroupCharacterVarieties §0.5); lattice
-homology of plumbings (CombinatorialHeegaardFloer); the exoticness of the boundaries of the `E₈`
-plumbings in dimensions `4k ≥ 8` (HomotopySpheres); the topological invariance of Whitehead torsion
+homology of plumbings (CombinatorialHeegaardFloer); the topological invariance of Whitehead torsion
 (Chapman, *Topological invariance of Whitehead torsion*, Amer. J. Math. 96 (1974)), which Layer 10's
 topological form consumes as a published theorem and which no roadmap yet owns.
 
@@ -1649,9 +1650,8 @@ topological form consumes as a published theorem and which no roadmap yet owns.
   knot input of 6.3 (from Layer 12.3). Its developing-map comparisons in 7.1 (complete hyperbolic
   manifolds as `ℍⁿ/Γ`) and 8.6 (the eight geometries) are instances of Layer 1.1's completeness
   statement.
-- **HomotopySpheres** (6B, the `E₈` plumbing `P⁴ᵏ` and its homotopy-sphere boundary for `k ≥ 2`) and
-  **FourManifolds** (§1.6, the `E₈` plumbing) build plumbings that are instances of Layer 12.1, with
-  `B_v = S²ᵏ` and `B_v = S²` respectively.
+- **FourManifolds** (§1.6, the `E₈` plumbing) builds a plumbing that is an instance of Layer 12.1,
+  with `B_v = S²`.
 - **The GraphManifolds roadmap** takes the JSJ theorems as hypotheses of its §§6.1–6.2, which
   Layer 8 here (§§8.1–8.2) discharges; it does not consume them as a supplier. It names this roadmap as the owner of four-dimensional plumbings and of the
   identification of `M(Γ)` as their boundary (Layers 12.1–12.2).
