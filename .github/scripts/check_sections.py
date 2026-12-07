@@ -82,6 +82,26 @@ def shortest_cycle(comp: list, edges: dict, order) -> list:
     return best
 
 
+def lettered_layers(rm: gu.Roadmap) -> list[tuple[gu.Unit, str]]:
+    """The layers of `rm` that a lettered id defines (`Layer A`, `Layer ALS.F`), each with its id: no
+    structural unit carries one, so they are spanned here as `gen_umbrella.Goal.build` spans one that a
+    citation names, to the next heading of its level or a higher one (from a bold label, to the next
+    heading or bold layer label)."""
+    rows, heads, last = rm.readme.rows, dict(rm.heading_rows()), len(rm.readme.lines)
+    out = []
+    for no, kind, label, _rest in rows:
+        ident = gu.layer_heading_id(label) if kind in ("heading", "bold") else None
+        if ident is None or gu.has_digit(ident):
+            continue
+        if no in heads:
+            end = next((n - 1 for n, lvl in heads.items() if n > no and lvl <= heads[no]), last)
+        else:
+            end = next((n - 1 for n, k, lab, _r in rows
+                        if n > no and (k == "heading" or k == "bold" and gu.layer_heading_id(lab))), last)
+        out.append((gu.Unit(rm, no, heads.get(no, 7), None, "layer", end, False, "heading"), ident))
+    return out
+
+
 def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int, gone=()) -> list[Finding]:
     """The findings for the active roadmaps of the checkout at `root` whose directories are in `scope`
     (every active roadmap when None); a citation of a roadmap named in `gone` that the checkout lacks is
@@ -131,15 +151,17 @@ def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int, gone=
         if rm.rel in mine:
             out.append(Finding("NO-NEEDS", rm.rel, u.line, f"NO-NEEDS: {readme(rm)}:{u.line}: {slug[u]}",
                                frozenset({slug[u]}), frozenset({rm.rel})))
-    for u in sorted(graph.units, key=graph.file_order):
+    layers = [(u, slug[u]) for u in graph.units if u.kind == "layer"]
+    layers += [(u, gu.make_slug(rm.name, "layer", ident)) for rm in active for u, ident in lettered_layers(rm)]
+    for u, name in layers:
         rm = u.roadmap
-        if rm.rel not in mine or u.kind != "layer" or rm.contents(u):
+        if rm.rel not in mine or rm.contents(u):
             continue
         size = len("\n".join(rm.readme.lines[u.line - 1:u.end]))
         if size > layer_limit:
             out.append(Finding("UNSECTIONED", rm.rel, u.line,
-                               f"UNSECTIONED: {readme(rm)}:{u.line}: {slug[u]}: {size} characters",
-                               frozenset({slug[u]}), frozenset({rm.rel})))
+                               f"UNSECTIONED: {readme(rm)}:{u.line}: {name}: {size} characters",
+                               frozenset({name}), frozenset({rm.rel})))
     merged: dict[str, Finding] = {}
     for f in out:
         if f.text in merged:
