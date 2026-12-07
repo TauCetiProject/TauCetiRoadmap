@@ -340,7 +340,7 @@ on which automorphisms act faithfully by inverse pullback, and AlgebraicCurves L
 finiteness theorem for function-field automorphisms in characteristic zero.
 
 *Needs:*
-Mathlib; modular forms 10B; algebraic curves Layer 11 (the function-field statement).
+Mathlib; ModularForms §10B; algebraic curves Layer 11 (the function-field statement).
 
 **Checks.**
 
@@ -427,7 +427,7 @@ through the canonical map for non-hyperelliptic `X`, through the hyperelliptic i
 `−1`-action otherwise; algebraic curves Layer 11's rigidity supplies the function-field half). The
 multiplicity of the trivial character in `χ_Ω` is `genus (X/G)` (invariant differentials descend to
 `X/G` and every differential on `X/G` pulls back, with the local computation at branch points).
-*Needs:* 1.2–1.4; modular forms 10B; Mathlib `Representation`.
+*Needs:* 1.2–1.4; ModularForms §10B; Mathlib `Representation`.
 
 **Checks.**
 
@@ -642,7 +642,7 @@ braid classes are `Inn(G)`-classes, while a repeated period lets the half-twist 
 two equal-order entries identify `Inn(G)`-classes (`(0; 3, 15, 15)` below: 192 `Inn`-classes, 96 braid
 classes). For positive h its action need not be inner. With `r=0` the relation is precisely
 simultaneous conjugation of all handle entries. *Needs:* 0.2–0.3;
-IG.3.2; Tau Ceti `BraidGroup`.
+InverseGaloisAndArithmeticFundamentalGroups §IG.3.2; Tau Ceti `BraidGroup`.
 
 **Checks.**
 
@@ -1125,7 +1125,7 @@ IsHyperellipticVector v :↔ ∃ ι : G, orderOf ι = 2 ∧ #Fix(ι) = 2g + 2. P
 hyperelliptic involution, central in Aut X_v and unique (`HyperellipticCurves` 1.4 through `ℳ(X_v)`
 and 10B); conversely if `X_v` is hyperelliptic and its involution lies in `G` then the predicate
 holds. The predicate is decidable from `v` by 6.1 and invariant under topological equivalence.
-*Needs:* 6.1, 1.4; `HyperellipticCurves` 1.4; modular forms 10B.
+*Needs:* 6.1, 1.4; `HyperellipticCurves` 1.4; ModularForms §10B.
 
 **Checks.**
 
@@ -1201,7 +1201,7 @@ Theorem 1.4, p.3, with the pullback convention fixed by the Checks); hence `χ_�
 representation of convention 10 (`Fix γ⁻¹ = Fix γ`, `ζ_P(γ⁻¹) = \overline{ζ_P(γ)}`). Proof through the
 holomorphic Lefschetz fixed-point formula or, as Farkas–Kra, through the Riemann–Roch count of
 the eigenspaces of `γ` on `H⁰(X, Ω)`, i.e. the differentials on `X/⟨γ⟩` with prescribed orders at
-the branch points (10B's Riemann–Roch on `X/⟨γ⟩`). *Needs:* 1.2, 1.5; modular forms 10B.
+the branch points (10B's Riemann–Roch on `X/⟨γ⟩`). *Needs:* 1.2, 1.5; ModularForms §10B.
 
 **Checks.**
 
