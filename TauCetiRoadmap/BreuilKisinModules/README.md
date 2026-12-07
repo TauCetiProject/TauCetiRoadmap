@@ -62,7 +62,7 @@ recognition over `A_inf`.
   `K̄`, `A_inf = W(𝒪_C♭)`, `ε = (1, ζ_p, ζ_{p²}, …) ∈ 𝒪_C♭`, `μ = [ε] − 1`, `ξ = μ/φ^{−1}(μ)`, which
   generates `ker θ`, and `ξ̃ = φ(ξ)`, which generates `ker θ̃` for `θ̃ = θ ∘ φ^{−1}`; `t = log[ε]`.
   `B⁺_dR` is the completion of `A_inf[1/p]` at `ker θ` (Mathlib's `BDeRhamPlus`); `A_cris`, `B⁺_cris`,
-  `B_st` are those of PadicPeriodRings §§3–4.1.
+  `B_st` are those of PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1, 5.5.
 - **The Galois tower.** `L = K_∞(μ_{p^∞})`, `Ĝ = Gal(L/K)`, `H_K = Gal(L/K_∞)`. Fix `τ ∈ Ĝ` such that
   `τ` and `H_K` topologically generate `Ĝ` and `τ(π_n) = ζ_{pⁿ}π_n` for a compatible system of primitive
   `pⁿ`-th roots of unity `ζ_{pⁿ}`, and take `ε` to be that system. For `p > 2`,
@@ -113,7 +113,7 @@ recognition over `A_inf`.
   normalisation.
 - **The filtration of `D_st`.** The filtration of `K ⊗_{K₀} B_st`, and so of
   `D_K = K ⊗_{K₀} D_st(V)` and of `B⁺_st` in the comparisons of Layer 3, is pulled back along the
-  embedding `K ⊗_{K₀} B_st → B_dR` of PadicPeriodRings §4.1 for the branch of the logarithm with
+  embedding `K ⊗_{K₀} B_st → B_dR` of PadicPeriodRings §§5.4–5.5 for the branch of the logarithm with
   `log π = 0`: it sends `log[π♭]` to `log([π♭]/π)`, an element of `Fil¹B⁺_dR`, and it depends on `π`.
   This is the branch of Kisin's and Breuil's theory (Kisin 2006, (1.1.1) and the proof of
   Proposition 2.1.5), and the one for which 3.1 and 3.2 (b) hold. The branch `log_K(p) = 0` of
@@ -366,7 +366,7 @@ the conditions at `n = 0, 1, 2, …` show inductively that `x ∈ φ^{−r}(μ)^
 and `⋂_r φ^{−r}(μ)^{−1}A_inf = A_inf` (AInfCohomology §AI.0.2, Lemma 3.23 of the source) contradicts the
 minimality. (b): `Ξ` is the `B⁺_dR`-dual of `D_dR(V^∨) ⊗ B⁺_dR`, and `D_dR(V^∨)` is the space of
 `G_K`-equivariant maps `V → B_dR`. (c): apply `φ^{−1}` to (a). *Needs:* 1.3, 1.4; AInfCohomology
-§§AI.0.2, AI.2.2, AI.2.3; PrismaticCohomologyPartIII §§7.13, 7.14; PadicPeriodRings §§4.1–4.3.
+§§AI.0.2, AI.2.2, AI.2.3; PrismaticCohomologyPartIII §§7.13, 7.14; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1, 6.1, 7.3.
 
 **Checks.**
 
@@ -388,7 +388,7 @@ minimality. (b): `Ξ` is the `B⁺_dR`-dual of `D_dR(V^∨) ⊗ B⁺_dR`, and `D
 ### Dependencies
 
 Layer 1; AInfCohomology §§AI.0.2, AI.2.2, AI.2.3; PrismaticCohomologyPartIII §§7.13, 7.14, 7.23;
-PadicPeriodRings §§4.1–4.3.
+PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1, 6.1, 7.3.
 
 ## Layer 3: Breuil's filtered modules over `S` and the Galois action on `A_cris ⊗ 𝔐`
 
@@ -457,7 +457,7 @@ filtrations is proved by induction on the filtration degree, and surjectivity by
 `S`-linearly (the argument of Breuil 1998, proof of Proposition 4.1.1.2, written there for `K = K₀`
 and a strongly divisible lattice). *Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.1,
 R07.4.1, R07.4.31; PadicLocalLanglandsForGL2Qp §0.2; PadicHodgeTheory §§0.5, 0.6;
-gap:breuil-ast-general-K; PadicPeriodRings §4.1.
+gap:breuil-ast-general-K; PadicPeriodRings §§4.1–4.3, 5.1, 5.5, 6.1–6.2.
 
 **Checks.**
 
@@ -559,7 +559,7 @@ the action (a) because `g(X) = [ε(g)]X + [ε(g)] − 1` in `Â_st` (Liu 2008, L
 embedding which agrees with the one induced by `M₁(T)` on `𝔖 ⊗_{φ,𝔖} 𝔐`, because both restrict to
 Kisin's `G_∞`-equivariant comparison of §R07.4.13. *Needs:* 1.3; 3.1; 3.2;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.13, R07.4.31; PadicHodgeTheory §§0.5, 0.6, 3.5;
-gap:breuil-ast-general-K; PadicPeriodRings §§3, 4.1–4.2.
+gap:breuil-ast-general-K; PadicPeriodRings §§4.1–4.3, 5.1, 5.5, 6.1–6.2.
 
 **Checks.**
 
@@ -582,7 +582,7 @@ gap:breuil-ast-general-K; PadicPeriodRings §§3, 4.1–4.2.
 
 Layer 1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.1, R07.4.1, R07.4.6, R07.4.10, R07.4.13,
 R07.4.31; PadicLocalLanglandsForGL2Qp §0.2; PadicHodgeTheory §§0.5, 0.6, 3.5 (with
-gap:breuil-ast-general-K); PadicPeriodRings §§3, 4.1–4.2.
+gap:breuil-ast-general-K); PadicPeriodRings §§4.1–4.3, 5.1, 5.5, 6.1–6.2.
 
 ## Layer 4: Prismatic and logarithmic self-products of the Breuil–Kisin prism
 
@@ -672,7 +672,7 @@ Proposition 2.4.3; injectivity reduces to the transcendence of `θ(μ/ι₀(E))`
 `g(E)/E = 1 + Σ_{i≥1} (E^{(i)}(u)/i!)·u^i([ε]^{c(g)} − 1)^{i−1}·([ε]^{c(g)} − 1)/E` lies in `A^{(2)}_st`,
 because `([ε]^{c(g)} − 1)/E` is `w` times an element of `ℤ_p⟦μ⟧`; `g(E)` is distinguished and divisible
 by `E`, so the ratio of two distinguished elements is a unit (PrismaticCohomology §0.62). *Needs:* 4.1,
-4.2; PadicHodgeTheory §0.5 (`A_max`); PadicPeriodRings §§1.5, 4.1; PrismaticCohomology §§0.62, 0.73,
+4.2; PadicHodgeTheory §0.5 (`A_max`); PadicPeriodRings §§3.1–3.3, 5.2; PrismaticCohomology §§0.62, 0.73,
 0.76.
 
 **Checks.**
@@ -807,7 +807,7 @@ PrismaticCohomologyPartIII §7.8; PrismaticCohomologyPartIV §§8.0a, 8.7.
 ### Dependencies
 
 Layer 3 (for 4.4); PrismaticCohomology §§0.62, 0.73, 0.76; PrismaticCohomologyPartIII §§7.6, 7.8, 7.12,
-7.25; PrismaticCohomologyPartIV §§8.0a, 8.7, 8.20; PadicHodgeTheory §0.5; PadicPeriodRings §§1.5, 4.1.
+7.25; PrismaticCohomologyPartIV §§8.0a, 8.7, 8.20; PadicHodgeTheory §0.5; PadicPeriodRings §§3.1–3.3, 5.2.
 
 ## Layer 5: `(φ, Ĝ)`-modules and the classification of semistable lattices
 
@@ -903,7 +903,7 @@ so `log A(t) = −N·t` defines `N` with `Nφ = pφN`, with the sign of 3.3 (a):
 shows semistability over `K(π_l)` for large `l` and descends it (§4.3). Full faithfulness: a `G_K`-map
 `T̂(M̂) → T̂(M̂′)` comes from a unique morphism of Breuil–Kisin modules (1.1), which is `Ĝ`-equivariant
 after extension because (i) is injective and `G_K`-equivariant. *Needs:* 1.1, 1.3; 3.1, 3.3; 4.4; 5.1,
-5.2; PadicPeriodRings §§4.1–4.3.
+5.2; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1, 5.5, 6.1–6.2, 7.1–7.3.
 
 **Checks.**
 
@@ -968,7 +968,7 @@ and `T̂(M̂)[1/p]` is crystalline. *Needs:* 3.3; 4.3, 4.4; 5.2, 5.4; PadicHodge
 ### Dependencies
 
 Layers 1, 3 and 4; PrismaticCohomologyPartIII §§7.12, 7.21; PadicHodgeTheory §3.5; PadicPeriodRings
-§§4.1–4.3.
+§§3.1–3.3, 4.1–4.3, 5.1, 5.5, 6.1–6.2, 7.1–7.3.
 
 ## Layer 6: Independence of the uniformiser
 
@@ -998,7 +998,7 @@ Liu 2010, Lemma 3.2.2):
 `exp(−log[π♭]N)ỹ` and `exp(−log[π′♭]N)ỹ` differ by `exp(−log[ν]N)`, a finite sum with coefficients in
 `B⁺_cris`; for crystalline `T`, `N = 0`. (c): `x ∈ A_inf` with `φ^n(x) ∈ ker θ` for all `n` lie in `μA_inf`
 (AInfCohomology §AI.0.2), and `μ` is a unit multiple of `φ(𝔱)`, the generator used in Liu's argument.
-*Needs:* 3.3; AInfCohomology §AI.0.2; PadicPeriodRings §3; PadicHodgeTheory §0.5.
+*Needs:* 3.3; AInfCohomology §AI.0.2; PadicPeriodRings §§4.1–4.3; PadicHodgeTheory §0.5.
 
 **Checks.**
 
@@ -1054,7 +1054,7 @@ the lattice `φ*𝔐/Eφ*𝔐`, its statement only: the independence is Liu 2018
 *Proof route.* By 6.1 (a) the isomorphism `A_cris ⊗ 𝒟_π ≅ A_cris ⊗ 𝒟′_{π′}` is compatible with the two
 identifications of `D_st(V)`, and 6.2 identifies the integral structures; reduce modulo `I₊`, and
 modulo `Fil¹B⁺_dR` inside `V ⊗ B⁺_dR`, where `A_cris ⊂ B⁺_dR` does not depend on `π`. *Needs:* 3.2, 3.3;
-6.1, 6.2; PadicPeriodRings §4.1.
+6.1, 6.2; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1.
 
 **Checks.**
 
@@ -1070,8 +1070,7 @@ modulo `Fil¹B⁺_dR` inside `V ⊗ B⁺_dR`, where `A_cris ⊂ B⁺_dR` does no
 
 ### Dependencies
 
-Layers 1, 3 and 5; AInfCohomology §AI.0.2; PrismaticCohomologyPartIII §7.24; PadicPeriodRings §§3,
-4.1; PadicHodgeTheory §0.5.
+Layers 1, 3 and 5; AInfCohomology §AI.0.2; PrismaticCohomologyPartIII §7.24; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1, 5.5; PadicHodgeTheory §0.5.
 
 ## Layer 7: Logarithmic prismatic F-crystals and semistable lattices
 
@@ -1223,7 +1222,7 @@ Layers 1, 4 and 5; PrismaticCohomologyPartII §3.9; PrismaticCohomologyPartIII �
 - Filtered `(φ, N)`-modules, weak admissibility and the semistable equivalence:
   PadicLocalLanglandsForGL2Qp §0.2 and PadicHodgeTheory §§3.4–3.5. Breuil's ring `Â_st` and `B̂⁺_st`:
   PadicHodgeTheory §0.6, asked for every `K` of *Conventions* by gap:breuil-ast-general-K. Period rings
-  and period functors: PadicPeriodRings §§1, 3, 4.
+  and period functors: PadicPeriodRings §§1.1–1.2, 3.1–3.3, 4.1–4.3, 5.1, 5.5, 6.1–6.2, 7.1–7.3.
 - `(φ, Γ)`-modules: PhiGammaModulesAndIwasawaCohomology.
 
 **Outside this roadmap.** Each of the following rests on theory that nothing above needs.
@@ -1257,7 +1256,7 @@ Layers 1, 4 and 5; PrismaticCohomologyPartII §3.9; PrismaticCohomologyPartIII �
 - `BDeRhamPlus`, `BDeRham` (`RingTheory/Perfectoid/BDeRham.lean`): `B⁺_dR` is the `ker θ`-adic
   completion of `A_inf[1/p]` and `B_dR` its localisation at the generators of `ker θ`; for `R = 𝒪_C`
   these are the classical rings. Mathlib gives them no topology and no Galois action; both come from
-  PadicPeriodRings §4.1 (§1.5 for finite `K/ℚ_p`).
+  PadicPeriodRings §§3.1–3.3 for every K of the Conventions, with its §2.1 comparison whenever a valued embedding K→Cp is specified.
 - `PowerSeries`, `WittVector`, `Polynomial.IsEisensteinAt`: `𝔖 = W(k)⟦u⟧` and the Eisenstein polynomial.
 
 ### From Tau Ceti (pinned at `2fd255d`)
@@ -1315,8 +1314,8 @@ Nothing: the pinned Tau Ceti has no Breuil–Kisin, Kisin or `(φ, Ĝ)`-module m
 
 ### From TauCetiRoadmap.PadicPeriodRings, PadicHodgeTheory and PadicLocalLanglandsForGL2Qp
 
-- PadicPeriodRings §§1.5, 3, 4.1–4.3 (`B⁺_dR`, `A_cris`, `B⁺_cris`, `B_st`, `D_st`, `D_dR`, the semistable
-  and crystalline predicates); from §4.1 also the embedding `K ⊗_{K₀} B_st → B_dR` for a chosen branch
+- PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1, 5.5, 6.1–6.2, 7.1–7.3 (`B⁺_dR`, `A_cris`, `B⁺_cris`, `B_st`, `D_st`, `D_dR`, the semistable
+  and crystalline comparison-isomorphism predicates); from §§5.4–5.5 also the embedding `K ⊗_{K₀} B_st → B_dR` for a chosen branch
   of the logarithm, used here with `log π = 0` (*Conventions*), and its change under a change of branch.
 - PadicHodgeTheory §0.5 (`A_max`, `B_st` and its absolute monodromy, the logarithm on `(𝒪_C♭)^×` used
   in 6.1), §0.6 (Breuil's ring, the inverse limit `A_cris⟨X⟩^∧` with `g`, `φ` and `N_π`, and `B̂⁺_st`,
