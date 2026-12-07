@@ -22,7 +22,9 @@ rank is `N ∏_{p ∣ N} (1 + 1/p)`.
 The second concerns fine moduli. A relatively representable, affine and rigid moduli problem is
 representable. Hence, for `N ≥ 3`, ordered bases of `E[N]` over `ℤ[1/N]` are classified by an
 elliptic curve over an affine scheme `Y_full(N)` smooth of relative dimension one over `ℤ[1/N]`,
-and for `N ≥ 4` points of order `N` are classified likewise by `Y₁(N)`.
+and for `N ≥ 4` points of order `N` are classified likewise by `Y₁(N)`. For `N≥4`, embeddings
+`μ_N ↪ E[N]` are classified by a second fine curve `Y_μ(N)`, isomorphic to `Y₁(N)` over
+`ℤ[1/N]` by quotienting elliptic curves by the marked cyclic subgroup.
 
 The third concerns coarse moduli. For every commutative ring `R`, the coarse moduli scheme of
 elliptic curves over `R`-schemes is the affine line `Spec R[j]`, the classifying map being the
@@ -190,22 +192,49 @@ docstring names the headline theorems that are not statable at the pins and what
    used over arbitrary bases. Naive pointwise structures are separate definitions and are compared
    with Drinfeld structures only when `N` is invertible on the base (KM 1.4.4 and §3.7).
 
-5. **Full level and actions.** Ordered bases are written as row vectors. For
+5. **Full level and actions.** Write an ordered basis as the column `F=(P,Q)ᵗ`.
+   Matrices `g∈GL₂(ℤ/Nℤ)` act on the left by `gF=(aP+bQ,cP+dQ)ᵗ`.
+   The right action used in this roadmap is
 
    ```text
-   g = [[a,b],[c,d]] ∈ GL₂(ℤ/Nℤ),
+   F·g = adj(g)F = det(g)g⁻¹F = (dP−bQ, −cP+aQ)ᵗ,
+   g = [[a,b],[c,d]] ∈ GL₂(ℤ/Nℤ).
    ```
 
-   the right action is
+   Mathlib's `Matrix.adjugate_mul_distrib`, `Matrix.det_adjugate` and
+   `Matrix.adjugate_fin_two` give `adj(gh)=adj(h)adj(g)` and
+   `det(adj(g))=det(g)`, hence `(F·g)·h=F·(gh)`. Both actions
+   raise `e_N(P,Q)` to `det(g)`. On `SL₂` the latter is left multiplication by `g⁻¹`;
+   on `GL₂`, inversion alone has the wrong determinant law.
+   The analytic comparison uses `F_τ=(τ/N,1/N)ᵗ`, with
+   `e_N(τ/N,1/N)=ζ_N=exp(2πi/N)`. ModularForms §10D proves this value,
+   and the Tate-frame comparison. ModularCurvesPartII §3.13 proves the marked-family
+   left and right action formulas; the general
+   analytic pairing comparison is ModularCurvesPartII §1.5. Neither is an input to
+   the algebraic constructions here. Classical left `γ∈SL₂(ℤ)` has period γτ
+   and multiplier `(cτ+d)⁻¹`; right γ has period γ⁻¹τ and multiplier `(a−cτ)⁻¹`.
+   ShimuraVarieties §8.13 proves the adelic interpretation for its chosen realization.
+   The point projection retains `Q`, the cyclic projection retains `⟨Q⟩`, and the
+   multiplicative projection inverts `⟨Q⟩→μ_N`, `R↦e_N(P,R)`. Thus `α(e_N(P,Q))=Q`.
+   Their right stabilizers are respectively `a=1,c=0`, `c=0`, and `c=0,d=1`.
 
-   ```text
-   (P,Q)g = (aP + cQ, bP + dQ).
-   ```
+   The full-frame action is a target of §§3.2 and 4.2; the full-to-point
+   naive projection φ↦φ(e₂) is defined in §3.2, and the quotient projection
+   is constructed in §§6.2 and 9.5, including coordinate and equivariance laws in their stated good-level or integral ranges. For the ordinary
+   linear action on `(ℤ/N)²` and generic precomposition on Hom-level problems, use the representation
+   `ρ(g)=adj(g)ᵗ=det(g)g⁻ᵗ` in the full-level right action.
 
-   The full ordered-basis scheme is denoted `Y_full(N)`. Its Weil-pairing determinant takes values
-   in `μ_N^prim`. For a chosen primitive root `ζ`, the corresponding fibre is denoted
-   `Y(N, ζ)`. Statements about connectedness or irreducibility would concern this fixed-pairing
-   fibre, not `Y_full(N)`.
+   For source statements using a row basis `(A,B)` and its first generator,
+   the source-coordinate dictionary is `(A,B)=(Q,−P)`. It intertwines the row
+   action with the displayed right action and preserves the pairing. State
+   KM-numbered results below in our convention through this dictionary; the forgetful morphisms retain their specified frame generators. Balanced structures
+   use §4.2's explicitly oriented quotient-to-character identification.
+   Write `Y₁(N)` only for point-marked curves and `Y_μ(N)` for μ_N-embedding curves;
+   subscripts μ refer to the group scheme, not the level-three coordinate μ.
+
+   The full ordered-basis scheme is `Y_full(N)`, with Weil-pairing determinant in
+   `μ_N^prim`; its fibre over a chosen primitive root `ζ` is `Y(N,ζ)`.
+   Connectedness and irreducibility refer to the fixed-pairing fibre.
 
 6. **Bases.** The integral level problems are defined over `ℤ`. The ring `ℤ[1/N]` is introduced
    only for naive level structures, étaleness, and the affine fine modular curves. A chosen
@@ -1303,6 +1332,11 @@ section is Zariski-locally on the base pointed-isomorphic to a projective Weiers
 (KM 2.2.5–2.2.6; Deligne–Rapoport II.1.1). This is
 the theorem later used to show that a quotient `E/C` again satisfies the local-model condition.
 
+**Invariant differential line.** For π:E→S with zero section e, define
+ω_(E/S) by gluing the free rank-one chart lines generated by the
+Weierstrass invariant differential, using ω=u⁻¹ω′ under a variable change.
+Prove the cocycle law, invertibility and arbitrary-base-change compatibility.
+
 *Needs:* §§0.1, 0.5, 1.1–1.2; JacobianChallenge Layer A (invertible sheaves and divisors), §B.4
 (Riemann–Roch and Serre duality on a curve over a field) and §§C.1–C.2 (higher direct images,
 cohomology and base change, Grauert's theorem); Mathlib `WeierstrassCurve.VariableChange`; Tau Ceti
@@ -1475,6 +1509,10 @@ Convention 3 are Tau Ceti's `TauCeti.GroupScheme.degree` (locally constant by
 `TauCeti.GroupScheme.isLocallyConstant_degree`, multiplicative by `degree_comp`) and
 `TauCeti.GroupScheme.IsogenyOfDegree`.
 
+For a homomorphism f:E→E′, construct f^*:ω_(E′/S)→ω_(E/S), with identity,
+composition and base-change laws. Prove [n]^*=n using the differential of [n].
+These use §1.3’s differential line and the group law.
+
 *Needs:* §§0.5, 1.1–1.5 for the curve-flatness lemma; Tau Ceti `EllipticCurveGeom.toCommGrp`,
 `EllipticCurveGeom.mulBy`, `EllipticCurveGeom.torsion` and the declarations named above,
 `Scheme.Hom.flat_of_flat_pullback_fiberι`, `TauCeti.GroupScheme.degree`,
@@ -1589,7 +1627,11 @@ the uniqueness `eq_factorisationDual`. It uses the cokernel property of `φ`, no
 arbitrary base change, `(φ̂_fac)^_fac = φ`, `[m]^_fac = [m]` and `([m] ∘ φ)^_fac = φ̂_fac ∘ [m]`, and
 `(ψ ∘ φ)^_fac = φ̂_fac ∘ ψ̂_fac` for isogenies of constant degree.
 
-*Needs:* §0.2 and Convention 3; Tau Ceti `TauCeti.GroupScheme.factorisationDual`,
+For an isogeny φ of degree n invertible on S, φ^* is an isomorphism
+on invariant differential lines: (φ̂_fac)^*∘φ^*=[n]^*=n. This uses §2.1's
+pullback laws. On fine universal curves write ω₁ and ω_μ for §1.3's lines.
+
+*Needs:* §§0.2, 2.1 and Convention 3; Tau Ceti `TauCeti.GroupScheme.factorisationDual`,
 `comp_factorisationDual`, `factorisationDual_comp`, `eq_factorisationDual`,
 `TauCeti.GroupScheme.IsogenyOfDegree`, `TauCeti.GroupScheme.degree_comp`.
 
@@ -1647,17 +1689,17 @@ Jacobian endpoint in arbitrary families. For an elliptic curve `E/S`, write `π 
 
 The construction consumes the general line-bundle and descent infrastructure of the Jacobian
 Challenge, but the relative representability and Poincaré theorem in this genus-one setting belong
-to this layer. Construct the canonical principal polarisation
+to this layer. Construct the Abel–Jacobi Picard identification
 
 ```text
-λ_E : E ≅ Pic⁰_{E/S},
-P ↦ 𝒪_E([P]-[0]).
+j_E : E ≅ Pic⁰_(E/S),       P ↦ O_E([P]−[0]).
 ```
 
-With the translation convention `t_P(Q)=Q+P`, fix the sign by writing this line bundle as
-`t_{-P}^*𝒪_E([0]) ⊗ 𝒪_E([0])⁻¹`. Prove that `λ_E` is an isomorphism of group schemes,
-compatible with arbitrary base change. Construct its inverse from degree-one rigidified line
-bundles using the positive-degree cohomology of Layer 1.3.
+With t_P(Q)=Q+P, this is t_(−P)^*O([0])⊗O([0])⁻¹. It is the negative
+of the positive principal polarization λ_E^can=φ_(O([0])), whose value is
+O([−P]−[0]); thus λ_E^can=j_E∘[−1]. The map j_E is a group-scheme
+isomorphism compatible with arbitrary base change; construct its inverse
+from degree-one rigidified line bundles using §1.3's positive-degree cohomology.
 
 Now prove KM 2.5.1. If a scheme morphism `f : E ⟶ E'` lies over `S` and carries zero to zero, use
 pullback on `Pic⁰`, the two Abel–Jacobi identifications, the theorem of the square, and rigidity to
@@ -1680,7 +1722,7 @@ promised after Layer 1.4.
 For every homomorphism `φ : E ⟶ E'`, not only for an isogeny, define the Picard dual
 
 ```text
-φᵗ = λ_E⁻¹ ∘ Pic⁰(φ) ∘ λ_{E'} : E' ⟶ E.
+φᵗ = j_E⁻¹ ∘ Pic⁰(φ) ∘ j_{E'} : E' ⟶ E.
 ```
 
 Prove that this construction is additive, sends zero to zero and identities to identities, reverses
@@ -1717,9 +1759,9 @@ and §§C.1–C.2 (coherent cohomology, cohomology and base change).
   section composed with `π_E` and `i₂ ∘ 0 = c`; without the last factor the restriction would be
   `π_E^*(c^*L₀)⁻¹`, which is nontrivial when the Hodge line is.
 - With `t_P(Q) = Q + P`, `t_{−P}^*𝒪_E([0]) = 𝒪_E([P])`, since `t_{−P}` sends `P` to `0`; so
-  `λ_E(P) = 𝒪_E([P] − [0])`. The opposite convention `t_P^*𝒪_E([0])` gives `𝒪_E([−P] − [0])` and
-  the map `P ↦ λ_E(−P)`, the negative of `λ_E`.
-- Over a field `K`, on `K`-points `λ_E` is Tau Ceti's `WeierstrassCurve.pointAddEquivPicZero`,
+  `j_E(P) = 𝒪_E([P] − [0])`. The opposite convention `t_P^*𝒪_E([0])` gives `𝒪_E([−P] − [0])` and
+  the map `P ↦ j_E(−P)`, the negative of `j_E`.
+- Over a field `K`, on `K`-points `j_E` is Tau Ceti's `WeierstrassCurve.pointAddEquivPicZero`,
   `P ↦ 𝒪(P − O)` from `W.toAffine.Point` to `Pic⁰` of the projective model: a relative statement
   whose `K`-points disagreed with it would have the wrong sign or the wrong base point.
 
@@ -1750,6 +1792,12 @@ E[N] ≅ E[N]ᴰ,
 e_N : E[N] ×_S E[N] ⟶ μ_N.
 ```
 
+Pin the composition and dual-kernel signs as part of the isogeny compatibility:
+for `φ:E→E′` of degree N, `x∈ker φ` and `T∈E[N]`, prove
+`e_N(x,T)=e_φ(x,φ(T))` and `e_N(T,x)=e_{φ̂}(φ(T),x)`.
+Thus `e_{φ̂}(y,x)=e_φ(x,y)⁻¹`. These are statements of group-scheme pairings,
+with the equation normalization fixed in item 8, and commute with arbitrary base change.
+
 Prove, in order:
 
 1. bilinearity and arbitrary base-change compatibility;
@@ -1765,6 +1813,10 @@ Prove, in order:
    separably closed field in which `N` is invertible: the scheme-theoretic pairing evaluated on
    the `K`-points of `E[N]` attached to `N`-torsion points of the Weierstrass equation is the
    equation-level pairing, whose alternation and nondegeneracy are in the library.
+   Explicitly, for N-torsion P,Q, set D_Q=[Q]−[0], choose g with
+   div(g)=[N]^*D_Q and use j_E(Q)=𝒪(D_Q). The Cartier–Nishi value is
+   τ_P^*g/g. AbelianSchemesAndArithmeticModuli A3.5 compares its inverse
+   fibre evaluation through λ_E^can with this value.
 
 Items 5 and 6 are separate principal milestones. The last item fixes the normalisation and is not
 used to construct the pairing.
@@ -1924,8 +1976,14 @@ every residue field of `B` they are étale, finite and surjective over `Ell/B`
 (`hasProperty_etale_…`, `hasProperty_isFinite_…`, `hasProperty_surjective_…`; Loeffler,
 Proposition 3.8.2, states relative representability and étaleness of these two problems over
 `Ell/ℤ[1/N]`, and finiteness and surjectivity are the pinned theorems). `GL₂(ℤ/Nℤ)` acts on the right on `gammaNaive B N` in
-the row-vector convention of Convention 5 (`gammaNaiveAction`), freely over nonempty bases
-(`eq_one_of_gammaNaiveAction_hom_app_eq_self`).
+the ordinary source action `φ↦φ∘g` (`gammaNaiveAction`), freely over nonempty bases
+(`eq_one_of_gammaNaiveAction_hom_app_eq_self`). Its named full-to-point map retains
+φ(e₁). The matrix-labelled action required by Convention 5 is a target here:
+define `φ·g=φ∘ρ(g)` with `ρ(g)=adj(g)ᵗ`, and the full-to-point map by φ(e₂).
+Prove their coordinate, composition, base-change and stabilizer laws, including
+`(P,Q)ᵗ·g=(dP−bQ,−cP+aQ)ᵗ` and invariance of the retained Q under `a=1,c=0`.
+Use the generic `naiveLevelAction` and `naiveLevelMap` on these existing carriers;
+the source module carries its standard linear matrix action.
 
 Owned here is the third problem. Over `ℤ[1/N]`, define a **naive `[Γ₀(N)]`-structure** as a finite
 locally free subgroup scheme `C ⊆ E[N]` of order `N`, étale-locally generated by a single section,
@@ -1951,7 +2009,7 @@ needed only where the two sides must be identified.
 - For `N = 2`, `[−1]` fixes every naive structure, so neither naive problem is rigid; rigidity
   (Layer 3.3) begins at `N = 3` for `[Γ(N)]` and at `N = 4` for `[Γ₁(N)]`.
 
-*Needs:* §§0.3–0.4, 0.7, 2.1; Tau Ceti `ModuliProblem.gammaNaive`, `gammaOneNaive`,
+*Needs:* Tau Ceti naiveLevelAction, naiveLevelMap and zmodProdMulAutEquiv; §§0.3–0.4, 0.7, 2.1; Tau Ceti `ModuliProblem.gammaNaive`, `gammaOneNaive`,
 `gammaNaiveAction`, `gammaNaiveToGammaOneNaive`, `gammaNaiveRelRepData`, `gammaOneNaiveRelRepData`
 with their `hasProperty_etale_…`, `hasProperty_isFinite_…` and `hasProperty_surjective_…`,
 `eq_one_of_gammaNaiveAction_hom_app_eq_self`, `EllipticCurveGeom.IsFiberwiseInjective` and
@@ -2283,7 +2341,7 @@ Three of the four are Tau Ceti's (supplier contracts), over `Ell/B` for every ba
 - the `[Γ(N)]`-structures `gamma B N`: the homomorphisms `φ : (ℤ/Nℤ)² →* E(S)` which are
   Drinfeld bases of `E[N]`, `∑_a [φ a] = E[N]` as closed subschemes (`IsDrinfeldBasis`; KM §3.1
   in the divisor form of its `(ℤ/Nℤ)²`-generators), with the right `GL₂(ℤ/Nℤ)`-action
-  `gammaAction` and the triviality of `[Γ(1)]` (`gammaLevelOneIso`); KM's phrasing, that the
+  `gammaAction` (source action `φ↦φ∘g`) and the triviality of `[Γ(1)]` (`gammaLevelOneIso`); KM's phrasing, that the
   `N²` sections `φ a` form a full set of sections of `E[N]`, is the comparison KM 1.10.1 of
   Layer 4.1;
 - the `[Γ₁(N)]`-structures `gammaOne B N`: the sections of exact order `N` of Layer 4.1 (KM §3.2), with
@@ -2295,22 +2353,31 @@ Three of the four are Tau Ceti's (supplier contracts), over `Ell/B` for every ba
 Base-change functoriality of these three is the library's (`IsDrinfeldBasis.pointsPullback`,
 `IsOfExactOrder.pointsPullback`, `IsCyclicSubgroup.comap`). Owned here is the fourth:
 
-- a balanced `[Γ₁(N)]`-structure as a cyclic subgroup `C ⊆ E[N]`, a Drinfeld generator `P` of
-  `C`, and a Drinfeld generator `Q` of `Cᴰ` (KM §3.3). Equivalently, using Layer 2,
-  `Q` generates the kernel of the dual quotient isogeny. Evaluation gives
+- a balanced `[Γ₁(N)]`-structure as `(C,Q,P̄)`, where C is a cyclic finite locally
+  free subgroup of E[N] of rank N, Q is a Drinfeld generator of C, and P̄ is a
+  Drinfeld generator of `E[N]/C`, viewed in `E/C` as `ker(q̂_C)`.
+  Use §2.5's perfect pairing to define the oriented isomorphism
 
   ```text
-  det(P,Q) = Q(P) ∈ μ_N.
+  β_C : E[N]/C ≅ Cᴰ,       β_C(P̄)(R)=e_N(P,R),
+  det_bal(C,Q,P̄)=β_C(P̄)(Q)=e_N(P,Q).
   ```
 
-For the balanced structure, prove the equivalence with the quotient-isogeny formulation, including
+  Prove `C^⊥=C`, independence of the fppf-local lift P, perfection and arbitrary
+  base-change compatibility. The Drinfeld-generator condition on P̄ is imposed
+  on the finite subgroup `ker(q̂_C)` of E/C; transport it through β_C for the
+  equivalent character formulation. It is not a condition only on geometric points.
+  This fixes the determinant orientation at the definition. In terms of §2.5's
+  kernel pairing, `β_C(P̄)(R)=e_{q̂_C}(q_C(P),R)=e_{q_C}(R,q_C(P))⁻¹`.
+  Source formulas with the other kernel-to-character orientation must be translated
+  through this explicit identification when applying KM §3.3 and its quotient results.
 
-```text
-Cᴰ ≅ ker(q̂_C : E/C ⟶ E),
-```
-
-the orientation of `Q(P)`, compatibility with arbitrary base change, and compatibility with the
-Weil pairing, and prove its base-change functoriality. The relative representability of `[Γ(N)]`
+For the Drinfeld full-level problem construct the matrix-labelled right
+action by precomposition with ρ, using isDrinfeldBasis_comp_mulEquiv_iff,
+with the coordinate, base-change and composition laws of Convention 5.
+The full-to-point and full-to-balanced maps are constructed after inverting N
+in §6.2, and integrally in §9.5 using §§8.8 and 9.4.
+The relative representability of `[Γ(N)]`
 and `[Γ₁(N)]` is Tau Ceti's and that of the balanced problem is §4.4. The cyclicity
 theorem needed to represent `[Γ₀(N)]` is Layer 9.3, which needs the
 Axiomatic Isomorphism Theorem of Layer 8.4.
@@ -2361,9 +2428,10 @@ comparison, the base must also carry a chosen primitive root
 ζ : S ⟶ μ_N^prim,
 ```
 
-for example `S/Spec ℤ[1/N,ζ_N]`. On the determinant-`ζ` locus, forgetting `(C,Q)` identifies a
-balanced structure with a naive `[Γ₁(N)]`-structure: `C` is generated by `P`, and there is a unique
-Drinfeld generator `Q` of `Cᴰ` satisfying `Q(P)=ζ`. The naive `[Γ₀(N)]` carrier of Layer 3.2 is
+for example `S/Spec ℤ[1/N,ζ_N]`. On the determinant-ζ locus, retaining Q identifies
+a balanced structure `(C,Q,P̄)` with a naive `[Γ₁(N)]`-structure. Here `C=⟨Q⟩` and
+P̄ is the unique generator with `β_C(P̄)(Q)=ζ`. For a full frame its balanced
+determinant is e_N(P,Q), so its fibre over ζ is the e_N(P,Q)=ζ fibre. The naive `[Γ₀(N)]` carrier of Layer 3.2 is
 identified with `gammaZero` over `ℤ[1/N]` through the generators: a subgroup étale-locally
 generated by a section of order `N` in every fibre is cyclic in the sense of Layer 4.1, and conversely a
 Drinfeld generator has order `N` in every fibre where `N` is invertible.
@@ -2462,7 +2530,8 @@ The relative representability of `[Γ₀(N)]` is §9.4.
 ## Layer 5: affine fine modular curves after inverting `N`
 
 The sources of this layer are KM 2.7.2, 3.7.1, 4.7.0 and Corollary 4.7.2, and Loeffler 3.3.4, 3.3.6, 3.4.4
-and §3.8. It builds the fine affine curves over `ℤ[1/N]`: `Y₁(N)` for `N ≥ 4`, the full
+and §3.8; for the multiplicative marking, Fütterer, Chapter II §3.4. It builds the fine affine
+curves over `ℤ[1/N]`: `Y₁(N)` and `Y_μ(N)` for `N ≥ 4`, the full
 ordered-basis curve `Y_full(N)` for `N ≥ 3` with its determinant, and the twisted curve `Y(ρ)`.
 
 ### 5.1 Tate normal form and `Y₁(N)` for `N≥4`
@@ -2560,6 +2629,72 @@ every level; `Y₁(N)` is the locus of elliptic curves in the case `Γ₁(N)`. T
 the level and include the cusps. None of them contains the universal property of the Tate normal
 form over a base, for which KM remains the locator.
 
+### 5.1a Multiplicative level and `Y_μ(N)`
+
+Work over `B=Spec ℤ[1/N]`, with arbitrary base changes. A multiplicative level on E/S
+is a closed immersion `α:μ_{N,S}↪E[N]`; isomorphisms carry the immersion to the
+immersion and pullback is base change. Define the problem for every N≥1.
+
+1. **Relative moduli and fine curve.** Prove relative representability, finiteness,
+   étaleness and surjectivity over Ell/B, of rank `N²∏_{p∣N}(1−p⁻²)`, using the
+   closed-immersion locus of the finite étale Hom scheme of §0.6. Étale locally a
+   primitive root identifies it with the exact-order point problem. Deduce rigidity
+   for N≥4 from §3.3 and representability from §3.5, obtaining `Y_μ(N)` with its
+   universal elliptic curve E_μ and immersion. Prove arbitrary-base-change compatibility,
+   affineness and smoothness of relative dimension one by descent from the point problem
+   over the finite étale cyclotomic cover. This construction does not use the quotient
+   isogeny equivalence below. At N≤3 retain the moduli problem and its inertia; §6.3
+   supplies its coarse space through §6.2's multiplicative quotient.
+2. **Quotient-isogeny equivalence.** For a point-marked `(E,R)`, put `C=⟨R⟩` and
+   `φ:E→E′=E/C`. Define the marking on `ker φ̂⊂E′[N]` by
+
+   ```text
+   α(e_N(R,T))=φ(T)       (T∈E[N], fppf locally).
+   ```
+
+   Prove existence and uniqueness using `C^⊥=C` and `ker φ̂=φ(E[N])`.
+   For the converse, put `ψ:E→E″=E/α(μ_N)` and define the unique generator
+   `R″∈ker ψ̂` by
+
+   ```text
+   α(e_N(R″,T″))=ψ̂(T″)       (T″∈E″[N], fppf locally).
+   ```
+
+   Equivalently `e_{ψ̂}(R″,α(ζ))=ζ`, or `e_ψ(α(ζ),R″)=ζ⁻¹` for every ζ.
+   Prove the equivalence of these formulas, exact order, arbitrary-base-change
+   compatibility, and that the two functors are inverse. Pin the unit and counit
+   to the isomorphisms induced by the dual isogenies: composing the two quotient
+   maps and these identifications gives [N], with no point inversion.
+   The equivalence is over base schemes, not over Ell/B: it changes the curve.
+   For N≥4 it induces `W_N:Y₁(N)≅Y_μ(N)`; the universal target curve is the
+   quotient of the universal source curve, related by the universal degree-N isogeny φ.
+3. **Differentials and diamonds.** Use §1.3's `ω₁=ω_{E₁/Y₁(N)}` and
+   `ω_μ=ω_{E_μ/Y_μ(N)}`. Pullback by the specified quotient isogeny φ gives
+   `φ^*:W_N^*ω_μ≅ω₁`; prove base-change and tensor-power compatibility.
+   The map from the dual isogeny instead has composite [N]^*, hence factor N.
+   Define `⟨a⟩₁(E,R)=(E,aR)` and `⟨a⟩_μ(E,α)=(E,α∘[a])` for a unit a,
+   and prove `W_N∘⟨a⟩₁=⟨a⁻¹⟩_μ∘W_N`. These are the diamonds of §6.2.
+
+For the analytic family, W_N, pairing-value and differential comparisons,
+ModularForms §10D proves the W_N, Tate pairing and differential formulas;
+ModularCurvesPartII §3.13 proves the marked-family action formulas. None is
+an input to the algebraic constructions of this subsection.
+
+**Checks.**
+
+- At N=3 the curve `y²+y=x³` with the order-three marking at `(0,0)` has a
+  nontrivial order-three automorphism after adjoining ζ₃, so the fine bound N≥4 is sharp.
+- On the inverse construction, replacing its specified ζ⁻¹ kernel-pairing
+  condition by ζ returns −R under the dual-isogeny identification.
+
+*Needs:* §§0.2, 0.5–0.6, 1.3, 2.1–2.5, 3.2–3.5 and 5.1. The relative moduli and fine
+construction in item 1 use §§0.2, 0.5–0.6, 1.3, 2.1, 3.2–3.5 and 5.1; the isogeny comparison
+in item 2 additionally uses §§2.2 and 2.4–2.5.
+
+**Further source.** Fütterer, Chapter II §3.4, pp.95–96, gives the quotient-isogeny
+isomorphism between the point and multiplicative models and its Atkin–Lehner
+interpretation; the displayed pairing identities specify the signs used here.
+
 ### 5.2 Full ordered bases and fixed pairing
 
 For `N ≥ 3`, the rigidity of the naive full-level problem (KM 2.7.2, `isRigid_gammaNaive`) and its
@@ -2588,7 +2723,7 @@ representability over `ℤ[1/N]`.
 Define `μ_N^prim` by the cyclotomic polynomial `Φ_N`, and prove that over `ℤ[1/N]` it is the
 open-and-closed exact-order-`N` locus in `μ_N`, finite étale of rank `φ(N)`. Construct:
 
-- the right `GL₂(ℤ/Nℤ)`-action using the row-vector convention;
+- the adjugate right `GL₂(ℤ/Nℤ)`-action of Convention 5;
 - the determinant map
 
   ```text
@@ -2599,7 +2734,7 @@ open-and-closed exact-order-`N` locus in `μ_N`, finite étale of rank `φ(N)`. 
 - the formula
 
   ```text
-  det_N((P,Q)g) = det_N(P,Q)^det(g);
+  det_N((P,Q)ᵗ·g) = det_N(P,Q)^det(g);
   ```
 
 - for a chosen primitive root `ζ`, the fibre `Y(N,ζ)` over `ℤ[1/N,ζ_N]`;
@@ -2627,11 +2762,12 @@ components. No connectedness or irreducibility theorem is asserted.
   the representing scheme is empty and every clause of the statement holds vacuously.
 - `𝔸²_B ⟶ B` is affine and smooth and is not a relative curve: the clause on the relative
   dimension is what a statement with `Smooth` alone would lose.
-- For `g = [[0,1],[1,0]]`, `(P, Q)g = (Q, P)` and `det g = −1`, and the formula gives
-  `e_N(Q, P) = e_N(P, Q)⁻¹`, as alternation requires; for `g = [[a,0],[0,1]]` it gives
-  `e_N(aP, Q) = e_N(P, Q)^a`. A left action `(P, Q) ↦ (aP + bQ, cP + dQ)` would have the same
-  determinant law but would compose in the opposite order: `(PQ·g)·h = PQ·(gh)` holds for the row
-  action and fails for it when `g` and `h` do not commute.
+- Left multiplication by `[[0,1],[1,0]]` exchanges P and Q and inverts the pairing.
+  The right action of that matrix gives `(-Q,-P)`, also of inverse pairing.
+  Right `diag(a,1)` gives `(P,aQ)` and pairing `e_N(P,Q)^a`.
+  For `g=[[1,1],[0,1]]`, `h=[[1,0],[1,1]]`,
+  `(F·g)·h=(P−Q,−P+2Q)ᵗ=F·(gh)`, whereas
+  `(F·h)·g=(2P−Q,−P+Q)ᵗ`; this tests the composition order.
 
 *Needs:* for the representability of `Y_full(N)`, §§3.2, 3.3 and 3.5 with Tau Ceti
 `ModuliProblem.gammaNaive`, `isRigid_gammaNaive`, `gammaNaiveRelRepData` and its
@@ -2654,14 +2790,17 @@ finite étale group scheme `V_ρ/ℚ` with pairing.
 Construct the moduli scheme explicitly:
 
 1. construct the finite étale frame torsor
-   `W = Isom((ℤ/N)²,V_ρ)`;
+   `W = Isom((ℤ/N)²,V_ρ)`, with right action `f·g=f∘r(g)`;
+   here `r(g)=adj(g)ᵗ` is the full-level matrix representation of Convention 5,
+   distinct from the subscript ρ recording the supplied Galois module;
 2. form `Y_full(N)×W`;
 3. for a frame `f:(ℤ/N)²≅V_ρ`, cut out the open-and-closed locus on which
    `e_N(P,Q)=⟨f(e₁),f(e₂)⟩`, and prove invariance under the diagonal `GL₂`-action from the
    determinant transformation laws on both sides;
 4. let `GL₂(ℤ/Nℤ)` act diagonally and form the finite free quotient;
 5. prove that its `T`-points are exactly pairing-preserving isomorphisms
-   `E[N]≅V_{ρ,T}`;
+   `E[N]≅V_{ρ,T}` via `(φ,f)↦f∘φ⁻¹`; prove invariance because both
+   frames are precomposed with the same matrix r(g);
 6. use Layer 3.3 to prove that the diagonal action is free, use finite étale descent to prove that
    the quotient is a smooth affine curve `Y(ρ)/ℚ`, and establish its field-points description.
 
@@ -2745,8 +2884,9 @@ does not remove the transcendental input named in Scope and ownership.
 
 ### Dependencies
 
-Layers 0–3 (§§0.3–0.5, 1.1–1.4, 2.1, 2.5, 3.2–3.3, 3.5), and §4.3 for the Drinfeld form of §5.1
-item 4. Tau Ceti: the Tate normal form and `Y₁(N)`, the level-three normal form, the naive level
+Layers 0–3 (§§0.1–0.6, 1.1–1.4, 2.1–2.5, 3.1–3.5), and §4.3 for the Drinfeld form of §5.1
+item 4. The β_C orientation is defined in §4.2; the good-level maps of §6.2
+and integral maps of §9.5 use it in their respective ranges. Tau Ceti: the Tate normal form and `Y₁(N)`, the level-three normal form, the naive level
 problems and their rigidity, finite étale schemes over a field, affine invariant quotients, and the
 algebraic reduction of geometric irreducibility.
 
@@ -2867,17 +3007,18 @@ that stack.
 
 ### 6.2 The standard quotient problems after inverting `N`
 
-State the seven identifications of KM 7.4.2, with the row-vector convention fixed above, and prove
-each of them after inverting `N`, where `[Γ₀(N)]` is the naive problem of Layer 3.2 and the other
+State the first seven identifications below as KM 7.4.2 expressed through Convention 5's
+source-coordinate dictionary and §4.2's balanced orientation; prove the eighth for
+the multiplicative problem of §5.1a. Prove each after inverting `N`, where `[Γ₀(N)]` is the naive problem of Layer 3.2 and the other
 problems are identified with their naive forms by Layer 4.3.
 
 1. For `d∣N`, the map `(P,Q)↦((N/d)P,(N/d)Q)` identifies `[Γ(d)]` with `[Γ(N)]` modulo
    the subgroup congruent to the identity modulo `d`.
-2. The map `(P,Q)↦(P,Q mod P)` identifies balanced `[Γ₁(N)]` with the quotient by
+2. The map `(P,Q)↦(⟨Q⟩,Q,P mod Q)`, with β_C and determinant as in §4.2, identifies balanced `[Γ₁(N)]` with the quotient by
    `{[[1,b],[0,1]]}`.
-3. The map `(P,Q)↦P` identifies `[Γ₁(N)]` with the quotient by
+3. The map `(P,Q)↦Q` identifies `[Γ₁(N)]` with the quotient by
    `{[[1,b],[0,d]] : d∈(ℤ/Nℤ)ˣ}`.
-4. The map `(P,Q)↦⟨P⟩` identifies `[Γ₀(N)]` with the quotient by the upper triangular Borel.
+4. The map `(P,Q)↦⟨Q⟩` identifies `[Γ₀(N)]` with the quotient by the upper triangular Borel.
 5. Forgetting the dual generator identifies `[Γ₁(N)]` as the quotient of balanced
    `[Γ₁(N)]` by `1×(ℤ/Nℤ)ˣ`.
 6. Forgetting both generators but retaining the kernel identifies `[Γ₀(N)]` as the quotient
@@ -2885,30 +3026,49 @@ problems are identified with their naive forms by Layer 4.3.
 7. The map `(E,P)↦(E,⟨P⟩)` identifies `[Γ₀(N)]` as the quotient of `[Γ₁(N)]` by
    `(ℤ/Nℤ)ˣ`.
 
-The identifications over `ℤ` need the regularity theorems and are Layer 9.5.
+8. The map `(P,Q)↦α`, where α is the inverse of
+   `β_{⟨Q⟩}(P mod Q):⟨Q⟩→μ_N`, identifies the multiplicative problem with the
+   quotient by `{[[a,b],[0,1]] : a∈(ℤ/N)ˣ}`. It factors through the balanced
+   problem by forgetting Q. For `(C,Q,P̄)` the character β_C(P̄) is an isomorphism
+   after inverting N; its inverse gives α and `α(det_bal)=Q`.
+   Its μ-diamond `α↦α∘[a]` corresponds to `P̄↦a⁻¹P̄` on the character side.
+   This inverse-character construction is asserted only after inverting N;
+   the integral balanced problem retains both Drinfeld generators.
 
-Record the diamond action on `[Γ₁(N)]` as `P↦aP`; inside `SL₂` it is `P↦d⁻¹P`, not `P↦dP`.
+For balanced scalings `(Q,P̄)↦(uQ,vP̄)`, the determinant is raised to uv.
+Upper triangular right labels give u=a and v=d, so the balanced and full
+pairing determinants agree under every level action.
+
+The integral forms of the first seven identifications use Layer 9.5's regularity
+theorems. The eighth concerns the good-level multiplicative problem.
+
+Record the geometric diamond on a point-marked pair `(E,R)` as `R↦uR`. For an
+upper triangular right label `g=[[a,b],[0,d]]`, the retained generator transforms as
+`Q↦aQ`, whereas the multiplicative marking transforms as `α↦α∘[d⁻¹]`.
+A classical left label is inverse to the right label on `SL₂`; its lower-right entry d
+therefore gives `Q↦dQ` and `α↦α∘[d]`, agreeing with the classical diamond convention.
 After inverting `N`, prove the action of `det H` on determinant fibres, the naive quotient-rigidity
 criterion, and the semi-Borel rigid case for `N≥4` using KM 2.7.4. None is promoted to an integral
 Drinfeld-rigidity theorem.
 
-*Needs:* §§2.5, 3.2–3.3, 4.3, 5.2, 6.1; Tau Ceti `ModuliProblem.gammaNaiveAction`,
-`gammaNaiveToGammaOneNaive`, `gammaOneToGammaZero`, `isRigid_gammaOneNaive`.
+*Needs:* §§2.5, 3.2–3.3, 4.2–4.3, 5.1a–5.2, 6.1; the Convention-5
+matrix action and Q-projection of §3.2; Tau Ceti naiveLevelAction,
+naiveLevelMap, zmodProdMulAutEquiv, gammaOneToGammaZero and isRigid_gammaOneNaive.
+The first-vector projection and untwisted matrix action at the pin are source
+APIs, not the second-vector target used in these quotient formulas.
 
 **Checks.**
 
 - The Borel `B = {[[a,b],[0,d]]}` has index `|GL₂(ℤ/Nℤ)|/|B| = N ∏_{p ∣ N}(1 + 1/p)`, the degree of
   `[Γ₀(N)]` of item 4; for `N = p` prime it is `(p² − 1)(p² − p)/((p − 1)² p) = p + 1`, the number of
-  lines in `𝔽_p²`. The lower triangular group, which fixes `⟨Q⟩` rather than `⟨P⟩` in the row
-  convention, has the same index, so the index does not detect the convention; item 4's map
-  `(P, Q) ↦ ⟨P⟩` does.
-- In `SL₂`, `[[a,0],[0,d]]` with `ad = 1` sends `(P, Q)` to `(aP, dQ)`, so the diamond operator
-  indexed by the lower-right entry `d` acts by `P ↦ d⁻¹P`; indexing it by `d` and acting by
-  `P ↦ dP` inverts every diamond operator.
+  lines in `𝔽_p²`. Under the adjugate right action the upper triangular group preserves
+  `⟨Q⟩`, while the lower triangular group preserves `⟨P⟩`; item 4 keeps `⟨Q⟩`.
+- Right `diag(a,d)` sends `(P,Q)ᵗ` to `(dP,aQ)ᵗ`. A classical left label
+  `diag(a,d)∈SL₂` instead sends it to `(aP,dQ)ᵗ`; its lower-right entry gives the
+  geometric diamond on Q without an extra inversion.
 
 **Further sources.** Česnavičius, §4.1.2 and Proposition 6.3, treat every subgroup `H` uniformly in
-the language of stacks. The seven cases are not listed there, and the row-vector convention has to
-be matched by hand.
+the language of stacks. The seven cases are not listed there; use the action and forgetful maps of Convention 5.
 
 ### 6.3 Coarse moduli schemes
 
@@ -2994,7 +3154,7 @@ The Lean statement is `smoothOfRelativeDimension_one_of_isCategoricalQuotient` i
 locally noetherian base with regular local rings.
 
 Apply it once, in the vocabulary of Layer 10: for `N ≥ 4`, `Y₁(N)/ℤ[1/N]` is a smooth affine
-relative curve (Layer 5.1, items 4 and 6) carrying the diamond action `P ↦ aP` of Layer 6.2, on which `−1` acts trivially, so for
+relative curve (Layer 5.1, items 4 and 6) carrying the point diamond `(E,R)↦(E,aR)` of Layer 6.2, on which `−1` acts trivially, so for
 every `H ≤ (ℤ/Nℤ)ˣ/{±1}` the quotient `Y_H := Y₁(N)/H` is a smooth affine relative curve over
 `ℤ[1/N]`; by KM 8.1.5 above it is the coarse scheme `M([Γ₁(N)]/H)`. The interior smoothness of
 `Y_H` used in Layer 10 is this application and nothing else. Smoothness of `Y_H` is not deduced
@@ -3755,8 +3915,9 @@ fixing `x_j` for every `j ≠ i`, the ring `A^{H₁×⋯×H_n}` is regular with 
   `A = k[[x, y]]` in characteristic `2` the involution `y ↦ y + x` fixes `x`, and `y + x` is not a
   unit multiple of `y` (it is nonzero modulo `y`); `N(y) = y² + xy`, `A^H = k[[x, y² + xy]]` and
   `A = A^H ⊕ A^H y`, two generators and a regular quotient. This is the shape of the unipotent
-  element `[[1,1],[0,1]]` of the semi-Borel of Layer 8.9, which sends `X(Q)` to
-  `X(P + Q) = F(X(P), X(Q))`, congruent to `X(P)` modulo `X(Q)`.
+  element `[[1,1],[0,1]]` of the semi-Borel of Layer 8.9: it fixes `X(Q)` and
+  sends `X(P)` to `X(P−Q)=F(X(P),[−1]X(Q))`, congruent to `[−1]X(Q)` modulo
+  `X(P)`. Take `(x,y)=(X(Q),X(P))` in the displayed local-ring model.
 - The residue field must be perfect. On `A = k[[y]]` with `k = 𝔽_p(t)` the continuous automorphism
   `t ↦ t + y`, `y ↦ y` has order `p` and induces the identity on `k`, and `n = 1` leaves no
   parameter to fix; it fixes `y`, so `N(y) = y^p` is not a parameter of `A^H`, and `1, y` are
@@ -3884,10 +4045,13 @@ KM 7.6.1:
 - for `p^n`, the quotients of `[Γ(p^n)]` by subgroups of the semi-Borel or by product
   subgroups `H₁×H₂` of the diagonal Cartan are regular of dimension two and finite flat
   over `Ell`; the projections from `[Γ(p^n)]` to those quotients are finite flat. The semi-Borel
-  is the group `{[[1,b],[0,d]]}` of Layer 6.2, item 3, the stabiliser of `P` in the convention
-  `(P,Q)g = (aP + cQ, bP + dQ)`. This clause is `regular_quotient_gamma_primePow` in
-  `Suggested.lean`, for a finite group `H` mapping injectively to `GL₂(ℤ/pⁿℤ)` and acting through
-  the pinned `gammaAction`, and for every Katz–Mazur quotient formed on `gammaRelRepData`: the
+  is the group `{[[1,b],[0,d]]}` of Layer 6.2, item 3, the stabiliser of `Q` under the adjugate right action
+  `(P,Q)ᵗ·g = (dP−bQ,−cP+aQ)ᵗ`. Require this clause for every finite group H
+  mapping injectively to `GL₂(ℤ/pⁿℤ)` and acting through Convention 5, and for
+  every Katz–Mazur quotient on `gammaRelRepData`. The compiled prototype
+  `regular_quotient_gamma_primePow` in `Suggested.lean` states the source-coordinate
+  version using the ordinary pinned action; transport its regularity conclusion
+  through Convention 5's source dictionary to obtain the required version: the
   quotient is finite flat of constant positive rank and regular of dimension two, and the
   projection is finite flat of degree `|H|`;
 - for subgroups `G,H⊆(ℤ/p^nℤ)ˣ`, the quotients of balanced `[Γ₁(p^n)]` by `G×H` and of
@@ -3899,9 +4063,10 @@ KM 7.6.1:
 
 **Checks.**
 
-- The pinned action sends the pair `(P, Q)` of a matrix `[[a,b],[c,d]]` to `(aP + cQ, bP + dQ)`,
-  so `[[1,b],[0,d]]` gives `(P, bP + dQ)` and fixes `P`, while the transpose `[[1,0],[c,d]]` gives
-  `(P + cQ, dQ)` and does not: the semi-Borel condition is on the entries `a = 1`, `c = 0`.
+- The canonical action of Convention 5 sends `(P,Q)ᵗ` to `(dP−bQ,−cP+aQ)ᵗ`.
+  Thus `[[1,b],[0,d]]` gives `(dP−bQ,Q)` and fixes Q, with `a=1,c=0`.
+  For the source action `gammaAction`, the same semi-Borel fixes the first vector;
+  its translated regularity statement follows from Convention 5's source dictionary.
 - `H = 1` gives `[Γ(pⁿ)]` and the full semi-Borel gives `[Γ₁(pⁿ)]` (Layer 6.2, item 3, over `ℤ` by
   Layer 9.5), both regular by Layer 8.8; the degree `|H| = pⁿ φ(pⁿ)` of the projection agrees with
   the ranks after inverting `p`: `p^{4n}(1 − 1/p)(1 − 1/p²)` for `[Γ(pⁿ)]` against
@@ -4119,13 +4284,20 @@ morphism from the stack of `Γ₁(N)`-structures to that of `Γ₀(N)`-structure
 
 ### 9.5 The standard quotient identifications over `ℤ`
 
-Prove the seven identifications of Layer 6.2 over `ℤ`. After adjoining an arbitrary representable
+Prove the first seven identifications of Layer 6.2 over `ℤ`, with the balanced
+orientation of §4.2. The eighth identification concerns only the good-level μ_N problem. After adjoining an arbitrary representable
 étale rigidifier, prove that source and target are finite normal schemes over the rigidifier and
 are the normalisation in the same finite étale algebra over the generic open, where the
 identification is that of Layer 6.2. Invoke a separately proved uniqueness theorem for
 normalisation to obtain the integral isomorphism. A comparison on field-valued points is not a
 proof in residue characteristic dividing `N`. Normality of the problems involved is supplied by
 the regularity theorems of Layers 8.8 and 9.4.
+
+In the integral full-to-point and full-to-balanced identifications, prove that
+Q generates a cyclic rank-N subgroup and P mod ⟨Q⟩ is a Drinfeld generator
+of the quotient, and that (P,Q)↦(⟨Q⟩,Q,P mod Q) has determinant e_N(P,Q).
+Use the universal-case flatness of §§8.8 and 9.4 and KM 5.5.2, 5.5.7
+(Conrad, Theorem 2.3.2(2)); this supplies the maps announced in §4.2.
 
 *Needs:* §§3.5, 6.1–6.2, 8.8, 9.4; Mathlib `Scheme.Hom.normalization` with `normalizationDesc` and `normalization.hom_ext`.
 
@@ -4212,7 +4384,7 @@ the Layer 6.2 quotient data), including the two ends `Y₁(N)` (`H = 1`, a fine 
 not an additional member indexed by `H`; the rank and cusp-count formulae below apply only
 to the diamond quotients. Every unqualified `Y_H`, `X_H`, `Cusps_H` in this layer quantifies
 over exactly this class — not the
-seven identifications of Layer 6.2 as a list, and not arbitrary finite quotients of Layer 6, for which
+first seven, integral identifications of Layer 6.2 as a list, and not arbitrary finite quotients of Layer 6, for which
 none of the assertions below is made. `N ≥ 5` prime is a standing hypothesis of the whole layer:
 §§10.3 and 10.4 use Mazur's normalisation `n = num((N−1)/12)` and his Table 1, which are stated
 for prime level, and no composite-level assertion is made here. Per-item hypotheses beyond
@@ -4361,7 +4533,7 @@ divisor `Cusps₀(N) = [∞] + N[0]`, not a disjoint union of two reduced sectio
 nonreduced base change `T`, write `D₀ × T` for the base-changed cusp model; do not
 identify it with the absolute reduction of `Cusps₀(N) × T`, since reduction does not
 commute with arbitrary base change; the coarse `j`-map has
-ramification index `1` along `∞` and `N` along `0`, computed from the Tate parameter — 
+ramification index `1` along `∞` and `N` along `0`, computed from the Tate parameter —
 Mazur states the un/ramifiedness for the **stack** morphism `ℳ₀(N) → ℳ(1)`; what this
 roadmap states and proves is the coarse-index computation, and no stack-to-coarse comparison
 is claimed; and the extension of the Atkin–Lehner involution `w_N` from `Y₀(N)` (the map
@@ -4568,6 +4740,15 @@ position.
 
 ## Downstream consumers
 
+- ModularForms §§8.0, 10D and GL2AutomorphicRepresentationsAndTransfer R16.6.7
+  consume §§2.5, 5.1a and 6.2 for arithmetic sections and the normalized q-expansion.
+- ShimuraVarieties §8.14 and PELModuli M5.3 consume the point, multiplicative
+  and cyclic frame quotients with the Convention-5 stabilizers.
+- HilbertModularVarietiesAndShimuraCurves H5.1 and PadicFamilies §0.1 use
+  the direct multiplicative curve; coefficient-lattice and Jacobian consumers
+  distinguish its rational structure from that of point-marked Y₁.
+
+
 - SchemeAndStackFoundations names Layers 0.2–0.7 (group objects and finite locally free group
   schemes, affine invariant quotients, finite étale schemes and Galois sets, effective descent,
   Weil restriction, and the Grassmannian), Layer 0.9 (strict henselisation and the regular locus),
@@ -4584,7 +4765,8 @@ position.
   §§1–2 between this roadmap and others is the Mazur interface under Scope and ownership.
 - ModularCurvesPartII imports the layers of this roadmap, cited by the lettered labels below
   (generalized elliptic curves, integral compactifications and the analytic comparison are built
-  there); its §6.5 discharges the connectedness hypothesis of §5.3 for `Y(ρ)`.
+  there). Its multiplicative level is §5.1a's problem through the eighth quotient
+  of §6.2, with the same frame and β_C orientation; its §6.5 discharges the connectedness hypothesis of §5.3 for `Y(ρ)`.
 - FiniteFlatGroupsAndIntegralPadicHodgeTheory consumes the finite locally free group schemes,
   quotients, finite étale schemes and descent of §§0.2–0.5, the elliptic quotients of §2.2 and the
   torsion towers of §§7.1 and 7.3, cited by the labels 0B–0E, 2B and 7E.
@@ -4637,7 +4819,7 @@ is Layer 2.2), and an anchor `#layer-n-…` of a layer heading resolves as the b
 | Layer 4B | Layer 3.4 |
 | Layer 4C | Layer 3.5 |
 | Layer 4D | Layer 0.9 (henselisation and regular local rings) and Layer 3.6 (the moduli-theoretic statements) |
-| Layer 5A | Layer 5.1 |
+| Layer 5A | Layer 5.1 (point-marked Y₁; distinct from §5.1a) |
 | Layer 5B | Layer 5.2 |
 | Layer 5C | Layer 5.3 |
 | Layer 7A | Layer 8.1 |
@@ -4721,7 +4903,9 @@ the moduli theory of Katz and Mazur built on it:
   (Layer 3);
 - KM 1.10.1, 1.10.5 and 1.10.13, balanced `[Γ₁(N)]`, the balanced and `[Γ₀(N)]` comparisons, and
   the étaleness of `[Γ₁(N)]` where `N` is invertible (Layer 4);
-- the relative dimension of `Y₁(N)`, the full ordered-basis scheme `Y_full(N)` for `N ≥ 3` with
+- the relative dimension of point-marked `Y₁(N)`, the multiplicative problem,
+  `Y_μ(N)` for N≥4, its universal differential line and quotient-isogeny map W_N,
+  the full ordered-basis scheme `Y_full(N)` for `N ≥ 3` with
   its determinant and fixed-pairing fibres, and the twisted curve `Y(ρ)` for `N ≥ 3` (Layer 5);
 - quotient problems, coarse moduli schemes, the smoothness of finite quotients of curves, the
   curves `Y_H` and the coarse `j`-line over `ℤ` and over every ring (Layer 6);
@@ -4875,6 +5059,9 @@ This is more general than the statement of Mazur II §1 for prime level, and inc
 ## Exact supplier contracts
 
 ### From Mathlib
+
+Matrix.adjugate_mul_distrib, Matrix.det_adjugate and Matrix.adjugate_fin_two
+supply the two-dimensional adjugate composition, determinant and coordinate formulas.
 
 The following are consumed as they stand.
 
@@ -5170,8 +5357,10 @@ The following are consumed as they stand.
   `ModuliProblem.homLevel` of file `HomLevel.lean`), and `ModuliProblem.IsRigid.of_hom` (file
   `ModularCurve/ModuliProblem.lean`): the naive problems `[Γ₁(N)]` and `[Γ(N)]` over `Ell/B` for
   every base `B`, as fibrewise-injective homomorphisms from `ℤ/Nℤ` and from `(ℤ/Nℤ)²`; the right
-  action of `GL₂(ℤ/Nℤ)` on the latter in the row-vector convention of Convention 5, free over
-  nonempty bases; the forgetful map `[Γ(N)] ⟶ [Γ₁(N)]`; rigidity of the naive `A`-structures
+  source action `φ↦φ∘g` of `GL₂(ℤ/Nℤ)` on the latter, free over
+  nonempty bases, and the source forgetful map retaining φ(e₁). Convention 5's
+  action uses precomposition with ρ(g) and its projection retains φ(e₂); their
+  coordinate and equivariance laws are the targets of §3.2. The library also supplies rigidity of the naive `A`-structures
   whenever `A` has elements `a`, `b` with `a² ≠ 1`, `b ≠ 1`, `b ≠ a^{±1}`, hence of `[Γ(N)]` for
   `N ≥ 3` and of `[Γ₁(N)]` for `N ≥ 4`, with no hypothesis on `B` (KM 2.7.2), and the transfer
   of rigidity along a morphism of moduli problems; relative representability of both problems
@@ -5185,7 +5374,7 @@ The following are consumed as they stand.
   `hasProperty_isFinite_gammaOneRelRepData` (file `Gamma/One.lean`), `gammaZero` and
   `gammaOneToGammaZero` (file `Gamma/Zero.lean`): the Drinfeld problems `[Γ(N)]` (Drinfeld
   bases), `[Γ₁(N)]` (points of exact order `N`) and `[Γ₀(N)]` (cyclic subgroups of order `N`)
-  over `Ell/B` for every base, the `GL₂(ℤ/Nℤ)`-action on the first, the triviality of `[Γ(1)]` and
+  over `Ell/B` for every base, the source action `φ↦φ∘g` on the first, the triviality of `[Γ(1)]` and
   `[Γ₁(1)]`, the morphism `(E, P) ↦ (E, ⟨P⟩)`, and KM 3.6.0 for the first two: relative
   representability by the closed Drinfeld-basis locus of `E[N] ×_S E[N]` and by the exact-order
   scheme, finite over the base, with no invertibility hypothesis on `N`. Layers 4.2 and 4.4 consume
@@ -5526,6 +5715,9 @@ above, while these three contracts are consumed as the statements of JacobianCha
   - the Notes Added in Proof on alternation of the Weil pairing, the dimension convention of 4.12,
     and the descent of regularity along finite flat surjections used in 6.6.1 and 7.5.1,
     pp. 505–510, and the reference list, pp. 512–513.
+- M. Fütterer, [*Motivic p-adic L-functions for families of modular forms*](https://www.mathi.uni-heidelberg.de/~mfuetterer/texts/diss_fuetterer.pdf),
+  doctoral thesis, Heidelberg, 2018, Chapter II §3.4, pp. 95–96: the point and multiplicative
+  models and the Atkin–Lehner isomorphism.
 - D. Loeffler, *Modular Curves*, graduate lecture notes. Relevant references include 3.3.4,
   3.3.6, 3.4.4, 3.7.4, and §3.8.
 - P. Deligne and M. Rapoport, *Les schémas de modules de courbes elliptiques*, in *Modular Functions
