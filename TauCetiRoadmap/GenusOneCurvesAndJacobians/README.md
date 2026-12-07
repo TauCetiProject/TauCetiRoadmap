@@ -257,9 +257,9 @@ the action of `𝒢_n(R)` on `X_n(R)` and the character `det : 𝒢_n → G_m`. 
 - The action is a left action and `det` is a homomorphism.
 - Scalars act through `det`: for n = 4 the elements `[t⁻²I₂, tI₄]` and for n = 5 the elements
   `[A, B]` with `A = aI₅`, `B = bI₅`, `a²b = 1`, act trivially and have determinant 1.
-- Weights and degrees: let `G_n = ker det` restricted to the commutator subgroup (`G₃ = SL₃`,
-  `G₄ = SL₂ × SL₄`, `G₅ = SL₅ × SL₅`). A polynomial `F ∈ K[X_n]` is an invariant of weight k if
-  `F ∘ g = (det g)^k F` for all `g ∈ 𝒢_n(K̄)`. For n = 3, 4, 5 an invariant homogeneous of degree d
+- Weights and degrees: let `G_n` be the commutator subgroup of `𝒢_n` (`G₃ = SL₃`,
+  `G₄ = SL₂ × SL₄`, `G₅ = SL₅ × SL₅`; [Fi], §4, p. 8). A polynomial `F ∈ K[X_n]` is an invariant
+  of weight k if `F ∘ g = (det g)^k F` for all `g ∈ 𝒢_n(K̄)`. For n = 3, 4, 5 an invariant homogeneous of degree d
   in the coefficients has weight `k = (6 − n)d/n`. For n = 1, 2 an invariant of degree d has weight
   `k = d` for the grading `deg a_i = i`, `deg(l, m, n) = 1`, `deg(a, …, e) = 2` ([Fi], Lemma 4.3, p. 8).
 - Comparison with ArithmeticStatisticsPartII's carriers: the twisted `PGL₂` action on binary
@@ -545,7 +545,7 @@ For the proof, combine §1.5 (the geometric invariants of `(C_Φ, ω_Φ)` are `c
 - Weierstrass cubic of `y² = x³ + Ax + B`: `E_Φ : Y² = X³ + 1296AX + 46656B`, the curve scaled by
   `u = 6`, and the identity followed by `(x, y) ↦ (36x, 216y)` pulls `ω_E` back to `ω_Φ/6`.
 - Fermat cubic `x³ + y³ + z³`: `E_Φ : Y² = X³ − 314928`, j = 0.
-- The identity degree-five model of `y² = x³ − x` has `(c₄, c₆) = (48, 0)` and
+- The Weierstrass model `π_5` of `y² = x³ − x` (§1.4) has `(c₄, c₆) = (48, 0)` and
   `E_Φ : Y² = X³ − 1296X`.
 
 ### 2.5 The Jacobian theorem in all characteristics
@@ -893,7 +893,7 @@ Define `Ob_n : H¹(K, E[n]) → Br(K)`, `(C, [D]) ↦ δ_C([D])`, using the Pica
 `Pic(C) → Pic_{C/K}(K) → Br(K)` of SchemeAndStackFoundations §3.6. Prove:
 
 - `Ob_n(ξ) = 0` iff D is linearly equivalent to a K-rational divisor; if `C(K) ≠ ∅` then
-  `Ob_n = 0`.
+  `Ob_n(ξ) = 0`.
 - `Ob_n` sends a Brauer–Severi diagram `[C → S]` to the class of S; `Ob_n(ξ) = 0` iff `S ≅ ℙ^{n−1}`.
 - `Ob_n` is quadratic: `Ob_n(aξ) = a²Ob_n(ξ)` for `a ∈ ℤ` and
   `(ξ, η) ↦ Ob_n(ξ + η) − Ob_n(ξ) − Ob_n(η)` is bilinear.
@@ -923,8 +923,11 @@ Brauer–Severi diagram `[C_Φ → ℙ^{n−1}]` with the torsor structure of §
 
 `{Φ ∈ X_n(K) : c₄(Φ) = c₄, c₆(Φ) = c₆}/(proper K-equivalence) ≅ ker(Ob_n) ⊂ H¹(K, E[n])`.
 
-Moreover `ξ_{−Φ} = −ξ_Φ`, the class `ξ_Φ` is `δ(P)` for some `P ∈ E(K)` iff Φ is K-soluble, and the
-n-covering attached to `ξ_Φ` is `(C_Φ, π_Φ)` of §3.1.
+Moreover, if `g ∈ 𝒢_n(K)` has `det g = −1`, then `gΦ` has the same invariants and
+`ξ_{gΦ} = −ξ_Φ`, because `γ_g^*ω_Φ = −ω_{gΦ}` (§1.5); for instance `[−1, 0, I₂]` sends `(P, Q)` to
+`(−P, Q)` (n = 2), `[−1, I₃]` sends U to `−U` (n = 3), `[diag(−1, 1), I₄]` sends `(Q₁, Q₂)` to
+`(−Q₁, Q₂)` (n = 4), and `[I₅, −I₅]` sends Φ to `−Φ` (n = 5). The class `ξ_Φ` is `δ(P)` for
+some `P ∈ E(K)` iff Φ is K-soluble, and the n-covering attached to `ξ_Φ` is `(C_Φ, π_Φ)` of §3.1.
 
 For the proof, the twist of `[E → ℙ^{n−1}]` by `ξ ∈ ker Ob_n` is a genus-one normal curve
 `C ⊂ ℙ^{n−1}` (a double cover of `ℙ¹` for n = 2), hence `C_Φ` for some Φ by §1.2; rescaling by `𝒢_n`
@@ -936,7 +939,11 @@ stabilizer.
 *Needs:* §§1.2, 1.5, 2.4, 3.1, 4.1, 4.2; ArithmeticStatisticsPartII, genus one stabilizer schemes
 (§1.14).
 
-([Fi5I], Theorem 6.1 and its proof, p. 16; [Fi], Proposition 5.19, p. 22.)
+([Fi5I], Theorem 6.1 and its proof, p. 16, and the remark on `−Φ`, p. 17, for n = 5; [CF],
+Theorem 11, p. 7, and §6, Remarks (1)–(2), p. 11, for n = 2; [Fi], Proposition 5.19, p. 22. [Fi5I]
+works in characteristic 0 in its §§5–6 and refers the case n = 3 to Fisher's paper on ternary
+cubics. The case n = 4, and positive characteristic where a source assumes characteristic 0, are
+proved here by the argument above.)
 
 **Checks.**
 
@@ -944,6 +951,8 @@ stabilizer.
   `E⟨16I, 32J⟩ ≅ E_{I,J}`; the linear-factor form `q_O` gives the class 0.
 - n = 3, `E : y² = x³ − x`: the Weierstrass cubic `y²z − x³ + xz²` has `(c₄, c₆) = (48, 0)` and class
   0, with the rational flex `(0 : 1 : 0)`.
+- n = 4: `−(Q₁, Q₂) = [−I₂, I₄](Q₁, Q₂)` with `det[−I₂, I₄] = 1`, so `ξ_{−Φ} = ξ_Φ`; a rule
+  `ξ_{−Φ} = −ξ_Φ` would force `2ξ_Φ = 0`, false for `ξ_Φ = δ(P)` with `2P ∉ 4E(K)`.
 
 ### 4.4 The Weil–Châtelet group and soluble classes
 
@@ -1231,9 +1240,14 @@ For `n ∈ {2, …, 5}` and non-singular `Φ ∈ X_n(K)`:
 - (Minimisation.) If `C_Φ(K) ≠ ∅`, Φ is K-equivalent to an integral model of level 0.
 - (Strong minimisation.) If `C_Φ(K^sh) ≠ ∅`, Φ has minimal level 0.
 - (Converse.) If `C_Φ(K^sh) = ∅`, the minimal level is at least 1, and equal to 1 if `char k ∤ n`.
-- For `n ≤ 4` the minimal level is unchanged by unramified extensions.
-- Insoluble minimal models are equivalent to critical models ([CFS], Definition 5.1; [Fi5m],
-  Definition 7.2), which are insoluble and minimal.
+- The minimal level is unchanged by unramified extensions ([CFS], Theorem 3.6, p. 11, for n ≤ 4;
+  [Fi5m], §2, p. 3, and §7, p. 19, for n = 5).
+- Critical models ([CFS], Definition 5.1, p. 31; [Fi5m], Definition 7.2, p. 17) are minimal and
+  insoluble over `K^sh`. Let Φ be an integral minimal model with `C_Φ(K^sh) = ∅`. For n = 2, 3, Φ is
+  `O_K`-equivalent to a critical model; for n = 4 it is K-equivalent to a critical model or to an
+  integral model whose doubling `(pf(xQ₁ + zQ₂), rdet(xQ₁ + zQ₂)) ∈ X_2(O_K)` (§2.5) is critical
+  ([CFS], Proposition 5.6, p. 34); for n = 5, Φ is `O_{K^sh}`-equivalent to a critical model over
+  `K^sh` ([Fi5m], Theorem 7.7, p. 19).
 
 For the proof of minimisation, a K-point makes `(C_Φ, H)` the pair `(E, [D])` for a K-rational divisor
 D on the minimal model of E; an integral model of level 0 is built for `D = n·O` and `D = (n−1)O + P`
@@ -1269,10 +1283,11 @@ For the proof, apply §7.2 at each finite place where Φ is not already minimal,
 prime `𝔭 = πO_K` and subspaces `U, V ⊂ k^n` of equal dimension there is `M ∈ SL_n(O_K)` reducing to
 a map carrying U to V, so the local substitutions are realized by global ones.
 
-*Needs:* §7.2; GlobalNumberFields (class number one rings of integers); EllipticCurves Layer 4.5b
-(global minimal models).
+*Needs:* §7.2; Mathlib `NumberField.classNumber`, `NumberField.classNumber_eq_one_iff` (class number
+one means that the ring of integers is a principal ideal domain); EllipticCurves Layer 4.5b (global
+minimal models).
 
-([CFS], Theorem 1.1, p. 2, Theorem 4.17, p. 30; [Fi5m], §1, p. 2.)
+([CFS], Theorem 1.1, p. 2, Theorem 4.17, p. 30; [Fi5m], Introduction, p. 1.)
 
 **Checks.**
 
@@ -1292,8 +1307,9 @@ For `n ≥ 2`, there is a unique `SL_n(ℂ)`-covariant map `φ_ℂ` from genus-o
 a Minkowski (LLL) reduced lattice. For n = 2 and `Δ(F) > 0`, `φ_ℝ` is given by the roots of the
 resolvent cubic; for n = 4 by the roots of `F_Q`; for n = 5 by the real syzygetic quintuples.
 
-*Needs:* §§1.2, 3.2; Mathlib `Matrix.PosDef`; GeometryOfNumbersAndQuadraticArithmetic Layer 0
-(reduced bases).
+*Needs:* §§1.2, 3.2; Mathlib `Matrix.PosDef`; GeometryOfNumbersAndQuadraticArithmetic §5.1
+(LLL-reduced families); IntegralLattices Layer 2, item 2G (Minkowski-reduced bases, whose defining
+condition is read here with the norm of a positive definite real Gram matrix).
 
 ([CFS], Theorem 6.1, p. 40, Corollary 6.3 and Definition 6.4, p. 41, Proposition 6.7, p. 43,
 Lemma 6.8, p. 46; [Fi5m], Theorem 8.1, p. 24, Proposition 8.2, p. 25.)
@@ -1369,7 +1385,8 @@ Not owned here, with owners:
 `Polynomial.natDegree_map_le`, `Polynomial.natDegree_mul_le`, `EuclideanDomain.gcd`, `IsCoprime`;
 `MvPolynomial`, `Ideal.span`, `UniqueFactorizationMonoid`; `Matrix.GeneralLinearGroup`,
 `Matrix.SpecialLinearGroup`, `Matrix.ProjGenLinGroup`, `Matrix.det`, `Matrix.PosDef`;
-`KaehlerDifferential`; `Localization.AtPrime`, `IsFractionRing`.
+`KaehlerDifferential`; `Localization.AtPrime`, `IsFractionRing`; `NumberField.classNumber`,
+`NumberField.classNumber_eq_one_iff`.
 
 ### From Tau Ceti
 
@@ -1445,12 +1462,13 @@ functional j-invariant), §3.2 (Weierstrass data on `ℙ¹` with `HasWeightAtMos
 form), §3.3 (minimal data and Jacobian elliptic surfaces), §3.4 (`χ(O_S) = d`) and §3.7
 (`χ(O_X) = χ(O_J)` and equality of functional j-invariants for a fibration without a section).
 
-### From AlgebraicCurves, ArithmeticDynamics and GeometryOfNumbersAndQuadraticArithmetic
+### From AlgebraicCurves, ArithmeticDynamics, GeometryOfNumbersAndQuadraticArithmetic and IntegralLattices
 
 AlgebraicCurves §3.5 (degree of the pole divisor), §§9.1–9.3 (differentials and their divisors),
 §§10.1–10.3 (elliptic function fields) and §10.5 (smooth plane curves). ArithmeticDynamics §0.27b:
 `Height.logHeight₁ f = max(deg f.num, deg f.denom)` on `RatFunc k` and `h(f ∘ u) = h(f)·h(u)`.
-GeometryOfNumbersAndQuadraticArithmetic Layer 0 (reduced lattice bases).
+GeometryOfNumbersAndQuadraticArithmetic §5.1 (LLL-reduced families of a real lattice). IntegralLattices
+Layer 2, item 2G (Minkowski-reduced bases; their defining condition is used for real Gram matrices).
 
 ### From HeightsRationalPointsAndObstructions
 
@@ -1489,9 +1507,9 @@ Theorem 8.6, p. 19).
 
 [Fi5m] Tom Fisher. [Minimisation and reduction of 5-coverings of elliptic curves](https://arxiv.org/abs/1112.5131).
 arXiv:1112.5131v1 (21 December 2011); Algebra & Number Theory 7 (2013), 1179–1205. Locators use the
-arXiv v1 pagination: §1 (Theorem 1.1 and Lemma 1.2), p. 2; §2 (Theorem 2.1, p. 3; Lemma 2.3, p. 4);
-Theorem 3.1, p. 5; Theorem 7.1 and Definition 7.2, p. 17; Theorem 7.7, p. 19; Theorem 8.1, p. 24;
-Proposition 8.2, p. 25.
+arXiv v1 pagination: Introduction, p. 1; §1 (Theorem 1.1 and Lemma 1.2), p. 2; §2 (Theorem 2.1,
+p. 3; Lemma 2.3, p. 4); Theorem 3.1, p. 5; Theorem 7.1 and Definition 7.2, p. 17; Theorem 7.7, p. 19;
+Theorem 8.1, p. 24; Proposition 8.2, p. 25.
 
 [FiH] Tom Fisher. [The Hessian of a genus one curve](https://arxiv.org/abs/math/0610403).
 arXiv:math/0610403v2 (30 November 2010); Proceedings of the London Mathematical Society (3) 104
@@ -1524,7 +1542,8 @@ Mathematics 198 (2005), 366–382.
 
 [CF] J. E. Cremona and T. A. Fisher. [On the equivalence of binary quartics](https://johncremona.github.io/papers/quartequiv.pdf).
 Journal of Symbolic Computation 44 (2009), 673–682. Locators use the page numbers printed on the
-authors' preprint at the link: Section 1, p. 2; Lemma 5, p. 5; Theorem 13, p. 10.
+authors' preprint at the link: Section 1, p. 2; Lemma 5, p. 5; Theorem 11, p. 7; Theorem 13, p. 10;
+§6, Remarks (1)–(2), p. 11.
 
 [We] André Weil. Remarques sur un mémoire d'Hermite. Archiv der Mathematik 5 (1954), 197–202.
 

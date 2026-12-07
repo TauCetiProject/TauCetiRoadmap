@@ -35,9 +35,10 @@ place here:
   points of `C_g` onto the coset of `2E(K)` cut out by the cubic invariant.
 * The invariants `c₄`, `c₆` of ternary cubics, quadric intersections and Pfaffian models as
   polynomials (README §1.3), the bijection between models with fixed invariants and `ker Ob_n`
-  (README §4.3), and the minimisation theorems (README Layer 7): Pfaffians, the Brauer group of a
-  field with its obstruction map, and minimal models of genus-one curves are not in the pinned
-  libraries.
+  (README §4.3), and the minimisation theorems (README Layer 7): Pfaffians, the Galois cohomology
+  group `H¹(K, E[n])` of an elliptic curve with the obstruction map `Ob_n` to the Brauer group
+  (Mathlib has `BrauerGroup`, but not this map), and minimal models of genus-one curves are not in
+  the pinned libraries.
 * The Jacobian theorem in arbitrary degree (README §2.7): higher secant varieties, minimal free
   resolutions and the existence of Fisher's matrix Ω are not in the pinned libraries. The invariants
   `c₄(Ω)`, `c₆(Ω)` of an alternating matrix of quadratic forms are defined below, with their
@@ -280,7 +281,7 @@ theorem covering_image_eq_μ_fibre {K : Type*} [Field K] (g : BinaryQuartic K)
 
 /-! ## Layer 5: families of models and their j-maps -/
 
-/-- The degree of a rational function as a map `ℙ¹ → ℙ¹` (README convention 11). Local copy of
+/-- The degree of a rational function as a map `ℙ¹ → ℙ¹` (README Convention 10). Local copy of
 `ratFuncMapDegree` of the EllipticSurfacesAndUniruledness roadmap (its Convention 10). -/
 def ratFuncMapDegree {k : Type*} [Field k] (f : RatFunc k) : ℕ :=
   max f.num.natDegree f.denom.natDegree
@@ -421,7 +422,8 @@ theorem fisherC4_fisherAct_fisherC6_fisherAct
     fisherC4 (fisherAct g Ω) = fisherC4 Ω ∧ fisherC6 (fisherAct g Ω) = fisherC6 Ω := by
   sorry
 
-/-- **Weights**: `c₄(λΩ) = λ⁴c₄(Ω)` and `c₆(λΩ) = λ⁶c₆(Ω)` (README §2.7, Checks). -/
+/-- **Weights**: `c₄(λΩ) = λ⁴c₄(Ω)` and `c₆(λΩ) = λ⁶c₆(Ω)`, that is `c₄`, `c₆` are homogeneous of
+degrees 4 and 6 in the coefficients of Ω (README §2.7). -/
 theorem fisherC4_smul_fisherC6_smul (Ω : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) K))
     (c : K) :
     fisherC4 ((MvPolynomial.C c : MvPolynomial (Fin n) K) • Ω) = c ^ 4 * fisherC4 Ω ∧
