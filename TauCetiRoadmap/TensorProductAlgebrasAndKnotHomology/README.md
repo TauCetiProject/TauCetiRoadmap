@@ -155,11 +155,13 @@ For a divided-power Stendhal word `w` (Conventions 5) define two vectors.
   (Webster, the definition before Prop. 5.6).
 
 Prove that the `s(w)` span `V_𝒜(λ)` over `𝒜`: each `V_𝒜(λ_r)` is spanned by the divided-power
-monomials applied to `v_{λ_r}` (KLRAlgebras §6.1). The `p(w)` also span `V_𝒜(λ)` over `𝒜`; Webster
-proves this on the categorical side (Lemma 4.37), and it is proved here in Layer 3 as the image
-under `η`. Divided powers are needed for both statements (Checks). For `𝒜`-bases `B_r` of weight
-vectors of the `V_𝒜(λ_r)`, the pure tensors `b₁ ⊗ ⋯ ⊗ b_ℓ` (`b_r ∈ B_r`) form an `𝒜`-basis of
-`V_𝒜(λ)`.
+monomials applied to `v_{λ_r}` (KLRAlgebras §6.1). Prove that the `p(w)` also span `V_𝒜(λ)` over
+`𝒜`, by induction on `ℓ`: by the coproduct (Conventions 7), for `x ∈ V_𝒜(λ₁, …, λ_{ℓ−1})` and a
+divided-power monomial `u` in the `Fᵢ`, `u(x ⊗ v_{λ_ℓ})` is `x ⊗ uv_{λ_ℓ}` plus an `𝒜`-combination
+of vectors `u′x ⊗ u″v_{λ_ℓ}` with `u′`, `u″` divided-power monomials and `u″` of smaller degree in
+the `Fᵢ`, so the `u(x ⊗ v_{λ_ℓ})` span `V_𝒜(λ)`. Divided powers are needed for both statements
+(Checks). For `𝒜`-bases `B_r` of weight vectors of the `V_𝒜(λ_r)`, the pure tensors
+`b₁ ⊗ ⋯ ⊗ b_ℓ` (`b_r ∈ B_r`) form an `𝒜`-basis of `V_𝒜(λ)`.
 
 A divided-power word `w` has a *root function* `α_w : {0, …, ℓ} → Q⁺`, the black content of the
 block of black letters right of the red letter `r` (and of the letters left of all reds for
@@ -429,11 +431,14 @@ finitely generated graded projective modules (Tau Ceti `TauCeti.LaurentK0` of
   `ℓ` and on the number of black strands right of the last red strand, using the `U_𝒜`-invariance
   of their span, which needs the divided-power functors of 2.1; the case `ℓ = 1` is KLRAlgebras
   §6.2), the Euler form matches by the
-  previous item, and the form `⟨−, −⟩_λ` is nondegenerate (0.2), so the kernel of the surjection from
-  the free module on divided-power words is the radical on both sides. Hence the `p(w)` span
-  `V_𝒜(λ)` over `𝒜` (0.1). Without divided powers the classes span only a proper submodule in
-  general: for `λ = (2ω)` and `ν = 2α`, `T^λ(2α) ≅ Mat₂(𝕜)`, `P(1, i, i) ≅ P⟨1⟩ ⊕ P⟨−1⟩` for the
-  indecomposable projective `P = P(1, i^(2))`, and `[P(1, i, i)] = [2][P]`.
+  previous item, the form `⟨−, −⟩_λ` is nondegenerate (0.2) and the `p(w)` span `V_𝒜(λ)` (0.1), so
+  `[P(w)] ↦ p(w)` is a well-defined surjection onto `V_𝒜(λ)`. It is injective because, by induction
+  on `ℓ`, `T^λ(ν)` has at most `rank V_𝒜(λ)_{|λ|−ν}` indecomposable projectives up to shift (Webster,
+  proof of Thm. 4.38; the blocks of black strands right of the last red strand are counted by the
+  indecomposable projectives of `T^{(λ_ℓ)} ≅ R^{λ_ℓ}`, 1.4 and KLRAlgebras §6.2). Without divided
+  powers the classes span only a proper submodule in general: for `λ = (2ω)` and `ν = 2α`,
+  `T^λ(2α) ≅ Mat₂(𝕜)`, `P(1, i, i) ≅ P⟨1⟩ ⊕ P⟨−1⟩` for the indecomposable projective
+  `P = P(1, i^(2))`, and `[P(1, i, i)] = [2][P]`.
 - For arbitrary `I`, the colimit statement as in KLRAlgebras §6.2.
 - `K₀(T̃^λ) ≅ U^{−}_𝒜 ⊗ V_𝒜(λ)` with the actions of Webster, Prop. 4.39 (the unreduced version, with
   black strands left of all red strands allowed).
@@ -649,13 +654,14 @@ From here on `𝔤` is finite-dimensional simple and categories are `(1/D)ℤ`-g
   for every `w` (Webster, Thm. 6.15); for a braid `σ` the functor `𝔹_σ` built from any factorization
   into powers of `τ` and minimal positive lifts is independent of the factorization up to
   isomorphism (Webster, Def. 6.16, Cor. 6.17), so the braid group acts up to isomorphism.
-- The Ringel dual of `T^λ`-mod is `T^{τλ}`-mod (Webster, Cor. 6.19), with Ringel duality for
-  standardly stratified algebras from StratifiedAlgebras S5.2; `𝔹_σ` mutates the semi-orthogonal
+- The Ringel dual of `T^λ`-mod, the category of modules over the endomorphism algebra of a tilting
+  generator (a module `M` is tilting if it has a filtration by standard modules `𝕊(P)`, `P`
+  projective, and `M^★` one by standardizations `𝕊(Q)`: Webster, the definition before Thm. 6.14),
+  is `T^{τλ}`-mod (Webster, Cor. 6.19, from Thm. 6.14); `𝔹_σ` mutates the semi-orthogonal
   decomposition of 4.2 (Webster, Prop. 6.20); the right Serre functor of the perfect derived category
   is `ℜ𝔖′` (Webster, Prop. 6.21).
 
-*Needs:* Layers 1–5; StratifiedAlgebras S5.1–S5.2; QuantumGroupsAtRootsOfUnity §2.2; Mathlib
-`DerivedCategory`.
+*Needs:* Layers 1–5; QuantumGroupsAtRootsOfUnity §2.2; Mathlib `DerivedCategory`.
 
 **Check.** `sl₂`, `λ = (ω, ω)`: `[𝔹₁]` on the weight `2ω` space acts by `v^{1/2}` (`(ω, ω) = 1/2`), and
 on the weight `0` space it has eigenvalues `v^{1/2}` and `−v^{−3/2}` (on `V(2ω)` and `V(0)`), the
@@ -818,11 +824,15 @@ an algebraically closed field of characteristic `0`; for finite intervals `I` th
 is `T^λ`-mod by 5.2 and the comparison of their axioms (TP1)–(TP3) with (TPC1)–(TPC3), which this item
 proves.
 
-The category `O` side of this subsection (BGG and parabolic category `O` for `gl_N` and `gl_{n|m}`,
-projective, twisting and Enright–Shelton functors, Koszul gradings) is supplied by a roadmap on
-category `O`, named under Exact supplier contracts.
+Category `O` and its parabolic subcategories `O^𝔭` for `gl_N` over `ℂ`, with their generalized
+Verma modules and their simple objects of highest weight in `ℤ^N` (the weights of Webster §9), are
+those of LocallyAnalyticRepresentationsOfLocalGroups §§4.2–4.3 for `GL_N`. The rest of the
+category `O` side of this subsection (block decompositions, category `O` for `gl_{n|m}`,
+projective, twisting, Zuckerman and Enright–Shelton functors, Koszul gradings) is supplied by a
+roadmap on category `O`, named under Exact supplier contracts.
 
-*Needs:* Layers 4–8; the category `O` and Brundan–Kleshchev roadmaps of Exact supplier contracts
+*Needs:* Layers 4–8; LocallyAnalyticRepresentationsOfLocalGroups §§4.2–4.3; the category `O` and
+Brundan–Kleshchev roadmaps of Exact supplier contracts
 (Webster, Thm. 9.5 and Prop. 9.6 use the latter); KLRAlgebras §6.2.
 
 ## Layer 10: canonical bases
@@ -892,10 +902,11 @@ universality and structure theorems, Cautis–Lauda's strong 2-representations, 
 (TwoKacMoodyAlgebras); the quantum group, its integral forms, `V(λ)`, crystals and global bases
 (QuantumEnvelopingAlgebras, KacMoodyPartII); the braided ribbon category of `U`-modules, `Θ` and
 Lusztig's based modules in finite type (QuantumGroupsAtRootsOfUnity); stratified and quasi-hereditary
-algebras and Ringel duality (StratifiedAlgebras); framed tangles, Morse words and Reshetikhin–Turaev
+algebras (StratifiedAlgebras); framed tangles, Morse words and Reshetikhin–Turaev
 evaluation (DiagrammaticCoherence); Khovanov homology and Bar-Natan's formal complexes
 (KhovanovHomology, Foams); arc algebras (KhovanovArcAlgebras); colored `gl(N)` homology
-(EquivariantGlNLinkHomology, GlNLinkHomologyFunctoriality).
+(EquivariantGlNLinkHomology, GlNLinkHomologyFunctoriality); category `O`, its parabolic
+subcategories and their simple objects (LocallyAnalyticRepresentationsOfLocalGroups).
 
 This roadmap does not specify the following. They are natural subjects for their own roadmaps; work
 on them is welcome, and a roadmap specifying one of them cites this one for the material above.
@@ -986,10 +997,10 @@ of tensor products in finite type). All for finite type, which is the setting of
 ### From TauCetiRoadmap.StratifiedAlgebras
 
 S1.2 (`IsPrestandardlyStratified` and standard stratification), S1.3 (proper standard objects),
-S2.2 (`IsQuasihereditary` for Artin algebras), S2.3 (finite global dimension), S5.1–S5.2 (Ringel
-duality, also for standardly stratified algebras). These are ungraded statements about
-finite-dimensional algebras; they apply to each `T^λ(ν)` after forgetting the grading, and the graded
-refinements needed here (graded standard modules, graded lifts) are proved in Layers 4–5.
+S2.2 (`IsQuasihereditary` for Artin algebras), S2.3 (finite global dimension). These are ungraded
+statements about finite-dimensional algebras; they apply to each `T^λ(ν)` after forgetting the
+grading, and the graded refinements needed here (graded standard modules, graded lifts) are proved
+in Layers 4–5.
 
 ### From TauCetiRoadmap.DiagrammaticCoherence
 
@@ -1025,11 +1036,20 @@ complexes).
 
 §11.2 (Koszulity and the Koszul dual).
 
+### From TauCetiRoadmap.LocallyAnalyticRepresentationsOfLocalGroups
+
+§4.2 (category `O`, its parabolic subcategories `O^𝔭` and their parts `O^𝔭_alg` with weights in the
+character lattice, for a split reductive Lie algebra over a field of characteristic `0`: abelian,
+noetherian and artinian, with finite Jordan–Hölder series), §4.3 (generalized Verma modules and the
+simple objects of `O^𝔭_alg`). Layer 9.4 uses them for `GL_N` over `ℂ`, whose character lattice
+`ℤ^N` contains the highest weights of Webster §9.
+
 ### From roadmaps not yet written
 
-- *A roadmap on BGG category `O`*: BGG and parabolic category `O` for `gl_N` (and for `gl_{n|m}`),
-  projective functors, twisting and Enright–Shelton functors, and the Koszul grading
-  (Beilinson–Ginzburg–Soergel, Backelin). Layer 9.4 and the Koszulity item of 9.3 consume it.
+- *A roadmap on BGG category `O`*: the block decomposition of category `O` for `gl_N` and of its
+  parabolic subcategories, category `O` for `gl_{n|m}`, projective functors, twisting, Zuckerman
+  and Enright–Shelton functors, and the Koszul grading (Beilinson–Ginzburg–Soergel, Backelin).
+  Layer 9.4 and the Koszulity item of 9.3 consume it.
 - *A roadmap on the Brundan–Kleshchev isomorphism* between cyclotomic KLR algebras in type `A` and
   blocks of cyclotomic Hecke algebras, which KLRAlgebras names among its downstream consumers.
   Layer 9.4 consumes it (Webster, Thm. 9.5, Prop. 9.6).
