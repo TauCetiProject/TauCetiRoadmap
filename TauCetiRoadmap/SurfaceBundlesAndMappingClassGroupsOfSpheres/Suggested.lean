@@ -2,6 +2,9 @@ import Mathlib
 import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 import TauCeti.Topology.MappingTorus.Basic
 import TauCeti.Topology.Circle.MatrixAction
+import TauCeti.Topology.Homotopy.Isotopy.Basic
+import TauCeti.Geometry.Manifold.Instances.AddCircle
+import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 
 /-!
 # Surface bundles and mapping class groups of spheres: target signatures
@@ -14,6 +17,11 @@ when it states the same things.
 
 Stated here:
 
+* the linear representatives of torus mapping classes (README §4.1): every self-diffeomorphism of
+  `UnitAddCircle × UnitAddCircle` is smoothly isotopic to the linear map `torusLinearMap A` of
+  exactly one matrix (`existsUnique_diffeotopy_torusLinearMap`), and every self-homeomorphism of `S¹ × S¹` fixing the
+  base point is isotopic to `A.torusHomeomorph` through homeomorphisms fixing it
+  (`exists_ambientIsotopy_torusHomeomorph`);
 * the torus bundle `torusBundle A`, Tau Ceti's topological mapping torus of `A.torusHomeomorph`,
   its fundamental group `ℤ² ⋊_A ℤ` (`nonempty_mulEquiv_fundamentalGroup_torusBundle`, README §4.3),
   the theorem that every fibre bundle over the circle, with any fibre, is a mapping torus
@@ -31,13 +39,17 @@ Stated here:
 
 The isotopy classification of torus homeomorphisms (every self-homeomorphism of `S¹ × S¹` is
 isotopic to `Matrix.GeneralLinearGroup.torusHomeomorph` of exactly one matrix) is
-GeometricTopology §5.2's, which README §4.1 uses, and is not stated here.
+GeometricTopology §5.2's, which README §4.1 uses, and is not stated here. The gluing statement of
+README §4.2 needs the smooth manifold obtained by gluing two manifolds along boundary components
+(GeometricTopology §1.3), which has no carrier at the pins, and is stated in the README only.
 
 The mapping class groups of marked and holed discs and spheres (README Layers 1 to 3) need a
 mapping class group of surfaces with boundary and marked points, and the monodromy of README
 Layers 5 and 6 takes values in the group `π₀G` of `G`-isotopy classes of a structure group (for
 `G = F ≃ₜ F`, SurfaceGroupCharacterVarieties §2.1's `Mod^±(F)`); none of these has a Lean carrier
 at the pins, so the theorems about monodromy and mapping classes are stated in the README only.
+The bundles over graphs of README §6.1 and their fundamental groups need in addition the
+realization of a Serre graph as a space (GraphsOfSpaces §2.1), which the pins lack.
 The existence half of the classification over the circle needs no `π₀G` and is stated for every
 fibre.
 -/
@@ -45,9 +57,39 @@ fibre.
 namespace TauCetiRoadmap.SurfaceBundlesAndMappingClassGroupsOfSpheres
 
 open Matrix
+open scoped Manifold ContDiff
 
 /-- The torus `S¹ × S¹`, the carrier of Tau Ceti's linear torus homeomorphisms. -/
 abbrev Torus : Type := Circle × Circle
+
+/-- The linear self-map `L_A : (x, y) ↦ (a₁₁ x + a₁₂ y, a₂₁ x + a₂₂ y)` of the torus
+`T² = UnitAddCircle × UnitAddCircle` for `A ∈ GL₂(ℤ)` (README *Conventions*). Under
+`AddCircle.homeomorphCircle` on each factor it is `A.torusHomeomorph`. -/
+noncomputable def torusLinearMap (A : GL (Fin 2) ℤ) (p : UnitAddCircle × UnitAddCircle) :
+    UnitAddCircle × UnitAddCircle :=
+  ((A : Matrix (Fin 2) (Fin 2) ℤ) 0 0 • p.1 + (A : Matrix (Fin 2) (Fin 2) ℤ) 0 1 • p.2,
+    (A : Matrix (Fin 2) (Fin 2) ℤ) 1 0 • p.1 + (A : Matrix (Fin 2) (Fin 2) ℤ) 1 1 • p.2)
+
+/-- **Linear representatives of torus mapping classes** (README §4.1). Every self-diffeomorphism
+`f` of the torus `UnitAddCircle × UnitAddCircle`, with Tau Ceti's analytic structure on each
+factor, is smoothly isotopic to the linear map `L_A` of exactly one `A ∈ GL₂(ℤ)`, the action of
+`f` on `H₁`: `f` is `L_A` followed by the final diffeomorphism of a diffeotopy. -/
+theorem existsUnique_diffeotopy_torusLinearMap
+    (f : (UnitAddCircle × UnitAddCircle) ≃ₘ^∞⟮𝓘(ℝ).prod 𝓘(ℝ), 𝓘(ℝ).prod 𝓘(ℝ)⟯
+      (UnitAddCircle × UnitAddCircle)) :
+    ∃! A : GL (Fin 2) ℤ,
+      ∃ Φ : TauCeti.Diffeotopy (𝓘(ℝ).prod 𝓘(ℝ)) ∞ (UnitAddCircle × UnitAddCircle),
+        ∀ x, Φ.final (torusLinearMap A x) = f x :=
+  sorry
+
+/-- **Linear representatives with a fixed point** (README §4.1). A self-homeomorphism `f` of
+`S¹ × S¹` fixing the base point `1` is isotopic to the linear homeomorphism of some
+`A ∈ GL₂(ℤ)` through homeomorphisms fixing `1`: `f` is `A.torusHomeomorph` followed by the final
+map of an ambient isotopy each of whose slices fixes `1`. -/
+theorem exists_ambientIsotopy_torusHomeomorph (f : Torus ≃ₜ Torus) (hf : f 1 = 1) :
+    ∃ (A : GL (Fin 2) ℤ) (Φ : TauCeti.AmbientIsotopy Torus),
+      (∀ t, Φ.toContinuousMap (t, 1) = 1) ∧ ∀ x, Φ.final (A.torusHomeomorph x) = f x :=
+  sorry
 
 /-- The torus bundle over the circle attached to `A`, as Tau Ceti's mapping torus (which
 identifies `(φ x, t + 1)` with `(x, t)`) of the linear homeomorphism of `A`. In the transport
