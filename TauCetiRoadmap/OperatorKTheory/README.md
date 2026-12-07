@@ -317,7 +317,7 @@ invariants that CStarClassification's dimension-group classification of AF algeb
 
 ### 1.6 Commutative algebras and vector bundles
 
-*Needs:* 1.2–1.3; HilbertModules H5 Serre–Swan equivalence; TopologicalKTheory T1–T3.
+*Needs:* 1.2–1.3; HilbertModules Layer 5 Serre–Swan equivalence; TopologicalKTheory T1–T3.
 
 For compact Hausdorff X use H5's Serre–Swan equivalence to identify `K₀(C(X))` with geometric K⁰(X)
 (Blackadar, 1.7.1; Roe, Proposition 1.12), naturally for continuous maps and compatibly with
@@ -404,7 +404,7 @@ part is the identity (Blackadar, 8.1.5 and Corollary 8.3.7).
 ### 2.3 Continuity, Morita invariance and cone sequences
 
 *Needs:* 2.2; 1.5 for the trace pairing under limits; CStarAlgebras C5 inductive limits and path,
-cone, suspension and mapping-cone algebras; HilbertModules H3–H4.
+cone, suspension and mapping-cone algebras; HilbertModules Layers 3–4.
 
 Prove continuity of K₀ and K₁ for C*-inductive systems, including noninjective connecting maps
 (Blackadar, 5.2.4 and 8.1.5; Roe, Proposition 7.11 for injective ones): projections and unitaries
@@ -769,7 +769,7 @@ supply the result.
 
 ### 4.2 The module index and graded Fredholm pairs
 
-*Needs:* 4.1; HilbertModules H1–H2; K2.2 stability.
+*Needs:* 4.1; HilbertModules Layers 1–2; K2.2 stability.
 
 For σ-unital A consume HilbertModules H1–H2's standard module `H_A=ℓ²(ℕ,A)` and its identifications
 `K(H_A)≃A⊗K` and `L(H_A)≃M(A⊗K)`, and construct the multiplier and corona extension
@@ -801,7 +801,7 @@ compact.
 
 ### 4.3 Hilbert-module Kasparov–Stinespring dilation
 
-*Needs:* HilbertModules H1–H4; CStarAlgebras C1.7 multipliers and strict topology; Mathlib
+*Needs:* HilbertModules Layers 1–4; CStarAlgebras C1.7 multipliers and strict topology; Mathlib
 `CompletelyPositiveMap`.
 
 Build Hilbert-module Kasparov–Stinespring dilation before extension invertibility. For a strict
@@ -838,7 +838,7 @@ strictly for an approximate unit of A.
 
 ### 4.4 Busby invariants and complete pairs of isometries
 
-*Needs:* 4.2 multiplier and corona extension; HilbertModules H1–H2 standard module and
+*Needs:* 4.2 multiplier and corona extension; HilbertModules Layers 1–2 standard module and
 `L_B(H_B)≃M(B⊗K)`; CStarAlgebras C1.7 multipliers; 3.3 closed pullback.
 
 For separable A and σ-unital B develop extensions by `B⊗K` and their Busby invariants
@@ -933,7 +933,7 @@ continuous-family index theorems; CStarAlgebras C1.6, C1.7 and C6–C7; HilbertM
 
 ### 5.1 Graded algebras, Hilbert modules and Clifford conventions
 
-*Needs:* K4.2; HilbertModules H1–H4.
+*Needs:* K4.2; HilbertModules Layers 1–4.
 
 Develop ℤ/2-graded C*-algebras, graded Hilbert modules, graded tensor products and adjointable
 operators, using the ungraded constructions of HilbertModules H1–H4. A grading on an algebra is an
@@ -1065,7 +1065,7 @@ domain of 5.2: `B⊗̂Cl_i` is σ-unital because Cl_i is finite-dimensional (Bla
 
 ### 5.5 Unbounded cycles
 
-*Needs:* 5.2; HilbertModules H6–H7.
+*Needs:* 5.2; HilbertModules Layers 6–7.
 
 Define unbounded cycles on HilbertModules H6–H7 (Blackadar, Definition 17.11.1): an odd regular
 self-adjoint D on a countably generated graded Hilbert B-module, a graded representation φ of A,
@@ -1126,7 +1126,7 @@ are those of Blackadar, Theorem 12.4.2.
 
 ### 6.2 The Kasparov product
 
-*Needs:* 6.1; K5.2 and K5.4; K3.4 external products; HilbertModules H3 interior tensor products.
+*Needs:* 6.1; K5.2 and K5.4; K3.4 external products; HilbertModules Layer 3 interior tensor products.
 
 For separable graded A,D and σ-unital graded B, construct `KK(A,D)×KK(D,B)→KK(A,B)`. On cycles its
 module is `E=E₁⊗_D E₂`. For homogeneous ξ∈E₁ let `T_ξ(η)=ξ⊗η`. The product operator F must be an
@@ -1153,7 +1153,7 @@ where the bracket is the graded commutator, hence an anticommutator for the two 
 
 ### 6.3 The KK-category, split exactness and quasihomomorphisms
 
-*Needs:* 6.2; HilbertModules H2 multiplier comparison.
+*Needs:* 6.2; HilbertModules Layer 2 multiplier comparison.
 
 Define the additive KK-category of separable graded C*-algebras, with morphisms `KK(A,B)` and
 Kasparov product as composition, and a KK-equivalence as an invertible morphism (Blackadar,
@@ -1351,7 +1351,7 @@ conditions, norm continuity of `g↦gFg⁻¹`, and compactness of `(gFg⁻¹−F
 ### 7.2 Descent and the Green–Julg theorem
 
 *Needs:* 7.1; Tau Ceti `TauCeti.CStarAction.FullCrossedProduct`; OperatorAlgebraDynamics D1–D2;
-HilbertModules H1–H3; TopologicalKTheory T6.
+HilbertModules Layers 1–3; TopologicalKTheory T6.
 
 Construct the full crossed-product Hilbert module from `C_c(G,E)`, with its convolution-valued
 inner product and compatibility with Dynamics D1's Haar and involution conventions, and the

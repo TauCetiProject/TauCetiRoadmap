@@ -594,7 +594,7 @@ same index. This connector supplements PseudodifferentialOperators' classical ca
 - A compact operator has symbol 0 and essential norm 0; in dimension 0 every operator is compact
   and the sequence is `0 → B(L²) → B(L²) → 0 → 0`.
 
-*Needs:* Layer 1.4; PseudodifferentialOperators P3–P6; HilbertModules H5; CStarAlgebras C1.3 and
+*Needs:* Layer 1.4; PseudodifferentialOperators P3–P6; HilbertModules Layer 5; CStarAlgebras C1.3 and
 C1.6; OperatorIdeals OI-A25–A30.
 
 ### Examples

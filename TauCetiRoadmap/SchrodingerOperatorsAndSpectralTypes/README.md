@@ -891,7 +891,7 @@ nonnegative with `⟪u, Δ₀u⟫ = ∫ ⟨du, du⟩_g dvol_g`, and closable (`�
 - For an open `Y ⊆ X` with the restricted metric, extension by zero maps the initial operator of `Y`
   into that of `X`.
 
-*Needs:* 3.1; SmoothBundlesConnections B2.2; HilbertModules H6 (`(closure T)* = T*`); Tau Ceti
+*Needs:* 3.1; SmoothBundlesConnections B2.2; HilbertModules Layer 6 (`(closure T)* = T*`); Tau Ceti
 `TauCeti.riemannianVolume` with `TauCeti.isLocallyFiniteMeasure_riemannianVolume` and its
 open-positivity instance; Mathlib `LinearPMap.IsFormalAdjoint.le_adjoint`,
 `LinearPMap.adjoint_isClosed`, `LinearPMap.isClosable_iff_exists_closed_extension`.
@@ -965,7 +965,7 @@ approximants back. For Green's formula, both sides equal `∫ conj(Δv)·u dvol_
 `v ∈ C_c^∞(X; ℂ)`, by the transpose definitions of `Δu` and `du` (K5a) and 3.1's Green formula
 for test functions; both sides are continuous in `v` for `H¹` convergence with supports in a fixed
 compact set, and compact support supplies such approximants. *Needs:* 3.1, 3.2, 3.3;
-SmoothBundlesConnections B2.2; ComplexKahlerGeometry K5a; HilbertModules H6; UnboundedOperators
+SmoothBundlesConnections B2.2; ComplexKahlerGeometry K5a; HilbertModules Layer 6; UnboundedOperators
 UO-D06; PDE §1.2 (mollification of compactly supported `W^{1,2}` functions), §1.3
 (`W^{1,2}(ℝⁿ) = H^{1,2}(ℝⁿ)`); Tau Ceti `TauCeti.Wkp`.
 
@@ -1033,7 +1033,7 @@ formula on `H¹` with this `u` and `v = χ_k² u`. (c) For `u ∈ H¹(X)`, `χ_k
 `H¹ = H¹₀`. (d) `closure Δ₀ ⊆ Δ_F ⊆ Δ_max = (closure Δ₀)† = closure Δ₀`. (e) The square-root and
 form identifications are UO-D06's for the form `𝔞` on `H¹₀ = H¹`. (f) A self-adjoint `T ⊇ Δ₀` is
 closed (`T = T†`), so `Δ_X = closure Δ₀ ⊆ T`; and every `y ∈ dom T†` has `⟪T†y, x⟫ = ⟪y, Δ₀x⟫` for
-`x ∈ dom Δ₀`, so `T = T† ⊆ Δ₀† = Δ_X`; hence `T = Δ_X`. *Needs:* 3.1–3.5; HilbertModules H6
+`x ∈ dom Δ₀`, so `T = T† ⊆ Δ₀† = Δ_X`; hence `T = Δ_X`. *Needs:* 3.1–3.5; HilbertModules Layer 6
 (`(closure T)* = T*`); UnboundedOperators UO-D06; ComplexKahlerGeometry K5a; Mathlib
 `IsRiemannianManifold` (completeness in its extended-metric form, Conventions),
 `LinearPMap.adjoint_isClosed`, `LinearPMap.IsClosable.graph_closure_eq_closure_graph`,

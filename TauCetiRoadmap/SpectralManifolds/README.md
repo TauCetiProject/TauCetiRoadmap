@@ -392,7 +392,7 @@ matrix acting on the right). Its Hermitian form, conjugate-linear in the first a
 `h(ξ, η) = Σ_i η_i ξ_i*`, so that `h(aξ, bη) = b h(ξ, η) a*` (Connes 2008, §2, condition 5, stated
 there with columns).
 *Needs:* §§1.2, 2.2; NoncommutativeGeometry N4 linear Dixmier trace; §4.4 for the choice of `Tr_ω`;
-HilbertModules H1 for the opposite-algebra convention; Mathlib `Matrix.mulVecLin_transpose`,
+HilbertModules Layer 1 for the opposite-algebra convention; Mathlib `Matrix.mulVecLin_transpose`,
 `IsStarProjection`, `isStarProjection_iff'`, `Matrix.star_eq_conjTranspose`.
 
 It comes with the following API.
@@ -616,7 +616,7 @@ self-adjoint idempotent from local frames on the open sets where minors are inve
 continuous image bundle is Tau Ceti's `TauCeti.rangeVectorBundle`). This needs only smooth bundles
 and sections, not a Dirac operator or Layer 6.
 *Needs:* PseudodifferentialOperators P1.0; SmoothBundlesConnections Layer 2; ComplexKahlerGeometry K5a;
-TopologicalKTheory T1; HilbertModules H1, H5; Tau Ceti `TauCeti.rangeVectorBundle`,
+TopologicalKTheory T1; HilbertModules Layer 1, Layer 5; Tau Ceti `TauCeti.rangeVectorBundle`,
 `TauCeti.exists_continuous_injective_fin_of_compactSpace`; Mathlib `ContMDiffSection`,
 `ContMDiffVectorBundle`, `Module.Projective`, `Module.Finite`.
 

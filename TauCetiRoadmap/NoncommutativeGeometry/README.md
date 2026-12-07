@@ -1426,7 +1426,7 @@ module with curvature `2πi/θ` and chiral index +1; the two odd modules on
 
 ### Dependencies
 
-*Needs:* N2–N6; HilbertModules H1–H3; Tau Ceti `ExactK0`, `evenPairingK0`, `AlgebraicK1` and `AlgebraicK1.oddPairing`, and the Fredholm perturbation theorems of the Tau Ceti contract; Mathlib `PositiveLinearMap.GNS`, `gnsStarAlgHom`, `CStarModule` and `LinearMap.index`.
+*Needs:* N2–N6; HilbertModules Layers 1–3; Tau Ceti `ExactK0`, `evenPairingK0`, `AlgebraicK1` and `AlgebraicK1.oddPairing`, and the Fredholm perturbation theorems of the Tau Ceti contract; Mathlib `PositiveLinearMap.GNS`, `gnsStarAlgHom`, `CStarModule` and `LinearMap.index`.
 
 ## Downstream consumers
 

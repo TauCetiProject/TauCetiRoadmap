@@ -646,7 +646,7 @@ For A=ℂ⊕ℂ, the two irreducible kernels are distinct and each image is ℂ=
 
 ### Dependencies
 
-CStarAlgebras C1/C2, including C2.2 (irreducibility, scalar commutant) and C2.3 (the same-kernel lemma); VonNeumannAlgebras Layers 3 and 4 and Layer 5's factor condition; HilbertModules H3; Tau Ceti `NonUnitalStarAlgHom.IsNondegenerate` and `VonNeumannAlgebra.adjoin`. HilbertModules H5 supplies the small dual; TypeIComparison precedes M2 disintegration.
+CStarAlgebras C1/C2, including C2.2 (irreducibility, scalar commutant) and C2.3 (the same-kernel lemma); VonNeumannAlgebras Layers 3 and 4 and Layer 5's factor condition; HilbertModules Layer 3; Tau Ceti `NonUnitalStarAlgHom.IsNondegenerate` and `VonNeumannAlgebra.adjoin`. HilbertModules Layer 5 supplies the small dual; TypeIComparison precedes M2 disintegration.
 
 ## Layer 3: M0 — Smooth vectors, compact types and semisimple representation bridges
 
@@ -1690,7 +1690,7 @@ For H=G the quotient is a point, k_s(g,*)=g for s(*)=1 and r_g=1, so induction r
 
 ### Dependencies
 
-P.1–P.3; Layer 0; OperatorAlgebraDynamics D1 (with D1.BorelPrefix) and D3; HilbertModules H3; VonNeumannAlgebras Layer 3 and §V4.0.Fields; InductionRestriction Layer 2.1 (almost-conjugacy for the finite-quotient deck models); Tau Ceti `TauCeti.ProjValMeasure`, `TauCeti.ProjValMeasure.map`, `TauCeti.exists_measurable_forall_mem` and `ContRepresentation.IsUnitary`. M1.MeasuredTensor precedes M2.InducedRefinement; no type-I hypothesis is added to the intermediate induced decomposition.
+P.1–P.3; Layer 0; OperatorAlgebraDynamics D1 (with D1.BorelPrefix) and D3; HilbertModules Layer 3; VonNeumannAlgebras Layer 3 and §V4.0.Fields; InductionRestriction Layer 2.1 (almost-conjugacy for the finite-quotient deck models); Tau Ceti `TauCeti.ProjValMeasure`, `TauCeti.ProjValMeasure.map`, `TauCeti.exists_measurable_forall_mem` and `ContRepresentation.IsUnitary`. M1.MeasuredTensor precedes M2.InducedRefinement; no type-I hypothesis is added to the intermediate induced decomposition.
 
 ## Layer 5: M2 — Regular Mackey machine
 
@@ -2030,7 +2030,7 @@ For the shear t·(a,b)=(a+tb,b), b=1 has orbit ℝ×{1} and trivial stabilizer; 
 
 ### Dependencies
 
-P.2; M0a.1 TypeIComparison; M0; M1; OperatorAlgebraDynamics D1.BorelPrefix and D1.TwistedBorel; CStarAlgebras C1/C2/C5; HilbertModules H3; VonNeumannAlgebras Layer 3 and §V4.0.Fields/Decomposition; SelfAdjointSpectralTheory SA-B85. ParameterizedRefinement follows TypeIDisintegration and RectangularField.
+P.2; M0a.1 TypeIComparison; M0; M1; OperatorAlgebraDynamics D1.BorelPrefix and D1.TwistedBorel; CStarAlgebras C1/C2/C5; HilbertModules Layer 3; VonNeumannAlgebras Layer 3 and §V4.0.Fields/Decomposition; SelfAdjointSpectralTheory SA-B85. ParameterizedRefinement follows TypeIDisintegration and RectangularField.
 
 ## Layer 6: M3 — Euclidean, Galilei and Bargmann models
 
@@ -2624,7 +2624,7 @@ Prove that the represented translation quadratic polynomial on the Gårding doma
 
 Define parity and time reversal as automorphisms of the covered group and define their implementation on rays. Prove the unitary/antiunitary alternatives with the ray-space hypotheses; do not use the false inference that every group element has a square root. Give the explicit counterexample `−[[1,1],[0,1]]∈SL(2,ℂ)` and prove directly that it has no square root. Show a Euclidean spacetime group enlarged by time reversal can act antiunitarily. Consume M0's single Gårding/derived-action and central closure API. For each Hermitian Casimir polynomial C, pin its ordering, involution and scalar normalization, verify M0's elliptic-commutation hypothesis and transport its self-adjoint closure to the induced model. Give the actual orbit-coordinate differential formulas and domain comparisons. Construct C-analytic vectors with explicit bounds `‖Cⁿv‖ ≤ C_v R_vⁿ n!` using M0's post-closure spectral-cutoff/core estimates, and compute Casimir values on that common domain. The Lie-algebra matrix units are not an operator-domain argument.
 
-*Needs:* M2 (the regular Mackey criterion, the orbit-slice GCR criterion and the product theorem); M0 item 4 (CCR for SL(2,ℝ) and SL(2,ℂ)) and item 1 (essential self-adjointness and cores for `q(P)`); M1 and OperatorAlgebraDynamics D3 (induction in stages and Green imprimitivity); OperatorAlgebraDynamics D1 (full crossed-product exactness); HilbertModules H3 (Rieffel transport); P.4 (smoothing, integration and the Whitehead lemmas for `H²_lc(SO₀(3,1),𝕋)`); Fell 1961 §V Theorem 5.1 and Banerjee 2018 §4 as cited.
+*Needs:* M2 (the regular Mackey criterion, the orbit-slice GCR criterion and the product theorem); M0 item 4 (CCR for SL(2,ℝ) and SL(2,ℂ)) and item 1 (essential self-adjointness and cores for `q(P)`); M1 and OperatorAlgebraDynamics D3 (induction in stages and Green imprimitivity); OperatorAlgebraDynamics D1 (full crossed-product exactness); HilbertModules Layer 3 (Rieffel transport); P.4 (smoothing, integration and the Whitehead lemmas for `H²_lc(SO₀(3,1),𝕋)`); Fell 1961 §V Theorem 5.1 and Banerjee 2018 §4 as cited.
 
 **M4.SpatialLocalization — fixed-time covariant localization.** Use the connected covered Poincaré group `G_P=ℝ⁴⋊SL(2,ℂ)` and its fixed-time spatial subgroup `G_sp=ℝ³⋊SU(2)`, embedded with zero time translation. Let R(u) be the spatial restriction of M4's Hermitian Lorentz action, with its existing comparison to the M3 rotation carrier. Prove the continuous spatial subgroup embedding and write `(a,u)(b,v)=(a+R(u)b,uv)` and `(a,u)·x=a+R(u)x` on the standard Borel space `X=G_sp/SU(2)≃ℝ³`. For a strongly continuous unitary representation ρ on a complete complex Hilbert space H, define spatial sharp localizability by existence of a projection-valued measure P on X (a `TauCeti.ProjValMeasure`, normalized by definition) with `ρ(g)P(E)ρ(g)⁻¹=P(g·E)` for every g and Borel E. This definition requires neither boost covariance of one PVM on X nor a PVM on all of spacetime. It is the fixed-time spatial version used here of the one-particle Wightman localizability problem.
 
@@ -4276,7 +4276,7 @@ principal parametrization when taking supports and closures.
 This support formula is a derived result. *Needs:* M5.LorentzTemperedSupport,
 M4's compact-type lattice, Tau Ceti's coefficient orthogonality
 `ContRepresentation.schur_orthogonality_self` and `ContRepresentation.schur_orthogonality`,
-CStarAlgebras C2.AnnHull and HilbertModules H3; the external induction/ideal
+CStarAlgebras C2.AnnHull and HilbertModules Layer 3; the external induction/ideal
 comparison is Echterhoff2010 equation (5.4), p.20, and Proposition 5.16, p.23.
 The compact-isotype/annihilator argument below supplies the additional
 Lorentz-specific equality, without assuming a Plancherel formula.
@@ -4329,7 +4329,7 @@ Both Poincaré and de Sitter restrictions consume this single adapter.
 This topology is derived from M2's orbit classification and the coefficient
 limits below. *Needs:* M4's covered planar group and its explicit induced models,
 Layer 0's weak-support comparison, OperatorAlgebraDynamics D1/D3 and
-HilbertModules H3. The external orbit and Morita inputs are Echterhoff2010
+HilbertModules Layer 3. The external orbit and Morita inputs are Echterhoff2010
 Theorem 7.41(i), p.51, and Proposition 5.11, p.21; the zero-radius neighborhood
 comparison remains the theorem proved here.
 
@@ -6314,7 +6314,7 @@ For the DNC normalizer, B=−A=diag(1,−1,−1,−1) sends (0,0,r,r) to (0,0,�
 
 ### Dependencies
 
-P.2; M0–M4; HilbertModules H3/H5; LieGroupoidsPoisson §G0.0; OperatorAlgebraDynamics D5; CStarAlgebras C1/C2 (with C2.AnnHull), C5.2 and C6.2/C6.5; VonNeumannAlgebras V4.0.Fields. The concrete groupoid and fixed-group topology precede DNC comparisons and all-sequence classification.
+P.2; M0–M4; HilbertModules Layer 3/H5; LieGroupoidsPoisson §G0.0; OperatorAlgebraDynamics D5; CStarAlgebras C1/C2 (with C2.AnnHull), C5.2 and C6.2/C6.5; VonNeumannAlgebras V4.0.Fields. The concrete groupoid and fixed-group topology precede DNC comparisons and all-sequence classification.
 
 ## Layer 9: M6 — Tensor products and source acceptance cases
 

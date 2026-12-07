@@ -120,7 +120,7 @@ interior tensor product after normal completion.
   correspondence `L²(M)⊗L²(M)` of dimension 16; the identity correspondence has dimension 4.
 - For `φ = 0` the correspondence is `0` and `ξ_φ = 0`, so the degenerate case is not excluded.
 
-*Needs:* §1.1; CStarAlgebras §C4; HilbertModules §H3; Subfactors §S1 (fusion).
+*Needs:* §1.1; CStarAlgebras §C4; HilbertModules Layer 3; Subfactors §S1 (fusion).
 
 ### 1.3 Weak containment
 

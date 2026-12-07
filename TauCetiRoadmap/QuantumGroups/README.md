@@ -182,7 +182,7 @@ The analytic-category and duality interfaces have the following API.
 - On ℂ², J(z₁,z₂)=(−conj z₂,conj z₁) satisfies J²=−I; ordinary conjugation squares to I. Both are antiunitary, so antiunitarity alone does not choose the sign.
 - The forgetful functor of SU(2) sends the invariant cup e₀⊗e₁−e₁⊗e₀, of zigzag sign −1, to a cup of sign −1 on ℂ². The symmetric cup e₀⊗e₀+e₁⊗e₁ of Hilb_f has sign +1 and is not SU(2)-invariant, so it cannot replace the image.
 
-*Needs:* HilbertModules H2 for the module-category example; Mathlib `CategoryTheory.Category`, `CategoryTheory.Linear`, `CategoryTheory.MonoidalCategory`, `CategoryTheory.Idempotents.Karoubi` and native rigid pairings; Tau Ceti's duals and pivotal structures and PivotalSpherical Layers 2 and 7. Longo–Roberts §§2–3 and Appendix; Neshveyev–Tuset §§2.2 and 2.7; signed equations also follow by transporting the two conjugate equations, and sign preservation by applying τ to the zigzag equation.
+*Needs:* HilbertModules Layer 2 for the module-category example; Mathlib `CategoryTheory.Category`, `CategoryTheory.Linear`, `CategoryTheory.MonoidalCategory`, `CategoryTheory.Idempotents.Karoubi` and native rigid pairings; Tau Ceti's duals and pivotal structures and PivotalSpherical Layers 2 and 7. Longo–Roberts §§2–3 and Appendix; Neshveyev–Tuset §§2.2 and 2.7; signed equations also follow by transporting the two conjugate equations, and sign preservation by applying τ to the zigzag equation.
 
 ### 0.2 Temperley–Lieb comparison for self-dual objects
 
@@ -517,7 +517,7 @@ The defining objects have the following API.
 - For the counit `ε:C(C₂)→ℂ` and the norm-one projection `T=1[s]` at the nonidentity element s, `T_ε=ε(1[s])=0`: the leg along a non-injective homomorphism is contractive but not isometric.
 - For H=ℂ, A=C(C₂) and the flip σ of `A⊗min A`, the leg of `U_12=u⊗1` along σ is `σ(u⊗1)=1⊗u=U_13`. The coefficientwise flip W sends `(1⊗1)(u⊗1)=u⊗1` to `1⊗u`, whereas `W(1⊗1)·(u⊗1)=u⊗1`: W is not right `(A⊗min A)`-linear, so no unitary of the Hilbert module `A⊗min A` has its formula.
 
-*Needs:* Layer 1; HilbertModules H1–H3 for the free module, its adjointable operators with the strict topology, the multiplier identification and the interior tensor products carrying the legs; CStarAlgebras C5, with C5.1 for the flip and the unit inclusions ι₁, ι₂ of `A⊗min A`; VonNeumannAlgebras V13b.SpatialNorm for the minimal tensor product itself and its slice maps; §0.1 for the fiber functor. Timmermann Definitions 5.1.4 and §5.3; Kustermans–Vaes, Notations and conventions, p.840, for the unique strictly continuous extension of a nondegenerate star homomorphism to multiplier algebras and for leg numbering; the legs along unital φ are derived above.
+*Needs:* Layer 1; HilbertModules Layers 1–3 for the free module, its adjointable operators with the strict topology, the multiplier identification and the interior tensor products carrying the legs; CStarAlgebras C5, with C5.1 for the flip and the unit inclusions ι₁, ι₂ of `A⊗min A`; VonNeumannAlgebras V13b.SpatialNorm for the minimal tensor product itself and its slice maps; §0.1 for the fiber functor. Timmermann Definitions 5.1.4 and §5.3; Kustermans–Vaes, Notations and conventions, p.840, for the unique strictly continuous extension of a nondegenerate star homomorphism to multiplier algebras and for leg numbering; the legs along unital φ are derived above.
 
 ### 2.2 Unitarization and complete reducibility
 
@@ -545,7 +545,7 @@ The defining objects have the following API.
 - For the C₂ representation U(s)=[[1,2],[0,−1]], averaging U*U and I gives T=[[1,1],[1,3]], determinant 2; U(s)*TU(s)=T.
 - For U=0 on ℂ, averaging gives T=0, which has no inverse. This excludes noninvertible solutions of the corepresentation equation.
 
-*Needs:* §2.1; Layer 1 Haar state; HilbertModules H2 module compacts; the native compact self-adjoint spectral theorem, Mathlib's `ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot` and `ContinuousLinearMap.finite_dimensional_eigenspace` applied to the Haar-averaged compact operators without separability of H, and OperatorTheory/SelfAdjointSpectralTheory Part B for the spectral projections. Timmermann Theorem 5.3.3.
+*Needs:* §2.1; Layer 1 Haar state; HilbertModules Layer 2 module compacts; the native compact self-adjoint spectral theorem, Mathlib's `ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot` and `ContinuousLinearMap.finite_dimensional_eigenspace` applied to the Haar-averaged compact operators without separability of H, and OperatorTheory/SelfAdjointSpectralTheory Part B for the spectral projections. Timmermann Theorem 5.3.3.
 
 ### 2.3 The regular corepresentation
 
@@ -895,7 +895,7 @@ The defining objects have the following API.
 - For the trivial core ℂ, universal and reduced norms of 2+i are both √5 and the quotient is the identity.
 - For C₂ the core element 1+u has norm 2 in both completions and Haar square norm 2; equality of C*-norm and Haar norm would give the wrong value √2.
 
-*Needs:* §4.1; CStarAlgebras C1–C5, with C5.1 for minimal tensor products of star homomorphisms; HilbertModules H2 and the legs of §2.1 for the comparison with Q2's regular corepresentation; VonNeumannAlgebras Layer 0 for states, GNS representations and state separation, and V13b.SpatialNorm for the spatial norm of `A_r⊗min A_r` on `L²(h)⊗L²(h)`. Bédos–Murphy–Tuset §2 and §3, especially Theorem 3.6.
+*Needs:* §4.1; CStarAlgebras C1–C5, with C5.1 for minimal tensor products of star homomorphisms; HilbertModules Layer 2 and the legs of §2.1 for the comparison with Q2's regular corepresentation; VonNeumannAlgebras Layer 0 for states, GNS representations and state separation, and V13b.SpatialNorm for the spatial norm of `A_r⊗min A_r` on `L²(h)⊗L²(h)`. Bédos–Murphy–Tuset §2 and §3, especially Theorem 3.6.
 
 ### 4.3 Coamenability
 

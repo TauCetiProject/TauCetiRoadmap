@@ -384,7 +384,7 @@ spans a dense subspace when the pairing has dense range, since
 *Needs:* Mathlib `CStarModule`, `WithCStarModule.instCStarModuleComplex` and
 `CStarMatrix` (the carrier of the Gram-matrix Check); the induced Hilbert
 spaces, induced representations and imprimitivity bimodules of
-HilbertModules H3, with H1's completion over dense *-subalgebras; Mathlib
+HilbertModules Layer 3, with H1's completion over dense *-subalgebras; Mathlib
 `CStarAlgebra.approximateUnit`.
 
 ### D1.CentralTwists. Continuous central multiplier cocycles
@@ -676,7 +676,7 @@ extensions into `M(B)`); Tau Ceti `TauCeti.CStarAction.multiplier` and
 `NonUnitalStarAlgHom.multiplierExtension` (π̃ and ρ̃); Mathlib
 `CStarAlgebra.approximateUnit`;
 BanachAlgebras A7 (Haar integration, modular character, localized Fubini);
-D1.Modules with the induced Hilbert spaces of HilbertModules H3;
+D1.Modules with the induced Hilbert spaces of HilbertModules Layer 3;
 Tau Ceti `twistedMonoidAlgebra` and `TwistedMonoidAlgebra.equivOfCoboundary`
 for the discrete scalar comparison; Mathlib `DoubleCentralizer` and `unitary`.
 
@@ -1021,7 +1021,7 @@ RepresentationTheory/CompactGroups.
 
 *Needs:* Tau Ceti's regular covariant representation, integrated forms and
 full crossed product with its canonical multipliers; D1 (the universal
-property into multiplier algebras, the ideal short exact sequence); D1.Modules with HilbertModules H3
+property into multiplier algebras, the ideal short exact sequence); D1.Modules with HilbertModules Layer 3
 (induced Hilbert spaces through a module with a left action by adjointable
 maps); BanachAlgebras A7 (Haar
 integration, `L¹(G)` convolution, the Fubini and support arguments);
@@ -1230,7 +1230,7 @@ on them or on von Neumann crossed-product duality.
 
 *Needs:* D1.CentralTwists (twisted L¹, full completion, multiplier maps,
 cochain transport); D2 (regular module, expectation, P₁/P₂ approximation,
-tensor identification); D1.Modules with HilbertModules H3
+tensor identification); D1.Modules with HilbertModules Layer 3
 (induced Hilbert spaces); CStarAlgebras C5.1–C5.2 (tensor products) and
 C6.1–C6.2, C6.5 and C7.1 (nuclearity, exactness); Mathlib `PontryaginDual` (compact for discrete G) and
 `CharacterModule.exists_character_apply_ne_zero_of_ne_zero`.
@@ -1690,7 +1690,7 @@ H3's.
 
 *Needs:* D1 (crossed products, universal property, integrated forms,
 multiplier maps); D1.Modules (the module conventions, the stage lemma) with
-HilbertModules H1 and H3 (imprimitivity bimodules, their completion,
+HilbertModules Layer 1 and Layer 3 (imprimitivity bimodules, their completion,
 induced Hilbert spaces); D2 (regular representations, for the compact
 operator identification); BanachAlgebras A7 (Haar measures on G and H,
 modular identities); Mathlib Haar measure on `G/H` and the quotient
@@ -2377,7 +2377,7 @@ along `Z₁`, naturally in both factors.
 
 *Needs:* D5 (Haar systems, the convolution algebras, full and reduced
 completions, the regular representations); D1.Modules (the module
-conventions, the stage lemma) with HilbertModules H1 and H3
+conventions, the stage lemma) with HilbertModules Layer 1 and Layer 3
 (imprimitivity bimodules, their completion); D2 (the regular kernel);
 CStarAlgebras C1.3 and C1.7 (ideals, multipliers).
 

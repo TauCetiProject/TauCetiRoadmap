@@ -320,7 +320,7 @@ separable algebras through HilbertModules H3–H4 (Morita equivalent separable a
 isomorphic). Use projection corners and §1.3's perturbation estimates for hereditary subalgebras
 rather than assuming their intersections with the chosen finite stages are dense. Compute the
 diagrams and ordered K₀ maps in these constructions. *Needs:* §1.3, §2.2; CStarAlgebras C1
-(hereditary subalgebras, ideals), C5 (tensor products, inductive limits); HilbertModules H3–H4.
+(hereditary subalgebras, ideals), C5 (tensor products, inductive limits); HilbertModules Layers 3–4.
 
 **Checks.**
 
@@ -370,7 +370,7 @@ These are existence statements for an isomorphism realizing the invariant, not u
 the isomorphism as a function. For a map `φ:A→B` of AF algebras prove that φ is injective iff
 `K₀(φ)` sends every nonzero element of `Σ(A)` to a nonzero element. Prove that an automorphism
 of an AF algebra is approximately inner (with unitaries in `A⁺`) iff it acts trivially on K₀.
-*Needs:* §1.5, §2.3, §2.5; OperatorKTheory K1 (`Σ`, `K₀(A⊗K)`); HilbertModules H4.
+*Needs:* §1.5, §2.3, §2.5; OperatorKTheory K1 (`Σ`, `K₀(A⊗K)`); HilbertModules Layer 4.
 
 **Checks.**
 
@@ -616,7 +616,7 @@ every positive b. Establish real rank zero, proper infiniteness of every nonzero
 approximate units of projections. Prove invariance under nonzero hereditary subalgebras, full
 corners, stabilization and strong Morita equivalence, and permanence under nonzero sequential
 inductive limits of simple purely infinite algebras, stating nonzeroness of the limit separately
-when connecting maps may vanish. *Needs:* §4.1, §4.2; CStarAlgebras C1; HilbertModules H3–H4.
+when connecting maps may vanish. *Needs:* §4.1, §4.2; CStarAlgebras C1; HilbertModules Layers 3–4.
 
 **Checks.**
 
@@ -640,7 +640,7 @@ tensor criterion: for simple A, B, if A is not stably finite and B is not of typ
 matrix-compression construction used with the slice lemma, and handle elementary simple
 algebras (`K(H)`) by stabilization. Obtain the tensor permanence results used for O₂ and O∞
 absorption in Layer 6. *Needs:* §4.1–§4.3; CStarAlgebras C5 (minimal tensor products);
-HilbertModules H3.
+HilbertModules Layer 3.
 
 **Checks.**
 
@@ -664,7 +664,7 @@ purely infinite simple A prove `U(A)/U(A)₀≅K₁(A)` with a norm-continuous p
 `U(A)₀` (Rørdam, §4.1; Phillips, §1). Build the projection-splitting and unitary-homotopy
 lemmas these assertions need. Prove Zhang's dichotomy: a separable purely infinite simple
 algebra is either unital or stable (Rørdam, §4.1). *Needs:* §4.2, §4.3;
-OperatorKTheory K1–K2; HilbertModules H4.
+OperatorKTheory K1–K2; HilbertModules Layer 4.
 
 **Checks.**
 
@@ -916,7 +916,7 @@ formula, and transport the u.c.p. lift by the same coordinate maps. The resultin
 successive corrections embed the crossed product in `O₂`. Finally use equivalence of nonzero
 projections in `O₂` (`K₀(O₂)=0`, §4.5) to identify the resulting corner with `O₂` and obtain a
 unital embedding of A. This proof uses no classification theorem from Layers 7–8. *Needs:*
-§4.5, §5.3, §5.6, §5.7; CStarAlgebras C9; OperatorAlgebraDynamics D2–D3; HilbertModules H3
+§4.5, §5.3, §5.6, §5.7; CStarAlgebras C9; OperatorAlgebraDynamics D2–D3; HilbertModules Layer 3
 (imprimitivity).
 
 **Checks.**
@@ -1029,7 +1029,7 @@ OperatorKTheory K8: show that tensoring by `O∞` preserves the relevant KK-clas
 composition. This is a statement about KK, separate from the existence of an algebra
 isomorphism. Prove the matrix and full-corner compatibilities needed to use absorption for
 stable and unital Kirchberg algebras (Phillips, §2). *Needs:* §6.3; OperatorKTheory K5–K6, K8;
-HilbertModules H4.
+HilbertModules Layer 4.
 
 **Checks.**
 
@@ -1064,7 +1064,7 @@ image-fullness under composition, full corners and stabilization. For stable B u
 isometries `s₁,s₂` with orthogonal ranges summing to 1 to define the Cuntz sum
 `φ⊕ψ=Ad(s₁)φ+Ad(s₂)ψ`; prove independence of the isometries up to unitary equivalence in
 `M(B)`, associativity, commutativity, and agreement with addition in KK (Phillips, §1).
-*Needs:* CStarAlgebras C1; HilbertModules H4; OperatorKTheory K5.
+*Needs:* CStarAlgebras C1; HilbertModules Layer 4; OperatorKTheory K5.
 
 **Checks.**
 
@@ -1146,7 +1146,7 @@ asymptotically unitarily equivalent (Phillips, Theorems 4.1.1 and 4.1.3). Prove 
 corners and the compatible Kasparov product. For unital Kirchberg A, B obtain a unital
 representative exactly when `x_*([1_A])=[1_B]` (Phillips, Theorem 4.1.3 and Corollary 4.2.2):
 compress the stabilized image unit using §4.5's projection classification and prove that the
-compression preserves the KK-class. *Needs:* §4.5, §6.3, §7.3; HilbertModules H4;
+compression preserves the KK-class. *Needs:* §4.5, §6.3, §7.3; HilbertModules Layer 4;
 OperatorKTheory K6.
 
 **Checks.**
@@ -1331,7 +1331,7 @@ K-groups of a stable UCT Kirchberg algebra (Rørdam, §8.4). For `g∈G₀`
 choose a nonzero projection with that class in the stable realization (§4.5) and pass to its
 full corner: this realizes exactly `(G₀,g,G₁)` by a unital UCT Kirchberg algebra, including
 `g=0`. Transport the K-groups and the unit class through the corner equivalence, and combine
-with §8.1 for uniqueness. *Needs:* §4.5, §8.1, §8.3, §8.5, §8.6; HilbertModules H4.
+with §8.1 for uniqueness. *Needs:* §4.5, §8.1, §8.3, §8.5, §8.6; HilbertModules Layer 4.
 
 **Checks.**
 
