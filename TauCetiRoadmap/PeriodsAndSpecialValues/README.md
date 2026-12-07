@@ -355,7 +355,7 @@ The interface includes the following facts.
 - Passing from the primitive conductor to an induced modulus multiplies by the missing factors (1 − `χ(p)p^{−s});` if one of them vanishes at the point, no normalized quotient is formed.
 - For the character χ mod 5 with χ(2) = i (odd, E = ℚ(i)), geometric Frobenius at 2 acts on A_χ by i and P₂(T) = 1 − iT, the Euler factor of L(χ, s); Deligne's [χ] gives 1 + iT, the factor of L(χ̄, s). Its critical integers are the positive odd and the nonpositive even integers, and c⁺(A_χ(1)) ~ 2πi·τ(χ).
 
-*Needs:* Layer PS.1.4; Layer PS.0.5; DirichletPadicLFunctions L0 (normalized values in a complex embedding); MotivesAndAlgebraicCycles Layer 1 (projectors), §6.10 (Artin motives and Galois representations) and MC.2 (realizations and comparison); AutomorphicLFunctionsAndLocalFactors AL.1 (local epsilon and gamma factors) and AL.5 (Euler correction and leading term); Mathlib DirichletCharacter.IsPrimitive.completedLFunction_one_sub, DirichletCharacter.rootNumber, hurwitzZeta_neg_nat, `riemannZeta_neg_nat_eq_bernoulli`.
+*Needs:* Layer PS.1.4; Layer PS.0.5; DirichletPadicLFunctions Layer 0 (normalized values in a complex embedding); MotivesAndAlgebraicCycles Layer 1 (projectors), §6.10 (Artin motives and Galois representations) and MC.2 (realizations and comparison); AutomorphicLFunctionsAndLocalFactors AL.1 (local epsilon and gamma factors) and AL.5 (Euler correction and leading term); Mathlib DirichletCharacter.IsPrimitive.completedLFunction_one_sub, DirichletCharacter.rootNumber, hurwitzZeta_neg_nat, `riemannZeta_neg_nat_eq_bernoulli`.
 
 ### PS.1.6 The modular period adapter
 
