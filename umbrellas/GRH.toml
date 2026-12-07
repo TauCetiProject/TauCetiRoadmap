@@ -108,6 +108,7 @@ sections = [
   "§4.3",
   "§4.4",
   "§5.1",
+  "§5.2",
   "§AA.3.4",
 ]
 
@@ -115,6 +116,9 @@ sections = [
 name = "AdicEtaleGeometry"
 sections = [
   "§A0.1",
+  "§A0.4",
+  "§A0.5",
+  "§A0.8",
   "§A1.0.0",
   "§A1.0.1",
   "§A1.0.2",
@@ -125,7 +129,13 @@ sections = [
   "§A1.2",
   "§A1.2a",
   "§A1.3",
+  "§A1.4",
+  "§A1.5",
+  "§A2.2",
+  "§A2.3",
+  "§A2.4",
   "§A2.6",
+  "§A4.2",
   "§A4.3",
   "§A4.5",
 ]
@@ -333,6 +343,8 @@ sections = [
   "§6.0",
   "§6.1",
   "§6.2",
+  "§6.3",
+  "§6.4",
   "§8.1",
   "§8.2",
   "§8.3",
@@ -505,6 +517,8 @@ sections = [
   "§AL.0.1.13",
   "§AL.0.3.1",
   "§AL.0.6.1",
+  "§AL.1.1.1",
+  "§AL.1.2.4",
   "§AL.1.3.1",
   "§AL.1.3.4",
 ]
@@ -1027,6 +1041,44 @@ sections = [
   "§L1",
   "§L2",
   "§L3",
+]
+
+[[area]]
+name = "FuchsianOrbifolds"
+sections = [
+  "§0.1",
+  "§0.2",
+  "§0.3",
+  "§0.4",
+  "§0.5",
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.4",
+  "§1.5",
+  "§2.1",
+  "§2.2",
+  "§2.3",
+  "§2.4",
+  "§2.5",
+  "§2.6",
+  "§3.1",
+  "§3.2",
+  "§3.3",
+  "§3.4",
+  "§3.5",
+  "§4.1",
+  "§4.2",
+  "§4.3",
+  "§4.4",
+  "§4.5",
+  "§5.1",
+  "§5.2",
+  "§5.3",
+  "§5.4",
+  "§5.5",
+  "§5.6",
+  "§5.7",
 ]
 
 [[area]]
@@ -1553,12 +1605,49 @@ sections = [
 ]
 
 [[area]]
+name = "OperatorTheory"
+sections = [
+  "OperatorIdeals §OI-B29",
+  "PolarDecomposition §PD-A36",
+]
+
+[[area]]
+name = "OptimalTransport"
+sections = [
+  "§0.1",
+  "§0.2",
+  "§0.3",
+  "§0.4",
+  "§0.5",
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.4",
+  "§1.5",
+  "§1.6",
+  "§2.1",
+  "§2.2",
+  "§2.3",
+  "§2.4",
+  "§2.5",
+  "§2.6",
+  "§2.7",
+  "§2.8",
+  "§8.2",
+]
+
+[[area]]
 name = "PDE"
 sections = [
+  "§1.2",
   "§1.3",
+  "§1.4",
+  "§1.5",
+  "§1.6",
   "§1.7",
   "§2.2",
   "§2.3",
+  "§2.4",
 ]
 
 [[area]]
@@ -2369,8 +2458,6 @@ sections = [
   "RiemannianGeometry §R2",
   "RiemannianGeometry §R3",
   "RiemannianGeometry §R4.5",
-  "RiemannianGeometry §R5a",
-  "RiemannianGeometry §R6",
 ]
 
 [[area]]
@@ -2573,18 +2660,23 @@ sections = [
   "§SR.1.3",
   "§SR.1.4",
   "§SR.1.5",
+  "§SR.0d.1",
+  "§SR.0d.2",
   "§SR.2.1",
   "§SR.2.2",
   "§SR.2.3",
   "§SR.3a.1",
+  "§SR.3a.2",
   "§SR.3.1",
   "§SR.3.2",
   "§SR.3.3",
   "§SR.3.4",
   "§SR.4.1",
   "§SR.4.3",
+  "§SR.5.1",
   "§SR.5.2",
   "§SR.6.1",
+  "§SR.6.2",
   "§SR.6.3",
 ]
 
@@ -2834,6 +2926,13 @@ name = "VonNeumannAlgebras"
 sections = [
   "§V0.SeparableFaithful",
   "Layer 1",
+  "§V2.BorelCalculus",
+  "§V4.Core",
+  "§V4.PositivePredual",
+  "§V4.Normality",
+  "§V4.0.Fields",
+  "§V4.0.Multiplication",
+  "§V4.0.Decomposition",
   "§V7.StandardAmplifications",
   "§V7.AmplificationTrace",
   "§V7.Dimension",
