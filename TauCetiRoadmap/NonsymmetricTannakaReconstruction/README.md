@@ -216,16 +216,19 @@ above through `ModuleCat.equivalenceSemimoduleCat`, and its faithfulness; and th
 structure, with identity structure maps, on `TauCeti.FGComoduleCat.corestrict f` along a bialgebra
 map `f : H →ₐc[k] H'`, compatible with the forgetful functors and with composition of bialgebra maps.
 This roadmap uses both throughout and does not build them again. TemperleyLieb §8.2 proves the
-`k`-linear structure only for commutative Hopf algebras, and the noncommutative reconstruction needs
-it in general (§§1.2, 2.2, 2.6 and every monoidal fiber functor on a comodule category). This
-subsection adds: for every coalgebra `B` over `k`, the instance `Linear k` on `FGComoduleCat k B`,
+`k`-linear structure only for commutative Hopf algebras; for those this roadmap uses its instances
+and the `k`-linearity of the forgetful functor at `R = k`, and the noncommutative reconstruction
+needs the remaining cases (§§1.2, 2.2, 2.6 and every monoidal fiber functor on a
+comodule category). This subsection adds: for every coalgebra `B` over `k` other than a commutative
+Hopf algebra, the instance `Linear k` on `FGComoduleCat k B`,
 with the scalar action on each Hom space that Tau Ceti already defines through the underlying linear
 maps (`TauCeti.FGComoduleCat.homModule`), so that composition is `k`-bilinear, together with
-`k`-linearity of `forget₂ (FGComoduleCat k B) (ModuleCat k)` and of
-`TauCeti.FGComoduleCat.corestrict f` for every coalgebra map `f`; for every bialgebra `H` over `k`,
-commutative or not, the instances `MonoidalPreadditive` and `MonoidalLinear k` on
+`k`-linearity of `forget₂ (FGComoduleCat k B) (ModuleCat k)`; `k`-linearity of
+`TauCeti.FGComoduleCat.corestrict f` for every coalgebra map `f`; for every bialgebra `H` over `k`
+other than a commutative Hopf algebra (noncommutative, or without an antipode), the instances
+`MonoidalPreadditive` and `MonoidalLinear k` on
 `FGComoduleCat k H` (the tensor product of comodule maps is the tensor product of the underlying
-linear maps, hence `k`-bilinear); and that the forgetful functor
+linear maps, hence `k`-bilinear); and, for every bialgebra `H` over `k`, that the forgetful functor
 `forget₂ (FGComoduleCat k H) (ModuleCat k)` reflects isomorphisms (over a field, a comodule map that
 is bijective on underlying spaces has a colinear inverse).
 
@@ -1325,8 +1328,9 @@ It does not own:
   monoidal structure on `forget₂ (FGComoduleCat R H) (ModuleCat R)` and on
   `TauCeti.FGComoduleCat.corestrict` along bialgebra maps, for every bialgebra; §0.1 here uses them.
   It also proves `Linear R`, `MonoidalPreadditive` and `MonoidalLinear R` on `FGComoduleCat R H` for
-  a commutative Hopf algebra `H`; §0.1 here owns, over `k`, `Linear k` for every coalgebra and the
-  two monoidal instances for every bialgebra, which the noncommutative reconstruction needs.
+  a commutative Hopf algebra `H`, which §0.1 here uses at `R = k`; §0.1 owns, over `k`, the
+  remaining cases the noncommutative reconstruction needs, those of a coalgebra (`Linear k`) or a
+  bialgebra (the two monoidal instances) that is not a commutative Hopf algebra.
 - **Temperley–Lieb categories and tilting modules.** TemperleyLieb owns `TL(k, δ)`, its
   presentation and its universal property; QuantumGroupsAtRootsOfUnity owns `Tilt_q(sl₂)` and its
   equivalence with the Karoubi envelope of `TL(k, −[2]_q)`. §§2.6 and 7.3 consume them.
@@ -1441,7 +1445,9 @@ Mathlib at the pin of this repository's Lake manifest.
   `ModuleCat.equivalenceSemimoduleCat` with `Monoidal.fromInducedMonoidal` on
   `forget₂ (FGComoduleCat R H) (SemimoduleCat R)`, and its faithfulness; for a bialgebra map
   `f : H →ₐc[R] H'`, the strong monoidal structure with identity structure maps on
-  `TauCeti.FGComoduleCat.corestrict f`, compatible with the forgetful functors and with composition.
+  `TauCeti.FGComoduleCat.corestrict f`, compatible with the forgetful functors and with composition;
+  for a commutative Hopf algebra `H` over `R`, the instances `Linear R`, `MonoidalPreadditive` and
+  `MonoidalLinear R` on `FGComoduleCat R H` and the `R`-linearity of the forgetful functor.
   Used in §0.1 and from there in Layers 2, 5 and 6 at `R = k`.
 - §2.6: the presentation theorem (the Temperley–Lieb category is generated as a monoidal category by
   the cup and the cap, subject to the snake and circle relations); §3.1a: TLCat.lift, the `R`-linear
