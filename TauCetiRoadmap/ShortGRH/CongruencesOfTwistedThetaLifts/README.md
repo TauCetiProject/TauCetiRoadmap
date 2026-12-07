@@ -862,10 +862,11 @@ extensions of the trivial module by `B^d` on which the `O`-algebra spanned by th
 `B = K_O/O`, these classes lie in continuous cohomology and are unramified wherever all the `u_x` are (8.5 (c)). The
 Fitting ideal of (1) is the standard one; trace ideals, tie ideals, triangle costs and common Ribet elements are
 notions of the route. The character cocycles of (3) are cocycles, not classes. In their use (4.4 (b), 6.5) the
-coefficients are the Tate twists `(O/ℓ^ν)(−e)`, `e ≠ 0`. There the coboundaries vanish at the tame generators and at
+coefficients are the Tate twists `(O/ℓ^ν)(−e)`, `0 ≤ e < t′`. For `e = 0` every coboundary is `0`. For `e ≠ 0` the
+coboundaries vanish at the tame generators and at
 the Frobenius elements in `G_ν` of the auxiliary places, so that no triangle condition cuts them down, and they form
 a module whose length grows with `ν`; the bound of 3.4 counts the whole module of functions, coboundaries included,
-and the route controls them through the clause at `a` only up to `C`-torsion. Moreover, in that use, the clause at
+and the route controls them through the clause at `a` only up to `C`-torsion. Moreover, for `e ≠ 0`, the clause at
 `a` and the detection of 4.1 (3) evaluate cocycles at `a = g₀`, where the character `χ^e` of the twist is not `1`, and
 such values are not defined on classes.
 
