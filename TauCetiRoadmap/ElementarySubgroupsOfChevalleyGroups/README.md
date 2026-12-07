@@ -640,16 +640,15 @@ from fields.
 
 ### 2.5 Steinberg generators
 
-For n ≥ 3 and R with Eₙ(R) = SLₙ(R), prove that the map Stₙ(R) → Eₙ(R) of AlgebraicKTheory 5.1 is a
-surjection onto SLₙ(R), so that SLₙ(R) is the quotient of Stₙ(R) by K₂(n, R), its kernel; for local
-and semilocal R this is a presentation of SLₙ(R) by the Steinberg generators modulo K₂(n, R). For
-general Φ the Steinberg group over a field is ChevalleyGroups §3.6's; over semilocal R its map onto
-G_sc(R) = E(R) (2.1) is surjective by definition of E. The Steinberg groups over rings, the
-centrality of K₂(n, R) under stability hypotheses and the symbol presentations of K₂ are
-AlgebraicKTheory 5.1–5.2's and K2SymbolsBrauer's (its 2.3 and Layer 13), and are not constructed
-here.
-
-- The map Stₙ(R) → SLₙ(R) is surjective when Eₙ(R) = SLₙ(R), n ≥ 3.
+This subsection is a remark and states no target. AlgebraicKTheory 5.1 states that the map
+Stₙ(R) → Eₙ(R) is surjective, so for n ≥ 3 and R with Eₙ(R) = SLₙ(R) it is a surjection onto
+SLₙ(R), and SLₙ(R) is the quotient of Stₙ(R) by K₂(n, R), its kernel; by 2.1 this holds for local
+and semilocal R, and presents SLₙ(R) by the Steinberg generators modulo K₂(n, R). Over a field k,
+ChevalleyGroups §3.6 presents E(k) of G_sc(t), for every Dynkin type t, by Steinberg's relations
+together with the multiplicativity of h_α; the Steinberg group of a general root system over a ring
+is outside this roadmap. The groups Stₙ(R), the centrality of K₂(n, R) under stability hypotheses
+and the symbol presentations of K₂ are AlgebraicKTheory 5.1–5.2's and K2SymbolsBrauer's (its 2.3 and
+Layer 13), and are not constructed here.
 
 *Needs:* 2.1; AlgebraicKTheory 5.1.
 
