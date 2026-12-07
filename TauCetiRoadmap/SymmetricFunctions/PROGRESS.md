@@ -1,0 +1,12 @@
+# Progress log: SymmetricFunctions
+
+An append-only record of what landed on the SymmetricFunctions roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"13e2b465a0fbae3a4443daa0f3b41ae85a2954cb","prs":[52862],"roadmap":"SymmetricFunctions","to_sha":"2b41f506460301a641a6ce8dd3942d3624351092"}-->
+## SymmetricFunctions: 2026-12-05 to 2026-12-05 (`13e2b46` to `2b41f50`)
+
+The roadmap's first work is the monomial basis of the ring of symmetric functions, the opening of §1.1 (TauCeti#52862). The [monomial symmetric function](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Monomial.html#TauCeti.stableMsymm) `m_μ` is built from the monomial symmetric polynomials in every finite alphabet, which [survive setting the last variable to zero](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Monomial.html#TauCeti.aeval_snoc_zero_msymm). The `m_μ` with `μ ⊢ n` form a [basis of the degree-n symmetric functions](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Monomial.html#TauCeti.stableMsymmBasis), and over all n a [basis of Λ](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Monomial.html#TauCeti.SymmetricFunction.monomialBasis) indexed like the Schur basis. The coordinates are concrete: the [coordinate at μ is the coefficient of `x₀^{μ₀} x₁^{μ₁} ⋯`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Monomial.html#TauCeti.stableMsymmBasis_repr_apply) in the specialization to any alphabet with at least as many letters as μ has parts. Over a nontrivial ring, `m_μ` [vanishes in d variables exactly when μ has more than d parts](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Monomial.html#TauCeti.stableSymmetricProj_stableMsymm_eq_zero_iff), and changing the coefficients fixes each `m_μ` and acts on coordinates through the ring map. The rest of the work is small lemmas about the exponent vectors of partitions and their behaviour under renaming variables.
+
+Two pieces of §1.1 are still missing: the product rule `m_μ m_ν = Σ_κ a^κ_(μν) m_κ`, and the embedding of Λ into power series in countably many variables, whose image should be the symmetric series of bounded degree. Nothing beyond §1.1 has started.
