@@ -18,7 +18,7 @@ that are statable there. None is currently statable, so this file states no theo
   independently constructed Rankin–Selberg p-adic L-function.
 * The ordinary Bloch–Kato vanishing and elliptic–Artin finiteness theorems (§§6.3–6.4) need
   the actual Galois representations and Selmer structures, ordinary filtrations, local
-  comparison maps and Euler-system descent with Greenberg local conditions.
+  comparison maps, the classical complex Rankin–Selberg L-function of §2.1 with its finite Euler corrections, and Euler-system descent with Greenberg local conditions.
 * Coleman-family interpolation and reciprocity (§§7.1–7.2) need the distribution-valued
   classes, noble-family cohomology, trianguline regulator and analytic Eisenstein projection.
 

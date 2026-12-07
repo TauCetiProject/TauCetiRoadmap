@@ -4,7 +4,7 @@
 their syntomic and étale realizations, and the Beilinson–Flach classes interpolating
 them in ordinary and Coleman families. Prove the geometric regulator calculation
 and the three-variable explicit reciprocity law, rather than taking that law as an
-arithmetic input. For ordinary newforms at a prime p≥5, with irreducible,
+arithmetic input. For ordinary newforms at an odd prime p, with irreducible,
 p-distinguished residual representations and the explicit big-image hypotheses
 below, nonvanishing of a critical Rankin–Selberg L-value implies vanishing of the
 rational Bloch–Kato Selmer groups specified in Layer 6. The elliptic-curve–Artin
@@ -67,13 +67,15 @@ p-adic L-function and its analytic comparisons.
   auxiliary smoothing integer c, fractional congruence ideals and Euler factors
   until an actual unit or denominator comparison permits their removal.
 
+The fixed-form geometric and rational reciprocity targets include every good prime, including 2 and 3. The blanket p≥5 convention of KLZ17 is not imposed on those statements. At p=3 use the all-odd-prime ordinary control supplied by PadicFamilies §0.17 and prove the required moment, differential and regulator comparisons on those actual modules. Small-prime extensions of the source family results are targets, not applications of the sources outside their hypotheses. The Selmer applications retain p odd and the explicit Mazur–Rubin hypotheses; at p=3 use (H.4a), not the p>4 alternative. No dyadic Selmer bound follows by deleting the odd-prime hypothesis.
+
 ## Layer 0: coefficient operations and realization interfaces
 
 ### 0.1 Symmetric tensors, pairings and Clebsch–Gordan maps
 
 On the shared locally free rank-two coefficient object, construct TSym, its
 multiplication and coproduct, the determinant pairing and the integral
-Clebsch–Gordan maps of KLZ15 §5.1 and KLZ17 §2.4. The relevant map sends the
+Clebsch–Gordan maps of KLZ15 §5.1 and KLZ17 §§2.2, 3.2. The relevant map sends the
 weight k+k′−2j coefficient to the tensor of weights k,k′ with determinant
 power −j:
 
@@ -86,17 +88,16 @@ of KLZ15 Definition 5.1.1.
 Prove equivariance, base change, compatibility with connection and Frobenius,
 duality, and the comparison with Sym after rationalization. Establish the
 explicit basis formula and composition with multiplication. These are operations
-on the existing tensor and divided-power carriers, not a second linear algebra.
+on the existing tensor and divided-power carriers, not a second linear algebra. Construct the graded comparison `TSym^k M ≃ Γ^k(M)` with the degree-k component of Mathlib's `DividedPowerAlgebra` for finite locally free M, carrying multiplication, coproduct and base change. Transport the divided-power operations through that comparison rather than constructing a second divided-power algebra.
 
 **Check.** For a line with generator v, divided powers satisfy
 v^[a]v^[b]=binomial(a+b,a)v^[a+b]. At a=b=1 the coefficient is 2;
 identifying symmetric tensors with the integral symmetric quotient by the
 identity on generators loses this normalization.
 
-*Needs:* Mathlib tensor powers and symmetric algebras; ModularCurves' Tate-module
-and Hodge-line realizations; KLZ17 §2.4 as the precise target for the invariant-tensor coefficient
-adapter, with the existing Mathlib quotient `SymmetricPower` distinguished in
-the supplier contract below.
+*Needs:* Mathlib tensor powers, symmetric algebras and `DividedPowerAlgebra`; ModularCurves' Tate-module and Hodge-line realizations.
+
+*Sources:* KLZ17 §§2.2, 3.2 and 5.1 specifies the invariant-tensor adapter, distinguished from the existing quotient `SymmetricPower` in the supplier contract below.
 
 ### 0.2 Cohomology with coefficients and geometric operations
 
@@ -110,18 +111,21 @@ motivic cohomology theory. Supply rational regulator maps on these projector
 summands, their compatibility with products, pullback, Gysin and coefficient maps,
 and the Leray/Hochschild–Serre edge maps defining the Abel–Jacobi maps.
 
+Here syntomic means the rational rigid syntomic theory for smooth pairs over ℤ_p with admissible filtered overconvergent F-isocrystal coefficients used in KLZ15 §§2.2–2.5, with the Tate twist included in the coefficient Frobenius. It is not an unspecified integral or prismatic syntomic theory. Construct the coefficient-complex comparison with CohomologyComparisonsPartII §§1.1–1.6, 2.2 on this domain before transporting regulators or finite-polynomial operations. For the fixed-form syntomic calculations take p∤N and the smooth ℤ_p-model; the étale constructions can still have p-power level.
+
+Use WeightsInEtaleCohomology §§5.2, 5.5 for the smooth projective Kuga–Sato compactifications and Scholl projector. Prove that restriction of this rational projector to the open fibre power agrees with the Lieberman coefficient projector, under §0.1's rational TSym/Sym comparison and the specified Tate twist. Retain its coefficient, Hecke, Galois and regulator compatibility on products.
+
 For the open curves and their products, specify a smooth compactification and
 horizontal normal-crossings boundary. Prove independence of this choice using
-the supplied comparison maps. The syntomic-to-étale period comparison used for
+the supplied comparison maps. The syntomic-to-étale period comparison supplied by CohomologyComparisons §4.8 and used for
 Abel–Jacobi is on the projective eigensummands where KLZ15 Proposition 5.4.1
 applies, not an assertion of a period isomorphism for every open scheme.
 
 *Needs:* MotivicEtaleKTheory §§1.1–1.4, 2.0b and 2.3–2.4 (cycle complexes,
 operations, supported Chern classes); SchemeKTheoryOperations §7.3a;
-EtaleCohomologyFoundations; CohomologyComparisonsPartII Layers 1–2 and its
-`rigid-syntomic-etale-period` supplier contract; §0.1. The projector coefficient
-and regulator comparison not supplied by those general carriers is constructed
-in this target, with KLZ15 §§2–3, 5.3–5.4 as its specification.
+EtaleCohomologyFoundations; WeightsInEtaleCohomology §§5.2, 5.5; CohomologyComparisonsPartII §§1.1–1.6, 2.2; CohomologyComparisons §4.8, with the projective horizontal-pair domain specified by the `rigid-syntomic-etale-period` supplier contract of CohomologyComparisonsPartII; §0.1.
+
+The projector coefficient and regulator comparison not supplied by those general carriers is constructed in this target, with KLZ15 §§2–3, 5.3–5.4 as its specification.
 
 ### 0.3 Polynomial syntomic evaluation and ordinary-locus operations
 
@@ -138,14 +142,14 @@ built here on the supplied syntomic complexes, not an assumed generic regulator.
 
 On the ordinary modular locus, construct the unit-root splitting, restriction of
 the Eisenstein class, the compact-support lift of the cuspidal eigenspace, and
-comparison with overconvergent differential forms, as in KLZ15 §§4.5, 6.4.
+comparison with overconvergent differential forms, as in KLZ15 §4.5 and Definition 6.5.5.
 These modular coefficient operations consume the ordinary locus and rigid
 cohomology of the suppliers. Prove their Frobenius, connection and trace formulas.
 
 *Needs:* §0.2; CohomologyComparisonsPartII §§1.1–1.6, 2.1–2.3;
-PadicDifferentialEquationsAndRigidCohomology's rigid and overconvergent de Rham
-cohomology; ColemanIntegration's primitives and trace; ModularCurvesPartII's
-ordinary locus and canonical subgroup. KLZ15 §§2.5, 4.5, 6.3–6.4 specifies the
+PadicDifferentialEquationsAndRigidCohomology §§RD.4.1–RD.4.8 (rigid and overconvergent de Rham complexes and finite-flat trace); ColemanIntegration Layer L1 (Frobenius continuation and Coleman primitives); CohomologyComparisons §6.2 (small-Hasse canonical subgroups); construct the ordinary modular open as the nonvanishing locus of the Hasse invariant in this target.
+
+*Sources:* KLZ15 §§2.5, 4.5, 6.3–6.5 specifies the
 additional coefficient operations this target constructs.
 
 ## Layer 1: Eisenstein and Rankin–Eisenstein classes
@@ -162,8 +166,9 @@ class of the specified Siegel unit, using PadicFamilies §4.0.1 and KatoEulerSys
 isogeny/distribution relations and the explicit de Rham and syntomic Eisenstein
 series formulas, including their constant terms and p-depletion.
 
-*Needs:* §§0.1–0.3; PadicFamilies §4.0.1; KatoEulerSystems Layer 0; ModularForms' Eisenstein series and
-q-expansion theory. Sources: KLZ15 §§4.1–4.5; KLZ17 §§3.1, 4.1–4.3 and their
+*Needs:* §§0.1–0.3; PadicFamilies §4.0.1; KatoEulerSystems Layer 0; ModularForms §§0.1, 8.0 (Eisenstein series and arithmetic q-expansions).
+
+*Sources:* KLZ15 §§4.1–4.5; KLZ17 §§3.1, 4.1–4.3 and their
 Kings and Bannai–Kings references. Construction of the sheaves, their unique
 residue classes and their realization formulas is required, not an external
 elliptic-polylogarithm hypothesis.
@@ -179,12 +184,12 @@ Prove the geometric degree and twist: the diagonal raises cohomological degree
 by 2 and Tate twist by 1, giving
 Eis^[k,k′,j]∈H³(Y₁(N)²,TSym^[k,k′]H(2−j)) in the admitted realizations. The étale Abel–Jacobi class lies in
 H¹(ℚ,M(f)*⊗M(g)*(−j)); make the eigenspace/projector comparison giving this
-identification explicit. Prove local membership in the Bloch–Kato exponential
-subspace and the commutative syntomic/étale Abel–Jacobi square of KLZ15
-Proposition 5.4.1.
+identification explicit. For newforms f,g with p∤N, prove local membership in the Bloch–Kato exponential subspace and the commutative syntomic/étale Abel–Jacobi square of KLZ15 Proposition 5.4.1, using the smooth projective Kuga–Sato eigensummands. At general level retain only the `H¹_g` membership of KLZ17 Proposition 3.3.3, without claiming the good-reduction syntomic square there.
 
-*Needs:* §1.1; §0.2; AutomorphicGaloisRepresentations' classical modular
-realizations; PadicHodgeRegulators' exponential and comparison. Sources: KLZ15
+*Needs:* §1.1; §0.2; WeightsInEtaleCohomology §§5.2, 5.5; AutomorphicGaloisRepresentations' classical modular
+realizations; PadicHodgeRegulators §§1.0–1.3 (period boundary, exponential and logarithm).
+
+*Sources:* KLZ15
 §§5.1–5.4; KLZ17 §§3.2–3.3. Symmetry is a theorem with its source sign and
 coefficient permutation, not equality after erasing the order of the factors.
 
@@ -199,25 +204,33 @@ and the de Rham rational structure on the point-marked curve (KLZ15 §6.1).
 Prove the compatibility with degeneracy maps and p-stabilization, including the
 Atkin–Lehner pseudo-eigenvalues, as in KLZ17 §§2.6–2.8, 10.1.
 
+First construct the classical complex Rankin L-function on cuspidal eigenforms f,g of weights r,r′≥1, with primitive Dirichlet twist χ, in the normalization of KLZ17 §2.7:
+
+```text
+L(f,g,χ,s) = L^(N_f N_g N_χ)(χ² ε_f ε_g, 2s+2−r−r′)
+             · Σ_(n≥1,(n,N_χ)=1) χ(n) a_n(f) a_n(g) n^(−s).
+```
+
+The superscript removes the indicated Euler factors of the Dirichlet L-function. Derive the continuation and the exact finite-Euler-factor comparison from AutomorphicLFunctionsAndLocalFactors §§AL.3.5–AL.3.6, using the classical–adelic dictionary of ModularForms §8.0. Specify every shift in s: at a common good prime ℓ the classical factor is `∏_(i,j)(1−α_(f,i)α_(g,j)χ(ℓ)ℓ^(−s))⁻¹`, with `α_(f,1)+α_(f,2)=a_ℓ(f)` and product `ε_f(ℓ)ℓ^(r−1)`, and similarly for g. Prove the Rankin–Selberg integral formula against the nearly holomorphic Eisenstein series and the Galois-equivariant algebraicity formula, with its Petersson period and Gauss sums, of KLZ17 Theorem 2.7.2. These classical normalization and rationality statements are targets here, not an unstated theorem of ModularForms. Use the unfolding and rational comparison of AutomorphicLFunctionsAndLocalFactors §§AL.3.5, AL.3.15 and the Eisenstein q-expansion and projection calculation. Prove the coprime-conductor equality of Remark 2.7.1, and its elliptic-curve/odd-Artin specialization `L(E₀,ρ,s)=L(f,g,s)` used in §6.4, with the specified automorphic and Galois realizations. Keep bad Euler corrections explicit outside that domain.
+
 Construct the two-variable Rankin–Selberg p-adic L-value independently from
 Eisenstein products and the ordinary eigenfunctional, with the periods and Euler
 factors of KLZ15 §3.5. Its interpolation in the critical range and its value at
 geometric specializations are different assertions. This analytic construction
 does not use the distinguished cohomology class as its definition.
 
-*Needs:* §§0.1–0.3; ModularForms' Petersson pairing and Rankin–Selberg theory;
-PadicFamilies' ordinary projectors and specialization; §1.1's Eisenstein series.
+*Needs:* §§0.1–0.3; ModularForms §§0.1, 8.0; Mathlib's Petersson pairing; AutomorphicLFunctionsAndLocalFactors §§AL.3.5–AL.3.6, AL.3.15; PadicFamilies §§0.5, 0.11, 0.13, 0.17 (ordinary projectors and specialization); §1.1's Eisenstein series.
 The modular differential rationality and Rankin–Selberg analytic evaluation not
 included in those generic carriers are targets of this section.
 
 ### 2.2 Explicit syntomic evaluation
 
-Prove KLZ15 Theorem 6.5.9 with its hypotheses: p∤N_fN_g, f ordinary with
+Prove KLZ15 Theorem 6.5.9 at every prime p∤N_fN_g, including p=2 and p=3, with its remaining hypotheses: f ordinary with
 unit root α_f, geometric j, and E(f,g,1+j)≠0. Start with the diagonal
-projection formula in finite-polynomial cohomology (§6.3), restrict to the
-ordinary locus (§6.4), express the resulting differential using p-depleted
+projection formula in finite-polynomial cohomology (KLZ15 §6.3), restrict to the
+ordinary locus (KLZ15 §6.4), express the resulting differential using p-depleted
 Eisenstein series and the unit-root splitting, and calculate its pairing with
-η_f^α through the overconvergent projector (§6.5). Supply the comparison of
+η_f^α through the overconvergent projector (KLZ15 §6.5). Supply the comparison of
 that projector with the classical holomorphic projector in its stated range.
 Prove the formulas, not only the existence of an unspecified scalar.
 
@@ -231,17 +244,24 @@ rationality dictionary to prove the étale formula of KLZ17 Theorem 3.3.4:
    · E(f) E*(f) / E(f,g,1+j) · L_p(f,g,1+j).
 ```
 
-Here E(f), E*(f), E(f,g,s) and L_p have **exactly** the definitions of KLZ17
-Theorem 2.7.4; §2.1 constructs the analytic side in that normalization. The
+Here E(f), E*(f), E(f,g,s) and L_p use the normalization of KLZ17 Theorem 2.7.4. That theorem is stated for p≥5; at p=2 and p=3 construct the analytic side from KLZ15 Theorem 3.5.3 in §2.1 and prove the normalization comparison, without importing a theorem outside its prime range. The
 separate KLZ15 formula has its own Gauss-sum normalization, and is not identified
-with this display before that comparison. At an excluded vanishing Euler factor,
-export the undivided equality supplied by the calculation, without division by 0.
+with this display before that comparison. Also prove the undivided equality
+
+```text
+E(f,g,1+j) · ⟨log_BK(Eis^[f,g,j]_ét), η_f^α⊗ω_g⟩
+ = (−1)^(k′−j+1) k′! binomial(k,j) · E(f) E*(f) · L_p(f,g,1+j)
+```
+
+at vanishing E(f,g,1+j) wherever the analytic side is regular. This is a slightly stronger target than the cited sources. Derive it directly from the depletion and regulator calculation, retaining the identity before division, rather than substituting zero into a divided formula. A proof obstruction may require revising this extension; identify it explicitly. A point with a nonremovable analytic pole is not assigned an undefined L-value by this statement.
 
 **Checks.** At k=k′=j=0 the combinatorial factor is −1. At k=2,k′=1,j=1
 it is −2. Swapping those signs cannot be absorbed into a redefinition of the
-supplied Bloch–Kato logarithm or elliptic pairing.
+supplied Bloch–Kato logarithm or elliptic pairing. For the undivided extension, E(f,g,1+j)=0 forces `E(f)E*(f)L_p(f,g,1+j)=0` on the regular locus: proving that vanishing is part of the target, not a cancellation rule.
 
-*Needs:* §§0.3, 1.2, 2.1. Sources: KLZ15 §§6.3–6.5, especially Theorem 6.5.9;
+*Needs:* §§0.3, 1.2, 2.1.
+
+*Sources:* KLZ15 §§6.3–6.5, especially Theorem 6.5.9;
 KLZ17 Theorem 3.3.4 and its reduction to KLZ15 Proposition 5.4.1.
 
 ## Layer 3: Iwasawa classes, moments and norm relations
@@ -258,8 +278,10 @@ classes. Prove all three geometric norm relations before projecting to eigenform
 including the extra components of the level-change fibre products.
 
 *Needs:* §§0.1–0.2, 1.1–1.2; PadicFamilies §4.0.1; KatoEulerSystems Layer 0;
-PadicMeasuresIwasawaAlgebras' measures and completed group algebras;
-ModularCurvesPartII's level-change maps. Sources: KLZ17 §§4.1–4.3, 5.1–5.7.
+PadicMeasuresIwasawaAlgebras §§0.1–0.3, 1.1–1.4 (measures and completed group algebras);
+ModularCurvesPartII's level-change maps.
+
+*Sources:* KLZ17 §§4.1–4.4, 5.1–5.7, including Theorem 4.4.4.
 
 ### 3.2 Beilinson–Flach classes and geometric moments
 
@@ -282,7 +304,13 @@ localization and the ordinary local membership of Proposition 8.1.7.
 
 The **raw** tame norm factor is KLZ17 Theorem 8.1.3(a)'s Laurent polynomial
 Q_ℓ(ℓ^(−j_univ)σ_ℓ⁻¹), not simply the degree-four Euler polynomial. Prove
-Remark 8.1.4's identity comparing Q_ℓ with P_ℓ. After specialization to a fixed pair and its free O-lattice, perform the
+the identity
+
+```text
+X Q_ℓ(X) = (ℓ−1)(1−ℓ^(k+k′)ε_f(ℓ)ε_g(ℓ)X²) − ℓ P_ℓ(X).
+```
+
+Here `P_ℓ(X)=∏_(i,j)(1−α_(f,i)α_(g,j)X/ℓ)` on a classical specialization, with the Hecke roots of §2.1. Verify the identity coefficient by coefficient from Theorem 8.1.3(a). This corrects the exponent `k+k′+2` printed in KLZ17 Remark 8.1.4 to `k+k′`; do not adopt the printed identity as a target. After specialization to a fixed pair and its free O-lattice, perform the
 modification of Theorem 11.4.1 to get an actual Euler system with degree-four
 Euler factors, retaining its conductor-one class and local conditions. The
 universal family retains the raw Q_ℓ relation; no fixed-lattice modification
@@ -296,7 +324,8 @@ shown to be an Euler system in the supplier's convention.
 
 *Needs:* §3.1; PadicFamilies §§4.1–4.2; IntegralIwasawaTheory §9.0;
 SelmerIwasawaCohomology §§3.1–3.2; EulerSystemsAndKolyvaginSystems §§2.1–2.6.
-Sources: KLZ17 §§6, 8.1, 11.4, retaining the source filtration and Euler polynomial.
+
+*Sources:* KLZ17 §§6, 8.1, 11.4, retaining the source filtration and Euler polynomial.
 
 ### 3.3 Auxiliary smoothing and integral descent
 
@@ -310,7 +339,9 @@ of these statements on their actual domains; do not infer an integral class
 merely by matching its local logarithms. The CM-specific integral comparisons
 needed beyond this general result belong to AutomorphicCongruences §2.15.
 
-*Needs:* §3.2; integral Iwasawa coefficient algebra. Sources: KLZ17 §8.1;
+*Needs:* §3.2; integral Iwasawa coefficient algebra.
+
+*Sources:* KLZ17 §8.1;
 LLZ14 §§6.8–6.10, especially the conductor and height-one restrictions of Lemma
 6.8.9 and the p-inversion in Corollary 6.8.10.
 
@@ -321,7 +352,7 @@ LLZ14 §§6.8–6.10, especially the conductor and height-one restrictions of Le
 Use the ordinary cohomological family and Hecke algebra of KLZ17 §7.2:
 local factors of the ordinary tame-level Hecke algebra, finite projective over
 the weight Iwasawa algebra, and their parabolic quotient and ordinary filtration.
-The two families have tame levels prime to p, p≥5. Keep the full module distinct
+The two families have tame levels prime to the odd prime p. For p≥5 use the cited KLZ construction; for p=3 prove the same differential and fractional-target comparisons from PadicFamilies §0.17 and its §§4.1–4.2, retaining any small-prime lattice corrections rather than claiming integral freeness or perfectness without proof. Keep the full module distinct
 from its parabolic image. Whenever a free rank-two lattice and free rank-one
 ordinary pieces are used, assume the non-Eisenstein, p-distinguished hypotheses
 of Theorem 7.2.8, or separately prove the precise freeness on the chosen domain.
@@ -333,7 +364,7 @@ modules, with their specialization formulas, for a new cuspidal branch a of 𝐟
 Prove the higher-weight Ohta comparison required in KLZ17 §§9–10.1, including
 the comparison between Ohta's ordinary differential classes and the classical
 Eichler–Shimura realization. Follow the source proof through the Kato-class
-calculation, Eisenstein products, density and comparison of pairings in §§9.1–9.6;
+calculation, Eisenstein products, density and comparison of pairings in §§9.1–9.5;
 using the weight-two comparison alone is not sufficient. In particular, compare
 Ohta's multiplicative-marked model with the point-marked model used here and
 transport the coefficient twist of KLZ17 Theorem 7.2.3's proof: 1+k+ε_N,
@@ -350,12 +381,16 @@ arithmetic points is the unit ideal. Construct the exact pairing into the
 fractional target, including ℤ_p[μ_N], rather than assuming a perfect integral
 identification or substituting the cuspidal congruence ideal without hypotheses.
 
-*Needs:* PadicFamilies' ordinary towers, classical control and §§4.0–4.2;
+*Needs:* PadicFamilies §§0a.11–0a.22, 0.11, 0.13, 0.17, 4.0.1–4.0.3, 4.1–4.2 (ordinary towers and control);
 IntegralIwasawaTheory §9.0; KatoEulerSystems §§2.2–2.3 and its explicit reciprocity
-law; §§0.1–0.2, 2.1. KLZ17 §§7.5, 7.7, 9, Proposition 10.1.1 and §13 specify
+law; §§0.1–0.2, 2.1.
+
+*Sources:* KLZ17 §§7.5, 7.7, 9, Proposition 10.1.1 and §13 specify
 this additional ordinary differential comparison. Its proof does not use §5.1.
 
 ### 4.2 Hida's three-variable Rankin–Selberg p-adic L-function
+
+The target includes p=3 using the control and differential comparisons of §4.1; prove the extension of KLZ17's p≥5 construction, rather than identifying an unavailable source function by notation.
 
 Construct the analytic L_p(a,𝐠,1+j_univ) using Eisenstein measures, ordinary
 projection and the eigenfunctional, on the cuspidal branches and coefficient
@@ -365,15 +400,15 @@ and Gauss-sum factors of Theorem 7.7.2. Compare its geometric-specialization
 values with §2.1's independently constructed two-variable values.
 No reciprocity theorem is used to define this analytic L-function.
 
-*Needs:* §2.1; §4.1's eigenfunctional and congruence ideal; PadicFamilies' ordinary
-forms, Eisenstein measures and weight space; ModularForms' Rankin–Selberg formula.
-Sources: KLZ17 §§2.7, 7.7 and Hida's construction cited there.
+*Needs:* §2.1; §4.1's eigenfunctional and congruence ideal; PadicFamilies §§0.7, 0.12, 0.14, 0.17 (weight space, Eisenstein measures and ordinary forms); §2.1 supplies the classical Rankin–Selberg formula.
+
+*Sources:* KLZ17 §§2.7, 7.7 and Hida's construction cited there.
 
 ## Layer 5: ordinary explicit reciprocity
 
 ### 5.1 Three-variable reciprocity and its proof
 
-For p≥5 and the ordinary family data of KLZ17 §§7–8, construct the regulator on
+For odd p and the ordinary family data constructed in §§3.2, 4.1–4.2, construct the regulator on
 F^(−+)M(𝐟⊗𝐠)* using the shared big logarithm. Keep its kernel, poles, target
 and specialization domain as in KLZ17 §§8.2.1–8.2.8. Pair it with η_a⊗ω_𝐠
 and prove KLZ17 Theorem 10.2.2 on the corrected fractional coefficient module:
@@ -417,8 +452,8 @@ pairing compatibilities, not the evaluation on the Beilinson–Flach class.
 ### 6.1 Arithmetic hypotheses and local conditions
 
 Use KLZ17 Hypothesis 11.1.1: f,g new cuspidal forms of weights r,r′≥1, not both
-1; p≥5, p∤N_fN_g; both ordinary, non-Eisenstein modulo ϖ and p-distinguished.
-At weight one choose an ordinary root and retain p-distinguishedness. Take
+1; p odd, p∤N_fN_g; both ordinary, non-Eisenstein modulo ϖ and p-distinguished.
+At weight one choose an ordinary root and retain p-distinguishedness. For p=3 additionally require the residual Hom-vanishing alternative (H.4a) of EulerSystemsAndKolyvaginSystems §1.12 for T; the source p≥5 theorem uses (H.4b) instead. Verify all other Mazur–Rubin inputs from the explicit hypotheses below, on the specified lattice. Take
 T=M_O(f)*⊗M_O(g)* on the lattices supplied by ordinary control. State the
 big-image hypothesis Hyp(BI) **in full**:
 
@@ -442,7 +477,9 @@ reduction of the Greenberg quotient has no invariants in the descent theorem.
 
 *Needs:* §3.2; SelmerIwasawaCohomology §§2.7–2.9, 2.22a–2.23a and Layer 3;
 EulerSystemsAndKolyvaginSystems §§8.40–8.41; ArithmeticGaloisDuality's local/global
-Euler characteristics. Sources: KLZ17 §§11.1, 11.3–11.4.
+Euler characteristics.
+
+*Sources:* KLZ17 §§11.1, 11.3–11.4.
 
 ### 6.2 Iwasawa divisibility and specialization bounds
 
@@ -452,7 +489,7 @@ Use §5.1's reciprocity and the Poitou–Tate sequence comparing T^(∅) and T^(
 to prove Theorem 11.6.4: on a torsion-character component with nonzero analytic
 L-function, the rank-two-condition Selmer complex has H¹=0 and torsion H²,
 and its characteristic ideal divides the normalized L-function. Retain the
-period lattice Ω of Definitions 11.6.1–11.6.3, rather than naming an unspecified
+generator ξ of KLZ17 Definition 11.6.3 in the lattice `Hom_O(F^(−+)M_O(f⊗g)*,O)` and the resulting nonzero scalar Ω of §11.6, rather than naming an unspecified
 unit multiple. These are one-sided bounds, not assertions of the main conjecture.
 
 Prove derived specialization and the finite error comparisons giving Theorem
@@ -464,7 +501,9 @@ terms in deriving this from the Iwasawa divisibility.
 
 *Needs:* §§5.1, 6.1; EulerSystemsAndKolyvaginSystems §§8.40–8.41;
 SelmerIwasawaCohomology's derived specialization and Poitou–Tate theorem;
-PadicMeasuresIwasawaAlgebras' characteristic ideals. Sources: KLZ17 §§11.4–11.6.
+PadicMeasuresIwasawaAlgebras' characteristic ideals.
+
+*Sources:* KLZ17 §§11.4–11.6.
 
 ### 6.3 Bloch–Kato vanishing at critical specializations
 
@@ -507,7 +546,7 @@ L(E₀,ρ,1)≠0, prove finiteness of the ρ-isotypical p-primary Selmer compone
 the splitting field F of ρ, using a specified stable O-lattice in ρ. Relate the
 integral Hom description to the E-isotypical component, with its finite
 restriction/descent errors. Deduce the corresponding Mordell–Weil rank-zero and
-Tate–Shafarevich finiteness statements for that component.
+Tate–Shafarevich finiteness statements for that component. Extend the same conclusion to p=3 when the tensor representation also satisfies the full hypotheses of §6.1, including Hyp(BI) and (H.4a); prove these additional image conditions separately whenever a p=3 arithmetic instance is exported. Do not assert that the p≥5 image-theorem argument proves them at p=3.
 
 Use modularity of E₀ and of ρ^∨, verify Hyp(BI) for this tensor product using
 the coprime-conductor large-image theorem, and apply §6.3 at weights (2,1),
@@ -547,7 +586,8 @@ an expression with negative TSym degree.
 *Needs:* §§0.1–0.2, 1.1–1.2, 2.2, 3.1; PadicFamilies §4.9;
 LocallyAnalyticDistributions' distribution algebras and moments;
 PhiGammaModulesAndIwasawaCohomology's family coefficient and base-change APIs.
-Sources: LZ16 §§2–5, especially Theorems 3.5.9 and 5.4.2.
+
+*Sources:* LZ16 §§2–5, especially Theorems 3.5.9 and 5.4.2.
 
 ### 7.2 Geometric p-adic L-function and critical interpolation
 
@@ -568,7 +608,7 @@ its critical interpolation via the classical holomorphic projection. Prove
 Theorem 9.3.2 on its exact domain k≥0, k′≥−1,
 (k+k′+1)/2≤j≤k, with classical specializations and the source's tame-character
 and smoothing hypotheses. Retain the Euler and period factors and the stated
-meromorphic domains of the auxiliary functions. This supplies a genuine
+meromorphic domains of the auxiliary functions. Construct each analytic two-variable slice as a section with at most simple poles along `{0,…,2t−2}∩V₁` times V₂ (empty at t=0), as in LZ16 §9.3: multiplication by the product of the local equations of those weight divisors must extend it analytically. This pole-controlled analytic construction is a target here, not an assumed meromorphic-function API of RigidAnalyticGeometry. This supplies a genuine
 comparison with complex L-values for the geometrically defined function.
 
 The Coleman reciprocity export is the geometric three-variable function together
@@ -582,9 +622,9 @@ The ordinary applications in Layer 6 use the independently constructed Hida
 function and do not depend on Coleman-family arguments.
 
 *Needs:* §7.1; §§2.1–2.2, 5.1 for ordinary comparison only; PadicFamilies §4.9;
-PhiGammaModulesAndIwasawaCohomology's trianguline regulator;
-RigidAnalyticGeometry's identity principle and meromorphic functions.
-Sources: LZ16 Theorems 7.1.4–7.1.5 and §§9.1–9.3, including Theorem 9.3.2.
+PadicFamilies §4.9 (the specified rank-one regulator); PhiGammaModulesAndIwasawaCohomology §§3.6, 4.5, 5.4 (cohomology, coefficient change and analytic Iwasawa comparison); RigidAnalyticGeometry §7.3 (identity principle); the pole-controlled slice construction in this section.
+
+*Sources:* LZ16 Theorems 7.1.4–7.1.5 and §§9.1–9.3, including Theorem 9.3.2.
 
 ## Downstream consumers
 
@@ -617,7 +657,7 @@ arguments belong to AutomorphicCongruences, which is never an input here.
 ### From Mathlib and implemented Tau Ceti
 
 Use Mathlib's `TensorProduct`, `PiTensorProduct`, `SymmetricPower` and
-`SymmetricAlgebra`, linear maps, finite free modules, polynomials and factorials directly, and its `ModularForm`, `CuspForm` and
+`SymmetricAlgebra`, `DividedPowerAlgebra`, linear maps, finite free modules, polynomials and factorials directly, and its `ModularForm`, `CuspForm` and
 Eisenstein-series APIs. Tau Ceti's `TauCeti.ContCohomology.H1` supplies continuous
 cohomology in degree one. Those carriers do not yet state the geometric classes
 or the headline reciprocity law. Section 0.1 supplies the missing symmetric-tensor
@@ -626,17 +666,14 @@ Mathlib's `SymmetricPower` in
 [LinearAlgebra/TensorPower/Symmetric.lean](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/LinearAlgebra/TensorPower/Symmetric.lean)
 is the **quotient** by permutation relations, whereas KLZ's TSym is the
 invariant-tensor object. Construct TSym as the permutation-invariant submodule
-of the existing tensor power, its divided-power operations and the comparison
-with that quotient; do not redefine Mathlib's quotient under a different name.
-The merged [Mathlib PR #26192](https://github.com/leanprover-community/mathlib4/pull/26192)
-and its linked Zulip discussion fix that API choice. The auxiliary Lean file
+of the existing tensor power, compare its graded pieces with the existing `DividedPowerAlgebra` on locally free modules, and transport the divided-power operations; also construct the rational comparison with that quotient; do not redefine Mathlib's quotient under a different name.
+The auxiliary Lean file
 states no theorem with abstract stand-ins for the missing geometric objects.
 
 ### From ModularCurves and ModularCurvesPartII
 
 Consume the point-marked moduli scheme and universal elliptic curve, Tate local
-system, Hodge bundle, diagonal, degeneracy and isogeny maps, Kuga–Sato powers,
-compactifications, ordinary locus and q-expansion/comparison operations. Targets
+system, Hodge bundle, diagonal, degeneracy and isogeny maps, and curve compactifications and q-expansion/comparison operations. The compactified Kuga–Sato fibre powers and rational Scholl projector come instead from WeightsInEtaleCohomology §§5.2, 5.5; §0.2 compares their restrictions with the coefficient projector here. CohomologyComparisons §6.2 supplies the canonical subgroups used on the ordinary modular locus. Targets
 §§0.1–0.3 and 1.2 construct their coefficient and Abel–Jacobi adapters. Source
 matrix labels are compared on the geometric moduli maps; no source label is
 silently substituted for another marking problem.
@@ -647,12 +684,15 @@ MotivicEtaleKTheory §§1.1–1.4, 2.0b, 2.3–2.4 supplies cycle complexes, sup
 products and higher Chern classes. SchemeKTheoryOperations §7.3a supplies
 realization-compatible regulator operations. EtaleCohomologyFoundations supplies
 cohomology with coefficients, trace, Gysin and spectral sequences.
-CohomologyComparisonsPartII Layers 1–2 and its projective horizontal-pair period
-contract supply filtered Frobenius complexes and their syntomic/étale comparison.
+CohomologyComparisonsPartII §§1.1–1.6, 2.2 supplies the filtered coefficient and rigid syntomic complexes. CohomologyComparisons §4.8 owns the syntomic/étale period comparison on the projective horizontal-pair domain specified by the `rigid-syntomic-etale-period` supplier contract of CohomologyComparisonsPartII. This domain is retained when constructing the coefficient adapter of §0.2.
 The Kuga–Sato coefficient realization, motivic-to-syntomic regulator adapter,
 finite-polynomial operations and projective-eigensummand Abel–Jacobi square are
 explicitly built in §§0.2–0.3 and 1.2. None is inferred from a period map on a
 larger unsupported open-scheme domain.
+
+### From AutomorphicLFunctionsAndLocalFactors and WeightsInEtaleCohomology
+
+AutomorphicLFunctionsAndLocalFactors §§AL.3.5–AL.3.6 supplies global Rankin–Selberg unfolding and continuation, and §AL.3.15 supplies the rational comparison interface. Section 2.1 here constructs the classical series, bad Euler corrections, exact integral normalization and Shimura algebraicity in the KLZ convention, and the coprime elliptic–Artin comparison. WeightsInEtaleCohomology §§5.2, 5.5 supplies the smooth projective Kuga–Sato compactifications, good-prime models and Scholl projector. Sections 0.2 and 1.2 construct the coefficient-projector and Abel–Jacobi comparisons on those actual varieties.
 
 ### From PadicFamilies, IntegralIwasawaTheory and KatoEulerSystems
 
@@ -717,8 +757,7 @@ the hypotheses of KLZ17 Remark 11.1.3; it is not part of generic modularity.
 - **LLZ14.** A. Lei, D. Loeffler, S. L. Zerbes, *Euler systems for Rankin–Selberg
   convolutions of modular forms*, [Annals PDF](https://annals.math.princeton.edu/wp-content/uploads/annals-v180-n2-p06-p.pdf).
   §§6.8–6.10 for smoothing and the cyclotomic construction.
-- **MR04.** B. Mazur, K. Rubin, *Kolyvagin systems*,
-  [author-hosted PDF](https://webusers.imj-prg.fr/~christophe.cornut/ES/Ref/KolySys.pdf).
+- **MR04.** B. Mazur, K. Rubin, *Kolyvagin systems*, Mem. Amer. Math. Soc. 168 (2004), no. 799, viii+96 pp.
   §5.3 and Appendix A, extended with Greenberg local conditions in KLZ17 Appendix 12.
 - The Kings elliptic Eisenstein–Iwasawa and Bannai–Kings syntomic Eisenstein
   formulas, Hida's Rankin–Selberg measure, and Loeffler's tensor-product image

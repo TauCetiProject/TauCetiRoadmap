@@ -5714,63 +5714,28 @@ If `H¹_f = H¹` at `p` the hypotheses fail (`H¹_{∞,s} = 0` makes `loc^s(c_{K
 
 ### 8.40 Euler-to-Kolyvagin descent preserving Greenberg local conditions
 
-Let p be odd, O the valuation ring of a finite extension of ℚ_p, T a finite
-free O-representation of G_ℚ unramified outside a finite set S containing p and
-∞, and T⁺⊂T a saturated G_(ℚ_p)-stable submodule; put T⁻=T/T⁺. Use the
-cyclotomic module 𝐓 and its coefficient action of §8.5, and set 𝐓⁺=T⁺⊗Λ,
-𝐓⁻=T⁻⊗Λ, with the same action. If written as Λ(−j_univ), use §8.5's twist
-comparison rather than changing the Iwasawa carrier. Write Δ⁺ for the supplied
-Selmer complex with the unramified local complexes at v≠p and
-C•(ℚ_p,𝐓⁺)→C•(ℚ_p,𝐓) at p.
+KLZ17 §12 fixes p≥5. This target includes p=3: prove that the descent argument uses only p odd and the applicable Mazur–Rubin hypotheses of §1.12, verifying (H.4a) at p=3 whenever (H.4) is invoked. Here (H.4b) means p>4 and gives no small-prime extension. The dyadic case is not inferred from (H.4a) alone: archimedean and local-duality contributions would also have to be accounted for.
 
-On each quotient 𝐓/I𝐓 distinguish the simple, **propagated** local condition
-Δ⁺_Λ: at v≠p its H¹ is the image of H¹(ℚ_v,𝐓), and at p it is the image of
-H¹(ℚ_p,𝐓⁺). This is not in general the full image of
-H¹(ℚ_p,𝐓⁺/I𝐓⁺), nor a license to identify the original Δ⁺ complex with its
-simple truncation. Construct its identification with the propagation operations
-of Layer 0 and SelmerIwasawaCohomology. The saturated quotient T⁻ is free.
+Let p be odd, O the valuation ring of a finite extension of ℚ_p, T a finite free O-representation of G_ℚ unramified outside a finite set S containing p and ∞, and `T⁺⊂T` a saturated G_(ℚ_p)-stable submodule; put `T⁻=T/T⁺`. Use the cyclotomic module 𝐓 and its coefficient action of §8.5, and set `𝐓⁺=T⁺⊗Λ`, `𝐓⁻=T⁻⊗Λ`, with the same action. If written as Λ(−j_univ), use §8.5's twist comparison rather than changing the Iwasawa carrier. Write Δ⁺ for the supplied Selmer complex with the unramified local complexes at v≠p and C•(ℚ_p,𝐓⁺)→C•(ℚ_p,𝐓) at p.
 
-An Euler system with this local condition means an element of the existing
-Euler-system module for which every class c_F lies in the image of
-H̃¹(O_(F,S),T;Δ⁺)→H¹(O_(F,S),T). Prove that the map of §8.17 restricts to
+On each quotient 𝐓/I𝐓 distinguish the simple, **propagated** local condition Δ⁺_Λ: at v≠p its H¹ is the image of H¹(ℚ_v,𝐓), and at p it is the image of H¹(ℚ_p,𝐓⁺). This is not in general the full image of H¹(ℚ_p,𝐓⁺/I𝐓⁺), nor a license to identify the original Δ⁺ complex with its simple truncation. Construct its identification with the propagation operations of Layer 0 and SelmerIwasawaCohomology. The saturated quotient T⁻ is free.
+
+An Euler system with this local condition means an element of the existing Euler-system module for which every class c_F lies in the image of H̃¹(O_(F,S),T;Δ⁺)→H¹(O_(F,S),T). Prove that the map of §8.17 restricts to
 
 ```text
 ES(T,𝒦,P;Δ⁺) → KS‾(𝐓,Δ⁺_Λ,P),
                        κ₁=(c_(ℚ_n))_n.
 ```
 
-Retain the tower, prime-selection and Frobenius hypotheses of §8.17 (equivalently
-Mazur–Rubin Appendix A in this domain). Require no hypothesis
-H⁰(ℚ_p,T⁻/ϖT⁻)=0 for this restriction. First show that the cyclotomic inverse
-limit of Selmer H¹ embeds in the inverse limit of ordinary H¹, so the system
-has its compatible lifting. Lift the local universal-Euler-system maps through
-T⁺/MT⁺ in Rubin's construction, retaining their ambiguity, and prove the
-compatibility needed for the weak derivative classes to lie in the propagated
-Greenberg image. At each fixed coefficient depth choose sufficiently large
-auxiliary field and prime depth; then the weak-to-Kolyvagin modification stays
-in that image since it is a submodule. Prove compatibility with restriction of
-P, coefficient change, twists and the bottom-class map. These are the extra
-local arguments of KLZ17 Proposition 12.2.3; the unrestricted §8.17 alone does
-not prove them.
+Retain the tower, prime-selection and Frobenius hypotheses of §8.17 (equivalently Mazur–Rubin Appendix A in this domain). Require no hypothesis `H⁰(ℚ_p,T⁻/ϖT⁻)=0` for this restriction. First show that the cyclotomic inverse limit of Selmer H¹ embeds in the inverse limit of ordinary H¹, so the system has its compatible lifting. Lift the local universal-Euler-system maps through T⁺/MT⁺ in Rubin's construction, retaining their ambiguity, and prove the compatibility needed for the weak derivative classes to lie in the propagated Greenberg image. At each fixed coefficient depth choose sufficiently large auxiliary field and prime depth; then the weak-to-Kolyvagin modification stays in that image since it is a submodule. Prove compatibility with restriction of P, coefficient change, twists and the bottom-class map. These are the extra local arguments of KLZ17 Proposition 12.2.3; the unrestricted §8.17 alone does not prove them.
 
-**Checks.** T⁺=T recovers §8.17's full local condition at p. For T⁺=0 the
-condition at p is zero. A nonzero H⁰(ℚ_p,T⁻/ϖT⁻) does not invalidate the
-restriction theorem; replacing propagation by the full quotient-cohomology
-image can add the connecting classes from H²(ℚ_p,𝐓⁺)[I]. At finite levels a
-Selmer-complex lift need not be unique: uniqueness is used only after the
-cyclotomic inverse-limit comparison.
+**Checks.** T⁺=T recovers §8.17's full local condition at p. For T⁺=0 the condition at p is zero. A nonzero H⁰(ℚ_p,T⁻/ϖT⁻) does not invalidate the restriction theorem; replacing propagation by the full quotient-cohomology image can add the connecting classes from H²(ℚ_p,𝐓⁺)[I]. At finite levels a Selmer-complex lift need not be unique: uniqueness is used only after the cyclotomic inverse-limit comparison.
 
-*Needs:* §§8.5, 8.12, 8.17; §§2.2, 3.9a and 3.15–3.17; SelmerIwasawaCohomology
-§§2.5, 2.8, 2.22a–2.23a and 3.1–3.2; ArithmeticGaloisDuality's compact Shapiro
-and inverse-limit comparison. Source: [KLZ17](#klz17), §§12.1–12.2, especially
-Proposition 12.2.3 and Remarks 12.2.2, 12.2.4. This target is generic and uses
-no Beilinson–Flach class or reciprocity theorem.
+*Needs:* §§8.5, 8.12, 8.17; §§2.2, 3.9a and 3.15–3.17; SelmerIwasawaCohomology §§2.5, 2.8, 2.22a–2.23a and 3.1–3.2; ArithmeticGaloisDuality §§D7.3, R02.1.2 (compact Shapiro and inverse-limit comparison). Source: [KLZ17](#klz17), §§12.1–12.2, especially Proposition 12.2.3 and Remarks 12.2.2, 12.2.4. This target is generic and uses no Beilinson–Flach class or reciprocity theorem.
 
 ### 8.41 Greenberg Kolyvagin bounds with the local H² correction
 
-In §8.40's setting, assume the Mazur–Rubin hypotheses (H.0)–(H.5) of §1.12
-in the domain of MR04 §3.5, the chosen prime sets and cofinality conditions of
-§8.12, and KLZ17 Hypothesis 12.3.1:
+In §8.40's setting, assume the Mazur–Rubin hypotheses (H.0)–(H.5) of §1.12 in the domain of MR04 §3.5, the chosen prime sets and cofinality conditions of §8.12, and KLZ17 Hypothesis 12.3.1:
 
 ```text
 H⁰(ℚ_(p,∞),T⁻)=0.
@@ -5782,29 +5747,15 @@ Construct the height-one comparison with the saturated local condition
 ker(H¹(ℚ_p,𝐓⊗S_Q) → H¹(ℚ_p,𝐓⁻⊗Frac(S_Q)))
 ```
 
-for S_Q=Λ/Q normal, using the unramified/Bloch–Kato conditions away from p.
-Use the finite exceptional set of KLZ17 Definition 12.3.2, including the
-coefficient prime, the infinite Q-torsion of global H² and local H²(𝐓⁺).
-Prove Lemma 12.3.3's bounded cokernel at nonexceptional primes, uniformly in
-the prescribed O-rank, and its separate bound for Q_n=(X^n+ϖ). Transport
-normalization and finite flat coefficient extension before treating arbitrary
-height-one primes. The Q_n argument controls the coefficient prime; it is not
-removed by working only after inverting p.
+for S_Q=Λ/Q normal, using the unramified/Bloch–Kato conditions away from p. Use the finite exceptional set of KLZ17 Definition 12.3.2, including the coefficient prime, the infinite Q-torsion of global H² and local H²(𝐓⁺). Prove Lemma 12.3.3's bounded cokernel at nonexceptional primes, uniformly in the prescribed O-rank, and its separate bound for `Q_n=(X^n+ϖ)`. Transport normalization and finite flat coefficient extension before treating arbitrary height-one primes. The Q_n argument controls the coefficient prime; it is not removed by working only after inverting p.
 
-For κ∈KS‾(𝐓,Δ⁺_Λ,P) with κ₁≠0, prove that H̃²(ℤ[1/S],𝐓;Δ⁺) is Λ-torsion
-and the exact corrected divisibility of KLZ17 Theorem 12.3.4:
+For κ∈KS‾(𝐓,Δ⁺_Λ,P) with κ₁≠0, prove that H̃²(ℤ[1/S],𝐓;Δ⁺) is Λ-torsion and the exact corrected divisibility of KLZ17 Theorem 12.3.4:
 
 ```text
 char_Λ ker(H̃²(ℤ[1/S],𝐓;Δ⁺) → H²(ℚ_p,𝐓⁺)) ∣ Ind(κ).
 ```
 
-Here Ind is the principal index of §8.19, on the same bottom class and coefficient
-module. Prove the simple-truncation and duality comparison identifying this
-kernel with degree-two simple Selmer cohomology. Apply the DVR Kolyvagin bound
-of Layer 5 to the height-one comparisons and carry the bounded errors through
-the specialization argument. Do not replace the displayed kernel by all of H̃²
-unless its local image is proved pseudo-null. If it is not, retain that image's
-characteristic factor in the exact sequence.
+Here Ind is the principal index of §8.19, on the same bottom class and coefficient module. Prove the simple-truncation and duality comparison identifying this kernel with degree-two simple Selmer cohomology. Apply the DVR Kolyvagin bound of §4.20(b) to the height-one comparisons and carry the bounded errors through the specialization argument. The saturated local condition supplies the torsion-free local quotients required by §4.20(b); prove that compatibility before applying the bound. Do not replace the displayed kernel by all of H̃² unless its local image is proved pseudo-null. If it is not, retain that image's characteristic factor in the exact sequence.
 
 Prove the Euler-characteristic identity
 
@@ -5813,25 +5764,11 @@ rank_Λ H̃¹(𝐓;Δ⁺) − rank_Λ H̃²(𝐓;Δ⁺)
  = rank_O T^(c=−1) − rank_O T⁻ =: χ(T,Δ⁺),
 ```
 
-and Corollary 12.3.5: when χ(T,Δ⁺)=1, H̃¹ is torsion-free of rank one and
-the right side of the divisibility can be written
-char_Λ(H̃¹(𝐓;Δ⁺)/Λκ₁). Keep the no-local-zero hypothesis and nonzero bottom
-class throughout. Neither the existence of a rank-one module nor an abstract
-Euler system proves its distinguished bottom class is nonzero.
+and Corollary 12.3.5: when `χ(T,Δ⁺)=1`, H̃¹ is torsion-free of rank one and the right side of the divisibility can be written char_Λ(H̃¹(𝐓;Δ⁺)/Λκ₁). Keep the no-local-zero hypothesis and nonzero bottom class throughout. Neither the existence of a rank-one module nor an abstract Euler system proves its distinguished bottom class is nonzero.
 
-**Checks.** For T⁺=T, the kernel and local H² term recover the existing
-canonical-condition comparison. For a rank-four representation with two negative
-complex-conjugation eigenvectors, rank(T⁺)=3 gives χ=1 and rank(T⁺)=2 gives
-χ=0. If the local image is Λ/(X), its characteristic factor (X) cannot be
-silently dropped; if the image is Λ/(ϖ,X), it is pseudo-null and contributes
-no height-one divisor.
+**Checks.** For T⁺=T, the kernel and local H² term recover the existing canonical-condition comparison. For a rank-four representation with two negative complex-conjugation eigenvectors, `rank(T⁺)=3` gives χ=1 and `rank(T⁺)=2` gives χ=0. If the local image is `Λ/(X)`, its characteristic factor (X) cannot be silently dropped; if the image is `Λ/(ϖ,X)`, it is pseudo-null and contributes no height-one divisor.
 
-*Needs:* §8.40; §§8.18–8.19, 8.23, 8.30; Layer 5's DVR Kolyvagin bounds;
-SelmerIwasawaCohomology's simple local conditions, Selmer duality and derived
-base change; ArithmeticGaloisDuality's Euler characteristic; characteristic
-ideals from PadicMeasuresIwasawaAlgebras. Source: [KLZ17](#klz17), §§12.3.1–12.3.5.
-BeilinsonFlach Layer 6 supplies the Rankin–Selberg instances and the arithmetic
-nonvanishing input; it is a consumer, not a prerequisite.
+*Needs:* §8.40; §§8.18–8.19, 8.23, 8.30; §4.20(b)'s DVR Kolyvagin bound; SelmerIwasawaCohomology §§2.22a, 2.23a, 2A.8, 3.12 (simple local conditions, base change and Iwasawa duality); ArithmeticGaloisDuality §R02.4.4 (Euler characteristic); PadicMeasuresIwasawaAlgebras §4.6 (characteristic ideals). Source: [KLZ17](#klz17), §§12.3.1–12.3.5. BeilinsonFlach Layer 6 supplies the Rankin–Selberg instances and the arithmetic nonvanishing input; it is a consumer, not a prerequisite.
 
 ### Examples
 
@@ -6127,4 +6064,4 @@ The complete statements above are definitive. `Suggested.lean` states `compactIr
 
 ### klz17
 
-Guido Kings, David Loeffler and Sarah Livia Zerbes, *Rankin–Eisenstein classes and explicit reciprocity laws*, [arXiv:1503.02888v6](https://arxiv.org/abs/1503.02888v6), Appendix 12, pp.61–64, especially Proposition 12.2.3, Lemma 12.3.3, Theorem 12.3.4 and Corollary 12.3.5. The generic Greenberg refinements of Mazur–Rubin are targets §§8.40–8.41.
+Guido Kings, David Loeffler and Sarah Livia Zerbes, *Rankin–Eisenstein classes and explicit reciprocity laws*, [arXiv:1503.02888v6](https://arxiv.org/abs/1503.02888v6), Appendix 12, pp.61–65, especially Proposition 12.2.3, Lemma 12.3.3, Theorem 12.3.4 and Corollary 12.3.5. The generic Greenberg refinements of Mazur–Rubin are targets §§8.40–8.41.
