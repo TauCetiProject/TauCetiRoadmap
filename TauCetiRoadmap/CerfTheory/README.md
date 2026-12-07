@@ -24,8 +24,8 @@ The second is the handle-move theorem. Any two handle decompositions of a compac
 to V₀, are related by a finite sequence of isotopies, reorderings of handles attached on disjoint
 levels, handle slides, and creations and cancellations of a cancelling pair of handles. It follows
 from the first theorem together with the parallel analysis of paths of gradient-like vector fields:
-generically the attaching spheres of the handles fail to be transverse to the belt spheres only at
-isolated times, each of which is a single handle slide.
+generically the attaching sphere of a handle meets the belt sphere of a lower handle of the same
+index only at isolated times, each of which is a single handle slide.
 
 The third is Cerf's theorem: every orientation-preserving diffeomorphism of the three-sphere is
 isotopic to the identity, `π₀ Diff⁺(S³) = 0`. Its consequence `Γ₄ = 0`, that every diffeomorphism of
@@ -133,9 +133,9 @@ products and twists of the three-ball. Layer 5 proves the function lemma and Cer
     §1.3.1's elementary handle step. An abstract handle decomposition of a triad is a sequence of
     GeometricTopology §1.3 handle attachments to a collar `V₀ × [0, 1]`, in a given order, with a
     diffeomorphism of the result onto W that is the identity on V₀. Two decompositions are
-    isotopic when a diffeomorphism of W isotopic to the identity through diffeomorphisms fixing a
-    neighbourhood of V₀ carries the handles of one onto the handles of the other, preserving
-    order, indices and cores.
+    isotopic when a diffeomorphism of W isotopic to the identity through diffeomorphisms equal to
+    the identity on V₀ carries the handles of one onto the handles of the other, preserving order,
+    indices and cores.
 
 ## Layer 1: triads, function spaces and paths
 
@@ -223,8 +223,9 @@ the cornered instances of §1.3.
 
 **Checks.**
 - On `S² × [0, 1]` with f₀ the height and U a neighbourhood of `S² × {0, 1}`, a function equal to
-  the height on U has no critical point in U, and the triad space is an affine subspace of
-  `C^∞(S² × [0, 1])`.
+  the height on U has no critical point in U, and the triad space is a convex open subset of the
+  affine subspace of functions equal to the height on U: the remaining conditions say `0 < f < 1`
+  off U.
 - If `f₀` has a critical point in U, the space is empty of functions with no critical point on U,
   so the hypothesis on `f₀` is necessary.
 
@@ -465,22 +466,39 @@ Tau Ceti `TauCeti.Diffeotopy`.
 
 ### 2.7 Paths inside one stratum
 
-Prove Cerf's isotopy lemma for excellent paths: if every `f_t`, `t ∈ [0, 1]`, is excellent, there
-are a diffeotopy `Φ` of W (`TauCeti.Diffeotopy`), the identity on a neighbourhood of
-`V₀ ∪ V₁ ∪ U`, and a smooth family `h_t` of diffeomorphisms of `[0, 1]` fixing `0` and `1`, with
-`f_t = h_t ∘ f₀ ∘ Φ_t⁻¹`. Route: choose `h_t` carrying the critical values of f₀ to those of `f_t`
-(continuation, §2.4); move the critical points of `h_t⁻¹ ∘ f_t` back to those of f₀ by a
-diffeotopy (GeometricTopology §3.3, isotopy extension of finitely many points); make the functions
-agree near the critical points by a family of Morse charts (Tau Ceti's
-`TauCeti.exists_parametric_morse_chart`); then lift the remaining path of functions without
-critical points on the complement by §2.6.
+Prove Cerf's isotopy lemma for excellent paths, on a triad with `I.boundary W = V₀ ∪ V₁` (with or
+without a frozen region) and on a cornered triad: if every `f_t`, `t ∈ [0, 1]`, is excellent, there
+are a diffeotopy `Φ` of W (`TauCeti.Diffeotopy`), every `Φ_t` the identity on `V₀ ∪ V₁`, and a
+smooth family `h_t` of diffeomorphisms of `[0, 1]` fixing `0` and `1`, with
+`f_t = h_t ∘ f₀ ∘ Φ_t⁻¹`. For an absolute triad this is Cerf's description of the excellent
+stratum, with `Φ_t` continuous in t and only preserving V₀ and V₁ (Cerf, *La stratification
+naturelle*, Chapter I, §3.1, property 3°, p. 24: near an excellent function the stratum is its
+orbit under `Diff(W; V₀, V₁) × Diff([0, 1]; 0, 1)`, and the orbit map is a locally trivial
+fibration). In any relative triad space, when `h_t` can be chosen equal to the identity on
+`f₀(U)`, for instance when the critical values of `f_t` do not depend on t, the same holds with
+every `Φ_t` the identity on U as well. No `Φ_t` need be the identity near V₀ (Checks). Route:
+choose `h_t` carrying the critical values of f₀ to those of `f_t` (continuation, §2.4); move the
+critical points of `h_t⁻¹ ∘ f_t` back to those of f₀ by a diffeotopy supported in the interior
+minus the closure of U (GeometricTopology §3.3, isotopy extension of finitely many points); make
+the functions agree near the critical points by a family of Morse charts (Tau Ceti's
+`TauCeti.exists_parametric_morse_chart`); then lift the remaining path `k_t` by the field
+`X_t = −(∂_t k_t) grad k_t / |grad k_t|²` of §2.6. It vanishes wherever `∂_t k_t` does: on
+`V₀ ∪ V₁`, where `k_t` is `0` or `1`, near the critical points, and on U when `h_t` is the identity
+on `f₀(U)`. On a cornered triad the metric is taken to be a product on the collar c; on U, where
+`k_t` depends only on the coordinate of `[0, 1]`, the field is then tangent to the vertical face,
+and its flow preserves W.
 
-*Needs:* §§2.4, 2.6; GeometricTopology §3.3; Tau Ceti
+*Needs:* §§2.4, 2.6; GeometricTopology §3.3; DifferentialGeometry Layer 3 (flows); Tau Ceti
 `TauCeti.exists_parametric_morse_chart`, `TauCeti.Diffeotopy`.
 
 **Checks.**
-- For `f_t = f₀ ∘ R_t⁻¹` with `R_t` a rotation path of `S² × [0, 1]` fixing the boundary
-  levels, `h_t = id` and `Φ = R` work.
+- For `f_t = f₀ ∘ R_t⁻¹` with `R_t` a rotation path of `S² × [0, 1]` equal to the identity on the
+  boundary levels, `h_t = id` and `Φ = R` work.
+- On the annulus `[0, 1] × S¹` with `V₀ = {0} × S¹` and `V₁ = {1} × S¹`, the path
+  `f_t = r + (t/4)·r(1 − r)·cos θ` has `∂_r f_t ≥ 3/4`, so every `f_t` is an excellent triad
+  function, without critical points. If `Φ₁` were the identity on a neighbourhood N of V₀, then
+  `f₁ = h₁(r)` on N; but `f₁` depends on θ at every small `r > 0`. So `Φ_t` fixes V₀ pointwise and
+  not a neighbourhood of it.
 
 ## Layer 3: gradient-like fields, handle slides and the handle-move theorem
 
@@ -582,17 +600,18 @@ extension); Milnor, *h-cobordism*, Theorems 3.13, 4.1, 5.4 and 7.6.
 **Checks.**
 - On `S²` relative to the empty set, the height of the round sphere gives one 0-handle and one
   2-handle; for a bent sphere with a saddle and two maxima, one of the maxima and the saddle form a
-  cancelling pair, the belt circle of the saddle's 1-handle meeting the attaching circle of that
-  2-handle once.
+  cancelling pair, the belt sphere of the saddle's 1-handle, two points, meeting the attaching
+  circle of that 2-handle in one point.
 - For the height of the upright torus, the ascending disc of the lower saddle meets the
   descending disc of the upper saddle along two trajectories, so the reordering hypothesis fails
   for that pair.
 
 ### 3.3 Generic paths of Morse data
 
-A path of Morse data is a generic path F with a smooth family `ξ_t` as in §3.1. It is generic when
-`(f_t, ξ_t)` is Morse–Smale except at finitely many times, all distinct from the non-excellent
-times, and:
+A path of Morse data is a generic path F with a smooth family `ξ_t` as in §3.1. It is generic when,
+for nondegenerate critical points p, q of `f_t` with `f_t(p) < f_t(q)`, no `ξ_t`-trajectory runs
+from p to q if `ind q < ind p`, at any time, or if `ind q = ind p`, except at finitely many slide
+times, all distinct from the non-excellent times, and:
 
 - at each such slide time exactly one pair of critical points p, q, of the same index with
   `f(p) < f(q)`, has non-transverse spheres, meeting in one point of a middle level, and the
@@ -601,8 +620,12 @@ times, and:
   that of p;
 - at a birth time the born pair, of indices k and k+1, is joined by exactly one trajectory, along
   which the attaching sphere of the upper point meets the belt sphere of the lower point
-  transversally in one point, and the datum is otherwise Morse–Smale; dually at a death time;
+  transversally in one point; dually at a death time;
 - at a crossing time there is no trajectory between the two critical points of equal value.
+
+Pairs with `ind q > ind p` are not constrained: in a level their spheres have dimensions adding up
+to at least `m − 1`, and in a one-parameter family they fail to be transverse at isolated times,
+which in general persist under perturbation (Checks).
 
 Prove that generic paths of Morse data with Morse–Smale ends are dense among paths of Morse data
 with those ends. This is a one-parameter statement and a theorem: for the functions, Cerf, *La
@@ -617,8 +640,9 @@ cit.*, §1.5 (Genericity II). No layer of this roadmap uses two-parameter famili
 (see Scope and ownership). Route: parametric transversality of the
 families of spheres in levels (Hirsch, Chapter 3); for spheres in an `(m − 1)`-dimensional level,
 `dim S⁺(p) + dim S⁻(q) = m − 2 − (ind p − ind q)`, so in a one-parameter family intersections
-occur at isolated times when `ind p = ind q`, at all times transversally when
-`ind q = ind p + 1`, and never when `ind q < ind p`; at a birth the local model of §2.2 with its
+occur at isolated times when `ind p = ind q` and never when `ind q < ind p`, while for
+`ind q > ind p` tangencies occur at isolated times, across which the attaching sphere of q moves
+by an isotopy of the level; at a birth the local model of §2.2 with its
 Euclidean metric gives the single trajectory; at a crossing no trajectory exists since f increases
 strictly along trajectories, and for t near the crossing time the trajectories between the two
 points would need energy bounded below while their values differ by little.
@@ -630,15 +654,21 @@ manifolds).
 - In dimension two, with p, q saddles (index one) and the level a circle, the belt sphere of p and
   the attaching sphere of q are pairs of points; rotating the circle passes one point of the
   first through one point of the second at isolated times, each a slide.
+- On `S² × [0, 1]` (`m = 3`), let p of index 1 lie below q of index 2, a cancelling pair whose belt
+  circle and attaching circle meet once in the middle level, a torus. A finger move of the
+  attaching circle across the belt circle, made by changing ξ below q, joins a datum with one
+  transverse intersection point to one with three; every nearby path of data has a time at which
+  the two circles are tangent, which is why pairs of indices 1 and 2 are left unconstrained.
 
 ### 3.4 Effect of each event on the handle decomposition
 
 Prove, for a generic path of Morse data:
 
 - **No event.** On an interval of times without non-excellent or slide times, the handle
-  decompositions of `(f_t, ξ_t)` are isotopic (§Conventions 10). Route: §2.7, together with a path
-  of gradient-like fields for a fixed function (§3.1), which carries attaching embeddings by
-  isotopies; isotopic attaching maps give diffeomorphic attachments (GeometricTopology §1.3).
+  decompositions of `(f_t, ξ_t)` are isotopic (§Conventions 10). Route: §2.7, whose `Φ_t` is the
+  identity on V₀ as §Conventions 10 asks, together with a path of gradient-like fields for a fixed
+  function (§3.1), which carries attaching embeddings by isotopies; isotopic attaching maps give
+  diffeomorphic attachments (GeometricTopology §1.3).
 - **Crossing.** Across a crossing time the decomposition changes by reordering two handles
   attached on disjoint levels, the descending disc of the upper point missing the ascending disc
   of the lower one (§3.2a, reordering).
@@ -667,8 +697,8 @@ Prove:
   related by a finite sequence of isotopies, reorderings of handles attached on disjoint levels,
   handle slides, and creations and cancellations of cancelling pairs (Gompf and Stipsicz, *4-Manifolds and Kirby Calculus*, §4.2,
   Theorem 4.2.12, stated there for decompositions ordered by increasing index, where
-  reorderings are isotopies within levels). The same holds for relative triads, with every handle and every isotopy away
-  from U, and for cornered triads, with handles away from the vertical boundary. Route:
+  reorderings are isotopies within levels). The same holds for cornered triads, with handles away
+  from the vertical boundary. Route:
   realization, then a generic path of Morse data between the two data (§§2.5, 3.3), then §3.4 at
   each event.
 - **Indefinite form.** If W is connected, V₀ and V₁ are nonempty, `m ≥ 2`, and the
@@ -688,8 +718,9 @@ Prove:
 - On `S²` relative to the empty set, the decomposition from the height (one 0-handle, one
   2-handle) and the one from the height of a bent sphere with two maxima and a saddle (one 0-handle,
   one 1-handle, two 2-handles) are related by one cancellation of a 1-handle against a 2-handle.
-- In the indefinite form the hypothesis `V₀ ≠ ∅` is needed: a closed manifold has a handle of
-  index `0` in every decomposition.
+- In the indefinite form the hypothesis `V₀ ≠ ∅` is what makes the statement non-empty: if
+  `V₀ = ∅`, every decomposition of a nonempty W has a handle of index `0`, so no decomposition
+  meets the premise and the statement holds vacuously.
 
 ## Layer 4: level-preserving diffeomorphisms and twists of the three-ball
 
@@ -748,7 +779,7 @@ Identify `S² × [1/2, 1]` with the shell `1/2 ≤ |x| ≤ 1` in `D³` by `(x, z
 points, equal to the height `(x, z) ↦ z` outside `S² × [0, 1]`, is joined to the height by a path
 of such functions, all equal to the height outside `S² × [0, 1]`. Equivalently, by §2.6, ℓ is the
 height composed with a diffeomorphism isotopic to the identity relative to the complement of
-`S² × [δ, 1 − δ]` for some `δ > 0`. This is the form in which Cerf proves `Γ₄ = 0` (Cerf,
+`S² × [0, 1]`. This is the form in which Cerf proves `Γ₄ = 0` (Cerf,
 *Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)*); the route below follows
 Laudenbach's proof of the pair form (Laudenbach, *About the diffeomorphisms of the 3-sphere and a
 famous theorem of Cerf (Γ₄ = 0)*, arXiv:2306.12837v1, statement (A′), numbering of that version),
@@ -787,9 +818,14 @@ which treats the pair `(f, ℓ) = (height, ℓ)` through the contact locus of �
   lexicographic order and its mirror `κ⁺` (§5.4), Lemmas 5.5 and 5.6, and the strict decrease of
   `κ⁻` by an isotopy in `{0 < f < 1/2}` while `μ > 0` (Proposition 5.7). When both complexities
   vanish there are no negative contacts and the Moser step concludes.
-- **Pair form to function form.** Laudenbach's conclusion is an isotopy ψ with `ψ*dℓ = dz`
-  relative to `S² × {0}`; Cerf's fibration theorems (Cerf, *Γ₄ = 0*, Appendice) and §2.6 make it
-  relative to a neighbourhood of the boundary, and then `ℓ ∘ ψ_t` is the required path.
+- **Pair form to function form.** With `ρ_s(x, z) = (x, r_s(z))` and
+  `r_s(z) = (1 − s)z + s(z + 1)/3`, `s ∈ [0, 1]`, affine maps carrying `[0, 1]` into itself, the
+  functions `r_s ∘ ℓ ∘ ρ_s⁻¹` join ℓ, through functions of the lemma, to one equal to the height
+  outside `S² × [1/3, 2/3]`; so ℓ may be taken equal to the height near `S² × {0, 1}`.
+  Laudenbach's conclusion is then an isotopy ψ
+  with `ψ*dℓ = dz` relative to `S² × {0}`; Cerf's fibration theorems (Cerf, *Γ₄ = 0*, Appendice)
+  and §2.6 make it relative to a neighbourhood of the boundary, and then `ℓ ∘ ψ_t` is the required
+  path.
 
 *Needs:* §§2.2, 2.4–2.6; GeometricTopology §3.4 (Smale's disc theorem), §3.3; Mathlib's
 `HasStrictFDerivAt` and `iteratedFDeriv`; Laudenbach (arXiv:2306.12837), §§1–5.
@@ -825,11 +861,13 @@ Prove:
 - **From the ball to the sphere.** Given `f ∈ Diff(S³)`, choose an orthogonal A with `A ∘ f`
   orientation-preserving (GeometricTopology §3.1, the degree); by homogeneity and the disc theorem
   (GeometricTopology §3.3) `A ∘ f` is isotopic to a diffeomorphism equal to the identity on a
-  closed round cap B about the north pole; the complement of the interior of B is a three-ball,
-  identified with `D³` explicitly by stereographic projection from the north pole followed by a
-  dilation, which carries the complementary cap to a round ball, on which the restriction is the identity near the boundary and is
-  joined to the identity through such diffeomorphisms by the stronger statement above; these
-  extend by the identity on B. Hence `f` is joined to `A⁻¹`.
+  closed round cap B about the north pole. For a smaller concentric closed cap `B′` inside the
+  interior of B, the complement of the interior of `B′` is a three-ball, identified with `D³`
+  explicitly by stereographic projection from the north pole followed by a dilation, which carries
+  the complementary cap to a round ball; the restriction to it is the identity on the shell
+  between `∂B′` and `∂B`, a neighbourhood of its boundary, and is joined to the identity through
+  such diffeomorphisms by the stronger statement above; these extend by the identity on `B′`.
+  Hence `f` is joined to `A⁻¹`.
 
 *Needs:* §§2.6, 4.2, 5.1; GeometricTopology §§1.1, 3.1, 3.3; Tau Ceti `TauCeti.DiscDiff`,
 `TauCeti.Diffeotopy.toPath`, `TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_det_chartAt_mul_pos`.
