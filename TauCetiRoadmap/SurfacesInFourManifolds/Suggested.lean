@@ -200,12 +200,14 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDim
 /-- **Morse position** (README §7.1): a compact neat submanifold of `Y × [0, 1]`, the band of the
 height `Prod.snd` on `Y × ℝ` between the regular values `0` and `1`, is isotopic rel boundary to
 one on which the height is Morse in the interior with pairwise distinct critical values. At the
-boundary the height has no critical point, by transversality. -/
+boundary the height has no critical point, by transversality. The charted structure `cs` of the
+band is the band's preferred atlas, by the hypothesis `hcs`. -/
 theorem exists_neatIsotopy_isMorseOn_height
     (hn : Module.finrank ℝ (E' × ℝ) = n + 1)
     (h₀ : TauCeti.IsRegularValue (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) (Prod.snd : Y × ℝ → ℝ) 0)
-    (h₁ : TauCeti.IsRegularValue (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) (Prod.snd : Y × ℝ → ℝ) 1) :
-    letI := TauCeti.scalarRegularBandChartedSpace contMDiff_snd hn h₀ h₁ zero_lt_one
+    (h₁ : TauCeti.IsRegularValue (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) (Prod.snd : Y × ℝ → ℝ) 1)
+    [cs : ChartedSpace (EuclideanHalfSpace (n + 1)) ((Prod.snd : Y × ℝ → ℝ) ⁻¹' Icc 0 1)]
+    (hcs : cs = TauCeti.scalarRegularBandChartedSpace contMDiff_snd hn h₀ h₁ zero_lt_one) :
     ∀ f : C^∞⟮𝓡∂ (k + 1), S; 𝓡∂ (n + 1), (Prod.snd : Y × ℝ → ℝ) ⁻¹' Icc 0 1⟯,
       IsNeatEmbedding k n f →
         ∃ (g : C^∞⟮𝓡∂ (k + 1), S; 𝓡∂ (n + 1), (Prod.snd : Y × ℝ → ℝ) ⁻¹' Icc 0 1⟯)
