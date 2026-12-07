@@ -395,7 +395,7 @@ AnalyticNumberTheoryPartI's definition of `Y_ν` on `Re z > 0` (its §3.23b), so
 agreement of the two definitions. -/
 theorem besselY_eq_schlafli (ν : ℂ) {z : ℂ} (hz : 0 < z.re) :
     besselY ν z =
-      (π : ℂ)⁻¹ * ∫ θ in (0 : ℝ)..π, Complex.sin (z * Real.sin θ - ν * θ) -
+      (π : ℂ)⁻¹ * (∫ θ in (0 : ℝ)..π, Complex.sin (z * Real.sin θ - ν * θ)) -
         (π : ℂ)⁻¹ * ∫ t in Ioi (0 : ℝ),
           (cexp (ν * t) + cexp (-(ν * t)) * Complex.cos (ν * π)) * cexp (-(z * Real.sinh t)) := by
   sorry

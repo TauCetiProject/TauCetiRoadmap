@@ -3114,7 +3114,7 @@ SchemeAndStackFoundations Layer 1 (finite quotients and descent).
 **Checks.**
 
 - For `n = No`, recover the supplied scalar `μ_N` functor, including its trace-dual convention;
-  for `F = ℚ` this is the multiplicative marking form of `Y_1(N)`.
+  for `F = ℚ` this is the multiplicative curve Y_μ(N) of ModularCurves §5.1a.
 - For `F = ℚ(√5)`, `n = (11)` and scalar `N = 11`, the ideal and scalar constructions agree;
   at the ramified prime `5` the open model is DP and no smoothness is inferred.
 - For the nonscalar prime ideal `n = ((11+5√5)/2 − 1)` of norm `11`, the marking has rank `11`,
