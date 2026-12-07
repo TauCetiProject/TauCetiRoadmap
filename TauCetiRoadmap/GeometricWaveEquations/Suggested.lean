@@ -10,6 +10,16 @@ and each with `sorry`, headline theorems of the roadmap, with the few definition
 need. Everything else the roadmap plans, including every API bullet and every Check, lives in the
 README.
 
+The headline theorems of the README's Summary that are not stated here, and what stating them
+would need:
+
+* the Besov theory with scattering in `d = 2, 3` (§8.3): homogeneous Besov norms of maps;
+* the Lorenz-gauge theorem for Maxwell–Klein–Gordon (§10.3): distributional finite-energy
+  solutions;
+* the finite-energy Yang–Mills developments (§11.3): local `H¹` developments in the temporal gauge;
+* the local theory of the Zakharov system (§12.2): solutions in restriction spaces;
+* every statement about rough data: solutions that are not smooth.
+
 * `timeDeriv` and `waveOp` are `∂_t` and `P = ∂_t² − Δ` on functions of `(t, x) ∈ ℝ × E`.
   `homSobolevSq s` and `sobolevSq s` are the squares of the `Ḣ^s` and `H^s` norms of the
   Conventions, through Mathlib's Fourier transform, and `homSobolevSqVec` and `sobolevSqVec` sum
@@ -18,7 +28,8 @@ README.
   (§1.3). `waveSobolevSq s θ` is the square of the `H^{s,θ}` norm of a function on space-time
   `WithLp 2 (ℝ × E)` (§2.1), `stTimeDeriv` its time derivative, and `nullFormST` is `Q₀` there.
 * `IsSmoothRetract N` says that `N ⊆ ℝ^m` is compact and a smooth retract of an open neighbourhood,
-  which characterizes the compact smooth submanifolds without boundary (Layer 3). `IsWaveMapOn`
+  so that its components are compact smooth submanifolds without boundary, possibly of different
+  dimensions (Layer 3). `IsWaveMapOn`
   and `IsWaveMapData` are the wave maps of §3.1 and their smooth data of §3.4.
 * `IsZakharovSolution` is a smooth solution of the Zakharov system in the Hamiltonian form of
   Layer 12, `zakharovEnergySq` the square of its energy norm, `zakharovHamiltonian` the Hamiltonian
@@ -166,7 +177,8 @@ def sobolevSqVec (s : ℝ) (f : E → EuclideanSpace ℝ (Fin m)) : ℝ≥0∞ :
   ∑ i, sobolevSq s (fun x ↦ (f x i : ℂ))
 
 /-- `N ⊆ ℝ^m` is compact and is the image of a smooth retraction of an open neighbourhood of `N`;
-these are the compact smooth submanifolds of `ℝ^m` without boundary (Layer 3). -/
+its components are compact smooth submanifolds of `ℝ^m` without boundary, possibly of different
+dimensions (Layer 3). -/
 def IsSmoothRetract (N : Set (EuclideanSpace ℝ (Fin m))) : Prop :=
   IsCompact N ∧ ∃ U : Set (EuclideanSpace ℝ (Fin m)), IsOpen U ∧ N ⊆ U ∧
     ∃ r : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m), ContDiffOn ℝ ∞ r U ∧

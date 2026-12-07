@@ -2,9 +2,11 @@
 
 **Summary.** Build the Cauchy theory of the wave equations of geometry and gauge theory: wave maps
 from Minkowski space `ℝ^{1+d}` into a compact Riemannian manifold, the Yang–Mills–Higgs,
-Yang–Mills and Maxwell–Klein–Gordon equations on `ℝ^{1+3}`, and the Zakharov system. Their quadratic
-terms are **null forms**, such as `Q₀(φ, ψ) = ∂_tφ∂_tψ − ∇φ·∇ψ`, which vanish on pairs of parallel
-plane waves. The roadmap proves the bilinear estimates that null forms satisfy for free waves and in
+Yang–Mills and Maxwell–Klein–Gordon equations on `ℝ^{1+3}`, and the Zakharov system. The quadratic
+terms of the first four are **null forms**, such as `Q₀(φ, ψ) = ∂_tφ∂_tψ − ∇φ·∇ψ`, which vanish on
+pairs of parallel plane waves; the Zakharov system, whose coupling `nu`, `Δ|u|²` is not a null
+form, is solved in the restriction spaces of the paraboloid and the cone (Layer 12). The roadmap
+proves the bilinear estimates that null forms satisfy for free waves and in
 the wave Sobolev spaces `H^{s,θ}`, and uses them, together with gauges adapted to each equation, to
 solve the equations at or near the regularity that scaling leaves invariant.
 
@@ -17,9 +19,9 @@ The headline theorems are these.
 - **Wave Sobolev spaces.** For `d ≥ 2`, `s > d/2` and `1/2 < θ ≤ s − (d − 1)/2`, the space `H^{s,θ}`
   with weight `⟨ξ⟩^s⟨|τ| − |ξ|⟩^θ` is an algebra, and `Q₀` maps `𝓗^{s,θ} × 𝓗^{s,θ}`, the functions
   with `u, ∂_tu` in `H^{s,θ} × H^{s−1,θ}`, into `H^{s−1,θ−1}` (Klainerman and Selberg).
-- **Local theory of wave maps.** For `s > d/2`, data in `H^s × H^{s−1}` have unique local wave maps
-  that depend Lipschitz continuously on the data, and for maps into `S³` in `d = 3` the problem
-  is ill posed below `d/2`.
+- **Local theory of wave maps.** For `d ≥ 2` and `s > d/2`, data in `H^s × H^{s−1}` have unique
+  local wave maps that depend Lipschitz continuously on the data, and for maps into `S³` in `d = 3`
+  the problem is ill posed below `d/2`.
 - **Global wave maps.** Small smooth data in `d = 3` (Christodoulou, Sideris) and all smooth data in
   `d = 1` have global smooth wave maps. Data small in the critical space `Ḣ^{d/2} × Ḣ^{d/2−1}` have
   global wave maps: in `d ≥ 4` through the Coulomb gauge of a frame (Shatah and Struwe; Nahmod,
@@ -502,8 +504,9 @@ Let `d ≥ 2`, `s > d/2` and `1/2 < θ ≤ s − (d − 1)/2`. Prove:
   fails for every `Q = Q_{αβ}` and every `3/2 < s < 2`.
 
 See KS02, Theorem 7.1, p. 40, with Lemma 7.6, p. 42, and Theorem 7.5, p. 41, proved on pp. 42–43;
-KM95D, Theorem 2 (i) and (iii), p. 105, with the counterexample for `Q₁₂` on pp. 123–126 (their `s`
-is our `s − 1`); and Tao, Exercise 6.27, p. 298, after Nirenberg; the hint of the exercise should
+KM95D, Theorem 2 (i) and (iii), p. 105, with the counterexample for `Q₁₂` on pp. 123–126, whose
+proof says that the case `Q_{0i}` is the same (their `s` is our `s − 1`); and Tao, Exercise 6.27,
+p. 298, after Nirenberg; the hint of the exercise should
 read `□e^{−φ} = 0`. Tao, (6.30), p. 294, claims the null-form estimate for all `b > 1/2`, which
 fails for `b > s − (d − 1)/2` by the computation of §2.4, and (6.32) prints `F` on the left and
 `∇_{t,x}v` on the right of one estimate. KS97, Theorems 1–3, pp. 902–905, prove the estimates at
@@ -547,7 +550,9 @@ By SobolevMapsBetweenManifolds §9.2 there are `δ > 0` and a smooth `Π : ℝ^m
 derivatives that equals the nearest-point retraction onto `N` on the tube
 `T_{δ/2} = {z : dist(z, N) < δ/2}` and maps `T_{δ/2}` into `N`; `dΠ(p)` is the orthogonal projection
 onto `T_pN` for `p ∈ N`. In Lean `N` is a compact set with a smooth retraction from an open
-neighbourhood (`IsSmoothRetract`), which is the same class of sets.
+neighbourhood (`IsSmoothRetract`): its components are compact smooth submanifolds without boundary,
+possibly of different dimensions, which changes nothing here, since a wave map takes values in one
+component.
 
 ### 3.1 The wave map equation
 
@@ -887,7 +892,8 @@ Layer 3; §1.1; SemilinearWaveEquations §2.4 and §6.1–§6.4.
 
 ## Layer 5: frames, the Coulomb gauge, and small critical data in `d ≥ 4`
 
-In this layer `k = dim N`, and `R` is the curvature tensor of `N`.
+In this layer `k` is the dimension of the component of `N` that contains the values of the wave map,
+and `R` is the curvature tensor of `N`.
 
 ### 5.1 Frames and the Coulomb gauge
 
@@ -912,7 +918,9 @@ Put `q_α^a = ∂_αu·e_a`, and let `A_α` be the `𝔰𝔬(k)`-valued connecti
   `‖A‖_{L^∞} ≤ C‖du‖²_{L^{(2d,2)}}` with the Lorentz space `L^{(2d,2)}`.
 - **Lorentz spaces.** For `1 ≤ p < ∞` and `1 ≤ q ≤ ∞`, `L^{(p,q)}(E)` is the space of measurable `f`
   with `‖f‖_{(p,q)} = ‖t^{1/p}f*(t)‖_{L^q(dt/t)}` finite, where `f*` is the decreasing rearrangement
-  of `|f|`; this is Tau Ceti's Lorentz gauge `TauCeti.eLorentzNorm`, and `L^{(p,p)} = Lᵖ` with equal
+  of `|f|`; this is the Lorentz gauge of NoncommutativeIntegration §1.6 for the algebra `L^∞(E)` of
+  its §1.5, which Tau Ceti realises from revision `34bc930` on as `TauCeti.eLorentzNorm`, and
+  `L^{(p,p)} = Lᵖ` with equal
   norms. For `1 ≤ p₀ < p₁ ≤ ∞`, `0 < θ < 1` and `1/p = (1 − θ)/p₀ + θ/p₁`, the real interpolation
   space `(L^{p₀}, L^{p₁})_{θ,q}` is `L^{(p,q)}` with equivalent norms: NoncommutativeIntegration
   §2.5 for the commutative algebra `L^∞(E)` of its §1.5. Prove: Hölder's inequality
@@ -960,8 +968,9 @@ measurable in `s` that are optimal up to constants for the `K`-functional of `(L
 
 *Needs:* §3.1; YangMillsConnectionsAndCaloricGauge §1.3 and §4.1; RiemannianGeometry R5a (Gauss's
 equation); PDE §2.2 (interpolation) and §2.3 (Calderón–Zygmund estimates); NoncommutativeIntegration
-§1.5 and §2.5 (real interpolation of `Lᵖ` couples); Tau Ceti's decreasing rearrangement, Lorentz
-gauge, K-method and Hardy–Littlewood–Sobolev inequality.
+§1.5, §1.6 and §2.5 (Lorentz gauges and the real interpolation of `Lᵖ` couples); from Tau Ceti
+revision `34bc930` on, its decreasing rearrangement, Lorentz gauge, K-method and
+Hardy–Littlewood–Sobolev inequality.
 
 ### 5.2 The gauged equation
 
@@ -1088,8 +1097,9 @@ norms, the repaired exponents of SS02 (5.21), and the abelian case of the modifi
 ### Dependencies
 
 Layer 3; YangMillsConnectionsAndCaloricGauge §1.1, §1.3 and §4.1; RiemannianGeometry R5a; PDE §2.2,
-§2.3, §7.2, §8.1 and §8.3; NoncommutativeIntegration §1.5 and §2.5; Tau Ceti's decreasing
-rearrangement, Lorentz gauge, K-method and Hardy–Littlewood–Sobolev inequality.
+§2.3, §7.2, §8.1 and §8.3; NoncommutativeIntegration §1.5, §1.6 and §2.5; from Tau Ceti revision
+`34bc930` on, its decreasing rearrangement, Lorentz gauge, K-method and Hardy–Littlewood–Sobolev
+inequality.
 
 ## Layer 6: frequency envelopes and the microlocal gauge
 
@@ -1982,13 +1992,15 @@ of §9.1, and `ℰ₀(D)` the same with the integral over `D`. The data have **f
 Let `B` be the unit ball of `ℝ³`. A **normalized Coulomb** data set on `B` has `div A = 0` in `B`
 and `x·A = 0` on `∂B`. Prove:
 
-- **Elliptic estimates on balls.** For `k = 0, 1` there is `C` such that, for `f ∈ H^k(B)` and
-  `V ∈ H^{k+1}(B; ℝ³)` with `∫_B f = ∫_{∂B} x·V dS`, the Neumann problem `Δu = f` in `B`,
-  `x·∇u = x·V` on `∂B` has a solution, unique up to a constant, with
-  `‖∇u‖_{H^{k+1}(B)} ≤ C(‖f‖_{H^k(B)} + ‖V‖_{H^{k+1}(B)})`, and every `a ∈ H^{k+1}(B; ℝ³)` with
-  `x·a = 0` on `∂B` has `‖a‖_{H^{k+1}(B)} ≤ C(‖curl a‖_{H^k(B)} + ‖div a‖_{H^k(B)})`; for `𝔤`-valued
-  functions componentwise. By rescaling, the same holds on the balls `B_r`, `½ ≤ r ≤ 1`, with `x/r`
-  for `x` on `∂B_r` and `C` independent of `r`.
+- **Elliptic estimates on balls.** For `k = 0, 1`, `f ∈ H^k(B)` and `V ∈ H^{k+1}(B; ℝ³)` with
+  `∫_B f = ∫_{∂B} x·V dS`, the Neumann problem `Δu = f` in `B`, `x·∇u = x·V` on `∂B` has a solution,
+  unique up to a constant, with `‖∇u‖_{H^{k+1}(B)} ≤ C(‖f‖_{H^k(B)} + ‖V‖_{H^{k+1}(B)})`, and every
+  `a ∈ H^{k+1}(B; ℝ³)` with `x·a = 0` on `∂B` has
+  `‖a‖_{H^{k+1}(B)} ≤ C(‖curl a‖_{H^k(B)} + ‖div a‖_{H^k(B)})`; for `𝔤`-valued functions
+  componentwise. For `k = 0` these are the gaps `lp-neumann-ball` and `lp-divcurl-normal-ball` that
+  YangMillsConnectionsAndCaloricGauge contracts from PDE, at `p = 2` and `d = 3` (their `da` is
+  `curl a` up to a constant factor); prove the case `k = 1`. By rescaling, both cases hold on the
+  balls `B_r`, `½ ≤ r ≤ 1`, with `x/r` for `x` on `∂B_r` and `C` independent of `r`.
 - **Coulomb gauges.** There are `δ > 0` and `C` such that for `A ∈ H¹(B)` with
   `‖H[A]‖_{L^{3/2}(B)} < δ` the gauge `O` of YangMillsConnectionsAndCaloricGauge §4.1 for `d = 3`,
   with `Ã = O·A` normalized Coulomb, satisfies `‖Ã‖_{H¹(B)} ≤ C‖H[A]‖_{L²(B)}`; its derivative
@@ -2011,19 +2023,15 @@ for `O₁ = exp(kfX)` with smooth `f` and `X ∈ 𝔤`, the pure gauge `A = −(
 `‖A‖_{H¹(B)} ≈ k`, while its gauge `O = O₁⁻¹` has `‖∂O‖_{H¹(B)} ≈ k²`. Slip: Theorem 5 bounds
 `‖O‖_{H²(B)}` by `C‖A‖_{H¹(B)}`, which fails for the constant gauges at `A = 0`.
 
-Route: for the elliptic estimates with `k = 0`, take the weak solution of mean zero of PDE §4.5 with
-right side `v ↦ ∫_B (div V − f)v + ∫_B V·∇v`. Rotations `R` preserve `B`, `Δ` and `x·∇`, so `u∘R`
+Route: for the elliptic estimates with `k = 1`, rotations `R` preserve `B`, `Δ` and `x·∇`, so `u∘R`
 solves the problem with data `f∘R` and `RᵀV∘R`, and the difference quotients of `u` along the
-rotations about the coordinate axes solve problems of the same kind with right sides bounded in
-`H¹(B)*`; this bounds the derivatives of `∇u` along the fields `x_i∂_j − x_j∂_i`, which span the
-tangent spaces of the spheres `|x| = r`. Near `∂B` the radial derivative follows from
-`∂_r²u = f − (2/r)∂_ru − r^{−2}Δ_{S²}u`, and PDE §5.1 gives the interior; for `k = 1` apply the same
-to the rotation derivatives of `u`. For the div–curl estimate, integration by parts gives
-`∫_B |∇a|² = ∫_B (|curl a|² + |div a|²) − ∫_{∂B} |a|² dS` for `a` tangent to `∂B`; a field with
-`curl a = 0`, `div a = 0` and `x·a = 0` on `∂B` is `∇h` with `h` harmonic and `x·∇h = 0` on `∂B`, so
-it vanishes, and Rellich's theorem gives the bound on `‖a‖_{L²}`. For `k = 1` the rotations act on
-fields as Lie derivatives, which commute with `curl` and `div` and keep `a` tangent, and
-`Δa = ∇div a − curl curl a` gives the radial derivative. For the Coulomb gauges, the normalized
+rotations about the coordinate axes solve problems of the same kind with data bounded in
+`L²(B) × H¹(B)` by `‖f‖_{H¹(B)} + ‖V‖_{H²(B)}`; the case `k = 0` bounds them, and so the derivatives
+of `∇u` in `H¹(B)` along the fields `x_i∂_j − x_j∂_i`, which span the tangent spaces of the spheres
+`|x| = r`. Near `∂B` the radial derivative follows from `∂_r²u = f − (2/r)∂_ru − r^{−2}Δ_{S²}u`, and
+PDE §5.1 gives the interior. For the div–curl estimate the rotations act on fields as Lie
+derivatives, which commute with `curl` and `div` and keep `a` tangent, the case `k = 0` bounds them,
+and `Δa = ∇div a − curl curl a` gives the radial derivative. For the Coulomb gauges, the normalized
 Coulomb field satisfies `curl Ã = H − ½[Ã ∧ Ã]` and `div Ã = 0`; in the div–curl estimate the
 quadratic term is at most `‖Ã‖_{L³}‖Ã‖_{L⁶} ≲ δ‖Ã‖_{H¹}` since `W^{1,3/2}(B) ⊆ L³(B)`, and is
 absorbed. The bounds on `O` follow from `∂O = OA − ÃO`, which is `Ã = O·A` in the notation of §9.1,
@@ -2042,8 +2050,9 @@ with the Neumann estimate for `k = 0`.
   scaling, while the energy can be made small by scaling (KM95, footnotes 5 and 6, p. 44).
 
 *Needs:* YangMillsConnectionsAndCaloricGauge §1.3 and §4.1; §9.1; PDE §1.4 (the embedding
-`W^{1,3/2}(B) ⊆ L³(B)` on the unit ball of `ℝ³`), PDE §1.6 (Rellich's theorem), PDE §4.5 (the weak
-Neumann problem) and PDE §5.1 (interior regularity).
+`W^{1,3/2}(B) ⊆ L³(B)` on the unit ball of `ℝ³`) and PDE §5.1 (interior regularity); gap
+`lp-neumann-ball` (PDE) and gap `lp-divcurl-normal-ball` (PDE), as contracted in
+YangMillsConnectionsAndCaloricGauge.
 
 ### 11.2 The Coulomb gauge in a cone
 
@@ -2153,8 +2162,8 @@ with zero energy, and the rescaling of finite-energy data to small energy.
 
 ### Dependencies
 
-Layers 9 and 10; §1.3–§1.4; YangMillsConnectionsAndCaloricGauge §1.3 and §4.1; PDE §1.4, §1.6, §4.5,
-§5.1 and §8.3.
+Layers 9 and 10; §1.3–§1.4; YangMillsConnectionsAndCaloricGauge §1.3 and §4.1; PDE §1.4, §5.1 and
+§8.3; the gaps `lp-neumann-ball` and `lp-divcurl-normal-ball` (PDE).
 
 ## Layer 12: the Zakharov system
 
@@ -2351,7 +2360,7 @@ This roadmap owns:
   smooth solutions (Layer 9);
 - the Maxwell–Klein–Gordon equation on `ℝ^{1+3}` at finite energy, in the Coulomb gauge and, with a
   mass, in the Lorenz gauge (Layer 10);
-- the Yang–Mills equation on `ℝ^{1+3}` at finite energy: the `L²` estimates for the Neumann problem
+- the Yang–Mills equation on `ℝ^{1+3}` at finite energy: the `H²` estimates for the Neumann problem
   and the div–curl system on balls, Coulomb gauges on balls and in cones, and the admissible
   temporal-gauge developments of finite-energy data that are locally `H¹` (Layer 11);
 - the Zakharov system: its conservation laws, its local well-posedness in Sobolev spaces for
@@ -2365,10 +2374,11 @@ The neighbouring roadmaps own the following, and nothing of it is restated here.
   constant-coefficient systems in three dimensions (§6.4). §4.1 here treats coefficients that depend
   on `u`.
 - **PDE** owns Sobolev spaces and their embeddings (§1.4), interpolation (§2.2), Calderón–Zygmund
-  theory (§2.3), the Newtonian potential (§3.4), the weak Neumann problem (§4.5), interior elliptic
-  regularity (§5.1), Littlewood–Paley theory (§7.1), Besov spaces (§7.2) and the Strichartz
-  estimates (§8.1 and §8.3). PDE does not own regularity up to the boundary for the Neumann problem;
-  §11.1 proves the `L²` estimates on balls that Layer 11 needs.
+  theory (§2.3), the Newtonian potential (§3.4), interior elliptic regularity (§5.1),
+  Littlewood–Paley theory (§7.1), Besov spaces (§7.2) and the Strichartz estimates (§8.1 and §8.3).
+  The `L^p` estimates on balls for the Neumann problem and the div–curl system are the gaps
+  `lp-neumann-ball` and `lp-divcurl-normal-ball` that YangMillsConnectionsAndCaloricGauge contracts
+  from PDE; §11.1 uses them at `p = 2` and proves the `H²` estimates.
 - **DispersiveHarmonicAnalysis** owns the Littlewood–Paley characterization of `H^{s,p}` (§1.2), the
   Kato–Ponce inequality (§3.1) and the fractional chain rule (§4.1). **CompressibleEulerEquations**
   owns the Gagliardo–Nirenberg, product, commutator and composition estimates in `Hᵏ` of integer
@@ -2385,7 +2395,7 @@ The neighbouring roadmaps own the following, and nothing of it is restated here.
   matrix formulas of Layers 9–11 with them.
 - **NoncommutativeIntegration** owns the Lorentz gauges (§1.6) and the real interpolation
   `(L^{p₀}, L^{p₁})_{θ,q} = L^{(p,q)}` of `Lᵖ` couples (§2.5); §5.1 uses their commutative case on
-  `E`, with Tau Ceti's scalar Lorentz gauge.
+  `E`, which Tau Ceti's scalar Lorentz gauge realises from revision `34bc930` on.
 - **SobolevMapsBetweenManifolds** owns Sobolev maps between manifolds and the smooth retraction onto
   a compact submanifold of `ℝ^m` (§9.2). **RiemannianGeometry** owns immersions, the second
   fundamental form and Gauss's equation (R5a), and the nearest-point retraction (R6).
@@ -2497,7 +2507,6 @@ inequality for its density extension (file paths under `TauCeti/`):
 
 - §1.4: the Gagliardo–Nirenberg–Sobolev and Morrey embeddings, on `ℝ^d` and on bounded Lipschitz
   domains. Consumed in §1.4, §3.4, §9.2 and §11.1.
-- §1.6: Rellich's compactness theorem on bounded Lipschitz domains. Consumed in §11.1.
 - §2.2: the Marcinkiewicz and Riesz–Thorin interpolation theorems. Consumed in §5.1.
 - §2.3: Calderón–Zygmund operators and their `L^p` bounds (`CalderonZygmundOperator`). Consumed in
   §5.1.
@@ -2505,8 +2514,6 @@ inequality for its density extension (file paths under `TauCeti/`):
   for compactly supported data; the uses here, `Δ⁻¹` of sources in `L^{6/5}(ℝ³)` and `∇Δ⁻¹div` on
   `L²`, extend it by density with the Hardy–Littlewood–Sobolev inequality and Plancherel's theorem.
   Consumed in §9.2, §10.1 and §12.1.
-- §4.5: the weak Neumann problem on a bounded connected Lipschitz domain, solvable under the
-  compatibility condition and unique up to a constant. Consumed in §11.1.
 - §5.1: interior `H²` and `Hᵏ` regularity of weak solutions. Consumed in §11.1.
 - §7.1: the dyadic partition of unity, Bernstein's inequalities and the Littlewood–Paley
   square-function theorem. Consumed in Layer 6, §7.1–§7.3 and §8.3.
@@ -2551,6 +2558,11 @@ inequality for its density extension (file paths under `TauCeti/`):
 - §4.1: Uhlenbeck's lemma on the unit ball: a Coulomb gauge with
   `‖Ã‖_{W^{1,d/2}} ≤ C₀‖F[A]‖_{L^{d/2}}` for small `‖F[A]‖_{L^{d/2}}`, unique up to constants and
   continuous in `A`. Consumed in §5.1 and §11.1.
+- The gaps `lp-neumann-ball` and `lp-divcurl-normal-ball` of its exact supplier contracts, which PDE
+  must provide: for `1 < p < ∞` and `d ≥ 2`, the Neumann problem `Δu = f`, `∂_νu = ν·V` on the unit
+  ball has a `W^{2,p}` solution with `‖∇u‖_{W^{1,p}} ≤ C(‖f‖_{L^p} + ‖V‖_{W^{1,p}})`, unique up to
+  constants, and `‖a‖_{W^{1,p}} ≤ C(‖da‖_{L^p} + ‖∂^ℓa_ℓ‖_{L^p})` for `x^ℓa_ℓ = 0` on the boundary.
+  Consumed in §11.1 at `p = 2` and `d = 3`.
 
 ### From TauCetiRoadmap.SobolevMapsBetweenManifolds
 
@@ -2565,9 +2577,9 @@ inequality for its density extension (file paths under `TauCeti/`):
 
 ### From TauCetiRoadmap.NoncommutativeIntegration
 
-- §1.5: for the commutative algebra `L^∞(E)` with Lebesgue measure, its `Lᵖ` spaces are Mathlib's
-  and `μ_t` is the decreasing rearrangement, so the Lorentz gauge of §1.6 is Tau Ceti's
-  `eLorentzNorm`. Consumed in §5.1.
+- §1.5 and §1.6: for the commutative algebra `L^∞(E)` with Lebesgue measure, its `Lᵖ` spaces are
+  Mathlib's and `μ_t` is the decreasing rearrangement, so the Lorentz gauges of §1.6 are those of
+  §5.1, which Tau Ceti realises from revision `34bc930` on as `eLorentzNorm`. Consumed in §5.1.
 - §2.5: for a semifinite algebra `(M, τ)` and `1 ≤ p₀ < p₁ ≤ ∞`,
   `(Lp₀, Lp₁)_(θ,q) = L^(p,q)(M, τ)` with equivalent norms for `1 ≤ q ≤ ∞`. Consumed in §5.1.
 
@@ -2609,7 +2621,8 @@ inequality for its density extension (file paths under `TauCeti/`):
   Corollary 2.8 and Theorem 2.9, pp. 1236–1237, and Proposition 5.3, p. 1249 (§1.3); Theorem 1,
   pp. 1222–1223, Theorem 2, pp. 1223–1224, and Theorem 2.2, p. 1228 (§1.4). The erratum, S.
   Klainerman, M. Machedon, *Erratum to "Space-time estimates for null forms and the local existence
-  theorem"*, two unnumbered pages (§1.4).
+  theorem"*, two unnumbered pages, posted on Machedon's web page as
+  `math.umd.edu/~matei/Errata2.pdf` (§1.4).
 - S. Klainerman, M. Machedon, *On the Maxwell–Klein–Gordon equation with finite energy*, *Duke Math.
   J.* 74 (1994) 19–44 (KM94): (1.3a)–(1.3c), p. 21, (1.7a)–(1.7c) and (1.8), p. 24, the Corollary,
   pp. 29–30, Proposition 2.2, p. 30, and (4.1b), p. 35 (§10.1); footnote 3, p. 21, p. 22,
