@@ -205,8 +205,8 @@ derivative. Given `β < Re ρ`, the proof chooses a prime `d` of the class for w
 `s > β` (for `s ≥ 1` there is no zero). Landau's lemma for the transform of a function bounded above by `e^{(β−1)v}`
 then forbids a pole at `ρ`; so every `E_ψ`, hence every `L(·, ψ)`, is nonzero at `ρ ≠ 1`.
 
-*The transform of the remainder*, which the criterion and 6.2 use. Let `d` be an odd prime and `q ≥ 1` prime to `d`.
-Then `G_q(1)` is real, so that `c_q = G_q(1)`, and
+*The transform of the remainder*, which the criterion and the method of the formal proof of 6.2 use. Let `d` be an
+odd prime and `q ≥ 1` prime to `d`. Then `G_q(1)` is real, so that `c_q = G_q(1)`, and
 
 `∫₀^∞ R_q(e^v)e^{(1−s)v} dv = (G_q(s)/s − c_q)/(s − 1)`   for every `s` with `Re s > 2`
 
