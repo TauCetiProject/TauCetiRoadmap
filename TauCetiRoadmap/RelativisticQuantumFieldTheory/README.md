@@ -1806,7 +1806,7 @@ These are finite-order/formal coefficient and phase-space statements. Their inte
 - Two identical final photons give `S_f=2!`; a fixed `↑↓` spin ordering integrated over both momenta counts each state once and is not divided by `2`.
 - Switching `r` vertices independently gives the profile `χ(t/T)^r` and duration `T‖χ^r‖²`; for `r=2` and `χ` the indicator-like bump this differs from `T‖χ‖²`.
 
-*Needs:* §3.2, §3.3, §3.4, §3.5; §1.9 for the mass-shell measures; Weinberg, *The Quantum Theory of Fields I*, §3.4.
+*Needs:* §3.2, §3.3, §3.4, §3.5; §3.6 and §3.8 for the physical transverse-photon Fock modes and their box comparison; §1.9 for the mass-shell measures; Weinberg, *The Quantum Theory of Fields I*, §3.4.
 
 ### Examples
 
