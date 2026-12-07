@@ -627,6 +627,16 @@ substitution; Alpha §1.2 for the topology.
             if outcome == "success":
                 self.assertIn("- [x] `Alpha.1.1`", git("show", ":umbrellas/U-targets.md"))
 
+    def test_the_goals_check_runs_on_an_umbrella_edit(self) -> None:
+        # an umbrella's target list is an input of the cross-list check, so an edit of it alone runs that check
+        lines = (HERE.parent / "workflows" / "goals.yml").read_text(encoding="utf-8").splitlines()
+        paths = lines[lines.index("    paths:") + 1:]
+        paths = [line.strip()[2:].strip('"') for line in paths[:next(i for i, l in enumerate(paths)
+                                                                   if not l.startswith("      - "))]]
+        self.assertIn("umbrellas/**", paths)
+        self.assertIn("python3 .github/scripts/gen_goals.py", [line.strip()[5:] for line in lines
+                                                               if line.strip().startswith("run: ")])
+
     def test_command(self) -> None:
         root = self.tree("command", SUPPLIERS, goals={"Small": goal(("Alpha", ["1.2"]))})
         run = self.command(root)
