@@ -313,7 +313,7 @@ Source: RicciFlow R1–R5 for the supplied compact initial-value API.
 - Restriction followed by comparison recovers the same metric on the smaller interval.
 - Changing total representatives outside the stated interval preserves the restricted flow.
 
-*Needs:* 1.3; RicciFlow R1–R5; native connection uniqueness.
+*Needs:* 1.3; RicciFlow Layers 1–5; native connection uniqueness.
 
 ### 2.2. Localized Shi estimates
 
