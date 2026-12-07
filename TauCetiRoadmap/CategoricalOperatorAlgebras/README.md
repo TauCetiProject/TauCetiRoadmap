@@ -1324,7 +1324,7 @@ so the planar quotient comparison in CA8 is faithful.
   restricted to countable graphs has no instance here. The
   compact-intersection statement is not claimed for it.
 
-*Needs:* CA1a, CA1b; HilbertModules Layers 2–3; FreeProbability F3–F4;
+*Needs:* CA1a, CA1b; HilbertModules Layers 2–3; FreeProbability Layers 3–4;
 CStarAlgebras Layer 1; OperatorKTheory K1–K6.
 
 ### Examples
@@ -1515,7 +1515,7 @@ examples with their corner/K-theory data.
 
 *Needs:* CA1b, CA2a, CA2b, CA7; HilbertModules Layer 3; Subfactors 2.1–2.5,
 3.2–3.3, 6.1–6.4, 7.1–7.2, 8.1–8.2;
-FreeProbability F2, F4; OperatorKTheory K1–K2.
+FreeProbability Layer 2, Layer 4; OperatorKTheory K1–K2.
 
 ### Examples
 

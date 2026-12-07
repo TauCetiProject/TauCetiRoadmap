@@ -931,7 +931,7 @@ direct summand in a tracial free product `M₁*M₂`, `P'∩p(M₁*M₂)^ωp ⊆
 relative-coarse localization. Prove that a diffuse subalgebra of `M₁` has no corner intertwining
 into `M₂` inside `M₁*M₂` (Lemma 19.1.4). No property (T) of `P` is assumed.
 
-*Needs:* Layers 2.3, 3.4, 5, 8.1; FreeProbability §§F3–F4; VonNeumannAlgebras Layers 2, 12.
+*Needs:* Layers 2.3, 3.4, 5, 8.1; FreeProbability Layers 3–4; VonNeumannAlgebras Layers 2, 12.
 
 ### 10.3 Solidity and primeness of `L(F_n)`
 

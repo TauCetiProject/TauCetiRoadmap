@@ -943,7 +943,7 @@ The defining objects have the following API.
 - For the free group on two generators, the adjacency sum has reduced norm 2√3<4 but counit value 4; it cannot have a bounded star-character extension.
 - For the reduced free-group CQG, Haar is faithful while the reduced counit is unbounded. Faithfulness alone therefore does not characterize coamenability of an intermediate completion.
 
-*Needs:* §4.2; OperatorAlgebraDynamics D2; AmenableGroups Layers 1,5,7; FreeProbability F3. Bédos–Murphy–Tuset Theorems 2.2,2.8,3.6 and Corollary 2.9.
+*Needs:* §4.2; OperatorAlgebraDynamics D2; AmenableGroups Layers 1,5,7; FreeProbability Layer 3. Bédos–Murphy–Tuset Theorems 2.2,2.8,3.6 and Corollary 2.9.
 
 ### Examples
 
@@ -1285,7 +1285,7 @@ The defining objects have the following API.
 - For n=2,d=5/2, Hilbert dimensions start 1,2,3,4; intrinsic dimensions start 1,5/2,21/4,85/8. Equality of the sequences would already fail at r₁.
 - For n=3, ε(χ)=3 lies outside [−2,2], excluding coamenability. Semicircular moments m₂=1,m₄=2 differ from the n=1 two-point law with m₂=m₄=1.
 
-*Needs:* §7.1; §§5.2,6.1–6.2; TemperleyLieb Layers 0–7; §0.2; Subfactors 3.2–3.3; FreeProbability F1,F6. Banica Theorem 1 and Proposition 2, pp.1–4.
+*Needs:* §7.1; §§5.2,6.1–6.2; TemperleyLieb Layers 0–7; §0.2; Subfactors 3.2–3.3; FreeProbability Layer 1,Layer 6. Banica Theorem 1 and Proposition 2, pp.1–4.
 
 ### Examples
 
