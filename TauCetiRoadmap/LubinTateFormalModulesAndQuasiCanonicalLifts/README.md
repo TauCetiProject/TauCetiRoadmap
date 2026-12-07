@@ -930,7 +930,7 @@ Layers 0–1; Mathlib Weierstrass preparation, `IntermediateField.adjoin` and `A
 Tau Ceti's finite locally free commutative affine group schemes, local Artin map, its cyclotomic
 normalization and unit filtration; ClassFieldTheory Layers 6–8;
 LocalFieldsRamification Layers 0–2; RamificationOfCompleteDiscretelyValuedFields §4a.3;
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.8, R07.1.12–R07.1.13; ModularCurves §0B;
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.8, R07.1.12–R07.1.13; ModularCurves §§0B, 0.10;
 RelativeFarguesFontaine §2.5; VectorBundlesAndIsocrystals Layer 5, "Lubin–Tate universal cover and
 sections of O(1)".
 
@@ -2344,7 +2344,7 @@ correction of traces between differently indexed generators and the trace-compat
   schemes of a formal module as such spectra. Exactness for short sequences of finite locally free
   group schemes, finite quotients, elliptic isogenies and quotients, formal completion at the zero
   section, universal elliptic deformations, elliptic `p`-divisible groups and Serre–Tate theory:
-  ModularCurves §§0B, 0C, 2B, 7C, 7D, 7E, 7F.
+  ModularCurves §§0B, 0C, 0.10, 2B, 7C, 7D, 7E, 7F.
 - The arithmetic local Artin map `TauCeti.ClassFieldTheory.artinMap` with its finite restrictions
   and norm subgroups: already in Tau Ceti; local existence and the local class-field
   correspondence: ClassFieldTheory Layers 6–8. The cyclotomic case of the explicit reciprocity law
