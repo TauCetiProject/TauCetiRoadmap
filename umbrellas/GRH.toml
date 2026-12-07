@@ -874,12 +874,6 @@ sections = [
 ]
 
 [[area]]
-name = "EllipticCurves"
-sections = [
-  "Layer 1",
-]
-
-[[area]]
 name = "EndoscopicTransferAndUnitaryTraceComparison"
 sections = [
   "§1.3",

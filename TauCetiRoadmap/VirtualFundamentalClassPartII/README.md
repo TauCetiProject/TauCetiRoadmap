@@ -811,7 +811,7 @@ cone of that proof, p. 640, lines 1151–1154, and the scheme Gysin maps of the 
 
 - Homotopy invariance: for a vector bundle `p : N → U` of constant rank `c` over a quasi-separated
   algebraic space `U` of finite type over `k`, `p^* : A_j(U) → A_{j+c}(N)` is an isomorphism for every
-  `j`, integrally, with inverse `s^*`; on schemes it is SchemeAndStackFoundations §5.2's
+  `j`, integrally, with inverse `s^*`; on schemes it is SchemeAndStackFoundations §5.13's
   `chow_affine_bundle` under 2.3.
 - For a morphism `q : Y′ → Y` of such algebraic spaces and the induced `p : X′ → X`, `f^! q_* = p_* f^!`
   for `q` proper and `f^! q^* = p^* f^!` for `q` flat (vistoli1989 Theorem 3.12, p. 639, lines 1110–1117, and
@@ -861,7 +861,7 @@ cone of that proof, p. 640, lines 1151–1154, and the scheme Gysin maps of the 
 
 ### Dependencies
 
-Layers 1–2; SchemeAndStackFoundations §§1.20, 5.2–5.5;
+Layers 1–2; SchemeAndStackFoundations §§1.20, 5.2–5.5, 5.13;
 VirtualFundamentalClass §1.5; Mathlib
 `AlgebraicGeometry.AlgebraicCycle.map`. Within the layer, 3.1 and 3.2 precede 3.3; 3.4 and 3.5 use
 3.1–3.3; within 3.5, homotopy invariance on algebraic spaces precedes the Gysin maps and needs neither
@@ -1029,7 +1029,7 @@ pushforward. *Needs:* 2.3, Layer 3, 4.1–4.3; VirtualFundamentalClass §§2.1�
 
 ### Dependencies
 
-Layers 1–3; SchemeAndStackFoundations §§5.2, 5.4–5.5; VirtualFundamentalClass §§1.5, 2.1–2.5.
+Layers 1–3; SchemeAndStackFoundations §§5.2, 5.4–5.5, 5.13; VirtualFundamentalClass §§1.5, 2.1–2.5.
 Within the layer, 4.1 → 4.2 → 4.3 → 4.4.
 
 ## Layer 5: intersection rings, moduli spaces, quotients and points
@@ -1622,7 +1622,7 @@ those of 2.1–2.2. Prove:
   components, so that no reducedness of `Y` is used and its multiplicities enter `β`; on a smooth
   ambient kresch1999b Theorem 3.1 is a statement about `β` (p. 10, lines 334–336 name the rational
   equivalence of this proof). VirtualFundamentalClass §2.5's rational equivalence is Vistoli's
-  (behrend-fantechi1997 Propositions 3.3–3.4), which vistoli1989 Lemmas 3.16 and 4.6 (p. 641, lines 1172–1174
+  (behrend-fantechi1997 Propositions 3.3–3.4), which vistoli1989 Lemmas 3.16 and 4.6 (pp. 641 and 648, lines 1172–1174
   and 1451–1470) build on a reduced equidimensional scheme by normalising a blow-up; there it has the
   same boundary as `β`, and no statement here uses that the two agree in `W_*`;
 - `β(Y′, X)` commutes with smooth base change `Y_1 → Y` (kresch1999b Proposition 2.1, p. 6, lines 205–207, and

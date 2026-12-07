@@ -2033,20 +2033,20 @@ adjoint of the closure with the adjoint.
 ### From TauCetiRoadmap.ComplexKahlerGeometry
 
 K5a: `BundleTest` and `BundleDistribution` on a finite-dimensional second-countable Hausdorff
-manifold, the distributional action of a differential operator by transpose, `H^s_loc` on a
-noncompact manifold defined through chart localisations in the Bessel scale, the embeddings
-`H^s → C^k` for `s > k + n/2` and the supported Rellich compactness `H^s → H^r`, `r < s`, for a
-fixed compact support (§5.4), the interior estimate and regularity `Pu ∈ H^s_loc ⇒ u ∈ H^{s+2}_loc`
-for smooth Laplace-type operators (including the `L²_loc → H¹_loc` starting step, §5.7), and on a
-compact boundaryless manifold the `H²` self-adjoint realisation of the nonnegative scalar Hodge
-Laplacian (the negative of `laplaceBeltrami` on functions) with compact resolvent,
-finite-dimensional kernel and complete smooth eigenbasis, including K5a.ComponentwiseCompact for
-finitely many components.
+manifold, the distributional action of a differential operator by transpose
+(K5a.DistributionalAction, §5.11), `H^s_loc` on a noncompact manifold defined through chart
+localisations in the Bessel scale, the embeddings `H^s → C^k` for `s > k + n/2` and the supported
+Rellich compactness `H^s → H^r`, `r < s`, for a fixed compact support (§5.4), the interior estimate
+and regularity `Pu ∈ H^s_loc ⇒ u ∈ H^{s+2}_loc` for smooth Laplace-type operators (including the
+`L²_loc → H¹_loc` starting step, §5.7), and on a compact boundaryless manifold the `H²` self-adjoint
+realisation of the nonnegative scalar Hodge Laplacian (the negative of `laplaceBeltrami` on
+functions) with compact resolvent, finite-dimensional kernel and complete smooth eigenbasis,
+including K5a.ComponentwiseCompact for finitely many components.
 
 ### From TauCetiRoadmap.PseudodifferentialOperators
 
 P1.0: scalar differential operators on manifolds, their formal adjoints with respect to a smooth
-density and the density transpose used by K5a's distributional action.
+density and the density transpose used by K5a.DistributionalAction.
 
 ### From TauCetiRoadmap.SmoothBundlesConnections
 
