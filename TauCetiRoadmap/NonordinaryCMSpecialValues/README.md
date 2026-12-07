@@ -916,7 +916,7 @@ The ordinary CM `ℓ`-adic period and Katz measure at split `ℓ` are supplied b
 
 ### From TauCetiRoadmap.DiophantineApproximationAndTranscendence
 
-- §2.1: the subspace theorem with finitely many places; in two variables, solutions of the product inequality lie on finitely many lines. §2.3: Ridout's `p`-adic approximation theorem for algebraic targets (`∏_{p∈S} min(1, |ξ − α_p|_p) ≤ C H(ξ)^{−κ}` has finitely many rational solutions for `κ > 2`).
+- §2.9: the subspace theorem with finitely many places; in two variables, solutions of the product inequality lie on finitely many lines. §2.3: Ridout's `p`-adic approximation theorem for algebraic targets (`∏_{p∈S} min(1, |ξ − α_p|_p) ≤ C H(ξ)^{−κ}` has finitely many rational solutions for `κ > 2`).
 
 ### From the Tau Ceti roadmaps on main
 
