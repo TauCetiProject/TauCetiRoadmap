@@ -123,6 +123,7 @@ body:
         - BoundsOnCodes
         - BranchingProcessesAndRandomGraphs
         - BrauerOvalsAndMinimalGersgorinSets
+        - BreuilKisinModules
         - BridgelandStability
         - BunGAndNewtonStrata
         - CATZeroSpaces
@@ -135,6 +136,7 @@ body:
         - CanonicalModelsAndGonality
         - CantorSetAndCompactMetricSpaces
         - CategoricalOperatorAlgebras
+        - CerfTheory
         - ChannelCoding
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
@@ -157,6 +159,7 @@ body:
         - CocliquesColouringsAndTheta
         - CohomologyComparisons
         - CohomologyComparisonsPartII
+        - CohomologyOfGroupSchemesAndCurrentAlgebras
         - CohomologyOfGroups
         - ColemanIntegration
         - ColemanIntegrationPartII
@@ -270,6 +273,7 @@ body:
         - EllipticIntegrals
         - EllipticKTheory
         - EllipticLegendreCharacterInterfaces
+        - EllipticSurfacesAndUniruledness
         - EndoscopicTransferAndUnitaryTraceComparison
         - EndoscopicTransferAndUnitaryTraceComparisonPartII
         - EnhancedDerivedSheaves
@@ -392,6 +396,7 @@ body:
         - GraphSpectra
         - GraphSymmetryAndCayleyGraphs
         - GraphicalModelsAndConditionalIndependence
+        - GraphsOfSpaces
         - GroebnerGeometry
         - GromovHausdorffProkhorov
         - GromovWittenTheory
@@ -470,6 +475,7 @@ body:
         - IterativeMethodsForLinearSystems
         - JacobianChallenge
         - JacobianChallengePartII
+        - JetSchemesAndArcSpaces
         - K2SymbolsBrauer
         - K2SymbolsBrauerPartII
         - K3BlochGroups
@@ -737,6 +743,7 @@ body:
         - QuaternionArithmetic
         - QuaternionicAnalysis
         - QuaternionicModularForms
+        - QueueingNetworksAndReversibility
         - QuiverRepresentationsPartII
         - RamanujanGraphs
         - RamificationOfCompleteDiscretelyValuedFields
