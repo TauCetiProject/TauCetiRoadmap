@@ -9,8 +9,8 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 definitions and theorems against Mathlib, with proofs left as `sorry`. The classical ODE
 Lyapunov stability statement of Layer 1.4 (`T*ℝ_(>0)`) depends on `IntegrableSystems` /
 `LyapunovStabilityOfODEs` and is not statable from Mathlib alone; Layers 1.1–1.3, 2.2, and
-3.1–3.3 are supporting lemmas, and Layer 3.4 / Layer 4 (`coulombForm_*`,
-`quantumCoulombStable_iff`) state the `H¹` quadratic-form headline targets.
+3.1–3.3 are sanity checks, and Layer 3.4 / Layer 4 (`coulombForm_*`,
+`quantumCoulombStable_iff`) state the `C_c^∞(ℝ^d \ {0})` quadratic-form headline targets.
 -/
 
 @[expose] public section
@@ -45,7 +45,7 @@ theorem deriv_radialForce_lt_zero_iff {L k r₀ : ℝ} (hk : 0 < k) (hr : 0 < r�
     deriv (radialForce L k d) r₀ < 0 ↔ d < 4 := by
   sorry
 
-/-- Classical circular-orbit restoring predicate: every circular orbit has `G'(r₀) < 0`. -/
+/-- Classical circular-orbit restoring condition: every circular orbit has `G'(r₀) < 0`. -/
 def AllCircularOrbitsStable (d : ℕ) : Prop :=
   ∀ k > 0, ∀ r₀ > 0, ∀ L : ℝ, radialForce L k d r₀ = 0 → deriv (radialForce L k d) r₀ < 0
 
