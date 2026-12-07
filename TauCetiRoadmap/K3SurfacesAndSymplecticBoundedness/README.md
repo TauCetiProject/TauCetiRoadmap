@@ -655,7 +655,7 @@ For geometric K3 X/k and finite symplectic G with |G| invertible in k, X/G has r
 
 Tame linearization makes a local symplectic stabilizer a finite subgroup of SL₂. Resolve its ADE singularities; discrepancy 0 and coherent quotient formulas give canonical triviality and H¹=0 on Y. Use the prime-to-p local discriminants. In rank 20, the exceptional classes and an ample class give ρ(Y)≥21, hence ρ(Y)=22 by §6.0c. Use §6.0 to write |disc Pic(Y)|=p^(2σ). If det R is a square, the rank-two orthogonal complement has negative square determinant and a primitive isotropic vector. RR and reflections as in §6.0b give a genus-one pencil whose vertical root lattice contains an isometric copy M of R with finite index a; thus det M=a²det R(φ). Its Jacobian J is K3 with R(J)=R(φ), so ρ(J)≥21 and §6.0c gives ρ(J)=22. The section and fibre span a unimodular plane. Pic(J)=Num(J) by §1.5 and §4.2, so the numerical-kernel image N of §6.0b is zero. The generic Picard restriction and Shioda–Tate generation of NeronModelsAndSemistableAbelianVarietiesPartII §§4.7–4.8 identify the Mordell–Weil group with the finite quotient of Pic(J) by the full-rank section–fibre and component lattice; hence it has finite order m and det R(J)=m²|disc Pic(J)| by §6.0b. By §6.0 this is divisible by p, contradicting p∤det R. The Jacobian construction and vertical-lattice comparison retain the quasi-elliptic alternative at p=2, 3 (dolgachev-keum lines 465–505). G=1 has Y=X and zero root lattice.
 
-*Needs:* §1.4; §1.5; §2.3; §3.1; §4.2; §5.1; `gap:surface-quotient-resolutions`; McKaySkewGroup Layer 0 and §§7.1–7.3; NilpotentOrbits N8; `gap:tame-linear-groups`; NeronModelsAndSemistableAbelianVarietiesPartII §§2.1, 4.7–4.8 and 4.17; §6.0b; IntegralLattices Layer 5; `gap:tame-quotient-singularities`; §6.0; §6.0c.
+*Needs:* §1.4; §1.5; §2.3; §3.1; §4.2; §5.1; `gap:surface-quotient-resolutions`; McKaySkewGroup Layer 0 and §§7.1–7.3; NilpotentOrbits Layer 8; `gap:tame-linear-groups`; NeronModelsAndSemistableAbelianVarietiesPartII §§2.1, 4.7–4.8 and 4.17; §6.0b; IntegralLattices Layer 5; `gap:tame-quotient-singularities`; §6.0; §6.0c.
 
 **Checks.**
 
@@ -675,7 +675,7 @@ Prove the following interface laws:
 - The order-d fixed-point number is the displayed stabilizer sum.
 - The order-11, order-14 and order-15 candidate root lattices 2A₁₀, A₁₃⊕A₆⊕A₁ and A₁₄⊕A₄⊕A₂ have rank 20 and square determinants 121, 196 and 225, respectively, and cannot occur.
 
-*Needs:* K3Surfaces K1–K2; §3.1; §5.1; §6.1; McKaySkewGroup §§7.2–7.3; NilpotentOrbits N8; `gap:tame-quotient-singularities`; IntegralLattices Layer 1; `gap:tame-lefschetz`; MorseNovikov N6; §4.4.
+*Needs:* K3Surfaces K1–K2; §3.1; §5.1; §6.1; McKaySkewGroup §§7.2–7.3; NilpotentOrbits Layer 8; `gap:tame-quotient-singularities`; IntegralLattices Layer 1; `gap:tame-lefschetz`; MorseNovikov N6; §4.4.
 
 **Checks.**
 

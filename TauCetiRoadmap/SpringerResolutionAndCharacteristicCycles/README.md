@@ -534,7 +534,7 @@ One proof route is to consume FormalConnectionsOpers F4.3's restriction, generat
 - For GL₂ the quotient coordinates can be trace and determinant, and their zero fibre is the nilpotent cone. The centre gives a direct counterexample to using the Killing form as a nondegenerate reductive form.
 - Computed values for torus; sl₂; gl₂ invariant form: quotient t→t identity, zero fibre point; sl₂ quotient coordinate a²+bc; trace form on gl₂ nondegenerate while Killing form vanishes on scalar centre.
 
-*Needs:* ReductiveGroups Layers 8–9 and the Lie-isogeny-forms contract; NilpotentOrbits N1 and N5.0; FormalConnectionsOpers F4.3; ReductiveGroups Layer 2; ReductiveGroups Layer 7; §2.2; §3.2; SchemeAndStackFoundations §§0.4, 0.7–0.9, 0.17–0.21, 4.13.
+*Needs:* ReductiveGroups Layers 8–9 and the Lie-isogeny-forms contract; NilpotentOrbits Layer 1 and §5.0; FormalConnectionsOpers F4.3; ReductiveGroups Layer 2; ReductiveGroups Layer 7; §2.2; §3.2; SchemeAndStackFoundations §§0.4, 0.7–0.9, 0.17–0.21, 4.13.
 
 ### 6.2 The Springer resolution
 
@@ -558,7 +558,7 @@ The construction has the following API.
 - μ⁻¹(0)=F; for a nonzero regular nilpotent in SL₂ the fibre is a single reduced flag.
 - Computed values for torus; SL₂ zero; E₁₂: point→point; zero fibre P¹; regular nilpotent reduced fibre one flag, total space O(−2) dimension 2.
 
-*Needs:* NilpotentOrbits N1 and N7; FormalConnectionsOpers F4.3; §2.1; §6.1; ReductiveGroups Layer 7; §1.2.
+*Needs:* NilpotentOrbits Layer 1 and Layer 7; FormalConnectionsOpers F4.3; §2.1; §6.1; ReductiveGroups Layer 7; §1.2.
 
 ### 6.3 Cotangent and conormal identifications
 
@@ -573,7 +573,7 @@ One proof route is as follows. Compute T*_(gB)F=Ad(g)b⊥=Ad(g)u. The natural mo
 - For a positive-rank torus T*F is a point while g̃=t has positive dimension. For SL₂ the signed pair (−ψ,ψ) has moment sum zero; the unsigned pair need not.
 - Computed values for SL₂; two cotangent factors; torus: dim T*F=2; product 4 and moment −ψ+ψ=0 versus 2ψ; torus cotangent point versus g̃×g̃ dimension 2r.
 
-*Needs:* NilpotentOrbits N7; §6.2; §6.1; §1.3; ReductiveGroups Layer 2 and the Lie-isogeny-forms contract.
+*Needs:* NilpotentOrbits Layer 7; §6.2; §6.1; §1.3; ReductiveGroups Layer 2 and the Lie-isogeny-forms contract.
 
 ### 6.4 The reduced Steinberg variety
 
