@@ -87,9 +87,9 @@ on Layers 0–3 apart from §0.6, which §4.4 uses to name its `Ext¹` compariso
 uses examples from §§3.2 and 5.5). §0.6 depends only on §0.1.
 
 `Suggested.lean` prototypes extension closures, length hearts and simple-minded collections
-(Layers 0–1), states Dyer's exact structure (§0.6), the bijection of Layer 1 and the count of
-Layer 2, and prototypes middling good morphisms of triangles, filtered triangulated categories with
-(fcat7), filtered enhancements, the realization functor and the effaceability criterion (Layer 4).
+(Layers 0–1), states Dyer's exact structure (§0.6), the local theorem and the bijection of Layer 1
+and the count of Layer 2, and prototypes middling good morphisms of triangles, filtered
+triangulated categories with (fcat7), filtered enhancements, the realization functor and the effaceability criterion (Layer 4).
 The prototypes are suggested forms; the README is the specification. Names in
 code font that are neither in `Suggested.lean` nor in a supplier, such as `perverseMultiplicity` or
 `stableHull`, are proposed names for the objects a target constructs.
@@ -439,8 +439,9 @@ idempotent of an object of `E` splits in `E` and its image in `C` is unique up t
 *The local theorem* (Schnürer, Theorem 4.4). Let `S : ι → C` satisfy the first four conditions of
 §1.1 (nonzero members, no maps to negative shifts, Schur orthogonality in degree zero), with no
 generation hypothesis, and let `E = extensionClosure (shifts S Set.univ)`, a triangulated
-subcategory (§0.1) with Mathlib's pretriangulated structure on `E.FullSubcategory`. Prove (proposed
-name `exists_tStructure_on_extensionClosure`): `E` is the thick closure of `S` (Convention 2);
+subcategory (§0.1) with Mathlib's pretriangulated structure on `E.FullSubcategory`. Prove
+`exists_tStructure_on_extensionClosure` (`Suggested.lean`): `E` is the thick closure of `S`
+(Convention 2);
 `extensionClosure (shifts S (Set.Ici 0))` and `extensionClosure (shifts S (Set.Iic 0))` are the
 aisle and coaisle of a bounded t-structure `t_S` on `E`; and its heart
 `extensionClosure (shifts S {0})` is a length category whose simple objects are exactly the `Sᵢ` up
@@ -893,8 +894,8 @@ under `stableHull⁻¹`. Prove:
   the heart iff the effaceability condition holds; when `A` has enough projectives this agrees with
   DerivedInfinityCategories §5.6.1 restricted to bounded objects (HA, Proposition 1.3.3.7).
 
-*Needs:* §§4.5, 5.1, 5.3, 5.5; Part StableInfinityCategories §§3.3.1, 3.3.3, 3.5.1, 8.1.1;
-DerivedInfinityCategories §5.6.1.
+*Needs:* §§4.5, 5.1, 5.3; §5.5 (for the second item only); Part StableInfinityCategories
+§§3.3.1, 3.3.3, 3.5.1, 8.1.1; DerivedInfinityCategories §5.6.1.
 
 **Checks.**
 - For `C = Dᵇ(A)`, `real_C ≃ 𝟭`.
@@ -916,7 +917,8 @@ morphism of cofiber sequences in `Filᵇ(C)`; the cofibers of its three componen
 cofiber sequence, and the resulting `3 × 3` diagram of cofiber sequences has distinguished rows and
 columns in the homotopy category, with the anticommuting corner of §4.1.
 
-*Needs:* §§4.1, 4.4, 5.4; Part StableInfinityCategories §§1.7, 4.1.1–4.1.3, 2.1.
+*Needs:* §§4.1, 4.4; §5.4 (the definition of `real_C`); Part StableInfinityCategories §§1.7,
+4.1.1–4.1.3, 2.1.
 
 ## Layer 6: multi-variable and monoidal stable hulls
 

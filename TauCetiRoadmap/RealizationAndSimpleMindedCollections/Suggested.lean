@@ -29,9 +29,11 @@ Stated here:
 * Dyer's exact structure on an extension-closed subcategory without negative self-extensions
   (Layer 0);
 
-* simple-minded collections, and the theorem that a simple-minded collection is the set of simple
-  objects of the finite-length heart of a bounded t-structure, the only t-structure whose heart
-  contains it (Layer 1), with its converse;
+* simple-minded collections; the local theorem, that a family with the first four properties and
+  no generation hypothesis is the set of simple objects of a bounded length heart on the extension
+  closure of its shifts, which is its thick closure; and the theorem that a simple-minded
+  collection is the set of simple objects of the finite-length heart of a bounded t-structure, the
+  only t-structure whose heart contains it (Layer 1), with its converse;
 * the count of a simple-minded collection in the bounded derived category of finitely generated
   modules over a finite-dimensional algebra (Layer 2);
 * filtered triangulated categories in Beilinson's sense, the realization functor of a bounded
@@ -85,6 +87,30 @@ structure IsSimpleMinded {ι : Type w} (S : ι → C) : Prop where
   hom_eq_zero_of_ne : ∀ i j : ι, i ≠ j → ∀ f : S i ⟶ S j, f = 0
   isIso_of_ne_zero : ∀ (i : ι) (f : S i ⟶ S i), f ≠ 0 → IsIso f
   generates : ∀ X : C, IsZero X ∨ (ObjectProperty.ofObj S).triangEnvelope X
+
+/-- Layer 1, §1.4, the local theorem (Schnürer, *Simple-minded subcategories and t-structures*,
+Theorem 4.4): for a family with the first four properties of `IsSimpleMinded` and no generation
+hypothesis, the extension closure `E` of all its shifts is its thick closure and a triangulated
+subcategory, and carries a bounded t-structure with length heart whose aisle, coaisle and heart are
+the extension closures of the nonnegative, nonpositive and zeroth shifts, and whose simple objects
+are exactly the members of the family. -/
+theorem exists_tStructure_on_extensionClosure {ι : Type w} (S : ι → C)
+    (h0 : ∀ i, ¬ IsZero (S i))
+    (hneg : ∀ (i j : ι) (m : ℤ), m < 0 → ∀ f : S i ⟶ (S j)⟦m⟧, f = 0)
+    (hne : ∀ i j : ι, i ≠ j → ∀ f : S i ⟶ S j, f = 0)
+    (hiso : ∀ (i : ι) (f : S i ⟶ S i), f ≠ 0 → IsIso f) :
+    (∀ X : C, extensionClosure (shifts S Set.univ) X ↔
+      IsZero X ∨ (ObjectProperty.ofObj S).triangEnvelope X) ∧
+    ∃ (_ : (extensionClosure (shifts S Set.univ)).IsTriangulated)
+      (t : TStructure (extensionClosure (shifts S Set.univ)).FullSubcategory),
+      (∀ X, t.bounded X) ∧ HasLengthHeart t ∧
+      (∀ X, t.le 0 X ↔ extensionClosure (shifts S (Set.Ici 0)) X.obj) ∧
+      (∀ X, t.ge 0 X ↔ extensionClosure (shifts S (Set.Iic 0)) X.obj) ∧
+      (∀ X, t.heart X ↔ extensionClosure (shifts S {0}) X.obj) ∧
+      ∃ (hE : ∀ i, extensionClosure (shifts S Set.univ) (S i)) (hS0 : ∀ i, t.heart ⟨S i, hE i⟩),
+        (∀ i, Simple (⟨⟨S i, hE i⟩, hS0 i⟩ : t.heart.FullSubcategory)) ∧
+        ∀ X : t.heart.FullSubcategory, Simple X → ∃ i, Nonempty (X.obj.obj ≅ S i) := by
+  sorry
 
 /-- Layer 1, §1.4: a simple-minded collection is the set of simple objects of the length heart of
 a bounded t-structure, whose aisle, coaisle and heart are extension closures of shifts. -/
