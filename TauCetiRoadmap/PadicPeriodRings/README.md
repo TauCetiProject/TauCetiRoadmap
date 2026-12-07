@@ -501,6 +501,7 @@ Construct Witt Frobenius on `A_cris`, including the estimate `φ(ξ)∈(p,ξᵖ)
 **Maximal periods.** Construct the maximal period carriers on the same Fontaine data:
 `A_max` is the separated `p`-adic completion of `A_inf[ξ/p] ⊆ A_inf[1/p]`,
 `B_max⁺=A_max[1/p]` and `B_max=B_max⁺[1/t]`, with the same logarithmic period `t=log[ε]` as constructed in §4.3.
+Use Tau Ceti’s [`TauCeti.Perfectoid.AMaxPre`, `AMax` and `BMaxPlus`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/Perfectoid/AMax.lean) on `S=O_C^♭` with the cyclotomic element `ε`. These implement the subring, its separated completion and its localization, with Frobenius and the Fontaine map. Extend this API for the topology, actions and comparison theorems below; do not introduce replacement carriers. For another primitive generator of `ker θ`, prove the generator-independence comparison with these same carriers. ShortGRH/CrystallineRepresentationsAndKisinModules §1.3 consumes these rings and proves its additional presentations on them.
 Prove `p`-torsion-freeness of `A_max`, the injectivity of the maps from `A_inf`, and independence of the primitive
 kernel generator and Tate generator. Supply the extended Frobenius, commuting continuous Galois action and
 `θ:A_max→O_C`, with `θ(ξ/p)=0`, and their rationalized maps on the plus carrier. Give the `p`-adic topology on
