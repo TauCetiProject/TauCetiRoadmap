@@ -9129,12 +9129,15 @@ Prove:
    obtain a splitting of `S³` (9.1.1 item 4), carried side to side onto the `k`-fold
    stabilization of the genus-zero splitting by an isotopy of `S³` (Waldhausen's theorem, 9.1), and
    move the image of `B` back onto `B` by the disc theorem (Layer 3.3) inside its side of `S_k`.
-   The result is a diffeomorphism of `S³` isotopic to the identity, equal to the identity near `B`
-   and carrying `S` to `S_k`. Its restriction to the complementary disc `S³ ∖ int B` fixes a collar
-   of the boundary, so it is isotopic to the identity fixing a neighbourhood of `B` by Cerf's
-   theorem in its disc form (3.4: the diffeomorphisms of `D³` fixing a boundary collar form a
-   connected space; Cerf, *Sur les difféomorphismes de la sphère de dimension trois*, Théorème 1,
-   through the restriction fibration of Layer 3.3). For
+   The result is a diffeomorphism of `S³` equal to the identity near `B` and carrying `S` to
+   `S_k`; its restriction `φ` to `H` is the identity near `∂H`. Choose a closed ball `D ⊂ int H`
+   containing the support of `φ`, an open ball `U ⊂ int H` disjoint from `S_k`, and a diffeotopy
+   `h_t` of `H`, the identity near `∂H`, with `h₁(D) ⊂ U` (the disc theorem for arbitrary centres
+   in `int H`, with compactly supported isotopy extension, Layer 3.3). Then
+   `F_t = h_t ∘ φ⁻¹ ∘ h_t⁻¹ ∘ φ` is a diffeotopy of `H`, the identity near `∂H`, with `F₀` the
+   identity, and `F₁(S) = S_k`, since `h₁ ∘ φ⁻¹ ∘ h₁⁻¹` is the identity outside `U` and so on
+   `S_k`. This does not use Cerf's theorem (3.4), which would make `φ` itself isotopic to the
+   identity fixing `∂H`. For
    `g ≥ 1`, `H` is ∂-reducible; the ∂-reduction lemma (9.1.1 item 8) gives a meridian disc `E` of
    `H` meeting `S` in one circle; cutting along `E` gives Heegaard surfaces of one or two
    handlebodies of smaller genus, standard by induction, and `S` is their boundary sum along `E`,
@@ -9178,8 +9181,8 @@ Prove:
   `k = 2`, `h = 2`.
 
 *Needs:* Layer 9.1.1, Layer 9.1.2 (meridian discs), Layer 9.1 (Waldhausen's theorem), Layer 9.2
-(Haken's lemma), Layer 1.1, Layer 3.3 (the disc theorem and the restriction fibration), Layer 3.4
-(Cerf's theorem, disc form), Layer 2.1.
+(Haken's lemma), Layer 1.1, Layer 3.3 (the disc theorem for arbitrary centres and isotopy
+extension), Layer 2.1.
 
 ### 9.2 Heegaard genus, rank and Li's theorem
 
@@ -9378,10 +9381,13 @@ curve of each class of the boundaries of the discs of `Δ` under cobounding an a
    cuffs bound pairwise disjoint meridian discs (innermost circles of intersection, `V` being
    irreducible by Alexander's theorem through `V ⊂ S³`, Layer 8.1), which form a complete disc
    system cutting `V` into `2g − 2` balls, one for each pants, with dual graph the dual graph of
-   the decomposition (trivalent, first Betti number `g`). Every disc system of `V` extends to a
-   complete one whose boundaries form a meridional pants decomposition adapted to it: add a
-   minimal complete system of every piece, discard parallel discs, and cut each ball meeting
-   `k ≥ 4` discs by a further meridian disc separating them two from `k − 2`.
+   the decomposition (trivalent, first Betti number `g`). Call two disjoint meridian discs of `V`
+   parallel when their boundaries cobound an annulus in `∂V`. For every disc system `Δ` of `V`
+   there is a complete disc system, containing one disc of each parallel class of `Δ`, whose
+   boundaries form a meridional pants decomposition adapted to `Δ`: add a minimal complete system
+   of every piece, discard discs parallel to a kept one (keeping a disc of `Δ` in each class that
+   has one), and cut each ball meeting `k ≥ 4` discs by a further meridian disc separating them
+   two from `k − 2`.
 2. **Cuffs in vertex groups.** If `C` is a compression body with `g(∂₊C) ≥ 2` and `Δ` a disc
    system, a pants decomposition of `∂₊C` adapted to `Δ` exists (9.3 item 2). Every cuff of it
    is disjoint from `Δ` after isotopy and lies in the positive boundary of exactly one piece
