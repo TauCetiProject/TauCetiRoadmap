@@ -644,7 +644,8 @@ by the norm of the datum (6.4 (a), (b)). The Schwartz–Bruhat space is a dense 
 (10.4 (a)), absolute convergence of the integral asks that `e_λ(x)·M_N(ω_∞(x, 1)Φ)` be integrable for every `N`; the
 bound of 2.3 (a) for this moment is a multiple of `‖x‖^{a+N}`, while `e_λ(x)·‖x‖^C` is integrable for `C` up to a
 bound fixed by the gap of `λ` (HolomorphicDiscreteSeriesOfUnitaryGroups §5.4 (c)). Clauses 3 and 4 of 7.2 are,
-moreover, conditions on every `f ∈ 𝒮(V)` and every theta kernel on `𝒮(V)`, not only on the data of the finite part.
+moreover, conditions on every `f ∈ 𝒮(V)` and every theta kernel on `𝒮(V)` whose real points act on real insertions
+through `ω_∞`, not only on the data of the finite part.
 
 **In standard terms.** For a rational Lagrangian decomposition `𝒳 ⊕ 𝒴` of the symplectic `E⁺`-space `W_V` underlying
 `V` (10.1 (d)), the vacuum vector `φ_vac` of the Schrödinger model gives the map `ℐ_𝒳` of 10.2, under which
