@@ -9,9 +9,10 @@ of `n` into parts in `S` and `σ_S(k)` is the sum of the divisors of `k` that li
 is `n p(n) = ∑ σ(k) p(n − k)`, and it is equivalent to the formal identity
 `X E′ = −E ∑ σ(k) Xᵏ` for the Euler product `E = ∏ (1 − Xᵏ)`.
 
-The second is bijective. Every Young diagram is determined by its Frobenius coordinates, the
-arms and legs of its diagonal hooks, and every pair of finite sets of naturals of equal size
-occurs. A partition equal to its conjugate is determined by its arms alone, so the
+The second is bijective. The Frobenius coordinates of a Young diagram, the arms and legs of its
+diagonal hooks, determine it ([SymmetricFunctions] §2.3); read as two finite sets of naturals of
+equal size, every such pair occurs. A partition equal to its conjugate is determined by its arms
+alone, so the
 self-conjugate partitions of `n` are equinumerous with the partitions of `n` into distinct odd
 parts and have generating function `∏_{i ≥ 0} (1 + q^{2i+1})`. Removing the Durfee square of a
 self-conjugate partition leaves a partition into parts at most the side of the square, counted
@@ -34,7 +35,10 @@ for every `n`.
 The roadmap rests on Mathlib's partitions, their restricted and odd–distinct families,
 conjugation through Young diagrams, the weighted product formula and the pentagonal series, and
 on Mathlib's Dedekind eta function with its inversion law `η(−1/τ) = (√i)⁻¹ √τ η(τ)`. Tau Ceti
-identifies the diagram of the conjugate with the transposed diagram. From
+identifies the diagram of the conjugate with the transposed diagram and has the arm and leg
+lengths of a cell. From [SymmetricFunctions] §2.3 the roadmap takes the Frobenius coordinates
+with their strict decrease, their size formula, their injectivity and their behaviour under
+transposition. From
 [QSeriesPartitionsAndMockModularForms] the roadmap takes the partition series and its analytic
 realization, leaving there the Durfee identity for all partitions and Euler's identity, and from
 Mathlib's Euler function the identification of `∏ (1 − qᵏ)` with the pentagonal series on the
@@ -43,18 +47,24 @@ Laplace's method for integrals with a fixed phase to [AsymptoticExpansions]; nei
 the routes here.
 
 Layer 1 proves the divisor-sum recurrences and the logarithmic derivative of the Euler product.
-Layer 2 defines Durfee squares and Frobenius coordinates and proves the results on
-self-conjugate partitions. Layer 3 defines `P` on the unit disc and proves its bounds, the
-modular transformation, the modular estimate of `log P(e^{−t})` and the minor-arc bounds.
+Layer 2 defines the Durfee size and the set form of the Frobenius coordinates, proves that every
+pair of sets of equal size occurs, and proves the results on self-conjugate partitions. Layer 3
+defines `P` on the unit disc and proves its bounds, the modular transformation, the modular
+estimate of `log P(e^{−t})` and the minor-arc bounds.
 Layer 4, independent of the others, is the circle method: the Gaussian major arc and the
 coefficient theorem. Layer 5 applies Layer 4 to all partitions, to partitions into distinct
 parts and to self-conjugate partitions.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
-attaches to it, together with the definitions their statements need. It is not an exhaustive
-acceptance test: the other headlines of this README are targets of the same standing, stated in
-prose with their locators or proof routes.
+attaches to it, together with the definitions their statements need. Fourteen of them are the
+theorems this Summary names; the others are API of the owned definitions and lemmas of the
+routes (the counts of 1.1, the Durfee-size facts of 2.1, the API of 3.1, the bounds of 3.5, the
+major arc of 4.2, the generating functions and minor-arc bounds of 5.2 and 5.3), which later
+statements use. Three short lemmas are proved there and are not targets:
+`YoungDiagram.durfeeSize_transpose` (2.1) and the two bridges of 2.2. The file is not an
+exhaustive acceptance test: the other headlines of this README are targets of the same standing,
+stated in prose with their locators or proof routes.
 
 ## Conventions
 
@@ -71,7 +81,9 @@ prose with their locators or proof routes.
   counted from `0`, `rowLen`, `colLen`, `transpose`, and `YoungDiagram.ofPartition`. The
   conjugate `Nat.Partition.conjugate` is the partition of the transposed diagram. Stanley counts
   rows from `1`, so his Frobenius arm `λᵢ − i` is `rowLen (i − 1) − i` here: the arm of the
-  diagonal hook in row `i` (counted from `0`) is `rowLen i − i − 1`.
+  diagonal hook in row `i` (counted from `0`) is `rowLen i − i − 1`. Tau Ceti's
+  `YoungDiagram.armLength μ (i, j)` is `rowLen i − j − 1` and `YoungDiagram.legLength μ (i, j)`
+  is `colLen j − i − 1`, in truncated subtraction.
 - **Formal series.** `PowerSeries R`, with Mathlib's coefficientwise (pi) topology for infinite
   products (`PowerSeries.WithPiTopology`). The Euler product `∏_{k ≥ 1} (1 − Xᵏ)` is Mathlib's
   `PowerSeries.pentagonalSeries R` (Mathlib's `PowerSeries.WithPiTopology.hasProd_one_sub_X_pow`
@@ -194,12 +206,14 @@ Mathlib; QSeriesPartitionsAndMockModularForms 3.5 (in 1.3).
 
 **Definition** (`YoungDiagram.durfeeSize`). For a Young diagram `μ`, `durfeeSize μ` is the
 number of its diagonal cells `(i, i)`: the side of its Durfee square [Stanley EC1, p. 65, where it
-is the rank of `λ`, the number of rows `i` (counted from `1`) of length at least `i`].
+is the rank of `λ`, the number of rows `i` (counted from `1`) of length at least `i`]. It is the
+number `r` of SymmetricFunctions §2.3.
 
 - **Diagonal cells** (`YoungDiagram.mk_mem_iff_lt_durfeeSize`). `(i, i) ∈ μ ↔ i < durfeeSize μ`.
 - **Stanley's form** (`YoungDiagram.durfeeSize_eq_card_lt_rowLen`). `durfeeSize μ` is the number
   of rows `i < colLen 0` with `i < rowLen i`.
-- **Transpose** (`YoungDiagram.durfeeSize_transpose`). `durfeeSize μᵀ = durfeeSize μ`.
+- **Transpose** (`YoungDiagram.durfeeSize_transpose`). `durfeeSize μᵀ = durfeeSize μ`; proved in
+  `Suggested.lean`.
 - **Size** (`YoungDiagram.durfeeSize_sq_le_card`). `durfeeSize μ ^ 2 ≤ μ.card`.
 
 *Proof route.* The diagonal cells form a lower set of the diagonal, so they are
@@ -217,41 +231,54 @@ The square `{(i, j) | i, j < d}` lies below `(d − 1, d − 1)`, hence in `μ`.
 - Negative control: the number of rows `i` (counted from `1`) with `λᵢ > i` gives `2` for
   `75332`, not `3`; the off-by-one is fixed by counting rows from `0`.
 
-### 2.2 Frobenius coordinates
+### 2.2 Frobenius coordinates in set form
 
-**Definition** (`YoungDiagram.frobeniusArms`, `YoungDiagram.frobeniusLegs`). The arms of `μ`
-are the numbers `rowLen i − i − 1` for `i < durfeeSize μ`, the legs those of `μᵀ`: the cells of
-the `i`-th diagonal hook to the right of, respectively below, its diagonal cell [Stanley EC1,
-Exercise 1.70(a), p. 115, with solution and Figure 1.33, p. 161, the Frobenius notation].
+The Frobenius coordinates of a diagram `μ` are those of [SymmetricFunctions] §2.3: with
+`r = durfeeSize μ`, the sequences `aᵢ = armLength μ (i, i)` and `bᵢ = legLength μ (i, i)` for
+`i < r` [Stanley EC1, Exercise 1.70(a), p. 115, with solution and Figure 1.33, p. 161, the
+Frobenius notation]. That section owns four facts: both sequences strictly decrease,
+`|μ| = r + ∑ aᵢ + ∑ bᵢ`, the coordinates determine `μ`, and transposition exchanges them. They
+are consumed here and are not targets of this roadmap.
 
-- **Cardinalities** (`YoungDiagram.card_frobeniusArms`). Both sets have `durfeeSize μ` elements:
-  the arms are strictly decreasing in `i`.
-- **Size** (`YoungDiagram.card_eq_sum_frobenius`). `|μ| = ∑ aᵢ + ∑ bᵢ + r` with `r` the Durfee
-  size [Stanley EC1, Exercise 1.70(a), p. 115].
-- **Injectivity** (`YoungDiagram.frobenius_injective`). `μ` is determined by its arms and legs.
+**Definition** (`YoungDiagram.frobeniusArms`, `YoungDiagram.frobeniusLegs`). The set form of the
+coordinates: `frobeniusArms μ` is the finite set of the numbers `rowLen i − i − 1` for
+`i < durfeeSize μ`, and `frobeniusLegs μ` is `frobeniusArms μᵀ`.
+
+- **Bridge** (`YoungDiagram.frobeniusArms_eq_image_armLength`,
+  `YoungDiagram.frobeniusLegs_eq_image_legLength`). The two sets are the sets of values
+  `{aᵢ | i < r}` and `{bᵢ | i < r}` of the sequences of §2.3; proved in `Suggested.lean`.
+- **The set form loses nothing.** Because the sequences strictly decrease, each set has `r`
+  elements and the sequences are the decreasing enumerations of the sets. Hence, by §2.3, the
+  pair of sets determines `μ`, `|μ| = ∑ A + ∑ B + #A` for the pair `(A, B)` of `μ`, and
+  transposition swaps the pair. These are restatements of §2.3 through the bridge and have no
+  Lean name.
 - **Surjectivity** (`YoungDiagram.exists_frobenius_eq`). Every pair `(A, B)` of finite sets of
   naturals with `#A = #B` is the arms and legs of some `μ`.
-- **The equivalence.** Together the last two give an equivalence between Young diagrams and pairs
-  of finite sets of naturals of equal cardinality, under which transposition swaps the pair and
-  the size is the formula above; the partitions of `n` correspond to the pairs with
-  `∑ A + ∑ B + #A = n`. These are restatements and have no Lean name.
+- **The equivalence.** With the injectivity of §2.3, surjectivity gives an equivalence between
+  Young diagrams and pairs of finite sets of naturals of equal cardinality, under which
+  transposition swaps the pair; the partitions of `n` correspond to the pairs with
+  `∑ A + ∑ B + #A = n`. This is a restatement and has no Lean name.
 
-*Proof route.* The arms strictly decrease because rows weakly decrease and `i` increases. The
-cells of `μ` split into the diagonal hooks: the cell `(i, j)` lies in hook `min(i, j)`, and hook
-`i` has `aᵢ + bᵢ + 1` cells. For injectivity peel off the first hook, which is determined by the
-largest arm and leg, and induct on the Durfee size (removing the first row and column of `μ`
-lowers it by one and removes the largest arm and leg). For surjectivity build the diagram with
-cells `(i, j)` such that `i ≤ j < i + 1 + aᵢ` or `j ≤ i < j + 1 + bⱼ` for indices below `#A`,
-with `A` and `B` sorted decreasingly; it is a lower set because both sequences strictly
-decrease.
+*Proof route.* Bridge: `armLength μ (i, i)` is `rowLen i − i − 1` by Tau Ceti's
+`YoungDiagram.armLength_def`; for the legs, `legLength μ (i, i)` is `colLen i − i − 1`
+(`YoungDiagram.legLength_def`), the transpose has row lengths `colLen i`, and its Durfee size is
+that of `μ` (2.1). Surjectivity: build the diagram with cells `(i, j)` such that
+`i ≤ j < i + 1 + aᵢ` or `j ≤ i < j + 1 + bⱼ` for indices below `#A`, with `A` and `B` sorted
+decreasingly; it is a lower set because both sequences strictly decrease, its diagonal cells are
+the `(i, i)` with `i < #A`, and its row `i < #A` has length `i + 1 + aᵢ`, its column `j < #A`
+length `j + 1 + bⱼ`.
 
-*Needs:* 2.1; Mathlib `YoungDiagram.rowLen`, `YoungDiagram.colLen`, `Finset.sort`.
+*Needs:* 2.1; [SymmetricFunctions] §2.3; Tau Ceti `YoungDiagram.armLength`,
+`YoungDiagram.legLength`, `YoungDiagram.armLength_def`, `YoungDiagram.legLength_def`; Mathlib
+`YoungDiagram.rowLen`, `YoungDiagram.colLen`, `Finset.sort`.
 
 **Checks.**
 - `λ = 77421`: conjugate `5433222`, Durfee square `3`, arms `6, 5, 1`, legs `4, 2, 0`, and
   `12 + 6 + 3 = 21 = |λ|` [Stanley EC1, solution of Exercise 1.70, p. 161].
-- The hook `(m, 1^k)`, i.e. a row of length `m + 1` and `k` further rows of length `1`, has
+- The hook `(m + 1, 1^k)`, a row of length `m + 1` and `k` further rows of length `1`, has
   Frobenius coordinates `({m}, {k})`.
+- `(2, 2)` has arms `{1, 0}` and legs `{1, 0}`, the coordinates `(1, 0 | 1, 0)` of the Check of
+  SymmetricFunctions §2.3.
 - For every `n ≤ 20` the map is injective on partitions of `n` and its image is exactly the set
   of equal-size pairs with `∑ A + ∑ B + #A = n`.
 - Beta numbers: with Tau Ceti's `YoungDiagram.betaNumber` and `ℓ = colLen 0` rows, the arms are
@@ -259,6 +286,9 @@ decrease.
 - For `77421`, `ℓ = 5`, the beta numbers of the rows `i < 5` are `11, 10, 6, 3, 1`, and
   `11, 10, 6` give the arms `6, 5, 1`.
 - Negative control: dropping the `+ r` in the size formula gives `0` for the single cell `(0 | 0)`.
+- Negative control for the range `i < durfeeSize μ`: over all rows `i < colLen 0` the numbers
+  `rowLen i − i − 1` of `(2, 1)` are `1` and, by truncation, `0`, giving `{1, 0}`; its arms are
+  `{1}`.
 
 ### 2.3 Self-conjugate partitions
 
@@ -273,9 +303,11 @@ decrease.
   coefficientwise topology [Stanley EC1, (1.80), p. 63].
 
 *Proof route.* By Tau Ceti's `YoungDiagram.ofPartition_conjugate` the diagram of `μ.conjugate`
-is the transposed diagram, so `μ` is self-conjugate iff its diagram is symmetric, iff (by 2.2,
-transposition swapping arms and legs) its arms equal its legs. By 2.2 the self-conjugate
-partitions of `n` therefore correspond to the finite sets `T` with `∑_{t ∈ T} (2t + 1) = n`, and
+is the transposed diagram, so `μ` is self-conjugate iff its diagram is symmetric, iff its arms
+equal its legs (transposition swaps arms and legs, and they determine the diagram:
+SymmetricFunctions §2.3 in the set form of 2.2). By the surjectivity and the size formula of 2.2
+the self-conjugate partitions of `n` therefore correspond to the finite sets `T` with
+`∑_{t ∈ T} (2t + 1) = n`, and
 `T ↦ {2t + 1 | t ∈ T}` is a bijection onto the partitions of `n` into distinct odd parts: the
 diagonal hook with arm `t` has `2t + 1` cells. For the generating function, specialize
 Mathlib's `Nat.Partition.hasProd_genFun` at the weight `f(i, c) = [i odd ∧ c = 1]`, whose
@@ -283,9 +315,9 @@ Mathlib's `Nat.Partition.hasProd_genFun` at the weight `f(i, c) = [i odd ∧ c =
 `1 + X^{2i+1}` at odd indices and `1` at even ones; reindex by `i ↦ 2i + 1` and use the first
 headline.
 
-*Needs:* 2.2; Mathlib `Nat.Partition.conjugate`, `Nat.Partition.oddDistincts`,
-`Nat.Partition.hasProd_genFun`, `YoungDiagram.equivPartition`; Tau Ceti
-`YoungDiagram.ofPartition_conjugate`.
+*Needs:* 2.2; [SymmetricFunctions] §2.3; Mathlib `Nat.Partition.conjugate`,
+`Nat.Partition.oddDistincts`, `Nat.Partition.hasProd_genFun`, `YoungDiagram.equivPartition`;
+Tau Ceti `YoungDiagram.ofPartition_conjugate`.
 
 **Checks.**
 - `sc(0..20) = 1, 1, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 6, 7`, equal to the
@@ -294,7 +326,9 @@ headline.
 - `(6, 6, 5, 3, 3, 2)` of `25` is self-conjugate with diagonal hooks `11, 9, 5` [Charalambides,
   Remark 10.4, pp. 387–388].
 - `54431` is self-conjugate with hooks `9, 5, 3` [Stanley EC1, Figure 1.16, p. 63].
-- `(2, 1)` is self-conjugate and `(2)` is not, so `sc(2) = 0`.
+- The partitions of `2` are `(2)` and `(1, 1)`, conjugate to each other, so `sc(2) = 0`.
+- `(2, 1)` is self-conjugate, and `(3)` and `(1, 1, 1)` are conjugate to each other, so
+  `sc(3) = 1`.
 - Negative control: `∏ (1 + qᵏ)` over all `k` (distinct parts) has coefficient `2` at `q³`,
   while `sc(3) = 1`.
 
@@ -337,8 +371,9 @@ such `ν` and its mirror image glue to a symmetric diagram with Durfee square `k
 
 ### Dependencies
 
-Layer 2 uses Mathlib and Tau Ceti; QSeriesPartitionsAndMockModularForms 2.4 and 4.3 are named,
-not used by a route. It does not use Layer 1.
+Layer 2 uses Mathlib, Tau Ceti and SymmetricFunctions §2.3 (in 2.2 and 2.3);
+QSeriesPartitionsAndMockModularForms 2.4 and 4.3 are named, not used by a route. It does not use
+Layer 1.
 
 ## Layer 3: the partition generating function on the unit disc
 
@@ -351,7 +386,8 @@ QSeriesPartitionsAndMockModularForms 3.5 the series converges for `‖q‖ < 1` 
 
 - **Holomorphy** (`differentiableOn_partitionGenFun`). `P` is holomorphic on the open unit disc.
 - **The Euler function** (`partitionGenFun_mul_eulerFunction`). `P(q) · eulerFunction q = 1`
-  for `‖q‖ < 1`. Hence `P(q) ≠ 0` and `eulerFunction q ≠ 0` on the disc, and
+  for `‖q‖ < 1`: the adapter of the complex realization of QSeriesPartitionsAndMockModularForms
+  3.5 to Mathlib's `eulerFunction`. Hence `P(q) ≠ 0` and `eulerFunction q ≠ 0` on the disc, and
   `P(q) = ∏_{k ≥ 1} (1 − qᵏ)^{−1}`; these are corollaries without Lean names.
 - **The real axis** (`partitionGenFun_ofReal`). For `0 ≤ x < 1`, `P(x)` is real and `≥ 1`.
 - **Domination** (`norm_partitionGenFun_le`). `‖P(q)‖ ≤ P(‖q‖)` for every `q`; off the disc
@@ -361,20 +397,19 @@ QSeriesPartitionsAndMockModularForms 3.5 the series converges for `‖q‖ < 1` 
 
 *Proof route.* Holomorphy: a power series that converges on the open disc has radius at least
 `1` (Mathlib `FormalMultilinearSeries.ofScalars`, `HasFPowerSeriesOnBall.differentiableOn`).
-Euler function: over `ℤ`, `(∑ p(n) Xⁿ) · pentagonalSeries = 1` (QSeriesPartitionsAndMockModularForms
-3.5 with Mathlib's `PowerSeries.WithPiTopology.hasProd_one_sub_X_pow`); both series converge
-absolutely on the disc (`hasSum_eulerFunction_pentagonalSeries` for the second), so their Cauchy
-product (Mathlib `tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm`) has sum
-`P(q) · eulerFunction q` and coefficients those of `1`. The real axis
-and domination: the coefficients are nonnegative integers with `p(0) = 1`. Near zero: `P(x) − 1`
-has nonnegative coefficients, so `‖P(q) − 1‖ ≤ P(‖q‖) − 1`, and on `[0, 1)`,
+Euler function: by the complex realization of QSeriesPartitionsAndMockModularForms 3.5,
+`∑ p(n) qⁿ = 1/∏_{j ≥ 0} (1 − q^{j+1})` for `‖q‖ < 1`; Mathlib's `hasProd_eulerFunction`
+identifies the product with `eulerFunction q`, and the product is not `0` by Mathlib's
+`tprod_one_add_ne_zero_of_summable` (no factor vanishes and `∑ ‖q‖^{j+1}` converges). The real
+axis and domination: the coefficients are nonnegative integers with `p(0) = 1`. Near zero:
+`P(x) − 1` has nonnegative coefficients, so `‖P(q) − 1‖ ≤ P(‖q‖) − 1`, and on `[0, 1)`,
 `log P(x) = ∑_{k ≥ 1} xᵏ/(k(1 − xᵏ)) ≤ ∑_{k ≥ 1} xᵏ/(1 − x) = x/(1 − x)²` since
 `k(1 − xᵏ) ≥ 1 − x`; the series for `log P(x)` is the sum of `−log(1 − xᵏ)`, each expanded by
 Mathlib's `Complex.hasSum_taylorSeries_neg_log` and summed by Tonelli.
 
 *Needs:* QSeriesPartitionsAndMockModularForms 3.5; Mathlib `Complex.hasSum_taylorSeries_neg_log`,
 `FormalMultilinearSeries.ofScalars`, `HasFPowerSeriesOnBall.differentiableOn`, `eulerFunction`,
-`hasSum_eulerFunction_pentagonalSeries`, `tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm`.
+`hasProd_eulerFunction`, `tprod_one_add_ne_zero_of_summable`.
 
 **Checks.**
 - `P(0) = 1`.
@@ -709,9 +744,11 @@ Owned here:
 - multiplicities of a part, the divisor-sum recurrence for restricted partitions with its cases
   (all parts, distinct parts, bounded parts) and its formal form, and the logarithmic derivative
   of the Euler product (Layer 1);
-- `YoungDiagram.durfeeSize`, `YoungDiagram.frobeniusArms`, `YoungDiagram.frobeniusLegs` and the
-  Frobenius correspondence; `Nat.Partition.selfConjugates`, the count by distinct odd parts, the
-  generating function and the Durfee decomposition of self-conjugate partitions (Layer 2);
+- `YoungDiagram.durfeeSize` with its API; the set form `YoungDiagram.frobeniusArms`,
+  `YoungDiagram.frobeniusLegs` of the Frobenius coordinates, with the bridge to the coordinates
+  of SymmetricFunctions §2.3 and the surjectivity onto pairs of sets of equal size;
+  `Nat.Partition.selfConjugates`, the count by distinct odd parts, the generating function and
+  the Durfee decomposition of self-conjugate partitions (Layer 2);
 - `partitionGenFun` with its analytic API, the elementary bounds, the relation to eta, the
   modular transformation, the modular estimate and the minor-arc bounds (Layer 3);
 - `saddleCone`, the coefficient integral, the Gaussian major arc and the coefficient theorem
@@ -720,6 +757,9 @@ Owned here:
   self-conjugate partitions, with their generating functions and minor-arc bounds (Layer 5).
 
 Consumed, not restated:
+- SymmetricFunctions §2.3: the Frobenius coordinates `(aᵢ | bᵢ)` of a diagram, their strict
+  decrease, the size formula `|λ| = r + ∑ aᵢ + ∑ bᵢ`, their injectivity and the exchange under
+  transposition. Giambelli's formula and the hook Schur functions of that section are not used.
 - QSeriesPartitionsAndMockModularForms 3.5: the partition series `Π`, `Π · P̂₊(1; X) = 1` over
   every commutative ring, and `∑ p(n) qⁿ = 1/P(q; q)` for `|q| < 1`.
 - ModularForms 0.2 owns the transformation of eta under every `γ ∈ SL(2, ℤ)`, its multiplier and
@@ -742,9 +782,9 @@ Named, not used by a route:
 Not owned here and owned elsewhere: the pentagonal recurrence
 `p(n) = ∑_{j≠0} (−1)^{j+1} p(n − j(3j−1)/2)`, a coefficientwise reading of Mathlib's pentagonal
 series with QSeriesPartitionsAndMockModularForms 3.5; Hayman admissibility and the saddle-point
-method in the `q`-plane for functions of fast growth, owned by the roadmap on singularity analysis
-and saddle points (Layer 6 there), which does not treat `P`; Glaisher's and Euler's theorems
-(Mathlib). The rank and crank statistics and congruences of `p(n)` are
+method in the `q`-plane for functions of fast growth, owned by
+AnalyticCombinatoricsSingularityAnalysis Layer 6, which does not treat `P`; Glaisher's and
+Euler's theorems (Mathlib). The rank and crank statistics and congruences of `p(n)` are
 QSeriesPartitionsAndMockModularForms Layer 4. The analytic logarithmic derivative of eta,
 `η′/η = (πi/12) E₂`, is Mathlib's `ModularForm.logDeriv_eta_eq_E2`, with Mathlib's quasimodular
 `EisensteinSeries.E2`; that of the theta functions belongs to [SpecialFunctionsTheta] 5.1;
@@ -752,7 +792,8 @@ QSeriesPartitionsAndMockModularForms Layer 4. The analytic logarithmic derivativ
 Durfee squares is [ArithmeticStatisticsPartIV] 3.3, a different identity from 2.4. Tau Ceti's
 beta numbers (`TauCeti/Combinatorics/Young/BetaNumbers.lean`), the shifted row lengths
 `rowLen i + (r − 1 − i)` that determine a diagram with at most `r` rows, are the nearby encoding
-at the pin; the Frobenius coordinates of 2.2 are owned here and related to them by a Check of 2.2.
+at the pin; the Frobenius coordinates, owned by SymmetricFunctions §2.3 and taken in set form in
+2.2, are related to them by a Check of 2.2.
 
 Boundary in one sentence: the divisor-sum recurrences of partition counts, the Durfee and
 Frobenius combinatorics of Young diagrams with self-conjugate partitions, and the asymptotics of
@@ -783,8 +824,10 @@ roadmaps named above states them.
   `PowerSeries.map`, `PowerSeries.expand` with `PowerSeries.coeff_expand` (substitution
   `X ↦ Xᵖ`). Used in 1.2–1.3 and 5.2–5.3.
 - The Euler function: `eulerFunction` (`∑' n, coeff n (pentagonalSeries) * xⁿ` in a complete
-  normed commutative ring), `hasSum_eulerFunction_pentagonalSeries` and `hasProd_eulerFunction`
-  (`∏ (1 − x^{n+1})`), both for `‖x‖ < 1`. Used in 3.1, 3.3 and 5.2–5.3.
+  normed commutative ring), `hasSum_eulerFunction_pentagonalSeries` (used in 5.2–5.3) and
+  `hasProd_eulerFunction` (`∏ (1 − x^{n+1})`; used in 3.1 and 3.3), both for `‖x‖ < 1`;
+  `tprod_one_add_ne_zero_of_summable` (`∏' (1 + f i) ≠ 0` if no factor vanishes and `∑ ‖f i‖`
+  converges; used in 3.1).
 - `ArithmeticFunction.sigma_one_apply`: `σ 1 n = ∑ d ∈ n.divisors, d`. Used in 1.2–1.3.
 - Eta: `ModularForm.eta` (`η(z) = e^{2πiz/24} ∏ (1 − e^{2πi(n+1)z})`) and
   `ModularForm.eta_comp_eq_csqrt_I_inv` (`η(−1/z) = (√i)⁻¹ √z η(z)` on the upper half-plane,
@@ -805,6 +848,9 @@ roadmaps named above states them.
 - `Nat.Partition.conjugate_parts` (same file) and `YoungDiagram.colLen_ofPartition`
   (`TauCeti/Combinatorics/Young/Partitions.lean`): the parts of the conjugate are the row lengths
   of the transpose, and column `j` has one cell per part larger than `j`. Used in 2.4.
+- `YoungDiagram.armLength`, `YoungDiagram.legLength` with `YoungDiagram.armLength_def`,
+  `YoungDiagram.legLength_def` (`TauCeti/Combinatorics/Young/HookLength/Basic.lean`):
+  `armLength μ c = rowLen c.1 − c.2 − 1` and `legLength μ c = colLen c.2 − c.1 − 1`. Used in 2.2.
 - `YoungDiagram.betaNumber` (`TauCeti/Combinatorics/Young/BetaNumbers.lean`):
   `betaNumber μ r i = rowLen i + (r − 1 − i)`. Used in a Check of 2.2; no route uses it.
 
@@ -817,6 +863,14 @@ roadmaps named above states them.
 - 2.4: Euler's identity. Named in the remark of 2.4 and in Scope; not used by a route.
 - 4.3: the Durfee-square series of the rank generating function. Named in 2.4 and in Scope; not
   used by a route.
+
+### From [SymmetricFunctions]
+
+- §2.3: the Frobenius coordinates of a diagram `λ`, with `r` the number of cells `(i, i)` of
+  `λ`, are the pairs `(aᵢ | bᵢ)` for `i < r` with `aᵢ = YoungDiagram.armLength λ (i, i)` and
+  `bᵢ = YoungDiagram.legLength λ (i, i)`; both sequences strictly decrease,
+  `|λ| = r + ∑ aᵢ + ∑ bᵢ`, the coordinates determine `λ`, and transposition exchanges them. No
+  hypothesis beyond `λ` being a Young diagram. Used in 2.2 and 2.3.
 
 ## Beyond this roadmap
 
@@ -856,8 +910,8 @@ as noted.
   QSeriesPartitionsAndMockModularForms 4.3.
 - COMB/Asymptotics/HardyRamanujan.lean: COMB.isEquivalent_card_partition, the statement of 5.1.
   Its route, in the modules under COMB/Asymptotics/HardyRamanujan/, is the one of 3.3–5.1
-  specialized to `P` and written for the reciprocal product
-  COMB.eulerProd z = ∏' n, (1 − e^{−z(n+1)}): EulerProduct.lean (COMB.eulerProd_modular,
+  specialized to `P` and written for the reciprocal product COMB.eulerProd,
+  `z ↦ ∏' n, (1 − e^{−z(n+1)})`: EulerProduct.lean (COMB.eulerProd_modular,
   COMB.inv_eulerProd_modular, COMB.hasSum_card_partition_mul_cexp,
   COMB.norm_inv_eulerProd_sub_one_le), Coefficient.lean (the coefficient integral
   COMB.card_partition_eq_integral), MinorArc.lean (COMB.norm_inv_eulerProd_le,
@@ -886,8 +940,9 @@ as noted.
   square and Figure 1.18, p. 65; Exercise 1.70(a), p. 115; Exercise 1.76, (1.129), p. 116;
   solutions of Exercises 1.70 (Figure 1.33) and 1.76, pp. 161 and 163.
 
-[QSeriesPartitionsAndMockModularForms]: https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/QSeriesPartitionsAndMockModularForms
-[SpecialFunctionsTheta]: https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/SpecialFunctionsTheta
-[ArithmeticStatisticsPartIV]: https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ArithmeticStatisticsPartIV
-[ModularForms]: https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms
-[AsymptoticExpansions]: https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/AsymptoticExpansions
+[QSeriesPartitionsAndMockModularForms]: ../QSeriesPartitionsAndMockModularForms/README.md
+[SpecialFunctionsTheta]: ../SpecialFunctionsTheta/README.md
+[ArithmeticStatisticsPartIV]: ../ArithmeticStatisticsPartIV/README.md
+[ModularForms]: ../ModularForms/README.md
+[AsymptoticExpansions]: ../AsymptoticExpansions/README.md
+[SymmetricFunctions]: ../SymmetricFunctions/README.md

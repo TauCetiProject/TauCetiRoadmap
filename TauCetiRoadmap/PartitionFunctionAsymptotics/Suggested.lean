@@ -1,39 +1,40 @@
-module
-
-public import Mathlib.Analysis.Analytic.OfScalars
-public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
-public import Mathlib.Analysis.Calculus.FDeriv.Analytic
-public import Mathlib.Analysis.Normed.Ring.InfiniteSum
-public import Mathlib.Analysis.RCLike.Sqrt
-public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-public import Mathlib.Combinatorics.Enumerative.Partition.Basic
-public import Mathlib.Combinatorics.Enumerative.Partition.GenFun
-public import Mathlib.Combinatorics.Enumerative.Partition.Glaisher
-public import Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram
-public import Mathlib.Combinatorics.Enumerative.Pentagonal.EulerFunction
-public import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import Mathlib.NumberTheory.ArithmeticFunction.Misc
-public import Mathlib.NumberTheory.ModularForms.Discriminant
-public import Mathlib.NumberTheory.ZetaValues
-public import Mathlib.RingTheory.PowerSeries.Derivative
-public import Mathlib.RingTheory.PowerSeries.Expand
-public import Mathlib.RingTheory.PowerSeries.PiTopology
-public import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
-public import TauCeti.Combinatorics.Young.BetaNumbers
+import Mathlib
+import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
+import TauCeti.Combinatorics.Young.BetaNumbers
+import TauCeti.Combinatorics.Young.HookLength.Basic
 
 /-!
 # Partition function asymptotics: suggested statements
 
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
-checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the headlines
-of the README that carry a Lean name, each with every conclusion the README attaches to it,
-together with the definitions their statements need. The README's other targets (forms of a
-headline, coefficient restatements, special cases and corollaries) are stated there in prose
-with their locators or proof routes, and are not stated here.
+checklist. It states, against the pinned Mathlib and Tau Ceti, the results of the README that
+carry a Lean name, each with every conclusion the README attaches to it, together with the
+definitions their statements need. The README's other targets (forms of a headline, coefficient
+restatements, special cases and corollaries) are stated there in prose with their locators or
+proof routes, and are not stated here.
+
+The headline theorems, each with `sorry`, are those the README's Summary names:
+`Nat.Partition.mul_card_restricted_eq_sum` (1.2),
+`PowerSeries.X_mul_derivative_pentagonalSeries` (1.3), `YoungDiagram.exists_frobenius_eq` (2.2),
+`Nat.Partition.card_selfConjugates_eq_card_oddDistincts` and
+`Nat.Partition.hasProd_selfConjugates` (2.3), `Nat.Partition.card_selfConjugates_durfeeSize`
+(2.4), `partitionGenFun_mul_eulerFunction` (3.1), `card_partition_le_exp` (3.2),
+`partitionGenFun_modular` (3.3), `log_partitionGenFun_exp_neg_bounds` (3.4),
+`isEquivalent_coeff_of_saddleCone` (4.3), `isEquivalent_card_partition` (5.1),
+`isEquivalent_card_distincts` (5.2) and `isEquivalent_card_selfConjugates` (5.3).
+
+The other statements with `sorry` are API of the owned definitions and lemmas of the routes,
+which later statements use: the counts of 1.1, the Durfee-size facts of 2.1, the API of 3.1, the
+real-axis bound of 3.2, the relation to eta of 3.3, the bounds of 3.5, the major arc of 4.2, and
+the generating functions and minor-arc bounds of 5.2 and 5.3. They are targets as well.
+
+Three lemmas are proved and are not targets: `YoungDiagram.durfeeSize_transpose` (2.1) and the
+bridges `YoungDiagram.frobeniusArms_eq_image_armLength` and
+`YoungDiagram.frobeniusLegs_eq_image_legLength` (2.2) from the set form of the Frobenius
+coordinates to the coordinates of SymmetricFunctions §2.3, which are stated with Tau Ceti's
+`YoungDiagram.armLength` and `YoungDiagram.legLength`. The strict decrease of the coordinates,
+their size formula, their injectivity and their exchange under transposition are owned by
+SymmetricFunctions §2.3 and are not stated here.
 
 Conventions (README, Conventions): `p(n)` is `Fintype.card (Nat.Partition n)`; partitions with
 parts restricted by a predicate are Mathlib's `Nat.Partition.restricted`; `σ(k)` is
@@ -43,7 +44,8 @@ the right half-plane are written `z = t + iθ`, with `q = e^(-z)` on the punctur
 Square roots are Mathlib's principal `Complex.sqrt`, and `z ^ (β : ℂ)` is the principal power.
 
 No definition of another roadmap is needed: the partition series of
-QSeriesPartitionsAndMockModularForms 3.5 is written in Mathlib's vocabulary.
+QSeriesPartitionsAndMockModularForms 3.5 is written in Mathlib's vocabulary, and the Frobenius
+coordinates of SymmetricFunctions §2.3 in Tau Ceti's.
 
 The definitions below (`YoungDiagram.durfeeSize`, `YoungDiagram.frobeniusArms`,
 `YoungDiagram.frobeniusLegs`, `Nat.Partition.selfConjugates`, `partitionGenFun`, `saddleCone`)
@@ -51,11 +53,10 @@ are owned by this roadmap and stated with their intended bodies; in Tau Ceti the
 namespace `TauCeti`. The extensions of Mathlib's namespaces are written
 `TauCetiRoadmap.PartitionFunctionAsymptotics.Nat.Partition` and
 `TauCetiRoadmap.PartitionFunctionAsymptotics.YoungDiagram`; inside them Mathlib's declarations
-are reached with `_root_`. Theorems are stated with `sorry`; the section numbers in docstrings
-are those of the README.
+are reached with `_root_`. The section numbers in docstrings are those of the README. A `#check`
+after a section records a declaration of Mathlib or Tau Ceti that the README names for that
+section and that no statement here mentions.
 -/
-
-@[expose] public section
 
 noncomputable section
 
@@ -87,6 +88,9 @@ theorem sum_count_parts_restricted {n d : ℕ} (p : ℕ → Prop) [DecidablePred
       ∑ j ∈ Icc 1 (n / d), #(_root_.Nat.Partition.restricted (n - j * d) p) := by
   sorry
 
+-- Route tool of 1.1.
+#check @Multiset.le_count_iff_replicate_le
+
 /-! ### 1.2 The divisor-sum recurrence -/
 
 /-- **Divisor-sum recurrence for restricted partitions** (DLMF 26.10.11): with `σ_S(k)` the sum
@@ -96,6 +100,13 @@ theorem mul_card_restricted_eq_sum (n : ℕ) (p : ℕ → Prop) [DecidablePred p
       ∑ k ∈ Icc 1 n, (∑ d ∈ k.divisors.filter p, d) *
         #(_root_.Nat.Partition.restricted (n - k) p) := by
   sorry
+
+-- Route tools of 1.2 and of its cases.
+#check @Nat.Partition.parts_sum
+#check @ArithmeticFunction.sigma_one_apply
+#check @Nat.Partition.card_odds_eq_card_distincts
+#check @PowerSeries.coeff_mul
+#check @PowerSeries.coeff_derivative
 
 end Nat.Partition
 
@@ -110,6 +121,12 @@ theorem PowerSeries.X_mul_derivative_pentagonalSeries (R : Type*) [CommRing R] :
       -(_root_.PowerSeries.pentagonalSeries R *
         _root_.PowerSeries.mk fun k => (ArithmeticFunction.sigma 1 k : R)) := by
   sorry
+
+-- Route tools of 1.3, and Mathlib's analytic logarithmic derivative of eta (README, Scope).
+#check @PowerSeries.WithPiTopology.hasProd_one_sub_X_pow
+#check @PowerSeries.map
+#check @ModularForm.logDeriv_eta_eq_E2
+#check @EisensteinSeries.E2
 
 /-! ## Layer 2: Durfee squares, Frobenius coordinates and self-conjugate partitions -/
 
@@ -132,46 +149,62 @@ theorem durfeeSize_eq_card_lt_rowLen (μ : _root_.YoungDiagram) :
     durfeeSize μ = #{i ∈ range (μ.colLen 0) | i < μ.rowLen i} := by
   sorry
 
-/-- Transposition preserves the Durfee square. (README 2.1) -/
+/-- Transposition preserves the Durfee square. Proved; not a target. (README 2.1) -/
 theorem durfeeSize_transpose (μ : _root_.YoungDiagram) :
     durfeeSize μ.transpose = durfeeSize μ := by
-  sorry
+  unfold durfeeSize
+  congr 1
+  ext ⟨i, j⟩
+  simp only [mem_filter, _root_.YoungDiagram.mem_cells, _root_.YoungDiagram.mem_transpose]
+  constructor
+  · rintro ⟨h, rfl⟩
+    exact ⟨h, rfl⟩
+  · rintro ⟨h, rfl⟩
+    exact ⟨h, rfl⟩
 
 /-- The Durfee square fits in the diagram. (README 2.1) -/
 theorem durfeeSize_sq_le_card (μ : _root_.YoungDiagram) : durfeeSize μ ^ 2 ≤ μ.card := by
   sorry
 
-/-! ### 2.2 Frobenius coordinates -/
+-- Route tools of 2.1.
+#check @YoungDiagram.mem_iff_lt_rowLen
+#check @YoungDiagram.card_transpose
 
-/-- The arms of the diagonal hooks of `μ`: the numbers `rowLen i - i - 1` for
-`i < durfeeSize μ`. -/
+/-! ### 2.2 Frobenius coordinates in set form -/
+
+/-- The arms of the diagonal hooks of `μ`, as a finite set: the numbers `rowLen i - i - 1` for
+`i < durfeeSize μ`. They are the values of the sequence `aᵢ` of SymmetricFunctions §2.3
+(`frobeniusArms_eq_image_armLength`). -/
 def frobeniusArms (μ : _root_.YoungDiagram) : Finset ℕ :=
   (range (durfeeSize μ)).image fun i => μ.rowLen i - i - 1
 
-/-- The legs of the diagonal hooks of `μ`: the arms of its transpose. -/
+/-- The legs of the diagonal hooks of `μ`, as a finite set: the arms of its transpose. They are
+the values of the sequence `bᵢ` of SymmetricFunctions §2.3
+(`frobeniusLegs_eq_image_legLength`). -/
 def frobeniusLegs (μ : _root_.YoungDiagram) : Finset ℕ :=
   frobeniusArms μ.transpose
 
-/-- Each diagonal hook contributes one arm and one leg. (README 2.2) -/
-theorem card_frobeniusArms (μ : _root_.YoungDiagram) :
-    #(frobeniusArms μ) = durfeeSize μ ∧ #(frobeniusLegs μ) = durfeeSize μ := by
-  sorry
+/-- The arms in set form are the arm lengths `aᵢ = armLength μ (i, i)`, `i < r`, of the Frobenius
+coordinates of SymmetricFunctions §2.3. Proved; not a target. (README 2.2) -/
+theorem frobeniusArms_eq_image_armLength (μ : _root_.YoungDiagram) :
+    frobeniusArms μ = (range (durfeeSize μ)).image fun i => μ.armLength (i, i) := by
+  simp [frobeniusArms, _root_.YoungDiagram.armLength_def]
 
-/-- The size of a diagram in Frobenius coordinates: `|μ| = ∑ aᵢ + ∑ bᵢ + r`. (README 2.2) -/
-theorem card_eq_sum_frobenius (μ : _root_.YoungDiagram) :
-    μ.card = ∑ a ∈ frobeniusArms μ, a + ∑ b ∈ frobeniusLegs μ, b + durfeeSize μ := by
-  sorry
-
-/-- A diagram is determined by its Frobenius coordinates. (README 2.2) -/
-theorem frobenius_injective :
-    Function.Injective fun μ : _root_.YoungDiagram => (frobeniusArms μ, frobeniusLegs μ) := by
-  sorry
+/-- The legs in set form are the leg lengths `bᵢ = legLength μ (i, i)`, `i < r`, of the Frobenius
+coordinates of SymmetricFunctions §2.3. Proved; not a target. (README 2.2) -/
+theorem frobeniusLegs_eq_image_legLength (μ : _root_.YoungDiagram) :
+    frobeniusLegs μ = (range (durfeeSize μ)).image fun i => μ.legLength (i, i) := by
+  simp [frobeniusLegs, frobeniusArms, durfeeSize_transpose, _root_.YoungDiagram.legLength_def]
 
 /-- Every pair of finite sets of naturals of equal cardinality is the Frobenius coordinates of a
 diagram. (README 2.2) -/
 theorem exists_frobenius_eq {A B : Finset ℕ} (h : #A = #B) :
     ∃ μ : _root_.YoungDiagram, frobeniusArms μ = A ∧ frobeniusLegs μ = B := by
   sorry
+
+-- Route tool of 2.2, and the beta numbers of a Check of 2.2.
+#check @Finset.sort
+#check @YoungDiagram.betaNumber
 
 end YoungDiagram
 
@@ -196,6 +229,11 @@ theorem hasProd_selfConjugates (R : Type*) [CommSemiring R] [TopologicalSpace R]
       (PowerSeries.mk fun n => (#(selfConjugates n) : R)) := by
   sorry
 
+-- Route tools of 2.3.
+#check @Nat.Partition.hasProd_genFun
+#check @YoungDiagram.equivPartition
+#check @YoungDiagram.ofPartition_conjugate
+
 /-! ### 2.4 Durfee squares of self-conjugate partitions -/
 
 /-- Self-conjugate partitions of `n` with Durfee square of side `k` correspond to partitions of
@@ -208,6 +246,11 @@ theorem card_selfConjugates_durfeeSize (n k : ℕ) :
         #(_root_.Nat.Partition.restricted ((n - k ^ 2) / 2) (· ≤ k))
       else 0 := by
   sorry
+
+-- Route tools of 2.4 and of its remark.
+#check @Nat.Partition.conjugate_parts
+#check @YoungDiagram.colLen_ofPartition
+#check @Nat.Partition.hasProd_powerSeriesMk_card_restricted
 
 end Nat.Partition
 
@@ -246,6 +289,13 @@ theorem norm_partitionGenFun_sub_one_le {q : ℂ} (hq : ‖q‖ < 1) :
     ‖partitionGenFun q - 1‖ ≤ Real.exp (‖q‖ / (1 - ‖q‖) ^ 2) - 1 := by
   sorry
 
+-- Route tools of 3.1.
+#check @FormalMultilinearSeries.ofScalars
+#check @HasFPowerSeriesOnBall.differentiableOn
+#check @hasProd_eulerFunction
+#check @tprod_one_add_ne_zero_of_summable
+#check @Complex.hasSum_taylorSeries_neg_log
+
 /-! ### 3.2 Elementary bounds -/
 
 /-- **The elementary bound on the real axis**: `P(e^{-t}) ≤ exp (π² / (6t))` for `t > 0`.
@@ -258,6 +308,10 @@ theorem norm_partitionGenFun_exp_neg_le {t : ℝ} (ht : 0 < t) :
 theorem card_partition_le_exp (n : ℕ) :
     (Fintype.card (_root_.Nat.Partition n) : ℝ) ≤ Real.exp (π * √(2 * n / 3)) := by
   sorry
+
+-- Route tools of 3.2.
+#check @hasSum_zeta_two
+#check @Real.add_one_le_exp
 
 /-! ### 3.3 The Dedekind eta function and the modular transformation -/
 
@@ -274,6 +328,9 @@ theorem partitionGenFun_modular {z : ℂ} (hz : 0 < z.re) :
       Complex.sqrt (z / (2 * π)) * cexp (π ^ 2 / (6 * z) - z / 24) *
         partitionGenFun (cexp (-(4 * π ^ 2 / z))) := by
   sorry
+
+-- Route tool of 3.3.
+#check @ModularForm.eta_comp_eq_csqrt_I_inv
 
 /-! ### 3.4 The modular estimate of `log P(e^{-t})` -/
 
@@ -305,6 +362,9 @@ theorem norm_partitionGenFun_exp_neg_le_of_le_abs {t θ : ℝ} (ht0 : 0 < t) (ht
       ‖partitionGenFun (Real.exp (-t))‖ * Real.exp (1 - 1 / (11 * t)) := by
   sorry
 
+-- Route tool of 3.5.
+#check @Real.cos_le_one_sub_mul_cos_sq
+
 /-! ## Layer 4: the circle method for generating functions of modular type -/
 
 /-- The closed cone `{z | Re z > 0, |Im z| ≤ Re z}` of the right half-plane, along which the
@@ -327,6 +387,13 @@ theorem isEquivalent_integral_majorArc {A β : ℝ} (hA : 0 < A) {h : ℂ → �
       fun n : ℕ => ((√π * A ^ (β / 2 + 1 / 4) * Real.exp (2 * √(A * n)) /
         (n : ℝ) ^ (β / 2 + 3 / 4) : ℝ) : ℂ) := by
   sorry
+
+-- Route tools of 4.1 (a prose target) and 4.2.
+#check @intervalIntegral.hasSum_integral_of_dominated_convergence
+#check @integral_exp_mul_complex
+#check @MeasureTheory.tendsto_integral_filter_of_dominated_convergence
+#check @integral_gaussian
+#check @Complex.norm_cpow_le
 
 /-! ### 4.3 The coefficient theorem -/
 
@@ -355,6 +422,10 @@ theorem isEquivalent_card_partition :
     (fun n : ℕ => (Fintype.card (_root_.Nat.Partition n) : ℝ)) ~[atTop]
       fun n : ℕ => Real.exp (π * √(2 * n / 3)) / (4 * n * √3) := by
   sorry
+
+-- The asymptotic equivalence and the real powers of the README's Conventions.
+#check @Asymptotics.IsEquivalent
+#check @Real.rpow
 
 /-! ### 5.2 Partitions into distinct parts -/
 
@@ -388,6 +459,14 @@ theorem isEquivalent_card_distincts :
     (fun n : ℕ => (#(_root_.Nat.Partition.distincts n) : ℝ)) ~[atTop]
       fun n : ℕ => Real.exp (π * √(n / 3)) / (4 * 3 ^ (1 / 4 : ℝ) * (n : ℝ) ^ (3 / 4 : ℝ)) := by
   sorry
+
+-- Route tools of 5.2 and 5.3.
+#check @Nat.Partition.hasProd_powerSeriesMk_card_countRestricted
+#check @Nat.Partition.countRestricted_two
+#check @PowerSeries.expand
+#check @PowerSeries.coeff_expand
+#check @hasSum_eulerFunction_pentagonalSeries
+#check @tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm
 
 /-! ### 5.3 Self-conjugate partitions -/
 
@@ -424,69 +503,5 @@ theorem isEquivalent_card_selfConjugates :
     (fun n : ℕ => (#(Nat.Partition.selfConjugates n) : ℝ)) ~[atTop]
       fun n : ℕ => Real.exp (π * √(n / 6)) / (2 * 24 ^ (1 / 4 : ℝ) * (n : ℝ) ^ (3 / 4 : ℝ)) := by
   sorry
-
-/-! ## Supplier declarations used in the routes -/
-
-#check @Nat.Partition
-#check @Nat.Partition.genFun
-#check @Nat.Partition.restricted
-#check @Nat.Partition.oddDistincts
-#check @Nat.Partition.distincts
-#check @Nat.Partition.parts_sum
-#check @Nat.Partition.conjugate
-#check @Nat.Partition.hasProd_genFun
-#check @Nat.Partition.hasProd_powerSeriesMk_card_restricted
-#check @Nat.Partition.hasProd_powerSeriesMk_card_countRestricted
-#check @Nat.Partition.countRestricted_two
-#check @Nat.Partition.card_odds_eq_card_distincts
-#check @Nat.Partition.conjugate_parts
-#check @Multiset.count
-#check @Multiset.le_count_iff_replicate_le
-#check @Nat.divisors
-#check @Finset.sort
-#check @YoungDiagram.ofPartition
-#check @YoungDiagram.equivPartition
-#check @YoungDiagram.transpose
-#check @YoungDiagram.rowLen
-#check @YoungDiagram.colLen
-#check @YoungDiagram.mem_iff_lt_rowLen
-#check @YoungDiagram.mem_transpose
-#check @YoungDiagram.card_transpose
-#check @YoungDiagram.ofPartition_conjugate
-#check @YoungDiagram.colLen_ofPartition
-#check @YoungDiagram.betaNumber
-#check @PowerSeries.pentagonalSeries
-#check @PowerSeries.expand
-#check @PowerSeries.coeff_expand
-#check @eulerFunction
-#check @hasSum_eulerFunction_pentagonalSeries
-#check @hasProd_eulerFunction
-#check @tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm
-#check @Asymptotics.IsEquivalent
-#check @PowerSeries.WithPiTopology.hasProd_one_sub_X_pow
-#check @PowerSeries.derivative
-#check @PowerSeries.coeff_derivative
-#check @PowerSeries.coeff_mul
-#check @PowerSeries.map
-#check @ArithmeticFunction.sigma
-#check @ArithmeticFunction.sigma_one_apply
-#check @Fintype.card
-#check @ModularForm.eta
-#check @ModularForm.eta_comp_eq_csqrt_I_inv
-#check @ModularForm.logDeriv_eta_eq_E2
-#check @EisensteinSeries.E2
-#check @Complex.sqrt
-#check @Complex.norm_cpow_le
-#check @Complex.hasSum_taylorSeries_neg_log
-#check @Real.rpow
-#check @Real.add_one_le_exp
-#check @Real.cos_le_one_sub_mul_cos_sq
-#check @hasSum_zeta_two
-#check @FormalMultilinearSeries.ofScalars
-#check @HasFPowerSeriesOnBall.differentiableOn
-#check @integral_gaussian
-#check @integral_exp_mul_complex
-#check @MeasureTheory.tendsto_integral_filter_of_dominated_convergence
-#check @intervalIntegral.hasSum_integral_of_dominated_convergence
 
 end TauCetiRoadmap.PartitionFunctionAsymptotics
