@@ -2732,7 +2732,7 @@ construction is sheafy; without such sheafiness the fibre product is only formed
 spaces (*etale-site-generalized*), and fibre products of adic spaces are not claimed in general
 ([KL I] §8.2, Rem. 8.2.5, p. 160). *Needs:* *finite-etale-morphism*; *etale-morphism*;
 *finite-etale-affinoid-algebra*; *finite-etale-local-to-global*; *strongly-sheafy-huber-pair*;
-AdicSpacesPartII §§R0.7 and R0.16 (*fibre-products-existence* and *fibre-product-points*;
+AdicSpacesPartII §§R0.7 and R0.17 (*fibre-products-existence* and *fibre-product-points*;
 *smooth-etale-base-change*); *finite-etale-pullback-comparison*; *rational-pullback-comparison*;
 *tate-completed-tensor-points*;
 Mathlib `Algebra.Etale.baseChange`.
@@ -5351,7 +5351,7 @@ equivalence of topoi (check *fibreTopos_field*). *Needs:* *pro-etale-site-correc
 *geometric-point-etale-split*, *etale-site-and-geometric-points*, *transfinite-tower-splitting*,
 *profinite-g-sets-site*, *profinite-etale-galois-sets*, *finite-etale-galois-category*,
 *proetale-coherence*, *pro-etale-finite-limits*;
-AdicSpacesPartII §§R0.6, R0.7 and R0.18 (locally noetherian adic spaces; fibre products; the
+AdicSpacesPartII §§R0.6 and R0.7 (locally noetherian adic spaces; fibre products and the
 canonical morphism from the completed residue field, *fibre-over-point*); Mathlib `CategoryTheory.Functor.IsContinuous`,
 `CategoryTheory.flat_of_preservesFiniteLimits`, `CategoryTheory.Functor.IsDenseSubsite`,
 `CategoryTheory.Functor.sheafPullback`. README only (no Lean declaration).
@@ -7167,8 +7167,8 @@ relative pure dimension `d` (*dimension-of-adic-spaces*) iff for every rank-one 
 fibre `X_s := X ×_S Spa(K(s), K(s)°)` over the completed residue field — which exists by
 AdicSpacesPartII layer R0 (fibre product along a map of finite type) — is empty or of pure
 dimension `d` ([H96] §1.8, Cor. 1.8.7, p. 94; [Zav] §3, Lem. 3.2, p. 5). *Needs:* *dimension-of-adic-spaces*;
-AdicSpacesPartII §§R0.6, R0.7 and R0.18 (locally noetherian spaces; fibre products along
-morphisms of finite type; residue fields of points, *fibre-over-point*); Tau Ceti
+AdicSpacesPartII §§R0.6 and R0.7 (locally noetherian spaces; fibre products along
+morphisms of finite type and residue fields of points, *fibre-over-point*); Tau Ceti
 `ValuationSpectrum.IsAnalyticPoint.exists_coarsenByUnits_mem_spaAnalytic`.
 
 The proposed global signature uses
