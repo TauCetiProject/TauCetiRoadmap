@@ -551,6 +551,7 @@ Ravenel's route also the p-typical paragraph above (Cartier's theorem, V
 with Araki's generators, the p-series formula, and the isomorphism bullet
 and its identity, both for a unit t₀), which are route inputs, not
 inputs of the statement.
+
 This supplies ModularCurves' height-classification application.
 EllipticCurves Layer 1 owns the elliptic logarithm/exponential instances;
 it consumes the pinned generic API.
