@@ -2279,7 +2279,7 @@ pp. 5–7, for weight two over totally real coefficient fields; [PS] Theorem 5.1
 Proposition 6.3, pp. 28–29). The identity isomorphism acts trivially on each signed algebraic eigenline.
 *Needs:* §0.5 (Modular symbols commute with flat base change); §1.1 (Period lines); §1.2 (Algebraicity of
 critical values); §2.4 (Stevens' control theorem); §3.3 (Comparing critical and arithmetic L-functions
-through families); ModularForms Layer 8G.
+through families); ModularForms §8.2.
 
 **Checks.**
 

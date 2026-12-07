@@ -1719,7 +1719,7 @@ coefficient field `ℚ(√2)`, `a₃(f)² = 2` and `a₇(f)² = 8`, so `a_{(3)}(
 
 *Needs:* §7.3 uniqueness up to χ_K; §4.7 coefficient fields;
 GL2AutomorphicRepresentationsAndTransfer §§R17.4.2 coefficient conjugation and
-R17.4.6 cuspidal fibres; ModularForms Layer 8G conjugate newforms;
+R17.4.6 cuspidal fibres; ModularForms §8.2 conjugate newforms;
 Mathlib finite Galois fixed-field correspondence.
 
 ### 7.6 CM forms

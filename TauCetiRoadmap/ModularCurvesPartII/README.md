@@ -3850,7 +3850,7 @@ Use Mathlib's `RingHom.ker` for the geometric eigenvalue character. Membership m
 - An injective field embedding on the target preserves the kernel.
 - Weak multiplicity one gives `a_n(f) ∈ K_f` for all n.
 
-*Needs:* [§13.3](#133-the-geometric-integral-hecke-algebra); [ModularForms Layer 4](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-4-eigenforms-newforms-primitive-forms-the-conductor); [ModularForms Layer 8](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-8-modular-symbols-the-integral-hecke-algebra-and-coefficient-fields); [ModularForms Layer 8G](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-8g-galois-stability-the-character-field-and-rationality); Mathlib `RingHom.ker`; Mathlib `RingHom.quotientKerEquivRange`.
+*Needs:* [§13.3](#133-the-geometric-integral-hecke-algebra); [ModularForms Layer 4](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-4-eigenforms-newforms-primitive-forms-the-conductor); [ModularForms Layer 8](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-8-modular-symbols-the-integral-hecke-algebra-and-coefficient-fields); [ModularForms §8.2](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-8g-galois-stability-the-character-field-and-rationality); Mathlib `RingHom.ker`; Mathlib `RingHom.quotientKerEquivRange`.
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Appendix by B. Conrad, p. 73 (printed page; PDF page 77); [Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Appendix by B. Conrad, p. 73 (printed page; PDF page 77).)
 
@@ -3905,7 +3905,7 @@ Establish this as follows. `Cot₀(A_f) ↪ Cot₀(J₁(N))` is the subspace kil
 - Fix the Hecke-action convention before identifying differentials; the two choices differ by `w_ζ`.
 - For a separately constructed Picard quotient retain the `w_ζ` transport; never change the action on the already defined Albanese quotient.
 
-*Needs:* [§13.2](#132-upper-and-lower-jacobian-hecke-operators); [§13.4](#134-polarization-and-hecke-adjoints); [§14.5](#145-the-weight-two-shimura-isomorphism-is-hecke-equivariant); [§14.7](#147-hecke-operators-are-self-adjoint-for-the-w_ζ-twisted-pairing); [§16.2](#162-the-modular-abelian-variety-a_f); [§16.3](#163-tate-module-and-shimuras-dimension-theorem); [ModularForms Layer 8G](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-8g-galois-stability-the-character-field-and-rationality).
+*Needs:* [§13.2](#132-upper-and-lower-jacobian-hecke-operators); [§13.4](#134-polarization-and-hecke-adjoints); [§14.5](#145-the-weight-two-shimura-isomorphism-is-hecke-equivariant); [§14.7](#147-hecke-operators-are-self-adjoint-for-the-w_ζ-twisted-pairing); [§16.2](#162-the-modular-abelian-variety-a_f); [§16.3](#163-tate-module-and-shimuras-dimension-theorem); [ModularForms §8.2](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-8g-galois-stability-the-character-field-and-rationality).
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Appendix by B. Conrad, p. 68 (printed page; PDF page 72).)
 
@@ -3950,7 +3950,7 @@ Establish this as follows. Import the fixed-character oldspace basis `{V_d f:d|M
 - `M=N` gives one copy; `M=Np` with `p∤N` gives two; `M=Np²` gives three, not four.
 - No mod-`ℓ` saturation follows from this rational isogeny statement.
 
-*Needs:* [§9.1](#91-compactified-hecke-degeneracy-maps); [§10.2](#102-classical-and-geometric-hecke-actions); [§14.5](#145-the-weight-two-shimura-isomorphism-is-hecke-equivariant); [§16.3](#163-tate-module-and-shimuras-dimension-theorem); [ModularForms Layer 4](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-4-eigenforms-newforms-primitive-forms-the-conductor); [ModularForms Layer 5](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-5-strong-multiplicity-one-and-the-eigenform-characterization); [ModularForms Layer 8G](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-8g-galois-stability-the-character-field-and-rationality); `AbelianSchemesAndArithmeticModuli §A6`.
+*Needs:* [§9.1](#91-compactified-hecke-degeneracy-maps); [§10.2](#102-classical-and-geometric-hecke-actions); [§14.5](#145-the-weight-two-shimura-isomorphism-is-hecke-equivariant); [§16.3](#163-tate-module-and-shimuras-dimension-theorem); [ModularForms Layer 4](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-4-eigenforms-newforms-primitive-forms-the-conductor); [ModularForms Layer 5](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-5-strong-multiplicity-one-and-the-eigenform-characterization); [ModularForms §8.2](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularForms#layer-8g-galois-stability-the-character-field-and-rationality); `AbelianSchemesAndArithmeticModuli §A6`.
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), §3.6, p. 40; Corollary 5.9, pp. 69–70; Theorem 5.14, p. 73.)
 
