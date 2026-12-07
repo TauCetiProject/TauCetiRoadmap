@@ -46,7 +46,8 @@ State the first result, as in [Serre, §3.2].
 *Needs:* 1.2.
 """
 BETA = "# Roadmap: beta\n\n### 1.1 Base\n\n*Needs:* none.\n"
-RECORD = "goals/fingerprint-changes.toml"
+RECORDS = "goals/fingerprint-changes"
+CHOOSE = '"editorial or strengthened"'
 ENTRY = re.compile(r"^\[\[(section|roadmap)\]\]\n(?:\w+ = .*\n?)+", re.M)
 
 
@@ -71,8 +72,14 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         d.mkdir(parents=True, exist_ok=True)
         (d / "README.md").write_text(text, encoding="utf-8")
 
-    def record(self, text: str) -> None:
-        (self.root / RECORD).write_text(text, encoding="utf-8")
+    def record(self, text: str, name: str = "change.toml") -> None:
+        d = self.root / RECORDS
+        d.mkdir(parents=True, exist_ok=True)
+        (d / name).write_text(text, encoding="utf-8")
+
+    @staticmethod
+    def chosen(entry: str, kind: str) -> str:
+        return entry.replace(CHOOSE, f'"{kind}"')
 
     def commit(self) -> None:
         git = ["git", "-C", str(self.root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
@@ -102,35 +109,44 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         self.assertRegex(output, r"UNCLASSIFIED: TauCetiRoadmap/Alpha/README\.md:9: Alpha\.1\.1: "
                                  r"fp [0-9a-f]{12} → [0-9a-f]{12} \(own text\)\n")
         self.assertNotIn("Alpha.1.2", output)
+        self.assertRegex(output, r"write a new file, such as goals/fingerprint-changes/Alpha-[0-9a-f]{8}\.toml,")
         [entry] = self.suggested(output, "section")
-        self.assertIn('kind = "strengthened"', entry)
+        self.assertIn(f"kind = {CHOOSE}", entry)
+        # an entry pasted as printed classifies nothing: its author has not chosen
+        self.record(entry + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("ERROR: goals/fingerprint-changes/change.toml: [[section]] #1: choose its kind: "
+                      "\"editorial\" or \"strengthened\"", output)
+        self.assertNotIn("1 editorial", output)
         for kind in ("editorial", "strengthened"):
-            self.record(entry.replace('"strengthened"', f'"{kind}"') + "\n")
+            self.record(self.chosen(entry, kind) + "\n")
             code, output = self.run_check()
             self.assertEqual(code, 0, output)
             self.assertIn(f"1 section of 1 roadmap change fingerprint against HEAD: "
                           f"{int(kind == 'editorial')} editorial, {int(kind == 'strengthened')} strengthened, "
                           "0 unclassified; 0 problems", output)
-        # committed, the entry classifies nothing later: a further edit of the same section starts elsewhere
+        # landed, the file classifies nothing later: a further edit of the same section starts elsewhere
         self.commit()
         self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.4], over any field"))
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
         self.assertIn("UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:9: Alpha.1.1", output)
         [later] = self.suggested(output, "section")
-        self.assertNotEqual(later, entry)
         self.assertIn(re.search(r"to_fp = \"\w+\"", entry).group(0).replace("to_fp", "from_fp"), later)
+        self.record(self.chosen(later, "strengthened") + "\n", "later.toml")
+        self.assertEqual(self.run_check()[0], 0)
 
     def test_stale_target(self) -> None:
         self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.4]"))
         [entry] = self.suggested(self.run_check()[1], "section")
         self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.5]"))
-        self.record(entry + "\n")
+        self.record(self.chosen(entry, "editorial") + "\n")
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
         self.assertIn("UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:9: Alpha.1.1", output)
-        self.assertIn("ERROR: goals/fingerprint-changes.toml: an entry this change adds classifies nothing in it: "
-                      "[[section]] Alpha.1.1", output)
+        self.assertIn("ERROR: goals/fingerprint-changes/change.toml: an entry this change adds classifies nothing "
+                      "in it: [[section]] Alpha.1.1", output)
 
     def test_bulk_entry(self) -> None:
         # a conventions edit changes every section of the roadmap, and one entry records it
@@ -143,7 +159,11 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         [bulk] = self.suggested(output, "roadmap")
         self.assertIn('roadmap = "Alpha"', bulk)
         self.assertIn("sections = 4", bulk)
-        self.record(bulk.replace('"strengthened"', '"editorial"') + "\n")
+        self.record(bulk + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("[[roadmap]] #1: choose its kind", output)
+        self.record(self.chosen(bulk, "editorial") + "\n")
         code, output = self.run_check()
         self.assertEqual(code, 0, output)
         self.assertIn("4 sections of 1 roadmap change fingerprint against HEAD: 4 editorial", output)
@@ -155,17 +175,18 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         self.assertIn("4 unclassified", output)
         self.assertIn("an entry this change adds classifies nothing in it: [[roadmap]] Alpha", output)
         # a [[section]] entry takes one section out of the set, and the bulk entry covers the rest
-        [section] = [e for e in self.suggested(self.run_check()[1], "section") if "Alpha.1.3" in e]
+        [section] = [e for e in self.suggested(output, "section") if "Alpha.1.3" in e]
+        section = self.chosen(section, "strengthened")
         self.record(section + "\n")
         code, output = self.run_check()
         [rest] = self.suggested(output, "roadmap")
         self.assertIn("sections = 3", rest)
-        self.record(section + "\n\n" + rest.replace('"strengthened"', '"editorial"') + "\n")
+        self.record(section + "\n\n" + self.chosen(rest, "editorial") + "\n")
         code, output = self.run_check()
         self.assertEqual(code, 0, output)
         self.assertIn("3 editorial, 1 strengthened, 0 unclassified", output)
         # a wrong count beside the right digest
-        self.record(section + "\n\n" + rest.replace("sections = 3", "sections = 4") + "\n")
+        self.record(section + "\n\n" + self.chosen(rest, "editorial").replace("sections = 3", "sections = 4") + "\n")
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
         self.assertIn("says sections = 4; its digest is of 3", output)
@@ -188,32 +209,47 @@ class CheckFingerprintChangesTest(unittest.TestCase):
     def test_record_problems(self) -> None:
         self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.4]"))
         [entry] = self.suggested(self.run_check()[1], "section")
-        self.record(entry.replace('"strengthened"', '"cosmetic"') + "\n")
+        self.record(self.chosen(entry, "cosmetic") + "\n")
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
         self.assertIn("kind 'cosmetic' is neither \"editorial\" nor \"strengthened\"", output)
-        self.record(entry + "\n" + entry.replace('"strengthened"', '"editorial"') + "\n")
+        # classified both ways, in one file or in two
+        self.record(self.chosen(entry, "strengthened") + "\n")
+        self.record(self.chosen(entry, "editorial") + "\n", "other.toml")
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
-        self.assertIn("Alpha.1.1", output)
-        self.assertIn("is classified both editorial and strengthened", output)
-        self.record(entry + "\nreviewer = \"someone\"\n")
+        self.assertIn("`Alpha.1.1`", output)
+        self.assertIn("is classified both editorial and strengthened, in goals/fingerprint-changes/change.toml, "
+                      "goals/fingerprint-changes/other.toml", output)
+        (self.root / RECORDS / "other.toml").unlink()
+        self.record(self.chosen(entry, "editorial") + "\nreviewer = \"someone\"\n")
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
         self.assertIn("wants fp_rule, from_fp, key, kind, to_fp and optionally note", output)
-        self.record(entry + '\nnote = "moved citation"\n')
+        self.record(self.chosen(entry, "editorial") + '\nnote = "moved citation"\n')
         self.assertEqual(self.run_check()[0], 0)
-
-    def test_append_only(self) -> None:
-        self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.4]"))
-        [entry] = self.suggested(self.run_check()[1], "section")
-        self.record(entry + "\n")
-        self.commit()
-        self.record(entry.replace('"strengthened"', '"editorial"') + "\n")
+        # only NAME.toml directly in the directory is a record; its README is not read
+        self.record("", "notes.txt")
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
-        self.assertIn("the change removes or edits an entry HEAD has; the file is append-only: [[section]] Alpha.1.1",
-                      output)
+        self.assertIn("goals/fingerprint-changes/notes.txt: not a record file", output)
+        (self.root / RECORDS / "notes.txt").unlink()
+        self.record("Anything.\n", "README.md")
+        self.assertEqual(self.run_check()[0], 0)
+
+    def test_landed_files_are_kept(self) -> None:
+        self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.4]"))
+        [entry] = self.suggested(self.run_check()[1], "section")
+        self.record(self.chosen(entry, "strengthened") + "\n")
+        self.commit()
+        self.record(self.chosen(entry, "editorial") + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("ERROR: goals/fingerprint-changes/change.toml: the change edits a record file HEAD has", output)
+        (self.root / RECORDS / "change.toml").unlink()
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("the change removes a record file HEAD has", output)
 
     def test_new_removed_and_archived(self) -> None:
         # a new section and a new roadmap need no entry; a removed section is check_sections.py's business

@@ -218,8 +218,9 @@ need, usually a few seconds.
 ## `check_fingerprint_changes.py`
 
 Checks that a change classifies every section whose fingerprint it alters,
-in `goals/fingerprint-changes.toml`, as `editorial` (completion carries
-forward) or `strengthened` (the section is open for its new text);
+in a file of `goals/fingerprint-changes/`, one per change, as `editorial`
+(completion carries forward) or `strengthened` (the section is open for
+its new text);
 [`goals/README.md`](../../goals/README.md) gives the format and the rule.
 
     python3 .github/scripts/check_fingerprint_changes.py --base REV
@@ -227,7 +228,8 @@ forward) or `strengthened` (the section is open for its new text);
 reads the roadmaps at the commit `REV` and compares each active roadmap whose
 `README.md`, `Suggested.lean` or `metadata.toml` differs, unit by unit as
 `gen_goals.py --changed` does. A unit whose id is at both commits and whose
-fingerprint differs is classified by a `[[section]]` entry with its
+fingerprint differs is classified by an entry of any of those files: a
+`[[section]]` entry with its
 `key`, `from_fp` and `to_fp`, or by a `[[roadmap]]` entry whose `digest`
 (`bulk_digest`) is of exactly the roadmap's sections that no `[[section]]`
 entry classifies. A new unit needs no entry, and a removed one is
@@ -235,10 +237,12 @@ entry classifies. A new unit needs no entry, and a removed one is
 `UNCLASSIFIED: path:line: key: fp FROM → TO (parts changed)`, ten per
 roadmap and a count of the rest, then the entries that would classify them
 (a `[[section]]` entry per section for a roadmap with ten or fewer, a
-`[[roadmap]]` entry for each roadmap). It fails as well on a malformed entry,
-an entry `REV` has that the change edits or removes (the file is
-append-only), an entry the change adds that classifies nothing in it, and
-a section classified both ways.
+`[[roadmap]]` entry for each roadmap) and a file name for them. Their kind
+is `"editorial or strengthened"`, which the check refuses, so an entry
+pasted unedited classifies nothing. It fails as well on a malformed entry,
+a file `REV` has that the change edits or removes, an entry of a file the
+change adds that classifies nothing in it, a section classified both ways,
+and a file in the directory other than `NAME.toml` and its `README.md`.
 
 The `sections` job of [`goals.yml`](../workflows/goals.yml) runs it with
 `--base HEAD^1` on GitHub's merge of each pull request that touches a

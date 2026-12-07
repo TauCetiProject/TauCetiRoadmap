@@ -105,7 +105,7 @@ ROOT_KEYS = {"roadmap", "sections"}
 EXCLUDE_KEYS = {"roadmap", "layer"}
 OWN_CLAUSES = ("archived", "fp")    # written by this generator besides `serves`, `held` and `needs`
 EXCEPTIONS = "cycle-exceptions.toml"
-FINGERPRINT_CHANGES = "fingerprint-changes.toml"    # read by check_fingerprint_changes.py
+FINGERPRINT_CHANGES = "fingerprint-changes"    # a directory, read by check_fingerprint_changes.py
 DIAGNOSTICS = "DIAGNOSTICS.md"
 EXCEPTION_KEYS = {"unit", "needs"}
 CLAUSE_BREAK = re.compile(r"[();]")
@@ -725,7 +725,7 @@ def graph_json(tree: GoalTree, graph: Closure) -> dict:
 
 
 def goal_paths(root: pathlib.Path) -> list[pathlib.Path]:
-    return sorted(p for p in (root / GOAL_DIR).glob("*.toml") if p.name not in (EXCEPTIONS, FINGERPRINT_CHANGES))
+    return sorted(p for p in (root / GOAL_DIR).glob("*.toml") if p.name != EXCEPTIONS)
 
 
 def exception_problems(goals: list[GoalFile], exceptions: frozenset,

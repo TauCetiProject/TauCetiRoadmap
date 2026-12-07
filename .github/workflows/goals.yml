@@ -17,13 +17,13 @@ name: Goals
 # reference or a hold into a README it touches, or leaves a new README with a section that states no
 # need or a long layer without sections (`check_sections.py --base BASE`), and writes what it finds to
 # the job summary. It also fails when the change alters the fingerprint of a section of an active roadmap
-# that goals/fingerprint-changes.toml does not classify as editorial or strengthened, or edits an entry
-# of that file (`check_fingerprint_changes.py --base BASE`).
+# that no file of goals/fingerprint-changes/ classifies as editorial or strengthened, or edits or removes
+# a file of that directory (`check_fingerprint_changes.py --base BASE`).
 #
-# `check` runs when the pull request touches anything besides roadmaps and goals/fingerprint-changes.toml:
+# `check` runs when the pull request touches anything besides roadmaps and goals/fingerprint-changes/:
 # the generator's tests pass, and the committed items files and goals/DIAGNOSTICS.md equal what the
-# generator makes of the roadmaps of the pull request's own head commit. The stated graph of every roadmap is uploaded as an artifact,
-# `goals-graph`.
+# generator makes of the roadmaps of the pull request's own head commit. The stated graph of every
+# roadmap is uploaded as an artifact, `goals-graph`.
 
 on:
   pull_request:
@@ -65,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           changed=$(git diff --name-only HEAD^1 HEAD)
-          if grep -qvE '^(TauCetiRoadmap/|Completed/|goals/fingerprint-changes\.toml$)' <<< "$changed"; then
+          if grep -qvE '^(TauCetiRoadmap/|Completed/|goals/fingerprint-changes/)' <<< "$changed"; then
             echo "generated=true" >> "$GITHUB_OUTPUT"
           fi
 

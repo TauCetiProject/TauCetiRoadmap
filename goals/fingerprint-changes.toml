@@ -1,6 +1,0 @@
-# What each change to a section's fingerprint was: "editorial" (what must be proved is unchanged, so
-# completion carries forward) or "strengthened" (the section requires more, or lost a result it rested
-# on, so it is open for its new text). A pull request that changes a fingerprint adds the entries that
-# `python3 .github/scripts/check_fingerprint_changes.py --base main` prints, choosing each kind, and
-# its reviewer checks the choice. Append-only: entries are history and are never edited or removed.
-# The format is in goals/README.md, under "Changes to what a section requires".
