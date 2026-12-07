@@ -4454,7 +4454,7 @@ For a finite coefficient field `E/ℚ_p`, let `E₀` be its maximal unramified s
 - Pullback of `S` preserves the marked divisor and the exact sequence; a Frobenius translation carries the mark along and does not silently identify two labelled legs.
 - A trivialized Tate local system identifies the degree-zero kernel with the trivial bundle. A slope-zero assertion without that local-system comparison does not provide the framing.
 
-*Needs:* `TauCetiRoadmap.PadicHodgeTheory` §7.5 (relative periods and unramified chartwise curves); `TauCetiRoadmap.AdicSpaces` Layer 6 (the Fargues–Fontaine curve); `TauCetiRoadmap.PerfectoidSpaces` Layers 1–2 (perfectoid fields and tilting), 5 (finite-stage descent) and 7 (tilde-limits); `TauCetiRoadmap.DiamondsAndVStacks` §6.9 (Seminormal rigid full faithfulness); `TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.2 (Dieudonné theory).
+*Needs:* `TauCetiRoadmap.PadicHodgeTheory` §7.5 (relative periods and unramified chartwise curves); `TauCetiRoadmap.AdicSpaces` Layer 6 (the Fargues–Fontaine curve); `TauCetiRoadmap.PerfectoidSpaces` Layers P1–P2 (perfectoid fields and tilting), P5 (finite-stage descent) and P7 (tilde-limits); `TauCetiRoadmap.DiamondsAndVStacks` §6.9 (Seminormal rigid full faithfulness); `TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.2 (Dieudonné theory).
 
 ### 12.2 Tower datum and action conventions
 
@@ -4628,7 +4628,7 @@ Use the universal-cover embedding into a perfectoid ambient space. Impose the ra
 - For `E=ℚ_p`, the height-one determinant tower is the cyclotomic tower.
 - For general `E`, it is the height-one Lubin–Tate tower with deck group `O_E×`; cyclotomic norm transport does not identify the towers. For unramified quadratic `E/ℚ_p` the deck group has `p`-adic dimension two, while the cyclotomic deck group has dimension one.
 
-*Needs:* §12.6; `TauCetiRoadmap.PerfectoidSpaces` §§5.1–5.12 (finite-stage descent) and Layer P7 (tilde-limits).
+*Needs:* §12.6; `TauCetiRoadmap.PerfectoidSpaces` §§P5.1–P5.12 (finite-stage descent) and Layer P7 (tilde-limits).
 
 ### 12.9 The basic minuscule modification functor
 
@@ -4747,7 +4747,7 @@ The formal-to-analytic comparison used at finite level is required with its natu
 - The comparison is an isomorphism of smooth `GL_n(E)×D×` complexes, so it intertwines the Hecke operators of both towers; it commutes with coefficient reduction.
 - A degree-wise comparison only after forgetting `W_E` fails this target.
 
-*Needs:* §10.4; §12.11; §12.12; `TauCetiRoadmap.PerfectoidSpaces` §§5.1–5.12 (finite-stage descent) and Layer P7 (tilde-limits); `TauCetiRoadmap.ClassicalAdicEtaleCohomology` §4 (Formal specialization and semistable nearby cycles).
+*Needs:* §10.4; §12.11; §12.12; `TauCetiRoadmap.PerfectoidSpaces` §§P5.1–P5.12 (finite-stage descent) and Layer P7 (tilde-limits); `TauCetiRoadmap.ClassicalAdicEtaleCohomology` §4 (Formal specialization and semistable nearby cycles).
 
 ### 12.14 Central quotient and tensor sectors
 
@@ -4901,7 +4901,7 @@ Reduce by dévissage to `k=1`. Tilt each `U_s` and use Artin–Schreier plus aff
 - The `i=0` argument is included; higher acyclicity alone does not settle it.
 - The exhaustion must satisfy CDN23 Lemma 3.10, pp. 35–36; a general perfectoid covering is not a substitute.
 
-*Needs:* §12.8; `TauCetiRoadmap.PerfectoidSpaces` §§5.1–5.12 (finite-stage descent) and Layer P7 (tilde-limits); §12.19.
+*Needs:* §12.8; `TauCetiRoadmap.PerfectoidSpaces` §§P5.1–P5.12 (finite-stage descent) and Layer P7 (tilde-limits); §12.19.
 
 ### 12.22 The two basic Hecke orientations
 

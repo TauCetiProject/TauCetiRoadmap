@@ -2511,7 +2511,7 @@ That the map in `(3)` is an equivalence is BS22 Proposition 8.5; `(3)` only cons
 
 (BS22, Example 8.3; p. 63; BS22, §8.1, before Proposition 8.5; p. 64; BS22, Remark 4.6; p. 38.)
 
-*Needs:* EnhancedDerivedSheaves §E5:animation.2 (`frobenius_zero_on_positive_homotopy`, `perfection_isDiscrete`), §2.22, §2.3, §2.10, §2.2, §0.84, §0.65, §1.20, DerivedModuleAlgebra §§0.1–0.17, 0.25, DerivedDeRhamCohomology §§5.1–5.7, 5.17, PerfectoidSpaces §§P1.16–P1.18, P1.24–P1.25, §1.25, Mathlib `PerfectRing`.
+*Needs:* EnhancedDerivedSheaves §E5:animation.2 (`frobenius_zero_on_positive_homotopy`, `perfection_isDiscrete`), §2.22, §2.3, §2.10, §2.2, §0.84, §0.65, §1.20, DerivedModuleAlgebra §§0.1–0.17, 0.25, DerivedDeRhamCohomology §§5.1–5.7, 5.17, PerfectoidSpaces §§P1.16–P1.18, P1.24–P1.25, PerfectoidSpaces §P4.15.2, Mathlib `PerfectRing`.
 
 **Proof route.** Use the localization universal property of the colimit. After the characteristic-p conjugate-filtration comparison, apply the supplied generic animated-perfection theorems to identify the colimit with the discrete perfection of `π₀S` (BS22 Example 8.3, p.63).
 
