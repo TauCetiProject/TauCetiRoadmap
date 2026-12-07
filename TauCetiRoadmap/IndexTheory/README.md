@@ -175,7 +175,7 @@ without calling X finite-dimensional.
   `dim ker T₀ − dim ker T = 1 − 0 = dim coker T₀ − dim coker T`.
 
 *Needs:* Mathlib Fredholm package, openness and `Ring.inverse`; Tau Ceti index and adjoint
-API; OperatorKTheory K4.1.
+API; OperatorKTheory §4.1.
 
 ### 1.2 Snake sequences of Fredholm maps (I1.2)
 
@@ -274,7 +274,7 @@ comparison. Layer 2.6 normalizes its essential-norm identity by these facts.
 - The forward shift S on ℓ²(ℕ) has `π(S)*π(S) = π(1)` and `π(S)π(S)* = π(1 − e₀₀) = π(1)`, so
   `π(S)` is unitary, consistent with S Fredholm.
 
-*Needs:* CStarAlgebras C1.6; OperatorKTheory K4.1; OperatorIdeals OI-A25–A30; Mathlib
+*Needs:* CStarAlgebras C1.6; OperatorKTheory §4.1; OperatorIdeals OI-A25–A30; Mathlib
 `CStarRing.norm_one`.
 
 ### 1.5 Unitary logarithms and connectedness of `GL(H)` (I1.5)
@@ -937,7 +937,7 @@ outside these hypotheses.
   second slot would break the adjoint relation `⟨iPu, v⟩ = ⟨u, −iP†v⟩`.
 
 *Needs:* Layers 2.6, 4.1–4.3; PseudodifferentialOperators P5 and P7; ComplexKahlerGeometry K5a;
-TopologicalKTheory T6.8; OperatorKTheory K4.1; SmoothBundlesConnections Layers 3–4 principal and
+TopologicalKTheory T6.8; OperatorKTheory §4.1; SmoothBundlesConnections Layers 3–4 principal and
 associated bundles.
 
 ### Examples

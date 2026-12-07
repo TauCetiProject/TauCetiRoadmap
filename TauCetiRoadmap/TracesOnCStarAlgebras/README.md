@@ -495,7 +495,7 @@ matrix size (Tr3.1, Tr3.3). Prove:
 - for `1 ≤ p ≤ q < ∞` the inclusion `J_p ⊆ J_q` induces isomorphisms on `K₀` and `K₁`, compatible
   with the inclusions into `B`.
 
-*Needs:* Tr3.1, Tr3.3; OperatorKTheory K1–K2, K3.5.
+*Needs:* Tr3.1, Tr3.3; OperatorKTheory K1–K2, §3.5.
 
 **Checks.**
 
@@ -530,7 +530,7 @@ For a densely defined trace `τ`, lower semicontinuous or not (Thomsen [WTK], §
   `(cτ)_* = c·τ_*` for `c ∈ [0,∞)`; (f) `(τ_n)_* ∘ j_* = τ_*` for the corner embedding
   `j : B → M_n(B)`.
 
-*Needs:* Tr1.1–Tr1.3; Tr3.2 and Tr4.1 for (c); OperatorKTheory K1–K2, K1.5; NoncommutativeGeometry
+*Needs:* Tr1.1–Tr1.3; Tr3.2 and Tr4.1 for (c); OperatorKTheory K1–K2, §1.5; NoncommutativeGeometry
 N2.
 
 **Checks.**
@@ -563,7 +563,7 @@ semicontinuous trace on an AF algebra is determined by its values on projections
 the bijection restricts, under `τ_*[1] = 1`, to CStarClassification §3.4's
 `T(A) ≅ S(K₀(A),[1])`.
 
-*Needs:* Tr4.2; CStarClassification Layer 2 and §3.4; OperatorKTheory K2.3; VonNeumannAlgebras Layer 3.
+*Needs:* Tr4.2; CStarClassification Layer 2 and §3.4; OperatorKTheory §2.3; VonNeumannAlgebras Layer 3.
 
 **Checks.**
 

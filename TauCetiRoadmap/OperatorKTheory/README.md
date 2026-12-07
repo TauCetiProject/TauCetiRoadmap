@@ -376,7 +376,7 @@ finite-exponential-product description of the identity component.
 
 ### 2.2 Nonunital K₁, functoriality and stability
 
-*Needs:* 2.1; K1.3.
+*Needs:* 2.1; §1.3.
 
 For nonunital A define K₁(A) by stable homotopy classes of unitization unitaries whose scalar
 part is the identity (Blackadar, 8.1.5 and Corollary 8.3.7).
@@ -565,7 +565,7 @@ use θ_A as fixed in Conventions.
 
 ### 3.2 The six-term exact sequence of an extension
 
-*Needs:* 3.1; K2.3 cone and mapping-cone sequences; CStarAlgebras Layer 8 Toeplitz extension.
+*Needs:* 3.1; §2.3 cone and mapping-cone sequences; CStarAlgebras Layer 8 Toeplitz extension.
 
 For every short exact sequence `0→J→A→Q→0`, construct the natural cyclic six-term sequence, with no
 separability or completely positive splitting assumption (Blackadar, Theorem 9.3.1). Its boundary
@@ -738,7 +738,7 @@ TopologicalKTheory T2 and T4; Mathlib locally convex and metrizable-space APIs.
 
 ### 4.1 Atkinson's theorem in the Calkin algebra
 
-*Needs:* K3.2; Mathlib `ContinuousLinearMap.IsFredholm`, `isFredholm_iff_exists_isQuasiInverse`,
+*Needs:* §3.2; Mathlib `ContinuousLinearMap.IsFredholm`, `isFredholm_iff_exists_isQuasiInverse`,
 `IsCompactOperator` and `LinearMap.index`; Tau Ceti `TauCeti.isFredholm_one_sub`,
 `ContinuousLinearMap.index_add_of_isCompactOperator`, `Path.index_eq`; CStarAlgebras C1.6 Calkin
 algebra.
@@ -769,7 +769,7 @@ supply the result.
 
 ### 4.2 The module index and graded Fredholm pairs
 
-*Needs:* 4.1; HilbertModules Layers 1–2; K2.2 stability.
+*Needs:* 4.1; HilbertModules Layers 1–2; §2.2 stability.
 
 For σ-unital A consume HilbertModules H1–H2's standard module `H_A=ℓ²(ℕ,A)` and its identifications
 `K(H_A)≃A⊗K` and `L(H_A)≃M(A⊗K)`, and construct the multiplier and corona extension
@@ -933,7 +933,7 @@ continuous-family index theorems; CStarAlgebras C1.6, C1.7 and C6–C7; HilbertM
 
 ### 5.1 Graded algebras, Hilbert modules and Clifford conventions
 
-*Needs:* K4.2; HilbertModules Layers 1–4.
+*Needs:* §4.2; HilbertModules Layers 1–4.
 
 Develop ℤ/2-graded C*-algebras, graded Hilbert modules, graded tensor products and adjointable
 operators, using the ungraded constructions of HilbertModules H1–H4. A grading on an algebra is an
@@ -974,7 +974,7 @@ change to the underlying Kasparov product.
 
 ### 5.2 Kasparov cycles and the groups KK(A,B)
 
-*Needs:* 5.1; K4.2 graded Fredholm pairs.
+*Needs:* 5.1; §4.2 graded Fredholm pairs.
 
 For separable graded A and σ-unital graded B, define a Kasparov cycle `(E,φ,F)` (Blackadar,
 Definition 17.1.1) with E a countably generated graded right Hilbert B-module, φ a graded
@@ -1033,7 +1033,7 @@ that CStarClassification CL8 uses.
 
 ### 5.4 Degrees, K-theory and K-homology
 
-*Needs:* 5.2; K3.1 Bott conventions; K4.1–4.2.
+*Needs:* 5.2; §3.1 Bott conventions; §§4.1–4.2.
 
 Define `KK_i(A,B)=KK(A,B⊗̂Cl_i)` for separable graded A, σ-unital graded B and i modulo 2, the
 domain of 5.2: `B⊗̂Cl_i` is σ-unital because Cl_i is finite-dimensional (Blackadar, Definition
@@ -1107,7 +1107,7 @@ K1–K4; HilbertModules H1–H4 and H6–H7.
 
 ### 6.1 Quasicentral approximate units and the technical theorem
 
-*Needs:* K5.1 gradings, for the graded version; CStarAlgebras C1.4 quasicentral approximate units
+*Needs:* §5.1 gradings, for the graded version; CStarAlgebras C1.4 quasicentral approximate units
 and C1.7 multipliers.
 
 Develop quasicentral approximate units with simultaneous estimates on countable sets and
@@ -1126,7 +1126,7 @@ are those of Blackadar, Theorem 12.4.2.
 
 ### 6.2 The Kasparov product
 
-*Needs:* 6.1; K5.2 and K5.4; K3.4 external products; HilbertModules Layer 3 interior tensor products.
+*Needs:* 6.1; §5.2 and §5.4; §3.4 external products; HilbertModules Layer 3 interior tensor products.
 
 For separable graded A,D and σ-unital graded B, construct `KK(A,D)×KK(D,B)→KK(A,B)`. On cycles its
 module is `E=E₁⊗_D E₂`. For homogeneous ξ∈E₁ let `T_ξ(η)=ξ⊗η`. The product operator F must be an
@@ -1185,7 +1185,7 @@ degenerates and homotopy (Blackadar, 17.6).
 
 ### 6.4 Semisplit extensions and KK₁
 
-*Needs:* 6.2–6.3; K4.5 extension semigroups; K3.2.
+*Needs:* 6.2–6.3; §4.5 extension semigroups; §3.2.
 
 For a semisplit extension of separable graded C*-algebras `0→J→A→Q→0`, with a grading-preserving
 completely positive contractive section, construct the extension element in `KK₁(Q,J)`. The
@@ -1214,7 +1214,7 @@ arbitrary extensions does not remove it from the bivariant statement.
 
 ### 6.5 Unital extensions: the Manuilov–Thomsen sequence
 
-*Needs:* 6.4; K4.5 unital strong Ext.
+*Needs:* 6.4; §4.5 unital strong Ext.
 
 For separable unital A and separable stable J, prove the natural six-term comparison of
 Manuilov–Thomsen (Theorem 3, p. 5). Write U(A,J) for the group of invertible strong unital stable
@@ -1252,7 +1252,7 @@ to prove exactness (Manuilov–Thomsen, Lemma 2, p. 4).
 
 ### 6.6 Index pairings
 
-*Needs:* 6.2; K5.4; K4.1; CStarAlgebras Layer 8 unilateral shift; Mathlib `lp` and `cfc`.
+*Needs:* 6.2; §5.4; §4.1; CStarAlgebras Layer 8 unilateral shift; Mathlib `lp` and `cfc`.
 
 For separable A construct the index pairing `K_i(A)×KK_i(A,ℂ)→ℤ` as the Kasparov product over A
 of `KK_i(ℂ,A)≃K_i(A)` with `KK_i(A,ℂ)`. With the Clifford/suspension
@@ -1302,7 +1302,7 @@ calculus.
 
 ### 7.1 Equivariant Kasparov theory
 
-*Needs:* K6.1–6.2; OperatorAlgebraDynamics D1 actions.
+*Needs:* §§6.1–6.2; OperatorAlgebraDynamics D1 actions.
 
 For a second-countable locally compact G and separable graded G-algebras A,B, define equivariant
 Hilbert modules (Blackadar, Definition 20.1.1) with norm-continuous orbit maps, grading-preserving
@@ -1577,8 +1577,8 @@ hypotheses.
 
 ### 7.4 Pimsner–Voiculescu for ℤ-actions and the rotation algebras
 
-*Needs:* 7.2 descent; K6.3–6.4; Tau Ceti `TauCeti.CStarAction.FullCrossedProduct`;
-OperatorAlgebraDynamics D1–D2; K3.4 for the commutative case.
+*Needs:* 7.2 descent; §§6.3–6.4; Tau Ceti `TauCeti.CStarAction.FullCrossedProduct`;
+OperatorAlgebraDynamics D1–D2; §3.4 for the commutative case.
 
 For any C*-algebra A and automorphism α, fix U by `UaU*=α(a)`, and take T_α inside
 `(A⋊_αℤ)⊗T`: the closure of the span `(aU^(i−j))⊗S^i(S*)^j`, a∈A, i,j≥0. This definition covers
@@ -1744,7 +1744,7 @@ absorption and classification properties of O_∞ belong to CStarClassification.
 
 ### 7.7 Mapping tori and the Connes–Thom isomorphism
 
-*Needs:* 7.1–7.2; 7.4; K3.1–3.2; Tau Ceti `TauCeti.CStarAction.FullCrossedProduct`;
+*Needs:* 7.1–7.2; 7.4; §§3.1–3.2; Tau Ceti `TauCeti.CStarAction.FullCrossedProduct`;
 OperatorAlgebraDynamics D4 Takai duality.
 
 Develop the mapping torus `M_α={f∈C([0,1],A) | f(1)=α(f(0))}` (Blackadar, Definition 10.3.1) and
@@ -1801,7 +1801,7 @@ Pontryagin-dual and Haar-measure APIs.
 
 ### 8.1 The bootstrap class
 
-*Needs:* 6.3–6.4; K7.4 and K7.6–7.7; CStarAlgebras C5.4 inductive limits.
+*Needs:* 6.3–6.4; §7.4 and §§7.6–7.7; CStarAlgebras C5.4 inductive limits.
 
 Fix one universe u for the C*-algebra category and define the bootstrap class N as an inductively
 generated predicate on its separable nuclear algebras, with universe-lift comparisons: the
@@ -1846,7 +1846,7 @@ Ext/Tor groups.
 
 ### 8.3 Geometric resolutions and the universal coefficient theorem
 
-*Needs:* 8.1–8.2; K6.2–6.4; K3.1; Mathlib `CategoryTheory.ShortComplex.ShortExact.extClass`.
+*Needs:* 8.1–8.2; §§6.2–6.4; §3.1; Mathlib `CategoryTheory.ShortComplex.ShortExact.extClass`.
 
 Construct geometric free resolutions of K-groups. For separable A, realize generators by a
 *-homomorphism from a commutative algebra with spectrum a countable disjoint union of lines and
@@ -1892,7 +1892,7 @@ independently of prior knowledge that A belongs to N. No finite-generation hypot
 
 ### 8.4 Planar compact sets and the Brown–Douglas–Fillmore theorem
 
-*Needs:* 8.3; K4.1 and K4.5; K6.5; CStarAlgebras Layer 8 Weyl–von Neumann–Voiculescu; Mathlib
+*Needs:* 8.3; §4.1 and §4.5; §6.5; CStarAlgebras Layer 8 Weyl–von Neumann–Voiculescu; Mathlib
 `LocallyConstant.freeOfProfinite`, `ConnectedComponents`, `ContinuousLinearMap.IsFredholm` and
 `IsCompactOperator`.
 
@@ -1944,7 +1944,7 @@ true, since every operator is compact, σ_e is empty and every index is 0.
 
 ### 8.5 The Künneth theorem
 
-*Needs:* 8.2–8.3; K3.4 external products; K2.3 continuity.
+*Needs:* 8.2–8.3; §3.4 external products; §2.3 continuity.
 
 For A∈N and any C*-algebra B prove the spatial Künneth sequence (Blackadar, Theorem 23.1.3)
 
@@ -2075,7 +2075,7 @@ their composite as `ψ_(r(t))∘φ_t` for a sufficiently fast continuous increas
 
 ### 9.4 E-theory
 
-*Needs:* 9.3; K3.1 suspension conventions; K6.1 quasicentral approximate units.
+*Needs:* 9.3; §3.1 suspension conventions; §6.1 quasicentral approximate units.
 
 Define `E(A,B)=[[SA,SB⊗K]]` (Blackadar, Definition 25.4.4), with addition by stabilized block sum,
 and put `E₁(A,B)=E(A,SB)`.

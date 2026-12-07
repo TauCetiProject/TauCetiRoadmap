@@ -1353,7 +1353,7 @@ modulus one. `V` intertwines `λ_Θ(θ)` with `π_τ` and commutes with every op
 two Fourier bases with the same eigenvalues, in particular with the derivations `δ_j` and with N7's
 Fourier–Dirac operator `D` on `ℓ²(ℤ²) ⊗ ℂ²`. No irrationality hypothesis enters any metric theorem.
 *Needs:* 6.0; HeisenbergImprimitivity §3.1 (trace, Fourier coefficients, gauge action with its fixed
-algebra and gauge average); OperatorKTheory K7.5 (point-norm continuity of the gauge action);
+algebra and gauge average); OperatorKTheory §7.5 (point-norm continuity of the gauge action);
 NoncommutativeGeometry N6 and N7; CompactGroups Layer 0 (Haar averaging on `Tᵈ`).
 
 **Checks.**
