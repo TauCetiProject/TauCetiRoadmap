@@ -50,18 +50,19 @@ statements about the derivatives at the origin of classical theta functions of S
 by the factor `exp(|z|²/2)` and multiplied by one constant of complex absolute value `1` that the comparison does not
 determine, and the rate `γ_p` is the rate of divisibility of the invariant derivatives of functions on the formal
 group of the curve. The objects of the route (the reduced theta function normalised by its transformation law, the
-ring `𝒪[[y]]` of integral series, the model `𝒮(V)` with its theta functional) are one way to prove these results, and
-the proofs are stated on them.
+model `𝒮(V)` with its theta functional) are one way to prove these results, and the proofs are stated on them. The
+ring `𝒪[[y]]` is the ring of functions over `𝒪` of the formal group law of the curve in its parameter `y`
+(ThetaFunctionsAndUnitsOfCMLattices §§1.4, 3.2).
 
 There are six layers. Layer 1 is the field `E` and its characters. Layer 2 is the CM curve at a prime that does not
-split in `K`, through the ring `𝒪[[y]]` of functions of the formal group law of its coordinate `y` (6.1): the
-Frobenius congruence for `θ`, the exponential factor of `θ` at the scale `ϖ`,
-couplings and the normal form, resolutions of the identity, and the normal form of products of copies of `θ` along a
-resolution. Layer 3 counts the divisibility of jets of series in normal form along products of minors. Layer 4 builds
-the integral vacuum and the standard data from products of theta functions along tight frames and proves the
-integrality and the divisibility of their jets. Layer 5 shows that the bound is attained. Layer 6 compares with the
-standard theory what is particular to this roadmap: the rate `γ_p` of 5.2, read on the formal group law of `y` that
-ThetaFunctionsAndUnitsOfCMLattices constructs.
+split in `K`, through the ring `𝒪[[y]]` of functions of the formal group law of the curve in its coordinate `y`
+(ThetaFunctionsAndUnitsOfCMLattices §§1.4, 3.2): the Frobenius congruence for `θ`, the exponential factor of `θ` at the
+scale `ϖ`, couplings and the normal form, resolutions of the identity, and the normal form of products of copies of
+`θ` along a resolution. Layer 3 counts the divisibility of jets of series in normal form along products of minors.
+Layer 4 builds the integral vacuum and the standard data from products of theta functions along tight frames and
+proves the integrality and the divisibility of their jets. Layer 5 shows that the bound is attained. Layer 6 compares
+with the standard theory what is particular to this roadmap: the rate `γ_p` of 5.2, read on the formal group law of
+the curve in the parameter `y` (ThetaFunctionsAndUnitsOfCMLattices §1.4).
 
 ## Conventions and notation
 
@@ -390,10 +391,10 @@ derivative is `−℘`, not `−℘ − s₂`. Put:
 `𝒪[[y]]` is the ring of series `G(y)` with `G` integral; at a prime `p` it equals `𝒪[[T]]`, where the formal parameter
 `T` is the part of `y` in the degrees `≡ 1 (mod q_p − 1)`. For linear forms `μ_1, …, μ_k` over
 `ℂ_p` in variables `z`, `𝒪[[y(μz)]]` is the ring of series `G(y(μ_1z), …, y(μ_kz))` with `G` integral, and, for
-exponents `m_j ∈ ℕ`, `θ^m(μz) := ∏_j θ(μ_jz)^{m_j}`. No group law is introduced here: the words "the formal group" in
-the title of this layer refer to the ring `𝒪[[y]]` and the formal parameter `T`, whereas in the literature the formal
-group of the curve is a formal group law at its origin. `𝒪[[y]]` is the ring of functions of the formal group law of
-`y` (6.1 (a)).
+exponents `m_j ∈ ℕ`, `θ^m(μz) := ∏_j θ(μ_jz)^{m_j}`. The formal group of the title of this layer is the formal group
+law `Ê^y_C` of the curve `y² + a₁xy = x³ + x` in the parameter `y` (ThetaFunctionsAndUnitsOfCMLattices §1.4), whose
+exponential is the Taylor series of `y`, whose ring of functions over `𝒪` is `𝒪[[y]]` and of which `T` is another
+parameter (see In standard terms).
 
 *Numbers at a prime.* For a prime `p`, let `K_𝔭` be the completion of `K` at a prime `𝔭` of `𝒪_K` above `p`. The
 uniformiser `π_p` chosen in `K_𝔭` is `√−d` if `p = d` and `p` otherwise, of valuation `v(π_p) = 1/2` if `p = d` and
@@ -408,13 +409,14 @@ of `π_pX + X^{q_p}`, is `1/(p − 1)`, `1/(p² − 1)`, `1/(2p − 2)` for `p` 
 where `η(2t)/2 = s₂t + (π/A)t̄` is the value at `t` of the logarithmic derivative of `σ_W`: `θ` is the Gaussian
 `exp(−s₂z²/2)` times the classical function `exp(−η(2t)z/2)·σ_W(z + t)/σ_W(t)` of the half-period `t`, whose square is
 `(℘ − ℘(t))·σ_W²`; and `g″ = s₂ + ℘(z + t)`. The ring `𝒪[[y]]` is the ring of functions, over `𝒪`, of the formal group
-law of `y`, whose invariant derivation is `d/dz` (6.1 (a)). The identity `σ = σ_W·exp(−s₂z²/2)`, with the constant
-`s₂`, is ThetaFunctionsAndUnitsOfCMLattices §6.1 (a), (b); the formula for `θ`, in which the classical function of the
-half-period `t` is written `σ_{W,t}`, is its §6.2 (a); and the formula for `g″` follows from its §6.1 (c). By its §6.4
-(b), (e), the formal group law of `y` is the formal group law of the curve `y² + a₁xy = x³ + x`, formed at its origin
-in the parameter `−x/y`, carried to the point `(0, 0)` of order two by the translation by that point and written in
-the parameter `y`; `𝒪[[y]]` is the ring of integral series in the parameter `−x/y`, read along the uniformisation; and
-`T` is another parameter of the same formal group.
+law of `y`, whose invariant derivation is `d/dz` (ThetaFunctionsAndUnitsOfCMLattices §3.2 (c)). The identity
+`σ = σ_W·exp(−s₂z²/2)`, with the constant `s₂`, is ThetaFunctionsAndUnitsOfCMLattices §6.1 (a), (b); the formula for
+`θ`, in which the classical function of the half-period `t` is written `σ_{W,t}`, is its §6.2 (a); and the formula for
+`g″` follows from its §6.1 (c). By its §1.4, the formal group law of `y` is the formal group law of the curve
+`y² + a₁xy = x³ + x`, formed at its origin in the parameter `−x/y` and rewritten in the parameter `Q ↦ y(Q + (0, 0))`,
+the coordinate `y` translated by the point `(0, 0)` of order two; `𝒪[[y]]` is the ring of integral series in the
+parameter `−x/y`, read along the uniformisation (its §3.2 (c), §6.4 (a)); and `T` is another parameter of the same
+formal group (its §4.3 (g)).
 
 **Checks.** `θ′(0) = 0`, because `θ` is even: `σ` is odd and `t` has order two. With the classical `σ_W` in place of `σ`
 the same formula gives a function with logarithmic derivative `ζ(t) − πt̄/A = s₂t` at `0`, and `s₂ ≠ 0` for the lattices
@@ -1607,11 +1609,13 @@ The objects that this roadmap takes from ThetaFunctionsAndUnitsOfCMLattices and
 WeilRepresentationsOnBanachSpacesOfData are compared with the standard theory in those roadmaps. In
 ThetaFunctionsAndUnitsOfCMLattices: the reduced theta function `σ` with Weierstrass's sigma function (§6.1),
 the theta function `θ` of a CM lattice with Weierstrass's function at a half-period and the curve
-`y² + a₁xy = x³ + x` with the Weierstrass model (§6.2), the ring `𝒪[[y]]`, its group law and the formal parameter
-`T` with the formal group of the curve (§6.4), complex multiplication with the main theorem and the Artin map (§6.5),
-and the Chowla–Selberg formula with a unit with the
-classical formula (§6.6). In WeilRepresentationsOnBanachSpacesOfData: the model `𝒮(V)`, its vacuum and its Heisenberg
-operators with the Schrödinger model, its Schwartz–Bruhat functions and its vacuum vector (§10.1, §10.2), the theta
+`y² + a₁xy = x³ + x` with the Weierstrass model (§6.2), the heights of the formal group of the curve with supersingular
+reduction and Deuring's criterion (§6.4), complex multiplication with the main theorem and the Artin map (§6.5), and
+the Chowla–Selberg formula with a unit with the classical formula (§6.6). In that roadmap the ring `𝒪[[y]]`, its group
+law and the formal parameter `T` are the functions, the law and a parameter of the formal group law of the curve
+`y² + a₁xy = x³ + x` in the parameter `y`, in the sections that introduce them (its §§1.4, 3.2, 3.6, 4.3). In
+WeilRepresentationsOnBanachSpacesOfData: the model `𝒮(V)`, its vacuum and its Heisenberg operators with the
+Schrödinger model, its Schwartz–Bruhat functions and its vacuum vector (§10.1, §10.2), the theta
 functional with the theta distribution, of which it is a multiple by a constant of absolute value `1` that is not
 determined there (§10.6), and the Weil operators with the global Weil representation attached to a splitting character
 (§10.7). The sections of this roadmap that other roadmaps use read their statements through those comparisons in their
@@ -1625,51 +1629,48 @@ this layer.
 *Origin:* comparison of 5.2 with the divisibility of the invariant derivatives of functions on a formal group, the
 subject of Katz (1981) named in 5.2; not part of the formal proof.
 
-*Method:* (a) ThetaFunctionsAndUnitsOfCMLattices §6.4 defines `Ê^y_C` as the conjugate by `𝔶_C` of the formal group
-law `Ê_C`, a formal group law over `ℤ[a₁]`, and its (b) gives `y(z₀ + z₁) = Ê^y_C(y(z₀), y(z₁))` and the integrality
-of `Ê^y_C` at `ι_p`. Substituting `y(z₀), y(z₁)` for the variables is injective on series over `ℂ_p`, because
-`y = z + O(z²)` has a compositional inverse; so `F_y` is the only series with this identity, and
-`F_y(Y₀, Y₁) = F_y(Y₁, Y₀)` follows from the commutativity of the addition of `z₀` and `z₁`. The identity
-`y(z₀ + z₁) = F_y(y(z₀), y(z₁))` says that `y` is a homomorphism from the additive formal group law to `F_y` with
-derivative `1` at `0`, that is, the exponential of `F_y`. The derivation `d/dz` commutes with the translations
-`z ↦ z + z₁`, which `y` carries to the translations of `F_y`, so it is the invariant derivation: differentiating the
-identity in `z₀` at `0` gives `y′(z₁) = (∂F_y/∂Y₀)(0, y(z₁))`, so `G ↦ G(y)` carries `(∂F_y/∂Y₀)(0, Y)·dG/dY` to
-`d(G(y))/dz`; it maps `𝒪[[y]]` into itself (ThetaFunctionsAndUnitsOfCMLattices §3.2 (b)). (b) The upper bound is
+*Method:* (a) ThetaFunctionsAndUnitsOfCMLattices §1.4 defines `Ê^y_C` as the change of coordinate by `𝔶_C` of the
+formal group law `Ê_C` of the curve, a formal group law over `ℤ[a₁]`; its §1.4 (g) gives
+`y(z₀ + z₁) = Ê^y_C(y(z₀), y(z₁))`, that `y` is the exponential of `Ê^y_C` and that substitution of `y` carries its
+invariant derivation to `d/dz`; its §3.2 (c) gives the integrality at `ι_p` and that `d/dz` maps `𝒪[[y]]` into itself.
+Substituting `y(z₀), y(z₁)` for the variables is injective on series over `ℂ_p`, because `y = z + O(z²)` has a
+compositional inverse; so `F_y` is the only series with this identity, and `F_y(Y₀, Y₁) = F_y(Y₁, Y₀)` follows from
+the commutativity of the addition of `z₀` and `z₁`. (b) The upper bound is
 5.2 (a). For the lower bound, `h^{(n)}` lies in `𝒪[[y]]` and the constant term of a series of `𝒪[[y]]` is integral
 (ThetaFunctionsAndUnitsOfCMLattices §3.2 (a), (b)), so `v(h^{(n)}(0)) ≥ 0`; and ThetaFunctionsAndUnitsOfCMLattices
 §4.3 (f), for some `ϖ′` with `v(ϖ′) = ρ_p`, makes `h(ϖ′z)` integral, so `v(coeff_n(h)) ≥ −n·ρ_p`; Legendre's bound
 `v(n!) ≥ n/(p − 1) − ⌊log_p max(n, 1)⌋ − 1` and `γ_p = 1/(p − 1) − ρ_p` (2.1) give
 `v(n!·coeff_n(h)) ≥ n·γ_p − ⌊log_p max(n, 1)⌋ − 1`. (c)
-ThetaFunctionsAndUnitsOfCMLattices §6.4 (b) gives `𝒪[[ξ̂]] = 𝒪[[y]]` and the integrality of `𝔶_C` and of its
-compositional inverse. By §6.4 (a) of that roadmap `log_{Ê_C}(ξ̂) = z`, so substituting `ξ̂` for
-`ξ` carries the invariant derivation of `Ê_C`, the one dual to the expansion of `dx/(2y + a₁x)` (its §6.2 (c)), to
-`d/dz`, and the series of `𝒪[[ξ]]` onto those of `𝒪[[y]]`; then (b) applies. The reduction is §6.4 (d) of that
-roadmap.
+ThetaFunctionsAndUnitsOfCMLattices §3.2 (c) gives `𝒪[[ξ̂]] = 𝒪[[y]]` and the integrality of `𝔶_C` and of its
+compositional inverse. By §1.4 (g) of that roadmap `log_{Ê_C}(ξ̂) = z`, so substituting `ξ̂` for
+`ξ` carries the invariant derivation of `Ê_C`, the one dual to the expansion of `dx/(2y + a₁x)` (its §1.4 (g)), to
+`d/dz`, and the series of `𝒪[[ξ]]` onto those of `𝒪[[y]]`; then (b) applies. The heights are its §4.3 (h) and the
+reduction is its §6.4 (d).
 
 Let `C` be a CM lattice, `p` a prime and `ι_p` fixed, and read `y` in `ℂ_p[[z]]`.
 
 - (a) *The formal group law of `y`.* Let `F_y ∈ 𝒪[[Y₀, Y₁]]` be the formal group law `Ê^y_C` of
-  ThetaFunctionsAndUnitsOfCMLattices §6.4 read through `ι_p`, which has `y(z₀ + z₁) = F_y(y(z₀), y(z₁))` (its (b)).
-  It is commutative and is the only series over `ℂ_p` with this identity, and `z ↦ y(z)` is its exponential over
-  `ℂ_p`, so that `z`, as a series in `y`, is its logarithm and `dz` is its invariant differential with derivative `1`
-  at the origin. Through `G ↦ G(y)` its ring of functions `𝒪[[Y]]` is `𝒪[[y]]`, and its invariant derivation
-  `(∂F_y/∂Y₀)(0, Y)·d/dY` (Tau Ceti `FormalGroup.invariantDerivation` of `F_y`, a Mathlib `FormalGroup` over `𝒪`), the
-  derivation dual to that invariant differential, is `d/dz` (Tau Ceti `FormalGroup.derivative_subst_exp`, for `F_y`
-  over `ℂ_p`, whose exponential is `y`): the `n`-th invariant derivative of `h ∈ 𝒪[[y]]` at the origin is
-  `h^{(n)}(0) = n!·coeff_n(h)` (Tau Ceti `FormalGroup.constantCoeff_iterate_invariantDerivation`).
+  ThetaFunctionsAndUnitsOfCMLattices §1.4 read through `ι_p` (its §3.2 (c)). It is commutative and is the only series
+  over `ℂ_p` with `y(z₀ + z₁) = F_y(y(z₀), y(z₁))`; `z ↦ y(z)` is its exponential over `ℂ_p`, its ring of functions
+  `𝒪[[Y]]` is `𝒪[[y]]` through `G ↦ G(y)`, and its invariant derivation `(∂F_y/∂Y₀)(0, Y)·d/dY` (Tau Ceti
+  `FormalGroup.invariantDerivation` of `F_y`, a Mathlib `FormalGroup` over `𝒪`) is `d/dz` (§1.4 (g) and §3.2 (c) of
+  that roadmap). So `z`, as a series in `y`, is its logarithm, `dz` is its invariant differential with derivative `1`
+  at the origin, and the `n`-th invariant derivative of `h ∈ 𝒪[[y]]` at the origin is `h^{(n)}(0) = n!·coeff_n(h)`
+  (Tau Ceti `FormalGroup.constantCoeff_iterate_invariantDerivation`).
 - (b) *The rate `γ_p`.* For every `n ≥ 0`, every `h ∈ 𝒪[[y]]` has
   `v(h^{(n)}(0)) ≥ max(0, n·γ_p − ⌊log_p max(n, 1)⌋ − 1)`, and some `h ∈ 𝒪[[y]]` has `v(h^{(n)}(0)) ≤ n·γ_p`.
-- (c) *On the curve.* By ThetaFunctionsAndUnitsOfCMLattices §6.4, `F_y` is the formal group law of the curve
-  `W_C : y² + a₁xy = x³ + x`, formed at its origin in the parameter `ξ = −x/y`, carried to the point `(0, 0)` of order
-  two by the translation by that point and written in the parameter `y`; the series `𝔶_C` of that section is an
-  isomorphism over `𝒪`, with linear coefficient `1`, from the formal group law `Ê_C` of `W_C` in the parameter `ξ`
-  (Tau Ceti `WeierstrassCurve.formalGroup` of `W_C`, as in that section) onto `F_y`. Along the uniformisation, `ξ`
-  becomes the Taylor series `ξ̂` of `x/(y + a₁x)` and `𝒪[[ξ̂]] = 𝒪[[y]]` (§6.4 (a), (b) of that roadmap), and the
-  invariant differential `dx/(2y + a₁x)` of `W_C` becomes `dz` (its §6.2 (c)). So (b) holds on the formal group of
-  `W_C` over `𝒪` at its origin: for every `n ≥ 0`, the least valuation of the `n`-th derivatives at the origin of the
-  series of `𝒪[[ξ]]`, for the invariant derivation dual to `dx/(2y + a₁x)`, lies between
-  `max(0, n·γ_p − ⌊log_p max(n, 1)⌋ − 1)` and `n·γ_p`. The reduction of `W_C` through `ι_p` is an elliptic curve,
-  ordinary if `p` splits in `K` and supersingular otherwise.
+- (c) *On the curve.* By ThetaFunctionsAndUnitsOfCMLattices §1.4, `F_y` is the formal group law of the curve
+  `W_C : y² + a₁xy = x³ + x`, formed at its origin in the parameter `ξ = −x/y` and written in the parameter
+  `Q ↦ y(Q + (0, 0))`, the coordinate `y` translated by the point `(0, 0)` of order two; the series `𝔶_C` of that
+  section is an isomorphism over `𝒪` (its §3.2 (c)), with linear coefficient `1`, from the formal group law `Ê_C` of
+  `W_C` in the parameter `ξ` (Tau Ceti `WeierstrassCurve.formalGroup` of `W_C`, as in that section) onto `F_y`. Along
+  the uniformisation, `ξ` becomes the Taylor series `ξ̂` of `x/(y + a₁x)` and `𝒪[[ξ̂]] = 𝒪[[y]]` (§1.4 (g), §3.2 (c)
+  and §6.4 (a) of that roadmap), and the invariant differential `dx/(2y + a₁x)` of `W_C` becomes `dz` (its §1.4 (g)).
+  So (b) holds on the formal group of `W_C` over `𝒪` at its origin: for every `n ≥ 0`, the least valuation of the
+  `n`-th derivatives at the origin of the series of `𝒪[[ξ]]`, for the invariant derivation dual to `dx/(2y + a₁x)`,
+  lies between `max(0, n·γ_p − ⌊log_p max(n, 1)⌋ − 1)` and `n·γ_p`. The reduction of `W_C` through `ι_p` is an
+  elliptic curve whose formal group has height one if `p` splits in `K` and two otherwise (its §4.3 (h)), ordinary if
+  `p` splits in `K` and supersingular otherwise (its §6.4 (d)).
 
 So, up to `⌊log_p max(n, 1)⌋ + 1`, `n·γ_p` is the divisibility of the `n`-th invariant derivatives at the origin of
 the functions on the formal group of the curve over `𝒪`, at every prime `p` and for every `ι_p`. At the primes of
@@ -1678,14 +1679,16 @@ supersingular reduction the formal group has height two, and `γ_p = p/(p² − 
 `3` and the other primes dividing `q₀`, the formal group has height one and `γ_p = 0`: the least valuation is `0` for
 every `n`.
 
-*Needs:* 2.1, 5.2; ThetaFunctionsAndUnitsOfCMLattices §3.2 (for a CM lattice and `d` a prime `≡ 7 (mod 8)`:
-`y = z + O(z²)`, the map `G ↦ G(y)` is injective, the constant term of a series of `𝒪[[y]]` is integral, and `d/dz`
-maps `𝒪[[y]]` into itself), §4.3 (f) (`h(ϖ′z)` is integral for every `h ∈ 𝒪[[y]]` and every `ϖ′ ∈ ℂ_p` with
-`|ϖ′| ≤ p^{−ρ_p}`), §6.2 (c) (the invariant differential `dx/(2y + a₁x)` of `W_C` pulls back to `dz` along the
-uniformisation), §6.4 with (a), (b), (d) (the formal group law `Ê^y_C` over `ℤ[a₁]`, the conjugate by `𝔶_C` of the
-formal group law `Ê_C` of `W_C`; `log_{Ê_C}(ξ̂) = z`;
-`y(z₀ + z₁) = Ê^y_C(y(z₀), y(z₁))`, with `Ê^y_C`, `𝔶_C` and its inverse integral at `ι_p` and `𝒪[[y]] = 𝒪[[ξ̂]]`; the
-reduction of `W_C` is an elliptic curve whose formal group has height one if `p` splits in `K` and two otherwise);
+*Needs:* 2.1, 5.2; ThetaFunctionsAndUnitsOfCMLattices §1.4 (g) (the formal group law `Ê^y_C` over `ℤ[a₁]`, the change
+of coordinate by `𝔶_C` of the formal group law `Ê_C` of `W_C`; `log_{Ê_C}(ξ̂) = z`; `y` is the exponential of
+`Ê^y_C`, `y(z₀ + z₁) = Ê^y_C(y(z₀), y(z₁))`, substitution of `y` carries the invariant derivation of `Ê^y_C` to
+`d/dz`, and the invariant differential of `Ê_C` is the expansion of `dx/(2y + a₁x)`), §3.2 (for a CM lattice and `d` a
+prime `≡ 7 (mod 8)`: `y = z + O(z²)`, the map `G ↦ G(y)` is injective, the constant term of a series of `𝒪[[y]]` is
+integral, and `d/dz` maps `𝒪[[y]]` into itself; by (c), `Ê^y_C`, `𝔶_C` and its inverse are integral at `ι_p` and
+`𝒪[[y]] = 𝒪[[ξ̂]]`), §4.3 (f), (h) (`h(ϖ′z)` is integral for every `h ∈ 𝒪[[y]]` and every `ϖ′ ∈ ℂ_p` with
+`|ϖ′| ≤ p^{−ρ_p}`; the formal group of the reduction of `W_C` has height one if `p` splits in `K` and two otherwise),
+§6.4 (a), (d) (`ξ̂` is the expansion along the uniformisation of the parameter `−x/y`; the reduction of `W_C` is an
+elliptic curve, supersingular exactly at the primes that do not split in `K`);
 TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1 (Legendre's bound
 `v_p(κ!) ≥ |κ|/(p − 1) − #ι·(⌊log_p max(|κ|, 1)⌋ + 1)`, the sharper form of (e)); Tau Ceti
 `FormalGroup.invariantDerivation`, `FormalGroup.derivative_subst_exp`,
@@ -1725,9 +1728,7 @@ TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1 (Legendre's bound
 - the Weil model of a hermitian space over `E` as used by the family, tight frames, the scale `𝔱_E`, jet series, the
   integral vacuum, standard data, and the integrality and divisibility of their jets (Layer 4);
 - least valuations of products of copies and the sharpness of the valuation bound (Layer 5);
-- the exponential, the invariant differential `dz` and the invariant derivation `d/dz` of the formal group law of `y`
-  of ThetaFunctionsAndUnitsOfCMLattices §6.4, and the rate `γ_p` for the invariant derivatives of its functions
-  (Layer 6).
+- the rate `γ_p` for the invariant derivatives of the functions of the formal group law of `y` (Layer 6).
 
 ### Not owned here
 
@@ -1738,9 +1739,12 @@ TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1 (Legendre's bound
   coefficients have valuation at least `1/(p − 1)`: TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1;
 - the Chowla–Selberg formula, as a class mean and with a unit: ThetaFunctionsAndUnitsOfCMLattices §§5.4, 5.5 (its
   class-mean form is the case `D = d` of ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties §8.5 (a));
-- the comparison of the reduced theta function `σ`, the theta function `θ` of a CM lattice, the ring `𝒪[[y]]`, its
-  group law and its formal parameter, complex multiplication and the Chowla–Selberg formula with a unit with the
-  standard theory: ThetaFunctionsAndUnitsOfCMLattices Layer 6 (Comparison with the standard theory); the comparison of
+- the formal group law of the curve in the parameter `y`, its exponential `y`, its invariant derivation `d/dz`, its ring
+  of functions `𝒪[[y]]` and its parameter `T`: ThetaFunctionsAndUnitsOfCMLattices §§1.4, 3.2, 3.6, 4.3; the comparison
+  of its heights with supersingular reduction: its §6.4;
+- the comparison of the reduced theta function `σ`, the theta function `θ` of a CM lattice, complex multiplication and
+  the Chowla–Selberg formula with a unit with the standard theory: ThetaFunctionsAndUnitsOfCMLattices Layer 6
+  (Comparison with the standard theory); the comparison of
   the model `𝒮(V)`, its vacuum and its theta functional with the Schrödinger model and the theta distribution:
   WeilRepresentationsOnBanachSpacesOfData Layer 10 (Comparison with the standard theory);
 - the results named `ShortGRH background (…)` on the *Needs:* lines, which [ShortProof] proves in its folder `src/Lib`
