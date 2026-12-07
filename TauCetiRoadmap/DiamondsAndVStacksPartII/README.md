@@ -969,7 +969,7 @@ For example, for X = Spec O, X^⋄ = X^♢ = Spd O.
 
 Applications include KPZ §3.1.9 and Lemma 3.4.1: local models and Grassmannians are proper, so their two v-sheaves agree; AGLR §2.2: ♢ is used for G_m-actions and nearby cycles, ⋄ for specialization maps; D10.12: reduces proper schemes to formal schemes.
 
-*Needs:* DiamondsAndVStacks D6.6, AdicCoefficientsAndComparisons L1, *mixed-characteristic-scheme-diamond*, AdicSpacesPartIII F0.5, Mathlib `AlgebraicGeometry.ext_of_isDominant_of_isSeparated`, Mathlib `AlgebraicGeometry.Scheme`, AdicSpacesPartII R1, DiamondsAndVStacks D2.7, DiamondsAndVStacks D2.8, PerfectoidSpaces P1.
+*Needs:* DiamondsAndVStacks D6.6, AdicCoefficientsAndComparisons §L1.3 (*mixed-characteristic-scheme-diamond*), AdicSpacesPartIII F0.5, Mathlib `AlgebraicGeometry.ext_of_isDominant_of_isSeparated`, Mathlib `AlgebraicGeometry.Scheme`, AdicSpacesPartII R1, DiamondsAndVStacks D2.7, DiamondsAndVStacks D2.8, PerfectoidSpaces P1.
 
 (AGLR, §2.2, Definition 2.10, Lemma 2.11 and the following two paragraphs, pp. 10–11.)
 

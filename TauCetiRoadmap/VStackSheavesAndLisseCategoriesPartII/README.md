@@ -1246,7 +1246,7 @@ In the sources it enters as follows: comparison of scheme and v-sheaf local term
 *Proof sketch.*
 
 1. (−)^♢ commutes with finite limits and has the stated representability (AdicCoefficientsAndComparisons L1 (*L1/char-p-scheme-diamond-and-comparison-functor*)).
-2. c_X^* is fully faithful and symmetric monoidal, compatible with f^* and Rf_! (AdicCoefficientsAndComparisons L3 (*L3/full-faithfulness-27-2*), *L3/rf-shriek-comparison-27-4*, *L3/commutation-and-adjoints-27-1-27-3*), and the comparisons for RHom and Rf^! are the adjoint transformations (L3/internal-Hom-right-adjoint).
+2. c_X^* is fully faithful and symmetric monoidal, compatible with f^* and Rf_! (AdicCoefficientsAndComparisons §L3.2, *L3/rf-shriek-comparison-27-4*, *L3/commutation-and-adjoints-27-1-27-3*), and the comparisons for RHom and Rf^! are the adjoint transformations (L3/internal-Hom-right-adjoint).
 3. u^♢ is the image of u under Hom(c₁^*F, Rc₂^!F) → Hom(c_C^*c₁^*F, c_C^*Rc₂^!F) → Hom(c₁^(♢*)c_X^*F, Rc₂^(♢!)c_X^*F); compatibility with composition and tensor products follows from the compatibility of c^* with base change (HKW22 §5.3, p. 49).
 
 **Checks.**
@@ -1257,7 +1257,7 @@ In the sources it enters as follows: comparison of scheme and v-sheaf local term
 - For a non-separated perfect scheme (the line with doubled origin) the correspondence category of PSch^ft_k does not contain it, and the representability statement used for c₂^♢ fails.
 - For Λ = F_ℓ[t], ℓ ≠ p, the coefficient condition nΛ = 0 holds with n = ℓ; gap:vs-pii-scheme-correspondences is required, since §6.2’s finite-ring range does not contain Λ.
 
-*Needs:* AdicCoefficientsAndComparisons L1 (*L1/char-p-scheme-diamond-and-comparison-functor*); AdicCoefficientsAndComparisons L1 (*L1/comparison-pullback*); AdicCoefficientsAndComparisons L3 (*L3/full-faithfulness-27-2*); AdicCoefficientsAndComparisons L3 (*L3/rf-shriek-comparison-27-4*); AdicCoefficientsAndComparisons L3 (*L3/commutation-and-adjoints-27-1-27-3*); AdicCoefficientsAndComparisons L3 (*L3/internal-Hom-right-adjoint*); EtaleDualityAndPerverseSheaves §6.1 (scheme correspondences and fixed schemes); EtaleDualityAndPerverseSheaves §6.2 (cohomological correspondences and composition); VS8.7; gap:vs-pii-scheme-correspondences.
+*Needs:* AdicCoefficientsAndComparisons §§L1.1, L1.4 (*L1/char-p-scheme-diamond-and-comparison-functor*, *L1/comparison-pullback*); AdicCoefficientsAndComparisons §L3.2; AdicCoefficientsAndComparisons §L3.5; AdicCoefficientsAndComparisons §L3.1; AdicCoefficientsAndComparisons §L3.3; EtaleDualityAndPerverseSheaves §6.1 (scheme correspondences and fixed schemes); EtaleDualityAndPerverseSheaves §6.2 (cohomological correspondences and composition); VS8.7; gap:vs-pii-scheme-correspondences.
 
 The general-coefficient scheme correspondence interface is required by gap:vs-pii-scheme-correspondences; the supplied finite-ring bounded constructible finite-Tor instance uses EtaleDualityAndPerverseSheaves §6.2.
 
@@ -1282,7 +1282,7 @@ Hansen–Kaletha–Weinstein, Proposition 5.3.2 and proof, pp. 49–50, proves t
 - For Frobenius correspondences on perfect varieties, the v-sheaf local terms recover the scheme local terms.
 - For X = Spec k and Λ = F_ℓ[t], the two traces of id on Λ[0] are 1; deriving their scheme trace comparison requires gap:vs-pii-scheme-local-terms.
 
-*Needs:* VS9.7; VS9.4; VS9.6; VS8.2; EtaleDualityAndPerverseSheaves §6.3 (trace maps and local terms); EtaleDualityAndPerverseSheaves §6.2 (pullback along morphisms of correspondences and restriction to open subschemes); AdicCoefficientsAndComparisons L3 (*L3/rf-shriek-comparison-27-4*); SchemeAndStackFoundations §0.24 (`perfection_universalHomeomorphism`) and §0.23a (étale topological invariance); gap:vs-pii-scheme-correspondences; gap:vs-pii-scheme-local-terms.
+*Needs:* VS9.7; VS9.4; VS9.6; VS8.2; EtaleDualityAndPerverseSheaves §6.3 (trace maps and local terms); EtaleDualityAndPerverseSheaves §6.2 (pullback along morphisms of correspondences and restriction to open subschemes); AdicCoefficientsAndComparisons §L3.5; SchemeAndStackFoundations §0.24 (`perfection_universalHomeomorphism`) and §0.23a (étale topological invariance); gap:vs-pii-scheme-correspondences; gap:vs-pii-scheme-local-terms.
 
 The general-coefficient scheme correspondence and f-ULA local-term interfaces are required by gap:vs-pii-scheme-correspondences and gap:vs-pii-scheme-local-terms; the supplied finite-ring bounded constructible finite-Tor instance uses EtaleDualityAndPerverseSheaves §§6.2–6.3.
 

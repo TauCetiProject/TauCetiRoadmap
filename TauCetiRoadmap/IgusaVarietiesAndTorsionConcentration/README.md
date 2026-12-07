@@ -1934,7 +1934,7 @@ Work in the nearby-cycle setting.
 
 (CSnc, §4.6, Lemma 4.6.2, p. 61; §4.6, Lemma 4.6.3, p. 61.)
 
-*Needs:* Layer 2; Layer 3; AdicCoefficientsAndComparisons L5; ShimuraCompactifications §§7.3, 7.6.
+*Needs:* Layer 2; Layer 3; AdicCoefficientsAndComparisons §L5.3; ShimuraCompactifications §§7.3, 7.6.
 
 ### 4.6a Two-level bounds for the Igusa towers
 

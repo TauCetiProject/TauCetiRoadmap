@@ -129,7 +129,7 @@ Provide the following API.
 
 ([FS](#source-fs), VI.1.5, p. 192.)
 
-*Needs:* RelativeFarguesFontaine §3.8; RelativeFarguesFontaine §§3.7–3.8, 7.6; RelativeFarguesFontaine §3.5; ReductiveGroupsPartII RG2.3; AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; DiamondsAndVStacks D6, `pre-adic-topological-comparison`.
+*Needs:* RelativeFarguesFontaine §3.8; RelativeFarguesFontaine §§3.7–3.8, 7.6; RelativeFarguesFontaine §3.5; ReductiveGroupsPartII RG2.3; AdicCoefficientsAndComparisons §L1.1 (`char-p-scheme-diamond-and-comparison-functor`); DiamondsAndVStacks D6, `pre-adic-topological-comparison`.
 
 ### 0.2 Local Hecke stack
 
@@ -179,7 +179,7 @@ Provide the following API.
 
 ([FS](#source-fs), VI.1.8–VI.1.9, pp. 193–194; VI.2.2–VI.2.3 and VI.2.6, pp. 196–200; [SW](#source-sw), 21.1.3, pp. 191–192.)
 
-*Needs:* [Local Hecke stack](#02-local-hecke-stack); RelativeFarguesFontaine §§7.0–7.6; AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; DiamondsAndVStacks D6, `pre-adic-topological-comparison`.
+*Needs:* [Local Hecke stack](#02-local-hecke-stack); RelativeFarguesFontaine §§7.0–7.6; AdicCoefficientsAndComparisons §L1.1 (`char-p-scheme-diamond-and-comparison-functor`); DiamondsAndVStacks D6, `pre-adic-topological-comparison`.
 
 ### 0.4 Generic change of group and closed immersions
 
@@ -248,7 +248,7 @@ Provide the following API.
 
 ([FS](#source-fs), VI.2.2–VI.2.3, pp. 196–197.)
 
-*Needs:* [Beilinson–Drinfeld Grassmannian](#03-beilinsondrinfeld-grassmannian); ReductiveGroupsPartII RG2.4; [proper pushforward calculus](#supplier-calculus); DiamondSixOperations §S2.4; DiamondsAndVStacks D6, `pre-adic-diamondification`; AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; DiamondsAndVStacks D6, `pre-adic-topological-comparison`.
+*Needs:* [Beilinson–Drinfeld Grassmannian](#03-beilinsondrinfeld-grassmannian); ReductiveGroupsPartII RG2.4; [proper pushforward calculus](#supplier-calculus); DiamondSixOperations §S2.4; DiamondsAndVStacks D6, `pre-adic-diamondification`; AdicCoefficientsAndComparisons §L1.1 (`char-p-scheme-diamond-and-comparison-functor`); DiamondsAndVStacks D6, `pre-adic-topological-comparison`.
 
 ### 0.7 Galois descent of bounded modifications
 
@@ -685,7 +685,7 @@ Use SchemeAndStackFoundations §§0.24–0.26 for Zhu A.3, A.15–A.17 and BS §
 
 ([SW](#source-sw), 20.3.1–20.3.4, p. 185.)
 
-*Needs:* [Witt lattice functor](#016-witt-lattice-functor); SchemeAndStackFoundations §§0.9, 0.24–0.26; SchemeAndStackFoundations §§1.5–1.6, 1.13–1.17; AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; DiamondsAndVStacks D6, `pre-adic-diamondification`.
+*Needs:* [Witt lattice functor](#016-witt-lattice-functor); SchemeAndStackFoundations §§0.9, 0.24–0.26; SchemeAndStackFoundations §§1.5–1.6, 1.13–1.17; AdicCoefficientsAndComparisons §L1.1 (`char-p-scheme-diamond-and-comparison-functor`); DiamondsAndVStacks D6, `pre-adic-diamondification`.
 
 ### 0.29 Equal-characteristic Schubert models and coefficient comparison
 
@@ -991,7 +991,7 @@ Provide the following API.
 
 ([FS](#source-fs), VI.3.1–VI.3.5, pp. 201–206.)
 
-*Needs:* [Generic Schubert bounds](#06-generic-schubert-bounds); ReductiveGroupsPartII RG2.4; VStackSheavesAndLisseCategories VS0, `artin-v-stack-definition`; VStackSheavesAndLisseCategories VS1; [dual six-operation calculus](#supplier-calculus); AdicCoefficientsAndComparisons L0, `derived-I-complete-etale-category`; AdicCoefficientsAndComparisons L0, `adic-coefficient-limit`; AdicCoefficientsAndComparisons L0, `completed-tensor-and-colimits`; AdicCoefficientsAndComparisons L0, `six-operations-for-adic-coefficients`; VStackSheavesAndLisseCategories VS0; [Semicontinuity of lattice position](#12-semicontinuity-of-lattice-position); VStackSheavesAndLisseCategories VS1, `hyperbolic-localization`; VStackSheavesAndLisseCategories VS1, `braden-theorem`; VStackSheavesAndLisseCategories VS1, `hyperbolic-base-change-duality-and-ula`.
+*Needs:* [Generic Schubert bounds](#06-generic-schubert-bounds); ReductiveGroupsPartII RG2.4; VStackSheavesAndLisseCategories VS0, `artin-v-stack-definition`; VStackSheavesAndLisseCategories VS1; [dual six-operation calculus](#supplier-calculus); AdicCoefficientsAndComparisons §§L0.1–L0.4 (`derived-I-complete-etale-category`, `adic-coefficient-limit`, `completed-tensor-and-colimits`, `six-operations-for-adic-coefficients`); VStackSheavesAndLisseCategories VS0; [Semicontinuity of lattice position](#12-semicontinuity-of-lattice-position); VStackSheavesAndLisseCategories VS1, `hyperbolic-localization`; VStackSheavesAndLisseCategories VS1, `braden-theorem`; VStackSheavesAndLisseCategories VS1, `hyperbolic-base-change-duality-and-ula`.
 
 ### 1.4 Affine semi-infinite intersections
 
@@ -1039,7 +1039,7 @@ Descend along `S→[H^{<m}\S]` to reduce to a trivially acting deep kernel. Use 
 
 ([FS](#source-fs), VI.4.1, pp. 207–208.)
 
-*Needs:* [Finite truncation of bounded actions](#014-finite-truncation-of-bounded-actions); [Congruence filtration of positive loops](#011-congruence-filtration-of-positive-loops); [smooth diamond calculus](#supplier-calculus); DiamondSixOperations §S5.5; AdicCoefficientsAndComparisons L0, `derived-I-complete-etale-category`; AdicCoefficientsAndComparisons L0, `adic-coefficient-limit`; AdicCoefficientsAndComparisons L0, `completed-tensor-and-colimits`; AdicCoefficientsAndComparisons L0, `six-operations-for-adic-coefficients`; [dual six-operation calculus](#supplier-calculus); VStackSheavesAndLisseCategories VS1.
+*Needs:* [Finite truncation of bounded actions](#014-finite-truncation-of-bounded-actions); [Congruence filtration of positive loops](#011-congruence-filtration-of-positive-loops); [smooth diamond calculus](#supplier-calculus); DiamondSixOperations §S5.5; AdicCoefficientsAndComparisons §§L0.1–L0.4 (`derived-I-complete-etale-category`, `adic-coefficient-limit`, `completed-tensor-and-colimits`, `six-operations-for-adic-coefficients`); [dual six-operation calculus](#supplier-calculus); VStackSheavesAndLisseCategories VS1.
 
 ### 1.7 Conservativity of constant terms
 
@@ -1111,7 +1111,7 @@ Use the cellwise locally constant perfect criterion, whose restriction over the 
 
 ([FS](#source-fs), VI.6.7, p. 214; VI.7.4, pp. 217–219.)
 
-*Needs:* [ULA recognition by constant terms](#19-ula-recognition-by-constant-terms); [Integral bounded Grassmannian families](#030-integral-bounded-grassmannian-families); [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison); AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; AdicCoefficientsAndComparisons L3, `rf-shriek-comparison-27-4`; EtaleDualityAndPerverseSheaves §2.2; AdicCoefficientsAndComparisons L3, `full-faithfulness-27-2`; AdicCoefficientsAndComparisons L3, `commutation-and-adjoints-27-1-27-3`.
+*Needs:* [ULA recognition by constant terms](#19-ula-recognition-by-constant-terms); [Integral bounded Grassmannian families](#030-integral-bounded-grassmannian-families); [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison); AdicCoefficientsAndComparisons §L1.1 (`char-p-scheme-diamond-and-comparison-functor`); AdicCoefficientsAndComparisons §L3.5; EtaleDualityAndPerverseSheaves §2.2; AdicCoefficientsAndComparisons §L3.2; AdicCoefficientsAndComparisons §L3.1.
 
 ### Perverse descent and flatness
 
@@ -1139,7 +1139,7 @@ Provide the following API.
 
 ([FS](#source-fs), VI.7.1–VI.7.4, pp. 215–219.)
 
-*Needs:* [Affine semi-infinite intersections](#14-affine-semi-infinite-intersections); [One-leg ULA special/generic comparison](#110-one-leg-ula-specialgeneric-comparison); EtaleDualityAndPerverseSheaves §§2.1–2.4; EtaleDualityAndPerverseSheaves §2.2; EnhancedDerivedSheaves §E0.4; EnhancedDerivedSheaves §E5:presentability.1; EnhancedDerivedSheaves §§E5:presentability.1–E5:presentability.2; `CategoryTheory.Triangulated.TStructure`; AdicCoefficientsAndComparisons L3, `full-faithfulness-27-2`; AdicCoefficientsAndComparisons L3, `commutation-and-adjoints-27-1-27-3`; EtaleDualityAndPerverseSheaves §§2.1–2.4.
+*Needs:* [Affine semi-infinite intersections](#14-affine-semi-infinite-intersections); [One-leg ULA special/generic comparison](#110-one-leg-ula-specialgeneric-comparison); EtaleDualityAndPerverseSheaves §§2.1–2.4; EtaleDualityAndPerverseSheaves §2.2; EnhancedDerivedSheaves §E0.4; EnhancedDerivedSheaves §E5:presentability.1; EnhancedDerivedSheaves §§E5:presentability.1–E5:presentability.2; `CategoryTheory.Triangulated.TStructure`; AdicCoefficientsAndComparisons §L3.2; AdicCoefficientsAndComparisons §L3.1; EtaleDualityAndPerverseSheaves §§2.1–2.4.
 
 ### 1.12 Equivariant perverse descent and constant terms
 
@@ -1151,7 +1151,7 @@ Use FS 7.3: for a connected cohomologically smooth map with section, `H⁰Rf_*f*
 
 ([FS](#source-fs), VI.7.2–VI.7.4, pp. 216–219.)
 
-*Needs:* [Relative perverse t-structure](#111-relative-perverse-t-structure); [Conservativity of constant terms](#17-conservativity-of-constant-terms); [Finite truncation of bounded actions](#014-finite-truncation-of-bounded-actions); EtaleDualityAndPerverseSheaves §2.7; AdicCoefficientsAndComparisons L3, `rf-shriek-comparison-27-4`; [Affine semi-infinite intersections](#14-affine-semi-infinite-intersections); EtaleDualityAndPerverseSheaves §§2.1–2.4.
+*Needs:* [Relative perverse t-structure](#111-relative-perverse-t-structure); [Conservativity of constant terms](#17-conservativity-of-constant-terms); [Finite truncation of bounded actions](#014-finite-truncation-of-bounded-actions); EtaleDualityAndPerverseSheaves §2.7; AdicCoefficientsAndComparisons §L3.5; [Affine semi-infinite intersections](#14-affine-semi-infinite-intersections); EtaleDualityAndPerverseSheaves §§2.1–2.4.
 
 ### 1.13 Flat perverse objects
 
@@ -1324,7 +1324,7 @@ Provide the following API.
 
 ([FS](#source-fs), VI.7.10–VI.7.11, pp. 222–223.)
 
-*Needs:* [Satake category](#21-satake-category); [Conservativity of constant terms](#17-conservativity-of-constant-terms); [Flat perversity](#113-flat-perverse-objects); [proper pushforward calculus](#supplier-calculus); DiamondSixOperations §S2.4; `Module.Projective`; AdicCoefficientsAndComparisons L0, `rational-constructible-coefficients`; `Module.Finite`; EtaleDualityAndPerverseSheaves §§2.1–2.4.
+*Needs:* [Satake category](#21-satake-category); [Conservativity of constant terms](#17-conservativity-of-constant-terms); [Flat perversity](#113-flat-perverse-objects); [proper pushforward calculus](#supplier-calculus); DiamondSixOperations §S2.4; `Module.Projective`; AdicCoefficientsAndComparisons §L0.6 (`rational-constructible-coefficients`); `Module.Finite`; EtaleDualityAndPerverseSheaves §§2.1–2.4.
 
 ### 2.3 Verdier duality of Satake objects
 
@@ -1393,7 +1393,7 @@ Use the lattice-chain Demazure and bounded proper map.
 
 ([Zhu](#source-zhu), 2.1.2 and 2.2–2.4, pp. 431–432.)
 
-*Needs:* [Ambient Hecke convolution](#24-ambient-hecke-convolution); [Rational special-fibre weights](#117-rational-special-fibre-weights); [Witt Demazure filtration space](#020-witt-demazure-filtration-space); EtaleDualityAndPerverseSheaves §2.12; AdicCoefficientsAndComparisons L3, `rf-shriek-comparison-27-4`.
+*Needs:* [Ambient Hecke convolution](#24-ambient-hecke-convolution); [Rational special-fibre weights](#117-rational-special-fibre-weights); [Witt Demazure filtration space](#020-witt-demazure-filtration-space); EtaleDualityAndPerverseSheaves §2.12; AdicCoefficientsAndComparisons §L3.5.
 
 ### Perverse closure, duals and one-leg comparison
 
@@ -1479,7 +1479,7 @@ Use t-exact base change and the all-module tensor criterion on the ULA equivalen
 
 ([FS](#source-fs), VI.6.7, VI.7.4–VI.7.8 and VI.8, pp. 214, 217–226.)
 
-*Needs:* [One-leg ULA special/generic comparison](#110-one-leg-ula-specialgeneric-comparison); [Equivariant perverse descent and constant terms](#112-equivariant-perverse-descent-and-constant-terms); [Duals of Satake objects](#210-duals-of-satake-objects); [Associativity and unit of convolution](#25-associativity-and-unit-of-convolution); AdicCoefficientsAndComparisons L3, `rf-shriek-comparison-27-4`; AdicCoefficientsAndComparisons L3, `full-faithfulness-27-2`; AdicCoefficientsAndComparisons L3, `commutation-and-adjoints-27-1-27-3`.
+*Needs:* [One-leg ULA special/generic comparison](#110-one-leg-ula-specialgeneric-comparison); [Equivariant perverse descent and constant terms](#112-equivariant-perverse-descent-and-constant-terms); [Duals of Satake objects](#210-duals-of-satake-objects); [Associativity and unit of convolution](#25-associativity-and-unit-of-convolution); AdicCoefficientsAndComparisons §L3.5; AdicCoefficientsAndComparisons §L3.2; AdicCoefficientsAndComparisons §L3.1.
 
 
 ### Examples
@@ -1847,7 +1847,7 @@ Zhu's ring `W_O(R) =` `W(R)` `⊗_{W(k)} O` equals `W(R)` `⊗_{W(F_q)} O_E`, so
 
 ([Zhu](#source-zhu), §2 opening p429; §2.1.1 p430; §2.5 p454, first paragraph; [FS](#source-fs), VI.7 p219 after the proof of Proposition VI.7.4; Remark I.2.14 p17.)
 
-*Needs:* [One-leg Satake equivalence](#212-one-leg-satake-equivalence); [One-leg ULA special/generic comparison](#110-one-leg-ula-specialgeneric-comparison); AdicCoefficientsAndComparisons L0, `rational-constructible-coefficients`; [Cohomology](#22-satake-cohomology-functor); [Duals of Satake objects](#210-duals-of-satake-objects); [Fusion product and ordinary symmetry](#34-fusion-product-and-ordinary-symmetry); [Geometric rational semisimplicity](#45-geometric-rational-semisimplicity); [Reductivity of the generic Satake group](#46-reductivity-of-the-generic-satake-group); [Coefficient reconstruction](#44-multileg-and-coefficient-reconstruction); MotivesAndAlgebraicCycles §§6.1–6.2; [Rational parity and integral torsion bounds](#116-rational-parity-and-integral-torsion-bounds).
+*Needs:* [One-leg Satake equivalence](#212-one-leg-satake-equivalence); [One-leg ULA special/generic comparison](#110-one-leg-ula-specialgeneric-comparison); AdicCoefficientsAndComparisons §L0.6 (`rational-constructible-coefficients`); [Cohomology](#22-satake-cohomology-functor); [Duals of Satake objects](#210-duals-of-satake-objects); [Fusion product and ordinary symmetry](#34-fusion-product-and-ordinary-symmetry); [Geometric rational semisimplicity](#45-geometric-rational-semisimplicity); [Reductivity of the generic Satake group](#46-reductivity-of-the-generic-satake-group); [Coefficient reconstruction](#44-multileg-and-coefficient-reconstruction); MotivesAndAlgebraicCycles §§6.1–6.2; [Rational parity and integral torsion bounds](#116-rational-parity-and-integral-torsion-bounds).
 
 
 ### Examples

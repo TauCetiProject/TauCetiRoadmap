@@ -925,7 +925,7 @@ For `Λ=lim_n ℤ/n` over a specified system of integers prime to `p` and eligib
 
 Throughout this target, `Λ` is a quotient of `Ẑ^p` of the form `lim_n ℤ/n` over a set of integers prime to `p`. `f:X→S` is a compactifiable map of small v-stacks, representable in locally spatial diamonds, with locally finite dim.trg; proper and representable in spatial diamonds with dim.trg finite for VII.5.3–VII.5.4. `A∈D_ULA(X/S,Λ)` has bounded Tor-amplitude. (FS, VII.5, Propositions VII.5.2–VII.5.3; Corollary VII.5.4, pp.264–268.)
 
-*Needs:* [VS2/torsion-solid-comparisons](#torsion-embeddings-into-solid-categories), [VS2/relative-solid-homology](#relative-solid-homology), [VS1/ula-dualizability-criterion](#ula-as-a-kernel-adjoint), [VS3/solid-kernel-category](#solid-cohomological-kernels), `AdicCoefficientsAndComparisons L0/adic-coefficient-limit`, [VS1/perfect-rhom-and-la-characterisation](#perfect-internal-hom-and-local-acyclicity).
+*Needs:* [VS2/torsion-solid-comparisons](#torsion-embeddings-into-solid-categories), [VS2/relative-solid-homology](#relative-solid-homology), [VS1/ula-dualizability-criterion](#ula-as-a-kernel-adjoint), [VS3/solid-kernel-category](#solid-cohomological-kernels), AdicCoefficientsAndComparisons §L0.2 (`L0/adic-coefficient-limit`), [VS1/perfect-rhom-and-la-characterisation](#perfect-internal-hom-and-local-acyclicity).
 
 #### Solid embedding of constructible coefficients
 
@@ -945,7 +945,7 @@ For an Artin v-stack `X` and the relative-discrete coefficient `Λ` of the conve
 
 Throughout this target, `X` is an Artin v-stack. `ℓ≠p`; `Λ=ℤ_ℓ⊗_(ℤ_ℓ,disc)Λ_disc` for a discrete `ℤ_ℓ-algebra Λ_disc` (this includes `ℚ_ℓ-algebras`). (FS, Definition VII.6.1; Proposition VII.6.2, pp.268–269.)
 
-*Needs:* [VS0/artin-v-stack-definition](#artin-v-stacks), [VS2/relative-solid-homology](#relative-solid-homology), [VS2/solid-four-operations](#four-operations-for-solid-sheaves), EnhancedDerivedSheaves §§E0.4 and E5:abstract.4, `AdicCoefficientsAndComparisons L0/adic-coefficient-limit`.
+*Needs:* [VS0/artin-v-stack-definition](#artin-v-stacks), [VS2/relative-solid-homology](#relative-solid-homology), [VS2/solid-four-operations](#four-operations-for-solid-sheaves), EnhancedDerivedSheaves §§E0.4 and E5:abstract.4, AdicCoefficientsAndComparisons §L0.2 (`L0/adic-coefficient-limit`).
 
 #### Lisse adjoints and operations
 
@@ -989,7 +989,7 @@ For any condensed ring `A` with underlying `A(point)`, derived relative-discrete
 
 Throughout this target, `X` is an Artin v-stack; `C` is a complete algebraically closed nonarchimedean field. `ℓ≠p`; `Λ=ℤ_ℓ⊗_(ℤ_ℓ,disc)Λ_disc` for a discrete `ℤ_ℓ-algebra Λ_disc` (this includes `ℚ_ℓ-algebras`). For VII.6.6, `Λ` is killed by a power of `ℓ`. (FS, Propositions VII.6.4–VII.6.6, pp.269–270.)
 
-*Needs:* [VS3/lisse-category-definition](#lisse-coefficient-categories), [VS2/torsion-solid-comparisons](#torsion-embeddings-into-solid-categories), [VS3/completed-ula-solid-duality](#completed-ula-and-solid-kernel-duality), [VS2/proper-smooth-solid-poincare](#proper-smooth-solid-poincaré-duality), `AdicCoefficientsAndComparisons L0/derived-I-complete-etale-category`, `AdicCoefficientsAndComparisons L0/adic-coefficient-limit`.
+*Needs:* [VS3/lisse-category-definition](#lisse-coefficient-categories), [VS2/torsion-solid-comparisons](#torsion-embeddings-into-solid-categories), [VS3/completed-ula-solid-duality](#completed-ula-and-solid-kernel-duality), [VS2/proper-smooth-solid-poincare](#proper-smooth-solid-poincaré-duality), AdicCoefficientsAndComparisons §§L0.1, L0.2 (`L0/derived-I-complete-etale-category`, `L0/adic-coefficient-limit`).
 
 #### Lisse scalar extension and completion
 
@@ -997,7 +997,7 @@ For a map of discrete `ℤ_ℓ-algebras Λ_disc→Λ′_disc`, derived solid sca
 
 Throughout this target, `Λ_disc→Λ′_disc` is a map of discrete `ℤ_ℓ-algebras`, `ℓ≠p`. Detection by reductions is asserted only for derived `ℓ`-complete objects. (FS, VII.6, coefficient convention before Definition VII.6.1, p.268; proof of Proposition VII.6.3, p.269; Proposition VII.3.1(ii), pp.257–258.)
 
-*Needs:* [VS3/lisse-category-definition](#lisse-coefficient-categories), [VS2/relative-solid-homology](#relative-solid-homology), EnhancedDerivedSheaves §E4.1, `AdicCoefficientsAndComparisons L0/completed-tensor-and-colimits`.
+*Needs:* [VS3/lisse-category-definition](#lisse-coefficient-categories), [VS2/relative-solid-homology](#relative-solid-homology), EnhancedDerivedSheaves §E4.1, AdicCoefficientsAndComparisons §L0.3 (`L0/completed-tensor-and-colimits`).
 
 #### Coefficient stages and scheme coefficients
 

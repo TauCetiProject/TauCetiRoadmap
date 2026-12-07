@@ -1152,7 +1152,7 @@ prerequisites:
    functor preserves Postnikov limits, being corepresented by `Λ_Y`. These contracts
    are stated for an arbitrary commutative coefficient ring, so they apply
    directly at every finite level `Λ/I^n` of L0.
-6. **AdicCoefficientsAndComparisons, Layer L0**, targets
+6. **AdicCoefficientsAndComparisons §§L0.1–L0.3**, targets
    `L0/derived-I-complete-etale-category`, `L0/adic-coefficient-limit` and
    `L0/completed-tensor-and-colimits`, supplies derived `I`-complete étale
    systems on the diamond `v`-topos, their enhanced finite-coefficient limit,
