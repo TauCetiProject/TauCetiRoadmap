@@ -322,6 +322,10 @@ roadmaps' READMEs:
   README alone: the id its heading starts with (other ids of the heading, such
   as `(A1.1)`, are aliases that citations resolve through, shown in brackets in
   the item's text), so a citation added or removed elsewhere never renames it.
+  A heading that opens with a range of dotted ids differing in their last
+  number (`### R7.1–R7.8. Bundle identities`) is one unit, named by its first
+  id, that each id of the range names where no other line of the README
+  defines it (`R7.6`).
 - Roadmaps under `Completed/` are never members or items, and citing one needs
   nothing.
 - An umbrella file may set `exclude_layers`, a list of layer titles, such as

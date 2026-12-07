@@ -206,8 +206,8 @@ UNRESOLVED_SHOWN = 20
 #   marked    `**Name** §1.1`, `` `Name` §1.1 ``
 #   reverse   `§3.4 of Name`, `Layer 9 of Name`
 # A section id with a hyphen, or a minus in its place (`§C-1.1`, `C−1.1–C−1.3`), is read whole
-# where the cited README defines it (`read_citations`). Every id it returns is looked up in the cited README; one that README does not define is
-# reported and needs nothing.
+# where the cited README defines it (`read_citations`). Every id it returns is looked up in the
+# cited README; one that README does not define is reported and needs nothing.
 
 # An id may go on with `:word` parts, a word of lower-case letters and hyphens, each followed by
 # further `.n` parts: `AI.0:integral.1`, `Layer AI.0:integral`, `E5:cotangent-export.2`.
@@ -720,6 +720,9 @@ PAREN = re.compile(r"\(([^()]*)\)")
 PAREN_COLON = re.compile(r"\(([^()]*)\):\s")
 ORDERED_ID = re.compile(r"\s*(?:§\s?)?(?:" + KEYWORD + r")?§?\[?(" + HYPH + "|" + TOK + r")\]?" + END_OF_ID)
 NUMBERED = re.compile(r"\s*(\d+)\.\s+(.*)")
+# a heading that opens with a range of ids differing in their last number (`### R7.1–R7.8. Title`)
+RANGE_HEADING = re.compile(r"\s*(?:§\s?)?(?:" + KEYWORD + r")?§?(" + TOK + r")[ \t]*–[ \t]*§?(" + TOK + r")"
+                           + END_OF_ID)
 
 
 class _Span:
@@ -822,6 +825,19 @@ def _paren_candidates(label: str):
         yield from _paren_parts(g.group(1))
 
 
+def _range_members(label: str):
+    """The ids after the first that a heading's range label names (`R7.2` … `R7.8` for `R7.1–R7.8`): dotted ids
+    that differ from the first in their last part only, a number written without leading zeros."""
+    m = RANGE_HEADING.match(label.lstrip())
+    if not m:
+        return
+    (*pa, a), (*pb, b) = m.group(1).split("."), m.group(2).split(".")
+    if not pa or pa != pb or not (a.isdecimal() and b.isdecimal()) or str(int(a)) != a or str(int(b)) != b:
+        return
+    for n in range(int(a) + 1, int(b) + 1):
+        yield ".".join(pa + [str(n)])
+
+
 def _paragraph_candidates(line: str):
     """Every id a paragraph labelled by it (`2.2.3. Prove ...`) could carry (a superset)."""
     m = PARA_LEAD.match(line)
@@ -841,7 +857,8 @@ class Readme:
     (`### 5a.2 Title (C5a.2)`); a bold label that starts with it; a bold label naming it in a
     parenthesis (`- **Layer 3 (K3):** ...`); a paragraph labelled by it; a paragraph opening
     with its target and the id in a parenthesis before a colon; for `P.n`, item n of the
-    numbered list under P's heading or label. Each try takes the first line in README order."""
+    numbered list under P's heading or label; a heading whose range label holds the id
+    (`R7.1–R7.8` for `R7.6`). Each try takes the first line in README order."""
 
     def __init__(self, text: str):
         self.text = text
@@ -858,7 +875,8 @@ class Readme:
     def index(self):
         if self._index is None:
             idx = {k: collections.defaultdict(list) for k in
-                   ("hplain", "hkey", "hlayer", "hparen", "bplain", "bkey", "blayer", "bparen", "para", "lead")}
+                   ("hplain", "hkey", "hlayer", "hparen", "bplain", "bkey", "blayer", "bparen", "para", "lead",
+                    "hrange")}
             for i, (_no, kind, label, _rest) in enumerate(self.rows):
                 if kind == "other":
                     for c in set(_paragraph_candidates(label)):
@@ -867,6 +885,9 @@ class Readme:
                         idx["lead"][g.group(1)].append(i)
                     continue
                 h = "h" if kind == "heading" else "b"
+                if kind == "heading":
+                    for c in _range_members(label):
+                        idx["hrange"][c].append(i)
                 for c in set(_start_candidates(label, PLAIN_LEAD, True)):
                     idx[h + "plain"][c].append(i)
                 for c in set(_start_candidates(label, KEYWORD_LEAD, False)):
@@ -980,6 +1001,11 @@ class Readme:
                         count += 1
                         if count == n and int(mm.group(1)) == n:
                             return j + 1, nxt, _first_sentence(mm.group(2)), "enumerated"
+        rows_in = idx["hrange"].get(ident)
+        if rows_in:
+            no, _kind, label, _rest = rows[rows_in[0]]
+            return no, lines[no - 1], label.lstrip()[RANGE_HEADING.match(label.lstrip()).end():].strip(" :.—–-"), \
+                "heading-range"
         return None
 
     def expand_range(self, a: str, b: str, layer: bool) -> list[str] | None:

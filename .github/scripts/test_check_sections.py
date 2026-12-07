@@ -518,5 +518,41 @@ Kato §1.4 and the bound, 1.3.
         ])
 
 
+    def test_range_heading(self) -> None:
+        # a heading whose label is a range of ids differing in their last number defines each of them as its own
+        # unit, unless another line defines it (`**2.2 Own.**`); ids outside the range (`2.4`) stay unresolved
+        alpha = """# Roadmap: alpha
+
+## Layer 2: two
+
+### 2.1–2.3. Joined statements
+
+1. First.
+2. Second.
+
+**2.2 Own.** Text.
+
+*Needs:* none.
+
+### 2.5 Later
+
+*Needs:* §2.3, 2.2 and 2.4; Beta §1.1.
+"""
+        beta = """# Roadmap: beta
+
+### 1.1 Base
+
+*Needs:* Alpha §2.3, Alpha §2.1.
+"""
+        root = self.tree("range-heading", {"Alpha": alpha, "Beta": beta})
+        self.assertEqual(self.needs_read(root, "Alpha"), [
+            (16, "Alpha §2.3", "section line 5"), (16, "Alpha §2.2", "section line 10"),
+            (16, "Alpha §2.4", None), (16, "Beta §1.1", "section line 3"),
+        ])
+        self.assertEqual(self.needs_read(root, "Beta"), [
+            (5, "Alpha §2.3", "section line 5"), (5, "Alpha §2.1", "section line 5"),
+        ])
+
+
 if __name__ == "__main__":
     unittest.main()
