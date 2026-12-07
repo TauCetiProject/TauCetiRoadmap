@@ -1342,7 +1342,7 @@ ReductiveGroups Layers 3 and 6; Mathlib `Subalgebra.centralizer`, `Algebra.adjoi
 ## Downstream consumers
 
 - ClassicalGroups Layer 4 consumes the Schur-polynomial identities of Layer 7 and its Frobenius
-  formula; Layer 8 here consumes its Layer 2 carrier.
+  formula; Layer 8 here consumes its §2.2 carrier.
 - LieHighestWeight Layer 9 consumes Layer 7's Schur polynomials and interlacing identities.
 - TensorProductCombinatorics consumes the skew tableaux, jeu de taquin, Littlewood–Richardson
   tableaux and rule, evacuation and the stable ring of §§7.1–7.2, 7.5.
@@ -1566,7 +1566,7 @@ ring along any group homomorphism: `Ind(X ⊗ Res Y) ≅ Ind(X) ⊗ Y`; §4.4 us
 Layer 2 owns the Schur functor `𝕊^λ(ℂᵈ)` as a `GLₔ`-subrepresentation of the tensor power, its
 tableau independence, its vanishing for more than `d` rows and the extremes `Symᵈ`, `⋀ᵈ`; Layer 4
 owns the theorem that `s_λ` is the torus character of the polynomial irreducible `V_λ`. §8.1 here
-consumes the Layer 2 carrier; Layer 7 here supplies the Schur-polynomial identities Layer 4 there
+consumes the §2.2 carrier; Layer 7 here supplies the Schur-polynomial identities Layer 4 there
 consumes.
 
 ### From TauCetiRoadmap.CharacterTheory
