@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -561,6 +562,70 @@ substitution; Alpha §1.2 for the topology.
         self.assertEqual(code, 0, output)
         self.assertIn("- [x] `Alpha.1.1` — §1.1 First (partial: #17; needs: none)",
                       b.read_text(encoding="utf-8"))
+
+    @staticmethod
+    def sync_step(step_id: str) -> tuple[dict, str]:
+        """The `env` and `run` script of the step `step_id` of the job in `sync-main.yml`."""
+        lines = (HERE.parent / "workflows" / "sync-main.yml").read_text(encoding="utf-8").splitlines()
+        i = lines.index(f"        id: {step_id}")
+        env, run, in_env = {}, [], False
+        while not lines[i].startswith("        run: |"):
+            if lines[i].startswith("          "):
+                if in_env:
+                    key, value = lines[i].strip().split(": ", 1)
+                    env[key] = value
+            else:
+                in_env = lines[i] == "        env:"
+            i += 1
+        for line in lines[i + 1:]:
+            if line.strip() and not line.startswith("          "):
+                break
+            run.append(line[10:])
+        return env, "\n".join(run)
+
+    def test_the_sync_stages_what_the_goals_carry_into_an_umbrella(self) -> None:
+        # main has a goal's `[x]` the umbrella's list does not: the umbrellas and goals steps of sync-main, run
+        # as written, stage the umbrella's list with the `[x]`; after a failed umbrella step they stage only goals
+        fam = "# Roadmap: fam\n\n### 1.1 Uses\n\n*Needs:* Alpha §1.2.\n"
+        for outcome, staged in (("success", ["goals/B-items.md", "umbrellas/U-targets.md"]),
+                                ("failure", ["goals/B-items.md"])):
+            root = self.tree(f"sync-{outcome}", {**SUPPLIERS, "Fam": fam},
+                             goals={"A": goal(("Alpha", ["1.2"])), "B": goal(("Alpha", ["1.1"]))})
+            (root / "umbrellas").mkdir()
+            (root / "umbrellas" / "U.toml").write_text('root = "Fam"\n', encoding="utf-8")
+            run = self.command(root)
+            subprocess.run([sys.executable, "-B", str(root / ".github" / "scripts" / "gen_umbrella.py"), "--fix"],
+                           capture_output=True, check=True)
+            self.assertEqual(run("--fix")[0], 0)
+            a = root / "goals" / "A-items.md"
+            a.write_text(a.read_text(encoding="utf-8").replace("- [ ] `Alpha.1.1`", "- [x] `Alpha.1.1`"),
+                         encoding="utf-8")
+            shim = root.parent / f"bin-{outcome}"
+            shim.mkdir()
+            (shim / "python3").symlink_to(sys.executable)
+            env = {**os.environ, "PATH": f"{shim}{os.pathsep}{os.environ['PATH']}", "PYTHONDONTWRITEBYTECODE": "1",
+                   "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com",
+                   "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.com"}
+            git = lambda *args: subprocess.run(["git", *args], cwd=root, env=env, capture_output=True, text=True,
+                                               check=True).stdout
+            git("init", "-q")
+            git("add", "-A")
+            git("commit", "-q", "-m", "main")
+            outputs = {}
+            for step_id in ("umbrellas", "goals"):
+                step_env, script = self.sync_step(step_id)
+                self.assertEqual(step_env, {"UMBRELLAS": "${{ steps.umbrellas.outcome }}"} if step_id == "goals"
+                                 else {})
+                out = root.parent / f"out-{outcome}-{step_id}"
+                out.touch()
+                r = subprocess.run(["bash", "-c", script], cwd=root, capture_output=True, text=True,
+                                   env={**env, "GITHUB_OUTPUT": str(out), "UMBRELLAS": outcome})
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                outputs[step_id] = out.read_text(encoding="utf-8")
+            self.assertEqual(git("diff", "--cached", "--name-only").split(), staged, outcome)
+            self.assertEqual(outputs, {"umbrellas": "", "goals": "changed=true\n"}, outcome)
+            if outcome == "success":
+                self.assertIn("- [x] `Alpha.1.1`", git("show", ":umbrellas/U-targets.md"))
 
     def test_command(self) -> None:
         root = self.tree("command", SUPPLIERS, goals={"Small": goal(("Alpha", ["1.2"]))})
