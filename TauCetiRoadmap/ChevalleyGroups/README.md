@@ -61,7 +61,7 @@ endomorphisms constructed here.
 Layers 0 to 2 are one lane, and Layers 3 to 7 build on it. Layer 4 needs Layer 3 (the big cell is
 proved from the Bruhat decomposition); Layers 5 and 6 both need Layer 4; Layer 7 needs Layers 4
 and 5. Layer 5 does not use Layer 7: the character maps of the exceptional isogenies are computed
-in Layer 5 from their action on the root subgroups. ReductiveGroups §9B owns the exceptional
+in Layer 5 from their action on the root subgroups. ReductiveGroups §9B.9 owns the exceptional
 isogenies as morphisms of group schemes and §7.1 below compares that morphism with the point map
 of §5.4, so there is no cycle between this roadmap and ReductiveGroups. Each *Needs:* line lists
 what its statement and its route use, so that a target proved by another route is not blocked
@@ -1260,7 +1260,7 @@ contracts):
 **Order of the comparisons.** Layer 3 proves the presentation and the point-group formulas on the
 model of Layer 2. §4.1 instantiates the generic flatness theorem and does not repeat a flatness
 construction. The exceptional point map of §5.4 and its character compatibility come from the field
-presentation, independently of algebraicity; ReductiveGroups §9B owns the exceptional isogenies as
+presentation, independently of algebraicity; ReductiveGroups §9B.9 owns the exceptional isogenies as
 morphisms of group schemes and §7.1 compares that morphism with §5.4 on points over fields. Layer 6
 owns the comparisons of Chevalley data on points over fields and their identification with the
 central isogenies of ReductiveGroups §9B.2. There is no cycle between §5.4 and Layer 7, nor between

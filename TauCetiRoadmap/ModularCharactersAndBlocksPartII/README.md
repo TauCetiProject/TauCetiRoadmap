@@ -1821,7 +1821,7 @@ projective multiplicity representation with factor set `β⁻¹`; §2.4 uses it 
 - §1.2: stable lattices, and the compatibility of reduction with restriction and induction.
 - §1.3: `existsUnique_blockIdempotent_map_residue`, the uniqueness of the central lift of a
   central idempotent of `k[G]` to `Z(O[G])`, and surjectivity of `Z(O[G]) → Z(k[G])`.
-- §2.1–2.2: Brauer characters, their induction formula and linear independence of `IBr(G)`.
+- §2.1–2.2: Brauer characters and their induction formula; §2.5: linear independence of `IBr(G)`.
 - §2.3: a field of characteristic `p` containing a primitive root of unity of order the `p'`-part
   of the exponent splits `G` and its subgroups, in particular the residue field of a splitting
   system, so central characters of simple modules take values in `k`; and the radical base change
