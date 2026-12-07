@@ -18,31 +18,33 @@ targets; discharging them finishes neither a layer nor the roadmap.
 
 *Models.* For an affine group scheme over a commutative ring `R` with flat coordinate Hopf algebra
 `O(G)`, rational cohomology `Hⁿ(G, M)` is `Extⁿ(R, M)` in Tau Ceti's abelian category
-`TauCeti.ComoduleCat R O(G)`, from the trivial comodule `R`, with Mathlib's `HasExt.standard`, and
-rational hypercohomology `Hⁿ(G, D)` of a complex `D` is `Hom(R, D[n])` in the derived category,
-with `HasDerivedCategory.standard`. This category has enough injectives (ReductiveGroups Layer
-1.1), so these are the right derived functors of invariants, which the README's Convention 2 and
-1.5 identify with the Hochschild complex. Lie algebra cohomology `Hⁿ(L, M)` is `Extⁿ_{U(L)}(k, M)` over the universal
-enveloping algebra, `k` a `U(L)`-module through the augmentation; the Chevalley–Eilenberg
-resolution `U(L) ⊗ Λ^• L` of `k` identifies it with the complex of the README's Convention 3. A
-rational `G`-module is a module over `Lie G` (the counit-derivation Lie algebra) through
-`TauCeti.Comodule.differential`. The jet group `J_N G` is the Weil restriction
+`TauCeti.ComoduleCat R O(G)`, from the trivial comodule `R`, in any universe `w` for which
+Mathlib's `HasExt.{w}` holds (`HasExt.standard` gives one). This category has enough injectives
+(ReductiveGroups Layer 1.1), so these are the right derived functors of invariants, which the
+README's Convention 2 identifies with the Hochschild complex. Lie algebra cohomology `Hⁿ(L, M)` is
+`Extⁿ_{U(L)}(k, M)` over the universal enveloping algebra, `k` a `U(L)`-module through the
+augmentation; the Chevalley–Eilenberg resolution `U(L) ⊗ Λ^• L` of `k` identifies it with the
+complex of the README's Convention 3. A rational `G`-module is a module over `Lie G` (the
+counit-derivation Lie algebra) through `TauCeti.Comodule.differential`. The jet group `J_N G` is the Weil restriction
 `Res_{(k[t]/t^N)/k}` of the base change of `G`, Tau Ceti's `TauCeti.Algebra.WeilRestriction`
 (README 5.1).
 
-*Stated below.* The degeneration of the hypercohomology spectral sequence for a complex with
-cohomology in one degree, over any commutative ring (1.5); Hochschild's theorem for smooth unipotent groups (3.3); the nonvanishing of the
-higher cohomology of the jet groups `J_N SL₂` for `N ≥ 2` (5.2); the isomorphism
-for a finite-dimensional Lie algebra `L` with trivial radical (that is, semisimple) in
-characteristic zero, the isomorphism `Hⁿ(L[t], k) ≅ Hⁿ(L, k)` (4.5; the README fixes the map as
-restriction to the constant currents), with its instance `Hⁿ(𝔰𝔩₂[t], k) ≅ Hⁿ(𝔰𝔩₂, k)` derived from
-it; and `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1` (4.5).
+*Stated below.* Hochschild's theorem for smooth unipotent groups (3.3); the nonvanishing of the
+higher cohomology of the jet groups `J_N SL₂` for `N ≥ 2` (5.2); for a finite-dimensional Lie
+algebra `L` with trivial radical (that is, semisimple) in characteristic zero, the isomorphism
+`Hⁿ(L[t], k) ≅ Hⁿ(L, k)` (4.5; the README fixes the map as restriction to the constant currents),
+with its instance `Hⁿ(𝔰𝔩₂[t], k) ≅ Hⁿ(𝔰𝔩₂, k)` derived from it; and `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1`
+(4.5).
 
 *Not stated here.*
 
-* The hypercohomology spectral sequence itself (1.5), with its grading: Mathlib has spectral
-  sequences (`CategoryTheory.SpectralSequence`) but not their convergence, which
-  SpectralSequencesAndConvergence supplies.
+* Rational hypercohomology of bounded-below complexes (1.5): its spectral sequence
+  `Hᵃ(G, H^b(D)) ⇒ H^{a+b}(G, D)` with its grading, and its computation by the Hochschild double
+  complex. Mathlib has spectral sequences (`CategoryTheory.SpectralSequence`) but not their
+  convergence, which SpectralSequencesAndConvergence supplies, and the Hochschild complex of a
+  comodule is absent at the pins. What remains statable, the collapse of the spectral sequence for
+  a complex with cohomology in one degree, holds for every complex in every abelian category with
+  a derived category and so tests nothing of 1.5.
 * The colimit theorem (1.3), the Hochschild–Serre spectral sequence (2.5) and the semidirect
   product isomorphism `Hⁿ(K ⋊ Q, M) ≅ Hⁿ(K, M)^Q` (2.6): they compare cohomology groups along the
   pullback maps of 1.2 and use the action of a quotient on `Hⁿ(N, M)`, both of which are targets
@@ -52,9 +54,9 @@ it; and `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1` (4.5).
 * The relative vanishing `Hⁿ(𝔤[t], 𝔤; k) = 0` for `n > 0` (4.5), Hochschild's theorem for
   connected groups (3.4) and the jet-group comparison (5.2): they are statements about relative
   Chevalley–Eilenberg cohomology, which neither pinned library has.
-* The Garland–Lepowsky theorem for parabolics of symmetrizable Kac–Moody algebras (4.4): neither
-  pinned library has Kac–Moody algebras, their integrable highest-weight modules or Lie algebra
-  homology, which KacMoody and 4.4 supply.
+* The Garland–Lepowsky theorem for the parabolics of symmetrizable Kac–Moody algebras whose Levi
+  factor is of finite type (4.4): neither pinned library has Kac–Moody algebras, their integrable
+  highest-weight modules or Lie algebra homology, which KacMoody and 4.4 supply.
 * Garland's decomposition of `Hⁿ(t𝔤[t], k)` as a graded `𝔤`-module and the Laplacian identity
   for `𝔰𝔩₂` (4.5): `Ext` over `U(t𝔤[t])` carries neither the action of `𝔤` nor the weight
   grading, and the pinned Chevalley–Eilenberg complex exists only in degrees at most two.
@@ -69,15 +71,13 @@ open scoped TensorProduct Polynomial
 
 namespace TauCetiRoadmap.CohomologyOfGroupSchemesAndCurrentAlgebras
 
-universe u
+universe u w
 
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
-/-! ## Rational cohomology, hypercohomology and Lie algebra cohomology -/
+/-! ## Rational cohomology and Lie algebra cohomology -/
 
 section Models
-
-attribute [local instance] HasDerivedCategory.standard
 
 variable (R : Type u) [CommRing R] (A : Type u) [CommRing A] [HopfAlgebra R A] [Module.Flat R A]
 
@@ -88,42 +88,15 @@ def trivialComodule : TauCeti.ComoduleCat.{u, u, u} R A :=
   TauCeti.ComoduleCat.of R A R
 
 /-- Rational cohomology `Hⁿ(G, M)` of the affine group scheme with flat coordinate Hopf algebra
-`A`, as `Extⁿ(R, M)` in the abelian category of `A`-comodules. -/
-def rationalCohomology (M : TauCeti.ComoduleCat.{u, u, u} R A) (n : ℕ) : Type (u + 1) :=
-  letI := HasExt.standard (TauCeti.ComoduleCat.{u, u, u} R A)
+`A`, as `Extⁿ(R, M)` in the abelian category of `A`-comodules, for any universe `w` in which these
+`Ext` groups exist. -/
+def rationalCohomology [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} R A)]
+    (M : TauCeti.ComoduleCat.{u, u, u} R A) (n : ℕ) : Type w :=
   Abelian.Ext (trivialComodule R A) M n
 
-instance (M : TauCeti.ComoduleCat.{u, u, u} R A) (n : ℕ) :
-    AddCommGroup (rationalCohomology R A M n) :=
-  letI := HasExt.standard (TauCeti.ComoduleCat.{u, u, u} R A)
+instance [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} R A)] (M : TauCeti.ComoduleCat.{u, u, u} R A)
+    (n : ℕ) : AddCommGroup (rationalCohomology.{u, w} R A M n) :=
   inferInstanceAs (AddCommGroup (Abelian.Ext (trivialComodule R A) M n))
-
-/-- Rational hypercohomology `Hⁿ(G, D)` of a cochain complex `D` of `A`-comodules (README 1.5),
-as `Hom(R, D[n])` in the derived category of `A`-comodules. For bounded-below `D` this is the
-hyper-derived functor of invariants. -/
-def rationalHypercohomology (D : CochainComplex (TauCeti.ComoduleCat.{u, u, u} R A) ℤ) (n : ℤ) :
-    Type (u + 1) :=
-  ShiftedHom ((DerivedCategory.singleFunctor _ 0).obj (trivialComodule R A))
-    (DerivedCategory.Q.obj D) n
-
-instance (D : CochainComplex (TauCeti.ComoduleCat.{u, u, u} R A) ℤ) (n : ℤ) :
-    AddCommGroup (rationalHypercohomology R A D n) :=
-  inferInstanceAs (AddCommGroup (ShiftedHom ((DerivedCategory.singleFunctor _ 0).obj
-    (trivialComodule R A)) (DerivedCategory.Q.obj D) n))
-
-/-- **Degeneration of the hypercohomology spectral sequence (1.5).** If a bounded-below complex
-`D` of comodules has cohomology only in degree `b₀`, then
-`H^{b₀ + m}(G, D) ≅ H^m(G, H^{b₀}(D))`: the spectral sequence
-`E₂^{a,b} = Hᵃ(G, H^b(D)) ⇒ H^{a+b}(G, D)` is concentrated in one row. The spectral sequence
-itself, with its convergence and its compatibility with gradings, is the README's target; the
-convergence of spectral sequences is SpectralSequencesAndConvergence vocabulary that the pinned
-libraries lack. -/
-theorem nonempty_rationalHypercohomology_addEquiv_of_isZero_homology
-    (D : CochainComplex (TauCeti.ComoduleCat.{u, u, u} R A) ℤ) (a : ℤ) [D.IsStrictlyGE a]
-    (b₀ : ℤ) (hD : ∀ b ≠ b₀, Limits.IsZero (D.homology b)) (m : ℕ) :
-    Nonempty (rationalHypercohomology R A D (b₀ + m) ≃+
-      rationalCohomology R A (D.homology b₀) m) :=
-  sorry
 
 /-- The Lie algebra `Lie G` of the group with coordinate Hopf algebra `A`: the counit-valued
 derivations, with Tau Ceti's bracket. -/
@@ -171,8 +144,9 @@ records only its target. -/
 theorem nonempty_rationalCohomology_addEquiv_of_smoothUnipotent [CharZero k]
     (U : TauCeti.FiniteTypeCommHopfAlgCat.{u, u} k)
     (hU : TauCeti.smoothUnipotentCommHopfAlgProperty k U)
+    [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} k U)]
     (M : TauCeti.ComoduleCat.{u, u, u} k U) (n : ℕ) :
-    Nonempty (rationalCohomology k U M n ≃+
+    Nonempty (rationalCohomology.{u, w} k U M n ≃+
       Abelian.Ext.{u} (trivialEnvelopingModule k (tangentLieAlgebra k U))
         (differentiatedModule k U M) n) :=
   sorry
@@ -247,8 +221,10 @@ abbrev jetSL₂ (N : ℕ) : Type u :=
 `N ≥ 2` the jet group `J_N SL₂` has nonzero rational cohomology with trivial coefficients in some
 positive degree (in degree `3(N − 1)`, the top degree of `t𝔰𝔩₂[t]/t^N`), although
 `H^*(L⁺SL₂, k) = k` (5.4). -/
-theorem exists_nontrivial_rationalCohomology_jetSL₂ [CharZero k] (N : ℕ) (hN : 2 ≤ N) :
-    ∃ n, 0 < n ∧ Nontrivial (rationalCohomology k (jetSL₂ k N) (trivialComodule k _) n) :=
+theorem exists_nontrivial_rationalCohomology_jetSL₂ [CharZero k] (N : ℕ) (hN : 2 ≤ N)
+    [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} k (jetSL₂ k N))] :
+    ∃ n, 0 < n ∧
+      Nontrivial (rationalCohomology.{u, w} k (jetSL₂ k N) (trivialComodule k _) n) :=
   sorry
 
 end Jets
