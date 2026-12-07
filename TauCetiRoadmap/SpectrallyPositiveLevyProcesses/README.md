@@ -686,7 +686,8 @@ two such `κ` agree at almost every `a`, hence at one, hence at all by scaling.
 
 **Checks.**
 
-- `α = 2`: `N^{(1)}` is `√2` times the normalized Brownian excursion (K11, p. 547).
+- `α = 2`: `N^{(1)}` is `√2` times the normalized Brownian excursion (K11, p. 547; stated in 6.3
+  as the comparison with ContinuumRandomTrees 4.3 and 5.5).
 - Negative control: `κ(a) = δ_{ω_a}` for one fixed excursion of each lifetime is scaling-compatible
   and carried by `{ζ = a}`, but does not integrate to `n`.
 
@@ -776,7 +777,8 @@ below builds this one directly.) Route (proved here):
 4. Uniqueness: laws on `[0, t]`, `t < 1`, and `f(1) = 0` fix the laws at a dense set of times
    containing `1` (SkorokhodSpace 1.4 on `[0, 1]`).
 
-**Checks.** At `t = 0` the density is `1`; `α = 2`: `√2` times the Brownian bridge. Negative control:
+**Checks.** At `t = 0` the density is `1`; `α = 2`: `√2` times the Brownian bridge (6.3,
+comparison with ContinuumRandomTrees). Negative control:
 the law with `f(1) = 1` instead satisfies the condition on every `[0, t]`, `t < 1`; the clause
 `f(1) = 0` excludes it.
 
@@ -806,9 +808,10 @@ p. 143, for the Brownian bridge.) Route (proved here):
    minimizing times would lie in one `[0, t]`. Continuity at `1` is `f(1−) = 0 = f(1)` (6.1).
 
 **Checks.** The path through `0, −1, 1, −1, 0` of SkorokhodSpace 3.4's Checks has two minimum times;
-the bridge gives such paths probability `0`. Negative control for the gap: adjacent blocks `[0, r]`
-and `[r, r']` share the value `X_r`, and both minima equal `X_r` when it is the minimum, so a
-density of `X_r` does not separate them.
+the bridge gives such paths probability `0`. At `α = 2` the statement is also ContinuumRandomTrees
+4.2's unique minimum of the Brownian bridge, carried to `B` (6.3, comparison). Negative control
+for the gap: adjacent blocks `[0, r]` and `[r, r']` share the value `X_r`, and both minima equal
+`X_r` when it is the minimum, so a density of `X_r` does not separate them.
 
 *Needs:* 1.4, 2.4, 6.1; LevyProcesses 5.1; SkorokhodSpace 3.4.
 
@@ -892,9 +895,65 @@ conditioned to stay positive.) Route, after M01, with `Y = −X`:
       The post-minimum piece followed by the raised pre-minimum piece is the Vervaat transform, so
       with 5.1 that of `B_v` has the law `n(· | ζ = v)` for almost every `v`: M01's Proposition 1.
 
+*Comparison with ContinuumRandomTrees at `α = 2`.* ContinuumRandomTrees states the Brownian case in
+`C([0, 1])`, with laws determined by marginals and Vervaat's theorem proved through uniform plane
+trees. The names in this paragraph that are not SkorokhodSpace's or this roadmap's are
+ContinuumRandomTrees' own, cited and not declared here: its statement abbreviation
+`IsBrownianBridge` for a standard Brownian bridge `b : Ω → C(I, ℝ)` (4.2; a centred Gaussian process
+with covariance `s ∧ t − st`), its `IsBrownianOnUnit` for standard Brownian motion on `[0, 1]` (4.2),
+its continuous Vervaat transform `vervaat`, written `V` (4.1: drift removed, then shifted to the first
+minimum), and its `IsNormalizedExcursion`, the marginals `excursionDensity` (4.3). Let `b` be such a
+bridge, `Q` the law of 1.4 at `α = 2` (that of `√2` times Brownian motion, on `D`), `N^{(1)}` its
+normalized excursion law (5.2), `B` its bridge law (6.1), and `ι = CadlagUnit.ofContinuous`
+(SkorokhodSpace 1.3). Prove in prose:
+
+1. `B` is the law of `ι(√2 b)`.
+2. `N^{(1)} ∘ (Cadlag.restrictUnit 1)⁻¹`, the normalized excursion read on `[0, 1]`, is the law of
+   `ι(√2 V(b))`. With ContinuumRandomTrees 5.5 (`IsBrownianBridge.isNormalizedExcursion_vervaat`)
+   and the uniqueness of 4.3 (`IsNormalizedExcursion.map_eq`), it is the image under `ι` of the law
+   of `√2 e` for every almost everywhere measurable normalized excursion `e` of ContinuumRandomTrees
+   4.3: at `α = 2`, 5.2's `N^{(1)}` is `√2` times that roadmap's excursion.
+3. At `α = 2`, 6.2 is ContinuumRandomTrees 4.2's unique minimum
+   (`IsBrownianBridge.ae_existsUnique_argmin`), carried to `B` by 1.
+
+Route (proved here):
+
+1. `Q ∘ (Cadlag.restrictUnit 1)⁻¹` is the law of `ι(√2 W)`, `W` standard Brownian motion on
+   `[0, 1]`: both start at `0` with independent `N(0, 2(t − s))` increments (1.4), and evaluations
+   determine laws on `D([0,1];ℝ)` (SkorokhodSpace 1.4). `ι` commutes with stopping:
+   `stopUnit t (ι g) = ι(g(min(·, t)))`, ContinuumRandomTrees' `stopAt t g`. At `α = 2`,
+   `p_s(y) = (4πs)^{−1/2}e^{−y²/(4s)}`, so the
+   weight of 6.1 at the path `√2 W` is `p_{1−t}(−√2 W_t)/p_1(0) = p^W_{1−t}(W_t, 0)/p^W_1(0, 0)`, with
+   ContinuumRandomTrees' Gaussian kernel `p^W` (`heatKernel`): the factors `2^{−1/2}` cancel and the
+   kernel is even. So ContinuumRandomTrees 4.2's density of `b` before time `t`
+   (`IsBrownianBridge.map_stopAt_eq_withDensity`), tested on `g ↦ F(ι(√2 g))`, is 6.1's identity for
+   the law of `ι(√2 b)`, which is a probability measure (`b` is almost everywhere measurable,
+   ContinuumRandomTrees 4.2, and `ι` is continuous) with `f(1) = √2 b(1) = 0` almost surely (variance
+   `0`). The uniqueness in 6.1 gives `B`.
+2. For a continuous `g` with `g(0) = g(1)`, ContinuumRandomTrees' `driftCorrected g` is `g`, and its 4.1
+   comparison with SkorokhodSpace 3.4 reads `ι(V g) = CadlagUnit.vervaat (ι g)`. `V(√2 g) = √2 V(g)`:
+   scaling by `√2` keeps the minimizing times and commutes with drift removal. With `b(0) = b(1) = 0`,
+   the law of `CadlagUnit.vervaat` under `B` (1) is that of `ι(√2 V(b))`, and 6.3 identifies it with
+   `N^{(1)} ∘ (Cadlag.restrictUnit 1)⁻¹`. The second sentence of 2 adds ContinuumRandomTrees 5.5 and
+   4.3: `V(b)` and every such `e` have the same law on `C(I, ℝ)`.
+3. A path `ι(√2 g)` with `g` continuous has left limits equal to its values (at `0`, Mathlib's
+   `Function.leftLim` is the value), so 6.2's infimum condition is attainment of the minimum. Almost
+   surely `b(0) = b(1) = 0` and the minimizing time is unique (ContinuumRandomTrees 4.2), so it is
+   neither `0` nor `1`, which would both be minimizing times; `ι(√2 b)` is continuous there and at
+   `1`. These are 6.2's conclusions for `B` (1).
+
+The comparison is stated in this README only, with no declaration in `Suggested.lean`, which does not
+import ContinuumRandomTrees. 6.1–6.3 and 5.2 keep their own routes at every `α ∈ (1, 2]`.
+
 **Checks.**
 
-- `α = 2`: `√2` times Vervaat's theorem (V79, Theorem 1, p. 143; LPT, Theorem 1.1, p. 2).
+- `α = 2`: `√2` times Vervaat's theorem (V79, Theorem 1, p. 143; LPT, Theorem 1.1, p. 2), stated
+  above as the comparison with ContinuumRandomTrees 5.5.
+- Comparison, `t = ½`: under `B`, `f(½) ∼ N(0, ½)`: 6.1's weight `p_{½}(−x)/p_1(0)` times the
+  density of `X_{½} ∼ N(0, 1)` is `π^{−1/2}e^{−x²}`; and `√2 b(½) ∼ N(0, 2 · ¼)`. Under `N^{(1)}`,
+  `E ω(½) = √2 · √(2/π) = 2/√π ≈ 1.1284`, from the density `(8√2/√π) x² e^{−2x²}` of `V(b)(½)`
+  (ContinuumRandomTrees 4.3, 5.5, Checks). Negative control for the factor: without `√2`, `b(½)` has
+  variance `¼ ≠ ½`, and the law of `ι(b)` fails 6.1's identity at `t = ½`.
 - Negative control: at a continuous minimizing time `g ∈ (0, 1)` of a path with `f(0) = 0`,
   SkorokhodSpace 3.4's formula gives `vervaat f (1) = f(g) + f(1) − m − f(0) = f(1)`. For the
   unconditioned `X` on `[0, 1]` that time is unique and not `0` (6.2, step 1), and not `1`: by
@@ -902,7 +961,8 @@ conditioned to stay positive.) Route, after M01, with `Y = −X`:
   upward regularity (2.4). So `vervaat(X)(1) = X_1 ≠ 0` almost surely (a density), and the image
   is not `N^{(1)}`: the bridge condition is needed.
 
-*Needs:* 1.4, 2.2, 2.4, 3.3, 4.2–4.4, 5.1, 5.2, 6.1, 6.2; SkorokhodSpace 1.3, 1.4, 3.4.
+*Needs:* 1.4, 2.2, 2.4, 3.3, 4.2–4.4, 5.1, 5.2, 6.1, 6.2; SkorokhodSpace 1.3, 1.4, 3.4;
+ContinuumRandomTrees 4.1–4.3, 5.5 (the comparison at `α = 2` only).
 
 ### Examples
 
@@ -911,8 +971,9 @@ conditioned to stay positive.) Route, after M01, with `Y = −X`:
 
 ### Dependencies
 
-Layers 1–5; LevyProcesses 5.1; SkorokhodSpace 1.3, 1.4, 1.5, 3.4; Mathlib's Ionescu-Tulcea theorem.
-Within the layer, each item uses the earlier ones.
+Layers 1–5; LevyProcesses 5.1; SkorokhodSpace 1.3, 1.4, 1.5, 3.4; Mathlib's Ionescu-Tulcea theorem;
+ContinuumRandomTrees 4.1–4.3, 5.5, for the comparison at `α = 2` in 6.3 only. Within the layer, each
+item uses the earlier ones.
 
 ## Downstream consumers
 
@@ -943,6 +1004,11 @@ and Lévy laws on `D` (SkorokhodSpace); Poisson random measures and their Laplac
 `S₀` (StandardDistributions, Tau Ceti); the Poisson process (StochasticCalculus,
 MarkovChainsAndRenewal). Compared here and not used: the hitting-time theorem of
 BranchingProcessesAndRandomGraphs 1.1.
+
+At `α = 2`, 5.2 and 6.1–6.3 are `√2` times ContinuumRandomTrees' 4.2, 4.3 and 5.5 (the Brownian bridge
+and its unique minimum, the normalized excursion, Vervaat's theorem), which owns them in `C([0, 1])`
+through marginals, by a route through uniform plane trees; this roadmap states the comparison (6.3)
+and uses ContinuumRandomTrees for it alone.
 
 Not treated here: the Lévy–Itô decomposition; the general Wiener–Hopf factorization and ladder
 processes for arbitrary Lévy processes (2.3, step 1, proves the case needed); scale functions
@@ -1028,6 +1094,20 @@ negative processes, except as `−X`.
 
 - 7.2: for `λ > 0`, stationary independent increments with `P(N_h = 1) = λh + o(h)` and
   `P(N_h ≥ 2) = o(h)` characterize the rate-`λ` Poisson process (4.2 treats `λ = 0` separately).
+
+### From TauCetiRoadmap.ContinuumRandomTrees
+
+For the comparison at `α = 2` in 6.3 only, in prose; `Suggested.lean` neither imports these names nor
+declares any for the comparison.
+
+- 4.1 `vervaat`, `driftCorrected`, and the comparison with SkorokhodSpace 3.4: the càdlàg path
+  `CadlagUnit.ofContinuous (vervaat g)` is `CadlagUnit.vervaat` of
+  `CadlagUnit.ofContinuous (driftCorrected g)`.
+- 4.2 the statement abbreviations `IsBrownianBridge` and `IsBrownianOnUnit`; `heatKernel`, `stopAt`;
+  `IsBrownianBridge.aemeasurable`, `IsBrownianBridge.map_stopAt_eq_withDensity`,
+  `IsBrownianBridge.ae_existsUnique_argmin`.
+- 4.3 `IsNormalizedExcursion`, `excursionDensity`, `IsNormalizedExcursion.map_eq`.
+- 5.5 `IsBrownianBridge.isNormalizedExcursion_vervaat`.
 
 ## Prior formalization
 
