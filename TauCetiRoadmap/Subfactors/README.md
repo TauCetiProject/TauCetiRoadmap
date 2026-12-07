@@ -654,7 +654,7 @@ Prove the consequences used later.
 - At `δ = √2` (m = 4), `[4] = 0`, and the trace vanishes on `f_3` without becoming negative.
 
 *Needs:* 3.1 and the normal form, Markov uniqueness, quantum integers, Jones–Wenzl projections and trace radical of 3.2; Tau Ceti
-`lift`, `lift_e`, `hom_ext`; CStarAlgebras C5; VonNeumannAlgebras V4.Normality, Layer 6.
+`lift`, `lift_e`, `hom_ext`; CStarAlgebras Layer 5; VonNeumannAlgebras V4.Normality, Layer 6.
 
 ### 3.4 The Temperley–Lieb action in the Jones tower
 

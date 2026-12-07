@@ -110,7 +110,7 @@ are preserved by restriction to subalgebras, by stabilization and by composition
 map on either side, retaining the hypotheses needed to extend maps to multiplier algebras
 (nondegeneracy). Prove that approximately unitarily equivalent maps induce the same map on
 `K₀` and `K₁`; do not assert that they have the same KK-class. *Needs:* Mathlib `unitary`,
-`NonUnitalStarAlgHom`; CStarAlgebras C1 (multiplier algebras); OperatorKTheory K1–K2.
+`NonUnitalStarAlgHom`; CStarAlgebras Layer 1 (multiplier algebras); OperatorKTheory K1–K2.
 
 **Checks.**
 
@@ -157,7 +157,7 @@ finite-dimensional, J the closure of an increasing union of closed ideals `J_n�
 finite-stage lifting). Prove the finite-stage perturbation result for maps into a C*-inductive
 limit: a map from F into the limit is approximately unitarily equivalent, by a unitary close to
 1, to a map into a finite stage. These lemmas supply the passage from local finite-dimensional
-approximation to nested subalgebras in §2.1. *Needs:* CStarAlgebras C5 (inductive limits), C9
+approximation to nested subalgebras in §2.1. *Needs:* CStarAlgebras Layer 5 (inductive limits), Layer 9
 (matrix-unit stability); VonNeumannAlgebras *Type I and finite-dimensional algebras*.
 
 **Checks.**
@@ -215,7 +215,7 @@ unital A, B and *-homomorphisms `φ:A→B`, `ψ:B→A` with `ψφ` approximately
 to `id_A` and `φψ` to `id_B` (unitaries in A and in B respectively), there is a *-isomorphism
 `A≅B` approximately unitarily equivalent to φ (Kirchberg–Phillips, Lemma 0.6 for the
 isomorphism; Rørdam, §2.3 for the equivalence to φ). The hypotheses force φ and ψ to be unital.
-*Needs:* §1.1; CStarAlgebras C5 (inductive limits), C9 (finite-dimensional intertwining).
+*Needs:* §1.1; CStarAlgebras Layer 5 (inductive limits), Layer 9 (finite-dimensional intertwining).
 
 **Checks.**
 
@@ -256,7 +256,7 @@ C*-algebras with (possibly noninjective) connecting maps. Use §1.3 to make the 
 subalgebras nested while including a previously specified finite-dimensional subalgebra
 (Bratteli, Theorem 2.2, second statement). For unital AF algebras obtain presentations by unital
 subalgebras and unital maps. *Needs:* Mathlib `NonUnitalStarSubalgebra`, `FiniteDimensional`,
-`TopologicalSpace.SeparableSpace`; §1.3; CStarAlgebras C5.
+`TopologicalSpace.SeparableSpace`; §1.3; CStarAlgebras Layer 5.
 
 **Checks.**
 
@@ -319,7 +319,7 @@ ideals and quotients; Rørdam, §1.2). Deduce invariance under strong Morita equ
 separable algebras through HilbertModules H3–H4 (Morita equivalent separable algebras are stably
 isomorphic). Use projection corners and §1.3's perturbation estimates for hereditary subalgebras
 rather than assuming their intersections with the chosen finite stages are dense. Compute the
-diagrams and ordered K₀ maps in these constructions. *Needs:* §1.3, §2.2; CStarAlgebras C1
+diagrams and ordered K₀ maps in these constructions. *Needs:* §1.3, §2.2; CStarAlgebras Layer 1
 (hereditary subalgebras, ideals), C5 (tensor products, inductive limits); HilbertModules Layers 3–4.
 
 **Checks.**
@@ -573,7 +573,7 @@ subalgebras. Define the stabilized relation in `A⊗K` and compare finite matrix
 For projections prove equivalence with Murray–von Neumann subequivalence: `p≼q` iff some v has
 `v*v=p` and `vv*≤q`. A complete Cuntz-semigroup classification theory is outside this roadmap.
 *Needs:* Mathlib `AntisymmRel`, continuous functional calculus, `IsStarProjection`;
-CStarAlgebras C1 (hereditary subalgebras).
+CStarAlgebras Layer 1 (hereditary subalgebras).
 
 **Checks.**
 
@@ -616,7 +616,7 @@ every positive b. Establish real rank zero, proper infiniteness of every nonzero
 approximate units of projections. Prove invariance under nonzero hereditary subalgebras, full
 corners, stabilization and strong Morita equivalence, and permanence under nonzero sequential
 inductive limits of simple purely infinite algebras, stating nonzeroness of the limit separately
-when connecting maps may vanish. *Needs:* §4.1, §4.2; CStarAlgebras C1; HilbertModules Layers 3–4.
+when connecting maps may vanish. *Needs:* §4.1, §4.2; CStarAlgebras Layer 1; HilbertModules Layers 3–4.
 
 **Checks.**
 
@@ -639,7 +639,7 @@ tensor criterion: for simple A, B, if A is not stably finite and B is not of typ
 `A⊗min B` is simple and purely infinite (Rørdam, §4.1). Supply the non-type-I
 matrix-compression construction used with the slice lemma, and handle elementary simple
 algebras (`K(H)`) by stabilization. Obtain the tensor permanence results used for O₂ and O∞
-absorption in Layer 6. *Needs:* §4.1–§4.3; CStarAlgebras C5 (minimal tensor products);
+absorption in Layer 6. *Needs:* §4.1–§4.3; CStarAlgebras Layer 5 (minimal tensor products);
 HilbertModules Layer 3.
 
 **Checks.**
@@ -722,7 +722,7 @@ ultrapowers. Develop bounded representatives, functoriality, relative commutants
 reindexing. Prove projection lifting and, for unital A, unitary and isometry lifting in these
 quotients. Prove that `Aω` is purely infinite simple when A is unital purely infinite simple,
 using uniform comparison estimates rather than only pointwise simplicity (Rørdam, Chapter 6).
-*Needs:* CStarAlgebras C5; §4.3; Mathlib `Filter.Ultrafilter`.
+*Needs:* CStarAlgebras Layer 5; §4.3; Mathlib `Filter.Ultrafilter`.
 
 **Checks.**
 
@@ -800,8 +800,8 @@ operator system `E⊂A` and `ε>0`, there are `δ<ε` and n such that whenever `
 `‖TV−W‖<ε` (Kirchberg–Phillips, Lemma 1.10); exactness enters through the nuclear embedding of
 A into `B(H)`. Deduce the ultraproduct representative version with its finite matrix-level
 inverse bounds, and, when `B₁=B₂` is a Kirchberg algebra, the corresponding isometric
-compressions. *Needs:* CStarAlgebras C3–C4 (operator systems, Arveson extension, CP
-dilations), C6–C7 (nuclearity, exactness); §4.5, §5.1.
+compressions. *Needs:* CStarAlgebras Layers 3–4 (operator systems, Arveson extension, CP
+dilations), Layers 6–7 (nuclearity, exactness); §4.5, §5.1.
 
 **Checks.**
 
@@ -855,7 +855,7 @@ using CStarAlgebras C8 and C9's cone theorem. Then remove quasidiagonality by th
 crossed-product and lifting constructions of §5.7–§5.8. Retain the exact nonnuclear case: the
 Choi–Effros lift for a nuclear domain alone does not prove the theorem. Check injectivity by
 norm estimates at every stage and prove the unitalization and corner reductions. *Needs:*
-§5.1–§5.5; CStarAlgebras C7–C9; OperatorAlgebraDynamics D6.
+§5.1–§5.5; CStarAlgebras Layers 7–9; OperatorAlgebraDynamics D6.
 
 **Checks.**
 
@@ -883,7 +883,7 @@ apply the lemma. Verify the tensor-continuity hypothesis explicitly: use Operato
 D2's identification of `(D⋊σℤ)⊗min B(ℓ²)` with `(D⊗min B(ℓ²))⋊(σ⊗id)ℤ` and the approximately
 implementing unitaries `uₙ⊗1` to construct the tensor-level covariant map into the
 corresponding quotient (Kirchberg–Phillips, Lemma 2.6), and identify it with the algebraic
-tensor map on generators. *Needs:* §5.1; CStarAlgebras C5, C7; OperatorAlgebraDynamics D1–D2.
+tensor map on generators. *Needs:* §5.1; CStarAlgebras Layer 5, Layer 7; OperatorAlgebraDynamics D1–D2.
 
 **Checks.**
 
@@ -916,7 +916,7 @@ formula, and transport the u.c.p. lift by the same coordinate maps. The resultin
 successive corrections embed the crossed product in `O₂`. Finally use equivalence of nonzero
 projections in `O₂` (`K₀(O₂)=0`, §4.5) to identify the resulting corner with `O₂` and obtain a
 unital embedding of A. This proof uses no classification theorem from Layers 7–8. *Needs:*
-§4.5, §5.3, §5.6, §5.7; CStarAlgebras C9; OperatorAlgebraDynamics D2–D3; HilbertModules Layer 3
+§4.5, §5.3, §5.6, §5.7; CStarAlgebras Layer 9; OperatorAlgebraDynamics D2–D3; HilbertModules Layer 3
 (imprimitivity).
 
 **Checks.**
@@ -949,7 +949,7 @@ For every nonzero simple separable unital nuclear A prove `A⊗O₂≅O₂` (Rø
 approximately inverse maps and apply §1.5's intertwining. Prove the stable version
 `A⊗O₂≅O₂⊗K` for stable Kirchberg A. Nuclearity and simplicity are hypotheses of absorption;
 exactness alone suffices only for §5.6's embedding theorem. *Needs:* §1.5, §4.4, §5.5, §5.6;
-CStarAlgebras C5–C6.
+CStarAlgebras Layers 5–6.
 
 **Checks.**
 
@@ -970,7 +970,7 @@ finite-set approximately central maps, the unitary corrections and the intertwin
 multiplier representatives for nonunital A. If D is isomorphic to its infinite tensor power,
 prove the converse. Do not replace the half-flip hypothesis by a claim that the full flip
 automorphism of `D⊗D` is approximately inner without proving that stronger assertion.
-*Needs:* §1.5, §5.1, §5.3; CStarAlgebras C1 (multiplier algebras), C5–C6.
+*Needs:* §1.5, §5.1, §5.3; CStarAlgebras Layer 1 (multiplier algebras), Layers 5–6.
 
 **Checks.**
 
@@ -1011,7 +1011,7 @@ each commuting with F to within ε (Rørdam, Chapter 7). Prove it by lifting iso
 and a diagonal choice, using §4.2's proper-infiniteness criterion for the unit of `Aω∩A′`.
 Deduce that `O∞` absorption passes to unital sequential inductive limits, by approximating finite
 sets from a stage. Keep this unital argument distinct from the multiplier formulation for
-nonunital A. *Needs:* §4.2, §5.1, §6.3; CStarAlgebras C5.
+nonunital A. *Needs:* §4.2, §5.1, §6.3; CStarAlgebras Layer 5.
 
 **Checks.**
 
@@ -1064,7 +1064,7 @@ image-fullness under composition, full corners and stabilization. For stable B u
 isometries `s₁,s₂` with orthogonal ranges summing to 1 to define the Cuntz sum
 `φ⊕ψ=Ad(s₁)φ+Ad(s₂)ψ`; prove independence of the isometries up to unitary equivalence in
 `M(B)`, associativity, commutativity, and agreement with addition in KK (Phillips, §1).
-*Needs:* CStarAlgebras C1; HilbertModules Layer 4; OperatorKTheory K5.
+*Needs:* CStarAlgebras Layer 1; HilbertModules Layer 4; OperatorKTheory K5.
 
 **Checks.**
 
@@ -1097,7 +1097,7 @@ asymptotically unitarily equivalent to a full *-homomorphism (Phillips, Theorem 
 Corollary 2.3.10). Give the path constructions and estimates using Cuntz isometries, the `O₂`
 shift homotopy and absorption; the replacement of an asymptotic morphism by a homomorphism is a
 proved result, not part of the definition. Use K9's reparameterization to pass between `[1,∞)`
-and `[0,∞)`. *Needs:* §1.1, §4.5, §5.3, §6.3, §7.1; OperatorKTheory K9; CStarAlgebras C6.
+and `[0,∞)`. *Needs:* §1.1, §4.5, §5.3, §6.3, §7.1; OperatorKTheory K9; CStarAlgebras Layer 6.
 
 **Checks.**
 
@@ -1243,7 +1243,7 @@ maps of signed degree and orthogonal matrix blocks, where column finiteness and 
 convergence give a bounded *-homomorphism even for infinite-rank resolutions. The mapping cone
 then has `K₀=G` and `K₁=0` by the six-term sequence. Combine this construction with its
 suspension to obtain `K₀=G₀`, `K₁=G₁` with the chosen identifications. *Needs:* OperatorKTheory
-K2–K3, K8; CStarAlgebras C5.
+K2–K3, K8; CStarAlgebras Layer 5.
 
 **Checks.**
 
@@ -1283,7 +1283,7 @@ endomorphism θ of B factoring through `O₂` using §5.6, with KK-class 0. With
 pair in B form the injective unital endomorphism `φ(b)=s₁bs₁*+s₂θ(b)s₂*`. Prove `KK(φ)=1` and
 that every nonzero positive element has full image. The sequential limit is simple, separable
 and nuclear; prove that `O∞` absorption passes to the limit by §6.4's finite-set criterion, so
-the limit is a Kirchberg algebra. *Needs:* §5.6, §6.4, §7.1; CStarAlgebras C1, C5–C6;
+the limit is a Kirchberg algebra. *Needs:* §5.6, §6.4, §7.1; CStarAlgebras Layer 1, Layers 5–6;
 OperatorKTheory K5–K7.
 
 **Checks.**
@@ -1309,7 +1309,7 @@ KK-identity system of §8.5 the bonding maps are the identity in both degrees; p
 odd-degree lim¹ vanishes and that the limit map induces isomorphisms on `KK(−,D)` for each
 separable D, and conclude by the Yoneda argument in the KK-category that it is a
 KK-equivalence. Do not substitute ordinary continuity of KK. *Needs:* §8.5; AlgebraicTopology
-Stage 6.0; OperatorKTheory K5–K6; CStarAlgebras C5.
+Stage 6.0; OperatorKTheory K5–K6; CStarAlgebras Layer 5.
 
 **Checks.**
 

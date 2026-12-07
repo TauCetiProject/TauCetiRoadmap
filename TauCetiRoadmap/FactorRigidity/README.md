@@ -120,7 +120,7 @@ interior tensor product after normal completion.
   correspondence `L²(M)⊗L²(M)` of dimension 16; the identity correspondence has dimension 4.
 - For `φ = 0` the correspondence is `0` and `ξ_φ = 0`, so the degenerate case is not excluded.
 
-*Needs:* §1.1; CStarAlgebras §C4; HilbertModules Layer 3; Subfactors §S1 (fusion).
+*Needs:* §1.1; CStarAlgebras Layer 4; HilbertModules Layer 3; Subfactors §S1 (fusion).
 
 ### 1.3 Weak containment
 
@@ -159,7 +159,7 @@ containment.
   in one copy without embedding into it. For `M = L(F₂)` the coarse correspondence does not weakly
   contain `L²(M)`.
 
-*Needs:* §§1.1–1.2; CStarAlgebras §C5 (minimal and maximal norms); VonNeumannAlgebras §V13b
+*Needs:* §§1.1–1.2; CStarAlgebras Layer 5 (minimal and maximal norms); VonNeumannAlgebras §V13b
 (commuting-representation minimal-norm criterion).
 
 ### Examples
@@ -343,7 +343,7 @@ Property (T) of `M` is the case `B = M`.
   Layer 3.2 and the group-algebra comparison above, while `ℤ²⋊SL₂(ℤ)` lacks property (T) because it
   surjects onto the infinite Haagerup group `SL₂(ℤ)`.
 
-*Needs:* §3.1; Layer 1; CStarAlgebras §C4 (Schwarz inequality, used through Layer 4.2's subunital
+*Needs:* §3.1; Layer 1; CStarAlgebras Layer 4 (Schwarz inequality, used through Layer 4.2's subunital
 form).
 
 ### 3.4 Spectral gap and fullness
@@ -448,7 +448,7 @@ pointwise in `L²` whose `L²` implementers are compact (Anantharaman–Popa, De
 - `id` on a diffuse `M` is not an admissible approximant: its implementer `1` on infinite-dimensional
   `L²(M)` is not compact.
 
-*Needs:* §4.1; Layer 1; CStarAlgebras §C4 (Stinespring).
+*Needs:* §4.1; Layer 1; CStarAlgebras Layer 4 (Stinespring).
 
 ### 4.3 Relative Haagerup approximation
 

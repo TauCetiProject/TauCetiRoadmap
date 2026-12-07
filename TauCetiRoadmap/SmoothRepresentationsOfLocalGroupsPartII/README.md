@@ -599,7 +599,7 @@ One proof route is as follows. At each compact open level, apply smooth uniform 
 
 For G compact the theorem says irreducible unitary representations are finite-dimensional, as in Peter–Weyl. For a discrete group that is not virtually abelian, irreducible unitary representations need not have finite-dimensional K-fixed spaces (K = {e}); reductivity of G is used through uniform admissibility.
 
-*Needs:* SRU.2 / hilbert-completion; SRU.2 / unitary-structure-unique; SRU.0 / smooth-vectors-unitary; SmoothRepresentationsOfLocalGroups SR.3a / uniform-admissibility; SmoothRepresentationsOfLocalGroups SR.1 / hecke-module-equivalence; CStarAlgebras C2, polynomial-identity contract.
+*Needs:* SRU.2 / hilbert-completion; SRU.2 / unitary-structure-unique; SRU.0 / smooth-vectors-unitary; SmoothRepresentationsOfLocalGroups SR.3a / uniform-admissibility; SmoothRepresentationsOfLocalGroups SR.1 / hecke-module-equivalence; CStarAlgebras Layer 2, polynomial-identity contract.
 
 ### 2.7 The unitary dual as unitarizable smooth representations (*unitary-dual-smooth*)
 
@@ -672,7 +672,7 @@ One proof route is as follows. Use the bounded-trace supplier theorem after the 
 
 For a constant sequence πₙ = σ, S = {σ}, n_σ = 1 and L = C = {[σ]}. For SL₂(ℚ_p) and complementary series πₙ converging to the endpoint, lim `Θ_(πₙ)` = Θ_1 + Θ_St, so S = {1, St} = L[πₙ]: the limit set has two points, reflecting that the unitary dual is not Hausdorff.
 
-*Needs:* SRU.3 / character-weak-convergence; SRU.3 / characters-linearly-independent; SRU.1 / fell-topology; SRU.2 / unitary-dual-smooth; SmoothRepresentationsOfLocalGroups SR.3a / uniform-admissibility; CStarAlgebras C2, bounded-trace contract.
+*Needs:* SRU.3 / character-weak-convergence; SRU.3 / characters-linearly-independent; SRU.1 / fell-topology; SRU.2 / unitary-dual-smooth; SmoothRepresentationsOfLocalGroups SR.3a / uniform-admissibility; CStarAlgebras Layer 2, bounded-trace contract.
 
 ### 3.4 Tadić: compactness of tempered characters and continuity of supports (*tadic-tempered-limits*)
 
@@ -684,7 +684,7 @@ One proof route is as follows. Diagonal extraction over a countable system of co
 
 For M = T a split torus, the τₙ are unitary characters; the theorem reduces to compactness of the unitary unramified characters together with finiteness of characters of T ∩ K of bounded conductor at fixed level. Without temperedness the conclusion fails: `|·|^(n)` on ℚ_p^× has no weakly convergent subsequence of characters. On F^×, unitary characters of conductor n have distribution characters eventually zero on each fixed test function; the limit representation is 0 and has no cuspidal support.
 
-*Needs:* SRU.3 / character-weak-convergence; SmoothRepresentationsOfLocalGroups SR.3; SmoothRepresentationsOfLocalGroups SR.3 / cuspidal-support; SmoothRepresentationsOfLocalGroups SR.3 / unramified-characters; SmoothRepresentationsOfLocalGroups SR.3 / bernstein-components; SmoothRepresentationsOfLocalGroups SR.3 / finite-type-corners; SRU.3 / milicic-limits; SRU.3 / fell-convergence-bernstein-centre; CStarAlgebras C2, bounded-trace contract; SmoothRepresentationsOfLocalGroups SR.3.3, tempered-local-topology contract.
+*Needs:* SRU.3 / character-weak-convergence; SmoothRepresentationsOfLocalGroups SR.3; SmoothRepresentationsOfLocalGroups SR.3 / cuspidal-support; SmoothRepresentationsOfLocalGroups SR.3 / unramified-characters; SmoothRepresentationsOfLocalGroups SR.3 / bernstein-components; SmoothRepresentationsOfLocalGroups SR.3 / finite-type-corners; SRU.3 / milicic-limits; SRU.3 / fell-convergence-bernstein-centre; CStarAlgebras Layer 2, bounded-trace contract; SmoothRepresentationsOfLocalGroups SR.3.3, tempered-local-topology contract.
 
 ### 3.5 Fell convergence implies convergence in the Bernstein centre (*fell-convergence-bernstein-centre*)
 

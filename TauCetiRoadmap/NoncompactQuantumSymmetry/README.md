@@ -76,7 +76,7 @@ For the trivial group, C*(G)=ℂ and the nonzero trivial representation has supp
 
 ### Dependencies
 
-Tau Ceti `TauCeti.CStarAction.CovariantRepresentation`, `TauCeti.CStarAction.CovariantRepresentation.integratedFull`, `TauCeti.CStarAction.FullCrossedProduct` with `TauCeti.CStarAction.FullCrossedProduct.norm_le_iff` and `TauCeti.CStarAction.FullCrossedProduct.groupMultiplier`, and `NonUnitalStarAlgHom.multiplierExtension`; OperatorAlgebraDynamics D1 (restriction to closed subgroups, recovery of covariant pairs), D3 and D4.Harmonic; CStarAlgebras C1/C2; VonNeumannAlgebras Layer 11. The kernel-inclusion and Fourier comparisons of this layer are inputs to M1–M6.
+Tau Ceti `TauCeti.CStarAction.CovariantRepresentation`, `TauCeti.CStarAction.CovariantRepresentation.integratedFull`, `TauCeti.CStarAction.FullCrossedProduct` with `TauCeti.CStarAction.FullCrossedProduct.norm_le_iff` and `TauCeti.CStarAction.FullCrossedProduct.groupMultiplier`, and `NonUnitalStarAlgHom.multiplierExtension`; OperatorAlgebraDynamics D1 (restriction to closed subgroups, recovery of covariant pairs), D3 and D4.Harmonic; CStarAlgebras Layers 1–2; VonNeumannAlgebras Layer 11. The kernel-inclusion and Fourier comparisons of this layer are inputs to M1–M6.
 
 ## Layer 1: P — Rays, operator groups and locally continuous multipliers
 
@@ -646,7 +646,7 @@ For A=ℂ⊕ℂ, the two irreducible kernels are distinct and each image is ℂ=
 
 ### Dependencies
 
-CStarAlgebras C1/C2, including C2.2 (irreducibility, scalar commutant) and C2.3 (the same-kernel lemma); VonNeumannAlgebras Layers 3 and 4 and Layer 5's factor condition; HilbertModules Layer 3; Tau Ceti `NonUnitalStarAlgHom.IsNondegenerate` and `VonNeumannAlgebra.adjoin`. HilbertModules Layer 5 supplies the small dual; TypeIComparison precedes M2 disintegration.
+CStarAlgebras Layers 1–2, including C2.2 (irreducibility, scalar commutant) and C2.3 (the same-kernel lemma); VonNeumannAlgebras Layers 3 and 4 and Layer 5's factor condition; HilbertModules Layer 3; Tau Ceti `NonUnitalStarAlgHom.IsNondegenerate` and `VonNeumannAlgebra.adjoin`. HilbertModules Layer 5 supplies the small dual; TypeIComparison precedes M2 disintegration.
 
 ## Layer 3: M0 — Smooth vectors, compact types and semisimple representation bridges
 
@@ -1067,7 +1067,7 @@ For the preliminary quasi-simple and unitary-equivalence statements see
    *Needs:* items 1–3 (admissibility, K-finite smooth vectors, the Casimir and the
    derived-convolution law); CompactGroups and LieHighestWeight (the compact
    highest-weight Casimir formula and the finiteness of K-types with bounded
-   eigenvalue); M0a.1 TypeIComparison (GCR-to-factor-type-I direction); CStarAlgebras C2
+   eigenvalue); M0a.1 TypeIComparison (GCR-to-factor-type-I direction); CStarAlgebras Layer 2
    (an irreducible C*-algebra of compact operators is K(H)); OperatorAlgebraDynamics D1
    (density of `C_c∞(G)` in the full group C*-algebra).
 
@@ -2030,7 +2030,7 @@ For the shear t·(a,b)=(a+tb,b), b=1 has orbit ℝ×{1} and trivial stabilizer; 
 
 ### Dependencies
 
-P.2; M0a.1 TypeIComparison; M0; M1; OperatorAlgebraDynamics D1.BorelPrefix and D1.TwistedBorel; CStarAlgebras C1/C2/C5; HilbertModules Layer 3; VonNeumannAlgebras Layer 3 and §V4.0.Fields/Decomposition; SelfAdjointSpectralTheory SA-B85. ParameterizedRefinement follows TypeIDisintegration and RectangularField.
+P.2; M0a.1 TypeIComparison; M0; M1; OperatorAlgebraDynamics D1.BorelPrefix and D1.TwistedBorel; CStarAlgebras Layers 1–2, Layer 5; HilbertModules Layer 3; VonNeumannAlgebras Layer 3 and §V4.0.Fields/Decomposition; SelfAdjointSpectralTheory SA-B85. ParameterizedRefinement follows TypeIDisintegration and RectangularField.
 
 ## Layer 6: M3 — Euclidean, Galilei and Bargmann models
 
@@ -2642,7 +2642,7 @@ For every admitted selected particle model above, export a specified unitary `W:
 
 Export unitary transport of the full covariant pair `(ρ,P)↦(VρV⁻¹,VPV⁻¹)`, and the induction section/measure-change and spin-fiber intertwiners as intertwiners of both data. Preserve the freedom in the supplied inducing unitary/localization choice: arbitrary intertwiners of the spatial group representation need not preserve an independently chosen position PVM. In particular the earlier translation-PVM uniqueness argument concerns momentum. The supplied pair transport is the exported interface; normal states on the generated abelian von Neumann algebra, their event laws, real-Borel marginal pushforwards and simultaneous state transport are not part of this roadmap and are not prerequisites for constructing this system. Keep M4's existing full-spacetime normalized sharp-PVM/positive-energy obstruction separate and unchanged; no field-locality or local-net theorem follows from spatial localization.
 
-*Needs:* M1 (`SystemOfImprimitivity`, the imprimitivity theorem `SystemOfImprimitivity.exists_induced` on separable spaces, induced carriers and the Mackey restriction/fibre equivalence); M3 (the rotation-carrier comparison); Tau Ceti `TauCeti.CStarAction.CovariantRepresentation.integratedOperator`, `TauCeti.CStarAction.FullCrossedProduct` with its canonical multipliers and `NonUnitalStarAlgHom.multiplierExtension`; OperatorAlgebraDynamics D1 (recovery of the covariant pair); Tau Ceti `TauCeti.ProjValMeasure` (projection-valued measures); VonNeumannAlgebras V4.0.Fields (measurable fields); CStarAlgebras C2 (separability of `C₀(ℝ³)⋊G_sp`); native `ContRepresentation.restrict` and `IsUnitary.restrict`.
+*Needs:* M1 (`SystemOfImprimitivity`, the imprimitivity theorem `SystemOfImprimitivity.exists_induced` on separable spaces, induced carriers and the Mackey restriction/fibre equivalence); M3 (the rotation-carrier comparison); Tau Ceti `TauCeti.CStarAction.CovariantRepresentation.integratedOperator`, `TauCeti.CStarAction.FullCrossedProduct` with its canonical multipliers and `NonUnitalStarAlgHom.multiplierExtension`; OperatorAlgebraDynamics D1 (recovery of the covariant pair); Tau Ceti `TauCeti.ProjValMeasure` (projection-valued measures); VonNeumannAlgebras V4.0.Fields (measurable fields); CStarAlgebras Layer 2 (separability of `C₀(ℝ³)⋊G_sp`); native `ContRepresentation.restrict` and `IsUnitary.restrict`.
 
 ### Full four-component Poincaré multiplier representations
 
@@ -6314,7 +6314,7 @@ For the DNC normalizer, B=−A=diag(1,−1,−1,−1) sends (0,0,r,r) to (0,0,�
 
 ### Dependencies
 
-P.2; M0–M4; HilbertModules Layer 3/H5; LieGroupoidsPoisson §G0.0; OperatorAlgebraDynamics D5; CStarAlgebras C1/C2 (with C2.AnnHull), C5.2 and C6.2/C6.5; VonNeumannAlgebras V4.0.Fields. The concrete groupoid and fixed-group topology precede DNC comparisons and all-sequence classification.
+P.2; M0–M4; HilbertModules Layer 3/H5; LieGroupoidsPoisson §G0.0; OperatorAlgebraDynamics D5; CStarAlgebras Layers 1–2 (with C2.AnnHull), C5.2 and C6.2/C6.5; VonNeumannAlgebras V4.0.Fields. The concrete groupoid and fixed-group topology precede DNC comparisons and all-sequence classification.
 
 ## Layer 9: M6 — Tensor products and source acceptance cases
 

@@ -123,7 +123,7 @@ their chosen orientation; no unnamed isomorphism with ℤ determines a generator
 *Needs:* Mathlib `CStarMatrix`, `IsStarProjection`, `unitary`, `Unitization` and
 `Unitary.joined`; Tau Ceti `TauCeti.IsPartialIsometry`,
 `Matrix.fromBlocks_one_sub_mul_self_of_mul_eq` and
-`Matrix.fromBlocks_one_sub_mul_fromBlocks_mul_fromBlocks_one_sub_of_mul_eq`; CStarAlgebras C1
+`Matrix.fromBlocks_one_sub_mul_fromBlocks_mul_fromBlocks_one_sub_of_mul_eq`; CStarAlgebras Layer 1
 functional calculus and C9.2 conjugacy of nearby projections.
 
 Develop finite matrix amplification, corner inclusions and block sums with their norm and star
@@ -403,7 +403,7 @@ part is the identity (Blackadar, 8.1.5 and Corollary 8.3.7).
 
 ### 2.3 Continuity, Morita invariance and cone sequences
 
-*Needs:* 2.2; 1.5 for the trace pairing under limits; CStarAlgebras C5 inductive limits and path,
+*Needs:* 2.2; 1.5 for the trace pairing under limits; CStarAlgebras Layer 5 inductive limits and path,
 cone, suspension and mapping-cone algebras; HilbertModules Layers 3–4.
 
 Prove continuity of K₀ and K₁ for C*-inductive systems, including noninjective connecting maps
@@ -565,7 +565,7 @@ use θ_A as fixed in Conventions.
 
 ### 3.2 The six-term exact sequence of an extension
 
-*Needs:* 3.1; K2.3 cone and mapping-cone sequences; CStarAlgebras C8 Toeplitz extension.
+*Needs:* 3.1; K2.3 cone and mapping-cone sequences; CStarAlgebras Layer 8 Toeplitz extension.
 
 For every short exact sequence `0→J→A→Q→0`, construct the natural cyclic six-term sequence, with no
 separability or completely positive splitting assumption (Blackadar, Theorem 9.3.1). Its boundary
@@ -647,7 +647,7 @@ exactness assertion.
 
 ### 3.4 External products
 
-*Needs:* 3.1–3.2; CStarAlgebras C5 spatial tensor products; TopologicalKTheory T2 external
+*Needs:* 3.1–3.2; CStarAlgebras Layer 5 spatial tensor products; TopologicalKTheory T2 external
 products.
 
 Define external products `K_i(A)⊗ℤK_j(B)→K_(i+j)(A⊗B)`, with spatial tensor products, first on
@@ -880,7 +880,7 @@ quotient map, define the sum of Busby maps along a complete pair s by
 
 ### 4.5 Extension semigroups and invertibility
 
-*Needs:* 4.3–4.4; CStarAlgebras C6–C7 completely positive liftings.
+*Needs:* 4.3–4.4; CStarAlgebras Layers 6–7 completely positive liftings.
 
 Use complete pairs for both ordinary and unital strong extension addition. Define stable
 equivalence by allowing addition of split extensions on both sides. The resulting Ext monoid has
@@ -1252,7 +1252,7 @@ to prove exactness (Manuilov–Thomsen, Lemma 2, p. 4).
 
 ### 6.6 Index pairings
 
-*Needs:* 6.2; K5.4; K4.1; CStarAlgebras C8 unilateral shift; Mathlib `lp` and `cfc`.
+*Needs:* 6.2; K5.4; K4.1; CStarAlgebras Layer 8 unilateral shift; Mathlib `lp` and `cfc`.
 
 For separable A construct the index pairing `K_i(A)×KK_i(A,ℂ)→ℤ` as the Kasparov product over A
 of `KK_i(ℂ,A)≃K_i(A)` with `KK_i(A,ℂ)`. With the Clifford/suspension
@@ -1408,7 +1408,7 @@ correspondence from D1–D2 and H1–H3: the Hilbert-module completion of `C_c(G
 sequence and K-group calculations):* 7.1–7.2; 6.3 quasihomomorphisms; 3.2; 2.2–2.3 stability
 and directed-limit continuity; Tau Ceti `TauCeti.CStarAction.FullCrossedProduct` for the full group
 algebras `ℂ⋊F_n`; OperatorAlgebraDynamics D1–D2 full and reduced group algebras and the regular
-quotient; CStarAlgebras C5 inductive limits.
+quotient; CStarAlgebras Layer 5 inductive limits.
 
 For finite n≥1 put `F_n=FreeGroup (Fin n)` and label its distinguished generators by
 `g_(j+1)=FreeGroup.of j`, j∈Fin n. Use the full/reduced group algebras and regular quotient
@@ -1708,7 +1708,7 @@ Slawny (1972), Theorem 3.7; the route below uses neither finite generation nor t
 ### 7.6 Toeplitz–Cuntz and Cuntz algebras
 
 *Needs (E_n, O_∞, the creation representation and the uniqueness theorems):*
-OperatorAlgebraDynamics D6 finite Cuntz algebras; CStarAlgebras C5 inductive limits.
+OperatorAlgebraDynamics D6 finite Cuntz algebras; CStarAlgebras Layer 5 inductive limits.
 
 *Needs (K-groups and the KK-equivalence ℂ→E_n):* 2.2–2.3 stability and continuity; 3.2; 6.3.
 
@@ -1892,7 +1892,7 @@ independently of prior knowledge that A belongs to N. No finite-generation hypot
 
 ### 8.4 Planar compact sets and the Brown–Douglas–Fillmore theorem
 
-*Needs:* 8.3; K4.1 and K4.5; K6.5; CStarAlgebras C8 Weyl–von Neumann–Voiculescu; Mathlib
+*Needs:* 8.3; K4.1 and K4.5; K6.5; CStarAlgebras Layer 8 Weyl–von Neumann–Voiculescu; Mathlib
 `LocallyConstant.freeOfProfinite`, `ConnectedComponents`, `ContinuousLinearMap.IsFredholm` and
 `IsCompactOperator`.
 
@@ -2098,7 +2098,7 @@ and put `E₁(A,B)=E(A,SB)`.
 
 ### 9.5 Universal property and comparison with KK
 
-*Needs:* 9.4; 6.3 universal property of KK; CStarAlgebras C6–C7 completely positive liftings.
+*Needs:* 9.4; 6.3 universal property of KK; CStarAlgebras Layers 6–7 completely positive liftings.
 
 Prove E-theory's universal property for stable, homotopy-invariant, half-exact functors on separable
 C*-algebras to abelian categories (Blackadar, Theorem 25.6.1, which allows additive targets):

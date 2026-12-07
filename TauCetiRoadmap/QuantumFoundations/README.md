@@ -302,7 +302,7 @@ A quantum model consists of a unital C*-algebra `A`, a unital `*`-representation
 - Contractivity is a theorem; label transport is an action with identity and composition laws.
 - `FinitePOVM`: finite-outcome POVMs on `ℂⁿ`, the carrier of §2.2's finite dilation theorem.
 
-*Needs:* VonNeumannAlgebras Layer 0 (states), §V4.Core (trace pairing); CStarAlgebras C2 (pure states); SelfAdjointSpectralTheory SA-B01, SA-E01; Mathlib `Matrix.PosSemidef`.
+*Needs:* VonNeumannAlgebras Layer 0 (states), §V4.Core (trace pairing); CStarAlgebras Layer 2 (pure states); SelfAdjointSpectralTheory SA-B01, SA-E01; Mathlib `Matrix.PosSemidef`.
 
 **Checks.**
 
@@ -318,7 +318,7 @@ For a normalized weak-operator countably additive POVM `E` on `(Ω,Σ)` with val
 - The Stinespring route through the bounded-measurable-function C*-algebra, with matrix positivity identified pointwise.
 - `naimark_dilation_finite`: finite POVMs on `ℂⁿ` dilate to PVMs on `ℂᵐ` with `m ≤ n·outcomes`.
 
-*Needs:* §2.1; CStarAlgebras C4; SelfAdjointSpectralTheory SA-B37, SA-B39; Mathlib `Matrix.conjTranspose`, `IsStarProjection`.
+*Needs:* §2.1; CStarAlgebras Layer 4; SelfAdjointSpectralTheory SA-B37, SA-B39; Mathlib `Matrix.conjTranspose`, `IsStarProjection`.
 
 **Checks.**
 
@@ -336,7 +336,7 @@ Prove that for a standard Borel outcome space and a nonzero separable `H`, a sha
 - Lüders instruments and their repeatability law; the single-event Lüders operation.
 - Repeatable normal instruments exist exactly for discrete sharp observables; weak versus strong repeatability.
 
-*Needs:* §2.1, §2.2; OperatorIdeals Part B (trace class), VonNeumannAlgebras V4.Core (normal duality), CStarAlgebras C4 (CP maps); Mathlib standard Borel spaces.
+*Needs:* §2.1, §2.2; OperatorIdeals Part B (trace class), VonNeumannAlgebras V4.Core (normal duality), CStarAlgebras Layer 4 (CP maps); Mathlib standard Borel spaces.
 
 **Checks.**
 
@@ -378,7 +378,7 @@ Consume VonNeumannAlgebras V12.J.Frame for the finite-dimensional Gleason theore
 - Extreme logic probabilities are vector-state measures, and a vector-state measure determines its ray.
 - Dimensions one and two are exceptional in the stated ways.
 
-*Needs:* §1.2, §3.1; VonNeumannAlgebras V12.J.Frame, V12.J.Scalar, V4.Normality (normal states are density operators); CStarAlgebras C2 (pure normal states of `B(H)` are vector states).
+*Needs:* §1.2, §3.1; VonNeumannAlgebras V12.J.Frame, V12.J.Scalar, V4.Normality (normal states are density operators); CStarAlgebras Layer 2 (pure normal states of `B(H)` are vector states).
 
 **Checks.**
 
@@ -469,7 +469,7 @@ For a von Neumann algebra model define sector projections as central projections
 - Pure normal states of `∏B(H_i)` are vector states in one sector; the Gleason-type identification through V12.J.Scalar.
 - Sector preservation versus membership; purity in multiplicity models.
 
-*Needs:* §3.2; VonNeumannAlgebras V12.J.Scalar, V4.Normality, Layer 2 (centre); CStarAlgebras C2.
+*Needs:* §3.2; VonNeumannAlgebras V12.J.Scalar, V4.Normality, Layer 2 (centre); CStarAlgebras Layer 2.
 
 **Checks.**
 
@@ -633,7 +633,7 @@ Consume VonNeumannAlgebras V2's completed Hilbert tensor product `H ⊗̂ K` (el
 - The Schmidt decomposition with its exact uniqueness statement.
 - Corners of tensor products as `B(K)`.
 
-*Needs:* VonNeumannAlgebras Layer 2, §V4.Core; CStarAlgebras C5; OperatorIdeals Part B; Mathlib `TensorProduct`, singular value decomposition in finite dimension.
+*Needs:* VonNeumannAlgebras Layer 2, §V4.Core; CStarAlgebras Layer 5; OperatorIdeals Part B; Mathlib `TensorProduct`, singular value decomposition in finite dimension.
 
 **Checks.**
 
@@ -680,7 +680,7 @@ For `n ≥ 1` define the first-factor contraction `b̄_n(f) = ⟨f,·⟩⊗1` on
 - Occupation bases and Fock irreducibility.
 - The Segal-field adapter, strong continuity of `h ↦ W(h)` in the norm of `h`, `‖W(h)−1‖ = 2`, `σ(Φ(h)) = ℝ` and the field bound.
 
-*Needs:* §6.3; OperatorAlgebraDynamics D8; CStarAlgebras C2; UnboundedOperators UO-E01 (invariant-core theorem); SelfAdjointSpectralTheory Part A.
+*Needs:* §6.3; OperatorAlgebraDynamics D8; CStarAlgebras Layer 2; UnboundedOperators UO-E01 (invariant-core theorem); SelfAdjointSpectralTheory Part A.
 
 **Checks.**
 

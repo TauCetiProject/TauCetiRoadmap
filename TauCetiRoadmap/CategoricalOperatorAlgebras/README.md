@@ -222,7 +222,7 @@ additive Karoubi completion alone does not supply infinite W* sums.
   countably many copies of ℂ: the two completions differ.
 
 *Needs:* Mathlib `Category`, `Preadditive`, `Linear`, biproducts,
-`Karoubi`, `CStarModule`, `MulOpposite`; CStarAlgebras C1–C5;
+`Karoubi`, `CStarModule`, `MulOpposite`; CStarAlgebras Layers 1–5;
 HilbertModules Layers 1–3; VonNeumannAlgebras Layer 4.
 
 ### CA1b. Analytic bicategories and correspondences
@@ -893,7 +893,7 @@ of all Hilbert-space operators in an analytic representation.
 `MonObj.mopMonObj`, `MonoidalLeftAction`,
 `MonoidalRightAction.monoidalOppositeRightAction`,
 `MonoidalLeftAction.leftActionOfMonoidalOppositeRightAction`; Tau Ceti
-`TauCeti.freeMod`, `TauCeti.freeModAdjunction`; CStarAlgebras C4;
+`TauCeti.freeMod`, `TauCeti.freeModAdjunction`; CStarAlgebras Layer 4;
 VonNeumannAlgebras Layer 4.
 
 ### Examples
@@ -1325,7 +1325,7 @@ so the planar quotient comparison in CA8 is faithful.
   compact-intersection statement is not claimed for it.
 
 *Needs:* CA1a, CA1b; HilbertModules Layers 2–3; FreeProbability F3–F4;
-CStarAlgebras C1; OperatorKTheory K1–K6.
+CStarAlgebras Layer 1; OperatorKTheory K1–K6.
 
 ### Examples
 
