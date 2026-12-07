@@ -901,7 +901,7 @@ explains why a genus-one reflection quotient can appear later.
 
 ### Dependencies
 
-EllipticCurves Layer 5 supplies twists and their Galois action; JacobianChallenge Layers A–B and D–F supply divisors and Abel’s criterion. SchemeAndStackFoundations §§3.2 and 4.13 supplies scheme Riemann–Hurwitz and regular curve models; its §4.18 supplies nodal families. AlgebraicCurves Layer 7 supplies the function-field Hurwitz formula. Normalization uses Mathlib `AlgebraicGeometry.Scheme.Hom.normalization` and the finite-normalization interface of SchemeAndStackFoundations §0.19. No modularity theorem is used in Layer 1.
+EllipticCurves Layer 5 supplies twists and their Galois action; JacobianChallenge Layers A–B and D–F supply divisors and Abel’s criterion. SchemeAndStackFoundations §§3.2 and 4.13 supplies scheme Riemann–Hurwitz and regular curve models; SchemeAndStackFoundations §4.18 supplies nodal families. AlgebraicCurves Layer 7 supplies the function-field Hurwitz formula. Normalization uses Mathlib `AlgebraicGeometry.Scheme.Hom.normalization` and the finite-normalization interface of SchemeAndStackFoundations §0.19. No modularity theorem is used in Layer 1.
 
 ## Layer 2: Two degenerations with different Jacobian behavior
 
@@ -1146,7 +1146,7 @@ coefficient, so the two local monodromies have opposite fixed lines modulo 5.
 ### Dependencies
 
 Layer 2 marks the compact-type lattice and supplies the node charts. The
-Picard–Lefschetz supplier LPV.2 §2.8 supplies transvections; ComplexComparisonPartII §C6.6 `adicArtinComparison` transports the integral singular marking to étale cohomology, compatibly with the deck action and cup product; its §C5 supplies the relative Hodge comparison. Mathlib's
+Picard–Lefschetz supplier LPV.2 §2.8 supplies transvections; ComplexComparisonPartII §C6.6 `adicArtinComparison` transports the integral singular marking to étale cohomology, compatibly with the deck action and cup product; ComplexComparisonPartII Layer C5 supplies the relative Hodge comparison. Mathlib's
 circulant, finite cyclic groups and matrix pairing operations are consumed
 as they stand.
 
@@ -1408,7 +1408,7 @@ with §6.2 for its determinant; FaltingsFinitenessAndIsogenyTheorems
 R28.6.2–R28.6.3 and R28.6.5–R28.6.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory
 R07.1.19 and R07.5.1–R07.5.3; EllipticCurves Layers 1 and 4; Mathlib
 `NumberField.finite_of_discr_bdd`; Chebotarev through
-ArithmeticGaloisRepresentations §§4.2–4.7. Its §4.7 supplies restriction
+ArithmeticGaloisRepresentations §§4.2–4.7. ArithmeticGaloisRepresentations §4.7 supplies restriction
 and persistence after this existence theorem, rather than its proof.
 
 **Checks.**
@@ -1763,7 +1763,7 @@ N comparison at three. No global ordinary hypothesis on E is imposed.
 Layer 2 supplies the abelian extension of the Jacobian near O. The
 abelian-scheme torsion supplier, local inverse function theorem and Néron
 semistability criterion give local constancy. Néron-model §§3.10, 3.14 and
-5.3 supply toric uniformization and semistable comparison; its §6.10 supplies
+5.3 supply toric uniformization and semistable comparison; NeronModelsAndSemistableAbelianVarieties §6.10 supplies
 the coefficient-independent graded Frobenius polynomials. The finite-set
 argument, local parameter pullback and characterwise rank deduction are
 source-specific targets here.
@@ -2002,7 +2002,7 @@ PotentialAutomorphyInfrastructure §2.26 with
 FaltingsFinitenessAndIsogenyTheorems R28.6.2–R28.6.3 supplies the single
 prime of §7.2 without its finite exceptional set.
 ArithmeticGaloisRepresentations §§4.2–4.7 supplies image persistence,
-subdirect-product reasoning and Chebotarev. IG.0 and IG.2 supply
+subdirect-product reasoning and Chebotarev. InverseGaloisAndArithmeticFundamentalGroups Layers IG.0 and IG.2 supply
 finite arithmetic fundamental-group quotients and Hilbert irreducibility
 with local conditions. The Weil restriction, the joint quotient and the
 all-character/all-conjugate deduction are the new application here.
@@ -2271,7 +2271,7 @@ existence statement.
 Layers 4–7 supply all systems, congruences, local types and simultaneous
 residual conditions. Section 5.2 supplies the three lifts using the CN supplier and Layer 0's
 preparation; §5.3 supplies the initial elliptic seed independently. The automorphic Galois and local Langlands suppliers give
-coefficient changes and the local comparisons. R17.4 supplies cyclic
+coefficient changes and the local comparisons. GL2AutomorphicRepresentationsAndTransfer Layer R17.4 supplies cyclic
 descent, twisting and quadratic induction. CM eigenspaces use the
 endomorphism/realization interface A6, the geometric-character theorem
 of AutomorphicGaloisRepresentations §3.13 and the all-prime avatar/local
