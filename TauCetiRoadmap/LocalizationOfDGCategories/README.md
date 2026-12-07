@@ -118,7 +118,16 @@ close the specification.
    `OreLocalization S M`, after §0.2 shows that `S` is Ore.
 7. **Bigraded categories.** For an abelian group `Γ`, a `Γ`-graded DG category is a DG category
    `C` with a strict action of `Γ` by DG automorphisms `X ↦ X⟨γ⟩` (`⟨0⟩ = id`,
-   `⟨γ⟩⟨δ⟩ = ⟨γ + δ⟩`). Its bigraded cohomology is `H^{n,γ}(X, Y) = H^n Hom_C(X, Y⟨γ⟩)`, with
+   `⟨γ⟩⟨δ⟩ = ⟨γ + δ⟩`). A `Γ`-equivariant DG functor commutes with the actions,
+   `U(f⟨γ⟩) = U(f)⟨γ⟩`. A `Γ`-graded bimodule over `Γ`-graded DG categories is a bimodule `M`
+   with isomorphisms `M(a⟨γ⟩, b⟨γ⟩) ≅ M(a, b)` compatible with the actions of both categories,
+   the identity for `γ = 0` and composing along addition in `Γ`; its morphisms commute with these
+   isomorphisms, and its derived category is formed as in §1.4. A `Γ`-equivariant quasi-functor,
+   or graded functor `F` into `D`, is one whose bimodule (`D(−, F−)` for a functor) carries this
+   structure, which for a functor amounts to natural isomorphisms `F(a⟨γ⟩) ≅ F(a)⟨γ⟩`, the
+   identity for `γ = 0` and composing along addition; isomorphisms of such quasi-functors are those
+   of that derived category, and of such functors the natural isomorphisms compatible with these
+   structures. The bigraded cohomology of `C` is `H^{n,γ}(X, Y) = H^n Hom_C(X, Y⟨γ⟩)`, with
    composition through the action. Koszul signs use the cohomological degree `n` only; a source
    whose signs use a total degree is translated once, through a named regrading. A central
    element of bidegree `(n, γ)` is a family `s_X ∈ H^{n,γ}(X, X)` with `s_{X⟨δ⟩} = s_X⟨δ⟩` and
@@ -545,10 +554,11 @@ Toën's quotient `C/⟨X_i⟩ = L_{X_i → 0} C`.
 
 **Checks.**
 - For `C = I_k` and `S` its arrow, `L_S C` is quasi-equivalent to `k`. If `S` consists of
-  isomorphisms of `H⁰(C)`, then `C → L_S C` is a quasi-equivalence; a construction that strictly
-  identified the source and target of each `f ∈ S` would collapse two isomorphic but distinct
-  objects and change `H⁰(C)` only up to equivalence, while for `S = {X → 0}` it would not kill the
-  endomorphisms of `X` that `L_S C` kills.
+  isomorphisms of `H⁰(C)`, then `C → L_S C` is a quasi-equivalence. The strict pushout of the same
+  diagram, which merges the source and target of each `f ∈ S` and sets `f` equal to the identity,
+  fails this: for the one-object category of `k[x, x⁻¹]` in degree zero and `S = {x}` it imposes
+  `x = 1`, so that its endomorphism algebra is `k[x, x⁻¹]/(x − 1) ≅ k`, while `L_S C ≃ C` keeps
+  `k[x, x⁻¹]`.
 
 ### 4.2 Modules over `L_S C`
 
@@ -874,8 +884,8 @@ quasi-representable bimodules of `U` and `V` in the DG enhancement of §1.4's ca
 quasi-functors (Toën, Theorem 6.1, the internal Hom of `Hqe`), compatibly with composition on
 cohomology, so that `H⁰ Fun^R(C, C′)` is the full subcategory of quasi-functors represented by DG
 functors, and all of `T(C, C′)` when `C` is cofibrant (§1.3). For a `Γ`-graded `C` and
-`Γ`-equivariant `U`, `V` (Convention 7), the same constructions on the orbit category give the
-`Γ`-graded complexes `Nat^R(U, V⟨γ⟩)`.
+`Γ`-equivariant `U`, `V` (Convention 7), the derived ends of the bimodules `M⟨γ⟩ = M(−, −⟨γ⟩)`
+for `M = C′(U−, V−)`, `γ ∈ Γ`, are the `Γ`-graded complexes `Nat^R(U, V⟨γ⟩)`.
 *Needs:* §§1.3–1.4, 6.1; DGAInfinity Convention 8, §§1.2–1.3, 5.1, 8.1; Tau Ceti
 `TauCeti.DGFunctor.instDGCategory`, `TauCeti.DGNatTrans`.
 
@@ -1005,8 +1015,11 @@ cohomological degree `n` has δ-degree `n + ω(b) − ω(a)`, and `H^{δ=0} M(a,
 cohomology in negative δ-degree, and the δ-degree-`0` cohomology of `∫^R M⟨γ⟩` is the group of
 families `(m_a ∈ H^{δ=0} M(a, a⟨γ⟩))_a` natural with respect to `H^{δ=0} C`. Route: by §§6.6–6.7
 (the functors of the formality zigzag are quasi-equivalences, so restriction along them preserves
-derived ends) replace `C` by `H^{δ=0} C`, whose Homs are projective and each concentrated in one
-degree, hence cofibrant, so that `End^Π` computes the derived end. Filter `End^Π` by the number `s`
+derived ends and is an equivalence of derived categories of bimodules) replace `C` by `H^{δ=0} C`
+and `M⟨γ⟩` by a bimodule over `H^{δ=0} C` whose restriction to `τ^{δ≤0} C` is isomorphic to that
+of `M⟨γ⟩`, hence with the same objectwise cohomology; `H^{δ=0} C` has projective Homs, each
+concentrated in one degree, hence cofibrant, so that `End^Π` computes the derived end. Filter
+`End^Π` by the number `s`
 of arguments: the filtration is complete because the totalization is a product; the column `s` takes
 `s` arguments of δ-degree `−1` (after suspension), so in δ-degree `n` it meets `M` only in
 δ-degree `n − s`, and its cohomology, `Hom` out of projectives into `H(M)`, vanishes in δ-degrees
