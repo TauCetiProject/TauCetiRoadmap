@@ -104,6 +104,7 @@ body:
         - BallQuotientsAndComplexHyperbolicLattices
         - BanachAlgebras
         - BanachSpaceTheory
+        - BanachValuedMartingales
         - BayesianInverseProblemsAndGaussianPriors
         - BelyiMaps
         - BernoulliPercolation
@@ -119,6 +120,7 @@ body:
         - BoundaryIntegralEquationsAndBoundaryElements
         - BoundsOnCodes
         - BranchingProcessesAndRandomGraphs
+        - BrauerOvalsAndMinimalGersgorinSets
         - BridgelandStability
         - BunGAndNewtonStrata
         - CATZeroSpaces
@@ -131,6 +133,7 @@ body:
         - CanonicalModelsAndGonality
         - CantorSetAndCompactMetricSpaces
         - CategoricalOperatorAlgebras
+        - ChannelCoding
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
         - CharacteristicPolynomialsAndStarComplements
@@ -158,8 +161,10 @@ body:
         - ColemanPowerSeries
         - CombinatorialHeegaardFloer
         - CombinatoricsOfWords
+        - CommunicationComplexity
         - CompactOperators
         - CompactQuantumMetricSpaces
+        - ComparisonOfMarkovChains
         - ComparisonSortingAndSelection
         - CompletedCohomologyAndLocalGlobalCompatibility
         - CompletedCohomologyAndLocalGlobalCompatibilityPartII
@@ -186,6 +191,7 @@ body:
         - ContinuousTimeMarkovChains
         - ConvexAnalysisAndDuality
         - ConvexLifting
+        - ConvolutionLayersAdjointsAndSpectra
         - CooperativeGames
         - CountableModelCounting
         - CountableStructureSpaces
@@ -270,6 +276,7 @@ body:
         - EntropyMethodAndProductConcentration
         - EquiangularLinesAndTwoGraphs
         - Equidistribution
+        - Equipments
         - EquivariantIntersectionTheory
         - ErdosProgressionPowers
         - EtaleCohomologyFoundations
@@ -291,6 +298,7 @@ body:
         - ExplicitPrimeCounting
         - ExplicitZetaBounds
         - ExponentialCone
+        - ExponentialFormulaAndLabelledStructures
         - ExponentialIntegrators
         - ExponentialSumsAndCircleMethodPartII
         - FactorRigidity
@@ -345,6 +353,7 @@ body:
         - GaugeQuiltFieldTheory
         - GaussQuadratureErrorsAndExtrapolation
         - GaussianComparisonInequalities
+        - GaussianFieldsSupremaAndExcursions
         - GaussianIsoperimetryAndClusters
         - GaussianLinearModels
         - GaussianMarkovRandomFieldsAndTheSPDELink
@@ -498,6 +507,7 @@ body:
         - LinearAlgebraMethodInCombinatorics
         - LinearFormsInLogarithms
         - LinearMultistepMethods
+        - LinearQuadraticControl
         - LinearSystemsAndControl
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
@@ -510,6 +520,8 @@ body:
         - LocallyAnalyticDistributionsPartII
         - LocallyAnalyticRepresentationsOfLocalGroups
         - LocallyCompactAbelianGroups
+        - LocallyConvexDuality
+        - LogConcaveFunctionalInequalities
         - LogPluricanonicalForms
         - LogSobolevForMarkovChains
         - LogicAndDefinabilityInNumberTheory
@@ -690,7 +702,9 @@ body:
         - ProfiniteCohomology
         - ProfiniteCohomologyPartII
         - ProjectionsSlicesAndKakeya
+        - ProjectiveConfigurationTheorems
         - PropositionalSatisfiability
+        - PruferDomains
         - PseudodifferentialOperators
         - PseudoholomorphicCurveAnalysis
         - PurityForFlatCohomology
@@ -705,6 +719,7 @@ body:
         - QuadratureRulesAndPeanoKernels
         - QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups
         - QuantumEnvelopingAlgebras
+        - QuantumErrorCorrection
         - QuantumFoundations
         - QuantumGroups
         - QuantumOptimization
@@ -718,6 +733,7 @@ body:
         - RamanujanGraphs
         - RamificationOfCompleteDiscretelyValuedFields
         - RamseyNumbers
+        - RandomClosedSetsAndBooleanModels
         - RandomGraphs
         - RandomMatrices
         - RandomProjectionsAndSketching
@@ -777,6 +793,7 @@ body:
         - ScholzeFunctorAndModpCohomologyOfTheLubinTateTower
         - SchrodingerOperatorsAndSpectralTypes
         - SchubertGeometry
+        - SchurComplementsAndInertia
         - ScoreBasedDiffusion
         - SecondKindIntegralEquations
         - SecondOrderRandomFields
@@ -810,9 +827,11 @@ body:
         - SobolevDifferentialForms
         - SobolevMapsBetweenManifolds
         - SobolevPolynomialApproximation
+        - SoftmaxCrossEntropyAndAttention
         - SolidAnalyticRings
         - SolitaryWavesAndBlowUp
         - SpanningTreesAndShortestPaths
+        - SpatialLinearPredictionAndLikelihood
         - SpatialPointProcessFoundations
         - SpecialFunctionsAffineHeisenbergGroups
         - SpecialFunctionsAiry
@@ -847,6 +866,7 @@ body:
         - SpectralSparsification
         - SpectralSteepestDescent
         - SpinGeometry
+        - SplinesAndMultiresolution
         - SporadicOrders
         - SpringerResolutionAndCharacteristicCycles
         - StableHomotopyKTheory
@@ -859,7 +879,9 @@ body:
         - StatisticalLearningTheory
         - SteinFunctionAlgebras
         - SteinsMethodForNormalApproximation
+        - StiefelPolarRetraction
         - StiffStabilityDAEsAndGeometricIntegration
+        - StochasticApproximationAveraging
         - StochasticCalculus
         - StochasticOrders
         - StokesReciprocity

@@ -3,11 +3,13 @@
 **Summary.** Build the harmonic analysis that the Cauchy theory of nonlinear dispersive equations
 runs on, on top of the Littlewood–Paley, Calderón–Zygmund and Strichartz layers of the PDE
 roadmap: fractional differentiation in `Lᵖ`, bilinear Fourier multipliers, the fractional Leibniz
-and chain rules, oscillatory integrals, Fourier restriction, local smoothing and maximal
-estimates for dispersive groups, and the bilinear refinement of the Strichartz estimate.
+and chain rules, oscillatory integrals and stationary phase in several variables, Fourier
+restriction for the sphere and for curved hypersurfaces, local smoothing and maximal estimates
+for dispersive groups, and the bilinear refinement of the Strichartz estimate.
 Throughout, `E` is a Euclidean space of dimension `d ≥ 1`, `J^s` and `D^s` are the Bessel and
 Riesz derivatives of order `s`, and every estimate is an a priori bound for Schwartz functions
-whose constant does not depend on the functions.
+whose constant does not depend on the functions; in the oscillatory integrals of Layer 10 the
+phase, the amplitude and the hypersurface are fixed, and the constants depend on them.
 
 The headline theorems are these.
 
@@ -18,9 +20,17 @@ The headline theorems are these.
   `|∂^α m| ≤ A(|ξ| + |η|)^{−|α|}` defines a bilinear operator bounded from `Lᵖ × L^q` to `L^r`
   whenever `1 < p, q ≤ ∞`, `1/r = 1/p + 1/q` and `r < ∞`.
 - **The Stein–Tomas theorem.** For `d ≥ 2` and `1 ≤ p ≤ 2(d + 1)/(d + 3)`, the Fourier transform
-  of `f ∈ Lᵖ` restricts to the unit sphere with `‖f̂‖_{L²(σ)} ≤ C‖f‖_p`. More generally, a finite
-  measure with `μ(B(x, ρ)) ≤ Aρ^a` and `|μ̂(ξ)| ≤ B|ξ|^{−β/2}`, `0 < β ≤ a < d`, admits the same
-  bound for `p ≤ (4d − 4a + 2β)/(4d − 4a + β)`.
+  of `f ∈ Lᵖ` restricts to the unit sphere, and to every compact piece of a hypersurface with
+  nonvanishing Gaussian curvature, with `‖f̂‖_{L²(σ)} ≤ C‖f‖_p` for the surface measure `σ` of the
+  sphere or of the piece. More generally, a finite measure with `μ(B(x, ρ)) ≤ Aρ^a` and
+  `|μ̂(ξ)| ≤ B|ξ|^{−β/2}`, `0 < β ≤ a < d`, admits the same bound for
+  `p ≤ (4d − 4a + 2β)/(4d − 4a + β)`.
+- **Stationary phase and curved hypersurfaces.** If `x₀` is a nondegenerate critical point of a
+  real phase `φ` and the only one on the support of `a`, then
+  `∫ e^{itφ}a = e^{itφ(x₀)}(2π/t)^{d/2}|det D²φ(x₀)|^{−1/2}e^{iπ sgn D²φ(x₀)/4}a(x₀) + O(t^{−d/2−1})`
+  as `t → ∞`. A smooth measure on a compact piece of a hypersurface with nonvanishing Gaussian
+  curvature has `|μ̂(ξ)| ≤ C(1 + |ξ|)^{−(d−1)/2}`, and with at least `k` nonvanishing principal
+  curvatures `|μ̂(ξ)| ≤ C(1 + |ξ|)^{−k/2}`.
 - **Smoothing and maximal estimates.** The Schrödinger group gains half a derivative locally,
   `∫_ℝ ∫_{B(x₀, R)} |D^{1/2} e^{itΔ} f|² ≤ C R ‖f‖₂²`. The Airy group satisfies Kato's identity
   `∫_ℝ |∂ₓ e^{−t∂ₓ³} f(x)|² dt = ‖f‖₂²/3` at every `x`, and the Kenig–Ponce–Vega maximal
@@ -32,15 +42,18 @@ The headline theorems are these.
 The roadmap rests on **PDE**, whose maximal function, interpolation, Calderón–Zygmund and
 Mihlin–Hörmander theory, dyadic blocks, and Schrödinger propagator with its Strichartz estimates
 it uses throughout; on **AsymptoticExpansions** and **SpecialFunctionsHigherSpheres**, from which
-the Fourier decay of the sphere follows; and on **ClassicalApproximationSpaces** for multipliers
-of spectrally localized functions. Its Leibniz rules extend to `Lᵖ` the `L²` estimates on `Hˢ` of
-**IncompressibleFluids**. It feeds the Cauchy theory of nonlinear Schrödinger, wave and
-Korteweg–de Vries equations.
+the Fourier decay of the sphere follows; on Tau Ceti's Morse lemma and non-stationary phase, from
+which stationary phase in several variables and the decay of curved hypersurfaces follow; and on
+**ClassicalApproximationSpaces** for multipliers of spectrally localized functions. Its Leibniz
+rules extend to `Lᵖ` the `L²` estimates on `Hˢ` of **IncompressibleFluids**. It feeds the Cauchy
+theory of nonlinear Schrödinger, wave and Korteweg–de Vries equations.
 
 Layer 1 sets up the Riesz and Bessel derivatives and their square functions; Layer 2 proves the
 Coifman–Meyer theorem; Layers 3 and 4 the fractional Leibniz and chain rules; Layer 5 the
 oscillatory integrals; Layer 6 Fourier restriction; Layer 7 local smoothing; Layer 8 the
-estimates of dispersive groups on the line; and Layer 9 the bilinear refinement of Strichartz.
+estimates of dispersive groups on the line; Layer 9 the bilinear refinement of Strichartz; and
+Layer 10 stationary phase in several variables, the Fourier decay of curved hypersurfaces and the
+Stein–Tomas theorem for them.
 
 ## Conventions
 
@@ -77,11 +90,32 @@ estimates of dispersive groups on the line; and Layer 9 the bilinear refinement 
 - **Surface measure.** `σ` is Mathlib's `MeasureTheory.Measure.toSphere` of Lebesgue measure,
   the surface measure on the unit sphere `S^{d−1}`, of total mass `|S^{d−1}| = d|B₁|`;
   `σ₁ = σ/|S^{d−1}|` is SpecialFunctionsHigherSpheres' normalized `sphereMeasure`.
+- **Stationary phase.** For a real phase `φ`, a complex amplitude `a` and `t > 0`, the oscillatory
+  integral is `∫ e^{itφ(x)}a(x) dx`. A critical point `x₀` of `φ` (`Dφ(x₀) = 0`) is nondegenerate
+  when its Hessian `H = D²φ(x₀)`, Mathlib's `fderiv ℝ (fderiv ℝ φ) x₀`, is invertible (Tau Ceti's
+  `TauCeti.IsNondegenerateCriticalPoint`). `det H` is the determinant of the matrix of `H` in an
+  orthonormal basis, `ind H` its Morse index (Tau Ceti's `TauCeti.morseIndex`, the number of
+  negative eigenvalues) and `sgn H = n − 2 ind H` its signature, `n` the dimension of the space `H`
+  acts on; for a self-adjoint invertible map `Q` of `E`, `det Q`, `ind Q` and `sgn Q` are those of
+  the form `(x, y) ↦ ⟨Qx, y⟩`.
+- **Graph pieces.** A graph piece of a hypersurface is the map `Γ(y) = Ly + g(y)e` on a real
+  inner product space `F` of dimension `d − 1`, with `L : F → E` a linear isometry, `e` a unit
+  vector orthogonal to its range and `g : F → ℝ` smooth. For `ψ` smooth with compact support on
+  `F`, `μ_ψ` is the image of `ψ(y) dy` under `Γ`, so `μ̂_ψ(ξ) = ∫ e^{−2πi⟨Γ(y), ξ⟩}ψ(y) dy`. Read
+  through the isometry `(z, s) ↦ Lz + se`, PDE §1.6's graph surface measure carries
+  `√(1 + |∇g|²) dy` to the surface measure `σ_S` of `S = Γ(F)`, so `ψ̃ dσ_S = μ_ψ` for
+  `ψ = (ψ̃ ∘ Γ)√(1 + |∇g|²)`; by the implicit function theorem and a partition of unity, every
+  smooth compactly supported `ψ̃ dσ_S` on a smooth hypersurface is a finite sum of such measures.
+  With the unit normal `ν = (e − L∇g)/(1 + |∇g|²)^{1/2}`, the principal curvatures of `S` at
+  `Γ(y)` are the eigenvalues of Tau Ceti's shape operator `TauCeti.shapeOperator Γ y ν(y)`, and
+  the Gaussian curvature `K(Γ(y))` is its determinant (§10.3).
 - **Vocabulary.** In the PDE roadmap and in Tau Ceti, "bilinear Strichartz estimate" names the
   two-time pairing bound of the time-pairing argument. The estimate of Layer 9 for the product of
   two solutions with separated frequencies is called the **bilinear refinement** of the Strichartz
   estimate.
-- **Constants.** `A ≲ B` means `A ≤ CB` with `C` as above, and `A ≈ B` means `A ≲ B ≲ A`.
+- **Constants.** `A ≲ B` means `A ≤ CB` with `C` as above, and `A ≈ B` means `A ≲ B ≲ A`. In
+  §10.2–§10.3 the phase, the amplitude and the graph piece are fixed data, and the constants
+  depend on them.
 
 ## Layer 1: fractional derivatives on Lᵖ
 
@@ -596,8 +630,9 @@ and when `B(x, ρ)` meets the sphere at `y₀`, `B(x, ρ) ∩ S^{d−1}` lies in
 with `h = 2ρ²`, since `⟨y₀, y⟩ = 1 − |y − y₀|²/2` on the sphere.
 
 - The decay of the Fourier transform of a general smooth compact hypersurface with nonvanishing
-  Gaussian curvature (Stein, Chapter VIII, §3.1, Theorem 1, p. 348) is outside this roadmap; §6.2 takes
-  decay as a hypothesis, and the sphere is the curved surface this roadmap treats.
+  Gaussian curvature (Stein, Chapter VIII, §3.1, Theorem 1, p. 348) is §10.3, by stationary phase;
+  the sphere's decay is proved here from its polar-angle formula, which also gives its leading
+  term and its ball growth.
 
 **Checks.**
 
@@ -718,14 +753,14 @@ equivalently `‖E_σ g‖_q ≤ C‖g‖_{L²(σ)}` for `q ≥ 2(d + 1)/(d − 
 with `a = β = d − 1`, and §6.2 applies. Sources: Tomas, *Bull. Amer. Math. Soc.* 81 (1975),
 p. 477 (the sphere, `p < 2(d + 1)/(d + 3)`); Stein, *Harmonic Analysis*, Chapter IX, §2.1, the
 proposition on p. 386 (for compact pieces of hypersurfaces with nonvanishing Gaussian curvature,
-stated as an `Lᵖ → L^q(σ)` bound with `q = ((d − 1)/(d + 1))p′`, which is `q = 2` at the endpoint);
-Muscalu–Schlag, Vol. I, Theorem 11.1, p. 288, with the extension form in Corollary 11.4, p. 290.
-Prove the converse by the Knapp example: if `‖E_σ g‖_q ≤ C‖g‖_{L²(σ)}` for all `g`, then
-`q ≥ 2(d + 1)/(d − 1)` (Muscalu–Schlag, Vol. I, Lemma 11.5, p. 291; Stein, Chapter IX, §2.1.1,
-Remark 1, pp. 387–388, in the restriction form for the circle): for the indicator `g` of a cap of
-radius `δ`, `‖g‖_{L²(σ)} ≈ δ^{(d−1)/2}`, while
-`|E_σ g| ≳ δ^{d−1}` on a box of sides `δ^{−1}` in the `d − 1` tangential directions and `δ^{−2}` in
-the normal one, of volume `δ^{−(d+1)}`.
+the case §10.4 proves, stated as an `Lᵖ → L^q(σ)` bound with `q = ((d − 1)/(d + 1))p′`, which
+is `q = 2` at the endpoint); Muscalu–Schlag, Vol. I, Theorem 11.1, p. 288, with the extension form
+in Corollary 11.4, p. 290. Prove the converse by the Knapp example: if `‖E_σ g‖_q ≤ C‖g‖_{L²(σ)}`
+for all `g`, then `q ≥ 2(d + 1)/(d − 1)` (Muscalu–Schlag, Vol. I, Lemma 11.5, p. 291; Stein, Chapter
+IX, §2.1.1, Remark 1, pp. 387–388, in the restriction form for the circle): for the indicator `g` of
+a cap of radius `δ`, `‖g‖_{L²(σ)} ≈ δ^{(d−1)/2}`, while `|E_σ g| ≳ δ^{d−1}` on a box of sides
+`δ^{−1}` in the `d − 1` tangential directions and `δ^{−2}` in the normal one, of volume
+`δ^{−(d+1)}`.
 
 **Checks.**
 
@@ -768,7 +803,8 @@ Knapp examples, for the sphere and for the paraboloid.
 
 ### Dependencies
 
-Layer 5; PDE §8.2; Tau Ceti's Riesz–Thorin theorem. Layer 7 consumes §6.1.
+Layer 5; PDE §8.2; Tau Ceti's Riesz–Thorin theorem. Layer 7 consumes §6.1, and §10.4 consumes
+§6.2.
 
 ## Layer 7: local smoothing
 
@@ -1011,6 +1047,214 @@ estimate in `d = 2`, and the scaling balance.
 
 Layer 1; PDE §8.2. Critical and scattering theory downstream consumes this layer.
 
+## Layer 10: stationary phase and curved hypersurfaces
+
+### 10.1 Quadratic phases
+
+In §10.1–§10.2, `E` may have any dimension `d ≥ 0`, since §10.3 applies them on `F` and its
+subspaces. Let `Q` be a self-adjoint invertible linear map of `E`. Prove: for Schwartz `a` and
+`t > 0`,
+`∫ e^{it⟨Qx, x⟩/2}a(x) dx = (2π/t)^{d/2}|det Q|^{−1/2}e^{iπ sgn Q/4} ∫ e^{−2π²i⟨Q^{−1}ξ, ξ⟩/t}â(ξ) dξ`,
+and, for every `N ≥ 0`,
+`∫ e^{it⟨Qx, x⟩/2}a(x) dx = (2π/t)^{d/2}|det Q|^{−1/2}e^{iπ sgn Q/4}(Σ_{j<N} (j!)^{−1}(i/(2t))^j(Δ_Q^j a)(0) + R_N(t))`,
+where `Δ_Q = Σ_{k,l} q_{kl}∂_k∂_l` with `(q_{kl})` the matrix of `Q^{−1}` in orthonormal
+coordinates, and `|R_N(t)| ≤ (N!)^{−1}(2π²‖Q^{−1}‖/t)^N ∫ |ξ|^{2N}|â(ξ)| dξ`. Route: in an
+orthonormal eigenbasis of `Q` (Mathlib's `LinearMap.IsSymmetric.eigenvectorBasis`, eigenvalues
+`μ_k`) the Gaussian factor splits into one-dimensional factors; damp each by `e^{−πεx_k²}`, take the
+Fourier transform of `e^{−πbx²}` with `b = ε − itμ_k/(2π)`, `Re b > 0`, from Mathlib's
+`fourierIntegral_gaussian`, pair with `a` by Parseval (`SchwartzMap.integral_fourier_smul_eq`), and
+let `ε → 0` by dominated convergence, the transforms being bounded by `|b|^{−1/2}`; the principal
+square roots of the `b` give `|det Q|^{−1/2}e^{iπ sgn Q/4}`. The expansion follows from
+`|e^{iu} − Σ_{j<N}(iu)^j/j!| ≤ |u|^N/N!` for real `u` and `∫ ξ^α â(ξ) dξ = (2πi)^{−|α|}∂^α a(0)`.
+Sources: Muscalu–Schlag, Vol. I, Lemma 12.12 with (12.18)–(12.20), pp. 326–327 (`Q` a multiple of
+the identity, by the same Fourier route); Stein, Chapter VIII, §5.1 (a)–(b), p. 355 (the expansion
+for the phases `|x|²` and `⟨Ax, x⟩`).
+
+**Checks.**
+
+- `d = 1`, `Q = q > 0`, `a(x) = e^{−πx²}` (so `â = a`): both sides equal `(1 − itq/(2π))^{−1/2}`
+  (principal branch), and the bracket is `(1 + 2πi/(tq))^{−1/2} = 1 − iπ/(tq) + O(t^{−2})`, whose
+  first-order term is the term `j = 1`, `(i/(2tq))a″(0) = −iπ/(tq)`.
+- Stein's §5.1 prints other constants (Stein's `n` is `d`): (a) gives
+  `a_j = (iπ)^{n/2}(i^j/j!)(Δ^jψ)(0)` for the phase `λ|x|²`, where the formula above (with `Q = 2I`,
+  `t = λ`) gives `(iπ)^{n/2}((i/4)^j/j!)(Δ^jψ)(0)`; the exact value
+  `∫ e^{iλx²}e^{−x²} dx = (π/(1 − iλ))^{1/2}` has `a₁/a₀ = −i/2`, which confirms `(i/4)^j`. (b)
+  gives `a_j = (iπ/det A)^{n/2}(i^j/j!)(Δ_A^jψ)(0)` for the phase `λ⟨Ax, x⟩`, where the formula
+  (with `Q = 2A`, so `Δ_Q = Δ_A/2`) gives
+  `π^{n/2}|det A|^{−1/2}e^{iπ sgn A/4}((i/4)^j/j!)(Δ_A^jψ)(0)`; for `A = 2I` in `n = 2` the
+  substitution `x ↦ x/√2` confirms `|det A|^{−1/2}`, and `A = I` reduces (b) to (a).
+  Muscalu–Schlag's (12.19) agrees with the formula above.
+- `Q = −I`: the factor `e^{−iπd/4}` is the complex conjugate of that for `Q = I`, as conjugating
+  the integral of a real `a` requires.
+
+*Needs:* Mathlib's `fourierIntegral_gaussian`, `SchwartzMap.integral_fourier_smul_eq` and
+`LinearMap.IsSymmetric.eigenvectorBasis`.
+
+### 10.2 Stationary phase
+
+Let `φ` be real and smooth on `E`, `a` smooth with compact support, and `x₀` a nondegenerate
+critical point of `φ` and the only critical point of `φ` in the support of `a`; put `H = D²φ(x₀)`.
+Prove: for `t ≥ 1`,
+`|∫ e^{itφ}a − e^{itφ(x₀)}(2π/t)^{d/2}|det H|^{−1/2}e^{iπ sgn H/4}a(x₀)| ≤ Ct^{−d/2−1}`, with `C`
+depending on `φ` and `a` (`exists_norm_integral_cexp_mul_sub_le`); and, for every `N`,
+`∫ e^{itφ}a = e^{itφ(x₀)}t^{−d/2}(Σ_{j<N} c_j t^{−j} + O(t^{−N}))`, with
+`c₀ = (2π)^{d/2}|det H|^{−1/2}e^{iπ sgn H/4}a(x₀)` and each `c_j` determined by finitely many
+derivatives of `φ` and `a` at `x₀`. Sources: Stein, Chapter VIII, §2.3, Proposition 6 with (21) and
+the Note after it, p. 344 (for `a` supported near `x₀`); Muscalu–Schlag, Vol. I, Lemma 4.15 with
+(4.18)–(4.19), p. 87 (the bound `O(t^{−d/2})`, without the leading coefficient). Route: a cut-off
+`χ` equal to `1` near `x₀` splits `a`. Without a critical point in the support of `a`, the integral
+is `O(t^{−N})` for every `N` by Tau Ceti's non-stationary phase
+(`TauCeti.exists_one_add_norm_pow_mul_norm_integral_fourierChar_le`, with `Φ = φ` and the covector
+`s ↦ −ts/(2π)`; Stein, Chapter VIII, §2.1, Proposition 4, p. 341; Muscalu–Schlag, Vol. I, Lemma
+4.14, p. 86), and this applies to `(1 − χ)a`. Near `x₀`, Tau Ceti's local Morse lemma
+(`TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart_of_contDiffOn`) gives a smooth chart `ψ`
+with `ψ(x₀) = 0` and `φ = φ(x₀) + ½H(ψ, ψ)` on its source, which contains the support of `χ`;
+differentiating twice at `x₀` gives `H(Dψ(x₀)v, Dψ(x₀)w) = H(v, w)`, so `|det Dψ(x₀)| = 1`.
+Mathlib's change of variables (`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`) turns
+`∫ e^{itφ}χa` into `e^{itφ(x₀)}` times the integral of §10.1 with `Q` the self-adjoint map of `H`
+and the amplitude `b = ((χa) ∘ ψ^{−1})|det Dψ^{−1}|`, smooth with compact support and
+`b(0) = a(x₀)`; §10.1 with `N = 1` bounds the rest by a multiple of `t^{−d/2−1}∫ |ξ|²|b̂(ξ)| dξ`,
+and with general `N` gives the expansion. The Morse index of `H` is `TauCeti.morseIndex φ x₀`.
+
+- *Uniform version.* Let `φ(p, x)` be real and smooth and `a(p, x)` smooth on `P × E`, `P` a
+  finite-dimensional real normed space, and let `x₀` be a nondegenerate critical point of
+  `φ(p₀, ·)`. There are a connected neighborhood `U` of `p₀`, a neighborhood `V` of `x₀` and a
+  smooth `x : U → V` such that `x(p)` is the only critical point of `φ(p, ·)` in `V`, nondegenerate,
+  with Morse index constant on `U`; if the supports of the `a(p, ·)` lie in a fixed compact subset
+  of `V`, the bound above holds with `x(p)` in place of `x₀`, uniformly for `p` in compact subsets
+  of `U`. Route: Mathlib's implicit function theorem (`ContDiffAt.contDiffAt_implicitFunction`)
+  applied to `∇ₓφ(p, x) = 0` gives `x(p)`; Tau Ceti's parametric Morse lemma
+  (`TauCeti.exists_parametric_morse_chart`), applied to `(p, v) ↦ φ(p, x(p) + v)` after a cut-off in
+  `p`, gives a chart depending smoothly on `p`; Tau Ceti's critical-point continuation
+  (`TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`) gives the
+  uniqueness and the constant index; and §10.1's remainder depends on finitely many derivatives of
+  the amplitude, continuously in `p`. Where `φ(p, ·)` has no critical point on the support of
+  `a(p, ·)`, the integral is `O(t^{−N})` uniformly in `p` by Tau Ceti's parametric non-stationary
+  phase (`TauCeti.exists_forall_abs_pow_mul_norm_integral_le`). This is the form §10.3 uses.
+
+**Checks.**
+
+- `φ(x) = ⟨Qx, x⟩/2` is the phase of §10.1: `H = Q`, and the leading term is §10.1's term `j = 0`.
+- `d = 1`, `φ(x) = x²`, `a = 1` near `0`: the leading term `(2π/t)^{1/2}2^{−1/2}e^{iπ/4}` is
+  `(π/t)^{1/2}e^{iπ/4}`, the Fresnel value of `∫_ℝ e^{itx²} dx` in the Checks of §5.1.
+- Nondegeneracy is needed: `φ(x) = x³` has a degenerate critical point at `0`, and its integrals
+  decay only like `t^{−1/3}` (§5.1), slower than `t^{−1/2}`.
+- `φ(x) = −|x|²/2`: Morse index `d`, signature `−d`, and the factor `e^{−iπd/4}`.
+- `d = 0`: `E = {0}`, the integral is `e^{itφ(0)}a(0)`, and the leading term is the same, with
+  `det H = 1` (the empty determinant); the remainder is `0`.
+
+*Needs:* §10.1; Tau Ceti's local and parametric Morse lemmas, critical-point continuation and
+non-stationary phase; Mathlib's change of variables and implicit function theorem.
+
+### 10.3 Fourier decay of curved hypersurfaces
+
+Let `Γ(y) = Ly + g(y)e` be a graph piece and `ψ` smooth with compact support on `F`, with
+`μ_ψ`, `ν` and the shape operator `S_ν` as in the Conventions. Prove the curvature identities
+`det S_ν(y) = det D²g(y)/(1 + |∇g(y)|²)^{(d+1)/2}` and `rank S_ν(y) = rank D²g(y)`, from
+`B(v, w) = D²g(y)(v, w)(e − L∇g(y))/(1 + |∇g(y)|²)` for Tau Ceti's second fundamental form `B`
+(`TauCeti.secondFundamentalForm`) and the induced metric `⟨v, w⟩ + ⟨∇g(y), v⟩⟨∇g(y), w⟩` of
+determinant `1 + |∇g(y)|²`; so `D²g(y)` is invertible exactly where the Gaussian curvature is
+nonzero, and its rank is the number of nonzero principal curvatures (Stein, Chapter VIII, §3.1,
+p. 348, for a graph with horizontal tangent plane). Prove:
+
+- (a) if `D²g(y)` is invertible for every `y` in the support of `ψ`, then
+  `|μ̂_ψ(ξ)| ≤ C(1 + |ξ|)^{−(d−1)/2}` for all `ξ` (`exists_norm_integral_graph_le`; Stein, Chapter
+  VIII, §3.1, Theorem 1 with (27), p. 348, and its proof, pp. 349–350; Muscalu–Schlag, Vol. I,
+  Corollary 4.16, p. 88);
+- (b) if `D²g(y)` has rank at least `k` for every `y` in the support of `ψ`, then
+  `|μ̂_ψ(ξ)| ≤ C(1 + |ξ|)^{−k/2}` (`exists_norm_integral_graph_le_of_le_finrank_range`; Stein,
+  Chapter VIII, §5.8, p. 361, which credits Littman);
+- (c) under (a), with `μ_ψ = ψ̃ dσ_S`: for each unit vector `ω`, the points `x₁, …, x_m` of
+  `Γ(supp ψ)` at which `ω` is normal to `S` are finitely many, and
+  `μ̂_ψ(rω) = r^{−(d−1)/2}Σ_j e^{−2πir⟨x_j, ω⟩}|K(x_j)|^{−1/2}e^{iπs_j/4}ψ̃(x_j) + O(r^{−(d+1)/2})`
+  as `r → ∞`, where `s_j` is the signature of the form `(v, w) ↦ −⟨ω, B(v, w)⟩` at `x_j` (Stein,
+  Chapter VIII, §5.7, p. 360, for a support small enough to hold one such point, with `s_j` equal to
+  minus the excess of positive over negative principal curvatures in the direction of `ω`).
+
+On every closed cone of directions `ξ` normal to `S` at no point of `Γ(supp ψ)`,
+`μ̂_ψ(ξ) = O(|ξ|^{−N})` for every `N`, by Tau Ceti's non-stationary phase with `Φ = Γ` and the
+covector `⟨·, ξ⟩` (Muscalu–Schlag, Vol. I, Corollary 4.16, p. 88). For `d = 1`, `F = {0}`, the piece
+is a point, and (a) and (b) are the trivial bound. Route for (a) and (b): write `ξ = Lη + τe` with
+`η = L*ξ` and `τ = ⟨ξ, e⟩`, so that `⟨Γ(y), ξ⟩ = ⟨y, η⟩ + τg(y)`, of gradient `η + τ∇g(y)`, and let
+`M ≥ 1` bound `|∇g|` on the support of `ψ`. Where `|η| ≥ 2M|τ|` the gradient is at least
+`|η|/2 ≥ |ξ|/3`, and Tau Ceti's non-stationary phase gives `O(|ξ|^{−N})`. Where `|η| ≤ 2M|τ|`,
+`|τ| ≥ |ξ|/(2M + 1)` and `μ̂_ψ(ξ) = ∫ e^{−2πiτθ(p, y)}ψ(y) dy` with `θ(p, y) = ⟨y, p⟩ + g(y)` and
+`p = η/τ` in the compact ball `|p| ≤ 2M`; `D²_yθ = D²g` is invertible on the support of `ψ`, so by
+compactness finitely many applications of the uniform version of §10.2 at the critical points (with
+`t = 2π|τ|` and the phase `−θ` for `τ > 0`, `θ` for `τ < 0`), and of Tau Ceti's parametric
+non-stationary phase elsewhere, give `O(|τ|^{−(d−1)/2})`. For (b), near a point `y₀` split
+`F = F₁ ⊕ F₂` with `D²g(y₀)` nondegenerate on `F₁`, `dim F₁ = k`, apply the uniform version of §10.2
+in `y₁ ∈ F₁` with `(p, y₂)` as parameters, and integrate the bound `O(|τ|^{−k/2})` over `y₂`. (c) is
+§10.2 with `t = 2πr` at the critical points `y_j` of `y ↦ −⟨Γ(y), ω⟩`, whose Hessian is
+`−⟨ω, e⟩D²g(y_j)`, with the curvature identity turning `ψ(y_j)|det(⟨ω, e⟩D²g(y_j))|^{−1/2}` into
+`ψ̃(x_j)|K(x_j)|^{−1/2}`.
+
+**Checks.**
+
+- The sphere: over `|y| < 1` the upper half of `S^{d−1}` is the graph of `(1 − |y|²)^{1/2}`, and `g`
+  is this function on a neighborhood of `supp ψ ⊆ {|y| < 1}`, changed outside it to be smooth on
+  `F`; `|K| = 1` everywhere, so (a) recovers the decay of §5.2 on pieces. Summed over pieces, (c) at
+  the two points `±ω`, with signatures `±(d − 1)`, gives
+  `σ̂(rω) = 2r^{−(d−1)/2}cos(2πr − π(d − 1)/4) + O(r^{−(d+1)/2})`, which is `|S^{d−1}|` times the
+  leading term of §5.2, since `|S^{d−1}|c_d2^{(d−1)/2}Γ((d − 1)/2)(2π)^{−(d−1)/2} = 2`.
+- The cone `{x_d = |x′|}` near a point with `x′ ≠ 0`: `g(y) = |y|` near `y₀ ≠ 0`, changed near `0`
+  to be smooth, has `D²g(y) = (I − ŷŷᵀ)/|y|`, `ŷ = y/|y|`, of rank `d − 2`, so (a) does not apply
+  and (b) gives `|ξ|^{−(d−2)/2}`. Along a normal `ξ` the phase is constant on the ray of the cone it
+  is normal to, so for `ψ ≥ 0` positive on that ray this rate is attained.
+- A flat piece (`g = 0`, rank `0`): (b) with `k = 0` is the trivial bound, and the flat disk of
+  §5.2 has no decay.
+- Curvature vanishing at a point: the curve `g(y) = y⁴` in `d = 2` has `D²g(0) = 0`, and for
+  `ψ(0) ≠ 0`, `μ̂_ψ(0, τ) = ∫ e^{−2πiτy⁴}ψ(y) dy` decays exactly like `|τ|^{−1/4}`
+  (`∫_ℝ e^{iλy⁴} dy = 2Γ(5/4)e^{iπ/8}λ^{−1/4}`), slower than the `|τ|^{−1/2}` of (a).
+
+*Needs:* §10.2; PDE §1.6 (graph surface measure); Tau Ceti's second fundamental form, shape
+operator and non-stationary phase.
+
+### 10.4 Restriction to curved hypersurfaces
+
+Prove: for `d ≥ 2`, a graph piece `Γ`, a compact `W ⊆ F` on which `D²g` is invertible, and
+`1 ≤ p ≤ 2(d + 1)/(d + 3)`, `(∫_W |f̂(Γ(y))|² dy)^{1/2} ≤ C‖f‖_p` for Schwartz `f`
+(`exists_lintegral_graph_norm_fourier_sq_le`); equivalently, by the Conventions,
+`‖f̂‖_{L²(ψ̃ dσ_S)} ≤ C‖f‖_p` for every smooth `ψ̃ ≥ 0` with compact support on a smooth
+hypersurface `S` with nonvanishing Gaussian curvature on that support (Stein, Chapter IX, §2.1, the
+proposition, p. 386, whose `q` is `2` at the endpoint and larger below it, so that Hölder's
+inequality on the compact support gives `L²`). Route: choose `ψ` smooth with `0 ≤ ψ ≤ 1`, `ψ = 1` on
+`W`, and compact support in the open set where `D²g` is invertible. Since
+`|Γ(y) − Γ(y′)| ≥ |y − y′|`, the `y` with `Γ(y) ∈ B(x, ρ)` lie in a ball of radius `2ρ` of `F`, so
+`μ_ψ(B(x, ρ)) ≤ |B₁^{d−1}|(2ρ)^{d−1}`, `|B₁^{d−1}|` the volume of the unit ball of `F`; §10.3(a)
+gives `|μ̂_ψ(ξ)| ≤ C|ξ|^{−(d−1)/2}` for `|ξ| ≥ 1`; §6.2 with `a = β = d − 1` gives the bound in
+`L²(μ_ψ)`, and `∫_W |f̂ ∘ Γ|² ≤ ∫ |f̂ ∘ Γ|²ψ`.
+
+**Checks.**
+
+- The paraboloid `{(ξ, −2π|ξ|²)}` in `E × ℝ`, of dimension `d + 1`, is the graph of
+  `g(y) = −2π|y|²` with `D²g = −4πI`; §10.4 in dimension `d + 1` gives `p ≤ 2(d + 2)/(d + 4)` on
+  compact pieces, the exponent of the restriction estimate of §6.4, which §6.4 obtains for the
+  whole paraboloid from the Strichartz estimate.
+- Knapp's example of §6.3 applies to every piece of a `C²` hypersurface, since a cap of radius `δ`
+  lies within `Cδ²` of its tangent plane: the exponent `2(d + 1)/(d + 3)` cannot be raised on any
+  piece.
+- The sphere: the graph piece of the Checks of §10.3 and its rotations cover `S^{d−1}`, and
+  summing them gives the exponent of §6.3, with another constant.
+
+*Needs:* §6.2, §10.3; PDE §1.6 (graph surface measure).
+
+### Examples
+
+The acceptance examples of this layer are the one-dimensional Gaussian test of §10.1 with Stein's
+constants corrected; the Fresnel integral and the cubic phase, which show the leading term and the
+need for nondegeneracy; the sphere, for which §10.3(c) recovers the leading term of §5.2; the cone
+and the quartic curve, where curvature vanishes and the decay drops to `|ξ|^{−(d−2)/2}` and
+`|ξ|^{−1/4}`; and the paraboloid, whose exponent agrees with §6.4.
+
+### Dependencies
+
+§6.2; PDE §1.6; Tau Ceti's Morse lemmas, critical-point continuation, non-stationary phase, second
+fundamental form and shape operator; Mathlib's Gaussian Fourier transforms, Parseval identity,
+eigenvector bases, change of variables and implicit function theorem. Dispersive estimates for
+groups with non-homogeneous symbols and restriction estimates for curved hypersurfaces downstream
+consume this layer.
+
 ## Downstream consumers
 
 The roadmap is the harmonic-analysis supplier of the nonlinear dispersive theory.
@@ -1025,6 +1269,9 @@ The roadmap is the harmonic-analysis supplier of the nonlinear dispersive theory
   methods start from the restriction form of the Strichartz estimate in §6.4.
 - The critical and scattering theory uses the bilinear refinement of Layer 9, the local smoothing
   of Layer 7 and the Hölder chain rule of §4.2.
+- Dispersive estimates for groups whose symbols are not homogeneous, and restriction estimates for
+  curved hypersurfaces other than the sphere, use the stationary phase of §10.2 and the decay and
+  restriction theorems of §10.3–§10.4.
 
 ## Scope and ownership
 
@@ -1042,8 +1289,11 @@ oscillatory bounds for admissible one-dimensional phases; restriction and extens
 measures with the trace lemma; restriction for measures with ball growth and Fourier decay; the
 Stein–Tomas theorem for the sphere with the Knapp example; the restriction form of the Strichartz
 estimate for the paraboloid; local smoothing; the dispersive, Strichartz, smoothing and maximal
-estimates of dispersive groups on the line; and the bilinear refinement of the Strichartz
-estimate.
+estimates of dispersive groups on the line; the bilinear refinement of the Strichartz estimate;
+Fresnel integrals with quadratic phases in several variables; stationary phase at nondegenerate
+critical points, with its expansion and its uniform version; the Fourier decay of compact pieces
+of hypersurfaces with nonvanishing Gaussian curvature or at least `k` nonvanishing principal
+curvatures, with its asymptotics; and the Stein–Tomas theorem for such pieces.
 
 - **PDE** owns the Hardy–Littlewood maximal function and the Fefferman–Stein inequality (§2.1),
   Riesz–Thorin and Marcinkiewicz interpolation (§2.2), Calderón–Zygmund operators, the
@@ -1051,9 +1301,10 @@ estimate.
   the dyadic partition, Bernstein's inequality and the Littlewood–Paley square function (§7.1),
   Besov spaces (§7.2), Bony's paraproducts and their Hölder–Zygmund estimates (§7.3), the
   Schrödinger and wave propagators with their dispersive estimates and the time-pairing engine
-  (§8.1), and the Schrödinger and wave Strichartz estimates (§8.2–§8.3). Nothing of these is
-  restated here. §6.4 takes the Strichartz estimate from §8.2 and adds only its equivalence with
-  the restriction and extension estimates of the paraboloid and the Knapp example.
+  (§8.1), the Schrödinger and wave Strichartz estimates (§8.2–§8.3), and the surface measure of
+  Lipschitz graphs (§1.6). Nothing of these is restated here. §6.4 takes the Strichartz estimate
+  from §8.2 and adds only its equivalence with the restriction and extension estimates of the
+  paraboloid and the Knapp example.
 - **IncompressibleFluids** states, in §3.3 (N10), the tame product estimate and the Kato–Ponce
   commutator estimate on `Hˢ`, that is in `L²`, for its Euler theory, with the Sobolev embedding of
   `Hˢ` into bounded continuous functions and the algebra property of `Hˢ` for `s > d/2`, which this
@@ -1073,8 +1324,19 @@ estimate.
   Stein's analytic-family interpolation and the bounds for imaginary Bessel powers (§5.3), and the
   Bessel-potential spaces on bundles; §8.2 consumes Stein's analytic-family interpolation.
 - **AsymptoticExpansions** owns the one-dimensional Fourier analogue of Watson's lemma and
-  stationary phase at an endpoint (§6.1–§6.2); §5.2 consumes §6.1. Stationary phase in several
-  variables and the Fourier decay of general curved hypersurfaces are not part of this roadmap.
+  stationary phase at an endpoint (§6.1–§6.2); §5.2 consumes §6.1. The stationary phase of
+  Layer 10, in several variables at interior nondegenerate critical points, uses no statement of
+  it.
+- **PositivityOfDirichletSeriesWithKernels** owns Laplace's method in several variables (its
+  Layer 7) and stationary phase for holomorphic phases on `ℂ^n` and over non-archimedean rings (its
+  Layer 8). Layer 10 treats real phases on `E` through the real Morse lemma; neither roadmap
+  consumes the other.
+- **RiemannianGeometry** owns, in R5a, the second fundamental form, the shape operator and the
+  Gauss equation of hypersurfaces in Riemannian manifolds. §10.3 needs only Tau Ceti's second
+  fundamental form and shape operator of a graph map into `E`, with the determinant identity
+  that §10.3 proves.
+- **SemilinearWaveEquations** proves, in §8.1, the kernel bound of the Klein–Gordon group, an
+  oscillatory integral in `d` variables, by its own route; neither roadmap consumes the other.
 - **SpecialFunctionsHigherSpheres** owns the normalized sphere measure and its polar-angle density
   (§1.2), the Funk–Hecke formula and Bochner's theorem (§4.3, §4.6); §5.2 consumes §1.2.
   **SpecialFunctionsBessel** lists the Fourier transform of radial functions outside its scope;
@@ -1092,8 +1354,10 @@ estimate.
 - Not part of this roadmap: Fourier restriction norm spaces and their bilinear estimates,
   decoupling and Strichartz estimates on tori, mixed-norm `L^p_x L^q_t` versions of the Leibniz and
   chain rules, local-in-time maximal estimates in `L²_x L^∞_T`, profile decompositions, Morawetz and
-  virial identities, the vector-field method, and the Lorentz-space form of the restriction
-  endpoint.
+  virial identities, the vector-field method, the Lorentz-space form of the restriction
+  endpoint, Fourier decay at degenerate points beyond the rank bound of §10.3 (surfaces of finite
+  type, Stein, Chapter VIII, §3.2, Theorem 2, p. 351), and restriction theorems for hypersurfaces
+  with vanishing Gaussian curvature, such as the cone.
 
 ## Exact supplier contracts
 
@@ -1120,15 +1384,31 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
   Plancherel `MeasureTheory.Lp.norm_fourier_eq` (`:90`).
 - `MeasureTheory.Measure.toSphere` (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:52`),
   the surface measure, with total mass `MeasureTheory.Measure.toSphere_apply_univ` (`:88`).
+- `fourierIntegral_gaussian` (`Mathlib/Analysis/SpecialFunctions/Gaussian/FourierTransform.lean`):
+  `∫ e^{itx}e^{−bx²} dx = (π/b)^{1/2}e^{−t²/(4b)}` on `ℝ` for `Re b > 0` and complex `t`, with the
+  principal power; `SchwartzMap.integral_fourier_smul_eq`
+  (`Mathlib/Analysis/Distribution/SchwartzSpace/Fourier.lean`), `∫ 𝓕f · g = ∫ f · 𝓕g` for Schwartz
+  `f` and `g`; and `LinearMap.IsSymmetric.eigenvectorBasis`
+  (`Mathlib/Analysis/InnerProductSpace/Spectrum.lean`), an orthonormal eigenbasis of a symmetric
+  map. Used in §10.1.
+- `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`
+  (`Mathlib/MeasureTheory/Function/Jacobian.lean`), the change of variables for injective
+  differentiable maps, and `ContDiffAt.contDiffAt_implicitFunction`
+  (`Mathlib/Analysis/Calculus/ImplicitContDiff.lean`), the smoothness of the implicit function.
+  Used in the Conventions and §10.2.
+- `stdOrthonormalBasis` (`Mathlib/Analysis/InnerProductSpace/PiL2.lean`), `Matrix.det`,
+  `ContinuousLinearMap.IsInvertible`, `LinearMap.range` and `LinearIsometry`: the carriers of
+  `hessianDet` and of the statements of Layer 10 in `Suggested.lean`.
 - `MeasureTheory.eLpNorm`, `HolderWith`, `fderiv`, `iteratedFDeriv`, `ContDiffOn`, and the Bochner
   and lower Lebesgue integrals.
 - Mathlib has no Riesz derivative, no bilinear multiplier theory, no van der Corput lemma, no
-  restriction theorem and no Lorentz spaces.
+  restriction theorem, no Lorentz spaces, no Morse lemma and no stationary phase.
 
 ### From Tau Ceti
 
 At the revision `2fd255d` pinned by the content repository's `lake-manifest.json` (file paths under
-`TauCeti/`; `Suggested.lean` imports no Tau Ceti module):
+`TauCeti/`; `Suggested.lean` imports `TauCeti.Analysis.Calculus.Morse.Index` only, for
+`TauCeti.morseIndex`):
 
 - `TauCeti.exists_eLpNorm_fourierMultiplierCLM_le_of_norm_iteratedFDeriv_le`
   (`Analysis/Fourier/MihlinHormander.lean:300`): the Mihlin–Hörmander theorem for `L²` Fourier
@@ -1145,6 +1425,37 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
 - `TauCeti.maximalFunction` (`MeasureTheory/Integral/MaximalFunction.lean:125`) and
   `TauCeti.eLpNorm_maximalFunction_le` (`:475`): the maximal function and its strong-type bound.
   Used in Layers 2 and 4 through PDE §2.1.
+- `TauCeti.IsNondegenerateCriticalPoint` (`Analysis/Calculus/Morse/Basic.lean`): `φ` is `C²` at
+  `x₀`, `Dφ(x₀) = 0`, and `D²φ(x₀)` is invertible as a map into the dual; and `TauCeti.morseIndex`
+  (`Analysis/Calculus/Morse/Index.lean`), the negative index of inertia of the Hessian form. Used
+  in the Conventions, §10.2 and `Suggested.lean`.
+- `TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart_of_contDiffOn`
+  (`Analysis/Calculus/Morse/LocalNormalForm.lean`): for `φ` of class `C^{n+2}` on a neighborhood
+  of a nondegenerate critical point `x₀`, `1 ≤ n ≤ ∞`, a chart `ψ`, `C^n` in both directions, with
+  `ψ(x₀) = 0` and `φ = φ(x₀) + ½D²φ(x₀)(ψ, ψ)` on its source. Used in §10.2.
+- `TauCeti.exists_parametric_morse_chart` (`Analysis/Calculus/Morse/Parametric.lean`): for
+  `f(p, v)` of class `C^{n+2}` with `D_vf(p, 0) = 0` for `p` near `p₀` and `D²_vf(p₀, 0)`
+  invertible, a chart on a product neighborhood of `(p₀, 0)` that preserves `p` and fixes the
+  zero section, with `f(z) = f(z₁, 0) + ½D²_vf(z₁, 0)(ψ(z)₂, ψ(z)₂)`; and
+  `TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`
+  (`Analysis/Calculus/Morse/CriticalPointContinuation.lean`): a nondegenerate critical point of a
+  `C³` family continues to a `C²` branch of nondegenerate critical points, the only critical
+  points near it, of locally constant Morse index. Used in the uniform version of §10.2.
+- `TauCeti.secondFundamentalForm` (`Analysis/InnerProductSpace/SecondFundamentalForm.lean`), the
+  normal component of `D²Γ(y)`, and `TauCeti.shapeOperator`
+  (`Analysis/InnerProductSpace/ShapeOperator.lean`), the endomorphism `S_ν` with
+  `⟨DΓ(y)S_νv, DΓ(y)w⟩ = ⟨ν, B(v, w)⟩`. Used in the Conventions and §10.3.
+
+At Tau Ceti main `34bc930`:
+
+- `TauCeti.exists_one_add_norm_pow_mul_norm_integral_fourierChar_le`
+  (`Analysis/Fourier/NonstationaryPhase/Basic.lean`): for smooth `a` with compact support and smooth
+  `Φ` from `E` to a finite-dimensional space, `(1 + ‖Λ‖)^N|∫ e^{−2πiΛ(Φ(x))}a(x) dx| ≤ C_N` over the
+  covectors `Λ` with `c‖Λ‖ ≤ ‖Λ ∘ DΦ(x)‖` on the support of `a`; and
+  `TauCeti.exists_forall_abs_pow_mul_norm_integral_le`
+  (`Analysis/Fourier/NonstationaryPhase/Parametric.lean`),
+  `|t|^N|∫ a(p, x)e^{2πitθ(p, x)} dx| ≤ C_N` for `p` in a compact set over which `θ(p, ·)` has no
+  critical point on the support of `a(p, ·)`. Used in §10.2 and §10.3.
 
 The Schrödinger propagator, the time-pairing argument with its one-dimensional
 Hardy–Littlewood–Sobolev inequality, and the Strichartz estimates come from PDE Layer 8, and the
@@ -1152,6 +1463,9 @@ layers above cite its sections for them (below).
 
 ### From TauCetiRoadmap.PDE
 
+- §1.6 (A6): the Lipschitz-graph surface measure, the restriction of `μHE[n]` to the graph of `γ`
+  being the image of `√(1 + ‖∇γ‖²) dx` under `x ↦ (x, γ(x))`, consumed in the Conventions for graph
+  pieces and in §10.3–§10.4.
 - §2.1 (B8): the maximal function and the Fefferman–Stein inequality for `ℓ²`-valued functions,
   consumed in §1.2, §2.1, §2.2 and Layer 4.
 - §2.2 (B9): the Riesz–Thorin theorem, consumed in §6.2 through its Tau Ceti realization. The
@@ -1251,11 +1565,16 @@ layers above cite its sections for them (below).
 - C. Muscalu, W. Schlag, *Classical and Multilinear Harmonic Analysis*, Vols. I–II, Cambridge
   Studies in Advanced Mathematics 137–138, Cambridge University Press, 2013: Vol. I, Corollary 4.17
   (p. 89), Theorem 11.1 (p. 288), Lemma 11.2 (p. 289), Corollary 11.4 (p. 290), Lemma 11.5 (p. 291)
-  and Theorem 11.6 (p. 303) (§5.2, §6.1, §6.3–§6.4); Vol. II, Theorem 2.15 (p. 67) (§2.2).
+  and Theorem 11.6 (p. 303) (§5.2, §6.1, §6.3–§6.4); Vol. I, Lemma 4.14 (p. 86), Lemma 4.15 with
+  (4.18)–(4.19) (p. 87), Corollary 4.16 (p. 88) and Lemma 12.12 with (12.18)–(12.20)
+  (pp. 326–327) (Layer 10); Vol. II, Theorem 2.15 (p. 67) (§2.2).
 - E. M. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory
   Integrals*, Princeton University Press, 1993: Chapter VIII, §1.2, Proposition 2 (p. 332) and its
   Corollary (p. 334) (§5.1); Chapter VIII, §3, display (26), and §3.1, Theorem 1 (p. 348) (§5.2);
-  Chapter IX, §2.1, the proposition (p. 386), and §2.1.1, Remark 1 (pp. 387–388) (§6.3).
+  Chapter VIII, §2.1, Proposition 4 (p. 341), §2.3, Proposition 6 with (21) and the Note after it
+  (p. 344), §3.1, Theorem 1 with (27) and its proof (pp. 348–350), §5.1 (a)–(b) (p. 355), §5.7
+  (p. 360) and §5.8 (p. 361) (Layer 10); §3.2, Theorem 2 (p. 351) (Scope and ownership); Chapter
+  IX, §2.1, the proposition (p. 386) (§6.3, §10.4), and §2.1.1, Remark 1 (pp. 387–388) (§6.3).
 - R. S. Strichartz, *Multipliers on fractional Sobolev spaces*, J. Math. Mech. 16 (1967),
   1031–1060: the square-function characterization of `‖D^s f‖_p`, as stated in Visan's Appendix A,
   displays (A.1)–(A.2) (§1.2).
