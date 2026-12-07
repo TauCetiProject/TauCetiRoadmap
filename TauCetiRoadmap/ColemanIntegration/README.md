@@ -667,7 +667,7 @@ Standing hypotheses of this target: `(X, D)` a good-reduction pair; `r` ranges o
 
 *Construction.* Residue discs and tubes: generic fibre and specialisation of AdicSpacesPartIII §§R2.3–R2.4, residue discs of §R2.9. Strict neighbourhoods: the sets `W_r` are complements of closed discs inside the residue discs of the points of `D`; cofinality under change of the `t_e` follows because two parameters differ on `]e[` by `t' = u t (1 + h)` with `|u| = 1, |h| < 1` (L1.3). Dagger algebra, weak completion and `Ω+`: imported from AdicSpacesPartIV §F1.5 (*weak-completion*, *weak-completion-generic-fibre*) and §F1.9 (*dagger-differentials*). Overconvergent sections are colimits over strict neighbourhoods (§F1.7, *strict-neighbourhood*, *overconvergent-sections-formula*). The comparison with the particular system `W_r` is `daggerAlgebra_eq_weakCompletion`. Comparison with Balakrishnan-Bradshaw-Kedlaya's wide opens `{|f| < λ}`: take `f` with poles exactly along `D`.
 
-*Needs:* L1.1, AdicSpacesPartIV §§F1.2, F1.5, F1.7–F1.9, AdicSpacesPartIII §§R2.3, R2.4, R2.9, L0.6, L0.5.
+*Needs:* L1.1, AdicSpacesPartIV §§F1.2, F1.5, F1.7–F1.9, AdicSpacesPartIII §§R2.3, R2.4, R2.9; §L0.6, §L0.5.
 
 **Checks.**
 
