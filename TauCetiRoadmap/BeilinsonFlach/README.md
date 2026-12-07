@@ -270,7 +270,7 @@ E(f,g,1+j) · ⟨log_BK(Eis^[f,g,j]_ét), η_f^α⊗ω_g⟩
  = (−1)^(k′−j+1) k′! binomial(k,j) · E(f) E*(f) · L_p(f,g,1+j).
 ```
 
-In the geometric range, prove that a zero of E can occur only at `j=k=k′`, with `β_fα_g=p^(k+1)` or `β_fβ_g=p^(k+1)`, using purity of the Hecke roots. The direct improved identity determines the regulator at such a point, whereas the undivided identity alone only gives a vanishing statement. At the fixed-level exceptional point, the series is `F^(p)_(0,1,b)=−(1−φ)log g_(0,b/N)` (KLZ15, after Theorem 4.5.7); prove its regularity using this formula. The pole of the different ordinary family in LZ25 Proposition 3.5 is not attributed to this fixed-level series. Corollary 6.5.7 already supplies the pre-depletion identity; the target here includes its exact normalization in the KLZ17 conventions.
+In the geometric range, prove that a zero of E can occur only at `j=k=k′`, with `β_fα_g=p^(k+1)` or `β_fβ_g=p^(k+1)`, using purity of the Hecke roots. The direct improved identity determines the regulator at such a point, whereas the undivided identity alone only gives a vanishing statement. At the fixed-level exceptional point, the series is `F^(p)_(0,1,b)=−(1−φ)log g_(0,b/N)` (KLZ15, proof of Theorem 4.5.7); prove its regularity using this formula. The pole of the different ordinary family in LZ25 Proposition 3.5 is not attributed to this fixed-level series. Corollary 6.5.7 already supplies the pre-depletion identity; the target here includes its exact normalization in the KLZ17 conventions.
 
 **Checks.** At k=k′=j=0 the combinatorial factor is −1. At k=2,k′=1,j=1
 it is −2. Swapping those signs cannot be absorbed into a redefinition of the
