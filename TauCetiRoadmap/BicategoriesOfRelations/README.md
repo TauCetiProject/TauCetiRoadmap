@@ -1145,7 +1145,7 @@ is the target of 0.4.
   allegory laws of 3.3.
 - [FSp] B. Fong and D. I. Spivak, *Regular and relational categories: Revisiting
   'Cartesian bicategories I'*, 2019,
-  [arXiv:1909.00069](https://arxiv.org/abs/1909.00069). Proofs of the facts
+  [arXiv:1909.00069v1](https://arxiv.org/abs/1909.00069v1). Proofs of the facts
   about `Rel(E)` that [CW] states as examples: Lemma 5.3 (the graph of a
   morphism is a left adjoint), Proposition 5.5 (tabulations in `Rel(E)`),
   Corollary 5.6 with Proposition 8.3 (`Rel(E)` is a bicategory of relations),
