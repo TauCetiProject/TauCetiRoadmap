@@ -250,7 +250,14 @@ roadmaps' READMEs:
   that roadmap's alone (`Name §2.1 or §3.4 of Other`) when Name is a roadmap's
   name; `of` and any other word leaves it as it is, the citing roadmap's own
   id (`§2.1 of Fermat's last theorem`) as a citation
-  (`Name §2.1 of Fermat's last theorem`). The test file lists, in
+  (`Name §2.1 of Fermat's last theorem`). `Mathlib`, `Tau Ceti`, and a
+  capitalised word right before an id or a sign (`Kato §9.1`), end the reading
+  of the clause as a roadmap's name does. Any other capitalised word (an author,
+  a book, a term: `Peterson, §5.2`, `von Neumann algebra`) takes the ids after
+  it for its locator, up to a separator right after a word, as does a source's
+  word after it (`equations (2.14)`, `pp. 4–5`) and a key before a locator
+  (`AT09 §1.1`); the README's own ids after that are read in the first sentence
+  of a `*Needs:*` paragraph, where they resolve. The test file lists, in
   one place, the forms the reader does not read (`COMPOSE_UNREAD`); a
   generated test reads some twenty-six thousand composed statements against
   what they mean, and some seventy-six thousand of the forms it does not read

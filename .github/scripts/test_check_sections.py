@@ -310,5 +310,48 @@ clause):* 1.4.
         ])
 
 
+    def needs_read(self, root: pathlib.Path, name: str) -> list[tuple[int, str, str | None]]:
+        """(line, reference, what it resolves to) of each reference the README of `name` makes in its statements."""
+        tree = cs.gu.Tree(root)
+        rm = tree.roadmaps[name]
+        return [(int(r.where.rsplit(":", 1)[1]), r.what.replace(" (*Needs:*)", ""),
+                 None if r.target is None else f"{r.target.kind} line {r.target.line}") for r in tree.refs(rm)]
+
+    def test_capitalised_word(self) -> None:
+        # a capitalised word that names no roadmap locates the ids right after it, up to a separator right after
+        # a word, and the reading goes on after them; past it an id that does not resolve is not read, nor is a
+        # source's key (`AT09 §1.1`), what a source's word locates (`pp. 4–5`), or an id in a later sentence; a
+        # library's name, and a capitalised word right before an id or a sign (`Kato §1.4`), stop the clause
+        text = """# Roadmap: alpha
+
+### 1.1 One
+
+*Needs:* the von Neumann algebra above, 1.2; Peterson, §1.3, pp. 4–5, and Néron models §1.4, Hilbert spaces, §9.9;
+Kato §1.4 and the bound, 1.3.
+
+### 1.2 Two
+
+*Needs:* Product formulas: AT09 §1.1, AT09 line 84, equations (1.3) and the bound, 1.4. Hilbert spaces, 1.3.
+
+### 1.3 Three
+
+*Needs:* Mathlib groups, 1.4.
+
+### 1.4 Four
+
+*Needs:* none.
+
+## References
+
+- **AT09.** Anderson and Thakur.
+"""
+        root = self.tree("capitalised", {"Alpha": text})
+        self.assertEqual(self.needs_read(root, "Alpha"), [
+            (5, "Alpha §1.2", "section line 8"),
+            (10, "Alpha §1.4", "section line 16"),
+        ])
+
+
+
 if __name__ == "__main__":
     unittest.main()

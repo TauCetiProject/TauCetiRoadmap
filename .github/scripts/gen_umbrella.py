@@ -1579,6 +1579,15 @@ SENTENCE_OPENERS = frozenset((
     "At", "To", "When", "Where", "If", "Any", "Some", "Then", "Thus", "Hence", "There", "Their", "Our", "We",
     "Together", "Via", "Over", "Under", "After", "Before", "Once", "While", "Since", "But", "Or",
 ))
+LIBRARIES = frozenset(("Mathlib", "Tau"))       # `Tau Ceti`: what follows them is theirs, as for a roadmap
+# a word that a number of a paper or a book follows (`equations (2.14)`, `pp. 4–5`, `arXiv:0912.0830`)
+SOURCE_LOCATOR = re.compile(r"(?:theorems?|thms?|lemmas?|lemmata|propositions?|props?|corollar(?:y|ies)|cors?"
+                            r"|definitions?|defs?|remarks?|examples?|exercises?|conjectures?|chapters?|chs?"
+                            r"|equations?|eqs?|pp?|pages?|vols?|lines?|tags?|arxiv)", re.I)
+# after a capitalised word, an id or a sign: the word is a source's or a roadmap's name (`Kato §9.1`)
+REFERENCE_AFTER = re.compile(r"[ \t]+(?:§|(?:Sections?|Layers?)[ \t]+\w|(?=[0-9A-Za-z.]*\d)[0-9A-Za-z][\w.]*(?!\w))")
+# after a key of a source, its locator (`CDL2021 Theorem 5.11.4`, `AT09 §1.1`)
+SOURCE_KEY_AFTER = re.compile(r"[ \t]+(?:§|(?:" + SOURCE_LOCATOR.pattern + r")\b)", re.I)
 ASIDE_SPAN = re.compile(r"\((?:[^()\n]|\n(?![ \t]*\n))*\)")  # an aside, over a line break but not a paragraph
 ITALIC = re.compile(r"(?<!\*)\*(?!\*)(?:[^*\n]|\n(?![ \t]*\n))+?(?<!\*)\*(?!\*)")
 
@@ -1588,12 +1597,14 @@ class Clause:
     a list item, a table's row or cell, a blank line): its offsets in the README, the number of
     the sentence it is in, the ids of its own roadmap it names as (kind, id, start of a range or
     None, offset), and `aside`: the references set aside, by the offset where each begins, with
-    the rule ('negation' or 'consumer') and the words of the cue."""
+    the rule ('negation' or 'consumer') and the words of the cue; `tentative`, the offsets of the ids
+    read past a capitalised word (`clause_ids`)."""
 
-    __slots__ = ("start", "end", "sentence", "ids", "aside")
+    __slots__ = ("start", "end", "sentence", "ids", "aside", "tentative")
 
-    def __init__(self, start, end, sentence, ids, aside):
+    def __init__(self, start, end, sentence, ids, aside, tentative=frozenset()):
         self.start, self.end, self.sentence, self.ids, self.aside = start, end, sentence, ids, aside
+        self.tentative = tentative
 
 
 def _blank(m: re.Match) -> str:
@@ -1690,30 +1701,44 @@ def _cue_text(text: str) -> str:
     return ITALIC.sub(_blank, text)
 
 
-def clause_ids(part: str, names: set[str],
-               after_of: re.Pattern | None = None) -> list[tuple[str, str, str | None, int]]:
+def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None,
+               tentative: set[int] | None = None) -> list[tuple[str, str, str | None, int]]:
     """The ids of the README's own roadmap that one clause names, as (kind, id, start of a range or
     None, offset in the clause). An id counts when it follows `§`, `§§`, `Section`, `Layer` or
     `Layers` (directly or through a list) or reads as a section id on its own (`1.2`, `2.4a`,
     `D4.3`); a layer id may be lettered (`Layer A`, `Layers 8 and PD`, `Layers A–C`). Reading stops,
     for the rest of the clause, at a roadmap's name (the citation reader reads another roadmap's
-    ids), at any other capitalised word (`Mathlib`, `Tau Ceti`, a roadmap written in words) that is
-    not an ordinary sentence opener (`SENTENCE_OPENERS`) nor a lettered layer id in a list of
-    layers, and at a stop of `_prepared`. Past a sentence opener only an id after a sign (`§`,
-    `Section`, `Layer`) is read, since a bare id there is as often the subject of the sentence as a
-    need. The ids right before `of Name` (`§3.4 of Name`, `§§3.4 and 3.5 of Name`), Name a roadmap's name
+    ids), at a library's (`Mathlib`, `Tau Ceti`), at a stop of `_prepared`, and at any other
+    capitalised word that is not an ordinary sentence opener (`SENTENCE_OPENERS`) nor a lettered
+    layer id in a list of layers when an id or a sign follows it (`Kato §9.1`, `AM §1.6`, `Theorem
+    4.3`). Such a word followed by anything else (an author, a book, a name in a term: `Peterson,
+    §5.2`, `Néron models §3.5`, `von Neumann algebra`) locates what follows it: the ids after it are not
+    read up to a separator right after a word (`the von Neumann algebra above, 1.2`), and past it,
+    likewise, the ids after a word of a source (`equations (2.14)`, `pp. 4–5`, `arXiv:0912.0830`,
+    `SOURCE_LOCATOR`). The offsets of the ids read past such a word are added to `tentative`. Past a
+    sentence opener only an id after a sign (`§`, `Section`, `Layer`) is read, since a bare id there
+    is as often the subject of the sentence as a need. The ids right before `of Name` (`§3.4 of Name`, `§§3.4 and 3.5 of Name`), Name a roadmap's name
     by `of_name` (`after_of`), are not its own; before `of` and any other word (`§3.4 of Theorem 3`)
     they are."""
     out = []
     kind, mode, prev_id, rng = "section", None, None, False
     run: list[tuple[str, str, str | None, int]] = []      # the ids of the list being read
     opened = False                        # past a sentence opener, only an id after a sign is read
+    located = worded = past_capital = False   # in what a capitalised word locates; right after a word there;
+                                              # past such a word
     after = None                          # what the next id follows: "sign", "comma", "sep", "or", "range",
                                           # "spaced range"
     for t in NEEDS_TOKEN.finditer(part):
         g = t.lastgroup
         if g == "code":
             continue
+        if located and g in ("sign", "layer", "range"):
+            worded = False
+            continue
+        if located and g == "sep":
+            if not worded:
+                continue
+            located = False
         if g in ("sign", "layer"):
             out += run
             run = []
@@ -1739,13 +1764,29 @@ def clause_ids(part: str, names: set[str],
             lettered = lettered is not None and lettered.end() == t.start() + len(tok) and not (
                 after == "comma" and LETTERED_IN_PROSE.match(part, lettered.end()))
             after = None
-            if not lettered and (tok in names or (not has_digit(tok) and tok[0].isupper()
-                                                  and tok not in ("Layer", "Layers") and tok not in SENTENCE_OPENERS)):
+            if not lettered and (tok in names or tok in LIBRARIES):
                 break
+            word = not lettered and not has_digit(tok)
+            capital = word and tok[0].isupper() and tok not in ("Layer", "Layers") and tok not in SENTENCE_OPENERS
+            if capital and REFERENCE_AFTER.match(part, t.end()):
+                break
+            if capital or word and past_capital and SOURCE_LOCATOR.fullmatch(tok):
+                out += run
+                run, kind, mode, prev_id, rng = [], "section", None, None, False
+                located, worded, past_capital = True, False, True
+                continue
+            if located:
+                worded = word
+                continue
+            if past_capital and mode is None and SOURCE_KEY_AFTER.match(part, t.end()):
+                located, worded = True, False
+                continue
             opened = opened or tok in SENTENCE_OPENERS
             if lettered or has_digit(tok) and (mode is not None or (_bare_ok(tok) and not opened)):
                 run.append((kind, tok, prev_id if rng else None, t.start()))
                 prev_id = tok
+                if past_capital and tentative is not None:
+                    tentative.add(t.start())
             else:
                 if tok == "of" and after_of and after_of.match(part, len(part[:t.start()].rstrip(" \t"))):
                     run = []                      # `§3.4 of Name`: the list is the other roadmap's
@@ -1755,6 +1796,8 @@ def clause_ids(part: str, names: set[str],
             rng = False
         elif g == "stop":
             break
+        elif located:
+            worded = True
         else:
             out += run
             run = []
@@ -1791,7 +1834,8 @@ def statement_clauses(text: str, a: int, b: int, names: set[str],
             sentence += brk.group(0) not in (";", "|")    # `;` divides a sentence, it does not end it
     out = []
     for start, end, sentence in pieces:
-        ids = [(k, i, r, a + start + off) for k, i, r, off in clause_ids(prepared[start:end], names, after_of)]
+        past: set[int] = set()
+        ids = [(k, i, r, a + start + off) for k, i, r, off in clause_ids(prepared[start:end], names, after_of, past)]
         lo = bisect.bisect_left(cites, (a + start, -1))
         hi = bisect.bisect_left(cites, (a + end, -1))
         # a range is one reference from its first end to its last; its last end (where the ids between
@@ -1837,7 +1881,7 @@ def statement_clauses(text: str, a: int, b: int, names: set[str],
         for last, first in joined.items():
             if a + start + first in aside:
                 aside[a + start + last] = aside[a + start + first]
-        out.append(Clause(a + start, a + end, sentence, ids, aside))
+        out.append(Clause(a + start, a + end, sentence, ids, aside, frozenset(a + start + p for p in past)))
     return out
 
 
@@ -1972,14 +2016,16 @@ class Tree:
         spans += [("Dependencies", no, a, b) for no, _lvl, a, b in rm.dependency_subsections()]
         rm.statements = {}
         for source, no, a, b in spans:
-            clauses = statement_clauses(text, a, b, self.names, cite_pos, after_of)
+            clauses = statement_clauses(text, a, b, self.names | unknown, cite_pos, after_of)
             rm.statements[(source, a)] = clauses
             for clause in clauses:
                 for kind, ident, start, at in clause.ids:
                     items = []
                     if start is not None:
                         ids = rd.expand_range(start, ident, kind == "layer")
-                        if ids is None:
+                        if ids is None or at in clause.tentative and (source != "*Needs:*" or clause.sentence):
+                            if at in clause.tentative:
+                                continue
                             if at not in clause.aside:
                                 self.ranges_kept.append(f"{rm.name}:{no}: {source} {start}–{ident}")
                         else:
@@ -1993,6 +2039,8 @@ class Tree:
                             out += self.lettered_ref(rm, ident2, at, False, f"{rm.name}:{no}", what)
                         else:
                             r = self.resolve(rm, kind2, ident2)
+                            if at in clause.tentative and (source != "*Needs:*" or clause.sentence or r is None):
+                                continue                  # past a capitalised word, a remark's or a source's
                             if r is None:
                                 out.append(Ref(at, None, None, False, f"{rm.name}:{no}", what,
                                                (rm, ident2, kind2 == "layer")))
