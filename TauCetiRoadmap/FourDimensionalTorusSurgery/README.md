@@ -262,8 +262,9 @@ For `F = UnitAddCircle`, the restriction of `Φ` to `D² × S¹`, read through
 `TauCeti.knotExterior` embeds through `inl` and `Φ` (the part `Φ(|z| ≥ 1)` going to the cap points
 `|c| ≥ 1`), the closed solid torus embeds through `inr`, and the two images meet in
 `{|c| = 1}`. Consequently every theorem about `TauCeti.DehnFilling` applies to regluings of knots
-(proposed name `Regluing.toDehnFilling`), and Tau Ceti's existence theorem
-`TauCeti.IsSolidTorusNeighborhood.exists_dehnFilling` has the regluing as an explicit witness.
+through this structure, which we call the Dehn filling of the regluing, and Tau Ceti's existence
+theorem `TauCeti.IsSolidTorusNeighborhood.exists_dehnFilling` has the regluing as an explicit
+witness.
 
 *Needs:* §1.1; Tau Ceti `TauCeti.DehnFilling`, `TauCeti.IsSolidTorusNeighborhood`,
 `TauCeti.knotExterior`, `TauCeti.SolidTorus`, `TauCeti.SolidTorus.boundaryInclusion`,
@@ -481,9 +482,10 @@ from `Φ` in polar coordinates `(r, θ, y)`, `1 ≤ r < 2`, exactly as Geometric
 complements of balls; its boundary is `Φ({|z| = 1} × T²) ≅ T³` (`Φ` read in polar coordinates),
 `Φ` supplies a canonical collar, and the exterior is compact when `X` is. The closed cap
 `D² × T²` is a compact manifold with boundary `T³` (Tau Ceti `TauCeti.instIsManifoldClosedBallComplex`
-and Mathlib products), with the radial collar. The inclusion `X₀ → X` is a homotopy equivalence
-onto `puncture Φ` composed with the radial deformation retraction of `Φ(ℂˣ × T²)` onto the unit
-torus bundle.
+and Mathlib products), with the radial collar. The inclusion `X₀ → puncture Φ` is a homotopy
+equivalence: `X₀` is a strong deformation retract of `puncture Φ`, by the homotopy that pushes
+`Φ((closedBall 0 1 ∖ {0}) × T²)` radially onto `Φ({|z| = 1} × T²)`,
+`Φ(z, y) ↦ Φ((1 − t) z + t z/|z|, y)`, and fixes `X₀`.
 
 *Needs:* §1.1; GeometricTopology 1.1, 1.2; Tau Ceti `TauCeti.instIsManifoldClosedBallComplex`,
 `TauCeti.boundaryChartedSpace`.
@@ -689,20 +691,29 @@ AlgebraicTopology 7.2, 7.3, 8.7.
 Novikov additivity is stated here once, in every dimension `4k`; the four-dimensional statement
 used for torus surgery is its instance `k = 1`. For a compact oriented `4k`-manifold `W` with
 boundary, define its signature `σ(W)` as the signature of the symmetric bilinear form
-`H_{2k}(W; ℚ) × H_{2k}(W; ℚ) → ℚ`, `(a, b) ↦ ⟨PD⁻¹(j a) ∪ PD⁻¹(j b), [W, ∂W]⟩`, with
-`j : H_{2k}(W) → H_{2k}(W, ∂W)` and Lefschetz duality (AlgebraicTopology 6.4), as Mathlib's
-`QuadraticForm` signature data through IntegralLattices' rational form. Equivalently it is the
-signature of the cup-product form on the image of `H^{2k}(W, ∂W; ℚ) → H^{2k}(W; ℚ)`, which is
-nondegenerate there. For closed `W` it agrees with TangentialBordism §6.5's signature genus, and
-for closed four-manifolds with the signed signature of FourManifolds, *Conventions*. Prove:
+`H_{2k}(W; ℚ) × H_{2k}(W; ℚ) → ℚ`, `(a, b) ↦ ⟨PD⁻¹(a) ∪ PD⁻¹(b), [W, ∂W]⟩`, where
+`PD : H^{2k}(W, ∂W; ℚ) ≅ H_{2k}(W; ℚ)` is Lefschetz duality, the cap product with `[W, ∂W]`
+(AlgebraicTopology 6.4), so that the cup product lies in `H^{4k}(W, ∂W; ℚ)`; the form is taken
+as Mathlib's `QuadraticForm` signature data through IntegralLattices' rational form.
+Equivalently it is the signature of the cup-product form on the image of
+`H^{2k}(W, ∂W; ℚ) → H^{2k}(W; ℚ)`, which is nondegenerate there. For closed `W` it agrees with
+TangentialBordism §6.5's signature genus, and for closed four-manifolds with the signed signature
+of FourManifolds, *Conventions*. Prove:
 
 - **Novikov additivity.** If a closed oriented `4k`-manifold `X` is the union of compact oriented
   `4k`-manifolds `W₁`, `W₂` glued along a union of boundary components `Y = ∂W₁ = −∂W₂`
   (GeometricTopology 1.3), then `σ(X) = σ(W₁) + σ(W₂)` (Atiyah–Singer III, §7, Proposition (7.1),
   the case of the trivial group).
-  Route: the image of `H_{2k}(W₁) ⊕ H_{2k}(W₂)` in `H_{2k}(X; ℚ)` and its orthogonal complement,
-  the latter carrying a form with a half-rank isotropic subspace coming from `H_{2k}(Y) → H_{2k}(X)`
-  and `H_{2k+1}(X, Y)`; a symmetric form with a half-rank isotropic subspace has signature zero.
+  Route: let `K ⊆ V ⊆ H_{2k}(X; ℚ)` be the images of `H_{2k}(Y)` and of
+  `H_{2k}(W₁) ⊕ H_{2k}(W₂)`. Cycles of `Y` can be pushed off `Y` along a collar, so `K` is
+  isotropic. By Mayer–Vietoris, `V` is the kernel of the boundary map
+  `∂ : H_{2k}(X) → H_{2k−1}(Y)`, and `x · i_* y = ±(∂x · y)_Y` for `y ∈ H_{2k}(Y)`, `i` the
+  inclusion of `Y`, so Poincaré duality on `Y` gives `V = K^⊥`. Classes of `W₁` and of `W₂` are
+  carried by disjoint cycles, so the surjection `H_{2k}(W₁) ⊕ H_{2k}(W₂) → V` carries the
+  orthogonal sum of the forms of `W₁` and `W₂` to the form on `V`, and `σ(V) = σ(W₁) + σ(W₂)`.
+  Finally, for an isotropic subspace `K` of a nondegenerate symmetric form, the form is the
+  orthogonal sum of a hyperbolic form and the form on `K^⊥/K`, so `σ(X) = σ(K^⊥/K)`, and
+  `σ(K^⊥/K) = σ(V)` because the radical of the form on `V = K^⊥` is `K`.
 - **Dimension four.** The case `k = 1` (`σ(X) = σ(W₁) + σ(W₂)` for closed oriented four-manifolds
   split along closed three-manifolds) is the instance used below; no separate proof is given.
 - `σ(D² × T²) = 0`, the form vanishing identically. `σ(S¹ × N) = 0` for every compact oriented

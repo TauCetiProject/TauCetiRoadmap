@@ -11,12 +11,11 @@ import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 import TauCeti.Geometry.Manifold.Orientation.Basic
 
 /-!
-# Torus surgery on smooth four-manifolds: suggested forms
+# Torus surgery on smooth four-manifolds: target signatures
 
-**This file is not the roadmap and is not exhaustive.** The definitive document is
-`README.md`. The statements here suggest Lean forms for particular milestones, so that
-contributors and reviewers converge on names and signatures; discharging all of them
-finishes neither a layer nor the roadmap.
+This file is not the roadmap: the roadmap is `README.md`. This file states the roadmap's
+headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
+definitions their statements need.
 
 The regluing is an open gluing, in the style of `TauCeti.ConnectedSum`: a framed codimension-two
 submanifold is an open embedding `Φ : ℂ × F → X`; its core `Φ ({0} × F)` is removed and a fresh
