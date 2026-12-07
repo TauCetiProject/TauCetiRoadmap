@@ -340,7 +340,7 @@ example `(φ_I ⊗ 𝟙) ≫ φ_{I,X} ≫ F λ_X ≅ λ_{F X}`.
 
 *Needs:* Layer 0; Mathlib `Bicategory/Product.lean`.
 
-*Reference:* [CW] §1.
+*Reference:* [CW] Definitions 1.1 and 1.2 and Remark 1.3.
 
 ### 1.2 Local meets
 
@@ -375,7 +375,8 @@ element of the hom-preorder: `u ≤ r ∧ s ↔ u ≤ r ∧ u ≤ s` and `r ≤ 
 
 *Needs:* 1.1.
 
-*Reference:* [CW] §1.
+*Reference:* [CW] Theorem 1.6(ii) and its proof, which gives the formulas for
+`r ∧ s` and `⊤`.
 
 ### 1.3 Maps and products
 
@@ -404,7 +405,7 @@ and `X ⊗ Y` with the projections of 1.1 is a binary product, with pairing
 
 *Needs:* 1.1, 1.2, 0.3.
 
-*Reference:* [CW] §1.
+*Reference:* [CW] Definition 1.5, Remark 1.3 and Theorem 1.6(i) with its proof.
 
 ### 1.4 Characterisation and uniqueness
 
@@ -427,8 +428,9 @@ along those equivalences, and isomorphic diagonals and terminal 1-cells.
 
 - The constructor from hypotheses 1–3 and the comparison of its output with a
   given cartesian structure.
-- The uniqueness statement, in the form of an identity-on-objects pseudofunctor
-  `B ⥤ B` isomorphic to the identity that carries one structure to the other.
+- The uniqueness statement, in the form: the identity pseudofunctor of `B`
+  preserves the cartesian structure in the sense of 1.1, from `B` with one
+  cartesian structure to `B` with the other.
 
 **Checks.**
 
@@ -439,7 +441,8 @@ along those equivalences, and isomorphic diagonals and terminal 1-cells.
 
 *Needs:* 1.1–1.3.
 
-*Reference:* [CW] §1.
+*Reference:* [CW] Theorem 1.6, whose items (i)–(iii) are hypotheses 1–3, and
+the sentence after Definition 1.2 for uniqueness.
 
 ### Examples
 
@@ -470,7 +473,8 @@ equivalent to the mirrored law
 
 **API.**
 
-- `IsDiscrete X`, the automatic inequality, the equivalence of the two forms.
+- `IsDiscreteObject X`, the automatic inequality, the equivalence of the two
+  forms.
 - `I` is discrete. If `X` and `Y` are discrete then `X ⊗ Y` is discrete.
 - Discreteness is invariant under equivalence of objects.
 
@@ -484,7 +488,7 @@ equivalent to the mirrored law
 
 *Needs:* Layer 1.
 
-*Reference:* [CW] Definition 2.1.
+*Reference:* [CW] Definition 2.1(i) and Remark 2.2.
 
 ### 2.2 Bicategories of relations
 
@@ -503,7 +507,7 @@ closed under `⊗` is again a bicategory of relations.
 
 *Needs:* 2.1, 0.4; Mathlib `InducedBicategory.lean`.
 
-*Reference:* [CW] Definition 2.1 and the text following it.
+*Reference:* [CW] Definition 2.1(ii) and Remark 2.2.
 
 ### 2.3 Compact closure
 
@@ -658,7 +662,7 @@ Define the dual notions *injective* (`r ≫ r° ≤ 𝟙`) and *surjective*
 
 *Needs:* Layer 2, 0.2, 0.3.
 
-*Reference:* [CW] Lemma 2.5 and §2.
+*Reference:* [CW] Lemma 2.5 and Corollary 2.6.
 
 ### 3.2 The modular law
 
@@ -697,7 +701,9 @@ Derive both forms of the modular law, for `r : X ⟶ Y`, `s : Y ⟶ Z` and
 
 *Needs:* 2.4, 2.5, 3.1.
 
-*Reference:* [CW] Theorem 2.4 and §2; [FS] for the modular law in allegories.
+*Reference:* [CW] Theorem 2.4 for the two sliding inequalities and
+Remarks 2.9(ii) for the modular law, stated there in the second form; [FS] for
+the modular law in allegories.
 
 ### 3.3 Allegory laws
 
@@ -791,8 +797,8 @@ that 0.1 builds from it.
 `Subobject.existsPullbackAdj`, and the Frobenius reciprocity results of
 `Mathlib/CategoryTheory/RegularCategory/Basic.lean`.
 
-*Reference:* [CW] §3; [Gran, Theorem 2.3] for associativity of the composition
-of relations in a regular category.
+*Reference:* [CW] Example 1.4(i); [Gran, Theorem 2.3] for associativity of the
+composition of relations in a regular category.
 
 ### 4.2 Graphs and maps
 
@@ -826,7 +832,8 @@ exactly the graphs: a relation `r : X ⟶ Y` is a map iff `r = graph f` for some
 
 *Needs:* 4.1, 0.2, 0.3.
 
-*Reference:* [CW] §3; [Gran, Lemma 3.1] for the characterisation of
+*Reference:* [FSp, Lemmas 5.3 and 7.1] for the adjunction and the
+classification of maps; [Gran, Lemma 3.1] for the characterisation of
 monomorphisms and regular epimorphisms in the last API item, where composition
 is written in applicative order.
 
@@ -860,7 +867,8 @@ transpose of 2.5 is the pullback along the right unitor of the product.
 
 *Needs:* 4.1, 4.2, Layers 1 and 2.
 
-*Reference:* [CW] §3.
+*Reference:* [CW] Examples 1.4(i) and 2.3(i), which state the result without
+proof; [FSp, Corollary 5.6 and Proposition 8.3].
 
 ### 4.4 Relations between types
 
@@ -960,7 +968,7 @@ functionally complete bicategory of relations every `r : X ⟶ Y` is isomorphic 
 
 *Needs:* Layers 2 and 3.
 
-*Reference:* [CW] §3.
+*Reference:* [CW] Definition 3.1, Lemma 3.3 and Corollary 3.4.
 
 ### 5.2 The characterisation theorem
 
@@ -997,11 +1005,13 @@ relations.
 
 - For `B = Rel(E)`, the pseudofunctor `Rel(E) ⥤ Rel(Map(Rel(E)))` induced by
   the isomorphism `E ≅ Map(Rel(E))` of 4.2, followed by the biequivalence of
-  item 3, is isomorphic to the identity pseudofunctor of `Rel(E)`.
+  item 3, is the identity on objects and sends every 1-cell `r` of `Rel(E)` to
+  `r`.
 
 *Needs:* 5.1, Layer 4, 0.4.
 
-*Reference:* [CW] §3.
+*Reference:* [CW] Theorem 3.5; [FSp, Proposition 5.5] for the functional
+completeness of `Rel(E)`.
 
 ### Examples
 
@@ -1123,13 +1133,23 @@ is the target of 0.4.
 - [CW] A. Carboni and R. F. C. Walters, *Cartesian bicategories I*, Journal of
   Pure and Applied Algebra 49 (1987), 11–32,
   [doi:10.1016/0022-4049(87)90121-6](https://doi.org/10.1016/0022-4049(87)90121-6).
-  §1 is the source for Layer 1, §2 for Layers 2 and 3 (Definition 2.1 for
-  discreteness, Theorem 2.4 for compact closure and the involution, Lemma 2.5
-  for maps), and §3 for Layers 4 and 5. Composition there is in applicative
-  order.
+  §1 is the source for Layer 1 (Definition 1.2 for the cartesian structure,
+  Theorem 1.6 for its characterisation), §2 for Layers 2 and 3 (Definition 2.1
+  for discreteness, Theorem 2.4 for compact closure and the involution,
+  Lemma 2.5 and Corollary 2.6 for maps, Remarks 2.9(ii) for the modular law),
+  and §3 for Layer 5 (Definition 3.1 for functional completeness, Theorem 3.5
+  for the characterisation). `Rel(E)` appears there as Examples 1.4(i) and
+  2.3(i), without proof. Composition there is in applicative order.
 - [FS] P. J. Freyd and A. Scedrov, *Categories, Allegories*, North-Holland
   Mathematical Library 39, North-Holland, 1990. Chapter 2 is the source for the
   allegory laws of 3.3.
+- [FSp] B. Fong and D. I. Spivak, *Regular and relational categories: Revisiting
+  'Cartesian bicategories I'*, 2019,
+  [arXiv:1909.00069](https://arxiv.org/abs/1909.00069). Proofs of the facts
+  about `Rel(E)` that [CW] states as examples: Lemma 5.3 (the graph of a
+  morphism is a left adjoint), Proposition 5.5 (tabulations in `Rel(E)`),
+  Corollary 5.6 with Proposition 8.3 (`Rel(E)` is a bicategory of relations),
+  and Lemma 7.1 (the maps of `Rel(E)` are the graphs).
 - [CKWW] A. Carboni, G. M. Kelly, R. F. C. Walters and R. J. Wood, *Cartesian
   bicategories II*, Theory and Applications of Categories 19 (2008), 93–124,
   [arXiv:0708.1921](https://arxiv.org/abs/0708.1921). Cited only to delimit

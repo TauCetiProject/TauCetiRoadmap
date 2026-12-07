@@ -35,8 +35,14 @@ Stated here: local meets and the local top (`le_localMeet_iff`, `le_localTop`); 
 `nonempty_transpose_untranspose_iso`); the calculus of maps (`nonempty_conv_iso_rightAdjoint`,
 `isLeftAdjoint_iff`, `le_of_le_of_isLeftAdjoint`); the modular law (`modular_law`); the
 Beck–Chevalley equality of README 4.1 (`pullback_exists_eq_exists_pullback`); associativity of
-composition of relations in a regular category (`RelHom.comp_assoc`); and the classification of
-the maps of `Rel(E)` as the graphs (`RelHom.isMap_iff_exists_graph`).
+composition of relations in a regular category (`InternalRel.comp_assoc`); and the classification of
+the maps of `Rel(E)` as the graphs (`InternalRel.isMap_iff_exists_graph`).
+
+Supporting statements, not headlines: `codiag_diag_le` (README 2.1), `diag_tensor_le`
+(README 3.2), and `InternalRel.graph_id_comp`, `InternalRel.graph_comp` and
+`InternalRel.graph_injective` (README 4.1 and 4.2). `nonempty_adjunction_iff` (README 0.2) is
+proved here: it is a check that the scoped preorder and `IsLocallyThin` encode adjunctions as
+pairs of inequalities, and it holds by unfolding Mathlib's `Bicategory.Adjunction`.
 
 Not stated here, with the carrier each one lacks:
 
@@ -69,11 +75,14 @@ scoped instance homPreorder {B : Type u} [Bicategory.{w, v} B] {a b : B} :
   le_refl r := ⟨𝟙 r⟩
   le_trans _ _ _ := fun ⟨α⟩ ⟨β⟩ => ⟨α ≫ β⟩
 
-/-- In a locally thin bicategory an adjunction is a pair of inequalities (0.2). -/
+/-- In a locally thin bicategory an adjunction is a pair of inequalities (0.2). This is a
+check of the encoding, not a target: the triangle identities are equations between 2-cells,
+which local thinness discharges. -/
 theorem nonempty_adjunction_iff {B : Type u} [Bicategory.{w, v} B] [IsLocallyThin B]
     {a b : B} (f : a ⟶ b) (g : b ⟶ a) :
     Nonempty (Bicategory.Adjunction f g) ↔ 𝟙 a ≤ f ≫ g ∧ g ≫ f ≤ 𝟙 b :=
-  sorry
+  ⟨fun ⟨h⟩ => ⟨⟨h.unit⟩, ⟨h.counit⟩⟩,
+    fun ⟨⟨u⟩, ⟨c⟩⟩ => ⟨⟨u, c, Subsingleton.elim _ _, Subsingleton.elim _ _⟩⟩⟩
 
 /-- A cartesian structure on a locally thin bicategory, in the form of
 Carboni–Walters (Layer 1.1). Since `B` is locally thin, every field whose type is a 2-cell or
@@ -200,7 +209,7 @@ theorem le_localTop {X Y : B} (r : X ⟶ Y) : r ≤ localTop X Y :=
   sorry
 
 /-- The Frobenius law at `X` (Layer 2.1): `Δ^* ≫ Δ ≅ (Δ ⊗ 1) ≫ α ≫ (1 ⊗ Δ^*)`. -/
-def IsDiscrete (X : B) : Prop :=
+def IsDiscreteObject (X : B) : Prop :=
   Nonempty (codiag X ≫ diag X ≅
     tensorHom (diag X) (𝟙 X) ≫ (associator X X X).hom ≫ tensorHom (𝟙 X) (codiag X))
 
@@ -215,7 +224,7 @@ variable (B) in
 /-- A bicategory of relations: a cartesian bicategory in which every object is
 discrete (Layer 2.2). -/
 class IsBicategoryOfRelations : Prop where
-  isDiscrete : ∀ X : B, IsDiscrete X
+  isDiscreteObject : ∀ X : B, IsDiscreteObject X
 
 /-- The unit of the self-duality of `X`: `η_X = t_X^* ≫ Δ_X` (Layer 2.3). -/
 def cup (X : B) : (unit : B) ⟶ tensorObj X X :=
@@ -319,46 +328,50 @@ theorem pullback_exists_eq_exists_pullback {P X Y Z : E} {f' : P ⟶ X} {g' : P 
 
 /-- A relation from `X` to `Y` in a regular category: a subobject of `X ⨯ Y`
 (Layer 4.1). -/
-abbrev RelHom (X Y : E) : Type max u v :=
+abbrev InternalRel (X Y : E) : Type max u v :=
   Subobject (X ⨯ Y)
 
 /-- The graph of a morphism (Layer 4.2). -/
-noncomputable def RelHom.graph {X Y : E} (f : X ⟶ Y) : RelHom X Y :=
+noncomputable def InternalRel.graph {X Y : E} (f : X ⟶ Y) : InternalRel X Y :=
   haveI : Mono (prod.lift (𝟙 X) f) := mono_of_mono_fac (prod.lift_fst (𝟙 X) f)
   Subobject.mk (prod.lift (𝟙 X) f)
 
 /-- Composition of relations in diagrammatic order: pull both relations back to
 `X ⨯ (Y ⨯ Z)`, intersect, and take the image in `X ⨯ Z` (Layer 4.1). -/
-noncomputable def RelHom.comp {X Y Z : E} (r : RelHom X Y) (s : RelHom Y Z) : RelHom X Z :=
+noncomputable def InternalRel.comp {X Y Z : E} (r : InternalRel X Y) (s : InternalRel Y Z) :
+    InternalRel X Z :=
   (Subobject.exists (prod.map (𝟙 X) (prod.snd : Y ⨯ Z ⟶ Z))).obj
     ((Subobject.pullback
         (prod.lift (prod.fst : X ⨯ (Y ⨯ Z) ⟶ X) (prod.snd ≫ prod.fst))).obj r ⊓
       (Subobject.pullback (prod.snd : X ⨯ (Y ⨯ Z) ⟶ Y ⨯ Z)).obj s)
 
 /-- Composition of relations is associative; this uses regularity (Layer 4.1). -/
-theorem RelHom.comp_assoc {W X Y Z : E} (r : RelHom W X) (s : RelHom X Y) (t : RelHom Y Z) :
+theorem InternalRel.comp_assoc {W X Y Z : E} (r : InternalRel W X) (s : InternalRel X Y)
+    (t : InternalRel Y Z) :
     (r.comp s).comp t = r.comp (s.comp t) :=
   sorry
 
 /-- The graph of the identity is a left unit (Layer 4.1). -/
-theorem RelHom.graph_id_comp {X Y : E} (r : RelHom X Y) :
-    (RelHom.graph (𝟙 X)).comp r = r :=
+theorem InternalRel.graph_id_comp {X Y : E} (r : InternalRel X Y) :
+    (InternalRel.graph (𝟙 X)).comp r = r :=
   sorry
 
 /-- Graphs compose (Layer 4.2). -/
-theorem RelHom.graph_comp {X Y Z : E} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    RelHom.graph (f ≫ g) = (RelHom.graph f).comp (RelHom.graph g) :=
+theorem InternalRel.graph_comp {X Y Z : E} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    InternalRel.graph (f ≫ g) = (InternalRel.graph f).comp (InternalRel.graph g) :=
   sorry
 
 /-- The graph construction is injective (Layer 4.2). -/
-theorem RelHom.graph_injective {X Y : E} : Function.Injective (RelHom.graph : (X ⟶ Y) → _) :=
+theorem InternalRel.graph_injective {X Y : E} :
+    Function.Injective (InternalRel.graph : (X ⟶ Y) → _) :=
   sorry
 
 /-- The maps of `Rel(E)` are exactly the graphs: a relation has a right adjoint
 if and only if it is the graph of a morphism (Layer 4.2). -/
-theorem RelHom.isMap_iff_exists_graph {X Y : E} (r : RelHom X Y) :
-    (∃ s : RelHom Y X, RelHom.graph (𝟙 X) ≤ r.comp s ∧ s.comp r ≤ RelHom.graph (𝟙 Y)) ↔
-      ∃ f : X ⟶ Y, r = RelHom.graph f :=
+theorem InternalRel.isMap_iff_exists_graph {X Y : E} (r : InternalRel X Y) :
+    (∃ s : InternalRel Y X,
+        InternalRel.graph (𝟙 X) ≤ r.comp s ∧ s.comp r ≤ InternalRel.graph (𝟙 Y)) ↔
+      ∃ f : X ⟶ Y, r = InternalRel.graph f :=
   sorry
 
 end RelOfRegular
