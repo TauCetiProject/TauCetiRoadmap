@@ -1959,7 +1959,7 @@ a pair: its Weil action and its effect on polynomial vectors), §6.15 (two edges
 `z_⋆`, the joint Weil operator `ω₃`, and the finite parts of joins), §8.7 (constant terms along maps of positive
 degree), §8.8 (one step of the unfolding over a Bessel group), §10.4 (data that are images of Schwartz–Bruhat
 functions), §10.6 (theta functionals and the theta distribution), §10.7 (the Weil representation of a pair and the
-standard splittings); AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient integrals; compact quotients have
+standard splittings); AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient measures; compact quotients have
 finite volume), §4.4 (definite quotients are compact); MetaplecticAutomorphicForms §3.3 (Unitary dual-pair
 splittings), §3.8 (Local see-saw identity), §5.1 (Theta kernel), §5.6 (Global theta lift), §6.15 (Global see-saw and
 spectral projection).
@@ -2030,7 +2030,7 @@ measurable function `y` on `G` left invariant under `Γ_{Y_0}`,
 along `R_0` of `𝔣_φ`. In particular `Poin(𝔣_φ) = 𝒫_{g,t}φ` whenever `Poin(𝔣_φ)` agrees almost everywhere with a form
 in `𝒜(Y_0)`.
 
-*Needs:* 2.7, 2.19, 3.7; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient integrals by cutoffs and moving
+*Needs:* 2.7, 2.19, 3.7; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient measures, cutoffs and moving
 the quotient), §1.3 (orbit unfolding), §3.2 (the rational points are discrete), §4.3 (finite volume), §4.4 (definite
 quotients are compact), §5.1 (right convolution, idempotent and cusp kernels, forms of a type);
 WeilRepresentationsOnBanachSpacesOfData §8.5 (cocompactness of the rational Bessel group, unimodularity of `R(𝔸)` and
