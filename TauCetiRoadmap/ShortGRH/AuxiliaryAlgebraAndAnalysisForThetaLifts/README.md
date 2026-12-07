@@ -13,8 +13,9 @@ scattered places of that comparison and of its background:
   matrix representation over the base ring in Ribet's method (CongruencesOfTwistedThetaLifts, congruences to first
   order).
 - The statement on multiplicative functions of finite modules (1.2), a consequence of the modular Artin induction
-  theorem, gives the exact cocycle counts that the route uses in place of duality and the Greenberg–Wiles formula
-  (IdelicReciprocityCountsAndCyclotomicClassGroups).
+  theorem, carries the vanishing of the dual Selmer group strict at auxiliary split primes from projective modules
+  to all modules killed by `ℓ` on which a central element fixes no non-zero vector; in the formal proof it gives
+  exact counts of trivialised cocycles (IdelicReciprocityCountsAndCyclotomicClassGroups).
 - The weighted Combinatorial Nullstellensatz with multiplicity (1.3) enters the bound for the elementary divisors of
   a Hecke operator (CompositeThetaLiftsAndShortForms).
 - Auerbach's lemma for a compact family of linear forms (2.1) gives bases with bounded coordinates for the stable
