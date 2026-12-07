@@ -283,7 +283,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - If W=O[ζ_p] and E=Φ(ζ_p), the nonzero tensor ζ_p⊗1−1⊗ζ_p in E⊗_O W maps to zero under scalar multiplication into C_p. A scalar-kernel basis argument without a comparison hypothesis fails this case.
 - For W=O² and a tensor z=x⊗(1,0)+y⊗(0,1), δ_χ,W(z)=(δ_χ(x),δ_χ(y)); it is (0,0) exactly when both coordinates are zero.
 
-*Needs:* §1.3; §1.4; §0.1; PadicMeasuresIwasawaAlgebras §§4.2–4.3; NonordinaryCMSpecialValues NCM.5.
+*Needs:* §1.3; §1.4; §0.1; PadicMeasuresIwasawaAlgebras §§4.2–4.3; NonordinaryCMSpecialValues §§6.1–6.4, 5.6, 5.7.
 
 ### Examples
 
@@ -291,7 +291,7 @@ At p=5 the trivial Euler factor is 6/5. A plus element with δ-value 1 has δ_1=
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality); ColemanPowerSeries Layer 1; IntegralIwasawaTheory §7.1; `PowerSeries.derivative`; LubinTateFormalModulesAndQuasiCanonicalLifts Layers 0–2; `PowerSeries.coeff`; `PowerSeries.constantCoeff`; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 0; PadicMeasuresIwasawaAlgebras §§4.2–4.3; NonordinaryCMSpecialValues NCM.5.
+The subsection *Needs:* lines give the internal dependencies. External inputs: PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality); ColemanPowerSeries Layer 1; IntegralIwasawaTheory §7.1; `PowerSeries.derivative`; LubinTateFormalModulesAndQuasiCanonicalLifts Layers 0–2; `PowerSeries.coeff`; `PowerSeries.constantCoeff`; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 0; PadicMeasuresIwasawaAlgebras §§4.2–4.3; NonordinaryCMSpecialValues §§6.1–6.4, 5.6, 5.7.
 
 ## Layer 2: Formal Kummer duality and reciprocity
 
@@ -544,7 +544,7 @@ A proof route is as follows. Choose 1≤a≤p−1 with (−a/p)=−1, and 0≤k�
 - At p=3 the route takes a=1 and k=2, so a+kp=7 and d=−7: modulo 3 the discriminant is 2, a nonsquare, so (3) is prime in ℚ(√−7), and 3∤1. At p=2 no field qualifies: if (2)=PQ with P,Q prime and (2) itself prime, then (2) contains P or Q and is contained in both, so it equals that factor; cancelling the nonzero principal ideal (2) makes the other factor the unit ideal, which is not prime. Hence the hypothesis p≠2 cannot be dropped.
 - The complete small-prime discriminant choices and the class numbers 1,2,3 are computed in the worked examples. At p=53, sqrt(424)(2+log(424))/π_real≈52.7612<53, and the corresponding ratio is decreasing.
 
-*Needs:* §0.1; ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues NCM.0, NCM.2.
+*Needs:* §0.1; ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 3.1–3.6.
 
 ### 4.2 Projection of the early CM zeta class
 
@@ -569,7 +569,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - On a basis element [g] of R[Gal(L_r/K)], evaluation is ν(g), not ν(g)⁻¹; on [1] it is 1. Augmentation on the H factor sends each [h] to 1.
 - At p=5, the Δ average divides by 24, whereas the point trace has 6 terms. The identity basis element [1] evaluates to 1 under ν and every [h] in the H factor augments to 1.
 
-*Needs:* §4.1; §2.3; §0.4; NonordinaryCMSpecialValues NCM.1–NCM.2.
+*Needs:* §4.1; §2.3; §0.4; NonordinaryCMSpecialValues §§2.7, 2.8, 2.9, 2.10, 3.1–3.6.
 
 ### 4.3 Wiles reciprocity in dual-exponential form
 
@@ -584,7 +584,7 @@ A proof route is as follows. Apply PadicHodgeRegulators §1.4 with its ordered p
 - On the trivial representation the supplied dual exponential sends log χ_cyc to 1. At p=5,n=0 the finite coefficient multiplying δ_0 is −1/5; at n=1 it is 1/25. Replacing it by 1 or −1/25 changes the normalization.
 - At p=5 take u=6∈ℤ₅ˣ⊂Oˣ, with N_(Φ/ℚ₅)(6)=36 and log₅(6)=5−25/2+125/3−⋯ of valuation 1, so nonzero. Arithmetic reciprocity gives log χ_cyc(Art_Φ(6))=log₅(36⁻¹)=−2log₅(6). The supplier's ordered pairing gives P(κ_Kum(6),log χ_cyc)=log χ_cyc(rec_geo(6))=2log₅(6), and reversing the two degree-one entries gives −2log₅(6). On the de Rham side, with d₁ the supplier's invariant basis of D_dR(ℚ₅(1)) over Φ, κ_Kum(6)=exp(log₅(6)·d₁) and exp*(log χ_cyc)=1, so the trace pairing is Tr_(Φ/ℚ₅)(log₅(6))=2log₅(6), agreeing with P. Reading the supplier identity with Art_Φ in place of rec_geo would give −2log₅(6) on the duality side against +2log₅(6) on the de Rham side, a sign error in the derivative comparison.
 
-*Needs:* §4.2; §1.3; §2.1; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues NCM.0–NCM.2; §2.5.
+*Needs:* §4.2; §1.3; §2.1; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 2.7, 2.8, 2.9, 2.10, 3.1–3.6; §2.5.
 
 ### 4.4 CM-class derivative values and sign
 
@@ -598,7 +598,7 @@ A proof route is as follows. Combine early CM reciprocity with §4.3. The root-n
 
 - For χ=1 and φ(p)=−p the removed Euler factor is 1−(−p)/p²=1+1/p=6/5 at p=5. An exact-order-5 χ has even conductor 2 and root sign +; exact order 25 has conductor 3 and sign −, so its scalar central value is 0.
 
-*Needs:* §4.2; §4.3; §1.3; §1.5; NonordinaryCMSpecialValues NCM.3, NCM.5.
+*Needs:* §4.2; §4.3; §1.3; §1.5; NonordinaryCMSpecialValues §§1.2–1.5, 6.1–6.4, 5.6, 5.7.
 
 ### 4.5 A plus unit with unit derivative
 
@@ -612,7 +612,7 @@ A proof route is as follows. Use NonordinaryCMSpecialValues NCM.4 to choose a no
 
 - In a finite free coefficient ring, if each coordinate derivative has valuation at least 1 then the whole tensor derivative lies in pW and has valuation at least 1. A unit derivative has valuation 0, so at least one coordinate has valuation 0. The ramified scalar-kernel counterexample of §1.5 prevents doing this before tensor membership.
 
-*Needs:* §4.4; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues NCM.4–NCM.5.
+*Needs:* §4.4; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues §§5.1–5.7, 6.1–6.4.
 
 ### Examples
 
@@ -620,7 +620,7 @@ For p=5 take discriminant −7 and h=1. Exact order l means conductor l², and �
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues NCM.0, NCM.2; NonordinaryCMSpecialValues NCM.1–NCM.2; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues NCM.0–NCM.2; §2.5; NonordinaryCMSpecialValues NCM.3, NCM.5; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues NCM.4–NCM.5.
+The subsection *Needs:* lines give the internal dependencies. External inputs: ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 3.1–3.6; NonordinaryCMSpecialValues §§2.7, 2.8, 2.9, 2.10, 3.1–3.6; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 2.7, 2.8, 2.9, 2.10, 3.1–3.6; §2.5; NonordinaryCMSpecialValues §§1.2–1.5, 6.1–6.4, 5.6, 5.7; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues §§5.1–5.7, 6.1–6.4.
 
 ## Layer 5: A primitive modular formal point
 
