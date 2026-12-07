@@ -446,7 +446,8 @@ def present_names(text: str, names: set[str], citer: str) -> set[str]:
 CITATION_SIGN = r"[ \t]+(?:§§?[ \t]?|Sections?[ \t]+|Layers?[ \t]+)\d"
 UNKNOWN_CITATION = re.compile(r"(?<![\w.`])(?:TauCetiRoadmap\.)?([A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+)(?<!\d{4})(?![\w`])"
                               + CITATION_SIGN)
-QUALIFIED_CITATION = re.compile(r"(?<![\w.])`?TauCetiRoadmap\.([A-Z][A-Za-z0-9]*)(?:`|(?![\w`]))" + CITATION_SIGN)
+QUALIFIED_CITATION = re.compile(r"(?<![\w.])`?TauCetiRoadmap\.([A-Z][A-Za-z0-9]*)(?:`|(?![\w`]))"
+                                r"[ \t]+(?:§§?[ \t]?[0-9A-Za-z]|(?:Sections?|Layers?)[ \t]+[0-9A-Z])")
 
 
 def unknown_names(text: str, statements: list[tuple[int, int]], names: set[str]) -> set[str]:
