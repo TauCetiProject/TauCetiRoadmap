@@ -245,6 +245,9 @@ end DeRham
 The following pinned prototypes describe the same carriers as Tau Ceti’s
 `TauCeti.periodPDEnvelope` and `TauCeti.periodPDEnvelopeCompletion`; implementations
 use that existing API, as specified in README Layer 4, rather than copying these definitions.
+README §§4.3 and 5.1 require the public Fontaine specializations `Perfectoid.ACris`,
+`Perfectoid.BCrisPlus` and `Perfectoid.BCris` and refactoring of period-ring interfaces
+to those names; the general envelope construction keeps its general name.
 -/
 
 section Envelope
