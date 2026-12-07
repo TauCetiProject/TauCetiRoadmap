@@ -10,7 +10,7 @@ The wedge and de Sitter thermal-state theorems are stated by no other roadmap; `
 - **Right wedge and boost matrix.** On 3+1-dimensional Minkowski space `ℝ^{1,3}` with coordinates `(x₀, x₁, x₂, x₃)` and signature `(+, -, -, -)`, the right Rindler wedge is `W_R = { (x₀, x₁, x₂, x₃) | x₁ > |x₀| }`. The Lorentz boost in the `(x₀, x₁)`-plane is
   `Λ₁(s)(x₀, x₁, x₂, x₃) = (x₀ cosh s + x₁ sinh s, x₀ sinh s + x₁ cosh s, x₂, x₃)`.
 - **Rindler worldline.** For `a, τ : ℝ`, `rindlerTime a τ = Real.sinh (a * τ) / a` and `rindlerSpace a τ = Real.cosh (a * τ) / a`; their complexifications `rindlerTimeC a τ` and `rindlerSpaceC a τ` take `τ : ℂ`. Along `s = a * τ` (`a > 0`), `Λ₁(a * τ)(0, 1 / a, 0, 0) = (rindlerTime a τ, rindlerSpace a τ, 0, 0)`.
-- **KMS strip convention.** Following `VonNeumannAlgebras` (`V10.KMS`), a state `ω` on a von Neumann algebra `M` is `β`-KMS for a strongly continuous one-parameter group `α_s` of normal `*`-automorphisms if for all `A, B ∈ M` there exists a bounded continuous function `F` on `{ z : ℂ | 0 ≤ Im z ≤ β }` (or `β ≤ Im z ≤ 0` when `β < 0`), holomorphic on the open strip, with `F(s) = ω(A α_s(B))` and `F(s + i β) = ω(α_s(B) A)` for `s : ℝ`. (This sign convention is opposite to Tomita–Takesaki's `β = -1`.)
+- **KMS strip convention.** A state `ω` on a von Neumann algebra `M` is `β`-KMS for a strongly continuous one-parameter group `α_s` of normal `*`-automorphisms if for all `A, B ∈ M` there exists a bounded continuous function `F` on `{ z : ℂ | 0 ≤ Im z ≤ β }` (or `β ≤ Im z ≤ 0` when `β < 0`), holomorphic on the open strip, with `F(s) = ω(A α_s(B))` and `F(s + i β) = ω(α_s(B) A)` for `s : ℝ` (with `A = y`, `B = x`, and `F₀(z) = F(-β z + i β)`, `ω` is `β`-KMS in this sense iff `t ↦ α_{-β t}` satisfies `VonNeumannAlgebras` `V10.KMS`; the modular group is the case `β = -1`).
 - **Boundary bits.** For `ℓ : ℝ` (`ℓ ≠ 0`) and `N : ℕ`, `bitAreaOfLength ℓ = 4 * ℓ ^ 2 * Real.log 2`, `boundaryBitsEntropy N = N * Real.log 2`, `boundaryArea ℓ N = N * bitAreaOfLength ℓ`, and `bekensteinHawkingEntropy A ℓ = A / (4 * ℓ ^ 2)`.
 - **Horizon thermodynamics (consistency-check conventions).** `planckLengthSq G hbar c = G * hbar / c ^ 3`, `bitArea G hbar c = 4 * planckLengthSq G hbar c * Real.log 2`, `areaEntropy kB G hbar c A = kB * c ^ 3 * A / (4 * G * hbar)`, `gibbonsHawkingTemperature kB hbar H = hbar * H / (2 * Real.pi * kB)`, and `horizonBitEnergy G hbar c H = H * c ^ 3 / (8 * Real.pi * G) * bitArea G hbar c`.
 
@@ -36,10 +36,10 @@ Prove `unruhTemperature a * (2 * Real.pi / a) = 1` for `a ≠ 0` and `0 < unruhT
 Let `d = 3 + 1` (four-dimensional Minkowski space `ℝ^{1,3}`) and `m > 0`. Using the massive free scalar Haag–Kastler net `O ↦ A(O)` on bounded open regions `O ⊂ ℝ^{1,3}` (`RelativisticQuantumFieldTheory` §3.3, §4.2) and the KMS strip condition for strongly continuous one-parameter groups of normal `*`-automorphisms (`VonNeumannAlgebras` `V10.KMS`):
 1. Define the right Rindler wedge `W_R = { x ∈ ℝ^{1,3} | x₁ > |x₀| }` and the wedge von Neumann algebra `M(W_R) := (⋃_{O ⊂ W_R bounded open} A(O))''`.
 2. Prove boost covariance of `M(W_R)`: the Lorentz boost `Λ₁(s)` induces a strongly continuous one-parameter group `α_s` of normal `*`-automorphisms mapping `M(W_R)` onto itself (extending Poincaré covariance on bounded regions from `RelativisticQuantumFieldTheory` §4.2; note that `TauCeti.CStarAction.IsKMSState` cannot be used here because `CStarAction` requires point-norm continuity, whereas boost orbits of Weyl unitaries `exp(i φ(f))` are only strongly continuous).
-3. Prove that the restriction of the Minkowski vacuum state `ω₀` to `M(W_R)` satisfies the `VonNeumannAlgebras` (`V10.KMS`) strip condition at inverse temperature `β = +2π` for `α_s` (equivalently `β = +2π / a` for `α_{a τ}` along the worldline of acceleration `a > 0`), and at `β = -2π` for the reversed boost `α_{-s}`.
+3. Prove that the restriction of the Minkowski vacuum state `ω₀` to `M(W_R)` satisfies the strip condition of `Conventions` at inverse temperature `β = +2π` for `α_s` (equivalently `β = +2π / a` for `α_{a τ}` along the worldline of acceleration `a > 0`, and `β = -2π` for the reversed boost `α_{-s}`; equivalently, the modular group of `(M(W_R), ω₀)` is `σ_t = α_{-2π t}`).
 
 *Suppliers:* `RelativisticQuantumFieldTheory` §3.3 (free scalar field on `ℝ^{1,3}`, `m > 0`) and §4.2 (Haag–Kastler net on bounded open regions and Poincaré covariance); `VonNeumannAlgebras` (`V10.KMS`, strongly continuous normal-automorphism KMS strip condition).
-*Source:* Bisognano–Wichmann theorem for the wedge algebra of a massive scalar field (Bisognano & Wichmann 1975; exact theorem/page locator omitted pending direct source verification).
+*Source:* Bisognano–Wichmann theorem for the wedge algebra of a massive scalar field (Bisognano & Wichmann 1975; theorem number not given).
 
 ### 1.5 Reversed-boost KMS sign check (`kmsStrip_reverse`)
 
@@ -84,6 +84,7 @@ For `kB ≠ 0`, `G ≠ 0`, `hbar ≠ 0`, `c ≠ 0`, prove `gibbonsHawkingTempera
 
 ## References
 
+- J. J. Bisognano and E. H. Wichmann, *On the duality condition for a Hermitian scalar field*, J. Math. Phys. 16 (1975), 985–1007.
 - J. D. Bekenstein, *Black holes and entropy*, Phys. Rev. D 7 (1973), 2333–2346.
 - S. W. Hawking, *Particle creation by black holes*, Commun. Math. Phys. 43 (1975), 199–220.
 - W. G. Unruh, *Notes on black-hole evaporation*, Phys. Rev. D 14 (1976), 870–892.
