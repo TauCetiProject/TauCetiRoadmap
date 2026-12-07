@@ -1301,7 +1301,7 @@ H¹(Σ; ℤ/2), which has fixed points; it is not the smooth target (Daemi–Fuk
   SO(3) quotient is a quotient of `M(P,δ)` with isotropy and not the smooth target.
 - Line tensoring: `d↦d+2ℓ` takes `d=2k+1` to 1 with `ℓ=−k`, and `d=−3` to 1 with `ℓ=2`.
 
-*Needs:* GaugeQuiltFieldTheory GQ1 (the rank-two odd-degree `M(P,δ)`, its tangent space, `Ω`, dimension,
+*Needs:* GaugeQuiltFieldTheory Layer 1 (the rank-two odd-degree `M(P,δ)`, its tangent space, `Ω`, dimension,
 simple connectivity, `c₁=4[Ω]`, line tensoring, the `H¹(Σ;ℤ/2)` action); SymplecticGeometry/HamiltonianReduction
 R5 through GQ1 (the surface quotient and holonomy); §§0.1–0.2, 9.1; Daemi–Fukaya–Lipyanskiy,
 *Atiyah–Floer*, §2.2 (pp. 7–8).
