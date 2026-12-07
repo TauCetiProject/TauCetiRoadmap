@@ -165,6 +165,8 @@ def edgeCast (e : Γ.E) : 𝕏.edgeSpace (Γ.toGeomEdge e) → 𝕏.edgeSpace (�
   _root_.cast (congrArg 𝕏.edgeSpace (Γ.toGeomEdge_rev e).symm)
 
 omit 𝕏 in
+/-- Transport along an equality of indices is continuous; it makes the edge maps `α_e` below
+continuous maps. -/
 theorem continuous_cast_congrArg {ι : Type*} (X : ι → Type*) [∀ i, TopologicalSpace (X i)]
     {i j : ι} (h : i = j) : Continuous (_root_.cast (congrArg X h)) := by
   subst h
@@ -206,22 +208,6 @@ def vertexIncl (a : Γ.V) : C(𝕏.vertexSpace a, 𝕏.TotalSpace) :=
 def cylinder (e : Γ.E) : C(𝕏.edgeSpace (Γ.toGeomEdge e) × I, 𝕏.TotalSpace) :=
   ⟨fun p => Quot.mk _ (.inr ⟨e, p⟩),
     continuous_quot_mk.comp (continuous_inr.comp continuous_sigmaMk)⟩
-
-/-- README §2.3: a vertex space is a closed subspace of the total space. -/
-theorem isClosedEmbedding_vertexIncl (a : Γ.V) : IsClosedEmbedding (𝕏.vertexIncl a) :=
-  sorry
-
-/-- README §2.3: the total space of Hausdorff pieces is Hausdorff. -/
-theorem t2Space_totalSpace [∀ a, T2Space (𝕏.vertexSpace a)] [∀ y, T2Space (𝕏.edgeSpace y)] :
-    T2Space 𝕏.TotalSpace :=
-  sorry
-
-/-- README §2.4: the total space of path-connected vertex spaces and nonempty edge spaces over a
-connected graph is path connected. -/
-theorem pathConnectedSpace_totalSpace (hΓ : Γ.Connected)
-    [∀ a, PathConnectedSpace (𝕏.vertexSpace a)] [∀ y, Nonempty (𝕏.edgeSpace y)] :
-    PathConnectedSpace 𝕏.TotalSpace :=
-  sorry
 
 /-! ### Layer 3: based graphs of spaces and the van Kampen theorem -/
 
@@ -409,13 +395,11 @@ def glueMaps (i : C(B, M)) (j : C(B, P)) (z₀ : B) :
   | true => MulEquiv.ulift.symm.toMonoidHom.comp (FundamentalGroup.map j z₀)
 
 /-- README §6.2: gluing two path-connected spaces along collared copies of a path-connected
-space amalgamates their fundamental groups, with no injectivity hypothesis, by an isomorphism
-sending the image of `π₁(M)` to its factor. -/
+space amalgamates their fundamental groups, with no injectivity and no closedness hypothesis, by
+an isomorphism sending the image of `π₁(M)` to its factor. -/
 theorem exists_fundamentalGroupGlueAlongEquiv [PathConnectedSpace B] [PathConnectedSpace M]
     [PathConnectedSpace P] (i : C(B, M)) (j : C(B, P)) {cM : B × Ico (0 : ℝ) 1 → M}
-    {cP : B × Ico (0 : ℝ) 1 → P} (hM : IsCollar i cM) (hP : IsCollar j cP)
-    (hcM : IsClosed (cM '' (univ ×ˢ {t : Ico (0 : ℝ) 1 | (t : ℝ) ≤ 1 / 2})))
-    (hcP : IsClosed (cP '' (univ ×ˢ {t : Ico (0 : ℝ) 1 | (t : ℝ) ≤ 1 / 2}))) (z₀ : B) :
+    {cP : B × Ico (0 : ℝ) 1 → P} (hM : IsCollar i cM) (hP : IsCollar j cP) (z₀ : B) :
     ∃ e : FundamentalGroup (glueAlong i j) (glueInl i j (i z₀)) ≃*
         Monoid.PushoutI (glueMaps i j z₀),
       ∀ g : FundamentalGroup M (i z₀),
@@ -438,9 +422,9 @@ def selfGlueMk (i₀ i₁ : B → M) : C(M, selfGlue i₀ i₁) :=
   ⟨Quot.mk _, continuous_quot_mk⟩
 
 /-- README §6.2: the self-gluing of a path-connected space along disjoint collared copies of a
-path-connected space, both π₁-injective, has the HNN extension as fundamental group. The map
-induced by `i₁` is moved to the base point `i₀ z₀` along a path `η`. The isomorphism sends the
-image of `π₁(M)` to the base group of the HNN extension. -/
+path-connected space whose half-collars are closed, both π₁-injective, has the HNN extension as
+fundamental group. The map induced by `i₁` is moved to the base point `i₀ z₀` along a path `η`.
+The isomorphism sends the image of `π₁(M)` to the base group of the HNN extension. -/
 theorem exists_fundamentalGroupSelfGlueEquiv [PathConnectedSpace B] [PathConnectedSpace M]
     (i₀ i₁ : C(B, M)) {c₀ c₁ : B × Ico (0 : ℝ) 1 → M} (h₀ : IsCollar i₀ c₀)
     (h₁ : IsCollar i₁ c₁) (hdisj : Disjoint (range c₀) (range c₁))
