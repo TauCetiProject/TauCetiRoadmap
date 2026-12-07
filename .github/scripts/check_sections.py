@@ -33,7 +33,8 @@ same unit (and reference or reason), line numbers aside. When a changed README l
 REV has (its name, an alias in its heading's parenthesis, or an id of its range heading), the READMEs that cite its roadmap are read too, and a reference of theirs to the lost id is new,
 with the README that removed it named at the end of the line. A README the change deletes loses every id
 it had, and its roadmap's name is still read where it is cited; one moved to `Completed/` (the archived
-roadmap with its id) loses only the ids the archived README does not define. With `--roadmap`, only the named
+roadmap with its id) loses only the ids the archived README does not define. A README already in `Completed/`
+that the change edits or deletes loses ids in the same way, though it is not itself checked. With `--roadmap`, only the named
 roadmaps' READMEs are compared, and no other README is read for a lost id. A README that REV does not have is held to
 everything: every finding in it is new, and its NO-NEEDS and UNSECTIONED findings are errors.
 """
@@ -217,17 +218,21 @@ def against(base: str, layer_limit: int, strict: bool, only: set[str] | None = N
         # a README the change deletes, or moves to Completed/, loses ids as a changed one does
         removed = {rel for rel in then if rel not in now and (only is None or rel in only)}
         archived = archived_as(old_root, removed)
+        done_then = readmes_at(old_root, gu.COMPLETED_DIR) if only is None else {}
         was = findings(old_root, touched - new_readmes, layer_limit) if touched - new_readmes else []
     completed = readmes_at(ROOT, gu.COMPLETED_DIR)
+    done_changed = {rel for rel, data in done_then.items() if completed.get(rel) != data}
     lost = {}                       # an id REV has and the change removes or renumbers -> the README
     for rel in touched - new_readmes:
         lost.update(dict.fromkeys(unit_ids(rel, then[rel]) - unit_ids(rel, now[rel]), rel))
     for rel in removed:
         kept = unit_ids(rel, completed[archived[rel]]) if rel in archived else set()
         lost.update(dict.fromkeys(unit_ids(rel, then[rel]) - kept, rel))
+    for rel in done_changed:
+        lost.update(dict.fromkeys(unit_ids(rel, done_then[rel]) - unit_ids(rel, completed.get(rel, b"")), rel))
     citers = set() if only is not None else citing({r: d for r, d in now.items() if r not in touched},
                     {what.split(" ", 1)[0] for what in lost}) if lost else set()
-    gone = {rel.rsplit("/", 1)[-1] for rel in removed}
+    gone = {rel.rsplit("/", 1)[-1] for rel in removed | (done_changed - set(completed))}
     found = findings(ROOT, touched | citers, layer_limit, gone) if touched | citers else []
     old_groups = [f.keys for f in was if f.kind == "CYCLE"]
     old_keys = {(f.kind, f.rel, k) for f in was if f.kind != "CYCLE" for k in f.keys}
@@ -247,7 +252,7 @@ def against(base: str, layer_limit: int, strict: bool, only: set[str] | None = N
     for f in new:
         errors += is_error(f, strict, new_readmes)
         print(f.text)
-    changed = len(touched | removed)
+    changed = len(touched | removed | done_changed)
     print(summary(new, errors, f"new against {base} in {changed} changed README" + ("" if changed == 1 else "s")))
     return 1 if errors else 0
 
