@@ -466,7 +466,9 @@ substitution; Alpha §1.2 for the topology.
         # with the package prefix any name is a roadmap's, a single word or an acronym too, in code font or not
         for line, what in (("TauCetiRoadmap.Missing §1.1", "Missing §1.1"), ("TauCetiRoadmap.PDE §1.1", "PDE §1.1"),
                            ("`TauCetiRoadmap.PDE` §1.1", "PDE §1.1"), ("TauCetiRoadmap.PDE Layer 2", "PDE Layer 2"),
-                           ("TauCetiRoadmap.Missing2006 §1.1", "Missing2006 §1.1")):
+                           ("TauCetiRoadmap.Missing2006 §1.1", "Missing2006 §1.1"),
+                           ("TauCetiRoadmap.Missing §P1.18", "Missing §P1.18"),
+                           ("TauCetiRoadmap.Missing Layer A", "Missing Layer A")):
             with self.subTest(line=line):
                 alpha = f"# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* {line}.\n"
                 root = self.tree("qualified", {"Alpha": alpha}, goals={"G": goal(("Alpha", None))})
