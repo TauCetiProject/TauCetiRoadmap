@@ -2485,7 +2485,7 @@ The following lists are a concordance with that imported classification and its 
 - Its allowed irreducible case has `XY−pu`; the special fibre has two components and the scheme generic fibre is regular after the prescribed coefficient extension; the completed local deformation rings at closed points are formally smooth for their maximal-ideal topology.
 - Residual data outside the imported niveau-two list give zero. For unramified quadratic `K/ℚ_p`, a nonzero fixed-determinant unframed BT ring has generic dimension two; these one-dimensional presentations are outside that field's scope.
 
-*Needs:* [3.4](#34-potentially-semistable-deformation-rings-of-fixed-type); [3.1](#31-p-adic-hodge-types-and-galois-types); [1.10](#110-fixing-the-determinant-of-local-lifts); `FiniteFlatGroupsAndIntegralPadicHodgeTheory:R07.4`; §R07.5.10 (`savittResidualTypes`).
+*Needs:* [3.4](#34-potentially-semistable-deformation-rings-of-fixed-type); [3.1](#31-p-adic-hodge-types-and-galois-types); [1.10](#110-fixing-the-determinant-of-local-lifts); `FiniteFlatGroupsAndIntegralPadicHodgeTheory:R07.4`; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.5.10 (`savittResidualTypes`).
 
 (Sources: [Savitt], Theorems 6.22–6.24, p. 42 (arXiv `v3`).)
 
