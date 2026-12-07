@@ -169,7 +169,7 @@ not establish the weak-domain assertion.
   `(n−2)/(4(n−1))=1/8` in place of `a_3=8` gives `3/32` there.
 - `Q(2)=Q(1)` on the unit S³: both numerator and denominator scale by 4.
 
-*Needs:* the Tau Ceti conformal Laplacian and energy identity; 0.1; Y1.1 for the weak domain.
+*Needs:* the Tau Ceti conformal Laplacian and energy identity; 0.1; §1.1 for the weak domain.
 
 ### 0.3 The conformal class and the Euler–Lagrange equation
 
@@ -190,7 +190,7 @@ identify λ with Q at unit Lp norm on H¹.
 - The factors u and cu, c>0, give metrics differing by the constant `c^(4/(n−2))`, both in [g];
   the parametrization `u^p g` of [g] by positive u is unique for each p≠0.
 
-*Needs:* 0.2; Y1.1 and Y1.3 for the weak form.
+*Needs:* 0.2; §1.1 and §1.3 for the weak form.
 
 ### 0.4 Model examples and the area of the sphere
 
@@ -616,7 +616,7 @@ does not enter their expansions (Lee–Parker, p. 62).
 - On a locally conformally flat neighbourhood W=0, so for N≥5 the contracted second scalar
   derivative at the pole vanishes as well, by the Weyl-norm identity.
 
-*Needs:* RiemannianGeometry R1–R2 (normal coordinates and density); Layer 0.
+*Needs:* RiemannianGeometry R1–R2 (normal coordinates and density); §Y0.
 
 ### 4.2 Cutoff-bubble Taylor bounds
 
@@ -1006,7 +1006,7 @@ equality for every cover.
   `6(2π²)^(2/3)=2^(2/3)·6(π²)^(2/3)`, while the factor m would give ≈55.21.
 - Hyperbolic: Y=`−6V^(2/3)` for n=3, `−n(n−1)V^(2/n)` in general.
 
-*Needs:* Layers 0 and 3.
+*Needs:* §Y0 and §Y3.
 
 ### 10.2 The product cylinder
 
