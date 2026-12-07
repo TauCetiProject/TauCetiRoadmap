@@ -18,6 +18,9 @@ The headline theorems are these.
   exactly when it is a sum of monomials `c·x_iᵖʲ`. If `R` has characteristic `p`, the
   homomorphisms `𝔾_aⁿ → 𝔾_aᵐ` over `R` are the `m × n` matrices over `R{F}`, and composition is the
   matrix product.
+- (Russell) The forms of `𝔾_a`, the `k`-groups that become isomorphic to `𝔾_a` over a field
+  extension, are up to isomorphism the closed subgroups `y^(pⁿ) = a_0x + a_1xᵖ + … + a_mx^(pᵐ)` of
+  `𝔾_a²` with `a_0 ≠ 0`.
 - (Tits) Every smooth unipotent `k`-group `G` has a largest split closed subgroup `G_split`. It is
   normal, the quotient `G/G_split` is wound, `G ≅ G_split × G/G_split` as `k`-schemes, and the
   formation of `G_split` commutes with every separable field extension, algebraic or not.
@@ -25,19 +28,19 @@ The headline theorems are these.
   `𝔾_a`. A smooth connected unipotent `k`-group `U` is wound exactly when `U(k[x][1/h]) = U(k)`,
   for any nonzero separable `h ∈ k[x]`, for instance `h = x`. Every action of a `k`-torus on a
   wound smooth connected unipotent `k`-group is trivial.
+- (Conrad) A smooth connected solvable group `G` over any field has a largest closed subgroup
+  `G_split` with a composition series with quotients `𝔾_a` or `𝔾_m`; it is normal, and every
+  morphism of schemes over the field from `𝔸¹ ∖ 0` to `G/G_split` is constant.
 - (Oesterlé) If `K` is a nonarchimedean local field of characteristic `p` and `G` a smooth
   unipotent `K`-group, then `G(K)` is compact exactly when `G` is wound.
-
-Along the way the roadmap classifies the forms of `𝔾_a` (Russell) and proves Conrad's structure
-theorem for smooth connected solvable groups over arbitrary fields.
 
 ReductiveGroups supplies the models of an affine group, quotients, tori, and unipotent groups with
 their central series; this roadmap is the imperfect-field theory of the unipotent ones.
 GroupSchemesOverABase supplies reduced subgroups, identity components and smooth centralizers,
 and SchemeAndStackFoundations descent along field extensions and torsors. Mathlib supplies the
 twisted polynomial carrier, and Tau Ceti its degree theory, the additive group and Lazard's
-symmetric 2-cocycles. DrinfeldModulesAndTModulesPartII builds its Anderson `t`-modules on the
-rings `L{τ}` of the first two layers.
+symmetric 2-cocycles. DrinfeldModulesAndTModulesPartII builds its Anderson `t`-modules on
+matrices over the rings `L{τ}` of the first two layers.
 
 Layer 1 builds the additive polynomials and the rings `R{F}`, `R{τ}` and `R[[F]]`; Layer 2 division,
 modules and roots. Layer 3 studies vector groups and their subgroup schemes, Layer 4 split unipotent
@@ -69,14 +72,18 @@ rational points over local and global function fields.
   ring over `k`. The separable extension `K` of the base-change statement of 6.4 is taken in that
   universe too. This also loses nothing: a closed subgroup of `G_K` with (S), together with a
   chain witnessing (S), is defined over a finitely generated subextension of `K`, which is
-  separable over `k` and has a copy in the universe of `k`.
+  separable over `k` and has a copy in the universe of `k`. So is the splitting field in the Lean
+  statement of 5.5, which loses nothing either: a form of `𝔾_a` splits over a finite purely
+  inseparable extension of `k` (Rus70, Lemmas 1.1 and 1.2).
 - *Smooth* means `TauCeti.smoothCommHopfAlgProperty`, i.e. `Algebra.Smooth k O(G)`. *Connected*
   means geometrically connected, `TauCeti.geometricallyConnectedCommHopfAlgProperty`. *Unipotent*
   is the comodule notion of ReductiveGroups Layer 5. For smooth groups it is the property
-  `TauCeti.smoothUnipotentCommHopfAlgProperty` of Tau Ceti. A *torus* is
-  `TauCeti.torusCommHopfAlgProperty`. A closed subgroup `H ⊆ G` is *central* when the commutator
-  morphism `H × G → G` is trivial. An *action* of a `k`-group `T` on a `k`-group `U` is an action
-  by group automorphisms in the sense of `TauCeti.GrpObj.Action`, on the group objects
+  `TauCeti.smoothUnipotentCommHopfAlgProperty` of Tau Ceti. *Solvable* is
+  `TauCeti.geometricallySolvablePointsCommHopfAlgProperty`, solvability of the group of points
+  over an algebraic closure, which for smooth groups is solvability of the algebraic group. A
+  *torus* is `TauCeti.torusCommHopfAlgProperty`. A closed subgroup `H ⊆ G` is *central* when the
+  commutator morphism `H × G → G` is trivial. An *action* of a `k`-group `T` on a `k`-group `U` is
+  an action by group automorphisms in the sense of `TauCeti.GrpObj.Action`, on the group objects
   `CommHopfAlgCat.grpObj` of their coordinate Hopf algebras; it is *trivial* when its
   action morphism `T × U → U` is the second projection.
 - `𝔾_a` is `TauCeti.AdditiveGroup.groupScheme`, with coordinate Hopf algebra
@@ -501,8 +508,9 @@ enveloping algebra of `M` (Mil15, Prop. 15.41 and its proof). Prove the followin
   `k{F}/k{F}g`. For `g ≠ 0` this module is `P(ker g)`: by the exactness in the second bullet,
   `P(ker g)` is `P(𝔾_a) = k{F}` modulo the endomorphisms of `𝔾_a` vanishing on `ker g`, and these
   form the left ideal `k{F}·g` by right division by `g` (2.1). Every nonzero `g` is `h·Fʳ` with
-  `r ≥ 0` and `h(0) ≠ 0`. For `g = 0` the module is `P(𝔾_a)`, for `deg h = 0` it is `P(α_(pʳ))`,
-  and for `r = 0` the group `ker g` is étale (1.5). For `r ≥ 1` and `deg h ≥ 1`, for instance
+  `r ≥ 0` and `h` of nonzero constant coefficient. For `g = 0` the module is `P(𝔾_a)`, for
+  `deg h = 0` it is `P(α_(pʳ))`, and for `r = 0` the group `ker g` is étale (1.5). For `r ≥ 1` and
+  `deg h ≥ 1`, for instance
   `g = F² − F = (F − 1)·F`, the group `ker(h·Fʳ) ⊆ 𝔾_a` is an extension of the étale `ker h` by
   `α_(pʳ)` through `x ↦ x^(pʳ)`. Over a perfect field its reduced subgroup is an étale closed
   subgroup meeting the infinitesimal identity component trivially and mapping isomorphically onto
@@ -560,8 +568,9 @@ Prove the following.
   over `k`, and we take `k = k̄`. `V` vanishes on the subgroups and quotients of `E`, and `p·E = 0`
   as `V_E ∘ F_E = p`. If the preimage of a closed subgroup `A ⊆ Q` splits, with section image
   `A′ ⊆ E`, and the extension `E/A′` of `Q/A` splits, then `E` splits. Either `Q = 𝔾_a`, and the
-  first bullet applies, or `Q = ker(g·Fʳ)` with `g(0) ≠ 0` (the previous bullet and 1.3). In the
-  second case take `A = α_p` and induct on `r`, as `Q/α_p ≅ ker(g·Fʳ⁻¹)` through `F`. For `r = 0`,
+  first bullet applies, or `Q = ker(g·Fʳ)` with `g` of nonzero constant coefficient (the previous
+  bullet and 1.3). In the second case take `A = α_p` and induct on `r`, as `Q/α_p ≅ ker(g·Fʳ⁻¹)`
+  through `F`. For `r = 0`,
   `Q = ker g` is constant and killed by `p` (1.5), and lifts to `E(k)` of a basis of `Q(k)`, which
   exist as `k = k̄`, have order `p` and define a section. For `Q = α_p`, `E ≅ 𝔾_a × α_p` as a scheme
   (a `𝔾_a`-torsor over an affine scheme), and the law is given by a normalized symmetric cocycle
@@ -956,18 +965,22 @@ It becomes a vector group over a finite purely inseparable extension of `k` (Mil
 
 Prove the following (Rus70).
 
-- Every form of `𝔾_a` is isomorphic to some `(Fⁿ, τ)` with `τ ∈ k{F}`, `τ(0) ≠ 0`. Every such
-  `(Fⁿ, τ)` is a form of `𝔾_a` (Rus70, Theorem 2.1, p. 530; Mil15, Example 15.54). Route: some
+- Every form of `𝔾_a` is isomorphic to some `(Fⁿ, τ)` with `τ ∈ k{F}` of nonzero constant
+  coefficient. Every such `(Fⁿ, τ)` is a form of `𝔾_a` (`exists_baseChange_iso_additiveGroup_iff`;
+  Rus70, Theorem 2.1, p. 530; Mil15, Example 15.54). In Lean, `(Fⁿ, τ)` is the quotient of
+  `O(𝔾_a²) = SymmetricAlgebra k (Fin 2 → k)` by a Hopf ideal whose underlying ideal is generated
+  by `y^(pⁿ) − twistedEval p τ x`, a primitive element. Route: some
   Frobenius twist of the form is `𝔾_a`, so over `K = k^(p^(−n))` for some `n` the coordinate ring
   becomes `K[t]` with `t` primitive. Expanding `t` in a basis of `K` over `k` gives primitive
   elements `yᵢ` of the coordinate ring over `k`, and `x = t^(pⁿ)` lies in it. Each `yᵢ^(pⁿ)` is a
   p-polynomial in `x`, and for a `yᵢ` that is a separating variable this reads `y^(pⁿ) = ev(τ)(x)`
-  with `τ(0) ≠ 0`.
+  with `τ` of nonzero constant coefficient.
 - A form of `𝔸¹` has a unique minimal splitting field, finite and purely inseparable over `k`
   (Rus70, Lemma 1.1, p. 528).
 - **Isomorphism criterion.** For `n_1 ≤ n`, `(Fⁿ, τ) ≅ (F^(n_1), τ_1)` exactly when there are
-  `ρ ∈ k{F}` with `ρ(0) ≠ 0`, `σ ∈ k{F}` and `c ∈ k^×` with `τ_1⁽ᵐ⁾ = (ρ⁽ⁿ⁾·τ + Fⁿ·σ)·c⁻¹`, where
-  `m = n − n_1` and `τ_1⁽ᵐ⁾` is the coefficient twist of the Conventions. For `n ≥ 1` one may take
+  `ρ ∈ k{F}` of nonzero constant coefficient, `σ ∈ k{F}` and `c ∈ k^×` with
+  `τ_1⁽ᵐ⁾ = (ρ⁽ⁿ⁾·τ + Fⁿ·σ)·c⁻¹`, where `m = n − n_1` and `τ_1⁽ᵐ⁾` is the coefficient twist of the
+  Conventions. For `n ≥ 1` one may take
   `deg ρ < n`, since `ρ⁽ⁿ⁾·τ` changes by an element of `Fⁿ·k{F}` when `ρ` changes by one of
   `k{F}·Fⁿ` (Rus70, Prop. 2.3, p. 532, where the bound is written as the degree `pⁿ⁻¹` of `ρ` as a
   polynomial).
@@ -980,7 +993,8 @@ Prove the following (Rus70).
   nonconstant pointed `𝔸¹ → G` gives a nonzero `𝔾_a → G` by 5.3, which is onto by dimension, and
   a quotient of `𝔾_a` is `𝔾_a` (3.4).
 
-*Needs:* 1.2, 1.4, 1.5, 3.4, 4.3, 5.3; SchemeAndStackFoundations §0.29 (Frobenius twist).
+*Needs:* 1.2, 1.4, 1.5, 3.4, 4.3, 5.3; SchemeAndStackFoundations §0.29 (Frobenius twist); Tau Ceti
+`TauCeti.FiniteTypeCommHopfAlgCat.baseChange`, `CommHopfAlgCat.quotient`.
 
 **Checks.**
 - Rosenlicht's group is `(F, 1 − aF)`. For `c ∈ k^×`, `(1 − aF)·c = c − acᵖF` has coefficients in
@@ -1001,8 +1015,9 @@ Let `E(k, n)` be the set of isomorphism classes of forms `G` with `Θⁿ G ≅ �
   `i ≥ 1`. Then `E(k, 1) ≅ (⊕_(i ≥ 1) W_i)/k^×`: the class of `(F, 1 + Σ aᵢFⁱ)` corresponds to the
   components of the `aᵢ` in `W_0`, and `c ∈ k^×` acts on `W_i` by multiplication by
   `c^(p(1 − pⁱ))`, an element of `kᵖ` (Rus70, after Theorem 2.5, p. 534). Route: every form is
-  `(F, τ)` with `τ(0) = 1`, and the elements of `U_1 × k^×` keeping the constant term `1` are the
-  `(c, cᵖ)`, which send `τ` to `cᵖ·τ·c⁻ᵖ`. This multiplies the coefficient `aᵢ` of `Fⁱ` by
+  `(F, τ)` with `τ` of constant coefficient `1`, and the elements of `U_1 × k^×` keeping the
+  constant coefficient `1` are the `(c, cᵖ)`, which send `τ` to `cᵖ·τ·c⁻ᵖ`. This multiplies the
+  coefficient `aᵢ` of `Fⁱ` by
   `cᵖ·c^(−p^(i+1)) = c^(p(1 − pⁱ))`, and modulo `F·k{F}` each `aᵢ` matters modulo `kᵖ`.
 - For a field extension `K/k`, the base change `E(k) → E(K)` is surjective when `K/k` is purely
   inseparable. It is injective when `K/k` is separable and `k` is algebraically closed in `K`
@@ -1374,7 +1389,11 @@ Let `G` be a smooth connected solvable `k`-group (ReductiveGroups Layer 5). It h
 a composition series by smooth closed subgroups, each normal in the preceding one, with quotients
 `𝔾_a` or `𝔾_m` (Con15, Def. 1.3; Bor91, 15.1, attribution). It has *(W′)* when
 `G(k[x, 1/x]) = G(k)` (Con15, Def. 5.1). A torus is *anisotropic* when it has no nontrivial
-homomorphism from `𝔾_m`. Prove the following.
+homomorphism from `𝔾_m`. In Lean, (S′) is the inductive predicate `IsSplitSolvable`, built as
+`IsSplit` with `𝔾_m` (coordinate ring Mathlib's `k[T;T⁻¹]`) allowed besides `𝔾_a` as a quotient;
+the terms of the chains it unwinds to are smooth and connected by induction. (W′) is
+`IsWoundSolvable`, the bijectivity of `G(k) → G(k[x, 1/x])`, stated for every `k`-algebra. Both
+make sense over every field. Prove the following.
 
 - For a torus `T` over any field, `T` has (W′) exactly when it is anisotropic (Con15, Remark 2.2).
   Route: a pointed map `(𝔾_m, 1) → (T, 1)` is a homomorphism, by reduction to `𝔾_m` over a
@@ -1384,7 +1403,8 @@ homomorphism from `𝔾_m`. Prove the following.
   A smooth connected subgroup of a group with (W′) has (W′). There is no nontrivial homomorphism
   from a group with (S′) to a group with (W′).
 
-*Needs:* 6.5; ReductiveGroups Layers 4 and 5.
+*Needs:* 6.5; ReductiveGroups Layers 4 and 5; Mathlib `LaurentPolynomial.instHopfAlgebra` (the
+coordinate Hopf algebra `k[T;T⁻¹]` of `𝔾_m`).
 
 **Checks.**
 - `𝔾_m` has (W) and not (W′). The norm-one torus `x² + y² = 1` over `ℝ` has (W′).
@@ -1414,9 +1434,10 @@ maps).
 
 ### 8.3 The structure theorem
 
-Let `G` be a smooth connected solvable `k`-group and `G_split` its largest normal smooth connected
-subgroup with (S′). For unipotent `G` this is the `G_split` of 6.4, since a unipotent group has no
-quotient `𝔾_m`. Prove the following (Con15, Theorem 5.4).
+Here `k` is an arbitrary field, of any characteristic, as in the source. Let `G` be a smooth
+connected solvable `k`-group and `G_split` its largest normal smooth connected subgroup with (S′).
+For unipotent `G` this is the `G_split` of 6.4, since a unipotent group has no quotient `𝔾_m`.
+Prove the following (Con15, Theorem 5.4).
 
 - `G_split` is the semidirect product of a maximal split torus of `G` with a normal smooth
   connected unipotent subgroup with (S).
@@ -1424,7 +1445,10 @@ quotient `𝔾_m`. Prove the following (Con15, Theorem 5.4).
   anisotropic torus, and it has (W′). `G` has (W′) exactly when `G_split = 1`.
 - `G → G/G_split` is initial among homomorphisms from `G` to smooth connected solvable groups with
   (W′). `G_split → G` is final among homomorphisms to `G` from smooth connected solvable groups with
-  (S′).
+  (S′); in particular `G_split` contains every closed subgroup with (S′), normal or not (Con15, the
+  paragraph before Theorem 5.4). With the previous bullet: there is a normal Hopf ideal `I` of
+  `O(G)` such that `V(I)` has (S′) and contains every closed subgroup with (S′), and `G/V(I)` has
+  (W′) (`exists_isSplitSolvable_isWoundSolvable`).
 - For every regular extension `k′/k` (separable, with `k` algebraically closed in `k′`),
   `(G_split)_(k′) = (G_(k′))_split` (Con15, Cor. 5.8).
 
@@ -1434,9 +1458,14 @@ unipotent groups by groups of multiplicative type (8.2). For `G_split = 1`, `D(G
 so a maximal torus `T` acts trivially on it (7.3). Then `T` is central, and `G/T` has (W) by the
 same splitting (8.2). For regular `k′/k`, the restriction `Gal(k′_s/k′) → Gal(k_s/k)` is
 surjective, so anisotropy is preserved, and (W) is preserved by 6.3, which covers every separable
-extension.
+extension. In characteristic `0` the unipotent statements used here hold trivially, since every
+unipotent group has (S) and only the trivial smooth connected one has (W) (5.1;
+AnabelianGeometryAndNonabelianChabauty, Layer 2, 'Unipotent groups and their homogeneous quotients
+in characteristic zero', (a)).
 
-*Needs:* 6.2, 6.3, 6.4, 7.3, 8.1, 8.2; ReductiveGroups Layers 4, 5 and 7;
+*Needs:* 5.1, 6.2, 6.3, 6.4, 7.3, 8.1, 8.2; AnabelianGeometryAndNonabelianChabauty, Layer 2,
+'Unipotent groups and their homogeneous quotients in characteristic zero', (a); ReductiveGroups
+Layers 4, 5 and 7;
 `gap:maximal-tori-arbitrary-field` and `gap:separable-points-dense`.
 
 **Checks.**
@@ -1468,9 +1497,10 @@ split part, the largest normal smooth connected subgroup with (S′).
 
 ### Dependencies
 
-Layers 4–7; ReductiveGroups Layers 4, 5 and 7; SchemeAndStackFoundations §§1.15, 2.11; Tau Ceti
-solvable radical, derived subgroup and base change of normal Hopf ideals; `gap:generated-subgroup`,
-`gap:maximal-tori-arbitrary-field`, `gap:separable-points-dense`.
+Layers 4–7; ReductiveGroups Layers 4, 5 and 7; SchemeAndStackFoundations §§1.15, 2.11;
+AnabelianGeometryAndNonabelianChabauty, Layer 2, (a); Mathlib `LaurentPolynomial.instHopfAlgebra`;
+Tau Ceti solvable radical, derived subgroup and base change of normal Hopf ideals;
+`gap:generated-subgroup`, `gap:maximal-tori-arbitrary-field`, `gap:separable-points-dense`.
 
 ## Layer 9: Rational points over local and global function fields
 
@@ -1602,6 +1632,8 @@ Prop. 5.10, Cor. 5.12–5.13, Prop. 5.14).
 - `MvPolynomial.bind₁`, `MvPolynomial.rename`, `Pi.basisFun`, `Module.Basis.constr`, `Matrix`,
   `BialgHom`, `Localization.Away`, `Polynomial.Separable`.
 - `FormalGroup.𝔾ₐ` (`Mathlib/RingTheory/FormalGroup/Basic.lean`).
+- `LaurentPolynomial.instHopfAlgebra` (`Mathlib/RingTheory/HopfAlgebra/MonoidAlgebra.lean`): the
+  Hopf algebra `k[T;T⁻¹]` of `𝔾_m`, in which `T` is group-like.
 - `Algebra.IsTranscendentalSeparable` (`Mathlib/FieldTheory/TranscendentalSeparable.lean`): every
   finitely generated subextension is separably generated; no MacLane criterion is supplied.
 - `PerfectField`, `IsNonarchimedeanLocalField` (`Mathlib/NumberTheory/LocalField/Basic.lean`), with
@@ -1643,7 +1675,9 @@ Prop. 5.10, Cor. 5.12–5.13, Prop. 5.14).
   `AlgebraicGeometry.Scheme.relativeFrobeniusGrpHom` (`TauCeti/AlgebraicGeometry/Frobenius/Relative.lean`).
 - `TauCeti.FiniteTypeCommHopfAlgCat`, `TauCeti.smoothCommHopfAlgProperty`,
   `TauCeti.smoothUnipotentCommHopfAlgProperty`, `TauCeti.geometricallyConnectedCommHopfAlgProperty`,
-  `TauCeti.torusCommHopfAlgProperty`, `TauCeti.CommHopfAlgCat.image`,
+  `TauCeti.torusCommHopfAlgProperty`, `TauCeti.geometricallySolvablePointsCommHopfAlgProperty`
+  (`TauCeti/Algebra/AlgebraicGroup/Solvable/Basic.lean`: the group of points over an algebraic
+  closure is solvable; smoothness is a separate hypothesis), `TauCeti.CommHopfAlgCat.image`,
   `TauCeti.CommHopfAlgCat.derivedDefiningIdeal` with its free base change, the scheme-theoretic
   centre (`TauCeti/Algebra/AlgebraicGroup/Center/`), `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadical`,
   `TauCeti.FiniteTypeCommHopfAlgCat.solvableRadical`, `TauCeti.torusCommHopfAlgProperty.linearlyReductive`,
@@ -1651,8 +1685,10 @@ Prop. 5.10, Cor. 5.12–5.13, Prop. 5.14).
   `TauCeti.UpperUnitriangular.finiteTypeCoordinateHopfAlgebra`
   (`TauCeti/Algebra/AlgebraicGroup/UpperUnitriangular/`), and the semidirect products of
   `Unipotent/SemidirectProduct.lean`.
-- `TauCeti.HopfIdeal`, `TauCeti.HopfIdeal.IsNormal`, `TauCeti.FiniteTypeCommHopfAlgCat.quotient`
-  (the closed subgroup cut out by a Hopf ideal), and `TauCeti.CommHopfAlgCat.coinvariants`
+- `TauCeti.HopfIdeal` with its underlying ideal `TauCeti.HopfIdeal.toIdeal`,
+  `TauCeti.HopfIdeal.IsNormal`, `CommHopfAlgCat.quotient` and
+  `TauCeti.FiniteTypeCommHopfAlgCat.quotient` (the closed subgroup cut out by a Hopf ideal), and
+  `TauCeti.CommHopfAlgCat.coinvariants`
   (`TauCeti/Algebra/AlgebraicGroup/HopfIdeal/Coinvariants/Quotient.lean`): over a field, the
   functions invariant under right translation by a normal closed subgroup form a Hopf subalgebra,
   and the projection to it is the quotient in the category of affine groups. Its identification
