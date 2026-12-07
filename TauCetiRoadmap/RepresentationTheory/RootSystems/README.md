@@ -295,7 +295,12 @@ restriction of linear maps preserving a submodule. No Enriques-specific input.
 Every standard root of §1.1 is positive or negative, by §1.2's sign criterion. A
 simple reflection permutes the positive roots other than its own simple root: all
 other coefficients are unchanged, and a root supported only at i must be ±αᵢ by
-norm 1.
+norm 1 (Humphreys, §5.4, Theorem, pp.111–113, for the dichotomy; §5.6,
+Proposition (a), for the permutation).
+
+Check: in I₂(5), with φ = (1+√5)/2, the positive roots are α₁, α₂, φα₁+α₂,
+α₁+φα₂ and φα₁+φα₂. Then s₁ swaps α₂ with φα₁+α₂ and α₁+φα₂ with φα₁+φα₂, and
+sends α₁ to −α₁; the root φα₁+φα₂ has norm φ²(2−φ) = 1.
 
 *Needs:* §1.1's positivity and root orbit; §1.2's sign criterion.
 

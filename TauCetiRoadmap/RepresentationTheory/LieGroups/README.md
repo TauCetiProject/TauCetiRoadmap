@@ -958,7 +958,8 @@ possibly infinite-dimensional scope and the Casimir comparison.
 Prove the refinement of §4.3 to connected sources: for connected `G` with universal cover
 `p : G̃ →* G` (§5.1), a Lie-algebra homomorphism `f : 𝔤 → 𝔤'` is `lieMap φ` for a smooth
 `φ : G →* G'` if and only if the homomorphism `G̃ → G'` integrating `f ∘ lieMap p` (§4.3) is trivial
-on `ker p`, and then `φ` is unique.
+on `ker p`, and then `φ` is unique (Kirillov, online author copy, Thms. 2.5 and 3.38, and the
+remark after Thm. 4.3).
 *Needs:* §4.3; §5.1.
 
 **Checks.**
