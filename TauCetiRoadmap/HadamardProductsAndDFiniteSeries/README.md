@@ -327,10 +327,11 @@ transcendental over `K`: it is not a unit, while an element algebraic over the f
 algebraic series and hence over `K[X]` (Mathlib `IsAlgebraic.restrictScalars`). Derivative: take `P`
 of least degree in `Y`; in characteristic `0` `P_Y(X, g) ≠ 0`, and differentiating `P(X, g) = 0`
 (Mathlib `PowerSeries.derivative_subst` for polynomials, `Polynomial.derivative`) gives
-`P_Y(X, g) · g′ = −P_X(X, g)`, so `g′` lies in the fraction field of the algebraic series and,
-multiplied by the nonzero algebraic `P_Y(X, g)`, in the subalgebra; dividing in the domain `K⟦X⟧` by
-an algebraic nonzero element preserves algebraicity (the inverse item). Coefficient fields: forward
-by mapping the polynomial; backward since `L[X]` is integral over `K[X]` (Mathlib
+`P_Y(X, g) · g′ = −P_X(X, g)`. Here `P_Y(X, g)` need not be a unit of `K⟦X⟧`, so the inverse item
+does not apply; instead `g′` is a root of the nonzero linear polynomial `P_Y(X, g) · Y + P_X(X, g)`,
+whose coefficients are algebraic, so `g′` is algebraic over the algebraic series and hence over
+`K[X]` (Mathlib `IsAlgebraic.restrictScalars`, as in the substitution item). Coefficient fields:
+forward by mapping the polynomial; backward since `L[X]` is integral over `K[X]` (Mathlib
 `Algebra.IsIntegral`, `IsAlgebraic.restrictScalars_of_isIntegral`) and
 `PowerSeries.map (algebraMap K L)` is an injective `K[X]`-algebra homomorphism (Mathlib
 `isAlgebraic_algHom_iff`).
