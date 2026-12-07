@@ -6590,7 +6590,7 @@ theorem used in the dagger-completion comparison (BGR 7.3.5/1; Bosch 1.8/10).
 | R2.1–R2.2 *topologically-finitely-presented-algebra*, *admissible-formal-scheme*, *tfp-locality* | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | Local topological finite presentation, tested on all affine opens (BL I 1.7). |
 | R2.3 *generic-fibre-functor-d* (analytic specialisation data, their precomposition and generic fibre data) | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | A continuous ring-sheaf map with integral image, local on integral stalks, and with a nonvanishing topologically nilpotent section at each analytic point. |
 | R2.4 *specialisation-map* (the specialisation map on an affine formal scheme and preimages of basic opens) | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | ring-level core of the formula for specialisation on `Spf A` and of its identification with the centre: for `φ : A → B` with `φ(A) ⊆ B⁺` and `v ∈ Spa(B, B⁺)` (for `d(Spf A)`: `B = A(1/s)` and `B⁺` the integral closure of `A`), `λ(v) = {a ∈ A : v(φ a) < 1}` is a prime ideal of `A`. |
-| R2.5 *admissible-blow-up* | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | The admissible blow-up represents maps from admissible formal schemes making the centre invertible. This universal property is in the category over Spf O. |
+| R2.2 *admissible-blow-up* | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | The admissible blow-up represents maps from admissible formal schemes making the centre invertible. This universal property is in the category over Spf O. |
 | R2.2 and R2.9 (Conrad's category `FS_C`, continuous integral maps and their precomposition; *berthelot-type-rig-functor-nonnoetherian-base*) | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | Conrad, Definition 3.1.1: locally noetherian formal schemes whose reduced structural map is locally of finite type. The structural map need not be adic. |
 | R3.1 *associated-module-sheaf* (module sheaves, the associated sheaf `M̃` and its sections on rational subsets) | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | Module sheaves on the ordinary open site, the coefficient action on sections, and the associated tensor sheaf. |
 | R3.1 *tate-acyclicity-finite-modules* | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | The sheaf associated with a finite module on a noetherian-type affinoid has zero higher cohomology. |
@@ -6607,7 +6607,7 @@ The formal supplier contracts are AdicSpacesPartIII's, on its formal-scheme and
 rigid-space carriers. The generic fibre (R2.3 *generic-fibre-functor-d*) represents continuous
 integral specialization maps that are local on integral stalks and make an ideal
 of definition invertible locally (Huber96 §1.9, Proposition 1.9.1, pp. 96–97).
-The admissible blow-up (R2.5 *admissible-blow-up*) uses a finite-type ideal containing a
+The admissible blow-up (R2.2 *admissible-blow-up*) uses a finite-type ideal containing a
 power of the base uniformiser locally and is characterized by unique
 factorization of maps on which that ideal becomes invertible (BL I Proposition 2.1, p. 299).
 Its affine charts are the
