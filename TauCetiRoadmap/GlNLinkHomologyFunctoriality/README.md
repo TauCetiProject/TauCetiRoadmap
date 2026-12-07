@@ -55,9 +55,9 @@ filtration invariants of EquivariantGlNLinkHomology. The headline theorems are t
   `(N − 1)·s_N(K)`, and `s_N` is a homomorphism from the smooth concordance group to
   `(2/(N − 1))ℤ` with `|s_N(K)| ≤ 2g_s(K)`, equal to `2g_s(K)` on knots with a positive diagram
   (Lobb), which gives the Milnor conjecture for every `N`; `s_2` is Rasmussen's `s`. The reduced
-  invariants `s̃_{P,α}` are slice-torus invariants (Lewark–Lobb), Wu's colored invariants satisfy
-  `|s_P^{(m)}(K)| ≤ 2m(N − m)g_s(K)`, and Lewark–Lobb's `ℷ_N(K)` has a slice-torus derivative at
-  `0`.
+  invariants `s̃_{P,α}` and `−2` times the right derivative at `0` of Lewark–Lobb's `ℷ_N(K)` are
+  slice-torus invariants (Lewark–Lobb), and Wu's colored invariants satisfy
+  `|s_P^{(m)}(K)| ≤ 2m(N − m)g_s(K)`.
 
 The [Foams](../Foams/README.md) roadmap supplies the gl(N) foam monoidal 2-category, its circle
 algebras, its disk categories (canopolis) and its Bar-Natan categories; this roadmap is the
@@ -524,8 +524,11 @@ of `f` and `g` on simple resolutions; a priori they are nonzero scalars over the
 specialization, and for writhe-increasing first moves, where the rescaled map acts on simple
 resolutions by `r(A)F₁` with `r(A)` not a unit of `ℤ`, integrality of `z₁` and `z₂` does not
 follow from the integrality of the foams. Prove `z₁, z₂ ∈ ℤ` for every move;
-this step is part of the target, and §5.4 depends on it. This completes the normalization of
-§3.1.
+this step is part of the target, and §5.4 depends on it. One route is direct: restrict the integral
+equivalences `f′`, `g′` of EquivariantGlNLinkHomology §3.1, which that section builds move by
+move, to the simple resolutions of the two sides, and compare them for each move with the foams
+and scalars of their Lemmas 3.18–3.19; this gives `z₁` and `z₂` explicitly. This completes the
+normalization of §3.1.
 
 *Needs:* §§3.1, 4.2–4.3.
 
@@ -1065,7 +1068,7 @@ coprime `p, q ≥ 1` (Lewark, *Rasmussen's spectral sequences and the sl_N-conco
 Definition in §1, normalized as there). In this normalization Rasmussen's `s` and `2τ` are
 slice-torus invariants. Lewark–Lobb normalize by `g_s` instead of `2g_s` and compute the homology
 of the mirror (EquivariantGlNLinkHomology, Conventions 8); every invariant below is stated in this
-roadmap's convention.
+roadmap's convention, except Lewark–Lobb's function `ℷ_N`, which §9.5 keeps in theirs.
 
 ### 9.1 Cobordism maps on split specializations
 
@@ -1090,10 +1093,19 @@ For `P` with simple roots, prove that for connected cobordisms of genus `g` betw
 `|j_r(K₀) − j_r(K₁)| ≤ 2(N − 1)g` for `1 ≤ r ≤ N`, from the filtered cobordism maps of degree
 `(N − 1)χ = −2(N − 1)g` and §9.1, and hence that `|j_r(K) − (2r − N − 1)| ≤ 2(N − 1)g_s(K)`
 (Lewark–Lobb, *New quantum obstructions to sliceness*, Theorem 1.1, in the mirror convention
-there; Lobb, *A slice genus lower bound*, Theorem 1.1).
+there; Lobb, *A slice genus lower bound*, Theorem 1.1). Prove that the filtration degrees do not
+depend on the orientation of the knot, `j_r(K^r) = j_r(K)` for the reverse `K^r`, by refining the
+reversal isomorphism of EquivariantGlNLinkHomology §4.1 to a filtered isomorphism for the quantum
+filtration of its §6.1 (Wu, *Generic deformations*, Corollary 1.5, which states the isomorphism as
+filtered in the matrix factorization model). Hence the first bound holds for every connected
+orientable genus-`g` surface in `S³ × [0, 1]` bounded by the two knots, whatever orientations it
+induces on them: with the orientation whose incoming end is `K₀`, it is a cobordism from `K₀` to
+`K₁` or to `K₁^r`. This is the bound that `TauCeti.cobordismDistance`, which sees only the images
+of the knots, measures.
 
-*Needs:* §§8.3, 9.1; EquivariantGlNLinkHomology §7.1; KhovanovHomology §§7.1, 7.5; GeometricTopology
-Layer 6.1; Tau Ceti `TauCeti.KnotCobordism`, `TauCeti.cobordismDistance`, `TauCeti.sliceGenus`.
+*Needs:* §§8.3, 9.1; EquivariantGlNLinkHomology §§4.1, 6.1, 7.1; KhovanovHomology §§7.1, 7.5;
+GeometricTopology Layer 6.1; Tau Ceti `TauCeti.KnotCobordism`, `TauCeti.cobordismDistance`,
+`TauCeti.sliceGenus`.
 
 ### 9.3 The invariants `s_N`
 
@@ -1111,11 +1123,14 @@ GeometricTopology §4.11's braid presentation of `T(p, q)`, `s_N(T(p, q)) = (p �
 with the upper bound from the Seifert surface of the positive braid closure (GeometricTopology
 §4.3), the Milnor conjecture `g_s(T(p, q)) = (p − 1)(q − 1)/2` for coprime `p, q ≥ 2`. The
 deduction uses only the *slice-torus bounds* of a real-valued knot invariant `ν`: `ν` vanishes on
-the unknot, `|ν(K₀) − ν(K₁)| ≤ 2g` whenever `K₀` and `K₁` cobound a connected genus-`g` surface in
-`S³ × [0, 1]`, and `ν(T(p, q)) = (p − 1)(q − 1)` for coprime `p, q ≥ 1` (`IsSliceTorusBound`).
-Prove it for every `ν` with these bounds (`sliceGenus_torusKnot_of_isSliceTorusBound`) and apply
-it to `s_N`, a proof for every `N ≥ 2`; the proof through `τ` (CombinatorialHeegaardFloer
-§§3.7, 3.10) is another route in the library. Deduce from Lewark's slice-torus theory: for
+the unknot, `|ν(K₀) − ν(K₁)| ≤ 2g` whenever `K₀` and `K₁` cobound a connected orientable genus-`g`
+surface in `S³ × [0, 1]`, whatever orientations it induces on them, and `ν(T(p, q)) = (p − 1)(q − 1)`
+for coprime `p, q ≥ 1` (`IsSliceTorusBound`). The product annulus joins a knot `K` to its reverse,
+so these bounds include `ν(K^r) = ν(K)`. Prove the Milnor conjecture for every `ν` with these
+bounds (`sliceGenus_torusKnot_of_isSliceTorusBound`) and apply it to `s_N`, which has them (the
+cobordism bound by §9.2 and the formula for `j_r`, the torus-knot values above), a proof for every
+`N ≥ 2`; the proof through `τ` (CombinatorialHeegaardFloer §§3.7, 3.10) is another route in the
+library. Deduce from Lewark's slice-torus theory: for
 quasi-positive knots `s_N = 2g_s` (Lewark, Proposition 5.6), the sharper slice-Bennequin
 inequality (Lewark, Theorem 5), and for alternating knots `s_N` equals Rasmussen's invariant,
 determined by the signature (Lewark, Corollary 5.9).
@@ -1163,11 +1178,16 @@ positive characteristic is not a target here.
   links*, Theorem 1.17), the symmetries `s_P^{(m)} = s_P^{(N−m)}`, invariance under reversal and
   sign change under mirror (Wu, Corollary 1.15), vanishing on amphicheiral knots (Wu, Corollary
   1.16) and the Bennequin bound (Wu, Theorem 1.18).
-- *The invariant `ℷ_N`.* For `ℷ_N` of EquivariantGlNLinkHomology §7.2, prove that it is a
-  quasi-homomorphism (Lewark–Lobb, *Upsilon-like concordance invariants*, Theorem 1.4), that its
-  right derivative at `0` is a slice-torus invariant (their Theorem 1.5), the slice genus bounds
-  of their Theorem 1.7 and Proposition 1.8, and `ℷ_2(K)(t) = −s(K)t/2` (their Proposition 1.9, in
-  their normalization; §9.4).
+- *The invariant `ℷ_N`.* `ℷ_N` of EquivariantGlNLinkHomology §7.2 is Lewark–Lobb's function
+  `ℷ_N(K) : [0, 1] → ℝ` as they define it, with no change of normalization. Prove that it is a
+  quasi-homomorphism, `|ℷ_N(K₁ # K₂)(t) − ℷ_N(K₁)(t) − ℷ_N(K₂)(t)| ≤ 2t` (Lewark–Lobb,
+  *Upsilon-like concordance invariants*, Theorem 1.4); that `−2` times its right derivative at `0`
+  is a slice-torus invariant in the sense of this layer (their Theorem 1.5, which states that the
+  derivative itself is one for their Definition 1.1: `|μ(K)| ≤ g_s(K)` and
+  `μ(T(p, q)) = −(p − 1)(q − 1)/2`); the genus bounds `|ℷ_N(K)(t)| ≤ t·g_s(K)` and
+  `|ℷ_N(K₀)(t) − ℷ_N(K₁)(t)| ≤ t·g` for a connected genus-`g` cobordism from `K₀` to `K₁`, for
+  `0 < t ≤ 1` (their Theorem 1.7 and Proposition 1.8); and `ℷ_2(K)(t) = −s(K)t/2` for Rasmussen's
+  `s` of §9.4 (their Proposition 1.9).
 - *The equivariant invariant.* For the `U(N)`-equivariant theory over `ℂ ⊗ Λ_N`, prove that the
   complex of a knot is the direct sum of an acyclic complex and finitely many indecomposable
   non-acyclic summands, link invariants, exactly one of Euler characteristic `1`, the summand
@@ -1178,6 +1198,12 @@ positive characteristic is not a target here.
   `1`-labelled knots is determined by `S_N(K)`.
 
 *Needs:* §§9.1–9.4; EquivariantGlNLinkHomology §§4.1–4.2, 5.3–5.4, 6.1–6.3, Layer 7.
+
+**Checks.**
+- The right-handed trefoil `T(2, 3)` at `N = 2`: `s = 2`, so `ℷ_2(T(2, 3))(t) = −t` and its right
+  derivative at `0` is `−1`; `−2` times it is `2 = (2 − 1)(3 − 1) = s_2(T(2, 3))`, the value a
+  slice-torus invariant of this layer takes, whereas the derivative itself is `−1`. The genus bound
+  is sharp there: `|ℷ_2(T(2, 3))(t)| = t = t·g_s(T(2, 3))`.
 
 ### Examples
 
@@ -1240,14 +1266,23 @@ Outside this roadmap, with the reason:
 **Downstream consumers.**
 
 - The EquivariantKhovanovHomology roadmap consumes the equivalence of Bar-Natan's category with
-  the gl(2) foam category of §7.1, for its splitting of complexes, and the invariants `s_N` and the
-  comparison `s_2 = s` over `ℚ` of §§9.3–9.4, for its comparison of `s^ℚ` with `s_2`.
+  the gl(2) foam category of §7.1, for its splitting of complexes, the invariants `s_N` and the
+  comparison `s_2 = s` over `ℚ` of §§9.3–9.4, for its comparison of `s^ℚ` with `s_2`, and the
+  deduction of the Milnor conjecture from the slice-torus bounds of §9.3, which it applies to
+  Rasmussen's invariant over every field.
+- The KhovanovArcAlgebras roadmap consumes the equivalence of Bar-Natan's category with the gl(2)
+  foam category of §7.1, for its comparison of gl(2) web algebras with Khovanov's arc algebra, and
+  the chain-level comparison of §7.2, for its tangle bimodules on gl(2) tangle complexes.
 - The SkeinLasagnaModules roadmap consumes, at every `N`, the circle algebra and closed-surface
-  values of §§0.2 and 6.3, the functor and monoidality of §6.2, and the functor on links in
-  abstract 3-balls and 3-spheres with the sweep-around move and the monoidality of §§8.1–8.3 (its
-  instance of an abstract functorial link homology); at `N = 2` it also consumes the simple
-  resolutions of §4.3, the comparison with Khovanov homology of §§7.1–7.3, and the circle algebra,
-  `T`-family and closed-surface values of §§7.4–7.5.
+  values of §§0.2 and 6.3, the functor and monoidality of §6.2, the functor on links in abstract
+  3-balls and 3-spheres with the sweep-around move and the monoidality of §§8.1–8.3 (its instance
+  of an abstract functorial link homology), and the filtered movie maps of §9.1 for constant
+  coefficient systems, whose argument it uses over every ring concentrated in degree `0`; at
+  `N = 2` it also consumes the simple resolutions of §4.3, the comparison with Khovanov homology of
+  §§7.1–7.3, and the circle algebra, `T`-family and closed-surface values of §§7.4–7.5.
+- The TensorProductAlgebrasAndKnotHomology roadmap consumes the foam relations of §0.3 and the
+  colored tangle complexes of Layer 2, for its comparison of Webster's knot homology with colored
+  gl(N) homology.
 - The AnnularKhovanovHomology roadmap consumes the relations of §0.3, the envelopes, complexes,
   homotopy canopolis and Gaussian elimination of §§1.1–1.3, the tangle diagrams of §2.1, the local
   Reidemeister equivalences of §3.1, and the Bar-Natan–foam equivalence and chain-level comparison
@@ -1324,7 +1359,7 @@ owns `τ` and its proof of the Milnor conjecture, a second route beside §9.3.
 | EquivariantGlNLinkHomology, §1.5 | Additive envelopes and their Karoubi completion with planar insertion and scalar change, complexes with totalized insertion, Gaussian elimination, homology functors | Layer 1 |
 | EquivariantGlNLinkHomology, §§2.1–2.3, 3.1–3.2 | Colored tangle diagrams, crossing complexes, colored tangle complexes and homology `KhR_N`, integral Reidemeister equivalences up to homotopy, invariance | Layers 2–3 |
 | EquivariantGlNLinkHomology, §§5.1–5.2 | Idempotent colorings, splitting of crossing and tangle complexes, diagonality of Reidemeister equivalences, for split separable polynomials | Layer 4 |
-| EquivariantGlNLinkHomology, Conventions 7–8, §§1.2, 1.4, 4.1–4.2, 5.3–5.4, 6.1–6.3, Layer 7 | Knots in `S³`, normalizations, changes of variable, the rank-two layer, mirror and reduced homology, the generalized Lee theorem and its generators, the quantum filtration, spectral sequences, generic deformations, the filtration invariants `j_r`, `s̃_{P,α}`, `s_P^{(m)}`, `ℷ_N` | Layer 9 |
+| EquivariantGlNLinkHomology, Conventions 7–8, §§1.2, 1.4, 4.1–4.2, 5.3–5.4, 6.1–6.3, Layer 7 | Knots in `S³`, normalizations, changes of variable, the rank-two layer, reversal, mirror and reduced homology, the generalized Lee theorem and its generators, the quantum filtration, spectral sequences, generic deformations, the filtration invariants `j_r`, `s̃_{P,α}`, `s_P^{(m)}`, and `ℷ_N` in Lewark–Lobb's normalization | Layer 9 |
 | [DGAInfinity, §§1.2, 5.2, 5.4](../DGAInfinity/README.md) | DG categories, functors and natural transformations, tensor products of DG categories, shift and additive closures, one-sided twisted objects, `H⁰` | §1.2 |
 | [KhovanovHomology, §§1.6, 1.8, 3.6–3.7](../KhovanovHomology/README.md) | Open models of tangle diagrams, local planar calculus, formal complexes and closed evaluation | Layers 2, 7 |
 | [KhovanovHomology, §4.6](../KhovanovHomology/README.md) | Smooth-link invariance pattern | §§3.2, 6.2 |
@@ -1352,8 +1387,8 @@ owns `τ` and its proof of the Milnor conjecture, a second route beside §9.3.
 - [Lobb, *A note on Gornik's perturbation of Khovanov–Rozansky homology*, Algebr. Geom. Topol. 12 (2012), arXiv:1012.2802v2][lobb-note]; cited for Theorems 1.3, 1.7, Corollary 1.4, Propositions 2.9, 2.10.
 - [Lewark, *Rasmussen's spectral sequences and the sl_N-concordance invariants*, Adv. Math. 260 (2014), arXiv:1310.3100v3][lew]; cited for the Definition of slice-torus invariants in §1, Theorem 5, Propositions 2.6, 5.6, Corollary 5.9, Example 6.5.
 - [Lewark–Lobb, *New quantum obstructions to sliceness*, Proc. Lond. Math. Soc. 112 (2016), arXiv:1501.07138v2][ll-nqo]; cited for Theorems 1.1, 1.2, 2.8, 2.18, 2.22, Proposition 2.15.
-- [Lewark–Lobb, *Upsilon-like concordance invariants from sl_n knot cohomology*, Geom. Topol. 23 (2019), arXiv:1707.00891v2][ll-ups]; cited for Theorems 1.4, 1.5, 1.7, 5.5, Propositions 1.8, 1.9, 4.9, 5.2, Definition 5.3.
-- [Wu, *Generic deformations of the colored sl(N)-homology for links*, Algebr. Geom. Topol. 11 (2011), arXiv:1011.2254v2][wu]; cited for Theorems 1.17, 1.18, Corollaries 1.15, 1.16.
+- [Lewark–Lobb, *Upsilon-like concordance invariants from sl_n knot cohomology*, Geom. Topol. 23 (2019), arXiv:1707.00891v2][ll-ups]; cited for Theorems 1.4, 1.5, 1.7, 5.5, Propositions 1.8, 1.9, 4.9, 5.2, Definitions 1.1, 5.3.
+- [Wu, *Generic deformations of the colored sl(N)-homology for links*, Algebr. Geom. Topol. 11 (2011), arXiv:1011.2254v2][wu]; cited for Theorems 1.17, 1.18, Corollaries 1.5, 1.15, 1.16.
 - [Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010), arXiv:math/0402131][ras]; cited for §3.
 - [Mackaay–Turner–Vaz, *A remark on Rasmussen's invariant of knots*, J. Knot Theory Ramifications 16 (2007), arXiv:math/0509692v2][mtv]; the erratum added to v2 withdraws the proof of its Theorem 4.2 (equality of Rasmussen invariants over `ℚ` and over `𝔽_p`); this roadmap uses only the characteristic-zero statement, through Lewark–Lobb, Theorem 1.2.
 - Bondal–Kapranov, *Enhanced triangulated categories*, Math. USSR Sb. 70 (1991), 93–107.

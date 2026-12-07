@@ -74,8 +74,10 @@ abbrev Knot : Type :=
 
 /-- A real-valued knot invariant with the **slice-torus bounds** of README Layer 9: it changes by
 at most `2g` along a knot cobordism of genus `g`, vanishes on the unknot, and takes the value
-`(p − 1)(q − 1)` on positive torus knots. Every `s_N` (README §9.3) and every reduced invariant
-`s̃_{P,α}` (README §9.5) has these properties. -/
+`(p − 1)(q − 1)` on positive torus knots. A knot cobordism is a connected orientable surface whose
+orientation need not induce those of the knots (`TauCeti.cobordismDistance` sees only their
+images), so the bounds include invariance under reversing the orientation of a knot. Every `s_N`
+has these properties (README §§9.2–9.3). -/
 structure IsSliceTorusBound (ν : Knot → ℝ) : Prop where
   abs_sub_le : ∀ (K₀ K₁ : Knot) (g : ℕ), cobordismDistance K₀ K₁ ≤ g →
     |ν K₀ - ν K₁| ≤ 2 * g
