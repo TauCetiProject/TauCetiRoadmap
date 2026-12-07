@@ -460,6 +460,8 @@ Every statement of this layer holds over an arbitrary commutative ring and for a
 a statement about ungraded modules, the shifts `⟨·⟩` being dropped; for homogeneous parameters
 all modules, functors and isomorphisms are graded with the shifts given.
 
+### 3.1 Induction, restriction and Frobenius reciprocity
+
 - The non-unital embedding `ι : R(ν) ⊗ R(ν′) → R(ν + ν′)` (concatenation), with
   `e(ν, ν′) = ι(1 ⊗ 1) = Σ_(𝐢 ∈ Seq(ν), 𝐣 ∈ Seq(ν′)) e(𝐢𝐣)`. Restriction is
   `Res_(ν,ν′) M = e(ν, ν′)M`, a unital `R(ν) ⊗ R(ν′)`-module through `ι`; induction is
@@ -496,6 +498,13 @@ all modules, functors and isomorphisms are graded with the shifts given.
   not a Laurent polynomial. Here (`n = 2`, `n′ = 1`) the minimal representatives are
   `{1, s₂, s₁s₂}`; with `{1, s₂, s₂s₁}` instead, `ψ₂ψ₁e(ν, ν′) ∈ ψ₂ ι(R(ν) ⊗ R(ν′))`, so they do
   not give a basis.
+
+*Needs:* §§1.1–1.2 (`R(ν)`, its grading and `ω`); Layer 2 (the basis theorem); Tau Ceti
+`TauCeti.InternalGrading.tensorProduct`, `TauCeti.BalancedTensorProduct`,
+`TauCeti.GradedModuleCat.bimoduleModuleTensor`.
+
+### 3.2 The Mackey theorem
+
 - The Mackey theorem. Let `λ + λ′ = ν + ν′`. The `(R(λ) ⊗ R(λ′), R(ν) ⊗ R(ν′))`-bimodule
   `e(λ, λ′)R(ν + ν′)e(ν, ν′)` has an exhaustive filtration by sub-bimodules `F_c`, `c ≥ 0`, spanned
   by the basis elements `ψ_ŵ y^a e(𝐢𝐣)` with at most `c` strands running from the bottom
@@ -515,6 +524,11 @@ all modules, functors and isomorphisms are graded with the shifts given.
   **Check.** `A₁`, all four weights `αᵢ`: `0 → k[y₁, y₂] → NH₂ → k[y₁, y₂]⟨−2dᵢ⟩ → 0`. In `B₂`
   (`d = (1, 2)`) with all four weights `α₁ + α₂`, the double coset `c = 1` carries `μ = α₁` with
   shift `−2` and `μ = α₂` with shift `−4`.
+
+*Needs:* §3.1; Layer 2 (the basis theorem); §§0.3, 1.1 (`NH₂ ≅ R(2αᵢ)`).
+
+### 3.3 Divided powers
+
 - Divided powers. For every datum and `i ∈ I`, `NHₘ(k) → R(mαᵢ)`, `x_r ↦ y_r`, `∂_r ↦ −ψ_r`, is an
   isomorphism, graded for `deg x_r = 2dᵢ`, `deg ∂_r = −2dᵢ` (§1.1). `e(i^(m)) ∈ R(mαᵢ)` is the
   image of `eₘ`, that is `e(i^(m)) = (−1)^(m(m−1)/2) y₁^(m−1)y₂^(m−2) ⋯ y_(m−1)ψ_(w₀)`, and
@@ -532,6 +546,11 @@ all modules, functors and isomorphisms are graded with the shifts given.
   `e(i^(2)) = −y₁ψ₁`; the sign is needed, since `(y₁ψ₁)² = −y₁ψ₁`, so that `y₁ψ₁` is an idempotent
   only when `2 = 0` in `k`. For `dᵢ = 2`,
   `[R(2αᵢ)] = (q² + q⁻²)[P(i^(2))]`; with `[2]` in `q` instead of `qᵢ` this fails.
+
+*Needs:* §0.3 (`NHₘ`, `eₘ`, `Pₘ` and the decomposition of `NHₘ`); §1.1 (`R(nαᵢ) ≅ NHₙ`); §3.1.
+
+### 3.4 The Serre decomposition
+
 - The Serre decomposition: for `i ≠ j`, `m = 1 − aᵢⱼ` and `ν = mαᵢ + αⱼ`, write `E_k = e(i^(k) j
   i^(m−k))` and `P^k = R(ν)E_k⟨c_k⟩ = P(i^(k) j i^(m−k))`, `c_k = dᵢ(k(k−1) + (m−k)(m−k−1))/2`, for
   `0 ≤ k ≤ m`. Define `d_k : P^k → P^(k+1)`, `x ↦ x E_k ψ_(k+1)ψ_k ⋯ ψ₁ E_(k+1)`, and `η_k : P^(k+1)
@@ -555,6 +574,9 @@ all modules, functors and isomorphisms are graded with the shifts given.
   `e(iji)` is `D_(Qᵢⱼ)`, in which the `tⱼᵢ` term cancels. The words without `ω`: `E₀ψ₂ψ₁E₁ = 0`
   and `E₂ψ₁ψ₂E₁ = 0`, while `E₁ψ₂E₂` sends `y₁e(iij)` to `y₁Qⱼᵢ(y₂, y₃)e(iji)` in the polynomial
   representation with `i` first.
+
+*Needs:* §§1.1–1.2 (the parameters `tᵢⱼ`, `Qᵢⱼ`, `D_Q`, and `ω`); §3.3; Layer 2 (the polynomial
+representation).
 
 ## Layer 4: the form, simple modules and characters (KLR4)
 
@@ -630,7 +652,7 @@ graded dimension of `R(2αᵢ)` (Layer 2 Checks). On three strands, for `i ≠ j
   API supplies only the existence of simple quotients.
 - Outer tensor products. Over a field, let `A`, `B` be graded algebras as in the previous item
   whose graded simples are absolutely irreducible. Then the graded simples of `A ⊗_k B` (unsigned
-  grading, Layer 3) are the `L ⊠ L′` up to shift, `End(L ⊠ L′) = End L ⊗ End L′`, and
+  grading, §3.1) are the `L ⊠ L′` up to shift, `End(L ⊠ L′) = End L ⊗ End L′`, and
   `P_L ⊠ P_(L′)` is the projective cover of `L ⊠ L′`. Absolute irreducibility is needed: over `ℝ`,
   `ℂ ⊠_ℝ ℂ ≅ ℂ ⊕ ℂ` is not simple over `ℂ ⊗_ℝ ℂ`.
 - Fix a representative `L` of each graded simple up to shift. Every finitely generated graded
@@ -651,7 +673,7 @@ graded dimension of `R(2αᵢ)` (Layer 2 Checks). On three strands, for `i ≠ j
   pairs whose strands cross in `w`, i.e. with `i_a` placed after `j_b` (Khovanov–Lauda I
   Lemma 2.20). Example: `ch(L(i) ∘ L(j)) = ij + q^(−(αᵢ, αⱼ)) ji`. The product makes
   `Sh = ⊕_ν 𝒜·Seq(ν)` an associative unital `𝒜`-algebra (the quantum shuffle algebra), and `ch`
-  is an algebra map from `⊕_ν G₀(R(ν))` with the product `[M][N] = [M ∘ N]`. *Needs:* Layer 3, the
+  is an algebra map from `⊕_ν G₀(R(ν))` with the product `[M][N] = [M ∘ N]`. *Needs:* §3.1, the
   freeness of `R(ν + ν′)e(ν, ν′)` with basis `ψ_û`; Tau Ceti
   `TauCeti.GradedModuleCat.smulGradedDimension` (the graded dimension of `e • M`, additive on short
   exact sequences) for `gdim(e(𝐢)M)`.
@@ -661,7 +683,7 @@ graded dimension of `R(2αᵢ)` (Layer 2 Checks). On three strands, for `i ≠ j
   by `dᵢ`. Write `ẽᵢ^max L = L′` (not an iterate of a one-step operator); the head of
   `Ind(L′ ⊠ L(iᵐ))` is `L` up to shift (exactly `L` once both are self-dual, below), and all its
   other composition factors `L″` have `εᵢ(L″) < m`. *Needs:* §0.3 (`L(m)` and its uniqueness up
-  to shift), Layer 3 (Mackey, Frobenius reciprocity), the outer-tensor item of §4.2 for
+  to shift), §§3.1–3.2 (Mackey, Frobenius reciprocity), the outer-tensor item of §4.2 for
   `R(ν − mαᵢ) ⊗ R(mαᵢ)`, which needs absolute irreducibility for the smaller weight `ν − mαᵢ`:
   this item and the next are proved together by induction on `ν`.
 - Every graded simple `L` is absolutely irreducible: `End(L) = k`. Proof by induction on `ν`, the
@@ -712,7 +734,7 @@ Grothendieck group of finitely generated graded projective `R(ν)`-modules, summ
 each `ν`, Tau Ceti's `TauCeti.LaurentK0` of `TauCeti.gradedFiniteProjectiveModulesExactStructure`
 for the grading of §1.2 (GrothendieckEulerForms §§2.2, 2.6, 6.1; split by
 `TauCeti.gradedFiniteProjectiveModulesExactStructure_eq_split`), an `𝒜`-module by grading shift, and
-an `𝒜`-algebra by induction (Layer 3). Brundan, *Quiver Hecke algebras and categorification*,
+an `𝒜`-algebra by induction (§3.1). Brundan, *Quiver Hecke algebras and categorification*,
 expounds the symmetric-type case.
 
 ### 5.1 The map γ
@@ -727,18 +749,18 @@ expounds the symmetric-type case.
   `([R e(𝐢)], [R e(𝐣)]) = gdim e(𝐢)R(ν)e(𝐣) = (θ_𝐢, θ_𝐣)` of §4.1. With the product form
   `([P ⊠ P′], [P″ ⊠ P‴]) = ([P], [P″])([P′], [P‴])` on `K₀(R(ν) ⊗ R(μ))`,
   `([Ind(X ⊠ Y)], [Z]) = ([X] ⊗ [Y], [Res Z])`, and `[Res]` is an algebra map
-  `K₀(R) → K₀(R) ⊗ K₀(R)` for the twisted product of §4.1 (Mackey, Layer 3). Check (`A₂`):
+  `K₀(R) → K₀(R) ⊗ K₀(R)` for the twisted product of §4.1 (Mackey, §3.2). Check (`A₂`):
   `[Res][P(ij)] = θᵢθⱼ ⊗ 1 + θᵢ ⊗ θⱼ + q^(−(αᵢ, αⱼ))θⱼ ⊗ θᵢ + 1 ⊗ θᵢθⱼ = r(θᵢθⱼ)`.
 - The algebra map `γ : _𝒜f → K₀(R)`, `θᵢ^(m) ↦ [P(i^(m))]`. Construction: `K₀(R)` is free over `𝒜`
   (§4.2), so it embeds in `ℚ(q) ⊗_𝒜 K₀(R)`. Define `f → ℚ(q) ⊗_𝒜 K₀(R)` by `θᵢ ↦ [P(i)]`; it is
   well defined because `f` is presented by the quantum Serre relations and these hold in `K₀` by
-  the Serre decomposition of Layer 3. The presentation is QuantumEnvelopingAlgebras §1.3a
+  the Serre decomposition of §3.4. The presentation is QuantumEnvelopingAlgebras §1.3a
   (`halfRadical_eq_serreKernel`) applied with `k = ℚ(q)`, parameter `v = q⁻¹` and the realization
   of Conventions, which QEA requires; `f` and its radical depend only on `(dᵢaᵢⱼ)`, so the choice
   does not matter, and the Serre elements are the same in `v` and `q` since `[r]ᵢ!` is
   bar-invariant. For infinite `I`, the degree-`ν` piece of the radical for `I` is that for any
   finite `J` containing the support of `ν` (Conventions), so `f_I` is again presented by the Serre
-  relations. It sends `θᵢ^(m)` to `[P(i^(m))]` (Layer 3, divided powers), so
+  relations. It sends `θᵢ^(m)` to `[P(i^(m))]` (§3.3, divided powers), so
   `_𝒜f`, which is generated by the `θᵢ^(m)`, lands in `K₀(R)`. `γ` is an isometry for the form of
   §4.1: both forms are `𝒜`-bilinear and they agree on words, by the previous item. Values are
   compared in `ℚ((q))` (Conventions). Hence `γ` is injective: if `γx = 0` then `(x, y) = 0` for
@@ -866,7 +888,7 @@ This roadmap adds the following.
   `EᵢFᵢ[R^Λ(0)] = q⁻¹(1 + q²)[R^Λ(0)] = [2][R^Λ(0)]`, matching `EFv_Λ = [2]v_Λ`. Unshifted
   restriction would give `1 + q²`.
 - Divided-power functors. `Fᵢ^(m)` is induction from `P(i^(m))`:
-  `M ↦ R^Λ(β + mαᵢ)e(β, i^(m))⟨dᵢm(m−1)/2⟩ ⊗_(R^Λ(β)) M` (`e(β, i^(m))` of Layer 3). For `M` an
+  `M ↦ R^Λ(β + mαᵢ)e(β, i^(m))⟨dᵢm(m−1)/2⟩ ⊗_(R^Λ(β)) M` (`e(β, i^(m))` of §3.3). For `M` an
   `R^Λ(β + mαᵢ)`-module, `Eᵢ^(m)M = e(β, i^(m))M⟨dᵢm(1 − ⟨hᵢ, Λ − β⟩) + dᵢm(m−1)/2⟩`: the
   factors of `Eᵢ^m` contribute `dᵢ(1 − ⟨hᵢ, Λ − β⟩ + 2t)`, `t = 0, …, m − 1`, in total
   `dᵢm(1 − ⟨hᵢ, Λ − β⟩) + dᵢm(m−1)`, and then `⟨−dᵢm(m−1)/2⟩`, of sign opposite to that of
@@ -894,7 +916,7 @@ This roadmap adds the following.
   relations: for a finitely generated projective `R(ν)`-module `P`, let
   `F_P = R^Λ(β + ν)e(β, ν) ⊗_(R^Λ(β) ⊗ R(ν)) (− ⊠ P)` (the right action of `R(β)` factors through
   `R^Λ(β)`, the cyclotomic relation being on the first strand), additive in `P`, with
-  `F_(P(𝐢)) = F_(iₙ) ⋯ F_(i₁)` and `F_(P(i^(m))) = Fᵢ^(m)`; the Serre decomposition of Layer 3
+  `F_(P(𝐢)) = F_(iₙ) ⋯ F_(i₁)` and `F_(P(i^(m))) = Fᵢ^(m)`; the Serre decomposition of §3.4
   gives `⊕_(k even) F_(P^k) ≅ ⊕_(k odd) F_(P^k)`, with `F_(P^k) = Fᵢ^(m−k)FⱼFᵢ^(k)`. The `[Eᵢ]`
   satisfy them because the module is spanned by the `[F_(iₙ)] ⋯ [F_(i₁)][R^Λ(0)]` (previous item)
   and `[Eᵢ][R^Λ(0)] = 0`: by QEA §1.3, the two-sided ideal of `Ũ` generated by the Serre elements
@@ -1160,7 +1182,7 @@ All over `ℚ(v)` with its parameter `v`, read with `v = q⁻¹`, so that its `A
   carriers of `K₀(R)` in Layers 4–6. `G₀(R)` is `TauCeti.LaurentK0` of the exact subcategory
   `fdmod(R(ν))` of finite-dimensional modules, which this roadmap builds (§4.2).
 - `TauCeti.InternalGrading.tensorProduct` (the unsigned grading on `R(ν) ⊗ R(ν′)`),
-  `TauCeti.BalancedTensorProduct` and `TauCeti.GradedModuleCat.bimoduleModuleTensor` (Layer 3,
+  `TauCeti.BalancedTensorProduct` and `TauCeti.GradedModuleCat.bimoduleModuleTensor` (§3.1,
   §5.1).
 - `TauCeti.laurentQuantumInteger` (`QuantumGroups/QuantumInteger/Laurent.lean`),
   `TauCeti.gradedDimension` and `LaurentPolynomial.toLaurentSeries`, for comparison with the
