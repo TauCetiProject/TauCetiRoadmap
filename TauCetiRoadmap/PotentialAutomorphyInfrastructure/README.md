@@ -287,7 +287,7 @@ For the dual-Weyl coefficient lattice `V_λ̃`, choose an integral highest weigh
 
 At split rational primes use IG.0.4's restriction isomorphism from its operator algebra to the unitary algebra, with `T_{i,v}↦T⁰_{i,v}`. Localizations agree as in IG.0.5; passage from full-algebra support uses its finite-torsion decomposition over ideals above the operator ideal. At other unramified places use TorsionCohomologyInfrastructure §3b.1a's inclusion of the unitary algebra into the similitude algebra and its commuting unnormalized Satake square. Pure multiplier Hecke operators retain the central character. Neither function restriction on the full algebra nor division by a component count defines these comparisons.
 
-(ACC, §2.2.1, pp. 916–919, and proof of Theorem 2.3.3, pp. 936–937; Scholze, Theorem IV.1.1; Caraiani–Scholze, Lemma 2.1.1 and §§2.5–2.6.) *Needs:* HodgeTateAndCanonicalSubgroups §§2.1–2.13, 3.4–3.8; PerfectoidShimuraVarieties §§1.2, 2.1–2.3, 2.5, 2.8, 3.6–3.9; TorsionCohomologyInfrastructure §§1.2, 3b.1a; IgusaVarietiesAndTorsionConcentration IG.0.3–IG.0.6; `integral_model_comparison`.
+(ACC, §2.2.1, pp. 916–919, and proof of Theorem 2.3.3, pp. 936–937; Scholze, Theorem IV.1.1; Caraiani–Scholze, Lemma 2.1.1 and §§2.5–2.6.) *Needs:* HodgeTateAndCanonicalSubgroups §§2.1–2.13, 3.4–3.8; PerfectoidShimuraVarieties §§1.2, 2.1–2.3, 2.5, 2.8, 3.6–3.9; TorsionCohomologyInfrastructure §§1.2, 3b.1a; IgusaVarietiesAndTorsionConcentration §§0.3–0.6; `integral_model_comparison`.
 
 **Checks.**
 
@@ -302,7 +302,7 @@ At split rational primes use IG.0.4's restriction isomorphism from its operator 
 
 Prove `residual_unitary_galois_inputs`. Let `F` be CM, `n≥1`, and `S=Sᶜ` contain the places above `p` and those ramified over `F⁺`. Require that for each rational prime `l` below a place outside `S`, either `l` is unramified in `F` and no `l`-adic place belongs to `S`, or `l` splits in an imaginary quadratic subfield of `F`. For every `0<a<n`, every good `U(a,a)` level `L` hyperspecial outside `S`, every finite residue-field extension `k′/k` and every finite-dimensional smooth `k′[L_S]`-module `B`, each supported maximal Hecke ideal `η` admits a continuous semisimple rank-`2a` representation over its finite residue field. Its geometric Frobenius polynomial at every `v∉S` is `Σ_j(−1)^j q_v^{j(j−1)/2} T̃_{v,j}X^{2a−j} mod η`, with the unitary operators of ALS.4.13, including inert places. Include all good refinements, subquotient coefficients and dual orientation twists. This constructs `LocallySymmetric.ResidualUnitaryGaloisInput(F,n,O,S)`.
 
-(ACC, Theorem 2.3.8 and proof, pp. 939–940; Newton–Thorne, Theorem 5.7; Scholze, Theorem IV.3.1.) *Needs:* IgusaVarietiesAndTorsionConcentration IG.6.6b; `admissible_torsion_hecke_comparison`; `unitary_similitude_tower_comparison`.
+(ACC, Theorem 2.3.8 and proof, pp. 939–940; Newton–Thorne, Theorem 5.7; Scholze, Theorem IV.3.1.) *Needs:* IgusaVarietiesAndTorsionConcentration §6.6b; `admissible_torsion_hecke_comparison`; `unitary_similitude_tower_comparison`.
 
 On the common field, level and coefficient range, define this instance by transport of IgusaVarietiesAndTorsionConcentration IG.6.6b's residual representation of the lower unitary Levi factors, with its split-place Frobenius polynomial, its derived-invariant support argument and its two-prime removal of auxiliary ramification. Thus the resulting representation is isomorphic, over the supported ideal's finite residue field, to IG.6.6b's representation under `unitary_similitude_tower_comparison`. Its construction uses TorsionCohomologyInfrastructure's `perfectoidComparison`, `heckeContinuity`, `finiteLevelDescent` and `classicalAmbientDeterminant` on the same compact-support complex. Almost errors and nilpotent Hecke kernels retain their distinct meanings. No period-fibre or generic-vanishing result is an input.
 
@@ -312,7 +312,7 @@ The extension outside IG.6.6b's field and rationally saturated bad-set range is 
 
 For finite smooth `B`, use the derived-invariant support argument of IG.6.6a and IG.6.6b: trivialize `B` at a normal good refinement inside `S` and take derived invariants. The Hecke-equivariant filtration shows that any downstairs occurring ideal occurs upstairs, including for subquotients and `B^∨⊗o_L`; pullback need not be injective. Descend the representation to the finite residue field by its Frobenius coefficients and finite-field Brauer triviality, as in ACC Theorem 2.3.8. The resulting ALS predicate equals the predicate obtained by applying these transported supplied residual systems to every factor, level and coefficient in its quantifiers.
 
-(ACC, §2.2.5, (2.2.7), p. 922, Theorems 2.3.5 and 2.3.8, pp. 937–940, and proof of Theorem 2.4.2, pp. 942–945; Newton–Thorne, Theorem 5.7.) *Needs:* IgusaVarietiesAndTorsionConcentration IG.0.4–IG.0.6, IG.6.6a–IG.6.6b; TorsionCohomologyInfrastructure §§2.1, 2.6–2.8, 3b.1–3b.2; `unitary_similitude_tower_comparison`; `ALS:ALS.1,ALS.3,ALS.5a`; `AG:AG2.0–AG2.3`; `IHG:Layers 0–1,4`.
+(ACC, §2.2.5, (2.2.7), p. 922, Theorems 2.3.5 and 2.3.8, pp. 937–940, and proof of Theorem 2.4.2, pp. 942–945; Newton–Thorne, Theorem 5.7.) *Needs:* IgusaVarietiesAndTorsionConcentration §§0.4–0.6, §§6.6a–6.6b; TorsionCohomologyInfrastructure §§2.1, 2.6–2.8, 3b.1–3b.2; `unitary_similitude_tower_comparison`; `ALS:ALS.1,ALS.3,ALS.5a`; `AG:AG2.0–AG2.3`; `IHG:Layers 0–1,4`.
 
 **Checks.**
 
@@ -332,7 +332,7 @@ On the common range, this is the ALS instance obtained by transporting IgusaVari
 
 Precisely, if the supplied determinant representation `σ` has `det(1−Xσ(Frob_v))=P_Sch(X)`, then IG.6.6a's representation is `ρ=σ⊗ε` and `P_Sch(X)=reverse(P_v)(q_vX)`. Thus `det(Y−ρ(Frob_v))=P_v(Y)` in AG2.0's convention. Retain the same geometric Frobenius throughout. The finite smooth coefficient, finite-field and admissible-`S` extension is `admissible_torsion_hecke_comparison`, applied also to the supplied rank-`m` Levi determinant with this polynomial substitution. The supplied finite-cover filtration treats all the stated coefficient subquotients and dual orientation twists, without division by the deck-group order. These inputs precede ALS.4.12–ALS.4.13; no localized-boundary or generic-vanishing theorem is used to construct them.
 
-(Scholze, Theorem V.4.1 and Corollary V.4.3; ACC, Theorem 2.3.5, pp. 937–938, and proof of Theorem 2.4.2, pp. 942–945.) *Needs:* IgusaVarietiesAndTorsionConcentration IG.6.6a; TorsionCohomologyInfrastructure §§3b.1, 4.3, 4.6; `admissible_torsion_hecke_comparison`; `ALS:ALS.1–ALS.3,ALS.5a`; `AG:AG2.0`.
+(Scholze, Theorem V.4.1 and Corollary V.4.3; ACC, Theorem 2.3.5, pp. 937–938, and proof of Theorem 2.4.2, pp. 942–945.) *Needs:* IgusaVarietiesAndTorsionConcentration §6.6a; TorsionCohomologyInfrastructure §§3b.1, 4.3, 4.6; `admissible_torsion_hecke_comparison`; `ALS:ALS.1–ALS.3,ALS.5a`; `AG:AG2.0`.
 
 **Checks.**
 
@@ -401,7 +401,7 @@ Define this name as the specialization to `V_λ̃/ϖ` of IgusaVarietiesAndTorsio
 
 The coefficient and group identifications use IG.0.4's operator algebra, IG.0.5's finite-torsion localization and IG.0.6's unitary component. For compact support apply IG.5.1's dual-ideal dictionary: `ρ̄^∨⊗ε^{1−2n}` has eigenvalues `l^{2n−1}α_i⁻¹` at the split geometric prime; weak genericity is preserved. Algebraic `O/ϖ^m` coefficients are trivialized at deeper coefficient-prime level, followed by derived descent; no exact fixed-vector functor for a `p`-group is assumed.
 
-(Caraiani–Scholze, Theorem 1.1 and Remarks 1.4–1.5, pp. 5–6, which also assume `f>1` and length at most two; IG.7.14 needs neither.) *Needs:* IgusaVarietiesAndTorsionConcentration IG.0.4–IG.0.6, IG.5.1, IG.7.4, IG.7.6, IG.7.14; `unitary_similitude_tower_comparison`; `integral_model_comparison`; `AG:AG2.7`.
+(Caraiani–Scholze, Theorem 1.1 and Remarks 1.4–1.5, pp. 5–6, which also assume `f>1` and length at most two; IG.7.14 needs neither.) *Needs:* IgusaVarietiesAndTorsionConcentration §§0.4–0.6, §5.1, §7.4, §7.6, §7.14; `unitary_similitude_tower_comparison`; `integral_model_comparison`; `AG:AG2.7`.
 
 **Checks.**
 
@@ -429,7 +429,7 @@ This name specializes IgusaVarietiesAndTorsionConcentration IG.7.15's Caraiani�
 
 Use IG.7.6 for the integral consequences and successive extensions of `V/ϖ` for the finite `O/ϖ^m` bounds. The coefficient long exact sequence has `H^{d−1}(X̃,V/ϖ)=0 → H^d(X̃,V)[ϖ]`, giving the supplied torsion-freeness and injection; the boundary sequence gives the supplied surjection. These maps precede the Hida projector and remain compatible with the later ordinary summands.
 
-*Needs:* IgusaVarietiesAndTorsionConcentration IG.7.6, IG.7.14–IG.7.15; `integral_caraiani_scholze_vanishing` (§0.13); `unitary_similitude_tower_comparison`; ArithmeticLocallySymmetricSpaces ALS.1, ALS.4 and ALS.5a; AutomorphicGaloisRepresentationsPartII AG2.7; `integral_model_comparison`.
+*Needs:* IgusaVarietiesAndTorsionConcentration §7.6, §§7.14–7.15; `integral_caraiani_scholze_vanishing` (§0.13); `unitary_similitude_tower_comparison`; ArithmeticLocallySymmetricSpaces ALS.1, ALS.4 and ALS.5a; AutomorphicGaloisRepresentationsPartII AG2.7; `integral_model_comparison`.
 
 **Checks.**
 
