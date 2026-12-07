@@ -28,11 +28,20 @@ The stated headlines are the following.
 
 Tensor categories over `k` and fiber functors are written with the standing hypotheses of the
 Conventions (those of MotivesAndAlgebraicCycles' `neutralTannakian_recognition`), a fiber functor
-over `R` being a braided, `k`-linear, exact, faithful functor to `ModuleCat R` with finite
-projective values.
+over `R` being a braided, `k`-linear, exact functor to `ModuleCat R` with finite projective values;
+over a nonzero `R`, the only case stated below, such a functor is faithful.
 
 The other headlines are not statable at the pins:
 
+* The torsor dictionary (§1.3) needs `G` as a sheaf of groups for the fpqc topology, contracted
+  products, and the groupoid of exact symmetric monoidal functors on the comodules that are finite
+  projective over the base ring. Tau Ceti has torsors under a sheaf of groups on a site
+  (`CategoryTheory.Sheaf.Torsor`) and, for a general `G`, its points as a sheaf for the fppf
+  topology only (`TauCeti.HopfAlgebra.pointsFppfSheaf`).
+* Faithfully flat descent of representations (§4.2) needs base change as a functor between
+  categories of comodules and the category of comodules with descent data. Tau Ceti has base change
+  of a single comodule and of a single morphism (`TauCeti.Comodule.baseChange`,
+  `TauCeti.Comodule.Hom.baseChange`).
 * The stack `FIB(C)` (§0.3), Deligne's reconstruction theorem (§2.2), the fundamental group (§2.4),
   the gerbe of fiber functors and representations of gerbes (Layer 3), descent of Tannakian
   categories (§4.3) and the group-theoretic statements of Layer 5 need groupoid schemes acting on
@@ -45,8 +54,9 @@ The other headlines are not statable at the pins:
   whose vocabulary (corings and bialgebroids) is also absent from the pins.
 * Condition (iii) of the dimension criterion and the other statements of §4.4 need the action of
   the symmetric group on tensor powers in a symmetric monoidal category, hence `Λⁿ` and Schur
-  functors (Tau Ceti has the tensor powers `TauCeti.tensorPow`, but not this action), super modules over commutative super algebras, the Verlinde category `Ver_p` and the
-  Frobenius functor, none of which is at the pins.
+  functors (Tau Ceti has the tensor powers `TauCeti.tensorPow`, but not this action), super
+  modules over commutative super algebras, the Verlinde category `Ver_p` and the Frobenius
+  functor, none of which is at the pins.
 * The neutral reconstruction over a field with an abstract category is stated in
   MotivesAndAlgebraicCycles' `Suggested.lean` (`neutralTannakian_recognition`) and is not
   restated here.
@@ -127,9 +137,9 @@ theorem exists_faithfullyFlat_monoidalIso
     (hEnd : Function.Bijective (fun c : k => c • 𝟙 (𝟙_ C)))
     (R : Type u) [CommRing R] [Algebra k R] [Nontrivial R]
     (ω₁ ω₂ : C ⥤ ModuleCat.{u} R)
-    [ω₁.Braided] [ω₁.Additive] [ω₁.Linear k] [ω₁.Faithful]
+    [ω₁.Braided] [ω₁.Additive] [ω₁.Linear k]
     [PreservesFiniteLimits ω₁] [PreservesFiniteColimits ω₁]
-    [ω₂.Braided] [ω₂.Additive] [ω₂.Linear k] [ω₂.Faithful]
+    [ω₂.Braided] [ω₂.Additive] [ω₂.Linear k]
     [PreservesFiniteLimits ω₂] [PreservesFiniteColimits ω₂]
     (h₁ : ∀ X, Module.Finite R (ω₁.obj X) ∧ Module.Projective R (ω₁.obj X))
     (h₂ : ∀ X, Module.Finite R (ω₂.obj X) ∧ Module.Projective R (ω₂.obj X)) :
@@ -141,16 +151,17 @@ theorem exists_faithfullyFlat_monoidalIso
 
 /-- **Deligne's dimension criterion** (README §4.4, (i) ⇔ (ii)). In characteristic zero, a tensor
 category `C` over `k` is Tannakian (it has a fiber functor over some nonzero commutative
-`k`-algebra `R`: a braided, `k`-linear, exact, faithful functor to `R`-modules with finite
-projective values) exactly when the dimension `ev ∘ β ∘ coev` of every object is a natural number.
+`k`-algebra `R`: a braided, `k`-linear, exact functor to `R`-modules with finite projective
+values) exactly when the dimension `ev ∘ β ∘ coev` of every object is a natural number.
 Condition (iii) of the README (`Λⁿ X = 0` for some `n`) is not stated here: it needs the action of
 the symmetric group on tensor powers in a symmetric monoidal category and the antisymmetrizer,
-which are not at the pins (Tau Ceti has the tensor powers `TauCeti.tensorPow` only). (Deligne 1990, Théorème 7.1, p.165.) -/
+which are not at the pins (Tau Ceti has the tensor powers `TauCeti.tensorPow` only). (Deligne
+1990, Théorème 7.1, p.165.) -/
 theorem tannakian_iff_dim_nat [CharZero k]
     (hEnd : Function.Bijective (fun c : k => c • 𝟙 (𝟙_ C))) :
     (∃ (R : Type u) (_ : CommRing R) (_ : Algebra k R) (_ : Nontrivial R)
         (ω : C ⥤ ModuleCat.{u} R) (_ : ω.Braided) (_ : ω.Additive) (_ : ω.Linear k)
-        (_ : ω.Faithful) (_ : PreservesFiniteLimits ω) (_ : PreservesFiniteColimits ω),
+        (_ : PreservesFiniteLimits ω) (_ : PreservesFiniteColimits ω),
         ∀ X, Module.Finite R (ω.obj X) ∧ Module.Projective R (ω.obj X)) ↔
       ∀ X : C, ∃ n : ℕ, η_ X Xᘁ ≫ (β_ X Xᘁ).hom ≫ ε_ X Xᘁ = (n : k) • 𝟙 (𝟙_ C) :=
   sorry
