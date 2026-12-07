@@ -48,6 +48,7 @@ body:
         - AmenableTracesOnCStarAlgebras
         - AnabelianGeometryAndNonabelianChabauty
         - AnalysisOnTheSierpinskiGasket
+        - AnalyticCombinatoricsSingularityAnalysis
         - AnalyticNumberTheoryPartI
         - AnalyticNumberTheoryPartII
         - AnalyticNumberTheoryPartIII
@@ -117,6 +118,7 @@ body:
         - BordismFormalGroups
         - BorelEquivalenceRelations
         - BorelRegulators
+        - BorelSummabilityAndResurgence
         - BoundaryIntegralEquationsAndBoundaryElements
         - BoundsOnCodes
         - BranchingProcessesAndRandomGraphs
@@ -162,6 +164,7 @@ body:
         - CombinatorialHeegaardFloer
         - CombinatoricsOfWords
         - CommunicationComplexity
+        - CommutativityTheoremsForRings
         - CompactOperators
         - CompactQuantumMetricSpaces
         - ComparisonOfMarkovChains
@@ -277,6 +280,7 @@ body:
         - EquiangularLinesAndTwoGraphs
         - Equidistribution
         - Equipments
+        - EquivalenceOfGaussianMeasuresAndInfillAsymptotics
         - EquivariantIntersectionTheory
         - ErdosProgressionPowers
         - EtaleCohomologyFoundations
@@ -422,6 +426,7 @@ body:
         - HilbertModularForms
         - HilbertModularSurfaces
         - HilbertModularVarietiesAndShimuraCurves
+        - HilbertModularVarietiesAndShimuraCurvesPartII
         - HilbertModules
         - HittingAndCoverTimes
         - HochschildHomologyAndHKR
@@ -447,6 +452,7 @@ body:
         - InductionRestrictionPartII
         - InertAnticyclotomicCMMainConjecture
         - InfinitaryModelExistence
+        - InfiniteVolumeGibbsPointProcesses
         - InfinitelyDivisibleLawsAndTriangularArrays
         - InformationTheoreticCryptography
         - InstantonFloerTheory
@@ -573,6 +579,7 @@ body:
         - ModularFormsPartII
         - ModularIwasawaMainConjectures
         - ModularIwasawaMainConjecturesPartII
+        - ModularSchurWeyl
         - ModularSymbolsPadicLFunctions
         - ModularityAndLanglandsExtensions
         - ModularityAndLanglandsExtensionsPartII
@@ -672,6 +679,7 @@ body:
         - PivotalSpherical
         - Poincare3D
         - PoincareBendixson
+        - PointProcessLikelihood
         - PoissonApproximation
         - PolicyGradientMethods
         - PolylogarithmFunctions
@@ -737,6 +745,7 @@ body:
         - RandomGraphs
         - RandomMatrices
         - RandomProjectionsAndSketching
+        - RandomTessellations
         - RandomWalkFluctuationTheory
         - RandomWalksOnFiniteGroups
         - RandomizedSmoothing
@@ -799,6 +808,7 @@ body:
         - SecondOrderRandomFields
         - SeibergWittenTheory
         - SelmerIwasawaCohomology
+        - SelmerIwasawaCohomologyPartII
         - SemiRiemannianFoundations
         - SemilinearWaveEquations
         - SemiringSchemes
@@ -865,6 +875,7 @@ body:
         - SpectralSequencesAndConvergencePartII
         - SpectralSparsification
         - SpectralSteepestDescent
+        - SphericalCodesAndKissingNumbers
         - SpinGeometry
         - SplinesAndMultiresolution
         - SporadicOrders
@@ -915,6 +926,7 @@ body:
         - TopologicalKTheory
         - TopologicalMirrorSymmetryForHitchinSystems
         - TopologicalSheafCohomology
+        - ToricIdealsAndMarkovBases
         - TorsionCohomologyInfrastructure
         - TraceInequalitiesAndQuantumEntropy
         - TracesOnCStarAlgebras

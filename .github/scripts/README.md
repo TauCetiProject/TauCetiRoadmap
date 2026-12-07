@@ -89,15 +89,33 @@ library worker reads it for `tauceti work --roadmap-only NAME`. Its target list
 `umbrellas/NAME-targets.md` breaks the goal into items, each naming the items it
 needs, for the worker's `--roadmap-targets`. The worker's documentation
 (`docs/umbrellas.md`, `docs/target-lists.md`) defines both formats. With
-`--roadmap-only NAME` alone the worker draws from the members, and the root's
-area has no `sections`, so all of it is in scope; the work keeps to the items of
-the target list only with the list as well:
+`--roadmap-only NAME` alone the worker draws a member and authors in it,
+preferring the targets of its `sections`; the root's area has no `sections`, so
+all of it is in scope, and `exclude_layers` (below) keeps nothing out of it. The
+target list alone keeps new authoring to its items:
+
+    tauceti work --roadmap-targets umbrellas/NAME-targets.md
+
+A round takes an open item of the list whose needs are done, from any area of
+the list outside `--roadmap-skip` when nothing else restricts the areas (no
+`--roadmap-only`, by flag, environment or `workers.toml`), and when the list
+offers none it authors nothing. Adding the umbrella
 
     tauceti work --roadmap-only NAME --roadmap-targets umbrellas/NAME-targets.md
 
-This is the invocation that honours `exclude_layers` (below), and the generated
-umbrella file names it in its header. Both files are generated from the
-roadmaps' READMEs:
+takes the items only from the members that exist as roadmap areas, scopes the
+maintenance of open pull requests (rebase, fix-ci, fix, review) to the members,
+as `--roadmap-only` does to an area (pull requests of no roadmap area stay
+shared, as in any scope), and names the umbrella and its description in the
+agent's prompt. The generated umbrella file names both invocations in its
+header.
+
+Finishing the target list establishes the goal. It need not complete every
+roadmap of the members: a unit of a member that the goal does not need, such as
+one of a layer that `exclude_layers` sets outside the goal, is no item of the
+list.
+
+Both files are generated from the roadmaps' READMEs:
 
 - The goal is every section of the roadmaps under `TauCetiRoadmap/<root>/`,
   where `root` is set in the umbrella file, and, transitively, everything they
@@ -235,8 +253,13 @@ The check is a lint
 and not a proof. It reads English by rules of thumb and is known to err in both
 directions: some ways of writing a dependency on an excluded unit pass, and some
 statements that name no excluded unit fail. It is there to catch the ordinary
-ways such a dependency gets written. A statement it reports should be reworded,
-and a dependency that matters should be written in a plain form: a `*Needs:*`
+ways such a dependency gets written. A need it reports that is real is recorded
+by writing it in a plain form, so that the reader reads it as a need; taking a
+title out of `exclude_layers` does not record the need, and it lifts only that
+title's exclusion in the root's roadmaps: a layer of that title inside another
+layer that is still excluded stays outside the goal. A need stated in error is
+corrected instead: reword the statement so that it names no excluded unit, or
+negate the reference in the plain form. The plain form is a `*Needs:*`
 label that opens its line, each reference with its own sign and, for another
 roadmap, that roadmap's name (`§8.1`, `Layer 8`, `Name §8.1`, `Name Layer 8`),
 and a negation in lower case after the label (`no Layer 8 input`, `Layer 8 is
