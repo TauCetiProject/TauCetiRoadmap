@@ -4195,8 +4195,8 @@ subgroups and its inequality clause carries hypotheses. Statement 3 is the whole
 **The moduli field of a pair.** For an algebraic Belyi pair `(F, ℂ(t) ↪ F)` over `ℂ`, and
 `σ ∈ Aut(ℂ)`, let `(F, ℂ(t) ↪ F)^σ` be the conjugate pair — the same abstract field with
 its `ℂ`-algebra structure precomposed by `σ⁻¹` and the same distinguished `t`. That
-construction is **defined here**, for the abstract group `Aut(ℂ)`; Layer 11 restricts it to
-`Gal(ℚ̄/ℚ)`, adds nothing to it, and consumes it there. Set
+construction is **defined here**, for the abstract group `Aut(ℂ)`; 11.1 takes the same
+construction at the constant field `ℚ̄`, for `σ ∈ Gal(ℚ̄/ℚ)`. Set
 
 ```text
 U(F, t) := {σ ∈ Aut(ℂ) | (F, t)^σ ≅ (F, t) as pairs} ,
@@ -4388,7 +4388,7 @@ with composition of the underlying maps.
 fix the attached triple. That it moves them is the entire subject: Layer 13.5 proves the
 action is faithful.
 
-*Prerequisites:* Layers 9.1, 9.8; Mathlib `Field.absoluteGaloisGroup`.
+*Prerequisites:* Layers 9.1, 9.8, 10.5; Mathlib `Field.absoluteGaloisGroup`.
 
 *Tau Ceti:* `TauCeti.AlgebraicBelyiPair.conj` with `conjAlgEquiv`, `conjRefl`, `conjTrans` and
 `finrank_conj`, and on classes `TauCeti.AlgebraicBelyiPair.IsoClass.conj` with its `MulAction`
