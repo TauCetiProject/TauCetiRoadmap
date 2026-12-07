@@ -28,7 +28,7 @@ Targets carry labels such as `R27.1/good-dihedral-prime-definition`, its layer a
 
 `G_ℚ = Gal(ℚ̄/ℚ)` carries its Krull topology. As in EllipticCurveModularity, `GQ` in the representative signatures is the unfolded automorphism group `AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ`, the body of Mathlib's `Field.absoluteGaloisGroup ℚ`, so Tau Ceti's actions on algebraic integers and elliptic torsion apply directly. Fix embeddings `ℚ̄ → ℂ` and, for every prime `p, ι_p : ℚ̄ → ℚ̄_p`. A *residual representation* is a continuous homomorphism `ρ̄ : G_ℚ → GL₂(𝔽), 𝔽` a finite field of characteristic `p`, or its extension to `𝔽̄_p`. Continuity means that the kernel is open. *Odd* means `det ρ̄(c) = −1` for a complex conjugation `c`; in characteristic two it is automatic. Irreducibility over an algebraically closed field is absolute irreducibility. A residual representation is *of S-type* if it is continuous, odd and absolutely irreducible.
 
-Lemma 8.2 of Khare–Wintenberger (R27.1) is the only statement in the roadmap whose coefficients must be the prime field `𝔽_p`. Every use of it first arranges an `𝔽_p`-valued representation, by choosing the coefficient prime to split completely in the coefficient field.
+Lemma 8.2 of Khare–Wintenberger (§R27.1.3) is the only statement in the roadmap whose coefficients must be the prime field `𝔽_p`. Every use of it first arranges an `𝔽_p`-valued representation, by choosing the coefficient prime to split completely in the coefficient field.
 
 Always distinguish the inertia group `I_q`, the decomposition group `D_q` and their images in `PGL₂`. The *projective image* of `ρ̄` is the image of `G_ℚ` in `PGL₂(𝔽̄_p)`.
 
@@ -251,7 +251,7 @@ For integral matrix representations, use `Matrix.GeneralLinearGroup.map` for res
 
 - Membership extracts all these conditions, including the existence of an arithmetic Frobenius witness.
 - Conjugating `ρ` or the chosen complex conjugation preserves the set.
-- The density theorem in R27.1 proves positive density under its prime-field, image and `p ≡ 1 (mod 4)` hypotheses.
+- The density theorem in §R27.1.3 proves positive density under its prime-field, image and `p ≡ 1 (mod 4)` hypotheses.
 
 **Checks.**
 
@@ -519,6 +519,8 @@ I.2 supplies the presentation and finiteness criterion; GlobalGaloisDeformations
 
 A good-dihedral prime keeps the residual representations met along a chain of compatible systems large: non-solvable image and projective image different from `A₅`.
 
+### R27.1.1 Good-dihedral primes
+
 **Good-dihedral primes** (`R27.1/good-dihedral-prime-definition`). Let `ρ̄ : G_ℚ → GL₂(𝔽̄_p)` be continuous and write `N = N(ρ̄)`. A prime `q ≠ p` is a *good-dihedral prime* for `ρ̄` if
 
 1. `ρ̄|_{I_q} ≅ ψ ⊕ ψ^q` for a nontrivial character `ψ` of `I_q` whose order is a power of an odd prime `t` with `t | q + 1` and `t > max(Q(N/q²), 5, p)`; and
@@ -547,12 +549,16 @@ API (the predicates below are library targets; none is declared in `Suggested.le
 - one good prime makes `ρ` locally good-dihedral although `13` never is; this rejects a universal quantifier in place of the existential.
 - trivial inertia at every `q` excludes local good-dihedrality for every conductor parameter.
 
+### R27.1.2 Lemma 6.3: image and propagation
+
 **Lemma 6.3: image and propagation** (`R27.1/good-dihedral-implies-nonsolvable-image-and-is-preserved`). Let `ρ̄` be locally good-dihedral for `q`.
 (i) The image of `ρ̄` is not solvable and its projective image is not `A₅`.
 (ii) Let `(ρ_ι)` be a compatible system lifting `ρ̄` whose fixed Weil–Deligne ramification lies in the primes dividing `N(ρ̄)p` (each member may also ramify at its own coefficient prime), with `ρ_p|_{D_q}` a minimal lift of `ρ̄|_{D_q}`. Then for every prime `r ≤ max(Q(N(ρ̄)/q²), p)`, every mod-`r` representation `ρ̄_r` arising from the system is again good-dihedral for `q`, and so has non-solvable image with projective image other than `A₅`.
 Proof outline: since `t | q + 1` and `t ∤ q − 1, ρ̄|_{D_q}` is irreducible, hence so is `ρ̄; t > 5` excludes `A₅`. If the image were solvable, Dickson's classification makes the projective image dihedral (`t > 5` excludes `A₄` and `S₄`), so `ρ̄` is induced from a quadratic field `K` unramified outside the ramification of `ρ̄`. The congruences of `(2)` make `q` split or ramify in `K`: splitting contradicts irreducibility on `D_q`, ramification contradicts `t` odd. For (ii): `t` exceeds every new residual characteristic `r` in range, so reduction is bijective on the dihedral projective image `D_{2t^a}` of the decomposition group at `q`, in particular on its cyclic inertia part of order `t^a`; new prime divisors away from `q` are bounded by `max(Q(N/q²), p)` through the product and power rules for `Q`. Only Dickson's classification is used, no modularity or weight statement.
 Source: [KW-I], Lemma 6.3, p. 11, and proof of Lemma 6.3(i), p. 12.
 *Needs:* `R27.1/good-dihedral-prime-definition`; `ArithmeticGaloisRepresentations Layer 2`; `ArithmeticGaloisRepresentations Layer 3`; `ArithmeticGaloisRepresentations Layer 4`; I.3; `Nat.maxPrimeFac_mul`; `Nat.maxPrimeFac_pow`.
+
+### R27.1.3 Lemma 8.2: the Chebotarev choice of auxiliary primes
 
 **Lemma 8.2: the Chebotarev choice of auxiliary primes** (`R27.1/lemma-8-2-chebotarev-choice-of-auxiliary-primes`). Let `p ≡ 1 (mod 4)` be prime and `ρ̄ : G_ℚ → GL₂(𝔽_p)`, with coefficients in the prime field, continuous, odd, with non-solvable image (so absolutely irreducible). Let `c` be a complex conjugation. The primes `q` unramified in `ρ̄` with
 (i) `ρ̄_proj(Frob_q)` conjugate to `ρ̄_proj(c)` in the projective image,
@@ -571,6 +577,8 @@ Source: [KW-I], Lemma 8.2, the remark after it, and its proof, pp. 17–18; [DP]
 - For the trivial `𝔽₅` representation and any complex conjugation `c`, `409 ∈ auxiliaryPrimes 1 c`: inertia and both projective images are trivial, and all three congruences hold.
 - `q = 409` satisfies every congruence for `p = 5`, but an inertia element outside the kernel excludes it. Thus congruences alone do not establish membership.
 - The action `diag(1,χ_{ℚ(i)})` over `𝔽₅` is odd and unramified at `409`, with Frobenius the identity there since `409 ≡ 1 (mod 4)`. Complex conjugation is `diag(1,−1)`, which is not projectively conjugate to the identity. Consequently `409` is excluded even with all the arithmetic congruences and unramifiedness.
+
+### R27.1.4 Dickson, its dyadic refinement and the dihedral weight lemmas
 
 **Dickson, its dyadic refinement and the dihedral weight lemmas** (`R27.1/dickson-and-the-dyadic-solvable-refinement`). This target collects four statements of Khare–Wintenberger §6 in the form the classical strand applies them; each is proved by its owner.
 
@@ -595,6 +603,8 @@ For `p=5`, the numerical auxiliary candidate `q=409` has residues `1,1,4` modulo
 
 This layer holds three results: rank-two irreducibility of the Galois representations of conjugate-self-dual cuspidal forms over CM fields, the globalization of a local residual representation with the Hecke-valued Galois representation of the resulting definite unitary tower, and, for odd `p`, the vanishing of the second Galois cohomology of a number field, unramified outside a finite set of places, with divisible coefficients twisted by the square of the `p`-adic cyclotomic character, deduced from the rational vanishing of AnabelianGeometryAndNonabelianChabauty §7.0.
 
+### R33.1.1 Rank-two irreducibility for conjugate-self-dual forms
+
 **Rank-two irreducibility for conjugate-self-dual forms** (`R33.1/rank-two-unitary-irreducibility`). Let `F` be an imaginary CM field and `Π` a regular algebraic, conjugate-self-dual, cuspidal automorphic representation of `GL₂(𝔸_F)`. For every prime `ℓ` and every `ι : ℚ̄_ℓ ≅ ℂ`, the attached semisimple representation `r_{ℓ,ι}(Π)` of AutomorphicGaloisRepresentationsPartII AG2.3 is irreducible. In particular the rank-two case of the extreme-regularity irreducibility hypothesis of AutomorphicGaloisRepresentationsPartII AG2.6 holds, and the coefficient-prime comparisons of AG2.6 used in `R33.1/global-arithmetic-action` hold in rank two without it. Proof: if `r_{ℓ,ι}(Π) ≅ χ₁ ⊕ χ₂`, each `χ_i` is continuous, unramified outside a finite set and de Rham at every place above `ℓ`, by the polarized admissibility at the coefficient prime of AG2.6, which does not use the hypothesis. By AutomorphicGaloisRepresentations §3.13 each `χ_i` is the `ℓ`-adic character of an algebraic Hecke character `ψ_i`. Comparing good Frobenius polynomials in the normalization of AG2.0, `Π` and the isobaric sum of `ψ₁` and `ψ₂` with the matching norm twists have the same unramified components at almost all places. By strong multiplicity one for isobaric sums `Π` is that isobaric sum, contradicting cuspidality.
 Source: [BLGGT], §2.1, p. 32, definition of extreme regularity, and Theorem 5.5.2, p. 81, which proves irreducibility in every rank for a density-one set of `ℓ` under extreme regularity; the rank-two statement for every `ℓ` is proved here directly.
 *Needs:* AutomorphicGaloisRepresentationsPartII AG2.0, AG2.3 and AG2.6 (polarized admissibility at the coefficient prime); AutomorphicGaloisRepresentations §3.13; AutomorphicLFunctionsAndLocalFactors AL.3 (strong multiplicity one for isobaric sums); ArithmeticGaloisRepresentations Layer 5.
@@ -605,6 +615,8 @@ Source: [BLGGT], §2.1, p. 32, definition of extreme regularity, and Theorem 5.5
 - For a quadratic CM extension `L/F` and an algebraic character `θ` of `L` with `θ ≠ θ^σ`, the automorphic induction of `θ` is cuspidal and `Ind_{G_L}^{G_F} θ` is irreducible, although its restriction to `G_L` splits; the conclusion concerns `G_F` only.
 - Irreducibility of `r_{ℓ,ι}(Π)` does not give irreducibility of its reduction: a cuspidal `Π` congruent to an Eisenstein series has residually reducible `r̄`. The target asserts nothing residual.
 
+### R33.1.2 Globalization of local types and the Hecke–Galois input of the unitary tower
+
 **Globalization of local types and the Hecke–Galois input of the unitary tower** (`R33.1/global-arithmetic-action`). For each continuous local representation `r̄ : G_{ℚ_p} → GL₂(k)`, with `k` finite of characteristic `p`, construct, after finite coefficient extension, a rank-two automorphic globalization. For odd `p` use the CM globalization and definite unitary group of [TuA] §3, with `p` split, a distinguished place realizing `r̄`, fixed potentially Barsotti–Tate components at the other places above `p`, and an auxiliary place away from `p`. For `p = 2` use a totally real field of even degree, with `2` split completely, a nonsolvable global residual representation realizing `r̄` at the dyadic places, its modular seed, and an auxiliary place with two distinct residual Frobenius eigenvalues, as in [TuB] Definition 4.3.2 and Lemma 4.3.3. The globalization, its local realization and its modular seed are conclusions to prove here, by the Moret-Bailly and auxiliary-prime potential-modularity construction of I.0 with these local data; they are not assumptions that `r̄` itself is modular over ℚ. Construct the integral finite-level automorphic modules by specialization of the supplied algebraic modular-form carriers, localize them at the global residual Hecke ideal and select one eigenvalue at the auxiliary place.
 
 For odd `p` the Hecke–Galois input of the unitary tower is part of this target. At each finite level the localized Hecke algebra `𝕋_𝔪` is reduced and finite over `𝒪`. Each of its characteristic-zero points comes from an automorphic representation of the definite unitary group whose weak base change to `GL₂(𝔸_F)` (EndoscopicTransferAndUnitaryTraceComparison §§13.1 and 13.4) is regular algebraic and conjugate self-dual; it is cuspidal, since an isobaric sum of two characters would make `ρ̄` reducible. Attach its Galois representation by the conjugate-self-dual existence theorem of AutomorphicGaloisRepresentationsPartII AG2.3, with the good-place normalization of AG2.0. Glue the traces into a continuous degree-two determinant law on `G_{F,S}` with values in `𝕋_𝔪`. As `ρ̄` is absolutely irreducible, the reconstruction of AutomorphicGaloisRepresentations §6.9 gives `ρ_𝔪 : G_F → GL₂(𝕋_𝔪)` lifting `ρ̄`. Its conjugate self-duality with the fixed multiplier extends it to a `𝒢₂`-valued lift of `G_{F⁺}` of the polarized deformation problem of GlobalGaloisDeformations Layer G7, so the universal ring of that problem maps onto `𝕋_𝔪`, at every Taylor–Wiles level as well. Prove the local conditions from local–global compatibility. At the split places above `p`, the de Rham labels and the Weil–Deligne comparison at the coefficient prime of AutomorphicGaloisRepresentationsPartII AG2.6 place every characteristic-zero point of a type-`σ` localization on the framed potentially semistable quotient of the matching Hodge type and inertial type, and on the chosen potentially Barsotti–Tate component at the places other than the distinguished one. At `v₁` the selected eigenvalue matches the retained local factor. AG2.6 states its Weil–Deligne comparisons at places above the coefficient prime under its extreme-regularity irreducibility hypothesis in each rank `m`; only `m = 2` occurs here, and `R33.1/rank-two-unitary-irreducibility` proves that case.
@@ -614,6 +626,8 @@ Source: [TuA], §3, p. 9; [TuB], Definition 4.3.2 and Lemma 4.3.3, pp. 20–21.
 **Checks.**
 
 - For the definite unitary tower over a CM field `F` with `p` split, the Galois input is `ρ_𝔪 : G_F → GL₂(𝕋_𝔪)` with its polarization over `F⁺`; the quaternionic Hecke representations of the totally real field `F⁺` do not supply it. At a residually reducible (Eisenstein) maximal ideal the glued traces give only a determinant law, with no `GL₂(𝕋_𝔪)`-valued lift; the absolute irreducibility of `ρ̄` is what yields the representation.
+
+### R33.1.3 Twist-two vanishing for number fields
 
 **Twist-two vanishing for number fields** (`R33.1/twist-two-vanishing`). Let `p` be odd, let `E/ℚ_p` be finite with ring of integers `𝒪` and uniformizer `π`, let `L` be a number field and `S` a finite set of places of `L` containing the places above `p` and the infinite places. Then `H²(G_{L,S}, (E/𝒪)(2)) = 0`; in particular `H²(G_{L,S}, (E/𝒪)(2))^∨ ⊗ E = 0`, the form in which Pan's residually reducible lifting argument uses it to bound the reducible locus. Route: the rational vanishing `H²(G_{L,S}, ℚ_p(2)) = 0` is AnabelianGeometryAndNonabelianChabauty §7.0, whose higher étale Chern comparison for number fields makes the rational degree-two group vanish for the places above `p` and whose rational Tate change of ramification carries the vanishing to every finite `S`; as `E(2)` is a finite direct sum of copies of `ℚ_p(2)`, `H²(G_{L,S}, E(2)) = 0`. As `p` is odd, `cd_p G_{L,S} ≤ 2` and the groups `H²(G_{L,S}, 𝒪/π^n(2))` are finite (ArithmeticGaloisDuality §R02.4.4), so Tate's inverse-limit theorem (ArithmeticGaloisDuality §R02.1.2) gives `H³(G_{L,S}, 𝒪(2)) = 0`. The long exact sequence of `0 → 𝒪(2) → E(2) → (E/𝒪)(2) → 0` (ArithmeticGaloisDuality §R02.1.2) then makes `H²(G_{L,S}, (E/𝒪)(2))` a quotient of `H²(G_{L,S}, E(2)) = 0`.
 Source: [Pan], proof of Lemma 7.4.15, pp. 119–120, where the vanishing is used and its case of the places above `p` is quoted from Lichtenbaum's Proposition 9.6; the proof here is the route above.
@@ -655,7 +669,7 @@ Every target above uses the corrected statement.
 
 ## Suggested Lean forms
 
-[`Suggested.lean`](Suggested.lean) uses the namespace `TauCetiRoadmap.ClassicalSerreModularity`. Its theorem statements are `soluble_prescribed_completions` (I.0), the soluble extensions with prescribed completions, and `lemma_8_2` (R27.1), the positive density of auxiliary primes.
+[`Suggested.lean`](Suggested.lean) uses the namespace `TauCetiRoadmap.ClassicalSerreModularity`. Its theorem statements are `soluble_prescribed_completions` (I.0), the soluble extensions with prescribed completions, and `lemma_8_2` (§R27.1.3), the positive density of auxiliary primes.
 
 `soluble_prescribed_completions` uses Tau Ceti's places and completions of a number field and needs no definition of its own. The aliases `GQ` and `IntBar` use native Mathlib carriers. The definitions `IsFrobAt` and `IsUnramifiedAt` express arithmetic Frobenius elements and unramifiedness, and `IsProjConj`, `primesOfRat` and `auxiliaryPrimes` state the projective-image and density conditions of the auxiliary-prime theorem. The residual and newform interfaces named in words under Arithmetic interfaces are specified there, not declared.
 
