@@ -282,8 +282,9 @@ prove them equivalent** rather than committing.
   and the Tannakian transport.
 - `TauCeti.FGComoduleCat` (`TauCeti/Algebra/Coalgebra/Comodule/Finite/Basic.lean`), the category
   of finitely generated comodules, with `TauCeti.FGComoduleCat.instMonoidalCategory`
-  (`Monoidal.lean`), `TauCeti.FGComoduleCat.instSymmetricCategory` (`Symmetric.lean`) and, over a
-  field and a Hopf algebra, `TauCeti.FGComoduleCat.instRigidCategory` (`Rigid.lean`). §10A.2
+  (`Monoidal.lean`), over a commutative bialgebra `TauCeti.FGComoduleCat.instSymmetricCategory`
+  (`Symmetric.lean`) and, over a field and a commutative Hopf algebra,
+  `TauCeti.FGComoduleCat.instRigidCategory` (`Rigid.lean`). §10A.2
   consumes these as the target of the integration equivalence.
 - **Embedding theorem and faithfulness.**
   `TauCeti/Algebra/AlgebraicGroup/Representation/Embedding.lean` proves
