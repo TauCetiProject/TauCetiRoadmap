@@ -3134,9 +3134,8 @@ standard reformulations without deciding it.
   connectivity in the smooth recognition form excludes it.
 - In dimension seven the analogous definition has examples (Milnor's
   spheres, the `proof_wanted` `exists_homeomorph_isEmpty_diffeomorph_sphere_seven`
-  of Mathlib's `Wanted/Geometry/Manifold/PoincareConjecture.lean`, constructed
-  in the HomotopySpheres roadmap, §9A.4); the definition here is the dimension-four
-  instance of the same pattern.
+  of Mathlib's `Wanted/Geometry/Manifold/PoincareConjecture.lean`); the
+  definition here is the dimension-four instance of the same pattern.
 
 *Needs:* §3.10's topological Poincaré conjecture and recognition;
 AlgebraicTopology 8.7's finite CW type of compact smooth manifolds;
