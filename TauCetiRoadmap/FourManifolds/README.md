@@ -1446,7 +1446,7 @@ criterion and Layer 5's zero surgery; the pinned `TauCeti.KnotTheory.alexanderMa
 §3.5's normal-bundle theorem and dimension-four transversality;
 gap:tangent-microbundle-stable-classifier; SpinGeometry Layer 4;
 TangentialBordism B2.1–B2.4,
-B3.2(b)–(c) and B3.3 for Ω₃^Spin(S¹); the ℤ[ℤ]-homology-surgery theorem and
+§§8.1–8.2 and B3.3 for Ω₃^Spin(S¹); the ℤ[ℤ]-homology-surgery theorem and
 the TOP normal-map correspondence above; §3.5's marked contractible
 four-ball theorem; the pinned `TauCeti.FreedmanSliceTheorem` and
 `TauCeti.SmoothCircleEmbedding.HasPerfectCommutatorSubgroup`.
@@ -1770,7 +1770,7 @@ The membrane refinement and boundary invariant have the following API.
   and Arf=1; q(a)=q(b)=0 gives q(a+b)=1 and Arf=0.
 
 *Needs:* GeometricTopology §4.3.1's Arf algebra; §3.5's immersed normal charts and punctured smoothing;
-TangentialBordism B3.2–B3.3; IndexTheory I7.5; §3.6's low G/PL-to-G/TOP
+TangentialBordism §§1.1, 8.1–8.3; IndexTheory I7.5; §3.6's low G/PL-to-G/TOP
 coefficient comparison for the TOP extension.
 
 ### 4.3 Pontryagin square and bundle classification

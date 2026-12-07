@@ -2079,7 +2079,7 @@ Its API includes:
 - The Lie-spin torus has q(a)=q(b)=q(a+b)=1 and Arf 1.
 - S² has H₁=0 and Arf 0; disconnected surfaces use the orthogonal direct sum.
 
-*Needs:* B3.2(a) (GeometricTopology Layer 4.3.1); SpinGeometry G4.3–G4.4 existence and torsor of lifts on Σ, and G6 item 5 circle and torus lifts; AlgebraicTopology Layer 6 H₁ and mod2 duality. No bordism coefficient calculation is used.
+*Needs:* §1.1 (GeometricTopology Layer 4.3.1); SpinGeometry G4.3–G4.4 existence and torsor of lifts on Σ, and G6 item 5 circle and torus lifts; AlgebraicTopology Layer 6 H₁ and mod2 duality. No bordism coefficient calculation is used.
 
 ### 8.2 Spin-surface filling classification (B3.2(c))
 
@@ -2106,7 +2106,7 @@ classification alone is not cited as a proof of this filling theorem.
 - A torus refinement with q(a)=q(b)=0 has a q-zero line and the corresponding handlebody filling.
 - The product Lie-spin torus has Arf 1, so it cannot be the entire Spin boundary; two copies have Arf 0 and admit the surgery construction.
 
-*Needs:* B3.2(a) (GeometricTopology Layer 4.3.1) and B3.2(b); B1–B2; GeometricTopology Layer 1 handles; AlgebraicTopology Layer 6 relative duality.
+*Needs:* §1.1 (GeometricTopology Layer 4.3.1) and §8.1; Layers 2–3; GeometricTopology Layer 1 handles; AlgebraicTopology Layer 6 relative duality.
 
 ### 8.3 Spin three-manifolds (B3.3)
 
@@ -2253,7 +2253,7 @@ early lift criterion does not depend on this bordism application.
 - A countable disjoint union of oriented half-spaces admits the componentwise coordinate frames, each of determinant 1; compactness and connectedness are unnecessary. On the empty manifold the frame and both total-space maps are empty functions.
 - The closed half-space ℍ³ has boundary and is not compact, so it has neither a finite triangulation nor B1.5's compact relative one; the obstruction route runs on its interior ℝ²×(0,∞)≅ℝ³, whose smooth triangulation is infinite and locally finite, and the inclusion of the interior is a homotopy equivalence of contractible spaces. For the solid torus S¹×D², and for S¹×[0,1)×ℝ, the interior and the manifold are both homotopy equivalent to S¹; the closed unit ball D³ is compact, yet its interior's triangulation is infinite.
 
-*Needs:* B2.4; B3.2(c), B3.3–B3.4; B4.3–B4.6; B6.1–B6.2; B1.5–B1.6; GeometricTopology Layers 1.1 and 11.3; Tau Ceti `AbstractSimplicialComplex.realizationCWComplex` and `TauCeti.IsSmoothTriangulation`, and for the nullbordism headlines `TauCeti.boundaryChartedSpace`, `TauCeti.isManifold_boundary`, `TauCeti.boundaryOrientation` and `TauCeti.Manifold.Orientation.IsOrientationPreservingAt`; SpinGeometry Layer 4; SpinRepresentations Layer 7; AlgebraicTopology Layer 8; CharacteristicClasses C1.
+*Needs:* B2.4; §8.2, B3.3–B3.4; B4.3–B4.6; B6.1–B6.2; B1.5–B1.6; GeometricTopology Layers 1.1 and 11.3; Tau Ceti `AbstractSimplicialComplex.realizationCWComplex` and `TauCeti.IsSmoothTriangulation`, and for the nullbordism headlines `TauCeti.boundaryChartedSpace`, `TauCeti.isManifold_boundary`, `TauCeti.boundaryOrientation` and `TauCeti.Manifold.Orientation.IsOrientationPreservingAt`; SpinGeometry Layer 4; SpinRepresentations Layer 7; AlgebraicTopology Layer 8; CharacteristicClasses C1.
 
 ### 8.5 Projective boundary constructions (B3.5)
 
@@ -2759,7 +2759,7 @@ Its API includes:
 - For F=S¹ with its chosen orientation, ∂(I×S¹)=S¹−S¹; the two end coefficients are +1 and −1 and sum to 0.
 - For G trivial, base point and A empty, F=I would give a total space with two boundary points and is excluded. The square I×I has four boundary edges, whereas I×S¹ has only its two end circles; compactness alone would not justify the boundary formula.
 
-*Needs:* B1–B2 and B5.4; CharacteristicClasses C1.3–C1.4; GeneralizedCohomology Layer 5 bundle-diagram collapses and coherent comparison.
+*Needs:* Layers 2–3 and B5.4; CharacteristicClasses C1.3–C1.4; GeneralizedCohomology Layer 5 bundle-diagram collapses and coherent comparison.
 
 ### 10.3 Orientation kernels (B6.5)
 

@@ -745,7 +745,7 @@ denominators and then kill the finite-order torsion difference to obtain a close
 oriented manifold `S` (a finite disjoint union) and a continuous map `f : S → U` with
 `f_*[S] = Nα` for
 some integer `N ≥ 1` (Thom's theorem, as used in the source's proof of Theorem 5.14). *Needs:*
-GeneralizedCohomology Layer 5 and its Thom and duality comparisons, TangentialBordism B5 and B6.3,
+GeneralizedCohomology Layer 5 and its Thom and duality comparisons, TangentialBordism Layer 5 and B6.3,
 DGFloer Layer 1 items 2 and 4.
 
 **Checks.**

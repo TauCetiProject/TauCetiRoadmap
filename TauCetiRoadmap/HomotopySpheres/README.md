@@ -1518,7 +1518,7 @@ Its application API preserves:
 - One point with positive derivative framing has degree +1, whereas reversing that derivative has degree −1.
 - For the Hopf map S³→S², domain reflection changes H from +1 to −1; target reflection gives (−1)²H=+1 and is not the unstable inverse.
 
-*Needs:* TangentialBordism B5.2 and B1 relative transversality; Layer 3A's pointed sphere models;
+*Needs:* TangentialBordism B5.2 and Layer 2 relative transversality; Layer 3A's pointed sphere models;
 TangentialBordism B1.1's point sign σ for the signed count of a framed zero-cycle, and
 AlgebraicTopology Stage 4 item 4's based reference generator of H_n(Sⁿ,{p};ℤ) for the degree of a map of
 spheres. No Bott or stable-stem calculation is used.
@@ -1699,7 +1699,7 @@ The stable sphere normal frame gives TS²⊕ℝ≅ℝ³, not TS²≅ℝ².
 
 ### Dependencies
 
-*Needs:* TangentialBordism B1, B3.2 and B5.2; StringOrientation S2.2–S2.3;
+*Needs:* TangentialBordism Layer 2, §1.1, §§8.1–8.2 and §5.2; StringOrientation S2.2–S2.3;
 TopologicalKTheory T1.5a; Sections 3A and 4A, and 4C only for the J action. The finite
 and low-dimensional comparisons precede stable Bott and Layer 9's higher-stem computation.
 
@@ -2156,7 +2156,7 @@ prove functoriality under composition, boundary, and products.
 
 #### 7A.2 Surgery kernels
 
-*Needs:* 7A.1; TangentialBordism B1 transversality; AlgebraicTopology finite CW type and duality.
+*Needs:* 7A.1; TangentialBordism Layer 2 transversality; AlgebraicTopology finite CW type and duality.
 
 Decompose a normal map by transversality to cells/handles of the target.  Identify its surgery
 kernels in homotopy and homology and prove they are finitely generated with the duality pairing
