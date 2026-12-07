@@ -443,6 +443,32 @@ Kato §1.4 and the bound, 1.3.
         root = self.tree("later", {"Alpha": text})
         self.assertEqual([f.text for f in cs.findings(root, {"TauCetiRoadmap/Alpha"}, 8000)], [])
 
+    def test_order(self) -> None:
+        # `3.1 precedes 3.2` states that 3.2 comes after 3.1: 3.2 is no need of the sections the sentence is about
+        text = """# Roadmap: alpha
+
+## Layer 2: two
+
+### 2.1 Left
+
+### 2.2 Right
+
+### Dependencies
+
+3.1 precedes 3.2.
+
+## Layer 3: three
+
+### 3.1 First
+
+*Needs:* none.
+
+### 3.2 Second
+
+*Needs:* 2.1.
+"""
+        root = self.tree("order", {"Alpha": text})
+        self.assertEqual([f.text for f in cs.findings(root, {"TauCetiRoadmap/Alpha"}, 8000)], [])
 
 if __name__ == "__main__":
     unittest.main()

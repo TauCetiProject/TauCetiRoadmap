@@ -1549,7 +1549,9 @@ ASIDE_CUES = {
     # references that follows the phrase, up to a reference that opens a statement of its own
     "consumer phrase": (r"consumed\s+by", r"used\s+by", r"needed\s+by", r"required\s+by", r"imported\s+by",
                         r"cited\s+by", r"feeds(?:\s+into)?", "serves", r"consumers?\s*:", "downstream",
-                        r"(?:applied|used)\s+later\s+(?:in|by)", r"later\s+applications?\s+in"),
+                        r"(?:applied|used)\s+later\s+(?:in|by)", r"later\s+applications?\s+in",
+                        # an order (`M1.A precedes M2.B`): what follows comes later, so it is the consumer
+                        r"precedes?"),
     "opens a statement": ("consumes?", "uses?", "needs?", "requires?", "feeds", "serves", "supplies", "provides",
                           "gives", "states", "proves", "owns", "is", "are", "was", "were", "has", "have"),
 }

@@ -293,7 +293,9 @@ roadmaps' READMEs:
   those statements a reference creates no need when a negation governs it
   (`no Layer 6 input`, `Layer 0 is not needed`) or a cue names it a consumer
   (`§4.5 consumes it`, `§4.5 later uses it`, `used by §4.4`, `§4.6's form is a
-  later application`); a cue acts only on the reference it
+  later application`, and the later of two in order: `§4.7` in `§4.4 precedes
+  §4.7`, which states that §4.7 needs §4.4 and gives the section the sentence
+  is about no need of §4.7); a cue acts only on the reference it
   governs, a list (references joined by `,`, `and`, `or`) and a range
   (`no Layers 3–6 input`, `used by Name Layers A–C`) whole. The cue words are
   one closed list in the script, and `--stats` lists every reference they set
