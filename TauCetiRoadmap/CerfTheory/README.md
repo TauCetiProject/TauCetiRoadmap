@@ -504,7 +504,12 @@ Ceti `TauCeti.timeDependentFlowDiffeotopy`, complete by
 `TauCeti.isCompleteVectorField_timeDependentSuspensionField`) fixes `∂W` pointwise, no flow line
 starting off `∂W` meets it, and the flow carries W onto itself; restrict it to W. On a cornered
 triad, first glue the outer collar `∂_vW × (−1, 0]` along the vertical face (GeometricTopology
-§1.3, face gluing), which gives a manifold over the half-space model, and extend X there by the
+§1.3, face gluing). A face gluing gives in general a manifold with corners; this one has no
+corner points and carries a structure over `𝓡∂ m`, since its seam bicollar, built from c,
+identifies a neighbourhood of the seam with `∂_vW × (−1, 1)`, a manifold with boundary because
+`∂_vW ≅ ∂(∂₀W) × [0, 1]` has no corners: at a corner point the quadrant
+`[0, ∞) × [0, ∞) × ℝ^(m−2)` of W, whose second factor is the coordinate of c, becomes the
+half-space `[0, ∞) × (−1, ∞) × ℝ^(m−2)`. Extend X there by the
 same field of the face times a cutoff in the collar coordinate, `1` near `0` and `0` near `−1`.
 The extended field vanishes on the new boundary, the field of the face vanishing on the corners,
 and does not change the collar coordinate along its flow; so the first case applies, and its flow
