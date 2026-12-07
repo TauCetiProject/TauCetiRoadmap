@@ -6,7 +6,11 @@ public import Mathlib
 # Dimensional stability in 3 + 1 dimensions: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-definitions and theorems against Mathlib, with proofs left as `sorry`.
+definitions and theorems against Mathlib, with proofs left as `sorry`. The classical ODE
+Lyapunov stability statement of Layer 1.4 (`T*ℝ_(>0)`) depends on `IntegrableSystems` /
+`LyapunovStabilityOfODEs` and is not statable from Mathlib alone; Layers 1.1–1.3, 2.2, and
+3.1–3.3 are supporting lemmas, and Layer 3.4 / Layer 4 (`coulombForm_*`,
+`quantumCoulombStable_iff`) state the `H¹` quadratic-form headline targets.
 -/
 
 @[expose] public section
@@ -99,10 +103,50 @@ theorem bddBelowAllCouplings_iff {d : ℕ} (hd : 3 ≤ d) {T W : ℝ} (hT : 0 < 
     BddBelowAllCouplings d T W ↔ d = 3 := by
   sorry
 
+/-- `README.md`, Layer 3, `3.4`: in `d = 3`, the Coulomb quadratic form is bounded below by
+`-(k ^ 2) * ∫ u ^ 2` for every `k > 0`. -/
+theorem coulombForm_three_ge {k : ℝ} (hk : 0 < k) (u : EuclideanSpace ℝ (Fin 3) → ℝ)
+    (hu : ContDiff ℝ ⊤ u) (hc : HasCompactSupport u) :
+    -(k ^ 2) * ∫ x, u x ^ 2 ≤
+      (∫ x, ‖fderiv ℝ u x‖ ^ 2) - k * ∫ x, u x ^ 2 / ‖x‖ := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.4`: in `d = 4`, the inverse-square quadratic form on
+`C_c^∞(ℝ⁴ \ {0})` is nonnegative for all test functions iff `k ≤ 1`. -/
+theorem coulombForm_four_nonneg_iff {k : ℝ} (hk : 0 < k) :
+    (∀ u : EuclideanSpace ℝ (Fin 4) → ℝ,
+      ContDiff ℝ ⊤ u → HasCompactSupport u → (0 : EuclideanSpace ℝ (Fin 4)) ∉ tsupport u →
+      0 ≤ (∫ x, ‖fderiv ℝ u x‖ ^ 2) - k * ∫ x, u x ^ 2 / ‖x‖ ^ 2) ↔ k ≤ 1 := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.4`: for `d ≥ 5` and every `k > 0`, the quadratic form on
+`C_c^∞(ℝ^d \ {0})` is unbounded below relative to `∫ u ^ 2`. -/
+theorem coulombForm_unbounded_of_five_le {d : ℕ} (hd : 5 ≤ d) {k : ℝ} (hk : 0 < k)
+    (C : ℝ) :
+    ∃ u : EuclideanSpace ℝ (Fin d) → ℝ,
+      ContDiff ℝ ⊤ u ∧ HasCompactSupport u ∧ (0 : EuclideanSpace ℝ (Fin d)) ∉ tsupport u ∧
+      (∫ x, ‖fderiv ℝ u x‖ ^ 2) - k * ∫ x, u x ^ 2 / ‖x‖ ^ (d - 2) < -C * ∫ x, u x ^ 2 := by
+  sorry
+
 /-! ## Layer 4: Combined 3 + 1 dimensional lock -/
 
-/-- `README.md`, Layer 4, `4.1`: among `d ≥ 3` with `T, W > 0`, simultaneous classical
-circular-orbit stability and coupling-uniform quantum lower-boundedness hold iff `d + 1 = 4`. -/
+/-- Coupling-uniform lower-boundedness of the `d`-dimensional Schrödinger quadratic form on
+`C_c^∞(ℝ^d \ {0})`. -/
+def QuantumCoulombStable (d : ℕ) : Prop :=
+  ∀ k > 0, ∃ M : ℝ, ∀ u : EuclideanSpace ℝ (Fin d) → ℝ,
+    ContDiff ℝ ⊤ u → HasCompactSupport u → (0 : EuclideanSpace ℝ (Fin d)) ∉ tsupport u →
+    -M * ∫ x, u x ^ 2 ≤
+      (∫ x, ‖fderiv ℝ u x‖ ^ 2) - k * ∫ x, u x ^ 2 / ‖x‖ ^ (d - 2)
+
+/-- `README.md`, Layer 4, `4.1` (quantum headline): among `d ≥ 3`, coupling-uniform
+lower-boundedness of the Schrödinger quadratic form holds iff `d = 3`. -/
+theorem quantumCoulombStable_iff {d : ℕ} (hd : 3 ≤ d) :
+    QuantumCoulombStable d ↔ d = 3 := by
+  sorry
+
+/-- `README.md`, Layer 4, `4.1` (scalar counterpart): among `d ≥ 3` with `T, W > 0`,
+simultaneous classical restoring rate and coupling-uniform dilation lower-boundedness hold iff
+`d + 1 = 4`. -/
 theorem spacetime_four_of_stability {d : ℕ} (hd : 3 ≤ d) {T W : ℝ} (hT : 0 < T) (hW : 0 < W) :
     (AllCircularOrbitsStable d ∧ BddBelowAllCouplings d T W) ↔ d + 1 = 4 := by
   sorry
