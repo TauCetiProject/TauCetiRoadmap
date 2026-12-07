@@ -2335,7 +2335,7 @@ Compare the localized torsion étale realization with the rational Robba realiza
 - The functor can kill constituents factoring through determinant; exactness does not imply faithfulness. A centre identification uses determinant `δε`, not `δ`.
 - At `p=5`, `𝒪=ℤ₅`, `k=𝔽₅` and `ω=ε̄`, the generic principal series `π=I(1,ω²)` has central character `ω` and `V(π)=k`. Fix the Teichmüller lift of `ω`. The representation `Π=⨁_{n≥1}π` is locally admissible and locally finite length, but has infinite length. Each `π^⊕m` is a split subobject, so any additive extension of the functor to `Π` has output length at least `m` for every `m`. Thus locally finite length, even for inputs killed by 5, does not give finite-length Galois output.
 
-*Needs:* PadicLocalLanglandsForGL2Qp §§3.1–3.3 and 5.2 (Montréal functor, torsion étale realization and residual dictionary); [3.7.1](#371-mod-p-gl₂ℚ_p-blocks-projective-envelopes-and-centres); [0.4](#04-coefficient-robba-modules-herr-cohomology-and-period-conditions); `IntegralHeckeAndGaloisDeterminants`, IHG.0–IHG.1.
+*Needs:* PadicLocalLanglandsForGL2Qp §§3.1–3.3 and 5.2 (Montréal functor, torsion étale realization and residual dictionary); [3.7.1](#371-mod-p-gl₂ℚ_p-blocks-projective-envelopes-and-centres); [0.4](#04-coefficient-robba-modules-herr-cohomology-and-period-conditions); `IntegralHeckeAndGaloisDeterminants`, Layers 0–1.
 
 (Sources: [CDN23], §1.1.2, arXiv p. 13; §§1.3.1–1.3.4, Remarks 1.13–1.15 and Theorem 1.16, arXiv pp. 17–20, including its cited Colmez construction.)
 
