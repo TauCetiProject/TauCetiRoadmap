@@ -159,7 +159,7 @@ def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int, gone=
             out.append(Finding("NO-NEEDS", rm.rel, u.line, f"NO-NEEDS: {readme(rm)}:{u.line}: {slug[u]}",
                                frozenset({slug[u]}), frozenset({rm.rel})))
     layers = [(u, slug[u]) for u in graph.units if u.kind == "layer"]
-    layers += [(u, gu.make_slug(rm.name, "layer", ident)) for rm in active for u, ident in lettered_layers(rm)]
+    layers += [(u, gu.make_slug(graph.tree.id_of[rm], "layer", ident)) for rm in active for u, ident in lettered_layers(rm)]
     for u, name in layers:
         rm = u.roadmap
         if rm.rel not in mine or rm.contents(u):
