@@ -349,6 +349,33 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         self.assertIsNotNone(rd.find_definition("1.1.2", False))
         self.assertIn("2 editorial, 0 strengthened, 0 unclassified; 0 problems", output)
 
+    def test_lettered_alias(self) -> None:
+        aliased = ("# Roadmap: alpha\n\n## Layer 1: Bounds\n\n### (A) The bound\n\n*Needs:* none.\n\n"
+                   "Prove the bound over a field.\n")
+        self.write("Alpha", aliased)
+        self.write("Beta", "# Roadmap: beta\n\n### 1.1 Base\n\n*Needs:* Alpha §A.\n")
+        self.commit()
+        self.write("Alpha", aliased.replace("over a field", "over every commutative ring"))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        entries = {re.search(r'key = "([^"]+)"', e).group(1): e for e in self.suggested(output, "section")}
+        self.assertEqual(sorted(entries), ["Alpha.A", "Alpha.Layer1"])
+        tree = cf.gg.GoalTree(self.root)
+        path = self.root / "goals" / "Cited.toml"
+        path.write_text('description = "Cited."\nassignable = true\n\n[[root]]\nroadmap = "Beta"\n', encoding="utf-8")
+        closure = cf.gg.GoalFile(tree, path).closure
+        [u] = [u for u in closure.units if closure.slug[u] == "Alpha.A"]
+        self.assertIn(f'to_fp = "{tree.fingerprint(u)[:cf.gg.FP_SHOWN]}"', entries["Alpha.A"])
+        path.unlink()
+        self.record(self.chosen(entries["Alpha.Layer1"], "strengthened") + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:5: Alpha.A: ", output)
+        self.record("\n\n".join(self.chosen(e, "strengthened") for e in entries.values()) + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("0 editorial, 2 strengthened, 0 unclassified; 0 problems", output)
+
     def test_not_a_goal(self) -> None:
         self.record("")
         self.assertEqual(cf.gg.goal_paths(self.root), [])

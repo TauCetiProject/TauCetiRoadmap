@@ -362,6 +362,12 @@ def defined_lines(rm: Roadmap) -> dict[int, tuple]:
     parenthesis, a paragraph naming it before a colon. Every id (`gen_umbrella.is_id`) that the README
     could define is tried, a lettered one (`**A. First result.**`, which a root or `§A` names) as well as
     one with a digit, so the result does not depend on what cites it."""
+    return {line: ids[0][2] for line, ids in defining_ids(rm).items()}
+
+
+def defining_ids(rm: Roadmap) -> dict[int, list[tuple[str, bool, tuple]]]:
+    """line -> (id, whether as a layer, definition) of each id that resolves to the line (`defined_lines`),
+    in the order of the ids."""
     rd = rm.readme
     idx = rd.index()
     tries = {(c, False) for k in ("hplain", "hkey", "hparen", "bplain", "bkey", "bparen", "para", "lead")
@@ -383,34 +389,48 @@ def defined_lines(rm: Roadmap) -> dict[int, tuple]:
         for parent, rows in idx[k].items():
             for i in rows:
                 tries |= {(f"{parent}.{n}", False) for n in numbered.get(segment(rd.rows[i][0]), ())}
-    out = {}
+    out = collections.defaultdict(list)
     for ident, layer in sorted(tries):
         d = rd.find_definition(ident, layer)
         if d is not None:
-            out.setdefault(d[0], d)
-    return out
+            out[d[0]].append((ident, layer, d))
+    return dict(out)
 
 
 def assignable_titles(rm: Roadmap) -> dict[str, tuple[Unit, str]]:
     """`unit_titles`, and as well each unit that a goal can publish as an item of its own though `rm` does
     not make it structural (`defined_lines`), under the id `Roadmap.unit_name` gives it and with the span
-    that id's definition gives it (`Roadmap.unit_at`). A unit whose line names no id of its own is left out:
-    a goal names it by how it is cited."""
+    that id's definition gives it (`Roadmap.unit_at`). A unit whose line names no id of its own
+    (`### (A) The bound`: a lettered alias is not one) is listed under each id that resolves to it, any of
+    which a citation may name it by (`gen_umbrella.Goal.name_units`), with the kind `Tree.resolve` gives."""
     out = unit_titles(rm)
     structural = rm.units()
-    found = defined_lines(rm)
+    found = defining_ids(rm)
     for line in sorted(found):
         if line in structural:
             continue
         # `unit_name` reads only the line; `unit_at` would fix the unit's span before its id says which
         key, _how, _aliases = rm.unit_name(Unit(rm, line, 8, None, "section", line, False, ""))
-        if key is None:
+        if key is not None:
+            d = rm.readme.find_definition(key[1], key[0] == "layer")
+            if d is None or d[0] != line:      # an ordinal name (`GS4-2`) resolves to nothing
+                d = found[line][0][2]
+            u = rm.unit_at(line, d[3])
+            out.setdefault(gu.make_slug("X", *key)[2:], (u, " ".join(d[2].split())))
             continue
-        d = rm.readme.find_definition(key[1], key[0] == "layer")
-        if d is None or d[0] != line:      # an ordinal name (`GS4-2`) resolves to nothing
-            d = found[line]
-        u = rm.unit_at(line, d[3])
-        out.setdefault(gu.make_slug("X", *key)[2:], (u, " ".join(d[2].split())))
+        for ident, layer, d in found[line]:
+            kind = "layer" if layer else "section"
+            # a citation `Layer A` of a lettered layer names no unit (`Tree.lettered_ref`)
+            if (layer and not gu.has_digit(ident)) or not gu.valid_slug(gu.make_slug("X", kind, ident)):
+                continue
+            # `unit_at` keeps the first span it gives a line; a citation by this id gets its definition's
+            first = rm.extra.pop(line, None)
+            u = rm.unit_at(line, d[3])
+            if first is not None:
+                rm.extra[line] = first
+            if u.own == ("layer", ident):
+                kind = "layer"
+            out.setdefault(gu.make_slug("X", kind, ident)[2:], (u, " ".join(d[2].split())))
     return out
 
 
