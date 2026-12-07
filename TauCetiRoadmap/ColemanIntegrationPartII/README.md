@@ -286,7 +286,7 @@ Assume p any prime; K/ℚ_p finite; model split, regular and nodal; Finite pole 
 
 Use the formal tubes of the smooth affine component cores and their good-reduction lifts, compare their cofinal strict neighborhoods, and glue the nodal charts along annuli. Import Coleman pullback only where its same-reduction and common-Frobenius-power bounds hold. Integration and the constant kernel transfer through those comparisons; §1.3 handles coarsening.
 
-*Needs:* StableReduction Layers 0–1, 4–5, 7, 9, RigidAnalyticGeometry §§2.3, 6.2, 8.1, ColemanIntegration L1.2–L1.3, L1.17–L1.19, L1.43, §2.1a.
+*Needs:* StableReduction Layers 0–1, 4–5, 7, 9, RigidAnalyticGeometry §§2.3, 6.2, 8.1, ColemanIntegration L1.2–L1.3, L1.17–L1.19, L1.43; §2.1a.
 
 **Checks.**
 
@@ -704,7 +704,7 @@ Use the hypotheses of §3.2; f≠0 and has neither zero nor pole on a connecting
 
 The local node computation determines the order sign; factor f by its two vertical powers. The remaining unit has zero annular logarithmic residue by the no-zero/no-pole hypothesis and the annular residue theorem. Global f and log f have matching restrictions, proving zero jumps.
 
-*Needs:* §1.1, §3.2, §2.0, ColemanIntegration L0.11–L0.12, §4.0c.
+*Needs:* §1.1, §3.2, §2.0, ColemanIntegration L0.11–L0.12; §4.0c.
 
 **Checks.**
 
