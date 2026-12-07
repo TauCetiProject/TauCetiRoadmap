@@ -1142,6 +1142,29 @@ end Demo
         code, output = run()
         self.assertIn("goals/Work.toml: `assignable` must be `true` or `false`", output)
 
+    def test_assignable_unwritable(self) -> None:
+        # an archived root moved to a directory whose name the `archived:` clause cannot hold: the list cannot be
+        # written, validation says so, and the old list loses its marker
+        root = self.tree("unwritable", {"Work": "# Roadmap: work\n\n### 1.1 One\n"},
+                         {"Alpha": "# Roadmap: alpha\n\n### 1.1 Done\n"},
+                         {"W": goal(("Work", None), ("Alpha", None), assignable=True)},
+                         {"Completed/Alpha": 'topic = "math.NT"\nid = "Alpha"\n'})
+        run = self.command(root)
+        items_path = root / "goals" / "W-items.md"
+        self.assertEqual(run("--fix")[0], 0)
+        self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1], [])
+        (root / "Completed" / "Alpha").rename(root / "Completed" / "Alpha (old)")
+        refusal = ("goals/W.toml: `assignable = true` is refused while its items file cannot be written; "
+                   "goals/W-items.md loses its target-list marker")
+        code, output = run("--validate")
+        self.assertEqual(code, 1, output)
+        self.assertIn("holds a parenthesis or `;`", output)
+        self.assertIn(refusal, output)
+        code, output = run("--fix")
+        self.assertEqual(code, 1, output)
+        self.assertIn(refusal, output)
+        self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1][:1], ["no target-list marker"])
+
     def test_assignable_keys(self) -> None:
         # `Fam.A1` names two sections across the lists: the assignable goal is refused, the other is not
         root = self.tree("keys-work", {"Fam": "# Roadmap: clash\n\n### A1 First\n### Aα1 Second\n"}, goals={

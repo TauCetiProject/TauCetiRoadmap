@@ -38,7 +38,8 @@ work list: the file then carries the `<!-- tauceti-targets:v1 -->` marker, and `
 NAME` takes items from it. The check refuses that, and writes the file without the marker, while the
 goal has a cycle nothing sets aside, an edge of `cycle-exceptions.toml` it does not state, a worker
 key that names two sections across the lists or a section the lists key differently, conflicting
-recorded state, or an exclusion the reader does not read; a goal that no longer resolves loses the marker its items file had. An item's mark
+recorded state, or an exclusion the reader does not read; a goal that no longer resolves, or whose items
+file cannot be written (an item whose clauses would not read back), loses the marker its items file had. An item's mark
 and the clauses the generator does not write are kept by slug when the file is regenerated, as for
 an umbrella's target list.
 
@@ -812,12 +813,25 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]], concerns: dict[str, l
     return problems
 
 
+def withdraw_marker(path: pathlib.Path, why: str, problems: list[str],
+                    withdrawn: list[tuple[pathlib.Path, str]]) -> None:
+    """The items file of the goal file `path`, if it carries the target-list marker, less the marker, in
+    `withdrawn`, and the refusal, `why` the goal is refused, in `problems`."""
+    items = path.with_name(path.stem + ITEMS_SUFFIX)
+    old = items.read_text(encoding="utf-8") if items.is_file() else ""
+    if gu.MARKER in old.splitlines():
+        problems.append(f"{GOAL_DIR}/{path.name}: `assignable = true` is refused while {why}; "
+                        f"{GOAL_DIR}/{items.name} loses its target-list marker")
+        withdrawn.append((items, "".join(line for line in old.splitlines(keepends=True)
+                                         if line.rstrip("\n") != gu.MARKER)))
+
+
 def assess(root: pathlib.Path, tree: GoalTree, exceptions: frozenset, extra: pathlib.Path | None = None):
     """The goals of the checkout at `root` (and the goal file `extra`, kept anywhere), read and checked
     against each other and the umbrellas, as (goals, problems, withdrawn, own_targets): the goals that
-    resolve, what the check reports besides a stale generated file, the items files of goals that no longer
-    resolve less their target-list marker, and each umbrella with its target list as its own generator
-    writes it."""
+    resolve and whose items file can be written, what the check reports besides a stale generated file, the
+    items files of the other goals less their target-list marker, and each umbrella with its target list as
+    its own generator writes it."""
     problems: list[str] = []
     goals: list[GoalFile] = []
     withdrawn: list[tuple[pathlib.Path, str]] = []
@@ -827,13 +841,7 @@ def assess(root: pathlib.Path, tree: GoalTree, exceptions: frozenset, extra: pat
             goals.append(GoalFile(tree, path, exceptions))
         except GoalError as e:
             problems.append(str(e))
-            items = path.with_name(path.stem + ITEMS_SUFFIX)
-            old = items.read_text(encoding="utf-8") if items.is_file() else ""
-            if gu.MARKER in old.splitlines():
-                problems.append(f"{GOAL_DIR}/{path.name}: `assignable = true` is refused while the goal does not "
-                                f"resolve; {GOAL_DIR}/{items.name} loses its target-list marker")
-                withdrawn.append((items, "".join(line for line in old.splitlines(keepends=True)
-                                                 if line.rstrip("\n") != gu.MARKER)))
+            withdraw_marker(path, "the goal does not resolve", problems, withdrawn)
     for g in goals:
         problems += g.closure.unread
         problems += [f"{GOAL_DIR}/{g.path.name}: a cycle among its items that {GOAL_DIR}/{EXCEPTIONS} does not "
@@ -866,6 +874,13 @@ def assess(root: pathlib.Path, tree: GoalTree, exceptions: frozenset, extra: pat
         if g.config.get("assignable") and g.refused:
             problems.append(f"{GOAL_DIR}/{g.path.name}: `assignable = true` is refused while the goal has "
                             + ", ".join(g.refused) + "; its items file carries no target-list marker until then")
+    for g in list(goals):
+        try:
+            g.text()
+        except GoalError as e:
+            problems.append(f"{GOAL_DIR}/{g.path.name}: {e}")
+            withdraw_marker(g.path, "its items file cannot be written", problems, withdrawn)
+            goals.remove(g)
     return goals, problems, withdrawn, own_targets
 
 
