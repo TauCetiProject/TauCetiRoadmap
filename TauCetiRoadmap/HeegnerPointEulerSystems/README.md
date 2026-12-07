@@ -972,7 +972,7 @@ In the integral RM context above, for each coefficient prime 𝔭 of O_L, T=T_�
 
 ([nekovar](#references), §§6.1–6.2, pp.35–37, Propositions6.1.2,6.2.1–6.2.2; locators use the 53-page author preprint, not published pagination.)
 
-*Needs:* FaltingsFinitenessAndIsogenyTheorems R28.4.5–R28.4.6 and R28.6.7; gap:abelian-scalar-image; ArithmeticGaloisRepresentations §§6.2, 6.4–6.4a Weil pairing, determinant and images; ComplexMultiplicationAndExplicitReciprocity CM.4; ArithmeticGaloisDuality R02.2; [Parametrization choice, degree and torsion](#16-parametrization-choice-degree-and-torsion).
+*Needs:* FaltingsFinitenessAndIsogenyTheorems R28.4.5–R28.4.6 and R28.6.7; gap:abelian-scalar-image; ArithmeticGaloisRepresentations §§6.2, 6.4–6.4a Weil pairing, determinant and images; ComplexMultiplicationAndExplicitReciprocity Layer 4; ArithmeticGaloisDuality R02.2; [Parametrization choice, degree and torsion](#16-parametrization-choice-degree-and-torsion).
 
 **Checks.**
 
@@ -1036,7 +1036,7 @@ Let E/Q have CM by an imaginary quadratic field M, conductor N, and let K be a c
 
 ([nekovar](#references), §3.2 pp.18–19; Proposition6.2.1 pp.35–36 (CM/self-twist/irreducibility dictionary); locators use the 53-page author preprint, not published pagination.)
 
-*Needs:* ComplexMultiplicationAndExplicitReciprocity CM.4; ArithmeticGaloisRepresentations §3.5 Induction and the conductor–discriminant formula; §6.1 The Tate module; [Integral Tate image errors](#73-integral-tate-image-errors).
+*Needs:* ComplexMultiplicationAndExplicitReciprocity Layer 4; ArithmeticGaloisRepresentations §3.5 Induction and the conductor–discriminant formula; §6.1 The Tate module; [Integral Tate image errors](#73-integral-tate-image-errors).
 
 ### 7.9 CM character descent and error bounds
 
@@ -1044,7 +1044,7 @@ For a classical CM E/Q, K as in the CM/Heegner-field theorem, and non-torsion bo
 
 ([nekovar](#references), Theorem3.2 pp.18–19; §§6.1–6.2 pp.35–37; Theorem7.3 and §7.5 pp.45–47; locators use the 53-page author preprint, not published pagination.)
 
-*Needs:* [CM and Heegner fields](#78-cm-and-heegner-fields); [Integral Tate image errors](#73-integral-tate-image-errors); [Arithmetic derivative denominators at exceptional primes](#75-arithmetic-derivative-denominators-at-exceptional-primes); [Dyadic integral conjugation descent](#76-dyadic-integral-conjugation-descent); ComplexMultiplicationAndExplicitReciprocity CM.4; EulerSystemsAndKolyvaginSystems §§4.13, 4.18–4.19 All-prime descent and uniform errors.
+*Needs:* [CM and Heegner fields](#78-cm-and-heegner-fields); [Integral Tate image errors](#73-integral-tate-image-errors); [Arithmetic derivative denominators at exceptional primes](#75-arithmetic-derivative-denominators-at-exceptional-primes); [Dyadic integral conjugation descent](#76-dyadic-integral-conjugation-descent); ComplexMultiplicationAndExplicitReciprocity Layer 4; EulerSystemsAndKolyvaginSystems §§4.13, 4.18–4.19 All-prime descent and uniform errors.
 
 ### 7.10 Almost-all primary Sha vanishing
 

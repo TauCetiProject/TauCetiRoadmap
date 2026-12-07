@@ -321,7 +321,7 @@ Sources: [Streng](#streng), Theorem 2.5, pp.7–8; [Tsimerman](#tsimerman), §5 
 
 **Forgetting the specified CM action**. For the same polarized CM triple `x` over `ℚ̄`, let `G_rel` be its marked stabilizer in `G_{E*}`, and `G_abs` the stabilizer in `G_Q` of its underlying polarized abelian variety. Forgetting the action gives `G_rel⊂G_abs`. Thus its absolute unmarked field of moduli `M_abs=ℚ̄^{G_abs}` is contained in the relative marked field `M_rel=ℚ̄^{G_rel}`, and `E*M_abs⊂M_rel`. Equality `E*M_abs=M_rel` holds exactly when `G_abs∩G_{E*}=G_rel`. This compares the fixed fields of the actual stabilizers; it does not assert descent to either field of moduli. The generic fixed-field correspondence is imported, while the comparison identifies the stabilizers of these CM objects.
 
-Source: the marked stabilizer of [Streng](#streng), Theorem 2.5 pp.7–8; the stated inclusion and equality criterion follow by forgetting the action and applying the fixed-field correspondence. *Needs:* relative polarized geometric moduli orbit; the polarized-object isomorphisms from A5/A6; [ClassFieldTheory Layer 12][classfieldtheory-12].
+Source: the marked stabilizer of [Streng](#streng), Theorem 2.5 pp.7–8; the stated inclusion and equality criterion follow by forgetting the action and applying the fixed-field correspondence. *Needs:* relative polarized geometric moduli orbit; the polarized-object isomorphisms from AbelianSchemesAndArithmeticModuli Layers A5–A6; [ClassFieldTheory Layer 12][classfieldtheory-12].
 
 **Basic API.**
 
