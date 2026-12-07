@@ -139,7 +139,7 @@ A proof route uses the following steps. Apply classification and H⁰/H¹ of slo
 - For the same M and L=t⁻¹B_dR⁺e the degree is 1−1=0, the pair is weakly admissible and L′=L. For the trivial M (φ(e)=e) with r=1 and L=t⁻¹B_dR⁺e the bundle is O(1), and L′=B_dR⁺e is the admissible choice inside the bounds.
 - When L=M⊗B_dR⁺, untwisting by exp(uN) identifies E(M,L) with the bundle of the underlying isocrystal, whose slopes are the negatives of the Newton slopes. Such a pair is acyclic exactly when every Newton slope is ≤0; under the slope bound [0,r] of the bounded refinement this forces every Newton slope to be 0, and then L′=L. Negative control outside that bound: M=Fⁿʳe with φ(e)=p⁻¹e, N=0 and L=B_dR⁺e has Newton slope −1 and bundle O(1), which is acyclic since H¹(O(1))=0; with φ(e)=pe the bundle is O(−1) and the pair is not acyclic.
 
-*Needs:* §0.3; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VB2 classification, Geometric classification of vector bundles and Hom and extension calculus for geometric bundles; the bounded-arithmetic-subfiltration contract, for the arithmetic counterpart.
+*Needs:* §0.3; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystals Layer 4 classification, Geometric classification of vector bundles and Hom and extension calculus for geometric bundles; the bounded-arithmetic-subfiltration contract, for the arithmetic counterpart.
 
 ### 0.5 bounded eigenspaces and period kernels
 
