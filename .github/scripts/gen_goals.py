@@ -881,24 +881,29 @@ def unresolved_holds(goals: list[GoalFile]) -> set[tuple[str, str, str, str]]:
             for r in rs if r.startswith(UNRESOLVED)}
 
 
-def unresolved_in(tree: GoalTree, rel: str) -> set[str]:
-    """The references of the README at `rel` that resolve to nothing, as a `held:` clause names them."""
+def unresolved_holds_in(tree: GoalTree, rel: str) -> dict[str, set[str]]:
+    """Item slug -> the reasons a reference resolving to nothing holds it, for each unit of the README at
+    `rel`, read as a goal of the whole roadmap reads it."""
     rm = tree.by_rel.get(rel)
     if rm is None or rm.completed:
-        return set()
-    return {gu.held_reason(r.what.replace(" (*Needs:*)", "").replace(" (Dependencies)", ""))
-            for r in tree.refs(rm) if r.target is None and isinstance(r.why, tuple)}
+        return {}
+    try:
+        c = Closure(tree, [(rm, None)])
+    except GoalError:
+        return {}
+    return {c.slug[u]: {r for r in rs if r.startswith(UNRESOLVED)} for u, rs in c.holds.items() if u.roadmap is rm}
 
 
 def validate(base: str | None) -> int:
     """`--validate [BASE]`: whether the goals are valid at this checkout, whatever the generated files say.
     Every problem the check reports, a stale generated file aside, is listed; with BASE, a commit of the
     local repository, only a problem the goals do not have at BASE, or an item that a reference resolving to
-    nothing holds, where that README at BASE has the same reference resolving to something or not at all,
-    fails it. A citation of a roadmap BASE has and this checkout does not is read, and resolves to nothing.
+    nothing holds, where that section at BASE is not held for the same reference (`unresolved_holds_in`),
+    fails it: the reference written elsewhere in its README at BASE, in prose or for another section, does
+    not count. A citation of a roadmap BASE has and this checkout does not is read, and resolves to nothing.
     A place's line number is not compared, so an edit that moves a problem down its README does
-    not make it new; an item a new goal brings in, held for a reference BASE already could not resolve, is
-    not newly held."""
+    not make it new; an item a new goal brings in, held for a reference its section at BASE already could
+    not resolve, is not newly held."""
     def assessment(root: pathlib.Path, strict: bool, gone=()) -> tuple[list[str], set, GoalTree | None]:
         try:
             tree = GoalTree(root, strict, gone)
@@ -917,12 +922,12 @@ def validate(base: str | None) -> int:
                 was, _held, old = assessment(pathlib.Path(tmp), False)
                 # a roadmap BASE has and this checkout lacks is still read where it is cited, unresolved
                 problems, held, _tree = assessment(ROOT, True, old.names if old else ())
-                known = {rel: unresolved_in(old, rel) if old else set() for rel in {h[3] for h in held}}
+                known = {rel: unresolved_holds_in(old, rel) if old else {} for rel in {h[3] for h in held}}
         except GoalError as e:
             print(f"error: {e}", file=sys.stderr)
             return 1
         before = {LINE_NO.sub(r"\1", p) for p in was}
-        newly_held = sorted(h[:3] for h in held if h[2][len(UNRESOLVED):] not in known[h[3]])
+        newly_held = sorted(h[:3] for h in held if h[2] not in known[h[3]].get(h[1], ()))
     new = [p for p in problems if LINE_NO.sub(r"\1", p) not in before]
     against = f" (new: not so at {base})" if base is not None else ""
     if problems:

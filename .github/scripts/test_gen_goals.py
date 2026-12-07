@@ -1031,6 +1031,32 @@ end Demo
             self.assertEqual(code, 1, output)
             self.assertIn(f"  - G: `Alpha.1.1`: unresolved reference {name} §{ident}\n", output)
 
+    def test_validate_compares_the_section(self) -> None:
+        # a reference BASE could not resolve exempts a hold only where that section was held for it at BASE
+        alpha = "# Roadmap: alpha\n\nFor background, see Beta §9.9.\n\n### 1.1 First\n\n### 1.2 Second\n\n" \
+                "*Needs:* Beta §7.7.\n"
+        root = self.tree("validate-section", {"Alpha": alpha, "Beta": "# Roadmap: beta\n\n### 1.1 Base\n"},
+                         goals={"G": goal(("Alpha", ["1.1"]))})
+        run = self.command(root)
+        self.assertEqual(run("--fix")[0], 0)
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        readme = root / "TauCetiRoadmap" / "Alpha" / "README.md"
+        # cited in prose, needed by another section, mentioned nowhere: each is newly held in §1.1
+        for ident in ("9.9", "7.7", "8.8"):
+            readme.write_text(alpha.replace("### 1.1 First\n", f"### 1.1 First\n\n*Needs:* Beta §{ident}.\n"),
+                              encoding="utf-8")
+            code, output = run("--validate", "HEAD")
+            self.assertEqual(code, 1, output)
+            self.assertIn(f"  - G: `Alpha.1.1`: unresolved reference Beta §{ident}\n", output)
+        readme.write_text(alpha, encoding="utf-8")
+        # a new goal that brings in §1.2, held at BASE for its own need, is not newly held
+        (root / "goals" / "H.toml").write_text(goal(("Alpha", ["1.2"])), encoding="utf-8")
+        self.assertEqual(run("--validate", "HEAD"), (0, "The goals are valid, and no item is newly held against "
+                                                         "HEAD.\n"))
+
     def test_assignable(self) -> None:
         # an assignable goal with a held route choice, a cycle set aside, an archived root and a recorded clause
         route = "# Roadmap: route\n\n### 1.1 A\n\n*Needs:* 1.2 or 1.3; Alpha §1.2.\n\n### 1.2 B\n\n" \
