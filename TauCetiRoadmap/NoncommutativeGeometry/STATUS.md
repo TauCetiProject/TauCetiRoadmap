@@ -1,54 +1,51 @@
-<!--tauceti-status:v1 {"roadmap":"NoncommutativeGeometry","to_sha":"7ca783d4c8d324c9c74efaacd641c8a40f69f284","ts":"2026-11-09T03:33:42Z"}-->
+<!--tauceti-status:v1 {"roadmap":"NoncommutativeGeometry","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4","ts":"2026-12-06T04:36:03Z"}-->
 # Status: NoncommutativeGeometry
 
-This file documents the status of the NoncommutativeGeometry roadmap up until `7ca783d` (2026-11-09T03:33:42Z). There may have been subsequent updates.
+This file documents the status of the NoncommutativeGeometry roadmap up until `c84fe6f` (2026-12-06T04:36:03Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The algebraic cyclic theory of N1 is largely done, and N2's pairings now descend to algebraic K₀ and K₁. N4's Dixmier traces are in place apart from the Tauberian bridge. N3, N5 and N6 have begun with foundations only, and N7 has not begun.
+**At a glance.** N1's algebraic cyclic theory is largely done, now including Morita invariance. N4's Dixmier traces are complete apart from the weak-Schatten comparisons. N2, N3, N5 and N6 are partial: the pairings, index pairings, spectral triples and torus calculus exist, but no character, index theorem or torus computation does. N7 has not begun.
 
 ### Named results
 
-- **The SBI exact sequence** — for a unital algebra, the sequence HH → H(Tot) → H(Tot) → HH of the total cyclic bicomplex is exact at every term. The three statements are [exactness at S](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/ExactSequence.html#TauCeti.exact_cyclicTotalHomologyConnesB_cyclicTotalHomologyPeriodicity), [exactness at B](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/ExactSequence.html#TauCeti.exact_homologyMap_cyclicTotalComplexToHochschild_cyclicTotalHomologyConnesB) and [exactness at I](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/Periodicity.html#TauCeti.exact_cyclicTotalHomologyPeriodicity_homologyMap_cyclicTotalComplexToHochschild). Over a ring containing ℚ, the total complex computes cyclic cohomology ([`quasiIso_cyclicCochainComplexToTotal`](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/Bicomplex.html#TauCeti.quasiIso_cyclicCochainComplexToTotal)).
-- **Cyclic cocycles are characters of cycles** — the universal forms over A⁺ are a differential graded algebra, and every cyclic cocycle φ is the character of the universal-form cycle with trace ∫_φ ([`cycleCocycle_trace`](https://taucetiproject.org/docs/TauCeti/NoncommutativeGeometry/UniversalDifferential/Cycle.html#TauCeti.UniversalForms.cycleCocycle_trace)). With the earlier converse, this matches cycles and cocycles.
-- **Connes' pairings on algebraic K-theory** — the odd pairing factors through K₁ = GL∞/E∞ ([`AlgebraicK1.oddPairing`](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/OddPairing/AlgebraicK1.html#TauCeti.AlgebraicK1.oddPairing)) and through relative K₁ for nonunital algebras. The even pairing factors through K₀ of finitely generated projective modules ([`evenPairingK0`](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/EvenPairing/AlgebraicK0.html#TauCeti.cyclicCohomology.evenPairingK0)).
-- **The Dixmier trace is a trace** — for a dilation-invariant generalized limit ω, Tr_ω is additive on positive operators of L^(1,∞) and extends to a [continuous linear functional](https://taucetiproject.org/docs/TauCeti/Analysis/OperatorIdeal/Family/DixmierTrace/Linear.html#TauCeti.linearDixmierTrace) with Tr_ω(AT) = Tr_ω(TA) for bounded A ([`complexDixmierTrace_comp_comm`](https://taucetiproject.org/docs/TauCeti/Analysis/OperatorIdeal/Family/DixmierTrace/Linear.html#TauCeti.complexDixmierTrace_comp_comm)). It vanishes on the trace class, and an explicit operator has [traces that depend on ω](https://taucetiproject.org/docs/TauCeti/Analysis/OperatorIdeal/Family/DixmierTrace/Measurable.html#TauCeti.exists_isPositive_mem_logarithmic_not_isDixmierMeasurable).
-- **Eigenbasis for compact resolvent** — a self-adjoint operator with compact resolvent has an orthonormal eigenbasis inside its domain ([`exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/LinearPMap/Eigenbasis.html#IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent)).
+- **Matrix Morita invariance** — extending cochains by the matrix trace is a bijection on cyclic cohomology over a ℚ-algebra ([`cyclicCohomology.bijective_matrixExtension`](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/Morita.html#TauCeti.cyclicCohomology.bijective_matrixExtension)). It is also a bijection on periodic cyclic cohomology over any commutative ring ([`periodicCyclicCohomology.bijective_matrixExtension`](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/Morita.html#TauCeti.periodicCyclicCohomology.bijective_matrixExtension)).
+- **The SBI exact sequence** — for a unital algebra, HH → H(Tot) → H(Tot) → HH is exact at every term, at [S](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/ExactSequence.html#TauCeti.exact_cyclicTotalHomologyConnesB_cyclicTotalHomologyPeriodicity), [B](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/ExactSequence.html#TauCeti.exact_homologyMap_cyclicTotalComplexToHochschild_cyclicTotalHomologyConnesB) and [I](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/Periodicity.html#TauCeti.exact_cyclicTotalHomologyPeriodicity_homologyMap_cyclicTotalComplexToHochschild). Over ℚ the total complex computes cyclic cohomology.
+- **Connes' pairings on algebraic K-theory** — the odd pairing factors through [K₁ = GL∞/E∞](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/OddPairing/AlgebraicK1.html#TauCeti.AlgebraicK1.oddPairing) and through relative K₁. The even pairing factors through [K₀ of finitely generated projective modules](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/EvenPairing/AlgebraicK0.html#TauCeti.cyclicCohomology.evenPairingK0).
+- **Dixmier traces as zeta residues** — if T ∈ L^(1,∞) and (s−1)Σaⱼ(T)ˢ → L as s ↓ 1, then Tr_ω(T) = L for every generalized limit ω ([`dixmierTrace_eq_of_tendsto_sub_one_mul_tsum_rpow`](https://taucetiproject.org/docs/TauCeti/Analysis/OperatorIdeal/Family/DixmierTrace/Basic.html#TauCeti.dixmierTrace_eq_of_tendsto_sub_one_mul_tsum_rpow)). This rests on the [logarithmic Tauberian theorem](https://taucetiproject.org/docs/TauCeti/Analysis/SpecificLimits/LogarithmicTauberian.html#TauCeti.tendsto_sub_one_mul_tsum_rpow_iff_tendsto_sum_div_log).
+- **The Baaj–Julg theorem** — for a spectral triple, the bounded transform F_D = D(1+D²)^(−1/2) has compact commutators [F_D, π(a)] ([`isCompactOperator_commutator_boundedTransform`](https://taucetiproject.org/docs/TauCeti/NoncommutativeGeometry/SpectralTriple/BoundedTransform.html#TauCeti.SpectralTriple.isCompactOperator_commutator_boundedTransform)). So every spectral triple [yields a Fredholm module](https://taucetiproject.org/docs/TauCeti/NoncommutativeGeometry/SpectralTriple/BoundedTransform.html#TauCeti.SpectralTriple.toFredholmModule).
 
 ### Notable definitions and infrastructure
 
-- [Periodic cyclic cohomology](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/PeriodicCohomology.html#TauCeti.periodicCyclicCohomology) is the direct limit of the bicomplex cohomology under S. It is [2-periodic](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/PeriodicCohomology.html#TauCeti.periodicCyclicCohomology.shiftIso) and [stabilizes](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/PeriodicCohomology.html#TauCeti.periodicCyclicCohomology.isIso_ι_of_isZero_hochschildCohomology) when Hochschild cohomology vanishes in high degree.
-- [Continuous cyclic cohomology](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/Continuous/Cohomology.html#TauCeti.continuousCyclicCohomology) is defined as the README asks: actual coboundaries rather than their closure, and the quotient topology. A [relative version](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/Continuous/Relative.html#TauCeti.continuousRelativeCyclicCohomology) handles nonunital algebras.
-- The [smooth noncommutative torus](https://taucetiproject.org/docs/TauCeti/NoncommutativeGeometry/SmoothTorus/Basic.html#TauCeti.SmoothNoncommutativeTorus) is the algebra of rapidly decreasing Fourier series with U₂U₁ = e^(2πiθ)U₁U₂ and a faithful trace. The source also gives it its Fréchet seminorm topology, its gauge derivations δ₁, δ₂ and continuous versions of the torus cocycles.
+- **Index pairings of Fredholm modules.** The [even](https://taucetiproject.org/docs/TauCeti/NoncommutativeGeometry/FredholmModule/IndexPairing.html#TauCeti.EvenFredholmModule.indexPairing) and [odd](https://taucetiproject.org/docs/TauCeti/NoncommutativeGeometry/FredholmModule/IndexPairing.html#TauCeti.FredholmModule.oddIndexPairing) pairings are Fredholm indices of compressions. They are invariant under unitary equivalence and compact perturbation, and additive on direct sums. With the [normalization](https://taucetiproject.org/docs/TauCeti/NoncommutativeGeometry/FredholmModule/Normalization.html#TauCeti.FredholmModule.normalize) to F² = 1 and the [conditional trace](https://taucetiproject.org/docs/TauCeti/Analysis/OperatorIdeal/Family/TraceClass/ConditionalTrace.html#ContinuousLinearMap.conditionalTrace), these are the index side of N3's character index theorem.
+- **Two descriptions of periodic cyclic cohomology.** [HP](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/PeriodicCohomology.html#TauCeti.periodicCyclicCohomology) is the direct limit under S, with [rescaled stage maps](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/PeriodicCohomology.html#TauCeti.periodicCyclicCohomology.fromCyclicCohomology) from HC that carry the README's constants. Separately, [(b, B) periodic cohomology](https://taucetiproject.org/docs/TauCeti/RingTheory/CyclicCohomology/Normalized/Periodic.html#TauCeti.normalizedPeriodicCohomology) is defined. What remains is to compare them.
+- **The rotation algebra and the smooth torus.** The [rotation C*-algebra](https://taucetiproject.org/docs/TauCeti/NoncommutativeGeometry/RotationAlgebra/Basic.html#TauCeti.RotationAlgebra) is [universal](https://taucetiproject.org/docs/TauCeti/NoncommutativeGeometry/RotationAlgebra/Basic.html#TauCeti.RotationAlgebra.lift) for unitary pairs with UV = e^(2πiθ)VU. The [smooth torus](https://taucetiproject.org/docs/TauCeti/NoncommutativeGeometry/SmoothTorus/Basic.html#TauCeti.SmoothNoncommutativeTorus) has its Fréchet topology, its derivations and gauge action, and the [curvature-trace formula](https://taucetiproject.org/docs/TauCeti/NoncommutativeGeometry/SmoothTorus/Connection.html#TauCeti.SmoothNoncommutativeTorus.matrixCochainExtension_fundamentalCocycle_eq_rangeEndTrace) (φ#Tr)(e,e,e) = (2πi)⁻¹τ(Tr[∇₁,∇₂]).
 
 ### Roadmap coverage
 
-**N1 is partial.** Done:
-- the algebraic theory for unital and relative cochains: the bicomplex comparison, SBI exactness and periodic cohomology;
-- universal forms as a differential graded algebra, with cycles and cocycles matched in both directions, and exterior products of cocycles;
-- normalized cochains and chains;
-- continuous cyclic cohomology.
+- **N1 is partial.** Done:
+  - the bicomplex comparison, SBI exactness and periodic cohomology;
+  - Morita invariance;
+  - S normalized as (n+3)⁻¹NS₀ and as the exterior product with σ₁;
+  - universal forms and cycles;
+  - normalized cochains and the (b, B) complex;
+  - continuous cyclic cohomology.
 
-Missing:
-- S as the product with σ₁, the comparison with the (b, B) totalization and its constants;
-- homotopy and Morita invariance on cohomology, and the shuffle comparison;
-- completed bar resolutions and the smooth-circle tensor identity.
-
-**N2 is partial.** The pairings descend to algebraic K-theory, and the Chern chains satisfy (b + B)ch = 0. Missing are the relative K₀ pairing, topological homotopy, the Fréchet/C* transport and every calibration (circle, Bott and odd product).
-
-**N4 is partial and nearly done.** The logarithmic ideal, generalized limits, the linear Dixmier trace, measurability and the pathological examples are proved. The Tauberian bridge with its residue formula is missing, and so are the weak-Schatten comparisons.
-
-**N3, N5 and N6 have foundations only.** For N3, the source defines even and odd Fredholm modules with compact perturbation and unitary transport, but has no characters, normalization or index theorem. N5 has compact resolvent and the eigenbasis, but no spectral triples. N6 has the smooth torus and its derivations, but no C*-comparison, connections or cohomology computation.
-
-**N7 is untouched.**
+  Missing: the HP comparison with the (b, B) totalization, homotopy invariance, the shuffle comparison, completed bar resolutions and the smooth-circle tensor identity.
+- **N2 is partial.** It is unchanged: the relative K₀ pairing, topological homotopy, the Fréchet/C* transport and the calibrations are missing.
+- **N3 is partial.** It has modules, perturbation, direct sums, degenerate modules, index pairings, normalization and Tr′. Missing are cycle homotopy, the agreement of the index before and after normalization, the characters τₙ and the index theorem.
+- **N4 is partial.** It is done except for the weak-Schatten comparisons.
+- **N5 is partial.** It has the eigenbasis calculus f(D), [even](https://taucetiproject.org/docs/TauCeti/NoncommutativeGeometry/SpectralTriple/Basic.html#TauCeti.EvenSpectralTriple) and odd spectral triples, and the bounded transform. Missing are the Schatten bounds, δ-regularity and the Hochschild-class theorem.
+- **N6 is partial.** Missing are the trace on A_θ, smooth-vector identification, spectral invariance and the HP computation.
+- **N7 is untouched.**
 
 ## The frontier
 
-- **Normalizing S and the periodic comparison** — identify the column shift with the product by σ₁, then compare HP with the direct-sum (b, B) totalization using the pinned constants c₂ₘ and c₂ₖ₊₁.
-- **The Tauberian bridge** — (s − 1)Tr(T^s) → L iff the logarithmic means converge, giving Tr_ω(T) = L. N7's Tr_ω(|D|⁻²) = 1/(2π) depends on this.
-- **Fredholm-module characters** — the conditional trace Tr′, the cocycles τₙ, and normalization by the sine replacement and doubling. Then the character index theorem, which needs K4's index.
-- **Topological invariance of the pairings** — smooth homotopy invariance and the transport through K3 to C*-K-theory for inverse-closed Fréchet subalgebras.
-- **Periodic cyclic cohomology of the torus** — HP^even and HP^odd of 𝒜_θ are each ℂ², spanned by Sτ, φ and the classes τ(a₀δⱼa₁). This needs the continuous two-step resolution, which needs N1's completed bar resolutions.
+- **The HP comparison** — prove that the rescaled stage maps identify the direct-limit HP with (b, B) periodic cohomology. Both sides and the constants c₂ₘ = (−1)ᵐ/(2m)! are already in place.
+- **Fredholm-module characters and the index theorem** — build τₙ from Tr′ on a normalized p-summable module and show that it is cyclic. Then prove that its pairing equals the index pairing. That the index survives normalization also remains open.
+- **The Hochschild-class theorem** — the δ-domains and regularity, Schatten bounds for [F_D, π(a)], then the Dixmier cocycle φ_ω. The residue formula it needs is now available.
+- **Topological invariance of the pairings** — prove smooth homotopy invariance, then transport through K3 to C*-K-theory for inverse-closed Fréchet subalgebras.
+- **The torus computations** — the faithful trace on A_θ and spectral invariance of M_n(𝒜_θ), then HP of 𝒜_θ. That last step needs N1's completed bar resolutions.

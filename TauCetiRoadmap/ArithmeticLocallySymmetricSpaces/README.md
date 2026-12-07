@@ -2471,6 +2471,7 @@ ALS.3.2.
 - heckeAction_modularCurve_Tp: For `GL_{2,ℚ}, K = K_1(N), p ∤ N` and `V = ℂ, T_K([K diag(p,1) K])` on
   `H¹(X_K, ℂ)` agrees, under the Eichler–Shimura isomorphism, with the classical `T_p` on weight-two
   forms (normalised by the right coset decomposition).
+  Here `K_1(N)` is the compact open subgroup of `GL_2(Ẑ)` with `c ≡ 0, d ≡ 1 mod N` (AdelicAlgebraicGroups §5.2), not the local subgroup `K_1(v)` of `PGL_n` of ALS.0.10.
 - heckeAction_not_on_cochains: The geometric formulas give operators up to chain homotopy on a
   chosen singular cochain complex. A ring homomorphism to `End_D(R)` does not by itself specify a
   strict `D(H⊗R)` lift; the latter needs the equivariant-derived-invariants construction and its

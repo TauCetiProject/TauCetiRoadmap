@@ -9,16 +9,15 @@ FILE`.
 
 Marked `[~]` with a `held:` clause in the items files until the README says what the item needs.
 
-- `AbelianSchemesAndArithmeticModuli.A0.3` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:248): unresolved reference AlgebraicModuli §2.1, unresolved reference AlgebraicModuli §7.2, unresolved reference AlgebraicModuli §7.6.1, unresolved reference AlgebraicModuli §7.6.1a. Goals: GRH.
-- `AbelianSchemesAndArithmeticModuli.A1.3` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:339): unresolved reference AlgebraicModuli Layer 1. Goals: GRH.
-- `AbelianSchemesAndArithmeticModuli.A1.4` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:432): unresolved reference AlgebraicModuli Layer 1. Goals: GRH.
-- `AbelianSchemesAndArithmeticModuli.A2.2` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:644): unresolved reference ModularCurves §2D. Goals: GRH.
-- `AbelianSchemesAndArithmeticModuli.A2.4` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:710): unresolved reference AlgebraicModuli Layer 1. Goals: GRH.
-- `AbelianSchemesAndArithmeticModuli.A2.6` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:793): unresolved reference AlgebraicModuli Layer 1. Goals: GRH.
-- `AbelianSchemesAndArithmeticModuli.A2.8` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:860): unresolved reference AlgebraicModuli Layer 1. Goals: GRH.
-- `AbelianSchemesAndArithmeticModuli.A3.3` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1032): unresolved reference ModularCurves §0E. Goals: GRH.
-- `AbelianSchemesAndArithmeticModuli.A3.5` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1074): unresolved reference ModularCurves §0B, unresolved reference ModularCurves §2D, unresolved reference ModularCurves §2E. Goals: GRH.
-- `AbelianSchemesAndArithmeticModuli.A4.5` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1564): unresolved reference ModularCurves §0B, unresolved reference ModularCurves §7E. Goals: GRH.
+- `AbelianSchemesAndArithmeticModuli.A0.3` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:250): unresolved reference AlgebraicModuli §2.1, unresolved reference AlgebraicModuli §7.2, unresolved reference AlgebraicModuli §7.6.1, unresolved reference AlgebraicModuli §7.6.1a. Goals: GRH.
+- `AbelianSchemesAndArithmeticModuli.A1.3` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:341): unresolved reference AlgebraicModuli Layer 1. Goals: GRH.
+- `AbelianSchemesAndArithmeticModuli.A1.4` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:434): unresolved reference AlgebraicModuli Layer 1. Goals: GRH.
+- `AbelianSchemesAndArithmeticModuli.A2.4` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:712): unresolved reference AlgebraicModuli Layer 1. Goals: GRH.
+- `AbelianSchemesAndArithmeticModuli.A2.6` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:795): unresolved reference AlgebraicModuli Layer 1. Goals: GRH.
+- `AbelianSchemesAndArithmeticModuli.A2.8` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:862): unresolved reference AlgebraicModuli Layer 1. Goals: GRH.
+- `AbelianSchemesAndArithmeticModuli.A3.3` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1034): unresolved reference ModularCurves §0E. Goals: GRH.
+- `AbelianSchemesAndArithmeticModuli.A3.5` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1076): unresolved reference ModularCurves §0B. Goals: GRH.
+- `AbelianSchemesAndArithmeticModuli.A4.5` (TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1596): unresolved reference ModularCurves §0B, unresolved reference ModularCurves §7E. Goals: GRH.
 - `AdelicAlgebraicGroups.0.1` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:168): unresolved reference AdelicAlgebraicGroups §AA.0.1, unresolved reference AdelicAlgebraicGroups §RG2.0. Goals: GRH.
 - `AdelicAlgebraicGroups.0.2` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:241): unresolved reference AdelicAlgebraicGroups §AA.0.1. Goals: GRH.
 - `AdelicAlgebraicGroups.0.3` (TauCetiRoadmap/AdelicAlgebraicGroups/README.md:254): unresolved reference AdelicAlgebraicGroups §AA.0.3. Goals: GRH.
@@ -115,7 +114,7 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `IntegralLattices.3D` (TauCetiRoadmap/IntegralLattices/README.md:943): unresolved reference IntegralLattices §0D. Goals: GRH.
 - `IntegralLattices.N0` (TauCetiRoadmap/IntegralLattices/README.md:1800): unresolved reference IntegralLattices §0D. Goals: GRH.
 - `InverseGaloisAndArithmeticFundamentalGroups.IG.0.T2` (TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md:160): unresolved reference EtaleCohomologyFoundations §F.0. Goals: GRH.
-- `ModularCurvesPartII.1.1` (TauCetiRoadmap/ModularCurvesPartII/README.md:131): unresolved reference ModularCurves Layer 1A, unresolved reference ModularCurves Layer 1D. Goals: LMFDB.
+- `ModularCurvesPartII.1.1` (TauCetiRoadmap/ModularCurvesPartII/README.md:160): unresolved reference ModularCurves Layer 1A, unresolved reference ModularCurves Layer 1D. Goals: LMFDB.
 - `NoncommutativeAndEquivariantIwasawa.F.2` (TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:447): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
 - `NoncommutativeAndEquivariantIwasawa.F.3` (TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:1743): unresolved reference DerivedModuleAlgebra §1.T.1. Goals: GRH.
 - `PadicLocalLanglandsForGL2Qp.0.5` (TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:160): Dependencies line 182 names sections of the layer in more than one place. Goals: GRH.
@@ -188,9 +187,8 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `IntegralLattices.6D` (TauCetiRoadmap/IntegralLattices/README.md:2523): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B, unresolved reference GlobalQuadraticForms Layer 0. Goals: LMFDB.
 - `IntegralLattices.6E` (TauCetiRoadmap/IntegralLattices/README.md:2558): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B. Goals: LMFDB.
 - `IntegralLattices.6G` (TauCetiRoadmap/IntegralLattices/README.md:2630): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B, unresolved reference GlobalQuadraticForms Layer 0. Goals: LMFDB.
-- `ModularCurves.3.2` (TauCetiRoadmap/ModularCurves/README.md:1927): route choice ModularCurves §0.8 or ModularCurves Layer 4. Goals: LMFDB.
-- `ModularForms.8.0` (TauCetiRoadmap/ModularForms/README.md:592): unresolved reference ModularCurves §9A, unresolved reference ModularCurves §9B. Goals: LMFDB.
-- `ModularForms.10D` (TauCetiRoadmap/ModularForms/README.md:1115): unresolved reference ModularCurves §1C, unresolved reference ModularCurves §3N, unresolved reference ModularCurves §5A, unresolved reference ModularCurves §4C, unresolved reference ModularCurves §0E, unresolved reference ModularCurves §9E. Goals: LMFDB.
+- `ModularCurves.3.2` (TauCetiRoadmap/ModularCurves/README.md:1979): route choice ModularCurves §0.8 or ModularCurves Layer 4. Goals: LMFDB.
+- `ModularForms.10D` (TauCetiRoadmap/ModularForms/README.md:1139): unresolved reference ModularCurves Layer 4C, unresolved reference ModularCurves Layer 0E, unresolved reference ModularCurves Layer 9E. Goals: LMFDB.
 - `Rank24LatticeConstructions.3.1` (TauCetiRoadmap/Rank24LatticeConstructions/README.md:483): route choice Rank24LatticeConstructions §2.1 or Rank24LatticeConstructions §2.2. Goals: LMFDB.
 
 ## References that do not resolve
@@ -198,22 +196,19 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 On a *Needs:* or *Prerequisites:* line or in a Dependencies subsection read for an item: the id
 names no unit of that roadmap, so the item is held until the README is corrected.
 
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:271: AlgebraicModuli §2.1: no roadmap has that name. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:271: AlgebraicModuli §7.2: no roadmap has that name. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:271: AlgebraicModuli §7.6.1: no roadmap has that name. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:271: AlgebraicModuli §7.6.1a: no roadmap has that name. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:352: AlgebraicModuli Layer 1: no roadmap has that name. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:446: AlgebraicModuli Layer 1: no roadmap has that name. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:670: ModularCurves §2D: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:744: AlgebraicModuli Layer 1: no roadmap has that name. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:830: AlgebraicModuli Layer 1: no roadmap has that name. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:878: AlgebraicModuli Layer 1: no roadmap has that name. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1047: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1088: ModularCurves §0B: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1096: ModularCurves §2D: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1096: ModularCurves §2E: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1578: ModularCurves §0B: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1578: ModularCurves §7E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:273: AlgebraicModuli §2.1: no roadmap has that name. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:273: AlgebraicModuli §7.2: no roadmap has that name. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:273: AlgebraicModuli §7.6.1: no roadmap has that name. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:273: AlgebraicModuli §7.6.1a: no roadmap has that name. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:354: AlgebraicModuli Layer 1: no roadmap has that name. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:448: AlgebraicModuli Layer 1: no roadmap has that name. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:746: AlgebraicModuli Layer 1: no roadmap has that name. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:832: AlgebraicModuli Layer 1: no roadmap has that name. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:880: AlgebraicModuli Layer 1: no roadmap has that name. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1049: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1090: ModularCurves §0B: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1610: ModularCurves §0B: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md:1610: ModularCurves §7E: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/AdelicAlgebraicGroups/README.md:187: AdelicAlgebraicGroups §AA.0.1: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/AdelicAlgebraicGroups/README.md:233: AdelicAlgebraicGroups §RG2.0: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/AdelicAlgebraicGroups/README.md:250: AdelicAlgebraicGroups §AA.0.1: mentioned in the README, never defined. Goals: GRH.
@@ -590,16 +585,11 @@ names no unit of that roadmap, so the item is held until the README is corrected
 - TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md:181: EtaleCohomologyFoundations §F.0: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/RepresentationTheory/LieGroups/README.md:1507: CotangentLagrangian §C2.0: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/RepresentationTheory/LieHighestWeight/README.md:584: GroebnerGeometry §G4: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/ModularCurvesPartII/README.md:155: ModularCurves Layer 1A: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularCurvesPartII/README.md:155: ModularCurves Layer 1D: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:684: ModularCurves §9A: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:684: ModularCurves §9B: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §0E: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §1C: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §3N: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §4C: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §5A: mentioned in the README, never defined. Goals: LMFDB.
-- TauCetiRoadmap/ModularForms/README.md:1239: ModularCurves §9E: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularCurvesPartII/README.md:184: ModularCurves Layer 1A: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularCurvesPartII/README.md:184: ModularCurves Layer 1D: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:1339: ModularCurves Layer 0E: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:1339: ModularCurves Layer 4C: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/ModularForms/README.md:1339: ModularCurves Layer 9E: mentioned in the README, never defined. Goals: LMFDB.
 - TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:465: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md:1778: DerivedModuleAlgebra §1.T.1: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/PadicMeasuresIwasawaAlgebras/README.md:2921: NewtonPolygons §6.3: mentioned in the README, never defined. Goals: GRH.
