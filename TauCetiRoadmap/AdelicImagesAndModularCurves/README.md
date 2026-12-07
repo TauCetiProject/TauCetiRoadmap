@@ -2956,7 +2956,7 @@ targets and are not stated. Each item names the milestone that computes it.
   *IsGaloisGeneric* with their API (finite index, base change, framing; AGR §6.4), read here for
   `A = E`, `g = 1`, where the similitude group `GSp₂` is `GL₂`. Serre's local weight recipe:
   AlgebraicModularFormsAndSerreWeights Layer 4. Serre's modularity conjecture in its strong form:
-  SerreModularityByCompatibleSystems Layer S6.
+  SerreModularityByCompatibleSystems §S6.3.
 - The `ℓ`-adic open image theorems for elliptic curves, non-CM and CM, at every `ℓ`:
   NoncommutativeAndEquivariantIwasawa §4.0 (`elliptic_nonCM_openImage`,
   `elliptic_CM_openImage`). The inclusion `SL₂(𝔽_ℓ) ⊆ ρ̄_{E,ℓ}(G_K)` for all but finitely many
