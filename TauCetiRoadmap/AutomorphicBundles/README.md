@@ -2836,7 +2836,7 @@ RepresentationTheory/ClassicalGroups Layers 2–3
 (complexes, cones and derived categories); DerivedDeRhamCohomology §§1.14–1.22
 (filtered derived categories, filtered completion and completed tensors); 0.3 and 3.3 (opposite/dual conventions).
 The relative BGG resolution, its explicit `C₂` weight specialization and filtered comparison
-are the constructions here; nilradical cohomology is supplied by ALS.4.5.
+are the constructions here; nilradical cohomology is supplied by ArithmeticLocallySymmetricSpaces §ALS.4.5.
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -3382,7 +3382,7 @@ The API:
 (strictly compatible fans, toroidal gluing and maps);
 ShimuraData Layer 3; PerfectoidTowers §§P8.14, P8.21
 (Zariski-closed embeddings and inverse limits of compatible closed loci).
-Use §P8.21 for the perfectoid closed-limit construction.
+Use PerfectoidTowers §P8.21 for the perfectoid closed-limit construction.
 The strict fan variant is proved here by refining the cusp lattice
 embeddings until each source cone maps onto a target cone; arbitrary
 compatible fans alone do not give closed toroidal immersions.
