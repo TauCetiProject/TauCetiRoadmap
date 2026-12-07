@@ -972,6 +972,21 @@ public theorem same (n : Nat) : n = n := rfl
         code, output = run("--changed", "no-such-commit")
         self.assertEqual(code, 1, output)
 
+    def test_changed_follows_the_id_before_the_path(self) -> None:
+        # Alpha is archived with its id and a strengthened §1.1, and a new roadmap takes its directory name:
+        # the archived one is Alpha's successor, the new one is not
+        alpha = SUPPLIERS["Alpha"]
+        old = self.tree("ids-old", {"Alpha": alpha},
+                        metadata={"TauCetiRoadmap/Alpha": 'topic = "math.NT"\nid = "OriginalAlpha"\n'})
+        new = self.tree("ids-new", {"Alpha": alpha}, {"Alpha": alpha.replace("### 1.1 First\n", "### 1.1 First\n\nMore.\n")},
+                        metadata={"TauCetiRoadmap/Alpha": 'topic = "math.NT"\nid = "NewAlpha"\n',
+                                  "Completed/Alpha": 'topic = "math.NT"\nid = "OriginalAlpha"\n'})
+        found = gg.changed_sections(*(gg.GoalTree(r, strict=False) for r in (old, new)))
+        self.assertEqual(found[0], "- Completed/Alpha (was TauCetiRoadmap/Alpha)")
+        self.assertRegex(found[1], r"^  - `OriginalAlpha\.1\.1` \(Completed/Alpha/README\.md:5\): fp [0-9a-f]{12} → "
+                                   r"[0-9a-f]{12}, changed: own text$")
+        self.assertEqual(len(found), 2, found)
+
     def checkout(self, root: pathlib.Path) -> pathlib.Path:
         out = self.base / "at-head"
         gg.checkout_at(root, "HEAD", out)

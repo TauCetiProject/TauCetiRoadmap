@@ -374,23 +374,28 @@ def checkout_at(root: pathlib.Path, base: str, into: pathlib.Path) -> None:
 def changed_sections(old: GoalTree, new: GoalTree) -> list[str]:
     """What changed in the roadmaps between two checkouts, unit by unit: ids whose fingerprint changed,
     with the parts that changed and whether the title did; ids removed; ids whose title changed beyond
-    editing (`similar_titles`), reported as reassigned. A roadmap is matched by its path, or else by its
-    id, which an archived roadmap keeps; only roadmaps whose files differ are read."""
+    editing (`similar_titles`), reported as reassigned. A roadmap is matched by its id, which an archived
+    roadmap keeps, when each checkout has one roadmap of that id, or else by its path; only roadmaps whose
+    files differ are read."""
     def files(tree: GoalTree, rm: Roadmap) -> list[bytes | None]:
         return [(tree.root / rm.rel / f).read_bytes() if (tree.root / rm.rel / f).is_file() else None
                 for f in FP_FILES]
 
     old_all = sorted(list(old.roadmaps.values()) + list(old.shadowed.values()), key=lambda r: r.rel)
     new_all = sorted(list(new.roadmaps.values()) + list(new.shadowed.values()), key=lambda r: r.rel)
-    old_by_rel = {rm.rel: rm for rm in old_all}
-    paired = {rm: old_by_rel[rm.rel] for rm in new_all if rm.rel in old_by_rel}
+    old_by_id, new_by_id = (collections.defaultdict(list) for _ in range(2))
+    for tree, rms, by_id in ((old, old_all, old_by_id), (new, new_all, new_by_id)):
+        for rm in rms:
+            by_id[tree.id_of[rm]].append(rm)
+    paired = {rm: old_by_id[new.id_of[rm]][0] for rm in new_all
+              if len(new_by_id[new.id_of[rm]]) == 1 and len(old_by_id[new.id_of[rm]]) == 1}
     taken = set(paired.values())
+    old_by_rel = {rm.rel: rm for rm in old_all}
     for rm in new_all:
-        if rm not in paired:
-            same = [o for o in old_all if o not in taken and old.id_of[o] == new.id_of[rm]]
-            if len(same) == 1:
-                paired[rm] = same[0]
-                taken.add(same[0])
+        o = old_by_rel.get(rm.rel)
+        if rm not in paired and o is not None and o not in taken:
+            paired[rm] = o
+            taken.add(o)
     out = [f"- {o.rel}: the roadmap is removed" for o in old_all if o not in taken]
     labels = ("layer introduction or Dependencies", "own text", "Lean signatures")
     for rm in new_all:
