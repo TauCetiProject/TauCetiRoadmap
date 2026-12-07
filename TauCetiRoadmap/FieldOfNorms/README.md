@@ -99,7 +99,7 @@ which does not depend on Layer 4:
   (the spectral norm), with the extended norm. It is a `NontriviallyNormedField` with
   `IsUltrametricDist` and `CompleteSpace`. The same applies to `M̂` for `M/L` separable algebraic.
   For `K` of characteristic `0`, `Ĉ` is the completion `C_K` of `AlgebraicClosure K` of
-  PadicPeriodRings §2.1 (`PadicFieldCompletion`), identified there, for `K/ℚ_p` finite, with Mathlib's `PadicComplex p`.
+  PadicPeriodRings §2.1 (`PadicFieldCompletion`), identified there with Mathlib's `PadicComplex p` whenever a valued embedding `K→ℂ_p` is specified. This includes finite extensions of `ℚ_p` and `Frac W(F̄_p)`; no finite-extension assumption is required for the comparison.
 - **Tilts.** For a complete valued field `E` of residue characteristic `p`, Wintenberger's `R(E)`
   is the set of sequences `(x_n)_{n ≥ 0}` in `E` with `x_{n+1}^p = x_n`, with termwise
   multiplication and the addition `(x + y)_n = lim_m (x_{n+m} + y_{n+m})^{p^m}`. Here `R(E)` always
@@ -709,7 +709,7 @@ FunctionFieldArithmetic §3.1. The anabelian roadmaps consume 2.2, 3.3, 4.3 and 
 - **§1.2**: `padicComplex_fixed_closure_eq`, the fixed points in `ℂ_p` of a closed subgroup
   `H ⊆ G_{ℚ_p}` are the completion of the fixed field of `H`.
 - **§§2.1, 2.8**: the completion `C_K` of `AlgebraicClosure K` (`PadicFieldCompletion`) and its
-  identification with `PadicComplex p` for finite `K/ℚ_p`; the `H⁰` part of `tateSen_character`,
+  identification with `PadicComplex p` for every specified valued embedding `K→ℂ_p` (including finite `K/ℚ_p` and `Frac W(F̄_p)`); the `H⁰` part of `tateSen_character`,
   `C(η)^{G_K} = 0` for a continuous `η : G_K → 𝒪_K^×` whose image is finite or contains an open
   subgroup isomorphic to `ℤ_p` and with `η(I_K)` infinite.
 

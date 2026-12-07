@@ -15,12 +15,14 @@ surjectivity (§§1.5–1.6, 2.6–2.7), the full Tate–Sen H⁰ and H¹ twist 
 the de Rham discrete valuation ring and field (§§3.1–3.3), and the algebraic and
 completed principal divided-power universal properties (Layer 4).
 
-README §7.3 defines crystallinity by bijectivity of the algebraic crystalline
-comparison map for any ℚ_p-vector space with a linear Galois action. It needs
+README §7.3 defines crystallinity, semistability and the de Rham predicate by bijectivity of their respective algebraic period
+comparison maps for any ℚ_p-vector space with a linear Galois action. These definitions need
 neither finite ℚ_p-dimension nor a chosen additional coefficient field.
-Dimension equality characterizes it on the finite-dimensional continuous domain.
-These period-carrier signatures are not yet statable at the pins.
+Dimension equality characterizes them on the finite-dimensional continuous domain.
+The general implications crystalline ⇒ semistable ⇒ de Rham are proved there by scalar extension and injective comparison maps, without a dimension count. These period-carrier signatures are not yet statable at the pins.
 
+Every main field-period target uses complete discretely valued mixed-characteristic K with perfect residue field. When a valued embedding K → ℂ_p is specified, completion of an algebraic closure identifies C_K with Mathlib’s PadicComplex p; this includes finite K/ℚ_p and Frac W(F̄_p).
+The intermediate-field signatures below remain illustrative finite-base specializations, not the full scope of §§1.1–1.2.
 For general K, use a normed algebraic closure L and Mathlib's `UniformSpace.Completion L`.
 Mathlib's spectral norm supplies such an L. The valuation ring of K is a complete
 mixed-characteristic discrete valuation ring with arbitrary perfect residue field;
@@ -36,7 +38,7 @@ arbitrary perfect residue field, which the roadmap consumes from
 RamificationOfCompleteDiscretelyValuedFields §4a.3 (README §0.3); the pinned local-field ramification and reciprocity declarations require
 a finite residue field. Sen break-spacing needs the general-base absolute upper
 ramification filtration and the proalgebraic unit group consumed there, and the
-fundamental group of that unit group built in §2.3. These objects are absent at the pins,
+fundamental group of that unit group built in §1.3, with base-change comparison in §2.3. These objects are absent at the pins,
 so these statements are not included.
 
 The regular-pair statements of §§4.1–4.2 do not identify the perfectoid Fontaine kernel

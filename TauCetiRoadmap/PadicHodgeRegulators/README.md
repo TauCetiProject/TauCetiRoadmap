@@ -48,7 +48,7 @@ Use t=log[ε], g(t)=χ(g)t, φ(t)=pt and FilⁱB_dR=tⁱB_dR⁺. The invariant T
 
 See Berger2003 §I.2, pp. 4–6; BNQD2002 §1.3, p. 646.
 
-*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P5.
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P5.
 
 **Checks.**
 
@@ -62,7 +62,7 @@ For ℚₚ(2), the de Rham quotient is Kd₂ and Frobenius is p⁻². For ℚₚ
 
 ### Dependencies
 
-PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5; SelmerIwasawaCohomology §4.7; PadicHodgeTheory Layers 0,3,6; FiniteFlatGroupsAndIntegralPadicHodgeTheory small-weight comparison.
+PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5; SelmerIwasawaCohomology §4.7; PadicHodgeTheory Layers 0,3,6; FiniteFlatGroupsAndIntegralPadicHodgeTheory small-weight comparison.
 
 ## Layer 1: Bloch–Kato exponential and logarithms
 
@@ -74,7 +74,7 @@ The constructions and identities below are additional implementation targets, ex
 
 Extend the finite-local-field period-boundary interface of NoncommutativeAndEquivariantIwasawa §F.6 to
 this layer's general base. Use the same period carriers, invariant functors and underlying fundamental
-sequence from PadicPeriodRings §§2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. Construct continuous nonequivariant sections and the continuous
+sequence from PadicPeriodRings §§2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4. Construct continuous nonequivariant sections and the continuous
 cochain long exact sequences after tensoring with V, for the fundamental sequence
 `0→ℚₚ→B_e→B_dR/B_dR⁺→0`, its pullback
 `0→ℚₚ→B_e⊕B_dR⁺→B_dR→0` and its crystalline companion
@@ -96,7 +96,7 @@ Include finite coefficient extensions throughout, keeping the period factors' K 
 Definition 1.2.4, p. 120, with proof in §1.2.7, p. 121 (cup-product comparison and dual exponential).
 Kato2004 §§9.1–9.3 gives the same field convention and direct dual map.
 
-*Needs:* PadicPeriodRings §§2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; ArithmeticGaloisDuality §R02.1.2 and its supplier PerfectoidTowers §P9.0
+*Needs:* PadicPeriodRings §§2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4; ArithmeticGaloisDuality §R02.1.2 and its supplier PerfectoidTowers §P9.0
 for continuous cochains and inverse-limit comparisons on their stated domains; DerivedModuleAlgebra §1.T.1
 for the Milnor sequence of towers of complexes; NoncommutativeAndEquivariantIwasawa §F.6 for the finite-field
 specialization only. The cochain and limit machinery from ArithmeticGaloisDuality, PerfectoidTowers and
@@ -130,7 +130,7 @@ The names are blochKatoE, blochKatoF and blochKatoG. On finite K/ℚₚ, identif
 
 See BK1990 §3.7, equations (3.7.1)–(3.7.3), Proposition 3.8 and Corollary 3.8.4, pp. 353–355; Rubin2000 Remark I.3.6, p. 7.
 
-*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; PhiGammaModulesAndIwasawaCohomology §5.7 and SelmerIwasawaCohomology §4.9 for finite-field specialization. The checks below use K/ℚₚ finite.
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4; PhiGammaModulesAndIwasawaCohomology §5.7 and SelmerIwasawaCohomology §4.9 for finite-field specialization. The checks below use K/ℚₚ finite.
 
 **Checks.**
 
@@ -153,7 +153,7 @@ For a general base K and V a de Rham representation, use §1.0’s exponential, 
 
 See BK1990 §3.7, equations (3.7.1)–(3.7.3), Proposition 3.8 and Corollary 3.8.4, pp. 353–355; Berger2003 Introduction, p. 2 (finite-local-field specialization).
 
-*Needs:* §§1.0–1.1; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. Finite-field compatibility uses NoncommutativeAndEquivariantIwasawa §F.6 and PhiGammaModulesAndIwasawaCohomology §5.7.
+*Needs:* §§1.0–1.1; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4. Finite-field compatibility uses NoncommutativeAndEquivariantIwasawa §F.6 and PhiGammaModulesAndIwasawaCohomology §5.7.
 
 **Checks.**
 
@@ -217,7 +217,7 @@ and prove the following ordered adjunction using finite local Tate duality. For 
 
 See Kato1993, Chapter II, Proposition 1.2.3, p. 119 (cup-product isomorphism), Definition 1.2.4 and §1.2.5, p. 120 (dual exponential and topology), and §§1.2.6–1.2.7, p. 121 (graded comparison and proof). The base convention is on p. 115; §1.4, p. 124 adds the finite-residue-field hypothesis for Theorem 1.4.1(4), the transpose/adjunction identification. Kato2004 §§9.1–9.3, pp. 186–188 gives the same direct definition. For the ordered finite-field adjunction also see Berger2003 Introduction, p. 2; Berger2003 §II, p. 13; LZ2014 §2.4, p.5; Theorem B.6 and proof, pp.39–40.
 
-*Needs:* §§1.0–1.2; PadicPeriodRings §§2.1–2.8, 3.1–3.3, 5.1–5.6, 6.1–6.3; ArithmeticGaloisDuality §R02.1.2, PerfectoidTowers §P9.0 and DerivedModuleAlgebra §1.T.1 for the continuous-cochain and inverse-limit machinery, with the period-specific hypotheses proved here as in Kato1993 §1.2.7. Only the finite-field comparison and adjunction use NoncommutativeAndEquivariantIwasawa §F.6 and ArithmeticGaloisDuality local Tate duality.
+*Needs:* §§1.0–1.2; PadicPeriodRings §§2.8, 3.1–3.3, 5.1, 5.5–5.6, 6.1–6.3; ArithmeticGaloisDuality §R02.1.2, PerfectoidTowers §P9.0 and DerivedModuleAlgebra §1.T.1 for the continuous-cochain and inverse-limit machinery, with the period-specific hypotheses proved here as in Kato1993 §1.2.7. Only the finite-field comparison and adjunction use NoncommutativeAndEquivariantIwasawa §F.6 and ArithmeticGaloisDuality local Tate duality.
 
 **Checks.**
 

@@ -1089,12 +1089,11 @@ functors and rational predicates. In the tensor order used here,
 with inherited Frobenius and filtration. The tensor flip identifies these with the
 supplier's `(B⊗V)^G_K`, naturally in `V` and compatibly with coefficient extension,
 Tate twists and comparison maps. Use the supplied crystalline and de Rham predicates,
-including their dimension-equality and comparison-map-isomorphism formulations.
+defined by their comparison-map isomorphisms, with dimension equality as a theorem on finite-dimensional continuous representations.
 Finite coefficient fields `E/ℚ_p` act through scalar restriction and the commuting
 `E`-action on invariants. The finite-`K` arithmetic comparisons are §R07.3.0.
 
-Prove `crystalline_isDeRham` on this supplied interface using the injective map
-`K⊗_{K₀}B_cris→B_dR`. Retain the inherited filtration jump `−1` on `ℚ_p(1)`;
+Import `crystalline_isDeRham` from PadicPeriodRings §7.3, proved there for every complete discretely valued mixed-characteristic `K` with perfect residue field and every linear representation via comparison isomorphisms. Specialize it to this finite-`K` arithmetic interface; this roadmap does not own or reprove the implication. Retain the inherited filtration jump `−1` on `ℚ_p(1)`;
 §R07.P7.1 defines its labelled Hodge–Tate weight as `+1`. The semistable interface
 uses §R07.3.0, and §R07.P5a supplies the integral coefficient predicates.
 
@@ -1102,7 +1101,7 @@ uses §R07.3.0, and §R07.P5a supplies the integral coefficient predicates.
 
 This roadmap and its consumers call these `dCris` and `dDeRham` (the two invariant functors),
 `IsCrystalline` and `IsDeRham` (the two predicates), `crystalline_iff_dim` (the dimension
-criterion) and `crystalline_isDeRham` (the implication above). They are:
+criterion) and `crystalline_isDeRham` (the imported implication above). They are:
 
 - The supplied period tensor invariants `D_cris(V)` over `K₀` (§6.1), in the tensor order above.
 - The supplied period tensor invariants `D_dR(V)` over `K` with filtration (§6.1), in the tensor
@@ -1111,7 +1110,7 @@ criterion) and `crystalline_isDeRham` (the implication above). They are:
 - The supplied de Rham predicate (§7.3).
 - The supplied equivalence between dimension equality and the crystalline comparison
   isomorphism (§7.3).
-- Crystalline implies de Rham, through the canonical embedding `K ⊗_{K₀} B_cris → B_dR`.
+- The general `crystalline_isDeRham` theorem supplied by PadicPeriodRings §7.3, specialized here without a second definition or proof.
 
 **Checks.**
 
@@ -8781,9 +8780,9 @@ Galois and cohomological Frobenius conventions and their bridge to scheme pullba
   the principal `O_C` envelope, presentation, completion, `θ_cris` and logarithm (§§4.1–4.3),
   and the general-base topological period carriers, actions, invariant functors, rational
   predicates, fixed fields, regularity and underlying fundamental sequence (§§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4).
-  Its §§1.4, 2.2–2.4 own the trace-ideal formula, upper-break spacing and Sen tower estimates.
-  Sections R07.P2–R07.P5 import their finite-`K` specializations and supply the
-  crystalline-to-de Rham implication. Section R07.P3 specializes the continuous sections,
+  Its §§1.3–1.4, 2.2–2.4 supply the trace-ideal formula, upper-break spacing, Sen tower estimates and their base-change comparisons.
+  Sections R07.P2–R07.P5 import their finite-`K` specializations, including
+  the crystalline-to-de Rham implication of PadicPeriodRings §7.3. Section R07.P3 specializes the continuous sections,
   both period-sequence long exact sequences and `blochKatoExp` supplied by
   NoncommutativeAndEquivariantIwasawa §F.6, *Period sequences and exponential*, to the
   finite-flat realization interfaces. Sections R07.4.4, R07.4.7 and R07.4.8 restate §F.6 stage 1
@@ -9028,8 +9027,8 @@ laws) with `FormalGroup.IsComm`.
   period maps, invariant functors, rational predicates, fixed fields, regularity and underlying
   fundamental exact sequence. Sections R07.P2–R07.P5 import their finite-`K` specializations;
   §R07.P3 identifies the supplied continuous sequences and boundaries on the finite-flat
-  realization interfaces, §R07.P5 gives the crystalline-to-de Rham implication, and
-  §R07.P5a owns integral coefficient predicates.
+  realization interfaces, §R07.P5 imports the crystalline-to-de Rham implication from PadicPeriodRings §7.3.
+  FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P5a owns integral coefficient predicates.
   Section R07.3.0 gives the finite-`K` arithmetic realization comparisons.
 - **NoncommutativeAndEquivariantIwasawa.** Section F.6, *Period sequences and exponential*,
   supplies continuous nonequivariant sections of the fundamental period sequence, its pullback

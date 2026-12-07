@@ -751,7 +751,7 @@ coefficient-change API and the `Γ` adapter for finite torsion Cohen-ring module
 modules it agrees with the torsion equivalence of §1.0, on lattices with reduction mod `p^n`, and after
 inverting `p` with rational realization. Sources: KL-I Theorems 9.5.4 and 9.5.6, pp.201–202; the torsion input
 specified in the supplier contracts.
-*Needs:* §1.0 integral realization; §§1.1–1.2 radius models; PadicPeriodRings §§1.1–1.9, 3.1–3.3 normalized trace
+*Needs:* §1.0 integral realization; §§1.1–1.2 radius models; PadicPeriodRings §§1.1–1.9 normalized trace
 estimates.
 
 For a `G_K`-stable finite `O_E` lattice `T`, construct the overconvergent lattice D^†(T) by
@@ -763,7 +763,7 @@ overconvergent ring, with errors tending p-adically to zero; §III.5 identifies 
 displayed intersection. Source: CC-1998 Propositions III.2.4, III.2.6–III.2.7 and Corollary III.2.8, pp.17–19,
 Lemma III.4.4 and Corollary III.4.5, p.22, and Proposition III.5.1 and Corollary III.5.2, p.23. These lattice
 assertions refine the rational overconvergence of §1.0.
-*Needs:* §1.0 integral realization; §§1.1–1.2 radius models; PadicPeriodRings §§1.1–1.9, 3.1–3.3 normalized trace
+*Needs:* §1.0 integral realization; §§1.1–1.2 radius models; PadicPeriodRings §§1.1–1.9 normalized trace
 estimates.
 
 **API.**
@@ -2779,7 +2779,7 @@ unique up to isomorphism, with `M≅R_{X,K}(δ)⊗L` and trivial `φ,Γ` action 
 and §§6.2.16–6.2.20, pp.62–64. Over a finite local Artinian algebra `L` is free, but a global trivialization
 is not canonical.
 *Needs:* §§7.1–7.3 character lines, field classification and weights; §§4.4–4.5 perfectness and derived
-change; §1.6 B-pairs; PadicPeriodRings §§3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
+change; §1.6 B-pairs; PadicPeriodRings §§2.8, 3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
 
 For a coefficient field `E`, prove the de Rham/local-algebraicity criterion: `R_{E,K}(δ)` is de Rham
 exactly when `δ` is locally algebraic. Use the actual de Rham period functor and its full-rank dimension
@@ -2793,7 +2793,7 @@ Sources: Ding §2.1, PDF p.9; BHS Lemma 3.3.6, pp.345–346, for the de Rham rea
 The criterion is for field coefficients; the nilpotent-sensitive family statements still require the full
 weight and graph arguments above.
 *Needs:* §§7.1–7.3 character lines, field classification and weights; §§4.4–4.5 perfectness and derived
-change; §1.6 B-pairs; PadicPeriodRings §§3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
+change; §1.6 B-pairs; PadicPeriodRings §§2.8, 3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
 
 Construct the rank-one parameter graph inside `X×W_{K^×}` as the intersection of the cohomological supports of the
 two Tate-dual `H²` modules controlling the parameters of `M` and `M^∨`. Derived base change and field duality
@@ -2805,7 +2805,7 @@ ambiguity. A
 bijection on rigid points by itself is insufficient. The graph proof is KPX §§6.2.15–6.2.20, pp.62–64; Example
 6.2.21, p.65, is the negative control for removing the quasicompactness step.
 *Needs:* §§7.1–7.3 character lines, field classification and weights; §§4.4–4.5 perfectness and derived
-change; §1.6 B-pairs; PadicPeriodRings §§3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
+change; §1.6 B-pairs; PadicPeriodRings §§2.8, 3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
 
 **API.**
 
