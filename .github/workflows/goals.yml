@@ -16,6 +16,7 @@ on:
       - ".github/scripts/test_gen_goals.py"
       - ".github/scripts/gen_umbrella.py"
       - ".github/scripts/roadmap_ids.py"
+      - ".github/scripts/section_fingerprints.py"
       - ".github/workflows/sync-main.yml"
       - ".github/workflows/goals.yml"
 
