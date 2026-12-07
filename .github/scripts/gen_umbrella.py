@@ -49,8 +49,8 @@ everything that this needs, read from the READMEs:
   `Section` is about those (`§§2.1–2.3 use Layers 0–1`), one that names none about those of the
   clause before it in its sentence, or else about every section of the layer; a clause that names
   the layer's sections in more than one list (`§2.4 uses §2.1`) holds them. A held item is written
-  `[~]` with a `held:` clause, unless the file records it `[x]`. The rest of the text (statements,
-  routes, checks, examples, remarks) needs nothing.
+  `[~]` with a `held:` clause, unless the file records it `[x]` or `[~]`. The rest of the text
+  (statements, routes, checks, examples, remarks) needs nothing.
 - A layer that has sections is not an item: no pull request completes it as such, it is
   done when its sections are. A need of it is a need of each of its sections (and of the
   sections of the layers nested in it); a unit's need of the layer it is in creates
@@ -1596,7 +1596,7 @@ def _blank(m: re.Match) -> str:
 # what joins two references of one list: commas, a joining word, another roadmap's name, a sign
 REF_JOIN = re.compile(r"[\s,*]*(?:(?P<word>and|or|&)\s+)?(?:[A-Z][\w-]*\s+)?(?:§§?\s?|Sections?\s+|[Ll]ayers?\s+)?")
 GAP_ASIDE = re.compile(r"\([^()]*\)|[()]")
-SECTION_ID = r"(?=[0-9A-Za-z.]*\d)[0-9A-Za-z](?:[0-9A-Za-z.]*[0-9A-Za-z])?"
+SECTION_ID = r"(?=[0-9A-Za-z.]*\d)[0-9A-Za-z](?:[0-9A-Za-z.]*[0-9A-Za-z])?" + COLON
 SECTION_RUN = re.compile(r"(?:§§?|\bSections?\b)\s?" + SECTION_ID + r"(?:\s*(?:,|\band\b|\bor\b|&|–|-)\s*(?:§\s?)?"
                          + SECTION_ID + ")*")
 
@@ -2068,7 +2068,8 @@ def read_state(path: pathlib.Path) -> dict[str, tuple[str, list[str]]]:
     """slug -> (mark, clauses) of each item of an existing target list: its mark (` `, `x`, `X` or
     `~`) and the clauses of its trailing group that the generator does not write, in their order.
     They record what an operator knows (`[x]`, `[~]`, `partial: #N`) and survive regeneration. The
-    `[~]` of an item with a `held:` clause is the generator's, not recorded: it is read as `[ ]`."""
+    `[~]` of an item with a `held:` clause is the generator's, not recorded: it is read as `[ ]`;
+    a recorded `[~]` is written without one (`item`)."""
     state: dict[str, tuple[str, list[str]]] = {}
     if not path.is_file():
         return state
@@ -3184,7 +3185,7 @@ class Goal:
             clauses.append(f"serves: {shown}" + (f" and {more} more" if more > 0 else ""))
         mark, kept = self.state.get(self.slug[u], (" ", []))
         clauses += kept                       # recorded in the file, kept by slug, before `needs:`
-        if self.holds.get(u) and mark not in "xX":
+        if self.holds.get(u) and mark not in "xX~":
             mark = "~"
             clauses.append("held: " + ", ".join(self.holds[u]))
         needs = sorted(self.edges[u], key=self.file_order)

@@ -131,6 +131,22 @@ class GenGoalsTest(unittest.TestCase):
         (root / "goals" / "Layer.toml").write_text(goal(("Alpha", ["Layer 1"])), encoding="utf-8")
         self.assertEqual(sorted(self.items(self.generate(root, "Layer"))), ["Alpha.1.1", "Alpha.1.2"])
 
+    def test_lettered_layer_roots(self) -> None:
+        # a lettered layer, which no unit carries, stands for its sections, active or archived
+        beta = "# Roadmap: beta\n\n## Layer A: first\n\n### A.1 One\n\n### A.2 Two\n\n*Needs:* A.1.\n\n" \
+               "## Layer B: second\n\n### B.1 Three\n\n*Needs:* A.2.\n\n## Layer C: empty\n\nProse only.\n"
+        goals = {"One": goal(("Beta", ["Layer A"])), "Two": goal(("Beta", ["Layer A", "LayerB"])),
+                 "Empty": goal(("Beta", ["Layer C"]))}
+        for completed in (False, True):
+            root = self.tree(f"lettered{completed}", {} if completed else {"Beta": beta},
+                             {"Beta": beta} if completed else {}, goals)
+            one = self.items(self.generate(root, "One"))
+            self.assertEqual({s: (i["mark"], i["needs"]) for s, i in one.items()},
+                             {"Beta.A.1": ("x", []), "Beta.A.2": ("x", [])} if completed else
+                             {"Beta.A.1": (" ", []), "Beta.A.2": (" ", ["Beta.A.1"])})
+            self.assertEqual(sorted(self.items(self.generate(root, "Two"))), ["Beta.A.1", "Beta.A.2", "Beta.B.1"])
+            self.assertIn("layer 'Layer C' holds no section", self.error(root, "Empty"))
+
     def test_goal_files_that_do_not_resolve(self) -> None:
         cases = {
             "Owner": ('owner = "o"\n' + goal(("Alpha", None)), "unknown key owner"),
@@ -321,6 +337,15 @@ substitution; Alpha §1.2 for the topology.
             self.assertEqual((items[slug]["mark"], items[slug]["clauses"].get("held"), items[slug]["needs"]),
                              ("~", held, ["Alpha.1.1"]), slug)
 
+    def test_scoped_dependencies_with_colon_ids(self) -> None:
+        # a clause names its sections by their whole ids, colon suffix and all: each takes only its own supplier
+        work = "# Roadmap: work\n\n## Layer 2: work\n\n### 2.1:alpha First\n\n### 2.2:beta Second\n\n" \
+               "### Dependencies\n\n§2.1:alpha uses Alpha §1.1. §2.2:beta uses Zeta §1.1.\n"
+        root = self.tree("colon", {**SUPPLIERS, "Work": work}, goals={"Colon": goal(("Work", None))})
+        items = self.items(self.generate(root, "Colon"))
+        self.assertEqual({s: (i["mark"], i["needs"]) for s, i in items.items() if s.startswith("Work.")},
+                         {"Work.2.1-alpha": (" ", ["Alpha.1.1"]), "Work.2.2-beta": (" ", ["Zeta.1.1"])})
+
     def test_route_choice(self) -> None:
         # A needs B or C, B needs A, C is done: A is held for the choice, which creates no need, so no cycle is
         # reported; B needs A. A recorded `[x]` outranks the hold; once the README chooses, the hold goes.
@@ -375,6 +400,25 @@ substitution; Alpha §1.2 for the topology.
         items_path.write_text(text.replace("- [~] `Alpha.1.1`", "- [x] `Alpha.1.1`"), encoding="utf-8")
         done = self.items(self.generate(root, "G"))["Alpha.1.1"]
         self.assertEqual((done["mark"], "held" in done["clauses"]), ("x", False))
+
+    def test_recorded_hold_outlives_a_generated_one(self) -> None:
+        # Alpha §1.1 is recorded `[~]`, §1.2 is not: a reference that resolves to nothing holds both, and once
+        # it is corrected §1.1 is still `[~]` with what was recorded for it, while §1.2's hold clears
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §1.1.\n\n### 1.2 Second\n\n*Needs:* Beta §1.1.\n"
+        root = self.tree("recorded", {"Alpha": alpha, "Beta": "# Roadmap: beta\n\n### 1.1 Base\n"},
+                         goals={"G": goal(("Alpha", None))})
+        items_path, readme = root / "goals" / "G-items.md", root / "TauCetiRoadmap" / "Alpha" / "README.md"
+        items_path.write_text(self.generate(root, "G").replace("- [ ] `Alpha.1.1` — §1.1 First (",
+                                                               "- [~] `Alpha.1.1` — §1.1 First (partial: #17; "),
+                              encoding="utf-8")
+        for text, held in ((alpha.replace("Beta §1.1", "Beta §9.9"), "unresolved reference Beta §9.9"), (alpha, None)):
+            readme.write_text(text, encoding="utf-8")
+            items_path.write_text(self.generate(root, "G"), encoding="utf-8")
+            items = self.items(items_path.read_text(encoding="utf-8"))
+            self.assertEqual((items["Alpha.1.1"]["mark"], items["Alpha.1.1"]["clauses"].get("partial"),
+                              items["Alpha.1.1"]["clauses"].get("held")), ("~", "#17", None), held)
+            self.assertEqual((items["Alpha.1.2"]["mark"], items["Alpha.1.2"]["clauses"].get("held")),
+                             ("~" if held else " ", held))
 
     def test_missing_roadmap_holds(self) -> None:
         # a CamelCase name cited as a roadmap's, with a sign and an id, that no roadmap has holds the item;
@@ -452,6 +496,17 @@ substitution; Alpha §1.2 for the topology.
             encoding="utf-8")
         items = self.items(self.generate(root, "Keep"))
         self.assertEqual((items["Alpha.1.1"]["mark"], items["Alpha.1.1"]["clauses"].get("partial")), ("x", "#17"))
+
+    def test_state_is_kept_through_archival(self) -> None:
+        # once Alpha is archived its item is done and keeps the clauses the file recorded for it
+        root = self.tree("archival", {"Alpha": "# Roadmap: alpha\n\n### 1.1 Target\n"},
+                         goals={"Keep": goal(("Alpha", None))})
+        text = self.generate(root, "Keep").replace("(needs: none)", "(note: checked proof; partial: #17; needs: none)")
+        (root / "goals" / "Keep-items.md").write_text(text, encoding="utf-8")
+        (root / "Completed").mkdir()
+        shutil.move(root / "TauCetiRoadmap" / "Alpha", root / "Completed" / "Alpha")
+        self.assertIn("- [x] `Alpha.1.1` — §1.1 Target (archived: Completed/Alpha; note: checked proof; "
+                      "partial: #17; needs: none)", self.generate(root, "Keep"))
 
     @staticmethod
     def command(root: pathlib.Path):

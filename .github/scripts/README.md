@@ -196,7 +196,7 @@ roadmaps' READMEs:
   the clause before it in its sentence, or else about every section; a clause
   that names the layer's sections in more than one list (`§2.4 uses §2.1`)
   holds them, written `[~]` with a `held:` clause unless the list records
-  `[x]`. Nothing else in a
+  `[x]` or `[~]`. Nothing else in a
   README (statements, checks, examples, remarks) creates a dependency, nor does
   a fenced code block inside such a line or subsection. Within
   those statements a reference creates no need when a negation governs it
