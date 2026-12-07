@@ -675,7 +675,7 @@ Prove the following interface laws:
 - The order-d fixed-point number is the displayed stabilizer sum.
 - The order-11, order-14 and order-15 candidate root lattices 2A₁₀, A₁₃⊕A₆⊕A₁ and A₁₄⊕A₄⊕A₂ have rank 20 and square determinants 121, 196 and 225, respectively, and cannot occur.
 
-*Needs:* K3Surfaces Layers 1–2; §3.1; §5.1; §6.1; McKaySkewGroup §§7.2–7.3; NilpotentOrbits Layer 8; `gap:tame-quotient-singularities`; IntegralLattices Layer 1; `gap:tame-lefschetz`; MorseNovikov N6; §4.4.
+*Needs:* K3Surfaces Layers 1–2; §3.1; §5.1; §6.1; McKaySkewGroup §§7.2–7.3; NilpotentOrbits Layer 8; `gap:tame-quotient-singularities`; IntegralLattices Layer 1; `gap:tame-lefschetz`; MorseNovikov Layer 6; §4.4.
 
 **Checks.**
 
@@ -690,7 +690,7 @@ For geometric K3 X/k and a nonidentity finite-order symplectic automorphism g, i
 
 No eigenvalue 1 at a tame nonidentity symplectic fixed point makes the fixed scheme reduced of dimension 0. Apply §6.1a to every cyclic subgroup: its quotient Euler and orbit relations give the counts and exclude orders 11, 14 and 15 by the square-discriminant or characteristic-zero root-rank argument.
 
-*Needs:* §3.1; §5.1; §6.1; EtaleCohomologyFoundations F.6; §6.1a; `gap:tame-lefschetz`; MorseNovikov N6.
+*Needs:* §3.1; §5.1; §6.1; EtaleCohomologyFoundations F.6; §6.1a; `gap:tame-lefschetz`; MorseNovikov Layer 6.
 
 **Checks.**
 

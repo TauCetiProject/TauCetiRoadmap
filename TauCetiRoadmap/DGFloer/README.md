@@ -2789,7 +2789,7 @@ Construct the Chern comparison for the positive-compatible vertical bundle (V,I)
   has `−1`: the reflected cylinder sweeps the same class on the native ordered domain and the
   negative class on the source-ordered one, so the two carriers must be kept apart.
 
-*Needs:* 7.T.1; 7.C.2a (orientation conventions); 7.C.0 (the action dictionary); MorseNovikov N4.
+*Needs:* 7.T.1; 7.C.2a (orientation conventions); 7.C.0 (the action dictionary); MorseNovikov Layer 4.
 
 ### 7.T.3 w⁺ raw cylinders and regular-data theorem
 
@@ -2838,7 +2838,7 @@ Use N4's actual `Localization(nonZeroDivisors)` and finite characteristic-zero f
   field components, and a complex acyclic on one and not the other has `τ_F = (a⁻¹, 0)`, which
   is why `τ_F` lives in the whole total quotient and not in its units.
 
-*Needs:* MorseNovikov N1 and N4; 7.T.3.
+*Needs:* MorseNovikov N1 and Layer 4; 7.T.3.
 
 ### 7.T.5 Periodic formal flow and rational zeta
 
@@ -2933,7 +2933,7 @@ Construct cutoff-compatible endpoint/event-limit matrices and their supported ch
   and `ζ` factors of a death cancel only to all orders (their first-order truncations multiply
   to `1 − β²e^{2A}`, not to `1`); the Type II cancellation is an all-order statement.
 
-*Needs:* 7.T.4–7.T.6; MorseNovikov N1 and N4; Hutchings §7.5.
+*Needs:* 7.T.4–7.T.6; MorseNovikov N1 and Layer 4; Hutchings §7.5.
 
 ### 7.T.8 Corrected Hamiltonian-connected invariant
 
@@ -2980,7 +2980,7 @@ whose image under `i_(−P_X)` is the constructed completed I_F for every regula
 These checks do not assert an integral zeta formula, a quantitative fixed-point bound, a
 nonabelian `s`-cobordism theorem or equality with a general genus-one curve count. Lee I,
 §§2.1–2.3, 3.3 and 4–6, and Lee II give the degenerate gluing and orientation constructions.
-*Needs:* 7.T.8, MorseNovikov N1 and N4, HamiltonianReduction R1a.2 (the identity component
+*Needs:* 7.T.8, MorseNovikov N1 and Layer 4, HamiltonianReduction R1a.2 (the identity component
 `Symp₀` and its topology, for the transport of `f` and `C`).
 
 ### Examples
@@ -2999,7 +2999,7 @@ nonabelian `s`-cobordism theorem or equality with a general genus-one curve coun
 ### Dependencies
 
 PseudoholomorphicCurveAnalysis PH1–PH7; HeegaardFloer Lanes F0–F2 and Lane M; Tau Ceti's local
-compactness of pseudoholomorphic curves; MorseNovikov N1 and N4;
+compactness of pseudoholomorphic curves; MorseNovikov N1 and Layer 4;
 MorseTheory M4; SymplecticGeometry S0; CharacteristicClasses
 C3.2; Layer 6; Tau Ceti's Moore loops; Layer 0 item 1 (for the fundamental chains consumed by Layer 8).
 Source: Salamon, *Lectures on Floer homology*, §§1.4–1.5, 2.4, 3.2–3.4 and 4.2; Audin–Damian,

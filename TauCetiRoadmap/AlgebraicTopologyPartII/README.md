@@ -924,7 +924,7 @@ A proof can proceed as follows. Rational averaging identifies equivariant rank w
 - This determines rank only; it does not assert that integral H_G³ is torsion free.
 - The alternating even traces are 1−1+1−1=0. Fixed-point-free Lefschetz gives −Tr(σ∣H³)=0. With a+b=60 and a−b=0, the invariant and anti-invariant dimensions both equal 30. This calculation gives no information about integral 2-torsion. Over ℝ, x₀⁴+⋯+x₄⁴=0 is a smooth real-empty quartic, so this also witnesses the ordinary closed-manifold specialization; the same equation is real-empty over every real closed field.
 
-*Needs:* TauCetiRoadmap.MotivesAndAlgebraicCycles §7.6a; TauCetiRoadmap.AlgebraicTopology Stage 7; §7.2; TauCetiRoadmap.EtaleDualityAndPerverseSheaves §4.7; the semialgebraic fixed-point trace contract of MotivesAndAlgebraicCycles §7.6b; TauCetiRoadmap.MorseNovikov N6 for the ℝ specialization.
+*Needs:* TauCetiRoadmap.MotivesAndAlgebraicCycles §7.6a; TauCetiRoadmap.AlgebraicTopology Stage 7; §7.2; TauCetiRoadmap.EtaleDualityAndPerverseSheaves §4.7; the semialgebraic fixed-point trace contract of MotivesAndAlgebraicCycles §7.6b; TauCetiRoadmap.MorseNovikov Layer 6 for the ℝ specialization.
 
 ### Examples
 

@@ -889,7 +889,7 @@ The clean fixed-locus API is:
   an involution on a real normal line contributes 2>0. These fix the sign
   of the normal factor without dividing by a tangent determinant.
 
-*Needs:* MorseNovikov N5–N7 for continuous local index, the topological trace
+*Needs:* MorseNovikov Layers 5–7 for continuous local index, the topological trace
 formula and vector-field Poincaré–Hopf; GeometricTopology Layer 1 for tubular
 neighbourhoods; AlgebraicTopology Stages 6–7 for rational cohomology and Euler
 characteristic; DifferentialGeometry Layers 0–3, 8 and §12.1 for smooth flows,
