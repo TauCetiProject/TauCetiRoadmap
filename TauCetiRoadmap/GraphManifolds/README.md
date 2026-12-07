@@ -13,11 +13,11 @@ these boundary values, and it is the Euler number of the closed Seifert manifold
 filling every boundary torus along its section. Its headline properties are these. Changing the
 section on one boundary torus by `n` fibres changes `e` by `n`. If two Seifert pieces are glued
 along boundary tori by a map carrying fibres to fibres and sections to sections, the Euler numbers
-add. In the first homology of a Seifert piece without exceptional fibres, the sum of the boundary
-sections is `e(M; σ)` times the fibre; with exceptional fibres of type `(αᵢ, βᵢ)` the same holds
-rationally. The examples worked out in full are products `S¹ × F`, the fibred solid tori, cable
-spaces, torus-knot exteriors (the right-handed trefoil exterior with its meridian as section has
-`e = −1/6`) and mapping tori of periodic surface homeomorphisms.
+add. In the first homology of a Seifert piece over an orientable base without exceptional fibres,
+the sum of the boundary sections is `e(M; σ)` times the fibre; with exceptional fibres of type
+`(αᵢ, βᵢ)` the same holds rationally. The examples worked out in full are products `S¹ × F`, the
+fibred solid tori, cable spaces, torus-knot exteriors (the right-handed trefoil exterior with its
+meridian as section has `e = −1/6`) and mapping tori of periodic surface homeomorphisms.
 
 For graph manifolds the roadmap proves: the Mayer–Vietoris computation of `H₁` from the pieces;
 when no piece is a solid torus, `π₁` is the fundamental group of the graph of groups with the
@@ -26,10 +26,11 @@ with incompressible torus boundary is a graph manifold exactly when all its JSJ 
 fibred; Waldhausen's uniqueness of the minimal decomposition up to isotopy and his classification,
 by decorated decomposition graphs, of the graph manifolds that are neither Seifert fibred nor torus
 bundles over the circle; and, for Neumann's plumbing graphs,
-that every graph manifold is plumbed, that `H₁` is the cokernel of the intersection matrix plus
-free parts, that the moves of Neumann's oriented plumbing calculus preserve the plumbed manifold,
-and Neumann's theorem that two plumbing graphs give orientation-preservingly homeomorphic manifolds
-exactly when they are related by these moves, with a unique normal form.
+that every graph manifold is plumbed and, for graphs whose vertices all have genus `≥ 0`, that
+`H₁` of a closed plumbed manifold is the cokernel of the intersection matrix plus free parts, that
+the moves of Neumann's oriented plumbing calculus preserve the plumbed manifold, and Neumann's
+theorem that two such graphs give orientation-preservingly homeomorphic closed manifolds exactly
+when they are related by these moves, with a unique normal form.
 
 Six neighbours matter most. [GeometricTopology](../GeometricTopology/README.md) supplies Seifert
 fibred spaces with their base orbifolds and classification (Layer 8.4), knot exteriors and Dehn
@@ -312,8 +313,10 @@ number `e(M)` of a closed Seifert fibred space. Prove:
   torus along its section (§1.4), the filling solid tori being regular fibred neighbourhoods. Then
   `e(M; σ) = e(M(σ))`.
 - **Homology.** In `H₁(M; ℤ)`, with `σⱼ` oriented by `σⱼ · h = +1` (orientation as `∂M`),
-  `Σⱼ σⱼ = Σᵢ qᵢ` and `αᵢ qᵢ + βᵢ h = 0` for every `i`. Hence `Σⱼ σⱼ = e(M; σ) · h` in
-  `H₁(M; ℚ)`, and in `H₁(M; ℤ)` when `M` has no exceptional fibres.
+  `αᵢ qᵢ + βᵢ h = 0` for every `i`. When the base is orientable, `Σⱼ σⱼ = Σᵢ qᵢ`; hence
+  `Σⱼ σⱼ = e(M; σ) · h` in `H₁(M; ℚ)`, and in `H₁(M; ℤ)` when `M` has no exceptional fibres.
+  When the base is nonorientable, `2h = 0` and the first relation is `Σⱼ σⱼ + 2 Σₗ aₗ = Σᵢ qᵢ`,
+  with the cross-cap generators `aₗ` of §2.7 and the representatives oriented as there.
 - **Closed comparison.** For `r = 0` and orientable base, `e(M)` agrees with GeometricTopology 8.4's
   Euler obstruction up to the dictionary of §2.6; for a circle bundle over a closed oriented
   surface it is the Euler number of the associated disc bundle (Convention 6).
@@ -326,6 +329,10 @@ number `e(M)` of a closed Seifert fibred space. Prove:
   is a global section exactly when `n = 0`. The homology identity reads `σ = n λ` in
   `H₁(D² × S¹) = ℤ λ`.
 - *Products.* `e(F × S¹; ∂F × {1}) = 0`, and the homology identity is `[∂F] = 0`.
+- *Möbius band base.* For the orientable circle bundle over the Möbius band,
+  `π₁ = ⟨a, h | a h a⁻¹ = h⁻¹⟩`, `H₁ = ℤ a ⊕ (ℤ/2) h`, and every boundary section is `±2a + n h`,
+  of infinite order, while `e(M; σ) · h` has order at most `2`: the identity without the cross-cap
+  term fails here.
 
 *Needs:* §§2.1–2.3, §1.4; GeometricTopology 8.4.
 
@@ -544,8 +551,9 @@ no edge is reduced also when `M` is a solid torus or `T² × [0, 1]` (compare Wa
 II, (6.2), whose pieces are circle bundles and solid tori). For the single piece `T² × [0, 1]`
 with a loop of monodromy `A ∈ SL₂(ℤ)` (the torus bundle `T_A`, §3.4), the condition on the loop
 says that `A` fixes no slope, that is `|tr A| ≠ 2`. A Seifert fibred `M` has a reduced datum with
-one piece, and §6.2 proves that an irreducible `M` with incompressible boundary that is not
-Seifert fibred has one, cut out by its minimal tori; a reducible graph manifold need not have one.
+one piece, and §6.2 proves that an irreducible graph manifold `M` with incompressible boundary
+that is not Seifert fibred has one, cut out by its minimal tori; a reducible graph manifold need
+not have one.
 
 **Checks.**
 - *Matching fibration.* Let `K` be the twisted `I`-bundle over the Klein bottle, with its two
@@ -692,14 +700,20 @@ boundary sections).
 ### 5.6 The moves
 
 Neumann's full list of moves R0–R8 ([Neu81], Proposition 2.1, as cited in Shirane [Shi24], §2.2)
-also covers orientation-reversing operations and non-orientable plumbed manifolds. Prove that each
-move of the oriented calculus, as selected from it in Némethi–Szilárd [NS12], §4.2.1, preserves
-`M(Γ)` up to orientation-preserving homeomorphism: R0(a) (reverse the signs of the non-loop edges
+includes moves that create or absorb vertices of negative genus, among them R2 (`ℝP²`-absorption)
+and R4 (unoriented handle absorption) (Van Why [VW25], §2.4). The oriented calculus that
+Némethi–Szilárd [NS12], §4.2.1, select from it is for graphs whose vertices all have genus `≥ 0`
+([NS12], §4.1.1). For such graphs, prove that each of its moves preserves `M(Γ)` up to
+orientation-preserving homeomorphism: R0(a) (reverse the signs of the non-loop edges
 at a vertex), R0(b)′, R1 (blowing down a `±1` vertex of genus `0` and valence at most two), R3
 (`0`-chain absorption), R5 (oriented handle absorption), R6 (splitting), R7 (Seifert graph
-exchange) and R2/4 (unoriented handle absorption followed by two `ℝP²`-extrusions), together with
-R8 (annulus absorption) and the arrow rules of [NS12], §4.2.8, for graphs with arrows. For blowing down a `ε`
-vertex (`ε = ±1`, genus `0`) of valence one or two in a tree, the neighbours' weights change by `−ε`.
+exchange) and R2/4 (unoriented handle absorption followed by two `ℝP²`-extrusions); for graphs with
+arrows, also the arrow rules of [NS12], §4.2.8, and R8 (annulus absorption), the latter for `M(Γ)`
+with the sections at the arrows forgotten, as for the dash-arrows of [NS12], §4.2.8: with the
+sections kept, absorbing a genus-`0` leaf `w` with one arrow into its neighbour `v` leaves the
+arrow's slope at distance `|e_w|` from the fibre of `v`, a boundary section only when
+`|e_w| = 1`. For blowing down a `ε` vertex (`ε = ±1`, genus `0`) of valence one or two in a tree,
+the neighbours' weights change by `−ε`.
 
 **Checks.**
 - *Blow-down.* The chain `(−1)` gives `S³`, the empty graph's manifold; the chain `(−2, −1)` blows
@@ -748,8 +762,10 @@ cutting along them, with a loop at each piece glued to itself, is reduced (§4.3
 `M` is Seifert fibred the minimal decomposition is empty. Every homeomorphism between two such
 manifolds that are not Seifert fibred is isotopic to one carrying the tori of a minimal
 decomposition to those of a minimal decomposition and fibre-preserving on every piece whose Seifert
-fibration is unique up to isotopy (GeometricTopology 8.4), that is, on every piece other than
-`T² × (0, 1)` and the twisted `I`-bundle over the Klein bottle. Under the hypothesis
+fibration is unique up to isotopy, that is, on every piece other than `T² × (0, 1)` and the twisted
+`I`-bundle over the Klein bottle ([Wal67], II, (10.1) Satz, whose exceptions with nonempty boundary
+are these two and the solid tori; GeometricTopology 8.4 lists the pieces with several fibrations
+up to fibre-preserving homeomorphism). Under the hypothesis
 `TauCeti.JSJTheorem`, `Suggested.lean` states the closed case of the uniqueness as
 `exists_ambientIsotopy_of_isMinimalGraphTorusDecomposition`.
 
@@ -782,9 +798,10 @@ determined by their fundamental groups.
 
 ### 6.4 Neumann's theorem and the normal form
 
-Prove Neumann's theorem [Neu81]: closed plumbed manifolds `M(Γ)`, `M(Γ')` are orientation-
-preservingly homeomorphic exactly when `Γ` and `Γ'` are related by the moves of §5.6 and their
-inverses ([Neu81], (3.2)(i), as cited in [NS12], §4.2.1); every plumbing graph reduces to
+Prove Neumann's theorem [Neu81] for plumbing graphs whose vertices all have genus `≥ 0`: closed
+plumbed manifolds `M(Γ)`, `M(Γ')` are orientation-preservingly homeomorphic exactly when `Γ` and
+`Γ'` are related by the moves of §5.6 and their inverses ([Neu81], (3.2)(i), as cited in [NS12],
+§§4.1.1 and 4.2.1); every plumbing graph reduces to
 Neumann's normal form ([Neu81], §4 and Theorem 4.1), and two graphs in normal form give
 orientation-preservingly homeomorphic manifolds exactly when they are isomorphic ([Neu81],
 Theorem 4.2), as restated in Van Why [VW25], Definition 2.14, Lemma 2.16 and Theorem 2.17, whose
@@ -926,7 +943,8 @@ identifies.
 - [NS12] A. Némethi, Á. Szilárd, *Milnor fiber boundary of a non-isolated surface singularity*,
   Lecture Notes in Math. 2037, Springer, 2012; arXiv:0909.0354 (section numbering of the arXiv
   version): §4.1.2 (the plumbing construction) (§5.2), Proposition 4.4.2 (§5.3), §5.3.5 (§5.4),
-  §4.2.1 (the oriented plumbing calculus and its sufficiency), §4.2.8 (arrows) (§§5.6, 6.4).
+  §4.1.1 (orientable plumbing graphs, genera `≥ 0`), §4.2.1 (the oriented plumbing calculus and
+  its sufficiency), §4.2.8 (arrows) (§§5.6, 6.4).
 - [Neu81] W. D. Neumann, *A calculus for plumbing applied to the topology of complex surface
   singularities and degenerating complex curves*, Trans. Amer. Math. Soc. 268 (1981), 299–344.
 - [NR78] W. D. Neumann, F. Raymond, *Seifert manifolds, plumbing, μ-invariant and orientation
@@ -937,8 +955,8 @@ identifies.
 - [Shi24] T. Shirane, *A note on combinatorial type and splitting invariants of plane curves*,
   arXiv:2409.07915: §2.2, citing [Neu81], Proposition 2.1, for the moves R0–R8 (§5.6).
 - [VW25] R. R. Van Why, *Non-affine Stein manifolds and normal crossing divisors*,
-  arXiv:2507.22290: Lemma 2.12, Definition 2.14, Lemma 2.16, Theorems 2.9 and 2.17, restating
-  [Neu81], §4, Theorems 3.1, 4.1 and 4.2 (§6.4).
+  arXiv:2507.22290: §2.4 (the moves R2 and R4) (§5.6); Lemma 2.12, Definition 2.14, Lemma 2.16,
+  Theorems 2.9 and 2.17, restating [Neu81], §4, Theorems 3.1, 4.1 and 4.2 (§6.4).
 - [Wal67] F. Waldhausen, *Eine Klasse von 3-dimensionalen Mannigfaltigkeiten I, II*, Invent. Math.
   3 (1967), 308–333; 4 (1967), 87–117: the definition (I, introduction), II, (6.2) (§4.3), II,
-  (8.1) Satz (§6.2), II, (9.1) and (9.4) Satz (§6.3).
+  (8.1) and (10.1) Satz (§6.2), II, (9.1) and (9.4) Satz (§6.3).
