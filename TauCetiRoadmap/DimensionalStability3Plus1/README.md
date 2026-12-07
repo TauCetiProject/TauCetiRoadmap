@@ -31,11 +31,11 @@ For `k > 0` and `r₀ > 0` with `radialForce L k d r₀ = 0`, prove `deriv (radi
 
 ### 1.4 Nonlinear ODE Lyapunov stability and instability (`d = 3`, `d = 4`, `d ≥ 5`)
 
-For the reduced radial system on `T*ℝ_(>0)` (`(r, v)' = (v, radialForce L k d r)` on `(0, ∞) × ℝ`, where the field is unbounded at `r = 0` and therefore does not extend `C¹` to all of `ℝ²`) with equilibrium `(r₀, 0)`:
-- For `d = 3` (`G'(r₀) < 0`, with eigenvalues `±i√(-G'(r₀))` of zero real part, so linearization does not apply), `r₀` is a nondegenerate minimum of the effective potential `U(r) = -k / ((d - 2) r^(d - 2))` (`U' = -G`), so `IntegrableSystems` §4.2 (with `m = 1`, `ℓ = L`, and `3 U' + r U'' = (4 - d) k r^(1 - d)`) gives a Lyapunov-stable (`IsLyapunovStable` of `LyapunovStabilityOfODEs` 1.2, non-asymptotic) equilibrium of the reduced system on `T*ℝ_(>0)`.
-- For `d = 4`, `L² = k` gives `G(r) = 0` for all `r > 0`, so `(r₀ + ε t, ε)` is a linearly drifting solution (unstable).
-- For `d ≥ 5` (`G'(r₀) > 0`), `r₀` is a nondegenerate maximum of the effective potential, so `BertrandsTheoremAndTheKeplerProblem` 1.2 gives instability (its `U = -1/r³` check is `d = 5`).
-*Source:* `SymplecticGeometry` / `IntegrableSystems` §4.2; `BertrandsTheoremAndTheKeplerProblem` 1.2.
+For the reduced radial system on `T*ℝ_(>0)` (`(r, v)' = (v, radialForce L k d r)` on `(0, ∞) × ℝ`, where the field is unbounded at `r = 0` and therefore does not extend `C¹` to all of `ℝ²`) with equilibrium `(r₀, 0)`, stability throughout (for `d = 3`, `d = 4`, `d ≥ 5`, and `4.1`) is `IsLyapunovStable` of `LyapunovStabilityOfODEs` 1.2 for the field `(r, v) ↦ (v, radialForce L k d r)` on `ℝ × ℝ` (the notion is local at `(r₀, 0)` and asks no regularity of the field at `r ≤ 0`):
+- For `d = 3` (`G'(r₀) < 0`, with eigenvalues `±i√(-G'(r₀))` of zero real part, so linearization does not apply), `r₀` is a nondegenerate minimum of the effective potential `U_L(r) = L² / (2 r²) + U(r)`, where `U(r) = -k / ((d - 2) r^(d - 2))` (`U_L' = -G`, and `U_L''(r₀) = (3 U'(r₀) + r₀ U''(r₀)) / r₀ = (4 - d) k r₀^(-d)`), so `IntegrableSystems` §4.2 (with `m = 1`, `ℓ = L`, and `3 U' + r U'' = (4 - d) k r^(1 - d)`) gives a non-asymptotically Lyapunov-stable equilibrium of the reduced system on `T*ℝ_(>0)`.
+- For `d = 4`, `L² = k` gives `G(r) = 0` for all `r > 0`, so `(r₀ + ε t, ε)` is a linearly drifting solution (not `IsLyapunovStable`).
+- For `d ≥ 5` (`G'(r₀) > 0`), `r₀` is a nondegenerate maximum of `U_L` (`U_L''(r₀) < 0`), so `BertrandsTheoremAndTheKeplerProblem` 1.2 gives instability (its `U = -1/r³` check is `d = 5`).
+*Source:* `SymplecticGeometry` / `IntegrableSystems` §4.2; `LyapunovStabilityOfODEs` 1.2; `BertrandsTheoremAndTheKeplerProblem` 1.2.
 
 ## Layer 2: Normed-plane unit circles and inscribed `n`-gon perimeter
 
@@ -72,7 +72,7 @@ Among `d ≥ 3` with `T, W > 0`, prove `BddBelowAllCouplings d T W ↔ d = 3`.
 ### 3.4 Unitary dilation group and `C_c^∞(ℝ^d \ {0})` quadratic-form classification (`coulombForm_three_ge`, `coulombForm_four_nonneg_iff`, `coulombForm_unbounded_of_five_le`)
 
 Using `QuantumFoundations` §8.1 (unitary dilation scaling of kinetic and homogeneous potential forms) and Hardy's inequality (`HardyHilbertAndCarlemanInequalities` for the radial reduction on `(0, ∞)`, and `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3 for the `d`-dimensional `C_c^∞(ℝ^d \ {0})` Hardy constant `(d - 2)² / 4`), classify the quadratic form `q_k(u) = ∫ |∇u|² - k ∫ |u|² / |x|^(d-2)` on `C_c^∞(ℝ^d \ {0})`:
-- `d = 3` (`coulombForm_three_ge`): bounded below by `-k² ‖u‖²` for every `k > 0` (from Hardy's constant `1/4` + Cauchy–Schwarz `W ≤ 2 ‖u‖ √T` and `3.2`: `T - k W ≥ T - 2 k ‖u‖ √T ≥ -k² ‖u‖²`; the bound `−k²‖u‖²` is not sharp; the sharp bound is `−(k²/4)‖u‖²`, from `HardyAndRellichInequalitiesInSeveralVariables` 1.1 at `p = 1, s = 0, n = 3` applied to `u²`).
+- `d = 3` (`coulombForm_three_ge`): bounded below by `-k² ‖u‖²` for every `k > 0` (from Hardy's constant `1/4` + Cauchy–Schwarz `W ≤ 2 ‖u‖ √T` and `3.2`: `T - k W ≥ T - 2 k ‖u‖ √T ≥ -k² ‖u‖²`; the bound `−k²‖u‖²` is not sharp; the sharp bound is `−(k²/4)‖u‖²`, from `HardyAndRellichInequalitiesInSeveralVariables` 1.1 at `p = 1, s = 0, n = 3` applied to `u²`; in `Suggested.lean`, `coulombForm_three_ge` is stated on all of `C_c^∞(ℝ³)` rather than `C_c^∞(ℝ³ \ {0})`, since `1/|x|` is locally integrable in `ℝ³`).
 - `d = 4` (`coulombForm_four_nonneg_iff`): nonnegative on `C_c^∞(ℝ⁴ \ {0})` if and only if `k ≤ (4 - 2)² / 4 = 1`.
 - `d ≥ 5` (`coulombForm_unbounded_of_five_le`): unbounded below relative to `‖u‖²` for every `k > 0` (by dilation scaling `λ² T - k λ^(d - 2) W → -∞`).
 *Source:* Landau–Lifshitz §35; `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3; `QuantumFoundations` §8.1.
@@ -97,6 +97,9 @@ Verify that `d = 4` fails both criteria (linearly drifting circular-orbit pertur
 
 ## Exact supplier contracts
 
+### From `LyapunovStabilityOfODEs`
+- `LyapunovStabilityOfODEs` 1.2: the definition `IsLyapunovStable f x₀`.
+
 ### From `IntegrableSystems` and `BertrandsTheoremAndTheKeplerProblem`
 - `IntegrableSystems` §4.2: nondegenerate minimum of the effective potential gives a Lyapunov-stable equilibrium of the reduced system on `T*ℝ_(>0)` (used for `d = 3` in 1.4).
 - `BertrandsTheoremAndTheKeplerProblem` 1.2: instability at a nondegenerate maximum of the effective potential on `T*ℝ_(>0)` (used for `d ≥ 5` in 1.4).
@@ -106,7 +109,7 @@ Verify that `d = 4` fails both criteria (linearly drifting circular-orbit pertur
 
 ### From `HardyHilbertAndCarlemanInequalities` and `HardyAndRellichInequalitiesInSeveralVariables`
 - `HardyHilbertAndCarlemanInequalities` (`hardy_deriv_le`): half-line Hardy inequality `∫₀^∞ |F'(x)|² dx ≥ (1 / 4) ∫₀^∞ |F(x) / x|² dx` under the hypothesis that `F` is absolutely continuous on every `[a, b] ⊂ (0, ∞)` with `F(x) → 0` as `x → 0⁺` (used for the radial reduction).
-- `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3 (`p = 2, s = 0`, constant `(2 / (d - 2))²`): `d`-dimensional `C_c^∞(ℝ^d \ {0})` Hardy inequality on `C_c^∞(ℝ^d \ {0})` for `d ≥ 3` (needed for `d = 4` non-radial functions in 3.4).
+- `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3 (`p = 2, s = 0`, constant `(2 / (d - 2))²`): `d`-dimensional Hardy inequality on `C_c^∞(ℝ^d \ {0})` for `d ≥ 3` (needed for `d = 4` non-radial functions in 3.4).
 
 ## Provenance
 
