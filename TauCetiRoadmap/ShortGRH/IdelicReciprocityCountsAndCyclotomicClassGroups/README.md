@@ -1098,29 +1098,30 @@ same way, Hilbert 90 for `Ω` (2.4) making `H²(Γ, μ_n) → H²(Γ, Ω^×)` in
 For (a): by CrystallineRepresentationsAndKisinModules §4.2 (a), `Z_f(L)` is finitely generated over `ℤ_ℓ`, and it is
 torsion-free as a group of maps to `L`; so it is free of rank `d + n·#{u ∈ J : u < 0}`, `J` the multiset of the `d`
 jumps of `L` over `ℤ_ℓ` (§4.1 (b) there). By §3.4 (e) there, with `c = 1`, the jumps of `L′` are the `−u − 1`, `u ∈ J`,
-and `−u − 1 < 0` exactly when `u ≥ 0`; so the ranks of `Z_f(L)` and `Z_f(L′)` add up to `2d + nd`, and `[Z_f(T) : ℓ^m
-Z_f(T)] = ℓ^{m·rank Z_f(T)}` for `T = L, L′`.
+and `−u − 1 < 0` exactly when `u ≥ 0`; so the ranks of `Z_f(L)` and `Z_f(L′)` add up to `2d + nd`, and
+`[Z_f(T) : ℓ^m Z_f(T)] = ℓ^{m·rank Z_f(T)}` for `T = L, L′`.
 For (b): let `Ȳ` be the image of `Y` in `H¹(K, V̄^*)`. By (1), `Y^⊥` is the preimage in the continuous cocycles `Γ → V̄`
-of the annihilator of `Ȳ` under the local Tate pairing, so `#Y^⊥ = #B¹(Γ, V̄)·#H¹(K, V̄)/#Ȳ`, while `#Y ≤ #Ȳ·#B¹(Γ,
-V̄^*)`. With `#B¹(Γ, N) = #N/#H⁰(K, N)`, `#H²(K, V̄) = #H⁰(K, V̄^*)` (perfectness in degrees `0` and `2`) and the Euler
-characteristic `#H¹(K, V̄) = #H⁰(K, V̄)·#H²(K, V̄)·ℓ^{n·md}` (`TauCeti.ClassFieldTheory.eulerCharacteristic_mixed`),
-this gives `#Y^⊥·#Y ≤ #V̄·#V̄^*·ℓ^{mdn} = ℓ^{md(2+n)}`, and all these orders are powers of `ℓ`.
+of the annihilator of `Ȳ` under the local Tate pairing, so `#Y^⊥ = #B¹(Γ, V̄)·#H¹(K, V̄)/#Ȳ`, while
+`#Y ≤ #Ȳ·#B¹(Γ, V̄^*)`. With `#B¹(Γ, N) = #N/#H⁰(K, N)`, `#H²(K, V̄) = #H⁰(K, V̄^*)` (perfectness in degrees `0` and
+`2`) and the Euler characteristic `#H¹(K, V̄) = #H⁰(K, V̄)·#H²(K, V̄)·ℓ^{n·md}`
+(`TauCeti.ClassFieldTheory.eulerCharacteristic_mixed`), this gives `#Y^⊥·#Y ≤ #V̄·#V̄^*·ℓ^{mdn} = ℓ^{md(2+n)}`, and all
+these orders are powers of `ℓ`.
 For (c): let `H_f = H ∩ Z_f(L′)` and `Y_H` the group of the reductions modulo `ℓ^m` of its elements, continuous cocycles
 of `V̄′ = V̄^*` (§4.1 (d) there). By the hypothesis and (1), `S + q(Z_f(L)) ⊂ Y_H^⊥`. By §4.1 (d) there, `c ↦ q∘c` has
 kernel `ℓ^m Z_f(L)`, so `#q(Z_f(L)) = [Z_f(L) : ℓ^m Z_f(L)]`, and likewise `#Y_H = [H_f + ℓ^m Z_f(L′) : ℓ^m Z_f(L′)]`.
-By (b) and (a), `#Y_H^⊥·#Y_H` divides `[Z_f(L) : ℓ^m Z_f(L)]·[Z_f(L′) : ℓ^m Z_f(L′)]`; hence `[S : S ∩ q(Z_f(L))] = [S +
-q(Z_f(L)) : q(Z_f(L))]` divides `#Y_H^⊥/#q(Z_f(L))`, which divides `[Z_f(L′) : H_f + ℓ^m Z_f(L′)]`, a divisor of
-`[Z_f(L′) : H_f]` when that index is finite; when it is infinite, (c) asserts nothing, an infinite index being read as
-`0`.
+By (b) and (a), `#Y_H^⊥·#Y_H` divides `[Z_f(L) : ℓ^m Z_f(L)]·[Z_f(L′) : ℓ^m Z_f(L′)]`; hence
+`[S : S ∩ q(Z_f(L))] = [S + q(Z_f(L)) : q(Z_f(L))]` divides `#Y_H^⊥/#q(Z_f(L))`, which divides
+`[Z_f(L′) : H_f + ℓ^m Z_f(L′)]`, a divisor of `[Z_f(L′) : H_f]` when that index is finite; when it is infinite, (c)
+asserts nothing, an infinite index being read as `0`.
 For (d): let `Γ = Gal(Ω/k)`. `k` is henselian, as `Γ` fixes `A`; so `Ω ∩ k̂ = k`, by Krasner's lemma `Ω·k̂` is an
 algebraic closure of `k̂`, and restriction is an isomorphism of topological groups from `Gal(Ω·k̂/k̂)` onto `Γ`, under
 which the continuous cocycles with values in `M` and in `Hom(M, Ω^×)` and their cup products correspond. `k̂` is finite
-over `ℚ_p`, `p` the residue characteristic, and the count of (b), with `M` in place of `V̄`, gives `#X·#W ≤ #B¹(Γ,
-Hom(M, Ω^×))·#B¹(Γ, M)·#H¹(k̂, M) = #M²·p^{[k̂ : ℚ_p]·v_p(#M)}`; the last factor is `#M^d` if `p = l`, as then `#(𝒪/l) =
-l^{[k̂ : ℚ_l]}`, and it is `1` if `p ≠ l`, as then `d = 0`. The two counts at the end of (d) follow from the Euler
-characteristic of `μ_n`, with `#H⁰ = #μ_n(k)` and `#H² = n`, and from Kummer theory for `Ω/k` (Hilbert 90, 2.4), `H¹(Γ,
-μ_n) ≅ k^×/k^{×n}`: `#(k^×/k^{×n}) = #μ_n(k)·n·#(𝒪/n)`, and the continuous cocycles `Γ → Ω^×` killed by `n`, which take
-their values in `μ_n`, number `#H¹(Γ, μ_n)·n/#μ_n(k) = n²·#(𝒪/n)`.
+over `ℚ_p`, `p` the residue characteristic, and the count of (b), with `M` in place of `V̄`, gives
+`#X·#W ≤ #B¹(Γ, Hom(M, Ω^×))·#B¹(Γ, M)·#H¹(k̂, M) = #M²·p^{[k̂ : ℚ_p]·v_p(#M)}`; the last factor is `#M^d` if `p = l`,
+as then `#(𝒪/l) = l^{[k̂ : ℚ_l]}`, and it is `1` if `p ≠ l`, as then `d = 0`. The two counts at the end of (d) follow
+from the Euler characteristic of `μ_n`, with `#H⁰ = #μ_n(k)` and `#H² = n`, and from Kummer theory for `Ω/k` (Hilbert
+90, 2.4), `H¹(Γ, μ_n) ≅ k^×/k^{×n}`: `#(k^×/k^{×n}) = #μ_n(k)·n·#(𝒪/n)`, and the continuous cocycles `Γ → Ω^×` killed by
+`n`, which take their values in `μ_n`, number `#H¹(Γ, μ_n)·n/#μ_n(k) = n²·#(𝒪/n)`.
 
 Let `ℓ` be a prime, `Γ` a topological group with an open embedding into `G_{ℚ_ℓ}`, of index `n` (so `Γ` is the absolute
 Galois group of a finite extension of `ℚ_ℓ` of degree `n`), `O` as in the Conventions, `L`, `L′` potentially crystalline
