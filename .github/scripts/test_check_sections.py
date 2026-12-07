@@ -248,6 +248,24 @@ class CheckSectionsTest(unittest.TestCase):
         self.write(root, "Beta", BETA + "\nMore text.\n")
         self.assertEqual(run("--base", "HEAD")[0], 0)
 
+    def test_lost_alias(self) -> None:
+        # an id a unit carries besides its name, through a range heading (`2.3` of `2.1–2.3`) or a heading's
+        # parenthesis (`B2.4`), is lost when the heading drops it: its untouched citers are read
+        beta = "# Roadmap: beta\n\n### 2.1–2.3 Joined supplier\n\n*Needs:* none.\n\n### 2.4 Other (B2.4)\n\n*Needs:* none.\n"
+        delta = "# Roadmap: delta\n\n### 1.1 Uses beta\n\n*Needs:* Beta §2.3; Beta §B2.4.\n"
+        root = self.tree("lost-alias", {"Beta": beta, "Delta": delta})
+        run, env = self.command(root)
+        self.commit(root, env)
+        self.write(root, "Beta", beta.replace("2.1–2.3", "2.1–2.2").replace(" (B2.4)", ""))
+        code, output = run("--base", "HEAD")
+        self.assertEqual(code, 1, output)
+        note = " (the id was removed by TauCetiRoadmap/Beta/README.md)"
+        for ident in ("2.3", "B2.4"):
+            self.assertIn(f"UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §{ident}: ", output)
+        self.assertEqual(output.count(note), 2, output)
+        self.assertEqual(cs.unit_ids("TauCetiRoadmap/Beta", beta.encode()),
+                         {"Beta §2.1", "Beta §2.2", "Beta §2.3", "Beta §2.4", "Beta §B2.4"})
+
     def test_deleted_supplier(self) -> None:
         # Beta's README is deleted, its citers untouched: their references to it are new, as for a lost id
         delta = "# Roadmap: delta\n\n### 1.1 Uses beta\n\n*Needs:* Beta §1.1.\n"

@@ -29,8 +29,8 @@ is 1 when an error is printed, 2 on a usage error.
 With `--base REV`, a commit of the local repository, it reads the READMEs at REV as well and prints only
 the findings that are new in a README whose text differs from REV: a cycle group with a unit of such a
 README whose units were not all in one cycle group at REV; any other finding that REV did not have for the
-same unit (and reference or reason), line numbers aside. When a changed README loses a unit id that REV
-has, the READMEs that cite its roadmap are read too, and a reference of theirs to the lost id is new,
+same unit (and reference or reason), line numbers aside. When a changed README loses an id of a unit that
+REV has (its name, an alias in its heading's parenthesis, or an id of its range heading), the READMEs that cite its roadmap are read too, and a reference of theirs to the lost id is new,
 with the README that removed it named at the end of the line. A README the change deletes loses every id
 it had, and its roadmap's name is still read where it is cited; one moved to `Completed/` (the archived
 roadmap with its id) loses only the ids the archived README does not define. With `--roadmap`, only the named
@@ -173,11 +173,22 @@ def summary(found: list[Finding], errors: int, what: str) -> str:
 
 
 def unit_ids(rel: str, data: bytes) -> set[str]:
-    """Each unit of the README as a citation from another roadmap names it (`Name §1.2`, `Name Layer 3`)."""
+    """Each id a citation from another roadmap names a unit of the README by (`Name §1.2`, `Name Layer 3`): its
+    name, its aliases (`(A1.1)`), and each id of a range heading that resolves to it (`2.3` of `### 2.1–2.3`)."""
     name = rel.rsplit("/", 1)[-1]
     rm = gu.Roadmap(name, "", rel, data.decode("utf-8", "replace"), False)
-    keys = (rm.unit_name(u)[0] for u in rm.units().values())
-    return {f"{name} {gu.label_of(*k)}" for k in keys if k is not None}
+    out = set()
+    for u in rm.units().values():
+        key, _how, aliases = rm.unit_name(u)
+        if key is not None:
+            out.add(f"{name} {gu.label_of(*key)}")
+        kind, label = rm.row(u.line)
+        members = gu._range_members(label) if kind == "heading" else ()
+        for ident in [*aliases, *members]:
+            d = rm.readme.find_definition(ident, False)
+            if d is not None and d[0] == u.line:
+                out.add(f"{name} {gu.label_of('section', ident)}")
+    return out
 
 
 def citing(now: dict[str, bytes], names: set[str]) -> set[str]:
@@ -219,7 +230,7 @@ def against(base: str, layer_limit: int, strict: bool, only: set[str] | None = N
         archived = archived_as(old_root, removed)
         was = findings(old_root, touched - new_readmes, layer_limit) if touched - new_readmes else []
     completed = readmes_at(ROOT, gu.COMPLETED_DIR)
-    lost = {}                       # a unit REV has and the change removes or renumbers -> the README
+    lost = {}                       # an id REV has and the change removes or renumbers -> the README
     for rel in touched - new_readmes:
         lost.update(dict.fromkeys(unit_ids(rel, then[rel]) - unit_ids(rel, now[rel]), rel))
     for rel in removed:

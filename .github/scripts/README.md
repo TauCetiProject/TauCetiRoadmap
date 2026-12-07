@@ -205,8 +205,9 @@ id, a directory name or a path:
 what is new in the READMEs whose text differs: a cycle group with a unit in
 one of them whose units were not all in one group at `REV`, and any other
 finding that `REV` did not have for the same unit and reference or reason,
-line numbers aside. When a changed README loses a unit id that `REV` has (a
-section removed or renumbered), the READMEs that cite its roadmap are read
+line numbers aside. When a changed README loses an id of a unit that `REV`
+has (a section removed or renumbered, an alias dropped from a heading's
+parenthesis, a range heading shortened), the READMEs that cite its roadmap are read
 too, and their references to the lost id are new, each line ending with the
 README that removed it. A README the change deletes loses all its ids, and
 its roadmap's name is still read where it is cited; one moved to `Completed/`
