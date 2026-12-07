@@ -1,6 +1,14 @@
 # The umbrella GRH, for `tauceti work --roadmap-only GRH`: the roadmap areas that the roadmaps
-# under TauCetiRoadmap/ShortGRH/ need. To keep the work to the items of the target list, give the
-# worker that list as well:
+# under TauCetiRoadmap/ShortGRH/ need. With `--roadmap-only GRH` alone the worker authors in a
+# member it draws, preferring the targets of its `sections`. The target list alone keeps new
+# authoring to its items: a round takes an open item of the list whose needs are done, and when
+# the list offers none, it authors nothing:
+#
+#   tauceti work --roadmap-targets umbrellas/GRH-targets.md
+#
+# Adding `--roadmap-only GRH` takes the items only from the members that exist as roadmap areas,
+# scopes the maintenance of open pull requests to the members, as `--roadmap-only` does to an
+# area, and names the umbrella and its description in the agent's prompt:
 #
 #   tauceti work --roadmap-only GRH --roadmap-targets umbrellas/GRH-targets.md
 #
@@ -24,7 +32,10 @@
 # name in front in an area of several roadmaps. The root's area has no `sections`: with
 # `--roadmap-only` alone all of it is in scope, the layers that `exclude_layers` sets outside the
 # goal included, though of their units only those the goal needs are items of the target list.
-# `targets` is the target list that orders the work, item by item.
+# `targets` is the target list that orders the work, item by item. Finishing the target list
+# establishes the goal. It need not complete every roadmap of the members: a unit of a member that
+# the goal does not need, such as one of a layer that `exclude_layers` sets outside the goal, is
+# no item of the list.
 
 description = "The generalized Riemann hypothesis (GRH), the Riemann hypothesis for Dirichlet L-functions: the family ShortGRH and the roadmaps it cites. Follow the roadmaps; results may be generalised and proved by other routes, and the formal Lean proof is not to be copied. Only where a roadmap of that family is demonstrably wrong or misses a step, and the formal proof shows what is right, correct it in a form consistent with the formal proof and say so in the pull request."
 goal = "the Riemann hypothesis for Dirichlet L-functions, the end theorems of the roadmap family ShortGRH: for every Dirichlet character χ and every s with Re s > 1/2, L(s, χ) ≠ 0 unless χ is principal and s = 1. For the trivial character this is the Riemann hypothesis for the Riemann zeta function, Mathlib's `RiemannHypothesis`."
@@ -67,6 +78,8 @@ sections = [
   "§A3.3",
   "§A3.4",
   "§A3.5",
+  "§A3.6",
+  "§A3.7",
   "§A4.1",
   "§A4.5",
   "§A6.1",
@@ -843,6 +856,13 @@ sections = [
 ]
 
 [[area]]
+name = "EquivariantIntersectionTheory"
+sections = [
+  "§1.1",
+  "§1.4",
+]
+
+[[area]]
 name = "EtaleCohomologyFoundations"
 sections = [
   "§G.1",
@@ -1213,6 +1233,20 @@ sections = [
 ]
 
 [[area]]
+name = "JacobianChallenge"
+sections = [
+  "§A.1",
+  "§A.2",
+  "§A.3",
+  "§B.1",
+  "§B.2",
+  "§B.3",
+  "§B.4",
+  "§C.1",
+  "§C.2",
+]
+
+[[area]]
 name = "KleinianGroups"
 sections = [
   "§3.1",
@@ -1375,9 +1409,19 @@ sections = [
 [[area]]
 name = "ModularCurves"
 sections = [
+  "§0.1",
   "§0.2",
   "§0.3",
   "§0.5",
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.4",
+  "§1.5",
+  "§2.1",
+  "§2.3",
+  "§2.4",
+  "§2.5",
 ]
 
 [[area]]

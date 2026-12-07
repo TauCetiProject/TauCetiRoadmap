@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"NoncommutativeAndEquivariantIwasawa","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"p-valuations (0.7), Iwasawa series, radical formula (0.4), filtered global dimension (0.5), Brumer and later homological sections","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"f55521c81faca2d3da2fa43fd31b2881632bb9e667f2414e41ecf928247b04eb","roadmap":"NoncommutativeAndEquivariantIwasawa","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: NoncommutativeAndEquivariantIwasawa
+
+This file documents the status of the NoncommutativeAndEquivariantIwasawa roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Only Layer 0 has started. Its group-theoretic opening is largely in place: uniform groups, ordered coordinates and the group-side model of compact `p`-adic analytic groups. Freeness over open subgroups, the locality criterion and noetherian lifting for filtered rings also landed. `p`-valuations, Iwasawa series, homological dimension and everything from Layer 1 onwards have not begun.
+
+### Named results
+
+- **The uniformity criterion** — a topologically finitely generated pro-`p` group is uniform exactly when it is powerful and the successive indices of its lower `p`-series are constant; in that case each index is `p^d`, and `d` is `log_p [G : G^p]` ([`isUniform_iff_isPowerful_and_relIndex_eq`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ProP/Uniform.html#TauCeti.IsProP.isUniform_iff_isPowerful_and_relIndex_eq)).
+- **Ordered coordinates of a uniform group** — for a uniform group of dimension `d` with minimal generators `u₁, …, u_d`, the map `x ↦ u₁^{x₁}⋯u_d^{x_d}` is a homeomorphism `ℤ_p^d → G` that carries `p^n ℤ_p^d` onto `G^{p^n}` ([`IsUniform.padicPowProdHomeomorph`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ProP/Uniform/OrderedCoordinates.html#TauCeti.IsUniform.padicPowProdHomeomorph)).
+- **Powerful groups are virtually uniform** — in a topologically finitely generated powerful pro-`p` group, every sufficiently deep term of the lower `p`-series is uniform (Dixon–du Sautoy–Mann–Segal, Theorem 4.2), which supplies open uniform subgroups inside any neighbourhood of the identity ([`IsPowerful.eventually_isUniform_pLowerCentralSeries`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ProP/Uniform.html#TauCeti.IsPowerful.eventually_isUniform_pLowerCentralSeries)).
+- **The locality criterion for Iwasawa algebras** — over a local ring in which `p` is not a unit, the completed group algebra of a profinite group is local exactly when the group is pro-`p` ([`completedGroupAlgebra.isLocalRing_iff_isProP`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/LocalRing.html#TauCeti.completedGroupAlgebra.isLocalRing_iff_isProP)). This covers both the integral and the residual forms of the roadmap's `iwasawa_isLocal_iff_pro_p`.
+- **Noetherian lifting from the associated graded ring** — a ring with a complete separated decreasing ideal filtration is left (respectively right) noetherian when its associated graded ring is ([`AlgFiltration.isNoetherianRing_of_isNoetherianRing_associatedGraded`](https://taucetiproject.org/docs/TauCeti/RingTheory/FilteredAlgebra/AssociatedGraded/Noetherian.html#TauCeti.AlgFiltration.isNoetherianRing_of_isNoetherianRing_associatedGraded)).
+
+### Notable definitions and infrastructure
+
+- **Uniform groups** ([`IsUniform`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ProP/Uniform.html#TauCeti.IsUniform)) are pro-`p`, topologically finitely generated, torsion-free and powerful, with the fourth-power condition at `p = 2`. The predicate is stable under isomorphism and finite products and passes to the canonical power subgroups `G^{p^n}`. Every later statement about Iwasawa algebras of analytic groups is phrased through it.
+- **Compact `p`-adic analytic groups** ([`IsCompactPAdicAnalytic`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/PAdicAnalytic.html#TauCeti.IsCompactPAdicAnalytic)) are defined as profinite groups with an open normal uniform subgroup. They have a [dimension](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/PAdicAnalytic.html#TauCeti.padicAnalyticDim) that does not depend on that subgroup, and the class is closed under open subgroups and quotients. This is the standing hypothesis of the Brumer and canonical Ore theorems.
+- **The coset basis and restriction map** ([`completedGroupAlgebra.restrict`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/Restrict.html#TauCeti.completedGroupAlgebra.restrict)) make the completed group algebra [free over an open subgroup](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/CosetBasis.html#TauCeti.completedGroupAlgebra.free_of_isOpen), on either side, with rank equal to the index. Finite generation therefore transfers between the two algebras, which Layer 1 needs throughout.
+
+### Roadmap coverage
+
+In Layer 0, §0.1 (constant lower `p`-series indices) and §0.6 (ordered coordinates) are done, apart from the congruence-subgroup and Heisenberg examples among §0.1's checks and §0.6's comparison with the §0.7 valuation. §0.2 has the group model, its dimension, the open-subgroup and quotient closure and the open normal pro-`p` subgroup, but not `analytic_exists_open_uniform` or the analytic-structure converse. §0.3 has the coset bases, rank and finite-generation transfer, but not the crossed-product form or the coefficient-change squares. §0.4 has the locality criterion, but not the Jacobson radical formula or semilocality. §0.5 has noetherian and domain lifting, but not the global-dimension bound, the grade comparison or Auslander regularity. §§0.7–0.15, F.1 and F.2 are untouched. Layers 1 through 7 are untouched.
+
+## The frontier
+
+- **Finite-rank `p`-valuations (§0.7)** — the explicit valuation `ω_U` on a uniform group, ordered bases and saturation. This is the prerequisite for the ordered Iwasawa series of §0.8, for comparing the group-side model with an actual analytic structure (§0.2) and for §0.6's last item.
+- **The radical formula (§0.4)** — `J(Λ_O(G)) = q⁻¹(J(k[G/U]))` and semilocality. The nilpotence input of the proof's first step is already proved: the augmentation ideal of a finite `p`-group algebra is nil in characteristic `p`, and nilpotence lifts along a central `p`-element. Layer 2's `K₀` comparisons need this result.
+- **The canonical Ore set and the central `ℤ_p` (§§1.1–1.2)** — their stated prerequisites are §0.2 and PadicMeasuresIwasawaAlgebras §1.7, so Layer 1 can open now. §1.4 additionally uses §0.3, which is in place.
+- **Homological transfer for filtered rings (§0.5)** — `filtered_gldim_le`, `filtered_grade_ge` and the Auslander-regular transfer under Venjakob's closure condition. With §§0.8–0.9 and F.1, these feed Brumer's global-dimension theorem (§0.11).
+- **Ordered Iwasawa series (§0.8)** — identifying `O[[U]]` with ordered power series in the `u_i − 1` through the coordinates already built; this needs §0.7.

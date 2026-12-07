@@ -2084,9 +2084,22 @@ A table of the layer's internal needs.
         text = (root / "umbrellas" / "GRH.toml").read_text(encoding="utf-8")
         umbrella = tomllib.loads(text)
         assert umbrella["exclude_layers"] == [COMPARISON], umbrella       # written by hand, kept
-        # the header names the invocation that keeps to the items, and says that `--roadmap-only`
-        # alone still takes the excluded layers of the root
+        # the header says what `--roadmap-only` alone does, names the target list alone, which keeps new
+        # authoring to the items, and with the umbrella, and says what the umbrella adds; it says that
+        # `--roadmap-only` alone still takes the excluded layers of the root, and that finishing the list
+        # establishes the goal but need not complete every roadmap of the members
+        assert "With `--roadmap-only GRH` alone the worker authors in a member it draws, preferring the targets of " \
+               "its `sections`." in comment_text(text), text
+        assert "#   tauceti work --roadmap-targets umbrellas/GRH-targets.md" in text.splitlines(), text
         assert INVOCATION in text.splitlines(), text
+        assert "The target list alone keeps new authoring to its items: a round takes an open item of the list " \
+               "whose needs are done, and when the list offers none, it authors nothing:" in comment_text(text), text
+        assert "Adding `--roadmap-only GRH` takes the items only from the members that exist as roadmap areas, " \
+               "scopes the maintenance of open pull requests to the members, as `--roadmap-only` does to an area, " \
+               "and names the umbrella and its description in the agent's prompt:" in comment_text(text), text
+        assert "Finishing the target list establishes the goal. It need not complete every roadmap of the members: " \
+               "a unit of a member that the goal does not need, such as one of a layer that `exclude_layers` sets " \
+               "outside the goal, is no item of the list." in comment_text(text), text
         assert "A layer under TauCetiRoadmap/Fam/ whose heading's title is one of `exclude_layers` is outside the " \
                "goal with every unit in it that the goal does not need, and what those need is not followed; a unit " \
                "of such a layer that a unit of the goal needs is in the goal, with what it needs." \
@@ -2875,6 +2888,16 @@ The comparison, stated in one piece.
         code, check = self.run_script(root=self.root / "messages")
         assert code == 1 and "names a unit of a layer that an umbrella's `exclude_layers` names, in a form the " \
                              "generator does not read" in check, check
+        # the advice records a real need in a form that is read, says that taking the title out of
+        # `exclude_layers` does not record it, and has a need stated in error corrected
+        assert "in a form that is not read: if the need is real, write `§2.1` on a *Needs:* line of the unit that " \
+               "needs it; if it is stated in error, correct it" in output, output
+        assert "A real need is recorded by naming the unit in a form that is read (`Layer 8`, `§8.1`, " \
+               "`FamRoute §8.1` on the *Needs:* line of the unit that needs it); it is then followed like any other " \
+               "need. Taking a title out of `exclude_layers` does not record the need, and it lifts only that " \
+               "title's exclusion in the root's roadmaps: a layer of that title inside another layer that " \
+               "`exclude_layers` still names stays excluded. A need stated in error is corrected instead: reword the " \
+               "sentence so that it names no such unit." in check, check
         rest = stats.replace("layers outside the goal (exclude_layers)", "")
         assert "outside the goal" not in output + check + rest, (output, check, stats)
 
@@ -3004,6 +3027,28 @@ The comparison, stated in one piece.
             code, output = self.run_script("--validate", "--base", str(base), root=root)
             named = [line for line in output.splitlines() if line.startswith("error: ")]
             assert code == 1 and len(named) == 1 and f"error: umbrellas/{new}" in named[0], (name, output)
+
+    def test_taking_a_title_out_of_exclude_layers_lifts_only_that_titles_exclusion(self) -> None:
+        # as the advice above says: Layer 3 lies in Layer 2, both titles excluded; taking out the inner title
+        # alone leaves 3.1 excluded by the outer layer, and taking out both brings it into the goal
+        route = """# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+## Layer 2: Outer
+
+### 2.1 Outer target
+
+### Layer 3: Inner
+
+#### 3.1 Inner target
+"""
+        for name, titles, inner in (("lift-none", '"Outer", "Inner"', False), ("lift-inner", '"Outer"', False),
+                                    ("lift-both", "", True)):
+            code, output, items, _stats = self.minimal(name, route, UMBRELLA + f"exclude_layers = [{titles}]\n")
+            assert code == 0 and ("FamRoute.3.1" in items) == inner, (titles, output, sorted(items))
 
     def test_a_needs_line_under_a_layers_heading_is_no_units(self) -> None:
         # a *Needs:* line right under the heading of a layer that has sections is no unit's, and so is a subsection
@@ -3163,6 +3208,8 @@ Gamma §1.1.
         assert "exclude_layers" not in text, text
         assert INVOCATION in text.splitlines(), text
         assert "The root's area has no `sections`: all of it is in scope." in comment_text(text), text
+        assert "It need not complete every roadmap of the members: a unit of a member that the goal does not need " \
+               "is no item of the list." in comment_text(text), text
         code, output = self.run_script("--stats", root=root)
         assert "exclude_layers" not in output, output
         # a key that names no layer of the tree changes no item
@@ -3811,6 +3858,73 @@ Gamma §2.1.
         code, output = self.run_script("--stats", root=root)
         assert "followed: TauCetiRoadmap/Fam/FamOther/README.md:16: FamOther.1.1 needs FamRoute §8.1, in FamRoute " \
                f"Layer 8 ({COMPARISON})\n" in output and "needs of them from the goal, followed: 1\n" in output, output
+
+    def test_headings_pair_fences_as_the_reader_does(self) -> None:
+        # the heading scanner and the reader take the blocks of a README from its own lines: a block of four backticks
+        # holding a line of three ends at the next line of four, so the *Needs:* paragraph and the heading after it
+        # are live; backticks do not close a tilde fence, nor does a shorter fence or one with text after it close a
+        # fence, and a longer one does; three backticks with a backtick after them open nothing, nor does a fence at
+        # four spaces; an empty block hides nothing; an unclosed one runs to the end; a heading in a block defines no
+        # unit and a *Needs:* line in one needs nothing; a fence closes before a CRLF line break; a roadmap's name
+        # in code font after backticks, the README's own name in words on a line of a block, or a name in words
+        # whose line break the reader moves, changes no block of the reader. Each line with text is a row of
+        # `definitions` exactly when the reader's text keeps it
+        def other(body, eol="\n"):
+            readme = "# Roadmap: other\n\n### 1.1 Cites the route\n\n" + body
+            return adversarial_family(**{"Fam/FamOther": readme.replace("\n", eol)})
+        fixture = "````markdown\n```\n````\n\n*Needs:* FamRoute §8.1."
+        alpha, after = "*Needs:* Alpha §1.2.\n\n", "\n\n### 1.3 After the block\n\n*Needs:* FamRoute §9.1.\n"
+        live = {"FamOther.1.1": ["FamRoute.8.1"], "FamOther.1.3": ["FamRoute.9.1"]}
+        behind = {"FamOther.1.1": ["Alpha.1.2"], "FamOther.1.3": ["FamRoute.9.1"]}
+        cases = [("four backticks holding three", other(fixture + after), live),
+                 ("a tilde fence holding backticks", other(alpha + "~~~\n```\n### 1.2 Inside\n~~~" + after), behind),
+                 ("a shorter closing fence", other(alpha + "````\n```\n### 1.2 Inside\n````" + after), behind),
+                 ("a longer closing fence", other(alpha + "```\n### 1.2 Inside\n`````" + after), behind),
+                 ("a closing fence with text after it", other(alpha + "```\n``` text\n### 1.2 Inside\n```" + after),
+                  behind),
+                 ("a backtick after three", other(alpha + "```x``` is code." + after), behind),
+                 ("a fence at four spaces", other(alpha + "    ```\n### 1.2 Not in a block\n    ```" + after),
+                  {**behind, "FamOther.1.2": []}),
+                 ("an empty block", other(alpha + "```\n```" + after), behind),
+                 ("a heading and a *Needs:* line in a block",
+                  other(alpha + "```markdown\n### 1.2 An example\n\n*Needs:* FamRoute §8.1.\n```" + after), behind),
+                 ("an unclosed block", other(alpha + "```" + after), {"FamOther.1.1": ["Alpha.1.2"]}),
+                 ("CRLF line breaks", other(alpha + "```\nexample\n```" + after, "\r\n"), behind),
+                 ("a name in code font after backticks", other("``` `Alpha`\n\n*Needs:* FamRoute §8.1." + after), live),
+                 ("the README's own name in words in a block",
+                  other("~~~\n~~~ Fam-Other\n§1.1 is an example\n~~~\n\n*Needs:* FamRoute §8.1." + after), live),
+                 ("a name in words across a line break",
+                  other("*Needs:* Fam\nRoute §8.1.\n\n```\nexample\n```" + after), live)]
+        generator = load_generator()
+        for n, (name, family, units) in enumerate(cases):
+            root = self.root / f"heading-fence{n}"
+            self.tree(root, family, UMBRELLA)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0, (name, output)
+            got = {slug: sorted(item["needs"]) for slug, item in self.items_of(root).items()
+                   if slug.startswith("FamOther.")}
+            assert got == units, (name, got)
+            tree = generator.Tree(root)
+            rm = tree.roadmaps["FamOther"]
+            tree.refs(rm)
+            rows, plain = {no for no, *_ in rm.readme.rows}, rm.plain.split("\n")
+            assert all((no in rows) == bool(plain[no - 1].strip()) for no, line in enumerate(rm.readme.lines, 1)
+                       if line.strip()), name
+        # with the supplier excluded the live need is followed, and a name of its layer that the reader does not read
+        # fails the check
+        root = self.root / "heading-fence-excluding"
+        self.tree(root, other(fixture + after), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and self.items_of(root)["FamOther.1.1"]["needs"] == ["FamRoute.8.1"], output
+        code, output = self.run_script("--stats", root=root)
+        assert "followed: TauCetiRoadmap/Fam/FamOther/README.md:9: FamOther.1.1 needs FamRoute §8.1, in FamRoute " \
+               f"Layer 8 ({COMPARISON})\n" in output, output
+        root = self.root / "heading-fence-unread"
+        self.tree(root, other("````markdown\n```\n````\n\n*Needs:* FamRoute's Layer 8.\n"), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 1 and "TauCetiRoadmap/Fam/FamOther/README.md:9: names FamRoute Layer 8," in output, output
+        code, output = self.run_script(root=root)
+        assert code == 1 and "in a form the generator does not read" in output, output
 
     def test_a_title_that_matches_no_heading_is_named(self) -> None:
         # an `exclude_layers` title that no layer heading has excludes nothing and is no error; `--stats` names it

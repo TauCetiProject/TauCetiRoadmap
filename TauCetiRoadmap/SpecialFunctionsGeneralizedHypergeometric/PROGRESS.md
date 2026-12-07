@@ -1,0 +1,10 @@
+# Progress log: SpecialFunctionsGeneralizedHypergeometric
+
+An append-only record of what landed on the SpecialFunctionsGeneralizedHypergeometric roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"c4bcef5f7c44781fab882122bfc4608b06a3d8b8","prs":[49123],"roadmap":"SpecialFunctionsGeneralizedHypergeometric","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+## SpecialFunctionsGeneralizedHypergeometric: 2026-12-02 to 2026-12-04 (`c4bcef5` to `cf3aa02`)
+
+The first work on this roadmap is the reversal of a terminating hypergeometric series, milestone 4.2 (TauCeti#49123). [Reversal of a terminating series](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Terminating.html#List.terminatingSum_reverse_16_2_3) (DLMF 16.2.3) reindexes `k ↦ m − k` to rewrite the sum `∑_{k ≤ m} (−m)ₖ (𝐚)ₖ/((𝐛)ₖ k!) zᵏ` as `(𝐚)ₘ (−z)ᵐ/(𝐛)ₘ` times a terminating series in `(−1)^{p+q}/z` with parameters `1 − m − 𝐛` over `1 − m − 𝐚`. It holds for any numbers `p` and `q` of parameters, given `z ≠ 0` and nonvanishing Pochhammer symbols `(𝐛)ₘ` and `(1 − m − 𝐚)ₘ`. Its companion, [reversal of a partial sum](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Terminating.html#List.partialSum_reverse_16_2_4) (DLMF 16.2.4), does the same for any truncation of a series that need not terminate. Both are identities of finite sums over lists of parameters in a field of characteristic zero. A [bridge lemma](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.html#Complex.prod_map_Gamma_mul_regularizedHGFun_neg_natCast_cons) identifies the left side of 16.2.3 with `Γ(b₁) ⋯ Γ(b_q)` times Mathlib's regularized series, when no lower parameter is a nonpositive integer. The supporting algebra is a reflection formula for rising factorials, `(x)ⱼ (1 − m − x)ₘ₋ⱼ = (−1)^{m−j} (x)ₘ`, together with the fact that `(−n)ₖ` does not vanish for `k ≤ n`.
