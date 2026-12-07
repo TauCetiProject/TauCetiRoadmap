@@ -65,7 +65,7 @@ The API consists of these facts under the hypotheses above.
 
 *Proof route.* Use §0.1 to identify local dimensions with dim A_𝔭. Every maximal ideal of A is open, so taking the supremum at maximal ideals gives dim A and the same argument works for A/𝔞. Stalk dimensions increase under specialisation. For a noetherian formal scheme every point has a closed specialisation, so closed points suffice for the supremum. The ordinary-scheme compatibility follows from equality of the stalk rings.
 
-*Needs:* AdicSpacesPartIII §F0.3; AdicSpacesPartIII §F0.4; §0.1; Mathlib `ringKrullDim`.
+*Needs:* AdicSpacesPartIII §F0.3; AdicSpacesPartIII §F0.6; §0.1; Mathlib `ringKrullDim`.
 
 **Checks.**
 
@@ -135,7 +135,7 @@ The API consists of these facts under the hypotheses above.
 
 *Proof route.* Regular sequences descend and ascend along the local faithfully flat maps of §0.1, as witnessed by Koszul homology. Their successive dimension drops are one. The conormal module is locally free of rank the length, proving local constancy. A quotient between regular local rings is cut out by part of a regular system of parameters. The supplied Koszul resolution gives the final assertion.
 
-*Needs:* AdicSpacesPartIII §F0.4; §0.2; §0.1; Mathlib `RingTheory.Sequence.IsRegular`; DerivedModuleAlgebra §0.K.1 and EnhancedDerivedSheaves §E1.5; DerivedModuleAlgebra §0.K.1 (Koszul resolution).
+*Needs:* AdicSpacesPartIII §F0.6; §0.2; §0.1; Mathlib `RingTheory.Sequence.IsRegular`; DerivedModuleAlgebra §0.K.1 and EnhancedDerivedSheaves §E1.5; DerivedModuleAlgebra §0.K.1 (Koszul resolution).
 
 **Checks.**
 
@@ -146,7 +146,7 @@ The API consists of these facts under the hypotheses above.
 
 ### 0.6 Formal support of a coherent module; inverse images and flat morphisms
 
-Let X be a locally noetherian formal scheme, Y ⊆ X the closed formal subscheme with coherent ideal 𝒥 (AdicSpacesPartIII §F0.4). A coherent 𝒪_X-module F is formally supported on Y if every point of |X| has an open neighbourhood U with 𝒥^n·F|_U = 0 for some n; on noetherian X one n works globally. Coh_Y(X) ⊆ Coh(X) is the full subcategory of such F; it is a Serre subcategory. On X = Spf A with Y = Spf(A/J) and F = M^Δ (M a finite A-module): F is formally supported on Y iff J^nM = 0 for some n iff Supp_A(M) ⊆ V(J) ⊆ Spec A. Formal support depends on 𝒥 only through its radical, and it is not detected by the topological support Supp F ⊆ |X|. (ZHANG21, Appendix B.1, p. 971; ZHANG21 lines 4511–4521; STACKS, algebra, Tag 00L6; STACKS line 6891 (6891–6900)).
+Let X be a locally noetherian formal scheme, Y ⊆ X the closed formal subscheme with coherent ideal 𝒥 (AdicSpacesPartIII §F0.6). A coherent 𝒪_X-module F is formally supported on Y if every point of |X| has an open neighbourhood U with 𝒥^n·F|_U = 0 for some n; on noetherian X one n works globally. Coh_Y(X) ⊆ Coh(X) is the full subcategory of such F; it is a Serre subcategory. On X = Spf A with Y = Spf(A/J) and F = M^Δ (M a finite A-module): F is formally supported on Y iff J^nM = 0 for some n iff Supp_A(M) ⊆ V(J) ⊆ Spec A. Formal support depends on 𝒥 only through its radical, and it is not detected by the topological support Supp F ⊆ |X|. (ZHANG21, Appendix B.1, p. 971; ZHANG21 lines 4511–4521; STACKS, algebra, Tag 00L6; STACKS line 6891 (6891–6900)).
 
 For a morphism g : X′ → X of locally noetherian formal schemes define the inverse image `g⁻¹Y := V(g^*𝒥·𝒪_{X′})`, where `g^*𝒥·𝒪_{X′}` is the image of the coherent pullback `g^*𝒥 → g^*𝒪_X = 𝒪_{X′}`; it is a coherent ideal, being the image of a map of coherent modules. For a continuous A → A′ and the induced Spf A′ → Spf A, the inverse image of Spf(A/J) is Spf(A′/JA′) by the supplied `FormalScheme.Spf.completedTilde.ideal_map` (AdicSpacesPartIII §F0.6, *associated-formal-module*; EGA-I, Ch. I (10.10.9), p. 203; EGA-I lines 8193–8199). Prove that id⁻¹Y = Y and (g∘h)⁻¹Y = h⁻¹(g⁻¹Y), and that `g^*` carries `Coh_Y(X)` into `Coh_{g⁻¹Y}(X′)`. Call g flat when every stalk map `𝒪_{X,g(x′)} → 𝒪_{X′,x′}` is flat, and prove that pullback of coherent modules along a flat g is exact.
 
@@ -536,7 +536,7 @@ Layers 0–1; GrothendieckEulerForms Layer 3; EnhancedDerivedSheaves §E1.6; Sch
 
 *Proof route.* For restriction to a component, the failure of tensor to preserve a short exact sequence comes from Tor₁. On Spf A, localise at coordinate-ring primes outside V(J₁+J₂); one component ideal is the unit ideal and the other is zero since J₁∩J₂ = 0. Thus the defect has formal support in the overlap. Tensoring `0 → 𝒪_X → O_{X₁} ⊕ O_{X₂} → O_{X₁₂} → 0` gives the inverse identity modulo the image of overlap classes. For a module from X₁ its other-component restriction is an overlap module, proving the other composite. Restriction commutes with these maps. Finite direct sums commute with inverse limits, which gives the limit-of-cokernels assertion without interchanging a cokernel with a limit.
 
-*Needs:* §0.6; §0.7; §1.1; §1.2; §2.5; AdicSpacesPartIII §F0.4.
+*Needs:* §0.6; §0.7; §1.1; §1.2; §2.5; AdicSpacesPartIII §F0.6.
 
 **Checks.**
 
@@ -613,7 +613,7 @@ W a quasi-compact scheme (discretely ringed), not merely a formal scheme. A noet
 
 *Proof route.* On every affine open of the scheme W, continuity into its discrete structure sheaf kills some Iⁿ; quasi-compactness gives one exponent for W. Properness is then equivalent to scheme properness over a factorising thickening. Scheme proper coherent cohomology gives finite modules and a finite cohomological bound; changing the exponent composes with a closed immersion, preserving the underlying A-modules. For a DVR these torsion finite modules have finite A-length.
 
-*Needs:* AdicSpacesPartIII §F0.2 (spf-morphism-correspondence); AdicSpacesPartIII §F0.3 (scheme embedding); AdicSpacesPartIII §F0.4; SchemeAndStackFoundations §2.6 (bound over an affine base); JacobianChallenge Layer C (finite A-modules Hᵠ(X, F) for X proper over noetherian A); Mathlib `Module.length`.
+*Needs:* AdicSpacesPartIII §F0.3 (spf-morphism-correspondence); AdicSpacesPartIII §F0.3 (scheme embedding); AdicSpacesPartIII §F0.4; SchemeAndStackFoundations §2.6 (bound over an affine base); JacobianChallenge Layer C (finite A-modules Hᵠ(X, F) for X proper over noetherian A); Mathlib `Module.length`.
 
 **Checks.**
 
@@ -786,7 +786,7 @@ Sections R0.1a–R0.1b supply adic rings of finite ideal type and their noetheri
 
 ### From TauCetiRoadmap.AdicSpacesPartIII
 
-Section F0.1, *completed-localization*, supplies completed principal localisations, their quotient descriptions and flatness. F0.2 supplies Spf with its ring sheaf and *spf-morphism-correspondence*: morphisms from a formal scheme X to Spf A are the ring maps A → Γ(X, 𝒪_X) that are continuous on affine formal opens. F0.3 supplies locally noetherian formal schemes, gluing and the scheme embedding. F0.4 supplies adic, finite-type and proper morphisms, base change and coherent-ideal closed formal subschemes. F0.6, *associated-formal-module*, *affine-coherent-equivalence* and *coherent-as-inverse-system*, supplies association of finite modules, exactness, and tensor and Hom comparisons, the affine pullback formula `FormalScheme.Spf.completedTilde.pullbackIso` and the ideal-image formula `FormalScheme.Spf.completedTilde.ideal_map` (EGA-I (10.10.8)–(10.10.9)); the comparison of locally free coherent modules with finite projective modules is §1.3 here. F0.8, *coherent-formal-module-properties*, supplies the coherent abelian category, its closure under images, and coherent pullback *FormalScheme.cohPullback* with its composition law. Inverse images of closed formal subschemes and flat morphisms of formal schemes are defined in §0.6 here. F0.6, *formal-direct-image-comparison*, compares proper algebraic morphisms with their completions; that does not by itself cover arbitrary proper formal morphisms.
+Section F0.1, *completed-localization*, supplies completed principal localisations, their quotient descriptions and flatness. F0.2 supplies Spf with its ring sheaf, and F0.3 *spf-morphism-correspondence*: morphisms from a formal scheme X to Spf A are the ring maps A → Γ(X, 𝒪_X) that are continuous on affine formal opens. F0.3 supplies locally noetherian formal schemes, gluing and the scheme embedding. F0.4 supplies adic, finite-type and proper morphisms and base change; F0.6 supplies coherent-ideal closed formal subschemes. F0.6, *associated-formal-module*, *affine-coherent-equivalence* and *coherent-as-inverse-system*, supplies association of finite modules, exactness, and tensor and Hom comparisons, the affine pullback formula `FormalScheme.Spf.completedTilde.pullbackIso` and the ideal-image formula `FormalScheme.Spf.completedTilde.ideal_map` (EGA-I (10.10.8)–(10.10.9)); the comparison of locally free coherent modules with finite projective modules is §1.3 here. F0.8, *coherent-formal-module-properties*, supplies the coherent abelian category, its closure under images, and coherent pullback *FormalScheme.cohPullback* with its composition law. Inverse images of closed formal subschemes and flat morphisms of formal schemes are defined in §0.6 here. F0.6, *formal-direct-image-comparison*, compares proper algebraic morphisms with their completions; that does not by itself cover arbitrary proper formal morphisms.
 
 Affine coherent acyclicity is imported from that comparison, not requested. Let B be an adic noetherian ring with ideal of definition J and M a finite B-module. Apply *formal-direct-image-comparison* to the identity of Spec B with closed subscheme V(J): the completion is Spf B, and M~ completes to M^Δ (*associated-formal-module*). It identifies `H^q(Spf B, M^Δ)` with the J-adic completion of `H^q(Spec B, M~)`, which is zero for q > 0 by scheme affine acyclicity (SchemeAndStackFoundations §2.6). Every coherent module on Spf B is some M^Δ (*affine-coherent-equivalence*), so coherent modules on affine noetherian formal schemes have no cohomology in positive degrees. For B = k⟦t⟧ and M = B/(t²), H⁰ is M, of length 2, and H¹ = 0.
 

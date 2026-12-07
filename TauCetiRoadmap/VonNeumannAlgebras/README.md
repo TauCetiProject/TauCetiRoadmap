@@ -2249,7 +2249,7 @@ embeddings (`IsAlgClosed` lifting) for the direct-finiteness descent.
   coefficient functions, not finite sums, describe the elements.
 
 **V8.SubgroupCosets — algebraic, bounded and completed comparisons.** For arbitrary discrete Γ and subgroup Η, use the coset unitary `ℓ²(Γ)≃⨁_iℓ²(Η)` to construct the faithful normal inclusion `L(Η)↪L(Γ)`. Construct the trace-preserving normal conditional expectation `E_Η:L(Γ)→L(Η)` by compressing to `ℓ²(Η)` and the mutual-commutant identification, with Fourier coefficient truncation, complete positivity, bimodularity and uniqueness. For chosen representatives of Ηg_i and finite index d, prove the exact finite expansion `x=Σ_(i=1)^d E_Η(xu_(g_i)*)u_(g_i)` for every x∈L(Γ), and its coefficient uniqueness. Thus L(Γ) is a free algebraic left L(Η)-module of rank d in this finite-index setting. First verify the identity on the group ring and extend each finite normal coefficient map to all x; do not infer it from formal infinite sums. At arbitrary index, prove instead the onto Hilbert-module unitary `L²(L(Γ))≃⨁_i L²(L(Η))` given by its coset coordinates, including uncountable orthogonal Hilbert sums. The coefficient family is square-summable and its finite partial sums converge in L²; no operator-norm or algebraically finite expansion is asserted. When L(Η) is a factor, compare with V7's normal module dimension, yielding `[Γ:Η]` at finite index and ∞ at infinite index under the scalar extended-dimension convention. For a possibly nonseparable coset module, construct this dimension on the actual amplification `L²(L(Η))⊗̂ℓ²(I)` using V6’s product semifinite trace on `L(Η)^op⊗̄B(ℓ²(I))`: the range projection is1 and its trace is the extended sum `Σ_(i∈I)1`. This supplies the required arbitrary-index dimension comparison without classifying nonseparable modules by that scalar alone. For Η={1}, Γ=ℤ, the uniformly convergent bounded function `Σ_(n≥1)2^(-n)z^n` in L(ℤ)=L∞(𝕋) is not a finite linear combination of coset unitaries. This distinguishes the infinite-index completed result from V3's algebraic group-ring basis.
-*Needs:* the group von Neumann algebra above, V7.AmplificationTrace and V7.Dimension, V6's product
+*Needs:* the group von Neumann algebra above, V7.AmplificationTrace and V7.Dimension, Layer 6's product
 trace, Mathlib `lp` reindexing along coset representatives.
 
 **V8.GroupApplications — index computations for group factors.** V8.SubgroupCosets constructs
@@ -2374,7 +2374,7 @@ crossed-product trace GNS space with `ℓ²(Γ,L²(M,τ))`, prove left multiplic
 and identify the generated algebra with its regular concrete realization. Prove the free-ergodic factor
 criterion, outer-action factor criterion, and the MASA result for an essentially free
 abelian-base action.
-*Needs:* the group von Neumann algebra and actions above, V4.Normality, V5–V6 traces, Mathlib
+*Needs:* the group von Neumann algebra and actions above, V4.Normality, Layers 5–6 traces, Mathlib
 `lp`; Peterson, §5.2, and Anantharaman–Popa, §§1.4 and 5.2, pp. 12–18 and 67–70, are the
 sources.
 
@@ -4073,7 +4073,7 @@ ordinary central sequences from ultrafilter centrality. Construct noncommuting t
 sequences in R. Use finite-prefix expectations and matrix-unit
 commutation to prove `R_ω′∩R^ω=R`, and deduce the scalar center
 and diffuseness of R_ω, hence its II₁ factoriality.
-*Needs:* Layer 6's tracial L² completeness of the unit ball and hyperfinite tensor model, V5.Dixmier,
+*Needs:* Layer 6's tracial L² completeness of the unit ball and hyperfinite tensor model, Layer 5's Dixmier property,
 Layer 5's comparison, Mathlib `Ultrafilter` limits.
 
 **Checks.**
@@ -4663,7 +4663,7 @@ an actual finite-dimensional subfactor of M. Prove the local-to-nested
 criterion by approximate matrix-unit conjugacy and a summable error
 schedule, obtaining an increasing dense sequence of actual matrix
 subalgebras of M.
-*Needs:* Layer 12's tracial ultrapower, V5.Dixmier's averaging in relative commutants, Layer 2's polar
+*Needs:* Layer 12's tracial ultrapower, Layer 5's Dixmier averaging in relative commutants, Layer 2's polar
 decomposition, the CP factorizations above; Haagerup 1985, Theorem 2.2, Lemmas 3.1–3.4,
 Proposition 3.5, Theorem 4.2, Proposition 5.2 and Theorem 5.3; Anantharaman–Popa, §11.1.
 

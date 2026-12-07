@@ -661,7 +661,7 @@ sheaves, with its naturality, pullback compatibility, split case and filtration 
 PadicMeasuresIwasawaAlgebras §5.1, with the ordered direct sum and its Koszul sign, from §3.3. Its
 convention puts the subsheaf first, as `γ` does, and its `ℙ¹` example is the Euler-sequence Check
 of §3.2.
-AdicSpacesPartIII F0.8, *internal-hom-sheaf-of-modules*, parts (a) and (b), are §1.2 and §2.2 on
+AdicSpacesPartIII F0.5, *internal-hom-sheaf-of-modules*, parts (a) and (b), are §1.2 and §2.2 on
 the ringed spaces of that layer (formal schemes and adic spaces with their structure sheaves), and
 the flat pullback it takes from L0B is §2.1. FaltingsFinitenessAndIsogenyTheorems and
 AbelianSchemesAndArithmeticModuli use the determinant through `determinantObj`, with its pullback
