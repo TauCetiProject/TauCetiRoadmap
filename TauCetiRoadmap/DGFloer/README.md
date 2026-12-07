@@ -1658,7 +1658,7 @@ completeness, and it reaches no other contact form defining `ξ`.
 *Needs:* Tau Ceti's closed characteristics, contact type, contact forms and Reeb vector fields,
 Tau Ceti `TauCeti.IsContactType.isContactForm_mpullback`,
 `TauCeti.mpullback_globalFlow_comp_eq_symplectization`, `TauCeti.IsLiouvilleDomain.injOn_flowOf`
-and `TauCeti.IsLiouvilleDomain.flowOf_notMem`, ContactGeometry CG4 (the Liouville collar of the
+and `TauCeti.IsLiouvilleDomain.flowOf_notMem`, ContactGeometry Layer 4 (the Liouville collar of the
 contact-type step), DifferentialGeometry Layers 0–1 and 3, item 2.
 
 **Checks.**
