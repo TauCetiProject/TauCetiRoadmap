@@ -269,12 +269,12 @@ jobs:
       contents: read
       pull-requests: write
     # Pinned to a full TauCetiProgress SHA, and `progress_ref` must be the SAME SHA.
-    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@df9b85a764f0aedf1527f685816fe57bab62e9c5
+    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@a4ce21a0c03d67f37e25bf8bdec08c08eec45e62
     with:
       runs_on: '"ubuntu-latest"'
       prs: ${{ needs.prepare.outputs.prs || '[]' }}
       onto: ${{ needs.prepare.outputs.onto }}
-      progress_ref: df9b85a764f0aedf1527f685816fe57bab62e9c5
+      progress_ref: a4ce21a0c03d67f37e25bf8bdec08c08eec45e62
       # `tau-ceti-roadmap-sync`; see progress-merge.yml for why it must be this App.
       app_id: ${{ vars.SYNC_BOT_APP_ID }}
       hold_while_queue_busy: ${{ needs.prepare.outputs.hold == 'true' }}

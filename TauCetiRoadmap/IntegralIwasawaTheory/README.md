@@ -1228,6 +1228,20 @@ Layers 0, 2, 3, and 6; finite ray reciprocity; the supplied Fitting, transpose, 
 
 ### 9.0 Rational ordinary towers and their specialization maps
 
+The form modules use ModularForms §8.0's arithmetic rational structure
+on Y_μ(Np^r), with its canonical multiplicative Tate expansions. The
+étale realization in §§9.0–9.2 uses Sharifi’s point-model tower X₁(Np^r),
+with transition (E,P)↦(E,pP), trace maps, and the adjoint cohomological
+Hecke action of Sharifi, Remarks 3.2.1–3.2.2 and 3.5.2. In particular,
+§9.2's inverse diamonds, unramified U_p quotient and
+X_∞^(ω^(1−k))(1) refer to that source tower. Its modular-symbol
+comparison uses the discrete Γ₁ quotient. At each finite level W_(Np^r)
+carries the point adjoint operator to the multiplicative arithmetic
+operator, by ModularCurvesPartII §§9.1–9.2 and 17.2. Under W, the point
+forgetful transition becomes quotient by α(μ_p) on the multiplicative
+curve; it is distinct from restriction of the multiplicative marking.
+Keep these transition maps in every inverse-limit comparison.
+
 For `p≥5`, a tame integer `N≥1` prime to p and the integral coefficient ring O, form the ordinary projectors on the full and cuspidal finite-level modular-form lattices at `Γ₁(Np^r)`, using the limit of powers `U_p^{n!}`. Construct the full ordinary algebra H, its cuspidal quotient h, and the inverse limits of the full/cuspidal form modules and of relative/absolute modular-symbol modules. These are modules built from ModularForms Layers 0–8 and the actual modular curves of ModularCurves; their inverse diamonds and trace maps are part of the construction. Prove `rationalOrdinaryControl`: the ordinary modules are finite over the weight algebra, the ordinary relative/absolute homology limits are finite free, and quotient by the weight-and-level relation `ω_{k,r}` gives the finite-level ordinary weight-k module for every admissible integral arithmetic weight `k≥2`, with its finite character and parity retained. The API includes all specialization maps, control of full-to-cuspidal and boundary maps, trace/Hecke compatibility and q-expansion compatibility. (Sharifi AWS, Theorems 4.2.5, 4.2.7 and 4.2.13, pp. 43–45.)
 
 Construct the normalized full ordinary Eisenstein family on each even nonexceptional branch, with `a₁=1`, eigenvalues and constant term as in §9.1. Prove that the finite-weight specializations have those exact q-expansions and constant terms, using §5.0's canonical p-adic L-function. This supplies the actual family used by the full-form pairing; it does not identify the Eisenstein localization with a residually irreducible one. For the trace-limit étale realization, construct the Galois action on the same tower cohomology, compare its trace maps with the modular-symbol control maps, and then prove the ordinary filtration and rank assertions of §9.2. (Sharifi AWS, Theorems 4.2.9 and 4.2.13–4.2.15, pp. 44–46.)
@@ -1238,7 +1252,7 @@ Construct the normalized full ordinary Eisenstein family on each even nonexcepti
 - A unit analytic constant term gives a zero localized cuspidal Eisenstein quotient, while the full Eisenstein line retains first coefficient 1.
 - Trace goes from the higher modular-curve level to the lower one and commutes with Hecke operators away from Np. Pullback has the opposite direction and cannot replace the trace in the inverse limit.
 
-*Needs:* ModularForms Layers 0–8; ModularCurves for its compactified modular curves and finite level maps; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 and 0.11 for adic cohomology, traces and curve duality; PadicMeasuresIwasawaAlgebras §§1 and 4 for the weight algebra; §5.0 for the normalized constant term.
+*Needs:* ModularCurvesPartII §13.4;  ModularCurvesPartII §§5.17, 9.1–9.2, 17.2;  ModularForms Layers 0–8; ModularCurves for its compactified modular curves and finite level maps; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 and 0.11 for adic cohomology, traces and curve duality; PadicMeasuresIwasawaAlgebras §§1 and 4 for the weight algebra; §5.0 for the normalized constant term.
 
 ### 9.1 The rational ordinary Eisenstein quotient
 
@@ -1907,6 +1921,12 @@ This roadmap does not prove Leopoldt or Greenberg for arbitrary number fields, d
 **Exponential disc, algebraic sizes and ultrametric interpolation.** Sections 4.1a–4.1e use Mathlib's `NormedSpace.exp`, `NormedSpace.expSeries`, `NormedSpace.exp_add_of_mem_ball` and the logarithm series `NormedSpace.log`; `PadicComplex` with `PadicComplex.isAlgClosed`, and `IsUltrametricDist.of_normedAlgebra`; Legendre's formula `Nat.Prime.sub_one_mul_multiplicity_factorial`; `NumberField.house` with `house_mul_le`, `house_add_le`, `house_pow`, `house_sum_le_sum_house`, `house_intCast`, `house_nat_mul` and `one_le_house_of_isIntegral`; `exists_integral_multiples`, `IntermediateField.finiteDimensional_adjoin` and `NumberField.of_module_finite`; Siegel's lemma `NumberField.house.exists_ne_zero_int_vec_house_le`; `Algebra.norm_eq_prod_embeddings`; `algebraicClosure`; `PowerSeries.exp`, `PowerSeries.rescale` and `PowerSeries.derivative`; and `Polynomial.hasseDeriv` with `Polynomial.factorial_smul_hasseDeriv`. Tau Ceti supplies the value `PowerSeries.evalAt` of a power series with `PowerSeries.evalAt_at_zero` (`TauCeti.RingTheory.PowerSeries.EvalAt`); its Hasse derivatives `PowerSeries.hasseDeriv` with `PowerSeries.coeff_hasseDeriv` and `PowerSeries.factorial_smul_hasseDeriv` (`TauCeti.RingTheory.PowerSeries.HasseDeriv.Basic`); the factor theorem `PowerSeries.IsRestricted.evalAt_eq_zero_iff` and the Schwarz lemma `PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow` for series restricted at a radius (`TauCeti.RingTheory.PowerSeries.Weierstrass.Schwarz`); multiplicativity of Gauss norms on restricted series, `TauCeti.PowerSeries.gaussNorm_mul_of_isRestricted`; and `IsNonarchimedean.apply_le_one_of_isIntegral_int` (`TauCeti.Analysis.AbsoluteValue.Nonarchimedean`), which, applied to `NormedField.toAbsoluteValue`, bounds every element integral over ℤ by 1 in an ultrametric normed field. Tau Ceti already proves the case of `ℚ_p` on closed discs: `Padic.norm_exp_sub_one`, `Padic.norm_log`, `Padic.log_exp` and `Padic.exp_log` (`TauCeti.NumberTheory.Padics.ExpLog`) for `‖x‖≤p^{−i}` and `‖u−1‖≤p^{−i}` with `1<(p−1)i`, and `Padic.rpow_neg_div_le_norm_factorial`, `p^{−n/(p−1)}≤‖n!‖` (`TauCeti.NumberTheory.Padics.Factorial`). For a finite extension K of `ℚ_p` with absolute ramification index e it proves the functional equation `TauCeti.exp_add_of_mem_maximalIdeal_pow` (`TauCeti.NumberTheory.LocalField.Exponential`) and the isometry `TauCeti.valuation_exp_sub_one` (`TauCeti.NumberTheory.LocalField.ExpLog`) on `𝓂_K^i` with `e<(p−1)i`, besides the inverse laws named under *From Tau Ceti*. Section 4.1a does not use these: it works over every normed field over `ℚ_p`, including `ℂ_p`, which is not a finite extension of `ℚ_p`, on the open disc of radius `ρ_p`, and with the factorial exponent `n−1` in place of n. A Check of §4.1a compares the two on `ℚ_p`.
 
 **Hecke and matrix algebra.** ModularForms Layers 0–8 supply rational modular forms, q-expansions, Hecke operators, integral Hecke lattices and finite Hecke pairings. IntegralHeckeAndGaloisDeterminants Layer 6 supplies generalized matrix algebras, the global distinct-character Ribet mechanism, and `IntegralRibet.local_ribet`, its coincident-character weighted local variant, including the finite containing lattice and induced-adic-topology hypotheses. The distinct-character theorem there has global outputs; §9.6 adds its weighted local extension and verifies the arithmetic lattice input. Section 9.0 proves ordinary control and the normalized rational Eisenstein family; §§9.1–9.2 prove full-form duality and the trace-limit ordinary Tate module at the Eisenstein localization. Sections 9.3–9.5 construct the all-prime finite-weight Hilbert objects and Galois representations with their ordinary local compatibility. Their residual, degree, coefficient and level hypotheses are stated in those sections.
+
+### From TauCetiRoadmap.ModularCurvesPartII
+
+ModularCurvesPartII §§5.17, 9.1–9.2 and 17.2 supply the two compactified
+models and their finite-level W_N/Hecke/diamond comparison for §9.0. The
+étale trace limit uses the point-model forgetful tower specified there.
 
 ## References
 
