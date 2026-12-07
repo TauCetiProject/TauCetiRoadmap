@@ -1,5 +1,4 @@
 import Mathlib
-import TauCeti.KnotTheory.PDCode.Oriented.Component
 
 /-!
 # Equivariant gl(N) link homology and its deformations: target signatures
@@ -7,9 +6,8 @@ import TauCeti.KnotTheory.PDCode.Oriented.Component
 This file is not the roadmap: the roadmap is `README.md`. This file states, against the pinned
 Mathlib and Tau Ceti and with `sorry` proofs, those parts of the roadmap that are statable there:
 the circle polynomial of the universal ring `Λ_N`, the specialization attached to a monic
-polynomial and its defining property (README §1.1); the circle algebra of a coefficient system and
-its splitting at the roots when the polynomial is split separable (README §1.3); and the cochain degree
-of the generator of a coloring in the generalized Lee theorem (README §5.3).
+polynomial and its defining property (README §1.1); and the circle algebra of a coefficient system
+and its splitting at the roots when the polynomial is split separable (README §1.3).
 
 The other headline theorems are not statable at the pins, and nothing is stated in their place.
 
@@ -23,7 +21,7 @@ The other headline theorems are not statable at the pins, and nothing is stated 
 
 namespace TauCetiRoadmap.EquivariantGlNLinkHomology
 
-open Polynomial TauCeti
+open Polynomial
 
 /-! ## Layer 1: coefficients and circle algebras -/
 
@@ -63,6 +61,8 @@ structure IsSplitSeparable (P : R[X]) (roots : Fin N → R) : Prop where
 
 variable {N}
 
+/-- A split separable polynomial vanishes at each of its roots: evaluated at the tuple of roots in
+the product algebra `R^N`, `P` is zero (README §1.3). -/
 theorem IsSplitSeparable.aeval_eq_zero {P : R[X]} {roots : Fin N → R}
     (h : IsSplitSeparable N P roots) : aeval roots P = 0 := by
   sorry
@@ -80,31 +80,5 @@ theorem circleAlgebraEval_bijective {P : R[X]} {roots : Fin N → R}
   sorry
 
 end Coefficients
-
-/-! ## Layer 5: the generalized Lee theorem -/
-
-section Colorings
-
-variable {n : ℕ}
-
-/-- The component of the strand of `D` through slots `s` and `s + 2` of crossing `i`, read at its
-outgoing half-edge. -/
-noncomputable def strandComponent (D : OrientedPDCode n) (i : Fin n) (s : Fin 4) :
-    D.Component :=
-  if h : D.orientation (D.crossing i s) = true then
-    D.componentOfOutgoing ⟨D.crossing i s, h⟩
-  else
-    D.componentOfOutgoing ⟨D.crossing i (s + 2), by
-      rw [D.orientation_crossing_of_add_two_eq i rfl]
-      simpa using h⟩
-
-/-- The cochain degree of the generator `[v_c]` of a coloring `c` of the components of `D` by
-roots in the generalized Lee theorem (README §5.3): the sum of the signs of the crossings between
-differently colored components, that is `Σ_{i<j, c(i) ≠ c(j)} 2·lk(K_i, K_j)`. -/
-noncomputable def coloringDegree {ι : Type*} [DecidableEq ι] (D : OrientedPDCode n) (c : D.Component → ι) : ℤ :=
-  ∑ i : Fin n,
-    if c (strandComponent D i 0) = c (strandComponent D i 1) then 0 else D.crossingSign i
-
-end Colorings
 
 end TauCetiRoadmap.EquivariantGlNLinkHomology

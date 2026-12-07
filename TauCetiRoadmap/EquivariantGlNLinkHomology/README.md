@@ -26,8 +26,9 @@ The headline theorems are these.
 - *The split deformation theorem.* If `P = ∏_λ (x − λ)^{N_λ}` splits over `R` with distinct roots
   whose pairwise differences are units, the homology of a colored link `L(a₁, …, a_k)` is isomorphic,
   after a shift of cochain degree on each summand, to the direct sum over all decompositions `a_i = Σ_λ b_{i,λ}`
-  with `0 ≤ b_{i,λ} ≤ N_λ` of the tensor products over the roots `λ` of the undeformed
-  `gl(N_λ)` homologies of `L(b_{1,λ}, …, b_{k,λ})` (Rose–Wedrich). If all roots are simple and all
+  with `0 ≤ b_{i,λ} ≤ N_λ` of the homology of the tensor product over the roots `λ` of the
+  undeformed `gl(N_λ)` complexes of `L(b_{1,λ}, …, b_{k,λ})`; over a field this is the tensor
+  product of their homologies (Rose–Wedrich). If all roots are simple and all
   labels are `1`, the homology is free of rank `Nᵏ`, with a basis indexed by the colorings of the
   `k` components by roots; the coloring `c` lies in cochain degree
   `Σ_{i<j, c(i) ≠ c(j)} 2·lk(K_i, K_j)` (Gornik's theorem, Lee's theorem at `N = 2`).
@@ -138,14 +139,16 @@ every named theory below is a row of the following table, not a separate constru
 | Lewark–Lobb `ℷ` potential | `ℤ` | `xᴺ − xᴺ⁻¹` | no |
 | rank two | `ℤ[h, t]` | `x² − hx − t` | yes |
 
-The `U(1)ᴺ`-equivariant ring is free of rank `N!` over `Λ_N` (Mathlib's symmetric polynomials and
-the fundamental theorem); after inverting the Vandermonde product its polynomial is split separable.
+The `U(1)ᴺ`-equivariant ring is free of rank `N!` over `Λ_N` (KLRAlgebras §0.2, through the
+identification of Conventions 2); after inverting the Vandermonde product its polynomial is split
+separable.
 Krasner's ring is the coordinate ring of the traceless polynomials, which every polynomial over a
 `ℚ`-algebra reaches by the change of variable of §1.2 (Krasner, *Equivariant sl(n)-link homology*,
 Theorem 2, whose unknot invariant is `ℚ[a₀, …, a_{N−2}][x]/(xᴺ + a_{N−2}xᴺ⁻² + ⋯ + a₀)`).
 
-*Needs:* Foams Conventions (the equivariant ring), §0.7; Mathlib `MvPolynomial.eval₂Hom`,
-`MvPolynomial.esymmAlgEquiv`, `MvPolynomial.symmetricSubalgebra`, `Polynomial.Monic`.
+*Needs:* Foams Conventions (the equivariant ring), §0.7; KLRAlgebras §0.2; Mathlib
+`MvPolynomial.eval₂Hom`, `MvPolynomial.esymmAlgEquiv`, `MvPolynomial.symmetricSubalgebra`,
+`Polynomial.Monic`.
 
 **Checks.**
 - `N = 2`: `P_2 = x² − e₁x + e₂`, and the map to `ℤ[h, t]` with `e₁ ↦ h`, `e₂ ↦ −t` gives
@@ -161,10 +164,10 @@ is induced by the ring automorphism of `Λ_N` (over `ℤ[a]`) with `P_N(x + a) =
 degree `−2`, and that it preserves the trace of Conventions 3 (the coefficient of `xᴺ⁻¹`).
 Hence every construction of this roadmap is natural under changes of variable. When `N` is a unit
 of `R`, `a = −p₁/N` makes `P` traceless. For a unit `c ∈ R`, `x ↦ cx` identifies the theory of
-`P(x)` with that of `c⁻ᴺP(cx)` after the scalar twist of the trace by `c^{N−1}`. Over `ℂ`, polynomials whose root multisets
-differ by an affine map `λ ↦ aλ + b` give isomorphic homology (Wu, *Generic deformations of the
-colored sl(N)-homology for links*, Proposition 1.4); this is the composite of the two operations
-above.
+`P(x)` with that of `c⁻ᴺP(cx)` after the scalar twist of the trace by `c^{N−1}`. Over `ℂ`,
+polynomials whose root multisets differ by an affine map `λ ↦ aλ + b` with `a ≠ 0` give isomorphic
+homology (Wu, *Generic deformations of the colored sl(N)-homology for links*, Proposition 1.4);
+this is the composite of the two operations above.
 
 *Needs:* §1.1; Foams §0.8 (transport of Frobenius structures along trace-preserving isomorphisms).
 
@@ -200,7 +203,7 @@ decompositions over every commutative ring with unit gaps, by Mathlib's Chinese 
 for the pairwise comaximal ideals `((x − λ)^{N_λ})`.
 
 *Needs:* §1.1; Foams §§0.8, 2.11; Mathlib `Ideal.quotientInfRingEquivPiQuotient`,
-`IsCoprime.pow`, `Lagrange.basis`.
+`IsCoprime.pow`, `Lagrange.nodal`.
 
 **Checks.**
 - `N = 2`, `Σ = {α, β}`: `e_α = (x − β)/(α − β)` and `ε(e_α) = (α − β)⁻¹`, the rank-two split case of §1.4.
@@ -294,10 +297,10 @@ pattern of totalized insertion); Mathlib `CategoryTheory.Mat_`,
 ### Dependencies
 
 Mathlib: multivariate and symmetric polynomials, monic polynomials, the Chinese remainder theorem,
-Lagrange interpolation, additive envelopes, idempotent completions, cochain complexes, total
+nodal polynomials, additive envelopes, idempotent completions, cochain complexes, total
 complexes, homotopy categories and extension of scalars. Foams Conventions, §§0.7–0.8, 2.1, 2.8,
-2.10–2.11, 4.1, 7.1–7.3 and Layer 3. KhovanovHomology §3.6. Tau Ceti: monoidal structures on
-additive and idempotent completions, contractions.
+2.10–2.11, 4.1, 7.1–7.3 and Layer 3. KhovanovHomology §3.6. KLRAlgebras §0.2. Tau Ceti: monoidal
+structures on additive and idempotent completions, contractions.
 
 ## Layer 2: colored tangle complexes and their homology
 
@@ -337,8 +340,8 @@ with the zip or unzip foam (Foams §6.1) as differential.
 **Checks.**
 - `(1, 1)` at `N = 1`: the merge–split web has a `2`-labelled edge and vanishes, so the crossing
   complex is the oriented smoothing alone, and gl(1) homology does not see crossings.
-- `(2, 2)` at `N = 3`: the terms `k = 0, 1` survive and `k = 2` (a rung labelled `4`) vanishes; at
-  `N = 2` only `k = 0` survives.
+- `(2, 2)` at `N = 3`: the terms `k = 0, 1` survive and `k = 2` (rungs labelled `2` and `2`, and
+  an upright segment labelled `2 + k = 4`) vanishes; at `N = 2` only `k = 0` survives.
 
 ### 2.3 Tangle complexes and colored link homology
 
@@ -368,18 +371,19 @@ For a `1`-labelled closed diagram and `P = xᴺ`, compute the graded Euler chara
 `KhR_N(D; ℤ)` from the cube of resolutions, the MOY evaluation of webs being the graded rank of
 their state modules (Robert–Wagner, Theorem 3.30 and Corollary 4.3; Foams §2.10). For the closure
 `TauCeti.BraidWord.closure` of a braid word `β`, read with `σᵢ` a positive crossing, prove that it
-is the image of `TauCeti.KnotTheory.homflySpecialization K N (TauCeti.KnotTheory.MarkovBraid.homfly K β)`
+is the image of `TauCeti.KnotTheory.homflySpecialization K N (TauCeti.MarkovBraid.homfly K β)`
 under `q ↦ q⁻¹`, for every field `K`: the unreduced `sl(N)` polynomial, with skein relation
 `q⁻ᴺP(L₊) − qᴺP(L₋) = (q⁻¹ − q)P(L₀)` and unknot value `[N]`. For a general colored diagram the
 graded Euler characteristic is the MOY colored `sl(N)` invariant, by the same argument, the graded
 ranks of the state spaces of colored webs being their MOY evaluations (Robert–Wagner, Theorem 3.30).
-Over `ℂ` the homology agrees, up to shifts, with Wu's colored Khovanov–Rozansky homology
-(Queffelec–Rose, *The sl_n foam 2-category*, Theorem 4.12, in the numbering of arXiv:1405.5920),
-a comparison this roadmap does not use.
+Over `ℂ` the homology agrees, up to shifts, with Wu's colored Khovanov–Rozansky homology of the
+mirror (Conventions 8; Queffelec–Rose, *The sl_n foam 2-category*, Theorem 4.12, in the numbering
+of arXiv:1405.5920, through the dual complex; Rose–Wedrich, Theorem 2), a comparison this roadmap
+does not use.
 
 *Needs:* §2.3; Foams §2.10; Tau Ceti `TauCeti.BraidWord.closure`,
-`TauCeti.KnotTheory.homflySpecialization`, `TauCeti.KnotTheory.MarkovBraid.homfly`,
-`TauCeti.KnotTheory.MarkovBraid.homfly_skein`.
+`TauCeti.KnotTheory.homflySpecialization`, `TauCeti.MarkovBraid.homfly`,
+`TauCeti.MarkovBraid.homfly_skein`.
 
 **Checks.**
 - The positive Hopf link `σ₁²` at `N = 2`: the skein relation with `L₋` the two-component unlink
@@ -453,7 +457,8 @@ the coefficient ring, with the Koszul signs of Conventions 6; reversing every or
 is the graded dual, with the duality of Foams §5.1, so that over a field
 `KhR_N^{i,j}(m(L); φ) ≅ KhR_N^{−i,−j}(L; φ)` for graded `φ`.
 
-*Needs:* §§2.3, 3.2; Foams §5.1.
+*Needs:* §§2.3, 3.2; Foams §5.1; Tau Ceti `TauCeti.OrientedPDCode.mirror`,
+`TauCeti.OrientedPDCode.reverse`.
 
 ### 4.2 Marked points, connected sums and reduced homology
 
@@ -461,8 +466,9 @@ Prove that for a marked point on a `1`-labelled component the complex is a compl
 `A_(1,P)`-modules, that the action of `x` at a mark is a chain map whose homotopy class depends
 only on the component, and that the complex of a connected sum along `1`-labelled components is
 the tensor product over `A_(1,P)` with the shift `{N − 1}`. Define *reduced* homology at a marked
-`1`-labelled component and a root `α` of a split `P` as the homology of `⟦D⟧_φ ⊗_{A_(1,P)} R`, `x`
-acting on `R` by `α` (Lewark–Lobb, *New quantum obstructions to sliceness*, Definition 2.3), and
+`1`-labelled component and a root `α` of a split `P` as the homology of
+`(⟦D⟧_φ ⊗_{A_(1,P)} R){N − 1}`, `x` acting on `R` by `α`, the shift putting the reduced unknot in
+quantum degree `0` (Lewark–Lobb, *New quantum obstructions to sliceness*, Definition 2.3), and
 prove that it is an invariant of links with a marked component.
 
 *Needs:* §§2.3, 3.2, 4.1.
@@ -485,8 +491,8 @@ Throughout this layer `(R, φ)` is a coefficient system whose polynomial `P` spl
 In the idempotent completion `CategoryTheory.Idempotents.Karoubi` of the additive envelope of
 Foams' disk categories over `R` (§1.5), decorate each
 `a`-labelled facet by the idempotents of §1.3. An *idempotent coloring* of a web assigns to each
-`a`-labelled edge an `a`-element sub-multiset of `Σ`, so that at every vertex the colorings of the
-two thin edges are disjoint as sub-multisets and add up to that of the thick edge. Prove that the
+`a`-labelled edge an `a`-element sub-multiset of `Σ`, so that at every vertex the multiset sum of
+the colorings of the two thin edges is the coloring of the thick edge. Prove that the
 identity of every web is the sum of the idempotents of its colorings, that non-admissible colorings
 give zero (Rose–Wedrich, Proposition 20, non-admissible colorings by multisubsets; Ehrig–Tubbenhauer–Wedrich,
 Lemma 3.10), and that the colored webs and their shifts form a full subcategory. For split
@@ -523,17 +529,18 @@ the deformed foam category with the rank-`N_λ` foam category.
 Prove the *split deformation theorem*: for a colored link `L(a₁, …, a_k)`, `KhR_N(L; φ)` is
 isomorphic, after a shift of cochain degree on each summand determined by the crossings between
 strands of different colorings (§5.2), to the direct sum over all `(b_{i,λ})` with
-`Σ_λ b_{i,λ} = a_i` and `0 ≤ b_{i,λ} ≤ N_λ` of `⨂_λ KhR_{N_λ}(L(b_{1,λ}, …, b_{k,λ}); R)`, the
-undeformed theories (Rose–Wedrich, Theorem 1 and the second example after it;
-Lewark–Lobb, *New quantum obstructions*,
-Theorem 3.11, for `1`-labelled links). The sources work over `ℂ`; the statement here is over every
-coefficient system that splits with unit gaps, by §§1.3, 5.1–5.2.
+`Σ_λ b_{i,λ} = a_i` and `0 ≤ b_{i,λ} ≤ N_λ` of the homology of `⨂_λ ⟦L(b_{1,λ}, …, b_{k,λ})⟧`,
+the tensor product over `R` of the complexes of the undeformed rank-`N_λ` theories
+(`P = x^{N_λ}`) over `R`. When `R` is a field, the Künneth theorem identifies each summand with
+`⨂_λ KhR_{N_λ}(L(b_{1,λ}, …, b_{k,λ}); R)` (Rose–Wedrich, Theorem 1 and the examples after it;
+Lewark–Lobb, *New quantum obstructions*, Theorem 3.11, for knots). The sources work over `ℂ`; the
+statement here is over every coefficient system that splits with unit gaps, by §§1.3, 5.1–5.2.
 
 Deduce the *generalized Lee theorem* for split separable `P`: `KhR_N(L; φ)` is free over `R` with a
 basis `[v_c]` indexed by the colorings `c` assigning to each component `K_i` an `a_i`-element subset
 of `Σ`, of rank `∏_i binom(N, a_i)`; `[v_c]` lies in cochain degree the sum over crossings of
 `±(min(a, b) − |c(over) ∩ c(under)|)`, which for `1`-labelled links is
-`Σ_{i<j, c(i) ≠ c(j)} 2·lk(K_i, K_j)` (`coloringDegree`). This is Gornik's theorem for
+`Σ_{i<j, c(i) ≠ c(j)} 2·lk(K_i, K_j)`. This is Gornik's theorem for
 `P = xᴺ − 1` (Gornik, *Note on Khovanov link cohomology*, Theorem 2), Lobb's for every split
 separable `P` over `ℂ` (Lobb, *A slice genus lower bound from sl(n) Khovanov–Rozansky homology*,
 Proposition 2.7) and Wu's in the colored case (Wu, *Generic deformations*, Theorem 1.2). For a knot,
@@ -547,9 +554,17 @@ all `N` generators lie in cochain degree `0`.
   `0` and the `6` others in degree `2·lk = 2`. At `N = 2` this is `2 + 2`, Lee's theorem
   (Lee, *An endomorphism of the Khovanov invariant*).
 - A knot colored `2` at `N = 4`, simple roots: `binom(4, 2) = 6` generators in degree `0`.
-- `Σ = {λ₁, λ₁, λ₂, λ₂, λ₂}` at `N = 5`, a `2`-labelled knot `K²`: the summands are
-  `KhR_2(K²) ⊗ KhR_3(K⁰)`, `KhR_2(K¹) ⊗ KhR_3(K¹)` and `KhR_2(K⁰) ⊗ KhR_3(K²)`, the first and last
-  of rank one (Rose–Wedrich, the second example after Theorem 1).
+- `Σ = {λ₁, λ₁, λ₂, λ₂, λ₂}` at `N = 5` over `ℂ`, a `2`-labelled knot `K²`: the summands are
+  `KhR_2(K²) ⊗ KhR_3(K⁰)`, `KhR_2(K¹) ⊗ KhR_3(K¹)` and `KhR_2(K⁰) ⊗ KhR_3(K²)`; the first has
+  rank one and the last is `KhR_3(K²)`, of rank `binom(3, 2) = 3` for the unknot (Rose–Wedrich,
+  the second example after Theorem 1).
+- Over `ℤ` the homology of a tensor product of complexes is not the tensor product of the
+  homologies. At `N = 4`, `P = x²(x − 1)²` (roots `0` and `1`, gap `1`) and `L = T ⊔ T` with `T` a
+  `1`-labelled trefoil, each of the four colorings contributes `H(A ⊗ A)`, with `A` the undeformed
+  rank-two complex of `T`. Its homology `H(A)` is the Khovanov homology of `T`, which has a `ℤ/2`
+  summand (KhovanovHomology §6.3), so `H(A ⊗ A)` contains `Tor₁(ℤ/2, ℤ/2) = ℤ/2` beyond
+  `H(A) ⊗ H(A)`: replacing the two colorings that separate the components by `H(A) ⊗ H(A)` loses
+  these summands.
 
 ### 5.4 Generators under Reidemeister moves
 
@@ -593,31 +608,37 @@ Apply SpectralSequencesAndConvergence §5.1 to the filtration of §6.1 (Gornik, 
 `KhR_N(D; φ)` (SpectralSequencesAndConvergence §§3.4, 5.3), degenerates at a finite page, and from
 the second page on is a link invariant (Wu, *On the quantum filtration*, Theorem 1.2; Lewark,
 *Rasmussen's spectral sequences and the sl_N-concordance invariants*, Propositions 2.3 and 2.4). For split separable `P` over a field, deduce from §5.3 that
-`dim KhR_N^i(L; k) ≥` the number of colorings `c` with `coloringDegree = i`; in particular the
+`dim KhR_N^i(L; k) ≥` the number of colorings `c` whose generator `[v_c]` lies in cochain degree
+`i`; in particular the
 Khovanov–Rozansky homology of a `1`-labelled knot has dimension at least `N` in cochain degree `0`.
 For every `P` the abutment is the associated graded of the deformed homology (Wu, *On the quantum
 filtration*, Theorem 1.2, for every polynomial), whose underlying vector space §5.3 computes when
 `P` splits.
 At `N = 2` and `P = x² − 1` this is Lee's spectral sequence (Rasmussen, *Khovanov homology and the
-slice genus*, §3).
+slice genus*, Theorem 2.1 in §2.3).
 
 *Needs:* §§5.3, 6.1; SpectralSequencesAndConvergence §§3.4, 5.1, 5.3; Tau Ceti
 `CochainComplex.filtrationFunctor`, `CochainComplex.spectralSequence`.
 
 **Checks.**
 - For `P = xᴺ − 1` the differential `d_r` vanishes unless `2N ∣ r`, since the differential of
-  `⟦D⟧_φ` changes the quantum degree by `0` or `±2N`. At `N = 2` this is Lee's `4 ∣ r`.
+  `⟦D⟧_φ` changes the quantum degree by a nonnegative multiple of `2N` (§6.1). At `N = 2` this is
+  Lee's `4 ∣ r`.
 
 ### 6.3 Reduced theories and generic deformations
 
 For a knot `K`, `P` split separable over `ℂ` and a root `α`, prove that the reduced deformed
 homology is one-dimensional and that there is a spectral sequence from reduced Khovanov–Rozansky
-homology to its associated graded (Lewark–Lobb, *New quantum obstructions*, Theorem 2.4). Prove
-that for fixed `L` and `N` the polynomials of degree `N` over `ℂ` fall into finitely many classes
-with filtered isomorphic deformed homology, one of them Zariski-generic (their Theorem 3.7), that
-there are at least `N − 1` classes of separable polynomials, and that for `N > 2` the class of the
-Gornik polynomials `(x − γ)ᴺ − βᴺ` is not generic (their Theorem 3.10 and Definition 3.5). At
-`N = 2` every separable quadratic gives the same filtered homology (their Theorem 1.2).
+homology to its associated graded (Lewark–Lobb, *New quantum obstructions*, Theorem 2.4). Call
+two polynomials of degree `N` over `ℂ` equivalent over `L` when the filtered complexes of `L`
+they give are filtered homotopy equivalent, equivalently when their spectral sequences agree from
+the first page on (their Definition 3.1 and Proposition 3.9), and equivalent when they are
+equivalent over every link. Prove that for fixed `L` and `N` there are finitely many classes over
+`L`, one of them Zariski-generic (their Theorem 3.7); that there are at least `N − 1` classes of
+separable polynomials, already distinguished over the trefoil by the first page at which their
+spectral sequences change; and that the Gornik polynomials `(x − γ)ᴺ − βᴺ` with `β ≠ 0` form one
+class, which for `N > 2` is not generic (their Theorem 3.10 and Definition 3.5). At `N = 2` every
+separable quadratic gives the same filtered homology (their Theorem 1.2).
 
 *Needs:* §§4.2, 5.3, 6.1–6.2.
 
@@ -691,8 +712,8 @@ knots with their mirror symmetry, and the reduced, colored and sloped filtration
 of a statement for every rank (§1.4).
 
 **Already in the library and used by name.** Tau Ceti's oriented PD-codes, their components,
-crossing signs and Reidemeister equivalence; braid closures and the HOMFLY polynomial of braid
-closures with its `sl(N)` specializations; filtered spectral sequences; knots in `S³`; the
+crossing signs, mirror images, reversals and Reidemeister equivalence; braid closures and the
+HOMFLY polynomial of braid closures with its `sl(N)` specializations; filtered spectral sequences; knots in `S³`; the
 monoidal structures on additive and idempotent completions; contractions and their special
 three- and four-term cancellations.
 
@@ -728,9 +749,10 @@ three- and four-term cancellations.
   link components by finite-dimensional representations, a bigraded link homology whose Euler
   characteristic is the Reshetikhin–Turaev invariant (Webster, *Knot invariants and higher
   representation theory*, Theorem A.1), from the categorified quantum group `𝒰(𝔤)` and his tensor
-  product algebras, which the KLRAlgebras roadmap lists as subjects of their own roadmaps; a roadmap
-  for them is the place for Webster's theory. In type A with fundamental labels Webster's theory,
-  Cautis's (*Clasp technology to knot homology via the affine Grassmannian*) and therefore those of
+  product algebras, which the KLRAlgebras roadmap lists as subjects of their own roadmaps; the
+  TensorProductAlgebrasAndKnotHomology roadmap is the place for Webster's theory, and its §9.3
+  compares it with §2.3 above. In type A with fundamental labels Webster's theory, Cautis's
+  (*Clasp technology to knot homology via the affine Grassmannian*) and therefore those of
   Cautis–Kamnitzer (*Knot homology via derived categories of coherent sheaves II, sl(m) case*),
   Mazorchuk–Stroppel (*A combinatorial approach to functorial quantum sl(k) knot invariants*) and
   Sussan (*Category O and sl(k) link invariants*) agree with the foam theory of this roadmap over
@@ -766,6 +788,18 @@ three- and four-term cancellations.
   computation of the scalars of movie moves. From its cobordism maps it proves the concordance
   properties of the invariants of Layer 7, consuming §§1.2, 1.4, 4.1–4.2, 5.3–5.4, 6.1–6.3 and
   Layer 7.
+- The AnnularKhovanovHomology roadmap consumes §§2.2–2.3 and 3.1–3.2 (crossing and tangle
+  complexes over `Λ_N`, colored homology, local Reidemeister equivalences and invariance) in its
+  §§5.7–5.8.
+- The KhovanovArcAlgebras roadmap consumes §§2.3 and 3.2 (tangle complexes over `Λ₂` and their
+  invariance) in its §7.5.
+- The TensorProductAlgebrasAndKnotHomology roadmap consumes Conventions and §§2.2–2.3, and in its
+  §9.3 compares Webster's homology for `sl_n` with fundamental labels with `KhR_n(L; φ)` over `ℂ`
+  at `P_φ = xⁿ`.
+- The TwoKacMoodyAlgebras roadmap consumes §2.2 (crossing complexes over `Λ_N`), which its §5.3
+  compares with the images of Rickard complexes.
+- The SkeinLasagnaModules roadmap consumes §1.1 (the universal ring and its specializations) and
+  §6.1 (the quantum filtration) in its §§1.3–1.4.
 
 ## Exact supplier contracts
 
@@ -773,7 +807,7 @@ three- and four-term cancellations.
 
 - *Algebra.* `MvPolynomial`, `MvPolynomial.eval₂Hom`, `MvPolynomial.esymmAlgEquiv`,
   `MvPolynomial.symmetricSubalgebra`, `Polynomial`, `Polynomial.Monic`, `AdjoinRoot`,
-  `Ideal.quotientInfRingEquivPiQuotient`, `IsCoprime.pow`, `Lagrange.basis`, `GradedRing`.
+  `Ideal.quotientInfRingEquivPiQuotient`, `IsCoprime.pow`, `Lagrange.nodal`, `GradedRing`.
 - *Categories and homological algebra.* `CategoryTheory.Mat_`, `CategoryTheory.Idempotents.Karoubi`,
   `CategoryTheory.Preadditive`, `CochainComplex`, `HomologicalComplex₂.total`,
   `HomologicalComplex.homology`, `HomotopyEquiv`, `HomotopyCategory`, `ModuleCat`,
@@ -782,10 +816,10 @@ three- and four-term cancellations.
 ### From Tau Ceti
 
 - *Diagrams.* `TauCeti.OrientedPDCode`, `TauCeti.PDCode.IsPlanar`, `TauCeti.OrientedPDCode.Component`,
-  `TauCeti.OrientedPDCode.componentOfOutgoing`, `TauCeti.OrientedPDCode.crossingSign`,
-  `TauCeti.OrientedPDCode.ReidemeisterEquiv`, `TauCeti.BraidWord.closure`.
+  `TauCeti.OrientedPDCode.crossingSign`, `TauCeti.OrientedPDCode.ReidemeisterEquiv`,
+  `TauCeti.OrientedPDCode.mirror`, `TauCeti.OrientedPDCode.reverse`, `TauCeti.BraidWord.closure`.
 - *Polynomial invariants.* `TauCeti.KnotTheory.homflySpecialization`,
-  `TauCeti.KnotTheory.MarkovBraid.homfly`, `TauCeti.KnotTheory.MarkovBraid.homfly_skein`.
+  `TauCeti.MarkovBraid.homfly`, `TauCeti.MarkovBraid.homfly_skein`.
 - *Spectral sequences.* `CochainComplex.filtrationFunctor`, `CochainComplex.spectralSequence`.
 - *Knots in `S³`.* `TauCeti.SmoothCircleEmbedding`, `TauCeti.finrank_euclideanSpace_fin_succ_fact`.
 - *Envelopes and contractions.* `CategoryTheory.Mat_.instMonoidalCategory`,
@@ -819,6 +853,11 @@ functoriality), §5.3 (convergence).
 
 §1.4 (the positive crossing, for Conventions 6 and §2.1).
 
+### From KLRAlgebras
+
+§0.2 (over every commutative ring, polynomials in `N` variables are a free module of rank `N!` over
+the symmetric polynomials, for the `U(1)ᴺ`-equivariant ring of §1.1).
+
 ## References
 
 - D. Bar-Natan, *Fast Khovanov homology computations*, J. Knot Theory Ramifications 16 (2007),
@@ -848,7 +887,7 @@ functoriality), §5.3 (convergence).
   2.4.
 - L. Lewark, A. Lobb, *New quantum obstructions to sliceness*, Proc. Lond. Math. Soc. 112 (2016),
   81–114, cited in the numbering of arXiv:1501.07138v2: Theorems 1.1, 1.2, 2.4, 3.7, 3.10, 3.11,
-  Definitions 2.3, 2.6, 3.5, Proposition 2.13.
+  Definitions 2.3, 2.6, 3.1, 3.5, Propositions 2.13, 3.9.
 - L. Lewark, A. Lobb, *Upsilon-like concordance invariants from sl_n knot cohomology*, Geom. Topol.
   23 (2019), 745–780, cited in the numbering of arXiv:1707.00891v2: Theorem 1.3, Propositions
   1.11, 1.12, Definitions 2.1–2.3.
@@ -867,7 +906,8 @@ functoriality), §5.3 (convergence).
   cited in the numbering of arXiv:1405.5920v1: Theorems 4.8, 4.12, Proposition 4.11 (the journal
   version numbers these one lower: Ehrig–Tubbenhauer–Wedrich cite them as Theorems 4.7, 4.11 and
   Proposition 4.10).
-- J. Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010), 419–447: §3.
+- J. Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010), 419–447, cited
+  in the numbering of arXiv:math/0402131v1: Theorem 2.1 (§2.3).
 - L.-H. Robert, E. Wagner, *A closed formula for the evaluation of sl_N-foams*, Quantum Topol. 11
   (2020), 411–487, cited in the numbering of arXiv:1702.04140v3: Theorem 3.30, Corollary 4.3,
   Definition 4.5.
