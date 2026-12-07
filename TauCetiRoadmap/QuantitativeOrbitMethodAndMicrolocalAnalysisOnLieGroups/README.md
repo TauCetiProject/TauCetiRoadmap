@@ -883,7 +883,7 @@ For an ℝ-rational top form, the attached measure gives each real coordinate di
 - For smooth fibrations with compatible forms, the measures disintegrate by Fubini in charts (GeometricMeasureTheory G2 coarea, DifferentialGeometry 5.5 densities).
 - Integration over an empty real stable fibre is 0.
 
-*Needs:* §0.1, §3.1, §5.5, §5.6; DifferentialGeometry Layer 5; GeometricMeasureTheory G2.
+*Needs:* §0.1, §3.1, §5.5, §5.6; DifferentialGeometry Layer 5; GeometricMeasureTheory Layer 2.
 
 **Checks.**
 
@@ -911,7 +911,7 @@ For a Schwartz symbol a supported in the stable locus, `∫_{O^λ_reg} a dω = �
 
 *Proof route.* Use the single real H-orbit description of nonempty stable fibres (§5.3) and the three compatible forms (§5.6); apply the coarea formula in charts with the normalized densities (§5.7); use §5.8 for absolute convergence and dominated continuity, patching compact parameter neighbourhoods.
 
-*Needs:* §3.5, §5.3, §5.6, §5.7, §5.8; GeometricMeasureTheory G2.
+*Needs:* §3.5, §5.3, §5.6, §5.7, §5.8; GeometricMeasureTheory Layer 2.
 
 **Checks.**
 

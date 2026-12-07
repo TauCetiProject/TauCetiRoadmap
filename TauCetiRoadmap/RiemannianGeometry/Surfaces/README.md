@@ -154,7 +154,7 @@ Fields", pp. 287–296). Lean name: `polar_jacobian_ode`.
   fails for `|v| > π`, where the distance is `2π − |v|`.
 
 *Needs:* HopfRinow's Gauss lemma and radial distance; `isJacobiFieldOn_mfderiv_riemannianExp`
-and R2's geodesic variations; R3; DifferentialGeometry 12.4; GeometricMeasureTheory G1.
+and R2's geodesic variations; R3; DifferentialGeometry 12.4; GeometricMeasureTheory Layer 1.
 
 ### 1.2 Normal strips
 
@@ -198,7 +198,7 @@ pp. 138–145; Lee, 2nd ed., "Tubular Neighborhoods and Fermi Coordinates", pp. 
   equals `(s₁ − s₀)(t − t²/(2ρ))`.
 
 *Needs:* `SmoothEmbedding.normalExp` and its tube; `alongCurveWithin`; R2's Jacobi fields;
-DifferentialGeometry 12.4; GeometricMeasureTheory G1.
+DifferentialGeometry 12.4; GeometricMeasureTheory Layer 1.
 
 ### 1.3 Distance to an arc
 
@@ -337,7 +337,7 @@ the Jacobi equation only before the cut time; the zero extension need not satisf
 - Northern hemisphere over the equator with `ℓ ≥ π/2` and `R < π/2`:
   `Area = ∫₀^(2π) ∫₀^R cos t dt ds = 2π sin R`, the area of the zone of height `sin R`.
 
-*Needs:* 2.1; DifferentialGeometry 12.4; GeometricMeasureTheory G2.
+*Needs:* 2.1; DifferentialGeometry 12.4; GeometricMeasureTheory Layer 2.
 
 ### Examples
 

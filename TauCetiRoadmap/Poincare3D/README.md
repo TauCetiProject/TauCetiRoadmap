@@ -984,7 +984,7 @@ and the proof of Lemma 19.2 for the filling functional.
 - Scaling the ambient metric by Q>0 scales filling area by Q.
 - The filling functional is defined on nullhomotopic loops; a winding-one product ramp is outside that domain.
 
-*Needs:* 9.1; RiemannianGeometry immersion area; GeometricMeasureTheory G1–G2; PDE weak
+*Needs:* 9.1; RiemannianGeometry immersion area; GeometricMeasureTheory Layers 1–2; PDE weak
 compactness.
 
 ### 9.3. Variational disks and null-loop annuli

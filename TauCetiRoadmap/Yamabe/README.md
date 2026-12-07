@@ -213,7 +213,7 @@ the stereographic identity, with the actual coordinate maps and density Jacobian
 - Constant rescaling on the unit S³: `L_(4g)1=6/4`, the scalar curvature of the sphere of
   radius 2.
 
-*Needs:* GeometricMeasureTheory G2; the Tau Ceti sphere and stereographic declarations; 0.2.
+*Needs:* GeometricMeasureTheory Layer 2; the Tau Ceti sphere and stereographic declarations; 0.2.
 
 ### 0.5 Weyl–Schouten
 
@@ -462,7 +462,7 @@ recovered, not assumed from a guessed radial extremizer. Lean name:
   `2^(2/n)Y(Sⁿ)`, `2^(2/3)·43.82≈69.57` for n=3, so the sum is not an extremal.
 - The Gaussian of 2.1 is strictly above `Y(S³)`.
 
-*Needs:* 2.1; Isoperimetry I2 and I5; GeometricMeasureTheory G2.
+*Needs:* 2.1; Isoperimetry I2 and I5; GeometricMeasureTheory Layer 2.
 
 ### 2.3 Bubbles
 
