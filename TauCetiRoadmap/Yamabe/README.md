@@ -462,7 +462,7 @@ recovered, not assumed from a guessed radial extremizer. Lean name:
   `2^(2/n)Y(Sⁿ)`, `2^(2/3)·43.82≈69.57` for n=3, so the sum is not an extremal.
 - The Gaussian of 2.1 is strictly above `Y(S³)`.
 
-*Needs:* 2.1; Isoperimetry I2 and I5; GeometricMeasureTheory Layer 2.
+*Needs:* 2.1; Isoperimetry Layer 2 and Layer 5; GeometricMeasureTheory Layer 2.
 
 ### 2.3 Bubbles
 
