@@ -373,7 +373,7 @@ positivity of the reduced norm is well defined modulo scalars. Define
 *Needs:* §1.1; EndoscopicTransferAndUnitaryTraceComparison §6.2; AdelicAlgebraicGroups §2.4 and
 §4.2; ClassicalArithmeticCompletion §7.60; ReductiveGroupsPartII RG2.2.1, RG2.2.2, RG2.2.4;
 Tau Ceti `TauCeti.dedekindZeta_eulerProduct_hasProd`; Mathlib `NumberField.dedekindZeta`,
-`IsDedekindDomain.HeightOneSpectrum.adicCompletion`; FuchsianOrbifolds L2.1.
+`IsDedekindDomain.HeightOneSpectrum.adicCompletion`; FuchsianOrbifolds §2.1.
 (Voight, Main Theorem 39.1.8, Theorem 39.1.2; Borel 1981, Theorem 7.3.)
 
 ### 1.3 Squared-trace data and the trace envelope
@@ -806,7 +806,7 @@ contains it with finite index, by covolume scaling. Dense to arithmetic is §2.2
 - The trivial group is not a lattice, though its commensurator `PSL₂(ℝ)` is dense: the lattice
   hypothesis cannot be dropped.
 
-*Needs:* §§1.1, 1.3, 2.0, 2.2; LieGroups (closed-subgroup theorem); FuchsianOrbifolds L2.1.
+*Needs:* §§1.1, 1.3, 2.0, 2.2; LieGroups (closed-subgroup theorem); FuchsianOrbifolds §2.1.
 (Margulis, Chapter IX.)
 
 ### 2.2 Dense-commensurator arithmeticity
