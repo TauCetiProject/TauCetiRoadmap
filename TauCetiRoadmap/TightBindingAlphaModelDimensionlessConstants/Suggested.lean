@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-!
-# Dimensionless mass constant of the tight-binding chain and the velocity threshold: target signatures
+# Dimensionless constants on the tight-binding alpha model: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 definitions and theorems against Mathlib, with proofs left as `sorry`.
@@ -11,12 +11,12 @@ definitions and theorems against Mathlib, with proofs left as `sorry`.
 
 @[expose] public section
 
-namespace TauCetiRoadmap.TightBindingMassConstantAndVelocityThreshold
+namespace TauCetiRoadmap.TightBindingAlphaModelDimensionlessConstants
 
 open Real Filter Matrix
-open scoped Topology
+open scoped Topology InnerProductSpace
 
-/-! ## Layer 1: Open tight-binding chain Hamiltonian and path-graph spectrum -/
+/-! ## Layer 1: Open tight-binding chain, observables, and path-graph spectrum -/
 
 /-- The `N`-vertex open path graph `P_N` (`x` adjacent to `y` iff `|x - y| = 1`). -/
 def pathGraph (N : ℕ) : SimpleGraph (Fin N) where
@@ -27,7 +27,7 @@ def pathGraph (N : ℕ) : SimpleGraph (Fin N) where
 instance (N : ℕ) : DecidableRel (pathGraph N).Adj :=
   fun x y => inferInstanceAs (Decidable ((x : ℕ) + 1 = y ∨ (y : ℕ) + 1 = x))
 
-/-- The real adjacency matrix `A(P_N)` of the open `N`-site chain. -/
+/-- The real adjacency matrix `A(P_N)` of the open `N`-site chain on `ℓ²(Fin N)`. -/
 noncomputable def openChainAdj (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
   (pathGraph N).adjMatrix ℝ
 
@@ -39,13 +39,38 @@ noncomputable def openHamiltonian (t : ℝ) (N : ℕ) : Matrix (Fin N) (Fin N) �
 noncomputable def pathSinVec (N j : ℕ) (x : Fin N) : ℝ :=
   Real.sin (Real.pi * j / (N + 1) * (x + 1))
 
-/-- `README.md`, Layer 1, `1.1`: the open-chain adjacency matrix is symmetric (`IsHermitian`). -/
+/-- Position observable `X` on `ℓ²(Fin N)` with lattice spacing `a`: `(X ψ)_i = a (i + 1) ψ_i`. -/
+noncomputable def positionOp (a : ℝ) (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
+  Matrix.diagonal fun i : Fin N => a * ((i : ℝ) + 1)
+
+/-- Expectation value `⟨ψ, A ψ⟩` of an observable `A` in a state `ψ : EuclideanSpace ℝ (Fin N)`. -/
+noncomputable def expectation {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ)
+    (ψ : EuclideanSpace ℝ (Fin N)) : ℝ :=
+  ⟪ψ, WithLp.toLp 2 (A *ᵥ ψ.ofLp)⟫_ℝ
+
+/-- Variance `⟨ψ, A² ψ⟩ - ⟨ψ, A ψ⟩²` of an observable `A` in a state `ψ`. -/
+noncomputable def variance {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ)
+    (ψ : EuclideanSpace ℝ (Fin N)) : ℝ :=
+  expectation (A ^ 2) ψ - (expectation A ψ) ^ 2
+
+/-- Maximal-current superposition state on the `N`-site open chain (combining modes `j = 1, 2`). -/
+noncomputable def maxCurrentState (N : ℕ) : EuclideanSpace ℝ (Fin N) :=
+  WithLp.toLp 2 fun x : Fin N => pathSinVec N 1 x + pathSinVec N 2 x
+
+/-- `README.md`, Layer 1, `1.1`: `openChainAdj N`, `openHamiltonian t N`, and `positionOp a N`
+are symmetric (`IsHermitian`). -/
 theorem openChainAdj_isHermitian (N : ℕ) : (openChainAdj N).IsHermitian := by
-  sorry
+  exact (pathGraph N).isHermitian_adjMatrix ℝ
 
 /-- `README.md`, Layer 1, `1.1`: the open tight-binding Hamiltonian is symmetric (`IsHermitian`). -/
 theorem openHamiltonian_isHermitian (t : ℝ) (N : ℕ) : (openHamiltonian t N).IsHermitian := by
-  sorry
+  unfold openHamiltonian
+  exact (openChainAdj_isHermitian N).smul (IsSelfAdjoint.all (-t))
+
+/-- `README.md`, Layer 1, `1.1`: the position observable `positionOp a N` is symmetric (`IsHermitian`). -/
+theorem positionOp_isHermitian (a : ℝ) (N : ℕ) : (positionOp a N).IsHermitian := by
+  unfold positionOp
+  exact Matrix.isHermitian_diagonal _
 
 /-- `README.md`, Layer 1, `1.2`: `pathSinVec N j` is an eigenvector of `openHamiltonian t N`
 with eigenvalue `-2 t cos (π j / (N + 1))`. -/
@@ -62,8 +87,8 @@ theorem two_mul_cos_pi_div_five_eq_goldenRatio :
 
 /-! ## Layer 2: Maximal group velocity, step time, and Mandelstam–Tamm identity -/
 
-/-- Maximal group-velocity current `2 |a * t| cos (π / (N + 1))` on the `N`-site open chain
-with lattice spacing `a` and hopping `t`. -/
+/-- Maximal group-velocity current `2 |a * t| cos (π / (N + 1))` (`|a * t| * λ₁(P_N)`) on the
+`N`-site open chain with lattice spacing `a` and hopping `t`. -/
 noncomputable def maxCurrent (t a : ℝ) (N : ℕ) : ℝ :=
   2 * |a * t| * Real.cos (Real.pi / ((N : ℝ) + 1))
 
@@ -99,7 +124,7 @@ theorem hopping_energy_scale_eq_mandelstam_tamm (ħ t : ℝ) (N : ℕ) :
     MandelstamTammEnergyCost ħ (tau_step t N) = hoppingEnergyScale ħ t N := by
   sorry
 
-/-! ## Layer 3: Dimensionless mass constant `C_N(d)`, positivity for `d ≥ 4`, and asymptotic limit -/
+/-! ## Layer 3: Dimensionless constant `C_N(d)`, positivity for `d ≥ 4`, and Szegő limit -/
 
 /-- Effective chain parameter `N = d + 1` as a real number. -/
 noncomputable def Nreal (d : ℕ) : ℝ := (d : ℝ) + 1
@@ -107,21 +132,21 @@ noncomputable def Nreal (d : ℕ) : ℝ := (d : ℝ) + 1
 /-- Fundamental standing-wave angle `θ_d = π / (d + 1)`. -/
 noncomputable def theta (d : ℕ) : ℝ := Real.pi / Nreal d
 
-/-- Squared coherence constant `C_N(d)²` in closed form. -/
+/-- Squared dimensionless constant `C_N(d)²` in closed form. -/
 noncomputable def CoherenceConstantSq (d : ℕ) : ℝ :=
   2 * ((d : ℝ) - 1) / (Nreal d * Real.cos (theta d) ^ 2) *
     (((Nreal d ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)
 
-/-- The coherence constant `C_N(d) = √(C_N(d)²)`. -/
+/-- The dimensionless constant `C_N(d) = √(C_N(d)²)`. -/
 noncomputable def CoherenceConstant (d : ℕ) : ℝ := Real.sqrt (CoherenceConstantSq d)
 
-/-- The asymptotic limit `C_N^∞ = √(π² / 3 - 2)`. -/
+/-- The Szegő asymptotic limit `C_N^∞ = √(π² / 3 - 2)`. -/
 noncomputable def CoherenceConstantInf : ℝ := Real.sqrt (Real.pi ^ 2 / 3 - 2)
 
-/-- The excess `C_N(d) - 1` of the dimensionless mass constant over `1`. -/
+/-- The excess `C_N(d) - 1` of `C_N(d)` over `1`. -/
 noncomputable def geometricGap (d : ℕ) : ℝ := CoherenceConstant d - 1
 
-/-- The asymptotic excess `C_N^∞ - 1` of the dimensionless mass constant over `1`. -/
+/-- The asymptotic excess `δ_∞ = C_N^∞ - 1`. -/
 noncomputable def deltaInf : ℝ := CoherenceConstantInf - 1
 
 /-- `README.md`, Layer 3, `3.1`: saturation at `d = 2`. -/
@@ -141,7 +166,7 @@ theorem CoherenceConstantSq_four_eq :
 theorem geometricGap_four_pos : 0 < geometricGap 4 := by
   sorry
 
-/-- `README.md`, Layer 3, `3.3`: asymptotic limit `C_N(d) → √(π² / 3 - 2)`. -/
+/-- `README.md`, Layer 3, `3.3`: Szegő asymptotic limit `C_N(d) → √(π² / 3 - 2)`. -/
 theorem tendsto_CoherenceConstant :
     Tendsto CoherenceConstant atTop (𝓝 CoherenceConstantInf) := by
   sorry
@@ -150,7 +175,7 @@ theorem tendsto_CoherenceConstant :
 theorem deltaInf_pos : 0 < deltaInf := by
   sorry
 
-/-! ## Layer 4: Transfer-matrix spectral gap and exponential decay of connected correlations -/
+/-! ## Layer 4: Transfer-matrix spectral gap prerequisite for correlation decay -/
 
 /-- `README.md`, Layer 4, `4.1`: if all non-vacuum eigenvalues of a real symmetric matrix `T`
 lie in `[0, λ₁]`, the connected correlation `x ⬝ Tᵏ x - μ_{i₀}ᵏ c_{i₀}²` is bounded between
@@ -179,4 +204,4 @@ theorem connected_le_exp {n : ℕ} {T : Matrix (Fin n) (Fin n) ℝ}
       Real.exp (-(Real.log (hT.eigenvalues i0 / l1) * k)) * (x ⬝ᵥ x) := by
   sorry
 
-end TauCetiRoadmap.TightBindingMassConstantAndVelocityThreshold
+end TauCetiRoadmap.TightBindingAlphaModelDimensionlessConstants
