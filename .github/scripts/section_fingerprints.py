@@ -46,6 +46,7 @@ LEAN_WORDS = (r"variable|universe|open|export|set_option|include|omit|notation|i
               r"|library_note|add_decl_doc")
 LEAN_IN = re.compile(r"(?:\s+(?!in(?![\w.'])|#|@|\(*(?:" + LEAN_WORDS + r")(?![\w.']))[^\s:=\[\]{}|]+)*?"
                      r"\s+in(?![\w.'])")
+LEAN_WRAPS = re.compile(r"(?<![\w.'])in\Z")
 LEAN_SPACE = re.compile(r"\s*")
 LEAN_OTHER = re.compile(r"(?:example|mutual|macro_rules|macro|syntax|elab|deriving)\b")    # unnamed commands
 LEAN_WHOLE = ("structure", "class", "inductive")    # kinds whose fields or constructors are their statement
@@ -118,6 +119,7 @@ def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
     `where` or first `|` outside brackets, or all of it for a structure, class or inductive type, after the
     commands in scope before it that open a namespace or section or change what a statement means
     (`LEAN_CONTEXT`: `variable`, `universe`, `open`, notation and the like), each normalized (`normalized`).
+    A command that ends in `in` is in scope for the one command after it.
     A proof is outside it; a field, a constructor or a variable a statement binds is inside."""
     code = lean_blanked(src)
     marks = [(m.start(), "scope", m) for m in LEAN_SCOPE.finditer(code)]
@@ -133,9 +135,11 @@ def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
 
     out: dict[str, tuple[str, int]] = {}
     frames: list[tuple[str, list[str], list[str]]] = [("file", [], [])]    # (kind, namespace parts, context)
+    wrappers: list[str] = []    # the `... in` commands in front of the next command, which alone they scope
     for n, (pos, kind, m) in enumerate(marks):
         nxt = starts[n + 1] if n + 1 < len(starts) else len(code)
         if kind == "scope":
+            wrappers = []
             if m.group("kw") == "end":
                 if len(frames) > 1:
                     frames.pop()
@@ -144,8 +148,17 @@ def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
             frames.append((m.group("kw"), parts, [text(pos, nxt)]))
             continue
         if kind == "context":
-            frames[-1][2].append(text(pos, nxt))
+            own = text(pos, nxt)
+            tail = LEAN_IN.match(code, m.end()) if m.group().split()[-1] in LEAN_TERM else None
+            if LEAN_WRAPS.search(own):
+                wrappers.append(own)
+            elif tail and code[tail.end():nxt].strip():
+                wrappers = []           # it wraps a command that is no declaration and no context
+            else:
+                frames[-1][2].append("\n".join(wrappers + [own]))
+                wrappers = []
             continue
+        before, wrappers = wrappers, []
         name = (m.group("name") or "").rstrip(".")
         if not name:
             continue
@@ -167,7 +180,7 @@ def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
         full = name[len("_root_."):] if name.startswith("_root_.") else \
             ".".join([p for _k, parts, _c in frames for p in parts] + [name])
         context = [c for _k, _p, cs in frames for c in cs]
-        out.setdefault(full, (normalized("\n".join(context + [text(pos, stop)])), len(name.split("."))))
+        out.setdefault(full, (normalized("\n".join(context + before + [text(pos, stop)])), len(name.split("."))))
     return out
 
 
