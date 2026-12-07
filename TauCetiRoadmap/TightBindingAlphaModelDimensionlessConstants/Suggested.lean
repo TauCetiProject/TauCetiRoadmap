@@ -18,18 +18,10 @@ open scoped Topology InnerProductSpace
 
 /-! ## Layer 1: Open tight-binding chain, observables, and path-graph spectrum -/
 
-/-- The `N`-vertex open path graph `P_N` (`x` adjacent to `y` iff `|x - y| = 1`). -/
-def pathGraph (N : ℕ) : SimpleGraph (Fin N) where
-  Adj x y := (x : ℕ) + 1 = y ∨ (y : ℕ) + 1 = x
-  symm := ⟨fun _ _ h => h.symm⟩
-  loopless := ⟨fun _ h => by omega⟩
-
-instance (N : ℕ) : DecidableRel (pathGraph N).Adj :=
-  fun x y => inferInstanceAs (Decidable ((x : ℕ) + 1 = y ∨ (y : ℕ) + 1 = x))
-
 /-- The real adjacency matrix `A(P_N)` of the open `N`-site chain on `ℓ²(Fin N)`. -/
 noncomputable def openChainAdj (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
-  (pathGraph N).adjMatrix ℝ
+  letI := Classical.decRel (SimpleGraph.pathGraph N).Adj
+  (SimpleGraph.pathGraph N).adjMatrix ℝ
 
 /-- The open tight-binding Hamiltonian `H = -t · A(P_N)` with hopping amplitude `t`. -/
 noncomputable def openHamiltonian (t : ℝ) (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
@@ -60,7 +52,8 @@ noncomputable def modeOneState (d : ℕ) : EuclideanSpace ℝ (Fin d) :=
 /-- `README.md`, Layer 1, `1.1`: `openChainAdj N`, `openHamiltonian t N`, and `positionOp a N`
 are symmetric (`IsHermitian`). -/
 theorem openChainAdj_isHermitian (N : ℕ) : (openChainAdj N).IsHermitian := by
-  exact (pathGraph N).isHermitian_adjMatrix ℝ
+  let _ := Classical.decRel (SimpleGraph.pathGraph N).Adj
+  exact (SimpleGraph.pathGraph N).isHermitian_adjMatrix ℝ
 
 /-- `README.md`, Layer 1, `1.1`: the open tight-binding Hamiltonian is symmetric (`IsHermitian`). -/
 theorem openHamiltonian_isHermitian (t : ℝ) (N : ℕ) : (openHamiltonian t N).IsHermitian := by
@@ -72,15 +65,15 @@ theorem positionOp_isHermitian (a : ℝ) (N : ℕ) : (positionOp a N).IsHermitia
   unfold positionOp
   exact Matrix.isHermitian_diagonal _
 
-/-- `README.md`, Layer 1, `1.2`: `pathSinVec N j` is an eigenvector of `openHamiltonian t N`
-with eigenvalue `-2 t cos (π j / (N + 1))`. -/
+/-- `README.md`, Layer 1, `1.2` (check; supplier: `GraphSpectra` §2.6): `pathSinVec N j` is an
+eigenvector of `openHamiltonian t N` with eigenvalue `-2 t cos (π j / (N + 1))`. -/
 theorem openHamiltonian_mulVec_pathSinVec (t : ℝ) (N j : ℕ) :
     openHamiltonian t N *ᵥ pathSinVec N j =
       (-2 * t * Real.cos (Real.pi * j / (N + 1))) • pathSinVec N j := by
   sorry
 
-/-- `README.md`, Layer 1, `1.3`: at `N = 4`, the largest eigenvalue `2 cos (π / 5)` of the
-open chain adjacency matrix equals `Real.goldenRatio`. -/
+/-- `README.md`, Layer 1, `1.3` (check; supplier: `GraphSpectra` §3.4,
+`SimpleGraph.largestEigenvalue_pathGraph_four`): at `N = 4`, `2 cos (π / 5) = Real.goldenRatio`. -/
 theorem two_mul_cos_pi_div_five_eq_goldenRatio :
     2 * Real.cos (Real.pi / 5) = Real.goldenRatio := by
   sorry
@@ -124,7 +117,7 @@ theorem hopping_energy_scale_eq_mandelstam_tamm (ħ t : ℝ) (N : ℕ) :
     MandelstamTammEnergyCost ħ (tau_step t N) = hoppingEnergyScale ħ t N := by
   sorry
 
-/-! ## Layer 3: Dimensionless constant `C_N(d)`, positivity for `d ≥ 4`, and Szegő limit -/
+/-! ## Layer 3: Dimensionless constant `C_N(d)`, positivity for `d ≥ 4`, and asymptotic limit -/
 
 /-- Effective chain parameter `N = d + 1` as a real number. -/
 noncomputable def Nreal (d : ℕ) : ℝ := (d : ℝ) + 1
@@ -140,7 +133,7 @@ noncomputable def CoherenceConstantSq (d : ℕ) : ℝ :=
 /-- The dimensionless constant `C_N(d) = √(C_N(d)²)`. -/
 noncomputable def CoherenceConstant (d : ℕ) : ℝ := Real.sqrt (CoherenceConstantSq d)
 
-/-- The Szegő asymptotic limit `C_N^∞ = √(π² / 3 - 2)`. -/
+/-- The asymptotic limit `C_N^∞ = √(π² / 3 - 2)`. -/
 noncomputable def CoherenceConstantInf : ℝ := Real.sqrt (Real.pi ^ 2 / 3 - 2)
 
 /-- The excess `C_N(d) - 1` of `C_N(d)` over `1`. -/
@@ -185,7 +178,7 @@ theorem CoherenceConstantSq_strictMonoOn :
     StrictMonoOn CoherenceConstantSq {d : ℕ | 3 ≤ d} := by
   sorry
 
-/-- `README.md`, Layer 3, `3.3`: Szegő asymptotic limit `C_N(d) → √(π² / 3 - 2)`. -/
+/-- `README.md`, Layer 3, `3.3`: asymptotic limit `C_N(d) → √(π² / 3 - 2)`. -/
 theorem tendsto_CoherenceConstant :
     Tendsto CoherenceConstant atTop (𝓝 CoherenceConstantInf) := by
   sorry
