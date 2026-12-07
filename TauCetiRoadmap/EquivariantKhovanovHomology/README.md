@@ -673,7 +673,9 @@ that gives the region at the base point of `B` (for a closed diagram, the unboun
 colour `α`, placed in the cochain degree of the oriented smoothing. The two arcs at every crossing
 then receive different colours, and on a closed diagram this is the canonical colouring of §5.3
 (Bar-Natan–Morrison, §4, Theorem 1.2, for the alternately coloured smoothings, and §5, Proposition
-1.3, for their bijection with orientations by this rule). Obtain it as the case `N = 2` of
+1.3, for their bijection with orientations by this rule with `α` and `β` exchanged: for Lee's
+`α = 1`, `β = −1` (§1.6) their red and green idempotents `(1 ± X)/2` are `e_α` and `e_β`, and they
+give the outer region green). Obtain it as the case `N = 2` of
 EquivariantGlNLinkHomology §5.2, base changed along `ℤ[h, t] → R`, through the equivalence of
 Bar-Natan's category with the gl(2) foam category over `Λ₂` (GlNLinkHomologyFunctoriality §7.1),
 which extends to Karoubi envelopes and carries the idempotents `e_α`, `e_β` of §1.6 to the
@@ -699,9 +701,11 @@ Seifert circles. A *Lee colouring* of `S_o` is a function from its circles to `{
 two circles at every crossing different colours; the *canonical* one gives a circle `c` the colour
 `α` exactly when `nest(c) + ccw(c)` is odd, where `nest(c)` is the number of circles of `S_o`
 separating `c` from the unbounded region and `ccw(c)` is `1` for a counterclockwise circle and `0`
-otherwise, both from KhovanovHomology §§8.2–8.3 (Rasmussen, *Khovanov homology and the slice
-genus*, §2.4). The Lee generator `s_o` is the tensor product of `e_α`, `e_β` over the circles of
-`S_o` by the canonical colouring.
+otherwise, both from KhovanovHomology §§8.2–8.3. This is Rasmussen's rule with the colours
+exchanged (Rasmussen, *Khovanov homology and the slice genus*, §2.4): for Lee's `α = 1`, `β = −1`
+his label `a = 1 + X` is `2e_α` and goes to the circles with `nest(c) + ccw(c)` even. The Lee
+generator `s_o` is the tensor product of `e_α`, `e_β` over the circles of `S_o` by the canonical
+colouring, and Rasmussen's `s_o` is a unit multiple of the `s_ō` here.
 
 Prove *Lee's theorem*: the total homology of `C(D; A_{h,t})` is free over `R` with basis the
 classes `[s_o]`, `o` ranging over the `2^c` orientations; the class `[s_o]` lies in cochain degree
@@ -803,8 +807,11 @@ stated here on Khovanov's cube over every commutative ring `k`.
 For split separable constants over a field `F`, deduce: `dim_F Kh(L; F) ≥ 2^c`; the
 dimension of `⊕ⱼ Kh^{i,j}(L; F)` is at least the number of orientations whose generator lies in
 cochain degree `i` (§5.3), which is `card_le_rank_khovanovHomology`, stated with
-`twiceLinkingNumber` (Conventions 8); and for a knot, `Kh^{0,*}(K; F) ≠ 0`. Prove that the linking numbers
-`lk(E, L ∖ E)` are determined by Lee homology. Bar-Natan's constants `(1, 0)` being split separable
+`twiceLinkingNumber` (Conventions 8); and for a knot, `Kh^{0,*}(K; F) ≠ 0`. Prove that the
+dimensions of the homology of `C(D; A_{h,t})` in each cochain degree determine the multiset of the
+numbers `lk(E, L ∖ E)`, `E` ranging over the sets of components (for two components, `lk(K₁, K₂)`):
+by §5.3 the dimension in degree `i` is the number of `E` with `2·lk(E, L ∖ E) = i`. Bar-Natan's
+constants `(1, 0)` being split separable
 over every field, and the orientation of `D` and its reverse both having their generator in cochain
 degree `0`, this gives `two_le_rank_khovanovHomology_zero`: for every field `F` and every planar
 oriented code `D` with at least one component (`D.toPDCode.componentCount ≠ 0`, crossing-free
