@@ -575,6 +575,14 @@ For the crystalline carriers give the `p`-adic topology on `A_cris`, the `p`-adi
 
 Supply functorial maps for continuous valued embeddings of the base fields with compatible algebraic closures and logarithmic choices. They commute with `θ` on plus carriers, `φ`, Galois restriction, `N_p` and filtrations. Prove identity and composition, independence of primitive `θ`-kernel generators and Tate generators, and compatibility with the completion universal properties. When `K` is finite over `ℚ_p`, the completed-field and de Rham identifications are exactly §§1.1 and 3.1–3.3; no additional finite-`K` crystalline or semistable comparison contract is assumed.
 
+**Example to verify: the crystalline plus inclusion is not a topological embedding.** For `K=ℚ_p`, choose a primitive generator `ξ` of `ker θ` in `A_inf`. For `n≥1` put
+`x_n=γ_(p^n−1)(ξ)=ξ^(p^n−1)/(p^n−1)!`.
+Prove `x_n∉pA_cris` from the regular principal divided-power presentation of Layer 4, so `x_n` does not converge to zero in the natural Banach topology of `B_cris^+`. On the other hand,
+`ξx_n=p^nγ_(p^n)(ξ)→0` in `B_cris^+`.
+Prove `t/ξ∈B_cris^+` by the logarithm expansion, hence `tx_n→0` there. Thus `x_n→0` in the transported topology of `t⁻¹B_cris^+` and consequently in `B_cris`. Deduce that the continuous injective map `B_cris^+→B_cris` is not a topological embedding: its induced subspace topology is strictly coarser than the natural Banach topology. Include `p=2`; do not treat this inductive limit as a strict inductive limit of the Banach stages.
+
+*Source:* Colmez, Théorie d'Iwasawa des représentations de de Rham d'un corps local, §III.2, author-posted p. 24, immediately before Proposition III.2.1; his `ω` is `ξ` here.
+
 **Checks.**
 
 - `K=ℚ_p` gives the same Mathlib PadicComplex, BDeRhamPlus and BDeRham as §1, with the same `θ` and `t`. A second de Rham completion with discrete quotient topology fails this check.
