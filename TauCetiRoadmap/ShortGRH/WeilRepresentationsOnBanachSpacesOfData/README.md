@@ -2344,7 +2344,7 @@ with `u − 1` of degree `≥ 2` and `w(u − 1)` of degree `≥ 1` (from the gr
   whenever `D(p) ≤ max(grade(k), −1)`, and, for all `p`, `q` with `D(p) + grade(q) ≤ 0`, `w_{p,rev(k)} = 0` or `v_q = 0`
   (`rev` the reversal of the string, fixing `X` and exchanging `e_i` and `e_{s−1−i}`; `w† = J⁻¹w*J′`).
 
-*Needs:* 8.1; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient integrals, cocompact subgroups).
+*Needs:* 8.1; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient measures, cocompact subgroups).
 
 [ShortProof], `Lib/Weil/Periods/BesselIntegral` (`New.Grading.isCocompact_ratBessel`, `New.Grading.besselMeasure`,
 `New.Grading.isFiniteMeasure_besselMeasure`, `New.Grading.isMulRightInvariant_haar_besselGroup`,
@@ -2441,7 +2441,7 @@ Let `Y` grade `V` by `(X, s, N)`, `Y′` grade `V′` by `(X′, s − 1, N)`, `
 SeesawForThetaChains §6.2a states an unfolding along the unipotent radical of a full isotropic flag against functions
 with two transformation conditions; the route needs the form above.
 
-*Needs:* 6.4, 8.1, 8.5–8.7; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient integrals).
+*Needs:* 6.4, 8.1, 8.5–8.7; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient measures).
 
 [ShortProof], `Lib/Weil/Periods/Unfolding` (`New.Grading.ratSubst`, `New.Grading.classTerm`,
 `New.Grading.integral_tsum_classTerm_eq_zero`, `New.Grading.tsum_integral_eq_of_not_survives`,
@@ -2471,7 +2471,7 @@ terms at `g` against `y` (6.12).
   on `Stab(x)(E)\G_V` and the coefficient at `ȷ·x*J_Vx` equals `∫_{Stab(x)(E)\G_V} θ_x(f; g, h)y(h) dh`.
 
 *Needs:* 5.1, 6.9, 6.12; HermitianFormsAndLattices §1.1 (b) (Witt extension); AdelicUnitaryGroupsAndAlgebraicModularForms
-§1.1 (quotient integrals).
+§1.1 (quotient measures).
 
 [ShortProof], `Lib/Weil/Periods/DescentVanishing` (`New.Space.ratStabilizer`, `New.Space.Splitting.centreCoeff_integral_eq_tsum`,
 `New.Space.Splitting.centreCoeff_eq_integral_ratStabilizer`, `New.Space.Splitting.centreCoeff_eq_integral_stabilizer`)
