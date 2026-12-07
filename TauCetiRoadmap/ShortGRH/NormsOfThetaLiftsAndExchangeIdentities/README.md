@@ -1780,7 +1780,12 @@ Prove, for `1 ≤ j ≤ m` and a twist `ϑ`:
 
 (c) the hook number `hk` of `μ⁻` (the squared Fock norm of its highest vector, an integer) is at most `exp(x^{999})`.
 
-*Needs:* 3.3, 3.6, 7.1; ThetaLiftChainsAndTheSeesawIdentity §2.10; OneSidedPrimeSumBoundsAndAdmissibleData §3.3.
+**In standard terms.** By 7.1 (b) and 3.2 (a), `μ⁻` has no column of height at least the rank of `V°`; so, by
+IntegralRepresentationsOfGeneralLinearGroups §1.1 (i) and the paragraph **In standard terms** of its §2.2, `hk` is the
+product, over the places, of the hook lengths of the Young diagrams of `μ⁻`. (c) does not use this value.
+
+*Needs:* 3.3, 3.6, 7.1; ThetaLiftChainsAndTheSeesawIdentity §2.10; OneSidedPrimeSumBoundsAndAdmissibleData §3.3;
+IntegralRepresentationsOfGeneralLinearGroups §1.1 (i), §2.2 (b) (the hook number and its bound).
 
 [ShortProof], `New/OneLift/ComparisonOperator/GluingMaps.lean` (`New.Rows.isIntegralAndSmall_firstFactor`,
 `New.Rows.weylGauge_firstFactor_le_one`, `New.Rows.weylNormSq_firstFactor_le`, `New.Rows.glue_mem_integralForms`,
