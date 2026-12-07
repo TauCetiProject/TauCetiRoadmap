@@ -1457,13 +1457,19 @@ def read_tree(root: pathlib.Path) -> tuple[dict[str, Roadmap], dict[str, Roadmap
 
 # --- references: citations, *Needs:* and *Prerequisites:* lines ----------------------------------
 
-# a statement of dependency: `*Needs:*` or `*Prerequisites:*`, in italics or in bold
-NEEDS_LABEL = re.compile(r"(?:\*(?:Needs|Prerequisites):\*|\*\*(?:Needs|Prerequisites):\*\*)(?=\s|$)")
-NEXT_LABEL = re.compile(r"\s\*{1,2}[A-Z][\w ’'-]{0,40}:\*{1,2}")
+# a statement of dependency: `*Needs:*` or `*Prerequisites:*`, in italics or in bold, the label perhaps
+# naming in a parenthesis what it is about, over a line break (`*Needs (dimension):*`)
+LABEL_NOTE = r"(?:[ \t]+\((?:[^()\n]|\n(?![ \t]*\n))+\))?"
+NEEDS_LABEL = re.compile(r"(?:\*(?:Needs|Prerequisites)" + LABEL_NOTE + r":\*|\*\*(?:Needs|Prerequisites)" + LABEL_NOTE
+                         + r":\*\*)(?=\s|$)")
+# searched with asides blanked out, so that a label's parenthesis is white space here
+NEXT_LABEL = re.compile(r"\s\*{1,2}[A-Z][\w ’'-]{0,40}\s*:\*{1,2}")
 BLOCK_START = re.compile(r"\s*(?:#|[-*+]\s|\d+\.\s|```|~~~|>|\|)")
-# a line that opens with a label: bold (`**Checks.**`) or an italic word with a colon (`*Source:*`);
-# a wrapped line of a list that opens with an italic title (`*Dagger spaces*;`) goes on
-LINE_LABEL = re.compile(r"\s*(?:[-*+]\s+|\d+\.\s+)?(?:\*\*[^\s*]|\*[A-Z][\w ’'-]{0,40}:\*)")
+# a line that opens with a label: bold (`**Checks.**`) or an italic word with a colon (`*Source:*`,
+# `*Needs (dimension):*`, a `*Needs (` whose parenthesis goes on to the next line); a wrapped line of a
+# list that opens with an italic title (`*Dagger spaces*;`) goes on
+ITALIC_LABEL = r"\*[A-Z][\w ’'-]{0,40}(?:[ \t]+\([^()\n]*\))?:\*|\*(?:Needs|Prerequisites)[ \t]+\([^()\n]*$"
+LINE_LABEL = re.compile(r"\s*(?:[-*+]\s+|\d+\.\s+)?(?:\*\*[^\s*]|" + ITALIC_LABEL + ")")
 # Where a reading of local ids stopped by an outside name resumes: `;`, a blank line, the start
 # of a list item, a table's row or cell, and the end of a sentence (a full stop followed by white space and a capital,
 # `§`, a backtick, `*`, `(` or the end; never the full stop of an id such as `1.2`, nor that of an
@@ -1489,22 +1495,26 @@ def _masked(text: str) -> str:
 
 def needs_spans(rd: Readme) -> list[tuple[int, int, int]]:
     """(line, start, end) of the text of every `*Needs:*` or `*Prerequisites:*` label outside
-    code fences, as offsets in the README. The text runs from the label to the end of its
+    code fences, as offsets in the README; a label may name what it is about in a parenthesis
+    (`*Needs (dimension):*`), which may wrap to the next line. The text runs from the label to the end of its
     paragraph (a blank line, a heading, a line that opens with a bold or italic label, a list
     item, a fence, a quote or a table ends it), all its sentences, and is cut at the next label
     in the line (`*Lean:*`); a label in an aside in parentheses or in backticks does not cut it."""
     out = []
-    lines, starts = rd.lines, rd.starts
+    lines, starts, text = rd.lines, rd.starts, rd.text
     for no, _kind, _label, _rest in rd.rows:
         line = lines[no - 1]
-        if ":*" not in line:
+        if "*Needs" not in line and "*Prerequisites" not in line:
             continue
-        for m in NEEDS_LABEL.finditer(line):
-            j = no
+        pos, eol = starts[no - 1], starts[no - 1] + len(line)
+        reach = starts[no] + len(lines[no]) if no < len(lines) else len(text)    # a label's note may wrap once
+        while (m := NEEDS_LABEL.search(text, pos, reach)) is not None and m.start() < eol:
+            pos = m.end()
+            j = bisect.bisect_right(starts, m.end() - 1)        # the line the label ends on
             while j < len(lines) and lines[j].strip() and not BLOCK_START.match(lines[j]) \
                     and not LINE_LABEL.match(lines[j]):
                 j += 1
-            a = starts[no - 1] + m.end()
+            a = m.end()
             b = starts[j - 1] + len(lines[j - 1])
             found = NEXT_LABEL.search(_masked(rd.text[a:b]))
             out.append((no, a, a + found.start() if found else b))
@@ -2144,7 +2154,7 @@ NET_WORD_BEFORE_LABEL = re.compile(r"\b(?:the|a|an|each|every|its|their|this|the
 # what ends a paragraph for the net: a heading, a fence, a quote, a table, or a line opening with a label
 # (`**Checks.**`, `*Lean:*`); a list item and a line opening in bold (`**FamRoute** §8.1`) do not
 NET_PARAGRAPH_END = re.compile(r"[ \t]*(?:#|```|~~~|>|\|)|\s*(?:[-*+]\s+|\d+\.\s+)?(?:\*\*[^*\n]+[.:]\*\*|"
-                               r"\*[A-Z][\w ’'-]{0,40}:\*)")
+                               + ITALIC_LABEL + ")")
 
 
 def net_visible(t: str) -> tuple[str, list[int]]:

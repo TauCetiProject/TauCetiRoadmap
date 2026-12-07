@@ -279,5 +279,36 @@ class CheckSectionsTest(unittest.TestCase):
         self.assertEqual(run("--roadmap", "Delta")[0], 1)
 
 
+    def test_labelled_needs(self) -> None:
+        # a Needs label may say in a parenthesis what it is about, on a line of its own, after a sentence, or
+        # wrapping to the next line; each such label opens a statement and ends the one before it
+        labelled = """# Roadmap: alpha
+
+### 1.1 One
+
+*Needs:* none.
+*Needs (dimension):* 1.2.
+
+### 1.2 Two
+
+*Needs:* 1.1.
+
+### 1.3 Three
+
+Text. *Needs:* none. *Needs (the comparison
+clause):* 1.4.
+
+### 1.4 Four
+
+*Needs (construction):* none. **Needs (rest):** 1.3.
+"""
+        root = self.tree("labelled", {"Alpha": labelled})
+        readme = "TauCetiRoadmap/Alpha/README.md"
+        self.assertEqual([f.text for f in cs.findings(root, {"TauCetiRoadmap/Alpha"}, 8000)], [
+            f"CYCLE: Alpha.1.1 -> Alpha.1.2 -> Alpha.1.1 ({readme}:6; {readme}:10)",
+            f"CYCLE: Alpha.1.3 -> Alpha.1.4 -> Alpha.1.3 ({readme}:14; {readme}:19)",
+        ])
+
+
 if __name__ == "__main__":
     unittest.main()
