@@ -7,7 +7,6 @@ public import TauCeti.Geometry.Diffeomorphism.Cerf
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Topology
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Metric
 public import TauCeti.Geometry.Manifold.Haken
-public import TauCeti.LowDimTopology.SeifertFibration
 public import TauCeti.Geometry.Manifold.Orientation.Basic
 public import TauCeti.Topology.CWComplex.Classical.CWType
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Topology
@@ -35,8 +34,10 @@ Stated here against Mathlib and Tau Ceti, the targets admitted with `sorry`:
 * the generalized Smale conjecture for closed three-manifolds of constant sectional curvature
   `κ ≠ 0` (README Layer 7): the inclusion `Isom(M, g) → Diff(M)` is a homotopy equivalence;
 * the Hatcher–Ivanov theorem for Haken manifolds (README §4.3): `Diff(M, ∂M)` has weakly
-  contractible components when `∂M` is nonempty, and `Diff(M)` does when `M` is closed and not
-  Seifert fibred;
+  contractible components when `∂M` is nonempty, and `Diff(M)` does when `M` is closed and every
+  continuous homomorphism from the circle to `Diff(M)` has a fixed point; otherwise the identity
+  component of `Diff(M)` is homotopy equivalent to a circle, or to `T³` when `M` is the
+  three-torus;
 * McCullough and Soma's theorem (README §5.3): for a closed orientable three-manifold with geometry
   `ℍ² × ℝ` or `SL₂~`, the identity component `Diff₀(M)` is contractible when the centre of `π₁M`
   is trivial and homotopy equivalent to a circle when it is infinite cyclic;
@@ -53,9 +54,12 @@ Not statable at the pins: the existence, uniqueness and stability of singular Ri
 README §6.1, which need Ricci flow spacetimes (a four-manifold with a time function and a metric on
 the spatial subbundle evolving by Ricci flow), a carrier neither Mathlib nor Tau Ceti has; the
 space `Met_CC(M)` of README §7.2 of metrics locally isometric to the round `S³` or to the round
-cylinder `S² × ℝ`; the Nil metrics of README §8.2; and the space of embedded spheres of README
-§3.1 and the embedding spaces of README §1.2, which need GeometricTopology §3.3's topology on
-`Emb(N, M)`.
+cylinder `S² × ℝ`; the Nil metrics of README §8.2, and with them the assembly of README §8.3,
+whose Nil case is stated for a Nil metric; the homotopy equivalence `Isom(M) → Diff(M)` of README
+§5.3 for the standard geometric metric of an `ℍ² × ℝ` or `SL₂~` manifold, a metric that
+`TauCeti.HasGeometricStructure` (a homeomorphism to a quotient of the model space) does not
+provide; and the space of embedded spheres of README §3.1 and the embedding spaces of README
+§1.2, which need GeometricTopology §3.3's topology on `Emb(N, M)`.
 -/
 
 @[expose] public section
@@ -155,14 +159,44 @@ theorem subsingleton_homotopyGroup_relativeDiff_haken
   sorry
 
 /-- **Hatcher–Ivanov, closed case** (README §4.3; Hatcher 1999, Theorem 2): for a closed
-orientable Haken three-manifold that is not Seifert fibred, every higher homotopy group of
-`Diff(M)` at the identity is trivial. -/
+orientable Haken three-manifold with no Seifert fibration with coherently orientable fibres,
+that is, on which every continuous homomorphism from the circle to `Diff(M)` has a fixed point
+(for instance a manifold that is not Seifert fibred), every higher homotopy group of `Diff(M)` at
+the identity is trivial. -/
 theorem subsingleton_homotopyGroup_diff_haken
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [TauCeti.Orientable (𝓡 3) M]
     (hM : TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold M)
-    (hS : ¬ TauCeti.IsSeifertFibered M) (k : ℕ) :
+    (hS : ∀ ρ : Multiplicative (AddCircle (1 : ℝ)) →* TauCeti.Diff (𝓡 3) M ∞, Continuous ρ →
+      ∃ x : M, ∀ s, ρ s x = x)
+    (k : ℕ) :
     Subsingleton (π_ (k + 1) (TauCeti.Diff (𝓡 3) M ∞) 1) := by
+  sorry
+
+/-- **Hatcher–Ivanov, Seifert fibred case** (README §4.3; Hatcher 1999, Theorem 2): if a closed
+orientable Haken three-manifold `M` other than the three-torus carries a continuous homomorphism
+from the circle to `Diff(M)` without fixed points, whose orbits form a Seifert fibration with
+coherently orientable fibres, then the identity component of `Diff(M)` is homotopy equivalent to
+a circle, the rotation circle of that fibration. -/
+theorem nonempty_homotopyEquiv_pathComponent_one_diff_addCircle_haken
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+    [TauCeti.Orientable (𝓡 3) M]
+    (hM : TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold M)
+    (ρ : Multiplicative (AddCircle (1 : ℝ)) →* TauCeti.Diff (𝓡 3) M ∞) (hρ : Continuous ρ)
+    (hfix : ∀ x : M, ∃ s, ρ s x ≠ x)
+    (hT : IsEmpty (M ≃ₜ AddCircle (1 : ℝ) × AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) :
+    Nonempty (ContinuousMap.HomotopyEquiv (pathComponent (1 : TauCeti.Diff (𝓡 3) M ∞))
+      (AddCircle (1 : ℝ))) := by
+  sorry
+
+/-- **Hatcher–Ivanov, the three-torus** (README §4.3; Hatcher 1999, Theorem 2): for a smooth
+three-manifold homeomorphic to `T³`, the identity component of `Diff(M)` is homotopy equivalent
+to `T³`, the torus of translations. -/
+theorem nonempty_homotopyEquiv_pathComponent_one_diff_threeTorus
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+    (hM : Nonempty (M ≃ₜ AddCircle (1 : ℝ) × AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) :
+    Nonempty (ContinuousMap.HomotopyEquiv (pathComponent (1 : TauCeti.Diff (𝓡 3) M ∞))
+      (AddCircle (1 : ℝ) × AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) := by
   sorry
 
 end Haken
