@@ -289,7 +289,7 @@ The construction has the following API.
 
 A proof route is as follows. Form the quantified proposition using the actual automorphic embeddings and Hermitian branch of the shared period. Theorems proving particular cases must supply these witnesses. Relating it to the paper’s bilinear unfolding requires the pairing dictionary in Layer 4.
 
-*Needs:* §1.2; GanGrossPrasadUnitaryGroups §§4.1–4.4 (unitary); §1.1 (orthogonal Bessel periods); gap:bessel-restriction-growth; ModularityAndLanglandsExtensions §§3.8, 3.12, 3.15–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison).
+*Needs:* §1.2; GanGrossPrasadUnitaryGroups §§4.1–4.4 (unitary); §1.1 (orthogonal Bessel periods); gap:bessel-restriction-growth; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison).
 
 **Checks.**
 
@@ -469,7 +469,7 @@ The construction has the following API.
 
 A proof route is as follows. Apply tensor, exterior, symmetric and signed-Asai operations to the imported local parameters. Define the meromorphic quotient after identifying the absolute-value and local reciprocity conventions. The missing ramified Asai/tempered-factor exports are requested from AutomorphicLFunctionsAndLocalFactors AL.4.
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors AL.4.1.1, The unramified L-group Euler factor; AutomorphicLFunctionsAndLocalFactors AL.4.2.1, Transport of supplied local parameter comparisons; ModularityAndLanglandsExtensions §§3.8, 3.12, 3.15–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison); ModularityAndLanglandsExtensions §3.15; ModularityAndLanglandsExtensions §3.12; ModularityAndLanglandsExtensions §3.16; AutomorphicLFunctionsAndLocalFactors AL.4.2.1, Transport of supplied local parameter comparisons (gap:all-place-signed-factors); EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.4 (shared unitary packets and normalization premises).
+*Needs:* AutomorphicLFunctionsAndLocalFactors AL.4.1.1, The unramified L-group Euler factor; AutomorphicLFunctionsAndLocalFactors AL.4.2.1, Transport of supplied local parameter comparisons; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison); EndoscopicTransferAndUnitaryTraceComparison §11.0g; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e; ModularityAndLanglandsExtensions §3.16; AutomorphicLFunctionsAndLocalFactors AL.4.2.1, Transport of supplied local parameter comparisons (gap:all-place-signed-factors); EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.4 (shared unitary packets and normalization premises).
 
 **Checks.**
 
@@ -545,7 +545,7 @@ In the smallest unitary case U(1,1)⊃U₁ (a=N=1, m=0, j=k₀=0) the transports
 
 A proof route is as follows. Derive the two scalar period identities directly using conjugation of the defining integral and unitarity of ψ. Identify complex conjugate unitary automorphic representations with their contragredients. For the normalizer compute the root spaces of the dual Levi, as in the split U₃ computation of §3.3. For the self-pair transport apply the Rankin–Selberg pole criterion blockwise: the completed L(s,τ_i×π′_k) has a simple pole at s=1 when π′_k≅τ_i∨ and is holomorphic and nonzero there otherwise, and the degrees then force equality when a=N; for the output transport use that a nonzero bilinear functional against π′ on a module of cuspidal forms detects a π′∨-constituent; for recovery conjugate the Hermitian witness.
 
-*Needs:* §3.3; §2.1; GanGrossPrasadUnitaryGroups §§4.1–4.4 (unitary); §1.1 (orthogonal Bessel periods); gap:bessel-restriction-growth; AutomorphicSpectralTheory §2.8 (Shahidi normalization); ModularityAndLanglandsExtensions §3.15; ModularityAndLanglandsExtensions §3.12; AutomorphicLFunctionsAndLocalFactors AL.4.2.1, Transport of supplied local parameter comparisons (gap:all-place-signed-factors); EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.4 (shared unitary packets and normalization premises).
+*Needs:* §3.3; §2.1; GanGrossPrasadUnitaryGroups §§4.1–4.4 (unitary); §1.1 (orthogonal Bessel periods); gap:bessel-restriction-growth; AutomorphicSpectralTheory §2.8 (Shahidi normalization); EndoscopicTransferAndUnitaryTraceComparison §11.0g; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e; AutomorphicLFunctionsAndLocalFactors AL.4.2.1, Transport of supplied local parameter comparisons (gap:all-place-signed-factors); EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.4 (shared unitary packets and normalization premises).
 
 **Checks.**
 
@@ -680,7 +680,7 @@ The construction has the following API.
 
 A proof route is as follows. Specialize the global parameter constructor of ModularityAndLanglandsExtensions §3.8 after checking the rank, form sign and determinant conditions. For odd SO the standard dimension is one less than the form dimension. This comparison does not construct another parameter carrier.
 
-*Needs:* ModularityAndLanglandsExtensions §3.8; ModularityAndLanglandsExtensions §§3.8, 3.12, 3.15–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison); §4.2; AutomorphicLFunctionsAndLocalFactors AL.3, Poles, functional equations and the closed boundary (gap:type-poles-and-cross-factor); EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.4 (shared unitary packets and normalization premises).
+*Needs:* ModularityAndLanglandsExtensions §3.8; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison); §4.2; AutomorphicLFunctionsAndLocalFactors AL.3, Poles, functional equations and the closed boundary (gap:type-poles-and-cross-factor); EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.4 (shared unitary packets and normalization premises).
 
 **Checks.**
 
@@ -702,7 +702,7 @@ Its input interface retains the following information.
 
 A proof route is as follows. Compute the exponents of this Laurent coefficient and apply the supplied square-integrability criterion. Identify its local Langlands constituents and parameter within the exact classification scope. Quasi-split membership, residual irreducibility and all-member support are the separate contracts gap:quasisplit-residual-packets-membership, gap:residual-irreducibility and gap:all-member-residual-support; none asserts an unconditional inner-form classification. Prove the application to the constructed residue separately from the assertion for every member of the residual packets.
 
-*Needs:* §5.1; §4.3; AutomorphicSpectralTheory §§4.1–4.4 (residual spectrum and square-integrability criterion); ModularityAndLanglandsExtensions §3.17 and 3.23; ModularityAndLanglandsExtensions §3.12; ModularityAndLanglandsExtensions §3.16; ModularityAndLanglandsExtensions §§3.8, 3.12, 3.15–3.18 and 3.23–3.25 (gap:quasisplit-residual-packets-membership; gap:residual-irreducibility; gap:all-member-residual-support; gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.4 (shared unitary packets and normalization premises).
+*Needs:* §5.1; §4.3; AutomorphicSpectralTheory §§4.1–4.4 (residual spectrum and square-integrability criterion); ModularityAndLanglandsExtensions §3.17 and 3.23; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e; ModularityAndLanglandsExtensions §3.16; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23–3.25 (gap:quasisplit-residual-packets-membership; gap:residual-irreducibility; gap:all-member-residual-support; gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.4 (shared unitary packets and normalization premises).
 
 **Checks.**
 
@@ -755,7 +755,7 @@ The constructed-residue theorem uses only the actual cuspidal support of that re
 
 A proof route is as follows. Expand every proper constant term using §1.3 and the supplied constant-term comparisons. Higher Fourier terms vanish by §5.4; eliminate the other terms using the actual cuspidal support of the constructed residue. For arbitrary discrete members of those packets first apply the independent all-member support theorem of gap:quasisplit-residual-packets-membership; gap:residual-irreducibility; gap:all-member-residual-support and then prove the same vanishing calculation.
 
-*Needs:* §5.2 (inner-form classification hypothesis on non-quasi-split forms); §5.4; §1.3 (tower calculation); AutomorphicFormsOnReductiveGroups §4.1 (constant-term transitivity); AutomorphicFormsOnReductiveGroups §§4.1–4.2 (gap:rational-fourier-support; gap:bessel-restriction-growth); ModularityAndLanglandsExtensions §§3.8, 3.12, 3.15–3.18 and 3.23–3.25 (gap:quasisplit-residual-packets-membership; gap:residual-irreducibility; gap:all-member-residual-support; gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness).
+*Needs:* §5.2 (inner-form classification hypothesis on non-quasi-split forms); §5.4; §1.3 (tower calculation); AutomorphicFormsOnReductiveGroups §4.1 (constant-term transitivity); AutomorphicFormsOnReductiveGroups §§4.1–4.2 (gap:rational-fourier-support; gap:bessel-restriction-growth); EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23–3.25 (gap:quasisplit-residual-packets-membership; gap:residual-irreducibility; gap:all-member-residual-support; gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness).
 
 **Checks.**
 
@@ -780,7 +780,7 @@ A proof route is as follows. Construct the rational isometry normalizing the Bes
 
 A proof route is as follows. Compute the surviving Jacquet term and all its torus weights using the supplied geometric lemma. Correct the orthogonal index by the dimension equation and retain the final unitary weight in (6.6). At split unitary places compute both GL_a inducing factors, rather than inferring them from inert places. Prove the equality at every good place needed for the almost-everywhere standard transfer. Compare the classical cases with GRS2011, Theorems 5.1, 5.4 and 5.6.
 
-*Needs:* §5.4; §5.3; SmoothRepresentationsOfLocalGroups SR.2.1–SR.2.3 (gap:twisted-jacquet-filtration); SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.4 (gap:spherical-whittaker-normalization); ModularityAndLanglandsExtensions §§3.8, 3.12, 3.15–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison).
+*Needs:* §5.4; §5.3; SmoothRepresentationsOfLocalGroups SR.2.1–SR.2.3 (gap:twisted-jacquet-filtration); SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.4 (gap:spherical-whittaker-normalization); EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison).
 
 **Checks.**
 
@@ -796,7 +796,7 @@ A proof route is as follows. Compute the surviving Jacquet term and all its toru
 
 A proof route is as follows. For an irreducible actual Σ use critical cuspidality and §1.4 to decompose the verified closed image. Identify its global parameter from every good-place standard parameter and the supplied almost-everywhere transfer uniqueness. Apply the rational normalizer to obtain the complete outer orbit. For a reducible residual realization apply this argument constituent by constituent; asserting multiplicity freeness for their sum additionally requires the irreducibility or cross-constituent comparison in §5.2.
 
-*Needs:* §5.2 (inner-form classification hypothesis on non-quasi-split forms); §5.5; §5.6; §5.7; §1.4; ModularityAndLanglandsExtensions §§3.8, 3.12, 3.15–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison).
+*Needs:* §5.2 (inner-form classification hypothesis on non-quasi-split forms); §5.5; §5.6; §5.7; §1.4; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison).
 
 **Checks.**
 
@@ -873,7 +873,7 @@ The construction has the following API.
 
 A proof route is as follows. Form the stated existential proposition with the actual residue and rational Fourier coefficient. Separate it from the stronger universal upper-support conjecture; neither proposition is introduced as an axiom.
 
-*Needs:* §6.1; §5.2; ModularityAndLanglandsExtensions §§3.8, 3.12, 3.15–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison); §4.1.
+*Needs:* §6.1; §5.2; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison); §4.1.
 
 **Checks.**
 
@@ -919,7 +919,7 @@ For a coherent relevant parameter pair (φ,φ′), with a=N and L(1/2,φ×φ′)
 
 A proof route is as follows. Choose the weak-support witness for (φ∨,φ′) and identify its partition with the critical Bessel partition. Take a nonzero irreducible cuspidal summand π₀ of the critical module, of parameter φ∨ up to outer orbit by §5.8, and put π=π₀∨, of parameter φ. Pairing a vector of the module with the complex conjugate of its π₀-projection gives a nonzero bilinear critical period against π (§4.1), and the forward unfolded-period implication of §4.6 gives P(π,σ)≠0. Undo the normalizer twist to return to φ′.
 
-*Needs:* §5.2 (inner-form classification hypothesis on non-quasi-split forms); §6.2; §6.1; §5.8; §4.6; §4.1; ModularityAndLanglandsExtensions §§3.8, 3.12, 3.15–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison).
+*Needs:* §5.2 (inner-form classification hypothesis on non-quasi-split forms); §6.2; §6.1; §5.8; §4.6; §4.1; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison).
 
 **Checks.**
 
@@ -963,7 +963,7 @@ The construction has the following API.
 
 A proof route is as follows. Form an existential proposition about actual residual and Fourier modules and a G(A)-equivariant Hilbert isomorphism. Keep one copy per distinct outer isomorphism class; an outer-fixed π must not be counted twice.
 
-*Needs:* §5.9; §5.6; §4.1; ModularityAndLanglandsExtensions §§3.8, 3.12, 3.15–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison).
+*Needs:* §5.9; §5.6; §4.1; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison).
 
 **Checks.**
 
@@ -988,7 +988,7 @@ In a proved range import the supplier theorem with those labels; otherwise this 
 
 A proof route is as follows. Choose the Generic Summand witnesses and build the ambient datum with the prescribed stabilizer G. By the recovery transport of §4.1 the Hermitian witness Q_ψ(f,g)≠0 gives P_(ψ⁻¹)(conj f,g)≠0, a bilinear period of the realization conj C_π of π∨ against the same σ, with the inverse character. Apply the reverse direction of §4.6 to (π∨,σ) with τ=φ_π, the self-pair choice for the test representation π∨; the resulting nonzero critical module contains (π∨)∨=π. Every constituent π₁ has parameter φ_π up to outer orbit and, by the forward unfolded implication, P_(ψ⁻¹)(π₁∨,σ)≠0, so (π₁,σ∨) is a pair with nonzero local Bessel models for ψ at every place, as is (π,σ∨). In the even-SO case π₁ lies in the coherent oriented global set of one of the two orientations of φ_π (gap:oriented-even-orthogonal-packets), which the rational outer action exchanges; replace π₁ by π₁^⋆ if necessary, so that π₁ and π lie in the same orientation. At every place exact local uniqueness in that oriented fibre gives π₁,v≅π_v, and restricted tensor factorization gives π₁≅π, respectively π₁≅π^⋆ before the replacement. Local uniqueness modulo outer conjugation at each place separately would not suffice: it allows the local outer labels to be chosen independently at different places. Multiplicity-free decomposition (§1.4) and outer stability (§5.6) give exactly the stated orbit module.
 
-*Needs:* §5.2 (inner-form classification hypothesis on non-quasi-split forms); §7.1; §1.5; §4.6; §5.8; §0.6; §4.1 (recovery transport); §1.4 (multiplicity-free decomposition); §5.6 (outer stability); ModularityAndLanglandsExtensions §§3.13, 3.15 and 3.17 (gap:oriented-even-orthogonal-packets); GanGrossPrasadUnitaryGroups §§3.7, 3.9 and 3.11 (proved unitary ranges); GanGrossPrasadUnitaryGroups §§4.1–4.4 (unitary); §1.1 (orthogonal Bessel periods); gap:bessel-restriction-growth; EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.4 (shared unitary packets and normalization premises).
+*Needs:* §5.2 (inner-form classification hypothesis on non-quasi-split forms); §7.1; §1.5; §4.6; §5.8; §0.6; §4.1 (recovery transport); §1.4 (multiplicity-free decomposition); §5.6 (outer stability); EndoscopicTransferAndUnitaryTraceComparison §11.0g; ModularityAndLanglandsExtensions §§3.13 and 3.17 (gap:oriented-even-orthogonal-packets); GanGrossPrasadUnitaryGroups §§3.7, 3.9 and 3.11 (proved unitary ranges); GanGrossPrasadUnitaryGroups §§4.1–4.4 (unitary); §1.1 (orthogonal Bessel periods); gap:bessel-restriction-growth; EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.4 (shared unitary packets and normalization premises).
 
 **Checks.**
 
@@ -1018,7 +1018,7 @@ A proof route is as follows. Compute the maximal Bessel partition and stabilizer
 
 A proof route is as follows. For an F-anisotropic torus smaller group K¹, the norm-one torus of a quadratic extension K/F (in the unitary case K=E), the automorphic quotient is compact, the image is a sum of characters, and a nonzero character projection χ has a generic discrete parameter: with χ̃(x)=χ(x/c(x)), it is η⊞ηω_K for a Hecke character η with η²=1 when χ̃²=1, and the irreducible induction of χ̃ from K to F, of determinant ω_K, otherwise; in the unitary case it is the base change of Conventions. In the odd-orthogonal case the anisotropic datum of the hypothesis supplies this torus; on a datum with W a hyperbolic plane no such witness exists. In even SO, prove that the Bessel coefficient with split SO₃ stabilizer is nonzero, then construct its generic-parameter constituent. JLS2016, arXiv v2 Theorem 11.2, PDF pp.21–22, JLS2016 line 830, line 855, gives special expansion for O, Sp and metaplectic groups; its Proposition 8.4 and rational-orbit refinements, followed by the O-to-SO comparison, are needed for the split-stabilizer claim. In odd U prove the independent unitary orbit-collapse and U₂ generic-summand statement; the orthogonal special-expansion theorem supplies neither assertion.
 
-*Needs:* §1.5; §1.3; §0.3; §1.4; LieHighestWeightPartII N2, classical-partitions (gap:classical-dominance); ModularityAndLanglandsExtensions §§3.8, 3.12, 3.15–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison); §1.1 (torus carrier comparison); LieHighestWeightPartII N2, classical-partitions.
+*Needs:* §1.5; §1.3; §0.3; §1.4; LieHighestWeightPartII N2, classical-partitions (gap:classical-dominance); EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison); §1.1 (torus carrier comparison); LieHighestWeightPartII N2, classical-partitions.
 
 **Checks.**
 

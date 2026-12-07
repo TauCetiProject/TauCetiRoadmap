@@ -908,7 +908,7 @@ subgroup `Sp_{2g}(ℤ_p)`, contains exactly one member with a nonzero `Sp_{2g}(�
 that member has trivial packet character (Tai17 Lemma 4.1.1, p. 305); the whole local packet need not
 be a singleton. Local multiplicity one is used only in the holomorphic cases of §§3.5 and 3.8.
 
-*Needs:* §3.2; ModularityAndLanglandsExtensions §§3.15 and 3.17 with its standing premises.
+*Needs:* §3.2; EndoscopicTransferAndUnitaryTraceComparison §11.0g; ModularityAndLanglandsExtensions §3.17 with its standing premises.
 
 **Checks.**
 
