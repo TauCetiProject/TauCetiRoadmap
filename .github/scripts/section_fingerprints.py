@@ -36,8 +36,16 @@ LEAN_CONTEXT = re.compile(r"^[ \t]*(?:(?:local|scoped)[ \t]+)?(?:variable|univer
                           r"|omit|notation|infixl|infixr|infix|prefix|postfix|attribute)\b", re.M)
 LEAN_TERM = ("open", "set_option")
 # the arguments of such a command up to its `in`, which may stand on a later line: names, a
-# renaming (`a -> b, c → d`), a value, and nothing a declaration or a binder needs (`:`, `=`, brackets)
-LEAN_IN = re.compile(r"""(?:\s+(?!in(?![\w.']))[^\s:=\[\]{}|]+)*?\s+in(?![\w.'])""")
+# renaming (`a -> b, c → d`), a value. Nothing a declaration or a binder needs (`:`, `=`, brackets)
+# and no word that opens another command or wrapper, so the scan ends where the next command begins
+LEAN_WORDS = (r"variable|universe|open|export|set_option|include|omit|notation|infixl|infixr|infix|prefix|postfix"
+              r"|attribute|local|theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|private"
+              r"|protected|noncomputable|partial|unsafe|nonrec|public|namespace|section|end|example|mutual"
+              r"|macro_rules|macro|syntax|elab|deriving|unseal|seal|initialize|builtin_initialize|run_cmd|run_elab"
+              r"|run_meta|alias|irreducible_def|proof_wanted|recall|suppress_compilation|assert_not_exists"
+              r"|library_note|add_decl_doc")
+LEAN_IN = re.compile(r"(?:\s+(?!in(?![\w.'])|#|@|\(*(?:" + LEAN_WORDS + r")(?![\w.']))[^\s:=\[\]{}|]+)*?"
+                     r"\s+in(?![\w.'])")
 LEAN_SPACE = re.compile(r"\s*")
 LEAN_OTHER = re.compile(r"(?:example|mutual|macro_rules|macro|syntax|elab|deriving)\b")    # unnamed commands
 LEAN_WHOLE = ("structure", "class", "inductive")    # kinds whose fields or constructors are their statement
