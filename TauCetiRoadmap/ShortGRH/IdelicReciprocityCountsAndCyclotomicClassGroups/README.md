@@ -1087,7 +1087,7 @@ through `k ↦ ζ^k`, identify `V̄′ = L′/ℓ^m L′` with `V̄^* = Hom(V̄,
 bilinear map `β : X × Y → μ_{ℓ^m}` and continuous cocycles `x : Γ → X`, `y : Γ → Y`, the cochain
 `(g, h) ↦ β(x(g), g·y(h))` is a 2-cocycle with values in `μ_{ℓ^m}`. It is a coboundary with values in `ℚ̄_ℓ^×` exactly
 when it is one with values in `μ_{ℓ^m}`, as `H²(K, μ_{ℓ^m}) → H²(K, ℚ̄_ℓ^×)` is injective by the Kummer sequence and
-Hilbert 90 (`H¹(K, ℚ̄_ℓ^×) = 0`, 2.4); and `H²(K, μ_{ℓ^m}) ≅ ℤ/ℓ^m` (ClassFieldTheory §5.1). For `X = V̄^*`, `Y = V̄`
+Hilbert 90 (`H¹(K, ℚ̄_ℓ^×) = 0`, ProfiniteCohomology §9.5); and `H²(K, μ_{ℓ^m}) ≅ ℤ/ℓ^m` (ClassFieldTheory §5.1). For `X = V̄^*`, `Y = V̄`
 and evaluation, the class of this cochain is the local Tate pairing of the classes of `x` and `y`
 (`TauCeti.ClassFieldTheory.tateDualityPairing`: the evaluation cup product followed by an identification of
 `H²(K, μ_{ℓ^m})` with `ℤ/ℓ^m`), which is perfect in complementary degrees
@@ -2246,7 +2246,7 @@ extension of `E` unramified at every finite place, and at the infinite places si
 the Hilbert class field `H_E`, the largest such extension, and the Artin map identifies `Gal(H_E/E)` with `Cl(E)`, a
 prime going to its arithmetic Frobenius (ClassFieldTheory §13.1); conversely a homomorphism from `Cl(E)`, composed
 with `G_E → Gal(H_E/E)`, vanishes on inertia. The value `χ(Art_E(a)) = −∑_v ord_v(a_v)·χ(Frob_v)` comes from the
-definition of `Art_E` in 2.2 and from 2.1 (a) (units go into inertia, uniformisers to inverses of arithmetic Frobenius
+presentation of `Art_E` proved in 2.2 and from 2.1 (a) (units go into inertia, uniformisers to inverses of arithmetic Frobenius
 elements), applied to the coordinates of `χ` in a decomposition of `O/ℓ^ν` into cyclic groups; 1.5 (a) turns it into
 the value at the class of `d(a)`. If the `ℓ`-part of `Cl(E)` is `⊕_i ℤ/ℓ^{a_i}`, then
 `Hom(Cl(E), O/ℓ^ν) ≅ ⊕_i (O/ℓ^ν)[ℓ^{a_i}]` has `O`-length `∑_i min(a_i, ν)·v_O(ℓ) ≤ v_O(h_E)`. (b) `g ↦ g^c` carries
