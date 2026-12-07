@@ -240,7 +240,12 @@ theorem bDeRham_isField (hR : ∀ x : C, x ∈ R ↔ ‖x‖ ≤ 1) :
 
 end DeRham
 
-/-! ## The principal Fontaine envelope -/
+/-! ## The principal Fontaine envelope
+
+The following pinned prototypes describe the same carriers as Tau Ceti’s
+`TauCeti.periodPDEnvelope` and `TauCeti.periodPDEnvelopeCompletion`; implementations
+use that existing API, as specified in README Layer 4, rather than copying these definitions.
+-/
 
 section Envelope
 
