@@ -997,7 +997,7 @@ sphere identity of 5.1 determine the O(1) Bott index (Atiyah–Singer I, §4, ax
 - The equation `(1 − sgn) b = 1 − sgn` alone allows `b = 1 + c(1 + sgn)` for every c; the
   dimension condition is what removes the `1 + sgn` ambiguity.
 
-*Needs:* OperatorTheory/ToeplitzOperators T3; PseudodifferentialOperators P4; Layers 2.5 and 5.1.
+*Needs:* OperatorTheory/ToeplitzOperators Layer 3; PseudodifferentialOperators P4; Layers 2.5 and 5.1.
 
 ### 5.3 The SO(2) and O(n) Bott index (I5.3)
 
