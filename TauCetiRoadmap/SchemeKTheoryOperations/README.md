@@ -2223,7 +2223,7 @@ For a split connected reductive group over a field, pass from ReductiveGroups §
 
 For split reductive groups over a PID A, prove the generic-fibre isomorphism and the residue decomposition isomorphism on Grothendieck groups. Construct residue reduction by the two-term Euler resolution, prove lattice independence, and prove the generic localization sequence with the direct sum of residue images. Compare generic and residue characters in the same integral `ℤ[X]^W`, and retain tensor and exterior compatibility. These are isomorphisms of representation Grothendieck rings, not equivalences of representation categories. (Serre.1968 Theorems 1–3, pp.43–45, and Theorem 5, p.51.)
 
-*Needs:* the field character isomorphism and Euler comparison above; ReductiveGroups §§9B and 10B, split integral groups and Weyl lattices.
+*Needs:* the field character isomorphism and Euler comparison above; ReductiveGroups §§9B, 9B.1 and 10B, split integral groups and Weyl lattices.
 
 **Checks.**
 
