@@ -81,7 +81,7 @@ are supplied by HF5 only at RQFT6.HyperfunctionAlternative.
 - Against a compact test equal to `1/(1+2x)` near `0` the term `⟨δ^(n)/n!,f⟩=(−1)^n f^(n)(0)/n!` equals `2^n`, so the partial sums diverge; against `exp(x)` times a cutoff the terms are `(−1)^n/n!` and converge, which shows that convergence depends on the test and the series does not converge in `𝒟′`.
 - The primitive on a smaller relatively compact interval of a distribution of order `k` has order at most `k`; `PV(1/x)` has the primitive `log|x|`, of order `0`, and no smaller order.
 
-*Needs:* ComplexKahlerGeometry K5a.DistributionLocalStructure (finite-order extension, cutoffs, derivative theorem); Hyperfunctions HF5 only through RQFT6.HyperfunctionAlternative.
+*Needs:* ComplexKahlerGeometry K5a.DistributionLocalStructure (finite-order extension, cutoffs, derivative theorem); Hyperfunctions Layer 5 only through RQFT6.HyperfunctionAlternative.
 
 ### 0.4 The angular Fourier transform, Plancherel and the Schwartz Schur lemma
 
@@ -4031,7 +4031,7 @@ comparison.
 - Every distribution on an open subset extends to a hyperfunction on the whole space (flabbiness), including `exp(1/x²)` on `ℝ∖{0}`, which has no distributional extension; the hyperfunction extension carries non-distributional ambiguities.
 - For `r=0` the configuration space and its quotient are a point.
 
-*Needs:* Hyperfunctions HF3 and HF5; ComplexKahlerGeometry K5a.DistributionLocalStructure (for §0.3); §6.9.
+*Needs:* Hyperfunctions Layer 3 and Layer 5; ComplexKahlerGeometry K5a.DistributionLocalStructure (for §0.3); §6.9.
 
 ### 6.35 Invariant theory spaces, renormalization group and Ward identities
 
