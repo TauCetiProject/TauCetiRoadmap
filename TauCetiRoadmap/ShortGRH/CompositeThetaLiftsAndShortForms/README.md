@@ -259,7 +259,8 @@ of its defect.
 every term of every translate of `f` by `SL₂^{a,a′}(W)` has `δ`-weight at least `δ·α`, then the defect of `α`
 at `i` along `(a, a′)` is at most `0`.
 
-*Needs:* 1.1, 1.2; Mathlib `MvPowerSeries.gaussNorm` (the weighted Gauss norm).
+*Needs:* 1.1, 1.2; Mathlib `MvPowerSeries.gaussNorm` (the weighted Gauss norm, for the comparison with the Gauss
+levels only).
 
 [ShortProof], `New/UpperBound/ElementaryDivisors/RootLemma.lean`
 (`New.FrobeniusCycle.defect_nonpos_of_extreme_term`, `New.FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three`,
@@ -1644,10 +1645,30 @@ terms* of 3.5 reads its identity of Hecke polynomial operators on Hecke eigenfor
 ### 6.1 The bounds for quotients in terms of elementary divisors and Fitting ideals
 
 *Origin:* comparison of the bounds for quotients of Layers 1 and 4 with the standard notions; the comparisons are
-made in the sections named below, and this section lists them.
+made in the sections named below. (a), (b) and the reading on lengths restate three of them, each naming the section
+that proves it, and the list after them names the others.
 
-- *Elementary divisors:* OneSidedPrimeSumBoundsAndAdmissibleData §1.1, paragraph *In standard terms*.
-- *The divisibility at each prime:* 2.4 (e), and the paragraph *In standard terms* of 4.9.
+Let `O` be a valuation domain, `M` and `M′` submodules of one `O`-module, `M` free with a basis `ε_1, …, ε_n`, and
+`z ∈ O`.
+
+- (a) *Elementary divisors.* `z ∈ Fitt₀(M/(M ∩ M′))` exactly when there are a basis `ε′_1, …, ε′_n` of `M` and
+  `α_1, …, α_n ∈ O` with `α_1⋯α_n | z` and `α_iε′_i ∈ M′` for every `i`: `M ∩ M′` contains a submodule of `M` with
+  elementary divisors `α_1, …, α_n` whose product divides `z` (OneSidedPrimeSumBoundsAndAdmissibleData §1.1 (h), (i)
+  and its paragraph *In standard terms*).
+- (b) *The divisibility at each prime.* Let `p` be a prime, `ι : ℂ → ℂ_p`, and `v_p` the valuation of `ℂ_p` with
+  `v_p(p) = 1`. The `𝒪_ι`-modules `𝓜_ι` and `𝓜_ι ∩ 𝒮^ram` are free, of ranks `D_X` and `dim_ℂ 𝒮^ram`, and a basis of
+  either is a basis over `ℂ` of `𝒮`, respectively of `𝒮^ram` (2.4 (e)). In 4.9 (d), `p^l ∈ Fitt₀((𝓜_ι ∩ 𝒮^ram)/S)`
+  exactly when there are a basis `ε′_1, …, ε′_n` of `𝓜_ι ∩ 𝒮^ram` (`n = dim_ℂ 𝒮^ram`) and `α_1, …, α_n ∈ 𝒪_ι` with
+  `Σ_i v_p(ι(α_i)) ≤ l` and every `α_iε′_i` in `S`; in 4.8 the same holds with `𝓜_ι` in place of `𝓜_ι ∩ 𝒮^ram` and
+  `S ∩ 𝓜_ι` in place of `S` (4.9, paragraph *In standard terms*: (a) over `𝒪_ι`, where `α ∈ 𝒪_ι` divides `p^l` exactly
+  when `v_p(ι(α)) ≤ l`).
+
+Over a discrete valuation ring `O` with normalised valuation `v_O`, for submodules `M`, `M′` of one `O`-module with `M`
+finitely generated, `z ∈ Fitt₀(M/(M ∩ M′))` exactly when the length of `M/(M ∩ M′)` is at most `v_O(z)` (`∞` for
+`z = 0`) (OneSidedPrimeSumBoundsAndAdmissibleData §1.1 (i) and its paragraph *In standard terms*).
+
+The other comparisons are made in these places:
+
 - *Fitting ideals:* the statements 1.14, 4.1 (b), 4.3, 4.7 (b), (c), 4.8 and 4.9 (d), which are made on the zeroth
   Fitting ideal, with OneSidedPrimeSumBoundsAndAdmissibleData §1.1 (i), (j) for their determinant form.
 - *The edge restriction:* the paragraph *In standard terms* of 1.8.
