@@ -73,7 +73,8 @@ for cuspidal types, the trace formula on definite forms and the Galois represent
 PEL models; on IdelicReciprocityCountsAndCyclotomicClassGroups for places of a fixed algebraic closure, local Artin maps,
 Hecke characters and their `ℓ`-adic avatars; on IntegralRepresentationsOfGeneralLinearGroups for Schur matrices, Green's
 characters, Shintani lifting and Iwahori-level Hecke operators; on WeilRepresentationsOnBanachSpacesOfData for Weil data,
-the Hecke operators at split places and theta lifts; and, for the theta lift of 7.1, also on
+the Hecke operators at split places and theta lifts; on ProfiniteCohomology and SelmerIwasawaCohomology for continuous
+Galois cohomology, Selmer groups and Selmer complexes (Layer 9); and, for the theta lift of 7.1, also on
 SiegelWeilAndRallisFormulasOnUnitaryGroups and HolomorphicDiscreteSeriesOfUnitaryGroups. Its results are used by
 CongruencesOfTwistedThetaLifts and SelmerBoundsForAnticyclotomicTwists; its Hilbert 90 statements (5.2, 5.3) are used
 across the background.
@@ -94,9 +95,9 @@ the congruences that change the weight. Layer 4 gives the criterion on free weig
 cuspidal types and multiplicity-free sums. Layer 5 is base change of prime degree between definite unitary groups.
 Layer 6 constructs the representations in odd rank, and from those of rank one the local behaviour of the `ℓ`-adic
 avatars of algebraic Hecke characters; Layer 7 constructs the representations in every rank. Layer 8 is local–global
-compatibility at split places. Layer 9 holds the Taylor–Wiles operators and the Selmer modules of cocycles.
-Layer 10 compares the objects of the route with the standard ones and states the results of Layers 5 and 7–9 in
-standard terms.
+compatibility at split places. Layer 9 holds the Taylor–Wiles operators and the Selmer groups, with their local
+conditions, that the lower bound uses. Layer 10 compares the objects of the route with the standard ones and states
+the results of Layers 5 and 7–9 in standard terms.
 
 ## Conventions and notation
 
@@ -1669,10 +1670,11 @@ lifts).
 
 [ShortProof], `Lib/GaloisRep/LocalGlobal/LabelCompatibility` (`New.GaloisRep.IsTameExponent`, `New.GaloisRep.IsLabelledAt`, `New.GaloisRep.IsTameExponent.pow_apply_charName`, `New.GaloisRep.exists_isTameExponent`, `New.GaloisRep.Attached.isLabelledAt_one`, `New.GaloisRep.exists_isStepOfLocalChar_inert`, `New.GaloisRep.Attached.isLabelledAt`)
 
-## Layer 9: Taylor–Wiles data and Selmer modules
+## Layer 9: Taylor–Wiles data and Selmer groups
 
 The lower bound of the argument applies Ribet's method at Taylor–Wiles places to the forms of this roadmap; it needs
-integral operators at auxiliary places, and it counts cocycles rather than cohomology classes.
+integral operators at auxiliary places, and bounds for Selmer groups of the Galois representations of Layers 6–8 and
+of characters, whose definitions are fixed here (9.2, 9.3).
 
 ### 9.1 Taylor–Wiles places, the integral Hecke algebra and Higman operators
 
@@ -1731,79 +1733,205 @@ levels); IntegralRepresentationsOfGeneralLinearGroups §6.1 (pro-`p` Iwahori ope
 
 [ShortProof], `Lib/GaloisRep/TaylorWiles` (`New.Patching.TaylorWilesPlaces`, `New.Patching.BaseLevel`, `New.Patching.BaseLevel.ellIntegralForms`, `New.Patching.BaseLevel.formsOfLevel`, `New.Patching.BaseLevel.IsOffLevel`, `New.Patching.BaseLevel.heckeAlgebra`, `New.Patching.BaseLevel.isClosed_heckeAlgebra`, `New.Patching.BaseLevel.localOperators`, `New.Patching.BaseLevel.residueRep`, `New.Patching.BaseLevel.mem_formsOfLevel_empty_iff_residueRep_fixed`, `New.Patching.BaseLevel.localOperators.commute_heckeAction`, `New.Patching.BaseLevel.residueRep_mem_localOperators`, `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`, `New.Patching.BaseLevel.exists_higman_operator`)
 
-### 9.2 Selmer modules of cocycles
+### 9.2 Selmer groups
 
-*Origin:* definitions and conventions.
+*Origin:* definitions and conventions; the statements that accompany the definitions (the conditions and the Selmer
+group of an induced structure, the identification of the odd Selmer group for odd `ℓ`, and the component as an
+extension of a Selmer group) are this roadmap's own formulation.
 
-*Method of the formal proof:* Selmer conditions are linear relations on functions on the Galois group; the modules are
-modules of cocycles, not of classes. A *Selmer module* here is such a module of cocycles, while in the literature a
-Selmer group is a group of classes in Galois cohomology with local conditions (`SelmerIwasawaCohomology §2.9`); 10.7
-relates the two, and the route uses only the modules of cocycles.
+*Method of the formal proof:* definitions. The formal proof works with modules of cocycles, not of classes: its
+Selmer conditions are linear relations on functions on the Galois group, its odd module consists, for `e ≥ 1`, of
+cocycles of `G_E` that are odd under `g ↦ cgc`, and its component consists of cocycles of `Gal(Ω/ℚ)` that vanish at
+`c`. 10.7 gives these modules and their relation to the groups defined here.
 
-Let `O` be a commutative ring, `ρ : G_E → M_n(O)`, `B` an `O`-module, `S` a set of finite places and `L` a set of relations
-(finitely supported functions `G_E → M_n(O)`; a function `c : G_E → Bⁿ` *obeys* `R` if `Σ_g R(g)c(g) = 0`).
-- The *Selmer module* is the module of locally constant `c : G_E → Bⁿ` with `c(gh) = c(g) + ρ(g)c(h)`, `c = 0` on the inertia
-  groups at the places of `Ω` over places not in `S`, and obeying every relation of `L`.
-- For `ℓ`, a `ℤ_ℓ`-algebra `Λ` and `e ≥ 0`, the Tate twist `Λ(−e)` is the character `cyc^{−e}`. The *odd module*
-  `Ш⁻(E, Λ/ℓ^ν, e)` is the module of `z` in the Selmer module of `Λ(−e)` with coefficients `Λ/ℓ^ν`, unramified outside the
-  places over `ℓ`, vanishing on the inertia groups above `ℓ` if `e = 0` and on the elements of the decomposition groups above
-  `ℓ` with trivial cyclotomic character if `e ≠ 0`, and odd under `g ↦ cgc` (`c` a fixed complex conjugation) if `e ≠ 0`.
-- Over `ℚ`, for `Υ = cyc^e·ψ` with `ψ` a Dirichlet character modulo `N`, the *component* of `Υ` is the module of locally
-  constant cocycles for `Υ⁻¹` on `Gal(Ω/ℚ)` with values in `O/l^ν` vanishing at `c` and at every element of
-  `Gal(Ω/ℚ(μ_N))` that belongs to the inertia group of some place not above `l`, or that belongs to the decomposition
-  group of some place above `l` and has trivial `l`-adic cyclotomic character.
+*Proof route* of the statements that accompany the definitions. *Unramified classes:* if `ρ(I_A)` acts trivially on
+`Bⁿ`, the coboundaries vanish on `I_A` and the cocycles of `I_A` are its homomorphisms, so the restriction of a class
+to `I_A` is the restriction of any of its cocycles. *Induced structure:* under the hypothesis on inertia, `f` induces an
+injective map `Hom(I_A, B′ⁿ) → Hom(I_A, Bⁿ)`, so a class with coefficients `B′ⁿ` is unramified at `A` exactly when
+its image under `f_*` is; with the conditions `f_*⁻¹(ℒ_v)` at the places of `T`, a class lies in the Selmer group of
+the induced structure exactly when its image lies in `H¹_𝓛(E, Bⁿ)`. *Odd Selmer group for odd `ℓ`:*
+`H¹(⟨c⟩, M_e⁻) = M_e⁻/2M_e⁻ = 0`; the groups `H^i(Gal(E/E⁺), (M_e⁻)^{G_E})`, `i = 1, 2`, are killed by `2`,
+corestriction after restriction to the trivial subgroup being multiplication by `2` (`ProfiniteCohomology §6.3`),
+and `2` is invertible on them, so the five-term sequence (`ProfiniteCohomology §5.5`) makes restriction an
+isomorphism from `H¹(Gal(Ω/E⁺), M_e⁻)` onto the classes of `H¹(G_E, M_e)` fixed by `Gal(E/E⁺)`, on which `c` acts
+by `x ↦ −x^c`, as `c` acts by `−1` on `M_e⁻`; and `x ↦ x^c` keeps `H¹_{(ℓ)}(E, M_e)`, since `g ↦ cgc` carries `I_A`
+to `I_{cA}` and `D_A ∩ ker cyc` to `D_{cA} ∩ ker cyc`, and the conditions do not depend on the place of `Ω` chosen
+over a place of `E`: these subgroups fix `M_e`, so that a cocycle `z` has `z(hgh⁻¹) = h·z(g)` on them for
+`h ∈ G_E`, and the places of `Ω` over a place of `E` are conjugate under `G_E`
+(IdelicReciprocityCountsAndCyclotomicClassGroups §1.2 (b)). *Component:* the maps on `H¹` from the local conditions to
+the local complexes are injective, so the long exact sequence of the mapping fibre (`SelmerIwasawaCohomology §2.22`)
+presents its first cohomology group as an extension of the kernel of
+`H¹(G_{ℚ,S}, M) → H¹(⟨c⟩, M) ⊕ ⊕_v H¹(D_{A_v}, M)/L_v` by the cokernel of
+`H⁰(G_{ℚ,S}, M) ⊕ ⊕_v H⁰(U(L_v)) → M^c ⊕ ⊕_v H⁰(D_{A_v}, M)`, `v` running over the finite places of `S`. As
+`H⁰(U(L_v)) = H⁰(D_{A_v}, M)` and the zero complex has no `H⁰`, the cokernel is `M^c/M^{G_ℚ}`; the kernel is
+`H¹_𝒞(ℚ, M)`, the classes of `G_{ℚ,S}` being those of `Gal(Ω/ℚ)` unramified outside `S` (`§2.9` there). With `U(0)` in
+place of the zero complex at the real place the cokernel would be `0`.
+
+Let `E ⊂ Ω` be a number field, `O` a commutative ring, `ρ : G_E → GL_n(O)` a homomorphism and `B` an `O`-module such
+that every element of `Bⁿ` is fixed, under `ρ`, by an open subgroup of `G_E`. Then `Bⁿ` is a discrete `G_E`-module;
+`H^i(G_E, Bⁿ)` and, for a place `A` of `Ω`, `H^i(D_A, Bⁿ)` are its continuous cohomology groups
+(`ProfiniteCohomology` Conventions, *Cohomology objects*), `O`-modules (*Coefficient rings* there), with the
+restrictions `res_A : H¹(G_E, Bⁿ) → H¹(D_A, Bⁿ)`. Lengths are lengths of these `O`-modules.
+- For a place `A` over a finite place, the *unramified classes* are `H¹_ur(D_A, Bⁿ) = ker(H¹(D_A, Bⁿ) → H¹(I_A, Bⁿ))`
+  (`SelmerIwasawaCohomology §2.7`). If `ρ(I_A)` acts trivially on `Bⁿ`, then `H¹(I_A, Bⁿ) = Hom(I_A, Bⁿ)`, and a
+  class is unramified at `A` exactly when its restriction to `I_A`, a homomorphism, is zero.
+- A *Selmer structure* `𝓛` for `(ρ, B)` consists of a set `S` of finite places of `E`, a finite set `T` of finite
+  places and, for each `v ∈ T`, a place `A_v` of `Ω` over `v` and an `O`-submodule `ℒ_v ⊆ H¹(D_{A_v}, Bⁿ)`, the
+  *local condition* at `v`; it is *relaxed* at `v` if `ℒ_v` is everything and *strict* if `ℒ_v = 0`. The *Selmer
+  group* `H¹_𝓛(E, Bⁿ)` is the `O`-module of the classes `x ∈ H¹(G_E, Bⁿ)` such that `res_A x` is unramified for
+  every `A` over a finite place not in `S`, and `res_{A_v} x ∈ ℒ_v` for every `v ∈ T`. No condition is imposed at the
+  infinite places. It is the Selmer module (`SelmerIwasawaCohomology §2.2`) of the Selmer data (`§2.1` there) with
+  global module `H¹(G_E, Bⁿ)`, local modules `H¹(D_A, Bⁿ)`, localisations `res_A` and these conditions.
+- Let `ρ(I_A)` act trivially on `Bⁿ` for every place `A` over a finite place not in `S`, and let `f : B′ → B` be an
+  injective `O`-linear map. The structure *induced* by `𝓛` on `B′` has the same `S`, `T`, `A_v` and the conditions
+  `f_*⁻¹(ℒ_v)`. Every condition of the induced structure, the unramified ones included, is then the inverse image
+  under `f_*` of the corresponding condition of `𝓛` (`Hom(I_A, B′ⁿ) → Hom(I_A, Bⁿ)` is injective): it is the backward
+  propagation of `𝓛` (`SelmerIwasawaCohomology §2.5`), and its Selmer group is the inverse image of `H¹_𝓛(E, Bⁿ)`
+  under `f_* : H¹(G_E, B′ⁿ) → H¹(G_E, Bⁿ)`.
+- For a prime `ℓ`, a `ℤ_ℓ`-algebra `Λ` and `e ≥ 0`, the Tate twist `Λ(−e)` is `Λ` with `G_E` acting through
+  `cyc^{−e}`, `cyc` the `ℓ`-adic cyclotomic character; put `M_e = (Λ/ℓ^ν)(−e)`. Let `E` be a CM field, `E⁺` its
+  maximal totally real subfield, `c` a fixed complex conjugation and `ε` the character of `Gal(Ω/E⁺)` with kernel
+  `G_E`. `M_e⁻ = M_e ⊗ ε^{e+1}` is the module `Λ/ℓ^ν` on which `Gal(Ω/E⁺)` acts through `cyc^{−e}ε^{e+1}`: it
+  restricts to `M_e` on `G_E`, and every complex conjugation acts on it by `−1`. For `e ≥ 1`, `H¹_{(ℓ)}(E, M_e)` is
+  the Selmer group of `M_e` over `E` (as above, with `n = 1`, `O = Λ`, `B = Λ/ℓ^ν`, `ρ = cyc^{−e}`) with `S = T` the
+  places above `ℓ` and, at the place `A_v` over each `v ∈ T`, the condition
+  `ker(H¹(D_{A_v}, M_e) → H¹(D_{A_v} ∩ ker cyc, M_e))`. The *odd Selmer group* `Ш⁻(E, Λ/ℓ^ν, e)` is, for `e = 0`, the
+  group of the everywhere unramified classes of `H¹(G_E, Λ/ℓ^ν)`; for `e ≥ 1`, the group of the classes
+  `x ∈ H¹(Gal(Ω/E⁺), M_e⁻)` with `res_{G_E} x ∈ H¹_{(ℓ)}(E, M_e)` and `res_{⟨c⟩} x = 0`, where `⟨c⟩` is the
+  decomposition group of the real place of `E⁺` that `c` defines. The condition at `⟨c⟩` is a condition at an
+  infinite place, which a Selmer structure in the sense above does not carry; it is part of this definition. For
+  `e ≥ 1` and `ℓ = 2` the group is defined relative to that real place. For `e ≥ 1` and odd `ℓ` the condition at
+  `⟨c⟩` is empty, and restriction to `G_E` identifies `Ш⁻(E, Λ/ℓ^ν, e)` with the part `H¹_{(ℓ)}(E, M_e)^−` of
+  `H¹_{(ℓ)}(E, M_e)` on which `x ↦ x^c` is `−1`, that is, on which complex conjugation, acting on `G_E` and on `M_e`,
+  is `(−1)^{e+1}`; here `x ↦ x^c` is the automorphism of `H¹(G_E, M_e)` induced by the compatible pair of `g ↦ cgc`
+  and the identity of `M_e` (`ProfiniteCohomology` Conventions, *Functoriality is by compatible pairs*).
+- Over `ℚ`, with the decomposition and inertia groups of the places of `Ω` taken in `Gal(Ω/ℚ)`, let `l` be a prime, `O`
+  the ring of integers of a finite extension of `ℚ_l`, `ψ` a Dirichlet character modulo `N` with values in `O`, `e ≥ 0`,
+  `Υ = cyc^e·ψ` (`cyc` the `l`-adic cyclotomic character) and `M = (O/l^ν)(Υ⁻¹)`, the module `O/l^ν` on which `Gal(Ω/ℚ)`
+  acts through `Υ⁻¹`; `M^c` is the submodule fixed by `c`. Let `S` be the set of the places of `ℚ` dividing `Nl∞` and
+  `G_{ℚ,S}` the Galois group of the largest extension of `ℚ` in `Ω` unramified outside `S`. For each finite `v ∈ S` fix
+  a place `A_v` of `Ω` over `v`, and let `L_v ⊆ H¹(D_{A_v}, M)` be the classes whose restriction to
+  `I_{A_v} ∩ Gal(Ω/ℚ(μ_N))` is zero if `v ≠ l`, and whose restriction to `D_{A_v} ∩ Gal(Ω/ℚ(μ_N)) ∩ ker cyc` is zero if
+  `v = l`. The *component* of `Υ` with values in `O/l^ν` is the first cohomology group of the Selmer complex of `M`
+  (`SelmerIwasawaCohomology §2.21`) formed with: the continuous cochains of `G_{ℚ,S}` in `M` as global complex; the
+  ordinary local diagram, in which the local complex at every `v ∈ S`, the real place included, is the complex of
+  continuous cochains in `M` of `D_{A_v}`, with `D_{A_∞} = ⟨c⟩`, and localisation is restriction; the zero complex as
+  the condition at the real place (the strict condition); and at each finite `v ∈ S` the simple condition `U(L_v)` of
+  `§2.22a` there, whose classical condition is `L_v`. Let `H¹_𝒞(ℚ, M)` be the group of the classes of `H¹(Gal(Ω/ℚ), M)`
+  that are unramified outside `S`, whose restriction to `D_{A_v}` lies in `L_v` for every finite `v ∈ S`, and whose
+  restriction to `⟨c⟩` is `0`. By the long exact sequence of the mapping fibre (`§2.22` there) the component is an
+  extension `0 → M^c/M^{G_ℚ} → (component) → H¹_𝒞(ℚ, M) → 0`. The first term is `0` exactly when `M^c = M^{G_ℚ}`, in
+  particular if `l` is odd and `Υ(c) = −1`, and then the component is `H¹_𝒞(ℚ, M)`. The condition at the real place is
+  the zero complex, not the simple condition `U(0)`: both have the classical condition `0`, and `U(0)` would give
+  `H¹_𝒞(ℚ, M)` itself, without the first term.
 - A Galois character `χ` *comes from* `U(1)` (for sets `S`, `I` of places) if it is locally constant and `χ(Art x) = η(x/x̄)`
   for a character `η` of the finite ideles, trivial on `E^×` and on the ideles that are units off `S ∪ S̄` and congruent to `1`
   at the places of `I` off `S ∪ S̄`.
 
-**In standard terms.** Let `ρ` take values in `GL_n(O)`, act continuously on the discrete `Bⁿ` and trivially on it
-through the inertia groups above the places not in `S`, and let the relations of `L` be those that hold on given
-modules `ℒ_v` of local cocycles containing the coboundaries, at finitely many places `v`. Then the Selmer module
-contains the cocycles of the Selmer group of classes with the local conditions `ℒ_v/B¹` and unramified outside `S`,
-and is contained in those of the Selmer group whose local conditions are cut out by the relations; it is the full
-preimage of the first when each `ℒ_v` is cut out by its relations, and in all cases its length bounds the length of
-the first (10.7).
+**In standard terms.** When `S` is finite, `O` is the ring of integers of a finite extension of `ℚ_ℓ`, `ρ` is continuous
+and trivial on the inertia groups at the places not in `S`, and `B = O/a` with `a ≠ 0` or `B = Frac(O)/O`, a Selmer
+structure `𝓛` is, with `Σ` the places of `S ∪ T` and those above `ℓ` and `∞`, a Selmer structure with a condition at
+each place of `Σ` and the unramified condition elsewhere (`SelmerIwasawaCohomology §2.9`, `p = ℓ`; for `B = O/a` a
+Selmer structure of `§2.13` there): relaxed on `S ∖ T` and at the infinite places, `ℒ_v` on `T ∩ S`, `ℒ_v` intersected
+with the unramified classes on `T ∖ S`, and the unramified classes at the other places of `Σ`; and `H¹_𝓛(E, Bⁿ)` is the
+Selmer group `Sel_L(E, Bⁿ)` of `§2.9` there. `D_A` is read as the absolute Galois group of the completion through
+IdelicReciprocityCountsAndCyclotomicClassGroups §1.3 (b). An induced structure has the inverse-image conditions that
+`EulerSystemsAndKolyvaginSystems §0.4` asks of a cartesian structure, along the one injection `f`. For `e = 0` the odd
+Selmer group is `Hom(Cl(E), Λ/ℓ^ν)`, through the Hilbert class field of `E` (`ClassFieldTheory §13.1`). For `e ≥ 1` and
+`Λ` the ring of integers of a finite extension of `ℚ_ℓ`, it is the Selmer group of `SelmerIwasawaCohomology §2.9` over
+`E⁺` for `M_e⁻`, with `Σ` the places above `ℓ∞` and the finite places ramified in `E`, and the conditions, with `D_A`,
+`I_A` the decomposition and inertia groups in `Gal(Ω/E⁺)`: at a place above `ℓ`, the classes whose restriction to
+`D_A ∩ G_E ∩ ker cyc` is zero; at the other finite places of `Σ`, the classes whose restriction to `I_A ∩ G_E` is zero;
+strict at the real place of `c`; relaxed at the other real places. The group `H¹_𝒞(ℚ, M)` of a component is the Selmer
+group of `§2.9` over `ℚ` for `Σ = S`, with the conditions `L_v` at the finite places and strict at the real place.
 
-*Needs:* IdelicReciprocityCountsAndCyclotomicClassGroups §§1.1, 2.2 (places, inertia, cyclotomic character; Artin map).
+*Needs:* IdelicReciprocityCountsAndCyclotomicClassGroups §§1.1, 1.2, 1.4, 2.2 (places, decomposition and inertia
+groups, the conjugacy of the places over a place, the cyclotomic character and its triviality on inertia away from
+`ℓ`; the Artin map); `ProfiniteCohomology` Conventions (*Cohomology objects*, *Coefficient rings*, *Functoriality
+is by compatible pairs*); `ProfiniteCohomology §5.5` (The five-term sequence, for profinite `G` and closed normal
+`N`); `ProfiniteCohomology §6.3` (The identities); `SelmerIwasawaCohomology §2.1` (Compact and rational Selmer data);
+`SelmerIwasawaCohomology §2.2` (Compact and rational Selmer kernel); `SelmerIwasawaCohomology §2.5` (Propagating local
+conditions); `SelmerIwasawaCohomology §2.7` (The unramified condition); `SelmerIwasawaCohomology §2.9` (Compact and
+rational Galois Selmer groups); `SelmerIwasawaCohomology §2.21` (Selmer complex as a mapping fibre);
+`SelmerIwasawaCohomology §2.22` (The `H⁰` correction before the classical Selmer kernel);
+`SelmerIwasawaCohomology §2.22a` (Simple local conditions and classical Selmer structures).
 
-[ShortProof], `Lib/GaloisRep/Main/SelmerModules` (`New.CMFieldWithRoot5040`, `New.IsFromU1`, `New.twistRep`, `New.selmerModule`, `New.Selmer.tateTwist`, `New.Selmer.shaLocalSet`, `New.Selmer.shaOdd`, `New.cyclotomicPowDirichlet`, `New.OddPart.component`)
+[ShortProof], `Lib/GaloisRep/Main/SelmerModules` (`New.CMFieldWithRoot5040`, `New.IsFromU1`, `New.twistRep`, `New.selmerModule`, `New.Selmer.tateTwist`, `New.Selmer.shaLocalSet`, `New.Selmer.shaOdd`, `New.cyclotomicPowDirichlet`, `New.OddPart.component`), with the modules of cocycles of 10.7 in place of the groups defined here
 
 ### 9.3 Torsion and divisible coefficients
 
-*Origin:* adapted from the published theory of Selmer groups in Galois cohomology, which compares the Selmer group with
-coefficients `O/a` with the `a`-torsion of the one with coefficients `Frac(O)/O`: here for the Selmer modules of
-cocycles of 9.2, where the module with coefficients `O/a` is the `a`-torsion of the one with coefficients `Frac(O)/O`,
-so its length is bounded by the length with divisible coefficients.
+*Origin:* adapted from the published comparison of a Selmer group with torsion coefficients with the torsion of the
+Selmer group with divisible coefficients, which `SelmerIwasawaCohomology §2.18` states as a surjection for the
+structures with finite conditions outside a finite set and relaxed on it, and
+`EulerSystemsAndKolyvaginSystems §0.6 (b)` as an isomorphism at finite level under the vanishing of invariants: here
+for an arbitrary Selmer structure and the structure it induces, with the kernel; the clause *Propagated conditions
+are induced* is this roadmap's own formulation.
 
-*Method of the formal proof:* the conditions of 9.2 (the cocycle relation, local constancy, vanishing on inertia, the
-relations of `L`) are conditions on the functions themselves, preserved and reflected by an injective map of
-coefficients; so composition with `O/a → Frac(O)/O` identifies the module with coefficients `O/a` with the `a`-torsion
-of the one with coefficients `Frac(O)/O`.
+*Method of the formal proof:* on the modules of cocycles of 10.7 the conditions (the cocycle relation, local
+constancy, vanishing on inertia, the relations) are conditions on the functions themselves, preserved and reflected by
+an injective map of coefficients, so composition with `f` is a bijection from the module with coefficients `O/a` onto
+the `a`-torsion of the module with coefficients `B`, for every function `ρ : G_E → M_n(O)` and every set of
+relations, and the length with coefficients `O/a` is at most the length with coefficients `Frac(O)/O`. 10.7 (d)
+relates that bijection to the statement below.
 
-Let `O` be a discrete valuation ring, `ρ : G_E → M_n(O)`, `S` a set of places, `L` a set of relations and `a ≠ 0`. For an
-injective `f : O/a → B` onto the `a`-torsion of `B`, composition with `f` maps the Selmer module with coefficients `O/a` onto the
-`a`-torsion of the Selmer module with coefficients `B`. In particular the Selmer module with coefficients `O/a` has the length
-of the `a`-torsion of the Selmer module with coefficients `Frac(O)/O`, and so at most its length, the *divisible Selmer
-length*.
+*Proof route:* the long exact sequence of `0 → Bⁿ[a] → Bⁿ → aBⁿ → 0`, the second map multiplication by `a`
+(`ProfiniteCohomology §5.3`), gives the kernel `δ((aBⁿ)^{G_E}) ≅ (aBⁿ)^{G_E}/a·(Bⁿ)^{G_E}` of
+`H¹(G_E, Bⁿ[a]) → H¹(G_E, Bⁿ)` and its image `ker(H¹(G_E, Bⁿ) → H¹(G_E, aBⁿ))`, which lies in the `a`-torsion; that
+of `0 → aBⁿ → Bⁿ → Bⁿ/aBⁿ → 0` shows that this image is the whole `a`-torsion when `(Bⁿ/aBⁿ)^{G_E} = 0`. Through `f`,
+`(O/a)ⁿ` is `Bⁿ[a]`. By 9.2 (induced structure) the Selmer group of the induced structure is the inverse image of
+`H¹_𝓛(E, Bⁿ)` under `f_*`; the classes in the kernel become `0` in `H¹(G_E, Bⁿ)` and so lie in it. For
+`B = Frac(O)/O`, `aBⁿ = Bⁿ` and `Bⁿ/aBⁿ = 0`. *Propagated conditions are induced:* let `V = Oⁿ ⊗ Frac(O)`,
+`W = (Frac(O)/O)ⁿ` and `D = D_{A_v}`. Every injective `f : O/a → Frac(O)/O` onto the `a`-torsion is a unit of `O`
+times `f₀ : x ↦ a⁻¹x`, and `L(O/a)`, `L(Frac(O)/O)` are `O`-submodules, so it is enough to treat `f₀`. The image of
+`t ∈ L` in `H¹(D, (O/a)ⁿ)` goes under `f₀` to the image of `a⁻¹t ∈ L ⊗ Frac(O)`. Conversely let the image of `x`
+under `f₀` be the image of `u ∈ L ⊗ Frac(O)`. The long exact sequences of `0 → Oⁿ → Oⁿ → (O/a)ⁿ → 0` (multiplication
+by `a`) and of `0 → Oⁿ → V → W → 0` (`ArithmeticGaloisDuality §R02.1.2`, *Long exact sequences for continuous
+cohomology*) have the same connecting map on `x` and on its image under `f₀`, and that of the second sequence is `0`
+on the image of `H¹(D, V)`; so `x` is the reduction of some `t₀ ∈ H¹(D, Oⁿ)`, and `a⁻¹t₀ − u` is the image of some
+`t₁ ∈ H¹(D, Oⁿ)`. Then `t₀ − at₁` maps to `au ∈ L ⊗ Frac(O)` in `H¹(D, V) = H¹(D, Oⁿ) ⊗ Frac(O)`
+(`ArithmeticGaloisDuality §R02.1.3`, *Rationalisation of lattice cohomology*), so it lies in `L`, the quotient by `L`
+being torsion-free; and `x` is its reduction.
 
-**In standard terms.** For relations cut out by local conditions as in 10.7, vanishing on the coboundaries, the
-corresponding map on Selmer groups of classes, `H¹_ℒ(G_E, (O/a)ⁿ) → H¹_ℒ(G_E, (Frac(O)/O)ⁿ)[a]`, is onto, with kernel
-the image of the invariants `((Frac(O)/O)ⁿ)^{G_E}` (10.7 (d)); on modules of cocycles no coboundaries are divided out,
-and the map is bijective.
+Let `O` be a discrete valuation ring, `ρ : G_E → GL_n(O)`, `B` and `𝓛 = (S, T, (A_v, ℒ_v))` as in 9.2, with `ρ(I_A)`
+acting trivially on `Bⁿ` for every place `A` over a finite place not in `S`. Let `a ≠ 0`, `f : O/a → B` injective
+onto `B[a]`, and `𝓛[a]` the structure induced by `𝓛` on `O/a` along `f`. Then `f` induces a map
+`H¹_{𝓛[a]}(E, (O/a)ⁿ) → H¹_𝓛(E, Bⁿ)[a]` whose kernel is the image of `(aBⁿ)^{G_E}` under the connecting map of
+`0 → Bⁿ[a] → Bⁿ → aBⁿ → 0` (the second map multiplication by `a`; through `f`, `(O/a)ⁿ` is `Bⁿ[a]`), isomorphic to
+`(aBⁿ)^{G_E}/a·(Bⁿ)^{G_E}`, and which is onto if `(Bⁿ/aBⁿ)^{G_E} = 0`. In particular, for
+`B = Frac(O)/O`,
+`0 → (Bⁿ)^{G_E}/a·(Bⁿ)^{G_E} → H¹_{𝓛[a]}(E, (O/a)ⁿ) → H¹_𝓛(E, Bⁿ)[a] → 0`
+is exact, so that
+`len H¹_{𝓛[a]}(E, (O/a)ⁿ) = len H¹_𝓛(E, Bⁿ)[a] + len((Bⁿ)^{G_E}/a·(Bⁿ)^{G_E})`,
+which is at most the *divisible Selmer length* `len H¹_𝓛(E, (Frac(O)/O)ⁿ)` plus `len((Bⁿ)^{G_E}/a·(Bⁿ)^{G_E})`. If
+`(Bⁿ)^{G_E} = 0`, as when some `γ ∈ G_E` has `ρ(γ) = ζ·1` with `ζ − 1` a unit of `O`, the map is an isomorphism
+`H¹_{𝓛[a]}(E, (O/a)ⁿ) ≅ H¹_𝓛(E, (Frac(O)/O)ⁿ)[a]`, and the length with coefficients `O/a` is at most the divisible
+Selmer length.
+*Propagated conditions are induced.* Let `O` be the ring of integers of a finite extension of `ℚ_ℓ` and `ρ`
+continuous. For `v ∈ T` let `L ⊆ H¹(D_{A_v}, Oⁿ)` (continuous cohomology of the lattice `Oⁿ` with its `ℓ`-adic
+topology, `ArithmeticGaloisDuality §R02.1.2`) be an `O`-submodule with torsion-free quotient, and for `B = O/a`
+(`a ≠ 0`) or `B = Frac(O)/O` let `L(B) ⊆ H¹(D_{A_v}, Bⁿ)` be the image of `L`, respectively of `L ⊗ Frac(O)`. Then
+`L(O/a)` is the inverse image of `L(Frac(O)/O)` under `f_*`: a structure whose conditions are such images is the
+structure induced by the one with coefficients `Frac(O)/O`.
 
-*Needs:* 9.2.
+**In standard terms.** For the structures of `SelmerIwasawaCohomology §2.18` (finite conditions outside a finite set,
+relaxed on it), whose conditions with coefficients `O/a` are the inverse images of those with coefficients
+`Frac(O)/O`, the statement with `B = Frac(O)/O` is the surjection stated there, with its kernel.
 
-[ShortProof], `Lib/GaloisRep/Main/DivisibleSelmerModules` (`New.Selmer.range_selmerModuleMapOfInjective`, `New.Selmer.length_torsionBy_selmerModule_divisibleQuot`, `New.Selmer.length_selmerModule_le_divisibleQuot`, `New.Selmer.divisibleSelmerLength`, `New.Selmer.length_le_divisibleSelmerLength`)
+*Needs:* 9.2; `ProfiniteCohomology §5.3` (The long exact sequence); `ArithmeticGaloisDuality §R02.1.2` (Continuous
+cochains into inverse limits); `ArithmeticGaloisDuality §R02.1.3` (Lattices, rational and torsion coefficients).
+
+[ShortProof], `Lib/GaloisRep/Main/DivisibleSelmerModules` (`New.Selmer.range_selmerModuleMapOfInjective`, `New.Selmer.length_torsionBy_selmerModule_divisibleQuot`, `New.Selmer.length_selmerModule_le_divisibleQuot`, `New.Selmer.divisibleSelmerLength`, `New.Selmer.length_le_divisibleSelmerLength`), for the bijection on the modules of cocycles of 10.7 (d)
 
 ## Layer 10: Comparison with the standard theory
 
 The standard theory is the reference for the objects of this roadmap: semisimple representations; Galois
 representations attached at almost all places; unramified, crystalline and potentially crystalline representations,
 with their labelled Hodge–Tate weights and Weil–Deligne representations; base change through `GL_n`; Selmer groups of
-cohomology classes. This layer states how each object of the route is related to its standard counterpart, by an
-identification or by the implication that holds, and states the results of Layers 5 and 7–9 on the standard objects.
-The standard theorems are those of AutomorphicGaloisRepresentationsPartII, EndoscopicTransferAndUnitaryTraceComparison
-and PotentialAutomorphyInfrastructurePartII, assembled for definite unitary groups in
+cohomology classes, which 9.2 defines and 10.7 relates to the modules of cocycles with which the formal proof works.
+This layer states how each object of the route is related to its standard counterpart, by an identification or by the
+implication that holds, and states the results of Layers 5 and 7–9 on the standard objects. The standard theorems
+are those of AutomorphicGaloisRepresentationsPartII, EndoscopicTransferAndUnitaryTraceComparison and
+PotentialAutomorphyInfrastructurePartII, assembled for definite unitary groups in
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §§14.1, 15.1, 16.1`; the
 `p`-adic notions of CrystallineRepresentationsAndKisinModules are identified with Fontaine's in its
 §§3.1, 3.4, 3.5, 3.7. The route does not use this layer.
@@ -2174,48 +2302,119 @@ polynomials above the matched split places; it asks nothing at the other places.
 `EndoscopicTransferAndUnitaryTraceComparison §6.29` (Public cohomological unitary weak base change and descent);
 `PotentialAutomorphyInfrastructurePartII §3.5` (Base change and descent between definite unitary groups and `GL_n`).
 
-### 10.7 Selmer modules of cocycles and Selmer groups of classes
+### 10.7 Cocycles of Selmer classes and the modules of cocycles of the formal proof
 
-*Origin:* comparison of the Selmer modules of 9.2 with Selmer groups in Galois cohomology; not part of the formal proof.
+*Origin:* comparison of the Selmer groups of 9.2 with the modules of cocycles, cut out by linear relations, with which
+the formal proof works; not part of the formal proof, except the bijection on functions in (d).
 
-*Route:* (a) A cocycle whose class lies in `H¹_ℒ` is continuous, hence locally constant as `Bⁿ` is discrete; it
-vanishes on `I_A` for `A` over a place not in `S`, because its restriction there is a coboundary and `ρ(I_A)` acts
-trivially; and its restriction to `D_{A_v}` lies in `ℒ_v`, which contains the coboundaries, so it obeys `L_v`. Global
-coboundaries are such cocycles. An element of the Selmer module is a continuous cocycle, unramified outside `S`, whose
-restriction to `D_{A_v}` obeys `L_v`, hence lies in `ℒ̄_v`. (b) and (c) follow. (d) Take the cohomology of
-`0 → Bⁿ[a] → Bⁿ → Bⁿ → 0`, the second map multiplication by `a`. A class of `H¹_ℒ(G_E, Bⁿ)` killed by `a` has a
-representative `c` with `a·c(g) = (g − 1)y`; with `a·y′ = y` (`B` is divisible), `c(g) − (g − 1)y′` takes values in
-`Bⁿ[a]`, still vanishes on the inertia groups outside `S`, and still obeys `L_v`, which gives surjectivity. The kernel
-is the image of the connecting map from `(Bⁿ)^{G_E}`, whose values are coboundaries into `Bⁿ`; these vanish on the
-inertia groups outside `S` and obey the relations. On cocycles, composition with `f` is the bijection of 9.3.
+*Route:* (a) A cocycle whose class lies in `H¹_𝓛(E, Bⁿ)` is continuous, hence locally constant as `Bⁿ` is discrete;
+it vanishes on `I_A` for `A` over a finite place not in `S`, because its restriction there is a coboundary and
+`ρ(I_A)` acts trivially; and its restriction to `D_{A_v}` lies in `ℒ_v^Z`, which contains the coboundaries, so it
+obeys `L_v`. Global coboundaries are such cocycles. An element of `Z¹(ρ, S, L; B)` is a continuous cocycle, unramified
+outside `S`, whose restriction to `D_{A_v}` obeys `L_v`, so that its class lies in `ℒ̄_v`. (b) If `ℒ_v = ℒ̄_v`, a
+cocycle of `D_{A_v}` obeys `L_v` exactly when it lies in `ℒ_v^Z`, which with (a) gives the equality; `d⁰` identifies
+`Bⁿ/(Bⁿ)^{G_E}` with the coboundaries, and the lengths are read off these exact sequences as the counts of
+`ProfiniteCohomology §2.1` (*Cocycle counts from class counts*) are. For `L₀`, a cocycle obeys the relations of `L₀`
+supported on `D_{A_v}` exactly when its restriction lies in `ℒ_v^Z`, that is, exactly when it obeys `L_v`. (c) follows
+from (a). (d) The bijection holds because the conditions are conditions on the functions themselves, kept and
+reflected by the injective `O`-linear `f`. A cocycle of `D_{A_v}` in `(O/a)ⁿ` obeys `L_v` exactly when its composite
+with `f` does; so the classes of these cocycles are the conditions `f_*⁻¹(ℒ_v)` of the induced structure, they contain
+the coboundaries, and (b) applies to `O/a` with the set of all relations that they obey, which has the same solutions
+as `L`. The exact sequence of (b) for `O/a` then maps to the `a`-torsion of that for `B`, which stays exact on the
+right because `B¹(G_E, Bⁿ) ≅ Bⁿ/(Bⁿ)^{G_E}` is divisible; on the coboundaries the map is the inclusion of
+`Bⁿ[a]/(Bⁿ)^{G_E}[a]` into `(Bⁿ/(Bⁿ)^{G_E})[a]`, whose cokernel is `(Bⁿ)^{G_E}/a·(Bⁿ)^{G_E}` as `Bⁿ` is divisible; and
+the snake lemma gives the sequence. (e) Subtract from a cocycle `c` the coboundary of `(ρ(γ) − 1)⁻¹c(γ)`; a coboundary
+`dy` vanishing at `γ` has `(ρ(γ) − 1)y = 0`, so `y = 0`; and `(Bⁿ)^{G_E}` lies in the kernel of `ρ(γ) − 1`. (f) A
+cocycle `Z` of `Gal(Ω/E⁺)` in `M_e⁻` with `Z(c) = 0` has `Z(gc) = Z(g)` and `Z(cgc) = c·Z(gc) = −Z(g)` for `g ∈ G_E`;
+conversely an odd cocycle `z` of `G_E` extends by `Z(gc) = z(g)` to a cocycle of `Gal(Ω/E⁺)` that vanishes at `c`.
+Every class with zero restriction to `⟨c⟩` has such a cocycle, as `H¹(⟨c⟩, M_e⁻) = M_e⁻/2M_e⁻` and a cocycle with
+`Z(c) = −2m = (c − 1)m` minus the coboundary of `m` vanishes at `c`; two of them differ by `dy` with
+`(c − 1)y = −2y = 0`, and the elements of `M_e⁻` killed by `2` are fixed by `Gal(Ω/E⁺)` (they are `0` for odd `ℓ`,
+and `cyc^{−e}ε^{e+1}` takes odd values for `ℓ = 2`), so `dy = 0`. The subgroups `I_A` (`A` not above `ℓ`) and
+`D_A ∩ ker cyc` (`A` above `ℓ`) of `G_E` fix `M_e`, so on them the conditions on classes and on cocycles agree, and
+`z(hgh⁻¹) = h·z(g)` there for `h ∈ G_E`, so that one place over each place of `E` suffices. For the transversal
+`1, c`, the corestriction of `ProfiniteCohomology` Conventions (*Corestriction*) sends a cocycle `z` of `G_E` to the
+cocycle equal to `z(g) + c·z(cgc) = z(g) − z(cgc)` at `g ∈ G_E` and to `0` at `c`; and `x^c` satisfies the conditions
+of `H¹_{(ℓ)}(E, M_e)` with `x`. For the evaluation, replacing `z` by `z + dy` replaces `b` by `b + y`, which changes
+both terms by `(g − 1)y`, and two choices of `b` differ by an element killed by `2`, which `g` fixes. (g) A cocycle of
+degree one of the Selmer complex of 9.2 is a family `(z, (u_v), (b_v))`: a continuous cocycle `z` of `G_{ℚ,S}`, for
+each finite `v ∈ S` a cocycle `u_v` of `D_{A_v}` with class in `L_v`, and `b_v ∈ M` for every `v ∈ S`, with
+`res_v z − u_v = d b_v` at the finite places and `res_∞ z = d b_∞`, the `b_v` being taken with the sign of the
+*Evaluation* of (g), for which these hold; in these components the coboundaries are the families
+`(dx, (dm_v), (x − m_v)_v, x)`, `x, m_v ∈ M`, with no `m_∞` as the condition at the real place is `0`. Subtracting the
+coboundary with `x = b_∞` and `m_v = b_∞ − b_v` leaves a representative with every `b_v = 0`, that is, a cocycle `Z`
+with `Z(c) = 0` whose restrictions have classes in the `L_v`; it is unique, as a coboundary with every `b`-component `0`
+has `x = 0` and `m_v = 0`. A cocycle of `Gal(Ω/ℚ)` that vanishes on `I_A` for every `A` not above `Nl` factors through
+`G_{ℚ,S}`, and a member of the module vanishes there, `ℚ(μ_N)` being unramified outside `N`, so that
+`I_A ⊆ Gal(Ω/ℚ(μ_N))`; the subgroups of the conditions fix `M`, so that on them the conditions on classes and on
+cocycles agree and, as in (f), one place over each place of `ℚ` suffices. A coboundary changes `z` by `dx` and `b_∞` by
+`x`, hence `z(g) − (g − 1)b_∞` by `0`. A class of `H¹_𝒞(ℚ, M)` has a cocycle vanishing at `c`, and two such cocycles
+differ by `dy` with `(c − 1)y = 0`.
 
-Let `O`, `ρ`, `B`, `S` be as in 9.2, with `ρ : G_E → GL_n(O)` a homomorphism, `B` discrete with every element of `Bⁿ`
-fixed by an open subgroup of `G_E`, and `ρ(I_A)` acting trivially on `Bⁿ` for every place `A` over a place not in `S`.
-Let `T` be a finite set of finite places and, for `v ∈ T`, `A_v` a place of `Ω` over `v` and `ℒ_v` an `O`-module of
-locally constant cocycles `D_{A_v} → Bⁿ` containing the coboundaries. Let `L` be the union of the sets `L_v` of
-relations supported on `D_{A_v}` that every element of `ℒ_v` obeys, and `ℒ̄_v ⊇ ℒ_v` the locally constant cocycles
-that obey `L_v`. Let `H¹_ℒ ⊆ H¹(G_E, Bⁿ)` be the classes unramified at the places not in `S` whose restriction to
-`D_{A_v}` lies in `ℒ_v/B¹(D_{A_v}, Bⁿ)` for every `v ∈ T`, `Z¹_ℒ` the cocycles representing them, and `H¹_{ℒ̄}`,
-`Z¹_{ℒ̄}` the same for the `ℒ̄_v`.
-(a) `B¹(G_E, Bⁿ) ⊆ Z¹_ℒ ⊆ Sel(ρ, S, L; B) ⊆ Z¹_{ℒ̄}`. Hence `c ↦ [c]` maps the Selmer module onto a module between
-`H¹_ℒ` and `H¹_{ℒ̄}`, with kernel `B¹(G_E, Bⁿ) ≅ Bⁿ/(Bⁿ)^{G_E}`.
-(b) If `ℒ_v = ℒ̄_v` for every `v ∈ T`, the Selmer module is `Z¹_ℒ`, the full preimage of `H¹_ℒ`. For `S` finite, `O`
-the ring of integers of a finite extension of `ℚ_ℓ`, `ρ` continuous and `B = O/a` with `a ≠ 0` or `B = Frac(O)/O`,
-`H¹_ℒ` is the Selmer group `Sel_L(E, Bⁿ)` of `SelmerIwasawaCohomology §2.9` for `p = ℓ`, with `Σ` the finite set of
-the places of `S ∪ T` and of the places above `ℓ` and `∞`, and with the local conditions: `ℒ_v/B¹` at the places of
-`T` (intersected with the unramified classes at those not in `S`), all classes at the places of `S` not in `T` and at
-the infinite places, which are complex, and the unramified classes at the other places of `Σ`.
-(c) When the Selmer module has finite length, `len H¹_ℒ ≤ len Sel(ρ, S, L; B) − len(Bⁿ/(Bⁿ)^{G_E})`: a bound for the
-length of the Selmer module bounds that of the Selmer group.
-(d) Let `O` be a discrete valuation ring, `B = Frac(O)/O`, `a ≠ 0` and `f : O/a → B` injective onto `B[a]`. Let `L` be
-a set of relations, each supported on some `D_{A_v}` with `v ∈ T` and vanishing on the coboundaries `D_{A_v} → Bⁿ`,
-and let `H¹_ℒ(G_E, (O/a)ⁿ)` and `H¹_ℒ(G_E, Bⁿ)` be defined as above with, for `ℒ_v`, the cocycles into `(O/a)ⁿ`,
-respectively into `Bⁿ`, that obey the relations of `L` supported on `D_{A_v}`. Then composition with `f` maps
-`H¹_ℒ(G_E, (O/a)ⁿ)` onto `H¹_ℒ(G_E, Bⁿ)[a]`, with kernel the image of `(Bⁿ)^{G_E}`, isomorphic to
-`(Bⁿ)^{G_E}/a·(Bⁿ)^{G_E}`, while on the Selmer modules `Sel(ρ, S, L; O/a)` and `Sel(ρ, S, L; B)` it is the bijection
-onto the `a`-torsion of 9.3.
+Let `O`, `ρ`, `B` be as in 9.2 (`ρ : G_E → GL_n(O)` a homomorphism, every element of `Bⁿ` fixed by an open subgroup
+of `G_E`), `S` a set of finite places such that `ρ(I_A)` acts trivially on `Bⁿ` for every place `A` over a finite
+place not in `S`, and `T` a finite set of finite places. A *relation* is a finitely supported function
+`R : G_E → M_n(O)`; a function `c : G_E → Bⁿ` *obeys* `R` if `Σ_g R(g)c(g) = 0`. For a set `L` of relations,
+`Z¹(ρ, S, L; B)` is the `O`-module of the locally constant cocycles `c : G_E → Bⁿ` that vanish on `I_A` for every `A`
+over a finite place not in `S` and obey every relation of `L` (the module `New.selmerModule` of `[ShortProof]`). For
+`v ∈ T` let `A_v` be a place of `Ω` over `v` and `ℒ_v^Z` an `O`-module of locally constant cocycles `D_{A_v} → Bⁿ`
+containing the coboundaries, `ℒ_v = ℒ_v^Z/B¹(D_{A_v}, Bⁿ) ⊆ H¹(D_{A_v}, Bⁿ)`, `L_v` the set of the relations
+supported on `D_{A_v}` that every element of `ℒ_v^Z` obeys, `L` the union of the `L_v`, and `ℒ̄_v ⊇ ℒ_v` the classes
+of the locally constant cocycles `D_{A_v} → Bⁿ` that obey `L_v`. Let `𝓛` and `𝓛̄` be the Selmer structures
+`(S, T, (A_v, ℒ_v))` and `(S, T, (A_v, ℒ̄_v))` of 9.2, and `Z¹_𝓛`, `Z¹_{𝓛̄}` the modules of the cocycles whose classes
+lie in `H¹_𝓛(E, Bⁿ)`, respectively in `H¹_{𝓛̄}(E, Bⁿ)`.
+(a) `B¹(G_E, Bⁿ) ⊆ Z¹_𝓛 ⊆ Z¹(ρ, S, L; B) ⊆ Z¹_{𝓛̄}`. Hence `c ↦ [c]` maps `Z¹(ρ, S, L; B)` onto a module between
+`H¹_𝓛(E, Bⁿ)` and `H¹_{𝓛̄}(E, Bⁿ)`, with kernel `B¹(G_E, Bⁿ) ≅ Bⁿ/(Bⁿ)^{G_E}`.
+(b) If `ℒ_v = ℒ̄_v` for every `v ∈ T`, then `Z¹(ρ, S, L; B) = Z¹_𝓛`, the full preimage of `H¹_𝓛(E, Bⁿ)`:
+`0 → Bⁿ/(Bⁿ)^{G_E} → Z¹(ρ, S, L; B) → H¹_𝓛(E, Bⁿ) → 0` is exact, and
+`len Z¹(ρ, S, L; B) = len H¹_𝓛(E, Bⁿ) + len(Bⁿ/(Bⁿ)^{G_E})`; for a submodule `U` of cocycles,
+`len U = len [U] + len(U ∩ B¹(G_E, Bⁿ))`. This covers the module `Z¹(ρ, S, L₀; B)` of every set `L₀` of relations,
+each supported on some `D_{A_v}`, `v ∈ T`, and vanishing on the coboundaries `D_{A_v} → Bⁿ`: with `ℒ_v^Z` the cocycles
+obeying the relations of `L₀` supported on `D_{A_v}`, one has `ℒ_v = ℒ̄_v` and `Z¹(ρ, S, L₀; B) = Z¹(ρ, S, L; B)`. For
+the identification of `H¹_𝓛(E, Bⁿ)` with the Selmer group of `SelmerIwasawaCohomology §2.9`, see 9.2.
+(c) When `Z¹(ρ, S, L; B)` has finite length, `len H¹_𝓛(E, Bⁿ) ≤ len Z¹(ρ, S, L; B) − len(Bⁿ/(Bⁿ)^{G_E})`: a bound for
+the length of the module of cocycles bounds that of the Selmer group.
+(d) Let `O` be a discrete valuation ring, `a ≠ 0` and `f : O/a → B` injective onto `B[a]`. Composition with `f` is a
+bijection `Z¹(ρ, S, L; O/a) → Z¹(ρ, S, L; B)[a]` for every set `L` of relations. This is a statement on functions,
+which `[ShortProof]` proves for every function `ρ : G_E → M_n(O)`
+(`New.Selmer.range_selmerModuleMapOfInjective`); the bijection on functions has no general class-level counterpart
+for arbitrary matrix-valued functions and unrestricted relations. For `L` as in (b) and `B = Frac(O)/O` the exact
+sequence of 9.3 follows from it: the exact sequence of (b) for `O/a`, with the structure induced along `f`, maps to the
+`a`-torsion of that for `B`; the map is bijective on the modules of cocycles and, on the coboundaries, injective with
+cokernel `(Bⁿ)^{G_E}/a·(Bⁿ)^{G_E}`, and the snake lemma gives the sequence.
+(e) *Normalised representatives.* Let `γ ∈ G_E` with `ρ(γ) − 1` invertible on `Bⁿ`, as when `ρ(γ) = ζ·1` with
+`ζ − 1` a unit of `O`. Then `(Bⁿ)^{G_E} = 0`, every class of `H¹(G_E, Bⁿ)` contains exactly one cocycle vanishing at
+`γ`, and for `L` as in (b), `c ↦ [c]` is an isomorphism from `Z¹(ρ, S, L ∪ {c(γ) = 0}; B)`, the module for `L` and
+the relation `c(γ) = 0`, onto `H¹_𝓛(E, Bⁿ)`.
+(f) *Odd cocycles.* For `e ≥ 1` (9.2), every class `x` of `Ш⁻(E, Λ/ℓ^ν, e)` has exactly one cocycle `Z_x` that
+vanishes at `c`, and `x ↦ Z_x|_{G_E}` is an isomorphism onto the module of the locally constant cocycles
+`z : G_E → (Λ/ℓ^ν)(−e)` that vanish on `I_A` for `A` not above `ℓ` and on `D_A ∩ ker cyc` for `A` above `ℓ` and
+satisfy `z(cgc) = −z(g)` (the module `New.Selmer.shaOdd` of `[ShortProof]`), at every prime `ℓ`. For a cocycle `z` of
+`G_E` in `M_e`, `z^c(g) = z(cgc)` is a cocycle of `[z]^c`, and `z − z^c` is the restriction to `G_E` of the cocycle
+vanishing at `c` of the corestriction `cor⁻[z]` of `[z]` from `G_E` to `Gal(Ω/E⁺)` with values in `M_e⁻`. For
+`x ∈ H¹_{(ℓ)}(E, M_e)`, `cor⁻(x)` lies in `Ш⁻(E, Λ/ℓ^ν, e)`, and `res_{G_E} cor⁻(x) = x − x^c`. *Evaluation.* For
+`x ∈ Ш⁻(E, Λ/ℓ^ν, e)` and `g ∈ Gal(Ω/E⁺)`, the element `ev^c_g(x) = z(g) − (g − 1)b` of `M_e⁻`, formed with any
+cocycle `z` of `x` and any `b ∈ M_e⁻` with `z(c) = (c − 1)b`, depends only on `x`; it is `Λ`-linear in `x`, and
+`g ↦ ev^c_g(x)` is the cocycle `Z_x` of `x` that vanishes at `c`.
+(g) *Components.* For `M = (O/l^ν)(Υ⁻¹)` as in 9.2, the module of the locally constant cocycles of `Gal(Ω/ℚ)` in `M`
+that vanish at `c`, on `I_A ∩ Gal(Ω/ℚ(μ_N))` for every `A` not above `l` and on `D_A ∩ Gal(Ω/ℚ(μ_N)) ∩ ker cyc` for
+every `A` above `l`, inertia and decomposition groups in `Gal(Ω/ℚ)` (the module `New.OddPart.component` of
+`[ShortProof]`), is isomorphic to the component of `Υ`:
+such a cocycle `Z`, with its restrictions to the `D_{A_v}` at the finite places of `S` and the element `0` of `M` at
+every place of `S`, is a cocycle of the Selmer complex, and each element `X` of the component has exactly one
+representative of this form, written `Z_X`. `Z ↦ [Z]` maps the module onto `H¹_𝒞(ℚ, M)` with kernel the coboundaries
+of the elements of `M^c`, isomorphic to `M^c/M^{G_ℚ}`; for `Υ(c) = −1` this is `M[2]/M[2]^{G_ℚ}`, which is `0` for
+`l` odd. *Evaluation.* For an element `X` of the component and `g ∈ Gal(Ω/ℚ)`, the element
+`ev^c_g(X) = z(g) − (g − 1)b_∞` of `M`, formed with any cocycle of the Selmer complex that represents `X`, with global
+component `z`, read on `Gal(Ω/ℚ)`, and with `b_∞ ∈ M` its component at the real place, taken with the sign for which
+the cocycle condition of the complex there reads `res_∞ z = d b_∞`, that is, `z(c) = (c − 1)b_∞`, depends only on
+`X`; it is `O`-linear in `X`, and `g ↦ ev^c_g(X)` is the cocycle `Z_X` of `X` that vanishes at `c`.
 
-*Needs:* 9.2, 9.3; `SelmerIwasawaCohomology §2.9` (Compact and rational Galois Selmer groups).
+*Needs:* 9.2, 9.3; `ProfiniteCohomology §2.1` (The complex; *Cocycle counts from class counts*);
+`ProfiniteCohomology §6.2` (Corestriction in degrees `0, 1, 2`); `SelmerIwasawaCohomology §2.21` (Selmer complex as a
+mapping fibre).
+
+[ShortProof], `Lib/GaloisRep/Main/DivisibleSelmerModules` (`New.Selmer.range_selmerModuleMapOfInjective`), for the bijection of (d)
 
 ## What the library already provides
 
@@ -2236,6 +2435,12 @@ onto the `a`-torsion of 9.3.
   (5.1) is `IsAdicComplete` for the ideal `pR` together with the finiteness of `R/pR`. The integral finite adeles `Ô`
   and their compactness: `IsDedekindDomain.FiniteAdeleRing.integralAdeles`,
   `IsDedekindDomain.FiniteAdeleRing.isCompact_integralAdeles`.
+- Selmer structures on the explicit first cohomology group `TauCeti.ContCohomology.H1` and their Selmer groups (9.2):
+  `TauCeti.ContCohomology.SelmerStructure`, `TauCeti.ContCohomology.SelmerStructure.selmerGroup`,
+  `TauCeti.ContCohomology.SelmerStructure.mem_selmerGroup_iff`; the Selmer group there is an additive subgroup, and
+  the `O`-module structure and the decomposition groups at places of `Ω` are part of 9.2. The two nodes of the long
+  exact sequence that 9.3 uses: `TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H1A`,
+  `TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H1B`.
 
 On Tau Ceti's main branch, later than the revision pinned here:
 
@@ -2278,8 +2483,19 @@ On Tau Ceti's main branch, later than the revision pinned here:
   `SmoothRepresentationsOfLocalGroups §SR.2.2`, `SmoothRepresentationsOfLocalGroups §SR.3.3`; the identification of
   the `p`-adic notions of CrystallineRepresentationsAndKisinModules with Fontaine's is
   CrystallineRepresentationsAndKisinModules §§3.1, 3.4, 3.5, 3.7.
-- Selmer groups of cohomology classes and Taylor–Wiles data (10.7, and 9.1 in standard terms):
-  `SelmerIwasawaCohomology §2.9`; `PotentialAutomorphyInfrastructurePartII §3.4`,
+- Continuous cohomology of discrete modules, its long exact and five-term sequences, corestriction and the count of
+  cocycles from classes (9.2, 9.3, 10.7): `ProfiniteCohomology` Conventions, `ProfiniteCohomology §2.1`,
+  `ProfiniteCohomology §5.3`, `ProfiniteCohomology §5.5`, `ProfiniteCohomology §6.2`.
+- Selmer data, the unramified condition, propagation of local conditions, Galois Selmer groups and Selmer complexes
+  (9.2, 9.3, 10.7): `SelmerIwasawaCohomology §2.1`, `SelmerIwasawaCohomology §2.2`,
+  `SelmerIwasawaCohomology §2.5`, `SelmerIwasawaCohomology §2.7`, `SelmerIwasawaCohomology §2.9`,
+  `SelmerIwasawaCohomology §2.13`, `SelmerIwasawaCohomology §2.18`, `SelmerIwasawaCohomology §2.21`,
+  `SelmerIwasawaCohomology §2.22`, `SelmerIwasawaCohomology §2.22a`; cartesian conditions (9.2, 9.3 in standard
+  terms): `EulerSystemsAndKolyvaginSystems §0.4`, `EulerSystemsAndKolyvaginSystems §0.6`; class fields (9.2 in
+  standard terms): `ClassFieldTheory §13.1`.
+- Lattice, rational and torsion coefficients (9.3): `ArithmeticGaloisDuality §R02.1.2`,
+  `ArithmeticGaloisDuality §R02.1.3`.
+- Taylor–Wiles data (9.1 in standard terms): `PotentialAutomorphyInfrastructurePartII §3.4`,
   `PotentialAutomorphyInfrastructurePartII §4.1`.
 
 ## References
