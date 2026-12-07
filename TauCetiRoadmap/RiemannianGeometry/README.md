@@ -1951,7 +1951,7 @@ For each p set V_p={C:p∉image(C)}, including constants q≠p. Prove it open an
   component. Crossing the curve changes the selected side, so avoidance
   of the tested point is necessary.
 
-*Needs:* R4.9.0; ConformalMapping L3/L5; DifferentialGeometry 5.6 and
+*Needs:* R4.9.0; ConformalMapping Layers 3 and 5; DifferentialGeometry 5.6 and
 GeometricMeasureTheory Layers 1 and 6 (Jordan components, index and area-null trace).
 
 #### R4.9.2. Relative cover class and finite Thom detection

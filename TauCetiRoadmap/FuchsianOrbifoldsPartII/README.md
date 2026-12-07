@@ -434,7 +434,7 @@ The construction has the following API.
 
 The double carries the cone orders; it is not the double of the unmarked coarse surface. The complete hyperbolic structure is constructed from reflected charts and polygons.
 
-*Needs:* §0.6; §0.4; ComplexCurveModuli §0.4 and §6.2; FuchsianOrbifolds Layer 1; FuchsianOrbifolds Layer 2; ConformalMapping L4; AlgebraicTopology Stage 7.
+*Needs:* §0.6; §0.4; ComplexCurveModuli §0.4 and §6.2; FuchsianOrbifolds Layer 1; FuchsianOrbifolds Layer 2; ConformalMapping Layer 4; AlgebraicTopology Stage 7.
 
 ### 3.2 Conformal orbifold conjugacy
 
@@ -450,7 +450,7 @@ One route is to proceed as follows. Double f by reflection using the analytic bo
 
 The lift is derived from covering theory and cone meridians, not assumed as a field. Forgetting cone marks is expressly insufficient.
 
-*Needs:* §3.1; §1.3; ConformalMapping L2; ConformalMapping L4; FuchsianOrbifolds Layer 1; Mathlib `Complex.differentiableOn_update_limUnder_of_bddAbove`; Mathlib `IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le`; Tau Ceti `TauCeti.Deck.conjMulEquiv`.
+*Needs:* §3.1; §1.3; ConformalMapping Layer 2; ConformalMapping Layer 4; FuchsianOrbifolds Layer 1; Mathlib `Complex.differentiableOn_update_limUnder_of_bddAbove`; Mathlib `IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le`; Tau Ceti `TauCeti.Deck.conjMulEquiv`.
 
 ### 3.3 Highest elliptic lifts
 

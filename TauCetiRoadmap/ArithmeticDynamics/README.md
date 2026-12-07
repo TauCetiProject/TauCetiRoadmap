@@ -1503,7 +1503,7 @@ extension (Forster, Lectures on Riemann Surfaces, §§1.9, 1.12–1.16).
 - The quotient z/z extends with value 1 at 0; its totalized value 0 is a removable-value error, rather than a pole.
 - The zero function gives the constant finite map 0, whereas the constant-infinity map is the separate case; order ⊤ must not be treated as a negative pole order.
 
-*Needs:* Tau Ceti sphere-atlas contract; Mathlib `MeromorphicOn`, `meromorphicOrderAt`; ConformalMapping L0.
+*Needs:* Tau Ceti sphere-atlas contract; Mathlib `MeromorphicOn`, `meromorphicOrderAt`; ConformalMapping Layer 0.
 
 ### 2.2 The native analytic projective line
 

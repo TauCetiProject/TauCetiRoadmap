@@ -397,7 +397,7 @@ Fenchel is a different theorem. Lean name:
 - Figure eight: not a Jordan curve, total turning `0`.
 
 *Needs:* R4.9.6a, with its orientation comparison; `TauCeti.Contour.windingNumber`;
-ConformalMapping L5 for the Jordan separation.
+ConformalMapping Layer 5 for the Jordan separation.
 
 ### 3.2 Gauss–Bonnet for disks with corners
 
@@ -497,7 +497,7 @@ theorem for curved polygons). No index value and no regularity of c enter.
   is `π − (β₁ + β₂ + β₃)` by 3.2: with three angles `π/4`, `−A + 3 · 3π/4 = 2π` gives
   `A = π/4`.
 
-*Needs:* ConformalMapping L3, L5; `Complex.exists_continuousOn_eqOn_exp_comp`;
+*Needs:* ConformalMapping Layer 3, Layer 5; `Complex.exists_continuousOn_eqOn_exp_comp`;
 `TauCeti.HasContinuousLogOn`, `hasContinuousLogOn_sub_iff_notMem_filledHull`,
 `TauCeti.IsJordanCurve`, `TauCeti.filledHull`; `SimplyConnectedSpace`, `IsSimplyConnected`.
 
