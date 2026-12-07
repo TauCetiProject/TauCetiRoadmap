@@ -105,14 +105,17 @@ For each `x ∈ H`, define its adjoint multiplication operator `x* : H →ₗ[�
    `ρ, ρ' ∈ 𝒞`:
    - if `ρ ≠ ρ'`, then `ρ*(ρ' · x) = ρ' · (ρ* x)`;
    - for `ρ = ρ'`, `ρ*(ρ · x) = ρ · (ρ* x) + x`.
-4. Every positive-degree element `x ∈ H` satisfies `x = 0` if `ρ* x = 0` for all `ρ ∈ 𝒞`.
+4. Every positive-degree basis element `α ∈ Ω` (more generally, any nonzero nonnegative
+   `ℤ`-combination of positive-degree elements of `Ω`) satisfies `ρ* α ≠ 0` for at least one
+   `ρ ∈ 𝒞`.
 
 *Needs:* §1.1.
 
 ### 1.3 Zelevinsky's decomposition theorem
 
-For each `ρ ∈ 𝒞`, define the `ρ`-primary component
-`H(ρ) = {x ∈ H | (ρ')* x = 0 for all ρ' ∈ 𝒞 \ {ρ}}` and `Ω(ρ) = Ω ∩ H(ρ)`. Prove
+For each `ρ ∈ 𝒞`, define the `ρ`-primary basis
+`Ω(ρ) = {α ∈ Ω | (ρ')* α = 0 for all ρ' ∈ 𝒞 \ {ρ}}` and the `ρ`-primary component
+`H(ρ) = span_ℤ Ω(ρ)`. Prove
 (Grinberg–Reiner, Theorem 3.2.3 and Propositions 3.2.7–3.2.8):
 1. Each `H(ρ)` is a universal PSH-subalgebra of `H` with unique primitive basis element `ρ` and
    orthonormal basis `Ω(ρ)`.
@@ -132,7 +135,7 @@ For each `ρ ∈ 𝒞`, define the `ρ`-primary component
   `⟨ρ₁ · ρ₂, ρ₁ · ρ₂⟩ = ⟨ρ₂, ρ₁*(ρ₁ · ρ₂)⟩ = ⟨ρ₂, ρ₁ · (ρ₁* ρ₂) + ρ₂⟩ = ⟨ρ₂, ρ₂⟩ = 1`.
   Since `ρ₁ · ρ₂` is a nonnegative combination of elements of `Ω_2`, `ρ₁ · ρ₂` is itself a single
   basis element in `Ω_2`.
-- **Square of a single primitive `ρ ∈ 𝒞`.** By §1.2(3),
+- **Square of a single primitive `ρ ∈ 𝒞`.** By §1.2(2)–(3),
   `ρ*(ρ²) = (ρ* ρ) · ρ + ρ · (ρ* ρ) = 2 ρ`, so `⟨ρ², ρ²⟩ = ⟨ρ, 2 ρ⟩ = 2`. Since `ρ²` has
   nonnegative integer coefficients in `Ω`, `ρ² = x_2 + y_2` for two distinct basis elements
   `x_2 ≠ y_2` in `Ω_{2 deg ρ}`.
