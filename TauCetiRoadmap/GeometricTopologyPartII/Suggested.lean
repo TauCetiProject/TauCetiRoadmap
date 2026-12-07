@@ -13,6 +13,7 @@ public import TauCeti.Geometry.Manifold.Instances.AddCircle
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import TauCeti.Geometry.Manifold.SMulGroupoid
 public import TauCeti.Geometry.Manifold.Instances.LensSpace
+public import TauCeti.Topology.Algebra.Module.Matrix
 
 /-!
 # GeometricTopology, Part II: target signatures
@@ -36,10 +37,12 @@ Mathlib and Tau Ceti, the parts of the roadmap's headline theorems that the pins
 * Waldhausen's isotopy theorem for closed orientable Haken manifolds in its smooth form, and
   `π₀ Diff(T³) = GL₃(ℤ)` (README, Layer 8.3; `exists_diffeotopy_of_homotopic`,
   `existsUnique_diffeotopic_torusLinear`);
-* the classification of lens spaces `L(m; q₁, …, q_n)` in every odd dimension, up to
-  diffeomorphism and up to homeomorphism (README, Layer 10; `nonempty_lensSpace_diffeomorph_iff`,
-  `nonempty_lensSpace_homeomorph_iff`), whose case `n = 2` contains the classical
-  three-dimensional classification `q' ≡ ±q^{±1}`.
+* the classification of lens spaces `L(m; q₁, …, q_n)` up to diffeomorphism in every odd
+  dimension, and up to homeomorphism in dimension three (README, Layer 10;
+  `nonempty_lensSpace_diffeomorph_iff`, `nonempty_lensSpace_homeomorph_iff`), which contains the
+  classical three-dimensional classification `q' ≡ ±q^{±1}`. The classification up to
+  homeomorphism in dimensions at least five rests on Chapman's topological invariance of Whitehead
+  torsion and is not a target of this roadmap (README, Scope and ownership).
 
 Not statable at the pins, because their carriers are not in Tau Ceti or Mathlib: the
 representation and character schemes of a finitely generated group (SurfaceGroupCharacterVarieties
@@ -220,10 +223,11 @@ abbrev Torus3 : Type := AddCircle (1 : ℝ) × AddCircle (1 : ℝ) × AddCircle 
 /-- The model of `Torus3`. -/
 abbrev torus3Model := 𝓘(ℝ).prod (𝓘(ℝ).prod 𝓘(ℝ))
 
-/-- The linear self-map `x ↦ A x` of `T³` defined by an integer matrix. -/
+/-- The linear self-map `x ↦ A x` of `T³` defined by an integer matrix, through Tau Ceti's
+`Matrix.smulVecHom` on the coordinates `(x₀, x₁, x₂)`. -/
 def torusLinear (A : Matrix (Fin 3) (Fin 3) ℤ) (x : Torus3) : Torus3 :=
-  let v : Fin 3 → AddCircle (1 : ℝ) := ![x.1, x.2.1, x.2.2]
-  (∑ j, A 0 j • v j, ∑ j, A 1 j • v j, ∑ j, A 2 j • v j)
+  let v := A.smulVecHom (AddCircle (1 : ℝ)) ![x.1, x.2.1, x.2.2]
+  (v 0, v 1, v 2)
 
 /-- `π₀ Diff(T³) = GL₃(ℤ)` (README, Layer 8.3): every diffeomorphism of `T³` is diffeotopic to
 the linear map of exactly one `A ∈ GL₃(ℤ)`. -/
@@ -245,14 +249,14 @@ theorem nonempty_lensSpace_diffeomorph_iff (m : ℕ) [NeZero m] {k : ℕ}
         ∀ j, q' j = a * q (σ j) ∨ q' j = -(a * q (σ j)) := by
   sorry
 
-/-- The classification of lens spaces up to homeomorphism in every odd dimension (README,
-Layer 10): the condition of `nonempty_lensSpace_diffeomorph_iff`, through Chapman's topological
-invariance of Whitehead torsion. For `k = 1` and `q = ![1, q₁]` it gives the classical
-`L(p, q₁) ≅ L(p, q₁')` only if `q₁' = ±q₁^{±1}`. -/
-theorem nonempty_lensSpace_homeomorph_iff (m : ℕ) [NeZero m] {k : ℕ}
-    (q q' : Fin (k + 1) → (ZMod m)ˣ) :
+/-- The classification of three-dimensional lens spaces up to homeomorphism (README, Layer 10):
+`L(m; q₀, q₁)` and `L(m; q′₀, q′₁)` are homeomorphic exactly when the condition of
+`nonempty_lensSpace_diffeomorph_iff` holds, since a homeomorphism between smooth `3`-manifolds is
+isotopic to a diffeomorphism (GeometricTopology, Layer 11.2). For `q = ![1, q₁]` it gives the
+classical `L(p, q₁) ≅ L(p, q₁')` only if `q₁' = ±q₁^{±1}`. -/
+theorem nonempty_lensSpace_homeomorph_iff (m : ℕ) [NeZero m] (q q' : Fin 2 → (ZMod m)ˣ) :
     Nonempty (TauCeti.LensSpace m q ≃ₜ TauCeti.LensSpace m q') ↔
-      ∃ (a : (ZMod m)ˣ) (σ : Equiv.Perm (Fin (k + 1))),
+      ∃ (a : (ZMod m)ˣ) (σ : Equiv.Perm (Fin 2)),
         ∀ j, q' j = a * q (σ j) ∨ q' j = -(a * q (σ j)) := by
   sorry
 

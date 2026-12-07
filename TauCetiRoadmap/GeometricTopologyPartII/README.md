@@ -41,10 +41,11 @@ The remaining layers prove the other theorems GeometricTopology states and assig
 roadmap: the **Gordon–Luecke theorem** (a nontrivial knot in `S³` has no nontrivial `S³` filling,
 so knots are determined by their complements); the **JSJ theorem** in its closed and relative
 forms, with Waldhausen's theorem that homotopic homeomorphisms of a Haken manifold are isotopic and
-its case `π₀ Diff(T³) = GL₃(ℤ)`; the **classification of lens spaces** in every odd dimension
-(`L(m; q₁, …, q_n) ≅ L(m; q′₁, …, q′_n)` exactly when `q′_j ≡ ±a q_{σ(j)}` for a unit `a` and a
-permutation `σ`, so in dimension three `L(p, q) ≅ L(p, q')` only if `q' ≡ ±q^{±1} mod p`) by
-Reidemeister–Franz–de Rham torsion; the **Thurston norm** on `H₂(M, ∂M; ℝ)`,
+its case `π₀ Diff(T³) = GL₃(ℤ)`; the **classification of lens spaces** up to diffeomorphism in
+every odd dimension (`L(m; q₁, …, q_n)` and `L(m; q′₁, …, q′_n)` are diffeomorphic exactly when
+`q′_j ≡ ±a q_{σ(j)}` for a unit `a` and a permutation `σ`) by Reidemeister–Franz–de Rham torsion,
+and up to homeomorphism in dimension three, where `L(p, q) ≅ L(p, q')` only if
+`q' ≡ ±q^{±1} mod p`; the **Thurston norm** on `H₂(M, ∂M; ℝ)`,
 its polyhedral unit ball and fibred faces, the Euler class of a foliation and **Thurston's Euler
 class inequality** for taut foliations of irreducible manifolds; and **plumbing in
 dimension `2n`**: the plumbing of `n`-disc bundles over closed `n`-manifolds along a graph, its
@@ -92,8 +93,9 @@ peripheral trace functions. Layer 5 is Culler–Shalen theory, Layer 6 the A-pol
 works out two-bridge and double twist knots. These seven layers form one development, in this
 order. Layer 8 (the JSJ theorems and Waldhausen's isotopy theorem) needs only GeometricTopology
 Layers 8 and 11. Layer 9 (the cyclic surgery theorem and the Gordon–Luecke theorem) needs Layers 5
-and 8. Layer 10 (lens spaces in every odd dimension) needs GeometricTopology 5.4.2 and 11.2,
-MorseNovikov's torsion and Chapman's topological invariance of Whitehead torsion. Layer 11
+and 8 and, for the hyperbolicity of atoroidal pieces, geometrization as GeometricTopology 8.6
+states it. Layer 10 (lens spaces in every odd dimension) needs GeometricTopology 5.4.2 and 11.2
+and MorseNovikov's torsion. Layer 11
 (Thurston norm and foliations) needs GeometricTopology 5.4.1 and Layer 10 there, and
 CharacteristicClasses C2. Layer 12 (plumbing in dimension `2n` and traces) needs CharacteristicClasses C2 and
 SmoothBundlesConnections for disc bundles, the GraphManifolds roadmap and FourManifolds 1.4 for the
@@ -660,7 +662,7 @@ parabolic, and `ρ(λ_i)`, which commutes with it, is `±` a parabolic or `±1`,
 the fibre-dimension formula, applied to each irreducible component through `χ₀` and the closure of
 its image in `𝔸^k`, gives `dim_{χ₀} X(π₁ M̄) ≤ k`, and §3.1 gives `≥ k`. Openness at `χ₀`
 follows from the classical-topology open mapping theorem for a quasi-finite dominant morphism to a
-smooth variety (Mumford, *Algebraic Geometry I: Complex Projective Varieties*).
+smooth variety.
 
 **Checks.**
 - *Figure-eight knot.* `X₀` is the curve `(1 − r) y + r² − r + 1 = 0` of Layer 7.2, of dimension
@@ -676,18 +678,18 @@ integral schemes of finite type over a field).
 Prove that `H¹(π₁ M̄; sl₂(ℂ)_{Ad ρ₀})` has dimension `k`, that the restriction map to
 `⊕_i H¹(P_i; sl₂(ℂ)_{Ad ρ₀})` is injective with image a half-dimensional (Lagrangian) subspace
 of the `2k`-dimensional target, and that the projection of that image to the meridian
-coordinates is an isomorphism (Weil's rigidity in the cusped form; Kapovich, *Hyperbolic
-Manifolds and Discrete Groups*; Porti, *Torsion de Reidemeister pour les variétés
-hyperboliques*, Mem. Amer. Math. Soc. 612 (1997); Hodgson–Kerckhoff, *Rigidity of
-hyperbolic cone-manifolds and hyperbolic Dehn surgery*, J. Differential Geom. 48 (1998), for the
-analytic proof). Route: the Zariski tangent space of `R(π₁ M̄)` at `ρ₀` is the space of cocycles
+coordinates is an isomorphism (Weil's rigidity in the cusped form; for one cusp, Porti,
+*Reidemeister torsion, hyperbolic three-manifolds, and character varieties*, arXiv:1511.00400,
+Theorem B.7 for `(k₁, k₂) = (2, 0)`, where `Sym² ≅ Ad`, and Proposition 4.20 (c)(i) for the
+peripheral curves). Route: the Zariski tangent space of `R(π₁ M̄)` at `ρ₀` is the space of cocycles
 `Z¹`; Poincaré–Lefschetz duality for `(M̄, ∂M̄)` with coefficients in the flat bundle
 `sl₂(ℂ)_{Ad ρ₀}`, nondegenerate by the Killing form, makes the image of
 `H¹(M̄) → H¹(∂M̄)` Lagrangian; the kernel vanishes because a cohomology class vanishing on the
 boundary is represented by a deformation with parabolic boundary holonomy, trivial by §1.5 at the
-infinitesimal level (Kapovich, via the harmonic-representative argument of
-Garland–Raghunathan). Deduce: `χ₀` is a smooth point of `X(π₁ M̄)` of dimension `k` (its
-Zariski tangent space has dimension at most `dim H¹ = k`, the local dimension given by §3.2), so
+infinitesimal level: by Raghunathan's spectral bound every closed `L²` form with values in the
+flat bundle is exact, so `H¹(M̄, ∂M̄) → H¹(M̄)` vanishes (Porti, Theorem B.1, Corollary B.4 and the
+proof of Theorem B.7, an argument that does not use the number of cusps). Deduce: `χ₀` is a
+smooth point of `X(π₁ M̄)` of dimension `k` (its Zariski tangent space has dimension at most `dim H¹ = k`, the local dimension given by §3.2), so
 it lies on exactly one irreducible component, `X₀`; and `(I_{μ_1}, …, I_{μ_k})`, or equivalently
 `u = (u_1, …, u_k)` near `u = 0` after a square root, gives local coordinates on a branched double
 cover (§4.1).
@@ -745,8 +747,7 @@ exists uniquely in `ℝ²` for `u_i ≠ 0` because `u_i` and `v_i` are `ℝ`-ind
 the end is the solid torus filling along `p_i μ_i + q_i λ_i` with a smooth hyperbolic metric in
 which the core is a closed geodesic, of complex length the unique `c_i` with
 `r_i u_i + s_i v_i = c_i` for `p_i s_i − q_i r_i = 1`, independent of `(r_i, s_i)` modulo `2πi`
-(Thurston, §§4.4 and 5.8; Benedetti–Petronio, *Lectures on Hyperbolic Geometry*;
-Purcell, *Hyperbolic Knot Theory*, Chapter 6). Prove that if all filled tori have integral
+(Thurston, §§4.4 and 5.8; Purcell, *Hyperbolic Knot Theory*, Chapter 6). Prove that if all filled tori have integral
 coprime coefficients and the others have `u_i = 0`, the completed manifold is complete of finite
 volume, its unfilled ends being cusps by §1.5, and it is homeomorphic to the Dehn filling
 `M̄(s_1, …)` of GeometricTopology 5.2.
@@ -899,12 +900,17 @@ stated theorem) and Layer 7.5 here.
 
 For a field `F` with a discrete valuation `v` (Mathlib `Valuation`, with valuation ring `𝒪_v`),
 build the tree `T_v`: vertices the homothety classes of `𝒪_v`-lattices in `F²`, edges the pairs of
-classes with representatives `L ⊃ L' ⊃ ϖ L` (Serre, *Trees*). Prove it is a tree
+classes with representatives `L ⊃ L' ⊃ ϖ L` (Serre, *Trees*, as recalled in Boyer–Zhang, §4,
+p. 759). Prove it is a tree
 (Tau Ceti `TauCeti.SerreGraph` with its tree predicate; FreeGroupsAndLimitGroups 4.6), that
-`SL(2, F)` acts on it without inversions, that the stabilizers of vertices are the conjugates of
-`SL(2, 𝒪_v)`, and the trace criterion: a finitely generated subgroup `G ≤ SL(2, F)` fixes a vertex
-exactly when `v(tr g) ≥ 0` for every `g ∈ G` (Culler–Shalen, Theorem 2.2.1; Serre). Prove that completion identifies `T_v` with ReductiveGroupsPartII
-RG2.2.4's building of `GL₂` over the completion modulo the central line.
+`SL(2, F)` acts on it without inversions, that the stabilizers of vertices are the
+`GL(2, F)`-conjugates of `SL(2, 𝒪_v)` (two `SL(2, F)`-conjugacy classes, one for each
+`SL(2, F)`-orbit of vertices), and the trace criterion: a finitely generated subgroup
+`G ≤ SL(2, F)` fixes a vertex exactly when `v(tr g) ≥ 0` for every `g ∈ G` (Culler–Shalen,
+Theorem 2.2.1). When the completion of `F` at `v` is a nonarchimedean local field, prove that
+completion identifies `T_v` with ReductiveGroupsPartII RG2.2.4's building of `GL₂` over the
+completion modulo the central line; the fields of §5.2, function fields over `ℂ`, have residue
+field `ℂ`, and their trees are the ones built here directly.
 
 **Checks.**
 - *A hyperbolic element.* `diag(ϖ, ϖ⁻¹)` has trace of valuation `−1` and acts by translation of
@@ -1131,7 +1137,7 @@ irreducibility (irreducible over `ℂ`). In particular for `k = 4`, `l = 2n`, `n
 For `J(k, 2n)` with hyperbolic complement and canonical component `X₀`, prove that the trace of the
 preferred longitude `I_λ` is nonconstant on `X₀` and that `h = (I_λ² − 4)/(I_μ² − 4)` is a regular
 function on a dense open subset of `X₀` not identically zero (§4.6; the preferred longitude in the
-Hoste–Shanahan presentation is Hoste–Shanahan's). For `J(4, 2n)` with `n ≠ 0, 1, 2`,
+Hoste–Shanahan presentation is Hoste–Shanahan's). For `J(4, 2n)` with `n ≠ 0, 2`,
 `X₀ = X(4, 2n)` by §7.4, so `I_λ` and `h` are nonconstant on the whole nonabelian character curve.
 
 **Checks.**
@@ -1210,7 +1216,8 @@ diffeomorphism `x ↦ A x`, `A ∈ GL₃(ℤ)`, namely for `A` its action on `H�
 incompressible) and aspherical with `π₁ = ℤ³`, so `Out(π₁) = GL₃(ℤ)`, realized by the linear maps.
 `Suggested.lean` states the closed orientable case of the isotopy theorem as
 `exists_diffeotopy_of_homotopic` and the `T³` theorem as `existsUnique_diffeotopic_torusLinear`,
-for `Torus3 = (ℝ/ℤ)³` with model `torus3Model` and `torusLinear A` the linear map `x ↦ A x`.
+for `Torus3 = (ℝ/ℤ)³` with model `torus3Model` and `torusLinear A` the linear map `x ↦ A x`,
+written with Tau Ceti's `Matrix.smulVecHom`.
 This is the input that the FourDimensionalTorusSurgery roadmap names for
 gluings of `D² × T²` by diffeomorphisms of `T³` that are not given in linear form.
 
@@ -1224,7 +1231,8 @@ gluings of `D² × T²` by diffeomorphisms of `T³` that are not given in linear
   `π₀ Diff⁺(T³) = SL₃(ℤ)` has index two.
 
 *Needs:* GeometricTopology 1.7.2, 8.1, 8.3, 11.2; the CerfTheory roadmap (Cerf's theorem); Tau Ceti
-`TauCeti.Diffeotopy`, `TauCeti.IsAspherical`; Mathlib `Matrix.GeneralLinearGroup`.
+`TauCeti.Diffeotopy`, `TauCeti.IsAspherical`, `Matrix.smulVecHom`; Mathlib
+`Matrix.GeneralLinearGroup`.
 
 ## Layer 9: cyclic surgery and the Gordon–Luecke theorem
 
@@ -1233,17 +1241,39 @@ gluings of `D² × T²` by diffeomorphisms of `T³` that are not given in linear
 Prove the **cyclic surgery theorem**: if `M̄` is a compact connected orientable irreducible
 `3`-manifold with torus boundary that is not Seifert fibred, and `π₁ M̄(α)` and `π₁ M̄(β)` are
 cyclic, then `Δ(α, β) ≤ 1` (Culler–Gordon–Luecke–Shalen, *Dehn surgery on knots*, the Cyclic Surgery
-Theorem). Route: when `M̄` contains
-no closed essential surface and `X(π₁ M̄)` has a norm curve, by §5.4 cyclic slopes that are not
+Theorem). Route: when `M̄` is atoroidal its interior is hyperbolic (the theorem below), so its
+canonical curve `X₀` is a norm curve (§5.4); by §5.4 cyclic slopes that are not
 boundary slopes have norm `s`, and the norm of a slope at distance `≥ 2` from another of norm `s`
 exceeds `s` unless both lie on one side of the unit polygon; the boundary-slope case is handled by
 the incompressible surfaces of §5.3 and their intersection with the filling solid tori; for
 `M̄` toroidal, the JSJ decomposition (Layer 8) reduces to the outermost piece, which is a cable space
-or a hyperbolic piece, and cyclic fillings of cable spaces are classified (CGLS, Chapter 2; its
-Theorem 2.0.1, that a torus boundary component compressing in two fillings at distance at least two
+or, by the theorem below, a hyperbolic piece, and cyclic fillings of cable spaces are classified
+(CGLS, Chapter 2; its Theorem 2.0.1, that a torus boundary component compressing in two fillings at distance at least two
 forces a cable space, is used in this form in Boyer–Zhang, §§7 and 9). State it for knot exteriors in `S³` in GeometricTopology
 5.4's form (`cyclic_surgery_theorem` in GeometricTopology's `Suggested.lean`): every cyclic filling of
 a knot exterior that is not Seifert fibred is along the meridian or an integral slope.
+
+**Hyperbolicity of atoroidal pieces.** Prove: if `M̄` is a compact connected orientable irreducible
+`3`-manifold whose boundary is a nonempty union of tori, atoroidal (every incompressible torus is
+parallel into `∂M̄`) and not Seifert fibred, then its interior carries a complete hyperbolic metric
+of finite volume (`TauCeti.IsFiniteVolumeHyperbolic`). This is Thurston's hyperbolization theorem
+for Haken manifolds in the case of torus boundary (Thurston, *Three dimensional manifolds, Kleinian
+groups and hyperbolic geometry*, Bull. Amer. Math. Soc. 6 (1982), Theorem 2.6, as restated in
+Boyer–Zhang, p. 740); this roadmap derives it from geometrization as GeometricTopology 8.6 states
+it. Route: `∂M̄` is incompressible, since a compressible boundary torus would make the irreducible
+`M̄` a solid torus, which is Seifert fibred; so the double `DM̄` of `M̄` along `∂M̄` is closed,
+orientable and irreducible. Cut along `∂M̄` it is two copies of `M̄`, both atoroidal, and no
+proper subfamily of the tori of `∂M̄` will do: the piece containing a dropped torus `T₀` would be
+atoroidal only if `T₀` cobounded a product region `T² × [0, 1]` with another torus of `∂M̄`, so
+that `M̄ ≅ T² × [0, 1]`, and Seifert fibred only with `T₀` vertical or horizontal in it (Hatcher,
+Proposition 1.12), and either way `M̄` would be Seifert fibred. So the tori of `∂M̄` form the JSJ
+family of `DM̄` (§§8.1–8.2). Geometrization (GeometricTopology 8.6, the statement
+`TauCeti.GeometrizationConjecture`) gives `DM̄` a geometric torus decomposition, whose pieces
+are Seifert fibred or atoroidal (GeometricTopology 7.3), so an inclusion-minimal subfamily of it
+is a JSJ family, carried onto `∂M̄` by an ambient isotopy (§8.1).
+The remaining tori in each copy of `M̄` are incompressible there, hence parallel into `∂M̄`, and
+cut off product collars `T² × [0, 1]`; the piece they leave is homeomorphic to the interior of
+`M̄`, is not Seifert fibred, and is therefore finite-volume hyperbolic.
 
 **Checks.**
 - *Seifert fibred exteriors are excluded.* The exterior of `T(2, 3)` has cyclic fillings along
@@ -1252,8 +1282,11 @@ a knot exterior that is not Seifert fibred is along the meridian or an integral 
 - *Distance one is attained.* Berge knots have lens space fillings along integral slopes, at
   distance `1` from the meridian.
 
-*Needs:* §§5.3–5.4; Layer 8 (JSJ); GeometricTopology 5.2, 5.4, 8.4 (Seifert fibred spaces, Moser's
-fillings of torus knots, GeometricTopology 8.4 and the GraphManifolds roadmap §3.3).
+*Needs:* §§5.3–5.4; Layer 8 (JSJ, §§8.1–8.2); GeometricTopology 5.2, 5.4, 7.3 (finite-volume
+hyperbolic manifolds are atoroidal), 8.4 (Seifert fibred spaces, Moser's
+fillings of torus knots, GeometricTopology 8.4 and the GraphManifolds roadmap §3.3) and 8.6
+(geometrization); Tau Ceti `TauCeti.GeometrizationConjecture`,
+`TauCeti.IsGeometricTorusDecomposition`, `TauCeti.IsFiniteVolumeHyperbolic`.
 
 ### 9.2 The Gordon–Luecke theorem
 
@@ -1295,17 +1328,17 @@ Tau Ceti's `TauCeti.LensSpace m q` (`q : Fin n → (ZMod m)ˣ`), the quotient of
 space `L(p, q)` is `TauCeti.LensSpace p ![1, q]`. Write `r_j` for the residue with
 `q_j r_j ≡ 1 (mod m)`; Milnor's `L_m(r₁, …, r_n)` is this space. Prove the **classification of lens
 spaces** (Reidemeister for `n = 2`, Franz and de Rham in general; Milnor, *Whitehead torsion*, Bull.
-Amer. Math. Soc. 72 (1966), §12, Classification Theorem 12.7; Chapman, *Topological invariance of
-Whitehead torsion*, Amer. J. Math. 96 (1974), for homeomorphisms):
+Amer. Math. Soc. 72 (1966), §12, Classification Theorem 12.7):
 
-`L(m; q₁, …, q_n)` and `L(m; q′₁, …, q′_n)` are homeomorphic exactly when there are a unit `a`
+`L(m; q₁, …, q_n)` and `L(m; q′₁, …, q′_n)` are diffeomorphic exactly when there are a unit `a`
 mod `m`, a permutation `σ` of `{1, …, n}` and signs `ε_j` with `q′_j ≡ ε_j a q_{σ(j)} (mod m)` for
-every `j`, and they are then diffeomorphic, indeed isometric for the round metrics.
-`Suggested.lean` states the smooth form as `nonempty_lensSpace_diffeomorph_iff` and the topological
-form as `nonempty_lensSpace_homeomorph_iff`. The smooth form uses only the combinatorial invariance
-of torsion; the topological form uses in addition Chapman's theorem, which this roadmap consumes as
-a published theorem (see *Scope and ownership*), except in dimension three, where GeometricTopology
-11.2 replaces it.
+every `j`, and they are then isometric for the round metrics. In dimension three (`n = 2`) the same
+condition characterizes homeomorphic lens spaces, since a homeomorphism between smooth
+`3`-manifolds is isotopic to a diffeomorphism (GeometricTopology 11.2). `Suggested.lean` states the
+smooth form as `nonempty_lensSpace_diffeomorph_iff` and the topological form in dimension three as
+`nonempty_lensSpace_homeomorph_iff`. The route uses only the combinatorial invariance of torsion;
+the classification up to homeomorphism in dimensions at least five rests on the topological
+invariance of Whitehead torsion and is outside this roadmap (*Scope and ownership*).
 
 The route.
 
@@ -1327,14 +1360,11 @@ The route.
    this is the Reidemeister–Franz torsion `∏_j (ζ^{r_j} − 1)`, for `n = 2` the inverse of
    `(ζ − 1)(ζ^r − 1)` in the normalization of the cellular cochains.
 4. *Invariance.* `Δ` is a combinatorial invariant (step 3), hence a diffeomorphism invariant through
-   smooth triangulations, and a homeomorphism invariant by Chapman's theorem (the Whitehead torsion
-   of a homeomorphism of compact polyhedra vanishes); in dimension three GeometricTopology 11.2's
-   comparison of homeomorphisms with PL homeomorphisms gives this without Chapman. A
-   homeomorphism may change the generator of `π₁`, which replaces `t` by `t^b`.
+   smooth triangulations. A diffeomorphism may change the generator of `π₁`, which replaces `t` by
+   `t^b`.
 5. *Franz independence.* The units `t^r − 1` of `N`, `1 ≤ r < m/2`, `(r, m) = 1`, satisfy no
    multiplicative relation, and `t^{−r} − 1 = −t^{−r}(t^r − 1)` (Milnor, Lemma 12.6, the Franz
-   Independence Lemma, citing Franz 1935 and de Rham; equivalently the multiplicative independence
-   of the cyclotomic units, Washington, *Introduction to Cyclotomic Fields*). So
+   Independence Lemma, citing Franz 1935 and de Rham). So
    `∏_j (t^{b r′_j} − 1) ~ ∏_j (t^{r_j} − 1)` forces the multisets `{±b r′_j}` and `{±r_j}` to agree,
    which is the condition above after inverting residues.
 
@@ -1352,12 +1382,12 @@ The route.
   unchanged on passing from the `r_j` to the `q_j`, replacing `k` by `k⁻¹`), and not homeomorphic,
   since `2 ≢ ±1` and `2⁻¹ = 4 ≢ ±1 (mod 7)`: torsion sees what homotopy does not.
 - *Dimension five.* `L(5; 1, 1, 1)` and `L(5; 1, 1, 2)` are homotopy equivalent, since every unit
-  mod `5` is a cube (`1, 3, 2, 4` are the cubes of `1, 2, 3, 4`), and not homeomorphic: the residues
+  mod `5` is a cube (`1, 3, 2, 4` are the cubes of `1, 2, 3, 4`), and not diffeomorphic: the residues
   of `a(1, 1, 1)` lie in a single class `{±a}`, while `{1, 1, 2}` meets two classes.
 - *`L(5, 1)` versus `L(5, 2)`.* `2 ≢ ±1` and `2⁻¹ = 3 ≢ ±1 mod 5`, so they are not homeomorphic;
   they are not homotopy equivalent either, `1 · 2 = 2` not being `±` a square mod `5`.
 - *Small orders.* For `m ∈ {1, 2, 3, 4, 6}` every unit is `±1`, so all lens spaces of a given
-  dimension and order are homeomorphic (Milnor, §12, the example after *Some diffeomorphisms*).
+  dimension and order are diffeomorphic (Milnor, §12, the example after *Some diffeomorphisms*).
 
 *Needs:* GeometricTopology 5.4.2 (the case `n = 2` of the cell structure), 11.2; MorseNovikov §4.1;
 Tau Ceti `TauCeti.LensSpace`, `TauCeti.LensSpace.mk`, `TauCeti.lensRotation`; Mathlib
@@ -1381,10 +1411,11 @@ the dual norm on `H²(M, ∂M; ℝ) ≅ H₁(M; ℝ)`, the dual of `H₂(M, ∂M
 integral points (Thurston, *A norm for the homology of 3-manifolds*, Theorem 2). By Poincaré–Lefschetz duality `x` is also a seminorm on
 `H¹(M; ℝ)`.
 
-Prove Thurston's fibred face theorem: the classes of `H¹(M; ℤ)` represented by fibrations of `M`
-over the circle are the integral points in the open cones over a union of top-dimensional open
-faces of the unit ball, the **fibred faces** (Thurston, *A norm for the homology of
-3-manifolds*, Theorem 5), through Tischler's
+Prove Thurston's fibred face theorem: if no fibration of `M` over the circle has fibre a sphere,
+disc, annulus or torus (the fibrations on whose classes `x` vanishes), the classes of `H¹(M; ℤ)`
+represented by fibrations of `M` over the circle are the integral points in the open cones over a
+union of top-dimensional open faces of the unit ball, the **fibred faces** (Thurston, *A norm for
+the homology of 3-manifolds*, Theorem 5), through Tischler's
 correspondence between fibrations and nonvanishing closed `1`-forms and the Euler class of the
 tangent plane field of a fibration (§11.2).
 
@@ -1393,6 +1424,13 @@ tangent plane field of a fibration (§11.2).
   `x = 2 g(K) − 1` for `g(K) ≥ 1`: for the trefoil `x = 1`, the unit ball `[−1, 1]`, and its two
   faces are fibred.
 - *Seminorm, not norm.* For `T² × [0, 1]` every class is represented by tori and annuli, `x = 0`.
+- *Torus fibres are excluded.* On `T³` every class is represented by tori, so `x = 0` and the unit
+  ball is all of `H¹(T³; ℝ)`, with no faces, while every nonzero class of `H¹(T³; ℤ)` is fibred,
+  by the tori of a linear map `T³ → S¹`: without the hypothesis the theorem would fail. On
+  `Σ_g × S¹`, `g ≥ 2`, the hypothesis holds although `x` is only a seminorm: `x` is `(2g − 2)|b|`,
+  `b` the value of the class on the circle factor `{pt} × S¹`, the unit ball is the slab
+  `|b| ≤ 1/(2g − 2)`, and the open cones over its two faces are the classes with `b ≠ 0`, exactly
+  the fibred ones.
 
 *Needs:* GeometricTopology 5.4.1 (integral surface minimum), 8.1; AlgebraicTopology 6.4
 (Poincaré–Lefschetz duality); Mathlib `Seminorm`, `Polyhedron`-style finite intersections of
@@ -1423,8 +1461,8 @@ Prove Thurston's inequality on irreducible manifolds as GeometricTopology 10.3 s
 (`thurston_euler_class_inequality_of_isSphereBoundsBall` there): on a closed orientable `3`-manifold
 `M` with `TauCeti.IsSphereBoundsBall M`, every Euler class `e` of a smooth taut codimension-one
 foliation satisfies `TauCeti.EulerClassBounded e`, that is `|⟨e, [S]⟩| ≤ −χ(S)` for every embedded
-closed oriented surface `S` with `χ(S) ≤ 0`; equivalently `e` lies in the unit ball of the dual
-Thurston norm (§11.1). Route: the Roussarie–Thurston general position of an incompressible surface
+closed connected oriented surface `S` with `χ(S) ≤ 0`; equivalently `e` lies in the unit ball of
+the dual Thurston norm (§11.1). Route: the Roussarie–Thurston general position of an incompressible surface
 with respect to a taut foliation (Roussarie; Thurston; Yazdi, §3.4), after which the tangencies of `S` with
 `F` are saddles, `|χ(S)|` of them counted with sign, and `⟨e, [S]⟩` is the signed count of
 tangencies (Yazdi, *On Thurston's Euler class one conjecture*, §3.3, after Thurston, pp. 115–118). Prove the equality case:
@@ -1467,9 +1505,7 @@ identify them by an orientation-preserving diffeomorphism of `Dⁿ × Dⁿ` exch
 fibre factors (for `n` even the exchange `(x, y) ↦ (y, x)`, possibly composed with reflections of
 both factors; for `n` odd the exchange composed with a reflection of one factor), chosen so that
 the zero sections `B_v` and `B_w` meet transversally in one point with local intersection sign
-`ε_e`; straighten corners (GeometricTopology 1.3). (Browder, *Surgery on Simply-Connected
-Manifolds*; Hirzebruch–Neumann–Koh, *Differentiable Manifolds and Quadratic Forms*;
-Gompf–Stipsicz, *4-Manifolds and Kirby Calculus*, for `n = 2`.) Prove:
+`ε_e`; straighten corners (GeometricTopology 1.3). Prove:
 
 1. `P(𝒫)` is a compact oriented `2n`-manifold with boundary, well defined up to
    orientation-preserving diffeomorphism by the isomorphism classes of the `E_v`, the graph and the
@@ -1496,7 +1532,7 @@ Gompf–Stipsicz, *4-Manifolds and Kirby Calculus*, for `n = 2`.) Prove:
    (AlgebraicTopology's Hurewicz and Whitehead theorems).
 
 - For `B_v = Sⁿ`, oriented rank-`n` bundles over `Sⁿ` are classified by their clutching class in
-  `π_{n−1}(SO(n))` (Steenrod, *The Topology of Fibre Bundles*), and the tangent disc bundle
+  `π_{n−1}(SO(n))`, and the tangent disc bundle
   `D(TSⁿ)` has Euler number `χ(Sⁿ) = 1 + (−1)ⁿ`.
 - **Instances.** The `E₈` plumbing `P⁴ᵏ` of eight disc bundles of `TS²ᵏ` along the `E₈` tree is
   the case `n = 2k`, `B_v = S²ᵏ`, `Γ = E₈`. With `TS²ᵏ` oriented to have Euler number `−2` and
@@ -1534,7 +1570,7 @@ For a plumbing graph `Γ` in the GraphManifolds roadmap's sense without arrows (
 `B_v = Σ_{g_v}` and `E_v` of Euler number `e_v`; in local coordinates `D_v × D²`, `D_w × D²` the
 identification is `(x, y) ↦ (y, x)` for `ε = +1` and `(x, y) ↦ (ȳ, x̄)` for `ε = −1` (Neumann, *A
 calculus for plumbing applied to the topology of complex surface singularities and degenerating
-complex curves*, Trans. Amer. Math. Soc. 268 (1981), §1, for plumbing graphs and their signs; Gompf–Stipsicz). By §12.1,
+complex curves*, Trans. Amer. Math. Soc. 268 (1981), §1, for plumbing graphs and their signs). By §12.1,
 `H₂(P(Γ); ℤ) = ℤ^V` and the intersection form is the intersection matrix `A_Γ` of the GraphManifolds
 roadmap §5.3 (`e_v` plus twice the signs of loops on the diagonal, the signed edge count off it).
 Prove what is special to dimension four: the oriented boundary of `P(Γ)` is the plumbed graph
@@ -1544,7 +1580,7 @@ manifold `M(Γ)` of the GraphManifolds roadmap §5.2. For a Tau Ceti plumbing gr
 
 - For a tree of spheres, `P(Γ)` is the `2`-handlebody of the framed link of unknots, one per vertex
   with framing `e_v`, two of them forming a Hopf link with linking sign `ε` exactly when the vertices
-  are adjacent (Gompf–Stipsicz), as a framed-link handlebody of FourManifolds §1.4.
+  are adjacent, as a framed-link handlebody of FourManifolds §1.4.
 - Neumann's moves R0–R8 on `Γ` (the GraphManifolds roadmap §5.6) are realized by
   blow-ups and blow-downs of `P(Γ)` and diffeomorphisms of the boundary; the blow-up move is Tau
   Ceti's `TauCeti.PlumbingGraph.blowUpVertex`, realized by `P(Γ') ≅ P(Γ) # (−ℂP²)`, where `−ℂP²`
@@ -1618,7 +1654,8 @@ surfaces and the Culler–Shalen seminorm (Layer 5); the A-polynomial
 (Layer 6); the character curves of two-bridge and double twist knots cut out by the Riley
 polynomial and the theorems of Macasieb, Petersen and van Luijk (Layer 7); the cyclic surgery and
 Gordon–Luecke theorems (Layer 9); the JSJ theorems, Waldhausen's isotopy theorem and `π₀ Diff(T³)` (Layer 8); the classification of lens spaces
-`L(m; q₁, …, q_n)` in every odd dimension, smooth and topological (Layer 10); the Thurston norm, fibred faces, Euler classes of plane fields and Thurston's inequality
+`L(m; q₁, …, q_n)` up to diffeomorphism in every odd dimension and up to homeomorphism in
+dimension three (Layer 10); the Thurston norm, fibred faces, Euler classes of plane fields and Thurston's inequality
 (Layer 11); plumbing of `n`-disc bundles over closed `n`-manifolds in every dimension `2n`, its
 homotopy type, intersection form and boundary, disc bundles over surfaces and four-dimensional
 plumbing along Neumann graphs, knot traces and Piccirillo's theorems (Layer 12).
@@ -1637,8 +1674,9 @@ generation by traces and characteristic coefficients for every `n` and over ever
 relations among them (SchurWeyl Layer 10); Horowitz's reduction of `SL₂` word traces
 to products of distinct generators (SurfaceGroupCharacterVarieties §0.5); lattice
 homology of plumbings (CombinatorialHeegaardFloer); the topological invariance of Whitehead torsion
-(Chapman, *Topological invariance of Whitehead torsion*, Amer. J. Math. 96 (1974)), which Layer 10's
-topological form consumes as a published theorem and which no roadmap yet owns.
+(Chapman, *Topological invariance of Whitehead torsion*, Amer. J. Math. 96 (1974)) and with it the
+classification of lens spaces up to homeomorphism in dimensions at least five, which belong with
+the high-dimensional topological manifolds below.
 
 **Downstream consumers.**
 
@@ -1687,11 +1725,15 @@ names the owner of the others.
 | Scope | constructive hyperbolization of closed Haken manifolds | not here |
 
 The items marked "not here" are developments of high-dimensional topological manifolds, of Heegaard
-Floer theory, of taut foliations and sutured manifold hierarchies and of hyperbolization; each is a roadmap of its own, and nothing in this roadmap rests on them: where a
-theorem here would use hyperbolization (the hyperbolicity of `J(k, l)`, Layer 7.3) it carries the
-hyperbolic structure as a hypothesis. The one published theorem of high-dimensional topology
-consumed here is Chapman's topological invariance of Whitehead torsion, for the topological form of
-Layer 10 in dimensions at least five; the smooth form does not use it.
+Floer theory, of taut foliations and sutured manifold hierarchies and of constructive
+hyperbolization; each is a roadmap of its own, and nothing in this roadmap rests on them.
+Hyperbolization, the passage from topological hypotheses to a hyperbolic structure, enters twice
+and never through Thurston's construction: Layer 9.1 derives the hyperbolicity of atoroidal pieces
+with torus boundary from geometrization as GeometricTopology 8.6 states it, and the theorems of
+Layer 7 that need the hyperbolicity of `J(k, l)` (Layer 7.3) carry it as a hypothesis. Chapman's
+topological invariance of Whitehead torsion, and the classification of lens spaces up to
+homeomorphism in dimensions at least five that rests on it, belong to the high-dimensional
+development; Layer 10 does not use it.
 
 ## Exact supplier contracts
 
@@ -1723,7 +1765,8 @@ Layer 10 in dimensions at least five; the smooth form does not use it.
 - Three-manifolds: `TauCeti.IsSeifertFibered`, `TauCeti.JSJTheorem`, `TauCeti.IsJSJDecomposition`,
   `TauCeti.IsTorusDecomposition`, `TauCeti.IsAtoroidal`, `TauCeti.IsPeripheralTorus`,
   `TauCeti.IsIncompressible`, `TauCeti.IsHakenSurfaceEmbedding`, `TauCeti.IsSphereBoundsBall`,
-  `TauCeti.IsAspherical`, `TauCeti.Diffeotopy`, `TauCeti.LensSpace` (the lens space
+  `TauCeti.IsAspherical`, `TauCeti.Diffeotopy`, `TauCeti.GeometrizationConjecture`,
+  `TauCeti.IsGeometricTorusDecomposition`, `TauCeti.LensSpace` (the lens space
   `L(m; q₁, …, q_n)` for `q : Fin n → (ZMod m)ˣ`, with its analytic manifold structure
   `TauCeti.LensSpace.instIsManifold`), `TauCeti.LensSpace.mk`, `TauCeti.lensRotation`.
 - `(G, X)`-structures: `TauCeti.smulGroupoid` (Thurston's pseudogroup of a group action),
@@ -1735,6 +1778,8 @@ Layer 10 in dimensions at least five; the smooth form does not use it.
 - Graphs and plumbing: `TauCeti.SerreGraph`, `TauCeti.PlumbingGraph`,
   `TauCeti.PlumbingGraph.intersectionForm`, `TauCeti.PlumbingGraph.blowUpVertex`,
   `TauCeti.e8Plumbing`.
+- Linear maps of tori: `Matrix.smulVecHom` (the map `x ↦ A x` of `(ℝ/ℤ)ⁿ` for an integral
+  matrix `A`, for `torusLinear` in Layer 8.3).
 - Algebraic groups: `TauCeti.ComoduleAlgebra` (through SurfaceGroupCharacterVarieties),
   `TauCeti.SpecialLinear.conjugationMap` (the isogeny `SL₂ → PGL₂` behind the `PSL₂` quotient of
   §2.3).
@@ -1748,11 +1793,12 @@ cellular complex of three-dimensional lens spaces and the statements of the cycl
 lens space theorems);
 6.1, 6.3 (concordance, mutation); 7.1–7.4 (hyperbolic structures, the quotient description of
 complete hyperbolic manifolds, Mostow and Mostow–Prasad rigidity,
-the thick–thin decomposition, cusp lattices and shapes, the statement of hyperbolic Dehn surgery,
-the Weeks manifold); 8.1–8.5.2 (Dehn's lemma, the loop theorem, prime decomposition, incompressible
+the thick–thin decomposition, cusp lattices and shapes, the atoroidality of finite-volume
+hyperbolic manifolds, the statement of hyperbolic Dehn surgery, the Weeks manifold); 8.1–8.5.2 (Dehn's lemma, the loop theorem, prime decomposition, incompressible
 surfaces and hierarchies, Waldhausen's theorem, Seifert fibred spaces, the statements of the JSJ
-theorems), 8.6 (Thurston's eight geometries, `TauCeti.HasGeometricStructure`, cited as an instance
-of Layer 1.1); 10.1–10.3 (foliations, tautness, the statement of Thurston's inequality); 11.2 (Moise's
+theorems), 8.6 (geometrization, `TauCeti.GeometrizationConjecture`, for the hyperbolicity of
+atoroidal pieces in Layer 9.1; Thurston's eight geometries, `TauCeti.HasGeometricStructure`, cited
+as an instance of Layer 1.1); 10.1–10.3 (foliations, tautness, the statement of Thurston's inequality); 11.2 (Moise's
 theorems and the comparison of homeomorphisms and diffeomorphisms).
 
 ### From TauCetiRoadmap.SurfaceGroupCharacterVarieties
@@ -1883,12 +1929,10 @@ of transversality and the Pontryagin–Thom construction, which are not consumed
 
 - M. Artin, *On Azumaya algebras and finite dimensional representations of rings*, J. Algebra 11
   (1969), 532–563.
-- R. Benedetti, C. Petronio, *Lectures on Hyperbolic Geometry*, Springer (1992).
 - M. Boileau, J. Porti, *Geometrization of 3-orbifolds of cyclic type*, Astérisque 272 (2001);
   arXiv:math/9805073.
 - S. Boyer, X. Zhang, *On Culler–Shalen seminorms and Dehn filling*, Ann. of Math. 148 (1998),
   737–801.
-- W. Browder, *Surgery on Simply-Connected Manifolds*, Ergebnisse der Mathematik 65, Springer (1972).
 - D. Calegari, *Real places and torus bundles*, Geom. Dedicata 118 (2006), 209–227.
 - R. D. Canary, D. B. A. Epstein, P. Green, *Notes on notes of Thurston*, in *Analytical and
   Geometric Aspects of Hyperbolic Space*, LMS Lecture Note Ser. 111 (1987).
@@ -1909,8 +1953,6 @@ of transversality and the Pontryagin–Thom construction, which are not consumed
 - S. Garoufalidis, D. Zagier, *Hyperbolic 3-manifolds, the Bloch group, and the work of Walter
   Neumann*, arXiv:2304.12545.
 - W. M. Goldman, *Geometric Structures on Manifolds*, Graduate Studies in Math. 227, AMS (2022).
-- R. E. Gompf, A. I. Stipsicz, *4-Manifolds and Kirby Calculus*, Graduate Studies in Math. 20, AMS
-  (1999).
 - C. McA. Gordon, *Combinatorial methods in Dehn surgery*, in *Lectures at Knots '96*, World
   Scientific (1997).
 - C. McA. Gordon, J. Luecke, *Knots are determined by their complements*, J. Amer. Math. Soc. 2
@@ -1918,31 +1960,25 @@ of transversality and the Pontryagin–Thom construction, which are not consumed
 - A. Hatcher, *Notes on Basic 3-Manifold Topology*, Chapter 1.
 - A. Hatcher, W. Thurston, *Incompressible surfaces in 2-bridge knot complements*, Invent. Math. 79
   (1985), 225–246.
-- F. Hirzebruch, W. D. Neumann, S. S. Koh, *Differentiable Manifolds and Quadratic Forms*, Lecture
-  Notes in Pure and Applied Math. 4, Marcel Dekker (1971).
 - C. D. Hodgson, *Degeneration and regeneration of geometric structures on three-manifolds*, PhD
   thesis, Princeton (1986).
-- C. D. Hodgson, S. P. Kerckhoff, *Rigidity of hyperbolic cone-manifolds and hyperbolic Dehn
-  surgery*, J. Differential Geom. 48 (1998), 1–59.
 - C. D. Hodgson, S. P. Kerckhoff, *Universal bounds for hyperbolic Dehn surgery*, Ann. of Math. 162
   (2005); arXiv:math/0204345.
 - C. Hodgson, H. Masai, *On the number of hyperbolic 3-manifolds of a given volume*,
   arXiv:1203.6551.
 - J. Hoste, P. D. Shanahan, *A formula for the A-polynomial of twist knots*, J. Knot Theory
   Ramifications 13 (2004), 193–209.
-- M. Kapovich, *Hyperbolic Manifolds and Discrete Groups*, Birkhäuser (2001).
 - F. Laudenbach, G. Meigniez, *Regularization of Γ₁-structures in dimension 3*, arXiv:0906.1748.
 - M. L. Macasieb, K. L. Petersen, R. M. van Luijk, *On character varieties of two-bridge knot
   groups*, Proc. London Math. Soc. (3) 103 (2011), 473–507; arXiv:0902.2195.
 - J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966), 358–426.
-- D. Mumford, *Algebraic Geometry I: Complex Projective Varieties*, Springer (1976).
 - W. D. Neumann, *A calculus for plumbing applied to the topology of complex surface singularities
   and degenerating complex curves*, Trans. Amer. Math. Soc. 268 (1981), 299–344.
 - W. D. Neumann, D. Zagier, *Volumes of hyperbolic three-manifolds*, Topology 24 (1985), 307–332.
 - L. Piccirillo, *Shake genus and slice genus*, Geom. Topol. 23 (2019), 2665–2684.
 - L. Piccirillo, *The Conway knot is not slice*, Ann. of Math. 191 (2020), 581–591.
-- J. Porti, *Torsion de Reidemeister pour les variétés hyperboliques*, Mem. Amer. Math. Soc. 128
-  (1997), no. 612.
+- J. Porti, *Reidemeister torsion, hyperbolic three-manifolds, and character varieties*,
+  arXiv:1511.00400.
 - C. Procesi, *The invariant theory of `n × n` matrices*, Adv. Math. 19 (1976), 306–381.
 - C. Procesi, *A formal inverse to the Cayley–Hamilton theorem*, J. Algebra 107 (1987), 63–74.
 - J. S. Purcell, *Hyperbolic Knot Theory*, Graduate Studies in Math. 209, AMS (2020).
@@ -1955,14 +1991,14 @@ of transversality and the Pontryagin–Thom construction, which are not consumed
 - J.-P. Serre, *Trees*, Springer (1980).
 - P. B. Shalen, *Representations of 3-manifold groups*, in *Handbook of Geometric Topology*,
   North-Holland (2002), 955–1044.
-- N. Steenrod, *The Topology of Fibre Bundles*, Princeton (1951).
 - R. Taylor, *Galois representations associated to Siegel modular forms of low weight*, Duke
   Math. J. 63 (1991), 281–332.
 - W. P. Thurston, *The Geometry and Topology of Three-Manifolds*, Princeton lecture notes (1979).
+- W. P. Thurston, *Three dimensional manifolds, Kleinian groups and hyperbolic geometry*, Bull.
+  Amer. Math. Soc. (N.S.) 6 (1982), 357–381.
 - W. P. Thurston, *Three-Dimensional Geometry and Topology*, Vol. 1, Princeton (1997).
 - W. P. Thurston, *A norm for the homology of 3-manifolds*, Mem. Amer. Math. Soc. 59 (1986), no. 339.
 - F. Waldhausen, *On irreducible 3-manifolds which are sufficiently large*, Ann. of Math. 87 (1968),
   56–88.
-- L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Springer (1997).
 - J. W. Wood, *Foliations on 3-manifolds*, Ann. of Math. 89 (1969), 336–358.
 - M. Yazdi, *On Thurston's Euler class one conjecture*, Acta Math. 225 (2020), 313–368.
