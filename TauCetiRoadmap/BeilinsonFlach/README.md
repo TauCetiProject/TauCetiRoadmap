@@ -98,7 +98,7 @@ v^[a]v^[b]=binomial(a+b,a)v^[a+b]. At a=b=1 the coefficient is 2;
 identifying symmetric tensors with the integral symmetric quotient by the
 identity on generators loses this normalization.
 
-*Needs:* Tau Ceti `TensorPower.symmetricTensors`; AbelianSchemesAndArithmeticModuliPartII §§P0.1, P0.3, P0.5–P0.6; Mathlib tensor powers, symmetric algebras and `DividedPowerAlgebra`; ModularCurves Layers 1 and 4 (Tate-module and Hodge-line realizations).
+*Needs:* Tau Ceti `TensorPower.symmetricTensors`; AbelianSchemesAndArithmeticModuliPartII §§P0.1, P0.3, P0.5–P0.6; Mathlib tensor powers, symmetric algebras and `DividedPowerAlgebra`; ModularCurves §7.1 (p-divisible group and Tate module) and ModularCurvesPartII §7.1 (Hodge line).
 
 *Sources:* KLZ17 §§2.2, 3.2 and 5.1 specifies the invariant-tensor adapter, distinguished from the existing quotient `SymmetricPower` in the supplier contract below.
 
@@ -221,9 +221,9 @@ factors of KLZ15 §3.5. Its interpolation in the critical range and its value at
 geometric specializations are different assertions. This analytic construction
 does not use the distinguished cohomology class as its definition.
 
-**Improved analytic input.** Construct the improved Rankin p-adic L-value `L_p^imp(f,g,1+j)` directly by replacing the nonpositive-weight p-depleted Eisenstein series in this pairing by its p-ordinary counterpart. Specify the q-expansion including its constant term, the weight slice on which the ordinary Eisenstein family exists, coefficient and period normalization, and its regular/meromorphic domain. Compute the depletion identity and its scalar under the ordinary eigenfunctional, identifying exactly which Euler factors it removes. Keep any remaining nonvanishing normalization factors explicit and normalize `L_p^imp` so that the regulator identity in §2.2 has the stated coefficient. The comparison with the usual value is then the geometric-specialization identity `L_p(f,g,1+j)=E(f,g,1+j)·L_p^imp(f,g,1+j)` on their common regular domain. This is a theorem obtained from the Eisenstein pairing, not a definition by a quotient at a zero of E, and it is not asserted as an analytic factorization over an unspecified full three-variable space. Prove the relevant slices and their specialization domains, in particular those needed at `j=k=k′`. Retain any genuine pole rather than assigning it a value.
+**Improved analytic input.** Construct the improved Rankin p-adic L-value `L_p^imp(f,g,1+j)` directly by replacing `F^[p]_(k−k′,k′−j+1,b)` by the p-stabilized series `F^(p)_(k−k′,k′−j+1,b)` of KLZ15 Definition 4.5.2. Its weight is `k−k′` and its `U_p` eigenvalue is `p^(k−j)`: it is p-ordinary exactly on the slice `j=k≤k′`, where its weight is nonpositive. Use this p-stabilized input for every geometric j; do not assert ordinarity away from that slice. Specify the q-expansion including its constant term, the weight slice on which an ordinary Eisenstein family exists, coefficient and period normalization, and its regular/meromorphic domain. Compute the depletion identity and its scalar under the ordinary eigenfunctional, identifying exactly which Euler factors it removes. By KLZ15 Lemma 6.5.8 the depletion scalar is `(1−β_fα_g/p^(1+j))(1−β_fβ_g/p^(1+j))`. The remaining two factors are `(1−p^j/(α_fα_g))(1−p^j/(α_fβ_g))`; prove their nonvanishing in the geometric range by the complex absolute-value bound `p^(j−(k+k′+2)/2)<1`. Keep any remaining nonvanishing normalization factors explicit and normalize `L_p^imp` so that the regulator identity in §2.2 has the stated coefficient. The comparison with the usual value is then the geometric-specialization identity `L_p(f,g,1+j)=E(f,g,1+j)·L_p^imp(f,g,1+j)` on their common regular domain. This is a theorem obtained from the Eisenstein pairing, not a definition by a quotient at a zero of E, and it is not asserted as an analytic factorization over an unspecified full three-variable space. Prove the relevant slices and their specialization domains, in particular those needed at `j=k=k′`. Retain any genuine pole rather than assigning it a value.
 
-The proof model for the ordinary-versus-depleted Eisenstein comparison is [LZ25](#lz25), §§3.1–3.3: Proposition 3.3, Definition 3.8, Lemma 3.12 and Proposition 3.13, with the local zeta-integral comparison of Appendix A. That paper proves the Asai analogue; the Rankin construction and exact factors are targets here. The analytic construction is independent of §2.2’s regulator evaluation.
+The Rankin p-stabilized regulator calculation is KLZ15 Corollary 6.5.7, and its depletion comparison is Lemma 6.5.8. A family proof model for the ordinary-versus-depleted Eisenstein comparison on the ordinary slice is [LZ25](#lz25), §§3.1–3.3: Proposition 3.3, Definition 3.8, Lemma 3.12 and Proposition 3.13, with the local zeta-integral comparison of Appendix A. That paper proves the Asai analogue; the Rankin construction and exact factors are targets here. The analytic construction is independent of §2.2’s regulator evaluation.
 
 *Needs:* §§0.1–0.3; ModularForms §§0.1, 8.0; AutomorphicFormsOnReductiveGroups §§7.2–7.3; Mathlib's Petersson pairing; AutomorphicLFunctionsAndLocalFactors §§AL.3.5–AL.3.6, AL.3.15; PadicFamilies §§0.5, 0.11–0.13, 0.17 (ordinary projectors and specialization); §1.1's Eisenstein series.
 The modular differential rationality and Rankin–Selberg analytic evaluation not
@@ -254,14 +254,14 @@ Here E(f), E*(f), E(f,g,s) and L_p use the normalization of KLZ17 Theorem 2.7.4.
 separate KLZ15 formula has its own Gauss-sum normalization, and is not identified
 with this display before that comparison.
 
-**Direct improved reciprocity.** Repeat the depletion and finite-polynomial regulator calculation using §2.1’s p-ordinary Eisenstein input, before introducing the potentially vanishing depletion scalar. Prove directly
+**Direct improved reciprocity.** Repeat the depletion and finite-polynomial regulator calculation using §2.1’s p-stabilized Eisenstein input (ordinary on `j=k`), as in KLZ15 Corollary 6.5.7, before introducing the potentially vanishing depletion scalar. Prove directly
 
 ```text
 ⟨log_BK(Eis^[f,g,j]_ét), η_f^α⊗ω_g⟩
  = (−1)^(k′−j+1) k′! binomial(k,j) · E(f) E*(f) · L_p^imp(f,g,1+j).
 ```
 
-Use the same geometric class, logarithm, pairing, periods and factorials as above. This is the primary stronger target, including the points with `E(f,g,1+j)=0` where the improved analytic input is regular; it is not deduced by specializing the divided formula or by a three-variable density argument. Establish the exact ordinary/depleted Eisenstein and projector comparisons so that removing the vanishing factor introduces no hidden scalar. Follow the Rankin version of [LZ25](#lz25)’s proof model, not an assertion that its Asai theorem already supplies this regulator identity.
+Use the same geometric class, logarithm, pairing, periods and factorials as above. This is the primary stronger target, including the points with `E(f,g,1+j)=0` where the improved analytic input is regular; it is not deduced by specializing the divided formula or by a three-variable density argument. Establish the exact ordinary/depleted Eisenstein and projector comparisons so that removing the vanishing factor introduces no hidden scalar. Use Corollary 6.5.7 for the direct regulator identity and Lemma 6.5.8 for depletion, and prove the normalization comparison with KLZ17 Theorem 2.7.4, including `E*(f)`, all Gauss sums and level factors. The Asai family construction of [LZ25](#lz25) is a comparison model, not a supplier for this Rankin regulator theorem.
 
 Combine this direct formula with §2.1’s independently proved depletion comparison to obtain the undivided identity
 
@@ -270,7 +270,7 @@ E(f,g,1+j) · ⟨log_BK(Eis^[f,g,j]_ét), η_f^α⊗ω_g⟩
  = (−1)^(k′−j+1) k′! binomial(k,j) · E(f) E*(f) · L_p(f,g,1+j).
 ```
 
-In the geometric range, prove that a zero of E can occur only at `j=k=k′`, with `β_fα_g=p^(k+1)` or `β_fβ_g=p^(k+1)`, using purity of the Hecke roots. The direct improved identity determines the regulator at such a point, whereas the undivided identity alone only gives a vanishing statement. If a relevant improved Eisenstein family has a pole, compute its contribution and establish the precise regularity domain before specialization; no value at a nonremovable pole is asserted. The stronger Rankin identity is a proof target beyond the explicit statements of KLZ; if its proof encounters a genuine obstruction, identify it for a human decision on revision rather than silently dropping the target.
+In the geometric range, prove that a zero of E can occur only at `j=k=k′`, with `β_fα_g=p^(k+1)` or `β_fβ_g=p^(k+1)`, using purity of the Hecke roots. The direct improved identity determines the regulator at such a point, whereas the undivided identity alone only gives a vanishing statement. At the fixed-level exceptional point, the series is `F^(p)_(0,1,b)=−(1−φ)log g_(0,b/N)` (KLZ15, after Theorem 4.5.7); prove its regularity using this formula. The pole of the different ordinary family in LZ25 Proposition 3.5 is not attributed to this fixed-level series. Corollary 6.5.7 already supplies the pre-depletion identity; the target here includes its exact normalization in the KLZ17 conventions.
 
 **Checks.** At k=k′=j=0 the combinatorial factor is −1. At k=2,k′=1,j=1
 it is −2. Swapping those signs cannot be absorbed into a redefinition of the
@@ -278,7 +278,7 @@ supplied Bloch–Kato logarithm or elliptic pairing. For the undivided extension
 
 *Needs:* §§0.3, 1.2, 2.1.
 
-*Sources:* KLZ15 §§6.3–6.5, especially Theorem 6.5.9;
+*Sources:* KLZ15 §§6.3–6.5, especially Corollary 6.5.7, Lemma 6.5.8 and Theorem 6.5.9;
 KLZ17 Theorem 3.3.4 and its reduction to KLZ15 Proposition 5.4.1.
 
 ## Layer 3: Iwasawa classes, moments and norm relations
@@ -292,7 +292,7 @@ unit and prove Kings' moment comparison with §1.1's Eisenstein symbols. Carry o
 KLZ17 §§4–5: apply the Clebsch–Gordan operation and diagonal Gysin map on Y(M,N),
 then the specified translation and projection maps defining Rankin–Iwasawa
 classes. Prove all three geometric norm relations before projecting to eigenforms,
-including the extra components of the level-change fibre products. At p=2 check the constructions and geometric norm identities of KLZ17 §§4–6, including the twist identity of Theorem 6.2.4, on the full dyadic torsor tower and prove their extensions wherever valid. Keep order-two actions and all integral factors; identify any step that actually requires odd p and its precise obstruction. A source restriction alone is not evidence of such an obstruction. This section owns that geometric check and proof; §3.2 owns passage to the ordinary cyclotomic class.
+including the extra components of the level-change fibre products. At p=2 check the constructions and geometric norm identities of KLZ17 §§4–6, including the twist identity of Theorem 6.2.4, on the full dyadic torsor tower and prove the displayed constructions and identities at p=2. Keep order-two actions and all integral factors. These dyadic statements are proof targets with the stated hypotheses, rather than citations of the source outside its prime range. This section owns that geometric check and proof; §3.2 owns passage to the ordinary cyclotomic class.
 
 *Needs:* §§0.1–0.2, 1.1–1.2; PadicFamilies §4.0.1; KatoEulerSystems Layer 0;
 PadicMeasuresIwasawaAlgebras §§0.1–0.3, 1.1–1.4 (measures and completed group algebras);
@@ -302,7 +302,7 @@ ModularCurvesPartII §§9.1, 9.9, 15.1–15.2 (level-change maps).
 
 ### 3.2 Beilinson–Flach classes and geometric moments
 
-At p=2 prove the passage from §3.1’s geometric classes and twist/norm identities to the ordinary cyclotomic inverse-limit class, following KLZ17 Theorem 6.3.4. Verify the full `ℤ₂ˣ` action, the actual initial tower stages, corestriction compatibility and moment formula, with no integral order-two projector or division by a nonunit inferred from notation. Check the displayed class and interpolation factors at p=2 rather than merely extending the source’s prime range. If an obstruction is found, state exactly which assertion fails and why; otherwise prove the dyadic statement on the stated lattice. The ordinary-family control and differential/regulator inputs are supplied separately by PadicFamilies §0.18 and its Layer 4 extensions.
+At p=2 prove the passage from §3.1’s geometric classes and twist/norm identities to the ordinary cyclotomic inverse-limit class, following KLZ17 Theorem 6.3.4. Verify the full `ℤ₂ˣ` action, the actual initial tower stages, corestriction compatibility and moment formula, with no integral order-two projector or division by a nonunit inferred from notation. Check the displayed class and interpolation factors at p=2 rather than merely extending the source’s prime range. Prove the dyadic statement on the stated lattice, with the stated hypotheses and full action. The ordinary-family control and differential/regulator inputs are supplied separately by PadicFamilies §0.18 and its Layer 4 extensions.
 
 Project to the ordinary Hida summands and construct, for m≥1 prime to p and
 c>1 prime to 6pmN_fN_g,

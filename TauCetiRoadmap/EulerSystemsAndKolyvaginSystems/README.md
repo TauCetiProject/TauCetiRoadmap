@@ -2872,7 +2872,7 @@ For `B=ℚ_p` acting by scalars on `V=ℚ_p², D=M₂(ℚ_p)`; reducing `D` to a
 
 Let `p > 2`, let `T` satisfy `Hyp(K, T)` with its element `τ`, fix a power `M` of `p`, and let `L/K` be Galois with `G_L` acting trivially on `W_M` and `W_M^*`. `(a)` For `κ ∈ H¹(K, W_M)` and `η ∈ H¹(K, W_M^*)` there is `γ ∈ G_L` with order`(κ(γτ), W_M/(τ − 1)W_M) ≥` order`((κ)_L, H¹(L, W_M))` and the same for `η`. `(b)` For an Euler system `c` with derivative classes `κ_{r,M} = κ_{K,r,M}` and a finite subset `C ⊆ H¹(K, W_M^*)` with `k = |C|`, there are primes `q₁`, …, `q_k` of `K` such that, with `r_i = q₁⋯q_i: q_i ∈ R_{K,M}`; `Fr_{q_i}` is in the class of `τ` in `Gal(K(W_M)/K)`; order`((κ_{r_{i−1},M})_{q_i}, H¹_f(K_{q_i}, W_M)) ≥` order`((κ_{r_{i−1},M})_Ω, H¹(Ω, W_M))`; and every `η ∈ C` vanishing at all `q_i` lies in `H¹(Ω/K, W_M^*)`. Under `Hyp(K, V)` alone the same holds with both orders lowered by `a + 1` for a constant `a` (Lemma V.3.1).
 
-**Hom-vanishing alternative for the lattice statements (a)–(b).** Prove the same simultaneous maximal-order selection under `Hyp(K,T)` for any prime, including `p=2`, when the residual representation is absolutely irreducible and `Hom_(𝔽_p[G_K])(T/𝔭T,T^*[𝔭])=0`, §1.12’s MR04 prime-field condition. This is an alternative to `p>2`, not an additional condition on the odd-prime source branch. At every finite coefficient level prove that the two restricted cocycle images have no common simple `𝔽_p[G_K]` composition factor: use residual irreducibility and Hom-vanishing, retaining restriction of scalars from the residue field. Their joint image surjects onto each image; Goursat's lemma would identify a common nonzero quotient if it were a proper subgroup of the product. Thus the joint image is the product. Choose the two projected evaluations with the required orders independently, including their affine shifts at τ, and lift the pair to `G_L`. This replaces the `2/p<1` count. For (b) apply this at each induction stage on the actual splitting fields before Chebotarev, retaining the same Ω-restriction errors. The weakened `Hyp(K,V)` statement does not acquire a dyadic extension merely from this residual-lattice argument.
+**Hom-vanishing alternative for the lattice statements (a)–(b).** Prove the same simultaneous maximal-order selection under `Hyp(K,T)` for any prime, including `p=2`, when `Hom_(𝔽_p[G_K])(T/𝔭T,T^*[𝔭])=0`, §1.12’s MR04 prime-field condition. This is an alternative to `p>2`, not an additional condition on the odd-prime source branch. At every finite coefficient level prove that the two restricted cocycle images have no common simple `𝔽_p[G_K]` composition factor: use residual irreducibility and Hom-vanishing, retaining restriction of scalars from the residue field. Their joint image surjects onto each image; Goursat's lemma would identify a common nonzero quotient if it were a proper subgroup of the product. Thus the joint image is the product. Choose the two projected evaluations with the required orders independently, including their affine shifts at τ, and lift the pair to `G_L`. This replaces the `2/p<1` count. For (b) apply this at each induction stage on the actual splitting fields before Chebotarev, retaining the same Ω-restriction errors. The weakened `Hyp(K,V)` statement does not acquire a dyadic extension merely from this residual-lattice argument.
 
 **Checks.** At `p=2` two complementary affine cosets of one index-two subgroup can cover the whole group when the residual constituents coincide; the unconditional fixed-τ statement is not extended. For rank-one `T` with `τ=1`, the two bad sets are proper subgroups and cannot cover the group, giving a further dyadic selection case without assuming Hom-vanishing. The Hom-vanishing proof must work with prime-field constituents; nonisomorphism only over a larger coefficient field is not substituted for it.
 
@@ -5741,7 +5741,7 @@ Retain the tower, prime-selection and Frobenius hypotheses of §8.17 (equivalent
 
 ### 8.41 Greenberg Kolyvagin bounds with the local H² correction
 
-In §8.40's setting, assume the Mazur–Rubin hypotheses (H.0)–(H.5) of §1.12 in the domain of MR04 §3.5, the chosen prime sets and cofinality conditions of §8.12, and KLZ17 Hypothesis 12.3.1:
+In §8.40's setting, assume the Mazur–Rubin hypotheses `(H.0)–(H.5)` of §1.12 in the domain of MR04 §3.5, the chosen prime sets and cofinality conditions of §8.12, and KLZ17 Hypothesis 12.3.1:
 
 ```text
 H⁰(ℚ_(p,∞),T⁻)=0.
@@ -5755,7 +5755,7 @@ ker(H¹(ℚ_p,𝐓⊗S_Q) → H¹(ℚ_p,𝐓⁻⊗Frac(S_Q)))
 
 for S_Q=Λ/Q normal, using the unramified/Bloch–Kato conditions away from p. Use the finite exceptional set of KLZ17 Definition 12.3.2, including the coefficient prime, the infinite Q-torsion of global H² and local H²(𝐓⁺). Prove Lemma 12.3.3's bounded cokernel at nonexceptional primes, uniformly in the prescribed O-rank, and its separate bound for `Q_n=(X^n+ϖ)`. Transport normalization and finite flat coefficient extension before treating arbitrary height-one primes. The Q_n argument controls the coefficient prime; it is not removed by working only after inverting p.
 
-For `κ∈KS‾(𝐓,Δ⁺_Λ,P)` with `κ₁≠0`, prove that H̃²(ℤ[1/S],𝐓;Δ⁺) is Λ-torsion and the exact corrected divisibility of KLZ17 Theorem 12.3.4:
+For `κ∈KS‾(𝐓,Δ⁺_Λ,P)` with `κ₁≠0`, prove that `H̃²(ℤ[1/S],𝐓;Δ⁺)` is Λ-torsion and the exact corrected divisibility of KLZ17 Theorem 12.3.4:
 
 ```text
 char_Λ ker(H̃²(ℤ[1/S],𝐓;Δ⁺) → H²(ℚ_p,𝐓⁺)) ∣ Ind(κ).
@@ -5772,7 +5772,7 @@ rank_Λ H̃¹(𝐓;Δ⁺) − rank_Λ H̃²(𝐓;Δ⁺)
 
 and Corollary 12.3.5: when `χ(T,Δ⁺)=1`, H̃¹ is torsion-free of rank one and the right side of the divisibility can be written char_Λ(H̃¹(𝐓;Δ⁺)/Λκ₁). Keep the no-local-zero hypothesis and nonzero bottom class throughout. Neither the existence of a rank-one module nor an abstract Euler system proves its distinguished bottom class is nonzero.
 
-**Checks.** For T⁺=T, the kernel and local H² term recover the existing canonical-condition comparison. For a rank-four representation with two negative complex-conjugation eigenvectors, `rank(T⁺)=3` gives χ=1 and `rank(T⁺)=2` gives χ=0. If the local image is `Λ/(X)`, its characteristic factor (X) cannot be silently dropped; if the image is `Λ/(ϖ,X)`, it is pseudo-null and contributes no height-one divisor.
+**Checks.** For `T⁺=T`, the kernel and local H² term recover the existing canonical-condition comparison. For a rank-four representation with two negative complex-conjugation eigenvectors, `rank(T⁺)=3` gives `χ=1` and `rank(T⁺)=2` gives χ=0. If the local image is `Λ/(X)`, its characteristic factor (X) cannot be silently dropped; if the image is `Λ/(ϖ,X)`, it is pseudo-null and contributes no height-one divisor.
 
 *Needs:* §8.40; §§8.18–8.19, 8.23, 8.30; §4.20(b)'s DVR Kolyvagin bound; SelmerIwasawaCohomology §§2.22a, 2.23a, 2A.8, 3.12 (simple local conditions, base change and Iwasawa duality); ArithmeticGaloisDuality §R02.4.4 (Euler characteristic); PadicMeasuresIwasawaAlgebras §4.6 (characteristic ideals). Source: [KLZ17](#klz17), §§12.3.1–12.3.5. BeilinsonFlach Layer 6 supplies the Rankin–Selberg instances and the arithmetic nonvanishing input; it is a consumer, not a prerequisite.
 
