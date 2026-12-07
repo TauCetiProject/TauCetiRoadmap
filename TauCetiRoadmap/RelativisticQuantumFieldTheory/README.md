@@ -107,7 +107,7 @@ Prove that an infinite-dimensional separable real Banach space admits no nonzero
 - In `ℝ³`, `|x|^(−2)` is locally integrable at `0` (`2<3`) and not integrable outside the unit ball (`∫_1^∞ r^(−2)r²dr=∞`); `|x|^(−4)` is integrable outside and not at `0`; in `ℝ¹` with `s=1` both integrals diverge logarithmically.
 - For `Z` a standard Gaussian and `ψ` smooth, `X(x)=Zψ(x)` is a smooth random field with covariance `ψ(x)ψ(y)`; it is a rank-one example and supplies no translation-invariant covariance.
 
-*Needs:* Mathlib separable Banach spaces and Riesz separation; StochasticCalculus S1.2 (Wiener laws); Mathlib improper power integrals for the radial criterion.
+*Needs:* Mathlib separable Banach spaces and Riesz separation; StochasticCalculus §1.2 (Wiener laws); Mathlib improper power integrals for the radial criterion.
 
 ### 0.6 Finite-dimensional Gaussian integration, formal series and the free kernel
 
