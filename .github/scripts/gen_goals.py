@@ -261,7 +261,9 @@ class Closure(gu.Goal):
         if self.aliases[u]:
             label += " [" + ", ".join(self.aliases[u]) + "]"
         desc = gu.description(label, self.title(u), ": " if kind == "layer" else " ")
-        return f"- [x] `{self.slug[u]}` — {desc} (archived: {u.roadmap.rel}; needs: none)"
+        _mark, kept = self.state.get(self.slug[u], (" ", []))
+        clauses = [f"archived: {u.roadmap.rel}", *kept, "needs: none"]
+        return f"- [x] `{self.slug[u]}` — {desc} ({'; '.join(clauses)})"
 
 
 def stated_graph(tree: GoalTree, exclude: list[tuple[Roadmap, str]] = ()) -> Closure:

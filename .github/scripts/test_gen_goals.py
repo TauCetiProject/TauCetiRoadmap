@@ -290,6 +290,17 @@ class GenGoalsTest(unittest.TestCase):
         items = self.items(self.generate(root, "Keep"))
         self.assertEqual((items["Alpha.1.1"]["mark"], items["Alpha.1.1"]["clauses"].get("partial")), ("x", "#17"))
 
+    def test_state_is_kept_through_archival(self) -> None:
+        # once Alpha is archived its item is done and keeps the clauses the file recorded for it
+        root = self.tree("archival", {"Alpha": "# Roadmap: alpha\n\n### 1.1 Target\n"},
+                         goals={"Keep": goal(("Alpha", None))})
+        text = self.generate(root, "Keep").replace("(needs: none)", "(note: checked proof; partial: #17; needs: none)")
+        (root / "goals" / "Keep-items.md").write_text(text, encoding="utf-8")
+        (root / "Completed").mkdir()
+        shutil.move(root / "TauCetiRoadmap" / "Alpha", root / "Completed" / "Alpha")
+        self.assertIn("- [x] `Alpha.1.1` — §1.1 Target (archived: Completed/Alpha; note: checked proof; "
+                      "partial: #17; needs: none)", self.generate(root, "Keep"))
+
     def test_command(self) -> None:
         root = self.tree("command", SUPPLIERS, goals={"Small": goal(("Alpha", ["1.2"]))})
         scripts = root / ".github" / "scripts"
