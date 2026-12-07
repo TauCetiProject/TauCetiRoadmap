@@ -2444,13 +2444,13 @@ values of §7.4 from Gross's rational model, which the forms of 6.1 are, for the
 `γ_h(ξ) = min{|c|_p : c ∈ ℂ_p, ι(ξ) ∈ c·ρ_ι(h)W_ι°}`, the gauge in the sense of convex geometry (the Minkowski
 functional) of the lattice `ρ_ι(h)W_ι°` at `ι(ξ)`. A form `φ` of level `K` has `γ_h(φ(h)) ≤ 1` at every `h ∈ G_f` if
 and only if `φ_ι ∈ S(K, W_ι°)`, the module of §7.4 for the lattice `W_ι°` (for one place,
-IntegralRepresentationsOfGeneralLinearGroups §7.1 (c) identifies the lattice `W_ℤ` with the Weyl lattice of the
+IntegralRepresentationsOfGeneralLinearGroups §2.1 (f) identifies the lattice `W_ℤ` with the Weyl lattice of the
 highest weight; for several places `W_ℤ` is the tensor product over `τ` of these lattices); for `g ∈ G_f^{(p)}` the
 Hecke operator of `KgK` preserves these forms.
 
 *Needs:* 1.4, 4.4, 6.1, 6.3, 6.6, 8.2; IntegralRepresentationsOfGeneralLinearGroups §§1.1, 1.2, 1.3 (a), (b) (the
 polynomial model over every ring, the basis of products of minors, Schur matrices with integer polynomial entries);
-IntegralRepresentationsOfGeneralLinearGroups §7.1 (c) (The polynomial model and the Weyl modules);
+IntegralRepresentationsOfGeneralLinearGroups §2.1 (f) (The contravariant form of the Weyl lattice and its Gram matrix);
 AutomorphicFormsOnReductiveGroups §7.4 (Algebraic modular forms with their actual coefficient action).
 
 ### 8.7 Test functions cuspidal at a split place and supercusp forms
@@ -2595,8 +2595,8 @@ globalization and actual discrete occurrences).
 - The weight representations in the model of products of minors, with the integral Gram matrix, irreducibility, Schur
   orthogonality and the highest coefficient: IntegralRepresentationsOfGeneralLinearGroups §§1.1–1.3, 2.1, 2.3 (c), 2.4
   (Conventions, 6.1, 6.2, 6.6); integral branching with multiplicity one: its §3.4 (6.5); Green's cuspidal functions,
-  labels and their idempotents: its §§4.4, 5.3 (Conventions, 7.2); the comparison of the minor-product model with the
-  Weyl lattices: its §7.1 (c) (8.6).
+  labels and their idempotents: its §§4.4, 5.3 (Conventions, 7.2); the identification of the lattice of the model with
+  the Weyl lattice: its §2.1 (f) (8.6).
 - Weil data of a CM field: WeilRepresentationsOnBanachSpacesOfData §3.1 (Conventions); splittings along isotropic
   frames: its §5.1 (3.5); the Hecke operators `T_{w,j}` at split places, their adjoints and joint eigenvectors: its §9.2
   (3.1, 6.3).
