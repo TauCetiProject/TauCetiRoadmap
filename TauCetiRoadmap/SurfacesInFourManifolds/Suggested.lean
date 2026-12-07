@@ -41,9 +41,11 @@ Headline results of the README not stated here, and the carrier each lacks at th
   Euler classes and the linking numbers of GeometricTopology 4.1;
 - parallel copies (§4.2): for a framed tube `F` the copy at `p` is `x ↦ F.tube (x, p)`, and
   copies at distinct points are disjoint by injectivity of the tube, but their uniqueness up to
-  isotopy goes through homotopy classes of framings, and the null-homologous union of `j`
-  oppositely oriented pairs needs a homological orientation of a disjoint union; neither has a
-  carrier;
+  isotopy goes through homotopy classes of framings, which have no carrier; the class of an
+  oppositely oriented pair vanishes by `TauCeti.HomologicalOrientation.mapFundamentalClass_neg`
+  and `TauCeti.HomologicalOrientation.mapFundamentalClass_eq_of_homotopic`, so it asks an
+  implementer for nothing and is not stated, and the pinned libraries have no construction of the
+  orientation of a disjoint union from those of its parts;
 - gluing and cutting of pairs (§§6.3–6.4), which need GeometricTopology 1.3's smooth structure on
   a manifold glued along boundary components;
 - every neat surface in `D⁴` as a capped link cobordism (§7.2), which needs the capping of §6.2,
