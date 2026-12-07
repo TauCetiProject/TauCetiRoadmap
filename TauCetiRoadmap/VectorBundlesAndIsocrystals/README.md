@@ -46,7 +46,7 @@ For the classical sympathetic-algebra category, take `E=ℚ_p`, choose C as the 
 
 This layer reuses the p-typical relative geometry of PadicHodgeTheory §7.5 and extends it to an arbitrary nonarchimedean local coefficient field `E` over a perfectoid `𝔽_q`-base. The fixed-field specialization is AdicSpaces §6. Its constructions precede the arbitrary-rank bundle functor. The analytic quotient and the partial homogeneous charts do not presuppose GAGA, geometric classification or Banach–Colmez properness.
 
-### Ramified coefficient rings and coefficient changes
+### 0.1 Ramified coefficient rings and coefficient changes
 
 For `E` of characteristic zero with residue field `𝔽_q`, uniformizer `π` and any `𝒪_E`-algebra `A`, construct `W_𝒪_E(A)` with underlying sequences and ghost polynomials `w_n(x) = Σ_{i=0}^n π^i x_i^(q^(n−i))`. Its ring operations are the universal integral polynomial operations, including when the ghost map is not injective. On perfect `𝔽_q`-algebras give the `π`-adically complete, separated, `π`-torsion-free strict lift with residue algebra `A`, Teichmüller expansion `Σ_{n≥0} π^n [a_n]`, Frobenius `φ([a]) = [a^q]`, `φ(π) = π` and Verschiebung. In equal characteristic use `A[[π]]`, with Frobenius on coefficients and `π` fixed. Construct the continuous `𝒪_E` action, comparison under change of uniformizer and under finite coefficient-field extensions; compare the perfect-residue fraction field with the completed maximal unramified field of ReductiveGroupsPartII §RG2.0.4. For `E = ℚ_p` consume Mathlib's Witt vectors and their Frobenius directly. (FF §1.2, especially Lemma 1.2.1, Definition 1.2.2 and Lemma 1.2.3, printed pp. 5–7; Teichmüller variants pp. 8–10; FS §II.1, pp. 47–49.)
 
@@ -60,7 +60,7 @@ Prove the universal strict-lift uniqueness, functoriality on coefficient algebra
 
 *Needs:* LocalFieldsRamification Layer 2; ReductiveGroupsPartII §RG2.0.4; Mathlib Witt vectors; AdicSpacesPartII §§R0.1 and R0.3 for coefficient completions.
 
-### Relative annuli and their section rings
+### 0.2 Relative annuli and their section rings
 
 For affinoid perfectoid `S = Spa(R,R⁺)` over `𝔽_q`, with topologically nilpotent unit `ϖ ∈ R`, construct the ramified Witt period annuli and their plus rings. On an expansion `x = Σ π^n[x_n]` use the Gauss norms `|x|_ρ = sup_n |π|^n |x_n|^ρ` and the maximum of the two endpoint norms on a compact interval `I ⊂ (0,∞)`. Complete the subring where these norms are finite, and take the integral closure of the image of the integral chart ring for the plus ring. Keep the valuation inequalities defining the radius at higher-rank points; these do not assign every point a real-valued radius. Prove `φ` carries radius `ρ` to `qρ` in this normalization, and give the reciprocal conversion to AdicSpaces §6's `κ`-windows. (FS §II.1, pp. 47–50; CS §3.3, Proposition 3.3.1 and Theorem 3.3.4, pp. 682–683; KL §§5.1–5.3 and §6.1.)
 
@@ -72,9 +72,9 @@ The relative annuli API consists of complete Hausdorff Huber pairs, the restrict
 - Restriction from `I` to `I` is the identity; restriction through two nested subintervals is their composite. Endpoints `0` and `∞` are not compact intervals inside `(0,∞)`.
 - Applying Frobenius to a Teichmüller element multiplies its radius exponent by `q`, while the norm of `π` remains fixed. This distinguishes coefficient Frobenius from a map raising `π` to `π^q`.
 
-*Needs:* PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; the preceding coefficient target; AdicSpacesPartIII §§R3.1–R3.5; AdicSpacesPartII §§R0.3–R0.5; PerfectoidSpaces Layers P1–P3; SchemeAndStackFoundations §§2.2 and 2.5.
+*Needs:* PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; §0.1 for the coefficient target; AdicSpacesPartIII §§R3.1–R3.5; AdicSpacesPartII §§R0.3–R0.5; PerfectoidSpaces Layers P1–P3; SchemeAndStackFoundations §§2.2 and 2.5.
 
-### Integral period domain
+### 0.3 Integral period domain
 
 Construct the integral relative domain `Y_[0,∞)(S)` and its analytic generic part by gluing the completed ramified Witt charts with their actual plus rings and valuation maps. Retain the crystalline end at `π = 0`; deleting it gives the generic annular domain. Define Frobenius and its pullback on finite locally free sheaves on both domains. Prove functoriality in perfectoid `S`, compatibility of integral and generic restriction, and the identifications of compact charts and their overlaps with the preceding annuli. The integral Frobenius-module and local-system comparisons are the targets in Layer 6, rather than part of the construction of this carrier. (SW §12.3, pp. 103–104, and §§22.3, 22.6, pp. 208–213; FS §II.1, pp. 47–50.)
 
@@ -86,9 +86,9 @@ The integral period domain API includes rational restriction, base change, the c
 - With `S` a geometric point and `E = ℚ_p`, the generic domain agrees with the imported `spaY` charts and valuations.
 - The zero finite locally free sheaf descends to zero, and the rank-one trivial sheaf with its identity descent maps descends to the structure sheaf, with ordinary rather than almost inverse maps.
 
-*Needs:* PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; the preceding annuli; AdicSpaces Layers 0–4; AdicSpacesPartIII §R3.5; PerfectoidSpaces P3; DiamondsAndVStacks D2–D3.
+*Needs:* PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; §0.2 for the annuli; AdicSpaces Layers 0–4; AdicSpacesPartIII §R3.5; PerfectoidSpaces P3; DiamondsAndVStacks D2–D3.
 
-### Relative period domain and analytic quotient
+### 0.4 Relative period domain and analytic quotient
 
 Glue the generic annuli to `Y_S` and construct `X_S = Y_S/φ^ℤ` as a locally valued ringed adic space, with invariant structure sheaf on inverse images of opens. The specified `φ` acts by valuation precomposition, with the radius normalization above. Prove the free properly discontinuous action, wandering-window presentations and quotient charts, functoriality for perfectoid base changes, independence of the pseudouniformizer, and the local comparison with the fixed-field quotient of AdicSpaces §6. The relative analytic quotient API includes the quotient map, its local isomorphisms, compatible structure sheaves and valuations, and the morphisms on annular presentations. (FS §II.1, pp. 47–50; CS Theorem 3.3.4, p. 683; KL §6.3.)
 
@@ -98,9 +98,9 @@ Glue the generic annuli to `Y_S` and construct `X_S = Y_S/φ^ℤ` as a locally v
 - On a wandering window the quotient map is an open immersion of locally valued ringed spaces; a homeomorphism without a sheaf comparison does not pass this check.
 - The empty base gives the empty domain and curve. On a disjoint union the construction restricts to each component, rather than identifying their constant sections.
 
-*Needs:* PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; the preceding period domains and annuli; AdicSpaces §6; DiamondsAndVStacks D3–D4 for effective quotient descent.
+*Needs:* PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; §§0.2–0.3 for the period domains and annuli; AdicSpaces §6; DiamondsAndVStacks D3–D4 for effective quotient descent.
 
-### Marked untilt Cartier divisors and Cartier descent
+### 0.5 Marked untilt Cartier divisors and Cartier descent
 
 For a marked untilt `S^♯` of `S` over `E`, construct the continuous ramified theta map on the appropriate completed Witt chart. Its primitive kernel is invertible and generated locally by a non-zero-divisor `ξ`; the quotient Huber pair has the untilt topology and the integral closure of the image as plus ring. Prove the closed Cartier criterion on every rational chart, including closedness of multiplication by `ξ`, and descend its Frobenius orbit to a closed Cartier divisor on `X_S`. In the fixed-field `ℚ_p` case consume FarguesFontaineDiamonds Layer F4's analytic Cartier and marked-untilt comparison, and PerfectoidSpaces P1's primitive-untilt dictionary. Reuse PadicHodgeTheory §7.5 for the p-typical relative construction; this target constructs the general-`E` and equal-characteristic extensions. (SW Propositions 5.3.8 and 11.3.1, and §§12.1–12.2; FS §II.1, pp. 50–56.)
 
@@ -113,9 +113,9 @@ Construct the v-descent, pullback and addition of ordinary closed relative Carti
 - Frobenius translates of a marked untilt give the same `Div¹` object; this comparison uses no Picard classification.
 - Multiplying two Cartier ideals retains multiplicity at coincident supports. An arbitrary torsion sheaf without a regular Cartier inclusion is not a divisor.
 
-*Needs:* PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; the preceding relative curve; PerfectoidSpaces §§P1.16–P1.22; FarguesFontaineDiamonds Layer F4; AdicSpacesPartII §R0.8; DiamondsAndVStacks D2–D4.
+*Needs:* PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; §0.4 for the relative curve; PerfectoidSpaces §§P1.16–P1.22; FarguesFontaineDiamonds Layer F4; AdicSpacesPartII §R0.8; DiamondsAndVStacks D2–D4.
 
-### Completed local period rings
+### 0.6 Completed local period rings
 
 For each marked untilt divisor complete the local chart ring along its regular ideal, retaining the quotient topology at every finite thickening. Define the completed local period ring and its localization by the Cartier parameter, prove independence of its local equation, and identify restrictions, finite thickenings and changes of coefficient field. For a geometric point `C` and a point `x` with untilt `C_x^♯`, prove that the completion is a complete discrete valuation ring with residue field `C_x^♯`; for `E = ℚ_p` identify it with `B_dR⁺(C_x^♯)`. In equal characteristic the construction is the intrinsic Cartier completion. In ramified mixed characteristic retain the specified embedding or factor of the coefficient tensor product. The filtration is by powers of the Cartier ideal, with associated graded its symmetric powers. (SW §12.2; CN arXiv §3.2.1, p. 14; PadicHodgeTheory §§0.2–0.3 for the p-typical comparison.)
 
@@ -127,9 +127,9 @@ The API includes completion maps, quotient identifications, filtered coefficient
 - Multiplying a parameter by a unit leaves the filtration unchanged and transports each finite thickening isomorphically.
 - The length of `B_dR⁺/t^m` is `m`, including zero for `m = 0`. The localized ring has `t` invertible and cannot be used as the integral DVR.
 
-*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; the preceding Cartier divisors; AdicSpacesPartII §R0.1a for completion; PadicPeriodRings §1.5; PadicHodgeTheory §§0.2–0.3.
+*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; §0.5 for the Cartier divisors; AdicSpacesPartII §R0.1a for completion; PadicPeriodRings §1.5; PadicHodgeTheory §§0.2–0.3.
 
-### Rank-one Frobenius twists
+### 0.7 Rank-one Frobenius twists
 
 For each integer `n`, descend the free rank-one module on `Y_S` with Frobenius `π^(−n)φ` to the analytic line `𝒪(n)` on `X_S`. Its sections are the functions satisfying `φ(f) = π^n f`. Prove naturality, `𝒪(0) = 𝒪`, the tensor isomorphisms `𝒪(n) ⊗ 𝒪(m) ≅ 𝒪(n+m)`, duality `𝒪(n)∨ ≅ 𝒪(−n)` and compatibility with annular restrictions and Frobenius descent. This is the rank-one twist infrastructure; the arbitrary-rank isocrystal functor and its tensor compatibility are Layer 2 targets. (FS §II.2 preamble, pp. 57–58; FF Proposition 8.2.6, p. 237.)
 
@@ -139,9 +139,9 @@ For each integer `n`, descend the free rank-one module on `Y_S` with Frobenius `
 - The zero twist descends to the structure sheaf, and `𝒪(1) ⊗ 𝒪(−1)` is the trivial line.
 - Pulling the line back along a map of bases preserves the same coefficient uniformizer and the twist integer.
 
-*Needs:* the relative quotient and annular descent; AdicSpacesPartIII §R3.5; the coefficient normalization above.
+*Needs:* §0.4 for the relative quotient and annular descent; AdicSpacesPartIII §R3.5; §0.1 for the coefficient normalization.
 
-### Homogeneous section ring and partial schematic charts
+### 0.8 Homogeneous section ring and partial schematic charts
 
 Use PrismaticCohomologyPartIII §7.0's homogeneous ring, Proj curve and chart maps in the supplied absolute specialization. Extend them to affinoid perfectoid `S/𝔽_q` and arbitrary E: `P_S = ⊕_{n≥0} H⁰(X_S,𝒪(n))`, with multiplication from the preceding tensor isomorphisms, and `X_S^alg = Proj P_S`. On a homogeneous section `f` of positive degree use degree-zero localization for its partial schematic chart and the comparison on its analytic nonvanishing locus. Prove compatibility on overlaps, with powers of `f`, rational restriction on the base and the twists. For these extensions, covering is the geometric chart-cover target in Layer 2 and the relative global-map target in Layer 3. (FS Proposition II.2.7 and its proof, pp. 66–67; KL §6.3 and §8.7.)
 
@@ -153,7 +153,7 @@ The homogeneous section ring API comprises its grading, unit and multiplication,
 - The charts from `f` and from a positive power `f^a` have the same nonvanishing locus and canonically identified degree-zero localizations.
 - A single partial chart is not an isomorphism from the entire analytic curve to an affine scheme. The empty nonvanishing locus contributes no point to a chart cover.
 
-*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; the preceding twists and annular cohomology; SchemeAndStackFoundations §0.3; AdicSpacesPartIII §§R3.1–R3.5.
+*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; §0.7 for the twists and §0.2 for annular cohomology; SchemeAndStackFoundations §0.3; AdicSpacesPartIII §§R3.1–R3.5.
 
 ### Examples
 
@@ -165,7 +165,7 @@ For `E = ℚ_p` and a geometric perfectoid field, all fixed-field annular and to
 
 ## Layer 1: Finite isocrystals and division algebras
 
-### Coefficient category and rational blocks
+### 1.1 Coefficient category and rational blocks
 
 #### Finite isocrystals over the completed maximal unramified coefficient field
 
@@ -190,7 +190,7 @@ Construct the zero object, direct sums and tensor products with their genuine se
 
 ([FF][FF], 8.2.3, Definition 8.2.5, printed p. 236.)
 
-*Needs:* LocalFieldsRamification / layer 2 unramified extensions and frobenius; ReductiveGroupsPartII §RG2.0.4 for the completion and extended arithmetic Frobenius; [Ramified coefficient rings](#ramified-coefficient-rings-and-coefficient-changes); `WittVector.FractionRing.frobenius`; `WittVector.Isocrystal`; `WittVector.IsocrystalHom`; `WittVector.IsocrystalEquiv`.
+*Needs:* LocalFieldsRamification / layer 2 unramified extensions and frobenius; ReductiveGroupsPartII §RG2.0.4 for the completion and extended arithmetic Frobenius; §0.1; `WittVector.FractionRing.frobenius`; `WittVector.Isocrystal`; `WittVector.IsocrystalHom`; `WittVector.IsocrystalEquiv`.
 
 #### Mixed-characteristic supplier comparison
 
@@ -207,7 +207,7 @@ Restriction and extension along `F≅L` give inverse exact E-linear tensor equiv
 
 ([FF][FF], §1.2.1, Lemma 1.2.3 and the following coefficient comparison, pp. 7–8; §8.2.3, Definition 8.2.5, pp. 236–237; [Ked][Ked], Definition 2.1.3, p. 451, Remark 2.1.11, p. 453, Definition 4.1.1 and Lemma 4.1.2, p. 487, Theorem 4.5.7 and Remark 4.5.8, pp. 498–499.)
 
-*Needs:* PadicDifferentialEquationsAndRigidCohomology §§RD.1.27 and RD.1.32 for mixed-characteristic standard modules and classification; CrystallineCohomology §CR.4.7 for the ordinary Witt comparison; [Ramified coefficient rings](#ramified-coefficient-rings-and-coefficient-changes); [Finite isocrystals over the completed maximal unramified coefficient field](#finite-isocrystals-over-the-completed-maximal-unramified-coefficient-field); ReductiveGroupsPartII §RG2.0.4 for `Ĕ` and arithmetic Frobenius.
+*Needs:* PadicDifferentialEquationsAndRigidCohomology §§RD.1.27 and RD.1.32 for mixed-characteristic standard modules and classification; CrystallineCohomology §CR.4.7 for the ordinary Witt comparison; §0.1; [Finite isocrystals over the completed maximal unramified coefficient field](#finite-isocrystals-over-the-completed-maximal-unramified-coefficient-field); ReductiveGroupsPartII §RG2.0.4 for `Ĕ` and arithmetic Frobenius.
 
 #### Rational standard Frobenius blocks
 
@@ -257,7 +257,7 @@ Finite isocrystals form a rigid exact E-linear tensor category. Tensor Frobenius
 
 *Needs:* [Finite isocrystals over the completed maximal unramified coefficient field](#finite-isocrystals-over-the-completed-maximal-unramified-coefficient-field); [Rational standard Frobenius blocks](#rational-standard-frobenius-blocks); [Dieudonné–Manin classification of finite isocrystals](#dieudonnémanin-classification-of-finite-isocrystals).
 
-### Endomorphisms and arithmetic invariants
+### 1.2 Endomorphisms and arithmetic invariants
 
 #### Division endomorphisms of a simple isocrystal
 
@@ -267,7 +267,7 @@ For coprime `(s,r)`, `End_Φ(D(s,r))` is a central division algebra over E of di
 
 ([FF][FF], Definition 8.2.7 and Proposition 8.2.8, pp. 237–238.)
 
-*Needs:* [Rational standard Frobenius blocks](#rational-standard-frobenius-blocks); [Dieudonné–Manin classification of finite isocrystals](#dieudonnémanin-classification-of-finite-isocrystals); LocalFieldsRamification / layer 2 unramified extensions and frobenius.
+*Needs:* §1.1 ([Rational standard Frobenius blocks](#rational-standard-frobenius-blocks), [Dieudonné–Manin classification of finite isocrystals](#dieudonnémanin-classification-of-finite-isocrystals)); LocalFieldsRamification / layer 2 unramified extensions and frobenius.
 
 #### Slope-labelled cyclic algebra
 
@@ -300,7 +300,7 @@ Under `TauCeti.brauerCohomologyEquiv_crossedProductClass` and the arithmetic loc
 
 *Needs:* `TauCeti.brauerCohomologyEquiv`; `TauCeti.brauerCohomologyEquiv_crossedProductClass`; `TauCeti.ClassFieldTheory.invMap`; [Slope-labelled cyclic algebra](#slope-labelled-cyclic-algebra); ClassFieldTheory / layer 5 local coefficients the brauer group the local invariant and duality; `TauCeti.BrauerGroup.baseChange_mk`; `TauCeti.BrauerGroup.mk_end`.
 
-### Coefficient extension and descent
+### 1.3 Coefficient extension and descent
 
 Finite separable coefficient extension needs both tensor–restriction adjunctions. The perfect trace pairing supplies the reverse adjunction without dividing by the extension degree; the same trace formalism will transfer classification maps on the finite coefficient cover.
 
@@ -316,7 +316,7 @@ For finite separable `E′/E` of residue degree f, ramification degree e and tot
 
 ([FF][FF], 8.2.3 after Proposition 8.2.8, p. 238; [SW][SW], Theorem 13.5.7, proof, printed p. 114 (PDF p. 124).)
 
-*Needs:* [Finite isocrystals over the completed maximal unramified coefficient field](#finite-isocrystals-over-the-completed-maximal-unramified-coefficient-field); [Dieudonné–Manin classification of finite isocrystals](#dieudonnémanin-classification-of-finite-isocrystals); LocalFieldsRamification / layer 2 unramified extensions and frobenius; SchemeAndStackFoundations §§1.1 and 1.24.
+*Needs:* §1.1 ([Finite isocrystals over the completed maximal unramified coefficient field](#finite-isocrystals-over-the-completed-maximal-unramified-coefficient-field), [Dieudonné–Manin classification of finite isocrystals](#dieudonnémanin-classification-of-finite-isocrystals)); LocalFieldsRamification / layer 2 unramified extensions and frobenius; SchemeAndStackFoundations §§1.1 and 1.24.
 
 #### Finite Galois descent of isocrystals
 
@@ -324,7 +324,7 @@ Let `L′/L` be finite Galois and let `σ′` be a coefficient automorphism exte
 
 ([FF][FF], 8.2.3, Definition 8.2.5, printed p. 236; [Ked][Ked], 4.5.7–4.5.8, pp. 498–499.)
 
-*Needs:* [Finite isocrystals over the completed maximal unramified coefficient field](#finite-isocrystals-over-the-completed-maximal-unramified-coefficient-field); SchemeAndStackFoundations §§1.1 and 1.24.
+*Needs:* §1.1 ([Finite isocrystals over the completed maximal unramified coefficient field](#finite-isocrystals-over-the-completed-maximal-unramified-coefficient-field)); SchemeAndStackFoundations §§1.1 and 1.24.
 
 ### Examples
 
@@ -336,7 +336,7 @@ The rank-one Witt object uses Mathlib's Frobenius convention. The block `D(2,2)`
 
 ## Layer 2: Analytic bundles and geometric slope theory
 
-### Bundles, annuli and derived cohomology
+### 2.1 Bundles, annuli and derived cohomology
 
 Use the supplied absolute annular and schematic comparisons. Extend the analytic equivalence by finite local trivializations and Frobenius descent before relative Proj; a global étale integral model is stronger than purity at every geometric point.
 
@@ -362,7 +362,7 @@ For `X_S` constructed in Layer 0, `Bun(X_S)` is the category of structure-sheaf 
 
 ([FS][FS], II.2 preamble and Proposition II.2.1, pp. 57–58.)
 
-*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Relative analytic quotient](#relative-period-domain-and-analytic-quotient); AdicSpacesPartIII §R3.5; AdicSpacesPartIII §§R3.1–R3.4; SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4; AlgebraicVectorBundles L0A–L0C and the supplied `FiniteLocallyFreeSheaf` interface; `AlgebraicGeometry.Scheme.Modules`; `SheafOfModules.LocalGeneratorsData.IsLocallyFreeData`; `SheafOfModules.LocalGeneratorsData.IsFiniteType`; `SheafOfModules.LocalGeneratorsData.isFinitePresentation`.
+*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; §0.4; AdicSpacesPartIII §R3.5; AdicSpacesPartIII §§R3.1–R3.4; SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4; AlgebraicVectorBundles L0A–L0C and the supplied `FiniteLocallyFreeSheaf` interface; `AlgebraicGeometry.Scheme.Modules`; `SheafOfModules.LocalGeneratorsData.IsLocallyFreeData`; `SheafOfModules.LocalGeneratorsData.IsFiniteType`; `SheafOfModules.LocalGeneratorsData.isFinitePresentation`.
 
 #### Annular Frobenius descent for bundles
 
@@ -370,7 +370,7 @@ For affinoid perfectoid S of characteristic p over `𝔽_q`, finite locally free
 
 ([FS][FS], II.2 preamble, p. 57; [CS][CS], 3.3.4, p. 683.)
 
-*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; PadicHodgeTheory §7.5 for the p-typical relative interfaces; [Finite locally free bundles on the curve](#finite-locally-free-bundles-on-the-curve); [Ramified coefficient rings](#ramified-coefficient-rings-and-coefficient-changes); [Relative annuli](#relative-annuli-and-their-section-rings); [Relative analytic quotient](#relative-period-domain-and-analytic-quotient); AdicSpacesPartIII §R3.5; AdicSpacesPartIII §§R3.1–R3.4; SchemeAndStackFoundations §§2.2 and 2.5; [Annular quasi-Stein cohomology](#relative-annuli-and-their-section-rings).
+*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; PadicHodgeTheory §7.5 for the p-typical relative interfaces; [Finite locally free bundles on the curve](#finite-locally-free-bundles-on-the-curve); §§0.1, 0.2 and 0.4; AdicSpacesPartIII §R3.5; AdicSpacesPartIII §§R3.1–R3.4; SchemeAndStackFoundations §§2.2 and 2.5; §0.2 for annular quasi-Stein cohomology.
 
 #### Relative tilted Robba ring from curve annuli
 
@@ -395,7 +395,7 @@ For `E=ℚ_p`, a positive exponent η in the Layer 0 norm corresponds to Part II
 
 ([CS][CS], Definition 3.2.10 and Theorems 3.2.13, 3.3.4, pp. 681–683.)
 
-*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; [Ramified coefficient rings](#ramified-coefficient-rings-and-coefficient-changes); [Relative annuli](#relative-annuli-and-their-section-rings); [Annular Frobenius descent for bundles](#annular-frobenius-descent-for-bundles).
+*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; §§0.1 and 0.2; [Annular Frobenius descent for bundles](#annular-frobenius-descent-for-bundles).
 
 #### Finite projective Frobenius modules and integral models
 
@@ -463,7 +463,7 @@ Identify degrees zero and one of the complex with the section module and every o
 
 ([FS][FS], II.2 preamble, p. 57.)
 
-*Needs:* PadicHodgeTheory §7.6 for p-typical derived Frobenius comparison; [Annular Frobenius descent for bundles](#annular-frobenius-descent-for-bundles); SchemeAndStackFoundations §§2.2 and 2.5; [Annular quasi-Stein cohomology](#relative-annuli-and-their-section-rings).
+*Needs:* PadicHodgeTheory §7.6 for p-typical derived Frobenius comparison; [Annular Frobenius descent for bundles](#annular-frobenius-descent-for-bundles); SchemeAndStackFoundations §§2.2 and 2.5; §0.2 for annular quasi-Stein cohomology.
 
 #### V-descent of bundles and their derived cohomology
 
@@ -497,9 +497,9 @@ For the general finite-isocrystal functor, S is over the fixed `k=𝔽̄_q` so t
 
 ([FS][FS], II.2 preamble, p. 58; [FF][FF], Proposition 8.2.6 and Remark 8.2.9, pp. 237–238.)
 
-*Needs:* [Finite isocrystals over the completed maximal unramified coefficient field](#finite-isocrystals-over-the-completed-maximal-unramified-coefficient-field); [Rational standard Frobenius blocks](#rational-standard-frobenius-blocks); [Tensor and dual calculus for isocrystals](#tensor-and-dual-calculus-for-isocrystals); [Coefficient extension and induction adjunction](#coefficient-extension-and-induction-adjunction); [Annular Frobenius descent for bundles](#annular-frobenius-descent-for-bundles); [V-descent of bundles and their derived cohomology](#v-descent-of-bundles-and-their-derived-cohomology); [Rank-one Frobenius twists](#rank-one-frobenius-twists).
+*Needs:* §1.1 ([Finite isocrystals over the completed maximal unramified coefficient field](#finite-isocrystals-over-the-completed-maximal-unramified-coefficient-field), [Rational standard Frobenius blocks](#rational-standard-frobenius-blocks), [Tensor and dual calculus for isocrystals](#tensor-and-dual-calculus-for-isocrystals)); §1.3 ([Coefficient extension and induction adjunction](#coefficient-extension-and-induction-adjunction)); [Annular Frobenius descent for bundles](#annular-frobenius-descent-for-bundles); [V-descent of bundles and their derived cohomology](#v-descent-of-bundles-and-their-derived-cohomology); §0.7.
 
-### Standard twist cohomology
+### 2.2 Standard twist cohomology
 
 This target uses the early Lubin–Tate and fundamental-sequence targets of Layer 5 together with Frobenius cohomology. Its early basic construction excludes the later divisor-to-Weil comparison, family HN splitting and general two-term representability.
 
@@ -515,9 +515,9 @@ For `λ<0`, `H⁰(X_S,O(λ))=0` and the v-sheaf `H¹(O(λ))` is locally spatial,
 
 ([FS][FS], Proposition II.2.5 and proof, pp. 62–64.)
 
-*Needs:* [The exact tensor isocrystal-to-bundle functor](#the-exact-tensor-isocrystal-to-bundle-functor); [Two-term Frobenius complex for curve cohomology](#two-term-frobenius-complex-for-curve-cohomology); [V-descent of bundles and their derived cohomology](#v-descent-of-bundles-and-their-derived-cohomology); [Lubin–Tate universal cover and sections of O(1)](#lubintate-universal-cover-and-sections-of-o1); [The fundamental untilt sequence and degree-one divisors](#the-fundamental-untilt-sequence-and-degree-one-divisors); [Coefficient extension and induction adjunction](#coefficient-extension-and-induction-adjunction).
+*Needs:* §2.1 ([The exact tensor isocrystal-to-bundle functor](#the-exact-tensor-isocrystal-to-bundle-functor), [Two-term Frobenius complex for curve cohomology](#two-term-frobenius-complex-for-curve-cohomology), [V-descent of bundles and their derived cohomology](#v-descent-of-bundles-and-their-derived-cohomology)); [Lubin–Tate universal cover and sections of O(1)](#lubintate-universal-cover-and-sections-of-o1); [The fundamental untilt sequence and degree-one divisors](#the-fundamental-untilt-sequence-and-degree-one-divisors); §1.3 ([Coefficient extension and induction adjunction](#coefficient-extension-and-induction-adjunction)).
 
-### The geometric curve and its local rings
+### 2.3 The geometric curve and its local rings
 
 At a geometric point, use Part III's absolute curve and bundle comparison in its supplied specialization. Extend them to the arbitrary E and geometric C of this roadmap: classical points are untilts, and degree-one Lubin–Tate sections produce the divisors giving homogeneous chart coverage. Use two distinct divisor points to cover the curve. This extension precedes general relative GAGA.
 
@@ -533,7 +533,7 @@ For complete algebraically closed perfectoid `C/𝔽_q` and a connected affinoid
 
 ([FS][FS], Proposition II.1.11, Corollary II.1.12 and Definition/Proposition II.1.22, pp. 53–57.)
 
-*Needs:* Layer 0 coefficient and annular constructions; AdicSpacesPartIII §§R3.1–R3.5; [Ramified coefficient rings](#ramified-coefficient-rings-and-coefficient-changes); [Relative annuli](#relative-annuli-and-their-section-rings); [Relative analytic quotient](#relative-period-domain-and-analytic-quotient); PerfectoidSpaces P1–P3; AdicSpacesPartIII §R3.5; AdicSpacesPartIII §§R3.1–R3.4.
+*Needs:* Layer 0 coefficient and annular constructions; AdicSpacesPartIII §§R3.1–R3.5; §§0.1, 0.2 and 0.4; PerfectoidSpaces P1–P3; AdicSpacesPartIII §R3.5; AdicSpacesPartIII §§R3.1–R3.4.
 
 #### Elementary algebraization at a geometric point
 
@@ -555,7 +555,7 @@ For complete algebraically closed perfectoid C, Layer 0 supplies `P_C=⊕_{n≥0
 
 ([FS][FS], Proof of Proposition II.2.9, p. 68; [FS][FS], Proposition II.2.7, pp. 66–67.)
 
-*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Classical points and annular Dedekind rings](#classical-points-and-annular-dedekind-rings); [Rank-one Frobenius twists](#rank-one-frobenius-twists); [Homogeneous section ring](#homogeneous-section-ring-and-partial-schematic-charts); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); [Lubin–Tate universal cover and sections of O(1)](#lubintate-universal-cover-and-sections-of-o1); AdicSpacesPartIII §R3.5; AdicSpacesPartIII §§R3.1–R3.4; SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
+*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Classical points and annular Dedekind rings](#classical-points-and-annular-dedekind-rings); §0.7; §0.8; §2.2; [Lubin–Tate universal cover and sections of O(1)](#lubintate-universal-cover-and-sections-of-o1); AdicSpacesPartIII §R3.5; AdicSpacesPartIII §§R3.1–R3.4; SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
 
 #### Regular noetherian geometric curve and PID complements
 
@@ -563,7 +563,7 @@ For complete algebraically closed perfectoid C, `X_C^alg=Proj(P_C)` is connected
 
 ([FS][FS], Proposition II.2.9 and proof, p. 68.)
 
-*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Elementary algebraization at a geometric point](#elementary-algebraization-at-a-geometric-point); [Classical points and annular Dedekind rings](#classical-points-and-annular-dedekind-rings); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
+*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Elementary algebraization at a geometric point](#elementary-algebraization-at-a-geometric-point); [Classical points and annular Dedekind rings](#classical-points-and-annular-dedekind-rings); §2.2; SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
 
 #### Untilts and completed local rings
 
@@ -571,7 +571,7 @@ At a classical point x of the geometric curve, identify the completed local ring
 
 ([CN (arXiv)][CN-arXiv], §3.2.1, p. 14.)
 
-*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Regular noetherian geometric curve and PID complements](#regular-noetherian-geometric-curve-and-pid-complements); [Completed local period rings](#completed-local-period-rings).
+*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Regular noetherian geometric curve and PID complements](#regular-noetherian-geometric-curve-and-pid-complements); §0.6.
 
 #### Picard group of the geometric curve
 
@@ -579,9 +579,9 @@ At complete algebraically closed C, the map `Z→Pic(X_C)`, `n↦[O(n)]`, is an 
 
 ([FS][FS], Proposition II.2.10 and proof, p. 68.)
 
-*Needs:* [Regular noetherian geometric curve and PID complements](#regular-noetherian-geometric-curve-and-pid-complements); [Elementary algebraization at a geometric point](#elementary-algebraization-at-a-geometric-point); [The exact tensor isocrystal-to-bundle functor](#the-exact-tensor-isocrystal-to-bundle-functor); `TauCeti.AlgebraicGeometry.InvertibleSheaf`; `TauCeti.AlgebraicGeometry.LineBundleClass`; `CommRing.Pic`.
+*Needs:* [Regular noetherian geometric curve and PID complements](#regular-noetherian-geometric-curve-and-pid-complements); [Elementary algebraization at a geometric point](#elementary-algebraization-at-a-geometric-point); §2.1 ([The exact tensor isocrystal-to-bundle functor](#the-exact-tensor-isocrystal-to-bundle-functor)); `TauCeti.AlgebraicGeometry.InvertibleSheaf`; `TauCeti.AlgebraicGeometry.LineBundleClass`; `CommRing.Pic`.
 
-### Degree, saturation and Harder–Narasimhan theory
+### 2.4 Degree, saturation and Harder–Narasimhan theory
 
 Degree bounds for subbundles of each rank and the saturation axioms establish HN existence before classification. Construct meromorphic trivializations with bounded finite divisor poles, and derive the degree upper bounds by exterior powers; this argument must not assume general relative positive generation. Filtration pieces are saturated, slopes decrease strictly, and rank lengths determine the concave polygon.
 
@@ -607,7 +607,7 @@ For `V∈Bun(X_C)`, `rank(V)` is its finite locally constant rank, constant on c
 
 ([FS][FS], After Proposition II.2.10, pp. 68–69; [FF][FF], 5.5.1, pp. 162–163 (rank/degree axioms p. 162; Definition 5.5.1 p. 163).)
 
-*Needs:* [Finite locally free bundles on the curve](#finite-locally-free-bundles-on-the-curve); [Picard group of the geometric curve](#picard-group-of-the-geometric-curve); [Tensor and dual calculus for isocrystals](#tensor-and-dual-calculus-for-isocrystals); [The exact tensor isocrystal-to-bundle functor](#the-exact-tensor-isocrystal-to-bundle-functor); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
+*Needs:* §2.1 ([Finite locally free bundles on the curve](#finite-locally-free-bundles-on-the-curve), [The exact tensor isocrystal-to-bundle functor](#the-exact-tensor-isocrystal-to-bundle-functor)); §2.3 ([Picard group of the geometric curve](#picard-group-of-the-geometric-curve)); §1.1 ([Tensor and dual calculus for isocrystals](#tensor-and-dual-calculus-for-isocrystals)); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
 
 #### Saturation and torsion degree on the geometric curve
 
@@ -631,7 +631,7 @@ For a coherent subsheaf F of a geometric bundle V, its saturation `F^sat` is the
 
 ([FF][FF], 5.5.2.1, printed p. 164; generic-isomorphism axioms in 5.5.1, p. 162.)
 
-*Needs:* [Regular noetherian geometric curve and PID complements](#regular-noetherian-geometric-curve-and-pid-complements); [Untilts and completed local rings](#untilts-and-completed-local-rings); [Rank, determinant degree and rational slope](#rank-determinant-degree-and-rational-slope); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
+*Needs:* §2.3 ([Regular noetherian geometric curve and PID complements](#regular-noetherian-geometric-curve-and-pid-complements), [Untilts and completed local rings](#untilts-and-completed-local-rings)); [Rank, determinant degree and rational slope](#rank-determinant-degree-and-rational-slope); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
 
 #### Stable and semistable geometric bundles
 
@@ -678,7 +678,7 @@ Every bundle V on `X_C` has a unique finite exhaustive filtration by saturated s
 
 ([FS][FS], Proposition II.2.12, p. 69; [FF][FF], 5.5.1–5.5.4, pp. 162–164.)
 
-*Needs:* [Stable and semistable geometric bundles](#stable-and-semistable-geometric-bundles); [Saturation and torsion degree on the geometric curve](#saturation-and-torsion-degree-on-the-geometric-curve); [Rank, determinant degree and rational slope](#rank-determinant-degree-and-rational-slope); [Regular noetherian geometric curve and PID complements](#regular-noetherian-geometric-curve-and-pid-complements); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles).
+*Needs:* [Stable and semistable geometric bundles](#stable-and-semistable-geometric-bundles); [Saturation and torsion degree on the geometric curve](#saturation-and-torsion-degree-on-the-geometric-curve); [Rank, determinant degree and rational slope](#rank-determinant-degree-and-rational-slope); §2.3 ([Regular noetherian geometric curve and PID complements](#regular-noetherian-geometric-curve-and-pid-complements)); §2.2.
 
 #### Rank-normalized Harder–Narasimhan polygon
 
@@ -715,7 +715,7 @@ The zero bundle has the empty filtration and polygon endpoint `(0,0)`. The bundl
 
 ## Layer 3: Positive generation and algebraization
 
-### Positive twists and the global schematic comparison
+### 3.1 Positive twists and the global schematic comparison
 
 Use Part III's absolute Proj and GAGA maps. For their relative and general-coefficient extensions, the generation proof separates the two half-annuli and uses the corrected contraction bounds of KL §§6.2.2–6.2.4. A general-E proof transports these bounds through the normalized `π/q` coefficient comparison. Construct invertible large-degree shifts first, then recover the degree-one line from consecutive powers. These inputs extend the global map and bundle GAGA equivalence.
 
@@ -725,7 +725,7 @@ For affinoid perfectoid `S/𝔽_q` and `V∈Bun(X_S)`, there is `n_0` such that 
 
 ([FS][FS], Theorem II.2.6 and proof, pp. 64–66; [KL][KL], Propositions 6.2.2–6.2.4 and Remark 6.2.5, pp. 136–137.)
 
-*Needs:* [Exact tensor equivalence of Robba modules and curve bundles](#exact-tensor-equivalence-of-robba-modules-and-curve-bundles); [Two-term Frobenius complex for curve cohomology](#two-term-frobenius-complex-for-curve-cohomology); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); [Rank-one Frobenius twists](#rank-one-frobenius-twists); [Homogeneous section ring](#homogeneous-section-ring-and-partial-schematic-charts); AdicSpacesPartIII §R3.5; AdicSpacesPartIII §§R3.1–R3.4.
+*Needs:* [Exact tensor equivalence of Robba modules and curve bundles](#exact-tensor-equivalence-of-robba-modules-and-curve-bundles); [Two-term Frobenius complex for curve cohomology](#two-term-frobenius-complex-for-curve-cohomology); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); [Rank-one Frobenius twists](#07-rank-one-frobenius-twists); [Homogeneous section ring](#08-homogeneous-section-ring-and-partial-schematic-charts); AdicSpacesPartIII §R3.5; AdicSpacesPartIII §§R3.1–R3.4.
 
 #### Global Proj map and compatible schematic twists
 
@@ -749,7 +749,7 @@ For affinoid perfectoid S, set `X_S^alg=Proj(P_S)` using the Layer 0 graded ring
 
 ([FS][FS], Proposition II.2.7, pp. 66–67.)
 
-*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Global generation and vanishing after positive twists](#global-generation-and-vanishing-after-positive-twists); [Rank-one Frobenius twists](#rank-one-frobenius-twists); [Homogeneous section ring](#homogeneous-section-ring-and-partial-schematic-charts); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4; [Finite locally free bundles on the curve](#finite-locally-free-bundles-on-the-curve).
+*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Global generation and vanishing after positive twists](#global-generation-and-vanishing-after-positive-twists); [Rank-one Frobenius twists](#07-rank-one-frobenius-twists); [Homogeneous section ring](#08-homogeneous-section-ring-and-partial-schematic-charts); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4; [Finite locally free bundles on the curve](#finite-locally-free-bundles-on-the-curve).
 
 #### GAGA for the relative schematic curve
 
@@ -759,15 +759,9 @@ Consume PrismaticCohomologyPartIII §7.0's `FilteredBundle.analyticEquivalence` 
 
 *Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Global generation and vanishing after positive twists](#global-generation-and-vanishing-after-positive-twists); [Global Proj map and compatible schematic twists](#global-proj-map-and-compatible-schematic-twists); [Finite locally free bundles on the curve](#finite-locally-free-bundles-on-the-curve); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4; SchemeAndStackFoundations §§2.2 and 2.5.
 
-#### Independence of the ample line bundle
+*Needs:* §§0.7, 0.8, 2.1 and 2.2; PrismaticCohomologyPartIII §7.0; AdicSpacesPartIII §§R3.1–R3.5; SchemeAndStackFoundations §§0.3–0.4, 2.2, 2.5, 2.18 and 3.3–3.4.
 
-Two line bundles satisfying the axiomatic generation/vanishing hypotheses on the same X yield canonically isomorphic Proj schemes, with the same locally ringed map from X and the same finite locally free equivalence. The identification is functorial and obeys the cocycle law for three choices. No arbitrary choice of line bundle without these hypotheses is included.
-
-([FS][FS], Remark II.2.8, p. 67; [KL][KL], 8.8.8–8.8.9, p. 182.)
-
-*Needs:* [GAGA for the relative schematic curve](#gaga-for-the-relative-schematic-curve); [Global Proj map and compatible schematic twists](#global-proj-map-and-compatible-schematic-twists); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4; [Affine nonvanishing loci of ample line sections](#affine-nonvanishing-loci-of-ample-line-sections).
-
-### Robba topology, coherent modules and group actions
+### 3.2 Robba topology, coherent modules and group actions
 
 #### Prüfer charts and coherent Frobenius correspondence
 
@@ -782,7 +776,7 @@ For an absolute analytic characteristic-p field F in the KL setting and every no
 
 ([KL][KL], Definition 6.3.5, Lemma 6.3.6 and Theorem 6.3.14, pp. 138–142 (Theorem 6.3.14 printed p. 142).)
 
-*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Relative tilted Robba ring from curve annuli](#relative-tilted-robba-ring-from-curve-annuli); [Finite projective Frobenius modules and integral models](#finite-projective-frobenius-modules-and-integral-models); [GAGA for the relative schematic curve](#gaga-for-the-relative-schematic-curve); [Ramified coefficient rings](#ramified-coefficient-rings-and-coefficient-changes); [Relative annuli](#relative-annuli-and-their-section-rings); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
+*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Relative tilted Robba ring from curve annuli](#relative-tilted-robba-ring-from-curve-annuli); [Finite projective Frobenius modules and integral models](#finite-projective-frobenius-modules-and-integral-models); [GAGA for the relative schematic curve](#gaga-for-the-relative-schematic-curve); [Ramified coefficient rings](#01-ramified-coefficient-rings-and-coefficient-changes); [Relative annuli](#02-relative-annuli-and-their-section-rings); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
 
 #### Norm topology on twisted Frobenius invariants
 
@@ -834,7 +828,9 @@ Construct the trivial action, and the action from a finite discrete group when e
 
 *Needs:* [Norm topology on twisted Frobenius invariants](#norm-topology-on-twisted-frobenius-invariants); [Finite projective Frobenius modules and integral models](#finite-projective-frobenius-modules-and-integral-models); [Relative tilted Robba ring from curve annuli](#relative-tilted-robba-ring-from-curve-annuli); [Global generation and vanishing after positive twists](#global-generation-and-vanishing-after-positive-twists).
 
-### Tensor ampleness and its criteria
+*Needs:* §§0.1, 0.2, 2.1 and 3.1; PrismaticCohomologyPartIII §7.0; SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
+
+### 3.3 Tensor ampleness and its criteria
 
 Tensor global ampleness tests every finite-type quasi-coherent sheaf. Rational-local ampleness is local on the perfectoid base. The cohomological criterion must produce a power independent of the integer test twist before applying the power criterion; thresholds for an arbitrary test sheaf can still depend on that sheaf.
 
@@ -909,6 +905,16 @@ If L is a globally ample line bundle on `X_S^alg` and `s∈Γ(L)`, the open nonv
 
 *Needs:* [Tensor global ampleness and rational-local ampleness](#tensor-global-ampleness-and-rational-local-ampleness); [Cohomological criterion for tensor global ampleness](#cohomological-criterion-for-tensor-global-ampleness); [Two affine charts and cohomological dimension one](#two-affine-charts-and-cohomological-dimension-one); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
 
+#### Independence of the ample line bundle
+
+Two line bundles satisfying the axiomatic generation/vanishing hypotheses on the same X yield canonically isomorphic Proj schemes, with the same locally ringed map from X and the same finite locally free equivalence. The identification is functorial and obeys the cocycle law for three choices. No arbitrary choice of line bundle without these hypotheses is included.
+
+([FS][FS], Remark II.2.8, p. 67; [KL][KL], 8.8.8–8.8.9, p. 182.)
+
+*Needs:* [GAGA for the relative schematic curve](#gaga-for-the-relative-schematic-curve); [Global Proj map and compatible schematic twists](#global-proj-map-and-compatible-schematic-twists); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4; [Affine nonvanishing loci of ample line sections](#affine-nonvanishing-loci-of-ample-line-sections).
+
+*Needs:* §§2.1, 2.2 and 3.1; Layer 0; SchemeAndStackFoundations §§0.3–0.4, 2.2, 2.5, 2.18 and 3.3–3.4.
+
 ### Examples
 
 Twisting by `𝒪(1)` changes Frobenius invariants to eigenvalue `π`; reversing that sign fails the rank-one check. The tensor product of `𝒪(1)` with `𝒪(−1)` is trivial, so positivity of each factor is essential in positive-tensor assertions. Large positive twists give global generation over an affinoid base, with the bound depending on the bundle and that base.
@@ -919,7 +925,7 @@ Twisting by `𝒪(1)` changes Frobenius invariants to eigenvalue `π`; reversing
 
 ## Layer 4: Geometric classification and its consequences
 
-### Stable blocks, fixed-slope categories and base change
+### 4.1 Stable blocks, fixed-slope categories and base change
 
 #### Stability of rational standard bundles
 
@@ -945,7 +951,9 @@ For an extension of complete algebraically closed perfectoid fields `C⊂C′`, 
 
 *Needs:* [Harder–Narasimhan filtration of geometric bundles](#hardernarasimhan-filtration-of-geometric-bundles); [V-descent of bundles and their derived cohomology](#v-descent-of-bundles-and-their-derived-cohomology); [Coefficient extension and induction adjunction](#coefficient-extension-and-induction-adjunction); [Rank, determinant degree and rational slope](#rank-determinant-degree-and-rational-slope); [Fixed-slope abelian finite-length category](#fixed-slope-abelian-finite-length-category); [The exact tensor isocrystal-to-bundle functor](#the-exact-tensor-isocrystal-to-bundle-functor).
 
-### Classification and Hom/Ext calculations
+*Needs:* §§1.1, 1.3, 2.1, 2.2 and 2.4.
+
+### 4.2 Classification and Hom/Ext calculations
 
 The key extension lemma supplies a nonzero section after a geometric field extension. For general E it uses the affine-line diamond comparison: in equal characteristic use the perfected analytic line and convergent additive series. The equation `g(πX)=πg(X)` eliminates all exponents except one. To descend a classification map across a finite coefficient cover, use the reverse finite étale trace adjunction `Hom(O(s),f*V)≃Hom(f*O(s),V)`, then the standard-block induction formula. The endomorphism theorem on a single simple block does not assert full faithfulness between distinct slopes.
 
@@ -987,7 +995,9 @@ The natural E-algebra map `End_Φ(D(−d,h))→End_{X_C}(O(d/h))` is an isomorph
 
 *Needs:* [Division endomorphisms of a simple isocrystal](#division-endomorphisms-of-a-simple-isocrystal); [Slope-labelled cyclic algebra](#slope-labelled-cyclic-algebra); [Arithmetic Brauer invariant and slope normalization](#arithmetic-brauer-invariant-and-slope-normalization); [The exact tensor isocrystal-to-bundle functor](#the-exact-tensor-isocrystal-to-bundle-functor); [Hom and extension calculus for geometric bundles](#hom-and-extension-calculus-for-geometric-bundles).
 
-### Coherent sheaves and finite étale algebras
+*Needs:* §§1.1, 1.2, 1.3, 2.1, 2.2, 2.4, 3.1, 3.3 and 4.1; Layer 5; DiamondsAndVStacks D3.10 and D6.9; PerfectoidSpaces Layer P1; SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
+
+### 4.3 Coherent sheaves and finite étale algebras
 
 The torsion decomposition uses the DVRs at closed points and a noncanonical splitting. The finite étale algebra theorem exports coefficient-field covers to divisor and Weil-map constructions; their arithmetic reciprocity uses ClassFieldTheory Layers 8–9 in its stated domain.
 
@@ -1006,6 +1016,8 @@ For complete algebraically closed perfectoid C, every finite étale `O_{X_C}`-al
 ([FF][FF], Theorem 8.6.1 and proof, pp. 248–249; [SW][SW], Theorem 13.5.7 and proof, printed p. 114 (PDF p. 124).)
 
 *Needs:* [Geometric classification of vector bundles](#geometric-classification-of-vector-bundles); [Hom and extension calculus for geometric bundles](#hom-and-extension-calculus-for-geometric-bundles); [Rank, determinant degree and rational slope](#rank-determinant-degree-and-rational-slope); [GAGA for the relative schematic curve](#gaga-for-the-relative-schematic-curve); SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4; AdicSpacesPartIII §R3.8.
+
+*Needs:* §§2.3, 2.4, 3.1 and 4.2; AdicSpacesPartIII §R3.8; SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
 
 ### Examples
 
@@ -1057,7 +1069,7 @@ Let `S = Spa(R,R⁺)` be affinoid perfectoid over `𝔽_q` with untilt `S^♯` o
 
 ([FS][FS], Proposition II.2.2, p. 60; [SW13][SW13], Theorem A, p. 3; [SW13][SW13], Proposition 3.1.3(iii), p. 22; [SW13][SW13], Lemma 3.5.1, p. 29.)
 
-*Needs:* [Banach–Colmez section and hypercohomology sheaves](#banachcolmez-section-and-hypercohomology-sheaves); [Annular Frobenius descent for bundles](#annular-frobenius-descent-for-bundles); [Two-term Frobenius complex for curve cohomology](#two-term-frobenius-complex-for-curve-cohomology); [V-descent of bundles and their derived cohomology](#v-descent-of-bundles-and-their-derived-cohomology); [Marked untilt Cartier divisors](#marked-untilt-cartier-divisors-and-cartier-descent); FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.25; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.25–R07.2.28; ClassFieldTheory / layer 8 separate arithmetic local existence and the local class field correspondence.
+*Needs:* [Banach–Colmez section and hypercohomology sheaves](#banachcolmez-section-and-hypercohomology-sheaves); [Annular Frobenius descent for bundles](#annular-frobenius-descent-for-bundles); [Two-term Frobenius complex for curve cohomology](#two-term-frobenius-complex-for-curve-cohomology); [V-descent of bundles and their derived cohomology](#v-descent-of-bundles-and-their-derived-cohomology); [Marked untilt Cartier divisors](#05-marked-untilt-cartier-divisors-and-cartier-descent); FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.25; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.25–R07.2.28; ClassFieldTheory / layer 8 separate arithmetic local existence and the local class field correspondence.
 
 #### The fundamental untilt sequence and degree-one divisors
 
@@ -1073,7 +1085,7 @@ For II.2.3 the untilt `S^♯` must be over `E_∞` (the completion of the union 
 
 ([FS][FS], Propositions II.2.3–II.2.4, pp. 60–61.)
 
-*Needs:* [Lubin–Tate universal cover and sections of O(1)](#lubintate-universal-cover-and-sections-of-o1); [Finite locally free bundles on the curve](#finite-locally-free-bundles-on-the-curve); [Closed Cartier norm criterion](#marked-untilt-cartier-divisors-and-cartier-descent); [Marked-untilt Div¹](#marked-untilt-cartier-divisors-and-cartier-descent).
+*Needs:* [Lubin–Tate universal cover and sections of O(1)](#lubintate-universal-cover-and-sections-of-o1); [Finite locally free bundles on the curve](#finite-locally-free-bundles-on-the-curve); [Closed Cartier norm criterion](#05-marked-untilt-cartier-divisors-and-cartier-descent); [Marked-untilt Div¹](#05-marked-untilt-cartier-divisors-and-cartier-descent).
 
 #### Scalar projectivization
 
@@ -1205,7 +1217,7 @@ Absolute curve over `k=𝔽̄_q`; coefficient field E as in FS.
 
 ([FS][FS], Proposition II.3.6, pp. 81–82.)
 
-*Needs:* [The fundamental untilt sequence and degree-one divisors](#the-fundamental-untilt-sequence-and-degree-one-divisors); [Ordinary Banach–Colmez properness](#ordinary-banachcolmez-properness); [Marked-untilt Div¹](#marked-untilt-cartier-divisors-and-cartier-descent); [Rank, determinant degree and rational slope](#rank-determinant-degree-and-rational-slope); DiamondsAndVStacks D5 / spatial-v-sheaf-criterion; DiamondsAndVStacks D5; DiamondSixOperations S5; [Relative HN filtration and pro-étale splitting](#relative-hn-filtration-and-pro-étale-splitting); [Regular noetherian geometric curve and PID complements](#regular-noetherian-geometric-curve-and-pid-complements); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); DiamondsAndVStacks D3.10 / locally-profinite-torsors.
+*Needs:* [The fundamental untilt sequence and degree-one divisors](#the-fundamental-untilt-sequence-and-degree-one-divisors); [Ordinary Banach–Colmez properness](#ordinary-banachcolmez-properness); [Marked-untilt Div¹](#05-marked-untilt-cartier-divisors-and-cartier-descent); [Rank, determinant degree and rational slope](#rank-determinant-degree-and-rational-slope); DiamondsAndVStacks D5 / spatial-v-sheaf-criterion; DiamondsAndVStacks D5; DiamondSixOperations S5; [Relative HN filtration and pro-étale splitting](#relative-hn-filtration-and-pro-étale-splitting); [Regular noetherian geometric curve and PID complements](#regular-noetherian-geometric-curve-and-pid-complements); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); DiamondsAndVStacks D3.10 / locally-profinite-torsors.
 
 #### Punctured absolute spaces and scalar quotients
 
@@ -1309,7 +1321,7 @@ For integers `h≥1`, `d∈ℤ` and `m≥1`, the period objects `B_m=B⁺_dR/t^m
 
 ([CN (author copy)][CN-author], Example 3.3, p. 13.)
 
-*Needs:* [Dimension and the abelian BC category](#dimension-and-the-abelian-bc-category); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); [The fundamental untilt sequence and degree-one divisors](#the-fundamental-untilt-sequence-and-degree-one-divisors); [Completed local period rings](#completed-local-period-rings).
+*Needs:* [Dimension and the abelian BC category](#dimension-and-the-abelian-bc-category); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); [The fundamental untilt sequence and degree-one divisors](#the-fundamental-untilt-sequence-and-degree-one-divisors); [Completed local period rings](#06-completed-local-period-rings).
 
 #### Abstract Banach–Colmez category
 
@@ -1366,7 +1378,7 @@ Affine curvature is the closure of zero and `V₁` under isomorphisms and succes
 
 ([CN (author copy)][CN-author], Definition 3.5, p. 13.)
 
-*Needs:* [Sympathetic Vector Spaces](#sympathetic-vector-spaces); [Finite-Dimensional Banach–Colmez presentations](#finite-dimensional-banachcolmez-presentations); [Completed local period rings](#completed-local-period-rings); PadicHodgeTheory §§0.2–0.5 and 2.2, with the period-functor extension specified in [Sympathetic Vector Spaces](#sympathetic-vector-spaces).
+*Needs:* [Sympathetic Vector Spaces](#sympathetic-vector-spaces); [Finite-Dimensional Banach–Colmez presentations](#finite-dimensional-banachcolmez-presentations); [Completed local period rings](#06-completed-local-period-rings); PadicHodgeTheory §§0.2–0.5 and 2.2, with the period-functor extension specified in [Sympathetic Vector Spaces](#sympathetic-vector-spaces).
 
 #### Curvature orthogonality
 
@@ -1501,7 +1513,7 @@ For zero-map tilted-heart representatives `E₋₁[1]⊕E₀` and `F₋₁[1]⊕
 
 ([CN (author copy)][CN-author], §3.2.4 and §3.2.6, pp. 15,17.)
 
-*Needs:* [Le Bras equivalence](#le-bras-equivalence); [Stable-bundle division endomorphism comparison](#stable-bundle-division-endomorphism-comparison); [Arithmetic Brauer invariant and slope normalization](#arithmetic-brauer-invariant-and-slope-normalization); [Hom and extension calculus for geometric bundles](#hom-and-extension-calculus-for-geometric-bundles); [Completed local period rings](#completed-local-period-rings).
+*Needs:* [Le Bras equivalence](#le-bras-equivalence); [Stable-bundle division endomorphism comparison](#stable-bundle-division-endomorphism-comparison); [Arithmetic Brauer invariant and slope normalization](#arithmetic-brauer-invariant-and-slope-normalization); [Hom and extension calculus for geometric bundles](#hom-and-extension-calculus-for-geometric-bundles); [Completed local period rings](#06-completed-local-period-rings).
 
 ### Period modules and curvature calculus
 
@@ -1603,7 +1615,7 @@ The constant sheaf on two connected components has sections `E²`. The complex `
 
 ## Layer 6: Families, pure models and local systems
 
-### Geometric family filtrations and cohomology
+### 6.1 Geometric family filtrations and cohomology
 
 The upper polygon convention is the one of Layer 2. Proper projectivized ordinary BC spaces detect the closed loci where an exterior-power section exists. The relative HN filtration descends globally on a constant-polygon locus; its splitting and block trivializations require a pro-étale cover.
 
@@ -1647,7 +1659,9 @@ For a bundle E on `X_S`: everywhere negative slopes imply `H⁰(X_S,E)=0`, unive
 
 *Needs:* [Banach–Colmez section and hypercohomology sheaves](#banachcolmez-section-and-hypercohomology-sheaves); [Relative HN filtration and pro-étale splitting](#relative-hn-filtration-and-pro-étale-splitting); [Small-slope resolutions of positive bundles](#small-slope-resolutions-of-positive-bundles); [Étale positive-slope presentations](#étale-positive-slope-presentations); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); [V-descent of bundles and their derived cohomology](#v-descent-of-bundles-and-their-derived-cohomology).
 
-### Pure models and annular approximation
+*Needs:* §§2.1, 2.2, 2.4, 4.1 and 4.2; Layer 5; DiamondsAndVStacks D3.10; Mathlib `CategoryTheory.Equivalence`.
+
+### 6.2 Pure models and annular approximation
 
 KL Hypotheses 5.0.1 and 6.0.1: R is a perfect uniform Banach `𝔽_p`-algebra over an analytic field; `a≥1` and `q=p^a`. Ring/sheaf, full/bounded Robba and integral coefficients are kept distinct. All targets in this and the next three subsections use these hypotheses; the characteristic-p formulations do not require a chosen untilt. In particular, KL's adic Banach rings contain a topologically nilpotent unit (KL Definition 2.4.1, p. 38); trivially valued fields are not included.
 
@@ -1709,7 +1723,9 @@ For a `φ^a`-module over `ℛ̃^bd_R`, suppose its chosen Frobenius matrix is `A
 
 *Needs:* [Annular basis approximation](#annular-basis-approximation).
 
-### Robba polygons and constant vertices
+*Needs:* §2.1; PadicHodgeTheory §7.5; Mathlib `Submodule`.
+
+### 6.3 Robba polygons and constant vertices
 
 Use the same KL hypotheses as above. The lower convex Robba polygon is related to the upper geometric HN polygon by the convention stated earlier. The special/generic polygon input is over perfect analytic residue fields; it is supplied by RD.2 with that generality.
 
@@ -1753,7 +1769,9 @@ If M over `ℛ̃_R` has everywhere negative slopes, then `H⁰_{φ^a}(M) = 0`, `
 
 *Needs:* [Two-term Frobenius complex for curve cohomology](#two-term-frobenius-complex-for-curve-cohomology); [Robba filtration on a constant-polygon locus](#robba-filtration-on-a-constant-polygon-locus); [Submodule at a constant polygon vertex](#submodule-at-a-constant-polygon-vertex); [Exact tensor equivalence of Robba modules and curve bundles](#exact-tensor-equivalence-of-robba-modules-and-curve-bundles); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles).
 
-### Ring/sheaf comparisons and local purity
+*Needs:* §§2.1, 2.2, 3.1, 4.1, 4.2 and 6.2; PadicDifferentialEquationsAndRigidCohomology §§RD.2.3 and RD.2.4.
+
+### 6.4 Ring/sheaf comparisons and local purity
 
 Retain the KL perfect-uniform analytic-base hypotheses, but do not require a chosen untilt for the characteristic-p ring/sheaf and adic-locus formulations. For the two-out-of-three theorem add KL Hypothesis 8.6.1. Global lattices, arbitrary bounded models, local models and pointwise purity remain separate notions. The Tate-curve p-monodromy example separates them. The stronger bounded-ring interpretation of the separate nodal example requires a patching argument and is not inferred just from the sheaf example.
 
@@ -1779,23 +1797,9 @@ Extend the pure/étale-locus interface intrinsically to perfect uniform adic spa
 
 *Needs:* PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; [Openness and pointwise detection of purity](#openness-and-pointwise-detection-of-purity).
 
-#### Local purity without global pure models
+*Needs:* §§2.1 and 6.2; PadicHodgeTheory §7.5.
 
-KL constructs a rational local system with p-monodromy by identifying the two boundary circles of a punctured annulus over `K=𝔽_p((q))`, `|q|=ω<1`. Its affinoid algebra is `B=K{ω²/T,T,U/ω^{−2}}/(U(T−q)−1)`; the boundaries have algebras `B₁=K{ω²/T,T/ω²}` and `B₂=K{1/T,T}`. Substitution `T↦q²T` identifies `B₁` with `B₂`, in that direction, and gives an affinoid chart in the Tate curve of parameter `q²` over K. Identify one boundary generator with p times the other and pass to completed perfections `R,S,S₁,S₂` of `A,B,B₁,B₂`. The resulting `ℚ_p` local system cannot come from an étale module over `ℰ̃_R` or `ℛ̃^bd_R`: a putative invariant section would satisfy `x₂=pσ_q(x₁)`, hence belong to every `p^mW(S)` and vanish. It does come from an étale full Robba module and from étale `ℰ̃_X` and `ℛ̃^bd_X` sheaves on `X=Spa(R,R°)`. Thus sheaf descent does not imply descent to the bounded coefficient rings, and the full Robba module has no étale model. The separate nodal example 8.5.18 gives locally étale sheaves without a global étale lattice. A bounded-ring realization of the separate nodal example additionally requires a patching theorem; the sheaf example alone does not give that realization.
-
-([KL][KL], §8.5, Examples 8.5.17–8.5.18, pp. 174–175 (arXiv 1301.0792v5).)
-
-*Needs:* [Ring and sheaf Frobenius-module comparison](#ring-and-sheaf-frobenius-module-comparison); [Pure modules and twisted local systems](#pure-modules-and-twisted-local-systems).
-
-#### Pure modules in short exact sequences
-
-Under KL Hypothesis 8.6.1, `(c,d)`-purity has the two-out-of-three property for `0→M₁→M→M₂→0` in `φ`-modules over `ℛ̃_R`: purity of any pair among `M₁,M,M₂` forces purity of the remaining term.
-
-([KL][KL], §8.6, Lemma 8.6.3, p. 176 (arXiv 1301.0792v5).)
-
-*Needs:* [Pointwise purity over all three coefficient rings](#pointwise-purity-over-all-three-coefficient-rings).
-
-### Twisted and integral local systems
+### 6.5 Twisted and integral local systems
 
 Retain the KL perfect-uniform analytic-base hypotheses for the integral ring extension and pure-module statements; the intrinsic characteristic-p comparison does not require a chosen untilt. Use the twisted local systems of PhiGammaModulesAndIwasawaCohomology §1.0b with arithmetic Frobenius and the unramified coefficient extension. Integral comparisons involve actual lattices; after taking isogenies they give globally pure models, while rational local systems may have no global integral lattice.
 
@@ -1803,7 +1807,7 @@ Retain the KL perfect-uniform analytic-base hypotheses for the integral ring ext
 
 Extend the integral comparison to a perfect uniform adic Banach pair `(R,R⁺)` over `𝔽_{p^d}`, `d>0`, with the standing KL analytic-base hypotheses but no chosen untilt. The additional interface is the integral comparison on global characteristic-p coefficient rings, with compatibility for every untilt choice. Construct an exact tensor equivalence between finite locally free étale `ℤ_{p^d}` local systems on `Spec(R)` and finite projective `φ^d`-modules over `W(R)`, and between these and finite projective `φ^d`-modules over the integral relative Robba ring `ℛ̃_R^int`; each module has invertible Frobenius linearization. The functor from integral Robba modules to Witt modules is scalar extension along `ℛ̃_R^int→W(R)`, and the inverse local-system functor takes Frobenius-fixed sections on the étale site, not just global fixed vectors. Prove compatibility with restriction and with the equivalence on `Spec(R₀)` for each complete subring R₀ whose completed direct perfection is R, using `R₀⁺=R₀∩R⁺`. When an untilt pair is specified through KL Theorem 3.6.5, require agreement with the perfectoid comparison in the supplier contract. Likewise require that rationalization agrees with its global pure comparison, retaining the integral model up to isogeny.
 
-A proof route passes from the finite-level Artin–Schreier–Witt equivalences to compatible integral lattices, then uses pro-étale trivialization of integral models and coefficient-ring intersection to compare the integral Robba and Witt modules. Prove effectivity of the compatible finite projective lattices and descent of the comparison maps; arbitrary inverse limits are not assumed finite projective. These steps use KL Theorem 8.5.3 and its proof, pp. 169–170, together with the supplier's finite-level projectivity and Layer 6's pure-model trivialization.
+A proof route passes from the finite-level Artin–Schreier–Witt equivalences to compatible integral lattices, then uses pro-étale trivialization of integral models and coefficient-ring intersection to compare the integral Robba and Witt modules. Prove effectivity of the compatible finite projective lattices and descent of the comparison maps; arbitrary inverse limits are not assumed finite projective. These steps use KL Theorem 8.5.3 and its proof, pp. 169–170, together with the supplier's finite-level projectivity and §6.2's pure-model trivialization.
 
 **Checks.**
 
@@ -1860,7 +1864,25 @@ Consider a bounded map `(R,R⁺)→(S,S⁺)` between perfect uniform adic Banach
 
 *Needs:* [Pointwise purity over all three coefficient rings](#pointwise-purity-over-all-three-coefficient-rings).
 
-### Pointwise and relative ampleness
+#### Local purity without global pure models
+
+KL constructs a rational local system with p-monodromy by identifying the two boundary circles of a punctured annulus over `K=𝔽_p((q))`, `|q|=ω<1`. Its affinoid algebra is `B=K{ω²/T,T,U/ω^{−2}}/(U(T−q)−1)`; the boundaries have algebras `B₁=K{ω²/T,T/ω²}` and `B₂=K{1/T,T}`. Substitution `T↦q²T` identifies `B₁` with `B₂`, in that direction, and gives an affinoid chart in the Tate curve of parameter `q²` over K. Identify one boundary generator with p times the other and pass to completed perfections `R,S,S₁,S₂` of `A,B,B₁,B₂`. The resulting `ℚ_p` local system cannot come from an étale module over `ℰ̃_R` or `ℛ̃^bd_R`: a putative invariant section would satisfy `x₂=pσ_q(x₁)`, hence belong to every `p^mW(S)` and vanish. It does come from an étale full Robba module and from étale `ℰ̃_X` and `ℛ̃^bd_X` sheaves on `X=Spa(R,R°)`. Thus sheaf descent does not imply descent to the bounded coefficient rings, and the full Robba module has no étale model. The separate nodal example 8.5.18 gives locally étale sheaves without a global étale lattice. A bounded-ring realization of the separate nodal example additionally requires a patching theorem; the sheaf example alone does not give that realization.
+
+([KL][KL], §8.5, Examples 8.5.17–8.5.18, pp. 174–175 (arXiv 1301.0792v5).)
+
+*Needs:* [Ring and sheaf Frobenius-module comparison](#ring-and-sheaf-frobenius-module-comparison); [Pure modules and twisted local systems](#pure-modules-and-twisted-local-systems).
+
+#### Pure modules in short exact sequences
+
+Under KL Hypothesis 8.6.1, `(c,d)`-purity has the two-out-of-three property for `0→M₁→M→M₂→0` in `φ`-modules over `ℛ̃_R`: purity of any pair among `M₁,M,M₂` forces purity of the remaining term.
+
+([KL][KL], §8.6, Lemma 8.6.3, p. 176 (arXiv 1301.0792v5).)
+
+*Needs:* [Pointwise purity over all three coefficient rings](#pointwise-purity-over-all-three-coefficient-rings).
+
+*Needs:* §§6.2 and 6.4; PadicHodgeTheory §7.5; PhiGammaModulesAndIwasawaCohomology §§0.4, 1.0b and 1.5; PerfectoidSpaces Layer P3; Mathlib `CategoryTheory.Equivalence`.
+
+### 6.6 Pointwise and relative ampleness
 
 KL Hypothesis 8.7.1: mixed characteristic, perfectoid untilt over `ℚ_p`, `q=p^a`. All targets in this subsection additionally use the KL perfect-uniform analytic-base hypotheses above. The KL pair/space comparisons are Theorems 3.6.5 and 8.3.5; thus these ampleness results do not automatically extend to every general-E curve.
 
@@ -1942,17 +1964,17 @@ In the setting of KL Hypothesis 8.7.1, take an integer `a≥1` and `q=p^a`, a pe
 
 **Checks.**
 
-- On an affinoid perfectoid untilt, relative ampleness agrees with the Proj ampleness of Layer 3.
+- On an affinoid perfectoid untilt, relative ampleness agrees with the Proj ampleness of §3.3.
 - The untilt divisor line `L_X` is relatively ample; in KL normalization its slope is `1/a`.
 - The unit bundle is not relatively ample on a nonempty base.
 
 ([KL][KL], §8.8, Definition 8.8.17, pp. 185–186 (arXiv 1301.0792v5).)
 
-*Needs:* [Relative analytic quotient](#relative-period-domain-and-analytic-quotient); [Tensor global ampleness and rational-local ampleness](#tensor-global-ampleness-and-rational-local-ampleness); [Ampleness and positive fibre slopes](#ampleness-and-positive-fibre-slopes).
+*Needs:* [Relative analytic quotient](#04-relative-period-domain-and-analytic-quotient); [Tensor global ampleness and rational-local ampleness](#tensor-global-ampleness-and-rational-local-ampleness); [Ampleness and positive fibre slopes](#ampleness-and-positive-fibre-slopes).
 
 #### The positive line of an untilt
 
-Under Hypothesis 8.7.1 (`a ≥ 1` an integer, `q = p^a`; `(A,A⁺)` a perfectoid adic Banach algebra over `ℚ_p` and `(R,R⁺)` the perfect uniform adic Banach algebra over `𝔽_p` corresponding to it by Theorem 3.6.5; X a perfectoid adic space over `ℚ_p` and X′ the perfect uniform adic space over `𝔽_p` corresponding to it by Theorem 8.3.5) with `X = Spa(A,A⁺)`, let `D_X` be the corresponding untilt Cartier divisor and define `L_X=O(D_X)` with its canonical section, as in KL Definition 8.8.18 and the [marked untilt Cartier construction](#marked-untilt-cartier-divisors-and-cartier-descent). Choose `z∈W(R⁺)` primitive of degree one generating `ker(θ:W(R⁺)→A⁺)`, as in KL Remark 8.7.2, and write `z=[z̄]+pz₁`; then `z₁` is a unit. Let M be the `φ^a`-module over `ℛ̃_R` free on one generator v with `φ^a(v) = z₁⁻¹ z v`; it is globally étale. The convergent product `u = ∏_{n≥0} φ^{an}(1 + p⁻¹ z₁⁻¹[z̄]) ∈ ℛ̃⁺_R` satisfies `φ^a(u) = p z₁ z⁻¹ u` in `ℛ̃_R`, so `uv` defines an inclusion `ℛ̃_R → M(1)` of `φ^a`-modules, and `M(1)` is the `φ^a`-module corresponding to `L_X`. Hence the `φ^a`-module corresponding to `L_X` is globally pure of slope `1/a`, i.e. globally `(1,a)`-pure (with the `φ^a-normalized` slope rather than the printed unnormalized slope 1).
+Under Hypothesis 8.7.1 (`a ≥ 1` an integer, `q = p^a`; `(A,A⁺)` a perfectoid adic Banach algebra over `ℚ_p` and `(R,R⁺)` the perfect uniform adic Banach algebra over `𝔽_p` corresponding to it by Theorem 3.6.5; X a perfectoid adic space over `ℚ_p` and X′ the perfect uniform adic space over `𝔽_p` corresponding to it by Theorem 8.3.5) with `X = Spa(A,A⁺)`, let `D_X` be the corresponding untilt Cartier divisor and define `L_X=O(D_X)` with its canonical section, as in KL Definition 8.8.18 and the [marked untilt Cartier construction](#05-marked-untilt-cartier-divisors-and-cartier-descent). Choose `z∈W(R⁺)` primitive of degree one generating `ker(θ:W(R⁺)→A⁺)`, as in KL Remark 8.7.2, and write `z=[z̄]+pz₁`; then `z₁` is a unit. Let M be the `φ^a`-module over `ℛ̃_R` free on one generator v with `φ^a(v) = z₁⁻¹ z v`; it is globally étale. The convergent product `u = ∏_{n≥0} φ^{an}(1 + p⁻¹ z₁⁻¹[z̄]) ∈ ℛ̃⁺_R` satisfies `φ^a(u) = p z₁ z⁻¹ u` in `ℛ̃_R`, so `uv` defines an inclusion `ℛ̃_R → M(1)` of `φ^a`-modules, and `M(1)` is the `φ^a`-module corresponding to `L_X`. Hence the `φ^a`-module corresponding to `L_X` is globally pure of slope `1/a`, i.e. globally `(1,a)`-pure (with the `φ^a-normalized` slope rather than the printed unnormalized slope 1).
 
 **Checks.**
 
@@ -1962,9 +1984,11 @@ Under Hypothesis 8.7.1 (`a ≥ 1` an integer, `q = p^a`; `(A,A⁺)` a perfectoid
 
 ([KL][KL], Remark 8.7.2, p. 177; §8.8, Definition 8.8.18 and Lemma 8.8.19 with its proof, p. 186 (arXiv 1301.0792v5).)
 
-*Needs:* [Closed Cartier norm criterion](#marked-untilt-cartier-divisors-and-cartier-descent); [Pure models and purity loci](#pure-models-and-purity-loci); [Ampleness on the relative curve](#ampleness-on-the-relative-curve).
+*Needs:* [Closed Cartier norm criterion](#05-marked-untilt-cartier-divisors-and-cartier-descent); [Pure models and purity loci](#pure-models-and-purity-loci); [Ampleness on the relative curve](#ampleness-on-the-relative-curve).
 
-### The integral boundary and group torsors
+*Needs:* §§0.4, 0.5, 2.2, 2.4, 3.1, 3.3, 4.2, 6.2 and 6.3.
+
+### 6.7 The integral boundary and group torsors
 
 Fix an affinoid characteristic-p perfectoid `S=Spa(R,R⁺)`, a pseudouniformizer `ϖ` and `r>0`. Keep the characteristic-p boundary in `Y_[0,r](S)`, and use the SW inverse-Frobenius pullback convention. The group theorem needs a smooth affine `ℤ_p-model` with connected fibres and the integral tensor-functor dictionary.
 
@@ -1976,7 +2000,7 @@ Use an affinoid characteristic-p perfectoid base `S=Spa(R,R⁺)`. Choose and fix
 
 ([SW][SW], Proposition 22.3.2, book p. 209.)
 
-*Needs:* [Integral Frobenius and local-system comparison](#integral-frobenius-and-local-system-comparison); [Slope-zero bundles and E-local systems](#slope-zero-bundles-and-e-local-systems); [Integral period domain](#integral-period-domain); DiamondsAndVStacks D3.10 / locally-profinite-torsors.
+*Needs:* [Integral Frobenius and local-system comparison](#integral-frobenius-and-local-system-comparison); [Slope-zero bundles and E-local systems](#slope-zero-bundles-and-e-local-systems); [Integral period domain](#03-integral-period-domain); DiamondsAndVStacks D3.10 / locally-profinite-torsors.
 
 #### Integral group torsors and Frobenius
 
@@ -1988,7 +2012,9 @@ For the reduction from G to `GL_n`, construct the exact tensor category `Rep_{�
 
 ([SW][SW], Proposition 22.6.1, book p. 213; Theorems 19.5.1–19.5.2, book pp. 178–180.)
 
-*Needs:* [Integral boundary realization](#integral-boundary-realization); ReductiveGroups / layer 1 representations  comodules; ReductiveGroupsPartII §RG2.3.1 for smooth affine integral models and ReductiveGroupsPartII §RG2.3.7 for Lang's theorem; [Integral period domain](#integral-period-domain); DiamondsAndVStacks D3.10 / locally-profinite-torsors.
+*Needs:* [Integral boundary realization](#integral-boundary-realization); ReductiveGroups / layer 1 representations  comodules; ReductiveGroupsPartII §RG2.3.1 for smooth affine integral models and ReductiveGroupsPartII §RG2.3.7 for Lang's theorem; [Integral period domain](#03-integral-period-domain); DiamondsAndVStacks D3.10 / locally-profinite-torsors.
+
+*Needs:* §§0.3, 6.1 and 6.5; DiamondsAndVStacks D3.10; ReductiveGroups Layer 1; ReductiveGroupsPartII §§RG2.3.1 and RG2.3.7.
 
 ### Examples
 

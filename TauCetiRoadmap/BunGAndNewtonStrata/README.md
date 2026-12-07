@@ -616,13 +616,13 @@ For a simple isocrystal `D(a,h)` of slope `λ=a/h, gcd(a,h)=1` and `h>0`, set `A
 
 Hypotheses: The local field and arithmetic Frobenius conventions of VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”, apply; `λ` is the isocrystal slope, so the bundle slope is `−λ`. Right modules use `Hom(E_b, E)`; the functor `Hom(E, E_b)` of FS Example III.4.4 uses left modules.
 
-*Proof outline.* Take the presentation of the simple-block endomorphism algebra and its arithmetic Brauer invariant from VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”, (its parameter is the bundle slope `−λ`) and the stable-bundle endomorphism comparison of VectorBundlesAndIsocrystals Layer 4, “Stable-bundle division endomorphism comparison”. Then apply basic inner twisting (§1.19) and the explicit right-module Hom/tensor adjunction.
+*Proof outline.* Take the presentation of the simple-block endomorphism algebra and its arithmetic Brauer invariant from VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”, (its parameter is the bundle slope `−λ`) and the stable-bundle endomorphism comparison of VectorBundlesAndIsocrystals §4.2, “Stable-bundle division endomorphism comparison”. Then apply basic inner twisting (§1.19) and the explicit right-module Hom/tensor adjunction.
 
 *Remark.* For isocrystal slope `1/3` the bundle slope is `−1/3` and `inv_E(A_λ)=2/3` mod `Z`, rather than `1/3`. The quaternion slope `1/2` example cannot distinguish the signs. The chosen `Hom` functor is covariant in `E` and right A_λ-linear by precomposition; exchanging the `Hom` arguments exchanges sidedness.
 
 Source: FS, Example III.4.4 pp. 101–102.
 
-*Needs:* §1.19 Basic inner form equivalence; ReductiveGroups Layer 7 (structure theory); VectorBundlesAndIsocrystals Layer 1, “Division endomorphisms of a simple isocrystal”; VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”; VectorBundlesAndIsocrystals Layer 4, “Stable-bundle division endomorphism comparison”.
+*Needs:* §1.19 Basic inner form equivalence; ReductiveGroups Layer 7 (structure theory); VectorBundlesAndIsocrystals Layer 1, “Division endomorphisms of a simple isocrystal”; VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”; VectorBundlesAndIsocrystals §4.2, “Stable-bundle division endomorphism comparison”.
 
 ### 1.22 Representations detect Newton dominance
 
@@ -1094,13 +1094,13 @@ Source: FS, Lemma III.2.6, p. 92; Remark III.2.5 supplies the inverse-limit desc
 
 `Bun_G^1` is open and `[*/G(E)]→Bun_G^1` is an equivalence, where `G(E)` has its locally profinite topology and torsors are pro-étale. Prove openness before `κ`-local-constancy: on strictly disconnected bases the `ν=0` locus yields `E`-local systems; their continuous fibre functor is a reductive torsor over `C^0(π_0S,E)`, whose triviality is open by henselian local rings.
 
-*Proof outline.* Use the equivalence of VectorBundlesAndIsocrystals Layer 6, “Slope-zero bundles and E-local systems”, between bundles that are trivial at every geometric point and pro-étale `E`-local systems. On a strictly disconnected base trivialize each local system, preserving its tensor structure. Henselian continuity makes triviality of the fibre-functor torsor an open condition. Identify the automorphism sheaf of the trivial bundle with the constant locally profinite `G(E)` sheaf.
+*Proof outline.* Use the equivalence of VectorBundlesAndIsocrystals §6.1, “Slope-zero bundles and E-local systems”, between bundles that are trivial at every geometric point and pro-étale `E`-local systems. On a strictly disconnected base trivialize each local system, preserving its tensor structure. Henselian continuity makes triviality of the fibre-functor torsor an open condition. Identify the automorphism sheaf of the trivial bundle with the constant locally profinite `G(E)` sheaf.
 
 *Remark.* The entire `ν=0` locus can contain nontrivial torsion `κ`; it is not automatically `Bun_G^1`.
 
 Source: FS, Theorem III.2.4 pp. 91–92.
 
-*Needs:* VStackSheavesAndLisseCategories §VS4.0; §2.7 Pro-étale torsors on strictly disconnected bases; VectorBundlesAndIsocrystals Layer 6, “Geometric family filtrations and cohomology”; ReductiveGroups Layer 7 (structure theory); DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); VectorBundlesAndIsocrystals Layer 6, “Slope-zero bundles and E-local systems”.
+*Needs:* VStackSheavesAndLisseCategories §VS4.0; §2.7 Pro-étale torsors on strictly disconnected bases; VectorBundlesAndIsocrystals §6.1, “Geometric family filtrations and cohomology”; ReductiveGroups Layer 7 (structure theory); DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); VectorBundlesAndIsocrystals §6.1, “Slope-zero bundles and E-local systems”.
 
 ### 2.9 Diagonalizable Weil–curve comparison
 
@@ -1434,7 +1434,7 @@ Over affinoid perfectoid `S`, every J̃_b-torsor is induced from a J_b(E)-torsor
 
 Source: FS, Remark III.5.4 p. 106.
 
-*Needs:* VStackSheavesAndLisseCategories §VS4.0; §2.7 Pro-étale torsors on strictly disconnected bases; VectorBundlesAndIsocrystals Layer 5, “Two-term Banach–Colmez geometry”; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); VectorBundlesAndIsocrystals Layer 6, “Slope-zero bundles and E-local systems”.
+*Needs:* VStackSheavesAndLisseCategories §VS4.0; §2.7 Pro-étale torsors on strictly disconnected bases; VectorBundlesAndIsocrystals Layer 5, “Two-term Banach–Colmez geometry”; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); VectorBundlesAndIsocrystals §6.1, “Slope-zero bundles and E-local systems”.
 
 ### 3.11 Cohomological dimension of Newton strata
 
@@ -1519,7 +1519,7 @@ For graded bundle `O⊕O(1), M̃_b=BC(O(−1)[1])` parametrizes framed extension
 
 Source: FS, Example V.3.1 p. 173.
 
-*Needs:* §4.7 Smooth specialization neighborhoods; VectorBundlesAndIsocrystals Layer 5, “Two-term Banach–Colmez geometry”; VectorBundlesAndIsocrystals Layer 5, “Ordinary Banach–Colmez properness”; VectorBundlesAndIsocrystals Layer 4, “Geometric classification of vector bundles”; VectorBundlesAndIsocrystals Layer 6, “Geometric family filtrations and cohomology”.
+*Needs:* §4.7 Smooth specialization neighborhoods; VectorBundlesAndIsocrystals Layer 5, “Two-term Banach–Colmez geometry”; VectorBundlesAndIsocrystals Layer 5, “Ordinary Banach–Colmez properness”; VectorBundlesAndIsocrystals §4.2, “Geometric classification of vector bundles”; VectorBundlesAndIsocrystals §6.1, “Geometric family filtrations and cohomology”.
 
 ### Examples
 

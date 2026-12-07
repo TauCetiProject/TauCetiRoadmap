@@ -373,7 +373,7 @@ The consuming constructions use this interface as follows. §7.1: Defines the ge
 
 **Acceptance.** Audit the slope sign against the Tate example before implementing any comparison.
 
-*Needs:* §0.1; VectorBundlesAndIsocrystals Layer 4, Geometric classification of vector bundles; VectorBundlesAndIsocrystals Layer 4, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals Layer 4, Hom and extension calculus for geometric bundles; RelativeFarguesFontaine §§6.6–6.8; RelativeFarguesFontaine §6.9.
+*Needs:* §0.1; VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles; VectorBundlesAndIsocrystals §4.1, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals §4.2, Hom and extension calculus for geometric bundles; RelativeFarguesFontaine §§6.6–6.8; RelativeFarguesFontaine §6.9.
 
 ### 2.2 Pointwise admissible pairs
 
@@ -400,7 +400,7 @@ The consuming constructions use this interface as follows. §3.1: Recognizes pai
 
 **Acceptance.** Admissible means slope zero of the modified bundle, not merely its degree.
 
-*Needs:* §1.1; VectorBundlesAndIsocrystals Layer 4, Geometric classification of vector bundles; VectorBundlesAndIsocrystals Layer 4, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals Layer 4, Hom and extension calculus for geometric bundles; RelativeFarguesFontaine §§6.6–6.8; RelativeFarguesFontaine §6.9.
+*Needs:* §1.1; VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles; VectorBundlesAndIsocrystals §4.1, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals §4.2, Hom and extension calculus for geometric bundles; RelativeFarguesFontaine §§6.6–6.8; RelativeFarguesFontaine §6.9.
 
 ### 2.3 Pointwise Tannakian theorems
 
@@ -412,7 +412,7 @@ Compute saturated kernels and images in a fixed slope using degree inequalities.
 
 **Acceptance.** Do not infer connectedness from neutrality alone.
 
-*Needs:* §2.1; §2.2; MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8; VectorBundlesAndIsocrystals Layer 4, Geometric classification of vector bundles; VectorBundlesAndIsocrystals Layer 4, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals Layer 4, Hom and extension calculus for geometric bundles; MotivesAndAlgebraicCycles §§6.1–6.2; MotivesAndAlgebraicCycles §6.8; MotivesAndAlgebraicCycles §6.3.
+*Needs:* §2.1; §2.2; MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8; VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles; VectorBundlesAndIsocrystals §4.1, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals §4.2, Hom and extension calculus for geometric bundles; MotivesAndAlgebraicCycles §§6.1–6.2; MotivesAndAlgebraicCycles §6.8; MotivesAndAlgebraicCycles §6.3.
 
 ### 2.4 Basic pairs and Hodge structures
 
@@ -508,9 +508,9 @@ A rank-two modification O(1)⊕O(−1) has total degree zero and fails admissibi
 
 - `TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`.
 - Layer 0.
-- VectorBundlesAndIsocrystals Layer 4, Geometric classification of vector bundles.
-- VectorBundlesAndIsocrystals Layer 4, Fixed-slope abelian finite-length category.
-- VectorBundlesAndIsocrystals Layer 4, Hom and extension calculus for geometric bundles.
+- VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles.
+- VectorBundlesAndIsocrystals §4.1, Fixed-slope abelian finite-length category.
+- VectorBundlesAndIsocrystals §4.2, Hom and extension calculus for geometric bundles.
 - RelativeFarguesFontaine §§6.6–6.8.
 - RelativeFarguesFontaine §6.9.
 - Layer 1.
@@ -956,7 +956,7 @@ The consuming constructions use this interface as follows. Layer 6 §6.2: Proves
 
 **Acceptance.** Do not replace the fixed isocrystal by an arbitrary isocrystal local system.
 
-*Needs:* §2.2; §4.2; §4.4; VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting.
+*Needs:* §2.2; §4.2; §4.4; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting.
 
 ### 6.2 Family Tannakian theorem
 
@@ -968,7 +968,7 @@ Take isocrystal kernels and intersect the lattice. Use exactness in each point c
 
 **Acceptance.** The evaluation remains faithful even for disconnected Y because the isocrystal maps are fixed.
 
-*Needs:* §6.1; §2.3; MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8; VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting; MotivesAndAlgebraicCycles §§6.1–6.2; MotivesAndAlgebraicCycles §6.8; MotivesAndAlgebraicCycles §6.3.
+*Needs:* §6.1; §2.3; MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting; MotivesAndAlgebraicCycles §§6.1–6.2; MotivesAndAlgebraicCycles §6.8; MotivesAndAlgebraicCycles §6.3.
 
 ### 6.3 G-families and canonical reduction
 
@@ -1082,8 +1082,8 @@ On a disconnected base the defining W of a neutral pair remains one globally fix
 
 - Layer 2.
 - Layer 4.
-- VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems.
-- VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting.
+- VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems.
+- VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting.
 - MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8.
 - MotivesAndAlgebraicCycles §§6.1–6.2.
 - MotivesAndAlgebraicCycles §6.8.
@@ -1139,7 +1139,7 @@ The consuming constructions use this interface as follows. Layer 7 §7.3: Define
 
 **Acceptance.** Fixed grading and fixed V distinguish neutral objects from arbitrary variations.
 
-*Needs:* §2.1; §4.4; §2.5; VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting.
+*Needs:* §2.1; §4.4; §2.5; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting.
 
 ### 7.2 Tannakian structure of Hodge families
 
@@ -1151,7 +1151,7 @@ Construct graded kernels and images; the constant-slope theorem makes their latt
 
 **Acceptance.** Fibrewise finite freeness is not used as a substitute for a family theorem.
 
-*Needs:* §7.1; §2.3; MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8; VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting; MotivesAndAlgebraicCycles §§6.1–6.2; MotivesAndAlgebraicCycles §6.8; MotivesAndAlgebraicCycles §6.3.
+*Needs:* §7.1; §2.3; MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting; MotivesAndAlgebraicCycles §§6.1–6.2; MotivesAndAlgebraicCycles §6.8; MotivesAndAlgebraicCycles §6.3.
 
 ### 7.3 The Hodge period domain
 
@@ -1259,8 +1259,8 @@ A Hodge family need not carry a global isocrystal frame. Its constant-slope bund
 - `TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`.
 - Layer 2.
 - Layer 4.
-- VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems.
-- VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting.
+- VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems.
+- VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting.
 - MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8.
 - MotivesAndAlgebraicCycles §§6.1–6.2.
 - MotivesAndAlgebraicCycles §6.8.
@@ -2097,7 +2097,7 @@ Consumed sections: BunGAndNewtonStrata §0.6; BunGAndNewtonStrata §1.8; BunGAnd
 
 Use finite-dimensional slope decompositions, reversal of Newton slope by the isocrystal-to-bundle functor, full bundle classification, fixed-slope abelianness, Hom/Ext computations and relative slope-zero local systems and constant-slope local triviality.
 
-Consumed sections: VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification of finite isocrystals; VectorBundlesAndIsocrystals Layer 1, Tensor and dual calculus for isocrystals; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystals Layer 2, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals Layer 4, Geometric classification of vector bundles; VectorBundlesAndIsocrystals Layer 4, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals Layer 4, Hom and extension calculus for geometric bundles; VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting; VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems.
+Consumed sections: VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification of finite isocrystals; VectorBundlesAndIsocrystals Layer 1, Tensor and dual calculus for isocrystals; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystals Layer 2, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles; VectorBundlesAndIsocrystals §4.1, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals §4.2, Hom and extension calculus for geometric bundles; VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems.
 
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 

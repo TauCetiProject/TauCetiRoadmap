@@ -1296,7 +1296,7 @@ Refine eigenspace topology and construct full orbit products and their finite-je
 
 ### 6.1 Banach topology of Frobenius eigenspaces
 
-Refine the supplied equality B^(φ^h=π^d)=(B⁺)^(φ^h=π^d), for d≥0,h≥1 and the required residue constants, by its Banach E_h-topology. That topology and its independence of sufficiently small annular radii are imported from VectorBundlesAndIsocrystals Layer 3, Norm topology on twisted Frobenius invariants, for the finite projective Robba Frobenius module of the standard slope-d/h bundle. Prove here that for any 0<ρ<1 the compact fundamental interval [ρ,ρ^(1/q^h)] gives an equivalent norm. For d>0 the boundary quotient induces an algebraic E_h-linear isomorphism onto barB^(φ^h=π^d), whose inverse sends a lift x to lim_k π^(−kd)φ^(kh)(x). Transport the Banach topology through this isomorphism. The inherited boundary-valuation topology is discrete on the positive eigenspace and cannot replace it. Degree zero gives E_h and negative degrees give zero.
+Refine the supplied equality B^(φ^h=π^d)=(B⁺)^(φ^h=π^d), for d≥0,h≥1 and the required residue constants, by its Banach E_h-topology. That topology and its independence of sufficiently small annular radii are imported from VectorBundlesAndIsocrystals §3.2, Norm topology on twisted Frobenius invariants, for the finite projective Robba Frobenius module of the standard slope-d/h bundle. Prove here that for any 0<ρ<1 the compact fundamental interval [ρ,ρ^(1/q^h)] gives an equivalent norm. For d>0 the boundary quotient induces an algebraic E_h-linear isomorphism onto barB^(φ^h=π^d), whose inverse sends a lift x to lim_k π^(−kd)φ^(kh)(x). Transport the Banach topology through this isomorphism. The inherited boundary-valuation topology is discrete on the positive eigenspace and cannot replace it. Degree zero gives E_h and negative degrees give zero.
 
 For the E_h-scalar description assume F contains F_(q^h); otherwise use the corresponding unramified constant subfield actually present in F.
 
@@ -1309,7 +1309,7 @@ One proof route uses the following steps. Use the imported eigenvector compariso
 - The quotient-limit formula is for d>0. The norm is on the stated eigenspace with its usual local-field scalars, not the endpoint-1 ring topology.
 - For q=2, h=1,d=1 a nonzero quotient eigenvector has boundary value v₀=0; its inherited norm is 1. For d=0 the fixed space is E; for d=−1 it is 0.
 
-*Needs:* §1.15; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 0, Rank-one Frobenius twists and Homogeneous section ring; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 3, Norm topology on twisted Frobenius invariants.
+*Needs:* §1.15; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 0, Rank-one Frobenius twists and Homogeneous section ring; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; TauCetiRoadmap.VectorBundlesAndIsocrystals §3.2, Norm topology on twisted Frobenius invariants.
 
 ### 6.2 Coefficient and uniformizer transport of eigenvectors
 
@@ -2007,7 +2007,7 @@ One proof route uses the following steps. Use the imported annular Frobenius-des
 - For Φ(e)=π⁻¹e, deg=−v_π(π⁻¹)=1; for the dual the degree is −1 and their tensor degree is 0. Only the degree-zero geometric line has a one-dimensional fixed E-space.
 - For c in F×, the line with Φ(e)=[c]⁻¹e has degree −v_π([c]⁻¹)=0; over C its fixed line is E·[w]e with w^(q−1)=c, and its character is σ↦σ(w)/w, valued in μ_(q−1)=𝔽_q×⊂E× and trivial exactly when c is a (q−1)-st power in F. For q=2 every such class is trivial, as 𝔽₂×=1; for q=3, F the completed perfection of 𝔽₃((t)) and c=t, w²=t has no solution in F since 1/2 is not in ℤ[1/3], so the class has order 2. A model reading the class off c alone, without the (q−1)-st power quotient, would separate c=t from c=t·s² for s in F×.
 
-*Needs:* §10.5; §6.5; §9.4; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 2, Annular Frobenius descent for bundles; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 4, Classification and Hom/Ext calculations; §1.3.
+*Needs:* §10.5; §6.5; §9.4; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 2, Annular Frobenius descent for bundles; TauCetiRoadmap.VectorBundlesAndIsocrystals §4.2, Classification and Hom/Ext calculations; §1.3.
 
 ### 10.7 Every positive Frobenius line presents the same curve
 

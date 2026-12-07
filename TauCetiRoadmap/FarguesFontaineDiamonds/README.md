@@ -1003,7 +1003,7 @@ and identifies its data with the cyclic relation.
 Curves for general coefficient fields, arbitrary perfectoid bases and ramified
 Witt coefficients, with their marked-untilt Cartier divisors and `Div¹`, are
 VectorBundlesAndIsocrystals Layer 0 and RelativeFarguesFontaine Layers 2–4.
-Vector-bundle classification is VectorBundlesAndIsocrystals Layer 4, and
+Vector-bundle classification is VectorBundlesAndIsocrystals §4.2, and
 the effective divisor moduli `Div^d` are its Layer 5, “Effective divisors and projective sections”. `Bun_G` is
 BunGAndNewtonStrata Layer 2. These roadmaps consume this one; see Downstream
 consumers. The fixed curve diamond is distinct from the moduli quotient
