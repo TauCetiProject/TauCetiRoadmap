@@ -4266,6 +4266,128 @@ counterexample, built from an uncountable inverse limit, from Ribes–Zalesskii 
 - *towerSplit_nonsplit_not_tower* (non-example) — the Ribes–Zalesskii [RZ] open surjection without
   continuous section is, by this lemma, not of tower form.
 
+**The sites of finite and profinite G-sets.** (*profinite-g-sets-site*) Let `G` be a topological
+group. The definitions below make sense for every `G`; every theorem about them takes `G`
+profinite (compact, Hausdorff and totally disconnected), the case of [PH]. `G-fsets` is the
+category of finite discrete sets with continuous `G`-action, with coverings the jointly surjective
+families (`FiniteGSet.site`, on Mathlib's `ContAction FintypeCat G`). `G-pfsets` is the category
+of profinite sets with continuous `G`-action and continuous `G`-maps (`ProfiniteGSet`, Mathlib's
+`ContAction Profinite G`, with underlying spaces and maps `carrier`, `carrierMap`); fibre products
+exist and are computed on underlying sets (`ProfiniteGSet.hasPullbacks`). For `G` profinite every
+object is a cofiltered limit of finite `G`-sets (quotients by open `G`-invariant equivalence
+relations), and `ProfiniteGSet.equivPro : G-pfsets ≃ Pro(G-fsets)`, `Pro(C) = (Ind Cᵒᵖ)ᵒᵖ` over
+Mathlib's `Ind`, restricts on finite `G`-sets to the Yoneda embedding
+(`FiniteGSet.equivPro_toProfiniteGSet`, through the inclusion `FiniteGSet.toProfiniteGSet`).
+
+A `G`-map `S_1 → S` lies in `surjPullbacks` if it is the pullback of a surjection of finite
+`G`-sets along a `G`-map `S → B`; it is *`G`-étale* (`IsGEtale`) if it is the pullback of a map of
+finite `G`-sets along some `S → B` with `B` finite; and it is a *`G`-tower* (`IsGTower`) if
+`S_1 = lim_{μ<λ} S_μ` with `S_0 = S` and each `S_μ → S_{<μ} := lim_{μ'<μ} S_{μ'}` in
+`surjPullbacks`, i.e. its opposite is a Mathlib transfinite composition of opposites of
+`surjPullbacks`. Prove `IsGTower.comp`: towers of lengths `λ₂` and `λ₁` compose to a tower of
+length `λ₂ + λ₁`. A family `{f_i : S_i → S}` is a (corrected) covering if `S = ⋃ f_i(S_i)` and
+each `f_i` is a `G`-tower followed by a `G`-étale map (`ProfiniteGSet.pretopology`); these replace
+the printed Definition 3.4 (all jointly surjective families of open maps). They form a
+pretopology, for every topological group `G`: an isomorphism is a tower of length one followed by
+the identity, which is `G`-étale as the pullback of the identity of the point; base change keeps
+towers (fibre products commute with limits) and `G`-étale maps (pasting of pullbacks); and for
+transitivity a composite `t' ≫ e' ≫ t ≫ e` (towers `t, t'`, `G`-étale `e, e'`) is brought to the
+form tower followed by `G`-étale by `IsGTower.comp` and two facts: (i) a composite of two `G`-étale
+maps is `G`-étale, since a `G`-map from `S ×_B A` to a finite `G`-set `B'` is pulled back from the
+finite `G`-set of maps `A → B' ⊔ {∗}`; (ii) `e' ≫ t = t'' ≫ e''` for `e'` `G`-étale and `t` a
+tower, by transfinite induction on the length of `t`: at a limit stage the classifying map to a
+finite `G`-set factors through an earlier stage, the projections of a tower being surjective, and
+at a successor stage `e'` followed by the last step is a composite of two `G`-étale maps. The
+`G`-étale factor is the reading of the erratum's "similar condition" under which a disjoint union
+is covered by its summands. For a topological `G`-module `M`, `F_M(S) := Hom_cont,G(S, M)` is a
+sheaf of abelian groups on `G-pfsets` (`ProfiniteGSet.sheafF`: members of a covering are open
+maps, a tower being a limit of open surjections, so continuity glues) with the value equivalence
+`sheafF_apply` and the laws `sheafF_apply_add` (pointwise addition) and `sheafF_apply_map`
+(restriction by precomposition). For trivial `G` the forgetful functor is an equivalence
+`ProfiniteGSet.forgetTrivial : G-pfsets ≃ Profinite`. For `G` profinite and a closed subgroup `H`,
+normal or not, `ProfiniteGSet.quotient G H` is `G/H` with left translation
+(`totallyDisconnectedSpace_quotient`; Tau Ceti's `QuotientGroup.instTotallyDisconnectedSpace`
+covers closed normal subgroups only), `quotientMap` is `gH ↦ gK` for `H ⊆ K`, `pt = G/G`,
+`regular = G/1` and `toPt : G → pt`. The inclusion of `G-fsets` preserves coverings
+(`FiniteGSet.site_le_pretopology`). ([PH] §3, Def. 3.4, p. 13; [PH] §3, proof of Prop. 3.5, p. 14;
+[PH] §3, after Lem. 3.6, p. 14; [PH erratum] item (1), p. 1.) *Needs:* AdicSpacesPartII R0.19.9
+(pro-categories); Mathlib `Profinite`, `ContAction`, `CategoryTheory.Ind`,
+`CategoryTheory.Pretopology`, `CategoryTheory.MorphismProperty.transfiniteCompositions`; Tau Ceti
+`QuotientGroup.instTotallyDisconnectedSpace`. README only (no Lean declaration).
+
+**Checks.**
+
+- *ProfiniteGSet.test_FM_on_G* (computation) — evaluation at the identity coset is a bijection
+  `F_M(G) → M`, with inverse `m ↦ (g ↦ g·m)`, and evaluation at the point is injective on
+  `F_M(pt)` with image `M^G` (not `M`). For the trivial action on `M = 𝔽₂` and `G = ℤ/2`, `F_M(G)`
+  has two elements, whereas `C(G, M)` has four (*regular_action_two* compares the cardinality
+  of the actual `sheafF` value with that of continuous maps from `ProfiniteGSet.regular G`).
+- *sheafF_empty* (degenerate) — `F_M(∅)` is a singleton.
+- *sheafF_add_values* (computation) — take discrete `G = Multiplicative (ZMod 2)` and
+  `M = ZMod 2` with trivial action. Let `x, y ∈ F_M(regular G)` correspond under
+  `sheafF_apply` to the constant functions `0, 1`. Evaluation at the identity coset,
+  which identifies `F_M(regular G)` with `M`, sends `x + y` to `1` and `y + y` to `0`.
+- *sheafF_restriction_values* (computation) — for the same `G` and `M`, restrict the
+  section of `F_M(pt G)` represented by the constant function `1` along `toPt G`.
+  Its values at the identity coset and at the coset of `Multiplicative.ofAdd 1`
+  in `regular G` are both `1`.
+- *sheafF_restriction_to_regular* (contravariance) — restricting `x ∈ F_M(pt)` along `G → pt`
+  gives the constant function on `G` with value `x(pt)`.
+- *ProfiniteGSet.test_summands* (degenerate) — for `G` trivial and profinite `S_1, S_2`, the summand
+  inclusions `{S_1 → S_1 ⊔ S_2, S_2 → S_1 ⊔ S_2}` form a covering; the empty family covers the
+  empty set.
+- *ProfiniteGSet.test_trivial_group* (compatibility) — for `G = 1` the category is equivalent to
+  `Profinite`, and every covering family of a profinite set has continuous sections locally on a
+  finite clopen cover.
+- *ProfiniteGSet.test_nonsplit* (non-example) — for `G = 1` an open continuous surjection of
+  profinite sets without continuous section (`Profinite.exists_isOpenMap_surjective_not_split`) is
+  not a covering, although it was one for the printed Definition 3.4.
+- *ProfiniteGSet.test_G_to_pt* (characterisation) — for every profinite `G`, `{G → pt}` is a
+  covering (see *profinite-group-tower*); for `G = ℤ_p` it is the tower with steps
+  `ℤ/p^{n+1} → ℤ/p^n`; for every nontrivial `G`, for instance `ℤ/2` acting on itself by
+  translation, `G → pt` has no `G`-equivariant section, so coverings need not split equivariantly.
+- *finite_gset_identity* (degenerate) — `𝟙_S` lies in `surjPullbacks`, is `G`-étale and is a
+  `G`-tower (the pullback of the identity of the point).
+- *finite_gset_regular_to_point* (computation) — for finite discrete `G`, `G → pt` lies in
+  `surjPullbacks`, is `G`-étale and is a tower with one step.
+- *finite_gset_infinite_regular_to_point* (non-example) — for infinite profinite `G` (for instance
+  `ℤ_p`), `G → pt` is a `G`-tower but neither `G`-étale nor in `surjPullbacks`: a pullback of a
+  map of finite `G`-sets to the point is finite.
+- *finite_gset_empty_to_point* (negative control) — `∅ → pt` is `G`-étale but neither in
+  `surjPullbacks` nor a tower: towers are surjective.
+- *quotient_point* (degenerate: `G/G` is one point), *quotient_regular* (computation: the cosets of
+  `g` and `h` in `G/1` agree iff `g = h`), *quotient_map_values* (two-term convention:
+  `quotientMap` sends the coset of `g` in `G/H` to the coset of `g` in `G/K`).
+- *quotient_map_comp* (composition of towers) — `G/H → G/K → G/L` is a `G`-tower, by
+  `IsGTower.comp`, and equals `G/H → G/L` on points.
+- *equivPro_finite* (compatibility) — on finite `G`-sets `equivPro` is the Yoneda embedding of
+  `G-fsets` into its pro-category (`FiniteGSet.equivPro_toProfiniteGSet`). When formalised, the
+  check takes the regular action of discrete `G = ℤ/2` on itself: its image is isomorphic
+  to its constant pro-object and has exactly two endomorphisms, the identity and
+  translation. Replacing equivariant maps by arbitrary maps would give four.
+- *equivPro_empty* (degenerate) — for `G = ℤ/2`, the empty finite action maps to the
+  constant empty pro-object. There is no arrow to it from the image of the point.
+- *equivPro_trivial* (unfolding; degenerate) — for `G = 1`, `forgetTrivial` and `equivPro` give
+  `Profinite ≃ Pro(finite sets)`.
+- *equivPro_needs_compact* (non-example) — for `G = ℤ` discrete, the profinite `ℤ`-set
+  `ℤ ∪ {∞}` (one-point compactification, translation, `∞` fixed) has only constant `ℤ`-maps to
+  finite `ℤ`-sets (such a map is eventually constant, hence fixed by the generator), so it is not
+  a cofiltered limit of finite `ℤ`-sets: compactness of `G` is needed for `equivPro`.
+  When formalised, the check asserts existence of an actual `ProfiniteGSet (Multiplicative ℤ)`
+  with a homeomorphism to `OnePoint ℤ`, pins translation at every integer and at
+  infinity, and requires every map to every finite action to be constant. In
+  particular such maps cannot separate the distinct points `0` and `∞`.
+- *forgetTrivial_inverse_carrier* (computation) — the inverse of `forgetTrivial` sends `T` to a
+  profinite set with trivial action homeomorphic to `T`.
+- *forget_not_full* (non-example) — for nontrivial `G` the forgetful functor `G-pfsets ⥤ Profinite`
+  is not full: a constant map `pt → G` is continuous but not a `G`-map.
+- *finiteGSet_site_surjection* (computation), *finiteGSet_site_empty* (degenerate),
+  *finiteGSet_site_nonempty* (non-example) — in `FiniteGSet.site` a surjective `G`-map generates a
+  covering sieve; the empty sieve covers the empty `G`-set and no nonempty one.
+- *toProfiniteGSet_finite* (computation), *toProfiniteGSet_fullyFaithful* (compatibility),
+  *toProfiniteGSet_not_essSurj* (non-example) — `FiniteGSet.toProfiniteGSet` has finite values, is
+  fully faithful, and for infinite profinite `G` misses `G` itself.
+
 **Profinite groups are towers.** (*profinite-group-tower*) Let `G` be a profinite group, with no
 countability assumption (for `G` countably based one may take `λ = ω`). (a)
 There are an ordinal `λ` and decreasing closed normal subgroups `N_μ` (`μ < λ`) with `N_0 = G`,
@@ -4453,6 +4575,32 @@ discrete `G`-module `M` is `S ↦ Hom_cont,G(S, M)` (check *nu_pullback_discrete
 Mathlib `CategoryTheory.Functor.IsContinuous`, `CategoryTheory.Functor.sheafPushforwardContinuous`,
 `CategoryTheory.Functor.sheafPullback`, `CategoryTheory.presheafToSheaf`. README only (no Lean declaration).
 
+**Coherence of the pro-étale topos.** (*proetale-coherence*) (i) If `U = lim U_i → X` is a
+pro-étale presentation with all `U_i` affinoid, `U` is a quasi-compact object of `X_proét` (every
+covering sieve contains a finite covering family; fewer coverings only make this easier). (ii) The
+class `B_X` of such `U` for which `U → X` factors through an affinoid open of `X` is generating.
+For `U, V, W ∈ B_X` and maps `U → W ← V`, the fibre product belongs to `B_X`.
+This does not assert closure under products over arbitrary `X`: two affinoid opens in a
+non-quasi-separated `X` can have non-quasi-compact intersection. (iii) Every member of `B_X` is coherent (quasi-compact and
+quasi-separated) and `Sh(X_proét)` is an algebraic topos in the sense of AdicSpacesPartII R0.19.10
+(SGA 4 VI 2.3) ([PH] §3, Prop. 3.12(i)–(iii) and proof of (iii), pp. 17–18). The Kummer tower over
+the torus lies in `B_X` and is coherent (check *coherence_kummer*). *Needs:* *pro-etale-site-corrected*,
+*pro-etale-base-change*, *pro-etale-finite-limits*, *corrected-covers-pretopology*;
+AdicSpacesPartII §§R0.19.6 and R0.19.10 (cofiltered spectral limits and algebraic topoi);
+AdicSpacesPartII §R0.7 (affinoid fibre products); Tau Ceti `TauCeti.ValuationSpectrum.spectralSpace_spa_of_pairOfDefinition`. README only (no Lean declaration).
+
+**Quasi-compactness is detected on underlying spaces.** (*proetale-quasicompactness-detection*)
+(iv) `U ∈ X_proét` is quasi-compact (resp. quasi-separated) iff `|U|` is. (v) If `U → V` is an
+inverse limit of finite étale surjections, `U` is quasi-compact (resp. quasi-separated) iff `V` is.
+(vi) A morphism `f` of `X_proét` is quasi-compact (resp. quasi-separated) iff `|f|` is. (vii)
+`X_proét` is quasi-separated (resp. coherent) iff `|X|` is. If `X` is quasi-separated, the full
+subcategory `X_proét^qc` of quasi-compact objects with the induced coverings has the same topos as
+`X_proét` (Mathlib `CategoryTheory.Functor.IsDenseSubsite`) ([PH] §3, Prop. 3.12(iv)–(vii) and
+after Prop. 3.12, pp. 17–18). For `X` affinoid `X_proét` is coherent; for the open unit disc it is
+not quasi-compact (check *qcDetection_affinoid_disc*). *Needs:* *proetale-coherence*,
+*pro-etale-site-corrected*, *pro-etale-quasicompact-opens*; AdicSpacesPartII R0.19.6 and R0.19.10; Mathlib
+`CategoryTheory.Functor.IsDenseSubsite`. README only (no Lean declaration).
+
 **Sections of ν^*F on qcqs objects.** (*nu-pullback-sections-qcqs*) Let `F` be a sheaf of sets on
 `X_ét` and `U = lim U_j ∈ X_proét` quasi-compact and quasi-separated
 (see *proetale-quasicompactness-detection*), presented with
@@ -4525,7 +4673,7 @@ Cor. 6.6, p. 36; [PH erratum] item (1), p. 1). The perfectoid analogue `X × S`,
 pro-objects of `X_ét` for locally noetherian `X`, is a different
 one. *Needs:* *pro-etale-site-corrected*,
 *pro-etale-morphism*, *pro-etale-base-change*, *finite-etale-tower*, *profinite-group-tower*,
-*transfinite-tower-splitting*, *pro-finite-etale-site-corrected*; AdicSpacesPartII R0.19.9;
+*transfinite-tower-splitting*; AdicSpacesPartII R0.19.9;
 Mathlib `Profinite`. README only (no Lean declaration).
 
 **Checks.**
@@ -4746,127 +4894,8 @@ checks the actual valuation comap and its agreement with `threeCycle ≫ threeCy
 
 ### A1.13 profinite G-sets and the pro-finite-étale site
 
-**The sites of finite and profinite G-sets.** (*profinite-g-sets-site*) Let `G` be a topological
-group. The definitions below make sense for every `G`; every theorem about them takes `G`
-profinite (compact, Hausdorff and totally disconnected), the case of [PH]. `G-fsets` is the
-category of finite discrete sets with continuous `G`-action, with coverings the jointly surjective
-families (`FiniteGSet.site`, on Mathlib's `ContAction FintypeCat G`). `G-pfsets` is the category
-of profinite sets with continuous `G`-action and continuous `G`-maps (`ProfiniteGSet`, Mathlib's
-`ContAction Profinite G`, with underlying spaces and maps `carrier`, `carrierMap`); fibre products
-exist and are computed on underlying sets (`ProfiniteGSet.hasPullbacks`). For `G` profinite every
-object is a cofiltered limit of finite `G`-sets (quotients by open `G`-invariant equivalence
-relations), and `ProfiniteGSet.equivPro : G-pfsets ≃ Pro(G-fsets)`, `Pro(C) = (Ind Cᵒᵖ)ᵒᵖ` over
-Mathlib's `Ind`, restricts on finite `G`-sets to the Yoneda embedding
-(`FiniteGSet.equivPro_toProfiniteGSet`, through the inclusion `FiniteGSet.toProfiniteGSet`).
-
-A `G`-map `S_1 → S` lies in `surjPullbacks` if it is the pullback of a surjection of finite
-`G`-sets along a `G`-map `S → B`; it is *`G`-étale* (`IsGEtale`) if it is the pullback of a map of
-finite `G`-sets along some `S → B` with `B` finite; and it is a *`G`-tower* (`IsGTower`) if
-`S_1 = lim_{μ<λ} S_μ` with `S_0 = S` and each `S_μ → S_{<μ} := lim_{μ'<μ} S_{μ'}` in
-`surjPullbacks`, i.e. its opposite is a Mathlib transfinite composition of opposites of
-`surjPullbacks`. Prove `IsGTower.comp`: towers of lengths `λ₂` and `λ₁` compose to a tower of
-length `λ₂ + λ₁`. A family `{f_i : S_i → S}` is a (corrected) covering if `S = ⋃ f_i(S_i)` and
-each `f_i` is a `G`-tower followed by a `G`-étale map (`ProfiniteGSet.pretopology`); these replace
-the printed Definition 3.4 (all jointly surjective families of open maps). They form a
-pretopology, for every topological group `G`: an isomorphism is a tower of length one followed by
-the identity, which is `G`-étale as the pullback of the identity of the point; base change keeps
-towers (fibre products commute with limits) and `G`-étale maps (pasting of pullbacks); and for
-transitivity a composite `t' ≫ e' ≫ t ≫ e` (towers `t, t'`, `G`-étale `e, e'`) is brought to the
-form tower followed by `G`-étale by `IsGTower.comp` and two facts: (i) a composite of two `G`-étale
-maps is `G`-étale, since a `G`-map from `S ×_B A` to a finite `G`-set `B'` is pulled back from the
-finite `G`-set of maps `A → B' ⊔ {∗}`; (ii) `e' ≫ t = t'' ≫ e''` for `e'` `G`-étale and `t` a
-tower, by transfinite induction on the length of `t`: at a limit stage the classifying map to a
-finite `G`-set factors through an earlier stage, the projections of a tower being surjective, and
-at a successor stage `e'` followed by the last step is a composite of two `G`-étale maps. The
-`G`-étale factor is the reading of the erratum's "similar condition" under which a disjoint union
-is covered by its summands. For a topological `G`-module `M`, `F_M(S) := Hom_cont,G(S, M)` is a
-sheaf of abelian groups on `G-pfsets` (`ProfiniteGSet.sheafF`: members of a covering are open
-maps, a tower being a limit of open surjections, so continuity glues) with the value equivalence
-`sheafF_apply` and the laws `sheafF_apply_add` (pointwise addition) and `sheafF_apply_map`
-(restriction by precomposition). For trivial `G` the forgetful functor is an equivalence
-`ProfiniteGSet.forgetTrivial : G-pfsets ≃ Profinite`. For `G` profinite and a closed subgroup `H`,
-normal or not, `ProfiniteGSet.quotient G H` is `G/H` with left translation
-(`totallyDisconnectedSpace_quotient`; Tau Ceti's `QuotientGroup.instTotallyDisconnectedSpace`
-covers closed normal subgroups only), `quotientMap` is `gH ↦ gK` for `H ⊆ K`, `pt = G/G`,
-`regular = G/1` and `toPt : G → pt`. The inclusion of `G-fsets` preserves coverings
-(`FiniteGSet.site_le_pretopology`). ([PH] §3, Def. 3.4, p. 13; [PH] §3, proof of Prop. 3.5, p. 14;
-[PH] §3, after Lem. 3.6, p. 14; [PH erratum] item (1), p. 1.) *Needs:* AdicSpacesPartII R0.19.9
-(pro-categories); Mathlib `Profinite`, `ContAction`, `CategoryTheory.Ind`,
-`CategoryTheory.Pretopology`, `CategoryTheory.MorphismProperty.transfiniteCompositions`; Tau Ceti
-`QuotientGroup.instTotallyDisconnectedSpace`. README only (no Lean declaration).
-
-**Checks.**
-
-- *ProfiniteGSet.test_FM_on_G* (computation) — evaluation at the identity coset is a bijection
-  `F_M(G) → M`, with inverse `m ↦ (g ↦ g·m)`, and evaluation at the point is injective on
-  `F_M(pt)` with image `M^G` (not `M`). For the trivial action on `M = 𝔽₂` and `G = ℤ/2`, `F_M(G)`
-  has two elements, whereas `C(G, M)` has four (*regular_action_two* compares the cardinality
-  of the actual `sheafF` value with that of continuous maps from `ProfiniteGSet.regular G`).
-- *sheafF_empty* (degenerate) — `F_M(∅)` is a singleton.
-- *sheafF_add_values* (computation) — take discrete `G = Multiplicative (ZMod 2)` and
-  `M = ZMod 2` with trivial action. Let `x, y ∈ F_M(regular G)` correspond under
-  `sheafF_apply` to the constant functions `0, 1`. Evaluation at the identity coset,
-  which identifies `F_M(regular G)` with `M`, sends `x + y` to `1` and `y + y` to `0`.
-- *sheafF_restriction_values* (computation) — for the same `G` and `M`, restrict the
-  section of `F_M(pt G)` represented by the constant function `1` along `toPt G`.
-  Its values at the identity coset and at the coset of `Multiplicative.ofAdd 1`
-  in `regular G` are both `1`.
-- *sheafF_restriction_to_regular* (contravariance) — restricting `x ∈ F_M(pt)` along `G → pt`
-  gives the constant function on `G` with value `x(pt)`.
-- *ProfiniteGSet.test_summands* (degenerate) — for `G` trivial and profinite `S_1, S_2`, the summand
-  inclusions `{S_1 → S_1 ⊔ S_2, S_2 → S_1 ⊔ S_2}` form a covering; the empty family covers the
-  empty set.
-- *ProfiniteGSet.test_trivial_group* (compatibility) — for `G = 1` the category is equivalent to
-  `Profinite`, and every covering family of a profinite set has continuous sections locally on a
-  finite clopen cover.
-- *ProfiniteGSet.test_nonsplit* (non-example) — for `G = 1` an open continuous surjection of
-  profinite sets without continuous section (`Profinite.exists_isOpenMap_surjective_not_split`) is
-  not a covering, although it was one for the printed Definition 3.4.
-- *ProfiniteGSet.test_G_to_pt* (characterisation) — for every profinite `G`, `{G → pt}` is a
-  covering (see *profinite-group-tower*); for `G = ℤ_p` it is the tower with steps
-  `ℤ/p^{n+1} → ℤ/p^n`; for every nontrivial `G`, for instance `ℤ/2` acting on itself by
-  translation, `G → pt` has no `G`-equivariant section, so coverings need not split equivariantly.
-- *finite_gset_identity* (degenerate) — `𝟙_S` lies in `surjPullbacks`, is `G`-étale and is a
-  `G`-tower (the pullback of the identity of the point).
-- *finite_gset_regular_to_point* (computation) — for finite discrete `G`, `G → pt` lies in
-  `surjPullbacks`, is `G`-étale and is a tower with one step.
-- *finite_gset_infinite_regular_to_point* (non-example) — for infinite profinite `G` (for instance
-  `ℤ_p`), `G → pt` is a `G`-tower but neither `G`-étale nor in `surjPullbacks`: a pullback of a
-  map of finite `G`-sets to the point is finite.
-- *finite_gset_empty_to_point* (negative control) — `∅ → pt` is `G`-étale but neither in
-  `surjPullbacks` nor a tower: towers are surjective.
-- *quotient_point* (degenerate: `G/G` is one point), *quotient_regular* (computation: the cosets of
-  `g` and `h` in `G/1` agree iff `g = h`), *quotient_map_values* (two-term convention:
-  `quotientMap` sends the coset of `g` in `G/H` to the coset of `g` in `G/K`).
-- *quotient_map_comp* (composition of towers) — `G/H → G/K → G/L` is a `G`-tower, by
-  `IsGTower.comp`, and equals `G/H → G/L` on points.
-- *equivPro_finite* (compatibility) — on finite `G`-sets `equivPro` is the Yoneda embedding of
-  `G-fsets` into its pro-category (`FiniteGSet.equivPro_toProfiniteGSet`). When formalised, the
-  check takes the regular action of discrete `G = ℤ/2` on itself: its image is isomorphic
-  to its constant pro-object and has exactly two endomorphisms, the identity and
-  translation. Replacing equivariant maps by arbitrary maps would give four.
-- *equivPro_empty* (degenerate) — for `G = ℤ/2`, the empty finite action maps to the
-  constant empty pro-object. There is no arrow to it from the image of the point.
-- *equivPro_trivial* (unfolding; degenerate) — for `G = 1`, `forgetTrivial` and `equivPro` give
-  `Profinite ≃ Pro(finite sets)`.
-- *equivPro_needs_compact* (non-example) — for `G = ℤ` discrete, the profinite `ℤ`-set
-  `ℤ ∪ {∞}` (one-point compactification, translation, `∞` fixed) has only constant `ℤ`-maps to
-  finite `ℤ`-sets (such a map is eventually constant, hence fixed by the generator), so it is not
-  a cofiltered limit of finite `ℤ`-sets: compactness of `G` is needed for `equivPro`.
-  When formalised, the check asserts existence of an actual `ProfiniteGSet (Multiplicative ℤ)`
-  with a homeomorphism to `OnePoint ℤ`, pins translation at every integer and at
-  infinity, and requires every map to every finite action to be constant. In
-  particular such maps cannot separate the distinct points `0` and `∞`.
-- *forgetTrivial_inverse_carrier* (computation) — the inverse of `forgetTrivial` sends `T` to a
-  profinite set with trivial action homeomorphic to `T`.
-- *forget_not_full* (non-example) — for nontrivial `G` the forgetful functor `G-pfsets ⥤ Profinite`
-  is not full: a constant map `pt → G` is continuous but not a `G`-map.
-- *finiteGSet_site_surjection* (computation), *finiteGSet_site_empty* (degenerate),
-  *finiteGSet_site_nonempty* (non-example) — in `FiniteGSet.site` a surjective `G`-map generates a
-  covering sieve; the empty sieve covers the empty `G`-set and no nonempty one.
-- *toProfiniteGSet_finite* (computation), *toProfiniteGSet_fullyFaithful* (compatibility),
-  *toProfiniteGSet_not_essSurj* (non-example) — `FiniteGSet.toProfiniteGSet` has finite values, is
-  fully faithful, and for infinite profinite `G` misses `G` itself.
+The sites of finite and profinite `G`-sets, with their corrected coverings, are A1.11's
+*profinite-g-sets-site*.
 
 **Open surjections of profinite G-sets.** (*open-surjection-profinite-structure*) Let `S → S'` be
 an open surjective map in `G-pfsets`, no covering notion being involved.
@@ -5128,33 +5157,10 @@ space `ℕ` is not compact), so `X_proét ≠ X_profét` as categories (check *m
 - *AdicSpace_ProFiniteEtaleSite_IsEtale_empty_map* (degenerate) — The empty-to-point finite map is étale, despite being nonsurjective.
 - *AdicSpace_ProFiniteEtaleSite_IsEtale_cantor_projection_excluded* (non-example) — The Cantor-to-point projection is not étale; allowing an arbitrary profinite fibre would incorrectly accept it.
 
-### A1.14 coherence and change of base field
+### A1.14 change of base field
 
-**Coherence of the pro-étale topos.** (*proetale-coherence*) (i) If `U = lim U_i → X` is a
-pro-étale presentation with all `U_i` affinoid, `U` is a quasi-compact object of `X_proét` (every
-covering sieve contains a finite covering family; fewer coverings only make this easier). (ii) The
-class `B_X` of such `U` for which `U → X` factors through an affinoid open of `X` is generating.
-For `U, V, W ∈ B_X` and maps `U → W ← V`, the fibre product belongs to `B_X`.
-This does not assert closure under products over arbitrary `X`: two affinoid opens in a
-non-quasi-separated `X` can have non-quasi-compact intersection. (iii) Every member of `B_X` is coherent (quasi-compact and
-quasi-separated) and `Sh(X_proét)` is an algebraic topos in the sense of AdicSpacesPartII R0.19.10
-(SGA 4 VI 2.3) ([PH] §3, Prop. 3.12(i)–(iii) and proof of (iii), pp. 17–18). The Kummer tower over
-the torus lies in `B_X` and is coherent (check *coherence_kummer*). *Needs:* *pro-etale-site-corrected*,
-*pro-etale-base-change*, *pro-etale-finite-limits*, *corrected-covers-pretopology*;
-AdicSpacesPartII §§R0.19.6 and R0.19.10 (cofiltered spectral limits and algebraic topoi);
-AdicSpacesPartII §R0.7 (affinoid fibre products); Tau Ceti `TauCeti.ValuationSpectrum.spectralSpace_spa_of_pairOfDefinition`. README only (no Lean declaration).
-
-**Quasi-compactness is detected on underlying spaces.** (*proetale-quasicompactness-detection*)
-(iv) `U ∈ X_proét` is quasi-compact (resp. quasi-separated) iff `|U|` is. (v) If `U → V` is an
-inverse limit of finite étale surjections, `U` is quasi-compact (resp. quasi-separated) iff `V` is.
-(vi) A morphism `f` of `X_proét` is quasi-compact (resp. quasi-separated) iff `|f|` is. (vii)
-`X_proét` is quasi-separated (resp. coherent) iff `|X|` is. If `X` is quasi-separated, the full
-subcategory `X_proét^qc` of quasi-compact objects with the induced coverings has the same topos as
-`X_proét` (Mathlib `CategoryTheory.Functor.IsDenseSubsite`) ([PH] §3, Prop. 3.12(iv)–(vii) and
-after Prop. 3.12, pp. 17–18). For `X` affinoid `X_proét` is coherent; for the open unit disc it is
-not quasi-compact (check *qcDetection_affinoid_disc*). *Needs:* *proetale-coherence*,
-*pro-etale-site-corrected*, *pro-etale-quasicompact-opens*; AdicSpacesPartII R0.19.6 and R0.19.10; Mathlib
-`CategoryTheory.Functor.IsDenseSubsite`. README only (no Lean declaration).
+The coherence of the pro-étale topos and the detection of quasi-compactness on underlying spaces
+are A1.12's *proetale-coherence* and *proetale-quasicompactness-detection*.
 
 **Étale descent along an algebraic extension.** (*etale-descent-along-algebraic-extension*) Let
 `K` be a complete nonarchimedean field with an open valuation subring `K⁺`, `X` a quasi-compact
@@ -5311,7 +5317,7 @@ corrected coverings of *profinite-g-sets-site* (a finite étale surjection has n
 through it by *geometric-point-etale-split* (iii)). Prove the intermediate
 *proetale-fibre-flat-basis*: for affinoid `X`, the full affinoid-presentation basis `B_X` of
 *proetale-coherence* is dense in `X_proét^qc`, contains the terminal object `X`, and is closed under
-finite limits computed in `X_proét`. Use A1.14's pullbacks over basis objects, with terminal object `X`,
+finite limits computed in `X_proét`. Use A1.12's pullbacks over basis objects, with terminal object `X`,
 to obtain this closure. The restricted functor `Φ_x|B_X` preserves these limits: products are
 computed on finite-stage geometric fibres, and the internal equalizer construction of
 *pro-etale-finite-limits* cuts out the equalizer on fibres by its open-and-closed stage subsets.
@@ -9947,7 +9953,7 @@ R0.19.8 owns *quasicompact-opens-in-limits-of-spectral-spaces*, R0.19.9 owns
 | Cofiltered limits of spectral spaces | AdicSpacesPartII R0.19.6 | Underlying spaces and finite-stage detection of pro-étale opens. |
 | Spectra of filtered colimits of Tate pairs | AdicSpacesPartII R0.19.7 | A1.2 approximation and A4.7 completed-tower spectra. |
 | Pro-categories and spectral realization | AdicSpacesPartII R0.19.9 | The pro-category of the étale site and its Hom formula. |
-| Quasi-compact objects and algebraic topoi | AdicSpacesPartII R0.19.10 | A1.14 coherence and A1.15 Deligne points. |
+| Quasi-compact objects and algebraic topoi | AdicSpacesPartII R0.19.10 | A1.12 coherence and A1.15 Deligne points. |
 
 A1.6 owns *etale-covering-reduction*; A1.6a owns *stable-basis-etale-vector-bundles*;
 A2.6a owns *analytification-etale-site*; A4.2a owns *finite-galois-descent-of-modules*.
