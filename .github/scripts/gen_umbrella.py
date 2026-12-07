@@ -1594,7 +1594,7 @@ def _blank(m: re.Match) -> str:
 # what joins two references of one list: commas, a joining word, another roadmap's name, a sign
 REF_JOIN = re.compile(r"[\s,*]*(?:(?P<word>and|or|&)\s+)?(?:[A-Z][\w-]*\s+)?(?:§§?\s?|Sections?\s+|[Ll]ayers?\s+)?")
 GAP_ASIDE = re.compile(r"\([^()]*\)|[()]")
-SECTION_ID = r"(?=[0-9A-Za-z.]*\d)[0-9A-Za-z](?:[0-9A-Za-z.]*[0-9A-Za-z])?"
+SECTION_ID = r"(?=[0-9A-Za-z.]*\d)[0-9A-Za-z](?:[0-9A-Za-z.]*[0-9A-Za-z])?" + COLON
 SECTION_RUN = re.compile(r"(?:§§?|\bSections?\b)\s?" + SECTION_ID + r"(?:\s*(?:,|\band\b|\bor\b|&|–|-)\s*(?:§\s?)?"
                          + SECTION_ID + ")*")
 

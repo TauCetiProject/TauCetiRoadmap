@@ -320,6 +320,15 @@ substitution; Alpha §1.2 for the topology.
             self.assertEqual((items[slug]["mark"], items[slug]["clauses"].get("held"), items[slug]["needs"]),
                              ("~", held, ["Alpha.1.1"]), slug)
 
+    def test_scoped_dependencies_with_colon_ids(self) -> None:
+        # a clause names its sections by their whole ids, colon suffix and all: each takes only its own supplier
+        work = "# Roadmap: work\n\n## Layer 2: work\n\n### 2.1:alpha First\n\n### 2.2:beta Second\n\n" \
+               "### Dependencies\n\n§2.1:alpha uses Alpha §1.1. §2.2:beta uses Zeta §1.1.\n"
+        root = self.tree("colon", {**SUPPLIERS, "Work": work}, goals={"Colon": goal(("Work", None))})
+        items = self.items(self.generate(root, "Colon"))
+        self.assertEqual({s: (i["mark"], i["needs"]) for s, i in items.items() if s.startswith("Work.")},
+                         {"Work.2.1-alpha": (" ", ["Alpha.1.1"]), "Work.2.2-beta": (" ", ["Zeta.1.1"])})
+
     def test_route_choice(self) -> None:
         # A needs B or C, B needs A, C is done: A is held for the choice, which creates no need, so no cycle is
         # reported; B needs A. A recorded `[x]` outranks the hold; once the README chooses, the hold goes.
