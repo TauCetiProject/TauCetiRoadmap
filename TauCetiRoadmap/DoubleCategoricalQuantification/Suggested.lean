@@ -5,19 +5,26 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib
 
 /-!
-# Quantification and modality in double categories of relations: target signatures
+# Quantification and modality in double categories of relations: proved sanity lemmas
 
 The roadmap is README.md; this file is not the roadmap. These are suggested
 forms, not an exhaustive checklist. The markdown specifies all required results.
 
+Every declaration below is proved: the file has no `sorry` and leaves no
+statement open. Its lemmas are sanity lemmas, the order-theoretic cores of
+README 0.4, 3.3, 3.4 and 5.3 and the dependent product of the model. The
+targets of the roadmap are in the README.
+
 ## What is stated here
 
 * README 1.1: `depProd`, the dependent product of a relation along a pair of
-  functions, with `gc_bicompl_depProd`. This is the one operator of the model
-  `RelDbl` that Mathlib does not have. Restriction is `Function.bicompl`,
-  extension is `Relation.Map` with `Relation.map_le_iff_le_bicompl`, and
-  possibility and necessity are `SetRel.preimage`, `SetRel.image` and
-  `SetRel.core` with `SetRel.image_core_gc`; none of these is restated.
+  functions, with `gc_bicompl_depProd`. On subsets of the product Mathlib has
+  it as `Set.kernImage (Prod.map f g)`, with `Set.preimage_kernImage`;
+  `depProd` is the curried form (`depProd_iff_mem_kernImage`), beside the
+  curried restriction `Function.bicompl` and extension `Relation.Map` with
+  `Relation.map_le_iff_le_bicompl`. Possibility and necessity are
+  `SetRel.preimage`, `SetRel.image` and `SetRel.core` with
+  `SetRel.image_core_gc`; none of these is restated.
 * The order-theoretic forms of four results, for Galois connections between
   lattices, to which the proofs for a flat equipment reduce after passing to
   the order quotients of the hom-categories: adjoint modalities of a preorder
@@ -78,6 +85,12 @@ functions (README 1.1, first Check): the right adjoint of restriction
 `n ↦ Function.bicompl n f g`. -/
 def depProd (f : A → X) (g : B → Y) (s : A → B → Prop) : X → Y → Prop :=
   fun x y => ∀ a b, f a = x → g b = y → s a b
+
+/-- `depProd` is the curried form of Mathlib's `Set.kernImage (Prod.map f g)`
+(README 1.1, first Check). -/
+theorem depProd_iff_mem_kernImage (f : A → X) (g : B → Y) (s : A → B → Prop) (x : X) (y : Y) :
+    depProd f g s x y ↔ (x, y) ∈ Set.kernImage (Prod.map f g) {p | s p.1 p.2} := by
+  simp [depProd, Set.kernImage]
 
 /-- Restriction is left adjoint to the dependent product (README 1.1). With
 `Relation.map_le_iff_le_bicompl` this is the chain `∐ ⊣ (f, g)^* ⊣ ∏` in the

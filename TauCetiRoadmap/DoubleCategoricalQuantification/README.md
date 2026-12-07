@@ -62,9 +62,10 @@ definition (DoubleCategoriesOfRelations 1.5) and is named as a hypothesis where 
 which is exactly where pullback squares are required to satisfy Beck–Chevalley. In a thin
 category the roadmap writes `m ≤ n` for the existence of a globular cell and `m ≅ n` for
 `m ≤ n` and `n ≤ m`; equalities between loose arrows in [La26] are isomorphisms in this sense,
-and every statement below is stated and proved up to isomorphism. Each subsection names the
-hypotheses it uses. Statements that hold in every equipment or every cartesian equipment are
-stated at that generality.
+and every statement below is stated and proved up to isomorphism. Where a hom-category is not
+assumed thin, as in 4.1 and 5.3, `m ≤ n` still asserts only that a globular cell `m ⇒ n`
+exists. Each subsection names the hypotheses it uses. Statements that hold in every equipment
+or every cartesian equipment are stated at that generality.
 
 **Double ologs.** A *double olog* is a small double category of relations
 (DoubleCategoriesOfRelations 5.1); [La26] adds that it is finitely presented. No definition or
@@ -96,7 +97,8 @@ The exponential of `p` by `m` in `D(x, y)` is written `m ⊃ p`; Lambert also wr
 
 **Converse.** `r° : y ⇸ x` is the converse, or reverse, of `r : x ⇸ y` in a double category
 of relations (DoubleCategoriesOfRelations 1.2). Lambert writes `r†` for the extension of the
-loose identity of the tabulator along its legs in exchanged order; 2.2 proves `r† ≅ r°`.
+loose identity of the tabulator along its legs in exchanged order; `r† ≅ r°` by
+DoubleCategoriesOfRelations 1.2 (see 2.2).
 
 **The model.** `RelDbl` is the double category of types, functions and relations of Equipments
 4.1. A predicate on `X` in `RelDbl` is a relation `X → PUnit → Prop`, identified with a subset
@@ -115,8 +117,8 @@ element of `S` and one outside it, and `5` to nothing.
 
 **Names.** Names in code font that are not Mathlib or Tau Ceti declarations are proposed names.
 `Suggested.lean` declares `depProd`, `gc_bicompl_depProd`, `u_le_of_le_l`,
-`u_le_u_u_of_l_l_le`, `inf_le_iff_le_pi`, `map_himp_of_frobenius`, `u_himp_le` and
-`l_inf_u_le`; the subsections that they belong to name them.
+`u_le_u_u_of_l_l_le`, `depProd_iff_mem_kernImage`, `inf_le_iff_le_pi`, `map_himp_of_frobenius`,
+`u_himp_le` and `l_inf_u_le`; the subsections that they belong to name them.
 
 ## Layer 0: predicates, possibility and adjoint modalities
 
@@ -320,8 +322,11 @@ consequence.
 - `RelDbl` has dependent products:
   `∏_{f,g} s = {(x, y) | ∀ a b, f a = x → g b = y → s a b}`. In Mathlib's terms restriction
   `(f, g)^* n` is `Function.bicompl n f g`, extension `∐_{f,g} m` is `Relation.Map m f g`, and
-  `∐_{f,g} ⊣ (f, g)^*` is `Relation.map_le_iff_le_bicompl`; the dependent product is `depProd`
-  of `Suggested.lean`, and `(f, g)^* ⊣ ∏_{f,g}` is `gc_bicompl_depProd` there.
+  `∐_{f,g} ⊣ (f, g)^*` is `Relation.map_le_iff_le_bicompl`. With relations written as subsets
+  of the product, restriction is `Set.preimage (Prod.map f g)`, the dependent product is
+  `Set.kernImage (Prod.map f g)` and `(f, g)^* ⊣ ∏_{f,g}` is `Set.preimage_kernImage`. The
+  curried form of the dependent product, beside `Function.bicompl` and `Relation.Map`, is
+  `depProd` of `Suggested.lean`, with `depProd_iff_mem_kernImage` and `gc_bicompl_depProd`.
 - In `RelDbl`, on predicates `∏_f ψ = Set.kernImage f ψ = {y | ∀ a, f a = y → a ∈ ψ}`, with
   `∐_f ⊣ f^* ⊣ ∏_f` given by `Set.image_preimage` and `Set.preimage_kernImage`, and for
   `m : X ⇸ Y`, `∏_{𝟙,!_Y} m = {x | ∀ y, m x y}`.
@@ -547,10 +552,9 @@ Prove `◇_r ⊣ □_r†` and `◇_r† ⊣ □_r`, by composing `∐_d ⊣ d^*
 `□_r` is, up to unique isomorphism, the right adjoint of `r† ⊙ −`; in particular it does not
 depend on the choice of tabulator.
 
-In a double category of relations prove `r† ≅ r°`, from `(f_!)° ≅ f^*`, `(f^*)° ≅ f_!` and
-`(m ⊙ n)° ≅ n° ⊙ m°` (DoubleCategoriesOfRelations 1.2), and that the tabulator of `r°` is the
-tabulator of `r` with its legs exchanged, so that the operator `□_{r°}` built from the
-tabulator of `r°` is the operator `□_r†` above.
+In a double category of relations, `r† ≅ r°` by DoubleCategoriesOfRelations 1.2, and by its
+2.1 the tabulator of `r°` is the tabulator of `r` with its legs exchanged, so that the operator
+`□_{r°}` built from the tabulator of `r°` is the operator `□_r†` above.
 
 **API.**
 
@@ -651,9 +655,10 @@ Let `D` be a double category of relations. For `m : x ⇸ y` define the *transpo
 m̂ := (m × U_y) ⊙ Δ_y^* ⊙ (!_y)_! : x × y ⇸ 1
 ```
 
-and prove that `m ↦ m̂` is an equivalence `D(x, y) ≌ Pred (x × y)` preserving `∧` and `⊤`.
-This is the transpose of BicategoriesOfRelations 2.5 for the loose bicategory
-(DoubleCategoriesOfRelations 1.1, 1.2), whose counit at `y` is `Δ_y^* ⊙ (!_y)_!`. Prove:
+By DoubleCategoriesOfRelations 1.2 and BicategoriesOfRelations 2.5, `m ↦ m̂` is an equivalence
+`D(x, y) ≌ Pred (x × y)` that preserves `∧` and `⊤` and is compatible with restriction:
+`((f, g)^* n)^ ≅ (f × g)^* n̂`. It is the transpose of the loose bicategory
+(DoubleCategoriesOfRelations 1.1), whose counit at `y` is `Δ_y^* ⊙ (!_y)_!`. Prove:
 
 1. `(U_x)^ ≅ Δ_x^* ⊙ (!_x)_! ≅ ∐_{Δ_x} ⊤`;
 2. for `p : x ⇸ x`, by Frobenius reciprocity (DoubleCategoriesOfRelations 1.4) applied to
@@ -671,9 +676,7 @@ exponentiable.
 
 **API.**
 
-- The transpose equivalence in double-categorical form and its compatibility with
-  restriction: `((f, g)^* n)^ ≅ (f × g)^* n̂`, and with extension:
-  `(∐_{f,g} m)^ ≅ ∐_{f × g} m̂`.
+- Compatibility of the transpose with extension: `(∐_{f,g} m)^ ≅ ∐_{f × g} m̂`.
 - The three statements, and the two-way rule `p ∧ U_x ≤ n ↔ p ≤ U_x ⊃ n`.
 
 **Checks.**
@@ -812,7 +815,7 @@ define *negation* `¬ p := p ⊃ ⊥` on each `D(x, y)`.
   and loose arrows the elements of the three-element chain `0 < h < 1` with `⊙ = ∧`, which is
   locally cartesian closed with local initial object `0`, `¬ h = 0` and `¬ ¬ h = 1`.
 
-*Needs:* 3.1; CartesianDoubleCategories 0.3, 1.3.
+*Needs:* 3.1, 3.4; 4.4, which does not use 4.1; CartesianDoubleCategories 0.3, 1.3.
 *Reference:* [La26, Definition 12.1, Remark 12.2, Lemma 12.3, Definition 12.4, Examples 12.5
 and 12.6]; Patterson [Pa23].
 
@@ -1048,8 +1051,9 @@ adjoint, in particular `□_r` of 2.2. Prove, for predicates `φ`, `ψ` on `y`:
 2. the axiom (K): `□ (φ ⊃ ψ) ≤ □ φ ⊃ □ ψ`;
 3. necessitation: if `⊤ ≤ φ` then `⊤ ≤ □ φ`.
 
-Dually, for a left adjoint `◇` in a cocartesian equipment, `◇ (φ ∨ ψ) ≅ ◇ φ ∨ ◇ ψ` and
-`◇ ⊥ ≅ ⊥`; and for an adjoint pair `◇ ⊣ □`, `◇ (φ ∧ □ ψ) ≤ ◇ φ ∧ ψ`.
+Dually, for a left adjoint `◇ : Pred x ⥤ Pred y` in a cocartesian equipment and predicates
+`φ`, `ψ` on `x`, `◇ (φ ∨ ψ) ≅ ◇ φ ∨ ◇ ψ` and `◇ ⊥ ≅ ⊥`; and for an adjoint pair `◇ ⊣ □`, a
+predicate `φ` on `x` and a predicate `ψ` on `y`, `◇ (φ ∧ □ ψ) ≤ ◇ φ ∧ ψ`.
 
 In a flat equipment (2) and the last inequality are, on order quotients, `u_himp_le` and
 `l_inf_u_le` of `Suggested.lean`.
@@ -1121,7 +1125,7 @@ Prove:
 - `∀ R.C ⊑ ∃ R.C` is not valid: in the running example with `C = Listed` it fails at `5` and
   at every element of `Y₀`, which are related to nothing.
 
-*Needs:* 5.2, 5.3, 4.1, 2.2, 0.1.
+*Needs:* 5.2, 5.3, 4.1, 2.2, 1.1, 0.1; DoubleCategoriesOfRelations 1.4.
 *Reference:* [La26, Definitions 14.4 and 14.5, Remark 14.6]; Baader et al. [BCMNP].
 
 ### Examples
@@ -1152,7 +1156,8 @@ Layer 5 needs Layers 0–4 and LogicFibrations Layers 1–4 and 6.5.
 The implementation belongs in `TauCeti/CategoryTheory/DoubleCategory/Quantification/`, with the
 relation model in `TauCeti/CategoryTheory/DoubleCategory/Examples/`. Names in `Suggested.lean`
 illustrate interfaces and are not mandated spellings. The model uses Mathlib's operators on
-relations listed in the supplier contract and adds to them only the dependent product.
+relations listed in the supplier contract, and adds to them only `depProd`, the curried form of
+`Set.kernImage (Prod.map f g)`.
 
 This roadmap owns: predicates of an equipment and the possibility operators; adjoint
 modalities; dependent products, their Beck–Chevalley condition and `∏`-double categories of
@@ -1206,11 +1211,14 @@ the comparison with division in 1.1, 1.3 and 2.2.
   `Mathlib/Logic/Function/Defs.lean` supplies `Function.bicompl`, the value of `(f, g)^*`.
 - `Mathlib/Data/Set/Operations.lean` supplies `Set.kernImage`, the value of `∏_f` on
   predicates of `RelDbl`; `Mathlib/Data/Set/Lattice/Image.lean` supplies `Set.image_preimage`
-  and `Set.preimage_kernImage`, the adjunctions `∐_f ⊣ f^* ⊣ ∏_f` on predicates.
+  and `Set.preimage_kernImage`, the adjunctions `∐_f ⊣ f^* ⊣ ∏_f` on predicates. For
+  relations written as subsets of the product, `Set.preimage (Prod.map f g)` and
+  `Set.kernImage (Prod.map f g)` are the values of `(f, g)^*` and `∏_{f,g}`, and
+  `Set.preimage_kernImage` is `(f, g)^* ⊣ ∏_{f,g}`.
 
-Beyond these Mathlib has no right adjoint to `Function.bicompl`, which is the dependent product
-`∏_{f,g}` on relations, no division of relations, no double categories and no description
-logic.
+Beyond these Mathlib has no curried form of the dependent product `∏_{f,g}` beside
+`Function.bicompl` and `Relation.Map`, no division of relations, no double categories and no
+description logic.
 
 ### From Equipments
 
