@@ -887,7 +887,7 @@ The proof proceeds as follows. Σ-primitive version first: lattice construction 
 ### 2.15 CM specialization and integral normalization of Beilinson–Flach classes
 
 The general geometric construction, moment and norm relations, and ordinary
-reciprocity theorem are supplied by **BeilinsonFlach §§1.1–1.2, 3.1–3.3 and
+reciprocity theorem are supplied by **BeilinsonFlach §§1.1–1.2, 3.1–3.3, 4.1–4.2 and
 5.1**. This subsection owns their CM-family specialization, Shapiro and critical
 twist, the source-specific extensions and the integral CW/CGS comparison below.
 Its notation is transported from the supplied cohomological lattice and
@@ -929,7 +929,7 @@ The interface is used in [§2.16](#216-explicit-reciprocity-for-beilinsonflach-c
 - With g the canonical CM family, T_g ≅ Ind^ℚ_K ℤ_p[[Γ_p]] (BST19), and Shapiro gives the identification over K used by Castella–Wan.
 - Fixed-form instance outside both family forms: for 11a1 at p = 3 with K = ℚ(√−2), a_3 = −1 is a 3-adic unit, D_K = −8 is prime to 3·11, 3 splits in K (−2 ≡ 1 mod 3), and ρ̄_(E,3) is irreducible on G_K: 5 is inert in K (−2 ≡ 3 mod 5 is a nonsquare), so Frob_5² ∈ G_K, and its characteristic polynomial X² − (a_5² − 2·5)X + 25 = X² + 9X + 25 ≡ X² + 1 mod 3 (a_5 = 1) is irreducible over 𝔽_3, so E[3] has no G_K-stable line. The CW form needs p > 3 and the FW form needs K ramified at a prime dividing 11; neither applies, and the fixed-form form is what supplies the class and the two reciprocity laws that §6.1 uses here.
 
-*Needs:* BeilinsonFlach §§1.1–1.2, 3.1–3.3, 4.1–4.2, 5.1; PadicFamilies §§4.0.1 and 4.1 (including the replacement control for the small-prime extension); SelmerIwasawaCohomology §§3.1, 3.2 and 3.5; EllipticCurves Layer 2.
+*Needs:* BeilinsonFlach §§1.1–1.2, 3.1–3.3, 4.1–4.2, 5.1; PadicFamilies §§4.0.1 and 4.1; SelmerIwasawaCohomology §§3.1, 3.2 and 3.5; EllipticCurves Layer 2.
 
 ### 2.16 Explicit reciprocity for Beilinson–Flach classes
 
@@ -2360,8 +2360,8 @@ Import GL2ModularityLifting §5.16 (Kisin's crystalline lifting over ℚ in the 
 
 Consume §§1.1–1.2 and 3.1–3.3 for the actual Eisenstein/Rankin–Eisenstein and
 Beilinson–Flach classes, geometric moments, norm relations and the specified
-smoothing/denominator comparison. Consume §§4.1 and 5.1 for the corrected
-ordinary differential pairing and the proved three-variable reciprocity law,
+smoothing/denominator comparison. Consume §§4.1–4.2 and 5.1 for the corrected
+ordinary differential pairing, the independently constructed three-variable analytic function and the proved three-variable reciprocity law,
 including factor exchange and every Euler, pseudo-eigenvalue and congruence-ideal
 factor. Sections 2.15–2.16 here construct the CM-family/Shapiro/critical-twist
 comparison and prove the extra integral CW/CGS normalization. Their additional integral comparisons at p=3 and
