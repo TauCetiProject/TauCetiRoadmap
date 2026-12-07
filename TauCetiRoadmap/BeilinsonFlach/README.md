@@ -221,7 +221,11 @@ factors of KLZ15 §3.5. Its interpolation in the critical range and its value at
 geometric specializations are different assertions. This analytic construction
 does not use the distinguished cohomology class as its definition.
 
-*Needs:* §§0.1–0.3; ModularForms §§0.1, 8.0; AutomorphicFormsOnReductiveGroups §§7.2–7.3; Mathlib's Petersson pairing; AutomorphicLFunctionsAndLocalFactors §§AL.3.5–AL.3.6, AL.3.15; PadicFamilies §§0.5, 0.11, 0.13, 0.17 (ordinary projectors and specialization); §1.1's Eisenstein series.
+**Improved analytic input.** Construct the improved Rankin p-adic L-value `L_p^imp(f,g,1+j)` directly by replacing the nonpositive-weight p-depleted Eisenstein series in this pairing by its p-ordinary counterpart. Specify the q-expansion including its constant term, the weight slice on which the ordinary Eisenstein family exists, coefficient and period normalization, and its regular/meromorphic domain. Compute the depletion identity and its scalar under the ordinary eigenfunctional, identifying exactly which Euler factors it removes. Keep any remaining nonvanishing normalization factors explicit and normalize `L_p^imp` so that the regulator identity in §2.2 has the stated coefficient. The comparison with the usual value is then the geometric-specialization identity `L_p(f,g,1+j)=E(f,g,1+j)·L_p^imp(f,g,1+j)` on their common regular domain. This is a theorem obtained from the Eisenstein pairing, not a definition by a quotient at a zero of E, and it is not asserted as an analytic factorization over an unspecified full three-variable space. Prove the relevant slices and their specialization domains, in particular those needed at `j=k=k′`. Retain any genuine pole rather than assigning it a value.
+
+The proof model for the ordinary-versus-depleted Eisenstein comparison is [LZ25](#lz25), §§3.1–3.3: Proposition 3.3, Definition 3.8, Lemma 3.12 and Proposition 3.13, with the local zeta-integral comparison of Appendix A. That paper proves the Asai analogue; the Rankin construction and exact factors are targets here. The analytic construction is independent of §2.2’s regulator evaluation.
+
+*Needs:* §§0.1–0.3; ModularForms §§0.1, 8.0; AutomorphicFormsOnReductiveGroups §§7.2–7.3; Mathlib's Petersson pairing; AutomorphicLFunctionsAndLocalFactors §§AL.3.5–AL.3.6, AL.3.15; PadicFamilies §§0.5, 0.11–0.13, 0.17 (ordinary projectors and specialization); §1.1's Eisenstein series.
 The modular differential rationality and Rankin–Selberg analytic evaluation not
 included in those generic carriers are targets of this section.
 
@@ -248,18 +252,29 @@ rationality dictionary to prove the étale formula of KLZ17 Theorem 3.3.4:
 
 Here E(f), E*(f), E(f,g,s) and L_p use the normalization of KLZ17 Theorem 2.7.4. That theorem is stated for p≥5; at p=2 and p=3 construct the analytic side from KLZ15 Theorem 3.5.3 in §2.1 and prove the normalization comparison, without importing a theorem outside its prime range. The
 separate KLZ15 formula has its own Gauss-sum normalization, and is not identified
-with this display before that comparison. Also prove the undivided equality
+with this display before that comparison.
+
+**Direct improved reciprocity.** Repeat the depletion and finite-polynomial regulator calculation using §2.1’s p-ordinary Eisenstein input, before introducing the potentially vanishing depletion scalar. Prove directly
+
+```text
+⟨log_BK(Eis^[f,g,j]_ét), η_f^α⊗ω_g⟩
+ = (−1)^(k′−j+1) k′! binomial(k,j) · E(f) E*(f) · L_p^imp(f,g,1+j).
+```
+
+Use the same geometric class, logarithm, pairing, periods and factorials as above. This is the primary stronger target, including the points with `E(f,g,1+j)=0` where the improved analytic input is regular; it is not deduced by specializing the divided formula or by a three-variable density argument. Establish the exact ordinary/depleted Eisenstein and projector comparisons so that removing the vanishing factor introduces no hidden scalar. Follow the Rankin version of [LZ25](#lz25)’s proof model, not an assertion that its Asai theorem already supplies this regulator identity.
+
+Combine this direct formula with §2.1’s independently proved depletion comparison to obtain the undivided identity
 
 ```text
 E(f,g,1+j) · ⟨log_BK(Eis^[f,g,j]_ét), η_f^α⊗ω_g⟩
- = (−1)^(k′−j+1) k′! binomial(k,j) · E(f) E*(f) · L_p(f,g,1+j)
+ = (−1)^(k′−j+1) k′! binomial(k,j) · E(f) E*(f) · L_p(f,g,1+j).
 ```
 
-at vanishing E(f,g,1+j) wherever the analytic side is regular. This is a slightly stronger target than the cited sources. Derive it directly from the depletion and regulator calculation, retaining the identity before division, rather than substituting zero into a divided formula. This extension remains a proof target; if a genuine obstruction is found, identify it explicitly for a human decision on revision rather than silently dropping the target. In the geometric range, prove that vanishing can occur only at `j=k=k′`, with `β_fα_g=p^(k+1)` or `β_fβ_g=p^(k+1)`, using purity of the Hecke roots. When g is ordinary, investigate specialization of the family identity of §5.1 through the moment and regulator interpolation formulas, checking regularity of every factor; §5.1 itself uses only the nonvanishing-denominator formula above, so this route is not circular. A point with a nonremovable analytic pole is not assigned an undefined L-value by this statement.
+In the geometric range, prove that a zero of E can occur only at `j=k=k′`, with `β_fα_g=p^(k+1)` or `β_fβ_g=p^(k+1)`, using purity of the Hecke roots. The direct improved identity determines the regulator at such a point, whereas the undivided identity alone only gives a vanishing statement. If a relevant improved Eisenstein family has a pole, compute its contribution and establish the precise regularity domain before specialization; no value at a nonremovable pole is asserted. The stronger Rankin identity is a proof target beyond the explicit statements of KLZ; if its proof encounters a genuine obstruction, identify it for a human decision on revision rather than silently dropping the target.
 
 **Checks.** At k=k′=j=0 the combinatorial factor is −1. At k=2,k′=1,j=1
 it is −2. Swapping those signs cannot be absorbed into a redefinition of the
-supplied Bloch–Kato logarithm or elliptic pairing. For the undivided extension, E(f,g,1+j)=0 forces `E(f)E*(f)L_p(f,g,1+j)=0` on the regular locus: proving that vanishing is part of the target, not a cancellation rule.
+supplied Bloch–Kato logarithm or elliptic pairing. For the undivided extension, E(f,g,1+j)=0 forces `E(f)E*(f)L_p(f,g,1+j)=0` on the regular locus: on the improved regular locus this follows from the proved depletion comparison, not a cancellation rule. The direct improved formula also recovers the value of the regulator there.
 
 *Needs:* §§0.3, 1.2, 2.1.
 
@@ -751,6 +766,9 @@ the hypotheses of KLZ17 Remark 11.1.3; it is not part of generic modularity.
   §§3–10, especially Theorems 3.3.4, 8.1.3, 8.2.8, 10.2.2; §§11.1–11.7 for
   the ordinary applications; Appendix 12 for Greenberg descent; §13 for the
   November 2023 correction. Locators refer to this version, not journal pagination.
+<a id="lz25"></a>
+
+- **LZ25.** D. Loeffler, S. L. Zerbes, *Poles of p-adic Asai L-functions and distinguished representations*, International Mathematics Research Notices 2025 (24), rnaf363, [DOI](https://doi.org/10.1093/imrn/rnaf363), [arXiv:2501.11472v2](https://arxiv.org/abs/2501.11472v2). §§3.1–3.3 (Proposition 3.3, Definition 3.8, Lemma 3.12, Proposition 3.13) and Appendix A give the Asai improved-Eisenstein construction and depletion comparison used as a proof model for the Rankin targets here. The permitted slice and poles are part of that comparison, not an unrestricted analytic extension.
 - **LZ16.** D. Loeffler, S. L. Zerbes, *Rankin–Eisenstein classes in Coleman
   families*, [arXiv:1506.06703v2](https://arxiv.org/abs/1506.06703v2).
   §§3–7 and the essential addendum §§9.1–9.3.

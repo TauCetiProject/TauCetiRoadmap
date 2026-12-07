@@ -11,7 +11,8 @@ that are statable there. None is currently statable, so this file states no theo
 
 * The geometric Rankin–Eisenstein regulator formula (README §2.2) needs the actual modular
   coefficient systems, Eisenstein symbols, diagonal Gysin and Abel–Jacobi maps, syntomic
-  cohomology and Bloch–Kato logarithm. The tensor and polynomial algebra at the pins does
+  cohomology and Bloch–Kato logarithm, together with the independently constructed
+  improved ordinary-Eisenstein Rankin value and its depletion comparison. The tensor and polynomial algebra at the pins does
   not supply these geometric objects.
 * The ordinary explicit reciprocity law (§5.1) needs Hida coefficient families, their
   Beilinson–Flach classes, differential classes, fractional congruence ideals and the
