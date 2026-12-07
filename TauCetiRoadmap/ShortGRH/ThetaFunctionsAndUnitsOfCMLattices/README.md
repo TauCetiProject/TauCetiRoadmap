@@ -934,6 +934,9 @@ formula on the cubic `y² + a₁xy = x³ + x` (the check uses the equation and t
 formed by sums and products from `a₁`, the series `x(z_i)`, `y(z_i)` and `1/(1 − x(z₀)x(z₁))`, whose denominator has
 constant term `1`, so by 3.2 (b) and (a) it lies in `𝒪[[y(z₀), y(z₁)]]`.
 
+*Proof route:* the second clause of (b), which [ShortProof] does not prove: 1.4 (g) at `(z₀, z₁)`, and 3.2 (c) for the
+coefficients.
+
 Let `C` be a CM lattice and `p` a prime. For linear forms `μ_1, …, μ_k` over `ℂ_p` in variables `z_1, …, z_n` let
 `𝒪[[y(μz)]] := {G(y(μ_1z), …, y(μ_kz)) : G ∈ 𝒪[[Y_1, …, Y_k]]}`.
 (a) `𝒪[[y(μz)]]` is a subring of `ℂ_p[[z_1, …, z_n]]` closed under multiplication by elements of `𝒪`; its elements have
