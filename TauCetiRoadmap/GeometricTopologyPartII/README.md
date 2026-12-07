@@ -92,7 +92,8 @@ Dehn surgery theorem, the Neumann–Zagier lemma, the volume statements and the 
 peripheral trace functions. Layer 5 is Culler–Shalen theory, Layer 6 the A-polynomial, and Layer 7
 works out two-bridge and double twist knots. These seven layers form one development, in this
 order. Layer 8 (the JSJ theorems and Waldhausen's isotopy theorem) needs only GeometricTopology
-Layers 8 and 11. Layer 9 (the cyclic surgery theorem and the Gordon–Luecke theorem) needs Layers 5
+Layers 8 and 11 in §§8.1–8.2, and in §8.3 also GeometricTopology 1.7.2 and the CerfTheory
+roadmap. Layer 9 (the cyclic surgery theorem and the Gordon–Luecke theorem) needs Layers 5
 and 8 and, for the hyperbolicity of atoroidal pieces, geometrization as GeometricTopology 8.6
 states it. Layer 10 (lens spaces in every odd dimension) needs GeometricTopology 5.4.2 and 11.2
 and MorseNovikov's torsion. Layer 11
@@ -661,17 +662,21 @@ parabolic, and `ρ(λ_i)`, which commutes with it, is `±` a parabolic or `±1`,
 (characters near the irreducible `χ₀` are characters of representations near `ρ₀`, Layer 2.1);
 the fibre-dimension formula, applied to each irreducible component through `χ₀` and the closure of
 its image in `𝔸^k`, gives `dim_{χ₀} X(π₁ M̄) ≤ k`, and §3.1 gives `≥ k`. Openness at `χ₀`
-follows from the classical-topology open mapping theorem for a quasi-finite dominant morphism to a
-smooth variety.
+follows from §4.1, which uses only the dimension statement here (through §3.3): on the branched
+cover of §4.1 the `u_i` are coordinates near the point over `χ₀`, and `I_{μ_i} = ±2 cosh(u_i / 2)`
+is a nonconstant holomorphic function of `u_i` alone, hence open by the one-variable open mapping
+theorem; so the composite of `(I_{μ_1}, …, I_{μ_k})` with the covering map is open near that point,
+and the image of every neighbourhood of `χ₀` contains a neighbourhood of the value `(±2, …, ±2)`.
 
 **Checks.**
 - *Figure-eight knot.* `X₀` is the curve `(1 − r) y + r² − r + 1 = 0` of Layer 7.2, of dimension
   `1 = k`.
 - *Two cusps.* For the Whitehead link complement `dim X₀ = 2`.
 
-*Needs:* §§1.2, 1.5, 3.1; Layer 2; SchemeAndStackFoundations §0.7 (local dimension and the
-fibre-dimension formula `dim_x X_{f(x)} ≥ dim X − dim Y` for a dominant morphism `f : X → Y` of
-integral schemes of finite type over a field).
+*Needs:* §§1.2, 1.5, 3.1; §4.1 for openness; Mathlib
+`AnalyticAt.eventually_constant_or_nhds_le_map_nhds`; Layer 2; SchemeAndStackFoundations §0.7
+(local dimension and the fibre-dimension formula `dim_x X_{f(x)} ≥ dim X − dim Y` for a dominant
+morphism `f : X → Y` of integral schemes of finite type over a field).
 
 ### 3.3 Infinitesimal rigidity and smoothness at the complete structure
 
@@ -900,12 +905,12 @@ stated theorem) and Layer 7.5 here.
 
 For a field `F` with a discrete valuation `v` (Mathlib `Valuation`, with valuation ring `𝒪_v`),
 build the tree `T_v`: vertices the homothety classes of `𝒪_v`-lattices in `F²`, edges the pairs of
-classes with representatives `L ⊃ L' ⊃ ϖ L` (Serre, *Trees*, as recalled in Boyer–Zhang, §4,
-p. 759). Prove it is a tree
+classes with representatives `L ⊃ L' ⊃ ϖ L` (Serre, *Trees*, Chapter II, §1.1). Prove it is a tree
 (Tau Ceti `TauCeti.SerreGraph` with its tree predicate; FreeGroupsAndLimitGroups 4.6), that
 `SL(2, F)` acts on it without inversions, that the stabilizers of vertices are the
 `GL(2, F)`-conjugates of `SL(2, 𝒪_v)` (two `SL(2, F)`-conjugacy classes, one for each
-`SL(2, F)`-orbit of vertices), and the trace criterion: a finitely generated subgroup
+`SL(2, F)`-orbit of vertices; Boyer–Zhang, §4, p. 759, for the action of `PSL(2, F)`), and the
+trace criterion: a finitely generated subgroup
 `G ≤ SL(2, F)` fixes a vertex exactly when `v(tr g) ≥ 0` for every `g ∈ G` (Culler–Shalen,
 Theorem 2.2.1). When the completion of `F` at `v` is a nonarchimedean local field, prove that
 completion identifies `T_v` with ReductiveGroupsPartII RG2.2.4's building of `GL₂` over the
@@ -1505,7 +1510,8 @@ identify them by an orientation-preserving diffeomorphism of `Dⁿ × Dⁿ` exch
 fibre factors (for `n` even the exchange `(x, y) ↦ (y, x)`, possibly composed with reflections of
 both factors; for `n` odd the exchange composed with a reflection of one factor), chosen so that
 the zero sections `B_v` and `B_w` meet transversally in one point with local intersection sign
-`ε_e`; straighten corners (GeometricTopology 1.3). Prove:
+`ε_e`; straighten corners (GeometricTopology 1.3). For plumbing of disc bundles in dimension `2n`
+see Browder, *Surgery on Simply-Connected Manifolds*, Chapter V. Prove:
 
 1. `P(𝒫)` is a compact oriented `2n`-manifold with boundary, well defined up to
    orientation-preserving diffeomorphism by the isomorphism classes of the `E_v`, the graph and the
@@ -1933,6 +1939,7 @@ of transversality and the Pontryagin–Thom construction, which are not consumed
   arXiv:math/9805073.
 - S. Boyer, X. Zhang, *On Culler–Shalen seminorms and Dehn filling*, Ann. of Math. 148 (1998),
   737–801.
+- W. Browder, *Surgery on Simply-Connected Manifolds*, Ergebnisse der Mathematik 65, Springer (1972).
 - D. Calegari, *Real places and torus bundles*, Geom. Dedicata 118 (2006), 209–227.
 - R. D. Canary, D. B. A. Epstein, P. Green, *Notes on notes of Thurston*, in *Analytical and
   Geometric Aspects of Hyperbolic Space*, LMS Lecture Note Ser. 111 (1987).
