@@ -51,8 +51,10 @@ Sheffer group and connection constants.
 - **Rings.** `A` is a commutative `ℚ`-algebra and `R` a commutative ring. Units replace nonzero
   constants throughout; each theorem is stated over the most general ring its route allows.
 - **Nontrivial rings.** Over the zero ring no polynomial has degree `1`, so no sequence is basic,
-  of binomial type, Appell or `IsSheffer`. The headlines that would fail there are stated over a
+  of binomial type, Appell or `IsSheffer`. The statements that would fail there are stated over a
   nontrivial `A`; each says so, and `Suggested.lean` has `[Nontrivial A]` on exactly those.
+  The Checks are computed over `ℚ`, with any parameters as indeterminates, unless a Check names
+  another ring.
 - **Operators.** Operators on `A[x]` are elements of `Module.End A A[X]`, whose product is
   composition. `D` is `Polynomial.derivative` and `Eᵃ` is `Polynomial.taylor a`, so
   `Eᵃ p = p(x + a)`. `x` also denotes multiplication by `x`, `LinearMap.mulLeft A X`.
@@ -99,16 +101,16 @@ Sheffer group and connection constants.
 ### 1.1 The action of power series
 
 *Needs:* Mathlib `Polynomial.lsum`, `Polynomial.lhom_ext'`, `Polynomial.derivative_mul`,
-`Polynomial.iterate_derivative_X_pow_eq_smul`; [SpecialFunctionsOrthogonalPolynomialsGeneral]
-10.3 (`derivativeAction`).
+`Polynomial.natDegree_iterate_derivative`, `Polynomial.iterate_derivative_X_pow_eq_smul`;
+[SpecialFunctionsOrthogonalPolynomialsGeneral] 10.3 (`derivativeAction`).
 
 **Definition** (`derivativeActionₗ`): `f(D)` as an `R`-linear map, defined on `xⁿ` by
 `derivativeAction f (xⁿ)` and extended linearly, over a commutative ring `R`.
 
 - **Agreement** (`derivativeActionₗ_apply`): `derivativeActionₗ f p = derivativeAction f p` for
   every polynomial `p`.
-- **Degree** (`natDegree_derivativeAction_le`): `deg f(D) p ≤ deg p`.
-- **Values at zero** (`eval_zero_derivativeAction_X_pow`): `(f(D) xᵏ)(0) = k! fₖ`.
+- **Degree** (`natDegree_derivativeAction_le`, proved API): `deg f(D) p ≤ deg p`.
+- **Values at zero** (`eval_zero_derivativeAction_X_pow`, proved API): `(f(D) xᵏ)(0) = k! fₖ`.
 - **Algebra map** (`derivativeActionₗ_algebra`): `f ↦ f(D)` is additive and multiplicative, a
   constant `c` acts as the scalar `c`, so that `1(D) = I`, and `t(D) = D` (Roman, (2.2.2),
   p. 12, and (2.2.3), p. 13).
@@ -116,8 +118,9 @@ Sheffer group and connection constants.
 
 *Proof route.* `derivativeAction f p = ∑ₖ fₖ Dᵏ p` for every bound past `deg p`, since higher
 derivatives vanish; so `derivativeAction f` is additive and agrees with the linear extension
-(`Polynomial.lhom_ext'`). The degree bound and the value at `0` come from
-`Polynomial.iterate_derivative_X_pow_eq_smul`. Multiplicativity is checked on `xⁿ`:
+(`Polynomial.lhom_ext'`). The degree bound is `Polynomial.natDegree_iterate_derivative` term by
+term, and the value at `0` comes from `Polynomial.iterate_derivative_X_pow_eq_smul`.
+Multiplicativity is checked on `xⁿ`:
 `∑ᵢ ∑ⱼ fᵢ gⱼ Dⁱ⁺ʲ xⁿ` regroups to `∑ₖ (fg)ₖ Dᵏ xⁿ` by `PowerSeries.coeff_mul`. The Leibniz rule
 is `Dᵏ(x q) = x Dᵏ q + k Dᵏ⁻¹ q`, by induction from `Polynomial.derivative_mul`.
 
@@ -132,7 +135,7 @@ is `Dᵏ(x q) = x Dᵏ q + k Dᵏ⁻¹ q`, by induction from `Polynomial.derivat
 
 *Needs:* 1.1; Mathlib `Subalgebra.centralizer`, `Subalgebra.mem_centralizer_iff`,
 `Polynomial.taylor`, `Polynomial.taylor_apply`, `Polynomial.taylor_taylor`,
-`Polynomial.derivative_comp`; for Boole's formula, Tau Ceti
+`Polynomial.natDegree_taylor`, `Polynomial.derivative_comp`; for Boole's formula, Tau Ceti
 `Polynomial.taylorExp_smul_derivative'`, `Derivation.taylorExp_apply_eq_sum`.
 
 **Definition** (`shiftInvariant`): the subalgebra of `Module.End R R[X]` centralizing every
@@ -140,8 +143,8 @@ is `Dᵏ(x q) = x Dᵏ q + k Dᵏ⁻¹ q`, by induction from `Polynomial.derivat
 
 - **Membership** (`mem_shiftInvariant`, proved API): `T` is shift-invariant iff `T Eᵃ = Eᵃ T` for
   every `a`.
-- **Examples** (`taylor_mem_shiftInvariant`): every shift `Eᵃ` and every `f(D)` is
-  shift-invariant.
+- **Examples** (`taylor_mem_shiftInvariant`, proved corollary): every shift `Eᵃ` and every `f(D)`
+  is shift-invariant, by the agreement of 1.1.
 
 Corollary in prose: **Boole's formula** `Eᵃ = e^{aD}` (Kung–Rota–Yan, 4.3.1, p. 189) and
 `E − I = (e^t − 1)(D)`, over a commutative `ℚ`-algebra. Tau Ceti's
@@ -152,7 +155,8 @@ identifies the sum with `f(D)` for `f = e^{at}`.
 *Proof route.* Membership is `Subalgebra.mem_centralizer_iff`. `Eᵃ p` is `p` composed with
 `x + a` (`Polynomial.taylor_apply`), so `D Eᵃ = Eᵃ D` is the chain rule
 `Polynomial.derivative_comp`. Shifts commute by `Polynomial.taylor_taylor`, and `Eᵃ` commutes
-with `D`, hence with every `Dᵏ` and every `f(D)`.
+with `D`, hence with every `Dᵏ` and, since it keeps the degree (`Polynomial.natDegree_taylor`),
+with every `f(D)`.
 
 **Checks.**
 - `E − I` has indicator `e^t − 1`, so `E − I = (e^t − 1)(D)` on `xⁿ`, `n ≤ 6` (script).
@@ -173,8 +177,8 @@ Section 4, p. 694).
 - **Vanishing at the natural numbers** (`eq_zero_of_eval_natCast_eq_zero`, proved API): over a
   commutative ring with unique division by natural numbers, for example a `ℚ`-algebra, a
   polynomial `p` with `p(m) = 0` for `m = 0, 1, …, deg p` is `0`.
-- **Indicator of `f(D)`** (`indicator_derivativeActionₗ`): `indicator f(D) = f`
-  (Rota–Kahaner–Odlyzko, Section 4, p. 694).
+- **Indicator of `f(D)`** (`indicator_derivativeActionₗ`, proved corollary): `indicator f(D) = f`
+  (Rota–Kahaner–Odlyzko, Section 4, p. 694), by the agreement and the values at zero of 1.1.
 - **Representation** (`derivativeActionₗ_indicator`): a shift-invariant `T` is `f(D)` for its
   indicator `f` (Rota–Kahaner–Odlyzko, Theorem 2, p. 691, at `Q = D`, as on p. 694; Roman,
   Corollary 2.2.9, p. 17).
@@ -182,9 +186,10 @@ Section 4, p. 694).
   the indicator of `f(D)`.
 - **Commuting with `D`** (`mem_shiftInvariant_iff`): `T` is shift-invariant iff it commutes with
   `D` (Roman, Theorem 2.2.7, p. 15, with Corollary 2.2.9, p. 17).
-- **Isomorphism theorem** (`exists_algEquiv_shiftInvariant`): an `A`-algebra isomorphism
-  `A⟦t⟧ ≃ shiftInvariant A` given by `f ↦ f(D)` (Rota–Kahaner–Odlyzko, Theorem 3, p. 692;
-  Kung–Rota–Yan, 4.3.5, p. 194).
+- **Isomorphism theorem** (`exists_algEquiv_shiftInvariant`, proved corollary): an `A`-algebra
+  isomorphism `A⟦t⟧ ≃ shiftInvariant A` given by `f ↦ f(D)` (Rota–Kahaner–Odlyzko, Theorem 3,
+  p. 692; Kung–Rota–Yan, 4.3.5, p. 194), by the algebra map of 1.1, the examples of 1.2, the
+  representation and injectivity.
 - **Invertibility** (`isUnit_derivativeActionₗ_iff`): `f(D)` is invertible iff `f(0)` is a unit
   (Rota–Kahaner–Odlyzko, Theorem 3, Corollary 1, p. 692).
 
@@ -295,8 +300,9 @@ is a unit, hence nonzero. Values at zero: the entry `(n, 0)` is `n! [tⁿ] g`.
 - **`D` multiplies by `φ`** (`derivativeActionₗ_shefferPoly`): if `φ(0) = 0`, then
   `σ(D) sₙ(g, φ) = sₙ(g σ(φ), φ)` for every series `σ`.
 - **Index shift** (`shefferPoly_X_mul`, proved API): `sₙ₊₁(t g, φ) = (n + 1) sₙ(g, φ)`.
-- **Bridge** (`isSheffer_iff_eq_shefferPoly`): over a nontrivial `A`, if `g(0) = 1`, `φ(0) = 0`
-  and `φ′(0) = 1`, then `IsSheffer p g φ` holds iff `p = shefferPoly g φ`.
+- **Bridge** (`isSheffer_iff_eq_shefferPoly`, proved corollary): over a nontrivial `A`, if
+  `g(0) = 1`, `φ(0) = 0` and `φ′(0) = 1`, then `IsSheffer p g φ` holds iff `p = shefferPoly g φ`,
+  by the generating function of 2.1 and the degree of 2.2.
 
 *Proof route.* Coefficientwise, `D e^{x φ} = φ e^{x φ}` in `PowerSeries A[X]`; so `Dᵏ` multiplies
 the generating function by `φᵏ`, and `σ(D)` by `σ(φ)` (`PowerSeries.coeff_subst'`; the sum is
@@ -306,7 +312,7 @@ finite in each degree). The index shift is `[tⁿ⁺¹] t F = [tⁿ] F`. The bri
 **Checks.**
 - `σ = e^t − 1`, `g = 1/(1 − 2t)`, `φ = 3t + t²`: both sides agree for `n ≤ 6` (script).
 - The index shift for the same pair, `n ≤ 6` (script).
-- `g = 1`, `φ = t`, `σ = t`: `D xⁿ = n xⁿ⁻¹`, both sides of the first headline.
+- `g = 1`, `φ = t`, `σ = t`: `D xⁿ = n xⁿ⁻¹`, both sides of the first rule.
 - Negative control: the bridge needs `φ′(0) = 1`: `shefferPoly 1 (2t)` has generating function
   `e^{2xt}`, which `IsSheffer` rejects.
 
@@ -327,14 +333,14 @@ Layer 1; BellPolynomialsAndRiordanArrays 1.1, 6.1 and 6.2;
 - **Delta series** (`isDeltaOperator_derivativeActionₗ_iff`): `f(D)` is a delta operator iff
   `f(0) = 0` and `f′(0)` is a unit (Rota–Kahaner–Odlyzko, Theorem 3, Corollary 2, p. 693). The
   reverse direction for `f′(0) = 1` is stated in [SpecialFunctionsOrthogonalPolynomialsGeneral]
-  10.3, for `v(D)` with `v` the inverse of a normalized `u`; the headline here is its extension
+  10.3, for `v(D)` with `v` the inverse of a normalized `u`; the statement here is its extension
   to unit `f′(0)` together with the converse.
 - **Kernel and degree** (`IsDeltaOperator.apply_eq_zero_iff`): `Q p = 0` iff `p` is constant,
   and `deg Q p = deg p − 1` for nonconstant `p` (Rota–Kahaner–Odlyzko, Propositions 1–2,
   pp. 687–688; Kung–Rota–Yan, Lemma 4.3.2, p. 190).
 
 Corollary in prose: the indicator of a delta operator has constant term `0` and a unit linear
-coefficient, by the first headline and 1.3.
+coefficient, by the delta series and 1.3.
 
 *Proof route.* `f(D) x = f₀ x + f₁`, so `f(D) x` is a constant exactly when `f₀ = 0`, and then the
 constant is `f₁`. For the kernel and degree write `Q = f(D)` (1.3); on `p` of degree `n` with
@@ -371,7 +377,7 @@ notion of a polynomial sequence, Section 2, p. 686).
 `shefferPoly 1 f̄` is basic. For the other direction, the difference `dₙ` of two basic sequences
 satisfies `Q dₙ₊₁ = (n + 1) dₙ`; by induction `dₙ = 0` forces `dₙ₊₁` to be constant (3.1), and
 `dₙ₊₁(0) = 0` makes it `0`. A delta operator `Q` is `f(D)` for its indicator `f` (1.3), with
-`f(0) = 0` and `f′(0)` a unit (3.1), and the first headline for this `f` is existence and
+`f(0) = 0` and `f′(0)` a unit (3.1), and the generating function for this `f` is existence and
 uniqueness. This route differs from Rota–Kahaner–Odlyzko, whose Proposition 3 is an induction
 on `n` that solves for `pₙ`, and whose Corollary 3 expands `Eᵃ` by the first expansion theorem.
 
@@ -448,7 +454,7 @@ Rota–Kahaner–Odlyzko, who define `Q` by `Q pₙ = n pₙ₋₁` and prove th
 `TauCeti.descPochhammer_natDegree`; [SpecialFunctionsOrthogonalPolynomialsGeneral] 10.1;
 BellPolynomialsAndRiordanArrays 6.4.
 
-The three headlines are stated over a nontrivial `A`:
+The three pairs are stated over a nontrivial `A`:
 
 - **Forward difference** (`isBasicSequence_descPochhammer`): `E − I` is a delta operator with basic
   sequence the falling factorials `(x)ₙ` (Rota–Kahaner–Odlyzko, p. 742; Roman, Example 2,
@@ -477,7 +483,7 @@ operators are shift-invariant by 1.2 and send `x` to `1`. Touchard: `log(1 + t)`
 `e^t − 1` (`PowerSeries.subst_log_exp_sub_one`,
 `PowerSeries.eq_substInvOfIsUnit_of_subst_eq_X`), so by 3.2 the basic sequence is
 `shefferPoly 1 (e^t − 1)`. By 2.2 its coefficients are the entries of `[1, e^t − 1]`, which are
-`S(n, k)` by the Stirling array of BellPolynomialsAndRiordanArrays 6.4.
+`S(n, k)` by the Stirling array of the second kind of BellPolynomialsAndRiordanArrays 6.4.
 
 **Checks.**
 - `(x)ₙ` is basic for `E − I`, `n ≤ 6` (script).
@@ -507,9 +513,10 @@ is the generating-function form (Rota–Kahaner–Odlyzko, Proposition 5, p. 702
 Theorem 4.4.1, p. 205) of the definition by lowering, which the source gives relative to a delta
 operator (Rota–Kahaner–Odlyzko, p. 698).
 
-- **Sheffer sequences of `f(D)`** (`isShefferSequence_derivativeActionₗ_iff`): for `f(0) = 0` and
-  `f′(0)` a unit, they are the `shefferPoly g f̄` with `g(0)` a unit (Roman, Theorem 2.3.4,
-  p. 18, in Roman's convention).
+- **Sheffer sequences of `f(D)`** (`isShefferSequence_derivativeActionₗ_iff`, proved corollary):
+  for `f(0) = 0` and `f′(0)` a unit, they are the `shefferPoly g f̄` with `g(0)` a unit (Roman,
+  Theorem 2.3.4, p. 18, in Roman's convention), by the delta series of 3.1 and the indicator of
+  `f(D)` (1.3).
 - **`S⁻¹ pₙ`** (`isShefferSequence_iff_exists_unit`): for a delta operator `Q` with basic sequence
   `p`, `s` is Sheffer for `Q` iff `S sₙ = pₙ` for an invertible shift-invariant `S`
   (Rota–Kahaner–Odlyzko, Proposition 1, pp. 698–699, and Proposition 5, p. 702).
@@ -627,16 +634,17 @@ This route differs from Rota–Kahaner–Odlyzko, who apply `T` to the binomial 
 **Definition** (`pincherleDeriv`): `T′ = T x − x T` (Rota–Kahaner–Odlyzko, Section 4, p. 694;
 Roman, (3.6.3), p. 49).
 
-- **Pincherle derivative of `f(D)`** (`pincherleDeriv_derivativeActionₗ`): `f(D)′ = f′(D)`
-  (Rota–Kahaner–Odlyzko, Proposition 2, p. 695).
+- **Pincherle derivative of `f(D)`** (`pincherleDeriv_derivativeActionₗ`, proved corollary):
+  `f(D)′ = f′(D)` (Rota–Kahaner–Odlyzko, Proposition 2, p. 695), by the agreement and the Leibniz
+  rule of 1.1.
 - **Invertibility** (`IsDeltaOperator.isUnit_pincherleDeriv`, proved corollary): the Pincherle
   derivative of a delta operator is invertible (Rota–Kahaner–Odlyzko, p. 696).
 
 Corollaries in prose: `(TS)′ = T′S + TS′` (Rota–Kahaner–Odlyzko, Proposition 3, p. 695), by
 expanding the definition; the Pincherle derivative of a shift-invariant operator is
-shift-invariant (Rota–Kahaner–Odlyzko, Proposition 1, p. 694), by the first headline and 1.3.
+shift-invariant (Rota–Kahaner–Odlyzko, Proposition 1, p. 694), by the first statement and 1.3.
 
-*Proof route.* The first headline is the Leibniz rule of 1.1. For a delta operator `Q = f(D)`,
+*Proof route.* The first statement is the Leibniz rule of 1.1. For a delta operator `Q = f(D)`,
 `Q′ = f′(D)` with `f′(0) = f₁` a unit (3.1), invertible by 1.3.
 
 **Checks.**
@@ -785,7 +793,7 @@ differs from Roman, Rota–Kahaner–Odlyzko and Kung–Rota–Yan, who compose 
 
 ### 6.3 The Sheffer group
 
-*Needs:* 2.1, 2.2, 3.1, 4.1, 6.2; BellPolynomialsAndRiordanArrays 2.1 and 6.3.
+*Needs:* 2.1, 2.2, 2.3, 3.1, 4.1, 6.2; BellPolynomialsAndRiordanArrays 2.1 and 6.3.
 
 **Definition** (`RiordanGroup.toSheffer`): the Sheffer sequence `shefferPoly d h` of `(d, h)`,
 the row polynomials of the exponential matrix `[d, h]` of BellPolynomialsAndRiordanArrays 6.3.
@@ -793,22 +801,25 @@ the row polynomials of the exponential matrix `[d, h]` of BellPolynomialsAndRior
 - **Products** (`RiordanGroup.toSheffer_mul`, proved corollary): `toSheffer (x * y)` is the
   umbral composition of `toSheffer x` with `toSheffer y` (Shapiro et al., Theorem 6.13, p. 141).
 - **Identity** (`RiordanGroup.toSheffer_one`, proved API): `toSheffer 1 = (xⁿ)`.
+- **Injectivity** (`RiordanGroup.toSheffer_injective`, proved corollary): an element of the
+  Riordan group is determined by its Sheffer sequence, by the values at `0` of 2.2 and the
+  operator rule of 2.3.
 - **Image** (`RiordanGroup.range_toSheffer`): the image of `toSheffer` is the set of Sheffer
   sequences of delta operators (Shapiro et al., Theorem 6.12, p. 140).
 
 Corollaries in prose:
 - The coefficient of `xᵏ` in `toSheffer x n` is the entry `(n, k)` of the exponential matrix of
   `x`, by 2.2.
-- **Injectivity.** An element of the Riordan group is determined by its Sheffer sequence, by the
-  preceding corollary and the faithfulness of the exponential representation,
-  BellPolynomialsAndRiordanArrays 6.3.
 - The Sheffer sequences of delta operators form a group under umbral composition, transported
   along `RiordanGroup.toSheffer`.
 
 *Proof route.* Products: the product law of BellPolynomialsAndRiordanArrays 2.1,
 `(d, h)(e, g) = (d · e(h), g(h))`, with 6.2. Identity: the element `(1, t)` with the monomials
-of 2.1. Image: 4.1 and 3.1. The series `φ` of a Sheffer sequence satisfies `f(φ) = t` with
-`f′(0)` a unit, so `φ′(0)` is a unit.
+of 2.1. Injectivity: `sₙ(0) = n! [tⁿ] d` (2.2) gives `d`; `D sₙ(d, h) = sₙ(d h, h)` (2.3) and
+its values at `0` give `d h`, hence `h`, since `d` is a unit. Injectivity is also the
+faithfulness of the exponential representation, BellPolynomialsAndRiordanArrays 6.3, read
+through the first corollary. Image: 4.1 and 3.1. The series `φ` of a Sheffer sequence satisfies
+`f(φ) = t` with `f′(0)` a unit, so `φ′(0)` is a unit.
 
 **Checks.**
 - `(t/(e^t − 1), t)` maps to the Bernoulli polynomials (script).
@@ -869,7 +880,7 @@ BellPolynomialsAndRiordanArrays 6.4.
   Rota–Kahaner–Odlyzko, Theorem 7, Corollary 4, p. 710; Kung–Rota–Yan, Corollary 4.5.3,
   pp. 213–214). The existence of `p` forces the unit condition; it is carried to name `f̄`.
 
-Instances, owned elsewhere and not targets here. The headline with 3.4 and the three arrays of
+Instances, owned elsewhere and not targets here. The theorem with 3.4 and the three arrays of
 BellPolynomialsAndRiordanArrays 6.4 reads:
 - `xⁿ = ∑ₖ S(n, k) (x)ₖ`, with `[1, e^t − 1]`. The identity is StirlingLahAndBellNumbers 1.3.
 - `(x)ₙ = ∑ₖ s(n, k) xᵏ`, with `[1, log(1 + t)]`. The identity is a prose corollary of
@@ -903,9 +914,10 @@ instances of 6.5 only); StirlingLahAndBellNumbers 1.2, 1.3 and 6.3 and [SpecialF
 
 The roadmap is complete when every target is a theorem with the hypotheses stated here, every
 owned definition has the API its Checks name, and every statement in `Suggested.lean` is proved.
-`Suggested.lean` states the headlines that carry a Lean name, each with every conclusion this
-text attaches to it; it is not an exhaustive acceptance test, and the headlines and corollaries
-stated in prose are targets of the same standing.
+`Suggested.lean` states every result of the Summary and the other statements that carry a Lean
+name, each with every conclusion this text attaches to it; its module docstring names the
+headline theorems. It is not an exhaustive acceptance test: the corollaries stated in prose are
+targets of the same standing.
 
 Owned here:
 - `derivativeActionₗ`, `shiftInvariant`, `indicator`, the representation and isomorphism theorems
@@ -956,7 +968,10 @@ Owned here:
   `PowerSeries.substInvOfIsUnit`, `PowerSeries.exp` and `PowerSeries.log`. Tau Ceti owns
   `TauCeti.FormalCoordinate` and the identification of the shift `Eᵃ` with the Taylor exponential
   of the derivation `aD`, `Polynomial.taylorExp_smul_derivative'`; Boole's formula in the form
-  `Eᵃ = f(D)` with `f = e^{at}` is the prose corollary of 1.2.
+  `Eᵃ = f(D)` with `f = e^{at}` is the prose corollary of 1.2. Tau Ceti has the Hopf algebra of
+  the additive group on the symmetric algebra
+  (`TauCeti/Algebra/HopfAlgebra/SymmetricAlgebra/Basic.lean`), not on `R[X]`; this roadmap states
+  binomial type by values at points and uses no coproduct.
 - The Gregory–Newton expansion of a polynomial in binomial polynomials is
   [ClassicalArithmeticCompletion] 3.38; 5.1 gives Newton's formula only as a Check.
 
@@ -965,10 +980,11 @@ Owned here:
 ### From Mathlib
 
 - `Polynomial.taylor`, `Polynomial.taylor_apply`, `Polynomial.taylor_taylor`,
-  `Polynomial.taylor_X_pow`: shifts (1.2, 3.4, 5.4).
+  `Polynomial.natDegree_taylor`, `Polynomial.taylor_X_pow`: shifts (1.2, 3.4, 5.4).
 - `Polynomial.derivative`, `Polynomial.derivative_mul`, `Polynomial.derivative_comp`,
-  `Polynomial.derivative_X_pow`, `Polynomial.iterate_derivative_X_pow_eq_smul`,
-  `Polynomial.coeff_iterate_derivative`: the derivative (1.1, 1.2, 3.4, 4.2).
+  `Polynomial.derivative_X_pow`, `Polynomial.natDegree_iterate_derivative`,
+  `Polynomial.iterate_derivative_X_pow_eq_smul`, `Polynomial.coeff_iterate_derivative`: the
+  derivative (1.1, 1.2, 3.4, 4.2).
 - `Polynomial.lsum`, `Polynomial.lhom_ext'`, `LinearMap.toSpanSingleton`, `LinearMap.mulLeft`,
   `Subalgebra.centralizer`, `Subalgebra.mem_centralizer_iff`: linear maps on `A[x]` (1.1, 1.2,
   5.2, 6.1).
@@ -1030,9 +1046,11 @@ Owned here:
   `∑ₖ [g, f]ₙₖ aₖ = n! [tⁿ] g · (∑ₖ aₖ tᵏ/k!)(f)`, with its corollary that the row polynomials
   `∑ₖ [g, f]ₙₖ yᵏ` have exponential generating function `g e^{y f}` (2.2), and the product
   `∑ⱼ [g, f]ₙⱼ [e, l]ⱼₖ = [g · e(f), l(f)]ₙₖ` (6.2).
-- 6.3: the exponential matrix of a group element is multiplicative and injective (6.3).
-- 6.4: the arrays `[1, e^t − 1]`, `[1, log(1 + t)]` and `[1, t/(1 − t)]` have entries `S(n, k)`,
-  `s(n, k)` and `L(n, k)` (3.4, 6.5).
+- 6.3: the exponential matrix `[d, h]` of a group element, which is multiplicative and determines
+  the element (6.3).
+- 6.4: the array `[1, e^t − 1]` has entries `S(n, k)`, which that section states in Lean (3.4,
+  6.5); the arrays `[1, log(1 + t)]` and `[1, t/(1 − t)]` have entries `s(n, k)` and `L(n, k)`,
+  which it states as targets in prose (6.5).
 
 ### From FormalLagrangeInversion
 
@@ -1040,7 +1058,8 @@ Owned here:
   compositional inverse of `t/φ` when `φ(0)` is a unit (5.3).
 - 4.3: Lagrange inversion `n [tⁿ] H(w) = [tⁿ⁻¹] H′ φⁿ` for every `n ≥ 1`, with the power
   corollary `n [tⁿ] wᵏ = k [tⁿ⁻ᵏ] φⁿ` for `1 ≤ k ≤ n` (5.3).
-- 7.2: the tree function `T = t e^T` with `[tⁿ] e^{aT} = a (a + n)ⁿ⁻¹/n!` (5.4, prose only).
+- 7.2: the tree function `T = t e^T` with `[tⁿ] e^{aT} = a (a + n)ⁿ⁻¹/n!` for `n ≥ 1` (5.4, prose
+  only).
 
 ## Beyond this roadmap
 
@@ -1117,6 +1136,11 @@ Owned here:
     lowering property (Layers 3 and 6 here, 3.2 and 6.1).
 
 ## References
+
+Page numbers are those of the journal for Rota, Kahaner and Odlyzko, of the Academic Press
+edition (1984) for Roman, of the Cambridge University Press edition (2009) for Kung, Rota and
+Yan, of the Springer edition (2022) for Shapiro et al., and of the revised and enlarged Reidel
+edition (1974) for Comtet.
 
 - G.-C. Rota, D. Kahaner and A. Odlyzko, *On the foundations of combinatorial theory. VIII. Finite
   operator calculus*, J. Math. Anal. Appl. 42 (1973), 684–760. Used: Section 2, pp. 686–687;
