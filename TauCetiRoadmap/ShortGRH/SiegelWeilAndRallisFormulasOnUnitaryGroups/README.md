@@ -1772,7 +1772,7 @@ The comparison of the space of data with the Schwartz–Bruhat space is
 `WeilRepresentationsOnBanachSpacesOfData §§10.1, 10.2`, and that of the groups `G(S)`, the automorphic functions and
 the forms of a type with the standard ones is `AdelicUnitaryGroupsAndAlgebraicModularForms §8.2 (a)` (`G(S)`, `Γ_S`,
 `G_f` and `K₀` as the adelic, rational and finite adelic points of the unitary group over `E⁺` and the stabiliser of a
-lattice), `§8.1 (b)` (the Petersson product as the inner product of `L²` of the quotient) and `§8.5` (forms of type
+lattice), `§5.1` (the Petersson product as the inner product of `L²` of the quotient) and `§8.5` (forms of type
 `e_l` as cusp forms). From the first, this layer uses the following. For a locally standard space `V` and a rational
 Lagrangian decomposition `𝕏 ⊕ 𝕐` of the symplectic `E⁺`-space underlying `V`
 (`WeilRepresentationsOnBanachSpacesOfData §10.1 (d)`), `ℐ_𝕏 : S(𝕏(𝔸)) → 𝒮(V)` is the comparison map of
@@ -2136,7 +2136,7 @@ of `U(1)`, discrete series coefficients) are those of the sibling roadmaps named
 Layer 7 rests on the roadmaps of the standard objects:
 `WeilRepresentationsOnBanachSpacesOfData §§10.1 (d), 10.2 (a), 10.4 (a), (b), 10.6 (b), 10.7 (b), (e), 10.8 (b)`, for
 the comparison of the data, the Weil representation, the theta functional and the slices with the Schwartz–Bruhat
-model, and `AdelicUnitaryGroupsAndAlgebraicModularForms §§8.1 (b), 8.2 (a), (b), 8.5`, for the groups and the forms;
+model, and `AdelicUnitaryGroupsAndAlgebraicModularForms §§5.1, 8.2 (a), (b), 8.5`, for the groups and the forms;
 `MetaplecticAutomorphicForms §3.3` (Unitary dual-pair splittings), `§4.5` (Adelic Weil representation), `§5.1` (Theta
 kernel), `§6.2` (Siegel–Weil section), `§6.4` (Anisotropic Siegel–Weil formula), `§6.11` (Local doubling zeta
 integral) and `§6.12` (Factorization of theta pairings), `AutomorphicLFunctionsAndLocalFactorsPartII §1.3` (degenerate
