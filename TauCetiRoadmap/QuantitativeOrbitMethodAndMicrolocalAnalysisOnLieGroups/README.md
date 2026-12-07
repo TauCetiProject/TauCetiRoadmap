@@ -473,7 +473,7 @@ On a coadjoint orbit O ⊂ 𝔤^∧ put `σ_ξ(ad*_x ξ, ad*_y ξ) = [x,y]ξ / i
 - The number of regular orbits in one fibre of `𝔤^∧ → [𝔤^∧]` is bounded by a constant depending only on G (NV21 §6.1, p. 42).
 - `ω_O` extends to a Radon measure on 𝔤^∧ (§3.2).
 
-*Needs:* §0.1, §2.1; SymplecticGeometry HamiltonianReduction R2 (KKS form) and ConvexityToric T4 (Liouville measure); LieGroups Layer 1.
+*Needs:* §0.1, §2.1; SymplecticGeometry HamiltonianReduction R2 (KKS form) and ConvexityToric Layer 4 (Liouville measure); LieGroups Layer 1.
 
 **Checks.**
 

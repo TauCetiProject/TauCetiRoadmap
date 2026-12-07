@@ -242,7 +242,7 @@ completeness conclusion for the half-line.
   the −i equation gives exp(−q/ℏ), with squared norm ℏ/2. The indices are (0,1)
   on base half-densities and (0,∞) after tensoring with L²(ℝ_p).
 
-*Needs:* §2.1; SmoothBundlesConnections B2.2/B2.4; ConvexityToric T4;
+*Needs:* §2.1; SmoothBundlesConnections B2.2/B2.4; ConvexityToric Layer 4;
 SelfAdjointSpectralTheory Part A's von Neumann criterion (SA-A21) and Stone
 comparison (SA-A22) and Part C's graph cores (SA-C39–SA-C42);
 DifferentialGeometry Layer 3's flows and Layer 5's integration by parts.
@@ -463,7 +463,7 @@ keep the fixed-moment and variable-moment existence problems separate.
   give characters 1 and z, whereas moment 1/2 fails exp(2πiμ)=1.
 
 *Needs:* §3.1; HamiltonianReduction R2; LieGroups Layer 6's maximal torus,
-compact real roots and rank-one representatives; ConvexityToric T1's
+compact real roots and rank-one representatives; ConvexityToric Layer 1's
 period/weight dictionary and character/cocharacter pairing; SchubertGeometry
 S9.7's root-oriented curves.
 
@@ -604,7 +604,7 @@ projectivization, not an asserted ℂP^(−1) line classification.
 
 *Needs:* §§3.1–3.3; LieGroups Layer 6's compact root datum and rank-one
 representatives and Layers 5–8's covering, maximal-torus and complexification
-contracts; ConvexityToric T1's restriction and quotient lattices;
+contracts; ConvexityToric Layer 1's restriction and quotient lattices;
 HamiltonianReduction R2's concrete SO(3), SU(2) and U(N) comparisons.
 
 ### 3.5 Ordinary integrality from root periods
@@ -1060,7 +1060,7 @@ not establish them.
 Tau Ceti `TauCeti.fourierChar`, `TauCeti.fourierRep`, `TauCeti.formalCharacter`,
 `TauCeti.formalCharacter_coeff_eq_finrank_weightSpace` and
 `TauCeti.isIntegralWeight_of_formalCharacter_coeff_ne_zero`;
-ConvexityToric T1's period lattice; §6.1's geometric representation.
+ConvexityToric Layer 1's period lattice; §6.1's geometric representation.
 
 ### 6.3a Equivariant Riemann–Roch and Fourier coefficients
 
@@ -1171,7 +1171,7 @@ proper affine subspace; do not call such a pushforward an ambient density.
   the zero character has mass 0 and cannot replace this quantization.
 
 *Needs:* §§6.1–6.3, in particular §6.3a’s near-identity equivariant formula;
-ConvexityToric T4's raw Liouville measure; Vergne Theorem 3.2, p. 5 (v1).
+ConvexityToric Layer 4's raw Liouville measure; Vergne Theorem 3.2, p. 5 (v1).
 
 ### 6.5 Reduced lines and admissible weights
 
@@ -1207,7 +1207,7 @@ branch and put `ρ_B=(2π)⁻ᵈ DH_B`.
   an empty level contributes zero sections and zero index.
 
 *Needs:* Layers 1–2; §§6.1–6.3; HamiltonianReduction R3;
-Orbifolds Layers 4–5 and ConvexityToric T4.
+Orbifolds Layers 4–5 and ConvexityToric Layer 4.
 
 ### 6.6 Global complexified action and shifted semistability
 
@@ -1348,7 +1348,7 @@ T versus T_C invariant-section comparison.
   must satisfy s=−s and is zero; the trivial line has all local scalar sections.
 
 *Needs:* §§6.1–6.3/6.5; §2.3's complete-field integration;
-LieGroups Layers 6–7 and ConvexityToric T1; DifferentialGeometry Layer 3;
+LieGroups Layers 6–7 and ConvexityToric Layer 1; DifferentialGeometry Layer 3;
 ComplexKahlerGeometry
 K3/K4/K7; HamiltonianReduction R3; Orbifolds Layers 1, 2, 4.
 
@@ -1437,7 +1437,7 @@ missing fixed points illustrate the bounded extension across a divisor.
   the bounded constant 1 does. On an empty shifted level invariant sections are zero,
   whereas rank-zero T gives the identity restriction on H⁰(M,L^n).
 
-*Needs:* §6.6; ConvexityToric T3's translated moment-square flow;
+*Needs:* §6.6; ConvexityToric Layer 3's translated moment-square flow;
 ComplexKahlerGeometry K3's locally bounded extension theorem;
 Sjamaar Theorem 2.15 and proof, pp. 27–28 (v1).
 
@@ -1568,7 +1568,7 @@ both smooth and finite-isotropy orbifold reductions.
   coefficient is q_Bρ_B=1, matching multiplicity 1, while odd weights have multiplicity 0.
   Here d−r=0, so the exact zero remainder also satisfies the O(n⁻¹) bound.
 
-*Needs:* §§6.5–6.8 and 6.12; ConvexityToric T4's chamber variation;
+*Needs:* §§6.5–6.8 and 6.12; ConvexityToric Layer 4's chamber variation;
 Meinrenken, v2, equations (17)–(21), pp. 6–7. Joint uniformity is the deduction
 specified here, rather than an assertion that weak convergence implies a coefficient bound.
 
@@ -1645,7 +1645,7 @@ stratification and coefficient formula.
   the sole weight nκ gives δ_κ. For a doubled circle K⁰=1 and K′=μ₂,
   so the even-weight coset is imposed once, with index 2.
 
-*Needs:* §§6.1/6.3/6.5/6.9; LieGroups Layer 6; ConvexityToric T1's
+*Needs:* §§6.1/6.3/6.5/6.9; LieGroups Layer 6; ConvexityToric Layer 1's
 restriction and quotient lattices; SmoothBundlesConnections B1.4's
 closed-subgroup quotient; Mathlib's character restriction and `QuotientGroup.lift`.
 

@@ -1728,7 +1728,7 @@ and H⁰ module L(λ)*, retaining this explicitly computed character. The
 polynomial-coordinate bridge of §7.3 is proved from ClassicalGroups Layer 3's
 highest-weight cyclic span and does not assume all holomorphic sections are
 ambient polynomial restrictions. *Needs:* §6.1, §7.1; LieGroups Layer 8;
-HamiltonianReduction R1, R2; ComplexKahlerGeometry K7; ConvexityToric T3;
+HamiltonianReduction R1, R2; ComplexKahlerGeometry K7; ConvexityToric Layer 3;
 ClassicalGroups Layer 3.
 
 **Checks.**
