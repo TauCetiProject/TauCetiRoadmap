@@ -1,22 +1,25 @@
 # Roadmap: Horizon thermodynamics, boundary bits, and Unruh temperature
 
-**Summary.** This roadmap plans two connected components: (1) the wedge thermal-state target for an accelerated observer — proving that the restriction of the vacuum state of a free scalar field net (`RelativisticQuantumFieldTheory`) to the right-wedge algebra is a KMS state (`TauCeti.CStarAction.IsKMSState`, `VonNeumannAlgebras` `V10.KMS`) at inverse temperature `2π` for the boost flow (`β = 2π / a` in proper time along the worldline of acceleration `a`); and (2) the supporting `Mathlib`-based kinematic and algebraic conventions and checks for the Rindler worldline, boundary-bit area quantization `4 ℓ² log 2`, and the Gibbons–Hawking / Clausius slope and bit-energy identities.
+**Summary.** This roadmap has two parts: (1) the right-wedge KMS thermal-state target for a uniformly accelerated observer in 3+1-dimensional Minkowski space — proving that the restriction of the vacuum state of a massive free scalar field net (`RelativisticQuantumFieldTheory` §3.3, §4.2) to the right-wedge von Neumann algebra is a KMS state (`VonNeumannAlgebras` `V10.KMS`) at inverse temperature `+2π` for the boost flow (equivalently `β = +2π / a` in proper time along the worldline of acceleration `a > 0`); and (2) `Mathlib`-based kinematic and algebraic conventions with consistency checks for the Rindler worldline, reversed-boost KMS sign convention, boundary-bit area quantization `4 ℓ² log 2`, and the definitions `bitArea`, `areaEntropy`, `gibbonsHawkingTemperature`, and `horizonBitEnergy` kept for downstream consumers (`TightBindingAlphaModel`).
 
-Currently no roadmap on `main` (`VonNeumannAlgebras` or `RelativisticQuantumFieldTheory`) states the wedge thermal-state theorem or the de Sitter thermal-state theorem; `VonNeumannAlgebras` (`V10.KMS`) and `TauCeti.CStarAction.IsKMSState` provide the general KMS-state carrier.
+The wedge and de Sitter thermal-state theorems are stated by no other roadmap; `1.4` states the first, while the second is outside this roadmap. `VonNeumannAlgebras` (`V10.KMS`) provides the general KMS strip carrier for strongly continuous normal automorphism groups.
 
 ## Conventions
 
 - **Units.** Layers 1 and 2 use natural units (`ħ = c = k_B = 1`), so `unruhTemperature a = a / (2π)` and `bekensteinHawkingEntropy A ℓ = A / (4 ℓ²)`. Layer 3 keeps explicit physical constants `(kB, G, hbar, c, H)`.
-- **Rindler worldline.** For `a τ : ℝ`, `rindlerTime a τ = Real.sinh (a * τ) / a` and `rindlerSpace a τ = Real.cosh (a * τ) / a`; their complexifications `rindlerTimeC a τ` and `rindlerSpaceC a τ` take `τ : ℂ`.
+- **Right wedge and boost matrix.** On 3+1-dimensional Minkowski space `ℝ^{1,3}` with coordinates `(x₀, x₁, x₂, x₃)` and signature `(+, -, -, -)`, the right Rindler wedge is `W_R = { (x₀, x₁, x₂, x₃) | x₁ > |x₀| }`. The Lorentz boost in the `(x₀, x₁)`-plane is
+  `Λ₁(s)(x₀, x₁, x₂, x₃) = (x₀ cosh s + x₁ sinh s, x₀ sinh s + x₁ cosh s, x₂, x₃)`.
+- **Rindler worldline.** For `a, τ : ℝ`, `rindlerTime a τ = Real.sinh (a * τ) / a` and `rindlerSpace a τ = Real.cosh (a * τ) / a`; their complexifications `rindlerTimeC a τ` and `rindlerSpaceC a τ` take `τ : ℂ`. Along `s = a * τ` (`a > 0`), `Λ₁(a * τ)(0, 1 / a, 0, 0) = (rindlerTime a τ, rindlerSpace a τ, 0, 0)`.
+- **KMS strip convention.** Following `VonNeumannAlgebras` (`V10.KMS`), a state `ω` on a von Neumann algebra `M` is `β`-KMS for a strongly continuous one-parameter group `α_s` of normal `*`-automorphisms if for all `A, B ∈ M` there exists a bounded continuous function `F` on `{ z : ℂ | 0 ≤ Im z ≤ β }` (or `β ≤ Im z ≤ 0` when `β < 0`), holomorphic on the open strip, with `F(s) = ω(A α_s(B))` and `F(s + i β) = ω(α_s(B) A)` for `s : ℝ`. (This sign convention is opposite to Tomita–Takesaki's `β = -1`.)
 - **Boundary bits.** For `ℓ : ℝ` (`ℓ ≠ 0`) and `N : ℕ`, `bitAreaOfLength ℓ = 4 * ℓ ^ 2 * Real.log 2`, `boundaryBitsEntropy N = N * Real.log 2`, `boundaryArea ℓ N = N * bitAreaOfLength ℓ`, and `bekensteinHawkingEntropy A ℓ = A / (4 * ℓ ^ 2)`.
-- **Horizon thermodynamics.** `planckLengthSq G hbar c = G * hbar / c ^ 3`, `bitArea G hbar c = 4 * planckLengthSq G hbar c * Real.log 2`, `areaEntropy kB G hbar c A = kB * c ^ 3 * A / (4 * G * hbar)`, `gibbonsHawkingTemperature kB hbar H = hbar * H / (2 * Real.pi * kB)`, and `horizonBitEnergy G hbar c H = H * c ^ 3 / (8 * Real.pi * G) * bitArea G hbar c`.
+- **Horizon thermodynamics (consistency-check conventions).** `planckLengthSq G hbar c = G * hbar / c ^ 3`, `bitArea G hbar c = 4 * planckLengthSq G hbar c * Real.log 2`, `areaEntropy kB G hbar c A = kB * c ^ 3 * A / (4 * G * hbar)`, `gibbonsHawkingTemperature kB hbar H = hbar * H / (2 * Real.pi * kB)`, and `horizonBitEnergy G hbar c H = H * c ^ 3 / (8 * Real.pi * G) * bitArea G hbar c`.
 
 ## Layer 1: Right-wedge KMS state and Rindler worldline checks
 
 ### 1.1 Rindler kinematics check (`rindlerSpace_sq_sub_rindlerTime_sq`, `rindlerVelocity_norm`, `rindlerAcceleration_norm`)
 
 Prove `rindlerSpace a τ ^ 2 - rindlerTime a τ ^ 2 = 1 / a ^ 2` and `deriv (deriv (rindlerSpace a)) τ ^ 2 - deriv (deriv (rindlerTime a)) τ ^ 2 = a ^ 2` (for all `a : ℝ`), and `deriv (rindlerTime a) τ ^ 2 - deriv (rindlerSpace a) τ ^ 2 = 1` for `a ≠ 0`.
-*Source:* Unruh (1976), Phys. Rev. D 14, 870–892, §II (uniformly accelerated worldline parametrization).
+*Source:* Unruh (1976), Phys. Rev. D 14, 870–892, §II (uniformly accelerated worldline hyperbola parametrization in `(t, x)`).
 
 ### 1.2 Imaginary-time periodicity check (`worldlineC_antiperiodic_pi`, `worldlineC_periodic_two_pi`, `rindlerSpaceC_period_ge`)
 
@@ -26,14 +29,26 @@ For `a ≠ 0`, prove that `rindlerTimeC a` and `rindlerSpaceC a` are antiperiodi
 ### 1.3 Unruh inverse-temperature check (`unruhTemperature_mul_period`, `unruhTemperature_pos`)
 
 Prove `unruhTemperature a * (2 * Real.pi / a) = 1` for `a ≠ 0` and `0 < unruhTemperature a` for `0 < a`.
-*Source:* Unruh (1976), Phys. Rev. D 14, 870–892, §II (`T = a / (2π)` in natural units).
+*Source:* Unruh (1976), Phys. Rev. D 14, 870–892, §II (Unruh temperature scale `T_U = a / (2π)` in natural units).
 
-### 1.4 Right-wedge vacuum KMS state (headline target; not statable from `Mathlib` alone)
+### 1.4 Right-wedge vacuum KMS state (headline target; not yet statable at pinned Tau Ceti)
 
-Using the free scalar net from `RelativisticQuantumFieldTheory` and the KMS-state carrier `TauCeti.CStarAction.IsKMSState` (`TauCeti/Analysis/CStarAlgebra/Action/KMS/Basic.lean`) / `VonNeumannAlgebras` (`V10.KMS`), prove that the restriction of the Minkowski vacuum state to the right-wedge observable algebra satisfies `IsKMSState` at inverse temperature `2π` for the Lorentz boost flow (equivalently `β = 2π / a` in proper time along the worldline of acceleration `a`).
-*Suppliers:* `VonNeumannAlgebras` (`V10.KMS`), `RelativisticQuantumFieldTheory` (free scalar net), `TauCeti.CStarAction.IsKMSState`.
+Let `d = 3 + 1` (four-dimensional Minkowski space `ℝ^{1,3}`) and `m > 0`. Using the massive free scalar Haag–Kastler net `O ↦ A(O)` on bounded open regions `O ⊂ ℝ^{1,3}` (`RelativisticQuantumFieldTheory` §3.3, §4.2) and the KMS strip condition for strongly continuous one-parameter groups of normal `*`-automorphisms (`VonNeumannAlgebras` `V10.KMS`):
+1. Define the right Rindler wedge `W_R = { x ∈ ℝ^{1,3} | x₁ > |x₀| }` and the wedge von Neumann algebra `M(W_R) := (⋃_{O ⊂ W_R bounded open} A(O))''`.
+2. Prove boost covariance of `M(W_R)`: the Lorentz boost `Λ₁(s)` induces a strongly continuous one-parameter group `α_s` of normal `*`-automorphisms mapping `M(W_R)` onto itself (extending Poincaré covariance on bounded regions from `RelativisticQuantumFieldTheory` §4.2; note that `TauCeti.CStarAction.IsKMSState` cannot be used here because `CStarAction` requires point-norm continuity, whereas boost orbits of Weyl unitaries `exp(i φ(f))` are only strongly continuous).
+3. Prove that the restriction of the Minkowski vacuum state `ω₀` to `M(W_R)` satisfies the `VonNeumannAlgebras` (`V10.KMS`) strip condition at inverse temperature `β = +2π` for `α_s` (equivalently `β = +2π / a` for `α_{a τ}` along the worldline of acceleration `a > 0`), and at `β = -2π` for the reversed boost `α_{-s}`.
+
+*Suppliers:* `RelativisticQuantumFieldTheory` §3.3 (free scalar field on `ℝ^{1,3}`, `m > 0`) and §4.2 (Haag–Kastler net on bounded open regions and Poincaré covariance); `VonNeumannAlgebras` (`V10.KMS`, strongly continuous normal-automorphism KMS strip condition).
+*Source:* Bisognano–Wichmann theorem for the wedge algebra of a massive scalar field (Bisognano & Wichmann 1975; exact theorem/page locator omitted pending direct source verification).
+
+### 1.5 Reversed-boost KMS sign check (`kmsStrip_reverse`)
+
+For any `β > 0` and any complex function `F` continuous on `{ z : ℂ | 0 ≤ z.im ∧ z.im ≤ β }` and holomorphic on `{ z : ℂ | 0 < z.im ∧ z.im < β }` satisfying `F s = g s` and `F (s + β * I) = h s` for `s : ℝ`, prove that `G z := F (-z)` is continuous on `{ z : ℂ | -β ≤ z.im ∧ z.im ≤ 0 }` and holomorphic on `{ z : ℂ | -β < z.im ∧ z.im < 0 }` with `G s = g (-s)` and `G (s - β * I) = h (-s)` (confirming that reversing the boost orientation `α_s ↦ α_{-s}` negates the KMS inverse temperature `+2π ↦ -2π`).
+*Source:* Own `Mathlib` check of the `V10.KMS` strip-sign reversal identity `G(z) = F(-z)`.
 
 ## Layer 2: Boundary bits and Bekenstein–Hawking area law checks
+
+The items in Layers 2 and 3 are consistency checks of the algebraic conventions (`bitArea`, `areaEntropy`, `gibbonsHawkingTemperature`, `horizonBitEnergy`) maintained for downstream consumers (`TightBindingAlphaModel`).
 
 ### 2.1 Area law check on bit boundaries (`bekensteinHawkingEntropy_boundaryArea`)
 
@@ -64,8 +79,8 @@ For `kB ≠ 0`, `G ≠ 0`, `hbar ≠ 0`, `c ≠ 0`, prove `gibbonsHawkingTempera
 
 ## Scope and ownership
 
-- This roadmap plans the right-wedge KMS thermal-state target (Layer 1.4, on `TauCeti.CStarAction.IsKMSState`, `VonNeumannAlgebras` `V10.KMS`, and `RelativisticQuantumFieldTheory`) together with the `Mathlib`-based Rindler worldline, boundary-bit area-law, and Gibbons–Hawking / Clausius supporting conventions and checks.
-- General causal-curve and singularity theory remains in `LorentzianGeometry`; the general KMS strip characterization belongs to `VonNeumannAlgebras` (`V10.KMS`) and `TauCeti.CStarAction.IsKMSState`; currently no other roadmap on `main` states the right-wedge or de Sitter thermal-state theorems.
+- This roadmap plans the right-wedge KMS thermal-state target (Layer 1.4, on `RelativisticQuantumFieldTheory` §3.3, §4.2 and `VonNeumannAlgebras` `V10.KMS`) together with the `Mathlib`-based Rindler worldline, reversed-boost KMS sign, boundary-bit area-law, and Gibbons–Hawking / Clausius supporting conventions and consistency checks (kept for `TightBindingAlphaModel`).
+- General causal-curve and singularity theory remains in `LorentzianGeometry`; the general KMS strip characterization belongs to `VonNeumannAlgebras` (`V10.KMS`) and `TauCeti.CStarAction.IsKMSState` (the norm-continuous C*-case). The wedge and de Sitter thermal-state theorems are stated by no other roadmap; `1.4` states the first, while the second is outside this roadmap.
 
 ## References
 

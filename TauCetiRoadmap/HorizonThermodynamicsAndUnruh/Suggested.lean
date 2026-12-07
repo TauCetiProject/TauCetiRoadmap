@@ -7,20 +7,26 @@ public import Mathlib
 
 The roadmap is `README.md`; this file is not the roadmap.
 
-## Headline targets not statable from `Mathlib` alone
+## Headline targets not yet statable at pinned Tau Ceti
 
-The physical headline target of Layer 1 — that the restriction of the vacuum state of a free
-scalar net (`RelativisticQuantumFieldTheory`) to the right-wedge algebra is a KMS state at
-inverse temperature `2π` for the boost flow (equivalently `β = 2π / a` in proper time along the
-worldline of acceleration `a`) — requires:
-- `TauCeti.CStarAction.IsKMSState` (`TauCeti/Analysis/CStarAlgebra/Action/KMS/Basic.lean`),
-- `VonNeumannAlgebras` (`V10.KMS`, strip characterization of KMS states), and
-- the free scalar net from `RelativisticQuantumFieldTheory`.
+The physical headline target of Layer 1 — that for four-dimensional Minkowski space (`d = 3 + 1`)
+and mass `m > 0`, the restriction of the Minkowski vacuum state of the free scalar Haag–Kastler net
+(`RelativisticQuantumFieldTheory` §3.3, §4.2) to the right-wedge von Neumann algebra `M(W_R)` is a
+KMS state at inverse temperature `+2π` for the boost flow `α_s` (and `-2π` for `α_{-s}`) —
+requires:
+- the free scalar field net on bounded open regions and Poincaré covariance
+  (`RelativisticQuantumFieldTheory` §3.3, §4.2),
+- the right-wedge von Neumann algebra `M(W_R)` and its boost covariance, and
+- `VonNeumannAlgebras` (`V10.KMS`, strip characterization of KMS states for strongly continuous
+  one-parameter groups of normal `*`-automorphisms; `TauCeti.CStarAction.IsKMSState` requires
+  point-norm continuity, which boost orbits of Weyl unitaries do not satisfy).
 
-None of those carriers can be imported from `Mathlib` alone, and neither `VonNeumannAlgebras` nor
-`RelativisticQuantumFieldTheory` currently states the wedge thermal-state theorem on `main`.
-Accordingly, the declarations below formalize the supporting kinematic and algebraic checks
-(`Conventions` and `Checks` in `README.md`) against `Mathlib`, with proofs left as `sorry`.
+None of those carriers is available at the pinned Tau Ceti commit (there is no Fock-space,
+Weyl-operator, or Haag–Kastler net declaration there, nor the weakly continuous `V10.KMS`
+condition). The wedge and de Sitter thermal-state theorems are stated by no other roadmap;
+Layer `1.4` states the first, while the second is outside this roadmap. Accordingly, the
+declarations below formalize the supporting kinematic, strip-sign, and algebraic consistency
+checks (`Conventions` and `Checks` in `README.md`) against `Mathlib`, with proofs left as `sorry`.
 -/
 
 @[expose] public section
@@ -89,6 +95,19 @@ theorem unruhTemperature_mul_period {a : ℝ} (ha : a ≠ 0) :
 
 /-- `README.md`, Layer 1, `1.3`: strict positivity of the Unruh temperature for `0 < a`. -/
 theorem unruhTemperature_pos {a : ℝ} (ha : 0 < a) : 0 < unruhTemperature a := by
+  sorry
+
+/-- `README.md`, Layer 1, `1.5`: reversing the boost orientation (`z ↦ -z`) negates the KMS
+strip inverse temperature (`+β ↦ -β`). -/
+theorem kmsStrip_reverse {β : ℝ} (hβ : 0 < β) (F : ℂ → ℂ) (g h : ℝ → ℂ)
+    (hcont : ContinuousOn F {z : ℂ | 0 ≤ z.im ∧ z.im ≤ β})
+    (hholo : DifferentiableOn ℂ F {z : ℂ | 0 < z.im ∧ z.im < β})
+    (hbot : ∀ s : ℝ, F s = g s)
+    (htop : ∀ s : ℝ, F (s + β * Complex.I) = h s) :
+    ContinuousOn (fun z => F (-z)) {z : ℂ | -β ≤ z.im ∧ z.im ≤ 0} ∧
+      DifferentiableOn ℂ (fun z => F (-z)) {z : ℂ | -β < z.im ∧ z.im < 0} ∧
+      (∀ s : ℝ, F (-s) = g (-s)) ∧
+      (∀ s : ℝ, F (-(s - β * Complex.I)) = h (-s)) := by
   sorry
 
 /-! ## Layer 2 checks: Boundary bits and Bekenstein–Hawking area law (units `k_B = 1`) -/
