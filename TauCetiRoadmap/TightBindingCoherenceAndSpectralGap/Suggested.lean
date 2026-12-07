@@ -1,0 +1,182 @@
+module
+
+public import Mathlib
+
+/-!
+# Tight-binding coherence constant, velocity threshold, and spectral gap: target signatures
+
+The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
+definitions and theorems against Mathlib, with proofs left as `sorry`.
+-/
+
+@[expose] public section
+
+namespace TauCetiRoadmap.TightBindingCoherenceAndSpectralGap
+
+open Real Filter Matrix
+open scoped Topology
+
+/-! ## Layer 1: Open tight-binding chain Hamiltonian and path-graph spectrum -/
+
+/-- The `N`-vertex open path graph `P_N` (`x` adjacent to `y` iff `|x - y| = 1`). -/
+def pathGraph (N : ℕ) : SimpleGraph (Fin N) where
+  Adj x y := (x : ℕ) + 1 = y ∨ (y : ℕ) + 1 = x
+  symm := ⟨fun _ _ h => h.symm⟩
+  loopless := ⟨fun _ h => by omega⟩
+
+instance (N : ℕ) : DecidableRel (pathGraph N).Adj :=
+  fun x y => inferInstanceAs (Decidable ((x : ℕ) + 1 = y ∨ (y : ℕ) + 1 = x))
+
+/-- The real adjacency matrix `A(P_N)` of the open `N`-site chain. -/
+noncomputable def openChainAdj (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
+  (pathGraph N).adjMatrix ℝ
+
+/-- The open tight-binding Hamiltonian `H = -t · A(P_N)` with hopping amplitude `t`. -/
+noncomputable def openHamiltonian (t : ℝ) (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
+  (-t) • openChainAdj N
+
+/-- The `j`-th standing-wave sine vector `x ↦ sin (π j (x + 1) / (N + 1))` on `Fin N`. -/
+noncomputable def pathSinVec (N j : ℕ) (x : Fin N) : ℝ :=
+  Real.sin (Real.pi * j / (N + 1) * (x + 1))
+
+/-- `README.md`, Layer 1, `1.1`: the open-chain adjacency matrix is symmetric (`IsHermitian`). -/
+theorem openChainAdj_isHermitian (N : ℕ) : (openChainAdj N).IsHermitian := by
+  sorry
+
+/-- `README.md`, Layer 1, `1.1`: the open tight-binding Hamiltonian is symmetric (`IsHermitian`). -/
+theorem openHamiltonian_isHermitian (t : ℝ) (N : ℕ) : (openHamiltonian t N).IsHermitian := by
+  sorry
+
+/-- `README.md`, Layer 1, `1.2`: `pathSinVec N j` is an eigenvector of `openHamiltonian t N`
+with eigenvalue `-2 t cos (π j / (N + 1))`. -/
+theorem openHamiltonian_mulVec_pathSinVec (t : ℝ) (N j : ℕ) :
+    openHamiltonian t N *ᵥ pathSinVec N j =
+      (-2 * t * Real.cos (Real.pi * j / (N + 1))) • pathSinVec N j := by
+  sorry
+
+/-- `README.md`, Layer 1, `1.3`: at `N = 4`, the largest eigenvalue `2 cos (π / 5)` of the
+open chain adjacency matrix equals `Real.goldenRatio`. -/
+theorem two_mul_cos_pi_div_five_eq_goldenRatio :
+    2 * Real.cos (Real.pi / 5) = Real.goldenRatio := by
+  sorry
+
+/-! ## Layer 2: Maximal group velocity, step time, and Mandelstam–Tamm identity -/
+
+/-- Maximal group-velocity current `2 |a * t| cos (π / (N + 1))` on the `N`-site open chain
+with lattice spacing `a` and hopping `t`. -/
+noncomputable def maxCurrent (t a : ℝ) (N : ℕ) : ℝ :=
+  2 * |a * t| * Real.cos (Real.pi / ((N : ℝ) + 1))
+
+/-- Elementary quantum step time `τ_step = 1 / (2 |t| cos (π / (N + 1)))`. -/
+noncomputable def tau_step (t : ℝ) (N : ℕ) : ℝ :=
+  1 / (2 * |t| * Real.cos (Real.pi / ((N : ℝ) + 1)))
+
+/-- `README.md`, Layer 2, `2.1`: lattice-spacing cancellation in the elementary step time. -/
+theorem tau_step_cancels_lattice_spacing (t a : ℝ) (N : ℕ) (ha : 0 < a) :
+    a / maxCurrent t a N = tau_step t N := by
+  sorry
+
+/-- `README.md`, Layer 2, `2.2`: strict positivity of `tau_step` for `t ≠ 0` and `2 ≤ N`. -/
+theorem tau_step_pos (t : ℝ) (ht : t ≠ 0) (N : ℕ) (hN : 2 ≤ N) :
+    0 < tau_step t N := by
+  sorry
+
+/-- `README.md`, Layer 2, `2.3`: golden-ratio maximal group velocity at `N = 4`. -/
+theorem maxCurrent_four_eq (t a : ℝ) :
+    maxCurrent t a 4 = Real.goldenRatio * |a * t| := by
+  sorry
+
+/-- Mandelstam–Tamm energy cost `ħ / (2 τ)` associated with step time `τ`. -/
+noncomputable def MandelstamTammEnergyCost (ħ τ : ℝ) : ℝ := ħ / (2 * τ)
+
+/-- Hopping energy gap `ħ |t| cos (π / (N + 1))` of the `N`-site open chain. -/
+noncomputable def hoppingEnergyGap (ħ t : ℝ) (N : ℕ) : ℝ :=
+  ħ * |t| * Real.cos (Real.pi / ((N : ℝ) + 1))
+
+/-- `README.md`, Layer 2, `2.4`: `MandelstamTammEnergyCost` at `tau_step` equals
+`hoppingEnergyGap`. -/
+theorem hopping_energy_gap_eq_mandelstam_tamm (ħ t : ℝ) (N : ℕ) :
+    MandelstamTammEnergyCost ħ (tau_step t N) = hoppingEnergyGap ħ t N := by
+  sorry
+
+/-! ## Layer 3: Coherence constant, positivity for `d ≥ 4`, and asymptotic limit -/
+
+/-- Effective chain parameter `N = d + 1` as a real number. -/
+noncomputable def Nreal (d : ℕ) : ℝ := (d : ℝ) + 1
+
+/-- Fundamental standing-wave angle `θ_d = π / (d + 1)`. -/
+noncomputable def theta (d : ℕ) : ℝ := Real.pi / Nreal d
+
+/-- Squared coherence constant `C_N(d)²` in closed form. -/
+noncomputable def CoherenceConstantSq (d : ℕ) : ℝ :=
+  2 * ((d : ℝ) - 1) / (Nreal d * Real.cos (theta d) ^ 2) *
+    (((Nreal d ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)
+
+/-- The coherence constant `C_N(d) = √(C_N(d)²)`. -/
+noncomputable def CoherenceConstant (d : ℕ) : ℝ := Real.sqrt (CoherenceConstantSq d)
+
+/-- The asymptotic limit `C_N^∞ = √(π² / 3 - 2)`. -/
+noncomputable def CoherenceConstantInf : ℝ := Real.sqrt (Real.pi ^ 2 / 3 - 2)
+
+/-- The geometric gap `δ(d) = C_N(d) - 1`. -/
+noncomputable def geometricGap (d : ℕ) : ℝ := CoherenceConstant d - 1
+
+/-- The asymptotic gap `δ_∞ = C_N^∞ - 1`. -/
+noncomputable def deltaInf : ℝ := CoherenceConstantInf - 1
+
+/-- `README.md`, Layer 3, `3.1`: saturation at `d = 2`. -/
+theorem CoherenceConstantSq_two : CoherenceConstantSq 2 = 1 := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.1`: saturation at `d = 3`. -/
+theorem CoherenceConstantSq_three : CoherenceConstantSq 3 = 1 := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.1`: closed form of `C_N(4)² = (99 - 42 √5) / 5`. -/
+theorem CoherenceConstantSq_four_eq :
+    CoherenceConstantSq 4 = (99 - 42 * Real.sqrt 5) / 5 := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.2`: strict positivity of the geometric gap at `d = 4`. -/
+theorem geometricGap_four_pos : 0 < geometricGap 4 := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.3`: asymptotic limit `C_N(d) → √(π² / 3 - 2)`. -/
+theorem tendsto_CoherenceConstant :
+    Tendsto CoherenceConstant atTop (𝓝 CoherenceConstantInf) := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.3`: positivity of the asymptotic gap `δ_∞ = √(π² / 3 - 2) - 1`. -/
+theorem deltaInf_pos : 0 < deltaInf := by
+  sorry
+
+/-! ## Layer 4: Spectral gap and exponential decay of connected correlations -/
+
+/-- `README.md`, Layer 4, `4.1`: if all non-vacuum eigenvalues of a real symmetric matrix `T`
+lie in `[0, λ₁]`, the connected correlation `x ⬝ Tᵏ x - μ_{i₀}ᵏ c_{i₀}²` is bounded between
+`0` and `λ₁ᵏ (x ⬝ x - c_{i₀}²)`. -/
+theorem connected_bounds {n : ℕ} {T : Matrix (Fin n) (Fin n) ℝ}
+    (hT : T.IsHermitian) (i0 : Fin n) {l1 : ℝ}
+    (hlow : ∀ j, j ≠ i0 → 0 ≤ hT.eigenvalues j ∧ hT.eigenvalues j ≤ l1) (k : ℕ)
+    (x : Fin n → ℝ) :
+    0 ≤ x ⬝ᵥ ((T ^ k) *ᵥ x) -
+        hT.eigenvalues i0 ^ k * ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖ ^ 2 ∧
+      x ⬝ᵥ ((T ^ k) *ᵥ x) -
+        hT.eigenvalues i0 ^ k * ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖ ^ 2 ≤
+        l1 ^ k * (x ⬝ᵥ x - ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖ ^ 2) := by
+  sorry
+
+/-- `README.md`, Layer 4, `4.2`: exponential decay of the connected correlation with spectral gap
+`Δ = log (μ_{i₀} / λ₁)` when `0 < λ₁ < μ_{i₀}`. -/
+theorem connected_le_exp {n : ℕ} {T : Matrix (Fin n) (Fin n) ℝ}
+    (hT : T.IsHermitian) (i0 : Fin n) {l1 : ℝ} (hl1 : 0 < l1)
+    (hgap : l1 < hT.eigenvalues i0)
+    (hlow : ∀ j, j ≠ i0 → 0 ≤ hT.eigenvalues j ∧ hT.eigenvalues j ≤ l1) (k : ℕ)
+    (x : Fin n → ℝ) :
+    (x ⬝ᵥ ((T ^ k) *ᵥ x) -
+        hT.eigenvalues i0 ^ k * ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖ ^ 2) /
+        hT.eigenvalues i0 ^ k ≤
+      Real.exp (-(Real.log (hT.eigenvalues i0 / l1) * k)) * (x ⬝ᵥ x) := by
+  sorry
+
+end TauCetiRoadmap.TightBindingCoherenceAndSpectralGap
