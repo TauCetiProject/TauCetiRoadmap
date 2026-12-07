@@ -114,7 +114,7 @@ positive constant of the level and the weight: if a level `J` of `U(I_n)` acts o
 unitary character of finite order, the class sum at `J` of `⟨φ(h), φ′(h)⟩_ρ` is `[K° : J]·dim ρ` times the Petersson
 product of the automorphic forms attached to them, `K°` the stabiliser of the standard lattice
 (AdelicUnitaryGroupsAndAlgebraicModularForms §6.4 (c); this is the comparison that 2.2 uses). Algebraic forms and
-class sums are compared with the standard theory in AdelicUnitaryGroupsAndAlgebraicModularForms §8.1 (b) (the
+class sums are compared with the standard theory in AdelicUnitaryGroupsAndAlgebraicModularForms §5.1 (the
 Petersson product as the inner product of `L²` for the quotient measure), §8.5 (c) with the paragraph *In standard
 terms* of its §6.4 (the algebraic forms on the standard definite space as automorphic forms), and §8.6 (a), (b)
 (algebraic forms and their gauge as algebraic modular forms with `p`-adic coefficients and the forms with values in a
@@ -2188,7 +2188,7 @@ for totally imaginary extensions).
 - The comparison of the inner product formula for sharp data with the Rallis inner product formula:
   SiegelWeilAndRallisFormulasOnUnitaryGroups §7.2.
 - The comparison of algebraic forms and class sums with automorphic forms and Petersson products:
-  AdelicUnitaryGroupsAndAlgebraicModularForms §8.1, §8.5, §8.6.
+  AdelicUnitaryGroupsAndAlgebraicModularForms §5.1, §8.5, §8.6.
 - The Hecke polynomials at split places, their adjoints and their commutation (1.2):
   WeilRepresentationsOnBanachSpacesOfData §9.2.
 - The global seesaw identity, of which 7.1 (e) is the form for a definite subgroup (paragraph *In standard terms* of
@@ -2240,7 +2240,7 @@ WeilRepresentationsOnBanachSpacesOfData §5.3, §5.4, §6.4, §6.9, §8.10, §9.
 of theta kernels, mixed models, vanishing of descents, Hecke polynomials at split places and through theta lifts);
 AdelicUnitaryGroupsAndAlgebraicModularForms §3.6 (the Iwasawa decomposition), §3.9 (c), §4.4 (b), §6.3 (a), §6.4 (c),
 §6.6 (a), (b), (f) (levels given by reductions at finitely many places, finiteness of classes, class sums as Petersson
-products, the `p`-adic gauge and the integrality of class-sum pairings), and its §8.1 (b), §8.5 (c), §8.6 (a), (b)
+products, the `p`-adic gauge and the integrality of class-sum pairings), and its §5.1, §8.5 (c), §8.6 (a), (b)
 (the Petersson product as the inner product of `L²` for the quotient measure, forms of a parameter as cusp forms,
 algebraic forms and their gauge as algebraic modular forms with `p`-adic coefficients and their lattice);
 IdelicReciprocityCountsAndCyclotomicClassGroups §7.1 (b), (d) (the class group of `U(1)` of level `Q`, finite, and
