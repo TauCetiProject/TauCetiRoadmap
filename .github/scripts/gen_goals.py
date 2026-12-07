@@ -105,6 +105,7 @@ ROOT_KEYS = {"roadmap", "sections"}
 EXCLUDE_KEYS = {"roadmap", "layer"}
 OWN_CLAUSES = ("archived", "fp")    # written by this generator besides `serves`, `held` and `needs`
 EXCEPTIONS = "cycle-exceptions.toml"
+FINGERPRINT_CHANGES = "fingerprint-changes.toml"    # read by check_fingerprint_changes.py
 DIAGNOSTICS = "DIAGNOSTICS.md"
 EXCEPTION_KEYS = {"unit", "needs"}
 CLAUSE_BREAK = re.compile(r"[();]")
@@ -394,15 +395,15 @@ def checkout_at(root: pathlib.Path, base: str, into: pathlib.Path, lists: bool =
         at = nl + 1 + size + 1
 
 
-def changed_sections(old: GoalTree, new: GoalTree) -> list[str]:
-    """What changed in the roadmaps between two checkouts, unit by unit: ids whose fingerprint changed,
-    with the parts that changed and whether the title did; ids removed; ids whose title changed beyond
-    editing (`similar_titles`), reported as reassigned. A roadmap is matched by its path, or else by its
-    id, which an archived roadmap keeps; only roadmaps whose files differ are read."""
-    def files(tree: GoalTree, rm: Roadmap) -> list[bytes | None]:
-        return [(tree.root / rm.rel / f).read_bytes() if (tree.root / rm.rel / f).is_file() else None
-                for f in FP_FILES]
+def fp_files(tree: GoalTree, rm: Roadmap) -> list[bytes | None]:
+    """The roadmap's files that its fingerprints read (`FP_FILES`), None for one it lacks."""
+    return [(tree.root / rm.rel / f).read_bytes() if (tree.root / rm.rel / f).is_file() else None
+            for f in FP_FILES]
 
+
+def paired_roadmaps(old: GoalTree, new: GoalTree) -> tuple[dict[Roadmap, Roadmap], list[Roadmap]]:
+    """Each roadmap of `new` to the roadmap of `old` it continues, matched by its path, or else by its id,
+    which an archived roadmap keeps; and the roadmaps of `old` that nothing continues, by path."""
     old_all = sorted(list(old.roadmaps.values()) + list(old.shadowed.values()), key=lambda r: r.rel)
     new_all = sorted(list(new.roadmaps.values()) + list(new.shadowed.values()), key=lambda r: r.rel)
     old_by_rel = {rm.rel: rm for rm in old_all}
@@ -414,11 +415,19 @@ def changed_sections(old: GoalTree, new: GoalTree) -> list[str]:
             if len(same) == 1:
                 paired[rm] = same[0]
                 taken.add(same[0])
-    out = [f"- {o.rel}: the roadmap is removed" for o in old_all if o not in taken]
+    return dict(sorted(paired.items(), key=lambda kv: kv[0].rel)), [o for o in old_all if o not in taken]
+
+
+def changed_sections(old: GoalTree, new: GoalTree) -> list[str]:
+    """What changed in the roadmaps between two checkouts, unit by unit: ids whose fingerprint changed,
+    with the parts that changed and whether the title did; ids removed; ids whose title changed beyond
+    editing (`similar_titles`), reported as reassigned. A roadmap is matched as `paired_roadmaps`
+    matches it; only roadmaps whose files differ are read."""
+    paired, removed = paired_roadmaps(old, new)
+    out = [f"- {o.rel}: the roadmap is removed" for o in removed]
     labels = ("layer introduction or Dependencies", "own text", "Lean signatures")
-    for rm in new_all:
-        o = paired.get(rm)
-        if o is None or files(old, o) == files(new, rm):
+    for rm, o in paired.items():
+        if fp_files(old, o) == fp_files(new, rm):
             continue
         rid = new.id_of[rm]
         before, after = unit_titles(o), unit_titles(rm)
@@ -716,7 +725,7 @@ def graph_json(tree: GoalTree, graph: Closure) -> dict:
 
 
 def goal_paths(root: pathlib.Path) -> list[pathlib.Path]:
-    return sorted(p for p in (root / GOAL_DIR).glob("*.toml") if p.name != EXCEPTIONS)
+    return sorted(p for p in (root / GOAL_DIR).glob("*.toml") if p.name not in (EXCEPTIONS, FINGERPRINT_CHANGES))
 
 
 def exception_problems(goals: list[GoalFile], exceptions: frozenset,
