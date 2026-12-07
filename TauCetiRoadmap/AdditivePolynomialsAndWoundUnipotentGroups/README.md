@@ -1434,8 +1434,9 @@ maps).
 
 ### 8.3 The structure theorem
 
-Here `k` is an arbitrary field, of any characteristic, as in the source. Let `G` be a smooth
-connected solvable `k`-group and `G_split` its largest normal smooth connected subgroup with (S′).
+Here `k` is an arbitrary field, of any characteristic. Con15 assumes characteristic `p > 0`; in
+characteristic `0`, where every field is perfect, the statement follows from Con15, Example 5.5
+(the first Check below). Let `G` be a smooth connected solvable `k`-group and `G_split` its largest normal smooth connected subgroup with (S′).
 For unipotent `G` this is the `G_split` of 6.4, since a unipotent group has no quotient `𝔾_m`.
 Prove the following (Con15, Theorem 5.4).
 

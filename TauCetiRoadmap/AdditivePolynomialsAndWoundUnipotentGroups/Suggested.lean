@@ -307,8 +307,8 @@ def IsWoundSolvable (H : Type v) [CommRing H] [Algebra k H] : Prop :=
 
 /-- **Conrad's structure theorem for solvable groups.** A smooth connected solvable group `G` over
 a field `k` of any characteristic has a closed subgroup `G_split = V(I)` with (S′) that contains every closed subgroup
-with (S′); it is normal, and the quotient `G/G_split` has (W′) (README §8.3; Con15, Theorem 5.4
-and the paragraph before it). -/
+with (S′); it is normal, and the quotient `G/G_split` has (W′) (README §8.3; in characteristic
+`p > 0` Con15, Theorem 5.4 and the paragraph before it; in characteristic `0` Con15, Example 5.5). -/
 theorem exists_isSplitSolvable_isWoundSolvable (G : FiniteTypeCommHopfAlgCat.{u, u} k)
     (hG : smoothCommHopfAlgProperty k G.obj)
     (hc : geometricallyConnectedCommHopfAlgProperty k G.obj)
