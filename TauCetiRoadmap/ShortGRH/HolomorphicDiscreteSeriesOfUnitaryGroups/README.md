@@ -596,9 +596,11 @@ numbers `Im u_{e_a, e*_a}`. For `u ∈ 𝖴` they are the complex entries `u_{e_
 (a) the free entries are injective on `𝖴⁰` and on `𝖴`, and there are measures `μ⁰` on `𝖴⁰` and `μ_𝖴` on `𝖴` that they
 carry to Lebesgue measure;
 
-(b) `μ⁰` and `μ_𝖴` are left and right Haar measures, invariant under inversion and σ-finite. The left action of each
-group on `G₁` has a *cutoff*, as in AdelicUnitaryGroupsAndAlgebraicModularForms §1.1: a measurable `β ≥ 0` on `G₁`
-with `∫ β(uy) du = 1` for every `y`;
+(b) `μ⁰` and `μ_𝖴` are left and right Haar measures, invariant under inversion and σ-finite. So the quotients `𝖴⁰\G₁`
+and `𝖴\G₁` of the unimodular group `G₁` (1.2 (c): `μ^c_{J₁}` is a left and right Haar measure) by these closed
+unimodular subgroups carry the quotient measures of AdelicUnitaryGroupsAndAlgebraicModularForms §1.1, for `μ^c_{J₁}`
+and for `μ⁰`, `μ_𝖴`. The left action of each group on `G₁` has a *cutoff*, as in that section ((g) (i) there): a
+measurable `β ≥ 0` on `G₁` with `∫ β(uy) du = 1` for every `y`;
 
 (c) *(dilations)* for `T ≥ 1` there is `d ∈ G₁` with `(d⁻¹ud)_{ij} = T^{level(i)−level(j)}u_{ij}` for all `u ∈ G₁`, and
 `‖d⁻¹ud‖ ≤ 1 + r²‖u‖/T` for `u ∈ 𝖴`;
@@ -615,7 +617,8 @@ with `∫ β(uy) du = 1` for every `y`;
 
 (f) every Haar measure on `G₁` is σ-finite.
 
-*Needs:* 2.1, 2.5.
+*Needs:* 1.2, 2.1, 2.5; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient measures and cutoffs, with (g) (i),
+the existence of cutoffs).
 
 [ShortProof], `Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure` (`New.RealPlace.measurePreserving_freeEntries_besselHaar₀`,
 `New.RealPlace.measurePreserving_freeEntries_besselHaar`, `New.RealPlace.isUnimodularHaar_besselHaar₀`,
@@ -659,8 +662,8 @@ on `G₁`.
 ### 2.8 Schur's bound and `L²` bounds for Bessel functions
 
 *Origin:* adapted from the published theory of Schur's test for integral operators and of Bessel functions on unitary
-groups: here, for convolution by an idempotent kernel on a unimodular group and on a quotient `S\G` with a cutoff,
-and the invariance under `S` of the norms of Bessel functions.
+groups: here, for convolution by an idempotent kernel on a unimodular group and on a quotient `S\G` with its quotient
+measure, or through a cutoff, and the invariance under `S` of the norms of Bessel functions.
 
 *Method of the formal proof:* (a) by an explicit matrix; the term in `u⁻¹` comes from `J_T u = (u⁻¹)*J_T`. (b) is
 Schur's test for the Gram matrix of the family `w`, which the hypothesis expresses through the kernel `ψ`; idempotence
@@ -683,20 +686,23 @@ Write `(F ⋆ x)(y) = ∫ x(a⁻¹)F(ya) da` for vector-valued `F`. Prove that:
 `⟨w(a), w(b)⟩ = ψ(a⁻¹b)q/d` for a real `q`. Then for every integrable `z`:
 `‖∫ z(g)(w ⋆ x)(g) dg‖² ≤ (‖(w ⋆ x)(1)‖²/d)·∫|z|²`;
 
-(c) *(in `L²(S\G)`)* let `G` be locally compact, Polish and unimodular, with Haar measure, and `S ⊆ G` a subgroup
-with an s-finite, inversion-invariant measure whose action on `G` has a cutoff. Let `ν` be the measure on `G` that
-integrates left `S`-invariant functions as on `S\G` (the quotient integral of
-AdelicUnitaryGroupsAndAlgebraicModularForms §1.1). Let:
-- `F` be bounded measurable with `F(sy) = c(s)F(y)`, `|c(s)| = 1`, `F` integrable for `ν`, and `F ⋆ ψ = F`;
+(c) *(in `L²(S\G)`)* let `G` be locally compact, Polish and unimodular, with Haar measure `μ`, `S ⊆ G` a closed
+unimodular subgroup with Haar measure, and `μ̄` the quotient measure on `S\G`
+(AdelicUnitaryGroupsAndAlgebraicModularForms §1.1). Let:
+- `F` be bounded measurable with `F(sy) = c(s)F(y)`, `|c(s)| = 1`, `|F|` integrable over `S\G`, and `F ⋆ ψ = F`;
 - `ψ` be a bounded idempotent kernel with `ψ(1) = d`;
 - `x` be integrable with `ψ ⋆ x = x`, and `z` integrable.
 
-Then `∫ |((F ⋆ x) ⋆ ž)(y)|² dν(y) ≤ (∫|x|²/d)·(d⁻¹∫|F|² dν)·∫|z|²`, where `ž(a) = z(a⁻¹)`;
+Then `∫_{S\G} |(F ⋆ x) ⋆ ž|² dμ̄ ≤ (∫|x|²/d)·(d⁻¹∫_{S\G} |F|² dμ̄)·∫|z|²`, where `ž(a) = z(a⁻¹)`. The same bound holds,
+with the measure `βμ` on `G` in place of `μ̄` and `F` integrable for `βμ`, when `S ⊆ G` is a subgroup with an s-finite,
+inversion-invariant measure whose action on `G` has a cutoff `β` (AdelicUnitaryGroupsAndAlgebraicModularForms §1.1,
+**Cutoffs**); for a closed unimodular `S` with Haar measure it is the bound above (§1.1 (g) there);
 
 (d) for a Bessel function `W` of a type, `s ∈ S`, a measure `μ` on `G₁` and `β : G₁ → ℂ`:
 `‖∫ β(y)W(sgy) dμ(y)‖ = ‖∫ β(y)W(gy) dμ(y)‖`.
 
-*Needs:* 2.2, 2.5, 2.6.
+*Needs:* 2.2, 2.5, 2.6; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient measures, cutoffs, and (g), the
+cutoff formula).
 
 [ShortProof], `Lib/DiscreteSeries/Bessel/SchurBound` (`New.Filling.trace_besselCharMatrix_mul`,
 `New.IsIdempotentKernel.enorm_integral_convolve_sq_le`, `New.IsBoundedMeasurable.lintegral_sq_convolve_convolve_le`,
