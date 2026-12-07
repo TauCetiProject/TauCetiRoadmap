@@ -1,0 +1,12 @@
+# Progress log: ModularIwasawaMainConjecturesPartII
+
+An append-only record of what landed on the ModularIwasawaMainConjecturesPartII roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"75525561f6cf94ce6e498b4e2a332d206a913579","prs":[52570],"roadmap":"ModularIwasawaMainConjecturesPartII","to_sha":"68e6e891de3ec36fdda9d845a25db1ced3d7e907"}-->
+## ModularIwasawaMainConjecturesPartII: 2026-12-04 to 2026-12-05 (`7552556` to `68e6e89`)
+
+The first work toward this roadmap is a piece of Layer 0's algebra. The [two-variable power-series coordinate](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/ProcyclicProdCoordinate.html#TauCeti.completedGroupAlgebra.powerSeriesCoordinateProd) identifies the completed group algebra of a product of two infinite procyclic pro-`p` groups with a power-series ring in two variables. Each variable goes to its [embedded generator](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/ProcyclicProdCoordinate.html#TauCeti.completedGroupAlgebra.prodGenerator) minus one, and the map is [continuous](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/ProcyclicProdCoordinate.html#TauCeti.completedGroupAlgebra.continuous_powerSeriesCoordinateProd) in both directions for the coefficient topology (TauCeti#52570). This is the `ℤ_p²` part of the presentation `R_O ≅ O[Δ][[S, T]]` from §0.1. The same pull request adds the supporting facts: multivariable power series over a compact, totally disconnected ring [form a compact module](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPowerSeries/Compact.html#TauCeti.isCompactModule_mvPowerSeries), renaming variables along a map with finite fibres [is continuous](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPowerSeries/Rename.html#MvPowerSeries.continuous_rename), and continuous algebra maps out of the product algebra [are determined by the generators of the two factors](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/Prod.html#TauCeti.completedGroupAlgebra.algHom_ext_of_continuous_prod).
+
+The result is still abstract. It says nothing yet about the CM ray group `Gal(K(p^∞f)/K)`, its finite torsion subgroup `Δ`, or the choice of a complement `Γ`. No other layer has started.
