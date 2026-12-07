@@ -1150,15 +1150,17 @@ strict-henselisation carriers named above. Nothing outside Layer 0 is used.
 
 For a group scheme `G` as in §0.2 and a closed finite locally free normal subgroup `C ⊆ G` (every
 closed subgroup when `G` is commutative, as it is for every consumer), construct the fppf quotient
-under the representability hypotheses of §0.3 and prove that the resulting sequence
-is exact as a sequence of fppf sheaves. Over an affine base `Spec R`, for `G = Spec H` and `C` cut
+and prove that the resulting sequence is exact as a sequence of fppf sheaves; for `G` affine over
+`S`, prove that the quotient is represented by a scheme. Over an affine base `Spec R`, for `G = Spec H` and `C` cut
 out by a normal Hopf ideal, the quotient sheaf and its exactness are Tau Ceti's (supplier
 contracts): the fppf quotient sheaf `TauCeti.CommHopfAlgCat.fppfQuotientSheaf` with its projection
 `fppfQuotientProjection`, local surjectivity of the projection
 (`isLocallySurjective_fppfQuotientProjection`), `C` as its kernel (`isLimitFppfQuotientKernel`)
 and the torsor square (`isPullback_fppfQuotientTorsor`), with no representability claim. Owned
-here are representability of the quotient by a scheme under §0.3's hypotheses and the statements
-over a non-affine base.
+here are representability of the quotient by a scheme for `G` affine over `S`, by §0.3 item 3
+applied to the equivalence relation `G ×_S C ⇉ G` (whose projections are finite locally free) over
+each affine open of `S` and glued, and the statements over a non-affine base. The quotient of an
+elliptic curve by a finite locally free subgroup is §2.2's.
 
 *Needs:* §0.2 for the group schemes, their closed subgroups and kernels; §0.3 for the fppf
 quotient; Tau Ceti `TauCeti.CommHopfAlgCat.fppfQuotientSheaf`, `fppfQuotientProjection`,
@@ -4970,7 +4972,7 @@ the moduli theory of Katz and Mazur built on it:
 - the general scheme theory of Layer 0 that these use and that is not in the libraries: the
   geometric-fibre and limit forms of the relative Cartier criterion, difference divisors and the
   degree of inverse images (§0.1); Cartier duality over a non-affine base (§0.2) and quotients by
-closed finite locally free subgroups (§0.10);
+  closed finite locally free subgroups (§0.10);
   Hopf–Galois torsors and the gluing of quotients by finite locally free equivalence relations
   (§0.3); sections and descent of finite étale schemes (§0.4); the remaining forms of descent and
   spreading out (§0.5); Hom-schemes over a non-affine base (§0.6); the relative Grassmannian with
@@ -4994,7 +4996,9 @@ with its Hopf-ideal locus, the relative `Proj` and the base change of `Proj(Sym 
 base (§0.7); full sets of sections and `A`-generators over an affine base with KM 1.8.2, 1.8.4,
 1.9.1, 1.11.3 and 1.11.4–1.11.5 (§0.8); the henselisation and strict henselisation of a local ring
 with their universal properties, regular schemes, étale invariance of regularity, miracle flatness
-at a quasi-finite point and descent of regularity (§0.9); the projective Weierstrass models with base
+at a quasi-finite point and descent of regularity (§0.9); the fppf quotient sheaf of an affine group
+scheme by a normal Hopf ideal over an affine base, with its projection, local surjectivity, kernel and
+torsor square (§0.10); the projective Weierstrass models with base
 change, their points over fields and local rings, the classification of pointed isomorphisms by
 variable changes, the divisors `n[0]`, `EllipticCurveGeom` with its group law and global sections
 (Layer 1); KM 2.3.1, isogenies and their degree, the factorisation dual, the cokernel property of
@@ -5142,7 +5146,7 @@ The following are consumed as they stand.
 - The relative normalisation `Scheme.Hom.normalization` with `toNormalization`,
   `fromNormalization`, `normalizationDesc` (for an integral morphism), `normalization.hom_ext` and
   the comparison `normalizationPullback`, an isomorphism for smooth base change by an instance
-  (`Mathlib/AlgebraicGeometry/Normalization.lean`; §§9.5, 10.1).
+  (`Mathlib/AlgebraicGeometry/Normalization.lean`; §§9.5, 10.1, 10.5).
 - Weierstrass curves, their invariants and `WeierstrassCurve.j`, variable changes
   (`WeierstrassCurve.VariableChange` with its `Group` instance and its `MulAction` on
   `WeierstrassCurve`), division polynomials, and the pointwise group law on
@@ -5617,7 +5621,7 @@ The following are consumed as they stand.
   and `comap_equalityLocus` (for `V(J)` finite locally free over `S`); and the closed-subgroup
   criterion `TauCeti.GroupScheme.exists_grpObj_isMonHom_iff_ker_le` (file
   `GroupScheme/ClosedSubgroup/Criterion.lean`).
-- *Quotients and Hom-schemes over an affine base* (§§0.2, 0.3, 0.6): `TauCeti.GroupScheme.isColimitKernelCofork`
+- *Quotients and Hom-schemes over an affine base* (§§0.2, 0.3, 0.6, 0.10): `TauCeti.GroupScheme.isColimitKernelCofork`
   (a quasi-compact, flat and surjective homomorphism of group schemes is the cokernel of its
   kernel, file `GroupScheme/Cokernel.lean`); `Scheme.Hom.affineCoequalizerπ` with
   `isKernelPair_affineCoequalizerπ`, the instances `isFinite_affineCoequalizerπ`,
@@ -5631,6 +5635,12 @@ The following are consumed as they stand.
   affine over a base by a finite group is a categorical quotient in all schemes, file
   `Quotient/FiniteGroup/Relative.lean`); `TauCeti.ComoduleAlgebra.existsUnique_SpecMap_comp_eq` (the
   affine quotient of a faithfully flat Hopf–Galois extension, file `Quotient/HopfGalois.lean`);
+  `TauCeti.CommHopfAlgCat.fppfQuotientSheaf` with `fppfQuotientProjection` (file
+  `Fppf/Quotient/Basic.lean`), `isLocallySurjective_fppfQuotientProjection` (file
+  `Fppf/Quotient/Projection.lean`), `isLimitFppfQuotientKernel` (file `Fppf/Quotient/Exact.lean`) and
+  `isPullback_fppfQuotientTorsor` (file `Fppf/Quotient/Torsor.lean`) (the fppf quotient sheaf of
+  `Spec H` by a normal Hopf ideal over any commutative ring, with its projection, local
+  surjectivity, kernel and torsor square; §0.10);
   `TauCeti.Algebra.WeilRestriction` with `WeilRestriction.homEquiv` and
   `WeilRestriction.baseChangeAlgEquiv`, `TauCeti.Bialgebra.HomAlgebra`, and the closed loci
   `IdealSheafData.weilRestriction` with `weilRestriction_le_ker_iff` (Weil restriction along a finite

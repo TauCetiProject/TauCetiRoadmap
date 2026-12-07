@@ -463,8 +463,9 @@ def IsClassRepresentatives (𝔪 : GNF.Modulus K) (rep : ClassGroup (𝓞 K) →
 integral ideals `𝔟` of that class are the `a 𝔞⁻¹` for `a ∈ 𝔞 ∖ 0` modulo units, so
 `ζ(𝔎, s) = N(𝔞)^s ∑_{a ∈ 𝔞*/𝔬*} |N(a)|^(-s)`; Mathlib already has that bijection through its
 fundamental cone (`fundamentalCone.idealSetEquiv`, `card_isPrincipal_norm_eq_mul_torsion`), which
-is why that cone is also the fundamental domain of `unitFundamentalDomain`. Pinned on `Re s > 1`
-by the two sums below and everywhere by `meromorphic_completedPartialZeta`. -/
+is why that cone is also the fundamental domain of `unitFundamentalDomain`. It agrees with the
+completed series on `Re s > 1` only once a continuation exists, which `dedekindFEPair` supplies
+(`completedPartialZeta_eq_tsum`); the Mellin identity on the series is `mellin_mellinKernel`. -/
 noncomputable def completedPartialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : ℂ → ℂ :=
   meromorphicContinuation 1 fun s ↦
     ((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K *
@@ -476,7 +477,10 @@ noncomputable def completedPartialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
 
 /-- On `Re s > 1` the completed partial zeta function is `|d_K|^(s/2) Γ_ℝ(s)^r₁ Γ_ℂ(s)^r₂` times
 the sum of `N𝔟^(-s)` over the nonzero integral ideals `𝔟` with `𝔟 I` principal: the content of
-the continuation. -/
+the continuation. The `Λ` of `dedekindFEPair` at `s/2` is meromorphic and equals the series on
+`Re s > 1` (`WeakFEPair.hasMellin` with `mellin_mellinKernel`), so its normal form continues the
+series and `meromorphicContinuation_eqOn` applies. ⚠ Not before that continuation: without one the
+canonical continuation is `0`. -/
 theorem completedPartialZeta_eq_tsum (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (hs : 1 < s.re) :
     completedPartialZeta K I s =
@@ -488,7 +492,8 @@ theorem completedPartialZeta_eq_tsum (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s 
           (Ideal.absNorm (𝔟 : Ideal (𝓞 K)) : ℂ) ^ (-s) := sorry
 
 /-- (5.3)–(5.4) in Mathlib's vocabulary: the same sum over the nonzero points of `σ(𝔞)` in the
-fundamental cone, each ideal being hit `w = #μ(K)` times, `|N(a)| = N(𝔞) N(a𝔞⁻¹)`. -/
+fundamental cone, each ideal being hit `w = #μ(K)` times, `|N(a)| = N(𝔞) N(a𝔞⁻¹)`; the
+identity of the series read through `completedPartialZeta_eq_tsum`. -/
 theorem completedPartialZeta_eq_tsum_fundamentalCone (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (hs : 1 < s.re) :
     completedPartialZeta K I s =
@@ -513,7 +518,10 @@ theorem completedPartialZeta_eq_partialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)
       ((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K *
         Gammaℂ s ^ nrComplexPlaces K * partialZeta K (GNF.Modulus.one K) c s := sorry
 
-/-- The completed Dedekind zeta function is the sum over a system of class representatives. -/
+/-- The completed Dedekind zeta function is the sum over a system of class representatives: the
+classes partition the nonzero integral ideals, and `completedPartialZeta_eq_tsum` reads each
+summand as its series; the sum, meromorphic on `ℂ`, is the continuation of the completed Dedekind
+series. -/
 theorem completedDedekindZeta_eq_sum_completedPartialZeta
     (rep : ClassGroup (𝓞 K) → Ideal (𝓞 K))
     (hrep : IsClassRepresentatives K (GNF.Modulus.one K) rep) {s : ℂ} (hs : 1 < s.re) :
@@ -549,7 +557,8 @@ constants: `2^r₂` from the Euclidean normalization of the complex coordinates 
 of `e^{-π y |z|²}` against `y^{2s} dy/y` is `π^{-2s} Γ(2s) |z|^{-4s} = 2^{2s-1} Γ_ℂ(2s) |z|^{-4s}`),
 `1/w` from the torsion, and the covolume `V_𝔞 = N(𝔞) 2^(-r₂) √|d_K|`, whose square rescales the
 parameter so that the discriminant power `|d_K|^(s/2)` and the factor `N(𝔞)^s` of (5.4) both come
-out. -/
+out. The unfolding is an identity of the series; this reads it through
+`completedPartialZeta_eq_tsum`, after the continuation. -/
 theorem completedPartialZeta_eq_integral_unitCone {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ} (hs : 1 < s.re) :
     completedPartialZeta K I s =
@@ -581,10 +590,29 @@ noncomputable def mellinKernel (D : Set (mixedEmbedding.realSpace K))
       latticeTheta K L (surfaceScale (x : mixedEmbedding.realSpace K) (u / ZLattice.covolume L ^ 2))
         ∂(surfaceHaar K)
 
+/-- **Neukirch (5.5) on the series**: for `Re s > 1`, the Mellin transform at `s/2` of the kernel
+minus its constant term, `∫_0^∞ (f_D(𝔞, u) - a₀) u^(s/2) du/u`, is the completed series
+`|d_K|^(s/2) Γ_ℝ(s)^r₁ Γ_ℂ(s)^r₂ ∑_{𝔟 𝔞 principal} N𝔟^(-s)`: the unfolding over the cone of `D`
+(`summable_integral_unitCone`) in the coordinates of `surfaceScale`. It reads the series, not the
+canonical `completedPartialZeta`, which agrees with it only once a continuation exists
+(`completedPartialZeta_eq_tsum`); it is the identity from which `dedekindFEPair` continues the
+series. -/
+theorem mellin_mellinKernel {D : Set (mixedEmbedding.realSpace K)}
+    (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ} (hs : 1 < s.re) :
+    mellin (fun u ↦ mellinKernel K D (mixedEmbedding.idealLattice K I) u - (mellinConstant K : ℂ))
+        (s / 2) =
+      ((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K *
+        Gammaℂ s ^ nrComplexPlaces K *
+        ∑' 𝔟 : {𝔟 : Ideal (𝓞 K) // 𝔟 ≠ ⊥ ∧ ∃ x : Kˣ,
+            (𝔟 : FractionalIdeal (𝓞 K)⁰ K) * (I : FractionalIdeal (𝓞 K)⁰ K) =
+              FractionalIdeal.spanSingleton (𝓞 K)⁰ (x : K)},
+          (Ideal.absNorm (𝔟 : Ideal (𝓞 K)) : ℂ) ^ (-s) := sorry
+
 /-- **The Mellin transform**, Neukirch (5.5) `Z(𝔎, 2s) = L(f, s)`: for `Re s > 1`,
-`Z(𝔎, s) = ∫_0^∞ (f_D(𝔞, u) - a₀) u^(s/2) du/u`, Mathlib's `mellin` at `s/2`. ⚠ The completed
-function at `s` is the Mellin transform at `s/2`; Mathlib's `mellin f s = ∫ t^(s-1) f(t) dt` is
-Neukirch's `L(f, s)` of (1.4), and it is the transform in Mathlib's `WeakFEPair.hasMellin`. -/
+`Z(𝔎, s) = ∫_0^∞ (f_D(𝔞, u) - a₀) u^(s/2) du/u`, Mathlib's `mellin` at `s/2`: `mellin_mellinKernel`
+read through `completedPartialZeta_eq_tsum`, after the continuation. ⚠ The completed function at
+`s` is the Mellin transform at `s/2`; Mathlib's `mellin f s = ∫ t^(s-1) f(t) dt` is Neukirch's
+`L(f, s)` of (1.4), and it is the transform in Mathlib's `WeakFEPair.hasMellin`. -/
 theorem completedPartialZeta_eq_mellin {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ} (hs : 1 < s.re) :
     completedPartialZeta K I s =
@@ -698,9 +726,9 @@ noncomputable def dedekindFEPair {D : Set (mixedEmbedding.realSpace K)}
     filter_upwards [eventually_gt_atTop 0] with u hu
     rw [Set.indicator_of_mem (show u ∈ Set.Ioi (0 : ℝ) from hu)]
 
-/-- Mathlib's `WeakFEPair.hasMellin` for `dedekindFEPair`, read against
-`completedPartialZeta_eq_mellin`: the Mellin transform only sees `(0, ∞)`, where the pair's `f` is
-the kernel. -/
+/-- Mathlib's `WeakFEPair.hasMellin` for `dedekindFEPair`, read against the series through
+`mellin_mellinKernel` and `completedPartialZeta_eq_tsum`: the Mellin transform only sees `(0, ∞)`,
+where the pair's `f` is the kernel. -/
 theorem dedekindFEPair_completed {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D)
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ} (hs : 1 < s.re) :
@@ -711,7 +739,7 @@ theorem dedekindFEPair_completed {D : Set (mixedEmbedding.realSpace K)}
           (mellinConstant K : ℂ)) (s / 2) := by
     refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun u hu ↦ ?_
     simp only [dedekindFEPair, Set.indicator_of_mem hu]
-  rw [completedPartialZeta_eq_mellin K hD I hs, ← hmellin]
+  rw [completedPartialZeta_eq_tsum K I hs, ← mellin_mellinKernel K hD I hs, ← hmellin]
   refine ((dedekindFEPair K hD I).toWeakFEPair.hasMellin ?_).2.symm
   show (1 / 2 : ℝ) < (s / 2).re
   rw [Complex.div_ofNat_re]
@@ -1478,8 +1506,8 @@ theorem existsUnique_residueCharacter {𝔪 : GNF.Modulus K} (χ : Grossencharac
       ∀ a : 𝓞 K, a ≠ 0 → ρ (Ideal.Quotient.mk 𝔪.finitePart a) = finiteCharacter K χ a := sorry
 
 /-- **The residue character of a presentation at its finite conductor is primitive** (Neukirch VII
-(6.2) and the definition of the conductor after it): the input of the Gauss sum in
-`heckeMellinTotal_inv` and `norm_of_heckeMellinTotal_inv`. At `a` prime to `𝔣₀` the principal
+(6.2) and the definition of the conductor after it): the input of the Gauss sums of the kernel
+laws, `heckeMellinTotal_inv` and its per-class form. At `a` prime to `𝔣₀` the principal
 idele of `a` gives `finiteCharacter a = ∏_{v ∣ 𝔣₀} χ_v(a)⁻¹`, the supplier's local components at the
 primes of `𝔣₀` (`toHeckeCharacter_primeIdele` away from them, `archimedeanValue` at the infinite
 places); so `ρ` factors through `𝓞/𝔫` exactly when each `χ_v` is trivial on `1 + 𝔭_v^(n_v)`, which
@@ -1779,14 +1807,16 @@ is exactly one `W` with `F_D(χ, 1/u) = W u^(1/2 + Tr p / n) F_{D⁻¹}(χ⁻¹,
 exists by Hecke's lemma and the theta transformation (7.7) with the Gauss sum `gaussSum` of the
 residue character, primitive by `residueCharacter_isPrimitive`, which produce it as Neukirch's
 `[i^(Tr p) N((md/|md|)^p)]⁻¹ τ(χ_f) / √N(𝔣₀)`; it is unique because `F_{D⁻¹}(ψ, ·)` is not
-identically zero (by `mellin_heckeMellinTotal` for `ψ` its Mellin transform minus constant is the
-completed series of the card of `ψ`, a Dirichlet series with first coefficient `1`). The constant
-is defined by the kernels alone: the statements below take it as an argument with this property,
-and `rootNumber_eq_of_heckeMellinTotal_inv` identifies it with the root number of the card only
-after the continuation. ⚠ The right-hand side is the *inverse* character, which for a unitary
-character is the conjugate; the exponent `1/2 + Tr p / n` is the weight of the functional-equation
-pair, and `harmonicDegree_inverse` says the two sides shift the Mellin variable by the same
-amount. -/
+identically zero (by `mellin_heckeMellinTotal` for `ψ`, which inversion leaves at its conductor —
+the finite part by `HeckeCharacter.finiteConductor_inv`, the real places because
+`HeckeCharacter.infinityType_inv` keeps every parity — its Mellin transform minus constant is the
+completed series of the card of `ψ`, a Dirichlet series with first coefficient `1`). The
+constant is defined by the kernels alone: the statements below take it as an argument with this
+property, and `rootNumber_eq_of_heckeMellinTotal_inv` identifies it with the root number of the
+card only after the continuation. ⚠ The right-hand side is the *inverse* character, which for a
+unitary character is the conjugate; the exponent `1/2 + Tr p / n` is the weight of the
+functional-equation pair, and `harmonicDegree_inverse` says the two sides shift the Mellin variable
+by the same amount. -/
 theorem heckeMellinTotal_inv {𝔪 : GNF.Modulus K} {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (χ : Grossencharacter K 𝔪)
     (hχ : primitiveConductor K χ = 𝔪) (ψ : Grossencharacter K 𝔪)
@@ -1800,11 +1830,13 @@ theorem heckeMellinTotal_inv {𝔪 : GNF.Modulus K} {D : Set (mixedEmbedding.rea
           heckeMellinTotal K D⁻¹ ψ rep' hrep' u := sorry
 
 /-- **The constant of the kernel law has absolute value `1`**, so it is nonzero, as the pair
-`grossencharacterFEPair` needs. Its evaluation is Neukirch's closed form
-`[i^(Tr p) N((md/|md|)^p)]⁻¹ τ(χ_f) / √N(𝔣₀)` (VII (8.4)–(8.5)): the bracket has absolute value
-`1`, and `|τ(χ_f)| = √N(𝔣₀)` by `norm_gaussSum` for the residue character, primitive by
-`residueCharacter_isPrimitive`. The root number of the card is this constant only by
-`rootNumber_eq_of_heckeMellinTotal_inv`, which then gives `norm_rootNumber`. -/
+`grossencharacterFEPair` needs. Hecke's argument, `W(λ) W(λ̄) = 1` with `W(λ̄) = conj W(λ)`
+(*Eine neue Art von Zetafunktionen II*, §5, (27)–(28), p. 29): the total kernel depends neither on
+the fundamental domain nor on the representatives, and that of `ψ` is the complex conjugate of
+that of `χ`, so conjugating the law gives `F_D(ψ, 1/u) = conj W u^(1/2 + Tr p / n) F_D(χ, u)`;
+put into the law at `1/u` it gives `F_D(χ, u) = |W|² F_D(χ, u)`, and `F_D(χ, ·)` is not
+identically zero by `mellin_heckeMellinTotal`. The root number of the card is this constant only
+by `rootNumber_eq_of_heckeMellinTotal_inv`, which then gives `norm_rootNumber`. -/
 theorem norm_of_heckeMellinTotal_inv {𝔪 : GNF.Modulus K} {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (χ : Grossencharacter K 𝔪)
     (hχ : primitiveConductor K χ = 𝔪) (ψ : Grossencharacter K 𝔪)
@@ -2039,11 +2071,16 @@ theorem unitaryCompletion_eq_mellin {𝔪 : GNF.Modulus K} {D : Set (mixedEmbedd
         ((s + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) / 2) :=
   sorry
 
-/-- On `Re s > 1`, for `𝔞` prime to the conductor, the per-class completion is the conductor power
-and gamma factor of the card times `∑ χ_u(𝔟) N𝔟^(-s)` over the nonzero integral ideals `𝔟` with
-`𝔟 𝔞` principal. The per-class completion continues by the per-class form of the kernel law,
-Neukirch VII (8.4)–(8.5), which relates the class of `𝔞` to the class of `(𝔞 𝔣₀ 𝔡)⁻¹`, and
-`meromorphicContinuation_eqOn` identifies that continuation with the canonical one. -/
+/-- On `Re s > 1`, for every presentation and `𝔞` prime to the conductor, the per-class completion
+is the conductor power and gamma factor of the card times `∑ χ_u(𝔟) N𝔟^(-s)` over the nonzero
+integral ideals `𝔟` with `𝔟 𝔞` principal. At the conductor the per-class kernel law (Hecke, *Eine
+neue Art von Zetafunktionen II*, §6, (42)–(44), p. 34; Neukirch VII (8.4)), which relates
+`f_D(χ, 𝔞, ·)` to the kernel of the inverse at
+an ideal of the class of `(𝔞 𝔣₀ 𝔡)⁻¹` with a constant of absolute value `1`, gives a pair whose `Λ`
+is `χ_u(𝔞)` times the series (`mellin_heckeMellinKernel`), and `meromorphicContinuation_eqOn`
+identifies that continuation with the canonical one. At a larger modulus the series is a finite
+combination, by inclusion–exclusion over the primes dividing the modulus and not the conductor, of
+the per-class series of the presentation at the conductor, so no conductor hypothesis is needed. -/
 theorem unitaryPartialCompletion_eq_tsum {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪)
     (𝔞 : Ideal (𝓞 K)) (h𝔞 : (primitiveConductor K χ).IsCoprimeTo 𝔞) {s : ℂ} (hs : 1 < s.re) :
     unitaryPartialCompletion K χ 𝔞 s =
