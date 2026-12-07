@@ -954,7 +954,7 @@ For finite-type K-algebra A, K a number field, define `AdelicPoints K A`=A→ₐ
 
 ### 2.2 Integral models
 
-`IntegralModel K A` is a finite-type O_K-subalgebra A₀⊂A spanning A/K. `integralPoints v` means x(A₀)⊂O_v; at infinity use all points. API: `ofGenerators/genericFibre/mem_integralPoints_iff/localize`: A₀⊗K≃A, finite-generator integrality and S-localization. Torsion-freeness/localization prove these. Sources: Poonen §2.6.3 p.49/Exercise 3.4(b) p.95. *Needs:* §2.1; native adjoin/finite type/completion integers; RG2.0.3.
+`IntegralModel K A` is a finite-type O_K-subalgebra A₀⊂A spanning A/K. `integralPoints v` means x(A₀)⊂O_v; at infinity use all points. API: `ofGenerators/genericFibre/mem_integralPoints_iff/localize`: A₀⊗K≃A, finite-generator integrality and S-localization. Torsion-freeness/localization prove these. Sources: Poonen §2.6.3 p.49/Exercise 3.4(b) p.95. *Needs:* §2.1; native adjoin/finite type/completion integers; ReductiveGroupsPartII §RG2.0.3.
 
 **Checks.**
 
@@ -986,7 +986,7 @@ For global function field K with exact finite constants k and smooth projective 
 
 ### 2.4 Restricted-product description
 
-`restrictedProductHomeomorph`: X(𝔸_K)≃ₜ∏_(w|∞)X(K_w)×Πʳ_v[X(K_v),X₀(O_v)], model-independently. Finite generators give eventual integrality; conversely evaluations of a/m are adeles. Both are the relation locus in a finite adele power. API: `eventually_mem_integralPoints/mk_of_eventually/proj_mk`, model-change homeomorphism. Sources: Poonen Exercise 3.4(c) p.95; Conrad *Adelic topology* Theorem 3.6 pp.6–8. *Needs:* §§2.1–2.3; RG2.0.1; restricted-product finite products.
+`restrictedProductHomeomorph`: X(𝔸_K)≃ₜ∏_(w|∞)X(K_w)×Πʳ_v[X(K_v),X₀(O_v)], model-independently. Finite generators give eventual integrality; conversely evaluations of a/m are adeles. Both are the relation locus in a finite adele power. API: `eventually_mem_integralPoints/mk_of_eventually/proj_mk`, model-change homeomorphism. Sources: Poonen Exercise 3.4(c) p.95; Conrad *Adelic topology* Theorem 3.6 pp.6–8. *Needs:* §§2.1–2.3; ReductiveGroupsPartII §RG2.0.1; restricted-product finite products.
 
 **Checks.**
 
@@ -1007,7 +1007,7 @@ For global function field K with exact finite constants k and smooth projective 
 
 ### 2.6 The affine rational diagonal
 
-`discrete_closed_diagonal`: for finite-type A/K, X(K)→X(𝔸_K) has discrete closed image and is a closed embedding. Restrict the native K^n⊂𝔸_K^n diagonal along a finite-generator embedding. Source: Conrad *Adelic topology* Examples 2.2–2.3 p.3 and the paragraph preceding Example 4.3 p.10. *Needs:* §2.1; RG2.0.1; native adelic diagonal.
+`discrete_closed_diagonal`: for finite-type A/K, X(K)→X(𝔸_K) has discrete closed image and is a closed embedding. Restrict the native K^n⊂𝔸_K^n diagonal along a finite-generator embedding. Source: Conrad *Adelic topology* Examples 2.2–2.3 p.3 and the paragraph preceding Example 4.3 p.10. *Needs:* §2.1; ReductiveGroupsPartII §RG2.0.1; native adelic diagonal.
 
 **Checks.**
 
@@ -1123,7 +1123,7 @@ For separated finite-type X/global K, define `adelicPoints X`=⋃_(T⊇S finite)
 
 ### 2.11a Local étale inverses and smooth open maps
 
-`LocalField.etale_points_localHomeomorph`: étale Y→X over any local field induces local homeomorphisms, even for singular X. In a standard étale chart expand its ambient polynomial with invertible derivative D. A sufficiently small complete ball gives higher-term Lipschitz c with ‖D⁻¹‖c<1; z↦z−D⁻¹(F(z)−b) contracts and preserves the ball for nearby b. Native fixed-point uniqueness/dependence gives the inverse; restrict by base change to X(k). Smooth local factorization through X×A^r gives `smooth_points_open`. API: open image/local section through a rational lift. Source: Poonen Proposition 3.5.73 pp.85–86. *Needs:* RG2.0.1; standard étale/smooth charts; native contraction.
+`LocalField.etale_points_localHomeomorph`: étale Y→X over any local field induces local homeomorphisms, even for singular X. In a standard étale chart expand its ambient polynomial with invertible derivative D. A sufficiently small complete ball gives higher-term Lipschitz c with ‖D⁻¹‖c<1; z↦z−D⁻¹(F(z)−b) contracts and preserves the ball for nearby b. Native fixed-point uniqueness/dependence gives the inverse; restrict by base change to X(k). Smooth local factorization through X×A^r gives `smooth_points_open`. API: open image/local section through a rational lift. Source: Poonen Proposition 3.5.73 pp.85–86. *Needs:* ReductiveGroupsPartII §RG2.0.1; standard étale/smooth charts; native contraction.
 
 **Checks.**
 
@@ -2678,7 +2678,7 @@ Own `finitelyGeneratedField_points_fg`, stated in `Suggested.lean` as `AbelianVa
 
 Own `kummerHilbert_specialization_injective`: finitely many C_j/E admit a dense set of closed specializations s on a common smooth k-model, κ(s) a number field, injective on all C_j(E). Choose ℓ prime to source torsion, extend generators and shrink. Preserve the finite Galois action simultaneously on ℓ-torsion and on division covers of all nonzero classes modulo ℓ. A Galois cover dominating these is made finite over affine space by Noether normalization; Hilbert irreducibility preserves its full permutation action, including the subgroup for E. Hence specialized Kummer classes stay nonzero and no new ℓ-torsion appears. If a nontorsion kernel point is ℓ^r y with y∉ℓC_j(E), target ℓ-torsion-freeness forces y to specialize to zero, contradicting its Kummer class. Prime-to-ℓ source torsion divides uniquely and specializes injectively.
 
-Extend along a valuation of Ē centred at s (a smooth flag provides one). Properness reduces every point. Torsion reduction is injective: all integers are invertible on this equicharacteristic-zero valuation ring, so each finite étale n-kernel has only its identity section reducing to identity after henselization. Thus reduction is injective on C_j(E)^div: nx in C_j(E) reduces to zero, giving nx=0 and then x=0. APIs: the two named targets, `divisionHull_specialization_injective`, simultaneous finite-family and prescribed-open versions. Source: Billingsley Proposition 7/Theorem 10 pp.5–6; these are the abelian/closed-point adapters of its Kummer argument. *Needs:* §§1.7, 1.9–1.10; IG.2.4 Hilbert irreducibility; scheme finite covers/valuative properness.
+Extend along a valuation of Ē centred at s (a smooth flag provides one). Properness reduces every point. Torsion reduction is injective: all integers are invertible on this equicharacteristic-zero valuation ring, so each finite étale n-kernel has only its identity section reducing to identity after henselization. Thus reduction is injective on C_j(E)^div: nx in C_j(E) reduces to zero, giving nx=0 and then x=0. APIs: the two named targets, `divisionHull_specialization_injective`, simultaneous finite-family and prescribed-open versions. Source: Billingsley Proposition 7/Theorem 10 pp.5–6; these are the abelian/closed-point adapters of its Kummer argument. *Needs:* §§1.7, 1.9–1.10; InverseGaloisAndArithmeticFundamentalGroups §IG.2.4 Hilbert irreducibility; scheme finite covers/valuative properness.
 
 **Checks.**
 
