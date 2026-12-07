@@ -6,10 +6,12 @@ import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
 /-!
 # The finite operator calculus: suggested statements
 
-This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
-checklist. It states, against the pinned Mathlib and Tau Ceti, the statements of the README that
-carry a Lean name, each with every conclusion the README attaches to it, together with the
-definitions their statements need.
+This file is not the roadmap: the roadmap is `README.md`. It states, against the pinned Mathlib
+and Tau Ceti, the headlines of the README: the statements that carry a Lean name, each with every
+conclusion the README attaches to it, together with the definitions their statements need. Its
+theorems are of three kinds, listed below: 32 targets, stated with `sorry`; 10 proved API lemmas,
+which do not depend on `sorry`; and 12 corollaries derived here from targets, which depend on
+`sorry` through those targets and only through them.
 
 The headline theorems are:
 * Layer 1: the representation theorem `derivativeActionₗ_indicator`, the characterization
@@ -33,9 +35,13 @@ The headline theorems are:
   `RiordanGroup.isAppell_toSheffer_iff`, and the connection constants
   `IsBasicSequence.eq_sum_connection`.
 
-The 32 statements with `sorry` are the targets of this file. Besides the headline theorems among
-them they are the API of the owned definitions and the steps of the routes that are not one step
-from a definition or from another target: `derivativeActionₗ_apply`, `derivativeActionₗ_algebra`,
+The 32 statements with `sorry` are the targets of this file. They are the headline theorems
+above, except the six that are derived corollaries (`exists_algEquiv_shiftInvariant`,
+`IsDeltaOperator.existsUnique_isBasicSequence`, `pincherleDeriv_derivativeActionₗ`,
+`IsBasicSequence.succ_eq_X_mul`, `RiordanGroup.toSheffer_mul` and
+`RiordanGroup.toSheffer_injective`), and nine more, the API of the owned definitions and the steps
+of the routes that are not one step from a definition or from another target:
+`derivativeActionₗ_apply`, `derivativeActionₗ_algebra`,
 `derivativeAction_X_mul`, `natDegree_shefferPoly`, `eval_zero_shefferPoly`,
 `IsDeltaOperator.apply_eq_zero_iff`, `IsBasicSequence.indicator_eq_subst`,
 `isShefferSequence_X_sub_C_pow` and `eval_add_abelPolynomial`.
@@ -47,8 +53,9 @@ on `sorry`; they are sanity statements of the definitions they accompany, not ta
 `shefferPoly_X_mul` (2.3), `umbralLinearMap_monomial` and `umbralComp_assoc` (6.1) and
 `RiordanGroup.toSheffer_one` (6.3).
 
-The declarations marked "proved from" are derived here in a few lines from the targets they name,
-and the README calls them proved corollaries; each is complete once those targets are proved:
+The declarations marked "derived from" are the derived corollaries of the README. Each has here a
+complete derivation, in a few lines, from the targets its docstring names. It carries no `sorry`
+of its own, depends on `sorry` through those targets, and is a theorem once they are proved:
 `taylor_mem_shiftInvariant` (1.2), `indicator_derivativeActionₗ`, `derivativeActionₗ_injective`
 and `exists_algEquiv_shiftInvariant` (1.3), `isSheffer_iff_eq_shefferPoly` (2.3),
 `IsDeltaOperator.existsUnique_isBasicSequence` (3.2), `isShefferSequence_derivativeActionₗ_iff`
@@ -266,7 +273,7 @@ theorem mem_shiftInvariant {T : Module.End R R[X]} :
   rw [LinearMap.ext_iff]
   exact ⟨fun h p ↦ (h p).symm, fun h p ↦ (h p).symm⟩
 
-/-- 1.2 (proved from `derivativeActionₗ_apply`): the shifts and the operators `f(D)` are
+/-- 1.2 (derived from `derivativeActionₗ_apply`): the shifts and the operators `f(D)` are
 shift-invariant. `Eᵇ` commutes with `D`, hence with every `Dᵏ`. -/
 theorem taylor_mem_shiftInvariant (a : R) (f : R⟦X⟧) :
     (taylor a : Module.End R R[X]) ∈ shiftInvariant R ∧
@@ -316,8 +323,9 @@ Section 4, p. 694). -/
 def indicator (T : Module.End A A[X]) : A⟦X⟧ :=
   PowerSeries.mk fun k ↦ algebraMap ℚ A (k.factorial : ℚ)⁻¹ * (T (X ^ k)).eval 0
 
-/-- 1.3 (proved from `derivativeActionₗ_apply`, with the proved `eval_zero_derivativeAction_X_pow`):
-the indicator of `f(D)` is `f` (Rota–Kahaner–Odlyzko, Section 4, p. 694). -/
+/-- 1.3 (derived from `derivativeActionₗ_apply`, with the proved
+`eval_zero_derivativeAction_X_pow`): the indicator of `f(D)` is `f` (Rota–Kahaner–Odlyzko,
+Section 4, p. 694). -/
 theorem indicator_derivativeActionₗ (f : A⟦X⟧) : indicator (derivativeActionₗ f) = f := by
   ext k
   simp only [indicator, PowerSeries.coeff_mk, derivativeActionₗ_apply,
@@ -331,7 +339,7 @@ theorem derivativeActionₗ_indicator {T : Module.End A A[X]} (hT : T ∈ shiftI
     derivativeActionₗ (indicator T) = T := by
   sorry
 
-/-- 1.3 (proved from `indicator_derivativeActionₗ`): the operators `f(D)` determine `f`. -/
+/-- 1.3 (derived from `indicator_derivativeActionₗ`): the operators `f(D)` determine `f`. -/
 theorem derivativeActionₗ_injective :
     Function.Injective (derivativeActionₗ : A⟦X⟧ → Module.End A A[X]) := fun f g h ↦ by
   rw [← indicator_derivativeActionₗ f, h, indicator_derivativeActionₗ]
@@ -342,7 +350,7 @@ theorem mem_shiftInvariant_iff {T : Module.End A A[X]} :
     T ∈ shiftInvariant A ↔ Commute T (derivative : Module.End A A[X]) := by
   sorry
 
-/-- 1.3 (proved from `derivativeActionₗ_algebra`, `taylor_mem_shiftInvariant`,
+/-- 1.3 (derived from `derivativeActionₗ_algebra`, `taylor_mem_shiftInvariant`,
 `derivativeActionₗ_injective` and `derivativeActionₗ_indicator`): **the isomorphism theorem**
 (Rota–Kahaner–Odlyzko, Theorem 3, p. 692; Kung–Rota–Yan, 4.3.5, p. 194): `f ↦ f(D)` is an algebra
 isomorphism from `A⟦X⟧` onto the shift-invariant operators. -/
@@ -376,7 +384,7 @@ end Indicator
 #check @Polynomial.taylorExp_smul_derivative'
 #check @Derivation.taylorExp_apply_eq_sum
 
-/-! ## Layer 2: the Sheffer polynomials of a pair of series -/
+/-! ## Layer 2: the polynomials of `g(t) e^{x φ(t)}` -/
 
 section ShefferPoly
 
@@ -435,7 +443,7 @@ theorem shefferPoly_X_mul (g φ : A⟦X⟧) (n : ℕ) :
   simp only [shefferPoly, map_mul, PowerSeries.map_X, mul_assoc, PowerSeries.coeff_succ_X_mul,
     Nat.factorial_succ, Nat.cast_mul, Algebra.smul_def, algebraMap_eq, map_natCast]
 
-/-- 2.3 (proved from `natDegree_shefferPoly`, with the proved `mk_shefferPoly`): **the bridge to
+/-- 2.3 (derived from `natDegree_shefferPoly`, with the proved `mk_shefferPoly`): **the bridge to
 `IsSheffer`**: for `g(0) = 1`, `φ(0) = 0` and `φ′(0) = 1`, the Sheffer
 polynomials of `(g, φ)` are Sheffer in the sense of SpecialFunctionsOrthogonalPolynomialsGeneral
 10.3, and every such Sheffer system is of this form. -/
@@ -463,7 +471,7 @@ end ShefferPoly
 #check @PowerSeries.derivative_subst
 #check @PowerSeries.derivative_exp
 
-/-! ## Layer 3: delta operators, basic sequences and binomial type -/
+/-! ## Layer 3: delta operators and basic sequences -/
 
 section Delta
 
@@ -471,8 +479,8 @@ variable {A : Type*} [CommRing A] [Algebra ℚ A]
 
 /-- 3.1: a **delta operator**: a shift-invariant `Q` with `Q x` a constant that is a unit
 (Rota–Kahaner–Odlyzko, p. 687). -/
-def IsDeltaOperator (Q : Module.End A A[X]) : Prop :=
-  Q ∈ shiftInvariant A ∧ ∃ c : A, IsUnit c ∧ Q X = Polynomial.C c
+def IsDeltaOperator {R : Type*} [CommRing R] (Q : Module.End R R[X]) : Prop :=
+  Q ∈ shiftInvariant R ∧ ∃ c : R, IsUnit c ∧ Q X = Polynomial.C c
 
 /-- 3.1: `f(D)` is a delta operator iff `f(0) = 0` and `f′(0)` is a unit
 (Rota–Kahaner–Odlyzko, Theorem 3, Corollary 2, p. 693). -/
@@ -491,9 +499,9 @@ theorem IsDeltaOperator.apply_eq_zero_iff {Q : Module.End A A[X]}
 /-- 3.2: the **basic sequence** of an operator `Q`: `p₀ = 1`, `deg pₙ = n`, `pₙ(0) = 0` for
 `n ≥ 1` and `Q pₙ₊₁ = (n + 1) pₙ` (Rota–Kahaner–Odlyzko, p. 688; the degree condition is
 part of their notion of a polynomial sequence, Section 2, p. 686). -/
-def IsBasicSequence (Q : Module.End A A[X]) (p : ℕ → A[X]) : Prop :=
+def IsBasicSequence {R : Type*} [CommRing R] (Q : Module.End R R[X]) (p : ℕ → R[X]) : Prop :=
   p 0 = 1 ∧ (∀ n, (p n).natDegree = n) ∧ (∀ n, (p (n + 1)).eval 0 = 0) ∧
-    ∀ n, Q (p (n + 1)) = ((n + 1 : ℕ) : A) • p n
+    ∀ n, Q (p (n + 1)) = ((n + 1 : ℕ) : R) • p n
 
 /-- 3.2: **the basic sequence of `f(D)`** has generating function `e^{x f̄(t)}`
 (Rota–Kahaner–Odlyzko, Theorem 3, Corollary 3, p. 693; Kung–Rota–Yan, Theorem 4.3.3,
@@ -505,7 +513,7 @@ theorem isBasicSequence_iff_eq_shefferPoly [Nontrivial A] {f : A⟦X⟧}
       p = shefferPoly 1 (PowerSeries.substInvOfIsUnit f hf₁) := by
   sorry
 
-/-- 3.2 (proved from `derivativeActionₗ_indicator`, `isDeltaOperator_derivativeActionₗ_iff` and
+/-- 3.2 (derived from `derivativeActionₗ_indicator`, `isDeltaOperator_derivativeActionₗ_iff` and
 `isBasicSequence_iff_eq_shefferPoly`): **existence and uniqueness of basic sequences**
 (Rota–Kahaner–Odlyzko, Proposition 3, p. 688). -/
 theorem IsDeltaOperator.existsUnique_isBasicSequence [Nontrivial A] {Q : Module.End A A[X]}
@@ -589,7 +597,7 @@ def IsShefferSequence (Q : Module.End A A[X]) (s : ℕ → A[X]) : Prop :=
     ∃ g φ : A⟦X⟧, IsUnit (PowerSeries.constantCoeff g) ∧ PowerSeries.constantCoeff φ = 0 ∧
       (indicator Q).subst φ = PowerSeries.X ∧ s = shefferPoly g φ
 
-/-- 4.1 (proved from `indicator_derivativeActionₗ` and `isDeltaOperator_derivativeActionₗ_iff`):
+/-- 4.1 (derived from `indicator_derivativeActionₗ` and `isDeltaOperator_derivativeActionₗ_iff`):
 for `Q = f(D)` a delta operator, the Sheffer sequences are the `sₙ(g, f̄)` with `g(0)` a unit
 (Roman, Theorem 2.3.4, p. 18, in Roman's convention). -/
 theorem isShefferSequence_derivativeActionₗ_iff {f : A⟦X⟧}
@@ -651,7 +659,7 @@ end Sheffer
 #check @PowerSeries.subst_comp_subst_apply
 #check @PowerSeries.isUnit_iff_constantCoeff
 
-/-! ## Layer 5: the expansion theorem, the transfer formulas and the Abel polynomials -/
+/-! ## Layer 5: expansion, Pincherle derivative, transfer and Abel polynomials -/
 
 section Expansion
 
@@ -686,7 +694,7 @@ p. 694). -/
 def pincherleDeriv (T : Module.End R R[X]) : Module.End R R[X] :=
   T * LinearMap.mulLeft R (X : R[X]) - LinearMap.mulLeft R (X : R[X]) * T
 
-/-- 5.2 (proved from `derivativeActionₗ_apply` and `derivativeAction_X_mul`): the Pincherle
+/-- 5.2 (derived from `derivativeActionₗ_apply` and `derivativeAction_X_mul`): the Pincherle
 derivative of `f(D)` is `f′(D)` (Rota–Kahaner–Odlyzko, Proposition 2, p. 695). -/
 theorem pincherleDeriv_derivativeActionₗ (f : R⟦X⟧) :
     pincherleDeriv (derivativeActionₗ f) = derivativeActionₗ (PowerSeries.derivative f) := by
@@ -699,7 +707,7 @@ section Transfer
 
 variable {A : Type*} [CommRing A] [Algebra ℚ A]
 
-/-- 5.2 (proved from `derivativeActionₗ_indicator`, `isDeltaOperator_derivativeActionₗ_iff`,
+/-- 5.2 (derived from `derivativeActionₗ_indicator`, `isDeltaOperator_derivativeActionₗ_iff`,
 `pincherleDeriv_derivativeActionₗ` and `isUnit_derivativeActionₗ_iff`): the Pincherle derivative
 of a delta operator is invertible (Rota–Kahaner–Odlyzko, p. 696). -/
 theorem IsDeltaOperator.isUnit_pincherleDeriv {Q : Module.End A A[X]} (hQ : IsDeltaOperator Q) :
@@ -728,7 +736,7 @@ theorem IsBasicSequence.transfer {P : (Module.End A A[X])ˣ}
         ((((P⁻¹ : (Module.End A A[X])ˣ) : Module.End A A[X]) ^ (n + 1)) (X ^ n)) := by
   sorry
 
-/-- 5.3 (proved from `isDeltaOperator_iff_exists_derivative_mul` and `IsBasicSequence.transfer`):
+/-- 5.3 (derived from `isDeltaOperator_iff_exists_derivative_mul` and `IsBasicSequence.transfer`):
 **the recurrence** `pₙ₊₁ = x (Q′)⁻¹ pₙ` (Rota–Kahaner–Odlyzko, Theorem 4, formula (4),
 pp. 695–696; Roman, Corollary 3.6.6(i), p. 48). -/
 theorem IsBasicSequence.succ_eq_X_mul {Q : Module.End A A[X]} (hQ : IsDeltaOperator Q)
@@ -843,7 +851,7 @@ function `d(t) e^{x h(t)}`. -/
 def toSheffer (x : RiordanGroup A) : ℕ → A[X] :=
   shefferPoly x.d x.h
 
-/-- 6.3 (proved from `umbralComp_shefferPoly`): **products go to umbral composition** (Shapiro et
+/-- 6.3 (derived from `umbralComp_shefferPoly`): **products go to umbral composition** (Shapiro et
 al., Theorem 6.13, p. 141), by the product law `(d, h) (e, g) = (d · e(h), g(h))`. -/
 theorem toSheffer_mul (x y : RiordanGroup A) :
     (x * y).toSheffer = umbralComp x.toSheffer y.toSheffer := by
@@ -857,7 +865,7 @@ theorem toSheffer_mul (x y : RiordanGroup A) :
 theorem toSheffer_one : (1 : RiordanGroup A).toSheffer = fun n ↦ X ^ n :=
   funext fun n ↦ shefferPoly_one_X n
 
-/-- 6.3 (proved from `eval_zero_shefferPoly` and `derivativeActionₗ_shefferPoly`): an element of
+/-- 6.3 (derived from `eval_zero_shefferPoly` and `derivativeActionₗ_shefferPoly`): an element of
 the Riordan group is determined by its Sheffer sequence. The values `sₙ(0) = n! [tⁿ] d` give `d`,
 and the values `(D sₙ)(0) = n! [tⁿ] d h` give `d h`, hence `h`. -/
 theorem toSheffer_injective : Function.Injective (toSheffer : RiordanGroup A → ℕ → A[X]) := by

@@ -23,9 +23,9 @@ Appell, this roadmap proves the following.
 - The expansion theorem writes every shift-invariant `T` as `∑ₖ (T pₖ)(0)/k! Qᵏ`. The Pincherle
   derivative `T′ = Tx − xT` sends `f(D)` to `f′(D)`. A delta operator is `Q = DP` with `P`
   invertible and shift-invariant, and the transfer formulas give `pₙ₊₁ = x P⁻⁽ⁿ⁺¹⁾ xⁿ`,
-  `pₙ = Q′ P⁻⁽ⁿ⁺¹⁾ xⁿ` and `pₙ₊₁ = x (Q′)⁻¹ pₙ`. The Abel polynomials `x(x − nz)ⁿ⁻¹` are basic for
-  `D Eᶻ`. Abel's identity `(x + y)ⁿ = ∑ₖ (n choose k) x(x − kz)ᵏ⁻¹ (y + kz)ⁿ⁻ᵏ` holds over every
-  commutative ring.
+  `pₙ = Q′ P⁻⁽ⁿ⁺¹⁾ xⁿ` and `pₙ₊₁ = x (Q′)⁻¹ pₙ`. The Abel polynomials `A₀ = 1`,
+  `Aₙ(x; z) = x(x − nz)ⁿ⁻¹` for `n ≥ 1`, are basic for `D Eᶻ`. Abel's identity
+  `(x + y)ⁿ = ∑ₖ (n choose k) Aₖ(x; z) (y + kz)ⁿ⁻ᵏ` holds over every commutative ring.
 - Umbral composition `xᵏ ↦ sₖ` is associative. On Sheffer polynomials it follows the product of
   the exponential Riordan group: `(d, h) ↦ d(t) e^{x h(t)}` is an injective homomorphism onto the
   Sheffer sequences. Binomial type corresponds to the Lagrange subgroup and Appell to the Appell
@@ -53,7 +53,8 @@ Sheffer group and connection constants.
 - **Nontrivial rings.** Over the zero ring no polynomial has degree `1`, so no sequence is basic,
   of binomial type, Appell or `IsSheffer`. The statements that would fail there are stated over a
   nontrivial `A`; each says so, and `Suggested.lean` has `[Nontrivial A]` on exactly those.
-  The Checks are computed over `ℚ`, with any parameters as indeterminates, unless a Check names
+  The Checks are computed in exact arithmetic over `ℚ`, with any parameters as indeterminates,
+  unless a Check names
   another ring.
 - **Operators.** Operators on `A[x]` are elements of `Module.End A A[X]`, whose product is
   composition. `D` is `Polynomial.derivative` and `Eᵃ` is `Polynomial.taylor a`, so
@@ -84,10 +85,13 @@ Sheffer group and connection constants.
 - **Identities at points.** `IsBinomialType` and the Sheffer identity are stated for the values
   at all `x`, `y` of the ring. Over a commutative `ℚ`-algebra, where every theorem about
   `IsBinomialType` is stated, this is the identity of polynomials in two variables (3.3).
-- **Proved declarations.** A declaration marked "proved API" is proved in `Suggested.lean` in a
-  few lines from Mathlib. One marked "proved corollary" is proved there in a few lines from the
-  Lean-named targets that its route names. Both kinds are part of the roadmap. A proved API
-  lemma is complete; a proved corollary is complete once the targets it names are proved.
+- **Targets, proved API and derived corollaries.** A bullet with a Lean name and no mark is a
+  target: `Suggested.lean` states it with `sorry`. One marked "proved API" is proved there in a
+  few lines from Mathlib and does not depend on `sorry`; it is a sanity statement of the
+  definition it accompanies, not a target. One marked "derived corollary" has there a complete
+  derivation, in a few lines, from the Lean-named targets that its route names; it carries no
+  `sorry` of its own, depends on `sorry` through those targets, and is a theorem once they are
+  proved.
 - **Routes and sources.** Layers 3–6 are proved through the generating function
   `g(t) e^{x φ(t)}` and the operator rule of 2.3. The cited sources argue with operators, the
   binomial identity and the first expansion theorem. So the routes of 3.1 (kernel and degree),
@@ -125,10 +129,10 @@ Multiplicativity is checked on `xⁿ`:
 is `Dᵏ(x q) = x Dᵏ q + k Dᵏ⁻¹ q`, by induction from `Polynomial.derivative_mul`.
 
 **Checks.**
-- `e^t` acts as `E¹`: `e^D (3x⁴ − x + 2) = 3(x + 1)⁴ − (x + 1) + 2` (script).
+- `e^t` acts as `E¹`: `e^D (3x⁴ − x + 2) = 3(x + 1)⁴ − (x + 1) + 2`.
 - `(2t + t²)(D) x³ = 6x² + 6x`.
-- `(f(D) xᵏ)(0) = k! fₖ` for `f = log(1 + t)` and `k ≤ 6` (script).
-- The Leibniz rule for `f = e^{2t}/(1 − t)` and `q = x³ − x` (script).
+- `(f(D) xᵏ)(0) = k! fₖ` for `f = log(1 + t)` and `k ≤ 6`.
+- The Leibniz rule for `f = e^{2t}/(1 − t)` and `q = x³ − x`.
 - Negative control: multiplication by `x` raises the degree, so it is no `f(D)`.
 
 ### 1.2 Shift-invariant operators
@@ -143,7 +147,7 @@ is `Dᵏ(x q) = x Dᵏ q + k Dᵏ⁻¹ q`, by induction from `Polynomial.derivat
 
 - **Membership** (`mem_shiftInvariant`, proved API): `T` is shift-invariant iff `T Eᵃ = Eᵃ T` for
   every `a`.
-- **Examples** (`taylor_mem_shiftInvariant`, proved corollary): every shift `Eᵃ` and every `f(D)`
+- **Examples** (`taylor_mem_shiftInvariant`, derived corollary): every shift `Eᵃ` and every `f(D)`
   is shift-invariant, by the agreement of 1.1.
 
 Corollary in prose: **Boole's formula** `Eᵃ = e^{aD}` (Kung–Rota–Yan, 4.3.1, p. 189) and
@@ -159,7 +163,7 @@ with `D`, hence with every `Dᵏ` and, since it keeps the degree (`Polynomial.na
 with every `f(D)`.
 
 **Checks.**
-- `E − I` has indicator `e^t − 1`, so `E − I = (e^t − 1)(D)` on `xⁿ`, `n ≤ 6` (script).
+- `E − I` has indicator `e^t − 1`, so `E − I = (e^t − 1)(D)` on `xⁿ`, `n ≤ 6`.
 - `Eᵃ Eᵇ = Eᵇ Eᵃ`: both send `p` to `p(x + a + b)`.
 - `D Eᵇ x³ = Eᵇ D x³ = 3(x + b)²`.
 - `(E − I) Eᵇ x² = Eᵇ (E − I) x² = 2x + 2b + 1`.
@@ -177,16 +181,16 @@ Section 4, p. 694).
 - **Vanishing at the natural numbers** (`eq_zero_of_eval_natCast_eq_zero`, proved API): over a
   commutative ring with unique division by natural numbers, for example a `ℚ`-algebra, a
   polynomial `p` with `p(m) = 0` for `m = 0, 1, …, deg p` is `0`.
-- **Indicator of `f(D)`** (`indicator_derivativeActionₗ`, proved corollary): `indicator f(D) = f`
+- **Indicator of `f(D)`** (`indicator_derivativeActionₗ`, derived corollary): `indicator f(D) = f`
   (Rota–Kahaner–Odlyzko, Section 4, p. 694), by the agreement and the values at zero of 1.1.
 - **Representation** (`derivativeActionₗ_indicator`): a shift-invariant `T` is `f(D)` for its
   indicator `f` (Rota–Kahaner–Odlyzko, Theorem 2, p. 691, at `Q = D`, as on p. 694; Roman,
   Corollary 2.2.9, p. 17).
-- **Injectivity** (`derivativeActionₗ_injective`, proved corollary): `f(D)` determines `f`, by
+- **Injectivity** (`derivativeActionₗ_injective`, derived corollary): `f(D)` determines `f`, by
   the indicator of `f(D)`.
 - **Commuting with `D`** (`mem_shiftInvariant_iff`): `T` is shift-invariant iff it commutes with
   `D` (Roman, Theorem 2.2.7, p. 15, with Corollary 2.2.9, p. 17).
-- **Isomorphism theorem** (`exists_algEquiv_shiftInvariant`, proved corollary): an `A`-algebra
+- **Isomorphism theorem** (`exists_algEquiv_shiftInvariant`, derived corollary): an `A`-algebra
   isomorphism `A⟦t⟧ ≃ shiftInvariant A` given by `f ↦ f(D)` (Rota–Kahaner–Odlyzko, Theorem 3,
   p. 692; Kung–Rota–Yan, 4.3.5, p. 194), by the algebra map of 1.1, the examples of 1.2, the
   representation and injectivity.
@@ -217,8 +221,8 @@ invertible and so is `f(D)`. Conversely the inverse of a shift-invariant unit is
 hence some `g(D)` with `fg = 1`.
 
 **Checks.**
-- `indicator (E − I) = e^t − 1` (script).
-- `indicator f(D) = f` for `f = log(1 + t)` (script).
+- `indicator (E − I) = e^t − 1`, coefficients of `tᵏ` for `k ≤ 6`.
+- `indicator f(D) = f` for `f = log(1 + t)`, coefficients of `tᵏ` for `k ≤ 6`.
 - `(1/(1 − t))(D) x³ = x³ + 3x² + 6x + 6`, the inverse of `(1 − t)(D) = I − D` on `x³`.
 - Negative control: multiplication by `x` has indicator `0` but is not `0(D)`; the
   representation needs shift invariance.
@@ -252,10 +256,10 @@ Mathlib; Tau Ceti `Polynomial.taylorExp_smul_derivative'`,
 rescaling of the exponential series by `x`, with coefficients `xⁿ/n!`.
 
 **Checks.**
-- `g = 1/(1 − 2t)`, `φ = 3t + t²`: `s₀ = 1` (script).
-- For the same pair `s₁ = 3x + 2` (script).
-- For the same pair `s₂ = 9x² + 14x + 8` (script).
-- `g = 1`, `φ = t`: `sₙ = xⁿ` for `n ≤ 7` (script).
+- `g = 1/(1 − 2t)`, `φ = 3t + t²`: `s₀ = 1`.
+- For the same pair `s₁ = 3x + 2`.
+- For the same pair `s₂ = 9x² + 14x + 8`.
+- `g = 1`, `φ = t`: `sₙ = xⁿ` for `n ≤ 7`.
 - Negative control: without the factor `n!`, the coefficient of `t²` for the first pair is
   `s₂/2`, not `s₂`.
 
@@ -281,10 +285,9 @@ BellPolynomialsAndRiordanArrays 1.1 and the factorial conjugation of its 6.1; th
 is a unit, hence nonzero. Values at zero: the entry `(n, 0)` is `n! [tⁿ] g`.
 
 **Checks.**
-- For `g = 1/(1 − 2t)`, `φ = 3t + t²` all coefficients agree with `n!/k! [tⁿ] g φᵏ`, `n ≤ 6`
-  (script).
-- For the same pair `deg sₙ = n` with leading coefficient `3ⁿ`, for `n ≤ 6` (script).
-- For the same pair `sₙ(0) = n! 2ⁿ`, for `n ≤ 6` (script).
+- For `g = 1/(1 − 2t)`, `φ = 3t + t²` all coefficients agree with `n!/k! [tⁿ] g φᵏ`, `n ≤ 6`.
+- For the same pair `deg sₙ = n` with leading coefficient `3ⁿ`, for `n ≤ 6`.
+- For the same pair `sₙ(0) = n! 2ⁿ`, for `n ≤ 6`.
 - `(1, e^t − 1)` gives row `4` equal to `x⁴ + 6x³ + 7x² + x`.
 - Negative control: `φ = t²`, with `φ′(0) = 0`, gives `s₁ = 0` and `s₂ = 2x`; the degree
   hypothesis on `φ′(0)` is needed.
@@ -300,7 +303,7 @@ is a unit, hence nonzero. Values at zero: the entry `(n, 0)` is `n! [tⁿ] g`.
 - **`D` multiplies by `φ`** (`derivativeActionₗ_shefferPoly`): if `φ(0) = 0`, then
   `σ(D) sₙ(g, φ) = sₙ(g σ(φ), φ)` for every series `σ`.
 - **Index shift** (`shefferPoly_X_mul`, proved API): `sₙ₊₁(t g, φ) = (n + 1) sₙ(g, φ)`.
-- **Bridge** (`isSheffer_iff_eq_shefferPoly`, proved corollary): over a nontrivial `A`, if
+- **Bridge** (`isSheffer_iff_eq_shefferPoly`, derived corollary): over a nontrivial `A`, if
   `g(0) = 1`, `φ(0) = 0` and `φ′(0) = 1`, then `IsSheffer p g φ` holds iff `p = shefferPoly g φ`,
   by the generating function of 2.1 and the degree of 2.2.
 
@@ -310,8 +313,8 @@ finite in each degree). The index shift is `[tⁿ⁺¹] t F = [tⁿ] F`. The bri
 `IsSheffer`'s generating function with `mk_shefferPoly` and takes degrees from 2.2.
 
 **Checks.**
-- `σ = e^t − 1`, `g = 1/(1 − 2t)`, `φ = 3t + t²`: both sides agree for `n ≤ 6` (script).
-- The index shift for the same pair, `n ≤ 6` (script).
+- `σ = e^t − 1`, `g = 1/(1 − 2t)`, `φ = 3t + t²`: both sides agree for `n ≤ 6`.
+- The index shift for the same pair, `n ≤ 6`.
 - `g = 1`, `φ = t`, `σ = t`: `D xⁿ = n xⁿ⁻¹`, both sides of the first rule.
 - Negative control: the bridge needs `φ′(0) = 1`: `shefferPoly 1 (2t)` has generating function
   `e^{2xt}`, which `IsSheffer` rejects.
@@ -327,8 +330,9 @@ Layer 1; BellPolynomialsAndRiordanArrays 1.1, 6.1 and 6.2;
 
 *Needs:* 1.3.
 
-**Definition** (`IsDeltaOperator`): `Q` is shift-invariant and `Q x = c` for a unit `c`
-(Rota–Kahaner–Odlyzko, p. 687).
+**Definition** (`IsDeltaOperator`): over a commutative ring, `Q` is shift-invariant and
+`Q x = c` for a unit `c` (Rota–Kahaner–Odlyzko, p. 687). The theorems about delta operators are
+stated over `A`.
 
 - **Delta series** (`isDeltaOperator_derivativeActionₗ_iff`): `f(D)` is a delta operator iff
   `f(0) = 0` and `f′(0)` is a unit (Rota–Kahaner–Odlyzko, Theorem 3, Corollary 2, p. 693). The
@@ -351,7 +355,7 @@ invariance and the binomial theorem without the representation.
 **Checks.**
 - `(E − I) x = 1`, so `E − I` is a delta operator.
 - `(I − E⁻¹) x = x − (x − 1) = 1`, so `I − E⁻¹` is a delta operator.
-- `E − I` kills constants and sends `x⁵` to a polynomial of degree `4` (script).
+- `E − I` kills constants and sends `x⁵` to a polynomial of degree `4`.
 - Negative control: `D²` is not a delta operator: `D² x = 0` is not a unit.
 - Negative control: `D + I` is not: `(D + I) x = x + 1` is not constant.
 
@@ -360,15 +364,16 @@ invariance and the binomial theorem without the representation.
 *Needs:* 1.3, 2.2, 2.3, 3.1; Mathlib `PowerSeries.substInvOfIsUnit`,
 `PowerSeries.subst_substInvOfIsUnit_right`.
 
-**Definition** (`IsBasicSequence`): `p₀ = 1`, `deg pₙ = n`, `pₙ₊₁(0) = 0` and
-`Q pₙ₊₁ = (n + 1) pₙ` (Rota–Kahaner–Odlyzko, p. 688; the degree condition is part of their
-notion of a polynomial sequence, Section 2, p. 686).
+**Definition** (`IsBasicSequence`): over a commutative ring, `p₀ = 1`, `deg pₙ = n`,
+`pₙ₊₁(0) = 0` and `Q pₙ₊₁ = (n + 1) pₙ` (Rota–Kahaner–Odlyzko, p. 688; the degree condition is
+part of their notion of a polynomial sequence, Section 2, p. 686). The theorems about basic
+sequences are stated over `A`.
 
 - **Generating function** (`isBasicSequence_iff_eq_shefferPoly`): over a nontrivial `A`, for
   `f(0) = 0` and `f′(0)` a unit, a sequence is basic for `f(D)` iff it is `shefferPoly 1 f̄`,
   with generating function `e^{x f̄(t)}` (Rota–Kahaner–Odlyzko, Theorem 3, Corollary 3, p. 693;
   Kung–Rota–Yan, Theorem 4.3.3, pp. 190–191; Roman, Theorem 2.4.3, p. 25).
-- **Existence and uniqueness** (`IsDeltaOperator.existsUnique_isBasicSequence`, proved
+- **Existence and uniqueness** (`IsDeltaOperator.existsUnique_isBasicSequence`, derived
   corollary): every delta operator over a nontrivial `A` has exactly one basic sequence
   (Rota–Kahaner–Odlyzko, Proposition 3, p. 688).
 
@@ -382,9 +387,9 @@ uniqueness. This route differs from Rota–Kahaner–Odlyzko, whose Proposition 
 on `n` that solves for `pₙ`, and whose Corollary 3 expands `Eᵃ` by the first expansion theorem.
 
 **Checks.**
-- `f = 2t + t²`, `f̄ = √(1 + t) − 1`: `shefferPoly 1 f̄` is basic for `f(D)`, `n ≤ 6` (script).
-- For this `f`, `p₁ = x/2` (script).
-- For this `f`, `p₂ = x²/4 − x/4` (script).
+- `f = 2t + t²`, `f̄ = √(1 + t) − 1`: `shefferPoly 1 f̄` is basic for `f(D)`, `n ≤ 6`.
+- For this `f`, `p₁ = x/2`.
+- For this `f`, `p₂ = x²/4 − x/4`.
 - `D` has basic sequence `xⁿ`.
 - Negative control: `(x)ₙ` is not basic for `I − E⁻¹`: `(I − E⁻¹)(x² − x) = 2x − 2`, not `2x`.
 - Negative control: `(x − 1)ₙ` satisfies `(E − I) sₙ₊₁ = (n + 1) sₙ` but `s₁(0) = −1`.
@@ -428,11 +433,11 @@ every natural `x`, and then as polynomials in `y` over `A[x]` they agree at ever
 Rota–Kahaner–Odlyzko, who define `Q` by `Q pₙ = n pₙ₋₁` and prove that it is shift-invariant.
 
 **Checks.**
-- `xⁿ` is of binomial type, `n ≤ 6` (script).
-- `(x)ₙ` is of binomial type, `n ≤ 6` (script).
-- `x⁽ⁿ⁾` is of binomial type, `n ≤ 6` (script).
-- The Touchard polynomials are of binomial type, `n ≤ 6` (script).
-- The basic sequence of `2t + t²` is of binomial type, `n ≤ 6` (script).
+- `xⁿ` is of binomial type, `n ≤ 6`.
+- `(x)ₙ` is of binomial type, `n ≤ 6`.
+- `x⁽ⁿ⁾` is of binomial type, `n ≤ 6`.
+- The Touchard polynomials are of binomial type, `n ≤ 6`.
+- The basic sequence of `2t + t²` is of binomial type, `n ≤ 6`.
 - Negative control: `xⁿ + 1` is not: at `n = 0`, `2 ≠ 4`.
 - Negative control: the Hermite polynomials `Heₙ`, with `He₂ = x² − 1`, are not.
 - Negative control: `(x + 1)ⁿ` is not: `p₁(0) = 1`.
@@ -486,11 +491,11 @@ operators are shift-invariant by 1.2 and send `x` to `1`. Touchard: `log(1 + t)`
 `S(n, k)` by the Stirling array of the second kind of BellPolynomialsAndRiordanArrays 6.4.
 
 **Checks.**
-- `(x)ₙ` is basic for `E − I`, `n ≤ 6` (script).
-- `x⁽ⁿ⁾` is basic for `I − E⁻¹`, `n ≤ 6` (script).
+- `(x)ₙ` is basic for `E − I`, `n ≤ 6`.
+- `x⁽ⁿ⁾` is basic for `I − E⁻¹`, `n ≤ 6`.
 - `T₄ = x⁴ + 6x³ + 7x² + x`.
 - `Tₙ(1) = 1, 1, 2, 5, 15, 52, 203` for `n ≤ 6`, the Bell numbers.
-- `Tₙ` is basic for `log(I + D)`, `n ≤ 6` (script).
+- `Tₙ` is basic for `log(I + D)`, `n ≤ 6`.
 - Negative control: `Tₙ` is not basic for `D`: `D T₂ = 2x + 1`, not `2 T₁ = 2x`.
 
 ### Dependencies
@@ -513,7 +518,7 @@ is the generating-function form (Rota–Kahaner–Odlyzko, Proposition 5, p. 702
 Theorem 4.4.1, p. 205) of the definition by lowering, which the source gives relative to a delta
 operator (Rota–Kahaner–Odlyzko, p. 698).
 
-- **Sheffer sequences of `f(D)`** (`isShefferSequence_derivativeActionₗ_iff`, proved corollary):
+- **Sheffer sequences of `f(D)`** (`isShefferSequence_derivativeActionₗ_iff`, derived corollary):
   for `f(0) = 0` and `f′(0)` a unit, they are the `shefferPoly g f̄` with `g(0)` a unit (Roman,
   Theorem 2.3.4, p. 18, in Roman's convention), by the delta series of 3.1 and the indicator of
   `f(D)` (1.3).
@@ -547,9 +552,9 @@ in 3.3. This route to the Sheffer identity differs from Rota–Kahaner–Odlyzko
 the binomial identity of `p`.
 
 **Checks.**
-- `s = shefferPoly (1/(1 + t)) log(1 + t) = (x − 1)ₙ` is Sheffer for `E − I` (script).
-- `E sₙ = (x)ₙ` for this `s`, the form `S sₙ = pₙ` with `S = E` (script).
-- The Sheffer identity for this `s` with `p = (x)ₙ`, `n ≤ 6` (script).
+- `s = shefferPoly (1/(1 + t)) log(1 + t) = (x − 1)ₙ` is Sheffer for `E − I`, `n ≤ 6`.
+- `E sₙ = (x)ₙ` for this `s`, the form `S sₙ = pₙ` with `S = E`, `n ≤ 6`.
+- The Sheffer identity for this `s` with `p = (x)ₙ`, `n ≤ 6`.
 - `(E − I) sₙ₊₁ = (n + 1) sₙ`, the lowering criterion, for the same `s`.
 - Negative control for the convention `f(φ) = t`: the Touchard polynomials
   `shefferPoly 1 (e^t − 1)` are not Sheffer for `E − I`: `(E − I) T₂ = 2x + 2`, not `2 T₁ = 2x`.
@@ -588,9 +593,9 @@ then `s′₁ = 0`, so `s₁` is constant, contradicting `deg s₁ = 1`. Convers
 leading coefficient `s₀(0) ≠ 0` and the derivative relation term by term.
 
 **Checks.**
-- Bernoulli: `B′ₙ₊₁ = (n + 1) Bₙ`, `n ≤ 6` (script).
-- Bernoulli: the binomial form, with `Bₙ(0) = 1, −1/2, 1/6, 0, −1/30` for `n ≤ 4` (script).
-- `Heₙ` satisfies the binomial form, `n ≤ 6` (script).
+- Bernoulli: `B′ₙ₊₁ = (n + 1) Bₙ`, `n ≤ 6`.
+- Bernoulli: the binomial form, with `Bₙ(0) = 1, −1/2, 1/6, 0, −1/30` for `n ≤ 4`.
+- `Heₙ` satisfies the binomial form, `n ≤ 6`.
 - Negative control: `(x)ₙ` is not Appell: `D (x)₂ = 2x − 1 ≠ 2x`.
 - Negative control: with `s₀ = 0` the binomial form has no `xⁿ` term, so `deg sₙ < n`.
 
@@ -623,8 +628,8 @@ This route differs from Rota–Kahaner–Odlyzko, who apply `T` to the binomial 
 
 **Checks.**
 - Newton's formula: `r(x + a) = ∑ₖ (a)ₖ/k! (E − I)ᵏ r` for `r = x⁴ − 2x` and `a = 5/2`, where
-  every `(a)ₖ` is nonzero (script).
-- `D = ∑ₖ (−1)ᵏ⁻¹ (k − 1)!/k! (E − I)ᵏ`, Gregory's `log(I + Δ)`, on `x⁴ − 2x` (script).
+  every `(a)ₖ` is nonzero.
+- `D = ∑ₖ (−1)ᵏ⁻¹ (k − 1)!/k! (E − I)ᵏ`, Gregory's `log(I + Δ)`, on `x⁴ − 2x`.
 - `T = Eᵃ`, `Q = D`: the expansion is Taylor's formula `r(x + a) = ∑ₖ aᵏ/k! Dᵏ r`.
 
 ### 5.2 The Pincherle derivative
@@ -634,10 +639,10 @@ This route differs from Rota–Kahaner–Odlyzko, who apply `T` to the binomial 
 **Definition** (`pincherleDeriv`): `T′ = T x − x T` (Rota–Kahaner–Odlyzko, Section 4, p. 694;
 Roman, (3.6.3), p. 49).
 
-- **Pincherle derivative of `f(D)`** (`pincherleDeriv_derivativeActionₗ`, proved corollary):
+- **Pincherle derivative of `f(D)`** (`pincherleDeriv_derivativeActionₗ`, derived corollary):
   `f(D)′ = f′(D)` (Rota–Kahaner–Odlyzko, Proposition 2, p. 695), by the agreement and the Leibniz
   rule of 1.1.
-- **Invertibility** (`IsDeltaOperator.isUnit_pincherleDeriv`, proved corollary): the Pincherle
+- **Invertibility** (`IsDeltaOperator.isUnit_pincherleDeriv`, derived corollary): the Pincherle
   derivative of a delta operator is invertible (Rota–Kahaner–Odlyzko, p. 696).
 
 Corollaries in prose: `(TS)′ = T′S + TS′` (Rota–Kahaner–Odlyzko, Proposition 3, p. 695), by
@@ -648,7 +653,7 @@ shift-invariant (Rota–Kahaner–Odlyzko, Proposition 1, p. 694), by the first 
 `Q′ = f′(D)` with `f′(0) = f₁` a unit (3.1), invertible by 1.3.
 
 **Checks.**
-- `(E − I)′ = E`, on `xᵏ`, `k ≤ 6` (script).
+- `(E − I)′ = E`, on `xᵏ`, `k ≤ 6`.
 - `D′ = I`.
 - Negative control: `(D²)′ = 2D` is not invertible; `D²` is not a delta operator.
 
@@ -664,7 +669,7 @@ FormalLagrangeInversion 4.1 and 4.3.
   and a basic sequence `p` of `D P`,
   `pₙ₊₁ = x P⁻⁽ⁿ⁺¹⁾ xⁿ` and `pₙ = (D P)′ P⁻⁽ⁿ⁺¹⁾ xⁿ` (Rota–Kahaner–Odlyzko, Theorem 4, formulas (1)
   and (3), p. 695; Roman, Theorem 3.8.1, p. 50; Kung–Rota–Yan, Proposition 4.3.10, p. 196).
-- **Recurrence** (`IsBasicSequence.succ_eq_X_mul`, proved corollary): for a delta operator `Q`
+- **Recurrence** (`IsBasicSequence.succ_eq_X_mul`, derived corollary): for a delta operator `Q`
   with a basic sequence `p`, `pₙ₊₁ = x (Q′)⁻¹ pₙ` (Rota–Kahaner–Odlyzko, Theorem 4, formula (4),
   pp. 695–696; Roman, Corollary 3.6.6(i), p. 48).
 
@@ -683,9 +688,9 @@ formula, through Lagrange inversion, differs from Rota–Kahaner–Odlyzko, who 
 identities with the Pincherle derivative that the right sides form the basic sequence.
 
 **Checks.**
-- `f = 2t + t²`, `P = 2 + D`: `pₙ₊₁ = x (2 + D)⁻⁽ⁿ⁺¹⁾ xⁿ` agrees with 3.2, `n ≤ 6` (script).
+- `f = 2t + t²`, `P = 2 + D`: `pₙ₊₁ = x (2 + D)⁻⁽ⁿ⁺¹⁾ xⁿ` agrees with 3.2, `n ≤ 6`.
 - For the Abel polynomials, `P = Eᶻ`, all three formulas hold for `n ≤ 6`, with
-  `(Q′)⁻¹ = (e^{−zt}/(1 + zt))(D)` (script).
+  `(Q′)⁻¹ = (e^{−zt}/(1 + zt))(D)`.
 - `P = I`: `pₙ₊₁ = x · xⁿ`, the basic sequence of `D`.
 
 ### 5.4 The Abel polynomials
@@ -711,7 +716,8 @@ commutative ring.
 Corollaries in prose:
 - For `z` a unit, the generating function `e^{x f̄}`, `f = t e^{zt}`, is `e^{−(x/z) T(−zt)}` for the
   tree function `T` of FormalLagrangeInversion 7.2; its coefficient formula
-  `[tⁿ] e^{aT} = a (a + n)ⁿ⁻¹/n!` recovers `Aₙ`.
+  `[tⁿ] e^{aT} = a (a + n)ⁿ⁻¹/n!` for `n ≥ 1`, at `a = −x/z`, recovers `Aₙ` for `n ≥ 1`, and
+  `A₀ = 1` is the constant term.
 - Comtet's expansion of a polynomial `r(a) = ∑ₖ Aₖ(a; u) r⁽ᵏ⁾(ku)/k!` (Comtet, [1e], p. 129) is
   the expansion theorem 5.1 for `Q = D Eᵘ` at `T = Eᵃ`.
 
@@ -731,10 +737,10 @@ theorem. The passage to every commutative ring is this roadmap's.
 
 **Checks.**
 - `A₃(x; z) = x³ − 6z x² + 9z² x`.
-- `Aₙ` is basic for `D Eᶻ`, `n ≤ 6` (script).
-- `D Eᶻ (x − nz)ⁿ = n (x − (n − 1)z)ⁿ⁻¹` for `n ≤ 6` (script).
-- Abel's identity symbolically in `x`, `y`, `z` for `n ≤ 6` (script).
-- At `x = 1`, `y = 2`, `z = 3`, `n = 4` both sides of Abel's identity are `81` (script).
+- `Aₙ` is basic for `D Eᶻ`, `n ≤ 6`.
+- `D Eᶻ (x − nz)ⁿ = n (x − (n − 1)z)ⁿ⁻¹` for `n ≤ 6`.
+- Abel's identity symbolically in `x`, `y`, `z` for `n ≤ 6`.
+- At `x = 1`, `y = 2`, `z = 3`, `n = 4` both sides of Abel's identity are `81`.
 - `z = 0`: `Aₙ = xⁿ` and Abel's identity is the binomial theorem.
 - Negative control: `Aₙ(x; 1)` is not basic for `D`: `D A₂ = 2x − 2`, not `2x`.
 
@@ -767,10 +773,10 @@ p. 41).
 - For `s = ((x)ₙ)`, `umbralLinearMap s` sends `x²` to `x² − x`.
 - Negative control: `umbralLinearMap s` is not multiplicative: for `s = ((x)ₙ)` it sends `x · x`
   to `x² − x`, while the product of the images of `x` and `x` is `x²`.
-- The Touchard polynomials composed with `(x)ₙ` give `xⁿ`, `n ≤ 6` (script).
-- `(xⁿ)` composed with `s` is `s` (script).
+- The Touchard polynomials composed with `(x)ₙ` give `xⁿ`, `n ≤ 6`.
+- `(xⁿ)` composed with `s = ((x − 1)ₙ)` is `s`, `n ≤ 6`.
 - Negative control: umbral composition is not commutative: `((x)ₙ)` composed with `((x + 1)ⁿ)`
-  has second term `x² + x`, and `((x + 1)ⁿ)` composed with `((x)ₙ)` has `x² + x + 1` (script).
+  has second term `x² + x`, and `((x + 1)ⁿ)` composed with `((x)ₙ)` has `x² + x + 1`.
 
 ### 6.2 Umbral composition of Sheffer polynomials
 
@@ -787,9 +793,10 @@ Riordan arrays, BellPolynomialsAndRiordanArrays 6.2. This is the route of Shapir
 differs from Roman, Rota–Kahaner–Odlyzko and Kung–Rota–Yan, who compose umbral operators.
 
 **Checks.**
-- `(1/(1 − t), t + t²)` composed with `(e^t, 2t)`: both sides agree for `n ≤ 6` (script).
+- `(1/(1 − t), t + t²)` composed with `(e^t, 2t)`: both sides agree for `n ≤ 6`.
 - `g = 1`, `f = t`: the left factor is `(xⁿ)` and the law reduces to the identity of 6.1.
-- Negative control: the order matters: `shefferPoly (h · g(l)) (f(l))` differs (script).
+- Negative control: the order matters: for the same pairs `shefferPoly (h · g(l)) (f(l))` has
+  second term `2x + 3`, the composition `2x + 2`.
 
 ### 6.3 The Sheffer group
 
@@ -798,10 +805,10 @@ differs from Roman, Rota–Kahaner–Odlyzko and Kung–Rota–Yan, who compose 
 **Definition** (`RiordanGroup.toSheffer`): the Sheffer sequence `shefferPoly d h` of `(d, h)`,
 the row polynomials of the exponential matrix `[d, h]` of BellPolynomialsAndRiordanArrays 6.3.
 
-- **Products** (`RiordanGroup.toSheffer_mul`, proved corollary): `toSheffer (x * y)` is the
+- **Products** (`RiordanGroup.toSheffer_mul`, derived corollary): `toSheffer (x * y)` is the
   umbral composition of `toSheffer x` with `toSheffer y` (Shapiro et al., Theorem 6.13, p. 141).
 - **Identity** (`RiordanGroup.toSheffer_one`, proved API): `toSheffer 1 = (xⁿ)`.
-- **Injectivity** (`RiordanGroup.toSheffer_injective`, proved corollary): an element of the
+- **Injectivity** (`RiordanGroup.toSheffer_injective`, derived corollary): an element of the
   Riordan group is determined by its Sheffer sequence, by the values at `0` of 2.2 and the
   operator rule of 2.3.
 - **Image** (`RiordanGroup.range_toSheffer`): the image of `toSheffer` is the set of Sheffer
@@ -822,7 +829,7 @@ through the first corollary. Image: 4.1 and 3.1. The series `φ` of a Sheffer se
 `f(φ) = t` with `f′(0)` a unit, so `φ′(0)` is a unit.
 
 **Checks.**
-- `(t/(e^t − 1), t)` maps to the Bernoulli polynomials (script).
+- `(t/(e^t − 1), t)` maps to the Bernoulli polynomials, `n ≤ 6`.
 - The identity `(1, t)` maps to `(xⁿ)`.
 - Negative control for the row-polynomial convention: `(1, e^t − 1)` maps to the Touchard
   polynomials, while Roman's Sheffer sequence for the pair `(1, e^t − 1)` is `(x)ₙ`.
@@ -857,11 +864,13 @@ Appell: `D` multiplies by `h` and the index shift multiplies by `t` (2.3), so Ap
 `d h = t d`, and `d` is a unit, so `h = t`.
 
 **Checks.**
-- `(1, e^t − 1)` gives the Touchard polynomials, of binomial type (script).
-- Negative control: `(e^t, e^t − 1)` does not give a sequence of binomial type (script).
-- Negative control: `(1, t + t²)` does not give an Appell sequence (script).
-- The Appell sequences of `(e^{2t}, t)` and `(1/(1 − t), t)` commute under umbral composition
-  (script).
+- `(1, e^t − 1)` gives the Touchard polynomials, of binomial type, `n ≤ 6`.
+- Negative control: `(e^t, e^t − 1)` does not give a sequence of binomial type: `s₀ = 1`,
+  `s₁ = x + 1`, and `s₁(x + y) = x + y + 1`, not `s₀(x) s₁(y) + s₁(x) s₀(y) = x + y + 2`.
+- Negative control: `(1, t + t²)` does not give an Appell sequence: `s₁ = x`, `s₂ = x² + 2x` and
+  `D s₂ = 2x + 2`, not `2 s₁`.
+- The Appell sequences of `(e^{2t}, t)` and `(1/(1 − t), t)` commute under umbral composition,
+  `n ≤ 6`.
 - Negative control for the unit condition on `s₀`: with the idempotents `e = (1, 0)` and
   `e′ = (0, 1)` of `ℚ × ℚ`, `(e xⁿ)` and `(e′ xⁿ)` are Appell, and their umbral composition is
   the zero sequence, which is not Appell.
@@ -897,9 +906,9 @@ applies to `p` and to `q`. `h̄(h(f̄)) = f̄` by `PowerSeries.subst_comp_subst_
 2.2.
 
 **Checks.**
-- `xⁿ = ∑ₖ S(n, k) (x)ₖ` for `n ≤ 6`, with `S(5, 3) = 25` (script).
-- `(x)ₙ = ∑ₖ s(n, k) xᵏ` for `n ≤ 6`, with `s(5, 2) = −50` (script).
-- `x⁽ⁿ⁾ = ∑ₖ L(n, k) (x)ₖ` for `n ≤ 6`, with `L(4, 2) = 36` (script).
+- `xⁿ = ∑ₖ S(n, k) (x)ₖ` for `n ≤ 6`, with `S(5, 3) = 25`.
+- `(x)ₙ = ∑ₖ s(n, k) xᵏ` for `n ≤ 6`, with `s(5, 2) = −50`.
+- `x⁽ⁿ⁾ = ∑ₖ L(n, k) (x)ₖ` for `n ≤ 6`, with `L(4, 2) = 36`.
 - `f = h`: `[1, t]` is the identity and `pₙ = qₙ`.
 - Negative control: `[1, f(h̄)]`, the composite in the wrong order, expresses `q` in terms of `p`;
   for `S` it gives `s(n, k)` instead.
@@ -914,10 +923,10 @@ instances of 6.5 only); StirlingLahAndBellNumbers 1.2, 1.3 and 6.3 and [SpecialF
 
 The roadmap is complete when every target is a theorem with the hypotheses stated here, every
 owned definition has the API its Checks name, and every statement in `Suggested.lean` is proved.
-`Suggested.lean` states every result of the Summary and the other statements that carry a Lean
-name, each with every conclusion this text attaches to it; its module docstring names the
-headline theorems. It is not an exhaustive acceptance test: the corollaries stated in prose are
-targets of the same standing.
+`Suggested.lean` states the headlines: every result of the Summary and the other statements that
+carry a Lean name, each with every conclusion this text attaches to it. Its module docstring
+names the headline theorems and lists the targets, the proved API and the derived corollaries.
+The corollaries stated in prose are targets of this README, of the same standing.
 
 Owned here:
 - `derivativeActionₗ`, `shiftInvariant`, `indicator`, the representation and isomorphism theorems
