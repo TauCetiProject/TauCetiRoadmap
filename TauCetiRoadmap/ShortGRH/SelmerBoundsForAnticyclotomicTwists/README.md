@@ -412,9 +412,10 @@ field leaves room for this slope. Adding the prime with this slope (1.4 (b)) low
 `Σ_{i,k} len Sel(J) mod ϖ^k` by at least `1`. [ShortProof] works with the cocycle of each class that vanishes at `γ_*`,
 and with relations at split primes in place of dual Selmer classes. When no such prime exists, it passes to the level
 given by the exponent of the group, at which the group is no shorter and has a member with a unit coordinate
-(1.3 (c)). A Greenberg–Wiles count, the inequality of IdelicReciprocityCountsAndCyclotomicClassGroups §4.5 for the
-relations off a set of primes, at the modulus `ℓ^N` and with the integer `NP₀` avoided, bounds the tied group by the
-number of these relations plus the places term. Reciprocity at one new prime and its conjugate then bounds the
+(1.3 (c)). A Greenberg–Wiles count, the inequality of the formal proof for the relations off a set of primes
+(IdelicReciprocityCountsAndCyclotomicClassGroups §4.5, *Method*, and §11.1 (e)), at the modulus `ℓ^N` and with the
+integer `NP₀` avoided, bounds the tied group by the number of these relations plus the places term. Reciprocity at one
+new prime and its conjugate then bounds the
 relations by the global term. The reciprocity law, for the modulus `ℓ^N`, is applied to a new auxiliary prime `P` and
 to `P̄` only, with a tame generator `δ` at `P` normalised by the fixed primitive `ℓ^N`-th root of unity and with
 `δ^{−c}` at `P̄`, which is again normalised by that root (complex conjugation inverts the root, and the inverse undoes
