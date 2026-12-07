@@ -828,7 +828,7 @@ rational model is additional data for the transfer interfaces.
 
 Regular algebraic cuspidal π with the supplied finite-part rational model. Use the algebraic determinant twist just displayed in the holomorphic comparison; regular algebraicity is not inferred from arbitrary unitary normalization.
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.3.7.3; R16.4/strong-multiplicity-one; ArithmeticLocallySymmetricSpaces ALS.F.7 and ALS.5b.4–5b.5 (automorphic comparison and cuspidal cohomology); ModularForms Layer 8; ModularForms §8.2.
+*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.3.7.3; R16.4/strong-multiplicity-one; ArithmeticLocallySymmetricSpaces ALS.F.7 and ALS.5b.4–ALS.5b.5 (automorphic comparison and cuspidal cohomology); ModularForms Layer 8; ModularForms §8.2.
 
 The API identifies the supplied model's Hecke field in the algebraic normalization and commutes
 with scalar extension and semilinear conjugation.

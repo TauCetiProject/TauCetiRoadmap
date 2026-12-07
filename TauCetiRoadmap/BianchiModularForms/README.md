@@ -445,7 +445,7 @@ of `𝔟`. For `h_K = 1` the total space is `H¹_cusp(Γ₀(𝔫), E_k)`.
   character `χ` of `Cl(K)` lies in the total space at level `(11)` with central character
   `χ² ≠ 1` and the non-real eigenvalue `−2χ(𝔭)`, and it is not in `H¹_cusp((11))^S`.
 
-*Needs:* §0.2 component conjugation; §1.2 cuspidality; ArithmeticLocallySymmetricSpaces ALS.0.6–0.7.
+*Needs:* §0.2 component conjugation; §1.2 cuspidality; ArithmeticLocallySymmetricSpaces ALS.0.6–ALS.0.7.
 
 ### 1.6 Rational and integral structures
 
@@ -1321,7 +1321,7 @@ module, its spectral estimate and this relative pairing are the Bianchi speciali
 
 *Needs:* §0.4 cusp orbits; §1.6 rational lattices; §3.5 relative module;
 §4.2 transpose Hecke maps; §4.6 bound; §5.3 rational new eigenline;
-ArithmeticLocallySymmetricSpaces ALS.4.1–4.3 boundary and parabolic action;
+ArithmeticLocallySymmetricSpaces ALS.4.1–ALS.4.3 boundary and parabolic action;
 GlobalNumberFields Layers 2 and 9 finite ray class characters.
 
 ### Examples

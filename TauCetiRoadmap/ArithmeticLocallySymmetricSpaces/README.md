@@ -2850,7 +2850,7 @@ no assertion that the integral limit is an object of the smooth discrete categor
 assumes precisely these coefficient, good-level and finite-model hypotheses.
 ([CN23, §2.1.2, after Remark 2.1.10 and footnote 7, p. 14]; [CN23, §5.5, coefficient set-up, p. 79, and Lemma 5.5.1, p. 80])
 
-*Needs:* the smooth comparison above; ALS.1.6–1.7; ALS.2.4; ALS.3.4 and ALS.3.9 (compatible strict
+*Needs:* the smooth comparison above; ALS.1.6–ALS.1.7; ALS.2.4; ALS.3.4 and ALS.3.9 (compatible strict
 Hecke complexes, coefficient change and supports). The fixed-level coefficient-limit comparison
 is a target here.
 
