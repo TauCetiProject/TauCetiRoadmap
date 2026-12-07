@@ -265,6 +265,31 @@ class CheckSectionsTest(unittest.TestCase):
         self.assertEqual(code, 1, output)
         self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §1.1: ", output)
 
+    def test_archived_supplier(self) -> None:
+        # an already archived README that renumbers or loses a cited id breaks its active citers as an active one does
+        delta = "# Roadmap: delta\n\n### 1.1 Uses beta\n\n*Needs:* Beta §1.1.\n"
+        root = self.tree("archived", {"Delta": delta})
+        (root / "Completed" / "Beta").mkdir(parents=True)
+        archived = root / "Completed" / "Beta" / "README.md"
+        archived.write_text(BETA, encoding="utf-8")
+        run, env = self.command(root)
+        self.commit(root, env)
+        self.assertEqual(run("--base", "HEAD")[0], 0)
+        archived.write_text(BETA + "\nMore text.\n", encoding="utf-8")
+        self.assertEqual(run("--base", "HEAD")[0], 0)
+        note = " (the id was removed by Completed/Beta/README.md)"
+        archived.write_text(BETA.replace("### 1.1", "### 1.2"), encoding="utf-8")
+        code, output = run("--base", "HEAD")
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §1.1: ", output)
+        self.assertIn(note + "\n", output)
+        self.assertIn("in 1 changed README: 0 CYCLE, 1 UNRESOLVED", output)
+        archived.unlink()
+        code, output = run("--base", "HEAD")
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §1.1: no roadmap has that name" + note,
+                      output)
+
     def test_missing_roadmap(self) -> None:
         # an explicit citation of a roadmap that does not exist is unresolved, and new in a changed README
         delta = "# Roadmap: delta\n\n### 1.1 Uses beta\n\n*Needs:* Beta §1.1.\n"
