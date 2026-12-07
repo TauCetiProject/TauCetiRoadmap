@@ -13,13 +13,15 @@ gives them a complete basic API over `ℚ` and over every commutative `ℚ`-alge
 It ties the Euler polynomials to the signed Euler numbers `Eₙ`, which satisfy `∑ Eₙ tⁿ/n! = sech t`
 and `Eₙ = 2ⁿ Eₙ(1/2)`, and to the Bernoulli polynomials through
 `Eₙ(x) = 2^{n+1}/(n+1) (B_{n+1}((x+1)/2) − B_{n+1}(x/2))`. From these it derives:
-- the values `Eₙ(0) = −2(2^{n+1} − 1) B_{n+1}/(n+1)`, the Genocchi and tangent numbers, and
-  `Bₙ(1/4)`;
+- the values `Eₙ(0) = −2(2^{n+1} − 1) B_{n+1}/(n+1)` and `Bₙ(1/4)`;
 - for `n ≥ 1` and `0 ≤ x ≤ 1`, the Fourier series of `E_{2n}(x)` and `E_{2n−1}(x)`;
 - for `n ≥ 1`, the Dirichlet beta values
   `∑_{k≥0} (−1)^k/(2k+1)^{2n+1} = (−1)ⁿ E_{2n} π^{2n+1}/(4^{n+1} (2n)!)`, absolutely convergent;
-  at `n = 0` the series converges conditionally, to `π/4`;
+  for every `n ≥ 0` the partial sums converge to this value, at `n = 0` only conditionally, to
+  `π/4`;
 - the growth `(−1)ⁿ E_{2n} ∼ 2^{2n+2} (2n)!/π^{2n+1}`.
+
+Prose corollaries of the value `Eₙ(0)` give the Genocchi and tangent numbers (3.2).
 
 The second half of the roadmap generalizes both families to an arbitrary order `a` in a
 commutative `ℚ`-algebra:
@@ -36,18 +38,24 @@ The last layer expresses the Bernoulli numbers through Stirling numbers of both 
 The roadmap consumes the zigzag and signed Euler numbers and the formal `sec + tan` identity of
 [ClassicalArithmeticCompletion][CAC], the Sheffer and orthogonality vocabulary of
 [SpecialFunctionsOrthogonalPolynomialsGeneral][SOPG], the formal powers of series with
-constant coefficient `1` of the roadmap FormalLagrangeInversion, and the expansions of factorial
-powers in Stirling numbers of the roadmap StirlingLahAndBellNumbers; the sections are named in
-the layers and in the supplier contracts. Locators cite Dilcher's chapter 24 of the NIST Handbook of
+constant coefficient `1` of the roadmap FormalLagrangeInversion, the expansions of factorial
+powers in Stirling numbers of the roadmap StirlingLahAndBellNumbers, and the exponential
+generating function of the Stirling numbers of the second kind of
+[ExponentialFormulaAndLabelledStructures][EFLS]; the sections are named in the layers and in the
+supplier contracts. Locators cite Dilcher's chapter 24 of the NIST Handbook of
 Mathematical Functions as DLMF, Roman's *The Umbral Calculus* and Comtet's *Advanced
 Combinatorics*; see [References](#references).
 
-[Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
-`sorry`, the headlines below that carry a Lean name, each with every conclusion this README
-attaches to it, together with the definitions their statements need, and proves the two API
-lemmas at the head of Layer 3, which are not targets. It is not an exhaustive acceptance test:
-the other headlines are targets of the same standing, stated in prose with their locators or
-proof routes.
+[Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti, the statements
+below that carry a Lean name, each with every conclusion this README attaches to it, together
+with the definitions their statements need. Every result of this Summary is among them, except
+the Genocchi and tangent numbers. The targets are stated with `sorry`. Nine statements are proved
+there, without `sorry`, and are API, not targets: the two lemmas at the head of Layer 3, and the
+seven statements of 5.2 and 6.2 that unfold the definitions of the polynomials of order `a`. A
+tenth, the convergence of the partial sums of the Dirichlet beta series for every `n ≥ 0` (4.2),
+is derived there in one step from the target for `n ≥ 1` and Leibniz's series, and is not a
+target. The file is not an exhaustive acceptance test: the targets without a Lean name are of
+the same standing and are stated in prose with their locators or proof routes.
 
 Suggested home: `TauCeti/NumberTheory/EulerPolynomials/` for Layers 1–4, with
 `TauCeti/NumberTheory/EulerPolynomials/HigherOrder.lean` for Layers 5–6 and
@@ -60,9 +68,9 @@ the signed Euler numbers and the series `sech`. Layer 3 relates them to the Bern
 and numbers. Layer 4 is analytic: Fourier series, Dirichlet beta values and the growth of the Euler
 numbers. Layer 5 builds the Bernoulli polynomials of order `a` and the Nörlund polynomials. Layer 6
 builds the Euler polynomials of order `a`. Layer 7 proves the Stirling expressions for the Bernoulli
-numbers, partly through Layer 5. Each subsection has bold headlines, most with a Lean name, a
-locator with its printed page or a proof route, and a *Needs:* line. Each layer ends with
-*Dependencies*, and Checks are given per subsection.
+numbers, partly through Layer 5. Each subsection has statements with bold titles, most with a
+Lean name, a locator with its printed page or a proof route, and a *Needs:* line. Each layer ends
+with *Dependencies*, and Checks are given per subsection.
 
 ## Conventions
 
@@ -369,7 +377,9 @@ at `mx` into Bernoulli generating functions at `t/m`.
 ### 3.2 Values at `0` and at `1/4`
 
 - **Value at `0`** (`euler_eval_zero`). `Eₙ(0) = −2(2^{n+1} − 1) B_{n+1}/(n+1)` for all
-  `n ≥ 0` (DLMF 24.4.26, p. 590).
+  `n ≥ 0` (DLMF 24.4.26, second equality, p. 590). The online DLMF prints the equation for
+  `n > 0`, which its first equality `Eₙ(0) = −Eₙ(1)` needs (1.3); the printed Handbook gives no
+  range. At `n = 0` the value holds as `1 = 1`, with `B₁ = −1/2`.
 - **Vanishing.** `E_{2n}(0) = 0` for `n ≥ 1`, from Mathlib's `bernoulli_eq_zero_of_odd`. This is a
   prose corollary.
 - **Genocchi numbers.** `Gₙ = 2(1 − 2ⁿ) Bₙ = n E_{n−1}(0)` for `n ≥ 1` (DLMF 24.15.2, p. 595).
@@ -385,9 +395,9 @@ at `mx` into Bernoulli generating functions at `t/m`.
   corollary.
 
 *Proof route.* For the value at `0`, put `x = 0` in `euler_eq_bernoulli` and use
-`bernoulli_eval_inv_two` at `n + 1`. For `1/4`, Raabe's theorem with `m = 2` (Mathlib's
-`bernoulliFun_mul`, transferred to `ℚ` by `bernoulliFun_ratCast`; DLMF 24.4.21, p. 590) gives
-`Bₙ(1/2) = 2^{n−1}(Bₙ(1/4) + Bₙ(3/4))`.
+`bernoulli_eval_inv_two` at `n + 1` and Mathlib's `Polynomial.bernoulli_eval_zero`. For `1/4`,
+Raabe's theorem with `m = 2` (Mathlib's `bernoulliFun_mul`, transferred to `ℚ` by
+`bernoulliFun_ratCast`; DLMF 24.4.21, p. 590) gives `Bₙ(1/2) = 2^{n−1}(Bₙ(1/4) + Bₙ(3/4))`.
 `euler_eq_bernoulli` at `x = 1/2`, with `n − 1` in place of `n`, gives
 `Bₙ(3/4) − Bₙ(1/4) = n E_{n−1}(1/2)/2ⁿ`.
 Solve the two equations and apply 2.2.
@@ -405,7 +415,7 @@ Solve the two equations and apply 2.2.
 
 *Needs:* 2.2, 3.1; ClassicalArithmeticCompletion §2.4 (`eulerNumber` and the tangent–Bernoulli
 formula); Mathlib `bernoulliFun`, `bernoulliFun_eval_half`, `bernoulliFun_mul`,
-`bernoulli_eq_zero_of_odd`.
+`bernoulli_eq_zero_of_odd`, `Polynomial.bernoulli_eval_zero`.
 
 ### 3.3 Euler numbers through Bernoulli numbers
 
@@ -462,23 +472,24 @@ same way.
 
 ### 4.2 Dirichlet beta values
 
-- **Absolutely convergent case.** For `n ≥ 1`, `∑_{k≥0} (−1)^k/(2k+1)^{2n+1}` converges, as a
-  `HasSum`, to `(−1)ⁿ E_{2n} π^{2n+1}/(4^{n+1} (2n)!)` (Comtet, Chapter 1, Exercise 37, p. 89;
-  DLMF 24.8.4 at `x = 1/2`, p. 592, with 24.4.28, p. 590). This is a prose corollary; see the
-  proof route.
-- **All `n`.** For every `n ≥ 0` the partial sums converge to the same value. At `n = 0` this is
-  Leibniz's series `π/4`, and the series is only conditionally convergent. This is a prose
-  corollary: `HasSum.tendsto_sum_nat` of the absolutely convergent case for `n ≥ 1`, and
-  Mathlib's `Real.tendsto_sum_pi_div_four` with `E₀ = 1` for `n = 0`.
+- **Absolutely convergent case** (`hasSum_neg_one_pow_div_odd_pow_eq_eulerNumber`). For `n ≥ 1`,
+  `∑_{k≥0} (−1)^k/(2k+1)^{2n+1}` converges, as a `HasSum`, to
+  `(−1)ⁿ E_{2n} π^{2n+1}/(4^{n+1} (2n)!)` (Comtet, Chapter 1, Exercise 37, p. 89; DLMF 24.8.4 at
+  `x = 1/2`, p. 592, with 24.4.28, p. 590).
+- **All `n`** (`tendsto_sum_neg_one_pow_div_odd_pow_eq_eulerNumber`). For every `n ≥ 0` the
+  partial sums over `k < N` converge to the same value as `N → ∞`. At `n = 0` this is Leibniz's
+  series `π/4`, and the series is only conditionally convergent. `Suggested.lean` derives this
+  statement from the absolutely convergent case, which is the target.
 - **Odd reciprocal powers.** `∑_{k≥0} 1/(2k+1)^{2n} = (−1)ⁿ π^{2n} E_{2n−1}(0)/(4 (2n−1)!)` for
   `n ≥ 1`. This is a prose corollary: `hasSum_cos_div_odd_pow_eq_euler` at `x = 0`. It agrees with
   Mathlib's `hasSum_zeta_nat` through `(1 − 2^{−2n}) ζ(2n)` and 3.2.
 
 *Proof route.* The absolutely convergent case is `hasSum_sin_div_odd_pow_eq_euler` at `x = 1/2`,
-rewritten by `sin((2k+1)π/2) = (−1)^k` and by `E_{2n}(1/2) = 2^{−2n} E_{2n}` (2.2). The content of
-4.2 is the Euler-number form. The same sums over `ℤ` in the form of the generalized Bernoulli number
-of the primitive character `χ₄` modulo `4` are Tau Ceti's
-`DirichletCharacter.gaussSum_mul_tsum_inv_pow_eq_generalizedBernoulli` (Scope).
+rewritten by `sin((2k+1)π/2) = (−1)^k` and by `E_{2n}(1/2) = 2^{−2n} E_{2n}` (2.2). The case of
+all `n` is `HasSum.tendsto_sum_nat` of the absolutely convergent case for `n ≥ 1`, and Mathlib's
+`Real.tendsto_sum_pi_div_four` with `E₀ = 1` for `n = 0`. The content of 4.2 is the Euler-number
+form; Tau Ceti has the same sums over `ℤ` in the form of the generalized Bernoulli number of the
+primitive character `χ₄` modulo `4` (Scope).
 
 **Checks.**
 - `β(1), β(3), β(5), β(7), β(9)` agree with the formula to 50 digits:
@@ -488,9 +499,12 @@ of the primitive character `χ₄` modulo `4` are Tau Ceti's
 - `∑ 1/(2k+1)² = π²/8 = 1.2337005…`, from `E₁(0) = −1/2`: `−π² (−1/2)/4 = π²/8`.
 - Conditional convergence at `n = 0`: the partial sum at `N = 10⁴` is `0.7853731…`, which differs
   from `π/4` by about `2.5 × 10⁻⁵`.
+- Negative control for `n ≥ 1` in the `HasSum` form: at `n = 0` the absolute values `1/(2k+1)`
+  are not summable, and a real series that is not absolutely summable has no `HasSum`.
 
 *Needs:* 2.2, 4.1; ClassicalArithmeticCompletion §2.4 (`eulerNumber`); Mathlib
-`Real.tendsto_sum_pi_div_four`, `hasSum_zeta_nat`.
+`HasSum.tendsto_sum_nat`, `Real.tendsto_sum_pi_div_four`; for the comparison of the odd reciprocal
+powers `hasSum_zeta_nat`.
 
 ### 4.3 Growth of the Euler numbers
 
@@ -573,33 +587,44 @@ law of §1.1 and `log eᵗ = t` (Mathlib's `PowerSeries.logOf_exp`).
 - **Appell expansion.** `B_n^{(a)}(x) = ∑_k (n choose k) B_{n−k}^{(a)}(0) x^k`, the definition
   read at `x = 0`. This is a prose corollary.
 
+The generating function, the orders `1` and `0` and the derivative unfold the definition.
+`Suggested.lean` proves these four statements (no `sorry`); they are API of
+`higherOrderBernoulli` and sanity checks of it, not targets.
+
 *Proof route.* The generating function is the definition multiplied out against
-`PowerSeries.rescale x (exp K)`. Order `1` uses `F¹ = F` (FormalLagrangeInversion §1.1): after
-multiplication by `eᵗ − 1`, Mathlib's `Polynomial.bernoulli_generating_function` and
-`bernoulliPowerSeries_mul_exp_sub_one` turn both sides of the generating function into
-`t e^{xt}`, and `eᵗ − 1` is `t` times a unit of `K⟦t⟧`, by which one may cancel, while `t` is
-cancelled coefficientwise (`PowerSeries.coeff_succ_mul_X`). Order `0` uses `F⁰ = 1`
-(FormalLagrangeInversion §1.1). The addition formula combines the exponent law
+`PowerSeries.rescale x (exp K)`, and the derivative is taken term by term, with
+`(n − k)(n choose k) = n (n − 1 choose k)`. Order `1` uses `F¹ = F`, which is Tau Ceti's
+`PowerSeries.subst_exp_logOf` (`exp(log F) = F`), and Mathlib's definition of
+`Polynomial.bernoulli n` as the sum `∑_k (n choose k) B_k X^{n−k}`. Order `0` uses `F⁰ = 1`,
+which holds for every series. The addition formula combines the exponent law
 `F^{a+b} = F^a F^b` of FormalLagrangeInversion §1.1 with `PowerSeries.exp_mul_exp_eq_exp_add`. The
 difference comes from `F^a(eᵗ − 1) = t F^{a−1}` (the exponent law and
 `bernoulliPowerSeries_mul_exp_sub_one`). The complementary argument is the reflection of 5.1. The
 recurrence in the order differentiates `F^a` by the derivative law of FormalLagrangeInversion §1.1,
 `F (F^a)′ = a F^a F′`: with `t F′ = F − F² eᵗ` this gives `t (F^a)′ = a F^a − a F^{a+1} eᵗ`, and
-comparing coefficients gives the recurrence. The closed form is the recurrence with `a = n + 1` read
-downwards, or the difference equation of `(x − 1)_n` together with the complementary argument; the
-falling-factorial route needs Mathlib's `descPochhammer_succ_right`.
+comparing coefficients gives the recurrence. The closed form is by induction on `n`. The base
+case is `B_0^{(1)} = 1`. For `n ≥ 1` the recurrence at `a = n`, where the coefficient `a − n`
+vanishes, reads `n B_n^{(n+1)}(x) = n (x − n) B_{n−1}^{(n)}(x)`; `n` is invertible in `K`, the
+induction hypothesis gives `B_{n−1}^{(n)}(x) = (x − 1) ⋯ (x − n + 1)`, and Mathlib's
+`descPochhammer_succ_right` adds the factor `x − n`. The difference equation and the
+complementary argument do not replace the recurrence here: for even `n` they determine
+`B_n^{(n+1)}` only up to an additive constant.
 
 **Checks.**
 - `B_1^{(a)}(x) = x − a/2`.
 - `B_2^{(a)}(x) = x² − ax + a²/4 − a/12`.
 - The generating function holds for `n ≤ 5` with symbolic `a` and `x`.
-- Order `1` holds for `n ≤ 5` with symbolic `a` and `x`.
-- Order `0` holds for `n ≤ 5` with symbolic `a` and `x`.
+- Order `1` holds for `n ≤ 5` with symbolic `x`.
+- Order `0` holds for `n ≤ 5` with symbolic `x`.
 - The derivative holds for `n ≤ 5` with symbolic `a` and `x`.
 - The difference holds for `n ≤ 5` with symbolic `a` and `x`.
 - The complementary argument holds for `n ≤ 5` with symbolic `a` and `x`.
 - The recurrence in the order holds for `n ≤ 5` with symbolic `a` and `x`.
-- The closed form holds for `n ≤ 5` with symbolic `a` and `x`.
+- The closed form holds for `n ≤ 8` with symbolic `x`.
+- The recurrence at `a = n` for `n = 2`: `2 B_2^{(3)}(x) = 2(x − 2) B_1^{(2)}(x) = 2(x − 2)(x − 1)`.
+- Negative control for the route: `q(x) = (x − 1)(x − 2) + 1` satisfies the difference equation
+  `q(x + 1) − q(x) = 2 B_1^{(2)}(x)` and the complementary argument `q(−x) = q(x + 3)` of
+  `B_2^{(3)}`, and `q ≠ B_2^{(3)}`.
 - The Appell expansion holds for `n ≤ 5` with symbolic `a` and `x`.
 - The addition formula holds for `n ≤ 3` with symbolic `a`, `b`, `x` and `y`.
 - `B_2^{(3)}(x) = (x − 1)(x − 2)` and `B_3^{(4)}(x) = (x − 1)(x − 2)(x − 3)`.
@@ -608,10 +633,9 @@ falling-factorial route needs Mathlib's `descPochhammer_succ_right`.
 - Negative control for the sign of the order: `B_1^{(−1)}(0) = +1/2`, while `B_1^{(1)}(0) = −1/2`.
 - Negative control: the order is not a scalar factor. `B_2^{(2)}(0) = 5/6`, while `2 B₂ = 1/3`.
 
-*Needs:* 5.1; FormalLagrangeInversion §1.1; Mathlib `bernoulliPowerSeries_mul_exp_sub_one`,
-`Polynomial.bernoulli_generating_function`, `PowerSeries.coeff_succ_mul_X`,
-`PowerSeries.exp_mul_exp_eq_exp_add`, `PowerSeries.derivative`, `descPochhammer`,
-`descPochhammer_succ_right`.
+*Needs:* 5.1; FormalLagrangeInversion §1.1; Tau Ceti `PowerSeries.subst_exp_logOf`; Mathlib
+`bernoulliPowerSeries_mul_exp_sub_one`, `PowerSeries.exp_mul_exp_eq_exp_add`,
+`PowerSeries.derivative`, `descPochhammer`, `descPochhammer_succ_right`.
 
 ### 5.3 Nörlund polynomials and special orders
 
@@ -622,16 +646,14 @@ the order `X`.
   every `a` in every commutative `ℚ`-algebra.
 - **Degree and leading coefficient** (`natDegree_norlundPolynomial`). `B_n^{(x)}` has degree
   `n` (DLMF 24.16.9, p. 596) and leading coefficient `(−1/2)ⁿ`.
-- **Negative integer order** (`choose_mul_higherOrderBernoulli_neg_natCast`).
+- **Negative integer order** (`choose_mul_higherOrderBernoulli_neg_natCast`). Over `ℚ`,
   `(n + k choose k) B_n^{(−k)}(0) = S(n + k, k)` (Roman, §4.2.2, p. 99, with `n + k` in place of
   `n`).
-- **Order `n`** (`neg_one_pow_mul_stirlingFirst_eq_higherOrderBernoulli`).
+- **Order `n`** (`neg_one_pow_mul_stirlingFirst_eq_higherOrderBernoulli`). Over `ℚ`,
   `(−1)^{n−m} [n, m] = (n − 1 choose m − 1) B_{n−m}^{(n)}(0)` for `1 ≤ m ≤ n` (Roman, §4.2.2,
   p. 99).
-- **Harmonic numbers.** `Hₙ = (−1)^{n−1}/(n−1)! · B_{n−1}^{(n+1)}(0)` for `n ≥ 1` (Roman,
-  §4.2.2, p. 100). This is a prose corollary: the order-`n` formula at `(n + 1, 2)` reads
-  `(−1)^{n−1} [n + 1, 2] = n B_{n−1}^{(n+1)}(0)`, and StirlingLahAndBellNumbers §2.2 gives
-  `[n + 1, 2] = n! Hₙ` over `ℚ`.
+- **Harmonic numbers** (`harmonic_eq_higherOrderBernoulli`). Over `ℚ`,
+  `Hₙ = (−1)^{n−1}/(n−1)! · B_{n−1}^{(n+1)}(0)` for `n ≥ 1` (Roman, §4.2.2, pp. 99–100).
 
 *Proof route.* The specialization is the naturality of `PowerSeries.exp`, `PowerSeries.logOf` and
 `PowerSeries.subst` under the coefficient map `aeval a : ℚ[X] → K` (Mathlib's `PowerSeries.map_exp`,
@@ -647,7 +669,9 @@ form of 5.2 at order `n` gives `B_{n−1}^{(n)}(x) = (x − 1)(x − 2) ⋯ (x �
 `descPochhammer_succ_left`). Its coefficient of `x^m` is `s(n, m) = (−1)^{n−m} [n, m]` by
 StirlingLahAndBellNumbers §1.2 (coefficients of the falling factorial) and the definition of `s` in
 its §1.1, and by the Appell expansion of 5.2 at `x = 0` it is
-`(n − 1 choose m − 1) B_{n−m}^{(n)}(0)`.
+`(n − 1 choose m − 1) B_{n−m}^{(n)}(0)`. Harmonic numbers: the order-`n` formula at `(n + 1, 2)`
+reads `(−1)^{n−1} [n + 1, 2] = n B_{n−1}^{(n+1)}(0)`, and StirlingLahAndBellNumbers §2.2 gives
+`[n + 1, 2] = n! Hₙ` over `ℚ`.
 
 **Checks.**
 - `B_0^{(x)} = 1`, `B_1^{(x)} = −x/2`, `B_2^{(x)} = x²/4 − x/12`, `B_3^{(x)} = −x³/8 + x²/8`.
@@ -657,6 +681,8 @@ its §1.1, and by the Appell expansion of 5.2 at `x = 0` it is
 - Negative orders for `n ≤ 7`, `k ≤ 5`. At `n = 1, k = 2`: `3 B_1^{(−2)}(0) = 3 · 1 = 3 = S(3, 2)`.
 - Order `n` for `n ≤ 7`. At `n = 3, m = 1`: `[3, 1] = 2 = (2 choose 0)·B_2^{(3)}(0) = 2`.
 - Harmonic numbers for `n ≤ 8`. At `n = 2`: `H₂ = 3/2 = −B_1^{(3)}(0) = 3/2`.
+- Negative control for `n ≥ 1` in the harmonic numbers: at `n = 0`, with `n − 1` read as `0`, the
+  right side is `B_0^{(1)}(0) = 1`, while `H₀ = 0`.
 
 *Needs:* 5.1, 5.2; ExponentialFormulaAndLabelledStructures §2.2; StirlingLahAndBellNumbers
 §§1.1, 1.2 and, for the harmonic numbers, §2.2; Mathlib `Nat.stirlingSecond`,
@@ -666,7 +692,8 @@ its §1.1, and by the Appell expansion of 5.2 at `x = 0` it is
 ### Dependencies
 
 FormalLagrangeInversion §1.1 (formal powers); ExponentialFormulaAndLabelledStructures §2.2 and
-StirlingLahAndBellNumbers §§1.1, 1.2 and 2.2 for 5.3; Mathlib's Bernoulli generating function.
+StirlingLahAndBellNumbers §§1.1, 1.2 and 2.2 for 5.3; Mathlib's Bernoulli generating function;
+Tau Ceti's formal logarithm for order `1`.
 
 ## Layer 6: Euler polynomials of order `a`
 
@@ -719,9 +746,13 @@ multiplies `G^{−1} G = 1` (FormalLagrangeInversion §1.1) by `eᵗ + 1`. For t
 - **Euler numbers of order `2`.** `2ⁿ E_n^{(2)}(1) = n! [tⁿ] sech² t`. This is a prose
   corollary of the generating function at `x = 1` and `t ↦ 2t`.
 
+The generating function, the order `0` and the derivative unfold the definition.
+`Suggested.lean` proves these three statements (no `sorry`); they are API of `higherOrderEuler`
+and sanity checks of it, not targets.
+
 *Proof route.* As in 5.2, with `G(eᵗ + 1) = 2` in place of `F(eᵗ − 1) = t` for the
-difference, and the reflection of 6.1 for the complementary argument. Order `1` is 1.1, and
-order `−1` is 6.1.
+difference, and the reflection of 6.1 for the complementary argument. Order `1` is the expansion
+at `0` of 1.2 with `G¹ = G`, and order `−1` is 6.1.
 
 **Checks.**
 - `E_1^{(a)}(0) = −a/2`.
@@ -817,7 +848,8 @@ and SpecialFunctionsOrthogonalPolynomialsGeneral §10.3, are suppliers.
 ## Scope and ownership
 
 The roadmap is complete when Tau Ceti proves every target above, every owned definition has the
-API its Checks name, and every statement in `Suggested.lean` is proved.
+API its Checks name, and every statement in `Suggested.lean` is proved (nine are proved there
+and a tenth is derived there from a target, see the Summary).
 
 Owned here:
 - the Euler polynomials `Polynomial.euler` with their basic API (Layer 1): the generating
@@ -848,8 +880,8 @@ Consumed, not restated (see the supplier contracts for the hypotheses):
 - FormalLagrangeInversion §1.1: the formal power `powOf f a = exp(a log f)` of a series with
   constant coefficient `1`, and its exponent, product, derivative and substitution laws.
   `Suggested.lean` carries a verbatim copy of `powOf`.
-- ExponentialFormulaAndLabelledStructures §2.2: the exponential generating function of the
-  Stirling numbers of the second kind, used in 5.3.
+- [ExponentialFormulaAndLabelledStructures][EFLS] §2.2: the exponential generating function of
+  the Stirling numbers of the second kind, used in 5.3.
 - StirlingLahAndBellNumbers §1.2: the coefficients of the rising and falling factorials are the
   Stirling numbers of the first kind, unsigned and signed (the signed ones defined in §1.1),
   used in 5.3 and 7.3; §1.3: the expansion of `Xⁿ` in falling factorials as a polynomial
@@ -873,10 +905,15 @@ Not owned here:
 - The `sech` identity of 2.1 is the even part of ClassicalArithmeticCompletion §2.30 (the
   series `sec X`) transported by the sign twist `X^{2n} ↦ (−1)ⁿ X^{2n}`. It is stated here
   because `eulerPowerSeries` is defined here and no supplier states it in the hyperbolic form.
-- Tau Ceti's `DirichletCharacter.gaussSum_mul_tsum_inv_pow_eq_generalizedBernoulli` evaluates
-  `∑_{n ∈ ℤ} χ⁻¹(n) n^{−k}` for a primitive character `χ` and `k ≥ 2` through the generalized
-  Bernoulli number of `χ`; at the character `χ₄` modulo `4` and odd `k` this is `2β(k)`. 4.2 owns
-  only the Euler-number form and does not use it.
+- Tau Ceti (`TauCeti/NumberTheory/DirichletCharacter/LValues.lean`) evaluates
+  `∑_{n ∈ ℤ} χ⁻¹(n) n^{−k}` for a primitive character `χ` modulo `N` and `k ≥ 2` through the
+  generalized Bernoulli number of `χ`: `τ(χ) ∑ χ⁻¹(n) n^{−k} = −(2πi)ᵏ B_{k,χ}/(k! N^{k−1})`. At
+  the character `χ₄` modulo `4` and odd `k` the sum is `2β(k)`. 4.2 owns only the Euler-number
+  form and does not use it.
+- Tau Ceti (`TauCeti/RingTheory/PowerSeries/CharacteristicSeries.lean`) has the series
+  `t/(1 − e^{−t})`, `(t/2)/sinh(t/2)` and `t/tanh t` with their coefficients in Bernoulli
+  numbers and their first terms. They are not powers of `t/(eᵗ − 1)` of general order, and
+  Layers 5–6 do not use them.
 - The Bernoulli numbers, Bernoulli polynomials, their midpoint value and their Fourier series
   are Mathlib's. The periodic Bernoulli functions and the Euler–Maclaurin formula are used by
   AsymptoticExpansions; this roadmap uses neither.
@@ -921,9 +958,11 @@ the `sec + tan` series (ClassicalArithmeticCompletion), or about Sheffer sequenc
   `f(0) = 1`: `powOf f 0 = 1`, `powOf f 1 = f`, `powOf f m = fᵐ` for natural `m`,
   `powOf f (a + b) = powOf f a * powOf f b`, `powOf f (−a) * powOf f a = 1`,
   `powOf (f g) a = powOf f a * powOf g a`, `f D(powOf f a) = a (powOf f a) Df`, and, for
-  `g(0) = 0`, `(powOf f a)(g) = powOf (f(g)) a`. Used in 5.1–5.3 and 6.1–6.2.
+  `g(0) = 0`, `(powOf f a)(g) = powOf (f(g)) a`. For `f(0) ≠ 1` the value of `powOf f a` is
+  unspecified; this roadmap applies `powOf` only to `t/(eᵗ − 1)` and `2/(eᵗ + 1)`. Used in
+  5.1–5.3 and 6.1–6.2.
 
-### From ExponentialFormulaAndLabelledStructures
+### From [ExponentialFormulaAndLabelledStructures][EFLS]
 
 - §2.2: over `ℚ`, `k!` times the exponential generating series of `n ↦ S(n, k)` is
   `(exp − 1)^k`, for every `k`. Used in 5.3 (negative orders).
@@ -942,15 +981,15 @@ the `sec + tan` series (ClassicalArithmeticCompletion), or about Sheffer sequenc
 - Bernoulli numbers and polynomials: `bernoulli`, `bernoulliPowerSeries`,
   `bernoulliPowerSeries_mul_exp_sub_one`, `sum_bernoulli`, `bernoulli_eq_zero_of_odd`,
   `Polynomial.bernoulli`, `Polynomial.bernoulli_def`, `Polynomial.bernoulli_generating_function`,
-  `Polynomial.bernoulli_comp_one_add_X`, `Polynomial.bernoulli_comp_one_sub_X`,
-  `Polynomial.bernoulli_eval_zero`. Used in Layers 3, 5 and 7.
+  `Polynomial.bernoulli_comp_one_add_X`, `Polynomial.bernoulli_eval_zero`. Used in Layers 3, 5
+  and 7.
 - Polynomials: `Polynomial.eq_of_infinite_eval_eq` (two polynomials over an integral domain that
   agree on an infinite set are equal). Used in 3.1.
 - Fourier series and zeta values: `bernoulliFun`, `bernoulliFun_eval_half` (the midpoint value
   `Bₖ(1/2) = (2/2ᵏ − 1) Bₖ` over `ℝ`), `bernoulliFun_mul` (Raabe, `m ≠ 0`),
   `hasSum_one_div_nat_pow_mul_sin` and `hasSum_one_div_nat_pow_mul_cos` (hypotheses `k ≠ 0`
   and `x ∈ [0, 1]`), `hasSum_zeta_nat`, `hasSum_L_function_mod_four_eval_three`,
-  `Real.tendsto_sum_pi_div_four`. Used in 3.1, 3.2 and Layer 4.
+  `Real.tendsto_sum_pi_div_four`, `HasSum.tendsto_sum_nat`. Used in 3.1, 3.2 and Layer 4.
 - Alternating series and asymptotics: `Antitone.alternating_series_le_tendsto`,
   `Antitone.tendsto_le_alternating_series`, `Asymptotics.isEquivalent_of_tendsto_one`. Used in
   4.3.
@@ -961,17 +1000,16 @@ the `sec + tan` series (ClassicalArithmeticCompletion), or about Sheffer sequenc
   `fwdDiff_iter_eq_sum_shift`. Used in 5.2, 5.3 and Layer 7.
 - Formal power series: `PowerSeries.exp`, `PowerSeries.exp_mul_exp_eq_exp_add`,
   `PowerSeries.rescale`, `PowerSeries.cos`, `PowerSeries.sin`, `PowerSeries.derivative`,
-  `PowerSeries.coeff_succ_mul_X`, `PowerSeries.logOf`, `PowerSeries.subst`,
+  `PowerSeries.logOf`, `PowerSeries.subst`,
   `PowerSeries.rescale_eq_subst`, `PowerSeries.logOf_exp` (5.1), `PowerSeries.map_exp`,
   `PowerSeries.map_log`, `PowerSeries.map_subst` (5.3). Used throughout;
   `PowerSeries.logOf` and `PowerSeries.subst` enter through the copy of `powOf`.
 
 ### From Tau Ceti
 
-- `DirichletCharacter.gaussSum_mul_tsum_inv_pow_eq_generalizedBernoulli`
-  (`TauCeti/NumberTheory/DirichletCharacter/LValues.lean`): for a primitive character `χ` modulo
-  `N` and `k ≥ 2`, `τ(χ) ∑_{n ∈ ℤ} χ⁻¹(n) n^{−k} = −(2πi)ᵏ B_{k,χ}/(k! N^{k−1})`. Not a route
-  step; it draws the boundary of 4.2 in Scope.
+- `PowerSeries.subst_exp_logOf` (`TauCeti/RingTheory/PowerSeries/Log.lean`): over a commutative
+  `ℚ`-algebra, `exp(log f) = f` for `f(0) = 1`, with `log f` Mathlib's `PowerSeries.logOf f`. Used
+  in 5.2 (order `1`).
 
 ## Beyond this roadmap
 
@@ -1021,9 +1059,9 @@ the `sec + tan` series (ClassicalArithmeticCompletion), or about Sheffer sequenc
     form higherOrderBernoulli_natCast_succ_self (5.2, the closed form written as a product over
     range n instead of a Pochhammer polynomial). It has no Nörlund polynomial, complementary
     argument or recurrence in the order, and no Euler polynomials of higher order.
-- [lean-DLMF][lean-DLMF], by the author of this roadmap, at commit
-  0d91fdb, formalizes much of DLMF chapter 24 with its own names. Its files on the zeros of the
-  Euler polynomials contain `sorry`.
+- [lean-DLMF][lean-DLMF] (Apache-2.0), by the author of this roadmap, at commit 0d91fdb,
+  formalizes much of DLMF chapter 24 with its own names. Its files on the zeros of the Euler
+  polynomials contain `sorry`.
   - DLMFMathlib/NumberTheory/EulerPolynomials.lean: Polynomial.euler by the recursion of 1.1,
     and eulerNumber as the rational number `2ⁿ Eₙ(1/2)`.
   - DLMF/BernoulliEuler/Series.lean: the Fourier series 24.8.4–24.8.5
@@ -1040,25 +1078,27 @@ the `sec + tan` series (ClassicalArithmeticCompletion), or about Sheffer sequenc
 [CAC]: ../ClassicalArithmeticCompletion/README.md
 [SOPG]: ../SpecialFunctionsOrthogonalPolynomialsGeneral/README.md
 [SFG]: ../SpecialFunctionsGamma/README.md
+[EFLS]: ../ExponentialFormulaAndLabelledStructures/README.md
 [lean-COMB]: https://github.com/bjbraams/lean-COMB
 [lean-DLMF]: https://github.com/bjbraams/lean-DLMF
 
 ## References
 
 - [Comtet] L. Comtet, *Advanced Combinatorics: The Art of Finite and Infinite Expansions*,
-  revised and enlarged edition, D. Reidel, 1974. Used: §1.14, [14b]–[14d], p. 48; Chapter 1,
-  Exercise 37, p. 89; Chapter 5, Exercise 4, p. 220; Chapter 5, Exercise 18, pp. 227–228.
+  revised and enlarged edition, D. Reidel, 1974; page numbers are those of this edition. Used:
+  §1.14, [14b]–[14d], p. 48; Chapter 1, Exercise 37, p. 89; Chapter 5, Exercise 4, p. 220;
+  Chapter 5, Exercise 18, pp. 227–228.
 - [DLMF] K. Dilcher, Bernoulli and Euler Polynomials, Chapter 24 of F. W. J. Olver,
   D. W. Lozier, R. F. Boisvert and C. W. Clark (eds.), *NIST Handbook of Mathematical
-  Functions*, Cambridge University Press, 2010. Used: 24.2.6–24.2.10, p. 588; Table 24.2.2,
-  p. 589; 24.4.2, 24.4.4, 24.4.6, 24.4.8, p. 589; 24.4.13, 24.4.14, 24.4.15, 24.4.17, 24.4.19,
-  24.4.20, 24.4.21, 24.4.22, 24.4.23, 24.4.26, 24.4.28, 24.4.31, 24.4.35, p. 590; 24.5.2, 24.5.4,
-  24.5.5, p. 591; 24.8.4–24.8.5, p. 592; §24.9 and §24.10, p. 593; 24.11.3, p. 593; §24.12,
-  p. 594; 24.14.3–24.14.4, p. 595; 24.15.2, p. 595; Table 24.15.1,
-  24.15.6–24.15.8,
-  24.16.1–24.16.9, p. 596; §24.17(i), p. 597.
+  Functions*, Cambridge University Press, 2010; page numbers are those of the printed Handbook
+  (the online DLMF has the same equation numbers and no pages). Used: 24.2.6–24.2.10, p. 588;
+  Table 24.2.2, p. 589; 24.4.2, 24.4.4, 24.4.6, 24.4.8, p. 589; 24.4.13, 24.4.14, 24.4.15,
+  24.4.17, 24.4.19, 24.4.20, 24.4.21, 24.4.22, 24.4.23, 24.4.26, 24.4.28, 24.4.31, 24.4.35,
+  p. 590; 24.5.2, 24.5.4, 24.5.5, p. 591; 24.8.4–24.8.5, p. 592; §24.9 and §24.10, p. 593;
+  24.11.3, p. 593; §24.12, p. 594; 24.14.3–24.14.4, p. 595; 24.15.2, p. 595; Table 24.15.1,
+  24.15.6–24.15.8, 24.16.1–24.16.9, p. 596; §24.17(i), p. 597.
 - [Roman] S. Roman, *The Umbral Calculus*, Pure and Applied Mathematics 111, Academic Press,
-  1984 (Dover reprint, 2005). Chapter 4, §2 "Appell Sequences", has subsections 2.2 and 2.3,
-  cited as §4.2.2 and §4.2.3. Used: §4.2.2, "The Bernoulli polynomials", pp. 93–100, with (4.2.4),
-  p. 94, (4.2.6), p. 95, and (4.2.7), p. 96; §4.2.3, "The Euler polynomials", pp. 100–106, with
-  (4.2.11), p. 103.
+  1984; page numbers are those of the Academic Press edition. Chapter 4, §2 "Appell Sequences",
+  has subsections 2.2 and 2.3, cited as §4.2.2 and §4.2.3. Used: §4.2.2, "The Bernoulli
+  polynomials", pp. 93–100, with (4.2.4), p. 94, (4.2.6), p. 95, and (4.2.7), p. 96; §4.2.3, "The
+  Euler polynomials", pp. 100–106, with (4.2.11), p. 103.
