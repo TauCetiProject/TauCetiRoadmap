@@ -161,7 +161,7 @@ The API is:
 - for odd dimension 2r+1, O(q)_red is connected; its action on the quotient by the polar radical gives the characteristic-two isogeny to the symplectic group and a bijection on points over perfect extension fields, without claiming an isomorphism of schemes;
 - transport the supplied finite-point counts: at |k|=f, the full even groups have orders 2 f^(r(r−1))(f^r∓1)∏_(j=1..r−1)(f^(2j)−1), r≥1, and the odd reduced groups have order f^(r²)∏_(j=1..r)(f^(2j)−1), r≥0. The zero-dimensional group has order 1. These are comparisons with the supplied orders, not a second finite-group classification.
 
-*Needs:* Mathlib `QuadraticForm`; ReductiveGroups Layers 0/3; GeometryOfNumbersAndQuadraticArithmetic §3.3.7 finite quadratic-group realizations and orders; Cho v3, §4.1, p.16, for the reduction convention.
+*Needs:* Mathlib `QuadraticForm`; ReductiveGroups Layers 0/3; GeometryOfNumbersAndQuadraticArithmetic §3.3 finite quadratic-group realizations and orders; Cho v3, §4.1, p.16, for the reduction convention.
 
 **Checks.**
 
@@ -416,7 +416,7 @@ Prove that types, V̄_i up to isometry, α_Cho and β_Cho are independent of the
 
 The maps from 𝒢̃_L to the reduced orthogonal factors and component groups have the stated source and targets, are homomorphisms and are natural under lattice isometries. Their API includes image by refined type, surjectivity of the combined map, the connected unipotent kernel, and the multiplicative finite-point count. Prove the resulting density invariant under change of Jordan splitting and integral basis (Cho v3, Lemma 4.2 and Remark 4.3, p.18; Theorem 4.12, p.24; Lemma 5.1 and Theorem 5.2, pp.24–25).
 
-*Needs:* §2.1; IntegralLattices §3I and §7C; ReductiveGroups Layers 5/7a for unipotent groups and ordinary Frobenius Lang surjectivity; quadratic residue-group comparisons from §0.1a and the finite-point orders of GeometryOfNumbersAndQuadraticArithmetic §3.3.7; Cho v3, Remark 2.6, p.6, for the auxiliary sublattices and refined types.
+*Needs:* §2.1; IntegralLattices §3I and §7C; ReductiveGroups Layers 5/7a for unipotent groups and ordinary Frobenius Lang surjectivity; quadratic residue-group comparisons from §0.1a and the finite-point orders of GeometryOfNumbersAndQuadraticArithmetic §3.3; Cho v3, Remark 2.6, p.6, for the auxiliary sublattices and refined types.
 
 **Checks.**
 - ⟨1⟩ over ℤ₂: one free I^o constituent at i=0 with O(V̄_0) trivial; L_2 is the zero lattice, of type II, so β_Cho=1 and #𝒢̃(𝔽₂)=2, giving α_2 = 2^(N−0)·2 = 4 with N=1. Omitting the zero-lattice convention gives β_Cho=0 and α_2=2, contradicting the direct count of x² ≡ 1 mod 2^r.
