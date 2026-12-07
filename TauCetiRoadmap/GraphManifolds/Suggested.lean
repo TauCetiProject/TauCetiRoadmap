@@ -95,16 +95,63 @@ definition, README §4.1). -/
 def IsGraphManifold (M : Type u) [TopologicalSpace M] : Prop :=
   Nonempty (GraphManifoldDecomposition M)
 
-/-- A compact connected Seifert fibred `3`-manifold is a graph manifold, with one piece. -/
-theorem isGraphManifold_of_isSeifertFibered (M : Type u) [TopologicalSpace M]
-    [ChartedSpace (EuclideanHalfSpace 3) M] (hM : IsCompactConnectedThreeManifold M)
-    (hS : IsSeifertFibered M) : IsGraphManifold M := by
+/-! ## Layer 5: Neumann's plumbing graphs -/
+
+/-- A plumbing graph in Neumann's sense (README §5.1): a finite Serre graph with loops and
+multiple edges, a genus `g_v ∈ ℤ` (negative for nonorientable) and an Euler number `e_v ∈ ℤ` at
+each vertex, a sign on each edge, shared by a dart and its reverse, and a number of boundary
+arrows at each vertex. -/
+structure NeumannPlumbingGraph where
+  /-- The underlying Serre graph. -/
+  graph : SerreGraph.{0, 0}
+  [fintypeV : Fintype graph.V]
+  [fintypeE : Fintype graph.E]
+  [decEqV : DecidableEq graph.V]
+  /-- Neumann's genus of the base surface of each vertex. -/
+  genus : graph.V → ℤ
+  /-- The Euler number of each vertex. -/
+  euler : graph.V → ℤ
+  /-- The sign of each dart. -/
+  sign : graph.E → ℤ
+  sign_mem : ∀ e, sign e = 1 ∨ sign e = -1
+  sign_rev : ∀ e, sign (graph.rev e) = sign e
+  /-- The number of boundary tori at each vertex. -/
+  arrows : graph.V → ℕ
+
+attribute [instance] NeumannPlumbingGraph.fintypeV NeumannPlumbingGraph.fintypeE
+  NeumannPlumbingGraph.decEqV
+
+namespace NeumannPlumbingGraph
+
+variable (Γ : NeumannPlumbingGraph)
+
+/-- The intersection matrix (README §5.3): `A_vv = e_v + Σ` (signs of the darts of loops at `v`),
+so a loop of sign `ε` contributes `2ε`, and `A_vw = Σ` (signs of the darts from `v` to `w`). -/
+def intersectionMatrix : Matrix Γ.graph.V Γ.graph.V ℤ := fun v w ↦
+  (if v = w then Γ.euler v else 0) +
+    ∑ e ∈ Finset.univ.filter (fun e ↦ Γ.graph.src e = v ∧ Γ.graph.tgt e = w), Γ.sign e
+
+/-- The Neumann plumbing graph of a Tau Ceti plumbing graph: genus `0`, every edge `+`, no
+boundary arrows (README §5.1). -/
+noncomputable def ofPlumbingGraph {n : ℕ} (P : PlumbingGraph (Fin n)) : NeumannPlumbingGraph where
+  graph := P.toSimpleGraph.toSerreGraph
+  fintypeV := inferInstanceAs (Fintype (Fin n))
+  fintypeE := inferInstanceAs (Fintype P.toSimpleGraph.Dart)
+  decEqV := inferInstanceAs (DecidableEq (Fin n))
+  genus _ := 0
+  euler := P.weight
+  sign _ := 1
+  sign_mem _ := Or.inl rfl
+  sign_rev _ := rfl
+  arrows _ := 0
+
+/-- The intersection matrix of the Neumann graph of a Tau Ceti plumbing graph is Tau Ceti's
+`TauCeti.PlumbingGraph.intersectionMatrix` (README §5.1). -/
+theorem intersectionMatrix_ofPlumbingGraph {n : ℕ} (P : PlumbingGraph (Fin n)) :
+    (ofPlumbingGraph P).intersectionMatrix = P.intersectionMatrix := by
   sorry
 
-/-- Being a graph manifold is invariant under homeomorphism. -/
-theorem _root_.Homeomorph.isGraphManifold_iff {M N : Type u} [TopologicalSpace M]
-    [TopologicalSpace N] (φ : M ≃ₜ N) : IsGraphManifold M ↔ IsGraphManifold N := by
-  sorry
+end NeumannPlumbingGraph
 
 /-! ## Layer 6: graph torus decompositions and the JSJ decomposition -/
 
@@ -165,63 +212,5 @@ theorem exists_ambientIsotopy_of_isMinimalGraphTorusDecomposition (hJSJ : JSJThe
     (hT' : IsMinimalGraphTorusDecomposition T') :
     ∃ Φ : AmbientIsotopy M, Φ.final '' ⋃ i, range (T i) = ⋃ j, range (T' j) := by
   sorry
-
-/-! ## Layer 5: Neumann's plumbing graphs -/
-
-/-- A plumbing graph in Neumann's sense (README §5.1): a finite Serre graph with loops and
-multiple edges, a genus `g_v ∈ ℤ` (negative for nonorientable) and an Euler number `e_v ∈ ℤ` at
-each vertex, a sign on each edge, shared by a dart and its reverse, and a number of boundary
-arrows at each vertex. -/
-structure NeumannPlumbingGraph where
-  /-- The underlying Serre graph. -/
-  graph : SerreGraph.{0, 0}
-  [fintypeV : Fintype graph.V]
-  [fintypeE : Fintype graph.E]
-  [decEqV : DecidableEq graph.V]
-  /-- Neumann's genus of the base surface of each vertex. -/
-  genus : graph.V → ℤ
-  /-- The Euler number of each vertex. -/
-  euler : graph.V → ℤ
-  /-- The sign of each dart. -/
-  sign : graph.E → ℤ
-  sign_mem : ∀ e, sign e = 1 ∨ sign e = -1
-  sign_rev : ∀ e, sign (graph.rev e) = sign e
-  /-- The number of boundary tori at each vertex. -/
-  arrows : graph.V → ℕ
-
-attribute [instance] NeumannPlumbingGraph.fintypeV NeumannPlumbingGraph.fintypeE
-  NeumannPlumbingGraph.decEqV
-
-namespace NeumannPlumbingGraph
-
-variable (Γ : NeumannPlumbingGraph)
-
-/-- The intersection matrix (README §5.3): `A_vv = e_v + Σ` (signs of the darts of loops at `v`),
-so a loop of sign `ε` contributes `2ε`, and `A_vw = Σ` (signs of the darts from `v` to `w`). -/
-def intersectionMatrix : Matrix Γ.graph.V Γ.graph.V ℤ := fun v w ↦
-  (if v = w then Γ.euler v else 0) +
-    ∑ e ∈ Finset.univ.filter (fun e ↦ Γ.graph.src e = v ∧ Γ.graph.tgt e = w), Γ.sign e
-
-/-- The Neumann plumbing graph of a Tau Ceti plumbing graph: genus `0`, every edge `+`, no
-boundary arrows (README §5.1). -/
-noncomputable def ofPlumbingGraph {n : ℕ} (P : PlumbingGraph (Fin n)) : NeumannPlumbingGraph where
-  graph := P.toSimpleGraph.toSerreGraph
-  fintypeV := inferInstanceAs (Fintype (Fin n))
-  fintypeE := inferInstanceAs (Fintype P.toSimpleGraph.Dart)
-  decEqV := inferInstanceAs (DecidableEq (Fin n))
-  genus _ := 0
-  euler := P.weight
-  sign _ := 1
-  sign_mem _ := Or.inl rfl
-  sign_rev _ := rfl
-  arrows _ := 0
-
-/-- The intersection matrix of the Neumann graph of a Tau Ceti plumbing graph is Tau Ceti's
-`TauCeti.PlumbingGraph.intersectionMatrix` (README §5.1). -/
-theorem intersectionMatrix_ofPlumbingGraph {n : ℕ} (P : PlumbingGraph (Fin n)) :
-    (ofPlumbingGraph P).intersectionMatrix = P.intersectionMatrix := by
-  sorry
-
-end NeumannPlumbingGraph
 
 end TauCetiRoadmap.GraphManifolds

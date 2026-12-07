@@ -23,14 +23,15 @@ For graph manifolds the roadmap proves: the Mayer–Vietoris computation of `H�
 when no piece is a solid torus, `π₁` is the fundamental group of the graph of groups with the
 pieces' groups at the vertices and `ℤ²` on the edges; a compact orientable irreducible manifold
 with incompressible torus boundary is a graph manifold exactly when all its JSJ pieces are Seifert
-fibred; Waldhausen's uniqueness of the minimal decomposition up to isotopy and his classification
-of graph manifolds by their decorated decomposition graphs; and, for Neumann's plumbing graphs,
+fibred; Waldhausen's uniqueness of the minimal decomposition up to isotopy and his classification,
+by decorated decomposition graphs, of the graph manifolds that are neither Seifert fibred nor torus
+bundles over the circle; and, for Neumann's plumbing graphs,
 that every graph manifold is plumbed, that `H₁` is the cokernel of the intersection matrix plus
 free parts, that the moves of Neumann's oriented plumbing calculus preserve the plumbed manifold,
 and Neumann's theorem that two plumbing graphs give orientation-preservingly homeomorphic manifolds
 exactly when they are related by these moves, with a unique normal form.
 
-Four neighbours matter most. [GeometricTopology](../GeometricTopology/README.md) supplies Seifert
+Six neighbours matter most. [GeometricTopology](../GeometricTopology/README.md) supplies Seifert
 fibred spaces with their base orbifolds and classification (Layer 8.4), knot exteriors and Dehn
 filling (Layers 5.1–5.2), torus knots (Layer 4.11), the JSJ theorem (Layers 8.5, 8.5.1) and
 Waldhausen's theorem on Haken manifolds (Layer 8.3). [FreeGroupsAndLimitGroups](../FreeGroupsAndLimitGroups/README.md)
@@ -102,7 +103,7 @@ JSJ decomposition and Neumann's theorem.
    genus `g`, `g < 0` the nonorientable surface with `−g` cross-caps [Neu81].
 8. **Seifert invariants.** Neumann's unnormalized invariant of an oriented Seifert fibred space
    with boundary sections is `M(g; r; (α₁, β₁), …, (αₖ, βₖ))`: base genus, number of boundary
-   tori, and the multiset of pairs of finitely many fibres containing all exceptional ones
+   tori, and the multiset of pairs of finitely many fibres containing all exceptional ones.
    The normalized form has `0 < βᵢ < αᵢ` for the
    exceptional fibres together with one pair `(1, b)` when `r = 0`. Dictionaries:
    CombinatorialHeegaardFloer's normalized data `(g₀, b; (α₁, β₁), …)` with
@@ -160,7 +161,7 @@ For a compact 3-manifold `M`, a *boundary torus* is a connected component of `(�
 homeomorphic to `S¹ × S¹`, made into a `TauCeti.BoundaryTorus`; an orientation of `M` orients it
 by Convention 2. Prove: the boundary is closed and a finite disjoint union of closed surfaces; the
 inclusion of a boundary torus induces `i_* : H₁(T; ℤ) → H₁(M; ℤ)`; *half lives, half dies*: for
-`M` orientable with boundary tori `T₁, …, T_r`, the kernel of
+`M` orientable whose boundary is the union of the tori `T₁, …, T_r`, the kernel of
 `⊕ H₁(Tⱼ; ℚ) → H₁(M; ℚ)` has dimension `r` and is Lagrangian for the sum of the intersection
 pairings (from Poincaré–Lefschetz duality). In particular, for `r = 1`, a unique slope on `T`
 is rationally null-homologous in `M` (the *rational longitude*).
@@ -236,23 +237,26 @@ tori is Seifert fibred exactly when its interior `(𝓡∂ 3).interior N` is
 which is open and saturated because the fibres meeting `∂N` lie in `∂N`. Conversely, for a Seifert
 fibration of `int N`, the exceptional fibres are isolated (GeometricTopology 8.4) and finitely
 many, since `π₁(int N)` is finitely generated and surjects onto the orbifold fundamental group of
-the base, so there is a compact saturated `K ⊂ int N` containing them and a compact core of
-`int N`; each end of `int N ∖ K` is a circle bundle over a half-open annulus, a fibred
-`T² × [0, ∞)`, and it is boundary parallel in the compact core (GeometricTopology 8.5.1, the
-comparison of `TauCeti.IsPeripheralTorus` with boundary parallelism), so a Brown collar of `∂N`
-(`TauCeti.IsLocallyCollared.isCollared`) identifies `N` with `K` with fibred collars
+the base, so there is a compact saturated `K ⊂ int N` containing them; each end of `int N ∖ K`
+is a circle bundle over a half-open annulus, a fibred `T² × [0, ∞)`. A fibred torus far out in
+such an end lies in the Brown collar `T² × [0, 1)` of the corresponding torus of `∂N`
+(`TauCeti.IsLocallyCollared.isCollared`) and separates its two ends, so it projects with degree
+`±1` onto `T²`, is incompressible there, and is parallel to `T² × {0}`: an essential torus in the
+Seifert fibred `T² × [0, 1]` is vertical, a closed horizontal surface being impossible when the
+boundary is nonempty, and a vertical one lies over a boundary-parallel circle of the annulus
+(GeometricTopology 8.4; Hatcher [Hat], Proposition 1.12). Hence `N` is `K` with fibred collars
 `T² × [0, 1]` attached, which is Seifert fibred.
 
 **Checks.**
 - *Product.* For `F × S¹` with `F` compact with boundary, `∂(F × S¹) = ∂F × S¹` and the fibre slope
   on each boundary torus is `{pt} × S¹`.
-- *Klein bottle base.* The orientable circle bundle over the Möbius band has one boundary torus and
+- *Möbius band base.* The orientable circle bundle over the Möbius band has one boundary torus and
   base genus `−1` in Convention 7.
 
 *Needs:* Tau Ceti `TauCeti.IsSeifertFibration`, `TauCeti.IsSeifertChart`, `TauCeti.SolidTorus`,
 `TauCeti.SolidTorus.fiberSetoid`, `TauCeti.isSeifertFibration_ker_fst`,
-`TauCeti.IsLocallyCollared.isCollared`, `TauCeti.IsPeripheralTorus`; GeometricTopology 8.4 (base
-orbifold, isolation of exceptional fibres), 8.5.1 (peripheral tori and boundary parallelism); §1.2.
+`TauCeti.IsLocallyCollared.isCollared`; GeometricTopology 8.4 (base orbifold, isolation of
+exceptional fibres, essential surfaces vertical or horizontal); §1.2.
 
 ### 2.2 Fibred solid tori and Seifert pairs
 
@@ -300,7 +304,9 @@ number `e(M)` of a closed Seifert fibred space. Prove:
   section, and depends on the Seifert fibration only up to fibre- and orientation-preserving
   homeomorphism carrying the sections to the sections.
 - **Change of section.** If `σ'` agrees with `σ` except on one torus `T`, where `σ'_T = σ_T + n h`
-  (`n = σ_T · σ'_T`, Convention 4), then `e(M; σ') = e(M; σ) + n`.
+  (`n = σ_T · σ'_T`, Convention 4), then `e(M; σ') = e(M; σ) + n` (compare Hatcher [Hat], proof of
+  Proposition 2.1, p. 34, where a twist along a vertical annulus shifts the slopes at its two ends
+  by opposite integers).
 - **Orientation.** `e(−M; σ) = −e(M; σ)`.
 - **Filling.** Let `M(σ)` be the closed Seifert fibred space obtained by Dehn filling every boundary
   torus along its section (§1.4), the filling solid tori being regular fibred neighbourhoods. Then
@@ -368,7 +374,7 @@ fibrations).
 ### 2.7 Fundamental group and first homology
 
 For orientable base of genus `g`, prove the presentation
-`π₁(M) = ⟨a₁, b₁, …, a_g, b_g, c₁, …, cₖ, d₁, …, d_r, h | h central, cᵢ^{αᵢ} h^{βᵢ} = 1,
+`π₁(M) = ⟨a₁, b₁, …, a_g, b_g, c₁, …, cₖ, d₁, …, d_r, h | h central, cᵢ^αᵢ h^βᵢ = 1,
 c₁ ⋯ cₖ = [a₁, b₁] ⋯ [a_g, b_g] d₁ ⋯ d_r⟩` for suitable based representatives, with `cᵢ`
 represented by `qᵢ`, `dⱼ` by `σⱼ` and `h` by a fibre, abelianizing to §2.4's homology relations;
 for nonorientable base, the same with the `g` cross-cap generators `aᵢ` inverting `h`. Prove: the
@@ -394,7 +400,16 @@ injectivity statement.
 Prove: `e(M; σ) = 0` exactly when `M` contains a horizontal surface, transverse to all fibres,
 whose boundary on every boundary torus `T` consists of curves of slope `σ_T`; in particular a
 closed Seifert fibred space has a horizontal surface exactly when `e(M) = 0` (Hatcher [Hat],
-Proposition 2.2(b)), and then `M` fibres over the circle with periodic monodromy.
+Proposition 2.2(b)). Cut along a horizontal surface, `M` is an `I`-bundle: either `M` fibres over
+the circle with periodic monodromy, or it is the union of two twisted `I`-bundles (Hatcher [Hat],
+§1.2, pp. 22–23). When the base is orientable the fibres can be oriented coherently, a horizontal
+surface meets each of them with one sign and so does not separate, and `M` fibres over the circle.
+
+**Checks.**
+- *Nonorientable base.* The circle bundle with orientable total space over `ℝP²` with `e = 0` is
+  `ℝP³ # ℝP³`, with `π₁ = ⟨a, h | a h a⁻¹ = h⁻¹, a² = 1⟩ = ℤ/2 ∗ ℤ/2` (generated by `a` and `a h`).
+  It has a horizontal sphere, which separates it into two twisted `I`-bundles over `ℝP²`, but
+  `H₁ = (ℤ/2)²` is finite, so it does not fibre over the circle.
 
 *Needs:* §2.4 (filling characterization); GeometricTopology 8.4 (horizontal surfaces).
 
@@ -444,7 +459,7 @@ along the fibre slope `pq` is `L(p, q) # L(q, p)` ([Mos71], Proposition 4).
 
 **Checks.**
 - *Trefoil.* For the right-handed trefoil `TauCeti.rightHandedTrefoil = torusKnot 2 3`,
-  `X = M(0; 1; (2, 1), (3, −1))` relative to `μ`, `e = −1/2 + 1/3 = −1/6`
+  `X = M(0; 1; (2, 1), (3, −1))` relative to `μ`, `e = −1/2 + 1/3 = −1/6`, and
   the fibre slope is `6`.
 - *Hopf.* `p = q = 1` recovers the Hopf fibration with `e = −1`.
 
@@ -486,8 +501,8 @@ boundary component is a torus contained in `Nⱼ`). Define `IsGraphManifold M`. 
 3-manifold prove: every boundary torus of a piece lies in `∂M` or in exactly one other
 piece; the *decomposition graph* is the Serre graph (`TauCeti.SerreGraph`) with the pieces as
 vertices and a pair of darts for each shared torus; a gluing of a piece to itself is represented
-by subdividing with a product piece `T² × [0, 1]`. Prove: Seifert fibred spaces are graph manifolds
-(`isGraphManifold_of_isSeifertFibered`); being a graph manifold is invariant under homeomorphism;
+by subdividing with a product piece `T² × [0, 1]`. Prove: Seifert fibred spaces are graph manifolds,
+with one piece; being a graph manifold is invariant under homeomorphism;
 gluing graph manifolds along boundary tori gives a graph manifold; Dehn filling a graph manifold
 along a slope at distance one from the fibre slope of the adjacent piece gives a graph manifold.
 
@@ -521,13 +536,29 @@ Fix boundary sections at both ends of each edge. Define the gluing matrix of Con
 fibre intersection number `p_e`. Prove: changing the section by `n₁` on side 1 and `n₂` on side 2
 changes the matrix by the corresponding unipotent matrices and the relative Euler numbers by `n₁`,
 `n₂` (§2.4); `p_e` does not depend on the sections; when `p_e = 0` the two pieces amalgamate into
-one Seifert piece with Euler number the sum (§2.5). A decomposition is *reduced* when no edge has
-`p_e = 0` after choosing, on each piece with more than one Seifert fibration, the fibration
-(GeometricTopology 8.4; Hatcher [Hat], Theorem 2.3) that minimizes the number of such edges, and no
-piece is `T² × [0, 1]` or a solid torus, unless `M` itself is one of these. Every decomposition reduces to a reduced one
-by amalgamation and absorption.
+one Seifert piece with Euler number the sum (§2.5). A datum (§4.2) is *reduced* when no edge has
+`p_e = 0` for any choice of Seifert fibrations of its end pieces (a piece may have several:
+GeometricTopology 8.4; Hatcher [Hat], Theorem 2.3), no piece is a solid torus, and a piece
+`T² × [0, 1]` occurs only as the single piece of a datum with one loop; the datum with one piece and
+no edge is reduced also when `M` is a solid torus or `T² × [0, 1]` (compare Waldhausen [Wal67],
+II, (6.2), whose pieces are circle bundles and solid tori). For the single piece `T² × [0, 1]`
+with a loop of monodromy `A ∈ SL₂(ℤ)` (the torus bundle `T_A`, §3.4), the condition on the loop
+says that `A` fixes no slope, that is `|tr A| ≠ 2`. A Seifert fibred `M` has a reduced datum with
+one piece, and §6.2 proves that an irreducible `M` with incompressible boundary that is not
+Seifert fibred has one, cut out by its minimal tori; a reducible graph manifold need not have one.
 
 **Checks.**
+- *Matching fibration.* Let `K` be the twisted `I`-bundle over the Klein bottle, with its two
+  fibrations, of fibres `f` (over the Möbius band) and `h` (over the disc with two cone points of
+  order `2`), `Δ(f, h) = 1` on `∂K`. Glued to a Seifert piece `Q`, neither a solid torus nor
+  `T² × [0, 1]`, by a map carrying `h` to the fibre of `Q`, the edge has `p = 1` for the fibration
+  `f` and `p = 0` for `h`, and `K ∪ Q` is one Seifert piece; the datum is not reduced, and a
+  definition choosing the fibration that minimizes the number of edges with `p = 0` would call it
+  reduced.
+- *No reduced datum.* The filling of the trefoil exterior along its fibre slope,
+  `L(2, 3) # L(3, 2) = ℝP³ # L(3, 2)` (§3.3), is a graph manifold with `π₁ = ℤ/2 ∗ ℤ/3`, which
+  contains no `ℤ²`; a datum with an edge and without solid tori would embed `ℤ²` (§4.5), and the
+  manifold is not Seifert fibred (GeometricTopology 8.4), so it has no reduced datum.
 - *Plumbing edge.* Convention 9 has `a = d = 0`, `b = c = −ε`, `p = 1`, determinant `−1`.
 - *Solid torus absorption.* Gluing `V(p, q)` to a piece along a torus is a Dehn filling of that
   piece; the Seifert fibration of the piece extends over `V(p, q)` exactly when the meridian is not
@@ -602,7 +633,8 @@ and sections chosen on the new tori so that the relative Euler number is `e_v`; 
 edge by Convention 9; the `b_v` arrows remain boundary tori with their sections. For a disconnected
 graph, `M(Γ)` is the connected sum of the components' manifolds. Prove that `M(Γ)` is well defined
 up to orientation-preserving homeomorphism and is a graph manifold, and that for a tree with all
-signs `+` and `g = 0` it agrees with Neumann's construction [Neu81].
+signs `+` and `g = 0` it agrees with Neumann's construction ([Neu81], p. 303, as cited in
+Némethi–Szilárd [NS12], §4.1.2).
 
 **Checks.**
 - *One vertex.* A single vertex of genus `0` and weight `k` gives the circle bundle of Euler number
@@ -618,7 +650,8 @@ The intersection matrix `A_Γ` has `A_vv = e_v + 2 Σ` (signs of loops at `v`) a
 for `Γ` without arrows and with all genera `≥ 0`, `H₁(M(Γ); ℤ) ≅ coker A_Γ ⊕ H₁(Γ; ℤ) ⊕ ℤ^{2 Σ g_v}`,
 from §4.4 and the homology identity of §2.4 (each vertex relation is `e_v h_v + Σ_e ε_e h_{tgt e} = 0`).
 In particular `M(Γ)` is a rational homology sphere exactly when `Γ` is a forest, all `g_v = 0` and
-`det A_Γ ≠ 0`, and then `|H₁| = |det A_Γ|`.
+`det A_Γ ≠ 0`, and then `|H₁| = |det A_Γ|` (Némethi–Szilárd [NS12], Proposition 4.4.2, for
+negative definite `A_Γ`).
 
 **Checks.**
 - *E₈.* `TauCeti.e8Plumbing` has `det = 1`, so its manifold,
@@ -636,7 +669,8 @@ For `x = α/β > 1` write the negative continued fraction `α/β = [c₁, …, c
 fibred solid torus with Seifert pair given by `α/β`; hence `M(g; 0; (1, b), (α₁, β₁), …)`
 (normalized, `k` exceptional fibres) is the plumbing on the star with centre of genus `g` and
 weight `−(b + k)` and legs from `αᵢ/(αᵢ − βᵢ)` (in CombinatorialHeegaardFloer's variables of Convention 8, legs from `αᵢ/βᵢ`), and
-`e` is the Schur complement of the legs in `A_Γ`. This is the topological statement whose
+`e` is the Schur complement of the legs in `A_Γ` (Némethi–Szilárd [NS12], §5.3.5, (5.3.6)–(5.3.7)).
+This is the topological statement whose
 combinatorial side is CombinatorialHeegaardFloer §4.7.
 
 **Checks.**
@@ -709,8 +743,8 @@ with Anosov monodromy has one torus and one piece, an open `T² × (0, 1)`; the 
 subdivide it. Prove Waldhausen's theorem [Wal67, II, (8.1) Satz]: if `M` is a compact orientable
 irreducible graph manifold with incompressible boundary, any two minimal graph torus
 decompositions are carried onto each other by an ambient isotopy (relative to `∂M`), and when `M`
-is not Seifert fibred the tori of a minimal one are the JSJ tori and the decomposition of §4.1
-obtained by cutting along them is reduced (§4.3) after subdividing a piece glued to itself. When
+is not Seifert fibred the tori of a minimal one are the JSJ tori and the datum (§4.2) obtained by
+cutting along them, with a loop at each piece glued to itself, is reduced (§4.3). When
 `M` is Seifert fibred the minimal decomposition is empty. Every homeomorphism between two such
 manifolds that are not Seifert fibred is isotopic to one carrying the tori of a minimal
 decomposition to those of a minimal decomposition and fibre-preserving on every piece whose Seifert
@@ -724,16 +758,27 @@ fibration is unique up to isotopy (GeometricTopology 8.4), that is, on every pie
 
 ### 6.3 Classification
 
-Define the decorated graph of a reduced decomposition with chosen sections: the decomposition graph,
-the normalized Seifert invariants of the pieces relative to the sections (§2.6), and the gluing
-matrices (§4.3). Prove Waldhausen's classification ([Wal67, II, (9.4) Satz]): two such manifolds are orientation-preservingly
-homeomorphic exactly when their decorated graphs are related by an isomorphism of graphs, changes
-of sections (§4.3), reversal of the fibre orientation of a piece, and, on a twisted `I`-bundle over
-the Klein bottle, exchange of its two Seifert fibrations. As a corollary of GeometricTopology 8.3's
+Define the decorated graph of a reduced datum (§4.3) with chosen sections: its graph, the
+normalized Seifert invariants of the pieces relative to the sections (§2.6), and the gluing
+matrices (§4.3). Prove Waldhausen's classification ([Wal67, II, (9.4) Satz]) for graph manifolds
+that are neither Seifert fibred nor torus bundles over the circle: two such manifolds with reduced
+data are orientation-preservingly homeomorphic exactly when their decorated graphs are related by
+an isomorphism of graphs, changes of sections (§4.3), reversal of the fibre orientation of a piece,
+and, on a twisted `I`-bundle over the Klein bottle, exchange of its two Seifert fibrations.
+Waldhausen excludes the torus bundles, whose classification is that of their monodromies (§3.4),
+and the Seifert fibred spaces over `S²` with three exceptional fibres and over `ℝP²` with one
+([Wal67, II, (9.1)]). Every Seifert fibred space is left to §2.6 and GeometricTopology 8.4; its
+one-vertex graph depends on the fibration when the fibration is not unique (Hatcher [Hat],
+Theorem 2.3 (c)–(e)). As a corollary of GeometricTopology 8.3's
 `waldhausen_theorem`, closed irreducible graph manifolds that are not Seifert fibred are
 determined by their fundamental groups.
 
-*Needs:* §§2.6, 4.3, 4.5, 6.2; GeometricTopology 8.3.
+**Checks.**
+- *Two fibrations of `S³`.* The Hopf fibration gives the one-vertex graph `M(0; 0; (1, 1))` with
+  `e = −1`, and the weighted fibration of §3.3 with `p = 2`, `q = 3` gives `M(0; 0; (2, 1), (3, −1))`
+  with `e = −1/6`; no move relates them, although both are `S³`.
+
+*Needs:* §§2.6, 4.3, 4.5, 6.2; GeometricTopology 8.3, 8.4.
 
 ### 6.4 Neumann's theorem and the normal form
 
@@ -741,9 +786,16 @@ Prove Neumann's theorem [Neu81]: closed plumbed manifolds `M(Γ)`, `M(Γ')` are 
 preservingly homeomorphic exactly when `Γ` and `Γ'` are related by the moves of §5.6 and their
 inverses ([Neu81], (3.2)(i), as cited in [NS12], §4.2.1); every plumbing graph reduces to
 Neumann's normal form ([Neu81], §4 and Theorem 4.1), and two graphs in normal form give
-homeomorphic manifolds exactly when they are isomorphic ([Neu81], Theorem 4.2), as restated in
-Van Why [VW25], Definition 2.14, Lemma 2.16 and Theorem 2.17. The proof consumes Waldhausen's
-classification (§6.3) through §5.5.
+orientation-preservingly homeomorphic manifolds exactly when they are isomorphic ([Neu81],
+Theorem 4.2), as restated in Van Why [VW25], Definition 2.14, Lemma 2.16 and Theorem 2.17, whose
+statement leaves the orientation implicit. The proof consumes Waldhausen's classification (§6.3)
+through §5.5.
+
+**Checks.**
+- *Orientation.* The chains `(−4, −2)` and `(−2, −2, −3)` are in normal form and not isomorphic.
+  They give `L(7, 2)` and `L(7, 5)` (`7/2 = 4 − 1/2`, `7/5 = 2 − 1/(2 − 1/3)`; [VW25],
+  Lemma 2.12), which are homeomorphic by an orientation-reversing map, `5 ≡ −2 (mod 7)`, and not
+  by an orientation-preserving one, `5 ≢ 2, 4 (mod 7)`.
 
 *Needs:* §§5.5, 5.6, 6.2, 6.3.
 
@@ -781,9 +833,9 @@ two exceptional fibres (GeometricTopology 8.4) and Moser's lens-space criterion 
 
 **Downstream consumers.**
 
-- The TanglesLongKnotsAndSatellites roadmap consumes §1.3 (gluing along boundary
-  tori), §2.7 (presentation of `π₁` of a Seifert piece), §3.2 (cable spaces and cable exteriors)
-  and §3.3 (torus-knot exteriors and their fibre slope).
+- The TanglesLongKnotsAndSatellites roadmap leaves to this roadmap the Seifert fibred structures
+  of cable spaces and torus-knot exteriors (§§3.2–3.3) and graph manifolds; its own cable spaces
+  carry no Seifert structure.
 - The GeometricTopologyPartII roadmap consumes §§5.1–5.6 (plumbing graphs, `M(Γ)`,
   the intersection matrix, star-shaped plumbings and the moves) for its four-dimensional plumbing
   (its Layer 12), and §§3.2–3.3 as Checks in its Layers 8 and 9.
@@ -815,7 +867,7 @@ two exceptional fibres (GeometricTopology 8.4) and Moser's lens-space criterion 
 `TauCeti.GraphOfGroups.segment`, `TauCeti.GraphOfGroups.loop`, `TauCeti.PlumbingGraph`,
 `TauCeti.PlumbingGraph.intersectionMatrix`, `TauCeti.e8Plumbing`, `TauCeti.JSJTheorem`,
 `TauCeti.JSJTheorem.exists_isJSJDecomposition`, `TauCeti.IsJSJDecomposition`,
-`TauCeti.IsTorusDecomposition`, `TauCeti.IsPeripheralTorus`, `TauCeti.IsLocallyFlat`,
+`TauCeti.IsTorusDecomposition`, `TauCeti.IsLocallyFlat`,
 `TauCeti.IsIncompressible`, `TauCeti.IsSphereBoundsBall`, `TauCeti.AmbientIsotopy`.
 
 ### From GeometricTopology
@@ -826,8 +878,8 @@ lens-space criterion), 8.1 (Dehn's lemma),
 8.3 (`waldhausen_theorem`), 8.4 (base orbifold, isolation of exceptional fibres, classification
 without sections, horizontal and vertical surfaces, uniqueness of fibrations, torus-knot exteriors
 as Seifert fibred spaces), 8.5 and 8.5.1 (the statements of the closed and relative JSJ
-theorems, taken as hypotheses in Layer 6; peripheral tori and boundary parallelism in the compact
-core, used in §2.1; the Check that Anosov torus bundles are not Seifert fibred),
+theorems, taken as hypotheses in Layer 6; the Check that Anosov torus bundles are not Seifert
+fibred),
 11.2 (topological, PL and smooth agree in dimension three).
 
 ### From AlgebraicTopology
@@ -864,16 +916,17 @@ identifies.
 
 ## References
 
-- [Hat] A. Hatcher, *Notes on Basic 3-Manifold Topology*: §2.1, Proposition 2.1 (§2.6),
-  Proposition 2.2 (§2.8), Theorem 2.3 (§4.3); §2.2, Theorem 2.6 (§3.4).
+- [Hat] A. Hatcher, *Notes on Basic 3-Manifold Topology*: §1.2, Proposition 1.12 (§2.1), pp. 22–23
+  (§2.8); §2.1, Proposition 2.1 and its proof (§§2.4, 2.6), Proposition 2.2 (§2.8), Theorem 2.3
+  (§§4.3, 6.3); §2.2, Theorem 2.6 (§3.4).
 - [JN83] M. Jankins, W. D. Neumann, *Lectures on Seifert manifolds*, Brandeis Lecture Notes 2, 1983:
   §1, Theorem 1.5 (§2.6).
 - [Mos71] L. Moser, *Elementary surgery along a torus knot*, Pacific J. Math. 38 (1971), 737–745:
   Propositions 3.1, 3.2 and 4 (§3.3).
 - [NS12] A. Némethi, Á. Szilárd, *Milnor fiber boundary of a non-isolated surface singularity*,
   Lecture Notes in Math. 2037, Springer, 2012; arXiv:0909.0354 (section numbering of the arXiv
-  version): §4.2.1 (the oriented plumbing calculus and its sufficiency), §4.2.8 (arrows) (§§5.6,
-  6.4).
+  version): §4.1.2 (the plumbing construction) (§5.2), Proposition 4.4.2 (§5.3), §5.3.5 (§5.4),
+  §4.2.1 (the oriented plumbing calculus and its sufficiency), §4.2.8 (arrows) (§§5.6, 6.4).
 - [Neu81] W. D. Neumann, *A calculus for plumbing applied to the topology of complex surface
   singularities and degenerating complex curves*, Trans. Amer. Math. Soc. 268 (1981), 299–344.
 - [NR78] W. D. Neumann, F. Raymond, *Seifert manifolds, plumbing, μ-invariant and orientation
@@ -884,8 +937,8 @@ identifies.
 - [Shi24] T. Shirane, *A note on combinatorial type and splitting invariants of plane curves*,
   arXiv:2409.07915: §2.2, citing [Neu81], Proposition 2.1, for the moves R0–R8 (§5.6).
 - [VW25] R. R. Van Why, *Non-affine Stein manifolds and normal crossing divisors*,
-  arXiv:2507.22290: Definition 2.14, Lemma 2.16, Theorems 2.9 and 2.17, restating [Neu81], §4,
-  Theorems 3.1, 4.1 and 4.2 (§6.4).
+  arXiv:2507.22290: Lemma 2.12, Definition 2.14, Lemma 2.16, Theorems 2.9 and 2.17, restating
+  [Neu81], §4, Theorems 3.1, 4.1 and 4.2 (§6.4).
 - [Wal67] F. Waldhausen, *Eine Klasse von 3-dimensionalen Mannigfaltigkeiten I, II*, Invent. Math.
-  3 (1967), 308–333; 4 (1967), 87–117: the definition (I, introduction), II, (8.1) Satz
-  (§6.2), II, (9.4) Satz (§6.3).
+  3 (1967), 308–333; 4 (1967), 87–117: the definition (I, introduction), II, (6.2) (§4.3), II,
+  (8.1) Satz (§6.2), II, (9.1) and (9.4) Satz (§6.3).
