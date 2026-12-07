@@ -470,5 +470,53 @@ Kato §1.4 and the bound, 1.3.
         root = self.tree("order", {"Alpha": text})
         self.assertEqual([f.text for f in cs.findings(root, {"TauCetiRoadmap/Alpha"}, 8000)], [])
 
+    def test_hyphenated_ids(self) -> None:
+        # after a sign, a hyphenated id the cited roadmap defines is read whole, its hyphen also written as a minus
+        # (`§C−1.2`), in a list and a range; a plain hyphen between two ids it defines is a range (`§A-3`), and a
+        # dash in an id it does not define is read as before (`§B-2` is §B to §2, `§B−2` is §B)
+        alpha = """# Roadmap: alpha
+
+### 1.1 One
+
+*Needs:* Beta §C-1.1, Beta §C−1.2 and Beta §§C−1.1–C−1.3, C1.1; Beta C−1.2.
+
+### 1.2 Two
+
+*Needs:* Beta §A-3; Beta §A−3; Beta §B-2; Beta §B−2.
+"""
+        beta = """# Roadmap: beta
+
+## Layer C-1: local
+
+### C-1.1 One
+
+### C-1.2 Two
+
+### C-1.3 Three
+
+## Layer C1: global
+
+### C1.1 Four
+
+## Layer 4: letters
+
+### A Left
+
+### 3 Right
+
+### A-3 Joined
+"""
+        root = self.tree("hyphenated", {"Alpha": alpha, "Beta": beta})
+        self.assertEqual(self.needs_read(root, "Alpha"), [
+            (5, "Beta §C-1.1", "section line 5"), (5, "Beta §C-1.2", "section line 7"),
+            (5, "Beta §C-1.1", "section line 5"), (5, "Beta §C-1.3", "section line 9"),
+            (5, "Beta §C1.1", "section line 13"), (5, "Beta §C-1.2", "section line 7"),
+            (5, "Beta §C-1.2", "section line 7"),
+            (9, "Beta §A", "section line 17"), (9, "Beta §3", "section line 19"),
+            (9, "Beta §A-3", "section line 21"),
+            (9, "Beta §B", None), (9, "Beta §2", None), (9, "Beta §B", None),
+        ])
+
+
 if __name__ == "__main__":
     unittest.main()

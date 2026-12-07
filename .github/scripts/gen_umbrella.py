@@ -205,7 +205,8 @@ UNRESOLVED_SHOWN = 20
 #   paren     `Name (§§1.9, 2.49)`
 #   marked    `**Name** §1.1`, `` `Name` §1.1 ``
 #   reverse   `§3.4 of Name`, `Layer 9 of Name`
-# Every id it returns is looked up in the cited README; one that README does not define is
+# A section id with a hyphen, or a minus in its place (`§C-1.1`, `C−1.1–C−1.3`), is read whole
+# where the cited README defines it (`read_citations`). Every id it returns is looked up in the cited README; one that README does not define is
 # reported and needs nothing.
 
 # An id may go on with `:word` parts, a word of lower-case letters and hyphens, each followed by
@@ -244,6 +245,11 @@ TOK_RE = re.compile(TOK)
 LAYER_ID_RE = re.compile(LAYER_ID)
 LAYER_ANY_RE = re.compile(LAYER_ANY)
 HYPH_OR_TOK_RE = re.compile(HYPH + "|" + TOK)
+# the dashes that may stand for a hyphenated id's hyphen (`C−1.1`); not the en dash, which joins a range
+DASHES = "‐‑‒−"
+DASHED_RE = re.compile(r"[A-Z]{1,4}[-" + DASHES + r"][A-Z]{0,2}\d+[a-z]?(?:\.\d+[a-z]?)*(?![\w" + DASHES
+                       + r"-]|\.\w)")
+AS_HYPHEN = str.maketrans(DASHES, "-" * len(DASHES))
 WORDS = re.compile(r"[A-Za-z0-9]+")
 
 
@@ -313,14 +319,19 @@ def of_name(alt: str) -> str:
 OF_NAME_LEAD = r"(?:(?:[ \t]*–[ \t]*|-)(?:§§?[ \t]?)?" + TOK + r")?"
 
 
-def _continue(text: str, pos: int, first: str, kind: str, signed: bool, before_of: re.Pattern | None = None):
+def _continue(text: str, pos: int, first: str, kind: str, signed: bool, before_of: re.Pattern | None = None,
+              hyphenated=None):
     """The ids that continue a citation whose first id ends at `pos`:
     [(kind, id, start, range_of, how)]. In a list or a range of layers an id may be numeric or
     lettered (`Layers B and 8`, `Layers 3 and PD`, `Layers A–C`). A parenthesis after an id is an
     aside the list goes on after (`Name Layer 4 (§4.1, the refinement), Layer 6`): it locates the id
     or picks parts of it (`Name A7.RegularL2 (§7.3)`), and its ids are not read. An id followed by
     `of Name`, `before_of` (`of_name`), is left to that form (`Name §2.1 or §3.4 of Other` is Other's
-    §3.4)."""
+    §3.4). A section id at an offset where `hyphenated` finds a hyphenated id is that id."""
+    def widened(t, k):
+        h = hyphenated(t.start()) if hyphenated and k == "section" and t else None
+        return (h[0], t.start(), h[1]) if h else (t.group(0), t.start(), t.end()) if t else None
+
     out, prev = [], first
     while True:
         p = pos
@@ -335,11 +346,11 @@ def _continue(text: str, pos: int, first: str, kind: str, signed: bool, before_o
             # a spaced dash before a lettered id is a dash of the sentence (`Layer 9 – A priori bounds`)
             lettered = LETTERED_ID_RE.match(text, q) if kind == "layer" and not s and r.group(0).strip() == \
                 r.group(0) else None
-            t = lettered or (SIGNED_TOK_RE if s else TOK_RE).match(text, s.end() if s else q)
-            if t and (lettered or _accept(t.group(0), prev, kind, signed or bool(s))) \
-                    and not OWN_AFTER.match(text, t.end()) and not (before_of and before_of.match(text, t.end())):
-                out.append((kind, t.group(0).rstrip("."), t.start(), prev, "range"))
-                prev, pos = t.group(0), t.end()
+            t = widened(lettered or (SIGNED_TOK_RE if s else TOK_RE).match(text, s.end() if s else q), kind)
+            if t and (lettered or _accept(t[0], prev, kind, signed or bool(s))) \
+                    and not OWN_AFTER.match(text, t[2]) and not (before_of and before_of.match(text, t[2])):
+                out.append((kind, t[0].rstrip("."), t[1], prev, "range"))
+                prev, pos = t[0], t[2]
                 continue
         # a list separator, possibly after a descriptive parenthetical
         for skip in (None, ASIDE):
@@ -368,12 +379,13 @@ def _continue(text: str, pos: int, first: str, kind: str, signed: bool, before_o
                 lettered = None if lettered and sep.group(0).strip() == "," and \
                     LETTERED_IN_PROSE.match(text, lettered.end()) else lettered
                 t = lettered or HYPH_OR_TOK_RE.match(text, q)
-            if not t or OWN_AFTER.match(text, t.end()) or before_of and before_of.match(text, t.end()):
+            t = widened(t, new_kind)
+            if not t or OWN_AFTER.match(text, t[2]) or before_of and before_of.match(text, t[2]):
                 continue
-            tok = t.group(0).rstrip(".")
+            tok = t[0].rstrip(".")
             if s and has_digit(tok) or lw or lettered or _accept(tok, prev, kind, signed):
-                out.append((new_kind, tok, t.start(), None, "explicit" if (s or lw) else "implicit"))
-                kind, signed, prev, pos = new_kind, new_signed, tok, t.end()
+                out.append((new_kind, tok, t[1], None, "explicit" if (s or lw) else "implicit"))
+                kind, signed, prev, pos = new_kind, new_signed, tok, t[2]
                 break
         else:
             return out
@@ -454,13 +466,30 @@ def unknown_names(text: str, statements: list[tuple[int, int]], names: set[str])
         text)}
 
 
-def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
+def read_citations(text: str, names: set[str], citer: str, known=None) -> list[Cite]:
     """Every id the README `text` of `citer` cites among the roadmaps `names`, one Cite per
     occurrence. Only names that occur in the text can match, so the patterns are built from
-    those, and only lines holding one of them are scanned."""
+    those, and only lines holding one of them are scanned. `known(name, id)`, when given, says
+    whether the roadmap `name` defines the section `id`: a section id written with a hyphen, or
+    with a minus or Unicode hyphen in its place (`§C-1.1`, `§C−1.1`), is read whole when the cited
+    roadmap defines it, unless it defines both sides of a plain hyphen as well (`§A-3`, a range
+    when `A` and `3` are sections); otherwise the sign reads up to the dash, as before."""
     present = present_names(text, names, citer)
     if not present:
         return []
+
+    def hyphenated(name: str):
+        def at(pos: int):
+            m = DASHED_RE.match(text, pos) if known else None
+            if not m:
+                return None
+            ident = m.group(0).translate(AS_HYPHEN)
+            head, _, tail = ident.partition("-")
+            if not known(name, ident) or m.group(0)[len(head)] == "-" and known(name, head) and known(name, tail):
+                return None
+            return ident, m.end()
+        return at
+
     lines = text.split("\n")
     starts, pos = [], 0
     for line in lines:
@@ -487,13 +516,17 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
             ext = LAYER_SUFFIX.match(line, m.end()) if layer else None
             if ext:                                      # `Layer 6A`: the base pattern read `6`
                 first, end, form = first + ext.group(0), m.end() + len(ext.group(0)), "base+suffix"
+            h = hyphenated(m.group(1))(off + m.start("sec")) if m.group("sec") else None
+            if h:
+                first, end = h[0], h[1] - off
             if before_of.match(line, end):               # `Name, §3.4 of Other`: Other's (the reverse form)
                 continue
             at = off + m.start()
             first_at = off + m.start("layer" if layer else "sec" if m.group("sec") else "pre")
             out.append(Cite(citer, no, at, m.group(1), kind, first, form, None, first_at))
             op = opener(m.group(0))
-            for k, ident, p, rng, how in _continue(text, off + end, first, kind, bool(m.group("sec")), before_of):
+            for k, ident, p, rng, how in _continue(text, off + end, first, kind, bool(m.group("sec")), before_of,
+                                                   hyphenated(m.group(1))):
                 out.append(Cite(citer, _line_of(starts, p), at, m.group(1), k, ident, f"list/{how}/{op}", rng, p))
     # a citation wrapped across one line break inside a paragraph (`... InductionRestriction` /
     # `Layer 2; ...`): the base pattern on the text with line breaks as spaces (same offsets)
@@ -513,12 +546,16 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
         ext = LAYER_SUFFIX.match(text, m.end()) if layer else None
         if ext:
             first, end = first + ext.group(0), m.end() + len(ext.group(0))
+        h = hyphenated(m.group(1))(m.start("sec")) if m.group("sec") else None
+        if h:
+            first, end = h
         if before_of.match(text, end):
             continue
         first_at = m.start("layer" if layer else "sec" if m.group("sec") else "pre")
         out.append(Cite(citer, ln, m.start(), m.group(1), kind, first, "wrapped", None, first_at))
         op = opener(m.group(0))
-        for k, ident, p, rng, how in _continue(text, end, first, kind, bool(m.group("sec")), before_of):
+        for k, ident, p, rng, how in _continue(text, end, first, kind, bool(m.group("sec")), before_of,
+                                               hyphenated(m.group(1))):
             out.append(Cite(citer, _line_of(starts, p), m.start(), m.group(1), k, ident, f"wrapped+list/{how}/{op}",
                             rng, p))
     for form, pat in extra_patterns(present):
@@ -535,14 +572,20 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
                 if form == "reverse":
                     npos = -npos
                 if form == "bare":
-                    tok = m.group("tok").rstrip(".")
-                    if not _bare_ok(tok) or OWN_AFTER.match(line, m.end("tok")):
+                    tok, end = m.group("tok").rstrip("."), m.end("tok")
+                    h = hyphenated(name)(off + m.start("tok"))
+                    if h:
+                        tok, end = h[0], h[1] - off
+                    if not _bare_ok(tok) or OWN_AFTER.match(line, end):
                         continue
-                    kind, first, signed, end, group = "section", tok, False, m.end("tok"), "tok"
+                    kind, first, signed, group = "section", tok, False, "tok"
                 elif form in ("lowlayer", "prefixlayer") or m.group("layer"):
                     kind, first, signed, end, group = "layer", m.group("layer"), False, m.end("layer"), "layer"
                 else:
                     kind, first, signed, end, group = "section", m.group("sec").rstrip("."), True, m.end("sec"), "sec"
+                    h = hyphenated(name)(off + m.start("sec")) if form != "reverse" else None
+                    if h:
+                        first, end = h[0], h[1] - off
                 if form != "reverse" and before_of.match(line, end):
                     continue
                 taken.add(npos)
@@ -553,7 +596,8 @@ def read_citations(text: str, names: set[str], citer: str) -> list[Cite]:
                 if form == "reverse":
                     continue
                 op = opener(m.group(0))
-                for k, ident, p, rng, how in _continue(text, off + end, first, kind, signed, before_of):
+                for k, ident, p, rng, how in _continue(text, off + end, first, kind, signed, before_of,
+                                                       hyphenated(name)):
                     out.append(Cite(citer, _line_of(starts, p), at, name, k, ident, f"{form}+list/{how}/{op}", rng, p))
     return out
 
@@ -674,7 +718,7 @@ PARA_LEAD = re.compile(r"\s*(?:[-*+]\s+)?§?")
 ID_CHARS = re.compile(r"(?:[\w.\-]|:(?=[a-z]))+")
 PAREN = re.compile(r"\(([^()]*)\)")
 PAREN_COLON = re.compile(r"\(([^()]*)\):\s")
-ORDERED_ID = re.compile(r"\s*(?:§\s?)?(?:" + KEYWORD + r")?§?\[?(" + TOK + r")\]?" + END_OF_ID)
+ORDERED_ID = re.compile(r"\s*(?:§\s?)?(?:" + KEYWORD + r")?§?\[?(" + HYPH + "|" + TOK + r")\]?" + END_OF_ID)
 NUMBERED = re.compile(r"\s*(\d+)\.\s+(.*)")
 
 
@@ -968,9 +1012,11 @@ class Readme:
         if not da or not db or da[0] >= db[0] or len(a.split(".")) != len(b.split(".")):
             return None
         ids, seen = [], set()
+        # `id_key` drops the hyphen, so `C-1.2` would fall inside `C1.1–C1.9` unless an end is hyphenated
         for no, ident in self.ordered_ids():
             if da[0] <= no <= db[0] and len(ident.split(".")) == len(a.split(".")) \
                     and prefix(ident) in (prefix(a), prefix(b)) and ident not in seen \
+                    and ("-" not in ident.partition(":")[0] or any("-" in e.partition(":")[0] for e in (a, b))) \
                     and (prefix(a) != prefix(b) or id_key(a) <= id_key(ident) <= id_key(b)):
                 seen.add(ident)
                 ids.append(ident)
@@ -1991,7 +2037,10 @@ class Tree:
         rm.needs = needs_spans(rd)
         statements = [(a, b) for _no, a, b in rm.needs] + [(a, b) for _no, _l, a, b in rm.dependency_subsections()]
         unknown = unknown_names(text, statements, self.names) | (set(WORDS.findall(text)) & self.gone)
-        cites = drop_ambiguous(read_citations(text, self.names | unknown, rm.name), own_ids)
+        def known(name: str, ident: str) -> bool:
+            return any(r is not None and r.readme.find_definition(ident, False) is not None
+                       for r in (self.roadmaps.get(name), self.shadowed.get(name)))
+        cites = drop_ambiguous(read_citations(text, self.names | unknown, rm.name, known), own_ids)
         present = present_names(text, self.names | unknown, rm.name)
         after_of = re.compile(of_name(name_alternation(present))) if present else None    # as the citations
         ends: dict[int, int] = {}
