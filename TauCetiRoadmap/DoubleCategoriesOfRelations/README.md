@@ -110,7 +110,7 @@ cartesian equipment is locally posetal in their sense if and only if it is local
 and unit-pure. Unit-purity is therefore not part of the definition here; 1.5 proves this lemma
 and shows that the difference between the two readings is exactly unit-purity.
 
-**API.** `IsDiscrete x`; the class `IsDoubleCategoryOfRelations D` of double categories of
+**API.** `IsDiscreteObject x`; the class `IsDoubleCategoryOfRelations D` of double categories of
 relations as a mixin on a flat cartesian equipment; `dupSnd x` and `dupFst x` for `δ₁` and
 `δ₂`; discreteness is invariant under isomorphism of objects; the terminal
 object is discrete; a product of discrete objects is discrete; discreteness transports along
@@ -351,7 +351,7 @@ The second proof of the tight-arrow laws, from the Beck–Chevalley condition fo
 and the modular law).
 *Reference:* [La22, equation (2.1), Lemma 2.9, Remark 2.10, Corollary 3.3];
 [HN, Definition 3.1.9, Proposition 3.1.10]; [La26, Proposition 10.2];
-[CW, Theorem 2.4, Remark 2.9(ii)].
+[CW, Theorem 2.4, Remarks 2.9(ii)].
 
 ### 1.4 Frobenius reciprocity
 
@@ -487,7 +487,7 @@ inclusion; when `D` is unit-pure with strong tabulators this last clause follows
 monicity of `⟨l, r⟩`, by 2.2. CartesianDoubleCategories 2.4 uses the name for strong tabulators
 with jointly monic legs, which `D` has as soon as its tabulators are strong. This is not the
 functional completeness of Carboni and Walters
-[CW, §3], which is a condition on a bicategory of relations stated with maps in
+[CW, Definition 3.1], which is a condition on a bicategory of relations stated with maps in
 place of tight arrows and is defined in BicategoriesOfRelations 5.1; the two are compared in
 [HN, Remark 4.3.2]. Prove that if `D` is unit-pure and has strong
 tabulators, then `LooseBicat D` is functionally complete in the sense of
@@ -1186,8 +1186,7 @@ biequivalences; 3.5 states its last theorem without them.
 - [La26] M. Lambert, *Quantification in double-categorical database schemas*,
   [arXiv:2608.00913v2](https://arxiv.org/abs/2608.00913v2).
 - [CW] A. Carboni and R. F. C. Walters, *Cartesian bicategories I*, Journal of Pure and Applied
-  Algebra 49 (1987), no. 1–2, 11–32. Item numbers are those cited by [La22] and [La26];
-  other locators are by section.
+  Algebra 49 (1987), no. 1–2, 11–32.
 - [Al] E. Aleiferi, *Cartesian double categories with an emphasis on characterizing spans*,
   PhD thesis, Dalhousie University, 2018.
   [arXiv:1809.06940v1](https://arxiv.org/abs/1809.06940v1).

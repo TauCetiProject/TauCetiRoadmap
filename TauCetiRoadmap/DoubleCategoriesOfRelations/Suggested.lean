@@ -325,7 +325,7 @@ noncomputable def dupFst (x : D) : x ⨯ x ⟶ x ⨯ (x ⨯ x) :=
 
 /-- README 0.1: the object `x` is discrete when the Frobenius equation
 `Δ^* ⊙ Δ_! ≅ δ₁_! ⊙ δ₂^*` holds. -/
-def IsDiscrete [IsEquipment D] (x : D) : Prop :=
+def IsDiscreteObject [IsEquipment D] (x : D) : Prop :=
   LooseIso
     (looseComp (conjoint (diag x)) (companion (diag x)))
     (looseComp (companion (dupSnd x)) (conjoint (dupFst x)))
@@ -334,7 +334,7 @@ variable (D) in
 /-- README 0.1: a double category of relations is a flat cartesian equipment in
 which every object is discrete. -/
 class IsDoubleCategoryOfRelations : Prop extends IsFlat D, IsEquipment D, IsCartesian D where
-  isDiscrete : ∀ x : D, IsDiscrete x
+  isDiscreteObject : ∀ x : D, IsDiscreteObject x
 
 /-- README 0.1: one half of the Frobenius equation holds in every equipment. -/
 theorem conjoint_diag_comp_companion_diag_le [IsEquipment D] (x : D) :
