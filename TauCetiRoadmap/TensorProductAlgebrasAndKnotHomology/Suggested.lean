@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
 import Mathlib
+import TauCeti.GroupTheory.Perm.Coxeter
+import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Basic
 import TauCetiRoadmap.KLRAlgebras.Suggested
 
 /-!
@@ -27,8 +29,8 @@ idempotents. Lean indices are `0`-based: README position `p` is `p − 1` here.
 Stated: the basis theorem for `T̃^λ(ν)` over every commutative ring (`basis_theorem`, README §1.3);
 the gradings (`directSumDecomposition_stendhalGrading`, README §1.2); the two degenerate cases
 `ν = 0` and `ℓ = 0` (README §1.1, Checks); the cyclotomic comparison `T^{(Λ)}(ν) ≅ R^Λ(ν)` over every
-commutative ring (`cyclotomicEquiv`, README §1.4); finite-dimensionality over a field
-(`finite_tensorProductAlgebra`, README §§1.4, 4.2); and freeness of finite rank of the graded split
+commutative ring (`nonempty_cyclotomicEquiv`, README §1.4); finite-dimensionality over a field for
+homogeneous parameters (`finite_tensorProductAlgebra`, README §4.2); and freeness of finite rank of the graded split
 Grothendieck group over a field (`free_finite_laurentK0`, README Layer 3). Not stated: the
 isomorphism `K₀(T^λ) ≅ V_𝒜(λ₁) ⊗ ⋯ ⊗ V_𝒜(λ_ℓ)`, which lacks the modules `V_𝒜(λ)` (KLRAlgebras §6.1,
 not at the pins) and the functors of README Layer 2; the stratification and the tensor product
@@ -305,12 +307,12 @@ theorem directSumDecomposition_tensorGrading (hP : P.IsHomogeneous) :
   sorry
 
 /-- With no black strands, `T^λ(0) = k`: the only word is the sequence of red letters (README
-§1.1, Checks). -/
+§1.1, Checks). A sanity check on the presentation, not a target in its own right. -/
 theorem nonempty_algEquiv_zero : Nonempty (TensorProductAlgebra P lam 0 ≃ₐ[k] k) :=
   sorry
 
 /-- With no red strands and `ν ≠ 0`, every word is violating and `T^∅(ν) = 0` (README §1.1,
-Checks). -/
+Checks). A sanity check on the presentation, not a target in its own right. -/
 theorem subsingleton_of_isEmpty (lam₀ : Fin 0 → ι → ℕ) (hν : ν ≠ 0) :
     Subsingleton (TensorProductAlgebra P lam₀ ν) :=
   sorry
@@ -333,14 +335,19 @@ universe u v
 variable {ι : Type u} [DecidableEq ι] {D : SymmetrizedCartanMatrix ι} {K : Type v} [Field K]
   {ℓ : ℕ} (P : KLRParameters D K) (lam : Fin ℓ → ι → ℕ) (ν : ι →₀ ℕ)
 
-/-- Over a field, `T^λ(ν)` is finite-dimensional (README §§1.4, 4.2: Webster, Lemma 5.25 and
-Prop. 5.31, with the finiteness of `R^{|λ|}` from KLRAlgebras §6.2). -/
-theorem finite_tensorProductAlgebra : Module.Finite K (TensorProductAlgebra P lam ν) :=
+/-- Over a field and for homogeneous parameters, `T^λ(ν)` is finite-dimensional (README §4.2:
+Webster, Lemma 5.25 and Prop. 5.31, with the finiteness of `R^{|λ|}` from KLRAlgebras §6.2; Webster
+assumes homogeneous parameters throughout). -/
+theorem finite_tensorProductAlgebra (hP : P.IsHomogeneous) :
+    Module.Finite K (TensorProductAlgebra P lam ν) :=
   sorry
 
 /-- Over a field and for homogeneous parameters, the graded split Grothendieck group of finitely
 generated graded projective `T^λ(ν)`-modules is free of finite rank over `ℤ[q, q⁻¹]` (README
-Layer 3; its rank is the dimension of the weight `|λ| − ν` space of `V(λ₁) ⊗ ⋯ ⊗ V(λ_ℓ)`). -/
+Layer 3; its rank is the dimension of the weight `|λ| − ν` space of `V(λ₁) ⊗ ⋯ ⊗ V(λ_ℓ)`). This
+follows from `finite_tensorProductAlgebra` by graded Krull–Schmidt, as for every finite-dimensional
+graded algebra over a field; it does not test the comparison `K₀(T^λ) ≅ V_𝒜(λ)` of README
+Layer 3, which is not stated here. -/
 theorem free_finite_laurentK0 (hP : P.IsHomogeneous) :
     Module.Free (LaurentPolynomial ℤ)
         (TauCeti.LaurentK0.{max u v}

@@ -14,8 +14,8 @@ built from them.
 The headline theorems are these.
 
 - *Basis and cyclotomic case.* Over every commutative ring, `T̃^λ` is free with a basis of
-  straightened diagrams, and `T^{(Λ)}` is the cyclotomic quotient `R^Λ`. Over a field each weight
-  piece of `T^λ` is finite-dimensional.
+  straightened diagrams, and `T^{(Λ)}` is the cyclotomic quotient `R^Λ`. Over a field and for
+  homogeneous parameters each weight piece of `T^λ` is finite-dimensional.
 - *Categorification of tensor products.* Over a field and for homogeneous parameters, the
   categorified quantum group `𝒰(𝔤)` acts on graded `T^λ`-modules, and the graded split
   Grothendieck group is isomorphic, as a module over the integral quantum group, to the tensor
@@ -87,6 +87,12 @@ the canonical bases.
    `κ : {1, …, ℓ} → {0, …, n}` with `κ(r)` the number of black strands left of the red strand `r`
    (Webster, Def. 4.1); this roadmap uses positional words so that crossings are indexed by
    positions, as in KLRAlgebras. A word is *violating* if its first letter is black.
+   A *divided-power Stendhal word* is a finite sequence of red labels `1, …, ℓ`, each once and in
+   increasing order, and black letters `i^(m)` with `m ≥ 1`, in which `i` occurs with total
+   multiplicity `ν(i)` (Webster's Stendhal triples "possibly with divided powers", Def. 4.13 and
+   Def. 4.34). Its *expansion* is the Stendhal word obtained by replacing each `i^(m)` by `m`
+   consecutive letters `i`; a Stendhal word is the divided-power word with every `m = 1`. A
+   divided-power word is violating if its first letter is black.
 6. **Diagrams and composition.** Composition is written algebraically and `ab` is `a` stacked above
    `b`, as in KLRAlgebras. `σ_p` is the crossing of the strands in positions `p`, `p + 1`, and
    `σ_p e(w) = e(s_p w) σ_p`.
@@ -101,7 +107,11 @@ the canonical bases.
 8. **Modules.** Modules are graded left modules; "projective" means finitely generated graded
    projective. Webster uses right modules: the anti-automorphism `★` of `T̃^λ` that reflects a
    diagram top to bottom (fixing every `e(w)`, `y_p`, `σ_p`, Layer 1.2) identifies them, and
-   Webster's `P^κ_𝐢 = e(𝐢, κ)T^λ` corresponds to `P(w) = T^λ(ν)e(w)`. On Grothendieck groups the
+   Webster's `P^κ_𝐢 = e(𝐢, κ)T^λ` corresponds to `P(w) = T^λ(ν)e(w)`. For a divided-power word `w`
+   with expansion `w̄`, `e(w)` is `e(w̄)` multiplied by the divided-power idempotent `e(i^(m))` of
+   KLRAlgebras Layer 3 on the `m` consecutive black strands of each letter `i^(m)` (Webster,
+   Def. 4.13), and `P(w) = T^λ(ν)e(w)⟨Σ dᵢm(m − 1)/2⟩`, the sum over the black letters `i^(m)` of
+   `w`, with the shift of KLRAlgebras Layer 3 for `P(i^(m))`. On Grothendieck groups the
    rightmost strand acts last, as in KLRAlgebras §6.2: `[R^Λ(ν)e(𝐢)] = F_{iₙ} ⋯ F_{i₁}[R^Λ(0)]`.
 9. **The bilinear form on weights (Layers 6–9).** For finite type, `(−, −)` is the symmetric form
    on the weight lattice with `(αᵢ, αⱼ) = dᵢaᵢⱼ` and `(αᵢ, μ) = dᵢ⟨hᵢ, μ⟩`, so
@@ -130,28 +140,44 @@ maps `x₁v_{λ₁} ⊗ ⋯ ⊗ x_ℓv_{λ_ℓ} ↦ x₁v_{λ₁} ⊗ ⋯ ⊗ x_
 injective transition maps of KLRAlgebras §6.1, which intertwine the `Eᵢ`, `Fᵢ` for `i ∈ J`. Prove
 that the transition maps are well defined, injective and compatible with the divided powers.
 
-For a Stendhal word `w` with `n` black letters define two vectors.
+For a divided-power Stendhal word `w` (Conventions 5) define two vectors.
 
 - The *projective vector* `p(w)`, by induction on the length of `w` (Webster, the definition before
   Lemma 4.36): `p(∅) = 1 ∈ 𝒜`; if `w` ends in the red letter `m`, then
-  `p(w) = p(w⁻) ⊗ v_{λ_m}`; if `w` ends in the black letter `i`, then `p(w) = Fᵢ p(w⁻)`, where `w⁻`
-  is `w` without its last letter and `Fᵢ` acts on the tensor product of the modules of the red
-  letters of `w⁻`. A violating word has `p(w) = 0`. Webster writes the lowering operator here as
-  `E_{iₙ} = F_{−iₙ}` in his labelling of 1-morphisms; it lowers weight by `α_{iₙ}`.
+  `p(w) = p(w⁻) ⊗ v_{λ_m}`; if `w` ends in the black letter `i^(m)`, then `p(w) = Fᵢ^(m) p(w⁻)`,
+  where `w⁻` is `w` without its last letter and the divided power `Fᵢ^(m)` acts on the tensor
+  product of the modules of the red letters of `w⁻`. A violating word has `p(w) = 0`. Webster
+  writes the lowering operator here as `E_{iₙ} = F_{−iₙ}` in his labelling of 1-morphisms; it
+  lowers weight by `α_{iₙ}`.
 - The *standard vector* `s(w) = F_{𝐢⁽¹⁾}v_{λ₁} ⊗ ⋯ ⊗ F_{𝐢⁽ℓ⁾}v_{λ_ℓ}`, where `𝐢⁽ʳ⁾` is the block of
-  black letters between the red letters `r` and `r + 1` and `F_{(j₁, …, j_m)} = F_{j_m} ⋯ F_{j₁}`, for
-  words whose first letter is red (Webster, the definition before Prop. 5.6).
+  black letters between the red letters `r` and `r + 1` and
+  `F_{(j₁^(m₁), …, j_t^(m_t))} = F_{j_t}^(m_t) ⋯ F_{j₁}^(m₁)`, for words whose first letter is red
+  (Webster, the definition before Prop. 5.6).
 
-Prove that the `p(w)` span `V_𝒜(λ)` over `𝒜` (Webster, Lemma 4.37) and that the pure tensors
-`s(w)`, for words whose blocks `𝐢⁽ʳ⁾` run over sequences with `F_{𝐢⁽ʳ⁾}v_{λ_r}` in a fixed basis of
-weight vectors of `V_𝒜(λ_r)`, form an `𝒜`-basis.
+Prove that the `s(w)` span `V_𝒜(λ)` over `𝒜`: each `V_𝒜(λ_r)` is spanned by the divided-power
+monomials applied to `v_{λ_r}` (KLRAlgebras §6.1). The `p(w)` also span `V_𝒜(λ)` over `𝒜`; Webster
+proves this on the categorical side (Lemma 4.37), and it is proved here in Layer 3 as the image
+under `η`. Divided powers are needed for both statements (Checks). For `𝒜`-bases `B_r` of weight
+vectors of the `V_𝒜(λ_r)`, the pure tensors `b₁ ⊗ ⋯ ⊗ b_ℓ` (`b_r ∈ B_r`) form an `𝒜`-basis of
+`V_𝒜(λ)`.
+
+A divided-power word `w` has a *root function* `α_w : {0, …, ℓ} → Q⁺`, the black content of the
+block of black letters right of the red letter `r` (and of the letters left of all reds for
+`r = 0`); a pure tensor `b₁ ⊗ ⋯ ⊗ b_ℓ` of weight vectors has the root function `r ↦ λ_r − wt b_r`
+(`r ≥ 1`), `0 ↦ 0`. Root functions are ordered by *dominance*: `α ≤ α′` iff
+`Σ_{r ≤ s} α(r) ≤ Σ_{r ≤ s} α′(r)` in `Q⁺` for all `s` and the totals agree (Webster §5.1).
 
 *Needs:* KLRAlgebras §6.1; KacMoodyPartII §§1.2, 5.2; QuantumEnvelopingAlgebras §§1.1–1.2.
 
-**Checks.** `sl₂`, `λ = (ω, ω)`: the words of weight `0` are `(1, i, 2)` and `(1, 2, i)` (red labels
-in boldface omitted), with `p(1, i, 2) = Fv ⊗ v` and `p(1, 2, i) = F(v ⊗ v) = Fv ⊗ K⁻¹v + v ⊗ Fv
-= q Fv ⊗ v + v ⊗ Fv` (`K` acts on `v` by `v^{1} = q⁻¹`, so `K⁻¹v = q v`); and `s(1, i, 2) = Fv ⊗ v`,
-`s(1, 2, i) = v ⊗ Fv`.
+**Checks.**
+
+- `sl₂`, `λ = (ω, ω)`: the words of weight `0` are `(1, i, 2)` and `(1, 2, i)` (red labels in
+  boldface omitted), with `p(1, i, 2) = Fv ⊗ v` and `p(1, 2, i) = F(v ⊗ v) = Fv ⊗ K⁻¹v + v ⊗ Fv
+  = q Fv ⊗ v + v ⊗ Fv` (`K` acts on `v` by `v^{1} = q⁻¹`, so `K⁻¹v = q v`); and `s(1, i, 2) = Fv ⊗ v`,
+  `s(1, 2, i) = v ⊗ Fv`.
+- `sl₂`, `λ = (2ω)`, black content `2α`: the only non-violating word without divided powers is
+  `(1, i, i)`, with `p(1, i, i) = s(1, i, i) = F²v = [2]F^(2)v`, and `[2] = q + q⁻¹` is not a unit of
+  `𝒜`; the divided-power word `(1, i^(2))` gives `p = s = F^(2)v`, a basis vector of `V_𝒜(2ω)`.
 
 ### 0.2 The form
 
@@ -183,17 +209,32 @@ Shapovalov forms (Webster, the paragraph before Prop. 4.33; Θ from QuantumGroup
 Define the bar involution `ψ_λ` on `V_𝒜(λ)`: the unique `q ↦ q⁻¹` semilinear map with
 `ψ(u x) = ū ψ(x)` for `u` in the divided-power form and `ψ(x ⊗ v_{λ_ℓ}) = ψ(x) ⊗ v_{λ_ℓ}`, starting
 from `ψ(1) = 1` on `V_𝒜(∅)` (Lusztig's `Ψ`; Webster, *Canonical bases and higher representation
-theory*, proof of Prop. 7.3(3), which proves uniqueness from these two properties). Order the
-standard basis `{s(w)}` of 0.1 by the dominance order of Layer 4.1. Following Webster (*Canonical
-bases*, Def. 1.7) a basis `{b_c}` of `V_𝒜(λ)` indexed by the standard basis `{a_c}` is *canonical*
-if each `b_c` is `ψ`-invariant, `b_c ∈ a_c + Σ_{c′ > c} 𝒜 a_{c′}` (the direction in which classes of
-projectives are unitriangular in standard classes, 4.2; Webster writes it with his order as
-`c′ < c`), and
-`⟨b_c, b_{c′}⟩_λ ∈ δ_{cc′} + q ℤ[[q]]` (Webster's `q⁻¹ℤ[[q⁻¹]]` in his variable). Prove uniqueness
-of a canonical basis when it exists (*Canonical bases*, Prop. 1.10), and define the *dual canonical
-basis* as the basis dual to it under `⟨−, −⟩_λ`.
+theory*, proof of Prop. 7.3(3), which proves uniqueness from these two properties).
 
-*Needs:* 0.1, 0.2; KacMoodyPartII §5.2 (the bar involution of `U` and of the integral forms).
+Following Webster (*Canonical bases*, Def. 1.1), a *pre-canonical structure* on `V_𝒜(λ)` is `ψ_λ`,
+`⟨−, −⟩_λ` and a *standard basis* `{a_c}`, an `𝒜`-basis indexed by a partially ordered set
+`(C, ≺)` with `ψ(a_c) ∈ a_c + Σ_{c′ ≺ c} 𝒜 a_{c′}`. A basis `{b_c}` is *canonical* for it
+(*Canonical bases*, Def. 1.7) if each `b_c` is `ψ`-invariant, `b_c ∈ a_c + Σ_{c′ ≺ c} 𝒜 a_{c′}`,
+and `⟨b_c, b_{c′}⟩_λ ∈ δ_{cc′} + q ℤ[[q]]` (Webster's `q⁻¹ℤ[[q⁻¹]]` in his variable). Prove
+uniqueness of a canonical basis for a given pre-canonical structure when it exists (*Canonical
+bases*, Prop. 1.10), and define the *dual canonical basis* as the basis dual to it under
+`⟨−, −⟩_λ`. Two standard bases are used.
+
+- *Pure tensors.* For finite-dimensional `𝔤`, `a_c = b₁ ⊗ ⋯ ⊗ b_ℓ` for `b_r` in Lusztig's canonical
+  basis of `V_𝒜(λ_r)`, with `c′ ≺ c` when the root function (0.1) of `c′` strictly dominates that
+  of `c`: Lusztig's standard basis (*Introduction to quantum groups*, 27.3.1–27.3.2), for which
+  `ψ_λ` is unitriangular in this order (in the Check of Layer 10,
+  `ψ(v ⊗ Fv) = v ⊗ Fv + (q − q⁻¹)Fv ⊗ v`, and `(1, i, 2) ≺ (1, 2, i)`).
+- *Stringy.* `a_c = p(w_c)` for the stringy divided-power words `w_c` of Webster, Def. 5.16 (each
+  black block the string parametrization of an element of the crystal of the factor, with its
+  divided powers), with `c′ ≺ c` when `c′` is greater than `c` in the order of Webster, Def. 5.16
+  (dominance of root functions, ties broken in the factors). Each `p(w)` is `ψ`-invariant by the
+  two defining properties of `ψ`, so this is a pre-canonical structure once the `p(w_c)` are shown
+  to form a basis (Layer 10); it is the image under `η` of Webster's orthodox structure
+  (*Canonical bases*, Def. 7.2, Lemma 1.6(1)).
+
+*Needs:* 0.1, 0.2; KacMoodyPartII §5.2 (the bar involution of `U` and of the integral forms),
+Layer 5 (global bases); QuantumGroupsAtRootsOfUnity §§2.1, 6.2.
 
 ## Layer 1: the algebras
 
@@ -264,7 +305,7 @@ from left to right multiplies by `y^{λ_r(i)}`.
   `T^{λ′} ≅ e_{λ′}T^λe_{λ′}`, with `e_{λ′}` the sum of the `e(w)` with the red letters `k`, `k + 1`
   adjacent (Webster, Prop. 4.21). These hold over every commutative ring once 1.3 is proved.
 
-*Needs:* 1.1, 1.3.
+*Needs:* 1.1 (grading, `★`); 1.3 (the two red strand isomorphisms).
 
 ### 1.3 The polynomial representation and the basis theorem
 
@@ -295,19 +336,15 @@ from left to right multiplies by `y^{λ_r(i)}`.
 `σ₁²e(1, i) = y₂^{λ₁(i)}e(1, i)` factors through the violating word `(i, 1)`. This is
 `R^{λ₁}(αᵢ)` (KLRAlgebras §6.2).
 
-### 1.4 The cyclotomic case and the first finiteness properties
+### 1.4 The cyclotomic case and small examples
 
 - `T^{(Λ)}(ν) ≅ R^Λ(ν)` (Webster, Thm. 4.18), by adding a red strand on the left of a KLR diagram,
   over every commutative ring and for all parameters, graded for homogeneous parameters. Webster's
   proof (the kernel of `R → T̃^{(Λ)} → T^{(Λ)}` is the cyclotomic ideal, by induction on red-black
   crossings using the cost and red triple relations) uses only the basis of 1.3, which holds over
   every `k`.
-- Over a field `𝕜`, `T^λ(ν)` is finite-dimensional. Route: the map `P(w) → P(w₀)` given by the
-  diagram moving all red strands to the left is injective (Webster, Lemma 5.25, transported by `★`),
-  so `e(w′)T^λe(w)` embeds into `e(w₀′)T^λe(w₀)`, where `w₀`, `w₀′` have all red letters first; by
-  1.2 (splitting red strands, in reverse) and the first item, `e_0T^λe_0 ≅ R^{|λ|}` for the idempotent
-  `e_0` of the words with all red letters first (Webster, Prop. 5.31), which is finite-dimensional
-  (KLRAlgebras §6.2). This item is proved in Layer 4.2, after Lemma 5.25.
+- Finite-dimensionality of `T^λ(ν)` over a field, for homogeneous parameters, is stated and proved
+  in 4.2, after Webster's Lemma 5.25.
 
 *Needs:* 1.1–1.3; KLRAlgebras §6.2 (`CyclotomicKLRAlgebra`).
 
@@ -335,27 +372,43 @@ through the map adding a black strand on the right, with the normalization of KL
 `Λ = |λ|`. Prove: `T^λ(ν + αᵢ)e(ν, i)` is projective as a right `T^λ(ν)`-module, so `𝔉ᵢ` and `𝔈ᵢ`
 are exact and preserve projectives; `𝔉ᵢ P(w) = P(wi)`; `𝔈ᵢ` is right adjoint to `𝔉ᵢ` up to the
 stated shift and left adjoint up to the opposite shift; and for `ℓ = 1` these are the functors of
-KLRAlgebras §6.2 under 1.4. Prove the compatibilities with red strands (Webster, Prop. 4.32):
-`𝔍^R𝔍 = id`, `𝔍^R𝔈ᵢ𝔍 = 𝔈ᵢ`, and `𝔍^R𝔉ᵢ𝔍 = 𝔉ᵢ` shifted by the degree `dᵢλ_ℓ(i)` of the red-black
-crossing (Webster writes the shift as `(−μ^i)`); prove the sign of the shift from Conventions 7.
+KLRAlgebras §6.2 under 1.4. Define the divided-power functors `𝔉ᵢ^(m)`, `𝔈ᵢ^(m)` by the formulas of
+KLRAlgebras §6.2 (induction from `P(i^(m))` and the corresponding restriction), with
+`𝔉ᵢ^m ≅ (𝔉ᵢ^(m))^(⊕[m]ᵢ!)`, `𝔈ᵢ^m ≅ (𝔈ᵢ^(m))^(⊕[m]ᵢ!)` and `𝔉ᵢ^(m)P(w) = P(wi^(m))` for
+divided-power words. Prove the compatibilities with red strands (Webster, Prop. 4.32):
+`𝔍^R𝔍 = id`, `𝔍^R𝔈ᵢ𝔍 = 𝔈ᵢ`, and `𝔍^R𝔉ᵢ𝔍 ≅ 𝔉ᵢ⟨dᵢλ_ℓ(i)⟩`: the comparison map is right
+multiplication by the red-black crossing, of degree `dᵢλ_ℓ(i)`. Webster writes the shift as
+`(−μ^i)`, which is `⟨μ^i⟩` in Conventions 7; the degree of the crossing his proof uses supplies the
+factor `dᵢ`.
 
 *Needs:* Layer 1; KLRAlgebras §6.2.
 
 ### 2.2 The 2-representation
 
-Prove that the 2-category `𝒰(𝔤)` of the TwoKacMoodyAlgebras roadmap acts on `⊕_ν T^λ(ν)-gmod`,
+Layers 2 and 5 use the convention of Webster and Losev–Webster, in which the quiver Hecke
+generators act on the `Fᵢ` and categorifications are highest weight. TwoKacMoodyAlgebras puts the
+generators on the `Eᵢ`, with `Fᵢ` right adjoint, and places `R^Λ(β)` in weight `−Λ + β` with `Eᵢ`
+acting by induction (its §4.1); its Conventions ("Translating sources") translate the `F`-convention
+by `λ ↦ −λ`, `Fᵢ ↔ Eᵢ`, keeping `x`, `τ` and the adjunction data, and its §1.5 (Chevalley
+involution) relates the two. Below, "`𝒰(𝔤)` acts" means a 2-representation of `𝒰(𝔤)` of
+TwoKacMoodyAlgebras transported by that translation: the object `λ` of this roadmap is the object
+`−λ` there, its `Fᵢ` (with the dots and crossings) is the `Eᵢ` there, and its `Eᵢ` is the right
+adjoint `Fᵢ` there.
+
+Prove that `𝒰(𝔤)` acts in this sense on `⊕_ν T^λ(ν)-gmod`,
 sending the weight `|λ| − ν` to `T^λ(ν)`-gmod, `Fᵢ` and `Eᵢ` to `𝔉ᵢ` and `𝔈ᵢ`, and the dot and
 crossing 2-morphisms on `Fᵢ`, `FᵢFⱼ` to right multiplication by the dot and crossing on the new
 black strands (Webster, Thm. 4.31), with `y` locally nilpotent on `𝔉ᵢ`. Route (Webster §§4.5–4.6):
 the double tensor product algebra `DT^λ` of diagrams with black strands of both orientations and the
 red strands `λ` (Webster, Def. 4.26), the action of `𝒰` on `DT^λ`-modules (Thm. 4.28), the
 isomorphism `T^λ ≅ e₋DT^λe₋` and the Morita equivalence `DT^λ ∼ T^λ` (Lemma 4.29, Thm. 4.30). For
-`ℓ = 1` this is the action of TwoKacMoodyAlgebras on `R^Λ`-modules, transported by 1.4. The action
-is a Rouquier 2-representation in the sense of TwoKacMoodyAlgebras, the form used in Layer 5.
+`ℓ = 1` this is the cyclotomic 2-representation of TwoKacMoodyAlgebras §4.1 transported by that
+translation and by 1.4. The action is a Rouquier 2-representation in the sense of
+TwoKacMoodyAlgebras §3.1 (after the translation), the form used in Layer 5.
 
-*Needs:* 2.1; TwoKacMoodyAlgebras (the 2-category `𝒰(𝔤)`, its Khovanov–Lauda diagrammatics, Rouquier
-2-representations and Brundan's comparison of the two definitions, the action on cyclotomic
-quotients).
+*Needs:* 2.1; TwoKacMoodyAlgebras Conventions, §§1.3–1.6 (the 2-category `𝒰(𝔤)`, its
+Khovanov–Lauda diagrammatics, Brundan's comparison, the Chevalley involution, divided powers), §3.1
+(2-representations), §3.2 (control theorems), §4.1 (the cyclotomic 2-representation).
 
 ## Layer 3: the Grothendieck group
 
@@ -364,15 +417,23 @@ finitely generated graded projective modules (Tau Ceti `TauCeti.LaurentK0` of
 `TauCeti.gradedFiniteProjectiveModulesExactStructure`), an `𝒜`-module, with the Euler form
 `⟨[P], [P′]⟩ = gdim Hom(P, P′)`, conjugate-linear in `P`.
 
-- `gdim Hom(P(w), P(w′)) = ⟨p(w), p(w′)⟩_λ` (Webster, Lemma 4.36), proved by induction on words with
-  the categorified commutation relations (Webster, Lemma 4.35, from 2.2) and 2.1.
+- `gdim Hom(P(w), P(w′)) = ⟨p(w), p(w′)⟩_λ` for divided-power words (Webster, Lemma 4.36), proved by
+  induction on words with the categorified commutation relations (Webster, Lemma 4.35, from 2.2)
+  and 2.1, and for divided-power words from `P(w̄) ≅ P(w)^(⊕Π[m]ᵢ!)` (the product over the letters
+  `i^(m)` of `w`, `w̄` the expansion), as in KLRAlgebras Layer 3.
 - `K₀(T^λ)` is free over `𝒜`, and `[P(w)] ↦ p(w)` defines an isomorphism
   `η : K₀(T^λ) ≅ V_𝒜(λ)` of modules over the divided-power form, intertwining the Euler form with
   `⟨−, −⟩_λ`, with `[𝔉ᵢ]`, `[𝔈ᵢ]` acting by `Fᵢ`, `Eᵢ` and `[𝔍_{λ_ℓ}]` by `x ↦ x ⊗ v_{λ_ℓ}`
   (Webster, Thm. 4.38). For `ℓ = 1` it is the isomorphism of KLRAlgebras §6.2. Route (Webster): the
-  classes `[P(w)]` span (Lemma 4.37 and its categorical analogue), the Euler form matches by the
+  classes `[P(w)]` of divided-power words span `K₀(T^λ)` over `𝒜` (Lemma 4.37, by induction on
+  `ℓ` and on the number of black strands right of the last red strand, using the `U_𝒜`-invariance
+  of their span, which needs the divided-power functors of 2.1; the case `ℓ = 1` is KLRAlgebras
+  §6.2), the Euler form matches by the
   previous item, and the form `⟨−, −⟩_λ` is nondegenerate (0.2), so the kernel of the surjection from
-  the free module on words is the radical on both sides.
+  the free module on divided-power words is the radical on both sides. Hence the `p(w)` span
+  `V_𝒜(λ)` over `𝒜` (0.1). Without divided powers the classes span only a proper submodule in
+  general: for `λ = (2ω)` and `ν = 2α`, `T^λ(2α) ≅ Mat₂(𝕜)`, `P(1, i, i) ≅ P⟨1⟩ ⊕ P⟨−1⟩` for the
+  indecomposable projective `P = P(1, i^(2))`, and `[P(1, i, i)] = [2][P]`.
 - For arbitrary `I`, the colimit statement as in KLRAlgebras §6.2.
 - `K₀(T̃^λ) ≅ U^{−}_𝒜 ⊗ V_𝒜(λ)` with the actions of Webster, Prop. 4.39 (the unreduced version, with
   black strands left of all red strands allowed).
@@ -391,10 +452,7 @@ categorifies the tensor product, and its projective-injectives (4.3) the summand
 
 ### 4.1 Root functions and standard modules
 
-- A Stendhal word `w` has a *root function* `α_w : {0, …, ℓ} → Q⁺`, the black content of the block
-  of black letters right of the red letter `r` (and of the letters left of all reds for `r = 0`).
-  Order root functions by dominance: `α ≤ α′` iff `Σ_{r ≤ s} α(r) ≤ Σ_{r ≤ s} α′(r)` in `Q⁺` for
-  all `s` and the totals agree (Webster §5.1).
+- Root functions of words and their dominance order are those of 0.1 (Webster §5.1).
 - The *standard module* `S(w) = T̃^λ e(w)/U(w)`, with `U(w)` generated by the images of all maps
   `T̃^λe(w′) → T̃^λe(w)` with `α_{w′} > α_w` (Webster, Def. 5.1); for `α_w(0) = 0` it is a
   `T^λ`-module.
@@ -404,7 +462,10 @@ categorifies the tensor product, and its projective-injectives (4.3) the summand
   coarser partitions `λ = (λ⁽¹⁾; …; λ⁽ᵐ⁾)` of the sequence.
 - `𝔈ᵢ𝕊(M)` and `𝔉ᵢ𝕊(M)` have filtrations with subquotients `𝕊(ₖ𝔈ᵢM)` and `𝕊(ₖ𝔉ᵢM)` with the shifts
   of Webster, Prop. 5.5 transcribed by Conventions 7; `𝕊` is exact (Webster, Prop. 5.7).
-- `η[S(w)] = s(w)` (Webster, Prop. 5.6).
+- `η[S(w)] = s(w)` (Webster, Prop. 5.6). More generally `S(w) = 𝕊(P(𝐢⁽¹⁾) ⊠ ⋯ ⊠ P(𝐢⁽ℓ⁾))` for the
+  blocks `𝐢⁽ʳ⁾` of `w` (Webster, proof of Prop. 5.17, also for divided-power words), and
+  `η[𝕊(P₁ ⊠ ⋯ ⊠ P_ℓ)] = η[P₁] ⊗ ⋯ ⊗ η[P_ℓ]` for projective `T^{(λ_r)}`-modules `P_r`, by exactness of
+  `𝕊` and the spanning of Layer 3 for `ℓ = 1`.
 
 *Needs:* Layers 1–3; KLRAlgebras Layer 3 (induction for `R`).
 
@@ -416,8 +477,13 @@ categorifies the tensor product, and its projective-injectives (4.3) the summand
   to its dual `L^★` (Webster, Prop. 5.11), the dual defined with `★` and `𝕜`-linear duality.
 - Standard filtrations of projectives (Webster, Prop. 5.21): `P(w)` has a filtration indexed by the
   set `Φ` of Webster §5.4 with subquotients standard modules.
-- Finite-dimensionality of `T^λ(ν)` over `𝕜` (1.4), from Lemma 5.25 (`P(w) → P(w₀)` is injective)
-  and Prop. 5.31 (`End(P⁰) ≅ R^{|λ|}`).
+- *Finite-dimensionality.* Over `𝕜` and for homogeneous parameters (Webster's standing assumption,
+  §2.2, used through Prop. 5.21), `T^λ(ν)` is finite-dimensional. Route: the map `P(w) → P(w₀)`
+  given by the diagram moving all red strands to the left is injective (Webster, Lemma 5.25,
+  transported by `★`), so `e(w′)T^λe(w)` embeds into `e(w₀′)T^λe(w₀)`, where `w₀`, `w₀′` have all
+  red letters first; by 1.2 (splitting red strands, in reverse) and 1.4, `e_0T^λe_0 ≅ R^{|λ|}` for
+  the idempotent `e_0` of the words with all red letters first (Webster, Prop. 5.31), which is
+  finite-dimensional (KLRAlgebras §6.2).
 - `T^λ(ν)` and `T̃^λ(ν)` are standardly stratified, with standard modules the standard quotients of
   indecomposable projectives and preorder the dominance order on root functions (Webster,
   Cor. 5.22, Cor. 5.23). In the vocabulary of StratifiedAlgebras, whose preorders sit on individual
@@ -434,9 +500,12 @@ categorifies the tensor product, and its projective-injectives (4.3) the summand
   (`IsQuasihereditary`, StratifiedAlgebras S2.2) and of finite global dimension (StratifiedAlgebras
   S2.3). Route (Webster, proof of Prop. 8.3): the preorder is a partial order since weight spaces of
   minuscule modules are one-dimensional, and `End(S) ≅ 𝕜` for every indecomposable standard module
-  because each `T^{(λ_r)}(μ)` is `𝕜` when `λ_r` is minuscule. A Check shows the hypothesis is needed.
+  because each nonzero `T^{(λ_r)}(μ)`-mod is equivalent to the category of vector spaces when `λ_r`
+  is minuscule, so `T^{(λ_r)}(μ)` is a matrix algebra over `𝕜`, not necessarily `𝕜` itself (for
+  `sl₄`, `λ_r = ω₂` and black content `α₁ + α₂ + α₃` it is `Mat₂(𝕜)`, on the words `(2, 1, 3)`,
+  `(2, 3, 1)` after the red letter). A Check shows the hypothesis is needed.
 
-*Needs:* 4.1; StratifiedAlgebras S1.2, S1.3, S2.2, S2.3.
+*Needs:* 4.1, 1.2, 1.4; KLRAlgebras §6.2; StratifiedAlgebras S1.2, S1.3, S2.2, S2.3.
 
 **Checks.**
 
@@ -462,9 +531,12 @@ categorifies the tensor product, and its projective-injectives (4.3) the summand
 
 ### 4.4 Simple modules in the Grothendieck group
 
-Define Webster's `C^↑(T^λ)` (Def. 4.8): complexes of graded projectives `P^•` such that for each
-degree only finitely many homological degrees contain projectives generated in that degree, and
-these degrees are bounded below uniformly. Prove that every simple `T^λ(ν)`-module has a projective
+Define Webster's `C^↑(T^λ)` (Def. 4.8): complexes `C^•` of finite-dimensional graded
+`T^λ`-modules for which there are constants `M`, `N`, depending on the complex, with `C^i_j = 0`
+whenever `i ≥ N` or `i + j ≤ M`, where `i` is the cohomological degree and `j` the internal degree
+(this is unchanged by the transcription of shifts in Conventions 7, since `j` indexes the graded
+pieces themselves). Such complexes are bounded above, so the functors of Layers 6–7 apply, and in
+each internal degree only finitely many terms are nonzero. Prove that every simple `T^λ(ν)`-module has a projective
 resolution in `C^↑` (Webster, Thm. 5.28), so its class lies in `K₀(T^λ) ⊗_𝒜 ℤ((q))`, and that the
 classes of simple modules then form the basis dual to the classes of indecomposable projectives
 under the Euler form.
@@ -472,16 +544,32 @@ under the Euler form.
 *Needs:* 4.2, 4.3.
 
 **Check.** `sl₂`, `λ = (2ω)`, weight `0`: the simple module `𝕜` of `𝕜[y]/(y²)` (`deg y = 2`) has the
-periodic resolution `⋯ → A⟨4⟩ → A⟨2⟩ → A → 𝕜`, of class `(1 − q² + q⁴ − ⋯)[A] = [A]/(1 + q²)` in
-`ℤ((q))`, not in `𝒜`.
+periodic resolution `⋯ → A⟨4⟩ → A⟨2⟩ → A → 𝕜`, with `A⟨2n⟩` in cohomological degree `−n` and
+internal degrees `2n`, `2n + 2`, so it lies in `C^↑` with `N = 1`, `M = −1`. Its class is
+`(1 − q² + q⁴ − ⋯)[A] = [A]/(1 + q²)` in `ℤ((q))`, not in `𝒜`. The complex with `A⟨−2n⟩` in
+cohomological degree `−n` for all `n ≥ 0` and zero differentials is not in `C^↑` (`i + j` is
+unbounded below), and its class would not lie in `ℤ((q))`.
 
 ## Layer 5: tensor product categorifications
 
 ### 5.1 The definition and the main example
 
 - Strongly equivariant functors between categories with Rouquier 2-representations (Losev–Webster,
-  Def. 3.1; Webster, Def. 3.23), and uniqueness of simple categorifications of `V(λ)`
-  (Losev–Webster, Prop. 3.2), from TwoKacMoodyAlgebras.
+  Def. 3.1; Webster, Def. 3.23): the morphisms of 2-representations of TwoKacMoodyAlgebras §3.1
+  (strong transformations), in the translation of 2.2.
+- *Uniqueness of simple categorifications* (Losev–Webster, Prop. 3.2). Let `𝒞` be an artinian and
+  noetherian `𝕜`-linear abelian category with a Rouquier 2-representation by exact functors (in
+  the convention of 2.2) such that (1) `ℂ ⊗_ℤ K⁰(𝒞) ≅ V(λ)` as `𝔤`-modules, (2) the highest weight
+  subcategory `𝒞_λ` has a fixed equivalence with `Vect_𝕜`, sending `𝕜` to an object `V`, and (3) `y`
+  acts nilpotently on each `Fᵢ`. Then `𝒞` is strongly equivariantly equivalent to the category of
+  finite-dimensional `R^λ`-modules, by `⊕_k F^kV ⊗_{R^λ} −` and `⊕_k Hom(F^kV, −)`. Route
+  (Losev–Webster's proof): the category of projectives of `𝒞` is preserved by the `Eᵢ`, `Fᵢ`;
+  Rouquier's structure theorem (TwoKacMoodyAlgebras §4.2; Rouquier, *2-Kac–Moody algebras*,
+  Cor. 5.7) makes it a base change of the universal 2-representation `L(λ)`, which is the category
+  of projectives over the deformed cyclotomic quotient `B(λ)` (TwoKacMoodyAlgebras §4.2; Rouquier,
+  *Quiver Hecke algebras*, Thm. 4.25), and the base change kills the deformation parameters,
+  giving projective `R^λ`-modules; the equivalence of additive categories of projectives induces
+  the equivalence of abelian categories.
 - *Tensor product categorification* of `V(λ₁) ⊗ ⋯ ⊗ V(λ_ℓ)` over an infinite field `𝕜`
   (Losev–Webster §3.2): an abelian artinian `𝕜`-linear category whose blocks are module categories
   of finite-dimensional algebras, with a Rouquier 2-representation by exact functors in which `y` is
@@ -496,7 +584,8 @@ periodic resolution `⋯ → A⟨4⟩ → A⟨2⟩ → A → 𝕜`, of class `(1
   Losev–Webster, Thm. 3.11), and so is `(T^λ)^{op}`-mod with the opposite structure (Losev–Webster,
   Prop. 3.9).
 
-*Needs:* Layers 2, 4; TwoKacMoodyAlgebras (strongly equivariant functors, simple 2-representations).
+*Needs:* Layers 2, 4; TwoKacMoodyAlgebras §3.1 (morphisms of 2-representations), §§4.1–4.2
+(cyclotomic and universal 2-representations, Rouquier's structure theorem); KLRAlgebras §6.2.
 
 ### 5.2 Uniqueness
 
@@ -509,28 +598,33 @@ periodic resolution `⋯ → A⟨4⟩ → A⟨2⟩ → A → 𝕜`, of class `(1
   a homogeneous action, unique up to unique isomorphism (Losev–Webster, Cor. 6.3).
 - Tensor product categorifications for different orderings of the same factors have equivalent
   derived categories (Losev–Webster, Cor. 6.4), and every tensor product action extends to an action
-  of the 2-category of Cautis and Lauda (Losev–Webster, Cor. 6.5), with that 2-category supplied by
-  TwoKacMoodyAlgebras.
+  of the 2-category of Cautis and Lauda (Losev–Webster, Cor. 6.5), with Cautis–Lauda's theorem on
+  strong 2-representations supplied by TwoKacMoodyAlgebras §3.2.
 
-*Needs:* 5.1; TwoKacMoodyAlgebras.
+*Needs:* 5.1 (including Losev–Webster, Prop. 3.2, used in the induction); TwoKacMoodyAlgebras §§3.1–3.2.
 
 ### 5.3 Crystals
 
 - `ẽᵢL = cosoc 𝔈ᵢL` and `f̃ᵢL = cosoc 𝔉ᵢL` are simple or zero (Webster, Prop. 5.12), and make the
   classes of simple modules a perfect basis (Webster, Thm. 5.14), hence a crystal in the sense of
   KacMoodyPartII §0.3.
-- The bijection of 4.2 is an isomorphism from the tensor product crystal `B(λ₁) ⊗ ⋯ ⊗ B(λ_ℓ)` of
-  KacMoodyPartII §2.3 (with its tensor product rule, to be compared with Webster's ordering of
-  factors and recorded) to this crystal (Webster, Thm. 5.15; Losev–Webster, Thm. 7.2, which proves
-  it for every tensor product categorification).
+- The bijection of 4.2 is a crystal isomorphism with the factors reversed: the map sending
+  `b_ℓ ⊗ ⋯ ⊗ b₁ ∈ B(λ_ℓ) ⊗ ⋯ ⊗ B(λ₁)`, with Kashiwara's tensor product rule of KacMoodyPartII §0.3,
+  to the simple head of `𝕊(L_{b₁} ⊠ ⋯ ⊠ L_{b_ℓ})` is an isomorphism of crystals (Webster,
+  Thm. 5.15; Losev–Webster, Thm. 7.2, which proves it for every tensor product categorification).
+  Equivalently, `B(λ₁) × ⋯ × B(λ_ℓ)` carries Losev–Webster's signature rule (their Def. 7.1 and the
+  paragraph after it: `f̃ᵢ` acts in the factor holding the rightmost uncrossed `+`), which is
+  Kashiwara's rule with the factors reversed.
 - Stringy words and projective covers (Webster, Def. 5.16, Prop. 5.17).
 
 *Needs:* 4.2, 5.1; KacMoodyPartII §§0.3, 2.3, 3.2 (`B(λ)`).
 
-**Check.** `sl₂`, `λ = (ω, ω)`: four simple modules up to shift, labelled by
-`B(ω) ⊗ B(ω) = {b₊ ⊗ b₊, b₊ ⊗ b₋, b₋ ⊗ b₊, b₋ ⊗ b₋}`; `f̃` sends the simple module of `T^λ(0)` to the
-one labelled by the element that the tensor product rule of KacMoodyPartII §2.3 gives, `b₋ ⊗ b₊` or
-`b₊ ⊗ b₋` according to the convention, which this Check pins once the convention is compared.
+**Check.** `sl₂`, `λ = (ω, ω)`: four simple modules up to shift, labelled by pairs `(b₁, b₂)` with
+`b_r ∈ B(ω) = {b₊, b₋}`. `𝔉` sends the simple module `𝕜` of `T^λ(0)` to `P(1, 2, i)` (2.1), whose
+head is `S(1, 2, i)` (4.2, Checks), with root function `(0, 0, α)`; so `f̃(b₊, b₊) = (b₊, b₋)`. In
+KacMoodyPartII §0.3, `f̃(b₀ ⊗ b₀) = b₁ ⊗ b₀` (its Check), and `(b₊, b₋)` corresponds to
+`b₋ ⊗ b₊ ∈ B(λ₂) ⊗ B(λ₁)`, as the reversal requires; without the reversal the image would be
+`(b₋, b₊)`, the head of `P(1, i, 2) = S(1, i, 2)`, which is wrong.
 
 ## Layer 6: braiding
 
@@ -574,7 +668,9 @@ eigenvalues of the R-matrix of `V(ω) ⊗ V(ω)` with this normalization; the in
   with `2ρ^∨(λ)` black strands; `P⁰(𝐢^λ_𝐰)` over `T^{(λ)}` is irreducible and independent of `𝐰`
   (Webster, Prop. 7.2).
 - The simple module `L_λ` over `T^{(λ, λ*)}` in weight `0`, the unique simple quotient of
-  `S(𝐢_λ)` with root function `(0, 2ρ^∨(λ))` (Webster, Lemma 7.3).
+  `S(1, 𝐢^λ, 2)`, the standardization of `P⁰(𝐢^λ) ⊠ P(∅)`, with root function `(0, λ + λ*, 0)`
+  (Webster, Lemma 7.3, where the superscript `(0, 2ρ^∨(λ))` is his `κ`: `2ρ^∨(λ)` black strands
+  left of the second red strand and none left of the first).
 - Coevaluation and evaluation (Webster, Def. 7.4, Prop. 7.5): `𝕂 = RHom_𝕜(L̇_λ, −)⟨−2(λ, ρ)⟩[−2ρ^∨(λ)]`
   from the category of `T^∅ = 𝕜` to `T^{(λ, λ*)}`, and `𝔼 = − ⊗^L L̇_{λ*}`, categorify the
   coevaluation `𝒜_D → V(λ) ⊗ V(λ*)` and the evaluation `V(λ*) ⊗ V(λ) → 𝒜_D` (Webster's shift
@@ -700,7 +796,7 @@ GlNLinkHomologyFunctoriality Layer 2 build crossing complexes from ladder webs. 
 Koszulity of `T^λ` for `sl_n` and fundamental weights by the route of Mackaay–Webster, Thm. 3.29,
 when the category `O` input below is available.
 
-*Needs:* Layers 6–8; TwoKacMoodyAlgebras (Rickard complexes, categorified skew Howe duality with foams);
+*Needs:* Layers 6–8; TwoKacMoodyAlgebras §§3.4, 5.1–5.3 (Rickard complexes, categorified skew Howe duality with foams);
 EquivariantGlNLinkHomology §§2.2–2.3; GlNLinkHomologyFunctoriality §§0.3, 2.2; Foams §4.1.
 
 ### 9.4 Parabolic category O
@@ -709,7 +805,9 @@ Over `ℂ`, for `𝔤 = sl_n`: `T^{(ω_{π₁}, …, ω_{π_ℓ})}`-mod is equiv
 parabolic category `O` for `gl_N` (Webster, Cor. 9.10), and for general dominant `λ` to the
 subcategory `O^𝔭_λ` (Webster, Prop. 9.11); the equivalence has a graded lift (Webster, Cor. 9.15) and
 `T^λ_μ` is Koszul for fundamental labels (Webster, Prop. 9.14); braiding functors match twisting
-functors and cups and caps match Enright–Shelton functors (Webster, Prop. 9.18, Prop. 9.20), and the
+functors for `λ = (ω₁, …, ω₁)`, where the parabolic is the Borel subalgebra (Webster, Prop. 9.18,
+which assumes these labels), and cups and caps match Enright–Shelton functors for fundamental labels
+(Webster, Prop. 9.20), and the
 invariants agree with those of Sussan and Mazorchuk–Stroppel for labels `ω₁`, `ω_{n−1}` (Webster,
 Prop. 9.21). Independently, parabolic category `O` for `gl_N` is a tensor product categorification of
 `⋀^{m₁}ℂ^m ⊗ ⋯ ⊗ ⋀^{m_ℓ}ℂ^m` (Losev–Webster, Def. 3.12 and the paragraph after it), so the equivalence also follows from 5.2.
@@ -729,18 +827,26 @@ category `O`, named under Exact supplier contracts.
 
 ## Layer 10: canonical bases
 
-- The pre-canonical structure on `K₀(T^λ)` (Webster, *Canonical bases*, Def. 1.1 and Lemma 1.6, with the
-  structures of the discussion after Def. 1.4): the bar
-  involution induced by `★` and duality, the standard basis `[S(w)]` with the order of 4.1, and the
-  Euler form. Prove that `η` of Layer 3 matches it with the structure `(ψ_λ, {s(w)}, ⟨−, −⟩_λ)` of
-  0.3 (*Canonical bases*, Prop. 7.3(3)).
+- The orthodox pre-canonical structure on `K₀(T^λ)` (Webster, *Canonical bases*, Def. 7.2, from
+  Def. 1.1 and Lemma 1.6(1), with the structures of the discussion after Def. 1.4): the bar
+  involution induced by `★` and duality, the standard basis of the classes `[P(w_c)]` of the
+  stringy divided-power words of 0.3, and the Euler form. Prove that the `[P(w_c)]` form an
+  `𝒜`-basis of `K₀(T^λ)`, unitriangular with the classes of indecomposable projectives (Webster,
+  *Knot invariants*, Prop. 5.17: `P(w_c)` is the projective cover of the simple labelled `c` plus
+  summands labelled by greater `c′`), and that `η` of Layer 3 matches this structure with the
+  stringy structure `(ψ_λ, {p(w_c)}, ⟨−, −⟩_λ)` of 0.3 (*Canonical bases*, Prop. 7.3(3) for `ψ` and
+  the form). By 4.1, `η` sends the classes `[𝕊(P₁ ⊠ ⋯ ⊠ P_ℓ)]` of standardized indecomposable
+  projectives to the pure tensors of the orthodox bases of the factors, which are Lusztig's
+  standard basis of 0.3 when the factors' orthodox bases are canonical (*Canonical bases*, the
+  discussion after Thm. 8.7).
 - If the classes of indecomposable projectives (the *orthodox basis*) form a canonical basis, then
   the classes of simple modules form the dual canonical basis (*Canonical bases*, Cor. 2.4, with the
   simple classes from 4.4).
 - For finite-dimensional `𝔤`, Lusztig's canonical basis of `V(λ₁) ⊗ ⋯ ⊗ V(λ_ℓ)` (Lusztig,
   *Introduction to quantum groups*, Thm. 27.3.2, as restated by Bao–Wang, the paragraph before
-  Thm. 4.26), the basis of QuantumGroupsAtRootsOfUnity §6.2, is canonical in the sense of 0.3
-  (*Canonical bases*, Thm. 7.4, case (3) of the list before Prop. 7.3, which assumes `𝔤`
+  Thm. 4.26), the basis of QuantumGroupsAtRootsOfUnity §6.2, is canonical in the sense of 0.3 for
+  the pure tensor structure (Lusztig's theorem) and for the stringy structure (*Canonical bases*,
+  Thm. 7.4, case (3) of the list before Prop. 7.3, which assumes `𝔤`
   finite-dimensional). For `ℓ = 1` and every symmetrizable datum the same holds for the global basis
   of KacMoodyPartII Layer 5 (case (2) of that list with the first weight `0`).
 - For a symmetric Cartan matrix, a field of characteristic `0` and the parameters `Qᵢⱼ` of
@@ -763,7 +869,8 @@ KLR roadmap of Exact supplier contracts.
 
 **Check.** `sl₂`, `λ = (ω, ω)`, weight `0`: the canonical basis is `{Fv ⊗ v, v ⊗ Fv + q Fv ⊗ v}`, the
 classes `p(a)`, `p(b)` of `P(1, i, 2)` and `P(1, 2, i)`: both are `ψ`-invariant, unitriangular in the
-standard basis `{Fv ⊗ v, v ⊗ Fv}` for `a > b`, and have Gram matrix `[[1, q], [q, 1 + q²]]`, which is
+pure tensor standard basis `{Fv ⊗ v, v ⊗ Fv}` for `a ≺ b` (the root function `(0, α, 0)` of `a`
+strictly dominates `(0, 0, α)`), and have Gram matrix `[[1, q], [q, 1 + q²]]`, which is
 `δ` modulo `qℤ[[q]]`. The pure tensor `v ⊗ Fv` is not `ψ`-invariant
 (`ψ(v ⊗ Fv) = v ⊗ Fv + (q − q⁻¹)Fv ⊗ v`), so the standard basis is not canonical.
 
@@ -771,15 +878,17 @@ standard basis `{Fv ⊗ v, v ⊗ Fv}` for `a > b`, and have Gram matrix `[[1, q]
 
 This roadmap owns the tensor product algebras `T̃^λ`, `T^λ`, their double tensor product algebras and
 their bimodules for braids, cups and caps; their representation theory (Layers 1–5); the knot and
-tangle invariants built from them (Layers 6–8); and the comparisons of Layers 9–10. It owns the
+tangle invariants built from them (Layers 6–8); and the comparisons of Layers 9–10. It owns
+Losev–Webster's uniqueness of simple categorifications (5.1), the abelian-category consequence of
+TwoKacMoodyAlgebras' universality that the tensor product theory uses. It owns the
 decategorified objects of Layer 0 that no supplier builds: tensor products of the modules
 `V_𝒜(λ)` over an arbitrary index set, the vectors `p(w)` and `s(w)`, Webster's form and the canonical
 basis axioms.
 
 The suppliers own: the KLR algebras, their polynomial representation, the cyclotomic quotients
 `R^Λ` and `K₀(R^Λ) ≅ V_𝒜(Λ)` (KLRAlgebras); the 2-category `𝒰(𝔤)`, Rouquier and Khovanov–Lauda
-2-representations and their comparison, strongly equivariant functors, simple 2-representations,
-the Cautis–Lauda 2-category, Rickard complexes and categorified skew Howe duality with foams
+2-representations and their comparison, their morphisms (strongly equivariant functors), Rouquier's
+universality and structure theorems, Cautis–Lauda's strong 2-representations, Rickard complexes and categorified skew Howe duality with foams
 (TwoKacMoodyAlgebras); the quantum group, its integral forms, `V(λ)`, crystals and global bases
 (QuantumEnvelopingAlgebras, KacMoodyPartII); the braided ribbon category of `U`-modules, `Θ` and
 Lusztig's based modules in finite type (QuantumGroupsAtRootsOfUnity); stratified and quasi-hereditary
@@ -842,14 +951,16 @@ form `⟨−, −⟩_Λ`).
 
 ### From TauCetiRoadmap.TwoKacMoodyAlgebras
 
-This sibling roadmap is written in parallel and has no merged text or open pull request. It supplies:
-the 2-category `𝒰(𝔤)` for a symmetrizable datum and KLR parameters, in Khovanov–Lauda's diagrammatic
-form and as Rouquier's 2-Kac–Moody algebra, with Brundan's isomorphism between them; Rouquier
-2-representations and strongly equivariant functors; uniqueness of simple 2-representations
-(Rouquier; Losev–Webster, Prop. 3.2); the action of `𝒰(𝔤)` on cyclotomic quotients (Kang–Kashiwara;
-Webster, Thm. 3.17) with its universal property (Webster, Cor. 3.27); the Cautis–Lauda 2-category;
-Chuang–Rouquier `sl₂`-categorifications and Rickard complexes; and categorified skew Howe duality
-with foams as a 2-representation of `𝒰(gl_m)`. Layers 2, 5 and 9.3 consume these.
+Conventions (the quiver Hecke generators on the `Eᵢ`, lowest weights, and the translation of
+`F`-convention sources by `λ ↦ −λ`, `Fᵢ ↔ Eᵢ`, used in 2.2); §1.3 (the Khovanov–Lauda presentation of
+`𝒰(𝔤)`), §1.4 (Brundan's comparison with Rouquier's definition), §1.5 (the Chevalley involution),
+§1.6 (the quiver Hecke action and divided powers); §3.1 (2-representations and their morphisms,
+the strongly equivariant functors of 5.1), §3.2 (biadjointness, control theorems, Cautis–Lauda's
+strong 2-representations, used in 5.2), §3.3 (Chuang–Rouquier `sl₂`-categorifications), §3.4
+(Rickard complexes); §4.1 (the cyclotomic 2-representation), §4.2 (universality and Rouquier's
+structure theorem, the input of Losev–Webster, Prop. 3.2 in 5.1); §§5.1–5.3 (categorified skew Howe
+duality, foamation and the Rickard-to-crossing comparison, used in 9.3). Layers 2, 5 and 9.3
+consume these.
 
 ### From TauCetiRoadmap.KacMoody
 
@@ -866,13 +977,13 @@ bases), at the parameter `v = q⁻¹` of KLRAlgebras, Conventions.
 §1.1 (presentation), §1.2 (coproduct), §1.3 (triangular decomposition, `U⁻ ≅ f`), §3.1 (the integral
 form and the bar involution), §4.1 (the lattices `V_A(λ)` in finite type).
 
-### From TauCetiRoadmap.QuantumGroupsAtRootsOfUnity (PR 3300)
+### From TauCetiRoadmap.QuantumGroupsAtRootsOfUnity
 
 §2.1 (the quasi-R-matrix `Θ`), §2.2 (the braiding), §2.3 (ribbon structure and twist), Layer 3 (the
 semisimple case at `q` not a root of unity), §§6.1–6.2 (based modules and Lusztig's canonical basis
 of tensor products in finite type). All for finite type, which is the setting of Layers 6–8.
 
-### From TauCetiRoadmap.StratifiedAlgebras (PR 3393)
+### From TauCetiRoadmap.StratifiedAlgebras
 
 S1.2 (`IsPrestandardlyStratified` and standard stratification), S1.3 (proper standard objects),
 S2.2 (`IsQuasihereditary` for Artin algebras), S2.3 (finite global dimension), S5.1–S5.2 (Ringel
@@ -895,17 +1006,17 @@ Layer 4 (invariance).
 
 §4.1 (the `gl(N)` foam monoidal 2-category), §4.2 (Bar-Natan monoidal 2-categories).
 
-### From TauCetiRoadmap.KhovanovArcAlgebras (PR 3776)
+### From TauCetiRoadmap.KhovanovArcAlgebras
 
 §1.3 (weights and blocks, `Λ(m, m)`), §3.1 (`K_Λ`), §4.3 (Koszulity of `K_Λ` and its Koszul dual).
 
-### From TauCetiRoadmap.EquivariantGlNLinkHomology (PR 3924)
+### From TauCetiRoadmap.EquivariantGlNLinkHomology
 
 Conventions (labels, gradings, coefficient systems), §2.2 (crossing complexes from ladder webs),
 §2.3 (colored `gl(N)` homology `KhR_N(L; φ)`). Its Scope section names a roadmap on Webster's theory
 as the place for the type A comparison; this roadmap is that place, through 9.3.
 
-### From TauCetiRoadmap.GlNLinkHomologyFunctoriality (PR 3771)
+### From TauCetiRoadmap.GlNLinkHomologyFunctoriality
 
 §0.3 (the `gl(N)` foam categories and the Queffelec–Rose relations), Layer 2 (colored tangle
 complexes).
