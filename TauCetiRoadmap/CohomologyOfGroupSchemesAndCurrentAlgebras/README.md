@@ -765,8 +765,8 @@ roots `Δ⁺`, invariant form `( , )` normalized as in KacMoody 1.3, Weyl group 
 For `λ ∈ P⁺` let `L(λ)` be the integrable simple `𝔤`-module (KacMoody 3.1–3.2) and
 `C_p(𝔲_J⁻, L(λ)) = Λ^p 𝔲_J⁻ ⊗ L(λ)` the Chevalley–Eilenberg chain complex, with boundary
 
-    ∂(x₁ ∧ ⋯ ∧ x_p ⊗ v) = Σᵢ (−1)^{i+1} x₁ ∧ ⋯ x̂ᵢ ⋯ ∧ x_p ⊗ xᵢv
-                          + Σ_{i<j} (−1)^{i+j+1} [xᵢ, xⱼ] ∧ x₁ ∧ ⋯ x̂ᵢ ⋯ x̂ⱼ ⋯ ∧ x_p ⊗ v
+    ∂(x₁ ∧ ⋯ ∧ x_p ⊗ v) = Σᵢ (−1)^{i+1} x₁ ∧ ⋯ x̂ᵢ ⋯ ∧ x_p ⊗ xᵢv +
+                          Σ_{i<j} (−1)^{i+j+1} [xᵢ, xⱼ] ∧ x₁ ∧ ⋯ x̂ᵢ ⋯ x̂ⱼ ⋯ ∧ x_p ⊗ v
 
 (so `∂(x ⊗ v) = xv` and `∂(x₁ ∧ x₂ ⊗ v) = x₂ ⊗ x₁v − x₁ ⊗ x₂v + [x₁, x₂] ⊗ v`, whose boundary is
 `x₂x₁v − x₁x₂v + [x₁, x₂]v = 0`) and the action of `𝔤_J` on both factors, which commutes with `∂`.
