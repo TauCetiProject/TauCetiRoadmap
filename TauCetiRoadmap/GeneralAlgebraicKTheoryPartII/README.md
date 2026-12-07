@@ -1060,7 +1060,7 @@ A proof route is as follows. Use the module-colimit Thom universal property to i
 - The fiber S³⟨4⟩ of S³→K(ℤ,3), identity on π₃, has zero π₂ and π₃, and π₄=π₄S³=ℤ/2; under §4.13 S³⟨3⟩ is S³ itself with π₃=ℤ, so the cover index 4 is forced. Replacing the target by K(ℤ_p,3) gives π₂=ℤ_p/ℤ.
 - p=2; completed and integral cover variants: unit 1−2=−1; π₀ Thom values 𝔽₂,ℤ₂,ℤ; fiber(S³→K(ℤ,3)) has π₂=0, whereas target K(ℤ₂,3) gives π₂=ℤ₂/ℤ.
 
-*Needs:* EllipticCohomology E5, with the module-colimit extension in the supplier contract; §4.13 (Postnikov and connected-cover conventions); StableHomotopyKTheory Layers 3–7; BordismFormalGroups F6.1; EllipticCohomology E5 (the stable J-homomorphism bo→bgl₁(S)); gap:spectral-units-and-lines; gap:relative-thom-colimit; gap:multiplicative-thom-refinement.
+*Needs:* EllipticCohomology E5, with the module-colimit extension in the supplier contract; §4.13 (Postnikov and connected-cover conventions); StableHomotopyKTheory Layers 3–7; BordismFormalGroups F6.1; EllipticCohomology E5.1 (the stable J-homomorphism bo→bgl₁(S)); gap:spectral-units-and-lines; gap:relative-thom-colimit; gap:multiplicative-thom-refinement.
 
 ### 4.32 James-filtered Thom spectra
 
@@ -1652,7 +1652,7 @@ A proof route is as follows. Use the residual circle action on E^tCp and the cir
 - For height-one E₁, the theorem gives nonzero T(2)-localized K; the lower-bound proof uses two-height purity, not just the finite-local Theorem A.
 - E₁,E₂; p=2,3: height E₁=1, E₂=2; L_T(2)K(E₁)≠0 and L_T(3)K(E₂)≠0.
 
-*Needs:* §5.5 (The chromatic purity theorem); RefinedTraceMethods §2.3 (Postnikov bounds and the Tate fixpoint lemma); RefinedTraceMethods §2.9 (TC, its fiber formula and arithmetic completion); EllipticCohomology E2, with the all-height extension in the supplier contract; EllipticCohomology E2 items 2–3 (gap:all-height-morava-realization); KTheoryFiniteLocalFields §§1.6 and 6.5a, with the spectral comparison contract; AInfCohomology §AI.7.2; gap:spectral-etale-descent; gap:spectral-strict-henselian-detection.
+*Needs:* §5.5 (The chromatic purity theorem); RefinedTraceMethods §2.3 (Postnikov bounds and the Tate fixpoint lemma); RefinedTraceMethods §2.9 (TC, its fiber formula and arithmetic completion); EllipticCohomology E2, with the all-height extension in the supplier contract; EllipticCohomology E2.2–E2.3 (gap:all-height-morava-realization); KTheoryFiniteLocalFields §§1.6 and 6.5a, with the spectral comparison contract; AInfCohomology §AI.7.2; gap:spectral-etale-descent; gap:spectral-strict-henselian-detection.
 
 ### 6.4 The height-zero lower bound
 
@@ -1729,7 +1729,7 @@ For a characteristic-zero algebraically closed field L, E₀(L)=HL[u±1] has hei
 
 ### Dependencies
 
-AInfCohomology §AI.7.2; BordismFormalGroups F1–F3 and F6.2; EllipticCohomology E2, with the all-height extension in the supplier contract; EnhancedDerivedSheaves E5:abstract.1–4 and E5:presentability.1–3; PrismaticCohomology §0.65; KTheoryFiniteLocalFields §§1.6 and 6.5a, with the spectral comparison contract; Layer 2; Layer 3; Layer 4; §§4.27–4.28 and §6.2 (Hahn, height and chromatic field maps); EllipticCohomology E2 items 2–3 (gap:all-height-morava-realization); Layer 5; RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; RefinedTraceMethods §§2.3, 2.9 and 4.14–4.15; RefinedTraceMethods §6.1 (Spherical lifts of perfect δ-rings); Mathlib `WittVector`.
+AInfCohomology §AI.7.2; BordismFormalGroups F1–F3 and F6.2; EllipticCohomology E2, with the all-height extension in the supplier contract; EnhancedDerivedSheaves E5:abstract.1–4 and E5:presentability.1–3; PrismaticCohomology §0.65; KTheoryFiniteLocalFields §§1.6 and 6.5a, with the spectral comparison contract; Layer 2; Layer 3; Layer 4; §§4.27–4.28 and §6.2 (Hahn, height and chromatic field maps); EllipticCohomology E2.2–E2.3 (gap:all-height-morava-realization); Layer 5; RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; RefinedTraceMethods §§2.3, 2.9 and 4.14–4.15; RefinedTraceMethods §6.1 (Spherical lifts of perfect δ-rings); Mathlib `WittVector`.
 
 ## Layer 7: Telescopic K-theory of coefficient rings
 
@@ -2070,7 +2070,7 @@ A proof route is as follows. Use the even finite equivariant complex of the prec
 - The argument retains the field-automorphism factor; at p=3 it applies to the full order-24 supersingular group.
 - H=1; p=2 and p=3 supersingular groups: transfer=id at H=1; finite-group orders 48 and 24; after rationalizing a free rank d|H| class, divide by nonzero d|H|.
 
-*Needs:* RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; §8.3 (Telescopic K-theory Galois descent); EllipticCohomology E2, with the all-height extension in the supplier contract; EllipticCohomology E2 items 2–3 (gap:all-height-morava-realization); §8.4 (Even finite complexes for semilinear Morava modules).
+*Needs:* RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; §8.3 (Telescopic K-theory Galois descent); EllipticCohomology E2, with the all-height extension in the supplier contract; EllipticCohomology E2.2–E2.3 (gap:all-height-morava-realization); §8.4 (Even finite complexes for semilinear Morava modules).
 
 ### 8.6 Supersingular fixed-point description
 
@@ -2096,7 +2096,7 @@ For the degree-two trivial torsor A→A×A, the transfer on K₀ is (a,b)↦a+b 
 
 ### Dependencies
 
-EllipticCohomology E1–E4 and E6, with the spectral comparisons in the supplier contract; EllipticCohomology E2, with the all-height extension in the supplier contract; EllipticCohomology E2 items 2–3 (gap:all-height-morava-realization); EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3; GeneralizedCohomology G2 and G5.1; Layer 0; Layer 4; §7.9 (Purity for tmf-algebras); RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; RefinedTraceMethods §4.9, Localizing and truncating small-category invariants; RefinedTraceMethods §§2.1–2.2; BordismFormalGroups F6.5.
+EllipticCohomology E1–E4 and E6, with the spectral comparisons in the supplier contract; EllipticCohomology E2, with the all-height extension in the supplier contract; EllipticCohomology E2.2–E2.3 (gap:all-height-morava-realization); EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3; GeneralizedCohomology G2 and G5.1; Layer 0; Layer 4; §7.9 (Purity for tmf-algebras); RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; RefinedTraceMethods §4.9, Localizing and truncating small-category invariants; RefinedTraceMethods §§2.1–2.2; BordismFormalGroups F6.5.
 
 ## Layer 9: Height-one structure and its limits
 

@@ -2378,7 +2378,7 @@ the expansion of the Hilbert–Eisenstein series of a pair of ideals with an add
 roadmap not given here, see the route);
 modular forms of level one with coefficients in a ring (`f = Δ^wP(j)`; the field case, `F₁ = ℚ(j)` with the `q`-expansion
 principle for coefficient subfields, is ImaginaryQuadraticClassNumber H3.1, and the integral algebraic case is
-EllipticCohomology Layer 1); ModularCurvesPartII §5.6 (the modular polynomial) for the integrality of `j` at CM points;
+EllipticCohomology §1.4); ModularCurvesPartII §5.6 (the modular polynomial) for the integrality of `j` at CM points;
 Weierstrass functions: ModularCurvesPartII §1.4a (the quasi-period homomorphism and Legendre's relation), the isogeny formula
 for `G₂^*` (a step of this roadmap not given here, see the route), and ModularForms §10D (the complex Tate curve and the division values) for the `℘` part of the expansion of
 `(G₂ + ℘(t))/(2πi)²` at torsion points and of its transformation law; for (ii), IntegralIwasawaTheory §6.0 (the rationality of
