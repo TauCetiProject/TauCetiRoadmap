@@ -4090,7 +4090,7 @@ entry of `F2Model`; the finite computation is then transported to the actual smo
 
 Identify this source equation with F2Model at index 0. Use the separate model discriminant, point-count, j and
 cyclic point-group declarations, including the explicit native point cycles. Use the geometric
-ordinary/supersingular comparison from EllipticCurves Layer3; j=0 alone is not defined to mean supersingular.
+ordinary/supersingular comparison from EllipticCurves §3.3; j=0 alone is not defined to mean supersingular.
 
 ([Schröer, arXiv v3](https://arxiv.org/pdf/2004.07025v3), Proposition 3.3, p. 11; arXiv v3.)
 
@@ -4108,7 +4108,7 @@ entry of `F2Model`; the finite computation is then transported to the actual smo
 
 Identify this source equation with F2Model at index 1. Use the separate model discriminant, point-count, j and
 cyclic point-group declarations, including the explicit native point cycles. Use the geometric
-ordinary/supersingular comparison from EllipticCurves Layer3; j=0 alone is not defined to mean supersingular.
+ordinary/supersingular comparison from EllipticCurves §3.3; j=0 alone is not defined to mean supersingular.
 
 ([Schröer, arXiv v3](https://arxiv.org/pdf/2004.07025v3), Proposition 3.3, p. 11; arXiv v3.)
 
@@ -4126,7 +4126,7 @@ entry of `F2Model`; the finite computation is then transported to the actual smo
 
 Identify this source equation with F2Model at index 2. Use the separate model discriminant, point-count, j and
 cyclic point-group declarations, including the explicit native point cycles. Use the geometric
-ordinary/supersingular comparison from EllipticCurves Layer3; j=0 alone is not defined to mean supersingular.
+ordinary/supersingular comparison from EllipticCurves §3.3; j=0 alone is not defined to mean supersingular.
 
 ([Schröer, arXiv v3](https://arxiv.org/pdf/2004.07025v3), Proposition 3.3, p. 11; arXiv v3.)
 
@@ -4144,7 +4144,7 @@ entry of `F2Model`; the finite computation is then transported to the actual smo
 
 Identify this source equation with F2Model at index 3. Use the separate model discriminant, point-count, j and
 cyclic point-group declarations, including the explicit native point cycles. Use the geometric
-ordinary/supersingular comparison from EllipticCurves Layer3; j=0 alone is not defined to mean supersingular.
+ordinary/supersingular comparison from EllipticCurves §3.3; j=0 alone is not defined to mean supersingular.
 
 ([Schröer, arXiv v3](https://arxiv.org/pdf/2004.07025v3), Proposition 3.3, p. 11; arXiv v3.)
 
@@ -4162,7 +4162,7 @@ entry of `F2Model`; the finite computation is then transported to the actual smo
 
 Identify this source equation with F2Model at index 4. Use the separate model discriminant, point-count, j and
 cyclic point-group declarations, including the explicit native point cycles. Use the geometric
-ordinary/supersingular comparison from EllipticCurves Layer3; j=0 alone is not defined to mean supersingular.
+ordinary/supersingular comparison from EllipticCurves §3.3; j=0 alone is not defined to mean supersingular.
 
 ([Schröer, arXiv v3](https://arxiv.org/pdf/2004.07025v3), Proposition 3.3, p. 11; arXiv v3.)
 
@@ -10133,7 +10133,7 @@ comparison. Neither result supplies the regular surface, its fibers, or a scheme
 genus-one curve. Those comparisons have separate targets above.
 
 Point counts of Weierstrass equations are Tau Ceti's: `WeierstrassCurve.pointCount` and `frobeniusTrace` at
-the pinned library, and EllipticCurves Layer 3's values 1, −1 and 0 of q+1−pointCount at a split node, a
+the pinned library, and EllipticCurves §3.2's values 1, −1 and 0 of q+1−pointCount at a split node, a
 nonsplit node and a cusp, supplied by `AlgebraicGeometry/EllipticCurve/SingularPointCount.lean` as `frobeniusTrace_eq_one_of_splits`,
 `frobeniusTrace_eq_neg_one_of_not_splits` and `frobeniusTrace_eq_zero_of_c₄_eq_zero`; split and nonsplit are
 measured there by the splitting of the pinned `WeierstrassCurve.nodePolynomial`. The single-component

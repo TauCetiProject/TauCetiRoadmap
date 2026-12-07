@@ -2027,7 +2027,7 @@ same hypotheses, `WeierstrassCurve.frobeniusPowTrace`, the sequence
 `WeierstrassCurve.frobeniusPowTrace_add_two`, the recurrence
 `t_{n+2} = a_q t_{n+1} − q t_n`, and `WeierstrassCurve.frobeniusPowTrace_finrank`: over
 an extension of degree `n`, `t_n` is the Frobenius trace of the base change. These
-declarations are EllipticCurves Layer 3's zeta milestone.
+declarations are EllipticCurves §3.5's zeta milestone.
 
 For a Weierstrass curve `W` over a commutative ring `R`,
 `TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ProjModel` constructs the projective

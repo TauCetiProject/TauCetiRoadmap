@@ -1293,7 +1293,7 @@ For K=ℚ, the unique ideal of norm n gives the rational coefficient-bound miles
 Dirichlet convolution of n↦√n with itself, with value zero at n=0.
 Mathlib's `LSeriesSummable.convolution` gives this specialization directly.
 
-*Sources and prerequisites.* Silverman, AEC V.1.1, via EllipticCurves Layer 3's
+*Sources and prerequisites.* Silverman, AEC V.1.1, via EllipticCurves §3.4's
 Hasse bound, supplied as `WeierstrassCurve.hasse_bound` in
 `TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound`; the native local polynomials
 in Mathlib `AlgebraicGeometry/EllipticCurve/LFunction.lean`; EllipticCurves Layer 4

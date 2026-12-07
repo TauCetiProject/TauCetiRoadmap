@@ -5041,7 +5041,7 @@ The rational adapter E(p,a)=(1+p−a)/p represents the untwisted good-prime fact
 
 For a weight-two newform f with trivial nebentypus and p ∤ N, E_p(f) = 1 − a_p/p + 1/p = (1 + p − a_p)/p is nonzero, by |σ(a_p)| ≤ 2√p < p + 1 for each complex embedding. For an elliptic curve E/ℚ with good reduction at p, E_p(E) = #Ẽ(𝔽_p)/p. For elliptic curves and p ≥ 7 its p-adic valuation is 0 if a_p = 1 and −1 otherwise. At p = 5 it is 0 when a₅ = 1 or −4, and −1 otherwise; no such rational-integer dichotomy is asserted for a general Hecke field. For general f, ∏_σ (1 + p − σ(a_p)) = #Ã_f(𝔽_p) ≥ 1. For a finite-order χ prime to p the twisted factor is 1 − χ^(-1)(p̄) a_p/p + χ^(-2)(p̄)/p, obtained from Brooks/BDP at χ′ = χN of infinity type (1, 1), where χ′(p̄) = pχ(p̄).
 
-Assume p ∤ N, so f has good reduction at p and ε_f(p) = 1. The Hasse bound |a_p| ≤ 2√p for elliptic curves (TauCetiRoadmap.EllipticCurves Layer 3. Tau Ceti `WeierstrassCurve.hasse_bound`) and the Ramanujan–Petersson bound for weight-two newforms (AutomorphicGaloisRepresentations §4.2 (Hilbert Ramanujan–Petersson, including F=ℚ)) give |a_p| < p + 1.
+Assume p ∤ N, so f has good reduction at p and ε_f(p) = 1. The Hasse bound |a_p| ≤ 2√p for elliptic curves (TauCetiRoadmap.EllipticCurves §3.4. Tau Ceti `WeierstrassCurve.hasse_bound`) and the Ramanujan–Petersson bound for weight-two newforms (AutomorphicGaloisRepresentations §4.2 (Hilbert Ramanujan–Petersson, including F=ℚ)) give |a_p| < p + 1.
 
 *Outline.* 1 + p − a_p = #Ẽ(𝔽_p) ≥ 1 for E (the identity is a point), or > 0 by |a_p| ≤ 2√p < p + 1. For elliptic curves and p ≥ 7, 1 ≤ #Ẽ(𝔽_p) ≤ p + 1 + 2√p < 2p. Hence divisibility by p occurs exactly at #Ẽ = p, and gives valuation zero. At p = 5 Hasse permits #Ẽ = 10 as well as 5; these correspond to a₅ = −4 and 1. Otherwise the numerator is prime to p and E_p has valuation −1. The χ-twisted factor is the specialisation of Brooks's (1 − χ^(-1)(p̄) a_p + χ^(-2)(p̄) ε_f(p) p) at a character of infinity type (1, 1), divided by the norm.
 
@@ -5049,7 +5049,7 @@ Assume p ∤ N, so f has good reduction at p and ε_f(p) = 1. The Hasse bound |a
 
 ([The Birch and Swinnerton-Dyer formula for elliptic curves of analytic rank one](https://arxiv.org/abs/1512.06894v1), §5.1.5, Proposition 5.1.6, p. 34; [Shimura curves and special values of p-adic L-functions](https://infoscience.epfl.ch/server/api/core/bitstreams/c151dcd9-ff05-4c82-90d5-de19eec6f189/content), §8.6, Proposition 8.12, p. 4239.)
 
-*Needs:* TauCetiRoadmap.EllipticCurves Layer 3, AutomorphicGaloisRepresentations §4.2 `Hilbert Ramanujan–Petersson`.
+*Needs:* TauCetiRoadmap.EllipticCurves §3.4, AutomorphicGaloisRepresentations §4.2 `Hilbert Ramanujan–Petersson`.
 
 ### 9.8 In weight two the p-adic Abel–Jacobi map is the formal logarithm
 

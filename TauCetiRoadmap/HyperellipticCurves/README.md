@@ -912,7 +912,7 @@ trivial; global minimal models **always exist over a principal ideal domain**, i
 `ℤ` (`exists_isGlobalMinimal`; patch the local minimal changes of coordinates `(M_v, e_v, t_v)` at the finitely many primes
 where the model is not minimal: `e` with the prescribed valuations exists because the ideal is
 principal, `M` because the lattice with the prescribed localisations `M_v O_v²` is free, and `t`
-by approximation, as the [elliptic curves roadmap](../EllipticCurves/README.md) Layer 4.5b does
+by approximation, as the [elliptic curves roadmap](../EllipticCurves/README.md) §4.5b.2 does
 for `VariableChange`, with `𝒢_g(O_v)` in place of `VariableChange O_v`;
 Liu, *Global Weierstrass equations*, arXiv:2109.07318v3, Lemma 2.3 and Remark 2.5,
 p. 5, give the geometric patching route for hyperelliptic curves of genus at least two
