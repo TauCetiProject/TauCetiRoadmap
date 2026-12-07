@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import pathlib
@@ -161,6 +162,19 @@ def worker_read(text: str) -> tuple[dict[str, tuple[str, list[str], list[str]]],
         for n in left.values():
             n.difference_update(ready)
     return items, problems
+
+
+def fp_from_material(data: dict) -> str:
+    """`fp` recomputed from a `--material` object alone, by the recipe of goals/README.md, after checking
+    each piece against the SHA-256 its `parts` entry gives."""
+    ctx = data["context"]
+    layer = ctx["layer_introduction"] + ("\n\n" + ctx["dependencies"] if ctx["dependencies"] else "")
+    pieces = [("rule", str(data["fp_rule"])), ("opening", ctx["opening"]), ("layer", layer), ("text", data["text"])]
+    pieces += [(f"lean {d['name']}", d["signature"]) for d in data["lean"]]
+    assert [p["label"] for p in data["parts"]] == [label for label, _t in pieces], data["parts"]
+    for part, (_label, text) in zip(data["parts"], pieces):
+        assert part["sha256"] == hashlib.sha256(text.encode("utf-8")).hexdigest(), part
+    return hashlib.sha256("\n\x1e\n".join(t for _l, t in pieces).encode("utf-8")).hexdigest()
 
 
 def goal(*roots: tuple[str, list[str] | None], exclude=(), description="A goal.",
@@ -1420,6 +1434,132 @@ public theorem same (n : Nat) : n = n := rfl
         out = self.base / "at-head"
         gg.checkout_at(root, "HEAD", out)
         return out
+
+    def material_tree(self, name: str) -> pathlib.Path:
+        """Fp (layer introductions, Dependencies, `Suggested.lean`), a lettered roadmap, a numbered item that
+        only a citation names, and an archived roadmap beside its active namesake."""
+        lettered = "# Roadmap: lettered\n\nOpening.\n\n## Layer A: finite\n\nEvery object here is finite.\n\n" \
+                   "### A.1 First\n\nA thing.\n\n### Dependencies\n\nNone.\n"
+        alpha = "# Roadmap: alpha\n\n## Layer 1: base\n\n### 1.1 First\n\n1. The first claim.\n" \
+                "2. The second claim.\n\n### 1.2 Base\n\n*Needs:* 1.1.\n"
+        client = "# Roadmap: client\n\n### 1.1 Uses\n\n*Needs:* Alpha §1.1.2.\n\n### 1.2 Other (C7)\n"
+        root = self.tree(name, {"Fp": FINGERPRINTED, "Let": lettered, "Alpha": alpha, "Client": client,
+                                "Lattices": LATTICES_NEW}, {"Lattices": LATTICES_OLD},
+                         metadata={"Completed/Lattices": 'topic = "math.NT"\nid = "LatticesWithForms"\n'})
+        (root / "TauCetiRoadmap" / "Fp" / "Suggested.lean").write_text(SUGGESTED, encoding="utf-8")
+        return root
+
+    def test_section_material(self) -> None:
+        root = self.material_tree("material")
+        tree = gg.GoalTree(root)
+
+        def material(key: str) -> dict:
+            return gg.section_material(tree, *gg.find_item(tree, key), "c0ffee")
+
+        fp = material("Fp.2.1")
+        self.assertEqual(fp["schema"], "tauceti-section-material/v1")
+        self.assertEqual((fp["key"], fp["section"], fp["roadmap"], fp["roadmap_commit"], fp["title"], fp["line"]),
+                         ("Fp.2.1", {"focus": "Fp", "id": "Fp.2.1"},
+                          {"id": "Fp", "path": "TauCetiRoadmap/Fp", "archived": False}, "c0ffee", "Norms", 25))
+        self.assertEqual(fp["text"], "### 2.1 Norms\n\n`unit_eq` holds.")
+        self.assertEqual(fp["context"], {
+            "opening": "# Roadmap: fingerprints\n\n## Conventions\n\nRings are commutative.",
+            "layer_introduction": "## Layer 2: norms",
+            "dependencies": "### Dependencies\n\nLayer 1 throughout."})
+        self.assertEqual(fp["lean"], [{"name": "Fp.unit_eq", "signature": "namespace Fp\ntheorem unit_eq {R : Type} "
+                                                                           "[CommRing R] (u : R) : u = u"}])
+        self.assertEqual((fp["needs"], fp["held"], fp["pins_exhaustive"]), (["Fp.1.1", "Fp.1.2"], [], False))
+        self.assertEqual([p["label"] for p in fp["parts"]], ["rule", "opening", "layer", "text", "lean Fp.unit_eq"])
+        self.assertEqual((fp["fp_rule"], fp["fp_shown"]), (1, fp["fp"][:12]))
+        items = self.items(gg.items_text(gg.Closure(tree, [(tree.roadmap("Fp"), None)]), "Fp", {"description": "d"}))
+        self.assertEqual(items["Fp.2.1"]["fp"], fp["fp_shown"])
+        # a section of a layer with an introduction of its own; a section under a lettered layer
+        self.assertEqual(material("Fp.1.2")["context"]["layer_introduction"], "## Layer 1: units\n\nUnits first.")
+        self.assertEqual(material("Let.A.1")["context"], {
+            "opening": "# Roadmap: lettered\n\nOpening.",
+            "layer_introduction": "## Layer A: finite\n\nEvery object here is finite.",
+            "dependencies": "### Dependencies\n\nNone."})
+        # an item of a numbered list that only a citation names owns no lines of its own: its text is its span
+        cited = material("Alpha.1.1.2")
+        self.assertEqual((cited["text"], cited["line"], cited["needs"]), ("2. The second claim.", 8, []))
+        self.assertEqual(material("Client.1.1")["needs"], ["Alpha.1.1.2"])
+        # an archived roadmap: done by archival, needing nothing, under its own area heading
+        old = material("LatticesWithForms.1.2")
+        self.assertEqual((old["section"], old["roadmap"], old["needs"]),
+                         ({"focus": "Completed/Lattices", "id": "LatticesWithForms.1.2"},
+                          {"id": "LatticesWithForms", "path": "Completed/Lattices", "archived": True}, []))
+        self.assertEqual(material("Lattices.1.2")["needs"], ["Alpha.1.2", "Lattices.1.1"])
+        # the JSON alone gives `fp`, for every item
+        graph = gg.stated_graph(tree)
+        units = [(graph, u) for u in graph.units]
+        archived = gg.Closure(tree, [(tree.roadmap("LatticesWithForms"), None)])
+        units += [(archived, u) for u in archived.units]
+        for g, u in units:
+            data = gg.section_material(tree, g, u, None)
+            self.assertEqual(fp_from_material(data), data["fp"], data["key"])
+            self.assertEqual(data["fp"], tree.fingerprint(u), data["key"])
+        self.assertEqual(len(units), 14)
+        # the recipe of goals/README.md, as written there
+        readme = (gg.ROOT / gg.GOAL_DIR / "README.md").read_text(encoding="utf-8")
+        recipe = re.search(r"^## What a section asks for\n.*?^```python\n(.*?)^```$", readme, re.M | re.S)
+        exec(recipe.group(1), {"m": fp, "sha256": hashlib.sha256})
+
+    def test_section_material_command(self) -> None:
+        root = self.material_tree("material-command")
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        head = subprocess.run(git + ["rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        run = self.command(root)
+        readme = root / "TauCetiRoadmap" / "Fp" / "README.md"
+        readme.write_text(FINGERPRINTED.replace("`unit_eq` holds.", "`unit_eq` holds, and more."), encoding="utf-8")
+        before = sorted(p for p in root.rglob("*") if ".git" not in p.parts)
+
+        code, output = run("--material", "Fp.2.1")
+        self.assertEqual(code, 0, output)
+        now = json.loads(output)
+        self.assertEqual((now["roadmap_commit"], now["text"]), (head, "### 2.1 Norms\n\n`unit_eq` holds, and more."))
+        self.assertEqual(fp_from_material(now), now["fp"])
+        # `--at` reads the commit, and names it in full
+        code, output = run("--material", "Fp.2.1", "--at", "HEAD")
+        self.assertEqual(code, 0, output)
+        then = json.loads(output)
+        self.assertEqual((then["roadmap_commit"], then["text"]), (head, "### 2.1 Norms\n\n`unit_eq` holds."))
+        self.assertNotEqual(then["fp"], now["fp"])
+        self.assertEqual(fp_from_material(then), then["fp"])
+        self.assertEqual(json.loads(run("--material", "LatticesWithForms.1.1", "--at", head[:10])[1])["roadmap"],
+                         {"id": "LatticesWithForms", "path": "Completed/Lattices", "archived": True})
+        # an unknown key, a key that names no item or only an alias, a commit the repository lacks: one
+        # line, exit 1
+        for args, message in ((["Omega.1.1"], "error: Omega.1.1: no roadmap has the id 'Omega'"),
+                              (["Fp.7.7"], "error: Fp.7.7: TauCetiRoadmap/Fp/README.md defines no section or layer '7.7'"),
+                              (["Fp.Layer1"], "error: Fp.Layer1: TauCetiRoadmap/Fp/README.md:7 is not an item the "
+                                              "generator publishes"),
+                              (["Fp"], "error: Fp: a key is the roadmap's id and the item's id, `Area.1.1`"),
+                              (["Client.C7"], "error: Client.C7 is not an item's key: it is an alias of Client.1.2"),
+                              (["Fp.2.1", "--at", "no-such-commit"],
+                               "error: --at no-such-commit: not a commit of this repository")):
+            self.assertEqual(run("--material", *args), (1, message + "\n"), args)
+        self.assertEqual(run("--material")[0], 2)
+        self.assertEqual(sorted(p for p in root.rglob("*") if ".git" not in p.parts), before)
+        # `A1` and `Aα1` both serialize to `Fam.A1`
+        twice = self.tree("material-twice", {"Fam": "# Roadmap: fam\n\n### A1 One\n\n### Aα1 Two\n"})
+        code, output = self.command(twice)("--material", "Fam.A1")
+        self.assertEqual((code, output), (1, "error: Fam.A1 is ambiguous: it names TauCetiRoadmap/Fam/README.md:3 and "
+                                             "TauCetiRoadmap/Fam/README.md:5\n"))
+
+    def test_section_material_of_this_repository(self) -> None:
+        # every unit of every tenth roadmap of this checkout: the JSON alone gives the fingerprint
+        tree = gg.GoalTree(gg.ROOT)
+        every = sorted(tree.by_rel.values(), key=lambda rm: rm.rel)
+        count = 0
+        for rm in every[::10]:
+            for u in rm.units().values():
+                data = gg.fingerprint_material(tree.fingerprint, u)
+                self.assertEqual(fp_from_material(data), tree.fingerprint(u), f"{rm.rel}:{u.line}")
+                count += 1
+        self.assertGreater(count, 1000)
 
     def test_this_repository(self) -> None:
         tree = gg.GoalTree(gg.ROOT)

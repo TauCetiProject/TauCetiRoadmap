@@ -114,6 +114,51 @@ a section has one key in all of them: the check fails on a slug that names two d
 under one area heading in two lists, and on a section that two lists name differently. Every list,
 an umbrella's included, starts a slug with the roadmap's id, which archival keeps.
 
+## What a section asks for
+
+`python3 .github/scripts/gen_goals.py --material KEY [--at REV]` prints, as one JSON object, what the
+item whose slug is `KEY` (`ModularCurves.10.4`) asks for, for a reader that judges whether evidence
+completes it. It reads the roadmaps of this checkout, or with `--at` those of the commit `REV` of the
+local repository, and writes nothing. A key that no roadmap or README defines, one that two items would
+carry, an alias rather than the item's own key, or the id of something that is not an item (a layer
+that has sections) exits 1 with one line on standard error. An item of an archived roadmap works. The
+object, schema `tauceti-section-material/v1`:
+
+- `schema`, `key`; `section`, `{focus, id}` as a worker's target marker names it: the area heading
+  of the item in a list (`Completed/NAME` for an archived roadmap) and the slug;
+- `roadmap`, `{id, path, archived}`; `roadmap_commit`, the commit read in full: `REV`, or `HEAD` of
+  this checkout (`null` outside a repository), whose working tree is read as it stands;
+- `fp`, the whole fingerprint, `fp_shown`, its first 12 hex digits as the lists show it, and
+  `fp_rule`;
+- `title` and `line`, the README line that defines the item;
+- `text`, the item's own text, and `context`: `opening`, `layer_introduction` and `dependencies` (the
+  layer's `Dependencies` subsections, joined by a blank line), each `""` when there is none, exactly
+  as the fingerprint reads them;
+- `needs`, the keys of the items it states it needs, before any edge is set aside for a cycle, and
+  `held`, why the reader holds it (empty when it does not);
+- `lean`, `[{name, signature}]`, the `Suggested.lean` declarations its text names, in the file's
+  order, each signature as the fingerprint reads it;
+- `parts`, `[{label, sha256}]`, the pieces the fingerprint hashes, in order: `rule`, `opening`,
+  `layer`, `text`, then `lean NAME` for each entry of `lean`;
+- `pins_exhaustive`, always `false`: reserved for a roadmap that states that a section's pins in
+  `Suggested.lean` are its whole obligation, which none does yet.
+
+`fp` is recomputed from the object alone. The pieces are the strings `str(fp_rule)`; `opening`;
+the layer piece, `layer_introduction` followed, when `dependencies` is not empty, by `"\n\n"` and
+`dependencies`; `text`; and the `signature` of each entry of `lean`. Each piece's SHA-256 over its
+UTF-8 bytes is its entry of `parts`, and `fp` is the SHA-256 of the pieces joined by
+`"\n\x1e\n"`:
+
+```python
+c = m["context"]
+layer = c["layer_introduction"] + ("\n\n" + c["dependencies"] if c["dependencies"] else "")
+pieces = [str(m["fp_rule"]), c["opening"], layer, m["text"]] + [d["signature"] for d in m["lean"]]
+assert sha256("\n\x1e\n".join(pieces).encode()).hexdigest() == m["fp"]
+```
+
+An item of an active roadmap takes about fifty seconds, since its key and needs are read from the
+stated graph of every roadmap; one of an archived roadmap, a few.
+
 ## An example
 
 This directory holds no goal yet. A goal of two sections of one roadmap, as it would be written:

@@ -244,7 +244,9 @@ class Fingerprints:
             rows = [no for no in rows if rm.owner[no] is u]
         return normalized("\n".join(lines[no - 1] for no in rows))
 
-    def layer_text(self, u: Unit) -> str:
+    def layer_parts(self, u: Unit) -> tuple[str, list[str]]:
+        """The introduction of the unit's layer and each of that layer's `Dependencies` subsections, in the
+        README's order; ("", []) for a unit in no layer."""
         rm = u.roadmap
         units, layers = rm.units(), self.layers(rm)
 
@@ -253,17 +255,21 @@ class Fingerprints:
 
         layer = innermost(u.line, skip=u.line)
         if layer is None:
-            return ""
+            return "", []
         line, end = layer
         lines = rm.readme.lines
         first = min([no for no in units if line < no <= end] + [no for no, _e in layers if line < no <= end],
                     default=end + 1)
-        parts = [normalized("\n".join(lines[line - 1:first - 1]))]
+        deps = []
         for no, _lvl, a, b in rm.dependency_subsections():
             # in the layer's own text: no section or nested layer holds the subsection
             if innermost(no) == layer and (rm.owner[no] is None or rm.owner[no].line <= line):
-                parts.append(normalized(rm.readme.text[rm.readme.starts[no - 1]:b]))
-        return "\n\n".join(parts)
+                deps.append(normalized(rm.readme.text[rm.readme.starts[no - 1]:b]))
+        return normalized("\n".join(lines[line - 1:first - 1])), deps
+
+    def layer_text(self, u: Unit) -> str:
+        intro, deps = self.layer_parts(u)
+        return "\n\n".join([intro, *deps])
 
     def signatures(self, u: Unit) -> list[str]:
         """The full names of the `Suggested.lean` declarations the unit's own text names, in the file's order."""
@@ -277,7 +283,13 @@ class Fingerprints:
         return (self.opening(u.roadmap), self.layer_text(u), self.own_text(u),
                 FP_SEP.join(sigs[f] for f in self.signatures(u)))
 
+    def labelled(self, u: Unit) -> list[tuple[str, str]]:
+        """The pieces the fingerprint hashes, in order, each with its label: `rule`, `opening`, `layer`,
+        `text`, then `lean NAME` for each signature (`signatures`)."""
+        sigs = self.lean(u.roadmap)[0]
+        return [("rule", str(FP_RULE)), ("opening", self.opening(u.roadmap)), ("layer", self.layer_text(u)),
+                ("text", self.own_text(u))] + [(f"lean {f}", sigs[f]) for f in self.signatures(u)]
+
     def __call__(self, u: Unit) -> str:
-        *text, lean = self.parts(u)
-        text = FP_SEP.join([str(FP_RULE), *text] + ([lean] if lean else []))
+        text = FP_SEP.join(piece for _label, piece in self.labelled(u))
         return hashlib.sha256(text.encode("utf-8")).hexdigest()

@@ -155,6 +155,12 @@ conventions changes all of that roadmap's.
   and always exits zero: it is for a reviewer to read.
   `--items FILE` prints the items file of a goal file kept anywhere, such as
   the example in `goals/README.md`, and writes nothing.
+  `--material KEY [--at REV]` prints, as JSON (`tauceti-section-material/v1`,
+  described in `goals/README.md`), what the item `KEY` asks for: its text, the
+  inherited text and `Suggested.lean` signatures its fingerprint hashes, the
+  SHA-256 of each piece hashed, its stated needs and holds; with `--at`, as the
+  commit `REV` of the local repository has them. It writes nothing; a key that
+  names no item, or two, exits non-zero.
 
 [`goals.yml`](../workflows/goals.yml) runs `test_gen_goals.py` and the check on
 pull requests that touch them and uploads the graph as an artifact; on every
@@ -163,7 +169,8 @@ goal the change makes invalid but not on items files it leaves stale, and puts
 `--changed BASE` in the job summary. `sync-main.yml` regenerates the goals'
 files on `main` with the umbrellas. The
 check reads the umbrellas too, about twenty seconds with `GRH`; `stated_graph`, the dependencies
-of every unit of the checkout, about fifty.
+of every unit of the checkout, about fifty, which is most of what `--material` takes for an item of an
+active roadmap.
 
 ## `check_sections.py`
 

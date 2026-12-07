@@ -68,20 +68,23 @@ a slug with the roadmap's id, an umbrella's included.
                                                         # have), whatever the generated files say
     python3 .github/scripts/gen_goals.py --items FILE   # the items file of the goal file FILE, which
                                                         # may be anywhere, on standard output
+    python3 .github/scripts/gen_goals.py --material KEY [--at REV]  # what the item KEY asks for,
+                                                        # as JSON (`section_material`), here or at REV
 
 The pieces, for other tools: `stated_graph` reads the dependencies of every unit of the checkout,
 `members` cuts a goal's units from such a graph, `Closure` is a goal's units with the needs that
-order them, `items_text` renders a closure as an items file, `Fingerprints` fingerprints a unit and
-`changed_sections` compares two checkouts.
+order them, `items_text` renders a closure as an items file, `Fingerprints` fingerprints a unit,
+`changed_sections` compares two checkouts and `section_material` gives what one item asks for.
 
-It reads only this checkout (with `--changed`, also the local repository's history) and needs Python
-3.11 or later, for `tomllib`.
+It reads only this checkout (with `--changed` and `--at`, also the local repository's history) and needs
+Python 3.11 or later, for `tomllib`.
 """
 
 from __future__ import annotations
 
 import collections
 import difflib
+import hashlib
 import json
 import pathlib
 import re
@@ -744,6 +747,116 @@ def graph_json(tree: GoalTree, graph: Closure) -> dict:
     }
 
 
+MATERIAL_SCHEMA = "tauceti-section-material/v1"
+
+
+def find_item(tree: GoalTree, key: str) -> tuple[Closure, Unit]:
+    """The closure in which the item whose slug is `key` is named, and its unit: the stated graph, or for a
+    unit of an archived roadmap the closure of that roadmap. A key that names no item, or several, is a
+    `GoalError`."""
+    rid, _dot, rest = key.partition(".")
+    rms = [rm for rm, i in tree.id_of.items() if i == rid]
+    if len(rms) != 1 or not rest:
+        raise GoalError(f"{key}: " + (f"no roadmap has the id {rid!r}" if not rms else
+                                      f"the id {rid!r} names {' and '.join(rm.rel for rm in rms)}"
+                                      if rest else "a key is the roadmap's id and the item's id, `Area.1.1`"))
+    rm = rms[0]
+    graphs = ([lambda: Closure(tree, [(rm, None)])] if rm.completed else []) + [lambda: stated_graph(tree)]
+    seen = []
+    for make in graphs:
+        try:
+            graph = make()
+        except GoalError as e:
+            twice = f"two items would be named {key}: "
+            raise GoalError(f"{key} is ambiguous: it names {str(e)[len(twice):]}" if str(e).startswith(twice)
+                            else f"{key}: {e}") from None
+        by_slug = {s: u for u, s in graph.slug.items()}
+        if key in by_slug:
+            return graph, by_slug[key]
+        seen.append(graph)
+    alias = sorted({s for g in seen for u, s in g.slug.items()
+                    if u.roadmap is rm and any(gu.make_slug(rid, "section", a) == key for a in g.aliases[u])})
+    if alias:
+        raise GoalError(f"{key} is not an item's key: it is an alias of {' and '.join(alias)}")
+    layer = rest[len("Layer"):] if rest.startswith("Layer") and rest[len("Layer"):] else None
+    found = tree.resolve(rm, "layer", layer) if layer else tree.resolve(rm, "section", rest, bare=True)
+    if found is not None or (layer and layer_span(rm, layer)):
+        line = found[0].line if found else layer_span(rm, layer)[0]
+        raise GoalError(f"{key}: {rm.rel}/README.md:{line} is not an item the generator publishes")
+    raise GoalError(f"{key}: {rm.rel}/README.md defines no section or layer {rest!r}")
+
+
+def fingerprint_material(fps: Fingerprints, u: Unit) -> dict:
+    """The part of `section_material` that `fps` alone gives: the unit's fingerprint, the text it hashes,
+    and the label and SHA-256 of each piece hashed (`Fingerprints.labelled`)."""
+    sigs = fps.lean(u.roadmap)[0]
+    intro, deps = fps.layer_parts(u)
+    fp = fps(u)
+    return {
+        "fp": fp,
+        "fp_shown": fp[:FP_SHOWN],
+        "fp_rule": FP_RULE,
+        "text": fps.own_text(u),
+        "context": {"opening": fps.opening(u.roadmap), "layer_introduction": intro,
+                    "dependencies": "\n\n".join(deps)},
+        "lean": [{"name": f, "signature": sigs[f]} for f in fps.signatures(u)],
+        "parts": [{"label": label, "sha256": hashlib.sha256(piece.encode("utf-8")).hexdigest()}
+                  for label, piece in fps.labelled(u)],
+    }
+
+
+def section_material(tree: GoalTree, graph: Closure, u: Unit, commit: str | None) -> dict:
+    """What one item asks for, as `--material` prints it: its key and place, the commit read, what its
+    fingerprint hashes (`fingerprint_material`), its stated needs and why the reader holds it."""
+    rm = u.roadmap
+    fp = fingerprint_material(tree.fingerprint, u)
+    return {
+        "schema": MATERIAL_SCHEMA,
+        "key": graph.slug[u],
+        "section": {"focus": graph.area_of(u), "id": graph.slug[u]},
+        "roadmap": {"id": tree.id_of[rm], "path": rm.rel, "archived": rm.completed},
+        "roadmap_commit": commit,
+        **{k: fp[k] for k in ("fp", "fp_shown", "fp_rule")},
+        "title": graph.title(u),
+        "line": u.line,
+        **{k: fp[k] for k in ("text", "context")},
+        "needs": [graph.slug[v] for v in graph.stated_edges[u]],
+        "held": list(graph.holds.get(u, ())),
+        **{k: fp[k] for k in ("lean", "parts")},
+        "pins_exhaustive": False,
+    }
+
+
+def material(key: str, at: str | None) -> int:
+    """`--material KEY [--at REV]`: the item's material (`section_material`) as JSON on standard output,
+    read from this checkout or from the commit REV of the local repository; exit 1 with one line on an
+    unknown or ambiguous key or one that names no item."""
+    def rev(r: str) -> str | None:
+        got = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", f"{r}^{{commit}}"],
+                             capture_output=True, text=True)
+        return got.stdout.strip() if got.returncode == 0 else None
+
+    try:
+        if at is None:
+            tree = GoalTree(ROOT)
+            graph, u = find_item(tree, key)
+            data = section_material(tree, graph, u, rev("HEAD"))
+        else:
+            commit = rev(at)
+            if commit is None:
+                raise GoalError(f"--at {at}: not a commit of this repository")
+            with tempfile.TemporaryDirectory() as tmp:
+                checkout_at(ROOT, commit, pathlib.Path(tmp))
+                tree = GoalTree(pathlib.Path(tmp), strict=False)
+                graph, u = find_item(tree, key)
+                data = section_material(tree, graph, u, commit)
+    except GoalError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    print(json.dumps(data, ensure_ascii=False, indent=1))
+    return 0
+
+
 def goal_paths(root: pathlib.Path) -> list[pathlib.Path]:
     return sorted(p for p in (root / GOAL_DIR).glob("*.toml") if p.name != EXCEPTIONS)
 
@@ -988,6 +1101,8 @@ def validate(base: str | None) -> int:
 
 def main(argv: list[str]) -> int:
     graph_file = extra = None
+    if argv[:1] == ["--material"] and (len(argv) == 2 or len(argv) == 4 and argv[2] == "--at"):
+        return material(argv[1], argv[3] if len(argv) == 4 else None)
     if argv[:1] in (["--graph"], ["--changed"], ["--validate"]) and len(argv) == 2:
         mode, graph_file = argv
     elif argv == ["--validate"]:
@@ -996,7 +1111,7 @@ def main(argv: list[str]) -> int:
         mode, extra = argv[0], pathlib.Path(argv[1]).resolve()
     elif len(argv) > 1 or (argv and argv[0] not in ("--fix", "--stats")):
         print(f"usage: python3 {SCRIPT} [--fix | --stats | --graph FILE | --changed BASE | --validate [BASE] | "
-              "--items FILE]", file=sys.stderr)
+              "--items FILE | --material KEY [--at REV]]", file=sys.stderr)
         return 2
     else:
         mode = argv[0] if argv else "check"
