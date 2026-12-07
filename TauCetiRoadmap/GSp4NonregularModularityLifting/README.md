@@ -1372,7 +1372,7 @@ The construction has the following interfaces.
 
 Do not strengthen residual matching to p-adic matching in a way that would assume the conclusion. Near adequacy (A2) is OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.3, strong residual oddness (A4) is PotentialAutomorphyInfrastructurePartII PL.4, GSp₄-reasonableness (B2) is OrdinaryAutomorphicFormsAndModularityLiftingPartII §5.2 and tidiness (B3) is ArithmeticGaloisRepresentations §7.11; each is a separate imported predicate with one supplier.
 
-*Needs:* §10.1; ArithmeticGaloisRepresentations §§7.3–7.5, 7.9–7.12; OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.3 (the dyadic ordinary-support contract); OrdinaryAutomorphicFormsAndModularityLiftingPartII §5.2 (the symplectic component-support contract); PotentialAutomorphyInfrastructurePartII PL.4; LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p).
+*Needs:* §10.1; ArithmeticGaloisRepresentations §§7.3–7.5, 7.9–7.12; OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.3 (the dyadic ordinary-support contract); OrdinaryAutomorphicFormsAndModularityLiftingPartII §5.2 (the symplectic component-support contract); PotentialAutomorphyInfrastructurePartII Layer 5; LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p).
 
 ### 11.3 Multiplicity one at a nonzero regular point
 
