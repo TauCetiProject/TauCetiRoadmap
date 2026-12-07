@@ -47,6 +47,10 @@ in its own supplier contracts.
    model category; the monoid axiom and model structures on monoids, modules and commutative monoids;
    simplicial model categories, the realization of simplicial objects and homotopy colimits by Reedy
    cofibrant weights.
+8. [**EnrichedHomotopyTheory**](EnrichedHomotopyTheory/README.md): Dwyer–Kan equivalences of categories
+   enriched in a monoidal model category; the Dwyer–Kan model structure on small enriched categories, its
+   fibrant objects and fibrations; projective and injective model structures on enriched diagram categories
+   and their invariance.
 
 ## Scope and boundaries
 
