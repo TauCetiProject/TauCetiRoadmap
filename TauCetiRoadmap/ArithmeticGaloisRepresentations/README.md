@@ -5071,7 +5071,7 @@ CFSGBasicProperties T1–T2). Identify `SU_1 = 1` directly, and compute the exce
 projective groups separately. The comparison with a derived central quotient carries the valid
 range: the nonsimple exceptional projective groups need not equal those derived quotients.
 *Needs:* finite fields, matrix groups and finite-dimensional Hermitian forms;
-CFSGStatement L1–L3's carriers and validity; CFSGBasicProperties T1–T2's fixed-point root
+CFSGStatement Layers 1–3's carriers and validity; CFSGBasicProperties T1–T2's fixed-point root
 calculus and supplied simplicity; Mathlib `Matrix.ProjectiveSpecialLinearGroup.rank_two_simple'`
 for rank two. This target owns the matrix model, centre, quotient and comparison.
 
