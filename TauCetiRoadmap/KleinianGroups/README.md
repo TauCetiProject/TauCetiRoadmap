@@ -25,9 +25,9 @@ isometries of hyperbolic 3-space with Möbius transformations; on Polylogarithms
 formula of the Möbius action, and PolylogarithmFunctions, for the dilogarithm values behind the
 integrals; and on AdelicAlgebraicGroups and EndoscopicTransferAndUnitaryTraceComparison, whose
 Tamagawa measures, strong approximation and Tamagawa number one give Humbert's formula.
-AdelicAlgebraicGroups and ArithmeticLocallySymmetricSpaces cite its Bianchi discreteness and its
-proper action, and the BianchiModularForms and MaassForms roadmaps, in review, use its Bianchi
-groups, domains and covolumes.
+AdelicAlgebraicGroups §3.4 also supplies the arithmetic discreteness behind its Bianchi groups.
+ArithmeticLocallySymmetricSpaces cites its proper action, and the BianchiModularForms and
+MaassForms roadmaps, in review, use its Bianchi groups, domains and covolumes.
 
 ## How to read the build
 
@@ -640,8 +640,6 @@ Layers 1, 3 and 4; GeometricTopology §7.1 for §5.2.
 
 ## Downstream consumers
 
-- **AdelicAlgebraicGroups** cites `isDiscrete_bianchi` (§3.2) as its imaginary-quadratic
-  application of AdelicAlgebraicGroups §3.4.
 - **ArithmeticLocallySymmetricSpaces** cites `properlyDiscontinuousSMul_of_discrete` (§1.1) as
   its outbound proper-action boundary.
 - **BianchiModularForms** and **MaassForms** use `bianchi`, the Bianchi domains and the
