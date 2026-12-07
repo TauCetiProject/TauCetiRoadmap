@@ -224,24 +224,25 @@ def IsNondegenerateBoxPoint {d : ℕ} (F : Finset (Fin d → ℝ)) (x : Fin d �
   x ∈ latticePoints d ∧ ∃ μ : (Fin d → ℝ) → ℝ, ∑ y ∈ F, μ y = 1 ∧ ∑ y ∈ F, μ y • y = x ∧
     ∀ y ∈ F, ∀ n : ℤ, μ y ≠ n
 
-/-- 4.1 Index reduction in the stars of box points. Let `K` be a regular lattice triangulation of
-a full-dimensional lattice polytope `P`, with vertices listed without repetition by `w`. Let
+/-- 4.1 Index reduction in the stars of box points. Let `K` be a lattice triangulation of a
+full-dimensional lattice polytope `P`, with vertices listed without repetition by `w`. Let
 `F i` be faces of `K`, each with a non-degenerate box point, such that no face of `K` contains
-two of them. For every positive multiple `c` of `(d + 1)!` there is a regular lattice
-triangulation `K'` of `c • P` refining `c K`, equal to the canonical refinement on every face of
-`K` outside the closed stars of the `F i`, in which every full-dimensional simplex lying in
-`c • conv s` for a face `s` of such a closed star has index smaller than that of `s`. -/
+two of them. For every positive multiple `c` of `(d + 1)!` there is a lattice triangulation `K'`
+of `c • P` refining `c K`, regular when `K` is regular, equal to the canonical refinement on
+every face of `K` outside the closed stars of the `F i`, in which every full-dimensional simplex
+lying in `c • conv s` for a face `s` of such a closed star has index smaller than that of `s`. -/
 theorem exists_refinement_latticeIndex_lt {d : ℕ} {P : Set (Fin d → ℝ)}
     (hP : IsLatticePolytope P) (hPint : (interior P).Nonempty)
     {K : Geometry.SimplicialComplex ℝ (Fin d → ℝ)} (hK : IsLatticeTriangulation K P)
-    (hreg : IsRegularTriangulation K) {n : ℕ} (w : Fin n → (Fin d → ℝ))
+    {n : ℕ} (w : Fin n → (Fin d → ℝ))
     (hw : Function.Injective w) (hwK : Set.range w = K.vertices) {N : ℕ}
     (F : Fin N → Finset (Fin d → ℝ)) (hF : ∀ i, F i ∈ K.faces)
     (hdisj : ∀ i j, i ≠ j → F i ∪ F j ∉ K.faces)
     (hbox : ∀ i, ∃ x, IsNondegenerateBoxPoint (F i) x) {c : ℕ} (hc : 0 < c)
     (hdc : (d + 1).factorial ∣ c) :
     ∃ K' : Geometry.SimplicialComplex ℝ (Fin d → ℝ),
-      IsLatticeTriangulation K' ((c : ℝ) • P) ∧ IsRegularTriangulation K' ∧
+      IsLatticeTriangulation K' ((c : ℝ) • P) ∧
+      (IsRegularTriangulation K → IsRegularTriangulation K') ∧
       (∀ s' ∈ K'.faces, ∃ s ∈ K.faces,
         convexHull ℝ (s' : Set (Fin d → ℝ)) ⊆ (c : ℝ) • convexHull ℝ (s : Set (Fin d → ℝ))) ∧
       (∀ s ∈ K.faces, (∀ i, F i ∪ s ∉ K.faces) →
@@ -251,30 +252,36 @@ theorem exists_refinement_latticeIndex_lt {d : ℕ} {P : Set (Fin d → ℝ)}
         latticeIndex s' < latticeIndex s) := by
   sorry
 
-/-- 4.2 Index reduction. If a regular lattice triangulation of a full-dimensional lattice polytope
-`P` has all its indices at most `V`, with `V ≥ 2`, then some dilate `c • P`, `c ≥ 1`, has a
-regular lattice triangulation with all indices smaller than `V`. -/
+/-- 4.2 Index reduction. If a lattice triangulation `K` of a full-dimensional lattice polytope
+`P` has all its indices at most `V`, with `V ≥ 2`, then for some `c ≥ 1` the dilate `c K` has a
+refinement, a lattice triangulation of `c • P` regular when `K` is regular, with all indices
+smaller than `V`. -/
 theorem exists_regular_latticeIndex_lt {d : ℕ} {P : Set (Fin d → ℝ)}
     (hP : IsLatticePolytope P) (hPint : (interior P).Nonempty)
     {K : Geometry.SimplicialComplex ℝ (Fin d → ℝ)} (hK : IsLatticeTriangulation K P)
-    (hreg : IsRegularTriangulation K) {V : ℕ} (hV : 2 ≤ V)
-    (hle : ∀ s ∈ K.faces, latticeIndex s ≤ V) :
+    {V : ℕ} (hV : 2 ≤ V) (hle : ∀ s ∈ K.faces, latticeIndex s ≤ V) :
     ∃ c : ℕ, 0 < c ∧ ∃ K' : Geometry.SimplicialComplex ℝ (Fin d → ℝ),
-      IsLatticeTriangulation K' ((c : ℝ) • P) ∧ IsRegularTriangulation K' ∧
+      IsLatticeTriangulation K' ((c : ℝ) • P) ∧
+      (IsRegularTriangulation K → IsRegularTriangulation K') ∧
+      (∀ s' ∈ K'.faces, ∃ s ∈ K.faces,
+        convexHull ℝ (s' : Set (Fin d → ℝ)) ⊆ (c : ℝ) • convexHull ℝ (s : Set (Fin d → ℝ))) ∧
       ∀ s' ∈ K'.faces, latticeIndex s' < V := by
   sorry
 
-/-- 4.3 The prime case. If a regular lattice triangulation of a full-dimensional lattice polytope
-`P` has all its indices at most a prime `V`, then for every positive multiple `c` of `(d + 1)!`
-the dilate `c • P` has a regular lattice triangulation with all indices smaller than `V`. -/
+/-- 4.3 The prime case. If a lattice triangulation `K` of a full-dimensional lattice polytope `P`
+has all its indices at most a prime `V`, then for every positive multiple `c` of `(d + 1)!` the
+dilate `c K` has a refinement, a lattice triangulation of `c • P` regular when `K` is regular,
+with all indices smaller than `V`. -/
 theorem exists_regular_latticeIndex_lt_of_prime {d : ℕ} {P : Set (Fin d → ℝ)}
     (hP : IsLatticePolytope P) (hPint : (interior P).Nonempty)
     {K : Geometry.SimplicialComplex ℝ (Fin d → ℝ)} (hK : IsLatticeTriangulation K P)
-    (hreg : IsRegularTriangulation K) {V : ℕ} (hV : V.Prime)
-    (hle : ∀ s ∈ K.faces, latticeIndex s ≤ V) {c : ℕ} (hc : 0 < c)
+    {V : ℕ} (hV : V.Prime) (hle : ∀ s ∈ K.faces, latticeIndex s ≤ V) {c : ℕ} (hc : 0 < c)
     (hdc : (d + 1).factorial ∣ c) :
     ∃ K' : Geometry.SimplicialComplex ℝ (Fin d → ℝ),
-      IsLatticeTriangulation K' ((c : ℝ) • P) ∧ IsRegularTriangulation K' ∧
+      IsLatticeTriangulation K' ((c : ℝ) • P) ∧
+      (IsRegularTriangulation K → IsRegularTriangulation K') ∧
+      (∀ s' ∈ K'.faces, ∃ s ∈ K.faces,
+        convexHull ℝ (s' : Set (Fin d → ℝ)) ⊆ (c : ℝ) • convexHull ℝ (s : Set (Fin d → ℝ))) ∧
       ∀ s' ∈ K'.faces, latticeIndex s' < V := by
   sorry
 

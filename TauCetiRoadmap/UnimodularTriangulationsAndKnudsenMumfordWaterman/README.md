@@ -15,10 +15,10 @@ The headline theorems are these.
   that for every `m ≥ 1` the dilate `c m P` has a regular unimodular triangulation. Regular
   (coherent) means that the triangulation is the projection of the lower faces of a lifting of its
   vertices to heights.
-- *Index reduction.* If a regular lattice triangulation of a full-dimensional lattice polytope
-  has all its simplices of normalized volume at most `V ≥ 2`, some dilate has a regular lattice
-  triangulation with all normalized volumes below `V`; when `V` is prime, every positive multiple
-  of `(d + 1)!` is such a dilation factor.
+- *Index reduction.* If a lattice triangulation of a full-dimensional lattice polytope has all
+  its simplices of normalized volume at most `V ≥ 2`, then for some `c` the triangulation dilated
+  by `c` has a refinement with all normalized volumes below `V`, regular when the given one is
+  regular; when `V` is prime, every positive multiple of `(d + 1)!` is such a factor `c`.
 - *Canonical triangulations.* For every ordered lattice simplex `Δ` and `c ≥ 1`, slicing `c Δ`
   by the hyperplanes on which a sum of consecutive barycentric coordinates is an integer gives a
   regular triangulation whose simplices have the edge lattice of `Δ`; for a triangulation with
@@ -171,6 +171,14 @@ the hypothesis. The vertices of `K'` lie in `K.space`, since `{x}` is a face. Pu
 of `φ − g₀` there. There are finitely many faces and vertices of `K'`, so one `ε` serves for all.
 *Needs:* Mathlib `Geometry.SimplicialComplex`, `AffineMap`.
 
+**Checks.**
+- The strict inequality in `IsRegularTriangulation` matters: with `≤` every complex would be
+  regular (`ω = 0`, `g = 0`). The complex of seven triangles on `1 = (0, 0)`, `2 = (4, 0)`,
+  `3 = (0, 4)`, `4 = (1, 1)`, `5 = (2, 1)`, `6 = (1, 2)`, namely `456`, `125`, `154`, `236`, `265`,
+  `314`, `346`, is not regular: the conditions at the vertices `4`, `5`, `6` for the faces `125`,
+  `236`, `314` read `ω₄ − (ω₁ − ω₂)/4 − ω₅ > 0`, `ω₅ − (ω₂ − ω₃)/4 − ω₆ > 0` and
+  `ω₆ − (ω₃ − ω₁)/4 − ω₄ > 0`, and their sum is `0 > 0`.
+
 ### 2.2 Full regular triangulations
 
 Prove `exists_regular_full_triangulation`: every lattice polytope `P` has a regular lattice
@@ -210,8 +218,8 @@ claim is the first applied to the triangulation of 2.2. *Needs:* 1.1, 2.2; Mathl
   all of normalized area `1`, while the triangulation with only the four corners and one diagonal
   has two triangles of normalized area `4` each: a lattice triangulation that misses lattice points
   need not be unimodular.
-- In dimension three both claims fail: Reeve's tetrahedron (1.1) has only the trivial lattice
-  triangulation, which is full and of index `q`.
+- In dimension three both claims fail: Reeve's tetrahedron (1.1) with `q ≥ 2` has only the
+  trivial lattice triangulation, which is full and of index `q`.
 
 ### Examples
 
@@ -228,29 +236,27 @@ Layer 1; Mathlib.
 Prove `exists_canonical_triangulation`: for affinely independent lattice points `v 0, …, v k` and
 `c ≥ 1`, there is a regular lattice triangulation of `c • conv {v 0, …, v k}` whose faces are the
 canonical faces `canonicalFaces v c`, and every canonical cell has the same edge lattice and the
-same index as `{v 0, …, v k}`. (Haase–Paffenholz–Piechnik–Santos, Definition 4.9, Lemma 4.10 and
-Theorem 4.11 (2); regularity by the weights of the proof of Theorem 2.4.)
+same index as `{v 0, …, v k}`. (Haase–Paffenholz–Piechnik–Santos, Definition 4.9 and Lemma 4.10;
+the equal index is the remark after Definition 4.9 and the equal edge lattice Lemma 4.24 (1);
+regularity by the weights of the proof of Theorem 2.4.)
 
 Route. The map `x ↦ Σ x i • v i` is an affine isomorphism from the hyperplane `Σ x i = c` onto the
 affine span of `c Δ`, carrying the scaled standard simplex onto `c Δ`; it is injective because
-the `v i` are affinely independent. So it suffices to treat the Kuhn cells. In the partial sums
-`z_j = x_0 + ⋯ + x_j` (`j < k`) the scaled standard simplex is `0 ≤ z_0 ≤ ⋯ ≤ z_(k−1) ≤ c` and the
-Kuhn cells are the Freudenthal simplices `z, z + e_(σ 0), …, z + e_(σ 0) + ⋯ + e_(σ (k−1))` with
-integer `z`, lying in it. A point `y` of the region lies in the cell with base `⌊y⌋` and `σ`
-ordering the fractional parts decreasingly: `y = ⌊y⌋ + Σ_t (f_(σ t) − f_(σ (t+1))) (e_(σ 0) + ⋯ +
-e_(σ t))` with `f_(σ k) = 0`, a convex combination. The cell of `y` is determined by `⌊y⌋` and by
-the order of the fractional parts, and two cells meet in the face given by the common points
-with the ties of both orders, so the cells form a triangulation; this is the statement recorded in
-TopologicalCombinatorics §1.1 in prose. The cells are the closures of the regions of the
-arrangement of the hyperplanes `z_j ∈ ℤ`, `z_j − z_i ∈ ℤ`, that is `x_i + ⋯ + x_j ∈ ℤ` (Lemma
-4.10). Regularity: the weight `Σ_(i ≤ j) (x_i + ⋯ + x_j)²` is affine on each cell, since every
-grid point of a cell lies on one of two consecutive hyperplanes of each family, and it is strictly
-convex across every wall, which lies in a hyperplane of some family (the proof of Theorem 2.4).
+the `v i` are affinely independent. So it suffices to treat the Kuhn cells, which triangulate the
+scaled standard simplex by TopologicalCombinatorics §1.1: their union is the simplex and two of
+them meet in a common face. In the partial sums `z_j = x_0 + ⋯ + x_j` (`j < k`) the scaled
+standard simplex is `0 ≤ z_0 ≤ ⋯ ≤ z_(k−1) ≤ c`, the Kuhn cells are the Freudenthal simplices
+`z, z + e_(σ 0), …, z + e_(σ 0) + ⋯ + e_(σ (k−1))` with integer `z`, and they are the closures of
+the regions of the arrangement of the hyperplanes `z_j ∈ ℤ`, `z_j − z_i ∈ ℤ`, that is
+`x_i + ⋯ + x_j ∈ ℤ` (Lemma 4.10). Regularity: the weight `Σ_(i ≤ j) (x_i + ⋯ + x_j)²` is affine
+on each cell, since every grid point of a cell lies on one of two consecutive hyperplanes of each
+family, and it is strictly convex across every wall, which lies in a hyperplane of some family
+(the proof of Theorem 2.4).
 Index: the consecutive vertices of a cell differ by the images `v j − v (j+1)` of the steps, each
 `j < k` once, so the edge lattice of a cell is the group generated by the `v j − v (j+1)`, which
 is the edge lattice of `Δ`; the direction spaces are equal, hence so are the indices.
-*Needs:* TopologicalCombinatorics §1.1 (the copied definitions); Mathlib `AffineIndependent`,
-`convexHull`, `Geometry.SimplicialComplex`.
+*Needs:* TopologicalCombinatorics §1.1 (the copied definitions and the triangulation property);
+Mathlib `AffineIndependent`, `convexHull`, `Geometry.SimplicialComplex`.
 
 **Checks.**
 - There are `c^k` cells; for `k = 2`, `c = 2` and `Δ` the unit triangle these are the four
@@ -325,14 +331,14 @@ Layers 1 and 2; TopologicalCombinatorics §1.1; Tau Ceti's images of simplicial 
 
 ### 4.1 Index reduction in the stars of box points
 
-Prove `exists_refinement_latticeIndex_lt`: let `K` be a regular lattice triangulation of a
+Prove `exists_refinement_latticeIndex_lt`: let `K` be a lattice triangulation of a
 full-dimensional lattice polytope `P` with vertices listed by `w`, and let `F i` (`i < N`) be faces
 of `K`, each with a non-degenerate box point, such that no face of `K` contains `F i ∪ F j` for
-`i ≠ j`. For every positive multiple `c` of `(d + 1)!` there is a regular lattice triangulation
-`K'` of `c • P` such that every face of `K'` lies in `c • conv s` for a face `s` of `K`, the
-canonical faces of `c s` are faces of `K'` for every face `s` of `K` outside the closed stars of
-all the `F i`, and every full-dimensional simplex of `K'` lying in `c • conv s` for a face `s` of
-the closed star of some `F i` has index smaller than that of `s`.
+`i ≠ j`. For every positive multiple `c` of `(d + 1)!` there is a lattice triangulation `K'` of
+`c • P`, regular when `K` is regular, such that every face of `K'` lies in `c • conv s` for a
+face `s` of `K`, the canonical faces of `c s` are faces of `K'` for every face `s` of `K` outside
+the closed stars of all the `F i`, and every full-dimensional simplex of `K'` lying in
+`c • conv s` for a face `s` of the closed star of some `F i` has index smaller than that of `s`.
 (Haase–Paffenholz–Piechnik–Santos, Lemma 4.15, Lemma 4.16 and Corollary 4.18.)
 
 Route. One face first (Lemma 4.16). Let `F` have `k + 1` vertices and box point
@@ -342,30 +348,38 @@ Since `(k + 1) ∣ c`, in each full-dimensional `Δ ⊇ F` of the star the sets
 the vertices of `F`, are lattice dilates of `Δ` and are nested,
 `c Δ = A_0 ⊇ B_0 ⊇ A_1 ⊇ ⋯ ⊇ A_(c/(k+1))`, because `0 < m_i < 1`. Their parts over the faces of
 `Δ` missing a vertex of `F` bound Cayley polytopes: over such a face `G`, missing the vertex `p`,
-the copies of `G` in `A_j` and in `B_j` lie on the parallel hyperplanes `x_p = j` and
-`x_p = j + m_p`. Heights constant on each copy, increasing from the innermost copy outwards, each much
-larger than the next inner one, give this subdivision of `c` times the closed star as a regular
+the copies of `G` in `A_j`, `B_j` and `A_(j+1)` lie on the parallel hyperplanes `x_p = j`,
+`x_p = j + m_p` and `x_p = j + 1`, in the barycentric coordinates `x` of `c Δ` (sum `c`).
+Heights constant on each copy, increasing from the innermost copy outwards, each much larger
+than the next inner one, give this subdivision of `c` times the closed star as a regular
 refinement (with the inner copy lower, the piecewise affine function is a maximum of affine
 functions across the walls between Cayley polytopes over different facets), constant on `c`
 times its boundary; refining it with heights inducing canonical triangulations on all copies
 gives `T_m`. Lemma 4.15: a triangulation of the Cayley polytope of two dilates of an ordered
 simplex that restricts to their canonical triangulations is unimodular in the lattice generated by
 the two levels (the join of two faces from the two levels is reduced, by induction on the
-dimension, to `0/1` vectors with increasing supports, whose determinant is `0` or `±1`). That
-lattice is generated by the edge lattice of `Δ` and `m`, whose class is nonzero, so each
-full-dimensional simplex of `T_m` has index `V / ord(m) < V`. On the boundary of the star `T_m`
+dimension, to `0/1` vectors with increasing supports, whose determinant is `0` or `±1`). Over
+`G` that lattice is generated by the edge lattice of `G` and one vector of `p`-coordinate `m_p`
+(between `A_j` and `B_j`) or `1 − m_p` (between `B_j` and `A_(j+1)`), while the edge lattice of
+`Δ` is generated by that of `G` and `v_q − v_p` (`q ≠ p`), of `p`-coordinate `−1`. So, with `V`
+the index of `Δ`, each full-dimensional simplex of `T_m` has index `m_p V` or `(1 − m_p) V`, both
+positive and below `V` because `0 < m_p < 1`. On the boundary of the star `T_m`
 is canonical, and the heights there are only the canonical ones. Several faces (Corollary 4.18):
 when no face contains `F i ∪ F j`, the closed stars meet only in their boundaries, where all the
-`T_(m_i)` are canonical; outside the stars take the canonical refinement of 3.2. Regularity is 2.1
-applied to `c K`, with the canonical heights of 3.2 outside the stars extended inside each star as
-above. *Needs:* 1.2, 2.1, 3.1, 3.2; Mathlib `Geometry.SimplicialComplex`.
+`T_(m_i)` are canonical; outside the stars take the canonical refinement of 3.2. Together these
+heights `ω'` are one function on the lattice points of `c • P`, and `K'` consists of the lower
+faces of `ω'` over the vertices in each `c • conv s`, `s ∈ K`; these agree on common faces, since
+they depend only on `ω'` there, so `K'` is a triangulation whatever `K` is. When `K` is regular,
+`K'` is regular by 2.1 applied to `c K` and `ω'`. *Needs:* 1.2, 2.1, 3.1, 3.2; Mathlib
+`Geometry.SimplicialComplex`.
 
 ### 4.2 Index reduction
 
-Prove `exists_regular_latticeIndex_lt`: if `K` is a regular lattice triangulation of a
+Prove `exists_regular_latticeIndex_lt`: if `K` is a lattice triangulation of a
 full-dimensional lattice polytope `P` with every index at most `V`, and `V ≥ 2`, then for some
-`c ≥ 1` the dilate `c • P` has a regular lattice triangulation with every index smaller than `V`.
-(Haase–Paffenholz–Piechnik–Santos, Theorem 4.19, with Lemmas 4.24 and 4.25.)
+`c ≥ 1` the dilate `c • P` has a lattice triangulation `K'` with every index smaller than `V`,
+every face of `K'` lying in `c • conv s` for a face `s` of `K`, and `K'` regular when `K` is
+regular. (Haase–Paffenholz–Piechnik–Santos, Theorem 4.19, with Lemmas 4.24 and 4.25.)
 
 Route. Order the vertices, fix a positive multiple `c₀` of `(d + 1)!`, and let `Δ_1, …, Δ_N` be the
 full-dimensional simplices of index `V`. Call two ordered simplices A-equivalent when they have
@@ -377,17 +391,19 @@ by increasing value of the function that is affine on each face of the previous 
 dilate and equals, at each dilated vertex, that vertex's position in the previous list. On a
 dilated face with vertices `u_0, …, u_k` in the previous order, at positions `p_0 < ⋯ < p_k`, it
 is `Σ_j p_j x_j / c₀` in barycentric coordinates `x`; it increases strictly along each canonical
-cell in the order just described, so every canonical cell is listed in that order. After step `i − 1` every
-simplex of index `V` lies in `c₀^(i−1) Δ_l` for some `l ≥ i` and is A-equivalent to `Δ_l`: by the
-last two conclusions of 4.1 simplices in the stars lose index, and outside them the canonical
-refinement keeps A-equivalence classes (Lemma 4.24). Choose a box point `m` of one of these
-simplices in `c₀^(i−1) Δ_i` and translate it to the others along their A-equivalence. The carriers
-(minimal faces on which the translates are non-degenerate) have closed stars covering all these
-simplices, and no face contains two distinct carriers (Lemma 4.25, whose proof compares the
-flats of the type-A dicings of two A-equivalent simplices in a common simplex). So 4.1 applies
+cell in the order just described, so every canonical cell is listed in that order. After step
+`i − 1` every simplex of index `V` lies in `c₀^(i−1) Δ_l` for some `l ≥ i` and is A-equivalent to
+`Δ_l`: by the last two conclusions of 4.1 simplices in the stars lose index, and outside them the
+canonical refinement keeps A-equivalence classes (Lemma 4.24). Choose a box point `m` of one of
+these simplices in `c₀^(i−1) Δ_i` and translate it to the others along their A-equivalence. The
+carriers (minimal faces on which the translates are non-degenerate) have closed stars covering
+all these simplices, and no face contains two distinct carriers (Lemma 4.25, whose proof compares
+the flats of the type-A dicings of two A-equivalent simplices in a common simplex). So 4.1 applies
 and removes every simplex of index `V` inside `c₀^i Δ_i` while creating none. After `N` steps
 `c = c₀^N` works; faces of lower dimension have index dividing that of a full-dimensional simplex
-(1.2), and the triangulation is pure because `P` is convex and full-dimensional. *Needs:* 1.2,
+(1.2), and the triangulation is pure because `P` is convex and full-dimensional. Each step refines
+the `c₀`-fold dilate of the previous triangulation and is regular when that one is (4.1), so the
+last one refines `c₀^N K` and is regular when `K` is. *Needs:* 1.2,
 3.1, 3.2, 4.1.
 
 **Checks.**
@@ -397,19 +413,20 @@ and removes every simplex of index `V` inside `c₀^i Δ_i` while creating none.
 
 ### 4.3 The prime case
 
-Prove `exists_regular_latticeIndex_lt_of_prime`: if `K` is a regular lattice triangulation of a
+Prove `exists_regular_latticeIndex_lt_of_prime`: if `K` is a lattice triangulation of a
 full-dimensional lattice polytope `P` with every index at most a prime `V`, then for every
-positive multiple `c` of `(d + 1)!` the dilate `c • P` has a regular lattice triangulation with
-every index smaller than `V`. (Haase–Paffenholz–Piechnik–Santos, Lemma 4.21, Corollaries 4.22 and
-4.23.)
+positive multiple `c` of `(d + 1)!` the dilate `c • P` has a lattice triangulation `K'` with
+every index smaller than `V`, every face of `K'` lying in `c • conv s` for a face `s` of `K`, and
+`K'` regular when `K` is regular. (Haase–Paffenholz–Piechnik–Santos, Lemma 4.21, Corollaries 4.22
+and 4.23.)
 
 Route. Box points of a full-dimensional lattice simplex `Δ` of index `V` form the group
 `G = ℤ^d / edgeLattice Δ`, of order `V`, each element having a unique representative vector
 `(μ_i)` of fractional barycentric parts; for a face `F`, the classes with `μ_i = 0` off `F` form a
 subgroup `G_F` of order `latticeIndex F` (1.2 and its route). Since `G_F ∩ G_F' = G_(F ∩ F')`, the
 faces with `G_F = G` are closed under intersection, so `Δ` has a unique minimal face `F₀` of index
-`V`, the union of the supports of all box points (Lemma 4.21 (1); the sentence on joins in the
-source is replaced by this argument). When `V` is prime every nonzero box point generates `G`, so
+`V`, the union of the supports of all box points (Lemma 4.21 (1), here by this subgroup
+argument). When `V` is prime every nonzero box point generates `G`, so
 its support is `F₀` and it is non-degenerate on `F₀` (Lemma 4.21 (2)). If two distinct minimal
 faces of index `V` of `K` lay in a common simplex, that simplex would have index `V` (1.2 and the
 bound) and two minimal faces of index `V`; so the minimal faces of index `V` satisfy the
@@ -468,7 +485,7 @@ with a unimodular triangulation, the index-reduction theorems and the Knudsen–
 theorem for lattice polytopes.
 
 - TopologicalCombinatorics §1.1 owns the Kuhn cells; their three definitions are copied verbatim
-  above and the triangulation property it records in prose is proved again inside 3.1.
+  above, and the triangulation property of the cells, which it proves, is used in 3.1.
 - GroebnerGeometry §2.7 owns Ehrhart counts of affine semigroups and the degree of a projective
   toric variety as a normalized volume; nothing here concerns semigroup rings. The correspondence
   between regular unimodular triangulations and squarefree initial ideals of toric ideals is not
@@ -484,7 +501,7 @@ theorem for lattice polytopes.
   triangulations of all sufficiently large dilations (G. Liu); flag and quadratic triangulations;
   Ehrhart theory through unimodular triangulations.
 
-Prior formalization. The Resolution Lean project (overview dated 6 December 2026) proves a
+Prior formalization. The Resolution Lean project proves a
 Knudsen–Mumford–Waterman theorem for finite complexes of rational polyhedral cones with face maps
 and positive heights: one `c`, triangulations unimodular at height `c`, compatible with the face
 maps, with a strictly concave integral support function. The statement is
@@ -536,6 +553,8 @@ in every dimension, of which PaperLib proves the planar case for all lattice pol
 ### From TauCetiRoadmap.TopologicalCombinatorics
 
 - `simplexGrid`, `kuhnVertex`, `kuhnCells` (§1.1), copied verbatim.
+- §1.1, the cells triangulate the scaled simplex: their union is the simplex and two of them meet
+  in a common face (used in 3.1).
 
 ## References
 
