@@ -163,7 +163,7 @@ One proof route is as follows. Define the generic degrees from the finite residu
 
 The absolute Frobenius of `A^1_{F_p}` is a {p}-alteration that is not separable. For P = ∅ a P-alteration of integral schemes is a modification. For X a Q-scheme, char(X) = ∅, so a char(X)-alteration of an integral X has degree 1.
 
-*Needs:* §0.3; TauCetiRoadmap.LocalFieldsRamificationPartII GF.0/prime-supported-degree; Mathlib `Algebra.IsSeparable`; Mathlib `Nat.primeFactors`; Mathlib `AlgebraicGeometry.Scheme.Hom.residueDegree`; Tau Ceti `TauCeti.AlgebraicGeometry.residueDegree_comp`; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
+*Needs:* §0.3; TauCetiRoadmap.LocalFieldsRamificationPartII §0.1; Mathlib `Algebra.IsSeparable`; Mathlib `Nat.primeFactors`; Mathlib `AlgebraicGeometry.Scheme.Hom.residueDegree`; Tau Ceti `TauCeti.AlgebraicGeometry.residueDegree_comp`; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
 
 ### 0.5 Pseudo-projective morphisms
 
@@ -582,7 +582,7 @@ One proof route is as follows. Pull back the valued-field notions of GF.2 pointw
 
 If char K = 0 then the residue characteristic of the trivial valuation is 0 and the trivial valuation lies in `Val^t_{L/K}`. For K = Q, L = Q(i), the point Z[i]_(1+i) lies in `Val^w_{L/K}`.
 
-*Needs:* §1.7; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/tame-extension; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/unramified-extension.
+*Needs:* §1.7; TauCetiRoadmap.LocalFieldsRamificationPartII §2.4; TauCetiRoadmap.LocalFieldsRamificationPartII §2.3.
 
 **2.2 S-tameness and P-tameness.**
 Let L/K be algebraic and S ⊆ Val_L. L/K is S-tame if S ⊆ `Val^t_{L/K}`; X-tame for a pointed scheme Spec L → X if it is Val_L(X)′-tame; absolutely tame if `Val^t_{L/K}` = Val_L. For S ⊆ Val_L, char(S) is the set of nonzero residue characteristics of the elements of S. For a set of primes P, L/K is P-tame if `char(Val^w_{L/K})` ∩ P = ∅, and a field K is P-tame if K^a/K is. Separable P-tameness of K asks this for K^s/K.
@@ -628,7 +628,7 @@ One proof route is as follows. (i) A valued extension L/k is tame (unramified) i
 
 For k = Q, l = Q(i), L = Q(i, √3): the point over 3 lies in `Val^t_{L/k}`, and the point over 2 does not.
 
-*Needs:* §2.1; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/tower-laws; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/tame-extension.
+*Needs:* §2.1; TauCetiRoadmap.LocalFieldsRamificationPartII §2.8; TauCetiRoadmap.LocalFieldsRamificationPartII §2.4.
 
 ### 2.4 Open tame loci and tame distillation of finite field extensions
 
@@ -644,7 +644,7 @@ One proof route is as follows. Unramified locus: for y ∈ Val^u with x = ψ(y),
 
 For L = Q(i), K = Q the tame locus is Val_L minus the single point over 2, which is open.
 
-*Needs:* §2.1; §2.3; §1.6; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/unramified-etale-criterion; TauCetiRoadmap.LocalFieldsRamificationPartII GF.1/normalization-and-prolongations; Mathlib `Algebra.IsEtaleAt.exists_isStandardEtale`.
+*Needs:* §2.1; §2.3; §1.6; TauCetiRoadmap.LocalFieldsRamificationPartII §2.1; TauCetiRoadmap.LocalFieldsRamificationPartII §1.1; Mathlib `Algebra.IsEtaleAt.exists_isStandardEtale`.
 
 **2.5 Tame distillation for finite field extensions.**
 Let L/K be a finite field extension, S ⊆ Val_L compact in the constructible topology, and P := char(S ∩ `Val^w_{L/K}`) the wild primes set of S. Then there are a finite extension L′/L and a tower L′/K′/K with K′/K a P-extension and L′/K′ S′-tame, where S′ := `ψ_{L′/L}⁻¹(S)`. Moreover for any maximal P-extension K̄/K one can take K′ ⊆ K̄ and L′ = LK′.
@@ -657,7 +657,7 @@ One proof route is as follows. Fix a maximal P-extension K̄/K (GF.0/maximal-p-e
 
 If S ⊆ `Val^t_{L/K}` then P = ∅ and one may take K′ = K, L′ = L. For L = Q(i), K = Q and S = Val_L, P = {2}: K′ = Q(i) itself (a 2-extension) and L′ = K′ give L′/K′ trivially tame.
 
-*Needs:* §2.4; §2.3; LocalFieldsRamificationPartII GF.6, general-tameness and separable-p-closed-tameness; §1.7; TauCetiRoadmap.LocalFieldsRamificationPartII GF.0/maximal-p-extension; TauCetiRoadmap.LocalFieldsRamificationPartII GF.0/p-extensions.
+*Needs:* §2.4; §2.3; LocalFieldsRamificationPartII §§6.4–6.5, general-tameness and separable-p-closed-tameness; §1.7; TauCetiRoadmap.LocalFieldsRamificationPartII §0.4; TauCetiRoadmap.LocalFieldsRamificationPartII §0.2.
 
 **2.6 Separable tame distillation for finite separable extensions.**
 Let L/K be finite separable, S ⊆ Val_L constructibly compact and P = char(S ∩ `Val^w_{L/K}`). For any maximal separable P-extension K̄^s/K there is a finite separable P-extension K′/K with K′ ⊆ K̄^s such that L′ = LK′ is S′-tame over K′, S′ = `ψ_{L′/L}⁻¹(S)`. In particular L′/K is separable.
@@ -670,7 +670,7 @@ One proof route is as follows. A maximal unrestricted P-extension may contain pu
 
 If char K = 0 the statement coincides with §PA.2.5.
 
-*Needs:* §2.5; LocalFieldsRamificationPartII GF.6, general-tameness and separable-p-closed-tameness; TauCetiRoadmap.LocalFieldsRamificationPartII GF.0/separably-p-closed; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/perfection-tame-tower; TauCetiRoadmap.LocalFieldsRamificationPartII GF.0/maximal-p-extension.
+*Needs:* §2.5; LocalFieldsRamificationPartII §§6.4–6.5, general-tameness and separable-p-closed-tameness; TauCetiRoadmap.LocalFieldsRamificationPartII §0.3; TauCetiRoadmap.LocalFieldsRamificationPartII §2.10; TauCetiRoadmap.LocalFieldsRamificationPartII §0.4.
 
 ### Examples
 
@@ -1183,7 +1183,7 @@ The API records the following facts.
 
 One proof route for the stability assertions uses the tower of degree-p steps in the proof of temkin10 Corollary 6.1.6 and special cosets without a minimum in Proposition 6.1.4; it applies only in positive residue characteristic. Henselianity and the ramification criteria use LocalFieldsRamificationPartII GF.1–GF.2, and the dimension bound uses GF.5/abhyankar-and-rank. The type-4 computations use the disc description in temkin10 §6.2, pp. 42–43.
 
-*Needs:* TauCetiRoadmap.LocalFieldsRamificationPartII GF.1/normalization-and-prolongations; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/tame-extension; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/unramified-extension; TauCetiRoadmap.LocalFieldsRamificationPartII GF.5/abhyankar-and-rank.
+*Needs:* TauCetiRoadmap.LocalFieldsRamificationPartII §1.1; TauCetiRoadmap.LocalFieldsRamificationPartII §2.4; TauCetiRoadmap.LocalFieldsRamificationPartII §2.3; TauCetiRoadmap.LocalFieldsRamificationPartII §5.3.
 
 ### 5.2b Uniformization of one-dimensional valued and analytic fields
 
@@ -1253,7 +1253,7 @@ One proof route is as follows. (i) Control immediate extensions of degree p by s
 
 In (iii) with k trivially valued: if k·K° = K the valuation of K is trivial and the conclusion is the existence of a separable transcendence basis of K/k; if k·K° ≠ K, for instance the t-adic valuation of k(t), the valuation ring is the local ring of a smooth closed point and a uniformizer there, such as x = t, is the required element.
 
-*Needs:* Mathlib `NormedField.valuation`, `Subfield.topologicalClosure`, `IntermediateField.adjoin`, `Algebra.Etale` and `IsLocalRing.ResidueField` for (ii); §5.2a; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/unramified-extension; TauCetiRoadmap.LocalFieldsRamificationPartII GF.5/unramified-composition; TauCetiRoadmap.LocalFieldsRamificationPartII GF.5/abhyankar-and-rank.
+*Needs:* Mathlib `NormedField.valuation`, `Subfield.topologicalClosure`, `IntermediateField.adjoin`, `Algebra.Etale` and `IsLocalRing.ResidueField` for (ii); §5.2a; TauCetiRoadmap.LocalFieldsRamificationPartII §2.3; TauCetiRoadmap.LocalFieldsRamificationPartII §5.4; TauCetiRoadmap.LocalFieldsRamificationPartII §5.3.
 
 ### 5.3 Stable modification theorem: existence and uniqueness
 
