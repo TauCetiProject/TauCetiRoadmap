@@ -1864,7 +1864,7 @@ ind-scheme comparisons nor their cycle calculations.
   fibrations, of dimension `1 = ℓ(s_i)`; the cell of `1` is the base point, of dimension `0`, and
   the cell of `s₀ s₁` has dimension `2`, with closure containing both `ℙ¹`s.
 
-*Needs:* §3A.5; §§3A.3–3A.4; ReductiveGroups Layers 7, 9; AffineMorseLefschetz A4; §1.2.
+*Needs:* §3A.5; §§3A.3–3A.4; ReductiveGroups Layers 7, 9; AffineMorseLefschetz Layers 4–5; §1.2.
 
 ### 6.4 Deformed affine Springer fibres and the regular-point argument (F6.4)
 
