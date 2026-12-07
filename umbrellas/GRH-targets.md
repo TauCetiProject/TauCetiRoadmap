@@ -37,7 +37,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AbelianSchemesAndArithmeticModuli.A1.4` — §A1.4 The seesaw principle with rigidification (needs: AbelianSchemesAndArithmeticModuli.A0.3, EnhancedDerivedSheaves.E1.9)
 - [ ] `AbelianSchemesAndArithmeticModuli.A1.5` — §A1.5 The theorem of the cube and multiplication pullbacks (needs: AbelianSchemesAndArithmeticModuli.A0.3, AbelianSchemesAndArithmeticModuli.A1.2, AbelianSchemesAndArithmeticModuli.A1.4)
 - [ ] `AbelianSchemesAndArithmeticModuli.A2.1` — §A2.1 Raynaud's representability theorem (needs: AbelianSchemesAndArithmeticModuli.A0.3, AbelianSchemesAndArithmeticModuli.A1.1, AlgebraicModuliForArithmeticGeometry.7.6.1, ComplexComparisonPartII.C3.2f.2, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.17)
-- [ ] `AbelianSchemesAndArithmeticModuli.A2.2` — §A2.2 The dual abelian scheme and the Poincaré bundle (needs: AbelianSchemesAndArithmeticModuli.A0.2, AbelianSchemesAndArithmeticModuli.A0.3, AbelianSchemesAndArithmeticModuli.A1.2, AbelianSchemesAndArithmeticModuli.A2.1)
+- [ ] `AbelianSchemesAndArithmeticModuli.A2.2` — §A2.2 The dual abelian scheme and the Poincaré bundle (needs: AbelianSchemesAndArithmeticModuli.A0.2, AbelianSchemesAndArithmeticModuli.A0.3, AbelianSchemesAndArithmeticModuli.A1.2, AbelianSchemesAndArithmeticModuli.A2.1, ModularCurves.2.4)
 - [ ] `AbelianSchemesAndArithmeticModuli.A2.3` — §A2.3 The Mumford map and biextension identities (needs: AbelianSchemesAndArithmeticModuli.A1.5, AbelianSchemesAndArithmeticModuli.A2.2)
 - [ ] `AbelianSchemesAndArithmeticModuli.A2.4` — §A2.4 Ample cohomology, Riemann–Roch and the degree of φ_L (needs: AbelianSchemesAndArithmeticModuli.A1.3, AbelianSchemesAndArithmeticModuli.A1.5, AbelianSchemesAndArithmeticModuli.A2.3, EnhancedDerivedSheaves.E1.9, SchemeAndStackFoundations.5.2, SchemeAndStackFoundations.5.3, SchemeAndStackFoundations.5.8)
 - [ ] `AbelianSchemesAndArithmeticModuli.A2.5` — §A2.5 Polarizations (needs: AbelianSchemesAndArithmeticModuli.A2.2, AbelianSchemesAndArithmeticModuli.A2.3, AbelianSchemesAndArithmeticModuli.A2.4)
@@ -47,8 +47,10 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AbelianSchemesAndArithmeticModuli.A3.2` — §A3.2 Multiplication maps and prime-to-characteristic torsion density (serves: AbelianSchemesWithThetaStructuresAndTheirCohomology; needs: AbelianSchemesAndArithmeticModuli.A1.1, AbelianSchemesAndArithmeticModuli.A1.5, AbelianSchemesAndArithmeticModuli.A2.4, AbelianSchemesAndArithmeticModuli.A3.1)
 - [ ] `AbelianSchemesAndArithmeticModuli.A3.3` — §A3.3 Quotients by finite locally free subgroups (needs: AbelianSchemesAndArithmeticModuli.A2.1, AbelianSchemesAndArithmeticModuli.A3.1, AlgebraicModuliForArithmeticGeometry.3.5, SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.15, SchemeAndStackFoundations.1.17)
 - [ ] `AbelianSchemesAndArithmeticModuli.A3.4` — §A3.4 Torsion detects divisibility and integrality (needs: AbelianSchemesAndArithmeticModuli.A3.2, AbelianSchemesAndArithmeticModuli.A3.3)
-- [ ] `AbelianSchemesAndArithmeticModuli.A3.5` — §A3.5 Dual isogenies, Cartier-dual kernels and Weil pairings (needs: AbelianSchemesAndArithmeticModuli.A2.2, AbelianSchemesAndArithmeticModuli.A3.3)
-- [ ] `AbelianSchemesAndArithmeticModuli.A4.1` — §A4.1 The integral Tate module (needs: AbelianSchemesAndArithmeticModuli.A3.2, AbelianSchemesAndArithmeticModuli.A3.4, AbelianSchemesAndArithmeticModuli.A3.5, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.2, SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.1.12, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.15, SchemeAndStackFoundations.1.16, SchemeAndStackFoundations.1.17, SchemeAndStackFoundations.1.18, SchemeAndStackFoundations.1.19, SchemeAndStackFoundations.1.20, SchemeAndStackFoundations.1.21, SchemeAndStackFoundations.1.22, SchemeAndStackFoundations.1.22a, SchemeAndStackFoundations.1.23, SchemeAndStackFoundations.1.24, SchemeAndStackFoundations.1.25)
+- [ ] `AbelianSchemesAndArithmeticModuli.A3.5` — §A3.5 Dual isogenies, Cartier-dual kernels and Weil pairings (needs: AbelianSchemesAndArithmeticModuli.A2.2, AbelianSchemesAndArithmeticModuli.A2.5, AbelianSchemesAndArithmeticModuli.A3.3, ModularCurves.2.4, ModularCurves.2.5)
+- [ ] `AbelianSchemesAndArithmeticModuli.A3.6` — §A3.6 Theta groups and polarized descent (needs: AbelianSchemesAndArithmeticModuli.A0.3, AbelianSchemesAndArithmeticModuli.A2.3, AbelianSchemesAndArithmeticModuli.A2.4, AbelianSchemesAndArithmeticModuli.A2.5, AbelianSchemesAndArithmeticModuli.A3.3, AbelianSchemesAndArithmeticModuli.A3.5, EquivariantIntersectionTheory.1.1, EquivariantIntersectionTheory.1.4, ModularCurves.2.5, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.15)
+- [ ] `AbelianSchemesAndArithmeticModuli.A3.7` — §A3.7 Polarized Weil pairings (needs: AbelianSchemesAndArithmeticModuli.A2.5, AbelianSchemesAndArithmeticModuli.A2.6, AbelianSchemesAndArithmeticModuli.A3.5, AbelianSchemesAndArithmeticModuli.A3.6)
+- [ ] `AbelianSchemesAndArithmeticModuli.A4.1` — §A4.1 The integral Tate module (needs: AbelianSchemesAndArithmeticModuli.A2.5, AbelianSchemesAndArithmeticModuli.A3.2, AbelianSchemesAndArithmeticModuli.A3.4, AbelianSchemesAndArithmeticModuli.A3.5, AbelianSchemesAndArithmeticModuli.A3.7, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.2, SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.1.12, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.15, SchemeAndStackFoundations.1.16, SchemeAndStackFoundations.1.17, SchemeAndStackFoundations.1.18, SchemeAndStackFoundations.1.19, SchemeAndStackFoundations.1.20, SchemeAndStackFoundations.1.21, SchemeAndStackFoundations.1.22, SchemeAndStackFoundations.1.22a, SchemeAndStackFoundations.1.23, SchemeAndStackFoundations.1.24, SchemeAndStackFoundations.1.25)
 - [ ] `AbelianSchemesAndArithmeticModuli.A4.5` — §A4.5 Barsotti–Tate groups (needs: AbelianSchemesAndArithmeticModuli.A3.2, AbelianSchemesAndArithmeticModuli.A3.5)
 - [ ] `AbelianSchemesAndArithmeticModuli.A6.1` — §A6.1 The degree of a homomorphism (needs: AbelianSchemesAndArithmeticModuli.A3.1, AbelianSchemesAndArithmeticModuli.A3.2, AbelianSchemesAndArithmeticModuli.A3.3, AbelianSchemesAndArithmeticModuli.A3.4, AbelianSchemesAndArithmeticModuli.A3.5, SchemeAndStackFoundations.5.2)
 - [ ] `AbelianSchemesAndArithmeticModuli.A6.2` — §A6.2 Faithfulness on Tate modules (needs: AbelianSchemesAndArithmeticModuli.A3.2, AbelianSchemesAndArithmeticModuli.A3.4, AbelianSchemesAndArithmeticModuli.A4.1)
@@ -719,6 +721,10 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 > Dropped to break a cycle: `EnhancedDerivedSheaves.0.1` needs `EnhancedDerivedSheaves.E1.3`.
 > Dropped to break a cycle: `EnhancedDerivedSheaves.0.2` needs `EnhancedDerivedSheaves.0.1`.
 
+## EquivariantIntersectionTheory
+- [ ] `EquivariantIntersectionTheory.1.1` — §1.1 The groupoid of linearised invertible sheaves (needs: SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.2.23, SchemeAndStackFoundations.3.4)
+- [ ] `EquivariantIntersectionTheory.1.4` — §1.4 Picard groups of quotient stacks, change of group, slices (needs: EquivariantIntersectionTheory.1.1, SchemeAndStackFoundations.1.15, SchemeAndStackFoundations.1.21, SchemeAndStackFoundations.1.22)
+
 ## EtaleCohomologyFoundations
 - [ ] `EtaleCohomologyFoundations.G.1` — §G.1 Scheme compactification objects (needs: none)
 - [ ] `EtaleCohomologyFoundations.G.2` — §G.2 Nagata compactification over a qcqs base (needs: EtaleCohomologyFoundations.G.1, SchemeAndStackFoundations.0.9)
@@ -1045,6 +1051,17 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `InverseGaloisAndArithmeticFundamentalGroups.IG.0.T2` — §IG.0.T2 Finite-coefficient Grothendieck–Lefschetz (needs: EtaleCohomologyFoundations.G.1, EtaleCohomologyFoundations.G.2, EtaleCohomologyFoundations.G.3, EtaleCohomologyFoundations.0.7, EtaleCohomologyFoundations.0.8, EtaleCohomologyFoundations.F.3, EtaleCohomologyFoundations.F.10.3, EtaleCohomologyFoundations.F.10.4, EtaleCohomologyFoundations.F.10.5, InverseGaloisAndArithmeticFundamentalGroups.IG.0.T1, SchemeAndStackFoundations.0.7)
 - [ ] `InverseGaloisAndArithmeticFundamentalGroups.IG.0.T3` — §IG.0.T3 Rational constructible trace formula for all powers (needs: EtaleCohomologyFoundations.F.10.2b, InverseGaloisAndArithmeticFundamentalGroups.IG.0.T2)
 
+## JacobianChallenge
+- [ ] `JacobianChallenge.A.1` — §A.1 Invertible sheaves and the Picard group (needs: none)
+- [ ] `JacobianChallenge.A.2` — §A.2 Divisors on a curve (needs: JacobianChallenge.A.1)
+- [ ] `JacobianChallenge.A.3` — §A.3 Degree (needs: none)
+- [ ] `JacobianChallenge.B.1` — §B.1 Coherent sheaves and cohomology (needs: SchemeAndStackFoundations.4.12)
+- [ ] `JacobianChallenge.B.2` — §B.2 Serre duality through the trace (needs: JacobianChallenge.A.2, JacobianChallenge.B.1)
+- [ ] `JacobianChallenge.B.3` — §B.3 One genus (needs: JacobianChallenge.B.1, JacobianChallenge.B.2)
+- [ ] `JacobianChallenge.B.4` — §B.4 Riemann–Roch and Serre duality for line bundles (needs: JacobianChallenge.A.3, JacobianChallenge.B.1, JacobianChallenge.B.2, JacobianChallenge.B.3)
+- [ ] `JacobianChallenge.C.1` — §C.1 Coherent higher direct images under proper morphisms (needs: JacobianChallenge.B.1, SchemeAndStackFoundations.4.12)
+- [ ] `JacobianChallenge.C.2` — §C.2 Flat base change, semicontinuity, cohomology and base change (needs: JacobianChallenge.C.1)
+
 ## KleinianGroups
 - [ ] `KleinianGroups.3.1` — §3.1 Definitions and change of embedding (needs: none)
 - [ ] `KleinianGroups.3.2` — §3.2 Discreteness (needs: none)
@@ -1186,9 +1203,19 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `MetaplecticAutomorphicForms.5.6` — §5.6 Global theta lift (needs: AdelicAlgebraicGroups.3.4, AutomorphicFormsOnReductiveGroups.4.2, MetaplecticAutomorphicForms.5.1, MetaplecticAutomorphicForms.5.2, MetaplecticAutomorphicForms.5.3)
 
 ## ModularCurves
+- [ ] `ModularCurves.0.1` — §0.1 Relative effective Cartier divisors (needs: none)
 - [ ] `ModularCurves.0.2` — §0.2 Finite locally free group schemes and Cartier duality (needs: none)
 - [ ] `ModularCurves.0.3` — §0.3 Finite quotients and torsors (needs: ModularCurves.0.2)
 - [ ] `ModularCurves.0.5` — §0.5 Effective descent and spreading out (needs: ModularCurves.0.2)
+- [ ] `ModularCurves.1.1` — §1.1 Projective Weierstrass models (needs: none)
+- [ ] `ModularCurves.1.2` — §1.2 The points dictionary (needs: ModularCurves.0.5, ModularCurves.1.1)
+- [ ] `ModularCurves.1.3` — §1.3 Pole sheaves, Weierstrass coordinates, and variable changes (needs: JacobianChallenge.B.4, ModularCurves.0.1, ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2)
+- [ ] `ModularCurves.1.4` — §1.4 The scheme-theoretic group law (needs: ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3)
+- [ ] `ModularCurves.1.5` — §1.5 The cubic polarisation and elliptic descent (needs: ModularCurves.0.1, ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3, ModularCurves.1.4)
+- [ ] `ModularCurves.2.1` — §2.1 Group homomorphisms, multiplication maps, and their degree (needs: ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.1.5)
+- [ ] `ModularCurves.2.3` — §2.3 The factorisation dual (needs: ModularCurves.0.2, ModularCurves.2.1)
+- [ ] `ModularCurves.2.4` — §2.4 Picard duality and comparison of the duals (needs: JacobianChallenge.C.1, JacobianChallenge.C.2, ModularCurves.0.1, ModularCurves.0.5, ModularCurves.1.3, ModularCurves.1.4, ModularCurves.2.3)
+- [ ] `ModularCurves.2.5` — §2.5 Cartier–Nishi duality and the Weil pairing (needs: ModularCurves.0.1, ModularCurves.0.2, ModularCurves.2.4)
 > Dropped to break a cycle: `ModularCurves.0.2` needs `ModularCurves.0.3`.
 
 ## ModularForms
