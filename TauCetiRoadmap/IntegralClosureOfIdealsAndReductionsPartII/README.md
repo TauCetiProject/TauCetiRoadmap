@@ -376,11 +376,13 @@ of that degree is spanned by `rⁿ`, so every nonzero `bᵢrⁿ⁻ⁱ` is a nonz
 and since `rⁿ ≠ 0` at least one `bᵢrⁿ⁻ⁱ` is nonzero; for such an `i`, dividing by `rⁿ⁻ⁱ` gives
 `rⁱ ∈ Iⁱ`. (b) Homogeneity of the
 closure is §6.3 (c) for the `ℕ^d`-grading; by (a) the exponent condition is a rational convex
-combination of exponents of generators. (c) Carathéodory's theorem (HS Theorem A.2.1; Mathlib's
-`convexHull_eq_union`) writes an exponent of a monomial of `(Iⁿ)‾`, `n ≥ d`, above a combination of at
-most `d` exponents of generators with coefficients summing to at least `n`, so one coefficient is at
-least one; subtracting that generator lands in `(Iⁿ⁻¹)‾ = Iⁿ⁻¹`. *Needs:* §6.3; Mathlib
-`MvPolynomial`, `convexHull`, `convexHull_eq_union`.
+combination of exponents of generators. (c) A step to prove is the conic form of Carathéodory's
+theorem (HS Theorem A.2.1 in the errata's new version): a combination `Σ aᵢvᵢ`, `aᵢ ≥ 0`, of nonzero
+vectors `vᵢ` with non-negative entries equals a combination `Σ bⱼvᵢⱼ`, `bⱼ ≥ 0`, of a linearly
+independent subfamily with `Σ bⱼ ≥ Σ aᵢ`. For `I` proper it writes an exponent of a monomial of
+`(Iⁿ)‾`, `n ≥ d`, above a combination of at most `d` exponents of generators with coefficients summing
+to at least `n`, so one coefficient is at least one; subtracting that generator lands in
+`(Iⁿ⁻¹)‾ = Iⁿ⁻¹`. *Needs:* §6.3; Mathlib `MvPolynomial`, `convexHull`.
 
 **Checks.**
 
@@ -1916,7 +1918,7 @@ all used above as stated there.
   (`Mathlib/RingTheory/Valuation/Integers.lean`); `IsDiscreteValuationRing.TFAE`,
   `tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain` (`Mathlib/RingTheory/DiscreteValuationRing/TFAE.lean`).
 - `MvPolynomial.mem_ideal_span_monomial_image` (`Mathlib/RingTheory/MvPolynomial/Ideal.lean`);
-  `convexHull`, `convexHull_eq_union` (Carathéodory, `Mathlib/Analysis/Convex/Caratheodory.lean`).
+  `convexHull` (`Mathlib/Analysis/Convex/Hull.lean`).
 - `Ideal.height` (`Mathlib/RingTheory/Ideal/Height.lean`), `Ideal.height_le_spanFinrank` (Krull's
   height theorem), `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`
   (`Mathlib/RingTheory/Ideal/KrullsHeightTheorem.lean`); `ringKrullDim`
