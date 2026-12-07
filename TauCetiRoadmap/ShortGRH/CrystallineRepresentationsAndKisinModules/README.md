@@ -20,30 +20,31 @@ to `G_p = Gal(ℚ̄_p/ℚ_p)` with open image. Crystalline representations use t
 defined with `B_cris`; potentially crystalline means crystalline after a finite extension. The route's spanning
 conditions over Colmez's `B_max` are auxiliary admissibility predicates, not alternative definitions of these
 standard notions: Layer 3 proves their equivalence with the crystalline predicate, on continuous Galois
-representations and their lattices, with the coefficient and descent adapters needed here. Two further objects of the
-route take the place of standard ones, and are identified with them where they are introduced:
-`B_max`-linear operators `β_{s,m}`, one for each Weil element, of which only the annihilating polynomials are
-recorded, in place of the Weil–Deligne representation of `D_pst`; and the module `Z_f(T)` of crystalline cocycles of
-a lattice in place of the Bloch–Kato group `H¹_f`. Over a Kummer frame `Λ⟦z⟧ ⊂ A_inf`, which the route calls a chart
-(a Kummer chart, with the subgroup of a group over `G_p` that fixes it), the Breuil–Kisin module of a crystalline
-lattice is the one of Kisin's functor (FiniteFlatGroupsAndIntegralPadicHodgeTheory), and the route describes it by the
-values of equivariant maps to `B_dR`, through a frame theorem with explicit clauses on periods, Frobenius and the
-Galois action.
+representations and their lattices, with the coefficient and descent adapters needed here. One further object of the
+route takes the place of a standard one, and is identified with it where it is introduced: `B_max`-linear operators
+`β_{s,m}`, one for each Weil element, of which only the annihilating polynomials are recorded, in place of the
+Weil–Deligne representation of `D_pst`. The local condition is the Bloch–Kato condition `H¹_f` itself, on a lattice
+by inverse image; the route tests it by a primitive in `B_max ⊗ T` of a representing cocycle (4.1 (e)). Over a
+Kummer frame `Λ⟦z⟧ ⊂ A_inf`, which the route calls a chart (a Kummer chart, with the subgroup of a group over `G_p`
+that fixes it), the Breuil–Kisin module of a crystalline lattice is the one of Kisin's functor
+(FiniteFlatGroupsAndIntegralPadicHodgeTheory), and the route describes it by the values of equivariant maps to `B_dR`,
+through a frame theorem with explicit clauses on periods, Frobenius and the Galois action.
 
 Inside `B_dR`, `φ(B_max) ⊆ B_cris ⊆ B_max`, so that for `Γ = G_K`, `K/ℚ_p` finite, and lattices in continuous
 representations the invariants for `B_max` and for `B_cris` are the same and the auxiliary criterion characterizes the
 imported crystalline predicate; the Hodge–Tate jumps of a Hodge–Tate representation are its labelled Hodge–Tate
 weights with the opposite sign; for a potentially crystalline representation, `β_{s,m}` is the extension of
-Fontaine's Weil–Deligne operator of `s`, so that a polynomial kills `(s, m)` exactly when it vanishes at that operator,
-and `Z_f(T)` is the module of continuous cocycles whose classes lie in `H¹_f`, whose rank follows from the Bloch–Kato
-dimension formula; and the Breuil–Kisin embedding of a uniformiser is a Kummer chart. A potentially crystalline action
-in the sense of Layer 3 on a finite free `ℤ_p`-module is always continuous and acts through the Galois group, so the
-notion is not wider than Fontaine's there. Sections whose results have a reading on the standard objects carry a
-paragraph **In standard terms**; the objects of the route are the ones that its proofs use. The module `N(L)` of
-Layer 5 is the Breuil–Kisin module of Kisin's functor for the Kummer frame of the chart, placed in `W(C♭) ⊗ L` through
-the embedding without Frobenius twist, and the only Breuil–Kisin module of the lattice; the identification of Kisin's
-functor, made through the embedding twisted by Frobenius, carries it onto `φ(N(L))`. Its base change `M(L)` to
-`A_inf` becomes the Breuil–Kisin–Fargues module after one application of Frobenius.
+Fontaine's Weil–Deligne operator of `s`, so that a polynomial kills `(s, m)` exactly when it vanishes at that operator;
+a class lies in the Bloch–Kato group `H¹_f` exactly when it dies in the cohomology of `B_max ⊗ T`, and on a lattice
+the rank of `H¹_f` is given by the Bloch–Kato dimension formula; and the Breuil–Kisin embedding of a uniformiser is a
+Kummer chart. A potentially crystalline action in the sense of Layer 3 on a finite free `ℤ_p`-module is always
+continuous and acts through the Galois group, so the notion is not wider than Fontaine's there. Sections whose results
+have a reading on the standard objects carry a paragraph **In standard terms**; the objects of the route are the ones
+that its proofs use. The module `N(L)` of Layer 5 is the Breuil–Kisin module of Kisin's functor for the Kummer frame
+of the chart, placed in `W(C♭) ⊗ L` through the embedding without Frobenius twist, and the only Breuil–Kisin module of
+the lattice; the identification of Kisin's functor, made through the embedding twisted by Frobenius, carries it onto
+`φ(N(L))`. Its base change `M(L)` to `A_inf` becomes the Breuil–Kisin–Fargues module after one application of
+Frobenius.
 
 Layer 1 uses the supplied period rings `A_inf`, `A_max`, `B⁺`, `B_max` and Mathlib's `B_dR⁺` and `B_dR`, proves the
 presentations needed by this route, constructs the period `t`, derives the fundamental exact sequence for `B_max` and
@@ -53,13 +54,13 @@ Breuil–Kisin embedding of a uniformiser, the extension of linear maps to `B⁺
 ratios of periods fixed near `1`. Layer 3 imports the crystalline predicate and defines auxiliary
 `B_max`-admissibility, Hodge–Tate jumps and the linear Frobenius, identifies them with Fontaine's crystalline
 representations, labelled Hodge–Tate weights and Weil–Deligne operators, and proves the parts of Fontaine's theory the
-route needs. Layer 4 treats the local conditions: the crystalline cocycles and the Bloch–Kato condition, their rank,
-the Artin–Schreier sequence over the tilt, characters trivial on inertia near `1`, and twists. Layer 5 is the theory
-of period matrices, frames and Breuil–Kisin modules over a Kummer chart, with the radius lemma. Layer 6 proves that
-crystallinity, Hodge–Tate jumps and killing polynomials pass to limits of traces. Layer 7 gathers the identifications
-with the standard objects under the numbers by which other roadmaps cite them, and proves the comparisons that no
-proof of the route uses: the de Rham presentation, the fundamental exact sequence for `B_cris`, the Weil–Deligne
-representation and the Kummer chart of a uniformiser.
+route needs. Layer 4 treats the local conditions: the finite condition `H¹_f`, its criterion over `B_max`, its
+reductions modulo `p^m` and its rank, the Artin–Schreier sequence over the tilt, characters trivial on inertia near
+`1`, and twists. Layer 5 is the theory of period matrices, frames and Breuil–Kisin modules over a Kummer chart, with
+the radius lemma. Layer 6 proves that crystallinity, Hodge–Tate jumps and killing polynomials pass to limits of
+traces. Layer 7 gathers the identifications with the standard objects under the numbers by which other roadmaps cite
+them, and proves the comparisons that no proof of the route uses: the de Rham presentation, the fundamental exact
+sequence for `B_cris`, the Weil–Deligne representation and the Kummer chart of a uniformiser.
 
 ## Conventions and notation
 
@@ -94,6 +95,15 @@ representation, `E/ℚ_p` finite, `R = E`); a *lattice* in `V` is a `G_K`-stable
 spanning `V`, stable under `R` when `R` is the ring of integers of `E`. In statements on a continuous representation of
 `G_K`, the group over `G_p` is `Γ = G_K`, with `j` the inclusion, unless the statement names another one.
 
+**Cohomology.** For a group `Γ` acting linearly on a module `T`, `H¹(Γ, T)` is the first cohomology group of the
+group `Γ` (Mathlib's `groupCohomology`; no topology on `Γ` or on `T` enters) and `H⁰(Γ, T) = T^Γ`. For `K` as above
+and `M` a lattice, a continuous representation, or one of the discrete modules `V/T`, `T/p^mT`, `T/aT`, `H^i(K, M)` is
+the continuous cohomology of `G_K` (ArithmeticGaloisDuality Layer R02.1). For each such `M`, `H¹(K, M)` is
+identified with the subgroup of `H¹(G_K, M)` of the classes of continuous cocycles: the map is injective, the
+continuous and the abstract coboundaries being the same maps `g ↦ gx − x`. In `H¹_f`, a field as first argument
+means the Bloch–Kato condition in continuous cohomology, a group the kernel of 3.1 in the cohomology of that group;
+for a lattice in a continuous representation of `G_K` they are the same group (4.1 (e)).
+
 | Symbol | Meaning | Defined |
 |---|---|---|
 | `O♭, C♭, x ↦ x^♯` | the tilt of `O_C`, its fraction field, the untilt | 1.1 |
@@ -106,11 +116,12 @@ spanning `V`, stable under `R` when `R` is the ring of integers of `E`. In state
 | `(Γ, j), K_Γ` | a group over `G_p` and its field | above |
 | `K, k, K_0, G_K` | a finite extension of `ℚ_p`, its residue field, maximal unramified subfield and Galois group | above |
 | `M_e(ρ(g))` | the matrix of `ρ(g)` in a basis `e` | above |
+| `H¹(Γ, T), H^i(K, M)` | cohomology of the group `Γ`; continuous cohomology of `G_K` | above |
 | Frobenius for `q`, Weil pair `(s, m)` | `g(x) ≡ x^q` on the integers of `ℚ̄_p`; `s^{−1}` a Frobenius for `p^m` | 1.1, 3.1 |
 | `f, 𝔽_{p^f}, Λ, z, e, E, S` | the data of a chart, a Kummer frame: `Λ = W(𝔽_{p^f}) ⊂ A_inf`, `z = [ϖ♭]`, `E = z^e A(z) + p`, `S = Λ⟦z⟧` the image of `𝔖` | 2.1 |
 | `S_B` | the closure of `S[E/p]` in `B⁺`, with `p` inverted | 2.1 |
 | `K', Γ', d` | the field of a chart; the subgroup of a Kummer chart; its different bound | 2.1 |
-| `Fix_F(B ⊗ T), D_pcris(T), Z_f(T)` | periods fixed along a filter `F`; along "near `1`"; crystalline cocycles | 3.1 |
+| `Fix_F(B ⊗ T), D_pcris(T)` | periods fixed along a filter `F`; along "near `1`" | 3.1 |
 | `HT_γ(T, u), jump_γ(T, u)` | Hodge–Tate maps of weight `u` at `γ` and their number | 3.1 |
 | `β_{s,m}` | the linear Frobenius of a Weil pair | 3.1 |
 | `ι_a, 𝒦_a` | `r ↦ φ^{−a}(r)` from `A_inf` to `B_dR`; the value field of a Kummer chart | 5.1 |
@@ -121,7 +132,8 @@ spanning `V`, stable under `R` when `R` is the ring of integers of `E`. In state
 | `D_dR(V)` | `(B_dR ⊗_{ℚ_p} V)^{G_K}`, a filtered `K`-space (PadicPeriodRings §4.2) | 3.4 |
 | `W_γ, W{q}` | `ℂ_p ⊗_{E,γ} V`; `W(q)^{G_L}` | 3.4 |
 | `D_pst(V), r_D(w), α(w)` | potentially semistable periods, Fontaine's operator `w̄∘φ^{−α(w)}`, the exponent of arithmetic Frobenius (NoncommutativeAndEquivariantIwasawa §F.6) | 3.5, 3.7 |
-| `H¹_f(K, V), H¹_f(K, T)` | the Bloch–Kato condition and its preimage on a lattice | 4.1 |
+| `H¹_f(Γ, T)` | the finite part of `H¹(Γ, T)`, `T` flat over `ℤ_p` | 3.1 |
+| `H¹_f(K, V), H¹_f(K, T), H¹_f(K, V/T), H¹_f(K, T/p^mT), H¹_f(K, T/aT)` | the Bloch–Kato condition, its inverse image on a lattice, its images | 3.1, 4.1 |
 | `𝔖, π♭, E(u), ι₀, ι₁` | `W(k)⟦u⟧`; `p`-power roots of a uniformiser `π`; its Eisenstein polynomial; the embeddings `u ↦ [π♭]` and `φ∘ι₀` of `𝔖` in `A_inf` | 2.1, 5.6 |
 | `𝔐` | Kisin's Breuil–Kisin module of `L` restricted to `Γ'` | 5.6 |
 
@@ -758,8 +770,22 @@ For a `ℤ_p`-algebra `B` with an action of `G_p` (or of `ℕ × G_p`), `Γ` act
   that auxiliary condition explicitly. A potentially crystalline representation satisfies it, by taking
   invariant periods over the one finite extension.
   No continuity theorem is assumed by this notation: the continuity theorem 3.5 (g) has finite-rank hypotheses.
-- **Crystalline cocycles.** `Z_f(T)` is the `R`-module of maps `c : Γ → T` such that some `y ∈ B_max ⊗ T` has
-  `1 ⊗ c(g) = (j(g) ⊗ ρ(g))(y) − y` for every `g ∈ Γ`.
+- **The finite condition.** For `T` flat over `ℤ_p`, `H¹_f(Γ, T)`, the *finite part* of `H¹(Γ, T)`, is the kernel of
+  `H¹(Γ, T) → H¹(Γ, B_cris ⊗ T)`, the map induced by `x ↦ 1 ⊗ x`, `Γ` acting on `B_cris ⊗ T` by `g ↦ j(g) ⊗ ρ(g)`:
+  the kernel of Bloch and Kato's definition, taken in the cohomology of the group `Γ`. A class lies in it exactly
+  when, for one (equivalently every) cocycle `c` representing it, some `y ∈ B_cris ⊗ T` has
+  `1 ⊗ c(g) = (j(g) ⊗ ρ(g))(y) − y` for every `g ∈ Γ`. It is an `R`-submodule. For `Γ = G_K` and `T` a lattice in a
+  continuous representation `V`, the Bloch–Kato condition `H¹_f(K, V)` is the kernel of
+  `H¹(K, V) → H¹(K, B_cris ⊗_{ℚ_p} V)` in continuous cohomology, `B_cris ⊗_{ℚ_p} V` carrying the period topology of
+  PadicPeriodRings §§4.1, 4.2, `H¹_f(K, T)` its inverse image in `H¹(K, T)` and `H¹_f(K, V/T)` its image in
+  `H¹(K, V/T)`, and `H¹_f(G_K, T) = H¹_f(K, T)`: every class of `H¹_f(G_K, T)` is the class of a continuous
+  cocycle (4.1 (e)), and 4.1 (e) gives the same condition with `B_max` in place of `B_cris`. On a module that is not
+  flat over `ℤ_p` this kernel puts no condition on the classes that come from the torsion submodule (if a power of
+  `p` kills `T`, then `B_cris ⊗ T = 0` and the kernel is all of `H¹(Γ, T)`), and it is given no name. The condition
+  on `T/p^mT` is the image `H¹_f(K, T/p^mT)` of `H¹_f(K, T)` (4.1 (d)), which depends on the lattice `T` and not
+  only on the module `T/p^mT`: `ℤ_p` and `ℤ_p(p − 1)` have the same reduction modulo `p`, with trivial action, and
+  over `ℚ_p` the two conditions on it have orders `p` and `p²` (4.2 (a)). Reuse these groups; do not define a module
+  of cocycles in their place.
 - **Hodge–Tate vectors and jumps.** `y ∈ ℂ_p ⊗ T` has *weight `u`* if `(j(g) ⊗ ρ(g))(y) = χ(j(g))^{−u} y` for every `g`. For a
   `ℤ_p`-algebra map `γ : R → ℂ_p` and `u ∈ ℤ`, `HT_γ(T, u)` is the `ℚ̄_p`-space of `γ`-semilinear maps `f : T → ℂ_p` such that
   for every `x ∈ T`, `f(ρ(g)x) = χ(j(g))^{−u}·j(g)(f(x))` for `g` near `1`; `jump_γ(T, u)` is its dimension over `ℚ̄_p` (`0` if
@@ -828,12 +854,15 @@ Then `MaxAdmissible` holds for the action on `T` exactly when `V` satisfies the 
 Hodge–Tate weight `−u` at `γ`, the cyclotomic character having weight `+1` (3.4 (h)); for `V` potentially
 crystalline, `D_pcris(T)` is `D_pst(V)`, `β_{s,m}` is the `B_max`-linear extension of Fontaine's operator
 `r_D(s) = s̄∘φ^m` on `D_pst(V)` (PadicHodgeTheory §5.3), and `P` kills `(s, m)` exactly when `P(r_D(s)) = 0`
-(3.5 (h), 3.7 (g), (h)); and for `V` potentially crystalline, `Z_f(T)` is the module of continuous cocycles whose
-classes lie in the Bloch–Kato group `H¹_f(K, V)` (4.1 (e)). The same holds for a group over `G_p` acting through `j`
-(3.5 (f)), as every potentially crystalline action on a finite free `ℤ_p`-module does (3.5 (g)), and for coefficients
-in `ℚ̄_p` ((b), 3.4 (i), 3.7).
+(3.5 (h), 3.7 (g), (h)); and `H¹_f(Γ, T)` is the Bloch–Kato group `H¹_f(K, T)`, the inverse image of `H¹_f(K, V)`
+(4.1 (e)), `H¹_f(K, V)`, `H¹_f(K, T)` and `H¹_f(K, V/T)` being the conditions of SelmerIwasawaCohomology §4.9 and
+PadicHodgeRegulators §1.1. The same holds for a group over `G_p` acting through a continuous action of `G_{K_Γ}`
+(3.5 (f)), as every potentially crystalline action on a finite free `ℤ_p`-module does (3.5 (g)), the finite parts
+being compared by inflation along `j`; and the statements on admissibility, periods, jumps and the linear Frobenius
+hold for coefficients in `ℚ̄_p` ((b), 3.4 (i), 3.7).
 
-*Needs:* 1.3, 1.5; PadicPeriodRings §4.1, §4.2, §4.3; ArithmeticGaloisRepresentations §1.5
+*Needs:* 1.3, 1.5; PadicPeriodRings §4.1, §4.2, §4.3; ArithmeticGaloisRepresentations §1.5; Mathlib
+`groupCohomology.H1`, `groupCohomology.map`, `continuousCohomology`
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.tensorAction`, `New.Period.fixedPeriods`,
 `New.Period.IsAdmissible`, `New.Period.IsCrystalline`, `New.Period.IsPotentiallyCrystalline`, `New.Period.Dpcris`,
@@ -1060,8 +1089,12 @@ crystalline; conversely, if `D_max(V)` spans the free `B_max`-module `B_max ⊗_
 of `D_max(V) = D_cris(V)` has at least `dim V` elements. In (e), an element fixed by `g` for `g` near `1` is fixed by
 an open subgroup of `G_K`, which contains some `G_L`; and when fixed elements span, finitely many of them do, all
 fixed by one `G_L`. Statement (f) is 3.2 (c) for `ψ = j : Γ → G_{K_Γ}`, the image of the filter "near `1`" of `Γ`
-being the filter "near `1`" of `G_{K_Γ}`; the statements on `HT_γ`, `D_pcris`, `β_{s,m}` and `Z_f` follow from the
-definitions in 3.1, which involve `g` only through `j(g)` and `ρ(g) = ρ'(j(g))`. In (g), an element `g` with
+being the filter "near `1`" of `G_{K_Γ}`; the statements on `HT_γ`, `D_pcris` and `β_{s,m}` follow from the
+definitions in 3.1, which involve `g` only through `j(g)` and `ρ(g) = ρ'(j(g))`. For `H¹_f`, the kernel of `j` acts
+trivially on `T` and on `B_cris ⊗ T`, and `T → B_cris ⊗ T` is injective, `T` being flat over `ℤ_p`; so a cocycle of a
+finite class vanishes on that kernel, the class is inflated from `j(Γ) = Γ/ker j` (inflation–restriction, Mathlib
+`groupCohomology.H1InfRes_exact`), and the class it comes from is finite, inflation being injective on
+`H¹(j(Γ), B_cris ⊗ T)`; a primitive of a cocycle of `j(Γ)` is one of its inflation. In (g), an element `g` with
 `j(g) = 1` is near `1` and acts on `B_max ⊗ T` by the `B_max`-linear map `1 ⊗ ρ(g)`, which fixes `D_pcris(T)`; as
 `D_pcris(T)` spans `B_max ⊗ T`, this map is the identity, and `ρ(g) = 1` because `T → B_max ⊗ T` is injective, `T`
 being flat over `ℤ_p` and `ℤ_p → B_max` injective (1.4 (a)). So `ρ = ρ'∘j`, and `ρ'` satisfies
@@ -1112,9 +1145,10 @@ some such `L`.
 (f) (*groups acting through `j`*) Let `(Γ, j)` be a group over `G_p` and `ρ = ρ'∘j` for a continuous representation `ρ'`
 of `j(Γ) = G_{K_Γ}`. Then admissibility of `ρ` along a filter `F` is admissibility of `ρ'` along `j_*F`, and (c)–(e)
 hold for `ρ` with `K_Γ` and `ρ'` in place of `K` and `V`. The spaces `HT_γ(T, u)` and `D_pcris(T)` of `ρ` are those of
-`ρ'`; when `T` is potentially crystalline, `β_{s,m}` for `ρ` is `β_{j(s),m}` for `ρ'`; and `Z_f(T)` for `ρ` consists of
-the `c∘j` with `c` in `Z_f(T)` for `ρ'`. This applies to the decomposition group of a place of a number field above `p`,
-read in `G_p` through an embedding of the algebraic closure into `ℚ̄_p` that induces the place.
+`ρ'`; when `T` is potentially crystalline, `β_{s,m}` for `ρ` is `β_{j(s),m}` for `ρ'`; and inflation along `j` is an
+isomorphism from `H¹_f(G_{K_Γ}, T)` for `ρ'` onto `H¹_f(Γ, T)` for `ρ`. This applies to the decomposition group of a
+place of a number field above `p`, read in `G_p` through an embedding of the algebraic closure into `ℚ̄_p` that
+induces the place.
 
 (g) (*potentially crystalline actions act through `j` and are continuous*) Let `(Γ, j)` be a group over `G_p` and `ρ`
 a linear action of `Γ`, with no continuity assumed, on a module `T` that is free of finite rank over `ℤ_p` or of
@@ -1140,7 +1174,7 @@ identity `Frac(B_cris)^{G_K} = K_0` of PadicPeriodRings §4.3 carried to `B_max`
 extension of scalars to `B_max`.
 
 *Needs:* 1.3, 1.4, 1.5, 2.1, 2.5, 3.1, 3.2, 3.3; NoncommutativeAndEquivariantIwasawa §F.6;
-PadicPeriodRings §1.1, §4.1, §4.2, §4.3
+PadicPeriodRings §1.1, §4.1, §4.2, §4.3; Mathlib `groupCohomology.H1InfRes_exact`
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Regularity.lean` (`New.Period.fontaine_regularity`,
 `New.Period.le_of_fixed_mem_of_saturated`, `New.Period.IsAdmissible.exists_basis`)
@@ -1278,39 +1312,127 @@ NoncommutativeAndEquivariantIwasawa §F.6 (De Rham cohomology comparison and Wei
 `New.Period.IsCrystalline.linearFrob_eq_one`, `New.Period.IsPotentiallyCrystalline.eventually_linearFrob_eq_one`,
 `New.Period.IsPotentiallyCrystalline.isCrystalline_of_inertia_fixes`)
 
-## Layer 4: Crystalline cocycles, the Artin–Schreier sequence and characters
+## Layer 4: The finite condition, the Artin–Schreier sequence and characters
 
-### 4.1 Crystalline cocycles: coboundaries, extensions, reduction modulo `p^m` and the Bloch–Kato condition
+### 4.1 The finite condition: saturation, extensions, reduction modulo `p^m` and the Bloch–Kato condition
 
 *Origin:* adapted from Bloch and Kato, *L-functions and Tamagawa numbers of motives* (1990), on the finite local
-condition: here as the group of cocycles of a lattice that become coboundaries in `B_max ⊗ T`, with the extensions they
-define, Hodge coordinates (b), and their reductions modulo `p^m`. (e) and (f): this roadmap's own formulation: `Z_f(T)`
-compared with the Bloch–Kato condition `H¹_f` (SelmerIwasawaCohomology §4.9; PadicHodgeRegulators §1.1).
+condition: here for a group over `G_p` and a module without topology, with the criterion by a primitive in
+`B_max ⊗ T`, the extensions that finite classes define, Hodge coordinates (b), and reductions modulo `p^m`. On lattices
+in continuous representations, (a), (d) and (f) are consequences of SelmerIwasawaCohomology §§2.5, 2.6, 4.9,
+PadicHodgeRegulators §1.1 and ArithmeticGaloisDuality §§R02.1.2, R02.1.3. (e): this roadmap's own formulation: the
+criterion over `B_max`, and the finite part of the cohomology of the group `G_K` compared with the Bloch–Kato group
+`H¹_f(K, T)` through the topology of `B_dR` of PadicPeriodRings §§1.5, 4.1, 4.2.
 
-*Method of the formal proof:* (b) applies 3.3 (a) with `F = {Γ}` to a matrix of `Γ`-invariant periods, which Galois
-descent produces from the periods fixed near `1`. (c): `1 ⊗ (x, c)` is `(1 ⊗ x, 0)` plus the image of `(y, c)`, `y` the
-primitive of `a(c)`; a form of weight `u ≠ 0` vanishing on `T` is fixed after a twist, hence zero (1.6 (a)). (d) reads
-the extension of `ℤ_p` by `T` attached to `c` (as in (c)) in a Hodge–Tate frame (3.3 (b)), where the elements near `1`
-act by matrices close to the identity.
+*Method of the formal proof:* [ShortProof] works with the module `Z_f(T)` of the maps `c : Γ → T` such that `1 ⊗ c` is
+the coboundary of an element of `B_max ⊗ T`. For `T` flat over `ℤ_p` such a map is a cocycle, `T → B_max ⊗ T` being
+injective, so `Z_f(T)` is the module of all the cocycles of the classes of `H¹_f(Γ, T)` ((e)), and the statements of
+[ShortProof] on that module, for such `T`, are cases of the statements below, read on representing cocycles. In these
+terms: `Z_f(T)` contains the coboundaries; it is saturated in the module of all maps `Γ → T` (if `a·c ∈ Z_f(T)` with
+`a ∈ ℤ_p` nonzero, then `c` is a cocycle, `T` being torsion-free, and its class is finite by (a)); for a lattice in a
+continuous representation of `G_K` its elements are continuous ((e)), it is free of the rank given in (f), and for `a`
+as in (d) the cocycles of the classes of `H¹_f(K, T/aT)` are the reductions modulo `a` of its elements (a cocycle in
+the class of the reduction of `c` differs from that reduction by the reduction of a coboundary), an element reducing
+to `0` exactly when it is `a` times another. (b) applies 3.3 (a) with `F = {Γ}` to a matrix of `Γ`-invariant periods,
+which Galois descent produces from the periods fixed near `1`. (c): [ShortProof] works with `T × C`, on which
+`g(v, c) = (ρ(g)v + a(c)(g), c)` for an `R`-linear map `a` from `C` to `Z_f(T)`; an `R`-linear section `s` of `X → C`
+gives such an `a`, `a(c)(g) = g·s(c) − s(c)`, and `(v, c) ↦ v + s(c)` is then an equivariant isomorphism from `T × C`
+onto `X`. For a primitive `y` of `a(c)`, the element `1 ⊗ s(c) − y` of `B_max ⊗ X` is fixed by `Γ`, so for `v ∈ T`,
+`1 ⊗ (v + s(c))` is the sum of `1 ⊗ v + y`, which lies in `B_max ⊗ T`, and of a fixed element; a form of weight
+`u ≠ 0` vanishing on `T` is fixed after a twist, hence zero (1.6 (a)). (d): for potentially crystalline `T`,
+[ShortProof] proves that the elements of `Z_f(T)` have values in `p^mT` near `1` by reading the extension of `ℤ_p` by
+`T` attached to `c` (as in (c)) in a Hodge–Tate frame (3.3 (b)), where the elements near `1` act by matrices close to
+the identity, and it states the stability of their reductions under corestriction through Shapiro's map on cocycles;
+the *Proof route* of (e) proves continuity for every lattice in a continuous representation.
 
-*Proof route:* (e) If `1 ⊗ c(g) = g(y) − y` for all `g`, with `y ∈ B_max ⊗_{ℚ_p} V`, applying `φ ⊗ 1`, which fixes
-`1 ⊗ T`, gives the same identity with `φ(y)`, which lies in `(ι ⊗ 1)(B_cris ⊗_{ℚ_p} V)` (1.5 (e)); so for a continuous
-cocycle `c` the image of its class in `H¹(K, B_cris ⊗_{ℚ_p} V)` is the class of a coboundary. Conversely, if that
-image vanishes, `1 ⊗ c` is the coboundary of some `y ∈ B_cris ⊗_{ℚ_p} V`, and `(ι ⊗ 1)(y)` puts `c` in `Z_f(T)`. When
-`V` is potentially crystalline, every element of `Z_f(T)` is a cocycle by (a), continuous because it is `0` modulo
-`p^mT` for `g` near `1` by (d). In (f), `c ↦ [c]` maps `Z_f(T)` onto `H¹_f(K, T)` with kernel the coboundaries,
-which lie in `Z_f(T)` by (a). When `R` preserves `T`, every `r ∈ R` acts on `T`, on `V` and on
-`B_cris ⊗_{ℚ_p} V` commuting with `G_K`, so it preserves the cocycles and the coboundaries, `Z_f(T)` (if
-`1 ⊗ c(g) = g(y) − y` for all `g`, then `1 ⊗ rc(g) = g((1 ⊗ r)y) − (1 ⊗ r)y`) and `H¹_f(K, V)`, the kernel of an
-`R`-linear map, hence `H¹_f(K, T)`; and `c ↦ [c]` is `R`-linear. The rank of `Z_f(T)` is the dimension of
-`Z_f(T) ⊗ ℚ_p`, the preimage of `H¹_f(K, V)` among the continuous cocycles with values in `V`, every such cocycle
-having bounded image; so it is `dim V − dim H⁰(K, V) + dim H¹_f(K, V)`.
+*Proof route:* for `T` a lattice in a continuous representation `V` of `G_K`, a continuous cocycle `c` with values in
+`T` has its class in `H¹_f(K, T)` exactly when `1 ⊗ c` is the coboundary of an element of
+`B_cris ⊗ T = B_cris ⊗_{ℚ_p} V`, the action of `G_K` on `B_cris ⊗_{ℚ_p} V` being jointly continuous
+(PadicPeriodRings §4.2), so that its continuous `0`-cochains are its elements and its continuous `1`-coboundaries the
+maps `g ↦ gy − y` (ArithmeticGaloisDuality §R02.1.2); the same holds over every finite extension of `K`.
+
+(a) `H¹(Γ, B_cris ⊗ T)` is a `ℚ_p`-vector space, so the kernel of a map into it contains the torsion, and the quotient
+by that kernel, a subgroup of a `ℚ_p`-vector space, is torsion-free; an equivariant `T → T'` induces an equivariant
+`B_cris ⊗ T → B_cris ⊗ T'`, and functoriality is that of `H¹`.
+
+(c) The statement depends only on the extension `X`; through an `R`-linear section `s` of `X → C` it is the statement
+on `T × C` of the method, the cocycles `a(c)` (`a(c)(g) = g·s(c) − s(c)`, a cocycle of `∂(c)` for every section
+`s`) having the classes `∂(c) ∈ H¹_f(Γ, T)` and so, `T` being free, primitives in `B_max ⊗ T` ((e)). Replacing `s`
+by `s + b`, `b ∈ Hom_R(C, T)`, adds to `a(c)` the coboundary `g ↦ ρ(g)b(c) − b(c)` and changes the `T`-coordinate
+`x − s(c)` of an element `x` of `X` over `c` by `−b(c)`; so that coordinate is independent of the linear section
+exactly when `b(c) = 0` for every `b ∈ Hom_R(C, T)`, in particular when `c = 0`.
+
+(d) The kernel: the kernel of the reduction `H¹(K, T) → H¹(K, T/p^mT)` is `p^m H¹(K, T)` (ArithmeticGaloisDuality
+§R02.1.3), and `H¹_f(K, T)` is saturated in `H¹(K, T)` (SelmerIwasawaCohomology §2.6), so its intersection with
+`p^m H¹(K, T)` is `p^m H¹_f(K, T)`. The two descriptions of `H¹_f(K, T/p^mT)`: the image in `H¹(K, V/T)` of the
+reduction of `t ∈ H¹(K, T)` is that of `p^{−m}t ∈ H¹(K, V)`, so the image of `H¹_f(K, T)` lies in the inverse image of
+`H¹_f(K, V/T)`. Conversely, if the image of `x ∈ H¹(K, T/p^mT)` in `H¹(K, V/T)` is that of `v ∈ H¹_f(K, V)`, then
+`p^m v` maps to `0` in `H¹(K, V/T)`, so it is the image of some `t ∈ H¹(K, T)`, which lies in `H¹_f(K, T)`, and `x`
+differs from the reduction of `t` by an element of the kernel of `H¹(K, T/p^mT) → H¹(K, V/T)`. By the long exact
+sequence of `0 → T/p^mT → V/T → V/T → 0`, the second map being multiplication by `p^m` (ArithmeticGaloisDuality
+§R02.1.2), that kernel is the image of `H⁰(K, V/T)` under the connecting map, which is the reduction of the
+connecting map `H⁰(K, V/T) → H¹(K, T)` of `0 → T → V → V/T → 0` (for a lift `ṽ ∈ V` of `z ∈ H⁰(K, V/T)`, both are
+represented by `g ↦ gṽ − ṽ`, read in `T/p^mT` and in `T`); the image of the latter is the torsion of `H¹(K, T)`
+(ArithmeticGaloisDuality §R02.1.3), which lies in `H¹_f(K, T)`. Restriction and corestriction: for a transversal `t`
+of `G_K/G_L` and `ℓ_u(γ) = t_u^{−1}γt_{γ^{−1}u} ∈ G_L`, corestriction is induced on continuous cocycles by
+`(cor f)(γ) = Σ_u t_u·f(ℓ_u(γ))` (ProfiniteCohomology §6.2), a finite sum of continuous maps, for the coefficients
+`T`, `V` and `T/p^mT` alike (ArithmeticGaloisDuality §R02.2.3), and it commutes with the coefficient maps `T → V` and
+`T → T/p^mT` (ProfiniteCohomology §6.3). If `1 ⊗ f(h) = hy − y` for `h ∈ G_L`, with `y ∈ B_cris ⊗ T`, then
+`1 ⊗ (cor f)(γ) = Σ_u (γt_{γ^{−1}u}y − t_u y) = γY − Y` with `Y = Σ_u t_u y`, as `u ↦ γ^{−1}u` permutes `G_K/G_L`; so
+corestriction maps `H¹_f(L, T)` into `H¹_f(K, T)`, restriction maps `H¹_f(K, T)` into `H¹_f(L, T)` with the same
+primitive, and both pass to the images in the cohomology of `T/p^mT`. With `a` in place of `p^m`: `aT` is stable
+under `G_K`, the action being `O`-linear, and the kernel of `H¹(K, T) → H¹(K, T/aT)` is `a·H¹(K, T)`, by the long
+exact sequence of `0 → T → T → T/aT → 0`, the first map multiplication by `a`; if `a·x ∈ H¹_f(K, T)`, then
+`p^k x ∈ H¹_f(K, T)` for `a` dividing `p^k` in `O`, `H¹_f(K, T)` being an `O`-submodule, and so `x ∈ H¹_f(K, T)`; the
+two descriptions of `H¹_f(K, T/aT)` agree by the argument above for `0 → T/aT → V/T → V/T → 0`, the second map
+multiplication by `a`, in which `a^{−1}t` and `a·v` stay in `H¹_f(K, V)` because it is a subspace over `Frac(O)`, the
+kernel of a `Frac(O)`-linear map; restriction and corestriction are as for `p^m`. Of `a` the argument uses only that
+multiplication by `a` on `V` commutes with `G_K`, preserves `T` and maps `H¹_f(K, V)` onto itself; for an `O`-linear
+action this holds for every nonzero `a ∈ O`. The last sentence: a class of `H¹_f(Γ, T)` is the inflation of a class
+of `H¹_f(G_{K_Γ}, T)` (3.5 (f)), which lies in `H¹_f(K_Γ, T)` by (e), and inflation is injective; a continuous cocycle
+`c'` of `G_{K_Γ}` with values in `T` has its values in `p^mT`, and `ρ'` is trivial modulo `p^m`, on some open
+subgroup `U`, on whose inverse image under `j` the reduction of `c'∘j` is then `0`. On representing cocycles this
+says that they take their values in `p^mT` for `g` near `1`.
+
+(e) The first sentence: as `B_cris ⊗ T = B_cris ⊗_{ℚ_p} (T ⊗ ℚ_p)`, the map `ι ⊗ 1 : B_cris ⊗ T → B_max ⊗ T` is
+injective, and it is equivariant, so a primitive in `B_cris ⊗ T` gives one in `B_max ⊗ T`. Conversely, if
+`1 ⊗ c(g) = (j(g) ⊗ ρ(g))(y) − y` for all `g`, with `y ∈ B_max ⊗ T`, applying `φ ⊗ 1`, which commutes with the action
+of `Γ` and fixes `1 ⊗ T`, gives the same identity with `(φ ⊗ 1)(y)`, which lies in `(ι ⊗ 1)(B_cris ⊗ T)` (1.5 (e)); as
+`ι ⊗ 1` is injective and equivariant, `1 ⊗ c` is the coboundary of an element of `B_cris ⊗ T`. Continuity: let `T` be
+a lattice in a continuous representation `V` of `G_K` and `c : G_K → T` a map with `1 ⊗ c(g) = g(y) − y` for every
+`g`, `y ∈ B_max ⊗ T = B_max ⊗_{ℚ_p} V`. The supplied map `B_max → B_dR` is equivariant (1.5 (b)), so the same identity
+holds in `W = B_dR ⊗_{ℚ_p} V` for the image `y'` of `y`. `B_dR` is a Hausdorff topological additive `ℚ_p`-module on
+which `G_K` acts jointly continuously (PadicPeriodRings §1.5, §4.1), and `W`, with the finite-product topology of a
+basis of `V`, is Hausdorff, a finite product of copies of `B_dR`, with jointly continuous action of `G_K`
+(PadicPeriodRings §4.2); so `g ↦ g(y') − y'` is a continuous map `G_K → W`. The map `e : V → W`, `x ↦ 1 ⊗ x`, is
+injective, and continuous, being `(x_i) ↦ (x_i·1)` in a basis of `V`; as `T` is compact and `W` Hausdorff, `e`
+restricts to a homeomorphism from `T` onto `e(T)`. So `c`, with `e∘c` continuous and valued in `e(T)`, is continuous.
+By the criterion at the start of this route, `H¹_f(K, T)` consists of the classes of `H¹_f(G_K, T)` that are classes
+of continuous cocycles, which is all of `H¹_f(G_K, T)`. The argument uses the topology of `B_dR`, none on `B_max` or
+`B_cris`, and the compactness of `T`.
+
+(f) `H¹(K, T) ⊗ ℚ_p = H¹(K, V)`, the kernel of `H¹(K, T) → H¹(K, V)` is the torsion of `H¹(K, T)`, and the torsion is
+the image of `H⁰(K, V/T)` (ArithmeticGaloisDuality §R02.1.3); so `H¹_f(K, T)` contains the torsion, is saturated
+(SelmerIwasawaCohomology §2.6), and has rank `dim H¹_f(K, V)`, every element of `H¹(K, V)` having a `p^k`-multiple in
+the image of `H¹(K, T)`. When `R` preserves `T`, every `r ∈ R` acts on `T`, on `V` and on `B_cris ⊗_{ℚ_p} V`
+commuting with `G_K`, so `H¹_f(K, V)`, the kernel of an `R`-linear map, and its inverse image `H¹_f(K, T)` are stable
+under `R`. `H¹(K, T)` is finitely generated: the groups `H⁰(K, T/p^nT)` and `H¹(K, T/p^nT)` are finite
+(ClassFieldTheory §5.1), so `H¹(K, T)` is the inverse limit of the finite groups `H¹(K, T/p^nT)`
+(ArithmeticGaloisDuality §R02.1.2), a profinite `ℤ_p`-module, and `H¹(K, T)/p` embeds in `H¹(K, T/pT)`
+(ArithmeticGaloisDuality §R02.1.3), so it is finite; a profinite `ℤ_p`-module with finite reduction modulo `p` is
+finitely generated. The cocycles: a map `c : G_K → T` with a primitive in `B_max ⊗ T` is a cocycle, `T → B_max ⊗ T`
+being injective, and it is continuous, with class in `H¹_f(K, T)` ((e)); conversely a continuous cocycle of a class
+of `H¹_f(K, T)` has a primitive in `B_cris ⊗ T`, hence in `B_max ⊗ T`. The module `Z` of these cocycles contains the
+coboundaries, and `0 → B¹(G_K, T) → Z → H¹_f(K, T) → 0` is exact, `B¹(G_K, T)` being the coboundaries `g ↦ gx − x`,
+isomorphic to `T/T^{G_K}` (ProfiniteCohomology §2.1), of rank `rk T − dim H⁰(K, V)`; so `Z` is finitely generated, of
+the rank stated, and torsion-free, being a module of maps into `T`, hence free. `Z` is the module `Z_f(T)` of the
+method.
 
 Let `(Γ, j)` be a group over `G_p` and `ρ` a representation on `T`.
 
-(a) `Z_f(T)` contains every coboundary `g ↦ ρ(g)x − x`; if `a ∈ ℤ_p` is nonzero and `a·c ∈ Z_f(T)`, then `c ∈ Z_f(T)`; an
-equivariant `ℤ_p`-linear map `T → T'` carries `Z_f(T)` into `Z_f(T')`; if `T` is free over `ℤ_p`, every element of `Z_f(T)` is a
-`1`-cocycle.
+(a) Let `T` be flat over `ℤ_p`. `H¹_f(Γ, T)` contains the `ℤ_p`-torsion of `H¹(Γ, T)`, and `H¹(Γ, T)/H¹_f(Γ, T)` is
+torsion-free over `ℤ_p`: if `a ∈ ℤ_p` is nonzero and `a·x ∈ H¹_f(Γ, T)`, then `x ∈ H¹_f(Γ, T)`. An equivariant
+`ℤ_p`-linear map `T → T'` to a module flat over `ℤ_p` carries `H¹_f(Γ, T)` into `H¹_f(Γ, T')`.
 
 (b) (*Hodge basis*) Let `T` be finite free over `ℤ_p` with basis `e` (indexed by `ι`) and potentially crystalline. There are
 `k : ι → ℤ` and a `ℤ_p`-linear automorphism `N` of `B_dR^ι` such that: the `k_i` form the multiset of jumps of `T` over `ℤ_p` at
@@ -1318,48 +1440,70 @@ equivariant `ℤ_p`-linear map `T → T'` carries `Z_f(T)` into `Z_f(T')`; if `T
 `(B_dR⁺)^ι` onto `Π_i Fil^{−k_i}`; and some `W` invertible over `B_dR⁺` has `M_e(ρ(g))·j(g)(W·diag(t^{k_i})) = W·diag(t^{k_i})` for
 every `g ∈ Γ`.
 
-(c) (*extensions*) Let `T` be free over `ℤ_p`, `C` an `R`-module and `a : C → Z_f(T)` `R`-linear. The representation
-`g(y, c) = (ρ(g)y + a(c)(g), c)` on `T × C` is admissible along every filter along which `T` is. If `T` is finite over `R`, then
-`jump_γ(T × C, u) ≤ jump_γ(T, u)` for every `u ≠ 0`.
+(c) (*extensions*) Let `T` be free over `ℤ_p` and `0 → T → X → C → 0` an exact sequence of `R`-modules with
+`R`-linear actions of `Γ`, split as a sequence of `R`-modules, `Γ` acting trivially on `C`. Let
+`∂ : C → H¹(Γ, T)` be its connecting homomorphism, `C` being `H⁰(Γ, C)`. If `∂(C) ⊆ H¹_f(Γ, T)`, then `X` is
+admissible along every filter along which `T` is. If moreover `T` is finite over `R`, then
+`jump_γ(X, u) ≤ jump_γ(T, u)` for every `u ≠ 0`.
 
-(d) (*reduction modulo `p^m`*) Let `T` be finite free over `ℤ_p` and potentially crystalline, and `c ∈ Z_f(T)`. For every `m`,
-`c(g) ∈ p^m T` for `g` near `1`. Let `Γ` be a topological group with `j` an open embedding, `V` a discrete `Γ`-module and
-`q : T → V` additive, equivariant, with kernel `p^m T`. Then `q∘c` is a continuous `1`-cocycle for every `c ∈ Z_f(T)`, and the map
-`c ↦ q∘c` from `Z_f(T)` to the continuous cocycles has kernel `p^m Z_f(T)`. If moreover `Γ` is compact and `q` is onto, the
-group of the `q∘c` contains every coboundary of `V`, and for every open subgroup `U` (with `j|_U` an open embedding) and every
-crystalline cocycle `c'` of `U`, `q∘c'` is the image under Shapiro's map of a continuous cocycle of `Γ` with values in the
-functions `Γ/U → V` whose sum over `Γ/U` is `q∘c` for some `c ∈ Z_f(T)`: the reductions are stable under corestriction.
+(d) (*reduction modulo `p^m`*) Let `T` be a lattice in a continuous representation `V` of `G_K`. For `m ≥ 0` let
+`H¹_f(K, T/p^mT)` be the image of `H¹_f(K, T)` under the reduction `H¹(K, T) → H¹(K, T/p^mT)`. Then the kernel of
+`H¹_f(K, T) → H¹(K, T/p^mT)` is `p^m H¹_f(K, T)`; `H¹_f(K, T/p^mT)` is the inverse image of `H¹_f(K, V/T)` under the
+map `H¹(K, T/p^mT) → H¹(K, V/T)` induced by `x ↦ p^{−m}x`; and for every finite extension `L` of `K` in `ℚ̄_p`,
+restriction maps `H¹_f(K, T/p^mT)` into `H¹_f(L, T/p^mT)` and corestriction maps `H¹_f(L, T/p^mT)` into
+`H¹_f(K, T/p^mT)`. Let moreover `O` be the ring of integers of a finite extension of `ℚ_p`, `T` a module over `O`,
+and the action of `G_K` on `T` be `O`-linear. Then for every nonzero `a ∈ O` the same statements hold with `a` in
+place of `p^m`: `H¹_f(K, T/aT)` is the image of `H¹_f(K, T)` under the reduction to `H¹(K, T/aT)`, the kernel of that
+reduction on `H¹_f(K, T)` is `a·H¹_f(K, T)`, `H¹_f(K, T/aT)` is the inverse image of `H¹_f(K, V/T)` under the map
+induced by `x ↦ a^{−1}x`, and restriction and corestriction preserve these groups. If a group `(Γ, j)` over `G_p`
+acts on a finite free `ℤ_p`-module `T` through a continuous action of `G_{K_Γ}` (3.5 (f)), as every potentially
+crystalline action does (3.5 (g)), then inflation along `j` is an isomorphism from `H¹_f(K_Γ, T)` onto `H¹_f(Γ, T)`,
+and for every `m` and every class of `H¹_f(Γ, T)` there is an open subgroup `U` of `G_{K_Γ}` such that the image of
+that class in `H¹(Γ, T/p^mT)` restricts to `0` on `j^{−1}(U)`.
 
-In (e) and (f), `T` is a lattice in a continuous representation `V` of `G_K`, with `R` as in the Conventions,
-`Z¹(G_K, T)` the continuous `1`-cocycles, `B¹(G_K, T)` the coboundaries,
-`H¹_f(K, V) = ker(H¹(K, V) → H¹(K, B_cris ⊗_{ℚ_p} V))` the Bloch–Kato condition and `H¹_f(K, T)` its preimage in
-`H¹(K, T)` (SelmerIwasawaCohomology §4.9; PadicHodgeRegulators §1.1). These groups and `Z_f(T)` are `ℤ_p`-modules;
-`R` *preserves* `T` if `rT ⊆ T` for every `r ∈ R`, as for `R = ℤ_p` and, by the definition of a lattice, for `R` the
-ring of integers of `E`.
+In the second sentence of (e) and in (f), `T` is a lattice in a continuous representation `V` of `G_K`, with `R` as in
+the Conventions, and `H¹_f(K, V)`, `H¹_f(K, T)` as in 3.1; `R` *preserves* `T` if `rT ⊆ T` for every `r ∈ R`, as for
+`R = ℤ_p` and, by the definition of a lattice, for `R` the ring of integers of `E`.
 
-(e) A continuous cocycle `c : G_K → T` lies in `Z_f(T)` exactly when its class in `H¹(K, V)` lies in `H¹_f(K, V)`. If
-`V` is potentially crystalline, `Z_f(T) ⊆ Z¹(G_K, T)`, so `Z_f(T)` is the preimage of `H¹_f(K, V)` in `Z¹(G_K, T)`.
+(e) (*the `B_max` criterion and the Bloch–Kato condition*) For every representation of a group `(Γ, j)` over `G_p` on
+a module `T` flat over `ℤ_p`, a class of `H¹(Γ, T)` lies in `H¹_f(Γ, T)` exactly when its image in
+`H¹(Γ, B_max ⊗ T)` is zero: when, for one (equivalently every) cocycle `c` representing it, some `y ∈ B_max ⊗ T` has
+`1 ⊗ c(g) = (j(g) ⊗ ρ(g))(y) − y` for every `g`. For `T` a lattice in a continuous representation `V` of `G_K`, every
+class of `H¹_f(G_K, T)` lies in `H¹(K, T)`, that is, is the class of a continuous cocycle, and `H¹_f(G_K, T)` is the
+Bloch–Kato group `H¹_f(K, T)`.
 
-(f) If `V` is potentially crystalline, `c ↦ [c]` gives an exact sequence of `ℤ_p`-modules
-`0 → B¹(G_K, T) → Z_f(T) → H¹_f(K, T) → 0`, which is a sequence of `R`-modules when `R` preserves `T`, and
-`rk_{ℤ_p} Z_f(T) = rk_{ℤ_p} T − dim_{ℚ_p} H⁰(K, V) + dim_{ℚ_p} H¹_f(K, V)`.
+(f) `H¹(K, T)` is a finitely generated `ℤ_p`-module, and so is `H¹_f(K, T)`, which is an `R`-submodule of `H¹(K, T)`
+when `R` preserves `T`. `H¹_f(K, T)` contains the torsion subgroup of `H¹(K, T)`, which is the image of
+`H⁰(K, V/T)`; the quotient `H¹(K, T)/H¹_f(K, T)` is torsion-free; and `rk_{ℤ_p} H¹_f(K, T) = dim_{ℚ_p} H¹_f(K, V)`.
+The cocycles of the classes of `H¹_f(K, T)` are the maps `c : G_K → T` such that `1 ⊗ c` is the coboundary of an
+element of `B_max ⊗ T`; they form a free `ℤ_p`-module of rank
+`rk_{ℤ_p} H¹_f(K, T) + rk_{ℤ_p} T − dim_{ℚ_p} H⁰(K, V)`.
 
-`Z_f(T)` records the cocycles and not only their classes: its quotient by the coboundaries is `H¹_f(K, T)`. The
-sequence of (f) is one of `ℤ_p`-modules: for `R = ℚ_p`, `V = ℚ_p(1)` and `T = ℤ_p(1)`, its first term
-`B¹(G_K, T) ≅ T/T^{G_K} = T` is not a `ℚ_p`-module. By 3.5 (g), every potentially crystalline action of a group over
-`G_p` on a finite free `ℤ_p`-module is of the kind treated in 3.5 (f), with a continuous `ρ'`; so (e) and (f) cover
-every potentially crystalline lattice, with `K = K_Γ` and the cocycles `c∘j`.
+The last sentence of (f) is about cocycles because it describes the module `Z_f(T)` on which [ShortProof] works
+(*Method*): the full inverse image of `H¹_f(K, T)` among the continuous cocycles, an extension of `H¹_f(K, T)` by the
+coboundaries `B¹(G_K, T) ≅ T/T^{G_K}`, free even where `H¹_f(K, T)` has torsion, and of rank larger by
+`rk_{ℤ_p} T − dim_{ℚ_p} H⁰(K, V)`. Groups of classes are compared with the modules of cocycles of [ShortProof]
+through that sentence; every other statement of this section is on classes.
 
-**In standard terms.** For `Γ = G_K`, `K/ℚ_p` finite, and `T` a lattice in a continuous potentially crystalline
-representation `V`, `Z_f(T)` is the module of continuous cocycles whose classes lie in the Bloch–Kato group
-`H¹_f(K, V)`, and its quotient by the coboundaries is `H¹_f(K, T)` ((e), (f)). Through it, (a) is the containment of
-the coboundaries, the saturation of a preimage of a subspace and the functoriality of `H¹_f` (PadicHodgeRegulators
-§1.1); (b) is a Hodge basis of the de Rham periods (3.4 (h), (j)); (c) says that the extension defined by classes of
-`H¹_f` is crystalline, or potentially crystalline, with `V`; and (d) describes the image of `H¹_f(K, T)` modulo `p^m`
-and its stability under corestriction (PadicHodgeRegulators §1.1).
+When `R` does not preserve `T`, `H¹_f(K, T)` need not be an `R`-module: for `R = ℚ_p`, `V = ℚ_p(1)` and
+`T = ℤ_p(1)` it has rank `[K : ℚ_p]` ((f); SelmerIwasawaCohomology §4.9), a nonzero finitely generated `ℤ_p`-module,
+which is not a `ℚ_p`-vector space. By 3.5 (g), every potentially crystalline action of a group over `G_p` on a
+finite free `ℤ_p`-module is of the kind treated in 3.5 (f), with a continuous `ρ'`; so (d)–(f) apply to every
+potentially crystalline lattice, with `K = K_Γ` and inflation along `j`.
 
-*Needs:* 1.3, 1.5, 1.6, 3.1, 3.2, 3.3, 3.4; ProfiniteCohomology §6.2, §7.2; SelmerIwasawaCohomology §4.9;
-PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_g)
+**In standard terms.** For `Γ = G_K`, `K/ℚ_p` finite, and `T` a lattice in a continuous representation `V`,
+`H¹_f(Γ, T)` is the Bloch–Kato group `H¹_f(K, T)` ((e)). There (a) is the saturation of an inverse image and the
+functoriality of `H¹_f` (SelmerIwasawaCohomology §2.6; PadicHodgeRegulators §1.1); (b) is a Hodge basis of the de Rham
+periods (3.4 (h), (j)); (c) says that, when `V` is crystalline, or potentially crystalline, so is an extension of a
+lattice with trivial action by `T` whose connecting homomorphism takes its values in `H¹_f(K, T)`
+(AnabelianGeometryAndNonabelianChabauty §4.6, over `K` or over a finite extension); and (d) describes the finite
+condition on `T/p^mT` and its stability under restriction and corestriction (SelmerIwasawaCohomology §2.5;
+PadicHodgeRegulators §1.1).
+
+*Needs:* 1.3, 1.5, 1.6, 3.1, 3.2, 3.3, 3.4, 3.5; PadicPeriodRings §1.5, §4.1, §4.2; ProfiniteCohomology §2.1, §6.2,
+§6.3; ArithmeticGaloisDuality §R02.1.2, §R02.1.3, §R02.2.3; SelmerIwasawaCohomology §2.5, §2.6, §4.9;
+PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_g); ClassFieldTheory §5.1; Mathlib
+`groupCohomology.δ`
 
 [ShortProof], `Lib/PadicHodge/BlochKato.lean` (`New.Period.crysCocycles.coboundary_mem`,
 `New.Period.crysCocycles.mem_of_smul_mem`, `New.Period.crysCocycles.comp_mem`, `New.Period.crysCocycles.apply_mul`,
@@ -1369,63 +1513,91 @@ PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_
 `New.Period.IsPotentiallyCrystalline.reducedCocycle`, `New.Period.IsPotentiallyCrystalline.ker_reducedCocycle`,
 `New.Period.IsPotentiallyCrystalline.holdsCorestrictions`)
 
-### 4.2 The rank of the crystalline cocycles
+### 4.2 The rank of the finite condition
 
 *Origin:* (a), (b) and (c): a consequence of the dimension formula of Bloch and Kato, *L-functions and Tamagawa numbers
-of motives* (1990), Corollary 3.8.4, as PadicHodgeRegulators §1.5 states it, through the comparison of `Z_f(T)` with
-`H¹_f` in 4.1 (e), (f) and in (d), and through 3.5 (f), (g): here for a potentially crystalline `ℤ_p`-lattice over a
-group whose image in `G_p` is open of index `n`; `Z_f(T)` is a module of cocycles, of rank larger than that of
-`H¹_f(K, T)` by `rk T − dim H⁰` (4.1 (f)). (d): this roadmap's own formulation: the number of negative jumps against the
-Hodge filtration, and the rank formula against the Bloch–Kato formula.
+of motives* (1990), Corollary 3.8.4, as PadicHodgeRegulators §1.5 states it, and of the value of the Bloch–Kato
+condition on `ℚ_p` (SelmerIwasawaCohomology §4.9), read on a lattice through 4.1 (e), (f) and on a group over `G_p`
+through 3.5 (f), (g): here for a potentially crystalline `ℤ_p`-lattice over a group whose image in `G_p` is open of
+index `n`, with `D_dR/Fil⁰` counted by the negative Hodge–Tate jumps. (d): this roadmap's own formulation: the number
+of negative jumps against the Hodge filtration.
 
-*Method of the formal proof:* in the Hodge coordinates of 4.1 (b) the map `y ↦ (φ(y) − y, y modulo the lattice)` and the
-fundamental exact sequence (1.5 (c)) compute the rank of the preimage of the coboundaries: `rk T` plus `n` times the number
-of negative jumps. Without negative jumps the coboundary map is injective (no jump `0`, so no invariants) and has full rank,
-which gives (b). For (c) with `a = 0`: `φ(y) − y` is fixed, so by 2.5 (a) a Witt vector over a finite field, which is
-`φ(x) − x` with `x ∈ A_inf`; `y` is fixed modulo `B_dR⁺` (1.6 (c)), the kernel in 1.5 (c) puts `p^n y − x` in `ℚ_p`, and an
-inertia element acts trivially on the image of `A_inf` in `W(k♭)` (1.2 (f)).
+*Method of the formal proof:* [ShortProof] computes the rank of the module `Z_f(T)` of the cocycles of the classes of
+`H¹_f(Γ, T)` (4.1, *Method*; for `Γ = G_K`, the module of 4.1 (f), last sentence), which exceeds that of `H¹_f(Γ, T)`
+by `rk T − rk T^Γ`. In the Hodge coordinates of 4.1 (b) the map `y ↦ (φ(y) − y, y modulo the lattice)` and the
+fundamental exact sequence (1.5 (c)) compute the rank of the preimage of the coboundaries: `rk T` plus `n` times the
+number of negative jumps. Without negative jumps the coboundary map is injective (no jump `0`, so no invariants) and
+has full rank, which gives (b). For (c) with `a = 0`: `φ(y) − y` is fixed, so by 2.5 (a) a Witt vector over a finite
+field, which is `φ(x) − x` with `x ∈ A_inf`; `y` is fixed modulo `B_dR⁺` (1.6 (c)), the kernel in 1.5 (c) puts
+`p^n y − x` in `ℚ_p`, and an inertia element acts trivially on the image of `A_inf` in `W(k♭)` (1.2 (f)). In these
+terms, for `Γ = G_K`, the index `[Z_f(T) : p^m Z_f(T)] = p^{m(rk T + n·#{u ∈ J : u < 0})}` is the number of the
+reductions modulo `p^m` of the elements of `Z_f(T)`, an element reducing to `0` exactly when it is `p^m` times
+another; these reductions are the cocycles of the classes of `H¹_f(K, T/p^mT)` (4.1, *Method*), which number
+`#B¹(K, T/p^mT)·#H¹_f(K, T/p^mT)`, and `#B¹(K, T/p^mT)·#H⁰(K, T/p^mT) = p^{m·rk T}`; so the term `#H⁰(K, T/p^mT)` of
+the order in (a) cancels on cocycles.
 
 *Proof route:* by 3.5 (g), `ρ = ρ'∘j` for a continuous representation `ρ'` of `G_K`, `K = K_Γ`, on `V = T ⊗ ℚ_p`,
-crystalline over a finite extension of `K`, `Z_f(T)` consists of the `c∘j` with `c` in `Z_f(T)` for `ρ'`, and the jumps
-of `T` for `ρ` are those for `ρ'` (3.5 (f)); `n = [K : ℚ_p]`. In (a), `rk Z_f(T) = rk T − dim H⁰(K, V) + dim H¹_f(K, V)`
-by 4.1 (f); PadicHodgeRegulators §1.5 gives `dim H¹_f(K, V) = dim_{ℚ_p} D_dR(V)/Fil⁰ + dim H⁰(K, V)`, `V` being de Rham
-(3.4 (j)), and `dim_{ℚ_p} D_dR(V)/Fil⁰ = n·dim_K D_dR(V)/Fil⁰`; and the number of negative jumps is `dim_K D_dR(V)/Fil⁰`
-by (d). `Z_f(T)` is a `ℤ_p`-submodule of the maps `Γ → T`, which form a torsion-free and `p`-adically separated module,
-and has finite rank; such a module over the complete discrete valuation ring `ℤ_p` is free of finite rank, so `Z_f(T)`
-is finitely generated, also over `R`. In (b), if every jump is positive, `D_dR(V)/Fil⁰ = 0` by (d) and `H⁰(K, V) = 0`, a
-nonzero invariant vector giving the jump `0` (3.4 (h)); so `H¹_f(K, V) = 0` (PadicHodgeRegulators §1.5), the class of
-`c` in `H¹(K, V)` vanishes (4.1 (e)), `c(g) = ρ(g)v − v` for some `v ∈ V`, and `a·v ∈ T` for some nonzero `a ∈ ℤ_p`.
-In (c), for `a ≥ 1` the only jump of `T` is `a > 0` (3.4 (d)), and (b), just derived, gives `a'·c(g) = ρ(g)x − x` with
-`a' ∈ ℤ_p ∖ {0}`, `x ∈ T`, which vanishes at `s`; `T` is torsion-free. For `a = 0`, `V` is a sum of copies of the
-trivial representation and `dim H¹_f(K, ℚ_p) = 1` (PadicHodgeRegulators §1.5). The unramified homomorphism `G_K → ℤ_p`
-with value `x` at the arithmetic Frobenius of `K` is `g ↦ g(y) − y` for `y = y_1/f ∈ W(𝔽̄_p)[1/p] ⊆ B_max`, where `f` is
-the residue degree of `K` and `σ(y_1) − y_1 = x` (1.2 (e)); so it lies in `Z_f(ℤ_p)`, and its class in `H¹_f(K, ℚ_p)`
-(4.1 (e)). Hence `H¹_f(K, V)` consists of the unramified classes, and the homomorphism `c` is trivial on inertia, to
-which `j(s)` belongs when `(s, 0)` is a Weil pair (3.1). In (d), `D_dR(V)/Fil⁰` is the sum of the `gr^u D_dR(V)` with
-`u < 0`, of dimensions `jump(T, u)` over `K` (3.4 (h), (j)).
+crystalline over a finite extension of `K`; inflation along `j` is an isomorphism from `H¹_f(K, T)` onto `H¹_f(Γ, T)`
+(4.1 (d)), `T^Γ = T^{G_K}`, and the jumps of `T` for `ρ` are those for `ρ'` (3.5 (f)); `n = [K : ℚ_p]`. In (a),
+`H¹_f(K, T)` is a finitely generated `ℤ_p`-module of rank `dim H¹_f(K, V)` (4.1 (f)), and `H¹_f(Γ, T)` is an
+`R`-submodule of `H¹(Γ, T)` (3.1), finitely generated over `R` as it is over `ℤ_p`; PadicHodgeRegulators §1.5 gives
+`dim H¹_f(K, V) = dim_{ℚ_p} D_dR(V)/Fil⁰ + dim H⁰(K, V)`, `V` being de Rham (3.4 (j)), with
+`dim_{ℚ_p} D_dR(V)/Fil⁰ = n·dim_K D_dR(V)/Fil⁰`, `dim_K D_dR(V)/Fil⁰` the number of negative jumps by (d), and
+`dim H⁰(K, V) = rk T^{G_K}`. For the order, put `M = H¹_f(K, T)`, `r = rk M` and `h = rk T^{G_K}`. By 4.1 (d),
+`H¹_f(K, T/p^mT) ≅ M/p^mM`. As `M` contains the torsion of `H¹(K, T)` (4.1 (f)), `#(M/p^mM) = p^{mr}·#H¹(K, T)[p^m]`;
+the long exact sequence of `0 → T → T → T/p^mT → 0`, the first map multiplication by `p^m` (ArithmeticGaloisDuality
+§R02.1.2), gives `0 → T^{G_K}/p^m → H⁰(K, T/p^mT) → H¹(K, T)[p^m] → 0`, and `T^{G_K}` is free of rank `h`, so
+`#H¹(K, T)[p^m] = p^{−mh}·#H⁰(K, T/p^mT)`. Hence `#H¹_f(K, T/p^mT) = p^{m(r − h)}·#H⁰(K, T/p^mT)`, and
+`r − h = n·#{u ∈ J : u < 0}`. In (b), if every jump is positive, `D_dR(V)/Fil⁰ = 0` by (d) and `H⁰(K, V) = 0`, a
+nonzero invariant vector giving the jump `0` (3.4 (h)); so `T^Γ = 0` and `H¹_f(K, V) = 0` (PadicHodgeRegulators §1.5),
+and `H¹_f(K, T)` is the kernel of `H¹(K, T) → H¹(K, V)`, the torsion of `H¹(K, T)` (ArithmeticGaloisDuality §R02.1.3),
+finite as `H¹(K, T)` is finitely generated (4.1 (f)); through inflation `H¹_f(Γ, T)` is finite, and it contains the
+torsion of `H¹(Γ, T)` (4.1 (a)), so it is that torsion. In (c), evaluation at an `s` with `ρ(s) = 1` kills the
+coboundaries, so it is defined on classes, and it is the restriction to a subgroup on which `ρ` is trivial, where
+classes are homomorphisms to `T`, followed by evaluation. For `a ≥ 1` the only jump of `T` is `a > 0` (3.4 (d)), so
+`H¹_f(Γ, T)` is finite by (b), and its restriction to `ker ρ`, in the torsion-free `Hom(ker ρ, T)`, is `0`. For
+`a = 0`, `V` is a sum of copies of the trivial representation and `H¹_f(K, ℚ_p) = H¹_ur(K, ℚ_p)`
+(SelmerIwasawaCohomology §4.9), so a class of `H¹_f(K, T)`, a homomorphism `G_K → T`, is trivial on inertia, to
+which `j(s)` belongs when `(s, 0)` is a Weil pair (3.1). For the reductions, a class of `H¹_f(K, T/p^mT)` or of
+`H¹_f(K, T/bT)` is the reduction of a class of `H¹_f(K, T)` (4.1 (d)), restriction commutes with reduction, and the
+subgroup acting trivially on `T` acts trivially on its quotients; the action through `χ^{−a}` is `O`-linear for every
+`O`-module structure on `T`. In (d), `D_dR(V)/Fil⁰` is the sum of the `gr^u D_dR(V)` with `u < 0`, of dimensions
+`jump(T, u)` over `K` (3.4 (h), (j)).
 
 Let `T` be finite free over `ℤ_p` (with a compatible `R`-module structure) and potentially crystalline, `n = [G_p : j(Γ)]`, and
 `J` the multiset of jumps of `T` over `ℤ_p` at `ℤ_p ⊂ ℂ_p`.
 
-(a) `Z_f(T)` is a finitely generated `ℤ_p`-module (and `R`-module) of rank `rk_{ℤ_p} T + n·#{u ∈ J : u < 0}`, counted with
-multiplicity.
+(a) `H¹_f(Γ, T)` is a finitely generated `ℤ_p`-module (and `R`-module) of rank
+`n·#{u ∈ J : u < 0} + rk_{ℤ_p} T^Γ`, the negative jumps counted with multiplicity. For every `m ≥ 0`, with
+`K = K_Γ` and `G_K` acting on `T` as in 3.5 (g), the group `H¹_f(K, T/p^mT)` of 4.1 (d) has order
+`p^{m·n·#{u ∈ J : u < 0}}·#H⁰(K, T/p^mT)`.
 
-(b) If every jump of `T` over `ℤ_p` is positive, then for each `c ∈ Z_f(T)` there are `a ∈ ℤ_p ∖ {0}` and `x ∈ T` with
-`ρ(g)x − x = a·c(g)` for every `g`.
+(b) If every jump of `T` over `ℤ_p` is positive, then `T^Γ = 0` and `H¹_f(Γ, T)` is the torsion subgroup of
+`H¹(Γ, T)`, a finite group: `H¹_f(K_Γ, T ⊗ ℚ_p) = 0`.
 
-(c) If `Γ` acts on `T` through `χ^{−a}` with `a ≥ 0`, `c ∈ Z_f(T)` and `s ∈ Γ` with `ρ(s) = 1`, and if `(s, 0)` is a Weil pair in
-case `a = 0`, then `c(s) = 0`.
+(c) (*characters*) Let `Γ` act on `T` through `χ^{−a}` with `a ≥ 0`. If `a ≥ 1`, every class of `H¹_f(Γ, T)` restricts
+to `0` on the kernel of `ρ`. If `a = 0`, every class of `H¹_f(Γ, T)` restricts to `0` on the subgroup of the `s ∈ Γ`
+such that `(s, 0)` is a Weil pair, the inverse image of the inertia group: the finite classes are unramified.
+Equivalently, for such `s`, evaluation at `s`, which is defined on `H¹(Γ, T)` because `ρ(s) = 1`, vanishes on
+`H¹_f(Γ, T)`. The same holds for the classes of `H¹_f(K_Γ, T/p^mT)` and, when `T` is a module over the ring of
+integers `O` of a finite extension of `ℚ_p`, of `H¹_f(K_Γ, T/bT)` for a nonzero `b ∈ O` (4.1 (d)): if `a ≥ 1` they
+restrict to `0` on the subgroup of `G_{K_Γ}` that acts trivially on `T`, and if `a = 0` on the inertia group.
 
-(d) Let `T` be a lattice in a continuous representation `V` of `G_K`, as in 4.1 (e), (f). If `V` is potentially
-crystalline, the number of negative jumps of `T` at the inclusion `ℤ_p ⊂ ℂ_p`, counted with multiplicity, is
-`dim_K D_dR(V)/Fil⁰`; so, given 4.1 (f), the rank formula (a) for `T` is equivalent to the formula
-`dim H¹_f(K, V) = [K : ℚ_p]·dim_K D_dR(V)/Fil⁰ + dim H⁰(K, V)` for this `V`; PadicHodgeRegulators §1.5 states that
-formula for every de Rham `V`, and (a) is its case of potentially crystalline `V`.
+The subgroup in the last sentence of (c) is the kernel of the action on `T`, not on `T/p^mT`: for `K = ℚ_2` and
+`T = ℤ_2(−1)`, the class of `g ↦ (χ(g)^{−1} − 1)/2` lies in `H¹_f(ℚ_2, T)` and vanishes on `ker χ`, while its
+reduction modulo `4` takes the value `2` at an element with `χ(g) = 5`, which acts trivially on `T/4T`.
+
+(d) Let `T` be a lattice in a continuous representation `V` of `G_K`. If `V` is potentially crystalline, the number of
+negative jumps of `T` at the inclusion `ℤ_p ⊂ ℂ_p`, counted with multiplicity, is `dim_K D_dR(V)/Fil⁰`; so (a) is the
+formula `dim H¹_f(K, V) = [K : ℚ_p]·dim_K D_dR(V)/Fil⁰ + dim H⁰(K, V)` of PadicHodgeRegulators §1.5 for this `V`, read
+on the lattice through 4.1 (f).
 
 SelmerIwasawaCohomology §4.9 defines `H¹_f(K, V)` through `B_cris` and the condition on a lattice `T` by inverse image,
 and states the same dimension formula for crystalline `V`.
 
-*Needs:* 1.2, 1.5, 1.6, 2.5, 3.1, 3.4, 3.5, 4.1; PadicHodgeRegulators §1.5 (Dimensions of the Bloch–Kato subspaces)
+*Needs:* 1.2, 1.5, 1.6, 2.5, 3.1, 3.4, 3.5, 4.1; PadicHodgeRegulators §1.5 (Dimensions of the Bloch–Kato subspaces);
+SelmerIwasawaCohomology §4.9 (The Bloch–Kato local condition on `T` and `W`); ArithmeticGaloisDuality §R02.1.2,
+§R02.1.3
 
 [ShortProof], `Lib/PadicHodge/BlochKato.lean` (`New.Period.crysCocycles.finrank_eq`, `New.Period.crysCocycles.fg`,
 `New.Period.IsPotentiallyCrystalline.exists_coboundary_eq_smul`, `New.Period.crysCocycles.apply_eq_zero_of_cyclotomicGp`)
@@ -1729,10 +1901,11 @@ and field `K'` (2.1).
 - **Coefficients.** `(O, ζ)`: a `ℤ_p`-algebra `O` that is a discrete valuation ring of characteristic `0`, free of finite rank over
   `ℤ_p`, with `ζ ∈ O`, `ζ^{p^f − 1} = 1`.
 - **Jump lattices.** A *jump lattice* `L` over `k` with coefficients `(O, ζ)` is a Galois lattice over `O` (a finite free `O`-module
-  with an `O`-linear action `ρ` of `Γ`) in the class `(F, ∅, U)` of IdelicReciprocityCountsAndCyclotomicClassGroups §5.1, for `F` the
-  filter of subsets of `Γ` containing `Γ'` and finite sets `U_γ ⊆ ℤ`, one for each `ℤ_p`-algebra map `γ : O → ℂ_p`: the elements of
-  `B_max ⊗ L` fixed by all of `Γ'` span it (crystalline over `Γ'`, as `Γ'` contains every `g` near `1`), and `U_γ` contains the jumps
-  of `L` at `γ`; together with finite sets `J_i ⊆ ℤ`, one for each letter, with `U_γ ⊆ J_i` whenever `γ(ζ) = θ([i])`.
+  with an `O`-linear action `ρ` of `Γ`) in the class `(F, ∅, U)` of IdelicReciprocityCountsAndCyclotomicClassGroups
+  §5.1 (1), (2), for `F` the filter of subsets of `Γ` containing `Γ'` and finite sets `U_γ ⊆ ℤ`, one for each
+  `ℤ_p`-algebra map `γ : O → ℂ_p`: the elements of `B_max ⊗ L` fixed by all of `Γ'` span it (crystalline over `Γ'`, as
+  `Γ'` contains every `g` near `1`), and `U_γ` contains the jumps of `L` at `γ`; together with finite sets `J_i ⊆ ℤ`,
+  one for each letter, with `U_γ ⊆ J_i` whenever `γ(ζ) = θ([i])`.
 - **The ambient module.** `W(C♭) ⊗ L`, on which `ℤ × Γ` acts by `(n, g) ↦ φ^n j(g) ⊗ ρ(g)`; `A_inf ⊗ L` is the `A_inf`-span of the
   vectors `1 ⊗ x`, and `(A_inf ⊗ L)^sat` the set of `x` with `rx ∈ A_inf ⊗ L` for some non-zero-divisor `r` of `A_inf`.
 - **Forms.** A *form* is an `A_inf`-linear map `λ : W(C♭) ⊗ L → B_dR` with `λ(1 ⊗ ρ(g)x) = j(g)(λ(1 ⊗ x))` for `g ∈ Γ'` and `x ∈ L`. It is
@@ -1801,7 +1974,7 @@ each `γ` lie in `−U_γ` (3.4 (h)); `a(L)` is the least `a` such that all Hodg
 placed there in `L ⊗ W(C♭)` through `ι₁ = φ∘ι₀`, one application of Frobenius away from the embedding of 2.1; so that
 identification carries it onto `φ(N(L))`, and `N(L)` is its image under `φ^{−1}`.
 
-*Needs:* 2.1, 3.1, 3.5, 5.1; IdelicReciprocityCountsAndCyclotomicClassGroups §5.1;
+*Needs:* 2.1, 3.1, 3.5, 5.1; IdelicReciprocityCountsAndCyclotomicClassGroups §5.1 (1), (2);
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1, §R07.4.2, §R07.4.5, §R07.4.12, §R07.4.15, §R07.4.16
 
 [ShortProof], `Lib/PadicHodge/Kisin/Modules.lean` (`New.Lift.KummerChart.Letter`, `New.Lift.KummerChart.letterTeich`,
@@ -2250,9 +2423,10 @@ action on `T` exactly when the restriction of `V` to `G_L` satisfies the crystal
 (d) (*groups acting through `j`*) Let `(Γ, j)` be a group over `G_p` and `ρ = ρ'∘j` for a continuous representation
 `ρ'` of `j(Γ) = G_{K_Γ}`. Then admissibility of `ρ` along a filter `F` is admissibility of `ρ'` along `j_*F`, and
 (a)–(c) hold for `ρ` with `K_Γ` and `ρ'` in place of `K` and `V`. The spaces `HT_γ(T, u)` and `D_pcris(T)` of `ρ` are
-those of `ρ'`; when `T` is potentially crystalline, `β_{s,m}` for `ρ` is `β_{j(s),m}` for `ρ'`; and `Z_f(T)` for `ρ`
-consists of the `c∘j` with `c` in `Z_f(T)` for `ρ'`. This applies to the decomposition group of a place of a number
-field above `p`, read in `G_p` through an embedding of the algebraic closure into `ℚ̄_p` that induces the place.
+those of `ρ'`; when `T` is potentially crystalline, `β_{s,m}` for `ρ` is `β_{j(s),m}` for `ρ'`; and inflation along
+`j` is an isomorphism from `H¹_f(G_{K_Γ}, T)` for `ρ'` onto `H¹_f(Γ, T)` for `ρ`. This applies to the decomposition
+group of a place of a number field above `p`, read in `G_p` through an embedding of the algebraic closure into `ℚ̄_p`
+that induces the place.
 
 (e) (*potentially crystalline actions act through `j` and are continuous*) Let `(Γ, j)` be a group over `G_p` and `ρ`
 a linear action of `Γ`, with no continuity assumed, on a module `T` that is free of finite rank over `ℤ_p` or of
@@ -2356,27 +2530,29 @@ class of `r_D(s)` nor the representation `r_D`.
 *Needs:* 3.1, 3.5, 3.7, 7.2; NoncommutativeAndEquivariantIwasawa §F.6 (De Rham cohomology comparison and Weil–Deligne
 realization)
 
-### 7.5 The crystalline cocycles `Z_f(T)` and the Bloch–Kato condition
+### 7.5 The finite condition and the Bloch–Kato condition
 
-*Origin:* this roadmap's own formulation: the module `Z_f(T)` of 3.1 compared with the Bloch–Kato condition `H¹_f`
-(SelmerIwasawaCohomology §4.9; PadicHodgeRegulators §1.1).
+*Origin:* this roadmap's own formulation: the finite part `H¹_f(Γ, T)` of 3.1, with its criterion over `B_max`,
+compared with the Bloch–Kato condition `H¹_f` (SelmerIwasawaCohomology §4.9; PadicHodgeRegulators §1.1).
 
-*Proof route:* (a) and (b) are 4.1 (e) and (f), and (c) is 4.2 (d).
+*Proof route:* (a) is 4.1 (e), (b) consists of the statements of 4.1 (f) on `H¹(K, T)` and `H¹_f(K, T)`, and (c) is
+4.2 (d).
 
-Let `T` be a lattice in a continuous representation `V` of `G_K`, with `R`, `Z¹(G_K, T)`, `B¹(G_K, T)`, `H¹_f(K, V)`,
-`H¹_f(K, T)` and the condition that `R` preserves `T` as in 4.1.
+Let `T` be a lattice in a continuous representation `V` of `G_K`, with `R`, `H¹_f(K, V)`, `H¹_f(K, T)` and the
+condition that `R` preserves `T` as in 4.1.
 
-(a) A continuous cocycle `c : G_K → T` lies in `Z_f(T)` exactly when its class in `H¹(K, V)` lies in `H¹_f(K, V)`. If
-`V` is potentially crystalline, `Z_f(T) ⊆ Z¹(G_K, T)`, so `Z_f(T)` is the preimage of `H¹_f(K, V)` in `Z¹(G_K, T)`.
+(a) A class of `H¹(G_K, T)` lies in `H¹_f(G_K, T)` exactly when its image in `H¹(G_K, B_max ⊗ T)` is zero. Every
+class of `H¹_f(G_K, T)` is the class of a continuous cocycle, and `H¹_f(G_K, T)` is the Bloch–Kato group
+`H¹_f(K, T)`.
 
-(b) If `V` is potentially crystalline, `c ↦ [c]` gives an exact sequence of `ℤ_p`-modules
-`0 → B¹(G_K, T) → Z_f(T) → H¹_f(K, T) → 0`, which is a sequence of `R`-modules when `R` preserves `T`, and
-`rk_{ℤ_p} Z_f(T) = rk_{ℤ_p} T − dim_{ℚ_p} H⁰(K, V) + dim_{ℚ_p} H¹_f(K, V)`.
+(b) `H¹(K, T)` is a finitely generated `ℤ_p`-module, and so is `H¹_f(K, T)`, which is an `R`-submodule of `H¹(K, T)`
+when `R` preserves `T`; `H¹_f(K, T)` contains the torsion of `H¹(K, T)`, `H¹(K, T)/H¹_f(K, T)` is torsion-free, and
+`rk_{ℤ_p} H¹_f(K, T) = dim_{ℚ_p} H¹_f(K, V)`.
 
 (c) If `V` is potentially crystalline, the number of negative jumps of `T` at the inclusion `ℤ_p ⊂ ℂ_p`, counted with
-multiplicity, is `dim_K D_dR(V)/Fil⁰`; so, given (b), the rank formula 4.2 (a) for `T` is equivalent to the formula
-`dim H¹_f(K, V) = [K : ℚ_p]·dim_K D_dR(V)/Fil⁰ + dim H⁰(K, V)` for this `V`; PadicHodgeRegulators §1.5 states that
-formula for every de Rham `V`, and 4.2 (a) is its case of potentially crystalline `V`.
+multiplicity, is `dim_K D_dR(V)/Fil⁰`; so the rank formula 4.2 (a) for `T` is the formula
+`dim H¹_f(K, V) = [K : ℚ_p]·dim_K D_dR(V)/Fil⁰ + dim H⁰(K, V)` of PadicHodgeRegulators §1.5 for this `V`, read on
+the lattice through (b).
 
 *Needs:* 4.1, 4.2; SelmerIwasawaCohomology §4.9 (The Bloch–Kato local condition on `T` and `W`);
 PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_g), §1.5 (Dimensions of the Bloch–Kato
@@ -2424,6 +2600,11 @@ prime to `p`, and the chart of 2.4 (b) need not be this one.
   PadicPeriodRings §§1.5, 4.1; the presentations and additional results of 1.4–1.5 are theorems on these carriers.
 - The different and its exponent (5.1 (a)): Mathlib `differentIdeal` and `conductor_mul_differentIdeal`; Tau Ceti's
   `TauCeti.differentExponent` and `TauCeti.differentExponent_le_ramificationIndex_sub_one_add_natCastValuation`.
+- Cohomology of a group in low degree (3.1, 3.5 (f), 4.1): Mathlib `groupCohomology`, `groupCohomology.H1`,
+  `groupCohomology.map`, `groupCohomology.δ`, `groupCohomology.H1InfRes_exact`. Continuous cohomology in low degree
+  (4.1): Mathlib `continuousCohomology`; Tau Ceti's `TauCeti.ContCohomology.H1`, `TauCeti.ContCohomology.explicitMap1`,
+  `TauCeti.ContCohomology.explicitRes1`, `TauCeti.ContCohomology.explicitCor1` and
+  `TauCeti.ContCohomology.explicitCor1_explicitMap1_id`.
 
 On Tau Ceti's main branch, later than the revision pinned here:
 
@@ -2447,8 +2628,13 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - Tate's bounded normalised traces and his computation of `H⁰(G_K, ℂ_p(i))`: PadicPeriodRings §§1.3, 1.4 (used in
   1.6).
 - The continuous action of `G_p` on `ℂ_p` by isometric automorphisms: PadicPeriodRings §1.1 (used in 1.1, 3.5).
-- Corestriction and Shapiro's lemma for continuous cohomology of profinite groups: ProfiniteCohomology §§6.2, 7.2 (used in
-  4.1 (d)).
+- Coboundaries, the transfer formula for corestriction and its naturality in the coefficients, for continuous
+  cohomology of profinite groups: ProfiniteCohomology §§2.1, 6.2, 6.3 (used in 4.1); long exact sequences, the
+  inverse-limit theorem, rationalisation and torsion of lattice cohomology, restriction and transfer on lattice and
+  rational cochains: ArithmeticGaloisDuality §§R02.1.2, R02.1.3, R02.2.3 (used in 4.1, 4.2).
+- The topology of `B_dR` as a Hausdorff topological additive `ℚ_p`-module with jointly continuous Galois action, and
+  the finite-product topology and jointly continuous action on `B_dR ⊗_{ℚ_p} V` for a finite-dimensional continuous
+  `V`: PadicPeriodRings §§1.5, 4.1, 4.2 (used in 4.1 (e)).
 - Mathlib's `BDeRhamPlus` and `BDeRham` of `O_C` as the `ker θ`-adic completion of `A_inf[1/p]` and its localisation,
   with `θ`, the Galois action and the canonical topology: PadicPeriodRings §§1.5, 4.1 (used from 1.3 onward).
 - Fontaine's divided-power envelope and the rings `A_cris`, `B_cris⁺`, `B_cris` with `φ`, the estimate
@@ -2466,8 +2652,10 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - Labelled Hodge–Tate weights: FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1 (used in 3.4), and the label of
   an embedding: §R07.P7.2 (used in 7.3); descent of
   `ℚ̄_p`-representations to a finite coefficient field: ArithmeticGaloisRepresentations §1.5 (used in 3.1, 3.4).
-- The Bloch–Kato condition `H¹_f` on `V` and on a lattice, and its dimension: SelmerIwasawaCohomology §4.9;
-  PadicHodgeRegulators §§1.1, 1.5 (used in 4.1, 4.2).
+- The Bloch–Kato condition `H¹_f` on `V`, on a lattice and on `V/T`, its saturation and propagation, its dimension
+  and its values on `ℚ_p` and `ℚ_p(1)`: SelmerIwasawaCohomology §§2.5, 2.6, 4.9; PadicHodgeRegulators §§1.1, 1.5
+  (used in 4.1, 4.2); finiteness of the cohomology of a finite module over a `p`-adic field: ClassFieldTheory §5.1
+  (used in 4.1).
 - The Kummer frames, with the embedding `𝔖 = W(k)⟦u⟧ → A_inf`, `u ↦ [π♭]`, and the rings `𝒪_ℰ`, `𝒪̂_{ℰ^ur}`:
   FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1 (used in 2.1, 5.6).
 - Kisin modules of finite `E`-height, and Fontaine's equivalence for the étale `φ`-modules of the Kummer tower:
@@ -2478,22 +2666,23 @@ On Tau Ceti's main branch, later than the revision pinned here:
 
 ## Downstream consumers
 
-- SelmerBoundsForAnticyclotomicTwists uses the rank of the crystalline cocycles (4.2), the Artin–Schreier sequence (4.3)
-  and the frame theorem for Breuil–Kisin modules with its stability under normalising elements (5.8, 5.9) for the local
-  loss and the lifting of crystalline extension classes in large weight.
+- SelmerBoundsForAnticyclotomicTwists uses the rank of the Bloch–Kato condition `H¹_f` (4.2), the Artin–Schreier
+  sequence (4.3) and the frame theorem for Breuil–Kisin modules with its stability under normalising elements (5.8,
+  5.9) for the local loss and the lifting of crystalline extension classes in large weight.
 - GaloisRepresentationsOfUnitaryEigenforms uses the closure properties, jumps and linear Frobenius (3.2–3.7), the
   characters of 4.4, the twists of 4.5 and the limit theorems of Layer 6 for the local behaviour above `ℓ` of the Galois
   representations of eigenforms.
-- IdelicReciprocityCountsAndCyclotomicClassGroups uses Layer 3 and 4.1–4.2 for local duality of crystalline cocycles, and 4.4
-  for the `ℓ`-adic avatars of algebraic Hecke characters at places above `ℓ` where the infinity type vanishes.
+- IdelicReciprocityCountsAndCyclotomicClassGroups uses Layer 3 and 4.1–4.2 for local duality for the Bloch–Kato
+  condition modulo `ℓ^m`, and 4.4 for the `ℓ`-adic avatars of algebraic Hecke characters at places above `ℓ` where the
+  infinity type vanishes.
 - PadicComparisonForFunctorCohomology uses the period rings of Layer 1, the module `W(C♭)` of 4.3, and the crystalline
   representations and linear Frobenius of 3.1 and 3.7.
 - AbelianSchemesWithThetaStructuresAndTheirCohomology uses 3.1, 3.7 and the comparison criterion 3.1 (a) for the Galois
   representations cut out of cohomology by an eigensystem.
-- CongruencesOfTwistedThetaLifts uses 4.2 (c) for the cocycles of Tate twists.
+- CongruencesOfTwistedThetaLifts uses 4.2 (c) for the Bloch–Kato classes of Tate twists.
 - For each of these roadmaps, "crystalline", the period rings, the Hodge–Tate jumps, the linear Frobenius and the
-  crystalline cocycles are identified with the objects of the general roadmaps in 1.3–1.5, 3.1, 3.4, 3.5, 3.7 and
-  4.1, and these identifications are gathered in Layer 7.
+  Bloch–Kato condition `H¹_f` are identified with the objects of the general roadmaps in 1.3–1.5, 3.1, 3.4, 3.5, 3.7
+  and 4.1, and these identifications are gathered in Layer 7.
 
 ## Scope and ownership
 
@@ -2512,8 +2701,10 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - `B_max`-admissibility, crystalline and potentially crystalline representations, Hodge–Tate jumps, the linear Frobenius,
   their properties, and their identification with Fontaine's crystalline representations, labelled Hodge–Tate weights
   and Weil–Deligne operators (Layer 3);
-- crystalline cocycles, their identification with the Bloch–Kato condition and their rank, the Artin–Schreier sequence
-  over the tilt, characters trivial on inertia near `1`, and twists by characters in local form (Layer 4);
+- the finite condition `H¹_f` for a group over `G_p`: its criterion over `B_max`, its identification with the
+  Bloch–Kato condition, the admissibility of the extensions whose classes it contains, its reductions modulo `p^m`,
+  and its rank through the Hodge–Tate jumps; the Artin–Schreier sequence over the tilt, characters trivial on inertia
+  near `1`, and twists by characters in local form (Layer 4);
 - period matrices, frames, the radius lemma, jump lattices, and the frame theorem for the Breuil–Kisin modules of jump
   lattices over Kummer charts, given by Kisin's functor, with their description by forms (Layer 5);
 - the uniform period bound and the passage of crystallinity, jumps and killing polynomials to limits of traces (Layer
@@ -2528,7 +2719,8 @@ On Tau Ceti's main branch, later than the revision pinned here:
   behaviour at every finite place: GaloisRepresentationsOfUnitaryEigenforms §6.4 (e);
 - the local conditions of an `ℓ`-adic Galois representation at a place of a number field, and their passage to retracts:
   GaloisRepresentationsOfUnitaryEigenforms §§1.3, 1.4;
-- local duality for crystalline cocycles: IdelicReciprocityCountsAndCyclotomicClassGroups §§5.1, 5.2;
+- local duality for the Bloch–Kato condition modulo `ℓ^m`: IdelicReciprocityCountsAndCyclotomicClassGroups §§5.1,
+  5.2;
 - the comparison of the route's cohomology with `B_max`-crystalline representations: PadicComparisonForFunctorCohomology
   §§5.5, 7.6;
 - Ax–Sen–Tate (PadicPeriodRings §1.2);
