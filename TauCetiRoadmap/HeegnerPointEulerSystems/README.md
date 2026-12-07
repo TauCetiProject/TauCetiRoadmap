@@ -1356,7 +1356,7 @@ The required API is:
 
 ([bcgs](#references), Definition 1.2.2; PDF pp.10–11.)
 
-*Needs:* PadicMeasuresIwasawaAlgebras §1.6 Moments and characters of unit measures; §1.7 Comparison with the completed group algebra; PadicHodgeTheory §3.5 Crystalline and semistable classification, on rank-one characters of ℚ_p; [Norm, reciprocity and level compatibility](#08-norm-reciprocity-and-level-compatibility); `PadicInt` (Mathlib).
+*Needs:* PadicMeasuresIwasawaAlgebras §1.6 Moments and characters of unit measures; PadicMeasuresIwasawaAlgebras §1.7 Comparison with the completed group algebra; PadicHodgeTheory §3.5 Crystalline and semistable classification, on rank-one characters of ℚ_p; [Norm, reciprocity and level compatibility](#08-norm-reciprocity-and-level-compatibility); `PadicInt` (Mathlib).
 
 ### 8.15 Heegner divisibility profile
 
@@ -1413,7 +1413,7 @@ This target also assumes E(K)[p]=0.
 
 ([bcgs](#references), Lemma 1.2.8; PDF pp.14.)
 
-*Needs:* [Component obstruction at bad places](#33-component-obstruction-at-bad-places); NeronModelsAndSemistableAbelianVarieties §§1.2, 2.2, 2.6; PadicMeasuresIwasawaAlgebras §1.6 Moments and characters of unit measures; §1.7 Comparison with the completed group algebra.
+*Needs:* [Component obstruction at bad places](#33-component-obstruction-at-bad-places); NeronModelsAndSemistableAbelianVarieties §§1.2, 2.2, 2.6; PadicMeasuresIwasawaAlgebras §1.6 Moments and characters of unit measures; PadicMeasuresIwasawaAlgebras §1.7 Comparison with the completed group algebra.
 
 ### 8.18 Arithmetic strict ordinary Selmer complex comparison
 
@@ -1447,7 +1447,7 @@ This target also assumes E(K)[p]=0. p unramified in K; α sufficiently near1.
 
 ([cs](#references), Lemma 3.3.3 and proof of TheoremC; PDF pp.16–17.)
 
-*Needs:* [Heegner initial Euler factor](#81-heegner-initial-euler-factor); ArithmeticGaloisDuality R02.4; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.0c; PadicMeasuresIwasawaAlgebras §1.6 Moments and characters of unit measures; §1.7 Comparison with the completed group algebra.
+*Needs:* [Heegner initial Euler factor](#81-heegner-initial-euler-factor); ArithmeticGaloisDuality R02.4; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.0c; PadicMeasuresIwasawaAlgebras §1.6 Moments and characters of unit measures; PadicMeasuresIwasawaAlgebras §1.7 Comparison with the completed group algebra.
 
 
 ### 8.20 Finite torsion in the relative ring-class tower
@@ -1519,7 +1519,7 @@ This target also assumes E(K)[p]=0.
 
 ([bcgs](#references), Theorem 1.1.6; PDF pp.10.)
 
-*Needs:* [Non-torsion Λ-adic bottom class](#824-non-torsion-λ-adic-bottom-class); PadicMeasuresIwasawaAlgebras Layer 4 Weierstrass theory and module structure; [Anticyclotomic Heegner class](#86-anticyclotomic-heegner-class); PadicMeasuresIwasawaAlgebras §1.6 Moments and characters of unit measures; §1.7 Comparison with the completed group algebra.
+*Needs:* [Non-torsion Λ-adic bottom class](#824-non-torsion-λ-adic-bottom-class); PadicMeasuresIwasawaAlgebras Layer 4 Weierstrass theory and module structure; [Anticyclotomic Heegner class](#86-anticyclotomic-heegner-class); PadicMeasuresIwasawaAlgebras §1.6 Moments and characters of unit measures; PadicMeasuresIwasawaAlgebras §1.7 Comparison with the completed group algebra.
 
 ### 8.27 Λ-adic Heegner derivative class
 
@@ -1611,7 +1611,7 @@ This target also assumes E(K)[p]=0. α is an anticyclotomic twist sufficiently c
 
 ([bcgs](#references), Lemma 1.1.5 (split-prime branch); PDF pp.9; [cs](#references), Lemma 3.1.1 and equation (3.5), both unramified splitting types; PDF pp.12–13.)
 
-*Needs:* [Λ-adic Heegner derivative class](#827-λ-adic-heegner-derivative-class); [Unit comparison of Heegner normalizations](#813-unit-comparison-of-heegner-normalizations); [Coefficient reduction and auxiliary-prime restriction](#48-coefficient-reduction-and-auxiliary-prime-restriction); [Howard universal-norm Heegner family](#85-howard-universal-norm-heegner-family); [Λ-adic Heegner derivative class](#827-λ-adic-heegner-derivative-class); PadicMeasuresIwasawaAlgebras §1.6 Moments and characters of unit measures; §1.7 Comparison with the completed group algebra.
+*Needs:* [Λ-adic Heegner derivative class](#827-λ-adic-heegner-derivative-class); [Unit comparison of Heegner normalizations](#813-unit-comparison-of-heegner-normalizations); [Coefficient reduction and auxiliary-prime restriction](#48-coefficient-reduction-and-auxiliary-prime-restriction); [Howard universal-norm Heegner family](#85-howard-universal-norm-heegner-family); [Λ-adic Heegner derivative class](#827-λ-adic-heegner-derivative-class); PadicMeasuresIwasawaAlgebras §1.6 Moments and characters of unit measures; PadicMeasuresIwasawaAlgebras §1.7 Comparison with the completed group algebra.
 
 ### 8.33 Uniform arithmetic Kolyvagin error bound
 
@@ -1749,7 +1749,7 @@ This target also assumes E(K)[p]=0. p unramified in K; α continuous with α≡1
 
 ([cs](#references), Proposition 3.3.2; PDF pp.14–15.)
 
-*Needs:* [Uniform arithmetic Kolyvagin error bound](#833-uniform-arithmetic-kolyvagin-error-bound); [Λ-adic Heegner derivative class](#827-λ-adic-heegner-derivative-class); [Λ-adic Heegner local conditions](#828-λ-adic-heegner-local-conditions); [Λ-adic finite/singular Heegner compatibility](#829-λ-adic-finitesingular-heegner-compatibility); [Arithmetic strict ordinary Selmer complex comparison](#818-arithmetic-strict-ordinary-selmer-complex-comparison); [Determinantal Heegner element](#838-determinantal-heegner-element); [Ordinary local specialization defect](#819-ordinary-local-specialization-defect); [Tamagawa factors near the identity](#817-tamagawa-factors-near-the-identity); SelmerIwasawaCohomology §§3.3, 3.9–3.10 Descent and control; local and derived specialization; ArithmeticGaloisDuality R02.4; PadicMeasuresIwasawaAlgebras Layer 5 determinants, specialization and exactness; [Determinantal Heegner element](#838-determinantal-heegner-element); PadicMeasuresIwasawaAlgebras §1.6 Moments and characters of unit measures; §1.7 Comparison with the completed group algebra.
+*Needs:* [Uniform arithmetic Kolyvagin error bound](#833-uniform-arithmetic-kolyvagin-error-bound); [Λ-adic Heegner derivative class](#827-λ-adic-heegner-derivative-class); [Λ-adic Heegner local conditions](#828-λ-adic-heegner-local-conditions); [Λ-adic finite/singular Heegner compatibility](#829-λ-adic-finitesingular-heegner-compatibility); [Arithmetic strict ordinary Selmer complex comparison](#818-arithmetic-strict-ordinary-selmer-complex-comparison); [Determinantal Heegner element](#838-determinantal-heegner-element); [Ordinary local specialization defect](#819-ordinary-local-specialization-defect); [Tamagawa factors near the identity](#817-tamagawa-factors-near-the-identity); SelmerIwasawaCohomology §§3.3, 3.9–3.10 Descent and control; local and derived specialization; ArithmeticGaloisDuality R02.4; PadicMeasuresIwasawaAlgebras Layer 5 determinants, specialization and exactness; [Determinantal Heegner element](#838-determinantal-heegner-element); PadicMeasuresIwasawaAlgebras §1.6 Moments and characters of unit measures; PadicMeasuresIwasawaAlgebras §1.7 Comparison with the completed group algebra.
 
 
 **Checks.**
