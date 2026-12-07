@@ -873,6 +873,17 @@ theorem other : True := by
             path.write_text(lean, encoding="utf-8")
             first = self.fingerprints(root, "All")
             self.assertEqual(changed("open N1", "open N2"), ["Lean.1.1"], later)
+        # a command that ends in `in` scopes the command after it and no later one
+        for wrapper, after in (("open N1 in", "theorem earlier (x : T) : x = x := rfl"),
+                               ("open N1 in\nset_option maxRecDepth 600 in", "theorem earlier : True := trivial"),
+                               ("variable (y : N1) in", "theorem earlier : y = y := rfl"),
+                               ("open N1 in", "example : T := 1"), ("open N1 in", "instance : Inhabited T := ⟨1⟩")):
+            lean = f"{wrapper}\n{after}\n\ntheorem same : True := trivial\n\n{wrapper}\ntheorem other : True := trivial\n"
+            path.write_text(lean, encoding="utf-8")
+            first = self.fingerprints(root, "All")
+            self.assertEqual(changed(wrapper + "\n" + after, wrapper.replace("N1", "N2") + "\n" + after), [], wrapper + after)
+            self.assertEqual(gg.lean_signatures(lean)["same"][0], "theorem same : True")
+            self.assertEqual(gg.lean_signatures(lean)["other"][0], wrapper + "\ntheorem other : True")
         # the same inside an indented namespace: a context command after a declaration at its indentation is
         # in scope for the next one, while a tactic block's `open ... in`, indented past its theorem, is not
         lean = """import Mathlib
