@@ -81,22 +81,16 @@ section Models
 
 variable (R : Type u) [CommRing R] (A : Type u) [CommRing A] [HopfAlgebra R A] [Module.Flat R A]
 
-/-- The trivial comodule `R` over the coordinate Hopf algebra `A = O(G)`, with coaction
-`c ↦ c ⊗ 1`. -/
-def trivialComodule : TauCeti.ComoduleCat.{u, u, u} R A :=
-  letI : TauCeti.Comodule R A R := TauCeti.Comodule.trivial
-  TauCeti.ComoduleCat.of R A R
-
 /-- Rational cohomology `Hⁿ(G, M)` of the affine group scheme with flat coordinate Hopf algebra
-`A`, as `Extⁿ(R, M)` in the abelian category of `A`-comodules, for any universe `w` in which these
-`Ext` groups exist. -/
+`A`, as `Extⁿ(R, M)` in the abelian category of `A`-comodules from the trivial comodule
+`TauCeti.ComoduleCat.trivial R A`, for any universe `w` in which these `Ext` groups exist. -/
 def rationalCohomology [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} R A)]
     (M : TauCeti.ComoduleCat.{u, u, u} R A) (n : ℕ) : Type w :=
-  Abelian.Ext (trivialComodule R A) M n
+  Abelian.Ext (TauCeti.ComoduleCat.trivial R A) M n
 
 instance [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} R A)] (M : TauCeti.ComoduleCat.{u, u, u} R A)
     (n : ℕ) : AddCommGroup (rationalCohomology.{u, w} R A M n) :=
-  inferInstanceAs (AddCommGroup (Abelian.Ext (trivialComodule R A) M n))
+  inferInstanceAs (AddCommGroup (Abelian.Ext (TauCeti.ComoduleCat.trivial R A) M n))
 
 /-- The Lie algebra `Lie G` of the group with coordinate Hopf algebra `A`: the counit-valued
 derivations, with Tau Ceti's bracket. -/
@@ -224,7 +218,8 @@ positive degree (in degree `3(N − 1)`, the top degree of `t𝔰𝔩₂[t]/t^N`
 theorem exists_nontrivial_rationalCohomology_jetSL₂ [CharZero k] (N : ℕ) (hN : 2 ≤ N)
     [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} k (jetSL₂ k N))] :
     ∃ n, 0 < n ∧
-      Nontrivial (rationalCohomology.{u, w} k (jetSL₂ k N) (trivialComodule k _) n) :=
+      Nontrivial
+        (rationalCohomology.{u, w} k (jetSL₂ k N) (TauCeti.ComoduleCat.trivial k _) n) :=
   sorry
 
 end Jets

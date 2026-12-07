@@ -47,8 +47,8 @@ The headline theorems are these.
 - *Arc groups.* Let `G` be a connected semisimple group over a field of characteristic zero and
   `L⁺G` its positive loop group, the affine group scheme whose points over a `k`-algebra `R` are
   `G(R⟦t⟧)`. Its rational cohomology is trivial, `H^*(L⁺G, k) = k`, by 2.6, 3.3 and the
-  vanishing of `Hⁿ(t𝔤[t], k)^𝔤`; `G = SL₂` and `G = PGL₂` are the rank-one instances. Each jet
-  group `J_N G`, with points `G(R[t]/t^N)`, has
+  vanishing of `Hⁿ(t𝔤[t], k)^𝔤`; `G = SL₂` and `G = PGL₂` are the rank-one instances. For `G ≠ 1`,
+  each jet group `J_N G`, with points `G(R[t]/t^N)`, has
   nonzero higher cohomology for `N ≥ 2`: the vanishing is a property of the limit. In low
   loop-rotation weight, `H¹` and `H²` of `L⁺G` with coefficients in a `G`-module `M` are computed
   explicitly; for instance `H¹(L⁺G, 𝔤) = k` in weight one for absolutely simple `𝔤`, and
@@ -382,7 +382,8 @@ directed union of finite-dimensional ones, and Zorn's lemma extends maps). For f
 `V`, `A ⊗_B Hom^{A/I}(V, A) ≅ Hom^{A/I}(V, A ⊗_B A)` by flatness of `A` over `B`, and
 `A ⊗_B A ≅ A ⊗ A/I` (2.1) is cofree, hence injective; exactness of `Hom^{A/I}(−, A)` then follows
 by faithful flatness. This is Cline–Parshall–Scott's criterion in the normal case (Cline, Parshall
-and Scott 1977; Takeuchi 1979). Consequences:
+and Scott 1977, Proposition 2.1 and Theorem 4.3, for algebraic groups over an algebraically closed
+field; Takeuchi 1979, Theorem 1). Consequences:
 
 - restriction `Comod(A) → Comod(A/I)` preserves injectives: an injective `A`-comodule is a summand
   of some `V ⊗ A` (ReductiveGroups Layer 1.1) and `V ⊗ A` with trivial `V` is injective over `A/I`.
@@ -538,7 +539,8 @@ algebra `𝔤` over a field:
   exact on locally finite `𝔯`-modules (Weyl's theorem, Tau Ceti `TauCeti.exists_isCompl_of_isKilling`),
   so `𝔯`-invariants commute with taking cohomology of `C^•(𝔫, M)`. With the same hypotheses on
   `𝔯` and `𝔫` and trivial coefficients, prove the Hochschild–Serre product theorem
-  `Hⁿ(𝔤, k) ≅ ⊕_{p+q=n} Hᵖ(𝔯, k) ⊗ H^q(𝔤, 𝔯; k)` (Hochschild and Serre 1953),
+  `Hⁿ(𝔤, k) ≅ ⊕_{p+q=n} Hᵖ(𝔯, k) ⊗ H^q(𝔤, 𝔯; k)` (Hochschild and Serre 1953, Theorem 13, for
+  finite-dimensional `𝔤`),
   the map being induced by restriction to `𝔯`, the projection `𝔤 → 𝔤/𝔯` and the product
   of cochains.
 
@@ -584,7 +586,7 @@ classes through relative cohomology, as made precise in 3.4.
 
 For a smooth unipotent group `U` of finite type over a field of characteristic zero and every
 rational `U`-module `M`, prove that `Φ : Hⁿ(U, M) → Hⁿ(Lie U, M)` is an isomorphism (Hochschild
-1961). Route:
+1961, Theorem 5.3, for `U` unipotent, whose de Rham cohomology is `k`). Route:
 
 1. *The Poincaré lemma for `U`.* `exp : Lie U → U` is an isomorphism of varieties (ReductiveGroups
    Layer 5P), so `O(U) ≅ Sym((Lie U)^*)`. The left-invariant vector fields trivialize the tangent
@@ -638,7 +640,8 @@ complex of rational `L`-modules (`𝔲` is finite-dimensional); `L`-invariants a
 `L`-modules, `L` being linearly reductive, so `Hⁿ(𝔲, M)^L = Hⁿ(C^•(𝔲, M)^L)`; and
 `C^•(𝔲, M)^𝔩 = C^•(𝔤, 𝔩; M)` by the semidirect-product identification of 3.1. Prove that the
 composite with `Hⁿ(𝔤, 𝔩; M) → Hⁿ(𝔤, M)` is `Φ`, so the isomorphism depends on `L` only through
-this factorization (Hochschild 1961).
+this factorization (Hochschild 1961; its Theorem 5.3 gives
+`Hⁿ(𝔤, M) ≅ ⊕_{i+j=n} H^i_dR(G) ⊗ H^j(G, M)` with `Φ` injective).
 
 *Needs:* 2.6, 3.1–3.3; ReductiveGroups 6A (Levi decomposition) and Layer 3 (quotients); Tau
 Ceti linearly reductive vanishing and exactness of invariants.
@@ -801,7 +804,7 @@ Route (Kostant's Laplacian, in Kumar's form):
    finite-dimensional Hodge theory on each weight space, `H_p ≅ ker □ ∩ C_p`, compatibly with
    `𝔤_J`.
 3. *Kumar's formula.* On the `L_J(ξ)`-isotypic part of `C_•(𝔲_J⁻, L(λ))`,
-   `□ = ½((λ + ρ, λ + ρ) − (ξ + ρ, ξ + ρ))` (Kumar 2002, §3.4; Kumar 1984; the
+   `□ = ½((λ + ρ, λ + ρ) − (ξ + ρ, ξ + ρ))` (Kumar 2002, §3.4; Kumar 1984, Theorem 2.1; the
    finite-dimensional case is Kostant's Laplacian computation in the proof of Kostant 1961,
    Theorem 5.14). The proof expresses `□` through the
    generalized Casimir operators of `𝔤` and of `𝔤_J` (KacMoody 3.3, applied to `𝔤` and to the Levi
@@ -1200,8 +1203,9 @@ colimit over `N` (5.3).
   (`Algebra/Coalgebra/Comodule/Basic`, `Cat`, `Abelian`); `TauCeti.Comodule.fixedSubcomodule`,
   `Hom.fixedMap` (`Fixed`); `Comodule.cofree`, `cofreeEquiv` (`Cofree`); `Comodule.induced`,
   `inducedEquiv`, `inducedMap` (`Induced`); `Corestrict`, `TauCeti.ComoduleCat.corestrict`
-  (`Corestrict`); `iUnion_finiteSubcomodules_eq_univ`; `TauCeti.Comodule.trivial` (`Trivial`) and
-  `TauCeti.ComoduleCat.of`: the trivial comodule `k`.
+  (`Corestrict`); `iUnion_finiteSubcomodules_eq_univ`; `TauCeti.Comodule.trivial` and its bundled
+  form `TauCeti.ComoduleCat.trivial` (`Trivial`): the trivial comodule `k`, from which
+  `Suggested.lean` takes `Ext`.
 - `TauCeti.Comodule.differential` (`Algebra/AlgebraicGroup/Representation/Differential`), with
   `differential_eq_zero_of_coact_eq_tmul_one` and `Hom.map_differential`; the tangent Lie algebra
   `Derivation k H (TauCeti.Bialgebra.CounitAlgebra k H k)` with
@@ -1311,7 +1315,8 @@ transition maps, coordinate algebra the union of finitely generated Hopf subalge
 ## References
 
 - E. Cline, B. Parshall and L. Scott, *Induced modules and affine quotients*, Math. Ann. 230
-  (1977), 1–14.
+  (1977), 1–14; Proposition 2.1 (`H` is exact if and only if `k[G]` is an injective `H`-module)
+  and Theorem 4.3 (`H` is exact if and only if `G/H` is affine).
 - J. Fishel, I. Grojnowski and C. Teleman, *The strong Macdonald conjecture and Hodge theory on
   the loop Grassmannian*, Ann. of Math. 168 (2008), 175–220 (arXiv:math/0411355); Theorem A
   (§1): the cohomology of `𝔤[z]/z^n`.
@@ -1324,8 +1329,12 @@ transition maps, coordinate algebra the union of finitely generated Hopf subalge
   (positive definiteness of the Hermitian forms on `𝔫₊ ⊕ 𝔫₋` and on `L(λ)`; restated by V. G. Kac,
   P. Möseneder Frajria and P. Papi, arXiv:0704.3342, as unitarizability of `L(λ)`, and in
   arXiv:2301.00522, proof of Lemma 4.1, for `𝔫₊ ⊕ 𝔫₋`).
-- G. Hochschild, *Cohomology of algebraic linear groups*, Illinois J. Math. 5 (1961), 492–519.
-- G. Hochschild and J.-P. Serre, *Cohomology of Lie algebras*, Ann. of Math. 57 (1953), 591–603.
+- G. Hochschild, *Cohomology of algebraic linear groups*, Illinois J. Math. 5 (1961), 492–519;
+  Theorem 5.3 (rational and Lie algebra cohomology of a connected group in characteristic zero,
+  restated by R. Hain, arXiv:1009.3662, Theorem 3.1, with the unipotent case as Corollary 3.3).
+- G. Hochschild and J.-P. Serre, *Cohomology of Lie algebras*, Ann. of Math. 57 (1953), 591–603;
+  Theorem 13 (the factorization for an ideal with semisimple quotient, restated by E. Fernández
+  and P. Tirao, arXiv:2611.10747, Theorem 2.3).
 - J. C. Jantzen, *Representations of Algebraic Groups*, first edition, Academic Press (1987), Part I: §2.11
   (comodules of diagonalizable groups are graded modules), §3.9 (enough injectives), §4.2(1)
   (`Ext_G(k, −) ≅ Hⁿ(G, −)`), §4.9 (semidirect products), §4.16 (the Hochschild complex computes
@@ -1335,7 +1344,8 @@ transition maps, coordinate algebra the union of finitely generated Hopf subalge
   (1961), 329–387; Theorem 5.14 (the homology of nilradicals of parabolic subalgebras, proved
   with the Laplacian).
 - S. Kumar, *Geometry of Schubert cells and cohomology of Kac–Moody Lie-algebras*, J.
-  Differential Geom. 20 (1984), 389–431 (the Laplacian eigenvalue formula).
+  Differential Geom. 20 (1984), 389–431; Theorem 2.1 (the Laplacian eigenvalue formula, over `ℂ`)
+  and Corollary 2.3(a) (the Garland–Lepowsky theorem deduced from it).
 - S. Kumar, *Kac–Moody Groups, their Flag Varieties and Representation Theory*, Progress in Math.
   204, Birkhäuser (2002), Chapter 3: §3.2 (Lie algebra homology of `𝔫`, the results of
   Kostant and Garland–Lepowsky) and §3.4 (the Laplacian calculation).
@@ -1345,4 +1355,6 @@ transition maps, coordinate algebra the union of finitely generated Hopf subalge
   correspondence), as restated by S. Skryabin, arXiv:2506.16292, Introduction, and P. Saracco,
   arXiv:2308.05706, §4.
 - M. Takeuchi, *Relative Hopf modules: equivalences and freeness criteria*, J. Algebra 60 (1979),
-  452–471.
+  452–471; Theorem 1 (the correspondence between coideal subalgebras over which a commutative Hopf
+  algebra is faithfully flat and quotients over which it is faithfully coflat), as restated by
+  S. Skryabin, arXiv:2506.16292, §5, and P. Saracco, arXiv:2308.05706, §4.
