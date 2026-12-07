@@ -1427,6 +1427,26 @@ class Roadmap:
                 return ("section", max(starts, key=lambda c: (len(c), c))), "own", []
         return None, "", []
 
+    def cited_ids(self) -> set[tuple[str, str]]:
+        """Each (kind, id) that a citation of this README, read plainly or bare, resolves (`Tree.resolve`):
+        the names and aliases of its units, each id of a range heading, each item `P.n` of a numbered list,
+        and the ids of lines found only through a citation (`### Joined supplier (B1.1)`)."""
+        rd = self.readme
+        found = {c for bucket in rd.index().values() for c in bucket}
+        for no, kind, label, _rest in rd.rows:
+            if kind == "other":
+                continue
+            parents = {*_start_candidates(label, PLAIN_LEAD, True), *_start_candidates(label, KEYWORD_LEAD, False)}
+            for line in rd.lines[no:]:
+                if line.startswith("#"):
+                    break
+                m = NUMBERED.match(line)
+                if m:
+                    found.update(f"{p}.{m.group(1)}" for p in parents)
+        return {(kind, ident) for ident in found for kind in ("section", "layer")
+                if (kind == "section" or has_digit(ident))
+                and any(Tree.resolve(self, kind, ident, bare) is not None for bare in (False, True))}
+
     def layer_of(self, u: Unit) -> Unit | None:
         """The layer whose text holds the unit: its nearest enclosing structural layer."""
         w = u.parent if u.structural else self.owner[u.line]
@@ -2038,7 +2058,8 @@ class Tree:
             self._why[key] = why_unresolved(rm.readme, ident, layer)
         return self._why[key]
 
-    def resolve(self, rm: Roadmap, kind: str, ident: str, bare: bool = False):
+    @staticmethod
+    def resolve(rm: Roadmap, kind: str, ident: str, bare: bool = False):
         """(unit, kind) of the id in the README of `rm`, or None. A layer id that no layer heading
         carries (`Layer 10B`) is looked up as a section."""
         d = rm.readme.find_definition(ident, kind == "layer")

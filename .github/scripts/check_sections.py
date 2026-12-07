@@ -173,22 +173,11 @@ def summary(found: list[Finding], errors: int, what: str) -> str:
 
 
 def unit_ids(rel: str, data: bytes) -> set[str]:
-    """Each id a citation from another roadmap names a unit of the README by (`Name §1.2`, `Name Layer 3`): its
-    name, its aliases (`(A1.1)`), and each id of a range heading that resolves to it (`2.3` of `### 2.1–2.3`)."""
+    """Each id a citation from another roadmap resolves to a unit of the README (`Name §1.2`, `Name Layer 3`),
+    as `Roadmap.cited_ids` lists them."""
     name = rel.rsplit("/", 1)[-1]
     rm = gu.Roadmap(name, "", rel, data.decode("utf-8", "replace"), False)
-    out = set()
-    for u in rm.units().values():
-        key, _how, aliases = rm.unit_name(u)
-        if key is not None:
-            out.add(f"{name} {gu.label_of(*key)}")
-        kind, label = rm.row(u.line)
-        members = gu._range_members(label) if kind == "heading" else ()
-        for ident in [*aliases, *members]:
-            d = rm.readme.find_definition(ident, False)
-            if d is not None and d[0] == u.line:
-                out.add(f"{name} {gu.label_of('section', ident)}")
-    return out
+    return {f"{name} {gu.label_of(kind, ident)}" for kind, ident in rm.cited_ids()}
 
 
 def citing(now: dict[str, bytes], names: set[str]) -> set[str]:

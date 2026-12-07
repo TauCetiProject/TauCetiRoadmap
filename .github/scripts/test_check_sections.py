@@ -264,7 +264,29 @@ class CheckSectionsTest(unittest.TestCase):
             self.assertIn(f"UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §{ident}: ", output)
         self.assertEqual(output.count(note), 2, output)
         self.assertEqual(cs.unit_ids("TauCetiRoadmap/Beta", beta.encode()),
-                         {"Beta §2.1", "Beta §2.2", "Beta §2.3", "Beta §2.4", "Beta §B2.4"})
+                         {"Beta §2.1", "Beta §2.2", "Beta §2.3", "Beta §2.4", "Beta §B2.4", "Beta §Roadmap",
+                          "Beta Layer 2.1", "Beta Layer 2.2", "Beta Layer 2.3", "Beta Layer 2.4", "Beta Layer B2.4"})
+
+    def test_lost_citation_only_id(self) -> None:
+        # an id that only a citation finds, on a line that is no unit of its own (a heading whose id is only in its
+        # parenthesis, an item of a numbered list), is lost as a unit's is
+        beta = ("# Roadmap: beta\n\n### Joined supplier (B1.1)\n\n*Needs:* none.\n\n"
+                "### 2.4 Steps\n\n*Needs:* none.\n\n1. One.\n2. Two.\n")
+        delta = "# Roadmap: delta\n\n### 1.1 Uses beta\n\n*Needs:* Beta §B1.1; Beta §2.4.2.\n"
+        root = self.tree("lost-citation-only", {"Beta": beta, "Delta": delta})
+        run, env = self.command(root)
+        self.commit(root, env)
+        self.assertEqual(run("--all")[0], 0)
+        self.write(root, "Beta", beta.replace("(B1.1)", "(B1.2)").replace("2. Two.\n", ""))
+        code, output = run("--base", "HEAD")
+        self.assertEqual(code, 1, output)
+        note = " (the id was removed by TauCetiRoadmap/Beta/README.md)"
+        for ident in ("B1.1", "2.4.2"):
+            self.assertIn(f"UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §{ident}: ", output)
+        self.assertEqual(output.count(note), 2, output)
+        self.assertEqual(cs.unit_ids("TauCetiRoadmap/Beta", beta.encode()),
+                         {"Beta §B1.1", "Beta §2.4", "Beta §2.4.1", "Beta §2.4.2", "Beta §1", "Beta §2", "Beta §Joined",
+                          "Beta §Roadmap", "Beta Layer B1.1", "Beta Layer 2.4", "Beta Layer 2.4.1", "Beta Layer 2.4.2"})
 
     def test_deleted_supplier(self) -> None:
         # Beta's README is deleted, its citers untouched: their references to it are new, as for a lost id
