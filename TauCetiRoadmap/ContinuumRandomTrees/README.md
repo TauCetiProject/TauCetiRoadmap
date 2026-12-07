@@ -48,8 +48,8 @@ rooted real tree, the bridge with `Λ`-trees and closedness under Gromov–Hausd
 codes trees by continuous functions, with their mass measures, and proves the Lipschitz bounds and
 the measurability of the coding. Layer 3 realizes rescaled plane trees as rooted measured metric
 spaces and compares them with the trees coded by their contours. Layer 4 defines the continuous
-Vervaat transform, proves that the Brownian bridge has a unique minimum, defines the normalized
-excursion through its marginals and the CRT. Layer 5 proves the conditioned invariance principles,
+Vervaat transform, obtains a Brownian bridge from Wiener measure, proves that the bridge has a
+unique minimum, defines the normalized excursion through its marginals and the CRT. Layer 5 proves the conditioned invariance principles,
 Aldous's theorem and Vervaat's theorem.
 
 ## How to read the build
@@ -61,8 +61,8 @@ of Abraham, Delmas and Hoscheit, `K` Kortchemski's article, `V` Vervaat's, `Ka` 
 Liggett's, `A3` Aldous's third CRT article, `MM` the article of Marckert and Mokkadem and `DLG` the
 monograph of Duquesne and Le Gall, all listed under References. Page numbers are the printed
 journal pages for LG, V, Ka, Li, A3 and MM; for LGM, ADH and K they are those of the arXiv version
-named in the References; for DLG, whose theorem and equation numbers are the monograph's, they are
-those of the authors' revised version. `Suggested.lean` states the headline
+named in the References. For DLG, equation numbers, like page numbers, are those of the authors'
+revised version; its theorem numbers agree with the monograph's. `Suggested.lean` states the headline
 theorems of each layer and declares every Lean name that this README gives as the roadmap's own.
 
 ## Conventions
@@ -133,9 +133,11 @@ theorems of each layer and declares every Lean name that this README gives as th
   is not a definition of this roadmap. It does not ask for `IsProbabilityMeasure P`, which the
   Gaussian clause gives (`IsBrownianBridge.isProbabilityMeasure`, proved from Mathlib's
   `IsGaussianProcess.isProbabilityMeasure`). Theorems about limits in law are stated for every such
-  `b`, on every probability space; StochasticCalculus 1.2 and 1.4 provide one. In the same way,
-  `IsBrownianOnUnit B P'` abbreviates a standard Brownian motion on `[0, 1]`: a centred Gaussian
-  process `B : Ω' → C(I, ℝ)` with covariance `s ∧ t`.
+  `b`, on every probability space. One exists (`exists_isBrownianBridge`, 4.2): the coordinate
+  process under the image of StochasticCalculus 1.2's Wiener measure by `ω ↦ (t ↦ ω(t) − t ω(1))`
+  on `[0, 1]`. In the same way, `IsBrownianOnUnit B P'` abbreviates a standard Brownian motion on
+  `[0, 1]`: a centred Gaussian process `B : Ω' → C(I, ℝ)` with covariance `s ∧ t`; the restriction
+  to `[0, 1]` of Wiener measure gives one (4.2).
 - **The Vervaat transform** (`vervaat`) first removes the linear drift,
   `ĝ(s) = g(s) − s (g(1) − g(0))`, then shifts `ĝ` cyclically to the first time `τ` at which it
   attains its minimum:
@@ -667,6 +669,21 @@ BienaymeGaltonWatsonTrees 2.1 (`lukasiewiczPath`), 2.3 (`PlaneTree.contourFuncti
 
 ### 4.2 The Brownian bridge before time `a` and its minimum
 
+*Existence.* Prove `exists_isBrownianBridge`: there is a probability measure `P` on `C(I, ℝ)` with
+`IsBrownianBridge (fun ω ↦ ω) P`, so the statements of Layers 4 and 5 are about an actual process.
+(Proved here; StochasticCalculus 1.4 specifies the bridge law and its covariance, with no
+declaration.) Route: StochasticCalculus 1.2 (`exists_wienerMeasure`) gives a probability measure `W`
+on `C(ℝ≥0, ℝ)` whose coordinate process `X_t(ω) = ω(t)` satisfies Mathlib's `IsBrownianReal`, so it
+is a centred Gaussian process with covariance `s ∧ t` (`IsPreBrownianReal.isGaussianProcess`,
+`IsPreBrownianReal.integral_eval`, `IsPreBrownianReal.covariance_eval`). Let `β ω` be the path
+`t ↦ ω(t) − t ω(1)` on `[0, 1]`. The map `β` is continuous from the compact-open topology to the
+uniform one (restriction to the compact `[0, 1]` and evaluation at `1` are continuous), hence Borel
+measurable; put `P = W.map β`, a probability measure. Under `P` the coordinate process has the law of
+`β` under `W`, whose value at `t` is a linear combination of `X_t` and `X_1`. So it is Gaussian
+(`IsGaussianProcess.of_isGaussianProcess`), centred, and for `s, t ∈ [0, 1]` its covariance is
+`s ∧ t − s (t ∧ 1) − t (s ∧ 1) + s t = s ∧ t − s t`. Without the term `t ω(1)`, the same route shows
+that the restriction to `[0, 1]` of the coordinate process of `W` satisfies `IsBrownianOnUnit`.
+
 Let `b` be a Brownian bridge on `(Ω, P)` in the sense of the Conventions. Prove that `b` is an
 almost everywhere measurable random path (`IsBrownianBridge.aemeasurable`): each evaluation is
 almost everywhere measurable (Mathlib's `HasGaussianLaw` carries this), the Borel σ-algebra of
@@ -677,7 +694,8 @@ almost everywhere measurable (Mathlib's `HasGaussianLaw` carries this), the Bore
 `gaussianPDFReal x t y` (mean `x`, variance `t > 0`), and `stopAt a f`, the path `t ↦ f(t ∧ a)`.
 Let `B` be a standard Brownian motion on `[0, 1]`, taken as a random variable `B : Ω' → C(I, ℝ)`
 that is a centred Gaussian process with covariance `s ∧ t` (`IsBrownianOnUnit`, a statement
-abbreviation like `IsBrownianBridge`; StochasticCalculus 1.2 provides one). Prove
+abbreviation like `IsBrownianBridge`; the restriction of StochasticCalculus 1.2's Wiener measure
+provides one, by the existence route above). Prove
 `IsBrownianBridge.map_stopAt_eq_withDensity`: for every `a ∈ [0, 1)`, the law of `stopAt a b` is
 the law of `stopAt a B` with density `f ↦ p_{1−a}(f(a), 0)/p_1(0, 0)`. In other words, on `[0, a]`
 the bridge has density `p_{1−a}(B_a, 0)/p_1(0, 0)` with respect to Wiener measure. (Proved here.
@@ -726,6 +744,9 @@ depend only on the path up to time `a` are null for `b`. For Brownian motion the
 
 **Checks.**
 
+- In the route of `exists_isBrownianBridge`, at `s = t = 1` the covariance is `1 − 1 − 1 + 1 = 0`.
+  Without the term `t ω(1)` it would be `1`, Brownian motion's variance at time `1`: the image would
+  satisfy `IsBrownianOnUnit`, not `IsBrownianBridge`.
 - The Brownian bridge has `Var b(t) = t(1 − t)`, which vanishes only at `0` and `1`.
 - At the single time `a`, for `0 < a < 1`: the bridge marginal `N(0, a(1 − a))` divided by the
   Brownian marginal `N(0, a)` is the ratio of their Lebesgue densities,
@@ -742,10 +763,13 @@ depend only on the path up to time `a` are null for `b`. For Brownian motion the
 - A deterministic path such as `g = 0` has infinitely many minimum times; the statement is
   probabilistic.
 
-*Needs:* 4.1; StochasticCalculus 0.1 (evaluation generation), 1.2 (`exists_wienerMeasure`), 1.4
-(Brownian bridge law and covariance), 6.1 (`brownian_strongMarkov`), 6.2 (`brownian_reflection`);
-Mathlib `ProbabilityTheory.IsGaussianProcess`, `ProbabilityTheory.HasGaussianLaw`, `covariance`, `ProbabilityTheory.gaussianPDFReal`,
-`MeasureTheory.Measure.withDensity`, `MeasureTheory.ext_of_generate_finite`, `ProbabilityTheory.IsBrownianReal`.
+*Needs:* 4.1; StochasticCalculus 0.1 (evaluation generation), 1.2 (`exists_wienerMeasure`, for
+`exists_isBrownianBridge` and for a process with `IsBrownianOnUnit`), 1.4 (Brownian bridge law and
+covariance), 6.1 (`brownian_strongMarkov`), 6.2 (`brownian_reflection`);
+Mathlib `ProbabilityTheory.IsGaussianProcess`, `ProbabilityTheory.IsGaussianProcess.of_isGaussianProcess`,
+`ProbabilityTheory.HasGaussianLaw`, `covariance`, `ProbabilityTheory.gaussianPDFReal`,
+`MeasureTheory.Measure.withDensity`, `MeasureTheory.ext_of_generate_finite`, `ProbabilityTheory.IsBrownianReal`,
+`ProbabilityTheory.IsPreBrownianReal`.
 
 ### 4.3 The normalized Brownian excursion
 
@@ -1242,7 +1266,8 @@ limits (Layer 1); trees coded by continuous functions on `[0, 1]`, their mass me
 the Lipschitz bounds and the measurability and scaling of the coding (Layer 2); plane trees with
 rescaled graph distance and uniform measure as rooted measured metric spaces, and their comparison
 with coded trees (Layer 3); the continuous Vervaat transform and its exact relation with the discrete
-one, the density of the Brownian bridge on `[0, a]`, `a < 1`, with respect to Wiener measure, the
+one, the existence of a process with the bridge hypothesis (an image of Wiener measure), the density
+of the Brownian bridge on `[0, a]`, `a < 1`, with respect to Wiener measure, the
 uniqueness of the minimum of the Brownian bridge, the normalized excursion through its
 marginals and the CRT `T_{2e}` (Layer 4); the conditioned invariance principles in `C([0, 1])` for
 critical aperiodic offspring laws of finite variance, Aldous's theorem in the rooted
@@ -1260,21 +1285,32 @@ Stated elsewhere and used here:
   distances, the class spaces, their Polish structure, the estimates for correspondences,
   parametrizations and approximate isometries, scaling of unrooted and rooted classes and the Borel structure of
   random classes; Layers 2, 3 and 5 apply them to trees.
-- StochasticCalculus owns Wiener measure (1.2), the Brownian bridge (1.4), Donsker's theorem in
-  `C([0, 1])` (1.5), the Markov property (6.1) and the reflection principle with the hitting density
-  (6.2); LocalLimitTheorems owns maximal span (1.1) and the lattice local limit theorems (1.4, 1.5);
-  RandomWalkFluctuationTheory owns the reflection principle of the simple random walk (1.2);
-  MathematicalStatisticsAsymptotic owns the extended continuous mapping theorem and Slutsky's lemma
-  (2.2); PopulationDynamics owns `offspringMean`; ArcwiseConnectedness owns arcs in Hausdorff
-  spaces; FreeGroupsAndLimitGroups 9.2 owns `Λ`-trees; TopologicalDataAnalysis 5.4 owns
-  correspondences and the distortion formula for `ghDist`; the Hopf–Rinow roadmap, Layer 4, owns
-  length and geodesic spaces, pinned in Tau Ceti as `TauCeti.IsGeodesicSpace`.
+- StochasticCalculus owns path laws on `C(I, ℝ)`, their generation by evaluations and their
+  uniqueness from finite-dimensional laws (0.1), Wiener measure (1.2), the Brownian bridge (1.4),
+  Donsker's theorem in `C([0, 1])` (1.5), the Markov property (6.1) and the reflection principle
+  with the hitting density (6.2); 4.2 only realizes the bridge hypothesis of this roadmap as an
+  image of 1.2's Wiener measure (`exists_isBrownianBridge`). LocalLimitTheorems owns maximal span
+  (1.1) and the lattice local limit theorems (1.4, 1.5); RandomWalkFluctuationTheory owns the
+  reflection principle of the simple random walk (1.2); MathematicalStatisticsAsymptotic owns the
+  extended continuous mapping theorem and Slutsky's lemma (2.2); PopulationDynamics owns
+  `offspringMean`; ArcwiseConnectedness owns arcs in Hausdorff spaces; FreeGroupsAndLimitGroups 9.2
+  owns `Λ`-trees; TopologicalDataAnalysis 5.4 owns correspondences and the distortion formula for
+  `ghDist`; the Hopf–Rinow roadmap, Layer 4, owns length and geodesic spaces, pinned in Tau Ceti as
+  `TauCeti.IsGeodesicSpace`.
 - Kemperman's formula for forests is consumed from BienaymeGaltonWatsonTrees 3.5 only. That item's
   route uses the hitting-time theorem of BranchingProcessesAndRandomGraphs 1.1; this roadmap uses
   nothing from BranchingProcessesAndRandomGraphs directly.
 - SkorokhodSpace 3.4 owns the Vervaat transform on `D([0,1];ℝ)` and its identity for step paths;
   4.1 owns the transform on `C([0,1])`, with the drift correction and the identity for interpolated
   paths, and states that the two agree.
+
+SpectrallyPositiveLevyProcesses 5.2 and 6.1–6.3 own, for `1 < α ≤ 2`, the stable bridge, the
+uniqueness of its minimum, Vervaat's theorem and the normalized excursion `N^{(1)}`; their case
+`α = 2`, where the process is `√2` times Brownian motion, is `√2` times 4.2, 4.3 and 5.5 here. The
+statements kept here differ in carrier (random variables in `C([0, 1])`, not laws on `D([0,1];ℝ)`),
+in the definition of the excursion (through its marginals, not through Itô's measure) and in the
+route (through uniform plane trees). The comparison at `α = 2` is stated in
+SpectrallyPositiveLevyProcesses; this roadmap uses nothing from it.
 
 CATZeroSpaces, Layer 1, Examples, observes that a geodesic space satisfying Gromov's four-point
 condition is CAT(0).
@@ -1313,13 +1349,17 @@ infinite variance or of span larger than `1`; and convergence in the Skorokhod s
   (`Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean`).
 - `ProbabilityTheory.IsGaussianProcess`
   (`Mathlib/Probability/Distributions/Gaussian/IsGaussianProcess/Def.lean`), with
-  `ProbabilityTheory.IsGaussianProcess.isProbabilityMeasure`
+  `ProbabilityTheory.IsGaussianProcess.isProbabilityMeasure` and
+  `ProbabilityTheory.IsGaussianProcess.of_isGaussianProcess` (a process whose values are linear
+  combinations of finitely many values of a Gaussian process is Gaussian)
   (`Mathlib/Probability/Distributions/Gaussian/IsGaussianProcess/Basic.lean`), whose finite
   restrictions satisfy `ProbabilityTheory.HasGaussianLaw` with its `aemeasurable` field
   (`Mathlib/Probability/Distributions/Gaussian/HasGaussianLaw/Def.lean`),
-  `ProbabilityTheory.covariance`, `ProbabilityTheory.IsBrownianReal`
-  (`Mathlib/Probability/BrownianMotion/Basic.lean`), `ProbabilityTheory.gaussianPDFReal`
-  (`Mathlib/Probability/Distributions/Gaussian/Real.lean`).
+  `ProbabilityTheory.covariance`, `ProbabilityTheory.IsBrownianReal`, which extends
+  `ProbabilityTheory.IsPreBrownianReal`, with `IsPreBrownianReal.isGaussianProcess`,
+  `IsPreBrownianReal.integral_eval` and `IsPreBrownianReal.covariance_eval`
+  (`Mathlib/Probability/BrownianMotion/Basic.lean`),
+  `ProbabilityTheory.gaussianPDFReal` (`Mathlib/Probability/Distributions/Gaussian/Real.lean`).
 - `MeasureTheory.Measure.pi`, `ProbabilityTheory.cond`, `MeasureTheory.MemLp`, `ProbabilityTheory.variance` with
   `ProbabilityTheory.memLp_two_of_variance_ne_zero` (`Mathlib/Probability/Moments/Variance.lean`),
   `MeasureTheory.Measure.withDensity`, `MeasureTheory.ext_of_generate_finite`, `measurable_of_Iic`
@@ -1402,7 +1442,9 @@ Items are cited as "layer.item"; `Suggested.lean` imports its `Suggested.lean`.
 
 - 0.1: on `C(I, ℝ)` with the uniform topology, the generation of the Borel σ-algebra by evaluations
   at a dense set of times, and the uniqueness of a law given its finite-dimensional laws.
-- 1.2: `exists_wienerMeasure` (Wiener measure on `C(ℝ≥0, ℝ)`).
+- 1.2: `exists_wienerMeasure` (Wiener measure on `C(ℝ≥0, ℝ)`, whose coordinate process satisfies
+  Mathlib's `IsBrownianReal`). Its image under `ω ↦ (t ↦ ω(t) − t ω(1))` on `[0, 1]` gives
+  `exists_isBrownianBridge`, and its restriction to `[0, 1]` a process with `IsBrownianOnUnit` (4.2).
 - 1.4: the Brownian bridge law and its covariance `s ∧ t − s t / T` (here `T = 1`). Its conditional
   endpoint kernel is not used: the density of the bridge on `[0, a]`, `a < 1`, with respect to Wiener
   measure is proved here (4.2) from the covariance.
@@ -1586,6 +1628,6 @@ and the library is released under Apache-2.0.
 - J.-F. Marckert and A. Mokkadem, The depth first processes of Galton–Watson trees converge to the
   same Brownian excursion, *Annals of Probability* 31 (2003), 1655–1678 (MM).
 - T. Duquesne and J.-F. Le Gall, *Random trees, Lévy processes and spatial branching processes*,
-  Astérisque 281 (2002); theorem and equation numbers are the monograph's, and page numbers are
-  those of the authors' revised version,
+  Astérisque 281 (2002); equation and page numbers are those of the authors' revised version, and
+  theorem numbers agree with the monograph's,
   https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/Mono-revised.pdf (DLG).

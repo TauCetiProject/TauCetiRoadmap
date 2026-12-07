@@ -495,6 +495,14 @@ abbrev IsBrownianBridge {Ω : Type*} [MeasurableSpace Ω] (b : Ω → C(I, ℝ))
     (∀ t : I, ∫ ω, b ω t ∂P = 0) ∧
     ∀ s t : I, cov[fun ω ↦ b ω s, fun ω ↦ b ω t; P] = min (s : ℝ) t - s * t
 
+/-- 4.2: **a Brownian bridge exists**: some measure on `C([0, 1])`, a probability measure by
+`IsBrownianBridge.isProbabilityMeasure`, makes the coordinate process a Brownian bridge. Route: the
+image of StochasticCalculus 1.2's Wiener measure (`exists_wienerMeasure`) under
+`ω ↦ (t ↦ ω t - t ω 1)` on `[0, 1]`, a centred Gaussian process with covariance `s ∧ t - s t`. -/
+theorem exists_isBrownianBridge :
+    ∃ P : Measure C(I, ℝ), IsBrownianBridge (fun ω : C(I, ℝ) ↦ ω) P :=
+  sorry
+
 section Bridge
 
 variable {Ω : Type*} [MeasurableSpace Ω] {b : Ω → C(I, ℝ)} {P : Measure Ω}
