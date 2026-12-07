@@ -75,11 +75,12 @@ characteristic and genus are implemented and are the ones of maps here; and on
 BienaymeGaltonWatsonTrees, whose plane trees, product weights, simply generated trees, BGW law and
 size-conditioned law it uses unchanged for every tree in Layers 2–4; and on GeometricTopology,
 whose code of a rooted sphere map with a distinguished spanning tree by a shuffle of two Dyck
-words decodes the blossoming tree of a simple triangulation. The topological side
-(drawing a combinatorial map on a surface, Euler's formula for graphs embedded in surfaces,
-planarity of graphs) belongs to the roadmaps on planar and surface topology. The relations with
-those roadmaps, with GeometricTopology and with Foams and KhovanovHomology are each stated once,
-in Scope and ownership.
+words decodes the blossoming tree of a simple triangulation. The topological side (drawing a
+combinatorial map on a surface, the Heffter–Edmonds–Ringel correspondence between cellular
+drawings and rotation systems, Euler's formula for graphs embedded in surfaces, planarity of
+graphs) is outside this roadmap. The relations with
+PlanarTopology and SurfaceTopology, with GeometricTopology and with Foams and KhovanovHomology
+are each stated once, in Scope and ownership.
 
 Layer 1 defines combinatorial maps and their invariants. Layer 2 builds labelled trees, the
 successor closure, and the Cori–Vauquelin–Schaeffer, Bouttier–Di Francesco–Guitter and
@@ -231,7 +232,10 @@ The remaining clauses of `toPermutationTriple_spec` are stated where their objec
 Euler characteristic and connectedness in 1.2, relabelling and rooted automorphisms in 1.3. The
 equivalence `equivMapTriple` and these clauses form this roadmap's **general dart-level
 equivalence**: any finite dart type, any genus, connected or not. Its relation with the sphere maps
-of GeometricTopology 4.14 is stated in Scope and ownership.
+of GeometricTopology 4.14 is stated in Scope and ownership. The carrier `CombinatorialMap` and its
+map `toPermutationTriple` are this roadmap's, because every later layer's combinatorics uses them,
+whatever surface realizes the map; their relation with presentations of surfaces by generalized
+maps is also stated in Scope and ownership.
 
 **Checks.**
 
@@ -616,8 +620,11 @@ corner for `ε = true`) and pointed at `v*`. Prove:
   `PointedRootedClass` on `Fin (4n)` (LGM, Theorem 5.5, p. 33). The forward map is the closure of
   2.2 on the contour map of the tree (1.7), carried to `Fin (4n)` by `transport e` for any
   numbering `e` sending the root `(r, !ε)` to `0`, and pointed at `v*`, the vertex of
-  `(d₀, false)` for a corner `d₀` of minimal label; it is fully specified. Route: by the
-  case analysis of LGM, proof of Lemma 5.4, pp. 32–33, each face of the closure contains exactly
+  `(d₀, false)` for a corner `d₀` of minimal label; it is fully specified. Given `hn : 1 ≤ n`,
+  `IsCVSEquiv hn f` states that `f` is this map, and `exists_cvs_equiv` that such an `f` exists.
+  The specification takes the proof that the closure rotation is bijective. 4.5 consumes this
+  predicate. Route: by the case analysis of LGM, proof of Lemma 5.4, pp. 32–33, each face of
+  the closure contains exactly
   one tree edge. The **inverse** is explicit. Label the vertices of a pointed quadrangulation by
   their distance to `v*`. A face is *confluent* if its labels in `φ`-order are
   `(l, l + 1, l, l + 1)` and *simple* if they are `(l + 2, l + 1, l, l + 1)` read from its unique
@@ -668,7 +675,7 @@ vertices satisfy `d(u, v) ≥ |ℓ(u) − ℓ(v)|` (LGM, (17), p. 35). Route: th
 corner is a path to `v*` of length `ℓ − min ℓ + 1`, and labels change by exactly `1` along every arc.
 Prove the contour upper bound `closureMap_tree_dist_le_contour_min`,
 `d(u, v) ≤ ℓ(u) + ℓ(v) − 2 m + 2`. Here `m` is the minimum over the directed contour interval
-from a corner `e` of `u` to a corner `e'` of `v`, including both endpoints. In the prototype
+from a corner `e` of `u` to a corner `e'` of `v`, including both endpoints. In the Lean statement
 `e' = φᵏ e` with `0 ≤ k < faceDegree e`, and the minimum runs over `φⁱ e` for `0 ≤ i ≤ k`.
 Exchanging the corners gives the bound on the other contour arc when the corners are distinct
 (LGM, Proposition 5.9(i), p. 35). Route: by
@@ -846,8 +853,9 @@ This is the labelling of one-type trees of Mz18, §2.2, (1), p. 6, and of Mz17, 
   `jsWhite t` in depth-first order (Mz17, Lemma 1, p. 10, indexed by `j ∈ {0, …, N}`). Without
   the closing visit, the two sequences would have different lengths. Since a bridge labelling is
   determined by its values on the vertices, this identity specifies the bijection of labellings:
-  `exists_mobileLabelling_equiv_bridgeLabelling` states it with the white contour sequence
-  `contourAddr t (2k)`, `0 ≤ k ≤ n`.
+  `IsJSLabellingEquiv t g` states that `g` satisfies it, with the white contour sequence
+  `contourAddr t (2k)`, `0 ≤ k ≤ n`, and `exists_mobileLabelling_equiv_bridgeLabelling` that such
+  a `g` exists. 4.2 consumes this predicate.
 
 The composite of 2.5 and `jsWhite` is a bijection from `BridgeLabelledTree n × Bool` to rooted
 pointed planar bipartite maps with `n` edges, the sign orienting the root edge as in 2.5 (Mz18,
@@ -1367,8 +1375,10 @@ Prove `cond_boltzmannLawOfEdges_eq_map_uniformOn_bridgeLabelling`: given a JS tr
 mass under the fixed-size law, the joint law of its bridge labelling and sign is uniform on the
 product of its `Πᵤ N(kᵤ)` bridge labellings with the two signs. Each pair has the same class
 weight by the face-degree correspondence. The Lean statement transports this uniform law back
-to the map classes using the labelling equivalence of 2.6 and BDG (JS, (2.8), p. 8, for mobile
-labels and sign, and Mz18, §2.4, p. 9, for bridge labels).
+to the map classes by BDG (`IsBDGEquiv hn f`) and by the correspondence `g` of 2.6 between the
+labels of the white contour sequence of the mobile and those of the Janson–Stefánsson tree
+(`IsJSLabellingEquiv t g`), so that the bridge labelling is the image of the mobile labelling of
+the map (JS, (2.8), p. 8, for mobile labels and sign, and Mz18, §2.4, p. 9, for bridge labels).
 
 Under (W) and admissibility, the JS tree under `P(q)` is the BGW tree conditioned to have at least
 two vertices, an event of probability `1 − p₀ = 1 − 1/Z`, positive because `1 < Z < ∞` under (W)
@@ -1377,8 +1387,9 @@ and admissibility (`map_boltzmannLaw`, for a family of BDG bijections `f n`, one
 
 **Checks.**
 
-- Quadrangulations at `a = 1/12`: `q₀ = 0` and `p₀ = p₂ = 1/2`, the critical binary law. For
-  `a < 1/12` the mean `g'(Z) = 6aZ` is less than `1`.
+- Quadrangulations at `a = 1/12`: `q₂ = 1/12` and all other weights of positive index are zero;
+  then `p₀ = p₂ = 1/2`, the critical binary law. For `a < 1/12` the mean `g'(Z) = 6aZ` is less
+  than `1`.
 - `pₖ = wₖ Z^k` without the factor `Z⁻¹` would have total mass `Z ≠ 1`.
 - A size of zero weight: quadrangulations, `q₂ = a > 0` and the other `qₖ = 0`. A map with only
   faces of degree `4` has `2E = 4F`, so an even number of edges. On the tree side `wₖ = 0` for
@@ -1560,8 +1571,10 @@ with `n` faces is the CVS image of a uniform labelled tree and an independent un
 (2.3). It also has the law of a uniform rooted quadrangulation with a vertex chosen uniformly
 (LGM, Corollary 5.7, p. 34).
 
-Prove `map_cond_uniformOn_quadrangulation_increments`: given the CVS tree, the label increments
-along its edges have the product of uniform laws on `{−1, 0, 1}` (LGM, p. 24). Each labelling
+Prove `map_cond_uniformOn_quadrangulation_increments`: for the CVS bijection `f`
+(`IsCVSEquiv hn f`, 2.3), under the uniform law on rooted pointed quadrangulations with `n` faces
+and given the CVS tree of the quadrangulation, the label increments along its edges have the
+product of uniform laws on `{−1, 0, 1}` (LGM, p. 24). Each labelling
 occurs with both signs and the same weight. The equivalence of 2.1 gives the conditional labels
 by summing the increments from the root.
 
@@ -1804,11 +1817,13 @@ quadrangulation specialization also uses 2.3, 2.4 and the positive-label counts 
 
 ## Scope and ownership
 
-This roadmap owns the map-triple condition (`IsMapTriple`) and the equivalence from oriented maps
-on arbitrary finite dart types to map triples. It develops their vertices, edges, faces, incidence multigraph and degrees,
-rooted and pointed classes with the counting of classes, duality, bipartite maps, quadrangulations,
-triangulations with simple boundary, and the graph distance of a map (Layer 1); plane trees drawn as maps (1.7);
-labelled, well-labelled and
+This roadmap owns the oriented dart carrier `CombinatorialMap`, its map `toPermutationTriple` to
+permutation triples, the map-triple condition (`IsMapTriple`) and the equivalence from oriented
+maps on arbitrary finite dart types to map triples (1.1). The reason is mathematical: every later
+layer's combinatorics uses them, whatever surface realizes the map. It develops their vertices,
+edges, faces, incidence multigraph and degrees, rooted and pointed classes with the counting of
+classes, duality, bipartite maps, quadrangulations, triangulations with simple boundary, and the
+graph distance of a map (Layer 1); plane trees drawn as maps (1.7); labelled, well-labelled and
 mobile labellings of plane trees, the successor closure, and the Cori–Vauquelin–Schaeffer,
 Bouttier–Di Francesco–Guitter and Janson–Stefánsson bijections with distances read from labels
 (Layer 2). Layer 3 owns Tutte's bijection and formula, counts with prescribed face degrees and
@@ -1859,16 +1874,18 @@ Stated elsewhere and used here:
 
 Related roadmaps, compared here and not used:
 
-- **PlanarTopology and SurfaceTopology.** The topological side of maps belongs to them: drawing a
-  combinatorial map on a surface and identifying its cells, the correspondence between cellular
-  drawings and rotation systems, Euler's formula for graphs embedded in a surface, generalized
-  maps and non-orientable surfaces, the classification of surfaces, and the planarity of graphs
-  (Kuratowski, Wagner, the five-colour theorem). Here planar means connected with
-  `V − E + F = 2`, and no statement refers to a surface. PlanarMaps and SurfaceTopology Layer 2 share
-  the oriented dart carrier and its map to permutation triples. SurfaceTopology Layer 2 gives the
-  conversions for generalized surface maps and bipartite ribbon graphs. Here `equivMapTriple`
-  identifies oriented dart maps with triples whose second permutation is a fixed-point-free
-  involution.
+- **PlanarTopology and SurfaceTopology.** The topological side of maps is outside this roadmap:
+  drawing a combinatorial map on a surface and identifying its cells, the Heffter–Edmonds–Ringel
+  correspondence between cellular drawings and rotation systems, Euler's formula for graphs
+  embedded in a surface, generalized maps and non-orientable surfaces, the classification of
+  surfaces, and the planarity of graphs (Kuratowski, Wagner, the five-colour theorem). Here planar
+  means connected with `V − E + F = 2`, and no statement refers to a surface. The oriented dart
+  carrier `CombinatorialMap` and its map `toPermutationTriple` to permutation triples are this
+  roadmap's (1.1). SurfaceTopology Layer 2 can cite PlanarMaps 1.1 for the carrier and the map to
+  permutation triples, and keep its conversions to and from generalized maps. The conversion from
+  a generalized map to `CombinatorialMap` needs a closed surface with a chosen orientation. Here
+  `equivMapTriple` identifies oriented dart maps with triples whose second permutation is a
+  fixed-point-free involution.
 - **Foams 2.4 and KhovanovHomology 1.6.** The componentwise Euler test for the rotation systems of
   compatibly planar webs, and the disc/band models of planar diagram codes whose boundary cycles are
   the faces, are narrower targets on rotations and edge involutions, built there on Tau Ceti's

@@ -8,7 +8,9 @@ import TauCetiRoadmap.BienaymeGaltonWatsonTrees.Suggested
 
 The definitive roadmap is `README.md`. This file gives definitions and selected theorem
 signatures against the pinned Mathlib and Tau Ceti. Each definition has a body. Theorems
-specified for implementation use `sorry`, and several basic comparisons already have proofs.
+specified for implementation use `sorry`. Six basic comparisons have proofs: `edgeOf_eq_iff`,
+which the fields of `multigraph` use, and five sanity checks that the definitions say what is
+meant, which ask the implementer for nothing.
 
 Conventions (README, Conventions). A map with `n` darts is a Tau Ceti `PermutationTriple n` whose
 second permutation is a fixed-point-free involution (`IsMapTriple`): `σ0` is the rotation, `σ1`
@@ -39,11 +41,11 @@ surjectivity onto rooted tree maps), the successor closure with the planarity, f
 distance-to-`v*` statements of the CVS and BDG closures and the two-point CVS contour and
 tree-path bounds (with the root face of the BDG closure, and
 the bijectivity of the closure rotation for labelled trees and for mobiles), the class-level CVS
-and BDG bijections (`exists_cvs_equiv`, `IsBDGEquiv` and `exists_bdg_equiv`), the equivalence of
-fixed-tree CVS labellings with their edge increments, the labellings of mobiles with their count,
-the bridge labellings of the one-type tree with their count, the
-Janson–Stefánsson bijection with its vertex correspondence, its bijection of labellings and the
-root face read on the one-type tree, Tutte's bijection as an equivalence of rooted classes, the
+and BDG bijections (`IsCVSEquiv`, `exists_cvs_equiv`, `IsBDGEquiv` and `exists_bdg_equiv`), the
+equivalence of fixed-tree CVS labellings with their edge increments, the labellings of mobiles
+with their count, the bridge labellings of the one-type tree with their count, the
+Janson–Stefánsson bijection with its vertex correspondence, its bijection of labellings
+(`IsJSLabellingEquiv`) and the root face read on the one-type tree, Tutte's bijection as an equivalence of rooted classes, the
 counting formulas of Layer 3, including rerooting by face degree, the root-edge deletion
 equivalence for disks of general boundary, the perimeter polynomial recurrence
 (`diskPerimeterPolynomial_tutte`), the count of positive label shifts by height, and the
@@ -156,12 +158,16 @@ def multigraph : Graph M.Vertex M.Edge where
     obtain ⟨d, rfl⟩ := Quotient.mk_surjective e
     exact ⟨fun _ ↦ ⟨_, _, d, rfl, rfl, rfl⟩, fun _ ↦ Set.mem_univ _⟩
 
-/-- Each dart exhibits its own edge and endpoints in the multigraph. -/
+/-- 1.1: each dart exhibits its own edge and endpoints in the multigraph. A sanity check that
+`multigraph` says what is meant; it is the definition unfolded and asks the implementer for
+nothing. -/
 theorem isLink_edgeOf (d : D) :
     M.multigraph.IsLink (M.edgeOf d) (M.vertexOf d) (M.vertexOf (M.α d)) :=
   ⟨d, rfl, rfl, rfl⟩
 
-/-- A dart lies on a loop if crossing it returns to the same vertex. -/
+/-- 1.1: a dart lies on a loop iff crossing it returns to the same vertex. A sanity check that
+`multigraph` says what is meant about loops, proved from `isLink_edgeOf`; it asks the
+implementer for nothing. -/
 theorem isLoopAt_edgeOf_iff (d : D) :
     M.multigraph.IsLoopAt (M.edgeOf d) (M.vertexOf d) ↔ M.vertexOf (M.α d) = M.vertexOf d := by
   constructor
@@ -239,7 +245,9 @@ def genus : ℕ := (M.toPermutationTriple (Fintype.equivFin D)).genus
 def IsPlanar : Prop := M.IsConnected ∧ M.eulerChar = 2
 
 /-- 1.2: **Euler's inequality**: a connected map has `χ ≤ 2`, and `χ = 2 - 2 g`. This is Tau Ceti's
-theorem for permutation triples. -/
+theorem for permutation triples. A sanity check that `IsConnected`, `eulerChar` and `genus` say
+what is meant; it is the pair of Tau Ceti's two theorems for the triple and asks the implementer
+for nothing. -/
 theorem IsConnected.eulerChar_le_two {M : CombinatorialMap D} (h : M.IsConnected) :
     M.eulerChar ≤ 2 ∧ 2 - 2 * (M.genus : ℤ) = M.eulerChar :=
   ⟨TauCeti.PermutationTriple.IsConnected.eulerChar_le_two h,
@@ -359,7 +367,8 @@ def graph : SimpleGraph M.Vertex :=
   SimpleGraph.fromRel fun x y ↦ ∃ d, M.vertexOf d = x ∧ M.vertexOf (M.α d) = y
 
 /-- 1.6: two distinct vertices are adjacent in the distance graph exactly when an edge of the
-multigraph joins them. -/
+multigraph joins them. A sanity check that `graph` says what is meant, by comparison with the
+definitions of `graph` and `multigraph`; it asks the implementer for nothing. -/
 theorem graph_adj_iff (x y : M.Vertex) :
     M.graph.Adj x y ↔ x ≠ y ∧ M.multigraph.Adj x y := by
   rw [graph, SimpleGraph.fromRel_adj]
@@ -632,25 +641,34 @@ theorem closureMap_tree_dist_ge_path_min {T : CombinatorialMap D} {ℓ : D → �
 
 end Closure
 
-/-- 2.3: **the Cori–Vauquelin–Schaeffer bijection** (Le Gall–Miermont, Theorem 5.5): a bijection
-from labelled trees with `n ≥ 1` edges times a sign to rooted pointed planar quadrangulations with
-`n` faces (`PointedRootedClass` on `Fin (4 n)`, rooted at `0`). It sends `(x, ε)` to the closure of
-the contour map of `x` with all corners active, carried to `Fin (4 n)` by any numbering `e` that
-sends the root `(0, !ε)` to `0`, and pointed at the extra vertex `v*`, the arriving end of a
-corner `d₀` of minimal label. The hypothesis `h` always holds
-(`isLabelledTreeMap_of_isContourMap`); it is bound here so that the closure is written with it. -/
+/-- 2.3: `f` is **the Cori–Vauquelin–Schaeffer bijection**: it sends `(x, ε)` to the closure of the
+contour map of the labelled tree `x` with all corners active, carried to `Fin (4 n)` by any
+numbering `e` that sends the root `(0, !ε)` to `0`, and pointed at the extra vertex `v*`, the
+arriving end of a corner `d₀` of minimal label. Applying the specification uses the proof `hb`
+from `isLabelledTreeMap_of_isContourMap` and `bijective_closureRotation_tree`. -/
+def IsCVSEquiv {n : ℕ} (hn : 1 ≤ n)
+    (f : LabelledTree n × Bool ≃ PointedRootedClass (D := Fin (4 * n))
+      (fun M ↦ M.IsPlanar ∧ M.IsQuadrangulation) ⟨0, by omega⟩) : Prop :=
+  ∀ (x : LabelledTree n) (ε : Bool) (T : CombinatorialMap (Fin (2 * n)))
+    (_ : IsContourMap x.1.1 T)
+    (hb : Function.Bijective
+      (closureRotation T (contourLabel x.1.1 x.1.2) (fun _ : Fin (2 * n) ↦ True)))
+    (d₀ : Fin (2 * n))
+    (_ : ∀ d : Fin (2 * n), contourLabel x.1.1 x.1.2 d₀ ≤ contourLabel x.1.1 x.1.2 d)
+    (e : {d : Fin (2 * n) // True} × Bool ≃ Fin (4 * n))
+    (_ : e (⟨⟨0, by omega⟩, trivial⟩, !ε) = ⟨0, by omega⟩),
+    ∃ Q : {M : CombinatorialMap (Fin (4 * n)) // M.IsPlanar ∧ M.IsQuadrangulation},
+      Q.1 = (closureMap T _ _ hb).transport e ∧
+        f (x, ε) = Quot.mk _ (Q, e (⟨d₀, trivial⟩, false))
+
+/-- 2.3: **the Cori–Vauquelin–Schaeffer bijection exists** (Le Gall–Miermont, Theorem 5.5):
+labelled trees with `n ≥ 1` edges times a sign are in bijection with rooted pointed planar
+quadrangulations with `n` faces (`PointedRootedClass` on `Fin (4 n)`, rooted at `0`), through
+the closure. -/
 theorem exists_cvs_equiv {n : ℕ} (hn : 1 ≤ n) :
     ∃ f : LabelledTree n × Bool ≃ PointedRootedClass (D := Fin (4 * n))
         (fun M ↦ M.IsPlanar ∧ M.IsQuadrangulation) ⟨0, by omega⟩,
-      ∀ (x : LabelledTree n) (ε : Bool) (T : CombinatorialMap (Fin (2 * n)))
-        (_ : IsContourMap x.1.1 T)
-        (h : IsLabelledTreeMap T (contourLabel x.1.1 x.1.2) ⟨0, by omega⟩) (d₀ : Fin (2 * n))
-        (_ : ∀ d : Fin (2 * n), contourLabel x.1.1 x.1.2 d₀ ≤ contourLabel x.1.1 x.1.2 d)
-        (e : {d : Fin (2 * n) // True} × Bool ≃ Fin (4 * n))
-        (_ : e (⟨⟨0, by omega⟩, trivial⟩, !ε) = ⟨0, by omega⟩),
-        ∃ Q : {M : CombinatorialMap (Fin (4 * n)) // M.IsPlanar ∧ M.IsQuadrangulation},
-          Q.1 = (closureMap T _ _ (bijective_closureRotation_tree h)).transport e ∧
-            f (x, ε) = Quot.mk _ (Q, e (⟨d₀, trivial⟩, false)) :=
+      IsCVSEquiv hn f :=
   sorry
 
 /-- 2.5: a mobile drawn as a tree map: white vertices (colour `true`, the root's) carry labels;
@@ -830,18 +848,30 @@ theorem jsWhite_bijective :
         ((t.vertices.filter fun u ↦ u.length % 2 = 1).map t.degreeAt).count k :=
   sorry
 
+/-- 2.6: `g` is **the correspondence of labellings of the Janson–Stefánsson bijection**
+(Marzouk 2017, §2.4 and Lemma 1): the labels of the vertices of `jsWhite t` in depth-first order
+under `g ℓ` are those of the white contour sequence `c◦ₖ = a₂ₖ`, `0 ≤ k ≤ n`, of `t` under `ℓ`
+(whose last term is the closing visit to the root). A bridge labelling vanishes off the vertices,
+so this determines `g`. -/
+def IsJSLabellingEquiv (t : PlaneTree)
+    (g : {ℓ : List ℕ → ℤ // IsMobileLabelling t ℓ} ≃
+      {ℓ : List ℕ → ℤ // IsBridgeLabelling (jsWhite t) ℓ}) : Prop :=
+  ∀ ℓ : {ℓ : List ℕ → ℤ // IsMobileLabelling t ℓ}, (jsWhite t).vertices.map (g ℓ).1 =
+    (List.range t.size).map fun k : ℕ ↦ ℓ.1 (contourAddr t (2 * k))
+
 /-- 2.6: **labelled mobiles and bridge-labelled trees** (Marzouk 2017, §2.4 and Lemma 1): the
-mobile labellings of `t` are in bijection with the bridge labellings of `jsWhite t`, the labels of
-the vertices of `jsWhite t` in depth-first order being those of the white contour sequence
-`c◦ₖ = a₂ₖ`, `0 ≤ k ≤ n`, of `t` (whose last term is the closing visit to the root). -/
+mobile labellings of `t` are in bijection with the bridge labellings of `jsWhite t` through the
+white contour sequence (`IsJSLabellingEquiv`). -/
 theorem exists_mobileLabelling_equiv_bridgeLabelling (t : PlaneTree) :
     ∃ g : {ℓ : List ℕ → ℤ // IsMobileLabelling t ℓ} ≃
         {ℓ : List ℕ → ℤ // IsBridgeLabelling (jsWhite t) ℓ},
-      ∀ ℓ : {ℓ : List ℕ → ℤ // IsMobileLabelling t ℓ}, (jsWhite t).vertices.map (g ℓ).1 =
-        (List.range t.size).map fun k : ℕ ↦ ℓ.1 (contourAddr t (2 * k)) :=
+      IsJSLabellingEquiv t g :=
   sorry
 
-/-- 2.6: the bridge labellings of `jsWhite t` are as many as the mobile labellings of `t`. -/
+/-- 2.6: the bridge labellings of `jsWhite t` are as many as the mobile labellings of `t`. A
+sanity check that `IsBridgeLabelling` and `mobileLabelCount` say what is meant: it follows from
+`exists_mobileLabelling_equiv_bridgeLabelling` and `natCard_mobileLabelling`, and asks the
+implementer for nothing. -/
 theorem natCard_bridgeLabelling_jsWhite (t : PlaneTree) :
     Nat.card {ℓ : List ℕ → ℤ // IsBridgeLabelling (jsWhite t) ℓ} = mobileLabelCount t := by
   obtain ⟨g, _⟩ := exists_mobileLabelling_equiv_bridgeLabelling t
@@ -1320,8 +1350,10 @@ theorem map_boltzmannLawOfEdges {n : ℕ} (hn : 1 ≤ n) (q : ℕ → ℝ≥0∞
   sorry
 
 /-- 4.2: conditional on a positive-mass JS tree `jsWhite t`, the bridge labelling and sign are
-uniform on their product. Here `g` identifies mobile and bridge labellings as in 2.6, and the
-uniform law is carried back to the map classes by `g.symm` and BDG
+uniform on their product. Here `g` is the correspondence of labellings of 2.6
+(`IsJSLabellingEquiv t g`), between the labels of the white contour sequence of the mobile and
+those of the Janson–Stefánsson tree, and the uniform law is carried back to the map classes by
+`g.symm` and BDG
 (Janson–Stefánsson, (2.8); Marzouk 2018, §2.4). The product of labellings and signs has its
 inherited measurable structure, whose singletons are measurable; the product is finite
 (`natCard_bridgeLabelling`), so `uniformOn` is the uniform law on it and every map from it is
@@ -1330,7 +1362,7 @@ theorem cond_boltzmannLawOfEdges_eq_map_uniformOn_bridgeLabelling {n : ℕ} (hn 
     (q : ℕ → ℝ≥0∞) (f : LabelledMobile n × Bool ≃ PointedBipartiteClass hn) (hf : IsBDGEquiv hn f)
     (t : PlaneTree) (ht : t.size = n + 1)
     (g : {ℓ : List ℕ → ℤ // IsMobileLabelling t ℓ} ≃
-      {ℓ : List ℕ → ℤ // IsBridgeLabelling (jsWhite t) ℓ})
+      {ℓ : List ℕ → ℤ // IsBridgeLabelling (jsWhite t) ℓ}) (hg : IsJSLabellingEquiv t g)
     (hpos : 0 < boltzmannLawOfEdges q hn
       {c : PointedBipartiteClass hn | jsWhite (f.symm c).1.1.1 = jsWhite t}) :
     (boltzmannLawOfEdges q hn)[|{c : PointedBipartiteClass hn |
@@ -1467,12 +1499,13 @@ theorem map_uniformOn_labelledTree (n : ℕ) :
   sorry
 
 /-- 4.5: given its CVS tree, a uniform rooted pointed quadrangulation has independent uniform
-label increments on the edges. The vector determines the labels by
+label increments on the edges. Here `f` is the CVS bijection (`IsCVSEquiv hn f`, 2.3), so the
+tree and labels are those of the quadrangulation. The vector determines the labels by
 `exists_labelling_equiv_increments` (Le Gall–Miermont, p. 24 and Theorem 5.5). -/
 theorem map_cond_uniformOn_quadrangulation_increments {n : ℕ} (hn : 1 ≤ n)
     (f : LabelledTree n × Bool ≃ PointedRootedClass (D := Fin (4 * n))
       (fun M : CombinatorialMap (Fin (4 * n)) ↦ M.IsPlanar ∧ M.IsQuadrangulation)
-      ⟨0, by omega⟩)
+      ⟨0, by omega⟩) (hf : IsCVSEquiv hn f)
     (t : PlaneTree) (ht : t.size = n + 1) :
     let Q : Type := PointedRootedClass
       (fun M : CombinatorialMap (Fin (4 * n)) ↦ M.IsPlanar ∧ M.IsQuadrangulation)
