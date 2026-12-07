@@ -80,9 +80,9 @@ coordinates for a fixed maximal compact, the primitive `GL_n` and closed-orbit r
 adelic consequences (finite class sets, finite volume, compactness), heights, cusps and subgroup
 orbit maps. AA.4 is approximation, neatness, level quotients, Hecke maps and the residual
 quotient. AA.5 works the conventions out on `GL_1`, `GL_2` over `ℚ` and definite quaternion
-groups. In *Needs* clauses, `AA.k.n` is a subsection of this roadmap, a slug in italics such as
-*local-haar-character* is the target of that name, and roadmap layers are cited as in the supplier
-contracts.
+groups. In *Needs* clauses, `AA.k.n` and a bare `§k.n` are subsections of this roadmap, a slug
+in italics such as *local-haar-character* is the target of that name, and roadmap layers are
+cited as in the supplier contracts.
 
 ## Conventions
 
@@ -1037,9 +1037,10 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
 
 - **Archimedean points of a group over a number field.** For an affine algebraic group `G` over
   a number field `F` with finitely generated Hopf algebra, *Archimedean points are a Lie group
-  with finitely many components* (§1.2) covers `G(F_∞) = (Res_{F/ℚ} G)(ℝ)` through §1.4: applied
-  to `Res_{F/ℚ} G`, its conclusions hold for `G(F_∞)`. *Needs:* §1.2 (*Archimedean points are a
-  Lie group with finitely many components*); §1.4 (restriction of scalars).
+  with finitely many components* (§1.2) covers `G(F_∞) = (Res_{F/ℚ} G)(ℝ)` ([Borel], §1.4, (2),
+  p. 8) through §1.4: applied to `Res_{F/ℚ} G`, its conclusions hold for `G(F_∞)`. *Needs:* §1.2
+  (*Archimedean points are a Lie group with finitely many components*); §1.4 (restriction of
+  scalars).
   *Lean:* none; specified in the README only.
 
 ### Examples
@@ -1053,7 +1054,7 @@ over `ℚ` has closed image of infinite index that is not open. `Res_{ℚ(i)/ℚ
 ### Dependencies
 
 Layer AA.0; Tau Ceti's Hopf-algebra points, point topology, concrete-group comparisons, Weil
-restriction, adelic base change and congruence subgroups; ReductiveGroupsPartII, RG2.1 and RG2.4;
+restriction and adelic base change; ReductiveGroupsPartII, RG2.1 and RG2.4;
 GlobalNumberFields, layers 4, 5, 6 and 8; RepresentationTheory/LieGroups, layers 2 and 9;
 ReductiveGroups, layers 1 and 7.
 
@@ -4935,14 +4936,13 @@ preceding layers; each item is a target with its own locator.
   `Ô_F → R` carrying `NÔ_F` into an ideal `J` carry these entry conditions to their
   counterparts modulo `J`; for `K(N)` this is
   `TauCeti.HopfAlgebra.congruenceSubgroup_le_comap_mapValue`. Prove compactness, openness, the
-  inclusions `K(N) ≤ K₁(N) ≤ K₀(N)`, the inclusion of each `M`-level in the
-  corresponding `N`-level whenever `M ⊆ N`,
-  and the local comap and product formulas of §5.4. For `K(N)`, openness in `GL₂(Ô_F)` is
+  inclusions `K(N) ≤ K₁(N) ≤ K₀(N)`, and the inclusion of each `M`-level in the
+  corresponding `N`-level whenever `M ⊆ N`. For `K(N)`, openness in `GL₂(Ô_F)` is
   `TauCeti.HopfAlgebra.isOpen_congruenceSubgroup`, `NÔ_F` being open in `Ô_F` for `N ≠ 0`
   (it is `∏_v N𝒪_v`, with `N𝒪_v = 𝒪_v` for the cofinitely many `v ∤ N`), and `K(M) ≤ K(N)` for
   `M ⊆ N` is
-  `TauCeti.HopfAlgebra.congruenceSubgroup_mono`; `K₀(N)`, `K₁(N)`, the completed-ideal comparison
-  and the local formulas are this roadmap's. No generator of `N` is chosen.
+  `TauCeti.HopfAlgebra.congruenceSubgroup_mono`; `K₀(N)`, `K₁(N)` and the completed-ideal
+  comparison are this roadmap's. No generator of `N` is chosen.
   These levels extend the congruence-subgroup convention of [Milne], §4, p. 42, and
   the product-level topology of [Borel], §1.7, p. 8.
   *Needs:* GlobalNumberFields, layer 4, finite adeles; Mathlib ideal factorization and
@@ -5232,10 +5232,10 @@ stabilizers at compact open levels are finite modulo their intersection with the
 ### Dependencies
 
 Layers AA.1–AA.4; Mathlib's idele class group, unit lattice, upper half-plane action, arithmetic
-subgroups, congruence subgroups and quaternion algebras; Tau Ceti's `G_m` and `SL_2` comparison
-lemmas; GlobalNumberFields, layers 4 and 6; AlgebraicTopology, stage 6; FuchsianOrbifolds,
-layers 0, 1, 4 and 5; Tau Ceti's quaternion norm form and its base change. §5.4 uses the
-number-field congruence levels of §5.2.
+subgroups, congruence subgroups and quaternion algebras; Tau Ceti's congruence subgroups and its
+`G_m` and `SL_2` comparison lemmas; GlobalNumberFields, layers 4 and 6; AlgebraicTopology,
+stage 6; FuchsianOrbifolds, layers 0, 1, 4 and 5; Tau Ceti's quaternion norm form and its base
+change. §5.4 uses the number-field congruence levels of §5.2.
 
 ## Downstream consumers
 
@@ -5533,7 +5533,7 @@ and `FiniteAdeleRing.denseRange_algebraMap` are the idele norm, the fundamental 
 | Concrete point homeomorphisms | `TauCeti.PointTopology.polynomialHomeomorph`; `TauCeti/Topology/Algebra/PointTopology/Basic.lean`. `TauCeti.MultiplicativeGroup.pointsContinuousMulEquiv`; `TauCeti/Algebra/AlgebraicGroup/MultiplicativeGroup/Topology.lean`. `TauCeti.GeneralLinear.pointsContinuousMulEquiv`; `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/Topology.lean` | The topological identifications of `G_a(R)` with `R`, of `G_m(R)` with `Rˣ` and of `GL_n(R)` with `GL (Fin n) R`, each unit group carrying the topology induced by `g ↦ (g, g⁻¹)`, at `R = 𝔸_F` in AA.1.4; AA adds the diagonal and restricted-product clauses. |
 | Weil restriction | `TauCeti.Algebra.WeilRestriction`, `TauCeti.Algebra.WeilRestriction.homEquiv`; `TauCeti/RingTheory/WeilRestriction/Basic.lean`. `TauCeti.Algebra.WeilRestriction.instHopfAlgebra`, `TauCeti.Algebra.WeilRestriction.pointsMulEquiv`, `TauCeti.Algebra.WeilRestriction.pointsMulEquiv_naturality`, `TauCeti.Algebra.WeilRestriction.mapBialgHom`, `TauCeti.Algebra.WeilRestriction.pointsMulEquiv_mapDomain_mapBialgHom`; `TauCeti/Algebra/HopfAlgebra/WeilRestriction.lean`. `TauCeti.Algebra.WeilRestriction.compAlgEquiv`, `TauCeti.Algebra.WeilRestriction.homEquiv_compAlgEquiv`; `TauCeti/RingTheory/WeilRestriction/Composition.lean`. `TauCeti.Algebra.WeilRestriction.homHomeomorph`; `TauCeti/Topology/Algebra/PointTopology/WeilRestriction.lean` | `Res_{E/F}` of a finitely presented Hopf `E`-algebra along a finite projective `F → E`: the Hopf structure for which `(Res G)(T) ≃* G(E ⊗_F T)` is a group isomorphism natural in `T` and in `G`, the tower isomorphism `Res_{E/F} Res_{L/E} ≃ Res_{L/F}` fixed by its effect on points, and the point homeomorphism when `E ⊗_F T` carries its `T`-module topology. AA.1.4 adds the adelic comparison `exists_weilRestriction_adelicPointsEquiv`, its local factors and its integral clauses. |
 | Adelic base change | `TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv`, `TauCeti.GlobalNumberFields.adeleBaseChangeEquiv`, `TauCeti.GlobalNumberFields.adeleBaseChangeEquiv_tower`; `TauCeti/NumberTheory/NumberField/Global/Adeles/BaseChange.lean` | The `𝔸_F`-algebra isomorphism `𝔸_F ⊗_F E ≃ 𝔸_E`, a homeomorphism for the `𝔸_F`-module topology on the source, and its compatibility with towers: the coefficient half of AA.1.4. |
-| Congruence subgroups | `TauCeti.HopfAlgebra.congruenceSubgroup`, `TauCeti.HopfAlgebra.mem_congruenceSubgroup_iff`, `TauCeti.HopfAlgebra.congruenceSubgroup_mono`, `TauCeti.HopfAlgebra.congruenceSubgroup_top`, `TauCeti.HopfAlgebra.congruenceSubgroup_bot`, `TauCeti.HopfAlgebra.congruenceSubgroup_le_comap_mapValue`; `TauCeti/Algebra/AlgebraicGroup/CongruenceSubgroup/Basic.lean`. `TauCeti.HopfAlgebra.isOpen_congruenceSubgroup`, `TauCeti.HopfAlgebra.hasBasis_nhds_one_congruenceSubgroup`; `TauCeti/Algebra/AlgebraicGroup/CongruenceSubgroup/Topology.lean`. `TauCeti.GeneralLinear.mem_congruenceSubgroup_iff`; `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/CongruenceSubgroup.lean`. `IsDedekindDomain.FiniteAdeleRing.integralAdeles`, `IsDedekindDomain.FiniteAdeleRing.isOpen_integralAdeles`, `IsDedekindDomain.FiniteAdeleRing.isCompact_integralAdeles`; `TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/Basic.lean` | The kernel `G(R)_I` of reduction `G(R) → G(R/I)` for an ideal `I` of any commutative coefficient ring `R`: membership tested against the identity point, monotone in `I`, all of `G(R)` at `I = R` and trivial at `I = 0`, carried along coefficient maps sending `I` into `J`, open for an open level and finite-type `H`, and entrywise for `GL_n`. AA.5.2 takes `R = Ô_F` (the integral finite adeles) and `I = NÔ_F`; AA.1.5 and AA.5.2 add `K₀(N)`, `K₁(N)`, the completed-ideal comparison and the local product formulas. |
+| Congruence subgroups | `TauCeti.HopfAlgebra.congruenceSubgroup`, `TauCeti.HopfAlgebra.mem_congruenceSubgroup_iff`, `TauCeti.HopfAlgebra.congruenceSubgroup_mono`, `TauCeti.HopfAlgebra.congruenceSubgroup_top`, `TauCeti.HopfAlgebra.congruenceSubgroup_bot`, `TauCeti.HopfAlgebra.congruenceSubgroup_le_comap_mapValue`; `TauCeti/Algebra/AlgebraicGroup/CongruenceSubgroup/Basic.lean`. `TauCeti.HopfAlgebra.isOpen_congruenceSubgroup`, `TauCeti.HopfAlgebra.hasBasis_nhds_one_congruenceSubgroup`; `TauCeti/Algebra/AlgebraicGroup/CongruenceSubgroup/Topology.lean`. `TauCeti.GeneralLinear.mem_congruenceSubgroup_iff`; `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/CongruenceSubgroup.lean`. `IsDedekindDomain.FiniteAdeleRing.integralAdeles`, `IsDedekindDomain.FiniteAdeleRing.isOpen_integralAdeles`, `IsDedekindDomain.FiniteAdeleRing.isCompact_integralAdeles`; `TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/Basic.lean` | The kernel `G(R)_I` of reduction `G(R) → G(R/I)` for an ideal `I` of any commutative coefficient ring `R`: membership tested against the identity point, monotone in `I`, all of `G(R)` at `I = R` and trivial at `I = 0`, carried along coefficient maps sending `I` into `J`, open for an open level and finite-type `H`, and entrywise for `GL_n`. §5.2 takes `R = Ô_F` (the integral finite adeles) and `I = NÔ_F` and adds `K₀(N)`, `K₁(N)` and the completed-ideal comparison; §5.4 adds the local product formulas. |
 | Matrix points | `TauCeti.GeneralLinear.pointsMulEquiv`, `BialgHom.mapDomain`; `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/FunctorOfPoints.lean`, `TauCeti/Algebra/AlgebraicGroup/Hopf/Map.lean` | The matrix points of a rational representation in AA.3.3 are their composition for a specified coordinate representation, not a separate point construction. |
 | Quaternion reduced norm | `QuaternionAlgebra.normForm`, `QuaternionAlgebra.normForm_apply`, `QuaternionAlgebra.normForm_mul`; `TauCeti/Algebra/Quaternion/NormForm.lean`. `QuaternionAlgebra.normForm_eq_of_algEquiv`; `TauCeti/Algebra/Quaternion/AlgEquiv.lean`. `TauCeti.QuaternionAlgebra.baseChange`; `TauCeti/Algebra/Quaternion/BaseChange.lean` | The norm-image theorems use this quadratic form directly. For a presentation `D ≃ ℍ[F,a,b]` and a commutative `F`-algebra `A`, the unit norm `Nrd_A : (D ⊗[F] A)^× → A^×` is `normForm` over `A` transported along `baseChange`; it is multiplicative by `normForm_mul` and independent of the presentation by `normForm_eq_of_algEquiv`, since `2` is invertible in `F`. AA.4.6 (*quaternion-norm-images*) owns its naturality in `A` and the determinant comparison under a splitting. |
 | Idele norm | `TauCeti.GlobalNumberFields.ideleNorm`, `TauCeti.GlobalNumberFields.continuous_ideleNorm`, `TauCeti.GlobalNumberFields.ideleNorm_unitEmbedding`; `TauCeti/NumberTheory/NumberField/Global/Ideles/Norm/Basic.lean` | `H_G` takes the real logarithm of this norm; multiplicativity and positivity come from the supplier's homomorphism into positive units. |
