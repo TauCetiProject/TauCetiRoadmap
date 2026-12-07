@@ -226,8 +226,13 @@ its new text);
     python3 .github/scripts/check_fingerprint_changes.py --base REV
 
 reads the roadmaps at the commit `REV` and compares each active roadmap whose
-`README.md`, `Suggested.lean` or `metadata.toml` differs, unit by unit as
-`gen_goals.py --changed` does. A unit whose id is at both commits and whose
+`README.md`, `Suggested.lean` or `metadata.toml` differs, unit by unit, over
+every unit a goal can publish as an item (`gen_goals.assignable_titles`):
+the structural sections and layers `gen_goals.py --changed` compares, and
+each line inside them that an id resolves to, such as a numbered item
+(`Alpha.1.1.1`) or a labelled paragraph, whether or not anything cites it.
+An edit to such an item changes its section's fingerprint too, and both are
+listed. A unit whose id is at both commits and whose
 fingerprint differs is classified by an entry of any of those files: a
 `[[section]]` entry with its
 `key`, `from_fp` and `to_fp`, or by a `[[roadmap]]` entry whose `digest`
@@ -248,8 +253,8 @@ The `sections` job of [`goals.yml`](../workflows/goals.yml) runs it with
 `--base HEAD^1` on GitHub's merge of each pull request that touches a
 roadmap and writes its output to the job summary;
 `test_check_fingerprint_changes.py` runs in the `check` job. It fingerprints
-only the roadmaps whose files differ: about ten seconds for a change that
-alters ten thousand sections of two hundred roadmaps.
+only the roadmaps whose files differ: about eleven seconds for a change that
+alters twelve thousand units of two hundred roadmaps.
 
 ## `gen_umbrella.py`
 

@@ -1154,6 +1154,10 @@ reviewers, can act on it without guessing.
     a required statement, drops a hypothesis from a statement, or loses a section it cited.
     The section is open for its new text, and what depends on it waits for evidence of that text.
 
+  A work item inside a section that a goal can assign on its own, such as item 1 of the numbered
+  list under §1.1 (`1.1.1`) or a paragraph labelled `2.2.3.`, has a fingerprint of its own, and its
+  text is also its section's: an edit to it changes both, and each needs an entry.
+
   Run `python3 .github/scripts/check_fingerprint_changes.py --base main`: it lists the sections
   whose fingerprint the change alters, prints the entries to add, one per section or one for a
   whole roadmap, as for an edit of its conventions, and suggests a file name. Save them as

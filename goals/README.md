@@ -257,6 +257,15 @@ digest = "5be0c4b07d3e9a1f…"   # 64 hex digits, as the check prints it
   prints the one to replace it with.
 - **`kind`** is `editorial` or `strengthened`; **`note`**, optional, says why.
 
+A "section" here is every unit a goal can carry as an item of its own, whether or not any goal or
+citation names it yet: a section or layer the README structures by a heading or a bold label, and
+each line inside one that an id resolves to, such as item n of the numbered list under §P (`P.n`), a
+paragraph labelled by its id (`2.2.3. Prove ...`), a heading or label that names its id only in a
+parenthesis, or a paragraph naming it before a colon (`Define X (3.2.1): ...`). Such an item's text is
+also its enclosing section's, so an edit to it changes both fingerprints, and each needs an entry:
+they have different keys, and the section's entry says nothing about the item. A `[[roadmap]]`
+entry's set holds the items as well.
+
 A section that is new needs no entry. A section the change removes, or whose id a renumbering takes
 away, needs none either; `check_sections.py` reports the READMEs that still cite its id. A title is
 part of the section's text, so a retitled section is classified like any other; where the title
