@@ -37,6 +37,10 @@ in its own supplier contracts.
 5. [**CylinderModelStructures**](CylinderModelStructures/README.md): exact cylinders and classes of left and
    right anodyne extensions on a locally presentable category with a cofibrantly generated weak factorization
    system; the model structure they determine; its slices; final and initial maps; proper and smooth maps.
+6. [**KanQuillen**](KanQuillen/README.md): the Kan–Quillen model structure on simplicial sets as an instance
+   of Part CylinderModelStructures; Kan's `Ex^∞`, right properness and the identification of the fibrations
+   with the Kan fibrations; homotopy groups, the long exact sequence and Whitehead's theorem; connectivity,
+   diagonals of bisimplicial sets and hypercovers; Postnikov towers and Eilenberg–MacLane complexes.
 
 ## Scope and boundaries
 
@@ -44,3 +48,6 @@ in its own supplier contracts.
   localizations in Mathlib's sense, derived functors are Mathlib's, and a model structure is a hypothesis
   that supplies a derivability structure. Part ModelCategories Layer 1 sets this up and every later Part
   follows it.
+- **No topological realization.** The equivalence of the weak homotopy equivalences of Part KanQuillen with
+  the realization weak equivalences is owned by GeneralizedCohomology (G2, item 1); comparisons with
+  topological spaces belong to GeneralizedCohomology and AlgebraicTopology.
