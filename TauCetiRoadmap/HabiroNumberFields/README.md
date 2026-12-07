@@ -761,7 +761,7 @@ The basic laws of this adapter are:
 - Every global ξ admits such a presentation of its completion, by the supplied local generation theorem; no assertion that an arbitrary completed class comes from global K₃ is needed.
 - The pole is the supplied D_p(ξ), independent of its finite presentation. Two presentations of this same ξ have difference of regulator value zero; only their normalized factors are compared in §3.4.
 - Changing P keeps ξ and every Chern root torsor fixed. A class in ker λ_(K,p) has zero pole but can have nontrivial finite root torsors.
-- For a number-field embedding and a common localization parameter, the pole transforms by the supplied restriction map; for transfer it transforms by the full semilocal trace. Transport of sections additionally requires the coherent root-line maps in §§3.16 and 3.18. *Needs:* PadicHodgeRegulators §6.3 and §1.15.
+- For a number-field embedding and a common localization parameter, the pole transforms by the supplied restriction map; for transfer it transforms by the full semilocal trace. Transport of sections additionally requires the coherent root-line maps in §§3.16 and 3.18. *Needs:* PadicHodgeRegulators §6.3; and §1.15.
 
 **Checks.**
 
