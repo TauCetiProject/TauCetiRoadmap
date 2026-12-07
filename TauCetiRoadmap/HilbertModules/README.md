@@ -165,7 +165,7 @@ Prove that the action on a Hilbert A-module is essential: for a contractive appr
 [BanachAlgebras](../BanachAlgebras/README.md) A4, §4.3) and the special factorization
 `x = y⟨y, y⟩`, both used in compact-operator and separation proofs (Raeburn–Williams, Chapter 2).
 *Needs:* §1.1; Mathlib `Filter.IsIncreasingApproximateUnit`, `CStarAlgebra.approximateUnit`;
-CStarAlgebras C1.4; BanachAlgebras A4 (§4.3).
+CStarAlgebras C1.4; BanachAlgebras Layer 4 (§4.3).
 
 ### 1.4 The right self-module and closed right ideals
 

@@ -680,7 +680,7 @@ For a surjective continuous unital homomorphism of complex Banach algebras, prov
 - Restriction C(D²,ℂ)→C(S¹,ℂ) is surjective by Tietze and is onto on each GLₙ identity component by exponential lifting. Its stable-component map has image 0: an invertible matrix extending over the disk has determinant winding 0, whereas z has winding 1, so [z] is missed.
 - For the surjection C([0,1],ℂ)→C({0,1},ℂ)=ℂ², the unit (1,−1) lifts to the exponential of a continuous function (log along the interval), as the lifting statement requires; the kernel of K₁ᵗᵒᵖ(C([0,1]))→K₁ᵗᵒᵖ(ℂ²) is everything, both groups being 0.
 
-*Needs:* 8.1; BanachAlgebras A2; Mathlib `NormedRing`, `exp`.
+*Needs:* 8.1; BanachAlgebras Layer 2; Mathlib `NormedRing`, `exp`.
 
 ### Examples
 

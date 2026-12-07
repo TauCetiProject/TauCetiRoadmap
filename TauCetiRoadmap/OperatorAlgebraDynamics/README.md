@@ -269,7 +269,7 @@ proving that the two universal properties induce inverse maps.
   projection being the first summand; for `I=A` the quotient is 0 and the
   first map is an isomorphism.
 
-*Needs:* BanachAlgebras A7 (vector integration, Haar modular identities,
+*Needs:* BanachAlgebras Layer 7 (vector integration, Haar modular identities,
 localized Fubini); Tau Ceti `NonUnitalStarAlgHom.multiplierExtension`
 (the Hilbert-space multiplier extension); CStarAlgebras C1.7
 (extensions into `M(B)` and the strict topology); CStarAlgebras C5.1–C5.2
@@ -675,7 +675,7 @@ CStarAlgebras C1.7 (the strict topology, multiplier
 extensions into `M(B)`); Tau Ceti `TauCeti.CStarAction.multiplier` and
 `NonUnitalStarAlgHom.multiplierExtension` (π̃ and ρ̃); Mathlib
 `CStarAlgebra.approximateUnit`;
-BanachAlgebras A7 (Haar integration, modular character, localized Fubini);
+BanachAlgebras Layer 7 (Haar integration, modular character, localized Fubini);
 D1.Modules with the induced Hilbert spaces of HilbertModules Layer 3;
 Tau Ceti `twistedMonoidAlgebra` and `TwistedMonoidAlgebra.equivOfCoboundary`
 for the discrete scalar comparison; Mathlib `DoubleCentralizer` and `unitary`.
@@ -823,7 +823,7 @@ statement here uses the projective quotient `U(H)_s/𝕋`.
 `MeasureTheory.Measure.div_mem_nhds_one_of_haar_pos`, `MonoidHom.isOpenMap_of_sigmaCompact`,
 `PolishSpace`, `MeasureTheory.AnalyticSet`, `MeasurableEquiv`, `MeasurableMul₂`,
 `MeasurableInv`, `MeasureTheory.Measure.IsHaarMeasure` and `StandardBorelSpace`;
-BanachAlgebras A7 (Haar integration and Fubini); Mathlib `unitary`; Williams, Appendix D as cited at each claim.
+BanachAlgebras Layer 7 (Haar integration and Fubini); Mathlib `unitary`; Williams, Appendix D as cited at each claim.
 
 ### D1.TwistedBorel. Scalar Borel fibers of circle extensions
 
@@ -889,7 +889,7 @@ unqualified set-theoretic central cocycle.
 
 *Needs:* D1.BorelPrefix (Mackey topology, coefficient comparison,
 automatic continuity, strong-Borel correspondence); D1 (full completion,
-approximate units, pair recovery); BanachAlgebras A7 (lcsc scalar Fubini);
+approximate units, pair recovery); BanachAlgebras Layer 7 (lcsc scalar Fubini);
 CStarAlgebras C1.7 (multipliers of `C*(E_ω)`).
 
 ### Examples
@@ -1023,7 +1023,7 @@ RepresentationTheory/CompactGroups.
 full crossed product with its canonical multipliers; D1 (the universal
 property into multiplier algebras, the ideal short exact sequence); D1.Modules with HilbertModules Layer 3
 (induced Hilbert spaces through a module with a left action by adjointable
-maps); BanachAlgebras A7 (Haar
+maps); BanachAlgebras Layer 7 (Haar
 integration, `L¹(G)` convolution, the Fubini and support arguments);
 AmenableGroups (invariant means on Haar `L∞`, Layer 7's `L¹` approximation
 and Layer 5's Følner sets); CStarAlgebras C5.1–C5.2 (minimal and maximal
@@ -1692,7 +1692,7 @@ H3's.
 multiplier maps); D1.Modules (the module conventions, the stage lemma) with
 HilbertModules Layer 1 and Layer 3 (imprimitivity bimodules, their completion,
 induced Hilbert spaces); D2 (regular representations, for the compact
-operator identification); BanachAlgebras A7 (Haar measures on G and H,
+operator identification); BanachAlgebras Layer 7 (Haar measures on G and H,
 modular identities); Mathlib Haar measure on `G/H` and the quotient
 integral formula, with the quasi-invariant-measure version for a closed
 non-normal H as a target here; CStarAlgebras C1.7
@@ -2072,7 +2072,7 @@ and almost-everywhere equality rather than an independent measure language.
 
 *Needs:* LieGroupoidsPoisson G0.0
 (the total-arrow and composable-arrow topologies); D1–D2
-(the group and transformation-groupoid comparisons); BanachAlgebras A7
+(the group and transformation-groupoid comparisons); BanachAlgebras Layer 7
 (Haar measure and modular identities); CStarAlgebras C1.7
 (multipliers); Tau Ceti `TauCeti.CStarAction.FullCrossedProduct` (full
 completions); Mathlib Radon measures, `Measure.rnDeriv`, measurable maps

@@ -3350,7 +3350,7 @@ uniqueness is not claimed for arbitrary `A(x, u)`.
 - `θ = 0`: the homotopy equation `u = 0` has the solution `0`, which is the start of the
   Leray–Schauder path.
 
-*Needs:* §9.1; BanachAlgebras A8; AlgebraicTopology Stage 2, item 7; Mathlib Arzelà–Ascoli.
+*Needs:* §9.1; BanachAlgebras Layer 8; AlgebraicTopology Stage 2, item 7; Mathlib Arzelà–Ascoli.
 
 ### 9.3 Higher regularity and parameter families (X2.3)
 

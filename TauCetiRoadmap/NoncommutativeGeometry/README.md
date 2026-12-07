@@ -356,7 +356,7 @@ commutative differential-form cycles with their cyclic characters.
   cocycle, which is why cycles are built on the forced unitization with a
   possibly nonunital ρ.
 
-*Needs:* N1.Tensor; Tau Ceti `UniversalForms`, `cycleCocycle`, `exteriorProductCocycle`, `cyclicCohomology`, `cyclicCohomology.matrixExtension`, `periodicCyclicCohomology`, `continuousCyclicCohomology`, `derivationLieAlgebra ℂ A`, `TauCeti.multilinearCurryFirstEquiv_hochschildCoboundary`, `ContinuousLinearMap.hochschildBimoduleCoboundary` and `ContinuousLinearMap.dualAction`; Mathlib `MultilinearMap`, `ContinuousMultilinearMap`, `ChainComplex`, `CochainComplex` and their homology APIs; BanachAlgebras A6.
+*Needs:* N1.Tensor; Tau Ceti `UniversalForms`, `cycleCocycle`, `exteriorProductCocycle`, `cyclicCohomology`, `cyclicCohomology.matrixExtension`, `periodicCyclicCohomology`, `continuousCyclicCohomology`, `derivationLieAlgebra ℂ A`, `TauCeti.multilinearCurryFirstEquiv_hochschildCoboundary`, `ContinuousLinearMap.hochschildBimoduleCoboundary` and `ContinuousLinearMap.dualAction`; Mathlib `MultilinearMap`, `ContinuousMultilinearMap`, `ChainComplex`, `CochainComplex` and their homology APIs; BanachAlgebras Layer 6.
 
 ### Examples
 
@@ -1249,7 +1249,7 @@ projection diag(1,0), both of trace 1.
 
 ### Dependencies
 
-*Needs:* N1.Cyclic, N2; OperatorAlgebraDynamics D1–D2, D4; BanachAlgebras A2; Mathlib `cfc`, `CStarMatrix`, `CStarAlgebra` and `gnsStarAlgHom`; Tau Ceti `SmoothNoncommutativeTorus`, `traceDerivationCocycle`, `traceDerivationPairCocycle` and `derivationLieAlgebra ℂ A`; Tau Ceti `TauCeti.CStarAction.comp`, `TauCeti.CStarAction.rotation`, `TauCeti.CStarAction.rotation_apply_apply`, `Circle.coordinate`, `TauCeti.CStarAction.FullCrossedProduct` with `TauCeti.CStarAction.FullCrossedProduct.of`, `TauCeti.CStarAction.FullCrossedProduct.of_injective`, `TauCeti.CStarAction.FullCrossedProduct.starAlgHom_ext`, `TauCeti.CStarAction.FullCrossedProduct.coefficientMultiplier`, `TauCeti.CStarAction.FullCrossedProduct.groupMultiplier` and `TauCeti.CStarAction.FullCrossedProduct.groupMultiplier_mul_coefficientMultiplier`; Tau Ceti `TauCeti.Contour.Cycle.integral_smul_resolvent_eq_of_windingNumber_eq`.
+*Needs:* N1.Cyclic, N2; OperatorAlgebraDynamics D1–D2, D4; BanachAlgebras Layer 2; Mathlib `cfc`, `CStarMatrix`, `CStarAlgebra` and `gnsStarAlgHom`; Tau Ceti `SmoothNoncommutativeTorus`, `traceDerivationCocycle`, `traceDerivationPairCocycle` and `derivationLieAlgebra ℂ A`; Tau Ceti `TauCeti.CStarAction.comp`, `TauCeti.CStarAction.rotation`, `TauCeti.CStarAction.rotation_apply_apply`, `Circle.coordinate`, `TauCeti.CStarAction.FullCrossedProduct` with `TauCeti.CStarAction.FullCrossedProduct.of`, `TauCeti.CStarAction.FullCrossedProduct.of_injective`, `TauCeti.CStarAction.FullCrossedProduct.starAlgHom_ext`, `TauCeti.CStarAction.FullCrossedProduct.coefficientMultiplier`, `TauCeti.CStarAction.FullCrossedProduct.groupMultiplier` and `TauCeti.CStarAction.FullCrossedProduct.groupMultiplier_mul_coefficientMultiplier`; Tau Ceti `TauCeti.Contour.Cycle.integral_smul_resolvent_eq_of_windingNumber_eq`.
 
 ## N7. Fourier spectral triples and Heisenberg indices
 

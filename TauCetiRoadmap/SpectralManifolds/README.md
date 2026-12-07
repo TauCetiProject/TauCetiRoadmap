@@ -682,7 +682,7 @@ Under the commutative strongly regular package, prove that for `T ∈ A″` the 
 equivalent: `T ∈ 𝒜`; `T` and `[D, T]` lie in the domain of every power of `δ`; `T` lies in the
 domain of every power of `δ`; `T(H∞) ⊂ H∞` (Connes 2008, Lemma 2.1; the API below is Propositions
 2.2–2.3). *Route:* the centre formula of §3.4 and binomial domain estimates for powers of `|D|`.
-*Needs:* §§1.2–1.3, 2.2, 3.4; BanachAlgebras A1–A3 (spectrum, holomorphic calculus, characters);
+*Needs:* §§1.2–1.3, 2.2, 3.4; BanachAlgebras Layers 1–3 (spectrum, holomorphic calculus, characters);
 Tau Ceti `AlgHom.spectrum_apply_eq`; §3.2; §3.6 for nuclearity.
 
 It comes with the following API.
