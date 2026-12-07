@@ -1,8 +1,6 @@
 import Mathlib
 import TauCeti.GroupTheory.Perm.WreathProduct.Basic
 
-set_option autoImplicit false
-
 /-!
 # Positive self-adjoint Hopf algebras: target signatures
 
@@ -18,13 +16,19 @@ Mathlib's `Bialgebra ℤ H` and `Module.Basis Ω ℤ H`, together with:
 - Layer 3: the conjugacy-class / irreducible-character count for `TauCeti.WreathProduct G (Fin n)`
   (§3.3).
 
-Not statable at the pins without introducing separate carriers for restricted tensor products of
-PSH-algebras or the stable ring `Λ_ℤ`, or before constructing the graded `Semiring` and
-`Bialgebra ℤ` instances on `⨁ n : ℕ, TauCeti.virtualCharacters ℂ (G_n)` under induction and
-restriction (built in Layer 3), and therefore left to `README.md`: the tensor-product isomorphism
-form of §1.3 (`⊗_{ρ ∈ 𝒞} H(ρ) ≃ H`), the explicit comparison isomorphism with `Λ_ℤ` (§2.3(2)),
-the consistency check with `SchurWeyl` §7.6 (§3.1(3)), and the character-ring PSH structures on
-`R(S_*)` and `R(G ≀ S_*)` (§§3.1–3.3).
+Not statable here without introducing separate carriers, and therefore left to `README.md`:
+- the antipode of §1.1(2) (no separate `HopfAlgebra ℤ H` instance construction here);
+- the tensor-product isomorphism form of §1.3 (`⊗_{ρ ∈ 𝒞} H(ρ) ≃ H`, which needs a restricted
+  tensor-product carrier);
+- polynomial generation `H = ℤ[x_1, x_2, …]` (§2.1(4)) and the Jacobi–Trudi determinantal
+  classification `Ω_n = {s_λ}` (§2.2(2)) (which need a `CommRing` carrier for `MvPolynomial` and
+  `Matrix.det`, whereas `PSHAlgebra` is formulated over `[Semiring H]`;
+  `card_layer_eq_card_partition` states only the layer-count consequence of §2.2(2));
+- the explicit comparison isomorphism with `Λ_ℤ` (§2.3(2)) and the consistency check with
+  `SchurWeyl` §7.6 (§3.1(3)) (which need the stable ring `Λ_ℤ`);
+- the character-ring PSH structures on `R(S_*)` and `R(G ≀ S_*)` (§§3.1–3.3) and the wreath-product
+  degree formula of §3.3(3) (which need the graded `Semiring` and `Bialgebra ℤ` instances on
+  `⨁ n : ℕ, TauCeti.virtualCharacters ℂ (G_n)` built in Layer 3).
 -/
 
 namespace TauCetiRoadmap.PSHAlgebras
