@@ -1546,7 +1546,7 @@ different from `0` (Theorem 1.5(b), proved from the weight results by induction 
 filtration), by Poitou–Tate duality and local Tate duality applied to the finite modules `A[ℓⁿ]` and a
 limit over `n` (Jannsen, proof of Theorem 1.5, p. 16); the same step uses Tate's isomorphism
 `H³(k₁, A) ≅ ⊕_{v real} H³(k_{1,v}, A)` for torsion `A` (p. 21). *Needs:*
-`AdicCoefficientsAndComparisonsPartII` §PA.6.9; `ArithmeticGaloisDuality` §§R02.4.2, R02.4.3, R02.4.5 and
+`AdicCoefficientsAndComparisonsPartII` §6.9; `ArithmeticGaloisDuality` §§R02.4.2, R02.4.3, R02.4.5 and
 R02.4.6 (local Tate duality, Poitou–Tate for number fields and function fields, all-place kernels); `DeligneWeightsAndPurity`
 §§7.12 and 7.15 (weights of `H^i` over finite fields and purity for proper smooth varieties);
 `MotivesAndAlgebraicCycles` §0.5b (Gersten and coniveau complexes, through which the Kato complexes are
