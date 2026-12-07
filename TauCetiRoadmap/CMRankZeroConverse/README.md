@@ -263,7 +263,7 @@ For every normalized CM newform of even weight k≥2, every prime p and every λ
 
 **Checks.** Weight two at p=2 and K=ℚ(i) is included. Also at p=2, ζ₈+ζ₈³ has square −2, so K=ℚ(√−2) lies in ℚ(μ₈) and uses Kato §15.14. Weight two at ramified p=3 and K=ℚ(ζ₃) is included. For K=ℚ(√−7),p=7, the cyclotomic-field case is also included. There is no condition p∤N, no integral characteristic-ideal equality and no leading-term valuation in the conclusion.
 
-*Needs:* statement: the CM predicate of AutomorphicGaloisRepresentations §3.15 and the central carriers of §0.3. Route: §3.2; KatoEulerSystems §§5.1, 5.3; ModularIwasawaMainConjecturesPartII §CZ.4 rational-equivariant-main-conjecture, §CZ.5 cm-contained-descent and cm-h2-torsion, and §CZ.6 cm-kato-main-conjecture and cm-kato-normalization-dictionary.
+*Needs:* statement: the CM predicate of AutomorphicGaloisRepresentations §3.15 and the central carriers of §0.3. Route: §3.2; KatoEulerSystems §§5.1, 5.3; ModularIwasawaMainConjecturesPartII §6.2 rational-equivariant-main-conjecture, §CZ.5 cm-contained-descent and cm-h2-torsion, and §CZ.6 cm-kato-main-conjecture and cm-kato-normalization-dictionary.
 
 ### Examples
 
