@@ -396,11 +396,11 @@ theorem dense_iUnion_curves {k : Type u} [Field k] (X : Scheme.{u}) [X.Over (Spe
     Dense (⋃ i, C i) := by
   sorry
 
-/-- **Images of the members of a dominant family.** For a dominant `π : C ⟶ T` of finite
+/-- **Images of the members of a dominant family.** For a dominant `π : C ⟶ T` locally of finite
 presentation with `C` irreducible and a dominant `Φ : C ⟶ X`, the images under `Φ` of the fibres
 of `π` over any dense set of parameters have dense union. -/
 theorem dense_iUnion_image_fiber {C T X : Scheme.{u}} (π : C ⟶ T) (Φ : C ⟶ X)
-    [IrreducibleSpace C] [LocallyOfFinitePresentation π] [QuasiCompact π] [CompactSpace T]
+    [IrreducibleSpace C] [LocallyOfFinitePresentation π] [CompactSpace T]
     [QuasiSeparatedSpace T] [IsDominant π] [IsDominant Φ] {S : Set T} (hS : Dense S) :
     Dense (⋃ t ∈ S, Φ '' (π ⁻¹' {t})) := by
   sorry

@@ -1448,8 +1448,8 @@ many primes.
 Constructibility of the good locus. Prove `goodLocus_constructible`: for `q : 𝒳 → S` of finite
 presentation, the set of `s ∈ S` at which `𝒳_s` is geometrically reduced, geometrically
 irreducible, geometrically connected, geometrically integral, geometrically normal, or smooth is
-locally constructible (§0.8's `fibre_locus_constructible`; EGA IV₃, Théorème 9.7.7, p. 79, and
-Proposition 9.9.4, p. 93), as are the level sets of `s ↦ dim 𝒳_s` (Stacks, Lemma 37.30.3 (05F9)),
+locally constructible (§0.8's `fibre_locus_constructible`; EGA IV₃, Théorème 9.7.7, p. 79,
+Proposition 9.9.4, p. 93, and Corollaire 9.9.5, p. 94), as are the level sets of `s ↦ dim 𝒳_s` (Stacks, Lemma 37.30.3 (05F9)),
 of the number of geometrically irreducible components (Lemma 37.27.7 (055B)) and of the number of
 geometrically connected components (Lemma 37.28.6 (055I)), and the set where `𝒳_s` is smooth of
 relative dimension `d`. For the last, the sets
@@ -1464,8 +1464,8 @@ constructible. For `S = Spec R` with `R` Dedekind, a constructible subset of `S`
 finite set of maximal ideals or contains the generic point and is cofinite; so the set of good
 primes for any such property is finite or cofinite; it contains the generic point exactly when
 the generic fibre is good, and is then cofinite. (Over `ℤ_(p)`, the closed point
-`Spec 𝔽_p → Spec ℤ_(p)` has good set the closed point, which is cofinite, and empty generic
-fibre.)
+`Spec 𝔽_p → Spec ℤ_(p)` has good set for geometric integrality the closed point, which is
+cofinite, and empty generic fibre.)
 
 Complete intersections with an explicit certificate. Fix `c ≤ n` and homogeneous
 `F = (F_1, …, F_c)` in `R[X₀, …, Xₙ]` of degrees `d_1, …, d_c`. The *projective complete
@@ -1640,12 +1640,13 @@ infinite family of pairwise distinct prime divisors of an irreducible variety ha
 any nonempty open meets all but finitely many of them. Distinctness is needed: one curve repeated
 infinitely often is a single closed curve.
 
-Images of countably many curves. Prove `dense_iUnion_image_fiber`: let `π : C → T` be dominant,
-quasi-compact and locally of finite presentation with `C` irreducible and `T` quasi-compact and
+Images of countably many curves. Prove `dense_iUnion_image_fiber`: let `π : C → T` be dominant
+and locally of finite presentation with `C` irreducible and `T` quasi-compact and
 quasi-separated, and let `Φ : C → X` be dominant. For every dense `S ⊆ T`, the union of the images
 `Φ(π^{-1}(t))`, `t ∈ S`, is dense in `X`. Route: for a nonempty open `U ⊆ X`, `Φ^{-1}(U)` is a
 nonempty open of `C` (`Φ` dominant); choose a nonempty affine open `V ⊆ Φ^{-1}(U)`; `π(V)` is
-constructible by Chevalley and contains `π` of the generic point of `C`, which is the generic point
+constructible by Chevalley, the restriction of `π` to `V` being quasi-compact because `V` is
+quasi-compact and `T` quasi-separated (Mathlib `quasiCompact_of_compactSpace`), and contains `π` of the generic point of `C`, which is the generic point
 of `T` (`π` dominant, Tau Ceti's `Scheme.Hom.genericPoint_eq_of_isDominant`,
 `TauCeti/AlgebraicGeometry/Morphisms/Dominant.lean`), so it contains a nonempty open of `T`,
 which meets `S`. Taking `T` a curve, `π` a family of curves and `S` a countable dense set of closed
@@ -1676,7 +1677,7 @@ Mathlib `MvPolynomial.funext`), so every nonempty open of `𝔸ⁿ_k` has a `k`-
 `TopologicalSpace.NoetherianSpace`, `irreducibleComponents`,
 `exists_mem_irreducibleComponents_subset_of_isIrreducible`, `isClosed_of_mem_irreducibleComponents`,
 `IsIrreducible`, `IsDominant`, `genericPoint`, `topologicalKrullDim`, `Dense.inter_open_nonempty`,
-`Scheme.Hom.isConstructible_image`, `MvPolynomial.funext`; Tau Ceti
+`Scheme.Hom.isConstructible_image`, `quasiCompact_of_compactSpace`, `MvPolynomial.funext`; Tau Ceti
 `Scheme.Hom.genericPoint_eq_of_isDominant`.
 
 **Checks.**
