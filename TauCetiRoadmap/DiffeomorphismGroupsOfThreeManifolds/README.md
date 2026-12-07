@@ -31,8 +31,8 @@ replaces diffeomorphisms by metrics: `Isom(M, g) → Diff(M)` is a homotopy equi
 the space of metrics of constant curvature `κ` on `M` is contractible, and a canonical singular
 Ricci flow deforms any family of metrics towards that space. The same method shows that the space
 of metrics of positive scalar curvature on a closed orientable three-manifold is empty or
-contractible, gives `Diff(S² × S¹) ≃ O(2) × O(3) × ΩSO(3)` and `Diff(RP³ # RP³) ≃ O(1) × O(3)`, and
-settles the non-Haken manifolds with Nil geometry.
+contractible, gives `Diff(RP³ # RP³) ≃ O(1) × O(3)`, and settles the non-Haken manifolds with Nil
+geometry; `Diff(S² × S¹) ≃ O(2) × O(3) × ΩSO(3)` is Hatcher's, by his sphere-disjunction theorem.
 
 The third headline is the **Hatcher–Ivanov theorem** for Haken manifolds: for a compact orientable
 Haken three-manifold `M`, every higher homotopy group of `Diff(M, ∂M)` vanishes, except when `M` is
@@ -45,20 +45,21 @@ with a geometric structure.
 The roadmap builds on [GeometricTopology](../GeometricTopology/README.md), whose Layer 3 supplies
 the diffeomorphism group with its weak Whitney topology, isotopy extension, the restriction
 fibration of embedding spaces and Smale's theorems for `S²` and `D²`, and whose Layer 8 supplies
-incompressible surfaces, Haken hierarchies and Seifert fibrations. The CerfTheory roadmap (PR 3782) proves
+incompressible surfaces, Haken hierarchies and Seifert fibrations. The CerfTheory roadmap proves
 Cerf's theorem `π₀ Diff⁺(S³) = 0` by Cerf's route; this roadmap proves the higher homotopy groups.
 [PositiveScalarCurvature](../PositiveScalarCurvature/README.md) supplies the topology on the space
 of metrics and the compact Lie group structure of isometry groups, and
 [Poincare3D](../Poincare3D/README.md) supplies Ricci flow with surgery, on which the theory of
-singular Ricci flows rests. The GeometricTopologyPartII roadmap (PR 3784) computes the path components of
+singular Ricci flows rests. The GeometricTopologyPartII roadmap computes the path components of
 `Diff(M)` for Haken `M` (Waldhausen's isotopy theorem) and supplies developing maps of geometric
 structures.
 
 Layer 1 proves, in every dimension, that diffeomorphism groups have the homotopy type of CW
 complexes and that `Diff(Sⁿ) ≃ O(n + 1) × Diff(Dⁿ, ∂)`. Layer 2 treats spaces of metrics, isometry
 groups and the equivalence between contractibility of the space of constant curvature metrics and
-the generalized Smale conjecture, again in every dimension. Layer 3 is Hatcher's proof of the Smale
-conjecture. Layer 4 proves the Hatcher–Ivanov theorem and Layer 5 McCullough and Soma's theorem.
+the generalized Smale conjecture, in every dimension at least two. Layer 3 is Hatcher's proof of
+the Smale conjecture. Layer 4 proves the Hatcher–Ivanov theorem and Layer 5 McCullough and Soma's
+theorem, with the least-area annuli it uses.
 Layer 6 fixes the interface with singular Ricci flows and builds continuous families of them.
 Layer 7 proves Bamler and Kleiner's theorems on spaces of metrics and the generalized Smale
 conjecture. Layer 8 treats `S² × S¹`, `RP³ # RP³` and the Nil manifolds, and assembles the
@@ -93,10 +94,14 @@ classification for prime manifolds.
    every base point. CW type is Tau Ceti's `TauCeti.CWType`. "`Diff(M)` has contractible
    components" means every path component, with the subspace topology, is contractible.
 5. **Metrics.** A smooth metric is Mathlib's `Bundle.ContMDiffRiemannianMetric I ∞ E (TangentSpace I)`,
-   PositiveScalarCurvature's `SmoothMetric I M`. `Met(M)` is the type of smooth metrics with
-   PositiveScalarCurvature §1.1's `C^∞` topology. For `κ ∈ ℝ`, `Met_κ(M) ⊆ Met(M)` is the subspace
+   PositiveScalarCurvature's `SmoothMetric I M`. `Met(M)` is the type of smooth metrics with the
+   `C^∞` topology, Tau Ceti's `Bundle.ContMDiffRiemannianMetric.chartCInftyTopology` (scope
+   `TauCeti.MetricCInfty`); PositiveScalarCurvature §1.1 proves its atlas independence and the
+   convexity and openness of the metric cone. For `κ ∈ ℝ`, `Met_κ(M) ⊆ Met(M)` is the subspace
    of metrics `g` with `g.IsConstantCurvatureTensor κ` (Tau Ceti), that is sectional curvature
-   identically `κ`; `Met_PSC(M)` is PositiveScalarCurvature §1.2's `PositiveScalarMetrics`;
+   identically `κ` when `dim M ≥ 2` (on a one-manifold every metric satisfies it for every `κ`);
+   `Met_PSC(M)` is PositiveScalarCurvature §1.2's `PositiveScalarMetrics`, the metrics `g` with
+   `0 < g.scalarCurvature x` for all `x` (Tau Ceti's `Bundle.ContMDiffRiemannianMetric.scalarCurvature`);
    `Met_CC(M)` is the subspace of metrics locally isometric to the round `S³` or to the round
    cylinder `S² × ℝ` (radius one). `Diff(M)` acts on `Met(M)` on the left by pushforward,
    `φ · g = (φ⁻¹)* g`.
@@ -222,7 +227,7 @@ Prove, for every `n ≥ 1`, that the reference inclusion `O(n + 1) → Diff(Sⁿ
 equivalence `O(n + 1) × Diff(Dⁿ, ∂) → Diff(Sⁿ)`, `(A, f) ↦ A ∘ ι(f)`, where `ι` extends a
 diffeomorphism of the southern hemisphere (identified with `Dⁿ` by vertical projection) fixing the
 equator by the identity on the northern one after collar straightening (§1.2) (Hatcher 1983,
-Appendix, first paragraph: "Diff(Sⁿ) ≃ O(n + 1) × Diff(Dⁿ rel ∂) for any n"). Route: evaluation at
+Appendix, first paragraph). Route: evaluation at
 the north pole `e` with the Gram–Schmidt orthonormalization of the derivative,
 `Diff(Sⁿ) → O(n + 1)`, has the reference inclusion as a section, so `Diff(Sⁿ)` is homeomorphic to
 `O(n + 1)` times the subgroup of diffeomorphisms fixing `e` with orthonormalized derivative the
@@ -274,7 +279,7 @@ in dimensions four and six.
 AlgebraicTopology §8.11a; GeometricTopology Layers 1 and 3; CerfTheory §5.2 for the comparison of
 path components only.
 
-## Layer 2: spaces of metrics and isometry groups, in every dimension
+## Layer 2: spaces of metrics and isometry groups, in every dimension at least two
 
 ### 2.1 Isometry groups and the action on metrics
 
@@ -308,8 +313,9 @@ For a closed manifold `M` prove:
 
 ### 2.2 Uniqueness of constant curvature metrics
 
-Prove that for every closed connected `M` and every `κ ≠ 0` (with `dim M ≥ 3` when `κ < 0`) any two
-metrics in `Met_κ(M)` are isometric, so `Met_κ(M)` is a single `Diff(M)`-orbit when nonempty.
+Prove that for every closed connected `M` with `dim M ≥ 2` and every `κ ≠ 0` (with `dim M ≥ 3`
+when `κ < 0`) any two metrics in `Met_κ(M)` are isometric, so `Met_κ(M)` is a single
+`Diff(M)`-orbit when nonempty.
 
 - **`κ < 0`.** Mostow rigidity, GeometricTopology §7.2's `TauCeti.MostowRigidity`, in the strong
   form proved there: the identity of `M` is homotopic to an isometry `(M, g₀) → (M, g₁)`. Scaling
@@ -337,6 +343,9 @@ metrics in `Met_κ(M)` are isometric, so `Met_κ(M)` is a single `Diff(M)`-orbit
   has dimension `6`), so `dim ≥ 3` is needed for `κ < 0`.
 - *Lens spaces.* `L(5, 1)` and `L(5, 2)` carry curvature-one metrics and are not diffeomorphic; the
   theorem compares metrics on one manifold only.
+- *Dimension one.* On `S¹` the curvature tensor and `κ(⟨u, v⟩w − ⟨w, v⟩u)` both vanish (all
+  tangent vectors are collinear), so `Met_κ(S¹)` is every metric, for every `κ`; circles of
+  lengths `1` and `2` are not isometric, so `dim M ≥ 2` is needed.
 
 *Needs:* GeometricTopology §7.2; GeometricTopologyPartII §1.1 (developing pairs) and Layer 10
 (lens spaces in every odd dimension, Franz independence); RiemannianGeometry R4 item 7
@@ -345,7 +354,7 @@ representations over a field of characteristic zero).
 
 ### 2.3 Local sections of the orbit map
 
-For `g₀ ∈ Met_κ(M)`, `κ ≠ 0` (`dim M ≥ 3` when `κ < 0`), prove that the orbit map
+For `g₀ ∈ Met_κ(M)`, `dim M ≥ 2`, `κ ≠ 0` (`dim M ≥ 3` when `κ < 0`), prove that the orbit map
 `Diff(M) → Met_κ(M)` has continuous local sections, so that it is a locally trivial principal
 `Isom(M, g₀)`-bundle and `Met_κ(M)` is homeomorphic to `Diff(M) / Isom(M, g₀)`.
 
@@ -390,8 +399,8 @@ DifferentialGeometry layer 3; §1.1; Mathlib
 
 ### 2.4 The metric form of the generalized Smale conjecture
 
-Prove (Bamler–Kleiner 2017, Lemma 2.2, in every dimension): for `g₀ ∈ Met_κ(M)`, `κ ≠ 0`
-(`dim M ≥ 3` when `κ < 0`), the following are equivalent:
+Prove (Bamler–Kleiner 2017, Lemma 2.2, in every dimension at least two): for `g₀ ∈ Met_κ(M)`,
+`dim M ≥ 2`, `κ ≠ 0` (`dim M ≥ 3` when `κ < 0`), the following are equivalent:
 
 1. `Met_κ(M)` is contractible;
 2. `Met_κ(M)` is weakly contractible;
@@ -420,48 +429,65 @@ Layer 1; PositiveScalarCurvature Layers 1–2; GeometricTopology §7.2; Geometri
 
 ## Layer 3: Hatcher's theorem
 
-Hatcher's paper (Hatcher 1983) is divided into Part I, *Reduction to primitives* (§§1–4), and
-Part II, *Primitive spheres* (§§5–13), with an appendix, *Some equivalent forms of the Smale
-Conjecture*. Its main theorem reads: a smooth family of `C^∞` embeddings `g_t : S² → ℝ³`,
-`t ∈ Sᵏ`, extends to a smooth family of `C^∞` embeddings `ḡ_t : D³ → ℝ³`, `t ∈ Sᵏ`, for every
-`k ≥ 0`; the case `k = 0` is a strong form of Alexander's smooth Schoenflies theorem and `k = 1` is
-Cerf's theorem `π₀ Diff(S³) ≅ π₀ O(4)`.
+Hatcher's theorem: a family of smoothly embedded two-spheres in `ℝ³` parametrized by a `k`-sphere,
+for any `k ≥ 0`, bounds a family of smoothly embedded balls parametrized by the same sphere
+(Hatcher 1983, Theorem). For `k = 0` this is Alexander's smooth Schoenflies theorem, and for
+`k = 1` it is equivalent to Cerf's theorem. §3.1 shows that the theorem is equivalent to the
+contractibility of `Diff(D³, ∂)` and to several other statements; §3.2 cuts a family of spheres
+into families of simpler spheres, and §3.3 fills those.
 
 ### 3.1 Equivalent forms
 
-Prove the equivalence of the following statements (Hatcher 1983, Appendix, where items 1, 3, 4
-and 5 below are its forms (1), (4), (6) and (7)):
+Prove the equivalence of the following statements (Hatcher 1983, Appendix, where items 1, 3, 4, 5
+and 6 below are its forms (1), (4), (5), (6) and (7)):
 
 1. `Diff(D³, ∂)` is contractible;
 2. the restriction `p : Emb(D³, ℝ³) → Emb(S², ℝ³)` is surjective on `π_k` at every base point for
-   every `k ≥ 0` (Hatcher's main theorem); equivalently, by §1.2, a homotopy equivalence;
+   every `k ≥ 0` (Hatcher's theorem); equivalently, by §1.2, a homotopy equivalence;
 3. the space `𝒮(ℝ³)` of smoothly embedded spheres in `ℝ³` is contractible;
-4. the component of the unknotted arcs in `Emb(D¹, D³, ∂D¹)` (arcs from the south to the north pole
+4. the space `Emb(D², D³, ∂D²)` of smooth discs in `D³` with boundary the equator, fixed near it,
+   is contractible;
+5. the component of the unknotted arcs in `Emb(D¹, D³, ∂D¹)` (arcs from the south to the north pole
    meeting `∂D³` only at the ends, fixed near them) is contractible;
-5. the space of smoothly embedded unknotted circles in `S³` deformation retracts onto the space of
+6. the space of smoothly embedded unknotted circles in `S³` deformation retracts onto the space of
    great circles.
 
-Route (Hatcher, Appendix): (1) ⇔ (2) since `p` is a fibration with fibre `Diff(D³, ∂)` (§1.2) and
-`p` is injective on homotopy groups (both evaluate, at a point, to `GL₃(ℝ)`-data compatibly with
-`Emb(D³, ℝ³) ≃ GL₃(ℝ)`, §1.2); (2) ⇔ (3) because `Emb(S², ℝ³) → 𝒮(ℝ³)` is a principal
-`Diff(S²)`-bundle (GeometricTopology §3.3) and `Diff(S²) ≃ O(3)` (§1.3); (1) ⇔ (4) through the
-fibration `Diff(D³, ∂) → Emb(D¹ × D², D³, ∂) → Emb(D¹, D³, ∂)` and the homotopy equivalence between
-embeddings of a solid tube and of its core rel boundary; (4) ⇔ (5) through
-`Emb(S¹, S³) ≃ Emb(D¹, D³, ∂D¹) × V₂(ℝ⁴)` on the unknotted components with Smale's
-`Diff(D², ∂) ≃ ∗`.
+Write `D³ = D³₊ ∪ D³₋` and `D² = D²₊ ∪ D²₋` for the splittings into half-balls and half-discs,
+with `S²₊ = D³₊ ∩ S²` and `S¹₊ = D²₊ ∩ S¹`. Prove:
+
+- **Parametrized disjunction.** The inclusion `Emb(D²₊, D³ ∖ D²₋, ∂D²₊) → Emb(D²₊, D³, ∂D²₊)`, of
+  the half-discs fixed on their boundary and meeting `D²₋` only there into all such half-discs, is
+  a homotopy equivalence (Hatcher 1976, as cited in Hatcher 1983, Appendix, adapted to the smooth
+  category as in Laudenbach–Zambrano 1979). No other roadmap owns it.
+
+Route for the equivalences (Hatcher 1983, Appendix): (1) ⇔ (2) since `p` is a fibration with
+fibre `Diff(D³, ∂)` (§1.2) and `p` is injective on homotopy groups (both evaluate, at a point, to
+`GL₃(ℝ)`-data compatibly with `Emb(D³, ℝ³) ≃ GL₃(ℝ)`, §1.2); (2) ⇔ (3) because
+`Emb(S², ℝ³) → 𝒮(ℝ³)` is a principal `Diff(S²)`-bundle (GeometricTopology §3.3) and
+`Diff(S²) ≃ O(3)` (§1.3); (1) ⇔ (4) because restriction to the flat disc,
+`Emb(D³₊, D³, S²₊) → Emb(D², D³, ∂D²)`, is a fibration with fibre `Diff(D³₊, ∂) ≅ Diff(D³, ∂)` and
+contractible total space, so `Diff(D³, ∂) ≃ Ω Emb(D², D³, ∂D²)`; (4) ⇔ (5) because restriction to
+the straight edge, `Emb(D²₊, D³, S¹₊) → Emb(D¹, D³, ∂D¹)`, is a fibration with contractible total
+space and fibre `Emb(D²₊, D³, ∂D²₊)`, which by parametrized disjunction is homotopy equivalent to
+`Emb(D²₊, D³ ∖ D²₋, ∂D²₊) ≅ Emb(D², D³, ∂D²)`, so `Emb(D², D³, ∂D²) ≃ Ω Emb(D¹, D³, ∂D¹)`; and
+(5) ⇔ (6) because `Emb(S¹, S³) ≃ Emb(D¹, D³, ∂D¹) × O(4)/O(2)`, by the argument of §1.3, and
+`Diff(S¹) ≃ O(2)` (§1.3) then gives that the space of circles is homotopy equivalent to
+`Emb(D¹, D³, ∂D¹) × O(4)/(O(2) × O(2))`, the second factor being the great circles.
 
 **Checks.**
 - *`k = 0`.* Statement (2) on `π₀` is Alexander's theorem that every smooth sphere in `ℝ³` bounds a
   smooth ball; on `π₁` (loops of spheres) it gives Cerf's theorem.
 - *Knotted arcs.* The components of `Emb(D¹, D³, ∂D¹)` are indexed by knot types; a trefoil arc is
-  not in the unknotted component, so (4) is a statement about one component.
+  not in the unknotted component, so (5) is a statement about one component.
+- *Framings.* Restricting an embedded solid tube `D¹ × D²`, fixed near its ends, to its core arc
+  is not a homotopy equivalence: its fibre is the space of framings of the arc rel its ends,
+  `ΩSO(2) ≃ ℤ`. This is why the route passes through discs rather than tubes.
 
 *Needs:* §§1.1–1.3; GeometricTopology §§3.3, 3.4 (Smale's theorems), 8.1 (Alexander's theorem).
 
-### 3.2 Normalization and factorization into primitives
+### 3.2 Cutting a family of spheres
 
-Given a family `g_t : S² → ℝ³`, `t ∈ Sᵏ`, with images `M_t`, prove (Hatcher 1983, Part I,
-§1 *Preliminary normalization* and §2 *Factorization into primitives*):
+Given a family `g_t : S² → ℝ³`, `t ∈ Sᵏ`, with images `M_t`, prove (Hatcher 1983, §§1–4):
 
 - **Normalization.** After a deformation, the height function `z` restricted to `M_t` has, for all
   `t`, only singularities of the types occurring generically in `k`-parameter families, and there
@@ -475,11 +501,11 @@ Given a family `g_t : S² → ℝ³`, `t ∈ Sᵏ`, with images `M_t`, prove (Ha
   injectivity properties (Hatcher 1999, Step 1, conditions (1)–(3)), and surger `M_t` along the
   discs in the order given by `φ_t`, truncating the surgeries outside slightly smaller balls by
   bump functions. The result is a family, over `Sᵏ`, of finite systems of disjoint spheres, each
-  meeting every relevant plane in no circles: the **primitive spheres**, each lying in a slab
-  between consecutive planes.
-- **Reassembly.** Extensions of the families of primitive spheres to families of balls, over the
-  same parameter sphere `Sᵏ` and compatible with the surgery relations (§3 *Spherical models*, §4
-  *Extending to `ḡ_t`*), assemble into an extension of the original family.
+  meeting every relevant plane in no circles and so lying in a slab between consecutive planes
+  (Hatcher's **primitive spheres**).
+- **Reassembly.** A family of balls bounded by the primitive spheres, over the same parameter sphere
+  `Sᵏ` and compatible with the surgery relations, assembles into a family of balls bounded by the
+  original spheres.
 
 **Checks.**
 - *One sphere, one plane.* A round sphere cut by its equatorial plane surgers into two spheres,
@@ -491,25 +517,22 @@ Given a family `g_t : S² → ℝ³`, `t ∈ Sᵏ`, with images `M_t`, prove (Ha
 DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversality);
 GeometricTopology §§1.1, 1.5, 3.3.
 
-### 3.3 Primitive spheres
+### 3.3 Filling primitive spheres
 
-Prove that families of primitive spheres extend to families of balls (Hatcher 1983, Part II).
-Route: project a primitive sphere onto a horizontal plane instead of onto the vertical line; its
-**contours** (§5 *Contours*), the images of the folds of the projection, organize it; §6
-*Shrinking* deforms the family so that the contours shrink, with §7 *An example* showing the
-obstruction to doing so discretely; §8 *Large factors* and §9 *Tongue patterns* treat the pieces
-that cannot be shrunk directly, and §10 *Shrinking tongue patterns* removes them; §11 *The main
-construction: Local form* and §12 *Global form* make the necessary choices continuously in the
-parameter, and §13 constructs the extension of the primitive spheres to balls, for all `t ∈ Sᵏ`.
-The two-dimensional input, at the end of the induction, is
-Smale's `Diff(D², ∂) ≃ ∗` (GeometricTopology §3.4), applied in the horizontal slices.
+Prove that a family, over `Sᵏ`, of systems of primitive spheres bounds a family of systems of disjoint
+balls (Hatcher 1983, §§5–13). Route: replace the height function by the projection of each
+primitive sphere onto a horizontal plane, and organize the sphere by the images of the fold curves
+of this projection; deform the family so as to simplify these curves, treating separately the
+pieces where no direct deformation exists, with every choice made continuously in `t`, first
+locally in the parameter and then over all of `Sᵏ`. The two-dimensional input is Smale's `Diff(D², ∂) ≃ ∗` (GeometricTopology §3.4), applied
+in the horizontal slices.
 
 **Checks.**
-- *`k = 0` again.* For a single primitive sphere the construction is Alexander's argument, with no
-  continuous choices.
+- *`k = 0` again.* For a single primitive sphere no continuous choices are needed, and the argument is
+  Alexander's.
 - *Graphs.* A sphere that is the union of the graphs of two functions over a disc, equal on its
   boundary, bounds the region between them; the straight-line homotopy of the two functions to
-  constants extends to a family of balls, the base case of the shrinking.
+  constants extends to a family of balls.
 
 *Needs:* §3.2; GeometricTopology §3.4 (Smale's disc theorem).
 
@@ -560,12 +583,18 @@ For a compact surface `S` properly embedded and incompressible in `M`, let `E(S,
 space of embeddings `S → M` equal to the given one on `∂S` and isotopic to it rel `∂S`, and
 `Ê(S, M)` the space of their images. Prove (Hatcher 1999, Theorem 1):
 
-- (a) if `∂S ≠ ∅`, or `S` is closed and not the fibre of a surface bundle structure on `M`, the
-  component of the inclusion in the space of images is contractible; if `S` is a fibre, it has the
-  homotopy type of a circle (the fibres);
-- (b) the same for the parametrized embedding space `E(S, M, ∂S)`, except that for closed `S` the
-  circle or torus of rotations of `S` (when `S` is a torus) is added as in Hatcher 1999, the
-  paragraph before Theorem 2.
+- (a) `π_i Ê(S, M) = 0` for all `i > 0` at the inclusion, unless `S` is closed and the fibre of a
+  surface bundle structure on `M`; in that case the circle of fibres `S¹ → Ê(S, M)` induces
+  isomorphisms on `π_i` for all `i > 0`;
+- (b) `π_i E(S, M, ∂S) = 0` for all `i > 0` at the inclusion, unless `S` is closed and is a torus
+  or the fibre of a surface bundle structure on `M`. In those cases `π_i E(S, M) = 0` for `i > 1`,
+  and `π₁ E(S, M)` is as follows (Hatcher 1999, the paragraph before Theorem 2). If `S` is a fibre,
+  the boundary map `π₁ Ê(S, M) ≅ ℤ → π₀ Diff(S)` sends the generator to the monodromy: when the
+  monodromy has infinite order, `π₁ E(S, M) ≅ π₁ Diff(S)` (trivial in genus at least two, `ℤ²`
+  for a torus); when it has finite order, `M` is Seifert fibred with coherently orientable fibres
+  and the orbit of `S` under the rotation circle generates `π₁ E(S, M) ≅ ℤ`, except for a torus
+  fibre, where `π₁ E(S, M) ≅ ℤ³`. If `S` is a torus and not a fibre, the rotations of `S` give
+  `π₁ E(S, M) ≅ ℤ²`.
 
 Route (Hatcher 1999, proof of Theorem 1, Steps 1–7): given `f_t`, `t ∈ Dⁱ`, choose finitely many
 parallel slices `S_j` of a collar of `S` and an open cover `U_j` of `Dⁱ` with `f_t(S)` transverse
@@ -582,6 +611,9 @@ reduced to `Diff(D³, ∂) ≃ ∗` by cutting the handlebody `S × I` along dis
   removed by isotopies across balls.
 - *Fibres.* In `T² × S¹` the fibre tori `T² × {θ}` form a circle of images, so (a) gives a circle,
   not a point.
+- *Pseudo-Anosov monodromy.* In the mapping torus of a pseudo-Anosov diffeomorphism of a closed
+  surface `S` of genus two, the monodromy has infinite order and `π₁ Diff(S) = 0`, so the component
+  of `E(S, M)` is weakly contractible although the component of `Ê(S, M)` is a circle.
 
 *Needs:* Layer 3 (`Diff(D³, ∂) ≃ ∗`); §§1.1–1.2; GeometricTopology §§8.1 (loop theorem), 8.3
 (incompressible surfaces, Haken manifolds, hierarchies); DifferentialGeometry layer 10 (Sard).
@@ -599,8 +631,7 @@ trivial higher homotopy groups.
 
 ### 4.3 The Hatcher–Ivanov theorem
 
-Prove (Hatcher 1999, Theorem 2; Hatcher, *Homeomorphisms of sufficiently large P²-irreducible
-3-manifolds*, Topology 15 (1976); Ivanov, *Diffeomorphism groups of Waldhausen manifolds*,
+Prove (Hatcher 1999, Theorem 2; Hatcher 1976; Ivanov, *Diffeomorphism groups of Waldhausen manifolds*,
 J. Soviet Math. 12 (1979)):
 
 - `subsingleton_homotopyGroup_relativeDiff_haken`: if `∂M ≠ ∅`, every `π_i Diff(M, ∂M)`, `i ≥ 1`,
@@ -608,25 +639,32 @@ J. Soviet Math. 12 (1979)):
   (GeometricTopology §8.3) cuts `M` into balls; induct with §4.2, the base case being Layer 3.
 - `subsingleton_homotopyGroup_diff_haken`: if `M` is closed and not Seifert fibred, every
   `π_i Diff(M)`, `i ≥ 1`, vanishes at the identity.
-- If `M` is closed and Seifert fibred with coherently orientable fibres, the rotation circle
-  `S¹ → Diff(M)` induces isomorphisms on `π_i` for `i ≥ 1`, except for `M = T³`, where the
-  translations `T³ → Diff(T³)` do. If `M` is closed and Seifert fibred without coherently
-  orientable fibres, every `π_i Diff(M)`, `i ≥ 1`, vanishes.
+- If `M` is closed and admits a Seifert fibration with coherently orientable fibres, the rotation
+  circle `S¹ → Diff(M)` of such a fibration induces isomorphisms on `π_i` for `i ≥ 1`, except for
+  `M = T³`, where the translations `T³ → Diff(T³)` do. If `M` is closed, Seifert fibred, and admits
+  no Seifert fibration with coherently orientable fibres, every `π_i Diff(M)`, `i ≥ 1`, vanishes.
 
 Route for the closed cases (Hatcher 1999, proof of Theorem 2, cases (i)–(iii)): cut along a closed
-incompressible surface `S`; when `π₁ Ê(S, M) = 0` the bounded case applies to `M′`; otherwise `S`
+incompressible surface `S`; when `π₁ E(S, M) = 0` the bounded case applies to `M′`; otherwise `S`
 is a fibre of a surface bundle (case (i)), a torus (case (ii), where the boundary map sends a loop
 of rotations of `S` to a Dehn twist on one side and its inverse on the other, injective unless `M`
 is Seifert fibred with `S` a union of fibres), or both (case (iii), with the monodromy in
 `SL₂(ℤ)`).
 
 With §1.1 the higher-homotopy statements become: every path component of `Diff(M, ∂M)` is
-contractible when `∂M ≠ ∅` or `M` is closed and not Seifert fibred, and is homotopy equivalent to
-the rotation circle, or to `T³` for `M = T³`, in the coherently orientable Seifert fibred case.
+contractible when `∂M ≠ ∅` or `M` is closed and admits no Seifert fibration with coherently
+orientable fibres, and is homotopy equivalent to the rotation circle, or to `T³` for `M = T³`,
+otherwise.
 
 **Checks.**
 - *`T³`.* `Diff(T³) ≃ T³ × GL₃(ℤ)` as spaces: components are translates of `Diff₀(T³) ≃ T³`, and
   `π₀ = GL₃(ℤ)` is GeometricTopologyPartII §8.3's `π₀ Diff(T³) ≅ GL₃(ℤ)`.
+- *Two Seifert fibrations.* Let `M = ℝ³/Γ`, with `Γ` generated by the unit translations and
+  `t(x, y, z) = (−x, −y, z + 1/2)`, the orientable flat manifold with holonomy `ℤ/2`, Haken since it
+  is irreducible (being flat) and contains the incompressible torus `z = 0`. Its fibration by the `x`-lines has fibres reversed
+  by `t`, while `z ↦ z + s` is a free circle action commuting with `Γ`, so `M` also has a
+  fibration with coherently orientable fibres and `π₁ Diff(M) ≅ ℤ`: the hypothesis is on all
+  Seifert fibrations of `M`, not on one.
 - *Hyperbolic Haken manifolds.* For a closed hyperbolic Haken `M`, `Isom(M)` is finite and
   `Diff(M)` has contractible components with `π₀ Diff(M) = Out(π₁M) = Isom(M)` (Mostow and
   GeometricTopologyPartII §8.3), which is the generalized Smale conjecture of Layer 7 in this case,
@@ -665,20 +703,68 @@ restriction to fibres) and Layer 4.
 
 *Needs:* Layer 4; GeometricTopology §§3.3, 8.4.
 
-### 5.2 McCullough and Soma's theorem
+### 5.2 Least-area annuli of bounded deviation
+
+Let `M` have base orbifold a hyperbolic triangle orbifold `O(p, q, r)`, and let `X̂ → M` be the
+cover of McCullough–Soma §2: `X̂` is circle fibred over `ℍ²` by `σ̂ : X̂ → ℍ²`, equivariantly for
+`π₁^orb(O)` acting on `ℍ²` by isometries and on `X̂` by deck transformations. For a geodesic line
+`α ⊂ ℍ²` and `C > 0` put `A_α = σ̂⁻¹(α)` and `L_C(α) = σ̂⁻¹(N_C(α))`, with `N_C` the closed
+`C`-neighbourhood. For a metric `ν` on `M`, lifted to `X̂`, a **`ν`-least-area annulus associated to
+`α`, of deviation `C`,** is a properly embedded open annulus `A ⊆ L_C(α)`, properly homotopic to
+`A_α` in `L_C(α)`, every compact non-contractible subannulus of which has least `ν`-area among the
+immersed annuli in `X̂` with the same boundary. Prove:
+
+- **Least-area surfaces** (Freedman, Hass and Scott, *Least area incompressible surfaces in
+  3-manifolds*, Invent. Math. 71 (1983), in the two forms used in the proof of McCullough–Soma,
+  Lemma 2.1): an embedded incompressible torus in a closed orientable irreducible Riemannian
+  three-manifold is homotopic to an embedded torus of least area among the tori homotopic to it;
+  and in each solid torus `V_n(α)` of the route below, whose boundary has nonnegative mean
+  curvature, the given non-contractible simple loops `d_n^±` on the two ends of the boundary are
+  joined by a properly embedded least-area annulus.
+- **Bounded deviation** (McCullough–Soma, Lemma 2.1, a
+  strengthening of Soma, *Scott's rigidity theorem for Seifert fibered spaces; revisited*, Trans.
+  Amer. Math. Soc. 358 (2006), Lemma 2.1): for every nonempty compact `K ⊆ Met(M)` there is
+  `C_K > 0` such that for every geodesic line `α` and every `ν ∈ K` there is a `ν`-least-area
+  annulus associated to `α` of deviation `C_K`, and every `ν`-least-area annulus associated to `α`
+  has deviation `C_K`.
+
+Route (McCullough–Soma, proof of Lemma 2.1): by residual finiteness pass to a finite cover in
+which the three geodesic segments dividing `O` into two triangles lift to simple closed geodesics;
+their preimage tori in the intermediate cover have least-area representatives (first input),
+whose lifts are least-area annuli with a deviation uniform over `K` by compactness of `K`
+(Arzelà–Ascoli, with the injectivity radius bounded below on `K`). For a general `α`, the annuli
+over the lifted geodesics disjoint from `α` cut out an increasing union of solid tori `V_n(α)`
+with mean-convex boundary; the second input gives least-area annuli `A_n ⊆ V_n(α)`, and a
+subsequence converges locally uniformly to the required annulus, contained in
+`⋃_n V_n(α) ⊆ L_{C_K}(α)`. Every least-area annulus associated to `α` lies in the same union,
+since its compact subannuli are least-area and so miss the cutting annuli.
+
+**Checks.**
+- *Product metric.* For geometry `ℍ² × ℝ` with the geometric metric, `X̂ = ℍ² × S¹` with the
+  product metric, and `A_α = α × S¹` is a least-area annulus associated to `α` of every deviation
+  `C > 0`: the nearest-point projection of `ℍ²` onto `α`, times the identity of `S¹`, does not
+  increase area and fixes `A_α`.
+
+*Needs:* §2.1; GeometricTopology §§8.3, 8.4, 8.6; RiemannianGeometry/MinimalSurfaces MS5 and MS7
+(compactness of minimal surfaces with bounded area and curvature, and the curvature estimate for
+stable surfaces, for the limits).
+
+### 5.3 McCullough and Soma's theorem
 
 Prove (McCullough and Soma, *The Smale conjecture for Seifert fibered spaces with hyperbolic base
 orbifold*, J. Differential Geom. 93 (2013), arXiv:1005.5061, Main Theorem, Theorem 9.3 and
 Corollary 9.2):
 
-- `Diff₀(M)` is contractible if the centre of `π₁M` is trivial and homotopy equivalent to the
-  rotation circle if it is infinite cyclic;
+- `Diff₀(M)` is contractible if the centre of `π₁M` is trivial
+  (`contractibleSpace_pathComponent_one_diff_of_center_eq_bot`) and homotopy equivalent to the
+  rotation circle if it is infinite cyclic
+  (`nonempty_homotopyEquiv_pathComponent_one_diff_addCircle`, which records a circle);
 - for `M` with base a sphere with three cone points and its standard geometric metric,
   `Isom(M) → Diff(M)` is a homotopy equivalence;
 - `𝒮ℱ(M)` is contractible.
 
-Route (McCullough–Soma, §§2–5): for any metric `ν`, least-area annuli of bounded deviation (their
-§2) locate a canonical open solid torus around the preimage of a cone point (§3), with limiting
+Route (McCullough–Soma, §§2–5): for any metric `ν`, the least-area annuli of bounded deviation of
+§5.2 locate a canonical open solid torus around the preimage of a cone point (§3), with limiting
 properties as `ν` varies; for `f : Sⁿ → Diff(M)`, push the standard metric forward, extend over
 `Bⁿ⁺¹` in the contractible `Met(M)` (§2.1), and build nested canonical solid tori over a cell
 decomposition (§4, Lemma 4.1, after Gabai's coarse torus isotopy theorem); a maximal-tree argument
@@ -692,8 +778,7 @@ fiberings and the Smale conjecture (§9).
   centre of `π₁`, so `Diff₀(Σ(2, 3, 7))` is homotopy equivalent to the rotation circle.
 - *Isometries.* For these `M`, `Isom₀(M)` is the rotation circle and `Isom(M)/Isom₀(M)` is finite.
 
-*Needs:* §5.1; Layer 4; §2.1; GeometricTopology §§8.4, 8.6; GeometricMeasureTheory (least-area
-surfaces).
+*Needs:* §§5.1–5.2; Layer 4; §2.1; GeometricTopology §§8.4, 8.6.
 
 ### Dependencies
 
@@ -710,8 +795,9 @@ singular Ricci flows*:
 
 - Ricci flow spacetimes, `ε`-canonical neighbourhood assumptions and `(ε, T)`-completeness
   (Bamler–Kleiner 2019, Definitions 3.9, 3.12, 3.14), singular Ricci flows (Definition 3.15);
-- existence of a singular Ricci flow from every compact Riemannian three-manifold (Kleiner–Lott,
-  *Singular Ricci flows I*, Acta Math. 219 (2017); Bamler–Kleiner 2019, Theorem 3.16) and its
+- existence of a singular Ricci flow from every compact orientable Riemannian three-manifold
+  (Kleiner–Lott, *Singular Ricci flows I*, Acta Math. 219 (2017), whose standing convention is
+  that all manifolds are orientable; Bamler–Kleiner 2019, Theorem 3.16) and its
   uniqueness up to isometry (Bamler–Kleiner, *Uniqueness and stability of Ricci flow through
   singularities*, Acta Math. 228 (2022), Theorem 1.3 and Corollary 1.4);
 - stability: closeness of initial data gives closeness of the flows on compact parts of
@@ -777,7 +863,9 @@ continuous family `h^s_t`, `t ∈ [0, 1]`, with `h^s_0 = g^s`, `h^s_1` conformal
 scalar curvature, `h^s_t = g^s` for `s ∈ L`, and `h^s_t` of positive scalar curvature whenever `g^s`
 is. Deduce, for every closed connected orientable three-manifold `M`:
 
-- `Met_PSC(M)` is empty or contractible (Bamler–Kleiner 2019, Theorem 1.1); by Perelman, it is
+- `Met_PSC(M)` is empty or contractible
+  (`isEmpty_or_contractibleSpace_positiveScalarCurvatureMetrics`; Bamler–Kleiner 2019, Theorem
+  1.1); by Perelman, it is
   nonempty exactly when `M` is a connected sum of spherical space forms and copies of `S² × S¹`
   (Poincare3D's reconstruction, Layers 12–13, with Gromov–Lawson's connected sum,
   PositiveScalarCurvature Layer 3);
@@ -799,8 +887,9 @@ keeps the boundary in `Met_PSC`; weak contractibility and CW type (§2.1) give c
 
 ### 7.3 Hyperbolic manifolds
 
-Prove (Bamler–Kleiner 2017, Theorem 1.2 with `k = −1`): for a closed connected hyperbolic
-three-manifold `M`, `Met_{−1}(M)` is contractible. Route (Bamler–Kleiner 2017, §§3–4 and 6): the
+Prove (`isEmpty_or_contractibleSpace_hyperbolicMetrics`; Bamler–Kleiner 2017, Theorem 1.2 with
+`k = −1`): for a closed connected three-manifold `M`, orientable or not, `Met_{−1}(M)` is empty or
+contractible. Route (Bamler–Kleiner 2017, §§3–4 and 6), first for orientable `M`: the
 singular Ricci flow of a metric `g` has, for large time, a unique component diffeomorphic to `M`
 minus finitely many points whose rescalings converge to the hyperbolic metric; pulling back gives
 a canonical partially defined hyperbolic metric `(W_g, ǧ)`, `W_g ⊆ M` open with `M ∖ W_g` finite
@@ -808,7 +897,12 @@ up to isometry, depending continuously on `g` in the topology of partially defin
 (Definition 2.3, Lemmas 3.1–3.2, 6.1); extend such families over the missing balls (Proposition
 4.1), by induction over skeleta with Lemma 4.3, whose input is that embeddings of a ball into the
 model space extending a given germ along the boundary form a contractible space, Layer 3 through
-Lemma 2.1.
+Lemma 2.1. For nonorientable `M` (Bamler–Kleiner 2017, §6), pass to the orientation double cover
+`M̂`: by uniqueness of singular Ricci flows the deck involution of `M̂` extends to an isometric
+involution of the flow of the lifted metric, so the canonical partially defined hyperbolic metric
+on `M̂` is invariant and descends to `M`, continuously in the metric; the involution acts freely on
+the completion, since a fixed point would give a two-sided `RP²` in `M`, which a closed hyperbolic
+manifold does not contain, and irreducibility identifies the completed quotient with `M`.
 
 **Checks.**
 - *Gabai.* The conclusion, through §2.4, is Gabai's theorem `Isom(M) ≃ Diff(M)` (Gabai, *The Smale
@@ -828,9 +922,9 @@ closed part of `Met_CC(M)`, contractible by §7.2 (Bamler–Kleiner 2019, Theore
 **Checks.**
 - *`S³`.* For `M = S³` this recovers `TauCeti.SmaleConjecture` (§3.4) by an argument independent of
   Layer 3; both routes are kept, Layer 3 because Layers 4, 5 and 7.3 consume it.
-- *Lens spaces.* For `L(p, q)`, `p ≥ 3`, `Isom(L(p, q))` has identity component a torus (`T²`) or a
-  circle times `SO(3)` quotient as listed in Hong–Kalliongis–McCullough–Rubinstein, §1.1,
-  Table 2, and
+- *Lens spaces.* For `L(m, q)`, `m ≥ 3`, `Isom(L(m, q))` has identity component a torus `T²`,
+  `S¹ × SO(3)` (`m` even, `q = 1`), or a space homeomorphic to `S¹ × S³` (`m` odd, `q = 1`), as
+  listed in Hong–Kalliongis–McCullough–Rubinstein, §1.1, Table 2, and
   `Diff(L(p, q))` has the same homotopy type (their Theorem 1.2.3, the topological proof of these
   cases).
 - *`π₀` part.* The bijection `π₀ Isom(M) → π₀ Diff(M)` for elliptic `M` (Hong–Kalliongis–McCullough–
@@ -862,8 +956,9 @@ families of balls. Deduce:
 
 - `Diff(S² × S¹)` is homotopy equivalent to its subgroup taking each `{x} × S²` to some `{y} × S²`
   by an element of `O(3)` with `x ↦ y` in `O(2)`, which is homeomorphic to `O(2) × O(3) × ΩSO(3)`
-  (smooth loops, homotopy equivalent to continuous loops); the same for the nonorientable
-  `S²`-bundle over `S¹`;
+  (smooth loops, homotopy equivalent to continuous loops), whence
+  `nonempty_homotopyEquiv_diff_sphere_prod_circle`; the same for the nonorientable `S²`-bundle over
+  `S¹`;
 - for `M = P₁ # P₂` with `P_i` irreducible, `Diff(M)` is homotopy equivalent to the stabilizer of a
   splitting sphere;
 - `Diff(RP³ # RP³) ≃ O(1) × O(3)`, from the previous item and Layer 7 for `RP³` (Bamler–Kleiner
@@ -903,10 +998,19 @@ Prove, for a closed connected orientable prime three-manifold `M`:
 - if `M` is Haken (which covers the remaining Euclidean, Nil, `ℍ² × ℝ`, `SL₂~` and all Sol
   manifolds), Layer 4, with path components from GeometricTopologyPartII §8.3.
 
-Under the pinned `TauCeti.GeometrizationConjecture` (GeometricTopology §8.6) every closed orientable
-prime three-manifold falls under one of these cases, so its diffeomorphism group is determined up
-to homotopy: a statement of that form, with `TauCeti.GeometrizationConjecture` as hypothesis, is
-the final target.
+The final target: assume the pinned `TauCeti.GeometrizationConjecture` (GeometricTopology §8.6).
+For every closed connected orientable prime three-manifold `M`, one of the following holds:
+
+1. `M` carries a metric `g` of constant curvature `1` or `−1`, and `Isom(M, g) → Diff(M)` is a
+   homotopy equivalence;
+2. `M` is diffeomorphic to `S² × S¹`, and `Diff(M) ≃ O(2) × O(3) × ΩSO(3)`;
+3. `M` is not Haken, has geometry Nil, and `Isom(M, g) → Diff(M)` is a homotopy equivalence for a
+   Nil metric `g`;
+4. `M` is not Haken, has geometry `ℍ² × ℝ` or `SL₂~`, and `Diff₀(M)` is contractible or homotopy
+   equivalent to the rotation circle, as the centre of `π₁M` is trivial or infinite cyclic (§5.3);
+5. `M` is Haken, and every path component of `Diff(M)` is contractible, or homotopy equivalent to
+   the rotation circle of a Seifert fibration with coherently orientable fibres, or to `T³` for
+   `M = T³` (§4.3).
 
 **Checks.**
 - *Euclidean manifolds.* All closed orientable flat three-manifolds are Haken (each contains an
@@ -930,11 +1034,13 @@ This roadmap owns:
   dimension (§§1.2–1.3);
 - the action of `Diff(M)` on metrics, the topology of isometry groups, de Rham's theorem on
   spherical space forms, local sections of the orbit map and the equivalence of the metric and
-  group forms of the generalized Smale conjecture in every dimension (Layer 2);
-- the proof of the Smale conjecture and its equivalent forms (Layer 3);
+  group forms of the generalized Smale conjecture in every dimension at least two (Layer 2);
+- the proof of the Smale conjecture and its equivalent forms, with the parametrized disjunction
+  theorem for half-discs in `D³` (Layer 3);
 - the spaces of incompressible surfaces and the Hatcher–Ivanov theorem (Layer 4);
 - fibre-preserving diffeomorphisms of Haken Seifert fibred manifolds, the space of Seifert
-  fiberings and McCullough and Soma's theorem (Layer 5);
+  fiberings, the least-area tori and annuli of Freedman–Hass–Scott in the forms McCullough and Soma
+  use, least-area annuli of bounded deviation, and McCullough and Soma's theorem (Layer 5);
 - continuous families of singular Ricci flows (§6.2), and Bamler and Kleiner's rounding, partial
   homotopies, deformation theorem, contractibility of `Met_PSC`, `Met_CC` and `Met_{−1}` and the
   generalized Smale conjecture (Layer 7);
@@ -1015,13 +1121,13 @@ theorem, Alexander's theorem), §8.2 (prime decomposition), §8.3 (incompressibl
 manifolds and hierarchies), §8.4 (Seifert fibred spaces), §8.6 (the eight geometries and the
 statement of geometrization).
 
-### From the GeometricTopologyPartII roadmap (PR 3784)
+### From the GeometricTopologyPartII roadmap
 
 §1.1 (development theorem: developing maps, holonomy, completeness), §1.3 (Ehresmann–Thurston
 principle), Layer 10 (classification of lens spaces in every odd dimension, with Franz
 independence, its step 5), §8.3 (Waldhausen's isotopy theorem, `π₀ Diff(T³) ≅ GL₃(ℤ)`).
 
-### From the CerfTheory roadmap (PR 3782)
+### From the CerfTheory roadmap
 
 §5.2 (`pathConnectedSpace_discDiff_three` and boundary straightening), §5.3 (`TauCeti.CerfTheorem`),
 Layer 6 (uniqueness of four-handles and the Laudenbach–Poénaru theorem), all for comparison only.
@@ -1065,13 +1171,17 @@ DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversalit
 ## References
 
 - A. Hatcher, *A proof of the Smale conjecture, Diff(S³) ≃ O(4)*, Ann. of Math. 117 (1983),
-  553–607; scanned copy on the author's web page (cited as Hatcher 1983: the main Theorem, Part I
-  *Reduction to primitives* (§§1–4), Part II *Primitive spheres* (§§5–13), and the Appendix
-  *Some equivalent forms of the Smale Conjecture*, forms (1)–(7)).
+  553–607; scanned copy on the author's web page (cited as Hatcher 1983: the Theorem, §§1–13, and
+  the Appendix, forms (1)–(7)).
 - A. Hatcher, *Spaces of incompressible surfaces*, [arXiv:math/9906074](https://arxiv.org/abs/math/9906074)
-  (1999), a revision of *Homeomorphisms of sufficiently large P²-irreducible 3-manifolds*,
-  Topology 15 (1976), 343–347 (cited as Hatcher 1999: Theorems 1 and 2, Steps 1–7 of the proof of
-  Theorem 1 and cases (i)–(iii) of the proof of Theorem 2).
+  (1999), which restates and reproves the embedding results of Hatcher 1976 (cited as Hatcher 1999:
+  Theorems 1 and 2, the paragraph before Theorem 2, Steps 1–7 of the proof of Theorem 1 and cases
+  (i)–(iii) of the proof of Theorem 2).
+- A. Hatcher, *Homeomorphisms of sufficiently large P²-irreducible 3-manifolds*, Topology 15
+  (1976), 343–347 (cited as Hatcher 1976).
+- F. Laudenbach and O. Zambrano, *Disjonction à paramètres dans une variété de dimension 3,
+  P²-irréductible*, C. R. Acad. Sci. Paris 288 A (1979), 331–334 (cited as Laudenbach–Zambrano
+  1979).
 - A. Hatcher, *On the diffeomorphism group of S¹ × S²*, Proc. Amer. Math. Soc. 83 (1981), 427–430,
   revised version of December 2003 on the author's web page (cited as Hatcher 2003: the Theorem
   and conditions (1)–(5) of its proof).
@@ -1089,7 +1199,11 @@ DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversalit
 - D. McCullough and T. Soma, *The Smale conjecture for Seifert fibered spaces with hyperbolic base
   orbifold*, J. Differential Geom. 93 (2013), 327–353;
   [arXiv:1005.5061](https://arxiv.org/abs/1005.5061) (Main Theorem, Corollary 9.2, Theorem 9.3,
-  Lemma 4.1, §§2–9).
+  Lemmas 2.1 and 4.1, §§2–9).
+- M. Freedman, J. Hass and P. Scott, *Least area incompressible surfaces in 3-manifolds*, Invent.
+  Math. 71 (1983), 609–642.
+- T. Soma, *Scott's rigidity theorem for Seifert fibered spaces; revisited*, Trans. Amer. Math. Soc.
+  358 (2006), 4057–4070 (Lemma 2.1).
 - R. H. Bamler and B. Kleiner, *Ricci flow and diffeomorphism groups of 3-manifolds*, J. Amer. Math.
   Soc. 36 (2023), 563–589; [arXiv:1712.06197](https://arxiv.org/abs/1712.06197) (cited as
   Bamler–Kleiner 2017, arXiv v1 numbering: Conjecture 1.1, Theorem 1.2, Lemmas 2.1–2.2, Definition
