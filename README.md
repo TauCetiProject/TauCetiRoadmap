@@ -1139,6 +1139,27 @@ reviewers, can act on it without guessing.
 
   The `build` check fails when two roadmaps share an id.
 
+### Changing a section
+
+- **Say what kind of change it is.** Each section has a fingerprint, a hash of the text that defines
+  what it requires: its own text, the roadmap's opening material and conventions, its layer's
+  introduction and Dependencies, and the `Suggested.lean` signatures it names. A pull request that
+  changes the fingerprint of an existing section records in
+  [`goals/fingerprint-changes.toml`](goals/README.md#changes-to-what-a-section-requires) which of
+  two kinds the change is:
+  - **editorial**: what must be proved is unchanged, as when a citation is renumbered
+    (`[Serre, §3.2]` becomes `[Serre, §3.4]`), a statement is reworded, or a typo is fixed.
+    Completion recorded against the earlier text carries forward.
+  - **strengthened**: the section now requires more, or lost a result it rested on, as when it gains
+    a required statement, drops a hypothesis from a statement, or loses a section it cited.
+    The section is open for its new text, and what depends on it waits for evidence of that text.
+
+  Run `python3 .github/scripts/check_fingerprint_changes.py --base main`: it lists the sections
+  whose fingerprint the change alters and prints the entries to add, one per section or one for a
+  whole roadmap, as for an edit of its conventions. Set each entry's `kind`, and add the entries to
+  the pull request. The goals workflow fails while a changed section is unclassified. A new section
+  needs no entry.
+
 ## How changes are made
 
 Anyone can open a pull request against a roadmap. It merges automatically once it has an

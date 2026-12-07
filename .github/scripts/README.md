@@ -215,6 +215,38 @@ each pull request that touches a roadmap, fails on a new error, and writes the
 findings to the job summary; it reads only the changed roadmaps and what they
 need, usually a few seconds.
 
+## `check_fingerprint_changes.py`
+
+Checks that a change classifies every section whose fingerprint it alters,
+in `goals/fingerprint-changes.toml`, as `editorial` (completion carries
+forward) or `strengthened` (the section is open for its new text);
+[`goals/README.md`](../../goals/README.md) gives the format and the rule.
+
+    python3 .github/scripts/check_fingerprint_changes.py --base REV
+
+reads the roadmaps at the commit `REV` and compares each active roadmap whose
+`README.md`, `Suggested.lean` or `metadata.toml` differs, unit by unit as
+`gen_goals.py --changed` does. A unit whose id is at both commits and whose
+fingerprint differs is classified by a `[[section]]` entry with its
+`key`, `from_fp` and `to_fp`, or by a `[[roadmap]]` entry whose `digest`
+(`bulk_digest`) is of exactly the roadmap's sections that no `[[section]]`
+entry classifies. A new unit needs no entry, and a removed one is
+`check_sections.py`'s to report. For each unclassified section it prints
+`UNCLASSIFIED: path:line: key: fp FROM → TO (parts changed)`, ten per
+roadmap and a count of the rest, then the entries that would classify them
+(a `[[section]]` entry per section for a roadmap with ten or fewer, a
+`[[roadmap]]` entry for each roadmap). It fails as well on a malformed entry,
+an entry `REV` has that the change edits or removes (the file is
+append-only), an entry the change adds that classifies nothing in it, and
+a section classified both ways.
+
+The `sections` job of [`goals.yml`](../workflows/goals.yml) runs it with
+`--base HEAD^1` on GitHub's merge of each pull request that touches a
+roadmap and writes its output to the job summary;
+`test_check_fingerprint_changes.py` runs in the `check` job. It fingerprints
+only the roadmaps whose files differ: about ten seconds for a change that
+alters ten thousand sections of two hundred roadmaps.
+
 ## `gen_umbrella.py`
 
 An umbrella `umbrellas/NAME.toml` names the roadmap areas that one goal needs; the
