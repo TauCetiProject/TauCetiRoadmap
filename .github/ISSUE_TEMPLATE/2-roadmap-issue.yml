@@ -161,6 +161,7 @@ body:
         - ColemanPowerSeries
         - CombinatorialHeegaardFloer
         - CombinatoricsOfWords
+        - CommunicationComplexity
         - CompactOperators
         - CompactQuantumMetricSpaces
         - ComparisonOfMarkovChains
@@ -520,6 +521,7 @@ body:
         - LocallyAnalyticRepresentationsOfLocalGroups
         - LocallyCompactAbelianGroups
         - LocallyConvexDuality
+        - LogConcaveFunctionalInequalities
         - LogPluricanonicalForms
         - LogSobolevForMarkovChains
         - LogicAndDefinabilityInNumberTheory
