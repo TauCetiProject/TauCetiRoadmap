@@ -204,9 +204,9 @@ most Frobenii at `g` is a proper filter.
 **In standard terms.** By (b), a property of all but finitely many places holds for most Frobenius data; the converse
 fails (10.2 (c)). 10.2 compares attachment along this filter with the usual attachment at all but finitely many
 places. The cofinite filter of places does not take the place of this one: in 4.1 a monic polynomial of degree `n` that
-kills `r(s)` is the characteristic polynomial of `r(s)` only where `r(s)` is non-derogatory, an open condition on `s`
-that need not hold at all but finitely many places, and the representations glued in 6.4 (c) are compared with `P_w`
-at sets of places that depend on `T`.
+kills `r(s)` is forced to be the characteristic polynomial of `r(s)` only where `r(s)` is non-derogatory, an open
+condition on `s` that need not hold at all but finitely many places, and the representations glued in 6.4 (c) are
+compared with `P_w` at sets of places that depend on `T`.
 
 *Needs:* `ArithmeticGaloisRepresentations §5.1` (Chebotarev's density theorem); Tau Ceti
 `NumberField.Chebotarev.infinite_frobeniusPrimeSet_inter_setOf_inertiaDeg_eq_one` (existence form);
