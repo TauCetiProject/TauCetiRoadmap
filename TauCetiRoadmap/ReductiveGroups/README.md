@@ -3083,13 +3083,14 @@ conjugacy of maximal tori is the Borel fixed-point theorem for a Borel subgroup 
 complete homogeneous space, built on the pinned closed orbits of Layer 3A and the pinned
 Lie–Kolchin theorem. *Needs:* Layer 5's solvable decomposition and the pinned Lie–Kolchin theorem
 (`TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable`); the pinned
-orbit theorems of §§3A.1–3A.5 and Borel conjugacy; Layer 3's quotients; Layer 4's tori; the native Borel and
+orbit theorems of §§3A.1–3A.4 and the proper orbits of §3A.5a; Borel conjugacy; Layer 3's quotients; Layer 4's tori; the native Borel and
 maximal-torus predicates, the pinned containment of maximal tori in Borel subgroups, and
 conjugation of Hopf ideals.
 
 ### 7.2 Root datum and Weyl group
 
-**Root datum** `(X*(T), Φ, X_*(T), Φ^∨)` of `(G, T)` with its **Weyl group**: do the
+For a connected reductive group `G` over a field `k` and a maximal torus `T` of `G`: the
+**root datum** `(X*(T), Φ, X_*(T), Φ^∨)` of `(G, T)` with its **Weyl group**: do the
 **split** case first (split maximal torus, or work over `k̄`), consuming
 `LinearAlgebra/RootSystem/*` and `GroupTheory/Coxeter/*`; construct the roots as the
 nonzero weights of `T` on `Lie(G)`, the rank-one subgroups `G_α` with their coroots
@@ -3344,7 +3345,9 @@ Export the parabolic projection to G/P+ with its actual minimal W/W_P representa
 
 ### Dependencies
 
-§7C.1 uses Layers 2–5 and 5P only. §§7C.2–7C.4 use Layers 2–5, 5P, §§3A.1–3A.5 (the pinned orbit theorems and the complex charts), §§7.1–7.2's Borel theory and root data, Tau Ceti's finite root-system API and Weyl Coxeter presentation (supplier contracts) and Mathlib's covering-map lifting and
+§7C.1 uses Layers 2–5 and 5P only. The opening root-map construction uses Layers 2–5,
+§§7.1–7.2's Borel theory and root data and Tau Ceti's finite root-system API (supplier
+contracts). §§7C.2–7C.5 use Layers 2–5, 5P, §§3A.1–3A.5 (the pinned orbit theorems and the complex charts), §§7.1–7.2's Borel theory and root data, Tau Ceti's finite root-system API and Weyl Coxeter presentation (supplier contracts) and Mathlib's covering-map lifting and
 uniqueness lemmas.
 
 ## Layer 7a: finite fields, Frobenius and rational points
@@ -4672,10 +4675,11 @@ Use the split data and pinnings of §§8.1–8.2 as the output specification.
   weight torus is the pinned `TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme`
   (supplier contracts). That, for a Chevalley system and a full admissible lattice whose weights
   generate `X`, it is a split reductive group scheme with root datum `Ψ` is the target of §9B.1.
-- **Base change** along `ℤ → k` for any commutative ring `k`, and the compatibility of the
-  pinning with it.
+- **Base change** along `ℤ → k` for any commutative ring `k`, and, once §9B.1's charts have
+  extracted the pinning, the compatibility of the pinning with it.
 - **Root subgroup maps.** `x_α : 𝔾_a → G` for each root `α`, the Chevalley commutator
-  relations they satisfy, and the equations pinning them against the pinning. Downstream
+  relations they satisfy, and, once §9B.1 has extracted the pinning, the equations pinning them
+  against it. Downstream
   work states its conventions against these, so they are part of the interface, not an
   implementation detail.
 
@@ -5547,7 +5551,8 @@ reductivity predicate, Tau Ceti's constant-form, symplectic, orthogonal, Cliffor
 Pin and Spin API, SchemeAndStackFoundations §2.11,
 LefschetzPencilsAndVanishingCycles §§2.1–2.2, DeformationAndDerivedPatchingAlgebra §3.3 and
 Completed/OrthogonalSpinGroups (supplier contracts). Within the layer, §§9A.1–9A.5
-precede §9B, §§9B.5–9B.8 follow §§9B.1–9B.4 in order, §9B.9 follows §§9B.1–9B.3, and §9B precedes the distributions of §9C.
+precede §9B, §§9B.5–9B.8 follow §§9B.1–9B.4 in order, §9B.9 follows §§9B.1–9B.3, §9B.4's field comparison
+uses §9B.9, and §9B precedes the distributions of §9C.
 
 ## Layer 9D: classification, relative groups and forms
 

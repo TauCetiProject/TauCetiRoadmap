@@ -1822,7 +1822,12 @@ and rational Weyl representations; the row-superstandard Schur-functor image;
 finite Schur polynomials and Weyl dimensions; and Gelfand–Tsetlin patterns,
 the tableau equivalence and pattern-count dimension identity. The symmetric-group
 and double-centralizer suppliers are owned by SchurWeyl; the invariant Schur-functor
-image is owned here in Layer 2 and consumed by SchurWeyl Layer 8.
+image is owned here in Layer 2 and consumed by SchurWeyl Layer 8. §2.1 consumes directly the
+commutation `TauCeti.commute_permTensorAction_tensorPowerRep`
+(`TauCeti/RepresentationTheory/ClassicalGroups/TensorPower.lean`) and the centralizer equalities
+`TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom` and
+`TauCeti.centralizer_range_permTensorAction_eq_range_tensorPowerRep_asAlgebraHom`
+(`TauCeti/RepresentationTheory/Symmetric/TensorAction/GeneralLinear.lean`).
 
 Build the complete API and comparisons described in the layers on those same
 carriers: power functoriality and characters, highest-weight classification,
@@ -1926,9 +1931,9 @@ uniqueness, scalar degrees and the nonnegative-weight criterion over every field
 
 Use Layers 0–2 for Young diagrams/tableaux and Young symmetrizers, Layer 7 for
 finite Schur polynomials, the Frobenius characteristic and RSK, and
-Layer 8 for the two action images and double-centralizer theorem. The Schur
-image used in that theorem is the native Tau Ceti carrier, so neither
-construction requires a return dependency on the classification here. For
+§8.1's simultaneous decomposition for §2.3. The Schur
+image used in that decomposition is the native Tau Ceti carrier, so it
+requires no return dependency on the classification here. For
 horizontal strips use `TauCeti.hsymm_mul_diagramSchurPoly` directly
 (`TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Pieri.lean:231`).
 
