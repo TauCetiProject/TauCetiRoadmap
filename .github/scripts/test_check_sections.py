@@ -498,6 +498,15 @@ Kato §1.4 and the bound, 1.3.
             (25, "Alpha *twice-defined*", None), (25, "Alpha §1.3", "section line 17"),
             (25, "Alpha *third-target*", "section line 23")])
 
+    def test_slug_after_bold_needs(self) -> None:
+        # a slug right after a bold `**Needs:**` or `**Prerequisites:**` label is cited there, not defined
+        for label in ("**Needs:**", "**Prerequisites:**", "**Needs (dimension):**"):
+            text = f"# Roadmap: alpha\n\n### 1.1 Consumer\n\n{label} *local-target*.\n\n" \
+                   "### 1.2 Supplier (*local-target*)\n\n*Needs:* none.\n"
+            root = self.tree("slug-bold-" + label.strip("*:").split()[0].lower() + str(len(label)), {"Alpha": text})
+            self.assertEqual(self.needs_read(root, "Alpha"), [(5, "Alpha *local-target*", "section line 7")], label)
+            self.assertEqual([f.text for f in cs.findings(root, {"TauCetiRoadmap/Alpha"}, 8000)], [], label)
+
 
     def test_later_use(self) -> None:
         # a reference that applies the present unit later is its consumer (`§1.3 later uses it`, `applied later in

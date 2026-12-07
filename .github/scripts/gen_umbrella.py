@@ -2005,7 +2005,7 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
 SLUG = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)+"
 SLUG_CITE = re.compile(r"(?<![\w*`])\*(" + SLUG + r")\*(?![\w*`])")
 # where a slug is defined: in a heading's parenthesis, or right after a bold label, in a parenthesis or not
-# (`**Normalized local Haar measures.** (*local-haar-character*)`)
+# (`**Normalized local Haar measures.** (*local-haar-character*)`); after `**Needs:**` it is cited
 SLUG_IN_HEADING = re.compile(r"\(\*(" + SLUG + r")\*\)")
 SLUG_AFTER_BOLD = re.compile(r"\*\*[^*\n]+\*\*[ \t]*\n?[ \t]*\(?\*(" + SLUG + r")\*(?![\w*])")
 
@@ -2019,6 +2019,8 @@ def slug_definitions(rm: Roadmap) -> dict[str, set]:
             for m in SLUG_IN_HEADING.finditer(label):
                 out[m.group(1)].add(rm.owner[no])
     for m in SLUG_AFTER_BOLD.finditer(rm.plain):
+        if NEEDS_LABEL.match(rm.plain, m.start()):
+            continue
         out[m.group(1)].add(rm.owner[bisect.bisect_right(rm.readme.starts, m.start())])
     return {slug: units - {None} for slug, units in out.items()}
 
