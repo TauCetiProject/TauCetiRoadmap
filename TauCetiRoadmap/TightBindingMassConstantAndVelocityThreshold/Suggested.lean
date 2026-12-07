@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-!
-# Tight-binding coherence constant, velocity threshold, and spectral gap: target signatures
+# Dimensionless mass constant of the tight-binding chain and the velocity threshold: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 definitions and theorems against Mathlib, with proofs left as `sorry`.
@@ -11,7 +11,7 @@ definitions and theorems against Mathlib, with proofs left as `sorry`.
 
 @[expose] public section
 
-namespace TauCetiRoadmap.TightBindingCoherenceAndSpectralGap
+namespace TauCetiRoadmap.TightBindingMassConstantAndVelocityThreshold
 
 open Real Filter Matrix
 open scoped Topology
@@ -89,17 +89,17 @@ theorem maxCurrent_four_eq (t a : ℝ) :
 /-- Mandelstam–Tamm energy cost `ħ / (2 τ)` associated with step time `τ`. -/
 noncomputable def MandelstamTammEnergyCost (ħ τ : ℝ) : ℝ := ħ / (2 * τ)
 
-/-- Hopping energy gap `ħ |t| cos (π / (N + 1))` of the `N`-site open chain. -/
-noncomputable def hoppingEnergyGap (ħ t : ℝ) (N : ℕ) : ℝ :=
+/-- Hopping energy scale `ħ |t| cos (π / (N + 1))` of the `N`-site open chain. -/
+noncomputable def hoppingEnergyScale (ħ t : ℝ) (N : ℕ) : ℝ :=
   ħ * |t| * Real.cos (Real.pi / ((N : ℝ) + 1))
 
 /-- `README.md`, Layer 2, `2.4`: `MandelstamTammEnergyCost` at `tau_step` equals
-`hoppingEnergyGap`. -/
-theorem hopping_energy_gap_eq_mandelstam_tamm (ħ t : ℝ) (N : ℕ) :
-    MandelstamTammEnergyCost ħ (tau_step t N) = hoppingEnergyGap ħ t N := by
+`hoppingEnergyScale`. -/
+theorem hopping_energy_scale_eq_mandelstam_tamm (ħ t : ℝ) (N : ℕ) :
+    MandelstamTammEnergyCost ħ (tau_step t N) = hoppingEnergyScale ħ t N := by
   sorry
 
-/-! ## Layer 3: Coherence constant, positivity for `d ≥ 4`, and asymptotic limit -/
+/-! ## Layer 3: Dimensionless mass constant `C_N(d)`, positivity for `d ≥ 4`, and asymptotic limit -/
 
 /-- Effective chain parameter `N = d + 1` as a real number. -/
 noncomputable def Nreal (d : ℕ) : ℝ := (d : ℝ) + 1
@@ -118,10 +118,10 @@ noncomputable def CoherenceConstant (d : ℕ) : ℝ := Real.sqrt (CoherenceConst
 /-- The asymptotic limit `C_N^∞ = √(π² / 3 - 2)`. -/
 noncomputable def CoherenceConstantInf : ℝ := Real.sqrt (Real.pi ^ 2 / 3 - 2)
 
-/-- The geometric gap `δ(d) = C_N(d) - 1`. -/
+/-- The excess `C_N(d) - 1` of the dimensionless mass constant over `1`. -/
 noncomputable def geometricGap (d : ℕ) : ℝ := CoherenceConstant d - 1
 
-/-- The asymptotic gap `δ_∞ = C_N^∞ - 1`. -/
+/-- The asymptotic excess `C_N^∞ - 1` of the dimensionless mass constant over `1`. -/
 noncomputable def deltaInf : ℝ := CoherenceConstantInf - 1
 
 /-- `README.md`, Layer 3, `3.1`: saturation at `d = 2`. -/
@@ -137,7 +137,7 @@ theorem CoherenceConstantSq_four_eq :
     CoherenceConstantSq 4 = (99 - 42 * Real.sqrt 5) / 5 := by
   sorry
 
-/-- `README.md`, Layer 3, `3.2`: strict positivity of the geometric gap at `d = 4`. -/
+/-- `README.md`, Layer 3, `3.2`: strict positivity of `C_N(4) - 1` at `d = 4`. -/
 theorem geometricGap_four_pos : 0 < geometricGap 4 := by
   sorry
 
@@ -146,11 +146,11 @@ theorem tendsto_CoherenceConstant :
     Tendsto CoherenceConstant atTop (𝓝 CoherenceConstantInf) := by
   sorry
 
-/-- `README.md`, Layer 3, `3.3`: positivity of the asymptotic gap `δ_∞ = √(π² / 3 - 2) - 1`. -/
+/-- `README.md`, Layer 3, `3.3`: positivity of the asymptotic excess `δ_∞ = √(π² / 3 - 2) - 1`. -/
 theorem deltaInf_pos : 0 < deltaInf := by
   sorry
 
-/-! ## Layer 4: Spectral gap and exponential decay of connected correlations -/
+/-! ## Layer 4: Transfer-matrix spectral gap and exponential decay of connected correlations -/
 
 /-- `README.md`, Layer 4, `4.1`: if all non-vacuum eigenvalues of a real symmetric matrix `T`
 lie in `[0, λ₁]`, the connected correlation `x ⬝ Tᵏ x - μ_{i₀}ᵏ c_{i₀}²` is bounded between
@@ -179,4 +179,4 @@ theorem connected_le_exp {n : ℕ} {T : Matrix (Fin n) (Fin n) ℝ}
       Real.exp (-(Real.log (hT.eigenvalues i0 / l1) * k)) * (x ⬝ᵥ x) := by
   sorry
 
-end TauCetiRoadmap.TightBindingCoherenceAndSpectralGap
+end TauCetiRoadmap.TightBindingMassConstantAndVelocityThreshold
