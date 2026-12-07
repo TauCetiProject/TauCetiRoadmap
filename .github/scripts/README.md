@@ -236,7 +236,10 @@ roadmaps' READMEs:
   where `root` is set in the umbrella file, and, transitively, everything they
   need. A section needs what its `*Needs:*` and
   `*Prerequisites:*` lines name (a label may say in a parenthesis what it is
-  about, `*Needs (dimension):*`): bare ids and `Layer k` of its own roadmap, and
+  about, `*Needs (dimension):*`): bare ids and `Layer k` of its own roadmap
+  (among bare ids, any of the shape of the README's own section labels that do
+  not read as ids on their own: `V6` and `V4.Other` where a section is labelled
+  `**V4.Core — ...**`), and
   citations of other roadmaps (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
   `Name Layers 3 and 5`, `Name A5.3`; a name may also be written
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,

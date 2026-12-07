@@ -1701,12 +1701,13 @@ def _cue_text(text: str) -> str:
     return ITALIC.sub(_blank, text)
 
 
-def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None,
-               tentative: set[int] | None = None) -> list[tuple[str, str, str | None, int]]:
+def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, tentative: set[int] | None = None,
+               own: re.Pattern | None = None) -> list[tuple[str, str, str | None, int]]:
     """The ids of the README's own roadmap that one clause names, as (kind, id, start of a range or
     None, offset in the clause). An id counts when it follows `§`, `§§`, `Section`, `Layer` or
     `Layers` (directly or through a list) or reads as a section id on its own (`1.2`, `2.4a`,
-    `D4.3`); a layer id may be lettered (`Layer A`, `Layers 8 and PD`, `Layers A–C`). Reading stops,
+    `D4.3`, or one of the README's own labels, `own`: `V4.Core`); a layer id may be lettered (`Layer A`,
+    `Layers 8 and PD`, `Layers A–C`). Reading stops,
     for the rest of the clause, at a roadmap's name (the citation reader reads another roadmap's
     ids), at a library's (`Mathlib`, `Tau Ceti`), at a stop of `_prepared`, and at any other
     capitalised word that is not an ordinary sentence opener (`SENTENCE_OPENERS`) nor a lettered
@@ -1775,14 +1776,16 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None,
                 run, kind, mode, prev_id, rng = [], "section", None, None, False
                 located, worded, past_capital = True, False, True
                 continue
-            if located:
+            if located and (word or _bare_ok(tok) or own is None or not own.fullmatch(tok)):
                 worded = word
                 continue
+            located = False                       # a label of the README's own (`V4.Core`) locates nothing
             if past_capital and mode is None and SOURCE_KEY_AFTER.match(part, t.end()):
                 located, worded = True, False
                 continue
             opened = opened or tok in SENTENCE_OPENERS
-            if lettered or has_digit(tok) and (mode is not None or (_bare_ok(tok) and not opened)):
+            bare = _bare_ok(tok) or own is not None and own.fullmatch(tok)
+            if lettered or has_digit(tok) and (mode is not None or (bare and not opened)):
                 run.append((kind, tok, prev_id if rng else None, t.start()))
                 prev_id = tok
                 if past_capital and tentative is not None:
@@ -1805,8 +1808,8 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None,
     return out + run
 
 
-def statement_clauses(text: str, a: int, b: int, names: set[str],
-                      cites: list[tuple[int, int]], after_of: re.Pattern | None = None) -> list[Clause]:
+def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tuple[int, int]],
+                      after_of: re.Pattern | None = None, own: re.Pattern | None = None) -> list[Clause]:
     """The clauses of the statement of dependency `text[a:b]` (a `*Needs:*` or `*Prerequisites:*`
     paragraph, or a `Dependencies` subsection), `cites` being the sorted (start, end) offsets of
     the citations of other roadmaps (from the name to the last id). References joined only by
@@ -1835,7 +1838,8 @@ def statement_clauses(text: str, a: int, b: int, names: set[str],
     out = []
     for start, end, sentence in pieces:
         past: set[int] = set()
-        ids = [(k, i, r, a + start + off) for k, i, r, off in clause_ids(prepared[start:end], names, after_of, past)]
+        ids = [(k, i, r, a + start + off)
+               for k, i, r, off in clause_ids(prepared[start:end], names, after_of, past, own)]
         lo = bisect.bisect_left(cites, (a + start, -1))
         hi = bisect.bisect_left(cites, (a + end, -1))
         # a range is one reference from its first end to its last; its last end (where the ids between
@@ -1883,6 +1887,18 @@ def statement_clauses(text: str, a: int, b: int, names: set[str],
                 aside[a + start + last] = aside[a + start + first]
         out.append(Clause(a + start, a + end, sentence, ids, aside, frozenset(a + start + p for p in past)))
     return out
+
+
+OWN_LABEL = r"\d+[a-z]?(?:\.[0-9A-Za-z]+)*"     # after a letter prefix
+
+
+def own_labels(rm: Roadmap) -> re.Pattern | None:
+    """The shape of the section labels of the README that do not read as section ids on their own
+    (`V4.Core`, `V12.J.Maps`): a letter prefix one of them has and a number, perhaps with parts after
+    dots (`V6`, `V4.Other`); None when it has no such label."""
+    prefixes = {prefix(i) for u in rm.units().values() if u.own and u.kind == "section"
+                for i in [u.own[1]] if not _bare_ok(i) and re.fullmatch(r"[A-Za-z]+" + OWN_LABEL, i)}
+    return re.compile(r"(?:" + name_alternation(prefixes) + ")" + OWN_LABEL) if prefixes else None
 
 
 class Tree:
@@ -2012,11 +2028,12 @@ class Tree:
         rm.cite_spans = [(c.at, c.at + len(c.id), c.cited) if c.at is not None else (c.pos, ends[c.pos], c.cited)
                          for c, unit in read_as if (unit or "list" not in c.form or c.form.rsplit("/", 1)[1] in (
                              "§§", "Layers")) and (c.at is not None or c.range_of is None)]
+        own = own_labels(rm)
         spans = [("*Needs:*", no, a, b) for no, a, b in rm.needs]
         spans += [("Dependencies", no, a, b) for no, _lvl, a, b in rm.dependency_subsections()]
         rm.statements = {}
         for source, no, a, b in spans:
-            clauses = statement_clauses(text, a, b, self.names | unknown, cite_pos, after_of)
+            clauses = statement_clauses(text, a, b, self.names | unknown, cite_pos, after_of, own)
             rm.statements[(source, a)] = clauses
             for clause in clauses:
                 for kind, ident, start, at in clause.ids:
@@ -2039,7 +2056,8 @@ class Tree:
                             out += self.lettered_ref(rm, ident2, at, False, f"{rm.name}:{no}", what)
                         else:
                             r = self.resolve(rm, kind2, ident2)
-                            if at in clause.tentative and (source != "*Needs:*" or clause.sentence or r is None):
+                            if at in clause.tentative and (source != "*Needs:*" or clause.sentence or r is None
+                                                           and not (own and own.fullmatch(ident2))):
                                 continue                  # past a capitalised word, a remark's or a source's
                             if r is None:
                                 out.append(Ref(at, None, None, False, f"{rm.name}:{no}", what,

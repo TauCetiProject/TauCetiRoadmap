@@ -353,5 +353,29 @@ Kato §1.4 and the bound, 1.3.
 
 
 
+    def test_own_labels(self) -> None:
+        # a label of the README's own that does not read as a section id (`V4.Core`) is read where a bare id is,
+        # and after an author's comma; one of its shape that names nothing is unresolved (`V4.Missing`, `V6`)
+        text = """# Roadmap: alpha
+
+## Layer 4: four
+
+**V4.Core — the core.** Text.
+
+*Needs:* none.
+
+**V4.Next — the next.** Text.
+
+*Needs:* V4.Core, V4.Missing; Peterson, V4.Core, V6's trace.
+"""
+        root = self.tree("labels", {"Alpha": text})
+        self.assertEqual(self.needs_read(root, "Alpha"), [
+            (11, "Alpha §V4.Core", "section line 5"),
+            (11, "Alpha §V4.Missing", None),
+            (11, "Alpha §V4.Core", "section line 5"),
+            (11, "Alpha §V6", None),
+        ])
+
+
 if __name__ == "__main__":
     unittest.main()
