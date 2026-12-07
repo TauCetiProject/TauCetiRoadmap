@@ -275,8 +275,10 @@ such maps is the multinomial coefficient `N!/((N − r)! ∏_J (u J)!) = N^{↓r
 **Checks.**
 - `N = 4`, two samples of size `2`, one animal in each of the histories `{1}`, `{2}`, `{1, 2}`
   (`r = 3`): probability `4·3·2/(6·6) = 2/3`.
-- The hypothesis `∑_{J ∋ i} u J = n i` is needed: without it the event is empty while the right side
-  can be positive (`N = 2`, one sample of size `1`, `u {1} = 2`: right side `2/2 · 1/2 = 1/2`).
+- The hypothesis `∑_{J ∋ i} u J = n i` is needed: without it the event can have probability `0`
+  while the right side is positive (`N = 2`, one sample of size `1`, `u {1} = 2`: the event is
+  `{S | S₁ = univ}`, which contains no family with the prescribed size `1`, so its probability is
+  `0`; right side `2/2 · 1/2 = 1/2`).
 
 ### 3.2 The expected number of unseen animals
 
@@ -440,17 +442,26 @@ Layers 1–2 (comparison with 2.3, 2.4 only); Mathlib (product measures, uniform
 
 - Owned here: the inverse rising-factorial moments of the hypergeometric law (1.1), Seber's
   variance estimator under the hypergeometric model (2.2), with Chapman's bias (2.1) as a route
-  input credited below, the two-sample likelihood in `N` (2.3, 2.4), and Darroch's fixed-size multi-sample model with its likelihood (3.1–3.6).
+  input credited below, the two-sample likelihood in `N` (2.3, 2.4), and Darroch's fixed-size
+  multi-sample model with its likelihood (3.1–3.6).
 - Already in the libraries and consumed: the hypergeometric law, its masses, normalisation
   and finite-sum integrals (Tau Ceti, StandardDistributions 3.10 on main describes
   this API); uniform measures on finite sets, product measures, Bernoulli random subsets
   (`setBernoulli`) and conditional measures (Mathlib). Tau Ceti's
-  `Finset.map_card_inter_uniformOn_powersetCard` identifies the law of `m` for a uniform second
-  sample; the two-sample statements are stated directly on the law.
+  `Finset.map_card_inter_uniformOn_powersetCard`
+  (`TauCeti/Probability/Distributions/Hypergeometric/Sampling.lean`) identifies the law of
+  `|u ∩ t|` for `u` uniform among the `n`-element subsets of a `Finset`, the carrier being
+  `Finset α`; the two-sample statements of Layers 1–2 are stated directly on the law. Layer 3
+  samples are `Set α`, the carrier of Mathlib's `setBernoulli` used in 3.6, so that lemma does not
+  apply to `multiSampleLaw` as it stands. The statement that `|S₁ ∩ S₂|` is hypergeometric under the
+  two-sample `multiSampleLaw` (the lemma transferred between the two carriers) is not a target
+  here: no route uses it, and the agreement of 3.4 with 2.3 and of 3.5 with 2.4 is a comparison of
+  the likelihood formulas as functions of `N`.
 - MathematicalStatisticsFoundations (on main) owns the general vocabulary of maximum-likelihood
   estimation; 2.3 and 3.4 are stated as explicit maximisers over `ℕ`, which needs none of it.
 - Not treated: the Lincoln–Petersen estimator `n₁n₂/m` as a random variable (it is undefined at
-  `m = 0`, which has positive probability, so it has no expectation); every large-sample variance,
+  `m = 0`, which for `n₁, n₂ ≤ N` has probability `C(N − n₁, n₂)/C(N, n₂)`, positive exactly when
+  `n₁ + n₂ ≤ N`, and then it has no expectation); every large-sample variance,
   confidence interval and "approximately unbiased" statement; Bailey's with-replacement estimator;
   inverse (Darroch §5) and sequential sampling; the Schnabel census, whose estimator is defined by
   an approximation and has no exact property in the sources read; open populations (Jolly–Seber);

@@ -14,11 +14,14 @@ hypergeometric law `hypergeometricMeasure N n₁ n₂`. Several samples: indepen
 of fixed sizes `n i` from a finite population `α` (Darroch's model B), or independent Bernoulli
 trapping (Darroch's model A, through Mathlib's `setBernoulli`).
 
-The headlines: the inverse rising-factorial moments of the hypergeometric law (1.1); the exact
-unbiasedness of Seber's variance estimator for Chapman's estimator when `n₁ + n₂ ≥ N` (2.2); the
-maximisers of the two-sample likelihood in `N`, `⌊n₁n₂/m⌋` with its tie (2.3); the law of the
-capture histories under model B (3.1); and existence, uniqueness and the integer maximisers of
-Darroch's likelihood equation (3.4).
+The headlines, as in the README's Summary: the exact unbiasedness of Seber's variance estimator
+for Chapman's estimator when `n₁ + n₂ ≥ N` (2.2), which rests on the inverse rising-factorial
+moments of the hypergeometric law (1.1) and on Chapman's bias (2.1); the maximisers of the
+two-sample likelihood in `N`, `⌊n₁n₂/m⌋` with its tie (2.3), and its lack of a maximiser when
+there is no recapture (2.4); under model B the law of the capture histories (3.1), the expected
+number of animals never seen (3.2), the root and the integer maximisers of Darroch's likelihood
+equation (3.4), and the lack of a maximiser when no animal is seen twice (3.5); and the reduction
+of model A to model B given the sample sizes (3.6).
 -/
 
 noncomputable section
