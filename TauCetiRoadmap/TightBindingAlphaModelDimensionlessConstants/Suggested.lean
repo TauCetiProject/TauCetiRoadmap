@@ -53,9 +53,9 @@ noncomputable def variance {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ)
     (ψ : EuclideanSpace ℝ (Fin N)) : ℝ :=
   expectation (A ^ 2) ψ - (expectation A ψ) ^ 2
 
-/-- Maximal-current superposition state on the `N`-site open chain (combining modes `j = 1, 2`). -/
-noncomputable def maxCurrentState (N : ℕ) : EuclideanSpace ℝ (Fin N) :=
-  WithLp.toLp 2 fun x : Fin N => pathSinVec N 1 x + pathSinVec N 2 x
+/-- Normalized fundamental transport mode `pathSinVec d 1` on the `d`-site open chain. -/
+noncomputable def modeOneState (d : ℕ) : EuclideanSpace ℝ (Fin d) :=
+  (‖WithLp.toLp 2 (pathSinVec d 1)‖⁻¹ : ℝ) • WithLp.toLp 2 (pathSinVec d 1)
 
 /-- `README.md`, Layer 1, `1.1`: `openChainAdj N`, `openHamiltonian t N`, and `positionOp a N`
 are symmetric (`IsHermitian`). -/
@@ -162,8 +162,27 @@ theorem CoherenceConstantSq_four_eq :
     CoherenceConstantSq 4 = (99 - 42 * Real.sqrt 5) / 5 := by
   sorry
 
+/-- `README.md`, Layer 3, `3.1`: bridge tying `CoherenceConstantSq d` to the normalized
+mode-1 position variance `variance (positionOp a d) (modeOneState d) / a ^ 2`. -/
+theorem CoherenceConstantSq_eq_variance {d : ℕ} (hd : 2 ≤ d) {a : ℝ} (ha : a ≠ 0) :
+    CoherenceConstantSq d =
+      4 * ((d : ℝ) - 1) * Real.sin (theta d) ^ 2 / (Nreal d * Real.cos (theta d) ^ 2) *
+        (variance (positionOp a d) (modeOneState d) / a ^ 2) := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.1`: saturation `C_N(d)² = 1` holds for `d ≥ 2` iff `d = 2` or
+`d = 3` (Niven angles `π/3` and `π/4`). -/
+theorem CoherenceConstantSq_eq_one_iff {d : ℕ} (hd : 2 ≤ d) :
+    CoherenceConstantSq d = 1 ↔ d = 2 ∨ d = 3 := by
+  sorry
+
 /-- `README.md`, Layer 3, `3.2`: strict positivity of `C_N(4) - 1` at `d = 4`. -/
 theorem geometricGap_four_pos : 0 < geometricGap 4 := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.2`: `CoherenceConstantSq` is strictly increasing for `3 ≤ d`. -/
+theorem CoherenceConstantSq_strictMonoOn :
+    StrictMonoOn CoherenceConstantSq {d : ℕ | 3 ≤ d} := by
   sorry
 
 /-- `README.md`, Layer 3, `3.3`: Szegő asymptotic limit `C_N(d) → √(π² / 3 - 2)`. -/
