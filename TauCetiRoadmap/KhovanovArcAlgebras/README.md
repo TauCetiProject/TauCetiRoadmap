@@ -45,7 +45,7 @@ Finally, it places the arc algebra among the gl(N) web algebras. For every `N`, 
 algebra of a finite family of webs in a disk category of the Foams roadmap is the graded
 endomorphism algebra of their sum. Over the equivariant ring `Λ_N` it is finite free and graded
 symmetric Frobenius, with a trace whose degree is computed from the boundary labels, and it is
-Morita invariant under change of generating webs (Mackaay; Mackaay–Pan–Tubbenhauer). For `N = 2`,
+Morita invariant under change of generating webs. For `N = 2`,
 consider the vertex-free webs `z_a` drawn by the crossingless matchings `a` on an alternating
 boundary of `2m` points of label `1`. After the degree reversal of Foams §1.4,
 `Hom(z_a, z_b) ≅ A^{⊗c(a,b)}{c(a,b) − m}` for the circle algebra `A = Λ₂[x]/(x² − e₁x + e₂)` with
@@ -285,13 +285,15 @@ A **surgery sequence** on a finite type of circles is a finite list of saddles, 
 circles into one or a split of one circle into two, recorded as maps of finite types. Its value on
 circle tensors is the composite of the corresponding fiberwise multiplications
 (`PiTensorProduct.fiberwiseMul`) and fiberwise comultiplications.
-Attach to a sequence its **cobordism graph**: vertices are the initial and final circles, and the
-saddles join them; a connected component with `p` initial circles, `q` final circles and `s`
-saddles has genus `g = (2 + s − p − q)/2`. Prove that `g` is a natural number and the **normal form
-theorem**: the value of the sequence is the tensor product over components of
-`Δ_q ∘ (m ∘ Δ)^g ∘ m_p`, where `m_p` multiplies `p` factors (`m₀ = η`) and `Δ_q` comultiplies into
-`q` factors (`Δ₀ = ε`). In particular two sequences with the same initial and final circles, the
-same components and the same genera have the same value.
+Attach to a sequence its **cobordism graph**: its vertices are the circles of every stage of the
+sequence, each saddle joins the circles it consumes to the circles it produces, and each circle a
+saddle leaves untouched is joined to its copy at the next stage. A connected component with `p`
+initial circles, `q` final circles and `s` saddles has genus `g = (2 + s − p − q)/2`. Prove that
+`g` is a natural number and the **normal form theorem**: the value of the sequence is the tensor
+product over components of `Δ_q ∘ (m ∘ Δ)^g ∘ m_p`, where `m_p` multiplies `p` factors
+(`m₀ = η`) and `Δ_q` comultiplies into `q` factors (`Δ₀ = ε`). In particular two sequences with
+the same initial and final circles that group them into components in the same way, with the same
+genera, have the same value.
 
 This is the commutative Frobenius normal form that KhovanovHomology §3.7 proves for the
 dual-number Frobenius object on closed formal surfaces, and that EquivariantKhovanovHomology §3.1
@@ -406,14 +408,15 @@ The projectives `P_a = Hⁿ 1_a` and the right projectives `1_a Hⁿ` decompose 
 prove:
 
 - **graded projectives** (Khovanov, *A functor-valued invariant of tangles*, Proposition 2 and its
-  Lemma 1, applied to the reversed grading): for a nonpositively graded ring whose degree-zero
-  part is a finite product of copies of `k`, every indecomposable graded projective module is
-  `P_a{s}` for a unique `a` and `s`;
+  Lemma 1, applied to the reversed grading; the source takes the degree-zero part to be a finite
+  product of copies of `ℤ`, and its argument is the same over `k`): for a nonpositively graded
+  ring whose degree-zero part is a finite product of copies of `k`, every indecomposable graded
+  projective module is `P_a{s}` for a unique `a` and `s`;
 - `End(P_a) ≅ (1_a Hⁿ 1_a)ᵐᵒᵖ ≅ A^{⊗n}`, which is local, so `P_a` is indecomposable;
-- **infinite global dimension** (Khovanov, *loc. cit.*, Proposition 33; Brundan–Stroppel I,
-  Remark 3.5): for `n > 0`, `TauCeti.globalDimension (Hⁿ) = ⊤`; route: a self-injective algebra of
-  finite global dimension is semisimple, and `Hⁿ` is not, since its negative-degree part is a
-  nonzero nilpotent two-sided ideal.
+- **infinite global dimension** (Khovanov, *loc. cit.*, Proposition 33, for `Hⁿ` over `ℤ`;
+  Brundan–Stroppel I, Remark 3.5): for `n > 0`, `TauCeti.globalDimension (Hⁿ) = ⊤`; route: a
+  self-injective algebra of finite global dimension is semisimple, and `Hⁿ` is not, since its
+  negative-degree part is a nonzero nilpotent two-sided ideal.
 
 *Needs:* §§2.3–2.4; Tau Ceti `TauCeti.globalDimension`, `LinearMap.IsFrobeniusFunctional`; Mathlib
 `IsSemisimpleRing`, `Module.Projective`.
@@ -776,8 +779,9 @@ Over a field, prove that the classes `[P_a]`, `a ∈ Bⁿ`, form a `ℤ[q, q⁻�
 Grothendieck group of finitely generated graded projective `Hⁿ`-modules, and that `[F(t)]` for
 flat `t` acts by the corresponding Temperley–Lieb diagram at loop value `q + q⁻¹`, so that `[𝓕(T)]`
 is the Kauffman bracket of `T` (Khovanov, *A functor-valued invariant of tangles*, Propositions
-20–24). Use TemperleyLieb Layer 3 for the linear Temperley–Lieb category and Tau Ceti's graded
-Cartan maps for the Grothendieck groups.
+20–24, stated there over `ℤ`, by arguments that apply over a field). Use TemperleyLieb Layer 3
+for the linear Temperley–Lieb category and Tau Ceti's graded Cartan maps for the Grothendieck
+groups.
 
 *Needs:* §§2.5, 5.4; TemperleyLieb Layer 3; GrothendieckEulerForms §§2.6, 4.5 (graded Grothendieck groups and Cartan maps).
 
@@ -1153,7 +1157,7 @@ Keep `N = 2` and the unit `σ` of §7.3, write `H^k` for `H^k(rev A_σ)`, and fi
 the bottom left, with alternating signs. For `b ∈ Bⁿ` and `c ∈ B^m` let `z_{c,b}` be the matching
 web of `∂_{m,n}` whose closure with a flat `(m,n)`-tangle `t` is `W(c) t b` (§5.1), and write
 `𝐙_{m,n} = (z_{c,b})_{b,c}`. On the shifted additive envelope `Mat(∂_{m,n})` of
-GlNLinkHomologyFunctoriality §1.1 define the representable functor
+EquivariantGlNLinkHomology §1.5 define the representable functor
 
 `Y(X) = ⨁_{b ∈ Bⁿ, c ∈ B^m} rev Hom^•(z_{c,b}, X){m}`,
 
@@ -1182,8 +1186,8 @@ So `Y⟦T⟧` extends Khovanov's tangle invariant to the arc algebras of the uni
 Frobenius algebra over `Λ₂`. Tangle diagrams whose boundary signs do not alternate need webs with
 `2`-labelled ends, and are not treated here.
 
-*Needs:* §§5.1–5.4, 7.2–7.3; Foams §§4.1, 7.2; EquivariantGlNLinkHomology §§2.3, 3.2;
-GlNLinkHomologyFunctoriality §§1.1–1.2, 7.1–7.2.
+*Needs:* §§5.1–5.4, 7.2–7.3; Foams §§4.1, 7.2; EquivariantGlNLinkHomology §§1.5, 2.3, 3.2;
+GlNLinkHomologyFunctoriality §§7.1–7.2.
 
 **Checks.**
 
@@ -1243,12 +1247,12 @@ turns gl(2) tangle complexes into complexes of tangle bimodules (Layer 7).
 - StratifiedAlgebras: quasi-hereditary algebras, standard modules and their
   homological theory. GrothendieckEulerForms: linear resolutions, the diagonal criterion and
   graded Cartan matrices.
-- GlNLinkHomologyFunctoriality: the shifted additive envelopes and complexes over the foam disk
-  categories (its §§1.1–1.2), the equivalence of the gl(2) disk categories with the oriented
+- GlNLinkHomologyFunctoriality: the equivalence of the gl(2) disk categories with the oriented
   Bar-Natan disk categories and the chain-level comparison of tangle complexes (its §§7.1–7.2), and
   sign-fixed functoriality of tangle complexes under tangle cobordisms (its Layers 5–6); the tangle
   invariant of Layer 5 here is not made functorial under tangle cobordisms.
-- EquivariantGlNLinkHomology: the gl(N) tangle complexes over `Λ_N` and their Reidemeister
+- EquivariantGlNLinkHomology: the shifted additive envelopes and complexes over the foam disk
+  categories (its §1.5), and the gl(N) tangle complexes over `Λ_N` and their Reidemeister
   invariance (its §§2.3, 3.2), to which §7.5 applies the representable functor.
 - AnnularKhovanovHomology: the link homology of `S¹ × S²` and `#^r(S¹ × S²)`, and
   Rozansky's identification of it with Hochschild homology of tangle bimodule complexes (its
@@ -1315,8 +1319,8 @@ for Layer 5, `TauCeti/RingTheory/HochschildHomology/Graded/` for Layer 6 and
 | Foams, §0.10 | Graded balanced tensors over a graded base ring | §2.4 |
 | Foams, §§1.1–1.2, 2.8–2.12 | gl(N) evaluation, decompositions of closed webs into shifted empty webs and their transport, scalar change, circle algebras `A_{(a,N)}` with trace `ε_σ`, nilvalent circle decompositions | §§7.1–7.3 |
 | Foams, §§4.1–4.2, 7.2 | gl(N) and Bar-Natan 2-categories with closure-state 2-homs, shifts and `w_N`; disk categories `Can(b)` and planar insertion | §§7.1–7.5 |
-| GlNLinkHomologyFunctoriality, §§1.1–1.2, 7.1–7.2 | Shifted additive envelopes `Mat(b)` and complexes over the disk categories; the equivalence of the oriented Bar-Natan disk category with the gl(2) disk category; the comparison of gl(2) tangle complexes with Bar-Natan complexes up to signs on cube vertices | §§7.3, 7.5 |
-| EquivariantGlNLinkHomology, §§2.3, 3.2 | gl(N) tangle complexes over `Λ_N` and their invariance up to homotopy equivalence | §7.5 |
+| GlNLinkHomologyFunctoriality, §§7.1–7.2 | The equivalence of the oriented Bar-Natan disk category with the gl(2) disk category; the comparison of gl(2) tangle complexes with Bar-Natan complexes up to signs on cube vertices | §§7.3, 7.5 |
+| EquivariantGlNLinkHomology, §§1.5, 2.3, 3.2 | Shifted additive envelopes `Mat(b)` and complexes over the disk categories; gl(N) tangle complexes over `Λ_N` and their invariance up to homotopy equivalence | §7.5 |
 | KhovanovHomology, §§1.8, 2.2, 2.5–2.8 | Planar calculus with boundary, the quantum grading (`X` in degree `−2` on `A`), formal surface category modulo `S`, `T`, `4Tu`, grading, additive envelope | Conventions, §§5.1, 5.3 |
 | KhovanovHomology, §§3.6–3.7, 4.1, 4.4 | Formal complexes of open diagrams with planar insertion; closed evaluation and Frobenius normal form; local Reidemeister homotopies and cancellations | §§2.2, 5.3–5.4 |
 | HochschildHomologyAndHKR, §§1.1–1.2, 2.1–2.2, Layer 5 | Hochschild chains and cochains with bimodule coefficients, normalization, cup product | §6.1 |

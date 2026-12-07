@@ -10,9 +10,9 @@ import TauCeti.RingTheory.GlobalDimension
 It states, against the pinned Mathlib and Tau Ceti, the headline theorems of the roadmap that are
 statable there, each with `sorry`, with the definitions they need:
 
-* the circle-count calculus of crossingless matchings (README §§1.1–1.2): symmetry, `c(a,a) = n`,
-  the bound `c(a,b) ≤ n` with equality exactly for `a = b`, the triangle inequality, the parity
-  rule and a parity function, for the circle graph and circle count defined here;
+* the circle-count calculus of crossingless matchings (README §§1.1–1.2): `c(a,a) = n`, the
+  bound `c(a,b) ≤ n` with equality exactly for `a = b`, the triangle inequality, the parity rule
+  and a parity function, for the circle graph and circle count defined here;
 * the ungraded Hochschild homology of the dual numbers (README §6.3): over every commutative ring,
   `R ⊕ R/2R` in odd degrees and `R[2] ⊕ R` in positive even degrees, on Tau Ceti's normalized
   Hochschild complex, and the ranks over a field in characteristic other than `2` and in
@@ -53,12 +53,6 @@ def circleGraph {n : ℕ} (a b : PlanarMatching (2 * n)) : SimpleGraph (Fin (2 *
 /-- The **circle count** `c(a,b)`: the number of circles of `W(b)a` (README §1.1). -/
 noncomputable def circleCount {n : ℕ} (a b : PlanarMatching (2 * n)) : ℕ :=
   Nat.card (circleGraph a b).ConnectedComponent
-
-/-- The circle count is symmetric: `W(b)a` and `W(a)b` are reflections of each other
-(README §1.1). -/
-theorem circleCount_comm {n : ℕ} (a b : PlanarMatching (2 * n)) :
-    circleCount a b = circleCount b a := by
-  sorry
 
 /-- `W(a)a` has `n` circles, one for each arc of `a` (README §1.1). -/
 theorem circleCount_self {n : ℕ} (a : PlanarMatching (2 * n)) : circleCount a a = n := by
