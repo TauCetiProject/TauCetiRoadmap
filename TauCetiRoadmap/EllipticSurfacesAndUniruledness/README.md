@@ -5,10 +5,9 @@ field k. Its plurigenera are P_m(X) = h⁰(X, ω_X^(⊗m)) and its Hodge numbers
 h^(p,0)(X) = h⁰(X, Ω^p_X). This roadmap proves, in every dimension and every characteristic, that
 nonzero regular p-forms and pluricanonical forms pull back to nonzero forms along every dominant
 separable rational map between smooth projective varieties of the same dimension, so that P_m and
-h^(p,0) are birational invariants (Hartshorne, Theorem II.8.19 and Exercise II.8.8). It defines
-uniruled and separably uniruled varieties (Kollár, Definition IV.1.1) and proves the first headline
-theorem: **a separably uniruled smooth projective variety has P_m = 0 for every m ≥ 1** (Kollár,
-Corollary IV.1.11). In characteristic zero uniruled and separably uniruled agree, so a smooth
+h^(p,0) are birational invariants. It defines uniruled and separably uniruled varieties and proves
+the first headline theorem: **a separably uniruled smooth projective variety has P_m = 0 for every
+m ≥ 1**. In characteristic zero uniruled and separably uniruled agree, so a smooth
 projective variety with some P_m > 0 (m ≥ 1) is not uniruled, and it satisfies generic-point
 rigidity: if K ⊇ k is a field and φ : P¹_K → X is a morphism over k sending some K-point of P¹_K
 to a point lying over the generic point of X, then φ is constant. In positive characteristic the
@@ -21,7 +20,7 @@ birational invariants in every characteristic, and that the surface statements (
 are birational invariants, ruled surfaces have P_n = 0, a surface with some P_n > 0 is not
 separably uniruled) are the case n = 2 of the general ones. With the Castelnuovo–Zariski
 criterion it proves Zariski's form of Castelnuovo's theorem: **a separably unirational smooth
-projective surface is rational, in every characteristic** (Zariski 1958); in characteristic zero
+projective surface is rational, in every characteristic**; in characteristic zero
 every unirational surface is rational.
 
 The second part treats elliptic surfaces f : S → C over a smooth projective curve C of genus g, in
@@ -34,7 +33,7 @@ with aᵢ a local section of 𝕃^(⊗i), glued by changes of coordinates (globa
 aᵢ ∈ H⁰(C, 𝕃^(⊗i)), when C = P¹ or char k ∉ {2, 3}); the discriminant Δ is a nonzero section of
 𝕃^(⊗12), so deg Δ = 12χ(O_S), and Ogg's formula ord_p Δ = e(F_p) + δ_p identifies its local
 orders with the fibre Euler numbers corrected by the Swan conductor δ_p, which vanishes unless
-char k ∈ {2, 3} (Ogg 1967; T. Saito 1988). The functional j-invariant j = c₄³/Δ has degree at
+char k ∈ {2, 3}. The functional j-invariant j = c₄³/Δ has degree at
 most 12d. When d > 0, q = g, p_g = g − 1 + d and P_n = n(2g − 2 + d) + 1 − g for n ≥ 1 when
 2g − 2 + d > 0; over C = P¹ this reads q = 0 and p_g = d − 1. The second headline theorem, in
 every characteristic: if f : X → P¹ is a relatively minimal elliptic fibration, with or without a
@@ -78,9 +77,9 @@ Layer 4 combines these into the second headline.
 `Suggested.lean` states the invariants of smooth projective varieties and surfaces, the
 uniruledness predicates, the injectivity and birational invariance theorems in every dimension,
 the vanishing of plurigenera on separably uniruled varieties, generic-point rigidity, the surface
-statements q = P_2 = 0 for separably unirational surfaces, the Weierstrass weight and j-degree
-bounds over k[t], and the second headline for surfaces birational to a Jacobian elliptic surface
-over P¹ (stated through function fields). The elliptic-surface statements of §§3.1, 3.3–3.5,
+statements q = P_2 = 0 and rationality for separably unirational surfaces, the Weierstrass weight
+and j-degree bounds over k[t], and the second headline for surfaces birational to a Jacobian
+elliptic surface over P¹ (stated through function fields). The elliptic-surface statements of §§3.1, 3.3–3.5,
 3.7, §4.2 and the case of §4.1 without a section use the genus-one fibration carrier of
 NeronModelsAndSemistableAbelianVarietiesPartII §2.1 and are specified in this README.
 
@@ -122,7 +121,8 @@ NeronModelsAndSemistableAbelianVarietiesPartII §2.1 and are specified in this R
    along φ; this is equivalent to the existence of a representative whose underlying morphism is
    smooth on a dense open, and `Suggested.lean` uses the second form. A variety of dimension n is
    unirational (separably unirational) when it admits a dominant (separable) rational map from
-   P^n_k, equivalently from (P¹_k)^n. A surface is rational when it is birational over k to P²_k
+   P^n_k, equivalently from (P¹_k)^n. A surface is rational when it is birational over k to P²_k,
+   equivalently to P¹_k × P¹_k (Mathlib's `Scheme.BirationalOver`, the form `Suggested.lean` uses),
    and ruled over a curve C when it is birational over k to P¹ × C; P¹_k is Tau Ceti's
    `projectiveLine k`.
 6. **Uniruledness.** X integral of finite type over k is uniruled when there are an integral
@@ -268,7 +268,7 @@ H^n(X ×_k Y, pr₁*F ⊗ pr₂*G) ≅ ⊕_(p+q=n) H^p(X, F) ⊗_k H^q(Y, G), na
 Lemma 33.29.1, tag 0BED). SchemeAndStackFoundations does not state it, so it is built here. This is
 the statement that CrystallineCohomologyPartII (§6.8, and `gap:quasi-coherent-kunneth` in its
 supplier contract "From TauCetiRoadmap.SchemeAndStackFoundations") asks SchemeAndStackFoundations to
-provide; this section supplies it.
+provide; this section proves it.
 
 For schemes X, Y smooth over k prove Ω¹_(X×Y) ≅ pr₁*Ω¹_X ⊕ pr₂*Ω¹_Y, hence
 Ω^p_(X×Y) ≅ ⊕_(i+j=p) pr₁*Ω^i_X ⊗ pr₂*Ω^j_Y, ω_(X×Y) ≅ pr₁*ω_X ⊗ pr₂*ω_Y and
@@ -348,8 +348,9 @@ Let φ : X ⇢ Z be a dominant separable rational map of smooth projective varie
 that φ is smooth on a dense open subset of its domain, so dφ : φ*Ω¹_Z → Ω¹_X is injective with
 locally free cokernel there, and deduce that φ* is injective on every H⁰(Ω^p). When
 dim X = dim Z, φ is étale on a dense open, dφ is an isomorphism there, and φ* is also injective on
-every H⁰(ω^(⊗m)). Conclude `plurigenus_le_and_hodgeNumberZero_le_of_isDominant`: P_m(Z) ≤ P_m(X)
-when dim X = dim Z, and h^(p,0)(Z) ≤ h^(p,0)(X) always; and `plurigenus_eq_of_partialIso` and
+every H⁰(ω^(⊗m)). Conclude h^(p,0)(Z) ≤ h^(p,0)(X) always, and P_m(Z) ≤ P_m(X) when
+dim X = dim Z; `plurigenus_le_and_hodgeNumberZero_le_of_isDominant` states both inequalities in
+the case dim X = dim Z. Conclude also `plurigenus_eq_of_partialIso` and
 `hodgeNumberZero_eq_of_partialIso`: P_m and h^(p,0) are invariant under birational maps over k
 between smooth projective varieties of every dimension (Hartshorne, Theorem II.8.19 and
 Exercise II.8.8).
@@ -362,7 +363,8 @@ integral scheme does not vanish on a dense open set.
 
 The surface statements are the case n = 2: P_n, p_g and h^(1,0) are birational invariants of
 smooth projective surfaces (`plurigenus_eq_of_partialIso`, `hodgeOneZero_eq_of_partialIso`), and
-P_n(S) ≤ P_n(X), h^(1,0)(S) ≤ h^(1,0)(X) along a dominant separable rational map X ⇢ S of surfaces.
+P_n(S) ≤ P_n(X), h^(1,0)(S) ≤ h^(1,0)(X) along a dominant separable rational map X ⇢ S of surfaces
+(`plurigenus_le_and_hodgeOneZero_le_of_isDominant`).
 
 **Checks.**
 
@@ -444,8 +446,9 @@ HilbertModularSurfaces consumes it from the same place.
 
 **Theorem (Castelnuovo; Zariski in positive characteristic).** A separably unirational smooth
 projective surface S over k is rational, in every characteristic (Zariski 1958; Liedtke,
-Theorem 9.2). In characteristic zero every dominant rational map is separable, so every
-unirational surface is rational.
+Theorem 9.2): `birationalOver_of_separablyUnirational`, with rationality as birationality over k
+to P¹ × P¹ (Convention 5). In characteristic zero every dominant rational map is separable, so
+every unirational surface is rational.
 
 Prove `irregularity_eq_zero_and_plurigenus_two_eq_zero_of_separablyUnirational`: q(S) = 0 and
 P_2(S) = 0, and conclude by the criterion. Let P¹ × P¹ ⇢ S be dominant and separable.
@@ -469,7 +472,7 @@ be positive.
 
 **Checks.**
 
-- The Fermat quartic in characteristic three is unirational (K3Surfaces, Layer 0 summary; Shioda
+- The Fermat quartic in characteristic three is unirational (K3Surfaces, Layer 0, Examples; Shioda
   1974 for Fermat surfaces of degree p^ν + 1 in characteristic p) with p_g = 1, so it is not
   rational; the dominant map P² ⇢ S is inseparable and kills its two-form. The separability
   hypothesis is necessary in positive characteristic, and Zariski's surfaces z^p = f(x, y) give
@@ -548,15 +551,14 @@ smoothness).
 
 ### 2.3 Plurigenera of separably uniruled varieties
 
-Prove `plurigenus_eq_zero_of_isSeparablyUniruled` and its contrapositive
-`not_isSeparablyUniruled_of_plurigenus_pos`: a separably uniruled smooth projective variety X has
-P_m(X) = 0 for every m ≥ 1 (Kollár, Corollary IV.1.11); so if P_m(X) > 0 for some m ≥ 1, X is not
-separably uniruled. In characteristic zero, `not_isUniruled_of_plurigenus_pos`: if P_m(X) > 0 for
-some m ≥ 1, X is not uniruled.
+Prove `plurigenus_eq_zero_of_isSeparablyUniruled`: a separably uniruled smooth projective variety
+X has P_m(X) = 0 for every m ≥ 1 (Kollár, Corollary IV.1.11); so, by contraposition, if P_m(X) > 0
+for some m ≥ 1, X is not separably uniruled. In characteristic zero,
+`not_isUniruled_of_plurigenus_pos`: if P_m(X) > 0 for some m ≥ 1, X is not uniruled.
 
 The first statement is §1.3 applied to the map in the definition of separable uniruledness. In
-characteristic zero apply §2.2. For surfaces: `not_isUniruled_of_geometricGenus_pos`, p_g(S) > 0
-implies S is not uniruled in characteristic zero.
+characteristic zero apply §2.2. For surfaces, the case n = 2, m = 1: p_g(S) > 0 implies S is not
+uniruled in characteristic zero.
 
 **Checks.**
 
@@ -573,7 +575,7 @@ implies S is not uniruled in characteristic zero.
 ### 2.4 Generic-point rigidity
 
 Prove `eq_const_of_plurigenus_pos`, in characteristic zero: let X be a smooth projective variety
-of dimension n ≥ 1 with P_m(X) > 0 for some m ≥ 1, K ⊇ k a field, x : Spec K → X a morphism over k
+of dimension n with P_m(X) > 0 for some m ≥ 1, K ⊇ k a field, x : Spec K → X a morphism over k
 whose image is the generic point of X, and φ : P¹_K → X a morphism over k with φ(t₀) = x for some
 section t₀ of P¹_K → Spec K. Then φ is the constant map P¹_K → Spec K → X through x. The surface
 case with p_g(S) > 0 is n = 2, m = 1.
@@ -906,8 +908,9 @@ Combine §3.7 (deg j ≤ 12 χ(O_X) and p_g(X) ≥ χ(O_X) − 1) with Layers 1�
 characteristic: §3.6's bound needs only that c₄ is regular, and §3.7's canonical bundle formula
 includes the wild fibres of characteristics 2 and 3 through the torsion T. For X birational to
 a Jacobian elliptic surface over P¹, given by its function field and the Weierstrass curve over
-k(t) of the generic fibre, this is `le_eulerCharStructureSheaf_and_le_geometricGenus_of_j`; by
-§1.4 no relative minimality hypothesis is needed there.
+k(t) of the generic fibre, this is `le_eulerCharStructureSheaf_and_le_geometricGenus_of_j`, whose
+isomorphism of function fields is over k through `functionFieldAlgebraMap`, the structure map
+k → k(S); by §1.4 no relative minimality hypothesis is needed there.
 
 The main application takes X to be the smooth relatively minimal model of a genus-one curve
 z² = g(x) over k(t), with g a binary quartic over k(t). The GenusOneCurvesAndJacobians roadmap, a
@@ -931,16 +934,14 @@ construction.
 
 ### 4.2 Rational, K3 and properly elliptic Jacobian surfaces over P¹
 
-For a Jacobian elliptic surface (f, O) over P¹ prove:
+Let (f, O) be a Jacobian elliptic surface over P¹ with d ≥ 1. If d = 1, S is rational, by
+NeronModelsAndSemistableAbelianVarietiesPartII §6.1 (its Hodge degree is d, since 𝕃 = L⁻¹ by
+Convention 8). Prove:
 
-- d = 1 implies S is rational: q = 0 and P_2 = 0 by §3.4, then Castelnuovo–Zariski (§1.5). This is
-  the rationality of Hodge-degree-one Jacobians that NeronModelsAndSemistableAbelianVarietiesPartII
-  §6.1 also records, with the same proof.
 - d = 2 implies S satisfies K3Surfaces' `IsAlgebraicK3`: ω_S ≅ O_S and H¹(S, O_S) = 0 by §3.4, and
   ⋀²Ω¹ = ω (Convention 3).
 - d ≥ 3 implies p_g = d − 1 ≥ 2, K_S = (d − 2)F with F a fibre, and S is not separably uniruled.
-- Conversely, d is determined by χ(O_S), so the three cases are distinguished by p_g ∈ {0}, {1},
-  {≥ 2}.
+- Conversely, p_g = d − 1 (§3.4), so the three cases are distinguished by p_g ∈ {0}, {1}, {≥ 2}.
 
 **Checks.**
 
@@ -949,8 +950,8 @@ For a Jacobian elliptic surface (f, O) over P¹ prove:
 - The canonical class of a d = 2 surface is trivial, not merely numerically trivial, because 𝕃 ≅ O(2)
   and ω_(P¹) ⊗ 𝕃 ≅ O; an Enriques surface has K numerically trivial but nontrivial.
 
-*Needs:* §§1.5, 3.1, 3.4; K3Surfaces §0.1 (`IsAlgebraicK3`); NeronModelsAndSemistableAbelianVarietiesPartII
-§6.1.
+*Needs:* §§2.3, 3.1, 3.4; K3Surfaces §0.1 (`IsAlgebraicK3`); NeronModelsAndSemistableAbelianVarietiesPartII
+§6.1 (the case d = 1).
 
 ### Examples
 
@@ -967,11 +968,6 @@ Layers 1–3; K3Surfaces §0.1; NeronModelsAndSemistableAbelianVarietiesPartII �
   minimality, `ratFuncMapDegree` and the functional j-invariant), §3.2 (`HasWeightAtMost`, reduction
   to short form), §3.3 (the Weierstrass model), §3.4 (χ(O_S) = d) and §3.7 (fibrations without a
   section). Applications of its quartic j-maps use §4.1 here to conclude non-uniruledness.
-- CrystallineCohomologyPartII §6.8 asks SchemeAndStackFoundations for the quasi-coherent Künneth
-  formula (`gap:quasi-coherent-kunneth`); §0.4 proves it.
-- K3SurfacesAndSymplecticBoundedness, Part II §birational-surface-forms, asks
-  SchemeAndStackFoundations for the birational invariance of two-forms and their vanishing on ruled
-  surfaces (`gap:ruled-surface-two-forms`); §§1.2–1.3 prove them.
 
 ## Scope and ownership
 
@@ -989,13 +985,15 @@ every dimension (Layer 2); Jacobian elliptic surfaces over an arbitrary curve in
 characteristic, Weierstrass data (glued and split) and models for every degree of the fundamental
 line bundle, the invariants of Jacobian elliptic surfaces, the global discriminant count with
 Ogg's local formula, the functional j-invariant and the bound deg j ≤ 12χ, and the bounds for
-elliptic fibrations without a section (Layer 3); the j-degree theorem and the rational/K3/properly
-elliptic trichotomy over P¹ in every characteristic (Layer 4).
+elliptic fibrations without a section (Layer 3); the j-degree theorem, and for Jacobian elliptic
+surfaces over P¹ with d ≥ 1 the K3 case d = 2, the properly elliptic case d ≥ 3 and the
+distinction of the three cases by p_g, in every characteristic (Layer 4).
 
 **Consumed, not restated.** The genus-one fibration carrier, the Kodaira fibre classification and
 geometric realization, the canonical bundle formula, the degree of the Hodge line, the
 rational-surface blowup prerequisites, the d = 1 Weierstrass construction over P¹, the regular
-minimal Jacobian fibration and the Castelnuovo–Zariski criterion are
+minimal Jacobian fibration, the Castelnuovo–Zariski criterion and the rationality of Jacobian
+elliptic surfaces over P¹ with d = 1 (the case d = 1 of §4.2) are
 NeronModelsAndSemistableAbelianVarietiesPartII's (§§2.1, 2.3, 2.5, 4.0–4.2, 4.10–4.14, 4.17, 6.1).
 The elliptic conductor, its Swan part, the special-fibre component count and Ogg's formula
 v(Δ_min) = f + m − 1 in every residue characteristic are NeronModelsAndSemistableAbelianVarieties
@@ -1009,8 +1007,7 @@ GenericDoublePointInterpolation §2.0.
 
 **Corollaries elsewhere.** HilbertModularSurfaces §5.1 states the complex surface case of the
 birational invariance of the plurigenera for its minimal-model API; it is the case n = 2,
-k = ℂ of §1.2. NeronModelsAndSemistableAbelianVarietiesPartII §6.1 records the rationality of
-Hodge-degree-one Jacobian elliptic surfaces over P¹, the case d = 1 of §4.2.
+k = ℂ of §1.2.
 
 **Not owned here.** The Enriques–Kodaira classification, the Kodaira dimension, minimal models and
 Castelnuovo's contractibility criterion (over ℂ these are HilbertModularSurfaces §§5.1–5.2);
@@ -1031,7 +1028,7 @@ Layer 3).
 `AlgebraicGeometry.Scheme`, `Scheme.Over`, `SmoothOfRelativeDimension`, `Smooth`, `Etale`,
 `GeometricallyIntegral`, `IsProper`, `IsIntegral`, `IsDominant`, `genericPoint`, `Limits.pullback`;
 `Scheme.RationalMap`, `Scheme.PartialMap`, `RationalMap.IsDominant`, `RationalMap.comp`,
-`Scheme.PartialIso`, `PartialIso.IsOver`, `Scheme.Birational`
+`Scheme.PartialIso`, `PartialIso.IsOver`, `Scheme.Birational`, `Scheme.BirationalOver`
 (`Mathlib/AlgebraicGeometry/Birational/`); `UniversallyClosed.eq_valuativeCriterion`;
 `topologicalKrullDim`; `WeierstrassCurve` with `c₄`, `c₆`, `Δ`, `j`, `VariableChange`,
 `IsMinimal` and `minimal` (`Mathlib/AlgebraicGeometry/EllipticCurve/`); `RatFunc`, `RatFunc.num`,
@@ -1067,7 +1064,8 @@ point blowup. §4.1, the splitting R¹f_*O = L ⊕ T and the canonical bundle fo
 construction over P¹, generalized in §3.3. §4.16, quasi-elliptic fibrations occur only in
 characteristics 2 and 3. §4.17, the regular minimal Jacobian fibration with its zero
 section. §6.1, the Castelnuovo–Zariski criterion: a smooth projective surface over an algebraically
-closed field is rational iff H¹(O) = H⁰(ω^(⊗2)) = 0.
+closed field is rational iff H¹(O) = H⁰(ω^(⊗2)) = 0; and the rationality of a relatively minimal
+Jacobian elliptic surface over P¹ with Hodge degree one (d = 1), used in §4.2.
 
 ### From NeronModelsAndSemistableAbelianVarieties
 
@@ -1100,7 +1098,7 @@ output, the local minimal discriminant and its valuation.
 
 ### From K3Surfaces and EnriquesSurfaces
 
-K3Surfaces §0.1: `IsAlgebraicK3`, and the Layer 0 statement that the Fermat quartic in
+K3Surfaces §0.1: `IsAlgebraicK3`, and Layer 0, Examples: the Fermat quartic in
 characteristic three is unirational with Picard number 22 (used in Checks). EnriquesSurfaces,
 Conventions: p_g = 0, h¹(O) = 0 and K^(⊗2) ≅ O with K nontrivial, so P_2 = 1 (used in Checks).
 
@@ -1154,7 +1152,7 @@ field of characteristic zero is smooth on a dense open subset of the source.
   converse; §2.3).
 - Christian Liedtke, *Algebraic surfaces in positive characteristic*, in Birational Geometry,
   Rational Curves, and Arithmetic, Simons Symposia, Springer, 2013, 229–292;
-  [arXiv:0912.4291v4](https://arxiv.org/abs/0912.4291v4). Theorem 4.6, p. 22
+  [arXiv:0912.4291v4](https://arxiv.org/abs/0912.4291v4). Theorem 4.6, p. 21
   (Castelnuovo–Zariski), Theorem 9.2 and its proof, p. 38 (separably unirational surfaces are
   rational); §1.5.
 - Rick Miranda, *The Basic Theory of Elliptic Surfaces*, Dottorato di Ricerca in Matematica, ETS

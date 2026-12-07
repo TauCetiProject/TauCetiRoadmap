@@ -26,8 +26,8 @@ Stated here:
   rational map `X ⇢ Z` of smooth projective varieties of the same dimension, and birational
   invariance of `P_m` and `h^(p,0)` in every dimension (README §1.2); birational invariance of
   `q` and `χ(O)` for surfaces (README §1.4);
-* `q = P_2 = 0` for a separably unirational surface, the input to Zariski's rationality theorem
-  (README §1.5);
+* `q = P_2 = 0` for a separably unirational surface, and Zariski's theorem that such a surface is
+  rational, birational over `k` to `ℙ¹ × ℙ¹` (README §1.5);
 * uniruled and separably uniruled schemes (README §2.1), their agreement in characteristic
   zero for integral schemes locally of finite type (README §2.2), the vanishing of the
   plurigenera of a separably uniruled smooth projective variety and non-uniruledness from a
@@ -43,7 +43,7 @@ Stated here:
   than `12m`, then `χ(O_S) ≥ m + 1` and `p_g(S) ≥ m`. Since `χ(O)` and `p_g` are birational
   invariants, no relative minimality hypothesis is needed.
 
-The statements of README §§3.1, 3.3–3.5 and 3.7 and the fibrations without a section in
+The statements of README §§3.1, 3.3–3.5, 3.7 and 4.2 and the fibrations without a section in
 README §4.1 are specified in the README only: they need the genus-one fibration carrier of
 NeronModelsAndSemistableAbelianVarietiesPartII §2.1, with its relative minimality (which needs
 intersection numbers on a surface), and the functional `j`-invariant of a fibration without a
@@ -208,8 +208,8 @@ theorem eulerCharStructureSheaf_eq_of_partialIso [IsAlgClosed k] {S' : Scheme.{u
 variable {k S} in
 /-- **Separably unirational surfaces** (README §1.5). If a smooth projective surface `S` admits a
 dominant separable rational map from `ℙ¹ × ℙ¹`, represented by a partial map whose underlying
-morphism is smooth, then `q(S) = 0` and `P_2(S) = 0`; by the Castelnuovo–Zariski criterion `S` is
-rational (Zariski 1958). -/
+morphism is smooth, then `q(S) = 0` and `P_2(S) = 0`, the input to the Castelnuovo–Zariski
+criterion in `birationalOver_of_separablyUnirational`. -/
 theorem irregularity_eq_zero_and_plurigenus_two_eq_zero_of_separablyUnirational [IsAlgClosed k]
     [IsSmoothProjectiveSurface k S] [Smooth (S ↘ Spec (.of k))]
     (f : (Limits.pullback (projectiveLine k ↘ Spec (.of k))
@@ -218,6 +218,22 @@ theorem irregularity_eq_zero_and_plurigenus_two_eq_zero_of_separablyUnirational 
     (hf : f.hom ≫ (S ↘ Spec (.of k)) =
       f.domain.ι ≫ Limits.pullback.snd _ _ ≫ (projectiveLine k ↘ Spec (.of k))) :
     irregularity k S = 0 ∧ plurigenus k S 2 = 0 := by
+  sorry
+
+variable {k S} in
+/-- **Zariski's rationality theorem** (README §1.5; Zariski 1958; Liedtke, Theorem 9.2). A smooth
+projective surface `S` over an algebraically closed field of any characteristic that admits a
+dominant separable rational map from `ℙ¹ × ℙ¹`, represented by a partial map whose underlying
+morphism is smooth, is rational: it is birational over `k` to `ℙ¹ × ℙ¹`, equivalently to `ℙ²`. -/
+theorem birationalOver_of_separablyUnirational [IsAlgClosed k] [IsSmoothProjectiveSurface k S]
+    (f : (Limits.pullback (projectiveLine k ↘ Spec (.of k))
+      (projectiveLine k ↘ Spec (.of k))).PartialMap S)
+    (hdom : IsDominant f.hom) (hsm : Smooth f.hom)
+    (hf : f.hom ≫ (S ↘ Spec (.of k)) =
+      f.domain.ι ≫ Limits.pullback.snd _ _ ≫ (projectiveLine k ↘ Spec (.of k))) :
+    Scheme.BirationalOver (S ↘ Spec (.of k))
+      (Limits.pullback.snd (projectiveLine k ↘ Spec (.of k)) (projectiveLine k ↘ Spec (.of k)) ≫
+        (projectiveLine k ↘ Spec (.of k))) := by
   sorry
 
 /-! ## Layer 2: uniruledness -/
@@ -258,13 +274,6 @@ theorem plurigenus_eq_zero_of_isSeparablyUniruled [IsAlgClosed k] {n : ℕ}
     (h : IsSeparablyUniruled k S) {m : ℕ} (hm : 1 ≤ m) : plurigenus k S m = 0 := by
   sorry
 
-/-- A smooth projective variety with a positive plurigenus is not separably uniruled
-(README §2.3). -/
-theorem not_isSeparablyUniruled_of_plurigenus_pos [IsAlgClosed k] {n : ℕ}
-    [IsSmoothProjectiveVariety k S n] [Smooth (S ↘ Spec (.of k))] {m : ℕ} (hm : 1 ≤ m)
-    (h : 0 < plurigenus k S m) : ¬ IsSeparablyUniruled k S := by
-  sorry
-
 /-- In characteristic zero, a smooth projective variety with a positive plurigenus is not
 uniruled (README §2.3). -/
 theorem not_isUniruled_of_plurigenus_pos [IsAlgClosed k] [CharZero k] {n : ℕ}
@@ -272,19 +281,12 @@ theorem not_isUniruled_of_plurigenus_pos [IsAlgClosed k] [CharZero k] {n : ℕ}
     (h : 0 < plurigenus k S m) : ¬ IsUniruled k S := by
   sorry
 
-/-- In characteristic zero, a smooth projective surface with `p_g > 0` is not uniruled
-(README §2.3). -/
-theorem not_isUniruled_of_geometricGenus_pos [IsAlgClosed k] [CharZero k]
-    [IsSmoothProjectiveSurface k S] [Smooth (S ↘ Spec (.of k))]
-    (h : 0 < geometricGenus k S) : ¬ IsUniruled k S := by
-  sorry
-
 /-- **Generic-point rigidity** (README §2.4). Over an algebraically closed field of
-characteristic zero, let `S` be a smooth projective variety of dimension `n ≥ 1` with
+characteristic zero, let `S` be a smooth projective variety of dimension `n` with
 `P_m(S) > 0` for some `m ≥ 1`, `K ⊇ k` a field, `x : Spec K → S` a point over the generic point
 of `S`, and `φ : ℙ¹_K → S` a morphism over `k` sending some `K`-point `t₀` of `ℙ¹_K` to `x`. Then
 `φ` is constant with value `x`. -/
-theorem eq_const_of_plurigenus_pos [IsAlgClosed k] [CharZero k] {n : ℕ} (hn : 1 ≤ n)
+theorem eq_const_of_plurigenus_pos [IsAlgClosed k] [CharZero k] {n : ℕ}
     [IsSmoothProjectiveVariety k S n] [Smooth (S ↘ Spec (.of k))] [IsIntegral S]
     {m : ℕ} (hm : 1 ≤ m) (h : 0 < plurigenus k S m) (K : Type u) [Field K] [Algebra k K]
     (x : Spec (.of K) ⟶ S) (hx : ∀ p, x.base p = genericPoint S)
