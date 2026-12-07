@@ -5,12 +5,22 @@ public import Mathlib
 /-!
 # Horizon thermodynamics, boundary bits, and Unruh temperature: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's target
-definitions and kinematic/algebraic identities against Mathlib, with proofs left as `sorry`.
-Operator-algebraic KMS and wedge theorems (`TauCeti.CStarAction.IsKMSState`,
-`VonNeumannAlgebras` `V10.KMS`, and Bisognano–Wichmann / de Sitter thermal state statements)
-depend on `VonNeumannAlgebras` / `RelativisticQuantumFieldTheory` and are not statable from
-Mathlib alone.
+The roadmap is `README.md`; this file is not the roadmap.
+
+## Headline targets not statable from `Mathlib` alone
+
+The physical headline target of Layer 1 — that the restriction of the vacuum state of a free
+scalar net (`RelativisticQuantumFieldTheory`) to the right-wedge algebra is a KMS state at
+inverse temperature `2π` for the boost flow (equivalently `β = 2π / a` in proper time along the
+worldline of acceleration `a`) — requires:
+- `TauCeti.CStarAction.IsKMSState` (`TauCeti/Analysis/CStarAlgebra/Action/KMS/Basic.lean`),
+- `VonNeumannAlgebras` (`V10.KMS`, strip characterization of KMS states), and
+- the free scalar net from `RelativisticQuantumFieldTheory`.
+
+None of those carriers can be imported from `Mathlib` alone, and neither `VonNeumannAlgebras` nor
+`RelativisticQuantumFieldTheory` currently states the wedge thermal-state theorem on `main`.
+Accordingly, the declarations below formalize the supporting kinematic and algebraic checks
+(`Conventions` and `Checks` in `README.md`) against `Mathlib`, with proofs left as `sorry`.
 -/
 
 @[expose] public section
@@ -19,7 +29,7 @@ namespace TauCetiRoadmap.HorizonThermodynamicsAndUnruh
 
 open Real Complex
 
-/-! ## Layer 1: Rindler worldline and Unruh temperature (natural units `ħ = c = k_B = 1`) -/
+/-! ## Layer 1 checks: Rindler worldline and Unruh inverse-temperature scale (`ħ = c = k_B = 1`) -/
 
 /-- Minkowski time coordinate `t(τ) = sinh(a τ) / a` of a uniformly accelerated observer. -/
 noncomputable def rindlerTime (a τ : ℝ) : ℝ := Real.sinh (a * τ) / a
@@ -27,9 +37,8 @@ noncomputable def rindlerTime (a τ : ℝ) : ℝ := Real.sinh (a * τ) / a
 /-- Minkowski space coordinate `x(τ) = cosh(a τ) / a` of a uniformly accelerated observer. -/
 noncomputable def rindlerSpace (a τ : ℝ) : ℝ := Real.cosh (a * τ) / a
 
-/-- `README.md`, Layer 1, `1.1`: hyperbolic Rindler hyperbola identity `x(τ)² - t(τ)² = 1 / a²`
-for `a ≠ 0`. -/
-theorem rindlerSpace_sq_sub_rindlerTime_sq {a : ℝ} (ha : a ≠ 0) (τ : ℝ) :
+/-- `README.md`, Layer 1, `1.1`: hyperbolic Rindler hyperbola identity `x(τ)² - t(τ)² = 1 / a²`. -/
+theorem rindlerSpace_sq_sub_rindlerTime_sq (a τ : ℝ) :
     rindlerSpace a τ ^ 2 - rindlerTime a τ ^ 2 = 1 / a ^ 2 := by
   sorry
 
@@ -39,8 +48,8 @@ theorem rindlerVelocity_norm {a : ℝ} (ha : a ≠ 0) (τ : ℝ) :
     deriv (rindlerTime a) τ ^ 2 - deriv (rindlerSpace a) τ ^ 2 = 1 := by
   sorry
 
-/-- `README.md`, Layer 1, `1.1`: constant proper acceleration `a` for `a ≠ 0`. -/
-theorem rindlerAcceleration_norm {a : ℝ} (ha : a ≠ 0) (τ : ℝ) :
+/-- `README.md`, Layer 1, `1.1`: constant proper acceleration `a`. -/
+theorem rindlerAcceleration_norm (a τ : ℝ) :
     deriv (deriv (rindlerSpace a)) τ ^ 2 - deriv (deriv (rindlerTime a)) τ ^ 2 = a ^ 2 := by
   sorry
 
@@ -82,7 +91,7 @@ theorem unruhTemperature_mul_period {a : ℝ} (ha : a ≠ 0) :
 theorem unruhTemperature_pos {a : ℝ} (ha : 0 < a) : 0 < unruhTemperature a := by
   sorry
 
-/-! ## Layer 2: Boundary bits and Bekenstein–Hawking area law (units `k_B = 1`) -/
+/-! ## Layer 2 checks: Boundary bits and Bekenstein–Hawking area law (units `k_B = 1`) -/
 
 /-- Area `4 ℓ² log 2` of one boundary bit in terms of characteristic length `ℓ`. -/
 noncomputable def bitAreaOfLength (ℓ : ℝ) : ℝ := 4 * ℓ ^ 2 * Real.log 2
@@ -108,7 +117,7 @@ theorem bekensteinHawkingEntropy_eq_iff {ℓ r : ℝ} (hℓ : ℓ ≠ 0) {N : �
       r ^ 2 = bitAreaOfLength ℓ := by
   sorry
 
-/-! ## Layer 3: Horizon bit energy and Gibbons–Hawking / Clausius relation (explicit `kB, G, hbar, c, H`) -/
+/-! ## Layer 3 checks: Horizon bit energy and Gibbons–Hawking / Clausius relation -/
 
 /-- Squared Planck length `ℓ_P² = G ħ / c³`. -/
 noncomputable def planckLengthSq (G hbar c : ℝ) : ℝ := G * hbar / c ^ 3
@@ -133,9 +142,9 @@ theorem areaEntropy_bitArea {kB G hbar c : ℝ} (hG : G ≠ 0) (hhb : hbar ≠ 0
     areaEntropy kB G hbar c (bitArea G hbar c) = kB * Real.log 2 := by
   sorry
 
-/-- `README.md`, Layer 3, `3.2`: Clausius density identity `T_GH · dS/dA = H c³ / (8 π G)`
-(`kB, G, hbar ≠ 0`). -/
-theorem clausius_density {kB G hbar c H : ℝ} (hkB : kB ≠ 0) (hG : G ≠ 0) (hhb : hbar ≠ 0) :
+/-- `README.md`, Layer 3, `3.2`: Clausius slope identity `T_GH · (k_B c³ / (4 G ħ)) = H c³ / (8 π G)`
+(`kB, hbar ≠ 0`). -/
+theorem clausius_density {kB G hbar c H : ℝ} (hkB : kB ≠ 0) (hhb : hbar ≠ 0) :
     gibbonsHawkingTemperature kB hbar H * (kB * c ^ 3 / (4 * G * hbar)) =
       H * c ^ 3 / (8 * Real.pi * G) := by
   sorry
