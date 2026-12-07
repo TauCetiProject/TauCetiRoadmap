@@ -1085,7 +1085,7 @@ reviewers, can act on it without guessing.
   Checks, with a paragraph beginning `*Needs:*`; a section whose targets use different inputs may
   give one per target, and needs them all. Tooling reads these lines, so write each reference in a
   form it knows: the roadmap's own section ids (`§2.1`, `§§2.1–2.3`) and layers (`Layer 1`), and
-  for another roadmap its name and an id or layer (`AdicSpaces §0.5`, `SeibergWittenTheory SW3.4`,
+  for another roadmap its name and an id or layer (`AdicSpaces §0.5`, `SeibergWittenTheory §3.4`,
   `StableReduction Layer 2`). `Mathlib …` and `Tau Ceti …` name library material and create no
   dependency; end such a run with `;` before the next reference. A reference that is negated or
   names a consumer (`no Layer 6 input`, `used by §4.5`) is not a need. An alternative ("§2.1 or
