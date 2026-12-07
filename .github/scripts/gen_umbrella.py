@@ -49,8 +49,8 @@ everything that this needs, read from the READMEs:
   `Section` is about those (`§§2.1–2.3 use Layers 0–1`), one that names none about those of the
   clause before it in its sentence, or else about every section of the layer; a clause that names
   the layer's sections in more than one list (`§2.4 uses §2.1`) holds them. A held item is written
-  `[~]` with a `held:` clause, unless the file records it `[x]`. The rest of the text (statements,
-  routes, checks, examples, remarks) needs nothing.
+  `[~]` with a `held:` clause, unless the file records it `[x]` or `[~]`. The rest of the text
+  (statements, routes, checks, examples, remarks) needs nothing.
 - A layer that has sections is not an item: no pull request completes it as such, it is
   done when its sections are. A need of it is a need of each of its sections (and of the
   sections of the layers nested in it); a unit's need of the layer it is in creates
@@ -179,6 +179,7 @@ import textwrap
 import tomllib
 
 from section_fingerprints import FP_RULE_LINE, FP_SHOWN, Fingerprints
+from roadmap_ids import Ids
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROADMAP_DIR = "TauCetiRoadmap"
@@ -1365,6 +1366,18 @@ class Roadmap:
             w = w.parent
         return w
 
+    def layer_spans(self) -> list[tuple[int, int]]:
+        """(line, last line) of every layer, in order: the structural layers and the lettered layer
+        headings (`Layer A`, `layer_heading_id`), whose text runs to the next heading of the same or a
+        higher level. The spans nest."""
+        spans = {u.line: u.end for u in self.units().values() if u.kind == "layer"}
+        heads = self.heading_rows()
+        for i, (no, lvl) in enumerate(heads):
+            ident = layer_heading_id(HEADING.match(self.readme.lines[no - 1]).group(2))
+            if ident and not has_digit(ident) and no not in spans:
+                spans[no] = next((nxt - 1 for nxt, nl in heads[i + 1:] if nl <= lvl), len(self.readme.lines))
+        return sorted(spans.items())
+
     def contents(self, layer: Unit) -> list[Unit]:
         """The units a layer contains: the structural units in its text that no other layer in
         it holds (a layer nested in it stands for its own sections)."""
@@ -1604,7 +1617,7 @@ def _blank(m: re.Match) -> str:
 # what joins two references of one list: commas, a joining word, another roadmap's name, a sign
 REF_JOIN = re.compile(r"[\s,*]*(?:(?P<word>and|or|&)\s+)?(?:[A-Z][\w-]*\s+)?(?:§§?\s?|Sections?\s+|[Ll]ayers?\s+)?")
 GAP_ASIDE = re.compile(r"\([^()]*\)|[()]")
-SECTION_ID = r"(?=[0-9A-Za-z.]*\d)[0-9A-Za-z](?:[0-9A-Za-z.]*[0-9A-Za-z])?"
+SECTION_ID = r"(?=[0-9A-Za-z.]*\d)[0-9A-Za-z](?:[0-9A-Za-z.]*[0-9A-Za-z])?" + COLON
 SECTION_RUN = re.compile(r"(?:§§?|\bSections?\b)\s?" + SECTION_ID + r"(?:\s*(?:,|\band\b|\bor\b|&|–|-)\s*(?:§\s?)?"
                          + SECTION_ID + ")*")
 
@@ -1848,6 +1861,9 @@ class Tree:
     def __init__(self, root: pathlib.Path, gone=()):
         self.root = root
         self.roadmaps, self.shadowed, self.problems = read_tree(root)
+        ids = Ids(root).by_rel
+        self.id_of: dict[Roadmap, str] = {rm: ids[rm.rel].id if rm.rel in ids else rm.name
+                                          for rm in [*self.roadmaps.values(), *self.shadowed.values()]}
         self.active = {n for n, r in self.roadmaps.items() if not r.completed}
         self.names = set(self.roadmaps)
         self.gone = set(gone) - self.names       # names of roadmaps another commit had (`unknown_names`)
@@ -2074,7 +2090,8 @@ def read_state(path: pathlib.Path) -> dict[str, tuple[str, list[str]]]:
     """slug -> (mark, clauses) of each item of an existing target list: its mark (` `, `x`, `X` or
     `~`) and the clauses of its trailing group that the generator does not write, in their order.
     They record what an operator knows (`[x]`, `[~]`, `partial: #N`) and survive regeneration. The
-    `[~]` of an item with a `held:` clause is the generator's, not recorded: it is read as `[ ]`."""
+    `[~]` of an item with a `held:` clause is the generator's, not recorded: it is read as `[ ]`;
+    a recorded `[~]` is written without one (`item`)."""
     state: dict[str, tuple[str, list[str]]] = {}
     if not path.is_file():
         return state
@@ -2940,7 +2957,8 @@ class Goal:
 
     def name_units(self, all_keys) -> None:
         """Each unit's (kind, id), from its README alone (`Roadmap.unit_name`); only a line that names
-        no id resolving to it is named by the id it is cited by."""
+        no id resolving to it is named by the id it is cited by. A slug starts with the roadmap's id
+        (`roadmap_ids.py`), which archival keeps, so a section has one key in every list."""
         self.name, self.aliases = {}, {}
         self.naming = collections.Counter({"alias": 0, "ordinal": 0, "cited": 0})
         slugs = {}
@@ -2951,7 +2969,7 @@ class Goal:
                 key, how = max(pool, key=lambda k: (len(pool[k]), k)), "cited"
             self.naming[how] += 1
             self.name[u], self.aliases[u] = key, aliases
-            slug = make_slug(u.roadmap.name, *key)
+            slug = make_slug(self.tree.id_of[u.roadmap], *key)
             if not valid_slug(slug):
                 raise SystemExit(f"{u.roadmap.rel}/README.md:{u.line}: the item's name {slug!r} is not a "
                                  "valid slug")
@@ -3198,7 +3216,7 @@ class Goal:
             clauses.append(f"serves: {shown}" + (f" and {more} more" if more > 0 else ""))
         mark, kept = self.state.get(self.slug[u], (" ", []))
         clauses += kept                       # recorded in the file, kept by slug, before `needs:`
-        if self.holds.get(u) and mark not in "xX":
+        if self.holds.get(u) and mark not in "xX~":
             mark = "~"
             clauses.append("held: " + ", ".join(self.holds[u]))
         clauses.append(f"fp: {self.tree.fingerprint(u)[:FP_SHOWN]}")
