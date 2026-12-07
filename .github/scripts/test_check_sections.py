@@ -508,6 +508,26 @@ Kato §1.4 and the bound, 1.3.
             self.assertEqual([f.text for f in cs.findings(root, {"TauCetiRoadmap/Alpha"}, 8000)], [], label)
 
 
+    def test_slug_lost(self) -> None:
+        # against a commit where a cited slug named a unit of the README, a change that leaves it naming none
+        # loses that need, an error even without --strict; a slug that named nothing then stays a warning
+        text = "# Roadmap: alpha\n\n### 1.1 Consumer\n\n*Needs:* *local-target*; *never-defined*.\n\n" \
+               "### 1.2 Supplier (*local-target*)\n\n*Needs:* none.\n"
+        root = self.tree("slug-lost", {"Alpha": text})
+        run, env = self.command(root)
+        self.commit(root, env)
+        self.write(root, "Alpha", text.replace("(*local-target*)", "(*renamed-target*)"))
+        for args in (("--base", "HEAD"), ("--base", "HEAD", "--strict")):
+            code, output = run(*args)
+            self.assertEqual(code, 1, output)
+            self.assertIn("SLUG: TauCetiRoadmap/Alpha/README.md:5: *local-target*: no unit of the README defines it "
+                          "(it named Alpha.1.2 at HEAD)\n", output)
+            self.assertNotIn("never-defined", output)
+        self.write(root, "Alpha", text + "\n### 1.3 Later\n\n*Needs:* *other-target*.\n")
+        code, output = run("--base", "HEAD")
+        self.assertEqual(code, 0, output)
+        self.assertIn("SLUG: TauCetiRoadmap/Alpha/README.md:13: *other-target*: no unit of the README defines it\n", output)
+
     def test_later_use(self) -> None:
         # a reference that applies the present unit later is its consumer (`§1.3 later uses it`, `applied later in
         # §1.2`, `1.2's comparison is a later application`)

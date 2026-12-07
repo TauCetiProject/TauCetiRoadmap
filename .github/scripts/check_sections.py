@@ -23,7 +23,8 @@ kind:
 A cycle is printed once per group of mutually reachable units with a member in a roadmap asked about:
 a shortest cycle of the group, with the README line of each edge. The edges `goals/cycle-exceptions.toml`
 sets aside are not followed. CYCLE, UNRESOLVED and HELD are errors; NO-NEEDS and UNSECTIONED are warnings
-unless `--strict`; SLUG is never an error, as a slug may name another roadmap's statement. The exit status
+unless `--strict`; SLUG is not an error, as a slug may name another roadmap's statement, except with
+`--base` when the slug named a unit of its README at REV: the change lost that need. The exit status
 is 1 when an error is printed, 2 on a usage error.
 
 With `--base REV`, a commit of the local repository, it reads the READMEs at REV as well and prints only
@@ -60,6 +61,7 @@ LAYER_LIMIT = 8000
 KINDS = ("CYCLE", "UNRESOLVED", "HELD", "NO-NEEDS", "UNSECTIONED", "SLUG")
 ERRORS = {"CYCLE", "UNRESOLVED", "HELD"}
 LINE_IN_REASON = re.compile(r"\bline \d+")
+SLUG_REF = re.compile(r"\S+ \*(" + gu.SLUG + r")\* \(.*\)")
 
 
 @dataclasses.dataclass
@@ -85,10 +87,11 @@ def shortest_cycle(comp: list, edges: dict, order) -> list:
     return best
 
 
-def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int, gone=()) -> list[Finding]:
+def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int, gone=(), slugs=None) -> list[Finding]:
     """The findings for the active roadmaps of the checkout at `root` whose directories are in `scope`
     (every active roadmap when None); a citation of a roadmap named in `gone` that the checkout lacks is
-    read, and unresolved."""
+    read, and unresolved. `slugs`, when given, is filled with each README's cited slugs that name one of its
+    units: roadmap directory -> slug -> the unit."""
     tree = gg.GoalTree(root, strict=False, gone=gone)
     active = sorted((rm for rm in tree.roadmaps.values() if not rm.completed and (scope is None or rm.rel in scope)),
                     key=lambda r: r.rel)
@@ -148,6 +151,12 @@ def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int, gone=
         for line, name in rm.slug_misses:
             out.append(Finding("SLUG", rm.rel, line, f"SLUG: {readme(rm)}:{line}: *{name}*: no unit of the README defines it",
                                frozenset({name}), frozenset({rm.rel})))
+    if slugs is not None:
+        for rm in active:
+            for r in tree.refs(rm):
+                m = SLUG_REF.fullmatch(r.what)
+                if m and r.target is not None and r.target.roadmap is rm:
+                    slugs.setdefault(rm.rel, {})[m.group(1)] = slug.get(r.target, rm.name)
     merged: dict[str, Finding] = {}
     for f in out:
         if f.text in merged:
@@ -219,7 +228,8 @@ def against(base: str, layer_limit: int, strict: bool, only: set[str] | None = N
         removed = {rel for rel in then if rel not in now and (only is None or rel in only)}
         archived = archived_as(old_root, removed)
         done_then = readmes_at(old_root, gu.COMPLETED_DIR) if only is None else {}
-        was = findings(old_root, touched - new_readmes, layer_limit) if touched - new_readmes else []
+        slugs_then: dict[str, dict] = {}
+        was = findings(old_root, touched - new_readmes, layer_limit, slugs=slugs_then) if touched - new_readmes else []
     completed = readmes_at(ROOT, gu.COMPLETED_DIR)
     done_changed = {rel for rel, data in done_then.items() if completed.get(rel) != data}
     lost = {}                       # an id REV has and the change removes or renumbers -> the README
@@ -250,7 +260,10 @@ def against(base: str, layer_limit: int, strict: bool, only: set[str] | None = N
                 new.append(f)
     errors = 0
     for f in new:
-        errors += is_error(f, strict, new_readmes)
+        named = sorted({slugs_then.get(f.rel, {}).get(k) for k in f.keys} - {None}) if f.kind == "SLUG" else []
+        if named:
+            f.text += f" (it named {', '.join(named)} at {base})"
+        errors += is_error(f, strict, new_readmes) or bool(named)
         print(f.text)
     changed = len(touched | removed | done_changed)
     print(summary(new, errors, f"new against {base} in {changed} changed README" + ("" if changed == 1 else "s")))
