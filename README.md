@@ -1114,9 +1114,9 @@ reviewers, can act on it without guessing.
   to nothing, and the citing section cannot be ordered until it is corrected. When a roadmap is
   renumbered, the citations of it change in the same pull request. Cite the sections used: `Layer
   3` asks for every section of the layer, including ones added later. Before a bare `Layer N` that
-  belongs to this roadmap, after another roadmap has been named in the same sentence, name this
-  roadmap again or end the other roadmap's references with `;` first (`Beta §1.1; Layer 3`): a
-  `§` alone continues the other roadmap's list.
+  belongs to this roadmap, after another roadmap has been named in the same sentence, end the other
+  roadmap's references with `;` first (`Beta §1.1; Layer 3`): a `§` alone continues the other
+  roadmap's list, and this roadmap's own name is not read there.
 
 - **No cycle among stated needs.** The needs of all roadmaps together must admit an order of work:
   no section may need, directly or through others, a section that needs it. A cycle is usually one
