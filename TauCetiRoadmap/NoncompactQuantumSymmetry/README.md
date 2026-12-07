@@ -2034,6 +2034,8 @@ P.2; M0a.1 TypeIComparison; M0; M1; OperatorAlgebraDynamics D1.BorelPrefix and D
 
 ## Layer 6: M3 — Euclidean, Galilei and Bargmann models
 
+### M3.1 Euclidean groups and their genuine representations
+
 Define both `G_E=ℝ⁴⋊SO(3)` and its double cover `G̃_E=ℝ⁴⋊SU(2)`, with the covering action rotating the first three coordinates and fixing time. Use spatial/time characters `χ_(p,E)(a,t)=exp(i(−p·a+Et)/ℏ)` and physical
 evolution at time t equal to the active symmetry at −t. Classify their genuine
 representations separately by M2. At zero spatial momentum the stabilizers are respectively SO(3) and SU(2): the ordinary group has integer spin j, while the cover permits j∈(1/2)ℕ, with central −I acting as (−1)^(2j). At nonzero spatial momentum choose `(0,0,r,ε)`, r>0, ε∈ℝ. The stabilizers are SO(2) and its circle double cover inside SU(2). Parameterize the ordinary character by `e^(inφ)`, n∈ℤ, and the cover by
@@ -2044,6 +2046,14 @@ rotation and mixed cocycle blocks; the remaining alternating forms on
 Integrate on the simply connected cover and prove period uniqueness. Thus the
 ordinary Euclidean group's only extra ray-extension datum is Layer P.4's SO(3) spin class;
 a general translation multiplier cannot be extended rotation-covariantly here. Prove the systems-of-imprimitivity comparison and distinguish these Euclidean/time-translation groups from the inhomogeneous Lorentz group.
+
+*Needs:* Layer 5 (the classification of genuine representations by orbits and stabilizers); Layer 4 (the
+systems-of-imprimitivity comparison and the transport of the projective sector); P.3 (the locally
+continuous circle-extension classification); P.4 (`H²_lc(SO(3),𝕋)≅ℤ/2` with its SU(2) pushout, and
+the smoothing and Whitehead lemmas); CompactGroups (the spin and circle-character labels of SO(3),
+SU(2) and their circle subgroups).
+
+### M3.2 The spatially localized Euclidean model
 
 Compare M1's spatially localized model
 `L²(ℝ³;V_j)` with Layer P.5's position/momentum operators and Fourier transform.
@@ -2057,7 +2067,11 @@ labels, rather than identifying the whole localized model with a zero-momentum
 irreducible labelled only by (j,ε). Derive angular momentum as orbital plus the
 differentiated spin action, with Layer P.5's common Schwartz core and sign conventions.
 
-**Galilei multiplication, multipliers and the Bargmann extension.**
+*Needs:* M3.1; Layer 4 (the spatially localized model `L²(ℝ³;V_j)`); P.5 (position and momentum
+operators, the Fourier transform, the common Schwartz core and sign conventions); CompactGroups (the
+restriction of `V_j` to SO(2) or the covering circle).
+
+### M3.3 Galilei multiplication, multipliers and the Bargmann extension
 
 The coordinate law and mass cocycle are derived from the displayed affine action
 and rotational preservation of the Euclidean pairing. *Needs:* P.3's extension
@@ -2108,6 +2122,13 @@ continuous section. The Lie brackets `[K_i,T_j]=δ_ij M` and `[K_i,S]=T_i`,
 where T,S are spatial/time translation generators, prove the mass extension
 is nonsplit and fix its normalization.
 
+*Needs:* P.3 (the locally continuous extension convention and extension construction); P.4 (local-exponent
+smoothing, the smooth Lie-extension comparison, the Whitehead lemmas and the SO(3) spin circle
+extension); Layer 4 (the induced representation and the group, topology, section and representation
+comparisons).
+
+### M3.4 Full genuine irreducible classification
+
 **Full genuine irreducible classification.** Split the real Bargmann group as
 `N⋊H`, with `N=ℝ_z×ℝ³_a×ℝ_t` abelian and `H=ℝ³_v⋊SO(3)`, or its SU(2)
 variant. Prove the normal-subgroup conjugation
@@ -2144,6 +2165,14 @@ representations. Multiplication by `exp(i c t/ℏ)` changes that energy constant
 and leaves the ray action unchanged; state this separate equivalence when
 classifying projective actions. Mass/spin labels alone are not a classification
 of genuine irreducible Bargmann representations.
+
+*Needs:* M3.3 (the real Bargmann group and its rotation cover); M3.1 (the ordinary and
+covered-circle character enumeration); Layer 5 (the inverse dual action, regular orbit quotients,
+induction, inequivalence, exhaustion and type I); CompactGroups (the compact little groups);
+SelfAdjointSpectralTheory (the spectral PVM of the central ℝ); VonNeumannAlgebras V4.0.Decomposition
+(disintegration).
+
+### M3.5 Momentum model, domains and time reversal
 
 **Momentum model, domains and time reversal.** For m≠0 construct on
 `L²(ℝ³;𝒱_j,d³p)` the genuine action
@@ -2192,6 +2221,12 @@ for the displayed multiplication, multiplier and class list, with the source's
 Inönü–Wigner/Lévy-Leblond work; the block-cochain and M2 proofs specified here
 provide the actual classification route. Distinguish its
 ray-equivalence conventions from the genuine fixed-central-character targets.
+
+*Needs:* M3.3 (the Bargmann extension, its generators and brackets); M3.4 (the labels `(m,U,j)`);
+Layer 5 (the induced model); P.5 (position, momentum and the Fourier convention); Layer 3 (the derived
+representation and its −R_X dictionary); SelfAdjointSpectralTheory and UnboundedOperators (closed
+observables, cores and self-adjoint realizations); CompactGroups (the spin representations `D_j` and
+complex Schur).
 
 ### Examples
 
@@ -2900,7 +2935,7 @@ finite-intertwiner tables nor removes any of their cases.
 **Massive spin/reflection acceptance table in the normalization above.**
 Let m>0, j∈½ℕ₀ and `ν_j=(-1)^(2j)`. Each connected massive model
 has the spin-j module D_j. Consume
-[M3's compact-spin antiunitary structure](#layer-6-m3--euclidean-galilei-and-bargmann-models):
+[M3.5's compact-spin antiunitary structure](#m35-momentum-model-domains-and-time-reversal):
 J_j commutes with SU(2), satisfies J_j²=ν_j and is unique up to phase.
 Its square is unchanged by that phase. With the reference choice
 V_f=J_j^ε(f), the displayed κ_j is unchanged; arbitrary intertwiner
@@ -6389,7 +6424,7 @@ and an integral is a Hilbert direct integral. Measures below specify classes;
 a concrete unitary must supply the positive density for its chosen orbit
 normalizations and the resulting square-root change of measure.
 
-**Euclidean/time-translation groups.** Use M3's `ℝ⁴⋊SU(2)` and its SO(3)
+**Euclidean/time-translation groups.** Use M3.1's `ℝ⁴⋊SU(2)` and its SO(3)
 quotient. Write `Z_(E,j)` for zero spatial momentum and `Eucl_(r,E,h)` for
 radius r>0 and covered-circle weight h∈½ℤ, meaning the character
 `θ↦exp(ihθ)` with θ modulo4π. This θ is the physical rotation
@@ -6418,7 +6453,7 @@ Z_(E₁,j₁) ⊗ Z_(E₂,j₂)
 The SO(3) formulas are precisely the descending sectors: integer j and h,
 and all integer output h in the first row. Include the scalar/fixed-energy
 and spatial-only restrictions. Compare these irreducible formulas with the
-reducible localized L²(ℝ³;D_j) model of M3; Dooley p.21's tensor statement
+reducible localized L²(ℝ³;D_j) model of M3.2; Dooley p.21's tensor statement
 must not turn that localized representation into a single irreducible.
 
 **Nonzero Bargmann input masses, including zero total mass.** Let
@@ -6462,7 +6497,7 @@ adapters; they are not obtained by dividing by a vanishing total mass.
 
 ### Bargmann tensor products with zero-mass input factors
 
-Use precisely M3's real central extension, its SU(2) rotation cover and its
+Use precisely M3.3's real central extension, its SU(2) rotation cover and its
 SO(3) quotient. The normal character is
 `χ_(m,p,E)(z,a,t)=exp(i(mz−p·a+Et)/ℏ)`; the boost-dual character of a
 little group is `v↦exp(ik·v/ℏ)`. All tensor factors here are ordered and
