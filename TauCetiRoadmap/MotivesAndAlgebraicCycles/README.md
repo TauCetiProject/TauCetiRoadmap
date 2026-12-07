@@ -104,6 +104,42 @@ Prove the normalization alternative: if `I^0(Spec k)=0`, then `I⊆Num`; if `I^0
 
 Construct the twisted cohomology-with-supports and proper-covariant homology data used in the coniveau arguments. For Betti cohomology over `ℂ`, construct supports and Borel–Moore homology from the supplied singular theory. For étale cohomology over a perfect field, assemble the supplied prime-to-characteristic supports, traces and duality. For real closed fields, use §§7.6a–7.6b's semialgebraic equivariant construction. Give localization and excision, cap products, fundamental classes, proper pushforward, étale restriction, their base-change and projection formulas, and purity with its codimension and twist shifts. Prove the duality-with-supports axioms and principal triviality for a smooth principal divisor on a smooth scheme. The theories have their stated coefficient domains: integral Betti and semialgebraic coefficients and their coefficient sequences; finite prime-to-characteristic, adic and rational étale coefficients with the supplied limit comparisons. (Bloch–Ogus, §§1–2, pp.182–187, especially Definition 1.3 and axiom 1.5; Benoist–Wittenberg I, §1.1.4, pp.12–14.)
 
+For a smooth separated finite-type complex scheme `X` of pure dimension `d`, write
+`M = X(ℂ)` and use `H^j_A(M,ℚ) = H^j(M,M∖A;ℚ)` for closed support
+`A ⊆ M`. If `T ⊆ X` is closed and each component of `T` has codimension at least
+`p`, prove `H^j_{T(ℂ)}(M,ℚ) = 0` for `j < 2p`. Filter the reduced support by
+closed algebraic subsets with smooth differences, successively removing the smooth
+loci of the irreducible components off their intersections. Use the dimension drop
+to obtain a finite filtration. Each difference is closed in the complement of the
+next term and is a disjoint union of smooth pieces of fixed codimension. Apply
+complex-oriented normal bundle purity to each such piece, then use the localization
+sequence for nested supports to obtain the vanishing. If `B ⊆ T` is closed
+and has codimension at least `p+1` in `X`, the same sequence and vanishing in
+degrees `2p` and `2p+1` give a restriction isomorphism
+`H^{2p}_{T(ℂ)}(M,ℚ) → H^{2p}_{(T∖B)(ℂ)}(M∖B(ℂ),ℚ)`.
+
+For an integral closed subvariety `Z ⊆ X` of codimension `p`, put
+`S = Z_sing(ℂ)`, `U = M∖S` and `Z° = Z(ℂ)∩U`. Use the complex orientation on
+the normal bundle of `Z° ↪ U` to take its degree-`2p` Thom class with rational
+coefficients. Normalize it to evaluate to `+1` on each positively oriented normal
+fibre. The tubular-neighbourhood and excision maps give its image in
+`H^{2p}_{Z°}(U,ℚ)`. Since `Z_sing` has codimension at least `p+1` in `X`, the
+restriction isomorphism applies with `T = Z` and `B = Z_sing`. Define the supported
+fundamental class as the unique preimage of the normalized Thom class. Prove that
+its local restriction is the positive generator in every holomorphic normal
+chart and that it is independent of the tubular neighbourhood. Use the
+fibrewise normalization and the naturality of excision. Prove compatibility with
+restriction to algebraic opens and extend additively to cycles by enlarging
+supports to their union.
+
+For closed algebraic support `T`, require cap product with the complex orientation
+class to give `H^j_{T(ℂ)}(M,ℚ) ≃ H^BM_{2d-j}(T(ℂ),ℚ)` in the duality with
+supports above. Require it to intertwine open restriction with Borel–Moore open
+restriction and support enlargement with proper pushforward along the closed
+inclusion. For smooth support it sends the positive normal Thom class to the
+complex-oriented Borel–Moore fundamental class. Check this identity on each
+normal fibre by excision and the pairing with its orientation generator.
+
 **Checks.**
 
 - For empty support every group is zero; full support recovers ordinary cohomology. For nested supports the connecting map raises cohomological degree by one.
@@ -370,7 +406,28 @@ Define `NormalizedComparison H K E` for embeddings of the two coefficient fields
 
 ### 2.6 Betti and de Rham realizations
 
-For `σ:k→ℂ`, construct `BettiRealization σ` from rational singular cohomology of `X_σ(ℂ)`, with `T_B=(2πi)ℚ`. Define a codimension-`r` cycle's class in `H^{2r}(r)` by the fundamental class multiplied by `(2πi)^r`, and normalize the trace by the Tate generator. Establish finite dimension, Künneth, Poincaré duality, algebraic cycles and proper maps, including disconnected schemes. This requires the geometric singular-cohomology and cycle-integration supplier, not merely abstract Hodge structures. (Scholl, §1; Deligne 1982, revised pp.8–11; Demailly, Chapter V, §13, pp.271–272.)
+For `σ:k→ℂ`, construct `BettiRealization σ` from rational singular cohomology
+of `X_σ(ℂ)`, with `T_B=(2πi)ℚ`. For `X/ℂ` on the domain of §0.5a and an integral
+codimension-`r` subvariety `Z⊆X`, define the ordinary rational Betti cycle class
+`cl_B(Z) ∈ H^{2r}(X(ℂ),ℚ)` as the image of §0.5a's supported fundamental class
+under the map forgetting support. For smooth `Z` this is the embedding Gysin
+image of `1`. Extend linearly to rational cycles and use `(2πi)^r cl_B(Z)` for
+the class in `H^{2r}(r)`. For `X/k` use this cycle map after base change along
+`σ` with the base-changed cycle's multiplicities.
+
+For smooth projective `X/ℂ`, identify `cl_B(Z)` with the Poincaré dual of the
+pushforward of the integral fundamental class of `Z(ℂ)` after rationalization.
+Use the notation `U = X(ℂ)∖Z_sing(ℂ)` and `Z° = Z(ℂ)∩U` of §0.5a. Under its
+duality with supports, restriction to `U` corresponds to open restriction in
+Borel–Moore homology. There the normal Thom class maps to the complex-oriented
+fundamental class of `Z°`. The integral class of `Z(ℂ)` has the same restriction
+by its local orientation characterization. Use the
+restriction isomorphism of §0.5a and compatibility of forgetting support with
+proper pushforward to conclude the ordinary comparison. This also identifies
+the cycle's pairing with integration over its smooth locus. Normalize the trace
+by the Tate generator. Establish finite dimension, Künneth, Poincaré duality,
+algebraic cycles and proper maps, including disconnected schemes.
+(Scholl, §1. Deligne 1982, revised pp.8–11. Demailly, Chapter V, §13, pp.271–272.)
 
 For any characteristic-zero `k`, construct `DeRhamRealization k` from hypercohomology of `Ω^•_{X/k}`, the algebraic cup product, first Chern classes, algebraic trace and field base change. For smooth projective pure-dimensional `X/k` of dimension `d`, prove the top edge isomorphism `H^d(X,Ω^d_{X/k})≃H^{2d}_dR(X/k)` and transport the supplied coherent-duality trace through the smooth dualizing-module identification and this isomorphism. Prove that the resulting `Tr_dR:H^{2d}_dR(X/k)→k` is normalized on cycle classes by degree and commutes with every extension `k→k'`; include the base-change isomorphism on de Rham cohomology and the trace square. Use separate traces on the equidimensional components. This construction belongs here and requires no complex embedding. (SchemeAndStackFoundations §§2.19–2.20; Stacks, de Rham Cohomology, §§20 and 22, Tags 0FW3 and 0FWC.)
 
@@ -380,6 +437,9 @@ Use Deligne's totalization and `dlog` conventions to construct the hypercohomolo
 
 **Checks.**
 
+- For a codimension-zero component `Z` of a smooth projective `X/ℂ`, `cl_B(Z)`
+  is `1` on that component and `0` on the others. The rank-zero Thom class and
+  the map forgetting support give exactly this degree-zero class.
 - Both realizations of `h(ℙ¹)` are a unit in degree zero and `𝟙(-1)` in degree two; the inverse Tate object occurs in degree `-2`.
 - For finite étale `K/k`, `H⁰_dR=K` with field trace, whereas Betti gives a coordinate for every embedding extending `σ`, with trace the sum.
 - An elliptic curve's two odd classes swap with a minus sign; using an unsigned tensor target breaks multiplicativity.
@@ -1262,7 +1322,11 @@ For a pure Hodge structure `hs` of weight `n` with finite-dimensional rational s
 
 For smooth projective `X/ℂ` of dimension `d`, give `H^i(X,ℚ)` the pure Hodge structure of weight `i` from ComplexComparisonPartII §C5.3, and use the Betti cohomology with supports of §0.5a. Define the coniveau filtration `N^pH^i(X,ℚ)` as the sum, over closed `Y⊆X` of codimension at least `p`, of the kernels of restriction `H^i(X,ℚ)→H^i(X∖Y,ℚ)`, that is, of the images of `H^i_Y(X,ℚ)`; these closed sets are directed under union. Define the Gysin coniveau `Ñ^pH^i(X,ℚ)` as the sum of the images of the Gysin maps `f_*:H^{i-2r}(Z,ℚ)(-r)→H^i(X,ℚ)` over morphisms `f:Z→X` from smooth projective `Z` of pure dimension `d-r` with `r≥p`. The generalized Hodge conjecture in bidegree `(i,p)` is the predicate `N^pH^i(X,ℚ)=L^pH^i(X,ℚ)`; for `X` it is the conjunction over all `i` and `p`. (Grothendieck 1969; Arapura–Kang, §1, p.1.)
 
-Prove unconditionally that `Ñ^p⊆N^p`, by factoring each `f_*` through cohomology supported on `f(Z)`, and that `Ñ^p⊆L^p`: through §7.1's correspondence action each Gysin map is a Hodge morphism out of a twisted structure whose `F^r` is everything, so its image is a rational Hodge substructure inside `F^r⊆F^p`. For `p≤0` all three filtrations are `H^i`. Prove semi-purity `H^i_Y(X,ℚ)=0` for `i<2codim Y` from purity and localization on a stratification of `Y` by smooth locally closed pieces; hence `N^p`, `Ñ^p` and `L^p` vanish on `H^i` for `i<2p`. In degree `2p`, let `Y′` be the union of the singular locus of `Y` and its components of codimension greater than `p`. Semi-purity for `Y′` in degrees `2p` and `2p+1`, and purity on `Y∖Y′`, leave the fundamental classes of the codimension-`p` components of `Y`. Hence `N^pH^{2p}=Ñ^pH^{2p}` is the image of `CH^p(X)_ℚ` under the cycle class of §7.1, `L^pH^{2p}=Hdg^{2p}(X,ℚ)`, and bidegree `(2p,p)` is exactly §7.1's rational Hodge predicate in codimension `p`. The generalized conjecture for `X` therefore implies rational Hodge for `X` in every codimension.
+Prove unconditionally that `Ñ^p⊆N^p`, by factoring each `f_*` through cohomology supported on `f(Z)`, and that `Ñ^p⊆L^p`: through §7.1's correspondence action each Gysin map is a Hodge morphism out of a twisted structure whose `F^r` is everything, so its image is a rational Hodge substructure inside `F^r⊆F^p`. For `p≤0` all three filtrations are `H^i`. Use §0.5a's semi-purity to show that `N^p`, `Ñ^p` and `L^p` vanish on `H^i` for `i<2p`.
+In degree `2p`, remove the singular locus of `Y_red` and the components of codimension greater than `p`.
+The removed subset has codimension at least `p+1`. The restriction isomorphism of §0.5a identifies the
+supported group with the group on the remaining smooth pieces, generated by their positive Thom classes.
+Their images in ordinary cohomology are the classes of the codimension-`p` components by §2.6. Hence `N^pH^{2p}=Ñ^pH^{2p}` is the image of `CH^p(X)_ℚ` under the cycle class of §7.1, `L^pH^{2p}=Hdg^{2p}(X,ℚ)`, and bidegree `(2p,p)` is exactly §7.1's rational Hodge predicate in codimension `p`. The generalized conjecture for `X` therefore implies rational Hodge for `X` in every codimension.
 
 For `f:X→Y` with `dim X=n` and `dim Y=m`, prove `f_*N^pH^i(X,ℚ)⊆N^{p+m-n}H^{i+2(m-n)}(Y,ℚ)` by proper pushforward with supports, and `N^pH^i(X,ℚ)⊗N^qH^j(Y,ℚ)⊆N^{p+q}H^{i+j}(X×Y,ℚ)` under the Künneth product by products with supports; prove the same two statements for `Ñ`. For flat `f`, prove `f^*N^pH^i(Y,ℚ)⊆N^pH^i(X,ℚ)`, since flat preimages keep codimension. For every `f`, prove `f^*Ñ^pH^i(Y,ℚ)⊆Ñ^pH^i(X,ℚ)`: for `g:Z→Y` with `Z` smooth projective of pure dimension `m-r`, `f^*g_*` is the action (§2.3) of the composite of the correspondences of `g_*` and `f^*` (§0.2), a cycle class of dimension `n-r` on `Z×X`, and resolving the components of a representing cycle writes that action as a sum of Gysin maps into `X` from smooth projective varieties of pure dimension `n-r`. Restricting exterior products to the diagonal then gives `Ñ^pH^i(X,ℚ)∪Ñ^qH^j(X,ℚ)⊆Ñ^{p+q}H^{i+j}(X,ℚ)`. If the Gysin description of the next paragraph holds for the target `Y` of `f`, deduce `f^*N^pH^i(Y,ℚ)⊆N^pH^i(X,ℚ)`; if it holds for `X`, deduce `N^pH^i(X,ℚ)∪N^qH^j(X,ℚ)⊆N^{p+q}H^{i+j}(X,ℚ)`. (Arapura–Kang, Theorem 1.1(1)–(3), Corollary 1.2 and the proof of Theorem 1.1(1)–(2), p.2; the flat case, pp.3–4; arXiv v1.)
 
@@ -1716,6 +1780,14 @@ From **SchemeAndStackFoundations**, §§2.12–2.14 supply `Nisnevich.nisnevichT
 
 **DifferentialGeometry**, Layers 5–8, supplies the analytic de Rham complex, Stokes, integration and analytic de Rham theorem, using Tau Ceti's singular cohomology and **AlgebraicTopology**, Stages 2–3 and 6 (relative cohomology, cup products, duality and cohomological Mayer–Vietoris). The algebraic-to-analytic comparison and compatibility with algebraic cycles remain the geometric supplier contract below; analytic de Rham alone does not provide them.
 
+For the Thom construction in §§0.5a and 2.6, **ComplexComparisonPartII** §§C-1.1 and C6.0
+supply analytification and the topology of the algebraically stratified complex points.
+**SchemeAndStackFoundations** §0.7 supplies the dimension and codimension formulas.
+**ComplexKahlerGeometry** §1.2 supplies the holomorphic submanifold and normal bundle interfaces,
+and §6.4 supplies the integral fundamental class of a compact pure-dimensional analytic subvariety
+with its local orientation and integration comparison. **CharacteristicClasses** §§C2.1 and C2.4
+supply the normalized Thom class and its tubular-neighbourhood embedding Gysin map.
+
 **ComplexComparisonPartII**, §§C5.1 and C5.3–C5.4, supplies algebraic de Rham hypercohomology, its filtered complex, `properDeRhamBetti` for smooth proper varieties, Kähler Hodge decomposition for smooth projective varieties, and the complex integration comparison. Its §C5.6 supplies `regularSingularDeRhamComparison` for every smooth finite-type complex variety, including nonproper and nonquasiprojective ones, and the logarithmic model for a lattice with no positive-integer residue eigenvalues; use the trivial connection with its residue-zero lattice. The exact cycle compatibility is `cl(Z)∈H^{p,p}` and `∫_X comp(cl_dR(Z))=(2πi)^d deg Z` in top degree with the raw analytic comparison. **SchemeAndStackFoundations**, §§2.19–2.20, supplies coherent duality, its trace and the smooth dualizing module. Section 2.6 constructs the induced normalized trace on algebraic de Rham hypercohomology over every characteristic-zero field, its field-base-change compatibility and its comparison with complex integration. Relative de Rham cohomology of *arbitrary* pairs additionally requires descent by smooth hypercovers or the h-topology, with excision, triple boundaries, and a multiplicative Betti comparison. This relative-pair construction belongs to §5.7; smooth-proper de Rham comparison does not imply it. The finite-level, relative, integral and rational Artin comparisons are **ComplexComparisonPartII**, §§C6.3–C6.6 (`artinComparison`, `relativeArtinComparison`, `artinSmoothTrace`, `adicArtinComparison`). Sections 2.6–2.8 and 5.7 give the sources and proof tasks for their realization adapters.
 
 For Bloch–Ogus and the real applications require the Gersten/coniveau spectral sequence, cohomology sheaves `ℋ^q(A(j))`, residue and corestriction compatibility, purity, the comparison with cycles modulo algebraic equivalence in the relevant bidegree, and restriction to the real locus. The real theory additionally requires equivariant localization, semialgebraic Poincaré duality, Steenrod squares, Borel–Haefliger classes, norm/restriction, and Hochschild–Serre. The cohomology-with-supports and Gersten foundations are targets in §§0.5a–0.5b; the semialgebraic/equivariant construction and operations are targets in §§7.6a–7.6b, followed by the cycle adapters in §§0.6 and 7.8–7.15; generic sites or semialgebraic quantifier elimination do not discharge them. Sources: Colliot-Thélène–Voisin, §§2–3 and Appendix, pp.3–15, 42–44; Benoist–Wittenberg I, §§1–2, pp.8–41.
@@ -1764,6 +1836,7 @@ Locators above use printed pages unless a version or PDF page is stated. The fol
 - P. Deligne, [Théorie de Hodge II](https://www.numdam.org/item/PMIHES_1971__40__5_0/), Publ. Math. IHÉS 40 (1971), especially §2.
 - P. Deligne, [Hodge cycles on abelian varieties](https://www.jmilne.org/math/Documents/Deligne82.pdf), §§1–2, comparison and absolute-Hodge conventions.
 - P. Deligne, [The Hodge conjecture](https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf), §§1–3, Hodge-class and cycle conventions.
+- The Formal Conjectures contributors, [HodgeConjecture, construction of the class of a subvariety](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeGuide/FundamentalClass.lean#L82), for the normal-chart normalization, extension by semi-purity and passage to ordinary cohomology.
 - J.-P. Demailly, [Complex analytic and differential geometry](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf), chapter III, integration currents.
 - J. S. Milne, [Lectures on étale cohomology](https://www.jmilne.org/math/CourseNotes/LEC.pdf), cycle classes, traces and comparison.
 - [SGA 4, tome 3](https://www.numdam.org/volume/SGA_1973__3_/), Exposé XVI, comparison and base change.
