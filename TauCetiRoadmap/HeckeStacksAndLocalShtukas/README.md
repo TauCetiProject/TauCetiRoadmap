@@ -161,7 +161,7 @@ Build the groupoid of global modifications and its bounded geometry before impos
 ### HS0.1 — Global Hecke stacks
 
 The global Hecke stack is imported. `Hck^I_G` is AutomorphicGaloisRepresentationsPartII
-AG2.6's `HeckeModification` over `Perf_{𝔽_q}`, pulled back to `Perf_k` along
+§AG2.6.12's `HeckeModification` over `Perf_{𝔽_q}`, pulled back to `Perf_k` along
 `Spd k→Spd 𝔽_q`: objects are legs `(D_i)`, bundles `𝓔_1,𝓔_2` and an isomorphism `α` off
 their union, meromorphic along `ΣD_i`. Its bundle stack is VStackSheavesAndLisseCategories
 VS4.0's, which BunGAndNewtonStrata's `Bun_G` extends on the same carrier, and its leg base is
@@ -173,7 +173,7 @@ automorphisms, the full faithfulness and essential image of the supplier's leg-r
 maps, and the torus computation; all are compatible with pullback in `S`, identities and
 composition of finite-set maps.
 
-*Needs:* **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Relative Fargues–Fontaine curves and degree-one divisors” and “Bundle strata, lisse categories and the geometric Hecke action”; **RelativeFarguesFontaine**, §§7.0–7.7; **GeometricSatakeAndFusion**, GS0, “Loop quotients and ordered divisors” and “Generic bounds and integral affine flags”; **RelativeFarguesFontaine**, §§3.1–3.9; **RelativeFarguesFontaine**, §§4.6–4.13; **BunGAndNewtonStrata**, §§2.8, 2.11–2.23.
+*Needs:* **AutomorphicGaloisRepresentationsPartII**, §§AG2.6.11, AG2.6.12, “Relative Fargues–Fontaine curves and degree-one divisors” and “Bundle strata, lisse categories and the geometric Hecke action”; **RelativeFarguesFontaine**, §§7.0–7.7; **GeometricSatakeAndFusion**, GS0, “Loop quotients and ordered divisors” and “Generic bounds and integral affine flags”; **RelativeFarguesFontaine**, §§3.1–3.9; **RelativeFarguesFontaine**, §§4.6–4.13; **BunGAndNewtonStrata**, §§2.8, 2.11–2.23.
 
 (Sources: [FS], I.2, p. 16; III.3, p. 97; IX, introduction, p. 317; IX.2, proof of Proposition IX.2.1, p. 322; VI.9, p. 226; I.13, p. 44.)
 
@@ -211,7 +211,7 @@ each geometric divisor by the sum of the bounds on the legs that coincide
 there. Unordered bounds mean the union over their permutations.
 
 The bounded pieces are imported: for every bound below, `Hck^I_(G,≤μ_•)` and
-`Hck^I_(G,W)` are AutomorphicGaloisRepresentationsPartII AG2.6's bounded pieces of
+`Hck^I_(G,W)` are AutomorphicGaloisRepresentationsPartII §AG2.6.12's bounded pieces of
 `HeckeModification`, which that section identifies with GeometricSatakeAndFusion GS0's
 Schubert-bounded loci, and their closedness is the supplier's. Relative position and the
 properties below are targets on these imported substacks.
@@ -226,7 +226,7 @@ monotonicity and bounded factorization
 of maps from quasicompact bases. Zero bounds give the unit; inversion uses
 `-w_0μ`; repetition adds the bounds in each fibre of `a`.
 
-*Needs:* §HS0.1; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Bundle strata, lisse categories and the geometric Hecke action”; **GeometricSatakeAndFusion**, GS0, “Loop quotients and ordered divisors” and “Generic bounds and integral affine flags”; **RelativeFarguesFontaine**, §§7.0–7.7; **DiamondsAndVStacks**, D3; **DiamondsAndVStacks**, D4.
+*Needs:* §HS0.1; **AutomorphicGaloisRepresentationsPartII**, §AG2.6.12, “Bundle strata, lisse categories and the geometric Hecke action”; **GeometricSatakeAndFusion**, GS0, “Loop quotients and ordered divisors” and “Generic bounds and integral affine flags”; **RelativeFarguesFontaine**, §§7.0–7.7; **DiamondsAndVStacks**, D3; **DiamondsAndVStacks**, D4.
 
 (Sources: [FS], I.2, p. 16; VI.2, Definition VI.2.2, p. 197; VI.2, Definition VI.2.6, p. 200; VI.2, Proposition VI.2.7, p. 201; VI.10, p. 230; VI.2, proof of Proposition VI.2.4, p. 199; [SW], Lecture 19, Proposition 19.2.1, p. 172; Lecture 19, proof of Proposition 19.4.2, p. 177; Lecture 20, Definition 20.4.4, p. 187; Lecture 20, §20.2, p. 184.)
 
@@ -405,7 +405,7 @@ For `G=G_m` and two coincident legs of types `a,c`, the composed modification ch
 
 ### Dependencies
 
-*Needs:* **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Relative Fargues–Fontaine curves and degree-one divisors” and “Bundle strata, lisse categories and the geometric Hecke action”; **RelativeFarguesFontaine**, Layers 0–4 and 6–7; **BunGAndNewtonStrata**, Layers 0–4; **GeometricSatakeAndFusion**, GS0–GS3; **DiamondsAndVStacks**, D3–D5; **VectorBundlesAndIsocrystals**, Layer 5; **DiamondSixOperations**, S4.
+*Needs:* **AutomorphicGaloisRepresentationsPartII**, §§AG2.6.11, AG2.6.12, “Relative Fargues–Fontaine curves and degree-one divisors” and “Bundle strata, lisse categories and the geometric Hecke action”; **RelativeFarguesFontaine**, Layers 0–4 and 6–7; **BunGAndNewtonStrata**, Layers 0–4; **GeometricSatakeAndFusion**, GS0–GS3; **DiamondsAndVStacks**, D3–D5; **VectorBundlesAndIsocrystals**, Layer 5; **DiamondSixOperations**, S4.
 
 ## Layer HS1: The solid and lisse Hecke action
 
@@ -581,14 +581,14 @@ projective coefficient modules must give tensoring with that module,
 including the idempotent direct-summand construction when it is not free.
 
 The restriction of `T_V` to `D_lis(Bun_G,Λ)` is AutomorphicGaloisRepresentationsPartII
-AG2.6's `HeckeFunctor`, whose normalized ULA Satake kernel is `S'_V`; on lisse objects
+§AG2.6.12's `HeckeFunctor`, whose normalized ULA Satake kernel is `S'_V`; on lisse objects
 the action on morphisms, monoidality in `V`, unit, Weil structure, comparison of `♮` with torsion `!`,
 bounded pieces and minuscule transform `T_{μ,C}` with shift `d_μ=⟨2ρ,μ⟩` agree with that functor. The targets here
 are the solid operator `T̃_V` on `D_■(Bun_G×(Div¹)^I,Λ)`, its `D_■((Div¹)^I,Λ)`-linearity,
 base change and geometric fibre, and the extension of the listed properties from lisse to
 solid sheaves.
 
-*Needs:* §HS1.1, §HS0.1, §HS0.3; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Bundle strata, lisse categories and the geometric Hecke action”; **VStackSheavesAndLisseCategories**, VS2; **VStackSheavesAndLisseCategories**, VS3; `CategoryTheory.Adjunction`; **GeometricSatakeAndFusion**, GS3.
+*Needs:* §HS1.1, §HS0.1, §HS0.3; **AutomorphicGaloisRepresentationsPartII**, §AG2.6.12, “Bundle strata, lisse categories and the geometric Hecke action”; **VStackSheavesAndLisseCategories**, VS2; **VStackSheavesAndLisseCategories**, VS3; `CategoryTheory.Adjunction`; **GeometricSatakeAndFusion**, GS3.
 
 (Sources: [FS], IX.2, p. 321; VII.3.1, p. 257; IX.2, p. 322; VII.5.2, p. 265; IX introduction, p. 317.)
 
@@ -637,11 +637,11 @@ operator of their tensor product. Geometric diagonal base change gives
 the monoidal action on the solid category over `Spd C`.
 
 On lisse objects, fusion, coalescence and the monoidal structure of `V↦T_V` are
-AutomorphicGaloisRepresentationsPartII AG2.6's `HeckeFunctor`, through the identification
+AutomorphicGaloisRepresentationsPartII §AG2.6.12's `HeckeFunctor`, through the identification
 of HS1.2. The targets here are convolution of arbitrary solid kernels and the statements
 for the solid operators `T̃_V`.
 
-*Needs:* §HS1.2, §HS1.1, §HS0.4; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Bundle strata, lisse categories and the geometric Hecke action”; **VStackSheavesAndLisseCategories**, VS2; **GeometricSatakeAndFusion**, GS4, “Integral identification, normalization and functoriality”; `CategoryTheory.MonoidalCategory`; `CategoryTheory.Functor.Monoidal`.
+*Needs:* §HS1.2, §HS1.1, §HS0.4; **AutomorphicGaloisRepresentationsPartII**, §AG2.6.12, “Bundle strata, lisse categories and the geometric Hecke action”; **VStackSheavesAndLisseCategories**, VS2; **GeometricSatakeAndFusion**, GS4, “Integral identification, normalization and functoriality”; `CategoryTheory.MonoidalCategory`; `CategoryTheory.Functor.Monoidal`.
 
 (Sources: [FS], IX.2, p. 321; VII.5, p. 267; Theorem IX.2.2, proof, p. 323; VI.9, p. 226.)
 
@@ -688,11 +688,11 @@ retract is insufficient at torsion primes, so do not introduce a good-prime
 assumption to bypass the required colimit argument.
 
 For `V∈Rep_Λ((Ĝ⋊Q)^I)`, lisseness of `T_V(A)` after pullback to `Bun_G×Spd C` is part of
-AutomorphicGaloisRepresentationsPartII AG2.6's `HeckeFunctor`, through the identification
+AutomorphicGaloisRepresentationsPartII §AG2.6.12's `HeckeFunctor`, through the identification
 of HS1.2. The target here is the geometric operator `T_W` of the geometric-fibre construction
 for every `W∈Rep_Λ(Ĝ^I)`, including those not restricted from `(Ĝ⋊Q)^I`.
 
-*Needs:* §HS1.0, §HS1.1, solid-dual Demazure generation, §HS1.2, §HS1.3; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Bundle strata, lisse categories and the geometric Hecke action”; **GeometricSatakeAndFusion**, GS1; **VStackSheavesAndLisseCategories**, VS3; **ReductiveGroups**, Layer 9; **VStackSheavesAndLisseCategories**, VS2; **VStackSheavesAndLisseCategories**, VS4; **GeometricSatakeAndFusion**, GS0, “Loop quotients and ordered divisors” and “Generic bounds and integral affine flags”.
+*Needs:* §HS1.0, §HS1.1, solid-dual Demazure generation, §HS1.2, §HS1.3; **AutomorphicGaloisRepresentationsPartII**, §AG2.6.12, “Bundle strata, lisse categories and the geometric Hecke action”; **GeometricSatakeAndFusion**, GS1; **VStackSheavesAndLisseCategories**, VS3; **ReductiveGroups**, Layer 9; **VStackSheavesAndLisseCategories**, VS2; **VStackSheavesAndLisseCategories**, VS4; **GeometricSatakeAndFusion**, GS0, “Loop quotients and ordered divisors” and “Generic bounds and integral affine flags”.
 
 (Sources: [FS], Proposition IX.2.1, p. 322; Proposition IX.2.1, proof, p. 322; Proposition VII.4.3, p. 263; Proposition VII.7.3, p. 273.)
 
@@ -708,12 +708,12 @@ after forgetting its Weil action. No hypothesis beyond the coefficient
 conventions, in particular no good-prime restriction, is added.
 
 For `(Ĝ⋊Q)^I`-representations, both adjunctions and preservation of compact objects are
-AutomorphicGaloisRepresentationsPartII AG2.6's `HeckeFunctor`, through the identification
+AutomorphicGaloisRepresentationsPartII §AG2.6.12's `HeckeFunctor`, through the identification
 of HS1.2. The targets here are the geometric operators `T_W` for every `W∈Rep_Λ(Ĝ^I)` and
 the identification of the units and counits with the images of evaluation and
 coevaluation.
 
-*Needs:* §HS1.4, §HS1.3; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Bundle strata, lisse categories and the geometric Hecke action”; `CategoryTheory.ExactPairing`; `CategoryTheory.Adjunction`; **EnhancedDerivedSheaves**, E5:presentability.
+*Needs:* §HS1.4, §HS1.3; **AutomorphicGaloisRepresentationsPartII**, §AG2.6.12, “Bundle strata, lisse categories and the geometric Hecke action”; `CategoryTheory.ExactPairing`; `CategoryTheory.Adjunction`; **EnhancedDerivedSheaves**, E5:presentability.
 
 (Sources: [FS], Theorem IX.2.2, p. 322; Theorem IX.2.2, proof, p. 323; Theorem IX.0.1(i), p. 318.)
 
@@ -760,11 +760,11 @@ Require naturality in the representation and the sheaf. Compactness is
 needed for the BZ statement only.
 
 Compatibility of the lisse Hecke functor with duality is AutomorphicGaloisRepresentationsPartII
-AG2.6's `HeckeFunctor`, through the identification of HS1.2. The targets here are the
+§AG2.6.12's `HeckeFunctor`, through the identification of HS1.2. The targets here are the
 explicit forms above: the representation `sw^*V∨`, the exchange formula for `π_♮`, and the
 separate lisse-dual and Bernstein–Zelevinsky statements.
 
-*Needs:* §HS1.5, §HS1.1, §HS1.2; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Bundle strata, lisse categories and the geometric Hecke action”; **GeometricSatakeAndFusion**, GS4, “Integral identification, normalization and functoriality”; **VStackSheavesAndLisseCategories**, VS2; **VStackSheavesAndLisseCategories**, VS3; **VStackSheavesAndLisseCategories**, VS5.
+*Needs:* §HS1.5, §HS1.1, §HS1.2; **AutomorphicGaloisRepresentationsPartII**, §AG2.6.12, “Bundle strata, lisse categories and the geometric Hecke action”; **GeometricSatakeAndFusion**, GS4, “Integral identification, normalization and functoriality”; **VStackSheavesAndLisseCategories**, VS2; **VStackSheavesAndLisseCategories**, VS3; **VStackSheavesAndLisseCategories**, VS5.
 
 (Sources: [FS], Theorem IX.2.2, p. 322; Theorem IX.2.2, proof, p. 323; Proposition VII.7.6, p. 274; Proposition VI.12.1, p. 239.)
 
@@ -833,7 +833,7 @@ systems applies only to the objects that are v-locally constant with
 perfect fibres. This restriction must be visible in the descent API.
 
 The coherent `W_E^I`-action on `T_V(A)` for lisse `A` is AutomorphicGaloisRepresentationsPartII
-AG2.6's `HeckeFunctor`, through the identification of HS1.2. The targets here are its
+§AG2.6.12's `HeckeFunctor`, through the identification of HS1.2. The targets here are its
 continuity for the relatively discrete condensed structure of HS1.8 and the descent API
 with its restricted essential image.
 
@@ -846,7 +846,7 @@ section `s` of a leg structure (a section of `O(1)` with divisor the leg) this i
 pushforward `γ(s)=(g_γ)_*s`, the action HS2.18 uses to define `rec_HS`, and the torus
 witness of HS4.2 is computed in this direction.
 
-*Needs:* **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Bundle strata, lisse categories and the geometric Hecke action”; §HS1.0, §HS1.8, §HS1.4, §HS1.5, §HS1.3; **ClassFieldTheory**, §4 Layer 9; **ReductiveGroups**, Layer 9; **GeometricSatakeAndFusion**, GS4, “Integral identification, normalization and functoriality”; **VStackSheavesAndLisseCategories**, VS1; **VStackSheavesAndLisseCategories**, VS2; **VStackSheavesAndLisseCategories**, VS4.
+*Needs:* **AutomorphicGaloisRepresentationsPartII**, §AG2.6.12, “Bundle strata, lisse categories and the geometric Hecke action”; §HS1.0, §HS1.8, §HS1.4, §HS1.5, §HS1.3; **ClassFieldTheory**, §4 Layer 9; **ReductiveGroups**, Layer 9; **GeometricSatakeAndFusion**, GS4, “Integral identification, normalization and functoriality”; **VStackSheavesAndLisseCategories**, VS1; **VStackSheavesAndLisseCategories**, VS2; **VStackSheavesAndLisseCategories**, VS4.
 
 (Sources: [FS], Corollary IX.2.3, p. 323; Corollary IX.2.3, proof, p. 323; Corollary VII.2.8, p. 256; Proposition IX.1.1, p. 320; Proposition IV.7.3, p. 165.)
 
@@ -877,7 +877,7 @@ For a split torus, the character of weight `n` pulls back along `L↦L(−nD)` a
 
 ### Dependencies
 
-*Needs:* HS0 and HS1.0; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Bundle strata, lisse categories and the geometric Hecke action”; **GeometricSatakeAndFusion**, GS1–GS4; **LanglandsParameterStacks**, §4.1; **VStackSheavesAndLisseCategories**, VS0–VS5; **SmoothRepresentationsOfLocalGroups**, SR.0d–SR.3; **EnhancedDerivedSheaves**, E5:abstract and E5:presentability; **ClassFieldTheory**, §4 Layer 9; **ReductiveGroups**, Layer 9.
+*Needs:* HS0 and HS1.0; **AutomorphicGaloisRepresentationsPartII**, §AG2.6.12, “Bundle strata, lisse categories and the geometric Hecke action”; **GeometricSatakeAndFusion**, GS1–GS4; **LanglandsParameterStacks**, §4.1; **VStackSheavesAndLisseCategories**, VS0–VS5; **SmoothRepresentationsOfLocalGroups**, SR.0d–SR.3; **EnhancedDerivedSheaves**, E5:abstract and E5:presentability; **ClassFieldTheory**, §4 Layer 9; **ReductiveGroups**, Layer 9.
 
 ## Layer HS2: Local shtuka spaces and period towers
 
@@ -1198,7 +1198,7 @@ at `v_π(b)=-1`.
 
 For finite `E/ℚ_p`, one leg, minuscule `μ` and compact open `K`, the tower
 `Sht_((G,b,μ),K)` with its `G(E)`- and `J_b(E)`-actions, Weil descent datum and étale
-period map is AutomorphicGaloisRepresentationsPartII AG2.6's `localShimuraTower`. The
+period map is AutomorphicGaloisRepresentationsPartII §AG2.6.14's `localShimuraTower`. The
 direction adapter is the orientation of `HeckeFunctor`, which is that of HS1.2: the
 modification `α:𝓔_1⇢𝓔_b` here has the trivial bundle as source `p₁` and `𝓔_b` as target
 `p₂`, with first-lattice type `μ`, so the same `μ` labels both towers and the supplier's
@@ -1207,7 +1207,7 @@ inversion of `μ` or of `α` is applied. The targets here are arbitrary legs, no
 bounds, local fields of either characteristic, and the integral-model level, as
 extensions on that carrier.
 
-*Needs:* §HS2.7, §HS2.6, §HS0.5, §HS2.3; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Minuscule local Shimura spaces and their Hecke realization”; **RelativeFarguesFontaine**, §§7.0–7.7; **RelativeFarguesFontaine**, Layers 0–1; **RelativeFarguesFontaine**, §§0.18–0.20; **RelativeFarguesFontaine**, §§1.1–1.3; **RelativeFarguesFontaine**, §§4.6–4.13; **GeometricSatakeAndFusion**, GS0, “Loop quotients and ordered divisors” and “Generic bounds and integral affine flags”; **BunGAndNewtonStrata**, §§2.8, 2.11–2.23; **DiamondsAndVStacks**, D5; **VectorBundlesAndIsocrystals**, Layer 5, “Basic section sheaves, Lubin–Tate geometry and projectivization”.
+*Needs:* §HS2.7, §HS2.6, §HS0.5, §HS2.3; **AutomorphicGaloisRepresentationsPartII**, §AG2.6.14, “Minuscule local Shimura spaces and their Hecke realization”; **RelativeFarguesFontaine**, §§7.0–7.7; **RelativeFarguesFontaine**, Layers 0–1; **RelativeFarguesFontaine**, §§0.18–0.20; **RelativeFarguesFontaine**, §§1.1–1.3; **RelativeFarguesFontaine**, §§4.6–4.13; **GeometricSatakeAndFusion**, GS0, “Loop quotients and ordered divisors” and “Generic bounds and integral affine flags”; **BunGAndNewtonStrata**, §§2.8, 2.11–2.23; **DiamondsAndVStacks**, D5; **VectorBundlesAndIsocrystals**, Layer 5, “Basic section sheaves, Lubin–Tate geometry and projectivization”.
 
 (Sources: [FS], IX.3, after the proof of Theorem IX.3.1, pp. 325–326; IX.3, proof of Proposition IX.3.2, p. 326; [SW], Definition 23.5.1, p. 223; Corollary 23.5.3 and the paragraph after it, p. 224; Definition 11.1.2, pp. 90–91.)
 
@@ -1252,11 +1252,11 @@ The nonempty tower is the local Shimura variety. For non-minuscule
 construction supplies no rigid model.
 
 The diamond tower `Sht_K` rigidified here, with its transitions, both group actions and
-period map, is the `E=ℚ_p` case of AutomorphicGaloisRepresentationsPartII AG2.6's
+period map, is the `E=ℚ_p` case of AutomorphicGaloisRepresentationsPartII §AG2.6.14's
 `localShimuraTower`, through the adapter of HS2.9. The rigid space, its uniqueness, the
 rigid lifts and the nonemptiness, dimension and smoothness statements are targets here.
 
-*Needs:* **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Minuscule local Shimura spaces and their Hecke realization”; **EndoscopicTransferAndUnitaryTraceComparison**, §12.17; §HS2.5, §HS2.6; **GeometricSatakeAndFusion**, GS0, “Open cells, action truncation and minuscule flags”; **DiamondsAndVStacks**, D6; **AdicEtaleGeometry**, A2; **AdicSpacesPartII**, R0.
+*Needs:* **AutomorphicGaloisRepresentationsPartII**, §AG2.6.14, “Minuscule local Shimura spaces and their Hecke realization”; **EndoscopicTransferAndUnitaryTraceComparison**, §12.17; §HS2.5, §HS2.6; **GeometricSatakeAndFusion**, GS0, “Open cells, action truncation and minuscule flags”; **DiamondsAndVStacks**, D6; **AdicEtaleGeometry**, A2; **AdicSpacesPartII**, R0.
 
 (Sources: [SW], Definition 24.1.1, p. 225; Proposition 24.1.2, p. 225; 24.1, after Proposition 24.1.2, p. 225; Definition 24.1.3, p. 226; Theorem 10.4.2, p. 81; Proposition 19.4.2, pp. 176–177; Lemma 19.1.4, p. 171; 24.2, after the proof of Theorem 24.2.5, p. 229; [FS], IX.3, before Theorem IX.3.1, p. 324.)
 
@@ -1634,7 +1634,7 @@ For `G_m`, bound `1` and `b=π⁻¹`, infinite level is `Z×Spd Ĕ_∞`; replac
 
 ### Dependencies
 
-*Needs:* HS0–HS1; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Minuscule local Shimura spaces and their Hecke realization”; **RelativeFarguesFontaine**, Layers 0–4 and 6–7; **BunGAndNewtonStrata**, Layers 0–4; **VectorBundlesAndIsocrystals**, Layers 0, 5 and 6; **GeometricSatakeAndFusion**, GS0; **DiamondsAndVStacks**, D3–D6; **AdicEtaleGeometry**, A2; **AdicSpacesPartII**, R0; **ReductiveGroupsPartII**, RG2.0; **PadicHodgeTheory**, §§0.1 and 3.2–3.5; **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.4.13; **DiamondSixOperations**, S0; **ClassFieldTheory**, §4 Layer 9.
+*Needs:* HS0–HS1; **AutomorphicGaloisRepresentationsPartII**, §AG2.6.14, “Minuscule local Shimura spaces and their Hecke realization”; **RelativeFarguesFontaine**, Layers 0–4 and 6–7; **BunGAndNewtonStrata**, Layers 0–4; **VectorBundlesAndIsocrystals**, Layers 0, 5 and 6; **GeometricSatakeAndFusion**, GS0; **DiamondsAndVStacks**, D3–D6; **AdicEtaleGeometry**, A2; **AdicSpacesPartII**, R0; **ReductiveGroupsPartII**, RG2.0; **PadicHodgeTheory**, §§0.1 and 3.2–3.5; **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.4.13; **DiamondSixOperations**, S0; **ClassFieldTheory**, §4 Layer 9.
 
 ## Layer HS3: Cohomology and smooth representations
 
@@ -1799,7 +1799,7 @@ is `Λ[-d](-d/2)`, giving the classical normalization
 `RΓ_c(M_(K,C),Λ)[d](d/2)` over `ℚ_p`.
 
 For finite `E/ℚ_p`, one leg and minuscule `μ`, this identification with its
-`[d](d/2)` normalization is AutomorphicGaloisRepresentationsPartII AG2.6's
+`[d](d/2)` normalization is AutomorphicGaloisRepresentationsPartII §AG2.6.14's
 `localShimuraHeckeRealization`, read through the adapter of HS2.9: the supplier's
 `T_μ` is `T_W` for the highest-weight representation `W` of weight `μ`, its shift and
 twist are those fixed by `d_μ=⟨2ρ,μ⟩=d`, its coefficient ring is a `ℤ_ℓ[r]`-algebra
@@ -1809,7 +1809,7 @@ the open colimit). The targets here are arbitrary legs and bounds, every local f
 nonminuscule kernels, the solid object `C_K` and its comparison across Frobenius
 collisions.
 
-*Needs:* **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Minuscule local Shimura spaces and their Hecke realization” and “Bundle strata, lisse categories and the geometric Hecke action”; §HS2.4, §HS3.1, §HS1.2, §HS3.2, §HS2.7, §HS2.9, §HS2.6, §HS1.9, §HS2.2, §HS3.3; **VStackSheavesAndLisseCategories**, VS4; **SmoothRepresentationsOfLocalGroups**, SR.2; **GeometricSatakeAndFusion**, GS3; **VStackSheavesAndLisseCategories**, VS2.
+*Needs:* **AutomorphicGaloisRepresentationsPartII**, §§AG2.6.12, AG2.6.14, “Minuscule local Shimura spaces and their Hecke realization” and “Bundle strata, lisse categories and the geometric Hecke action”; §HS2.4, §HS3.1, §HS1.2, §HS3.2, §HS2.7, §HS2.9, §HS2.6, §HS1.9, §HS2.2, §HS3.3; **VStackSheavesAndLisseCategories**, VS4; **SmoothRepresentationsOfLocalGroups**, SR.2; **GeometricSatakeAndFusion**, GS3; **VStackSheavesAndLisseCategories**, VS2.
 
 (Sources: [FS], Proof of Proposition IX.3.2, p. 326; Proof of Proposition IX.3.2, p. 327; Proof of Theorem IX.3.1, p. 324; IX.7.3, proof of Theorem IX.7.4, p. 338; [SW], Proposition 23.3.1, p. 218.)
 
@@ -1835,11 +1835,11 @@ give finite `ℤ_ℓ`-rank: these compact inductions
 have infinite rank when the coset space is infinite.
 
 Smoothness of the `J_b(ℚ_p)`-action, continuity of the `W_F`-action and compactness for
-pro-`p` `K` are the `E=ℚ_p` case of AutomorphicGaloisRepresentationsPartII AG2.6's
+pro-`p` `K` are the `E=ℚ_p` case of AutomorphicGaloisRepresentationsPartII §AG2.6.14's
 `localShimuraCohomology`, through the adapter of HS2.9. The target here is finite
 generation of each cohomology representation at every compact open level.
 
-*Needs:* **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Minuscule local Shimura spaces and their Hecke realization”; §HS3.4, §HS3.3, §HS1.5, §HS1.9; **VStackSheavesAndLisseCategories**, VS4; **SmoothRepresentationsOfLocalGroups**, SR.2; **SmoothRepresentationsOfLocalGroups**, SR.6.
+*Needs:* **AutomorphicGaloisRepresentationsPartII**, §AG2.6.14, “Minuscule local Shimura spaces and their Hecke realization”; §HS3.4, §HS3.3, §HS1.5, §HS1.9; **VStackSheavesAndLisseCategories**, VS4; **SmoothRepresentationsOfLocalGroups**, SR.2; **SmoothRepresentationsOfLocalGroups**, SR.6.
 
 (Sources: [FS], Theorem IX.3.1, p. 324; IX.3, sentence after Theorem IX.3.1, p. 324; IX.3, first paragraph, p. 324; [SW], Definition 24.1.1, p. 225; [DHKM], Theorem 1.1 and Theorem 1.2, p. 1; Corollary 1.4, p. 2; Lemma 3.1, p. 9; Remark 3.6, p. 11.)
 
@@ -1932,12 +1932,12 @@ the trivial weight and `b=1`, `X(ρ)=ρ`.
 
 For finite `E/ℚ_p`, one leg and minuscule `μ`, the adjoint formula through
 `T_{W∨}`, with `W∨` of highest weight `μ^∨=−w₀μ`, and its finite-length consequence over
-`ℚ̄_ℓ` are AutomorphicGaloisRepresentationsPartII AG2.6's adjoint formula for
+`ℚ̄_ℓ` are AutomorphicGaloisRepresentationsPartII §AG2.6.14's adjoint formula for
 `localShimuraCohomology`, through the adapter of HS2.9 and the `[d](d/2)` normalization of
 HS3.4. The targets here are arbitrary legs and bounds, every local field, admissibility,
 the duality formulas and the general-coefficient compactness criterion.
 
-*Needs:* **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Minuscule local Shimura spaces and their Hecke realization”; §HS3.6, §HS1.7, §HS3.4, §HS1.5, §HS1.6, §HS3.7; **SmoothRepresentationsOfLocalGroups**, §§SR.0d.1–SR.0d.2; **SmoothRepresentationsOfLocalGroups**, SR.1; **SmoothRepresentationsOfLocalGroups**, SR.2; **SmoothRepresentationsOfLocalGroups**, SR.3; **VStackSheavesAndLisseCategories**, VS4; **VStackSheavesAndLisseCategories**, §VS4.0; **BunGAndNewtonStrata**, §§3.10–3.11 and 3.18; **VStackSheavesAndLisseCategories**, VS5; **VStackSheavesAndLisseCategories**, VS3; **VStackSheavesAndLisseCategories**, VS2.
+*Needs:* **AutomorphicGaloisRepresentationsPartII**, §AG2.6.14, “Minuscule local Shimura spaces and their Hecke realization”; §HS3.6, §HS1.7, §HS3.4, §HS1.5, §HS1.6, §HS3.7; **SmoothRepresentationsOfLocalGroups**, §§SR.0d.1–SR.0d.2; **SmoothRepresentationsOfLocalGroups**, SR.1; **SmoothRepresentationsOfLocalGroups**, SR.2; **SmoothRepresentationsOfLocalGroups**, SR.3; **VStackSheavesAndLisseCategories**, VS4; **VStackSheavesAndLisseCategories**, §VS4.0; **BunGAndNewtonStrata**, §§3.10–3.11 and 3.18; **VStackSheavesAndLisseCategories**, VS5; **VStackSheavesAndLisseCategories**, VS3; **VStackSheavesAndLisseCategories**, VS2.
 
 (Sources: [FS], IX.3, after the proof of Theorem IX.3.1, p. 325; IX.3, p. 325; Proposition IX.3.2, p. 326; Proposition VII.7.9, p. 275; [HHS], Theorem 1.3.1, p. 6; Theorem 7.1.4 and its proof, pp. 60–61; footnote 1, p. 2; [HI], Proposition 4.1, p. 24, with Proposition 1.1 (= Proposition 3.18), p. 2 (torsion coefficients, p. 7).)
 
@@ -2098,7 +2098,7 @@ For the height-two Lubin–Tate datum, `d=1` and `RΓ_c(M,Z_ℓ)=⊕_Z Z_ℓ(−
 
 ### Dependencies
 
-*Needs:* HS0–HS2; **VStackSheavesAndLisseCategories**, VS2–VS5; **SmoothRepresentationsOfLocalGroups**, SR.0d–SR.3 and SR.6; **ClassicalAdicEtaleCohomology**, §§8.1–8.6 and 9.4–9.7; **DiamondSixOperations**, S0–S5; **AdicCoefficientsAndComparisons**, L0; **EnhancedDerivedSheaves**, E5:abstract; **GeometricSatakeAndFusion**, GS3–GS4; **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.1–R07.2; **AInfCohomology**, AI.2; **EndoscopicTransferAndUnitaryTraceComparison**, §§12.3–12.8 and §12.17; **IgusaVarietiesAndTorsionConcentration**, §§IG.0.11 and IG.0.27; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Minuscule local Shimura spaces and their Hecke realization”. HS3.9 states the independent general deformation-space hypotheses explicitly.
+*Needs:* HS0–HS2; **VStackSheavesAndLisseCategories**, VS2–VS5; **SmoothRepresentationsOfLocalGroups**, SR.0d–SR.3 and SR.6; **ClassicalAdicEtaleCohomology**, §§8.1–8.6 and 9.4–9.7; **DiamondSixOperations**, S0–S5; **AdicCoefficientsAndComparisons**, L0; **EnhancedDerivedSheaves**, E5:abstract; **GeometricSatakeAndFusion**, GS3–GS4; **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.1–R07.2; **AInfCohomology**, AI.2; **EndoscopicTransferAndUnitaryTraceComparison**, §§12.3–12.8 and §12.17; **IgusaVarietiesAndTorsionConcentration**, §§IG.0.11 and IG.0.27; **AutomorphicGaloisRepresentationsPartII**, §AG2.6.14, “Minuscule local Shimura spaces and their Hecke realization”. HS3.9 states the independent general deformation-space hypotheses explicitly.
 
 ## Layer HS4: Coherent operations and comparison diagrams
 
@@ -2107,7 +2107,7 @@ specify its dual-leg operations and naturality in the group.
 
 ### HS4.1 — Condensed compatibility of the finite-set family
 
-Let `T_AG^I` denote AutomorphicGaloisRepresentationsPartII AG2.6's descended
+Let `T_AG^I` denote AutomorphicGaloisRepresentationsPartII §AG2.6.12's descended
 finite-set action on compact lisse objects, and let `T_HS^I` denote the
 restriction of HS1.2's global solid operator followed by the descent of HS1.9.
 For every finite `I`, every coefficient algebra in the conventions, and every
@@ -2137,7 +2137,7 @@ This is a comparison with the enriched global construction of HS1.8–HS1.9.
   entries. An agreement only on global points does not specify this naturality.
 
 *Needs:* §HS1.2, §HS1.8, §HS1.9; **AutomorphicGaloisRepresentationsPartII**,
-AG2.6, “Bundle strata, lisse categories and the geometric Hecke action”.
+§AG2.6.12, “Bundle strata, lisse categories and the geometric Hecke action”.
 
 (Sources: [FS], Propositions IX.1.1–IX.1.2, p. 320; Corollary IX.2.4,
 p. 323; Theorem IX.0.1(ii)–(iii), p. 318.)
@@ -2219,7 +2219,7 @@ Provide the following API.
 - For `V ∈ Rep_Λ(Ĝ⋊Q)` and `γ`, `γ_1`, `γ_2 ∈ W_E: (γ,γ)∘create_V = create_V` as maps `id → T_{V⊠V∨}` of underlying endofunctors, and `annihilate′_V∘(γ_1,γ_2)∘create_V = annihilate′_V∘(γ_1γ_2^{-1},1)∘create_V`.
 - For `G = G_m`, `V = χ_1`, `γ_1`, `γ_2 ∈ W_E` and a smooth character `χ: E^× → Λ^×`, regarded as an object of `D(E^×,Λ) ≅ D_lis(Bun^b_{G_m},Λ)` for any `b ∈ B(G_m)` (the natural transformations extend from the compact objects to `D_lis(Bun_{G_m},Λ)`, their Ind-completion, because the functors `T_V` commute with colimits; a character need not be a compact object): `annihilate′_V∘(γ_1,γ_2)∘create_V` acts on `χ` by the scalar `χ(rec_HS(γ_1γ_2^{-1}))`, where `rec_HS` is the right-frame geometric reciprocity map of HS2.18, including its fixed inversion relative to arithmetic `localWeilArtinEquiv`. The value is computed with the covariant transport of HS1.9: on the stratum of `L`, the leg of weight `1` identifies `L(−D)` with `L(−1)` by division by a section `s` of `O(1)` with divisor `D`; the transported section is `γ_1(s)=s·rec_HS(γ_1)`, and the automorphism `ψ_γ⁻¹` of `L(−1)` is multiplication by `rec_HS(γ_1)`, which acts on `χ` by `χ(rec_HS(γ_1))`; the leg of weight `−1` identifies `L(D)` with `L(1)` by multiplication by `s` and contributes `χ(rec_HS(γ_2))⁻¹`. Taking the pullback `g_γ^*s=s·rec_HS(γ)⁻¹` for the transported section inverts both factors and is excluded because the uniform transport of HS1.9 must be a left action of `W_E^I` for every `G`; on a torus alone both signs are homomorphisms.
 - For `G = G_m`, `V = χ_1` and a smooth character `χ` of `E^×` with `χ(rec_HS(γ_0)) ≠ 1` for some `γ_0 ∈ W_E`: on the object `χ`, `(γ_0,1)∘create_V = χ(rec_HS(γ_0))·create_V ≠ create_V`. So `create_V` is not invariant under `W_E²`, only under its diagonal.
-- The instance of AutomorphicGaloisRepresentationsPartII AG2.6, “The parameter stack and geometric spectral action”: `E = ℚ_11`, `ℓ = 5`, `Λ = 𝔽̄_5`, `V = χ_1`, `χ` the unramified character with `χ(11) = 2`, and `γ ∈ W_E` a geometric Frobenius, so that `v_11(rec_HS(γ)) = 1` and `χ(rec_HS(γ)) = χ(11) = 2`: the composite `annihilate′_V∘(γ,1)∘create_V` acts on `χ` by `2`, and `(1,γ)` gives `2⁻¹ = 3`. AG2.6's Check on this instance assigns `2` to its normalized `geometricSpectralAction` and `3` to the raw composite of `V ↦ T_V`, on the reading that Fargues–Scholze's `T_{V_μ}` is its `T_{θ*V_μ}`. The functors agree, not their labels: Fargues–Scholze's `T_{V_μ}` and `HeckeFunctor` both carry the degree-`d` stratum of `Bun_{G_m}` to degree `d+1` (the proof of FS Theorem IX.7.2, p. 336, computes `T_V` on `Bun_{G_m}` through the standard modification `O → O(1)`), so the raw composite here is Fargues–Scholze's own, and its value on this instance is `2`, the number AG2.6's Check attaches to the normalized action.
+- The instance of AutomorphicGaloisRepresentationsPartII §AG2.6.13, “The parameter stack and geometric spectral action”: `E = ℚ_11`, `ℓ = 5`, `Λ = 𝔽̄_5`, `V = χ_1`, `χ` the unramified character with `χ(11) = 2`, and `γ ∈ W_E` a geometric Frobenius, so that `v_11(rec_HS(γ)) = 1` and `χ(rec_HS(γ)) = χ(11) = 2`: the composite `annihilate′_V∘(γ,1)∘create_V` acts on `χ` by `2`, and `(1,γ)` gives `2⁻¹ = 3`. AG2.6's Check on this instance assigns `2` to its normalized `geometricSpectralAction` and `3` to the raw composite of `V ↦ T_V`, on the reading that Fargues–Scholze's `T_{V_μ}` is its `T_{θ*V_μ}`. The functors agree, not their labels: Fargues–Scholze's `T_{V_μ}` and `HeckeFunctor` both carry the degree-`d` stratum of `Bun_{G_m}` to degree `d+1` (the proof of FS Theorem IX.7.2, p. 336, computes `T_V` on `Bun_{G_m}` through the standard modification `O → O(1)`), so the raw composite here is Fargues–Scholze's own, and its value on this instance is `2`, the number AG2.6's Check attaches to the normalized action.
 - For `V = 1: create_1` and `annihilate_1` are the unit constraints, and `annihilate′_1∘(γ_1,γ_2)∘create_1` is the identity for all `γ_1`, `γ_2 ∈ W_E`.
 
 ### HS4.3 — Adjoint-group morphisms and global Hecke diagrams
@@ -2421,12 +2421,12 @@ Satake resolution convergence for the resolution step, with the continuous
 quotient `W_E↠Q` fixed in the conventions. Controlling this generator reduces
 the question to one leg. The existence of a single `P` controlling every `I,V`
 for a given compact `A` is the finite wild level of each compact object in
-**AutomorphicGaloisRepresentationsPartII**, AG2.6, “The parameter stack and
+**AutomorphicGaloisRepresentationsPartII**, §AG2.6.13, “The parameter stack and
 geometric spectral action”, for its coefficients `Λ=O_L` with `ℓ∤|π₀Z(G)|` or a
 characteristic-zero field. The targets here are the closure properties above and the
 one-leg reduction on the imported functor, without reproving that statement.
 
-*Needs:* **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Bundle strata, lisse categories and the geometric Hecke action” and “The parameter stack and geometric spectral action”; §HS4.2, §HS1.8, §HS4.1, §HS1.5, §HS1.0, the integral tensor generator and Satake resolution convergence.
+*Needs:* **AutomorphicGaloisRepresentationsPartII**, §§AG2.6.12, AG2.6.13, “Bundle strata, lisse categories and the geometric Hecke action” and “The parameter stack and geometric spectral action”; §HS4.2, §HS1.8, §HS4.1, §HS1.5, §HS1.0, the integral tensor generator and Satake resolution convergence.
 
 (Sources: [FS], Corollary IX.2.4, p. 323; Proposition IX.5.1, proof, p. 328.)
 
@@ -2437,14 +2437,14 @@ For a rank-two dual-group representation, annihilation after symmetrized creatio
 
 ### Dependencies
 
-*Needs:* HS0–HS3; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Bundle strata, lisse categories and the geometric Hecke action” and “The parameter stack and geometric spectral action”; **GeometricSatakeAndFusion**, GS3–GS4; **VStackSheavesAndLisseCategories**, VS0, VS2 and VS5; **BunGAndNewtonStrata**, Layers 0–4; **RelativeFarguesFontaine**, Layer 7; **DiamondSixOperations**, S2; **EnhancedDerivedSheaves**, E5:abstract.
+*Needs:* HS0–HS3; **AutomorphicGaloisRepresentationsPartII**, §§AG2.6.12, AG2.6.13, “Bundle strata, lisse categories and the geometric Hecke action” and “The parameter stack and geometric spectral action”; **GeometricSatakeAndFusion**, GS3–GS4; **VStackSheavesAndLisseCategories**, VS0, VS2 and VS5; **BunGAndNewtonStrata**, Layers 0–4; **RelativeFarguesFontaine**, Layer 7; **DiamondSixOperations**, S2; **EnhancedDerivedSheaves**, E5:abstract.
 
 ## Downstream consumers
 
 AdmissiblePairsAndPadicHodgeStructures consumes the classical period points of
 HS2.12 and the nonemptiness and connectedness of HS2.15. The geometric spectral action,
 excursion operators, spectral centre and finite wild levels are owned upstream by
-AutomorphicGaloisRepresentationsPartII AG2.6 on the Hecke functor this roadmap imports;
+AutomorphicGaloisRepresentationsPartII §AG2.6.12 on the Hecke functor this roadmap imports;
 the adjoint-map, product, Weil-restriction and Levi diagrams of HS4 are stated here as
 targets on that functor.
 
@@ -2463,7 +2463,7 @@ and the unramified PEL case from
 spectral action, its excursion operators and semisimple parameters, the integral
 spectral centre `Z_spec(G,Λ)` with its stratum restrictions `Ψ_G^b`, and the
 finite wild level of each compact object belong to
-**AutomorphicGaloisRepresentationsPartII**, AG2.6, “The parameter stack and
+**AutomorphicGaloisRepresentationsPartII**, §AG2.6.13, “The parameter stack and
 geometric spectral action”. The algebraic excursion algebra, crossed Weil cocycles
 and finite-wild schemes belong to **SmoothRepresentationsOfLocalGroups**,
 SR.6.1–SR.6.3, and the parameter stack `Z¹(W_E,Ĝ)/Ĝ` with its perfect-complex
@@ -2496,7 +2496,7 @@ compact and ULA preservation, duality, adjunctions, fusion and coherent Weil
 actions, including the monoidal finite-set family and its coCartesian coherence,
 and, for finite `E/ℚ_p` and minuscule `μ`, the local Shimura tower with its
 compactly supported cohomology, Hecke realization and adjoint formula are
-**AutomorphicGaloisRepresentationsPartII**, AG2.6, “Bundle strata, lisse categories
+**AutomorphicGaloisRepresentationsPartII**, §§AG2.6.11, AG2.6.12, AG2.6.14, “Bundle strata, lisse categories
 and the geometric Hecke action” and “Minuscule local Shimura spaces and their
 Hecke realization”, on the curve and divisors of its “Relative Fargues–Fontaine
 curves and degree-one divisors”. This roadmap uses those carriers and states on
@@ -2647,11 +2647,11 @@ carriers are exactly the following.
   `i^{b*}T_μ(j_!c-Ind_K^{G(E)}Λ)` up to the shift and twist fixed by `d_μ`; and the adjoint
   formula through `i^{1*}T_{μ^∨}(Ri^b_*ρ)` with its finite-length consequence over `ℚ̄_ℓ`.
 
-Consumed sections: AutomorphicGaloisRepresentationsPartII AG2.6, “Relative Fargues–Fontaine
-curves and degree-one divisors”; AutomorphicGaloisRepresentationsPartII AG2.6, “Bundle
-strata, lisse categories and the geometric Hecke action”; AutomorphicGaloisRepresentationsPartII AG2.6, “The parameter stack and
+Consumed sections: AutomorphicGaloisRepresentationsPartII §AG2.6.11, “Relative Fargues–Fontaine
+curves and degree-one divisors”; AutomorphicGaloisRepresentationsPartII §AG2.6.12, “Bundle
+strata, lisse categories and the geometric Hecke action”; AutomorphicGaloisRepresentationsPartII §AG2.6.13, “The parameter stack and
 geometric spectral action”; AutomorphicGaloisRepresentationsPartII
-AG2.6, “Minuscule local Shimura spaces and their Hecke realization”.
+§AG2.6.14, “Minuscule local Shimura spaces and their Hecke realization”.
 
 ## References
 

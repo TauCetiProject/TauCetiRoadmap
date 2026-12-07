@@ -215,7 +215,7 @@ Hence the cuspidal representation `Π` of `ρ` has level potentially prime to `l
 §AG2.6) and is `ι`-ordinary (PotentialAutomorphyInfrastructurePartII §0.5). Away from `l`, Caraiani's full local–global
 compatibility, with the monodromy operator (AutomorphicGaloisRepresentationsPartII §AG2.5, *Caraiani's full away-prime
 compatibility*), determines `Π_w` from `ρ|_{G_{L_w}}`: `Π_w` is unramified wherever `ρ` is, in particular outside `S` and at
-`v₀`. As `ρ` is semisimple (AutomorphicGaloisRepresentationsPartII §AG2.3, *Arbitrary regular conjugate-self-dual
+`v₀`. As `ρ` is semisimple (AutomorphicGaloisRepresentationsPartII §AG2.3.11, *Arbitrary regular conjugate-self-dual
 existence*), the trace form on the span of `ρ(G_{L,S})` is
 nondegenerate, so at `S_t` the relation of (1) makes `ρ` trivial on the inertia elements killed by all `χ̄_i`; its monodromy
 vanishes there, and `Π_w` is a principal series with the type of `⊕Teich(χ̄_i)|_I`. The descent `σ` of `Π` to `G`
@@ -462,7 +462,7 @@ rank at most three and for `GSp₄`, and at irreducible ordinary points with reg
 ### 9.9 Adjoint vanishing at strongly irreducible points, and at irreducible points with regular elements
 
 (a) Let `F` be an imaginary CM field, `n ∈ {2, 3}`, and `r : G_{F⁺} → 𝒢_n(O)` with `ρ = r|_{G_F}` attached to a regular algebraic
-cuspidal polarized pair `(Π, χ)` of `GL_n(𝔸_F)` (AutomorphicGaloisRepresentationsPartII §AG2.0: `Π^c ≅ Π^∨ ⊗ (χ ∘ N_{F/F⁺} ∘ det)`
+cuspidal polarized pair `(Π, χ)` of `GL_n(𝔸_F)` (AutomorphicGaloisRepresentationsPartII §AG2.0.3: `Π^c ≅ Π^∨ ⊗ (χ ∘ N_{F/F⁺} ∘ det)`
 for a character `χ` of `𝔸_{F⁺}^×/(F⁺)^×` with `χ_v(−1)` independent of `v | ∞`; conjugate self-dual `Π` is the case `χ = 1`),
 with `ρ` absolutely irreducible on every open subgroup of `G_F`. Prove
 `H¹_f(F⁺, ad r) = 0`, `ad r` the adjoint representation of `G_{F⁺}` on `𝔤𝔩_n` through `r` (conjugation on `G_F`, and complex conjugation

@@ -6974,7 +6974,7 @@ Use [Varshavsky-LV-2007] 2.3.1, Theorem 2.3.2 and Remark 2.3.3, pp. 19–21 (arX
 
 - For `c` the identity correspondence of `X₀ ⊗ 𝔽̄_q` with `X₀` proper, `U = X` and `u^{(n)} = ψⁿ` the Weil structure: the formula is the Grothendieck–Lefschetz trace formula `Tr(Frⁿ | RΓ(X, F)) = Σ_{x ∈ X₀(𝔽_{qⁿ})} Tr(Frⁿ_x | F_x)`, for all `n ≥ 1 (ram = 1)`, with geometric cohomological Frobenius as normalized by EtaleCohomologyFoundations §§F.10.2–F.10.2b.
 
-- EndoscopicTransferAndUnitaryTraceComparison §§7.10a,8.5 uses the formula for Igusa/PEL fixed-point traces. AutomorphicGaloisRepresentationsPartII §AG2.1a / contracting-hecke-trace-formula applies it to Hecke and coefficient correspondences on smooth proper compact PEL/Kuga-power special fibres, with `U=X` and a common Frobenius bound.
+- EndoscopicTransferAndUnitaryTraceComparison §§7.10a,8.5 uses the formula for Igusa/PEL fixed-point traces. AutomorphicGaloisRepresentationsPartII §AG2.1a.6 / contracting-hecke-trace-formula applies it to Hecke and coefficient correspondences on smooth proper compact PEL/Kuga-power special fibres, with `U=X` and a common Frobenius bound.
 
 **The compact-support Frobenius trace formula for Weil and ramified coefficients.** Import
 InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T2–IG.0.T4 / `VanishingCycles.etaleTraceFormulaFinite`,

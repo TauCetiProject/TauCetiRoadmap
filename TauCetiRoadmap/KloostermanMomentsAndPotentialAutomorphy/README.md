@@ -2274,7 +2274,7 @@ Frobenius slopes of `D_pst(V_{k,2}|G_{ℚ₂})` are the `2`-adic valuations of t
 
 *Proof sketch.* By §11.1 the decomposition over `F′` holds at every `λ`, including `λ | 2`, since both
 sides are semisimple with the same Frobenius polynomials at almost all places
-(ArithmeticGaloisRepresentations §5.3). AutomorphicGaloisRepresentationsPartII Layer AG2.6
+(ArithmeticGaloisRepresentations §5.3). AutomorphicGaloisRepresentationsPartII §AG2.6.26
 (totally real polarized coefficient-prime descent), whose premise `ExtremelyRegularIrreducibility n`
 is ModularityAndLanglandsExtensions §2.43, identifies each `WD(r_{π_i,2}|G_{F′_v})^{F-ss}` with
 `rec(π_{i,v}|det|^{(1−n_i)/2})`, and its Layer AG2.5 does the same at `ℓ ≠ 2`. By §8.3, `V_{k,ℓ}` is

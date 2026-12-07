@@ -506,7 +506,7 @@ The interface is used in [§1.9](#19-the-skinnerurban-selmer-lower-bound-from-th
 - No component J has R_J = character ⊕ character ⊕ irreducible two-dimensional (the CAP shape), under (irred)_𝐟 and (dist)_𝐟.
 - The residual pseudo-character of 𝕋_D is tr ρ̄_D: two characters and one irreducible two-dimensional constituent.
 
-*Needs:* §§1.1 and 1.3; AutomorphicGaloisRepresentationsPartII Layer AG2.2 (geometric existence in the Shin-regular range); AutomorphicGaloisRepresentationsPartII Layer AG2.2 (Galois assembly for discrete unitary transfer); AutomorphicGaloisRepresentationsPartII (gap:unitary-galois-imaginary-quadratic); AutomorphicGaloisRepresentationsPartII Layer AG2.5 (unramifiedness and the good-prime polynomial); AutomorphicGaloisRepresentationsPartII Layer AG2.6 (polarized admissibility at the coefficient prime); IntegralHeckeAndGaloisDeterminants §§4.1 and 4.2.
+*Needs:* §§1.1 and 1.3; AutomorphicGaloisRepresentationsPartII Layer AG2.2 (geometric existence in the Shin-regular range); AutomorphicGaloisRepresentationsPartII Layer AG2.2 (Galois assembly for discrete unitary transfer); AutomorphicGaloisRepresentationsPartII (gap:unitary-galois-imaginary-quadratic); AutomorphicGaloisRepresentationsPartII §AG2.5.2 (unramifiedness and the good-prime polynomial); AutomorphicGaloisRepresentationsPartII §AG2.6.3 (polarized admissibility at the coefficient prime); IntegralHeckeAndGaloisDeterminants §§4.1 and 4.2.
 
 ### 1.9 The Skinner–Urban Selmer lower bound from the Eisenstein ideal
 
@@ -569,7 +569,7 @@ At a residual Eisenstein point the trace is χ′+tr ρ₀+χ, so its value at t
 
 ### Dependencies
 
-Earlier layers: §§0.1, 0.2, 0.3, 0.4, 0.5, 0.7 and 0.8. Suppliers: AutomorphicBundles §§12.2, 12.8, 12.15 and 12.16; AutomorphicGaloisRepresentationsPartII Layer AG2.2 (geometric existence in the Shin-regular range), Layer AG2.2 (Galois assembly for discrete unitary transfer), (gap:unitary-galois-imaginary-quadratic), Layer AG2.5 (unramifiedness and the good-prime polynomial), Layer AG2.6 (polarized admissibility at the coefficient prime); DirichletPadicLFunctions §2.8; IgusaVarietiesAndTorsionConcentration (gap:unitary-ordinary-igusa); IntegralHeckeAndGaloisDeterminants §§3a.1, 4.1 and 4.2; IntegralIwasawaTheory §5.0; MetaplecticAutomorphicForms §§6.2, 6.10a and 6.11; ModularSymbolsPadicLFunctions §1.1; PELModuli §§M5.5 and M5.6; PadicFamilies §§0a.11, 0a.15, 0a.16, 1.3 and 4.1, (gap:hecke-l-values-mod-p), (gap:hida-rankin-selberg-cm), (gap:vatsal-theta-mu); PadicMeasuresIwasawaAlgebras §4.6, (gap:divisorial-char-ideal); ShimuraCompactifications §§7.3 and 7.16. Libraries: Mathlib `MvPowerSeries`.
+Earlier layers: §§0.1, 0.2, 0.3, 0.4, 0.5, 0.7 and 0.8. Suppliers: AutomorphicBundles §§12.2, 12.8, 12.15 and 12.16; AutomorphicGaloisRepresentationsPartII Layer AG2.2 (geometric existence in the Shin-regular range), Layer AG2.2 (Galois assembly for discrete unitary transfer), (gap:unitary-galois-imaginary-quadratic), §AG2.5.2 (unramifiedness and the good-prime polynomial), Layer AG2.6 (polarized admissibility at the coefficient prime); DirichletPadicLFunctions §2.8; IgusaVarietiesAndTorsionConcentration (gap:unitary-ordinary-igusa); IntegralHeckeAndGaloisDeterminants §§3a.1, 4.1 and 4.2; IntegralIwasawaTheory §5.0; MetaplecticAutomorphicForms §§6.2, 6.10a and 6.11; ModularSymbolsPadicLFunctions §1.1; PELModuli §§M5.5 and M5.6; PadicFamilies §§0a.11, 0a.15, 0a.16, 1.3 and 4.1, (gap:hecke-l-values-mod-p), (gap:hida-rankin-selberg-cm), (gap:vatsal-theta-mu); PadicMeasuresIwasawaAlgebras §4.6, (gap:divisorial-char-ideal); ShimuraCompactifications §§7.3 and 7.16. Libraries: Mathlib `MvPowerSeries`.
 
 ## Layer 2: Semi-ordinary GU(3,1) congruences, general weights and seed main conjectures
 
@@ -711,7 +711,7 @@ The proof proceeds as follows. Suppose the pseudo-character is a sum δ_1 + δ_2
 
 - In both [§2.7](#27-the-castellaliuwan-divisibility-over-the-cyclotomic-localized-ring) and [§2.14](#214-fouquetwans-gu31-divisibility-for-the-greenberg-main-conjecture) the modularity theorem for the two-dimensional constituent and holomorphic CAP exclusion must both be applied. Attaching its Galois representation alone is insufficient.
 
-*Needs:* §1.8; AutomorphicGaloisRepresentationsPartII Layer AG2.2 (Galois assembly for discrete unitary transfer); AutomorphicGaloisRepresentationsPartII (gap:unitary-galois-imaginary-quadratic); AutomorphicGaloisRepresentationsPartII Layer AG2.6 (polarized admissibility at the coefficient prime); GL2ModularityLifting §§8.7, 8.8 and 10.5.
+*Needs:* §1.8; AutomorphicGaloisRepresentationsPartII Layer AG2.2 (Galois assembly for discrete unitary transfer); AutomorphicGaloisRepresentationsPartII (gap:unitary-galois-imaginary-quadratic); AutomorphicGaloisRepresentationsPartII §AG2.6.3 (polarized admissibility at the coefficient prime); GL2ModularityLifting §§8.7, 8.8 and 10.5.
 
 ### 2.7 The Castella–Liu–Wan divisibility over the cyclotomic-localized ring
 
@@ -2251,7 +2251,7 @@ Import MetaplecticAutomorphicForms §3.3 (unitary dual-pair splittings), §6.2 (
 
 ### From TauCetiRoadmap.AutomorphicGaloisRepresentationsPartII
 
-Import Layer AG2.2 (geometric existence in the Shin-regular range; Galois assembly for discrete unitary transfer), Layer AG2.5 (unramifiedness and the good-prime polynomial) and Layer AG2.6 (polarized admissibility at the coefficient prime). Discrete assembly is used only after its cuspidal constituents are attached, and is not itself CAP exclusion. The existence statement of Layer AG2.2 is over a CM field whose maximal totally real subfield has degree at least two.
+Import Layer AG2.2 (geometric existence in the Shin-regular range; Galois assembly for discrete unitary transfer), §AG2.5.2 (unramifiedness and the good-prime polynomial) and Layer AG2.6 (polarized admissibility at the coefficient prime). Discrete assembly is used only after its cuspidal constituents are attached, and is not itself CAP exclusion. The existence statement of Layer AG2.2 is over a CM field whose maximal totally real subfield has degree at least two.
 
 What AutomorphicGaloisRepresentationsPartII must provide (gap:unitary-galois-imaginary-quadratic): for an imaginary quadratic field K and a cohomological cuspidal representation π of GU(2,2) or U(3,1) over K of sufficiently regular weight, a four-dimensional polarized Galois representation of G_K unramified outside the ramification of π and p, whose Frobenius characteristic polynomials at the unramified places are the Hecke polynomials of π, crystalline at the places above p when π_p is unramified, and, when π is ordinary (respectively semi-ordinary) at p, with the corresponding filtration at the places above p (SU Theorem 7.1.1; CLW proof of Theorem 8.2.1).
 

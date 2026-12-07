@@ -560,7 +560,7 @@ Layers D–F the Jacobians; EllipticCurves Layer 5 and Tau Ceti the quadratic tw
 EtaleCohomologyFoundations §0.11 the cup product; FaltingsFinitenessAndIsogenyTheorems R28.4,
 AbelianSchemesAndArithmeticModuli A4.1 and A6.11 and NeronModelsAndSemistableAbelianVarieties §5.1
 semisimplicity and compatibility; SmallRamificationAndAbelianVarietyBaseCases §5.0d and
-AutomorphicGaloisRepresentationsPartII AG2.P the carrier and its predicate; Mathlib the field
+AutomorphicGaloisRepresentationsPartII §AG2.P.4 the carrier and its predicate; Mathlib the field
 statements.
 
 ## Layer 2: Totally real lifting and the elliptic seed
@@ -918,7 +918,7 @@ identification and the weight conversion R16.6.3–R16.6.4. Finally `H¹(E) ≅ 
 lines 357–360.)
 
 *Needs:* §§1.6, 3.1 and 3.3; PotentialAutomorphyInfrastructure §2.3
-`soluble_base_change_and_descent`; AutomorphicGaloisRepresentationsPartII AG2.0 `IsAttached` and
+`soluble_base_change_and_descent`; AutomorphicGaloisRepresentationsPartII §AG2.0.8 `IsAttached` and
 AG2.P; AutomorphicGaloisRepresentations §3.10; GL2AutomorphicRepresentationsAndTransfer
 R16.6.3–R16.6.4.
 

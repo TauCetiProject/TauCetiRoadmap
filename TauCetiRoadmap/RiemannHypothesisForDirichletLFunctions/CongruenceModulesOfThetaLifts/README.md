@@ -375,7 +375,7 @@ For a CM field unramified over its maximal totally real subfield at every finite
 split, and Iwahori levels with characters, PotentialAutomorphyInfrastructurePartII §§3.6, 3.7 give the representations `r_x`
 with the Frobenius polynomials of (1) (and a `𝕋_𝔪`-valued representation at a non-Eisenstein `𝔪`), (4) and (5), and on inertia
 at the Iwahori places only the characteristic polynomial, the weaker form of (8); AutomorphicGaloisRepresentationsPartII
-AG2.3 *Determinant interpolation on the definite family* is the form of the determinant of (1) over affinoid Hecke algebras;
+§AG2.3.6 *Determinant interpolation on the definite family* is the form of the determinant of (1) over affinoid Hecke algebras;
 7.4 is the more general statement, for the hosts, the primes and the type and parahoric levels of the chain.
 
 *Route.* The weak base change writes `Π` as an isobaric sum of Speh blocks of conjugate self-dual cuspidal
@@ -448,7 +448,7 @@ at the points of the chain
 `Formalism/SharpRestriction/LevelLetterCocycles/SumRepresentations.lean` (`Formalism.MainNotions.SumRepresentations.At.MonodromyInertiaType`),
 `Formalism/SharpRestriction/LevelLetterCocycles/SumRepresentations.lean` (`Formalism.MainNotions.SumRepresentations.At.ConclusionG5`).
 *Needs:* ThetaChainsOnDefiniteUnitaryGroups §2.4, ThetaChainsOnDefiniteUnitaryGroups §2.5, ThetaChainsOnDefiniteUnitaryGroups §2.9, ThetaChainsOnDefiniteUnitaryGroups §2.9a, ThetaChainsOnDefiniteUnitaryGroups §2.9c, RowTowerAndRallisIdentities §5.3, RowTowerAndRallisIdentities §5.7, 7.1;
-AutomorphicGaloisRepresentationsPartII AG2.0, AG2.5 *Unramifiedness and the good-prime polynomial*, AG2.6 *Polarized
+AutomorphicGaloisRepresentationsPartII AG2.0, §AG2.5.2 *Unramifiedness and the good-prime polynomial*, AG2.6 *Polarized
 admissibility at the coefficient prime*; BaseChangeAndGaloisRepresentationsForUnitaryGroups §§16.1 (the Galois representations of definite unitary groups), 14.1 (the
 away-prime comparison), 15.2 (the weight symmetry), 15.1 (the comparison at the coefficient prime for parameters induced
 from unramified extensions), 10.34 (iii), 10.35; EndoscopicTransferAndUnitaryTraceComparison §§6.29, 13.1, 13.4;
@@ -494,7 +494,7 @@ characters, all `x` in one localisation being congruent) forces the part contain
 and `Formalism/SharpRestriction/LevelLetterCocycles/PairedCharacterCondition.lean`
 (`Formalism.MainNotions.PairedCharacterCondition.tieChi`), which has the residue up to inversion, for `ℓ` a type prime.
 *Needs:* ThetaChainsOnDefiniteUnitaryGroups §2.1, ThetaChainsOnDefiniteUnitaryGroups §2.3, ThetaChainsOnDefiniteUnitaryGroups §2.4, RowTowerAndRallisIdentities §5.3, RowTowerAndRallisIdentities §5.7, 7.4; MetaplecticAutomorphicForms §3.14 and ThetaKernelsForUnitaryDualPairs §3.21a;
-AutomorphicLFunctionsAndLocalFactors AL.3.3.8; AutomorphicGaloisRepresentationsPartII AG2.0 (`ℓ`-adic characters of algebraic
+AutomorphicLFunctionsAndLocalFactors AL.3.3.8; AutomorphicGaloisRepresentationsPartII §AG2.0.4 (`ℓ`-adic characters of algebraic
 Hecke characters); BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1; EndoscopicTransferAndUnitaryTraceComparison §6.29; ArithmeticGaloisRepresentations §5.1;
 Chebotarev (Completed).
 
@@ -1980,7 +1980,7 @@ ThetaChainsAndFrobeniusPrimeSums use these targets (Downstream consumers above).
 ### From TauCetiRoadmap.AutomorphicGaloisRepresentationsPartII
 
 - AG2.0 (`ℓ`-adic characters of algebraic Hecke characters: local components away from `ℓ`, de Rham above `ℓ` with the
-  Hodge–Tate numbers, and the explicit formula on the ideles, used at the places above `ℓ` in 7.5 (1)), AG2.5 *Unramifiedness
+  Hodge–Tate numbers, and the explicit formula on the ideles, used at the places above `ℓ` in 7.5 (1)), §AG2.5.2 *Unramifiedness
   and the good-prime polynomial*, AG2.6 *Polarized admissibility at the coefficient prime*. Used in 7.4, 7.5.
 
 ### From TauCetiRoadmap.EndoscopicTransferAndUnitaryTraceComparison
