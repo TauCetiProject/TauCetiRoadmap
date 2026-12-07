@@ -681,7 +681,7 @@ API:
 `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`,
 `TauCeti.finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat`;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.12–R07.1.13 (the formal Lie group
-`Spf R[[X]]`, `BarsottiTate.equivFormalLieGroup`); ModularCurves §0B (exactness of short sequences
+`Spf R[[X]]`, `BarsottiTate.equivFormalLieGroup`); ModularCurves §§0B, 0.10 (exactness of short sequences
 of finite locally free commutative group schemes).
 
 ### 2.2 The π-adic Tate module
@@ -2582,7 +2582,7 @@ multiplicativity of the isogeny degree.
 ### From TauCetiRoadmap.ModularCurves
 
 §0B (finite locally free commutative group schemes and Cartier duality), §0C (finite quotients and
-torsors), §2B (isogenies and quotients of elliptic curves by finite locally free subgroups), §7C
+torsors), §0.10 (fppf quotients by closed finite locally free subgroups and their exact sequences), §2B (isogenies and quotients of elliptic curves by finite locally free subgroups), §7C
 (formal completion at the zero section, with coordinate changes `X ↦ uX + ⋯`), §7D (universal
 marked deformations of an elliptic curve over an algebraically closed field of characteristic `p`,
 over `W(k)[[T]]`), §7E (the elliptic `p`-divisible group, PD-1 to PD-5) and §7F (the Serre–Tate

@@ -437,7 +437,7 @@ Let `j ∈ {0, 1}`.
   `1/2 ≤ Re s ≤ 2`.
 
 HalfIntegralWeightModularForms §4.1 has the Fricke identity, with the Gauss sum, for primitive even characters, and
-LFunctions §§5.4, 6.8 the Mellin representation on `Re s > 1`; they do not give (a) for odd characters or (b) on
+LFunctions §§5.5, 6.13 the Mellin representation on `Re s > 1`; they do not give (a) for odd characters or (b) on
 `0 < Re s ≤ 1`; 4.4 (c) states the transformation, with the root number, for both parities.
 
 *Needs:* 3.1; Mathlib `HurwitzZeta.evenKernel_functional_equation`, `HurwitzZeta.oddKernel_functional_equation`,
