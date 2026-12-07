@@ -1634,8 +1634,8 @@ L₅(ℤ[ℤ])≅L₅(ℤ)⊕L₄(ℤ)≅ℤ. The positive E₈ cap has
 
 ### Dependencies
 
-F1–F2 supply the form and homotopy comparisons. The local disk/control
-constructions precede the normal-map and product theorems; F4's early
+Layers 1–2 supply the form and homotopy comparisons. The local disk/control
+constructions precede the normal-map and product theorems; Layer 4's early
 characteristic-surface comparison precedes form realization.
 GeometryOfNumbersAndQuadraticArithmetic §6.8 supplies the simply connected
 surgery groups; §3.6 owns the normal maps.
@@ -1707,7 +1707,7 @@ in particular under simple connectivity; retain w₂=0 as the general criterion.
 F7's Enriques example has an even free form and a nonzero torsion w₂.
 
 *Needs:* TangentialBordism B4.3's Wu classes and B4.1's cup-i operations;
-AlgebraicTopology Stage 6's torsion/UCT duality; F4's determinant lifts.
+AlgebraicTopology Stage 6's torsion/UCT duality; Layer 4's determinant lifts.
 
 
 
@@ -2625,7 +2625,7 @@ induced stable framing from the Lie framing, which represents
   its Lie Spin restrictions are (1,1,1), whereas a meridian bounding
   a Spin disc would give (1,1,0).
 
-*Needs:* TangentialBordism B1.7, B3.3 and B3.4; IndexTheory I7.5; F4's
+*Needs:* TangentialBordism B1.7, B3.3 and B3.4; IndexTheory I7.5; Layer 4's
 boundary Rokhlin comparison for the filling application only.
 
 ### 7.2 Elliptic surfaces and the quartic comparison
@@ -2666,7 +2666,7 @@ derivative equations. The seed polynomial and evaluation map have the following 
 - At (1,1,1,1) evaluation is 4 and the derivative is 4Σᵢdzᵢ;
   the derivative claim does not assume membership in the zero cone.
 
-*Needs:* Mathlib polynomial evaluation and complex derivatives; F6's
+*Needs:* Mathlib polynomial evaluation and complex derivatives; Layer 6's
 node and discriminant comparisons; AffineMorseLefschetz A0;
 SmoothBundlesConnections B1.5's Ehresmann fibration theorem for the family
 comparison.
@@ -2714,7 +2714,7 @@ The elliptic fibre-sum and quartic-family comparisons have the following API.
 - E(2) has (24,−16,22), c₁=0 and form 2(−E₈)⊕3H, agreeing with the K3 characteristic numbers.
 - E(3) has (36,−24,34) and odd form I_(5,29); extending the even-n form formula to it would incorrectly assert Spin.
 
-*Needs:* TangentialBordism B1.7's marked E(1) and K3; F6's monodromy,
+*Needs:* TangentialBordism B1.7's marked E(1) and K3; Layer 6's monodromy,
 discriminant and blowup comparisons; AffineMorseLefschetz A0/A5/A6;
 SmoothBundlesConnections B1.5; IntegralLattices' form classification.
 
@@ -2774,7 +2774,7 @@ The quadrics, zero set and sign action have the following API.
 *Needs:* Mathlib `Projectivization.submodule`, `Projectivization.map`,
 polynomial evaluation and derivatives for the algebraic statements;
 AffineMorseLefschetz A0 and A5–A6 for the atlas and simple connectivity;
-F4 for the torsion/Spin comparison.
+Layer 4 for the torsion/Spin comparison.
 
 ### Examples
 
@@ -2882,7 +2882,7 @@ the atlas is part of the existential data. The model has no boundary.
   definite form 2(−E₈), of rank 16 and signature −16; −I₁₆ has odd
   vectors of square −1 and therefore is not that form.
 
-*Needs:* F3's Casson-handle and marked cap comparisons; F5's definite-form
+*Needs:* Layer 3's Casson-handle and marked cap comparisons; Layer 5's definite-form
 obstruction; §7.2's marked K3 model (Gompf, Theorem 1.2, pp. 319–320).
 
 Construct the exotic four-space obtained from K3 by the following specified

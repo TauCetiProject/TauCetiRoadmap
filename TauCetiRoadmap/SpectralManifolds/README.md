@@ -1463,7 +1463,7 @@ line-twist formulas against that carrier (Plymen 1986, §2.9 and the proof of Th
 representations `CliffordAlgebra.spinCGroupHalfSpinRep`, whose chirality `CliffordAlgebra.chirality`
 is the same `Γ`. No second Spinᶜ group or torsor is defined; the Spin-lift theory of SpinGeometry G4
 stays its single owner.
-*Needs:* FourManifolds F4 (§4.1); SpinGeometry Layer 4 (Spin lifts) and its rank-zero convention; Tau Ceti
+*Needs:* FourManifolds Layer 4 (§4.1); SpinGeometry Layer 4 (Spin lifts) and its rank-zero convention; Tau Ceti
 `CliffordAlgebra.spinCGroup`, `CliffordAlgebra.spinCGroup.det`,
 `CliffordAlgebra.spinCGroup.toSpecialOrthogonal`, `CliffordAlgebra.chirality`,
 `CliffordAlgebra.spinCGroupHalfSpinRep`; Mathlib `spinGroup`, `Circle`.
@@ -1986,7 +1986,7 @@ intersection form rules out Spin through the Wu identities of FourManifolds §4.
 the corresponding irreducible Clifford module. On round spheres consume SpinGeometry's
 scalar-curvature kernel vanishing (G6.3 and G6.5), and check the geometric spectral conditions and the
 distance independently of a closed formula for all eigenvalues.
-*Needs:* §§6.8, 7.8, 7.10, 8.2, 10.2; FourManifolds F4 (§§4.1–4.2); SpinGeometry G6.3, G6.5.
+*Needs:* §§6.8, 7.8, 7.10, 8.2, 10.2; FourManifolds Layer 4 (§§4.1–4.2); SpinGeometry G6.3, G6.5.
 
 **Checks.**
 - On the circle, with `c(dt) = [[0, −1], [1, 0]]` on `Ω⁰ ⊕ Ω¹`: `Γ = −i c(dt) = [[0, i], [−i, 0]]`,
