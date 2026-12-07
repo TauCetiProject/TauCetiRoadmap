@@ -111,7 +111,10 @@ classification for prime manifolds.
 6. **Isometry groups.** For a metric `g`, `Isom(M, g)` is the pinned `TauCeti.Isom I M` for the
    `RiemannianBundle` instance `⟨g.toRiemannianMetric⟩`, with the subspace topology
    `RiemannianIsometry.weakWhitneyTopology` (scope `TauCeti.RiemannianIsometryWeakWhitney`), and
-   the inclusion is `TauCeti.RiemannianIsometry.toDiff`. A spherical space form is a closed
+   the inclusion is `TauCeti.RiemannianIsometry.toDiff`. Conversely, a `RiemannianBundle` instance
+   that is smooth (Mathlib's `IsContMDiffRiemannianBundle`) is the metric
+   `Bundle.ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle` (Tau Ceti), which gives back
+   the instance; §7.4 states its theorem in this form. A spherical space form is a closed
    connected manifold with a metric in `Met_1`; a closed hyperbolic manifold one with a metric in
    `Met_{−1}` (`TauCeti.HyperbolicMetric`).
 7. **Three-manifold classes.** Haken manifolds are GeometricTopology §8.3's
@@ -1223,7 +1226,8 @@ Consumers of this roadmap:
 (`π_ k X x`), `ZerothHomotopy`, `Joined`, `PathConnectedSpace`, `Path`, `Matrix.orthogonalGroup`,
 `Matrix.specialOrthogonalGroup`, `Metric.sphere`, `Metric.closedBall`, `EuclideanSpace`,
 `modelWithCornersEuclideanHalfSpace` (`𝓡∂ n`), `Diffeomorph`, `ContMDiffMap`,
-`Bundle.ContMDiffRiemannianMetric`, `Bundle.RiemannianBundle`, `exists_embedding_euclidean_of_compact`,
+`Bundle.ContMDiffRiemannianMetric`, `Bundle.RiemannianBundle`, `IsContMDiffRiemannianBundle`,
+`exists_embedding_euclidean_of_compact`,
 `LocallyConvexSpace`, `ContDiffAt.implicitFunction`, `FDRep.character`, `AddCircle`.
 
 ### From Tau Ceti
@@ -1235,7 +1239,8 @@ Consumers of this roadmap:
 `TauCeti.WatanabeTheorem.not_contractibleSpace_discDiff_four`, `TauCeti.Isom`,
 `TauCeti.RiemannianIsometry.toDiff`, `TauCeti.RiemannianIsometry.isEmbedding_toDiffeomorph`,
 `TauCeti.RiemannianIsometry.isTopologicalGroup`, `LinearIsometryEquiv.unitSphereIsomContinuousMulEquiv`,
-`Bundle.ContMDiffRiemannianMetric.IsConstantCurvatureTensor`, `TauCeti.HyperbolicMetric`,
+`Bundle.ContMDiffRiemannianMetric.IsConstantCurvatureTensor`,
+`Bundle.ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle`, `TauCeti.HyperbolicMetric`,
 `TauCeti.MostowRigidity`, `TauCeti.CWType`, `ContinuousMap.IsWeakHomotopyEquivalence`,
 `ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`, `ContMDiffMap.manifoldWeakWhitneyTopology`,
 `TauCeti.degreeAtRegularValue`, `TauCeti.Orientable`,

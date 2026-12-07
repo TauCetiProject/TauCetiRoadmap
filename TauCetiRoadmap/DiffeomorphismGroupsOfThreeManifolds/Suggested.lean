@@ -230,13 +230,18 @@ theorem isEmpty_or_contractibleSpace_hyperbolicMetrics :
 
 /-- **The generalized Smale conjecture** (README §7.4; Hatcher 1983 for `S³`, Gabai 2001 for
 `κ < 0`, Bamler–Kleiner 2017, Theorem 1.2, and Bamler–Kleiner 2019, Theorem 1.3): for a closed
-connected three-manifold with a metric `g` of constant sectional curvature `κ ≠ 0`, the inclusion
-`Isom(M, g) → Diff(M)` is a homotopy equivalence. -/
+connected three-manifold with a smooth Riemannian metric `g` of constant sectional curvature
+`κ ≠ 0`, the inclusion `Isom(M, g) → Diff(M)` is a homotopy equivalence. The metric is the
+`RiemannianBundle` instance, read as a smooth metric by
+`ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle`. -/
 theorem generalizedSmaleConjecture
-    (g : ContMDiffRiemannianMetric (𝓡 3) ∞ (EuclideanSpace ℝ (Fin 3))
-      (fun x : M ↦ TangentSpace (𝓡 3) x))
-    {κ : ℝ} (hκ : κ ≠ 0) (hg : g.IsConstantCurvatureTensor κ) :
-    letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡 3) x) := ⟨g.toRiemannianMetric⟩
+    [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡 3) x)]
+    [IsContMDiffRiemannianBundle (𝓡 3) ∞ (EuclideanSpace ℝ (Fin 3))
+      (fun x : M ↦ TangentSpace (𝓡 3) x)]
+    {κ : ℝ} (hκ : κ ≠ 0)
+    (hg : ContMDiffRiemannianMetric.IsConstantCurvatureTensor
+      (ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle (IB := 𝓡 3) (n := ∞)
+        (F := EuclideanSpace ℝ (Fin 3)) (V := fun x : M ↦ TangentSpace (𝓡 3) x)) κ) :
     ∃ e : ContinuousMap.HomotopyEquiv (TauCeti.Isom (𝓡 3) M) (TauCeti.Diff (𝓡 3) M ∞),
       ⇑e.toFun = ⇑(TauCeti.RiemannianIsometry.toDiff (I := 𝓡 3) (M := M)) := by
   sorry
