@@ -1,0 +1,12 @@
+# Progress log: ParametricApproximationAndModelReduction
+
+An append-only record of what landed on the ParametricApproximationAndModelReduction roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"dfac6f959da9247fbcb29151e722db68e7646636","prs":[53511],"roadmap":"ParametricApproximationAndModelReduction","to_sha":"2b41f506460301a641a6ce8dd3942d3624351092"}-->
+## ParametricApproximationAndModelReduction: 2026-12-05 to 2026-12-05 (`dfac6f9` to `2b41f50`)
+
+The roadmap's first work lays the foundation of reduced-basis theory (TauCeti#53511). The [Kolmogorov n-width](https://taucetiproject.org/docs/TauCeti/Analysis/Approximation/KolmogorovWidth.html#TauCeti.kolmogorovWidth) of a set, the least worst-case distance from it to a subspace of rank at most n, now comes with its [elementary properties](https://taucetiproject.org/docs/TauCeti/Analysis/Approximation/KolmogorovWidth.html#TauCeti.kolmogorovWidth_spec): for a compact set the widths are nonnegative and nonincreasing, the 0-width is the largest norm on the set, and the widths tend to zero, which in fact holds for any [totally bounded](https://taucetiproject.org/docs/TauCeti/Analysis/Approximation/KolmogorovWidth.html#TauCeti.tendsto_kolmogorovWidth) set. As the roadmap asks, rank is measured by `Module.rank`, so an infinite-dimensional subspace never counts as rank zero.
+
+On top of this sits the weak greedy algorithm. A [weak greedy sequence](https://taucetiproject.org/docs/TauCeti/Analysis/Approximation/KolmogorovWidth.html#TauCeti.IsWeakGreedy) picks at each step a point of the set at least a fixed fraction γ of the current greedy error away from the span of the earlier picks. Such sequences [exist](https://taucetiproject.org/docs/TauCeti/Analysis/Approximation/KolmogorovWidth.html#TauCeti.exists_isWeakGreedy) for every nonempty compact set and every γ ≤ 1. For any sequence at all, the [greedy errors](https://taucetiproject.org/docs/TauCeti/Analysis/Approximation/KolmogorovWidth.html#TauCeti.greedyError_spec) are nonincreasing, start at the 0-width and dominate the widths. The rest of the work is the routine API for the greedy spaces and for the width as an infimum. That covers the first two sections of Layer 1. The real content of the layer is still to come: the DeVore-Petrova-Wojtaszczyk product inequality and the transfer of polynomial and exponential width rates to greedy errors.
