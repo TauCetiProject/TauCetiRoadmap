@@ -1868,7 +1868,7 @@ L-value form does not give it for functions that are not eigenforms.
 `WeilRepresentationsOnBanachSpacesOfData §§3.2, 3.6, 3.7, 3.8, 6.1, 6.3` (the finite multiplier, theta functionals,
 vacuum projections, products of data and changes of coordinates, the pair representation, sums and negation);
 `AdelicUnitaryGroupsAndAlgebraicModularForms §§3.6, 5.1, 8.2 (b)` (Iwasawa decomposition, Petersson product, the
-unitary group at a split place); `MetaplecticAutomorphicForms §6.11` (Local doubling zeta integral), `§6.12`
+unitary group at a split place); `MetaplecticAutomorphicForms §6.11` (Local doubling zeta integral), `MetaplecticAutomorphicForms §6.12`
 (Factorization of theta pairings); `AutomorphicLFunctionsAndLocalFactorsPartII §2.2` (unitary unramified denominator),
 `§2.3` (unramified unitary doubling formula), `§3.1` (unitary doubling identity);
 `ThetaKernelsForUnitaryDualPairs §6.13a` (the Rallis inner product formula in Weil's convergent range).
