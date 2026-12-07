@@ -267,7 +267,7 @@ Construct the rank-`g` Hodge bundle `𝔼_g` on the stable-domain groupoid of Co
 - On `M̄_(1,1)` the elliptic involution acts by `−1` on `𝔼₁`, so the generic ineffective `ℤ/2` acts nontrivially on `𝔼₁^∨ ⊗ T_xX`.
 - Forgetting mark `2` on the cycle of two spheres with one mark on each, a point of `M̄_(1,2)`, contracts the sphere carrying mark `2`, a bridge, and gives the irreducible nodal rational curve of `M̄_(1,1)`. Both fibres are lines (the Checks above), and restriction to the surviving sphere sends the generator `(c₁ dz/z, c₂ dw/w)`, `c₂ = −c₁ ≠ 0`, to `c₁ dz/z`. The contracted bridge carries the nonzero differential `c₂ dw/w`: a comparison extending differentials by zero on contracted components would leave the residues `±c₁` at the two branches of the surviving sphere unmatched and would not land in `𝔼₁`.
 
-*Needs:* ComplexCurveModuli §3.5, D4, D5, D6, D7 item 1; ComplexKahlerGeometry K5b; PseudoholomorphicCurveAnalysis PH1, PH3.2, PH6.1, PH6.3; PDE §1.6.
+*Needs:* ComplexCurveModuli §3.5, D4, D5, D6, D7 item 1; ComplexKahlerGeometry K5b; PseudoholomorphicCurveAnalysis PH1, §3.2, §6.1, §6.3; PDE §1.6.
 
 ### 3.3 The constant-map obstruction model and the master concordance
 

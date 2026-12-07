@@ -1976,7 +1976,7 @@ On the actual aspherical overlap, where Γ=0, retain the path-level dictionary g
   is `0` and the index is `1`, equal to the spectral flow `+1` of `B = tanh s` from `−1` to `1`;
   the sign convention `ind D = SF(B)` is fixed by this instance, and `−SF(B)` would give `−1`.
 
-*Needs:* PseudoholomorphicCurveAnalysis PH3, PH4.2, PH5.1–PH5.2, PH6.3 and PH7.2; HeegaardFloer F0, F1.1–F1.5, F2.1–F2.5 and F2.6a–d; MorseNovikov N1; Layer 6 items 0–2; conventions (sign dictionary); Salamon §§1.4 and 2.4.
+*Needs:* PseudoholomorphicCurveAnalysis PH3, §4.2, §§5.1–5.2, §6.3 and §7.2; HeegaardFloer F0, F1.1–F1.5, F2.1–F2.5 and F2.6a–d; MorseNovikov N1; Layer 6 items 0–2; conventions (sign dictionary); Salamon §§1.4 and 2.4.
 
 ### 7.C.1 Capped loop cover, periods and the time-dependent variational equation
 
@@ -2065,7 +2065,7 @@ For an arbitrary symplectomorphism ψ, construct the **linear seam application**
   `LJz = (−4, −4) = −2aJz`, as `LJz = 2bz − 2aJz` predicts, whereas a `C_J` commuting with `J`
   would give `LJz = 0`.
 
-*Needs:* 7.C.0–7.C.1; PseudoholomorphicCurveAnalysis PH4.2 and PH5.1; HeegaardFloer F0, F1.1–F1.4, F2.2a and F2.2c; Salamon §§2.1–2.7; Floer–Hofer–Salamon Lemma 6.5.
+*Needs:* 7.C.0–7.C.1; PseudoholomorphicCurveAnalysis §4.2 and §5.1; HeegaardFloer F0, F1.1–F1.4, F2.2a and F2.2c; Salamon §§2.1–2.7; Floer–Hofer–Salamon Lemma 6.5.
 
 ### 7.C.2a Ordered determinant kernels, count functionals and family conventions
 
@@ -2478,7 +2478,7 @@ For a non-time-invariant cylinder, `u_s` and `u_t` are linearly independent as g
   one-dimensional and the translation-quotient count `r − 1` applies, giving `0` at `r = 1`; the
   two-dimensional orbit, and the exclusion at `r = 1`, concern only the non-time-invariant locus.
 
-*Needs:* 7.C.5; PseudoholomorphicCurveAnalysis PH5.1.
+*Needs:* 7.C.5; PseudoholomorphicCurveAnalysis §5.1.
 
 ### 7.C.5b PSS maps and equivalence
 

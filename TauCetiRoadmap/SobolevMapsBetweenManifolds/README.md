@@ -1099,7 +1099,7 @@ is a weak differential in the sense of §4.3.
 - At `p ≤ 2` the two definitions are not compared: PH4.1 requires `kp > 2`.
 - The holomorphic map `z ↦ z²` of `ℂ` lies in both classes with `du = 2z dz`.
 
-*Needs:* §4.2–§4.3; PseudoholomorphicCurveAnalysis PH4.1.
+*Needs:* §4.2–§4.3; PseudoholomorphicCurveAnalysis §4.1.
 
 ### 7.3 Compact manifolds and the bundle carrier
 

@@ -59,7 +59,7 @@ Let (Σ, j) be a closed Riemann surface, J of class `C^ℓ` with `ℓ ≥ 2`, `p
 - A degree-d map from the sphere to `ℂP²` with its standard structure has index `2·2 + 2·3d = 2(3d + 2)`, the real dimension of the space of degree-d rational maps, `3(d + 1) − 1` complex parameters: 10 for lines, 16 for conics and for double covers of lines. The cokernel vanishes because `u*TℂP²` is a quotient of `𝒪(d)³` by the Euler sequence, so both its splitting degrees are at least d.
 - Wendl's unhalved operator `2D_u` has the same kernel, cokernel and index; the factor shows only in derivatives in J, where the variation term is `½Y∘du∘j` (§2.20) rather than `Y∘du∘j`.
 
-*Needs:* §0.1; PseudoholomorphicCurveAnalysis PH6.2–PH6.3, PH7.2; CharacteristicClasses C3; FuchsianOrbifolds Layer 5 item 1; AlgebraicTopology Stage 6 item 3; McDuff–Salamon Proposition 3.1.1 (by locator).
+*Needs:* §0.1; PseudoholomorphicCurveAnalysis §§6.2–6.3, §7.2; CharacteristicClasses C3; FuchsianOrbifolds Layer 5 item 1; AlgebraicTopology Stage 6 item 3; McDuff–Salamon Proposition 3.1.1 (by locator).
 
 ### 0.3 Determinant lines and complex orientations on closed surfaces
 
@@ -75,7 +75,7 @@ Consume HeegaardFloer F0.0's real determinant line `det D = Λ^top ker D ⊗ (Λ
 - Cutting the torus along a nonseparating circle leaves one cylinder `ℝ × S¹` with decaying weights at both ends. There `∂̄` has no kernel, since the Fourier mode `a(s)e^(ikt)` solves `a′ = ka` and never decays at both ends, and its cokernel is the constant mode, of real dimension 2; the common constant adds 2, and `−2 + 2 = 0 = ind ∂̄` on the torus. A separate constant at each of the two ends would give `+2`, the wrong index.
 - `∂̄` on the trivial line bundle over the torus (index 0) and over the sphere (index 2) gives the Koszul sign `(−1)^(0·2) = +1`. Two disc operators with boundary condition ℝ have index 1 each (PH7.2) and give the sign −1, so order-independence is special to closed surfaces.
 
-*Needs:* §0.2; Tau Ceti `LinearMap.detLine`, `ContinuousLinearMap.IsFredholm.finrank_detLine`; HeegaardFloer F0.0, F1.4, F1.5, F2.6b; PseudoholomorphicCurveAnalysis PH6.2, PH7.2.
+*Needs:* §0.2; Tau Ceti `LinearMap.detLine`, `ContinuousLinearMap.IsFredholm.finrank_detLine`; HeegaardFloer F0.0, F1.4, F1.5, F2.6b; PseudoholomorphicCurveAnalysis §6.2, §7.2.
 
 ### 0.4 Finite exceptional sets and compact-image localization
 
@@ -137,7 +137,7 @@ Let (Σ, j) be a closed connected Riemann surface, X and J as in §0.4 with J sm
 - The cuspidal cubic `u([s : t]) = [s t² : t³ : s³]` in `ℂP²`: in the chart `s = 1` it is `t ↦ (t², t³)`, whose derivative in the coordinate t is `(2t, 3t²) = 2t·(1, (3/2)t)`, so `ord(du; 0) = 1`, `T_u` at 0 is the line `ℂ × 0`, and u is immersed elsewhere (at `t = ∞`, `s ↦ (s, s³)` in the chart `t = 1`). Hence `Z(du) = 1` and `c₁(T_u) = 3`. A definition counting the real order of vanishing of `|du|²` would give 2.
 - For the degree-two cover `ι∘φ` of a line ι, `φ(z) = z²`, the two simple branch points give `Z(du) = 2` and `c₁(T_u) = 4 = c₁(φ*Tℓ)`, the pullback of the degree-two tangent bundle of the line by a degree-two map.
 
-*Needs:* §0.2, §0.4; HeegaardFloer F2.2a; PseudoholomorphicCurveAnalysis PH6.2; ComplexKahlerGeometry §4.1–§4.2; CharacteristicClasses C2 item 3, C3; Tau Ceti `IsSubbundleFrameOn`, `IsSubbundleFrameOn.contMDiffOn_coordChangeL`; Wendl 2010, Lemma 3.8 and §3.3; Ivashkovich–Shevchishin 1999 (sources, by locator).
+*Needs:* §0.2, §0.4; HeegaardFloer F2.2a; PseudoholomorphicCurveAnalysis §6.2; ComplexKahlerGeometry §4.1–§4.2; CharacteristicClasses C2 item 3, C3; Tau Ceti `IsSubbundleFrameOn`, `IsSubbundleFrameOn.contMDiffOn_coordChangeL`; Wendl 2010, Lemma 3.8 and §3.3; Ivashkovich–Shevchishin 1999 (sources, by locator).
 
 ### 0.7 The generalized normal bundle and the normal Cauchy–Riemann operator
 
@@ -165,7 +165,7 @@ Compare with the immersed, embedded and local objects. For an immersion, `N_u` i
 - Sign of the comparison with the chart linearization of the unnormalized defect: for `u(z) = (z, 0)` in `ℂ²` and `ξ = (0, η)`, `D_u ξ = ½(dη + i·dη∘j)` in the second factor, and `−2i·½(dη + i·dη∘j) = dη∘j − i·dη`, the linearization of the defect `du∘j − J du`.
 - At the product slices of §2.23, `N_u` is the trivial bundle `Σ × T_pF` and `D_u^N` is its Dolbeault operator, as §2.23 computes directly.
 
-*Needs:* §0.2, §0.5, §0.6; PseudoholomorphicCurveAnalysis PH6.2, PH6.3, PH7.2; HeegaardFloer F0.0, F2.6e; CharacteristicClasses C3; Tau Ceti `rangeQuotientMap`, `rangeQuotientHomeomorph`, `IsSubbundleFrameOn`; Wendl 2010, §3.3–§3.4; Wendl 2023, §2 (sources, by locator).
+*Needs:* §0.2, §0.5, §0.6; PseudoholomorphicCurveAnalysis §6.2, §6.3, §7.2; HeegaardFloer F0.0, F2.6e; CharacteristicClasses C3; Tau Ceti `rangeQuotientMap`, `rangeQuotientHomeomorph`, `IsSubbundleFrameOn`; Wendl 2010, §3.3–§3.4; Wendl 2023, §2 (sources, by locator).
 
 ### 0.8 Normal operators of branched covers
 
@@ -183,7 +183,7 @@ Let v be as in §0.6, `φ : Σ' → Σ` a finite holomorphic map of degree d fro
 - An unbranched double cover u of an immersed elliptic curve v (`χ = 0`, `R = 0`): `Z(du) = 0` and `ind D_u^N = 2·ind D_v^N`; the blocks have `ind D_{u,+}^N = ind D_v^N` and `ind D_{u,−}^N = ind D_v^N`, the latter being the operator on `N_v` twisted by the real flat line of the cover.
 - The double cover of a line in `ℂP²` with `φ(z) = z²` and `ψ(z) = −z`: `ker D_u^N = H⁰(𝒪(2))` is spanned by `1, z, z²` in the affine trivialization; `Γ_+` contains `1, z²`, the pullbacks of `H⁰(𝒪(1))` (real dimension 4 = `ind D_v^N`), and `Γ_−` contains `z` (real dimension 2), and `4 + 2 = 6 = ind D_u^N`.
 
-*Needs:* §0.5, §0.6, §0.7; Tau Ceti `FiniteHolomorphicMap`, `localMultiplicity`, `ramificationDegree`; Mathlib Maschke and `isotypicComponent`; PseudoholomorphicCurveAnalysis PH6.3; Wendl 2023, §2–§3 (source, by locator).
+*Needs:* §0.5, §0.6, §0.7; Tau Ceti `FiniteHolomorphicMap`, `localMultiplicity`, `ramificationDegree`; Mathlib Maschke and `isotypicComponent`; PseudoholomorphicCurveAnalysis §6.3; Wendl 2023, §2–§3 (source, by locator).
 
 ### Examples
 
@@ -276,7 +276,7 @@ On each fixed normalization stratum of ComplexCurveModuli D1, with the prestable
 - A junk self-node with `z = z'` is not a node of any domain of ComplexCurveModuli D1 (flags are distinct points); a carrier that admitted it would impose no condition, which is why the node set is taken from D1 rather than from an arbitrary pair of maps into the surface.
 - For `k = 1`, `p = 2` on a surface, `kp = 2` and point evaluation is not continuous: the hypothesis `kp > 2` is used.
 
-*Needs:* ComplexCurveModuli Layer 1, Layer 4; Tau Ceti `Wkp` with the W1p, trace, extension, Rellich–Kondrachov, Morrey and density modules; PseudoholomorphicCurveAnalysis PH4.1, PH6.1; HeegaardFloer F0.0; PDE Layer 1; Mathlib `ContinuousLinearMap.isClosed_ker`, `ContinuousLinearMap.pi`; §2.1.
+*Needs:* ComplexCurveModuli Layer 1, Layer 4; Tau Ceti `Wkp` with the W1p, trace, extension, Rellich–Kondrachov, Morrey and density modules; PseudoholomorphicCurveAnalysis §4.1, §6.1; HeegaardFloer F0.0; PDE Layer 1; Mathlib `ContinuousLinearMap.isClosed_ker`, `ContinuousLinearMap.pi`; §2.1.
 
 ### 2.3 Domain deformations, transitions and derivative budgets
 
@@ -324,7 +324,7 @@ On the smooth somewhere-injective carrier of §2.4 prove that the derivative of 
 - For a doubly covered curve `u = v∘π` with `d = 2`, a J-variation pairs equally with the two sheets, so the argument fails: the cokernel element antisymmetric under the deck transformation is not reached, which is why somewhere injectivity is a hypothesis.
 - With `j̇ = 2jη` and `η = 0` the domain-variation term vanishes and the statement reduces to the fixed-j one.
 
-*Needs:* §0.2, §2.1, §2.4; PseudoholomorphicCurveAnalysis PH3.5, PH6.3; Tau Ceti Fredholm adjoint and closed-range modules; HeegaardFloer F2.4; ComplexCurveModuli §3.5.
+*Needs:* §0.2, §2.1, §2.4; PseudoholomorphicCurveAnalysis §3.5, §6.3; Tau Ceti Fredholm adjoint and closed-range modules; HeegaardFloer F2.4; ComplexCurveModuli §3.5.
 
 ### 2.7 Universal anchor-slice projections
 
@@ -551,7 +551,7 @@ Define a closed connected simple curve u to be *super-rigid* when `d_0(u) = 0`, 
 - At `Σ × {p}` in `Σ × F` (§2.23) with `g ≥ 1`, `n > 1`, `coker D_u^N = H^{0,1}(Σ) ⊗_ℂ T_pF ≠ 0`, so the criterion gives nonregularity, as §2.23 proves directly.
 - An embedded sphere of self-intersection −1 in a four-manifold (`m = 2`, `c₁ = 1`): `d_0 = −2 + 2 = 0`, and for every φ of degree d, `N_{u∘φ} = φ*N_u` is a line bundle of degree `−d < 0`, so `ker D_{u∘φ}^N = 0` by PH7.2's line-bundle zero count (a nonzero kernel element has isolated zeros of positive order summing to the degree). It is super-rigid for every J for which it is J-holomorphic.
 
-*Needs:* §0.6–§0.8, §2.4, §2.5, §2.6, §2.9; ComplexCurveModuli §3.5; PseudoholomorphicCurveAnalysis PH6.3, PH7.2; Wendl 2010, Theorem 3, Corollaries 3.13 and 3.17, Lemmas 3.14–3.15; Wendl 2023, Proposition 2.2 and Definition 2.3 (sources, by locator).
+*Needs:* §0.6–§0.8, §2.4, §2.5, §2.6, §2.9; ComplexCurveModuli §3.5; PseudoholomorphicCurveAnalysis §6.3, §7.2; Wendl 2010, Theorem 3, Corollaries 3.13 and 3.17, Lemmas 3.14–3.15; Wendl 2023, Proposition 2.2 and Definition 2.3 (sources, by locator).
 
 ### Examples
 
@@ -618,7 +618,7 @@ HeegaardFloer F2.3 supplies the interior mean-value and ε-regularity estimates 
 - On a four-torus with a symplectic form whose periods are rationally independent, the areas of integral classes form a dense subgroup of ℝ, so there is no minimal positive period; ħ is nevertheless positive because it comes from the local estimate, and a class of area below ħ has no nonconstant pseudoholomorphic representative for any J in the family. The threshold is analytic, not lattice-theoretic.
 - The threshold is proved for compact J-families; for a noncompact family of structures degenerating to a nonsmooth one it fails, as in §2.22's noncompact targets with structures scaled to shrink the sphere.
 
-*Needs:* HeegaardFloer F2.3; PseudoholomorphicCurveAnalysis PH3.2–PH3.3, PH5.2; §0.1; Tau Ceti `exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`, `exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne`, `exists_pos_forall_eventually_le_setIntegral_norm_fderiv_one_sq_ball`, `exists_pos_forall_exists_strictMono_finset_norm_fderiv_le`, `exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`, `SymplecticForm.exists_continuousOn_update_of_finite_energy`, `SymplecticForm.exists_continuousOn_update_memLp_fderiv_of_finite_energy`.
+*Needs:* HeegaardFloer F2.3; PseudoholomorphicCurveAnalysis §§3.2–3.3, §5.2; §0.1; Tau Ceti `exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`, `exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne`, `exists_pos_forall_eventually_le_setIntegral_norm_fderiv_one_sq_ball`, `exists_pos_forall_exists_strictMono_finset_norm_fderiv_le`, `exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`, `SymplecticForm.exists_continuousOn_update_of_finite_energy`, `SymplecticForm.exists_continuousOn_update_memLp_fderiv_of_finite_energy`.
 
 ### 3.5 The map-stable anchor adapter
 
@@ -716,7 +716,7 @@ For nodes treated as cylindrical ends `[0, ∞) × S¹` with coordinate `z = e^(
 - The constant map on a nodal domain: the unweighted matched kernel contains the common constant `T_xX`, of dimension 2m, counted once, not twice.
 - A section that is constant `c₁` on one branch and `c₂ ≠ c₁` on the other is not in the extended domain, although each branch is in its own unweighted space.
 
-*Needs:* §4.1, §0.2, §0.3; HeegaardFloer F1.1, F1.5; PseudoholomorphicCurveAnalysis PH6.1.
+*Needs:* §4.1, §0.2, §0.3; HeegaardFloer F1.1, F1.5; PseudoholomorphicCurveAnalysis §6.1.
 
 ### 4.3 Finite-dimensional equivariant obstruction data
 
@@ -820,7 +820,7 @@ Construct a finite-evaluation complement `L₀` on the linearized kernel and the
 - With forcing supported on an annulus, a section supported in that annulus solving the inhomogeneous equation is in the augmented kernel and vanishes outside: evaluations outside the annulus do not see it, and it is separated by its parameter coordinate instead, which is why `E/E''` is part of `L₀`.
 - Choosing an evaluation point on an end would make `L_α` depend on the gluing parameter through the neck coordinate; the exterior choice avoids this.
 
-*Needs:* §4.1, §4.3, §6.1; PseudoholomorphicCurveAnalysis PH3.5.
+*Needs:* §4.1, §4.3, §6.1; PseudoholomorphicCurveAnalysis §3.5.
 
 ### 6.3 Break, transport and glue operators, uniform bounds and the quadratic estimate
 
