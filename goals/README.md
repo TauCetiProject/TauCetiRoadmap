@@ -57,7 +57,8 @@ form the reader takes as a reference but that resolves to nothing (`Beta §9.9` 
 §9.9, or `Beta §9.9` where `Completed/Beta` has no §9.9). A name no roadmap has is read as a
 roadmap's when it is written in CamelCase right before a section or layer sign and a number in a
 statement of dependency (`MissingRoadmap §1.1`), unless the README uses it as a source (a
-bibliography key `[BrionFlags]`, or before `Theorem`, `p.` and the like), and, when a pull request is
+bibliography key `[BrionFlags]`, or before `Theorem`, `p.` and the like), whatever its form when it
+has the package prefix there (`TauCetiRoadmap.PDE §1.1`), and, when a pull request is
 validated (below), in any form when it is the name of a roadmap at `BASE`, so that deleting a
 supplier holds what cites it. A recorded `[x]` outranks a hold. A citation of a section an archived roadmap
 defines is no such reference: it is satisfied. Text that names no roadmap and no section, such as an
