@@ -374,10 +374,11 @@ library and from other roadmaps.
   theta function of a CM lattice, the Galois action on their Taylor coefficients, the formal group
   and its Lubin–Tate property at every prime, duplication formulas, the Kronecker limit formula and
   the Chowla–Selberg class mean, integrality and unit properties.
-- [**Roadmap: idelic reciprocity, cocycle counts and cyclotomic class groups**](IdelicReciprocityCountsAndCyclotomicClassGroups/README.md):
+- [**Roadmap: idelic reciprocity, Selmer groups at split primes and cyclotomic class groups**](IdelicReciprocityCountsAndCyclotomicClassGroups/README.md):
   what the route needs beyond the class field theory already in the library: the link between
-  places of a fixed algebraic closure and completions, the cocycle counts replacing duality and the
-  Greenberg–Wiles formula, Grunwald-type existence with the extra unit clause, Hecke characters and
+  places of a fixed algebraic closure and completions, Selmer groups with local conditions at split
+  primes, with their orders from the formula of Greenberg and Wiles and a vanishing criterion for
+  dual Selmer groups, Grunwald-type existence with the extra unit clause, Hecke characters and
   non-vanishing of their L-functions on the real line, ℓ-adic avatars and splitting characters of
   CM fields; and the cyclotomic inputs (Voronoi-type congruences, Kolyvagin-type bounds for class
   groups).
