@@ -572,7 +572,7 @@ connection isomorphisms with isomorphisms of fibres at `t = 0`.
 
 *Needs:* ComplexComparisonPartII C−1.1 (including its identification of the underlying space of
 `X^an` with `X(ℂ)`), C0.3, C0.4, C5.1, C5.2; ReductiveGroups 3A.5b–3A.5d; ComplexKahlerGeometry
-K3.0, K4; ComplexManifolds Milestones 1, 2, 7; AnalyticToricGeometry L2, L3G, L3, L6; Mathlib
+K3.0, K4; ComplexManifolds Milestones 1, 2, 7; AnalyticToricGeometry Layer 2, Layer 3G, Layer 3, Layer 6; Mathlib
 standard-smooth presentations, `AlgebraicGeometry.Spec.homEquivAlgHom`, Nullstellensatz lemmas;
 Tau Ceti `TauCeti.SchemePointTopology.affineHomeomorph`, gluing with
 `TauCeti.maximalAtlas_chartedSpaceOfIsOpenEmbedding_eq`, and `regularAffinePointHomeomorph`;
