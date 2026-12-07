@@ -3336,7 +3336,7 @@ adic spaces: for every adic space `X` and morphisms `a : X → Spa B`, `b : X �
 Huber94 §2, Prop. 2.1(i), p. 522, morphisms between affinoid adic spaces are continuous ring
 homomorphisms; Huber96 §1.2, Prop. 1.2.2 and proof part 1), p. 47, the adic case on affinoids).
 Sheafiness of `D` is an explicit hypothesis. R0 establishes it in the noetherian case
-using *completed-tensor-noetherian-stability*. PerfectoidSpaces P2 and P3.17a.3
+using *completed-tensor-noetherian-stability*. PerfectoidSpaces P2.15 and P3.17a.4
 apply this conditional fibre-product theorem after establishing sheafiness for their
 perfectoid and sousperfectoid inputs. Huber needs no sheafiness hypothesis
 only because of his standing convention (Huber96 §1.1, (1.1.1), p. 37): every f-adic ring is assumed
@@ -8072,7 +8072,7 @@ Banach spaces of countable type. Continuous differentials (R0.15) and the liftin
 (R0.16) lead to the local structure theory (R0.17), all under Huber's standing class
 (*huber-standing-class*, R0.1) in its space-level form (*locally-huber-standard*, R0.6). The theorem *affinoid-fibre-product* assumes sheafiness explicitly; this layer
 establishes that hypothesis in the noetherian case, and the applications downstream in PerfectoidSpaces
-P2 and P3.17a.3 establish it for perfectoid and sousperfectoid inputs. From Mathlib it uses `MaximalSpectrum`, `IsJacobsonRing`,
+P2.15 and P3.17a.4 establish it for perfectoid and sousperfectoid inputs (P2.6, P3.17a.3). From Mathlib it uses `MaximalSpectrum`, `IsJacobsonRing`,
 `spectralNorm_unique`, `MvPowerSeries.gaussNorm`, `Module.Finite`, `RingHom.Finite`,
 `RingHom.FiniteType`, `RingHom.FinitePresentation`, `Algebra.IsIntegral`, `integralClosure`,
 `moduleTopology` and `IsModuleTopology`, `UniformSpace.Completion`, `IsAdicComplete`,
