@@ -935,7 +935,7 @@ Use `ℳ(a,b,z) = Complex.regularizedHGFun {a} {b} z`, entire in `z` for all `a,
 - `U` on the logarithmic cover with Laplace representation, recurrence, Wronskian, connection formula and asymptotics.
 - The terminating identity of exact degree `n` for `b` outside the nonpositive integers, and the Laguerre comparison for `α+1` outside the nonpositive integers.
 
-*Needs:* SpecialFunctionsParabolicCylinder Milestones 1.3 and 1.6; Mathlib `Complex.regularizedHGFun`, `regularizedHGFunCoeff_eq_zero_right`, `radius_regularizedHGFunSeries_eq_top`, `Complex.Gamma`, `Complex.Gamma_neg_nat_eq_zero`, `Complex.slitPlane`; LaguerreJacobi A1–A3; DLMF Chapter 13.
+*Needs:* SpecialFunctionsParabolicCylinder Milestones 1.3 and 1.6; Mathlib `Complex.regularizedHGFun`, `regularizedHGFunCoeff_eq_zero_right`, `radius_regularizedHGFunSeries_eq_top`, `Complex.Gamma`, `Complex.Gamma_neg_nat_eq_zero`, `Complex.slitPlane`; LaguerreJacobi §§1.1–1.3; DLMF Chapter 13.
 
 **Checks.**
 
@@ -953,7 +953,7 @@ On `L²(ℝ³×ℝ³)` with masses `m₁,m₂ > 0`, ℏ=1 and signed coupling α
 - The bound spectrum `−μα²/(2n²)` with multiplicity `n²` for `α < 0`, from the Laguerre bases.
 - The Coulomb transform `𝒞_ℓ`, unitary onto `L²(dk)`, diagonalizing each radial channel; the full spectral representation.
 
-*Needs:* §8.2, §9.3, §9.4; UnboundedOperators UO-B03, UO-D06, UO-D07, UO-E06, UO-F02, UO-F03; SelfAdjointSpectralTheory SA-E01, SA-E05; RandomMatrices §3.1; LaguerreJacobi A1–A3, B1–B4; DLMF Chapter 33.
+*Needs:* §8.2, §9.3, §9.4; UnboundedOperators UO-B03, UO-D06, UO-D07, UO-E06, UO-F02, UO-F03; SelfAdjointSpectralTheory SA-E01, SA-E05; RandomMatrices §3.1; LaguerreJacobi §§1.1–1.3, B1–B4; DLMF Chapter 33.
 
 **Checks.**
 
