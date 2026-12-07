@@ -133,6 +133,7 @@ body:
         - CanonicalModelsAndGonality
         - CantorSetAndCompactMetricSpaces
         - CategoricalOperatorAlgebras
+        - ChannelCoding
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
         - CharacteristicPolynomialsAndStarComplements
@@ -160,8 +161,10 @@ body:
         - ColemanPowerSeries
         - CombinatorialHeegaardFloer
         - CombinatoricsOfWords
+        - CommunicationComplexity
         - CompactOperators
         - CompactQuantumMetricSpaces
+        - ComparisonOfMarkovChains
         - ComparisonSortingAndSelection
         - CompletedCohomologyAndLocalGlobalCompatibility
         - CompletedCohomologyAndLocalGlobalCompatibilityPartII
@@ -504,6 +507,7 @@ body:
         - LinearAlgebraMethodInCombinatorics
         - LinearFormsInLogarithms
         - LinearMultistepMethods
+        - LinearQuadraticControl
         - LinearSystemsAndControl
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
@@ -517,6 +521,7 @@ body:
         - LocallyAnalyticRepresentationsOfLocalGroups
         - LocallyCompactAbelianGroups
         - LocallyConvexDuality
+        - LogConcaveFunctionalInequalities
         - LogPluricanonicalForms
         - LogSobolevForMarkovChains
         - LogicAndDefinabilityInNumberTheory
@@ -874,7 +879,9 @@ body:
         - StatisticalLearningTheory
         - SteinFunctionAlgebras
         - SteinsMethodForNormalApproximation
+        - StiefelPolarRetraction
         - StiffStabilityDAEsAndGeometricIntegration
+        - StochasticApproximationAveraging
         - StochasticCalculus
         - StochasticOrders
         - StokesReciprocity
