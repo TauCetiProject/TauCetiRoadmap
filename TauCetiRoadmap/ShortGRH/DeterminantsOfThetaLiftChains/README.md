@@ -1819,11 +1819,38 @@ SecondMomentsOfPoincareSeries §2.1a, §2.3, §2.4 (eigenforms span; equal multi
 forms); CompositeThetaLiftsAndShortForms §5.5, §5.6 (the multiple of the projection to the target; short integral
 forms span); PairsOfFramesAtOnePlace §8.1, §8.6 (steep parameters; the pairing of two steep coefficients).
 
+WeilRepresentationsOnBanachSpacesOfData §2.3 (a), (b) (polynomial vectors have finite moments; a vector of finite
+moments is a limit of polynomial vectors in every moment), §§3.1, 6.1 (Weil data; the Weil representation of a pair
+and data modulo an ideal), §§5.1, 5.2, 5.5 (isotropic and adapted splittings; zero terms and slices), §6.4 (growth of
+theta kernels, convergence of lifts, transposition), §6.6 (c) (the bound of a kernel modulo a modulus on a datum
+supported on matrices with a one-sided inverse), §6.7 (the formal laws of theta kernels modulo an ideal, among them
+twisting the characters, translation by the stabiliser of the standard lattice and the kernel of an orthogonal sum),
+§6.8 (flipping a pair), §7.2 (edges and half-edges), §7.3 (arrows, rapid decay of their forms, transposition), §7.4
+(edge families and the proportionality of periods), §8.9 (Fourier coefficients of lifts along the centre of a
+unipotent radical), §9.3 (Hecke polynomials pass through theta lifts); AdelicUnitaryGroupsAndAlgebraicModularForms
+§3.5 (splittings along isotropic frames), §4.2 (first minimum, height, rapid decay), §4.3 (c) (finite volume), §5.1
+(forms of a type, the Petersson product, right convolution), §5.2 (c), (d) (invariance under right translation; the
+Petersson product of two convolutions of forms of a cusp kernel), §5.4 (the bound of a cuspidal form at a point with
+a short lattice vector), §6.6 (the `p`-adic gauge of algebraic forms);
+IdelicReciprocityCountsAndCyclotomicClassGroups §7.1 (characters of `[U(1)]` of a weight and tame part; base change
+is injective), §7.6 (characters tame for a modulus and their values on determinants; reduction of the stabiliser of
+the standard lattice onto the invertible matrices modulo a modulus), §8.5 (partial L-values of characters of `[U(1)]`
+on the real line).
+
 ### From roadmaps outside the family
 
 HermitianFormsAndLattices §1.1 (Witt extension); ThetaKernelsForUnitaryDualPairs §3.45, §4.4a (the Fock model; the
 global Weil representation of a unitary pair); DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5a (class-set
 integration and inner products); IntegralWeylModulesOfGeneralLinearGroups §1.1 (integral branching).
+
+### From Mathlib
+
+`LinearMap.det`, `LinearMap.adjoint`, `LinearMap.normDet` and `Matrix.gram`, with `LinearMap.normDet_sq` (for a
+linear map `u` between finite-dimensional inner product spaces, `LinearMap.normDet u ^ 2` is
+`LinearMap.det (LinearMap.adjoint u ∘ₗ u)`) and `LinearMap.normDet_sq_eq_det_gram` (it is the determinant of the
+Gram matrix of the images of an orthonormal basis of the source), for `vol(u)` (Conventions);
+`MeasureTheory.integral_integral_swap` (for an integrable function on a product of s-finite measure spaces the two
+iterated integrals agree), for step 5 of the proof route of 3.12.
 
 ## References
 
