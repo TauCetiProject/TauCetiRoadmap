@@ -14181,8 +14181,7 @@ last is the only `ℓ`-adic geometric input, and it enters only the comparison o
 - InverseGaloisAndArithmeticFundamentalGroups (local systems §IG.0.3, tame fundamental groups of curves
  §IG.1.2, with EtaleCohomologyFoundations §§F.0.2, F.0.A2 for the general fundamental group and arithmetic sequence), LefschetzPencilsAndVanishingCycles (monodromy filtration, §1.3),
  AbelianSchemesAndArithmeticModuli (Tate modules and characteristic polynomials, §§A5.7, A6.11),
- PadicPeriodRings (period rings and the functors `D_cris, D_st, D_dR`,
- §§4.1–4.3), ModularCurvesPartII (integral curves, Hodge line and cusp charts, Layers 2–5 and 7; Igusa components, §11.1), ClassicalArithmeticCompletion (Kronecker's
+ PadicPeriodRings (period rings and the functors `D_cris, D_st, D_dR`, §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4), ModularCurvesPartII (integral curves, Hodge line and cusp charts, Layers 2–5 and 7; Igusa components, §11.1), ClassicalArithmeticCompletion (Kronecker's
  Hankel criterion, §6.44), AdicCoefficientsAndComparisons (Nagata compactification, §L2),
  ClassicalAdicEtaleCohomology (quasi-étale specialisation, §§4.1–4.2), AdicEtaleGeometry (Elkik's
  approximation theorem, §A1.0.4) and ReductiveGroupsPartII (Lang's theorem, §RG2.3.7).
@@ -14614,7 +14613,7 @@ Section numbers are those of the roadmaps named; each is built before this one.
 
 **PadicPeriodRings.**
 
-- §§4.1–4.3: topological period carriers, invariant functors and their structure maps; used in RD.7.21. The geometric de Rham and semistable comparison isomorphisms in that target are explicit hypotheses.
+- §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: topological period carriers, invariant functors and their structure maps; used in RD.7.21. The geometric de Rham and semistable comparison isomorphisms in that target are explicit hypotheses.
 
 **AdicEtaleGeometry.**
 

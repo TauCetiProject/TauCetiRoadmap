@@ -2770,7 +2770,7 @@ It leaves to other roadmaps:
   Integer filtration indices range over all of `ℤ`; negative jumps are retained.
 - **PadicHodgeTheory** §3.2 supplies the mean Hodge weight `t_H/rank` of a nonzero
   filtered space, using the preceding carrier. Section 3.3 supplies period functors from
-  PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4, their exactness and strictness on de Rham representations, compatibility
+  PadicPeriodRings §§6.1–6.3, 7.1–7.3 on the carriers of §§3.1–3.3, 5.1–5.6, their exactness and strictness on de Rham representations, compatibility
   with tensors, duals and determinants, rank-one local algebraicity and de Rham finite induction.
   For a `ℚ_p`-valued character of jump `k`, its composition with local Artin equals
   `N_(F/ℚ_p)^k` near `1` on units, and its quotient by `χ_cyc^(−k)` has finite inertia image.

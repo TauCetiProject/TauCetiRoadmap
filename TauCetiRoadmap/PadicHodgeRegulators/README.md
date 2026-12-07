@@ -195,7 +195,7 @@ See HK2011 Remark 1.3.3, p. 9; HK2011 §1.3, p. 8.
 
 For a general base K and V de Rham, construct Kato's cup-product isomorphism
 `c⁺_{K,V}:Fil⁰D_dR(V)=H⁰(K,B_dR⁺⊗V) ≃ H¹(K,B_dR⁺⊗V)`,
-`x↦[g↦log χ_cyclo(g)·x]`. Prove it using PadicPeriodRings §§2.1–2.8's general-base Tate–Sen calculation,
+`x↦[g↦log χ_cyclo(g)·x]`. Prove it using PadicPeriodRings §2.8's general-base Tate–Sen calculation,
 the graded pieces C_K(i), the de Rham comparison and the complete filtered period topology; justify passage
 to the inverse limits, including the required control of cohomology and lifts. This is a target here, not an
 assumed consequence of the finite-field comparison. Define

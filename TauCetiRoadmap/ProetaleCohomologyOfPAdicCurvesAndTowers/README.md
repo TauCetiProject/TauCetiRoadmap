@@ -159,7 +159,7 @@ For a `C̆`-space presented as a quotient `H = W₁/W₂` of `C̆`-Banach spaces
 - For `H = W₁/W₂` with `W₂` dense in `W₁` (so `H^sep = 0`), `B_cris^+ ⊗̂ H` need not vanish while `B_cris^+ ⊗̂ H^sep = 0`; separation does not commute with completed tensor.
 - For `H = ∏_ℕ C̆`, the projective-limit definition gives `∏_ℕ B_st^+`.
 
-*Needs:* LocallyAnalyticDistributions §0.0; PadicPeriodRings §§3.1–3.3, 5.1–5.6; `gap:period-rings-general-C`.
+*Needs:* LocallyAnalyticDistributions §0.0; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6; `gap:period-rings-general-C`.
 
 ### 1.3 The period spaces `X^r_st(M)`
 
@@ -177,7 +177,7 @@ For `r ∈ ℤ` and a `C̆`-space `M` with a bijective `σ`-semilinear Frobenius
 - Replacing `φ = p^r` by `φ = p^{−r}` gives `0` for `r ≥ 1` and `M` of nonnegative slopes, losing the fundamental exact sequence.
 - Residue fields: the Conventions admit `k_C = 𝔽̄_p` and also `k_C` an algebraic closure of `𝔽_p(t)` (take `C` the completed algebraic closure of `W(k_C)[1/p]`, which has value group `ℚ`), of transcendence degree `1` over `𝔽_p`. Over either, the block `φe₀ = e₁`, `φe₁ = pe₀` has `φ² = pσ²` on the basis, so it is isoclinic of slope `1/2` with multiplicity two. A slope decomposition stated only over `W(𝔽̄_q)[1/p]` would not cover the second field; the one used here holds for every algebraically closed `k_C`.
 
-*Needs:* §1.2; PadicPeriodRings §§3.1–3.3, 5.1–5.6; PadicPeriodRings §§7.1–7.4; `gap:period-rings-general-C`; CrystallineCohomology §CR.4.7 (*Slope decomposition on the existing isocrystal carrier*); VectorBundlesAndIsocrystals Layer 5 (*Dimensions of standard Banach–Colmez spaces*).
+*Needs:* §1.2; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6; PadicPeriodRings §§7.1, 7.4; `gap:period-rings-general-C`; CrystallineCohomology §CR.4.7 (*Slope decomposition on the existing isocrystal carrier*); VectorBundlesAndIsocrystals Layer 5 (*Dimensions of standard Banach–Colmez spaces*).
 
 ### 1.4 Uniformizer normalizations of semistable period data
 
@@ -204,7 +204,7 @@ Prove:
 - Detection needs injectivity: on the same `M = ℚ_3e₀ ⊕ ℚ_3e₁` with `φ = diag(1, 3)` and `Ne₁ = e₀`, `Ne₀ = 0` (so `Nφe₁ = 3e₀ = 3φNe₁`), take `ι_HK^{12} = 0`. Then `ι_HK^{(p)} = ι_HK^{12} = 0` although `log_3(4)N_p e₁ = log_3(4)e₀ ≠ 0`, in accordance with the criterion `ι_HK^{12} ∘ log_3(4)N_p = 0`; with `ι_HK^{12}` the identity of `ℚ_3 ⊗ M` instead, `ι_HK^{(p)}(e₁) − ι_HK^{12}(e₁) = −log_3(4)e₀ ≠ 0`.
 - Degenerate cases: for `N_raw = 0`, `ι_HK^{(p)} = ι_HK^ϖ` for every `ϖ`, and `Ψ_ϖ` changes `u` but not the horizontal elements `b ⊗ m`. For `e = 1`, `ϖ = p` and the same roots `ϖ^♭ = p^♭`: `a = 1`, `a^♭ = 1`, `ℓ_a = 0`, so `A_1`, `Ψ_ϖ` and the correction `exp(−log_K(a)N_p)` are identities and `ι_HK^{(p)} = ι_HK^ϖ`, which is the given map and not the identity in general (for `N = 0` and `ι_HK^ϖ = 2·id` it stays `2·id`). For `ϖ = p` with `ϖ^♭ = εp^♭`, `ε = (1, ζ_p, ζ_{p²}, …)`, still `a = 1` and the correction is the identity (`log_K(1) = 0`), but `a^♭ = ε`, `ℓ_a = log[ε] = t` and `Ψ_ϖ(u) = u − t ≠ u`; equality of uniformizers without equality of roots does not make `Ψ_ϖ` the identity.
 
-*Needs:* §§1.2–1.3; PadicPeriodRings §§3.1–3.3, 5.1–5.6; `gap:period-rings-general-C`; CohomologyComparisons §4.5 (*Uniformizer change and monodromy transport*: the finite exponential, its cocycle property and the normalization `N_norm = N_raw/e`).
+*Needs:* §§1.2–1.3; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6; `gap:period-rings-general-C`; CohomologyComparisons §4.5 (*Uniformizer change and monodromy transport*: the finite exponential, its cocycle property and the normalization `N_norm = N_raw/e`).
 
 ### Examples
 
@@ -212,7 +212,7 @@ For the Drinfeld half-space (§6.4), `M = H^r_HK` has linearized Frobenius `q^r`
 
 ### Dependencies
 
-ClassicalAdicEtaleCohomology §1.3; AdicEtaleGeometry A1; EnhancedDerivedSheaves E2; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 7.1–7.4 with `gap:period-rings-general-C`; LocallyAnalyticDistributions §§0.0 and 0.2; CrystallineCohomology §CR.4.7; VectorBundlesAndIsocrystals Layer 5; CohomologyComparisons §4.5.
+ClassicalAdicEtaleCohomology §1.3; AdicEtaleGeometry A1; EnhancedDerivedSheaves E2; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 7.1, 7.4 with `gap:period-rings-general-C`; LocallyAnalyticDistributions §§0.0 and 0.2; CrystallineCohomology §CR.4.7; VectorBundlesAndIsocrystals Layer 5; CohomologyComparisons §4.5.
 
 ## Layer 2: Patterns, symbols and ℓ-adic cohomology of quasi-compact curves
 
@@ -347,7 +347,7 @@ Prove: (a) `H^i_HK(Y)` does not depend on `S` and is functorial; (b) `B_cris^+ �
 - A proper curve with good reduction of genus `g`: `H¹_HK(Y) = H¹_rig(Y^sp)`, of dimension `2g`, with `N = 0`; a Tate curve gives a two-dimensional space with `N ≠ 0` of rank one.
 - Dropping `^{[1]}` on boundary components would give the wrong dimension for an affinoid with good reduction of positive genus: its `H¹_HK^sep` is the slope-one part of `H¹_rig` of the proper component plus residues.
 
-*Needs:* §§2.1–2.3, 3.1; PadicPeriodRings §§3.1–3.3, 5.1–5.6 with `gap:period-rings-general-C`; PadicDifferentialEquationsAndRigidCohomology §§RD.4.10, RD.4.18, RD.4.38; CrystallineCohomology §CR.5.1 (Cartier); CrystallineCohomology §CR.4.7 (*Slope decomposition on the existing isocrystal carrier*).
+*Needs:* §§2.1–2.3, 3.1; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6 with `gap:period-rings-general-C`; PadicDifferentialEquationsAndRigidCohomology §§RD.4.10, RD.4.18, RD.4.38; CrystallineCohomology §CR.5.1 (Cartier); CrystallineCohomology §CR.4.7 (*Slope decomposition on the existing isocrystal carrier*).
 
 ### 3.3 Syntomic cohomology and the syntomic regulator
 
@@ -367,7 +367,7 @@ Define `Syn(Y_S, 1)` as the mapping fibre of the map of complexes `1 − φ/p: F
 - Additivity and normalization: on the closed annulus `δ_p̃((T)·(T)) = 2δ_p̃((T))`, with differential component `2·dT/T`. A rescaled regulator with differential component `c·df/f` is additive as well, but gives residue `c` on `(T)`, whereas the Kummer class of `T` has residue `1` (§2.4, CDN-CURVES Proposition 4.5, lines 2051–2053, with Lemme 4.2 for the residue of a unit); so `c = 1`.
 - Neither sequence ends in `0`. Take a good-reduction elliptic curve `Y`, with `S` the Gauss point and one point of a residue disc (two components, `Γ` one edge without legs, so `N = 0` and `ι_p̃` is `x ↦ 1 ⊗ x`). Then `O(Y_S)/O_C = 0`, `Symb_p(Y) ≅ H¹_ét(Y, ℤ_p(1)) ≅ ℤ_p²` (§2.4(a)), and `H¹_syn(Y_S, 1)`, which contains `δ_p̃(Symb_p(Y))` with quotient killed by `2`, is a finitely generated `ℤ_p`-module of rank `2`. After `⊗ ℚ_p` the third term `H¹_dR(Ỹ_S)^{φ=p}` becomes `(B_cris^+ ⊗_{C̆} H¹_HK(Y))^{φ=p} = X^1_st(H¹_HK(Y))` (§3.2(b), §1.3 with `N = 0`), of Dimension `(1, 2)` for slopes `0, 1` and for slopes `1/2, 1/2` (§4.7). Were the last map zero, `p²` times the third term would lie in the image of the second term, and after `⊗ ℚ_p` the third term would be at most two-dimensional over `ℚ_p`, contradicting its `C`-dimension `1`.
 
-*Needs:* §2.4; §3.2; PadicPeriodRings §§3.1–3.3, 5.1–5.6; `gap:period-rings-general-C`.
+*Needs:* §2.4; §3.2; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6; `gap:period-rings-general-C`.
 
 ### 3.4 The integral sequence
 
@@ -399,7 +399,7 @@ For a Tate curve the second row is `0 → Ω¹ → H¹_dR → H¹(O) → 0`, `X^
 
 ### Dependencies
 
-Layers 0–2; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 7.1–7.4; PadicDifferentialEquationsAndRigidCohomology §§RD.4.10, RD.4.18, RD.4.38; CrystallineCohomology §§CR.4.7, CR.5.1; VectorBundlesAndIsocrystals Layer 5; AdicSpacesPartIII §R3.4.
+Layers 0–2; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 7.1, 7.4; PadicDifferentialEquationsAndRigidCohomology §§RD.4.10, RD.4.18, RD.4.38; CrystallineCohomology §§CR.4.7, CR.5.1; VectorBundlesAndIsocrystals Layer 5; AdicSpacesPartIII §R3.4.
 
 ## Layer 4: Overconvergent affinoids, Stein curves, Weil–Deligne actions and Jacobians
 
@@ -530,7 +530,7 @@ Prove that if moreover `X` has good reduction, with `𝒥`, `G` and `Ĵ = G̃(O_
 - Normalisation witness for the good-reduction comparison: for `μ_{p^∞}`, `D_raw` has `F = σ` (slope `0`), so `(B_cris^+ ⊗ D_raw)^{F=p} = (B_cris^+)^{φ=p}`, an extension of `C` by `ℚ_p t = V_p(μ_{p^∞})`; `D_norm` has `φ = p^{−1}σ` and gives the same space as `(B_cris^+ ⊗ D_norm)^{φ=1}`. Two wrong readings fail: the contravariant `D_contra` (slope `1`) with `F = p` gives `(B_cris^+)^{φ=1} = ℚ_p`, and the raw `F` used as the Lie Frobenius with the condition `φ = 1` gives `(B_cris^+ ⊗ D_raw)^{F=1} = ℚ_p` as well; both leave no room for the Lie algebra.
 - Good ordinary reduction with `g = 1`: `H¹_HK(X)` has slopes `0, 1`, and so do `D_contra` and `D_raw` (the `μ_{p^∞}` and `ℚ_p/ℤ_p` parts exchange their slopes), so Dimensions alone do not detect the variance; the cup-product identification is what fixes it, and it is pinned by the `μ_{p^∞}` witness.
 
-*Needs:* §§4.1, 4.8; AbelianSchemesAndArithmeticModuli §§A4.2 and A4.CR.7.2; PadicPeriodRings §§3.1–3.3, 5.1–5.6; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.20 and R07.2.28.
+*Needs:* §§4.1, 4.8; AbelianSchemesAndArithmeticModuli §§A4.2 and A4.CR.7.2; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.20 and R07.2.28.
 
 ### Examples
 
@@ -602,7 +602,7 @@ Prove that there are functorial quasi-isomorphisms `ι_BK: RΓ^BK_syn(𝔛_{O_C}
 - The crystalline complex on a point, `𝔛 = Spf O_K`, `r = 1`: `r^PD_ϖ → O_K`, `T ↦ ϖ`, is itself a log divided-power thickening of `O_K`, so `RΓ_cr(𝔛/r^PD_ϖ) = r^PD_ϖ` and the fibre is that of `(B̂_st^+)^{N=0, φ=p} → B_dR^+/F¹ = C`. As `N` is onto with kernel `B_cris^+` (the sequence of `gap:completed-semistable-ring-general-K`) and `p − φ` is onto `B_cris^+` (CDN-STEIN (3.29), line 1068), the derived invariants are the naive ones and the map is `θ: (B_cris^+)^{φ=p} → C`, with kernel `ℚ_p t` and no cokernel: `H⁰ = ℚ_p(1)`, `H¹ = 0`, the pro-étale cohomology of `Spa(C, O_C)` in degrees `≤ 1` through `ι_BK` and `α_FM`. Dropping `N = 0` fails: `u ∈ B_st^+ ⊂ B̂_st^+` has `φ(u) = pu` and `θ(ι_ϖ(u)) = log(θ([ϖ^♭])/ϖ) = 0`, so it would add `ℚ_p u` to `H⁰`.
 - Sources and targets of the comparison maps, for `X` Stein and in degree `r`: `α_FM^{−1}` takes `H^r_proét(X_C, ℚ_p(r))` to `H^r_syn(X̂_{O_C}, ℚ_p(r))` (§5.3, a quasi-isomorphism after `τ≤r`), `ι_BK^{−1}` takes it to `H^r(RΓ^BK_syn(X̂_{O_C}, ℚ_p(r)))`, `ι_rig^{−1}` to `H^r(RΓ^BK_syn(X_C, ℚ_p(r)))` and `β` to `Ω^r(X_C)^{d=0}`; so the composite `p^{−r}β ι_rig^{−1} ι_BK^{−1} α_FM^{−1}` of §5.5 has source `H^r_proét(X_C, ℚ_p(r))` and target `Ω^r(X_C)^{d=0}` (CDN-STEIN proof of Theorem 4.12, line 1716). Omitting `ι_rig^{−1}` would leave a class of the crystalline complex of `X̂`, whose de Rham term is the de Rham complex of the rigid generic fibre of the completion rather than of the dagger space `X_K`, and on which `β` is not defined.
 
-*Needs:* §§1.3–1.4; §5.2; §5.3; LocallyAnalyticDistributions §0.0; PadicPeriodRings §§3.1–3.3, 5.1–5.6; PadicHodgeTheory §0.6; `gap:completed-semistable-ring-general-K`; CrystallineCohomology §CR.5.3; CrystallineCohomology §CR.5.4.
+*Needs:* §§1.3–1.4; §5.2; §5.3; LocallyAnalyticDistributions §0.0; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6; PadicHodgeTheory §0.6; `gap:completed-semistable-ring-general-K`; CrystallineCohomology §CR.5.3; CrystallineCohomology §CR.5.4.
 
 ### 5.5 The fundamental diagram of a semistable Stein space
 
@@ -623,7 +623,7 @@ For `X` the standard model of `Ω^d`, `H^r_HK(X₀) = Sp_r(F)^*` with linearized
 
 ### Dependencies
 
-Layer 1; CrystallineCohomology §§CR.5.3–CR.5.4, CR.6.5; PadicHodgeTheory §0.6 with `gap:completed-semistable-ring-general-K`; LocallyAnalyticDistributions §§0.0, 0.2, 0.CR.6.6; CohomologyComparisonsPartII §§4.1–4.5 with `gap:formal-syntomic-period-comparison`; CohomologyComparisons §§4.5 and 4.9a; CstConjectureForDaggerVarieties §1.5; ClassicalAdicEtaleCohomology §§1.3, 4.6; AdicSpacesPartIV §§F1.5–F1.9; AdicSpacesPartIII §R3.4; EnhancedDerivedSheaves E2; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 7.1–7.4.
+Layer 1; CrystallineCohomology §§CR.5.3–CR.5.4, CR.6.5; PadicHodgeTheory §0.6 with `gap:completed-semistable-ring-general-K`; LocallyAnalyticDistributions §§0.0, 0.2, 0.CR.6.6; CohomologyComparisonsPartII §§4.1–4.5 with `gap:formal-syntomic-period-comparison`; CohomologyComparisons §§4.5 and 4.9a; CstConjectureForDaggerVarieties §1.5; ClassicalAdicEtaleCohomology §§1.3, 4.6; AdicSpacesPartIV §§F1.5–F1.9; AdicSpacesPartIII §R3.4; EnhancedDerivedSheaves E2; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 7.1, 7.4.
 
 ## Layer 6: Drinfeld half-spaces
 
@@ -909,7 +909,7 @@ It imports, and does not plan again:
 - **CstConjectureForDaggerVarieties** §1.5 (*the simplified Stein and affinoid diagram*): the model-free fundamental diagram of smooth dagger Stein spaces and dagger affinoids over the completion `C` of `K̄`, `K` with countable residue field. The curve theorems of Layer 4 are kept because they hold over every complete algebraically closed `C` with `v_p(C^×) = ℚ` and are proved by passage to the limit from affinoids; the semistable theorem of Layer 5 is kept because it carries the `G_K`-action and the model-dependent overconvergent Hyodo–Kato term. On their common range, for curves and Stein spaces with a semistable model over the integers of a finite extension of `K`, the diagrams are compared through the log rigid Hyodo–Kato complexes of the model (CohomologyComparisons §4.9a), in §4.3 for curves and in a Check of §5.5; an identification of de Rham spaces alone would not determine the Hyodo–Kato structures.
 - **CohomologyComparisons** §4.11 (proper rigid period comparison over `C`) and §4.12 (the proper-curve potential period interface): the proper-curve diagram of §4.7 here is the exact sequence that §4.12 leaves to another owner; it is proved here by the curve route for every `C` with `v_p(C^×) = ℚ`, and agrees with §4.11 on its range.
 - **VectorBundlesAndIsocrystals** Layer 5 (*Banach–Colmez spaces*: *Dimension and the abelian BC category*, *Dimensions of standard Banach–Colmez spaces* and *A semistable period-space example*).
-- **PadicPeriodRings** §§3.1–3.3, 5.1–5.6: `B_cris^+`, `B_st^+ = B_cris^+[u]`, `φ`, `N`, `θ`, `t` and the embedding `B_st^+ → B_dR^+` fixed by a logarithm of `p`.
+- **PadicPeriodRings** §§3.1–3.3, 5.1, 5.5–5.6: `B_cris^+`, `B_st^+ = B_cris^+[u]`, `φ`, `N`, `θ`, `t` and the embedding `B_st^+ → B_dR^+` fixed by a logarithm of `p`.
 - **PadicHodgeTheory** §0.6 (*Breuil's completed semistable ring*): `B̂_st^+` over the divided-power envelope of a uniformizer, used for the crystalline Bloch–Kato complex of §5.4.
 - **SmoothRepresentationsOfLocalGroups** SR.0 (smooth representations), SR.3.4 (*steinberg*) and SR.5.2 (*segment-representations*): the complex Steinberg representation and segment representations, compared with `Sp_r(ℂ)` in Checks.
 - **FiniteFlatGroupsAndIntegralPadicHodgeTheory** §§R07.2.20, R07.2.25–R07.2.26 and R07.2.28: the covariant Dieudonné module, the universal cover of a `p`-divisible group, its rigidity along nilpotent thickenings and the period isomorphism over `f`-semiperfect rings, compared with `ι_st` in §§4.8–4.9.
@@ -936,7 +936,7 @@ The infinite-level connected components of the Lubin–Tate tower are owned here
 - `Subrepresentation` with `Subrepresentation.toRepresentation` (`Mathlib/RepresentationTheory/Subrepresentation.lean`, lines 30 and 54: a submodule stable under every `ρ g`, with the restricted action); `Projectivization` with its quotient topology (`Mathlib/Topology/Algebra/Projectivization.lean`, line 44), `Projectivization.map` (`Mathlib/LinearAlgebra/Projectivization/Basic.lean`, line 209: the map induced by an injective semilinear map, continuous by `Projectivization.continuous_map`, line 71 of the topology file) and `Projectivization.Independent` (`Mathlib/LinearAlgebra/Projectivization/Independence.lean`, line 42: a family of points with linearly independent representatives); `Matrix.vecMulLinear` (`Mathlib/LinearAlgebra/Matrix/ToLin.lean`, line 163: `a ↦ a M` on row vectors): the carriers of the hyperplane cocycles of §0.5.
 - `Submodule.mkQ` (quotients by relation submodules), `ModuleCat`.
 - `CochainComplex.mappingCone` (`Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.lean`, line 57: the homotopy cofibre, degree-`n` term `A^{n+1} ⊕ B^n`, differential `(a, b) ↦ (−da, f(a) + db)`) and `CochainComplex.shiftFunctor` (`Mathlib/Algebra/Homology/HomotopyCategory/Shift.lean`, line 44: `(K[m])^n = K^{n+m}`, differential `(−1)^m d`): the sign and degree conventions of the syntomic mapping fibre `Cone(1 − φ/p)[−1]` of §3.3.
-- `BDeRhamPlus` (`Mathlib/RingTheory/Perfectoid/BDeRham.lean`, line 75), used through PadicPeriodRings §§3.1–3.3, 5.1–5.6.
+- `BDeRhamPlus` (`Mathlib/RingTheory/Perfectoid/BDeRham.lean`, line 75), used through PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6.
 - `WittVector.Isocrystal` (`Mathlib/RingTheory/WittVector/Isocrystal.lean`, line 112): finite-dimensional Hyodo–Kato modules over `C̆` are isocrystals in this sense; it carries no monodromy and no topology.
 - `AlgebraicGeometry.Scheme.EllAdicCohomology` (`Mathlib/AlgebraicGeometry/Sites/ElladicCohomology.lean`, line 76) is pro-étale ℓ-adic cohomology of schemes only; it is not a supplier for rigid spaces and is recorded here as a near miss.
 
@@ -999,12 +999,12 @@ The infinite-level connected components of the Lubin–Tate tower are owned here
 
 ### From TauCetiRoadmap.PadicPeriodRings, PadicHodgeTheory, VectorBundlesAndIsocrystals and PadicDifferentialEquationsAndRigidCohomology
 
-- PadicPeriodRings §§3.1–3.3, 5.1–5.6: the period rings with `φ(t) = pt`, `N_p(u) = −1`, `θ` on the plus carriers and the filtered embedding fixed by a logarithm branch; §4.3: the fixed fields `B_cris^{G_K} = B_st^{G_K} = K₀`, `(B_dR^+)^{G_K} = K` and the fundamental exact sequence `0 → ℚ_p → B_cris^{φ=1} → B_dR/Fil⁰B_dR → 0`. These are constructed for `C = C_K`, and §4.3 does not state the plus-ring sequences used here; the gap `period-rings-general-C` below asks for the rings over an arbitrary complete algebraically closed `C`.
+- PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6: the period rings with `φ(t) = pt`, `N_p(u) = −1`, `θ` on the plus carriers and the filtered embedding fixed by a logarithm branch; §§7.1 and 7.4: the fixed fields `B_cris^{G_K} = B_st^{G_K} = K₀`, `(B_dR^+)^{G_K} = K` and the fundamental exact sequence `0 → ℚ_p → B_cris^{φ=1} → B_dR/Fil⁰B_dR → 0`. These are constructed for `C = C_K`, and §7.4 does not state the plus-ring sequences used here; the gap `period-rings-general-C` below asks for the rings over an arbitrary complete algebraically closed `C`.
 - PadicHodgeTheory §5.3 (potentially semistable periods and Fontaine's recipe `WD(D)`), §5.4 (rank-two types) and §8.1 (de Rham comparison for proper smooth varieties).
 - PadicHodgeTheory §0.6 (*Breuil's completed semistable ring*): the ring `B̂_st^+` over the divided-power envelope of a uniformizer, with `φ`, `G_K`, the specialization and the monodromy `N = −N_π/e`, `N` onto, and `B_st^+` the union of the kernels of the powers of `N`. It is built for finite `K/ℚ_p`; Layer 5 uses its monodromy normalized by `ϖ`, which is `e·N` (`N(u) = −1` for `u ↦ log([ϖ^♭]/ϖ)`, against `−1/e` there), and the gap `completed-semistable-ring-general-K` below asks for the ring over a general discretely valued `K`.
 - VectorBundlesAndIsocrystals Layer 5, *Dimension and the abelian BC category*, *Dimensions of standard Banach–Colmez spaces* and *A semistable period-space example* (`X_st^+(M)` of `L`-Dimension `([L:ℚ_p], 2)` for a supercuspidal rank-two `M` of slope `1/2`).
 - PadicDifferentialEquationsAndRigidCohomology §§RD.4.10–RD.4.11 (rigid cohomology and its functoriality), §RD.4.18 (Frobenius), §RD.4.29 (Gysin), §RD.4.34 (rigid cohomology of affine space), §RD.4.38 (the rational rigid–crystalline comparison for smooth proper varieties) and §RD.7.7 (Katz–Messing equality of Frobenius polynomials); the gap `endomorphism-characteristic-polynomials` below asks for its extension to all endomorphisms.
-- What PadicPeriodRings must provide (gap:period-rings-general-C): `A_cris`, `B_cris^+`, `B_st^+`, `θ`, `θ_0`, `φ`, `N`, the exact sequence `0 → ℚ_p t → (B_cris^+)^{φ=p} --θ--> C → 0`, `(B_cris^+)^{φ=1} = ℚ_p` and `(B_cris^+)^{φ=p^{−1}} = 0`, over an arbitrary complete algebraically closed `C`, without a chosen discretely valued `K` (§§4.1 and 4.3). Needed by §§1.2–1.3 and 3.2–3.3, and through §1.3 by every fundamental diagram (§§3.5, 4.7, 5.5, 6.5).
+- What PadicPeriodRings must provide (gap:period-rings-general-C): `A_cris`, `B_cris^+`, `B_st^+`, `θ`, `θ_0`, `φ`, `N`, the exact sequence `0 → ℚ_p t → (B_cris^+)^{φ=p} --θ--> C → 0`, `(B_cris^+)^{φ=1} = ℚ_p` and `(B_cris^+)^{φ=p^{−1}} = 0`, over an arbitrary complete algebraically closed `C`, without a chosen discretely valued `K` (§§5.1, 5.5 and 7.4). Needed by §§1.2–1.3 and 3.2–3.3, and through §1.3 by every fundamental diagram (§§3.5, 4.7, 5.5, 6.5).
 - What PadicHodgeTheory must provide (gap:completed-semistable-ring-general-K): Breuil's ring `B̂_st^+` over the p-adic divided-power envelope `r^PD_ϖ` of `O_F[[T]] → O_K`, `T ↦ ϖ`, with its `φ`, `N`, `G_K`-action, the map `ι: B̂_st^+ → B_dR^+` extending `ι_ϖ`, the sequence `0 → B_cris^+ → B̂_st^+ --N--> B̂_st^+ → 0` and `B_st^+` as its `N`-nilpotent part, for `K` a complete discretely valued field of characteristic `0` with perfect residue field, not only finite over `ℚ_p` (§0.6). Needed by §5.4.
 - What PadicDifferentialEquationsAndRigidCohomology must provide (gap:endomorphism-characteristic-polynomials): for an abelian variety over a finite field, every endomorphism has the same characteristic polynomial on `V_ℓ` and on rational crystalline `H¹` (KM74, Theorem 2), extending §RD.7.7. Needed by §4.6.
 

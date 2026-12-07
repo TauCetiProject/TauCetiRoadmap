@@ -893,7 +893,7 @@ preserves the finite classes and `cor∘res = [K′ : K]`, `p^{v_p([K′:K])}` t
 `3(n + 1)λ`; `v_p(e), v_p(e + 1) ≤ log_p h ≤ λ` and `⌊e/(p − 1)⌋ ≤ t`; hence `c(K′) ≤ 2λ + 3t(n + 1)λ + (2t + 4)λ`, and with
 `v_p([K′:K]) ≤ λ` the total is at most `(n + 1)(5t + 7)λ ≤ 7(t + 1)(n + 1)λ ≤ 40(t + 1)(n + 1)λ`. *Needs:* SelmerIwasawaCohomology §4.9; 4.10e(0);
 ClassFieldTheory Layer 5; ProfiniteCohomology §5.4; ArithmeticGaloisDuality §R02.2.3; PadicHodgeRegulators §§1.1, 1.4, 1.8;
-PadicPeriodRings §§1.3–1.9, 3.1–3.3 (normalized
+PadicPeriodRings §§1.6–1.9, 3.1–3.3 (normalized
 traces and Tate's decomposition, Tate's cohomology of `ℂ_p(j)`, `B_dR^+`).
 
 **Checks.** (`K = ℚ_p`, `s = 1`, `p` odd, `μ` an unramified character; then `g_K = 0` and `U` is the weight of `Y`.)
@@ -962,8 +962,8 @@ generator is linear, annihilated by `∏_u(ϱ(g) − χ(g)^{−u})` over the dis
 `H⁰(G_{K₀(μ_{p^m})}, ℂ_p(j)) = 0` for `j ≠ 0`); and `2 + N₀ ≤ c`. Not given here: the frame of (1) and (2) (the position of `N_s(T)` in
 `A_inf`, the decompletion, the Hodge–Tate basis; in [FormalProof] `GlobalTheory.T.local_comparison_of_cmpOf`,
 `GlobalTheory.T.exists_decompletion_frame_of_lattice` and `GlobalTheory.T.exists_hodgeTateBasis_of_crystalline_over_Ks`) and
-Tate's theorems, which are PadicPeriodRings §§1.3–1.9. *Needs:* SelmerIwasawaCohomology §4.9;
-4.10e(0); PadicPeriodRings §§1.3–1.9, 3.1–3.3.
+Tate's theorems, which are PadicPeriodRings §§1.6–1.9. *Needs:* SelmerIwasawaCohomology §4.9;
+4.10e(0); PadicPeriodRings §§1.6–1.9, 3.1–3.3.
 
 **Checks.**
 
@@ -1784,7 +1784,7 @@ lattice (PrismaticCohomologyPartIII §7.22, Bhatt–Scholze) on the Breuil–Kis
 (PrismaticCohomology §0.76, PrismaticCohomologyPartIII §7.12(1)), on which the automorphisms of `K′` over `ℚ_p` act, giving a descent
 datum; a connection on the module over the ring of rigid functions on the open unit disc, and the criterion that a class is
 finite exactly when an associated monodromy operator vanishes, are derived from the crystal and from the basic properties of
-`B_cris` (the fundamental exact sequence, surjectivity of `φ − 1` on `Fil⁰`; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4). (c) *Lifting along the
+`B_cris` (the fundamental exact sequence of PadicPeriodRings §7.4 and the surjectivity of `φ − 1` on `Fil⁰`, obtained using the companion sequence of NoncommutativeAndEquivariantIwasawa §F.6). (c) *Lifting along the
 triple* (the assembly is proved; its eleven component statements are statements of [FormalProof], the `GlobalTheory.T`
 statements that its proof,
 `Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LiftSurjectionGoodCrystallineLattices.lean` (`GlobalTheory.TheoremT.liftF_of_isGood`),
@@ -1802,7 +1802,7 @@ with coefficients containing `ℚ_{p^a}` and weights in `U`, the
 passage between these modules and the finite classes adds `η(r′ + 1) + η + 2(N − 1)r′`,
 and the total `6(N − 1)r′ + η(2r′ + N + 5)` is at most `7(N·r′ + η(N + r′)) ≤ k` as `N ≥ 2`; the hypothesis `40(η′N² + N³) < p`
 supplies the inequalities the component statements need. *Needs:* SelmerIwasawaCohomology §4.9; 4.9a; PrismaticCohomology §0.76; PrismaticCohomologyPartIII §§7.12,
-7.22; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
+7.22; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; NoncommutativeAndEquivariantIwasawa §F.6 (companion period sequence).
 
 **Checks.**
 
@@ -1865,7 +1865,7 @@ Over `ℚ_p`, a crystalline extension of `E(χ_cyc)` by `E` splits: its class li
 
 ### Dependencies
 
-Layer 3 (the Selmer data of 3.22, in 4.9b); AnabelianGeometryAndNonabelianChabauty §4.6 and PadicHodgeTheory §3.1 (4.9a); PadicHodgeRegulators §§1.1, 1.4, 1.8 (4.9c, 4.10e) and §1.5 (4.9b, 4.10g); SelmerIwasawaCohomology §§2.6, 2.17, 4.8 (in a Check of 4.10a), 4.9 and 4.10; PhiGammaModulesAndIwasawaCohomology §§1.0, 3.4, 3.6 and 6.0; WachLatticesOverTheCyclotomicTower §§6.4–6.10; PadicPeriodRings §§1.3–1.9, 3.1–3.3 (4.9c, 4.9d) and PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (4.10c, 4.10e, 4.10f); PrismaticCohomologyPartIII §§7.10, 7.12, 7.13, 7.14 and 7.22 and PrismaticCohomology §§0.61, 0.76 and 0.77 (4.10e (0), 4.10f); ArithmeticGaloisDuality §§R02.1.3, R02.2.3, R02.4.2 and D7.7.1; ClassFieldTheory Layer 5; ProfiniteCohomology §5.4. Construction order: 4.9c and 4.9d use, in their routes, the lattices at level `s` of 4.10e (0), a later section of this layer; 4.10e (0) and what it rests on (4.9a and 4.10c (2)) use neither 4.9c nor 4.9d, so 4.10e (0) is built before them and there is no cycle.
+Layer 3 (the Selmer data of 3.22, in 4.9b); AnabelianGeometryAndNonabelianChabauty §4.6 and PadicHodgeTheory §3.1 (4.9a); PadicHodgeRegulators §§1.1, 1.4, 1.8 (4.9c, 4.10e) and §1.5 (4.9b, 4.10g); SelmerIwasawaCohomology §§2.6, 2.17, 4.8 (in a Check of 4.10a), 4.9 and 4.10; PhiGammaModulesAndIwasawaCohomology §§1.0, 3.4, 3.6 and 6.0; WachLatticesOverTheCyclotomicTower §§6.4–6.10; PadicPeriodRings §§1.6–1.9, 3.1–3.3 (4.9c, 4.9d) and PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (4.10c, 4.10e, 4.10f); NoncommutativeAndEquivariantIwasawa §F.6 (companion period sequence in 4.10f); PrismaticCohomologyPartIII §§7.10, 7.12, 7.13, 7.14 and 7.22 and PrismaticCohomology §§0.61, 0.76 and 0.77 (4.10e (0), 4.10f); ArithmeticGaloisDuality §§R02.1.3, R02.2.3, R02.4.2 and D7.7.1; ClassFieldTheory Layer 5; ProfiniteCohomology §5.4. Construction order: 4.9c and 4.9d use, in their routes, the lattices at level `s` of 4.10e (0), a later section of this layer; 4.10e (0) and what it rests on (4.9a and 4.10c (2)) use neither 4.9c nor 4.9d, so 4.10e (0) is built before them and there is no cycle.
 
 ## Downstream consumers
 
@@ -1952,7 +1952,11 @@ Layer 5: local Tate duality, the local Euler characteristic formula and the inva
 
 ### From TauCetiRoadmap.PadicPeriodRings
 
-PadicPeriodRings §§1.6–1.9, 3.1–3.3: normalized traces and Tate's decomposition, Tate's cohomology of `ℂ_p(j)`, and `B_dR^+` (4.9c, 4.9d). PadicPeriodRings §§5.1–5.6, 7.1–7.4: the basic properties of `B_cris`, among them the fundamental exact sequence and the surjectivity of `φ − 1` on `Fil⁰` (4.10c (2), 4.10e (0), 4.10f).
+PadicPeriodRings §§1.6–1.9, 3.1–3.3: normalized traces and Tate's decomposition, Tate's cohomology of `ℂ_p(j)`, and `B_dR^+` (4.9c, 4.9d). PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: the basic properties of `B_cris`, including the fundamental exact sequence in §7.4 (4.10c (2), 4.10e (0), 4.10f).
+
+### From TauCetiRoadmap.NoncommutativeAndEquivariantIwasawa
+
+NoncommutativeAndEquivariantIwasawa §F.6: the companion period sequence with last map `((1−φ)x,x−y)`. Together with PadicPeriodRings §7.4 this gives the surjectivity of `φ − 1` on `Fil⁰ B_cris` used in 4.10f.
 
 ### From TauCetiRoadmap.NewtonPolygons
 

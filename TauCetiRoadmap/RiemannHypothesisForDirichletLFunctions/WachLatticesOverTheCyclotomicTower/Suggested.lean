@@ -11,7 +11,7 @@ Every headline is a statement about crystalline `E`-representations `V` of the a
 group `G_F` of a finite unramified extension `F/ℚ_p` (`p` odd, `E` containing the images of the
 embeddings of `F(ζ_p)`), their Hodge–Tate weights labelled by
 the embeddings of `F` into `E`, and the Wach lattice `N(T)` of a `G_F`-stable `O_E`-lattice `T`
-inside Fontaine's étale `(φ,Γ)`-module `D(T)` over `O_E ⊗ A_F` (PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3,
+inside Fontaine's étale `(φ,Γ)`-module `D(T)` over `O_E ⊗ A_F` (PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.3,
 PhiGammaModulesAndIwasawaCohomology §§1.0, 6.0). Neither Mathlib nor Tau Ceti has these carriers at
 the pins. Mathlib has the absolute Galois group `Field.absoluteGaloisGroup`, continuous group
 cohomology (`ContinuousCohomology`), Witt vectors with `WittVector.fontaineTheta` and isocrystals

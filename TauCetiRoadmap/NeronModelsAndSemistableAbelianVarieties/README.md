@@ -2741,7 +2741,7 @@ operator is `N_K = e_K N_p`. The additional comparisons are as follows.
   semilinear descent actions. The tensor ordering agrees through tensor symmetry and
   `finiteKPeriodComparison`; that comparison also identifies the crystalline/de Rham
   predicates and canonical maps used by `RaynaudPeriodComparison` and `PadicComparison`.
-  Use PadicPeriodRings §§7.1–7.4's semistable predicate. Prove that this identification
+  Use PadicPeriodRings §7.3's semistable predicate. Prove that this identification
   respects §F.6's supplied tensor, dual, twist and filtered descent maps.
 - Identify the output with `FilteredPhiNModuleDD.weilDeligne` on those period modules,
   followed by the same transport of `N_p` to `N_K`. R07.4.27 states its interface for

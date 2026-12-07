@@ -2874,7 +2874,7 @@ the uncompleted envelope and continuity. Section 5.13 compares the maps from the
 pp.76–79; Stacks, Lemma 60.2.1, Tag 07H8 (the envelope universal property).
 *Needs:* §PD.7 `Crystalline.fontaineEnvelope_initial`, `Crystalline.fontaineEnvelope_identify`
 and `Crystalline.fontaineEnvelope_eq_trivialBase`; §PD.6 completed-envelope lift and uniqueness;
-PerfectoidSpaces §§P1.17–P1.18; PadicPeriodRings §§4.1–4.3 `periodPDEnvelope` and §4.1
+PerfectoidSpaces §§P1.17–P1.18; PadicPeriodRings §§4.1–4.3 `periodPDEnvelope` and §5.1
 `generalBasePeriodRings` for the actions.
 
 **Checks.**
@@ -4553,7 +4553,7 @@ acts through the cyclotomic character. For `ε ∈ Z_p(1)`, `θ([ε]) = ε^♯ =
 For finite `K/ℚ_p`, use PadicPeriodRings §1.1 `completedGaloisAction` and
 PadicPeriodRings §§3.1–3.3 *The de Rham period rings* contract. For arbitrary perfect `k`, use the same interfaces in the
 stated `W(k)[1/p]` setup through PadicPeriodRings
-§2.1–2.8 `PadicFieldCompletion` and §4.1 `generalBasePeriodRings`: identify the completion, its valuation
+§2.1 `PadicFieldCompletion` and §5.1 `generalBasePeriodRings`: identify the completion, its valuation
 ring and Galois action with the `C` and `O_C` above, and compare the supplied period carriers with
 Mathlib's via functorial tilting, Witt vectors and the completion universal properties.
 
@@ -4563,9 +4563,9 @@ Mathlib's via functorial tilting, Witt vectors and the completion universal prop
 `WittVector.fontaineTheta_teichmuller`, `surjective_fontaineTheta`, `BDeRhamPlus`, `BDeRham`,
 `Field.absoluteGaloisGroup`; PerfectoidSpaces §§P1.10–P1.11, P1.18 and §P3.7
 `isPerfectoidField_of_isAlgClosed`; §PD.7 here;
-PadicPeriodRings §1.1 `completedGaloisAction` and §1.5 *The de Rham period rings*;
-PadicPeriodRings §§2.1–2.8 `PadicFieldCompletion`, §3 `periodPDEnvelope` (presentation, completion,
-`θ_cris` and logarithm), §4.1
+PadicPeriodRings §1.1 `completedGaloisAction` and §§3.1–3.3 *De Rham period rings*;
+PadicPeriodRings §2.1 `PadicFieldCompletion`, §§4.1–4.3 `periodPDEnvelope` (presentation, completion,
+`θ_cris` and logarithm), §5.1
 `generalBasePeriodRings`.
 
 **Checks.**
@@ -4595,7 +4595,7 @@ calculation of [Bhatt12] Lemma 3.29 and Corollary 3.40 to obtain the regular-env
 its filtered equivalence at each level, using their polynomial/PD calculations directly.
 Pass to the derived p-limit using p-torsion-freeness of the envelope. Through
 `Crystalline.fontaineEnvelope_periodPDEnvelope`, transport the Witt Frobenius supplied by
-PadicPeriodRings §§3.1–3.3, 5.1–5.6 to the period derived object, with its semilinearity over `W`.
+PadicPeriodRings §5.1 to the period derived object, with its semilinearity over `W`.
 Naturality gives the Galois compatibility.
 This owns only the principal period specialization; the general crystalline comparison remains
 in CrystallineCohomology.
@@ -4620,7 +4620,7 @@ Lemma 3.29 and Corollary 3.40, pp.13–17; Lemma 8.3 and Corollary 8.6, pp.31–
 DerivedModuleAlgebra §§0.13, 0.8, 1.1–1.5; §2.26 (*p-completed derived de Rham*); §2.28 (*Derived de
 Rham transitivity filtrations*); §§PD.6–PD.7 here. The principal period regular-envelope
 equivalence uses PadicPeriodRings §§4.1–4.3's ordinary envelope, presentation, completion and `θ_cris`,
-and §4.1's Frobenius and actions; its generalization retains the stated regular-envelope hypothesis.
+and §5.1's Frobenius and actions; its generalization retains the stated regular-envelope hypothesis.
 
 Lean: `DerivedDeRham.acrisDerivedDescription`.
 
@@ -4640,12 +4640,12 @@ In the period setup, the rational Hodge completion of the p-completed derived de
 `Rlim_i(((Λ_p dR_(O_K̄/W))/Fil_H^i)[1/p])`, identifies with `B_dR⁺ = BDeRhamPlus O_C p`, the
 `ker(θ)[1/p]`-adic completion of `A_inf[1/p]`. Inversion of `p` is taken inside each Hodge quotient; it is
 not identified with inversion outside the limit. Here `A_cris` and `θ_cris` are PadicPeriodRings
-§4.1–4.3's completed envelope and map, identified by §PD.7. The composite `A_cris → B_dR⁺` of 5.12 with this
+§§4.1–4.3's completed envelope and map, identified by §PD.7. The composite `A_cris → B_dR⁺` of 5.12 with this
 identification is the natural map; it preserves the filtrations and the `G_K` action, and `B_dR` is
 `BDeRham O_C p`.
 
 Prove `DerivedDeRham.periodMapComparison`: writing `ι` for the completed isomorphism
-`Crystalline.fontaineEnvelope_periodPDEnvelope` and `j_ord` for PadicPeriodRings §§3.1–3.3, 5.1–5.6's map,
+`Crystalline.fontaineEnvelope_periodPDEnvelope` and `j_ord` for PadicPeriodRings §5.1's map,
 the derived/Hodge map is `j_ord ∘ ι` in the same Mathlib `BDeRhamPlus O_C p` carrier. On the
 uncompleted PD subalgebra both maps send `γ_n(ξ)` to `ξ^n/n!`. Their maps to each Hodge quotient
 are p-adically continuous, so equality extends through p-completion and the Hodge limit.
@@ -4661,7 +4661,7 @@ pp.78–79, 83–84.
 Rham; Layer 1: Valid exchanges of completion and derived operations; Layer 1: Completion of a
 filtered object; Mathlib `BDeRhamPlus`, `BDeRham`, `fontaineThetaInvertP`; DerivedModuleAlgebra §1.1
 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of
-complexes*; §PD.7 `Crystalline.fontaineEnvelope_periodPDEnvelope`; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6
+complexes*; §PD.7 `Crystalline.fontaineEnvelope_periodPDEnvelope`; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1
 (`periodPDEnvelope`, `generalBasePeriodRings`, including the ordinary period map).
 
 Lean: `DerivedDeRham.rationalHodgePeriodComparison`.
@@ -4693,14 +4693,14 @@ PadicPeriodRings §§3.1–3.3 *The de Rham period rings* for its DVR, residue, 
 graded-twist structure. For arbitrary perfect `k`, use PadicPeriodRings
 §3.1–3.3, 5.1–5.6 `generalBasePeriodRings`. Here `bdrPlusStructure` identifies these supplied structures with
 the Mathlib carriers in §5.11 and uses `periodMapComparison` of §5.13 to identify the filtered
-embedding with PadicPeriodRings §§3.1–3.3, 5.1–5.6's injective map from §3's completed envelope.
+embedding with PadicPeriodRings §5.1's injective map from §4.3's completed envelope.
 
 [Fon94], §§4.1.1–4.1.3, p.83 (expansions and injectivity); [Bhatt12], Remark 9.17, p.38;
 Mathlib `Mathlib/RingTheory/Perfectoid/BDeRham.lean`.
 
 *Needs:* Layer 5: The period setup; Layer 5: Hodge completion and B_dR⁺; PerfectoidSpaces §P1.18;
 §PD.7 here; PadicPeriodRings §§4.1–4.3 (completed envelope and `θ_cris`), §§3.1–3.3 *The de Rham period rings*;
-PadicPeriodRings §§3.1–3.3, 5.1–5.6 `generalBasePeriodRings`.
+PadicPeriodRings §§3.1–3.3, 5.1 `generalBasePeriodRings`.
 
 Lean: `DerivedDeRham.bdrPlusStructure`.
 
@@ -4720,17 +4720,17 @@ a `G_K`-equivariant map `Z_p(1) → Fil² A_cris` is zero, because its composite
 lands in `H⁰(G_K, Fil² B_dR⁺(−1)) = 0`.
 
 For finite `K/ℚ_p`, use PadicPeriodRings §1.2 `padicComplex_fixed_eq` and the finite-`K` case
-of `tateSen_H0` proved in its §1.4; for the arbitrary perfect residue field of §5.11, use
-PadicPeriodRings §§2.1–2.8 `tateSen_H0`. Here `tateTwistInvariants`
+of `tateSen_H0` proved in its §1.9; for the arbitrary perfect residue field of §5.11, use
+PadicPeriodRings §2.8 `tateSen_H0`. Here `tateTwistInvariants`
 identifies the supplied invariant calculation on the period carriers of §5.11 and deduces the
 positive-filtration and `Fil² A_cris` vanishings through the derived/PD-filtered comparison with
-PadicPeriodRings §§4.1–4.3's completed envelope and §4.1's equivariant period map.
+PadicPeriodRings §§§4.1–4.3's completed envelope and §5.1's equivariant period map.
 
 [Tat67], §3.3, Theorems 1–2, p.176, with Theorem 2 applied to nonzero integral powers of the
 cyclotomic character; [Bhatt12], Remark 9.17, p.38, for the consequence on `B_dR`.
 
 *Needs:* Layer 5: The structure of B_dR⁺ and the filtered embedding of A_cris; Layer 5: The period setup;
-PadicPeriodRings §1.2 `padicComplex_fixed_eq`; PadicPeriodRings §§1.7–1.9 (finite `K`) and §§2.1–2.8
+PadicPeriodRings §1.2 `padicComplex_fixed_eq`; PadicPeriodRings §§1.7–1.9 (finite `K`) and §2.8
 (general base) `tateSen_H0`.
 
 Lean: `DerivedDeRham.tateTwistInvariants`.
@@ -5348,13 +5348,13 @@ It uses, without restating:
   used for the base-linear sheaf realization of §5.8.
 - **PadicPeriodRings** §§1.1–1.9, 3.1–3.3 for `completedGaloisAction`, `padicComplex_fixed_eq`,
   the finite-`K` case of `tateSen_H0` and *The de Rham period rings* for finite extensions of `ℚ_p`.
-  **PadicPeriodRings** §§2.1–2.8 supplies `PadicFieldCompletion` and
-  `tateSen_H0` for arbitrary perfect residue fields, and §4.1 `generalBasePeriodRings`
+  **PadicPeriodRings** §§2.1, 2.8 supply `PadicFieldCompletion` and
+  `tateSen_H0` for arbitrary perfect residue fields, and §5.1 `generalBasePeriodRings`
   supplies their period structures. Sections 5.11 and 5.14 identify these supplied interfaces with
   the period setup; §§5.12–5.15 supply the derived-de-Rham/PD-filtered `A_cris` comparison
-  and its `Fil²` vanishing consequence. Its §3 `periodPDEnvelope` owns the ordinary principal
+  and its `Fil²` vanishing consequence. Its §§4.1–4.3 `periodPDEnvelope` owns the ordinary principal
   envelope and completed carrier on `O_C`; §PD.7 identifies the general envelope with that
-  carrier, and §5.13 identifies the two maps into its §4.1 de Rham period carrier.
+  carrier, and §5.13 identifies the two maps into its §§3.1–3.3 de Rham period carrier.
 - **DerivedModuleAlgebra** §1.T.1 / *lim and lim¹ of a tower*, *The six-term sequence of lim
   and lim¹*, *The Milnor sequence for towers of complexes* and *Mittag-Leffler towers have
   vanishing lim¹* for the tower calculations underlying DerivedModuleAlgebra §1.1.
@@ -5472,7 +5472,7 @@ proposed for Mathlib; follow its mathematical shape and adopt its API if Mathlib
 | [EnhancedDerivedSheaves](../EnhancedDerivedSheaves/README.md) §§0.1–0.3 | `ClassicalDerived.enhancedCategory`, `ClassicalDerived.replacements` and `ClassicalDerived.tensorHom` supply unbounded localization, K-injective/K-flat replacements and tensor–Hom adjunction on small ringed sites. Section 5.8 uses `ClassicalDerived.inverseLimits` for sheaf towers, retaining derived products. EnhancedDerivedSheaves §E1.F3.H1 supplies the point-site derived-Hom comparison, and §E1.8.DMA.1 supplies affine tensor comparison. |
 | [EnhancedDerivedSheaves](../EnhancedDerivedSheaves/README.md) §E1.4 | `enhancedPullback` and `enhancedPushforward` supply ringed inverse/direct image, adjunction and composition. Section 5.8 transports these to the base coefficient sheaf and its filtered diagrams. |
 | [PadicPeriodRings](../PadicPeriodRings/README.md) §§1.1–1.9, 3.1–3.3 | For finite `K/ℚ_p`, `completedGaloisAction`, `padicComplex_fixed_eq`, the finite-`K` case of `tateSen_H0` and *The de Rham period rings*: the continuous Galois action, fixed field and nonzero-twist invariants, and the `BDeRhamPlus`/`BDeRham` DVR, residue and graded-twist structure. Sections 5.11, 5.14 and 5.15 use these on their finite-local-field domain and compare their structures with the derived/PD-filtered `A_cris` description of §§5.12–5.13. |
-| [PadicPeriodRings](../PadicPeriodRings/README.md) §§2.1–2.8, 3.1–3.3, 5.1–5.6 | `PadicFieldCompletion` and `tateSen_H0` supply the completion of the algebraic closure, its continuous action and Tate-twist invariants for complete discretely valued characteristic-zero fields with arbitrary perfect residue field. `generalBasePeriodRings` supplies the period structures and their agreement with its specializations to finite extensions `K/ℚ_p`. Sections 5.11 and 5.14 identify these with Mathlib's period carriers; §5.15 derives the `Fil² A_cris` vanishing from these inputs and §§5.12–5.14. |
+| [PadicPeriodRings](../PadicPeriodRings/README.md) §§2.1, 2.8, 3.1–3.3, 5.1 | `PadicFieldCompletion` and `tateSen_H0` supply the completion of the algebraic closure, its continuous action and Tate-twist invariants for complete discretely valued characteristic-zero fields with arbitrary perfect residue field. `generalBasePeriodRings` supplies the period structures and their agreement with its specializations to finite extensions `K/ℚ_p`. Sections 5.11 and 5.14 identify these with Mathlib's period carriers; §5.15 derives the `Fil² A_cris` vanishing from these inputs and §§5.12–5.14. |
 | [PadicPeriodRings](../PadicPeriodRings/README.md) §§4.1–4.3 | `periodPDEnvelope`: the ordinary principal envelope on `O_C`, its presentation in `A_inf[1/p]`, p-adic completion, initial properties, `θ_cris`, logarithm and functorial maps. Section PD.7 identifies its general envelope specialization with these supplied objects and maps; §5.13 identifies the derived period map with the supplied PadicPeriodRings §5.1 map. |
 | [DGAInfinity](../DGAInfinity/README.md) Layer 1 | Unital cochain DG algebras, DG morphisms, tensor products, units and Koszul signs. Section 2.21 defines strict graded commutativity and odd-square-zero conditions on this carrier; §§2.22 and 2.27 use its strict affine models. |
 | [PerfectoidSpaces](../PerfectoidSpaces/README.md) §P4.15.1 | `semiperfectoidFiniteIdealDescent` supplies derived module models over simplicial commutative bases, their derived tensors, mapping complexes and compatible Koszul systems. Section 1.11.1 uses this adapter for connective square-zero kernels. Its module inputs are DerivedModuleAlgebra §§0.1–0.4, 0.14 and 1.1–1.9. |

@@ -700,7 +700,7 @@ Frobenius to its rescaled annuli, obtaining the same generator and relation boun
 (KPX Proposition 2.2.7, p.17). Finite projective models are not replaced by free models. Source: KPX §§2.2.6–2.2.9, pp.17–19.
 *Needs:* §§1.0–1.1 field realization and relative annuli; §1.1a uniform presentation;
 §0.1 finite-projective Frobenius modules;
-PadicPeriodRings §§1.1–1.9, 3.1–3.3 Tate–Sen estimates; RigidAnalyticGeometry §§1.1–1.4 descent.
+PadicPeriodRings §§1.1–1.9 Tate–Sen estimates; RigidAnalyticGeometry §§1.1–1.4 descent.
 
 Construct the relative realization D_rig(V) for a finite-projective A-module `V` with continuous `G_K` action, as an exact
 fully faithful functor with tensor, dual, affinoid coefficient change and field extension comparisons. Prove
@@ -717,7 +717,7 @@ The inverse, unit/counit and coefficient maps retain nilpotents; this is the ord
 inverting t. Its cohomology export Herr cohomology uses §§3.4–3.6 and §§4.4–4.5.
 *Needs:* §§1.0–1.1 field realization and relative annuli; §1.1a uniform presentation;
 §0.1 finite-projective Frobenius modules;
-PadicPeriodRings §§1.1–1.9, 3.1–3.3 Tate–Sen estimates; RigidAnalyticGeometry §§1.1–1.4 descent.
+PadicPeriodRings §§1.1–1.9 Tate–Sen estimates; RigidAnalyticGeometry §§1.1–1.4 descent.
 
 **API.**
 
@@ -2779,7 +2779,7 @@ unique up to isomorphism, with `M≅R_{X,K}(δ)⊗L` and trivial `φ,Γ` action 
 and §§6.2.16–6.2.20, pp.62–64. Over a finite local Artinian algebra `L` is free, but a global trivialization
 is not canonical.
 *Needs:* §§7.1–7.3 character lines, field classification and weights; §§4.4–4.5 perfectness and derived
-change; §1.6 B-pairs; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
+change; §1.6 B-pairs; PadicPeriodRings §§3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
 
 For a coefficient field `E`, prove the de Rham/local-algebraicity criterion: `R_{E,K}(δ)` is de Rham
 exactly when `δ` is locally algebraic. Use the actual de Rham period functor and its full-rank dimension
@@ -2793,7 +2793,7 @@ Sources: Ding §2.1, PDF p.9; BHS Lemma 3.3.6, pp.345–346, for the de Rham rea
 The criterion is for field coefficients; the nilpotent-sensitive family statements still require the full
 weight and graph arguments above.
 *Needs:* §§7.1–7.3 character lines, field classification and weights; §§4.4–4.5 perfectness and derived
-change; §1.6 B-pairs; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
+change; §1.6 B-pairs; PadicPeriodRings §§3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
 
 Construct the rank-one parameter graph inside `X×W_{K^×}` as the intersection of the cohomological supports of the
 two Tate-dual `H²` modules controlling the parameters of `M` and `M^∨`. Derived base change and field duality
@@ -2805,7 +2805,7 @@ ambiguity. A
 bijection on rigid points by itself is insufficient. The graph proof is KPX §§6.2.15–6.2.20, pp.62–64; Example
 6.2.21, p.65, is the negative control for removing the quasicompactness step.
 *Needs:* §§7.1–7.3 character lines, field classification and weights; §§4.4–4.5 perfectness and derived
-change; §1.6 B-pairs; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
+change; §1.6 B-pairs; PadicPeriodRings §§3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
 
 **API.**
 
@@ -3178,8 +3178,7 @@ with `MulSemiringAction (Multiplicative ℕ) S` induced by the iterates of σ; i
 ### From the period, cohomology and geometric roadmaps
 
 PadicPeriodRings §§1.1–1.9, 3.1–3.3 supply the completed algebraic closure, its continuous Galois action, fixed
-fields, normalized cyclotomic traces, Tate–Sen estimates and naturally topologized de Rham periods. Its
-§§3–4.3 supply `B_cris`, `B_st` and `B_dR`, their structure maps, invariant functors, regularity and the
+fields, normalized cyclotomic traces, Tate–Sen estimates and naturally topologized de Rham periods. Its §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supply `B_cris`, `B_st` and `B_dR`, their structure maps, invariant functors, regularity and the
 underlying fundamental period sequence. NoncommutativeAndEquivariantIwasawa §F.6 supplies its continuous
 nonequivariant sections, tensor-cochain long exact sequences and boundary on invariant quotient periods
 for every finite-dimensional continuous representation. Its restriction to de Rham periods is the supplied

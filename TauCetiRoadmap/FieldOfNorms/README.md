@@ -99,7 +99,7 @@ which does not depend on Layer 4:
   (the spectral norm), with the extended norm. It is a `NontriviallyNormedField` with
   `IsUltrametricDist` and `CompleteSpace`. The same applies to `M̂` for `M/L` separable algebraic.
   For `K` of characteristic `0`, `Ĉ` is the completion `C_K` of `AlgebraicClosure K` of
-  PadicPeriodRings §§2.1–2.8 (`PadicFieldCompletion`), identified there with Mathlib's `PadicComplex p`.
+  PadicPeriodRings §2.1 (`PadicFieldCompletion`), identified there with Mathlib's `PadicComplex p`.
 - **Tilts.** For a complete valued field `E` of residue characteristic `p`, Wintenberger's `R(E)`
   is the set of sequences `(x_n)_{n ≥ 0}` in `E` with `x_{n+1}^p = x_n`, with termwise
   multiplication and the addition `(x + y)_n = lim_m (x_{n+m} + y_{n+m})^{p^m}`. Here `R(E)` always
@@ -414,7 +414,7 @@ ramified `ℤ_p`-extension, `e(Γ) = e_K`, the absolute ramification index of `K
     `p`-power roots of a principal unit in it consists of roots of unity; then `u ∈ ε^{ℚ_p}`,
     so `η = χ_cyc`, which is ramified.
   - Then `τ(log u_n) = η(τ) log u_n`, so `log u_n ∈ Ĉ(η⁻¹)^{G_K}`. This is `0` by the `H⁰` part
-    of PadicPeriodRings §§2.1–2.8, `tateSen_character`: `η⁻¹` takes values in `ℤ_p^× ⊆ 𝒪_K^×`, its
+    of PadicPeriodRings §2.8, `tateSen_character`: `η⁻¹` takes values in `ℤ_p^× ⊆ 𝒪_K^×`, its
     image is closed in `ℤ_p^×` and so finite or containing an open subgroup isomorphic to
     `ℤ_p`, and `η⁻¹(I_K)` is infinite. So the `u_n` are compatible `p`-power roots of unity.
 

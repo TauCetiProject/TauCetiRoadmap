@@ -986,7 +986,7 @@ This roadmap and its consumers call these supplied objects `aCris` (the carrier 
 `bCris_toBDR` (its period map to `B_dR`), `bCris_frobenius` (its Frobenius) and
 `bCris_generatorIndependent` (the generator-change identifications). They are:
 
-- The `O_{ℂ_p}` carrier `A_cris` of PadicPeriodRings §§5.1–4.3.
+- The `O_{ℂ_p}` carrier `A_cris` of PadicPeriodRings §§4.1–4.3.
 - Its supplied canonical PD `A_inf`-algebra isomorphism from the completed explicit model,
   preserving `θ_cris` and the logarithmic period; §5.1 supplies compatibility with `G_K`,
   Frobenius and the `B_dR^+` map.
@@ -1011,7 +1011,7 @@ crystalline carriers and period structure maps).
 
 Consume NoncommutativeAndEquivariantIwasawa §F.6, *Period sequences and exponential*:
 its continuous nonequivariant sections of the fundamental
-sequence of PadicPeriodRings §§7.1–7.4 and its pullback
+sequence of PadicPeriodRings §7.4 and its pullback
 `0→ℚ_p→B_cris^(φ=1)⊕B_dR^+→B_dR→0`, and of the companion sequence
 `0→ℚ_p→B_cris⊕B_dR^+→B_cris⊕B_dR→0`.
 The first maps are diagonal; the last maps are respectively `x−y` and
@@ -1058,7 +1058,7 @@ Example 3.9, p. 359, for the rank-one boundary cases.)
 
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.6, *Period sequences and exponential*
 (`blochKatoExp`, continuous sections and tensor-cochain long exact sequences);
-PadicPeriodRings §§7.1–7.4 (underlying fundamental
+PadicPeriodRings §7.4 (underlying fundamental
 exact sequence); §§R07.P2 and R07.P5 (period and realization interfaces);
 §R07.1.8 (Tate modules and finite levels); §R07.1.24a (finite-flat model predicate);
 §R07.P5a (integral coefficient predicates over unramified bases).
@@ -1104,13 +1104,13 @@ This roadmap and its consumers call these `dCris` and `dDeRham` (the two invaria
 `IsCrystalline` and `IsDeRham` (the two predicates), `crystalline_iff_dim` (the dimension
 criterion) and `crystalline_isDeRham` (the implication above). They are:
 
-- The supplied period tensor invariants `D_cris(V)` over `K₀` (§4.2), in the tensor order above.
-- The supplied period tensor invariants `D_dR(V)` over `K` with filtration (§4.2), in the tensor
+- The supplied period tensor invariants `D_cris(V)` over `K₀` (§6.1), in the tensor order above.
+- The supplied period tensor invariants `D_dR(V)` over `K` with filtration (§6.1), in the tensor
   order above.
-- The supplied crystalline predicate (§4.3).
-- The supplied de Rham predicate (§4.3).
+- The supplied crystalline predicate (§7.3).
+- The supplied de Rham predicate (§7.3).
 - The supplied equivalence between dimension equality and the crystalline comparison
-  isomorphism (§4.3).
+  isomorphism (§7.3).
 - Crystalline implies de Rham, through the canonical embedding `K ⊗_{K₀} B_cris → B_dR`.
 
 **Checks.**
@@ -4176,8 +4176,8 @@ only their finite-`K` specializations.
 
 *Construction.* Use PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6's canonical envelope and localization
 identifications, preserving their supplied continuous structure maps. Apply the
-§4.2 invariant functors to the compatible finite-dimensional tensor maps, including
-the tensor flip for §R07.P5's convention. Use §4.3 for fixed fields, regularity,
+§§6.1–6.3 invariant functors to the compatible finite-dimensional tensor maps, including
+the tensor flip for §R07.P5's convention. Use §§7.1–7.4 for fixed fields, regularity,
 rational predicates and the underlying fundamental sequence; use §R07.P3's identification
 of the supplied continuous sections and boundary maps and §R07.P5a for integral predicates. (Brinon–Conrad 2009, §§4.3–4.4, pp. 49–55; §9.1, pp. 128–135;
 §9.2, pp. 135–146.)
@@ -4547,7 +4547,7 @@ and for rational representations.
 
 The setting is the Fontaine–Laffaille setting of §R07.3.4. The ring `R = lim_{x↦x^p} O_K̄/p, W(R)` and
 `θ` are Mathlib's PreTilt and WittVector.fontaineTheta at the pin; `A_cris` and `B_dR`
-use PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 and agree through §R07.3.0 for finite `K` with PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P2, and the comparison of `S`
+use PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 and agree through §R07.3.0 for finite `K` with PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; §R07.P2, and the comparison of `S`
 with them is §R07.3.15.
 
 *Construction.* `R, W(R), W_K(R)` and `θ` with its principal kernel (FL 2.1–2.5, citing Fontaine [F2]
@@ -4566,7 +4566,7 @@ The API:
 - Its completion is `Ŝ = lim S/p^n S`.
 - Its reduction is `S̄ = coker(p on S)` in `MF̃`.
 
-*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P2 (`A_inf`, `θ`,
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; §R07.P2 (`A_inf`, `θ`,
 `aCris`); §R07.3.4; Mathlib `WittVector`;
 Mathlib `Field.absoluteGaloisGroup`; Mathlib `PreTilt`; Mathlib `WittVector.fontaineTheta`.
 
@@ -4832,7 +4832,7 @@ ring written `B` in [F2] §4, a ring of `B⁺_cris` type); in terms of `A_cris, 
 `Φ` compatible and `Fil^i S_K = S_K ∩ Fil^i B_dR`.
 
 The setting is the Fontaine–Laffaille setting of §R07.3.4. `A_cris`, `B_cris` and `B_dR` with their
-Frobenius, filtration and Galois action are PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P2; Fontaine–Laffaille
+Frobenius, filtration and Galois action are PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; §R07.P2; Fontaine–Laffaille
 predates `A_cris` and states the identification with the ring of Fontaine's [F2] §4.
 
 *Proof sketch.* FL, proof of Theorem 8.4: with a the ideal of `R` of elements of valuation `≥ p, S_K` is
@@ -5837,7 +5837,7 @@ the meromorphic linearisation of Definition 4.1.)
 
 *Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.4.10; §R07.4.12; §R07.4.14; §R07.4.4; §R07.4.15;
 §R07.P5
-(`dCris`, `IsCrystalline`); PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P2 (`A_inf`, `aCris`).
+(`dCris`, `IsCrystalline`); PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; §R07.P2 (`A_inf`, `aCris`).
 
 **Checks.**
 
@@ -8778,10 +8778,10 @@ Galois and cohomological Frobenius conventions and their bridge to scheme pullba
   classification theorems.
 - PadicPeriodRings owns the early period-ring foundations: the completed algebraic closure,
   its continuous Galois action, normalized traces, Tate fixed points and twists (§§1–2),
-  the principal `O_C` envelope, presentation, completion, `θ_cris` and logarithm (§3),
+  the principal `O_C` envelope, presentation, completion, `θ_cris` and logarithm (§§4.1–4.3),
   and the general-base topological period carriers, actions, invariant functors, rational
-  predicates, fixed fields, regularity and underlying fundamental sequence (§§4.1–4.3).
-  Its §§1.3 and 2 own the trace-ideal formula, upper-break spacing and Sen tower estimates.
+  predicates, fixed fields, regularity and underlying fundamental sequence (§§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4).
+  Its §§1.4, 2.2–2.4 own the trace-ideal formula, upper-break spacing and Sen tower estimates.
   Sections R07.P2–R07.P5 import their finite-`K` specializations and supply the
   crystalline-to-de Rham implication. Section R07.P3 specializes the continuous sections,
   both period-sequence long exact sequences and `blochKatoExp` supplied by

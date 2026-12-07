@@ -1804,7 +1804,7 @@ and §§14.1–14.4a and 14.8 (coefficient systems and modular isogeny transport
 AlgebraicModularFormsAndSerreWeights R15.5A.2 (the classical higher-weight attachment);
 ArithmeticGaloisRepresentations §7.2 (Adjoint, trace pairing and Schur's lemma);
 SelmerIwasawaCohomology §§2.1–2.2 (Selmer data and kernel);
-PadicPeriodRings §§3.1–3.3 (The topological de Rham period rings).
+PadicPeriodRings §§3.1–3.3 (De Rham period rings: completion, topology and logarithmic period).
 
 **Critical eigensymbol multiplicity** (theorem). For a decent cuspidal refinement as above,
 each full signed eigenspace has dimension one. Let `E^±` be the corresponding generalised
@@ -2528,7 +2528,7 @@ It leaves to other roadmaps, and cites:
   two), for the representation attached to `f` in the decency condition of §3.0;
   **ArithmeticGaloisRepresentations**, §7.2 (Adjoint, trace pairing and Schur's lemma), for its full endomorphism
   representation; **SelmerIwasawaCohomology**, §§2.1–2.2 (Selmer data and kernel), and
-  **PadicPeriodRings**, §§3.1–3.3 (The topological de Rham period rings), for that condition's
+  **PadicPeriodRings**, §§3.1–3.3 (De Rham period rings: completion, topology and logarithmic period), for that condition's
   unramified and de Rham local kernels.
 
 AutomorphicLFunctionsAndLocalFactors AL.5 supplies the complex stabilisation coefficients,
@@ -2727,7 +2727,7 @@ The local Hom-side adapters and the finite-slope critical constructions remain t
 | Supplied by LocalGaloisDeformationRings | §§F.1.1–F.1.10 and 1.15: deformation functors and characteristic-zero Artinian coefficients | roadmap in this series | §3.0, refined deformation functor |
 | Supplied by AutomorphicLFunctionsAndLocalFactors | AL.5, Complex period and stabilization dictionary; The ordinary `GL₂` interpolation factor | roadmap in this series | §§1.3 and 4.1 |
 | Supplied by AlgebraicModularFormsAndSerreWeights | R15.5A.2: classical higher-weight Galois attachment with coefficient field and stable lattice | roadmap in this series | §3.0, Galois adapter and decency |
-| Supplied by PadicPeriodRings | §§1.5, 3 and 4.1–4.3: topological period rings, crystalline structures and invariant functors | roadmap in this series | §3.0, crystalline periods and de Rham kernel |
+| Supplied by PadicPeriodRings | §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: topological period rings, crystalline structures and invariant functors | roadmap in this series | §3.0, crystalline periods and de Rham kernel |
 
 ## References
 

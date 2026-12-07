@@ -656,7 +656,7 @@ trivially and `D_i` through a finite quotient, so `U ⊗ C_i ≅ C_i^{h − h_i}
 image becomes trivial after `⊗ C_i`). Determinants are multiplicative in `0 → W_i → V_l(G) → U → 0`.
 
 *Needs:* R28.2.3; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.19 `BarsottiTate.hodgeTate` (with
-the determinant consequence: `det V_p(G) ⊗ C ≅ C(dim G)`); PadicPeriodRings §§2.1–2.8 `tateSen_character`
+the determinant consequence: `det V_p(G) ⊗ C ≅ C(dim G)`); PadicPeriodRings §2.8 `tateSen_character`
 (Tate's theorems on `C(ψ)` and the Hodge–Tate decomposition: a representation with finite image on
 inertia is `C`-trivial); Mathlib `cyclotomicCharacter`.
 
@@ -709,7 +709,7 @@ on `L` is `χ_0^{Σ m_i d_i}` times a character with finite image on inertia, wh
 
 *Needs:* R28.2.5; ArithmeticGaloisRepresentations §1.3 “The Mackey decomposition” (`Rep.mackeyDecomposition`,
 the continuous Mackey decomposition target), “The determinant of an induced representation”, §7.1
-`ContinuousRep.extPower`; PadicPeriodRings §§2.1–2.8 `tateSen_character`;
+`ContinuousRep.extPower`; PadicPeriodRings §2.8 `tateSen_character`;
 Mathlib `Representation.ind`, `MonoidHom.transfer`, `cyclotomicCharacter`.
 
 **Checks.**
@@ -764,7 +764,7 @@ order on all of `π̃`. Then for almost all `p`, `χ(F_p) = ζ·p^{Σ m_i d_i}` 
 and R28.2.8 gives `|χ(F_p)| = p^{mh/2}`; so `Σ m_i d_i = mh/2`. The local statement at `l` gives finiteness on
 inertia only; the global form of `χ` is what extends it to a character of finite order.
 
-*Needs:* R28.2.5–R28.2.8; PadicPeriodRings §§2.1–2.8 `tateSen_character`;
+*Needs:* R28.2.5–R28.2.8; PadicPeriodRings §2.8 `tateSen_character`;
 ArithmeticGaloisRepresentations §1.3; Mathlib `cyclotomicCharacter`.
 
 **Checks.**
@@ -789,7 +789,7 @@ ArithmeticGaloisRepresentations §1.3; Mathlib `cyclotomicCharacter`.
 Mathlib (number fields, induced representations, transfer, cyclotomic characters); TauCetiRoadmap
 ClassFieldTheory (Layer 13); AbelianSchemesAndArithmeticModuli A3, A6; NeronModelsAndSemistableAbelianVarieties
 Layers 2, 3, 5, 6; ArithmeticGaloisRepresentations Layers 1, 6, 7; WeightsInEtaleCohomology R34.2;
-DeligneWeightsAndPurity DWP.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1; PadicPeriodRings §§2.1–2.8;
+DeligneWeightsAndPurity DWP.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1; PadicPeriodRings §2.8;
 ArakelovGeometryAndAbelianHeights §2.0 and §§4.1–4.5; Layer R28.1.
 
 ## Layer R28.3: The erratum and the stationarity of heights
@@ -2380,7 +2380,7 @@ This roadmap does not own, and cites:
   (Néron models, semistable reduction, the monodromy criterion, Néron–Ogg–Shafarevich),
   ArithmeticGaloisRepresentations (Tate modules with their Frobenius polynomials, induction and
   determinants), WeightsInEtaleCohomology (the Weil bound), FiniteFlatGroupsAndIntegralPadicHodgeTheory
-  (`p`-divisible groups, Tate's and Raynaud's local theorems), PadicPeriodRings §§2.1–2.8 (Tate–Sen),
+  (`p`-divisible groups, Tate's and Raynaud's local theorems), PadicPeriodRings §2.8 (Tate–Sen),
   PELModuli (level rigidity and the classification of forms), ArakelovGeometryAndAbelianHeights
   (semiabelian families, the Hodge line and its metric, the arithmetic degree, relative and stable
   heights, isogeny variation and heights along divisible towers, and the finiteness of principally
@@ -2543,7 +2543,7 @@ The Weierstrass Hom modules are `TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny
   powers).
 - *PELModuli*: M2.1 `rigidity`; M6.7 `descentObstruction` (`K`-forms
   split by `K'` ↔ `H^1(Gal(K'/K), Aut_{K'})`).
-- *PadicPeriodRings*: §2 `tateSen` and `tateSen_character` (Tate's theorems on `C(ψ)`: `C(ψ) ≅ C` exactly when `ψ` has finite
+- *PadicPeriodRings*: §2.8 `tateSen` and `tateSen_character` (Tate's theorems on `C(ψ)`: `C(ψ) ≅ C` exactly when `ψ` has finite
   image on inertia; representations with finite image on inertia are `C`-trivial).
 - *ArakelovGeometryAndAbelianHeights*: §2.0 (semi-abelian families, the smooth separated
   commutative group schemes of finite presentation whose geometric fibres are extensions of abelian
