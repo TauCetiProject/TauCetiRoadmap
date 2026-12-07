@@ -472,7 +472,7 @@ Define `HasCyclicIsogeny` using an actual rational isogeny with specified degree
 
 State `prime_isogeny_degrees`: the prime degree of any rational cyclic isogeny lies in {2,3,5,7,11,13,17,19,37,43,67,163}. Prove separately that degrees 19,43,67,163 force geometric CM, giving `noncm_prime_isogeny_degrees` with list {2,3,5,7,11,13,17,37} (Mazur, Theorem 1 and introduction table, pp. 129–130; §7, pp. 153–155). A proof route extends the Eisenstein formal-immersion argument from fixed vectors to stable lines, proves the resulting isogeny-character restriction, and combines it with the class-number-one CM cases and the exact prime-level rational points. The rational j-tables at 11,17,37 are independent targets of §6.0b.
 
-*Needs:* EisensteinIdealAndRationalTorsion §§7.8–7.9 and 8.9; EllipticCurves Layers 1–2 and 4; ModularCurvesPartII §§5.2, 13.1–13.3 and 16.2; ComplexMultiplicationAndExplicitReciprocity Layer 3 for CM elliptic curves and singular values; ImaginaryQuadraticClassNumber §H3.6 for exhaustion of the class-number-one fields and orders (Mazur, p. 133, Step 4).
+*Needs:* EisensteinIdealAndRationalTorsion §§7.8–7.9 and 8.9; EllipticCurves Layers 1–2 and 4; ModularCurvesPartII §§5.2, 13.1–13.3 and 16.2; ComplexMultiplicationAndExplicitReciprocity Layer 3 for CM elliptic curves and singular values; ImaginaryQuadraticClassNumber §3.6 for exhaustion of the class-number-one fields and orders (Mazur, p. 133, Step 4).
 
 **Checks.**
 
@@ -566,7 +566,7 @@ For ℓ=5, 4ℓ=20 is excluded by the cyclic-degree list; for ℓ=7, 4ℓ=28 is 
 
 ### Dependencies
 
-§2.0 for the torsion carriers; EllipticCurves Layers 1–2; ModularCurvesPartII §§5.2, 9.1, 13.1–13.3 and 16.2; EisensteinIdealAndRationalTorsion §§7.8–7.9 and 8.9; ComplexMultiplicationAndExplicitReciprocity Layer 3; ImaginaryQuadraticClassNumber §H3.6; the cyclic-degree targets; complex-conjugation-on-torsion and odd-irreducible-absolutely-irreducible contracts; for §5.6, §§1.6–1.7, 3.4, 4.3 and 4.5–4.6 with the deletion-level-lowering, coefficient-bound, newform-quotient and newform-residual-representation contracts. The line must be Galois-stable, not pointwise fixed, and the cyclic degree-4 construction lives on an isogenous curve.
+§2.0 for the torsion carriers; EllipticCurves Layers 1–2; ModularCurvesPartII §§5.2, 9.1, 13.1–13.3 and 16.2; EisensteinIdealAndRationalTorsion §§7.8–7.9 and 8.9; ComplexMultiplicationAndExplicitReciprocity Layer 3; ImaginaryQuadraticClassNumber §3.6; the cyclic-degree targets; complex-conjugation-on-torsion and odd-irreducible-absolutely-irreducible contracts; for §5.6, §§1.6–1.7, 3.4, 4.3 and 4.5–4.6 with the deletion-level-lowering, coefficient-bound, newform-quotient and newform-residual-representation contracts. The line must be Galois-stable, not pointwise fixed, and the cyclic degree-4 construction lives on an isogenous curve.
 
 ## Layer 6: Rational-isogeny uniformity
 

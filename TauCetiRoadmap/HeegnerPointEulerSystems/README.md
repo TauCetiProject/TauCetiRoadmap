@@ -116,7 +116,7 @@ Let K/Q be imaginary quadratic, c≥1 and ℓ prime. Extension of invertible ide
 
 ([cornut-vatsal](#references), §2.3 p.24 (successive local unit quotient); Appendix §6.1 pp.62–63 (quadratic local orders).)
 
-*Needs:* ImaginaryQuadraticClassNumber H1.4 “Orders and conductor comparisons”; GlobalNumberFields Layer 11, “orders and Picard groups”; `CommRing.Pic.mapRingHom` (Mathlib).
+*Needs:* ImaginaryQuadraticClassNumber §1.4 “Orders and conductor comparisons”; GlobalNumberFields Layer 11, “orders and Picard groups”; `CommRing.Pic.mapRingHom` (Mathlib).
 
 
 Apply ImaginaryQuadraticClassNumber H1.4 at f=c and f=cℓ, using its compatible extension/contraction maps. Identify the successive Picard kernel with the displayed residue-unit quotient and deduce its cardinality in the new and repeated-prime cases. The global-unit image is retained in this application. Its API is:

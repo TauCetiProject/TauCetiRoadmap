@@ -2877,7 +2877,7 @@ Over ℤ[i], the rank-one form has mass 1/4 and one unweighted class. At p=2, tr
 
 ### Dependencies
 
-F0–F4 supply Frobenius, endomorphism orders, local lattice bounds and discriminants. AbelianSchemesAndArithmeticModuli A2,A3,A6.14,A6.18 supplies line bundles, Rosati and finite polarized automorphisms; ClassFieldTheory Layer 13 supplies norm theory; Completed/EffectiveBounds Layer 1 supplies class-number bounds. ImaginaryQuadraticClassNumber H3.6 and Chebotarev Layer 14 supply the density inputs. The unitary mass theorem precedes its CM-polarization transport.
+F0–F4 supply Frobenius, endomorphism orders, local lattice bounds and discriminants. AbelianSchemesAndArithmeticModuli A2,A3,A6.14,A6.18 supplies line bundles, Rosati and finite polarized automorphisms; ClassFieldTheory Layer 13 supplies norm theory; Completed/EffectiveBounds Layer 1 supplies class-number bounds. ImaginaryQuadraticClassNumber §3.6 and Chebotarev Layer 14 supply the density inputs. The unitary mass theorem precedes its CM-polarization transport.
 
 ## Layer F6: Counting isogeny and isomorphism classes
 

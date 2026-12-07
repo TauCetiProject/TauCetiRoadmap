@@ -544,7 +544,7 @@ A proof route is as follows. Choose 1≤a≤p−1 with (−a/p)=−1, and 0≤k�
 - At p=3 the route takes a=1 and k=2, so a+kp=7 and d=−7: modulo 3 the discriminant is 2, a nonsquare, so (3) is prime in ℚ(√−7), and 3∤1. At p=2 no field qualifies: if (2)=PQ with P,Q prime and (2) itself prime, then (2) contains P or Q and is contained in both, so it equals that factor; cancelling the nonzero principal ideal (2) makes the other factor the unit ideal, which is not prime. Hence the hypothesis p≠2 cannot be dropped.
 - The complete small-prime discriminant choices and the class numbers 1,2,3 are computed in the worked examples. At p=53, sqrt(424)(2+log(424))/π_real≈52.7612<53, and the corresponding ratio is decreasing.
 
-*Needs:* §0.1; ImaginaryQuadraticClassNumber H1.3, H2.1–H2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues NCM.0, NCM.2.
+*Needs:* §0.1; ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues NCM.0, NCM.2.
 
 ### 4.2 Projection of the early CM zeta class
 
@@ -620,7 +620,7 @@ For p=5 take discriminant −7 and h=1. Exact order l means conductor l², and �
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: ImaginaryQuadraticClassNumber H1.3, H2.1–H2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues NCM.0, NCM.2; NonordinaryCMSpecialValues NCM.1–NCM.2; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues NCM.0–NCM.2; §2.5; NonordinaryCMSpecialValues NCM.3, NCM.5; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues NCM.4–NCM.5.
+The subsection *Needs:* lines give the internal dependencies. External inputs: ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues NCM.0, NCM.2; NonordinaryCMSpecialValues NCM.1–NCM.2; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues NCM.0–NCM.2; §2.5; NonordinaryCMSpecialValues NCM.3, NCM.5; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues NCM.4–NCM.5.
 
 ## Layer 5: A primitive modular formal point
 

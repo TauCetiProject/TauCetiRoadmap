@@ -1926,7 +1926,7 @@ is made here.
   restricting the thirteen-order assertion to maximal orders would miss it.
 
 *Needs:* §7.6 induction; §7.7 CM field; EllipticCurves Layer 1 CM vocabulary;
-ImaginaryQuadraticClassNumber §§H1.4, H3.1 and H3.6.
+ImaginaryQuadraticClassNumber §§1.4, 3.1 and 3.6.
 
 ### 8.5 Local data agreement
 

@@ -1213,7 +1213,7 @@ Their API includes the following comparisons.
   descent, and enlarging O transports the χ-component (Vatsal Theorem 3.11
   proof, p. 27; §3.1, p. 21).
 
-*Needs:* ClassFieldTheory Layers 11 and 13; ImaginaryQuadraticClassNumber §H1.4;
+*Needs:* ClassFieldTheory Layers 11 and 13; ImaginaryQuadraticClassNumber §1.4;
 GlobalNumberFields Layers 9–10; PadicMeasuresIwasawaAlgebras §§1.7, 4.1–4.6.
 
 **Checks.**
@@ -1475,7 +1475,7 @@ ComplexMultiplicationAndExplicitReciprocity §§5.1–5.2;
 SerreWeightAndLevelOptimisation §2.6;
 HilbertModularVarietiesAndShimuraCurves §§R18.3.5–R18.3.7;
 AdelicAlgebraicGroups §4.2; NeronModelsAndSemistableAbelianVarieties R11.1;
-ClassFieldTheory Layer 13; ImaginaryQuadraticClassNumber §H3.1.
+ClassFieldTheory Layer 13; ImaginaryQuadraticClassNumber §3.1.
 
 **Checks.**
 
@@ -1536,7 +1536,7 @@ following intermediate targets of this subsection.
   Theorems 3.6, 3.11–3.16, Proposition 3.19, Theorem 3.20 and Corollary 3.21,
   author pp. 20–31).
   *Needs:* the arithmetic targets above; ClassFieldTheory Layers 11 and 13;
-  ImaginaryQuadraticClassNumber §H1.4.
+  ImaginaryQuadraticClassNumber §1.4.
 - For q∤N and a smooth geometrically integral unramified cover Y→X₀(N) over
   𝔽_q, if each supersingular point splits into deg(Y/X₀(N)) distinct
   𝔽_q²-points, its pullback to X₁(N) is a trivial cover (Ihara's criterion as

@@ -1754,7 +1754,7 @@ Used by `Castella–Hsieh, §7.2, Definitions 7.1–7.2 and Theorem 7.3`: the in
 
 Used by `Layer 3.8 Derivative classes of ring-class anticyclotomic Euler systems and their local conditions at p`: the derivative classes `κ(n)` are built from the `c_n`
 
-*Needs:* Layer 2.2 The module of Euler systems; Layer 2.8 Variants: rigidity conditions, finite depth and anticyclotomic systems; `TauCetiRoadmap.ClassFieldTheory Layer 13`; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber H1.4 conductor residue-unit exact sequence.
+*Needs:* Layer 2.2 The module of Euler systems; Layer 2.8 Variants: rigidity conditions, finite depth and anticyclotomic systems; `TauCetiRoadmap.ClassFieldTheory Layer 13`; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber §1.4 conductor residue-unit exact sequence.
 
 ### Examples
 
@@ -1975,7 +1975,7 @@ The same bound holds for `K_c→K_{cn}` and `K_{cm}→K_{cn}`; it is independent
 
 The argument uses one finite `W(K_c)`, not an unbounded collection of finite groups.
 
-*Needs:* Layer 2.9 Anticyclotomic Euler systems over ring class fields; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber H1.4 conductor residue-unit exact sequence; `SelmerIwasawaCohomology §4.25 (Uniform local annihilation away from p)`; `SelmerIwasawaCohomology Layer 2`.
+*Needs:* Layer 2.9 Anticyclotomic Euler systems over ring class fields; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber §1.4 conductor residue-unit exact sequence; `SelmerIwasawaCohomology §4.25 (Uniform local annihilation away from p)`; `SelmerIwasawaCohomology Layer 2`.
 
 ### 3.7 The finite–singular relation with its Frobenius operator
 
@@ -2018,7 +2018,7 @@ If `u₁,u₂ span` a submodule containing `π^dT_M` and `A_ℓv_i=B_ℓu_i`, th
 - If `ℓ | n` has `ℓ + 1 ≢` 0 mod `π^M`, then `D_n c_n` need not be `G_n`-invariant modulo `π^M` and `κ(n)` is not defined; `M`-admissibility is part of the construction, not a convenience.
 - For the reduction map `ℤ/p² → ℤ/p`, the kernel and cokernel are killed by `p`, but the zero target has `p` distinct preimages. This rules out deducing uniqueness of a descent from bounded kernel and cokernel alone.
 
-*Needs:* Layer 3.1 The norm and Kolyvagin derivative operators; Layer 3.5 Selected descent through a map with bounded kernel and cokernel; Layer 3.6 Uniform restriction control throughout the ring-class tower; Layer 2.9 Anticyclotomic Euler systems over ring class fields; `SelmerIwasawaCohomology Layer 2`; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber H1.4 conductor residue-unit exact sequence.
+*Needs:* Layer 3.1 The norm and Kolyvagin derivative operators; Layer 3.5 Selected descent through a map with bounded kernel and cokernel; Layer 3.6 Uniform restriction control throughout the ring-class tower; Layer 2.9 Anticyclotomic Euler systems over ring class fields; `SelmerIwasawaCohomology Layer 2`; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber §1.4 conductor residue-unit exact sequence.
 
 ### 3.8 Derivative classes of ring-class anticyclotomic Euler systems and their local conditions at `p`
 
@@ -3406,7 +3406,7 @@ Additional arithmetic check: An inert prime `ℓ ∈ 𝓛_k` is not in Mazur–R
 
 Additional arithmetic check: For `R` a field `H`.3 is automatic.
 
-*Needs:* Layer 3.3 Kolyvagin systems, weak Kolyvagin systems and their limits; Layer 1.5 The transverse local condition; Layer 2.9 Anticyclotomic Euler systems over ring class fields; Layer 0.4 Cartesian local conditions; Layer 1.4 The ideals `I_q, I_n` and the groups `G_q, G_n`; `TauCetiRoadmap.ClassFieldTheory Layer 7`; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber H1.4 conductor residue-unit exact sequence.
+*Needs:* Layer 3.3 Kolyvagin systems, weak Kolyvagin systems and their limits; Layer 1.5 The transverse local condition; Layer 2.9 Anticyclotomic Euler systems over ring class fields; Layer 0.4 Cartesian local conditions; Layer 1.4 The ideals `I_q, I_n` and the groups `G_q, G_n`; `TauCetiRoadmap.ClassFieldTheory Layer 7`; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber §1.4 conductor residue-unit exact sequence.
 
 ### 5.3 Kolyvagin systems in core rank one
 
