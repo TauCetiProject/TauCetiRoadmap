@@ -948,7 +948,7 @@ The interface includes the following facts.
 - For ℚ(0) over ℚ at odd p, deg d RΓ_c,Tate⁻¹ = −1 and deg d(T⁺) = 1; their product, d RΓ_c,ord⁻¹, has degree 0, as required for an arrow from 1. Shifting C_ord gives degree 0 again, whereas the uncorrected inverse has degree −1.
 - The unshifted pair [RΓ_c,ord, ζ] is rejected when ζ has inverse-determinant target; no untyped composition supplies a normalized leading term.
 
-*Needs:* Layers PS.5.2 and PS.3.1; NoncommutativeAndEquivariantIwasawa NE.7 (Fukaya–Kato zeta isomorphism, local epsilon isomorphism, and the shifted determinant comparison).
+*Needs:* Layers PS.5.2 and PS.3.1; NoncommutativeAndEquivariantIwasawa Layer 7 (Fukaya–Kato zeta isomorphism, local epsilon isomorphism, and the shifted determinant comparison).
 
 ### PS.5.4 Transport of proved cases
 
@@ -971,7 +971,7 @@ The interface includes the following facts.
 - An SK₁ ambiguity is not removed by comparing scalar Artin values.
 - The sign character of C₂ is the regular permutation character minus the trivial one, but is not itself a permutation character (its value at the generator is −1, while fixed-point counts are nonnegative); n_ρ = 1 for an integral combination does not characterize permutation characters.
 
-*Needs:* Layers PS.5.3, PS.4.1 and PS.3.3; IntegralIwasawaTheory §11.1 and §11.7 (integral determinant main conjecture); NoncommutativeAndEquivariantIwasawa NE.7 (Tate motive interpolation and its rational version).
+*Needs:* Layers PS.5.3, PS.4.1 and PS.3.3; IntegralIwasawaTheory §11.1 and §11.7 (integral determinant main conjecture); NoncommutativeAndEquivariantIwasawa Layer 7 (Tate motive interpolation and its rational version).
 
 ### Examples
 
