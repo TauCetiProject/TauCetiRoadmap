@@ -316,11 +316,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 /-- **The regluing is a smooth manifold**, the cap embedding by a local diffeomorphism (and the
 punctured manifold, an open submanifold of `X`, likewise; README §1.3), when
-`Φ` is a smooth open embedding and `g` a diffeomorphism. -/
+`Φ` is a smooth open embedding and `g` a diffeomorphism. Here and below the atlas of a regluing
+is the glued atlas: the instance binder `cs` is pinned to `Regluing.chartedSpace` by `hcs`. -/
 theorem Regluing.isManifold {Φ : ℂ × F → X} (hΦ : IsOpenEmbedding Φ)
     (dΦ : IsLocalDiffeomorph (𝓘(ℝ, ℂ).prod IF) I ∞ Φ)
-    (g : Diffeomorph (𝓘(ℝ).prod IF) (𝓘(ℝ).prod IF) (UnitAddCircle × F) (UnitAddCircle × F) ∞) :
-    letI := Regluing.chartedSpace (H := H) hΦ g.toHomeomorph
+    (g : Diffeomorph (𝓘(ℝ).prod IF) (𝓘(ℝ).prod IF) (UnitAddCircle × F) (UnitAddCircle × F) ∞)
+    [cs : ChartedSpace H (Regluing Φ g.toHomeomorph)]
+    (hcs : cs = Regluing.chartedSpace hΦ g.toHomeomorph) :
     IsManifold I ∞ (Regluing Φ g.toHomeomorph) ∧
       IsLocalDiffeomorph (𝓘(ℝ, ℂ).prod IF) I ∞ (Regluing.inr (Φ := Φ) (g := g.toHomeomorph)) :=
   sorry
@@ -331,9 +333,11 @@ theorem Regluing.nonempty_diffeomorph_of_diffeotopy {Φ : ℂ × F → X} (hΦ :
     (dΦ : IsLocalDiffeomorph (𝓘(ℝ, ℂ).prod IF) I ∞ Φ)
     (g g' : Diffeomorph (𝓘(ℝ).prod IF) (𝓘(ℝ).prod IF) (UnitAddCircle × F) (UnitAddCircle × F) ∞)
     (Ψ : Diffeotopy (𝓘(ℝ).prod IF) ∞ (UnitAddCircle × F))
-    (hΨ : ∀ x, Ψ ((1 : unitInterval), x) = g.symm (g' x)) :
-    letI := Regluing.chartedSpace (H := H) hΦ g.toHomeomorph
-    letI := Regluing.chartedSpace (H := H) hΦ g'.toHomeomorph
+    (hΨ : ∀ x, Ψ ((1 : unitInterval), x) = g.symm (g' x))
+    [cs : ChartedSpace H (Regluing Φ g.toHomeomorph)]
+    (hcs : cs = Regluing.chartedSpace hΦ g.toHomeomorph)
+    [cs' : ChartedSpace H (Regluing Φ g'.toHomeomorph)]
+    (hcs' : cs' = Regluing.chartedSpace hΦ g'.toHomeomorph) :
     Nonempty (Diffeomorph I I (Regluing Φ g.toHomeomorph) (Regluing Φ g'.toHomeomorph) ∞) :=
   sorry
 
@@ -360,17 +364,20 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 meridian to the same class up to sign give diffeomorphic manifolds. -/
 theorem TorusSurgery.nonempty_diffeomorph_of_surgerySlope_eq {Φ : ℂ × Torus2 → X}
     (hΦ : IsOpenEmbedding Φ) (dΦ : IsLocalDiffeomorph capModel I ∞ Φ) {A A' : GL (Fin 3) ℤ}
-    (h : surgerySlope A = surgerySlope A') :
-    letI := Regluing.chartedSpace (H := H) hΦ (torus3Homeomorph A)
-    letI := Regluing.chartedSpace (H := H) hΦ (torus3Homeomorph A')
+    (h : surgerySlope A = surgerySlope A')
+    [cs : ChartedSpace H (TorusSurgery Φ A)]
+    (hcs : cs = Regluing.chartedSpace hΦ (torus3Homeomorph A))
+    [cs' : ChartedSpace H (TorusSurgery Φ A')]
+    (hcs' : cs' = Regluing.chartedSpace hΦ (torus3Homeomorph A')) :
     Nonempty (Diffeomorph I I (TorusSurgery Φ A) (TorusSurgery Φ A') ∞) :=
   sorry
 
 /-- **The meridian slope gives back `X`.** -/
 theorem TorusSurgery.nonempty_diffeomorph_of_surgerySlope_eq_one {Φ : ℂ × Torus2 → X}
     (hΦ : IsOpenEmbedding Φ) (dΦ : IsLocalDiffeomorph capModel I ∞ Φ) {A : GL (Fin 3) ℤ}
-    (h : surgerySlope A = surgerySlope 1) :
-    letI := Regluing.chartedSpace (H := H) hΦ (torus3Homeomorph A)
+    (h : surgerySlope A = surgerySlope 1)
+    [cs : ChartedSpace H (TorusSurgery Φ A)]
+    (hcs : cs = Regluing.chartedSpace hΦ (torus3Homeomorph A)) :
     Nonempty (Diffeomorph I I (TorusSurgery Φ A) X ∞) :=
   sorry
 
@@ -378,8 +385,9 @@ theorem TorusSurgery.nonempty_diffeomorph_of_surgerySlope_eq_one {Φ : ℂ × To
 `det A = 1` the orientation restricts to those of `X ∖ T` and of the cap, README §2.2.) -/
 theorem TorusSurgery.orientable [FiniteDimensional ℝ E] {Φ : ℂ × Torus2 → X}
     (hΦ : IsOpenEmbedding Φ) (dΦ : IsLocalDiffeomorph capModel I ∞ Φ) (A : GL (Fin 3) ℤ)
-    [Orientable I X] :
-    letI := Regluing.chartedSpace (H := H) hΦ (torus3Homeomorph A)
+    [Orientable I X]
+    [cs : ChartedSpace H (TorusSurgery Φ A)]
+    (hcs : cs = Regluing.chartedSpace hΦ (torus3Homeomorph A)) :
     Orientable I (TorusSurgery Φ A) :=
   sorry
 
