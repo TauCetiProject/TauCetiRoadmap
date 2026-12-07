@@ -875,6 +875,13 @@ theorem other : True := by
             first = self.fingerprints(root, "All")
             self.assertEqual(changed(wrapper, wrapper.replace("Nat", "Int").replace("600", "700").replace("next", "after")), [])
             self.assertEqual(gg.lean_signatures(lean)["same"][0], "theorem same : True")
+        # a command-level `open` stays context when a later command holds a wrapper of its own
+        for later in ("#check (open Nat in 1)", "example := open Nat in 1", "open Nat in\nexample := 1",
+                      "unseal foo in\n#check 1"):
+            lean = f"open N1\n{later}\n\ntheorem same (x : T) : x = x := rfl\n"
+            path.write_text(lean, encoding="utf-8")
+            first = self.fingerprints(root, "All")
+            self.assertEqual(changed("open N1", "open N2"), ["Lean.1.1"], later)
         # the same inside an indented namespace: a context command after a declaration at its indentation is
         # in scope for the next one, while a tactic block's `open ... in`, indented past its theorem, is not
         lean = """import Mathlib
