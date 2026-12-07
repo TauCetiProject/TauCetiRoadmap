@@ -452,8 +452,9 @@ equivalence of codes. Mathlib: homotopy equivalences.
 ### 4.1 Disjoint union, reversal and mirror
 
 Prove: the complex of the disjoint union of diagrams is the tensor product of their complexes over
-the coefficient ring, with the Koszul signs of Conventions 6; reversing every orientation leaves
-`KhR_N(D; φ)` unchanged (Wu, *Generic deformations*, Corollary 1.5); and the complex of the mirror
+the coefficient ring, with the Koszul signs of Conventions 6; for coefficient systems over `ℂ`,
+reversing every orientation leaves `KhR_N(D; φ)` unchanged (Wu, *Generic deformations*, Corollary
+1.5, in the matrix factorization model); and the complex of the mirror
 is the graded dual, with the duality of Foams §5.1, so that over a field
 `KhR_N^{i,j}(m(L); φ) ≅ KhR_N^{−i,−j}(L; φ)` for graded `φ`.
 
@@ -468,8 +469,13 @@ only on the component, and that the complex of a connected sum along `1`-labelle
 the tensor product over `A_(1,P)` with the shift `{N − 1}`. Define *reduced* homology at a marked
 `1`-labelled component and a root `α` of a split `P` as the homology of
 `(⟦D⟧_φ ⊗_{A_(1,P)} R){N − 1}`, `x` acting on `R` by `α`, the shift putting the reduced unknot in
-quantum degree `0` (Lewark–Lobb, *New quantum obstructions to sliceness*, Definition 2.3), and
-prove that it is an invariant of links with a marked component.
+quantum degree `0`, and prove that it is an invariant of links with a marked component.
+Lewark–Lobb (*New quantum obstructions to sliceness*, Definition 2.3) use instead the subcomplex
+`f·⟦D⟧_φ`, `f = P/(x − α)`, with a quantum shift; prove that multiplication by `f` maps
+`⟦D⟧_φ ⊗_{A_(1,P)} R` isomorphically onto it, the terms of `⟦D⟧_φ` being free `A_(1,P)`-modules,
+and that for constant `φ` over a field it is a filtered isomorphism lowering the quantum degree by
+`2(N − 1)`: on associated graded complexes it is multiplication by `x^{N−1}` from `gr⟦D⟧/x` to
+`gr⟦D⟧`, injective since `gr⟦D⟧` is free over `k[x]/(xᴺ)`.
 
 *Needs:* §§2.3, 3.2, 4.1.
 
@@ -515,7 +521,11 @@ Lemmas 3.14 and 3.15). For general split `P`, prove Rose–Wedrich's tensor prod
 summand (their Theorem 65 in §5.2, the splitting of the differential of an idempotent colored summand, and
 Proposition 68 in §5.3, the isomorphism of the `λ`-colored part of the deformed foam 2-category with the rank-`N_λ` one): the summand of a coloring is isomorphic to the tensor product over the roots `λ` of
 complexes in the undeformed rank-`N_λ` theory, via the identification of the `λ`-colored part of
-the deformed foam category with the rank-`N_λ` foam category.
+the deformed foam category with the rank-`N_λ` foam category, shifted in cochain degree by the sum
+over the crossings, of labels `(a, b)` with strands carrying `a_λ` and `b_λ` copies of each root
+`λ`, of `±(min(a, b) − Σ_λ min(a_λ, b_λ))`, the sign that of the crossing (for `a ≥ b` the first
+ladder term with a nonzero summand of these colorings has rung `k = Σ_λ max(0, b_λ − a_λ)`,
+Rose–Wedrich, Remark 63); for split separable `P` this is the degree above.
 
 *Needs:* §§1.5, 3.1, 5.1.
 
@@ -527,8 +537,9 @@ the deformed foam category with the rank-`N_λ` foam category.
 ### 5.3 The split deformation theorem and the generalized Lee theorem
 
 Prove the *split deformation theorem*: for a colored link `L(a₁, …, a_k)`, `KhR_N(L; φ)` is
-isomorphic, after a shift of cochain degree on each summand determined by the crossings between
-strands of different colorings (§5.2), to the direct sum over all `(b_{i,λ})` with
+isomorphic, after raising the cochain degree of the summand of `(b_{i,λ})` by the sum over the
+crossings, each between components `K_i` and `K_j`, of `±(min(a_i, a_j) − Σ_λ min(b_{i,λ}, b_{j,λ}))`
+with the sign of the crossing (§5.2), to the direct sum over all `(b_{i,λ})` with
 `Σ_λ b_{i,λ} = a_i` and `0 ≤ b_{i,λ} ≤ N_λ` of the homology of `⨂_λ ⟦L(b_{1,λ}, …, b_{k,λ})⟧`,
 the tensor product over `R` of the complexes of the undeformed rank-`N_λ` theories
 (`P = x^{N_λ}`) over `R`. When `R` is a field, the Künneth theorem identifies each summand with
@@ -679,13 +690,25 @@ Proposition 2.13, whose right-hand side is printed with index `n − i`).
 - *Colored degrees.* For a `1`-labelled knot with every strand recolored `m ∈ {1, …, N − 1}` and
   `P` with simple roots, define Wu's invariant `s_P^{(m)}(K)` from the average of the highest and
   lowest quantum filtration degrees of the `m`-colored knot (Wu, *Generic deformations*,
-  Definition 1.13), and prove that it is a knot invariant (§§3.2, 6.1).
+  Definition 1.13), and prove that it is a knot invariant (§§3.2, 6.1). It is Wu's invariant
+  itself, with no change of sign (Checks below).
 - *Sloped filtrations.* For the potential `xᴺ − xᴺ⁻¹`, define Lewark and Lobb's piecewise linear
   `ℷ_N(K) : [0, 1] → ℝ` (gimel) from the sloped filtrations of their Definitions 2.1–2.3
-  (*Upsilon-like concordance invariants from sl_n knot cohomology*), and prove that it is a knot
-  invariant (their Theorem 1.3).
+  (*Upsilon-like concordance invariants from sl_n knot cohomology*), taken on the complex of `K`
+  with its quantum degree negated, and prove that it is a knot invariant (their Theorem 1.3). Their
+  complex of `K` carries the negatives of this roadmap's quantum degrees of `K`, not of `m(K)`: `x`
+  raises their quantum degree by `2`, and non-trivial positive knots have their homology in
+  negative quantum degrees (their §1.3). So `ℷ_N` is their function of `K`.
 
 *Needs:* §§3.2, 4.2, 6.1, 6.3, 7.1.
+
+**Checks.**
+- `ℷ_N` vanishes on the unknot and is `t ↦ t` on the left-handed trefoil, Lewark–Lobb's
+  normalization (their §2); their filtrations taken on the complex of `m(K)` would give `t ↦ −t`
+  there, the value on the right-handed trefoil.
+- At `N = 2`, `m = 1` the right-handed trefoil has `j_1 = 1`, `j_2 = 3`, so `s_P^{(1)} = 2`; Wu's
+  Theorems 1.17 and 1.18, with slice genus `1` and maximal self-linking number `1`, force his
+  invariant to be `2` there as well, so no sign separates the two.
 
 ### Examples
 
@@ -890,7 +913,7 @@ the symmetric polynomials, for the `U(1)ᴺ`-equivariant ring of §1.1).
   Definitions 2.3, 2.6, 3.1, 3.5, Propositions 2.13, 3.9.
 - L. Lewark, A. Lobb, *Upsilon-like concordance invariants from sl_n knot cohomology*, Geom. Topol.
   23 (2019), 745–780, cited in the numbering of arXiv:1707.00891v2: Theorem 1.3, Propositions
-  1.11, 1.12, Definitions 2.1–2.3.
+  1.11, 1.12, Definitions 2.1–2.3, §§1.3, 2.
 - A. Lobb, *A slice genus lower bound from sl(n) Khovanov–Rozansky homology*, Adv. Math. 222
   (2009), 1220–1276, cited in the numbering of arXiv:math/0702393v2: Proposition 2.7.
 - M. Mackaay, M. Stošić, P. Vaz, *sl(N)-link homology (N ≥ 4) using foams and the Kapustin–Li
@@ -914,15 +937,15 @@ the symmetric polynomials, for the `U(1)ᴺ`-equivariant ring of §1.1).
 - D. E. V. Rose, P. Wedrich, *Deformations of colored sl(N) link homologies via foams*, Geom.
   Topol. 20 (2016), 3431–3517, cited in the numbering of arXiv:1501.02567v1: Theorems 1, 2 (§1.1)
   and the examples after Theorem 1, Theorem 13 (§3.3), Proposition 20 (§3.4), Lemmas 60, 61 (§5.1),
-  Theorem 65 (§5.2), Proposition 68 (§5.3).
+  Remark 63 and Theorem 65 (§5.2), Proposition 68 (§5.3).
 - J. Sussan, *Category O and sl(k) link invariants*, arXiv:math/0701045.
 - B. Webster, *Knot invariants and higher representation theory*, Mem. Amer. Math. Soc. 250 (2017),
   no. 1191, cited in the numbering of arXiv:1309.3796v3: Theorems A.1, A.2.
 - H. Wu, *On the quantum filtration of the Khovanov–Rozansky cohomology*, Adv. Math. 221 (2009),
   54–139, cited in the numbering of arXiv:math/0612406v2: Theorems 1.1, 1.2.
 - H. Wu, *Generic deformations of the colored sl(N)-homology for links*, Algebr. Geom. Topol. 11
-  (2011), 2037–2106, cited in the numbering of arXiv:1011.2254v2: Theorem 1.2, Proposition 1.4,
-  Definition 1.13, Corollary 1.5.
+  (2011), 2037–2106, cited in the numbering of arXiv:1011.2254v2: Theorems 1.2, 1.17, 1.18,
+  Proposition 1.4, Definition 1.13, Corollary 1.5.
 - H. Wu, *A colored sl(N)-homology for links in S³*, Dissertationes Math. 499 (2014).
 - H. Wu, *Equivariant colored sl(N)-homology for links*, J. Knot Theory Ramifications 21 (2012),
   no. 2, 1250012.

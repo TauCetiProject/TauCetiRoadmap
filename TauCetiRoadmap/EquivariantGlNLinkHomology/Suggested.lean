@@ -62,10 +62,12 @@ structure IsSplitSeparable (P : R[X]) (roots : Fin N → R) : Prop where
 variable {N}
 
 /-- A split separable polynomial vanishes at each of its roots: evaluated at the tuple of roots in
-the product algebra `R^N`, `P` is zero (README §1.3). -/
+the product algebra `R^N`, `P` is zero. This is the auxiliary fact that makes `circleAlgebraEval`
+well defined, not a target of the roadmap (README §1.3). -/
 theorem IsSplitSeparable.aeval_eq_zero {P : R[X]} {roots : Fin N → R}
     (h : IsSplitSeparable N P roots) : aeval roots P = 0 := by
-  sorry
+  funext j
+  simp [h.eq_prod, map_prod, Finset.prod_eq_zero (Finset.mem_univ j)]
 
 /-- Evaluation at the roots, `R[x]/(P) → R^N`, `x ↦ (λ_i)_i` (README §1.3). -/
 noncomputable def circleAlgebraEval {P : R[X]} {roots : Fin N → R}
