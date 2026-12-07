@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -190,6 +191,22 @@ class GenGoalsTest(unittest.TestCase):
         # a layer by its id
         (root / "goals" / "Layer.toml").write_text(goal(("Alpha", ["Layer 1"])), encoding="utf-8")
         self.assertEqual(sorted(self.items(self.generate(root, "Layer"))), ["Alpha.1.1", "Alpha.1.2"])
+
+    def test_lettered_layer_roots(self) -> None:
+        # a lettered layer, which no unit carries, stands for its sections, active or archived
+        beta = "# Roadmap: beta\n\n## Layer A: first\n\n### A.1 One\n\n### A.2 Two\n\n*Needs:* A.1.\n\n" \
+               "## Layer B: second\n\n### B.1 Three\n\n*Needs:* A.2.\n\n## Layer C: empty\n\nProse only.\n"
+        goals = {"One": goal(("Beta", ["Layer A"])), "Two": goal(("Beta", ["Layer A", "LayerB"])),
+                 "Empty": goal(("Beta", ["Layer C"]))}
+        for completed in (False, True):
+            root = self.tree(f"lettered{completed}", {} if completed else {"Beta": beta},
+                             {"Beta": beta} if completed else {}, goals)
+            one = self.items(self.generate(root, "One"))
+            self.assertEqual({s: (i["mark"], i["needs"]) for s, i in one.items()},
+                             {"Beta.A.1": ("x", []), "Beta.A.2": ("x", [])} if completed else
+                             {"Beta.A.1": (" ", []), "Beta.A.2": (" ", ["Beta.A.1"])})
+            self.assertEqual(sorted(self.items(self.generate(root, "Two"))), ["Beta.A.1", "Beta.A.2", "Beta.B.1"])
+            self.assertIn("layer 'Layer C' holds no section", self.error(root, "Empty"))
 
     def test_goal_files_that_do_not_resolve(self) -> None:
         cases = {
@@ -383,6 +400,15 @@ substitution; Alpha §1.2 for the topology.
             self.assertEqual((items[slug]["mark"], items[slug]["clauses"].get("held"), items[slug]["needs"]),
                              ("~", held, ["Alpha.1.1"]), slug)
 
+    def test_scoped_dependencies_with_colon_ids(self) -> None:
+        # a clause names its sections by their whole ids, colon suffix and all: each takes only its own supplier
+        work = "# Roadmap: work\n\n## Layer 2: work\n\n### 2.1:alpha First\n\n### 2.2:beta Second\n\n" \
+               "### Dependencies\n\n§2.1:alpha uses Alpha §1.1. §2.2:beta uses Zeta §1.1.\n"
+        root = self.tree("colon", {**SUPPLIERS, "Work": work}, goals={"Colon": goal(("Work", None))})
+        items = self.items(self.generate(root, "Colon"))
+        self.assertEqual({s: (i["mark"], i["needs"]) for s, i in items.items() if s.startswith("Work.")},
+                         {"Work.2.1-alpha": (" ", ["Alpha.1.1"]), "Work.2.2-beta": (" ", ["Zeta.1.1"])})
+
     def test_route_choice(self) -> None:
         # A needs B or C, B needs A, C is done: A is held for the choice, which creates no need, so no cycle is
         # reported; B needs A. A recorded `[x]` outranks the hold; once the README chooses, the hold goes.
@@ -437,6 +463,25 @@ substitution; Alpha §1.2 for the topology.
         items_path.write_text(text.replace("- [~] `Alpha.1.1`", "- [x] `Alpha.1.1`"), encoding="utf-8")
         done = self.items(self.generate(root, "G"))["Alpha.1.1"]
         self.assertEqual((done["mark"], "held" in done["clauses"]), ("x", False))
+
+    def test_recorded_hold_outlives_a_generated_one(self) -> None:
+        # Alpha §1.1 is recorded `[~]`, §1.2 is not: a reference that resolves to nothing holds both, and once
+        # it is corrected §1.1 is still `[~]` with what was recorded for it, while §1.2's hold clears
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §1.1.\n\n### 1.2 Second\n\n*Needs:* Beta §1.1.\n"
+        root = self.tree("recorded", {"Alpha": alpha, "Beta": "# Roadmap: beta\n\n### 1.1 Base\n"},
+                         goals={"G": goal(("Alpha", None))})
+        items_path, readme = root / "goals" / "G-items.md", root / "TauCetiRoadmap" / "Alpha" / "README.md"
+        items_path.write_text(self.generate(root, "G").replace("- [ ] `Alpha.1.1` — §1.1 First (",
+                                                               "- [~] `Alpha.1.1` — §1.1 First (partial: #17; "),
+                              encoding="utf-8")
+        for text, held in ((alpha.replace("Beta §1.1", "Beta §9.9"), "unresolved reference Beta §9.9"), (alpha, None)):
+            readme.write_text(text, encoding="utf-8")
+            items_path.write_text(self.generate(root, "G"), encoding="utf-8")
+            items = self.items(items_path.read_text(encoding="utf-8"))
+            self.assertEqual((items["Alpha.1.1"]["mark"], items["Alpha.1.1"]["clauses"].get("partial"),
+                              items["Alpha.1.1"]["clauses"].get("held")), ("~", "#17", None), held)
+            self.assertEqual((items["Alpha.1.2"]["mark"], items["Alpha.1.2"]["clauses"].get("held")),
+                             ("~" if held else " ", held))
 
     def test_missing_roadmap_holds(self) -> None:
         # a CamelCase name cited as a roadmap's, with a sign and an id, that no roadmap has holds the item;
@@ -515,6 +560,18 @@ substitution; Alpha §1.2 for the topology.
         items = self.items(self.generate(root, "Keep"))
         self.assertEqual((items["Alpha.1.1"]["mark"], items["Alpha.1.1"]["clauses"].get("partial")), ("x", "#17"))
 
+    def test_state_is_kept_through_archival(self) -> None:
+        # once Alpha is archived its item is done and keeps the clauses the file recorded for it
+        root = self.tree("archival", {"Alpha": "# Roadmap: alpha\n\n### 1.1 Target\n"},
+                         goals={"Keep": goal(("Alpha", None))})
+        text = self.generate(root, "Keep").replace("(fp: ", "(note: checked proof; partial: #17; fp: ")
+        (root / "goals" / "Keep-items.md").write_text(text, encoding="utf-8")
+        (root / "Completed").mkdir()
+        shutil.move(root / "TauCetiRoadmap" / "Alpha", root / "Completed" / "Alpha")
+        self.assertRegex(self.generate(root, "Keep"),
+                         r"- \[x\] `Alpha\.1\.1` — §1\.1 Target \(archived: Completed/Alpha; note: checked proof; "
+                         r"partial: #17; fp: [0-9a-f]{12}; needs: none\)")
+
     @staticmethod
     def command(root: pathlib.Path):
         """`gen_goals.py` copied into `root`, as a function of its arguments giving (exit status, output)."""
@@ -546,8 +603,8 @@ substitution; Alpha §1.2 for the topology.
 
     def test_a_section_has_one_key_in_every_list(self) -> None:
         # the active roadmap Alpha has the id StableAlpha: an umbrella rooted at its area and a goal rooted at
-        # StableAlpha give its sections the same key, `Alpha.1.1` under `## Alpha`; a list that names a section
-        # under another key fails the check
+        # StableAlpha give its sections the same key, `StableAlpha.1.1` under `## Alpha`; a list that names a
+        # section under another key fails the check
         alpha = "# Roadmap: alpha\n\n### 1.1 First\n"
         root = self.tree("stable", {"Alpha": alpha}, goals={"G": goal(("StableAlpha", None))},
                          metadata={"TauCetiRoadmap/Alpha": 'topic = "math.NT"\nid = "StableAlpha"\n'})
@@ -556,16 +613,28 @@ substitution; Alpha §1.2 for the topology.
         tree = gg.GoalTree(root)
         g = gg.GoalFile(tree, root / "goals" / "G.toml")
         umbrella = gg.gu.Goal(tree, root / "umbrellas" / "U.toml", {"root": "Alpha"})
-        self.assertEqual(list(g.closure.slug.values()), ["Alpha.1.1"])
-        self.assertEqual(list(umbrella.slug.values()), ["Alpha.1.1"])
+        self.assertEqual(list(g.closure.slug.values()), ["StableAlpha.1.1"])
+        self.assertEqual(list(umbrella.slug.values()), ["StableAlpha.1.1"])
         lists = [("umbrellas/U-targets.md", umbrella, lambda u: u.roadmap.area),
                  ("goals/G-items.md", g.closure, g.closure.area_of)]
         self.assertEqual(gg.shared_state(lists), [])
         lists[1] = ("goals/G-items.md", g.closure, lambda u: "Elsewhere")
         self.assertEqual(gg.shared_state(lists), [
-            "the worker keys of TauCetiRoadmap/Alpha/README.md:3 differ: `Alpha.1.1` under `## Alpha` (in "
-            "umbrellas/U-targets.md) and `Alpha.1.1` under `## Elsewhere` (in goals/G-items.md); a section must "
-            "have one key in every list"])
+            "the worker keys of TauCetiRoadmap/Alpha/README.md:3 differ: `StableAlpha.1.1` under `## Alpha` (in "
+            "umbrellas/U-targets.md) and `StableAlpha.1.1` under `## Elsewhere` (in goals/G-items.md); a section "
+            "must have one key in every list"])
+
+    def test_an_active_roadmap_with_an_id_beside_its_archived_namesake(self) -> None:
+        # the archived Lattices keeps its default id; the active one of the same directory name sets
+        # NewLattices: a goal naming both by path, and gen_umbrella.py over the active one, key each by its id
+        goals = {"Both": goal(("Completed/Lattices", ["1.1"]), ("TauCetiRoadmap/Lattices", ["1.1"]))}
+        root = self.tree("namesake", {**SUPPLIERS, "Lattices": LATTICES_NEW}, {"Lattices": LATTICES_OLD}, goals,
+                         {"TauCetiRoadmap/Lattices": 'topic = "math.NT"\nid = "NewLattices"\n'})
+        self.assertEqual({s: (i["area"], i["mark"]) for s, i in self.items(self.generate(root, "Both")).items()},
+                         {"NewLattices.1.1": ("Lattices", " "), "Lattices.1.1": ("Completed/Lattices", "x")})
+        umbrella = gg.gu.Goal(gg.gu.Tree(root), root / "umbrellas" / "U.toml", {"root": "Lattices"})
+        self.assertEqual(sorted(umbrella.slug.values()),
+                         ["Alpha.1.1", "Alpha.1.2", "NewLattices.1.1", "NewLattices.1.2"])
 
     def test_one_state_per_section_across_lists(self) -> None:
         # goals A and B both contain Alpha.1.1 and an umbrella does too: `partial: #17`, recorded in A, is
@@ -612,6 +681,80 @@ substitution; Alpha §1.2 for the topology.
         self.assertEqual(code, 0, output)
         self.assertRegex(b.read_text(encoding="utf-8"),
                          r"\n- \[x\] `Alpha\.1\.1` — §1\.1 First \(partial: #17; fp: [0-9a-f]{12}; needs: none\)\n")
+
+    @staticmethod
+    def sync_step(step_id: str) -> tuple[dict, str]:
+        """The `env` and `run` script of the step `step_id` of the job in `sync-main.yml`."""
+        lines = (HERE.parent / "workflows" / "sync-main.yml").read_text(encoding="utf-8").splitlines()
+        i = lines.index(f"        id: {step_id}")
+        env, run, in_env = {}, [], False
+        while not lines[i].startswith("        run: |"):
+            if lines[i].startswith("          "):
+                if in_env:
+                    key, value = lines[i].strip().split(": ", 1)
+                    env[key] = value
+            else:
+                in_env = lines[i] == "        env:"
+            i += 1
+        for line in lines[i + 1:]:
+            if line.strip() and not line.startswith("          "):
+                break
+            run.append(line[10:])
+        return env, "\n".join(run)
+
+    def test_the_sync_stages_what_the_goals_carry_into_an_umbrella(self) -> None:
+        # main has a goal's `[x]` the umbrella's list does not: the umbrellas and goals steps of sync-main, run
+        # as written, stage the umbrella's list with the `[x]`; after a failed umbrella step they stage only goals
+        fam = "# Roadmap: fam\n\n### 1.1 Uses\n\n*Needs:* Alpha §1.2.\n"
+        for outcome, staged in (("success", ["goals/B-items.md", "umbrellas/U-targets.md"]),
+                                ("failure", ["goals/B-items.md"])):
+            root = self.tree(f"sync-{outcome}", {**SUPPLIERS, "Fam": fam},
+                             goals={"A": goal(("Alpha", ["1.2"])), "B": goal(("Alpha", ["1.1"]))})
+            (root / "umbrellas").mkdir()
+            (root / "umbrellas" / "U.toml").write_text('root = "Fam"\n', encoding="utf-8")
+            run = self.command(root)
+            subprocess.run([sys.executable, "-B", str(root / ".github" / "scripts" / "gen_umbrella.py"), "--fix"],
+                           capture_output=True, check=True)
+            self.assertEqual(run("--fix")[0], 0)
+            a = root / "goals" / "A-items.md"
+            a.write_text(a.read_text(encoding="utf-8").replace("- [ ] `Alpha.1.1`", "- [x] `Alpha.1.1`"),
+                         encoding="utf-8")
+            shim = root.parent / f"bin-{outcome}"
+            shim.mkdir()
+            (shim / "python3").symlink_to(sys.executable)
+            env = {**os.environ, "PATH": f"{shim}{os.pathsep}{os.environ['PATH']}", "PYTHONDONTWRITEBYTECODE": "1",
+                   "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com",
+                   "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.com"}
+            git = lambda *args: subprocess.run(["git", *args], cwd=root, env=env, capture_output=True, text=True,
+                                               check=True).stdout
+            git("init", "-q")
+            git("add", "-A")
+            git("commit", "-q", "-m", "main")
+            outputs = {}
+            for step_id in ("umbrellas", "goals"):
+                step_env, script = self.sync_step(step_id)
+                self.assertEqual(step_env, {"UMBRELLAS": "${{ steps.umbrellas.outcome }}"} if step_id == "goals"
+                                 else {})
+                out = root.parent / f"out-{outcome}-{step_id}"
+                out.touch()
+                r = subprocess.run(["bash", "-c", script], cwd=root, capture_output=True, text=True,
+                                   env={**env, "GITHUB_OUTPUT": str(out), "UMBRELLAS": outcome})
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                outputs[step_id] = out.read_text(encoding="utf-8")
+            self.assertEqual(git("diff", "--cached", "--name-only").split(), staged, outcome)
+            self.assertEqual(outputs, {"umbrellas": "", "goals": "changed=true\n"}, outcome)
+            if outcome == "success":
+                self.assertIn("- [x] `Alpha.1.1`", git("show", ":umbrellas/U-targets.md"))
+
+    def test_the_goals_check_runs_on_an_umbrella_edit(self) -> None:
+        # an umbrella's target list is an input of the cross-list check, so an edit of it alone runs that check
+        lines = (HERE.parent / "workflows" / "goals.yml").read_text(encoding="utf-8").splitlines()
+        paths = lines[lines.index("    paths:") + 1:]
+        paths = [line.strip()[2:].strip('"') for line in paths[:next(i for i, l in enumerate(paths)
+                                                                   if not l.startswith("      - "))]]
+        self.assertIn("umbrellas/**", paths)
+        self.assertIn("python3 .github/scripts/gen_goals.py", [line.strip()[5:] for line in lines
+                                                               if line.strip().startswith("run: ")])
 
     def test_command(self) -> None:
         root = self.tree("command", SUPPLIERS, goals={"Small": goal(("Alpha", ["1.2"]))})

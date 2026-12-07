@@ -102,14 +102,20 @@ jobs:
       # The goals' items files land with the umbrellas, on the same schedule. A problem the check reports
       # (a cycle nothing sets aside, a root a README no longer defines) is a warning here: the files are
       # written all the same, and goals.yml fails the next pull request that touches the goals.
+      # gen_goals.py also writes the state the goals carry into an umbrella's target list; that is staged
+      # only when the step above passed, so a failed run of gen_umbrella.py leaves nothing of its own staged.
       - name: Regenerate the goals
         id: goals
         if: ${{ !cancelled() }}
+        env:
+          UMBRELLAS: ${{ steps.umbrellas.outcome }}
         run: |
           set -euo pipefail
           python3 .github/scripts/gen_goals.py --fix || echo "::warning::gen_goals.py reports a problem; see its output"
-          git add goals
-          git diff --cached --quiet -- goals || echo "changed=true" >> "$GITHUB_OUTPUT"
+          paths=(goals)
+          if [ "$UMBRELLAS" = success ]; then paths+=(umbrellas); fi
+          git add "${paths[@]}"
+          git diff --cached --quiet -- "${paths[@]}" || echo "changed=true" >> "$GITHUB_OUTPUT"
 
       # Writes `subject`, what the generators changed, empty if nothing; `go`, whether anything lands
       # in this run; `hold`, whether the gate is to look at the queue itself before it moves `main`;
