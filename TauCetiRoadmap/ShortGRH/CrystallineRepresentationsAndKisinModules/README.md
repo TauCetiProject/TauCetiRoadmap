@@ -2666,20 +2666,26 @@ On Tau Ceti's main branch, later than the revision pinned here:
 
 ## Downstream consumers
 
-- SelmerBoundsForAnticyclotomicTwists uses the rank of the Bloch–Kato condition `H¹_f` (4.2), the Artin–Schreier
-  sequence (4.3) and the frame theorem for Breuil–Kisin modules with its stability under normalising elements (5.8,
-  5.9) for the local loss and the lifting of crystalline extension classes in large weight.
-- GaloisRepresentationsOfUnitaryEigenforms uses the closure properties, jumps and linear Frobenius (3.2–3.7), the
-  characters of 4.4, the twists of 4.5 and the limit theorems of Layer 6 for the local behaviour above `ℓ` of the Galois
+- SelmerBoundsForAnticyclotomicTwists uses the period rings (1.3), the ring `S_B` and Kummer charts (2.3, 2.4),
+  crystalline representations, jumps, twisted duals and the linear Frobenius (3.1, 3.4–3.7), the Bloch–Kato condition
+  `H¹_f` of a lattice (4.1) and its rank (4.2), the Artin–Schreier sequence (4.3) and Breuil–Kisin modules with the
+  frame theorem and its stability under normalising elements (5.6–5.9) for the local loss and the lifting of
+  crystalline extension classes in large weight.
+- GaloisRepresentationsOfUnitaryEigenforms uses Hodge–Tate elimination (1.6), the crystalline predicate and its
+  comparison criterion (3.1), the closure properties, jumps and linear Frobenius (3.2–3.7), the characters of 4.4, the
+  twists of 4.5 and the local conditions at limits of traces (6.4) for the local behaviour above `ℓ` of the Galois
   representations of eigenforms.
 - IdelicReciprocityCountsAndCyclotomicClassGroups uses Layer 3 and 4.1–4.2 for local duality for the Bloch–Kato
-  condition modulo `ℓ^m`, and 4.4 for the `ℓ`-adic avatars of algebraic Hecke characters at places above `ℓ` where the
-  infinity type vanishes.
+  condition modulo `ℓ^m`, 4.4 for the `ℓ`-adic avatars of algebraic Hecke characters at places above `ℓ` where the
+  infinity type vanishes, and 4.5 for twists by characters.
 - PadicComparisonForFunctorCohomology uses the period rings of Layer 1, the module `W(C♭)` of 4.3, and the crystalline
   representations and linear Frobenius of 3.1 and 3.7.
 - AbelianSchemesWithThetaStructuresAndTheirCohomology uses 3.1, 3.7 and the comparison criterion 3.1 (a) for the Galois
   representations cut out of cohomology by an eigensystem.
-- CongruencesOfTwistedThetaLifts uses 4.2 (c) for the Bloch–Kato classes of Tate twists.
+- CongruencesOfTwistedThetaLifts uses 4.2 (c) for the Bloch–Kato classes of Tate twists, 4.1 (d) for the Bloch–Kato
+  condition with torsion coefficients as image and as inverse image, 3.5 (g) for the continuity of potentially
+  crystalline actions, and 3.1 and 3.5 for the comparison of crystalline lattices with Fontaine's notions on which its
+  comparison layer rests.
 - For each of these roadmaps, "crystalline", the period rings, the Hodge–Tate jumps, the linear Frobenius and the
   Bloch–Kato condition `H¹_f` are identified with the objects of the general roadmaps in 1.3–1.5, 3.1, 3.4, 3.5, 3.7
   and 4.1, and these identifications are gathered in Layer 7.
