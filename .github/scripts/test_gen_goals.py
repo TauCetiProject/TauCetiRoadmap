@@ -526,7 +526,9 @@ substitution; Alpha §1.2 for the topology.
         # with the package prefix any name is a roadmap's, a single word or an acronym too, in code font or not
         for line, what in (("TauCetiRoadmap.Missing §1.1", "Missing §1.1"), ("TauCetiRoadmap.PDE §1.1", "PDE §1.1"),
                            ("`TauCetiRoadmap.PDE` §1.1", "PDE §1.1"), ("TauCetiRoadmap.PDE Layer 2", "PDE Layer 2"),
-                           ("TauCetiRoadmap.Missing2006 §1.1", "Missing2006 §1.1")):
+                           ("TauCetiRoadmap.Missing2006 §1.1", "Missing2006 §1.1"),
+                           ("TauCetiRoadmap.Missing §P1.18", "Missing §P1.18"),
+                           ("TauCetiRoadmap.Missing Layer A", "Missing Layer A")):
             with self.subTest(line=line):
                 alpha = f"# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* {line}.\n"
                 root = self.tree("qualified", {"Alpha": alpha}, goals={"G": goal(("Alpha", None))})
@@ -865,6 +867,13 @@ theorem other : True := by
         self.assertEqual(changed("n = n := rfl", "n = n := by rfl"), [])
         self.assertEqual(changed("  open Nat in\n  trivial", "  exact trivial"), [])
         self.assertEqual(changed("variable {m : Nat}", "variable {m : Int}"), [])
+        # a proof's wrapper whose `in` is on the next line is no context for the declarations after it
+        for wrapper in ("open Nat", "set_option maxRecDepth 600"):
+            lean = f"theorem seed : True := by\n  {wrapper}\n  in trivial\n\ntheorem same : True := trivial\n"
+            path.write_text(lean, encoding="utf-8")
+            first = self.fingerprints(root, "All")
+            self.assertEqual(changed(wrapper, wrapper.replace("Nat", "Int").replace("600", "700")), [])
+            self.assertEqual(gg.lean_signatures(lean)["same"][0], "theorem same : True")
         # the same inside an indented namespace: a context command after a declaration at its indentation is
         # in scope for the next one, while a tactic block's `open ... in`, indented past its theorem, is not
         lean = """import Mathlib
@@ -1006,11 +1015,11 @@ end Demo
         self.assertEqual(code, 1, output)
         self.assertIn("  - G: `Alpha.1.1`: unresolved reference MissingRoadmap §1.1\n", output)
         # so is one of a single word or an acronym under the package prefix
-        for name in ("Missing", "PDE"):
+        for name, ident in (("Missing", "1.1"), ("PDE", "1.1"), ("Missing", "P1.18")):
             code, output = validate(alpha.replace("*Needs:* Beta §1.1;",
-                                                  f"*Needs:* Beta §1.1; TauCetiRoadmap.{name} §1.1;"))
+                                                  f"*Needs:* Beta §1.1; TauCetiRoadmap.{name} §{ident};"))
             self.assertEqual(code, 1, output)
-            self.assertIn(f"  - G: `Alpha.1.1`: unresolved reference {name} §1.1\n", output)
+            self.assertIn(f"  - G: `Alpha.1.1`: unresolved reference {name} §{ident}\n", output)
 
     def test_assignable(self) -> None:
         # an assignable goal with a held route choice, a cycle set aside, an archived root and a recorded clause
