@@ -34,14 +34,15 @@ The headline theorems are these.
   preserves the cochain degree and `q − k`. Rotating Temperley–Lieb diagrams around the core
   gives annular cobordisms between concentric circles, and their maps on `V^{⊗n}` are the
   Temperley–Lieb evaluation representation at loop value `2`; over a field of characteristic zero
-  their image is exactly the commutant of `sl₂`. Over a field of characteristic zero this action
-  is the case `N = 2` of the `sl_N` action below.
+  their image is exactly the commutant of `sl₂`. Over `ℂ` this action is the case `N = 2` of the
+  `sl_N` action below.
 - *Annular gl(N) homology* (Queffelec–Rose, Queffelec–Rose–Sartori). For every `N ≥ 1`, the annular
   foam category is the horizontal trace `hTr(NFoam, id)` of the gl(N) foam 2-category, and the
   annular closure of a colored tangle complex is its trace class, invariant under annular moves.
   Over a field of characteristic zero every complex over it is homotopy equivalent to one of
-  concentric labelled circles, the vertical trace; sending an `a`-labelled circle to `Λᵃ𝕜ᴺ` gives
-  annular gl(N) homology `AKhR_N`, an invariant of colored annular links carrying an action of
+  concentric labelled circles, the vertical trace; over `ℂ`, sending an `a`-labelled circle to
+  `Λᵃℂᴺ` gives annular gl(N) homology `AKhR_N`, an invariant of colored annular links carrying an
+  action of
   `sl_N`, whose Euler characteristic is the class in the `sl_N` skein module of the annulus and
   which has a spectral sequence to colored gl(N) homology. At `N = 2` and label `1` it is
   `AKh`, `sl₂`-equivariantly.
@@ -55,8 +56,9 @@ The headline theorems are these.
 - *Derived traces* (Gorsky–Hogancamp–Wedrich). A dg 2-category with strict composition has a
   derived horizontal trace, possibly twisted by a strict automorphism, and derived relative tensor
   products of strict module families. These are dg categories built from cyclic and two-sided
-  bar constructions. They are independent of the model, satisfy Fubini for disjoint cuts, and have
-  the underived trace as `H⁰`. For the Bar-Natan 2-category, the derived endomorphisms of the
+  bar constructions. They are independent of the model, satisfy Fubini for disjoint cuts, and, for
+  a strict linear 2-category, have its horizontal trace as `H⁰`. For the Bar-Natan 2-category, the
+  derived endomorphisms of the
   closure of the identity on `n` points are the Hochschild chains of the arc algebra `Hⁿ`.
 - *Thickened surfaces.* For a compact oriented surface `F`, links in `F × I` have a triply graded
   homology whose third grading takes values in the free abelian group on free homotopy classes of
@@ -113,10 +115,11 @@ presentation of cobordisms between them, and Layer 7 links in `S¹ × S²` and `
 Layers 1 and 3 are combinatorial and algebraic and need from the geometry only the open models of
 KhovanovHomology §1.6. Layer 2 is the geometric comparison; Layer 3 needs it only for the
 statement about smooth links in §3.6. Layer 4 needs Layer 3 and TemperleyLieb. Layer 5 needs
-Layer 3, TwoKacMoodyAlgebras §0.7, Foams Layers 3–4 and 7, and for its last section ZigzagPreprojective Layer 8; its §5.2
+Layer 3, TwoKacMoodyAlgebras §0.7, Foams Layers 3–5 and 7, and for §5.6 ZigzagPreprojective Layer 8; its §5.2
 needs only §5.1 for the general theory, LocalizationOfDGCategories Layer 6, and, for the
 comparison with arc algebras, Foams Layer 5 and KhovanovArcAlgebras Layers 6–7; its §§5.7–5.8 need
-§§5.1 and 5.3, Foams §§4.1–4.2, EquivariantGlNLinkHomology Layers 2–3 and TwoKacMoodyAlgebras. Layer 6
+§§5.1 and 5.3, Foams §§4.1–4.2 and 5.1, EquivariantGlNLinkHomology Layers 2–3 and
+TwoKacMoodyAlgebras §§5.1–5.2 and 6.1–6.2. Layer 6
 generalizes Layers 1–3 from the annulus to an arbitrary compact oriented surface; it is placed
 after them because its proofs reuse theirs. Its diagrams, Reidemeister theorem and movie theorem (§§6.1, 6.3,
 6.4) are those of the KnottedSurfaceMovies roadmap. Layer 7 needs Layers 1–3 and, for its Hochschild
@@ -159,10 +162,11 @@ description, the KhovanovArcAlgebras roadmap. Each subsection's *Needs:* line li
    commutative ring `R`, with the universe conventions of KhovanovHomology, Convention 5. Layer 4's
    Schur–Weyl comparison is over a field of characteristic zero; §5.5 is over a field; §5.6 is over
    `𝔽₂`, the coefficients of Auroux–Grigsby–Wehrli; the Hochschild description of §7.3 is over `ℚ`,
-   the coefficients of Rozansky; the annular evaluation of §5.7 and all of §5.8 are over a field of
-   characteristic zero with every `eᵢ` sent to `0`, the coefficients of Queffelec–Rose and
-   Queffelec–Rose–Sartori; every other statement is over every commutative ring unless it names a
-   field.
+   the coefficients of Rozansky; the annular evaluation of §5.7 is over a field of characteristic
+   zero, and the generation of its morphisms by the annular foams `Fᵣ`, `Eᵣ` (§5.7) and all of §5.8
+   are over `ℂ`, the coefficients of Queffelec–Rose–Sartori and of TwoKacMoodyAlgebras §§6.1–6.2,
+   in each case with every `eᵢ` sent to `0`; every other statement is over every commutative ring
+   unless it names a field.
 6. **Torus braids.** `Δ²_m` is the positive full twist on `m` strands, the braid word
    `(σ₁σ₂⋯σ_(m−1))^m` in Tau Ceti's `TauCeti.BraidWord m` (`fullTwist m`).
 7. **Names.** A backticked name without a library prefix is declared in `Suggested.lean`, in the
@@ -289,9 +293,11 @@ KhovanovHomology §1.3 move words:
 Two realizable annular PD-codes are *annularly equivalent* when they are the images of balanced
 tangle diagrams related by a finite word of annular moves. Construct the forgetful map from annular
 move words to `TauCeti.OrientedPDCode.ReidemeisterEquiv` of the underlying PD-codes. Conjugation
-changes the number of seam positions: for the cup `m → m + 2` and the cap `m + 2 → m` at the same
-position, conjugation relates the closure of the identity on `m` strands to the closure of
-cap-then-cup on `m + 2` strands, the same annular link drawn with two more seam points.
+changes the number of seam positions: for `1 ≤ i ≤ m`, let `T₁ : m → m + 2` be the cup at positions
+`i + 1, i + 2` and `T₂ : m + 2 → m` the cap at positions `i, i + 1`. Then `T₂ ∘ T₁` is a zigzag,
+planar equivalent to the identity on `m` strands, so conjugation relates the closure of the
+identity on `m` strands to the closure of `T₁ ∘ T₂` on `m + 2` strands: the same `m` essential
+circles, one of which meets the seam three times.
 
 Prove that the closures of `β₁ ++ β₂` and `β₂ ++ β₁` are annularly equivalent for braid words, and
 that the Markov stabilization `β ↦ β σ_m` on `m + 1` strands is not an annular move in general: the
@@ -577,8 +583,10 @@ alternation because positions further out shift by two. Deduce that `e`, `f`, `h
 complex by chain maps, with `e` of degree `(h, q, k) = (0, 2, 2)`, `f` of degree `(0, −2, −2)` and `h`
 acting on annular degree `k` by `k`, and that on the total annular homology `⊕ AKh^{h,q,k}` the
 three endomorphisms satisfy `[e, f] = h`, `[h, e] = 2e` and `[h, f] = −2f`; they form an
-`IsSl2Triple` in the Lie ring of endomorphisms whenever some annular degree `k ≠ 0` carries nonzero
-homology (otherwise `h = 0`). Prove that the action is compatible with base change, with the
+`IsSl2Triple` in the Lie ring of endomorphisms exactly when `h ≠ 0`, that is, when multiplication
+by `k` is nonzero on `AKh^{*,*,k}` for some `k`, and over a field of characteristic zero this holds
+whenever some annular degree `k ≠ 0` carries nonzero homology. Prove that the action is
+compatible with base change, with the
 equivalences of §3.5 (which commute with it, since they are diagonals of lower-triangular maps whose
 diagonal components are compositions of the equivariant maps of §3.4), and hence an invariant of
 annular links (Grigsby–Licata–Wehrli, §4 and Proposition 1).
@@ -589,7 +597,7 @@ dimensions are symmetric under `k ↦ −k` and unimodal in `k`. Prove that if a
 the diagram in `m` points (for an annular closure, `m` seam positions), the action factors through
 the image of `U(sl₂)` in `End(V^{⊗m})` (Grigsby–Licata–Wehrli, Proposition 2).
 
-Over a field of characteristic zero this action is the case `N = 2` of the `sl_N` action on annular
+Over `ℂ` this action is the case `N = 2` of the `sl_N` action on annular
 gl(N) homology of §5.8, transported along the `sl₂`-equivariant isomorphism `AKhR₂ ≅ AKh` proved
 there. The construction here is integral, which the route of §5.8 is not, and §5.8 uses its edge
 computations for the comparison.
@@ -602,9 +610,13 @@ computations for the comparison.
   not equivariant for `V ⊗ V`, whose invariant is the antisymmetric tensor, but under Convention 4
   the second circle carries `V*` with `v₋ ↦ v₊*` and `v₊ ↦ v₋*`, and the map is the evaluation
   `V ⊗ V* → R` followed by `1 ↦ w₋`.
-- In the unknot going twice around (§3.8) the three classes at `h = 0` span a copy of the
-  three-dimensional irreducible module: `e` sends the class `v₋ ⊗ v₋` in `k = −2` to
-  `v₊ ⊗ v₋ − v₋ ⊗ v₊` up to sign, and `e` of that to a nonzero multiple of `v₊ ⊗ v₊`.
+- Over a field of characteristic zero, in the unknot going twice around (§3.8) the three classes at
+  `h = 0` span a copy of the three-dimensional irreducible module: `e` sends the class `v₋ ⊗ v₋`
+  in `k = −2` to `v₊ ⊗ v₋ − v₋ ⊗ v₊`, and `e` of that to `−2 v₊ ⊗ v₊`, which is zero over `𝔽₂`.
+- Over `𝔽₂` the closure of the empty word on two strands has `AKh = V ⊗ V*` in annular degrees
+  `2, 0, −2`, each nonzero, while `h` acts on them by `2, 0, −2`, all zero: so `h = 0`, and `e`,
+  `f`, `h` do not form an `IsSl2Triple` although some annular degree `k ≠ 0` carries nonzero
+  homology.
 
 ### 4.3 Annular cobordisms between concentric circles
 
@@ -688,7 +700,9 @@ vectors and Lie modules.
 
 This layer uses the horizontal trace `hTr(𝒞, Σ)` of an `R`-linear bicategory `𝒞` with an
 endobifunctor `Σ` (Beliakova–Putyra–Wehrli, §3 and Definition 3.3), its trace class functors
-`[−] : End(a) → hTr(𝒞, Σ)` with their cyclicity isomorphisms `[Σ(G) ∘ F] ≅ [F ∘ G]`, its
+`[−] : End(a) → hTr(𝒞, Σ)` with their cyclicity morphisms `[G ∘ F] → [Σ(F) ∘ G]`, the class of
+`(F, id)` for `F : a → b` and `G : b → Σa`, which are isomorphisms when `F` has a left adjoint
+(Beliakova–Putyra–Wehrli, Proposition 3.4, for bicategories with duals), its
 functoriality in 2-functors commuting with `Σ`, its extension to additive envelopes and to bounded
 complexes, and the twist `Σ_q` of a graded linear bicategory by a unit `q ∈ R`
 (Beliakova–Putyra–Wehrli, §3.7, equation (3.30)), all from TwoKacMoodyAlgebras §0.7; "§5.1" below
@@ -696,10 +710,11 @@ refers to this material. For complexes in the Bar-Natan and foam 2-categories, t
 the cyclicity chain isomorphisms are those of the conventions of KhovanovHomology §3.6. The
 bicategories to which this layer applies the trace are the Bar-Natan 2-categories of Foams §4.2
 (§§5.2–5.4) and the gl(N) foam 2-category of Foams §4.1 (§§5.7–5.8), each viewed as a linear
-bicategory through Foams Layer 3.
+bicategory through Foams Layer 3. In each of them every 1-morphism has a left adjoint (Foams §5.1),
+so there every cyclicity morphism is an isomorphism.
 
 *Needs:* TwoKacMoodyAlgebras §0.7; KhovanovHomology §3.6; Foams Layer 3 (semistrict monoidal
-2-categories and their linear and graded instances).
+2-categories and their linear and graded instances) and §5.1 (adjoints of 1-morphisms).
 
 ### 5.2 Derived horizontal traces and relative tensor products
 
@@ -785,9 +800,10 @@ bounded complex in `𝒜(a, Σa)`, such as a tangle complex, thus has a *derived
 homotopy equivalences go to homotopy equivalences. For `F : a → b` and `G : b → Σa`, define the
 traciator `w_(F,G) : (a, G ∘ F) → (b, Σ(F) ∘ G)`: the closed degree-zero morphism `‖1` with
 `Z = Z′ = F`. Prove that it is natural in `G` and natural in `F` up to the explicit higher
-traciators `‖c₁‖⋯‖c_r‖1`. Prove that it is a homotopy equivalence when `F` has a right adjoint in
-`𝒜` with closed units and counits of degree zero (Gorsky–Hogancamp–Wedrich, Lemma 6.21 and
-Remark 6.22).
+traciators `‖c₁‖⋯‖c_r‖1`. Prove that it is a homotopy equivalence when `F` has a left adjoint `L`
+in `𝒜`, with unit `1_b → F ∘ L` and counit `L ∘ F → 1_a` closed of degree zero
+(Gorsky–Hogancamp–Wedrich, Lemma 6.21 and Remark 6.22: their product `X ⋆ Y` is the composite
+`Y ∘ X`, so their right dual of `X` is this left adjoint).
 
 *Independence of the model.* Prove:
 - the normalized complex, the quotient by the chains with an identity entry `cᵢ = 1`, is a
@@ -827,11 +843,12 @@ Prove:
 In words: gluing along two disjoint boundary pieces, or self-gluing along one and gluing along
 another, does not depend on the order of the cuts.
 
-*Relation with the underived trace.* Prove that if `𝒜` is concentrated in cohomological
-degree `0`, then the Hom complexes of `Trᴸ_𝒜(P)` are concentrated in degrees `≤ 0`. Prove that
+*Relation with the underived trace.* Prove that if `𝒜` and `P` are concentrated in cohomological
+degree `0` (for instance `P = P_Σ` for such `𝒜`), then the Hom complexes of `Trᴸ_𝒜(P)` are
+concentrated in degrees `≤ 0`. For `𝒜` concentrated in degree `0`, prove that
 the dg functor `hTrᴸ(𝒜, Σ) → hTr(𝒜, Σ)` that is the identity on objects, sends `‖f` to the class
 of `(Z, f)` and kills bar degree `r ≥ 1` is an isomorphism on `H⁰`. Under it, derived trace classes
-and traciators map to the trace classes and cyclicity isomorphisms of §5.1 (Gorsky–Hogancamp–Wedrich,
+and traciators map to the trace classes and cyclicity morphisms of §5.1 (Gorsky–Hogancamp–Wedrich,
 Remark 6.18 and Lemma 6.19). The groups `H^(−r)` with `r ≥ 1` are the derived corrections.
 
 *Hochschild chains and the solid torus.* Prove that for `Σ = id`,
@@ -880,6 +897,11 @@ on `C(𝒜(a, a))` being induced by composition (Gorsky–Hogancamp–Wedrich, P
   (commutative, as Eckmann–Hilton requires), twisted by `Σ_q`, `H⁰(End((⋆, 𝟙)))` is the quotient of
   `R[X]/(X²)` by `(q² − 1)X`, from the relation between the bar-degree-one chain `‖X‖1` and its
   boundary. So the dot class dies when `q² − 1` is a unit and survives at `q = 1`.
+- *The degree bound needs `P` in degree `0`.* Let `𝒜` have one object `⋆`, with `𝒜(⋆, ⋆)` the
+  one-object category with endomorphisms `k`, and let `P(⋆, ⋆)` be the one-object dg category with
+  endomorphisms `k[y]/(y²)`, `|y| = 1`, `d = 0`, both actions trivial. The normalized Hom complex of
+  `(⋆, p)` is `k[y]/(y²)` in bar degree `0`, and `‖y` is a cocycle of degree `1` that is not a
+  coboundary, so `H¹ ≠ 0` although `𝒜` is concentrated in degree `0`.
 
 ### 5.3 The annular Bar-Natan category
 
@@ -903,7 +925,7 @@ annular Khovanov homology through traces; Grigsby–Licata–Wehrli, Proposition
 `N = 2`, label `1`, of the annular foam category and evaluation of §§5.7–5.8, by the comparison of
 §5.8.
 
-*Needs:* §§3.3–3.5, 4.2, 5.1; Foams §§4.2, 7.2–7.4; KhovanovHomology §§2.5–2.8, 3.6–3.7, 4.1–4.5.
+*Needs:* §§3.3–3.5, 4.2, 5.1; Foams §§4.2, 5.1, 7.2–7.4; KhovanovHomology §§2.5–2.8, 3.6–3.7, 4.1–4.5.
 
 **Checks.**
 - The object `(1, id)`, one strand closed up, is an essential circle; its evaluation is `V`, of
@@ -1003,8 +1025,9 @@ letters are all `−N`. Over a field
 induces an equivalence of bounded homotopy categories (Queffelec–Rose, Proposition 5.1, with the
 decategorified algorithm of their Lemma 5.2; Queffelec–Rose–Sartori, Theorem 3.2, for a streamlined
 proof in the limiting category). Prove that `AFoam_N^∘` is the vertical trace of `NFoam`, embedded in the horizontal trace as the
-full subcategory on identity 1-morphisms (Queffelec–Rose–Sartori, §4.4), and that between words of
-positive letters its morphisms are generated under the tensor product of nested circles by the
+full subcategory on identity 1-morphisms (Queffelec–Rose–Sartori, §4.4), and that over `ℂ`, between
+words of positive letters, its morphisms are generated under the tensor product of nested circles
+by the
 annular foams `Fᵣ`, `Eᵣ`, which move a `1`-labelled sheet with `r` dots from one circle to the
 adjacent one (Queffelec–Rose–Sartori, Theorems 3.2 and 3.6, proved in their §4.4 from the foamation 2-functor of
 their Theorem 4.1 and the Beliakova–Habiro–Lauda–Webster identification of the vertical trace of the
@@ -1013,8 +1036,9 @@ TwoKacMoodyAlgebras roadmap); extend this to words whose negative letters are `�
 with the downward `N`-labelled circles. Write `⟦T̂⟧_∘` for a complex over `AFoam_N^∘` homotopy equivalent
 to `[⟦T⟧]`; it is unique up to homotopy equivalence.
 
-*Needs:* §§1.1, 1.4, 5.1; Foams §§4.1, 7.3; GlNLinkHomologyFunctoriality §§0.3, 1.1–1.3, 3.1;
-EquivariantGlNLinkHomology §§2.2–2.3, 3.1; TwoKacMoodyAlgebras (foamation and the vertical trace).
+*Needs:* §§1.1, 1.4, 5.1; Foams §§4.1, 5.1, 7.3; GlNLinkHomologyFunctoriality §§0.3, 1.1–1.3, 3.1;
+EquivariantGlNLinkHomology §§2.2–2.3, 3.1; TwoKacMoodyAlgebras §§5.1–5.2 (the nonnegative quotients
+of `𝒰(gl_m)`, foamation and its eventual fullness) and §6.2 (the vertical trace of `𝒰(gl_m)`).
 
 **Checks.**
 - At `N = 2` every annular web is isomorphic to a direct sum of shifted concentric circles, so
@@ -1028,8 +1052,9 @@ EquivariantGlNLinkHomology §§2.2–2.3, 3.1; TwoKacMoodyAlgebras (foamation an
 
 ### 5.8 Annular gl(N) homology and its `sl_N` action
 
-Over a field `𝕜` of characteristic zero, construct the monoidal functor
-`Υ_N` from the full subcategory of `AFoam_N^∘` on words whose negative letters are all `−N`, which
+Over `𝕜 = ℂ`, the coefficients of Queffelec–Rose–Sartori and of TwoKacMoodyAlgebras §6.1,
+construct the monoidal functor `Υ_N` from the full subcategory of `AFoam_N^∘` on words whose
+negative letters are all `−N`, which
 is equivalent to `AFoam_N^∘` by §5.7, to `grRep(sl_N)`, sending the circle of a letter `+a` to
 `Λᵃ𝕜ᴺ`, the circle of `−N` to the dual of `Λᴺ𝕜ᴺ` (the trivial module), the nesting to the tensor product, `F₀` and `E₀` to the split
 `Λᵏ ⊗ Λˡ → Λᵏ⁻¹ ⊗ 𝕜ᴺ ⊗ Λˡ → Λᵏ⁻¹ ⊗ Λˡ⁺¹` and its mirror, and `Fᵣ`, `Eᵣ` with `r ≥ 1` to `0`: the
@@ -1065,10 +1090,11 @@ annular evaluation of §5.3 and `Υ₂` agree on the images: a `1`-labelled esse
 sign). Deduce `AKhR₂(T̂; 𝕜) ≅ AKh(T̂; 𝕜)`, `sl₂`-equivariantly, with the quantum grading of `AKhR₂`
 equal to `j′ = q − k` and the weight equal to `k`. So the `sl₂` action of §4.2 and the annular
 Bar-Natan category of §5.3 are the case `N = 2`; §§4.2 and 5.3 keep their integral constructions,
-which the characteristic-zero route does not supply.
+which the route over `ℂ` does not supply.
 
 *Needs:* §§3.6, 4.2, 5.1, 5.3, 5.7; Foams §4.2; GlNLinkHomologyFunctoriality §§7.1–7.2;
-EquivariantGlNLinkHomology §§2.3, 3.2; TwoKacMoodyAlgebras (the current algebra); Mathlib
+EquivariantGlNLinkHomology §§2.3, 3.2; TwoKacMoodyAlgebras §6.1 (the current algebras and their
+action on `ℂᵐ ⊗ 𝒱`); Mathlib
 `LieAlgebra.SpecialLinear.sl`, `ExteriorAlgebra`, `LieModule`.
 
 **Checks.**
@@ -1084,7 +1110,8 @@ EquivariantGlNLinkHomology §§2.3, 3.2; TwoKacMoodyAlgebras (the current algebr
 Layers 3–4. Foams Layers 3–5 and 7; KhovanovHomology Layers 2–4; LocalizationOfDGCategories §6.1;
 DGAInfinity §5.4; KhovanovArcAlgebras §§2.4, 5.1, 5.4, 6.1–6.4, 7.1; HochschildHomologyAndHKR
 §§1.1, 4.5; ZigzagPreprojective §8.1; GlNLinkHomologyFunctoriality §§0.3, 1.1–1.3, 3.1, 7.1–7.2;
-EquivariantGlNLinkHomology Layers 2–3; TwoKacMoodyAlgebras. Tau Ceti: dg categories, their tensor
+EquivariantGlNLinkHomology Layers 2–3; TwoKacMoodyAlgebras §§0.7, 5.1–5.2, 6.1–6.2. Tau Ceti: dg
+categories, their tensor
 products and twisted complexes, the zigzag algebras and their braid complexes. Mathlib:
 bicategories and strict bicategories, preadditive categories, total complexes, special linear Lie
 algebras and exterior powers.
@@ -1187,9 +1214,18 @@ GeometricTopology §1.7; AlgebraicTopology Layer 1. Mathlib: fundamental groups 
 
 `S¹ × S²` is the result of `0`-surgery on the axis of Convention 1: the complement of an open
 tubular neighbourhood of the axis is a closed solid torus containing `V`, and the surgery glues a
-solid torus whose meridian is the `0`-framed longitude of the axis. Construct this smooth manifold
-and the inclusion of `V` into it (GeometricTopology §1.3, gluing along the boundary), so that every
-annular link gives a link in `S¹ × S²`. A *sphere move* on a balanced tangle diagram on `m` strands
+solid torus whose meridian is the `0`-framed longitude of the axis. This surgery on the unknot,
+`S³_0(unknot) = S¹ × S²`, is GeometricTopology §5.2, realized by `TauCeti.unknotZeroDehnFilling`:
+the exterior of the neighbourhood `TauCeti.unknotSolidTorus` of Tau Ceti's unknot embeds in the
+product of Mathlib's `Circle` and unit sphere `S²`, a smooth manifold, as the solid torus over a
+closed hemisphere. What this section adds is the smooth inclusion of `V`. Inverse stereographic
+projection `ℝ³ ∪ {∞} → S³ ⊆ ℝ⁴ = ℂ²` from `(0, 0, 0, 1)`, with `ℝ³` the first three coordinates,
+followed by the exchange of the two coordinates of `ℂ²`, carries the axis onto Tau Ceti's unknot
+and the closure of `V` into the interior of its exterior. Prove that the composite of this map
+with the exterior embedding of `TauCeti.unknotZeroDehnFilling` is a smooth embedding of `V` into
+`S¹ × S²`, so that every annular link gives a link in `S¹ × S²`.
+
+A *sphere move* on a balanced tangle diagram on `m` strands
 composes it with the braid word `γ_m = σ₁σ₂⋯σ_(m−1)σ_(m−1)⋯σ₂σ₁`, in which the first strand goes
 once around all the others; in `S¹ × S²` the loop of the first strand around the others bounds a
 disc through the glued solid torus. Prove that two annular closures present isotopic links in
@@ -1202,13 +1238,19 @@ The links of this layer are those meeting a sphere `pt × S²` in an even number
 annular closures with an even number of seam positions; the parity is an isotopy invariant, being
 the class in `H₁(S¹ × S²; ℤ/2)`.
 
-*Needs:* §§1.4, 2.2; GeometricTopology §§1.3, 1.5, 3.3.
+*Needs:* §§1.4, 2.2; GeometricTopology §§1.5, 3.3, 5.2; Tau Ceti `TauCeti.unknotZeroDehnFilling`,
+`TauCeti.unknotSolidTorus`; Mathlib `Circle`.
 
 **Checks.**
 - On two strands `γ₂ = σ₁²`. For `T` the trivial tangle, the closures of `T` and of `T σ₁²` are the
   two-component unlink and the Hopf link in `S³`, which have linking numbers `0` and `1` and so are
   not annularly isotopic; they present isotopic links in `S¹ × S²` (two parallel copies of the core
   `S¹ × pt`).
+- The point `(2, 0, 0)` of the closure of `V` goes to `(4, 0, 0, 3)/5`, that is
+  `(z, w) = (4/5, 3i/5)`, and after the exchange to `(3i/5, 4/5)`, with `‖z‖ = 3/5 < 4/5 = ‖w‖`:
+  inside the exterior `‖z‖ ≤ ‖w‖`. The origin, on the axis, goes to `(0, −i)` and then to
+  `(−i, 0)`, on the unknot. Without the exchange the axis would go to the circle `z = 0`, the core
+  of the exterior rather than the unknot.
 
 ### 7.2 Stabilization along full twists
 
@@ -1280,19 +1322,21 @@ Present links in `#^r(S¹ × S²)` by planar link diagrams with `r` disjoint *tw
 meeting arcs of the diagram in `2n₁, …, 2n_r` points, each the seam of an independent `0`-surgered
 unknot (the `r`-component unlink of axes). Define the sphere move at each site and the conjugation
 moves, and prove, as in §7.1, that they present isotopy of links in `#^r(S¹ × S²)`, constructed by
-`0`-surgery on the `r`-component unlink (GeometricTopology §1.3). Insert `Δ²` at every site
-simultaneously, prove stabilization in each bidegree along the multi-index `(k₁, …, k_r)` as all
+`0`-surgery on the `r`-component unlink (GeometricTopology §5.2, surgery on links). Insert `Δ²` at
+every site simultaneously, prove stabilization in each bidegree along the multi-index
+`(k₁, …, k_r)` as all
 `k_i → ∞`, and prove invariance, up to an overall shift of the bigrading, under handle slides
 between sites and under sphere moves (Willis, *Khovanov homology for links in #^r(S²×S¹)*,
 Theorems 1.1 and 3.9). The argument stays in Bar-Natan's category and works over every commutative
 ring; for `r = 1` it gives the invariance of §7.3 over every commutative ring.
 
-*Needs:* §§7.1–7.2; GeometricTopology §§1.3–1.4 (gluing and connected sum).
+*Needs:* §§7.1–7.2; GeometricTopology §§1.4, 5.2 (connected sum, surgery on links).
 
 ### Dependencies
 
 Layers 1–3 and §§5.2, 5.5. GlNLinkHomologyFunctoriality Layer 1; KhovanovArcAlgebras §§2.3, 5.1–5.4, 6.1;
-GeometricTopology §§1.3–1.5, 3.3. Tau Ceti: the unnormalized Khovanov complex and braid words.
+GeometricTopology §§1.4–1.5, 3.3, 5.2. Tau Ceti: the unnormalized Khovanov complex, braid words and
+`0`-surgery on the unknot.
 
 ## Downstream consumers
 
@@ -1330,7 +1374,8 @@ group actions on cables of Grigsby–Licata–Wehrli (Theorems 1–2 beyond the 
 (Beliakova–Putyra–Wehrli, Theorem B, §6.3); the other annular theories of
 Queffelec–Rose–Sartori (their §5.4): annular HOMFLYPT homology, annular `sl(−N)` homology from
 symmetric powers, the `gl(m|n)` theories and the functors `Υ_(𝒱,T)` with `T ≠ 0`; the annular
-evaluation of §5.7 and the `sl_N` action of §5.8 over `ℤ` or over `Λ_N`; Queffelec–Rose's
+evaluation of §5.7 over `ℤ` or over `Λ_N`, and the generation statement of §5.7 and annular gl(N)
+homology with its `sl_N` action (§5.8) over coefficients other than `ℂ`; Queffelec–Rose's
 conjecture that every annular gl(N) web is a direct sum of concentric circles (their
 Conjecture 5.4); the `sl_N` analogue of the Schur–Weyl comparison of §4.4 (skew Howe duality for
 the circle category); the view from behind (§5.2) on gl(N) foams for `N ≥ 3`; I-bundles over
@@ -1357,10 +1402,11 @@ Each of these is a natural roadmap of its own, built on the material here.
   (§§2.2–2.3) and their Reidemeister equivalences (§§3.1–3.2), whose annular closures §5.7 takes.
 - The TwoKacMoodyAlgebras roadmap owns horizontal traces of linear bicategories, with their trace
   classes, their extension to complexes and the twist `Σ_q` (its §0.7), consumed in §5.1, and the
-  categorified quantum groups `𝒰(gl_m)`, the foamation
-  2-functor `𝒰(gl_m) → NFoam` of categorified skew Howe duality and the identification of the
-  vertical trace of `𝒰(gl_m)` with the current algebra (Beliakova–Habiro–Lauda–Webster); §5.7
-  consumes them to describe the vertical trace of `NFoam`.
+  categorified quantum groups `𝒰(gl_m)` (its §5.1), the foamation 2-functor `𝒰(gl_m) → NFoam` of
+  categorified skew Howe duality (its §5.2) and the identification of the vertical trace of
+  `𝒰(gl_m)` with the current algebra (Beliakova–Habiro–Lauda–Webster; its §§6.1–6.2); §5.7
+  consumes them to describe the vertical trace of `NFoam`, and §5.8 the action of the current
+  algebra on `ℂᵐ ⊗ 𝒱`.
 - [Foams](../Foams/README.md) owns the gl(N) foam monoidal 2-category (§4.1), the Bar-Natan
   monoidal 2-categories with the orientation-forgetting 2-functor (§4.2), semistrict
   2-categorical structure with strict underlying 2-category (Layer 3), spatial duality (§5.1) and
@@ -1389,9 +1435,10 @@ Each of these is a natural roadmap of its own, built on the material here.
   cobordisms in products with an interval, diagrams on surfaces rel boundary points, the relative
   Reidemeister theorem in `F × I`, the Morse and diagrammatic movie theorems relative to the
   boundary and their gluing (Layers 1–4).
-- [GeometricTopology](../GeometricTopology/README.md) owns collars, gluing, connected sum, tubular
-  neighbourhoods, compact surfaces and isotopy extension (§§1.3–1.5, 1.7, 3.3) and braid closures
-  (§4.2); [DiagrammaticCoherence](../DiagrammaticCoherence/README.md) owns Morse words of tangles
+- [GeometricTopology](../GeometricTopology/README.md) owns connected sum, tubular
+  neighbourhoods, compact surfaces and isotopy extension (§§1.4–1.5, 1.7, 3.3), braid closures
+  (§4.2) and Dehn surgery on knots and links, with `S³_0(unknot) = S¹ × S²` (§5.2);
+  [DiagrammaticCoherence](../DiagrammaticCoherence/README.md) owns Morse words of tangles
   (§1.5).
 
 ## Exact supplier contracts
@@ -1405,7 +1452,7 @@ Each of these is a natural roadmap of its own, built on the material here.
   `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`, `CategoryTheory.Preadditive`, `CategoryTheory.Limits.biprod`, `CochainComplex`, `ComplexShape.up`,
   `HomologicalComplex.homology`, `HomologicalComplex₂.total`, `Homotopy`, `HomotopyEquiv`,
   `ModuleCat`.
-- *Topology.* `FundamentalGroup`.
+- *Topology.* `FundamentalGroup`, `Circle`.
 
 ### From Tau Ceti
 
@@ -1428,6 +1475,8 @@ Each of these is a natural roadmap of its own, built on the material here.
   `TauCeti.OrientedPDCode.khovanovEulerChar_eq_enhancedStateSum`.
 - *Smooth links.* `TauCeti.SmoothLinkEmbedding`, `TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`,
   `TauCeti.Diffeotopy`.
+- *Surgery.* `TauCeti.unknotSolidTorus`, `TauCeti.unknotZeroDehnFilling` (`S¹ × S²` as the
+  `0`-surgery on the unknot), consumed in §7.1.
 - *Representation theory.* `TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom`,
   `TauCeti.zigzagAlgebra`, `TauCeti.zigzagBraidComplex`, `TauCeti.zigzagBraidInverseComplex`.
 - *DG categories.* `TauCeti.DGCategory`, `TauCeti.tensorEnrichedCategory`, `TauCeti.dgTensorHom`,
@@ -1464,14 +1513,14 @@ equivalences over `Λ_N` and invariance), consumed in §§5.7–5.8.
 ### From the TwoKacMoodyAlgebras roadmap
 
 §0.7 (the horizontal trace `hTr(𝒞, Σ)` of a linear bicategory, its trace class functors and
-cyclicity isomorphisms, functoriality, extension to additive envelopes and bounded complexes, the
+cyclicity morphisms, functoriality, extension to additive envelopes and bounded complexes, the
 twist `Σ_q` and the comparison with vertical traces), consumed in §5.1 and through it in Layer 5.
-The 2-categories `𝒰(gl_m)` and their nonnegative quotients, the foamation 2-functors to `NFoam`
-for every `m` and their eventual fullness (Queffelec–Rose–Sartori, Theorem 4.1, after
-Lauda–Queffelec–Rose and Queffelec–Rose), and the isomorphism between the idempotented current algebra
-and the vertical trace of `𝒰(gl_m)` (Queffelec–Rose–Sartori, Theorem 4.3, after
-Beliakova–Habiro–Lauda–Webster), consumed in §5.7; the action of the nonnegative current algebra
-on `𝕜ᵐ ⊗ 𝒱` (Queffelec–Rose–Sartori, Lemma 4.4), consumed in §5.8.
+§5.1 (the 2-categories `𝒰(gl_m)` and their nonnegative quotients), §5.2 (the foamation 2-functors
+to `NFoam` for every `m` and their eventual fullness, Queffelec–Rose–Sartori, Theorem 4.1, after
+Lauda–Queffelec–Rose and Queffelec–Rose) and §6.2 (over `ℂ`, the isomorphism between the
+idempotented current algebra and the vertical trace of `𝒰(gl_m)`, Queffelec–Rose–Sartori,
+Theorem 4.3, after Beliakova–Habiro–Lauda–Webster), consumed in §5.7; §6.1 (the action of the
+nonnegative current algebra on `ℂᵐ ⊗ 𝒱`, Queffelec–Rose–Sartori, Lemma 4.4), consumed in §5.8.
 
 ### From TauCetiRoadmap.KnottedSurfaceMovies
 
@@ -1486,7 +1535,9 @@ movie relations, the relative movie theorem and its Roseman form), §4.4 (gluing
 Layer 3 (semistrict monoidal 2-categories and their linear and graded instances, with strict
 underlying 2-category), §4.1 (the gl(N) foam monoidal 2-category `NFoam`, consumed in §5.7), §4.2
 (the oriented and unoriented Bar-Natan monoidal 2-categories and the orientation-forgetting
-2-functor, consumed in §§5.2–5.4 and 5.8), §5.1 (object duals, consumed in §5.2 for bending),
+2-functor, consumed in §§5.2–5.4 and 5.8), §5.1 (object duals and adjoints of 1-morphisms,
+consumed in §5.2 for bending and in §§5.1, 5.3 and 5.7 for the invertibility of cyclicity
+morphisms),
 §§7.2–7.4 (planar operations, disk categories and their comparison with the monoidal 2-category and
 with the formal surface calculus), consumed in §§1.1, 5.1–5.4 and 5.7.
 
@@ -1503,7 +1554,7 @@ representation and its faithfulness); TemperleyLiebOperatorAlgebras §2.1 (the s
 - ZigzagPreprojective §8.1, consumed in §5.6.
 - RepresentationTheory/SchurWeyl Layer 8, consumed in §4.4.
 - DiagrammaticCoherence §1.5, consumed in §2.2.
-- GeometricTopology §§1.3–1.5, 1.7, 3.3, 4.2, consumed in Layers 2, 6 and 7.
+- GeometricTopology §§1.4–1.5, 1.7, 3.3, 4.2, 5.2, consumed in Layers 2, 6 and 7.
 - AlgebraicTopology Layer 1, consumed in §6.1.
 - KhovanovArcAlgebras §2.3 (the arc algebras `Hⁿ`), §§5.1–5.4 (Khovanov's
   tangle bimodules, composition, tangle complexes and their invariance) and §6.1 (bigraded
