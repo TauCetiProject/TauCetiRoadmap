@@ -464,13 +464,16 @@ disjoint subsets (their (3-3)).
 
 ### 4.2 Splitting of complexes
 
-By EquivariantGlNLinkHomology §5.2 each crossing complex is isomorphic in the Karoubi category to a
-complex with zero differential, a direct sum over colorings `(A, B)` of a colored web in cochain
-degree `±(min(a, b) − |A ∩ B|)` (Ehrig–Tubbenhauer–Wedrich, Lemma 3.13); the complexes of the
-diagrams of the Reidemeister moves decompose accordingly (their Lemma 3.14), and the Reidemeister
-equivalences of §3.1 are diagonal with invertible colored foams as entries (their Lemma 3.15).
+By the split separable case of EquivariantGlNLinkHomology §5.2 each crossing complex is isomorphic
+in the Karoubi category to a complex with zero differential, a direct sum over colorings `(A, B)` of
+a colored web in cochain degree `±(min(a, b) − |A ∩ B|)` (Ehrig–Tubbenhauer–Wedrich, Lemma 3.13);
+the complexes of the diagrams of the Reidemeister moves decompose accordingly (their Lemma 3.14),
+and the Reidemeister equivalences of §3.1 are diagonal with invertible colored foams as entries
+(their Lemma 3.15). Of EquivariantGlNLinkHomology §5.2, Layers 4 and 5 use only these
+distinct-root statements: neither its tensor decomposition for repeated roots nor the split
+deformation theorem of its §5.3 enters.
 
-*Needs:* §§3.1, 4.1; EquivariantGlNLinkHomology §5.2.
+*Needs:* §§3.1, 4.1; EquivariantGlNLinkHomology §5.2 (the split separable case).
 
 ### 4.3 Simple resolutions
 
@@ -482,12 +485,29 @@ two strands are nested, so `|B ∖ A|` or `|A ∖ B|` vanishes. Prove that simpl
 preserved by planar insertion and do not change when the sign of a crossing is changed, up to
 quantum shifts (their Remark 4.11).
 
-*Needs:* §4.2.
+The crossing complexes here are those of §2.2, with the shifts of Ehrig–Tubbenhauer–Wedrich,
+Definition 3.3: the normalization in which the complexes are invariant under first Reidemeister
+moves (their Remark 3.8), in which the favourite summand of every crossing complex lies in cochain
+degree `0`. The movie calculation of §5.4 uses this normalization and not the alternative of their
+Remark 3.8, which shifts under first moves and is invariant under fork slides. Since every crossing
+factor of a simple resolution lies in cochain degree `0`, the identification
+`a ⊗ b ↦ (−1)^(|a||b|) a ⊗ b` of their Koszul convention (their Convention 3.1) with that of the
+Conventions (§1.2) acts on simple resolutions by `+1`; the restriction of a chain map to simple
+resolutions is the same in both conventions, and the foams of their Lemmas 3.18–3.19 and the
+computations of their Lemmas 4.12–4.20 apply with no change of sign.
+
+*Needs:* §§1.2, 2.2, 4.2.
 
 **Checks.**
 - At `N = 2` the favourite coloring is `{λ₁} = {1}` on `1`-labelled strands and `{1, −1}` on
   `2`-labelled strands; at a `(1, 1)` crossing both strands are colored `{1}`, and the summand is the
   colored oriented smoothing in degree `0`.
+- *Odd summands.* At `N = 2` number the two crossings of the positive Hopf link diagram. On the
+  summand coloring the two components `{λ₁}` and `{λ₂}`, both crossing factors are merge–split webs
+  in cochain degree `1`, so renumbering the crossings acts there by `(−1)^(1·1) = −1`, and so does
+  the identification of Koszul conventions. On the simple resolution, where both components are
+  colored `{λ₁}` and both crossing factors lie in cochain degree `0`, each acts by `+1`. Reorderings
+  act trivially on simple resolutions, not on every summand of the splitting.
 
 ### 4.4 Normalization of the Reidemeister equivalences
 
@@ -1303,7 +1323,7 @@ owns `τ` and its proof of the Milnor conjecture, a second route beside §9.3.
 | EquivariantGlNLinkHomology, Conventions 2–6, §§1.1, 1.3 | The universal ring, specializations as monic polynomials, grading, Koszul and reordering conventions, split separable polynomials and the split decomposition of circle algebras | Conventions, Layer 0, §4.1 |
 | EquivariantGlNLinkHomology, §1.5 | Additive envelopes and their Karoubi completion with planar insertion and scalar change, complexes with totalized insertion, Gaussian elimination, homology functors | Layer 1 |
 | EquivariantGlNLinkHomology, §§2.1–2.3, 3.1–3.2 | Colored tangle diagrams, crossing complexes, colored tangle complexes and homology `KhR_N`, integral Reidemeister equivalences up to homotopy, invariance | Layers 2–3 |
-| EquivariantGlNLinkHomology, §§5.1–5.2 | Idempotent colorings, splitting of crossing and tangle complexes, diagonality of Reidemeister equivalences | Layer 4 |
+| EquivariantGlNLinkHomology, §§5.1–5.2 | Idempotent colorings, splitting of crossing and tangle complexes, diagonality of Reidemeister equivalences, for split separable polynomials | Layer 4 |
 | EquivariantGlNLinkHomology, Conventions 7–8, §§1.2, 1.4, 4.1–4.2, 5.3–5.4, 6.1–6.3, Layer 7 | Knots in `S³`, normalizations, changes of variable, the rank-two layer, mirror and reduced homology, the generalized Lee theorem and its generators, the quantum filtration, spectral sequences, generic deformations, the filtration invariants `j_r`, `s̃_{P,α}`, `s_P^{(m)}`, `ℷ_N` | Layer 9 |
 | [DGAInfinity, §§1.2, 5.2, 5.4](../DGAInfinity/README.md) | DG categories, functors and natural transformations, tensor products of DG categories, shift and additive closures, one-sided twisted objects, `H⁰` | §1.2 |
 | [KhovanovHomology, §§1.6, 1.8, 3.6–3.7](../KhovanovHomology/README.md) | Open models of tangle diagrams, local planar calculus, formal complexes and closed evaluation | Layers 2, 7 |
