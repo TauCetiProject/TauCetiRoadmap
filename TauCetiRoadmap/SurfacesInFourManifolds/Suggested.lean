@@ -27,6 +27,9 @@ closed codimension-two submanifold is an embedding of `S × ℝ²` whose restric
 the submanifold.
 
 Headline results of the README not stated here, and the carrier each lacks at the pins:
+- neat tubes (§2.2), products along the boundary collar and unique up to isotopy through neat
+  tubes, which need GeometricTopology 1.1's smooth collars of a manifold with boundary: Tau
+  Ceti's collar data `TauCeti.IsCollar` are topological;
 - the normal Euler number and its identifications with `⟨e(ν), [Σ]⟩` and `Q_W([Σ], [Σ])`
   (§§3.1, 3.3): its definition counts the zeros of a transverse normal section, whose existence is
   itself a theorem, and Tau Ceti has no comparison between `TauCeti.Manifold.Orientation` and
@@ -36,8 +39,15 @@ Headline results of the README not stated here, and the carrier each lacks at th
   `TauCeti.SmoothEmbedding.normalSpaceFiberBundle`, but homotopy classes of framings of a vector bundle and relative Euler classes have no carrier;
 - the relative normal Euler number and its linking-number formula (§3.2), which need relative
   Euler classes and the linking numbers of GeometricTopology 4.1;
+- parallel copies (§4.2): for a framed tube `F` the copy at `p` is `x ↦ F.tube (x, p)`, and
+  copies at distinct points are disjoint by injectivity of the tube, but their uniqueness up to
+  isotopy goes through homotopy classes of framings, and the null-homologous union of `j`
+  oppositely oriented pairs needs a homological orientation of a disjoint union; neither has a
+  carrier;
 - gluing and cutting of pairs (§§6.3–6.4), which need GeometricTopology 1.3's smooth structure on
-  a manifold glued along boundary components.
+  a manifold glued along boundary components;
+- every neat surface in `D⁴` as a capped link cobordism (§7.2), which needs the capping of §6.2,
+  built on that gluing, and KhovanovHomology 7.1's link cobordisms.
 -/
 
 @[expose] public section
@@ -182,7 +192,8 @@ section Morse
 
 variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
-  {Y : Type*} [TopologicalSpace Y] [ChartedSpace H' Y]
+  {Y : Type*} [TopologicalSpace Y] [ChartedSpace H' Y] [IsManifold J ∞ Y] [T2Space Y]
+  [SecondCountableTopology Y]
   {k n : ℕ} {S : Type*} [TopologicalSpace S] [ChartedSpace (EuclideanHalfSpace (k + 1)) S]
   [CompactSpace S] [IsManifold (𝓡∂ (k + 1)) ∞ S]
 

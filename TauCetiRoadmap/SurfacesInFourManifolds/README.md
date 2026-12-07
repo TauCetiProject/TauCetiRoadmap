@@ -20,7 +20,7 @@ isotopies relative to the boundary, and pairs (four-manifold, surface) glued alo
   under `H¹(S, ∂S; ℤ)`; positive framings exist
   (extending a given boundary framing) exactly when the (relative) Euler class of the normal
   bundle vanishes in `H²(S; ℤ)` (in `H²(S, ∂S; ℤ)`). For surfaces in four-manifolds these
-  classes are the (relative) normal Euler numbers.
+  classes are the (relative) normal Euler numbers of the components.
 - *Normal Euler number and self-intersection.* For a closed surface `Σ` in an oriented
   four-manifold `W` the normal Euler number `e(Σ)` is the signed count of zeros of a transverse
   normal section, defined without an orientation of `Σ`. When `Σ` is oriented it is
@@ -302,9 +302,14 @@ strong condition: it forces transversality. Prove:
   (no boundary-preserving chart straightens a curve tangent to the boundary line into a ray that
   leaves it). Neatening replaces it by `t ↦ (t²(1 − t)² + εt(1 − t), t)`, whose boundary
   coordinate has derivative `ε` at `0` and `−ε` at `1`.
-- *Interior points of the boundary.* The inclusion of `[0, 1]` into `[0, 2]` is a smooth
-  embedding and does not satisfy the boundary condition, since `1` is a boundary point of the source mapped to an
-  interior point: neat surfaces cannot end in the interior.
+- *Interior points of the boundary.* The inclusion of the closed unit disc into the closed disc
+  of radius `2` is a smooth embedding and does not satisfy the boundary condition, since the
+  boundary circle of the source is mapped into the interior: neat surfaces cannot end in the
+  interior. At `(1, 0)` the charts `p ↦ (1 − |p|, arg p + 1)` of the small disc and
+  `p ↦ (2 − |p| + arg p, arg p + 1)` of the large one read the inclusion as the linear map
+  `(u₀, u₁) ↦ (u₀ + u₁, u₁)`. In dimension one the inclusion of `[0, 1]` into `[0, 2]` fails
+  both conditions: every chart sends the boundary point `1` of `[0, 1]` to `0`, every chart of
+  `[0, 2]` sends its interior point `1` to a nonzero point, and the normal form is linear.
 - *Pushed-in disc.* The flat disc `{(x₀, x₁, 0, 0) : x₀² + x₁² ≤ 1}` in `D⁴` is neat, meeting
   `S³` orthogonally along the unknot; the hemisphere
   `{(x₀, x₁, x₂, 0) : ‖x‖ = 1, x₂ ≥ 0}` lies in `∂D⁴` and violates the boundary condition.
@@ -573,7 +578,8 @@ section, the first statement below.
 - **Framed surfaces.** A surface with a framing, in particular the core of a framed tube, has
   `e = 0`: the first framing vector is a nowhere-zero
   section (Tau Ceti's `TauCeti.eulerClass_eq_zero_of_forall_ne_zero` in the oriented case).
-  Conversely, for oriented `Σ`, `e = 0` implies that the normal bundle is trivial (2.4).
+  Conversely, for oriented `Σ`, `e = 0` on every component implies that the normal bundle is
+  trivial (2.4).
 - **Parity.** `e(f)` is congruent modulo `2` to the mod-`2` self-intersection of the class of
   `Σ` in `H₂(W; ℤ/2)` when `W` is compact (3.3 with `ℤ/2` coefficients, where no orientation
   is needed).
@@ -683,9 +689,9 @@ mod-`2` fundamental class.
   compact neighbourhoods).
 - **Linking numbers as intersections.** For oriented neat surfaces `F`, `G` in `D⁴` with
   disjoint boundaries, transverse to each other, `F · G = lk(∂F, ∂G)` (Rolfsen, *Knots and
-  Links*, linking numbers). Route: `F · G` depends only on `∂F` and `∂G`, since replacing
-  `F` by `F'` with the same boundary changes it by the intersection of `G` with the closed
-  surface `F ∪ −F'` (after a collar adjustment), which is null-homologous because
+  Links*, Chapter 5, §D, linking numbers). Route: `F · G` depends only on `∂F` and `∂G`,
+  since replacing `F` by `F'` with the same boundary changes it by the intersection of `G`
+  with the closed surface `F ∪ −F'` (after a collar adjustment), which is null-homologous because
   `H₂(D⁴) = 0`; then compute with staggered pushed-in Seifert surfaces (GeometricTopology 4.3):
   `F` the Seifert surface `V` of `∂F` placed at radius `ρ` together with `∂F × [ρ, 1]`, and `G`
   equal to `∂G × [r, 1]` with `r < ρ` capped by a Seifert surface of `∂G` at radius `r`. The
@@ -1148,9 +1154,10 @@ AlgebraicTopology 6.3; DifferentialGeometry 5.1, 5.5b; Tau Ceti's link, knot cob
 
 ### 7.1 Morse position in products
 
-Section 7.1 is dimension-free. Let `Y` be a boundaryless manifold over `𝓡 n`, `Y × [0, 1]` with
-the structure of Layer 1.1, `h : Y × [0, 1] → [0, 1]` the projection, and `f : S → Y × [0, 1]` a
-compact neat submanifold of dimension `k + 1`, collared for the product collar, with
+Section 7.1 is dimension-free. Let `Y` be a Hausdorff, second countable manifold over a
+boundaryless model `J` of dimension `n`, as in Convention 1, `Y × [0, 1]` with the structure
+of Layer 1.1, `h : Y × [0, 1] → [0, 1]` the projection, and `f : S → Y × [0, 1]` a compact neat
+submanifold of dimension `k + 1`, collared for the product collar, with
 `∂₀S = f⁻¹(Y × {0})` and `∂₁S = f⁻¹(Y × {1})`.
 
 - **Morse position.** `f` is isotopic rel boundary to an embedding on which `h ∘ f` is a Morse
@@ -1182,7 +1189,7 @@ on 7.1 (Downstream consumers).
 - *Torus.* The standard torus movie (birth, split saddle, merge saddle, death) has `χ = 1 − 2 + 1
   = 0`; counting saddles positively would give `4`.
 - *Product.* The product cylinder `S₀ × [0, 1]` has no critical points and `χ(S) = χ(S₀)`.
-- *Higher dimension.* The standard `2`-sphere in `S⁴ × [0, 1]` (`k = 2`, `n = 4`), born as a
+- *Higher dimension.* The standard `2`-sphere in `S⁴ × [0, 1]` (`k = 1`, `n = 4`), born as a
   point and dying as a point, has `c₀ = c₂ = 1` and `χ = 2`.
 
 *Needs:* Layer 1.1, Layers 5–6; Tau Ceti `TauCeti.IsMorseOn`, `TauCeti.IsRegularValue`,
@@ -1418,7 +1425,7 @@ face structures, for the pieces with corners of 6.4).
   together, 6.3).
 - R. E. Gompf and A. I. Stipsicz, *4-Manifolds and Kirby Calculus*, GSM 20, AMS (1999):
   Proposition 1.2.3 (classes of `H₂` represented by embedded surfaces, 6.1).
-- D. Rolfsen, *Knots and Links*, Publish or Perish (1976): linking numbers, including as
-  intersection numbers in `D⁴` (3.3).
+- D. Rolfsen, *Knots and Links*, Publish or Perish (1976): Chapter 5, §D (linking numbers,
+  including as intersection numbers in `D⁴`, 3.3).
 - W. S. Massey, *Proof of a conjecture of Whitney*, Pacific J. Math. 31 (1969), 143–156: §2,
   Theorem (normal Euler numbers of non-orientable surfaces in `S⁴`, the Check of 3.1).
