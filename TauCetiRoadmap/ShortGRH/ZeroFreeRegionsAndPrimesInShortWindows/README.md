@@ -39,8 +39,8 @@ AnalyticNumberTheoryPartI, AnalyticNumberTheoryPartIII, ExplicitZetaBounds), and
 zero-density estimate of AnalyticNumberTheoryPartI §1.7 gives for the choice of `d` in 3.5: the choice for `β > 4/5`
 only. The statements of Layers 1–3 are the forms that the route uses. One of them, 2.2 (b), is derived from the
 expansion of the logarithmic derivative near the line one (RieszSumsOverPrimesAndExceptionalZeros §0.30b) and the
-classical zero-free region (ZerosOfLFunctions §6.4); the proofs of the others do not pass through the published
-theorems.
+classical zero-free region (ZerosOfLFunctions §6.4), and the proof of 2.2 (c) uses it; the proofs of the others do not
+pass through the published theorems.
 
 Layer 1 treats the L-functions of all characters: the functions with the pole removed and the quadratic twists (1.1),
 reflection (1.2), growth near `Re s = 1` (1.3) and the zero-free region (1.4). Layer 2 passes from zero-free regions
@@ -366,9 +366,9 @@ the line one and the classical zero-free region, without 1.3 and 1.4. Let `X ≥
 modulo `n`, `ℒ = log 2n ≤ log 2 + A log X`, and `|s − 1| ≤ 1/X`. RieszSumsOverPrimesAndExceptionalZeros §0.30b at
 `t = 0`, for the entire function `E_χ` (the function `F` of that section), gives an absolute `C` such that the zeros
 `w` of `E_χ` with `|w − 2| ≤ 3` have `Re w < 1` and number at most `Cℒ` with multiplicity. The left side of its
-statement (b) is, up to the sign `(−1)^{k+1}`, the `k`-th Taylor coefficient at `2` of
+statement (b) at each index `r ≥ 0` is, up to the sign `(−1)^{r+1}`, the `r`-th Taylor coefficient at `2` of
 `g = E_χ′/E_χ − Σ_{|w−2|≤3} m_w/(· − w)`, which is holomorphic on the open disc of radius `3` about `2` once its
-removable singularities are filled; so those coefficients are at most `Cℒ2^{−k}`, and as `|s − 2| ≤ 1 + 1/X ≤ 3/2`,
+removable singularities are filled; so those coefficients are at most `Cℒ2^{−r}`, and as `|s − 2| ≤ 1 + 1/X ≤ 3/2`,
 `|g(s)| ≤ 4Cℒ`. By ZerosOfLFunctions §6.4 at the modulus `n` (`dirichletLFunction_zeroFreeRegion`, with its constant
 `c₀`), every such `w` other than the exceptional zero `β₁` of a real `χ` has `Re w < 1 − c₀/log 6n`, as `|Im w| ≤ 3`;
 once `c₀/log 6n ≥ 2/X`, which holds for all large `X` depending on `A`, `|s − w| ≥ c₀/(2 log 6n)`. If `χ` is real, it
@@ -404,7 +404,8 @@ on the exclusion of Landau–Siegel zeros) also implies (c), since `m^k ≤ W^A 
 concerned; so does RieszSumsOverPrimesAndExceptionalZeros §1.7b (iii) (Linnik's theorem with its lower bound
 `π(x; a, q) ≥ c′x/(q^{7/4} log x)` for `x ≥ q^L`, with `c′` and `L` absolute, where `π(x; a, q)` counts the primes
 `p ≤ x` with `p ≡ a (mod q)`; it is applied with `q = m^k`, `a = 1` at `x = e^{U+W}` and compared with the trivial bound
-`π(e^U; 1, m^k) ≤ e^U`). That section rests on the same exclusion, through AnalyticNumberTheoryPartI §0.1.
+`π(e^U; 1, m^k) ≤ e^U`). Statement (iii) of that section keeps the factor of a possible exceptional pair, which it
+bounds through the effective gap of AnalyticNumberTheoryPartI §0.12, and its route does not use that exclusion.
 
 *Needs:* 1.1; RieszSumsOverPrimesAndExceptionalZeros §0.30b (Taylor coefficients of the logarithmic derivative);
 ZerosOfLFunctions §6.4 (The region for Hecke L-functions); Mathlib
@@ -995,8 +996,8 @@ On Tau Ceti's main branch, later than the revision pinned here:
   is the Kronecker character of a fundamental discriminant `D` with `|D| = f`: AnalyticNumberTheoryPartI §0.34a (used
   in 4.2 (d)).
 - The expansion of the logarithmic derivative near the line one, uniform in the modulus, for every Dirichlet
-  character: at most `C log(q(|t| + 2))` zeros in the disc of radius `3` about `2 + it`, and Taylor coefficients of
-  `E_χ′/E_χ` minus their contribution bounded by `C log(q(|t| + 2))2^{−k}`: RieszSumsOverPrimesAndExceptionalZeros
+  character: at most `C log(q(|t| + 2))` zeros in the disc of radius `3` about `2 + it`, and the `r`-th Taylor coefficient
+  of `E_χ′/E_χ` minus their contribution bounded by `C log(q(|t| + 2))2^{−r}`: RieszSumsOverPrimesAndExceptionalZeros
   §0.30b (used in 2.2 (b)).
 - The primitivity of `ψ·(·/d)` for primitive `ψ` modulo `q′` and an odd prime `d ∤ q′`: ClassicalArithmeticCompletion
   §§1.5–1.6 (used in 3.5 and 4.3).
