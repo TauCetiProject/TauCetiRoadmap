@@ -473,8 +473,9 @@ AutomorphicFormsOnReductiveGroups §0.6; and `ℋ(G, K; ℂ)` is the algebra `1_
 SmoothRepresentationsOfLocalGroups §SR.1.2, `∗` being the convolution for that measure; that section lets the double
 cosets act on `W^K` on the right, `[KgK]` acting there as the operator `π(1_{Kg⁻¹K})`.
 
-*Needs:* Mathlib `HeckeRing`, `IsHeckeTriple`; Tau Ceti `HeckeCosetModule.mul`, `HeckeCosetModule.instRingHeckeRing`,
-`DoubleCoset.multiplicity_def`, `LeftCosetModule`.
+*Needs:* AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants); Mathlib `HeckeRing`, `IsHeckeTriple`;
+Tau Ceti `HeckeCosetModule.mul`, `HeckeCosetModule.instRingHeckeRing`, `DoubleCoset.multiplicity_def`,
+`LeftCosetModule`.
 
 [ShortProof], `Lib/Adelic/Hecke/Basic.lean` (`New.levelSpace`, `New.heckeFun`, `New.heckeCoset`, `New.classAut`,
 `New.classSum`, `New.relIndex_mul_measure_inf`, `New.heckeFun_eq_sum`, `New.heckeFun_heckeFun`);
@@ -1651,6 +1652,13 @@ Let `E` be a CM field, `n ≥ 1`.
   the `a ∈ ℂ[G_f]` (1.4 (b)). For a right `K`-invariant test function `φ`,
   `φ^♭(g) = [K : K_φ]⁻¹∑_{k ∈ K/K_φ} φ(k⁻¹g)`, with `K_φ ⊂ K` an open subgroup under which `φ` is left invariant, is
   an element of `ℋ(G_f, K)`, equal to `φ` when `φ ∈ ℋ(G_f, K)`.
+- For a complex representation `ρ` of a group `G` and a subgroup `K`, the *level algebra* of `ρ` for `K` is the
+  subalgebra of the `a ∈ ℂ[G]` with `ρ(a)` preserving the `K`-fixed vectors, which it acts on through `ρ`; the
+  *universal level algebra* `𝔄(G, K)` is the intersection of the level algebras over all complex representations of
+  `G`. When `(K, G)` is a Hecke pair, as for a level `K` of `G_f`, it is the algebra `𝔄(G, K)` of 1.4 (b) over `ℂ`,
+  which `a ↦ a ⋆ 1_K` maps onto `ℋ(G, K; ℂ)` with kernel `𝔍_K`. Here *level algebra* names these subalgebras of the
+  group algebra; SmoothRepresentationsOfLocalGroups §SR.1.2 (Level algebras and the double-coset ring) uses the name for
+  the Hecke algebras of `K`-bi-invariant functions and of double cosets.
 - For a field `k`, `n ≥ 2` and a subset `∅ ≠ T ⊊ {1, …, n}` with coordinate projector `p_T`, `N_T(k) =
   {1 + p_T Z(1 − p_T) : Z ∈ M_n(k)}`. A test function `φ` on `G_f` is *cuspidal at the split place `w`* if for every such
   `T`, every `t ∈ GL_n(k_w)`, every map `ℓ : M_n(k_w) → GL_n(𝒪_w)` whose reduction is `Z ↦ (1 + p_T Z(1 − p_T))t`, and every
@@ -1667,10 +1675,10 @@ Let `E` be a CM field, `n ≥ 1`.
   a function `k` on `G_∞(s)`, the *orbital integral* is `I_γ(k ⊗ φ) = ∫_{Z_γ\G} (k ⊗ φ)(g⁻¹γg) dg` (1.1).
 - For a level `K`, `𝒜(V, l, K)` is `𝒜(V, e_l, K)` (5.1). For a type `e`, `G_f` acts by right translation on
   `𝒜(V, e)`, the forms of type `e` of all levels (5.1); right translation by `g ∈ G_f` maps the forms of level `K` to
-  forms of level `gKg⁻¹`, and `𝒜(V, e, K)` is the space of `K`-fixed vectors. Writing `π` for this representation,
-  `ℋ(G_f, K)` acts on `𝒜(V, e, K)`, `h` by `π(h)F = ∑_{gK} h(g)·F(·g)` (1.4 (a)). For a right `K`-invariant test
-  function `φ`, `π(φ)` maps `𝒜(V, e, K)` into `𝒜(V, e)`, and `e_K∘π(φ) = π(φ^♭)` on `𝒜(V, e, K)`, `e_K` the compact
-  mean (1.4); when `π(φ)` preserves `𝒜(V, e, K)` it is `π(φ^♭)` there.
+  forms right invariant under `gKg⁻¹` (5.1), and `𝒜(V, e, K)` is the space of `K`-fixed vectors. Writing `π` for
+  this representation, `ℋ(G_f, K)` acts on `𝒜(V, e, K)`, `h` by `π(h)F = ∑_{gK} h(g)·F(·g)` (1.4 (a)). For a right
+  `K`-invariant test function `φ`, `π(φ)` maps `𝒜(V, e, K)` into `𝒜(V, e)`, and `e_K∘π(φ) = π(φ^♭)` on
+  `𝒜(V, e, K)`, `e_K` the compact mean (1.4); when `π(φ)` preserves `𝒜(V, e, K)` it is `π(φ^♭)` there.
 
 **In standard terms.** For a level `K`, `ℋ(G_f, K)` is the Hecke algebra `1_K ∗ H(G_f) ∗ 1_K` of
 SmoothRepresentationsOfLocalGroups §SR.1.2 and, through `θ_V` (8.2), that of the level `θ_V(K)` of
@@ -2266,15 +2274,40 @@ finite set (AdelicAlgebraicGroups §3.5).
 quotients); AdelicAlgebraicGroups §3.5 (Algebraic heights); ArithmeticLocallySymmetricSpaces ALS.F.6 (Automorphic
 forms, constant terms and cusp forms).
 
-### 8.4 Hecke operators and the Hecke algebra
+### 8.4 Hecke operators, level algebras and the Hecke algebra
 
 The Hecke algebra of a level is the standard object in Layers 1–7: `ℋ(G_f, K)` is the double-coset ring of the Hecke
 pair `(K, G_f)` over `ℂ`, written as the algebra of the test functions invariant under `K` on both sides (1.4, 7.1),
 with its action on `K`-fixed vectors (1.4 (a); AutomorphicFormsOnReductiveGroups §0.6).
 SmoothRepresentationsOfLocalGroups §SR.1.2 identifies it with `1_K ∗ H(G_f) ∗ 1_K` for the Haar measure that gives
 `K` volume one, and on a smooth representation the operator of `h` is `v ↦ ∫ h(g)π(g)v dg` for that measure (1.4, In
-standard terms). The description of its elements by representatives in the group algebra, in which the formal proof
-is written, is 1.4 (b). This section states nothing further.
+standard terms). The description of its elements by representatives in the group algebra, through the universal level
+algebra of 7.1, in which the formal proof is written, is 1.4 (b).
+
+Let `G` be a group, `K ⊂ G` a subgroup, `𝔄(G, K) ⊂ ℂ[G]` the universal level algebra (7.1), `a ⋆ 1_K` the coset
+function of `a ∈ ℂ[G]` and `W^K` the `K`-fixed vectors of a complex representation `π` of `G` on `W` (1.4).
+
+(a) For `a ∈ ℂ[G]`, `a ∈ 𝔄(G, K)` if and only if `a ⋆ 1_K` is left `K`-invariant; `π(a)v = π(a ⋆ 1_K)v` for
+`v ∈ W^K`, the Hecke operator of 1.4; and an element of `𝔄(G, K)` acts by `0` on `W^K` for every complex
+representation if and only if `a ⋆ 1_K = 0`: 1.4 (b) and (a) over `ℂ`, whose arguments for these statements use only
+that `K` is a subgroup.
+
+(b) If `(K, G)` is a Hecke pair, `a ↦ a ⋆ 1_K` is a surjective homomorphism of unital algebras from `𝔄(G, K)` onto
+`ℋ(G, K; ℂ)`, whose kernel `𝔍_K` consists of the elements acting by `0` on `W^K` for every complex representation:
+1.4 (b) and (a) above. If `G` is locally profinite and `K` compact and open, `ℋ(G, K; ℂ)` is the algebra
+`1_K ∗ H(G) ∗ 1_K` of SmoothRepresentationsOfLocalGroups §SR.1.2 for the Haar measure with `vol(K) = 1`, and for
+smooth `π` the operator `π(a ⋆ 1_K)` on `W^K` is `v ↦ ∫ (a ⋆ 1_K)(g)π(g)v dg`; in the double-coset ring,
+`KgK = ⊔_i b_iK` acts by `v ↦ ∑_i π(b_i)v`, the operator on invariants of AutomorphicFormsOnReductiveGroups §0.6: 1.4,
+In standard terms.
+
+(c) For a level `K`, an endomorphism of the `K`-fixed vectors of a complex representation of `G_f` acting as an
+`a ∈ 𝔄(G_f, K)` is the operator `π(h)` of `h = a ⋆ 1_K ∈ ℋ(G_f, K)`, and every element of `ℋ(G_f, K)` is such an
+`h` (1.4 (b)). So the operators that the formal proof writes as the action of an `a ∈ 𝔄(G_f, K)` (7.12, 7.13) are the
+`π(h)`, and one that it writes as the action of an `a` of the level algebra of `𝒜(V, e)` for `K` (7.7, 7.10) is
+`π(φ^♭)` on `𝒜(V, e, K)`, `φ = a ⋆ 1_K` (7.1).
+
+*Needs:* 1.4, 7.1; SmoothRepresentationsOfLocalGroups §SR.1.2 (Level algebras and the double-coset ring);
+AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants).
 
 ### 8.5 Forms of parameter `l` and cusp forms with a discrete series at infinity
 
@@ -2581,7 +2614,7 @@ globalization and actual discrete occurrences).
 - Weil's convergence criterion for unitary pairs: ThetaKernelsForUnitaryDualPairs §5.7a (4.3, In standard terms).
 - Automorphic forms, constant terms, cusp forms, their rapid decay and finite dimension, and the cuspidal spectrum:
   ArithmeticLocallySymmetricSpaces ALS.F.6 (Automorphic forms, constant terms and cusp forms) (5.1, 5.4, 8.3, 8.5).
-- Hecke operators on invariants: AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants) (1.4);
+- Hecke operators on invariants: AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants) (1.4, 8.4);
   discrete series: its §2.4 (Temperedness, discrete series and Langlands quotients) (8.5); cuspidal automorphic
   representations and their multiplicities: its §4.2 (Cuspidal globalization and actual discrete occurrences) (8.5,
   8.8); algebraic modular forms with their coefficient action, and their automorphic realisation: its §7.4 (Algebraic

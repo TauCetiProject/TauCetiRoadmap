@@ -90,7 +90,8 @@ structure FramedSpace (E : Type*) [Field E] [NumberField E] [IsCMField E] {n : �
 is `a ∈ GL_n(E)` with `a*Ja = J′`. Moreover `a` and an element `g` of `G(s)`, an adelic matrix
 that preserves the sign form (3.2 (c)), can be chosen with `x′ = a⁻¹xg` and
 `x⁻¹(aγa⁻¹)x = g(x′⁻¹γx′)g⁻¹` for every `γ ∈ U(J′)(E⁺)`; so the rational points of `V` and `V′`
-are conjugate in `G(s)`. The README derives it from Landherr's theorem for hermitian spaces
+are conjugate in `G(s)`. The last identity is a consequence of `x′ = a⁻¹xg`, and holds for every
+`γ ∈ GL_n(E)`. The README derives it from Landherr's theorem for hermitian spaces
 (HermitianFormsAndLattices §3.1), without the 5040 condition under which 3.3 states it. -/
 theorem FramedSpace.landherr {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
     {s : Fin n → ℤˣ} (V V' : FramedSpace E s) :
