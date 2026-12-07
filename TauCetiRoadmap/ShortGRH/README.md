@@ -144,15 +144,15 @@ chains of `m` theta lifts between definite spaces `X₀, …, X_m`, restricted t
 `Y_m` of `X_m`. Through the theta kernels these chains are written with derivatives at the origin of
 theta functions of lattices with complex multiplication by `K`, whose sizes are bounded through
 `s_∞`. At a prime `p` that does not split in `K`, the composite lift is divisible, on a sublattice
-of integral source forms of controlled colength, by `p` to an exponent, the gain, less a controlled
-loss. The gain times `2 log p` is `m` times the part at `p` (the terms `n = p^e`) of
-`Σ_{τ ∈ Φ_a} s_fin(a, τ) + k·Σ_σ s_fin(κ(σ), σ)`: each lift contributes the prime sums at order `a`
-at the `a`-places and, `k` times, at order `κ(σ)` at every place `σ`. Multiplying by the inverse of
-the guaranteed divisibility, a rational number, keeps the forms integral and makes them shorter.
-Each lift is charged `s_∞(a)` for its derivative of order `a`, which exceeds the expected value
-`s_main` by about `a·log(κ̄·M·rd_E/2π)`: the constant `γ − Re (L′/L)(1, χ_K)` in `Ω` cancels against
-`c₁`, and the level `N`, a prime, is chosen so that `a·log N` compensates the excesses of the `m`
-lifts.
+of the integral source forms whose elementary divisors have controlled total valuation, by `p` to an
+exponent, the gain, less a controlled loss. The gain times `2 log p` is `m` times the part at `p`
+(the terms `n = p^e`) of `Σ_{τ ∈ Φ_a} s_fin(a, τ) + k·Σ_σ s_fin(κ(σ), σ)`: each lift contributes
+the prime sums at order `a` at the `a`-places and, `k` times, at order `κ(σ)` at every place `σ`.
+Multiplying by the inverse of the guaranteed divisibility, a rational number, keeps the forms
+integral and makes them shorter. Each lift is charged `s_∞(a)` for its derivative of order `a`,
+which exceeds the expected value `s_main` by about `a·log(κ̄·M·rd_E/2π)`: the constant
+`γ − Re (L′/L)(1, χ_K)` in `Ω` cancels against `c₁`, and the level `N`, a prime, is chosen so that
+`a·log N` compensates the excesses of the `m` lifts.
 
 Theorem A says that the source is spanned by integral forms whose normalised images have lifts of
 squared norm at most `exp(main − m·rem + f·a·(log b)⁴)` for every translate by an element of `Ḡ`
@@ -234,15 +234,30 @@ comparison layer (below) has a pointer only where `[ShortProof]` proves one of i
 A `*Proof route:*` paragraph after the method line derives a statement from earlier sections and
 from theorems of other roadmaps when the statement is a consequence of such a theorem; that
 derivation is the proof the roadmap asks for, and the method line records how `[ShortProof]` proves
-the statement. A paragraph headed **In standard terms** after a statement gives its result on the
-standard objects of the literature, or names a standard theorem that implies it; it creates no
-dependency. Every roadmap of the family except DeterminantsOfThetaLiftChains and
-PairsOfFramesAtOnePlace ends with a layer titled *Comparison with the standard theory*, which
-relates the objects of the route to the standard ones and states results
-of the roadmap on the standard objects. Its sections carry `*Origin:*`, in place of the method line a
-paragraph that gives the proof (`*Proof route:*`; `*Route:*` or `*Method:*` in some roadmaps), and
-`*Needs:*`; a section has a pointer only where `[ShortProof]` proves one of its statements
-(SecondMomentsOfPoincareSeries §6.4). The umbrella of the family leaves these layers out, except
+the statement. A section outside the comparison layer (below) may also state results that
+`[ShortProof]` does not prove, among them identifications of objects of the route with standard ones
+in the layers that introduce the objects (ThetaFunctionsAndUnitsOfCMLattices §1.4 (g),
+IntegralRepresentationsOfGeneralLinearGroups §2.1 (f)); its `*Origin:*` gives their form (after
+their letters, unless it is the form of the whole section), a `*Proof route:*` after the method line
+proves them, and the pointer names where `[ShortProof]` proves the other statements of the section.
+A paragraph headed **In standard terms** after a statement gives its result on the standard objects
+of the literature, or names a standard theorem that implies it; it creates no dependency. Every
+roadmap of the family except DeterminantsOfThetaLiftChains and PairsOfFramesAtOnePlace ends with a
+layer titled *Comparison with the standard theory*, which relates the objects of the route to the
+standard ones and states results of the roadmap on the standard objects. Its sections that state
+something carry `*Origin:*`, in place of the method line a paragraph that gives the proof
+(`*Proof route:*`; `*Route:*` or `*Method:*` in some roadmaps), and `*Needs:*`; a section has a
+pointer only where `[ShortProof]` proves one of its statements (SecondMomentsOfPoincareSeries §6.4).
+Where a roadmap makes a comparison in its earlier layers, or takes it from another roadmap, the
+section of this layer on that comparison may be an index
+(OneSidedPrimeSumBoundsAndAdmissibleData §7.3, CompositeThetaLiftsAndShortForms §6.1,
+AdelicUnitaryGroupsAndAlgebraicModularForms §§8.1, 8.4, SecondMomentsOfPoincareSeries §6.1,
+AbelianSchemesWithThetaStructuresAndTheirCohomology §10.5,
+IntegralRepresentationsOfGeneralLinearGroups §§7.1, 7.9): it states nothing of its own and gives no
+proof, but lists the statements, of earlier sections or of other roadmaps, and the paragraphs
+**In standard terms** that make the comparison. Such a section may carry an `*Origin:*` that
+describes the comparison, a `*Needs:*` line that names the statements it lists and a
+`*Proof route:*` that only names them. The umbrella of the family leaves these layers out, except
 for a section that a section of an earlier layer needs, with what it needs in turn.
 CrystallineRepresentationsAndKisinModules identifies its objects with the standard ones in the
 sections that study them, and its comparison layer gathers these identifications under the numbers
@@ -295,10 +310,10 @@ divisibility of derivatives of theta functions, the upper bound, the spanning th
 lower bound.
 
 - [**One-sided prime sum bounds and admissible data**](OneSidedPrimeSumBoundsAndAdmissibleData/README.md):
-  the one-sided criterion for a zero-free half-plane; colengths, heights and twisted lattices; the
-  admissible data (fields, places, sizes, level and twists) and their existence; the prime sums;
-  the statements of Theorems A and B (Theorem C is stated with its proof in
-  DeterminantsOfThetaLiftChains §6.3); the main inequality, the one-sided bound and the passage
+  the one-sided criterion for a zero-free half-plane; bounds for quotients of modules, heights and
+  twisted lattices; the admissible data (fields, places, sizes, level and twists) and their
+  existence; the prime sums; the statements of Theorems A and B (Theorem C is stated with its proof
+  in DeterminantsOfThetaLiftChains §6.3); the main inequality, the one-sided bound and the passage
   from it to the end theorems.
 - [**Divisibility of derivatives of theta functions of CM lattices**](DivisibilityOfThetaDerivatives/README.md):
   the field `E` and its characters; the formal group and the exponential factor of the theta
@@ -376,10 +391,10 @@ library and from other roadmaps.
   orbital integrals, the Flensted-Jensen-type functions, the local theta correspondence at real
   places in the form used.
 - [**Integral representations of general linear groups**](IntegralRepresentationsOfGeneralLinearGroups/README.md):
-  polynomial representations of GL(n) over rings (minor-product bases, Gram matrices over the
-  integers, duals, hook-number denominators), and GL(n) over finite and local fields (Iwahori-level
-  statements, Green's characters, Shintani descent in the form used, Hecke algebras over valuation
-  rings).
+  Weyl and dual Weyl modules of GL(n) over rings in the polynomial model (bases of products of
+  minors, Gram matrices over the integers, duals, hook-number denominators), and GL(n) over finite
+  and local fields (Iwahori-level statements, Green's characters, Shintani descent in the form used,
+  Satake's formula on exponents, chains of roots of the Hecke polynomial of a spherical vector).
 - [**Roadmap: Galois representations of unitary eigenforms**](GaloisRepresentationsOfUnitaryEigenforms/README.md):
   Galois representations attached to eigenforms on definite unitary groups as the route constructs
   and uses them: base change between unitary groups, attachment through characteristic polynomials
