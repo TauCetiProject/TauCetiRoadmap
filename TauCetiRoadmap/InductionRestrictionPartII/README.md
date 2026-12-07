@@ -170,7 +170,7 @@ by the inclusion `T ∩ [F,F] ⊆ T`; its kernel is `((R ∩ [F,F])[F,T])/[F,T]`
 centrality. The only IG.3.4 inputs here are the section-cocycle class map and universal
 coefficients; neither the oriented Schur-cover comparison nor the reduced covers enter this
 argument. The stem-surjectivity corollary applies to arbitrary central stem extensions,
-including infinite ones. *Needs:* IG.3.4 *Commutators of lifts and the class map of a central extension*; Mathlib `groupHomology.map`, `Abelianization`, `Abelianization.map`,
+including infinite ones. *Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *Commutators of lifts and the class map of a central extension*; Mathlib `groupHomology.map`, `Abelianization`, `Abelianization.map`,
 `commutator`.
 
 *Source.* Löh, *Group Cohomology*, Theorem 3.2.12 (Hochschild–Serre spectral sequence), p. 123,
@@ -328,7 +328,7 @@ law. If `x²=1`, specialize to `n=2` and use the unit-cycle boundary. Swapping t
 `z` gives the power law in the second variable. This proof uses no finiteness hypothesis, chosen
 cover, universal coefficient sequence or calculation of the homology of a torus.
 
-*Needs:* IG.3.4 *Commutators of lifts and the class map of a central extension*; Mathlib's
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *Commutators of lifts and the class map of a central extension*; Mathlib's
 `groupHomology.d₃₂_single`, `groupHomology.boundaries₂` and `groupHomology.H2π_eq_iff` in
 `RepresentationTheory/Homological/GroupHomology/LowDegree.lean`. The same file's
 `groupHomology.d₂₁_single` verifies that `z(x,y)` is a cycle when `xy=yx`. Subtraction, finite sums and
@@ -364,7 +364,7 @@ The characterizing existence and uniqueness hold for any extension whose project
 injective on the conjugacy class of the given element `e`, assuming its image is conjugate to
 `c₀`. The supplied reduced cover satisfies this class-injectivity hypothesis over `c`.
 
-*Needs:* IG.3.4 *Conjugacy classes lift bijectively*.
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *Conjugacy classes lift bijectively*.
 
 *Source.* Wood, *Nonabelian Cohen–Lenstra moments* (2019), Definition 3.1 p.388 and Lemmas 3.3–3.4
 p.390 (PDF pp.12,14).
@@ -408,7 +408,7 @@ quotient `M(G) → M(G,c)` read through `τ_c`. Exactness at `M(G)` of the five-
 identifies the image of `H₂(S_c,ℤ)` with its kernel `Q_c`. Functoriality alone gives only the inclusion
 of the image in `Q_c`.
 
-*Needs:* IG.3.4 *Reduced Schur covers* and *Commutators of lifts and the class map of a central extension*; RS.0.1 (exactness at `M(G)`); `groupHomology.map` (Mathlib).
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *Reduced Schur covers* and *Commutators of lifts and the class map of a central extension*; RS.0.1 (exactness at `M(G)`); `groupHomology.map` (Mathlib).
 
 *Source.* Ellenberg–Venkatesh–Westerland, *Homological stability for Hurwitz spaces and the
 Cohen–Lenstra conjecture over function fields, II* (2012), withdrawn preprint, §7.3, paragraph after
@@ -445,7 +445,7 @@ to all `U`.
 *Proof sketch.* Use centrality of h,h′, the homomorphism law for `W_α` and additivity of the degree
 permutation. The inverse unit supplies the inverse homomorphism.
 
-*Needs:* IG.3.5 *The discrete action of units* and *The cyclotomic twist of a set*; IG.3.4 *The universal marked extension* and *The class degree map*.
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.5 *The discrete action of units* and *The cyclotomic twist of a set*; InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *The universal marked extension* and *The class degree map*.
 
 *Source.* Liu–Wood–Zureick-Brown, *A predicted distribution for Galois groups of maximal unramified
 extensions* (2024), §12, published version pp. 104–105; arXiv v2 pp. 46–48.
@@ -467,7 +467,7 @@ residues and class permutations are determined at that level; apply the coordina
 general marked central model, assume explicitly that every element of its kernel is killed by |G|.
 This gives the same exponent bound for its cover. The reduced-multiplier case uses the annihilation bound `groupHomology.natCard_nsmul_eq_zero` of Tau Ceti.
 
-*Needs:* IG.3.5 *The discrete action of units*; Tau Ceti `groupHomology.natCard_nsmul_eq_zero`, which supplies the kernel exponent bound.
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.5 *The discrete action of units*; Tau Ceti `groupHomology.natCard_nsmul_eq_zero`, which supplies the kernel exponent bound.
 
 *Source.* Wood, *An algebraic lifting invariant of Ellenberg, Venkatesh, and Westerland* (2021),
 author copy, Remark 4.1, author PDF p.8.
@@ -494,7 +494,7 @@ the lattice slice is invariant.
 Membership records both the coordinate lower bound and exact total sum. Every power
 permutation preserves the slice, and `K_{n,≥M}⟨−1⟩` is its preimage under the twisted degree map.
 
-*Needs:* IG.3.5 *The discrete action of units* and *The cyclotomic twist of a set*; IG.3.4 *The universal marked extension* and *The class degree map*.
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.5 *The discrete action of units* and *The cyclotomic twist of a set*; InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *The universal marked extension* and *The class degree map*.
 
 *Source.* Liu–Wood–Zureick-Brown, *A predicted distribution for Galois groups of maximal unramified
 extensions* (2024), §12, published version pp. 104–105; arXiv v2 pp. 46–48.
@@ -520,7 +520,7 @@ The lattice consists precisely of q-fixed degree vectors. Identify it with integ
 functions on the native orbit quotient `D/⟨q⟩`, so evaluation at the orbit of `d` gives `m(d)`.
 Under this identification total degree is `Σ_O |O|m_O`, rather than the unweighted sum.
 
-*Needs:* IG.3.5 *The discrete action of units* and *The cyclotomic twist of a set*; RS.3.3.
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.5 *The discrete action of units* and *The cyclotomic twist of a set*; RS.3.3.
 
 *Source.* Liu–Wood–Zureick-Brown (2022 preprint), §12, paragraph before Proposition 12.7, arXiv v2
 PDF p.50.
@@ -552,7 +552,7 @@ The API:
   permutation.
 - The `n,≥M` image is independent of the choice of torsor generator.
 
-*Needs:* IG.3.5 *The discrete action of units* and *The cyclotomic twist of a set*; RS.3.3.
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.5 *The discrete action of units* and *The cyclotomic twist of a set*; RS.3.3.
 
 *Source.* Liu–Wood–Zureick-Brown, *A predicted distribution for Galois groups of maximal unramified
 extensions* (2024), §12, published version pp. 104–105; arXiv v2 pp. 46–48.
@@ -602,7 +602,7 @@ projected square is one.
 
 *Proof sketch.* Project `X²` to `x²=1`; apply centrality of the kernel.
 
-*Needs:* IG.3.4 *Reduced Schur covers*.
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *Reduced Schur covers*.
 
 *Source.* Wood, *Nonabelian Cohen–Lenstra moments* (2019), §4.1, Proposition 4.1, equation (6),
 Remark 4.2, printed pp.400–401 (PDF pp.24–25).
@@ -633,7 +633,7 @@ The API:
 - Compatibility: the domain first requires `δ(m)=[g]`; incompatible fibers are
   empty before this obstruction is considered.
 
-*Needs:* RS.4.1; IG.3.4 *The universal marked extension* and *The class degree map*; `TauCeti.ElementaryTwoQuotient` (Tau Ceti);
+*Needs:* RS.4.1; InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *The universal marked extension* and *The class degree map*; `TauCeti.ElementaryTwoQuotient` (Tau Ceti);
 `TauCeti.elementaryTwoQuotientMk_mul` (Tau Ceti).
 
 *Source.* Wood, *Nonabelian Cohen–Lenstra moments* (2019), §4.1, Proposition 4.1, equation (6),
@@ -663,7 +663,7 @@ projection `g` and degree `m`, not the set of formal solutions of the displayed 
 each chosen class representative represents its indexed inertia class. A q-unit is obtained from
 coprimality with the chosen common exponent of the cover and base.
 
-*Needs:* RS.4.2; IG.3.5 *The discrete action of units* and *The cyclotomic twist of a set*; `powMonoidHom` (Mathlib).
+*Needs:* RS.4.2; InverseGaloisAndArithmeticFundamentalGroups §IG.3.5 *The discrete action of units* and *The cyclotomic twist of a set*; `powMonoidHom` (Mathlib).
 
 *Source.* Wood, *Nonabelian Cohen–Lenstra moments* (2019), §4.1, Proposition 4.1, equation (6),
 Remark 4.2, printed pp.400–401 (PDF pp.24–25).
@@ -853,7 +853,7 @@ Use `AddCommGroup.zmodModule` with the proved identity `2·u=0` to give the exis
 `Additive(G^ab)` its `F₂`-module structure. The class map on binary coordinates retains the basis values
 of `δ`; this construction preserves the existing group operations.
 
-*Needs:* IG.3.4 *The universal marked extension* and *The class degree map*; `Abelianization` (Mathlib).
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *The universal marked extension* and *The class degree map*; `Abelianization` (Mathlib).
 
 *Source.* Wood, *Nonabelian Cohen–Lenstra moments* (2019), §4.1, Proposition 4.1, equation (6),
 Remark 4.2, printed pp.400–401 (PDF pp.24–25).
@@ -1174,7 +1174,7 @@ The edge isomorphism sends the inclusion-induced image of `z∈M(H)` to the nati
 `z`. This identifies the map as well as the two abstract groups. The vanishing relation conclusion
 also permits any subset whose elements square to the identity.
 
-*Needs:* IG.3.4 *Commutators of lifts and the class map of a central extension* and *The reduced Schur multiplier*; RS.1.1; RS.0.3 (`multiplier_hallPart`) and IG.3.4 *Coprime semidirect products and admissible inertia*; `M(C₂)=0` (Mathlib `Rep.FiniteCyclicGroup.groupHomologyIsoEven`).
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *Commutators of lifts and the class map of a central extension* and *The reduced Schur multiplier*; RS.1.1; RS.0.3 (`multiplier_hallPart`) and InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *Coprime semidirect products and admissible inertia*; `M(C₂)=0` (Mathlib `Rep.FiniteCyclicGroup.groupHomologyIsoEven`).
 
 *Source.* Ellenberg–Venkatesh–Westerland, *Homological stability for Hurwitz spaces and the
 Cohen–Lenstra conjecture over function fields, II* (2012), withdrawn preprint, Example 9.3.2, arXiv
@@ -1193,7 +1193,7 @@ function `κ_E(x,−):C_G(x)→A` is a group homomorphism.
 *Proof sketch.* Choose product lifts and expand [X,YZ]; the two kernel commutators are central, so
 conjugation terms disappear.
 
-*Needs:* IG.3.4 *Commutators of lifts and the class map of a central extension*.
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *Commutators of lifts and the class map of a central extension*.
 
 *Source.* Wood, *Nonabelian Cohen–Lenstra moments* (2019), §2.3 p.387; Table 2 p.419; Appendix
 opening p.420 (PDF pp.11,43–44).
@@ -1218,7 +1218,7 @@ inside `A`, by injectivity of the kernel inclusion. The representatives lie in `
 every class in `c`, the sets `T_d` generate the actual centralizers in `G`, and the chosen lifts
 project to their indexed elements.
 
-*Needs:* IG.3.4 *Commutators of lifts and the class map of a central extension* and *Conjugacy classes lift bijectively*; RS.6.2.
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *Commutators of lifts and the class map of a central extension* and *Conjugacy classes lift bijectively*; RS.6.2.
 
 *Source.* Wood, *Nonabelian Cohen–Lenstra moments* (2019), §2.3 p.387; Table 2 p.419; Appendix
 opening p.420 (PDF pp.11,43–44).
