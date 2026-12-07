@@ -2129,7 +2129,7 @@ is a finite combination `c = Σ_L c_L L` of words in the `s` with `Σ_L c_L Π_{
 `Σ_L c_L T_i(L)` kills every element of `ℂ_ℓ ⊗ V_i` of Hodge–Tate weight `u`, for every `i`.
 
 *Needs:* CrystallineRepresentationsAndKisinModules §3.1 (crystallinity, linear Frobenius, Hodge–Tate jumps),
-§7.2(g) (the auxiliary `B_max` criterion); PadicPeriodRings §§6.1–6.3, 7.1–7.4 (invariants and the crystalline
+§7.2(g) (the auxiliary `B_max` criterion); PadicPeriodRings §§6.1, 7.2–7.3 (invariants and the crystalline
 comparison-map predicate).
 
 [ShortProof], `Lib/Shimura/Eigenspace` (`New.Variety.IsEigenQuotient`, `New.Variety.exists_isEigenQuotient`,
@@ -2619,7 +2619,7 @@ and jumps and Fontaine's structured period theory.
 *Proof route:* By 9.8 (b), `ρ|_{D_A}` satisfies the comparison-map predicate. After choosing the finite
 coefficient model `ρ_L` below, reflect this predicate along `L⊆ℚ̄_ℓ` using
 CrystallineRepresentationsAndKisinModules §7.2(f). For the finite-dimensional continuous `ℚ_ℓ`-representation
-`ρ_L`, PadicPeriodRings §§7.1–7.4 identifies it with the dimension equality in (a).
+`ρ_L`, PadicPeriodRings §7.3 identifies it with the dimension equality in (a).
 CrystallineRepresentationsAndKisinModules §7.2(g) identifies the auxiliary `B_max` criterion used by the route
 without choosing a coefficient field in the definition. For the finite-dimensional period and operator comparisons,
 `GL_m(ℚ̄_ℓ)` is the countable union of the closed subgroups `GL_m(L)`, `L` finite over `ℚ_ℓ`; by
@@ -2665,7 +2665,7 @@ in the convention of CrystallineRepresentationsAndKisinModules §7.3 (b), in whi
 another finite extension of `ℚ_ℓ`, and they depend on `(e, j)` and `g` only through `ι_ℓ^{−1}∘g^{−1}∘e|_E`.
 Conversely, (a)–(c) give (b) and (c) of 9.8.
 
-*Needs:* PadicPeriodRings §§6.1–6.3, 7.1–7.4 (invariants, the crystalline predicate and its finite-dimensional
+*Needs:* PadicPeriodRings §§6.1, 7.2–7.3 (invariants, the crystalline predicate and its finite-dimensional
 characterization); 9.7, 9.8; CrystallineRepresentationsAndKisinModules §3.1 (crystallinity, linear Frobenius,
 Hodge–Tate jumps);
 CrystallineRepresentationsAndKisinModules §7.2 (Crystalline representations), §7.3 (Hodge–Tate jumps), §7.4 (The
@@ -2777,7 +2777,7 @@ finite type (in 5.4), `AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_valu
   continuous Galois action (10.10): EtaleCohomologyFoundations §F.4.5 (Rational realization and finite-dimensional
   cohomology), §F.4.6 (Continuous actions and finite-level operation comparison).
 - The crystalline comparison-map predicate, including its general coefficient domain (Conventions, 9.7, 9.8,
-  10.11): PadicPeriodRings §§6.1–6.3, 7.1–7.4.
+  10.11): PadicPeriodRings §§6.1, 7.2–7.3.
 - The comparison of crystallinity through `B_max`, the linear Frobenius and Hodge–Tate jumps with Fontaine's theory
   (Conventions, 10.11): CrystallineRepresentationsAndKisinModules §7.2 (Crystalline representations), §7.3 (Hodge–Tate
   jumps), §7.4 (The linear Frobenius and the Weil–Deligne representation); the descent of representations over `ℚ̄_ℓ`

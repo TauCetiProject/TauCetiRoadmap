@@ -104,7 +104,7 @@ Adeles, CM types and the `5040` condition are those of AdelicUnitaryGroupsAndAlg
 modular forms, their weights, the finite adelic unitary groups and levels are those of
 AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 3.1, 6.1; Hecke operators at split places and sphericity are those of
 WeilRepresentationsOnBanachSpacesOfData §9.2. Crystalline means the algebraic comparison-map predicate of
-PadicPeriodRings §§7.1–7.4, pulled back along each local datum as in CrystallineRepresentationsAndKisinModules §3.1;
+PadicPeriodRings §7.3, pulled back along each local datum as in CrystallineRepresentationsAndKisinModules §3.1;
 potentially crystalline means this holds over one finite extension of the local base. These predicates apply
 directly to `ℚ̄_ℓ`-representations without finite `ℚ_ℓ`-dimension, continuity or a chosen coefficient-field model
 as definitional hypotheses. Their equivalence with the route's `B_max` conditions is
