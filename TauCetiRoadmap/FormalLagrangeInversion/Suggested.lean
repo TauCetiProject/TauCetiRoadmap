@@ -1,48 +1,52 @@
-module
-
-public import Mathlib.Algebra.BigOperators.Finprod
-public import Mathlib.Combinatorics.Enumerative.Catalan.Basic
-public import Mathlib.Combinatorics.SimpleGraph.Acyclic
-public import Mathlib.Data.List.Rotate
-public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-public import Mathlib.LinearAlgebra.Matrix.SchurComplement
-public import Mathlib.RingTheory.Binomial
-public import Mathlib.RingTheory.LaurentSeries
-public import Mathlib.RingTheory.MvPowerSeries.Derivative
-public import Mathlib.RingTheory.MvPowerSeries.Substitution
-public import Mathlib.RingTheory.PowerSeries.Binomial
-public import Mathlib.RingTheory.PowerSeries.Catalan
-public import Mathlib.RingTheory.PowerSeries.Derivative
-public import Mathlib.RingTheory.PowerSeries.Exp
-public import Mathlib.RingTheory.PowerSeries.Inverse
-public import Mathlib.RingTheory.PowerSeries.Log
-public import Mathlib.RingTheory.PowerSeries.Substitution
-public import TauCeti.RingTheory.LaurentSeries.Derivative
-public import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
-public import TauCeti.RingTheory.MvPowerSeries.Primitive.Basic
-public import TauCeti.RingTheory.PowerSeries.Hensel
-public import TauCeti.RingTheory.PowerSeries.Log
-public import TauCeti.RingTheory.PowerSeries.SubstInv
+import Mathlib
+import TauCeti.RingTheory.LaurentSeries.Derivative
+import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
+import TauCeti.RingTheory.MvPowerSeries.Primitive.Basic
+import TauCeti.RingTheory.PowerSeries.Hensel
+import TauCeti.RingTheory.PowerSeries.Log
+import TauCeti.RingTheory.PowerSeries.SubstInv
 
 /-!
 # Formal Lagrange inversion: suggested statements
 
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
-checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the headlines
-of the README that carry a Lean name, each with every conclusion the README attaches to it,
-together with the definitions their statements need. The README's other targets are of the same
-standing and are stated there in prose, each because it is one step from a Lean-named headline:
+checklist. It states, against the pinned Mathlib and Tau Ceti, the headlines of the README that
+carry a Lean name, each with every conclusion the README attaches to it, together with the
+definitions their statements need.
+
+The headline theorems, each with `sorry`, are the Lagrange inversion formula
+`natCast_mul_coeff_subst_lagrangeSolution` with existence and uniqueness of the solution
+(`lagrangeSolution_eq`, `eq_lagrangeSolution`), its second form
+`coeff_subst_lagrangeSolution_mul_invOfUnit`, its Laurent form
+`zsmul_coeff_substOfIsUnit_lagrangeSolution`, the residue forms
+`zsmul_coeff_substAlgHom_substInvOfIsUnit` and `zsmul_coeff_substOfIsUnit_substInvOfIsUnit`, Good's
+formula `MvPowerSeries.coeff_subst_lagrangeSolution`, the inverse and implicit function theorems
+`existsUnique_subst_inverse_iff` and `existsUnique_subst_eq_zero`, Raney's cycle lemma
+`List.card_filter_sum_take_rotate_pos`, the forest expansion
+`coeff_pow_lagrangeSolution_eq_finsum` and the weighted cycle lemma
+`nsmul_finsum_prod_map_isForestCode`; the other statements with `sorry` are the laws of `powOf`,
+the differential equations, the API of the Laurent substitution and the tree series.
+
+Thirteen statements are short compositions of supplier lemmas and are proved here; they are API
+of the owned definitions and sanity checks of them, not targets: `constantCoeff_powOf`,
+`logOf_powOf`, `powOf_zero`, `powOf_one`, `jacobianAtZero_X`, `constantCoeff_lagrangeSolution`,
+`coeff_one_lagrangeSolution`, `lagrangeSolution_C`, `substInvOfIsUnit_ne_zero`,
+`LaurentSeries.isUnit_coe_of_isUnit_coeff_one`, `isUnit_coe_lagrangeSolution`,
+`isUnit_coe_substInvOfIsUnit` and `MvPowerSeries.constantCoeff_lagrangeSolution`.
+
+The README's other targets are of the same standing as the headlines and are stated there in
+prose, each because it is one step from a Lean-named headline:
 the root `f^(1/m)` of 1.3 (from `powOf_mul` and `powOf_natCast`); the constants as kernel of `D`
 in 2.1 (Mathlib's `PowerSeries.derivative.ext`); the antiderivative laws of 2.1 (each one
 lemma of Tau Ceti's `MvPowerSeries.primitive`); the divided form, the powers `fᵏ` and the
 inverse-series form of 4.3 (division by `n`, the case `H = Xᵏ`, the reversion of 4.1); the
 integer powers of 4.5 (the case `H = Xᵏ`); the general cycle lemma of 5.1 (BienaymeGaltonWatsonTrees
 2.4 read backwards); the word form of 5.2 (a reindexing by BienaymeGaltonWatsonTrees 2.1); the
-weighted cycle lemma and the power formula of 5.3 (BienaymeGaltonWatsonTrees 2.6 summed over
-types, and the case `w = coeff · φ`); the one-variable form of 6.2 (one index); the
-form `r/(sn + r) C(sn + r, n)` and the count of `s`-ary trees in 7.1 (absorption, and
-BienaymeGaltonWatsonTrees 2.6); the series `e^(aT)` of 7.2 (the case `H = e^(aX)`); and the
-counts of rooted trees and of forests of `k` trees in 7.3 (sums of the headline over root sets).
+power formula of 5.3 (the weighted cycle lemma at `w = coeff · φ`); the one-variable form of 6.2
+(one index); the form `r/(sn + r) C(sn + r, n)` and the count of `s`-ary trees in 7.1
+(absorption, and BienaymeGaltonWatsonTrees 2.6); the series `e^(aT)` of 7.2 (the case
+`H = e^(aX)`); and the counts of rooted trees and of forests of `k` trees in 7.3 (sums of the
+headline over root sets).
 The supplier declarations named in the README are listed at the end by `#check`.
 
 Conventions. Formal series are Mathlib's `PowerSeries`, `MvPowerSeries` and `LaurentSeries`.
@@ -55,8 +59,6 @@ The declarations live in the namespace `TauCetiRoadmap.FormalLagrangeInversion`;
 belong to the namespace `TauCeti`. The plane-tree and rooted-forest definitions are verbatim local
 copies of those of BienaymeGaltonWatsonTrees (1.1, 2.1) and LaplacianSpectraAndSpanningTrees (2.1).
 -/
-
-@[expose] public section
 
 noncomputable section
 
@@ -143,14 +145,14 @@ def powOf (f : A⟦X⟧) (a : A) : A⟦X⟧ :=
 
 /-- 1.1: the constant coefficient of `f ^ a` is `1`. -/
 theorem constantCoeff_powOf {f : A⟦X⟧} (hf : constantCoeff f = 1) (a : A) :
-    constantCoeff (powOf f a) = 1 := by
-  sorry
+    constantCoeff (powOf f a) = 1 :=
+  PowerSeries.constantCoeff_subst_exp (by simp [constantCoeff_logOf hf])
 
 /-- 1.1: `log (f ^ a) = a log f`, and `f ^ a` is the only series with constant coefficient `1`
 and this logarithm. -/
 theorem logOf_powOf {f : A⟦X⟧} (hf : constantCoeff f = 1) (a : A) :
-    logOf (powOf f a) = a • logOf f := by
-  sorry
+    logOf (powOf f a) = a • logOf f :=
+  PowerSeries.logOf_subst_exp (by simp [constantCoeff_logOf hf])
 
 /-- 1.1: characterization of `f ^ a` by its logarithm. -/
 theorem eq_powOf_iff {f g : A⟦X⟧} (hf : constantCoeff f = 1) (hg : constantCoeff g = 1)
@@ -159,11 +161,11 @@ theorem eq_powOf_iff {f g : A⟦X⟧} (hf : constantCoeff f = 1) (hg : constantC
 
 /-- 1.1: `f ^ 0 = 1`, for every `f`. -/
 theorem powOf_zero (f : A⟦X⟧) : powOf f 0 = 1 := by
-  sorry
+  simp [powOf, subst_zero_eq_C_constantCoeff]
 
 /-- 1.1: `f ^ 1 = f`. -/
 theorem powOf_one {f : A⟦X⟧} (hf : constantCoeff f = 1) : powOf f 1 = f := by
-  sorry
+  simpa [powOf] using subst_exp_logOf hf
 
 /-- 1.1: agreement with the monoid power: `f ^ (n : A) = f ^ n`. -/
 theorem powOf_natCast {f : A⟦X⟧} (hf : constantCoeff f = 1) (n : ℕ) :
@@ -285,7 +287,8 @@ def jacobianAtZero (g : σ → MvPowerSeries τ R) : Matrix σ τ R :=
 /-- 3.1: the Jacobian of the identity substitution is `1`. -/
 theorem jacobianAtZero_X [DecidableEq σ] :
     jacobianAtZero (MvPowerSeries.X : σ → MvPowerSeries σ R) = 1 := by
-  sorry
+  ext i j
+  simp [jacobianAtZero, MvPowerSeries.coeff_index_single_X, Matrix.one_apply, eq_comm]
 
 /-- 3.1: **the chain rule at `0`**: `J(g ∘ h)(0) = J(g)(0) J(h)(0)`. -/
 theorem jacobianAtZero_subst [Fintype τ] (g : σ → MvPowerSeries τ R)
@@ -324,7 +327,7 @@ def lagrangeSolution (φ : R⟦X⟧) : R⟦X⟧ :=
 
 /-- 4.1: the solution has constant coefficient `0`. -/
 theorem constantCoeff_lagrangeSolution (φ : R⟦X⟧) : constantCoeff (lagrangeSolution φ) = 0 := by
-  sorry
+  simp [lagrangeSolution]
 
 /-- 4.1: **existence** (Goulden–Jackson, Theorem 1.2.4; Gessel, Theorem 2.1.1): the solution
 satisfies `f = X φ(f)`. -/
@@ -339,11 +342,17 @@ theorem eq_lagrangeSolution {φ f : R⟦X⟧} (hf : constantCoeff f = 0) (h : f 
 
 /-- 4.1: the linear coefficient of the solution is `φ(0)`. -/
 theorem coeff_one_lagrangeSolution (φ : R⟦X⟧) : coeff 1 (lagrangeSolution φ) = constantCoeff φ := by
-  sorry
+  simp only [lagrangeSolution, coeff_mk, Function.iterate_succ, Function.iterate_zero,
+    Function.comp_apply, id]
+  rw [show (1 : ℕ) = 0 + 1 from rfl, coeff_succ_X_mul, coeff_zero_eq_constantCoeff_apply]
+  exact constantCoeff_subst_of_constantCoeff_zero
+    (by rw [map_mul]; exact mul_eq_zero_of_left constantCoeff_X _) φ
 
 /-- 4.1: for a constant `φ = c` the solution is `c X`. -/
 theorem lagrangeSolution_C (c : R) : lagrangeSolution (C c) = C c * X := by
-  sorry
+  ext n
+  simp only [lagrangeSolution, coeff_mk, Function.iterate_succ_apply', subst_C]
+  exact congrArg (coeff n) (mul_comm X (C c))
 
 /-- 4.1: the solution commutes with changes of coefficient ring. -/
 theorem map_lagrangeSolution {S : Type*} [CommRing S] (g : R →+* S) (φ : R⟦X⟧) :
@@ -379,7 +388,12 @@ section ResidueField
 /-- 4.2: the compositional inverse of a series with unit linear coefficient is nonzero. -/
 theorem substInvOfIsUnit_ne_zero {R : Type*} [CommRing R] [Nontrivial R] (g : R⟦X⟧)
     (hg₁ : IsUnit (coeff 1 g)) : substInvOfIsUnit g hg₁ ≠ 0 := by
-  sorry
+  intro h
+  have h1 : IsUnit (coeff 1 (substInvOfIsUnit g hg₁)) := by
+    rw [coeff_one_substInvOfIsUnit]
+    exact Units.isUnit _
+  rw [h, map_zero] at h1
+  exact not_isUnit_zero h1
 
 /-- 4.2: **Lagrange–Bürmann over a field** (Stanley EC2, Theorem 5.4.2, (5.53), and Corollary
 5.4.3, (5.64); Gessel, (2.1.7) and (2.1.9)): if `g(0) = 0` and `[X¹] g ≠ 0`, with compositional
@@ -410,7 +424,12 @@ def substOfIsUnit {f : R⟦X⟧} (hf : IsUnit (f : R⸨X⸩)) (H : R⸨X⸩) : R
 /-- 4.5: a series of order one with unit linear coefficient is a unit of `R⸨X⸩`. -/
 theorem isUnit_coe_of_isUnit_coeff_one {f : R⟦X⟧} (h₀ : constantCoeff f = 0)
     (h₁ : IsUnit (coeff 1 f)) : IsUnit (f : R⸨X⸩) := by
-  sorry
+  have hf : f = X * PowerSeries.mk fun n ↦ coeff (n + 1) f := by
+    simpa [h₀] using PowerSeries.eq_X_mul_shift_add_const f
+  rw [hf, PowerSeries.coe_mul, PowerSeries.coe_X]
+  exact IsUnit.mul ⟨⟨HahnSeries.single 1 1, HahnSeries.single (-1) 1, by simp, by simp⟩, rfl⟩
+    ((PowerSeries.isUnit_iff_constantCoeff.mpr (by simpa using h₁)).map
+      (HahnSeries.ofPowerSeries ℤ R))
 
 /-- 4.5: on power series the Laurent substitution is `PowerSeries.subst`. -/
 theorem substOfIsUnit_coe {f : R⟦X⟧} (hf : IsUnit (f : R⸨X⸩)) (h₀ : constantCoeff f = 0)
@@ -466,8 +485,9 @@ variable {R : Type*} [CommRing R]
 
 /-- 4.5: if `φ(0)` is a unit, the solution of `f = X φ(f)` is a unit of `R⸨X⸩`. -/
 theorem isUnit_coe_lagrangeSolution (u : R⟦X⟧ˣ) :
-    IsUnit ((lagrangeSolution (u : R⟦X⟧) : R⟦X⟧) : R⸨X⸩) := by
-  sorry
+    IsUnit ((lagrangeSolution (u : R⟦X⟧) : R⟦X⟧) : R⸨X⸩) :=
+  LaurentSeries.isUnit_coe_of_isUnit_coeff_one (constantCoeff_lagrangeSolution _)
+    (by simpa [coeff_one_lagrangeSolution] using (PowerSeries.isUnit_iff_constantCoeff.mp u.isUnit))
 
 /-- 4.5: **Lagrange inversion for Laurent series** (Stanley EC2, Theorem 5.4.2, (5.55), and
 Corollary 5.4.3, (5.65); Gessel, Theorem 2.1.1, (2.1.1)), over a commutative ring: if
@@ -481,8 +501,8 @@ theorem zsmul_coeff_substOfIsUnit_lagrangeSolution (u : R⟦X⟧ˣ) (H : R⸨X�
 /-- 4.6: the compositional inverse of a series with unit linear coefficient is a unit of
 `R⸨X⸩`. -/
 theorem isUnit_coe_substInvOfIsUnit (g : R⟦X⟧) (hg₁ : IsUnit (coeff 1 g)) :
-    IsUnit ((substInvOfIsUnit g hg₁ : R⟦X⟧) : R⸨X⸩) := by
-  sorry
+    IsUnit ((substInvOfIsUnit g hg₁ : R⟦X⟧) : R⸨X⸩) :=
+  LaurentSeries.isUnit_coe_of_isUnit_coeff_one (constantCoeff_substInvOfIsUnit g hg₁) (by simp)
 
 /-- 4.6: **the residue form** (Lagrange–Bürmann; Stanley EC2, Theorem 5.4.2, (5.53), and
 Corollary 5.4.3, (5.64); Gessel, (2.1.7) and (2.1.9)), over a commutative ring: if `g(0) = 0`
@@ -541,6 +561,21 @@ end PlaneTrees
 
 end PowerSeries
 
+section WeightedCycle
+
+open BienaymeGaltonWatsonTrees
+
+/-- 5.3: **the weighted cycle lemma** (Gessel, Lemma 4.5.2): for weights `w : ℕ → S` in a
+commutative semiring, `n` times the total weight `∏ᵢ w(vᵢ)` of the words `v` of length `n` with
+`v.sum + k = n` that code a forest of `k` trees is `k` times the total weight of all such words.
+For `k > n` both index sets are empty. -/
+theorem nsmul_finsum_prod_map_isForestCode {S : Type*} [CommSemiring S] (w : ℕ → S) (k n : ℕ) :
+    n • ∑ᶠ v ∈ {v : List ℕ | v.length = n ∧ v.sum + k = n ∧ IsForestCode k v}, (v.map w).prod =
+      k • ∑ᶠ v ∈ {v : List ℕ | v.length = n ∧ v.sum + k = n}, (v.map w).prod := by
+  sorry
+
+end WeightedCycle
+
 /-! ## Layer 6: multivariate Lagrange inversion -/
 
 namespace MvPowerSeries
@@ -559,7 +594,10 @@ def lagrangeSolution (φ : σ → MvPowerSeries σ R) : σ → MvPowerSeries σ 
 /-- 6.1: the solution has zero constant coefficients. -/
 theorem constantCoeff_lagrangeSolution (φ : σ → MvPowerSeries σ R) (i : σ) :
     MvPowerSeries.constantCoeff (lagrangeSolution φ i) = 0 := by
-  sorry
+  rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
+  change MvPowerSeries.coeff 0 ((fun f : σ → MvPowerSeries σ R ↦ fun j ↦
+    MvPowerSeries.X j * (φ j).subst f)^[(0 : σ →₀ ℕ).degree + 1] 0 i) = 0
+  simp
 
 /-- 6.1: **existence** (Goulden–Jackson, Theorem 1.2.9), for arbitrary `φᵢ` and finite `σ`. -/
 theorem lagrangeSolution_eq [Finite σ] (φ : σ → MvPowerSeries σ R) (i : σ) :
@@ -679,7 +717,7 @@ end LabelledForests
 
 end TauCetiRoadmap.FormalLagrangeInversion
 
-/-! ## Supplier declarations named in the README -/
+-- Supplier declarations named in the README.
 
 #check @HahnSeries.order
 #check @LaurentSeries.coeff_neg_one_derivative

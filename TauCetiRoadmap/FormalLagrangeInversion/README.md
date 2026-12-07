@@ -38,9 +38,9 @@ calculus of [FormalLaurentPuiseux], which give the residue form of the formula o
 takes plane trees, their Łukasiewicz codes and the count of forests by type from
 [BienaymeGaltonWatsonTrees], for the tree expansions and the weighted cycle lemma, and rooted
 forests with their determinant formula from [LaplacianSpectraAndSpanningTrees], for the forest
-count. Its solution operator and residue forms are written for a calculus of Riordan arrays and
-for an extension of the finite operator calculus begun in
-[SpecialFunctionsOrthogonalPolynomialsGeneral] 10.3.
+count. Its solution operator, power formula, tree function and formal powers are used by the
+roadmaps BellPolynomialsAndRiordanArrays, FiniteOperatorCalculus and EulerAndNorlundPolynomials
+(see *Downstream consumers*).
 
 Layer 1 builds powers and roots; Layer 2 formal differential equations; Layer 3 the Jacobian at
 the origin and the inverse and implicit function theorems; Layer 4 the solution operator and
@@ -62,9 +62,8 @@ the Fuss–Catalan series, the tree function and the count of rooted forests.
 - **Logarithm.** `logOf f = log(1 + X)` evaluated at `f − 1` is Mathlib's `PowerSeries.logOf`;
   Tau Ceti proves that it is an injective homomorphism from series with constant coefficient `1`
   to series with constant coefficient `0`, with inverse `g ↦ exp(g)`.
-- **Junk values.** `powOf f a` is defined for every `f`; for `f(0) ≠ 1` its value is unspecified
-  (it is `1` when `f(0) − 1` is not nilpotent, since `logOf f` is then Mathlib's junk value `0`),
-  and no theorem uses that case.
+- **Junk values.** `powOf f a` is defined for every `f`; for `f(0) ≠ 1` its value is unspecified,
+  and no theorem uses that case except `powOf_zero`, which holds for every `f`.
   `∫ a` has coefficient `[Xⁿ⁻¹] a / n`, with `0⁻¹ = 0` at `n = 0`. Laurent substitution
   `substOfIsUnit` takes a proof that `f` is a unit of `R⸨X⸩` and is meant for `f(0) = 0`.
   `Ring.inverse` in `lagrangeGoodMatrix` is `0` on non-units, and Good's formula assumes unit
@@ -74,6 +73,14 @@ the Fuss–Catalan series, the tree function and the count of rooted forests.
   of [BienaymeGaltonWatsonTrees] 1.1 and 2.1, and `rootedForests` that of
   [LaplacianSpectraAndSpanningTrees] 2.1; `Suggested.lean` carries verbatim copies, so the
   theorems of those roadmaps apply here as stated.
+- **Proved API.** Thirteen statements of `Suggested.lean` are short compositions of supplier
+  lemmas and are proved there; they are API of the owned definitions and sanity checks of them,
+  not targets: `constantCoeff_powOf`, `logOf_powOf`, `powOf_zero`, `powOf_one` (1.1);
+  `jacobianAtZero_X` (3.1); `constantCoeff_lagrangeSolution`, `coeff_one_lagrangeSolution`,
+  `lagrangeSolution_C` (4.1); `substInvOfIsUnit_ne_zero` (4.2);
+  `LaurentSeries.isUnit_coe_of_isUnit_coeff_one`, `isUnit_coe_lagrangeSolution` (4.5);
+  `isUnit_coe_substInvOfIsUnit` (4.6); and `MvPowerSeries.constantCoeff_lagrangeSolution` (6.1).
+  The other Lean-named statements are the targets.
 
 ## Layer 1: powers and roots
 
@@ -95,9 +102,9 @@ defined as the binomial series).
   `powOf_neg_mul_powOf`, `powOf_mul`): for `f(0) = 1`, `f⁰ = 1`, `f¹ = f`, `f^(n : A)` is the
   monoid power `fⁿ`, `f^(a + b) = f^a f^b`, `f^(−a)` is the inverse of `f^a`, and
   `f^(ab) = (f^a)^b` (Sambale, Definition 3.14, p. 16; Goulden–Jackson, 1.1.6, pp. 4–6).
-  `powOf_zero` holds for every `f`. `logOf_powOf`, `powOf_one` and `powOf_zero` are each one
-  supplier lemma (see the route); they are named as API of the owned `powOf`, used by later
-  statements.
+  `powOf_zero` holds for every `f`. `constantCoeff_powOf`, `logOf_powOf`, `powOf_one` and
+  `powOf_zero` are each one supplier lemma (see the route) and are proved in `Suggested.lean`;
+  they are named as API of the owned `powOf`, used by later statements.
 - **Products, derivatives and substitution** (`mul_powOf`, `derivative_powOf`, `subst_powOf`):
   for `f(0) = g(0) = 1`, `(fg)^a = f^a g^a`; `f D(f^a) = a f^a Df`; and if `g(0) = 0`,
   `(f^a)(g) = (f(g))^a`.
@@ -305,7 +312,7 @@ simple-root form of Hensel's lemma over `K⟦X⟧`, for monic polynomials in `y`
 **Checks.**
 - `a = y − x − y²`: `f = x + x² + 2x³ + 5x⁴ + 14x⁵ + ⋯`, Catalan numbers `C_{n−1}`.
 - Negative control: `a = y² − x` has `∂_y a(0, 0) = 0`, and no `f` with `f(0) = 0` has `f² = X`,
-  since `f²` has even order.
+  since `f²` has order at least `2`, so that `[X¹] f² = 0`.
 - `a = y − c x` gives `f = c X` for every `c`.
 
 ### Dependencies
@@ -476,18 +483,16 @@ absorbed by `f^d = Xᵈ(f)`. Naturality: applying `ψ` coefficientwise sends `X^
 `X^(ord H) P^ψ`, with `P^ψ` the coefficientwise image of `P`; the order may grow when `ψ` kills
 leading coefficients, and the excess is absorbed as for products. The two factors of the definition
 then commute with `ψ` by Mathlib's `PowerSeries.map_subst` and because ring homomorphisms preserve
-units and their powers. For the formula, use the universal
-case of 4.3 with `φ(0)` inverted: `φ` with indeterminate coefficients over `ℤ[a₀, a₀⁻¹, a₁, …]`, a
-domain, and its fraction field. There `f` is the compositional inverse of `g = X/φ` (4.1),
-`g⁻ⁿ = X⁻ⁿ φⁿ`, and the residue form 4.2 over a field gives
-`n [Xⁿ] H(f) = [X⁻¹] H′ X⁻ⁿ φⁿ = [Xⁿ⁻¹] H′ φⁿ` for every Laurent `H` and every `n ∈ ℤ`, with
-`LaurentSeries.substOfIsUnit_eq_substAlgHom` identifying the substitution of 4.2 there with
-`substOfIsUnit`; for fixed
-`n` both sides involve finitely many coefficients of `H` and `φ`. The embedding of the universal
-domain in its fraction field and the specialization `a_i ↦ [Xⁱ] φ` to `R` are ring homomorphisms,
-and they carry the identity by `LaurentSeries.map_substOfIsUnit`, `map_lagrangeSolution`, and the
-coefficientwise commutation of `HahnSeries.map` with `LaurentSeries.derivative`, with products and
-with taking a coefficient.
+units and their powers. For the formula, use the universal case of 4.3 with `φ(0)` inverted: `φ`
+with indeterminate coefficients over `ℤ[a₀, a₀⁻¹, a₁, …]`, a domain, and its fraction field. There
+`f` is the compositional inverse of `g = X/φ` (4.1), `g⁻ⁿ = X⁻ⁿ φⁿ`, and the residue form 4.2 over
+a field gives `n [Xⁿ] H(f) = [X⁻¹] H′ X⁻ⁿ φⁿ = [Xⁿ⁻¹] H′ φⁿ` for every Laurent `H` and every
+`n ∈ ℤ`, with `LaurentSeries.substOfIsUnit_eq_substAlgHom` identifying the substitution of 4.2
+there with `substOfIsUnit`; for fixed `n` both sides involve finitely many coefficients of `H` and
+`φ`. The embedding of the universal domain in its fraction field and the specialization
+`a_i ↦ [Xⁱ] φ` to `R` are ring homomorphisms, and they carry the identity by
+`LaurentSeries.map_substOfIsUnit`, `map_lagrangeSolution`, and the coefficientwise commutation of
+`HahnSeries.map` with `LaurentSeries.derivative`, with products and with taking a coefficient.
 
 **Checks.**
 - `φ = 1 + X`, `f = X/(1 − X)`, `H = X⁻¹`: `H(f) = X⁻¹ − 1`, and at `n = −1` both sides are `−1`.
@@ -609,28 +614,36 @@ values in words of length `n` and entries at most `n`.
 
 *Needs:* 5.2; [BienaymeGaltonWatsonTrees] 2.1, 2.6.
 
-Targets in prose, each a weighted sum of a supplier count:
-- **Weighted cycle lemma**: for weights `w : ℕ → S` in a commutative semiring and `k ≤ n`, `n`
-  times the total weight `∏ᵢ w(dᵢ)` of the words of length `n` and sum `n − k` that satisfy
-  `IsForestCode k` is `k` times the total weight of all such words (Gessel, Lemma 4.5.2, p. 244,
-  and its application, pp. 243–244).
-- **Combinatorial Lagrange inversion for powers**: with `w = (d ↦ [Xᵈ] φ)`, the word form of 5.2
-  and the multinomial expansion of `φⁿ` give `n [Xⁿ] fᵏ = k [Xⁿ⁻ᵏ] φⁿ` for `1 ≤ k ≤ n` over any
-  commutative ring, the case `H = Xᵏ` of 4.3 by a second route.
+- **Weighted cycle lemma** (`nsmul_finsum_prod_map_isForestCode`): for weights `w : ℕ → S` in a
+  commutative semiring and all `k, n ≥ 0`, `n` times the total weight `∏ᵢ w(vᵢ)` of the words `v`
+  of length `n` with `v.sum + k = n` that satisfy `IsForestCode k` is `k` times the total weight
+  of all words of length `n` with `v.sum + k = n` (Gessel, §4.5, pp. 243–244: Lemma 4.5.1,
+  p. 243, for the codes, and Lemma 4.5.2 with its application to weighted sequences, p. 244).
+
+Corollary in prose (combinatorial Lagrange inversion for powers): with `w = (d ↦ [Xᵈ] φ)`, the
+word form of 5.2 and the multinomial expansion of `φⁿ` give `n [Xⁿ] fᵏ = k [Xⁿ⁻ᵏ] φⁿ` for
+`1 ≤ k ≤ n` over any commutative ring, the case `H = Xᵏ` of 4.3 by a second route.
 
 *Proof route.* The weight `∏ᵢ w(dᵢ)` depends only on the type `(m_i)` of the word, the number
 `m_i` of entries equal to `i`. For each type with `∑ m_i = n` and `∑ i m_i = n − k`, the count by
 type of [BienaymeGaltonWatsonTrees] 2.6 gives `n · #(forests of that type) = k · n!/∏ m_i!`, and
 by its 2.1 the forests of `k` trees are the words with `IsForestCode k`; there are `n!/∏ m_i!`
 words of that type. Multiply by `∏ w(i)^(m_i)` and sum over types. For `k = 0` and `n ≥ 1` both
-sides vanish, since `IsForestCode 0 w` would need `0 < W₀ = 0`.
+sides vanish, since `IsForestCode 0 w` would need `0 < W₀ = 0`; for `n = 0` both sides are `0`;
+and for `k > n` no word has `v.sum + k = n`, so both sums are empty. The index sets are finite:
+the words have length `n` and entries at most `n`.
 
 **Checks.**
 - `n = 3`, `k = 1`: the codes among the six words of sum `2` are `(2, 0, 0)` and `(1, 1, 0)`, and
   `3 (w₂w₀² + w₁²w₀) = 1 · (3 w₂w₀² + 3 w₁²w₀)`.
-- With symbolic weights, `1 ≤ k ≤ n ≤ 6`.
-- Negative control: for `k > n` the zero word of length `n` is not a code of `k` trees, and the
-  identity would read `0 = k · w(0)ⁿ`.
+- With symbolic weights, the identity holds for `n ≤ 7` and `0 ≤ k ≤ n + 2`.
+- `n = 3`, `k = 3`: the zero word is the only word and it is a code, and `3 w₀³ = 3 w₀³`.
+- `n = 3`, `k = 0`: there are ten words of sum `3` and no code, and both sides are `0`.
+- `k > n`, for example `n = 2`, `k = 3`: no word satisfies `v.sum + k = n`, and both sides are
+  `0`.
+- Negative control: with words of sum `n − k` in truncated subtraction in place of
+  `v.sum + k = n`, at `n = 2`, `k = 3` the zero word would be counted on the right and is not a
+  code of three trees, and the identity would read `0 = 3 w₀²`.
 
 ### Dependencies
 
@@ -737,10 +750,10 @@ uniqueness through 4.1, once the coefficients are known: 4.3 with `H = X` gives
 `n [Xⁿ] f = [Xⁿ⁻¹] (1 + X)^(sn) = C(sn, n − 1)`, and `Nat.add_one_mul_choose_eq` gives
 `(sn + 1) C(sn, n − 1) = n C(sn + 1, n) = n (sn + 1) fussCatalan s n`. This identifies the
 coefficients over `ℤ`, which has no torsion, and `map_lagrangeSolution` carries the identity to
-every commutative ring. Powers:
-`C_s^r = ((1 + X)^r)(f)` by `subst_powOf`, and 4.3 with `H = (1 + X)^r`, `H′ = r (1 + X)^(r−1)`
-(`derivative_powOf`) gives `n [Xⁿ] C_s^r = r [Xⁿ⁻¹] (1 + X)^(sn + r − 1)`, which is
-`r Ring.choose (sn + r − 1) (n − 1)` by 1.2.
+every commutative ring. Powers: `C_s^r = ((1 + X)^r)(f)` by `subst_powOf`, and 4.3 with
+`H = (1 + X)^r`, `H′ = r (1 + X)^(r−1)` (`derivative_powOf`) gives
+`n [Xⁿ] C_s^r = r [Xⁿ⁻¹] (1 + X)^(sn + r − 1)`, which is `r Ring.choose (sn + r − 1) (n − 1)` by
+1.2.
 
 **Checks.**
 - `fussCatalan 3 n = 1, 1, 3, 12, 55, 273` for `n = 0, …, 5`.
@@ -823,21 +836,20 @@ for corollaries and 7.3.
 
 ## Downstream consumers
 
-- A roadmap of Riordan arrays and Bell polynomials uses `lagrangeSolution` for the `A`-sequence
-  `f = X A(f)` of a Riordan array and the Lagrange subgroup, the formulas of 4.3 and 4.4 for the
-  entries of Riordan arrays, and `lagrangeSolution_eq_substInvOfIsUnit` to pass to Mathlib's
-  compositional inverse.
-- Rota's finite operator calculus is begun in
-  [SpecialFunctionsOrthogonalPolynomialsGeneral] 10.3 (Sheffer sequences and delta operators). An
-  extension of it by the transfer formulas and the Abel polynomials would use the residue form 4.6
-  for the compositional inverse of a delta series, the powers `powOf` and the tree function with
-  `e^(aT)`.
+- BellPolynomialsAndRiordanArrays cites 4.1 (the solution operator with its uniqueness, for the
+  `A`-sequence `h = t A(h)` of a Riordan array) and the power corollary of 4.3 (the entries of
+  Lagrange arrays) in a remark of its 3.1, and the tree function of 7.2 with its powers in its 5.4.
+- FiniteOperatorCalculus cites 4.1 (the solution operator with its reversion) and the power
+  corollary of 4.3 for the transfer formulas of its 5.3, and the tree function of 7.2 with the
+  series `e^(aT)` in a prose corollary of its 5.4, on the Abel polynomials.
+- EulerAndNorlundPolynomials cites 1.1: `powOf`, of which it carries a verbatim copy, with the
+  exponent, product, derivative and substitution laws, in its 5.1–5.3 and 6.1–6.2.
 
 ## Scope and ownership
 
 The roadmap is complete when every target is a theorem of the `TauCeti` namespace with the
 hypotheses stated here, every owned definition has the API its Checks name, and every statement in
-`Suggested.lean` is proved.
+`Suggested.lean` is proved (thirteen are proved there, see *Conventions*).
 
 Owned here: `powOf` and its API, the binomial series as `exp(a log(1 + X))`, and roots (Layer 1);
 formal differential equations (Layer 2); `jacobianAtZero`, the inverse and implicit
@@ -852,10 +864,10 @@ the multivariate solution and Good's formula with `lagrangeGoodMatrix` (Layer 6)
 - The cycle lemma for words of natural numbers (entries at most `1` in the form of 5.1), the plane
   tree and forest counts, and the count by type are [BienaymeGaltonWatsonTrees] 2.4 and 2.6; the
   Łukasiewicz coding of forests is its 2.1. The weighted cycle lemma of 5.3 is the weighted sum
-  over types of its count by type (2.6), and is stated here in prose only. Its 4.1 states the case
-  of one tree with weights in `ℝ≥0∞`, `n Z_n(w) = ∑_{∑ x + 1 = n} ∏ w(xᵢ)`, the nonnegative case
-  of 5.3 at `k = 1`; its forms of §§3–4 are probabilistic, with nonnegative weights, and do not
-  give the ring-valued 5.3.
+  over types of its count by type (2.6), with weights in a commutative semiring. Its 4.1 states
+  the case of one tree with weights in `ℝ≥0∞`, `n Z_n(w) = ∑_{∑ x + 1 = n} ∏ w(xᵢ)`, the
+  nonnegative case of 5.3 at `k = 1`; its forms of §§3–4 are probabilistic, with nonnegative
+  weights, and do not give the ring-valued 5.3.
 - The hitting-time theorem for i.i.d. integer steps at least `−1`
   ([BranchingProcessesAndRandomGraphs] 1.1) and Kemperman's formula for tree sizes
   ([BienaymeGaltonWatsonTrees] 3.5) are probabilistic consequences of the cycle lemma; 5.1 is the
@@ -865,8 +877,8 @@ the multivariate solution and Good's formula with `lagrangeGoodMatrix` (Layer 6)
   [LaplacianSpectraAndSpanningTrees] 2.2, which 7.3 evaluates on the complete graph.
 - Complex powers of series and the reversion of asymptotic expansions are
   [AsymptoticExpansions] 1.4 and 2.3, which are analytic statements (1.4 over a normed field, its
-formal power over `ℂ`); this roadmap does not
-  restate them, and their formal parts agree with definitions here.
+  formal power over `ℂ`); this roadmap does not restate them, and their formal parts agree with
+  definitions here.
   - The formal power formalCpow of their 1.4, the power `P^r` with constant term `exp(rℓ)` for
     `P(0) = exp ℓ` and `r ∈ ℂ`, is at `ℓ = 0` (so `P(0) = 1`) the binomial series of `r`
     evaluated at `P − 1`, which is `powOf P r` over `ℂ` by `powOf_eq_subst_binomialSeries` (`ℂ`
@@ -878,9 +890,8 @@ formal power over `ℂ`); this roadmap does not
     `u = y⁻¹` the equation `y = f(x)` reads `u = t/φ(t)`, so `t = lagrangeSolution φ` at `u`
     (4.1, the compositional inverse of `X/φ`), and `y − x(y) = u⁻¹ − (lagrangeSolution φ)⁻¹(u)`,
     the inverse taken in `ℂ⸨X⸩` (4.5); thus `F_s = −[Xˢ] (lagrangeSolution φ)⁻¹` for every
-    `s ≥ 0`. For `s ≥ 1` their defining formula
-    is thus the case `k = −1`, `n = s` of the integer-power corollary of 4.5 over `ℂ`, where
-    `φ(0) = 1` is a unit.
+    `s ≥ 0`. For `s ≥ 1` their defining formula is thus the case `k = −1`, `n = s` of the
+    integer-power corollary of 4.5 over `ℂ`, where `φ(0) = 1` is a unit.
 - Analytic tree functions, with their square-root singularity and coefficient asymptotics, are
   §5.2 of the roadmap AnalyticCombinatoricsSingularityAnalysis; Layer 7 is formal.
 - [ReducibilityIdealsAndUltrafilterPatching] 4.8 states, as its part (4), a graded formal
@@ -1054,9 +1065,10 @@ formal power over `ℂ`); this roadmap does not
 
 ## References
 
-- I. M. Gessel, Lagrange inversion, *J. Combin. Theory Ser. A* 144 (2016), 212–249 (journal
-  version). Used: Theorem 2.1.1, (2.1.1)–(2.1.5), p. 214; (2.1.7)–(2.1.9), p. 215; Lemma 4.5.2
-  and its application, pp. 243–244.
+- I. M. Gessel, Lagrange inversion, *J. Combin. Theory Ser. A* 144 (2016), 212–249. Numbers and
+  pages are those of the journal version. Used: Theorem 2.1.1, (2.1.1)–(2.1.5), p. 214;
+  (2.1.7)–(2.1.9), p. 215; the residue proof, pp. 238–239; §4.5, pp. 243–244, with Lemma 4.5.1,
+  p. 243, and Lemma 4.5.2 and its application, p. 244.
 - I. J. Good, Generalizations to several variables of Lagrange's expansion, with applications to
   stochastic processes, *Proc. Cambridge Philos. Soc.* 56 (1960), 367–380. Used: Theorems 9 and 10,
   pp. 373–374.
@@ -1068,15 +1080,15 @@ formal power over `ℂ`); this roadmap does not
   exercise 7.13, p. 373.
 - M. Kauers and P. Paule, *The Concrete Tetrahedron*, Springer, 2011. Used: Theorem 2.9, p. 33.
 - S. K. Lando, *Lectures on Generating Functions*, AMS, 2003. Used: Theorem 5.10, p. 82.
-- B. Sambale, An invitation to formal power series, *Jahresber. Dtsch. Math.-Ver.* 125 (2023)
-  (journal version). Used: Definition 3.14, p. 16;
+- B. Sambale, An invitation to formal power series, *Jahresber. Dtsch. Math.-Ver.* 125 (2023),
+  3–69. Numbers and pages are those of the journal version. Used: Definition 3.14, p. 16;
   Theorem 4.1, p. 17; Theorem 9.7, p. 60; Theorem 9.8, p. 61.
 - R. P. Stanley, *Enumerative Combinatorics*, Vol. 1, 2nd ed., Cambridge University Press, 2012.
-  Used: Example 1.1.11, p. 9.
+  Pages are those of the printed second edition. Used: Example 1.1.11, p. 9.
 - R. P. Stanley, *Enumerative Combinatorics*, Vol. 2, 2nd ed., Cambridge University Press, 2024.
-  Used: Proposition 5.3.1, p. 24; Proposition 5.3.2, p. 26; Lemma 5.3.7, p. 33; Theorem 5.4.2,
-  (5.53)–(5.55), p. 39; §5.4, (5.58)–(5.62), pp. 40–41; Corollary 5.4.3, (5.64)–(5.65), p. 43;
-  Example 5.4.4, (5.66), p. 44.
+  Pages are those of the printed second edition. Used: Proposition 5.3.1, p. 24;
+  Proposition 5.3.2, p. 26; Lemma 5.3.7, p. 33; Theorem 5.4.2, (5.53)–(5.55), p. 39; §5.4,
+  (5.58)–(5.62), pp. 40–41; Corollary 5.4.3, (5.64)–(5.65), p. 43; Example 5.4.4, (5.66), p. 44.
 
 [AsymptoticExpansions]: ../AsymptoticExpansions/README.md
 [BienaymeGaltonWatsonTrees]: ../BienaymeGaltonWatsonTrees/README.md
