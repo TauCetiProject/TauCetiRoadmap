@@ -384,6 +384,25 @@ substitution; Alpha §1.2 for the topology.
         done = self.items(self.generate(root, "G"))["Alpha.1.1"]
         self.assertEqual((done["mark"], "held" in done["clauses"]), ("x", False))
 
+    def test_recorded_hold_outlives_a_generated_one(self) -> None:
+        # Alpha §1.1 is recorded `[~]`, §1.2 is not: a reference that resolves to nothing holds both, and once
+        # it is corrected §1.1 is still `[~]` with what was recorded for it, while §1.2's hold clears
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §1.1.\n\n### 1.2 Second\n\n*Needs:* Beta §1.1.\n"
+        root = self.tree("recorded", {"Alpha": alpha, "Beta": "# Roadmap: beta\n\n### 1.1 Base\n"},
+                         goals={"G": goal(("Alpha", None))})
+        items_path, readme = root / "goals" / "G-items.md", root / "TauCetiRoadmap" / "Alpha" / "README.md"
+        items_path.write_text(self.generate(root, "G").replace("- [ ] `Alpha.1.1` — §1.1 First (",
+                                                               "- [~] `Alpha.1.1` — §1.1 First (partial: #17; "),
+                              encoding="utf-8")
+        for text, held in ((alpha.replace("Beta §1.1", "Beta §9.9"), "unresolved reference Beta §9.9"), (alpha, None)):
+            readme.write_text(text, encoding="utf-8")
+            items_path.write_text(self.generate(root, "G"), encoding="utf-8")
+            items = self.items(items_path.read_text(encoding="utf-8"))
+            self.assertEqual((items["Alpha.1.1"]["mark"], items["Alpha.1.1"]["clauses"].get("partial"),
+                              items["Alpha.1.1"]["clauses"].get("held")), ("~", "#17", None), held)
+            self.assertEqual((items["Alpha.1.2"]["mark"], items["Alpha.1.2"]["clauses"].get("held")),
+                             ("~" if held else " ", held))
+
     def test_missing_roadmap_holds(self) -> None:
         # a CamelCase name cited as a roadmap's, with a sign and an id, that no roadmap has holds the item;
         # a source (an author, a bibliography key, a name before a locator), library material and a Lean

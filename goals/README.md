@@ -57,7 +57,8 @@ statement of dependency (`MissingRoadmap §1.1`), unless the README uses it as a
 bibliography key `[BrionFlags]`, or before `Theorem`, `p.` and the like), whatever its form when it
 has the package prefix there (`TauCetiRoadmap.PDE §1.1`), and in any form when it
 was a roadmap's name at a commit the reader is given, so that deleting a supplier holds what cites
-it. A recorded `[x]` outranks a hold. A citation of a section an archived roadmap
+it. A recorded `[x]` outranks a hold, and a recorded `[~]` is kept and written without a `held:`
+clause, so that only a `[~]` the hold wrote clears with it. A citation of a section an archived roadmap
 defines is no such reference: it is satisfied. Text that names no roadmap and no section, such as an
 author, a book or the library material a section uses, is not read as a reference at all.
 Membership is computed on the stated dependencies.
