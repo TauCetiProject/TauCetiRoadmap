@@ -1182,7 +1182,7 @@ Assume Optimal means the Jacobian quotient has connected kernel, equivalently mi
 
 ([The Manin constant and the modular degree](https://arxiv.org/pdf/1911.09446), Introduction p.2; Lemma6.5; [Global divisibility of Heegner points and Tamagawa numbers](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/475417137355BE27B3888862CADB0286/S0010437X08003497a.pdf/global_divisibility_of_heegner_points_and_tamagawa_numbers.pdf), §1, p.812.)
 
-*Needs:* [3.5 Manin constant](#35-manin-constant), [3.1 Integral modular differential lattices at bad primes](#31-integral-modular-differential-lattices-at-bad-primes), NeronModelsAndSemistableAbelianVarieties §6.4d (`SemistableQuotientCotangent`) and R11.1 (Néron lattices and their functoriality).
+*Needs:* [3.5 Manin constant](#35-manin-constant), [3.1 Integral modular differential lattices at bad primes](#31-integral-modular-differential-lattices-at-bad-primes), NeronModelsAndSemistableAbelianVarieties §6.4d (`SemistableQuotientCotangent`) and Layer 1 (Néron lattices and their functoriality).
 
 ### 3.8 Manin constant and modular degree
 
@@ -1196,7 +1196,7 @@ Assume Néron differential and normalized newform fixed; all constants taken up 
 
 ([The Manin constant and the modular degree](https://arxiv.org/pdf/1911.09446), Theorems1.1–1.2, p.3; §3, Theorems 3.14–3.15, p.21; Theorem 4.6, p.30; Theorem 5.15 and Proposition 6.2; Lemma 7.1 and Theorem 7.2, pp. 46–47.)
 
-*Needs:* [3.5 Manin constant](#35-manin-constant), [3.1 Integral modular differential lattices at bad primes](#31-integral-modular-differential-lattices-at-bad-primes), [3.6 Volume-normalized composition pairing](#36-volume-normalized-composition-pairing), `AutomorphicLFunctionsAndLocalFactors:AL.3`, AutomorphicLFunctionsAndLocalFactors AL.2, GL₂ newvectors (the normalized Whittaker newvector), NeronModelsAndSemistableAbelianVarieties R11.1 (Néron lattices and isogeny pullback), TauCetiRoadmap.JacobianChallenge Layers E–F (Jacobians, Abel–Jacobi and Albanese functoriality).
+*Needs:* [3.5 Manin constant](#35-manin-constant), [3.1 Integral modular differential lattices at bad primes](#31-integral-modular-differential-lattices-at-bad-primes), [3.6 Volume-normalized composition pairing](#36-volume-normalized-composition-pairing), `AutomorphicLFunctionsAndLocalFactors:AL.3`, AutomorphicLFunctionsAndLocalFactors AL.2, GL₂ newvectors (the normalized Whittaker newvector), NeronModelsAndSemistableAbelianVarieties Layer 1 (Néron lattices and isogeny pullback), TauCetiRoadmap.JacobianChallenge Layers E–F (Jacobians, Abel–Jacobi and Albanese functoriality).
 
 ### 3.9 Petersson and modular-degree comparison
 

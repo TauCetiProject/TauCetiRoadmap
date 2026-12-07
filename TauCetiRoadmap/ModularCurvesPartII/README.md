@@ -2927,7 +2927,7 @@ Establish this as follows. Use the imported normalized Picard/Néron comparison 
 - For `K_(3,3)` the character lattice has rank 4, not rank equal to its 9 nodes.
 - The ordered `X_s(13)` has genus 8 and a different horizontal/Igusa abelian quotient; the genus-3 Jacobian here belongs to `X_s⁺(13)`.
 
-*Needs:* [§12.1](#121-modular-dual-graphs-and-thicknesses); `NeronModelsAndSemistableAbelianVarieties §4.2`; `NeronModelsAndSemistableAbelianVarieties §4.1`; `NeronModelsAndSemistableAbelianVarieties §R11.4`.
+*Needs:* [§12.1](#121-modular-dual-graphs-and-thicknesses); `NeronModelsAndSemistableAbelianVarieties §4.2`; `NeronModelsAndSemistableAbelianVarieties §4.1`; `NeronModelsAndSemistableAbelianVarieties Layer 4`.
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), §3.9, sequence (3.1) and character description, pp.45–46; §3.10.2, pp.47–48; [Balakrishnan–Dogra–Müller–Tuitman–Vonk](https://annals.math.princeton.edu/wp-content/uploads/annals-v189-n3-p06-s.pdf), Theorem 6.6, p.929.)
 
@@ -3015,7 +3015,7 @@ The public interface should expose:
 - For a degree-2 map, norm after pullback is [2], not an identity retraction.
 - On `X₀(11)`, `[P−∞]` identifies the genus-one curve with its Jacobian and commutes with coefficient conjugation; on `ℙ¹` both degree-zero class group and Jacobian vanish.
 
-*Needs:* `JacobianChallengePartII` §§1.2–1.4 (relative Jacobian, base change, canonical principal polarization); `SchemeAndStackFoundations §3.5/lineBundleNorm`; [§5.2](#52-integral-coarse-modular-curves); [§5.3](#53-base-change-for-coarse-modular-curves); [JacobianChallenge Layer D](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/JacobianChallenge#layer-d-the-relative-picard-functor-and-the-jacobian-scheme); [JacobianChallenge Layer E](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/JacobianChallenge#layer-e-abelian-varieties); `AlgebraicModuliForArithmeticGeometry §7.6.1a/sectionPicardSplit`; [StableReduction Layer 2](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/StableReduction#layer-2-coherent-curve-theory-duality-and-positivity) (relative ampleness and polarized étale descent); `AbelianSchemesAndArithmeticModuli` A2.2–A2.5 (dual schemes and polarizations), A6.25 (`relativeHom`); `NeronModelsAndSemistableAbelianVarieties §R11.1`.
+*Needs:* `JacobianChallengePartII` §§1.2–1.4 (relative Jacobian, base change, canonical principal polarization); `SchemeAndStackFoundations §3.5/lineBundleNorm`; [§5.2](#52-integral-coarse-modular-curves); [§5.3](#53-base-change-for-coarse-modular-curves); [JacobianChallenge Layer D](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/JacobianChallenge#layer-d-the-relative-picard-functor-and-the-jacobian-scheme); [JacobianChallenge Layer E](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/JacobianChallenge#layer-e-abelian-varieties); `AlgebraicModuliForArithmeticGeometry §7.6.1a/sectionPicardSplit`; [StableReduction Layer 2](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/StableReduction#layer-2-coherent-curve-theory-duality-and-positivity) (relative ampleness and polarized étale descent); `AbelianSchemesAndArithmeticModuli` A2.2–A2.5 (dual schemes and polarizations), A6.25 (`relativeHom`); `NeronModelsAndSemistableAbelianVarieties Layer 1`.
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Chapter 5 §5.1, Lemma 5.4 and Definitions 5.5–5.6, pp.67–68; §5.2, pp.70–72.)
 
@@ -3998,7 +3998,7 @@ Construct `GoodReductionSpecialisation` for the good modular Jacobian at a prime
 - For `J₀(11)` at 2, geometric 5-torsion specializes isomorphically. At 11 this good-reduction statement does not apply.
 - Prime-to-ℓ is essential: on a positive-dimensional abelian variety with supersingular good reduction, generic ℓ-torsion can specialize to zero.
 
-*Needs:* [§9.1](#91-compactified-hecke-degeneracy-maps); [§11.5](#115-one-factor-mixed-level-models); [§12.4](#124-degeneracy-maps-on-modular-components); [§13.1](#131-modular-jacobians-and-norms); [§13.2](#132-upper-and-lower-jacobian-hecke-operators); `NeronModelsAndSemistableAbelianVarieties` §R11.6 and §§5.0a–5.0b; `ArithmeticGaloisRepresentations` §§2.1–2.2 (decomposition, inertia and arithmetic Frobenius at a chosen geometric prime).
+*Needs:* [§9.1](#91-compactified-hecke-degeneracy-maps); [§11.5](#115-one-factor-mixed-level-models); [§12.4](#124-degeneracy-maps-on-modular-components); [§13.1](#131-modular-jacobians-and-norms); [§13.2](#132-upper-and-lower-jacobian-hecke-operators); `NeronModelsAndSemistableAbelianVarieties` Layer 6 and §§5.0a–5.0b; `ArithmeticGaloisRepresentations` §§2.1–2.2 (decomposition, inertia and arithmetic Frobenius at a chosen geometric prime).
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), Appendix by B. Conrad, p. 72 (printed page; PDF page 76).)
 
@@ -4077,7 +4077,7 @@ Use the kernel of total sum on the free abelian module on the supplied supersing
 - If `|S|=s≥1`, rank `X*=s−1`.
 - Character group means integral graph homology, not its dual or the component group.
 
-*Needs:* [§11.5](#115-one-factor-mixed-level-models); [§12.1](#121-modular-dual-graphs-and-thicknesses); [§17.1](#171-reduction-of-the-supplied-modular-hecke-action); `NeronModelsAndSemistableAbelianVarieties §R11.4`.
+*Needs:* [§11.5](#115-one-factor-mixed-level-models); [§12.1](#121-modular-dual-graphs-and-thicknesses); [§17.1](#171-reduction-of-the-supplied-modular-hecke-action); `NeronModelsAndSemistableAbelianVarieties Layer 4`.
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), §3.9, pp. 44–46; §3.10.2, p. 48.)
 
@@ -4098,7 +4098,7 @@ For the prime-level graph of §12.1, prove `gammaZeroPrime_componentGroup`: `Φ_
 - At p=11 the thicknesses 2 and 3 give order 5, not the unweighted two-edge answer 2; the cuspidal generator has `T₂=3` modulo 5.
 - At p=13 the component group is trivial; at p=17 its order is 4. Keeping only rationalized monodromy would miss both orders 5 and 4.
 
-*Needs:* [§11.5](#115-one-factor-mixed-level-models); [§12.1](#121-modular-dual-graphs-and-thicknesses); [§17.4](#174-the-modular-supersingular-character-lattice); `NeronModelsAndSemistableAbelianVarieties §R11.4`.
+*Needs:* [§11.5](#115-one-factor-mixed-level-models); [§12.1](#121-modular-dual-graphs-and-thicknesses); [§17.4](#174-the-modular-supersingular-character-lattice); `NeronModelsAndSemistableAbelianVarieties Layer 4`.
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), §3.9, pp. 44–46; §3.10.2, p. 48.)
 
@@ -4118,7 +4118,7 @@ Establish this as follows. Apply R11.6 character functoriality to the actual mod
 - The character maps reverse the direction of torus maps.
 - A rational old/new isogeny does not identify the integral character lattices or remove their finite errors.
 
-*Needs:* [§11.5](#115-one-factor-mixed-level-models); [§12.1](#121-modular-dual-graphs-and-thicknesses); [§12.4](#124-degeneracy-maps-on-modular-components); [§17.4](#174-the-modular-supersingular-character-lattice); [§17.5](#175-modular-monodromy-and-component-sequence); `NeronModelsAndSemistableAbelianVarieties §R11.6`.
+*Needs:* [§11.5](#115-one-factor-mixed-level-models); [§12.1](#121-modular-dual-graphs-and-thicknesses); [§12.4](#124-degeneracy-maps-on-modular-components); [§17.4](#174-the-modular-supersingular-character-lattice); [§17.5](#175-modular-monodromy-and-component-sequence); `NeronModelsAndSemistableAbelianVarieties Layer 6`.
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), §§3.9–3.10.2, pp.44–48, for the modular character maps and the separate quaternionic hypothesis in (3.2).)
 
@@ -4139,7 +4139,7 @@ Prove `modularJacobian_semistableTorsion`: for a semistable modular Jacobian J a
 - A good positive-genus fibre has toric rank zero but a nonzero identity-component ℓ-torsion kernel; a toric-only kernel would be false.
 - For `J₀(11)` at 11 and `ℓ=5`, the toric term has order 5 and `Φ[5]` has order 5; both are retained in the inertia-invariant 5-torsion. For `ℓ=3`, `Φ[3]=0` and only the toric term remains.
 
-*Needs:* [§12.4](#124-degeneracy-maps-on-modular-components); [§17.2](#172-the-eichlershimura-relation); [§17.5](#175-modular-monodromy-and-component-sequence); `NeronModelsAndSemistableAbelianVarieties` §R11.3, §§3.5–3.7, §§4.2–4.7 (graph contracts) and §4.14 (shared semistable torsion).
+*Needs:* [§12.4](#124-degeneracy-maps-on-modular-components); [§17.2](#172-the-eichlershimura-relation); [§17.5](#175-modular-monodromy-and-component-sequence); `NeronModelsAndSemistableAbelianVarieties` Layer 3, §§3.5–3.7, §§4.2–4.7 (graph contracts) and §4.14 (shared semistable torsion).
 
 ([Ribet–Stein](https://wstein.org/papers/serre/ribet-stein.pdf), §3.9, pp. 45–46; §3.10.3, pp. 48–49.)
 
