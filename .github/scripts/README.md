@@ -300,7 +300,10 @@ roadmaps' READMEs:
   holds them, written `[~]` with a `held:` clause unless the list records
   `[x]` or `[~]`. Nothing else in a
   README (statements, checks, examples, remarks) creates a dependency, nor does
-  a fenced code block inside such a line or subsection. Within
+  a fenced code block inside such a line or subsection. A fence counts only at
+  the start of its line after at most three spaces: a block fenced further in,
+  as in a nested list item, or behind a list marker or a quote mark is read as
+  text, as if it had no fences. Within
   those statements a reference creates no need when a negation governs it
   (`no Layer 6 input`, `Layer 0 is not needed`) or a cue names it a consumer
   (`§4.5 consumes it`, `§4.5 later uses it`, `used by §4.4`, `§4.6's form is a
