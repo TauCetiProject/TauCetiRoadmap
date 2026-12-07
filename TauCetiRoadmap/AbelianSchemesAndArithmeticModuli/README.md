@@ -1555,8 +1555,8 @@ not proved in the cited sources and are part of this target. For `g = 2` the de 
 characteristic `2`. *Needs:* A3.2, A4.1, A4.2, A4.3; EnhancedDerivedSheaves E1.9
 (`perfect_proper_pushforward`); ComplexComparisonPartII C5.1;
 Supplied by EtaleCohomologyFoundations §F.3 /
-`VanishingCycles.etaleCohomologicalDimension`, `VanishingCycles.etaleFiniteness`; §F.2 /
-`VanishingCycles.etaleKunneth`; §F.4 / `VanishingCycles.classicalAdicRealization`,
+`VanishingCycles.etaleCohomologicalDimension`, `VanishingCycles.etaleFiniteness`; EtaleCohomologyFoundations §F.2.6 /
+`VanishingCycles.etaleKunneth`; EtaleCohomologyFoundations §F.4.2, §F.4.4 / `VanishingCycles.classicalAdicRealization`,
 `VanishingCycles.adicFiniteness`.
 The étale inputs use proper `A` over algebraically closed `k`, invertible `ℓ` and the whole
 constant tower with coherent derived reductions and uniform bounds.
