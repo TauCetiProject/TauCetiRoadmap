@@ -1004,13 +1004,6 @@ It has *large gap `A`* if it has gap `500n³ + A`. The root `e_a − e_b` is pos
 - `κ_λ = |λ|² − |ρ|² = Σ_a (l_a² − (2ρ_a)²)/4`;
 - `dim(λ) = ∏_{l_b<l_a}(λ_a − λ_b)/∏_{i<n} i!`.
 
-For a parameter with a gap, `λ` is regular and lies in `ρ + ℤ^n`, so it is a Harish-Chandra parameter of `G` for
-these positive roots in the sense of AutomorphicFormsOnReductiveGroups §2.4. In these terms `ρ` and `ρ_c` are the
-half-sums of the positive and of the compact positive roots; `Λ = λ + ρ_n − ρ_c`, with `ρ_n = ρ − ρ_c`, is the highest
-weight that AutomorphicFormsOnReductiveGroups §2.4 gives to the lowest compact type of the discrete series of parameter
-`λ`; and `κ_λ` is the scalar by which the Casimir operator `Ω` of 4.2 (a) acts on the Verma module of highest weight
-`λ − ρ`, that is under the infinitesimal character `χ_λ` of AutomorphicFormsOnReductiveGroups §2.2.
-
 The *root cone* of `l` is the set of non-negative integer combinations of the positive roots `e_a − e_b`
 (`l_b < l_a`); after the indices are relabelled so that `l` is decreasing, it is the cone that defines the dominance
 order of RepresentationTheory/ClassicalGroups §3.2. For `l` with distinct entries, as for a parameter with a gap,
@@ -1046,9 +1039,14 @@ continuous `F` by a bump `α` is `g ↦ ∫ α(y⁻¹)F(gy) dy`; a right derivat
 complex analytic at every `hb` and has `F′(hb) = ∏_τ b_τ^{u_τ}·F(h)`. Here `h ∈ G^Φ` and each `b_τ` is
 `o`-triangular. A variant restricts `h_τ` and `b_τ` to the matrices that commute with a second sign vector `ε′`.
 
-**In standard terms.** For a parameter `l = 2λ` that has a gap, let `π_λ` be the discrete series of `G` of
-Harish-Chandra parameter `λ`, for the positive roots of (c) (AutomorphicFormsOnReductiveGroups §2.4). Its lowest
-`K`-type is the irreducible representation of `K` of highest weight `Λ`, which is the sense in which (c) calls the
+**In standard terms.** For a parameter `l = 2λ` that has a gap, `λ` is regular and lies in `ρ + ℤ^n`, so it is a
+Harish-Chandra parameter of `G` for the positive roots of (c) in the sense of AutomorphicFormsOnReductiveGroups §2.4. In
+these terms `ρ` and `ρ_c` are the half-sums of the positive and of the compact positive roots; `Λ = λ + ρ_n − ρ_c`, with
+`ρ_n = ρ − ρ_c`, is the highest weight that AutomorphicFormsOnReductiveGroups §2.4 gives to the lowest compact type of
+the discrete series of parameter `λ`; and `κ_λ` is the scalar by which the Casimir operator `Ω` of 4.2 (a) acts on the
+Verma module of highest weight `λ − ρ`, that is under the infinitesimal character `χ_λ` of
+AutomorphicFormsOnReductiveGroups §2.2. Let `π_λ` be the discrete series of `G` of parameter `λ`. Its lowest `K`-type is
+the irreducible representation of `K` of highest weight `Λ`, which is the sense in which (c) calls the
 weight `Λ` the lowest `K`-type. For a large gap, `c_λ(g) = ⟨υ_λ, π_λ(g)υ_λ⟩` with `υ_λ` a unit vector of weight `Λ` in
 that `K`-type (9.3 (d)), and this holds already for a gap `h ≥ 120·n·min(p, q)^{3/2}` (9.3 (e)). Also for a large gap,
 `deg_λ` is the formal degree of `π_λ` for `μ^c` (9.5 (a)), and in every strongly continuous unitary representation `π`
@@ -2362,8 +2360,8 @@ Let `l` have large gap `A`, `n ≥ 1`, and `π_λ`, `υ_λ` as in 9.3. Prove tha
 `d(π_λ)` of `π_λ` for the Haar measure `μ^c`, in the sense of VonNeumannAlgebras Layer 9, and
 `e_λ(g) = d(π_λ)·⟨π_λ(g)υ_λ, υ_λ⟩`;
 
-(b) if `l` has large gap `10n⁵`, then `d(π_λ) = dim(λ)`, the dimension of the irreducible representation of `U(n)` of
-highest weight `λ − ρ` (9.2 for all signs `+1`);
+(b) `d(π_λ) = dim(λ)`, the dimension of the irreducible representation of `U(n)` of highest weight `λ − ρ` (9.2 for
+all signs `+1`);
 
 (c) if `l` has large gap `10n⁵`, then at every `x` in the torus with distinct entries,
 `Σ_{σ∈S_n} ∫_G e_λ(g⁻¹·diag(x∘σ)·g) dμ^c(g) = Σ_{σ∈S_n} conj ch π_λ(diag(x∘σ))`, where `ch π_λ` is the character of
