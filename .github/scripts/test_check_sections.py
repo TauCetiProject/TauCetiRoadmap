@@ -139,6 +139,19 @@ class CheckSectionsTest(unittest.TestCase):
         self.assertEqual(beta[:1], ["CYCLE: Alpha.1.1 -> Beta.1.1 -> Alpha.1.1 (TauCetiRoadmap/Alpha/README.md:7; "
                                     "TauCetiRoadmap/Beta/README.md:5)"])
 
+    def test_lettered_layer(self) -> None:
+        # a lettered layer carries no unit, and is held to the limit as a numbered one is; one with a section is not
+        long = "A long layer. " * 40
+        for ident in ("A", "ALS.F"):
+            layer = f"## Layer {ident}: foundations\n\n*Needs:* none.\n\n{long}\n"
+            gamma = f"# Roadmap: gamma\n\n{layer}\n## Layer B: sectioned\n\n### B1. One\n\n*Needs:* none.\n\n{long}\n"
+            root = self.tree(f"lettered-{ident}", {"Gamma": gamma})
+            found = [f.text for f in cs.findings(root, {"TauCetiRoadmap/Gamma"}, 400)]
+            self.assertEqual(found, [f"UNSECTIONED: TauCetiRoadmap/Gamma/README.md:3: Gamma.Layer{ident}: "
+                                     f"{len(layer)} characters"])
+        run, _env = self.command(root)
+        self.assertEqual(run("--roadmap", "Gamma", "--strict", "--layer-limit", "400")[0], 1)
+
     def test_command(self) -> None:
         clean = "# Roadmap: clean\n\n### 1.1 One\n\n*Needs:* none.\n\n### 1.2 Two\n\n*Needs:* 1.1.\n"
         warned = clean.replace("*Needs:* 1.1.", "*Needs:* 1.1; *other-target*.") + "\n### 1.3 Three\n"
@@ -314,6 +327,22 @@ class CheckSectionsTest(unittest.TestCase):
         code, output = run("--base", "HEAD")
         self.assertEqual(code, 1, output)
         self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §1.1: ", output)
+
+    def test_archived_renamed(self) -> None:
+        # archived under another directory name, Beta keeps its id but not the name its citers use
+        delta = "# Roadmap: delta\n\n### 1.1 Uses beta\n\n*Needs:* Beta §1.1.\n"
+        root = self.tree("renamed", {"Beta": BETA, "Delta": delta})
+        (root / "TauCetiRoadmap" / "Beta" / "metadata.toml").write_text('id = "StableBeta"\n', encoding="utf-8")
+        run, env = self.command(root)
+        self.commit(root, env)
+        (root / "Completed").mkdir()
+        shutil.move(root / "TauCetiRoadmap" / "Beta", root / "Completed" / "Beta")
+        self.assertEqual(run("--base", "HEAD")[0], 0)
+        shutil.move(root / "Completed" / "Beta", root / "Completed" / "RenamedBeta")
+        code, output = run("--base", "HEAD")
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §1.1: no roadmap has that name"
+                      " (the id was removed by TauCetiRoadmap/Beta/README.md)\n", output)
 
     def test_archived_supplier(self) -> None:
         # an already archived README that renumbers or loses a cited id breaks its active citers as an active one does
