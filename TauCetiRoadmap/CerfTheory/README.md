@@ -485,11 +485,35 @@ the functions agree near the critical points by a family of Morse charts (Tau Ce
 `X_t = −(∂_t k_t) grad k_t / |grad k_t|²` of §2.6. It vanishes wherever `∂_t k_t` does: on
 `V₀ ∪ V₁`, where `k_t` is `0` or `1`, near the critical points, and on U when `h_t` is the identity
 on `f₀(U)`. On a cornered triad the metric is taken to be a product on the collar c; on U, where
-`k_t` depends only on the coordinate of `[0, 1]`, the field is then tangent to the vertical face,
-and its flow preserves W.
+`k_t` depends only on the coordinate of `[0, 1]`, the field is then a field of the vertical face
+extended constantly along c. In each case the flow of `X_t` exists by the flow statement below, and
+composed with the diffeotopies above it gives Φ.
 
-*Needs:* §§2.4, 2.6; GeometricTopology §3.3; DifferentialGeometry Layer 3 (flows); Tau Ceti
-`TauCeti.exists_parametric_morse_chart`, `TauCeti.Diffeotopy`.
+Prove the flow statement that this last step uses (DifferentialGeometry Layer 3's flows are on
+boundaryless manifolds). Let W be a manifold over `𝓡∂ m` and X a smooth time-dependent vector
+field on W that vanishes, at every time, on `∂W` and outside a fixed compact set. Then X generates
+a diffeotopy Φ of W: `Φ₀ = id`, `∂_t Φ_t(x) = X_t(Φ_t(x))`, and every `Φ_t` is the identity at
+each point where X vanishes at all times, so on `∂W`. On a cornered triad, a field that vanishes on
+`∂₀W ∪ ∂₁W` at every time and equals, on U, a time-dependent field of the vertical face extended
+constantly along c generates a diffeotopy in the same sense, every `Φ_t` the identity on
+`∂₀W ∪ ∂₁W` and wherever the field vanishes at all times. Route: glue the outer collar
+`∂W × (−1, 0]` to W along `∂W` (GeometricTopology §§1.1, 1.3), a boundaryless manifold; extend X
+across `∂W` in the collar coordinates by the half-space Seeley extension (ComplexKahlerGeometry
+K5a) and cut it off to a compact support. The extension still vanishes on `∂W`, so its flow (Tau
+Ceti `TauCeti.timeDependentFlowDiffeotopy`, complete by
+`TauCeti.isCompleteVectorField_timeDependentSuspensionField`) fixes `∂W` pointwise, no flow line
+starting off `∂W` meets it, and the flow carries W onto itself; restrict it to W. On a cornered
+triad, first glue the outer collar `∂_vW × (−1, 0]` along the vertical face (GeometricTopology
+§1.3, face gluing), which gives a manifold over the half-space model, and extend X there by the
+same field of the face times a cutoff in the collar coordinate, `1` near `0` and `0` near `−1`.
+The extended field vanishes on the new boundary, the field of the face vanishing on the corners,
+and does not change the collar coordinate along its flow; so the first case applies, and its flow
+carries W onto itself.
+
+*Needs:* §§2.4, 2.6; GeometricTopology §§1.1, 1.3, 3.3; DifferentialGeometry Layer 3 (3.5,
+time-dependent flows); ComplexKahlerGeometry K5a (the half-space Seeley extension); Tau Ceti
+`TauCeti.exists_parametric_morse_chart`, `TauCeti.Diffeotopy`,
+`TauCeti.timeDependentFlowDiffeotopy`, `TauCeti.isCompleteVectorField_timeDependentSuspensionField`.
 
 **Checks.**
 - For `f_t = f₀ ∘ R_t⁻¹` with `R_t` a rotation path of `S² × [0, 1]` equal to the identity on the
@@ -499,6 +523,10 @@ and its flow preserves W.
   function, without critical points. If `Φ₁` were the identity on a neighbourhood N of V₀, then
   `f₁ = h₁(r)` on N; but `f₁` depends on θ at every small `r > 0`. So `Φ_t` fixes V₀ pointwise and
   not a neighbourhood of it.
+- On `[0, 1]` the field `x(1 − x)∂_x` vanishes on the boundary, and its flow
+  `Φ_t(x) = x eᵗ/(1 − x + x eᵗ)` is smooth in `(t, x)` and fixes `0` and `1`. The field `∂_x`, which
+  does not vanish there, carries `1` to `1 + t ∉ [0, 1]` for `t > 0`, so the flow statement needs
+  its boundary hypothesis.
 
 ## Layer 3: gradient-like fields, handle slides and the handle-move theorem
 
@@ -985,7 +1013,8 @@ GeometricTopology §3.4's `Γ₄ = 0` and its comparison with the classical form
 This roadmap owns one-parameter Cerf theory on relative triads and cornered triads, building on
 the absolute case owned by GaugeQuiltFieldTheory §3.1: the triad function spaces and paths (Layer 1), the birth–death and crossing strata, their
 local defining functions, generic paths and the graphic, the lifting of paths of
-critical-point-free functions to isotopies and Cerf's isotopy lemma (Layer 2), gradient-like fields on triads,
+critical-point-free functions to isotopies and Cerf's isotopy lemma, with the flows on manifolds
+with boundary that it uses (Layer 2), gradient-like fields on triads,
 Morse–Smale data, generic paths of Morse data, the event-by-event comparison of handle
 decompositions, the ordered handle decomposition of a Morse datum with its single moves
 (reordering, creation and cancellation, handle slide), and the handle-move theorem with its
@@ -1039,6 +1068,7 @@ manifold structure on `Set.Icc (0 : ℝ) 1`.
 `TauCeti.ManifoldWeakWhitney`),
 `ContMDiffMap.manifoldStrongWhitneyTopology_eq_manifoldWeakWhitneyTopology`, `TauCeti.Diff`,
 `TauCeti.RelativeDiff`, `TauCeti.DiscDiff`, `TauCeti.Diffeotopy`, `TauCeti.Diffeotopy.toPath`,
+`TauCeti.timeDependentFlowDiffeotopy`, `TauCeti.isCompleteVectorField_timeDependentSuspensionField`,
 `TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_det_chartAt_mul_pos`,
 `TauCeti.orthogonalToDiffSphere`, `TauCeti.joined_orthogonalToDiffSphere_iff`,
 `TauCeti.not_pathConnectedSpace_diff_sphere`, `TauCeti.CerfTheorem`,
@@ -1081,6 +1111,13 @@ connected level sets) is cited in §3.5 as the refinement keeping every level se
 Layer 3 (flows of time-dependent compactly supported vector fields on boundaryless manifolds),
 §10.2 (Sard's theorem) and §5.5b (face structures, for cornered triads).
 
+### From TauCetiRoadmap.ComplexKahlerGeometry
+
+K5a (§5.4), the half-space Seeley extension, a step of its extension of smooth functions across a
+smooth boundary: a function on the closed half-space that is smooth up to the boundary (Mathlib's
+`ContDiffOn ℝ ∞` there) is the restriction of a smooth function on the whole space. §2.7 applies
+it in collar coordinates to extend a vector field across the boundary.
+
 ### From TauCetiRoadmap.AutomorphismsOfFreeGroups
 
 §1.2 (elementary Nielsen automorphisms) and §1.4 (Nielsen's generation theorem), for §6.2.
@@ -1089,9 +1126,10 @@ Layer 3 (flows of time-dependent compactly supported vector fields on boundaryle
 
 - J. Cerf, [*La stratification naturelle des espaces de fonctions différentiables réelles et le
   théorème de la pseudo-isotopie*](http://www.numdam.org/item/PMIHES_1970__39__5_0/), Publ. Math.
-  IHÉS 39 (1970) 5–173: Chapter I, §3.1, properties 1° and 2°, p. 24, for §§2.3, 2.5 and 3.3;
-  Chapter I, §4.1, pp. 27–28 (stratification of embeddings by a codimension-`i` submanifold), and
-  Chapter II, §§1–3 (crossing paths and descending discs), for §3.3.
+  IHÉS 39 (1970) 5–173: Chapter I, §3.1, properties 1° and 2°, p. 24, for §§2.3, 2.5 and 3.3, and
+  property 3°, p. 24, for §2.7; Chapter I, §4.1, pp. 27–28 (stratification of embeddings by a
+  codimension-`i` submanifold), and Chapter II, §§1–3 (crossing paths and descending discs), for
+  §3.3.
 - F. Laudenbach, [*A proof of Reidemeister–Singer's theorem by Cerf's
   methods*](https://arxiv.org/abs/1202.1130), Ann. Fac. Sci. Toulouse Math. (6) 23 (2014) 197–221:
   §1.2 and §2 (genericity of one-parameter paths of functions, via Thom transversality) and §1.5
