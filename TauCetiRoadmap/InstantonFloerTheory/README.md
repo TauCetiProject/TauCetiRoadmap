@@ -1581,17 +1581,17 @@ Use a Laurent variable U, distinct from the point operation u, acting by
 
     U : (i, A_h) ↦ (i+4, A_h + 1/2),   C̄_G = ⊕_(α in the finite folded set) ℤ[U,U⁻¹] ⊗ o_α̃.
 
-Derive this normalization from Layer 0. Its determinant-one deck T is the **forward path** α̃ → Tα̃ of
-charge 1 and ASD path index +8, whose target action is lower by 1. Since a path index is the
-difference of the Floer gradings of its endpoints, the generator Tα̃ has grading i(α̃) − 8; the path's
-+8 is not the grading shift of the target generator. Choose the half-period extended-gauge path J
-with charge 1/2, path index 4 and action drop 1/2. Prove J² = T on the period cover, with its
-determinant and orientation-line action; this is not an equality of arbitrary full gauge
-transformations. Thus the source's upward-action variable is U = J⁻¹, and **U² = T⁻¹** on this cover
-(Daemi–Fukaya–Lipyanskiy, *Atiyah–Floer*, §7.1, pp. 83–84, and Definition 7.4, p. 85). Transport CS_h
-and its perturbation normalization through the source's tr₂, energy and surface-form conventions.
-Retain the nonautonomous error integral for continuation (§3.2). A variable name alone fixes none of
-these signs.
+Derive this normalization from Layer 0, with the deck path's ASD index from §3.3. Its determinant-one
+deck T is the **forward path** α̃ → Tα̃ of charge 1 and ASD path index +8, whose target action is
+lower by 1. Since a path index is the difference of the Floer gradings of its endpoints, the generator
+Tα̃ has grading i(α̃) − 8; the path's +8 is not the grading shift of the target generator. Choose the
+half-period extended-gauge path J with charge 1/2, path index 4 and action drop 1/2. Prove J² = T on
+the period cover, with its determinant and orientation-line action; this is not an equality of
+arbitrary full gauge transformations. Thus the source's upward-action variable is U = J⁻¹, and
+**U² = T⁻¹** on this cover (Daemi–Fukaya–Lipyanskiy, *Atiyah–Floer*, §7.1, pp. 83–84, and
+Definition 7.4, p. 85). Transport CS_h and its perturbation normalization through the source's tr₂,
+energy and surface-form conventions. Retain the nonautonomous error integral for continuation (§3.2).
+A variable name alone fixes none of these signs.
 
 Define the differential by counting each rigid trajectory in its path class and transporting the
 input lift to the corresponding output lift. Prove its finite support as a Laurent expression, its
@@ -1624,8 +1624,8 @@ construction; U is never identified with μ or with its point-projector polynomi
   complex; the second identification needs the free `J` action on generators secured in §2.3.
 
 *Needs:* §§10.1–10.2 (the signed mixed map); §§5.1–5.2 (the folded and determinant-one complexes);
-§0.4 (the deck generator and the CS lift); §3.2 (the nonautonomous energy integral); §9.4 (the strip
-lift via caps); Mathlib `LaurentPolynomial`, `LaurentPolynomial.C`, `LaurentPolynomial.T`,
+§0.4 (the deck generator and the CS lift); §3.3 (the ASD path index of the deck); §3.2 (the
+nonautonomous energy integral); §9.4 (the strip lift via caps); Mathlib `LaurentPolynomial`, `LaurentPolynomial.C`, `LaurentPolynomial.T`,
 `LaurentPolynomial.eval₂`, `LaurentPolynomial.isLocalization`; Daemi–Fukaya–Lipyanskiy,
 *Atiyah–Floer*, §4.4 (p. 53), §7.1 (pp. 83–84) and Definition 7.4 (p. 85).
 
