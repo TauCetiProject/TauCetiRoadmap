@@ -2603,7 +2603,7 @@ The API:
 3.6–3.8; 5.7; PadicHodgeTheory §§2.1–2.4
 (completed structure sheaves, periods on affinoid perfectoids and profinite products,
 structural de Rham sheaves, rational acyclicity, Poincaré and Faltings),
-§0.1 (the Tate–Sen input from PadicPeriodRings §§1.1–1.5 and 2),
+§0.1 (the Tate–Sen input from PadicPeriodRings §§1.1–1.9, 2.1–2.8, 3.1–3.3),
 §§7.1–7.3 (relative `B_dR⁺` local systems, filtered connections and the relative
 Hodge–Tate filtration, including its first step); ComplexComparisonPartII C5.6
 (nilpotent-residue canonical extensions); EnhancedDerivedSheaves Layers E1, E2:towers
@@ -5484,7 +5484,7 @@ It leaves to other roadmaps:
 | AdicEtaleGeometry §§A1.2–A1.7, A1.12 | Finite étale chart algebras, stability, étale sites, points and descent, and the pro-étale site. Layer 8 uses these in the pro-Kummer construction over the shared Kummer-étale site. |
 | PrismaticCohomologyPartIV §8.60 | `TauCeti.LogAdic.LogStructure`, `logification`, `logPullback`, `IntegralChart`, `KummerEtaleSite`, and `NoetherianFsLogAdicSpace.kummerSite`, `.kummerTopology`, `.LocalSystem`, `.trivialLogSite`; the shared locally noetherian fs carriers specialized in 8.1. |
 | AdicSpacesPartII Layer R0; AdicSpacesPartIII Layers F0, R2 | Analytic morphisms and charts; formal completions of locally Noetherian schemes, coherent formal modules and sections near a closed subset; admissible blow-ups and generic fibres. Formal completion uses `FormalScheme.completion` and its map API, compatible with SchemeAndStackFoundations §4.8. |
-| PadicHodgeTheory §§0.1, 2.1–2.4, 2.7, 7.1–7.3 | Tate–Sen descent from PadicPeriodRings §§1.1–1.5, 2; completed structure and period sheaves on perfectoids and profinite products; filtered Poincaré and Faltings; finite-coefficient primitive comparison and finiteness; filtered connections, relative de Rham pairs and the relative Hodge–Tate filtration. The proper and smooth hypotheses are retained. Layer 8 constructs the horizontal-boundary and supported variants. |
+| PadicHodgeTheory §§0.1, 2.1–2.4, 2.7, 7.1–7.3 | Tate–Sen descent from PadicPeriodRings §§1.1–1.9, 2.1–2.8, 3.1–3.3; completed structure and period sheaves on perfectoids and profinite products; filtered Poincaré and Faltings; finite-coefficient primitive comparison and finiteness; filtered connections, relative de Rham pairs and the relative Hodge–Tate filtration. The proper and smooth hypotheses are retained. Layer 8 constructs the horizontal-boundary and supported variants. |
 | FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.19, R07.2.21, R07.6.6 | The rational Hodge–Tate sequence, the `BT₁` Hasse invariant, and `illusieObstructionHomomorphisms` with its co-Lie cone, square-zero lifting criterion and functoriality. CohomologyComparisons §6.2 supplies the shared cyclotomic-base abelian-family small-Hasse subgroup and quotient package; 10.1 applies it to Siegel families. |
 | DerivedModuleAlgebra §§0.4, 0.8 | The full cotangent complex and transitivity triangle used by the co-Lie obstruction argument. |
 | DerivedDeRhamCohomology §§1.14–1.22 | Filtered derived categories, filtered completion, completed tensors, and the stated valid exchanges with derived operations. This is the filtered categorical infrastructure of Layers 8 and 9. |

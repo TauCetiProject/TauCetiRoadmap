@@ -9221,10 +9221,10 @@ CR.5:log-algebra); *Characteristic monoids* (Layer CR.5:log-algebra); *Exact log
 
 **The induced log structure on A_cris.** Let K be a complete discretely valued field of
 characteristic zero with perfect residue field of characteristic p, and let C=C_K be the
-completed algebraic closure supplied by PadicPeriodRings §2. Normalize v(p)=1. Then v(C×)=ℚ:
+completed algebraic closure supplied by PadicPeriodRings §§2.1–2.8. Normalize v(p)=1. Then v(C×)=ℚ:
 the algebraic closure has the divisible hull of the discrete value group, and completion of a
 rank-one valued field preserves the values of nonzero elements. Take A_cris=A_cris(O_C) to be the
-p-adic completion of `periodPDEnvelope` from PadicPeriodRings §3, with its finite PD quotients
+p-adic completion of `periodPDEnvelope` from PadicPeriodRings §§4.1–4.3, with its finite PD quotients
 A_cris/pⁿ and the θ_cris and Frobenius of §§3, 4.1. DerivedDeRhamCohomology §PD.7 identifies its
 general A_cris(O_C) construction with this carrier by
 *Specialization to the ordinary period envelope*, preserving the structure map, divided powers,
@@ -9245,7 +9245,7 @@ The API:
   K′/K finite, the log crystalline computation over A_cris/pⁿ agrees with the computation from
   a fine chart model after integral log base change.
 
-*Proof sketch.* Use PadicPeriodRings §§2–3 for C_K and the completed principal envelope, §4.1 for
+*Proof sketch.* Use PadicPeriodRings §§2.1–2.8, 4.1–4.3 for C_K and the completed principal envelope, §4.1 for
 Frobenius, and DerivedDeRhamCohomology §PD.7 for the general-envelope identification. The tilt
 and Teichmüller map are supplied by PerfectoidSpaces Layer P1 and Mathlib. Use the sharp uniquely
 p-divisible valuation characteristic for canonical lifts at every finite p-level. Compare with the
@@ -9259,8 +9259,8 @@ semistable case*](https://arxiv.org/abs/1710.06145v3), §5.2, p.32; §§5.9–5.
 lifting lemma and absolute crystalline cohomology, pp.25–26.) *Needs:* *Unique lifting of
 p-divisible log structures*; *Valuation log structures and tilt charts* (Layer CR.5:log-algebra);
 *Log structures on semistable formal charts* (Layer CR.5:log-algebra); *Derived p-adic log
-crystalline cohomology*; PadicPeriodRings §2 (`PadicFieldCompletion`), §3 (`periodPDEnvelope`,
-completion and θ_cris), §4.1 (Frobenius); PerfectoidSpaces §§P1.17–P1.18 (tilt and Fontaine's θ);
+crystalline cohomology*; PadicPeriodRings §§2.1–2.8 (`PadicFieldCompletion`), §§4.1–4.3 (`periodPDEnvelope`,
+completion and θ_cris), §3.1–3.3, 5.1–5.6 (Frobenius); PerfectoidSpaces §§P1.17–P1.18 (tilt and Fontaine's θ);
 DerivedDeRhamCohomology §PD.7 (*Specialization to the ordinary period envelope*); Mathlib
 `WittVector.teichmuller`.
 

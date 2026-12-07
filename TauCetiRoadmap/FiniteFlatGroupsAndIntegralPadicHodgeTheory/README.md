@@ -62,7 +62,7 @@ representations and draw the deformation-theoretic and ramification consequences
 Layer R07.1 is the structure theory of finite flat groups and `p`-divisible groups over general
 bases: group Frobenius and Verschiebung consume SchemeAndStackFoundations §0.29
 and the étale and multiplicative building blocks. It develops `p`-divisible groups,
-formal Lie groups and Tate's theorems using PadicPeriodRings §2, and then works over Dedekind
+formal Lie groups and Tate's theorems using PadicPeriodRings §§2.1–2.8, and then works over Dedekind
 bases: models, Raynaud's theory with its tame characters, Oort–Tate, gluing and descent.
 Layer R07.2 classifies over perfect fields by Dieudonné
 modules and reaches out to smooth, semiperfect and valuation-ring bases; its last targets use
@@ -177,7 +177,7 @@ with the two rigid building blocks, étale groups (Galois modules) and multiplic
 AbelianSchemesAndArithmeticModuli §A4.5: torsion levels, duality, Tate modules, the connected–étale
 sequence over a henselian local base, recognition on the truncated carrier of
 AbelianSchemesAndArithmeticModuli §A4.5a, formal Lie groups and dimension, and Tate's two
-theorems over a complete discrete valuation ring, using Tate–Sen from PadicPeriodRings §2. Over
+theorems over a complete discrete valuation ring, using Tate–Sen from PadicPeriodRings §§2.1–2.8. Over
 Dedekind bases it treats schematic closure and finite flat models, Raynaud's uniqueness theorem and
 his theory of `F`-vector schemes (written in the tame characters, which are introduced here), the
 Oort–Tate classification, gluing over rings of `S`-integers, Raynaud's embedding into abelian
@@ -969,9 +969,9 @@ action, `k` is the residue field of `K`, and `K₀ = Frac W(k)`. All period ring
 canonical period topologies; `V` is a finite-dimensional continuous `ℚ_p`-representation.
 
 Import the principal `O_{ℂ_p}` envelope, its divided-power presentation, separated `p`-adic
-completion, initial property, `θ_cris` and logarithmic period from PadicPeriodRings §3.
+completion, initial property, `θ_cris` and logarithmic period from PadicPeriodRings §§4.1–4.3.
 Import `B_cris^+=A_cris[1/p], B_cris=B_cris^+[1/t]` and their topological period
-structures from PadicPeriodRings §4.1: the continuous `G_K`-action, Witt Frobenius,
+structures from PadicPeriodRings §§3.1–3.3, 5.1–5.6: the continuous `G_K`-action, Witt Frobenius,
 `φ(t)=pt`, the `K₀`-embedding with `σ`-semilinear Frobenius, the injective maps
 `B_cris→B_dR` and `K⊗_{K₀}B_cris→B_dR`, and the pullback filtration.
 Use these supplied objects and identities at finite `K` throughout this roadmap.
@@ -986,7 +986,7 @@ This roadmap and its consumers call these supplied objects `aCris` (the carrier 
 `bCris_toBDR` (its period map to `B_dR`), `bCris_frobenius` (its Frobenius) and
 `bCris_generatorIndependent` (the generator-change identifications). They are:
 
-- The `O_{ℂ_p}` carrier `A_cris` of PadicPeriodRings §3.
+- The `O_{ℂ_p}` carrier `A_cris` of PadicPeriodRings §§4.1–4.3.
 - Its supplied canonical PD `A_inf`-algebra isomorphism from the completed explicit model,
   preserving `θ_cris` and the logarithmic period; §4.1 supplies compatibility with `G_K`,
   Frobenius and the `B_dR^+` map.
@@ -1004,14 +1004,14 @@ This roadmap and its consumers call these supplied objects `aCris` (the carrier 
 - `θ(t)=0` before `t` is inverted; `θ` cannot extend as a unital map `B_cris→C_p`.
 - The period map to `B_dR` is injective and respects `G_K`; a free formal PD variable does not satisfy this comparison.
 
-*Needs:* PadicPeriodRings §§3, 4.1 (principal envelope, completed model, logarithm,
+*Needs:* PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6 (principal envelope, completed model, logarithm,
 crystalline carriers and period structure maps).
 
 ### R07.P3 Fundamental period sequences with continuous sections
 
 Consume NoncommutativeAndEquivariantIwasawa §F.6, *Period sequences and exponential*:
 its continuous nonequivariant sections of the fundamental
-sequence of PadicPeriodRings §4.3 and its pullback
+sequence of PadicPeriodRings §§7.1–7.4 and its pullback
 `0→ℚ_p→B_cris^(φ=1)⊕B_dR^+→B_dR→0`, and of the companion sequence
 `0→ℚ_p→B_cris⊕B_dR^+→B_cris⊕B_dR→0`.
 The first maps are diagonal; the last maps are respectively `x−y` and
@@ -1058,14 +1058,14 @@ Example 3.9, p. 359, for the rank-one boundary cases.)
 
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.6, *Period sequences and exponential*
 (`blochKatoExp`, continuous sections and tensor-cochain long exact sequences);
-PadicPeriodRings §4.3 (underlying fundamental
+PadicPeriodRings §§7.1–7.4 (underlying fundamental
 exact sequence); §§R07.P2 and R07.P5 (period and realization interfaces);
 §R07.1.8 (Tate modules and finite levels); §R07.1.24a (finite-flat model predicate);
 §R07.P5a (integral coefficient predicates over unramified bases).
 
 ### R07.P4 Period fixed fields and dimension bounds
 
-Import PadicPeriodRings §4.3's fixed fields and regularity at finite `K/ℚ_p: (B_dR^+)^G_K=B_dR^G_K=K` and `B_cris^G_K=K₀`, injectivity of the invariant
+Import PadicPeriodRings §§7.1–7.2's fixed fields and regularity at finite `K/ℚ_p: (B_dR^+)^G_K=B_dR^G_K=K` and `B_cris^G_K=K₀`, injectivity of the invariant
 comparison maps, the dimension bounds `dim_K D_dR(V)≤dim_ℚp V` and
 `dim_K₀ D_cris(V)≤dim_ℚp V`, and the period-line invertibility criterion.
 Use these supplied identities on the finite-`K` interfaces of §§R07.P2 and R07.P5;
@@ -1079,11 +1079,11 @@ Use these supplied identities on the finite-`K` interfaces of §§R07.P2 and R07
 - For `V = 0` both dimension bounds are equalities with dimension zero.
 - For ramified `K/ℚ_p`, the crystalline fixed field is `K₀`, not `K`; the scalar-extension injection into `B_dR` uses `K⊗_{K₀}B_cris`.
 
-*Needs:* PadicPeriodRings §4.3 (fixed fields, regularity and dimension bounds); §R07.P2 (supplied crystalline structures).
+*Needs:* PadicPeriodRings §§7.1–7.2 (fixed fields, regularity and dimension bounds); §R07.P2 (supplied crystalline structures).
 
 ### R07.P5 Crystalline and de Rham realization data
 
-Import the finite-`K` specializations of PadicPeriodRings §§4.2–4.3's invariant
+Import the finite-`K` specializations of PadicPeriodRings §§6.1–6.3, 7.1–7.4's invariant
 functors and rational predicates. In the tensor order used here,
 `D_cris(V)=(V⊗B_cris)^G_K` over `K₀` and `D_dR(V)=(V⊗B_dR)^G_K` over `K`,
 with inherited Frobenius and filtration. The tensor flip identifies these with the
@@ -1119,7 +1119,7 @@ criterion) and `crystalline_isDeRham` (the implication above). They are:
 - `D_cris(ℚ_p(n))` is generated by `t^−n`, Frobenius `p^−n` and filtration jump `−n`.
 - For ramified `K, D_cris` is a `K₀`-space while `D_dR` is a `K`-space; identifying their scalar rings is wrong.
 
-*Needs:* PadicPeriodRings §§4.2–4.3 (invariant functors, rational predicates and regularity);
+*Needs:* PadicPeriodRings §§6.1–6.3, 7.1–7.4 (invariant functors, rational predicates and regularity);
 §R07.P2 (supplied crystalline structures); §R07.P4 (finite-`K` fixed-field interface).
 
 ### R07.P5a Crystalline predicates for integral coefficients
@@ -1150,7 +1150,7 @@ source's Hodge–Tate interval `[c,d]`, with `HT(χ_p)=−1`, becomes `[−d,−
 
 Let `K/ℚ_p` inside `ℂ_p` and `E/ℚ_p` be finite, with `E`
 containing all embeddings of `K`, and `V` a finite-dimensional continuous `E`-representation of
-`G_K`. Consume the topological period rings and actions of PadicPeriodRings §§1–2,
+`G_K`. Consume the topological period rings and actions of PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3,
 the fixed fields of §R07.P4 and the realization and predicate of §R07.P5. Write `D_dR(V)` for the supplied
 `dDeRham(Res_{ℚ_p} V)` and use its `IsDeRham` predicate, filtration and canonical comparison map.
 Prove the named adapter `GaloisRep.deRhamSupplierEquiv`: the tensor flip
@@ -1177,7 +1177,7 @@ For `ℚ̄_p`-coefficients, first
 descend by ArithmeticGaloisRepresentations §1.5, enlarge `E` to contain the embeddings, and prove that extension of `E` preserves
 these properties and weight multisets, independently of the model
 (Patrikis 2019, §§2.2.1–2.2.2, pp. 21–23; Brinon–Conrad, §6.1 and §6.3, Proposition 6.3.2, pp. 73–76).
-*Needs:* ArithmeticGaloisRepresentations §§1.1–1.2, 1.5; PadicPeriodRings §§1–2; §§R07.P4–R07.P5.
+*Needs:* ArithmeticGaloisRepresentations §§1.1–1.2, 1.5; PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3; §§R07.P4–R07.P5.
 
 **Checks.**
 
@@ -1313,7 +1313,7 @@ For connected `G` this is the points of its formal Lie group; for étale `G` it 
 group of residue-field points. Its functoriality, connected–étale exactness and logarithm
 are part of this target (Stix §11.1, Definition of points and Example `81`, pp. 68–69).
 
-*Proof sketch.* Tate–Sen (PadicPeriodRings §2): `H^0(G_K, C) = K, H^0(G_K, C(j)) = 0` and `H^1(G_K, C(j)) = 0` for
+*Proof sketch.* Tate–Sen (PadicPeriodRings §§2.1–2.8): `H^0(G_K, C) = K, H^0(G_K, C(j)) = 0` and `H^1(G_K, C(j)) = 0` for
 `j ≠ 0` (Tate Theorems `1`–`2`; Stix Theorem 88). The logarithm of the formal group gives `0 → Φ_p(G) → Ĝ(𝒪_C) → t_G(C) → 0`, and the Cartier pairing gives `α : Ĝ(𝒪_C) → Hom(T_p(G^D), 𝔘)` with differential
 `dα` (Stix §11.3–11.5). Injectivity of `α_R` and `dα_R`: reduce to `G` connected or étale by exactness of `G ↦ Ĝ(R)` on the connected–étale sequence; `Ĝ(R)` contains no `K`-vector space (Stix Theorem 91, Steps
 `1`–`4`). Surjectivity by dimensions: `d = dim_K W^{G_K}, d′ = dim_K W′^{G_K}` for `W = Hom(T_p G, C), W′ = Hom(T_p G^D, C)`; the invariants pair into `H^0(G_K, C(−1)) = 0`, so `d + d′ ≤ h = n + n′` (§R07.1.15),
@@ -1322,7 +1322,7 @@ uniquely since `H^1(G_K, C(1)) = 0 = H^0(G_K, C(1))` (Stix Corollaries `92`–`9
 `(ii)`. (Tate 1967, (4.1), Theorem 3 and its Corollary 1, pp. 179–180: parts `(i)` and (iii); Stix 2012,
 §11.7, Theorem 91 and Corollaries `92`–`93`, pp. 73–75: part `(ii)`, with a full proof of `(i)`.)
 
-*Needs:* §R07.1.8; §R07.1.14; §R07.1.15; §R07.1.7; §R07.1.13; PadicPeriodRings §2 (`tateSen`, `PadicFieldCompletion`).
+*Needs:* §R07.1.8; §R07.1.14; §R07.1.15; §R07.1.7; §R07.1.13; PadicPeriodRings §§2.1–2.8 (`tateSen`, `PadicFieldCompletion`).
 
 **Checks.**
 
@@ -2324,7 +2324,7 @@ Layer A3; DerivedModuleAlgebra §0.4; SchemeAndStackFoundations §§0.29 and 4.1
 TauCetiRoadmap.PadicLocalLanglandsForGL2Qp §0.2 (labelled Sen operators and the local-algebraicity
 criterion) and §0.3 (finite-residue fundamental characters);
 EtaleCohomologyFoundations §F.0.2 (`VanishingCycles.finiteEtaleGaloisCategory`);
-PadicPeriodRings §§1–4; NoncommutativeAndEquivariantIwasawa §F.6 (period sequences and
+PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; NoncommutativeAndEquivariantIwasawa §F.6 (period sequences and
 exponential); ArithmeticGaloisRepresentations §§1.1–1.2, 1.5, 2.3 and 7.6; Mathlib's local rings,
 discrete valuation rings, power series, Kähler differentials and continuous cohomology; Mathlib
 schemes, ringed-space gluing, pullbacks, étale and smooth morphisms, ring Frobenius and
@@ -4143,7 +4143,7 @@ duality.
 The first three targets fix the linear algebra of `p`-adic Hodge theory used by the rest of the
 roadmap: filtered `(φ, N)`-modules, their Hodge and Newton numbers, weak admissibility, and
 Fontaine's theorem that the module of a semistable representation is weakly admissible, with full
-faithfulness of `D_st`. PadicPeriodRings §§4.1–4.3 supply the general-base period rings
+faithfulness of `D_st`. PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supply the general-base period rings
 and functors; §R07.3.0 compares their finite-`K` specializations with §§R07.P2–R07.P5a. The rest of the
 layer is Fontaine–Laffaille theory over `W(k)` for a perfect field `k`: the abelian categories of
 torsion filtered Dieudonné modules, the ring `S` and the contravariant functor `U_S`, exactness, the
@@ -4155,7 +4155,7 @@ over `W(k)`.
 ### R07.3.0 Finite-`K` comparison of period rings and realizations
 
 Prove `finiteKPeriodComparison`. Let `K/ℚ_p` be finite, `k` its residue field and
-`K₀ = W(k)[1/p]`. Consume PadicPeriodRings §§1–4 for the completed
+`K₀ = W(k)[1/p]`. Consume PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 for the completed
 algebraic closure, topological period rings, structure maps, invariant functors and
 period identities. Use the imported finite-`K` crystalline structures, fixed fields,
 functors and rational predicates of §§R07.P2, R07.P4–R07.P5 on these same carriers.
@@ -4171,10 +4171,10 @@ monodromy is `N = e N_p, e = ord_K(p)`. Identify `D_cris(V)` with `D_st(V)^{N=0}
 identify the crystalline and de Rham dimension-equality predicates and comparison maps
 with §§R07.P5–R07.P5a. Identity and composition of field embeddings, Tate twists,
 duality and changes of logarithm branch commute with these identifications. General-`K`
-uses in Layers R07.3–R07.4 consume PadicPeriodRings §§4.1–4.3; this target compares
+uses in Layers R07.3–R07.4 consume PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; this target compares
 only their finite-`K` specializations.
 
-*Construction.* Use PadicPeriodRings §§3–4.1's canonical envelope and localization
+*Construction.* Use PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6's canonical envelope and localization
 identifications, preserving their supplied continuous structure maps. Apply the
 §4.2 invariant functors to the compatible finite-dimensional tensor maps, including
 the tensor flip for §R07.P5's convention. Use §4.3 for fixed fields, regularity,
@@ -4182,13 +4182,13 @@ rational predicates and the underlying fundamental sequence; use §R07.P3's iden
 of the supplied continuous sections and boundary maps and §R07.P5a for integral predicates. (Brinon–Conrad 2009, §§4.3–4.4, pp. 49–55; §9.1, pp. 128–135;
 §9.2, pp. 135–146.)
 
-*Needs:* PadicPeriodRings §§1–4; §§R07.P2–R07.P5a.
+*Needs:* PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; §§R07.P2–R07.P5a.
 
 **Checks.**
 
 - `K = ℚ_p`: the comparison gives Mathlib's PadicComplex, BDeRhamPlus and BDeRham
   with the supplied crystalline and semistable rings and functors, preserving topology.
-- `K = Frac W(F_p(t)^perf)` is a general-`K` input of PadicPeriodRings §§4.1–4.3,
+- `K = Frac W(F_p(t)^perf)` is a general-`K` input of PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4,
   with `K₀ = K`; no finite-`K` comparison is asserted for this field.
 - For `ℚ_p(1)`, covariant `D_cris` has `φ = p^{−1}σ` and jump `−1`; `D*_cris` has `φ = pσ`
   and jump `1`. The comparison preserves `g(t) = χ(g)t` and `φ(t) = pt`.
@@ -4319,7 +4319,7 @@ The API:
 ### R07.3.3 The semistable equivalence on the imported carrier and the eigenvector bound
 
 Let `K` be as in §R07.3.1 and let `D_st`, `D_cris`, `IsSemistable` and `IsCrystalline` be the
-period functors and predicates of PadicPeriodRings §§4.2–4.3, with finite `K/ℚ_p` comparisons
+period functors and predicates of PadicPeriodRings §§6.1–6.3, 7.1–7.4, with finite `K/ℚ_p` comparisons
 supplied by §R07.3.0 (covariant, `D_st(V) = (B_st ⊗_{ℚ_p} V)^{G_K}`, with
 `D_cris(V) = D_st(V)^{N = 0}`), whose `B_cris` agrees on finite `K` with §R07.P2. Use
 PadicLocalLanglandsForGL2Qp §0.2's theorem that `D_st` is a fully faithful equivalence from
@@ -4372,7 +4372,7 @@ The API:
 - The contravariant functors `D*_st` and `D*_cris` satisfy `D*_st(V) ≅ D_st(V^∨)`.
 
 *Needs:* PadicLocalLanglandsForGL2Qp §0.2 (the semistable equivalence onto weakly admissible
-objects); PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`; `B_st`, `D_st`, `D_cris`,
+objects); PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`; `B_st`, `D_st`, `D_cris`,
 semistable and crystalline representations); §R07.3.1; §R07.3.2; §R07.P2 (`bCris`) and
 §R07.P3 (the fundamental exact sequence); Mathlib
 `WittVector.exists_frobenius_solution_fractionRing` (Witt-unit Frobenius normalization).
@@ -4547,7 +4547,7 @@ and for rational representations.
 
 The setting is the Fontaine–Laffaille setting of §R07.3.4. The ring `R = lim_{x↦x^p} O_K̄/p, W(R)` and
 `θ` are Mathlib's PreTilt and WittVector.fontaineTheta at the pin; `A_cris` and `B_dR`
-use PadicPeriodRings §§4.1–4.3 and agree through §R07.3.0 for finite `K` with PadicPeriodRings §§1–2 and §R07.P2, and the comparison of `S`
+use PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 and agree through §R07.3.0 for finite `K` with PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P2, and the comparison of `S`
 with them is §R07.3.15.
 
 *Construction.* `R, W(R), W_K(R)` and `θ` with its principal kernel (FL 2.1–2.5, citing Fontaine [F2]
@@ -4566,7 +4566,7 @@ The API:
 - Its completion is `Ŝ = lim S/p^n S`.
 - Its reduction is `S̄ = coker(p on S)` in `MF̃`.
 
-*Needs:* PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); PadicPeriodRings §§1–2 and §R07.P2 (`A_inf`, `θ`,
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P2 (`A_inf`, `θ`,
 `aCris`); §R07.3.4; Mathlib `WittVector`;
 Mathlib `Field.absoluteGaloisGroup`; Mathlib `PreTilt`; Mathlib `WittVector.fontaineTheta`.
 
@@ -4832,7 +4832,7 @@ ring written `B` in [F2] §4, a ring of `B⁺_cris` type); in terms of `A_cris, 
 `Φ` compatible and `Fil^i S_K = S_K ∩ Fil^i B_dR`.
 
 The setting is the Fontaine–Laffaille setting of §R07.3.4. `A_cris`, `B_cris` and `B_dR` with their
-Frobenius, filtration and Galois action are PadicPeriodRings §§1–2 and §R07.P2; Fontaine–Laffaille
+Frobenius, filtration and Galois action are PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P2; Fontaine–Laffaille
 predates `A_cris` and states the identification with the ring of Fontaine's [F2] §4.
 
 *Proof sketch.* FL, proof of Theorem 8.4: with a the ideal of `R` of elements of valuation `≥ p, S_K` is
@@ -4841,7 +4841,7 @@ inverting `p` gives `S_K → B⁺_cris`, with `θ` and `Φ` compatible. The filt
 of FL §8.4 gives the filtration comparison (§R07.P2). (Fontaine–Laffaille 1982, §§7.14–7.17, pp. 593–594: the completed ring; §8.4, proof of
 Theorem 8.4, pp. 595–596: the identification.)
 
-*Needs:* PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.3.6; §R07.P2 (`aCris`, `bCris`).
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.3.6; §R07.P2 (`aCris`, `bCris`).
 
 **Checks.**
 
@@ -4878,7 +4878,7 @@ For general `j` use `D⟨j⟩` of §R07.3.1 and twist its contravariant realizat
 (length `< p`), unlike the torsion safe interval. (Fontaine–Laffaille 1982, §8.4, Theorem 8.4, p. 595:
 the theorem; Fontaine–Laffaille 1982, §7.17, Proposition 7.17, p. 594: dimension and injectivity.)
 
-*Needs:* PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.3.14; §R07.3.13; §R07.3.15; §R07.3.2;
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.3.14; §R07.3.13; §R07.3.15; §R07.3.2;
 §R07.P5 (`dCris`,
 `IsCrystalline`).
 
@@ -5076,10 +5076,10 @@ R07.1.34; §R07.4.20 for the representation adapter.
 
 ### Dependencies
 
-Layer R07.2 (Dieudonné–Manin and slopes); §§R07.P2–R07.P5 and PadicPeriodRings §§1–4 (supplied period rings, `D_cris`,
+Layer R07.2 (Dieudonné–Manin and slopes); §§R07.P2–R07.P5 and PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (supplied period rings, `D_cris`,
 rational crystalline predicates); §R07.3.3a (general filtered Frobenius carrier) and
 §§R07.3.4–R07.3.15 (Fontaine–Laffaille theory and period realization);
-PadicPeriodRings §§4.1–4.3 (`B_st`, `D_st`); TauCetiRoadmap.PadicLocalLanglandsForGL2Qp §0.2
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`B_st`, `D_st`); TauCetiRoadmap.PadicLocalLanglandsForGL2Qp §0.2
 (filtered `(φ, N)`-modules, weak admissibility and the semistable equivalence); CrystallineCohomology
 §CR.4.7 (slope decomposition on the isocrystal carrier); Mathlib
 `WittVector`, `PreTilt`, `WittVector.fontaineTheta`, `Module.length`.
@@ -5123,7 +5123,7 @@ ramified of degree `e`, with a uniformiser `π`, its Eisenstein polynomial `E(u)
 `π_0 = π` and `π_{n+1}^p = π_n`; `K_∞ = ∪_n K(π_n)` and `G_{K∞} = Gal(K̄/K_∞)`. A general finite `K/ℚ_p` is of
 this form over its maximal unramified subfield. `R`, `W(R)` and `θ` are Mathlib's `PreTilt` and
 `WittVector.fontaineTheta`; `A_cris` and `B⁺_cris` are those of §R07.P2, and
-`B⁺_st ⊂ B_st` (PadicPeriodRings §4.1) is taken with the element `log[π̃]`.
+`B⁺_st ⊂ B_st` (PadicPeriodRings §§3.1–3.3, 5.1–5.6) is taken with the element `log[π̃]`.
 Kisin 2006 (2.1.1) places `ℰ, ℰ̂^ur` and `𝔖^ur` inside `W(Fr R)`; the corrected placement is Kisin's own
 erratum `(E.3)`, used here.
 
@@ -5155,8 +5155,8 @@ The API:
   (Savitt §3.2, p.14; Definition 4.1(8), p.22).
 
 *Needs:* RestrictedPowerSeries §7.1 (open-disc scalar algebra);
-PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.P2 (`aCris`, `bCris`);
-PadicPeriodRings §4.1 (`B_st`); Mathlib `PowerSeries`; Mathlib `WittVector`; Mathlib `WittVector.frobenius`; Mathlib
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.P2 (`aCris`, `bCris`);
+PadicPeriodRings §§3.1–3.3, 5.1–5.6 (`B_st`); Mathlib `PowerSeries`; Mathlib `WittVector`; Mathlib `WittVector.frobenius`; Mathlib
 `Polynomial.IsEisensteinAt`; Mathlib `AdicCompletion`; Mathlib `PreTilt`; Mathlib
 `WittVector.fontaineTheta`.
 
@@ -5668,7 +5668,7 @@ Proposition (2.1.5), p. 21: hypotheses of the proposition; Kisin 2006, Introduct
 Kisin's proof of the Colmez–Fontaine theorem behind `(a)`; Kisin 2008, §2.5, proof of Theorem (2.5.5), p. 19: consequence `(b)`.)
 
 *Needs:* PadicLocalLanglandsForGL2Qp §0.2 (the semistable equivalence onto weakly admissible
-objects); PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`; `B_st`, `D_st`); §R07.4.10;
+objects); PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`; `B_st`, `D_st`); §R07.4.10;
 §R07.4.12; §R07.4.6; §R07.3.3.
 
 **Checks.**
@@ -5785,7 +5785,7 @@ inside `𝔐(T) ⊗_{𝔖,β₁} B_cris = T ⊗_{ℤ_p} B_cris`. Consequently
 The tensor products of `D_cris(V)` over `K₀` use the usual coefficient inclusion.
 
 The setting is the Kummer frame of §R07.4.1. `D_cris` and crystalline representations are those of
-PadicPeriodRings §§4.1–4.3, with finite-`K` comparison in §R07.3.0 extending §R07.P5. Fix the coefficient inclusion `W(k) → A_inf`
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4, with finite-`K` comparison in §R07.3.0 extending §R07.P5. Fix the coefficient inclusion `W(k) → A_inf`
 and the compatible roots `π^♭`. Include `kisinPeriodScalarMaps` with these named ring maps:
 
 - `ι₀ : 𝔖 → A_inf` uses the coefficient inclusion and sends `u` to `[π^♭]`.
@@ -5835,9 +5835,9 @@ characterisation, the `A_inf` and `B⁺_cris` comparisons and the image of `ℤ_
 its Eisenstein divisor. The scalar adapters follow from ring Frobenius on `A_inf` and
 the meromorphic linearisation of Definition 4.1.)
 
-*Needs:* PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.4.10; §R07.4.12; §R07.4.14; §R07.4.4; §R07.4.15;
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.4.10; §R07.4.12; §R07.4.14; §R07.4.4; §R07.4.15;
 §R07.P5
-(`dCris`, `IsCrystalline`); PadicPeriodRings §§1–2 and §R07.P2 (`A_inf`, `aCris`).
+(`dCris`, `IsCrystalline`); PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P2 (`A_inf`, `aCris`).
 
 **Checks.**
 
@@ -5946,7 +5946,7 @@ filtration induced by evaluation on `O_K`. Take `G_K`-invariants in the comparis
 use preservation of crystallinity by duals. (Faltings 1999, Theorem 7, as quoted in Kisin 2006, §2.2.4;
 Kisin 2006, §2.2.4, Lemma (2.2.4), p. 26: the period pairing.)
 
-*Needs:* PadicPeriodRings §§4.1–4.3 `generalBasePeriodRings`; §R07.1.8; §R07.2.10;
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 `generalBasePeriodRings`; §R07.1.8; §R07.2.10;
 AbelianSchemesAndArithmeticModuli §A4.CR.7.2 (the contravariant crystal, base change and Hodge filtration).
 
 **Checks.**
@@ -5977,7 +5977,7 @@ after inverting `p`. For `p > 2` a map whose composite factors through `pA_cris`
 `p𝔖^ur` (Breuil, as cited in Kisin 2006, 2.2.7, proof). (Kisin 2006, §2.2.4, Lemma (2.2.4), p. 26: the
 lemma.)
 
-*Needs:* PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.4.18; §R07.4.5; §R07.1.8; §R07.P2 (`aCris`, `bCris`).
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.4.18; §R07.4.5; §R07.1.8; §R07.P2 (`aCris`, `bCris`).
 
 **Checks.**
 
@@ -6430,7 +6430,7 @@ modules, Kisin–Ren modules and their comparison with `M(G)`.)
 
 *Needs:* `cyclotomicWindowBaseChange`; `cyclotomicCrystalWindowEquivalence`;
 `cyclotomicStrictActionConnection`; `cyclotomicWindowDescent`; §R07.1.8;
-PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.4.21; §R07.4.4;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.4.21; §R07.4.4;
 §R07.P5 (`dCris`, `IsCrystalline`).
 
 **Checks.**
@@ -6517,8 +6517,8 @@ Galois-equivariant, so `D^F_st(V)` carries the descent data and `V^{F′}_st(D)`
 (Corollary 2.12). (Savitt 2005, §2.2, Proposition 2.9, p. 6: the equivalence; Savitt 2005, §2.2,
 Corollary 2.12, p. 7: the weight range.)
 
-*Needs:* PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.4.27; §R07.3.3;
-PadicLocalLanglandsForGL2Qp §0.2; PadicPeriodRings §4.1 (`B_st`).
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.4.27; §R07.3.3;
+PadicLocalLanglandsForGL2Qp §0.2; PadicPeriodRings §§3.1–3.3, 5.1–5.6 (`B_st`).
 
 **Checks.**
 
@@ -6629,7 +6629,7 @@ and Frobenius. Construct the torsion versions `A[1/p]`/A for these rings, their 
 in `T_st`. (Savitt 2005, §3.2, pp. 12–13; Breuil 1999b, §2.2.2, as described in Savitt §3.2: the completed period
 rings; Breuil 2000, §2.3: the syntomic sheaves.)
 
-*Needs:* §R07.4.1; PadicPeriodRings §§4.1–4.3 `generalBasePeriodRings`; DerivedDeRhamCohomology §§PD.1–PD.7
+*Needs:* §R07.4.1; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 `generalBasePeriodRings`; DerivedDeRhamCohomology §§PD.1–PD.7
 (PD envelopes); DerivedModuleAlgebra §0.4 (cotangent complexes) and DerivedDeRhamCohomology §0.20 (syntomic morphisms);
 Tau Ceti `TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension`
 (`RingTheory/Syntomic/StandardSyntomic.lean`: affine syntomic charts).
@@ -7114,7 +7114,7 @@ in (1.2.7), since `D_cris` and `V_cris` commute with `⊗_A N` (1.3.5). (Kisin 2
 ### Dependencies
 
 Layers R07.2 and R07.3; AbelianSchemesAndArithmeticModuli §A4.CR.7.2 (Dieudonné crystal, Grothendieck–Messing);
-§§R07.P2–R07.P5 and PadicPeriodRings §§1–4; §R07.3.0;
+§§R07.P2–R07.P5 and PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; §R07.3.0;
 TauCetiRoadmap.LocalFieldsRamification Layer 3; TauCetiRoadmap.ProfiniteCohomology Layer 9;
 TauCetiRoadmap.PadicLocalLanglandsForGL2Qp §0.2 (the semistable equivalence);
 NoncommutativeAndEquivariantIwasawa §F.6 stages 1–2 (Cohen-ring étale equivalence, Robba
@@ -8795,7 +8795,7 @@ Galois and cohomological Frobenius conventions and their bridge to scheme pullba
   Section R07.3.3a owns the general-ring filtered Frobenius carrier; §R07.3.4 specializes its
   generating objects to `W(k)`, with Fontaine–Laffaille's contravariant realization in §R07.3.7.
   Section R07.3.0 compares the finite-`K` crystalline and semistable realizations with
-  PadicPeriodRings §§4.1–4.3, preserving topology, structure maps and variance.
+  PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4, preserving topology, structure maps and variance.
 - DerivedModuleAlgebra (the full cotangent complex, §0.4, and its transitivity triangle,
   §0.8), SchemeAndStackFoundations §4.1 (thickenings, formally smooth and formally étale morphisms
   and the infinitesimal lifting criterion), EtaleCohomologyFoundations §F.0.2

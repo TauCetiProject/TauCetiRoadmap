@@ -44,11 +44,11 @@ Define `SpecializationDictionary` to bundle the coefficient maps used by the coh
 
 Record `ker θ=(ξ)`, `ker θ̃=(ξ̃)`, `θ(μ)=θ(ξ)=0`, `w(μ)=0` and `w(ξ)=p`. The `B_dR⁺` arrow must be the canonical map into the completion, including its equality with the composite through `A_cris`. This is a dictionary of existing coefficient objects: the new work is their commuting diagram. In particular `w` and `θ` have different values on `ξ`. For localization at `μ`, carry the primitive-system hypothesis through every map; `ε=1` gives `μ=0` and cannot define the indicated map to a nonzero period field.
 
-Split the dictionary into data and equations. `SpecializationDictionary A O W Acrys BdRPlus` bundles the Frobenius automorphism `phi` of `A`, the maps `theta`, `thetaTilde`, `witt`, the Witt vector Frobenius `phiW` of `W`, the maps `toAcrys`, `acrysToBdRPlus`, `toBdRPlus`, and the elements `xi` and `mu`; put `xiTilde = phi xi`. The predicate `SpecializationDictionary.IsNormalized d p` records the equations `θ̃=θφ⁻¹`, the factorization of `A→B_dR⁺` through `A_cris`, `θ(ξ)=0`, `ker θ=(ξ)`, `ker θ̃=(ξ̃)`, `w(ξ)=p`, `w(μ)=0`, `wφ=Fw` and the geometric-sum identity `μ=ξ·φ⁻¹(μ)`. The last equation is what "`ξ=μ/φ⁻¹(μ)`" means; it holds for every `ε`, including `ε=1` where both sides vanish. Record the rational factorization `A_inf[1/μ]→B_cris→B_dR` separately, using the `B_cris` of PadicPeriodRings §§1.5, 4.1–4.3, for a primitive `ε`, as the commuting square of the `B_dR⁺` arrow above after inverting `μ`.
+Split the dictionary into data and equations. `SpecializationDictionary A O W Acrys BdRPlus` bundles the Frobenius automorphism `phi` of `A`, the maps `theta`, `thetaTilde`, `witt`, the Witt vector Frobenius `phiW` of `W`, the maps `toAcrys`, `acrysToBdRPlus`, `toBdRPlus`, and the elements `xi` and `mu`; put `xiTilde = phi xi`. The predicate `SpecializationDictionary.IsNormalized d p` records the equations `θ̃=θφ⁻¹`, the factorization of `A→B_dR⁺` through `A_cris`, `θ(ξ)=0`, `ker θ=(ξ)`, `ker θ̃=(ξ̃)`, `w(ξ)=p`, `w(μ)=0`, `wφ=Fw` and the geometric-sum identity `μ=ξ·φ⁻¹(μ)`. The last equation is what "`ξ=μ/φ⁻¹(μ)`" means; it holds for every `ε`, including `ε=1` where both sides vanish. Record the rational factorization `A_inf[1/μ]→B_cris→B_dR` separately, using the `B_cris` of PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4, for a primitive `ε`, as the commuting square of the `B_dR⁺` arrow above after inverting `μ`.
 
-The standard value `SpecializationDictionary.standard O p Acris toAcris acrisToBdRPlus ε` has supplied entries and introduces no coefficient object of its own: `A=W(O^♭)` is Mathlib's `WittVector p (PreTilt O p)` with its Witt vector Frobenius `WittVector.frobeniusEquiv`; `θ` is `WittVector.fontaineTheta`; `θ̃=θ∘φ⁻¹` is AInfCohomology's *Frobenius-shifted Fontaine map* (§AI.0.1); `w` is AInfCohomology's *Witt residue specialization* (§AI.0:integral.1), Mathlib's `WittVector.map` applied to the residue map `O^♭→k` (the zeroth coordinate in `O/p` followed by `O/p→k`), with the Witt vector Frobenius of `W(k)`; the elements `μ=[ε]−1`, `ξ=Σ_{i<p}[ε^{1/p}]^i` and `ξ̃=φ(ξ)` are AInfCohomology's *Cyclotomic period elements* (§AI.0.1), where `ε^{1/p}` is the inverse Frobenius in the perfect ring `O^♭`; and the `B_dR⁺` arrow is the canonical map `A_inf→A_inf[1/p]→B_dR⁺` of PadicPeriodRings §1.5, which identifies Mathlib's `BDeRhamPlus` with the completion of `A_inf[1/p]` at `ker θ`. The ring `A_cris` and its two maps are those of PadicPeriodRings §3 and enter as parameters. The predicate `IsPrimitiveRootSystem ε` says that the untilt of `ε` is 1 and the untilt of `ε^{1/p}` is not, so that the untilts of the `ε^{1/p^n}` are primitive `p^n`-th roots of unity; it is the hypothesis form of the standing assumption on `ε` in AInfCohomology §AI.0.1.
+The standard value `SpecializationDictionary.standard O p Acris toAcris acrisToBdRPlus ε` has supplied entries and introduces no coefficient object of its own: `A=W(O^♭)` is Mathlib's `WittVector p (PreTilt O p)` with its Witt vector Frobenius `WittVector.frobeniusEquiv`; `θ` is `WittVector.fontaineTheta`; `θ̃=θ∘φ⁻¹` is AInfCohomology's *Frobenius-shifted Fontaine map* (§AI.0.1); `w` is AInfCohomology's *Witt residue specialization* (§AI.0:integral.1), Mathlib's `WittVector.map` applied to the residue map `O^♭→k` (the zeroth coordinate in `O/p` followed by `O/p→k`), with the Witt vector Frobenius of `W(k)`; the elements `μ=[ε]−1`, `ξ=Σ_{i<p}[ε^{1/p}]^i` and `ξ̃=φ(ξ)` are AInfCohomology's *Cyclotomic period elements* (§AI.0.1), where `ε^{1/p}` is the inverse Frobenius in the perfect ring `O^♭`; and the `B_dR⁺` arrow is the canonical map `A_inf→A_inf[1/p]→B_dR⁺` of PadicPeriodRings §§3.1–3.3, which identifies Mathlib's `BDeRhamPlus` with the completion of `A_inf[1/p]` at `ker θ`. The ring `A_cris` and its two maps are those of PadicPeriodRings §§4.1–4.3 and enter as parameters. The predicate `IsPrimitiveRootSystem ε` says that the untilt of `ε` is 1 and the untilt of `ε^{1/p}` is not, so that the untilts of the `ε^{1/p^n}` are primitive `p^n`-th roots of unity; it is the hypothesis form of the standing assumption on `ε` in AInfCohomology §AI.0.1.
 
-Prove `SpecializationDictionary.standard_isNormalized`: for `O=O_C`, a primitive root system `ε`, and `A_cris→B_dR⁺` restricting on `A_inf` to the canonical map, the standard dictionary is normalized. Every component equation is a supplied theorem, cited and not proved again: `μ=ξ·φ⁻¹(μ)`, `ker θ=(ξ)` and `ker θ̃=(ξ̃)` are stated in AInfCohomology's *Cyclotomic period elements*; `θ̃=θφ⁻¹` in its *Frobenius-shifted Fontaine map*; `w(μ)=0` and `w(ξ)=p` in its *Witt residue specialization*; `wφ=Fw` is the compatibility of Mathlib's `WittVector.map` with the Witt Frobenius, which is given by the integer polynomials `WittVector.frobeniusPoly`; the factorization through `A_cris` is the hypothesis on the parameters; and that the image of `ξ` is a uniformizer of `B_dR⁺` is PadicPeriodRings §1.5. The theorem assembles these into one commuting diagram, and that assembly is the only new content.
+Prove `SpecializationDictionary.standard_isNormalized`: for `O=O_C`, a primitive root system `ε`, and `A_cris→B_dR⁺` restricting on `A_inf` to the canonical map, the standard dictionary is normalized. Every component equation is a supplied theorem, cited and not proved again: `μ=ξ·φ⁻¹(μ)`, `ker θ=(ξ)` and `ker θ̃=(ξ̃)` are stated in AInfCohomology's *Cyclotomic period elements*; `θ̃=θφ⁻¹` in its *Frobenius-shifted Fontaine map*; `w(μ)=0` and `w(ξ)=p` in its *Witt residue specialization*; `wφ=Fw` is the compatibility of Mathlib's `WittVector.map` with the Witt Frobenius, which is given by the integer polynomials `WittVector.frobeniusPoly`; the factorization through `A_cris` is the hypothesis on the parameters; and that the image of `ξ` is a uniformizer of `B_dR⁺` is PadicPeriodRings §§3.1–3.3. The theorem assembles these into one commuting diagram, and that assembly is the only new content.
 
 The API of a normalized dictionary is `SpecializationDictionary.thetaTilde_apply` (`θ̃` as `θφ⁻¹`), `period_composite` (the two `B_dR⁺` arrows agree), `theta_xi` (value zero), `witt_xi` (value `p`), `witt_mu` (value zero), `ker_theta` (the two principal kernels), `witt_frobenius` (residue reduction intertwines the two Frobenii) and `thetaTilde_xiTilde` (`θ̃(ξ̃)=0`). All names in this paragraph belong to `SpecializationDictionary`, and each follows from `IsNormalized` without unfolding the standard value.
 
@@ -72,7 +72,7 @@ The dictionary's own definitions have the following API and checks. The coeffici
 
 (Bhatt–Morrow–Scholze, §1.2 for primitive root systems and the `B_dR⁺` uniformizer; §3.1, p.20, for `θ_r=θ̃_rφ^r`; Lemma 3.12, p.23; Example 3.16, p.25; Definition 3.22, p.27; §4.3, p.40.)
 
-*Needs:* AInfCohomology §AI.0.1 (*Cyclotomic period elements*, *Frobenius-shifted Fontaine map*); AInfCohomology §AI.0:integral.1 (*Witt residue specialization*); PadicPeriodRings §3; DerivedDeRhamCohomology PD; PadicPeriodRings §§1.5, 3, 4.1–4.3; Mathlib `WittVector.fontaineTheta`; Mathlib `BDeRhamPlus`; Mathlib `WittVector.frobeniusEquiv`; Mathlib `WittVector.frobeniusPoly`; Mathlib `PreTilt.untilt`; Mathlib `WittVector.map`; AInfCohomology `AI.0:period-comparison`; PadicPeriodRings §4.1.
+*Needs:* AInfCohomology §AI.0.1 (*Cyclotomic period elements*, *Frobenius-shifted Fontaine map*); AInfCohomology §AI.0:integral.1 (*Witt residue specialization*); PadicPeriodRings §§4.1–4.3; DerivedDeRhamCohomology PD; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; Mathlib `WittVector.fontaineTheta`; Mathlib `BDeRhamPlus`; Mathlib `WittVector.frobeniusEquiv`; Mathlib `WittVector.frobeniusPoly`; Mathlib `PreTilt.untilt`; Mathlib `WittVector.map`; AInfCohomology `AI.0:period-comparison`; PadicPeriodRings §§3.1–3.3, 5.1–5.6.
 
 ### 0.2 Formal and analytic cohomology dictionary
 
@@ -108,7 +108,7 @@ For the chosen uniformizer `π` of `O_K` and compatible roots `π^{1/p^n}`, writ
 
 (Bhatt–Morrow–Scholze, Example 4.24, p.41; §4.4, pp.43–44; introduction p.4.)
 
-*Needs:* Layer 0.1 (Normalized specialization diagram); AInfCohomology `AI.2`; Mathlib `cyclotomicCharacter`; PadicPeriodRings §§1.5, 3, 4.1–4.3.
+*Needs:* Layer 0.1 (Normalized specialization diagram); AInfCohomology `AI.2`; Mathlib `cyclotomicCharacter`; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 ### 0.5 Coefficient choices and transport
 
@@ -118,7 +118,7 @@ For a smooth affinoid spreading algebra `A/K`, choose a lift `A→B_dR⁺` only 
 
 (Bhatt–Morrow–Scholze, Lemmas 13.11–13.13, pp.109–112; Remark 13.20, p.114; Remark 13.22, p.116.)
 
-*Needs:* Layer 0.1 (Normalized specialization diagram); PadicPeriodRings §§1.5, 3, 4.1–4.3.
+*Needs:* Layer 0.1 (Normalized specialization diagram); PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 ### Examples
 
@@ -126,7 +126,7 @@ At the primitive cyclotomic system, `θ(ξ)=0` and `w(ξ)=p` separate the two sc
 
 ### Dependencies
 
-Mathlib Witt vectors, Fontaine `θ`, BDeRhamPlus, BDeRham and cyclotomicCharacter; AInfCohomology AI.0; PadicPeriodRings §3; PadicPeriodRings §§1.5, 4.1–4.3; AdicSpacesPartIII F0/R2/R3; AdicEtaleGeometry A1; ClassicalAdicEtaleCohomology §§1.3–1.4, 4.1, 8.2, 9.5, 9.7, 11.1. The perfect-residue coefficient lift is an arithmetic period input.
+Mathlib Witt vectors, Fontaine `θ`, BDeRhamPlus, BDeRham and cyclotomicCharacter; AInfCohomology AI.0; PadicPeriodRings §§4.1–4.3; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; AdicSpacesPartIII F0/R2/R3; AdicEtaleGeometry A1; ClassicalAdicEtaleCohomology §§1.3–1.4, 4.1, 8.2, 9.5, 9.7, 11.1. The perfect-residue coefficient lift is an arithmetic period input.
 
 ## Layer 1: Integral specialization squares
 
@@ -188,7 +188,7 @@ Prove the Frobenius commutation equation on the local maps before passing to glo
 
 (Bhatt–Morrow–Scholze, Theorem 12.1, p.96; Theorem 14.3(iii), p.120.)
 
-*Needs:* Layer 1.1 (Proper smooth `A_inf` input package); AInfCohomology `AI.4`; CrystallineCohomology `CR.2`; PadicPeriodRings §3; CrystallineCohomology §CR.2.2.
+*Needs:* Layer 1.1 (Proper smooth `A_inf` input package); AInfCohomology `AI.4`; CrystallineCohomology `CR.2`; PadicPeriodRings §§4.1–4.3; CrystallineCohomology §CR.2.2.
 
 ### 1.6 Étale specialization after `μ` inversion
 
@@ -279,7 +279,7 @@ For the proper smooth point, each specialization is its coefficient ring in degr
 
 ### Dependencies
 
-Layer 0; AInfCohomology AI.1–AI.5; CrystallineCohomology CR.1–CR.4 and PadicPeriodRings §3; PrismaticCohomology Layers 1–2 and §1.7 here; PadicHodgeTheory §§2.1–2.7; ClassicalAdicEtaleCohomology §§8.2, 9.5, 9.7, 11.1; EnhancedDerivedSheaves E2/E4 and DerivedDeRhamCohomology §§2.22–2.26. No global comparison from Layer 2 is an input to the early primitive theorem.
+Layer 0; AInfCohomology AI.1–AI.5; CrystallineCohomology CR.1–CR.4 and PadicPeriodRings §§4.1–4.3; PrismaticCohomology Layers 1–2 and §1.7 here; PadicHodgeTheory §§2.1–2.7; ClassicalAdicEtaleCohomology §§8.2, 9.5, 9.7, 11.1; EnhancedDerivedSheaves E2/E4 and DerivedDeRhamCohomology §§2.22–2.26. No global comparison from Layer 2 is an input to the early primitive theorem.
 
 ## Layer 2: Canonical and relative infinitesimal `B_dR⁺` cohomology
 
@@ -491,7 +491,7 @@ Prove compatibility of these local extensions with the crystal transition isomor
 
 (Guo–Reinecke, Proposition 10.10 and proof, pp.97–98.)
 
-*Needs:* PadicPeriodRings §3; DerivedDeRhamCohomology PD; Layer 2.19 (Relative Čech–de Rham comparison); CrystallineCohomology §CR.1.2.
+*Needs:* PadicPeriodRings §§4.1–4.3; DerivedDeRhamCohomology PD; Layer 2.19 (Relative Čech–de Rham comparison); CrystallineCohomology §CR.1.2.
 
 ### 2.22 Relative crystalline–infinitesimal base change
 
@@ -544,7 +544,7 @@ For `e:ℚ[X]→Q`, `X↦0`, the envelope is the `(X)`-adic completion: `X` mod 
 
 ### Dependencies
 
-Layer 0 and the integral maps of Layer 1 for good-reduction agreement; AdicSpacesPartII R0 and AdicSpacesPartIII R2/R3 and AlgebraicModuliForArithmeticGeometry §§6.1, 7.8, 8.2 for the local and proper approximation; PadicHodgeTheory §§2.1–2.7 and PadicPeriodRings §§1.5, 4.1–4.3 for periods; EnhancedDerivedSheaves E2/E4 for completion, descent and filtrations; CrystallineCohomology CR.1–CR.3 for coefficients; PrismaticCohomologyPartIII §§7.0, 7.1, 7.5, 7.8–7.10, 7.13, 7.22 and AInfCohomology §AI.2.2 for the prismatic F-crystal theory, its realizations, Fargues's functor and the Beilinson fibre square; the local relative analytic F-crystal construction in §2.24, with the full GR Theorem 9.15 range.
+Layer 0 and the integral maps of Layer 1 for good-reduction agreement; AdicSpacesPartII R0 and AdicSpacesPartIII R2/R3 and AlgebraicModuliForArithmeticGeometry §§6.1, 7.8, 8.2 for the local and proper approximation; PadicHodgeTheory §§2.1–2.7 and PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 for periods; EnhancedDerivedSheaves E2/E4 for completion, descent and filtrations; CrystallineCohomology CR.1–CR.3 for coefficients; PrismaticCohomologyPartIII §§7.0, 7.1, 7.5, 7.8–7.10, 7.13, 7.22 and AInfCohomology §AI.2.2 for the prismatic F-crystal theory, its realizations, Fargues's functor and the Beilinson fibre square; the local relative analytic F-crystal construction in §§2.24, with the full GR Theorem 9.15 range.
 
 ## Layer 3: Rational crystalline comparison and nearby cycles
 
@@ -608,7 +608,7 @@ Use the rational period functors and their fully specified coefficient embedding
 
 (Bhatt–Morrow–Scholze, Theorem 14.6(i), p.121.)
 
-*Needs:* Layer 3.4 (Crystalline comparison over a discretely valued base); PadicPeriodRings §§1.5, 3, 4.1–4.3; PadicHodgeTheory §§3.1–3.5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.1–R07.3.3.
+*Needs:* Layer 3.4 (Crystalline comparison over a discretely valued base); PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; PadicHodgeTheory §§3.1–3.5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.1–R07.3.3.
 
 ### 3.6 Good reduction examples
 
@@ -687,7 +687,7 @@ For proper good reduction the rational comparison recovers the crystalline repre
 
 ### Dependencies
 
-Layers 0–2; CrystallineCohomology CR.3 Frobenius-isogeny and residue-section descent; AInfCohomology AI.2/AI.5; PadicPeriodRings §§4.1–4.3 and PadicHodgeTheory §§3.1–3.5; the syntomic construction of §1.11 syntomic cohomology; DerivedDeRhamCohomology Layers 1–2 completion and Hodge-completed tensors; EnhancedDerivedSheaves E4 enhanced fibres. AInfCohomology §AI.7.2 supplies the spectral trace inputs; PrismaticCohomologyPartIII §7.0 supplies the graded Beilinson square; this layer constructs the nearby-cycle corner identifications and transports its homotopy.
+Layers 0–2; CrystallineCohomology CR.3 Frobenius-isogeny and residue-section descent; AInfCohomology AI.2/AI.5; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 and PadicHodgeTheory §§3.1–3.5; the syntomic construction of §1.11 syntomic cohomology; DerivedDeRhamCohomology Layers 1–2 completion and Hodge-completed tensors; EnhancedDerivedSheaves E4 enhanced fibres. AInfCohomology §AI.7.2 supplies the spectral trace inputs; PrismaticCohomologyPartIII §7.0 supplies the graded Beilinson square; this layer constructs the nearby-cycle corner identifications and transports its homotopy.
 
 ## Layer 4: Semistable and logarithmic comparison
 
@@ -709,7 +709,7 @@ Use parts (i)–(iii) of the same supplied interface for descent from `k` to `k�
 
 (Česnavičius–Koshikawa, Proposition 9.2 and Remark 9.3, pp.75–76.)
 
-*Needs:* AInfCohomology §AI.6.4 (*Arithmetic Hyodo–Kato interface*, clauses (i)–(iv)); CrystallineCohomology `CR.6`; PadicPeriodRings §§1.5, 3, 4.1–4.3; Layer 4.1 (Logarithmic integral comparison adapter); CrystallineCohomology §CR.6.1.
+*Needs:* AInfCohomology §AI.6.4 (*Arithmetic Hyodo–Kato interface*, clauses (i)–(iv)); CrystallineCohomology `CR.6`; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; Layer 4.1 (Logarithmic integral comparison adapter); CrystallineCohomology §CR.6.1.
 
 ### 4.3 Semistable period comparison
 
@@ -725,7 +725,7 @@ For finite `K/ℚ_p`, take the rational degreewise comparison and period-module 
 
 (Česnavičius–Koshikawa, Theorem 9.5, p.76.)
 
-*Needs:* Layer 4.1 (Logarithmic integral comparison adapter); Layer 4.2 (Hyodo–Kato log-base adapter); CrystallineCohomology `CR.6`; PadicPeriodRings §§1.5, 3, 4.1–4.3; PadicHodgeTheory §§3.1–3.5, 8.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.1–R07.3.3; PadicPeriodRings §4.1.
+*Needs:* Layer 4.1 (Logarithmic integral comparison adapter); Layer 4.2 (Hyodo–Kato log-base adapter); CrystallineCohomology `CR.6`; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; PadicHodgeTheory §§3.1–3.5, 8.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.1–R07.3.3; PadicPeriodRings §§3.1–3.3, 5.1–5.6.
 
 ### 4.4 Semistable de Rham agreement
 
@@ -767,7 +767,7 @@ The Tate-curve relation of Layer 4.7 has the matrix witness `φ=diag(1,p)`, `N=E
 
 (Česnavičius–Koshikawa, §9.1 and Proposition 9.2, pp.75–76; AInfCohomology §AI.6.4, *Rational normalization of Hyodo–Kato monodromy*.)
 
-*Needs:* CrystallineCohomology `CR.6`; AInfCohomology §AI.6.4 (*Arithmetic Hyodo–Kato interface*, *Rational normalization of Hyodo–Kato monodromy*); PadicPeriodRings §§1.5, 3, 4.1–4.3; Layer 4.4 (Semistable de Rham agreement); CrystallineCohomology §CR.6.2.
+*Needs:* CrystallineCohomology `CR.6`; AInfCohomology §AI.6.4 (*Arithmetic Hyodo–Kato interface*, *Rational normalization of Hyodo–Kato monodromy*); PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; Layer 4.4 (Semistable de Rham agreement); CrystallineCohomology §CR.6.2.
 
 ### 4.6 Log prismatic comparison boundary
 
@@ -880,7 +880,7 @@ For `N(e₁)=e₀` and `N(e₀)=0`, the horizontal section `e₁+T e₀` becomes
 
 ### Dependencies
 
-Layers 0–3; AInfCohomology AI.6 exact log comparison maps; CrystallineCohomology CR.6 vertical integral and overconvergent Hyodo–Kato theory with `N`; PrismaticCohomologyPartIV §§8.1–8.29, 8.35, 8.41–8.42, 8.56 and 8.69 for the supplied log-prismatic theory used by §4.6's compatibility diagrams; PadicPeriodRings §§4.1–4.3 and PadicHodgeTheory §§3.1–3.5, the local/syntomic stable-range period maps and Banach–Colmez exactness constructed in §4.10; EnhancedDerivedSheaves E2/E4 h-descent and filtered tensors; AlgebraicModuliForArithmeticGeometry §§9.4–9.7 and SchemeAndStackFoundations §§5.4–5.6 for the algebraic range.
+Layers 0–3; AInfCohomology AI.6 exact log comparison maps; CrystallineCohomology CR.6 vertical integral and overconvergent Hyodo–Kato theory with `N`; PrismaticCohomologyPartIV §§8.1–8.29, 8.35, 8.41–8.42, 8.56 and 8.69 for the supplied log-prismatic theory used by §4.6's compatibility diagrams; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 and PadicHodgeTheory §§3.1–3.5, the local/syntomic stable-range period maps and Banach–Colmez exactness constructed in §4.10; EnhancedDerivedSheaves E2/E4 h-descent and filtered tensors; AlgebraicModuliForArithmeticGeometry §§9.4–9.7 and SchemeAndStackFoundations §§5.4–5.6 for the algebraic range.
 
 ## Layer 5: Integral torsion inequalities and lattice recovery
 
@@ -1415,7 +1415,7 @@ There are four distinct ranges. Integral smooth results concern a proper smooth 
 
 ### From Mathlib and Tau Ceti
 
-At Mathlib commit `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, use `WittVector`, `WittVector.fontaineTheta`, and `WittVector.frobeniusEquiv` for the perfect residue ring. `BDeRhamPlus` is the specified adic completion and `BDeRham` its localization. Their definitions alone do not supply the complete-DVR, field, filtration or period-invariant theorems consumed above; those are PadicPeriodRings §§1.5, 4.1–4.3. Use `AdicCompletion`, `AdicCompletion.eval_of`, `AdicCompletion.ext` and the finitely generated-ideal completeness theorem `AdicCompletion.isAdicComplete` for the algebraic envelope. A topological Tate presentation also needs the closedness and completed-differential results supplied by adic geometry.
+At Mathlib commit `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, use `WittVector`, `WittVector.fontaineTheta`, and `WittVector.frobeniusEquiv` for the perfect residue ring. `BDeRhamPlus` is the specified adic completion and `BDeRham` its localization. Their definitions alone do not supply the complete-DVR, field, filtration or period-invariant theorems consumed above; those are PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. Use `AdicCompletion`, `AdicCompletion.eval_of`, `AdicCompletion.ext` and the finitely generated-ideal completeness theorem `AdicCompletion.isAdicComplete` for the algebraic envelope. A topological Tate presentation also needs the closedness and completed-differential results supplied by adic geometry.
 
 `DerivedCategory (ModuleCat R)` and its homology functors give the underlying ordinary derived signatures. `TensorProduct` and `ModuleCat.extendScalars` give ordinary scalar extension. They do not provide filtered stable categories, homotopy pullback coherence or derived completion. `Module.length` takes values in `ℕ∞` and measures module length; `Module.finrank` measures the free rank and cannot measure torsion. `cyclotomicCharacter` fixes the Tate-action convention. At Tau Ceti pin `2fd255d997f47c0b5d834ee416c7015d55444ce5`, use `TauCeti.PadicTateTwist`, its `galoisRepresentation` and `finrank` from `TauCeti.RingTheory.RootsOfUnity.PadicTateTwist` for integral root-system twists. Use `TauCeti.ValuationSpectrum.spaRationalFamily` and `TauCeti.ValuationSpectrum.inter_mem_spaRationalFamily` from `TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis` for the generic rational basis and finite intersections. `TauCeti.AlgebraicGeometry.AdicSpace.FarguesFontaine.Window` supplies the rational-window geometry; Layer 6 adds the perfectoid inverse-image and finite-level density properties of the modular-curve Hodge–Tate map. `WittVector.frobeniusEquiv_symm_teichmuller` in `TauCeti.RingTheory.WittVector.Frobenius` supplies inverse Frobenius on Teichmüller representatives. The scalar transport `monodromyTransport c N` uses Mathlib's `IsNilpotent.exp` and `IsNilpotent.exp_add_of_commute`; Tau Ceti's unit-valued one-parameter group `TauCeti.expSMulHom` in `TauCeti.RingTheory.Nilpotent.Exp` takes a nilpotence proof and lands in the units, so it has a different domain and codomain.
 
@@ -1443,7 +1443,7 @@ For the logarithmic range use AI.6.3 for log de Rham specialization, AI.6.4 for 
 
 CrystallineCohomology §§CR.1.1–CR.1.4 supplies crystalline sites, crystals, connections and Witt evaluation; §§CR.2.1–CR.2.3 supplies embedding computations, the PD Poincaré lemma and smooth-lift filtrations. §§CR.3.1–CR.3.5 supplies descent, base change, perfectness, products, the first crystalline Chern class and torsion examples. The crystalline projective-bundle formula and higher Chern classes are constructed in §6.8. §CR.3:Frobenius-isogeny.1 supplies the affine rational Frobenius-isogeny input for residue-section descent (BMS Proposition 13.21, p.116). §§CR.4.6–CR.4.7 supplies de Rham–Witt/crystalline comparison with degree-scaled Frobenius. §§CR.6.1–CR.6.3 supplies Hyodo–Kato complexes, log base change, `Nφ=pφN`, uniformizer change and the Tate-curve examples; §§CR.6.4–CR.6.5 supplies the log rigid overconvergent realization. Section 4.8 constructs the algebraic h-realization over uncompleted `F^{nr}`. Section 4.9a constructs the analytic semistable descent realization needed by the proper rigid theorem; §CR.6.5 supplies its semistable residue-model values. CrystallineCohomology §CR.3:duality.1 supplies the crystalline trace, Poincaré pairing and Gysin maps; §6.6 compares these with the other realizations.
 
-PadicPeriodRings §3 and DerivedDeRhamCohomology §§PD.1–PD.7 supplies the principal Fontaine envelope and general PD envelopes, respectively. PadicPeriodRings §§4.1–4.3 and DerivedDeRhamCohomology §5.14 supplies `A_cris` and its filtered embedding into `B_dR⁺`.
+PadicPeriodRings §§4.1–4.3 and DerivedDeRhamCohomology §§PD.1–PD.7 supplies the principal Fontaine envelope and general PD envelopes, respectively. PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 and DerivedDeRhamCohomology §5.14 supplies `A_cris` and its filtered embedding into `B_dR⁺`.
 
 PrismaticCohomology §§0.73–0.82, 1.1–1.23 and 2.1–2.30 supplies bounded/perfect prisms, relative and animated prismatic cohomology, crystalline and Hodge–Tate comparisons, Frobenius-twisted de Rham comparison and proper smooth perfectness, with derived/site agreement in §§2.10–2.12. PrismaticCohomologyPartII §§5.23–5.25 supplies the Frobenius-pulled AΩ/prismatic comparison and perfect-prism uniqueness with its structural transformation; §1.7 proves agreement with the chosen specializations. Its §§3.9–3.10, 3.20 and 4.25–4.31 supplies completed absolute Nygaard, twist and divided-Frobenius data. PrismaticCohomologyPartIII §§6.8–6.9 supplies `Prismatic.Syntomic.syntomicComplex` and `Prismatic.Syntomic.syntomicCup`; §7.0 supplies `Prismatic.Trace.rationalBeilinson`, `Prismatic.Trace.relativeComparison_boundedDenominators`, `Prismatic.Beilinson.chi`, `Prismatic.Beilinson.square`, `Prismatic.Beilinson.cofibre` and `Prismatic.Beilinson.chi_boundedDenominator`. Section 1.11 constructs the additional class-map agreements using these coefficients. PrismaticCohomologyPartIII Layer 7 supplies the prismatic F-crystal theory on a p-adic formal scheme: §§7.1 and 7.5 the crystals and F-crystals in vector bundles and in perfect complexes (`Prismatic.FCrystal.PrismaticFCrystal`), §§7.8–7.9 the étale realization to `ℤ_p`-local systems on the generic fibre (`Prismatic.FCrystal.etaleRealization`), §7.10 the crystalline and de Rham realizations (`Prismatic.FCrystal.crystallineRealization`), §7.13 the identification of F-crystals over `O_C` with Breuil–Kisin–Fargues modules and Fargues's functor, and §7.22 the equivalence over `Spf O_K` between prismatic F-crystals and lattices in crystalline representations. Section 2.24 adds only what Guo–Reinecke add to that theory: the analytic F-crystals, their fully faithful extension to PartIII's perfect-complex F-crystals, the perfect-complex and analytic forms of the crystalline identification, the relative cohomology with these coefficients and the relative extension of the `Spf O_K` equivalence; its proof route uses AInfCohomology §AI.2.2 (*Full faithfulness of Fargues realization*) and PartIII §§7.0, 7.13.
 
@@ -1451,7 +1451,7 @@ PrismaticCohomologyPartIV §§8.1–8.29 supplies logarithmic delta rings, prism
 
 ### From local p-adic Hodge theory and integral representation theory
 
-PadicPeriodRings §§1.5, 3 and 4.1–4.3 supplies the period-field/DVR theorems, crystalline/de Rham embeddings, semistable rings, invariant fields and continuous Galois actions for `C=widehat(K̄)` in arithmetic statements. PadicHodgeTheory §§0.2–0.5 supplies the relative filtration and logarithm adapters. Its §§2.1–2.7 supplies local period sheaves, toric and profinite-product calculations, the structural Poincaré lemma and primitive finite-coefficient/almost comparison, including the p-completed proper-space extension. Use these local results before the global comparison here. Its §§3.1–3.5 supplies period functors and filtered realizations using FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.1–R07.3.3 for admissibility and weak admissibility. PadicHodgeTheory §§8.1–8.2 supplies the finite-`K` rational constant-coefficient maps and the *prismatic specialization agreement*; §§3.4–3.5 and 4.3–4.4 retain them through `finiteBaseComparisonAgreement`, and §§1.7–1.8 transport the supplied specialization square. PadicHodgeTheory §§6.1–6.2 supplies the Fontaine–Laffaille sign dictionary; §§7.1–7.3 supplies filtered connections and relative de Rham comparison. `G_K` acts on period coefficients, in particular nontrivially on the geometric `W(k)[1/p]`. The overconvergent syntomic-to-étale map and Banach–Colmez exactness needed for the broader `C_st` theorem are local construction targets in §4.10.
+PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supplies the period-field/DVR theorems, crystalline/de Rham embeddings, semistable rings, invariant fields and continuous Galois actions for `C=widehat(K̄)` in arithmetic statements. PadicHodgeTheory §§0.2–0.5 supplies the relative filtration and logarithm adapters. Its §§2.1–2.7 supplies local period sheaves, toric and profinite-product calculations, the structural Poincaré lemma and primitive finite-coefficient/almost comparison, including the p-completed proper-space extension. Use these local results before the global comparison here. Its §§3.1–3.5 supplies period functors and filtered realizations using FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.1–R07.3.3 for admissibility and weak admissibility. PadicHodgeTheory §§8.1–8.2 supplies the finite-`K` rational constant-coefficient maps and the *prismatic specialization agreement*; §§3.4–3.5 and 4.3–4.4 retain them through `finiteBaseComparisonAgreement`, and §§1.7–1.8 transport the supplied specialization square. PadicHodgeTheory §§6.1–6.2 supplies the Fontaine–Laffaille sign dictionary; §§7.1–7.3 supplies filtered connections and relative de Rham comparison. `G_K` acts on period coefficients, in particular nontrivially on the geometric `W(k)[1/p]`. The overconvergent syntomic-to-étale map and Banach–Colmez exactness needed for the broader `C_st` theorem are local construction targets in §4.10.
 
 FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1 supplies the finite flat group schemes used in the torsion examples. §§R07.3.15–R07.3.17 supplies its lattice correspondence and full faithfulness only for the unramified Fontaine–Laffaille interval `[0,p−2]` with the supplier's endpoint conventions; at `p=2` this interval is `[0,0]`. R07.4 must supply the all-weight crystalline-lattice Kisin functor, its `B_cris⁺` realization, `A_inf` extension and full-faithfulness over the p-power-root tower used in BMS Theorem 4.4 and Proposition 4.34. A theory restricted to finite flat groups or weight one is insufficient for the unrestricted cohomological lattice recovery.
 

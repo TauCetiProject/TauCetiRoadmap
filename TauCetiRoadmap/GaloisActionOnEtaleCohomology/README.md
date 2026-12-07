@@ -491,7 +491,7 @@ Layers 0–3; ClassicalAdicEtaleCohomology §§1.1, 1.4, 8.2, 8.4, 9.7, 10.4, 11
 
 This roadmap owns:
 
-- the extension of Galois automorphisms to `C` for an arbitrary complete non-archimedean field `K`, of any characteristic and any value group, with the density of the separable closure in `C` (Layer 0). Three narrower forms occur elsewhere and differ from this one as follows. PadicPeriodRings §1.1 is the case `K/ℚ_p` finite. PadicPeriodRings §2 is the complete discretely valued mixed-characteristic case with perfect residue field. DiamondsAndVStacks §D6.7 uses the continuous extensions inside its integral Galois quotient of `Spd 𝒪_C`, for fields in which a prime `p` is topologically nilpotent. None of them identifies `G_K` with all continuous `K`-automorphisms of `C` in every residue characteristic. The PadicPeriodRings cases appear as Checks;
+- the extension of Galois automorphisms to `C` for an arbitrary complete non-archimedean field `K`, of any characteristic and any value group, with the density of the separable closure in `C` (Layer 0). Three narrower forms occur elsewhere and differ from this one as follows. PadicPeriodRings §1.1 is the case `K/ℚ_p` finite. PadicPeriodRings §§2.1–2.8 is the complete discretely valued mixed-characteristic case with perfect residue field. DiamondsAndVStacks §D6.7 uses the continuous extensions inside its integral Galois quotient of `Spd 𝒪_C`, for fields in which a prime `p` is topologically nilpotent. None of them identifies `G_K` with all continuous `K`-automorphisms of `C` in every residue characteristic. The PadicPeriodRings cases appear as Checks;
 - the action of the automorphisms of a cover `Y → X` on `H^i(Y, p^{-1}M)` for analytic étale, analytic pro-étale and scheme étale sites (§1.1). The Galois action is the instance `Y = X_C`; the finite-group actions in the Hochschild–Serre statements of ClassicalAdicEtaleCohomology §1.3 and SchemeAndStackFoundations §2.15 are the instance of a finite Galois cover;
 - the rigid action and the scheme action with their functoriality (§§1.2–1.4);
 - discreteness, the dictionary and the identification of the Hochschild–Serre `E_2` term, in both settings, with the identification `H^n(Spa(K, 𝒪_K), 𝒢) ≅ H^n_cont(G_K, 𝒢_{ξ_C})` that the rigid `E_2` term uses (Layer 2); ClassicalAdicEtaleCohomology §1.1 proves the equivalence of sheaves on `Spa(K, 𝒪_K)_ét` with discrete modules and records this identification only as a Check;
@@ -577,7 +577,7 @@ AInfCohomology §AI.3.1 asserts the `G_K`-equivariance of its constant-coefficie
 - ArithmeticGaloisRepresentations §1.1 (continuous representations, on a carrier identified there with Tau Ceti's `TauCeti.ContinuousRep` and its `toContRepresentation`) and §1.2 (*TateTwist.zlOne*, `tateTwist`, identified with `TauCeti.PadicTateTwist`).
 - AInfCohomology §AI.3.1 (`AInf.primitive_mod_p_comparison`): for `X` proper smooth over a complete algebraically closed extension `C` of `ℚ_p` and an `𝔽_p`-local system `L`, `H^i_ét(X, L)` is finite-dimensional and vanishes for `i > 2 dim X`.
 - PadicDifferentialEquationsAndRigidCohomology §RD.0.33: the completion of an algebraic closure of a complete non-archimedean field is algebraically closed, in every characteristic.
-- PadicPeriodRings §1.1 (`completedGaloisAction` on `ℂ_p`) and §2 (*PadicFieldCompletion*): used only in Checks.
+- PadicPeriodRings §1.1 (`completedGaloisAction` on `ℂ_p`) and §§2.1–2.8 (*PadicFieldCompletion*): used only in Checks.
 
 ## References
 

@@ -22,7 +22,7 @@ Layer 0 builds the strict Banach Galois category, Fontaine's full faithfulness, 
 
 Let `p` be any prime. In Layers 0–1, `K` is a field of characteristic zero, complete for a discrete valuation, with perfect residue field `k` of characteristic `p`. `K̄` is an algebraic closure, `G_K = Gal(K̄/K)`, and `C` is the completion of `K̄` with its continuous `G_K`-action. The definition of almost `C`-representations, the scalar rigidity of §0.7, the density of §0.8 and the period Hom computation of §0.9 hold for this general `K`. The structure theorem, the extension theory, the duality and the fundamental theorem hold for finite `K/ℚ_p`, which is Fontaine's setting (Fontaine03, §1.2, p. 289).
 
-For finite `K/ℚ_p` the Lean statements realise `K` as a finite intermediate field of Mathlib's fixed algebraic closure `PadicAlgCl p` of `ℚ_p`. Then `C` is `PadicComplex p = ℂ_[p]`, and `G_K` is `PadicAlgCl p ≃ₐ[K] PadicAlgCl p` with its Krull topology. Every finite extension of `ℚ_p` embeds in `ℚ̄_p`, and the statements are invariant under the choice of embedding, so this realization loses no generality. PadicPeriodRings §2 identifies its general-base completion with `ℂ_[p]` in this case.
+For finite `K/ℚ_p` the Lean statements realise `K` as a finite intermediate field of Mathlib's fixed algebraic closure `PadicAlgCl p` of `ℚ_p`. Then `C` is `PadicComplex p = ℂ_[p]`, and `G_K` is `PadicAlgCl p ≃ₐ[K] PadicAlgCl p` with its Krull topology. Every finite extension of `ℚ_p` embeds in `ℚ̄_p`, and the statements are invariant under the choice of embedding, so this realization loses no generality. PadicPeriodRings §§2.1–2.8 identifies its general-base completion with `ℂ_[p]` in this case.
 
 Write `σ̂ : ℂ_[p] → ℂ_[p]` for the action of `σ ∈ Gal(ℚ̄_p/K)` on `ℂ_p` constructed in PadicPeriodRings §1.1: the extension by continuity `UniformSpace.Completion.map σ`, which is the continuous extension of `σ` because `σ` preserves the spectral norm (`spectralNorm_eq_of_equiv`). Its laws are PadicPeriodRings §1.1's: `σ̂` restricts to `σ` on `ℚ̄_p`, it is the unique continuous extension, an isometric ring automorphism, `σ ↦ σ̂` respects composition, and the action map `G_K × ℂ_p → ℂ_p` is jointly continuous for the Krull topology; `ℂ_p^{G_K} = K` is its §1.2. Define `SemilinearRep p K W`, for a `ℂ_p`-module `W` with a topology, as a monoid homomorphism from `G_K` to the additive endomorphisms of `W` with two properties. Writing `σ · w` for the action, it is semilinear: `σ · (c • w) = σ̂(c) • (σ · w)`. It is jointly continuous on `G_K × W`. A finite-dimensional `W` carries its module topology (`IsModuleTopology`). Continuous additive maps between such spaces are automatically `ℚ_p`-linear, because they are `ℚ`-linear and `ℚ` is dense in `ℚ_p`. The Lean statements therefore quantify over continuous additive maps, and write `σ̂` as `UniformSpace.Completion.map σ`.
 
@@ -36,7 +36,7 @@ API of `SemilinearRep`:
 
 - For `σ` the identity, `σ̂` is the identity of `ℂ_p`, so the semilinearity law at `σ = 1` reads `c • w = c • w`. A structure built over an arbitrary field automorphism of `ℂ_p` extending `σ`, ignoring continuity, would not be determined by `σ`, since `ℂ_p` has discontinuous field automorphisms.
 - For `K = ℚ_p`, odd `p` and `σ` with `χ(σ) = a ≢ 1 mod p`, `σ̂(ζ_p) = ζ_p^a ≠ ζ_p`; at `p = 2`, where `ζ_2 = −1` is fixed, take `χ(σ) ≡ 3 mod 4`, so `σ̂(i) = −i`. For `K = ℚ_p(ζ_p)` every `σ ∈ G_K` fixes `ζ_p`.
-- `ℂ_p(1)` and `ℂ_p` are both one-dimensional `SemilinearRep`s, yet the only equivariant `ℂ_p`-linear map between them is zero, since `H⁰(G_K, ℂ_p(±1)) = 0` (PadicPeriodRings §2). Forgetting the Galois action gives isomorphic one-dimensional `ℂ_p`-vector spaces, with `Hom_C(C(1), C) = C` and the identity of the underlying line invertible. For finite `K/ℚ_p`, forgetting only `C`-linearity of morphisms retains the zero continuous additive equivariant Hom group by §0.2.
+- `ℂ_p(1)` and `ℂ_p` are both one-dimensional `SemilinearRep`s, yet the only equivariant `ℂ_p`-linear map between them is zero, since `H⁰(G_K, ℂ_p(±1)) = 0` (PadicPeriodRings §§2.1–2.8). Forgetting the Galois action gives isomorphic one-dimensional `ℂ_p`-vector spaces, with `Hom_C(C(1), C) = C` and the identity of the underlying line invertible. For finite `K/ℚ_p`, forgetting only `C`-linearity of morphisms retains the zero continuous additive equivariant Hom group by §0.2.
 - With the action `act σ = id` on `W = ℂ_p`, the semilinearity law at `c = ζ_p`, `w = 1` and the `σ` of the second Check gives `ζ_p = ζ_p^a` (at `p = 2`, `i = −i`), which is false, so the trivial action is not a `SemilinearRep` on `ℂ_p`.
 
 The sympathetic and qBC constructions of Layers 2–6 use the parent's countability hypotheses: the residue field and `O_C/p` are countable. Fix a universe containing the sympathetic algebras and use the corresponding larger functor and `Ext` universes. No size-independent category of all algebras is assumed.
@@ -82,7 +82,7 @@ For finite `K/ℚ_p`, the forgetful functor from finite-dimensional continuous s
 
 A proof route: pass to the Sen module and operator of the source and target. A continuous equivariant map induces a map of Sen modules commuting with the Sen operators, and the semilinear structure forces linearity. For `B_dR⁺`-representations use the finite-length dévissage of Fontaine03 §3.3. The labelled rational Sen theory is imported with its finite-coefficient hypotheses.
 
-*Needs:* §0.1; PadicHodgeTheory §4.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.2; PadicPeriodRings §§4.1–4.3; for the Lean statement, PadicPeriodRings §1.1 and `SemilinearRep` (Conventions).
+*Needs:* §0.1; PadicHodgeTheory §4.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.2; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; for the Lean statement, PadicPeriodRings §1.1 and `SemilinearRep` (Conventions).
 
 **Checks.**
 
@@ -155,7 +155,7 @@ For every complete discretely valued `K` of characteristic zero with perfect res
 
 A proof route: Fontaine's general-base argument, which CN25 Proposition 2.13(i) cites. The class-field-theoretic alternative proves only the finite case.
 
-*Needs:* PadicPeriodRings §2; PadicPeriodRings §§4.1–4.3.
+*Needs:* PadicPeriodRings §§2.1–2.8; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 **Checks.**
 
@@ -165,9 +165,9 @@ A proof route: Fontaine's general-base argument, which CN25 Proposition 2.13(i) 
 
 ### 0.8 Density of algebraic constants
 
-For every complete discretely valued `K` of characteristic zero with perfect residue field, let `K` act on `B_dR⁺` through the `G_K`-fixed embedding `K → B_dR⁺` of PadicPeriodRings §4.3, whose composite with `θ` is the inclusion `K ⊂ C`. Construct the canonical embedding `ι : K̄ → B_dR⁺` as the unique `K`-algebra map with `θ ∘ ι` equal to the inclusion `K̄ ⊂ C`. It exists and is unique because `B_dR⁺` is a local `K`-algebra, separated and complete for the `ker θ`-adic topology, with residue field `C` of characteristic zero, so that `θ` maps the separable closure of `K` in `B_dR⁺` isomorphically onto the algebraic closure `K̄` of `K` in `C` (Colmez12, Lemme 1.3, pp. 111–112). Uniqueness makes `ι` `G_K`-equivariant: for `g ∈ G_K`, `g ∘ ι ∘ g⁻¹` is again a `K`-algebra lift, since `g` fixes the image of `K` and commutes with `θ`. For finite `K/ℚ_p`, `ι` is the lift of PadicHodgeTheory §0.3. Prove that `ι` has dense image for the inverse limit of the Banach quotient topologies (Colmez12, Théorème 3.1(iii), p. 117; CN25, Proposition 2.13(ii), p. 11). The vanishing of nonzero-twist invariants over every finite `L/K` is supplied by PadicPeriodRings §2.
+For every complete discretely valued `K` of characteristic zero with perfect residue field, let `K` act on `B_dR⁺` through the `G_K`-fixed embedding `K → B_dR⁺` of PadicPeriodRings §§7.1–7.4, whose composite with `θ` is the inclusion `K ⊂ C`. Construct the canonical embedding `ι : K̄ → B_dR⁺` as the unique `K`-algebra map with `θ ∘ ι` equal to the inclusion `K̄ ⊂ C`. It exists and is unique because `B_dR⁺` is a local `K`-algebra, separated and complete for the `ker θ`-adic topology, with residue field `C` of characteristic zero, so that `θ` maps the separable closure of `K` in `B_dR⁺` isomorphically onto the algebraic closure `K̄` of `K` in `C` (Colmez12, Lemme 1.3, pp. 111–112). Uniqueness makes `ι` `G_K`-equivariant: for `g ∈ G_K`, `g ∘ ι ∘ g⁻¹` is again a `K`-algebra lift, since `g` fixes the image of `K` and commutes with `θ`. For finite `K/ℚ_p`, `ι` is the lift of PadicHodgeTheory §0.3. Prove that `ι` has dense image for the inverse limit of the Banach quotient topologies (Colmez12, Théorème 3.1(iii), p. 117; CN25, Proposition 2.13(ii), p. 11). The vanishing of nonzero-twist invariants over every finite `L/K` is supplied by PadicPeriodRings §§2.1–2.8.
 
-*Needs:* PadicPeriodRings §1.5; PadicPeriodRings §2; PadicPeriodRings §§4.1–4.3.
+*Needs:* PadicPeriodRings §§3.1–3.3; PadicPeriodRings §§2.1–2.8; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 **Checks.**
 
@@ -188,7 +188,7 @@ All Hom groups here are continuous `ℚ_p`-linear `G_K`-equivariant maps, not as
 
 A proof route: by §0.7 a map on `C(j)` with `j ≠ 0` kills the dense `K̄`. For the truncated target, smooth vectors and density first place the image in `B_dR⁺/t^k`. Reduce by `θ` to obtain a unique `K`-scalar; the difference vanishes on `K̄`, hence everywhere. Pass to the inverse limit for `B_dR⁺`. For `B_dR`, conjugate by `t^N`, applying the positive result to `x ↦ t^N f(t^(−N)x)`, and compare scalars on a common lattice. For torsion sources, choose elements of `K̄` tending to `t^k` in `B_dR⁺` and to zero in the source. Continuity then forces the `K`-scalar to vanish.
 
-*Needs:* §0.7; §0.8; PadicPeriodRings §2; PadicPeriodRings §4.3.
+*Needs:* §0.7; §0.8; PadicPeriodRings §§2.1–2.8; PadicPeriodRings §§7.1–7.4.
 
 **Checks.**
 
@@ -217,7 +217,7 @@ The almost presentations give height 1 for `ℚ_p` and −1 for `C/ℚ_p`. `B₂
 
 ### Dependencies
 
-`TopModuleCat`; `ContinuousLinearMap.isOpenMap`; `TauCeti.ExactStructure`; `CategoryTheory.Abelian.Ext`; `PadicComplex`; `krullTopology`; `spectralNorm_eq_of_equiv`; `UniformSpace.Completion.map`; `IsModuleTopology`; ArithmeticGaloisRepresentations §1.1; PadicHodgeTheory §4.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.2; PadicPeriodRings §§1.1–1.2, 1.5, 2, 4.1–4.3; VectorBundlesAndIsocrystals, Layer 5, *Finite-Dimensional Banach–Colmez presentations*, *Dimension and the abelian BC category*, *Artinian property of BC*, *Banach–Colmez morphism calculus* and *Height of torsion period subobjects*.
+`TopModuleCat`; `ContinuousLinearMap.isOpenMap`; `TauCeti.ExactStructure`; `CategoryTheory.Abelian.Ext`; `PadicComplex`; `krullTopology`; `spectralNorm_eq_of_equiv`; `UniformSpace.Completion.map`; `IsModuleTopology`; ArithmeticGaloisRepresentations §1.1; PadicHodgeTheory §4.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.2; PadicPeriodRings §§1.1–1.2, 2.1–2.8, 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; VectorBundlesAndIsocrystals, Layer 5, *Finite-Dimensional Banach–Colmez presentations*, *Dimension and the abelian BC category*, *Artinian property of BC*, *Banach–Colmez morphism calculus* and *Height of torsion period subobjects*.
 
 ## Layer 1: Arithmetic extensions and duality
 
@@ -254,9 +254,9 @@ A proof route: use §0.2 and the almost-split resolutions of §1.1 to represent 
 
 For finite `K/ℚ_p`, fix compatible primitive `p`-power roots of unity, `χ`, the cyclotomic `ℤ_p`-extension `K_∞/K`, a generator `γ` of its Galois group, and Fontaine's finite-character correction `π_t`. Put `t′ = t/π_t`, a uniformizer fixed by `G_{K_∞}`, with `γ(t′) = χ⁽¹⁾(γ)t′`, where `χ⁽¹⁾(γ) = exp(log χ(γ̃))` for any lift `γ̃` to `G_K`. This removes the finite-order character `ω`, and `χ⁽¹⁾` does not depend on the lift. For a finite-length period representation `W`, define `W_(0)` as the union over `r ≥ 1` of the vectors killed by every product `(g₁ − 1)⋯(g_r − 1)`. Set `W_(1) = t′((t′)^(−1)W)_(0)`, where `(t′)^(−1)W` is the period-twisted module, not an inverse operator on a torsion module. The generalized-invariant spaces are `K`-vector spaces (CN25, §2.2.2 and footnote 3, p. 10; Fontaine03, §2.1, p. 296, §2.3, p. 306, and §2.5, p. 308).
 
-A proof route: PadicPeriodRings §§1.5 and 4.1 give `χ` and `t`. Construct `π_t` and `t′` as in Fontaine03 §2.1, p. 296, and `χ⁽¹⁾` as in its §2.3, p. 306. At `p = 2` keep the sign character. Form the increasing union of simultaneous nilpotence kernels, transport it by the period twist, and verify functoriality and the `Γ`-action.
+A proof route: PadicPeriodRings §§3.1–3.3, 5.1–5.6 give `χ` and `t`. Construct `π_t` and `t′` as in Fontaine03 §§2.1, p. 296, and `χ⁽¹⁾` as in its §§2.3, p. 306. At `p = 2` keep the sign character. Form the increasing union of simultaneous nilpotence kernels, transport it by the period twist, and verify functoriality and the `Γ`-action.
 
-*Needs:* §0.4; §0.5; §0.6; PadicHodgeTheory §4.4; PadicPeriodRings §§4.1–4.3.
+*Needs:* §0.4; §0.5; §0.6; PadicHodgeTheory §4.4; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 API:
 
@@ -355,7 +355,7 @@ For `k = 1` the `Ext` triples against `C` and `C(1)` are `(K, K, 0)` and `(0, K,
 
 ### Dependencies
 
-Layer 0; `CategoryTheory.Abelian.Ext.mapExactFunctor`; `LinearMap`; `TauCeti.ExactStructure.IsConflationExact`; PadicHodgeTheory §4.4; PadicPeriodRings §§4.1–4.3; ArithmeticGaloisDuality §§R02.1.3 and D7.4; VectorBundlesAndIsocrystals, Layer 5, *Exact faithful Banach realization* and *Finite-Dimensional Banach–Colmez presentations*.
+Layer 0; `CategoryTheory.Abelian.Ext.mapExactFunctor`; `LinearMap`; `TauCeti.ExactStructure.IsConflationExact`; PadicHodgeTheory §4.4; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; ArithmeticGaloisDuality §§R02.1.3 and D7.4; VectorBundlesAndIsocrystals, Layer 5, *Exact faithful Banach realization* and *Finite-Dimensional Banach–Colmez presentations*.
 
 ## Layer 2: Topological Vector Spaces and period Pairs
 
@@ -463,7 +463,7 @@ For a complete Hausdorff locally convex `B_m`-module `M` with continuous scalar 
 
 A proof route: use the completed projective tensor of LocallyAnalyticDistributions §0.0, impose the closed balancing relations and its universal property. For a countable topological Banach basis of `Λ/C`, lift the basis to `B_m(Λ)` and obtain `c₀(I, B_m)`, so the realization is `c₀(I, M)`, with the completed locally convex meaning for non-Banach `M`. Recover evaluation at `C`, and prove uniform boundedness with the lattice lifts and their multiplicative structure constants. Basis independence follows from the universal property.
 
-*Needs:* §2.3; §2.5; §2.6; PadicPeriodRings §§4.1–4.3; LocallyAnalyticDistributions §0.0; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*.
+*Needs:* §2.3; §2.5; §2.6; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; LocallyAnalyticDistributions §0.0; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*.
 
 API:
 
@@ -509,7 +509,7 @@ The dense proper diagonal injection on `c₀` has a nonzero algebraic quotient b
 
 ### Dependencies
 
-`CategoryTheory.Functor`; `TauCeti.ExactStructure`; `WithSeminorms.banach_steinhaus`; LocallyAnalyticDistributions §§0.0 and 0.2; CompactOperators §0.5; PadicPeriodRings §§4.1–4.3; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*, *Exact faithful Banach realization*, *Finite-Dimensional Banach–Colmez presentations*, *HN decomposition and connected components* and *Curvature-zero finite-length modules*.
+`CategoryTheory.Functor`; `TauCeti.ExactStructure`; `WithSeminorms.banach_steinhaus`; LocallyAnalyticDistributions §§0.0 and 0.2; CompactOperators §0.5; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*, *Exact faithful Banach realization*, *Finite-Dimensional Banach–Colmez presentations*, *HN decomposition and connected components* and *Curvature-zero finite-length modules*.
 
 ## Layer 3: The perfectoid disc extension class
 
@@ -519,7 +519,7 @@ For sympathetic `Λ`, let `Λ̃{X}` be the sympathetic closure of the closed dis
 
 A proof route: the closure and lifting theorem of Colmez02 Propositions 5.20 and 5.23, proved as an extension of the parent's sympathetic-algebra API. Take the kernel of the translation map and lift each translation to prove exactness. Use normalized compatible roots to define `χ_a` and `ψ_a`. Conjugation invariance follows because `χ_a` is a character.
 
-*Needs:* §2.3; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*; PadicPeriodRings §§4.1–4.3; PerfectoidSpaces §P6.
+*Needs:* §2.3; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; PerfectoidSpaces §P6.
 
 API:
 
@@ -590,7 +590,7 @@ If `f ∈ O_C{Y, Z}` satisfies `f(Y, Z) − f(X+Y, Z) + f(X, Y+Z) − f(X, Y) = 
 
 A proof route: subtract the constant cocycle and integrate the first `Y`-derivative to find `u` formally; the cocycle identity forces the remaining homogeneous pieces to vanish. For each degree `k ≥ 2` use the coefficient `b_(i, k−i)`, with `i = 1` when `p ∤ k` and `i = p^(r−1)` for `r = v_p(k) ≥ 1`. Then `1 ≤ i < k` and `v_p(binom(k, i)) = 1` in the second case. So `|a_k| ≤ p |b_(i, k−i)|`, including when `k` is a power of `p`, which bounds `a_k` and proves `a_k → 0`. For a constant `c`, add `−c` to the primitive, since the coboundary of a constant is its negative.
 
-*Needs:* §3.1; LocallyAnalyticDistributions §0.0; PadicPeriodRings §§4.1–4.3.
+*Needs:* §3.1; LocallyAnalyticDistributions §0.0; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 **Checks.**
 
@@ -625,7 +625,7 @@ The assignment `E ↦ λ_E`, with `λ_v = vλ_E`, is a natural `C`-linear isomor
 
 A proof route: §3.6 extracts the invariant and shows that `λ_v = 0` for nonzero `v` exactly when the extension splits. For the period extension take `ℓ = v̂·log[E_1^♭]` in `B₂(C̃{X})`, where `E_1^♭ = (E_(1/p^k))_(k ≥ 0)` is the compatible system of `p`-power roots of `E_1` given by the normalized roots of §3.1 and `v̂ ∈ B₂` lifts `v`. Then `θ(ℓ) = v·log E_1 = vX`, and `(σ − 1)ℓ = v̂·log[χ_1(σ)^♭] = v̂·ψ_1(σ)t` for `σ ∈ H_C`, by the definition of `ψ_1`; this is the image of `vψ_1(σ)` under `c ↦ tc`, so `λ_v = v`, which proves surjectivity. At `p = 2` the same formula holds with `E_1` the normalized fourth root of `exp(4X)`, again with `log E_1 = X`. CN25 writes the compatible system with the letter `X` in place of `E` at this point (proof of Proposition 4.10, p. 23). Injectivity and scaling give `λ_v = vλ_E`. Baer sum and pushout give `C`-linearity.
 
-*Needs:* §2.3; §2.7; §3.6; PadicPeriodRings §§4.1–4.3.
+*Needs:* §2.3; §2.7; §3.6; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 **Checks.**
 
@@ -654,7 +654,7 @@ At `p = 3` the first congruence is `Y_0³ = X` modulo `3^(1/3)`. At `p = 2` it i
 
 ### Dependencies
 
-§2.3; §2.7; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*; PadicPeriodRings §§4.1–4.3; PerfectoidSpaces §§P1, P3, P6 and P7.16; PerfectoidTowers §§P9.2, P9.4 and P9.6; LocallyAnalyticDistributions §0.0.
+§2.3; §2.7; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; PerfectoidSpaces §§P1, P3, P6 and P7.16; PerfectoidTowers §§P9.2, P9.4 and P9.6; LocallyAnalyticDistributions §0.0.
 
 ## Layer 4: Reasonable period modules and comparisons
 
@@ -864,7 +864,7 @@ For `d ≥ 0`, `U_d = (B_cris⁺)^{φ=p^d}`, a reasonable period Module `𝐖` a
 
 A proof route: use the parent's fundamental BC sequence and the injection into `B_(m+d)`, and compare Hom and `Ext¹` along `0 → t^d B_m → B_(m+d) → B_d → 0`. By §4.10 and §4.11, `Hom(ℚ_p t^d, 𝐖) → Ext¹(B_d, 𝐖)` is the quotient map `W → W/t^d W`, which is onto, so the next term vanishes. The same diagram identifies Hom with `W`. The Pair presentation and its long exact sequence give the quotient formula.
 
-*Needs:* §4.10; §4.11; §4.12; VectorBundlesAndIsocrystals, Layer 5, *Dimensions of standard Banach–Colmez spaces* and *Nonpositive curvature extension criterion*; PadicPeriodRings §§4.1–4.3.
+*Needs:* §4.10; §4.11; §4.12; VectorBundlesAndIsocrystals, Layer 5, *Dimensions of standard Banach–Colmez spaces* and *Nonpositive curvature extension criterion*; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 **Checks.**
 
@@ -921,7 +921,7 @@ For `W = B₃`, `d = 2`, both `W[t²]` and `W/t²W` have length 2, and for `d = 
 
 ### Dependencies
 
-Layers 2–3; `TopModuleCat`; `Submodule.torsionBy`; LocallyAnalyticDistributions §§0.0 and 0.2; CompactOperators §0.5; PadicPeriodRings §§4.1–4.3; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*, *Dimensions of standard Banach–Colmez spaces* and *Nonpositive curvature extension criterion*.
+Layers 2–3; `TopModuleCat`; `Submodule.torsionBy`; LocallyAnalyticDistributions §§0.0 and 0.2; CompactOperators §0.5; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*, *Dimensions of standard Banach–Colmez spaces* and *Nonpositive curvature extension criterion*.
 
 ## Layer 5: Quasi-Banach–Colmez spaces
 
@@ -1030,7 +1030,7 @@ For a classical BC `W`, define `h(W) = Hom_VS(W, B_dR)`, with `B_dR` acting by m
 
 A proof route: use the parent's period functors `B_dR⁺`, `B_dR` and its morphism groups, define scalar multiplication on natural transformations and verify the functor laws. By gap:G-HOM every map factors through some `t^(−N)B_dR⁺`. Identify `t^(−k)`-target Hom with the lattice multiple of positive-target Hom. Localizing along `t` gives the filtered colimit; this localization is not itself the boundedness.
 
-*Needs:* VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces* and *VS Hom vanishing from torsion period modules*; gap:G-HOM; PadicPeriodRings §§4.1–4.3.
+*Needs:* VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces* and *VS Hom vanishing from torsion period modules*; gap:G-HOM; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 API:
 
@@ -1131,7 +1131,7 @@ For `ℚ_p`, `C` and `C/ℚ_p`, the ranks of `(h, Ext¹)` are `(1, 0)`, `(0, 0)`
 
 ### Dependencies
 
-gap:G-HOM; PadicPeriodRings §§4.1–4.3; DiamondsAndVStacks §D2.2; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*, *VS Hom vanishing from torsion period modules*, *Le Bras equivalence*, *The tilted coherent heart*, *Nonpositive curvature extension criterion*, *Curvature-zero finite-length modules*, *Finite-Dimensional Banach–Colmez presentations* and *Dimension and the abelian BC category*.
+gap:G-HOM; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; DiamondsAndVStacks §D2.2; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*, *VS Hom vanishing from torsion period modules*, *Le Bras equivalence*, *The tilted coherent heart*, *Nonpositive curvature extension criterion*, *Curvature-zero finite-length modules*, *Finite-Dimensional Banach–Colmez presentations* and *Dimension and the abelian BC category*.
 
 ## Downstream consumers
 
@@ -1147,7 +1147,7 @@ It leaves to other roadmaps:
 - CompactOperators §0.5: compactoid subsets of Banach spaces and maps of compactoid image over a complete nontrivially normed ultrametric field. The `B_m`-relative notion and compact-type limits over `C` and `B_m`, with their completeness, regularity and permanence, are this roadmap's §2.5.
 - LocallyAnalyticDistributions §§0.0–0.3 and Layer 1: the generic nonarchimedean locally convex category, its strict derived category and left heart, completed tensors, three-space and functional-extension theorems, locally analytic functions, continuous functions, distributions and measures. The sympathetic functor categories and their period comparisons are what this roadmap adds.
 - PadicPeriodRings §§1.1–1.2: the continuous action of `G_K` on `ℂ_p` for finite `K/ℚ_p`, by the completion map of each automorphism, with its uniqueness, isometry, composition and joint-continuity laws, and the fixed field `ℂ_p^{G_K} = K`.
-- PadicPeriodRings §§1.5, 2, 4.1–4.3: the period carriers, their topologies and Galois actions, the fixed fields and the twist invariants.
+- PadicPeriodRings §§2.1–2.8, 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: the period carriers, their topologies and Galois actions, the fixed fields and the twist invariants.
 - PadicHodgeTheory §4.4 and FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.2: Sen modules and operators. PadicHodgeTheory §0.3: the Hensel lift `K̄ → B_dR⁺` for finite `K/ℚ_p`; this roadmap's §0.8 constructs the same lift over the general base field of the Conventions, which that section does not cover.
 - ArithmeticGaloisRepresentations §1.1: finite-dimensional continuous representations. ArithmeticGaloisDuality §§R02.1.3 and D7.4: rational local Tate duality.
 - PerfectoidSpaces, Layers P1, P3 and P6 and §P7.16, and PerfectoidTowers §§P9.2, P9.4 and P9.6: the perfectoid criterion, almost purity, the pro-étale calculus, the pro-étale site of a rigid space, the completed structure sheaf `Ô`, pro-étale Galois towers and descent along towers. Their specialization to the translation-invariant `Ô`-cohomology of the closed disc is a target here (§§3.4 and 3.8).
@@ -1203,7 +1203,7 @@ What VectorBundlesAndIsocrystals must provide (gap:G-HOM): in its Layer 5, *VS H
 
 ### From TauCetiRoadmap.PadicPeriodRings
 
-Section 1.1 supplies, for finite `K/ℚ_p` inside `PadicAlgCl p`, the action of `G_K` on `ℂ_[p]` by `UniformSpace.Completion.map σ` with the laws assumed of it in the Conventions: restriction to `σ` on `ℚ̄_p`, uniqueness of the continuous extension, isometry, compatibility with composition and joint continuity of `G_K × ℂ_p → ℂ_p` for the Krull topology. Section 1.2 supplies `ℂ_p^{G_K} = K` for such `K`. Sections 1.5, 2 and 4.1–4.3 supply `B_dR⁺`, `B_dR`, `θ`, `t`, their topologies and continuous actions, the complete discrete valuation ring structure of `B_dR⁺` with residue field `C`, the `G_K`-fixed embedding `K → B_dR⁺` lifting `K ⊂ C` (§4.3; this roadmap's §0.8 extends it to `K̄`), the fixed fields `K`, crystalline periods and the fundamental period sequence. Section 2 supplies `H⁰(G_K, C) = K` and `H⁰(G_L, C(j)) = 0` for `j ≠ 0` over every finite `L/K` in the general-base convention. The sympathetic extensions are consumed through the parent's period objects.
+Section 1.1 supplies, for finite `K/ℚ_p` inside `PadicAlgCl p`, the action of `G_K` on `ℂ_[p]` by `UniformSpace.Completion.map σ` with the laws assumed of it in the Conventions: restriction to `σ` on `ℚ̄_p`, uniqueness of the continuous extension, isometry, compatibility with composition and joint continuity of `G_K × ℂ_p → ℂ_p` for the Krull topology. Section 1.2 supplies `ℂ_p^{G_K} = K` for such `K`. Layers 2–3 and §§5.1–5.6, 7.1–7.4 supply `B_dR⁺`, `B_dR`, `θ`, `t`, their topologies and continuous actions, the complete discrete valuation ring structure of `B_dR⁺` with residue field `C`, the `G_K`-fixed embedding `K → B_dR⁺` lifting `K ⊂ C` (PadicPeriodRings §§3.1, 7.1; this roadmap's §0.8 extends it to `K̄`), the fixed fields `K`, crystalline periods and the fundamental period sequence. PadicPeriodRings §2.8 supplies `H⁰(G_K, C) = K` and `H⁰(G_L, C(j)) = 0` for `j ≠ 0` over every finite `L/K` in the general-base convention. The sympathetic extensions are consumed through the parent's period objects.
 
 ### From TauCetiRoadmap.PadicHodgeTheory
 

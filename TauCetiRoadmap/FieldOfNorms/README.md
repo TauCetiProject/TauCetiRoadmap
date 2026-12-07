@@ -99,7 +99,7 @@ which does not depend on Layer 4:
   (the spectral norm), with the extended norm. It is a `NontriviallyNormedField` with
   `IsUltrametricDist` and `CompleteSpace`. The same applies to `M̂` for `M/L` separable algebraic.
   For `K` of characteristic `0`, `Ĉ` is the completion `C_K` of `AlgebraicClosure K` of
-  PadicPeriodRings §2 (`PadicFieldCompletion`), identified there with Mathlib's `PadicComplex p`.
+  PadicPeriodRings §§2.1–2.8 (`PadicFieldCompletion`), identified there with Mathlib's `PadicComplex p`.
 - **Tilts.** For a complete valued field `E` of residue characteristic `p`, Wintenberger's `R(E)`
   is the set of sequences `(x_n)_{n ≥ 0}` in `E` with `x_{n+1}^p = x_n`, with termwise
   multiplication and the addition `(x + y)_n = lim_m (x_{n+m} + y_{n+m})^{p^m}`. Here `R(E)` always
@@ -414,7 +414,7 @@ ramified `ℤ_p`-extension, `e(Γ) = e_K`, the absolute ramification index of `K
     `p`-power roots of a principal unit in it consists of roots of unity; then `u ∈ ε^{ℚ_p}`,
     so `η = χ_cyc`, which is ramified.
   - Then `τ(log u_n) = η(τ) log u_n`, so `log u_n ∈ Ĉ(η⁻¹)^{G_K}`. This is `0` by the `H⁰` part
-    of PadicPeriodRings §2, `tateSen_character`: `η⁻¹` takes values in `ℤ_p^× ⊆ 𝒪_K^×`, its
+    of PadicPeriodRings §§2.1–2.8, `tateSen_character`: `η⁻¹` takes values in `ℤ_p^× ⊆ 𝒪_K^×`, its
     image is closed in `ℤ_p^×` and so finite or containing an open subgroup isomorphic to
     `ℤ_p`, and `η⁻¹(I_K)` is infinite. So the `u_n` are compatible `p`-power roots of unity.
 
@@ -634,7 +634,7 @@ It does not own:
   [local fields and ramification roadmap](../../Completed/LocalFieldsRamification/README.md),
   implemented in Tau Ceti.
 - **Ax–Sen–Tate and Tate–Sen**: the fixed points of a closed subgroup on `Ĉ` and the vanishing of
-  `Ĉ(η)^{G_K}` for a character `η` with infinite inertia image: PadicPeriodRings §1.2 and §2.
+  `Ĉ(η)^{G_K}` for a character `η` with infinite inertia image: PadicPeriodRings §§1.2, 2.1–2.8.
 - **Tilts and perfectoid fields**: the tilt of a perfectoid field and its sharp map, Fontaine's
   `θ` and its kernel, and the Fontaine–Wintenberger theorem `G_K ≅ G_{K♭}` for a perfectoid field
   `K`: Mathlib's `Tilt` and `PreTilt`, and [PerfectoidSpaces](../PerfectoidSpaces/README.md),
@@ -665,7 +665,7 @@ It does not own:
 RamificationOfCompleteDiscretelyValuedFields §§4a.1–4a.2. Layer 1 needs Layer 0. Layers 2 and 3
 need Layer 1, and Layer 3 also needs 2.1–2.2. Layer 5 needs Layer 2, the strictly APF part of
 Layer 0, and PerfectoidSpaces P1 and P3.8. Layer 4 needs Layers 2 and 3 and 5.2; in
-characteristic `0` also PadicPeriodRings §1.2 and §2, and for 4.4 in characteristic `p`
+characteristic `0` also PadicPeriodRings §§1.2, 2.1–2.8, and for 4.4 in characteristic `p`
 FunctionFieldArithmetic §3.1. The anabelian roadmaps consume 2.2, 3.3, 4.3 and 4.4.
 
 ## Exact supplier contracts
@@ -708,7 +708,7 @@ FunctionFieldArithmetic §3.1. The anabelian roadmaps consume 2.2, 3.3, 4.3 and 
 
 - **§1.2**: `padicComplex_fixed_closure_eq`, the fixed points in `ℂ_p` of a closed subgroup
   `H ⊆ G_{ℚ_p}` are the completion of the fixed field of `H`.
-- **§2**: the completion `C_K` of `AlgebraicClosure K` (`PadicFieldCompletion`) and its
+- **§§2.1, 2.8**: the completion `C_K` of `AlgebraicClosure K` (`PadicFieldCompletion`) and its
   identification with `PadicComplex p` for finite `K/ℚ_p`; the `H⁰` part of `tateSen_character`,
   `C(η)^{G_K} = 0` for a continuous `η : G_K → 𝒪_K^×` whose image is finite or contains an open
   subgroup isomorphic to `ℤ_p` and with `η(I_K)` infinite.
@@ -745,7 +745,7 @@ FunctionFieldArithmetic §3.1. The anabelian roadmaps consume 2.2, 3.3, 4.3 and 
 - K. Keating, *Wintenberger's functor for abelian extensions*, J. Théor. Nombres Bordeaux **21**
   (2009) — §3 (faithfulness).
 - J. Tate, *p-divisible groups*, Proc. Conf. Local Fields (Driebergen 1966), 1967 — §3.3, Thm. 2,
-  through PadicPeriodRings §2.
+  through PadicPeriodRings §§2.1–2.8.
 - J.-M. Fontaine and J.-P. Wintenberger, *Le "corps des normes" de certaines extensions
   algébriques de corps locaux* and *Extensions algébriques et corps des normes des extensions APF
   des corps locaux*, C. R. Acad. Sci. Paris Sér. A **288** (1979), 367–370 and 441–444.
