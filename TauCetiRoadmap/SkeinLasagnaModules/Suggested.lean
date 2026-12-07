@@ -28,7 +28,8 @@ embeddings and `s(X; 0) ≤ 0`, Ren–Willis, Corollaries 4.18–4.19, §7.4; `H
 §8.3) are stated only in prose. Also missing: the ball isomorphism `S₀^N(B⁴; L) ≅ KhR_N(L)` (§4.1)
 and the handle formulas (Layer 5); embedded surfaces (from SurfacesInFourManifolds), and hence
 gluing along surfaces in three-manifolds (§3.4) and the genus bounds (§7.4); the complement of an
-open ball as a manifold with boundary (GeometricTopology §1.2), needed for
+open ball as a smooth manifold with boundary (GeometricTopology §1.2; Tau Ceti's
+`TauCeti.ballExterior` is charted only as a topological manifold with boundary), needed for
 `S₀^N(X) ≅ S₀^N(X ∖ int B⁴)` (§4.2); an orientation on a disjoint union, needed for the
 disjoint-union formula (§3.4); and the products `S¹ × S³` and `S² × D²` as manifolds modelled on
 `EuclideanSpace ℝ (Fin 4)` (§§4.5, 6.2).

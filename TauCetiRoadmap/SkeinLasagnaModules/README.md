@@ -15,8 +15,7 @@ lasagna fillings, multilinear in the labels, modulo one relation: a filling may 
 in which a ball containing some of its input balls becomes a single input ball, labelled by the
 value of the cobordism map on the enclosed labels, followed by an isotopy rel boundary. It is graded
 by the relative homology class `H₂^L(W)` of the filling and, when `𝓗` is graded, by the degrees of
-`𝓗`. Its zeroth homology is the zeroth blob homology of `W` with coefficients in the disk-like
-four-category of `𝓗`.
+`𝓗`. It is the zeroth homology of the blob complex of lasagna fillings.
 
 The instances are the framed gl(N) homologies `KhR_N` of Morrison–Walker–Wedrich for every `N ≥ 2`,
 with modules `S₀^N(W; L) := S₀^{KhR_N}(W; L)`, their equivariant versions over the equivariant ring
@@ -30,15 +29,16 @@ with modules `S₀^N(W; L) := S₀^{KhR_N}(W; L)`, their equivariant versions ov
   isomorphism `S₀^𝓗(B⁴; L) ≅ 𝓗(L)`. Hence `S₀^𝓗(S⁴) ≅ R`, spanned by the class of the empty
   filling; more generally `S₀^𝓗(X) ≅ S₀^𝓗(X ∖ int B⁴)` for every closed `X`. For `KhR₂` in bidegree
   `(h, q)` the ball module is ordinary Khovanov homology `Kh^{h, −q−w(L)}` of the mirror of `L`,
-  `w(L)` the self-linking of the framing.
+  `w(L)` the writhe, the linking number of `L` with its framing push-off.
 - *Products.* If `𝓗` is over a field `k` and its monoidality maps are isomorphisms, `S₀^𝓗` turns
   disjoint unions, boundary connected sums and interior connected sums into tensor products:
   `S₀^𝓗(W₁ # W₂; L₁ ⊔ L₂) ≅ S₀^𝓗(W₁; L₁) ⊗ S₀^𝓗(W₂; L₂)`. This holds for every `KhR_N` over a field.
 - *Handles.* Attaching a four-handle does not change the module and attaching a three-handle takes
   a coequalizer of two hemisphere maps (Manolescu–Walker–Wedrich). For a two-handlebody the module
   is the *cabled* homology of the attaching link: the direct sum of the homologies of its cables,
-  modulo the braid group actions and the annular cobordism maps (Manolescu–Neithalath). One-handles
-  are cut along their cocores and give coinvariants of tangle categories; `S₀^𝓗(S¹ × S³) = k`.
+  modulo the braid group actions and the annular cobordism maps (Manolescu–Neithalath). If `𝓗` is
+  over a field `k` and its monoidality maps are isomorphisms, one-handles are cut along their
+  cocores and give coinvariants of tangle categories, and `S₀^𝓗(S¹ × S³) = k`.
 - *Computations for gl(N).* `S₀^N(S² × D²)` is the Laurent polynomial ring
   `ℤ[A₁, …, A_{N−1}, A₀, A₀⁻¹]` in homological degree `0`, with `A_k` of quantum degree `−2k` and
   homology class `1` (Manolescu–Neithalath); at `N = 2` each homology class part is `ℤ` in each
@@ -97,11 +97,18 @@ blob complex.
    when their push-offs are isotopic in the complement of the link.
    A link in the boundary of `W` is a framed link in `∂W`, its underlying link a
    `TauCeti.SmoothLinkEmbedding (𝓡 3) ((𝓡∂ 4).boundary W) n` as in SurfacesInFourManifolds §6.1.
-   Links may be empty.
-4. **Linking and the framing number.** For a framed link `L` in an abstract 3-sphere `S`, `lk_S`
+   Links may be empty. A *framed tangle* in a compact oriented three-manifold `M` rel a finite set
+   `E ⊂ ∂M` of signed points is an oriented tangle rel `E` (KnottedSurfaceMovies §1.1) with a
+   framing: a nowhere-vanishing normal vector field along it, equal on the collar of `∂M` to the
+   product of a tangent vector of `∂M` fixed at each point of `E`, two framings being identified
+   when they are homotopic rel `E` through such fields. Framed tangles are compared by isotopy rel
+   boundary carrying the framings along, and glue along common boundary points into framed tangles
+   and framed links (KnottedSurfaceMovies §1.3).
+4. **Linking and the writhe.** For a framed link `L` in an abstract 3-sphere `S`, `lk_S`
    is the linking number of GeometricTopology §§4.1, 4.3 transported along any orientation-preserving
-   diffeomorphism `S ≅ S³` (it does not depend on the choice). The *framing number* is
-   `w_S(L) := lk_S(L, L^f) = Σᵢ frᵢ + 2 Σ_{i<j} lk_S(Kᵢ, Kⱼ)`, where `L^f` is the push-off and
+   diffeomorphism `S ≅ S³` (it does not depend on the choice). The *writhe* is
+   `w_S(L) := lk_S(L, L^f) = Σᵢ frᵢ + 2 Σ_{i<j} lk_S(Kᵢ, Kⱼ)` (Ren–Willis, §2.3, after (9)), the
+   writhe of any diagram whose blackboard framing is the given one, where `L^f` is the push-off and
    `frᵢ = lk_S(Kᵢ, Kᵢ^f)` is the framing coefficient of `Kᵢ`. It satisfies `w_{−S}(L) = −w_S(L)`.
    For framings `f, f'` of the same link, `w(L', L) := w_S(L, f') − w_S(L, f) = Σᵢ (fr'ᵢ − frᵢ)`.
 5. **Surfaces.** Surfaces are compact oriented smooth surfaces, possibly disconnected, possibly
@@ -127,7 +134,7 @@ blob complex.
    normalization, kept because the handle formulas and `s`-invariants of Manolescu–Neithalath and
    Ren–Willis are stated in it.
 7. **Degree of a filling.** `deg F := Σᵢ deg vᵢ + χ(Σ) γ_𝓗` for homogeneous labels; for `KhR_N`,
-   `deg F = Σᵢ deg vᵢ + (0, (1 − N)χ(Σ))` (Morrison–Walker–Wedrich, after Definition 5.3).
+   `deg F = Σᵢ deg vᵢ + (0, (1 − N)χ(Σ))` (Morrison–Walker–Wedrich, Definition 5.3).
 8. **Coefficients.** `R` is a commutative ring. For gl(N), `KhR_N(−; R)` is the homology of the
    complex with coefficients in `R`, not `KhR_N(−; ℤ) ⊗ R`. Tensor product formulas are over a field
    `k`. The Lee theory is over `ℚ`.
@@ -144,7 +151,7 @@ blob complex.
 
 ## Layer 1: functorial link homologies and the framed gl(N) theories
 
-### 1.1 The framing number and framed cobordisms
+### 1.1 The writhe and framed cobordisms
 
 Define `w_S(L)` (Conventions 4) for framed links in abstract 3-spheres and prove: invariance under
 orientation-preserving diffeomorphisms of pairs and under framed isotopy; additivity under split
@@ -194,10 +201,14 @@ data, in the form in which GlNLinkHomologyFunctoriality Layer 8 constructs them 
    abstract `S³ × [0, 1]` up to isotopy rel boundary.
 3. *Evaluation.* For `p ∈ S ∖ L`, isomorphisms `ev_p : 𝓗(S ∖ {p}, L) ≅ 𝓗(S, L)`, natural under
    cobordisms in the complement of a path `(p_t, t)`, and compatible with moving `p` in `S ∖ L`.
-4. *Monoidality.* A unit isomorphism `𝓗(D, ∅) ≅ R`, and for links `L₁ ⊂ D₁`, `L₂ ⊂ D₂` and a
-   boundary connected sum `D₁ ♮ D₂` along an arc, maps
-   `μ : 𝓗(D₁, L₁) ⊗_R 𝓗(D₂, L₂) → 𝓗(D₁ ♮ D₂, L₁ ⊔ L₂)`, natural in cobordisms of each factor,
-   associative, unital and symmetric with the Koszul sign of the homological degree.
+4. *Monoidality.* For an abstract 3-ball `D'` that is an open subset of an abstract 3-ball `D` and
+   a link `L ⊂ D'`, an isomorphism `ι : 𝓗(D', L) ≅ 𝓗(D, L)`, natural in cobordisms inside
+   `D' × [0, 1]` and transitive along `D'' ⊂ D' ⊂ D`; a unit isomorphism `𝓗(D, ∅) ≅ R`; and for
+   disjoint abstract 3-balls `D₁, D₂` that are open subsets of `D` and links `L₁ ⊂ D₁`, `L₂ ⊂ D₂`,
+   maps `μ : 𝓗(D₁, L₁) ⊗_R 𝓗(D₂, L₂) → 𝓗(D, L₁ ⊔ L₂)`, natural in cobordisms of each factor inside
+   `Dⱼ × [0, 1]`, compatible with `ι`, associative, unital and symmetric with the Koszul sign of the
+   homological degree. Morrison–Walker–Wedrich, §4.3, write `D` as a boundary connected sum
+   `D₁ #_∂ D₂`; here `D` is any abstract 3-ball containing `D₁` and `D₂` as disjoint open subsets.
 
 For finitely many links `Lᵢ ⊂ Dᵢ` set `𝓗(⊔ᵢ Dᵢ, ⊔ᵢ Lᵢ) := ⊗ᵢ 𝓗(Dᵢ, Lᵢ)`, and likewise for spheres.
 `𝓗` is *graded* if the modules are also `Γ`-graded and every `𝓗(Σ)` is homogeneous of degree
@@ -213,12 +224,13 @@ and on which the trace of the `2π` rotation of `ℝ³` acts by the identity ext
 Morrison–Walker–Wedrich, §4, which by their remark after Theorem 4.9 uses only the sweep-around
 move). This roadmap uses only the data above.
 
-*Needs:* Conventions 2–5; GeometricTopology §1.3 (boundary connected sum).
+*Needs:* Conventions 2–5.
 
 **Checks.**
-- The *trivial theory* `𝓗(S, L) = R` in degree `0`, with every cobordism map the identity and `μ`
-  the multiplication, satisfies all four conditions; it is graded with `γ_𝓗 = 0`. Compare the
-  gl(1) homologies `KhR₁` in the decomposition (60) of Ren–Willis, Appendix B.
+- The *trivial theory* `𝓗(S, L) = R` in degree `0`, with every cobordism map and every `ι` the
+  identity and `μ` the multiplication, satisfies all four conditions; it is graded with
+  `γ_𝓗 = 0`. Compare the gl(1) homologies `KhR₁` in the decomposition (60) of Ren–Willis,
+  Appendix B.
 - A theory in which the sweep-around cobordism acted by `−1` on some `𝓗(D, L)` could not satisfy
   condition 3: transporting `ev_p` once around a meridian of `L` would give `−1` on `𝓗(S, L)`.
 
@@ -239,7 +251,9 @@ likewise on abstract 3-balls. Prove:
 
 - `KhR_N(−; φ)` is a functorial link homology in 3-spheres in the sense of §1.2, with the
   evaluation isomorphisms of GlNLinkHomologyFunctoriality §8.3 and the monoidality of its §§6.2,
-  8.3 (Morrison–Walker–Wedrich, Proposition 4.15); it is graded with `Γ = ℤ` and
+  8.3 (Morrison–Walker–Wedrich, Proposition 4.15) in the form of §1.2(4), computing `ι` and `μ`
+  through diffeomorphisms of the balls onto `ℝ³` that agree near the links (the disc theorem of
+  GeometricTopology §3.3); it is graded with `Γ = ℤ` and
   `γ = 1 − N` when `φ` is homogeneous (by §1.1, `w` is constant along framed cobordisms), and
   strictly monoidal over every field, by the Künneth theorem for the complexes of free modules in
   the proof of Morrison–Walker–Wedrich, *Invariants of surfaces*, Theorem 2.2 (for the ordinary,
@@ -263,7 +277,8 @@ likewise on abstract 3-balls. Prove:
   Theorem 4.6; Ren–Willis, (9)).
 
 *Needs:* §§1.1–1.2; GlNLinkHomologyFunctoriality §§0.2, 6.2–6.3, 7.2–7.3, 8.1, 8.3;
-EquivariantGlNLinkHomology §1.1 (specializations); KhovanovHomology §5.4 (mirror image).
+EquivariantGlNLinkHomology §1.1 (specializations); KhovanovHomology §5.4 (mirror image);
+GeometricTopology §3.3 (the disc theorem).
 
 **Checks.**
 - For the `0`-framed unknot, `KhR_N` has `1` in `j = N − 1` and `X^{N−1}` in `j = 1 − N`, so `q = −j`
@@ -284,7 +299,9 @@ in the `q` convention. For `φ` with values in a ring concentrated in degree `0`
 the roots of `φ(P_N)`), the quantum degrees of the graded theory over `R ⊗ Λ_N` define, after
 `e_i ↦ φ(e_i)`, an increasing filtration (EquivariantGlNLinkHomology §6.1, in the `q` convention),
 and `KhR_N(−; φ)` is filtered with `γ = 1 − N` (Morrison–Walker–Wedrich, *Invariants of surfaces*,
-Theorem 2.2).
+Theorem 2.2): its movie maps are base changes of the maps over `R ⊗ Λ_N`, homogeneous of degree
+`(N − 1)χ` in the quantum degree `j`, hence filtered of that degree, the argument by which
+GlNLinkHomologyFunctoriality §9.1 proves this over `ℂ`.
 
 At `N = 2`, apply the regrading of §1.3 to the `T`-family `Kh_gl2(−; R[T])` of
 GlNLinkHomologyFunctoriality §7.4, with `T` of quantum degree `+4` in the `q` convention (degree `−4`
@@ -297,7 +314,7 @@ the graded `ℚ[T]`-complex (a filtration by subcomplexes, increasing in `p`); o
 `−χ(Σ)` and that the framing change shifts the filtration by `−w(L', L)`. Prove the quantum `ℤ/4`
 grading of Ren–Willis, §2.3: the `T`-family grading reduced modulo `4` survives at `T = 1`.
 
-*Needs:* §1.3; GlNLinkHomologyFunctoriality §§6.2, 7.4, 8.3; EquivariantGlNLinkHomology §6.1.
+*Needs:* §1.3; GlNLinkHomologyFunctoriality §§6.2, 7.4, 8.3, 9.1; EquivariantGlNLinkHomology §6.1.
 
 **Checks.**
 - On the `0`-framed unknot, `1` and `X` have filtration degrees `−1` and `1`; the idempotents
@@ -307,8 +324,10 @@ grading of Ren–Willis, §2.3: the `T`-family grading reduced modulo `4` surviv
 ### 1.5 Duality and the copairing
 
 Let `𝓗` be strictly monoidal over a field `k`. For a framed link `K` in an abstract 3-ball `D ⊂ S`,
-let `c_K ∈ 𝓗(K ⊔ K̄)` be the image of `1 ∈ 𝓗(∅)` under the product cobordism `K × [0, 1]` viewed in
-the abstract 4-ball `D × [0, 1]` as a cobordism from `∅` to `K × {0} ⊔ K × {1} ⊂ ∂(D × [0, 1])`, where
+choose a smoothly embedded closed 3-ball `C ⊂ D` containing `K` in its interior, and let
+`c_K ∈ 𝓗(K ⊔ K̄)` be the image of `1 ∈ 𝓗(∅)` under the product cobordism `K × [0, 1]` viewed in
+the abstract 4-ball `C × [0, 1]`, its corners rounded, as a cobordism from `∅` to
+`K × {0} ⊔ K × {1}` in the abstract 3-sphere `∂(C × [0, 1])`, where
 `K̄ = K × {1}` carries the boundary orientation (the mirror of `K`). Prove the zigzag identities with
 the corresponding cap, so that `𝓗(K)` is finite dimensional and `𝓗(K̄)` is its dual (with degrees
 negated when `𝓗` is graded), and write `c_K = Σᵢ uᵢ ⊗ wᵢ` for a basis `{uᵢ}`, homogeneous when `𝓗` is
@@ -342,13 +361,17 @@ gluing along boundary links, isotopy rel boundary).
 
 For a lasagna diagram choose points `qᵢ ∈ ∂Bᵢ ∖ Lᵢ`, `q ∈ ∂B ∖ L` and a properly embedded tree
 `T ⊂ B ∖ ⋃ int Bᵢ` disjoint from `Σ` with endpoints `{qᵢ} ∪ {q}`, and a closed tubular
-neighbourhood `N(T)` disjoint from `Σ`. Prove that `(B ∖ ⋃ int Bᵢ) ∖ int N(T)` is an abstract
-`ℝ³ × [0, 1]` after removing its corner strata, with incoming boundary the boundary connected sum
-of the abstract 3-balls `∂Bᵢ ∖ {qᵢ}` along `T` and outgoing boundary `∂B ∖ {q}`; and that the
-complements for two trees in the same diagram are related by isotopies of trees and the moves of
-the next section. Prove that any two trees with the same endpoints are related by isotopy in the
-complement of `Σ`, changes of the combinatorial type through trees far from `Σ`, and passing an
-edge of the tree through `Σ`.
+neighbourhood `N(T)` disjoint from `Σ`. Prove that `(B ∖ ⋃ int Bᵢ) ∖ int N(T)`, with the corners
+of its incoming part rounded and the 2-sphere where its incoming and outgoing parts meet removed,
+is an abstract `ℝ³ × [0, 1]`. Its outgoing boundary is the abstract 3-ball `∂B ∖ N(T)`, an open
+subset of `∂B ∖ {q}`. Its incoming boundary is an abstract 3-ball `X_T`, made of the
+`∂Bᵢ ∖ int N(T)` and the frontier of `N(T)` in `B ∖ ⋃ int Bᵢ` (Morrison–Walker–Wedrich's boundary
+connected sum along `T`, proof of Theorem 5.2), which contains the abstract 3-balls `∂Bᵢ ∖ N(T)` as
+disjoint open subsets, each an open subset of `∂Bᵢ ∖ {qᵢ}`. Prove that the complements for two
+trees in the same diagram are related by isotopies of trees and the moves of the next section.
+Prove that any two trees with the same endpoints are related by isotopy in the complement of `Σ`,
+changes of the combinatorial type through trees far from `Σ`, and passing an edge of the tree
+through `Σ`.
 
 *Needs:* §2.1; GeometricTopology §§1.2, 1.3, 1.5, 3.3 (ball complements, gluing, tubular
 neighbourhoods, isotopy extension); DeRhamCohomologyAndDuality Layer 5 (general position of arcs
@@ -357,8 +380,10 @@ and surfaces in a four-manifold).
 ### 2.3 Lasagna algebra structure
 
 Define `𝓗(D) : ⊗ᵢ 𝓗(∂Bᵢ, Lᵢ) → 𝓗(∂B, L)` as the composite of the inverses of the evaluations at the
-points `qᵢ`, the monoidality map along `T`, the map of the cobordism of §2.2 in abstract 3-balls
-(§1.2(1)), and the evaluation at `q`. Prove (Morrison–Walker–Wedrich, Theorem 5.2, whose proof by
+points `qᵢ` and of the isomorphisms `ι` of `∂Bᵢ ∖ N(T) ⊂ ∂Bᵢ ∖ {qᵢ}`, the iterated monoidality map
+`μ` into `𝓗(X_T, ⊔ᵢ Lᵢ)` (the unit isomorphism when there are no input balls), the map of the
+cobordism of §2.2 in abstract 3-balls (§1.2(1)), the isomorphism `ι` of `∂B ∖ N(T) ⊂ ∂B ∖ {q}`, and
+the evaluation at `q`. Prove (Morrison–Walker–Wedrich, Theorem 5.2, whose proof by
 their remark after Definition 5.1 applies to every functorial invariant of links in 3-spheres with
 monoidality and the sweep-around move; Morrison–Walker–Wedrich, *Invariants of surfaces*,
 Theorem 2.1):
@@ -484,7 +509,7 @@ Prove:
   `S₀^𝓗(W₁ ⊔ W₂; L₁ ⊔ L₂) ≅ S₀^𝓗(W₁; L₁) ⊗_R S₀^𝓗(W₂; L₂)`, since every ball lies in one component.
 
 *Needs:* §§3.2–3.3; GeometricTopology §§1.1, 1.3, 3.3; SurfacesInFourManifolds (§§1.3, 6.3 collars
-and gluing along links).
+and gluing along links); KnottedSurfaceMovies §§1.1, 1.3 (tangles rel boundary points).
 
 ### 3.5 The space of skeins
 
@@ -662,9 +687,12 @@ For `W'` obtained by attaching a three-handle along a sphere `S ⊂ ∂W` disjoi
 equator `J` and hemisphere cobordisms `Δ±` from `L ∪ J` to `L`, prove Manolescu–Walker–Wedrich,
 Theorem 3.7, whose proof uses only isotopy and gluing: `Ψ_{Z;A}` is surjective with kernel the
 image of `Ψ_{Δ+} − Ψ_{Δ−}`, summed over the classes `α ≡ α' mod [S]`; so `S₀^𝓗(W'; L', α')` is the
-coequalizer.
+coequalizer. Prove their Theorem 3.10, for every `𝓗`, from §§4.2, 5.2 and the above: for a handle
+decomposition `W₁ ⊆ W₂ ⊆ W₃ ⊆ W₄`, `W₁ = ♮ᵐ (S¹ × B³)` and each `Wⱼ₊₁` obtained from `Wⱼ` by
+attaching `(j + 1)`-handles, `S₀^𝓗(W₄; L)` is the quotient of the cabled module of `W₁` by the
+three-handle coequalizers.
 
-*Needs:* §§3.4–3.5, 4.2.
+*Needs:* §§3.4–3.5, 4.2, 5.2.
 
 ### 5.4 One-handles with links
 
@@ -675,10 +703,9 @@ framed tangles in `(B³, P_p)`, morphisms `𝓗(T₂ ∪_{P_p} T̄₁){−p γ_�
 Theorem 4.7: the gluing maps from `𝓗(R ∪ ⊔ᵢ (Tᵢ ⊔ T̄ᵢ)){−γ_𝓗 Σ pᵢ}` induce an isomorphism from the
 coinvariants of these actions onto `S₀^𝓗(W₁; L)`, and its form as zeroth Hochschild homology for
 `S¹ × B³` (their Corollary 4.10 and Definition 4.9). For `KhR_N` the shift is `{(N − 1) Σ pᵢ}`
-(their Theorem 1.3). Prove their Theorem 3.10: for a handle decomposition `W₁ ⊆ W₂ ⊆ W₃ ⊆ W₄`,
-`S₀^𝓗(W₄; L)` is the quotient of the cabled module of `W₁` by the three-handle coequalizers.
+(their Theorem 1.3).
 
-*Needs:* §§3.4, 3.6, 4.4–4.5, 5.2–5.3.
+*Needs:* §§3.4, 3.6, 4.4–4.5; KnottedSurfaceMovies §§1.1, 1.3 (tangles in `B³` and their gluing).
 
 ## Layer 6: the gl(N) modules
 
@@ -870,7 +897,8 @@ presentations, gradings, functoriality, gluing (including surfaces with tangle b
 corners of a cut), the space of skeins and neck cutting (Layer 3); the ball, three- and four-handle,
 four-sphere, empty-filling, connected-sum and one-handle results (Layer 4); the cabled modules and
 the two-, three- and one-handle formulas (Layer 5); and the blob complex of lasagna fields with its
-zeroth homology and the ball computation (Layer 8). For gl(N) it owns the framing number, the formula
+zeroth homology and the ball computation (Layer 8). For gl(N) it owns the writhe of framed links in
+abstract 3-spheres, the formula
 `e(Σ) = w(L₁) − w(L₀)` in `S³ × [0, 1]` and the framed normalization `KhR_N` at every rank with its equivariant, deformed,
 `T`-family and Lee versions (§§1.1, 1.3–1.4); the framing change, the symmetric group actions on
 unlinks, `S² × D²` and the three-handle cancellation at every rank (§§6.1–6.2); and at rank two the
@@ -891,6 +919,8 @@ of framed links, the Lee skein lasagna module and the lasagna `s`-invariants wit
   invariant.
 - SurfacesInFourManifolds owns framed embedded surfaces in four-manifolds, their isotopy,
   push-offs, normal Euler numbers (absolute and relative) and gluing.
+- KnottedSurfaceMovies owns tangles in compact oriented three-manifolds rel boundary points and
+  their gluing (§§1.1, 1.3); their framings are Conventions 3 here.
 - FourManifolds owns framed-link two-handlebodies, their homology bases and Kirby moves (§1.4).
   The skein lasagna module is defined without a handle decomposition, so the handle formulas of
   Layer 5 hold for every decomposition and need no Cerf theory; the CerfTheory roadmap is not a
@@ -946,6 +976,9 @@ At every rank `N ≥ 2`, for `1`-labelled links:
   `S³ × [0, 1]`, the evaluation isomorphisms, the sweep-around move, Morrison–Walker–Wedrich,
   Lemma 4.7, and the monoidality of their Proposition 4.15, for every ring map `Λ_N → R` (in
   particular `ℤ`, `R`, `Λ_N`, `R[T]` at `N = 2` and the Lee specialization over `ℚ`).
+- §9.1: for a constant coefficient system, movie maps filtered of degree `(N − 1)χ` for the
+  quantum filtration of EquivariantGlNLinkHomology §6.1, as base changes of homogeneous maps
+  (stated there over `ℂ`; §1.4 uses the same argument over every ring concentrated in degree `0`).
 
 At rank `N = 2`:
 
@@ -958,8 +991,8 @@ At rank `N = 2`:
 ### From EquivariantGlNLinkHomology
 
 - §1.1: the universal ring `Λ_N` and its specializations as monic polynomials.
-- §6.1: the quantum filtration of the deformed theories, with filtered movie maps of degree
-  `(N − 1)χ`.
+- §6.1: the quantum filtration of the deformed theories by subcomplexes, with filtered
+  Reidemeister equivalences.
 
 ### From EquivariantKhovanovHomology
 
@@ -981,6 +1014,12 @@ At rank `N = 2`:
 - Surfaces with tangle boundary meeting the corners of a cut are excluded there; the *tangle
   gluing* target of §3.4 builds them here.
 
+### From KnottedSurfaceMovies
+
+- §1.1 (oriented tangles in compact oriented three-manifolds rel signed boundary points, isotopy
+  rel boundary), §1.3 (gluing of tangles along boundary surfaces). Framings are added in
+  Conventions 3.
+
 ### From FourManifolds
 
 - §1.4: framed-link two-handlebodies, the basis of `H₂` by capped cores, the framed linking matrix
@@ -988,10 +1027,10 @@ At rank `N = 2`:
 
 ### From GeometricTopology
 
-- §1.1 (collars), §1.2 (ball complements), §1.3 (gluing, face gluing, handle attachment, exterior
-  collars, boundary connected sum), §1.4 (connected sum and its cut-and-glue description), §1.5
-  (tubular neighbourhoods), §1.7 (compact smooth surfaces and their genus), §3.3 (isotopy extension and its relative and parametric forms), §4.3
-  (linking numbers).
+- §1.1 (collars), §1.2 (ball complements), §1.3 (gluing, face gluing, handle attachment with its
+  rounded corners, exterior collars), §1.4 (connected sum and its cut-and-glue description), §1.5
+  (tubular neighbourhoods), §1.7 (compact smooth surfaces and their genus), §3.3 (isotopy extension
+  and its relative and parametric forms, the disc theorem), §4.3 (linking numbers).
 
 ### From other roadmaps
 
