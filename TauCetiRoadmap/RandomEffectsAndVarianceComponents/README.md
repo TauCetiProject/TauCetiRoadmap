@@ -128,7 +128,7 @@ gives the product law of `χ²(dim Wₗ; ‖P_{Wₗ} v‖²)`, and `‖P_{Wₗ} 
 
 - `τ` constant gives GaussianLinearModels, 3.2, for `Y = μ + σZ`.
 - The balanced one-way, two-way and block models below have covariances in the span of the
-  projections onto their strata; the unbalanced one-way model does not (see Scope).
+  projections onto their strata; the unbalanced one-way model with `σα ≠ 0` does not (see Scope).
 
 ### Dependencies
 
@@ -200,7 +200,9 @@ scaled squared projections are independent noncentral chi-squared variables, of 
 law, the product of `χ²(a − 1; 0)` and `χ²(N − a; 0)`, which are `χ²(a − 1)` and `χ²(N − a)`
 (`noncentralChiSquaredMeasure_zero_noncentrality`).
 
-*Needs:* 1.1, 2.1; Tau Ceti `noncentralChiSquaredMeasure_zero_noncentrality`.
+*Needs:* 1.1, 2.1; TwoWayAnovaAndBalancedDesigns 1.2, 1.3; Tau Ceti
+`noncentralChiSquaredMeasure_zero_noncentrality`; Mathlib `isGaussian_map`,
+`covarianceBilin_stdGaussian`.
 
 **Checks.**
 
@@ -281,9 +283,11 @@ null set.
 
 ### Examples
 
-- Oehlert's Example 11.6, p. 270: with degrees `9` and `81`, multiplier `20`, observed ratio
-  `46.706/20.368` and `α₁ = α₂ = 0.05`, the bounds of 2.4 are `0.0074` and `0.267` (printed
-  `.0074` and `.268`).
+- Oehlert's Example 11.6, p. 270, applies the formula of `varianceRatioBound` to two mean squares
+  of a three-factor random model (machine by glue, and the three-way interaction): degrees `9`
+  and `81`, multiplier `20`, observed ratio `46.706/20.368` and `α₁ = α₂ = 0.05` give `0.0074`
+  and `0.267` (printed `.0074` and `.268`). It is not an instance of 2.4: a one-way layout with
+  `a − 1 = 9` and `n = 20` has within degrees `190`, not `81`.
 - `θ = 0` (no group effect) is included: then `R` itself has law `F(a − 1, N − a)` and 2.3 is the
   null distribution of the one-way `F` test.
 
@@ -345,8 +349,9 @@ otherwise both factors are positive and `kη = X W ≥ (S₁/c_hi)(1 − f_hi/F_
   `(4, 30)`, `(9, 81)`, `kη/τ` in `0`, `0.05`, `0.3`, `1`, `3`, `10⁴` and the levels
   `(0.025, 0.025, 0.025, 0.025)`, `(0.025, 0.0245, 0.00025, 0.00025)`,
   `(0.1, 0.05, 0.05, 0.1)`: every coverage is above the bound; the smallest margin, `0.0005`,
-  is at `η = 0` with the second levels, where the coverage is exactly `0.9505`; the inclusion `A ∩ B ⊆ {lower ≤ η ≤ upper}` holds on every draw, and the lower end is
-  negative in up to `98%` of the draws.
+  is at `η = 0` with the second levels, where the coverage is exactly `0.9505`; the inclusion
+  `A ∩ B ⊆ {lower ≤ η ≤ upper}` holds on every draw, and the lower end is negative in up to
+  `98%` of the draws.
 
 ### Examples
 
@@ -530,13 +535,22 @@ leaves random and mixed effects and variance components out; they are here.
 (1.2, 1.3) and the interaction space (3.1). Its scope leaves random and mixed effects on its
 subspaces out; they are here.
 
-**Not treated.** Unbalanced random models: there the covariance `σ² id + σα² ∑_a 1_a 1_aᵀ` is not
-in the span of the projections onto the strata (for two groups of sizes `1` and `2` it is not a
-combination of `id` and `P_V`), and `MSA` is not a scaled chi-squared variable. Satterthwaite's
-approximation, whose law is approximate. Restricted maximum likelihood, best linear unbiased
-prediction and mixed-model equations. Models with three or more random factors, which have no
-exact `F` test in general (Oehlert, §11.4, p. 260). Bilodeau's Lemma 1 on mixtures of noncentral
-chi-squared laws, which the strata route of 1.1 does not need. Randomization tests. Criteria
+**Not treated.** Unbalanced random models. With group sizes `n_a ≥ 1` and `σα ≠ 0` the covariance
+`C = σ² id + σα² ∑_a 1_a 1_aᵀ` is not in the span of the projections onto the strata (`𝟙` is not
+an eigenvector), but it still maps `Vᗮ` to itself as `σ² id`, so for `σ ≠ 0` the variable
+`SSE/σ²` has law `χ²(N − a)` and is independent of `SSA`. On `V`, `C` multiplies the coefficient
+of `1_a` by `σ² + σα² n_a`, and `SSA` is a sum of independent `w_i χ²(1)`, with `w_i` the
+eigenvalues of `P_E C` on `E`. They are all equal exactly when the sizes are equal or there are
+at most two groups. For two groups `E` is a line, `w = σ² + σα² · 2n₁n₂/N`, and for `σ ≠ 0` and
+`N ≥ 3` the ratio `(MSA/MSE)/(1 + θ · 2n₁n₂/N)` has law `F(1, N − 2)` (sizes `1, 2` with
+`σα = σ = 1`: `w = 7/3`). For three or more groups of unequal sizes the weights differ (sizes
+`1, 1, 2` with `σα = σ = 1`: `2` and `5/2`), and `SSA` is not a scaled chi-squared variable:
+its moment generating function `∏ᵢ (1 − 2w_i t)^(−1/2)` is singular at more than one point.
+Satterthwaite's approximation, whose law is approximate. Restricted maximum likelihood, best
+linear unbiased prediction and mixed-model equations. Models with three or more random factors,
+which have no exact `F` test in general (Oehlert, §11.4, p. 260). Bilodeau's Lemma 1 on mixtures
+of noncentral chi-squared laws, which the strata route of 1.1 does not need. Randomization
+tests. Criteria
 for the chi-squared law and the independence of quadratic forms `⟪x, A x⟫` under a Gaussian law
 with an arbitrary covariance `C`: 1.1 is only the case where `C` is a combination of orthogonal
 projections and the forms are the squared projections onto them, which has the direct route
