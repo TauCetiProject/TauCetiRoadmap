@@ -602,6 +602,19 @@ Kato §1.4 and the bound, 1.3.
             (9, "Beta §B-2", None), (9, "Beta §B-2", None),
         ])
 
+    def test_hyphenated_range_family(self) -> None:
+        # a range of hyphenated ids takes only hyphenated ids between its ends, a range of ids without a hyphen
+        # only ids without one, however the headings interleave
+        alpha = "# Roadmap: alpha\n\n### 1.1 One\n\n*Needs:* Beta §§C−1.1–C−1.3; Beta §§C1.1–C1.3.\n"
+        beta = "# Roadmap: beta\n\n### C-1.1 A\n\n### C1.1 B\n\n### C1.2 C\n\n### C-1.2 D\n\n### C-1.3 E\n\n### C1.3 F\n"
+        root = self.tree("hyphen-range-family", {"Alpha": alpha, "Beta": beta})
+        self.assertEqual(self.needs_read(root, "Alpha"), [
+            (5, "Beta §C-1.1", "section line 3"), (5, "Beta §C-1.3", "section line 11"),
+            (5, "Beta §C-1.2", "section line 9"),
+            (5, "Beta §C1.1", "section line 5"), (5, "Beta §C1.3", "section line 13"),
+            (5, "Beta §C1.2", "section line 7"),
+        ])
+
     def test_hyphenated_colon_suffix(self) -> None:
         # a hyphenated id is read with its `:word` parts; one the cited roadmap does not define stays whole, and
         # unresolved, rather than naming the id before its colon; a colon after the id ends it

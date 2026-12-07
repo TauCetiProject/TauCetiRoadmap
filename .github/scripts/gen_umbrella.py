@@ -1046,11 +1046,12 @@ class Readme:
         if not da or not db or da[0] >= db[0] or len(a.split(".")) != len(b.split(".")):
             return None
         ids, seen = [], set()
-        # `id_key` drops the hyphen, so `C-1.2` would fall inside `C1.1–C1.9` unless an end is hyphenated
+        # `id_key` drops the hyphen, so `C-1.2` would fall inside `C1.1–C1.9`, and `C1.2` inside `C-1.1–C-1.9`
+        hyphened = {"-" in e.partition(":")[0] for e in (a, b)}
         for no, ident in self.ordered_ids():
             if da[0] <= no <= db[0] and len(ident.split(".")) == len(a.split(".")) \
                     and prefix(ident) in (prefix(a), prefix(b)) and ident not in seen \
-                    and ("-" not in ident.partition(":")[0] or any("-" in e.partition(":")[0] for e in (a, b))) \
+                    and ("-" in ident.partition(":")[0]) in hyphened \
                     and (prefix(a) != prefix(b) or id_key(a) <= id_key(ident) <= id_key(b)):
                 seen.add(ident)
                 ids.append(ident)
