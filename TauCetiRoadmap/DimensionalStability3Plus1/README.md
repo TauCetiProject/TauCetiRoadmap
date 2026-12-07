@@ -1,69 +1,120 @@
 # Roadmap: Dimensional stability in 3 + 1 dimensions (classical and quantum Ehrenfest)
 
-**Summary.** In $d$ spatial dimensions under Gauss's inverse-power law $F(r) = -k / r^{d-1}$ ($k > 0$), a circular orbit of radius $r_0$ under effective radial force $G(r) = L^2/r^3 - k/r^{d-1}$ has restoring derivative $G'(r_0) = (d - 4) k r_0^{-d}$, so circular orbits are linearly stable if and only if $d < 4$. On the quantum side, under a spatial dilation $\lambda > 0$, the kinetic–potential scaling functional $E(\lambda) = \lambda^2 T - k \lambda^{d-2} W$ ($T, W > 0$) is bounded below for every coupling $k > 0$ if and only if $d = 3$ among $d \ge 3$ (while $d = 4$ requires $k W \le T$ and $d \ge 5$ is unbounded below). Together, classical orbital stability and uniform-in-coupling quantum lower-boundedness among $d \ge 3$ hold if and only if $d = 3$, locking the spacetime dimension to $d + 1 = 4$ (with the $+1$ temporal axis taken by construction).
+**Summary.** In `d` spatial dimensions under Gauss's inverse-power law `F(r) = -k / r^(d-1)` (`k > 0`), a circular orbit of radius `r₀` under the effective radial force `G(r) = L² / r³ - k / r^(d-1)` has restoring derivative `G'(r₀) = (d - 4) k r₀^(-d)`, so circular-orbit equilibria `(r₀, 0)` of the radial ODE `(r, v)' = (v, G(r))` on `(0, ∞) × ℝ` are Lyapunov stable if and only if `d < 4`. On the quantum side, under a spatial dilation `λ > 0`, the kinetic–potential scaling functional `E(λ) = λ² T - k λ^(d-2) W` (`T, W > 0`) is bounded below for every coupling `k > 0` if and only if `d = 3` among `d ≥ 3` (while `d = 4` requires `k W ≤ T` and `d ≥ 5` is unbounded below), matching the `H¹(ℝ^d)` quadratic form classification of `-Δ - k |x|^(-(d-2))`. Together, classical Lyapunov orbital stability and uniform-in-coupling quantum lower-boundedness among `d ≥ 3` hold if and only if `d = 3` (`d + 1 = 4`, with the `+1` temporal axis taken by construction).
 
-The results themselves are classical (Ehrenfest 1917, Tangherlini 1963, Landau–Lifshitz §35). What this roadmap develops is a unified, constructive path from normed-plane geometry (Gołąb 1932) and inner-product space structure to the combined classical-and-quantum stability lock supporting the $3 + 1$ Minkowski setting. It builds on `LyapunovStabilityOfODEs` (to pass from $G'(r_0) < 0$ to ODE orbital stability), `QuantumFoundations` (unitary dilation group on $L^2(\mathbb{R}^d)$ and virial scaling), and `HardyHilbertAndCarlemanInequalities` (half-line Hardy inequality to upgrade dilation-orbit lower bounds to all states).
-
-Layer 1 develops the classical radial force law and circular-orbit restoring rate. Layer 2 establishes the Gołąb extremal bounds and inner-product geometry underpinning the $d$-dimensional Euclidean background. Layer 3 develops the quantum dilation scaling functional, its extension to all $L^2(\mathbb{R}^d)$ states via Hardy's inequality, and the $d = 3$ uniqueness theorem. Layer 4 proves the combined $3 + 1$ dimensional-stability lock.
+The results are classical (Ehrenfest 1917, Tangherlini 1963, Landau–Lifshitz §35). The roadmap builds on `LyapunovStabilityOfODEs` (§3.1 energy-function Lyapunov stability and §5.3 positive-eigenvalue instability) and `IntegrableSystems` (§4.2 planar central forces), `QuantumFoundations` (unitary dilation group on `L²(ℝ^d)` and virial scaling), `HardyHilbertAndCarlemanInequalities` (half-line Hardy inequality for radial reductions), and `HardyAndRellichInequalitiesInSeveralVariables` (§1.1, §1.3 for the `d`-dimensional `H¹(ℝ^d)` Hardy constant).
 
 ## Conventions
 
-- **Spatial and spacetime dimension.** Throughout, $d : \mathbb{N}$ denotes the number of spatial axes, with $d \ge 3$ in the uniqueness theorems. Spacetime dimension is $d + 1$, where the single temporal axis enters by construction.
-- **Inner-product background.** Classical radial dynamics and quantum kinetic energy are formulated on `EuclideanSpace ℝ (Fin d)` (or a finite-dimensional real inner-product space of dimension $d$), using Mathlib's `InnerProductSpace ℝ`.
-- **Units and couplings.** Attraction strength $k : \mathbb{R}$, angular momentum $L : \mathbb{R}$, kinetic expectation $T : \mathbb{R}$, and potential expectation $W : \mathbb{R}$ are strictly positive unless stated otherwise.
+- **Spatial and spacetime dimension.** Throughout, `d : ℕ` denotes the number of spatial axes, with `d ≥ 3` in the uniqueness theorems. Spacetime dimension is `d + 1`, where the single temporal axis enters by construction.
+- **Inner-product background.** Classical radial dynamics and quantum kinetic energy are formulated on `EuclideanSpace ℝ (Fin d)` using Mathlib's `InnerProductSpace ℝ`.
+- **Effective radial force and stability predicate.** `radialForce L k d r = L ^ 2 / r ^ 3 - k * r ^ (1 - (d : ℤ))`. `AllCircularOrbitsStable d` means: for all `k > 0`, `r₀ > 0`, and `L : ℝ`, `radialForce L k d r₀ = 0 → deriv (radialForce L k d) r₀ < 0`.
+- **Dilation scaling energy and coupling-uniform predicate.** `dilationEnergy d k T W lam = lam ^ 2 * T - k * lam ^ ((d : ℤ) - 2) * W`. `BddBelowAllCouplings d T W` means: for all `k > 0`, `(fun lam => dilationEnergy d k T W lam) '' Set.Ioi 0` is `BddBelow`.
+- **Units and couplings.** Attraction strength `k : ℝ`, angular momentum `L : ℝ`, kinetic expectation `T : ℝ`, and potential expectation `W : ℝ` are strictly positive unless stated otherwise.
 
-## Layer 1: Classical orbital restoring rate and stability (Ehrenfest 1917)
+## Layer 1: Classical orbital restoring rate and Lyapunov stability (Ehrenfest 1917)
 
-1. **Effective radial force.** Define `radialForce (L k : ℝ) (d : ℕ) (r : ℝ) : ℝ := L ^ 2 / r ^ 3 - k * r ^ (1 - (d : ℤ))` for $r > 0$. Prove existence of a circular orbit ($G(r_0) = 0$) for any $r_0 > 0, k > 0$ via $L^2 = k r_0^{4 - d}$.
-2. **Restoring derivative identity.** Prove that at any circular orbit $r_0 > 0$ ($G(r_0) = 0$), `deriv (radialForce L k d) r₀ = (d - 4) * k * r₀ ^ (-(d : ℤ))`, and in particular vanishes for $d = 4$.
-3. **Linearized stability equivalence.** For $k > 0$ and $r_0 > 0$ with $G(r_0) = 0$, prove `deriv (radialForce L k d) r₀ < 0 ↔ d < 4`. Deduce that among $d \ge 3$, every circular orbit has negative restoring derivative if and only if $d = 3$.
-4. **ODE Lyapunov stability.** Connect $G'(r_0) < 0$ to radial Lyapunov stability of the planar/central-force ODE around $r_0$ using `LyapunovStabilityOfODEs`.
+### 1.1 Effective radial force (`circular_orbit_exists`)
 
-## Layer 2: Normed-plane extremes and inner-product geometry (Gołąb 1932)
+Define `radialForce (L k : ℝ) (d : ℕ) (r : ℝ) : ℝ := L ^ 2 / r ^ 3 - k * r ^ (1 - (d : ℤ))` and prove that for any `k > 0` and `r₀ > 0`, there exists `L : ℝ` with `radialForce L k d r₀ = 0` (`L² = k r₀^(4 - d)`).
+*Source:* Ehrenfest (1917), Proc. Amsterdam Acad. 20, 200–209, §1–2.
 
-1. **Hexagonal and square unit circles.** Formalize the planar norms whose unit circles have self-perimeters $\pi_{\text{hex}} = 3$ and $\pi_{\text{sq}} = 4$, and prove the failure of the parallelogram law for the hexagonal norm.
-2. **Archimedes perimeter limit.** Using Mathlib's `InnerProductSpace` and Cauchy–Schwarz, prove that the inscribed $2n$-gon perimeter $2 n \sin(\pi / n)$ converges to $2\pi$ and stays strictly below $2\pi$.
-3. **Dimensional Pauli/Clifford frame.** Record the anticommuting $2 \times 2$ Hermitian triple on $\mathbb{C}^2$ (maximal three spatial axes) and the Cauchy–Schwarz operator bound $-\|H\| \|\psi\|^2 \le \operatorname{Re}\langle \psi, H\psi \rangle$ on $\mathbb{C}^d$.
+### 1.2 Restoring derivative identity (`deriv_radialForce_at_orbit`)
 
-## Layer 3: Quantum dilation stability and all-state lower bounds
+Prove that at any circular orbit `r₀ > 0` (`radialForce L k d r₀ = 0`), `deriv (radialForce L k d) r₀ = ((d : ℝ) - 4) * k * r₀ ^ (-(d : ℤ))`, and in particular vanishes for `d = 4`.
+*Source:* Ehrenfest (1917), Proc. Amsterdam Acad. 20, 200–209, §2; Tangherlini (1963), Nuovo Cimento 27, 636–651, §2.
 
-1. **Dilation scaling functional.** Define `dilationEnergy (d : ℕ) (k T W lam : ℝ) : ℝ := lam ^ 2 * T - k * lam ^ (d - 2) * W`.
-2. **Sharp dimension classification.** For $T > 0$ and $W > 0$:
-   - In $d = 3$, prove $\lambda^2 T - k \lambda W \ge -(k W)^2 / (4 T)$ for all $\lambda \in \mathbb{R}$.
-   - In $d = 4$, prove `BddBelow` along $\lambda > 0$ if and only if $k W \le T$.
-   - In $d \ge 5$, prove $\lambda^2 T - k \lambda^{d-2} W \to -\infty$ as $\lambda \to +\infty$.
-3. **All-coupling uniqueness.** Among $d \ge 3$, prove that `dilationEnergy d k T W` is bounded below on $(0, \infty)$ for all $k > 0$ if and only if $d = 3$.
-4. **Unitary dilation group and all-state bound.** Using `QuantumFoundations` (§8.1, §9.5) and the half-line Hardy inequality from `HardyHilbertAndCarlemanInequalities`, upgrade the dilation-orbit bound to the full quadratic form of $-\Delta - k |x|^{-(d-2)}$ on $H^1(\mathbb{R}^d)$ for $d \ge 3$.
+### 1.3 Restoring-rate dimension equivalence (`deriv_radialForce_lt_zero_iff`, `allCircularOrbitsStable_iff`)
+
+For `k > 0` and `r₀ > 0` with `radialForce L k d r₀ = 0`, prove `deriv (radialForce L k d) r₀ < 0 ↔ d < 4`, and deduce that among `d ≥ 3`, `AllCircularOrbitsStable d ↔ d = 3`.
+*Source:* Ehrenfest (1917), Proc. Amsterdam Acad. 20, 200–209, §2.
+
+### 1.4 Nonlinear ODE Lyapunov stability and instability (`d = 3`, `d = 4`, `d ≥ 5`)
+
+For the radial ODE `(r, v)' = (v, radialForce L k d r)` on `(0, ∞) × ℝ` with equilibrium `(r₀, 0)` (note that linearization gives eigenvalues `±i√(-G'(r₀))` with zero real part, so linearization does not apply):
+- For `d = 3` (`G'(r₀) < 0`), construct the conserved energy Lyapunov function `V(r, v) = v² / 2 + U(r) - U(r₀)` (`U' = -G`), which is positive definite near `(r₀, 0)` and constant along solutions, and apply `LyapunovStabilityOfODEs` §3.1 (`isLyapunovStable_of_lyapunov`) / `IntegrableSystems` §4.2 to prove Lyapunov (non-asymptotic) stability.
+- For `d = 4`, `G(r) = (L² - k) / r³ ≡ 0` on any circular orbit (`L² = k`), so `r'' = 0` and `(r₀, ε)` drifts linearly (`(r₀ + ε t, ε)`), giving instability.
+- For `d ≥ 5`, `G'(r₀) > 0` gives the positive real eigenvalue `+√(G'(r₀))`, and `LyapunovStabilityOfODEs` §5.3 proves instability.
+*Source:* `LyapunovStabilityOfODEs` §3.1 (`isLyapunovStable_of_lyapunov`), §5.3; `SymplecticGeometry` / `IntegrableSystems` §4.2.
+
+## Layer 2: Normed-plane unit circles and inscribed `n`-gon perimeter
+
+### 2.1 Hexagonal and square unit circles
+
+Formalize the planar norms on `ℝ²` whose unit circles have self-perimeters `6` (regular hexagon, half-perimeter `3`) and `8` (sup-norm square, half-perimeter `4`), and prove that the hexagonal norm fails the parallelogram law.
+*Source:* Gołąb (1932), Trav. Acad. Mines Cracovie 6 (extremal unit-circle self-perimeters `6` and `8`).
+
+### 2.2 Regular `n`-gon perimeter (`ngonPerimeter_lt_two_pi`, `ngonPerimeter_tendsto`)
+
+Define `ngonPerimeter n = 2 * (n : ℝ) * Real.sin (Real.pi / n)` (the perimeter of the regular `n`-gon inscribed in the unit circle). Prove `ngonPerimeter n < 2 * Real.pi` for `n ≥ 3` and `Tendsto ngonPerimeter atTop (𝓝 (2 * Real.pi))`.
+*Source:* Mathlib (`Real.sin_lt`, `Real.continuous_sinc`).
+
+## Layer 3: Quantum dilation stability and quadratic-form lower bounds
+
+### 3.1 Dilation scaling functional (`dilationEnergy`)
+
+Define `dilationEnergy (d : ℕ) (k T W lam : ℝ) : ℝ := lam ^ 2 * T - k * lam ^ ((d : ℤ) - 2) * W`.
+*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651, §3; Landau–Lifshitz, *Quantum Mechanics*, §35.
+
+### 3.2 Sharp dimension classification (`dilationEnergy_three_ge`, `dilationEnergy_four_bddBelow_iff`, `dilationEnergy_tendsto_atBot`)
+
+Prove:
+- In `d = 3`, `-(k * W) ^ 2 / (4 * T) ≤ dilationEnergy 3 k T W lam` for all `lam ∈ ℝ` when `0 < T`.
+- In `d = 4`, `BddBelow ((fun lam => dilationEnergy 4 k T W lam) '' Set.Ioi 0) ↔ k * W ≤ T`.
+- In `d ≥ 5`, `Tendsto (fun lam => dilationEnergy d k T W lam) atTop atBot` for `k, W > 0`.
+*Source:* Landau–Lifshitz, *Quantum Mechanics*, §35 (fall to the center for `-β / r²` at `d = 3` and scaling instability).
+
+### 3.3 All-coupling uniqueness (`bddBelowAllCouplings_iff`)
+
+Among `d ≥ 3` with `T, W > 0`, prove `BddBelowAllCouplings d T W ↔ d = 3`.
+*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651, §3.
+
+### 3.4 Unitary dilation group and `H¹(ℝ^d)` quadratic-form classification
+
+Using `QuantumFoundations` (unitary dilation scaling of kinetic and homogeneous potential forms) and Hardy's inequality (`HardyHilbertAndCarlemanInequalities` for the radial reduction on `(0, ∞)`, and `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3 for the `d`-dimensional `H¹(ℝ^d)` Hardy constant `(d - 2)² / 4`), classify the quadratic form `q_k(u) = ∫ |∇u|² - k ∫ |u|² / |x|^(d-2)` on `C_c^∞(ℝ^d \ {0})` / `H¹(ℝ^d)`:
+- `d = 3`: bounded below by `-(k² / 4) ‖u‖²` for every `k > 0`.
+- `d = 4`: bounded below on `C_c^∞(ℝ⁴ \ {0})` if and only if `k ≤ (4 - 2)² / 4 = 1`.
+- `d ≥ 5`: unbounded below for every `k > 0` (by dilation scaling `λ² T - k λ^(d - 2) W → -∞`).
+*Source:* Landau–Lifshitz §35; `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3; `QuantumFoundations`.
 
 ## Layer 4: Combined 3 + 1 dimensional lock
 
-1. **Unified criterion (`spacetime_four_of_stability`).** For $d \ge 3$, prove that simultaneous classical circular-orbit stability (`AllCircularOrbitsStable d`) and coupling-uniform quantum lower-boundedness (`BddBelowAllCouplings d T W` for $T, W > 0$) hold if and only if $d + 1 = 4$.
-2. **Check.** Verify that $d = 4$ fails both criteria (neutral classical orbits and critical coupling collapse $k W > T$) and $d = 5$ fails both (unstable classical orbits and unbounded-below quantum energy).
+### 4.1 Object-level stability lock (`spacetime_four_of_stability`)
+
+For `d ≥ 3`, simultaneous classical Lyapunov stability of every circular-orbit equilibrium `(r₀, 0)` of the radial ODE (for all `k > 0, r₀ > 0`, via 1.4) and lower-boundedness of the Schrödinger quadratic form of 3.4 for every `k > 0` hold if and only if `d = 3` (`d + 1 = 4`). In `Suggested.lean`, `spacetime_four_of_stability` states the scalar counterpart `(AllCircularOrbitsStable d ∧ BddBelowAllCouplings d T W) ↔ d + 1 = 4` for `T, W > 0`.
+*Source:* Ehrenfest (1917), Proc. Amsterdam Acad. 20, 200–209; Tangherlini (1963), Nuovo Cimento 27, 636–651.
+
+### 4.2 Check (`d = 4` and `d = 5`)
+
+Verify that `d = 4` fails both criteria (linearly drifting circular-orbit perturbations `(r₀ + ε t, ε)` and critical collapse for `k > 1`) and `d = 5` fails both (positive-eigenvalue orbital instability and unbounded-below quantum energy for every `k > 0`).
+*Source:* Ehrenfest (1917); Tangherlini (1963); Landau–Lifshitz §35.
 
 ## Scope and ownership
 
-- This roadmap owns the classical and quantum Ehrenfest dimensional-stability lock and the Gołąb–inner-product bridge connecting them.
-- General ODE Lyapunov stability belongs to `LyapunovStabilityOfODEs`; unitary dilation groups and virial identities belong to `QuantumFoundations`; Hardy inequalities belong to `HardyHilbertAndCarlemanInequalities`.
-- The $+1$ temporal axis and Minkowski signature are taken by construction; deriving Lorentzian signature from pre-geometric axioms is outside this roadmap's scope.
+- This roadmap owns the classical and quantum Ehrenfest dimensional-stability lock and the elementary `n`-gon / normed-plane checks listed above.
+- General ODE Lyapunov stability belongs to `LyapunovStabilityOfODEs` (and central-force Lyapunov functions to `IntegrableSystems`); unitary dilation groups and virial identities belong to `QuantumFoundations`; half-line Hardy inequalities belong to `HardyHilbertAndCarlemanInequalities`, and several-variable Hardy inequalities belong to `HardyAndRellichInequalitiesInSeveralVariables`.
+- The `+1` temporal axis and Minkowski signature are taken by construction; deriving Lorentzian signature from pre-geometric axioms is outside this roadmap's scope.
 
 ## Exact supplier contracts
 
-### From `LyapunovStabilityOfODEs`
-- Linearized stability theorem: negative derivative of the effective 1D radial potential/force at an equilibrium implies Lyapunov stability of the radial perturbation ODE.
+### From `LyapunovStabilityOfODEs` and `IntegrableSystems`
+- `LyapunovStabilityOfODEs` §3.1 (`isLyapunovStable_of_lyapunov`) and `IntegrableSystems` §4.2 (energy function `V(r, v) = v² / 2 + U(r) - U(r₀)` with `U' = -G` for `G'(r₀) < 0`).
+- `LyapunovStabilityOfODEs` §5.3 (instability when the linearization at `(r₀, 0)` has a positive real eigenvalue `+√(G'(r₀))`, used for `d ≥ 5`).
 
 ### From `QuantumFoundations`
-- Unitary dilation group on $L^2(\mathbb{R}^d)$ and scaling of the kinetic and homogeneous potential quadratic forms.
+- Unitary dilation group on `L²(ℝ^d)` and scaling of the kinetic and homogeneous potential quadratic forms.
 
-### From `HardyHilbertAndCarlemanInequalities`
-- Half-line Hardy inequality $\int_0^\infty |u'(r)|^2 \, dr \ge \frac{1}{4} \int_0^\infty |u(r)/r|^2 \, dr$ (and its $d$-dimensional radial counterpart) to bound the full $H^1(\mathbb{R}^d)$ form below in $d = 3$.
+### From `HardyHilbertAndCarlemanInequalities` and `HardyAndRellichInequalitiesInSeveralVariables`
+- `HardyHilbertAndCarlemanInequalities` (`hardy_deriv_le`): half-line Hardy inequality `∫₀^∞ |F'(x)|² dx ≥ (1 / 4) ∫₀^∞ |F(x) / x|² dx` under the hypothesis that `F` is absolutely continuous on every `[a, b] ⊂ (0, ∞)` with `F(x) → 0` as `x → 0⁺` (used for the radial reduction).
+- `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3 (`p = 2, s = 0`, constant `(2 / (d - 2))²`): `d`-dimensional `H¹(ℝ^d)` Hardy inequality on `C_c^∞(ℝ^d \ {0})` for `d ≥ 3` (needed for `d = 4` non-radial functions in 3.4).
 
 ## Provenance
 
-A Mathlib-only Lean `v4.35.0` formalization of Layers 1, 2, 3 (items 1–3), and 4 (`spacetime_four_of_stability`, `0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`) exists as cited reference material at `https://github.com/naype888-cloud/nrs3-golab-Ehrenfest` (`NRS3Golab/Hexagon.lean`, `NRS3Golab/InnerProductPi.lean`, `NRS3Golab/OrbitStability.lean`, `NRS3Golab/QuantumStability.lean`, and `NRS3Golab/Dim31.lean`).
+Prior Mathlib formalization of the scalar layers exists at `https://github.com/naype888-cloud/nrs3-golab-Ehrenfest`.
 
 ## References
 
 - P. Ehrenfest, *In what way does it become manifest in the fundamental laws of physics that space has three dimensions?*, Proc. Amsterdam Acad. 20 (1917), 200–209.
 - S. Gołąb, *Quelques problèmes métriques de la géométrie de Minkowski*, Trav. Acad. Mines Cracovie 6 (1932).
-- F. R. Tangherlini, *Schwarzschild field in $n$ dimensions and the dimensionality of space problem*, Nuovo Cimento 27 (1963), 636–651.
+- F. R. Tangherlini, *Schwarzschild field in `n` dimensions and the dimensionality of space problem*, Nuovo Cimento 27 (1963), 636–651.
 - L. D. Landau and E. M. Lifshitz, *Quantum Mechanics: Non-Relativistic Theory*, §35 (Fall to the center).
