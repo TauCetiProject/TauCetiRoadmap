@@ -949,16 +949,29 @@ nonnegative-label instance, and `NFoam^prog` its progressive sub-2-category (Foa
   Ehrig–Tubbenhauer–Wedrich Def. 3.3, a ladder web with rungs labelled `|aᵢ − aᵢ₊₁| + s` and `s`.
   The braid relations of 3.4, in `K^b(𝒰̇(gl_m)^(≥0))`, transport along `Φ_m`, and so does
   Queffelec–Rose Lemma 4.7 for their complexes.
+- **Convention.** The theorem is stated in the normalization of EquivariantGlNLinkHomology §2.2
+  (Ehrig–Tubbenhauer–Wedrich's, invariant under first Reidemeister moves), with no homological
+  shift. In the fork-compatible normalization of EquivariantGlNLinkHomology §3.3, the one to use
+  for fork slides and framed applications, the positive crossing complex for `(aᵢ, aᵢ₊₁)` is
+  `Φ_m(Θᵢ⁻¹1_a)` with the term `s` moved to cochain degree `s − min(aᵢ, aᵢ₊₁)`, and the negative one
+  is `Φ_m(Θᵢ1_a)` with the term `s` moved to `min(aᵢ, aᵢ₊₁) − s`; the quantum shifts are converted
+  by the factor `q^(±min(N − min − 1))`, `min = min(aᵢ, aᵢ₊₁)`, of that section. These are the
+  cochain degrees of Queffelec–Rose's shifted complexes (4.1)–(4.2) and of the Rouquier complexes
+  of Liu–Mazel-Gee–Reutter–Stroppel–Wedrich, Definition 2.2.3.
 
 **Check.** `(a, b) = (1, 1)`: in `𝒰̇(gl₂)^(≥0)` the terms `s ≥ 2` of `Θ1_(1,1)` vanish, since
 `E₁^(s)1_(1,1)` ends at `(1 + s, 1 − s)`, so `Θ1_(1,1)` has the terms `F₁E₁1_(1,1)⟨1⟩` in
 degree `−1` and `1_(1,1)` in degree `0` (`ε′` has degree `1` at weight `0`), with differential
 `ε′`. Under `Φ₂` they are the merge–split web with a `2`-labelled edge and the oriented smoothing,
 in the degrees of the negative `(1, 1)` crossing complex of EquivariantGlNLinkHomology §2.2, whose
-differential also goes from the merge–split web to the smoothing. Queffelec–Rose's shift
-`[min(a, b)] = [1]` would move them to degrees `−2` and `−1`.
+differential also goes from the merge–split web to the smoothing. In the fork-compatible
+normalization of EquivariantGlNLinkHomology §3.3 they move to degrees `0` and `1`. Queffelec–Rose's
+complex (2.42)–(2.43) at this weight has the smoothing in degree `0` and the merge–split web in degree `1`,
+with differential from the unit, the terms of `Φ₂(Θ⁻¹1_(1,1))`; their shift `[1]`
+(`C[k]^• = C^(•+k)`) moves them to degrees `−1` and `0`, the fork-compatible positive `(1, 1)`
+complex.
 
-*Needs:* 5.1, Layers 1–3; Foams §§1.1, 2.2, 2.3, 4.1, 4.3, 6.6; EquivariantGlNLinkHomology §2.2.
+*Needs:* 5.1, Layers 1–3; Foams §§1.1, 2.2, 2.3, 4.1, 4.3, 6.6; EquivariantGlNLinkHomology §§2.2, 3.3.
 
 ## Layer 6: current algebras and traces of `𝒰` (TKM6)
 
@@ -1150,7 +1163,9 @@ used in Layer 5.
 
 ### From the EquivariantGlNLinkHomology roadmap
 
-§2.2: the crossing complexes over `Λ_N`, compared with images of Rickard complexes in 5.3.
+§2.2: the crossing complexes over `Λ_N`, compared with images of Rickard complexes in 5.3. §3.3: the
+fork-compatible normalization of crossing complexes and its conversion to that of §2.2, used in the
+Convention of 5.3.
 
 ### From the QuantumGroupsAtRootsOfUnity roadmap
 
@@ -1232,6 +1247,8 @@ structure of §1.4.
   Quantum Topol. 4 (2013) 1–75, arXiv:1008.1348. (Defs. 3.1–3.2, Thm. 7.11.)
 - M. Ehrig, D. Tubbenhauer and P. Wedrich, *Functoriality of colored link homologies*, Proc. Lond.
   Math. Soc. 117 (2018) 996–1040, arXiv:1703.06691. (Prop. 2.20, Def. 3.3.)
+- Y. L. Liu, A. Mazel-Gee, D. Reutter, C. Stroppel and P. Wedrich, *A braided monoidal
+  (∞,2)-category of Soergel bimodules*, arXiv:2401.02956v2. (Def. 2.2.3.)
 - L.-H. Robert and E. Wagner, *A closed formula for the evaluation of foams*, Quantum Topol. 11
   (2020) 411–487, arXiv:1702.04140. (Prop. 4.2.)
 - A. Beliakova, K. Habiro, A. Lauda and B. Webster, *Current algebras and categorified quantum
