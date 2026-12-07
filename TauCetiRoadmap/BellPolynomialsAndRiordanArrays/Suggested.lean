@@ -1,22 +1,7 @@
-module
-
-public import Mathlib.Algebra.Group.Equiv.Opposite
-public import Mathlib.Algebra.MvPolynomial.Variables
-public import Mathlib.Combinatorics.Enumerative.Bell
-public import Mathlib.Combinatorics.Enumerative.Stirling
-public import Mathlib.Data.Matrix.Mul
-public import Mathlib.GroupTheory.SemidirectProduct
-public import Mathlib.Order.Partition.Finpartition
-public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
-public import Mathlib.RingTheory.PowerSeries.Exp
-public import Mathlib.RingTheory.PowerSeries.Inverse
-public import Mathlib.RingTheory.PowerSeries.Log
-public import Mathlib.RingTheory.PowerSeries.Substitution
-public import Mathlib.RingTheory.PowerSeries.WellKnown
-public import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
-public import TauCeti.RingTheory.PowerSeries.Log
-public import TauCeti.RingTheory.PowerSeries.SubstInv
+import Mathlib
+import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
+import TauCeti.RingTheory.PowerSeries.Log
+import TauCeti.RingTheory.PowerSeries.SubstInv
 
 /-!
 # Bell polynomials and Riordan arrays: suggested statements
@@ -24,16 +9,52 @@ public import TauCeti.RingTheory.PowerSeries.SubstInv
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
 checklist. It states, against the pinned Mathlib and Tau Ceti, the headlines of the README that
 carry a Lean name, each with every conclusion the README attaches to it, together with the
-definitions their statements need. The open targets carry `sorry`. The lemmas the README calls
-proved API are proved here, each by `rfl`, a structure field or a few lines from the definitions,
-and do not depend on `sorry`: `riordanArray_eq_zero_of_lt` and `riordanArray_zero_right` (1.1);
-the components, product law, identity, `h_inv` and `d_inv_mul_subst` of `RiordanGroup` (2.1);
-`RiordanGroup.toMatrix_one` (2.2); the membership and component lemmas of the Appell and Lagrange
-subgroups, `RiordanGroup.toMatrix_inl`, `RiordanGroup.lagrangeHom_injective` and
-`RiordanGroup.range_lagrangeHom` (2.3); `factorial_mul_expRiordanArray` and
-`factorial_smul_egf_expRiordanArray` (6.1); `RiordanGroup.toExpMatrix_one` (6.3). The README's
-other targets are of the same standing and are stated there in prose, each because it is one step
-from a Lean-named headline or from a supplier:
+definitions their statements need.
+
+The headline theorems, each with `sorry`, are:
+* Layer 1: the fundamental theorem `sum_riordanArray_mul_coeff`, the product
+  `sum_riordanArray_mul_riordanArray` and Pascal's triangle `riordanArray_mk_one_X_mul_mk_one`;
+* Layer 2: the faithfulness `RiordanGroup.toMatrix_injective` of the matrix representation;
+* Layer 3: the `A`-sequence recurrence `riordanArray_succ_succ` with
+  `RiordanGroup.h_eq_X_mul_subst_aSeries` and `RiordanGroup.aSeries_mul_h_inv`, Rogers' theorem
+  `exists_toMatrix_eq_iff_exists_aSequence`, and the `Z`-sequence `existsUnique_zSequence` with
+  `RiordanGroup.d_mul_one_sub_X_mul_subst`;
+* Layer 4: the count `Finpartition.card_filter_map_card_parts_eq_bell`, the multinomial formula
+  `MvPolynomial.partialBell_eq_sum_partition`, the recurrence `MvPolynomial.partialBell_succ_succ`
+  and the binomial convolution `MvPolynomial.eval_completeBell_add`;
+* Layer 5: the powers `PowerSeries.factorial_mul_coeff_pow`, the Faà di Bruno formula
+  `PowerSeries.factorial_mul_coeff_subst`, the Bell matrix of a composite
+  `PowerSeries.eval_partialBell_subst` and the moment–cumulant equivalence `egf_eq_subst_exp_iff`;
+* Layer 6: the fundamental theorem `sum_expRiordanArray_mul`, the product
+  `sum_expRiordanArray_mul_expRiordanArray`, and the arrays `expRiordanArray_exp_X`,
+  `expRiordanArray_one_exp_sub_one`, `expRiordanArray_one_logOf_mk_one` and
+  `expRiordanArray_one_eq_eval_partialBell`.
+The other statements with `sorry` are API of the definitions that is not one step from them:
+`riordanArray_self`, `RiordanGroup.constantCoeff_aSeries`, `RiordanGroup.eq_aSeries_of_h_eq`,
+`MvPolynomial.sum_finpartition_prod_X_eq_partialBell`, `MvPolynomial.vars_partialBell` and
+`RiordanGroup.toExpMatrix_injective`. These 30 statements are the targets of this file.
+
+The lemmas the README calls proved API are proved here, each by `rfl`, a structure field or a few
+lines from the definitions, and do not depend on `sorry`; they are sanity statements of the
+definitions they accompany, not targets:
+`riordanArray_eq_zero_of_lt` and `riordanArray_zero_right` (1.1); the components, product law,
+identity, `h_inv` and `d_inv_mul_subst` of `RiordanGroup` (2.1); `RiordanGroup.toMatrix_one` (2.2);
+the membership and component lemmas of the Appell and Lagrange subgroups,
+`RiordanGroup.toMatrix_inl`, `RiordanGroup.lagrangeHom_injective` and
+`RiordanGroup.range_lagrangeHom` (2.3); `MvPolynomial.partialBell_zero_zero`,
+`MvPolynomial.partialBell_succ_zero`, `MvPolynomial.partialBell_eq_zero_of_lt`,
+`MvPolynomial.partialBell_one_right`, `MvPolynomial.partialBell_self` and
+`MvPolynomial.map_partialBell` (4.1); `MvPolynomial.isHomogeneous_partialBell`,
+`MvPolynomial.isWeightedHomogeneous_partialBell` and `MvPolynomial.eval_partialBell_mul_pow` (4.3);
+`MvPolynomial.eval_completeBell` (4.5); `factorial_mul_expRiordanArray` and
+`factorial_smul_egf_expRiordanArray` (6.1); `RiordanGroup.toExpMatrix_one` (6.3).
+Three statements are proved corollaries: `RiordanGroup.toMatrix_mul` and
+`RiordanGroup.submatrix_toMatrix_mul` (2.2) have complete proofs from the product theorem
+`sum_riordanArray_mul_riordanArray`, and `RiordanGroup.toExpMatrix_mul` (6.3) from
+`sum_expRiordanArray_mul_expRiordanArray`; they depend on `sorry` only through those targets.
+
+The README's other targets are stated there in prose, each because it is one step from a
+Lean-named statement or from a supplier:
 * 2.3: the normality of the Appell subgroup and its isomorphism with the units, and the
   factorization `(d, h) = (d, t)(1, h)`, from Mathlib's semidirect product API; the Bell subgroup,
   from the product law;
@@ -51,24 +72,23 @@ from a Lean-named headline or from a supplier:
 * 6.2: the row generating functions, from `sum_expRiordanArray_mul` with `a k = yᵏ`;
 * 6.3: the truncations of exponential matrices and the exponential `A`-sequence recurrence, by
   the factorial conjugation `factorial_mul_expRiordanArray`;
-* 6.4: the Stirling, Lah and Bell arrays, from `factorial_smul_egf_expRiordanArray` and the
-  suppliers' column generating functions.
-The supplier declarations named in the README are listed at the end by `#check`.
+* 6.4: the signed Stirling array and the Lah array, from `factorial_smul_egf_expRiordanArray` and
+  the column generating functions of StirlingLahAndBellNumbers 4.2 and 6.4.
+Each layer ends with a `#check` of the supplier declarations that the README names in that layer
+and that no statement of the file uses.
 
 Conventions. Formal power series are Mathlib's `PowerSeries`, with `A.subst h` the substitution
 `A(h)`, used only for `h` with constant coefficient `0`. Infinite matrices are functions
 `Matrix ℕ ℕ R`, multiplied, when the left factor is lower triangular, by the finite sums
 `∑ j ∈ range (n + 1)`. Riordan arrays, powers, Faà di Bruno and Bell matrices live over a
 commutative ring `R`; exponential Riordan arrays, egf identities and cumulants over a commutative
-`ℚ`-algebra `A`; Bell polynomials
-over a commutative semiring, in the variables `X m = xₘ` of `MvPolynomial ℕ R` (the variable
-`X 0` does not occur). The exponential generating function `egf` and the block-product sum
-`blockProductSum` are verbatim local copies of ExponentialFormulaAndLabelledStructures 1.1. The
-definitions carry no `sorry`. In Tau Ceti the definitions and theorems live in the namespace
-`TauCeti`; here they live in `TauCetiRoadmap.BellPolynomialsAndRiordanArrays`.
+`ℚ`-algebra `A`; Bell polynomials over a commutative semiring, in the variables `X m = xₘ` of
+`MvPolynomial ℕ R` (the variable `X 0` does not occur). The exponential generating function `egf`
+and the block-product sum `blockProductSum` are verbatim local copies of
+ExponentialFormulaAndLabelledStructures 1.1. The definitions carry no `sorry`. In Tau Ceti the
+definitions and theorems live in the namespace `TauCeti`; here they live in
+`TauCetiRoadmap.BellPolynomialsAndRiordanArrays`.
 -/
-
-@[expose] public section
 
 noncomputable section
 
@@ -139,6 +159,16 @@ theorem sum_riordanArray_mul_riordanArray (d e g : R⟦X⟧) {h : R⟦X⟧} (hh 
 theorem riordanArray_mk_one_X_mul_mk_one (n k : ℕ) :
     riordanArray (PowerSeries.mk 1 : R⟦X⟧) (X * PowerSeries.mk 1) n k = (n.choose k : R) := by
   sorry
+
+-- Supplier declarations that the README names in this layer and that no statement here uses.
+#check @PowerSeries.coeff_mul
+#check @PowerSeries.X_pow_dvd_iff
+#check @PowerSeries.coeff_subst'
+#check @PowerSeries.coeff_subst_finite'
+#check @PowerSeries.subst_mul
+#check @PowerSeries.subst_pow
+#check @PowerSeries.HasSubst.of_constantCoeff_zero'
+#check @PowerSeries.mk_one_pow_eq_mk_choose_add
 
 end RiordanArray
 
@@ -246,10 +276,12 @@ theorem d_inv_mul_subst (x : RiordanGroup R) : x⁻¹.d * x.d.subst x⁻¹.h = 1
   rw [inv_mul_cancel, d_one] at this
   exact this.symm
 
-/-- 2.2: **the matrix of a product is the product of the matrices**. -/
+/-- 2.2: **the matrix of a product is the product of the matrices**. Proved corollary of
+`sum_riordanArray_mul_riordanArray` (1.2). -/
 theorem toMatrix_mul (x y : RiordanGroup R) (n k : ℕ) :
     (x * y).toMatrix n k = ∑ j ∈ range (n + 1), x.toMatrix n j * y.toMatrix j k := by
-  sorry
+  simp only [toMatrix, d_mul, h_mul]
+  exact (sum_riordanArray_mul_riordanArray _ _ _ x.constantCoeff_h n k).symm
 
 /-- 2.2: the matrix of the identity is the identity matrix. -/
 theorem toMatrix_one : (1 : RiordanGroup R).toMatrix = 1 := by
@@ -261,12 +293,20 @@ theorem toMatrix_injective : Function.Injective (toMatrix : RiordanGroup R → M
   sorry
 
 /-- 2.2: **truncation** (Shapiro et al., §3.3, pp. 63–64): the upper left `N × N` blocks multiply
-as the elements of the group. -/
+as the elements of the group. Proved corollary of `sum_riordanArray_mul_riordanArray` (1.2), by
+`toMatrix_mul` and lower triangularity. -/
 theorem submatrix_toMatrix_mul (N : ℕ) (x y : RiordanGroup R) :
     (x * y).toMatrix.submatrix (Fin.val : Fin N → ℕ) (Fin.val : Fin N → ℕ) =
       x.toMatrix.submatrix (Fin.val : Fin N → ℕ) (Fin.val : Fin N → ℕ) *
         y.toMatrix.submatrix (Fin.val : Fin N → ℕ) (Fin.val : Fin N → ℕ) := by
-  sorry
+  ext i j
+  simp only [Matrix.mul_apply, Matrix.submatrix_apply, toMatrix_mul]
+  rw [Fin.sum_univ_eq_sum_range (fun l => x.toMatrix i l * y.toMatrix l j) N]
+  refine Finset.sum_subset (fun l hl => ?_) fun l _ hl => ?_
+  · have := i.isLt
+    simp only [Finset.mem_range] at hl ⊢
+    omega
+  · rw [toMatrix, riordanArray_eq_zero_of_lt _ x.constantCoeff_h (by simpa using hl), zero_mul]
 
 variable (R) in
 /-- 2.3: the Appell subgroup, the elements `(d, t)`: the kernel of the projection to the second
@@ -338,6 +378,17 @@ theorem range_lagrangeHom : (lagrangeHom R).range = lagrangeSubgroup R := by
 
 end RiordanGroup
 
+-- Supplier declarations that the README names in this layer and that no statement here uses.
+#check @MonoidHom.normal_ker
+#check @PowerSeries.subst_substInvOfIsUnit_left
+#check @SemidirectProduct.inl_injective
+#check @SemidirectProduct.inl_left_mul_inr_right
+#check @SemidirectProduct.range_inl_eq_ker_rightHom
+#check @TauCeti.FormalCoordinate.substAlgEquiv_mul
+#check @TauCeti.FormalCoordinate.substAlgEquivHom
+#check @TauCeti.FormalCoordinate.toPowerSeries_mul
+#check @TauCeti.FormalCoordinate.toPowerSeries_inv
+
 end RiordanGroup
 
 /-! ## Layer 3: `A`- and `Z`-sequences -/
@@ -401,6 +452,12 @@ theorem RiordanGroup.d_mul_one_sub_X_mul_subst (x : RiordanGroup R) (z : ℕ →
     x.d * (1 - X * (PowerSeries.mk z).subst x.h) = C (constantCoeff x.d) := by
   sorry
 
+-- Supplier declarations that the README names in this layer and that no statement here uses.
+#check @PowerSeries.subst_comp_subst_apply
+#check @PowerSeries.subst_substInvOfIsUnit_right
+#check @PowerSeries.coeff_one_substInvOfIsUnit
+#check @PowerSeries.eq_subst_substInvOfIsUnit_of_subst_eq
+
 end Sequences
 
 /-! ## Layer 4: partial and complete Bell polynomials -/
@@ -431,34 +488,77 @@ theorem sum_finpartition_prod_X_eq_partialBell {α : Type*} [DecidableEq α] (s 
         ∏ B ∈ P.parts, (X B.card : MvPolynomial ℕ R) = partialBell R s.card k := by
   sorry
 
-/-- 4.1: `B_{0,0} = 1`. -/
+/-- 4.1: `B_{0,0} = 1`. Proved API. -/
 theorem partialBell_zero_zero : partialBell R 0 0 = 1 := by
-  sorry
+  have h : ∀ P : Finpartition (univ : Finset (Fin 0)), P.parts = ∅ := fun P =>
+    Finpartition.parts_eq_empty_iff.mpr (by simp)
+  rw [partialBell, Finset.sum_eq_single (⊥ : Finpartition (univ : Finset (Fin 0)))]
+  · simp [h]
+  · exact fun P _ hP => absurd (Finpartition.ext (by rw [h, h])) hP
+  · simp [h]
 
-/-- 4.1: `B_{n+1,0} = 0`. -/
+/-- 4.1: `B_{n+1,0} = 0`. Proved API. -/
 theorem partialBell_succ_zero (n : ℕ) : partialBell R (n + 1) 0 = 0 := by
-  sorry
+  refine Finset.sum_eq_zero fun P hP => ?_
+  have h2 := (Finset.mem_filter.mp hP).2
+  rw [Finset.card_eq_zero, Finpartition.parts_eq_empty_iff] at h2
+  exact absurd h2 Finset.univ_nonempty.ne_empty
 
-/-- 4.1: `B_{n,k} = 0` for `n < k`. -/
+/-- 4.1: `B_{n,k} = 0` for `n < k`. Proved API. -/
 theorem partialBell_eq_zero_of_lt {n k : ℕ} (h : n < k) : partialBell R n k = 0 := by
-  sorry
+  refine Finset.sum_eq_zero fun P hP => ?_
+  have h1 := P.card_parts_le_card
+  have h2 := (Finset.mem_filter.mp hP).2
+  simp at h1
+  omega
 
-/-- 4.1: `B_{n,1} = xₙ` for `n ≥ 1` (Comtet, p. 135). -/
+/-- 4.1: `B_{n,1} = xₙ` for `n ≥ 1` (Comtet, p. 135). Proved API. -/
 theorem partialBell_one_right {n : ℕ} (hn : 1 ≤ n) : partialBell R n 1 = X n := by
-  sorry
+  have hne : (univ : Finset (Fin n)) ≠ ⊥ :=
+    (Finset.univ_nonempty_iff.mpr (Fin.pos_iff_nonempty.mp hn)).ne_empty
+  have key : ∀ P : Finpartition (univ : Finset (Fin n)), P.parts.card = 1 → P.parts = {univ} := by
+    intro P hP
+    obtain ⟨a, ha⟩ := Finset.card_eq_one.mp hP
+    have := P.sup_parts
+    rw [ha, Finset.sup_singleton, id] at this
+    rw [ha, this]
+  rw [partialBell, Finset.sum_eq_single (Finpartition.indiscrete hne)]
+  · simp [Finpartition.indiscrete]
+  · intro P hP hne'
+    exact absurd (Finpartition.ext (key P (Finset.mem_filter.mp hP).2)) hne'
+  · intro h
+    exact absurd (Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simp [Finpartition.indiscrete]⟩) h
 
-/-- 4.1: `B_{n,n} = x₁ⁿ` (Comtet, p. 135). -/
+/-- 4.1: `B_{n,n} = x₁ⁿ` (Comtet, p. 135). Proved API. -/
 theorem partialBell_self (n : ℕ) : partialBell R n n = X 1 ^ n := by
-  sorry
+  have key : ∀ P : Finpartition (univ : Finset (Fin n)), P.parts.card = n →
+      ∀ B ∈ P.parts, B.card = 1 := by
+    intro P hP
+    have hpos : ∀ B ∈ P.parts, 1 ≤ B.card := fun B hB =>
+      Finset.card_pos.mpr (P.nonempty_of_mem_parts hB)
+    have h1 : ∑ B ∈ P.parts, 1 = ∑ B ∈ P.parts, B.card := by
+      rw [P.sum_card_parts]
+      simp [hP]
+    exact fun B hB => ((Finset.sum_eq_sum_iff_of_le hpos).mp h1 B hB).symm
+  have hbot : (⊥ : Finpartition (univ : Finset (Fin n))).parts.card = n := by
+    simp
+  rw [partialBell, Finset.sum_eq_single (⊥ : Finpartition (univ : Finset (Fin n)))]
+  · rw [Finset.prod_congr rfl fun B hB => by rw [key ⊥ hbot B hB], Finset.prod_const, hbot]
+  · intro P hP hne
+    refine absurd (le_antisymm ?_ bot_le) hne
+    intro B hB
+    obtain ⟨a, rfl⟩ := Finset.card_eq_one.mp (key P (Finset.mem_filter.mp hP).2 B hB)
+    exact ⟨{a}, Finpartition.mem_bot_iff.mpr ⟨a, mem_univ a, rfl⟩, le_rfl⟩
+  · exact fun h => (h (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hbot⟩)).elim
 
 /-- 4.1: `B_{n,k}` involves only `x₁, …, x_{n-k+1}`. -/
 theorem vars_partialBell (n k : ℕ) : (partialBell R n k).vars ⊆ Icc 1 (n + 1 - k) := by
   sorry
 
-/-- 4.1: the Bell polynomials commute with changes of coefficients. -/
+/-- 4.1: the Bell polynomials commute with changes of coefficients. Proved API. -/
 theorem map_partialBell {S : Type*} [CommSemiring S] (f : R →+* S) (n k : ℕ) :
     map f (partialBell R n k) = partialBell S n k := by
-  sorry
+  simp [partialBell]
 
 end Bell
 
@@ -491,24 +591,34 @@ theorem partialBell_eq_sum_partition (n k : ℕ) :
   sorry
 
 /-- 4.3: **homogeneity** (Comtet, Theorem 3.3A, p. 134): `B_{n,k}` is homogeneous of degree
-`k`. -/
+`k`. Proved API. -/
 theorem isHomogeneous_partialBell (n k : ℕ) : (partialBell R n k).IsHomogeneous k := by
-  sorry
+  refine IsHomogeneous.sum _ _ _ fun P hP => ?_
+  have := IsHomogeneous.prod P.parts (fun B => (X B.card : MvPolynomial ℕ R)) (fun _ => 1)
+    (fun B _ => isHomogeneous_X R _)
+  simpa [(Finset.mem_filter.mp hP).2] using this
 
 /-- 4.3: **weight** (Comtet, Theorem 3.3A, p. 134): `B_{n,k}` is weighted homogeneous of weight
-`n` when `xᵢ` has weight `i`. -/
+`n` when `xᵢ` has weight `i`. Proved API. -/
 theorem isWeightedHomogeneous_partialBell (n k : ℕ) :
     (partialBell R n k).IsWeightedHomogeneous (fun i : ℕ ↦ i) n := by
-  sorry
+  refine IsWeightedHomogeneous.sum _ _ _ fun P hP => ?_
+  have := IsWeightedHomogeneous.prod P.parts (fun B => (X B.card : MvPolynomial ℕ R))
+    (fun B => B.card) (w := fun i : ℕ => i) (fun B _ => isWeightedHomogeneous_X R _ _)
+  simpa [P.sum_card_parts] using this
 
 /-- 4.3: **scaling** (Comtet, p. 135):
-`B_{n,k}(a b x₁, a b² x₂, …) = aᵏ bⁿ B_{n,k}(x₁, x₂, …)`. -/
+`B_{n,k}(a b x₁, a b² x₂, …) = aᵏ bⁿ B_{n,k}(x₁, x₂, …)`. Proved API. -/
 theorem eval_partialBell_mul_pow (a b : R) (x : ℕ → R) (n k : ℕ) :
     eval (fun i ↦ a * b ^ i * x i) (partialBell R n k) =
       a ^ k * b ^ n * eval x (partialBell R n k) := by
-  sorry
+  simp only [partialBell, map_sum, map_prod, eval_X, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun P hP => ?_
+  rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, Finset.prod_const,
+    Finset.prod_pow_eq_pow_sum, P.sum_card_parts, (Finset.mem_filter.mp hP).2]
+  simp
 
-/-- 4.4: **the recurrence** (Charalambides, Theorem 11.2(b), (11.11), p. 415), by removing the
+/-- 4.4: **the recurrence** (Charalambides, Theorem 11.2(b), (11.11), pp. 414–415), by removing the
 block of the last element: `B_{n+1,k+1} = ∑ᵣ (n choose r) x_{r+1} B_{n-r,k}`. -/
 theorem partialBell_succ_succ (n k : ℕ) :
     partialBell R (n + 1) (k + 1) =
@@ -517,10 +627,14 @@ theorem partialBell_succ_succ (n k : ℕ) :
   sorry
 
 /-- 4.5: the complete Bell polynomial evaluated at `c` is the block-product sum of
-ExponentialFormulaAndLabelledStructures 1.1. -/
+ExponentialFormulaAndLabelledStructures 1.1. Proved API. -/
 theorem eval_completeBell (c : ℕ → R) (n : ℕ) :
     eval c (completeBell R n) = blockProductSum c n := by
-  sorry
+  simp only [completeBell, partialBell, blockProductSum, map_sum, map_prod, eval_X]
+  rw [← Finset.sum_fiberwise_of_maps_to
+    (g := fun P : Finpartition (univ : Finset (Fin n)) => P.parts.card) (t := range (n + 1))]
+  intro P _
+  simpa [Nat.lt_succ_iff] using P.card_parts_le_card
 
 /-- 4.5: **the binomial convolution**: `Yₙ(x + y) = ∑ₖ (n choose k) Yₖ(x) Y_{n-k}(y)`. -/
 theorem eval_completeBell_add (x y : ℕ → R) (n : ℕ) :
@@ -532,6 +646,11 @@ theorem eval_completeBell_add (x y : ℕ → R) (n : ℕ) :
 end Bell
 
 end MvPolynomial
+
+-- Supplier declarations that the README names in this layer and that no statement here uses.
+#check @Multiset.bell_eq
+#check @MvPolynomial.map_injective
+#check @Nat.bell
 
 /-! ## Layer 5: Faà di Bruno and cumulants -/
 
@@ -585,6 +704,14 @@ theorem egf_eq_subst_exp_iff (μ κ : ℕ → A) (hμ : μ 0 = 1) (hκ : κ 0 = 
       ∀ n, 1 ≤ n → κ n = ∑ k ∈ Icc 1 n,
         (-1) ^ (k - 1) * ((k - 1).factorial : A) * eval μ (MvPolynomial.partialBell A n k) := by
   sorry
+
+-- Supplier declarations that the README names in this layer and that no statement here uses.
+#check @PowerSeries.map_subst
+#check @PowerSeries.log
+#check @PowerSeries.coeff_log
+#check @PowerSeries.subst_exp_logOf
+#check @PowerSeries.logOf_subst_exp
+#check @PowerSeries.exp_pow_eq_rescale_exp
 
 end FaaDiBruno
 
@@ -644,10 +771,12 @@ def toExpMatrix (x : RiordanGroup A) : Matrix ℕ ℕ A :=
   expRiordanArray x.d x.h
 
 /-- 6.3: **the exponential Riordan group** (Shapiro et al., p. 125): the exponential matrix of a
-product is the product of the exponential matrices. -/
+product is the product of the exponential matrices. Proved corollary of
+`sum_expRiordanArray_mul_expRiordanArray` (6.2). -/
 theorem toExpMatrix_mul (x y : RiordanGroup A) (n k : ℕ) :
     (x * y).toExpMatrix n k = ∑ j ∈ range (n + 1), x.toExpMatrix n j * y.toExpMatrix j k := by
-  sorry
+  simp only [toExpMatrix, d_mul, h_mul]
+  exact (sum_expRiordanArray_mul_expRiordanArray _ _ _ x.constantCoeff_h n k).symm
 
 /-- 6.3: the exponential matrix of the identity is the identity matrix. -/
 theorem toExpMatrix_one : (1 : RiordanGroup A).toExpMatrix = 1 := by
@@ -671,63 +800,30 @@ theorem expRiordanArray_exp_X (n k : ℕ) :
     expRiordanArray (exp A) X n k = (n.choose k : A) := by
   sorry
 
+/-- 6.4: **the Stirling array of the second kind** (Shapiro et al., p. 154): `[1, eᵗ - 1]` has
+entries `S(n, k)`. -/
+theorem expRiordanArray_one_exp_sub_one (n k : ℕ) :
+    expRiordanArray 1 (exp A - 1) n k = (Nat.stirlingSecond n k : A) := by
+  sorry
+
+/-- 6.4: **the Stirling array of the first kind**: `[1, log(1/(1 - t))]` has entries `[n k]`, the
+unsigned form of the array `[1, log(1 + t)]` of Shapiro et al., pp. 153–154. Here
+`log(1/(1 - t))` is `logOf (mk 1)`. -/
+theorem expRiordanArray_one_logOf_mk_one (n k : ℕ) :
+    expRiordanArray 1 (logOf (PowerSeries.mk 1 : A⟦X⟧)) n k = (Nat.stirlingFirst n k : A) := by
+  sorry
+
+/-- 6.4: **the Bell matrix**: if `g(0) = 0`, then `[1, g]` has entries `B_{n,k}(g₁, g₂, …)` with
+`gₘ = m! [tᵐ] g`. -/
+theorem expRiordanArray_one_eq_eval_partialBell {g : A⟦X⟧} (hg : constantCoeff g = 0) (n k : ℕ) :
+    expRiordanArray 1 g n k =
+      MvPolynomial.eval (fun m ↦ (m.factorial : A) * coeff m g)
+        (MvPolynomial.partialBell A n k) := by
+  sorry
+
+-- Supplier declarations that the README names in this layer and that no statement here uses.
+#check @PowerSeries.coeff_exp
+
 end Exponential
 
 end TauCetiRoadmap.BellPolynomialsAndRiordanArrays
-
-/-! ## Supplier declarations named in the README -/
-
-#check @MulEquiv.inv'
-#check @MonoidHom.normal_ker
-#check @MvPolynomial.eval
-#check @MvPolynomial.map
-#check @MvPolynomial.map_injective
-#check @PowerSeries.map
-#check @PowerSeries.map_subst
-#check @Multiset.bell
-#check @Multiset.bell_eq
-#check @Nat.stirlingFirst
-#check @Nat.stirlingSecond
-#check @Nat.bell
-#check @PowerSeries.HasSubst.of_constantCoeff_zero'
-#check @PowerSeries.coeff_exp
-#check @PowerSeries.coeff_log
-#check @PowerSeries.coeff_mul
-#check @PowerSeries.coeff_subst'
-#check @PowerSeries.coeff_subst_finite'
-#check @PowerSeries.exp
-#check @PowerSeries.exp_pow_eq_rescale_exp
-#check @PowerSeries.isUnit_iff_constantCoeff
-#check @PowerSeries.X_pow_dvd_iff
-#check @PowerSeries.mk_one_pow_eq_mk_choose_add
-#check @PowerSeries.log
-#check @PowerSeries.logOf
-#check @PowerSeries.logOf_subst_exp
-#check @PowerSeries.subst
-#check @PowerSeries.subst_comp_subst_apply
-#check @PowerSeries.subst_exp_logOf
-#check @PowerSeries.subst_mul
-#check @PowerSeries.subst_pow
-#check @PowerSeries.substInvOfIsUnit
-#check @PowerSeries.coeff_one_substInvOfIsUnit
-#check @PowerSeries.subst_substInvOfIsUnit_left
-#check @PowerSeries.subst_substInvOfIsUnit_right
-#check @PowerSeries.eq_subst_substInvOfIsUnit_of_subst_eq
-#check @SemidirectProduct
-#check @SemidirectProduct.inl
-#check @SemidirectProduct.inr
-#check @SemidirectProduct.rightHom
-#check @SemidirectProduct.inl_left_mul_inr_right
-#check @SemidirectProduct.inl_injective
-#check @SemidirectProduct.range_inl_eq_ker_rightHom
-#check @TauCeti.FormalCoordinate
-#check @TauCeti.FormalCoordinate.subst_subst
-#check @TauCeti.FormalCoordinate.substAlgEquiv
-#check @TauCeti.FormalCoordinate.substAlgEquiv_mul
-#check @TauCeti.FormalCoordinate.toPowerSeries_inv
-#check @TauCeti.FormalCoordinate.toPowerSeries_mul
-#check @Finpartition
-#check @Nat.Partition
-#check @MvPolynomial.IsHomogeneous
-#check @MvPolynomial.IsWeightedHomogeneous
-#check @Matrix.submatrix
