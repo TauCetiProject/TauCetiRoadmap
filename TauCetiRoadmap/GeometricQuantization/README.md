@@ -919,6 +919,8 @@ Layers 1–4 and the named density, projective and theta suppliers.
 
 ## Layer 6: Equivariant distributions and chamber multiplicities (Q5)
 
+<a id="61-the-geometric-character-and-moment-map"></a>
+
 ### 6.1 The geometric character and momentum map
 
 Let a compact torus T act holomorphically and Hamiltonianly on a compact

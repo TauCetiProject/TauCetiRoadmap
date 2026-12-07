@@ -321,7 +321,11 @@ LieGroups Layers 1, 2 and 6, Tau Ceti's Weyl chambers, momentum maps, tangent re
 polar complex structure and weight model, HamiltonianReduction R3.1,
 HopfRinow Layers 1 and 4, HeegaardFloer §4.1 and GeometricTopology Layer 1.
 
+<a id="layer-2-morsebott-and-moment-map-topology"></a>
+
 ## Layer 2: Morse–Bott and momentum map topology
+
+<a id="21-moment-components-and-equivariant-perfection"></a>
 
 ### 2.1 Momentum components and equivariant perfection
 
@@ -511,6 +515,8 @@ this section's application. *Needs:* HamiltonianReduction R2; Layer 3.1; Tau Cet
 `LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_iff` and
 `TauCeti.mem_convexHull_range_comp_perm_iff`;
 Mathlib `Matrix.unitaryGroup` and `convexHull`.
+
+<a id="33-the-word121-bottsamelson-moment-polygon"></a>
 
 ### 3.3 The word121 Bott–Samelson momentum polygon
 
@@ -1135,7 +1141,7 @@ Cannas da Silva, [*Lectures on Symplectic Geometry*](https://people.math.ethz.ch
 Guillemin–Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67 (1982), 491–513;
 Kirwan, *Convexity properties of the moment mapping III*, Invent. Math. 77 (1984), 547–552;
 Lerman–Meinrenken–Tolman–Woodward, *Non-abelian convexity by symplectic cuts*, Topology 37
-(1998), 245–259; Lerman, *Gradient flow of the norm squared of a momentum map*, Enseign. Math.
+(1998), 245–259; Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math.
 51 (2005), 117–127;
 Kirwan, *Cohomology of quotients in symplectic and algebraic geometry*, Princeton (1984);
 Duistermaat–Heckman, *On the variation in the cohomology of the symplectic form of the reduced phase

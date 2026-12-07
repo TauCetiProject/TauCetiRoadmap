@@ -1689,6 +1689,8 @@ PolarDecomposition PD-A50–A53.
 - n = 0: the empty matrix has the empty spectrum and satisfies every zero-sum
   condition; n = 1: the spectrum of (a) is (a).
 
+<a id="72-flag-orbits-moment-maps-and-the-segre-comparison"></a>
+
 ### 7.2 Flag orbits, momentum maps and the Segre comparison
 
 For an integral dominant λ form the compact flag orbit of the highest-weight
@@ -1744,6 +1746,8 @@ ClassicalGroups Layer 3.
 - The Segre image of three points is a point of P(Vλ⊗Vμ⊗Vν) whose momentum map
   is the sum of the three spectra realized as Hermitian matrices: for
   diagonal highest lines it is diag(λ) + diag(μ) + diag(ν).
+
+<a id="73-the-invariant-to-moment-zero-bridge"></a>
 
 ### 7.3 The invariant-to-momentum-zero bridge
 

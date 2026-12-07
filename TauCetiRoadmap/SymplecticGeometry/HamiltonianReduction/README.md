@@ -103,6 +103,8 @@ realises ends with a line *In Tau Ceti:* naming the declarations that realise it
    declaration of Tau Ceti, of Mathlib or of `Suggested.lean`, except a carrier attributed in the same
    sentence to the roadmap that proposes it, such as ComplexKahlerGeometry's `BundleSobolev E s`.
 
+<a id="r1-smooth-actions-moment-maps-and-equivariance"></a>
+
 ## R1: smooth actions, momentum maps and equivariance
 
 This layer builds the momentum map theory of a smooth action of a Lie group on a symplectic manifold:
@@ -168,6 +170,8 @@ statement of Tau Ceti's `finrank_orbitTangent_add_finrank_isotropy` read at the 
   isotropy at the poles.
 - For `SO(3)` acting on `S²` every orbit map has rank 2, while for `SO(3)` acting on `ℝ³` the orbit map
   of the origin has rank 0: the rank is constant along each orbit, not on `M`.
+
+<a id="r13-moment-maps-and-their-operations"></a>
 
 ### R1.3 Momentum maps and their operations
 
@@ -863,6 +867,8 @@ not be an embedding and its image need not be closed; nothing below assumes eith
   of a nonzero nilpotent element is one half of the punctured nilpotent cone `{det = 0, X ≠ 0}`; its
   closure contains `0`, so the image of `ι_ν` is not closed in `𝔤*`, and closedness cannot be part of
   the construction.
+
+<a id="r22-the-kirillovkostantsouriau-form-and-the-orbit-moment-map"></a>
 
 ### R2.2 The Kirillov–Kostant–Souriau form and the orbit momentum map
 
@@ -1757,6 +1763,8 @@ infinite-dimensional space of connections; every statement here carries its own 
 hypotheses. The symplectic form and the curvature momentum map of §R5.1 are Atiyah and Bott's
 (Meinrenken, Theorem 7.46, p. 98, for the trivial bundle, with the gauge action of §R5.1; Cannas da
 Silva, §§25.3–25.4, pp. 158–159, for a principal bundle).
+
+<a id="r51-the-affine-space-of-connections-and-its-moment-map"></a>
 
 ### R5.1 The affine space of connections and its momentum map
 

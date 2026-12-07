@@ -1773,7 +1773,7 @@ the sections cited are what remains: the groupoid-level and smooth statements bu
   belong to their own theories (§§6.2, 7.5).
 
 **Owned elsewhere and applying this roadmap.** HamiltonianReduction R3 owns its possibly
-ineffective Hamiltonian level presentation, its restricted symplectic form, its momentum, kernel and
+ineffective Hamiltonian level presentation, its restricted symplectic form, its momentum map, kernel and
 descent application, and their identification with the action presentation of §1.4 and the
 invariant forms of §4.2. ConvexityToric Layer 4 owns its level principal torus bundle, its effective
 and ineffective Duistermaat–Heckman, reduced-volume and character–Chern normalization applications

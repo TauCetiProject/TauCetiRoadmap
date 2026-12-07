@@ -1995,6 +1995,8 @@ structure to the cotangent sheaf. On affine ordinary charts verify agreement wit
 
 *Needs:* Mathlib `LieRinehartAlgebra`, `KaehlerDifferential`; §1.1; §5.2.
 
+<a id="72-the-affine-poisson-bracket-moment-map-and-hamiltonian-reduction-f72"></a>
+
 ### 7.2 The affine Poisson bracket, momentum map and Hamiltonian reduction (F7.2)
 
 Choose a nondegenerate invariant form `κ` on the finite semisimple algebra; for the dual-group
