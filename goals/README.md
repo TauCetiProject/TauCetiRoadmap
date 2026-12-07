@@ -81,9 +81,8 @@ items file or an umbrella's target list, is carried into every list that contain
 that record different state for one section fail the check; change such a record in every list
 that has it. A worker key, an item's area heading and slug, names one section across the lists, and
 a section has one key in all of them: the check fails on a slug that names two different sections
-under one area heading in two lists, and on a section that two lists name differently. An active
-roadmap's slugs start with its directory's name, as an umbrella's do, even when its
-`metadata.toml` sets an id; an archived roadmap's start with its id.
+under one area heading in two lists, and on a section that two lists name differently. Every list,
+an umbrella's included, starts a slug with the roadmap's id, which archival keeps.
 
 ## An example
 

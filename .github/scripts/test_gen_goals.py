@@ -483,8 +483,8 @@ substitution; Alpha §1.2 for the topology.
 
     def test_a_section_has_one_key_in_every_list(self) -> None:
         # the active roadmap Alpha has the id StableAlpha: an umbrella rooted at its area and a goal rooted at
-        # StableAlpha give its sections the same key, `Alpha.1.1` under `## Alpha`; a list that names a section
-        # under another key fails the check
+        # StableAlpha give its sections the same key, `StableAlpha.1.1` under `## Alpha`; a list that names a
+        # section under another key fails the check
         alpha = "# Roadmap: alpha\n\n### 1.1 First\n"
         root = self.tree("stable", {"Alpha": alpha}, goals={"G": goal(("StableAlpha", None))},
                          metadata={"TauCetiRoadmap/Alpha": 'topic = "math.NT"\nid = "StableAlpha"\n'})
@@ -493,16 +493,28 @@ substitution; Alpha §1.2 for the topology.
         tree = gg.GoalTree(root)
         g = gg.GoalFile(tree, root / "goals" / "G.toml")
         umbrella = gg.gu.Goal(tree, root / "umbrellas" / "U.toml", {"root": "Alpha"})
-        self.assertEqual(list(g.closure.slug.values()), ["Alpha.1.1"])
-        self.assertEqual(list(umbrella.slug.values()), ["Alpha.1.1"])
+        self.assertEqual(list(g.closure.slug.values()), ["StableAlpha.1.1"])
+        self.assertEqual(list(umbrella.slug.values()), ["StableAlpha.1.1"])
         lists = [("umbrellas/U-targets.md", umbrella, lambda u: u.roadmap.area),
                  ("goals/G-items.md", g.closure, g.closure.area_of)]
         self.assertEqual(gg.shared_state(lists), [])
         lists[1] = ("goals/G-items.md", g.closure, lambda u: "Elsewhere")
         self.assertEqual(gg.shared_state(lists), [
-            "the worker keys of TauCetiRoadmap/Alpha/README.md:3 differ: `Alpha.1.1` under `## Alpha` (in "
-            "umbrellas/U-targets.md) and `Alpha.1.1` under `## Elsewhere` (in goals/G-items.md); a section must "
-            "have one key in every list"])
+            "the worker keys of TauCetiRoadmap/Alpha/README.md:3 differ: `StableAlpha.1.1` under `## Alpha` (in "
+            "umbrellas/U-targets.md) and `StableAlpha.1.1` under `## Elsewhere` (in goals/G-items.md); a section "
+            "must have one key in every list"])
+
+    def test_an_active_roadmap_with_an_id_beside_its_archived_namesake(self) -> None:
+        # the archived Lattices keeps its default id; the active one of the same directory name sets
+        # NewLattices: a goal naming both by path, and gen_umbrella.py over the active one, key each by its id
+        goals = {"Both": goal(("Completed/Lattices", ["1.1"]), ("TauCetiRoadmap/Lattices", ["1.1"]))}
+        root = self.tree("namesake", {**SUPPLIERS, "Lattices": LATTICES_NEW}, {"Lattices": LATTICES_OLD}, goals,
+                         {"TauCetiRoadmap/Lattices": 'topic = "math.NT"\nid = "NewLattices"\n'})
+        self.assertEqual({s: (i["area"], i["mark"]) for s, i in self.items(self.generate(root, "Both")).items()},
+                         {"NewLattices.1.1": ("Lattices", " "), "Lattices.1.1": ("Completed/Lattices", "x")})
+        umbrella = gg.gu.Goal(gg.gu.Tree(root), root / "umbrellas" / "U.toml", {"root": "Lattices"})
+        self.assertEqual(sorted(umbrella.slug.values()),
+                         ["Alpha.1.1", "Alpha.1.2", "NewLattices.1.1", "NewLattices.1.2"])
 
     def test_one_state_per_section_across_lists(self) -> None:
         # goals A and B both contain Alpha.1.1 and an umbrella does too: `partial: #17`, recorded in A, is
