@@ -15,15 +15,17 @@ The headline theorems are these.
   common positive definite scale, with `p ≤ ν` and `q ≥ 1`, then `det E / det (E + H)` has the
   law `Λ(p, ν, q)`. In the linear model with means in `L₀`, `p + dim L ≤ N` and
   `dim L₀ < dim L`, Wilks' statistic has the law `Λ(p, N − dim L, dim L − dim L₀)`, whatever the
-  scale and the mean; in the one-way layout with `k ≥ 2` nonempty groups and a common mean it has
-  the law `Λ(p, N − k, k − 1)`.
+  positive definite scale and the mean; in the one-way layout with `k ≥ 2` nonempty groups, a
+  common mean and a positive definite scale it has the law `Λ(p, N − k, k − 1)`.
 - *Likelihood ratio.* When `E` is positive definite, the Gaussian likelihood attains its maximum
   under each model, and the ratio of the maximum under `L₀` to the maximum under `L` is
   `Λ^(N/2)`.
 - *Symmetry and exact `F` laws.* For `p, q ≥ 1`, `Λ(p, ν, q) = Λ(q, ν + q − p, p)`. If `q = 1`
   then `((ν − p + 1)/p)(1 − Λ)/Λ` has Snedecor's law `F(p, ν − p + 1)`; if `q = 2` then
-  `((ν − p + 1)/p)(1 − √Λ)/√Λ` has law `F(2p, 2(ν − p + 1))` (both for `1 ≤ p ≤ ν`); the cases
-  `p = 1` and `p = 2` are the same statements with `p` and `q` exchanged.
+  `((ν − p + 1)/p)(1 − √Λ)/√Λ` has law `F(2p, 2(ν − p + 1))` (both for `1 ≤ p ≤ ν`). If `p = 1`
+  then `(ν/q)(1 − Λ)/Λ` has law `F(q, ν)`; if `p = 2` then `((ν − 1)/q)(1 − √Λ)/√Λ` has law
+  `F(2q, 2(ν − 1))` (both for `q ≥ 1` and `ν ≥ p`). These two follow from the first two by the
+  symmetry, which also replaces `ν` by `ν + q − p`.
 
 The Wishart laws, their congruence property, the projection laws of a standard Gaussian vector and
 the beta, gamma and Snedecor laws come from Tau Ceti. GaussianLinearModels is the case `p = 1`:
@@ -533,10 +535,9 @@ Box's expansion; the noncentral law of `Λ` under alternatives; the Pillai, Lawl
 Roy statistics (Marden, (7.38)) and their agreement with `Λ` when `min(p, q) = 1`; the growth-curve
 model.
 
-Prior formal work. Pinned Mathlib and Tau Ceti, Tau Ceti's current main, the roadmaps on main and
-the open roadmaps state no Wilks' law, no multivariate analysis of variance and no likelihood
-ratio of the multivariate linear model. One public Lean library, without `sorry` in the file
-named and not a dependency of Tau Ceti, proves special cases:
+Prior formal work. The pinned Mathlib and Tau Ceti state no Wilks' law, no multivariate analysis
+of variance and no likelihood ratio of the multivariate linear model. One public Lean library,
+without `sorry` in the file named and not a dependency of Tau Ceti, proves special cases:
 
 - google-deepmind/formal-papers (commit `91adefe64`), file
   `PaperLib/Probability/RandomMatrix/StiefelBetaOverlap.lean`:

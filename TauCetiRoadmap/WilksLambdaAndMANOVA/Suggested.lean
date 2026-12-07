@@ -31,7 +31,7 @@ open scoped RealInnerProductSpace
 
 namespace TauCetiRoadmap.WilksLambdaAndMANOVA
 
-/-! ## Definitions -/
+/-! ## Layer 1: sums of squares and products -/
 
 section Definitions
 
