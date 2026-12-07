@@ -64,9 +64,10 @@ Layers 0 and 1 are independent of each other. Layer 2 needs Layer 0 for the pres
 §1.1 for its coefficients. Layer 3 is the core: it needs Layers 0–2 and carries the load-bearing
 combinatorics (§§3.2–3.3). Layer 4 needs Layer 3 and the tilting theory of
 QuantumGroupsAtRootsOfUnity. Layer 5 needs Layers 2 and 3, and Layer 4 only for the braiding (§5.5).
-Layers 6–9 each need Layer 0 and the representation-theoretic suppliers; Layer 6 also uses Layers 2
-and 5, Layer 7 uses Layers 2 and 3 for the `A₂` comparison, and Layer 8 uses the Temperley–Lieb category
-and Layer 7 for its Checks. Within each layer the subsections are in build order.
+Layers 6–9 each need Layer 0 and the representation-theoretic suppliers; Layer 6 also uses
+Layers 2, 3 and 5, Layer 7 uses Layers 2 and 3 for the `A₂` comparison, and Layer 8 uses the
+Temperley–Lieb category and Layer 7 for its Checks. Within each layer the subsections are in
+build order.
 
 ## Conventions
 
@@ -97,6 +98,18 @@ and Layer 7 for its Checks. Within each layer the subsections are in build order
 - **Representation categories.** For a field `k` and `q ∈ kˣ`, `Rep_q(G)` and `Tilt_q(G)` are
   QuantumGroupsAtRootsOfUnity 1.1 and Layer 8, with the pivotal element `g = K_(−2ρ)` of its
   Conventions. `Δ(λ)` and `∇(λ)` are its Weyl and dual Weyl modules (1.3, 1.4).
+- **Twisted pivotal structures.** For a character `χ : X → kˣ` trivial on the root lattice, the
+  map acting on every weight space `M_μ` by `χ(μ)` is a monoidal natural automorphism of the
+  identity of `Rep_q(G)` (it is `U_k`-linear because `χ(αᵢ) = 1`). Its action on the pivotal
+  structure of `g` (`TauCeti.PivotalCategory.instMulAction`, which precomposes the components) is
+  the pivotal structure of `g` **twisted by `χ`**; it multiplies the dimension of `Δ(λ)` by
+  `χ(λ)`, and the Frobenius–Schur indicator of a self-dual simple `L(λ)` by `χ(λ) = ±1`.
+  Snyder–Tingley's ribbon element (their Theorem 5.2) gives the twist by
+  `χ_ST(μ) = (−1)^⟨μ, 2ρ^∨⟩`, where `2ρ^∨` is the sum of the positive coroots (the scalar by which
+  `X²C` acts in their proof of Theorem 5.2; Bodish–Elias–Rose–Tatham §2.2). For `SL_n`,
+  `χ_ST(ωₖ) = (−1)^(k(n−k))`, which for `SL₂` is `λ ↦ (−1)^⟨λ,h⟩`; for `Sp_2n` (Layer 8),
+  `χ_ST(μ) = (−1)^(μ₁ + ⋯ + μₙ)`; for `B₂ = C₂` it is `−1` on the four-dimensional and `1` on the
+  five-dimensional fundamental representation; for `A₂` and `G₂` it is trivial.
 - **Fields of the sources.** Cautis–Kamnitzer–Morrison, Tubbenhauer–Vaz–Wedrich,
   Bodish–Elias–Rose–Tatham and Sartori–Tubbenhauer work over `ℂ(q)` (Sartori–Tubbenhauer's type
   `BD` webs over `ℂ(q)[z^(±1)]`); §§5.1–5.4 and 6.2 and Layers 8 and 9 state their results over
@@ -244,10 +257,11 @@ Mathlib `CategoryTheory.Free`, monoidal and linear categories, Hopf algebras; Ta
 
 ### 1.1 Quantum binomials in `δ`
 
-Define `[m choose k] ∈ ℤ[δ]` for `m ∈ ℤ`, `k ∈ ℕ` by
+Define `[m choose k] ∈ ℤ[δ]` for `m, k ∈ ℤ`: for `k ≥ 0` by
 `[m choose k] = [m][m−1]⋯[m−k+1] / [k]!`, proving that the quotient is a unique polynomial in `δ`
-(`existsUnique_deltaBinomial`; Elias, Definition 2.3), with `[m choose k] = 0` for `k < 0` by convention and `[m choose 0] = 1`. Prove
-that under `δ ↦ v + v⁻¹` it maps to QuantumEnvelopingAlgebras 0.3's `signedGaussian m k`; the
+(`existsUnique_deltaBinomial`; Elias, Definition 2.3), so that `[m choose 0] = 1`, and
+`[m choose k] = 0` for `k < 0` by convention (Elias, ibid.). Prove that for `k ≥ 0` under
+`δ ↦ v + v⁻¹` it maps to QuantumEnvelopingAlgebras 0.3's `signedGaussian m k`; the
 Pascal recursion; and, for `0 ≤ k ≤ m`, the symmetry `[m choose k] = [m choose m−k]`.
 
 *Needs:* Tau Ceti `TauCeti.qInt`, `TauCeti.qInt_add_inv_eq_laurentEval`; QuantumEnvelopingAlgebras
@@ -495,11 +509,11 @@ by `χ(ωₖ)`, and the Check below shows that the oriented circles already have
 
 ### 3.2 Light ladders and double ladders
 
-Fix for each dominant `SL_n` weight `λ` a reduced word `x_λ` with `wt(x_λ) = λ`. For a word `w` and
-a minuscule path `e ∈ E(w, λ)`, construct Elias's light ladder `LL_(w,e) : w → x_λ`
-(Definitions 2.36 and following, built from elementary light ladders and neutral ladders), its
-mirror `LL̄`, and the double ladders `LL̄_(y,f) ∘ LL_(w,e)` (Definition 2.37). Prove, over every
-`ℤ[δ]`-algebra `R`:
+Fix for each dominant `SL_n` weight `λ` an upward word `x_λ`, a sequence of fundamental weights,
+with `wt(x_λ) = λ` (Elias, Definition 2.37). For a word `w` and a minuscule path
+`e ∈ E(w, λ)`, construct Elias's light ladder `LL_(w,e) : w → x_λ` (Definitions 2.36 and
+following, built from elementary light ladders and neutral ladders), its mirror `LL̄`, and the
+double ladders `LL̄_(y,f) ∘ LL_(w,e)` (Definition 2.37). Prove, over every `ℤ[δ]`-algebra `R`:
 
 - **Spanning** (Elias, Theorem 2.39, the strong double ladder theorem): every hom space of
   `Sp^+_R(SL_n)` is spanned by double ladders. The route is the filtration by `I_(≤λ)` and
@@ -729,9 +743,8 @@ generating objects `1, …, N`, merges and splits, and the upward relations of �
 square switch, associativity), with labels `> N` set to zero; equivalently, Foams 0.9's
 structural web diagrams `WebDiagram s t` on positive words with natural labels, linearized over
 `R` and quotiented by these relations. Without tags, the label `N` stands for the determinant
-representation, which is invertible in `Rep_q(GL_N)`. Prove that `Web_R(GL_N)` is
-Tubbenhauer–Vaz–Wedrich's exterior web category `N-Web_g` (Definition 2.7, which their Remark 2.8
-identifies with Cautis–Kamnitzer–Morrison's category without tags and downward arrows), and that
+representation, which is invertible in `Rep_q(GL_N)`. Over `ℚ(v)`, §6.2 identifies
+`Web_(ℚ(v))(GL_N)` with Tubbenhauer–Vaz–Wedrich's exterior web category `N-Web_g`. Prove that
 every morphism of `Sp^+_R(SL_N)` between upward words `w` and `y` is a linear combination of
 images, under the evident functor `Web_R(GL_N) ⥤ Sp^+_R(SL_N)` (the label `N` to the empty word),
 of morphisms of `Web_R(GL_N)` between words obtained from `w` and `y` by inserting labels `N`
@@ -747,26 +760,30 @@ of morphisms of `Web_R(GL_N)` between words obtained from `w` and `y` by inserti
 
 ### 6.2 Super webs and the presentation theorem
 
-Define Tubbenhauer–Vaz–Wedrich's category `N-Web_gr` of webs with exterior (green) and symmetric
-(red) edges over `ℚ(v)` (their Definitions 2.1, 2.3 and 2.5: the exterior relations kill green
-edges labelled `> N`) and its monochromatic subcategories `N-Web_g` and `N-Web_r`
-(Definition 2.7). Prove:
+Define Tubbenhauer–Vaz–Wedrich's green–red web category `∞-Web_gr` of webs with exterior (green)
+and symmetric (red) edges over `ℚ(v)` (their Definitions 2.1 and 2.3), its quotient `N-Web_gr` by
+the exterior relations, which kill green edges labelled `> N` (Definition 2.5), and the
+monochromatic subcategories `N-Web_g` and `N-Web_r` of `N-Web_gr` (Definition 2.7). Prove:
 
-- the monochromatic subcategories are full (their Proposition 2.15, Corollary 2.16);
+- the monochromatic subcategories are full (their Proposition 2.15), and colouring webs green is
+  an equivalence of monoidal categories from `Web_(ℚ(v))(GL_N)` of §6.1 onto `N-Web_g` (their
+  Corollary 2.16 with Remark 2.8; its faithfulness is their Lemma 3.13, which deduces it from
+  Cautis–Kamnitzer–Morrison's Theorem 3.3.1, §3.3);
 - super `q`-Howe duality (their Theorem 3.6) between `U_q(gl_N)` and `U_q(gl(m|m'))` on
-  `Λ_q(ℂ^N ⊗ ℂ^(m|m'))`;
+  `Λ_q(ℚ(v)^N ⊗ ℚ(v)^(m|m'))`;
 - the presentation theorem: `Γ : Mat(N-Web_gr) ⥤ Rep_q(gl_N)^(Λ,S)`, onto the full subcategory
   generated by the `Λ^k_q` and `S^l_q`, is an equivalence of braided monoidal categories over
   `ℚ(v)` (their Theorem 3.20), with the pivotal extension using downward edges of their
   Remark 3.21;
-- stabilization: for large `N` the functors stabilize to an equivalence with the Hecke category
-  `Mat(Ȟ)` of idempotent-truncated Iwahori–Hecke algebras (their Theorem 3.22).
+- stabilization: for large `N` the functors `Γ` stabilize to an equivalence
+  `Mat(∞-Web_gr) ≌ Mat(Ȟ)` of braided monoidal categories, where `Ȟ` is the Hecke category of
+  idempotent-truncated Iwahori–Hecke algebras (their Theorem 3.22).
 
 Restricted to green edges, the presentation theorem is the `GL_N` analogue of Cautis–Kamnitzer–
 Morrison's theorem.
 
-*Needs:* §§5.1–5.4, 6.1; QuantumEnvelopingAlgebras 5.3 for `gl_N`; QuantumGroupsAtRootsOfUnity 2.2,
-3.2; the type `A` Hecke algebra of TypeAHeckeAlgebras.
+*Needs:* §§3.3, 5.1–5.4, 6.1; QuantumEnvelopingAlgebras 5.3 for `gl_N`;
+QuantumGroupsAtRootsOfUnity 2.2, 3.2; the type `A` Hecke algebra of TypeAHeckeAlgebras.
 
 **Checks.**
 
@@ -777,8 +794,8 @@ Morrison's theorem.
 
 ### Dependencies
 
-Layers 0, 2 and 5; Foams 0.9; QuantumEnvelopingAlgebras 5.3; QuantumGroupsAtRootsOfUnity 2.2, 3.2;
-TypeAHeckeAlgebras.
+Layers 0, 2, 3 and 5; Foams 0.9; QuantumEnvelopingAlgebras 5.3; QuantumGroupsAtRootsOfUnity 2.2,
+3.2; TypeAHeckeAlgebras.
 
 ## Layer 7: Kuperberg's rank two spiders
 
@@ -839,16 +856,17 @@ representations, with the non-elliptic webs a basis (Kuperberg, Theorem 5.1 for 
 `q = 1` and hence at generic `q`, Theorem 5.3 for the clasped spiders, and Theorems 6.1, 6.9 and
 6.10 for the equality of the number of non-elliptic webs with the dimension of the invariant
 space in types `A₂`, `B₂` and `G₂`). The functor is pivotal for the pivotal structure of `g` in
-types `A₂` and `G₂`, and in type `B₂` for that of Snyder–Tingley's ribbon element, for which the
-four-dimensional representation has Frobenius–Schur indicator `1` as the sign `1` of its
-self-dual generator requires (Bodish–Elias–Rose–Tatham §2.2, which also points to Kuperberg's
-`ℤ/2`-grading serving the same purpose).
+types `A₂` and `G₂`, and in type `B₂` for that of Snyder–Tingley's ribbon element (the twist of
+`g` by `χ_ST`, Conventions), for which the four-dimensional representation has Frobenius–Schur
+indicator `1` as the sign `1` of its self-dual generator requires (Bodish–Elias–Rose–Tatham
+§2.2, which also points to Kuperberg's `ℤ/2`-grading serving the same purpose).
 
 For `A₂`, prove that the `A₂` spider is equivalent to `Sp(SL₃)` (Layer 2), sending the
 source vertex to a merge `(1, 1) → 2` followed by a tag, up to rescaling the two vertices by units
 of `A`, which this target determines.
 
-*Needs:* §§7.1–7.2, 2.1, 3.3; QuantumGroupsAtRootsOfUnity 1.1, 3.2.
+*Needs:* §§7.1–7.2, 2.1, 3.3; QuantumGroupsAtRootsOfUnity 1.1, 3.2; Tau Ceti
+`TauCeti.PivotalCategory.instMulAction`.
 
 **Checks.**
 
@@ -871,20 +889,38 @@ as a linear pivotal presentation: generating objects `1, …, n` (self-dual, wit
 generating morphisms the trivalent vertices `1 ⊗ k → k + 1` and `k ⊗ 1 → k + 1` for
 `1 ≤ k ≤ n − 1` (for `k ≥ 2` the second is not a rotation of the first), and relations the circle value `−[n][2n+2]/[n+1]`, the
 lollipop relation (`= 0`), the bigon value `[k]` (in their normalization), associativity and the
-`HI` relation. Define `FRep(sp_2n)` (their Definition 1.3) as the full subcategory of
-`Rep_q(Sp_2n)` on tensor products of the fundamental representations. Prove their Theorem 1.4:
-the functor `Web(sp_2n) ⥤ FRep(sp_2n)` is an equivalence of `ℚ(v)`-linear ribbon categories, where
-`FRep(sp_2n)` carries the pivotal structure of Snyder–Tingley's ribbon element, for which every
-fundamental representation has Frobenius–Schur indicator `1` (their §2.2), not that of `g` (under
-which `V₁` has indicator `−1`, as in QuantumGroupsAtRootsOfUnity 10.2 for `n = 1`).
+`HI` relation.
 
-*Needs:* §0.3; QuantumGroupsAtRootsOfUnity 1.1, 2.2, 2.3, 3.2.
+Here `Sp_2n` is the simply connected root datum of type `C_n`, `X = ℤⁿ` with simple roots
+`εᵢ − εᵢ₊₁` and `2εₙ`, with their form `(εᵢ, εⱼ) = δᵢⱼ` (their §2.1). For `n ≥ 2` this is
+QuantumGroupsAtRootsOfUnity's normalization, in which the short roots `±εᵢ ± εⱼ` have square
+length `2`. For `n = 1` it is not: the supplier gives the one root `2ε₁` square length `2`, so that
+its `Rep_q(Sp_2)` is `Rep_q(SL₂)`, while under `(ε₁, ε₁) = 1` that root is long, of square length
+`4`, and `U_q(sp_2) ≅ U_(q²)(sl_2)` (their remarks before and after Proposition 2.5). So for `n = 1`
+the category `Rep_q(Sp_2)` below is `Rep_(q²)(SL₂)` in the supplier's normalization.
+
+Define `FRep(sp_2n)` (their Definition 1.3) as the full subcategory of `Rep_q(Sp_2n)` on tensor
+products of the fundamental representations. Prove their Theorem 1.4:
+the functor `Web(sp_2n) ⥤ FRep(sp_2n)` is an equivalence of `ℚ(v)`-linear ribbon categories, where
+`FRep(sp_2n)` carries the pivotal structure of Snyder–Tingley's ribbon element (the twist of `g` by
+`χ_ST`, Conventions), for which every fundamental representation has Frobenius–Schur indicator `1`
+(their §2.2), not that of `g` (under which `V₁` has indicator `−1`, as QuantumGroupsAtRootsOfUnity
+10.2 shows for `SL₂`, the case `n = 1` at the parameter `q²`).
+
+*Needs:* §0.3; QuantumGroupsAtRootsOfUnity 1.1, 2.2, 2.3, 3.2; Tau Ceti
+`TauCeti.PivotalCategory.instMulAction`.
 
 **Checks.**
 
 - `n = 1` (their Proposition 2.5): `Web(sp_2)` is `TL(ℚ(v), −[2]_(q²))`, with circle
   `−[1][4]/[2] = −(q² + q⁻²)`; this is the Temperley–Lieb category of TemperleyLieb §3.1 at the
-  parameter `q²`.
+  parameter `q²`. In `Rep_q(SL₂)` a self-duality of `Δ(ω)` is unique up to rescaling the cup and
+  the cap inversely, so its loop is `−[2]_q = −(q + q⁻¹)` (QuantumGroupsAtRootsOfUnity 10.2), and
+  `q + q⁻¹ ≠ q² + q⁻²` in `ℚ(v)`: at `n = 1` the theorem holds for `Rep_(q²)(SL₂)` and fails for
+  the supplier's `Rep_q(SL₂)`.
+- `n = 2`: the circle `−[2][6]/[3] = −(q⁴ + q² + q⁻² + q⁻⁴)` is `χ_ST(ε₁) = −1` times the
+  `g`-dimension `Σ q^(±(2ρ, εᵢ))` of the four-dimensional representation, with `2ρ = 4ε₁ + 2ε₂`
+  and the form `(εᵢ, εⱼ) = δᵢⱼ`, which for `n = 2` is the supplier's normalization.
 - `n = 2` (their Proposition 2.6): `Web(sp_4)` is equivalent to Kuperberg's `B₂` spider (§7.1)
   with Kuperberg's parameter `q²`.
 
@@ -903,11 +939,19 @@ the coideal property, not monoidal categories.
 ### 9.2 The web categories
 
 Define Sartori–Tubbenhauer's `Web_A` (Definition 2.3, upward `gl` webs, which is `Web(GL_•)` of
-§6.1 with arbitrary labels), the type `BD` web category `Web_D` (Definition 3.2, a
-`Web_A`-module category over `ℚ(v)[z^(±1)]`, theirs over `ℂ_q[z^(±1)]`) and the type `C` web
-category `Web_C` (Definition 4.1), as quotients of upward presentations (§0.3) acted on by `Web_A`.
+§6.1 with arbitrary labels), the type `BD` web category `Web_D` (Definition 3.2, over
+`ℚ(v)[z^(±1)]`, theirs over `ℂ_q[z^(±1)]`) and the type `C` web category `Web_C` (Definition 4.1).
+These are not monoidal but categories on which `Web_A` acts, presented modulo the ideal that the
+relations generate under composition and the action of `Web_A` only (their §3A, after
+Definition 3.1). Each is cut out of a monoidal presentation: adjoin to the upward presentation of
+`Web_A` (§0.3) one generating object `∗`, their generating morphisms mirrored so that `∗` is at
+the left end of source and target, and their relations, and take the full subcategory on the
+words `∗ ⊗ X`, on which `Web_A` acts by `− ⊗ Y`
+(`CategoryTheory.MonoidalCategory.MonoidalRightAction`). No morphism moves `∗` from the left end,
+so on these words the tensor ideal of §0.2 is that one-sided ideal. The action is on the right
+because our coproduct is the opposite of theirs (§9.1); theirs is on the left.
 
-*Needs:* §§0.3, 6.1.
+*Needs:* §§0.2–0.3, 6.1; Mathlib `CategoryTheory.MonoidalCategory.MonoidalRightAction`.
 
 ### 9.3 Presentation functors and Howe dualities
 
@@ -990,6 +1034,9 @@ Sartori–Tubbenhauer, Proposition 7.11, so that the `q`-Brauer algebras embed i
   `Preadditive` and `Linear R` instances and no monoidal structure.
 - `MonoidalCategory`, `MonoidalPreadditive`, `MonoidalLinear`, `Functor.Monoidal`,
   `NatTrans.IsMonoidal`, `ExactPairing`, `RigidCategory`, `BraidedCategory`.
+- `CategoryTheory.MonoidalCategory.MonoidalRightAction`
+  (`Mathlib/CategoryTheory/Monoidal/Action/Basic.lean`): a right action of a monoidal category on
+  a category, for the module categories of §9.2.
 - `CategoryTheory.Mat_`, `CategoryTheory.Idempotents.Karoubi`, `CategoryTheory.Functor.FullyFaithful`.
 - `ModuleCat`, `ModuleCat.restrictScalars`, `ObjectProperty.FullSubcategory`: the full
   subcategories of module categories on which §0.4 builds.
@@ -1006,7 +1053,10 @@ Paths are under `TauCeti/`.
 - `TauCeti.MonoidalIdeal`, `TauCeti.MonoidalQuotient`, `TauCeti.toMonoidalQuotient`, with the
   `MonoidalPreadditive` and `MonoidalLinear` instances on the quotient
   (`CategoryTheory/Monoidal/Envelope/Quotient.lean`).
-- `TauCeti.PivotalCategory` (`CategoryTheory/Monoidal/Pivotal/Basic.lean`).
+- `TauCeti.PivotalCategory` (`CategoryTheory/Monoidal/Pivotal/Basic.lean`), and
+  `TauCeti.PivotalCategory.instMulAction` (`CategoryTheory/Monoidal/Pivotal/Torsor.lean`): the
+  monoidal natural automorphisms of the identity act on pivotal structures by precomposition, for
+  the twisted pivotal structures of the Conventions.
 - `TauCeti.FiniteHopfModuleCat` with `TauCeti.FiniteHopfModuleCat.unitEvalNatIso`
   (`Algebra/Category/FiniteHopfModuleCat/`).
 - `TauCeti.qInt`, `TauCeti.qInt_add_inv_eq_laurentEval`, `TauCeti.laurentQuantumInteger`
@@ -1093,19 +1143,24 @@ Paths are under `TauCeti/`.
   sign correction to Kuperberg's pentagon relation, rule `S₇`).
 - E. Bodish, B. Elias, D. E. V. Rose and L. Tatham, [*Type C webs*
   (arXiv:2103.14997)](https://arxiv.org/abs/2103.14997): Definitions 1.1 and 1.3, Remark 1.2,
-  Theorem 1.4, Propositions 2.5 and 2.6, Remark 3.8, Theorem 5.1.
+  Theorem 1.4, the form and the pivotal structure (§§2.1–2.2), Propositions 2.5 and 2.6 with the
+  remarks around Proposition 2.5, Remark 3.8, Theorem 5.1.
 - N. Snyder and P. Tingley, [*The half-twist for `U_q(g)` representations*
   (arXiv:0810.0084)](https://arxiv.org/abs/0810.0084), Algebra Number Theory 3 (2009), 809–834,
   arXiv numbering: the ribbon element of Theorem 5.2, for which every self-dual irreducible
-  representation has Frobenius–Schur indicator `1` (Lemma 5.7), used in §7.3 and Layer 8.
+  representation has Frobenius–Schur indicator `1` (Lemma 5.7), and the central element by which
+  it differs from the standard one (proof of Theorem 5.2), used in the Conventions, §7.3 and
+  Layer 8.
 - A. Sartori and D. Tubbenhauer, [*Webs and q-Howe dualities in types BCD*
   (arXiv:1701.02932)](https://arxiv.org/abs/1701.02932), Trans. Amer. Math. Soc. 371 (2019),
-  7387–7431: Theorems A and B, Remark 1.2, Definitions 2.3, 3.2, 4.1, 5.6, 5.10, 5.14,
-  Propositions 6.7 and 6.12, Theorems 7.1–7.4, Definitions 7.8 and 7.9, Proposition 7.11.
+  7387–7431: Theorems A and B, Remark 1.2, Definitions 2.3, 3.1 (with the presented categories
+  of §3A), 3.2, 4.1, 5.6, 5.10, 5.14, Propositions 6.7 and 6.12, Theorems 7.1–7.4,
+  Definitions 7.8 and 7.9, Proposition 7.11.
 - D. Tubbenhauer, P. Vaz and P. Wedrich, [*Super q-Howe duality and web categories*
   (arXiv:1504.05069)](https://arxiv.org/abs/1504.05069), Algebr. Geom. Topol. 17 (2017),
   3703–3749: Definitions 2.1, 2.3, 2.5, 2.7, Remark 2.8, Proposition 2.15, Corollary 2.16,
-  Theorem 3.6, Theorem 3.20 with Remark 3.21, Theorem 3.22, and §5 (`gl(M|N)`, excluded).
+  Lemma 3.13, Theorem 3.6, Theorem 3.20 with Remark 3.21, Theorem 3.22, and §5 (`gl(M|N)`,
+  excluded).
 - H. H. Andersen, C. Stroppel and D. Tubbenhauer, [*Cellular structures using `U_q`-tilting
   modules* (arXiv:1503.00224)](https://arxiv.org/abs/1503.00224), Pacific J. Math. 292 (2018),
   21–59: the tilting facts quoted in Elias's proof of Theorem 2.58.
