@@ -1212,13 +1212,13 @@ This uses HQ.2.
 
 ### 4.8 The framed q-Hodge filtration and its explicit Koszul model
 
-For smooth S with étale framing, use the filtration whose i-th step in form degree j is h^max(i−j,0)Ω^j[[h]], pulled back from the framed qΩ model to qdR. Construct all four comparison data to obtain a pair. Its qHdg is the coordinate Koszul complex with differential hD_i. The toric Adams operations are ψ^m(x_i)=x_i^m. The pair has an E_0-structure; stronger commutative structure needs additional input. Comparison with HQ.4's uncompleted framed Habiro Koszul complex is a separate source assertion without a supplied proof, and remains an open target.
+For smooth S with étale framing, use the filtration whose i-th step in form degree j is h^max(i−j,0)Ω^j[[h]], pulled back from the framed qΩ model to qdR. Construct all four comparison data to obtain a pair. Its qHdg is the coordinate Koszul complex with differential hD_i. The toric Adams operations are ψ^m(x_i)=x_i^m. The pair has an E_0-structure; stronger commutative structure needs additional input. Comparison with HQ.4's uncompleted framed Habiro Koszul complex is a separate source assertion without a supplied proof, and remains an open target. The separate uncompleted comparison is §4.17a.
 
 Now let the base be a Λ-ring R that is flat over ℤ, so A=R, and let the framing R[x_1,…,x_d]→S be a formally étale map of Λ-rings with every x_i of rank one. Then the coordinate q-Hodge complex `(Ω^•_{S/R}⟦q−1⟧,(q−1)∇_q)` is quasi-isomorphic, by an R⟦q−1⟧-linear zigzag, to Pridham's completed q-cohomology of S as a Λ-algebra over R. That cohomology is built from q-stratifications by flat (q−1)-complete Λ-rings and is functorial in Λ-maps over R. Its décalage `Lη_{q−1}` is the coordinate q-de Rham complex, and both reductions modulo q−1 are independent of the framing. Record this as the framed Λ-compatible comparison. It is the first appearance of the coordinate q-Hodge complex, which QH credits to Pridham. Pridham's functoriality is for Λ-maps between Λ-algebras with rank-one framings, so it does not conflict with §3.14, which concerns functors on all smooth algebras.
 
 (See QH Example 3.12, §3.2, pp.25–26; Paragraph 1.10, §1, p.6 · Pridham Theorem 1.23, §1.3, p.9; Theorem 1.17, §1.2, p.7, for polynomial rings.)
 
-*Needs:* §1.14, §2.7, §§4.1 and 4.4, and QWittVectors §§8.1–8.3; the separate uncompleted comparison is §4.17a.
+*Needs:* §1.14, §2.7, §§4.1 and 4.4, and QWittVectors §§8.1–8.3.
 
 Use the following maps and laws:
 

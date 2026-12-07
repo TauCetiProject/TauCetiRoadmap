@@ -3727,7 +3727,7 @@ locally, before normalization, it is the `p`-torsion-free quotient of `R⟨T⟩/
 contains the whole boundary. If two lifts differ by an element of `pR` and `ε < 1`, they define the same
 condition by the ultrametric inequality ([BHW], §5.2, pp. 1746–1748, and §2.1, pp. 1720–1721). Radii of
 canonical subgroups belong to the roadmaps that build on this one. *Needs:* 8.45, 8.46, 8.47;
-HilbertModularVarietiesAndShimuraCurves H2; AdicSpacesPartIII F0, §R2.10 (fractional-valuation-bound), §R2.10 (hasse-domain).
+HilbertModularVarietiesAndShimuraCurves H2; AdicSpacesPartIII F0, §R2.4 (fractional-valuation-bound), §R2.10 (hasse-domain).
 
 **Checks.**
 
@@ -4243,8 +4243,8 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   Mittag-Leffler for cohomology of coherent thickenings), theorem-on-formal-functions (the
   adapter of SchemeAndStackFoundations §4.9), and formal-direct-image-comparison. §F0.7 supplies
   grothendieck-existence; §F0.8 completion on relative morphisms and grothendieck-algebraization.
-  §R2.8 supplies formal-completion-and-algebraic-comparison; §R2.10 fractional-valuation-bound
-  and hasse-domain; §R3.7 gaga-comparison-map and proper-gaga. Every use retains the noetherian,
+  §R2.8 supplies formal-completion-and-algebraic-comparison; §R2.4 fractional-valuation-bound
+  and §R2.10 hasse-domain; §R3.7 gaga-comparison-map and proper-gaga. Every use retains the noetherian,
   proper, coherent and complete-base hypotheses of its specified contract.
 - **AdelicAlgebraicGroups.** 3.2–3.4 (Siegel coordinates, reduction theory, adelic class sets) and
   3.6 (cusps).

@@ -61,7 +61,7 @@ endomorphisms constructed here.
 Layers 0 to 2 are one lane, and Layers 3 to 7 build on it. Layer 4 needs Layer 3 (the big cell is
 proved from the Bruhat decomposition); Layers 5 and 6 both need Layer 4; Layer 7 needs Layers 4
 and 5. Layer 5 does not use Layer 7: the character maps of the exceptional isogenies are computed
-in Layer 5 from their action on the root subgroups. ReductiveGroups §9B owns the exceptional
+in Layer 5 from their action on the root subgroups. ReductiveGroups §9B.9 owns the exceptional
 isogenies as morphisms of group schemes and §7.1 below compares that morphism with the point map
 of §5.4, so there is no cycle between this roadmap and ReductiveGroups. Each *Needs:* line lists
 what its statement and its route use, so that a target proved by another route is not blocked
@@ -459,8 +459,10 @@ matching root subgroups and tori, through the change-of-data isomorphisms of §�
 Transport along it §9B.1's certification that this group scheme is split reductive with the
 specified root datum, and, for `G_sc(t)`, the simple connectivity of its fibres over fields in the
 sense of `TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty`, to the point interface of this
-layer. *Needs:* §§2.2–2.6; ReductiveGroups §§9B and 9B.1 (the Chevalley–Demazure construction and
-§§9B.2–9B.3); Tau Ceti `TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty`.
+layer. *Needs:* §§2.2–2.6; ReductiveGroups §9B (the Chevalley–Demazure construction), §9B.1 (its
+certification as split reductive with the specified root datum) and §§9B.2–9B.3 (the change-of-data
+isomorphisms); ReductiveGroups Layer 9D (the isogeny theorem, by which the form with character
+lattice `P` is simply connected); Tau Ceti `TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty`.
 
 ### Examples
 
@@ -1114,7 +1116,7 @@ spans).
 ### 7.1 The exceptional isogenies over 𝔽_p
 
 For the three pairs of §5.4, the endomorphism `τ` of the `𝔽_p`-group scheme `G_sc(t)_𝔽p` with
-`τ ∘ τ = Frob_p` as morphisms of schemes is the special isogeny of ReductiveGroups §9B ("Special
+`τ ∘ τ = Frob_p` as morphisms of schemes is the special isogeny of ReductiveGroups §9B.9 ("Special
 isogenies in characteristics two and three"), transported along the base change to `𝔽_p` of the
 isomorphism of §2.9. Prove that on points over every field `k` of characteristic `p` it is the
 endomorphism of §5.4 when the two have the same signs on the simple root subgroups, and in general
@@ -1144,7 +1146,7 @@ isogenies).
 ### Dependencies
 
 Layer 2 (the comparison of §2.9), Layer 4 (points), Layer 5 (the point map of §5.4, determination by
-simple root subgroups, the rank-one computation of §5.7). ReductiveGroups §9B (the special isogenies
+simple root subgroups, the rank-one computation of §5.7). ReductiveGroups §9B.9 (the special isogenies
 as morphisms of group schemes).
 
 ## Worked examples
@@ -1235,7 +1237,7 @@ contracts):
   fundamental-module, lattice, root-index and torus calculations Layers 0 to 2 retain; §9B owns the
   Chevalley–Demazure construction, its base change, split reductivity and the specified root datum,
   which §2.9 transports to the point interface here. §9B also owns the exceptional isogenies as
-  morphisms of group schemes (§7.1 compares with them), and §§9B.1–9B.3 and *Elementary generators
+  morphisms of group schemes (§7.1 compares with them), and §§9B.1–9B.3 and §9B.9's *Elementary generators
   and all ring points* state the general-datum forms of §§4.2–4.4 and of Layer 6, for every root datum,
   central tori and root-free data included, and with ring points; Layers 4 and 6 here prove the
   semisimple Chevalley-datum cases over fields and take the integral open cell, smoothness, fibres and
@@ -1258,7 +1260,7 @@ contracts):
 **Order of the comparisons.** Layer 3 proves the presentation and the point-group formulas on the
 model of Layer 2. §4.1 instantiates the generic flatness theorem and does not repeat a flatness
 construction. The exceptional point map of §5.4 and its character compatibility come from the field
-presentation, independently of algebraicity; ReductiveGroups §9B owns the exceptional isogenies as
+presentation, independently of algebraicity; ReductiveGroups §9B.9 owns the exceptional isogenies as
 morphisms of group schemes and §7.1 compares that morphism with §5.4 on points over fields. Layer 6
 owns the comparisons of Chevalley data on points over fields and their identification with the
 central isogenies of ReductiveGroups §9B.2. There is no cycle between §5.4 and Layer 7, nor between
@@ -1391,8 +1393,8 @@ Paths are under `TauCeti/`. All the declarations below are at the pin.
 
 - §9B, the Chevalley–Demazure construction: for each root datum, the pinned split reductive group
   scheme over `ℤ` built as the Kostant toral closure of an admissible lattice, with its base change, its
-  root subgroup maps, its change-of-data isomorphisms (§§9B.2–9B.3) and its certification as split
-  reductive with the specified root datum. Consumed by §2.9.
+  root subgroup maps, its change-of-data isomorphisms (§§9B.2–9B.3); its certification as split
+  reductive with the specified root datum is §9B.1's. Consumed by §2.9.
 - §9B.1, integral open cells: the open immersion `U⁻ × T × U⁺ → G` over `ℤ` with its inverse from the
   leading block minors in the weight basis, the cover of `G` by its Weyl translates, smoothness,
   relative dimension `rank X + |Φ|`, geometrically connected fibres, and over every field the equality
@@ -1402,7 +1404,7 @@ Paths are under `TauCeti/`. All the declarations below are at the pin.
   central isogeny between their group schemes, with scheme kernel the diagonalizable group of the
   quotient lattice, identifying root subgroup parameters and restricting characters on the torus, and
   an isomorphism when the lattices are equal. Consumed by §6.3.
-- §9B, "Special isogenies in characteristics two and three": the exceptional isogenies `τ` of `B₂`,
+- §9B.9, "Special isogenies in characteristics two and three": the exceptional isogenies `τ` of `B₂`,
   `F₄` and `G₂` as endomorphisms of the pinned simply connected group scheme over `𝔽_p`, with
   `τ² = Frob_p` and the pinning equations on the simple root subgroups. Consumed by §7.1.
 - Layer 9, the scheme-theoretic notion of a central isogeny and of an isogeny with infinitesimal

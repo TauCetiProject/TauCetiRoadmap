@@ -1405,7 +1405,7 @@ correspondence from D1–D2 and H1–H3: the Hilbert-module completion of `C_c(G
 `SimpleGraph.IsTree` and `FreeGroup.toWord`.
 
 *Needs (tree cycle and Julg–Valette homotopy, full/reduced KK comparison, Toeplitz extension, PV
-sequence and K-group calculations):* 7.1–7.2; K6.3 quasihomomorphisms; K3.2; K2.2–2.3 stability
+sequence and K-group calculations):* 7.1–7.2; 6.3 quasihomomorphisms; 3.2; 2.2–2.3 stability
 and directed-limit continuity; Tau Ceti `TauCeti.CStarAction.FullCrossedProduct` for the full group
 algebras `ℂ⋊F_n`; OperatorAlgebraDynamics D1–D2 full and reduced group algebras and the regular
 quotient; CStarAlgebras C5 inductive limits.
@@ -1710,7 +1710,7 @@ Slawny (1972), Theorem 3.7; the route below uses neither finite generation nor t
 *Needs (E_n, O_∞, the creation representation and the uniqueness theorems):*
 OperatorAlgebraDynamics D6 finite Cuntz algebras; CStarAlgebras C5 inductive limits.
 
-*Needs (K-groups and the KK-equivalence ℂ→E_n):* K2.2–2.3 stability and continuity; K3.2; K6.3.
+*Needs (K-groups and the KK-equivalence ℂ→E_n):* 2.2–2.3 stability and continuity; 3.2; 6.3.
 
 Construct the Toeplitz–Cuntz algebra E_n, universal for n isometries with orthogonal ranges and
 `∑s_i s_i*≤1`, and its faithful creation representation on the Hilbert space of finite words.
@@ -1801,7 +1801,7 @@ Pontryagin-dual and Haar-measure APIs.
 
 ### 8.1 The bootstrap class
 
-*Needs:* K6.3–6.4; K7.4 and K7.6–7.7; CStarAlgebras C5 inductive limits.
+*Needs:* 6.3–6.4; K7.4 and K7.6–7.7; CStarAlgebras C5.4 inductive limits.
 
 Fix one universe u for the C*-algebra category and define the bootstrap class N as an inductively
 generated predicate on its separable nuclear algebras, with universe-lift comparisons: the
@@ -1985,7 +1985,7 @@ K3–K7; CStarAlgebras C5 and C8; Mathlib homological-algebra, Nöbeling and Fre
 
 ### 9.1 Asymptotic morphisms
 
-*Needs:* CStarAlgebras C5 path algebras.
+*Needs:* CStarAlgebras C5.5 path algebras.
 
 For C*-algebras A,B define an asymptotic morphism (Blackadar, Definition 25.1.1) as maps
 `φ_t:A→B`, t≥1, continuous in t at each a, with addition, complex scalar multiplication,
@@ -2098,7 +2098,7 @@ and put `E₁(A,B)=E(A,SB)`.
 
 ### 9.5 Universal property and comparison with KK
 
-*Needs:* 9.4; K6.3 universal property of KK; CStarAlgebras C6–C7 completely positive liftings.
+*Needs:* 9.4; 6.3 universal property of KK; CStarAlgebras C6–C7 completely positive liftings.
 
 Prove E-theory's universal property for stable, homotopy-invariant, half-exact functors on separable
 C*-algebras to abelian categories (Blackadar, Theorem 25.6.1, which allows additive targets):

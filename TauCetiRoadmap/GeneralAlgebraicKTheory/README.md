@@ -179,7 +179,7 @@ Use:
 
 ### 1.8 Stable pairings and the sphere sign
 
-Use GeneralizedCohomology G2.4's derived smash, unit and sphere symmetry. For levelwise pairings `E_r∧F_s→G_{r+s}` of §1.7's sequential diagrams, retain the suspension squares including sphere interchange. Construct the pairing comparison, comparing these maps with maps of the supplied derived smash and identifying their stage-independent bilinear `π_iE⊗π_jF→π_{i+j}G`. Transport associativity, units and symmetry from specified diagrams of level pairings; the supplied integer-sphere symmetry contributes `(−1)^{ij}`. Prove compatibility with §1.7 and the supplied derived sequential colimits. Binary pairings do not assert an `E∞` structure. Its application to the K-theory pairings of Layer 7 is §7.9; their extension in Layer 13 has the same form.
+Use GeneralizedCohomology G2.4's derived smash, unit and sphere symmetry. For levelwise pairings `E_r∧F_s→G_{r+s}` of sequential diagrams in the supplied stable category (§1.7), retain the suspension squares including sphere interchange. Construct the pairing comparison, comparing these maps with maps of the supplied derived smash and identifying their stage-independent bilinear `π_iE⊗π_jF→π_{i+j}G`. Transport associativity, units and symmetry from specified diagrams of level pairings; the supplied integer-sphere symmetry contributes `(−1)^{ij}`. Prove compatibility with §1.7 and the supplied derived sequential colimits. Binary pairings do not assert an `E∞` structure. No K-theory pairing is an input: the application to the K-theory pairings of Layer 7 is §7.9, and to their extension in Layer 13 is §13.7.
 
 (May, Chapter 25 §2, pp.221–223, ring-prespectrum definition and graded-ring lemma;Waldhausen, §1.5, p.342.)
 
@@ -196,7 +196,7 @@ Use:
 - In characteristic two, the integer sign maps to `−1=1` in `𝔽₂`.
 - An odd-degree square is annihilated by 2; it is not asserted to be zero without excluding 2-torsion.
 
-*Needs:* §1.7; GeneralizedCohomology G2.4–G2.7 for derived smash, integer-sphere interchange and stable comparison; Mathlib tensor products of abelian groups. No K-theory pairing is an input.
+*Needs:* §1.7; GeneralizedCohomology G2.4–G2.7 for derived smash, integer-sphere interchange and stable comparison; Mathlib tensor products of abelian groups.
 
 ### Examples
 
@@ -1526,9 +1526,8 @@ Use:
 
 - Through the K-theory pairing comparison, the tensor product of k-spaces of ranks 2 and 3 has rank 6 in `K₀(k)` (§§7.4, 7.6).
 - Through the K-theory pairing comparison, the degree-zero unit `[R]` for a commutative ring R acts as the identity on its K-groups (§7.4).
-- The transported external product `{[t],[R]}` has Laurent boundary `+[R]`; replacing t by `t⁻¹` gives `−[R]` (§9.17).
 
-*Needs:* §1.8; §7.2; §7.3; §7.4; §7.6 for the rank check; §9.17 for the Laurent-boundary check.
+*Needs:* §1.8; §7.2; §7.3; §7.4; §7.6 for the rank check.
 
 ### Examples
 
@@ -1536,7 +1535,7 @@ The tensor pairing of ranks 2 and 3 has rank 6. The unit 1 has zero `K₁` class
 
 ### Dependencies
 
-Layers 1–6, tensor products and exact or Waldhausen biexact functors. §7.9 also uses §9.17 for its Laurent-boundary check.
+Layers 1–6, tensor products and exact or Waldhausen biexact functors.
 
 ## Layer 8: Relative theory and low-degree excision
 
@@ -2047,11 +2046,11 @@ R need not be commutative: tensoring over `ℤ` gives the external biexact pairi
 
 **Checks.**
 
-- For `x=[R]` in `K₀(R)`, `{t,x}` has boundary `[R]`, fixing the positive sign.
+- For `x=[R]` in `K₀(R)`, `{t,x}` has boundary `[R]`, fixing the positive sign. Through §7.9's comparison, the transported external product `{[t],[R]}` has the same Laurent boundary `+[R]`, and replacing t by `t⁻¹` gives `−[R]`.
 - For `x=0` the section is zero by bilinearity.
 - Over a field, `{t,[R²]}` has boundary 2; replacing t by `t⁻¹` negates that value.
 
-*Needs:* §7.4; §9.13; §9.8; §9.16; §3.1–3.5, §8.4; §3.12; Layer 1.
+*Needs:* §7.4; §7.9 for the transported boundary check; §9.13; §9.8; §9.16; §3.1–3.5, §8.4; §3.12; Layer 1.
 
 ### Examples
 
@@ -2927,13 +2926,13 @@ DGAInfinity Layers 5–7 supply perfect modules, Morita bimodules and DG quotien
 
 ### 13.7 Relative and transfer compatibility
 
-Extend the ring-spectrum pairing through the Λ tower, checking its two central-variable suspension squares and sphere interchanges. This induces integer-graded products, fibre-module products for relative spectra, and graded commutativity for commutative rings. For a localization sequence prove `∂(y·x)=(−1)^deg(y)y·∂x` and `∂(x·y)=∂x·y` in the chosen right-module convention. Transfer compatibility follows from the natural tensor/restriction isomorphism; finite-resolution transfers require the same resolving hypotheses as Layer 7. The negative Laurent contraction section is multiplication by `[t]` first.
+Extend the ring-spectrum pairing through the Λ tower, checking its two central-variable suspension squares and sphere interchanges, and compare the extended level pairings with the derived smash by §1.8. This induces integer-graded products, fibre-module products for relative spectra, and graded commutativity for commutative rings. For a localization sequence prove `∂(y·x)=(−1)^deg(y)y·∂x` and `∂(x·y)=∂x·y` in the chosen right-module convention. Transfer compatibility follows from the natural tensor/restriction isomorphism; finite-resolution transfers require the same resolving hypotheses as Layer 7. The negative Laurent contraction section is multiplication by `[t]` first.
 
 Relative products require a compatible biexact square. Boundaries have signed module linearity; no fibre-product derivation law is asserted. Retain connective units and coherence.
 
 (Weibel, V.3.12 (Projection Formula 3.12), p.395;IV.8.11 (Products), p.342.)
 
-*Needs:* §7.4; §7.5; §10.10; §9.17; §7.7; §8.1.
+*Needs:* §1.8; §7.4; §7.5; §10.10; §9.17; §7.7; §8.1.
 
 ### 13.8 Two Artin module models with equivalent triangulated stable categories
 
@@ -3078,7 +3077,7 @@ The outbound interfaces use the supplied carriers and retain the indicated maps 
 | §§5.3–5.4 and 5.6, `SConstruction.natIso_homotopy`, `SConstruction.object_additivity` | StableHomotopyKTheory §6.2: `SConstruction.natIso_homotopy`, `AdditivityFibre`, `AdditivityFibre.pushout_contraction`, `SConstruction.object_additivity` and the additivity equivalence; §§2.18 and 2.25 supply realization comparisons. The quotient projection and quotient-preserving homotopy are those of `AdditivityFibre` and `AdditivityFibre.pushout_contraction`. | The object-S homotopy and product comparison use the supplied statements directly, preserving subobject and quotient; no additional realization comparison is required. |
 | §§5.7, 5.10–5.11, the Waldhausen K-theory space, Waldhausen K-groups, the iterated S-construction, the additivity comparison, `relativeS`, the relative-S delooping comparison, the iterated-S spectrum comparison | StableHomotopyKTheory §§6.1–6.2: `WaldhausenCategory.kSpectrum`, `kSpectrum.pi0K0Equiv`, `WaldhausenCategory.kSpectrum.map`, `WaldhausenCategory.kSpectrum.sequentialComparison`, `WaldhausenCategory.kSpectrumLevelFibrant_isPositiveOmega`, `WaldhausenCategory.kSpectrum.isSemistable`, `relativeS`, `relativeS_fibreSequence` and `relativeS_identity`. Preserve object loops, source/quotient, the relative-S extra degeneracy, the level-fibrant replacement map and positive structure maps. | Comparisons of the coproduct and functor-sequence operations and the cylinder consequences with the supplied maps. |
 | §§5.8–5.9, the edgewise S/Q comparison and the S/Q equivalence | The S carrier is supplied by StableHomotopyKTheory §6.1. | Exact-category edgewise S/Q diagrams and their natural realization equivalence remain local. |
-| §1.7 and Layers 10–13, K-theory spectrum diagrams | GeneralizedCohomology G2–G3 supplies spectra and telescopes; StableHomotopyKTheory §§6.1–6.2 supply the iterated-S spectrum comparison. Its §7.9's `abelianTower.difference`, `abelianTower.limitKernel` and `abelianTower.limOneCokernel` retain DerivedModuleAlgebra §1.T.1 on main's tower algebra and the spectral Milnor maps. | K-theory-specific Bass/Frobenius diagrams and their stable comparisons; no new generic tower algebra. |
+| §1.7 and Layers 10–13, K-theory spectrum diagrams | GeneralizedCohomology G2–G3 supplies spectra and telescopes; StableHomotopyKTheory §§6.1–6.2 supply the iterated-S spectrum comparison. StableHomotopyKTheory §7.9's `TauCeti.ModuleTower.shift`, `TauCeti.ModuleTower.lim` and `TauCeti.ModuleTower.limOne` retain DerivedModuleAlgebra §1.T.1 on main's tower algebra and the spectral Milnor maps. | K-theory-specific Bass/Frobenius diagrams and their stable comparisons; no new generic tower algebra. |
 
 The consumer contract for GeometryOfNumbersAndQuadraticArithmetic supplies the ordinary Q/S and ring plus/Q interfaces, the natural Bass-to-Frobenius spectrum equivalence of §12.10 with its polynomial, Laurent, suspension and boundary diagrams, and the finite-field K-group calculation; its local ordinary aliases retain these contracts, while its hermitian adapters and applications have separate scope. The low-degree ring engines are AlgebraicKTheory's inputs through §§3.1, 3.3–3.4 and 8.4–8.6, with the inverse Milnor parameter and native K₀/K₁ comparisons specified here. Scheme and arithmetic K-theory use resolution, localization, transfers and the Fundamental Theorem. Consumers of perfect complexes use enhanced derived invariance with a model map. Stable homotopy and homological invariants can consume the spectrum pairing and exactness interface without identifying a bare triangulated category with its K-theory.
 
@@ -3136,7 +3135,7 @@ Use its right-projective category over Rᵒᵖ as `P(R)`, with the native `finit
 
 [GrothendieckEulerForms Layer 2](../GrothendieckEulerForms/README.md#layer-2-split-exact-abelian-and-triangulated-grothendieck-groups) supplies degree-zero exact Euler relations and [Layer 3](../GrothendieckEulerForms/README.md#layer-3-finite-resolutions-and-the-resolution-theorem) the resolving-subcategory Euler comparison. [DGAInfinity Layer 5](../DGAInfinity/README.md#layer-5-derived-modules-twisted-complexes-and-perfect-envelopes) supplies perfect/pretriangulated differential graded models, [Layer 6](../DGAInfinity/README.md#layer-6-quasi-equivalence-derived-morita-theory-and-compact-generators) their derived Morita comparison and [Layer 7](../DGAInfinity/README.md#layer-7-dg-and-a-quotients-verdier-comparison-and-k₀-localization) the differential graded quotient. The higher and nonconnective K-comparison requires an enhanced functor satisfying approximation or the Frobenius-pair derived-equivalence theorem; it does not follow from these suppliers’ bare triangulated equivalences.
 
-[GeneralizedCohomology G2](../GeneralizedCohomology/README.md#g2-a-concrete-spectral-model-and-represented-theories), items 3–7, supplies stable model structures, the derived symmetric monoidal category, sequential/symmetric comparison and true integer-graded homotopy; item 7 supplies `Hℤ`. Its G3.4 and G3.7 supply telescopes and homotopy-group continuity. Layer 1 constructs the adapters for the sequential K-theory diagrams in this supplied category. Its G2.4 derived smash and sphere symmetry supply the stable interchange used by K-products. Its G2.10 supplies `MappingPathFiber`, its raw product/subspace topology, projection, basepoint, homotopy-square transport and homotopy-choice comparisons, and the homotopy exact sequence through its DGFloer1.2 comparison. Section 1.2 supplies only the incoming-path coordinate adapter, path-reversal comparisons and the group compatibility of K-theory maps.
+[GeneralizedCohomology G2](../GeneralizedCohomology/README.md#layer-2-a-concrete-spectral-model-and-represented-theories), items 3–7, supplies stable model structures, the derived symmetric monoidal category, sequential/symmetric comparison and true integer-graded homotopy; item 7 supplies `Hℤ`. Its G3.4 and G3.7 supply telescopes and homotopy-group continuity. Layer 1 constructs the adapters for the sequential K-theory diagrams in this supplied category. Its G2.4 derived smash and sphere symmetry supply the stable interchange used by K-products. Its G2.10 supplies `MappingPathFiber`, its raw product/subspace topology, projection, basepoint, homotopy-square transport and homotopy-choice comparisons, and the homotopy exact sequence through its DGFloer1.2 comparison. Section 1.2 supplies only the incoming-path coordinate adapter, path-reversal comparisons and the group compatibility of K-theory maps.
 
 ## References
 

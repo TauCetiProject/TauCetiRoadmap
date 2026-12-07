@@ -413,8 +413,9 @@ these group schemes over `Spec R` with `FiniteFlatCommGroupScheme (Spec R)`, and
 duality as a contravariant anti-equivalence on `FiniteFlatCommGroupScheme S` over an arbitrary
 base by gluing the affine dualities along these base-change isomorphisms; prove evaluation,
 biduality, preservation of rank, and arbitrary base change for it. Prove exactness for fppf-exact
-short sequences whose terms are finite locally free, and derive the kernel–quotient comparison only
-under the hypotheses which keep both objects in this category. In particular, prove, over an
+short sequences whose terms are finite locally free, and derive from it, for a given such sequence
+`0 → C → G → Q → 0`, the kernel–quotient comparison `Qᴰ ≅ ker(Gᴰ → Cᴰ)`; no quotient is
+constructed here. In particular, prove, over an
 arbitrary base,
 
 ```text
@@ -1118,12 +1119,28 @@ strict-henselisation carriers named above. Nothing outside Layer 0 is used.
 
 ### 0.10 Quotients by finite locally free subgroups
 
-For a group scheme `G` as in §0.2 and a closed finite locally free subgroup `C ⊆ G`, construct the
-fppf quotient under the representability hypotheses of §0.3 and prove that the resulting sequence
-is exact as a sequence of fppf sheaves.
+For a group scheme `G` as in §0.2 and a closed finite locally free normal subgroup `C ⊆ G` (every
+closed subgroup when `G` is commutative, as it is for every consumer), construct the fppf quotient
+under the representability hypotheses of §0.3 and prove that the resulting sequence
+is exact as a sequence of fppf sheaves. Over an affine base `Spec R`, for `G = Spec H` and `C` cut
+out by a normal Hopf ideal, the quotient sheaf and its exactness are Tau Ceti's (supplier
+contracts): the fppf quotient sheaf `TauCeti.CommHopfAlgCat.fppfQuotientSheaf` with its projection
+`fppfQuotientProjection`, local surjectivity of the projection
+(`isLocallySurjective_fppfQuotientProjection`), `C` as its kernel (`isLimitFppfQuotientKernel`)
+and the torsor square (`isPullback_fppfQuotientTorsor`), with no representability claim. Owned
+here are representability of the quotient by a scheme under §0.3's hypotheses and the statements
+over a non-affine base.
 
 *Needs:* §0.2 for the group schemes, their closed subgroups and kernels; §0.3 for the fppf
-quotient.
+quotient; Tau Ceti `TauCeti.CommHopfAlgCat.fppfQuotientSheaf`, `fppfQuotientProjection`,
+`isLocallySurjective_fppfQuotientProjection`, `isLimitFppfQuotientKernel` and
+`isPullback_fppfQuotientTorsor`.
+
+**Checks.**
+
+- Over `𝔽_p`, `𝔾_m/μ_p ≅ 𝔾_m` with projection `t ↦ t^p`, finite locally free of degree `p`:
+  `𝔽_p[t^{±1}]` is free over `𝔽_p[t^{±p}]` with basis `1, t, …, t^{p−1}`, and the kernel is `μ_p`.
+  Since `μ_p` has a single geometric point, a quotient read off the points would be the identity.
 
 ### Examples
 
@@ -4619,7 +4636,7 @@ position.
   there); its §6.5 discharges the connectedness hypothesis of §5.3 for `Y(ρ)`.
 - FiniteFlatGroupsAndIntegralPadicHodgeTheory consumes the finite locally free group schemes,
   quotients, finite étale schemes and descent of §§0.2–0.5 and 0.10, the elliptic quotients of §2.2 and the
-  torsion towers of §§7.1 and 7.3, cited by the labels 0B–0E, 2B and 7E.
+  torsion towers of §§7.1 and 7.3, cited by the labels 0B–0E, 2B and 7E, and by the number 0.10.
 - EtaleCohomologyFoundations §F.3a consumes Layer 0.9's strict henselisation of a discrete
   valuation ring (`StrictHenselization.isDiscreteValuationRing_algebra`, strictly henselian by
   `IsStrictlyHenselianLocalRing`) for its strictly henselian traits, and

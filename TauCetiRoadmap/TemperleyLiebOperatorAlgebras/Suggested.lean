@@ -36,7 +36,7 @@ Statable at the pins:
   when `|δ|` is a Jones loop parameter. It is stated on Tau Ceti's presentation
   `TauCeti.TemperleyLieb ℂ δ n` with its Markov trace, for an arbitrary conjugate-linear star fixing
   the generators, which Subfactors 3.1 constructs and proves unique. The positive-parameter theorem
-  itself, `markovTrace_nonneg_iff`, is Subfactors 3.2's headline and is not restated here.
+  itself, `markovTrace_nonneg_iff`, is Subfactors 3.3's headline and is not restated here.
 
 Not statable at the pins:
 
