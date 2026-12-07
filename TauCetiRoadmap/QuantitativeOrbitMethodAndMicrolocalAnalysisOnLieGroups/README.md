@@ -74,7 +74,7 @@ For a strongly continuous unitary representation π of G and a fixed basis B of 
 - `⋂_s π^s` is exactly the space of smooth vectors with its Fréchet topology; equivalently, smooth vectors are the vectors in the domain of every power of Δ (NV21 §3.1(ii), p. 28).
 - For each integer r, `Δ^r` is an isomorphism `π^s → π^{s−2r}`.
 
-*Needs:* NoncompactQuantumSymmetry M0, item 1 (Nelson operator, power cores, enveloping Sobolev bounds and elliptic regularity adapters); UnboundedOperators UO-A01 (powers of Δ); SmoothBanachRepresentations Layer 2, §2.1 (smooth vectors and their topology).
+*Needs:* NoncompactQuantumSymmetry Layer 3, item 1 (Nelson operator, power cores, enveloping Sobolev bounds and elliptic regularity adapters); UnboundedOperators UO-A01 (powers of Δ); SmoothBanachRepresentations Layer 2, §2.1 (smooth vectors and their topology).
 
 **Checks.**
 
@@ -412,7 +412,7 @@ For every compact subset Ω of the regular part `[i𝔤^*]_reg` there is `h₀ >
 
 *Proof route.* (i) In a Cartan-compatible orthonormal basis `Δ = 2Δ_K − 1 − C_𝔤`, with `Δ_K = 1 − Σ_{x ∈ B(𝔨)} x²` and `C_𝔤 = −Σ_{x ∈ B(𝔨)} x² + Σ_{y ∈ B(𝔭)} y²` the Casimir of the Cartan-signed invariant form, which acts by a quadratic expression in λ_π; a minimal K-type gives the eigenvalue bound. (ii) Use PBW and the ρ-translation: the top homogeneous component of `γ(sym p)` is p.
 
-*Needs:* NoncompactQuantumSymmetry M0 (Nelson operator); §2.1; LieHighestWeight Layers 3, 5 and 7; gap:vogan-minimal-ktype.
+*Needs:* NoncompactQuantumSymmetry Layer 3 (Nelson operator); §2.1; LieHighestWeight Layers 3, 5 and 7; gap:vogan-minimal-ktype.
 
 **Checks.**
 

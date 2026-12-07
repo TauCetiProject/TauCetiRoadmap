@@ -238,7 +238,7 @@ For G = ℤ/2, P₁(G) is the segment of functions with φ(0) = 1, φ(1) ∈ [�
 
 Additional inputs for this route: GS23, §11.2, proof of Proposition 11.6, p. 33.
 
-*Needs:* SRU.0 / gns-construction; SRU.0 / positive-type-function; SRU.0 / positive-type-coefficient; Mathlib `Set.extremePoints`; NoncompactQuantumSymmetry M0.
+*Needs:* SRU.0 / gns-construction; SRU.0 / positive-type-function; SRU.0 / positive-type-coefficient; Mathlib `Set.extremePoints`; NoncompactQuantumSymmetry Layer 3.
 
 ### 0.8 Smooth vectors and K-type projectors of unitary representations of locally profinite groups (*smooth-vectors-unitary*)
 
@@ -397,7 +397,7 @@ For G finite, σ irreducible and σ ≺ π, the statement gives a unit vector of
 
 Additional inputs for this route: GS23, §11.2, proof of Proposition 11.6, p. 33.
 
-*Needs:* SRU.1 / weak-containment; SRU.1 / milman-converse; SRU.1 / positive-type-weak-star-compact; SRU.1 / raikov; SRU.1 / positive-type-integral-form, its forward-direction computation; SRU.0 / pure-iff-irreducible; SRU.0 / smooth-vectors-unitary; SRU.0 / positive-type-coefficient; Tau Ceti `ContRepresentation.integratedOperatorL1`; Tau Ceti `ContRepresentation.inner_integratedOperatorL1_apply`; Mathlib `regular_haarMeasure`; Mathlib `MeasureTheory.Measure.Regular`; OperatorAlgebraDynamics D1–D2, integrated-L¹ GNS contract; NoncompactQuantumSymmetry M0.
+*Needs:* SRU.1 / weak-containment; SRU.1 / milman-converse; SRU.1 / positive-type-weak-star-compact; SRU.1 / raikov; SRU.1 / positive-type-integral-form, its forward-direction computation; SRU.0 / pure-iff-irreducible; SRU.0 / smooth-vectors-unitary; SRU.0 / positive-type-coefficient; Tau Ceti `ContRepresentation.integratedOperatorL1`; Tau Ceti `ContRepresentation.inner_integratedOperatorL1_apply`; Mathlib `regular_haarMeasure`; Mathlib `MeasureTheory.Measure.Regular`; OperatorAlgebraDynamics D1–D2, integrated-L¹ GNS contract; NoncompactQuantumSymmetry Layer 3.
 
 ### 1.7 The Fell topology on the unitary dual (*fell-topology*)
 
@@ -475,7 +475,7 @@ Without isolation the statement fails: the trivial representation of ℤ is weak
 
 Additional inputs for this route: GI18, Appendix A.1, Proposition A.2 and its proof, arXiv v3 pp. 29–31.
 
-*Needs:* SRU.1 / gan-savin-closure; SRU.1 / fell-topology; SRU.0 / unitary-dual; NoncompactQuantumSymmetry M0a and finite-product Fell-dual contract.
+*Needs:* SRU.1 / gan-savin-closure; SRU.1 / fell-topology; SRU.0 / unitary-dual; NoncompactQuantumSymmetry Layer 2 and finite-product Fell-dual contract.
 
 ### Examples
 

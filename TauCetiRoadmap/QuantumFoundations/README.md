@@ -887,7 +887,7 @@ Fix an irreducible spin-`j` space `V_j`, `2j ∈ ℕ`, ℏ=1 (Tau Ceti's `TauCet
 - Euclidean-invariant spin-`j` Hamiltonians are channelwise Borel functions of `−Δ`.
 - The spin-half formula and the recovery of the scalar case.
 
-*Needs:* §8.3; NoncompactQuantumSymmetry M3; Tau Ceti `TauCeti.Sl2Std`, `TauCeti.finrank_eq_of_hasPrimitiveVectorWith`, `TauCeti.lie_h_basisOfHasPrimitiveVectorWith`; CompactGroups Layer 2; UnboundedOperators UO-A07, UO-B03.
+*Needs:* §8.3; NoncompactQuantumSymmetry Layer 6; Tau Ceti `TauCeti.Sl2Std`, `TauCeti.finrank_eq_of_hasPrimitiveVectorWith`, `TauCeti.lie_h_basisOfHasPrimitiveVectorWith`; CompactGroups Layer 2; UnboundedOperators UO-A07, UO-B03.
 
 **Checks.**
 
@@ -1001,7 +1001,7 @@ Consume NoncompactQuantumSymmetry M0–M6 at the named targets with their hypoth
 - The localization event law and its transport to §1.1 observables.
 - The cocycle and symplectic-sign dictionaries between M3, M5.AffineG5 and §6.6.
 
-*Needs:* §1.1, §6.6, §7.2; NoncompactQuantumSymmetry M0–M6, P.3, P.4; VonNeumannAlgebras Layer 4.
+*Needs:* §1.1, §6.6, §7.2; NoncompactQuantumSymmetry Layers 3–9, P.3, P.4; VonNeumannAlgebras Layer 4.
 
 **Checks.**
 

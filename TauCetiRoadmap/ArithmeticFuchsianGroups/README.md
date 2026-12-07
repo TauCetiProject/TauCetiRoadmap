@@ -1128,7 +1128,7 @@ quotient surface.
 - Equal multiplicity of the eigenvalue `0`: both surfaces are connected, so each has multiplicity one.
 - Equal area: `area(S₁) = area(S₂) = 8 · 4π(g − 1)`, as Weyl's law requires of isospectral surfaces.
 
-*Needs:* §3.2, §3.4; NoncompactQuantumSymmetry M1; PseudodifferentialOperators P7a; InductionRestriction
+*Needs:* §3.2, §3.4; NoncompactQuantumSymmetry Layer 4; PseudodifferentialOperators P7a; InductionRestriction
 Layer 2.1.
 
 ### Examples
