@@ -1439,10 +1439,11 @@ by points gives `Θ = Σ_a c_a[u_a] ∈ R_Q[Cl_Q]`; conversely `Θ = Σ_g a_g[g]
 Let `D` be the data, `p = (ν, z)` a critical pair with `z ≥ 2`, `ϑ` a tame character, and the notation of 2.5.
 
 (a) Let `Q = Q(ϑ)`. The class group of `U(1)` at the tame level `Q` is the quotient `Cl_Q` of `[U(1)]` by the image of
-the norm-one ideles that are integral at every finite place and `≡ 1` modulo every place of `Q`; it is a finite abelian
-group, `[U(1)]` being compact and that image open (the group `Cl_Q` of SelmerBoundsForAnticyclotomicTwists §2.3,
-written there with finite ideles). A tame character `ϑ′` with `Q(ϑ′) = Q` has weight `0` and tame part trivial off `Q`
-(OneSidedPrimeSumBoundsAndAdmissibleData §3.4), so it factors through `Cl_Q`. `R_Q` is the ring of the
+the norm-one ideles that are integral at every finite place and `≡ 1` modulo every place of `Q`, the class group of
+level `S = Q` of IdelicReciprocityCountsAndCyclotomicClassGroups §7.1; it is a finite abelian group (§7.1 (b) there).
+SelmerBoundsForAnticyclotomicTwists §2.3 writes the same group with finite ideles. A tame character `ϑ′` with
+`Q(ϑ′) = Q` has weight `0` and tame part trivial off `Q` (OneSidedPrimeSumBoundsAndAdmissibleData §3.4), so it factors
+through `Cl_Q` (IdelicReciprocityCountsAndCyclotomicClassGroups §7.1 (d)). `R_Q` is the ring of the
 `c ∈ ℂ` with `|j(c)| ≤ 1` for every prime `l` not dividing `Nm Q` and every ring homomorphism `j : ℂ → ℂ_l`, and
 `R_Q[Cl_Q]` is its group ring over `Cl_Q` (Mathlib `MonoidAlgebra R_Q Cl_Q`), on which a character `ϑ′` of `Cl_Q` is
 evaluated by its `R_Q`-linear extension, `ϑ′(Σ_g a_g[g]) = Σ_g a_g·ϑ′(g)` (Mathlib `MonoidAlgebra.lift`). A function
@@ -1471,8 +1472,9 @@ integral algebraic part `n_L·L^alg(p, 1)` at the trivial twist is integral at e
 `ϑ′ ↦ n_L·L^alg(p, ϑ′)` is an integral measure at `Q(ϑ)` for every `ϑ`.
 
 *Needs:* 2.1, 2.5; ThetaLiftChainsAndTheSeesawIdentity §1.5, §1.7, §2.10; DivisibilityOfThetaDerivatives §4.6, §4.10;
-OneSidedPrimeSumBoundsAndAdmissibleData §3.4 (tame characters); Mathlib (`MonoidAlgebra`, `MonoidAlgebra.lift`,
-`MonoidAlgebra.lift_single`).
+OneSidedPrimeSumBoundsAndAdmissibleData §3.4 (tame characters); IdelicReciprocityCountsAndCyclotomicClassGroups
+§7.1 (b), (d) (the class group of `U(1)` of level `Q` and its characters); Mathlib (`MonoidAlgebra`,
+`MonoidAlgebra.lift`, `MonoidAlgebra.lift_single`).
 
 [ShortProof], `New/OneLift/HeckeValues/AlgebraicPartIntegrality.lean` (`New.Data.TameChar.IsIntegralMeasure`,
 `New.Data.TameChar.IsIntegralMeasure.norm_sq`, `New.Data.CriticalPair.pointDatum`,
@@ -2192,6 +2194,8 @@ for totally imaginary extensions).
 - The global seesaw identity, of which 7.1 (e) is the form for a definite subgroup (paragraph *In standard terms* of
   7.1): MetaplecticAutomorphicForms §6.15.
 - Group rings and the evaluation of characters on them (6.1): Mathlib (`MonoidAlgebra`, `MonoidAlgebra.lift`).
+- The finiteness of the class group of `U(1)` of level `Q`, and its characters as the characters of weight `0` with
+  tame part trivial off `Q` (6.1 (a)): IdelicReciprocityCountsAndCyclotomicClassGroups §7.1 (b), (d).
 - The periods of critical Hecke L-values and the algebraicity of the quotients (8.2 (c)):
   AutomorphicPadicLFunctionsPartII §5.8.
 
@@ -2239,9 +2243,10 @@ AdelicUnitaryGroupsAndAlgebraicModularForms §3.6 (the Iwasawa decomposition), �
 products, the `p`-adic gauge and the integrality of class-sum pairings), and its §8.1 (b), §8.5 (c), §8.6 (a), (b)
 (the Petersson product as the inner product of `L²` for the quotient measure, forms of a parameter as cusp forms,
 algebraic forms and their gauge as algebraic modular forms with `p`-adic coefficients and their lattice);
-IdelicReciprocityCountsAndCyclotomicClassGroups §7.5 (a), §8.5 (c) (the values of an algebraic Hecke character, and
-the base change times a power of the idele norm as an algebraic Hecke character with its exponents and unramified
-places).
+IdelicReciprocityCountsAndCyclotomicClassGroups §7.1 (b), (d) (the class group of `U(1)` of level `Q`, finite, and
+the characters of weight `0` with tame part trivial off `Q` as its characters), §7.5 (a), §8.5 (c) (the values of an
+algebraic Hecke character, and the base change times a power of the idele norm as an algebraic Hecke character with its
+exponents and unramified places).
 LengthBoundsInPadicFamilies §1.7a, named in 8.1 for the lengths over a discrete valuation ring that do not serve
 there; no statement of this roadmap rests on it.
 
