@@ -586,7 +586,10 @@ not have one.
 
 Prove the Mayer–Vietoris exact sequence
 `⊕_e H₁(T_e) → ⊕_v H₁(N_v) → H₁(M) → H₁(Γ; ℤ) → 0` for a decomposition with graph `Γ` (geometric
-edges `e`), split on the right. Combining with §2.7 and the gluing matrices, give the explicit
+edges `e`), split on the right: it is the Mayer–Vietoris sequence (AlgebraicTopology 3.4) of the
+cover of `M` by open collars of the edge tori and by their complement, which is homotopy
+equivalent to `⊔_v N_v`, and the kernel of the boundary map `⊕_e H₀(T_e) → ⊕_v H₀(N_v)` is the
+free abelian group `H₁(Γ; ℤ)`. Combining with §2.7 and the gluing matrices, give the explicit
 presentation of `H₁(M; ℤ)`: generators the generators of the pieces' `H₁` (relative to the chosen
 sections) and one generator per geometric edge outside a spanning tree
 (`TauCeti.SerreGraph.exists_spanningTree`); relations those of the pieces and, for each edge,
@@ -605,8 +608,9 @@ For a decomposition in which no piece is a solid torus, prove: every edge torus 
 both sides (§2.7); the graph of groups `𝔾` (`TauCeti.GraphOfGroups`) over the decomposition graph
 with vertex groups `π₁(N_v)`, edge groups `π₁(T_e) ≅ ℤ²` and monomorphisms induced by inclusions
 along chosen base paths satisfies `π₁(M) ≃* TauCeti.GraphOfGroups.π₁Tree 𝔾 T` for a spanning tree
-`T`, by the GraphsOfSpaces roadmap's van Kampen theorem for graphs of spaces (its
-§3.3, with §5.1 for injectivity of the vertex groups). Consequences: the
+`T`, by the GraphsOfSpaces roadmap's splitting along a bicollared subspace, applied to the union
+of the edge tori (its §6.1, a corollary of its van Kampen theorem for graphs of spaces, §3.3, with
+§5.1 for injectivity of the vertex groups). Consequences: the
 pieces' groups inject (FreeGroupsAndLimitGroups 4.3) and `π₁(M)` acts on the Bass–Serre tree
 (FreeGroupsAndLimitGroups 4.7) with
 the pieces' groups as vertex stabilizers and the edge groups `ℤ²` as edge stabilizers. When a
@@ -623,8 +627,8 @@ same §3.3, which needs no injectivity.
   4.5).
 
 *Needs:* §§2.7, 4.2; Tau Ceti `TauCeti.GraphOfGroups`, `TauCeti.GraphOfGroups.π₁Tree`;
-FreeGroupsAndLimitGroups 4.1–4.5, 4.7; GraphsOfSpaces Layer 1 (pre-graphs of groups), §§3.3, 5.1
-(van Kampen for graphs of spaces, injectivity).
+FreeGroupsAndLimitGroups 4.1–4.5, 4.7; GraphsOfSpaces Layer 1 (pre-graphs of groups), §§3.3, 5.1,
+6.1 (van Kampen for graphs of spaces, injectivity, splitting along a bicollared subspace).
 
 ## Layer 5: plumbing graphs and Neumann's calculus
 
@@ -699,8 +703,9 @@ combinatorial side is CombinatorialHeegaardFloer §4.7.
 Prove: an edge with gluing matrix of fibre intersection number `p ≥ 1` is realized by a chain of
 genus-zero vertices given by a continued fraction of the matrix entries; exceptional fibres become
 legs (§5.4); hence every oriented graph manifold, closed or with boundary sections, is `M(Γ)` for a
-plumbing graph with arrows (Neumann [Neu81] for the closed case; the arrows carry the
-boundary sections).
+plumbing graph with arrows (the arrows carry the boundary sections). The gluing matrix of a chain
+is computed by continued fractions in Neumann [Neu81], Lemmas 5.2 and 5.3, as cited in Shirane
+[Shi24], proof of Lemma 3.8.
 
 *Needs:* §§4.3, 5.2, 5.4.
 
@@ -756,7 +761,12 @@ has a graph torus decomposition. The pieces of a graph torus decomposition are i
 compact pieces, compared with them by §2.1's interior comparison in both directions; conversely
 the boundary tori of the pieces of a decomposition (§4.1) that lie in the interior of `M` are a
 family of disjoint tori, which, after discarding compressible tori and amalgamating (§4.3), is a
-graph torus decomposition. `Suggested.lean` states the closed case as
+graph torus decomposition. A minimal graph torus decomposition is a minimal family of Hatcher
+[Hat], Theorem 1.9, the JSJ theorem in the form with Seifert fibred or atoroidal pieces: a proper
+subfamily leaves a dropped torus in a piece that is not Seifert fibred, by minimality, and not
+atoroidal, since that torus is incompressible and, by minimality, parallel neither to another torus
+of the family nor to `∂M`. The uniqueness there carries its pieces onto the JSJ pieces.
+`Suggested.lean` states the closed case as
 `isGraphManifold_iff_of_isJSJDecomposition` and
 `isGraphManifold_iff_exists_isGraphTorusDecomposition`.
 
@@ -943,8 +953,9 @@ Bass–Serre tree).
 Layer 1 (pre-graphs of groups with arbitrary edge homomorphisms and their `π₁Tree`), §3.3 (van
 Kampen for graphs of spaces: the fundamental group of the total space is that of the induced
 pre-graph of groups, with no injectivity hypothesis), §5.1 (with `π₁`-injective edge maps the
-vertex groups inject), used in §4.5; §6.2 (the glued space `glueAlong` and self-gluing `selfGlue`
-of collared maps with their bicollared seams; `π₁` of a gluing is the `Monoid.PushoutI`, of a
+vertex groups inject), §6.1 (a space split along a bicollared subspace has the `π₁` of the dual
+graph of groups, whose vertex groups are those of the complementary components), used in §4.5;
+§6.2 (the glued space `glueAlong` and self-gluing `selfGlue` of collared maps with their bicollared seams; `π₁` of a gluing is the `Monoid.PushoutI`, of a
 self-gluing the generalized HNN group), used in §1.3.
 
 ### From SurfaceBundlesAndMappingClassGroupsOfSpheres
@@ -960,9 +971,9 @@ identifies.
 
 ## References
 
-- [Hat] A. Hatcher, *Notes on Basic 3-Manifold Topology*: §1.2, Proposition 1.12 (§2.1), pp. 22–23
-  (§2.8); §2.1, Proposition 2.1 and its proof (§§2.4, 2.6), Proposition 2.2 (§2.8), Theorem 2.3
-  (§§4.3, 6.3); §2.2, Theorem 2.6 (§3.4).
+- [Hat] A. Hatcher, *Notes on Basic 3-Manifold Topology*: §1.2, Theorem 1.9 (§6.1), Proposition
+  1.12 (§2.1), pp. 22–23 (§2.8); §2.1, Proposition 2.1 and its proof (§§2.4, 2.6), Proposition 2.2
+  (§2.8), Theorem 2.3 (§§4.3, 6.3); §2.2, Theorem 2.6 (§3.4).
 - [JN83] M. Jankins, W. D. Neumann, *Lectures on Seifert manifolds*, Brandeis Lecture Notes 2, 1983:
   §1, Theorem 1.5 (§2.6).
 - [Mos71] L. Moser, *Elementary surgery along a torus knot*, Pacific J. Math. 38 (1971), 737–745:
@@ -980,7 +991,8 @@ identifies.
 - [Sco83] P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983), 401–487:
   §3, Theorem 3.6 (§2.7).
 - [Shi24] T. Shirane, *A note on combinatorial type and splitting invariants of plane curves*,
-  arXiv:2409.07915: §2.2, citing [Neu81], Proposition 2.1, for the moves R0–R8 (§5.6).
+  arXiv:2409.07915: §2.2, citing [Neu81], Proposition 2.1, for the moves R0–R8 (§5.6); proof of
+  Lemma 3.8, citing [Neu81], Lemmas 5.2 and 5.3, for the gluing matrix of a chain (§5.5).
 - [VW25] R. R. Van Why, *Non-affine Stein manifolds and normal crossing divisors*,
   arXiv:2507.22290: §2.4 (the moves R2 and R4) (§5.6); Lemma 2.12, Definition 2.14, Lemma 2.16,
   Theorems 2.9 and 2.17, restating [Neu81], §4, Theorems 3.1, 4.1 and 4.2 (§6.4).
