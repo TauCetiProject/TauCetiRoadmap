@@ -50,8 +50,8 @@ Stated here against Mathlib and Tau Ceti, the targets admitted with `sorry`:
   `TauCeti.IsConnectedSumOf` exhibits as a connected sum of two copies of the lens space
   `TauCeti.LensSpace 2 ℓ`, which is `RP³`.
 
-Not statable at the pins: the existence, uniqueness and stability of singular Ricci flows of
-README §6.1, which need Ricci flow spacetimes (a four-manifold with a time function and a metric on
+Not statable at the pins: the singular Ricci flows consumed in README Layer 6 from the
+SingularRicciFlows roadmap, which need Ricci flow spacetimes (a four-manifold with a time function and a metric on
 the spatial subbundle evolving by Ricci flow), a carrier neither Mathlib nor Tau Ceti has; the
 space `Met_CC(M)` of README §7.2 of metrics locally isometric to the round `S³` or to the round
 cylinder `S² × ℝ`; the Nil metrics of README §8.2, and with them the assembly of README §8.3,
