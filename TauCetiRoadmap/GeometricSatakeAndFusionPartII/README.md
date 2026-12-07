@@ -914,7 +914,7 @@ One proof proceeds as follows. Use the unibranch generic Schubert comparison to 
 
 A minuscule generic flag has IC=F_ℓ[d], so the formula reduces directly to H⁰ of the tube.
 
-*Needs:* §3.5; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; DiamondsAndVStacksPartII §D11.5; DiamondsAndVStacksPartII D11; gap:general-tube-cohomology; gap:schubert-geometric-unibranchness; gap:central-nearby-cycles-algebraicity.
+*Needs:* §3.5; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; DiamondsAndVStacksPartII §D11.5; DiamondsAndVStacksPartII Layers D11a–D11c; gap:general-tube-cohomology; gap:schubert-geometric-unibranchness; gap:central-nearby-cycles-algebraicity.
 
 ### 7.2 Two maximal translations above a divisor
 
@@ -956,7 +956,7 @@ One proof proceeds as follows. Reduce to Iwahori level: the bounded map is prope
 
 The use of algebraicity concerns extending a tube splitting to an étale neighbourhood; the individual tube-stalk formula alone does not suffice.
 
-*Needs:* §7.1; §7.3; §7.4; §3.5; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; DiamondsAndVStacksPartII D11; gap:general-tube-cohomology; gap:connected-fibre-tube-transfer; GeometricSatakeAndFusion GS0, §0.29 “Equal-characteristic Schubert models and coefficient comparison”; GeometricSatakeAndFusion GS0, §0.38 “Relative-position flag correspondences”; gap:central-nearby-cycles-algebraicity; gap:central-nearby-cycles-perversity; gap:algebraic-demazure-fibres.
+*Needs:* §7.1; §7.3; §7.4; §3.5; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; DiamondsAndVStacksPartII Layers D11a–D11c; gap:general-tube-cohomology; gap:connected-fibre-tube-transfer; GeometricSatakeAndFusion GS0, §0.29 “Equal-characteristic Schubert models and coefficient comparison”; GeometricSatakeAndFusion GS0, §0.38 “Relative-position flag correspondences”; gap:central-nearby-cycles-algebraicity; gap:central-nearby-cycles-perversity; gap:algebraic-demazure-fibres.
 
 ### 7.6 General normal minuscule local models
 
