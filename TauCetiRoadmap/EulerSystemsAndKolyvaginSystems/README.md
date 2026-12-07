@@ -2602,7 +2602,7 @@ For a proof route, apply `TauCeti.IsTopologicallyFinitelyGenerated.finite_H1` to
 - For trivial action of `G=C₃²` on `W[3]=𝔽₃`, evaluation on the two generators identifies the cocycles with `𝔽₃²`: there are 9 cocycles, all coboundaries are zero, and H¹ has 9 elements. For the trivial group there is one cocycle and H¹ is zero; the finiteness input does not assert vanishing for all finitely generated groups.
 - For the ramified extension `Φ=ℚ₃(√3)`, uniformizer `π=√3` and trivial `G=C₃`, `T=O`, rational H¹ is zero and `H¹(G,Φ/O)=(Φ/O)[3]≅O/π²` has order 9 and maximal divisible subgroup zero. For `G=ℤ₃` with the same coefficients the image is all of `Φ/O`, and the cokernel is zero. This distinguishes the coefficient degree and ramification from the `ℚ₃` example.
 
-*Needs:* `TauCeti.IsTopologicallyFinitelyGenerated.finite_H1` for the finite discrete module `W[ϖ]`; `TauCeti.ContCohomology.explicitCoeff1` and `Submodule.continuous_mkQ` for the canonical coefficient map; ArithmeticGaloisDuality §R02.1.3 (Rationalisation of lattice cohomology and cohomology of the discrete quotient); its coefficient long exact sequence from §R02.1.2; DerivedModuleAlgebra §1.M.1 (Matlis duality on finite-type and cofinite-type modules); Mathlib's finite-module structure theorem over a DVR. The compact irreducible vanishing theorem is a target here, not an assumed property of continuous cohomology.
+*Needs:* `TauCeti.IsTopologicallyFinitelyGenerated.finite_H1` for the finite discrete module `W[ϖ]`; `TauCeti.ContCohomology.explicitCoeff1` and `Submodule.continuous_mkQ` for the canonical coefficient map; ArithmeticGaloisDuality §R02.1.3 (Rationalisation of lattice cohomology and cohomology of the discrete quotient); its coefficient long exact sequence from ArithmeticGaloisDuality §R02.1.2; DerivedModuleAlgebra §1.M.1 (Matlis duality on finite-type and cofinite-type modules); Mathlib's finite-module structure theorem over a DVR. The compact irreducible vanishing theorem is a target here, not an assumed property of continuous cohomology.
 
 ### 4.2b Analytic cohomology over a possibly infinite base
 
@@ -2700,7 +2700,7 @@ With `d_R = 0`: a basis of `S` diagonalising the localisations, with `exp ≥ m 
 
 The linear-algebra step of the printed form fails when the loss is positive: for `A = (λ, 1; 0, λ)` over `O_λ/λ^n` with `n ≥ 3`, whose image contains `λ²(O_λ/λ^n)²`, there is no basis `s₁, s₂` with `A(s_j)` supported on the `j`-th coordinate, since that would write `A = D·B` with `D` diagonal and `B` invertible, and the second row `(0, λ)` forces `det B ∈ λO_λ`. The corrected statement uses the scaled inverse `C = λ²A^{-1} = (λ, −1; 0, λ)`.
 
-*Needs:* Layer 1.11 `γ`-associated places and `(S, γ)`-abundant tuples; Layer 1.3 Exponents, orders and reducibility depth; Layer 1.6 The field cut out by a Selmer module and saturation of `θ_S`; `SelmerIwasawaCohomology Layer 4`, §4.25 (uniform local annihilation); Layer 1.15 Existence of abundant tuples under the corrected span hypothesis.
+*Needs:* Layer 1.11 `γ`-associated places and `(S, γ)`-abundant tuples; Layer 1.3 Exponents, orders and reducibility depth; Layer 1.6 The field cut out by a Selmer module and saturation of `θ_S`; `SelmerIwasawaCohomology Layer 4`, SelmerIwasawaCohomology §4.25 (uniform local annihilation); Layer 1.15 Existence of abundant tuples under the corrected span hypothesis.
 
 ### 4.5 Cassels structure without residual irreducibility
 
