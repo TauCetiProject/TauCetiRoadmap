@@ -58,13 +58,13 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `ArithmeticLocallySymmetricSpaces.ALS.0.1` (TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:801): unresolved reference AdelicAlgebraicGroups §AA.3.7, unresolved reference ArithmeticLocallySymmetricSpaces §AA.3.7. Goals: GRH.
 - `BordismFormalGroups.1.2` (TauCetiRoadmap/BordismFormalGroups/README.md:232): unresolved reference BordismFormalGroups §F1. Goals: GRH.
 - `BordismFormalGroups.1.5` (TauCetiRoadmap/BordismFormalGroups/README.md:374): route choice BordismFormalGroups §F2 or BordismFormalGroups §F3. Goals: GRH.
-- `BordismFormalGroups.2.2` (TauCetiRoadmap/BordismFormalGroups/README.md:661): unresolved reference GeneralizedCohomology §G2. Goals: GRH.
-- `BordismFormalGroups.2.3` (TauCetiRoadmap/BordismFormalGroups/README.md:789): unresolved reference GeneralizedCohomology §G4. Goals: GRH.
-- `BordismFormalGroups.4.1` (TauCetiRoadmap/BordismFormalGroups/README.md:1245): unresolved reference BordismFormalGroups §G2.5. Goals: GRH.
-- `BordismFormalGroups.5.4` (TauCetiRoadmap/BordismFormalGroups/README.md:1729): unresolved reference BordismFormalGroups §G3.1. Goals: GRH.
-- `BordismFormalGroups.5.5` (TauCetiRoadmap/BordismFormalGroups/README.md:1775): unresolved reference BordismFormalGroups §F1. Goals: GRH.
-- `BordismFormalGroups.6.4` (TauCetiRoadmap/BordismFormalGroups/README.md:2877): unresolved reference GeneralizedCohomology §G4. Goals: GRH.
-- `BordismFormalGroups.6.5` (TauCetiRoadmap/BordismFormalGroups/README.md:3215): unresolved reference GeneralizedCohomology §G2. Goals: GRH.
+- `BordismFormalGroups.2.2` (TauCetiRoadmap/BordismFormalGroups/README.md:662): unresolved reference GeneralizedCohomology §G2. Goals: GRH.
+- `BordismFormalGroups.2.3` (TauCetiRoadmap/BordismFormalGroups/README.md:790): unresolved reference GeneralizedCohomology §G4. Goals: GRH.
+- `BordismFormalGroups.4.1` (TauCetiRoadmap/BordismFormalGroups/README.md:1246): unresolved reference BordismFormalGroups §G2.5. Goals: GRH.
+- `BordismFormalGroups.5.4` (TauCetiRoadmap/BordismFormalGroups/README.md:1730): unresolved reference BordismFormalGroups §G3.1. Goals: GRH.
+- `BordismFormalGroups.5.5` (TauCetiRoadmap/BordismFormalGroups/README.md:1776): unresolved reference BordismFormalGroups §F1. Goals: GRH.
+- `BordismFormalGroups.6.4` (TauCetiRoadmap/BordismFormalGroups/README.md:2878): unresolved reference GeneralizedCohomology §G4. Goals: GRH.
+- `BordismFormalGroups.6.5` (TauCetiRoadmap/BordismFormalGroups/README.md:3216): unresolved reference GeneralizedCohomology §G2. Goals: GRH.
 - `ComplexKahlerGeometry.1.3` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:219): unresolved reference SmoothBundlesConnections §B2. Goals: GRH.
 - `ComplexKahlerGeometry.2.5` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:496): unresolved reference SmoothBundlesConnections §B6. Goals: GRH.
 - `ComplexKahlerGeometry.4.1` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:871): unresolved reference SmoothBundlesConnections §B2. Goals: GRH.
@@ -476,14 +476,14 @@ names no unit of that roadmap, so the item is held until the README is corrected
 - TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:839: AdelicAlgebraicGroups §AA.3.7: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:866: AdelicAlgebraicGroups §AA.3.7: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md:866: ArithmeticLocallySymmetricSpaces §AA.3.7: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/BordismFormalGroups/README.md:599: BordismFormalGroups §F1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/BordismFormalGroups/README.md:762: GeneralizedCohomology §G2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/BordismFormalGroups/README.md:849: GeneralizedCohomology §G4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/BordismFormalGroups/README.md:1282: BordismFormalGroups §G2.5: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/BordismFormalGroups/README.md:1757: BordismFormalGroups §G3.1: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/BordismFormalGroups/README.md:1850: BordismFormalGroups §F1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/BordismFormalGroups/README.md:3200: GeneralizedCohomology §G4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/BordismFormalGroups/README.md:3455: GeneralizedCohomology §G2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:600: BordismFormalGroups §F1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:763: GeneralizedCohomology §G2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:850: GeneralizedCohomology §G4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:1283: BordismFormalGroups §G2.5: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:1758: BordismFormalGroups §G3.1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:1851: BordismFormalGroups §F1: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:3201: GeneralizedCohomology §G4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/BordismFormalGroups/README.md:3456: GeneralizedCohomology §G2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/ComplexKahlerGeometry/README.md:244: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/ComplexKahlerGeometry/README.md:544: SmoothBundlesConnections §B6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/ComplexKahlerGeometry/README.md:909: SmoothBundlesConnections §B2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
