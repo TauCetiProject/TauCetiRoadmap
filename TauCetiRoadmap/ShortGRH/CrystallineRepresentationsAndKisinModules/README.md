@@ -208,7 +208,7 @@ pinned here, has the kernel of `θ` for the integers of a complete algebraically
 *Origin:* the canonical carriers of Mathlib, PadicPeriodRings and PadicHodgeTheory, with the presentation used by
 [ShortProof] expressed as theorems on those carriers.
 
-- Use `A_max`, `B_max⁺ = A_max[1/p]` and `B_max = B_max⁺[1/log[ε]]` supplied by PadicPeriodRings §§3.1–3.3, 5.1–5.6 for
+- Use `A_max`, `B_max⁺ = A_max[1/p]` and the canonical `B_max` obtained by inverting all nonzero cyclotomic periods, with presentation `B_max≃B_max⁺[1/log[ε]]`, supplied by PadicPeriodRings §§3.1–3.3, 5.1–5.6 for
   `C = ℂ_p`; `B⁺` is notation for this `B_max⁺`. Their Frobenius, Galois actions and maps are the supplied ones.
   Use the canonical ideal-based `TauCeti.Perfectoid.AMax` and `BMaxPlus` required by PadicPeriodRings §5.2, with `I=ker θ`. The cyclotomic constructions from
   [`TauCeti/RingTheory/Perfectoid/AMax.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/Perfectoid/AMax.lean)

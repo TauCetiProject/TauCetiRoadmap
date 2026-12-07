@@ -248,7 +248,8 @@ README Layer 4 requires generator-independent Fontaine carriers defined from the
 ideal, with these principal constructions retained as presentations for every generator.
 The public `Perfectoid.ACris`, `BCrisPlus`, `AMax` and `BMaxPlus` do not select a generator;
 period-ring interfaces use those canonical carriers and their presentation comparisons.
-`Perfectoid.BCris` additionally uses the supplied logarithmic period.
+`Perfectoid.BCris` and `Perfectoid.BMax` invert all nonzero elements of the canonical
+cyclotomic period line; localization at a chosen t is only a presentation.
 
 -/
 
