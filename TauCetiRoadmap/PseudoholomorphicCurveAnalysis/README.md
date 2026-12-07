@@ -1125,7 +1125,7 @@ closed subspace of sections with boundary values in `F`. Construct the target sp
   so `W^{1,2}_F` is defined through PDE Lane A item 6's trace, as PH6.2 says.
 
 *Needs:* §§1.1–1.3; §2.4's isothermal charts and bordered atlases; PseudodifferentialOperators
-P5.2 for the boundaryless case; PDE Lane A item 6's trace; Mathlib `VectorBundle`.
+§5.2 for the boundaryless case; PDE Lane A item 6's trace; Mathlib `VectorBundle`.
 
 ### 6.2 Real Cauchy–Riemann operators
 

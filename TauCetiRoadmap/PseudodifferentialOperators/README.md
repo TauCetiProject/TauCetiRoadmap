@@ -2090,7 +2090,7 @@ The distribution-operation API includes:
   gives ⟨id_*u,φ⟩=⟨u,φ⟩; pushing the constant density on ℝ to a point is excluded
   because its support is not proper over that point.
 
-*Needs:* §9.1 wavefront sets; K5a LF tests and distributions; P1–P5 coordinate/frame
+*Needs:* §9.1 wavefront sets; ComplexKahlerGeometry §5.1 LF tests and distributions; P1–P5 coordinate/frame
 comparisons; Brouder–Dang–Hélein v2, Theorem 4.6, Proposition 5.1, Theorems 6.1 and 6.3.
 
 ### Examples
