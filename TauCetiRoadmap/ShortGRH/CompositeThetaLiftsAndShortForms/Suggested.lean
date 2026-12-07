@@ -21,9 +21,8 @@ the Weil representation of a unitary dual pair or its theta kernel.
 
 * Divisibility at each prime (4.9): numbers `err(p) ≥ 0` with `Σ_p err(p)·log p ≤ f·a·(log b)³`
   over every finite set of primes such that, for every prime `p` and every embedding `ι : ℂ → ℂ_p`,
-  the integral ramified source forms have an `𝒪_ι`-submodule of colength dividing `p^l`,
-  `l ≤ err(p)·dim` (a condition on determinants; equivalently `p^l` lies in the zeroth Fitting
-  ideal of the quotient, Tau Ceti `TauCeti.fittingIdeal`, README 6.1 (c)), on which every
+  the integral ramified source forms have an `𝒪_ι`-submodule `S` with `p^l` in the zeroth
+  Fitting ideal of the quotient (Tau Ceti `TauCeti.fittingIdeal`), `l ≤ err(p)·dim`, on which every
   composite lift with a twist of modulus prime to `p` has `ι`-adic valuation at least
   `gain(p) − err(p)`. Here `𝒪_ι` is the valuation subring of `ℂ` pulled back from
   `PadicComplexInt p` along `ι` (Mathlib `ValuationSubring.comap`).
@@ -34,8 +33,8 @@ the Weil representation of a unitary dual pair or its theta kernel.
   values have all conjugates of squared norm at most `exp(f·a·(log b)³)`.
 
 All three lack the carriers above. Layer 1 is algebra over a Frobenius cycle that serves the
-colength bound of 4.9; its statements are steps of that route, not headlines, and are not stated
-here.
+bound of 4.9 for that quotient; its statements are steps of that route, not headlines, and are
+not stated here.
 -/
 
 namespace TauCetiRoadmap.ShortGRH.CompositeThetaLiftsAndShortForms
