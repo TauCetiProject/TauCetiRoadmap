@@ -119,7 +119,7 @@ The admissibility API consists of the following facts.
 - The trivial module 𝔽_p for any compact p-adic Lie group has a one-dimensional fixed space, whereas a countably infinite trivial sum does not. These distinguish both directions of the finite-generation criterion.
 - For A=ℤ_p and V=ℚ_p/ℤ_p with trivial H=1, V[pⁱ] has pⁱ elements but H⁰=V is infinite. The bounded-exponent hypothesis in the cohomology finiteness statement is essential.
 
-*Needs:* the smooth and derived categories of SmoothRepresentationsOfLocalGroups SR.0/SR.0d; PadicLocalLanglandsForGL2Qp §§0.1, 0.3; ModpRepresentationsOfGL2OverLocalFields MP.0/torsion-admissibility; NoncommutativeAndEquivariantIwasawa Layer 0; DeformationAndDerivedPatchingAlgebra Layer 1; CompletedCohomologyPartII Layer 3; `continuousCohomology`.
+*Needs:* the smooth and derived categories of SmoothRepresentationsOfLocalGroups SR.0/SR.0d; PadicLocalLanglandsForGL2Qp §§0.1, 0.3; ModpRepresentationsOfGL2OverLocalFields §0.1; NoncommutativeAndEquivariantIwasawa Layer 0; DeformationAndDerivedPatchingAlgebra Layer 1; CompletedCohomologyPartII Layer 3; `continuousCohomology`.
 
 ### Examples
 
@@ -368,7 +368,7 @@ For F=ℚ_p and irreducible π, prove that the middle comparison is an isomorphi
 - For π=δ∘det, SL₂ acts trivially and its H¹ is zero. Thus S¹ injects into the multiplicity space, and for odd p both vanish in the unquotiented infinite tower.
 - For p≥5 the exceptional irreducibles lie in twists of {χ,St⊗χ,I(χ,χε)}. At p=2 or 3 use the representation exclusions themselves; no assertion of three distinct objects is made.
 
-*Needs:* §§0.2, 1.6 and 2.1–2.4; ModpRepresentationsOfGL2OverLocalFields MP.0/scalar-extension; PadicLocalLanglandsForGL2Qp §§2.1–2.7, 5.1–5.2. The character vanishing Check additionally uses §2.2.
+*Needs:* §§0.2, 1.6 and 2.1–2.4; ModpRepresentationsOfGL2OverLocalFields §0.6; PadicLocalLanglandsForGL2Qp §§2.1–2.7, 5.1–5.2. The character vanishing Check additionally uses §2.2.
 
 ### Examples
 
@@ -540,7 +540,7 @@ The API includes the following statements.
 - Negative control for general F: for F the unramified cubic extension of ℚ_p, p>2, there is a smooth irreducible GL₂(F)-representation over the residue field, the field with p³ elements, that is not admissible, on which pI₂ acts trivially, so that it is a k[G′]-module, and whose endomorphism ring contains an algebraic closure of 𝔽_p (LE19, Theorems 1.1–1.2, pp. 1–2, the construction of §2, p. 4, and Theorems 3.2–3.4, pp. 5–6; LE19 line 30, line 49, line 169). Taking W=π, the cosocle has length 1 while `Hom(W,π)` is infinite-dimensional, and `π^{I₁}` is infinite-dimensional because a non-admissible representation has infinite-dimensional invariants under every pro-p open subgroup. This is why the Hom statements and the I₁ Check carry F=ℚ_p.
 - For the trivial group H=1, H⁰(H,V(π))=V(π) and Hⁱ=0 for i>0. For H=ℤ_p with one trivial k value, degrees 0 and 1 have that same one-point support and dimension 1.
 
-*Needs:* §0.3; ModpRepresentationsOfGL2OverLocalFields MP.0/scalar-extension and MP.1/central-ext; PadicLocalLanglandsForGL2Qp §2.6; ClassFieldTheory Layers 5 and 9; `FiniteDimensional`, `Set.Finite`.
+*Needs:* §0.3; ModpRepresentationsOfGL2OverLocalFields §0.6 and §1.4; PadicLocalLanglandsForGL2Qp §2.6; ClassFieldTheory Layers 5 and 9; `FiniteDimensional`, `Set.Finite`.
 
 **5.2 Ascent from arithmetic levels to the infinite tower.**
 Let F=ℚ_p, p>2, n≥0 and K/ℚ_p finite. Prove the following strictly exact sequences of prodiscrete G′-modules, with all maps the natural arithmetic pullback or level pullback:
@@ -583,7 +583,7 @@ The S¹-invariant spaces in §5.2 are finite-dimensional by admissibility. After
 - At level n, twists by characters δ of ℚ_pˣ/p²ℤ that are trivial on `N_{K/ℚ_p}Kˣ` and for which δ∘Nrd is trivial on Ǧ_n permute the relevant supports through the twist comparison. The first condition keeps the Gal_K-invariant condition, the second the Ǧ_n-invariant condition. The second is automatic for n≥1, since Nrd(Ǧ_n)⊂1+pℤ_p is pro-p and δ has values of order prime to p there; at n=0 it says that δ is unramified. Negative control: p=5, n=0, K=ℚ₅(ζ₅), δ trivial at 5 and equal to reduction modulo 5 on ℤ₅ˣ. Then δ is trivial on the norm group 5^ℤ(1+5ℤ₅) of K, but δ(Nrd(2))=δ(4)=4≠1 for the central 2∈Ǧ₀, so the twist changes the Ǧ₀-character and need not preserve the level-zero support.
 - For p=3, ℚ₃ˣ/3ℤ has prime-to-3 character quotient 𝔽₃ˣ of order 2, giving two possible absolute central characters. At p=2 the global theorem is outside its prime range even though that character quotient has order 1.
 
-*Needs:* §§1.5–1.6, 2.5, 4.4 and 5.1–5.2; ModpRepresentationsOfGL2OverLocalFields MP.0/scalar-extension, MP.1/central-ext; PadicLocalLanglandsForGL2Qp §§2.1–2.7, 5.1–5.2.
+*Needs:* §§1.5–1.6, 2.5, 4.4 and 5.1–5.2; ModpRepresentationsOfGL2OverLocalFields §0.6, §1.4; PadicLocalLanglandsForGL2Qp §§2.1–2.7, 5.1–5.2.
 
 ### 5.4 Finite length of arithmetic Drinfeld cohomology
 
@@ -602,7 +602,7 @@ As the geometric corollary, prove for every smooth admissible k[G′]-module π 
 - At exponent a=1 the coefficient theorem is the k result. For a=2 the sequence 0→ϖ_LO/ϖ_L²→O/ϖ_L²→k→0 has two k-graded pieces; their long exact cohomology sequence preserves finite length without dividing by p.
 - For F≠ℚ_p and n>0, arithmetic cohomology can have non-admissible dual at sufficiently large K. The general-F theorem of §6.1 is about multiplicities instead (CDN23, Theorem 2.13, p. 30; CDN23 line 1307).
 
-*Needs:* §§0.3 and 5.1–5.3; ProetaleCohomologyOfPAdicCurvesAndTowers §7.7 and gap:proetale-finite-presentation; ModpRepresentationsOfGL2OverLocalFields MP.0/finite-presentation and MP.1/cosocle-length; PadicLocalLanglandsForGL2Qp §§2.1–2.7; the central-character and coefficient dévissage specified here; EndoscopicTransferAndUnitaryTraceComparison §12.19.
+*Needs:* §§0.3 and 5.1–5.3; ProetaleCohomologyOfPAdicCurvesAndTowers §7.7 and gap:proetale-finite-presentation; ModpRepresentationsOfGL2OverLocalFields §0.3 and §1.5; PadicLocalLanglandsForGL2Qp §§2.1–2.7; the central-character and coefficient dévissage specified here; EndoscopicTransferAndUnitaryTraceComparison §12.19.
 
 ### Examples
 
@@ -654,7 +654,7 @@ To prove finite presentation, use arithmetic/Stein Hochschild–Serre to compare
 - For an identity level map the induced dual map is the identity. Composing levels m≥n≥j gives Π_m→Π_n→Π_j, in the reverse direction from cohomological pullback.
 - Continuous linear functionals on ∏ℕk use finitely many coordinates; its entire algebraic dual is larger. The finite quotient computation therefore uses the continuous dual throughout.
 
-*Needs:* §5.2’s topology and §5.4 for the ℚ_p refinement; ProetaleCohomologyOfPAdicCurvesAndTowers §7.7 and gap:proetale-finite-presentation directly for every F; ClassicalAdicEtaleCohomology gap:arithmetic-stein-hochschild-serre; EndoscopicTransferAndUnitaryTraceComparison §12.19; ModpRepresentationsOfGL2OverLocalFields MP.0/finite-presentation and MP.0/finiteness-calculus; ClassFieldTheory Layer 5; PadicLocalLanglandsForGL2Qp §0.3; `Representation`, `Field.absoluteGaloisGroup`.
+*Needs:* §5.2’s topology and §5.4 for the ℚ_p refinement; ProetaleCohomologyOfPAdicCurvesAndTowers §7.7 and gap:proetale-finite-presentation directly for every F; ClassicalAdicEtaleCohomology gap:arithmetic-stein-hochschild-serre; EndoscopicTransferAndUnitaryTraceComparison §12.19; ModpRepresentationsOfGL2OverLocalFields §0.3 and §0.4; ClassFieldTheory Layer 5; PadicLocalLanglandsForGL2Qp §0.3; `Representation`, `Field.absoluteGaloisGroup`.
 
 ### 6.3 Finite length, higher-dimensional vanishing and the supersingular block
 
@@ -691,7 +691,7 @@ Prove also the equivalence of this smooth-vector finiteness theorem with the ari
 - For odd p the character multiplicity is bounded by 0→Hom_G(δ,H¹(M_∞,k))→H²(SL₂(ℚ_p),k)=0. At p=2 the right-hand group is k, so this proof does not establish the theorem there.
 - At an identity level map, the two induced pullback maps and their smooth-vector restrictions are identities. For zero coefficient the finite-dimensional smooth space has dimension 0.
 
-*Needs:* §§0.2, 1.6, 2.2, 2.5, 5.2 and 5.4; EndoscopicTransferAndUnitaryTraceComparison §§12.7, 12.11, 12.14, 12.19 and gap:lubin-tate-arithmetic-descent; ModpRepresentationsOfGL2OverLocalFields MP.1/smooth-dual-length; the compact-continuous dual topology and finite-dimensional descent error terms.
+*Needs:* §§0.2, 1.6, 2.2, 2.5, 5.2 and 5.4; EndoscopicTransferAndUnitaryTraceComparison §§12.7, 12.11, 12.14, 12.19 and gap:lubin-tate-arithmetic-descent; ModpRepresentationsOfGL2OverLocalFields §1.6; the compact-continuous dual topology and finite-dimensional descent error terms.
 
 ### Examples
 
