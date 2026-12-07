@@ -330,8 +330,9 @@ of `ThetaKernelsForUnitaryDualPairs §6.11 (b)` for the trivial character, the s
 `s₀ = (m − n)/2` (its integrand is the spherical section of §6.11 (a) at `ι(h, 1)`). At a split `v`, `S_v` is the sum of
 `ThetaKernelsForUnitaryDualPairs §6.11 (c)` at `X_1 = X_2 = q_v^{−m/2}` and the spherical function `1`, the two lattice
 indices of §6.11 (c) being the indices of `L` at `w` and at `w̄`. With the bound `Q^{(n−1)/2}` for the Satake parameters
-of the trivial representation (`LocalFactorsOfTwistsAndTypes §3.4`), `S_v − 1` is at most a constant times `q_v^{−3}` at
-an inert and `q_v^{−3/2}` at a split place when `m ≥ 2n + 1`, and the product converges.
+of the trivial representation (`LocalFactorsOfTwistsAndTypes §3.4`, with `Q = q_w = q_v` at a split place), `S_v − 1` is
+at most a constant times `q_v^{−3}` at an inert and `q_v^{−3/2}` at a split place when `m ≥ 2n + 1`, and the product
+converges.
 
 *Needs:* 1.1, 1.3; `AdelicUnitaryGroupsAndAlgebraicModularForms §5.1` (forms of a type, Petersson product).
 
@@ -2123,8 +2124,9 @@ from Siegel's main theorem (`HermitianFormsAndLattices §6.5 (a)`, with `§§6.1
 of masses (`HermitianFormsAndLattices §6.4 (b)`); and 6.9 from Hecke's continuation and functional equation
 (`AnalyticNumberTheoryPartI §2.3a`). The derivations read `G(S)` as the adelic points of the unitary group over `E⁺`
 through conjugation by the frame, as in the proof route of `AdelicUnitaryGroupsAndAlgebraicModularForms §4.3 (c)`, and
-the masses as those of `HermitianFormsAndLattices` through its §4.4. No other result of the route (Layers 1–6) is taken
-whole from another roadmap. The sections that state modest forms of general theorems name, in a closing sentence, the
+the masses as those of `HermitianFormsAndLattices §5.5`, through `AdelicUnitaryGroupsAndAlgebraicModularForms §4.4`.
+No other result of the route (Layers 1–6) is taken whole from another roadmap. The sections that state modest forms
+of general theorems name, in a closing sentence, the
 general section that also implies them: `HermitianFormsAndLattices §5.4` (1.2 (c), (d)), `§6.0a` (3.2);
 `AdelicAlgebraicGroups §3.4` (2.2); `ThetaKernelsForUnitaryDualPairs §6.4a` (2.6 (c) for Schwartz–Bruhat data and
 isotropic `T`), `§6.11` (1.4 (a), with `LocalFactorsOfTwistsAndTypes §3.4`). The objects on which
