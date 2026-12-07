@@ -575,7 +575,7 @@ and disjoint-union comparisons with their exact degree and Koszul conventions.
 
 *Needs:* §§3.1–3.2, 0.4; PseudodifferentialOperators P1, P5–P7; IndexTheory I1–I2 and I7 (§7.1 the de
 Rham and §7.2 the signature operator, whose indices χ and σ give the untwisted term); SpinGeometry
-G6.1 and G6.4 (`D=d+d*` on exterior forms and its symbol, for the symbol of `d_A*⊕d_A⁺`) and G2
+G6.1 and G6.4 (`D=d+d*` on exterior forms and its symbol, for the symbol of `d_A*⊕d_A⁺`) and Layer 2
 (volume, chirality and exterior-form comparisons); HeegaardFloer F0.2 (§2.4); Donaldson–Kronheimer
 Chapter 4; Donaldson §3.2 (p. 47) and §3.3.2 (p. 64).
 
@@ -1467,7 +1467,7 @@ Definition 2.37, p. 16).
 
 *Needs:* §9.4 (the coherent pair-strip complex); FukayaTheory FK1.1 (geometric and orientation
 carriers: relative spin lifts and backgrounds), FK1.2b (labelled integral classes, caps and coefficient
-transport), FK6 (the monotone decorated branch) and FK8.0 (sign laws); SpinGeometry G4 (G4.2 principal
+transport), FK6 (the monotone decorated branch) and FK8.0 (sign laws); SpinGeometry Layer 4 (G4.2 principal
 spin lifts, G4.3 the spin obstruction); §4.4 and §10.1 (the gauge and mixed determinant systems); §7.4
 (the framing data); Daemi–Fukaya–Lipyanskiy, *Atiyah–Floer*, §2.2 (p. 8) and Definition 2.37 (p. 16).
 

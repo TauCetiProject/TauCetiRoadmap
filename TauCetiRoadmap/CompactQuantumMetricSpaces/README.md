@@ -792,7 +792,7 @@ its state metric with `W₁` and its point metric with the geodesic distance. Fo
 open Euclidean domain `O` use R7.8's bounded-function distance formula of 3.1 type, not a
 compact state-space conclusion for `C(O)`. This section owns the metric consequence; the
 analytic Dirac operator and the gradient approximation remain with their suppliers.
-*Needs:* 3.5, 3.3, 1.4; RiemannianGeometry R7.8; SpinGeometry G6.
+*Needs:* 3.5, 3.3, 1.4; RiemannianGeometry R7.8; SpinGeometry Layer 6.
 
 **Checks.**
 

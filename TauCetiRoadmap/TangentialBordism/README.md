@@ -543,7 +543,7 @@ Its API includes:
 - On the interval-first cylinder I×[0,1] with orientation (e_t,e_s), the outward-first faces are [0,1] with direction +e_s at t=1 (det(e_t,e_s)=+1) and −e_s at t=0 (det(−e_t,−e_s)=+1), and on the free face +e_t at s=0 (det(−e_s,e_t)=+1) and −e_t at s=1, which is minus the product orientation of I×∂[0,1]=I×([1]−[0]), the sign (−1)^(dim I) of DifferentialGeometry 5.5b's product rule. Reversing the cylinder puts +[0,1] at t=0 and −[0,1] at t=1, the M⊔(−N) convention with M=N=[0,1]; inward-first faces would give the opposite end signs.
 - On ℝ with its increasing orientation, the pin's oriented-chart generator at 0 has reduced connecting-map image [−1]−[1] (the zero-sphere generator [−b₀]−[b₀] with b₀=1), while AlgebraicTopology 6.3's segment [−1,1] has [1]−[−1], so u₁=−1; identifying the two generators without u₁ would reverse the fundamental class of every oriented 1-manifold and give the positive interval the boundary [0]−[1], against the outward-first rule.
 
-*Needs:* Tau Ceti `TauCeti.Manifold.Orientation`, `TauCeti.Manifold.Orientation.neg`, `TauCeti.Manifold.Orientation.pullback`, `TauCeti.Manifold.Orientation.prod`, `TauCeti.boundaryOrientation`, `TauCeti.Manifold.Orientation.interval`, `TauCeti.IsOrientedAtlas.orientation`, `TauCeti.orientable_closedBall`, `TauCeti.localOrientationOfManifoldOrientation` and `TauCeti.reducedSingularHomologySphereIso`; B1.6 corner models; DifferentialGeometry §§2.1–2.2 and 5.5b; AlgebraicTopology 6.3; SpinGeometry G4–G5.0; GeneralizedCohomology Layer 5 bundle diagrams.
+*Needs:* Tau Ceti `TauCeti.Manifold.Orientation`, `TauCeti.Manifold.Orientation.neg`, `TauCeti.Manifold.Orientation.pullback`, `TauCeti.Manifold.Orientation.prod`, `TauCeti.boundaryOrientation`, `TauCeti.Manifold.Orientation.interval`, `TauCeti.IsOrientedAtlas.orientation`, `TauCeti.orientable_closedBall`, `TauCeti.localOrientationOfManifoldOrientation` and `TauCeti.reducedSingularHomologySphereIso`; B1.6 corner models; DifferentialGeometry §§2.1–2.2 and 5.5b; AlgebraicTopology 6.3; SpinGeometry Layer 4–§5.0; GeneralizedCohomology Layer 5 bundle diagrams.
 
 ### 2.3 Quotient and bundle adapters (B1.5)
 
@@ -726,7 +726,7 @@ Their API includes:
   giving (1,1,1) in the bounding/nonbounding convention. A meridian bounding
   a Spin disc would give (1,1,0) and would not identify the Lie Spin filling.
 
-*Needs:* B1.5–B1.6; Mathlib `sigPos` and `sigNeg` for the signature of the relative intersection form; AffineMorseLefschetz A0, A5–A6; ComplexKahlerGeometry K7.1; CharacteristicClasses C3; SpinGeometry G4; IndexTheory I7.2.
+*Needs:* B1.5–B1.6; Mathlib `sigPos` and `sigNeg` for the signature of the relative intersection form; AffineMorseLefschetz A0, A5–A6; ComplexKahlerGeometry K7.1; CharacteristicClasses C3; SpinGeometry Layer 4; IndexTheory I7.2.
 
 ### Examples
 
@@ -2253,7 +2253,7 @@ early lift criterion does not depend on this bordism application.
 - A countable disjoint union of oriented half-spaces admits the componentwise coordinate frames, each of determinant 1; compactness and connectedness are unnecessary. On the empty manifold the frame and both total-space maps are empty functions.
 - The closed half-space ℍ³ has boundary and is not compact, so it has neither a finite triangulation nor B1.5's compact relative one; the obstruction route runs on its interior ℝ²×(0,∞)≅ℝ³, whose smooth triangulation is infinite and locally finite, and the inclusion of the interior is a homotopy equivalence of contractible spaces. For the solid torus S¹×D², and for S¹×[0,1)×ℝ, the interior and the manifold are both homotopy equivalent to S¹; the closed unit ball D³ is compact, yet its interior's triangulation is infinite.
 
-*Needs:* B2.4; B3.2(c), B3.3–B3.4; B4.3–B4.6; B6.1–B6.2; B1.5–B1.6; GeometricTopology Layers 1.1 and 11.3; Tau Ceti `AbstractSimplicialComplex.realizationCWComplex` and `TauCeti.IsSmoothTriangulation`, and for the nullbordism headlines `TauCeti.boundaryChartedSpace`, `TauCeti.isManifold_boundary`, `TauCeti.boundaryOrientation` and `TauCeti.Manifold.Orientation.IsOrientationPreservingAt`; SpinGeometry G4; SpinRepresentations Layer 7; AlgebraicTopology Layer 8; CharacteristicClasses C1.
+*Needs:* B2.4; B3.2(c), B3.3–B3.4; B4.3–B4.6; B6.1–B6.2; B1.5–B1.6; GeometricTopology Layers 1.1 and 11.3; Tau Ceti `AbstractSimplicialComplex.realizationCWComplex` and `TauCeti.IsSmoothTriangulation`, and for the nullbordism headlines `TauCeti.boundaryChartedSpace`, `TauCeti.isManifold_boundary`, `TauCeti.boundaryOrientation` and `TauCeti.Manifold.Orientation.IsOrientationPreservingAt`; SpinGeometry Layer 4; SpinRepresentations Layer 7; AlgebraicTopology Layer 8; CharacteristicClasses C1.
 
 ### 8.5 Projective boundary constructions (B3.5)
 

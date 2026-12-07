@@ -1444,7 +1444,7 @@ Seifert quadratic refinement and knot Arf invariant, §4.4's Alexander
 module, Seifert presentation, Crowell comparison and perfect-commutator
 criterion and Layer 5's zero surgery; the pinned `TauCeti.KnotTheory.alexanderMatrix`;
 §3.5's normal-bundle theorem and dimension-four transversality;
-gap:tangent-microbundle-stable-classifier; SpinGeometry G4;
+gap:tangent-microbundle-stable-classifier; SpinGeometry Layer 4;
 TangentialBordism B2.1–B2.4,
 B3.2(b)–(c) and B3.3 for Ω₃^Spin(S¹); the ℤ[ℤ]-homology-surgery theorem and
 the TOP normal-map correspondence above; §3.5's marked contractible
@@ -1692,7 +1692,7 @@ The Spinᶜ group, lift and determinant constructions have the following API.
   Twisting by the order-two line changes the lift but leaves c₁ fixed,
   since 2t=0; determinant classes do not classify all lifts injectively.
 
-*Needs:* SpinGeometry G4's frame lifts and covering adapters;
+*Needs:* SpinGeometry Layer 4's frame lifts and covering adapters;
 CharacteristicClasses C2–C3's Chern and Stiefel–Whitney classes;
 AlgebraicTopology Stage 8's obstruction theory and Bockstein sequence.
 The Enriques computation uses §7.3 only as an example.
@@ -1827,7 +1827,7 @@ The Pontryagin-square construction and low bundle lifts have the following API.
 
 *Needs:* TangentialBordism B4.1's integral higher diagonal and mod-two
 comparison; AlgebraicTopology cochain coefficients and Stage 8's
-Postnikov lifts; CharacteristicClasses C2–C3; SpinGeometry G4–G6.
+Postnikov lifts; CharacteristicClasses C2–C3; SpinGeometry Layers 4–6.
 
 **All-rank oriented determination in dimension four.** On a CW complex
 X of dimension≤4, make the preceding H¹ action explicit as

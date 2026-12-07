@@ -388,7 +388,7 @@ highest weights and positive mass are not inputs. For a homogeneous solution
 set is `{k : k≥0} ∪ {1−n−k : k≥0}`; derive the radial mode inverse, weighted norm,
 derivative shift and branch multiplicities.
 
-*Needs:* SpinGeometry G3–G6; ComplexKahlerGeometry K5a; RiemannianGeometry R5a
+*Needs:* SpinGeometry Layers 3–6; ComplexKahlerGeometry K5a; RiemannianGeometry R5a
 (hypersurface connection); 1.1.
 
 **Checks.**
@@ -740,7 +740,7 @@ constant in such a frame by an element of `H¹_(−q)`, q=(n−2)/2 (Cecchini–
 Definition 2.4, p. 8). For every constant model spinor construct an exterior
 section and a global cutoff extension, and identify its Dirac and gradient errors.
 
-*Needs:* SpinGeometry G3–G5; 0.1; 1.1.
+*Needs:* SpinGeometry Layers 3–5; 0.1; 1.1.
 
 **Checks.**
 
@@ -763,7 +763,7 @@ For weak solutions with correction in `H¹_(−q)` prove the annular cutoff, tra
 limits; weighted H¹ membership alone does not give an all-radius trace limit, so a
 justified exhaustion limit is used, and the mass remains the full radius limit.
 
-*Needs:* SpinGeometry G5–G6; 0.2; 1.1; 4.1.
+*Needs:* SpinGeometry Layers 5–6; 0.2; 1.1; 4.1.
 
 **Checks.**
 
@@ -810,7 +810,7 @@ Green's formula and prove self-adjointness of the closure. Compare the mean
 curvature with R5b's `A(X,Y) = ⟨B(X,Y),ν⟩` and fix its sign in the Green identity
 before translating a source's H.
 
-*Needs:* SpinGeometry G3–G6; ComplexKahlerGeometry K5a; PDE Layers 4–5;
+*Needs:* SpinGeometry Layers 3–6; ComplexKahlerGeometry K5a; PDE Layers 4–5;
 RiemannianGeometry R5b; 1.1.
 
 **Checks.**

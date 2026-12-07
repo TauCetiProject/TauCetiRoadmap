@@ -1155,7 +1155,7 @@ SpinGeometry's weight dictionary for the spin covering.
 - `U(n)` on `ℂⁿ`: `e = c_n = x₁⋯x_n` in `ℚ[x₁,…,x_n]^(S_n)`, a non-zero-divisor in the
   polynomial ring.
 
-*Needs:* Layer 6.2; CharacteristicClasses C5 universal rings and torus injection; SpinGeometry G5.
+*Needs:* Layer 6.2; CharacteristicClasses C5 universal rings and torus injection; SpinGeometry Layer 5.
 
 ### 6.4 Integrality (I6.4)
 
@@ -1229,7 +1229,7 @@ series. In dimension 4 verify `sign(M) = ⟨p₁(TM)/3, [M]⟩`.
 - `S²` (dimension `4·0 + 2`): the middle pairing on `H¹ = 0` is alternating and the chiral index
   is 0; on `S⁴`, `σ = 0 = p₁/3`.
 
-*Needs:* Layers 6.1–6.3; SpinGeometry G2; ComplexKahlerGeometry §§5.1, 5.5 and 5.7 (complex Hodge star, de Rham pairing and the real Hodge theorem); CharacteristicClasses C5.
+*Needs:* Layers 6.1–6.3; SpinGeometry Layer 2; ComplexKahlerGeometry §§5.1, 5.5 and 5.7 (complex Hodge star, de Rham pairing and the real Hodge theorem); CharacteristicClasses C5.
 
 ### 7.3 The Dolbeault operator and Hirzebruch–Riemann–Roch (I7.3)
 
@@ -1383,7 +1383,7 @@ keep the general index formula above, with no parity conclusion from G6.7.
 - K3 with the reversed orientation: `σ = 16`, `ind D⁺ = −2`, `α = −1`.
 - `ℂP²` is not spin (`w₂ ≠ 0`) and has `σ = 1`, not divisible by 16; `S⁴` has `σ = 0 = −16 · 0`.
 
-*Needs:* Layers 6.1–6.4 and 7.2; SpinGeometry G2, G5, G6 and G6.7; CharacteristicClasses C5.
+*Needs:* Layers 6.1–6.4 and 7.2; SpinGeometry Layer 2, Layer 5, Layer 6 and G6.7; CharacteristicClasses C5.
 
 ### 7.6 Vanishing in odd dimensions (I7.6)
 

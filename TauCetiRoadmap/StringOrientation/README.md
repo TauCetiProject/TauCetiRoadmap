@@ -1210,7 +1210,7 @@ constant term is injective.
 - Weight 14: `M_14=ℂE₄²E₆`, constant term 1.
 - Dimension 32: `dim M_16=2`, excluded.
 
-*Needs:* S4.2, S6.1; SpinGeometry G6; IndexTheory I7; ModularForms.
+*Needs:* S4.2, S6.1; SpinGeometry Layer 6; IndexTheory I7; ModularForms.
 
 ### 6.3 Framed counterexamples to the refined questions (S6.3)
 

@@ -824,7 +824,7 @@ developing map; no injectivity of the developing map is assumed at this stage.
   pullback to the universal cover of a flat Tⁿ along its developing map is the trivial Spin
   structure of ℝⁿ.
 
-*Needs:* 0.6; SpinGeometry G3–G5 with G4.2; SmoothBundlesConnections B1.4; CharacteristicClasses
+*Needs:* 0.6; SpinGeometry Layers 3–5 with G4.2; SmoothBundlesConnections B1.4; CharacteristicClasses
 C1.
 
 ### 8.2 The lifted blow-up

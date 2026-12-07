@@ -181,7 +181,7 @@ For every oriented bundle `E`, construct the distinguished stable spin lift `δ(
 - The full-turn count: the rotation by `θ` in the plane `(e₁,e₂)` lifts to `cos(θ/2) + sin(θ/2)e₁e₂` in `Spin(k)`, and `diag(R_θ,R_θ)` lifts to the product `(cos(θ/2) + sin(θ/2)e₁e₂)(cos(θ/2) + sin(θ/2)e_(k+1)e_(k+2))` in `Spin(2k)`, the two factors commuting; at `θ = 2π` each factor is `−1` and the product is `+1`, so the lift of the generating loop of `π₁(SO(k))` closes and `A ↦ diag(A,A)` lifts to `Spin(2k)` for `k ≥ 2`. The one-block map `A ↦ diag(A,1)` has no lift: the same loop lifts to a path ending at `−1`.
 - Whitney: for oriented `E`, `w₂(E⊕E) = 2w₂(E) + w₁(E)² = 0`, consistent with the existence of `δ(E)`; `E_2 ⊕ ℝ³` with `η_2 ≠ 0` has `w₂ ≠ 0`, so no lift exists for the pairing of `E_2` with a trivial bundle of the same rank, and the doubling is essential.
 
-*Needs:* §1.2 (`relationSet_stabilizer_central`), §1.3 (simple connectivity, even Chern evaluations); SpinGeometry G4 (spin lifts, `w₂`, stabilization, direct sum, the `H¹(−;ℤ/2)` torsor); CharacteristicClasses C3.2 (Whitney sum formula, `w₂` as the mod-two reduction of `c₁` for complex bundles); SmoothBundlesConnections Layers 1–2 and 5; AlgebraicTopology §6.1 (universal coefficients and the coefficient sequence of `0 → ℤ → ℤ → ℤ/2 → 0`); Scaduto–Stoffregen, *On Newstead's Mayer–Vietoris argument*, introduction, and *The cohomology of rank two stable bundle moduli*, introduction.
+*Needs:* §1.2 (`relationSet_stabilizer_central`), §1.3 (simple connectivity, even Chern evaluations); SpinGeometry Layer 4 (spin lifts, `w₂`, stabilization, direct sum, the `H¹(−;ℤ/2)` torsor); CharacteristicClasses C3.2 (Whitney sum formula, `w₂` as the mod-two reduction of `c₁` for complex bundles); SmoothBundlesConnections Layers 1–2 and 5; AlgebraicTopology §6.1 (universal coefficients and the coefficient sequence of `0 → ℤ → ℤ → ℤ/2 → 0`); Scaduto–Stoffregen, *On Newstead's Mayer–Vietoris argument*, introduction, and *The cohomology of rank two stable bundle moduli*, introduction.
 
 ### 2.3 Handle relative-spin lifts and the rank-two nonspin example
 
@@ -207,7 +207,7 @@ The rank-two example `r = 2`, `d = 1`, `g = 2 → 3` is not spin. Here `E_g` is 
 - Dimension count: `dim L_g = (2g−2)(r²−1) + (r²−1) = (2g−1)(r²−1)`, half of `dim(N_g × N_(g+1)) = (4g−2)(r²−1)`; a model that let the new holonomy `C` range over `U(r)` would have dimension `(2g−2)(r²−1) + r²` and could not be Lagrangian.
 - `r = 2`, `g = 2 → 3`: `w₂(TL_2) = p*η_2 ≠ 0` while `w₂(TN_2) = 0`, so `L_2` is not spin; the relative-spin lift exists for the background `(0, E_3)`, and `p*b_2 + q*b_3 = q*η_3 = p*η_2` is `w₂(TL_2)`, as the identity requires.
 
-*Needs:* §2.2 (`E_g`, `B_g`, `σ_g`, `δ`); §1.2 (`relationSet_stabilizer_central`, the genus-one point); §1.5 (the symplectomorphism of a determinant-preserving diffeomorphism); SpinGeometry G4; CharacteristicClasses C3.2 (Whitney sum formula); Wehrheim–Woodward Lemma 3.4.5; Scaduto–Stoffregen, both references, as located above.
+*Needs:* §2.2 (`E_g`, `B_g`, `σ_g`, `δ`); §1.2 (`relationSet_stabilizer_central`, the genus-one point); §1.5 (the symplectomorphism of a determinant-preserving diffeomorphism); SpinGeometry Layer 4; CharacteristicClasses C3.2 (Whitney sum formula); Wehrheim–Woodward Lemma 3.4.5; Scaduto–Stoffregen, both references, as located above.
 
 ### 2.4 Stabilization, composition and choice transport
 
@@ -221,7 +221,7 @@ on `F`, with every bundle pulled back along its projection. Define the composed 
 
 Construct the evaluation-bundle isomorphisms under base-point/holonomy-presentation changes, determinant-preserving surface and bordism diffeomorphisms, and the line-tensoring maps of §1.5. The trace-free adjoint bundle is unchanged by a central line tensor, so these comparisons carry `η_g`, `B_g`, the tangent stabilization and the doubled spin lift. Paths used to move an evaluation point and all relative determinant identifications remain comparison data. On the simply connected surface values and elementary supports, prove the vanishing of the relevant `H¹` lift torsors and identify the resulting spin-structure classes. Construct orientation-line comparisons on the full change groupoid, prove that the residual constant spin-deck automorphism does not change a determinant orientation, and prove identity/composition and isotopy laws there. This is descent of the orientation construction, not a strict mapping-class-group action on one chosen principal spin bundle. For other admissible branes retain FukayaTheory's `H¹`/relative-background twist and sign; their different decorations are not identified.
 
-*Needs:* §§2.2–2.3; SpinGeometry G4; SmoothBundlesConnections Layers 1–2; FukayaTheory FK1.1 (relative-spin skeletal presentations, orientation-line change laws); AlgebraicTopology Layer 4 (cellular approximation); HeegaardFloer F1.4 (determinant lines).
+*Needs:* §§2.2–2.3; SpinGeometry Layer 4; SmoothBundlesConnections Layers 1–2; FukayaTheory FK1.1 (relative-spin skeletal presentations, orientation-line change laws); AlgebraicTopology Layer 4 (cellular approximation); HeegaardFloer F1.4 (determinant lines).
 
 ### 2.5 Orientation lines of quilted operators
 

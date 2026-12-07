@@ -1608,7 +1608,7 @@ part of the cited B3.2(b–c) supplier, not inferred from Atiyah's count alone.
 - The complex projection sends (1,0) to the north pole and (0,1) to the south pole. For its chart sections on w=e^(iθ), the fibre transition is w⁻¹ with winding −1; using w instead reverses the sign before the supplied disc-boundary comparison.
 - The quaternionic fibre inclusion sends 1 to (0,1) and −1 to (0,−1), distinct points over the same line. The ordered basis (1,i,j,k) has orientation +1, whereas (1,i,j,−k) has determinant −1; such a coordinate change requires an explicit sign adapter.
 
-*Needs:* Section 5.0; TopologicalKTheory T1.5a; SpinGeometry G4; TangentialBordism
+*Needs:* Section 5.0; TopologicalKTheory T1.5a; SpinGeometry Layer 4; TangentialBordism
 B1 and B3.2(b–c); AlgebraicTopology relative duality and the fibration LES from DGFloer
 Layer 1 item 2; GeneralizedCohomology §4.0 and G4.0b's quaternionic charts and smooth
 Hopf quotient; ComplexKahlerGeometry K7.1's complex charts and RiemannianGeometry
@@ -2806,7 +2806,7 @@ comparison witnesses; this does not follow just from an order bound or a congrue
 
 ### 9A.3 Eells–Kuiper and the quaternionic bundle
 
-*Needs:* 9A.2; IndexTheory I7.2/I7.5; SpinGeometry G4; CharacteristicClasses C6–C7; Layer 1 for smooth recognition.
+*Needs:* 9A.2; IndexTheory I7.2/I7.5; SpinGeometry Layer 4; CharacteristicClasses C6–C7; Layer 1 for smooth recognition.
 
 **Eells–Kuiper and an actual S³-bundle model.** For a smooth homotopy
 seven-sphere the Spin structure is unique. 9A.2 supplies a parallelizable

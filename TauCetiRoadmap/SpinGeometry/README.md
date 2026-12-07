@@ -2020,8 +2020,8 @@ G6.1; G3.3's curvature compatibility; SmoothBundlesConnections Layer 5's
 curvature, with Tau Ceti's `CovariantDerivative.curvatureOperator` for
 R^E; RiemannianGeometry R1's orthonormal geodesic frames (item 4) for the
 normal-frame calculation; the
-differential-operator contract P1.0 whose owner the supplier section
-names, with P1's Bochner connection; ComplexKahlerGeometry §5.7's
+differential-operator contract PseudodifferentialOperators §P1.0 whose owner the supplier section
+names, with PseudodifferentialOperators Layer 1's Bochner connection; ComplexKahlerGeometry §5.7's
 Laplace-type theory.
 
 **Checks.**

@@ -1144,7 +1144,7 @@ from local coordinates and partitions of unity, with the factor `i^(−p(p+1)/2)
 Clifford convention, and verify smooth projectivity, absolute continuity with its correctly scaled
 Hermitian form (§7.6), dimension, and regularity of every smooth bundle endomorphism by the `D²`-test
 of §1.3. Zero-dimensional compact manifolds are §11.3, not this construction with `p = 0`.
-*Needs:* SpinGeometry G2, G3.4 and G6.4 (chirality, exterior connection, exterior Dirac operator);
+*Needs:* SpinGeometry Layer 2, G3.4 and G6.4 (chirality, exterior connection, exterior Dirac operator);
 PseudodifferentialOperators P6 (ellipticity); the geometric part of §7.6 (leading trace), which uses
 no part of this layer; §§1.3, 1.7, 3.3.
 
@@ -1463,7 +1463,7 @@ line-twist formulas against that carrier (Plymen 1986, §2.9 and the proof of Th
 representations `CliffordAlgebra.spinCGroupHalfSpinRep`, whose chirality `CliffordAlgebra.chirality`
 is the same `Γ`. No second Spinᶜ group or torsor is defined; the Spin-lift theory of SpinGeometry G4
 stays its single owner.
-*Needs:* FourManifolds F4 (§4.1); SpinGeometry G4 (Spin lifts) and its rank-zero convention; Tau Ceti
+*Needs:* FourManifolds F4 (§4.1); SpinGeometry Layer 4 (Spin lifts) and its rank-zero convention; Tau Ceti
 `CliffordAlgebra.spinCGroup`, `CliffordAlgebra.spinCGroup.det`,
 `CliffordAlgebra.spinCGroup.toSpecialOrthogonal`, `CliffordAlgebra.chirality`,
 `CliffordAlgebra.spinCGroupHalfSpinRep`; Mathlib `spinGroup`, `Circle`.
@@ -1541,7 +1541,7 @@ hypothesis. Compare the resulting Spin lift with SpinGeometry G4–G5 and its li
 connection. Then `D = D_spin + Φ` with `Φ` a symmetric zero-order term compatible with the parity and
 `J`; `D_spin` itself corresponds to `Φ = 0`, and no spectral-action variational theorem is used to
 force this choice (Ćaćić 2012, §§1.1, 2.1–2.4).
-*Needs:* §§1.5, 3.4, 7.5, 7.8, 7.10, 8.2–8.3; SpinGeometry G1, G4, G5.
+*Needs:* §§1.5, 3.4, 7.5, 7.8, 7.10, 8.2–8.3; SpinGeometry Layer 1, Layer 4, Layer 5.
 
 **Checks.**
 - On the circle with the periodic spin structure, `S` is the trivial line, `c(dt) = i` and `C` is
@@ -1860,7 +1860,7 @@ inferring them for every abstract algebraic product. Compare Spin, Spinᶜ and r
 Layer 8 and SpinGeometry G2 and G5, and prove compatibility of bounded transforms and fundamental
 classes with OperatorKTheory K6's ordered exterior product and its odd/odd convention.
 *Needs:* §§3.6, 7.6, 8.2–8.5, 9.1, 10.1–10.5; AutomorphicSpectralTheory §0.13; NoncommutativeGeometry
-N1; PseudodifferentialOperators P7 (§7.2); SpinGeometry G2, G5; OperatorKTheory K6.
+N1; PseudodifferentialOperators P7 (§7.2); SpinGeometry Layer 2, Layer 5; OperatorKTheory K6.
 
 **Checks.**
 - The Hermitian-form normalization of a product is not the product of the factors': for two circles
