@@ -51,9 +51,9 @@ p-adic L-function and its analytic comparisons.
   In the ordinary application T=M_O(f)*⊗M_O(g)*. A star on this source notation
   is not permission to replace T by its Tate dual. Write T^∨(1) for that dual.
 - E/ℚ_p is finite, O its valuation ring, ϖ a uniformizer and k_O its residue field.
-  Γ=Gal(ℚ(μ_p∞)/ℚ), Γ₁ its pro-p part, and ΛΓ=O[[Γ]]. The universal cyclotomic
+  Γ=Gal(ℚ(μ_p∞)/ℚ), Γ₁=1+pℤ_p for odd p and Γ₁=1+4ℤ₂ for p=2, and ΛΓ=O[[Γ]]. The universal cyclotomic
   deformation is T⊗ΛΓ(−j_univ). Evaluation at τ(z)=z^jχ(z) gives
-  T(τ⁻¹)=T(−j)⊗χ⁻¹. Keep torsion-character idempotents when passing to O[[Γ₁]].
+  T(τ⁻¹)=T(−j)⊗χ⁻¹. For odd p keep torsion-character idempotents when passing to O[[Γ₁]]. At p=2 retain the full O[{±1}] action integrally and split its characters only after inverting 2; Γ is not identified with Γ₁.
 - Hodge–Tate weight is minus the decreasing de Rham filtration jump: ε has weight
   +1. Use geometric reciprocity for the local regulator pairing as specified by
   PadicHodgeRegulators. The elements σ_m in KLZ's cyclotomic norm relations are
@@ -67,7 +67,7 @@ p-adic L-function and its analytic comparisons.
   auxiliary smoothing integer c, fractional congruence ideals and Euler factors
   until an actual unit or denominator comparison permits their removal.
 
-The fixed-form geometric and rational reciprocity targets include every good prime, including 2 and 3. The blanket p≥5 convention of KLZ17 is not imposed on those statements. At p=3 use the all-odd-prime ordinary control supplied by PadicFamilies §0.17 and prove the required moment, differential and regulator comparisons on those actual modules. Small-prime extensions of the source family results are targets, not applications of the sources outside their hypotheses. The Selmer applications retain p odd and the explicit Mazur–Rubin hypotheses; at p=3 use (H.4a), not the p>4 alternative. No dyadic Selmer bound follows by deleting the odd-prime hypothesis.
+The fixed-form geometric and rational reciprocity targets include every good prime, including 2 and 3. The ordinary family targets also include p=2, using the dyadic supplier extensions of PadicFamilies §§0.18, 4.1–4.2, 4.6. At p=2 retain the unsplit integral modules and denominator ideals supplied there; signed decompositions are made only after inverting 2. Prove the moment, differential and regulator comparisons on those actual dyadic modules before using them in reciprocity. The blanket p≥5 convention of KLZ17 is not imposed on those statements. At p=3 use the all-odd-prime ordinary control supplied by PadicFamilies §0.17 and prove the required moment, differential and regulator comparisons on those actual modules. Small-prime extensions of the source family results are targets, not applications of the sources outside their hypotheses. The Selmer applications retain p odd and the explicit Mazur–Rubin hypotheses; at p=3 use (H.4a), not the p>4 alternative. No dyadic Selmer bound follows by deleting the odd-prime hypothesis.
 
 ## Layer 0: coefficient operations and realization interfaces
 
@@ -352,10 +352,9 @@ LLZ14 §§6.8–6.10, especially the conductor and height-one restrictions of Le
 Use the ordinary cohomological family and Hecke algebra of KLZ17 §7.2:
 local factors of the ordinary tame-level Hecke algebra, finite projective over
 the weight Iwasawa algebra, and their parabolic quotient and ordinary filtration.
-The two families have tame levels prime to the odd prime p. For p≥5 use the cited KLZ construction; for p=3 prove the same differential and fractional-target comparisons from PadicFamilies §0.17 and its §§4.1–4.2, retaining any small-prime lattice corrections rather than claiming integral freeness or perfectness without proof. Keep the full module distinct
+The two families have tame levels prime to p, with p any prime. For p≥5 use the cited KLZ construction; for p=3 prove the same differential and fractional-target comparisons from PadicFamilies §0.17 and its §§4.1–4.2, retaining any small-prime lattice corrections rather than claiming integral freeness or perfectness without proof. At p=2 use PadicFamilies §0.18 and its dyadic extensions of §§4.1–4.2: keep the full finite action, construct the differential comparisons on unsplit integral cohomology, and compare signed realizations only after inverting 2. Record the resulting lattice and congruence-denominator corrections in the fractional pairing; no integral Ohta comparison is inferred from a rational signed decomposition. Keep the full module distinct
 from its parabolic image. Whenever a free rank-two lattice and free rank-one
-ordinary pieces are used, assume the non-Eisenstein, p-distinguished hypotheses
-of Theorem 7.2.8, or separately prove the precise freeness on the chosen domain.
+ordinary pieces are used, retain the non-Eisenstein and p-distinguished hypotheses and prove or explicitly assume the actual freeness on the chosen branch domain. Theorem 7.2.8 supplies the cited p≥5 case; its hypotheses alone are not a proof of the dyadic lattice comparison.
 The general pairing below is on the corrected cuspidal branch and fractional
 module; it does not assert that every cohomological localization is free.
 
@@ -381,7 +380,7 @@ arithmetic points is the unit ideal. Construct the exact pairing into the
 fractional target, including ℤ_p[μ_N], rather than assuming a perfect integral
 identification or substituting the cuspidal congruence ideal without hypotheses.
 
-*Needs:* PadicFamilies §§0a.11–0a.22, 0.11, 0.13, 0.17, 4.0.1–4.0.3, 4.1–4.2 (ordinary towers and control);
+*Needs:* PadicFamilies §§0a.11–0a.22, 0.11, 0.13, 0.17–0.18, 4.0.1–4.0.3, 4.1–4.2 (ordinary towers and control);
 IntegralIwasawaTheory §9.0; KatoEulerSystems §§2.2–2.3 and its explicit reciprocity
 law; §§0.1–0.2, 2.1.
 
@@ -390,7 +389,7 @@ this additional ordinary differential comparison. Its proof does not use §5.1.
 
 ### 4.2 Hida's three-variable Rankin–Selberg p-adic L-function
 
-The target includes p=3 using the control and differential comparisons of §4.1; prove the extension of KLZ17's p≥5 construction, rather than identifying an unavailable source function by notation.
+The target includes p=2 and p=3 using the control and differential comparisons of §4.1; prove the extension of KLZ17's p≥5 construction, rather than identifying an unavailable source function by notation. At p=2 construct the analytic function on the actual dyadic branch and fractional target, retaining its denominator ideal and finite-character action. Integral specializations carry the supplied control errors; the rational interpolation and reciprocity statements do not assert that those errors are units.
 
 Construct the analytic L_p(a,𝐠,1+j_univ) using Eisenstein measures, ordinary
 projection and the eigenfunctional, on the cuspidal branches and coefficient
@@ -400,7 +399,7 @@ and Gauss-sum factors of Theorem 7.7.2. Compare its geometric-specialization
 values with §2.1's independently constructed two-variable values.
 No reciprocity theorem is used to define this analytic L-function.
 
-*Needs:* §2.1; §4.1's eigenfunctional and congruence ideal; PadicFamilies §§0.7, 0.12, 0.14, 0.17 (weight space, Eisenstein measures and ordinary forms); §2.1 supplies the classical Rankin–Selberg formula.
+*Needs:* §2.1; §4.1's eigenfunctional and congruence ideal; PadicFamilies §§0.7, 0.12, 0.14, 0.17–0.18 (weight space, Eisenstein measures and ordinary forms); §2.1 supplies the classical Rankin–Selberg formula.
 
 *Sources:* KLZ17 §§2.7, 7.7 and Hida's construction cited there.
 
@@ -408,7 +407,7 @@ No reciprocity theorem is used to define this analytic L-function.
 
 ### 5.1 Three-variable reciprocity and its proof
 
-For odd p and the ordinary family data constructed in §§3.2, 4.1–4.2, construct the regulator on
+For every prime p and the ordinary family data constructed in §§3.2, 4.1–4.2, construct the regulator on
 F^(−+)M(𝐟⊗𝐠)* using the shared big logarithm. Keep its kernel, poles, target
 and specialization domain as in KLZ17 §§8.2.1–8.2.8. Pair it with η_a⊗ω_𝐠
 and prove KLZ17 Theorem 10.2.2 on the corrected fractional coefficient module:
@@ -441,9 +440,9 @@ Prove the exchanged-factor law using the geometric permutation and the same
 normalizations; it is the second law used after CM/Shapiro specialization.
 Export coefficient and lattice comparisons for that specialization, without
 assuming CM-specific congruence ideals are units. The proof does not invoke
-AutomorphicCongruences, Selmer vanishing, or an independent axiom of reciprocity.
+AutomorphicCongruences, Selmer vanishing, or an independent axiom of reciprocity. At p=2 use PadicFamilies §4.6's dyadic regulator comparison, with the full cyclotomic action, and first prove reciprocity in the stated fractional module. An integral equality is exported only on a lattice where the supplied 2-primary control terms and torsion have been accounted for; equality after inverting 2 alone does not erase an integral error.
 
-*Needs:* §§2.2, 3.2–3.3, 4.1–4.2; PadicFamilies §4.6;
+*Needs:* §§2.2, 3.2–3.3, 4.1–4.2; PadicFamilies §§0.18, 4.6;
 PadicHodgeRegulators §§8.8–8.18. These regulator targets supply operators and
 pairing compatibilities, not the evaluation on the Beilinson–Flach class.
 
@@ -696,7 +695,7 @@ AutomorphicLFunctionsAndLocalFactors §§AL.3.5–AL.3.6 supplies global Rankin�
 
 ### From PadicFamilies, IntegralIwasawaTheory and KatoEulerSystems
 
-PadicFamilies §§4.1–4.2 and IntegralIwasawaTheory §9.0 supply ordinary cohomology,
+PadicFamilies §§0.17–0.18, 4.1–4.2 and IntegralIwasawaTheory §9.0 supply ordinary cohomology,
 weight control and filtered Galois representations. PadicFamilies §4.6 supplies
 the unramified-coefficient big logarithm; §4.9 supplies noble Coleman-family
 cohomology, triangulations and its regulator. The additional distribution-class
