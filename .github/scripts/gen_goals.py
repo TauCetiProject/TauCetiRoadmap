@@ -122,6 +122,23 @@ def layer_span(rm: Roadmap, layer: str) -> tuple[int, int, str, str] | None:
     return None
 
 
+def lettered_layer(rm: Roadmap, line: int) -> Unit | None:
+    """The lettered layer (`## Layer A`) defined at `line`, which no unit carries, as a layer whose
+    text runs as `gen_umbrella.Goal` reads it for a citation; None when `line` defines no such layer."""
+    row = next(((kind, label) for no, kind, label, _r in rm.readme.rows if no == line), None)
+    if row is None or row[0] not in ("heading", "bold") \
+            or not gu.LETTERED_ID_RE.fullmatch(gu.layer_heading_id(row[1]) or ""):
+        return None
+    heads = dict(rm.heading_rows())
+    if line in heads:
+        end = next((no - 1 for no, lvl in heads.items() if no > line and lvl <= heads[line]), len(rm.readme.lines))
+    else:
+        end = next((no - 1 for no, kind, label, _r in rm.readme.rows
+                    if no > line and (kind == "heading" or kind == "bold" and gu.layer_heading_id(label))),
+                   len(rm.readme.lines))
+    return Unit(rm, line, heads.get(line, 7), None, "layer", end, False, "heading")
+
+
 class Closure(gu.Goal):
     """The units that a list of roots needs, read as `gen_umbrella.Goal` reads an umbrella's root
     family: `roots` is a list of (roadmap, ids or None for the whole roadmap), `exclude` a list of
@@ -168,7 +185,12 @@ class Closure(gu.Goal):
                         for w in work(u) if not self.excluded(w)]
                 continue
             for ident in sections:
-                out += work(self.section(rm, ident))
+                u = self.section(rm, ident)
+                got = work(u)
+                if u.kind == "layer" and u.own is None and got == [u]:
+                    raise GoalError(f"root {self.tree.id_of[rm]}: {rm.rel}/README.md:{u.line}: "
+                                    f"layer {ident!r} holds no section")
+                out += got
         self.root_units = list(dict.fromkeys(out))
         return self.root_units
 
@@ -185,7 +207,7 @@ class Closure(gu.Goal):
 
     def section(self, rm: Roadmap, ident: str) -> Unit:
         """The unit of `rm` that a root's section id names: `Layer k` (or `Layerk`) a layer, else a section
-        or, failing that, a layer of that id."""
+        or, failing that, a layer of that id. A lettered layer is the layer its heading defines."""
         word = ident.strip()
         tries = [("section", word)]
         if word.startswith("Layer") and word[5:].strip():
@@ -193,7 +215,7 @@ class Closure(gu.Goal):
         for kind, i in tries:
             r = self.tree.resolve(rm, kind, i, bare=True)
             if r is not None:
-                return r[0]
+                return lettered_layer(rm, r[0].line) or r[0]
         raise GoalError(f"root {self.tree.id_of[rm]}: {rm.rel}/README.md defines no section or layer {ident!r}")
 
     def order(self, u: Unit) -> tuple:
