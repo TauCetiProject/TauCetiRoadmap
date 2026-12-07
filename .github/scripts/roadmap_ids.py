@@ -80,8 +80,11 @@ class Ids:
                 if folder == base:
                     continue
                 rel = folder.relative_to(root).as_posix()
-                self.entries.append(Entry(self._declared(folder, rel) or folder.name, folder.name, rel,
-                                          top == "Completed"))
+                ident = self._declared(folder, rel)
+                if ident is None and not ID.fullmatch(folder.name):
+                    self.problems.append(f"{rel}: the directory name {folder.name!r} is the id and must be a letter "
+                                         f"followed by letters and digits; rename it or set an `id` in its {METADATA}")
+                self.entries.append(Entry(ident or folder.name, folder.name, rel, top == "Completed"))
         self.by_id: dict[str, Entry] = {}
         for e in self.entries:
             other = self.by_id.get(e.id)
