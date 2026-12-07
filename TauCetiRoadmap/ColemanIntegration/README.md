@@ -1142,7 +1142,7 @@ Standing hypotheses of this target: (C4).
 
 *Proof sketch.* Partial fractions give the decomposition on `O[z, z^(-1), (z^N - 1)^(-1)]`; on each closed rational subdomain of `W_r` between the boundary circles, the Gauss norms of the pieces on those circles bound the projections. `O(W_r)` is the Fréchet limit of these affinoid algebras, and `A⁺` is a dagger algebra with fringe Banach stages (AdicSpacesPartIV §§F1.2–F1.3, *dagger-norm-and-continuity*, *fringe-presentation*). So the decomposition extends to the weak completion and is unique. Expansions: on `]x[` each piece is analytic on a disc containing `]x[` (L0.7); on the end at `ζ` the pieces other than `f_ζ` are analytic near `ζ` and `f_ζ(1/(z - ζ))` is a Laurent tail (L0.11 carrier). (Hi): if `f` vanishes on a residue disc, its expansion around a point of the disc vanishes; the pieces are then determined by their singular parts at the removed discs, which vanish by uniqueness of the decomposition (each singular part is the principal part of the Laurent expansion on the corresponding end).
 
-*Needs:* L1.25, AdicSpacesPartIV §§F1.2–F1.3, L0.7, L0.A1, L0.11, `PowerSeries.IsRestricted`.
+*Needs:* L1.25, AdicSpacesPartIV §§F1.2–F1.3; §§L0.7, L0.A1, L0.11, `PowerSeries.IsRestricted`.
 
 ### L1.27 The de Rham cohomology of the punctured line
 
