@@ -66,7 +66,7 @@ One proof route is as follows. Import constructible compactly supported cohomolo
 - Over 𝔽₂, for C₂ acting trivially on a point, the trivial-character weighted sum is again 1/2+1/2=1, equal to the trace on H⁰; the stabilizer order 2 equals the residue characteristic, so the formula is not restricted to tame stabilizers.
 - For nontrivial χ, the χ-count of a point with trivial action is zero.
 
-*Needs:* TauCetiRoadmap.EtaleCohomologyFoundations §§F.2.1, F.2.4–F.2.7, F.4.2–F.4.6 and TauCetiRoadmap.EtaleDualityAndPerverseSheaves §§3.7, 6.3–6.4; TauCetiRoadmap.MotivesAndAlgebraicCycles §4.20 and the equivariant scissor contract (gap:equivariant-grothendieck); Tau Ceti `TauCeti.Hodge.MixedHodgeStructure`; Mathlib `sum_hom_units_eq_zero`; TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory H.0/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs); the generic orbifold/transgression contract (gap:generic-orbifold-transgression) and finite-quotient trace contract (gap:finite-quotient-stack-trace).
+*Needs:* TauCetiRoadmap.EtaleCohomologyFoundations §§F.2.1, F.2.4–F.2.7, F.4.2–F.4.6 and TauCetiRoadmap.EtaleDualityAndPerverseSheaves §§3.7, 6.3–6.4; TauCetiRoadmap.MotivesAndAlgebraicCycles §4.20 and the equivariant scissor contract (gap:equivariant-grothendieck); Tau Ceti `TauCeti.Hodge.MixedHodgeStructure`; Mathlib `sum_hom_units_eq_zero`; TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory §4.6/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs); the generic orbifold/transgression contract (gap:generic-orbifold-transgression) and finite-quotient trace contract (gap:finite-quotient-stack-trace).
 
 ### 0.2 Fractional Lefschetz powers and root systems
 
@@ -106,7 +106,7 @@ One proof route is as follows. Use the equivariant Bittner presentation requeste
 - For G=1 the ring is K₀Var k of MotivesAndAlgebraicCycles §4.20 and the statement is ordinary Katz comparison.
 - The proof concludes equality of Hodge polynomials, not an actual isomorphism of nonsemisimple arithmetic representations.
 
-*Needs:* §0.1 (character e-polynomials and weighted counts); TauCetiRoadmap.MotivesAndAlgebraicCycles §4.20; TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry §§9.4–9.5, 9.7; TauCetiRoadmap.CohomologyComparisons §§2.15; TauCetiRoadmap.ArithmeticGaloisRepresentations §§5.1–5.3; TauCetiRoadmap.ArithmeticGaloisRepresentations §§1.7–1.8; TauCetiRoadmap.DeligneWeightsAndPurity §§7.15; the equivariant scissor contract (gap:equivariant-grothendieck); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory H.0/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs); the fractional equivariant Hodge–Tate contract (gap:fractional-equivariant-hodge-tate).
+*Needs:* §0.1 (character e-polynomials and weighted counts); TauCetiRoadmap.MotivesAndAlgebraicCycles §4.20; TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry §§9.4–9.5, 9.7; TauCetiRoadmap.CohomologyComparisons §§2.15; TauCetiRoadmap.ArithmeticGaloisRepresentations §§5.1–5.3; TauCetiRoadmap.ArithmeticGaloisRepresentations §§1.7–1.8; TauCetiRoadmap.DeligneWeightsAndPurity §§7.15; the equivariant scissor contract (gap:equivariant-grothendieck); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory §4.6/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs); the fractional equivariant Hodge–Tate contract (gap:fractional-equivariant-hodge-tate).
 
 ### 0.4 Finite-denominator Tate roots
 
@@ -136,7 +136,7 @@ One proof route is as follows. Reduce to finite virtual sums of smooth projectiv
 - ℒ^(1/2) shifts the E-bidegree by (1/2,1/2); its realization is ℚ̄ℓ(−1/2).
 - Keep X exponents a_i and Y exponents b_j separate; no conclusion about actual ungraded Galois representations follows.
 
-*Needs:* §0.2 (fractional lefschetz powers and root systems); §0.3 (equivariant katz comparison); §0.4 (finite-denominator tate roots); TauCetiRoadmap.ArithmeticGaloisRepresentations §§5.1–5.3; TauCetiRoadmap.ArithmeticGaloisRepresentations §§1.7–1.8; TauCetiRoadmap.CohomologyComparisons §§2.15; TauCetiRoadmap.DeligneWeightsAndPurity §§7.15; the fractional equivariant Hodge–Tate contract (gap:fractional-equivariant-hodge-tate); the equivariant scissor contract (gap:equivariant-grothendieck); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory H.0/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs).
+*Needs:* §0.2 (fractional lefschetz powers and root systems); §0.3 (equivariant katz comparison); §0.4 (finite-denominator tate roots); TauCetiRoadmap.ArithmeticGaloisRepresentations §§5.1–5.3; TauCetiRoadmap.ArithmeticGaloisRepresentations §§1.7–1.8; TauCetiRoadmap.CohomologyComparisons §§2.15; TauCetiRoadmap.DeligneWeightsAndPurity §§7.15; the fractional equivariant Hodge–Tate contract (gap:fractional-equivariant-hodge-tate); the equivariant scissor contract (gap:equivariant-grothendieck); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory §4.6/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs).
 
 ### 0.6 Stringy E-polynomials and point counts
 
@@ -164,7 +164,7 @@ One proof route is as follows. Apply the imported inertia and age to the charact
 - For S₃ acting trivially on a point, the three conjugacy classes give three age-zero sectors, each of mass 1, so E_st(BS₃)=3 and #_st(BS₃)=3. Summing over six elements without conjugacy would give 6.
 - If a centralizer exchanges two fixed components, quotienting their union by that centralizer gives one component quotient by its stabilizer. For two points exchanged freely by C₂, the invariant union quotient has mass 1 and H⁰-invariant dimension 1; incorrectly treating the two points as separately indexed components gives 2.
 
-*Needs:* §0.1 (character e-polynomials and weighted counts); §0.2 (fractional lefschetz powers and root systems); TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry §§4.1–4.3, 4.5, 4.9, 4.20; the generic orbifold/transgression contract (gap:generic-orbifold-transgression) and finite-quotient trace contract (gap:finite-quotient-stack-trace); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory H.0/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs).
+*Needs:* §0.1 (character e-polynomials and weighted counts); §0.2 (fractional lefschetz powers and root systems); TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry §§4.1–4.3, 4.5, 4.9, 4.20; the generic orbifold/transgression contract (gap:generic-orbifold-transgression) and finite-quotient trace contract (gap:finite-quotient-stack-trace); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory §4.6/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs).
 
 ### 0.7 Gerbe-twisted stringy invariants
 
@@ -191,7 +191,7 @@ One proof route is as follows. Import action-groupoid transgression with its uni
 - For r=3 and a primitive value ζ, inverse-sector traces are ζ and ζ⁻¹. They cannot be identified without dualizing or conjugating.
 - On a smooth scheme the identity-sector transgression is trivial, so these stringy invariants are ordinary even for a nonneutral μr-gerbe.
 
-*Needs:* §0.6 (stringy e-polynomials and point counts); §0.1 (character e-polynomials and weighted counts); TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry §§4.1–4.3, 4.5, 4.9, 4.20; the generic orbifold/transgression contract (gap:generic-orbifold-transgression) and finite-quotient trace contract (gap:finite-quotient-stack-trace); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory H.0/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs).
+*Needs:* §0.6 (stringy e-polynomials and point counts); §0.1 (character e-polynomials and weighted counts); TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry §§4.1–4.3, 4.5, 4.9, 4.20; the generic orbifold/transgression contract (gap:generic-orbifold-transgression) and finite-quotient trace contract (gap:finite-quotient-stack-trace); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory §4.6/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs).
 
 ### 0.8 Stringy counts determine E-polynomials
 
@@ -206,7 +206,7 @@ One proof route is as follows. Put both presentations under Γ_1×Γ_2 and separ
 - For trivial groups and gerbes recover ordinary Katz comparison.
 - The expression uses the same finite set of age denominators on the two sides after common refinement.
 
-*Needs:* §0.5 (katz comparison with fractional twists); §0.7 (gerbe-twisted stringy invariants); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory H.0/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs); the equivariant scissor contract (gap:equivariant-grothendieck); the fractional equivariant Hodge–Tate contract (gap:fractional-equivariant-hodge-tate); the generic orbifold/transgression contract (gap:generic-orbifold-transgression) and finite-quotient trace contract (gap:finite-quotient-stack-trace).
+*Needs:* §0.5 (katz comparison with fractional twists); §0.7 (gerbe-twisted stringy invariants); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory §4.6/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs); the equivariant scissor contract (gap:equivariant-grothendieck); the fractional equivariant Hodge–Tate contract (gap:fractional-equivariant-hodge-tate); the generic orbifold/transgression contract (gap:generic-orbifold-transgression) and finite-quotient trace contract (gap:finite-quotient-stack-trace).
 
 ### Examples
 
@@ -508,7 +508,7 @@ One proof route is as follows. Apply §2.7 after each good finite-field speciali
 - The theorem applies to the sufficient local Brauer formulation, hence in particular to every literal dual pair of Definition 6.9.
 - For the trivial relative group with M=A=Spec k and neutral band μ₁, both sides are 1; for empty fibres they are 0. These are different from any implication between μr and Brauer neutrality.
 
-*Needs:* §0.8 (stringy counts determine e-polynomials); §2.7 (fibrewise arithmetic mirror symmetry); the generic orbifold/transgression contract (gap:generic-orbifold-transgression) and finite-quotient trace contract (gap:finite-quotient-stack-trace); the equal-characteristic local-duality contract (gap:equal-characteristic-abelian-duality); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory H.0/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs); the equivariant scissor contract (gap:equivariant-grothendieck); the fractional equivariant Hodge–Tate contract (gap:fractional-equivariant-hodge-tate).
+*Needs:* §0.8 (stringy counts determine e-polynomials); §2.7 (fibrewise arithmetic mirror symmetry); the generic orbifold/transgression contract (gap:generic-orbifold-transgression) and finite-quotient trace contract (gap:finite-quotient-stack-trace); the equal-characteristic local-duality contract (gap:equal-characteristic-abelian-duality); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory §4.6/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs); the equivariant scissor contract (gap:equivariant-grothendieck); the fractional equivariant Hodge–Tate contract (gap:fractional-equivariant-hodge-tate).
 
 ### Examples
 
@@ -764,7 +764,7 @@ One proof route is as follows. For two degrees d₁,d₂ prime to n choose e wit
 - The result concerns coprime degrees; it does not identify a noncoprime stable space with a coprime one.
 - A mixed Hodge polynomial without degree-purity cannot by itself determine Betti numbers.
 
-*Needs:* §3.9 (low-genus stable-locus calculations); §4.1 (gln coprime-degree point counts); §4.2 (sln coprime-degree point counts); §0.3 (equivariant katz comparison); TauCetiRoadmap.CountingBundlesAndHallAlgebrasOfCurves §9.1; TauCetiRoadmap.JacobianChallenge Layer D; TauCetiRoadmap.EtaleCohomologyFoundations §§F.2.1, F.2.4–F.2.7, F.4.2–F.4.6, F.5–F.6 (Poincaré duality) and TauCetiRoadmap.EtaleDualityAndPerverseSheaves §§3.7, 6.3–6.4; TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory H.0/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs); the fixed-determinant and twisted-sector purity contract (gap:higgs-sector-purity).
+*Needs:* §3.9 (low-genus stable-locus calculations); §4.1 (gln coprime-degree point counts); §4.2 (sln coprime-degree point counts); §0.3 (equivariant katz comparison); TauCetiRoadmap.CountingBundlesAndHallAlgebrasOfCurves §9.1; TauCetiRoadmap.JacobianChallenge Layer D; TauCetiRoadmap.EtaleCohomologyFoundations §§F.2.1, F.2.4–F.2.7, F.4.2–F.4.6, F.5–F.6 (Poincaré duality) and TauCetiRoadmap.EtaleDualityAndPerverseSheaves §§3.7, 6.3–6.4; TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory §4.6/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs); the fixed-determinant and twisted-sector purity contract (gap:higgs-sector-purity).
 
 ### 4.4 Hausel–Thaddeus gerbes and the SLn/PGLn dual pair
 
@@ -877,7 +877,7 @@ One proof route is as follows. Spread the complex data to finite-type R⊂C with
 - For n=2,g=2,D=ω, use Γ of order 16 and the root order 32; the result specializes to the rank-two case independently checked by Hausel–Thaddeus.
 - The finite-field version requires the stated roots and p>n; no unsupported small-characteristic extension is asserted.
 
-*Needs:* §3.9 (low-genus stable-locus calculations); §4.8 (genus-one canonical gerbe sectors); §4.7 (the sln/pgln dual pair); §3.3 (pgln moduli as a finite quotient); §2.8 (complex mirror symmetry for abstract systems); §2.7 (fibrewise arithmetic mirror symmetry); §0.7 (gerbe-twisted stringy invariants); the generic orbifold/transgression contract (gap:generic-orbifold-transgression) and finite-quotient trace contract (gap:finite-quotient-stack-trace); the equal-characteristic local-duality contract (gap:equal-characteristic-abelian-duality); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory H.0/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs); the equivariant scissor contract (gap:equivariant-grothendieck); the fractional equivariant Hodge–Tate contract (gap:fractional-equivariant-hodge-tate).
+*Needs:* §3.9 (low-genus stable-locus calculations); §4.8 (genus-one canonical gerbe sectors); §4.7 (the sln/pgln dual pair); §3.3 (pgln moduli as a finite quotient); §2.8 (complex mirror symmetry for abstract systems); §2.7 (fibrewise arithmetic mirror symmetry); §0.7 (gerbe-twisted stringy invariants); the generic orbifold/transgression contract (gap:generic-orbifold-transgression) and finite-quotient trace contract (gap:finite-quotient-stack-trace); the equal-characteristic local-duality contract (gap:equal-characteristic-abelian-duality); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory §4.6/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs); the equivariant scissor contract (gap:equivariant-grothendieck); the fractional equivariant Hodge–Tate contract (gap:fractional-equivariant-hodge-tate).
 
 ### 5.2 Canonical-twist Hodge numbers
 
@@ -893,7 +893,7 @@ One proof route is as follows. Apply §5.1 for equality of E-polynomials. Use th
 - A mixed sector without purity cannot be read degree by degree from its alternating E-polynomial.
 - A nonsymplectic sector of age 1/2 cannot use this parity argument; the canonical-twist hypothesis is essential to this proof.
 
-*Needs:* §5.1 (sln/pgln topological mirror symmetry); §4.3 (betti and hodge numbers in coprime degree); TauCetiRoadmap.CountingBundlesAndHallAlgebrasOfCurves §9.1; the fixed-determinant and twisted-sector purity contract (gap:higgs-sector-purity); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory H.0/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs).
+*Needs:* §5.1 (sln/pgln topological mirror symmetry); §4.3 (betti and hodge numbers in coprime degree); TauCetiRoadmap.CountingBundlesAndHallAlgebrasOfCurves §9.1; the fixed-determinant and twisted-sector purity contract (gap:higgs-sector-purity); TauCetiRoadmap.MixedHodgeModulesAndIrregularHodgeTheory §4.6/mixed-hodge-module, H.1/operations, P/pair-cohomology and the geometric compact-support mixed-Hodge contract (gap:geometric-compact-mhs).
 
 ### 5.3 The justified fibrewise virtual comparison
 
