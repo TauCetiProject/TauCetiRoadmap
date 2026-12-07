@@ -602,6 +602,27 @@ Kato §1.4 and the bound, 1.3.
             (9, "Beta §B-2", None), (9, "Beta §B-2", None),
         ])
 
+    def test_hyphenated_colon_suffix(self) -> None:
+        # a hyphenated id is read with its `:word` parts; one the cited roadmap does not define stays whole, and
+        # unresolved, rather than naming the id before its colon; a colon after the id ends it
+        alpha = """# Roadmap: alpha
+
+### 1.1 One
+
+*Needs:* Beta §C-1.1:integral.1; Beta §C−1.1:integral.1; Beta C-1.1:integral.1.
+
+### 1.2 Two
+
+*Needs:* Beta §C-1.1:missing.1; Beta §C-1.1: the base case.
+"""
+        beta = "# Roadmap: beta\n\n### C-1.1 One\n\n*Needs:* none.\n\n### C-1.1:integral.1 Two\n\n*Needs:* none.\n"
+        root = self.tree("hyphen-colon", {"Alpha": alpha, "Beta": beta})
+        self.assertEqual(self.needs_read(root, "Alpha"), [
+            (5, "Beta §C-1.1:integral.1", "section line 7"), (5, "Beta §C-1.1:integral.1", "section line 7"),
+            (5, "Beta §C-1.1:integral.1", "section line 7"),
+            (9, "Beta §C-1.1:missing.1", None), (9, "Beta §C-1.1", "section line 3"),
+        ])
+
     def test_hyphenated_id_removed(self) -> None:
         # Beta renumbers §C-1.1 and keeps §C: a citation of §C-1.1, with a minus or a hyphen, stays a citation of that
         # id, unresolved, and is new against the commit before

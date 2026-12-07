@@ -205,8 +205,8 @@ UNRESOLVED_SHOWN = 20
 #   paren     `Name (§§1.9, 2.49)`
 #   marked    `**Name** §1.1`, `` `Name` §1.1 ``
 #   reverse   `§3.4 of Name`, `Layer 9 of Name`
-# A section id with a hyphen, or a minus in its place (`§C-1.1`, `C−1.1–C−1.3`), is read whole
-# after a sign (`read_citations`). Every id it returns is looked up in the cited README; one that
+# A section id with a hyphen, or a minus in its place (`§C-1.1`, `C−1.1–C−1.3`, `§C-1.1:integral.1`),
+# is read whole after a sign (`read_citations`). Every id it returns is looked up in the cited README; one that
 # README does not define is reported and needs nothing.
 
 # An id may go on with `:word` parts, a word of lower-case letters and hyphens, each followed by
@@ -247,8 +247,8 @@ LAYER_ANY_RE = re.compile(LAYER_ANY)
 HYPH_OR_TOK_RE = re.compile(HYPH + "|" + TOK)
 # the dashes that may stand for a hyphenated id's hyphen (`C−1.1`); not the en dash, which joins a range
 DASHES = "‐‑‒−"
-DASHED_RE = re.compile(r"[A-Z]{1,4}[-" + DASHES + r"][A-Z]{0,2}\d+[a-z]?(?:\.\d+[a-z]?)*(?![\w" + DASHES
-                       + r"-]|\.\w)")
+DASHED_RE = re.compile(r"[A-Z]{1,4}[-" + DASHES + r"][A-Z]{0,2}\d+[a-z]?(?:\.\d+[a-z]?)*" + COLON + r"(?![\w"
+                       + DASHES + r"-]|\.\w|" + COLON_PART + r")")
 AS_HYPHEN = str.maketrans(DASHES, "-" * len(DASHES))
 WORDS = re.compile(r"[A-Za-z0-9]+")
 
