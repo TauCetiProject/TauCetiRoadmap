@@ -1404,7 +1404,7 @@ The interface includes the following facts.
 - The ambient K3 lattice has rank 22 and determinant −1, whereas T₀ has rank 3 and determinant −4. For primitive orthogonal M₂,T₀ in a unimodular lattice, their discriminant groups have the same order 4 and opposite discriminant forms; [H²:M₂⊕T₀]=4. Thus the direct-sum determinant is −16, not −1, and an integral direct-sum claim fails.
 - At a Picard-rank-20 specialization the actual transcendental rank is 2, while the marked M₂-orthogonal local system still has rank 3. The period line can specialize inside the latter, without identifying the two lattices.
 
-*Needs:* Layers PS.8.1 and PS.0.1; K3Surfaces K2 and K3SurfacesAndSymplecticBoundedness §3.1; IntegralLattices Layer 5 milestones 5G–5H and Layer 6 milestone 6A.
+*Needs:* Layers PS.8.1 and PS.0.1; K3Surfaces Layer 2 and K3SurfacesAndSymplecticBoundedness §3.1; IntegralLattices Layer 5 milestones 5G–5H and Layer 6 milestone 6A.
 
 ### PS.8.5 Integral monodromy and period normalization
 

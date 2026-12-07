@@ -107,7 +107,7 @@ For a K3 surface X/k, ω=∧²Ω¹, h⁰(O)=h²(O)=1, χ(O)=2 and 2χ(L)=4+L² i
 
 Extend the K3Surfaces K0 calculation through §1.3 and flat field base change on its algebraic domain. Over arbitrary k, proper geometric integrality identifies global functions with k and Serre duality gives h²; surface RR gives the same integer formula, including characteristic 2. Construct the contraction map on the native differential sheaf over k and identify its base change with K0 on that domain; in characteristic 2 its same alternating-frame formula remains invertible. Euler characteristics and intersections commute with field extension.
 
-*Needs:* §1.3; §1.1; §1.2; K3Surfaces K0; SchemeAndStackFoundations §2.20; SchemeAndStackFoundations §5.8; SchemeAndStackFoundations §5.9; SchemeAndStackFoundations §5.10; JacobianChallenge Layer C.
+*Needs:* §1.3; §1.1; §1.2; K3Surfaces Layer 0; SchemeAndStackFoundations §2.20; SchemeAndStackFoundations §5.8; SchemeAndStackFoundations §5.9; SchemeAndStackFoundations §5.10; JacobianChallenge Layer C.
 
 **Checks.**
 
@@ -219,7 +219,7 @@ Prove `IsK3.noVectorFields`: for every K3 surface over every field, H⁰(X,Ω¹)
 
 At p>2 extend to an algebraic closure, apply §1.3 and K3Surfaces K0.A, then descend the three zero cohomology spaces by flat base change. At p=2, §2.2 makes all forms and their Cartier iterates closed. Oda identifies them as an image of p-torsion Picard Dieudonné data, zero by §2.1; contraction and duality give the tangent vanishings. In characteristic zero spread out to a finitely generated field, embed it into ℂ, apply the specialization adapter and K3Surfaces K1 Hodge/Serre comparison, then descend. The conclusion over k is the same native sheaf-cohomology statement in every branch.
 
-*Needs:* §1.2; §1.3; §1.4; §1.5; §2.1; §2.2; K3Surfaces K0.A and K1; `gap:oda-interface`; ComplexKahlerGeometry K6.1; ComplexComparisonPartII C−1.1, C1.9, C5.1; SchemeAndStackFoundations §0.9.
+*Needs:* §1.2; §1.3; §1.4; §1.5; §2.1; §2.2; K3Surfaces K0.A and Layer 1; `gap:oda-interface`; ComplexKahlerGeometry K6.1; ComplexComparisonPartII C−1.1, C1.9, C5.1; SchemeAndStackFoundations §0.9.
 
 **Checks.**
 
@@ -233,7 +233,7 @@ For a K3 surface over any field, the Hodge number dim Hᑫ(X, Ωᵖ) is 1 at (p,
 
 Transport c₂=24 from K3Surfaces K0 through §1.3 after passing to an algebraic closure; K0's Noether computation c₂=12χ(O)=24 holds in every characteristic, including 2. In characteristic zero the coherent diamond also agrees with K3Surfaces K1 under §1.3. Over every k, RR for Ω¹ gives χ(Ω¹)=-20; §2.3 and coherent duality leave h¹¹=20. The positions in the diamond force all spectral differentials to vanish, giving de Rham dimensions (1, 0, 22, 0, 1). For perfect k of characteristic p>0, put W=W(k) and Mⁱ=Hⁱ_crys(X/W). CrystallineCohomology CR.3.2, Proper smooth crystalline perfectness and reductions (3), gives finite generation, vanishing outside [0, 4] and derived reduction modulo p; CR.2.3 identifies this reduction with de Rham cohomology. Since W is a DVR with residue k, universal coefficients give 0→Mⁱ/pMⁱ→Hⁱ_dR(X/k)→M^(i+1)[p]→0 for every integer i. At i=3, Nakayama gives M³=0 and the right term gives M⁴[p]=0; at i=4, M⁴/pM⁴ has dimension 1. At i=1, M¹=0 and M²[p]=0; at i=2, M²/pM² has dimension 22. At i=−1, M⁰[p]=0; at i=0, M⁰/pM⁰ has dimension 1. A finite W-module without p-torsion is free, so the integral ranks are (1, 0, 22, 0, 1). This is the universal-coefficient argument of Deligne Proposition 1.1, deligne-lift lines 52–57.
 
-*Needs:* §1.3; §1.4; §2.3; K3Surfaces K0 and K1; SchemeAndStackFoundations §5.8; SchemeAndStackFoundations §5.10; CrystallineCohomology CR.2.3, CR.3.2 (Proper smooth crystalline perfectness and reductions (3)).
+*Needs:* §1.3; §1.4; §2.3; K3Surfaces Layer 0 and Layer 1; SchemeAndStackFoundations §5.8; SchemeAndStackFoundations §5.10; CrystallineCohomology CR.2.3, CR.3.2 (Proper smooth crystalline perfectness and reductions (3)).
 
 **Checks.**
 
@@ -301,7 +301,7 @@ For every K3 X/k and prime ℓ invertible in k, Hⁱ_et(X_kbar,ℤ_ℓ) is free 
 
 Over ℂ apply the §1.3 adapter to K3Surfaces K1–K2 and then integral singular–étale comparison. Keep the actual singular cup lattice and its complex orientation throughout the comparison. Singular first Chern classes are ComplexComparisonPartII C5.4's `integralLineBundleChernClass`; C6.3 carries them to the étale Kummer classes of EtaleCohomologyFoundations §0.9, so by C6.6's cup and trace compatibility the singular cup product of two first Chern classes equals their étale cup-trace, which is their intersection number by the projection and self-intersection formulas of F.6. For any characteristic-zero field, spread the polarized surface to a finitely generated subfield, embed that subfield into ℂ and apply geometric base change; the original field need not embed into ℂ. In positive characteristic lift by §2.7 and compare the compatible ℤ/ℓⁿ systems on geometric special and generic fibres by smooth proper base change before taking the adic limit. Duality supplies the pairing (rizov §2.4, rizov lines 273–300; the finite-presentation descent is SchemeAndStackFoundations §0.9).
 
-*Needs:* §2.7; EtaleCohomologyFoundations F.0.3; EtaleCohomologyFoundations F.2.1; EtaleCohomologyFoundations F.2.2; EtaleCohomologyFoundations F.4.2; EtaleCohomologyFoundations F.4.4; EtaleCohomologyFoundations F.4.6; EtaleCohomologyFoundations F.5; EtaleCohomologyFoundations §0.9 and F.6; ComplexComparisonPartII C5.4, C6.3, C6.6; §1.3; K3Surfaces K1–K2; SchemeAndStackFoundations §0.9.
+*Needs:* §2.7; EtaleCohomologyFoundations F.0.3; EtaleCohomologyFoundations F.2.1; EtaleCohomologyFoundations F.2.2; EtaleCohomologyFoundations F.4.2; EtaleCohomologyFoundations F.4.4; EtaleCohomologyFoundations F.4.6; EtaleCohomologyFoundations F.5; EtaleCohomologyFoundations §0.9 and F.6; ComplexComparisonPartII C5.4, C6.3, C6.6; §1.3; K3Surfaces Layers 1–2; SchemeAndStackFoundations §0.9.
 
 **Checks.**
 
@@ -390,7 +390,7 @@ Prove `IsK3.picardRank_bounds`: for K3 X/k, 1≤ρ(X)≤ρ_geom(X)≤22; in char
 
 Use the finite-level Kummer injections Pic/ℓⁿ→H²(µ_ℓⁿ), then the compatible inverse limit on the finite free Picard lattice. Reduction of c₁ modulo ℓⁿ is still injective: if ℓⁿy=c₁(x), finite-level Kummer injectivity gives x=ℓⁿz and torsion-freeness of H² gives y=c₁(z). Thus the cokernel is torsion-free; equal rank makes it zero. The bound 22 uses §3.1; characteristic zero spreads to C and uses the (1, 1) image of c₁, of dimension 20. Positivity gives the lower bound.
 
-*Needs:* K3Surfaces K1–K2; §3.1; §4.1; §4.2; §4.3; EtaleCohomologyFoundations §0.9; EtaleCohomologyFoundations F.6; SchemeAndStackFoundations §2.11; SchemeAndStackFoundations §0.9.
+*Needs:* K3Surfaces Layers 1–2; §3.1; §4.1; §4.2; §4.3; EtaleCohomologyFoundations §0.9; EtaleCohomologyFoundations F.6; SchemeAndStackFoundations §2.11; SchemeAndStackFoundations §0.9.
 
 **Checks.**
 
@@ -675,7 +675,7 @@ Prove the following interface laws:
 - The order-d fixed-point number is the displayed stabilizer sum.
 - The order-11, order-14 and order-15 candidate root lattices 2A₁₀, A₁₃⊕A₆⊕A₁ and A₁₄⊕A₄⊕A₂ have rank 20 and square determinants 121, 196 and 225, respectively, and cannot occur.
 
-*Needs:* K3Surfaces K1–K2; §3.1; §5.1; §6.1; McKaySkewGroup §§7.2–7.3; NilpotentOrbits Layer 8; `gap:tame-quotient-singularities`; IntegralLattices Layer 1; `gap:tame-lefschetz`; MorseNovikov N6; §4.4.
+*Needs:* K3Surfaces Layers 1–2; §3.1; §5.1; §6.1; McKaySkewGroup §§7.2–7.3; NilpotentOrbits Layer 8; `gap:tame-quotient-singularities`; IntegralLattices Layer 1; `gap:tame-lefschetz`; MorseNovikov N6; §4.4.
 
 **Checks.**
 
@@ -794,7 +794,7 @@ For any K3 X/k and every prime ℓ invertible in k, inverse pullback gives a fai
 
 A cohomologically trivial automorphism fixes Pic and an ample class, so has finite order by 5.3. In characteristic 0 Hodge comparison makes it symplectic; the nonidentity tame trace table contradicts identity trace 22 on H². In positive characteristic cross-realization makes it symplectic; remove the prime-to-p part using 6.2 and reduce to order p. The rational quotient has algebraic H² by the surface cycle contract; §6.3 and cohomological triviality force ρ=22, then the supersingular Picard-faithfulness theorem applies. The free Enriques quotient has invariant dimension 10 by the finite étale descent and Gauss–Bonnet calculation of §6.3; the K3-resolution case gives 22>22 by the strict exceptional-rank increase and invariant transcendental comparison. Integral freeness relates the two actions.
 
-*Needs:* K3Surfaces K1–K2; §3.1; §4.4; §5.1; §5.3; §6.2; §6.3; §6.4; `gap:cross-realization`; §6.4a; `gap:rational-surface-cohomology`; SchemeAndStackFoundations §2.15 and EtaleCohomologyFoundations F.4.2–F.4.6.
+*Needs:* K3Surfaces Layers 1–2; §3.1; §4.4; §5.1; §5.3; §6.2; §6.3; §6.4; `gap:cross-realization`; §6.4a; `gap:rational-surface-cohomology`; SchemeAndStackFoundations §2.15 and EtaleCohomologyFoundations F.4.2–F.4.6.
 
 **Checks.**
 
@@ -836,7 +836,7 @@ For a K3 surface X over an algebraically closed field of characteristic p>0 with
 
 Apply the tame involution lifting theorem of §6.7d, spread its polarized generic fibre and involution to a finitely generated characteristic-zero field and compare over ℂ. Lefschetz gives trace 6 on H² and an anti-invariant subspace of dimension (22−6)/2=8. Symplecticity makes that rational subspace of type (1,1); the exponential-sequence description in K3Surfaces K1 makes it algebraic. An invariant ample class is independent of it, giving generic Picard rank at least 9 (huybrechts Chapter 15 §1.2, lines 11901–11908). The injective intersection-preserving Picard specialization map of §4.1 gives ρ(X)≥9. Apply §6.0b. The integral modulo-2 inference in dolgachev-keum lines 643–647 is not a premise of this proof.
 
-*Needs:* §6.7d; K3Surfaces K1–K2; §3.1; §4.1; §4.2; §6.2; §6.0b.
+*Needs:* §6.7d; K3Surfaces Layers 1–2; §3.1; §4.1; §4.2; §6.2; §6.0b.
 
 **Checks.**
 
@@ -882,7 +882,7 @@ Prove the following interface laws:
 - If ρ(Y)=22 and |G|∉{7, 21}, then ρ(X)=22, by formal-height transfer and §§6.0a–6.7d; elliptic and quasi-elliptic pencils are both included.
 - If X or Y is rank 22 with Artin invariant >1, the crystalline filtration and quotient-discriminant calculation give at least three invariants in H², hence five in total (Proposition 4.5).
 
-*Needs:* §2.4; K3Surfaces K1–K2; §3.1; §4.4; §6.1; §6.2; §6.8; `gap:quotient-transcendental-comparison`; `gap:witt-formal-brauer`; `gap:artin-discriminant`; `gap:cross-realization`; CrystallineCohomology CR.2.3, CR.3.2–CR.3.3, CR.3:duality.1, CR.4.7; §6.0a; §6.0b; §6.0c; §6.7d; SchemeAndStackFoundations §§2.19–2.21.
+*Needs:* §2.4; K3Surfaces Layers 1–2; §3.1; §4.4; §6.1; §6.2; §6.8; `gap:quotient-transcendental-comparison`; `gap:witt-formal-brauer`; `gap:artin-discriminant`; `gap:cross-realization`; CrystallineCohomology CR.2.3, CR.3.2–CR.3.3, CR.3:duality.1, CR.4.7; §6.0a; §6.0b; §6.0c; §6.7d; SchemeAndStackFoundations §§2.19–2.21.
 
 **Checks.**
 
@@ -899,7 +899,7 @@ For a geometric K3 and finite tame symplectic G, total rational cohomology has d
 
 The tame trace formula and 6.2 give the character values. The trivial representation contributes H⁰ and H⁴. In the complex projective case a volume form, its conjugate and an averaged ample class add 3. In positive characteristic §6.8a supplies the invariant-dimension lower bound outside the stated exceptional case.
 
-*Needs:* K3Surfaces K1–K2; §3.1; §6.1; §6.2; §6.8; EtaleCohomologyFoundations F.6; §6.8a; CrystallineCohomology CR.2.3, CR.3.2–CR.3.3, CR.3:duality.1, CR.4.7, CR.7.3; `gap:artin-discriminant`; `gap:tame-lefschetz`.
+*Needs:* K3Surfaces Layers 1–2; §3.1; §6.1; §6.2; §6.8; EtaleCohomologyFoundations F.6; §6.8a; CrystallineCohomology CR.2.3, CR.3.2–CR.3.3, CR.3:duality.1, CR.4.7, CR.7.3; `gap:artin-discriminant`; `gap:tame-lefschetz`.
 
 **Checks.**
 
