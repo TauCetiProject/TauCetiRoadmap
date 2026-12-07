@@ -35,8 +35,9 @@ they are known.
   ring in which the relevant coefficients are invertible, with the non-elliptic webs as a basis.
 - The type `C` webs of Bodish–Elias–Rose–Tatham present the fundamental representations of
   `U_q(sp_2n)` over `ℚ(q)` as a ribbon category, and Sartori–Tubbenhauer's type `BCD` webs give
-  full functors to the representations of the coideal subalgebras `U'_q(so_n)` and
-  `U'_q(sp_n)` of `U_q(gl_n)`, with four quantum Howe dualities.
+  functors to the representations of the coideal subalgebras `U'_q(so_n)` and `U'_q(sp_n)` of
+  `U_q(gl_n)`, full for `sp_n` and for `so_n` with `n` odd (for `n` even after adding one
+  intertwiner), with four quantum Howe dualities.
 
 The roadmap takes its quantum groups from
 [QuantumEnvelopingAlgebras](../QuantumEnvelopingAlgebras/README.md) (the integral forms `U_A` and
@@ -102,8 +103,10 @@ build order.
   map acting on every weight space `M_μ` by `χ(μ)` is a monoidal natural automorphism of the
   identity of `Rep_q(G)` (it is `U_k`-linear because `χ(αᵢ) = 1`). Its action on the pivotal
   structure of `g` (`TauCeti.PivotalCategory.instMulAction`, which precomposes the components) is
-  the pivotal structure of `g` **twisted by `χ`**; it multiplies the dimension of `Δ(λ)` by
-  `χ(λ)`, and the Frobenius–Schur indicator of a self-dual simple `L(λ)` by `χ(λ) = ±1`.
+  the pivotal structure of `g` **twisted by `χ`**; it multiplies the right dimension of `Δ(λ)`
+  (formed with the pivotal isomorphism) by `χ(λ)` and the left dimension (formed with its inverse)
+  by `χ(λ)⁻¹`, which agree when `χ(λ) = ±1`, as for every twist used below, and it multiplies the
+  Frobenius–Schur indicator of a self-dual simple `L(λ)` by `χ(λ) = ±1`.
   Snyder–Tingley's ribbon element (their Theorem 5.2) gives the twist by
   `χ_ST(μ) = (−1)^⟨μ, 2ρ^∨⟩`, where `2ρ^∨` is the sum of the positive coroots (the scalar by which
   `X²C` acts in their proof of Theorem 5.2; Bodish–Elias–Rose–Tatham §2.2). For `SL_n`,
@@ -112,13 +115,13 @@ build order.
   five-dimensional fundamental representation; for `A₂` and `G₂` it is trivial.
 - **Fields of the sources.** Cautis–Kamnitzer–Morrison, Tubbenhauer–Vaz–Wedrich,
   Bodish–Elias–Rose–Tatham and Sartori–Tubbenhauer work over `ℂ(q)` (Sartori–Tubbenhauer's type
-  `BD` webs over `ℂ(q)[z^(±1)]`); §§5.1–5.4 and 6.2 and Layers 8 and 9 state their results over
-  `ℚ(v)` (over `ℚ(v)[z^(±1)]` for those webs, §9.2). These follow from theirs: the categories, actions and
-  functors are defined over `ℚ(v)` (for Bodish–Elias–Rose–Tatham, the rescalings in the proof of
-  their Theorem 5.1 are products of scalars of the ground field), their Hom spaces base change to
-  those over `ℂ(q)` (§0.3 for presented categories; a Hom space of finite-dimensional modules is
-  the kernel of a linear map), and a linear map that is injective or surjective after the free
-  extension `ℚ(v) → ℂ(q)`, or `ℚ(v)[z^(±1)] → ℂ(q)[z^(±1)]`, already is.
+  `BD` and type `C` webs over `ℂ(q)[z^(±1)]`); §§5.1–5.4 and 6.2 and Layers 8 and 9 state their
+  results over `ℚ(v)` (over `ℚ(v)[z^(±1)]` for those webs, §9.2). These follow from theirs: the
+  categories, actions and functors are defined over `ℚ(v)` (for Bodish–Elias–Rose–Tatham, the
+  rescalings in the proof of their Theorem 5.1 are products of scalars of the ground field), their
+  Hom spaces base change to those over `ℂ(q)` (§0.3 for presented categories; a Hom space of
+  finite-dimensional modules is the kernel of a linear map), and a linear map that is injective or
+  surjective after the free extension `ℚ(v) → ℂ(q)`, or `ℚ(v)[z^(±1)] → ℂ(q)[z^(±1)]`, already is.
 - **Envelopes.** `Mat_ C` and `Karoubi C` are Mathlib's `CategoryTheory.Mat_` and
   `CategoryTheory.Idempotents.Karoubi`, with the monoidal structures that TemperleyLieb §7.1
   consumes from Tau Ceti.
@@ -495,8 +498,9 @@ Theorem 3.2.1). Prove that it respects every relation of §2.1 (their Theorem 3.
 every coefficient in their verification lies in `A`, so the verification is made over `A` and
 transported by base change), and prove that it is pivotal for the pivotal structure of
 QuantumGroupsAtRootsOfUnity's pivotal element `g` on `FundRep_R(SL_n)`, untwisted. A twist by a
-character `χ` of the weight lattice modulo the root lattice would multiply the dimension of `Λ^k`
-by `χ(ωₖ)`, and the Check below shows that the oriented circles already have the `g`-dimensions.
+character `χ` of the weight lattice modulo the root lattice would multiply the right and left
+dimensions of `Λ^k` by `χ(ωₖ)` and `χ(ωₖ)⁻¹` (Conventions), and the Check below shows that the
+oriented circles already have the `g`-dimensions.
 
 *Needs:* §§0.3, 1.2, 1.3, 2.1; QuantumGroupsAtRootsOfUnity 1.1.
 
@@ -897,7 +901,9 @@ QuantumGroupsAtRootsOfUnity's normalization, in which the short roots `±εᵢ �
 length `2`. For `n = 1` it is not: the supplier gives the one root `2ε₁` square length `2`, so that
 its `Rep_q(Sp_2)` is `Rep_q(SL₂)`, while under `(ε₁, ε₁) = 1` that root is long, of square length
 `4`, and `U_q(sp_2) ≅ U_(q²)(sl_2)` (their remarks before and after Proposition 2.5). So for `n = 1`
-the category `Rep_q(Sp_2)` below is `Rep_(q²)(SL₂)` in the supplier's normalization.
+the category `Rep_q(Sp_2)` below is `Rep_(q²)(SL₂)` in the supplier's normalization, with the
+root `s = q` of `q²` for its braiding, the value that the supplier's `L = 1` forces for `n ≥ 2`
+(`s = −q` gives another braiding).
 
 Define `FRep(sp_2n)` (their Definition 1.3) as the full subcategory of `Rep_q(Sp_2n)` on tensor
 products of the fundamental representations. Prove their Theorem 1.4:
@@ -907,8 +913,8 @@ the functor `Web(sp_2n) ⥤ FRep(sp_2n)` is an equivalence of `ℚ(v)`-linear ri
 (their §2.2), not that of `g` (under which `V₁` has indicator `−1`, as QuantumGroupsAtRootsOfUnity
 10.2 shows for `SL₂`, the case `n = 1` at the parameter `q²`).
 
-*Needs:* §0.3; QuantumGroupsAtRootsOfUnity 1.1, 2.2, 2.3, 3.2; Tau Ceti
-`TauCeti.PivotalCategory.instMulAction`.
+*Needs:* §0.3; QuantumGroupsAtRootsOfUnity 1.1, 2.2, 2.3, 3.2, 10.2; Tau Ceti
+`TauCeti.PivotalCategory.instMulAction`; for the Checks only, §7.1 and TemperleyLieb §3.1.
 
 **Checks.**
 
@@ -939,8 +945,8 @@ the coideal property, not monoidal categories.
 ### 9.2 The web categories
 
 Define Sartori–Tubbenhauer's `Web_A` (Definition 2.3, upward `gl` webs, which is `Web(GL_•)` of
-§6.1 with arbitrary labels), the type `BD` web category `Web_D` (Definition 3.2, over
-`ℚ(v)[z^(±1)]`, theirs over `ℂ_q[z^(±1)]`) and the type `C` web category `Web_C` (Definition 4.1).
+§6.1 with arbitrary labels), the type `BD` web category `Web_D` (Definition 3.2) and the type `C`
+web category `Web_C` (Definition 4.1), both over `ℚ(v)[z^(±1)]` (theirs over `ℂ_q[z^(±1)]`).
 These are not monoidal but categories on which `Web_A` acts, presented modulo the ideal that the
 relations generate under composition and the action of `Web_A` only (their §3A, after
 Definition 3.1). Each is cut out of a monoidal presentation: adjoin to the upward presentation of
