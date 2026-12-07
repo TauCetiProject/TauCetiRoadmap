@@ -94,10 +94,12 @@ in its movie and Roseman forms, with gluing and the specializations.
 5. **Thickened surfaces.** `F` is a compact oriented smooth surface (GeometricTopology §1.7),
    possibly with boundary, with a fixed collar `c_F : ∂F × [0, 1) → F`. In `M = F × I` the second
    factor is the *depth*, `E ⊂ ∂F × (0, 1)` has pairwise distinct projections to `∂F`, and the
-   collar of `M` used near `∂F × I` is `c_F × id`. Over the corners `∂F × {0, 1}` no tangle meets
-   the boundary, so the remaining collar choice there does not enter. The *projection*
-   `p : F × I → F` forgets the depth, and at a crossing the strand with larger depth is over, as
-   in KhovanovHomology §8.1 for `ℝ² × ℝ`.
+   collar of `M` used near `∂F × I`, away from the corners `∂F × {0, 1}`, is `c_F × id`. For
+   `∂F ≠ ∅` these corners are smoothed in a neighbourhood disjoint from `E` and its collar, as §4.5
+   does for `D² × I ≅ B³`, so that Layers 1 and 2 apply to a 3-manifold with boundary; no tangle or
+   cobordism meets the boundary there, so neither the smoothing nor the collar there enters. The
+   *projection* `p : F × I → F` forgets the depth, and at a crossing the strand with larger depth
+   is over, as in KhovanovHomology §8.1 for `ℝ² × ℝ`.
 6. **Movies and time.** Movies are read in increasing `t`. A *local event* happens in a closed
    disc of the interior of `F` (diagrammatic events) or in a closed ball of the interior of `M`
    (Morse events), and is the identity outside it.
@@ -395,7 +397,10 @@ A *diagram movie* on `F` rel `E` is a finite word of planar isotopies, Reidemeis
 diagrammatic Morse events (a birth of a crossing-free circle in an empty disc, the death of a
 crossing-free circle bounding an empty disc, and a saddle along a band in a disc meeting the
 diagram in two crossing-free arcs), each in a closed disc of the interior of `F`, with explicit
-source and target diagrams. Two events are *distant* when their discs are disjoint, each is the
+source and target diagrams. A planar-isotopy letter is the path of diagrams `φ_s(D)` that a path
+`φ_s` of diffeomorphisms of `F` fixing the collar, with `φ_0 = id`, induces on its source diagram
+`D`; two such paths with the same action on `D` give the same letter.
+Two events are *distant* when their discs are disjoint, each is the
 identity outside its own disc, and the other disc lies in that exterior before and after. Construct
 the realization of a diagram movie as a Morse movie (§2.2) of lifts, hence as a tangle cobordism in
 `(F × I) × [0, 1]`; diagrammatic Morse events realize the Morse events of §2.1 with supports the
@@ -411,10 +416,10 @@ Define the *movie relations* by transporting the relations of KhovanovHomology �
   further components in that disc;
 - interchanges of distant events;
 - the planar-isotopy relations: identity and concatenation of planar isotopies, stationary
-  reparametrization, and homotopy relative to the endpoints of paths of diffeomorphisms of `F`
-  fixing the collar through generic diagrams; conjugation of an event by a planar isotopy that
-  transports its disc; and shrinking or enlarging the disc of an event through an annulus
-  carrying only unchanged identity strands.
+  reparametrization, and homotopy of the inducing paths `φ_s` relative to their endpoint
+  diffeomorphisms; conjugation of an event by a planar isotopy that transports its disc; and
+  shrinking or enlarging the disc of an event through an annulus carrying only unchanged identity
+  strands.
 
 The dictionary with Bar-Natan's numbering MM1–MM15 and with Carter–Rieger–Saito's word
 presentation is KhovanovHomology §7.5's and is used unchanged.
@@ -466,7 +471,8 @@ oriented form follows by Convention 7.
 **Checks.**
 - *Loops of planar isotopies are not trivial.* On `F = T²`, let `K` be a knot diagram in a disc
   and `φ_t` the loop of translations of `T²` along a nonseparating curve `γ`, tapered to a
-  stationary path near its ends. Its movie has no events and is a closed path of diffeomorphisms.
+  stationary path near its ends. Its movie has no events and is induced by a closed path of
+  diffeomorphisms.
   An arc in its realization joining a point of `K × {0}` to the same point of `K × {1}` maps to the
   class of `γ` in `π₁(T² × I × [0, 1]) = ℤ²` under a fixed identification of the two endpoints, and
   equivalence rel boundary keeps this class, so the realization is not the product `K × [0, 1]`.
@@ -553,10 +559,18 @@ relations.
 
 **Checks.**
 - For `F` a disc, the group of diffeomorphisms of `F` fixing its collar is contractible (Smale,
-  *Diffeomorphisms of the 2-sphere*, Theorem B), so any two planar isotopies with the same endpoints are
-  homotopic rel endpoints and the homotopy relation of §4.1 reduces to equality of endpoints. On
-  the torus it does not (§4.2, first Check): the loop of translations along a nonseparating curve
-  is not homotopic to the constant loop.
+  *Diffeomorphisms of the 2-sphere*, Theorem B), so any two paths of diffeomorphisms of `F` fixing
+  its collar with the same endpoint diffeomorphisms are homotopic rel endpoints and the homotopy
+  relation of §4.1 reduces to equality of endpoint diffeomorphisms. On the torus it does not
+  (§4.2, first Check): the loop of translations along a nonseparating curve is not homotopic to
+  the constant loop. Equal endpoint diagrams are not enough, even on the disc: for `D` two
+  crossing-free circles side by side, the loop of diagrams revolving them once about each other is
+  induced by a path from the identity to the full twist `τ` about a curve enclosing both, every
+  path with the same action ends in the component of `τ` in the stabilizer of `D`, and that
+  stabilizer has the braid group `B₂ ≅ ℤ` as its group of components, with `τ = σ² ≠ 1`. So the
+  homotopy relation does not identify this loop with the constant path, although the two
+  realizations are equivalent (in `D² × I` the revolution is null-homotopic, one circle passing
+  over the other) and §4.2 relates them through other movie relations.
 
 ## Downstream consumers
 
