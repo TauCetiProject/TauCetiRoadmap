@@ -859,11 +859,12 @@ theorem other : True := by
         self.assertEqual(changed("  open Nat in\n  trivial", "  exact trivial"), [])
         self.assertEqual(changed("variable {m : Nat}", "variable {m : Int}"), [])
         # a proof's wrapper whose `in` is on the next line is no context for the declarations after it
-        for wrapper in ("open Nat", "set_option maxRecDepth 600"):
-            lean = f"theorem seed : True := by\n  {wrapper}\n  in trivial\n\ntheorem same : True := trivial\n"
+        for wrapper in ("open Nat\n ", "set_option maxRecDepth 600\n ", "open Nat renaming succ -> next",
+                        "open Nat renaming succ → next, pred → prev", "open Nat hiding succ\n   pred"):
+            lean = f"theorem seed : True := by\n  {wrapper} in trivial\n\ntheorem same : True := trivial\n"
             path.write_text(lean, encoding="utf-8")
             first = self.fingerprints(root, "All")
-            self.assertEqual(changed(wrapper, wrapper.replace("Nat", "Int").replace("600", "700")), [])
+            self.assertEqual(changed(wrapper, wrapper.replace("Nat", "Int").replace("600", "700").replace("next", "after")), [])
             self.assertEqual(gg.lean_signatures(lean)["same"][0], "theorem same : True")
         # the same inside an indented namespace: a context command after a declaration at its indentation is
         # in scope for the next one, while a tactic block's `open ... in`, indented past its theorem, is not
