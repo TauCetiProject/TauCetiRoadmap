@@ -2049,7 +2049,7 @@ The interface includes the following facts.
 - The deconcatenation of 01 is ∅ ⊗ 01 + 0 ⊗ 1 + 01 ⊗ ∅, with ∅ the empty word (the unit); omitting the two outer cuts breaks the counit law.
 - 0 and 1 are not points of X; the ordinary point-based torsor cannot replace the tangential one.
 
-*Needs:* Layers PS.9.8, PS.9.9, PS.9.2 and PS.9.3; AnabelianGeometryAndNonabelianChabauty NC.2; MotivesAndAlgebraicCycles Layer 6 (tensor isomorphism torsors).
+*Needs:* Layers PS.9.8, PS.9.9, PS.9.2 and PS.9.3; AnabelianGeometryAndNonabelianChabauty Layer 2; MotivesAndAlgebraicCycles Layer 6 (tensor isomorphism torsors).
 
 ### PS.9.11 Brown's motivic multiple zeta values
 
