@@ -292,7 +292,8 @@ roadmaps' READMEs:
   a fenced code block inside such a line or subsection. Within
   those statements a reference creates no need when a negation governs it
   (`no Layer 6 input`, `Layer 0 is not needed`) or a cue names it a consumer
-  (`§4.5 consumes it`, `used by §4.4`); a cue acts only on the reference it
+  (`§4.5 consumes it`, `§4.5 later uses it`, `used by §4.4`, `§4.6's form is a
+  later application`); a cue acts only on the reference it
   governs, a list (references joined by `,`, `and`, `or`) and a range
   (`no Layers 3–6 input`, `used by Name Layers A–C`) whole. The cue words are
   one closed list in the script, and `--stats` lists every reference they set

@@ -1536,16 +1536,20 @@ ASIDE_CUES = {
     # a predicate right after the reference (`Layer 0 is not needed`)
     "negated predicate": (r"(?:is|are|was|were)\s+not", r"(?:is|are)\s+never",
                           r"(?:is|are)\s+(?:unnecessary|unneeded)"),
-    # the reference is the consumer: right after it a verb whose object is the present unit
-    # (`§§4.4 and 4.5 consume it`) ...
+    # the reference is the consumer: right after it a verb whose object is the present unit, perhaps
+    # after `later` (`§§4.4 and 4.5 consume it`, `§5.1 later uses it`) ...
     "consumer verb": ("consumes?", "uses?", "needs?", "requires?", r"depends?\s+on", r"rel(?:y|ies)\s+on",
                       r"builds?\s+on", "imports?", "appl(?:y|ies)", "calls?", "invokes?", "speciali[sz]es?",
                       "extends?", "refines?"),
     "the present unit": ("it", "this", "them", "these", r"the\s+present"),
+    # ... or a predicate saying it applies the present unit, perhaps after what of it is meant
+    # (`R6's mixed-endpoint form is a later application`) ...
+    "later application": (r"(?:is|are)\s+(?:an?\s+)?later\s+applications?",),
     # ... or before it a phrase naming what follows a consumer (`used by §§4.4 and 4.5`): the list of
     # references that follows the phrase, up to a reference that opens a statement of its own
     "consumer phrase": (r"consumed\s+by", r"used\s+by", r"needed\s+by", r"required\s+by", r"imported\s+by",
-                        r"cited\s+by", r"feeds(?:\s+into)?", "serves", r"consumers?\s*:", "downstream"),
+                        r"cited\s+by", r"feeds(?:\s+into)?", "serves", r"consumers?\s*:", "downstream",
+                        r"(?:applied|used)\s+later\s+(?:in|by)", r"later\s+applications?\s+in"),
     "opens a statement": ("consumes?", "uses?", "needs?", "requires?", "feeds", "serves", "supplies", "provides",
                           "gives", "states", "proves", "owns", "is", "are", "was", "were", "has", "have"),
 }
@@ -1560,8 +1564,9 @@ NEGATED_BEFORE = re.compile(r"(?:\b" + _cue(ASIDE_CUES["negation"]) + r"(?:\s+" 
                             + r")?|\b(?:not|without)\s+" + _cue(ASIDE_CUES["negated verb"]) + r")(?:\s+"
                             + _cue(ASIDE_CUES["skipped"]) + r")*\s*" + SIGN_BEFORE + "$", re.I)
 NEGATED_AFTER = re.compile(r"\s*" + _cue(ASIDE_CUES["negated predicate"]) + r"\b", re.I)
-CONSUMER_AFTER = re.compile(r"\s*,?\s*" + _cue(ASIDE_CUES["consumer verb"]) + r"\s+"
-                            + _cue(ASIDE_CUES["the present unit"]) + r"\b", re.I)
+CONSUMER_AFTER = re.compile(r"\s*,?\s*(?:later\s+)?" + _cue(ASIDE_CUES["consumer verb"]) + r"\s+"
+                            + _cue(ASIDE_CUES["the present unit"]) + r"\b"
+                            + r"|(?:['’]s\b[^.;,()]{0,60}?)?\s*" + _cue(ASIDE_CUES["later application"]) + r"\b", re.I)
 CONSUMER_PHRASE = re.compile(r"\b" + _cue(ASIDE_CUES["consumer phrase"]) + r"(?!\w)", re.I)
 # after a lettered id continuing a list after a lone comma, a word that makes it a word of the sentence
 # (`Layers 3 and 9, PD spaces`): any lower-case word but a joiner, a preposition and the words of the cues

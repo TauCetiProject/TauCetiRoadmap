@@ -423,5 +423,26 @@ Kato §1.4 and the bound, 1.3.
             (25, "Alpha §1.3", "section line 17"), (25, "Alpha *third-target*", "section line 23")])
 
 
+    def test_later_use(self) -> None:
+        # a reference that applies the present unit later is its consumer (`§1.3 later uses it`, `applied later in
+        # §1.2`, `1.2's comparison is a later application`)
+        text = """# Roadmap: alpha
+
+### 1.1 One
+
+*Needs:* none. Its form is applied later in §1.2, and 1.2's comparison is a later application.
+
+### 1.2 Two
+
+*Needs:* 1.1. §1.3 later uses it.
+
+### 1.3 Three
+
+*Needs:* 1.2.
+"""
+        root = self.tree("later", {"Alpha": text})
+        self.assertEqual([f.text for f in cs.findings(root, {"TauCetiRoadmap/Alpha"}, 8000)], [])
+
+
 if __name__ == "__main__":
     unittest.main()
