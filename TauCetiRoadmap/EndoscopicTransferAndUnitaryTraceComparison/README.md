@@ -4454,7 +4454,7 @@ For a finite coefficient field `E/ℚ_p`, let `E₀` be its maximal unramified s
 - Pullback of `S` preserves the marked divisor and the exact sequence; a Frobenius translation carries the mark along and does not silently identify two labelled legs.
 - A trivialized Tate local system identifies the degree-zero kernel with the trivial bundle. A slope-zero assertion without that local-system comparison does not provide the framing.
 
-*Needs:* `TauCetiRoadmap.PadicHodgeTheory` §7.5 (relative periods and unramified chartwise curves); `TauCetiRoadmap.AdicSpaces` Layer 6 (the Fargues–Fontaine curve); `TauCetiRoadmap.PerfectoidSpaces` Layers P1–P2 (perfectoid fields and tilting), P5 (finite-stage descent) and P7 (tilde-limits); `TauCetiRoadmap.DiamondsAndVStacks` §6.9 (Seminormal rigid full faithfulness); `TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.2 (Dieudonné theory).
+*Needs:* `TauCetiRoadmap.PadicHodgeTheory` §7.5 (relative periods and unramified chartwise curves); `TauCetiRoadmap.AdicSpaces` Layer 6 (the Fargues–Fontaine curve); `TauCetiRoadmap.PerfectoidSpaces` Layers P1–P2 (perfectoid fields and tilting), P5 (finite-stage descent) and P7 (tilde-limits); `TauCetiRoadmap.DiamondsAndVStacks` §D6.9 (Seminormal rigid full faithfulness); `TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.2 (Dieudonné theory).
 
 ### 12.2 Tower datum and action conventions
 
@@ -4654,7 +4654,7 @@ Use the marked Cartier untilt divisor of §12.1. Form the minuscule modification
 - Reducing the universal Tate frame gives the specified congruence-level local system.
 - The Newton sign of `b` and the degree sign of `E_b` are distinguished by the exact sequence; they cannot be copied from the FS `O(−1/n)` orientation.
 
-*Needs:* §12.6; `TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.2 (Dieudonné theory); §12.1; `TauCetiRoadmap.DiamondsAndVStacks` §6.9 (Seminormal rigid full faithfulness).
+*Needs:* §12.6; `TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.2 (Dieudonné theory); §12.1; `TauCetiRoadmap.DiamondsAndVStacks` §D6.9 (Seminormal rigid full faithfulness).
 
 ### 12.10 Gross–Hopkins coordinates and infinitesimal operators
 
