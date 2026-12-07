@@ -130,6 +130,22 @@ class GenGoalsTest(unittest.TestCase):
         (root / "goals" / "Layer.toml").write_text(goal(("Alpha", ["Layer 1"])), encoding="utf-8")
         self.assertEqual(sorted(self.items(self.generate(root, "Layer"))), ["Alpha.1.1", "Alpha.1.2"])
 
+    def test_lettered_layer_roots(self) -> None:
+        # a lettered layer, which no unit carries, stands for its sections, active or archived
+        beta = "# Roadmap: beta\n\n## Layer A: first\n\n### A.1 One\n\n### A.2 Two\n\n*Needs:* A.1.\n\n" \
+               "## Layer B: second\n\n### B.1 Three\n\n*Needs:* A.2.\n\n## Layer C: empty\n\nProse only.\n"
+        goals = {"One": goal(("Beta", ["Layer A"])), "Two": goal(("Beta", ["Layer A", "LayerB"])),
+                 "Empty": goal(("Beta", ["Layer C"]))}
+        for completed in (False, True):
+            root = self.tree(f"lettered{completed}", {} if completed else {"Beta": beta},
+                             {"Beta": beta} if completed else {}, goals)
+            one = self.items(self.generate(root, "One"))
+            self.assertEqual({s: (i["mark"], i["needs"]) for s, i in one.items()},
+                             {"Beta.A.1": ("x", []), "Beta.A.2": ("x", [])} if completed else
+                             {"Beta.A.1": (" ", []), "Beta.A.2": (" ", ["Beta.A.1"])})
+            self.assertEqual(sorted(self.items(self.generate(root, "Two"))), ["Beta.A.1", "Beta.A.2", "Beta.B.1"])
+            self.assertIn("layer 'Layer C' holds no section", self.error(root, "Empty"))
+
     def test_goal_files_that_do_not_resolve(self) -> None:
         cases = {
             "Owner": ('owner = "o"\n' + goal(("Alpha", None)), "unknown key owner"),
@@ -479,6 +495,17 @@ substitution; Alpha §1.2 for the topology.
             encoding="utf-8")
         items = self.items(self.generate(root, "Keep"))
         self.assertEqual((items["Alpha.1.1"]["mark"], items["Alpha.1.1"]["clauses"].get("partial")), ("x", "#17"))
+
+    def test_state_is_kept_through_archival(self) -> None:
+        # once Alpha is archived its item is done and keeps the clauses the file recorded for it
+        root = self.tree("archival", {"Alpha": "# Roadmap: alpha\n\n### 1.1 Target\n"},
+                         goals={"Keep": goal(("Alpha", None))})
+        text = self.generate(root, "Keep").replace("(needs: none)", "(note: checked proof; partial: #17; needs: none)")
+        (root / "goals" / "Keep-items.md").write_text(text, encoding="utf-8")
+        (root / "Completed").mkdir()
+        shutil.move(root / "TauCetiRoadmap" / "Alpha", root / "Completed" / "Alpha")
+        self.assertIn("- [x] `Alpha.1.1` — §1.1 Target (archived: Completed/Alpha; note: checked proof; "
+                      "partial: #17; needs: none)", self.generate(root, "Keep"))
 
     def test_command(self) -> None:
         root = self.tree("command", SUPPLIERS, goals={"Small": goal(("Alpha", ["1.2"]))})
