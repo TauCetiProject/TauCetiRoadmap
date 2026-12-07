@@ -24,7 +24,7 @@ own, `goals/fingerprint-changes/NAME.toml`, whose name its author chooses:
 
 `kind` is `editorial` (what must be proved is unchanged: completion carries forward) or `strengthened`
 (the section requires more, or lost a result it rested on: it is open for the new text). `key` is the
-section's roadmap id and its id as in a slug (`gen_goals.unit_titles`); `from_fp` and `to_fp` are the
+section's roadmap id and its id as in a slug (`gen_goals.assignable_titles`); `from_fp` and `to_fp` are the
 `FP_SHOWN` hex digits of its fingerprint at REV and here, under rule `fp_rule`; `note`, optional on
 either form, says why. A `[[roadmap]]` entry classifies the sections of roadmap `roadmap` that the
 change alters and no `[[section]]` entry classifies, when `digest` is `bulk_digest` of exactly that set
@@ -34,7 +34,10 @@ entry of a file the change adds must classify something in it. One file per chan
 requests from editing the same file.
 
 With `--base REV`, a commit of the local repository, it reads the roadmaps at REV and compares each
-active roadmap whose files differ, unit by unit as `gen_goals.py --changed` does. A unit whose id is
+active roadmap whose files differ, unit by unit, over every unit a goal can publish as an item: the
+structural sections and layers that `gen_goals.py --changed` compares, and the numbered items, labelled
+paragraphs and other lines an id resolves to (`gen_goals.defined_lines`), whether or not anything cites
+them. An item's text is also its section's, so an edit to it changes both. A unit whose id is
 at both and whose fingerprint differs must be classified, by an entry of any record file; one only at
 REV (removed, which `check_sections.py` reports to the READMEs that cite it) or only here (new) needs
 nothing, and an id whose title changed beyond editing is classified like any other, its line saying
@@ -102,7 +105,7 @@ def fingerprint_changes(old: gg.GoalTree, new: gg.GoalTree) -> list[Change]:
         if rm.completed or gg.fp_files(old, o) == gg.fp_files(new, rm):
             continue
         rid = new.id_of[rm]
-        before, after = gg.unit_titles(o), gg.unit_titles(rm)
+        before, after = gg.assignable_titles(o), gg.assignable_titles(rm)
         for ident, (ou, otitle) in before.items():
             if ident not in after:
                 continue

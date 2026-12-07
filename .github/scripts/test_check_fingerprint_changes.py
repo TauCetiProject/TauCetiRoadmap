@@ -276,6 +276,44 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         code, output = self.run_check()
         self.assertIn("the id now names another section, “Second” → “Quadratic reciprocity”", output)
 
+    def test_items_inside_a_section(self) -> None:
+        # a numbered item and a labelled paragraph are work items of their own, with their own key and
+        # fingerprint, whether or not a goal cites them; an edit to one changes its section's too
+        items = ("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n"
+                 "1. Prove the first theorem.\n2. Prove the second theorem.\n\n"
+                 "### 1.2 Lemmas\n\n*Needs:* 1.1.\n\n1.2.1. Prove the lemma.\n\n1.2.2. Prove its converse.\n")
+        self.write("Alpha", items)
+        self.commit()
+        self.write("Alpha", items.replace("the first theorem.", "the first theorem over any field.")
+                   .replace("Prove the lemma.", "Prove the lemma in general."))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        for key, line in (("1.1", 3), ("1.1.1", 7), ("1.2", 10), ("1.2.1", 14)):
+            self.assertIn(f"UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:{line}: Alpha.{key}: ", output)
+        for key in ("Alpha.1.1.2", "Alpha.1.2.2"):
+            self.assertNotIn(key, output)
+        self.assertIn("4 sections of 1 roadmap change fingerprint", output)
+        entries = {re.search(r'key = "([^"]+)"', e).group(1): e for e in self.suggested(output, "section")}
+        self.assertEqual(sorted(entries), ["Alpha.1.1", "Alpha.1.1.1", "Alpha.1.2", "Alpha.1.2.1"])
+        # the fingerprints are those a goal rooted at the items publishes
+        (self.root / "goals" / "Items.toml").write_text(
+            'description = "Items."\n\n[[root]]\nroadmap = "Alpha"\nsections = ["1.1.1", "1.2.1"]\n', encoding="utf-8")
+        tree = cf.gg.GoalTree(self.root)
+        closure = cf.gg.GoalFile(tree, self.root / "goals" / "Items.toml").closure
+        published = {closure.slug[u]: tree.fingerprint(u)[:cf.gg.FP_SHOWN] for u in closure.root_units}
+        for key, fp in published.items():
+            self.assertIn(f'to_fp = "{fp}"', entries[key])
+        (self.root / "goals" / "Items.toml").unlink()
+        # the parent's entry does not stand for the child's, and the child's classifies it
+        self.record("\n\n".join(self.chosen(entries[k], "editorial") for k in ("Alpha.1.1", "Alpha.1.2")) + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:7: Alpha.1.1.1: ", output)
+        self.record("\n\n".join(self.chosen(e, "editorial") for e in entries.values()) + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("4 editorial, 0 strengthened, 0 unclassified; 0 problems", output)
+
     def test_not_a_goal(self) -> None:
         self.record("")
         self.assertEqual(cf.gg.goal_paths(self.root), [])

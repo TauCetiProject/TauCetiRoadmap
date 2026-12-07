@@ -79,6 +79,7 @@ It reads only this checkout (with `--changed`, also the local repository's histo
 
 from __future__ import annotations
 
+import bisect
 import collections
 import difflib
 import json
@@ -351,6 +352,65 @@ def unit_titles(rm: Roadmap) -> dict[str, tuple[Unit, str]]:
         d = rm.readme.find_definition(key[1], key[0] == "layer")
         title = d[2] if d is not None and d[0] == u.line else rm.row(u.line)[1]
         out.setdefault(ident, (u, " ".join(title.split())))
+    return out
+
+
+def defined_lines(rm: Roadmap) -> dict[int, tuple]:
+    """line -> its definition (`gen_umbrella.Readme.find_definition`) for every line of `rm`'s README that
+    some id resolves to: the structural units' and those a citation or a goal's root can reach besides, an
+    item of a numbered list (`P.n`), a labelled paragraph, a heading or label that names its id only in a
+    parenthesis, a paragraph naming it before a colon. Every id with a digit that the README could define
+    is tried, so the result does not depend on what cites it. A word without one (`Stage`) is no id, though
+    a citation may misread it as one."""
+    rd = rm.readme
+    idx = rd.index()
+    tries = {(c, False) for k in ("hplain", "hkey", "hparen", "bplain", "bkey", "bparen", "para", "lead")
+             for c in idx[k] if gu.has_digit(c)}
+    tries |= {(c, True) for k in ("hlayer", "blayer") for c in idx[k] if gu.has_digit(c)}
+    # `P.n` is looked for among the numbered lines after P's label and before the next line starting `#`
+    hashes = [no for no, line in enumerate(rd.lines, 1) if line.startswith("#")]
+
+    def segment(no: int) -> int:
+        i = bisect.bisect_right(hashes, no)
+        return hashes[i - 1] if i else 0
+
+    numbered = collections.defaultdict(set)
+    for no, line in enumerate(rd.lines, 1):
+        m = gu.NUMBERED.match(line)
+        if m:
+            numbered[segment(no)].add(m.group(1))
+    for k in ("hplain", "hkey", "bplain", "bkey"):
+        for parent, rows in idx[k].items():
+            for i in rows:
+                tries |= {(f"{parent}.{n}", False) for n in numbered.get(segment(rd.rows[i][0]), ())}
+    out = {}
+    for ident, layer in sorted(tries):
+        d = rd.find_definition(ident, layer)
+        if d is not None:
+            out.setdefault(d[0], d)
+    return out
+
+
+def assignable_titles(rm: Roadmap) -> dict[str, tuple[Unit, str]]:
+    """`unit_titles`, and as well each unit that a goal can publish as an item of its own though `rm` does
+    not make it structural (`defined_lines`), under the id `Roadmap.unit_name` gives it and with the span
+    that id's definition gives it (`Roadmap.unit_at`). A unit whose line names no id of its own is left out:
+    a goal names it by how it is cited."""
+    out = unit_titles(rm)
+    structural = rm.units()
+    found = defined_lines(rm)
+    for line in sorted(found):
+        if line in structural:
+            continue
+        # `unit_name` reads only the line; `unit_at` would fix the unit's span before its id says which
+        key, _how, _aliases = rm.unit_name(Unit(rm, line, 8, None, "section", line, False, ""))
+        if key is None:
+            continue
+        d = rm.readme.find_definition(key[1], key[0] == "layer")
+        if d is None or d[0] != line:      # an ordinal name (`GS4-2`) resolves to nothing
+            d = found[line]
+        u = rm.unit_at(line, d[3])
+        out.setdefault(gu.make_slug("X", *key)[2:], (u, " ".join(d[2].split())))
     return out
 
 
