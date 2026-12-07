@@ -206,8 +206,7 @@ fields).
   `x̄ ∈ M̄` with `ρ(x̄, 0) = 1`, the manifold `(M, g, x)` is `ε`-close to `(M̄, ḡ₀, x̄)` at some scale.
   It holds at scales `(r₁, r₂)` when it holds at every point with `r₁ < ρ < r₂`; on a spacetime or
   a subset of one, it is required slice by slice; "below scale `r` on `[0, T]`" means at scales
-  `(0, r)` on `𝓜_{[0, T]}`. No lower bound on `κ` is imposed; §2.1 shows that this changes
-  nothing outside the round spherical space forms.
+  `(0, r)` on `𝓜_{[0, T]}`. No lower bound on `κ` is imposed.
 - Prove that the canonical neighbourhood assumption is invariant under rescaling (with `r₁, r₂`
   scaled) and under isometries, and that it is an open condition in `x` with the same `ε` after
   shrinking.
@@ -234,8 +233,7 @@ fields).
   assumption of Kleiner–Lott, Appendix A.8. Prove that every singular Ricci flow in Kleiner and
   Lott's sense is one in the sense above (Bamler–Kleiner 2022, remarks after Definitions 5.4 and
   5.7, through Kleiner–Lott, Lemma 5.23 and Proposition 5.30; Bamler–Kleiner 2017, remark after
-  Definition 2.13), and that conversely the flows
-  of §3.3 satisfy both. Record Bamler–Kleiner 2017, Definition 2.13 (`(ε, r)`-singular Ricci flow,
+  Definition 2.13). Record Bamler–Kleiner 2017, Definition 2.13 (`(ε, r)`-singular Ricci flow,
   with `r` a nonincreasing function) as the parametrized form.
 - **Initial condition scale** (Bamler–Kleiner 2019, Definition 3.26): for a closed `(M, g)`,
   `r_initial = min(inf |Rm|^{−1/2}, inf |∇Rm|^{−1/3}, inj(M, g))`; it is continuous on `Met(M)`
@@ -295,7 +293,8 @@ alternative and pointed compactness) and Poincare3D §5.1 (necks and caps):
 
 - the properties collected in Bamler–Kleiner 2022, Lemma C.1: a universal `κ₀ > 0` such that
   every three-dimensional `κ`-solution is a `κ₀`-solution or homothetic to a quotient of the
-  round shrinking sphere; scale-invariant derivative bounds `|∇^m Rm| ≤ C_m R^{1+m/2}` and
+  round shrinking sphere (so the absence of a lower bound on `κ` in §1.3 changes nothing outside
+  the round quotients); scale-invariant derivative bounds `|∇^m Rm| ≤ C_m R^{1+m/2}` and
   `|∂_t^m R| ≤ C_m R^{1+m}`; bounded curvature at bounded normalized distance; and the
   neck-or-cap alternative of Lemma C.2;
 - Hamilton's estimate `∂_t R ≥ −R/(T + t)` on complete flows on `(−T, 0]` with bounded
@@ -431,7 +430,7 @@ Deduce:
   every closed orientable Riemannian three-manifold `(M, g)` is isometric to the initial slice of
   a singular Ricci flow, by rescaling to normalized data, applying the convergence theorem to a
   constant sequence of initial data with surgery flows of Poincare3D §7.2 with `δ_j(0) → 0`, and
-  rescaling back.
+  rescaling back. The flow is a singular Ricci flow in both forms of §1.4.
 - **Uniform parameters** (Bamler–Kleiner 2017, Theorem 2.14, existence part): for every `ε > 0`
   there is `r : [0, ∞) → (0, ∞)` depending only on `ε`, an upper bound for `|Rm|` and a lower
   bound for the injectivity radius of `(M, g)` such that the flow is an `(ε, r)`-singular Ricci
@@ -470,14 +469,14 @@ Layers 1–2; Poincare3D §§1.3, 2.4, Layers 3, 5–7; RiemannianGeometry R4.
 ### 4.2 Volume and integrability
 
 - The coarea identity for slabs (Kleiner–Lott, Lemma 5.7), the volume evolution
-  `V(t₁) − V(t₀) = −∫_{𝓜_{[t₀, t₁]}} R` for quasiparabolically complete spacetimes whose bad
-  worldlines form null sets (Proposition 5.11), and its validity for singular Ricci flows
-  (Corollary 7.11), with `V` absolutely continuous with locally bounded upper right derivative.
+  `V(t₁) − V(t₀) = −∫_{𝓜_{[t₀, t₁]}} R` for spacetimes whose quasiparabolic metric is complete
+  along worldlines and whose bad worldlines form null sets in each slice (Proposition 5.11), with
+  `V` absolutely continuous with locally bounded upper right derivative.
 - `R ∈ L^p(𝓜_t)` for every `p ∈ (0, 1)` with `∫ |R|^p ≤ C(p, T) V(0)` (Kleiner–Lott II,
   Theorem 1.1, Proposition 4.2), and local `α`-Hölder continuity of `V` (Theorem 1.2,
   Proposition 4.36).
 
-*Needs:* §4.1; §4.4 for Corollary 7.11; DifferentialGeometry Layer 5 (integration).
+*Needs:* §4.1; DifferentialGeometry Layer 5 (integration).
 
 ### 4.3 Local structure and compactness
 
@@ -509,7 +508,8 @@ Layers 1–2; Poincare3D §§1.3, 2.4, Layers 3, 5–7; RiemannianGeometry R4.
 
 - **Finitely many bad worldlines** (Kleiner–Lott, Theorem 1.13 and Theorem 7.1): every component
   of `𝓜_T` meets at most `N(T, vol 𝓜₀)` bad worldlines, so there are countably many; a bad
-  worldline starts in a cap region.
+  worldline starts in a cap region. Hence the volume formula of §4.2 holds for every singular
+  Ricci flow (Kleiner–Lott, Corollary 7.11).
 - **Singular times** (Kleiner–Lott II, Theorem 1.4 and Theorem 6.3, with Lemma 6.1): for every
   `T`, the set of `t ∈ [0, T]` at which `𝓜_t` is noncompact has Minkowski dimension at most `1/2`;
   so the non-singular times are dense, and at a non-singular time every component of `𝓜_t` is a
@@ -665,22 +665,17 @@ Prove (Bamler–Kleiner 2019, §4 and §§4.3–4.5):
 - **Properness** (Theorem 4.3): for `s₀ ∈ X`, `r > 0` and `t ≥ 0` there is a family chart near
   `s₀` in which `{ρ ≥ r, t ≤ T}` over a neighbourhood of `s₀` lies in a compact subset of the
   chart's model; route through Lemma 4.41.
-- **Parameter extinction** (Bamler–Kleiner 2019, Theorem 3.30): if `M` is a connected sum of
-  spherical space forms and copies of `S² × S¹` and `K ⊆ Met(M)` is compact, there is `T_ext` such
-  that every singular Ricci flow with initial slice isometric to some `(M, h)`, `h ∈ K`, is extinct
-  from `T_ext` on. Route: Theorem 3.30's proof, with §7.2's finite extinction for Ricci flows with
-  surgery and §5.3's convergence of surgery.
 
 **Checks.**
 - *Round metrics.* For a continuous family `λ(s)² g_{S³}`, `λ : X → (0, ∞)`, the flows are
   `(λ(s)² − 4t) g_{S³}`, extinct at `λ(s)²/4`, which is continuous in `s`; the family is the
   product family over `X` of these flows on the complement of the extinction times.
 
-*Needs:* §§5.3, 6.1; §7.2 for the extinction theorem.
+*Needs:* §§5.3, 6.1.
 
 ### Dependencies
 
-Layers 1, 5 and §7.2; Tau Ceti `TauCeti.Diff`.
+Layers 1 and 5; Tau Ceti `TauCeti.Diff`.
 
 ## Layer 7: long-time behaviour
 
@@ -717,8 +712,8 @@ On closed manifolds (classical flows, RicciFlow's `IsRicciFlowOn`):
   a hyperbolic metric arbitrarily close to `ḡ` but not isometric to it is static under the
   normalized flow, so its flow does not converge to `ḡ` modulo diffeomorphisms.
 
-*Needs:* RicciFlow Layers 1–4 (closed flows, Shi estimates, maximum principles), §5.1 (local
-parabolic estimates); RiemannianGeometry R4.
+*Needs:* RicciFlow Layers 1–4 (closed flows, Shi estimates, maximum principles);
+RiemannianGeometry R4.
 
 ### 7.2 Extinction and long-time behaviour of Ricci flow with surgery
 
@@ -790,7 +785,11 @@ flow `𝓜` with closed orientable initial slice `𝓜₀`:
    modulo rescaling converges smoothly to a hyperbolic metric on `𝓜₀`;
 6. if `𝓜₀` is a non-Haken manifold modelled on Nil, then for every `ε > 0` there is `T(g₀, ε)`,
    continuous in `g₀` in the `C²` topology, such that `𝓜_{[T, ∞)}` is non-singular and `ε`-almost
-   flat.
+   flat;
+7. **extinction over compact sets of metrics** (Bamler–Kleiner 2019, Theorem 3.30): if `M` is a
+   connected sum of spherical space forms and copies of `S² × S¹` and `K ⊆ Met(M)` is compact,
+   there is `T_ext` such that every singular Ricci flow with initial slice isometric to some
+   `(M, h)`, `h ∈ K`, is extinct from `T_ext` on.
 
 Routes (Bamler–Kleiner 2017, proof of Theorem 2.16; Bamler–Kleiner 2023, proof of Theorem 2.6):
 item 1 from Kleiner–Lott, Proposition 5.31 (§4.3); item 2 from §4.4's finiteness of bad
@@ -801,7 +800,8 @@ decomposition (§7.2 item 4) to the limit through Kleiner–Lott's convergence (
 stability of hyperbolic metrics; item 6 from §7.2 items 3 and 5(c) passed to the singular flow
 (at the dense non-singular times of §4.4), the exclusion of the torus-fibred alternative for
 non-Haken Nil manifolds (Bamler–Kleiner 2023, Lemma 2.7), §5.3's weak stability for the
-continuity of `T`, and §7.1's almost-flat stability.
+continuity of `T`, and §7.1's almost-flat stability; item 7 by Theorem 3.30's proof, from §7.2
+items 1–2 through §5.3's convergence of surgery and stability.
 
 **Checks.**
 - *`S³`.* For `𝓜₀ = S³` item 4 holds with `ω = 0`: filling discards every punctured `S³`, so
@@ -822,7 +822,8 @@ GeometricTopology §§8.2, 8.3, 8.6; RiemannianGeometry R4.
 
 - **DiffeomorphismGroupsOfThreeManifolds**, Layers 6–8: Bamler and Kleiner's rounding process,
   partial homotopies and deformation theorem run on continuous families of singular Ricci flows
-  (Layer 6 here, with §§4.3 and 2.2 for the Bryant-like regions and §6.2's extinction theorem);
+  (Layer 6 here, with §§4.3 and 2.2 for the Bryant-like regions and §7.3 item 7's extinction
+  theorem);
   the contractibility of the spaces of positive scalar curvature metrics uses §4.1; the hyperbolic
   case uses §5.3's equivariance, §7.1's continuity of the limit and §7.3 item 5; the Nil case uses
   §7.1's almost-flat theorems and §7.3 item 6.
@@ -913,7 +914,7 @@ maps); Layer 7 (§7.1 control schedules, §7.2 global surgery flows and local fi
 
 ### From TauCetiRoadmap.RiemannianGeometry
 
-R1 (curvature identities, warped products), R4 (Rauch, Bishop–Gromov volume comparison, the
+R1 (curvature identities, warped products), R4 (Rauch comparison, relative volume comparison, the
 injectivity radius of item 6, the Killing–Hopf classification of item 7).
 
 ### From TauCetiRoadmap.GeometricTopology
