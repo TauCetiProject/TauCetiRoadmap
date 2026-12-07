@@ -3496,9 +3496,11 @@ on S itself, and M_ev, η and g depend only on E, the filter and D₀. (OAI Prop
 proof pp. 54–55.)
 
 A proof route: OAI pp. 54–55. Existence: L(E^(σD₀), 1) ≠ 0, so gap:waldspurger-packet-existence,
-applied to the newform of E^(−σ) with t = D₀, gives a genuine cuspidal automorphic representation of
-Mp₂(𝔸) in its Waldspurger packet, holomorphic of weight 3/2 at ∞, with a nonzero ψ_(D₀)-Whittaker
-functional; its coefficient at D tests the twist of E^(−σ) by χ_(−D), which is E^(σD). Take
+applied to the newform F of E^(−σ) with t = D₀, gives a genuine cuspidal automorphic representation
+of Mp₂(𝔸), holomorphic of weight 3/2 at ∞, in the Waldspurger packet of π_F ⊗ χ₋₄ relative to the
+additive character 𝐞 fixed there, with a nonzero 𝐞_(D₀)-Whittaker functional. Since χ₋₄ is the
+character of ℚ(√−1), π_F ⊗ χ₋₄ is the representation of E^(σ), so its coefficient at D tests the
+twist of E^(σ) by χ_D, which is E^(σD). Take
 spherical vectors outside S and the holomorphic weight-3/2 vector at ∞. At p ∈ S, project a vector
 with nonzero D₀-functional to additive frequency D₀ under a large compact upper-unipotent group,
 then onto the isotypic part of a unit character of 2-power order that agrees with the forced action
@@ -3532,6 +3534,12 @@ on S. Proportionality there gives γ(ξ_D) = ν(D/D₀)ξ_D = z_D^(e−1)ξ_D, w
   filter η is odd. Taking η = ψ would put (−n/p) in place of (σn/p) in the recurrence when σ = 1,
   which is the recurrence of the opposite sign family.
 - At D = D₀, y_D = 1 and z_D = 1, and both sides of the square identity equal 1.
+- The packet of gap:waldspurger-packet-existence is that of π_F ⊗ χ₋₄, not π_F. Take F the newform
+  of 37a, y² + y = x³ − x, and t = 1. Its root number is −1 (a₃₇ = −1), so L(F, 1) = 0, while F ⊗
+  χ₋₄ has root number χ₋₄(−37)·(−1) = +1 and L(F ⊗ χ₋₄, 1) ≈ 2.4514 (from the first 400
+  coefficients). So the hypothesis of the request holds at t = 1, but by the normalization no
+  automorphic member of the packet of π_F has a nonzero 𝐞₁-Whittaker functional: with π_F in place of
+  π_F ⊗ χ₋₄ the request would be false.
 
 *Needs:* statement: HalfIntegralWeightModularForms §§0.3–0.4, 1.1 and 4.5–4.6;
 EllipticCurveModularity R29.5; Conventions (L_*, w, s); route: gap:waldspurger-packet-existence and
@@ -4604,18 +4612,24 @@ representation with its rational splitting, the theta kernel, the theta multipli
 adelic–classical comparison at half-integral weight (§§8.1, 8.4).
 
 What HalfIntegralWeightModularForms must provide (gap:waldspurger-packet-existence): let F be a
-newform of weight two and trivial character and π_F its cuspidal automorphic representation of
-PGL₂(𝔸). Fix the additive character ψ of 𝔸/ℚ with ψ_∞(x) = e^(2πix), put ψ_t(x) = ψ(tx) for t ∈ ℚ^×,
-and normalize Whittaker functionals so that on the genuine automorphic form of a classical form of
-weight 3/2 (MetaplecticAutomorphicForms §7.49) the ψ_t-Whittaker coefficient at the identity is the
-t-th Fourier coefficient. At every place v the local Waldspurger packet of π_(F,v) relative to ψ_v
-has one member when π_(F,v) is a principal series and two when it is a discrete series, and for each
-t ∈ ℚ_v^× exactly one member has a nonzero ψ_t-Whittaker functional. Prove: if t ≥ 1 is a squarefree
-integer with L(F ⊗ χ_(−t), 1) ≠ 0, then σ = ⊗\_v σ_v, with σ_v the member of the packet of π_(F,v)
-that has a nonzero ψ_(t,v)-Whittaker functional, is a genuine cuspidal automorphic representation of
-Mp₂(𝔸), σ_∞ is holomorphic of weight 3/2, and the global ψ_t-Whittaker functional of σ is nonzero.
-Used in §8.1. (Waldspurger 1981, Théorème 1, p. 378, is the classical form of this statement under
-its conditions (H1) and (H2).)
+newform of weight two and trivial character, π_F its cuspidal automorphic representation of
+PGL₂(𝔸), and π′ = π_F ⊗ χ₋₄, with χ₋₄ the character of ℚ(√−1). Fix the additive character 𝐞 of
+𝔸/ℚ with 𝐞_∞(x) = e^(2πix), put 𝐞_t(x) = 𝐞(tx) for t ∈ ℚ^×, and normalize Whittaker functionals so
+that on the genuine automorphic form of a classical form of weight 3/2
+(MetaplecticAutomorphicForms §7.49) the 𝐞_t-Whittaker coefficient at the identity is the t-th
+Fourier coefficient. At every place v the local Waldspurger packet of π′\_v relative to 𝐞_v has one
+member when π′\_v is a principal series and two when it is a discrete series, and for each t ∈ ℚ_v^×
+exactly one member has a nonzero 𝐞_t-Whittaker functional. The packets are normalized so that, for
+a cuspidal π of PGL₂(𝔸), a cuspidal automorphic member of the packet of π relative to 𝐞 with a
+nonzero global 𝐞_t-Whittaker functional has L(1/2, π ⊗ χ_t) ≠ 0. For π = π′ this value is
+L(1/2, π_F ⊗ χ_(−t)) = L(F ⊗ χ_(−t), 1), the twist that the t-th coefficient of a classical form of
+weight 3/2 with Shimura lift F tests (HalfIntegralWeightModularForms §5.6 with k = 1); the packet of
+π_F itself would test F ⊗ χ_t instead (§8.1, Checks). Prove: if t ≥ 1 is a squarefree integer with
+L(F ⊗ χ_(−t), 1) ≠ 0, then the restricted tensor product over v of the members of the packets of
+π′\_v that have a nonzero 𝐞_(t,v)-Whittaker functional is a genuine cuspidal automorphic
+representation of Mp₂(𝔸), holomorphic of weight 3/2 at ∞, whose global 𝐞_t-Whittaker functional is
+nonzero. Used in §8.1. (Waldspurger 1981, Théorème 1, p. 378, is the classical form of this
+statement under its conditions (H1) and (H2).)
 
 What HalfIntegralWeightModularForms must provide (gap:waldspurger-ratio-character): §5.6 for every
 even Dirichlet character χ, not only χ = 1. Let F be a newform of weight 2k and character χ², χ₀ =
