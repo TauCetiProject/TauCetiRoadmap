@@ -1439,11 +1439,13 @@ obtained this way (Downstream consumers). *Needs:* §7.1; Tau Ceti
   equivalence; the functor from `K[ε]/(ε²)` (one object) to `FGModuleCat K` through `ε ↦ 0` is full
   and also reaches every object, but its extension is not faithful.
 
-### 8.2 Comodule categories as `K`-linear monoidal targets; the central involution
+### 8.2 Comodule categories as `R`-linear monoidal targets; the central involution
 
-For a commutative Hopf algebra `H` over a commutative ring `R`, prove the instances `Linear R`,
-`MonoidalPreadditive` and `MonoidalLinear R` on `TauCeti.FGComoduleCat R H` (the scalar action is
-that of the underlying linear maps; the tensor product of comodule maps is bilinear), so that
+For every coalgebra `C` over a commutative ring `R`, prove the instance `Linear R` on
+`TauCeti.FGComoduleCat R C` (the scalar action is that of the underlying linear maps, so
+composition is `R`-bilinear); for every bialgebra `H` over `R`, commutative or not, prove the
+instances `MonoidalPreadditive` and `MonoidalLinear R` on `TauCeti.FGComoduleCat R H` (the tensor
+product of comodule maps is that of the underlying linear maps, hence bilinear). In particular
 §3.1a applies with target `Rep(G)`. Over a field every Hom space is finite-dimensional.
 
 For every bialgebra `H` over `R`, commutative or not, construct the strong monoidal structure on
@@ -1485,9 +1487,10 @@ Construct the twisted monoidal category, which we call `C^z`: a type synonym of 
 category, tensor product and unitors and the associator `α_(X,Y,Z) ∘ (1 − 2 • (p_X ⊗ p_Y ⊗ p_Z))`,
 that is `α` multiplied by `(−1)^(abc)` on the summands of parities `a, b, c`; the pentagon holds
 because `(a, b, c) ↦ abc` is a 3-cocycle of `ℤ/2`. `z` is again a monoidal involution of `C^z`,
-`(C^z)^z = C` and a monoidal functor `F` with `F(z_X) = z_(F X)` (through its structure maps) is a
-monoidal functor `C^z ⥤ D^z` with the same structure maps. On a symmetric `C` with braiding `β`,
-construct the **super braiding** `β^s_(X,Y) = β_(X,Y) ∘ (1 − 2 • (p_X ⊗ p_Y))`, again symmetric
+`(C^z)^z = C` and an additive (in particular an `R`-linear) monoidal functor `F` between such
+categories with `F(z_X) = z_(F X)` (through its structure maps) is a monoidal functor
+`C^z ⥤ D^z` with the same structure maps (additivity gives `F(p_X) = p_(F X)`). On a symmetric
+`C` with braiding `β`, construct the **super braiding** `β^s_(X,Y) = β_(X,Y) ∘ (1 − 2 • (p_X ⊗ p_Y))`, again symmetric
 (the Koszul sign rule); and, given `i ∈ R` with `i² = −1`, the braiding
 `β^i_(X,Y) = β_(X,Y) ∘ (1 + (i − 1) • (p_X ⊗ p_Y))` on `C^z`, which is a braiding (the pair of the
 sign 3-cocycle and `(a, b) ↦ i^(ab)` is an abelian 3-cocycle of `ℤ/2`) and is not symmetric. These
@@ -1560,7 +1563,7 @@ positions (counting from `0`). Prove that the B-form image of each planar matchi
 cyclic numbering, so exactly one end of each cap or cup, and both or neither end of each
 through-strand, carries a `J`). So every statement about the images of the planar matchings under
 `Γ` (linear independence, the commutant they span) transfers to the B-form, with the action of
-`SL₂` conjugated to `g ↦ J_n g^⊗n J_n`. *Needs:* §§3.1a, 3.5, 3.6, 8.3, 8.4.
+`SL₂` conjugated to `g ↦ J_n g^⊗n J_n`. *Needs:* §§3.1a, 3.5, 3.6, 8.3, 8.4, 8.6.
 
 **Checks.**
 
@@ -1683,9 +1686,10 @@ theory, the negligible ideal and Goodman–Wenzl, the monoidally linear envelope
 descent of tensor ideals (§§7.1–7.2), the passage to abelian categories (§7.3), the generic and
 root-of-unity classifications, and the classical case `δ = ±2` of Layer 8: the monoidal extension
 along `Mat_` and `Karoubi` and the twist by a monoidal involution (§§8.1, 8.3, reusable), the
-`R`-linear monoidal structure on Tau Ceti's comodule categories, the strong monoidal structures on
-their forgetful functor to `ModuleCat R` and on corestriction along bialgebra maps (for every
-bialgebra, commutative or not), and the central involution of `Rep(SL₂)` (§8.2), the evaluation
+`R`-linear structure on Tau Ceti's comodule categories (for every coalgebra) and, for every
+bialgebra, commutative or not, its compatibility with the tensor product and the strong monoidal
+structures on the forgetful functor to `ModuleCat R` and on corestriction along bialgebra maps,
+and the central involution of `Rep(SL₂)` (§8.2), the evaluation
 functor `Γ` into `Rep(SL₂)` with its symmetry at `A = ±1` (§8.4), its twisted form `Γ⁺` at
 `δ = +2` with the braiding at `A = i` and the B-form comparison (§8.5), and the determinant-graded
 Temperley–Lieb category with its functor `Ψ` into `Rep(GL₂)` and the even part (§8.6).
