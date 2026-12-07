@@ -470,8 +470,13 @@ a colored web in cochain degree `±(min(a, b) − |A ∩ B|)` (Ehrig–Tubbenhau
 the complexes of the diagrams of the Reidemeister moves decompose accordingly (their Lemma 3.14),
 and the Reidemeister equivalences of §3.1 are diagonal with invertible colored foams as entries
 (their Lemma 3.15). Of EquivariantGlNLinkHomology §5.2, Layers 4 and 5 use only these
-distinct-root statements: neither its tensor decomposition for repeated roots nor the split
-deformation theorem of its §5.3 enters.
+distinct-root statements: the crossing calculation that a positive crossing with strands colored
+`A`, `B` contributes the colored web of its ladder term `k = min(a, b) − |A ∩ B|` and nothing else
+(negative crossings `−k`), the splitting of tangle complexes, and the diagonality of the
+Reidemeister equivalences. Neither its tensor decomposition for repeated roots nor the split
+deformation theorem of its §5.3 enters: the scalar detection of Ehrig–Tubbenhauer–Wedrich,
+Lemmas 4.9–4.10 (§5.4), needs only the generic specialization and a simple resolution on which
+the maps are nonzero.
 
 *Needs:* §§3.1, 4.1; EquivariantGlNLinkHomology §5.2 (the split separable case).
 
@@ -496,7 +501,18 @@ Conventions (§1.2) acts on simple resolutions by `+1`; the restriction of a cha
 resolutions is the same in both conventions, and the foams of their Lemmas 3.18–3.19 and the
 computations of their Lemmas 4.12–4.20 apply with no change of sign.
 
-*Needs:* §§1.2, 2.2, 4.2.
+EquivariantGlNLinkHomology §3.3 also defines the fork-compatible normalization, in which the
+positive `(a, b)` crossing complex is the one used here shifted by cochain degree `−min(a, b)` and
+by a quantum shift, the negative one inversely. This roadmap does not use it. A comparison goes
+through the isomorphism of EquivariantGlNLinkHomology §3.3 between the two complexes of a diagram,
+built from the per-crossing shifts in the order of the crossing numbering: a chain map of this
+roadmap is transported by conjugating with these isomorphisms for fixed numberings of source and
+target, and its scalars on simple resolutions are those computed here, not recomputed in the other
+normalization. Recomputing them there would need reordering signs: the simple resolution of a
+positive `(a, b)` crossing lies in cochain degree `−min(a, b)` in that normalization, so Remark 4.11's
+argument that reorderings act by the identity holds only when every such degree is even.
+
+*Needs:* §§1.2, 2.2, 4.2; EquivariantGlNLinkHomology §3.3.
 
 **Checks.**
 - At `N = 2` the favourite coloring is `{λ₁} = {1}` on `1`-labelled strands and `{1, −1}` on
@@ -508,6 +524,13 @@ computations of their Lemmas 4.12–4.20 apply with no change of sign.
   the identification of Koszul conventions. On the simple resolution, where both components are
   colored `{λ₁}` and both crossing factors lie in cochain degree `0`, each acts by `+1`. Reorderings
   act trivially on simple resolutions, not on every summand of the splitting.
+- *Selected summands made odd.* In the fork-compatible normalization of EquivariantGlNLinkHomology
+  §3.3 the simple resolution of each positive `(1, 1)` crossing, the oriented smoothing, lies in
+  cochain degree `−1`. Interchanging the two crossing factors of the positive Hopf link acts on its
+  simple resolution by `(−1)^((−1)(−1)) = −1` there and by `+1` here. So the comparison
+  isomorphisms do not commute with renumbering: on the simple resolution, renumbering and then
+  comparing differs by `−1` from comparing and then renumbering, and a transported map depends on
+  the numberings fixed.
 
 ### 4.4 Normalization of the Reidemeister equivalences
 
@@ -1358,6 +1381,7 @@ owns `τ` and its proof of the Milnor conjecture, a second route beside §9.3.
 | EquivariantGlNLinkHomology, Conventions 2–6, §§1.1, 1.3 | The universal ring, specializations as monic polynomials, grading, Koszul and reordering conventions, split separable polynomials and the split decomposition of circle algebras | Conventions, Layer 0, §4.1 |
 | EquivariantGlNLinkHomology, §1.5 | Additive envelopes and their Karoubi completion with planar insertion and scalar change, complexes with totalized insertion, Gaussian elimination, homology functors | Layer 1 |
 | EquivariantGlNLinkHomology, §§2.1–2.3, 3.1–3.2 | Colored tangle diagrams, crossing complexes, colored tangle complexes and homology `KhR_N`, integral Reidemeister equivalences up to homotopy, invariance | Layers 2–3 |
+| EquivariantGlNLinkHomology, §3.3 | The fork-compatible normalization of crossing complexes and its comparison isomorphism with the normalization of §2.2 | §4.3 |
 | EquivariantGlNLinkHomology, §§5.1–5.2 | Idempotent colorings, splitting of crossing and tangle complexes, diagonality of Reidemeister equivalences, for split separable polynomials | Layer 4 |
 | EquivariantGlNLinkHomology, Conventions 7–8, §§1.2, 1.4, 4.1–4.2, 5.3–5.4, 6.1–6.3, Layer 7 | Knots in `S³`, normalizations, changes of variable, the rank-two layer, reversal, mirror and reduced homology, the generalized Lee theorem and its generators, the quantum filtration, spectral sequences, generic deformations, the filtration invariants `j_r`, `s̃_{P,α}`, `s_P^{(m)}`, and `ℷ_N` in Lewark–Lobb's normalization | Layer 9 |
 | [DGAInfinity, §§1.2, 5.2, 5.4](../DGAInfinity/README.md) | DG categories, functors and natural transformations, tensor products of DG categories, shift and additive closures, one-sided twisted objects, `H⁰` | §1.2 |
