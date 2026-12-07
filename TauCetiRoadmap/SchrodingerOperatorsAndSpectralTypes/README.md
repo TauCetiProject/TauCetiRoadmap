@@ -1770,8 +1770,8 @@ with bounded real potentials on `ℝ^d`. The following are owned elsewhere and c
   several components, dimension `0`, the empty manifold, and bounded measurable potentials `V` with
   their two-sided min–max bound.
 - **Stated by TauCetiRoadmap.ComplexKahlerGeometry K5a.** Distributions on a manifold
-  (`BundleDistribution`), the distributional action of differential operators, `H^s_loc` on a
-  noncompact manifold, its Sobolev embeddings and supported Rellich compactness, interior elliptic
+  (`BundleDistribution`), the distributional action of differential operators
+  (K5a.DistributionalAction), `H^s_loc` on a noncompact manifold, its Sobolev embeddings and supported Rellich compactness, interior elliptic
   regularity `Pu ∈ H^s_loc ⇒ u ∈ H^{s+2}_loc` for Laplace-type operators, and on a compact manifold
   the `H²` realisation of the scalar Hodge Laplacian with compact resolvent and a complete smooth
   eigenbasis.
