@@ -809,6 +809,13 @@ end Demo
         self.assertEqual(changed("    open Nat in\n    trivial", "    exact trivial"), [])
         self.assertEqual(gg.lean_signatures(lean)["Demo.same"][0],
                          "namespace Demo\n  variable {n : Nat}\n  theorem same : n = n")
+        # a context command indented deeper than the command before it, or than column zero, is still in scope
+        for lean in ("  variable {n : Nat}\n  theorem same : n = n := rfl\n",
+                     "namespace Demo\ntheorem seed : True := trivial\n  variable {n : Nat}\n"
+                     "  theorem same : n = n := rfl\nend Demo\n"):
+            path.write_text(lean, encoding="utf-8")
+            first = self.fingerprints(root, "All")
+            self.assertEqual(changed("variable {n : Nat}", "variable {n : Int}"), ["Lean.1.1"])
 
     def test_umbrella_and_goal_share_fingerprints(self) -> None:
         # an umbrella's target list and a goal's items file give one section one fingerprint, under one rule

@@ -30,11 +30,14 @@ LEAN_DECL = re.compile(
     r"|axiom)\b(?:[ \t]+(?P<name>[^\s(\[{⦃:]+))?", re.M)
 LEAN_SCOPE = re.compile(r"^[ \t]*(?:(?:noncomputable|public)[ \t]+)?(?P<kw>namespace|section|end)\b[ \t]*(?P<name>[^\s-]*)",
                         re.M)
-# commands that change what a later declaration's statement means; one indented deeper than the command
-# before it is inside that command's body, as a tactic block's `open ... in` is (`command_marks`)
+# commands that change what a later declaration's statement means; of these only `open ... in` and
+# `set_option ... in` are also terms and tactics, so only they can stand inside a body (`command_marks`)
 LEAN_CONTEXT = re.compile(r"^[ \t]*(?:(?:local|scoped)[ \t]+)?(?:variable|universe|open|export|set_option|include"
                           r"|omit|notation|infixl|infixr|infix|prefix|postfix|attribute)\b", re.M)
-LEAN_INDENT = re.compile(r"[ \t]*")
+LEAN_TERM = ("open", "set_option")
+LEAN_IN = re.compile(r"[^\n]*?(?<![\w.'])in(?![\w.'])")
+LEAN_SPACE = re.compile(r"\s*")
+LEAN_OTHER = re.compile(r"(?:example|mutual|macro_rules|macro|syntax|elab|deriving)\b")    # unnamed commands
 LEAN_WHOLE = ("structure", "class", "inductive")    # kinds whose fields or constructors are their statement
 LEAN_OPEN = "([{⦃"
 LEAN_CLOSE = ")]}⦄"
@@ -86,14 +89,15 @@ def lean_blanked(src: str) -> str:
 
 
 def command_marks(code: str, marks: list) -> list:
-    """The marks that stand at command scope: every scope and declaration, and each context command
-    indented no deeper than the command before it (a proof's lines are indented past its declaration)."""
-    out, column = [], 0
+    """The marks that stand at command scope, whatever their indentation: every scope, declaration and
+    context command, except an `open ... in` or `set_option ... in` that no command follows, such as a
+    proof's `open Classical in`."""
+    out = []
     for pos, kind, m in marks:
-        indent = LEAN_INDENT.match(code, pos).end() - pos
-        if kind == "context" and indent > column:
+        tail = LEAN_IN.match(code, m.end()) if kind == "context" and m.group().split()[-1] in LEAN_TERM else None
+        nxt = LEAN_SPACE.match(code, tail.end()).end() if tail else 0
+        if tail and not any(r.match(code[nxt:nxt + 500]) for r in (LEAN_DECL, LEAN_CONTEXT, LEAN_SCOPE, LEAN_OTHER)):
             continue
-        column = indent
         out.append((pos, kind, m))
     return out
 
