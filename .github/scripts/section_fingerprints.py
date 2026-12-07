@@ -35,8 +35,9 @@ LEAN_SCOPE = re.compile(r"^[ \t]*(?:(?:noncomputable|public)[ \t]+)?(?P<kw>names
 LEAN_CONTEXT = re.compile(r"^[ \t]*(?:(?:local|scoped)[ \t]+)?(?:variable|universe|open|export|set_option|include"
                           r"|omit|notation|infixl|infixr|infix|prefix|postfix|attribute)\b", re.M)
 LEAN_TERM = ("open", "set_option")
-# the arguments of such a command up to its `in`, which may stand on a later line
-LEAN_IN = re.compile(r"""(?:\s+(?!in(?![\w.']))[\w.'«»→()"\-]+)*?\s+in(?![\w.'])""")
+# the arguments of such a command up to its `in`, which may stand on a later line: names, a
+# renaming (`a -> b, c → d`), a value, and nothing a declaration or a binder needs (`:`, `=`, brackets)
+LEAN_IN = re.compile(r"""(?:\s+(?!in(?![\w.']))[^\s:=\[\]{}|]+)*?\s+in(?![\w.'])""")
 LEAN_SPACE = re.compile(r"\s*")
 LEAN_OTHER = re.compile(r"(?:example|mutual|macro_rules|macro|syntax|elab|deriving)\b")    # unnamed commands
 LEAN_WHOLE = ("structure", "class", "inductive")    # kinds whose fields or constructors are their statement
