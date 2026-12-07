@@ -354,7 +354,8 @@ Its API:
 
 **Checks.**
 
-- For `F=ℚ` the `μ_N` inclusion is the Cartier-dual version of the usual `Y₁(N)` marking after the stated isogeny/convention comparison.
+- For `F=ℚ` the `μ_N` inclusion is the direct multiplicative Y_μ(N) marking. The separate point-model
+  comparison uses the specified W_N⁻¹.
 - If N is not invertible, the same level is not silently treated as an étale constant basis.
 - Conjugating the row convention by the standard symplectic matrix converts the marked `e₂` quotient stabilizer to the `e₁` stabilizer.
 
@@ -471,7 +472,7 @@ Its API:
 
 **Checks.**
 
-- For `F=ℚ, c=ℤ` recover the good integral `Y₁(N)` moduli problem in the `μ_N` convention.
+- For `F=ℚ, c=ℤ` recover the good integral `Y_μ(N)` moduli problem of ModularCurves §5.1a.
 - For `F=ℚ(√2), p=2, N=5` the DP evaluation functor is allowed; the whole model is not declared smooth.
 - N divisible by p is excluded from this prime-to-p tame construction.
 
@@ -502,7 +503,7 @@ Its API:
 
 **Checks.**
 
-- For `F=ℚ` this gives the integral Y₁(N) scheme in the `μ_N` convention.
+- For `F=ℚ` this gives the integral Y_μ(N) scheme of ModularCurves §5.1a.
 - For `F=ℚ(√2)`, `p=2` and `N=5`, scheme representability holds without asserting smoothness.
 - A finite level group of order divisible by p still admits the torsor/norm-line descent; trivial inertia alone would not prove scheme representability.
 
@@ -1185,13 +1186,34 @@ Normalize the rational case against the modular-curve moduli conventions. Build 
 
 ### H5.1 Rational modular-curve comparison
 
-**Comparison.** For `F=ℚ` both imported Hilbert groups are `GL₂, d=ℤ`, and a c-polarization becomes the elliptic principal polarization after the positive generator of c is fixed. Match `μ_N⊂E[N]` to the marked-point `Y₁(N)` convention by quotienting E by its `μ_N` image and using the Cartier-dual kernel of the dual isogeny; match full and `Γ₀` levels through the explicit dual/polarization maps. Then all three full-level spaces and their quotients agree with §§8.1–8.5, 8.22/§§3.1, 3.14, 8.1 modular curves, with compatible level and Hecke maps. A fixed-root full pairing component has its actual cyclotomic field.
+**Comparison.** For `F=ℚ` both imported Hilbert groups are `GL₂, d=ℤ`, and a c-polarization becomes the elliptic principal polarization after the positive generator of c is fixed. The μ_N-embedding level is directly Y_μ(N) of ModularCurves §5.1a and
+ShimuraVarieties §8.14 at conventional K₁(N)={c≡0,d≡1}; match its family,
+canonical Tate marking and dt/t with the standard frame (τ/N,1/N)ᵗ.
+The point-model comparison to Y₁(N), at `K₁^{pt}(N)={a≡1,c≡0}`, is W_N⁻¹
+of ModularCurves §5.1a, with its kernel-pairing condition, dual-isogeny unit
+and Atkin–Lehner complex parameter.
+Match full and Γ₀ levels through the specified period representation and projections. Then all three full-level spaces and their quotients agree with §§8.1–8.5, 8.22/§§3.1, 3.14, 8.1 modular curves, with compatible level and Hecke maps. A fixed-root full pairing component has its actual cyclotomic field.
 
-*Proof route.* Use the imported rational group equalities and identify the c lattice by its chosen positive generator. Construct the `μ_N`-to-point comparison by A3 quotient/Cartier duality, checking the marked `e₁` versus `e₂` convention rather than dropping it. Compare every p-level forgetful/isogeny map with §§8.1–8.5, 8.22 and §§3.1, 3.14, 8.1; retain the field of a selected root component.
+*Proof route.* Use the imported rational group equalities and identify the c lattice by its chosen positive generator. Use the direct multiplicative comparison, and ModularCurves §5.1a's specified inverse
+only for the separate point-model statement. In full level use ShimuraVarieties §P.4's
+ρ(A)=det(A)A⁻ᵗ. Tame K₀(c,N) retains ⟨Q⟩; last-row K₁(c,N)
+retains the multiplicative marking α with α(e_N(P,Q))=Q. The point Q
+is retained by `K₁^{pt}`, which is a separate level. The source p-level action of
+H4.4 is γ·α=α∘adj(γ) on A∨[pⁿ]; for F=(αe₁,αe₂)ᵗ it is canonical
+right γᵗ. Thus H4.13’s upper-triangular source Γ₀(pᵐ,pⁿ) retains ⟨P⟩,
+whereas canonical upper-triangular K₀ retains ⟨Q⟩. Its comparison uses
+the genuine right J=[[0,1],[-1,0]] translation. At the Tate cusp
+F=(q^(1/pⁿ),ζ_(pⁿ)), these are respectively ⟨q^(1/pⁿ)⟩ and μ_(pⁿ).
+The direct tame Y_μ map preserves its multiplicative marking α.
+Compare every p-level forgetful/isogeny map with §§8.1–8.5, 8.22 and §§3.1, 3.14, 8.1; retain the field of a selected root component.
 
 (Source: [BHW23](#references) Definitions 5.2–5.7 and Remark 5.8, pp.1741–1744, specialized to `F=ℚ.`)
 
-*Needs:* [H0.2 Independent signs and common signs](#h02-independent-signs-and-common-signs), [H1.6 Hilbert tame level functors](#h16-hilbert-tame-level-functors), [H4.6 Arithmetic full Hilbert level](#h46-arithmetic-full-hilbert-level), [H4.8 Integral Iwahori and higher subgroup levels](#h48-integral-iwahori-and-higher-subgroup-levels); [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md) `§§3.1, 3.14, 8.1`; [ShimuraVarieties](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ShimuraVarieties/README.md) `§8.14`, `§8.15`, `§§8.9–8.13`, `§8.21`.
+*Needs:* ModularCurves §5.1a; ShimuraVarieties §P.4;  [H0.2 Independent signs and common signs](#h02-independent-signs-and-common-signs), [H1.6 Hilbert tame level functors](#h16-hilbert-tame-level-functors), [H4.4 Adjugate action on dual levels](#h44-adjugate-action-on-dual-levels), [H4.6 Arithmetic full Hilbert level](#h46-arithmetic-full-hilbert-level), [H4.8 Integral Iwahori and higher subgroup levels](#h48-integral-iwahori-and-higher-subgroup-levels), [H4.13 Effective finite level groups](#h413-effective-finite-level-groups); [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md) `§§3.1, 3.14, 8.1`; [ShimuraVarieties](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ShimuraVarieties/README.md) `§8.14`, `§8.15`, `§§8.9–8.13`, `§8.21`.
+
+**Checks.** At the Tate frame (q^(1/pⁿ),ζ_(pⁿ)), canonical K₀ retains
+μ_(pⁿ), while H4.13’s transposed source p-level retains ⟨q^(1/pⁿ)⟩.
+The direct tame μ_N marking is unchanged by this source p-level comparison.
 
 ### H5.2 Real quadratic domains and minimal cusps
 
@@ -1248,6 +1270,9 @@ Retain Dimitrov's tame-ideal range: 𝔫 is coprime to the discriminant of F and
 Take `F=ℚ(√10), O=ℤ[√10], c=(2,√10), N=7` and `p=5 (§H5.5): c` is not principal, since a generator would have norm ±2, which is impossible modulo 5; `p=5` ramifies because `disc(F)=40`. Over a splitting field `ω` has two lines; over the ramified residue base no splitting is imposed.
 
 ### Dependencies
+
+ModularCurves §5.1a and ShimuraVarieties §P.4 supply the direct tame
+Y_μ comparison and the ρ label dictionary of H5.1.
 
 This layer uses earlier layers H0, H1, H4, H3, H2; AbelianSchemesAndArithmeticModuli (A4); AlgebraicModuliForArithmeticGeometry (§§5.1–5.4); ModularCurvesPartII (§§3.1, 3.14, 8.1); ShimuraVarieties (§§8.1–8.5, 8.9–8.15, 8.18, 8.21, 8.22); the Tau Ceti roadmaps AlgebraicVectorBundles.
 
@@ -4451,6 +4476,13 @@ The contracts below distinguish general supplied theory from the specializations
 **[FiniteFlatGroupsAndIntegralPadicHodgeTheory, §§R07.3.0–R07.3.3, R07.4.13, R07.4.27–R07.4.28](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md).** Use period functors, weak admissibility and admissibility, and filtered (φ,N)-modules with descent and their Weil–Deligne normalization for potentially semistable representations. Section R18.4.24a specializes the geometric proper semistable comparison supplied by WeightsInEtaleCohomology R34.3, retaining descent, coefficient embeddings, normalized monodromy and the dual/twist convention. [LocalGaloisDeformationRings, §0.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/LocalGaloisDeformationRings/README.md) supplies its finite-coefficient and every-prime descent extension.
 
 **[ShimuraVarieties](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ShimuraVarieties/README.md).** Canonical finite-level models over the reflex field with complex uniformization, finite level maps, datum functoriality and the `GL₂` comparisons at full, `Γ₁` and `Γ₀` level (§§8.1–8.5, 8.22). The canonical models of the one-real-split quaternionic datum are used even though its central weight need not be ℚ-rational. This includes small-level effective quotients, properness and descent along datum maps. Layers used: `§§8.1–8.5, 8.22`, `§8.5`, `§8.3`, `§§8.9–8.13`, `§8.15`, `§8.14`, `§8.21`.
+
+### Convention comparison inputs
+
+ModularCurves §5.1a supplies Y_μ and W_N⁻¹, and ShimuraVarieties §P.4
+supplies the canonical ρ realization and tame projections. The comparison with
+the transposed source p-level action and groups of H4.4 and H4.13 is derived
+in H5.1.
 
 ## References
 

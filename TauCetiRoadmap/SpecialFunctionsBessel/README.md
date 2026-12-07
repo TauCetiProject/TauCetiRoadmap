@@ -1292,12 +1292,12 @@ the zeros solve `θ_ν(λx) − θ_ν(x) = mπ`, which 10.18.18 and reversion in
 `ν = 0` it does not.
 
 **Checks.**
-- At `ν = 0`, `λ = 2`, the first positive zeros of 10.21.49 are `3.19658…`, `6.31235…`,
-  `9.44446…`; the corrected expansion at `m = 1, 2, 3` gives `3.19708…`, `6.31236…`, `9.44447…`.
+- At `ν = 0`, `λ = 2`, the first positive zeros of 10.21.49 are `3.19657…`, `6.31234…`,
+  `9.44446…`; the corrected expansion at `m = 1, 2, 3` gives `3.19708…`, `6.31235…`, `9.44446…`.
 - Negative control: DLMF's 10.21.52 at `ν = 0`, `λ = 2` gives the same three values at
   `m = 2, 3, 4`, one index too high.
-- At `ν = 0.3`, `λ = 2`, the zeros of 10.21.49 are `0.20387…`, `3.20437…`, `6.31603…`, and
-  10.21.52 at `m = 2, 3` gives `3.20469…`, `6.31604…`: the count is right for `ν > 0`.
+- At `ν = 0.3`, `λ = 2`, the zeros of 10.21.49 are `0.20386…`, `3.20437…`, `6.31603…`, and
+  10.21.52 at `m = 2, 3` gives `3.20469…`, `6.31603…`: the count is right for `ν > 0`.
 
 *Needs:* 6.4, 10.5.
 

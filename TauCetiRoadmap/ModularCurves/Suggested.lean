@@ -143,6 +143,12 @@ under field extension (Layer 5.3).
 
 Headline theorems not statable at the pins, and what each lacks:
 
+* the multiplicative level problem, its finite étale relative moduli, fine Y_μ(N),
+  universal Hodge line and quotient-isogeny comparison (README §5.1a) require
+  finite-flat μ_N-embeddings and the invariant differential line of §1.3; the balanced
+  orientation is β_C(P̄)(R)=e_N(P,R), with determinant e_N(P,Q);
+
+
 * the balanced `[Γ₁(N)]` problem and its clause of the First Main Theorem (KM 5.1.1 applied to
   it): the Cartier dual of a cyclic subgroup and Drinfeld generators of a finite locally free
   group scheme (Layers 0.8 and 2.5);
@@ -150,7 +156,7 @@ Headline theorems not statable at the pins, and what each lacks:
   the diamond action of `(ℤ/pⁿℤ)ˣ` on `ModuliProblem.gammaOne`, and the balanced problem;
 * the quotient identifications of KM 7.4.2 over `ℤ` (Layer 9.5): the morphisms of Drinfeld
   problems `[Γ(N)] ⟶ [Γ(d)]`, `[Γ(N)] ⟶ [Γ₁(N)]` and `[Γ(N)] ⟶ [Γ₀(N)]`, whose construction is itself a
-  theorem (the first vector of a Drinfeld basis has exact order `N`), the diamond action on
+  theorem (the retained second vector of a Drinfeld basis has exact order `N`), the diamond action on
   `ModuliProblem.gammaOne` for the identification of `[Γ₀(N)]` with the quotient of `[Γ₁(N)]`, of
   which only the projection `gammaOneToGammaZero` is at the pin, and the balanced problem;
 * the cyclicity theorem KM 6.1.1, the finiteness of `[N-Isog]` (KM 6.5.1) and the Axiomatic
@@ -1101,14 +1107,16 @@ theorem firstMainTheorem_gammaOne (N : ℕ) [NeZero N] :
 
 /-! ## Layer 8.9: regular quotients at prime-power level -/
 
-/-- KM 7.6.1 for `[Γ(pⁿ)]` (Layer 8.9): let a finite group `H` act on the pinned problem
-`ModuliProblem.gamma (Spec ℤ) (p ^ n)` through an injective homomorphism `φ` to `GL₂(ℤ/pⁿℤ)` and
-the pinned right action `ModuliProblem.gammaAction`, and let the image of `φ` either lie in the
-semi-Borel subgroup `{[[1,b],[0,d]]}`, the stabiliser of the first basis vector in the row-vector
-convention `(P,Q)g = (aP + cQ, bP + dQ)`, or be a product subgroup `H₁ × H₂` of the diagonal
-matrices. Then every Katz–Mazur quotient of `[Γ(pⁿ)]` by `H`, formed on the Drinfeld-basis data
-`gammaRelRepData`, is finite flat of constant positive rank over `Ell/ℤ` and regular of dimension
-two, and the projection from `[Γ(pⁿ)]` to it is finite flat of degree `|H|`. -/
+/-- Source-coordinate version of KM 7.6.1 for `[Γ(pⁿ)]` (README Layer 8.9).
+A finite group H acts on the pinned `ModuliProblem.gamma` through an injective φ and the
+ordinary precomposition action `ModuliProblem.gammaAction`. Its image is contained in the
+semi-Borel `{[[1,b],[0,d]]}` fixing the first source basis vector, or is a product subgroup
+of the diagonal Cartan. Every specified Katz–Mazur quotient is finite flat of constant
+positive rank and regular of dimension two; its projection is finite flat of degree |H|.
+The column-frame target in the README uses precomposition by ρ(g)=adj(g)ᵗ and retains
+its second generator. The README's source-coordinate dictionary transports this regularity
+statement to that action. This compiled prototype uses the pinned
+first-vector action and projection. -/
 theorem regular_quotient_gamma_primePow (p : ℕ) [Fact p.Prime] (n : ℕ) [NeZero (p ^ n)]
     {P' : ModuliProblem (Spec intRing.{u})} {H : Type u} [Group H] [Finite H]
     (φ : H →* (GL (Fin 2) (ZMod (p ^ n)))ᵐᵒᵖ) (_hφ : Function.Injective φ)
