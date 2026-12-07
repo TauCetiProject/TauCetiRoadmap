@@ -11,9 +11,10 @@ shorter proof needs. The standard theory is the reference for these objects: the
 over `E⁺` with its adelic points, the quotient measure, algebraic heights, the Hecke algebra of a compact open
 subgroup, automorphic and cusp forms with a discrete series at infinity, algebraic modular forms with `p`-adic
 coefficients, supercusp forms, and cuspidal automorphic representations with their multiplicities. Layers 1–7 state
-and prove the results on the objects of the shorter proof, which are one way to prove them; Layer 8 states how each of
-these objects is related to the standard one, and the sections that other roadmaps use also state their results on the
-standard objects, in paragraphs headed **In standard terms**.
+and prove the results on the objects of the shorter proof, which are one way to prove them, and they take the
+quotient measure and the Hecke algebra in their standard form from Layer 1 on (1.1, 1.4); Layer 8 states how each of
+the other objects is related to the standard one, and the sections that other roadmaps use also state their results
+on the standard objects, in paragraphs headed **In standard terms**.
 It is used by the roadmaps of the argument and by background roadmaps, among them
 WeilRepresentationsOnBanachSpacesOfData, SiegelWeilAndRallisFormulasOnUnitaryGroups and
 GaloisRepresentationsOfUnitaryEigenforms; Layer 7 is used in SecondMomentsOfPoincareSeries. It cites
@@ -22,19 +23,22 @@ IntegralRepresentationsOfGeneralLinearGroups (the weight representations and Gre
 WeilRepresentationsOnBanachSpacesOfData (Weil data, isotropic splittings, Hecke operators at split places) and
 GaloisRepresentationsOfUnitaryEigenforms (Hecke eigenforms), and from earlier roadmaps HermitianFormsAndLattices,
 GeometryOfNumbersAndQuadraticArithmetic, AdelicAlgebraicGroups, DiscreteSeriesCoefficientsAndAutomorphicMetrics,
-AnalyticNumberTheoryPartII and RepresentationTheory/CompactGroups; Landherr's theorem (3.3), finite volume and the
-compactness of definite quotients (4.3, 4.4) are derived from theorems of these roadmaps. Layer 8 rests on the general
-roadmaps AdelicAlgebraicGroups (adelic points, Siegel sets and heights), AnalyticNumberTheoryPartII (quotient measures),
-ArithmeticLocallySymmetricSpaces (automorphic forms and cusp forms), AutomorphicFormsOnReductiveGroups (discrete series,
-cuspidal automorphic representations and algebraic modular forms) and SmoothRepresentationsOfLocalGroups (Hecke
-algebras), and on HolomorphicDiscreteSeriesOfUnitaryGroups §§9.3, 9.4 for the discrete series of the real unitary
-groups.
+AnalyticNumberTheoryPartII and RepresentationTheory/CompactGroups; the quotient measures of Layer 1 are those of
+AnalyticNumberTheoryPartII §5.3k and of Mathlib (1.1), and Landherr's theorem (3.3), finite volume and the compactness
+of definite quotients (4.3, 4.4) are derived from theorems of these roadmaps. The Hecke algebras of Layer 1 are the
+double-coset rings of Mathlib and Tau Ceti, acting on invariants as in AutomorphicFormsOnReductiveGroups §0.6 (1.4).
+Layer 8 rests on the general roadmaps AdelicAlgebraicGroups (adelic points, rational quotients, Siegel sets and
+heights), ArithmeticLocallySymmetricSpaces (automorphic forms and cusp forms) and AutomorphicFormsOnReductiveGroups
+(discrete series, cuspidal automorphic representations and algebraic modular forms), and on
+HolomorphicDiscreteSeriesOfUnitaryGroups §§9.3, 9.4 for the discrete series of the real unitary groups.
 
-Layer 1 is integration over quotients: an integral over an orbit space is taken on the whole space against a weight
-whose integral along every orbit is one, also for actions that do not come from a subgroup; it includes unfolding,
-quotients in stages, Iwasawa coordinates, and the weighted class sums `∑ f(g)/#(Γ ∩ gKg⁻¹)` that replace integrals
-on definite groups; for a closed unimodular subgroup of a unimodular group the integral is that against the quotient
-measure (8.1). Layer 2 is the adeles of a totally complex field with the normalisations used: covolume one and
+Layer 1 is integration over quotients. The quotient of a unimodular group by a closed unimodular subgroup, and the
+quotient of a locally compact group by a discrete subgroup, carry their quotient measure, and an integral over such a
+quotient is the integral against it; it is computed on the group itself against a cutoff, a weight whose integral
+along every orbit is one (1.1 (g)). Cutoffs are also defined for measure-preserving actions that do not come from a
+subgroup, and there the weighted integral is the definition. The layer includes unfolding, quotients in stages,
+Iwasawa coordinates, and the weighted class sums `∑ f(g)/#(Γ ∩ gKg⁻¹)` that replace integrals on definite groups.
+Layer 2 is the adeles of a totally complex field with the normalisations used: covolume one and
 self-duality of `E`, strong approximation omitting finite places, a one-sided Poisson inequality, and the scaling of
 Haar measure by `GL_n`.
 Layer 3 is hermitian spaces that are standard at every finite place and their adelic unitary groups: Landherr's
@@ -49,11 +53,10 @@ their pairing,
 Hecke eigenforms, their identification with forms on the standard definite space, periods over a block subgroup and
 the `p`-adic gauge. Layer 7 is the comparison of traces of Hecke-type operators on forms of two unitary groups that
 differ only in their signs at the real places; it gives the equality of multiplicities used for the spanning theorem
-(SecondMomentsOfPoincareSeries §2.3). Layer 8 compares these objects with the standard theory: the quotient integral
-with the quotient measure, spaces with adelic frames with unitary groups over `E⁺` and their adelic points, the height
-with algebraic heights, level algebras with Hecke algebras, forms of a discrete-series type with cusp forms, algebraic
-forms with their `p`-adic integral structure, cuspidality at a split place with supercusp forms, and the traces of
-Layer 7 with sums over cuspidal automorphic representations.
+(SecondMomentsOfPoincareSeries §2.3). Layer 8 compares these objects with the standard theory: spaces with adelic
+frames with unitary groups over `E⁺` and their adelic points, the height with algebraic heights, forms of a
+discrete-series type with cusp forms, algebraic forms with their `p`-adic integral structure, cuspidality at a split
+place with supercusp forms, and the traces of Layer 7 with sums over cuspidal automorphic representations.
 
 The first headline theorem is the comparison of traces for test functions cuspidal at a split place (7.13), under the
 hypotheses of 7.13 (the 5040 condition, an even number of infinite places, `n ≥ 2`, every `l_w` of gap `500n³ + 10n⁵`
@@ -66,7 +69,7 @@ kernels `e_l` with every `l_w` of gap `500n³` these forms are cusp forms with a
 third is Landherr's theorem for spaces with adelic frames (3.3 (a)), derived from Landherr's theorem for hermitian
 spaces (HermitianFormsAndLattices §3.1), these spaces being those isometric to the standard form at every finite place
 (8.2). The fourth is Mahler's criterion and the integral
-over a definite quotient as a class sum (4.4), the latter for the quotient measure (8.1). The fifth is the
+over a definite quotient as a class sum (4.4), the latter for the quotient measure (1.1). The fifth is the
 identification of algebraic modular forms with the forms of a discrete-series type on the standard definite space
 (6.4 (a)), which realises them as automorphic forms (8.5).
 
@@ -94,8 +97,10 @@ Hermitian matrices and forms are conjugate-linear in the first variable: for a r
 | `I_n` | the standard space `(1_n, 1)`, signs `(1, …, 1)` | 3.1 |
 | `ι_w, T_{w,j}` | the embedding of `GL_n(E_w)` in `G_f` at a split place, the Hecke operators there | 3.1 |
 | `K(a), K_H` | the principal level of `a ∈ 𝓞_E`, the level cut out by `H` at places pairwise non-conjugate | 3.9 |
-| `∫_{H\X}`, cutoff | integration over a quotient by a weight of mass one on orbits | 1.1 |
+| `μ̄`, `∫_{H\G}`, `vol(H\G)` | the quotient measure of `H\G`, the integral against it, its total mass | 1.1 |
+| cutoff, `∫_{H\X}` | a weight of mass one on orbits; the weighted integral over the orbits of another action | 1.1 |
 | `S_{Γ,K}(f), I_{Γ,K}(f)` | the weighted class sum and the class integral | 1.4 |
+| `ℋ(Δ, K; A)`, `A[Δ/K]` | the Hecke algebra of a Hecke pair, as bi-invariant functions; the coset module | 1.4 |
 | `λ(V), ht_V` | the first minimum (cut at `1`) and the height | 4.2 |
 | `mass(n)` | the mass of the genus of the standard lattice `𝓞_E^n` | 4.4 |
 | `e_l` | the discrete-series kernel of a doubled parameter `l = 2λ` | 5.1 |
@@ -103,10 +108,10 @@ Hermitian matrices and forms are conjugate-linear in the first variable: for a r
 | `𝒜(V, e, K)` | the forms of type `e` and level `K` on `V` | 5.1 |
 | `ρ_{κ,e}, ρ, W_{κ,e}, v⁺_l` | the representation of weight `(κ, e)` of `GL_n(ℂ)^Φ`, the representation `z ↦ ρ_{κ,e}(z̄)` of `U(n)^Φ`, their space, the highest vector for `l` | 6.1 |
 | `φ♮` | the function on `G(1)` attached to an algebraic form | 6.1 |
-| test function, `a ⋆ 1_K` | locally constant compactly supported function on `G_f`; the test function of `a ∈ ℂ[G_f]` | 7.1 |
+| test function, `ℋ(G_f, K)` | locally constant compactly supported function on `G_f`; Hecke algebra of a level | 7.1 |
+| `a ⋆ 1_K`, `φ^♭` | the coset function of `a ∈ A[Δ]`; the mean over `K` of the left translates of `φ` | 1.4, 7.1 |
 | `J^V_S(φ)`, `I_γ` | the part of the geometric side with characteristic polynomials in `S`, the orbital integral | 7.1 |
 | `U(J), θ_V` | the unitary group of `(E^n, h_J)` over `E⁺`; the isomorphism `g ↦ xgx⁻¹` of `G(s)` onto its adelic points | 8.2 |
-| `ℋ(G_f, K)` | the Hecke algebra of compactly supported `K`-bi-invariant functions | 8.4 |
 | `c_l, π_l, ζ_l` | `∏_w c_{l_w}` on `G_∞(s)`, the discrete series it generates, its unit vector with coefficient `c_l` | 8.5 |
 | `𝒜_0(U(J)), Π, m_cusp(Π)` | the cusp forms on `U(J)`, a cuspidal automorphic representation `Π_∞ ⊗ Π_f`, its multiplicity | 8.5 |
 
@@ -130,55 +135,109 @@ class with infinite stabiliser has weight zero.
 `adapted from`,
 `particular to this proof:`, `this roadmap's own formulation:`, or `definitions and conventions`) and
 `*Method of the formal proof:*`, which says how the shorter formal proof proves it; `[ShortProof]` names the file and
-declaration of that proof. Where a statement of Layers 1–7 is a consequence of a theorem of another roadmap (1.1 (f),
-3.3 (a), (b), 4.3 (c), 4.4 (b), and the class-field-theory input of the method of 7.9), its `*Origin:*` or its route
-names that theorem, and a `*Proof route:*` paragraph after the method gives the derivation from it: that derivation is
-the proof to formalise, and the method records the argument of the formal proof. The sections of Layer 8, which the
-formal proof does not contain, carry `*Proof route:*` in place of the method of the formal proof and have no
-`[ShortProof]` line. A contribution may state a result more generally or prove it otherwise. The names `New.…` after
-`[ShortProof]` are declarations of that proof, at the repository and commit given in the family index, not of
-Mathlib or Tau Ceti.
+declaration of that proof. Where a statement of Layers 1–7 is a consequence of a theorem of another roadmap (1.1 (d),
+(f), (g), 3.3 (a), (b), 4.3 (c), 4.4 (b), and the class-field-theory input of the method of 7.9), its `*Origin:*` or its
+route names that theorem, and a `*Proof route:*` paragraph after the method gives the derivation from it: that
+derivation is the proof to formalise, and the method records the argument of the formal proof. The sections of Layer
+8, which the formal proof does not contain, carry `*Proof route:*` in place of the method of the formal proof and have
+no `[ShortProof]` line. 1.1 (g), 1.4 (b) and the last sentence of 1.4 (a), which the formal proof does not contain, are
+proved by their `*Proof route:*`; 8.1 and 8.4 are indexes of 1.1 and of 1.4 and 7.1, with no statement of their own.
+A contribution may state a result more generally or prove it otherwise. The names `New.…` after `[ShortProof]` are
+declarations of that proof, at the repository and commit given in the family index, not of Mathlib or Tau Ceti.
 
 ## Layer 1: Integration over quotients and class sums
 
-### 1.1 Quotient integrals by cutoffs
+### 1.1 Quotient measures, and integration over quotients by cutoffs
 
 *Origin:* adapted from invariant integration on quotients (Weil's formula) and unfolding, in the form of Kallenberg
 (2007), as cited in Gentner and Last (2011), §2, and, classically, Bourbaki, *Intégration* VII (1963): here the
-integral over a quotient is a weighted integral on the space itself, for measurable actions that need not come from a
-subgroup, with existence of the weight and independence of it in place of existence and uniqueness of a quotient
-measure. (f) is a consequence of the unfolding identity of AnalyticNumberTheoryPartII §5.3k.
+quotient measure of a homogeneous space is that of AnalyticNumberTheoryPartII §5.3k (for a discrete subgroup, the image
+of Haar measure on a fundamental domain), and the integral against it is computed as a weighted integral on the group
+itself; the weights are defined for measurable actions that need not come from a subgroup, with existence of the
+weight and independence of it in place of existence and uniqueness of a measure on the orbit space. The last sentence
+of (d) is a consequence of AdelicAlgebraicGroups §2.3 (finite covolume forces unimodularity); (f) is a consequence of
+the unfolding identity of AnalyticNumberTheoryPartII §5.3k, and (g) of Weil's formula of §5.3k for Borel functions
+and of the unfolding over a fundamental domain.
 
-*Method of the formal proof:* (a) is Tonelli's theorem for the defining identity of a cutoff. (b) follows by unfolding
-twice: both distributions are computed from `μ` through (a). For a proper action a cutoff is the quotient of a
-compactly supported bump by the integral of its translates; for a discrete subgroup one takes a Borel fundamental
-domain. Unimodularity compares the quotient integral of a right translate of the weight with that of the weight. The
-library has the unfolding identity in Mathlib's model with a fundamental domain and a measure on `G ⧸ Γ`
-(`QuotientGroup.integral_eq_integral_automorphize`); the bridge to the model here is not small.
+*Method of the formal proof:* the formal proof builds no measure on a quotient: for a cutoff `β` it integrates
+invariant functions against the measure `βμ` on the space itself (`New.Space.quotMeasure` of 4.3 is this measure on
+`G(s)`), whose image on the quotient is the quotient measure ((g)). (a) is Tonelli's theorem for the defining identity
+of a cutoff. (b) follows by unfolding twice: both distributions are computed from `μ` through (a). For a proper action
+a cutoff is the quotient of a compactly supported bump by the integral of its translates; for a discrete subgroup one
+takes a Borel fundamental domain. Unimodularity compares the weighted integral of a right translate of the weight with
+that of the weight. The library has the unfolding identity with a fundamental domain and a measure on `G ⧸ Γ`, for the
+quotient by right translations (`QuotientGroup.integral_eq_integral_automorphize`).
 
-*Proof route:* (f) `B` may be taken Hausdorff, as AnalyticNumberTheoryPartII §5.3k requires. The open sets of `B`,
+*Proof route:* (d) Let `D` be a fundamental domain of `Γ` in `G`. For Borel `f ≥ 0`,
+`∫_G f dμ = ∑_{γ∈Γ} ∫_D f(γx) dμ(x)` (Mathlib `MeasureTheory.IsFundamentalDomain.lintegral_eq_tsum''`), which is
+`∫_{Γ\G} ∑_{γ∈Γ} f(γg) dg` because the quotient measure is the image of `μ` restricted to `D`; applied to `|f|` this
+gives the convergence and the integrability for `f ∈ L¹(G)`, and `MeasureTheory.IsFundamentalDomain.integral_eq_tsum''`
+gives the identity. As `vol(Γ\G) = μ(D)`, the last sentence is AdelicAlgebraicGroups §2.3 (finite covolume forces
+unimodularity), which also gives `μ(D) < ∞` when `Γ\G` is compact; the quotient measure is then that of
+AnalyticNumberTheoryPartII §5.3k ((g) (v)), which is right invariant. (e), last sentence: `Λ` is discrete in `R` and,
+embedded diagonally, in `R × G`, whose left Haar measure is `ν × μ`. For a weight `β` on `G` as in (e), that is a
+cutoff for `Λ` on `G`, `(s, x) ↦ β(x)` and `(s, x) ↦ β(s)` are cutoffs for the diagonal action of `Λ` on `R × G`, and
+the restriction of `β` to `R` is a cutoff for `Λ` on `R`. By (g), `∫_{Λ\(R×G)} F` is
+`∫_G β(x)(∫_R F(s, x) dν(s)) dμ(x)`, which is `∫_{Λ\G} ∫_R F(s, x) dν(s) dx`, the inner integral being left
+`Λ`-invariant in `x` because `ν` is left invariant; in the same way, with `β(s)`, it is `∫_{Λ\R} ∫_G F(s, x) dμ(x) ds`.
+(f) `B` may be taken Hausdorff, as AnalyticNumberTheoryPartII §5.3k requires. The open sets of `B`,
 hence its Borel sets, are unions of cosets of the closure `N` of `0`, and `B₀`, being discrete, meets `N` only in `0`
 and maps isomorphically onto a discrete cocompact subgroup of `B/N`. So `μ` and `G` come from `B/N`, and so does `F`
 after a change on a null set (which keeps `G(x) = ∑_{γ∈B₀} F(γ + x)` for almost every `x`, all that is used below);
 and `vol(B₀\B)`, `∫_B F dμ` and the mean of `G` are the same computed on `B/N`. Let `B` be Hausdorff. It is abelian,
 so `μ` is a left and right Haar measure, and the closed subgroup `B₀` with counting measure has the trivial modular
 character, as `B` does. §5.3k gives the `B`-invariant Radon measure `μ̄` on `B/B₀` with
-`∫_B f dμ = ∫_{B/B₀} ∑_{γ∈B₀} f(γ + x) dμ̄` for Borel `f ≥ 0` and for integrable `f`. For a cutoff `β` (which exists
-by (c)) this gives `vol(B₀\B) = ∫_B β dμ = μ̄(B/B₀)`, finite because `B/B₀` is compact and nonzero because `μ` is.
-For `f = F` it gives `∫_{B/B₀} G dμ̄ = ∫_B F dμ`, the series `∑_{γ∈B₀} F(γ + x)` converging absolutely, with sum
-`G(x)`, for `μ̄`-almost every coset. A `B`-invariant Radon measure on the compact group `B/B₀` is a Haar measure, so
-`μ̄` is `μ̄(B/B₀)` times the Haar probability measure, and dividing by `μ̄(B/B₀)` gives (f).
+`∫_B f dμ = ∫_{B/B₀} ∑_{γ∈B₀} f(γ + x) dμ̄` for Borel `f ≥ 0` and for integrable `f`; it is the quotient measure of
+`B₀\B` (first case), so `vol(B₀\B) = μ̄(B/B₀)`, finite because `B/B₀` is compact, and nonzero because it is `∫_B β dμ`
+for a cutoff `β` ((c), (g) (ii)), which vanishes only if `μ` does, by (a). For `f = F` the identity gives
+`∫_{B/B₀} G dμ̄ = ∫_B F dμ`, the series `∑_{γ∈B₀} F(γ + x)` converging absolutely, with sum `G(x)`, for `μ̄`-almost
+every coset. A `B`-invariant Radon measure on the compact group `B/B₀` is a Haar measure, so
+`μ̄` is `μ̄(B/B₀)` times the Haar probability measure, and dividing by `μ̄(B/B₀)` gives (f). (g) (i) is (c): `G` is
+σ-compact and Hausdorff, and left multiplication by a closed subgroup is a proper action. (ii) In the first case,
+Weil's formula of AnalyticNumberTheoryPartII §5.3k for the Borel function `f = (F̄∘q)·β ≥ 0` has inner integral
+`F̄(Hg)·∫_H β(hg) dν(h) = F̄(Hg)`; in the second case the unfolding of (d) for the same `f` has inner sum
+`F̄(Γg)·∑_{γ∈Γ} β(γg) = F̄(Γg)`. (iii) Applied to `‖F̄‖`, (ii) gives the equivalence of the two integrability
+conditions; the two integrals are continuous linear maps on `L¹(H\G)` that agree, by (ii), on the functions `1_U·b`
+(`U` Borel of finite measure, `b` a vector), which span a dense subspace. (iv) `G` is Polish and `H\G` is Hausdorff
+and second countable, `q` being open, so the Borel σ-algebra of `H\G` is the quotient σ-algebra (Mathlib
+`Quotient.borelSpace`, from Suslin's theorem, `MeasureTheory.AnalyticSet.measurableSet_of_compl`). (v) By (ii), each
+of the two measures is the image of `βμ` under `q`, for one and the same cutoff `β`.
 
-Layers 1–7 integrate over orbit spaces and over quotients with this device, in their statements and in their proofs;
-they use no measure on the orbit space. For a closed unimodular subgroup of a unimodular group acting by left
-multiplication, 8.1 identifies this integral with the integral against the quotient measure.
+For a unimodular pair and for a discrete subgroup, the quotient `H\G` of a group by a closed subgroup carries a
+quotient measure, defined below, and an integral over `H\G` is the integral against it; (g) computes it through a
+cutoff, which is how the formal proof takes every such integral. Cutoffs also define integrals over the orbit spaces
+of other actions, among them the last integral of 1.2 (b) for a group that is not assumed unimodular.
 
-Let a group `H` with an s-finite measure `ν` invariant under inversion act measurably on a measure space `(X, μ)`, with
-`μ` s-finite and `H`-invariant. A *cutoff* is a measurable `β : X → [0, ∞]` with `∫_H β(h·x) dν(h) = 1` for every
-`x ∈ X`. For a measurable `H`-invariant `F`, `∫_{H\X} F` means `∫_X F·β dμ` (as a lower integral for `F ≥ 0`, as a
-Bochner integral when `Fβ` is `μ`-integrable). For a discrete subgroup `Γ` of a second countable locally compact
-group `G` acting by left multiplication, with counting measure on `Γ` and a left Haar measure `μ` on `G`, this is
-`∫_{Γ\G}`, and `vol(Γ\G) = ∫_{Γ\G} 1`.
+**Quotient measures.** Let `G` be a second countable locally compact Hausdorff group, `H ⊂ G` a closed subgroup acting
+on `G` by left multiplication, and `q : G → H\G` the quotient map.
+
+- If `G` and `H` are unimodular, with Haar measures `μ` and `ν`, the *quotient measure* `μ̄` on `H\G` is the measure of
+  AnalyticNumberTheoryPartII §5.3k for `μ` and `ν`: the right `G`-invariant Radon measure with
+  `∫_G f dμ = ∫_{H\G} (∫_H f(hg) dν(h)) dμ̄(Hg)` for continuous compactly supported `f`; the identity then holds for
+  Borel `f ≥ 0` and for integrable `f`. (§5.3k asks only that the modular characters of `G` and `H` agree on `H`,
+  with right Haar measures.)
+- If `H = Γ` is discrete, with the counting measure `ν`, and `μ` is a left Haar measure of `G`, which need not be
+  unimodular, the *quotient measure* `μ̄` on `Γ\G` is the image under `q` of the restriction of `μ` to a fundamental
+  domain of `Γ` in `G` (Mathlib `MeasureTheory.IsFundamentalDomain`; one exists, AdelicAlgebraicGroups §2.3). It does
+  not depend on the fundamental domain (Mathlib `MeasureTheory.IsFundamentalDomain.quotientMeasure_eq`; it is the
+  measure of Mathlib's `MeasureTheory.QuotientMeasureEqMeasurePreimage`), it satisfies the unfolding identity of (d),
+  which determines it, and for unimodular `G` it is the measure of the first case for `μ` and the counting measure
+  ((g)).
+
+A left `H`-invariant Borel function `F` on `G` is `F̄∘q` for one Borel function `F̄` on `H\G` ((g)). `∫_{H\G} F`
+means `∫_{H\G} F̄ dμ̄` (as a lower integral for `F ≥ 0`; as a Bochner integral when `F̄` is `μ̄`-integrable, and `F` is
+then *integrable over `H\G`*); `vol(H\G) = μ̄(H\G)`, and `L²(H\G)` is `L²(H\G, μ̄)`. A second countable locally
+compact group that is not Hausdorff is read through its quotient by the closure `N` of `1`: its Borel sets are unions
+of cosets of `N`, so its Borel functions and its Haar measures come from `G/N`, and a discrete subgroup maps
+isomorphically onto a discrete subgroup of `G/N`.
+
+**Cutoffs.** Let a group `H` with an s-finite measure `ν` invariant under inversion act measurably on a measure space
+`(X, μ)`, with `μ` s-finite and `H`-invariant. A *cutoff* is a measurable `β : X → [0, ∞]` with
+`∫_H β(h·x) dν(h) = 1` for every `x ∈ X`. When `X = G`, `H` acts by left multiplication and `μ`, `ν` are the measures
+of one of the two cases above, a cutoff computes the integral against the quotient measure: `∫_{H\G} F = ∫_G F·β dμ`
+((g)). For any other `(H, ν)` and `(X, μ)`, with `ν` also left invariant, and a measurable `H`-invariant `F`,
+`∫_{H\X} F` means `∫_X F·β dμ` for a cutoff `β` (as a lower integral for `F ≥ 0`, as a Bochner integral when `Fβ` is
+`μ`-integrable); by (b) it does not depend on `β`, and no measure on the orbit space is asserted.
 
 (a) For a cutoff `β`, the map `(x, h) ↦ h·x` carries `(βμ) × ν` to `μ`. Hence
 `∫_X (∫_H f(h·x) dν(h)) β(x) dμ(x) = ∫_X f dμ` for measurable `f ≥ 0`, and for `μ`-integrable `f` with both sides
@@ -192,36 +251,51 @@ have the same distribution.
 (c) A cutoff exists when `X` is a σ-compact Hausdorff space, the action is continuous and proper, and `ν` is a nonzero
 right invariant measure finite on compact sets; in particular for a discrete subgroup `Γ` of `G` as above.
 
-(d) For `Γ ⊂ G` discrete and `f ∈ L¹(G)`, `g ↦ ∑_{γ∈Γ} f(γg)` is integrable over `Γ\G` and
-`∫_{Γ\G} ∑_{γ∈Γ} f(γg) dg = ∫_G f dμ`. If `vol(Γ\G) < ∞` then `μ` is also right invariant; if `Γ\G` is compact then
-`vol(Γ\G) < ∞`.
+(d) *Unfolding.* Let `Γ ⊂ G` be discrete and `μ` a left Haar measure. For `f ∈ L¹(G)`, the series
+`∑_{γ∈Γ} f(γg)` converges absolutely for almost every coset, its sum is integrable over `Γ\G`, and
+`∫_{Γ\G} ∑_{γ∈Γ} f(γg) dg = ∫_G f dμ`; the identity also holds for Borel `f ≥ 0`. If `vol(Γ\G) < ∞` then `G` is
+unimodular, so that `μ` is also right invariant and the quotient measure is right `G`-invariant; if `Γ\G` is compact
+then `vol(Γ\G) < ∞`.
 
 (e) *Moving the quotient.* Let `R ⊂ G` be a subgroup with left invariant measures `ν` on `R` and `μ` on `G`, let
 `Λ → R` be a homomorphism from a countable group, and let `β` be a measurable weight on `G` whose `Λ`-translates sum
 to `1`. For `F` on `R × G` measurable, invariant under the diagonal action of `Λ` and integrable for `β(s)·(ν × μ)`:
-`∫_G β(x) ∫_R F(s, x) dν(s) dμ(x) = ∫_R β(s) ∫_G F(s, x) dμ(x) dν(s)`.
+`∫_G β(x) ∫_R F(s, x) dν(s) dμ(x) = ∫_R β(s) ∫_G F(s, x) dμ(x) dν(s)`. When `R → G` is a continuous injective
+homomorphism of second countable locally compact Hausdorff groups, `ν` and `μ` are left Haar measures and `Λ` is a
+subgroup of `R` that is discrete in `G`, both sides are integrals against quotient measures: for a Borel `F` on
+`R × G` that is invariant under `Λ` embedded diagonally and integrable over `Λ\(R × G)`,
+`∫_{Λ\G} (∫_R F(s, x) dν(s)) dx = ∫_{Λ\(R×G)} F = ∫_{Λ\R} (∫_G F(s, x) dμ(x)) ds`.
 
 (f) *Periodic means.* Let `B` be a second countable locally compact abelian group with Haar measure `μ` and `B₀ ⊂ B` a
 discrete cocompact subgroup. If `F ∈ L¹(B)` and `G` is continuous and `B₀`-periodic with
 `G(x) = ∑_{γ∈B₀} F(γ + x)` for all `x`, then the mean of `G` over `B/B₀` (Haar probability measure) is
 `vol(B₀\B)⁻¹ ∫_B F dμ`.
 
-AnalyticNumberTheoryPartII §5.3k states Weil's formula for a closed subgroup on whose points the modular characters
-agree, with the quotient measure it determines, and the unfolding over a discrete subgroup of a unimodular group.
-As its quotient measure is the quotient integral here for unimodular groups (8.1), it gives the identity of (d) when
-`G` is
-unimodular; it gives neither the second sentence of (d) nor (a)–(c), which concern actions that need not come from a
-subgroup acting on its group.
+(g) *The cutoff formula.* Let `G`, `H`, `μ`, `ν`, `μ̄` and `q` be as in either case of **Quotient measures**. (i) There
+are cutoffs for the action of `H` on `G`. (ii) For every cutoff `β`, `μ̄` is the image under `q` of the measure `βμ`
+on `G`: `∫_{H\G} F̄ dμ̄ = ∫_G (F̄∘q)·β dμ` for every Borel `F̄ : H\G → [0, ∞]`. (iii) A Borel function `F̄` on `H\G`
+with values in `ℂ`, or a strongly measurable one with values in a Banach space, is `μ̄`-integrable if and only if
+`(F̄∘q)·β` is `μ`-integrable, and then the two integrals are equal. (iv) A subset of `H\G` is Borel if and only if its
+inverse image in `G` is; so every left `H`-invariant Borel function on `G` is `F̄∘q` for one Borel `F̄`. (v) For a
+discrete subgroup of a unimodular group, with the counting measure on the subgroup, the two definitions of `μ̄` agree.
 
-**In standard terms.** For a closed unimodular subgroup `H` of a unimodular second countable locally compact Hausdorff
-group `G`, acting by left multiplication, `∫_{H\G} F` is the integral of `F` against the quotient measure of
-AnalyticNumberTheoryPartII §5.3k for the Haar measures `μ` and `ν`, and integrability over `H\G` is integrability for
-that measure (8.1); for a discrete `Γ` in such a `G`, the identity of (d) is the unfolding identity of §5.3k and
-`vol(Γ\G)` is the total mass of the quotient measure. The quotient integrals over `Γ_V\G(s)`, `Z_γ\G(s)` and
-`(Γ_W ∩ N_a)\N_a` in Layers 4–7 are of this kind.
+The integrals over `Γ_V\G(s)`, `Z_γ\G(s)` and `(Γ_W ∩ N_a)\N_a` in Layers 4–7 are integrals against quotient measures.
+Cutoffs serve three further purposes. They compute these integrals in coordinates adapted to a problem: 7.7 (d) takes
+a cutoff that depends only on the finite component. They are weights in their own right: SecondMomentsOfPoincareSeries
+§4.2 cuts Bessel functions off by cutoffs for unipotent lattices and integrates products of two of them. And (a)–(c)
+and (e) hold for actions that do not come from a subgroup acting on its group, for which no quotient measure is
+stated; the change of weight of SecondMomentsOfPoincareSeries §4.9 (b), for a product of two unipotent lattices acting
+on pairs of a rational element and a real point, is of this kind. AnalyticNumberTheoryPartII §5.3k gives the identity
+of (d) for unimodular `G`, and AdelicAlgebraicGroups §2.3 the last sentence of (d); neither gives (a)–(c).
 
-*Needs:* AnalyticNumberTheoryPartII §5.3k (quotient measures and unfolding, for (f)); Mathlib
-`MeasureTheory.Measure.IsHaarMeasure`, `MeasureTheory.lintegral_prod` (Tonelli), `MeasureTheory.integral_prod` (Fubini).
+*Needs:* AnalyticNumberTheoryPartII §5.3k (quotient measures, Weil's formula and unfolding, for the definition, (f) and
+(g)); AdelicAlgebraicGroups §2.3 (fundamental domains of countable discrete subgroups, and finite covolume forces
+unimodularity, for the definition and (d)); Mathlib `MeasureTheory.IsFundamentalDomain`,
+`MeasureTheory.IsFundamentalDomain.quotientMeasure_eq`, `MeasureTheory.QuotientMeasureEqMeasurePreimage`,
+`MeasureTheory.IsFundamentalDomain.lintegral_eq_tsum''`, `MeasureTheory.IsFundamentalDomain.integral_eq_tsum''`,
+`Quotient.borelSpace`, `MeasureTheory.Measure.IsHaarMeasure`, `MeasureTheory.lintegral_prod` (Tonelli),
+`MeasureTheory.integral_prod` (Fubini); Tau Ceti
+`MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`.
 
 [ShortProof], `Lib/Adelic/QuotientMeasure/Basic.lean` (`New.IsCutoff`, `New.IsCutoff.measurePreserving`,
 `New.identDistrib_orbitMeasure_of_unfold`, `New.identDistrib_orbitMeasure`, `New.hasCutoff_of_proper`,
@@ -232,16 +306,17 @@ that measure (8.1); for a discrete `Γ` in such a `G`, the identity of (d) is th
 ### 1.2 Quotients in stages and two vanishing criteria
 
 *Origin:* adapted from invariant integration on quotients in stages (Bourbaki, *Intégration* VII (1963)): here for the
-quotient integrals of 1.1, with two criteria for the vanishing of the integral of an invariant function.
+quotient measures of 1.1, for groups that are not assumed unimodular, with two criteria for the vanishing of the
+integral of an invariant function.
 
-*Method of the formal proof:* (a) by uniqueness of Haar measure for the push-forward of the quotient integral; (b) by
+*Method of the formal proof:* (a) by uniqueness of Haar measure for the push-forward of the weighted integral; (b) by
 1.1 (b) applied to `(z, a) ↦ i(a)T(z)`. For (c) the inner integral over `Γ\H` in (b) is computed in two ways, once
 through the mean and once through the scaling of Haar measure of `H`; (d) is (c) for the closed group of left
 translations preserving the defect `F(s u y) − c F(s y)`, with the Dirac mass at `u`.
 
 Let `G`, `H` be second countable locally compact groups with left Haar measures `μ`, `ν`, and `Γ ⊂ G`, `Λ ⊂ H` discrete
-subgroups; integrals over `Γ\G` and `Λ\H` are those of 1.1, with values in a real Banach space (a complex Banach space
-in (c) and (d)).
+subgroups; integrals over `Γ\G` and `Λ\H` are integrals against the quotient measures of 1.1, with values in a real
+Banach space (a complex Banach space in (c) and (d)).
 
 (a) If `μ` and `ν` are also right invariant and `π : H → G` is a continuous surjective homomorphism with `π(Λ) ⊂ Γ`,
 there is `c ∈ ℝ` with `∫_{Λ\H} F(π(r)) dr = c ∫_{Γ\G} F` for every measurable left `Γ`-invariant `F`.
@@ -251,8 +326,9 @@ such that `(z, a) ↦ i(a)T(z)` carries `m × ν` to `μ`. If `F` is measurable,
 `Γ\G`, then `z ↦ ∫_{Λ\H} F(i(a)T(z)) da` is `m`-integrable and
 `∫_{Γ\G} F = ∫_Z ∫_{Λ\H} F(i(a)T(z)) da dm(z)`. If moreover `ν` is right invariant and `i` is a closed embedding, then
 for such `F` the function `g ↦ ∫_{Λ\H} F(i(a)g) da` is integrable over `i(H)\G` and
-`∫_{Γ\G} F = ∫_{i(H)\G} ∫_{Λ\H} F(i(a)g) da dg`, the outer integral being the quotient integral (1.1) for the action of
-`H` on `G` by left translation through `i`, with the measures `ν` and `μ`.
+`∫_{Γ\G} F = ∫_{i(H)\G} ∫_{Λ\H} F(i(a)g) da dg`, the outer integral being, for unimodular `G`, the integral against
+the quotient measure of `i(H)\G` for `μ` and the image of `ν` (1.1), and in general the integral by cutoffs (1.1) for
+the action of `H` on `G` by left translation through `i`, with the measures `ν` and `μ`.
 
 (c) Let `F` be continuous and left `Γ`-invariant, `H ⊂ G` a closed subgroup containing `Γ`, `(C, κ)` a probability
 space, `t : G × C → H` measurable in its second argument, and `d ≥ 0` such that right translation by every `t(x, b)`
@@ -261,6 +337,10 @@ multiplies the Haar measure of `H` by `d`. If `a ∈ ℂ`, `a ≠ d`, and `∫_C
 
 (d) Let `F` be continuous, left `Γ`-invariant and integrable over `Γ\G`. If `F(uy) = c·F(y)` for all `y`, for some
 `u ∈ G` and `c ∈ ℂ` with `|c| = 1`, `c ≠ 1`, then `∫_{Γ\G} F = 0`.
+
+AnalyticNumberTheoryPartII §5.3k states the composition of quotient measures in stages for closed subgroups
+`H₁ ≤ H₂` under its modular condition; from it, with its formula for nonnegative Borel functions, the last identity of
+(b) follows for unimodular `G` and nonnegative Borel `F`, without `Z` and `T`.
 
 *Needs:* 1.1.
 
@@ -305,15 +385,58 @@ for one parabolic subgroup of a unitary group (the stabiliser of an isotropic li
 
 ### 1.4 Level spaces, Hecke operators and class sums
 
-*Origin:* definitions and conventions.
+*Origin:* definitions and conventions; (a) and (b) are adapted from the theory of the Hecke ring of a pair (Shimura
+(1971), ch. 3): here written as an algebra of functions on the group, over any commutative ring, with the
+description of its elements through the group algebra.
+
+*Method of the formal proof:* the formal proof composes the Hecke operators of functions coset by coset, and names the
+operators of a level by elements of the complex group algebra that preserve the `K`-fixed vectors of every complex
+representation (the algebra `𝔄(G, K)` of (b) over `ℂ`), without forming the Hecke algebra; of (a) it contains the
+composition of the operators, not the last sentence, and it does not contain (b).
+
+*Proof route:* (a) The cosets `zK` in the support of `h` are finitely many, and `h(z)h′(z⁻¹y)` depends only on `zK`
+because `h′` is left `K`-invariant; so `h ∗ h′` and `m ∗ h` are finite sums of left translates of `h′` and of `h`, right
+`K`-invariant and supported on finitely many cosets in `Δ` (each `zKgK` with `z, g ∈ Δ` being a finite union of cosets),
+and `h ∗ h′` is left `K`-invariant as `h` is. For `v ∈ W^K`, `π(m)π(h)v = ∑_{zK}∑_{gK} m(z)h(g)π(zg)v`, and the
+substitution `y = zg` turns it into `∑_{yK} (m ∗ h)(y)π(y)v`. In the representation of `G` by left translation on the
+finitely supported functions on `G/K`, `π(x)1_{gK} = 1_{xgK}`, so `π(m)1_K = m`, and an `h` acting by `0` on `1_K` is
+`0`. For double cosets `D₁ = ⊔_i a_iK` and `D₂ = ⊔_j b_jK`, the coefficient of the double coset of `d` in Shimura's
+product of `D₁` and `D₂` is the number of pairs `(i, j)` with `a_ib_jK = dK` (Tau Ceti `DoubleCoset.multiplicity_def`);
+for each `i` there is such a `j` exactly when `a_i⁻¹d ∈ D₂`, and then only one, so this number is
+`(1_{D₁} ∗ 1_{D₂})(d)`, and the product of the double-coset ring is `∗`. (b) The kernel of `A[Δ] → A[Δ/K]`,
+`b ↦ 1_{bK}`, is spanned by the `b − bk = −b(k − 1)`, which span a left ideal. For `v ∈ W^K`, `π(a)v = ∑_b c_bπ(b)v`
+depends only on the cosets `bK`, so it is `π(a ⋆ 1_K)v`. In the representation on the functions on `G/K`,
+`π(a)1_K = a ⋆ 1_K`, so the first condition forces the second; conversely, when `a ⋆ 1_K` is left `K`-invariant,
+`π(a)v = π(a ⋆ 1_K)v` is `K`-fixed. As `(ka) ⋆ 1_K` is the left translate of `a ⋆ 1_K` by `k`, the second condition says
+that `(k − 1)a ∈ 𝔍_K` for every `k ∈ K`, which is the third, `𝔍_K` being the left ideal generated by the `k − 1`. The
+idealiser of a left ideal is a subalgebra in which the ideal is two-sided. For `a = ∑_b c_b b` and `a′ ∈ A[Δ]`,
+`(aa′) ⋆ 1_K = ∑_b c_b·(a′ ⋆ 1_K)(b⁻¹·)`, which is `(a ⋆ 1_K) ∗ (a′ ⋆ 1_K)` when `a′ ⋆ 1_K` is left `K`-invariant, the
+term of `b` then depending only on `bK`. So `a ↦ a ⋆ 1_K` is multiplicative on `𝔄(Δ, K)`, with kernel `𝔍_K`, and it is
+onto `ℋ(Δ, K; A)`: an `h` is the coset function of `∑_i h(g_i)g_i` for representatives `g_i` of the cosets in its
+support.
 
 Let `G` be a group, `Γ, K ⊂ G` subgroups, `π` a representation of `G` on a module `W` over a commutative ring `A`.
 
 - For a character `χ : K → A^×`, the *level space* `W^{K,χ} = {v ∈ W : π(k)v = χ(k)v for all k ∈ K}`; `W^K` for
   `χ = 1`.
 - For `f : G → A` with `f(gk) = f(g)` and finitely many cosets `gK` in its support, the *Hecke operator*
-  `π(f)v = ∑_{gK} f(g)π(g)v` on `v ∈ W^K` (independent of the representatives); for `g ∈ G` the operator of the
-  indicator of `KgK`.
+  `π(f)v = ∑_{gK} f(g)π(g)v` on `v ∈ W^K` (independent of the representatives), which maps `W^K` into `W^K` when `f`
+  is also left `K`-invariant; for `g ∈ G` the operator of the indicator of `KgK`.
+- A *Hecke pair* is a subgroup `K` and a submonoid `Δ` of `G` with `K ⊂ Δ` and `Δ` contained in the commensurator of
+  `K` (Mathlib `IsHeckeTriple Δ K K`); every double coset `KgK`, `g ∈ Δ`, is then a finite union of cosets `bK`. If
+  `G` is a topological group and `K` is compact and open, `(K, G)` is a Hecke pair. The *coset module* `A[Δ/K]` is
+  the module of the functions `m : G → A` with `m(gk) = m(g)` that vanish outside finitely many cosets `gK ⊂ Δ` (Tau
+  Ceti `LeftCosetModule Δ K A`). The *Hecke algebra* `ℋ(Δ, K; A)` of the pair is its double-coset ring over `A`:
+  Mathlib's `HeckeRing Δ K A`, the free `A`-module on the double cosets `KgK ⊂ Δ`, with Shimura's product (Tau Ceti
+  `HeckeCosetModule.mul`, `HeckeCosetModule.instRingHeckeRing`). Its elements are written as functions:
+  `h = ∑_D h(D)·D` is the function on `G` equal to `h(D)` on `D` and to `0` outside `Δ`, so that `ℋ(Δ, K; A)` is the
+  submodule of the left `K`-invariant elements of `A[Δ/K]`. In this form the product is
+  `(h ∗ h′)(y) = ∑_{zK} h(z)h′(z⁻¹y)`, the sum over the cosets `zK ⊂ Δ`, the unit is `1_K`, the same formula defines
+  the right action `m ∗ h` of `ℋ(Δ, K; A)` on `A[Δ/K]`, and `ℋ(Δ, K; A)` acts on `W^K` by the Hecke operators `π(h)`
+  above: the double coset `KgK = ⊔_i b_iK` acts by `v ↦ ∑_i π(b_i)v`, the Hecke operator on invariants of
+  AutomorphicFormsOnReductiveGroups §0.6. `ℋ(G, K; A)` is the case `Δ = G`. The monoid algebra `A[Δ]` acts on `W` by
+  `π(a) = ∑_b c_bπ(b)` for `a = ∑_b c_b b`, and on `A[Δ/K]` by left translation; the *coset function* of `a` is
+  `a ⋆ 1_K = ∑_b c_b1_{bK} ∈ A[Δ/K]`.
 - The *stabiliser* `Γ_g = Γ ∩ gKg⁻¹`. For `f : G → W` with `W` a `ℚ`-vector space, left `Γ`-invariant and right
   `K`-invariant, the *class sum* `S_{Γ,K}(f) = ∑_{ΓgK} f(g)/#Γ_g` over `Γ\G/K` (a class with infinite stabiliser has
   weight `0`).
@@ -327,12 +450,31 @@ Let `G` be a group, `Γ, K ⊂ G` subgroups, `π` a representation of `G` on a m
 
 For `K` compact and `H ⊂ G` open, `vol(H ∩ K)·[K : H ∩ K] = vol(K)` for every left Haar measure.
 
+(a) *Composition.* Let `(K, Δ)` be a Hecke pair, `h, h′ ∈ ℋ(Δ, K; A)` and `m ∈ A[Δ/K]`. Then `m ∗ h ∈ A[Δ/K]`,
+`h ∗ h′ ∈ ℋ(Δ, K; A)`, `π(m ∗ h) = π(m)∘π(h)` on `W^K`, and `π(1_K) = 1`; so `W^K` is a left module over
+`ℋ(Δ, K; A)`. In the representation of `G` by left translation on the finitely supported functions on `G/K`,
+`π(m)1_K = m`; hence an element of `ℋ(Δ, K; A)` that acts by `0` on `W^K` for every representation of `G` over `A` is
+`0`, and the product of the double-coset ring is `∗`.
+
+(b) *Representatives in the group algebra.* Let `(K, Δ)` be a Hecke pair and `𝔍_K = {a ∈ A[Δ] : a ⋆ 1_K = 0}`, the
+left ideal spanned by the `b(k − 1)`, `b ∈ Δ`, `k ∈ K`. For `a ∈ A[Δ]` and `v ∈ W^K`, `π(a)v = π(a ⋆ 1_K)v`, and
+every element of `A[Δ/K]` is a coset function. The following are equivalent: `π(a)` maps `W^K` into `W^K` for every
+representation `π` of `G` over `A`; `a ⋆ 1_K` is left `K`-invariant, that is, `a ⋆ 1_K ∈ ℋ(Δ, K; A)`;
+`𝔍_K·a ⊂ 𝔍_K`. These `a` form a subalgebra `𝔄(Δ, K)` of `A[Δ]`, the idealiser of `𝔍_K`, and `a ↦ a ⋆ 1_K` induces
+an isomorphism of `A`-algebras `𝔄(Δ, K)/𝔍_K ≅ ℋ(Δ, K; A)`; for `a ∈ A[Δ]` and `a′ ∈ 𝔄(Δ, K)`,
+`(aa′) ⋆ 1_K = (a ⋆ 1_K) ∗ (a′ ⋆ 1_K)`. So an element of `𝔄(Δ, K)` is an element of the Hecke algebra written as a
+combination of elements of `Δ`, the coefficients of the elements of each coset `bK` adding up to its value there; two
+elements with the same coset function differ by an element of `𝔍_K`, which acts by `0` on every `W^K`.
+
 **In standard terms.** Let `G` be locally profinite, `K` compact and open, `A = ℂ` and `π` smooth. With the Haar
-measure giving `K` volume one, the Hecke operator of a `K`-bi-invariant `f` with finitely many cosets in its support
-is the convolution operator `v ↦ ∫ f(g)π(g)v dg` on `W^K` of the Hecke algebra `ℋ(G, K)` of compactly supported
-`K`-bi-invariant functions, and the operator of `KgK` is the operator of the double coset `KgK` on invariants of
-AutomorphicFormsOnReductiveGroups §0.6; `f ↦ ∑_D f(D)·D` identifies `ℋ(G, K)` with the double-coset ring of
-SmoothRepresentationsOfLocalGroups §SR.1.2 (8.4 (b)).
+measure giving `K` volume one, the Hecke operator of an `f ∈ ℋ(G, K; ℂ)` is the convolution operator
+`v ↦ ∫ f(g)π(g)v dg` on `W^K`, and the operator of `KgK` is the operator of the double coset `KgK` on invariants of
+AutomorphicFormsOnReductiveGroups §0.6; and `ℋ(G, K; ℂ)` is the algebra `1_K ∗ H(G) ∗ 1_K` of
+SmoothRepresentationsOfLocalGroups §SR.1.2, `∗` being the convolution for that measure; that section lets the double
+cosets act on `W^K` on the right, `[KgK]` acting there as the operator `π(1_{Kg⁻¹K})`.
+
+*Needs:* Mathlib `HeckeRing`, `IsHeckeTriple`; Tau Ceti `HeckeCosetModule.mul`, `HeckeCosetModule.instRingHeckeRing`,
+`DoubleCoset.multiplicity_def`, `LeftCosetModule`.
 
 [ShortProof], `Lib/Adelic/Hecke/Basic.lean` (`New.levelSpace`, `New.heckeFun`, `New.heckeCoset`, `New.classAut`,
 `New.classSum`, `New.relIndex_mul_measure_inf`, `New.heckeFun_eq_sum`, `New.heckeFun_heckeFun`);
@@ -542,19 +684,20 @@ Let `E` be a CM field with a CM type `Φ` (2.1) and `n ≥ 1`.
   `(g^T)⁻¹` at `w̄`, and `1` elsewhere. For a representation of `G_f` and `0 ≤ j ≤ n`, `T_{w,j}` is the Hecke operator
   (1.4) of the double coset of `diag(ϖ_w 1_j, 1_{n−j})` under `GL_n(𝒪_w)`, acting through `ι_w` on the vectors fixed
   by `ι_w(GL_n(𝒪_w))`, as in WeilRepresentationsOnBanachSpacesOfData §9.2.
-- Integrals over `Γ_V\G(s)` are those of 1.1.
+- `Γ_V\G(s)` carries the quotient measure (1.1) of the Haar measure of `G(s)` by the discrete subgroup `Γ_V`
+  (3.2 (a)) with its counting measure; integrals over `Γ_V\G(s)`, also written `∫_{Γ_V\G}`, are integrals against it.
 
 **In standard terms.** Through `θ_V(g) = xgx⁻¹` (8.2 (a)), `G(s)`, `G_∞(s)`, `G_f` and `Γ_V` are the adelic,
 archimedean, finite adelic and rational points of the unitary group `U(J)` of `(E^n, h_J)` over `E⁺`, `K₀` is the
 stabiliser of the lattice `x_fÔ^n`, the closure of `Λ_V`, a level is an open subgroup of that stabiliser, the Haar
 measure of `G(s)` is the product of the Haar measure of `U(J)(𝔸_{E⁺,f})` that gives that stabiliser volume one and of
 the image on `U(J)(E⁺ ⊗_ℚ ℝ)` of the measures of HolomorphicDiscreteSeriesOfUnitaryGroups §1.1 (c) (it is not the
-Tamagawa measure of AdelicAlgebraicGroups §2.4, which this roadmap does not use), integrals over `Γ_V\G(s)` are
-integrals against the quotient measure (8.1), and at a split place `ι_w` and `T_{w,j}` are read in
-`U(J)(E⁺_v) ≅ GL_n(E_w)` (8.2 (b)). The hermitian spaces over `E` that have an adelic frame of signs `s` are exactly
-those isometric to the standard form at every finite place of `E⁺` and of signature `(p, n − p)`,
-`p = #{i : s_i = 1}`, at every real place (8.2 (c)); the unitary groups of other hermitian spaces do not occur in this
-roadmap.
+Tamagawa measure of AdelicAlgebraicGroups §2.4, which this roadmap does not use), the quotient measure of
+`Γ_V\G(s)` is that of `U(J)(E⁺)\U(J)(𝔸_{E⁺})` for that Haar measure (8.2 (a)), and at a split place `ι_w` and
+`T_{w,j}` are read in `U(J)(E⁺_v) ≅ GL_n(E_w)` (8.2 (b)). The hermitian spaces over `E` that have an adelic frame of
+signs `s` are exactly those isometric to the standard form at every finite place of `E⁺` and of signature
+`(p, n − p)`, `p = #{i : s_i = 1}`, at every real place (8.2 (c)); the unitary groups of other hermitian spaces do not
+occur in this roadmap.
 
 [ShortProof], `Lib/Adelic/Unitary/Defs.lean` (`New.Gf`, `New.G`, `New.GInf`, `New.stdLevel`, `New.IsLevel`,
 `New.Space`, `New.Space.ratEmbed`, `New.Space.Γ`, `New.Space.Γf`, `New.Space.baseLattice`, `New.stdSpace`,
@@ -912,7 +1055,8 @@ statement (c) is a consequence of the finite volume of `G(F)\G(𝔸)^1`, AdelicA
 
 *Method of the formal proof:* (a) comes from Minkowski's theorems (4.1), which bound a rational basis of the lattice of
 `y` once its columns are rescaled at the infinite places by suitable powers of `2`, the dyadic profile `x`. For (b) the
-quotient integral (1.1) is dominated by a sum over profiles of counts of rational matrices in rescaled boxes, and the
+integral over the quotient, computed through a cutoff (1.1 (g)), is dominated by a sum over profiles of counts of
+rational matrices in rescaled boxes, and the
 counts of 4.1 (c) make this sum converge when `2t < n`; (c) is the case `t = 0`.
 
 *Proof route:* (c) Let `V = (J, x)` have signs `s` (`J` is invertible and hermitian by 3.2 (c)) and let `U = U(J)`
@@ -923,15 +1067,13 @@ Ceti `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`), and its top
 `M_n(𝔸)`, as `h⁻¹ = J⁻¹h*J` is continuous in the entries. Conjugation by `x` is a homeomorphism of `M_n(𝔸)` that
 carries `G(s) = {g : g*(x*Jx)g = x*Jx}` onto this group and `Γ_V` onto `U(E⁺)`, embedded diagonally; so it is an
 isomorphism of topological groups `G(s) → U(𝔸_{E⁺})` (the map `θ_V` of 8.2 (a)). By AdelicAlgebraicGroups §1.5
-(adelic groups of reductive groups are unimodular), `G(s)` is unimodular. So AnalyticNumberTheoryPartII §5.3k, for the
-Haar measure `μ` of 3.1 and counting measure on the discrete subgroup `Γ_V` (3.2 (a)), gives a quotient measure `μ̄`
-on `Γ_V\G(s)` with `∫_{G(s)} f dμ = ∫_{Γ_V\G(s)} ∑_{γ∈Γ_V} f(γg) dμ̄` for Borel `f ≥ 0`. For a left
-`Γ_V`-invariant Borel `F ≥ 0` and a cutoff `β` (1.1 (c)), `f = Fβ` has inner sum `F(g)·∑_{γ∈Γ_V} β(γg) = F(g)`, so
-the quotient integral `∫_{Γ_V\G} F` of 1.1 is `∫ F dμ̄`. As `U` has no nontrivial character over `E⁺`,
-`U(𝔸_{E⁺})^1 = U(𝔸_{E⁺})` (AdelicAlgebraicGroups §2.1, the norm-one subgroup), and AdelicAlgebraicGroups §3.4
-(finite volume of `G(F)\G(𝔸)^1` for connected linear algebraic groups) gives a finite quotient measure on
-`U(E⁺)\U(𝔸_{E⁺})`; conjugation by `x` carries `μ` to a Haar measure of `U(𝔸_{E⁺})`, so by the uniqueness in §5.3k
-that quotient measure corresponds to a positive multiple of `μ̄`, and `μ̄(Γ_V\G(s)) < ∞`; take `F = 1`.
+(adelic groups of reductive groups are unimodular), `G(s)` is unimodular, so the quotient measure `μ̄` of `Γ_V\G(s)`
+(3.1) is the right invariant measure of AnalyticNumberTheoryPartII §5.3k for the Haar measure `μ` of 3.1 and counting
+measure on `Γ_V` (1.1 (g) (v)). As `U` has no nontrivial character over `E⁺`, `U(𝔸_{E⁺})^1 = U(𝔸_{E⁺})`
+(AdelicAlgebraicGroups §2.1, the norm-one subgroup), and AdelicAlgebraicGroups §3.4 (finite volume of `G(F)\G(𝔸)^1`
+for connected linear algebraic groups) gives a finite quotient measure on `U(E⁺)\U(𝔸_{E⁺})`; conjugation by `x`
+carries `μ` to a Haar measure of `U(𝔸_{E⁺})`, so by the uniqueness in §5.3k that quotient measure corresponds to a
+positive multiple of `μ̄`, and `vol(Γ_V\G(s)) = μ̄(Γ_V\G(s)) < ∞`.
 
 Let `E` be a CM field, `D(x) = diag(2_∞^{x_1}, …, 2_∞^{x_n})` for `x ∈ ℤ^n`.
 
@@ -943,7 +1085,7 @@ compact `Ω ⊂ M_{n×t}(𝔸)` with `2t < n`, `∫_{U(J)(E⁺)\U(J)(𝔸)} #{ξ
 
 (c) `Γ_V\G(s)` has finite volume.
 
-**In standard terms.** Through `θ_V` (8.2 (a)), and with the quotient measure `μ̄` of the proof route of (c), (b) is
+**In standard terms.** Through `θ_V` (8.2 (a)), and with the quotient measure of `Γ_V\G(s)` (3.1), (b) is
 the case `2t < n` of Weil's convergence criterion for unitary pairs, ThetaKernelsForUnitaryDualPairs §5.7a, for the
 pair `(U(V), U(W))` with `W` a split skew-hermitian space of dimension `2t` and `Y ⊂ W` a maximal isotropic subspace,
 at `h = 1` in the model adapted to `Y` (where `V ⊗_E Y = M_{n×t}(E)` and `𝕏₀ = 0`), applied to a Schwartz–Bruhat
@@ -1014,15 +1156,15 @@ also the sum of `1/#U(M)` over the classes `M` of the genus of `L`: the double c
 DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5a states the integration formula of (d), for `F` right invariant
 under `K` and the quotient measure on `G(F)\G(𝔸)`, and the mass with the relation `mass J′ = [J : J′]·mass J`, for
 the connected reductive groups of AutomorphicFormsOnReductiveGroups §7.4 (compact at infinity modulo `A_∞`); with
-`vol(G_∞K) = [K₀ : K]⁻¹` it gives (d) for such `F`, the group and the quotient integral of 1.1 being identified with
-`U(V)(𝔸)` and its quotient measure by 8.2 and 8.1.
+`vol(G_∞K) = [K₀ : K]⁻¹` it gives (d) for such `F`, the group and its quotient measure (3.1) being identified with
+`U(V)(𝔸)` and its quotient measure by 8.2 (a).
 
 **In standard terms.** Through 8.2, (a) is one direction of Mahler's compactness criterion for `U(J)`: a subset of
 `U(J)(E⁺)\U(J)(𝔸_{E⁺})` on which the first minima of the lattices `E^n ∩ h_fx_fÔ^n`, for the lengths
 `y ↦ |x_∞⁻¹h_∞⁻¹y|`, are bounded below is relatively compact. When all signs are equal, `h_J` is definite at every
 real place, so `U(J)` is anisotropic over `E⁺`, and (b) is the compactness of `U(J)(E⁺)\U(J)(𝔸_{E⁺})` for anisotropic
-groups of AdelicAlgebraicGroups §3.4 (Adelic reduction and arithmetic quotients). Through 8.1, (d) is the integration
-formula over `U(J)(E⁺)\U(J)(𝔸_{E⁺})` for the quotient measure with `vol(x_fK₀x_f⁻¹) = 1` and mass one on
+groups of AdelicAlgebraicGroups §3.4 (Adelic reduction and arithmetic quotients). Through 8.2 (a), (d) is the
+integration formula over `U(J)(E⁺)\U(J)(𝔸_{E⁺})` for the quotient measure with `vol(x_fK₀x_f⁻¹) = 1` and mass one on
 `U(J)(E⁺ ⊗_ℚ ℝ) = θ_V(U(n)^Φ)`, and `mass(n)` is the mass of the definite unitary group `U(1_n)` at the level `K₀`.
 
 *Needs:* 1.1, 1.4, 1.5, 3.1, 3.2, 4.2, 4.3; AdelicAlgebraicGroups §3.4 (anisotropic groups have compact quotients,
@@ -1056,8 +1198,11 @@ Let `E` be a CM field and `V` a space with an adelic frame of signs `s`.
   integrable, `|e(x)|·‖x‖^B` is bounded, and `α ∗ e = e` for some continuous compactly supported `α`.
 - For `e` on `G_∞(s)`, a *form of type `e`* is a bounded automorphic `F` with `R(e)F = F` when `e` is integrable.
   `𝒜(V, e)` is the space of forms of type `e`, with the *Petersson product*
-  `⟨F, F′⟩ = ∫_{Γ_V\G} conj F(g)·F′(g) dg` (1.1) and the action of `G_f` by right translation; `𝒜(V, e, K)` is the
-  subspace of forms of level `K`.
+  `⟨F, F′⟩ = ∫_{Γ_V\G} conj F(g)·F′(g) dg`, the integral against the quotient measure (3.1), defined when
+  `conj F·F′` is integrable over `Γ_V\G(s)`, and the action of `G_f` by right translation. On square-integrable
+  functions it is the inner product of `L²(Γ_V\G(s))`, on which right translation by `G(s)` is unitary, the quotient
+  measure being right invariant (1.1 (d), 4.3 (c)); the forms of type `e` are square-integrable, being bounded on a
+  quotient of finite volume. `𝒜(V, e, K)` is the subspace of forms of level `K`.
 - For a doubled parameter `l = (l_w)_w` (one `l_w ∈ ℤ^n` for each infinite place, read for the signs `s`), the
   *discrete-series kernel* is `e_l(x) = ∏_w d(l_w)·conj c_{l_w}(x_w)`, with the coefficient `c_λ` and formal degree
   `d(λ)` of HolomorphicDiscreteSeriesOfUnitaryGroups §4.1 (d); *forms of parameter `l`* are forms of type `e_l`.
@@ -1070,9 +1215,8 @@ ArithmeticLocallySymmetricSpaces ALS.F.6, of level `θ_V(K)`, namely the image o
 parameter `l_w/2`, under a `(𝔤, K_∞)`-homomorphism into the cusp forms:
 `𝒜(V, e_l, K) ≅ Hom_{(𝔤,K_∞)}(π_l^{K_∞-fin}, 𝒜_0(U(J))^{θ_V(K)})`, and as a module over the Hecke algebra
 `𝒜(V, e_l, K) ≅ ⊕_Π (Π_f^{θ_V(K)})^{⊕m_cusp(Π)}` over the cuspidal automorphic representations `Π` of `U(J)` with
-`Π_∞ ≅ π_l^{K_∞-fin}` (8.5 (c), (d)). The Petersson product is the `L²` inner product for the quotient measure (8.1
-(b)), and for left `Γ_V`-invariant functions moderate growth and rapid decay are moderate growth in the sense of
-ALS.F.6 and rapid decay on Siegel sets (8.3 (d)).
+`Π_∞ ≅ π_l^{K_∞-fin}` (8.5 (c), (d)). For left `Γ_V`-invariant functions moderate growth and rapid decay are moderate
+growth in the sense of ALS.F.6 and rapid decay on Siegel sets (8.3 (d)).
 
 [ShortProof], `Lib/Adelic/AutomorphicForms/Basic.lean` (`New.Space.IsAutomorphic`, `New.realConv`, `New.typeKernel`,
 `New.Space.IsForm`, `New.Space.petersson`, `New.Space.Form`, `New.Space.formRep`, `New.Space.rapidFunctions`);
@@ -1150,12 +1294,13 @@ left invariant under `Γ_W ∩ N_a`, then `∫_{(Γ_W∩N_a)\N_a} F(g·v·(y, 1)
 
 **In standard terms.** Let `W = (J_W, x_W)` and `a = x_W⁻¹X` with `X ∈ M_n(E)` of rank at least one and `X*J_WX = 0`.
 Through `θ_W` (8.2), `N_a` is the unipotent radical of the stabiliser in `U(J_W)` of the column span of `X`, a proper
-maximal parabolic subgroup over `E⁺`, and for `g = 1` and `F` left `Γ_W`-invariant the integral in (a) is, by 8.1, a
-positive multiple of the constant term of `F∘θ_W⁻¹` along that parabolic subgroup at `θ_W((y, 1))`
-(ArithmeticLocallySymmetricSpaces ALS.F.6). So for `e = e_l` with every `l_w` of gap `500n³`, (a), applied to a
-bounded continuous left `Γ_W`-invariant function fixed by `R(e_l)` and to its right translates by `G_f`, says that its
-constant terms vanish along all proper maximal parabolic subgroups, the quotients `(Γ_W ∩ N_a)\N_a` being compact for
-rational `X`; 8.5 (a) uses this, through 5.4 (b), to show that the forms of type `e_l` are cusp forms.
+maximal parabolic subgroup over `E⁺`, and for `g = 1` and `F` left `Γ_W`-invariant the integral in (a), which is taken
+against the quotient measure of `(Γ_W ∩ N_a)\N_a` (1.1), is a positive multiple of the constant term of `F∘θ_W⁻¹`
+along that parabolic subgroup at `θ_W((y, 1))` (ArithmeticLocallySymmetricSpaces ALS.F.6). So for `e = e_l` with every
+`l_w` of gap `500n³`, (a), applied to a bounded continuous left `Γ_W`-invariant function fixed by `R(e_l)` and to its
+right translates by `G_f`, says that its constant terms vanish along all proper maximal parabolic subgroups, the
+quotients `(Γ_W ∩ N_a)\N_a` being compact for rational `X`; 8.5 (a) uses this, through 5.4 (b), to show that the forms
+of type `e_l` are cusp forms.
 
 *Needs:* 1.1, 3.1, 5.1; HolomorphicDiscreteSeriesOfUnitaryGroups §6.2 (a), (b) (minimal idempotent kernels kill bounded
 radical-invariant functions; dilations along isotropic columns).
@@ -1389,9 +1534,9 @@ right `K`-invariant. Then `∫_{Γ\G} Φ·φ♮ = (d·[K₀ : K])⁻¹·S_{Γ_f,
 DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5a gives (b), by its integration formula and Schur orthogonality on
 `U(n)^Φ`, and, for the trivial character, (c), as its comparison clause for the unit vector `⟨v⁺, ·⟩` with
 `vol(G_∞K) = [K₀ : K]⁻¹` (4.4 (c)) and `dim W = d`; both through the identification of the automorphic realisation of
-AutomorphicFormsOnReductiveGroups §7.5 with `φ ↦ φ♮` (In standard terms, below) and of the quotient integral of 1.1
-with its quotient
-measure (8.1). Neither section states the explicit map of (a) with its inverse.
+AutomorphicFormsOnReductiveGroups §7.5 with `φ ↦ φ♮` (In standard terms, below) and of the quotient measure of
+`Γ\G` (3.1) with that of `U(1_n)(E⁺)\U(1_n)(𝔸_{E⁺})` (8.2 (a)). Neither section states the explicit map of (a) with
+its inverse.
 
 **In standard terms.** With all signs `+1`, `G_∞ = U(n)^Φ` is compact and `U(1_n)` has no proper parabolic subgroup
 over `E⁺`, so every automorphic form on it is a cusp form; the representation `π_l` of 8.5 is finite-dimensional and,
@@ -1400,7 +1545,7 @@ coefficient `∏_τ c_{l_τ}`, matched with `ζ_l`. So (a) is `φ ↦ T_φ(⟨v�
 8.5 (c), `φ ↦ T_φ` is a Hecke-equivariant linear bijection from the algebraic forms onto
 `Hom_{U(n)^Φ}(ρ^∨, 𝒜(U(1_n)))`, which makes explicit the comparison of AutomorphicFormsOnReductiveGroups §7.5 between
 the algebraic forms of the coefficient representation `ρ` and automorphic forms on `U(1_n)` over `E⁺`, read on `G(1)`
-through 8.2. (c) compares the class-sum pairing with the `L²` inner product for the quotient measure (8.1 (b)).
+through 8.2. (c) compares the class-sum pairing with the `L²` inner product for the quotient measure (5.1).
 
 *Needs:* 1.4, 1.5, 4.4, 5.1, 6.1, 6.2; RepresentationTheory/CompactGroups §4.1 (Schur orthogonality).
 
@@ -1499,13 +1644,13 @@ basis, integral Gram matrix).
 Let `E` be a CM field, `n ≥ 1`.
 
 - A *test function* on a totally disconnected locally compact group is a locally constant compactly supported complex
-  function. For a compact open subgroup `K ⊂ G_f` and `a = ∑ c_b b ∈ ℂ[G_f]`, `a ⋆ 1_K = ∑ c_b 1_{bK}`.
-- For a complex representation `ρ` of a group `G` and a subgroup `K`, the *level algebra* is the subalgebra of the `a ∈ ℂ[G]`
-  with `ρ(a)` preserving the `K`-fixed vectors; the *universal level algebra* `𝔄(K)` is the intersection of the level
-  algebras over all complex representations of `G`. Here *level algebra* names these subalgebras of the group algebra;
-  SmoothRepresentationsOfLocalGroups §SR.1.2 (Level algebras and the double-coset ring) uses the name for the Hecke
-  algebras of `K`-bi-invariant functions and of double cosets, onto which `a ↦ a ⋆ 1_K` maps `𝔄(K)` when `K` is
-  compact and open (8.4 (b)).
+  function. For a level `K`, the *Hecke algebra of level `K`* is `ℋ(G_f, K) = ℋ(G_f, K; ℂ)` (1.4): its elements are
+  the test functions on `G_f` invariant under `K` on both sides, with the product `(h ∗ h′)(y) = ∑_{zK} h(z)h′(z⁻¹y)`,
+  which is the convolution for the Haar measure of `G_f` that gives `K` volume one, and with unit `1_K`. The right
+  `K`-invariant test functions are the elements of the coset module `ℂ[G_f/K]`, and the coset functions `a ⋆ 1_K` of
+  the `a ∈ ℂ[G_f]` (1.4 (b)). For a right `K`-invariant test function `φ`,
+  `φ^♭(g) = [K : K_φ]⁻¹∑_{k ∈ K/K_φ} φ(k⁻¹g)`, with `K_φ ⊂ K` an open subgroup under which `φ` is left invariant, is
+  an element of `ℋ(G_f, K)`, equal to `φ` when `φ ∈ ℋ(G_f, K)`.
 - For a field `k`, `n ≥ 2` and a subset `∅ ≠ T ⊊ {1, …, n}` with coordinate projector `p_T`, `N_T(k) =
   {1 + p_T Z(1 − p_T) : Z ∈ M_n(k)}`. A test function `φ` on `G_f` is *cuspidal at the split place `w`* if for every such
   `T`, every `t ∈ GL_n(k_w)`, every map `ℓ : M_n(k_w) → GL_n(𝒪_w)` whose reduction is `Z ↦ (1 + p_T Z(1 − p_T))t`, and every
@@ -1520,18 +1665,19 @@ Let `E` be a CM field, `n ≥ 1`.
   in `G(s)` through the frame and `χ_γ` its characteristic polynomial; `J^V(k, φ)` is the case of all polynomials.
 - For `γ ∈ U(J)(E⁺)` with centraliser `Z_γ` in `U(J)(E⁺)` (read in `G(s)` through the frame, a discrete subgroup) and
   a function `k` on `G_∞(s)`, the *orbital integral* is `I_γ(k ⊗ φ) = ∫_{Z_γ\G} (k ⊗ φ)(g⁻¹γg) dg` (1.1).
-- For a level `K`, `𝒜(V, l, K)` is `𝒜(V, e_l, K)` (5.1). `ℂ[G_f]` acts by right translation on `𝒜(V, e_l)`, the
-  forms of parameter `l` of all levels (5.1), and right translation by `g ∈ G_f` maps the forms of level `K` to forms
-  of level `gKg⁻¹`. As `𝒜(V, l, K)` is the space of `K`-fixed vectors of this representation of `G_f`, the elements
-  of its level algebra for `K`, the `a ∈ ℂ[G_f]` whose right translation preserves `𝒜(V, l, K)`, act on
-  `𝒜(V, l, K)`; among them are the elements of `𝔄(K)`, which is contained in every level algebra for `K`.
+- For a level `K`, `𝒜(V, l, K)` is `𝒜(V, e_l, K)` (5.1). For a type `e`, `G_f` acts by right translation on
+  `𝒜(V, e)`, the forms of type `e` of all levels (5.1); right translation by `g ∈ G_f` maps the forms of level `K` to
+  forms of level `gKg⁻¹`, and `𝒜(V, e, K)` is the space of `K`-fixed vectors. Writing `π` for this representation,
+  `ℋ(G_f, K)` acts on `𝒜(V, e, K)`, `h` by `π(h)F = ∑_{gK} h(g)·F(·g)` (1.4 (a)). For a right `K`-invariant test
+  function `φ`, `π(φ)` maps `𝒜(V, e, K)` into `𝒜(V, e)`, and `e_K∘π(φ) = π(φ^♭)` on `𝒜(V, e, K)`, `e_K` the compact
+  mean (1.4); when `π(φ)` preserves `𝒜(V, e, K)` it is `π(φ^♭)` there.
 
-**In standard terms.** For a level `K`, `a ↦ a ⋆ 1_K` maps `𝔄(K)` onto the Hecke algebra `ℋ(G_f, K)` of compactly
-supported `K`-bi-invariant functions, and `a` acts on `K`-fixed vectors as that Hecke function (8.4). A test function
-cuspidal at a split place `w` is a supercusp form at `w` (8.7 (b)). Through 8.1 and 8.2, `J^V(k, φ)` is the integral
-over `U(J)(E⁺)\U(J)(𝔸_{E⁺})`, against the quotient measure, of the kernel of `k ⊗ φ` on the diagonal, written as a sum
-over the rational points of `U(J)` and sorted by characteristic polynomials; for `k = e_l` with every `l_w` of gap
-`513n³` and `φ = a ⋆ 1_K` with `a` as in 8.8, it equals the spectral sum of 8.8 (b).
+**In standard terms.** For a level `K`, `ℋ(G_f, K)` is the Hecke algebra `1_K ∗ H(G_f) ∗ 1_K` of
+SmoothRepresentationsOfLocalGroups §SR.1.2 and, through `θ_V` (8.2), that of the level `θ_V(K)` of
+`U(J)(𝔸_{E⁺,f})`. A test function cuspidal at a split place `w` is a supercusp form at `w` (8.7 (b)). Through 8.2 (a),
+`J^V(k, φ)` is the integral over `U(J)(E⁺)\U(J)(𝔸_{E⁺})`, against the quotient measure, of the kernel of `k ⊗ φ` on
+the diagonal, written as a sum over the rational points of `U(J)` and sorted by characteristic polynomials; for
+`k = e_l` with every `l_w` of gap `513n³` and `φ = h ∈ ℋ(G_f, K)`, it equals the spectral sum of 8.8 (b).
 
 [ShortProof], `Lib/Adelic/TraceFormula/TestFunction.lean` (`New.TestFunction`, `New.convIndicator`, `New.IsCuspidalAt`,
 `New.HasSimpleZero`); `Lib/Adelic/TraceFormula/LevelAlgebra.lean` (`New.levelAlgebra`, `New.levelAction`,
@@ -1552,17 +1698,26 @@ IntegralRepresentationsOfGeneralLinearGroups §5.3 (e) as the vanishing of its c
 the cuspidality of 7.1 at `w_x` is that vanishing read at the place `w_x`.
 
 Let `w_1, …, w_r` be finite places as in 3.9 (c), `c = (c_i)` with `c_i ∈ k_{w_i}[X]`, and suppose `c_x` is an
-irreducible label of degree `n` (monic, irreducible, `c_x(0) ≠ 0`) for some index `x`. Let `e_c ∈ ℂ[∏_i GL_n(k_{w_i})]`
-be the tensor product of the label idempotents, `ẽ_c ∈ ℂ[K₀]` its lift by a section of the reduction supported on the
-places `w_i, w̄_i` (3.9 (c)), and `K(⊥)` the kernel of the reduction. Then for every `b ∈ ℂ[G_f]`, the test function
-`(b·ẽ_c) ⋆ 1_{K(⊥)}` is cuspidal at `w_x`; and the coefficients of `e_c` sum to zero over every coset of `N_T(k_{w_x})`
-(placed at `w_x`) for every proper nonempty `T`.
+irreducible label of degree `n` (monic, irreducible, `c_x(0) ≠ 0`) for some index `x`. Let
+`e_c ∈ ℂ[∏_i GL_n(k_{w_i})]` be the tensor product of the label idempotents, `K(⊥)` the kernel of the reduction `red`
+of 3.9 (c), and `ε_c` the function on `G_f` that is `0` outside `K₀` and whose value at `k ∈ K₀` is the coefficient of
+`red(k)` in `e_c`. Then `ε_c ∈ ℋ(G_f, K(⊥))`, `ε_c` is cuspidal at `w_x`, and so is
+`φ ∗ ε_c = ∑_{zK(⊥)} φ(z)·ε_c(z⁻¹·)` for every right `K(⊥)`-invariant test function `φ`, and so is the product of
+`φ ∗ ε_c` with a locally constant function on `G_f` that is invariant on the right under `ι_{w_x}(GL_n(𝒪_{w_x}))`; and
+the coefficients of `e_c` sum to zero over every coset of `N_T(k_{w_x})` (placed at `w_x`) for every proper nonempty
+`T`. For a lift `ẽ_c ∈ ℂ[K₀]` of `e_c` by a section of `red` supported on the places `w_i, w̄_i` and `b ∈ ℂ[G_f]`,
+`ẽ_c ⋆ 1_{K(⊥)} = ε_c` and `(b·ẽ_c) ⋆ 1_{K(⊥)} = (b ⋆ 1_{K(⊥)}) ∗ ε_c`.
 
-**In standard terms.** By 8.7 (b), the test functions `(b·ẽ_c) ⋆ 1_{K(⊥)}` are supercusp forms at `w_x`: for every
-`g ∈ G_f`, the function `z ↦ ((b·ẽ_c) ⋆ 1_{K(⊥)})(g·ι_{w_x}(z))` on `GL_n(E_{w_x})` has vanishing integrals along the
-unipotent radicals of all proper parabolic subgroups, after translation on both sides.
+The clause on products follows from the definition of cuspidality at `w_x` (7.1), whose sums run over the points
+`g·ι_{w_x}(ℓ(Z))` with `ℓ(Z) ∈ GL_n(𝒪_{w_x})`. The formal proof states the cuspidality for the test functions
+`(b·ẽ_c) ⋆ 1_{K(⊥)}`, `b ∈ ℂ[G_f]`, which are the `φ ∗ ε_c`.
 
-*Needs:* 3.9, 7.1; IntegralRepresentationsOfGeneralLinearGroups §§4.4, 5.3 (labels, idempotents, cuspidality of `τ_P`).
+**In standard terms.** By 8.7 (b), the test functions `φ ∗ ε_c` are supercusp forms at `w_x`: for every `g ∈ G_f`, the
+function `z ↦ (φ ∗ ε_c)(g·ι_{w_x}(z))` on `GL_n(E_{w_x})` has vanishing integrals along the unipotent radicals of all
+proper parabolic subgroups, after translation on both sides.
+
+*Needs:* 1.4, 3.9, 7.1; IntegralRepresentationsOfGeneralLinearGroups §§4.4, 5.3 (labels, idempotents, cuspidality of
+`τ_P`).
 
 [ShortProof], `Lib/Adelic/TraceFormula/CuspidalType.lean` (`New.isCuspidalAt_convIndicator_tupleIdem`,
 `New.sum_coeff_labelIdem_radicalHom`, `New.sum_coeff_tupleIdem_radicalHom`)
@@ -1687,18 +1842,20 @@ stabiliser of that subspace does not change its characteristic polynomial.
 the diagonal, and the unfolding of the irreducible terms into orbital integrals.
 
 *Method of the formal proof:* (a) is 5.2 (e) for the sum over `Γ_V`, which 7.3 (b) bounds. For (b), each `k_x` lies in
-the finite-dimensional `𝒜(V, e, K)` (5.4 (e)); writing the kernel of `T` through an orthonormal basis of that space and
-integrating it along the diagonal over `Γ_V\G` gives `vol(K)·tr T`, and the same integral is the geometric side. For
-(c), the class of `γ` is indexed by `U(J)(E⁺)` modulo the centraliser, and 1.3 (3) unfolds it. For (d), a cutoff
-(1.1) depending only on the finite component separates the archimedean and the finite variables of `I_γ`.
+the finite-dimensional `𝒜(V, e, K)` (5.4 (e)); writing the kernel of the operator through an orthonormal basis of that
+space and integrating it along the diagonal over `Γ_V\G` gives `vol(K)` times its trace, and the same integral is the
+geometric side. For (c), the class of `γ` is indexed by `U(J)(E⁺)` modulo the centraliser, and 1.3 (3) unfolds it.
+For (d), a cutoff (1.1) depending only on the finite component separates the archimedean and the finite variables of
+`I_γ`.
 
 Let `V` be a space with an adelic frame of signs `s`, `e` a cusp kernel of order `B` on `G_∞(s)`, `K` a level.
 
 (a) If `B > 8n²`, for every `x ∈ G(s)` there is `k_x ∈ 𝒜(V, e, K)` with
 `conj k_x(g) = ∑_{γ∈Γ_V} e((xγg)_∞)·1_K((xγg)_f)`.
 
-(b) If `B ≥ 13n³`, `a ∈ ℂ[G_f]` and `T` is an endomorphism of `𝒜(V, e, K)` acting as `a`, then
-`vol(K)·tr T = J^V(e, a ⋆ 1_K)`.
+(b) If `B ≥ 13n³`, then for every right `K`-invariant test function `φ`,
+`vol(K)·tr(e_K∘π(φ) | 𝒜(V, e, K)) = J^V(e, φ)`; in particular `vol(K)·tr(π(h) | 𝒜(V, e, K)) = J^V(e, h)` for
+`h ∈ ℋ(G_f, K)`.
 
 (c) If `B ≥ 13n³`, `k` is measurable with `|k(z)|·(∏_w ‖z_w‖)^B` bounded, and `γ ∈ U(J)(E⁺)` has irreducible
 characteristic polynomial, then the orbital integrand is integrable over `Z_γ\G`, and the integral over `Γ_V\G` of the
@@ -1708,9 +1865,18 @@ spaces of rank `n` at once are indexed by the orbits of `GL_n(E)` on pairs `(x_f
 
 (d) Let `e = e_l`, and `γ ∈ U(J)(E⁺)` with `x⁻¹γx = g·(t, y)·g⁻¹` for some `g ∈ G(s)`, `t ∈ G_∞(s)` and `y ∈ G_f`. For
 every `β : G_f → [0, ∞]` such that `u ↦ β((g⁻¹u)_f)` is a cutoff (1.1) on `G(s)` for the action of `Z_γ` with the
-counting measure: `I_γ(e_l ⊗ φ) = ∏_w ∫_{U(diag s)} e_{l_w}(h⁻¹t_wh) dh · ∫_{G_f} β(v)·φ(v⁻¹yv) dv`.
+counting measure: `I_γ(e_l ⊗ φ) = ∏_w ∫_{U(diag s)} e_{l_w}(h⁻¹t_wh) dh · ∫_{G_f} β(v)·φ(v⁻¹yv) dv`. The functions
+`β` of this kind are the cutoffs on `G_f`, for the action by left multiplication of the image `Z` of `g⁻¹Z_γg` in
+`G_f`, the projection to `G_f` being injective on `g⁻¹Z_γg` (a rational point with trivial finite component is `1`);
+one exists when `Z` is discrete in `G_f` (1.1 (c)), and the last factor is then the integral
+`∫_{Z\G_f} φ(v⁻¹yv) dv` against the quotient measure (1.1 (g)), `Z` commuting with `y`.
 
-*Needs:* 1.1, 1.3, 3.1, 5.1, 5.2, 5.4, 7.1, 7.3, 7.6.
+The formal proof states (b) for `φ = a ⋆ 1_K` with `a ∈ ℂ[G_f]` whose right translation preserves `𝒜(V, e, K)`, in
+which case `e_K∘π(φ)` is that right translation. The general case follows from it: `e_K∘π(φ) = π(φ^♭)` (7.1), which
+is the right translation by `∑_i φ^♭(g_i)g_i` for representatives `g_i` of the cosets in the support of `φ^♭`
+(1.4 (b)), and `J^V(e, φ^♭) = J^V(e, φ)` by 7.6 (b), `φ^♭` being a mean of conjugates of `φ` under `K`.
+
+*Needs:* 1.1, 1.3, 1.4, 3.1, 5.1, 5.2, 5.4, 7.1, 7.3, 7.6.
 
 [ShortProof], `Lib/Adelic/TraceFormula/OrbitalUnfolding.lean` (`New.Space.exists_kernel_form`,
 `New.Space.partialKernel_convIndicator_eq_sum`, `New.Space.volume_mul_trace_eq`, `New.frameClass`, `New.frameClass_eq_iff`,
@@ -1795,12 +1961,12 @@ frames that differ only in their signs at the real places, with idempotent discr
 a test function cuspidal at a split place with a simple zero at a second place, and the conclusion an equality of
 traces on spaces of forms of a level.
 
-*Method of the formal proof:* by 7.7 (b) `vol(K)·tr T` is the geometric side, a sum over polynomials (7.6 (b)); reducible
-polynomials vanish (7.6 (d)); irreducible ones with a root off the unit circle vanish (7.8); for the others the orbital
-integrals factor (7.7 (d)), the real factors being characters of the compact unitary group at the roots, so that (a)
-holds with a constant `c` that does not see the signs: the classes for different signs are matched by 7.9, which needs
-the product of the signs to be one, available because the number of infinite places is even, and by Landherr's theorem
-(3.3).
+*Method of the formal proof:* by 7.7 (b) `vol(K)` times the trace is the geometric side, a sum over polynomials
+(7.6 (b)); reducible polynomials vanish (7.6 (d)); irreducible ones with a root off the unit circle vanish (7.8); for
+the others the orbital integrals factor (7.7 (d)), the real factors being characters of the compact unitary group at
+the roots, so that (a) holds with a constant `c` that does not see the signs: the classes for different signs are
+matched by 7.9, which needs the product of the signs to be one, available because the number of infinite places is
+even, and by Landherr's theorem (3.3).
 
 Let `E` be a CM field with the 5040 condition and an even number `f` of infinite places, `n ≥ 2`, and `φ` a test function on
 `G_f`.
@@ -1811,17 +1977,21 @@ circle, numbered `z_{w,1}, …, z_{w,n}`, and `B ≥ 13n³`. There is `c ∈ ℂ
 `J^V_{{R}}(e_l, φ) = c·∏_w conj χ_{l_w}(diag(z_{w,1}, …, z_{w,n}))`, `χ_{l_w}` the character of the irreducible
 representation of `U(n)` whose highest weight is the lowest `K`-type of `l_w` for the signs `(1, …, 1)`.
 
-(b) Let `V`, `V′` be spaces with adelic frames of signs `s`, `s′`, and `l` with each `l_w` of gap `500n³ + 10n⁵` for `s` and
-for `s′`. Let `K` be a level, `a ∈ ℂ[G_f]`, `w` a split place and `w′` a finite place, such that `a ⋆ 1_K` is cuspidal at
-`w` and every `g` with `(a ⋆ 1_K)(g) ≠ 0` has a simple zero at `w′`. If `T`, `T′` are endomorphisms of `𝒜(V, l, K)` and
-`𝒜(V′, l, K)` acting as `a`, then `tr T = tr T′`.
+(b) Let `V`, `V′` be spaces with adelic frames of signs `s`, `s′`, and `l` with each `l_w` of gap `500n³ + 10n⁵` for `s`
+and for `s′`. Let `K` be a level, `w` a split place, `w′` a finite place, and `φ` a right `K`-invariant test function
+that is cuspidal at `w` and such that every `g` with `φ(g) ≠ 0` has a simple zero at `w′`. Then `e_K∘π(φ)` has the
+same trace on `𝒜(V, l, K)` and on `𝒜(V′, l, K)`; in particular so does `π(h)`, for every `h ∈ ℋ(G_f, K)` with these
+two properties.
+
+The formal proof states (b) for `φ = a ⋆ 1_K` with `a ∈ ℂ[G_f]` whose right translation preserves `𝒜(V, l, K)` and
+`𝒜(V′, l, K)`.
 
 BaseChangeAndGaloisRepresentationsForUnitaryGroups §13.8a states equal cuspidal multiplicities of inner forms in an odd
 number of variables under other hypotheses (pseudo-coefficients, types, all consecutive gaps `100r⁴`); neither
 statement implies the other as written.
 
-*Needs:* 3.1, 3.3, 5.2, 5.4, 7.1, 7.3, 7.6, 7.7, 7.8, 7.9; HolomorphicDiscreteSeriesOfUnitaryGroups §§7.1, 7.4 (Weyl
-characters, elliptic orbital integrals).
+*Needs:* 1.4, 3.1, 3.3, 5.2, 5.4, 7.1, 7.3, 7.6, 7.7, 7.8, 7.9; HolomorphicDiscreteSeriesOfUnitaryGroups §§7.1, 7.4
+(Weyl characters, elliptic orbital integrals).
 
 [ShortProof], `Lib/Adelic/TraceFormula/TraceComparison.lean` (`New.Space.exists_geometricSide_singleton_eq`,
 `New.trace_comparison`)
@@ -1845,8 +2015,9 @@ of `GL_n(k_w)` (the compact mean of 1.4 for `GL_n(𝒪_w)`).
 
 (b) If `ρ` is unitary, `⟨T⁺x, y⟩ = ⟨x, T⁻y⟩` for `x, y ∈ ρ^J`.
 
-(c) For `m ≥ 1`, the `m`-th power of the group-algebra element of `T⁺` is a combination of `g` such that `gk` has a simple
-zero at `w` for every `k ∈ J`.
+(c) For `m ≥ 1`, every element of the support of the `m`-th power, in `ℋ(GL_n(E_w), J; ℂ)` (1.4), of the indicator
+of `J·diag(ϖ_w, 1, …, 1)·J` has a simple zero at `w`. For representatives `b_i` of the cosets of this double coset,
+that support is the union of the cosets `b_{i_1}⋯b_{i_m}J`.
 
 *Needs:* 1.4, 7.1.
 
@@ -1868,7 +2039,11 @@ the traces of its positive powers fix its characteristic polynomial; its degree 
 gives `|det T⁺|`, hence `r_α`. Then `tr(Ae)` is the sum of `α·r_α` over the `α ≠ 0`. The last sentence of (a) is the
 same argument for the traces of `A^l`, which give the dimensions of the `M_α`, the multiplicities of the roots. (b) is
 (a) for the relation of 7.11 (a) on the fixed vectors of the cut level, with `e = e_sph` the projector onto the vectors
-fixed by the maximal level at `v`; (c) is bookkeeping of supports at `v`.
+fixed by the maximal level at `v`; (c) is bookkeeping of supports at `v`. Here `K = ι_v(GL_n(𝒪_v)) × K^{(v)}` and
+`K′ = ι_v(J) × K^{(v)}`, `K^{(v)}` the elements of `K` trivial at `v`, `v̄`. The formal proof writes `h` as the coset
+function of an `a ∈ 𝔄(G_f, K)` (1.4 (b)) that is a combination of elements with components at `v` in `GL_n(𝒪_v)`,
+and `h′` as the coset function, for `K′`, of the element `a′` obtained from `a` by removing the components at `v` and
+`v̄`; the operator `(T⁺)^{m+1}(a′)^{l+1}` there is that of `(t⁺)^{m+1} ∗ (h′)^{l+1}`.
 
 (a) Let `M` be a finite-dimensional complex inner product space, `T⁺`, `T⁻ = (T⁺)*`, `e` an idempotent and `A` an
 operator commuting with `T⁺` and `T⁻`, with `T⁺T⁻ = d(1 + c·e)` for real `d, c > 0`. For two such systems on `M` and
@@ -1877,15 +2052,17 @@ traces of all powers of an operator determine its characteristic polynomial.
 
 (b) Let `ρ`, `ρ′` be unitary representations of `G_f`, `v` a split place, `K` a level containing `ι_v(GL_n(𝒪_v))`, and
 `K′ = {g ∈ K : g_v ∈ J}` with `J` the stabiliser of the line of `e_i` modulo `ϖ_v` (7.11), with `ρ^{K′}`, `ρ′^{K′}`
-finite-dimensional. Let `a ∈ 𝔄(K)` be a combination of elements whose component at `v` lies in `GL_n(𝒪_v)`, and `a′` the
-element obtained from `a` by removing the components at `v` and `v̄`. If `(T⁺)^{m+1}(a′)^{l+1}` has the same trace on
-`ρ^{K′}` and on `ρ′^{K′}` for all `l, m ≥ 0`, then `a` has the same trace on `ρ^K` and on `ρ′^K`.
+finite-dimensional. Let `h ∈ ℋ(G_f, K)` vanish outside `{g : g_v ∈ GL_n(𝒪_v)}`, let `h′` be the function equal to `h`
+on `{g : g_v ∈ J}` and to `0` elsewhere, an element of `ℋ(G_f, K′)`, and `t⁺ ∈ ℋ(G_f, K′)` the indicator of
+`K′·ι_v(diag(ϖ_v, 1, …, 1))·K′` (with `ϖ_v` in the `i`-th position), whose operator on `K′`-fixed vectors is the `T⁺`
+of 7.11 through `ι_v`. If `(t⁺)^{m+1} ∗ (h′)^{l+1}` has the same trace on `ρ^{K′}` and on `ρ′^{K′}` for all
+`l, m ≥ 0`, then `h` has the same trace on `ρ^K` and on `ρ′^K`.
 
-(c) In (b), `a′ ⋆ 1_{K′}` is `a ⋆ 1_K` cut off to the points whose component at `v` lies in `J`; it is cuspidal at a split
-place `w ≠ v, v̄` if `a ⋆ 1_K` is; and a product with a factor at `v` in the span of a set `Σ ⊂ GL_n(E_v)` has its test
-function supported at `v` in `Σ·J`.
+(c) In (b), `h′` is cuspidal at a split place `w ≠ v, v̄` if `h` is, and then so is `t ∗ (h′)^r` for every
+`t ∈ ℋ(G_f, K′)` and `r ≥ 1`; and if `t ∈ ℋ(G_f, K′)` vanishes outside `{g : g_v ∈ Σ·J}` for a set
+`Σ ⊂ GL_n(E_v)`, so does `t ∗ (h′)^r`.
 
-*Needs:* 3.1, 3.2, 7.1, 7.11.
+*Needs:* 1.4, 3.1, 3.2, 7.1, 7.11.
 
 [ShortProof], `Lib/Adelic/TraceFormula/LineDeterminant.lean` (`New.charpoly_eq_of_trace_pow_eq`,
 `New.LineRelation.trace_mul_mean_eq`); `Lib/Adelic/TraceFormula/LevelCut.lean` (`New.cutLevel`,
@@ -1898,25 +2075,27 @@ function supported at `v` in `Σ·J`.
 *Origin:* adapted from the comparison of simple trace formulas for inner forms of unitary groups (the works cited at
 7.10): here the comparison of 7.10 for test functions cuspidal at one split place, with no condition at a second place.
 
-*Method of the formal proof:* a split place `v ∉ {w, w̄}` is chosen with `ι_v(GL_n(𝒪_v)) ⊂ K` (6.3 (c)) and with the
-components at `v` of the elements in the support of `a` integral. With the level `K′` of 7.12 (b) at `v`, the operator
-`(T⁺)^{m+1}(a′)^{l+1}` has a test function that is cuspidal at `w` and has a simple zero at `v` on its support (7.12 (c),
-7.11 (c)); 7.10 (b) compares its traces for `V` and `V′`, the spaces of level `K′` being finite-dimensional (5.4 (e)),
-and 7.12 (b) passes back to `K`.
+*Method of the formal proof:* a split place `v ∉ {w, w̄}` is chosen with `ι_v(GL_n(𝒪_v)) ⊂ K` (6.3 (c)) and with `h`
+vanishing outside `{g : g_v ∈ GL_n(𝒪_v)}`, as holds at almost every place, the support of `h` being compact. With the
+level `K′` of 7.12 (b) at `v`, the element `(t⁺)^{m+1} ∗ (h′)^{l+1}` of `ℋ(G_f, K′)` is cuspidal at `w` and has a
+simple zero at `v` on its support (7.12 (c), 7.11 (c)); 7.10 (b) compares its traces for `V` and `V′`, the spaces of
+level `K′` being finite-dimensional (5.4 (e)), and 7.12 (b) passes back to `K`.
 
-Let `E` be a CM field with the 5040 condition and an even number of infinite places, `n ≥ 2`, `V`, `V′` spaces with adelic
-frames of signs `s`, `s′`, and `l` with each `l_w` of gap `500n³ + 10n⁵` for `s` and for `s′`. Let `K` be a level, `a ∈ 𝔄(K)`
-(7.1), and `w` a split place with `a ⋆ 1_K` cuspidal at `w`. If `T`, `T′` are endomorphisms of `𝒜(V, l, K)` and
-`𝒜(V′, l, K)` acting as `a`, then `tr T = tr T′`.
+Let `E` be a CM field with the 5040 condition and an even number of infinite places, `n ≥ 2`, `V`, `V′` spaces with
+adelic frames of signs `s`, `s′`, and `l` with each `l_w` of gap `500n³ + 10n⁵` for `s` and for `s′`. Let `K` be a
+level, `w` a split place and `h ∈ ℋ(G_f, K)` cuspidal at `w`. Then `π(h)` has the same trace on `𝒜(V, l, K)` and on
+`𝒜(V′, l, K)`.
+
+The formal proof states it for an `a ∈ 𝔄(G_f, K)` with `a ⋆ 1_K = h` (1.4 (b)), acting on the two spaces as `π(h)`.
 
 **In standard terms.** By 8.8 (c), the conclusion is the equality
-`∑_Π m_cusp(Π)·tr Π_f(a ⋆ 1_K) = ∑_{Π′} m_cusp(Π′)·tr Π′_f(a ⋆ 1_K)` over the cuspidal automorphic representations of
-the unitary groups `U(J)` and `U(J′)` over `E⁺`, inner forms of each other, whose archimedean components are the
-discrete series `π_l` for the signs `s` and for the signs `s′`, counted with their cuspidal multiplicities, the finite
-parts being read on `G_f` through the frames (8.2). Here `a ⋆ 1_K` ranges over the Hecke functions of level `K` that
-are cuspidal at the split place `w` in the sense of 7.1, which are supercusp forms at `w` (8.4, 8.7).
+`∑_Π m_cusp(Π)·tr Π_f(h) = ∑_{Π′} m_cusp(Π′)·tr Π′_f(h)` over the cuspidal automorphic representations of the unitary
+groups `U(J)` and `U(J′)` over `E⁺`, inner forms of each other, whose archimedean components are the discrete series
+`π_l` for the signs `s` and for the signs `s′`, counted with their cuspidal multiplicities, the finite parts being
+read on `G_f` through the frames (8.2). Here `h` ranges over the elements of the Hecke algebra of level `K` that are
+cuspidal at the split place `w` in the sense of 7.1, which are supercusp forms at `w` (8.7).
 
-*Needs:* 5.2, 5.4, 6.3 (c), 7.1, 7.10, 7.11, 7.12.
+*Needs:* 1.4, 5.2, 5.4, 6.3 (c), 7.1, 7.10, 7.11, 7.12.
 
 [ShortProof], `Lib/Adelic/TraceFormula/CuspidalComparison.lean` (`New.eventually_mem_spanOn_atPlace_mem_localIntGL`,
 `New.exists_auxiliary_place`, `New.trace_eq_of_isCuspidalAt`)
@@ -1924,55 +2103,32 @@ are cuspidal at the split place `w` in the sense of 7.1, which are supercusp for
 ## Layer 8: Comparison with the standard theory
 
 The standard theory is the reference for the objects of this roadmap: the integral against the quotient measure of a
-homogeneous space (8.1), the unitary group of a hermitian space over `E⁺` with its adelic points (8.2), algebraic
-heights and Siegel sets (8.3), the Hecke algebra of a compact open subgroup (8.4), cusp forms with a discrete series
-at infinity (8.5), algebraic modular forms with `p`-adic coefficients (8.6), supercusp forms (8.7), and cuspidal
-automorphic representations with their multiplicities (8.8). This layer states how each object of the route is related
-to its standard counterpart, by an identification or by the implication that holds. The sections of Layers 1–7 that
-other roadmaps use state their results on the standard objects in paragraphs headed **In standard terms**, which rest
-on the sections here. The coefficients `c_λ`, the kernels `e_λ` and the discrete series of the real unitary groups are
-compared with the standard theory in HolomorphicDiscreteSeriesOfUnitaryGroups §§9.3–9.5. [ShortProof] proves none of
-the statements of this layer, and Layers 1–7 do not use them; each section gives a *Proof route:* in place of the
-method of the formal proof.
+homogeneous space (1.1; 8.1 is an index), the unitary group of a hermitian space over `E⁺` with its adelic points
+(8.2), algebraic heights and Siegel sets (8.3), the Hecke algebra of a compact open subgroup (1.4, 7.1; 8.4 is an
+index), cusp forms with a discrete series at infinity (8.5), algebraic modular forms with `p`-adic coefficients (8.6),
+supercusp forms (8.7), and cuspidal automorphic representations with their multiplicities (8.8). This layer states how
+each object of the route is related to its standard counterpart, by an identification or by the implication that
+holds. The sections of Layers 1–7 that other roadmaps use state their results on the standard objects in paragraphs
+headed **In standard terms**, which rest on the sections here. The coefficients `c_λ`, the kernels `e_λ` and the
+discrete series of the real unitary groups are compared with the standard theory in
+HolomorphicDiscreteSeriesOfUnitaryGroups §§9.3–9.5. [ShortProof] proves none of the statements of this layer, and
+Layers 1–7 do not use them; each section that states something gives a *Proof route:* in place of the method of the
+formal proof.
 
 ### 8.1 Quotient integrals by cutoffs and quotient measures
 
-*Origin:* this roadmap's own formulation: the comparison of the quotient integral of 1.1 with the integral against the
-quotient measure of AnalyticNumberTheoryPartII §5.3k, for a closed unimodular subgroup acting by left multiplication
-on a unimodular group.
+Integrals over the quotients of Layers 1–7 are integrals against quotient measures from 1.1 on, and the comparison
+with integration by cutoffs is a statement of that section. This section is an index of it.
 
-*Proof route:* As `G` and `H` are unimodular, `μ` and `ν` are right Haar measures and the modular characters of `G`
-and `H` agree on `H` (both are trivial), so AnalyticNumberTheoryPartII §5.3k gives `μ̄` with
-`∫_G f dμ = ∫_{H\G} (∫_H f(hg) dν(h)) dμ̄(Hg)` for every Borel `f : G → [0, ∞]`. For `f = (F̄∘q)·β` the inner integral
-is `F̄(Hg)·∫_H β(hg) dν(h) = F̄(Hg)`, `β` being a cutoff; this is (a) for `F̄ ≥ 0`. Applied to `|F̄|` it gives the
-equivalence of the two integrability conditions, and applied to the positive and negative parts of the real and
-imaginary parts of `F̄` it gives the equality of the integrals. If `F` is a left `H`-invariant Borel function on `G`
-and `U ⊂ ℂ` is open, `q(F⁻¹(U))` and `q(F⁻¹(ℂ ∖ U))` are disjoint analytic subsets of the Polish space `H\G` with
-union `H\G`, hence Borel by Suslin's theorem; so `F = F̄∘q` with `F̄` Borel. In (b), `vol(H\G)` is (a) for `F̄ = 1`,
-and the identity of 1.1 (d) is (a) for `F̄(Γg) = ∑_{γ∈Γ} f(γg)`, which is the unfolding of §5.3k; `G(s)` is unimodular
-because `Γ_V\G(s)` has finite volume (1.1 (d), 4.3 (c)), so (a) applies to `conj F·F′` for forms `F`, `F′`, and right
-translation preserves `μ̄`.
+(a) The integral by a cutoff of a left `H`-invariant function on `G` is the integral against the quotient measure of
+`H\G`, with the same integrable functions, and every left `H`-invariant Borel function comes from a Borel function on
+`H\G`: 1.1 (g).
 
-Let `G` be a second countable locally compact Hausdorff group that is unimodular, with Haar measure `μ`, and `H ⊂ G` a
-closed unimodular subgroup with Haar measure `ν` (counting measure when `H` is discrete), acting on `G` by left
-multiplication. Let `q : G → H\G` be the quotient map, `μ̄` the right `G`-invariant measure on `H\G` of
-AnalyticNumberTheoryPartII §5.3k for `μ` and `ν`, and `β` a cutoff (1.1) for this action.
+(b) `vol(H\G)` is the total mass of the quotient measure (1.1); for a discrete `Γ ⊂ G` the unfolding identity is 1.1
+(d); and for a space `V` with an adelic frame the Petersson product is the inner product of `L²(Γ_V\G(s))` for the
+quotient measure, on which right translation by `G(s)` is unitary (5.1).
 
-(a) For every Borel `F̄ : H\G → [0, ∞]`, `∫_{H\G} F̄∘q` in the sense of 1.1 equals `∫_{H\G} F̄ dμ̄`. For Borel
-`F̄ : H\G → ℂ`, `F̄∘q` is integrable over `H\G` in the sense of 1.1 if and only if `F̄` is `μ̄`-integrable, and then
-the two integrals are equal. Every left `H`-invariant Borel function on `G` is `F̄∘q` for a Borel `F̄`.
-
-(b) In particular `vol(H\G) = μ̄(H\G)`; for a discrete `Γ ⊂ G`, the identity of 1.1 (d) is the unfolding identity of
-AnalyticNumberTheoryPartII §5.3k; and for a space `V` with an adelic frame, the Petersson product of 5.1 is the inner
-product of `L²(Γ_V\G(s), μ̄)`, on which right translation by `G(s)` is unitary.
-
-The quotient integrals over `Γ_V\G(s)`, over `Z_γ\G(s)` (7.1) and over `(Γ_W ∩ N_a)\N_a` (5.3) are of this kind, these
-groups being unimodular. 1.1 also treats actions that do not come from a subgroup, for which no quotient measure is
-asserted. The measure that the formal proof calls `New.Space.quotMeasure` (4.3) is the measure `βμ` on `G(s)` itself,
-not a measure on the quotient.
-
-*Needs:* 1.1, 4.3, 5.1; AnalyticNumberTheoryPartII §5.3k (Quotient measures and the two quotient conventions); Mathlib
-`MeasureTheory.AnalyticSet.measurableSet_of_compl` (Suslin's theorem).
+*Needs:* 1.1, 5.1.
 
 ### 8.2 Spaces with an adelic frame and unitary groups over `E⁺`
 
@@ -1989,7 +2145,11 @@ subspace topology (Tau Ceti `TauCeti.PointTopology.isClosedEmbedding_comap_of_su
 continuous in the entries, so this is the topology from `M_n(𝔸)`, as for `G(s)` (3.2 (a)). `Γ_V` is the image of
 `U(J)(E⁺)` by its definition (3.1). `K₀` is the stabiliser of `Ô^n` in `G_f`; `E^n` is dense in `𝔸_f^n`
 (`IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`), so `Λ_V = E^n ∩ x_fÔ^n` is dense in the open set `x_fÔ^n`.
-Haar measures and quotient integrals are transported along `θ_V`, and 8.1 applies on both sides. (b) The conjugation
+An isomorphism of topological groups carries Haar measures to Haar measures and discrete subgroups to discrete
+subgroups, hence quotient measures to quotient measures (1.1). `U(J)` is connected reductive without nontrivial
+character over `E⁺` (proof route of 4.3 (c)), so its split centre is trivial and the measure that
+AdelicAlgebraicGroups §2.3 induces on `U(J)(𝔸_{E⁺})^1 = U(J)(𝔸_{E⁺})` is the Haar measure itself; its measure on the
+automorphic quotient is then the quotient measure for counting measure on `U(J)(E⁺)`. (b) The conjugation
 of `E ⊗_{E⁺} E⁺_v = E_w × E_{w̄}` exchanges the two factors, so the equation `h*Jh = J` read at `w` expresses the
 component `h_{w̄}` through `h_w`; the projection is therefore a continuous bijective homomorphism with continuous
 inverse. The component of `xι_w(h)x⁻¹` at `w` is `x_whx_w⁻¹` by the definition of `ι_w` (3.1). (c) If `(J, x)` is a
@@ -2017,9 +2177,10 @@ Its adelic points `U(J)(𝔸_{E⁺})`, with the topology of AdelicAlgebraicGroup
 topological groups from `G(s)` onto `U(J)(𝔸_{E⁺})`. It carries `Γ_V` onto `U(J)(E⁺)`, `G_∞(s)` onto `U(J)(E⁺ ⊗_ℚ ℝ)`,
 the compact group `K_∞` of 3.6 onto a maximal compact subgroup of it, `G_f` onto `U(J)(𝔸_{E⁺,f})`, `K₀` onto the
 stabiliser in `U(J)(𝔸_{E⁺,f})` of the `Ô`-lattice `x_fÔ^n`, which is the closure of `Λ_V` in `𝔸_f^n`, and the levels
-onto the open subgroups of that stabiliser. It carries the Haar measure of 3.1 to a Haar measure of `U(J)(𝔸_{E⁺})`
-and, through 8.1, the integral over `Γ_V\G(s)` of 1.1 to the integral over `U(J)(E⁺)\U(J)(𝔸_{E⁺})` against the
-quotient measure of that Haar measure and of counting measure on `U(J)(E⁺)`.
+onto the open subgroups of that stabiliser. It carries the Haar measure of 3.1 to a Haar measure of `U(J)(𝔸_{E⁺})`,
+and the quotient measure of `Γ_V\G(s)` (3.1) to the quotient measure of `U(J)(E⁺)\U(J)(𝔸_{E⁺})` for that Haar measure
+and counting measure on `U(J)(E⁺)`, which is the measure on the automorphic quotient of AdelicAlgebraicGroups §2.3
+attached to it (`U(J)` has no nontrivial character over `E⁺`, so `U(J)(𝔸_{E⁺})^1 = U(J)(𝔸_{E⁺})`).
 
 (b) At a split finite place `w`, above the place `v` of `E⁺`, the projection of
 `U(J)(E⁺_v) ⊂ GL_n(E_w) × GL_n(E_{w̄})` to `GL_n(E_w)` is an isomorphism of topological groups, and `θ_V(ι_w(h))` is
@@ -2034,9 +2195,10 @@ So the unitary groups of Layers 3–7 are those of the hermitian spaces over `E`
 all real places, each with a chosen frame; a hermitian space over `E` that is not isometric to the standard form at
 some finite place, or that has different signatures at two real places, has no adelic frame.
 
-*Needs:* 2.1, 3.1, 3.2, 3.6, 8.1; HermitianFormsAndLattices §0.1 (The group schemes `U(V)`, `SU(V)` and `U(1)`);
+*Needs:* 1.1, 2.1, 3.1, 3.2, 3.6, 4.3; HermitianFormsAndLattices §0.1 (The group schemes `U(V)`, `SU(V)` and `U(1)`);
 HermitianFormsAndLattices §2.2 (Archimedean places); AdelicAlgebraicGroups §1.1 (Affine points and integral models);
-AdelicAlgebraicGroups §1.4 (Restriction of scalars and concrete groups); Tau Ceti
+AdelicAlgebraicGroups §1.4 (Restriction of scalars and concrete groups); AdelicAlgebraicGroups §2.3 (Rational
+quotients); Tau Ceti
 `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`; Tau Ceti
 `IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`; Tau Ceti `TauCeti.map_normUnits_unitFiltration`.
 
@@ -2104,54 +2266,15 @@ finite set (AdelicAlgebraicGroups §3.5).
 quotients); AdelicAlgebraicGroups §3.5 (Algebraic heights); ArithmeticLocallySymmetricSpaces ALS.F.6 (Automorphic
 forms, constant terms and cusp forms).
 
-### 8.4 Hecke operators, level algebras and the Hecke algebra
+### 8.4 Hecke operators and the Hecke algebra
 
-*Origin:* this roadmap's own formulation: the comparison of the level algebras of 7.1 and the Hecke operators of 1.4
-with the convolution algebra of compactly supported bi-invariant functions and the double-coset ring of
-SmoothRepresentationsOfLocalGroups §SR.1.2, acting on invariants as in AutomorphicFormsOnReductiveGroups §0.6;
-AbelianSchemesWithThetaStructuresAndTheirCohomology §10.5 states the same comparison for the group-ring Hecke algebra
-of that roadmap.
-
-*Proof route:* (a) In the representation of `G` on the finitely supported functions on `G/K` by left translation, the
-point mass `δ_K` at the coset `K` is `K`-fixed and `a` sends it to `a ⋆ 1_K`, read as a function on `G/K`; so
-`a ∈ 𝔄(K)` forces `a ⋆ 1_K` to be left `K`-invariant, and `a` acts by `0` on all `K`-fixed vectors only if
-`a ⋆ 1_K = 0`. Conversely, for `v ∈ W^K`, `π(a)v = ∑_b c_bπ(b)v` depends only on the cosets `bK`, so it equals
-`∑_{gK}(a ⋆ 1_K)(g)π(g)v`, which is `K`-fixed when `a ⋆ 1_K` is left `K`-invariant. (b) With `vol(K) = 1`,
-`1_{gK} ∗ f = f(g⁻¹·)` for a left `K`-invariant `f`; so `(a ⋆ 1_K) ∗ (b ⋆ 1_K) = (ab) ⋆ 1_K` for `b ∈ 𝔄(K)`, and
-`1 ⋆ 1_K = 1_K`. A compactly supported `K`-bi-invariant `f` is `∑_i f(g_i)1_{g_iK}` over finitely many cosets, the
-image of `∑_i f(g_i)g_i`, which lies in `𝔄(K)` by (a). The kernel is described by (a), and
-`∫ 1_{gK}(y)π(y)v dy = π(g)v` for `v ∈ W^K`. SmoothRepresentationsOfLocalGroups §SR.1.2 identifies `1_K ∗ H(G) ∗ 1_K`
-with the double-coset ring through `1_{KgK} ↦ KgK`, with Shimura's product, and `1_{KgK}` acts on `W^K` by
-`v ↦ ∑_{xK⊂KgK} π(x)v`, which is the operator of `KgK` in AutomorphicFormsOnReductiveGroups §0.6. (c) is (a) and (b)
-for `G = G_f`.
-
-Let `G` be a group, `K ⊂ G` a subgroup, `𝔄(K) ⊂ ℂ[G]` the universal level algebra (7.1), and for
-`a = ∑_b c_b b ∈ ℂ[G]` let `a ⋆ 1_K = ∑_b c_b1_{bK}`, a right `K`-invariant function with finitely many cosets `gK` in
-its support.
-
-(a) `a ∈ 𝔄(K)` if and only if `a ⋆ 1_K` is left `K`-invariant. For such `a`, every complex representation `π` of `G`
-on `W` and every `v ∈ W^K`, `π(a)v = π(a ⋆ 1_K)v`, the Hecke operator of 1.4. An element `a ∈ 𝔄(K)` acts by `0` on
-`W^K` for every complex representation if and only if `a ⋆ 1_K = 0`.
-
-(b) Let `G` be locally profinite, `K` compact and open, `dg` the Haar measure with `vol(K) = 1`, and `ℋ(G, K)` the
-algebra of compactly supported `K`-bi-invariant functions under convolution `(f₁ ∗ f₂)(y) = ∫ f₁(z)f₂(z⁻¹y) dz`, with
-unit `1_K` (the algebra `1_K ∗ H(G) ∗ 1_K` of SmoothRepresentationsOfLocalGroups §SR.1.2). Then `a ↦ a ⋆ 1_K` is a
-surjective homomorphism of unital algebras from `𝔄(K)` onto `ℋ(G, K)`, whose kernel consists of the elements acting by
-`0` on `W^K` for every complex representation. For a smooth representation, `π(a ⋆ 1_K)` on `W^K` is the convolution
-operator `v ↦ ∫ (a ⋆ 1_K)(g)π(g)v dg`; and through the isomorphism `f ↦ ∑_D f(D)·D` of `ℋ(G, K)` onto the double-coset
-ring of `(G, K)` over `ℂ` of SmoothRepresentationsOfLocalGroups §SR.1.2 (with Shimura's product), it is the operator
-of `∑_D (a ⋆ 1_K)(D)·D` on invariants of AutomorphicFormsOnReductiveGroups §0.6, in which `KgK = ⊔_i b_iK` acts by
-`v ↦ ∑_i π(b_i)v`.
-
-(c) For a level `K`, an endomorphism of a space of `K`-fixed vectors of a representation of `G_f` acting as `a ∈ 𝔄(K)`
-(7.7, 7.10, 7.12, 7.13) is the operator of the Hecke function `a ⋆ 1_K ∈ ℋ(G_f, K)`, and every element of `ℋ(G_f, K)`
-is such a Hecke function.
-
-An element of `𝔄(K)` records representatives in the group algebra, which no action on `K`-fixed vectors sees: two
-elements with the same `a ⋆ 1_K` act in the same way on every `W^K`.
-
-*Needs:* 1.4, 7.1; SmoothRepresentationsOfLocalGroups §SR.1.2 (Level algebras and the double-coset ring);
-AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants).
+The Hecke algebra of a level is the standard object in Layers 1–7: `ℋ(G_f, K)` is the double-coset ring of the Hecke
+pair `(K, G_f)` over `ℂ`, written as the algebra of the test functions invariant under `K` on both sides (1.4, 7.1),
+with its action on `K`-fixed vectors (1.4 (a); AutomorphicFormsOnReductiveGroups §0.6).
+SmoothRepresentationsOfLocalGroups §SR.1.2 identifies it with `1_K ∗ H(G_f) ∗ 1_K` for the Haar measure that gives
+`K` volume one, and on a smooth representation the operator of `h` is `v ↦ ∫ h(g)π(g)v dg` for that measure (1.4, In
+standard terms). The description of its elements by representatives in the group algebra, in which the formal proof
+is written, is 1.4 (b). This section states nothing further.
 
 ### 8.5 Forms of parameter `l` and cusp forms with a discrete series at infinity
 
@@ -2188,10 +2311,11 @@ coefficient `c_l` of `ζ_l` (HolomorphicDiscreteSeriesOfUnitaryGroups §9.3 (b),
 the finite-dimensional lowest `K_∞`-type. Through `θ_V`, the stabiliser in `U(J)` of a nonzero rational isotropic
 subspace `A` is a proper maximal parabolic subgroup over `E⁺`, every proper maximal parabolic subgroup is of this
 form, and its unipotent radical consists of the elements fixing `A` pointwise and acting trivially on `A^⊥/A`, which
-is the group `N_X` of 5.3 and 5.4 for `X` spanning `A`. With 8.1, 5.4 (b) is therefore the vanishing of the constant
-terms of `F∘θ_V⁻¹` along all proper maximal parabolic subgroups, which is cuspidality in the sense of
-ArithmeticLocallySymmetricSpaces ALS.F.6. Step 3, (b). By 8.1 and 8.2, `L²(Γ_V\G(s))` for the quotient integral of 1.1
-is `L²(U(J)(E⁺)\U(J)(𝔸_{E⁺}))`, a unitary representation of `G(s)`, and its cuspidal subspace and the `K_V`-fixed
+is the group `N_X` of 5.3 and 5.4 for `X` spanning `A`. So 5.4 (b), whose integrals are taken against the quotient
+measures of the compact quotients `(Γ_{V·g} ∩ N_X)\N_X` (1.1), is the vanishing of the constant terms of `F∘θ_V⁻¹`
+along all proper maximal parabolic subgroups, which is cuspidality in the sense of ArithmeticLocallySymmetricSpaces
+ALS.F.6. Step 3, (b). By 8.2 (a), `L²(Γ_V\G(s))` (5.1) is `L²(U(J)(E⁺)\U(J)(𝔸_{E⁺}))`, a unitary representation of
+`G(s)`, and its cuspidal subspace and the `K_V`-fixed
 vectors of that subspace are stable under `G_∞(s)`. A form `F` of type `e_l` is bounded and cuspidal (a), hence lies
 there (finite volume, 4.3 (c)), and is fixed by `R(e_l)`, whose action on bounded continuous functions is the integral
 of 5.1; Step 1 gives `T` with `T(ζ_l) = F`. Conversely `T(ζ_l)` is fixed by `R(e_l)` and is a smooth, `K_∞`-finite
@@ -2207,13 +2331,13 @@ is (Step 1); so it is fixed by `R(e_l)` (Step 1), it is `T(ζ_l)` for some `T` b
 restriction of `T` on the generator `ζ_l`, hence everywhere. As `ζ_l` generates `π_l^{K_∞-fin}` and right translation
 by `G_f` commutes with the action of `(𝔤, K_∞)`, a map `S` takes values in the cusp forms fixed by `θ_V(H)`, for an
 open subgroup `H` of `G_f`, exactly when `S(ζ_l)` is fixed by `θ_V(H)`; so the bijection at the level `gKg⁻¹ ∩ K₀`
-restricts to the bijection at `gKg⁻¹`. As `θ_V` is a homomorphism, `φ(·θ_V(g))∘θ_V = (φ∘θ_V)(·g)` for every function
-`φ` on `U(J)(𝔸_{E⁺})`; with `φ = S(ζ_l)` this is the commutation with translation by `g`. For `a = ∑_b c_b b`, the
-bijections at `K` and at the `bKb⁻¹` are restrictions of the bijection at the level `K′ = K ∩ ⋂_b bKb⁻¹`; summing the
-commutation over `b`, the bijection at `K′` sends `a∘S` to the right translate of `S(ζ_l)∘θ_V` by `a`, and when that
-translate lies in `𝒜(V, e_l, K)`, injectivity at `K′` puts `a∘S` among the maps into `𝒜_0(U(J))^{K_V}`. Elements of
-`𝔄(K)` preserve the `K`-fixed vectors of every complex representation of `G_f`, and the operators of `ℋ(G_f, K)` on
-`K`-fixed vectors are those of the elements of `𝔄(K)` (8.4 (a), (c)). Step 5, (d). By
+restricts to the bijection at `gKg⁻¹`. As `θ_V` is a homomorphism, `f(·θ_V(g))∘θ_V = (f∘θ_V)(·g)` for every function
+`f` on `U(J)(𝔸_{E⁺})`; with `f = S(ζ_l)` this is the commutation with translation by `g`. For
+`φ = ∑_b c_b1_{bK}`, `b` running over representatives of the cosets in its support, the bijections at `K` and at the
+`bKb⁻¹` are restrictions of the bijection at the level `K′ = K ∩ ⋂_b bKb⁻¹`; summing the commutation over `b`, the
+bijection at `K′` sends `π(φ)∘S = ∑_b c_b·(b∘S)` to `π(φ)(S(ζ_l)∘θ_V)`, and when that lies in `𝒜(V, e_l, K)`,
+injectivity at `K′` puts `π(φ)∘S` among the maps into `𝒜_0(U(J))^{K_V}`. The operator of `h ∈ ℋ(G_f, K)` is `π(φ)`
+for `φ = h`, and it preserves the `K`-fixed vectors of every representation of `G_f` (1.4). Step 5, (d). By
 AutomorphicFormsOnReductiveGroups §4.2, `𝒜_0(U(J))` (the split centre `A_∞` of `U(J)` is trivial) is a direct sum of
 subspaces stable under `(𝔤, K_∞)` and `G_f` that are copies of the cuspidal automorphic representations
 `Π ≅ Π_∞ ⊗ Π_f`, each with multiplicity `m_cusp(Π)`; its `K_V`-fixed vectors are the sum of the copies of
@@ -2252,9 +2376,9 @@ same holds with `gKg⁻¹`, `g ∈ G_f`, in place of `K`, `𝒜(V, e_l, gKg⁻¹
 `G_f` act on `𝒜_0(U(J))` by right translation through `θ_V`, and on the maps `S` by composition. For `g ∈ G_f`, right
 translation by `g` maps `𝒜(V, e_l, K)` onto `𝒜(V, e_l, gKg⁻¹)` and `𝒜_0(U(J))^{K_V}` onto `𝒜_0(U(J))^{θ_V(gKg⁻¹)}`,
 and the bijections at `K` and at `gKg⁻¹` commute with translation by `g`: `(g∘S)(ζ_l)∘θ_V = (S(ζ_l)∘θ_V)(·g)`.
-Hence, for `a ∈ ℂ[G_f]` whose right translation preserves `𝒜(V, e_l, K)`, composition with `a` preserves the maps
-into `𝒜_0(U(J))^{K_V}`, and the bijection at `K` commutes with `a`; in particular it commutes with the actions of
-`𝔄(K)` and of `ℋ(G_f, K)` on `K`-fixed vectors (8.4), and it is an isomorphism of `ℋ(G_f, K)`-modules.
+Hence, for a right `K`-invariant test function `φ` whose operator `π(φ)` (7.1) preserves `𝒜(V, e_l, K)`, composition
+with `π(φ)` preserves the maps into `𝒜_0(U(J))^{K_V}`, and the bijection at `K` commutes with `π(φ)`; in particular it
+commutes with the action of `ℋ(G_f, K)` (1.4 (a)), and it is an isomorphism of `ℋ(G_f, K)`-modules.
 
 (d) As a module over `ℋ(G_f, K)`, `𝒜(V, e_l, K) ≅ ⊕_Π (Π_f^{K_V})^{⊕m_cusp(Π)}`, the sum over the isomorphism classes
 of cuspidal automorphic representations `Π ≅ Π_∞ ⊗ Π_f` of `U(J)` with `Π_∞ ≅ π_l^{K_∞-fin}`, `m_cusp(Π)` their
@@ -2266,7 +2390,7 @@ into the cusp forms, and by (d) it is the sum of its components in the copies of
 parameter `l`. With all signs `+1`, `G_∞(s)` is compact, `π_l` is finite-dimensional and `U(J)` has no proper
 parabolic subgroup over `E⁺` (6.4, In standard terms).
 
-*Needs:* 1.1, 3.6, 4.3, 5.1, 5.2, 5.3, 5.4, 8.1, 8.2, 8.4; HolomorphicDiscreteSeriesOfUnitaryGroups §§4.1 (c), 4.2
+*Needs:* 1.1, 1.4, 3.6, 4.3, 5.1, 5.2, 5.3, 5.4, 7.1, 8.2; HolomorphicDiscreteSeriesOfUnitaryGroups §§4.1 (c), 4.2
 (b), 5.2 (d), 5.3 (c), 5.4, 6.1 (a), (e), (f) (parameters and `K`-highest vectors, the Casimir eigenvalue, inversion,
 decay and the `L²` model of `c_λ`, idempotence and rigidity); HolomorphicDiscreteSeriesOfUnitaryGroups §9.3 (a), (b),
 (d) (the discrete series `π_λ` generated by `c_λ` for a large gap, its infinitesimal character and its lowest `K`-type
@@ -2383,36 +2507,40 @@ representations of `U(J)` whose archimedean component is the discrete series of 
 multiplicities.
 
 *Proof route:* (a) The isomorphism of 8.5 (c), (d) comes from the decomposition of `𝒜_0(U(J))` into copies of the `Π`,
-which `G_f` and hence `a` preserve; so `T` acts on `𝒜(V, l, K) ≅ ⊕_Π (Π_f^{K_V})^{⊕m_cusp(Π)}` by the restriction of
-`Π_f(a)` to each `Π_f^{K_V}`, which `Π_f(a)` preserves. With `vol(K) = 1`, `Π_f(a ⋆ 1_K) = Π_f(a)Π_f(1_K)`, and
-`Π_f(1_K)` is the projector onto `Π_f^{K_V}`; so the trace of `Π_f(a ⋆ 1_K)` on `Π_f` is that of `Π_f(a)` on
-`Π_f^{K_V}`. For `a ∈ 𝔄(K)` this is 8.4 (a). The sum is finite by 5.4 (e). (b) is 7.7 (b) for the cusp kernel `e_l` of
-order `13n³` (5.2 (a)), with `vol(K) = [K₀ : K]⁻¹` (4.4 (c)), and (a). (c) is (a) for `V` and for `V′`; on the finite
-adelic points, where both are defined through `G_f`, `θ_{V′}∘θ_V⁻¹` is an isomorphism from those of `U(J)` onto those
-of `U(J′)` (8.2 (a)); the two groups are inner forms of each other.
+which `G_f` and hence `π(h)` preserve; so `π(h)` acts on `𝒜(V, l, K) ≅ ⊕_Π (Π_f^{K_V})^{⊕m_cusp(Π)}` by the operator
+`π(h)` of 1.4 on each `Π_f^{K_V}`. With `vol(K) = 1`, `Π_f(h) = Π_f(h)Π_f(1_K)`, `Π_f(1_K)` is the projector onto
+`Π_f^{K_V}`, and on `Π_f^{K_V}` the operator `Π_f(h)` is `π(h)` of 1.4; so the trace of `Π_f(h)` on `Π_f` is that of
+`π(h)` on `Π_f^{K_V}`. The sum is finite by 5.4 (e). (b) is 7.7 (b) for the cusp kernel `e_l` of order `13n³`
+(5.2 (a)), with `vol(K) = [K₀ : K]⁻¹` (4.4 (c)), and (a). (c) is (a) for `V` and for `V′`; on the finite adelic points,
+where both are defined through `G_f`, `θ_{V′}∘θ_V⁻¹` is an isomorphism from those of `U(J)` onto those of `U(J′)`
+(8.2 (a)); the two groups are inner forms of each other.
 
 Let `V = (J, x)` be a space with an adelic frame of signs `s`, `l` with each `l_w` of gap `500n³` for `s`, `π_l` as in
-8.5, `K` a level, and `a ∈ ℂ[G_f]` such that right translation by `a` preserves `𝒜(V, l, K)` (for instance `a ∈ 𝔄(K)`,
-7.1), with `T` the endomorphism of `𝒜(V, l, K)` acting as `a`. For a cuspidal automorphic representation
-`Π ≅ Π_∞ ⊗ Π_f` of `U(J)` (8.5 (d)), `Π_f` read on `G_f` through `θ_V`, let `Π_f(a ⋆ 1_K) = ∫ (a ⋆ 1_K)(g)Π_f(g) dg`
-(`vol(K) = 1`), an operator of finite rank.
+8.5, `K` a level and `h ∈ ℋ(G_f, K)`, acting on `𝒜(V, l, K)` by `π(h)` (7.1). For a cuspidal automorphic
+representation `Π ≅ Π_∞ ⊗ Π_f` of `U(J)` (8.5 (d)), `Π_f` read on `G_f` through `θ_V`, let
+`Π_f(h) = ∫ h(g)Π_f(g) dg` (`vol(K) = 1`), an operator of finite rank.
 
-(a) `tr T = ∑_Π m_cusp(Π)·tr Π_f(a ⋆ 1_K)`, the sum over the isomorphism classes of cuspidal automorphic
-representations `Π` of `U(J)` with `Π_∞ ≅ π_l^{K_∞-fin}`; only finitely many terms are nonzero.
+(a) `tr π(h) = ∑_Π m_cusp(Π)·tr Π_f(h)`, the sum over the isomorphism classes of cuspidal automorphic representations
+`Π` of `U(J)` with `Π_∞ ≅ π_l^{K_∞-fin}`; only finitely many terms are nonzero.
 
-(b) If each `l_w` has gap `513n³` for `s`, then `J^V(e_l, a ⋆ 1_K) = [K₀ : K]⁻¹·∑_Π m_cusp(Π)·tr Π_f(a ⋆ 1_K)`, the
-sum as in (a): the geometric side of 7.1 equals this spectral sum.
+(b) If each `l_w` has gap `513n³` for `s`, then `J^V(e_l, h) = [K₀ : K]⁻¹·∑_Π m_cusp(Π)·tr Π_f(h)`, the sum as in
+(a): the geometric side of 7.1 equals this spectral sum.
 
-(c) Let `V′ = (J′, x′)`, `s′`, `l`, `K`, `a` and `w` be as in 7.13, or as in 7.10 (b). The conclusion `tr T = tr T′`
-there is equivalent to `∑_Π m_cusp(Π)·tr Π_f(a ⋆ 1_K) = ∑_{Π′} m_cusp(Π′)·tr Π′_f(a ⋆ 1_K)`, the second sum over the
+(c) Let `V′ = (J′, x′)`, `s′`, `l`, `K`, `h` and `w` be as in 7.13, or as in 7.10 (b) with `φ = h ∈ ℋ(G_f, K)`. The
+conclusion there is equivalent to `∑_Π m_cusp(Π)·tr Π_f(h) = ∑_{Π′} m_cusp(Π′)·tr Π′_f(h)`, the second sum over the
 cuspidal automorphic representations `Π′` of `U(J′)` whose archimedean component is `π_l^{K_∞-fin}` for the signs
-`s′`, `Π′_f` read on `G_f` through `θ_{V′}`. In 7.13, `a ∈ 𝔄(K)`, so by 8.4 and 8.7 the functions `a ⋆ 1_K` there are
-the elements of `ℋ(G_f, K)` cuspidal at `w`, and they are supercusp forms at `w`.
+`s′`, `Π′_f` read on `G_f` through `θ_{V′}`. In 7.13, `h` ranges over the elements of `ℋ(G_f, K)` cuspidal at `w`,
+which are supercusp forms at `w` (8.7).
+
+For a right `K`-invariant test function `φ`, (a) and (b) hold with `e_K∘π(φ)` in place of `π(h)` and `Π_f(φ)` in
+place of `Π_f(h)`: `e_K∘π(φ) = π(φ^♭)` (7.1), and `tr Π_f(φ) = tr Π_f(φ^♭)`, as `Π_f(φ) = Π_f(φ)Π_f(1_K)` and
+the convolution `∫ 1_K(z)φ(z⁻¹·) dz`, for `vol(K) = 1`, is `φ^♭`; so (c) holds in the same way for the `φ` of
+7.10 (b).
 
 The equality of (c) concerns these sums, for test functions cuspidal at `w`; it is not asserted for the terms of a
 single `Π`, nor for all of `ℋ(G_f, K)`.
 
-*Needs:* 4.4, 5.2, 5.4, 7.1, 7.7, 7.10, 7.13, 8.2, 8.4, 8.5, 8.7; AutomorphicFormsOnReductiveGroups §4.2 (Cuspidal
+*Needs:* 1.4, 4.4, 5.2, 5.4, 7.1, 7.7, 7.10, 7.13, 8.2, 8.5, 8.7; AutomorphicFormsOnReductiveGroups §4.2 (Cuspidal
 globalization and actual discrete occurrences).
 
 ## Results taken from other roadmaps
@@ -2440,25 +2568,28 @@ globalization and actual discrete occurrences).
   (3.3); its existence half, for lines: its §3.2 (7.9); the local–global principle for representations: its §3.5 (a)
   (3.3); genus, class set and mass: its §5.1 (Genus and class set), §5.5 (Mass) (4.4).
 - Quotient measures on homogeneous spaces and the unfolding identity: AnalyticNumberTheoryPartII §5.3k (Quotient
-  measures and the two quotient conventions) (1.1, 4.3, 8.1).
+  measures and the two quotient conventions) (1.1, 4.3).
 - Adelic points of affine algebraic groups with their topology, restriction of scalars and the general linear group:
   AdelicAlgebraicGroups §1.1 (Affine points and integral models), §1.4 (Restriction of scalars and concrete groups)
   (4.3, 8.2); unimodularity of the adelic points of reductive groups: its §1.5 (Unimodularity and compact open levels)
-  (4.3); the norm-one subgroup: its §2.1 (Characters, logarithms and the split centre) (4.3); rational parabolic
+  (4.3); the norm-one subgroup: its §2.1 (Characters, logarithms and the split centre) (4.3); fundamental domains of
+  countable discrete subgroups, finite covolume and unimodularity, and the measure on the automorphic quotient: its
+  §2.3 (Rational quotients) (1.1, 8.2); rational parabolic
   subgroups and admissible maximal compact subgroups, Siegel sets and their covering, finite volume of arithmetic
   quotients, compactness of the quotients of anisotropic groups, and algebraic heights: its §3.1 (Rational parabolics
   and Iwasawa integration), §3.4 (Adelic reduction and arithmetic quotients), §3.5 (Algebraic heights) (4.3, 4.4, 8.3).
 - Weil's convergence criterion for unitary pairs: ThetaKernelsForUnitaryDualPairs §5.7a (4.3, In standard terms).
 - Automorphic forms, constant terms, cusp forms, their rapid decay and finite dimension, and the cuspidal spectrum:
   ArithmeticLocallySymmetricSpaces ALS.F.6 (Automorphic forms, constant terms and cusp forms) (5.1, 5.4, 8.3, 8.5).
-- Hecke operators on invariants: AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants) (1.4, 8.4);
+- Hecke operators on invariants: AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants) (1.4);
   discrete series: its §2.4 (Temperedness, discrete series and Langlands quotients) (8.5); cuspidal automorphic
   representations and their multiplicities: its §4.2 (Cuspidal globalization and actual discrete occurrences) (8.5,
   8.8); algebraic modular forms with their coefficient action, and their automorphic realisation: its §7.4 (Algebraic
   modular forms with their actual coefficient action), §7.5 (Finite stabilizers, base change and automorphic
   realization) (6.1, 6.4, 8.6).
 - The convolution Hecke algebra of a compact open subgroup and the double-coset ring:
-  SmoothRepresentationsOfLocalGroups §SR.1.2 (Level algebras and the double-coset ring) (1.4, 7.1, 8.4).
+  SmoothRepresentationsOfLocalGroups §SR.1.2 (Level algebras and the double-coset ring) (1.4 and 7.1, In standard
+  terms; 8.4).
 - The Iwasawa decomposition `GL_n(E_w) = P(E_w)GL_n(𝒪_w)` for a parabolic subgroup `P` of `GL_n`:
   ReductiveGroupsPartII RG2.4.4 (Cartan and Iwasawa decompositions) (8.7).
 - The weight representations in the model of products of minors, with the integral Gram matrix, irreducibility, Schur
@@ -2499,6 +2630,18 @@ globalization and actual discrete occurrences).
   adelic points of `U(J) ⊂ Res_{E/E⁺}GL_n` (4.3, 8.2): `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`.
 - An operator commuting with a group commutes with its group algebra, and the group-algebra map is compatible with
   push-forward: `Representation.commute_asAlgebraHom_of_forall_commute`, `MonoidAlgebra.lift_mapDomain`.
+- The Hecke ring of a Hecke pair, its product and its right action on the module of cosets (1.4): `HeckeRing`,
+  `IsHeckeTriple` (Mathlib); `HeckeCosetModule.mul`, `HeckeCosetModule.instRingHeckeRing`, `LeftCosetModule`,
+  `LeftCosetModule.instModuleMulOpposite`, `LeftCosetModule.instFaithfulSMul` (Tau Ceti); the action on the
+  invariants of a representation by sums over the cosets `bK` is not in the library at the pin.
+- Fundamental domains of measure-preserving actions of countable groups, the quotient measure they define and its
+  independence of the domain, the covolume, and the unfolding of an integral over the translates of a domain (1.1):
+  `MeasureTheory.IsFundamentalDomain`, `MeasureTheory.IsFundamentalDomain.quotientMeasure_eq`,
+  `MeasureTheory.QuotientMeasureEqMeasurePreimage`, `MeasureTheory.covolume`,
+  `MeasureTheory.IsFundamentalDomain.lintegral_eq_tsum''`, `QuotientGroup.integral_eq_integral_automorphize`; a
+  measurable fundamental domain of a properly discontinuous action of a countable group:
+  `MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`. The Borel σ-algebra of a Hausdorff
+  second countable quotient of a Polish space is the quotient σ-algebra (1.1 (g)): `Quotient.borelSpace`.
 
 ## References
 

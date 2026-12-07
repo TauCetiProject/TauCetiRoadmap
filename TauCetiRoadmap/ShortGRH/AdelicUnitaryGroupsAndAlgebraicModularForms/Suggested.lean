@@ -28,8 +28,8 @@ which is all that 3.3 (a) uses of `G(s)`. Neither library has `G(s)` with its Ha
 levels, nor the other objects that the remaining headlines need:
 
 * Mahler's criterion and the integral over a definite quotient as a class sum (4.4): they need
-  `G(s)` with its rational points and its height (4.2), the quotient integral by a cutoff (1.1)
-  and the weighted class sums (1.4).
+  `G(s)` with its rational points and its height (4.2), the quotient measure of `Γ_V\G(s)`
+  (1.1, 3.1) and the weighted class sums (1.4).
 * The cuspidality, rapid decay and finite dimension of the forms of a cusp kernel (5.4): they need
   cusp kernels on the real points `G_∞(s)` and the spaces `𝒜(V, e, K)` of forms of a type and a
   level (5.1).
@@ -38,10 +38,13 @@ levels, nor the other objects that the remaining headlines need:
   (IntegralRepresentationsOfGeneralLinearGroups §1.1), their highest vector, and the
   discrete-series kernel `e_l`, whose coefficient `c_λ` is HolomorphicDiscreteSeriesOfUnitaryGroups
   §4.1 (d).
-* The comparison of traces for test functions cuspidal at a split place (7.13): it needs the
-  spaces `𝒜(V, l, K)` of forms of a parameter `l` (5.1, with `e_l` as above), the action of the
-  group algebra of the finite adelic group on the forms of all levels, with the universal level
-  algebra `𝔄(K)` acting on `𝒜(V, l, K)`, and cuspidality at a split place (7.1).
+* The comparison of traces for Hecke functions cuspidal at a split place (7.13): it needs the
+  spaces `𝒜(V, l, K)` of forms of a parameter `l` (5.1, with `e_l` as above), the Hecke algebra
+  `ℋ(G_f, K)` of a level acting on `𝒜(V, l, K)` (1.4, 7.1), and cuspidality at a split place
+  (7.1). Mathlib has the Hecke ring of a Hecke pair (`HeckeRing`, `IsHeckeTriple`) and Tau Ceti
+  its product (`HeckeCosetModule.instRingHeckeRing`) and its module of cosets
+  (`LeftCosetModule`); neither has the finite adelic group `G_f` with its levels, nor the action
+  of a Hecke ring on the invariants of a representation by sums over the cosets `bK`.
 
 Some steps are statable on Mathlib's carriers without these objects, for instance 7.12 (a), on
 operators of finite-dimensional complex inner product spaces; they are not headlines, and no
