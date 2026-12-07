@@ -382,7 +382,7 @@ The API consists of the integral `z`-extension model, its central kernel, its si
 - A central finite cover `SL₂→PGL₂` alone is not a `z`-extension: its kernel `μ₂` is not an induced torus. Passing only to the generic fibre would miss this distinction at `p=2`.
 - Base change of the `GL₂` extension to `ℤ_p` and then `ℚ_p` agrees with direct base change to `ℚ_p`, including the central `G_m` kernel.
 
-*Needs:* `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.1.5 (field `z`-extensions); §RG2.3.7 (Lang's theorem and lifting); §RG2.4.2 (*kottwitz-quotient*); §RG2.4.5 (*kottwitz-rational-surjectivity*); §1.9.
+*Needs:* `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.1.5 (field `z`-extensions); ReductiveGroupsPartII §RG2.3.7 (Lang's theorem and lifting); ReductiveGroupsPartII §RG2.4.2 (*kottwitz-quotient*); ReductiveGroupsPartII §RG2.4.5 (*kottwitz-rational-surjectivity*); §1.9.
 
 ### 1.13 The Kottwitz sign of an inner form
 
