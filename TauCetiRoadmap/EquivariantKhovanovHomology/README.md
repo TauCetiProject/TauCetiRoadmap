@@ -20,7 +20,7 @@ The headline theorems are these.
   `R`, an invariant of the link; it is the base change of the universal complex over `ℤ[h, t]`,
   which is a bounded complex of finite free graded `ℤ[h, t]`-modules (with `h`, `t` of quantum
   degrees `−2`, `−4`), and at `h = t = 0` it is the ordinary Khovanov complex.
-- *Lee's theorem.* If `X² − hX − t = (X − α)(X − β)` with `α − β` a unit of `R`, the homology of an
+- *Lee's theorem.* If `X² − hX − t = (X − α)(X − β)` with `α − β` a unit of `R`, the homology of a
   `c`-component link is free of rank `2^c` over `R`, with a basis indexed by the orientations of
   the link; the generator of the orientation reversing a set `E` of components lies in cochain
   degree `2·lk(E, L ∖ E)`.
@@ -310,17 +310,20 @@ Tau Ceti's `TauCeti.Khovanov.quantumGradedObject`, through Foams §1.4 (KH1).
 
 ### 1.6 The split separable case
 
-For split separable `(R, h, t)` with roots `α, β` (Conventions 6), prove: `e_α`, `e_β` are
-orthogonal idempotents with `e_α + e_β = 1`, `Xe_α = αe_α`, `Xe_β = βe_β`; the map
-`a ↦ (a(α), a(β))` is an algebra isomorphism `A_{h,t} ≅ R × R` (Mathlib's
-`Ideal.quotientInfRingEquivPiQuotient` for the comaximal ideals `(X − α)`, `(X − β)`); and
+For split separable `(R, h, t)` with roots `α, β` (Conventions 6), the facts that `e_α`, `e_β` are
+orthogonal idempotents with `e_α + e_β = 1`, `Xe_α = αe_α`, `Xe_β = βe_β`, that
+`a ↦ (a(α), a(β))` is an algebra isomorphism `A_{h,t} ≅ R × R`, and that
+`ε(e_α) = (α − β)⁻¹`, `ε(e_β) = (β − α)⁻¹`, are the case `N = 2` of EquivariantGlNLinkHomology
+§1.3 (recorded in its §1.4), transported through the identification of §1.1. Prove on the
+`AdjoinRoot` carrier the comultiplication of the idempotents:
 
 ```
-Δ(e_α) = (α − β)·e_α⊗e_α,   Δ(e_β) = (β − α)·e_β⊗e_β,
-ε(e_α) = (α − β)⁻¹,          ε(e_β) = (β − α)⁻¹,   m(e_α⊗e_β) = 0.
+Δ(e_α) = (α − β)·e_α⊗e_α,   Δ(e_β) = (β − α)·e_β⊗e_β,   m(e_α⊗e_β) = 0,
 ```
 
-*Needs:* §1.1; Mathlib `Ideal.quotientInfRingEquivPiQuotient`, `IsCoprime`.
+from `Δ(e_α) = Δ(e_α²) = (e_α⊗e_α)Δ(1)` and `Δ(1) = 1⊗X + X⊗1 − h·1⊗1`.
+
+*Needs:* §1.1; EquivariantGlNLinkHomology §§1.3–1.4.
 
 **Checks.**
 - Bar-Natan's theory, `α = 1`, `β = 0`, over any ring: `e_α = X`, `e_β = 1 − X`, `Δ(X) = X⊗X` and
@@ -349,9 +352,9 @@ factors `i`, `j` and `1` elsewhere. Prove that `A_{h,t}` satisfies all three:
 ### Dependencies
 
 Mathlib: `AdjoinRoot`, power bases, perfect pairings, coalgebras and the Frobenius class, base
-change of coalgebras, graded rings, the Chinese remainder theorem. Tau Ceti: the last-coefficient
-trace on `AdjoinRoot`, the Khovanov coalgebra on the dual numbers with its base change and quantum
-grading, internal gradings. Foams §§0.8, 1.3, 1.4, 2.11; KhovanovHomology §2.7.
+change of coalgebras, graded rings. Tau Ceti: the last-coefficient trace on `AdjoinRoot`, the
+Khovanov coalgebra on the dual numbers with its base change and quantum grading, internal gradings.
+Foams §§0.8, 1.3, 1.4, 2.11; KhovanovHomology §2.7; EquivariantGlNLinkHomology §§1.3–1.4.
 
 ## Layer 2: circle tensors, cubes and complexes over a Frobenius algebra
 
@@ -564,14 +567,23 @@ cube structure and the Frobenius equations.
 - *Orientation reversal* (KhovanovHomology §5.5): reversing all components leaves the complex
   unchanged; reversing one component shifts it by the linking count.
 - *Disjoint union*: `C(D ⊔ D') ≅ C(D) ⊗_R C(D')` with the Koszul signs of KhovanovHomology §5.3.
-- *Connected sum* (KhovanovHomology §§5.10–5.11): the complex is a complex of `A`-modules through
-  the circle at a mark, the action of `X` at a mark is a chain map, its homotopy class is
-  independent of the mark within a component, and
-  `C(D₁) ⊗_A C(D₂)⟨−1⟩ ≅ C(D₁ # D₂)` as complexes of `A`-modules, with the state sign of
-  KhovanovHomology §5.11.
+- *Connected sum* (KhovanovHomology §§5.9–5.11): the complex is a complex of `A`-modules through
+  the circle at a mark, and the action `X_p` of `X` at a mark `p` is a chain map. For a slide of
+  the mark across one crossing, from the arc `p` to the arc `q`, the reverse saddle at that
+  crossing, with the cube signs, is a homotopy `H` with `X_p + X_q − h = dH + Hd`, because `Δ∘m`
+  is multiplication by `X⊗1 + 1⊗X − h` on `A⊗A` and `m∘Δ` is multiplication by `2X − h` on `A`
+  (KhovanovHomology §5.9 at `h = 0`); so the slide replaces the action of `X` by that of `h − X`,
+  up to homotopy. Prove `C(D₁) ⊗_A C(D₂)⟨−1⟩ ≅ C(D₁ # D₂)` as complexes of `A`-modules, with the
+  state sign of KhovanovHomology §5.11.
 
-*Needs:* §§2.3–2.6, 3.3; KhovanovHomology §§5.1, 5.3–5.5, 5.7, 5.10–5.11; Tau Ceti
+*Needs:* §§2.3–2.6, 3.3; KhovanovHomology §§5.1, 5.3–5.5, 5.7, 5.9–5.11; Tau Ceti
 `CategoryTheory.Functor.dualCube`, `TauCeti.PDCode.resolveCrossing`.
+
+**Checks.**
+- The positive kink (§2.3), with `a = X⊗1 − 1⊗X` and `b = X⊗X − hX⊗1 − t·1⊗1` the basis of
+  `H⁰ = ker m`: a mark on the first circle gives `X_p·a = −b`, a mark on the second
+  `X_q·a = b + h·a`, so `(X_p + X_q − h)·a = 0`, whereas `(X_p − X_q)·a = −2b − h·a` is nonzero
+  over `ℤ` even at `h = t = 0`: the action of `X` is not independent of the mark.
 
 ### Examples
 
@@ -579,7 +591,7 @@ cube structure and the Frobenius equations.
 
 ### Dependencies
 
-Layers 1–2. KhovanovHomology §§1.3, 1.8, 2.5–2.8, 3.6–3.7, Layer 4, §§5.1, 5.3–5.5, 5.7, 5.10–5.11,
+Layers 1–2. KhovanovHomology §§1.3, 1.8, 2.5–2.8, 3.6–3.7, Layer 4, §§5.1, 5.3–5.5, 5.7, 5.9–5.11,
 7.3. Foams §§2.12, 4.2. Mathlib: `CategoryTheory.Mat_`, homotopy equivalences.
 
 ## Layer 4: movies and cobordism maps
@@ -654,10 +666,14 @@ of Khovanov homology*, §4, Lemma 4.1 and the computation for a single crossing)
 
 For a tangle diagram `T` in a disc with boundary `B`, consider the image of its formal complex
 (KhovanovHomology §3.6) in `Kom(Karoubi(Mat_(Cob_A(B))))` through §3.2. Prove that it is homotopy
-equivalent to a complex with zero differential having one coloured smoothing for each orientation
-of `T`: the oriented smoothing of that orientation, coloured so that the two arcs at every crossing
-receive different colours by the checkerboard rule of §5.3, placed in the cochain degree of the
-oriented smoothing (Bar-Natan–Morrison, §4, Theorem 1.2). Obtain it as the case `N = 2` of
+equivalent to a complex with zero differential having one coloured smoothing for each orientation of
+`T`: the oriented smoothing of that orientation, each of whose arcs and circles receives the colour
+of the region on its right in the checkerboard colouring of the regions of the disc cut along `T`
+that gives the region at the base point of `B` (for a closed diagram, the unbounded region) the
+colour `α`, placed in the cochain degree of the oriented smoothing. The two arcs at every crossing
+then receive different colours, and on a closed diagram this is the canonical colouring of §5.3
+(Bar-Natan–Morrison, §4, Theorem 1.2, for the alternately coloured smoothings, and §5, Proposition
+1.3, for their bijection with orientations by this rule). Obtain it as the case `N = 2` of
 EquivariantGlNLinkHomology §5.2, base changed along `ℤ[h, t] → R`, through the equivalence of
 Bar-Natan's category with the gl(2) foam category over `Λ₂` (GlNLinkHomologyFunctoriality §7.1),
 which extends to Karoubi envelopes and carries the idempotents `e_α`, `e_β` of §1.6 to the
@@ -839,8 +855,26 @@ the filtration induced by §6.1; by Lee's theorem (§5.3 with `α = 1`, `β = 0`
 two. Let `s_min` and `s_max` be the least and greatest filtration degrees of nonzero elements of
 `H`. Prove `s_max = s_min + 2`, that `[s_o]` and `[s_ō]` have filtration degree `s_min`, and that
 one of `[s_o] + [s_ō]`, `[s_o] − [s_ō]` has filtration degree `s_max` (for the crossing-free unknot
-it is the sum `X + (1 − X) = 1`) (Rasmussen, §3, Proposition 3.3, Lemma 3.5 and Corollary 3.6, in
-Bar-Natan's theory). Define Rasmussen's invariant of the diagram, the integer
+it is the sum `X + (1 − X) = 1`).
+
+- When `char F ≠ 2`, the filtered isomorphisms of the independence bullet below carry these
+  statements from Lee's theory `A_{0,1}`, whose differential raises the quantum degree by `0` or
+  `4` only (§6.1), so that its complex splits by quantum degree modulo `4` (Rasmussen, §3,
+  Lemma 3.5, Corollaries 3.6–3.7 and Proposition 3.3, over `ℚ`; the arguments hold over every
+  field in which `2` is a unit). In characteristic two Lee's `X² − 1 = (X + 1)²` is not split
+  separable, every split separable pair has `h ≠ 0` (its discriminant `h² + 4t = h²` is a unit),
+  the jump `2` occurs, and there is no such splitting.
+- When `char F = 2`, the change of variable `X ↦ X + 1` (§1.3 with `a = 1`, `A_{−1,0}` being
+  `A_{1,0}`) induces a filtered involution `I` of `C(D; A_{1,0})` (§2.6) such that `I − id` raises
+  the filtration degree by at least `2`. It exchanges `e_α = X` and `e_β = 1 − X`, hence `[s_o]`
+  and `[s_ō]`, which therefore have the same filtration degree, necessarily `s_min`; and for a
+  cycle `z` of filtration degree `s_min` representing `[s_o]`, `I(z) − z` represents
+  `[s_o] + [s_ō]` and has filtration degree at least `s_min + 2`. Conversely, the action of `X` at
+  a mark (§3.4) is filtered of degree `−2` and sends `[s_o] + [s_ō]` to `[s_o]` or to `[s_ō]`, so
+  `s_max ≤ s_min + 2` (Lipshitz–Sarkar, *A refinement of Rasmussen's s-invariant*,
+  Proposition 2.6).
+
+Define Rasmussen's invariant of the diagram, the integer
 `s^F(D) = s_min + 1`, for every field `F` and every planar oriented code `D` with one component.
 Prove:
 
@@ -862,9 +896,8 @@ Every comparison here is within one field: the roadmap claims no relation betwee
 of different characteristics (the proof in Mackaay–Turner–Vaz, Theorem 4.2, that the invariants
 over `ℚ` and over `F_p` agree is withdrawn in their erratum).
 
-*Needs:* §§5.3, 6.1, 6.4; EquivariantGlNLinkHomology §7.1; GlNLinkHomologyFunctoriality §§9.3–9.4;
-Tau Ceti
-`TauCeti.InternalGrading.supNonTorsionDegree`.
+*Needs:* §§1.3, 1.4, 2.6, 3.4, 5.3, 6.1, 6.4; EquivariantGlNLinkHomology §7.1;
+GlNLinkHomologyFunctoriality §§9.3–9.4; Tau Ceti `TauCeti.InternalGrading.supNonTorsionDegree`.
 
 **Checks.**
 - The crossing-free unknot: `H = A_{1,0}` with classes `X` and `1 − X` of filtration degree `−1`
@@ -935,15 +968,19 @@ filtration degree of `[s_o]` is computed directly. With GeometricTopology §4.3'
 surface, of genus `(n − O + 1)/2`, and GeometricTopology §6.1's `g_s ≤ g`, deduce
 `g_s(K) = g(K) = (n − O + 1)/2` for knots with positive diagrams. With GeometricTopology §4.11's
 presentation of `T(p, q)`, `p, q ≥ 2` coprime, as the closure of `(σ₁ ⋯ σ_{p−1})^q` (Tau Ceti's
-`TauCeti.BraidWord.closure`), prove `s^F(T(p, q)) = (p − 1)(q − 1)` and the Milnor conjecture
-`sliceGenus_torusKnot`,
-`g_s(T(p, q)) = (p − 1)(q − 1)/2` (Rasmussen, Corollary 1; first proved by gauge theory in
-Kronheimer–Mrowka, *Gauge theory for embedded surfaces I*). The library also proves it through `τ`
+`TauCeti.BraidWord.closure`) and its unknottedness when `p` or `q` is `1`, prove
+`s^F(T(p, q)) = (p − 1)(q − 1)` for coprime `p, q ≥ 1`. With §§7.2 and 7.4, `s^F` then has the
+slice-torus bounds of GlNLinkHomologyFunctoriality §9.3: it vanishes on the unknot, changes by at
+most `2g` along a connected genus-`g` cobordism, and takes the value `(p − 1)(q − 1)` on
+`T(p, q)`. That section's deduction of the slice genus of torus knots from these bounds, applied to
+`s^F`, gives the Milnor conjecture `sliceGenus_torusKnot`, `g_s(T(p, q)) = (p − 1)(q − 1)/2` for
+coprime `p, q ≥ 2` (Rasmussen, Corollary 1; first proved by gauge theory in Kronheimer–Mrowka,
+*Gauge theory for embedded surfaces I*). The library also proves it through `τ`
 (CombinatorialHeegaardFloer §§3.7, 3.10) and through every `s_N` (GlNLinkHomologyFunctoriality
 §9.3); the proof here holds over every field `F`.
 
-*Needs:* §§7.1–7.4; GeometricTopology §§4.3, 4.11, 6.1; Tau Ceti `TauCeti.torusKnot`,
-`TauCeti.BraidWord.closure`, `TauCeti.OrientedPDCode.seifertState`.
+*Needs:* §§7.1–7.4; GeometricTopology §§4.3, 4.11, 6.1; GlNLinkHomologyFunctoriality §9.3; Tau Ceti
+`TauCeti.torusKnot`, `TauCeti.BraidWord.closure`, `TauCeti.OrientedPDCode.seifertState`.
 
 **Checks.**
 - The right-handed trefoil `σ₁³`: `n = 3`, `O = 2`, `s = 2`, `g_s = 1`. `T(2, 5)`: `n = 5`,
@@ -989,17 +1026,17 @@ degrees.
 **This roadmap owns** Khovanov homology with coefficients in the rank-two Frobenius extensions
 `A_{h,t}`: their realization on `AdjoinRoot` over every `(R, h, t)` and its identification with
 Foams' equivariant circle algebra, the universal pair, base change, specializations, changes of
-variable, twisting, gradings and the split separable case (Layer 1); circle tensors, edge maps,
-cubes and complexes over a general commutative Frobenius algebra (Layer 2); the evaluation of
-KhovanovHomology's formal complexes by such an algebra, the decorated local category, equivariant
-Reidemeister invariance and the equivariant skein, duality, orientation, disjoint-union and
-connected-sum theorems (Layer 3); equivariant movie maps and the projective cobordism functor
+variable, twisting, gradings and the comultiplication of the split idempotents (Layer 1); circle
+tensors, edge maps, cubes and complexes over a general commutative Frobenius algebra (Layer 2); the
+evaluation of KhovanovHomology's formal complexes by such an algebra, the decorated local category,
+equivariant Reidemeister invariance and the equivariant skein, duality, orientation, disjoint-union
+and connected-sum theorems (Layer 3); equivariant movie maps and the projective cobordism functor
 (Layer 4); Lee's theorem and Lee generators on Khovanov's cube, with the Karoubi-envelope
-degeneration transported from the case `N = 2` of EquivariantGlNLinkHomology (Layer 5); the
-quantum filtration, the Lee spectral sequence and the graded structure of the equivariant homology
-(Layer 6); and Rasmussen's invariant over every field with its invariance, symmetries, additivity,
-cobordism and slice-genus bounds, the positive-knot formula, the Milnor conjecture through `s`,
-and Lee's thinness theorem for alternating diagrams (Layer 7).
+degeneration transported from the case `N = 2` of EquivariantGlNLinkHomology (Layer 5); the quantum
+filtration, the Lee spectral sequence and the graded structure of the equivariant homology (Layer
+6); and Rasmussen's invariant over every field with its invariance, symmetries, additivity,
+cobordism and slice-genus bounds, the positive-knot formula, the Milnor conjecture through `s`, and
+Lee's thinness theorem for alternating diagrams (Layer 7).
 
 GeometricTopology assigns "the Lee deformation of Khovanov homology and Rasmussen's invariant" to
 "GeometricTopology, Part II" (GeometricTopology, Scope and ownership, the bullet on
@@ -1036,18 +1073,21 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
   Bar-Natan monoidal 2-categories `BN_A` (§4.2). Layer 1 here takes the Frobenius structure of
   `A_{h,t}` from §§0.8 and 2.11 and adds what Foams does not plan: the `AdjoinRoot` carrier over an
   arbitrary `(R, h, t)`, the classification of rank-two systems, the changes of variable, twists by
-  units of `A`, the split separable case and the local-relations criterion; §3.2 here takes hom-categories of `BN_A` and builds the functor
-  from KhovanovHomology's formal category into them.
-- The EquivariantGlNLinkHomology roadmap owns gl(N) link homology over `Λ_N` for every rank, its
-  split deformation theorem and generalized Lee theorem (of which §§5.2–5.3 here are the case
-  `N = 2`), the Lee–Gornik spectral sequences and the filtration degrees `j_r` of knots (its §7.1).
-  Rasmussen's invariant over fields of positive characteristic, Lee's thinness theorem and
-  everything on Khovanov's cube are owned here.
+  units of `A`, the comultiplication of the split idempotents and the local-relations criterion;
+  §3.2 here takes hom-categories of `BN_A` and builds the functor from KhovanovHomology's formal
+  category into them.
+- The EquivariantGlNLinkHomology roadmap owns gl(N) link homology over `Λ_N` for every rank, the
+  split decompositions of its circle algebras with their idempotents and traces (its §§1.3–1.4,
+  whose case `N = 2` §1.6 here takes), its split deformation theorem and generalized Lee theorem
+  (of which §§5.2–5.3 here are the case `N = 2`), the Lee–Gornik spectral sequences and the
+  filtration degrees `j_r` of knots (its §7.1). Rasmussen's invariant over fields of positive
+  characteristic, Lee's thinness theorem and everything on Khovanov's cube are owned here.
 - The GlNLinkHomologyFunctoriality roadmap owns sign-fixed `gl₂` functoriality,
   the `gl₂` theory with its `T`-family over `R[T]`, the equivalence of Bar-Natan's category with
   the gl(2) foam category (its §7.1) through which §5.2 here is transported, and the `sl(N)`
-  concordance invariants `s_N` with the comparison `s₂ = s^ℚ` (its §§9.3–9.4); Layer 4 here is the
-  projective functor only.
+  concordance invariants `s_N` with the comparison `s₂ = s^ℚ` (its §§9.3–9.4), and the deduction
+  of the slice genus of torus knots from the slice-torus bounds of any real-valued knot invariant
+  (its §9.3), which §7.5 here applies to `s^F`; Layer 4 here is the projective functor only.
 - [SpectralSequencesAndConvergence](../SpectralSequencesAndConvergence/README.md) owns the spectral
   sequence of a filtered complex and its convergence (Layers 3 and 5).
 - [GeometricTopology](../GeometricTopology/README.md) owns the concordance group, the slice genus
@@ -1056,8 +1096,8 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
   of `δ(D)` in §7.6 with minus the signature is not a target here.
 - [CombinatorialHeegaardFloer](../CombinatorialHeegaardFloer/README.md) owns `τ`, its slice genus
   bound and its proof of the Milnor conjecture (§§3.7, 3.10), which GeometricTopology §4.8.3
-  consumes; §7.5 here is an independent proof through `s^F`, and GlNLinkHomologyFunctoriality §9.3
-  one through `s_N`.
+  consumes; §7.5 here is a proof through `s^F`, and GlNLinkHomologyFunctoriality §9.3 one through
+  `s_N`, both by the deduction from the slice-torus bounds of that section.
 - The identification of `ℤ[h, t]` and `A_U` with the `U(2)`-equivariant cohomology of a point and of
   `CP¹` is equivariant topology and is not a target here; the roadmap uses the algebraic objects.
 
@@ -1079,8 +1119,7 @@ knot cobordisms with the cobordism distance, concordance and the slice genus.
 
 - *Algebra.* `AdjoinRoot`, `AdjoinRoot.powerBasis'`, `AdjoinRoot.root`, `MvPolynomial`,
   `MvPolynomial.aeval`, `Polynomial`, `DualNumber`, `Algebra.TensorProduct`, `AlgEquiv`,
-  `Ideal.quotientInfRingEquivPiQuotient`, `GradedRing`, `SetLike.GradedSMul`, `DirectSum`,
-  `Module.rank`.
+  `GradedRing`, `SetLike.GradedSMul`, `DirectSum`, `Module.rank`.
 - *Coalgebras and pairings.* `Coalgebra`, `Coalgebra.IsFrobenius`, `CoalgEquiv` (`≃ₗc`), the
   base-change coalgebra on `S ⊗[R] A` (`Mathlib.RingTheory.Coalgebra.TensorProduct`),
   `LinearMap.IsPerfPair`.
@@ -1127,11 +1166,11 @@ Conventions 1–3; §§1.2, 1.3, 1.5, 1.8 (transports, move words, cube edges, t
 calculus); §§2.5–2.8 (the formal surface category modulo `S`, `T`, `4Tu`, its grading and additive
 envelope); §§3.3, 3.6, 3.7 (the total complex, formal complexes of tangles, closed evaluation);
 §§4.1, 4.4–4.6 (formal Reidemeister maps, cancellations, invariance for diagrams and smooth links);
-§§5.1, 5.3–5.5, 5.7, 5.10–5.11 (skein sequence, Künneth, mirror, orientation reversal, the action at
-a mark, connected sums); §§7.1, 7.3–7.8 (collared cobordisms and their comparison with Tau Ceti's
-knot cobordisms, the affine chart, movies, the movie presentation, the movie Euler count, the
-formal movie-relation homotopies, the projective functor); §§8.2–8.3 (nesting and orientation bits
-of circles).
+§§5.1, 5.3–5.5, 5.7, 5.9–5.11 (skein sequence, Künneth, mirror, orientation reversal, the action at
+a mark, mark slides, connected sums); §§7.1, 7.3–7.8 (collared cobordisms and their comparison with
+Tau Ceti's knot cobordisms, the affine chart, movies, the movie presentation, the movie Euler count,
+the formal movie-relation homotopies, the projective functor); §§8.2–8.3 (nesting and orientation
+bits of circles).
 
 ### From Foams
 
@@ -1151,7 +1190,9 @@ functoriality), §5.3 (convergence under cohomological boundedness).
 ### From EquivariantGlNLinkHomology
 
 Conventions 2 (the gl(N) grading convention); §1.1 (specializations of `Λ_N`, for the table of
-§1.3); §1.2 (changes of variable); §§5.1–5.3 (idempotent colourings, the splitting of complexes and
+§1.3); §1.2 (changes of variable); §§1.3–1.4 (the evaluation isomorphism `R[x]/(P) ≅ R^Σ` of a
+split separable `P`, its Lagrange idempotents with `x e_λ = λe_λ`, and their traces, at `N = 2`,
+for §1.6); §§5.1–5.3 (idempotent colourings, the splitting of complexes and
 the generalized Lee theorem, for §§5.2–5.3); §6.2 (the Lee–Gornik spectral sequence); §7.1
 (the filtration degrees `j_r`, for §7.1).
 
@@ -1159,7 +1200,8 @@ the generalized Lee theorem, for §§5.2–5.3); §6.2 (the Lee–Gornik spectra
 
 §7.1 (the equivalence of Bar-Natan's category over `ℤ[h, t]` with the gl(2) foam category over
 `Λ₂`, `h = e₁`, `t = −e₂`, for §5.2); §§9.3–9.4 (the invariants `s_N` and the comparison
-`s₂ = s^ℚ` over `ℚ`, for §7.1).
+`s₂ = s^ℚ` over `ℚ`, for §7.1); §9.3 (the slice genus of torus knots for every real-valued knot
+invariant with the slice-torus bounds, for §7.5).
 
 ### From GeometricTopology
 
@@ -1171,8 +1213,8 @@ of its surface), §4.11 (the braid presentation of `T(p, q)`).
 - D. Bar-Natan, *Khovanov's homology for tangles and cobordisms*, Geom. Topol. 9 (2005),
   1443–1499: §§4, 9.3, in the numbering of arXiv:math/0410495v2.
 - D. Bar-Natan, S. Morrison, *The Karoubi envelope and Lee's degeneration of Khovanov homology*,
-  Algebr. Geom. Topol. 6 (2006), 1459–1469: §4, Lemma 4.1, Theorem 1.2, in the numbering of
-  arXiv:math/0606542v3.
+  Algebr. Geom. Topol. 6 (2006), 1459–1469: §§4, 5, Lemma 4.1, Theorem 1.2, Proposition 1.3, in the
+  numbering of arXiv:math/0606542v3.
 - M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), 359–426:
   §2.2 (formulas (13)–(15)), §7, in the numbering of arXiv:math/9908171v2.
 - M. Khovanov, *Link homology and Frobenius extensions*, Fund. Math. 190 (2006), 179–190: the paper
@@ -1188,6 +1230,8 @@ of its surface), §4.11 (the braid presentation of `T(p, q)`).
 - L. Lewark, A. Lobb, *New quantum obstructions to sliceness*, Proc. Lond. Math. Soc. 112 (2016),
   81–114: Theorem 1.2 (the theorem of Mackaay, Turner and Vaz, stated with an `s` that is half of
   Rasmussen's), in the numbering of arXiv:1501.07138v2.
+- R. Lipshitz, S. Sarkar, *A refinement of Rasmussen's s-invariant*, Duke Math. J. 163 (2014),
+  923–952: Proposition 2.6, in the numbering of arXiv:1206.3532v2.
 - M. Mackaay, P. Turner, P. Vaz, *A remark on Rasmussen's invariant of knots*, J. Knot Theory
   Ramifications 16 (2007), 333–344: Propositions 2.3, 3.1, Theorem 4.2, in the numbering of
   arXiv:math/0509692v2, whose erratum (added 29 June 2012) withdraws the proofs of Proposition 3.2
