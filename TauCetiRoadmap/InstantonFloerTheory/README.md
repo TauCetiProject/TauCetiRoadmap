@@ -636,7 +636,7 @@ configuration is not a gluing theorem. Retain the scale, rotation and centre var
 charts whenever the operation uses them. Identify which regularity and compactness theorems control
 each chart.
 
-*Needs:* §§3.1–3.2, 4.1–4.2; HeegaardFloer F0.0 (§2.2, determinant lines and their gluing) and F1
+*Needs:* §§3.1–3.2, 4.1–4.2; HeegaardFloer F0.0 (§2.2, determinant lines and their gluing) and Layer 3
 (Layer 3 there, the Cauchy–Riemann elliptic package; F1.4 its Fredholm, determinant and exact-sequence
 interfaces); GeometricTopology §1.1 (collars) and §1.3 (gluing along the boundary); Donaldson §4.4
 (p. 91); Donaldson–Kronheimer Chapter 7.

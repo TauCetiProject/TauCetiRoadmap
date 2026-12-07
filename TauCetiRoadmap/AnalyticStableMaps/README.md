@@ -87,7 +87,7 @@ Let (Σ, j) be a connected compact smooth Riemann surface without boundary, X a 
 - For a constant map every point is critical and the statement is not applied; the hypothesis of nonconstancy is used in the finiteness proof.
 - For J the standard structure on `ℂⁿ` the localization chart is the whole space and the taming form is the standard one; the localization adds nothing, as it should.
 
-*Needs:* HeegaardFloer F2.2a, F2.3; Tau Ceti `SmoothTwoForm.Tames`.
+*Needs:* HeegaardFloer §4.2, F2.3; Tau Ceti `SmoothTwoForm.Tames`.
 
 ### 0.5 Normalization of a nonconstant closed curve through a simple curve
 
@@ -137,7 +137,7 @@ Let (Σ, j) be a closed connected Riemann surface, X and J as in §0.4 with J sm
 - The cuspidal cubic `u([s : t]) = [s t² : t³ : s³]` in `ℂP²`: in the chart `s = 1` it is `t ↦ (t², t³)`, whose derivative in the coordinate t is `(2t, 3t²) = 2t·(1, (3/2)t)`, so `ord(du; 0) = 1`, `T_u` at 0 is the line `ℂ × 0`, and u is immersed elsewhere (at `t = ∞`, `s ↦ (s, s³)` in the chart `t = 1`). Hence `Z(du) = 1` and `c₁(T_u) = 3`. A definition counting the real order of vanishing of `|du|²` would give 2.
 - For the degree-two cover `ι∘φ` of a line ι, `φ(z) = z²`, the two simple branch points give `Z(du) = 2` and `c₁(T_u) = 4 = c₁(φ*Tℓ)`, the pullback of the degree-two tangent bundle of the line by a degree-two map.
 
-*Needs:* §0.2, §0.4; HeegaardFloer F2.2a; PseudoholomorphicCurveAnalysis §6.2; ComplexKahlerGeometry §4.1–§4.2; CharacteristicClasses C2 item 3, C3; Tau Ceti `IsSubbundleFrameOn`, `IsSubbundleFrameOn.contMDiffOn_coordChangeL`; Wendl 2010, Lemma 3.8 and §3.3; Ivashkovich–Shevchishin 1999 (sources, by locator).
+*Needs:* §0.2, §0.4; HeegaardFloer §4.2; PseudoholomorphicCurveAnalysis §6.2; ComplexKahlerGeometry §4.1–§4.2; CharacteristicClasses C2 item 3, C3; Tau Ceti `IsSubbundleFrameOn`, `IsSubbundleFrameOn.contMDiffOn_coordChangeL`; Wendl 2010, Lemma 3.8 and §3.3; Ivashkovich–Shevchishin 1999 (sources, by locator).
 
 ### 0.7 The generalized normal bundle and the normal Cauchy–Riemann operator
 

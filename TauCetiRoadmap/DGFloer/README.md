@@ -1812,7 +1812,7 @@ every dimension under the standing aspherical and atoroidal hypotheses (Barraud�
 Layer 0 item 1 consumes their oriented product-face fundamental-chain systems. The regular
 analytic loci additionally carry the differentiable charts, tangent-kernel identifications,
 evaluation and action maps and determinant comparisons used in constructing those spaces;
-topological corners alone do not supply that analysis. *Needs:* item 1, HeegaardFloer F0, F1 and
+topological corners alone do not supply that analysis. *Needs:* item 1, HeegaardFloer F0, Layer 3 and
 F2.2–F2.5, Layer 0 item 1.
 
 **Checks.**
@@ -1830,7 +1830,7 @@ F2.2–F2.5, Layer 0 item 1.
 Construct coherent orientations through determinant lines of stabilized Cauchy–Riemann
 operators (HeegaardFloer F1); prove the gluing sign `(−1)^{dim V₂ · ind D₁}` (the source's Lemma
 3.1) and the boundary-orientation comparison on `𝓜(x, z) × 𝓜(z, y)` (Proposition 3.3).
-*Needs:* item 2, HeegaardFloer F1 (determinant lines).
+*Needs:* item 2, HeegaardFloer Layer 3 (determinant lines).
 
 **Checks.**
 - With `dim V₂ = 0` or `ind D₁` even the gluing sign is `+1`.
@@ -2065,7 +2065,7 @@ For an arbitrary symplectomorphism ψ, construct the **linear seam application**
   `LJz = (−4, −4) = −2aJz`, as `LJz = 2bz − 2aJz` predicts, whereas a `C_J` commuting with `J`
   would give `LJz = 0`.
 
-*Needs:* 7.C.0–7.C.1; PseudoholomorphicCurveAnalysis §4.2 and §5.1; HeegaardFloer F0, F1.1–F1.4, F2.2a and F2.2c; Salamon §§2.1–2.7; Floer–Hofer–Salamon Lemma 6.5.
+*Needs:* 7.C.0–7.C.1; PseudoholomorphicCurveAnalysis §4.2 and §5.1; HeegaardFloer F0, F1.1–F1.4, §4.2 and §4.2; Salamon §§2.1–2.7; Floer–Hofer–Salamon Lemma 6.5.
 
 ### 7.C.2a Ordered determinant kernels, count functionals and family conventions
 
@@ -2107,7 +2107,7 @@ Prove the simultaneous Morse/Fredholm realization of this complete system, inclu
   functional, and at `(i, j) = (0, 1)` is `−1`, which with the family factor gives the
   degree-one inverse-homotopy readout `(−1)^{n+1}` stated above.
 
-*Needs:* 7.C.2; 7.C.1a; HeegaardFloer F1 (determinant lines).
+*Needs:* 7.C.2; 7.C.1a; HeegaardFloer Layer 3 (determinant lines).
 
 ### 7.C.2b Raw individual continuation sections
 
@@ -2155,7 +2155,7 @@ Consume HeegaardFloer F2.2a and F2.2c for the two-map unique-continuation and ac
 
 For a supplied domain-parametrized problem with specified variation space, fixed regions, collision strata and face restrictions, group sphere attachments by their actual common structure in the chosen tame or compatible lane. Wherever the structure depends only on t, every equal-t attachment belongs to the same group, including distinct s or domain points. Fixed pole groups use J₀. Free domain attachment points admit independent localized directions only when those directions belong to the supplied variation space. Apply the common-J theorem within a group and prove the resulting conditional combined range and restriction laws. Actual continuation/PSS applications instantiate this theorem after their carriers and strata exist: fixed end/tail groups consume the selected t-families, free groups consume their actual interior directions, and relative true faces consume their previously selected face data. Their collision, matching, smooth-selection and corner laws are construction outputs of those applications. The grouped theorem uses the selected lane’s actual tangent space and coefficient/coercivity bounds; a compatible-only range theorem is not an input to the arbitrary-tame conclusion.
 
-*Needs:* HeegaardFloer F2.2a, F2.2c and F2.6a–d; 7.C.2b(i).
+*Needs:* HeegaardFloer §4.2, §4.2 and F2.6a–d; 7.C.2b(i).
 
 #### 7.C.2b(v) Compact exhaustion within each actual stratum
 
@@ -2718,7 +2718,7 @@ Construct J/K continuation with fixed nondegenerate ends, actual energy/support 
 
 *Needs:* Layer 6 item 1; Layer 7 items 1–2; 7.C.1–7.C.4 and 7.C.6 (cylinder analysis,
 continuation and support, instantiated with the seam); 7.C.2 (the linear seam application and
-the Hamiltonian untwisting); MorseNovikov N1; HeegaardFloer F1 (the relative index and
+the Hamiltonian untwisting); MorseNovikov N1; HeegaardFloer Layer 3 (the relative index and
 determinant); Layer 2 item 1; Lee I §3.1.
 
 ### 7.T Floer–Novikov torsion and its periodic-flow correction
