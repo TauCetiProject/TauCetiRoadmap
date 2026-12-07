@@ -99,7 +99,7 @@ functionals, polarization, finite families and their matrix positivity. For a ri
   `‖R_ξ‖ ≤ 1`, and subtracial iff the left coefficient `x ↦ ⟨xξ,ξ⟩` is dominated by `τ_M`.
 - `φ_ξ` is covariant under unitary equivalence of correspondences.
 
-*Needs:* Subfactors §S1 (correspondences, bounded vectors); Mathlib `Algebra.TensorProduct.lift`,
+*Needs:* Subfactors Layer 1 (correspondences, bounded vectors); Mathlib `Algebra.TensorProduct.lift`,
 `CompletelyPositiveMap`.
 
 ### 1.2 The correspondence of a normal CP map
@@ -120,7 +120,7 @@ interior tensor product after normal completion.
   correspondence `L²(M)⊗L²(M)` of dimension 16; the identity correspondence has dimension 4.
 - For `φ = 0` the correspondence is `0` and `ξ_φ = 0`, so the degenerate case is not excluded.
 
-*Needs:* §1.1; CStarAlgebras Layer 4; HilbertModules Layer 3; Subfactors §S1 (fusion).
+*Needs:* §1.1; CStarAlgebras Layer 4; HilbertModules Layer 3; Subfactors Layer 1 (fusion).
 
 ### 1.3 Weak containment
 
@@ -192,7 +192,7 @@ the II₁ factor case.
 - For `M = ℂ⊕ℂ ⊇ Q = ℂ1` the basic construction is `M₂(ℂ)`, not `ℂ⊕ℂ`; for `Q = ℂ⊕ℂ` it is `ℂ⊕ℂ`.
 
 *Needs:* VonNeumannAlgebras Layer 11 (trace-preserving expectations onto every subalgebra of a finite
-algebra), Layer 6 (tracial standard form); Subfactors §S2 (factor case, for comparison).
+algebra), Layer 6 (tracial standard form); Subfactors Layer 2 (factor case, for comparison).
 
 ### 2.2 Relative amenability
 
@@ -240,7 +240,7 @@ contradicts absence of an amenable direct summand, even when `e ∈ P'` rather t
 - There is a largest `z ∈ Z(P)` with `Pz` amenable, and `P(1−z)` has no nonzero amenable direct
   summand.
 
-*Needs:* §2.2; Subfactors §S1 (bounded vectors).
+*Needs:* §2.2; Subfactors Layer 1 (bounded vectors).
 
 ### Examples
 
@@ -513,7 +513,7 @@ choosing a finite matrix realization.
 - For `Λ ≤ Γ`, `L(Γ) ≺_(L(Γ)) L(Λ)` iff `[Γ:Λ] < ∞`; for `Λ = {1}` and `Γ` infinite the unitaries
   `u_g` witness nonintertwining.
 
-*Needs:* Layer 2.1; Subfactors §S1; VonNeumannAlgebras Layers 5–7.
+*Needs:* Layer 2.1; Subfactors Layer 1; VonNeumannAlgebras Layers 5–7.
 
 ### 5.2 Rigidity against Haagerup approximation
 
