@@ -1165,7 +1165,7 @@ the vanishing by finite Galois cocycle equations on native Hopf-algebra points: 
 `c_{γδ} = c_γ γ(c_δ)` has the form `b⁻¹γ(b)`. The signature includes the connected
 linear characteristic-zero case and the reductive case in every characteristic.
 `exists_rational_maximalUnramifiedSplitTorus` below depends on this vanishing. *Needs:* RG2.0
-*completed-maximal-unramified-extension*; ReductiveGroups layer 7; LocalFieldsRamification layer 3.
+*completed-maximal-unramified-extension*; ReductiveGroups layer 7; LocalFieldsRamification (Tau Ceti's tame ramification, under that roadmap's *Exact supplier contracts*).
 *Lean:* `Steinberg.h1_vanishes`.
 
 **A rational maximal L-split torus.** (*rational-maximal-unramified-split-torus*) Let `E` be a
@@ -3738,7 +3738,7 @@ for every finite separable `K'/K`, even wildly ramified; the norm-one torus of a
 quadratic extension `L` of `ℚ_2` is not quasi-tame, since it is one-dimensional and split exactly
 over the extensions containing `L`. These definitions and statements carry no Lean signature.
 *Needs:* RG2.0a *weil-restriction-group-scheme*; LocalFieldsRamification
-layer 3; Tau Ceti `TauCeti.IsTamelyRamified`.
+(tame ramification, under that roadmap's *Exact supplier contracts*); Tau Ceti `TauCeti.IsTamelyRamified`.
 *Lean:* none (README-only).
 
 **Exact sequences of tori and their models.** (*torus-models-exact-sequences*) Let
@@ -4967,7 +4967,7 @@ display (1.3.8), p. 142 (arXiv v3 p. 19); [Kisin–Pappas–Zhou], §2.1.2, disp
 *Needs:* RG2.2.3 *building-field-extension-embedding*; RG2.2.3 *building-extension-fixed-containment*;
 RG2.2.3 *unramified-descent-of-building*; RG2.2.3 *finite-group-fixed-points-reductive*; RG2.2.3
 *weil-restriction-building*; RG2.1 *steinberg-quasi-split*;
-LocalFieldsRamification layer 3; RG2.3.1–RG2.3.3's unramified instances of
+LocalFieldsRamification (Tau Ceti's tame ramification, under that roadmap's *Exact supplier contracts*); RG2.3.1–RG2.3.3's unramified instances of
 *smooth-affine-model*, *big-cell-criteria*, *neron-finite-type-and-connected-models*,
 *bruhat-tits-group-scheme* and *finite-group-fixed-points-model*. Construct these over the
 strict henselization using quasi-split root coordinates and unramified building descent;
@@ -5134,7 +5134,7 @@ for the Néron models; the index and congruence computation for the norm-one tor
 
 Layers RG2.0, RG2.0a, RG2.1 and RG2.2 of this roadmap (of RG2.2, RG2.3.1–RG2.3.3 and RG2.3.8 use
 RG2.2.1–RG2.2.3 only); ReductiveGroups layers 0, 2, 3, 5, 6 and 7;
-LocalFieldsRamification layer 3; Mathlib `AlgebraicGeometry.Scheme`,
+LocalFieldsRamification (tame ramification, Tau Ceti's); Mathlib `AlgebraicGeometry.Scheme`,
 `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`, `QuotientGroup.comapMk'OrderIso`,
 `Matrix.GeneralLinearGroup.map`, `groupCohomology` and `Submodule.IsLattice`; Tau Ceti
 `TauCeti.unitFiltration`, `TauCeti.IsProP`, `TauCeti.HopfIdeal`,
@@ -7189,8 +7189,8 @@ layer 9's Chevalley–Demazure construction applied to the flipped based root da
 ### From TauCetiRoadmap.LocalFieldsRamification
 
 Layer 0 supplies finite extensions of a local field and the extension of the valuation; layer 2
-the maximal unramified extension with its Frobenius (which RG2.0 completes to `Ĕ`); layer 3 tame
-ramification, used for the tame descent of buildings, quasi-tame groups and the
+the maximal unramified extension with its Frobenius (which RG2.0 completes to `Ĕ`); tame
+ramification is Tau Ceti's, listed under that roadmap's *Exact supplier contracts*, and is used for the tame descent of buildings, quasi-tame groups and the
 tame realization of stabilizers.
 
 ### From TauCetiRoadmap.ModularCurves
