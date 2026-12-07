@@ -99,7 +99,7 @@ which does not depend on Layer 4:
   (the spectral norm), with the extended norm. It is a `NontriviallyNormedField` with
   `IsUltrametricDist` and `CompleteSpace`. The same applies to `M̂` for `M/L` separable algebraic.
   For `K` of characteristic `0`, `Ĉ` is the completion `C_K` of `AlgebraicClosure K` of
-  PadicPeriodRings §2.1 (`PadicFieldCompletion`), identified there with Mathlib's `PadicComplex p`.
+  PadicPeriodRings §2.1 (`PadicFieldCompletion`), identified there, for `K/ℚ_p` finite, with Mathlib's `PadicComplex p`.
 - **Tilts.** For a complete valued field `E` of residue characteristic `p`, Wintenberger's `R(E)`
   is the set of sequences `(x_n)_{n ≥ 0}` in `E` with `x_{n+1}^p = x_n`, with termwise
   multiplication and the addition `(x + y)_n = lim_m (x_{n+m} + y_{n+m})^{p^m}`. Here `R(E)` always

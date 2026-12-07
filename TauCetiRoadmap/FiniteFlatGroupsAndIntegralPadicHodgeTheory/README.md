@@ -1322,7 +1322,7 @@ uniquely since `H^1(G_K, C(1)) = 0 = H^0(G_K, C(1))` (Stix Corollaries `92`–`9
 `(ii)`. (Tate 1967, (4.1), Theorem 3 and its Corollary 1, pp. 179–180: parts `(i)` and (iii); Stix 2012,
 §11.7, Theorem 91 and Corollaries `92`–`93`, pp. 73–75: part `(ii)`, with a full proof of `(i)`.)
 
-*Needs:* §R07.1.8; §R07.1.14; §R07.1.15; §R07.1.7; §R07.1.13; PadicPeriodRings §§2.1–2.8 (`tateSen`, `PadicFieldCompletion`).
+*Needs:* §R07.1.8; §R07.1.14; §R07.1.15; §R07.1.7; §R07.1.13; PadicPeriodRings §§2.1, 2.8 (`PadicFieldCompletion`, `tateSen_H0`, `tateSen_H1`).
 
 **Checks.**
 
@@ -4547,7 +4547,7 @@ and for rational representations.
 
 The setting is the Fontaine–Laffaille setting of §R07.3.4. The ring `R = lim_{x↦x^p} O_K̄/p, W(R)` and
 `θ` are Mathlib's PreTilt and WittVector.fontaineTheta at the pin; `A_cris` and `B_dR`
-use PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 and agree through §R07.3.0 for finite `K` with PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; §R07.P2, and the comparison of `S`
+use PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 and agree through §R07.3.0 for finite `K` with PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3; §R07.P2, and the comparison of `S`
 with them is §R07.3.15.
 
 *Construction.* `R, W(R), W_K(R)` and `θ` with its principal kernel (FL 2.1–2.5, citing Fontaine [F2]
@@ -4566,7 +4566,7 @@ The API:
 - Its completion is `Ŝ = lim S/p^n S`.
 - Its reduction is `S̄ = coker(p on S)` in `MF̃`.
 
-*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; §R07.P2 (`A_inf`, `θ`,
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3; §R07.P2 (`A_inf`, `θ`,
 `aCris`); §R07.3.4; Mathlib `WittVector`;
 Mathlib `Field.absoluteGaloisGroup`; Mathlib `PreTilt`; Mathlib `WittVector.fontaineTheta`.
 
@@ -4832,7 +4832,7 @@ ring written `B` in [F2] §4, a ring of `B⁺_cris` type); in terms of `A_cris, 
 `Φ` compatible and `Fil^i S_K = S_K ∩ Fil^i B_dR`.
 
 The setting is the Fontaine–Laffaille setting of §R07.3.4. `A_cris`, `B_cris` and `B_dR` with their
-Frobenius, filtration and Galois action are PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; §R07.P2; Fontaine–Laffaille
+Frobenius, filtration and Galois action are PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3; §R07.P2; Fontaine–Laffaille
 predates `A_cris` and states the identification with the ring of Fontaine's [F2] §4.
 
 *Proof sketch.* FL, proof of Theorem 8.4: with a the ideal of `R` of elements of valuation `≥ p, S_K` is
@@ -5123,7 +5123,7 @@ ramified of degree `e`, with a uniformiser `π`, its Eisenstein polynomial `E(u)
 `π_0 = π` and `π_{n+1}^p = π_n`; `K_∞ = ∪_n K(π_n)` and `G_{K∞} = Gal(K̄/K_∞)`. A general finite `K/ℚ_p` is of
 this form over its maximal unramified subfield. `R`, `W(R)` and `θ` are Mathlib's `PreTilt` and
 `WittVector.fontaineTheta`; `A_cris` and `B⁺_cris` are those of §R07.P2, and
-`B⁺_st ⊂ B_st` (PadicPeriodRings §§3.1–3.3, 5.1–5.6) is taken with the element `log[π̃]`.
+`B⁺_st ⊂ B_st` (PadicPeriodRings §5.5) is taken with the element `log[π̃]`.
 Kisin 2006 (2.1.1) places `ℰ, ℰ̂^ur` and `𝔖^ur` inside `W(Fr R)`; the corrected placement is Kisin's own
 erratum `(E.3)`, used here.
 
@@ -5156,7 +5156,7 @@ The API:
 
 *Needs:* RestrictedPowerSeries §7.1 (open-disc scalar algebra);
 PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.P2 (`aCris`, `bCris`);
-PadicPeriodRings §§3.1–3.3, 5.1–5.6 (`B_st`); Mathlib `PowerSeries`; Mathlib `WittVector`; Mathlib `WittVector.frobenius`; Mathlib
+PadicPeriodRings §5.5 (`B_st`); Mathlib `PowerSeries`; Mathlib `WittVector`; Mathlib `WittVector.frobenius`; Mathlib
 `Polynomial.IsEisensteinAt`; Mathlib `AdicCompletion`; Mathlib `PreTilt`; Mathlib
 `WittVector.fontaineTheta`.
 
@@ -5837,7 +5837,7 @@ the meromorphic linearisation of Definition 4.1.)
 
 *Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.4.10; §R07.4.12; §R07.4.14; §R07.4.4; §R07.4.15;
 §R07.P5
-(`dCris`, `IsCrystalline`); PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3 ; §R07.P2 (`A_inf`, `aCris`).
+(`dCris`, `IsCrystalline`); PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3; §R07.P2 (`A_inf`, `aCris`).
 
 **Checks.**
 
@@ -6518,7 +6518,7 @@ Galois-equivariant, so `D^F_st(V)` carries the descent data and `V^{F′}_st(D)`
 Corollary 2.12, p. 7: the weight range.)
 
 *Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.4.27; §R07.3.3;
-PadicLocalLanglandsForGL2Qp §0.2; PadicPeriodRings §§3.1–3.3, 5.1–5.6 (`B_st`).
+PadicLocalLanglandsForGL2Qp §0.2; PadicPeriodRings §5.5 (`B_st`).
 
 **Checks.**
 
@@ -9016,15 +9016,15 @@ laws) with `FormalGroup.IsComm`.
   `K̂^un` identifying `I_K` with `G_{K̂^un}` and preserving the lower and nonnegative upper
   filtrations of inertia, `ord_K(p)` and the normalized different (§4a.3). Sections R07.6.2 and
   R07.6.5 consume exactly these.
-- **PadicPeriodRings.** §§1–4 supply `C_p`, `A_inf`, `θ`,
+- **PadicPeriodRings.** §§1.1–1.2, 1.6, 1.9, 2.1, 2.8, 3.1–3.3 supply `C_p`, `A_inf`, `θ`,
   `B_dR^+`, `B_dR`, the period `t` with `g(t) = χ(g)t`, the continuous Galois action,
   `padicComplex_fixed_eq`, `tate_normalizedTrace`, `tate_almostEtale`,
   `tateSen_H0` and `tateSen_H1`.
-  Sections 1.3 and 2 supply `periodTraceIdeal`, `senUpperBreaks` and `senTowerEstimates`.
-  Section 2 owns the separate geometric reciprocity input over algebraically closed residue
+  Sections 1.4 and 2.2–2.4 supply `periodTraceIdeal`, `senUpperBreaks` and `senTowerEstimates`.
+  Section 2.3 owns the separate geometric reciprocity input over algebraically closed residue
   fields used in these estimates.
-  Section `3` supplies the principal `O_C` envelope, its presentation and completion, `θ_cris`
-  and logarithm. Sections 4.1–4.3 supply the crystalline and semistable carriers, actions,
+  Sections 4.1–4.3 supply the canonical `O_C` envelope, its principal presentation and completion,
+  `θ_cris` and logarithm. Sections 3.1–3.3, 5.1–5.6, 6.1–6.3 and 7.1–7.4 supply the crystalline and semistable carriers, actions,
   period maps, invariant functors, rational predicates, fixed fields, regularity and underlying
   fundamental exact sequence. Sections R07.P2–R07.P5 import their finite-`K` specializations;
   §R07.P3 identifies the supplied continuous sequences and boundaries on the finite-flat

@@ -2543,7 +2543,7 @@ The Weierstrass Hom modules are `TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny
   powers).
 - *PELModuli*: M2.1 `rigidity`; M6.7 `descentObstruction` (`K`-forms
   split by `K'` ↔ `H^1(Gal(K'/K), Aut_{K'})`).
-- *PadicPeriodRings*: §2.8 `tateSen` and `tateSen_character` (Tate's theorems on `C(ψ)`: `C(ψ) ≅ C` exactly when `ψ` has finite
+- *PadicPeriodRings*: §2.8, the Tate–Sen theorem (`tateSen_H0`, `tateSen_H1`) and `tateSen_character` (Tate's theorems on `C(ψ)`: `C(ψ) ≅ C` exactly when `ψ` has finite
   image on inertia; representations with finite image on inertia are `C`-trivial).
 - *ArakelovGeometryAndAbelianHeights*: §2.0 (semi-abelian families, the smooth separated
   commutative group schemes of finite presentation whose geometric fibres are extensions of abelian
