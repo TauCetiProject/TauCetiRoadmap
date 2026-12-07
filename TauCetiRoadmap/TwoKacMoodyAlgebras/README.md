@@ -52,10 +52,12 @@ and its 2-representations. Its headline theorems are these.
   webs. It is eventually full, and sends Rickard complexes to the crossing complexes of colored
   gl(N) link homology.
 - *Traces and current algebras* (Beliakova–Habiro–Lauda–Webster, Beliakova–Guliyev–Habiro–Lauda,
-  Queffelec–Rose–Sartori). Over a field, the Chern character from `K₀(𝒰̇) ⊗ k` to the trace of the
-  degree-zero part of `𝒰` is an isomorphism for every symmetrizable datum. The trace of `𝒰` with
-  2-morphisms of all degrees, the vertical trace, is the idempotented current algebra `U̇(𝔤[t])`
-  in simply laced finite type; for `gl_m` this gives the action of `U̇(gl_m[t])` used by annular
+  Queffelec–Rose–Sartori). Under the hypotheses of the categorification theorem, with `k` moreover
+  perfect, the Chern character from `K₀(𝒰̇) ⊗ k` to the trace of the degree-zero part of `𝒰` is
+  an isomorphism for every symmetrizable datum. Over a field, the trace of `𝒰` with 2-morphisms
+  of all degrees, the vertical trace, is the idempotented current algebra `Ċ_k𝔤` in simply laced
+  finite type, which in characteristic zero is `U̇(𝔤[t])` by Drinfeld's presentation of the
+  current algebra; for `gl_m` this gives the action of `U̇(gl_m[t])` used by annular
   link homology, and in simply laced type, or whenever `tᵢⱼ = tⱼᵢ`, the trace acts on the centre
   of every 2-representation.
 
@@ -340,15 +342,17 @@ powers to have classes.
   object `a` and a 1-morphism `X : a → Σa`; a morphism `(a, X) → (b, Y)` is a class of pairs
   `(Z : a → b, φ : Σ(Z) ∘ X ⇒ Y ∘ Z)`, modulo the relation sliding a 2-morphism `Z ⇒ Z′` from one
   side of `φ` to the other. Prove that composition is well defined, `k`-linear and associative.
-- **Trace classes.** Construct the *trace class* functor `[−] : End(a) → hTr(𝒞, Σ)` on each
-  endomorphism category, with the cyclicity isomorphisms `[Σ(G) ∘ F] ≅ [F ∘ G]` for `F : a → b`,
-  `G : b → Σa`, and their coherence.
+- **Trace classes.** Construct the *trace class* functor `[−] : 𝒞(a, Σa) → hTr(𝒞, Σ)` for each
+  object `a`, with the cyclicity morphisms `[G ∘ F] → [Σ(F) ∘ G]`, the class of `(F, id)`, for
+  `F : a → b` and `G : b → Σa`, and their coherence. Prove that a cyclicity morphism is an
+  isomorphism when `F` has a left adjoint (Beliakova–Putyra–Wehrli, Prop. 3.4, for bicategories
+  with duals).
 - **Functoriality and envelopes.** Prove functoriality of `hTr` in linear 2-functors commuting
   with `Σ`, and its extension to the locally additive envelope of 0.4.
-- **Complexes.** A bounded complex in `End(a)` has a trace class in
+- **Complexes.** A bounded complex in `𝒞(a, Σa)` has a trace class in
   `CochainComplex (hTr(𝒞, Σ)) ℤ`; homotopy equivalences go to homotopy equivalences, and the
-  cyclicity isomorphisms are chain isomorphisms, with the Koszul sign rule for the horizontal
-  composite of two complexes.
+  cyclicity morphisms are chain maps, with the Koszul sign rule for the horizontal composite of two
+  complexes, and chain isomorphisms when every term of `F` has a left adjoint.
 - **The quantum twist.** For a graded linear bicategory (0.1) and a unit `q ∈ k`, define the twist
   `Σ_q`, the identity on objects and 1-morphisms and `q^(−deg α) α` on a 2-morphism `α` of degree
   `deg α` (Beliakova–Putyra–Wehrli, §3.7, equation (3.30)).
@@ -567,7 +571,8 @@ Let `Π_λ` be the graded polynomial `k`-algebra on generators `c_(i,r)`, `i ∈
 degree `2dᵢr` when `⟨hᵢ, λ⟩ ≥ 0`, and to the counterclockwise one otherwise, is a surjective algebra
 homomorphism `Π_λ → End(1_λ)` (Khovanov–Lauda III Prop. 3.6; their proof uses only the relations of
 §1.3, so it holds over any commutative ring and for all parameters). Hence `End(1_λ)` is
-commutative, is `k` in degree `0` and zero in negative degrees (homogeneous parameters).
+commutative, is spanned by `id_(1_λ)` in degree `0`, and is zero in negative degrees (homogeneous
+parameters).
 
 ### 2.2 The spanning theorem
 
@@ -692,9 +697,13 @@ Throughout, `I` is finite, `(X, α, h)` comes from a `CartanDatum` of QuantumEnv
   with the `sl₂` relations given by some isomorphisms `EᵢFᵢ1_λ ≅ FᵢEᵢ1_λ ⊕ 1_λ^(⊕⟨hᵢ,λ⟩)` (or the
   reverse), define a 2-representation.
 - **Strong 2-representations** (Cautis–Lauda Thm. 1.1). Over a field, a `Q`-strong
-  2-representation (Cautis–Lauda Def. 1.2: integrable, `Hom(1_λ, 1_λ⟨l⟩)` zero for `l < 0` and
-  `k` for `l = 0`, the `sl₂` isomorphisms and `EᵢFⱼ ≅ FⱼEᵢ`, and a quiver Hecke action on the
-  `E`'s) extends to a 2-representation of `𝒰̇`; the intermediate biadjointness is Cautis–Lauda
+  2-representation (Cautis–Lauda Def. 1.2: a graded additive `k`-linear idempotent complete
+  2-category with the weights as objects, in which every `Eᵢ1_λ` has a left and a right adjoint
+  and `Fᵢ` is a shift of the right adjoint; `1_(λ+rαᵢ) ≅ 0` for `|r|` large, which they call
+  integrability, a condition other than the local nilpotence of 3.1; every space of 2-morphisms
+  finite-dimensional, with `Hom(1_λ, 1_λ⟨l⟩)` zero for `l < 0` and `k` for `l = 0` when
+  `1_λ ≠ 0`; the `sl₂` isomorphisms and `EᵢFⱼ ≅ FⱼEᵢ`; and a quiver Hecke action on the `E`'s)
+  extends to a 2-representation of `𝒰̇`; the intermediate biadjointness is Cautis–Lauda
   Prop. 3.9.
 
 ### 3.3 `sl₂`-categorifications
@@ -797,9 +806,10 @@ Place `R^Λ(β)`-modules in weight `−Λ + β` (the lowest-weight convention of
 - **Biadjointness** (Kashiwara Thm. 3.5). `Fᵢ` is also left adjoint to `Eᵢ`, up to the shift
   matching `η′`, `ε′`; this is the instance of 3.2 for `𝒱^Λ`, and Kashiwara's direct proof also
   covers the module categories (not only projectives).
-- **`K₀`.** Over a field and for homogeneous parameters, `K₀(𝒱^Λ)` with the action of
-  `K₀(𝒰̇) ≅ U̇_𝒜` (2.4) is the lowest-weight module of lowest weight `−Λ`: the twist by the
-  Chevalley involution of `V_𝒜(Λ)` of KLRAlgebras §6.1, matched with KLRAlgebras §6.2's
+- **`K₀`.** Over a field and for homogeneous parameters, `K₀(𝒱^Λ)`, with `Eᵢ^(a)1_λ` and
+  `Fᵢ^(a)1_λ` of `U̇_𝒜` acting by the classes of the images in `𝒱^Λ` of the divided powers of
+  §1.6, is the lowest-weight module of lowest weight `−Λ`: the twist by the Chevalley involution
+  of `V_𝒜(Λ)` of KLRAlgebras §6.1, matched with KLRAlgebras §6.2's
   isomorphism `V_𝒜(Λ) ≅ K₀(R^Λ)` (Kang–Kashiwara Thm. 6.2; Webster Prop. 3.21; Rouquier *Quiver Hecke algebras*
   Thm. 4.24).
 
@@ -999,11 +1009,14 @@ involve only the Cartan matrix `A`.
 
 Over a field `k`, with homogeneous parameters.
 
-- **Degree zero** (Beliakova–Habiro–Lauda–Webster Thm. 8.1). For every symmetrizable datum with
-  finite `I` (root datum as in 2.4) and every choice of parameters, the Chern character
-  `K₀(𝒰̇) ⊗_ℤ k ≅ k[q, q⁻¹] ⊗_𝒜 U̇_𝒜 → vTr(𝒰⁰)` of 0.6 is an isomorphism of `k[q, q⁻¹]`-linear
-  categories, and likewise for the cyclotomic 2-categories `𝒰^λ(μ)`, `Ǔ^λ(μ)` there. For `sl₂` and `sl_n` in characteristic zero the
-  higher Hochschild homology vanishes (Beliakova–Habiro–Lauda–Živković Thm. 1.1;
+- **Degree zero** (Beliakova–Habiro–Lauda–Webster Thm. 8.1, whose proof uses their Prop. 2.4,
+  for perfect fields, and, for `𝒰̇`, Webster, *Unfurling Khovanov–Lauda–Rouquier algebras*,
+  Theorem A, for invertible `dᵢ`). Let `k` be perfect, and take any symmetrizable datum with finite
+  `I` (root datum as in 2.4) and any choice of parameters. If every `dᵢ` is nonzero in `k`, as in
+  2.4, the Chern character `K₀(𝒰̇) ⊗_ℤ k ≅ k[q, q⁻¹] ⊗_𝒜 U̇_𝒜 → vTr(𝒰⁰)` of 0.6 is an
+  isomorphism of `k[q, q⁻¹]`-linear categories. The Chern characters of the cyclotomic
+  2-categories `𝒰^λ(μ)`, `Ǔ^λ(μ)` there are isomorphisms. For `sl₂` and `sl_n` in characteristic
+  zero the higher Hochschild homology vanishes (Beliakova–Habiro–Lauda–Živković Thm. 1.1;
   Beliakova–Guliyev–Habiro–Lauda Thm. 1.1).
 - **All degrees.** Define `ρ : Ċ_k𝔤 → vTr^•(𝒰)` by `x⁺_(i,r)1_λ ↦ [Eᵢ1_λ with r dots]`,
   `x⁻_(i,r)1_λ ↦ [Fᵢ1_λ with r dots]` and `ξ_(i,r)1_λ` to the bubble expression of
@@ -1222,10 +1235,11 @@ structure of §1.4.
 - L.-H. Robert and E. Wagner, *A closed formula for the evaluation of foams*, Quantum Topol. 11
   (2020) 411–487, arXiv:1702.04140. (Prop. 4.2.)
 - A. Beliakova, K. Habiro, A. Lauda and B. Webster, *Current algebras and categorified quantum
-  groups*, J. Lond. Math. Soc. 95 (2017) 248–276, arXiv:1412.1417. (§§3.2–3.3, Thm. 3.1, §4,
-  Prop. 5.1, Thms. 6.1, 6.2, Cor. 6.3, Thms. 7.1–7.5, 8.1, 8.4, §9.2, Props. 9.1–9.2, Cor. 9.3.)
+  groups*, J. Lond. Math. Soc. 95 (2017) 248–276, arXiv:1412.1417. (Prop. 2.4, §§3.2–3.3,
+  Thm. 3.1, §4, Prop. 5.1, Thms. 6.1, 6.2, Cor. 6.3, Thms. 7.1–7.5, 8.1, 8.4, §9.2, Props. 9.1–9.2,
+  Cor. 9.3.)
 - A. Beliakova, K. Putyra and S. M. Wehrli, *Quantum link homology via trace functor I*, Invent.
-  Math. 215 (2019) 383–492, arXiv:1605.03523. (§3, Def. 3.3, §3.7, (3.30).)
+  Math. 215 (2019) 383–492, arXiv:1605.03523. (§3, Def. 3.3, Prop. 3.4, §3.7, (3.30).)
 - A. Beliakova, Z. Guliyev, K. Habiro and A. Lauda, *Trace as an alternative decategorification
   functor*, Acta Math. Vietnam. 39 (2014) 425–480, arXiv:1409.1198. (Thms. 1.1, 1.3.)
 - A. Beliakova, K. Habiro, A. Lauda and M. Živković, *Trace decategorification of categorified
