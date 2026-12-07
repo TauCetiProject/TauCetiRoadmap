@@ -2866,7 +2866,7 @@ SmoothRepresentationsOfLocalGroups SR.3 and SR.5; ArithmeticGaloisRepresentation
 PadicHodgeTheory §§3.4–3.5; §AG2.P.2 (finite-coefficient periods and comparison).
 
 (Sources: Hevesi, Corollary 4.25, p.67; Theorem 4.27, p.69, with proof, p.71; Lemma 4.28,
-pp.69–70; Remark 4.29, p.72. AHTW, Lemma 5.4.12 and the following paragraph, p.97; Theorem
+pp.69–70; Remark 4.29, p.72. AHTW, Lemma 5.4.12 and the following paragraph, pp.97–98; Theorem
 5.4.13(1)–(4), pp.98–99; proof of Lemma 5.4.18, pp.104–107. ACC+, Theorem 2.3.3, pp.935–937.)
 
 ### AG2.6.24 Bounded boundary comparison and degree shifting
