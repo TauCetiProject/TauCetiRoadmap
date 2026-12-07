@@ -2868,11 +2868,34 @@ The comparison, stated in one piece.
                "needs it; if it is stated in error, correct it" in output, output
         assert "A real need is recorded by naming the unit in a form that is read (`Layer 8`, `§8.1`, " \
                "`FamRoute §8.1` on the *Needs:* line of the unit that needs it); it is then followed like any other " \
-               "need. Taking the title out of `exclude_layers` puts every layer of that title into the goal, but " \
-               "does not record the need. A need stated in error is corrected instead: reword the sentence so that " \
-               "it names no such unit." in check, check
+               "need. Taking a title out of `exclude_layers` does not record the need, and it lifts only that " \
+               "title's exclusion in the root's roadmaps: a layer of that title inside another layer that " \
+               "`exclude_layers` still names stays excluded. A need stated in error is corrected instead: reword the " \
+               "sentence so that it names no such unit." in check, check
         rest = stats.replace("layers outside the goal (exclude_layers)", "")
         assert "outside the goal" not in output + check + rest, (output, check, stats)
+
+    def test_taking_a_title_out_of_exclude_layers_lifts_only_that_titles_exclusion(self) -> None:
+        # as the advice above says: Layer 3 lies in Layer 2, both titles excluded; taking out the inner title
+        # alone leaves 3.1 excluded by the outer layer, and taking out both brings it into the goal
+        route = """# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+## Layer 2: Outer
+
+### 2.1 Outer target
+
+### Layer 3: Inner
+
+#### 3.1 Inner target
+"""
+        for name, titles, inner in (("lift-none", '"Outer", "Inner"', False), ("lift-inner", '"Outer"', False),
+                                    ("lift-both", "", True)):
+            code, output, items, _stats = self.minimal(name, route, UMBRELLA + f"exclude_layers = [{titles}]\n")
+            assert code == 0 and ("FamRoute.3.1" in items) == inner, (titles, output, sorted(items))
 
     def test_a_needs_line_under_a_layers_heading_is_no_units(self) -> None:
         # a *Needs:* line right under the heading of a layer that has sections is no unit's, and so is a subsection

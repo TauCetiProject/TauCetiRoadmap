@@ -3315,9 +3315,10 @@ def main(argv: list[str]) -> int:
             print(f"  - {p}")
         print("\nA real need is recorded by naming the unit in a form that is read (`Layer 8`, `§8.1`, "
               "`FamRoute §8.1` on the *Needs:* line of the unit that needs it); it is then followed like any other "
-              "need. Taking the title out of `exclude_layers` puts every layer of that title into the goal, but does "
-              "not record the need. A need stated in error is corrected instead: reword the sentence so that it "
-              "names no such unit.")
+              "need. Taking a title out of `exclude_layers` does not record the need, and it lifts only that title's "
+              "exclusion in the root's roadmaps: a layer of that title inside another layer that `exclude_layers` "
+              "still names stays excluded. A need stated in error is corrected instead: reword the sentence so that "
+              "it names no such unit.")
     if inside:
         print(("\n" if drift or unread else "") + warning)
     if drift or unread:

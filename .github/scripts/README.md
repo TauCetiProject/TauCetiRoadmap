@@ -251,11 +251,12 @@ and not a proof. It reads English by rules of thumb and is known to err in both
 directions: some ways of writing a dependency on an excluded unit pass, and some
 statements that name no excluded unit fail. It is there to catch the ordinary
 ways such a dependency gets written. A need it reports that is real is recorded
-by writing it in a plain form, so that the reader reads it as a need; taking the
-layer's title out of `exclude_layers` puts every layer of that title into the
-goal, but does not record the need. A need stated in error is corrected instead:
-reword the statement so that it names no excluded unit, or negate the reference
-in the plain form. The plain form is a `*Needs:*`
+by writing it in a plain form, so that the reader reads it as a need; taking a
+title out of `exclude_layers` does not record the need, and it lifts only that
+title's exclusion in the root's roadmaps: a layer of that title inside another
+layer that is still excluded stays outside the goal. A need stated in error is
+corrected instead: reword the statement so that it names no excluded unit, or
+negate the reference in the plain form. The plain form is a `*Needs:*`
 label that opens its line, each reference with its own sign and, for another
 roadmap, that roadmap's name (`§8.1`, `Layer 8`, `Name §8.1`, `Name Layer 8`),
 and a negation in lower case after the label (`no Layer 8 input`, `Layer 8 is
