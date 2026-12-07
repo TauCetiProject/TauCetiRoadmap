@@ -198,12 +198,19 @@ class Fingerprints:
     def __init__(self, root: pathlib.Path):
         self.root = root
         self._opening: dict[Roadmap, str] = {}
+        self._layers: dict[Roadmap, list[tuple[int, int]]] = {}
         self._lean: dict[Roadmap, tuple[dict[str, str], dict[str, list[str]]]] = {}
+
+    def layers(self, rm: Roadmap) -> list[tuple[int, int]]:
+        if rm not in self._layers:
+            self._layers[rm] = rm.layer_spans()
+        return self._layers[rm]
 
     def opening(self, rm: Roadmap) -> str:
         if rm not in self._opening:
             units = sorted(rm.units().values(), key=lambda u: u.line)
-            first = next((u.line for u in units if u.kind == "layer"), units[0].line if units else None)
+            layers = self.layers(rm)
+            first = layers[0][0] if layers else units[0].line if units else None
             lines = rm.readme.lines if first is None else rm.readme.lines[:first - 1]
             self._opening[rm] = normalized("\n".join(lines))
         return self._opening[rm]
@@ -235,17 +242,24 @@ class Fingerprints:
             rows = [no for no in rows if rm.owner[no] is u]
         return normalized("\n".join(lines[no - 1] for no in rows))
 
-    @staticmethod
-    def layer_text(u: Unit) -> str:
+    def layer_text(self, u: Unit) -> str:
         rm = u.roadmap
-        layer = rm.layer_of(u)
+        units, layers = rm.units(), self.layers(rm)
+
+        def innermost(no: int, skip: int = 0) -> tuple[int, int] | None:
+            return next((s for s in reversed(layers) if s[0] <= no <= s[1] and s[0] != skip), None)
+
+        layer = innermost(u.line, skip=u.line)
         if layer is None:
             return ""
+        line, end = layer
         lines = rm.readme.lines
-        first = min((c.line for c in layer.children), default=layer.end + 1)
-        parts = [normalized("\n".join(lines[layer.line - 1:first - 1]))]
+        first = min([no for no in units if line < no <= end] + [no for no, _e in layers if line < no <= end],
+                    default=end + 1)
+        parts = [normalized("\n".join(lines[line - 1:first - 1]))]
         for no, _lvl, a, b in rm.dependency_subsections():
-            if rm.owner[no] is layer:
+            # in the layer's own text: no section or nested layer holds the subsection
+            if innermost(no) == layer and (rm.owner[no] is None or rm.owner[no].line <= line):
                 parts.append(normalized(rm.readme.text[rm.readme.starts[no - 1]:b]))
         return "\n\n".join(parts)
 

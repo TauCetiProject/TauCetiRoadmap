@@ -743,6 +743,32 @@ substitution; Alpha §1.2 for the topology.
         items.write_text(self.generate(root, "All"), encoding="utf-8")
         self.assertEqual(gg.read_state(items)["Fp.1.1"], (" ", []))
 
+    def test_fingerprints_of_lettered_layers(self) -> None:
+        # a lettered layer's introduction and Dependencies are its sections' alone, and the opening material
+        # ends at the first layer heading, lettered or not
+        readme = "# Roadmap: lettered\n\nOpening.\n\n## Layer A: finite\n\nEvery object here is finite.\n\n" \
+                 "### A.1 First\n\nA thing.\n\n### Dependencies\n\nNone.\n\n## Layer B: separable\n\n" \
+                 "Every object here is separable.\n\n### B.1 Second\n\nAnother thing.\n\n## Layer 1: numbered\n\n" \
+                 "### 1.1 Third\n\nA third thing.\n"
+        root = self.tree("lettered", {"Let": readme}, goals={"All": goal(("Let", None))})
+        path = root / "TauCetiRoadmap" / "Let" / "README.md"
+        first = self.fingerprints(root, "All")
+        self.assertEqual(sorted(first), ["Let.1.1", "Let.A.1", "Let.B.1"])
+
+        def changed(old: str, new: str) -> list[str]:
+            self.assertIn(old, readme)
+            path.write_text(readme.replace(old, new), encoding="utf-8")
+            try:
+                fps = self.fingerprints(root, "All")
+            finally:
+                path.write_text(readme, encoding="utf-8")
+            return sorted(s for s in first if fps[s] != first[s])
+
+        self.assertEqual(changed("is separable.", "is Galois."), ["Let.B.1"])
+        self.assertEqual(changed("is finite.", "is finite and flat."), ["Let.A.1"])
+        self.assertEqual(changed("None.", "Layer 1."), ["Let.A.1"])
+        self.assertEqual(changed("Opening.", "Opening, revised."), sorted(first))
+
     def test_lean_signatures(self) -> None:
         sigs = gg.lean_signatures(SUGGESTED)
         self.assertEqual(sorted(sigs), ["Fp.Unit.self_eq", "Fp.Wrapped", "Fp.norm", "Fp.unit_eq",

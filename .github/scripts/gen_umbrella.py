@@ -1359,6 +1359,18 @@ class Roadmap:
             w = w.parent
         return w
 
+    def layer_spans(self) -> list[tuple[int, int]]:
+        """(line, last line) of every layer, in order: the structural layers and the lettered layer
+        headings (`Layer A`, `layer_heading_id`), whose text runs to the next heading of the same or a
+        higher level. The spans nest."""
+        spans = {u.line: u.end for u in self.units().values() if u.kind == "layer"}
+        heads = self.heading_rows()
+        for i, (no, lvl) in enumerate(heads):
+            ident = layer_heading_id(HEADING.match(self.readme.lines[no - 1]).group(2))
+            if ident and not has_digit(ident) and no not in spans:
+                spans[no] = next((nxt - 1 for nxt, nl in heads[i + 1:] if nl <= lvl), len(self.readme.lines))
+        return sorted(spans.items())
+
     def contents(self, layer: Unit) -> list[Unit]:
         """The units a layer contains: the structural units in its text that no other layer in
         it holds (a layer nested in it stands for its own sections)."""
