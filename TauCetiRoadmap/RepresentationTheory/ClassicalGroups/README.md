@@ -1337,6 +1337,8 @@ for exponentials, closed subgroups and uniqueness of connected integral subgroup
 The structural matrix calculations do not require tensor multiplicities, hives,
 Borel–Weil or later compact-normalizer/exceptional constructions.
 
+### 6A.1 Four actual subgroups and their maps
+
 **Four actual subgroups and their maps.** Define
 H_sc={(λg,g):g∈G, λ∈ℂˣ} using the native scalar-matrix homomorphism,
 and H_det=ker r for the character r(g,h)=det(g)det(h)⁻¹. Construct the
@@ -1388,6 +1390,18 @@ scalar and determinant homomorphisms and subgroup kernel/range operations;
 for the coset and quotient comparisons, those maps and native quotient maps;
 for regularity and topology, ReductiveGroups Layers 0–3 and native matrix topology.
 
+### 6A.2 Connectedness of G and SLₙ
+
+Prove G,SLₙ connected here
+from native Matrix.diagonal_transvection_induction_of_det_ne_zero,
+SpecialLinearGroup.diagonal_transvection_induction' and their elimination factors, continuous transvection/diagonal paths and the
+determinant section, consuming Layer 0's concrete carriers, rather than assuming this from a dimension label.
+
+*Needs:* Layer 0's concrete carriers; native `Matrix.diagonal_transvection_induction_of_det_ne_zero`
+and `SpecialLinearGroup.diagonal_transvection_induction'`; native matrix topology and the determinant.
+
+### 6A.3 The normal-kernel coordinates and the normalizers
+
 Consume native `Subgroup.goursatFst`/`normal_goursatFst` and the quotient-group
 API. For a subgroup H containing Δ put N=H.goursatFst={a:(a,1)∈H}.
 Prove both projections surjective, N normal in G and
@@ -1414,15 +1428,17 @@ subdirect-product engine. Recover H_sc from N=Z(G) and H_det from N=SLₙ.
   DTD⁻¹=[[1,2],[0,1]], rather than T=[[1,1],[0,1]]. Thus the coordinate
   bijection is a semidirect-product comparison, not a direct-product group map.
 
-*Needs:* native Goursat kernels and the preceding subgroup maps; conjugation,
+*Needs:* §§6A.1, 6A.2; native Goursat kernels and the preceding subgroup maps; conjugation,
 subgroup subtypes and quotient operations. Connectedness uses the explicit
-homeomorphisms and connectedness of G, proved below from matrix paths.
+homeomorphisms and connectedness of G, proved in §6A.2 from matrix paths.
 Consume native GeneralLinearGroup.center_eq_range_scalar and the
 SpecialLinearGroup.toGLKerEquiv determinant-kernel dictionary. Use native
 Matrix.ProjGenLinGroup and mk for G/Z(G); identify H_sc membership with
 equality of the two actual projective images. Prove
 N_P(Δ)=H_sc, by comparing the two inner conjugations; handle n=0,1
 separately. For n≥2 also prove N_P(H_sc)=H_sc; H_det is normal in P.
+
+### 6A.4 The analytic category and the pair exponential
 
 **Category and complete classification.** The analytic assertion is for closed
 connected complex Lie subgroups of P, with the induced topology and holomorphic
@@ -1461,9 +1477,11 @@ one-parameter subgroup, not membership of a single exponential value.
   Multiplication by i gives (−I,0), whose ratio at t=1 is exp(−2),
   of modulus less than 1; the complex-closure hypothesis therefore fails.
 
-*Needs:* native matrix exponential and its scalar/nilpotent identities;
+*Needs:* §6A.1; native matrix exponential and its scalar/nilpotent identities;
 LieGroups Layers 0–2 for one-parameter subgroups and the closed-subgroup
 Lie algebra. Complex closure uses the actual scalar multiplication on matrices.
+
+### 6A.5 The four connected overgroups of the diagonal
 
 For every n prove that a complex Lie subalgebra l⊂glₙ⊕glₙ containing the diagonal
 is one of four: diagonal, diagonal+ℂ(I,0),
@@ -1493,10 +1511,7 @@ exponential inclusions and open identity patches, to recover the group,
 not just a Lie-algebra list. This proves
 H=Δ or H_sc or H_det or P (`DiagonalOvergroups.connected_complex_overgroup`). All four are closed and connected complex
 algebraic subgroups; build the determinant-kernel identification and the
-SLₙ×G homeomorphism to prove H_det connected. Prove G,SLₙ connected here
-from native Matrix.diagonal_transvection_induction_of_det_ne_zero,
-SpecialLinearGroup.diagonal_transvection_induction' and their elimination factors, continuous transvection/diagonal paths and the
-determinant section, consuming Layer 0's concrete carriers, rather than assuming this from a dimension label.
+SLₙ×G homeomorphism to prove H_det connected.
 
 State and prove also the connected closed complex algebraic subgroup version.
 Use ReductiveGroups Layers 0–3 for the coordinate/Hopf-ideal dictionary,
@@ -1531,11 +1546,13 @@ condition from the complex list. No statement about arbitrary real connected
 overgroups, disconnected intermediate groups or positive characteristic follows.
 
 
-*Needs:* for the Lie classification, native scalar-center and trace-zero
+*Needs:* §§6A.1–6A.4; Tau Ceti `TauCeti.slIdeal_le_or_le_center`; for the Lie classification, native scalar-center and trace-zero
 ideal structure over ℂ; for the connected group classification,
 that classification and LieGroups Layers 0–4. The algebraic comparison uses
 ReductiveGroups Layers 0–3 and the component-to-complex-points comparison
 specified here, rather than assuming it from the tangent calculation.
+
+### 6A.6 Restriction and characters
 
 **Restriction and characters.** Define the external representation on V⊗W
 by (g,h)↦ρ(g)⊗σ(h) using native `Representation.tprod` after the two
@@ -1588,7 +1605,7 @@ assertion from a hive coefficient formula.
   if either carrier is zero, their tensor product is zero. The latter is
   excluded from the irreducibility conclusions by their hypotheses.
 
-*Needs:* for the external action, the two projections and native tensor
+*Needs:* §6A.1; for the external action, the two projections and native tensor
 representations; for the scalar-subgroup lattice isomorphism, its fixed scalar
 central character and the subgroup parametrization; for SL and H_det
 irreducibility, Layer 3 rational classification, scalar generation of GL,
