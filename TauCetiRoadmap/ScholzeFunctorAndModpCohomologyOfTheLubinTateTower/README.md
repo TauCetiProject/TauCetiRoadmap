@@ -93,7 +93,7 @@ Under this comparison, the supplied component-label API takes the following form
 - For r=1, F=ℚ₃ and m=1, the height-zero level over F̆ is the spectrum of the totally ramified quadratic Lubin–Tate extension of F̆, one connected component; after base change to C it has |𝔽₃ˣ|=2 components. Counting (O_F/ϖᵐ)ˣ over F̆ instead of over C gives 2 where the answer is 1. At m=0 both counts are 1.
 - For F=ℚ₂ and m=1, (O_F/2)ˣ has one element. For m=2 it has two; the transition sends both to the one label at m=1.
 
-*Needs:* ProetaleCohomologyOfPAdicCurvesAndTowers §7.1; EndoscopicTransferAndUnitaryTraceComparison §§12.2–12.8, 12.11, 12.14; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2; ClassFieldTheory Layer 9; the supplied period torsor.
+*Needs:* ProetaleCohomologyOfPAdicCurvesAndTowers §7.1; EndoscopicTransferAndUnitaryTraceComparison §§12.2–12.8, 12.11, 12.14; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2; ClassFieldTheory Layer 9; the supplied period torsor.
 
 ### 0.3 Compact p-adic Lie groups and complete local coefficients
 

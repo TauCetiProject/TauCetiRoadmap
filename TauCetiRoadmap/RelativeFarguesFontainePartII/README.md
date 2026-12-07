@@ -773,7 +773,7 @@ One proof route uses the following steps. Use the imported twisted Teichmüller 
 - The cyclotomic formula has exactly p summands; an additional [1+ε] is incorrect.
 - At q=2, v_F(ε)=4 gives norm 1/4 in V; πε=ε² has valuation 8 and norm 1/8=(1/2)(1/4). At p=2 the cyclotomic quotient has exactly two summands.
 
-*Needs:* §0.3; §2.5; §2.1; §0.1; TauCetiRoadmap.RelativeFarguesFontaine §0.12 and §0.14, for the mixed-characteristic lifts; TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts §LT.1, Lubin–Tate formal module.
+*Needs:* §0.3; §2.5; §2.1; §0.1; TauCetiRoadmap.RelativeFarguesFontaine §0.12 and §0.14, for the mixed-characteristic lifts; TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts Layer 1, Lubin–Tate formal module.
 
 ### 2.11 Lubin–Tate parametrization and topology
 
@@ -789,7 +789,7 @@ One proof route uses the following steps. Identify ε as a generator of the Lubi
 - Multiplication of ε by an O_E-unit preserves its primitive point. Multiplication by π changes the point to its Frobenius translate; v_y(π)=2 becomes 2q, not 2. Projectivization uses E×, not O_E× alone.
 - For ε₂=π·ε₁=ε₁^q, every a·ε₂ with a in O_E× has v_F(a·ε₂)=q·v_F(ε₁)>v_F(ε₁), so the proximity sup_a v_F(ε₁−a·ε₂) equals v_F(ε₁) and is finite, although y_(ε₂)=φ(y_(ε₁)); the O_E×-quotient separates a point from its Frobenius translate, as the E×-quotient would not.
 
-*Needs:* §2.10; §2.9; TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts §LT.2, Tate module; TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts §LT.1, Lubin–Tate formal module.
+*Needs:* §2.10; §2.9; TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2, Tate module; TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts Layer 1, Lubin–Tate formal module.
 
 ### 2.12 Metric and Berkovich topologies
 
@@ -1453,7 +1453,7 @@ One proof route uses the following steps. Use the imported formal and analytic l
 
 - The logarithm normalization π^(−n)[π^n]_LT has derivative 1. Without π^(−n) its derivative tends to 0, so the limit cannot be the normalized logarithm.
 
-*Needs:* §6.6; §2.10; TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts §LT.0, Analytic logarithm; TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts §LT.1, Lubin–Tate formal module; TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts §3.2, The coefficient algebra of formal O-modules, for the formal logarithm in equal characteristic; the all-local-field Lubin–Tate contract.
+*Needs:* §6.6; §2.10; TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts Layer 0, Analytic logarithm; TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts Layer 1, Lubin–Tate formal module; TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts §3.2, The coefficient algebra of formal O-modules, for the formal logarithm in equal characteristic; the all-local-field Lubin–Tate contract.
 
 ### 6.10 Fundamental exact sequence with finite jets
 
