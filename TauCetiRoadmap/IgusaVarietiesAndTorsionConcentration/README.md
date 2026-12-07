@@ -1940,7 +1940,7 @@ Work in the nearby-cycle setting.
 
 Apply 4.0c to the models of 4.3 as follows. At finite `(m₁, m₂)`, algebraize the map to `U′`. The composite of the interior open immersion into the finite-level **minimal** variety with its finite level-change map carries `Λ` into `^pD^{≥d}`: `Λ[d]` is perverse on the smooth interior, `Rj_*` is left `t`-exact and the finite map is `t`-exact. 4.0a preserves that lower bound under nearby cycles. For fixed `m₁`, 4.6 kills the difference between toroidal constant coefficients and `Rj_*` after the `m₂`-colimit. The two-level continuity of 4.0c then gives the same bound for the toroidal infinite-level complex. Finally apply the integral raw-special-fibre map of 4.3 and 4.0b to descend the auxiliary level. The bound `d` is independent of both indices. In the proper compact situation there is no interior–boundary term: the same finite models and finite pushforward give both bounds and yield 4.4. This supplies the Igusa instance of the supplier criteria used in 4.7.
 
-Source: CSnc, Theorem 4.6.1 and its proof, pp.60–63; CS17, Proposition 6.1.3 and its proof, pp.751–753. *Needs:* 4.0a–4.0c, 4.3, 4.6; EtaleDualityAndPerverseSheaves §2.11; LefschetzPencilsAndVanishingCycles LPV.6.5.
+Source: CSnc, Theorem 4.6.1 and its proof, pp.60–63; CS17, Proposition 6.1.3 and its proof, pp.751–753. *Needs:* 4.0a–4.0c, 4.3, 4.6; EtaleDualityAndPerverseSheaves §2.11; LefschetzPencilsAndVanishingCycles §6.5.
 
 **Checks.**
 
