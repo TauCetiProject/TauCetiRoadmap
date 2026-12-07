@@ -23,15 +23,14 @@ that roadmap compares with ℓ-adic étale cohomology.
 The standard theory is the reference for the objects of the route, and Layer 10 states the results on the standard
 objects: PEL data give unitary PEL data, moduli points up to isomorphism correspond to open and closed parts of the
 double coset spaces of unitary similitude groups that describe the complex points of PEL moduli problems, the theta
-group with a level subgroup gives theta structures, full level structures over `ℂ` are Tate trivialisations, the Hecke
-algebra maps onto the double-coset ring, definite forms are direct sums of spaces of functions on definite unitary
-groups, which are algebraic modular forms when the coefficients are algebraic, types of supercuspidal representations
-given by characters are cuspidal types, the pointwise congruence relation gives an identity of correspondences of the
-form of the congruence relation, and the Galois representations of Layer 9 can be taken to be eigenquotients of ℓ-adic
-étale cohomology, crystalline in Fontaine's sense at the safe places over `ℓ`, with the weights in which the
-eigensystem occurs among their Hodge–Tate weights there at the base embedding `Φ_{v₀}` of `E`, the cyclotomic
-character having weight `−1`. The objects of the route are one way to prove these results; the route's proofs are
-stated on them.
+group with a level subgroup gives theta structures, full level structures over `ℂ` are Tate trivialisations, definite
+forms are direct sums of spaces of functions on definite unitary groups, which are algebraic modular forms when the
+coefficients are algebraic, types of supercuspidal representations given by characters are cuspidal types, the pointwise
+congruence relation gives an identity of correspondences of the form of the congruence relation, and the Galois
+representations of Layer 9 can be taken to be eigenquotients of ℓ-adic étale cohomology, crystalline in Fontaine's sense
+at the safe places over `ℓ`, with the weights in which the eigensystem occurs among their Hodge–Tate weights there at
+the base embedding `Φ_{v₀}` of `E`, the cyclotomic character having weight `−1`. The objects of the route are one way to
+prove these results; the route's proofs are stated on them.
 
 Along the way the roadmap states the
 classical theory of theta functions on complex tori that the route uses elsewhere: Frobenius' dimension formula with the
@@ -159,7 +158,8 @@ the standard objects.
 | `K([N])` | the sections `z` with `⟨z, id⟩_{[N]} = 0` | 4.5 |
 | `𝒳 = (A, N, λ)` | a theta family: abelian scheme, linear system, level points | 6.1 |
 | `𝒰` | a universal family | 7.4 |
-| `τ_{w,j}, 𝓗(𝔑)` | the Hecke elements at a safe place, the Hecke algebra of `K(𝔑)` | 8.1 |
+| `τ_{w,j}, 𝓗(𝔑)` | the Hecke double cosets at a safe place, the Hecke algebra of `(K(𝔑), GU⁺)` | 8.1 |
+| `k[GU⁺/K(𝔑)]` | the coset module of `(K(𝔑), GU⁺)` | 8.1 |
 | `𝓜 = (Z, W_i, p_g, Δ_i, m_α)` | a Kuga–Sato model | 8.2 |
 | `Vⁿ(Y)` | the `ℓ`-adic cohomology on test rings of CohomologyOfFunctorsOnTestRings §3.4 | Conventions |
 | `H_β, ψ_β, L_x, G_β, h_J` | the hermitian and the alternating form of a matrix with a frame `x`, its lattice, its similitude group, the `h` of a reflection | 10.1 |
@@ -1618,43 +1618,71 @@ point of `C` over `R` is the point attached to some `a`.
 
 ## Layer 8: Hecke correspondences and the Kuga–Sato model
 
-Hecke operators of the unitary similitude group at split places are realised inside the group ring, with the safe places
-and the elements `τ_{w,j}` of the congruence relation, the local terms of fixed points and neat levels (8.1). The model
-is a tower of covers of the base with legs indexed by cosets, given by its list of properties, and the Hecke elements act
-on any functor with descent (8.2). The congruence relation rests on a pointwise statement about Frobenius twists of Hecke
-neighbours (8.3), and the model exists (8.4).
+The Hecke algebra is the double-coset ring of the Hecke pair `(K(𝔑), GU⁺)`, for the monoid `GU⁺` of unitary similitudes
+with integral inverse; 8.1 defines it, with the safe places and the elements `τ_{w,j}` of the congruence relation, the
+local terms of fixed points and neat levels. The model is a tower of covers of the base with legs indexed by cosets,
+given by its list of properties, and the Hecke elements act on any functor with descent (8.2). The congruence relation
+rests on a pointwise statement about Frobenius twists of Hecke neighbours (8.3), and the model exists (8.4).
 
 ### 8.1 Hecke elements, safe places, local terms and neat levels
 
 *Origin:* adapted from the published theory of Hecke operators on unitary similitude groups (for the Hecke algebra of a
 pair, G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions* (1971), ch. 3 and 7–8) and of neat
-levels: here the Hecke algebra of `K(𝔑)` realised inside the group ring, the elements `τ_{w,j}` at safe split places,
-which act on `K(𝔑)`-fixed vectors as the Hecke operators of `GL_n(E_w)` up to a central scalar, the local terms of fixed
-points, and the neatness of levels inside all but finitely many places, which rests on (c): a rational automorphism of a
-signed frame that is trivial modulo an ideal of large enough norm is `1`.
+levels: here the Hecke algebra of the pair `(K(𝔑), GU⁺)`, for the monoid `GU⁺` of similitudes with integral inverse,
+its elements `τ_{w,j}` at safe split places, which act on `K(𝔑)`-fixed vectors as the Hecke operators of `GL_n(E_w)` up
+to a central scalar, the local terms of fixed points, and the neatness of levels inside all but finitely many places,
+which rests on (c): a rational automorphism of a signed frame that is trivial modulo an ideal of large enough norm is
+`1`.
 
-*Method of the formal proof:* (b) by the coset decomposition of the double coset of `diag(ϖ1_j, 1)`; (c) an automorphism
-of a signed frame scales a form that is definite at a place `w ≠ v₀`, so its eigenvalues have absolute value `1` at
-every infinite place, and the trace of `y − 1`, divisible by an ideal of large norm and bounded at every place, is `0`.
+*Method of the formal proof:* the formal proof works with the elements of the group ring `k[GL_n(𝔸_f)]` supported on
+`GU⁺` that map `K(𝔑)`-fixed vectors to `K(𝔑)`-fixed vectors in every representation, which represent the elements of
+`𝓗(𝔑)` (below), and with the element `Σ_{dim A = j} [g_A]` for `τ_{w,j}`. (b) by the coset decomposition of the double
+coset of `diag(ϖ1_j, 1)`; (c) an automorphism of a signed frame scales a form that is definite at a place `w ≠ v₀`, so
+its eigenvalues have absolute value `1` at every infinite place, and the trace of `y − 1`, divisible by an ideal of
+large norm and bounded at every place, is `0`.
 
-Let `K₀ = ℚ(√−d₀) ⊂ E`. For a group `G`, a subgroup `K` and a commutative ring `k`, an element `a = Σ a_g[g]` of the
-group ring `k[G]` acts on every representation of `G`; its *coset function* is `Σ a_g 1_{gK}`. The *Hecke algebra*
-`𝓗(𝔑)` (over `k`) is the set of `a ∈ k[GL_n(𝔸_f)]` supported on `GU⁺` that map `K(𝔑)`-fixed vectors to
-`K(𝔑)`-fixed vectors in every representation; it is a subalgebra. (In the literature the Hecke algebra of `K(𝔑)` is a
-double-coset ring; `𝓗(𝔑)` maps onto the double-coset ring of the pair `(GU⁺, K(𝔑))`, compatibly with the actions on
-invariants, by 10.5.) For a split place `w` with conjugate `w̄`, let
+*Proof route:* (a) As `𝔑` lies in neither `w` nor `w̄`, `j_w` maps `GL_n(𝒪_w)` into `K(𝔑)`; with `γ_A` in the double
+coset of `diag(ϖ_w 1_j, 1)` under `GL_n(𝒪_w)` and `c_w` central, `g_A` lies in `K(𝔑)·g_{w,j}·K(𝔑)`. The element
+`g_{w,j}` lies in `GU`, as `j_w` has unitary values and `c_w` is a scalar similitude, and its inverse
+`c_w^{j}·j_w(diag(ϖ_w^{−1}1_j, 1))` is integral, the scalar `c_w` being integral and of valuation at least `1` at `w̄`;
+so the double coset lies in `GU⁺`. The component of `g_A` at `w` is `γ_A^{−1}`, and the cosets `GL_n(𝒪_w)γ_A` are
+distinct (WeilRepresentationsOnBanachSpacesOfData §9.1 (a)), so the cosets `g_AK(𝔑)` are distinct. Conversely, every
+`k ∈ K(𝔑)` is `j_w(h)k′` with `h ∈ GL_n(𝒪_w)` and `k′ ∈ K(𝔑)` equal to `1` at `w`; then `k′` is a scalar at `w̄`, as
+`k′ᴴk′` is a scalar, and `g_{w,j}` is a scalar away from `w` and `w̄`, so `k′` commutes with `g_{w,j}` and
+`k·g_{w,j}·K(𝔑) = c_w^{−j}·j_w(h·diag(ϖ_w 1_j, 1))·K(𝔑)`. By §9.1 (a) there, `diag(ϖ_w 1_j, 1)·hᵀ = uγ_A` with
+`u ∈ GL_n(𝒪_w)` for the kernel `A` of its reduction, so this coset is `g_A·j_w(uᵀ)·K(𝔑) = g_AK(𝔑)`.
+
+Let `K₀ = ℚ(√−d₀) ⊂ E` and `k` a commutative ring. `K(𝔑)` is a compact open subgroup of `GU` (open, the congruence
+condition being open; compact, as an element of `GU ∩ GL_n(Ô)` has `gᴴg ∈ Ẑ^×·1`, a closed condition in `GL_n(Ô)`)
+contained in the submonoid `GU⁺`, so `(K(𝔑), GU⁺)` is a Hecke pair, in `GU` and in `GL_n(𝔸_f)`
+(AdelicUnitaryGroupsAndAlgebraicModularForms §1.4). The *Hecke algebra* `𝓗(𝔑)` (over `k`) is its Hecke algebra
+`ℋ(GU⁺, K(𝔑); k)` of that section, the double-coset ring of the pair (Mathlib's `HeckeRing`): its elements are the
+functions `f : GL_n(𝔸_f) → k` invariant under `K(𝔑)` on both sides that vanish outside finitely many double cosets
+contained in `GU⁺`, with the product `(f ∗ f′)(y) = Σ_{zK(𝔑)} f(z)f′(z^{−1}y)` and the unit `1_{K(𝔑)}`. It acts on the
+`K(𝔑)`-fixed vectors of every representation `π` of `GU` on a `k`-module (for instance a representation of `GL_n(𝔸_f)`),
+`f` by `π(f)v = Σ_{gK(𝔑)} f(g)π(g)v`, so that a double coset `K(𝔑)gK(𝔑) = ⊔_i b_iK(𝔑)` acts by `v ↦ Σ_i π(b_i)v`, its
+operator on invariants of AutomorphicFormsOnReductiveGroups §0.6. It acts on the right on the *coset module*
+`k[GU⁺/K(𝔑)]` of the right `K(𝔑)`-invariant functions on `GL_n(𝔸_f)` that vanish outside finitely many cosets
+`gK(𝔑) ⊂ GU⁺`, by the formula of the product, `(m ∗ f)(y) = Σ_{zK(𝔑)} m(z)f(z^{−1}y)`. For a group `G`, a subgroup `K`
+and an element `a = Σ a_g[g]` of the group ring `k[G]`, which acts on every representation of `G`, the *coset function*
+of `a` is `a ⋆ 1_K = Σ a_g 1_{gK}`. For `a ∈ k[GL_n(𝔸_f)]` supported on `GU⁺` and a `K(𝔑)`-fixed vector `v`,
+`π(a)v = π(a ⋆ 1_{K(𝔑)})v`; the `a` that map `K(𝔑)`-fixed vectors to `K(𝔑)`-fixed vectors in every representation form
+an algebra, and `a ↦ a ⋆ 1_{K(𝔑)}` identifies its quotient by the `a` of coset function `0` with `𝓗(𝔑)`
+(AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (b)). For a split place `w` with conjugate `w̄`, let
 `j_w : GL_n(E_w) → GL_n(𝔸_f)` send `h` to the element that is `(hᵀ)^{−1}` at `w`, the conjugate of `h` at `w̄` and `1`
 elsewhere (a unitary element). A finite place `w` of `E` is *safe* for `𝔑` if the place `u` of `K₀` below it contains
 `β₀ − b` for some `b ∈ ℤ` with `β₀ − b` coprime to its conjugate (so `u` splits and has prime norm), `𝔑 ∉ w`, and `𝔑`
 lies in no place above `ū`. For a safe split place `w` and a subspace `A ⊂ k_wⁿ` of dimension `j`, let `γ_A ∈ GL_n(E_w)`
 be an element of `GL_n(𝒪_w)·diag(ϖ_w 1_j, 1)·GL_n(𝒪_w)` whose reduction modulo `w` has kernel `A` (these represent the
 cosets in the double coset), and `g_A = c_w^{−j}·j_w(γ_Aᵀ)`, where `c_w` is the scalar matrix of the conjugate of the
-norm to `K₀` of the idele that is a uniformiser at `w` and `1` elsewhere. `τ_{w,j} = Σ_{dim A = j} [g_A]`. An element `f`
-of `𝓗(𝔑)` is *regular* if `y ∈ GL_n(E)` has separable characteristic polynomial whenever the coset function of `f` is
-nonzero at `x^{−1}y^{−1}x` for some `x ∈ GL_n(𝔸_f)`. `𝔑` is *neat* if `𝔑 ≠ 0` and every `y ∈ GL_n(E)` with
-`x^{−1}yx ∈ K(𝔑)` and `Φ_{v₀}(y)ℓΦ_{v₀}(y)^{−1} = ℓ` for a signed frame `(x, ℓ)` is `1`. (In the literature neatness
-of a level is the condition on the eigenvalues of all its elements of PELModuli §M2.2; it implies neatness of `𝔑` in
-this sense, by 10.6.)
+norm to `K₀` of the idele that is a uniformiser at `w` and `1` elsewhere. Let `τ_{w,j}` be the function on `GL_n(𝔸_f)`
+equal to `1` on the cosets `g_AK(𝔑)`, `dim A = j`, and to `0` elsewhere (so `τ_{w,j} = 0` for `j > |n|`), an element of
+the coset module that does not depend on the choice of the `γ_A`; it is the coset function of the element
+`Σ_{dim A = j} [g_A]` of the group ring. An element `f` of `𝓗(𝔑)` is *regular* if `y ∈ GL_n(E)` has separable
+characteristic polynomial whenever `f(x^{−1}y^{−1}x) ≠ 0` for some `x ∈ GL_n(𝔸_f)`. `𝔑` is *neat* if `𝔑 ≠ 0` and every
+`y ∈ GL_n(E)` with `x^{−1}yx ∈ K(𝔑)` and `Φ_{v₀}(y)ℓΦ_{v₀}(y)^{−1} = ℓ` for a signed frame `(x, ℓ)` is `1`. (In the
+literature neatness of a level is the condition on the eigenvalues of all its elements of PELModuli §M2.2; it implies
+neatness of `𝔑` in this sense, by 10.6.)
 For `P ∈ E[X]` such that `Φ_{v₀}(P)` has `|n|` distinct roots `r_1, …, r_n` (numbered), `j ∈ n`, `μ = r_j`, and
 `α ∈ 𝓞_E^ν`: for each embedding `σ : E → ℂ` let `R_σ` be the multiset of the polynomials `rX` for the roots `r` of
 `σ(P)` that are *Lie roots* and the constants `r` for the others, where the Lie roots are `r = μ` for `σ = Φ_{v₀}`,
@@ -1662,9 +1690,11 @@ For `P ∈ E[X]` such that `Φ_{v₀}(P)` has `|n|` distinct roots `r_1, …, r_
 `p_{α,P,j}(X) = L_j(r_j X)·Π_{i ≤ ν} Π_σ Π_{η ∈ R_σ} (1 − σ(α_i)η)`, with `L_j` the Lagrange polynomial that is `1` at
 `r_j` and `0` at the other roots. The *marked reflection* of `y ∈ GL_n(E)` at `j` is `Q(Φ_{v₀}(y))` for the Lagrange
 polynomial `Q` with value `1` at `r_j` and `−1` at the other roots of the characteristic polynomial.
-(a) `τ_{w,j} ∈ 𝓗(𝔑)` for every safe split `w`.
-(b) On `K(𝔑)`-fixed vectors of a representation `π`, `τ_{w,j}` acts as `π(c_w^{−j})` times the `j`-th Hecke operator of
-`GL_n(E_w)` (for `GL_n(𝒪_w)`) acting through `j_w`.
+(a) For every safe split `w` and `j ≤ |n|`, the cosets `g_AK(𝔑)`, `dim A = j`, are distinct and their union is the
+double coset `K(𝔑)·g_{w,j}·K(𝔑)` of `g_{w,j} = c_w^{−j}·j_w(diag(ϖ_w 1_j, 1))`, which is contained in `GU⁺`; so
+`τ_{w,j}` is the indicator function of this double coset, its basis element in `𝓗(𝔑)`.
+(b) On `K(𝔑)`-fixed vectors of a representation `π`, `τ_{w,j}` acts as `v ↦ Σ_{dim A = j} π(g_A)v`, which is
+`π(c_w^{−j})` times the `j`-th Hecke operator of `GL_n(E_w)` (for `GL_n(𝒪_w)`) acting through `j_w`.
 (c) Let `(x, ℓ)` be a signed frame for `β` and `y ∈ GL_n(E)` with `Φ_{v₀}(y)ℓΦ_{v₀}(y)^{−1} = ℓ` such that
 `(x^{−1}yx)^{−1}` is a frame for `c·1`, `c > 0` rational. Then `yᴴβy = cβ`, and every root `r` of the characteristic
 polynomial of `y` under every `Φ_v`, `v` infinite, has `r r̄ = c`. If moreover `c = 1` and `x^{−1}yx ≡ 1` modulo `IÔ`
@@ -1673,17 +1703,18 @@ for an ideal `I` of `𝓞_E` with `N(I) > (2|n|)^{[E:ℚ]}`, then `y = 1`.
 (e) For `I ≠ 0` the `I`-torsion of `T_n` has `N(I)^{|n|}` elements; and for `𝔑 ≠ 0` and finitely many `(𝔞, g)` with
 `g ∈ GU⁺` there is a level `𝔪` with `g^{−1}K(𝔪)g ⊂ K(𝔑) ∩ K(𝔞)` for all of them.
 
-**In standard terms.** Coset functions map `𝓗(𝔑)` onto the double-coset ring of the Hecke pair `(GU⁺, K(𝔑))`,
-compatibly with the actions on `K(𝔑)`-invariants (10.5); so (a) says that `τ_{w,j}` has an image in that ring, and (b)
-describes the action of that image on `K(𝔑)`-invariants. If `x·K(𝔑)·x^{−1}` is neat in the sense of PELModuli §M2.2
-for a signed frame `(x, ℓ)` with `ℓ` a reflection, then `𝔑` is neat (10.6).
+**In standard terms.** If `x·K(𝔑)·x^{−1}` is neat in the sense of PELModuli §M2.2 for a signed frame `(x, ℓ)` with `ℓ`
+a reflection, then `𝔑` is neat (10.6).
 
-*Needs:* 3.1; AdelicUnitaryGroupsAndAlgebraicModularForms §3.1 (the Hecke operators `T_{w,j}`);
+*Needs:* 3.1; AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 3.1 (the Hecke algebra of a Hecke pair, its coset
+module and its elements represented in the group algebra; the Hecke operators `T_{w,j}`);
 WeilRepresentationsOnBanachSpacesOfData §9.1 (single cosets indexed by subspaces).
 
-The library has the Hecke ring of a pair as the double-coset ring with its operators on invariants
-(`HeckeRing`, `HeckeCosetModule.instRingHeckeRing`, `HeckeCoset.heckeSum`), in another model; 10.5 maps the group-ring
-subalgebra `𝓗(𝔑)` onto it, compatibly with the actions on invariants, through coset functions.
+`𝓗(𝔑)` is the library's `HeckeRing` for the submonoid `GU⁺` and the subgroup `K(𝔑)`, with the ring structure
+`HeckeCosetModule.instRingHeckeRing`, and the coset module is `LeftCosetModule`, a right module over it
+(`LeftCosetModule.instModuleMulOpposite`). The library's `HeckeCoset.heckeSum` sums over the right cosets `K(𝔑)a` of a
+double coset and applies to a map invariant under `K(𝔑)`; the operators on invariants above sum over the cosets
+`bK(𝔑)`.
 
 Relation to PELModuli §§M2.2–M2.3 (neat subgroups): neatness here is a condition on `𝔑` alone, that the rational
 automorphisms of signed frames at level `K(𝔑)` be trivial, which is what §M2.3 derives from neatness in the sense of
@@ -1692,6 +1723,9 @@ neatness of `𝔑` here: the eigenvalues of such an automorphism `y` are algebra
 by (c), with `c = 1`, all their conjugates have absolute value `1`; so they are roots of unity, hence `1` under §M2.2;
 and `y`, being unitary for the definite form `Φ_w(β)` at a place `w ≠ v₀`, is then `1`. The converse is not asserted.
 10.6 states this implication for the conjugates `x·K(𝔑)·x^{−1}` in the similitude groups of the unitary data of 10.1.
+
+Of (a), [ShortProof] proves that `τ_{w,j}` lies in `𝓗(𝔑)`, in the form that `Σ_{dim A = j} [g_A]` is supported on
+`GU⁺` and maps `K(𝔑)`-fixed vectors to `K(𝔑)`-fixed vectors in every representation.
 
 [ShortProof], `Lib/Shimura/HeckeTower/HeckeData` (`New.Variety.fixedToEigen`, `New.Variety.heckeAlgebra`,
 `New.Variety.IsSafe`, `New.Variety.SafePlace`, `New.Variety.invHeckeIsogeny`, `New.Variety.heckeSum`,
@@ -1751,19 +1785,26 @@ Let `E ⊃ K₀`, `n` a finite set, `𝔑 ∈ 𝓞_E`, `ν ∈ ℕ` and `R ⊂ E
 
 "Model" names this structure given by a list of properties; it is not a model over `R` of a given variety.
 
-Let `𝓜` be a model, `k` a commutative ring and `F` a contravariant functor from `R`-schemes to `k`-modules such that
-for every level `i` the pull-back `F(π_i)` is injective with image containing the `Δ_i`-invariants of `F(W_i)`, and
-let levels `I(w)` be such that `g_A ∈ s_{I(w)}` for every `A`, for each safe split place `w`. Then there are commuting operators `t(w, j)` on
-`F(Z)`, for safe split `w` and `j ∈ ℕ`, such that `F(π_{I(w)})∘t(w, j)` is the sum of the pull-backs along the legs over
-`τ_{w,j}`, and such that, for every commutative ring `k′`, on deep levels every word in the `τ_{w,j}`, multiplied by any
-element of `k′[GL_n(𝔸_f)]` supported on `GU⁺`, acts through the legs as the same word in the `t(w, j)`.
+Let `𝓜` be a model, `k` a commutative ring and `F` a contravariant functor from `R`-schemes to `k`-modules such that for
+every level `i` the pull-back `F(π_i)` is injective with image containing the `Δ_i`-invariants of `F(W_i)`, and let
+levels `I(w)` be such that `g_A ∈ s_{I(w)}` for every `A`, for each safe split place `w`. For a commutative ring `k′`, a
+level `i` and an element `m` of the coset module `k′[GU⁺/K(𝔑)]` (8.1), put `P_i(m) = Σ_{gK(𝔑)} m(g) ⊗ F(p_g)`, an
+element of `k′ ⊗_ℤ Hom_k(F(Z), F(W_i))`, and for an endomorphism `t` of `F(Z)` let `(c ⊗ u)·t = c ⊗ (u∘t)`. Then there
+are commuting operators `t(w, j)` on `F(Z)`, for safe split `w` and `j ∈ ℕ`, such that
+`F(π_{I(w)})∘t(w, j) = Σ_{dim A = j} F(p_{g_A})`, the sum of the pull-backs along the legs `p_{g_A}`, and such that for
+every `k′`, every `m ∈ k′[GU⁺/K(𝔑)]` and every word `τ_L` in the `τ_{w,j}` (a product in `𝓗(𝔑)` over `k′`), with `t_L`
+the same word in the `t(w, j)`: `P_i(m ∗ τ_L) = P_i(m)·t_L` for all large levels `i`.
 
 *Needs:* 3.1, 8.1.
 
-The operators come from elements supported on the monoid `GU⁺`, not on a group, and the identities between them are
-obtained on deep levels of the tower only. PELModuli §M1.13 defines Hecke correspondences on the rational moduli
-problem for every element of `G(𝔸^{∞,□})`; here the Hecke elements act through the legs of a model, on the functor `F`,
-and no comparison with §M1.13 is made.
+The Hecke algebra is that of the monoid `GU⁺`, not of a group, and the identities between the operators are obtained on
+deep levels of the tower only. PELModuli §M1.13 defines Hecke correspondences on the rational moduli problem for every
+element of `G(𝔸^{∞,□})`; here the Hecke elements act through the legs of a model, on the functor `F`, and no comparison
+with §M1.13 is made. The formal proof states the last identity after every additive map from `Hom_k(F(Z), F(W_i))` to a
+`k′`-module, with `m` the coset function of an element `b` of `k′[GL_n(𝔸_f)]` supported on `GU⁺` and with `b` multiplied
+on the left of a word in the elements `Σ_{dim A = j} [g_A]` of the group ring. This is the same statement: such a map
+factors through `k′ ⊗_ℤ Hom_k(F(Z), F(W_i))`, and the coset function of the product is `m ∗ τ_L`
+(AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (b)).
 
 [ShortProof], `Lib/Shimura/HeckeTower/Model` (`New.Variety.Model`, `New.Variety.Model.IsHeckeAction`,
 `New.Variety.Model.exists_isHeckeAction`); `Lib/Cohomology/Etale/Basic` (`New.Variety.IsTangentPoly`,
@@ -1885,12 +1926,20 @@ that condition for schemes proper and smooth of relative dimension `d` over a No
 
 *Origin:* particular to this proof: a Hecke element of `K(𝔑)` all of whose positive powers are regular, map `K(𝔑)`-fixed
 vectors to eigenvectors of a cuspidal type at one split place, and do not kill a given test vector; the nearest
-published results are the simple trace formulas obtained from cuspidal types and Iwahori–Hecke operators.
+published results are the simple trace formulas obtained from cuspidal types and Iwahori–Hecke operators. (c) is a
+consequence of AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (a).
 
 *Method of the formal proof:* at `w₀` the element averages against the cuspidal type; at `w₁` it is a central translate
 of an injective Iwahori–Hecke operator `U_t` with `t` strictly dominant; products of double cosets of strictly dominant
 elements are strictly dominant, and an element that is strictly dominant at one place has separable characteristic
 polynomial, which gives regularity of all powers.
+
+*Proof route:* (c) For `x ∈ GU` and a `K(𝔑)`-fixed vector `v` of a representation `π`,
+`π(x)π(f)v = Σ_{gK(𝔑)} f(x^{−1}g)π(g)v`, the operator of the left translate `f(x^{−1}·)` (8.1); for `x = j_{w₀}(h)`,
+`h ∈ J`, the condition on `f`, applied to `h^{−1}`, makes it `χ(h)π(f)v`. Conversely, in the representation of
+`GL_a(𝔸_f)` by left translation on the finitely supported functions on `GL_a(𝔸_f)/K(𝔑)`, the vector `1_{K(𝔑)}` is fixed
+and `π(f)1_{K(𝔑)} = f` (AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (a)); so the property at this vector is
+`f(j_{w₀}(h)^{−1}g) = χ(h)f(g)` for `h ∈ J`, which is the condition, read at `h^{−1}`.
 
 Let `a = |n|`. For a split place `w`, the *level at `w`* is `{h ∈ GL_a(E_w) : j_w(h) ∈ K(𝔑)}` (8.1), and `I_w ⊂ GL_a(𝒪_w)`
 is the pro-`p` Iwahori subgroup (upper unitriangular modulo `w`). A *cuspidal type* at `w` is a subgroup
@@ -1904,22 +1953,33 @@ vector `v` is a *test vector* for `(w₀, w₁, J, χ)` if `w₀ ≠ w₁` are s
 level at `w₀` lies in `J ⊂ GL_a(𝒪_{w₀})` with `(J, χ)` a cuspidal type, the level at `w₁` lies in `I_{w₁}`, `v ≠ 0`,
 `π(j_{w₀}(h))v = χ(h)v` for `h ∈ J`, and `v` is fixed by `j_{w₁}(GL_a(𝒪_{w₁}))`.
 (a) Products of elements strictly dominant at `w` are strictly dominant at `w`. If `𝔑 ∉ w̄`, the level at `w` lies in
-`I_w`, and `f ∈ 𝓗(𝔑)` is supported on elements strictly dominant at `w`, then all positive powers of `f` are regular.
-(b) Let `φ` be a `K(𝔑)`-fixed test vector for `(w₀, w₁, J, χ)` in `π`, and `c ∈ 𝓗(𝔑)` supported on similitudes whose
-component at `w₁` is `1`, with `π(c)φ = φ`. Then there is `b ∈ 𝓗(𝔑)` such that for every `m ≥ 0`:
-`π((bc)^m)φ ≠ 0`, `(bc)^{m+1}` is regular, and `(bc)^{m+1}` maps `K(𝔑)`-fixed vectors to vectors on which `j_{w₀}(J)`
-acts by `χ`, in every representation.
+`I_w`, and `f ∈ 𝓗(𝔑)` vanishes outside the elements strictly dominant at `w`, then all positive powers of `f` are
+regular.
+(b) Let `φ` be a `K(𝔑)`-fixed test vector for `(w₀, w₁, J, χ)` in `π`, and `c ∈ 𝓗(𝔑)` a combination of double cosets of
+similitudes whose component at `w₁` is `1`, with `π(c)φ = φ`. Then there is `b ∈ 𝓗(𝔑)` such that for every `m ≥ 0`:
+`π((b ∗ c)^m)φ ≠ 0`, `(b ∗ c)^{m+1}` is regular, and `(b ∗ c)^{m+1}` maps `K(𝔑)`-fixed vectors to vectors on which
+`j_{w₀}(J)` acts by `χ`, in every representation. (As `𝔑 ∉ w̄₁`, every coset `gK(𝔑)` of such a double coset has a
+representative whose component at `w₁` is `1`.)
+(c) Let `w₀` be a split place, `J ⊂ GL_a(𝒪_{w₀})` a subgroup and `χ : J → ℂ^×` a character. An `f ∈ 𝓗(𝔑)` over `ℂ` maps
+`K(𝔑)`-fixed vectors to vectors on which `j_{w₀}(J)` acts by `χ`, in every representation, if and only if
+`f(j_{w₀}(h)·g) = χ(h)^{−1}·f(g)` for `h ∈ J` and `g ∈ GL_a(𝔸_f)`.
 
 **In standard terms.** A type of the inertial class of a supercuspidal representation of `GL_a(E_{w₀})` given by a
 smooth character `χ` of an open subgroup `J ⊂ GL_a(𝒪_{w₀})` is a cuspidal type (10.8), so (b) applies to the test
 vectors it defines; the condition of this section singles out no inertial class.
 
-*Needs:* 8.1; IntegralRepresentationsOfGeneralLinearGroups §§6.1, 6.3, 6.4 (`U_t`, its injectivity, twisted conjugacy).
+*Needs:* 8.1; AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (Hecke operators of functions);
+IntegralRepresentationsOfGeneralLinearGroups §§6.1, 6.3, 6.4 (`U_t`, its injectivity, twisted conjugacy).
+
+Of (c), [ShortProof] proves the two implications separately: the property gives the condition for the coset function of
+an element of the group ring, and the operator of a right invariant function that satisfies the condition has the
+property.
 
 [ShortProof], `Lib/Shimura/TraceFormula/TestFunction` (`New.Variety.IsTestVector`, `New.Variety.exists_local_hecke_element`,
 `New.Variety.dominant_doubleCoset_mul`, `New.Variety.mul_mem_strictlyDominantAt`,
 `New.Variety.isRegularHecke_of_strictlyDominantAt`, `New.Variety.exists_iwahori_hecke_element`,
-`New.Variety.exists_test_function`)
+`New.Variety.exists_test_function`); `Lib/Shimura/TraceFormula/MarkedDefiniteSums`
+(`New.Variety.heckeCosetFn_conjAtSplit_mul`); `Lib/Adelic/Hecke/Basic` (`New.heckeFun_mem_levelSpace`)
 
 ### 9.3 The trace on definite forms as a sum over marked triples
 
@@ -1937,34 +1997,37 @@ sum.
 
 A *definite form* of level `𝔑` with coefficients in a representation `ξ` of `GL_n(E)` on `W` is a function
 `φ : GL_n(𝔸_f) → W` with `φ(yx) = ξ(y)φ(x)` for `y ∈ GL_n(E)`, `φ(xk) = φ(x)` for `k ∈ K(𝔑)`, and `φ(x) = 0` unless `x`
-is a frame for some `β` that is positive definite at every infinite place; `𝓗(𝔑)` acts by right translation. A *marked
-triple* is `(xK(𝔑), y, μ)` with `x ∈ GL_n(𝔸_f)`, `y ∈ GL_n(E)`, `μ ∈ n`, with `GL_n(E)` acting by
-`z·(xK, y, μ) = (zxK, zyz^{−1}, μ)`. For `f ∈ 𝓗(𝔑)` and `ω : E[X] × n → ℂ`, the *marked* (resp. *definite*) count term
-of the orbit of `(xK, y, μ)` is `f̃(x^{−1}y^{−1}x)·ω(char y, μ)` if `(x, R)` is a signed frame, and `0` otherwise, where
-`f̃` is the coset function of `f`, and `R` is the marked reflection of `y` at `μ` (8.1) (resp. `R = 1`).
+is a frame for some `β` that is positive definite at every infinite place; `𝓗(𝔑)` acts by right translation,
+`(f·φ)(x) = Σ_{gK(𝔑)} f(g)φ(xg)` (8.1). A *marked triple* is `(xK(𝔑), y, μ)` with `x ∈ GL_n(𝔸_f)`, `y ∈ GL_n(E)`,
+`μ ∈ n`, with `GL_n(E)` acting by `z·(xK, y, μ) = (zxK, zyz^{−1}, μ)`. For `f ∈ 𝓗(𝔑)` and `ω : E[X] × n → ℂ`, the
+*marked* (resp. *definite*) count term of the orbit of `(xK, y, μ)` is `f(x^{−1}y^{−1}x)·ω(char y, μ)` if `(x, R)` is a
+signed frame, and `0` otherwise, where `R` is the marked reflection of `y` at `μ` (8.1) (resp. `R = 1`).
 (a) The count terms are well defined: they do not depend on the representative of the orbit or of the coset; for
-`g ∈ GU`, `(xg, ℓ)` is a signed frame if and only if `(zx, Φ_{v₀}(z)ℓΦ_{v₀}(z)^{−1})` is, for `z ∈ GL_n(E)`; the coset
-function of `f ∈ 𝓗(𝔑)` is invariant under conjugation by `K(𝔑)` and supported on `GU⁺`.
+`g ∈ GU`, `(xg, ℓ)` is a signed frame if and only if `(zx, Φ_{v₀}(z)ℓΦ_{v₀}(z)^{−1})` is, for `z ∈ GL_n(E)`; and an
+`f ∈ 𝓗(𝔑)`, being invariant under `K(𝔑)` on both sides, is invariant under conjugation by `K(𝔑)`, and it vanishes
+outside `GU⁺`.
 (b) (*weighted trace formula*) Let `A` be a field, `G` a group, `e : Γ → G` a homomorphism, `ρ` a representation of `Γ`
-on a finite-dimensional `A`-vector space `W`, `K ⊂ G`, `D ⊂ G`, and `M` an `A`-vector space identified with the functions `G → W` that are
-`ρ`-equivariant along `e`, vanish on `D` and are right `K`-invariant. Let `r_i ∈ G` and weights `w_i ∈ A` (finitely many)
-be such that, for `g ∉ D`, the sets `S_i(g) = {γ : g^{−1}e(γ)r_i ∈ K}` are finite with `Σ_i w_i·#S_i(g) = 1`, and empty
-for `g ∈ D`. Let `σ` be an automorphism of `G` with `σ(K) = K`, and `T` the operator `ψ ↦ a·(s∘ψ∘σ^{−1})` for
-`a ∈ A[G]` (right translation) and `s ∈ End W`. Then `M` is finite-dimensional and
-`tr T = Σ_i w_i Σ_γ ã(r_i^{−1}σ(e(γ))σ(r_i))·tr(s ρ(γ))`.
+on a finite-dimensional `A`-vector space `W`, `K ⊂ G` a subgroup, `D ⊂ G`, and `M` an `A`-vector space identified with
+the functions `G → W` that are `ρ`-equivariant along `e`, vanish on `D` and are right `K`-invariant. Let `r_i ∈ G` and
+weights `w_i ∈ A` (finitely many) be such that, for `g ∉ D`, the sets `S_i(g) = {γ : g^{−1}e(γ)r_i ∈ K}` are finite with
+`Σ_i w_i·#S_i(g) = 1`, and empty for `g ∈ D`. Let `σ` be an automorphism of `G` with `σ(K) = K`, `s ∈ End W`, and
+`ã : G → A` a right `K`-invariant function that vanishes outside finitely many cosets `gK`, such that the operator
+`T : ψ ↦ (x ↦ Σ_{gK} ã(g)·s(ψ(σ^{−1}(xg))))` maps `M` into `M`. Then `M` is finite-dimensional and
+`tr T = Σ_i w_i Σ_γ ã(r_i^{−1}σ(e(γ))σ(r_i))·tr(s ρ(γ))`. For `a ∈ A[G]` with coset function `ã = a ⋆ 1_K` (8.1), `T` is
+right translation by `a` after `ψ ↦ s∘ψ∘σ^{−1}`.
 (c) For an open subgroup `U ⊂ GL_n(𝔸_f)`, the `x` such that `(x, ℓ)` is a signed frame for some `ℓ` lie in finitely many
 classes of `GL_n(E)\GL_n(𝔸_f)/(GU ∩ U)`.
 (d) Let `𝔑` be neat and `W` finite-dimensional. Then the definite forms are finite-dimensional, and the trace of
-`f ∈ 𝓗(𝔑)` is `Σ_j Σ_{y ∈ GL_n(E)} f̃(x_j^{−1}yx_j)·tr ξ(y)` over representatives `x_j` of the finitely many double
+`f ∈ 𝓗(𝔑)` is `Σ_j Σ_{y ∈ GL_n(E)} f(x_j^{−1}yx_j)·tr ξ(y)` over representatives `x_j` of the finitely many double
 cosets `GL_n(E)\GL_n(𝔸_f)/K(𝔑)` of definite frames. If moreover `f` is regular and
 `tr ξ(y^{−1}) = Σ_{i ∈ n} ω(char y, i)` whenever `char y` is separable, then the definite count terms of `(f, ω)` have
 finite support and `tr(f | definite forms) = Σ` of the definite count terms over all orbits.
 
-**In standard terms.** The definite forms are the direct sum, over the classes of totally positive definite matrices
-`β` with frames, of spaces of functions on the finite adelic points of the definite unitary groups `U(β)`, which are
-the algebraic modular forms of the rational coefficient model of AutomorphicFormsOnReductiveGroups §7.4 for `U(β)`
-when `ξ` restricts to an algebraic representation of `U(β)` (10.9); `f ∈ 𝓗(𝔑)` acts on them through its image in the
-double-coset ring (10.5), and need not preserve the summands (10.9), and (d) is the trace of that action.
+**In standard terms.** The definite forms are the direct sum, over the classes of totally positive definite matrices `β`
+with frames, of spaces of functions on the finite adelic points of the definite unitary groups `U(β)`, which are the
+algebraic modular forms of the rational coefficient model of AutomorphicFormsOnReductiveGroups §7.4 for `U(β)` when `ξ`
+restricts to an algebraic representation of `U(β)` (10.9); `𝓗(𝔑)` acts on them, need not preserve the summands (10.9),
+and (d) is the trace of that action.
 
 *Needs:* 3.1, 8.1; ShortGRH background (the Mahler–Godement criterion for frames of varying forms: for every compact
 `C₀ ⊂ GL_n(𝔸)` (`𝔸` the adele ring of `E`, AdelicUnitaryGroupsAndAlgebraicModularForms §2.1) there are a finite set
@@ -1999,7 +2062,7 @@ is irreducible and `|n|` is odd, the change of signs of AdelicUnitaryGroupsAndAl
 patterns of product `1`, matches the marked classes with the definite ones.
 
 Let `𝔑` be neat, `|n|` odd, `f ∈ 𝓗(𝔑)` regular, `(J, χ)` a cuspidal type at a split place `w₀` (9.2) such that `f` maps
-`K(𝔑)`-fixed vectors to vectors on which `j_{w₀}(J)` acts by `χ`, in every representation, and `ω` any weight.
+`K(𝔑)`-fixed vectors to vectors on which `j_{w₀}(J)` acts by `χ`, in every representation (9.2 (c)), and `ω` any weight.
 (a) If `ω(P, ·) = 0` for every irreducible `P`, the sum of the marked count terms and the sum of the definite count terms
 of `(f, ω)` are both `0`.
 (b) For any `f ∈ 𝓗(𝔑)` (no neatness or regularity), if `ω(P, ·) = 0` for every `P` that is not irreducible, the marked
@@ -2032,19 +2095,19 @@ For maps `u_i : W → Z` of `R`-schemes, weights `a ∈ k^{(I)}` (`k` a field ov
 `u_i` form a *null family* if they satisfy the conclusion of CohomologyOfFunctorsOnTestRings §7.5 with the weights `a`:
 for every `c : W → Z`, tangent polynomials `P_{i,y}` of rank `d` with `P_{i,y}(1) ≠ 0` at all coincidences `(i, y)`
 (`a_i ≠ 0`, `y ∈ W(k)`, `c(y) = u_i(y)`) force finitely many coincidences and
-`Σ a_i·coeff_{X^h}(P_{i,y})/P_{i,y}(1) = 0`. An element `b ∈ 𝓗(𝔑)` is *`h`-null* (for `ν`) if, when `b` is regular,
-for every `α ∈ 𝓞_E^ν` the marked count terms of `(b, 1)` have finite support and the sum of the marked count terms of
-`(b, ω)` is `0` for `ω(P, μ) = coeff_{X^h} p_{2α, P, μ}` (8.1). A system `θ` of complex numbers
-`θ(w, j)`, `w` safe split, *occurs in weight `h`* (for `ν`) if for every finite combination `p = Σ_L c_L τ_L` of words in
-the `τ_{w,j}` with `Σ_L c_L Π_{(w,j) ∈ L} θ(w, j) = 1`, some `b·p`, `b ∈ 𝓗(𝔑)`, is not `h`-null. ("Occurs in weight
-`h`" is a condition on counts of fixed points through their local terms, not the occurrence of `θ` in a cohomology
-group; by 9.8 (c) it makes `h` a Hodge–Tate jump of the eigenquotient there.)
+`Σ a_i·coeff_{X^h}(P_{i,y})/P_{i,y}(1) = 0`. An element `b ∈ 𝓗(𝔑)` is *`h`-null* (for `ν`) if, when `b` is regular, for
+every `α ∈ 𝓞_E^ν` the marked count terms of `(b, 1)` have finite support and the sum of the marked count terms of
+`(b, ω)` is `0` for `ω(P, μ) = coeff_{X^h} p_{2α, P, μ}` (8.1). A system `θ` of complex numbers `θ(w, j)`, `w` safe
+split, *occurs in weight `h`* (for `ν`) if for every finite combination `p = Σ_L c_L τ_L` of words in the `τ_{w,j}`
+(products in `𝓗(𝔑)` over `ℂ`) with `Σ_L c_L Π_{(w,j) ∈ L} θ(w, j) = 1`, some `b ∗ p`, `b ∈ 𝓗(𝔑)`, is not `h`-null.
+("Occurs in weight `h`" is a condition on counts of fixed points through their local terms, not the occurrence of `θ` in
+a cohomology group; by 9.8 (c) it makes `h` a Hodge–Tate jump of the eigenquotient there.)
 (a) For `y ∈ GL_n(E)` with separable characteristic polynomial, its marked reflections are reflections, and a reflection
 `J` with `Φ_{v₀}(y)JΦ_{v₀}(y)^{−1} = J` is the marked reflection of `y` at exactly one index.
 (b) If `x^{−1}zx` is integral, `β ∈ 𝓞_E` and `B = 1 − 2βz`, then `B` preserves `Eⁿ ∩ xÔⁿ`, `det B ≠ 0` and
 `[B^{−1}Λ : Λ] = Π_{σ : E → ℂ} σ(det B)` for `Λ = Eⁿ ∩ xÔⁿ`.
 (c) Let `𝓜` be a model (8.2) at a neat level, `b ∈ 𝓗(𝔑)` over `ℂ` and `h ∈ ℕ`. If for all large levels `i` and all `α`
-the maps `m_α∘p_q : W_i → Z`, `q ∈ GL_n(𝔸_f)/K(𝔑)`, with weights `b̃(q)`, form a null family of rank `d` and degree
+the maps `m_α∘p_q : W_i → Z`, `q ∈ GL_n(𝔸_f)/K(𝔑)`, with weights `b(q)`, form a null family of rank `d` and degree
 `h`, then `b` is `h`-null.
 
 *Needs:* 3.1, 8.1, 8.2, 9.3.
@@ -2094,9 +2157,9 @@ eigenforms and occurrence taken for `Ψ`), `θ` occurs in weight `z + μ` (for `
 **In standard terms.** Through 10.9 (a), a test eigenform is an element of the direct sum of the spaces `M_β` of
 functions on the groups `G_β¹(𝔸_f)`, which are direct sums of spaces of algebraic modular forms on the definite
 unitary groups `U(β)` when `ξ` restricts to algebraic representations of these groups (10.9 (b)), that is a test
-vector at two split places and an eigenvector, with eigenvalues `θ(w, j)`, of the images of the `τ_{w,j}` in the
-double-coset ring (10.5). The conclusion, occurrence in a weight, is the condition on counts of fixed points of 9.5;
-it is not a statement about the standard objects.
+vector at two split places and an eigenvector, with eigenvalues `θ(w, j)`, of the double cosets `τ_{w,j}` (8.1 (a)).
+The conclusion, occurrence in a weight, is the condition on counts of fixed points of 9.5; it is not a statement about
+the standard objects.
 
 *Needs:* 8.1, 9.2, 9.3, 9.4, 9.5; IntegralRepresentationsOfGeneralLinearGroups §§1.1, 1.3 (polynomial representations,
 Schur matrices); HolomorphicDiscreteSeriesOfUnitaryGroups §7.1 (Weyl's character formula);
@@ -2207,13 +2270,13 @@ statement itself asserts only that a representation with (a)–(c) exists.
 This layer relates the objects of the route to the standard objects owned by the general roadmaps of the library, and
 states on the standard objects the results of the route that other roadmaps use: unitary PEL data (10.1), the double
 cosets that describe the complex points of PEL moduli spaces (10.2), theta groups and Tate trivialisations (10.3), the
-analytification, the exponential and the Appell–Humbert classification of a complex abelian variety (10.4), the
-double-coset ring (10.5), neat subgroups (10.6), correspondences on the special fibre (10.7), types of supercuspidal
-representations (10.8), algebraic modular forms on definite unitary groups (10.9), ℓ-adic étale cohomology with
-proper and smooth base change (10.10), Fontaine's crystalline representations and Hodge–Tate weights (10.11), and the
-eigenquotient of étale cohomology as the representation of 9.8 (10.12).
-[ShortProof] proves none of these statements; each section gives a `*Proof route:*` in place of the method of the
-formal proof.
+analytification, the exponential and the Appell–Humbert classification of a complex abelian variety (10.4), neat
+subgroups (10.6), correspondences on the special fibre (10.7), types of supercuspidal representations (10.8), algebraic
+modular forms on definite unitary groups (10.9), ℓ-adic étale cohomology with proper and smooth base change (10.10),
+Fontaine's crystalline representations and Hodge–Tate weights (10.11), and the eigenquotient of étale cohomology as the
+representation of 9.8 (10.12); the Hecke algebra is the double-coset ring from 8.1 on, and 10.5 is an index.
+[ShortProof] proves none of these statements; each section that states something gives a `*Proof route:*` in place of
+the method of the formal proof.
 
 ### 10.1 PEL data and unitary PEL data
 
@@ -2446,33 +2509,12 @@ ComplexComparisonPartII §C0.4 (Coherent analytification).
 
 ### 10.5 The Hecke algebra and the double-coset ring
 
-*Origin:* particular to this roadmap: the comparison of the group-ring Hecke algebra of 8.1 with the double-coset ring
-of the Hecke pair `(GU⁺, K(𝔑))` (G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions* (1971),
-ch. 3), acting on invariants as in AutomorphicFormsOnReductiveGroups §0.6.
-
-*Proof route:* in the representation of `GL_n(𝔸_f)` on the formal `k`-linear combinations of the cosets `gK`, an
-element `a` sends the coset `K` to its coset function; as `K` is a `K`-fixed point, `a ∈ 𝓗(𝔑)` makes the coset
-function left `K`-invariant. For `v ∈ π^K`, `π(a)v = Σ_{gK} f_a(g)π(g)v`, which is the operator of `h(a)` in §0.6.
-Conversely, for a function `f` invariant under `K` on both sides with finitely many cosets in its support, contained
-in `GU⁺`, the sum of the `f(g)[g]` over representatives `g` of these cosets lies in `𝓗(𝔑)`, since on a `K`-fixed
-vector `Σ f(g)π(g)v` does not depend on the representatives and is `K`-fixed by the left invariance of `f`; its image
-is `Σ_D f(D)·D`. The operators of §0.6 on the `K`-invariants of the representation on cosets, evaluated at the coset
-`K`, send `T ∈ 𝕋` to its coset function, so they determine `T`; hence `h(ab) = h(a)h(b)` follows from
-`π(ab) = π(a)π(b)` and the composition law of §0.6.
-
-Let `k` be a commutative ring, `K = K(𝔑)`, and `𝕋 = 𝕋(GU⁺, K; k)` the double-coset ring of the Hecke pair `(GU⁺, K)`
-(Mathlib's `HeckeRing`, with basis the double cosets `KgK`, `g ∈ GU⁺`), acting on the `K`-invariants of every
-representation `π` of `GU` on a `k`-module by `KgK ↦ (v ↦ Σ_i π(b_i)v)` for `KgK = ⊔_i b_iK`, as in
-AutomorphicFormsOnReductiveGroups §0.6. For `a ∈ 𝓗(𝔑)` with coset function `f_a` (8.1) put `h(a) = Σ_D f_a(D)·D`, the
-sum over the double cosets `D ⊂ GU⁺`.
-(a) The coset function of every `a ∈ 𝓗(𝔑)` is invariant under `K` on both sides and supported on finitely many double
-cosets contained in `GU⁺`; `h : 𝓗(𝔑) → 𝕋` is a surjective homomorphism of `k`-algebras.
-(b) For every representation `π` of `GL_n(𝔸_f)` on a `k`-module and every `v ∈ π^K`, `π(a)v` is the action of `h(a)`
-on `v`. The kernel of `h` consists of the `a` that act by `0` on the `K`-invariants of every representation.
-
-An element of `𝓗(𝔑)` records a representative in the group ring, which no action on `K`-invariants sees.
-
-*Needs:* 8.1; AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants).
+`𝓗(𝔑)` is, by its definition in 8.1, the double-coset ring of the Hecke pair `(K(𝔑), GU⁺)` over `k` (Mathlib's
+`HeckeRing`), written as an algebra of functions invariant under `K(𝔑)` on both sides, with its action on the
+`K(𝔑)`-invariants of a representation (AutomorphicFormsOnReductiveGroups §0.6); and for `j ≤ |n|`, `τ_{w,j}` is the
+double coset `K(𝔑)·g_{w,j}·K(𝔑)` (8.1 (a)). The description of its elements by elements of the group ring, in which the
+formal proof is written, is AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (b) for this pair. This section states
+nothing further.
 
 ### 10.6 Neat levels
 
@@ -2625,8 +2667,8 @@ consequence of proper and smooth base change, read as in CohomologyOfFunctorsOnT
 *Proof route:* the descent hypothesis of 8.2 for `Vⁿ` is CohomologyOfFunctorsOnTestRings §3.5 (b) for the Galois
 coverings `π_i` of the model; it passes to étale cohomology through the identification, which is natural for the legs
 and the deck transformations. As `F(π_{I(w)})` is injective, `t(w, j)` is determined by `F(π_{I(w)})∘t(w, j)`, the sum
-of the pull-backs along the legs over `τ_{w,j}`, so the two families of operators correspond; they commute with the
-automorphisms of `Ω`, which commute with all pull-backs. (b) is 9.1 transported through the identification, natural
+of the pull-backs along the legs `p_{g_A}`, `dim A = j`, so the two families of operators correspond; they commute with
+the automorphisms of `Ω`, which commute with all pull-backs. (b) is 9.1 transported through the identification, natural
 for the `u_i` and equivariant for `Γ`. For (c): `A` is a valuation ring of the algebraically closed field `Ω`, so every
 monic polynomial over `A` has its roots in `A`, these being integral over `A`; thus `A` is an absolutely integrally
 closed local domain in which of any two elements one divides the other, `ℓ` is invertible in `A` and its maximal ideal
@@ -2805,6 +2847,10 @@ GaloisRepresentationsOfUnitaryEigenforms §§1.1, 1.3 (Hecke polynomials, local 
 - The valuative criterion of properness, which extends points of the generic fibre over a valuative arc (in 5.4):
   `AlgebraicGeometry.IsProper.eq_valuativeCriterion`, `AlgebraicGeometry.ValuativeCriterion.existence`,
   `AlgebraicGeometry.ValuativeCriterion.uniqueness` (Mathlib).
+- The Hecke ring of a Hecke pair, its product and its right action on the module of cosets (in 8.1): `HeckeRing`,
+  `IsHeckeTriple` (Mathlib); `HeckeCosetModule.mul`, `HeckeCosetModule.instRingHeckeRing`, `LeftCosetModule`,
+  `LeftCosetModule.instModuleMulOpposite` (Tau Ceti). The action on the invariants of a representation by sums over
+  the cosets `bK(𝔑)` is not in the library at the pin.
 
 On Tau Ceti's main branch, later than the revision pinned here: the extension of a morphism from the generic point of a
 base whose local rings are valuation rings to a unique section of a universally closed, separated morphism locally of
@@ -2823,8 +2869,9 @@ finite type (in 5.4), `AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_valu
   equivariant maps (9.7): its §3.7.
 - Hecke polynomials, local data and weights with their jumps (9.6, 9.8, 10.11):
   GaloisRepresentationsOfUnitaryEigenforms §§1.1, 1.3.
-- Adeles, Hecke operators of `GL_n` at a place, and the change of signs of elliptic similitudes (3.1, 8.1, 9.4):
-  AdelicUnitaryGroupsAndAlgebraicModularForms §§2.1, 3.1, 7.9.
+- Adeles, Hecke operators of `GL_n` at a place, the Hecke algebra of a Hecke pair with its coset module and the
+  description of its elements in the group algebra, and the change of signs of elliptic similitudes (3.1, 8.1, 9.2,
+  9.4): AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 2.1, 3.1, 7.9.
 - The single cosets of the Hecke operators of `GL_n` at a place, indexed by subspaces (8.1):
   WeilRepresentationsOnBanachSpacesOfData §9.1.
 - Iwahori–Hecke operators, their injectivity and twisted conjugacy, and polynomial representations of `GL_a` with their
