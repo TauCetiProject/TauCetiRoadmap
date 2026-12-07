@@ -279,7 +279,9 @@ Prove:
 
 Construct the truncation `jetAlgebra R A m → jetAlgebra R A (m + 1)` (`a⁽ᵏ⁾ ↦ a⁽ᵏ⁾`), the
 projection `A → jetAlgebra R A m` (`a ↦ a⁽⁰⁾`) and the constant-jet map `jetAlgebra R A m → A`
-(`a⁽⁰⁾ ↦ a`, `a⁽ᵏ⁾ ↦ 0` for `k > 0`) (Vojta, Remark 1.5), and prove:
+(`a⁽⁰⁾ ↦ a`, `a⁽ᵏ⁾ ↦ 0` for `k > 0`) (Vojta, Remark 1.5, for the truncation and the projection; the
+constant-jet map is the projection to degree zero of the grading of Vojta, Definition 1.3), and
+prove:
 
 - on points, the truncation is reduction modulo `u^{m+1}`, the projection is evaluation at `u = 0`,
   and the constant-jet map is the inclusion `T → T[u]/(u^{m+1})`;
@@ -618,8 +620,8 @@ with projections `π_m : J_∞(X/S) ⟶ J_m(X/S)`. Prove:
 
 For a group object `G` of `Over S` (Mathlib `CategoryTheory.GrpObj`), `J_m(G/S)` is a group
 object, because `J_m` preserves finite products (4.2): it is `Functor.mapGrp` of the jet functor on
-`Over S`. On points, `(J_m G)(T) ≅ G(T_m)` as groups; the truncations, the projections and the
-constant jets are homomorphisms, and `J_m` of a homomorphism is a homomorphism. For affine
+`Over S` (over a field, Ein–Mustaţă 2009, Remark 2.8 (ii)). On points, `(J_m G)(T) ≅ G(T_m)` as
+groups; the truncations, the projections and the constant jets are homomorphisms, and `J_m` of a homomorphism is a homomorphism. For affine
 `G = Spec H` over `S = Spec R` with `H` of finite presentation, the Hopf algebra of `J_m G` is the
 Weil restriction of `R[u]/(u^{m+1}) ⊗[R] H` along `R[u]/(u^{m+1})` with Tau Ceti's Hopf structure
 (`WeilRestriction.instHopfAlgebra`), through the isomorphism of 1.1, and Tau Ceti's
@@ -641,14 +643,20 @@ Ceti `Algebra/HopfAlgebra/WeilRestriction.lean` (`WeilRestriction.instHopfAlgebr
 
 For every group scheme `G` over `S` and `m ≥ 0`, the kernel
 `V_{m+1} = ker(π_{m+1,m} : J_{m+1} G → J_m G)` is commutative and isomorphic to the vector group
-`𝕍(ω_G)`, where `ω_G = e^* Ω_{G/S}` is the cotangent sheaf along the unit section: on points, `V_{m+1}(T) = Hom(e^*Ω_G ⊗ 𝒪_T, u^{m+1}𝒪_T)`.
+`𝕍(ω_G)`, where `ω_G = e^* Ω_{G/S}` is the cotangent sheaf along the unit section: on points,
+`V_{m+1}(T) = Hom(e^*Ω_G ⊗ 𝒪_T, u^{m+1}𝒪_T)`, the fibre of 2.3 over the unit jet (over an
+algebraically closed field, Mustaţă 2001, Lemma 1.2).
 For affine `G` this is Tau Ceti's `congruenceQuotientEquiv` applied to `I = (u^{m+1})` and `J = 0` in `T[u]/(u^{m+2})` (square-zero by 0.1) and Tau Ceti's
 `AdditiveGroup.pointsMulEquiv` for `Spec Sym ω_G`. The conjugation action of `J_{m+1} G` on
 `V_{m+1}` factors through `J_{m+1} G → G` and is the adjoint action on `Lie(G) = 𝕍(ω_G)`. For `G`
-smooth, the sequence `1 → V_{m+1} → J_{m+1} G → J_m G → 1` is exact (4.3 surjectivity), so `K_m` is an iterated extension of `m` copies of `𝕍(ω_G)`; for `G` smooth
-over a field, `K_m` is smooth, connected and unipotent.
+smooth, the sequence `1 → V_{m+1} → J_{m+1} G → J_m G → 1` is exact on `T`-points for every affine
+`T` over `S`: a smooth morphism lifts points along the square-zero thickening `T_m ⊂ T_{m+1}` of
+affine schemes (2.3 when `G` and `S` are affine; EGA IV₄, Definitions 17.1.1 and 17.3.1, in
+general), so `G(T_{m+1}) → G(T_m)` is surjective. Hence the sequence is exact as a sequence of
+sheaves, `π_{m+1,m}` being moreover smooth and surjective (4.3), and `K_m` is an iterated extension
+of `m` copies of `𝕍(ω_G)`; for `G` smooth over a field, `K_m` is smooth, connected and unipotent.
 
-*Needs:* 5.1, 0.1, 4.3; Tau Ceti `Algebra/AlgebraicGroup/CongruenceSubgroup/Quotient.lean`
+*Needs:* 5.1, 0.1, 2.3, 4.3; Tau Ceti `Algebra/AlgebraicGroup/CongruenceSubgroup/Quotient.lean`
 (`congruenceQuotientEquiv`), `Algebra/AlgebraicGroup/AdditiveGroup/Basic.lean`
 (`AdditiveGroup.pointsMulEquiv`), `AlgebraicGeometry/RelativeSpec/SymmetricAlgebra`
 (`TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraHomEquiv` and
@@ -761,8 +769,9 @@ criterion for regular sequences); Mathlib `RingTheory.Sequence.IsRegular`,
 
 ### 6.3 Jet schemes of local complete intersections
 
-Let `X` be a local complete intersection of pure dimension `n` over a perfect field `k`
-(Zariski-locally a complete intersection in an affine space). Prove:
+Let `X` be a reduced local complete intersection of pure dimension `n` over a perfect field `k`
+(Zariski-locally a complete intersection in an affine space), so that its smooth locus is dense.
+Prove:
 
 - every irreducible component of `J_m(X)` has dimension `≥ (m+1)n` (6.2 locally);
 - `π_{m,0}^{-1}(X_sm) = J_m(X_sm)` is smooth of dimension `(m+1)n` (4.3), irreducible if `X` is;
@@ -788,10 +797,15 @@ over a field), §0.17–0.18 (Cohen–Macaulay schemes, Serre's criterion); Math
 - Non-example (the field must be perfect): over `k = 𝔽_p(t)`, `X = Spec k[x]/(x^p − t)` is an
   integral local complete intersection of dimension `0` with no smooth point; `J_1(X) = X × 𝔸¹` is
   irreducible although `dim π_{1,0}^{-1}(X_sing) = 1` is not `< 0`.
+- Non-example (`X` must be reduced): `X = Spec ℚ[x]/(x²)` is an irreducible complete intersection
+  of dimension `0` with no smooth point, so `X_sing = X`. Its `J_1(X)` is
+  `Spec ℚ[x⁽⁰⁾, x⁽¹⁾]/((x⁽⁰⁾)², x⁽⁰⁾x⁽¹⁾)`, irreducible with reduction the line of `x⁽¹⁾`, yet
+  `dim π_{1,0}^{-1}(X_sing) = 1` is not `< 0`, `J_1(X)` is not reduced, and `codim(X_sing, X) = 0`.
 
 ## Layer 7: contact loci, minimal log discrepancies and Mustaţă's theorem in characteristic zero
 
-Throughout, `k` is an algebraically closed field of characteristic zero.
+Throughout, `k` is an algebraically closed field of characteristic zero. Results that the sources
+prove over `ℂ` or over an uncountable field hold over `k` by the base-field invariance of 7.4.
 
 ### 7.1 Cylinders in arc spaces of smooth varieties
 
@@ -895,9 +909,9 @@ that both are computed on a log resolution of `(X, 𝔞 · I_W)`
 **Mather and Mather–Jacobian discrepancies.** For an arbitrary variety `X` of dimension `n` and a
 resolution `g : Y → X` (`Y` smooth, `g` proper birational), the **Mather discrepancy** of a prime
 divisor `E ⊂ Y` is `k̂_E(X) = ord_E(Jac_g)`, `Jac_g = Fitt_0(Ω_{Y/X})`; equivalently, when `g`
-factors through the Nash blowup, the image of `g^*Ω^n_X → Ω^n_Y` is `𝒪_Y(−K̂_{Y/X}) ⊗ Ω^n_Y` with
-`K̂_{Y/X} = ∑_E k̂_E E` (de Fernex–Docampo, Definition 3.1 and Remark 3.2; Ein–Ishii,
-Definition 2.1). The **Mather–Jacobian log discrepancy** of `(X, 𝔞^c)` is
+factors through the Nash blowup (NashBlowups §§2.1–2.2), the image of `g^*Ω^n_X → Ω^n_Y` is
+`𝒪_Y(−K̂_{Y/X}) ⊗ Ω^n_Y` with `K̂_{Y/X} = ∑_E k̂_E E` (de Fernex–Docampo, Definition 3.1 and
+Remark 3.2; Ein–Ishii, Definition 2.1). The **Mather–Jacobian log discrepancy** of `(X, 𝔞^c)` is
 `a_MJ(E; X, 𝔞^c) = k̂_E(X) − ord_E(Jac_X) + 1 − ord_E(𝔞^c)` (de Fernex–Docampo's log Jacobian
 discrepancy, Definition 4.1; Ein–Ishii, Definition 2.3 and Remark 2.4 for mixed ideals), and the
 **Mather log discrepancy** is `â(E; X, 𝔞^c) = k̂_E(X) + 1 − ord_E(𝔞^c)`, so that
@@ -920,12 +934,12 @@ Proposition 3.4). In particular, for `X` a normal local complete intersection, t
 (Ein–Mustaţă 2009, Corollary 9.3 and Remark 9.6; de Fernex–Docampo, Corollary 3.5 and Remark 4.4;
 Ein–Ishii, Remark 2.5).
 
-**Canonical and rational singularities.** For `X` normal with `ω_X` invertible (normal
-Gorenstein; in particular normal local complete intersections, `ω_X` being invertible for a local
-complete intersection by SchemeAndStackFoundations §2.19, `upperShriek_lci`), `K_X` is Cartier and,
-for a resolution `g : Y → X`, the relative canonical divisor `K_{Y/X} = ∑_E a(E; X, 0) E` is the
-unique divisor supported on the exceptional locus with `ω_Y ≅ g^*ω_X ⊗ 𝒪_Y(K_{Y/X})` extending the
-identity off the exceptional locus. Define:
+**Canonical and rational singularities.** For `X` normal with `ω_X` invertible (in particular
+normal Gorenstein varieties, such as normal local complete intersections, `ω_X` being invertible for
+a local complete intersection by SchemeAndStackFoundations §2.19, `upperShriek_lci`), `K_X` is
+Cartier and, for a resolution `g : Y → X`, the relative canonical divisor
+`K_{Y/X} = ∑_E a(E; X, 0) E` is the unique divisor supported on the exceptional locus with
+`ω_Y ≅ g^*ω_X ⊗ 𝒪_Y(K_{Y/X})` extending the identity off the exceptional locus. Define:
 
 - `X` has **canonical singularities** if `K_{Y/X} ≥ 0` for one resolution, equivalently every
   resolution;
@@ -934,19 +948,35 @@ identity off the exceptional locus. Define:
   `R^i h_*𝒪 = 0` for proper birational `h` between smooth varieties).
 
 Prove **Grauert–Riemenschneider vanishing**: `R^i g_* ω_Y = 0` for `i > 0` and `g` a projective
-resolution, by compactifying and applying AlgebraicModuliForArithmeticGeometry §9.10
-`algebraicAdjointVanishing` to a relatively ample divisor, with Serre vanishing and the Leray
-spectral sequence. Prove **Elkik's theorem** in the form: a normal Gorenstein variety has rational
-singularities iff it has canonical singularities (Elkik, Flenner; Kollár–Mori, Corollary 5.24, as
-cited in Mustaţă 2001, Remark 2.2). For
-`⇒`, rational singularities give `g_*ω_Y = ω_X` by duality, so `K_{Y/X} ≥ 0`; for `⇐`,
-`K_{Y/X} ≥ 0` gives `g_*ω_Y = ω_X`, Grauert–Riemenschneider gives `Rg_*ω_Y = ω_X`, and Grothendieck
-duality on the Cohen–Macaulay `X` gives `Rg_*𝒪_Y = 𝒪_X`. Under Grauert–Riemenschneider vanishing,
-this definition agrees with the one stated in CrystallineCohomologyPartII §5.9.
+resolution, by restricting to an affine open of `X`, compactifying, and applying
+AlgebraicModuliForArithmeticGeometry §9.10 `algebraicAdjointVanishing` to the pullback `g^*(mA)` of
+an ample divisor `A` on the compactification, which is nef and big, with Serre vanishing for `mA`,
+`m ≫ 0`, and the Leray spectral sequence. Prove **Elkik's theorem** in the form: a normal
+Gorenstein variety has rational singularities iff it has canonical singularities (Elkik, Flenner;
+Kollár–Mori, Corollary 5.24, as cited in Mustaţă 2001, Remark 2.2). For `⇒`, rational
+singularities give `g_*ω_Y = ω_X` by duality, so `K_{Y/X} ≥ 0`; for `⇐`, `K_{Y/X} ≥ 0` gives
+`g_*ω_Y = ω_X`, Grauert–Riemenschneider gives `Rg_*ω_Y = ω_X`, and Grothendieck duality on the
+Cohen–Macaulay `X` gives `Rg_*𝒪_Y = 𝒪_X`. Under Grauert–Riemenschneider vanishing, this definition
+agrees with the one stated in CrystallineCohomologyPartII §5.9.
 
-*Needs:* MultiplierIdealsOfPairsAndPointSeparation §9.10a (divisors over `X`, discrepancies, log
-resolutions); ResolutionOfSingularitiesCharacteristicZero §5.1–5.2 (principalization and embedded
-resolution); SchemeAndStackFoundations §2.6 (coherent cohomology, higher direct images), §2.19
+**Base field.** Prove that the notions of this layer do not change under an extension `k ⊆ K` of
+algebraically closed fields. Jet schemes and arc spaces commute with the base change (4.2, 4.4), so
+dimensions of constructible subsets of jet schemes, codimensions of cylinders and contact loci, and
+irreducibility of jet schemes are unchanged. A resolution of `X` through the blowup of `Jac_X`, on
+which `𝔞`, `Jac_X` and `I_W` become invertible with SNC support together with the exceptional
+locus, base-changes to such a resolution of `X_K` with the same discrepancies, Mather discrepancies
+and orders; `lct`, `mld`, their Mather and
+Mather–Jacobian versions and canonical singularities, computed from these numbers on such a
+resolution (above), are therefore unchanged, and so are normality, the local complete intersection
+property and rational singularities (flat base change). The sources of 7.5–7.7 work over `ℂ`
+(Mustaţă 2002; Ein–Mustaţă–Yasuda; Ein–Mustaţă 2004; de Fernex–Docampo; Ishii 2013) or over an
+uncountable `k` (Ein–Mustaţă 2009, §7; Ein–Ishii, §2); their statements hold over every `k`, both
+sides of each being unchanged on passing to an uncountable algebraically closed extension of `k`.
+
+*Needs:* 4.2, 4.4; MultiplierIdealsOfPairsAndPointSeparation §9.10a (divisors over `X`,
+discrepancies, log resolutions); NashBlowups §§2.1–2.2 (the Nash blowup);
+ResolutionOfSingularitiesCharacteristicZero §5.1–5.2 (principalization and embedded resolution);
+SchemeAndStackFoundations §2.6 (coherent cohomology, higher direct images), §2.19
 (`upperShriek_lci`), §2.20 (relative dualising sheaves, Serre and Grothendieck duality), §4.11
 (modifications), §4.17 (SNC divisors), §0.17–0.18; AlgebraicModuliForArithmeticGeometry §9.10
 (`algebraicAdjointVanishing`); Tau Ceti `TauCeti.fittingIdeal`.
@@ -970,8 +1000,9 @@ Let `Y` be smooth of dimension `n`, `𝔞^c = ∏ᵢ 𝔞ᵢ^{cᵢ}` and `W ⊊ 
 
 - **Minimal log discrepancies** (Ein–Mustaţă–Yasuda, Theorem 2.6 (i) ⇔ (iii), with `X` smooth so
   that `Z = ∅` and `e = 0`; Ein–Mustaţă 2009, Theorem 7.4):
-  `mld(W; Y, 𝔞^c) = inf_{m ∈ ℕ^r} (codim(⋂ᵢ Cont^{≥mᵢ}(𝔞ᵢ) ∩ Cont^{≥1}(I_W)) − ∑ᵢ cᵢ mᵢ)`, the
-  infimum being attained on finitely many `m` read off a log resolution.
+  `mld(W; Y, 𝔞^c) = inf_{m ∈ ℕ^r} (codim(⋂ᵢ Cont^{≥mᵢ}(𝔞ᵢ) ∩ Cont^{≥1}(I_W)) − ∑ᵢ cᵢ mᵢ)`; when
+  `mld(W; Y, 𝔞^c)` is finite the infimum is attained, at one of finitely many `m` read off a log
+  resolution.
 - **Log canonical thresholds** (Mustaţă 2002, Corollary 0.2 and Corollary 3.4; Ishii 2013,
   Corollary 3.6): for `Z = V(𝔞)`,
   `lct(Y, 𝔞) = min_{m ≥ 1} codim(Cont^{≥m}(𝔞))/m = n − sup_{m ≥ 0} dim J_m(Z)/(m + 1)`, and
@@ -1011,14 +1042,21 @@ and `W ⊊ X` closed. Prove:
   Ein–Ishii, Proposition 2.9): if `X ⊂ A` is a closed subvariety of codimension `e` of a smooth
   variety `A`, `𝔞̃` an ideal on `A` with `𝔞 = 𝔞̃ 𝒪_X` nonzero, and `W ⊊ X` closed, then
   `mld_MJ(W; X, 𝔞^c) = mld(W; A, 𝔞̃^c · I_X^e)`.
-- **Jet formula** (Ein–Ishii, Proposition 2.13): with `N = dim A` and `M = max(m, l)`,
-  `mld_MJ(W; X, 𝔞^c) = inf_{m,l ≥ 0} ((M+1)N − (m+1)c − (l+1)e − dim(π_M^{-1}J_m(V(𝔞̃)) ∩
-  π_M^{-1}J_l(X) ∩ π_{M,0}^{-1}(W)))` in `J_M(A)`, and in particular
-  `mld_MJ(W; X) = inf_m ((m+1)n − dim π_{m,0}^{-1}(W))` with `π_{m,0} : J_m(X) → X`
-  (Ein–Ishii, Proposition 2.13, formula (2)).
+- **Jet formula** (Ein–Ishii, Proposition 2.13, with the terms below restored): for one ideal
+  `𝔞 = 𝔞̃𝒪_X` with exponent `c`, put `N = dim A`, `Z = V(𝔞̃)` and `M = max(m, l)`; then
+  `mld_MJ(W; X, 𝔞^c)` is the smaller of the two infima
+  `inf_{l ≥ 0} ((l+1)n − dim π_{l,0}^{-1}(W))`, with `π_{l,0} : J_l(X) → X`, and
+  `inf_{m,l ≥ 0} ((M+1)N − (m+1)c − (l+1)e − dim(π_{M,m}^{-1}J_m(Z) ∩ π_{M,l}^{-1}J_l(X) ∩ π_{M,0}^{-1}(W)))`,
+  the dimension taken in `J_M(A)`. The first collects the arcs with no condition along `Z`; when
+  `W ⊆ Z` it is never smaller than the second and may be dropped. The source drops it without that
+  hypothesis, and a Check below shows it is needed when `W ⊄ Z`. In particular, for `𝔞 = 𝒪_X`
+  (`𝔞̃ = 𝒪_A`, `Z = ∅`), `mld_MJ(W; X) = inf_m ((m+1)n − dim π_{m,0}^{-1}(W))` (Ein–Ishii,
+  Proposition 2.13, formula (2)).
 
-The route: 7.5 on `A` for the mixed pair `(A, 𝔞̃^c I_X^e)`, shifted from contact loci to jets,
-gives the jet formula after inversion of adjunction. For inversion of adjunction, `≥` is a
+The route: 7.5 on `A` for the mixed pair `(A, 𝔞̃^c I_X^e)` gives the jet formula after inversion of
+adjunction, a contact order `m + 1 ≥ 1` along `𝔞̃` becoming the condition `J_m(Z)` on jets and the
+contact order `0` giving the first infimum; the terms of contact order `0` along `I_X` are never
+smaller than those of order `1`, since `W ⊆ X`. For inversion of adjunction, `≥` is a
 comparison on a factorizing embedded log resolution `N → A` with induced `Y → X`, where
 `∑_E (k̂_E(X) − ord_E Jac_X) E = (K_{N/A} − eG)|_Y` for `I_X 𝒪_N = I_Y 𝒪_N(−G)` (de Fernex–Docampo,
 Proposition 4.9). For `≤`, a prime divisor `F` over `A` with centre in `X` has
@@ -1031,8 +1069,8 @@ proof of Theorem 4.10, Claim 4.11, using Ein–Mustaţă 2009, Lemmas 8.3 and 8.
 **Corollary (local complete intersections).** For `X` a normal local complete intersection variety
 of dimension `n` and `W ⊊ X` closed, `mld(W; X) = inf_m ((m+1)n − dim π_{m,0}^{-1}(W))`, since
 `mld = mld_MJ` by 7.4 (Ein–Mustaţă 2004, Corollary 3.2; Ein–Mustaţă 2009, Theorems 7.4 and 7.9;
-stated over `ℂ` and over uncountable `k` respectively, and both sides of the formula are unchanged
-by an extension of the algebraically closed base field).
+stated over `ℂ` and over uncountable `k` respectively, and valid over `k` by the base-field
+invariance of 7.4).
 
 *Needs:* 6.3, 7.1–7.5.
 
@@ -1045,6 +1083,10 @@ by an extension of the algebraically closed base field).
   `x⁽¹⁾ = y⁽¹⁾ = y⁽²⁾ = 0` and leave `x⁽²⁾, …, x⁽⁵⁾, y⁽³⁾, y⁽⁴⁾, y⁽⁵⁾` free, so
   `(m+1)n − dim π_{5,0}^{-1}(0) = 6 − 7 = −1 < 0`, as in the worked example of the cusp.
 - For `X` lci but not normal, such as the nodal cubic, `a_MJ` is defined although `a(E; X, 0)` is not.
+- Non-example (the first infimum of the jet formula is needed): `A = 𝔸²`, `X = {y = 0}` (`e = 1`),
+  `W = {0}`, `𝔞̃ = (x − 1)`, `c = 1`. Since `𝔞` is the unit ideal near `0`,
+  `mld_MJ(W; X, 𝔞^c) = mld(0; 𝔸¹) = 1`; the first infimum gives `(l+1) − l = 1` for every `l`,
+  while the second is `+∞`, no jet over the origin lying over `Z = {x = 1}`.
 
 ### 7.7 Mustaţă's theorem
 
@@ -1121,8 +1163,12 @@ Not owned here:
   multiplier ideals of pairs (MultiplierIdealsOfPairsAndPointSeparation §§9.10a–9.10b); 7.4 builds
   its pairs with ideals, Mather–Jacobian and Gorenstein vocabulary on §9.10a. Mather and
   Mather–Jacobian multiplier ideals, and Du Bois singularities, are not treated.
-- Inversion of adjunction, motivic integration with values in a Grothendieck ring of varieties, and
-  Greenberg's and Denef–Loeser's rationality theorems: these lie outside this roadmap.
+- Inversion of adjunction along a divisor for ordinary minimal log discrepancies,
+  `mld(W; X, D + Y) = mld(W; D, Y|_D)` for a normal Cartier divisor `D` of a normal `X` (Ein–Mustaţă
+  2004, Theorem 1.1, for local complete intersections `X`), as distinct from the Mather–Jacobian
+  inversion of adjunction in a smooth ambient variety of 7.6; motivic integration with values in a
+  Grothendieck ring of varieties; and Greenberg's and Denef–Loeser's rationality theorems: these lie
+  outside this roadmap.
 - Resolution of singularities (ResolutionOfSingularitiesCharacteristicZero), duality and coherent
   cohomology (SchemeAndStackFoundations), Kawamata–Viehweg vanishing
   (AlgebraicModuliForArithmeticGeometry §9.10), Cohen–Macaulay and complete intersection local
@@ -1197,6 +1243,12 @@ Not owned here:
   and their computation on a log resolution; 7.4 uses `a(E; X, 0)` for normal `X` with `K_X`
   `ℚ`-Cartier and extends it to pairs with ideals.
 
+### From NashBlowups
+
+- §§2.1–2.2: the Nash blowup `ν : X* → X` of a variety `X` of dimension `n`, proper and birational,
+  an isomorphism over the smooth locus, with its locally free rank-`n` quotient `ν^*Ω_X → L`; a
+  resolution factoring through `ν` gives the Mather discrepancy divisor (7.4).
+
 ### From SchemeAndStackFoundations
 
 - §0.7: dimension theory of schemes of finite type over a field (6.3, 7.1).
@@ -1228,13 +1280,13 @@ Not owned here:
 - P. Vojta, *Jets via Hasse–Schmidt derivations*, in Diophantine Geometry, CRM Series 4, Edizioni
   della Normale, Pisa (2007), 335–361; arXiv:math/0407113, numbered as in its version 3.
   Definition 1.1, Lemma 1.7 (0.2); Definition 1.3, Proposition 1.6, Corollary 1.8, (1.4), (1.5.1)
-  (1.1, 1.5, 2.1); Remark 1.5 (1.4); Lemmas 3.3, 3.4, 4.2, Theorem 3.6, Corollary 5.3 (1.3, 3.2);
+  (1.1, 1.4, 1.5, 2.1); Remark 1.5 (1.4); Lemmas 3.3, 3.4, 4.2, Theorem 3.6, Corollary 5.3 (1.3, 3.2);
   Lemmas 5.5, 5.7 (1.2);
   Proposition 5.1 (3.1); Theorems 4.3, 4.5 and Proposition 4.6, jet schemes of an arbitrary morphism
   of schemes (4.1); Propositions 5.6, 5.8–5.10 and Corollary 5.11 (3.3, 4.2, 4.3).
 - M. Mustaţă, *Jet schemes of locally complete intersection canonical singularities*, with an
   appendix by D. Eisenbud and E. Frenkel, Invent. Math. 145 (2001), 397–424; arXiv:math/0008002,
-  numbered as in its version 5. Lemma 1.2 (2.3); Remark 2.2 (7.4); Propositions 1.4–1.7, dimension
+  numbered as in its version 5. Lemma 1.2 (2.3, 5.2); Remark 2.2 (7.4); Propositions 1.4–1.7, dimension
   criteria for jet
   schemes of lci varieties (6.3); Theorems 0.1 and 3.3 (7.7).
 - M. Mustaţă, *Singularities of pairs via jet schemes*, J. Amer. Math. Soc. 15 (2002), 599–615;
@@ -1264,11 +1316,11 @@ Not owned here:
 - L. Ein, M. Mustaţă, *Inversion of adjunction for local complete intersection varieties*, Amer. J.
   Math. 126 (2004), 1355–1365; arXiv:math/0301164, numbered as in its version 2. Corollary 3.2,
   reducing minimal log discrepancies of lci varieties to a smooth ambient variety (7.6); Theorem 1.3
-  and Remark 3.3 (7.7).
+  and Remark 3.3 (7.7); Theorem 1.1, inversion of adjunction along a divisor (scope).
 - L. Ein, M. Mustaţă, *Jet schemes and singularities*, in Algebraic Geometry Seattle 2005, Proc.
   Sympos. Pure Math. 80.2, AMS (2009), 505–546; arXiv:math/0612862, numbered as in its version 2.
-  Survey over an algebraically closed field: Corollary 2.11 (4.3), (3.1) (4.4), Proposition 4.1
-  (7.1), Lemma 6.1 and
+  Survey over an algebraically closed field: Remark 2.8 (ii) (5.1), Corollary 2.11 (4.3), (3.1)
+  (4.4), Proposition 4.1 (7.1), Lemma 6.1 and
   Theorem 6.2 (7.3), §7 with Theorems 7.4 and 7.9 (7.5, 7.6), Corollary 9.3 and Remark 9.6 (7.4),
   Lemmas 8.3 and 8.4 (7.6).
 - L. Ein, R. Lazarsfeld, M. Mustaţă, *Contact loci in arc spaces*, Compos. Math. 140 (2004),
@@ -1280,4 +1332,7 @@ Not owned here:
 - J. Kollár, S. Mori, *Birational Geometry of Algebraic Varieties*, Cambridge Tracts in Math. 134
   (1998). Corollary 5.24: a normal Gorenstein variety has rational singularities iff it has canonical
   singularities (7.4), as cited in Mustaţă 2001, Remark 2.2.
+- A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique IV*, quatrième partie, Publ.
+  Math. IHÉS 32 (1967). Definitions 17.1.1 and 17.3.1: smooth morphisms lift points along nilpotent
+  thickenings of affine schemes (5.2).
 - [Stacks], Lemma 09CC: Koszul regularity in local rings (6.2).
