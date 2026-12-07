@@ -14,12 +14,14 @@ Weierstrass model `y² + a₁xy = x³ + x` with its origin moved to that point (
 of a lattice is not Weierstrass's sigma function `σ_W` but `σ_W·exp(−s₂z²/2)` for a constant `s₂ = s₂(Λ)` (6.1),
 and `θ` is Weierstrass's function at the half-period `t` times
 the same factor (6.2). Torsion values of `σ` are Klein forms, and a value of a Siegel function is a Klein form times a
-twelfth root of the discriminant of the lattice (6.3); the ring of integral series in `y` is that of the formal group
-of the Weierstrass model (6.4); by the main theorem of complex multiplication, the adele of 5.3 is the inverse of a
-finite idele whose Artin symbol, for the Artin map in the arithmetic normalisation, is the given automorphism on the
-maximal abelian extension of `K` (6.5); and the class mean of logarithmic periods of 5.4 is equivalent to the
-Chowla–Selberg formula (6.6). The objects of Layers 1–5 (normalised theta functions, torsion values, the ring
-`𝒪[[y]]`, the adele of 5.3) are one way to prove these results, and the proofs of the route are stated on them.
+twelfth root of the discriminant of the lattice (6.3); the formal group of Layers 3 and 4 is the formal group law of
+that Weierstrass model (EllipticCurves Layer 1) written in the parameter `y`, whose exponential is the Taylor
+series of `y` (1.4) and whose ring of functions over `𝒪` is `𝒪[[y]]` (3.2), and 6.4 compares its heights with
+supersingular reduction and Deuring's criterion; by the main theorem of complex multiplication, the adele of 5.3
+is the inverse of a finite idele whose Artin symbol, for the Artin map in the arithmetic normalisation, is the given
+automorphism on the maximal abelian extension of `K` (6.5); and the class mean of logarithmic periods of 5.4 is
+equivalent to the Chowla–Selberg formula (6.6). The objects of Layers 1–5 (normalised theta functions, torsion values,
+the adele of 5.3) are one way to prove these results, and the proofs of the route are stated on them.
 
 The argument of the family runs as follows: a one-sided bound for a sum over primes gives a half-plane free of zeros
 of Dirichlet L-functions, and the one-sided bound comes from comparing an upper and a lower bound for the covolume of a
@@ -56,13 +58,13 @@ complex multiplication by `𝒪_K` (6.2). In (1), `a₁⁴ − 64` is the discri
 `|ι(σ[u])| = |ι(g_r(τ))|` if `r ∉ ℤ²`, `|ι(θ[u])| = |ι(g_{r+r°}(τ))|` if `r + r° ∉ ℤ²`, for the Siegel functions `g_r`
 (6.3); so (1) says that the discriminant of `W_C` is a unit at every prime and that, for `r ∈ ℚ²` with
 `r, r + r° ∉ ℤ²`, the Siegel values `g_r(τ)`, `g_{r+r°}(τ)` at the CM point `τ` are integral and not both non-units.
-In (2) and (3), `𝒪[[y]]` is the ring of integral series in a parameter of the formal group of `W_C` over `𝒪`, `T` is
-another parameter of it, and the series `g_p` with `T(π_pz) = g_p(T)` is the multiplication by `π_p` of that formal
-group written in the parameter `T`, whose reduction has order `q_p`; so the reduction of `W_C` is ordinary exactly
-when `p` splits in `K` (6.4). In
-(4), by the main theorem of complex multiplication the adele is the inverse of a finite idele whose Artin symbol, in
-the arithmetic normalisation, is `σ` on the maximal abelian extension of `K` (6.5); and the right side is
-`π·d^{−1/2}·∏_{a=1}^{d−1}Γ(a/d)^{χ_K(a)/h}`, the period of the Chowla–Selberg formula (6.6).
+In (2) and (3), `𝒪[[y]]` is the ring of functions over `𝒪` of the formal group law of `W_C` in the parameter `y`
+(1.4 (g), 3.2 (c)), `T` is another parameter of it, and the series `g_p` with `T(π_pz) = g_p(T)` is its multiplication
+by `π_p` written in the parameter `T` (4.3 (g)); its reduction has order `q_p`, so the formal group of the reduction of
+`W_C` has height one if `p` splits in `K` and two otherwise (4.3 (h)), and the reduction is ordinary exactly when `p`
+splits in `K` (6.4). In (4), by the main theorem of complex multiplication the adele is the inverse of a finite idele
+whose Artin symbol, in the arithmetic normalisation, is `σ` on the maximal abelian extension of `K` (6.5); and the
+right side is `π·d^{−1/2}·∏_{a=1}^{d−1}Γ(a/d)^{χ_K(a)/h}`, the period of the Chowla–Selberg formula (6.6).
 
 There are six layers. Layer 1 is the reduced theta function of a lattice, the CM lattices and their sections, with
 the addition and duplication formulas. Layer 2 is the arithmetic of the lattices: their ideal classes, the unit
@@ -76,7 +78,11 @@ compares the objects of Layers 1–5 with the standard theory and states the res
   proof:*` how [ShortProof] proves it. [ShortProof] is the shorter formal proof of the family `ShortGRH`; the line
   "[ShortProof], `path` (`declarations`)" at the end of a section names the file (under `src/`) and the declarations
   where it proves the statement. The names of [ShortProof] occur only on that line. The sections of Layer 6, which
-  [ShortProof] does not prove, have a `*Proof route:*` in place of the method of the formal proof and no such line.
+  [ShortProof] does not prove, have a `*Proof route:*` in place of the method of the formal proof and no such line. A
+  statement of Layers 1–5 that [ShortProof] does not prove is named as such in its section, which gives a
+  `*Proof route:*` for it; the proofs of [ShortProof] do not use these statements. They are 1.4 (g), 3.2 (c), 3.4 (f),
+  4.2 (e), 4.3 (g), (h) and the second clause of 3.6 (b), which identify the series in `y` with the formal group law of
+  the model.
 - *The field.* `d` is a prime with `d ≡ 7 (mod 8)`, `K = ℚ(√−d)` is the subfield of `ℂ` generated by `√−d := i√d`,
   `𝒪_K` its ring of integers (read inside `ℂ`), `ω := (1 + √−d)/2`, so `𝒪_K = ℤ + ℤω`; `χ_K` is the quadratic
   character of `K`, equal to the Legendre symbol `(·/d)`; `h` is the class number and `Cl(K)` the class group. In the
@@ -109,20 +115,22 @@ compares the objects of Layers 1–5 with the standard theory and states the res
 | `σ = σ_Λ` | the reduced theta function of `Λ` (an odd theta function, not the Weierstrass product) | 1.2 |
 | `C = (Λ, t, a₁)` | a normalised pointed lattice; a CM lattice | 1.3 |
 | `θ, x, y, G, χ_C, Sect_m(C), M_e` | the theta function, the coordinates, the section `yθ³`, the multiplier, the sections of degree `m`, the monomials | 1.3 |
+| `W_C, P_C, ξ, λ_C, Ê_C, 𝔶_C, Ê^y_C, 𝔵_C, ξ̂` | the curve `y² + a₁xy = x³ + x` over `ℤ[a₁]`, its point `(0, 0)`, the parameter `−x/y` at `O`, the expansion of `−1/y` in `ξ`, the formal group law of `W_C` in `ξ`, the expansion of `y` translated by `P_C`, the formal group law of `W_C` in the parameter `y`, the series with `x = 𝔵_C(y)`, the Taylor series of `x/(y + a₁x)` | 1.4 |
 | `F_c` | the quartic forms of doubling | 1.6 |
 | `[𝒞]`, class of a CM lattice | the ideal class of `𝔞` when `Λ = u𝔞` | 2.1 |
 | `s_Λ(u)` | `288℘(u)²/℘″(u) − 64` at a point of order two | 2.2 |
 | `G[u], t_i` | the torsion value of a function of a given degree, the points `t/2^i` | 3.1 |
-| `𝒪[[T]], 𝒪[[y]], 𝒪[[y(μz)]]` | integral series in a parameter `T`, in `y`, in the `y(μ_iz)` | 3.2, 3.6 |
+| `𝒪[[T]], 𝒪[[y]], 𝒪[[y(μz)]]` | integral series in a parameter `T`; in `y`, the functions over `𝒪` of the formal group law `Ê^y_C`; in the `y(μ_iz)` | 3.2, 3.6 |
+| `h_a, [α]_C` | the formal homomorphism of an isogeny, that of `α ∈ 𝒪_K` | 3.4 |
 | `g` | `−log θ`, a series over `ℂ_p` | 3.5 |
 | `π_p, v(π_p), q_p, ρ_p, γ_p, I_p°, I_p` | the numbers and exponent sets at a prime | 4.1 |
 | `o(α)` | the order of `y(αz)` in `y` modulo `𝔪` | 4.2 |
 | `T, ϖ, Y` | the formal parameter, the scale, the scaled parameter | 4.3 |
+| `W̃_C, 𝔱_p` | the reduction of `W_C` through `ι`; the change of parameter from `y` to `T` | 4.2, 4.3 |
 | `C^σ` | a CM lattice with `a₁(C^σ) = σ(a₁(C))`, fixed for each `σ` | 5.2 |
 | `σ_W, ζ_W, η, s₂` | Weierstrass's sigma function (the canonical product), `σ_W′/σ_W`, the quasi-period map `Λ → ℂ`, the constant with `η(l) = s₂l + (π/A)l̄` | 6.1 |
-| `σ_{W,t}, W_C, P_C, W_Λ, φ_Λ, φ_C, ψ_C` | Weierstrass's function at the half-period `t`, the curve `y² + a₁xy = x³ + x`, its point `(0, 0)`, the normalised Weierstrass model of `Λ`, its uniformisation, the uniformisation of `W_C`, `z ↦ (x(z), y(z))` | 6.2 |
+| `σ_{W,t}, W_Λ, φ_Λ, φ_C, ψ_C` | Weierstrass's function at the half-period `t`, the normalised Weierstrass model of `Λ`, its uniformisation, the uniformisation of `W_C`, `z ↦ (x(z), y(z))` | 6.2 |
 | `η_ℝ, 𝔨(u; L), σ_L[u], j(L), g_r` | the `ℝ`-linear extension of `η`, the Klein form, the torsion value of `σ_L`, the `j`-invariant `1728g₂³/Δ`, the Siegel function | 6.3 |
-| `ξ, λ_C, Ê_C, 𝔶_C, Ê^y_C, ξ̂, h_a, [α]_C, 𝔱_p` | the parameter `−x/y` at `O`, the expansion of `−1/y`, the formal group law of `W_C` in `ξ`, the expansion of `y` translated by `P_C`, the formal group law in `y`, the Taylor series of `x/(y + a₁x)`, the formal homomorphism of an isogeny, that of `α ∈ 𝒪_K`, the change of parameter from `y` to `T` | 6.4 |
 | `art_K, κ, Ô, κ𝒪_K, Ω_κ` | the Artin map in the arithmetic normalisation, a finite idele, the integral finite adeles, the fractional ideal `K ∩ κÔ`, the scale of the conjugate lattice | 6.5 |
 | `𝒵(τ, s), ζ(s, x)` | Epstein's zeta function of `ℤτ + ℤ`, the Hurwitz zeta function | 6.6 |
 
@@ -276,11 +284,14 @@ rests on that of 1.2, and nothing below uses it.
 `New.CMLattice.sections`, `New.CMLattice.twistedTranslate`, `New.quadGen`, `New.quadInt`), `Lib/CM/Sigma/ThetaSections`
 (`New.CMLattice.monomialSection`, `New.CMLattice.monomialDeg`, `New.CMLattice.isAppellHumbert_multiplier`)
 
-### 1.4 The Weierstrass equation and the addition formula for `θ`
+### 1.4 The Weierstrass equation, the addition formula for `θ` and the formal group law
 
 *Origin:* adapted from the published theory of the sigma and Weierstrass functions of a lattice: here, for the translate
 `θ` of `σ` by a point of order two of a normalised pointed lattice, the model `y² + a₁xy = x³ + x` with origin at that
-point, its discriminant `a₁⁴ − 64`, an addition formula for `θ` and the section `G = yθ³`.
+point, its discriminant `a₁⁴ − 64`, an addition formula for `θ` and the section `G = yθ³`. (g) is adapted from the
+theory of the formal group of a Weierstrass curve (Silverman, *The Arithmetic of Elliptic Curves*, IV.1 and IV.2;
+EllipticCurves Layer 1): here, for the model `y² + a₁xy = x³ + x`, its formal group law in the parameter `y` at the
+point `(0, 0)`, of which the Taylor series of `y` is the exponential.
 
 *Method of the formal proof:* (a) carries 1.2 (a)–(c) over to `θ` by the twisted translation by `t`; `θ` is even
 because `σ` is odd and the transformation law of `σ` at the period `2t` has the sign `ε(2t) = −1`. In (b), the first
@@ -291,6 +302,39 @@ Since `℘′(t) = 0`, the cubic equation of `℘` at `t` gives `g₃` in (c), a
 of `℘` with the normalisations `℘″(t) = 2`, `a₁² = 12℘(t)`. (e) is 1.2 (d) at `z + t` and `w`, rewritten with (b).
 Identities between entire functions are proved off a countable set and extended by continuity; (f) passes them to the
 Taylor series at `0`.
+
+*Proof route:* (g) [ShortProof] does not prove (g), and the statements that it proves do not use it. The argument is
+about power series over a field of characteristic `0`, the series of (f) over `ℂ` or read through `ι`. By 1.3, (d) and
+(f), `x` and `y` have no constant term, `y = z + O(z²)` and `x = z² + O(z³)`. Put `u := y + a₁x = z + O(z²)`; then
+`ξ̂ = x/u` is `z + O(z²)`, and `λ̂ := x²/u = ξ̂·x` has order three. The cubic of (f) reads `u·(u − a₁x) = x³ + x`, that
+is `u² = x + a₁xu + x³`; multiplied by `x²/u³` it becomes `λ̂ = ξ̂³ + a₁ξ̂λ̂ + ξ̂λ̂²`, the equation of `W_C` in the
+coordinates `ξ = −x/y`, `λ = −1/y`, at the parameter `ξ̂`. That equation has only one solution without constant term
+(Tau Ceti `WeierstrassCurve.eq_subst_formalW_of_wEquation`), so `λ̂ = λ_C(ξ̂)`. Hence `x = λ_C(ξ̂)/ξ̂`,
+`𝔶_C(ξ̂) = (1 − a₁x/u)·(x²/u)·(u²/x²) = u − a₁x = y`, and `x = 𝔵_C(y)` because `ξ̂ = 𝔶_C^{−1}(y)`. The differential
+equations of (f) give `u′ = 1 + 3x² + a₁y + a₁²x` and `x′u − xu′ = 2(y² + a₁xy) − x − 3x³ = x − x³`, while
+`u² − a₁xu − 2x³ = x − x³`; so `ξ̂′ = (x′u − xu′)/u² = 1 − a₁ξ̂ − 2ξ̂λ_C(ξ̂)`. For the coefficients `(a₁, 0, 0, 1, 0)`,
+`1 − a₁ξ − 2ξλ_C(ξ)` is the denominator of the invariant differential `dx/(2y + a₁x)` written in `ξ`: the invariant
+differential of `Ê_C` times it is `1` (Tau Ceti
+`WeierstrassCurve.invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom`, over every ring), and so is
+the derivative of the logarithm of `Ê_C` times it (Tau Ceti
+`WeierstrassCurve.derivative_log_formalGroup_mul_formalInvariantDifferentialDenom`). So `log_{Ê_C}(ξ̂)` has derivative
+`1` and no constant term: `log_{Ê_C}(ξ̂) = z`, and `ξ̂` is the exponential of `Ê_C` (Tau Ceti
+`FormalGroup.eq_exp_of_subst_log_eq_X`). The exponential of `𝔶_C • Ê_C` is `𝔶_C` applied to that of `Ê_C`, the linear
+coefficient of `𝔶_C` being `1` (Tau Ceti `FormalGroup.exp_smul`): it is `𝔶_C(ξ̂) = y`. A formal group law `F` over a
+`ℚ`-algebra is `exp_F(log_F(Z₀) + log_F(Z₁))` (Tau Ceti `FormalGroup.toPowerSeries_eq_subst_exp`); substituting the
+exponential at `z₀` and at `z₁` gives the two addition formulas. Substitution of the exponential of either law carries
+its invariant derivation to `d/dz` (Tau Ceti `FormalGroup.derivative_subst_exp`); for `Ê^y_C`, applied to `Z`, it gives
+`y′ = (∂Ê^y_C/∂Z₀)(0, y)`, and with `y′ = 1 + 3x² − a₁y`, `x = 𝔵_C(y)` and the injectivity of `G ↦ G(y)` (`y` has a
+compositional inverse) it gives `(∂Ê^y_C/∂Z₀)(0, Z) = 1 + 3𝔵_C(Z)² − a₁Z`. On `W_C`,
+`(2y + a₁x)·dy = (1 + 3x² − a₁y)·dx`, so near `P_C`, where `y` is a parameter, the invariant differential is
+`dy/(1 + 3x² − a₁y)`. Along the translation `(x, y) ↦ (1/x, −(y + a₁x)/x²)` by `P_C` the pull-back of `dx/(2y + a₁x)` is
+`d(1/x)/(−(2y + a₁x)/x²) = dx/(2y + a₁x)`; so the pull-back of `dy/(1 + 3x² − a₁y)` from near `P_C` is
+`dZ/(1 + 3𝔵_C(Z)² − a₁Z)` near `O`, in the parameter `Z = 𝔶_C`. The series of 1.4 are values at `a₁` of series over
+`ℤ[A]` (Tau Ceti `WeierstrassCurve.map_formalGroup`, `WeierstrassCurve.map_formalW`, `FormalGroup.map_smul`), so
+applying `ι` to the coefficients commutes with every step. For the translation by `P_C`: the chord through `(x, y)` and
+`(0, 0)` has slope `y/x` and meets `W_C` a third time at the abscissa `(y/x)² + a₁(y/x) − x = 1/x`, that is at
+`(1/x, y/x²)`, and the inverse of a point `(X, Y)` is `(X, −Y − a₁X)`; at `Q = (ξ/λ, −1/λ)` this gives
+`y(Q + P_C) = (1 − a₁ξ)·λ/ξ²`.
 
 Let `C = (Λ, t, a₁)` be a normalised pointed lattice.
 (a) `θ ∈ Sect_1(C)`, `θ(0) = 1`, `θ` is even, `Sect_1(C) = ℂθ`, and `T¹_lθ = χ_C(l)·θ` for `l ∈ Λ`. The zeros of `θ` are
@@ -304,16 +348,68 @@ exactly the points of `t + Λ`, all simple.
 (f) For every field `F` and ring homomorphism `ι : ℂ → F`, the Taylor series at `0` of `x`, `y` read through `ι` satisfy
 `y² + ι(a₁)xy = x³ + x`, and, if `F` has characteristic `0`, `x′ = 2y + ι(a₁)x` and `y′ = 1 + 3x² − ι(a₁)y`; the Taylor
 series of `M_e` is `θ^{deg e}·x^b·y^c`.
+*The formal group law of the model.* Let `W_C` be the Weierstrass curve `y² + a₁xy = x³ + x` over the subring `ℤ[a₁]` of
+`ℂ`, with `(a₁, a₂, a₃, a₄, a₆) = (a₁, 0, 0, 1, 0)` (Mathlib `WeierstrassCurve`), and `P_C := (0, 0)`, a point of order
+two of `W_C`. Let `ξ := −x/y`, the parameter of `W_C` at its origin `O` (`x`, `y` here the coordinate functions of
+`W_C`; the functions `x(z)`, `y(z)` of 1.3 are their values at the point `φ_C(z) + P_C` of 6.2 (c), and the Taylor
+series of `−x(z)/y(z)` is not the series `ξ̂` of (g) but `ξ̂(−z)`); `λ_C ∈ ξ³ + ξ⁴ℤ[a₁][[ξ]]` the expansion of `−1/y` in
+`ξ`, the only series without constant term with `λ = ξ³ + a₁ξλ + ξλ²` (Tau Ceti `WeierstrassCurve.formalW`); and
+`Ê_C ∈ ℤ[a₁][[Z₀, Z₁]]` the formal group law of `W_C`, the expansion of its group law at `O` in the parameter `ξ`
+(Tau Ceti `WeierstrassCurve.formalGroup`). Put `𝔶_C(ξ) := (1 − a₁ξ)·λ_C(ξ)/ξ² ∈ ξ + ξ²ℤ[a₁][[ξ]]`. The translation by
+`P_C` is `(x, y) ↦ (1/x, −(y + a₁x)/x²)`, so `𝔶_C` is the expansion in `ξ` of the function `Q ↦ y(Q + P_C)`, a second
+parameter of `W_C` at `O`. The *formal group law of `W_C` in the parameter `y`* is `Ê^y_C := 𝔶_C • Ê_C`, that is
+`Ê^y_C(Z₀, Z₁) = 𝔶_C(Ê_C(𝔶_C^{−1}(Z₀), 𝔶_C^{−1}(Z₁)))`, the change of coordinate of BordismFormalGroups §1.1 (Tau Ceti
+`FormalGroup.changeCoordinate`, for the `TauCeti.FormalCoordinate` with series `𝔶_C`): a commutative formal group law
+over `ℤ[a₁]`, to which `𝔶_C` is a strict isomorphism from `Ê_C`. Let `𝔵_C := (λ_C/ξ)∘𝔶_C^{−1} ∈ Z² + Z³ℤ[a₁][[Z]]`. The
+series `λ_C`, `Ê_C`, `𝔶_C`, `𝔶_C^{−1}`, `Ê^y_C`, `𝔵_C` are the values at `A = a₁` of the same series formed over `ℤ[A]`:
+a ring homomorphism applied to their coefficients gives the series formed for the image of `a₁`.
+(g) Let `ξ̂ ∈ ℂ[[z]]` be the Taylor series at `0` of `x/(y + a₁x)`; `ξ̂ = z + O(z²)`. The Taylor series of `x` and `y`
+are `x = λ_C(ξ̂)/ξ̂ = 𝔵_C(y)` and `y = 𝔶_C(ξ̂)`. Over `ℂ`, `ξ̂` is the exponential of `Ê_C` and the Taylor series of `y`
+is the exponential of `Ê^y_C` (the formal exponential of BordismFormalGroups §1.3; Tau Ceti `FormalGroup.exp`):
+`log_{Ê_C}(ξ̂) = z` and `log_{Ê^y_C}(y) = z`. Hence `ξ̂(z₀ + z₁) = Ê_C(ξ̂(z₀), ξ̂(z₁))` and
+`y(z₀ + z₁) = Ê^y_C(y(z₀), y(z₁))` in `ℂ[[z₀, z₁]]`; and `d(G(y))/dz = (DG)(y)` for every `G ∈ ℂ[[Z]]`, where
+`D = (1 + 3𝔵_C(Z)² − a₁Z)·d/dZ` is the invariant derivation of `Ê^y_C` (Tau Ceti `FormalGroup.invariantDerivation`),
+dual to its invariant differential `dZ/(1 + 3𝔵_C(Z)² − a₁Z)`, the expansion in the parameter `y` of the invariant
+differential `dx/(2y + a₁x)` of `W_C`. Likewise the invariant differential of `Ê_C` is `dξ/(1 − a₁ξ − 2ξλ_C(ξ))`, the
+expansion of `dx/(2y + a₁x)` in the parameter `ξ` (Tau Ceti
+`WeierstrassCurve.invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom`), and substitution of `ξ̂`
+carries the dual invariant derivation `(1 − a₁ξ − 2ξλ_C(ξ))·d/dξ` to `d/dz`. For every field `F` and ring homomorphism
+`ι : ℂ → F`, all of this holds for the series read through `ι` and for `λ_C`, `Ê_C`, `𝔶_C`, `Ê^y_C`, `𝔵_C` with `ι`
+applied to their coefficients.
+
+The expansion `𝔶_C(ξ) = ξ + ξ⁵ + 2a₁ξ⁶ + 3a₁²ξ⁷ + O(ξ⁸)` shows that the Taylor series of `y` and `ξ̂` agree up to
+degree four; and `Ê^y_C(Z₀, Z₁) = Z₀ + Z₁ − a₁Z₀Z₁ + 3(Z₀⁴Z₁ + Z₀Z₁⁴) + 6(Z₀³Z₁² + Z₀²Z₁³)` up to terms of degree at
+least six, whose derivative in `Z₀` at `Z₀ = 0` is `1 − a₁Z₁ + 3Z₁⁴ + O(Z₁⁵)`, in agreement with
+`1 + 3𝔵_C(Z₁)² − a₁Z₁` for `𝔵_C(Z) = Z² + a₁Z³ + a₁²Z⁴ + O(Z⁵)`. For `a₁ = 0`
+(`W_C : y² = x³ + x`, the lattice homothetic to `ℤ[i]`): `x = z² + z⁶/5 + ⋯`, `y = z + 3z⁵/5 + ⋯`, `ξ̂ = z − 2z⁵/5 + ⋯`,
+`𝔶_C(ξ) = ξ + ξ⁵ + 2ξ⁹ + ⋯` and `log_{Ê_C}(ξ) = ξ + 2ξ⁵/5 + ⋯`; in degree five `𝔶_C(ξ̂)` has the coefficient
+`−2/5 + 1 = 3/5` of `y`, and `log_{Ê_C}(ξ̂)` has `−2/5 + 2/5 = 0`.
+
+The parameter `y` is used beside the standard parameter `ξ` because sections are expanded at `z = 0`, where
+`x = y = 0` and `θ = 1`: there a section of degree `m` is `θ^m` times a polynomial in `x` and `y` (1.5 (f)), and `y` is
+a parameter at that point with `x = 𝔵_C(y)`, `𝔵_C` having coefficients in `ℤ[a₁]`. In the parameter `ξ` the same
+expansions are obtained by the substitution `y = 𝔶_C(ξ)`.
 
 **In standard terms.** Statements (c) and (d) say, by 6.2 (b) and (c), that `W_C : y² + a₁xy = x³ + x` is carried by
 `X = x + ℘(t)`, `Y = y + a₁x/2` to the normalised Weierstrass model of `Λ` (ModularCurvesPartII §1.1), so that its
 discriminant is `a₁⁴ − 64 = Δ(Λ)`, and that `z ↦ (x(z), y(z))` is the uniformisation of `W_C` followed by the
 translation by its point `(0, 0)` of order two, along which the invariant differential `dx/(2y + a₁x)` pulls back to
 `dz`. By 6.2 (a), the zeros in (a) are those of Weierstrass's function `σ_{W,t}` at the half-period `t`, and (b) and
-(e) are equivalent to the same identities for `σ_{W,t}` and `σ_W`. (f) is the expansion at the point `(0, 0)`, in the
-parameter `y` of the formal group of `W_C` (6.4).
+(e) are equivalent to the same identities for `σ_{W,t}` and `σ_W`. (f) is the expansion at the point `(0, 0)` in the
+parameter `y`, and (g) says that it is the exponential of the formal group law of `W_C` in that parameter; along the
+uniformisation, `ξ̂` and `y` are the parameters `ξ` and `Q ↦ y(Q + P_C)` of `W_C` at `O` (6.4 (a)).
 
-*Needs:* 1.2, 1.3.
+*Needs:* 1.2, 1.3; BordismFormalGroups §1.1 (n-series, inverses, homomorphisms and points: the change of coordinate
+`φ • F`, for (g)); BordismFormalGroups §1.3 (Invariant differential, logarithm and exponential, for (g)); Mathlib
+`WeierstrassCurve`; Tau Ceti `WeierstrassCurve.formalGroup`, Tau Ceti `WeierstrassCurve.formalW`, Tau Ceti
+`WeierstrassCurve.eq_subst_formalW_of_wEquation`, Tau Ceti
+`WeierstrassCurve.invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom`, Tau Ceti
+`WeierstrassCurve.derivative_log_formalGroup_mul_formalInvariantDifferentialDenom`, Tau Ceti
+`WeierstrassCurve.map_formalGroup`, Tau Ceti `WeierstrassCurve.map_formalW` (the formal group law of a Weierstrass curve
+over its coefficient ring, its `w`-expansion, its invariant differential and its logarithm, for (g)); Tau Ceti
+`FormalGroup.changeCoordinate`, Tau Ceti `FormalGroup.map_smul`, Tau Ceti `FormalGroup.exp_smul`, Tau Ceti
+`FormalGroup.eq_exp_of_subst_log_eq_X`, Tau Ceti `FormalGroup.toPowerSeries_eq_subst_exp`, Tau Ceti
+`FormalGroup.invariantDerivation`, Tau Ceti `FormalGroup.derivative_subst_exp` (for (g)).
 
 [ShortProof], `Lib/CM/Sigma/ThetaSections` (`New.CMLattice.theta_mem`, `New.CMLattice.theta_zero`,
 `New.CMLattice.theta_neg`, `New.CMLattice.theta_eq_zero_iff`, `New.CMLattice.deriv_θ_ne_zero`,
@@ -550,7 +646,11 @@ because the discriminant is a unit; since the doubles of a torsion point repeat 
 one (3.1). At the points `t/2^i` this gives units, which serve as interpolation nodes: a section with integral values at
 torsion points is an integral combination of the monomials, with Taylor series in `θ^m·𝒪[[y]]` (3.2, 3.3).
 Isogenies act integrally (3.4); so does multiplication by elements of `𝒪_K` on `−log θ`, which gives the integrality of
-`√−d·g″(0)` (3.5). The group law is integral in `y` (3.6).
+`√−d·g″(0)` (3.5). The group law, which is the formal group law of the model in the parameter `y` (1.4), is integral
+in `y` (3.6). The integrality statements of this layer and of the next say that particular series over `ℂ_p` attached
+to this formal group law have coefficients in `𝒪`: the homomorphisms of isogenies (3.4), the quotients of theta
+functions (3.3, 3.5), the multiplication by `π_p` in the parameter `T` (4.3). They are proved from the torsion values
+of 3.1, at every prime, `2`, `3` and `d` included.
 
 ### 3.1 Torsion values
 
@@ -624,6 +724,9 @@ of the point: the annihilators `(2^{i+1})` of `t_i` and `(2^{i+2})` of `t_{i+1} 
 
 *Origin:* particular to this proof: the ring of integral series in a parameter `T = z + ⋯` over `ℂ_p`, and, for a CM
 lattice, that `x` lies in the ring `𝒪[[y]]` of integral series in the coordinate `y`, which `d/dz` maps into itself.
+(c) is a consequence of the integrality of the formal group law of a Weierstrass curve over its coefficient ring
+(EllipticCurves Layer 1; Tau Ceti `WeierstrassCurve.formalGroup`): here `𝒪[[y]]` as the ring of functions over `𝒪` of
+the formal group law of the model in the parameter `y` (1.4).
 
 *Method of the formal proof:* (a) is algebra of substitution in `𝒪[[Z]]`, resting on the fact that a series `Z + ⋯`
 with coefficients in `𝒪` has a compositional inverse with coefficients in `𝒪`. For (b), the equation of 1.4 (f) makes
@@ -634,6 +737,14 @@ for `Z` in this zero gives a zero of the first cubic in `ℂ_p[[z]]` without con
 of a simple zero in the complete local ring `ℂ_p[[z]]` makes it equal to `x`. Stability under `d/dz` is the chain rule
 with `y′ = 1 + 3x² − a₁y` (1.4 (f)).
 
+*Proof route:* (c) [ShortProof] does not prove (c). The series of 1.4 have coefficients in `ℤ[a₁]`, and `ι(a₁) ∈ 𝒪`
+by 2.2 (d); so, read through `ι`, they have coefficients in `𝒪`, and `Ê^y_C` read through `ι` is the change of
+coordinate by the image of `𝔶_C` of the formal group law of `y² + ι(a₁)xy = x³ + x` over `𝒪` (Tau Ceti
+`WeierstrassCurve.map_formalGroup`, `FormalGroup.map_smul`). By 1.4 (g), `ξ̂ = 𝔶_C^{−1}(y)` lies in `𝒪[[y]]` and is
+`z + O(z²)`, so (a) gives `𝒪[[ξ̂]] = 𝒪[[y]]`; and `x = 𝔵_C(y)`. The invariant derivation commutes with the extension
+of scalars from `𝒪` to `ℂ_p` (Tau Ceti `FormalGroup.map_invariantDerivation`), and substitution of the exponential `y`
+carries it to `d/dz` (1.4 (g)); it maps `𝒪[[Z]]` into itself, so `d/dz` maps `𝒪[[y]]` into itself.
+
 For `T ∈ ℂ_p[[z]]` with `T = z + O(z²)` let `𝒪[[T]] := {G(T) : G ∈ 𝒪[[Z]]}`, a subring of `ℂ_p[[z]]`.
 (a) The map `G ↦ G(T)` is injective. `𝒪[[T]]` contains `T`, is closed under multiplication by elements of `𝒪` and under
 coefficientwise limits; the constant and linear coefficients of its elements are integral, and so is the coefficient of
@@ -641,13 +752,20 @@ coefficientwise limits; the constant and linear coefficients of its elements are
 `f = z + O(z²)`, then `𝒪[[f]] = 𝒪[[T]]`. If `a ∈ ℂ_p` and `T(az) ∈ 𝒪[[T]]`, then `f(az) ∈ 𝒪[[T]]` for every `f ∈ 𝒪[[T]]`.
 (b) Let `C` be a CM lattice and `y`, `x` its coordinates read through `ι`. Then `y = z + O(z²)`, `x ∈ 𝒪[[y]]`,
 `x = z² + O(z³)`, and `d/dz` maps `𝒪[[y]]` into itself.
+(c) Let `C` be a CM lattice. The series `λ_C`, `Ê_C`, `𝔶_C`, `𝔶_C^{−1}`, `Ê^y_C`, `𝔵_C` of 1.4, read through `ι`, have
+coefficients in `𝒪`, because `|ι(a₁)| ≤ 1` (2.2 (d)); only this integrality of `a₁` is used. So `Ê^y_C` read through
+`ι` is a formal group law over `𝒪`: the formal group law of the Weierstrass curve `y² + ι(a₁)xy = x³ + x` over `𝒪`
+(Tau Ceti `WeierstrassCurve.formalGroup`) in the parameter `y`. By 1.4 (g) the Taylor series of `y` is its exponential
+over `ℂ_p`: the map `G ↦ G(y)` identifies its ring of functions `𝒪[[Z]]` with `𝒪[[y]]`, the functions of the formal
+group law over `𝒪` written in the logarithm coordinate `z`, and carries its invariant derivation to `d/dz`. Moreover
+`ξ̂ = 𝔶_C^{−1}(y)` and `𝒪[[ξ̂]] = 𝒪[[y]]`: the same ring for the law `Ê_C` in the standard parameter. In particular
+`x = 𝔵_C(y)` with `𝔵_C ∈ Z² + Z³𝒪[[Z]]`, and `d/dz` maps `𝒪[[y]]` into itself, as in (b).
 
-**In standard terms.** By 6.4 (b), the Taylor series of `y` is `𝔶_C(ξ̂)`, where `ξ̂`, the Taylor series of
-`x/(y + a₁x)`, is the expansion along the uniformisation of the standard parameter `−x/y` of `W_C` at its origin `O`,
-and `𝔶_C ∈ ξ + ξ²ℤ[a₁][[ξ]]`. For a CM lattice `𝒪[[y]] = 𝒪[[ξ̂]]`: it is the ring of integral series in a parameter of
-the formal group of `W_C` over `𝒪`, and (b) places `x` in it.
-
-*Needs:* 1.4, 2.2 (d); Mathlib `IsAdicComplete.henselianRing` (Hensel for `𝒪[[Z]]` and `(Z)`).
+*Needs:* 1.4, 2.2 (d); Mathlib `IsAdicComplete.henselianRing` (Hensel for `𝒪[[Z]]` and `(Z)`);
+BordismFormalGroups §1.3 (Invariant differential, logarithm and exponential: the invariant differential and the
+exponential, for (c)); Tau Ceti `WeierstrassCurve.map_formalGroup`, Tau Ceti `FormalGroup.map_smul`, Tau Ceti
+`FormalGroup.invariantDerivation`, Tau Ceti `FormalGroup.map_invariantDerivation` (the invariant derivation dual to the
+invariant differential and its base change, for (c)).
 
 [ShortProof], `Lib/CM/FormalGroup/IntegralParameter` (`New.IsSeriesGenerator`, `New.IsSeriesGenerator.exists_subst_inverse`,
 `New.IsSeriesGenerator.smul_mem`, `New.IsSeriesGenerator.norm_constantCoeff_le_one_and_norm_coeff_one_le_one`,
@@ -682,8 +800,8 @@ monomials `M_e` with `c ≤ 1` and `deg e = m`. If `f` is even, `f = Σ_{i ≤ m
 `ι`, and the Taylor series of `f` is `θ^m·R(x)` with `R = Σ R_iX^i`.
 (c) The Taylor series of `f` read through `ι` lies in `θ^m·𝒪[[y]]`.
 
-**In standard terms.** Statement (c) says, by 6.4 (b), that the Taylor series of `f` is `θ^m` times an integral series
-in the parameter `ξ̂` of the formal group of `W_C` over `𝒪`, equivalently in its parameter `y`.
+**In standard terms.** Statement (c) says, by 3.2 (c), that the Taylor series of `f` is `θ^m` times a function over `𝒪`
+of the formal group law of `W_C`, written in its parameter `y` or, equivalently, in its standard parameter `ξ̂`.
 
 *Needs:* 1.4, 1.5, 3.1, 3.2.
 
@@ -697,7 +815,8 @@ in the parameter `ξ̂` of the formal group of `W_C` over `𝒪`, equivalently i
 
 *Origin:* adapted from the theory of formal groups of elliptic curves with good reduction (Silverman, *The Arithmetic of
 Elliptic Curves*; on the formal groups an isogeny is a power series with integral coefficients): here for isogenies
-between CM lattices, in the parameter `y`, with the pull-back of sections and of translates of `θ`.
+between CM lattices, in the parameter `y`, with the pull-back of sections and of translates of `θ`. (f): this
+roadmap's own formulation: the series of (c) as the homomorphisms between the formal group laws of the models (1.4).
 
 *Method of the formal proof:* (a): `N` is the value of the Riemann form of `Λ′` (1.1) at the images under `a` of a
 positive basis of `Λ`, an integer. (b): by 1.5 (c) and 3.1 (a), `G(az)` is a section of `C` of degree `Nn` with integral
@@ -706,6 +825,14 @@ the second by the cube of the first is allowed in `𝒪[[y_C]]` because the inte
 term `1` (3.2 (a)). (d) reads off the linear coefficient `ι(a)` of `y_{C′}(az) ∈ 𝒪[[y_C]]` (3.2 (a)). (e) is (b) for the
 section of 1.5 (d), whose torsion values are integral by 3.1 (a), (c).
 
+*Proof route:* (f) [ShortProof] does not prove (f). Substituting `Z_i = y_C(z_i)`, both sides of
+`Ê^y_{C′}(h_a(Z₀), h_a(Z₁)) = h_a(Ê^y_C(Z₀, Z₁))` become `y_{C′}(a(z₀ + z₁))` by 1.4 (g), and this substitution is
+injective, `y_C = z + O(z²)` having a compositional inverse; the linear coefficient of `y_{C′}(az)` is `ι(a)` ((d)).
+The homomorphism over `ℂ_p` with linear coefficient `c` is `exp_{Ê^y_{C′}}(c·log_{Ê^y_C}(Z))` (Tau Ceti
+`TauCeti.FormalGroupHom.coeffOneEquiv`). For `C′ = C`, `y(αβz) = [α]_C(y(βz))` and
+`y((α + β)z) = Ê^y_C(y(αz), y(βz))` give the ring homomorphism, and `y((n + 1)z) = Ê^y_C(y(nz), y(z))` gives
+`[n + 1]_C = Ê^y_C([n]_C, Z)`, the recursion of the multiplication series.
+
 Let `C`, `C′` be CM lattices, `p` a prime, and `a ∈ ℂ` with `aΛ_C ⊂ Λ_{C′}`.
 (a) There is `N ∈ ℕ` such that `a` is an isogeny of degree `N` from `C` to `C′`; this holds for any two lattices.
 (b) If `G ∈ Sect_n(C′)` has integral torsion values at `ι`, the Taylor series of `G(az)` lies in `θ_C^{Nn}·𝒪[[y_C]]`.
@@ -713,17 +840,25 @@ Let `C`, `C′` be CM lattices, `p` a prime, and `a ∈ ℂ` with `aΛ_C ⊂ Λ_
 (d) `|ι(a)| ≤ 1`.
 (e) If `δ ≠ 0`, multiplication by `δ̄` is an isogeny of degree `N` from `Λ_C` to itself, and `δv ∈ Λ_C`, then the Taylor
 series of `z ↦ (T¹_vθ_C)(δ̄z)` lies in `θ_C^N·𝒪[[y_C]]`.
+(f) Let `h_a ∈ 𝒪[[Z]]` be the series with `y_{C′}(az) = h_a(y_C)` ((c) and 3.2 (a)). Then `h_a` is a homomorphism of
+formal group laws over `𝒪` from `Ê^y_C` to `Ê^y_{C′}` (1.4, read through `ι`; Tau Ceti `TauCeti.FormalGroupHom`), and
+`h_a = ι(a)Z + O(Z²)`. Over `ℂ_p` there is exactly one homomorphism from `Ê^y_C` to `Ê^y_{C′}` with a given linear
+coefficient (BordismFormalGroups §1.3); so (c) says that the one with linear coefficient `ι(a)`, which is
+`exp_{Ê^y_{C′}}(ι(a)·log_{Ê^y_C}(Z))`, has coefficients in `𝒪` whenever `aΛ_C ⊂ Λ_{C′}`. For `C′ = C` and `α ∈ 𝒪_K` put
+`[α]_C := h_α`: then `α ↦ [α]_C` is a ring homomorphism from `𝒪_K` to the endomorphisms of `Ê^y_C` over `𝒪`, and
+`[n]_C` is the multiplication by `n` of `Ê^y_C` for every integer `n ≥ 0` (Tau Ceti `FormalGroup.nsmulSeries`).
 
-**In standard terms.** By 6.4 (c), the series `h_a ∈ 𝒪[[Z]]` with `y_{C′}(az) = h_a(y_C)`, given by (c), is a
-homomorphism over `𝒪` from the formal group of `W_C` to that of `W_{C′}`, in the parameters `y`, with linear
-coefficient `ι(a)`: the integral formal homomorphism induced by the isogeny `z ↦ az`; (d) is the integrality of that
-coefficient.
+**In standard terms.** By (f), `h_a` is the integral formal homomorphism induced by the isogeny `z ↦ az` between the
+formal group laws of `W_C` and `W_{C′}` in the parameters `y`; (d) is the integrality of its linear coefficient.
 
 The libraries at the pins have no formal series of an isogeny. On Tau Ceti's main branch, later than the revision pinned
 here: over a field, the homomorphism of formal groups induced by an isogeny of Weierstrass curves
 (`TauCeti.Isogeny.formalGroupHom`), without integrality and in the parameter `−x/y` at infinity.
 
-*Needs:* 1.5, 3.1, 3.2, 3.3.
+*Needs:* 1.4, 1.5, 3.1, 3.2, 3.3; BordismFormalGroups §1.1 (n-series, inverses, homomorphisms and points: homomorphisms
+and multiplication series, for (f)); BordismFormalGroups §1.3 (Invariant differential, logarithm and exponential: the
+classification of homomorphisms by the linear coefficient, for (f)); Tau Ceti `TauCeti.FormalGroupHom`, Tau Ceti
+`TauCeti.FormalGroupHom.coeffOneEquiv`, Tau Ceti `FormalGroup.nsmulSeries` (for (f)).
 
 [ShortProof], `Lib/CM/Sigma/Basic` (`New.exists_isIsogeny_of_mul_mem_lattice`), `Lib/CM/Integrality/IsogenyIntegrality`
 (`New.CMLattice.exists_rescale_eq_theta_pow_mul`, `New.CMLattice.exists_rescale_theta_eq_theta_pow_mul`,
@@ -755,9 +890,12 @@ the closure of `{(ι(α), ι(αᾱ)) : α ∈ 𝒪_K}`: `y(δz) ∈ 𝒪[[y]]` a
 
 **In standard terms.** By 6.1 (c) and 6.2 (a), the complex function `−log θ` has second derivative `℘(z + t) + s₂(Λ)`,
 so (a) is the classical identity `(σ_W′/σ_W)′ = −℘` at `z + t`, read as an identity of series over `ℂ_p`; and
-`g″(0) = ℘(t) + s₂(Λ)`. The closure in (b) is the set of pairs `(δ, N(δ))` with `δ` in the closure of `ι(𝒪_K)`
-and `N` the norm of the completion of `K` at the prime that `ι` selects, when `p` does not split in `K`, and the set of
-pairs `(a, ab)` with `a, b ∈ ℤ_p`, when `p` splits.
+`g″(0) = ℘(t) + s₂(Λ)`. In (b), `y(δz) = [δ]_C(y)`, where `[δ]_C := exp_{Ê^y_C}(δ·log_{Ê^y_C}(Z))` is the
+endomorphism over `ℂ_p` of the formal group law `Ê^y_C` with linear coefficient `δ` (1.4 (g); for `δ = ι(α)` it is
+`[α]_C` of 3.4 (f)); so (b) says that `[δ]_C` has coefficients in `𝒪` for every `δ` in the closure of `ι(𝒪_K)`, the
+set of first entries of the pairs of the closure in (b). The closure in (b) is the set of pairs `(δ, N(δ))` with `δ`
+in the closure of `ι(𝒪_K)` and `N` the norm of the completion of `K` at the prime that `ι` selects, when `p` does not
+split in `K`, and the set of pairs `(a, ab)` with `a, b ∈ ℤ_p`, when `p` splits.
 
 On Tau Ceti's main branch, later than the revision pinned here: the classical `(σ′/σ)′ = −℘` for the Weierstrass
 product (`PeriodPair.hasDerivAt_logDeriv_weierstrassSigma`). (a) is stated for the `σ` of 1.2 and as an identity of
@@ -801,17 +939,16 @@ Let `C` be a CM lattice and `p` a prime. For linear forms `μ_1, …, μ_k` over
 (a) `𝒪[[y(μz)]]` is a subring of `ℂ_p[[z_1, …, z_n]]` closed under multiplication by elements of `𝒪`; its elements have
 integral constant terms, and those with a unit constant term are invertible in it. For `v ∈ 𝒪[[y]]` and every `i`,
 `v(μ_iz) ∈ 𝒪[[y(μz)]]`.
-(b) `y(z₀ + z₁) ∈ 𝒪[[y(z₀), y(z₁)]]`.
+(b) `y(z₀ + z₁) ∈ 𝒪[[y(z₀), y(z₁)]]`; by 1.4 (g) this series is `Ê^y_C(y(z₀), y(z₁))`, for the formal group law
+`Ê^y_C` of `W_C` in the parameter `y`, whose coefficients read through `ι` lie in `𝒪` (3.2 (c)).
 
-**In standard terms.** By 6.4 (b), `y(z₀ + z₁) = Ê^y_C(y(z₀), y(z₁))`, where `Ê^y_C ∈ ℤ[a₁][[Z₀, Z₁]]` is the formal
-group law of `W_C` carried by the translation by the point `(0, 0)` to that point, in the parameter `y`; (b) is the
-integrality of this law at `ι`, `a₁` being integral (2.2 (d)). The change of origin and the identification of the
-analytic addition with the formal group law, named in the next paragraph, are 6.4 (a) and (b).
-
-(b) also follows from the integrality of the formal group law of a Weierstrass curve over its coefficient ring (Tau Ceti
-library, `WeierstrassCurve.formalGroup`) applied to `y² + a₁xy = x³ + x` over `𝒪`, together with two comparisons that
-the library does not have: the change of origin to the point of order two, an integral change of parameter because `a₁`
-is integral, and the identification of the analytic addition with the formal group law.
+**In standard terms.** (b) is the integrality at `ι` of the formal group law of the Weierstrass curve
+`y² + a₁xy = x³ + x` over its coefficient ring (Tau Ceti `WeierstrassCurve.formalGroup`), after the change of
+parameter `𝔶_C`, which is integral because `a₁` is (2.2 (d)). The formal proof does not pass through 1.4 (g): it
+obtains the membership from Euler's addition formula on the cubic, an explicit expression of `Ê^y_C(y(z₀), y(z₁))` by
+sums and products from `a₁`, the `x(z_i)`, the `y(z_i)` and `1/(1 − x(z₀)x(z₁))`. In (a), the series of
+`𝒪[[y(μz)]]` are the functions over `𝒪` on the product of `k` copies of this formal group law, read along the series
+`y(μ_iz)`.
 
 *Needs:* 1.4, 3.2.
 
@@ -822,12 +959,15 @@ is integral, and the identification of the analytic addition with the formal gro
 
 ## Layer 4: The formal group at a prime
 
-At a prime `p` the multiplication by `π_p` (`√−d` at `d`, `p` otherwise) acts on the parameter `y` by an integral series
-whose reduction has order at most `q_p` (4.2; as in Deuring's criterion, this limits the height of the formal group, here
-at every prime). The part `T` of `y` in the degrees `≡ 1 (mod q_p − 1)` is then a parameter in which the
-multiplication by `π_p` has the first two terms of a Lubin–Tate series:
+The formal group of this layer is that of the model: the formal group law `Ê^y_C` of `W_C` in the parameter `y`, over
+`𝒪` (1.4, 3.2), with its endomorphisms `[α]_C`, `α ∈ 𝒪_K` (3.4). At a prime `p` the multiplication `[π_p]_C`
+(`π_p = √−d` at `d`, `p` otherwise) is an integral series whose reduction has order at most `q_p` (4.2; as in
+Deuring's criterion, this limits the height of the formal group of the reduction, here at every prime). The part `T`
+of `y` in the degrees `≡ 1 (mod q_p − 1)` is then a parameter in which the multiplication by `π_p` has the first two
+terms of a Lubin–Tate series:
 `T(π_pz) = π_pT + b₁T^{q_p} + ⋯` with a unit `b₁`, and after the scaling `ϖ^{q_p−1} = −π_p/b₁` the series `T(ϖz)/ϖ` is
-congruent to `Σ_j z^{q_p^j}` modulo `π_p` (4.3).
+congruent to `Σ_j z^{q_p^j}` modulo `π_p` (4.3). So the reduction of `[π_p]_C` has order exactly `q_p`, and the formal
+group of the reduction has height one at the primes that split in `K` and two at the others (4.2 (e), 4.3 (h)).
 
 ### 4.1 Numbers at a prime
 
@@ -875,7 +1015,8 @@ this series as multiplication by `π_p`.
 reduction is at most the degree; Deuring's criterion: Deuring, *Die Typen der Multiplikatorenringe elliptischer
 Funktionenkörper*; Blake, *A Deuring criterion for abelian varieties*, Theorem 1.1; Bluher, *Formal groups, elliptic
 curves, and some theorems of Couveignes*, 3.2 and 6.1): here for the multiplications by elements of `𝒪_K` on a CM
-lattice, as the order modulo `𝔪` of `y(αz)` in the parameter `y`, at every prime.
+lattice, as the order modulo `𝔪` of `y(αz)` in the parameter `y`, at every prime. (e): this roadmap's own
+formulation: `o(p)` read, through 3.4 (f), as the height of the formal group law of the reduction of the model.
 
 *Method of the formal proof:* (a): over the residue field of `𝒪` orders add under products and multiply under
 substitution (Tau Ceti `PowerSeries.order_subst`); the cubic of 1.4 (f) reads `y² = x·(1 + x² − a₁y)` with a unit
@@ -888,30 +1029,50 @@ coefficient of `R` in degree at most `ν` is a unit. By 3.4 (c), `θ(αz)` is `�
 properties. (d) is (b) for `π_p` if `p` does not split (4.1 (d)); if `p` splits, (a)–(c) give
 `o(p)^h = o(α)·o(ᾱ) = o(α) ≤ p^h`.
 
+*Proof route:* (e) [ShortProof] does not prove (e). The series of 1.4 are values at `a₁` of series over `ℤ[A]`, so
+their reductions are the series formed from `W̃_C` (Tau Ceti `WeierstrassCurve.map_formalGroup`,
+`WeierstrassCurve.map_formalW`, `FormalGroup.map_smul`). By 3.4 (f), `[p]_C` is the multiplication by `p` of `Ê^y_C`
+over `𝒪`, and multiplication series commute with reduction (Tau Ceti `FormalGroup.map_nsmulSeries`). Over a field of
+characteristic `p`, a commutative formal group law has finite height `h` exactly when its multiplication by `p` has
+order `p^h` (Tau Ceti `FormalGroup.height_eq_natCast_iff`), and height `∞` exactly when that multiplication is `0`
+(Tau Ceti `FormalGroup.height_eq_top_iff`); a change of parameter does not change the height (Tau Ceti
+`FormalGroup.height_smul`). By (b), `o(p) ≤ p²`, so the multiplication by `p` of the reduction is not `0` and `h ≤ 2`.
+
 Let `C` be a CM lattice, `p` a prime. For `f ∈ 𝒪[[y]]` write `f = G(y)` with `G ∈ 𝒪[[Z]]` (3.2 (a)) and let `ord(f)` be the
-order of the reduction of `G` modulo `𝔪` (`∞` if it is `0`). For `α ∈ 𝒪_K`, `y(αz) ∈ 𝒪[[y]]` (3.4 (c)); put
-`o(α) := ord(y(αz))`.
+order of the reduction of `G` modulo `𝔪` (`∞` if it is `0`). For `α ∈ 𝒪_K`, `y(αz) = [α]_C(y)` for the endomorphism
+`[α]_C` of the formal group law `Ê^y_C` over `𝒪` (3.4 (c), (f)); put `o(α) := ord(y(αz))`, the order of the reduction
+of `[α]_C` modulo `𝔪`.
 (a) `ord(fg) = ord(f) + ord(g)` for `f, g ∈ 𝒪[[y]]`; `ord(x) = 2`. For `α, β ∈ 𝒪_K`: `o(αβ) = o(α)·o(β)`, `o(α^n) = o(α)^n`,
 and `o(α) = 1` if `ι(α)` is a unit.
 (b) For `α ∈ 𝒪_K`, `α ≠ 0`: `o(α) ≤ αᾱ`.
 (c) If `p` splits in `K`, there are `h ≥ 1` and `α ∈ 𝒪_K` with `αᾱ = p^h` and `|ι(ᾱ)| = 1`.
 (d) `o(π_p) ≤ q_p`.
+(e) Let `k := 𝒪/𝔪`, `ā₁` the residue class of `ι(a₁)`, and `W̃_C : y² + ā₁xy = x³ + x` the reduction of `W_C` through
+`ι`, an elliptic curve over `k` (its discriminant `ā₁⁴ − 64` is not `0`, by 2.2 (d)). The reduction of `Ê^y_C` modulo
+`𝔪` is the formal group law of `W̃_C` in the parameter `y`, formed from `W̃_C` as `Ê^y_C` is from `W_C` (1.4), and the
+reduction of `[p]_C` is its multiplication by `p`. Hence `o(p) = p^h`, where `h` is the height of the formal group law
+of `W̃_C` (Tau Ceti `FormalGroup.height`), which does not depend on the parameter; the value `∞` is allowed, both sides
+being `∞` exactly when the reduction of `[p]_C` is `0`. By (b), `h ≤ 2`.
 
-**In standard terms.** Here the *inseparable degree* `o(α)` is the order of a reduced power series; in the literature
-the inseparable degree is a degree of an isogeny of curves, or of an extension of fields, and `o(α)` is not defined as
-one. By 6.4 (c), `o(α)` is the order of the reduction modulo `𝔪` of the endomorphism `[α]_C` of the formal group of
-`W_C` over `𝒪`, the multiplication by `α`; with 4.3 (d), (d) gives `o(p) = p` if `p` splits in `K` and `o(p) = p²`
-otherwise: the formal group of the reduction of `W_C` has height one or two, and the reduction is supersingular
-exactly when `p` does not split, which is Deuring's criterion (ComplexMultiplicationAndExplicitReciprocity §5.1) for
-it (6.4 (d)). Conversely, by 6.4 (f), `o(p) = p^h` for the height `h` of that formal group, `1` or `2` as the
-reduction is ordinary or supersingular, and Deuring's criterion then gives `o(π_p) = q_p`, which is (d) with equality.
+**In standard terms.** Here the *inseparable degree* `o(α)` is the order of the reduction of the endomorphism `[α]_C`
+of the formal group law of `W_C` (3.4 (f)); in the literature the inseparable degree is a degree of an isogeny of
+curves, or of an extension of fields, and `o(α)` is not defined as one. By (e) and 4.3 (h), `o(p) = p` if `p` splits
+in `K` and `o(p) = p²` otherwise: the formal group of the reduction of `W_C` has height one if `p` splits in `K` and
+two otherwise. By 6.4 (d) the reduction is supersingular exactly when `p` does not split, which is Deuring's criterion
+(ComplexMultiplicationAndExplicitReciprocity §5.1) for it; conversely, by 6.4 (f), Deuring's criterion gives
+`o(π_p) = q_p`, which is (d) with equality.
 
 The library has, over a field, the inseparable degree of an isogeny (`TauCeti.Isogeny.inseparableDegree`, with
 `TauCeti.Isogeny.separableDegree_mul_inseparableDegree`), but no formal series of an isogeny and no reduction of
 isogenies with control of the degree. On Tau Ceti's main branch, later than the revision pinned here: over a field, the
 order of the formal series of an isogeny is its inseparable degree (`TauCeti.Isogeny.order_formalSeries`).
 
-*Needs:* 3.1, 3.2, 3.3, 3.4, 4.1; Tau Ceti `PowerSeries.order_subst`.
+*Needs:* 1.4, 2.2, 3.1, 3.2, 3.3, 3.4, 4.1; Tau Ceti `PowerSeries.order_subst`; BordismFormalGroups §1.1 (n-series,
+inverses, homomorphisms and points: multiplication series and their base change, for (e)); Tau Ceti
+`WeierstrassCurve.map_formalGroup`, Tau Ceti `WeierstrassCurve.map_formalW`, Tau Ceti `FormalGroup.map_smul`, Tau Ceti
+`FormalGroup.map_nsmulSeries`, Tau Ceti `FormalGroup.height`, Tau Ceti `FormalGroup.height_eq_natCast_iff`, Tau Ceti
+`FormalGroup.height_eq_top_iff`, Tau Ceti `FormalGroup.height_smul` (the height over a field of characteristic `p` and
+its independence of the coordinate, for (e)).
 
 [ShortProof], `Lib/CM/FormalGroup/InseparableDegree` (`New.CMLattice.reducedOrder`, `New.CMLattice.reducedOrder_mul`,
 `New.CMLattice.reducedOrder_subst`, `New.CMLattice.reducedOrder_translatedX`, `New.CMLattice.insepDegree`,
@@ -926,7 +1087,8 @@ order of the formal series of an isogeny is its inseparable degree (`TauCeti.Iso
 *Origin:* adapted from Lubin and Tate, *Formal complex multiplication in local fields* (the functional equation
 `Y(πz) = πG(Y)` and the congruence `[π](Z) ≡ Z^q`): here, at every prime `p` (split, inert and `p = d`), for the part
 `T` of the coordinate `y` of a CM lattice in the degrees `≡ 1 (mod q_p − 1)`, with the exact scaling `ϖ` of valuation
-`ρ_p`.
+`ρ_p`. (g), (h): this roadmap's own formulation: (d) read on the formal group law of the model (1.4) in the parameter
+`T`, with the heights of the reduction.
 
 *Method of the formal proof:* (a): the coefficient of `z^n` in `Y(πz) = πG(Y)` determines the `n`-th coefficient of
 `Y`, multiplied by the unit `π^{n−1} − 1`, from the lower ones, which gives integrality by induction; reducing the
@@ -940,6 +1102,14 @@ powers `α^{q_p^n}` converge to `(ζ, ζ^{p+1})`, and 3.5 (b) applies. (d): by (
 than `q_p`, against 4.2 (d). (e): with `ϖ^{q_p−1} = −π_p/b₁`, the series `T(ϖz)/ϖ` satisfies an equation of the form
 of (a) for `π = π_p` and `q = q_p`, and `|ϖ| = p^{−ρ_p}` by 4.1 (d). (f) follows from (e), and for the low degrees
 from `T ≡ z` modulo `z^{q_p}`.
+
+*Proof route:* (g), (h) [ShortProof] does not prove them. `T ∈ 𝒪[[y]]` ((d)) gives `𝔱_p ∈ 𝒪[[Z]]`, with linear
+coefficient `1` as `T` and `y` are both `z + O(z²)`; the exponential of `𝔱_p • Ê^y_C` is `𝔱_p(y) = T` (1.4 (g);
+Tau Ceti `FormalGroup.exp_smul`); `g_p(T) = T(π_pz) = 𝔱_p([π_p]_C(y))` (3.4 (f)), and the injectivity in 3.2 (a)
+gives `g_p = 𝔱_p∘[π_p]_C∘𝔱_p^{−1}`. In (d), `b₁` is a unit, the linear coefficient `π_p` lies in `𝔪` and the other terms
+have degree at least `2q_p − 1`, so the reduction of `g_p` has order `q_p`; a change of parameter `Z ↦ Z + O(Z²)` over
+`𝒪` does not change orders of reductions (Tau Ceti `PowerSeries.order_subst`), so `o(π_p) = q_p`. If `p ≠ d`,
+`π_p = p`; if `p = d`, `d = −π_d²` and `o(−1) = 1`, so `o(d) = d²` by 4.2 (a). The heights follow by 4.2 (e).
 
 Let `p` be a prime, `ι : ℂ → ℂ_p` a ring homomorphism, and `q > 1` an integer.
 (a) *A functional equation.* Let `π ∈ 𝒪` with `0 < |π| < 1`, `G ∈ 𝒪[[Z]]` with `G = Z + O(Z²)`, and `Y ∈ ℂ_p[[z]]` with
@@ -960,12 +1130,24 @@ parameter*).
 `Y ≡ Σ_{j≥0} z^{q_p^j}` modulo `π_p`.
 (f) For every `ϖ′ ∈ ℂ_p` with `|ϖ′| ≤ p^{−ρ_p}` and every `f ∈ 𝒪[[y]]`, `f(ϖ′z)` is integral; and the coefficients of `f`
 in the degrees `< q_p` are integral.
+(g) `T = 𝔱_p(y)` for one `𝔱_p ∈ Z + Z²𝒪[[Z]]` ((d) and 3.2 (a)). So `𝔱_p • Ê^y_C` is a formal group law over `𝒪`, the
+formal group law of `W_C` in the parameter `T`, a third parameter of the same formal group; the series `T` is its
+exponential over `ℂ_p`; and `g_p = 𝔱_p∘[π_p]_C∘𝔱_p^{−1}` is its endomorphism with linear coefficient `π_p`: the
+multiplication by `π_p` written in the parameter `T`.
+(h) The reduction of `g_p` modulo `𝔪` has order `q_p`, and `o(π_p) = q_p`: 4.2 (d) holds with equality. So `o(p) = p`
+if `p` splits in `K` and `o(p) = p²` otherwise, and the formal group law of the reduction `W̃_C` (4.2 (e)) has height
+one if `p` splits in `K` and height two otherwise.
 
-**In standard terms.** By 6.4 (e), `T` is a parameter of the formal group of `W_C` over `𝒪`
-(`𝒪[[T]] = 𝒪[[y]] = 𝒪[[ξ̂]]`), and `g_p` in (d) is the multiplication by `π_p` of that formal group written in the
-parameter `T`; its reduction has order `q_p`, which gives the heights of 6.4 (d).
+**In standard terms.** (g) and (h) state (d) on the formal group law of `W_C`: `g_p` is its multiplication by `π_p`
+in the parameter `T`. 6.4 (d), (f) compare the heights of (h) with ordinary and supersingular reduction and with
+Deuring's criterion. The parameter `T` is used beside `y` because it is explicit and adapted to the roots of unity: it
+is the part of `y` in the degrees `≡ 1 (mod q_p − 1)`, so `T(ζz) = ζ·T(z)` for `ζ^{q_p−1} = 1`, the series `g_p` has
+only these degrees, and the scale `ϖ` and the congruence for `Y` of (e) are computed in it. No parameter in which the
+multiplication by `π_p` is exactly `π_pZ + Z^{q_p}` is constructed or used.
 
-*Needs:* 3.2, 3.5, 4.1, 4.2.
+*Needs:* 1.4, 3.2, 3.4, 3.5, 4.1, 4.2; BordismFormalGroups §1.3 (Invariant differential, logarithm and exponential:
+the exponential after a change of coordinate, for (g)); Tau Ceti `FormalGroup.changeCoordinate`, Tau Ceti
+`FormalGroup.map_smul`, Tau Ceti `FormalGroup.exp_smul`, Tau Ceti `PowerSeries.order_subst` (for (g), (h)).
 
 [ShortProof], `Lib/CM/FormalGroup/IntegralParameter` (`New.mem_range_seriesToCp_of_rescale_eq`,
 `New.mem_range_seriesToCp_of_rescale_eq_X_sub_X_pow`, `New.C_dvd_sub_pow_sub_X_of_rescale_eq`,
@@ -1212,10 +1394,10 @@ This layer relates the objects of Layers 1–5 to the standard theory of ellipti
 owned by the general roadmaps of the library, and states on the standard objects the results that other roadmaps use:
 Weierstrass's sigma function and the oriented Legendre relation (6.1); Weierstrass's function at a half-period, the
 Weierstrass model of a lattice with its uniformisation, and elliptic curves with complex multiplication by `𝒪_K`
-(6.2); Klein forms, Siegel functions and Weber's cubic (6.3); the formal group of the Weierstrass model (6.4); the
-main theorem of complex multiplication and the Artin map (6.5); Kronecker's first limit formula and the Chowla–Selberg
-formula (6.6). [ShortProof] proves none of these statements; each section gives a `*Proof route:*` in place of the
-method of the formal proof.
+(6.2); Klein forms, Siegel functions and Weber's cubic (6.3); the heights of the formal group of the reduction,
+supersingular reduction and Deuring's criterion (6.4); the main theorem of complex multiplication and the Artin map
+(6.5); Kronecker's first limit formula and the Chowla–Selberg formula (6.6). [ShortProof] proves none of these
+statements; each section gives a `*Proof route:*` in place of the method of the formal proof.
 
 ### 6.1 The reduced theta function and Weierstrass's sigma function
 
@@ -1293,12 +1475,12 @@ Let `C = (Λ, t, a₁)` be a normalised pointed lattice of area `A`, with `σ_W`
 Weierstrass's function at the half-period `t` (the classical `σ_1, σ_2, σ_3` of the three half-periods), and
 `ζ_W(t) = η(2t)/2`. The identities of 1.4 (b) and (e) are equivalent to the same identities with `θ`, `σ` replaced by
 `σ_{W,t}`, `σ_W`; for instance `θ² = (℘ − e)·σ²` is the classical `σ_{W,t}² = (℘ − e)·σ_W²`.
-(b) `W_C : y² + a₁xy = x³ + x` is a Weierstrass curve over the ring `ℤ[a₁] ⊂ ℂ`, with
-`(a₁, a₂, a₃, a₄, a₆) = (a₁, 0, 0, 1, 0)`, `b₂ = a₁²`, `b₄ = 2`, `b₆ = 0`, `b₈ = −1`, `c₄ = a₁⁴ − 48`, discriminant
+(b) The Weierstrass curve `W_C : y² + a₁xy = x³ + x` over the ring `ℤ[a₁] ⊂ ℂ` of 1.4, with
+`(a₁, a₂, a₃, a₄, a₆) = (a₁, 0, 0, 1, 0)`, has `b₂ = a₁²`, `b₄ = 2`, `b₆ = 0`, `b₈ = −1`, `c₄ = a₁⁴ − 48`, discriminant
 `a₁⁴ − 64 = Δ(Λ)` and `j`-invariant `(a₁⁴ − 48)³/(a₁⁴ − 64) = 1728g₂³/Δ(Λ)`. The substitution `X = x + e`,
 `Y = y + a₁x/2` (`e = a₁²/12`) is an isomorphism of Weierstrass curves over `ℂ` from `W_C` onto the normalised
-Weierstrass model `W_Λ : Y² = X³ − (g₂/4)X − g₃/4` of ModularCurvesPartII §1.1; it maps the point `P_C := (0, 0)` of
-`W_C` to `(e, 0)`, a point of order two.
+Weierstrass model `W_Λ : Y² = X³ − (g₂/4)X − g₃/4` of ModularCurvesPartII §1.1; it maps the point `P_C = (0, 0)` of
+1.4 to `(e, 0)`, a point of order two.
 (c) Let `φ_Λ : ℂ/Λ → W_Λ(ℂ)` be the uniformisation of ModularCurvesPartII §1.1 (`z ↦ (℘(z), ℘′(z)/2)`, `0 ↦ O`), and
 `φ_C : ℂ/Λ → W_C(ℂ)` its composite with the inverse of the substitution of (b). Then `φ_C(t) = P_C`, and the map
 `ψ_C : ℂ/Λ → W_C(ℂ)` given by `ψ_C(z) := (x(z), y(z))` for `z ∉ t + Λ` and `ψ_C(z) := O` for `z ∈ t + Λ` is
@@ -1381,56 +1563,26 @@ relation); ImaginaryQuadraticClassNumber §3.2 (Siegel functions with exact phas
 `UpperHalfPlane.weierstrassCurve_Δ_periodPair` (`Δ` through `Δ(τ)`); Tau Ceti `TauCeti.ModularForm.siegelFunction`,
 Tau Ceti `TauCeti.ModularForm.prod_X_sub_C_siegelFunction_pow_twelve` (Weber's cubic).
 
-### 6.4 The formal group of the Weierstrass model
+### 6.4 The formal group of the reduction and Deuring's criterion
 
-*Origin:* this roadmap's own formulation: the ring `𝒪[[y]]` of 3.2, the group law of 3.6, the orders `o(α)` of 4.2 and
-the parameter `T` of 4.3 compared with the formal group of the curve `W_C` of 6.2 (Silverman, *The Arithmetic of
-Elliptic Curves*, IV.1 and IV.2), read through the complex uniformisation.
+*Origin:* this roadmap's own formulation: the heights of 4.2 (e) and 4.3 (h) compared with ordinary and supersingular
+reduction (EllipticCurves Layer 3, EllipticCohomology Layer 1) and with Deuring's criterion
+(ComplexMultiplicationAndExplicitReciprocity §5.1); and the parameters of 1.4 (g) read along the complex
+uniformisation of 6.2.
 
 *Proof route:* (a) The coordinates of `φ_C(z)` are `x̃ := 1/x` and `ỹ := −(y + a₁x)/x²`: `φ_C(z) = ψ_C(z + t)` (6.2
 (c)), `x(z + t) = 1/x(z)` (1.4 (b)), and `2y(z + t) = x′(z + t) − a₁x(z + t)` with `x′ = 2y + a₁x` (1.4 (d)). Hence
-`ξ(φ_C(z)) = −x̃/ỹ = x/(y + a₁x)`, which is `z + O(z²)` by 1.4 (d). `φ_C` carries addition to the group law of `W_C`
-(ModularCurvesPartII §1.1 for `φ_Λ`; the substitution of 6.2 (b) is an isomorphism of Weierstrass curves). So, in the
-group of points of `W_C` over the field of fractions of `ℂ[[z₀, z₁]]`, the point with coordinates `x̃(z₀ + z₁)`,
-`ỹ(z₀ + z₁)` is the sum of the points with coordinates `x̃(z₀)`, `ỹ(z₀)` and `x̃(z₁)`, `ỹ(z₁)`: the addition formulas
-hold for complex `z₀`, `z₁`, hence as identities of meromorphic functions and of their Laurent series. By the first
-step of (b), which does not use the present statement, `x̃ = ξ̂/λ_C(ξ̂)` and `ỹ = −1/λ_C(ξ̂)`: the three points are
-the points `(Z/λ_C(Z), −1/λ_C(Z))` for `Z = ξ̂(z₀ + z₁)`, `ξ̂(z₀)`, `ξ̂(z₁)`. `Ê_C` is the expansion of the group law
-at `O` in the parameter `ξ` (EllipticCurves Layer 1, item (i)): the sum of the points `(Z₀/λ_C(Z₀), −1/λ_C(Z₀))` and
-`(Z₁/λ_C(Z₁), −1/λ_C(Z₁))` is the point `(Z/λ_C(Z), −1/λ_C(Z))` with `Z = Ê_C(Z₀, Z₁)`. Substituting `Z_i = ξ̂(z_i)`
-gives `ξ̂(z₀ + z₁) = Ê_C(ξ̂(z₀), ξ̂(z₁))`, a point determining its parameter `ξ`. Over `ℂ`, the formal logarithm is a
-series `log_{Ê_C} = Z + O(Z²)` with `log_{Ê_C}(Ê_C(Z₀, Z₁)) = log_{Ê_C}(Z₀) + log_{Ê_C}(Z₁)` (EllipticCurves Layer 1,
-item (ii)). So `ℓ := log_{Ê_C}(ξ̂) ∈ ℂ[[z]]` satisfies `ℓ(z₀ + z₁) = ℓ(z₀) + ℓ(z₁)`; hence `ℓ = c·z` with `c ∈ ℂ`, and
-`c = 1` because `ℓ = z + O(z²)`: `log_{Ê_C}(ξ̂) = z`. (b) In the coordinates `ξ = −x/y` and `λ = −1/y` the equation of
-`W_C` reads `λ = ξ³ + a₁ξλ + ξλ²`, and `λ_C` is its unique solution in `ξℤ[a₁][[ξ]]`. Both `λ_C(ξ̂)` and the Taylor
-series of `−1/ỹ` solve `λ = ξ̂³ + a₁ξ̂λ + ξ̂λ²` for an unknown `λ ∈ zℂ[[z]]`, whose solution is unique, the right side
-being a contraction for the `z`-adic topology; so they are equal, `x̃ = ξ̂/λ_C(ξ̂)` and `ỹ = −1/λ_C(ξ̂)`. From
-`y = −(ỹ + a₁x̃)/x̃²` (the formulas of (a)), `y = (1 − a₁ξ̂)·λ_C(ξ̂)/ξ̂² = 𝔶_C(ξ̂)`; substituting in (a) gives the law
-for `y`, and both identities hold coefficientwise after `ι` is applied. For a CM lattice `|ι(a₁)| ≤ 1` (2.2 (d)), so
-`𝔶_C`, its compositional inverse and `Ê^y_C` are integral at `ι`, and 3.2 (a) gives `𝒪[[y]] = 𝒪[[ξ̂]]`. (c) By 3.4 (c)
-and 3.2 (a), `y_{C′}(az) = h_a(y_C)` for one `h_a ∈ 𝒪[[Z]]`. Substituting `Z_i = y_C(z_i)`, both sides of
-`Ê^y_{C′}(h_a(Z₀), h_a(Z₁)) = h_a(Ê^y_C(Z₀, Z₁))` become `y_{C′}(a(z₀ + z₁))` by (b), and this substitution is
-injective, `y_C = z + O(z²)` having a compositional inverse; the linear coefficient of `y_{C′}(az)` is `ι(a)`. For
-`C′ = C`, `y(αβz) = [α]_C(y(βz))` and `y((α + β)z) = Ê^y_C(y(αz), y(βz))` give the ring homomorphism, and the clause
-on `o(α)` is its definition in 4.2. (d) `|ι(a₁⁴ − 64)| = 1` (2.2 (d)), so the reduced discriminant is not `0`; `λ_C`,
-`Ê_C`, `𝔶_C` and `Ê^y_C` are given by universal formulas over `ℤ[a₁]`, so their reductions are those of `W̃_C`. By 4.3
-(d), `[π_p]_C` is the series `g_p` in the parameter `T`, and the reduction of `g_p` has order `q_p` (`b₁` is a unit,
-the linear coefficient `π_p` lies in `𝔪`, and the other terms have degree at least `2q_p − 1`); a change of parameter
-`Z ↦ Z + O(Z²)` over `𝒪` does not change orders of reductions (Tau Ceti `PowerSeries.order_subst`), so `o(π_p) = q_p`.
-If `p ≠ d`, `π_p = p`; if `p = d`, `d = −π_d²` and `o(−1) = 1`, so `o(d) = d²` by 4.2 (a). For the last clause, `a₁`
-is an algebraic number, because its images under the automorphisms of `ℂ` over `K` are finite in number: each is `a₁`
-of a CM lattice (5.2 (c)), there are finitely many lattices of CM
-lattices (2.3 (b)), and a lattice determines `t` modulo itself (6.2 (d)), hence `a₁² = 12℘(t)`. So `W_C` is a curve
-over the number field `K(a₁)` with complex multiplication by `𝒪_K` and good reduction at the place that `ι` defines,
-and the last clause is the dichotomy between split and non-split primes of ComplexMultiplicationAndExplicitReciprocity
-§5.1 for it. (e) `T ∈ 𝒪[[y]]` (4.3 (d)) gives `𝔱_p ∈ 𝒪[[Z]]`, with linear coefficient `1` as `T` and `y` are both
-`z + O(z²)`; then `g_p(T) = T(π_pz) = 𝔱_p([π_p]_C(y))`, and the injectivity in 3.2 (a) gives
-`g_p = 𝔱_p∘[π_p]_C∘𝔱_p^{−1}`. (f) By (c), `o(p)` is the order of the reduction of `[p]_C`, which is the
-multiplication by `p` of `Ê^y_C`, since `α ↦ [α]_C` is a ring homomorphism with `[1]_C = Z`. By (d) its reduction is
-the multiplication by `p` of the formal group law of `W̃_C` in the parameter `y`, which the reduction of `𝔶_C` makes
-strictly isomorphic over `k` to the law of `W̃_C` in the parameter `ξ` (EllipticCurves Layer 1, item (i)). A change of
-parameter `Z ↦ Z + O(Z²)` does not change the order of a series (Tau Ceti `PowerSeries.order_subst`), so `o(p) = p^h`
-for the height `h` of the formal group of `W̃_C`. By EllipticCohomology Layer 1 (the formal group has height one on the
+`ξ(φ_C(z)) = −x̃/ỹ = x/(y + a₁x)`, which is `z + O(z²)` by 1.4 (d). By 1.4 (g), `x = λ_C(ξ̂)/ξ̂`, so
+`x²/(y + a₁x) = ξ̂·x = λ_C(ξ̂)`; hence `x̃ = ξ̂/λ_C(ξ̂)` and `ỹ = −1/λ_C(ξ̂)`. `ψ_C = φ_C + P_C` (6.2 (c)) gives
+`y(z) = y(φ_C(z) + P_C)`; the rest of (a) is 1.4 (g). (b), (c) and (e) name statements of 1.4, 3.2, 3.4, 3.6, 4.2 and
+4.3, proved there. (d) `|ι(a₁⁴ − 64)| = 1` (2.2 (d)), so the reduced discriminant is not `0` and `W̃_C` is an elliptic
+curve; the heights of its formal group law are 4.2 (e) and 4.3 (h). For the last clause, `a₁` is an algebraic number,
+because its images under the automorphisms of `ℂ` over `K` are finite in number: each is `a₁` of a CM lattice
+(5.2 (c)), there are finitely many lattices of CM lattices (2.3 (b)), and a lattice determines `t` modulo itself
+(6.2 (d)), hence `a₁² = 12℘(t)`. So `W_C` is a curve over the number field `K(a₁)` with complex multiplication by
+`𝒪_K` and good reduction at the place that `ι` defines, and the last clause is the dichotomy between split and
+non-split primes of ComplexMultiplicationAndExplicitReciprocity §5.1 for it. (f) By 4.2 (e), `o(p) = p^h` for the
+height `h` of the formal group law of `W̃_C`. By EllipticCohomology Layer 1 (the formal group has height one on the
 ordinary stratum and height two on the supersingular one, `p = 2, 3` included; at its supersingular points the
 `p`-divisible group of the curve is connected, so they are the supersingular curves of EllipticCurves Layer 3), `h` is
 one if `W̃_C` is ordinary and two if it is supersingular. By the last step of (d), which does not use 4.3, `W_C` is
@@ -1439,52 +1591,38 @@ a curve over the number field `K(a₁)` with endomorphism ring `𝒪_K` over `�
 ComplexMultiplicationAndExplicitReciprocity §5.1 that reduction is ordinary if `p` splits in `K` and supersingular if
 `p` is inert or ramified, and supersingularity does not change under base change (EllipticCurves Layer 3). As `d` is
 the only prime that ramifies in `K`, this gives `o(π_p) = o(p) = q_p` for `p ≠ d`; for `p = d`, `π_d² = −d` and
-`o(−1) = 1`, so 4.2 (a) gives `o(π_d)² = o(d) = d²` and `o(π_d) = d = q_d`. The route uses neither 4.2 (b)–(d) nor 4.3.
+`o(−1) = 1`, so 4.2 (a) gives `o(π_d)² = o(d) = d²` and `o(π_d) = d = q_d`. The route uses 4.2 (a) and the identity
+`o(p) = p^h` of 4.2 (e), and neither 4.2 (b)–(d) nor 4.3.
 
-Let `C = (Λ, t, a₁)` be a normalised pointed lattice, and `W_C`, `P_C`, `φ_C` as in 6.2. Let `ξ := −x/y`, the
-parameter of `W_C` at `O`; `λ_C(ξ) ∈ ξ³ + ξ⁴ℤ[a₁][[ξ]]` the expansion of `−1/y` in `ξ`; and
-`Ê_C(Z₀, Z₁) ∈ ℤ[a₁][[Z₀, Z₁]]` the formal group law of `W_C` in the parameter `ξ` (EllipticCurves Layer 1, item (i);
-Tau Ceti `WeierstrassCurve.formalGroup`). Put `𝔶_C(ξ) := (1 − a₁ξ)·λ_C(ξ)/ξ² ∈ ξ + ξ²ℤ[a₁][[ξ]]`, the expansion in `ξ`
-of the function `Q ↦ y(Q + P_C) = −(y(Q) + a₁x(Q))/x(Q)²`, and
-`Ê^y_C(Z₀, Z₁) := 𝔶_C(Ê_C(𝔶_C^{−1}(Z₀), 𝔶_C^{−1}(Z₁)))`, a formal group law over `ℤ[a₁]` strictly isomorphic to `Ê_C`
-through `𝔶_C`: the formal group law of `W_C` carried to the point `P_C` by the translation by `P_C`, in the parameter
-`y`. Let `ξ̂ ∈ ℂ[[z]]` be the Taylor series at `0` of `x/(y + a₁x)`.
-(a) `x/(y + a₁x)` is the function `z ↦ ξ(φ_C(z))`; `ξ̂ = z + O(z²)`, `log_{Ê_C}(ξ̂) = z` for the formal logarithm over
-`ℂ`, and `ξ̂(z₀ + z₁) = Ê_C(ξ̂(z₀), ξ̂(z₁))` in `ℂ[[z₀, z₁]]`.
-(b) The Taylor series of `y` is `𝔶_C(ξ̂)`, and `y(z₀ + z₁) = Ê^y_C(y(z₀), y(z₁))` in `ℂ[[z₀, z₁]]`; both identities
-hold with `ι` applied to the coefficients. If `C` is a CM lattice, then for every prime `p` and every `ι` the series
-`𝔶_C`, `𝔶_C^{−1}` and `Ê^y_C` read through `ι` have coefficients in `𝒪`, and `𝒪[[y]] = 𝒪[[ξ̂]]` (3.2): `𝒪[[y]]` is the
-ring of integral series in the parameter `ξ̂` of the formal group of `W_C` over `𝒪`, and 3.6 (b) is the integrality of
-its law `Ê^y_C` in the parameter `y`.
-(c) Let `C`, `C′` be CM lattices, `p` a prime and `a` an isogeny from `C` to `C′`. The series `h_a ∈ 𝒪[[Z]]` with
-`y_{C′}(az) = h_a(y_C)` (3.4 (c)) is a homomorphism of formal group laws over `𝒪` from `Ê^y_C` to `Ê^y_{C′}`, read
-through `ι`, and `h_a = ι(a)Z + O(Z²)`. For `C′ = C` and `α ∈ 𝒪_K` write `[α]_C := h_α`: `α ↦ [α]_C` is a ring
-homomorphism from `𝒪_K` to the endomorphisms of `Ê^y_C` over `𝒪`, and `o(α)` of 4.2 is the order of the reduction of
-`[α]_C` modulo `𝔪`.
-(d) Let `C` be a CM lattice, `p` a prime and `k := 𝒪/𝔪`. The reduction `W̃_C : y² + ā₁xy = x³ + x` of `W_C` through
-`ι` is an elliptic curve over `k`, and the reduction of `Ê^y_C` is the formal group law of `W̃_C` formed in the same
-way. `o(p) = p` if `p` splits in `K`, and `o(p) = p²` otherwise. So the formal group of `W̃_C` has height one if `p`
-splits in `K` and height two otherwise (the height of a formal group law over `k` being the `h` for which its
-multiplication by `p` has order `p^h`), and `W̃_C` is supersingular exactly when `p` does not split in `K`: Deuring's
-criterion (4.2; ComplexMultiplicationAndExplicitReciprocity §5.1) for `W_C` at the place that `ι` defines.
-(e) In the notation of 4.3, `T = 𝔱_p(y)` for one `𝔱_p ∈ Z + Z²𝒪[[Z]]`, so `T` is another parameter of the same formal
-group, and `g_p = 𝔱_p∘[π_p]_C∘𝔱_p^{−1}`: the multiplication by `π_p` written in the parameter `T`.
-(f) Let `C` be a CM lattice and `p` a prime. Then `o(p) = p^h`, where `h` is the height of the formal group of `W̃_C`:
-`h = 1` if `W̃_C` is ordinary and `h = 2` if it is supersingular, in the sense of EllipticCurves Layer 3. By Deuring's
-criterion for `W_C` at the place that `ι` defines (ComplexMultiplicationAndExplicitReciprocity §5.1), `W̃_C` is
-ordinary exactly when `p` splits in `K`, and `o(π_p) = q_p`: 4.2 (d) holds with equality. This uses 4.2 (a) and
-neither 4.2 (b)–(d) nor 4.3.
+Let `C = (Λ, t, a₁)` be a normalised pointed lattice, with `φ_C`, `ψ_C` as in 6.2 and `W_C`, `P_C`, `ξ`, `𝔶_C`, `ξ̂`
+as in 1.4.
+(a) `x/(y + a₁x)` is the function `z ↦ ξ(φ_C(z))`, and `y(z) = y(φ_C(z) + P_C)` for `z ∉ t + Λ`: the series `ξ̂` and
+`y = 𝔶_C(ξ̂)` of 1.4 (g) are the expansions along the uniformisation `φ_C` of the parameters `ξ` and `Q ↦ y(Q + P_C)`
+of `W_C` at `O`. The coordinates of `φ_C(z)` are `1/x = ξ̂/λ_C(ξ̂)` and `−(y + a₁x)/x² = −1/λ_C(ξ̂)`: `φ_C(z)` is the
+point `(ξ̂/λ_C(ξ̂), −1/λ_C(ξ̂))` of `W_C` with parameter `ξ̂`. So, by 1.4 (g), `φ_C` read in the parameter `ξ` is the
+exponential of the formal group law `Ê_C` of `W_C`, and `ψ_C` read in the parameter `y` at `P_C` is that of `Ê^y_C`.
+The other statements on `ξ̂` are 1.4 (g).
+(b) The identities `y = 𝔶_C(ξ̂)` and `y(z₀ + z₁) = Ê^y_C(y(z₀), y(z₁))` are 1.4 (g); for a CM lattice, the integrality
+at `ι` of `𝔶_C`, `𝔶_C^{−1}` and `Ê^y_C`, and `𝒪[[y]] = 𝒪[[ξ̂]]`, are 3.2 (c), and the integrality of the law in `y` is
+3.6 (b).
+(c) For CM lattices, the homomorphisms `h_a` of isogenies, the endomorphisms `[α]_C` and the ring homomorphism
+`α ↦ [α]_C` are 3.4 (f); that `o(α)` is the order of the reduction of `[α]_C` is its definition in 4.2.
+(d) Let `C` be a CM lattice, `p` a prime, `k := 𝒪/𝔪` and `W̃_C` the reduction of `W_C` through `ι`, an elliptic curve
+over `k` whose formal group law has height one if `p` splits in `K` and two otherwise (4.2 (e), 4.3 (h)). `W̃_C` is
+supersingular exactly when `p` does not split in `K`: Deuring's criterion (ComplexMultiplicationAndExplicitReciprocity
+§5.1) for `W_C` at the place that `ι` defines.
+(e) For a CM lattice, the identities `T = 𝔱_p(y)` and `g_p = 𝔱_p∘[π_p]_C∘𝔱_p^{−1}`, which make `T` a parameter of the
+same formal group and `g_p` the multiplication by `π_p` in it, are 4.3 (g).
+(f) Let `C` be a CM lattice and `p` a prime. In `o(p) = p^h` (4.2 (e)), `h = 1` if `W̃_C` is ordinary and `h = 2` if it
+is supersingular, in the sense of EllipticCurves Layer 3. By Deuring's criterion for `W_C` at the place that `ι`
+defines (ComplexMultiplicationAndExplicitReciprocity §5.1), `W̃_C` is ordinary exactly when `p` splits in `K`, and
+`o(π_p) = q_p`: 4.2 (d) holds with equality. This uses 4.2 (a) and the identity `o(p) = p^h` of 4.2 (e), and neither
+4.2 (b)–(d) nor 4.3.
 
-The expansion `𝔶_C(ξ) = ξ + ξ⁵ + 2a₁ξ⁶ + 3a₁²ξ⁷ + O(ξ⁸)` shows that the Taylor series of `y` and `ξ̂` agree up to
-degree four.
-
-*Needs:* 1.4, 2.2, 2.3, 3.2, 3.4, 4.2, 4.3, 5.2, 6.2;
-EllipticCurves Layer 1 (isogenies, the dual, the invariant differential, and formal groups (AEC II.2, III.4–6, IV));
+*Needs:* 1.4, 2.2, 2.3, 3.2, 3.4, 3.6, 4.2, 4.3, 5.2, 6.2;
 EllipticCurves Layer 3 (elliptic curves over finite fields — the Hasse bound (AEC V.1));
 EllipticCohomology Layer 1 (the height strata of elliptic formal groups);
-ComplexMultiplicationAndExplicitReciprocity §5.1 (Deuring classification, specialization and lifting);
-ModularCurvesPartII §1.1 (The normalized lattice Weierstrass model); Tau Ceti `WeierstrassCurve.formalGroup`; Tau Ceti
-`PowerSeries.order_subst`.
+ComplexMultiplicationAndExplicitReciprocity §5.1 (Deuring classification, specialization and lifting).
 
 ### 6.5 Complex multiplication and the Artin map
 
@@ -1655,6 +1793,22 @@ specialization); Tau Ceti `UpperHalfPlane.weierstrassCurve_Δ_periodPair` (`Δ` 
 - The splitting of primes in a quadratic field: `NumberField.ncard_primesOver_quadratic_iff`,
   `NumberField.exists_isPrime_and_absNorm_eq_of_legendreSym_eq_one`.
 - Over a field, the order of `f(g)` is the product of the orders: `PowerSeries.order_subst`.
+- The formal group law of a Weierstrass curve over a commutative ring with its base change, the `w`-expansion with its
+  uniqueness, and the logarithm as the integral of the invariant differential: `WeierstrassCurve.formalGroup`,
+  `WeierstrassCurve.map_formalGroup`, `WeierstrassCurve.formalW`, `WeierstrassCurve.map_formalW`,
+  `WeierstrassCurve.eq_subst_formalW_of_wEquation`,
+  `WeierstrassCurve.derivative_log_formalGroup_mul_formalInvariantDifferentialDenom`. Changes of coordinate `φ • F` of
+  a formal group law, with base change and the exponential after the change: `TauCeti.FormalCoordinate`,
+  `FormalGroup.changeCoordinate`, `FormalGroup.map_smul`, `FormalGroup.exp_smul`. Over a `ℚ`-algebra, the exponential,
+  the formal group law through it, and the invariant derivation carried to `d/dz`: `FormalGroup.exp`,
+  `FormalGroup.eq_exp_of_subst_log_eq_X`, `FormalGroup.toPowerSeries_eq_subst_exp`, `FormalGroup.invariantDerivation`,
+  `FormalGroup.map_invariantDerivation`, `FormalGroup.derivative_subst_exp`. Homomorphisms and their classification by
+  the linear coefficient over a `ℚ`-algebra: `TauCeti.FormalGroupHom`, `TauCeti.FormalGroupHom.coeffOneEquiv`.
+  Multiplication series with base change, and the height over a field of characteristic `p`, unchanged by a change of
+  coordinate: `FormalGroup.nsmulSeries`, `FormalGroup.map_nsmulSeries`, `FormalGroup.height`,
+  `FormalGroup.height_eq_natCast_iff`, `FormalGroup.height_eq_top_iff`, `FormalGroup.height_smul`. The invariant
+  differential of the formal group law of a Weierstrass curve as the expansion of `dx/(2y + a₁x + a₃)`:
+  `WeierstrassCurve.invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom`.
 - Over a `ℚ`-algebra, for series `f` with constant term `1` and `g` with constant term `0`, with `log f` Mathlib's
   `PowerSeries.logOf f` and `exp(g)` Mathlib's `PowerSeries.exp` substituted at `g`: `exp(log f) = f`, `log(exp g) = g`,
   `log(f₁f₂) = log f₁ + log f₂` and `(log f)′·f = f′`: `PowerSeries.subst_exp_logOf`, `PowerSeries.logOf_subst_exp`,
@@ -1682,7 +1836,19 @@ On Tau Ceti's main branch, later than the revision pinned here:
   6.1–6.5 and in the comparison paragraph of 5.5.
 - The formal group law of a Weierstrass curve over its coefficient ring, and its formal logarithm and exponential over
   a `ℚ`-algebra. EllipticCurves Layer 1 (isogenies, the dual, the invariant differential, and formal groups (AEC II.2,
-  III.4–6, IV)); used in 6.4.
+  III.4–6, IV)), items (i) and (ii) of its formal group, which are in Tau Ceti at the pin
+  (`WeierstrassCurve.formalGroup`, `FormalGroup.log`, `FormalGroup.exp`); used, through these declarations, in 1.4 (g),
+  3.2 (c), 3.4 (f), 3.6, 4.2 (e) and 4.3 (g).
+- The change of coordinate of a formal group law; homomorphisms, multiplication series and, over a `ℚ`-algebra, the
+  classification of homomorphisms by the linear coefficient; the invariant differential, the logarithm and the
+  exponential. BordismFormalGroups §1.1 (n-series, inverses, homomorphisms and points) and §1.3 (Invariant
+  differential, logarithm and exponential); used in 1.4 (g), 3.2 (c), 3.4 (f), 4.2 (e) and 4.3 (g). The invariant
+  derivation dual to the invariant differential, and its conjugation by the exponential to `d/dz`, are Tau Ceti
+  `FormalGroup.invariantDerivation` and `FormalGroup.derivative_subst_exp`, used in 1.4 (g) and 3.2 (c).
+- The height over a field of characteristic `p` and its independence of the coordinate. BordismFormalGroups §1.5
+  (Height and Lazard's classification), first paragraph, which is in Tau Ceti at the pin (`FormalGroup.height`,
+  `FormalGroup.height_eq_natCast_iff`, `FormalGroup.height_eq_top_iff`, `FormalGroup.height_smul`); used, through these
+  declarations, in 4.2 (e) and 4.3 (h).
 - Siegel functions, Weber's cubic and the algebraic integrality of the values of Siegel functions at CM points; the
   class number formula and the functional equation of `L(s, χ_K)`. ImaginaryQuadraticClassNumber §3.2 (Siegel
   functions with exact phases) and §2.2 (Analytic specialization and the exact constants); used in 6.3 and 6.6.
@@ -1722,6 +1888,6 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - A. Selberg, S. Chowla, *On Epstein's zeta-function*, J. reine angew. Math. 227 (1967), 86–110 (5.4, 6.6).
 - G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions* (1971), Thm 5.4 (5.3, 6.5).
 - C. L. Siegel, *Lectures on Advanced Analytic Number Theory* (1961), Chapter I, Theorem 1 (5.1, 6.6).
-- J. Silverman, *The Arithmetic of Elliptic Curves*: VI (1.2); IV.1 and IV.2 (3.6, 6.4); without a place (3.4).
+- J. Silverman, *The Arithmetic of Elliptic Curves*: VI (1.2); IV.1 and IV.2 (1.4, 3.6); without a place (3.4).
 - J. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves* (1994): I.5 (1.2); without a place (2.1).
 - A. Weil, *Elliptic Functions according to Eisenstein and Kronecker* (1976) (1.2).
