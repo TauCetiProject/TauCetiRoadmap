@@ -114,7 +114,7 @@ For the orthogonal branch, starting from a Bessel datum of §0.1, form the flag-
 
 A proof route is as follows. Use the supplied rational nilpotent/generalized Fourier interface, not the algebraically closed classification alone. Write the character as the sum of adjacent flag coordinates and the last pairing with w, evaluated by the specified additive character. Verify compatibility with the generalized-character construction and conjugation.
 
-*Needs:* §0.1 (orthogonal Bessel datum); §0.2; GanGrossPrasadUnitaryGroups §§1.1–1.3 (unitary); LieHighestWeightPartII N0, nilpotent-orbit (gap:rational-nilpotent-orbits); LieHighestWeightPartII N2, classical-partitions; AutomorphicFormsOnReductiveGroups §§4.1–4.2 (gap:rational-fourier-support; gap:bessel-restriction-growth).
+*Needs:* §0.1 (orthogonal Bessel datum); §0.2; GanGrossPrasadUnitaryGroups §§1.1–1.3 (unitary); NilpotentOrbits §0.3, §2.4, nilpotent-orbit (gap:rational-nilpotent-orbits); LieHighestWeightPartII §§2.1–2.2, classical-partitions; AutomorphicFormsOnReductiveGroups §§4.1–4.2 (gap:rational-fourier-support; gap:bessel-restriction-growth).
 
 **Checks.**
 
@@ -852,7 +852,7 @@ The construction has the following API.
 
 A proof route is as follows. Build the finite multisets and check their sums, positivity and parity in the relevant cases. Substitute d=m+2j+1 and the standard-dual dimension a to compare the critical partition. The general support and dominance constructions are supplied under the exact contracts above.
 
-*Needs:* §5.3; §0.2; `Nat.Partition`; §1.1; LieHighestWeightPartII N2, classical-partitions; LieHighestWeightPartII N2, classical-partitions (gap:classical-dominance).
+*Needs:* §5.3; §0.2; `Nat.Partition`; §1.1; LieHighestWeightPartII §§2.1–2.2, classical-partitions; LieHighestWeightPartII §§2.1–2.2, classical-partitions (gap:classical-dominance).
 
 **Checks.**
 
@@ -1018,7 +1018,7 @@ A proof route is as follows. Compute the maximal Bessel partition and stabilizer
 
 A proof route is as follows. For an F-anisotropic torus smaller group K¹, the norm-one torus of a quadratic extension K/F (in the unitary case K=E), the automorphic quotient is compact, the image is a sum of characters, and a nonzero character projection χ has a generic discrete parameter: with χ̃(x)=χ(x/c(x)), it is η⊞ηω_K for a Hecke character η with η²=1 when χ̃²=1, and the irreducible induction of χ̃ from K to F, of determinant ω_K, otherwise; in the unitary case it is the base change of Conventions. In the odd-orthogonal case the anisotropic datum of the hypothesis supplies this torus; on a datum with W a hyperbolic plane no such witness exists. In even SO, prove that the Bessel coefficient with split SO₃ stabilizer is nonzero, then construct its generic-parameter constituent. JLS2016, arXiv v2 Theorem 11.2, PDF pp.21–22, JLS2016 line 830, line 855, gives special expansion for O, Sp and metaplectic groups; its Proposition 8.4 and rational-orbit refinements, followed by the O-to-SO comparison, are needed for the split-stabilizer claim. In odd U prove the independent unitary orbit-collapse and U₂ generic-summand statement; the orthogonal special-expansion theorem supplies neither assertion.
 
-*Needs:* §1.5; §1.3; §0.3; §1.4; LieHighestWeightPartII N2, classical-partitions (gap:classical-dominance); EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison); §1.1 (torus carrier comparison); LieHighestWeightPartII N2, classical-partitions.
+*Needs:* §1.5; §1.3; §0.3; §1.4; LieHighestWeightPartII §§2.1–2.2, classical-partitions (gap:classical-dominance); EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g; ModularityAndLanglandsExtensions §§3.8, 3.16–3.18 and 3.23 (gap:coherent-packets-comparison; gap:generic-discrete-member-cuspidality; gap:standard-base-change-uniqueness); GanGrossPrasadUnitaryGroups §§4.3–4.4 (unitary comparison); §1.1 (torus carrier comparison); LieHighestWeightPartII §§2.1–2.2, classical-partitions.
 
 **Checks.**
 
@@ -1033,7 +1033,7 @@ A proof route is as follows. For an F-anisotropic torus smaller group K¹, the n
 
 A proof route is as follows. Check dominance of the listed classical partitions: every nonregular admissible partition lies below the specified subregular one in these rank ranges. Maximality of the subregular support excludes the regular partition and any other maximal partition. Apply §7.4 and then the recovery theorem with all hypotheses retained.
 
-*Needs:* §7.4 (with its anisotropic-datum hypothesis for `SO_(2n+1)`); §7.2; LieHighestWeightPartII N2, classical-partitions; §1.1; LieHighestWeightPartII N2, classical-partitions (gap:classical-dominance).
+*Needs:* §7.4 (with its anisotropic-datum hypothesis for `SO_(2n+1)`); §7.2; LieHighestWeightPartII §§2.1–2.2, classical-partitions; §1.1; LieHighestWeightPartII §§2.1–2.2, classical-partitions (gap:classical-dominance).
 
 **Checks.**
 

@@ -941,7 +941,7 @@ For G = PGL₂ the Satake parameters are s ∈ ℂ^× modulo s ↦ s⁻¹; the t
 
 Additional inputs for this route: BC1, §1.2, (1.2.1)–(1.2.2), p. 2.
 
-*Needs:* SmoothRepresentationsOfLocalGroups SR.4 / spherical-parameter; SmoothRepresentationsOfLocalGroups SR.4 / satake-isomorphism; SmoothRepresentationsOfLocalGroups SR.4 / torus-character-dictionary; SmoothRepresentationsOfLocalGroups SR.2 / parabolic-induction; SmoothRepresentationsOfLocalGroups SR.2 / induced-invariants; ReductiveGroupsPartII RG2.5 / langlands-dual-group; ReductiveGroupsPartII RG2.4 / iwasawa-decomposition; LieHighestWeightPartII N5 positive-real-part.
+*Needs:* SmoothRepresentationsOfLocalGroups SR.4 / spherical-parameter; SmoothRepresentationsOfLocalGroups SR.4 / satake-isomorphism; SmoothRepresentationsOfLocalGroups SR.4 / torus-character-dictionary; SmoothRepresentationsOfLocalGroups SR.2 / parabolic-induction; SmoothRepresentationsOfLocalGroups SR.2 / induced-invariants; ReductiveGroupsPartII RG2.5 / langlands-dual-group; ReductiveGroupsPartII RG2.4 / iwasawa-decomposition; LieHighestWeightPartII §5.4 positive-real-part.
 
 **5.2 Half-integral real parts and geometric Satake parameters (*half-integral-parameter*).**
 In the setting of real-satake-parameter, let (V, ρ_V) be a finite-dimensional representation of g^∨ (equivalently of G^∨). A real parameter ν ∈ t^∨_ℝ is half-integral with respect to V if ⟨χ, ν⟩ ∈ ½ℤ for every weight χ of V; the Satake parameter s = s_c s_ν is then called geometric with respect to V (Ciubotaru–Harris Definition 6.3). This is a condition on the real part only, not algebraicity of s_c. For a fixed 0 ≤ ε < ½, `C₀^(½+ε)` := {ν ∈ C₀ : ⟨α^∨, ν⟩ ∈ ε + ½ℤ for all α^∨ ∈ Φ^∨} ((6.11)); `C₀^(½)` is the set of ν ∈ C₀ half-integral for the adjoint representation. In fundamental-weight coordinates ν = Σ νᵢ ωᵢ, ν ∈ `C₀^(½)` iff every νᵢ ∈ `½ℤ_(≥0)`. (CH26, Definition 6.3, PDF p. 17, and (6.11)–(6.13), PDF p. 19)
@@ -1187,7 +1187,7 @@ One proof route is as follows. By the highest-weight half-integrality test of Li
 
 For PGL₂ (n = 2), ⟨ω₁^∨, ½ω₁⟩ = ¼ for the standard representation of SL₂(ℂ).
 
-*Needs:* LieHighestWeightPartII N5 (highest-weight half-integrality); SRU.5 / half-integral-generic-unitary; RepresentationTheory/LieHighestWeight / Layer 4-the-classification-of-finite-dimensional-irreducibles.
+*Needs:* LieHighestWeightPartII §5.2 (highest-weight half-integrality); SRU.5 / half-integral-generic-unitary; RepresentationTheory/LieHighestWeight / Layer 4-the-classification-of-finite-dimensional-irreducibles.
 
 **5.18 The local generic temperedness test (*generic-temperedness-test*).**
 In the setting of real-satake-parameter, write s = s_c·s_ν where s_c is 1 or central in G^∨ (the real or central-compact sector), and suppose L(s) is generic and unitary. Then ν = 0 (equivalently, L(s) = L(s_c) and this representation is tempered) exactly when s is geometric for each fundamental representation listed in fundamental-separators and also for the adjoint representation of G^∨ (Ciubotaru–Harris Corollary 6.32(1), corrected scope). As printed, for arbitrary s_c, the statement is false: see g2-noncentral-witness. (CH26, Corollary 6.32(1), PDF p. 25)
@@ -1530,7 +1530,7 @@ One proof route is as follows. Write ℜ(s) = ½h^∨ + ν with ν ∈ CS(G(O^�
 
 Remark 8.6: for Sp(6) and O^∨ = (2,2,2) (r₂ = 3), the unique extraneous real part is ½h^∨ + ½v₃ = ½h^∨ + ½ε₁ = (0, ½, 1) up to W. For Sp(8) and O^∨ = (2,2,2,2) (r₂ = 4, Z(O^∨) = O(4)), the shift ½v₄ = ½ε₂ gives the dominant real part (0, ½, ½, 1) in the reversed coordinates: the weights of the standard representation are ±⟨εᵢ, ν⟩ ± ½, hence 0, ±½ and ±1, all in ½ℤ, and the two A₁ factors of so(4) pair with ½ε₂ to ½ < 1; the printed shift ½ω₂ = ¼(−ε₁ + ε₂) would give the weights ±¼ and ±¾, which are not half-integral, so it is neither geometric nor extraneous. For O^∨ with every rⱼ ≤ 2 (j even), there are no extraneous points.
 
-*Needs:* SRU.7 / centralizer-reduction; SRU.7 / extraneous-point; SRU.5 / half-integral-generic-unitary; SRU.5 / fundamental-separators; RepresentationTheory/LieHighestWeight / Layer 0-sl₂-representation-theory-the-engine; LieHighestWeightPartII N2; LieHighestWeightPartII N0, triple-centralizer contract.
+*Needs:* SRU.7 / centralizer-reduction; SRU.7 / extraneous-point; SRU.5 / half-integral-generic-unitary; SRU.5 / fundamental-separators; RepresentationTheory/LieHighestWeight / Layer 0-sl₂-representation-theory-the-engine; LieHighestWeightPartII Layer 2; LieHighestWeightPartII N0, triple-centralizer contract.
 
 **7.11 Extraneous points for exceptional duals (*extraneous-exceptional*).**
 In the setting of extraneous-point, with G of connected centre and s = s_c q^ν with s_c = 1 or s_c central in G^∨: the extraneous real parts occur only for O^∨ = B₃ (real part ω₁ + ½ω₃ + ½ω₄) and Ã₁ + A₁ (½ω₁ + ½ω₄) in F₄; D₅(a₁) + A₁ in E₇ (½(ω₁ + ω₂ + ω₃ + ω₆ + ω₇)); and the following four E₈ points: D₆ (centraliser B₂), ω₁+½ω₄+½ω₆+ω₈; A₆ (centraliser 2A₁), ½ω₁+½ω₄+½ω₇+½ω₈; A₄+A₂ (centraliser 2A₁), ½ω₁+½ω₅+½ω₈; A₂+2A₁ (centraliser B₃+A₁), ½ω₂+½ω₈ (Ciubotaru–Harris Theorem 8.5(3)–(5)); there are none for G₂ and E₆ in this sector. Without the restriction on s_c the list is not exhaustive: the G₂ witness (SRU.5 g2-noncentral-witness) gives a geometric unitary s ∈ CS(G₂, 0) with real part ½ω₂ ≠ 0. (CH26, Theorem 8.5(3)–(5), PDF p. 29)
