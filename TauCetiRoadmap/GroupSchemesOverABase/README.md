@@ -1077,7 +1077,7 @@ and `W` its Weyl group. 7.4 and 7.5 assume moreover that `G` is semisimple.
 `T/W = Spec_S (O_T)^W`, the quotient by the finite constant group `W` (ModularCurves 0C). Since
 `ℤ[X*(T)]^W` is a polynomial ring over `ℤ[X*(G)]` on the orbit sums of the fundamental weights
 lifted to `X*(T)` (Bourbaki, Lie VI, §3, no. 4, Thm. 1, for `ℤ[P]^W`), `T/W` is smooth over `S`
-and its formation commutes with base change. *Needs:* ModularCurves 0.3; ReductiveGroups 9B and 9B.1.
+and its formation commutes with base change. *Needs:* ModularCurves 0.3; ReductiveGroups 9B (the models `𝒢_R`) and §9B.1 (their split reductivity).
 
 **Checks.**
 
