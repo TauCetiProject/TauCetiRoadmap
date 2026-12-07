@@ -46,10 +46,10 @@ which supplies the normal form theorem and the Bass–Serre tree. The groupoid v
 gluing of functors out of fundamental groupoids, drives the main theorem; its Mayer–Vietoris
 sequence and Hurewicz theorem drive asphericity. [ClassifyingSpaces](../ClassifyingSpaces/README.md)
 and Tau Ceti's Milnor model supply the realization. The manifold applications are stated for abstract
-bicollared splittings and topological gluings along collars, and are consumed by
-[GeometricTopology](../GeometricTopology/README.md) (for its smooth gluings and Heegaard splittings),
-the GraphManifolds, TanglesLongKnotsAndSatellites and SurfaceBundlesAndMappingClassGroupsOfSpheres
-roadmaps and the others named under *Downstream consumers*.
+bicollared splittings and topological gluings along collars, so that they apply to the smooth
+gluings and handlebodies of [GeometricTopology](../GeometricTopology/README.md); they are consumed
+by the GraphManifolds, TanglesLongKnotsAndSatellites, SurfaceBundlesAndMappingClassGroupsOfSpheres
+and FourDimensionalTorusSurgery roadmaps (*Downstream consumers* below).
 
 Layer 1 extends Tau Ceti's presentation π₁(𝔸, T) to graphs of groups with arbitrary edge
 homomorphisms. Layer 2 defines graphs of spaces and their total spaces with the point-set and
@@ -900,12 +900,12 @@ rose- and star-shaped graphs of classifying spaces with injective edge maps).
   bundles from §6.3.
 - The FourDimensionalTorusSurgery roadmap computes the effect of torus surgery on
   `π₁` by §§6.1–6.2.
-- The FourManifolds roadmap cites §6.2 for the union form of van Kampen in its
-  homotopy four-sphere recognition.
-- The GeometricTopology roadmap consumes §6.1 for the fundamental group of a handlebody cut along
-  a disc system (in its Heegaard splittings layer), and §6.2 for the fundamental groups of its
-  smooth gluings along the boundary (its §1.3), whose underlying spaces are the quotients
-  `glueAlong`.
+- For the FourManifolds roadmap, whose classification concerns closed simply connected
+  four-manifolds, §6.2 shows that two simply connected pieces glued along a path-connected
+  collared piece give a simply connected space.
+- For the GeometricTopology roadmap, §6.2 computes the fundamental group of its smooth gluing of
+  two connected manifolds along a connected boundary (its §1.3), whose underlying space is the
+  quotient `glueAlong`, and §6.1 that of a handlebody (its Layer 9.1) cut along a disc system.
 - GeometricTopology's Haken and JSJ sections can cite §§6.1 and 5.1 for splittings along
   incompressible surfaces.
 
@@ -929,7 +929,7 @@ injective one-edge graphs of groups with `Monoid.PushoutI` and `HNNExtension`
 the Hurewicz theorem and the gluing comparison for pushouts along cofibrations (AlgebraicTopology
 Layers 1, 3, 4, 8, and their Tau Ceti implementations); classifying spaces and maps into aspherical
 spaces (ClassifyingSpaces and Tau Ceti's Milnor model); smooth structures on glued manifolds,
-collars and handle attachment (GeometricTopology Layer 1, a consumer of §6.2); covering-space theory (Tau Ceti's
+collars and handle attachment (GeometricTopology Layer 1); covering-space theory (Tau Ceti's
 universal cover). CW structures on total spaces, complexes of groups over higher-dimensional
 complexes (Haefliger), and homotopy colimits over general diagrams are outside this roadmap.
 
