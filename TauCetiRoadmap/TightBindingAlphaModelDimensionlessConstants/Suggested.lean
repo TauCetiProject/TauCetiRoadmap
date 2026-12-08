@@ -164,7 +164,7 @@ theorem CoherenceConstantSq_eq_variance {d : ℕ} (hd : 2 ≤ d) {a : ℝ} (ha :
   sorry
 
 /-- `README.md`, Layer 3, `3.1`: saturation `C_N(d)² = 1` holds for `d ≥ 2` iff `d = 2` or
-`d = 3` (Niven angles `π/3` and `π/4`). -/
+`d = 3`. -/
 theorem CoherenceConstantSq_eq_one_iff {d : ℕ} (hd : 2 ≤ d) :
     CoherenceConstantSq d = 1 ↔ d = 2 ∨ d = 3 := by
   sorry
