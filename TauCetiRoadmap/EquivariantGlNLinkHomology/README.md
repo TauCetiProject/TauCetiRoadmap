@@ -24,8 +24,7 @@ The headline theorems are these.
   and the dot `x` quantum degree `−2`; for `1`-labelled links at `e = 0` its graded Euler
   characteristic is the unreduced `sl(N)` polynomial.
 - *The split deformation theorem.* If `P = ∏_λ (x − λ)^{N_λ}` splits over `R` with distinct roots
-  whose pairwise differences are units, and either all roots are simple or the coefficient system
-  is over `ℂ` (§5.2), the homology of a colored link `L(a₁, …, a_k)` is isomorphic,
+  whose pairwise differences are units, the homology of a colored link `L(a₁, …, a_k)` is isomorphic,
   after a shift of cochain degree on each summand, to the direct sum over all decompositions `a_i = Σ_λ b_{i,λ}`
   with `0 ≤ b_{i,λ} ≤ N_λ` of the homology of the tensor product over the roots `λ` of the
   undeformed `gl(N_λ)` complexes of the sublinks `L(b_{1,λ}, …, b_{k,λ})` of the components with
@@ -89,7 +88,8 @@ the filtration invariants of knots.
 4. **Coefficients.** A *coefficient system* is a commutative ring `R` with a ring map
    `φ : Λ_N → R`; it is *graded* when `R` is a `ℤ`-graded commutative ring (Mathlib
    `GradedRing`, the index being the quantum degree) and `φ` is homogeneous, and *constant* when `R` is
-   concentrated in degree `0`. Its polynomial is `P_φ = φ(P_N) ∈ R[x]`, monic of degree `N`.
+   concentrated in degree `0`. It is *over `ℂ`* when `φ` is the composite of a ring map
+   `Λ_N → ℂ` and a ring map `ℂ → R`. Its polynomial is `P_φ = φ(P_N) ∈ R[x]`, monic of degree `N`.
 5. **Roots.** `P` is *split* with root multiset `Σ` if `P = ∏_{λ∈Σ} (x − λ)` in `R[x]`; it is
    *split with unit gaps* if moreover `λ − μ` is a unit of `R` for distinct elements `λ ≠ μ` of
    `Σ`, and then `N_λ` denotes the multiplicity of `λ`. It is *split separable* if it is split with
@@ -563,8 +563,8 @@ equivalence of codes. Mathlib: homotopy equivalences, shift functors and total c
 ### 4.1 Disjoint union, reversal and mirror
 
 Prove: the complex of the disjoint union of diagrams is the tensor product of their complexes over
-the coefficient ring, with the Koszul signs of Conventions 6; for coefficient systems over `ℂ`,
-reversing every orientation leaves `KhR_N(D; φ)` unchanged (Wu, *Generic deformations*, Corollary
+the coefficient ring, with the Koszul signs of Conventions 6; for coefficient systems over `ℂ`
+(Conventions 4), reversing every orientation leaves `KhR_N(D; φ)` unchanged (Wu, *Generic deformations*, Corollary
 1.5, in the matrix factorization model); and the complex of the mirror
 is the graded dual, with the duality of Foams §5.1, so that over a field
 `KhR_N^{i,j}(m(L); φ) ≅ KhR_N^{−i,−j}(L; φ)` for graded `φ`.
@@ -639,20 +639,57 @@ ladder term with a nonzero summand of these colorings has rung `k = Σ_λ max(0,
 Rose–Wedrich, Remark 63); for split separable `P` this is the degree above.
 
 Rose–Wedrich work over `ℂ`, with the foam 2-category given by Queffelec–Rose's generators and
-relations. Their Lemma 67 needs only the Chinese remainder idempotents, which exist with unit gaps
-(§1.3), and their relation-by-relation check of the 2-functor `ι_λ` in Proposition 68 uses only
-integer binomial coefficients; but the identification needs that the `λ`-colored part of Foams'
-evaluated foam category over `R` is presented by those relations, which neither they nor Foams
-prove over a ring that is not a `ℂ`-algebra. So for `P` with a repeated root this roadmap states the
-tensor product decomposition only for coefficient systems *over `ℂ`*: `φ` the composite of a ring
-map `Λ_N → ℂ`, along which `P` splits with distinct roots `λ ∈ ℂ`, and a ring map `ℂ → R`. These
-follow from the case `R = ℂ` by scalar change, which commutes with the complexes (§2.3) and carries
-homotopy equivalences to homotopy equivalences. Over other rings with a repeated root, `ℚ`-algebras
-that are not `ℂ`-algebras included, nothing is claimed. For split separable `P` every `N_λ` is `1`, no identification of
-foam categories is needed (§5.1: each colored web has endomorphism algebra `R`), and the statement
-holds over every coefficient system with unit gaps.
+relations. Those relations hold in Foams' evaluated foam category (Robert–Wagner, Proposition 4.2;
+Ehrig–Tubbenhauer–Wedrich, Proposition 2.20), so the isomorphisms of their Theorem 65, which are
+foams, and their Lemma 67, which needs only the Chinese remainder idempotents that exist with unit
+gaps (§1.3), pass to Foams' disk categories over every coefficient system with unit gaps. Their
+Proposition 68 does not pass: it compares two categories presented by relations, relation by
+relation, and no source proves that Foams' evaluated category, at rank `N` or at rank `N_λ`, is
+presented by Queffelec–Rose's relations. Robert–Wagner prove only that the graded functors agree on
+ladders (Proposition 4.2) and sketch over `ℂ` the decomposition of the state spaces of webs at a
+repeated root (Proposition 4.7); Foams defines the relations as the kernel of evaluation (Foams
+§6.5). This roadmap replaces Proposition 68 by the following two targets, which are its own; no
+source states them.
 
-*Needs:* §§1.5, 3.1, 5.1.
+- *The `λ`-localization of the evaluation.* Partition `{1, …, N}` into blocks `G_μ` of sizes
+  `N_μ`, with `G_λ = {1, …, N_λ}`, and let `A` be `ℤ[X₁, …, X_N]` with `X_i − X_j` inverted for `i`,
+  `j` in different blocks. Every coefficient system split with unit gaps factors through
+  `Λ_N → A → R`, `X_i ↦ μ` for `i ∈ G_μ`. Over `A`, `P_N = ∏_μ P_μ` with pairwise comaximal
+  `P_μ = ∏_{i∈G_μ} (x − X_i)`, and the `λ`-idempotent of an `a`-labelled facet is
+  `∏_{k=1}^{a} 1_λ(y_k)` in its alphabet `y`, `1_λ` the Chinese remainder idempotent of
+  `A[x]/(P_N)`; on a pigment set it takes the value `1` if the set lies in `G_λ` and `0` otherwise.
+  Prove, from Robert–Wagner's Definition 2.12 as Foams §§1.1–1.2 formalize it, that a closed
+  decorated foam `F` with the `λ`-idempotent on every facet has
+  `ev_N(F) = Σ_c ev_{N_λ}(F, c) · ∏_{i∈G_λ} g_λ(X_i)^{−χ(F_i(c))/2}` with
+  `g_λ(x) = ∏_{j∉G_λ} (x − X_j)`, the sum over the colorings `c` of `F` by subsets of `G_λ`,
+  `ev_{N_λ}(F, c)` the colored evaluation of rank `N_λ` in the pigments `G_λ` and `F_i(c)` the
+  monochrome surface of the pigment `i`. The proof is an inspection of the definition: only the
+  colorings by subsets of `G_λ` survive the idempotents; for `i ∈ G_λ` and `j ∉ G_λ` the bichrome
+  surface `F_ij(c)` is `F_i(c)` and there are no circles of type `(i, j)`; and the sign and Foams'
+  normalization factor involve only the monochrome surfaces of the pigments used. The weight is a
+  unit of `A` that depends on `c`, so the right side is not the rank-`N_λ` evaluation of `F` with
+  decorations shifted by `λ` alone. For instance, if `N_λ = 1` the undecorated `1`-labelled sphere
+  with the `λ`-idempotent evaluates, over `R`, to `∏_{μ≠λ} (λ − μ)^{−N_μ}` times its rank-one
+  value; for simple roots this is Ehrig–Tubbenhauer–Wedrich, Lemma 2.31.
+- *The identification of the tensorands.* Over every coefficient system split with unit gaps,
+  prove that Foams' disk categories of rank `N_λ` over `R` with polynomial `(x − λ)^{N_λ}` are
+  isomorphic, compatibly with planar composition, to the `λ`-colored part of Foams' disk categories
+  over `(R, φ)`, by an isomorphism that is the identity on webs and sends a generating foam of Foams
+  §6 to the same foam with the `λ`-idempotent on every facet, multiplied by a unit decoration chosen
+  to absorb the weight above. The route proposed here: the weight is multiplicative under gluing
+  along circles and seams, since Euler characteristics of monochrome surfaces add; the resulting
+  functor multiplies closed evaluations by units, so by the universal construction it descends to
+  the evaluated categories and is faithful; it is full since by Lemma 67 the `λ`-colored part is
+  spanned by foams carrying the `λ`-idempotent. The change of variable `x ↦ x + λ` of §1.2 then
+  identifies the source with the undeformed theory `(R, x^{N_λ})`, as Robert–Wagner's Lemma 4.4
+  does over `ℂ` for a single root.
+
+With these targets the tensor product decomposition is stated over every coefficient system split
+with unit gaps. For split separable `P` every `N_λ` is `1`,
+each colored web has endomorphism algebra `R` (§5.1), and no identification of foam categories is
+needed.
+
+*Needs:* §§1.2, 1.5, 3.1, 5.1; Foams §§1.1–1.2, 6.5.
 
 **Checks.**
 - A `1`-labelled positive crossing with both strands colored `λ` gives the colored oriented
@@ -670,12 +707,11 @@ over `R` of the complexes of the undeformed rank-`N_λ` theories (`P = x^{N_λ}`
 `L_λ = L(b_{1,λ}, …, b_{k,λ})` is the sublink, with its diagram, of the components `K_i` with
 `b_{i,λ} > 0`, carrying the labels `b_{i,λ}`; if every `b_{i,λ}` vanishes, `⟦L_λ⟧` is the tensor
 unit `R` in bidegree `(0, 0)`. The cochain shift is computed on the original colored diagram of
-`L`, crossings between components that some factor deletes included. When `R` is a field, and
-whenever `P` has a repeated root (then `R` is a `ℂ`-algebra, flat over `ℂ`), the Künneth theorem
+`L`, crossings between components that some factor deletes included. When `R` is a field, the Künneth theorem
 identifies each summand with `⨂_λ KhR_{N_λ}(L_λ; R)` (Rose–Wedrich, Theorem 1 and the examples
 after it; Lewark–Lobb, *New quantum obstructions*, Theorem 3.11, for knots). The sources work over
-`ℂ`; the statement here is over every coefficient system that splits with unit gaps when `P` is
-separable, and over every coefficient system over `ℂ` (§5.2) when `P` has a repeated root.
+`ℂ`; the statement here is over every coefficient system that splits with unit gaps, and for a
+repeated root it rests on the targets of §5.2 that are this roadmap's own.
 
 Deduce the *generalized Lee theorem* for split separable `P`: `KhR_N(L; φ)` is free over `R` with a
 basis `[v_c]` indexed by the colorings `c` assigning to each component `K_i` an `a_i`-element subset
@@ -859,7 +895,7 @@ colored tangle diagrams, colored tangle complexes and their homology over `Λ_N`
 specialization, with their Euler characteristic (Layer 2); their invariance up to homotopy, fork
 slides and the fork-compatible normalization of crossing complexes with its conversion to the
 normalization of §2.2 (Layer 3); symmetries, connected sums and reduced homology (Layer 4); idempotent colorings, the splitting
-of complexes, the split deformation theorem (for a repeated root, over coefficient systems over `ℂ`, §5.2)
+of complexes, the split deformation theorem
 and the generalized Lee theorem with the behaviour of
 its generators under Reidemeister moves (Layer 5); the quantum filtration, the Lee–Gornik spectral
 sequence, reduced theories and generic deformations (Layer 6); and the filtration degrees `j_r` of
@@ -1028,7 +1064,7 @@ the symmetric polynomials, for the `U(1)ᴺ`-equivariant ring of §1.1).
   case*, Invent. Math. 174 (2008), 165–232.
 - M. Ehrig, D. Tubbenhauer, P. Wedrich, *Functoriality of colored link homologies*, Proc. Lond.
   Math. Soc. 117 (2018), 996–1040, cited in the numbering of arXiv:1703.06691v2: Convention 3.1,
-  Definitions 2.12, 2.13, 3.3, 3.7, Lemmas 2.28, 3.10, 3.13, 3.14, 3.15, Theorem 3.5, Remarks 3.6,
+  Definitions 2.12, 2.13, 3.3, 3.7, Proposition 2.20, Lemmas 2.28, 2.31, 3.10, 3.13, 3.14, 3.15, Theorem 3.5, Remarks 3.6,
   3.8, Figure 6.
 - B. Gornik, *Note on Khovanov link cohomology*, arXiv:math/0402266v2: Theorems 1 and 2.
 - M. Khovanov, L. Rozansky, *Matrix factorizations and link homology*, Fund. Math. 199 (2008),
@@ -1072,8 +1108,8 @@ the symmetric polynomials, for the `U(1)ᴺ`-equivariant ring of §1.1).
 - J. Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010), 419–447, cited
   in the numbering of arXiv:math/0402131v1: Theorem 2.1 (§2.3).
 - L.-H. Robert, E. Wagner, *A closed formula for the evaluation of sl_N-foams*, Quantum Topol. 11
-  (2020), 411–487, cited in the numbering of arXiv:1702.04140v3: Theorem 3.30, Corollary 4.3,
-  Definition 4.5.
+  (2020), 411–487, cited in the numbering of arXiv:1702.04140v3: Theorem 3.30, Definitions 2.12, 4.5,
+  Lemma 4.4, Propositions 4.2, 4.7, Corollary 4.3.
 - D. E. V. Rose, P. Wedrich, *Deformations of colored sl(N) link homologies via foams*, Geom.
   Topol. 20 (2016), 3431–3517, cited in the numbering of arXiv:1501.02567v1: Theorems 1, 2 (§1.1)
   and the examples after Theorem 1, Theorem 13 (§3.3), Proposition 20 (§3.4), Lemmas 60, 61 (§5.1),
