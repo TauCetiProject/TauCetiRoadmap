@@ -698,7 +698,7 @@ source states them.
   monochrome surfaces along the arcs and circles of the boundary webs, so for a foam `F` from `W`
   to `W'` the exponent `χ(F_i(c)) − (χ(W_i(c)) + χ(W'_i(c)))/2`, with `W_i(c)` the part of the web
   of the pigment `i`, is additive under vertical and planar composition and equals `χ(F_i(c))` for
-  closed foams. On a cup or a cap between `1`-labelled arcs it is `1` and on a saddle `−1`, so the
+  closed foams. On a `1`-labelled cup or cap it is `1`, and on a saddle between `1`-labelled arcs `−1`, so the
   share of the weight carried by a generating foam is a half-integer power of `g_λ`, absorbed by
   the decoration `h_λ` on a cup or a cap and `h_λ^{−1}` on a saddle; that such decorations exist for
   the generating foams with seams and singular vertices is part of this target. The resulting
