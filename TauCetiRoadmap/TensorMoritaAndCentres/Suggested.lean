@@ -1,9 +1,12 @@
 import Mathlib
 
 /-!
-# Tensor Morita and centres: carrier audit
+# Tensor Morita and centres
 
-The module 2-equivalence of 2.2 requires finite exact module categories,
+The roadmap and source/API contracts are in `README.md`.
+
+The double-dual theorem of 1.2 and the module 2-equivalence of 2.2
+require finite exact module categories,
 module functors with their transformations, dual categories and an explicit
 reversed-composition action. The finite-category/FP foundation is constructed
 by FiniteTensorAndExactModuleCategories 0.1–0.5; the relative category product
@@ -15,9 +18,7 @@ exact algebra objects, maximal two-sided ideal quotients and the canonical
 central-algebra reconstruction built in 3.1/3.3. An ordinary unmarked
 category equivalence or a dummy Prop field does not encode that result.
 These complete carriers are absent at the pins, so the headlines cannot
-be stated before those constructions. Finite fusion centre FP dimension is
-separately statable in PivotalSpherical 11.6, which does not consume this
-roadmap's general theorem. Source/API status is recorded in the ledger.
+be stated before those constructions.
 -/
 
 namespace TauCetiRoadmap.TensorMoritaAndCentres

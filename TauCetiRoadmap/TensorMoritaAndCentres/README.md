@@ -17,8 +17,7 @@ establishes Morita composition, and Layer 3 connects it to braided centres.
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
-mathematical sources. Drafting and the author-side source/interface repairs
-were AI-assisted; this attribution does not claim independent expert review.
+mathematical sources. Drafting was AI-assisted.
 
 ## Conventions
 
@@ -35,18 +34,19 @@ to right `B`-modules are represented by `(A,B)`-bimodules via `- ⊗_A V`.
 
 ### 0.1 Relative algebra tensor products
 
-Reuse the balanced coequalizer `Bimod.tensorBimod` and the existing
-`Bimod.monBicategory` infrastructure. In particular, `Mathlib/CategoryTheory/Monoidal/Bimod.lean`
-already supplies `Bimod.monoidalCategory` for `Bimod R R`, together with
-representative formulas for whiskering, associators and unitors. Derive its
+Reuse the balanced coequalizer `Bimod.tensorBimod` and
+`Bimod.monBicategory` from `Mathlib/CategoryTheory/Monoidal/Bimod.lean`.
+`TauCeti/CategoryTheory/Monoidal/Bimod.lean` supplies
+`Bimod.monoidalCategory` for `Bimod R R`. Use the existing formulas
+for whiskering, associators and unitors. Derive its
 coequalizer and tensor-colimit-preservation hypotheses from the finite
 abelian rigid setting; do not demand arbitrary coproducts in a finite
 category. Supply the right-module comparison, mixed-algebra action
 interfaces and any universal-property/coherence bridges not already
 provided by that bicategory. No opposite
 algebra or `A ⊗ B^op` model is assumed in an unbraided category.
-*Needs:* exact tensoring, coequalizers and algebra modules from
-FiniteTensorAndExactModuleCategories; [EGNO] §§7.8 and 7.11.
+*Needs:* FiniteTensorAndExactModuleCategories §§0.2, 1.2 for exact
+tensoring, coequalizers and algebra modules; [EGNO] §§7.8 and 7.11.
 
 ### 0.2 The module-functor/bimodule equivalence
 
@@ -56,7 +56,9 @@ and the presentation of any module give the inverse. Prove that composition
 corresponds to relative algebra tensor product, respecting the reversed
 order when interpreted as an endofunctor tensor category.
 For exact module categories, use the supplier theorem that additive module
-functors are exact. *Needs:* 0.1 and algebra reconstruction;
+functors are exact. *Needs:* 0.1 and
+FiniteTensorAndExactModuleCategories §§3.2, 2.2 for reconstruction
+and exactness of module functors;
 [EGNO] Proposition 7.11.1, Lemma 7.11.3 through Proposition 7.11.6.
 
 ## Layer 1: dual categories and double centralizers
@@ -67,7 +69,7 @@ Give `Fun_C(M,M)` its finite abelian, linear and monoidal structures.
 Construct rigid duals as adjoint module functors, with evaluation/coevaluation
 from adjunctions. Prove it is a finite multitensor category and its unit
 is simple iff `M` is indecomposable. *Needs:* Layer 0 and module adjoints
-from FiniteTensorAndExactModuleCategories; [EGNO] §7.12.
+from FiniteTensorAndExactModuleCategories §§0.3, 2.2; [EGNO] §7.12.
 
 ### 1.2 The double-dual comparison
 
@@ -77,7 +79,8 @@ for faithful `M`. Faithfulness means each simple summand of the unit of a
 multitensor category acts nontrivially; for a tensor category and nonzero
 exact `M`, establish the condition rather than assuming it silently.
 Include the regular-module and algebra-bimodule comparisons.
-*Needs:* 1.1 and reconstruction; [EGNO] Theorem 7.12.11 and preceding lemmas.
+*Needs:* 1.1 and FiniteTensorAndExactModuleCategories §3.2
+for reconstruction; [EGNO] Theorem 7.12.11 and preceding lemmas.
 
 ## Layer 2: Morita equivalence and composition
 
@@ -215,7 +218,7 @@ Corollary 5.14; [EGNO] Corollary 7.16.2 and Remark 7.16.3.
   tensor category.
 - For `C=D=Rep(G)` in characteristic zero, the forgotten algebra is
   `kG` under conjugation; its simple quotient blocks are `End(V)`, and
-  `Bimod_C(End(V)) ≃ Rep(G)`. For `D=Vec_G` the forgotten function
+  `Bimod_C(End(V)) ≃ Rep(G)`. For `C=Rep(G)`, `D=Vec_G`, the forgotten function
   algebra is already a simple algebra object under the regular action.
 
 ## Scope and ownership
@@ -236,14 +239,16 @@ right-module and reversed-composition conventions explicitly.
 
 ### From Mathlib and Tau Ceti
 
-`Bimod.monBicategory` and `Mathlib/CategoryTheory/Monoidal/Bimod.lean`
-supply equal-algebra monoidal bimodules under coequalizer and tensor
-preservation hypotheses. Layer 0 adds mixed-algebra/right-module
-comparisons. `Mathlib/CategoryTheory/Monoidal/Mod/Bimodule.lean`
+`Mathlib/CategoryTheory/Monoidal/Bimod.lean` supplies
+`Bimod.tensorBimod` and `Bimod.monBicategory`;
+`TauCeti/CategoryTheory/Monoidal/Bimod.lean` supplies
+`Bimod.monoidalCategory` for equal-algebra bimodules under coequalizer
+and tensor-preservation hypotheses. Layer 0 adds mixed-algebra/right-module
+comparisons. `TauCeti/CategoryTheory/Monoidal/Mod/Bimodule.lean`
 gives the braided commutative-algebra embedding, not the general
 module-functor equivalence. CategoryTheory centre APIs give half-braidings
 and the ambient monoidal/rigid structure. PivotalSpherical §6.4 is the
-split semisimple Deligne owner, not a claimed file at an older pin.
+split semisimple Deligne product owner.
 
 ### From PivotalSpherical
 
@@ -267,7 +272,10 @@ Mathematical Surveys and Monographs 205, AMS, 2015, §§7.11–7.12, 7.16,
 product of module categories*, [arXiv:1406.4204v3](https://arxiv.org/abs/1406.4204v3),
 Theorem 3.3 and Remarks 3.5–3.7.
 
-- [CSZ] K. Coulembier, M. Stroiński, T. Zorman, *Simple algebras and exact
-  module categories*, arXiv:2501.06629, the simple-algebra exactness theorem.
-- [OU] V. Ostrik, A. Utiralova, *A non-semisimple Witt class*,
-  arXiv:2602.10519, §5.5, Theorem 5.13, Corollary 5.14 and Remark 5.15.
+[CSZ] K. Coulembier, M. Stroiński, T. Zorman, *Simple algebras and exact
+module categories*, [arXiv:2501.06629](https://arxiv.org/abs/2501.06629),
+Theorem 7.1.
+
+[OU] V. Ostrik, A. Utiralova, *A non-semisimple Witt class*,
+[arXiv:2602.10519v2](https://arxiv.org/abs/2602.10519v2), §5.5,
+Theorem 5.13, Corollary 5.14 and Remark 5.15.
