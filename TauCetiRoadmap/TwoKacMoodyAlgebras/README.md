@@ -868,7 +868,7 @@ Place `R^Λ(β)`-modules in weight `−Λ + β` (the lowest-weight convention of
 `H₁(Λ) = k[z][y]/(y + z) ≅ k[z]` and `H₂(Λ) = 0`; `Z_Λ = End(v_Λ) ≅ k[z]`, and setting `z = 0`
 recovers the Check of 4.1.
 
-*Needs:* 4.1, Layer 3; KLRAlgebras §§6.1–6.2.
+*Needs:* 4.1, Layer 3; KLRAlgebras §§6.1–6.2; QuantumEnvelopingAlgebras §5.3.
 
 ## Layer 5: categorified skew Howe duality (TKM5)
 
@@ -949,13 +949,25 @@ nonnegative-label instance, and `NFoam^prog` its progressive sub-2-category (Foa
   Ehrig–Tubbenhauer–Wedrich Def. 3.3, a ladder web with rungs labelled `|aᵢ − aᵢ₊₁| + s` and `s`.
   The braid relations of 3.4, in `K^b(𝒰̇(gl_m)^(≥0))`, transport along `Φ_m`, and so does
   Queffelec–Rose Lemma 4.7 for their complexes.
+- **Differentials.** No source proves the comparison of differentials in the theorem for all labels
+  over `Λ_N`. Queffelec–Rose §4.1 define their crossing complexes as the images of Rickard
+  complexes; Ehrig–Tubbenhauer–Wedrich Def. 3.3 give the differentials as the foams `d_k^±` of their
+  Figure 6, without comparing them with Rickard differentials; Rose–Wedrich, Example 52, display
+  the image of the Rickard complex for a negative crossing with `a ≥ b` as a ladder complex with
+  differential foams `d_k`, in their deformed foam category and without proof. The agreement is
+  this roadmap's own route: compute `Φ_m` of the Rickard differential (a splitter followed by a cap
+  in thick calculus, Rose–Wedrich (2.10)–(2.13)), compose with the isomorphisms exchanging the order
+  of the divided powers in its terms where the ladder shapes differ (Rose–Wedrich Remark 56), and
+  prove from the foam relations (Foams §4.1) that in each degree the result is a unit of `Λ_N`
+  times the differential of EquivariantGlNLinkHomology §2.2; rescaling the terms by these units
+  then gives the isomorphism of complexes.
 - **Convention.** The theorem is stated in the normalization of EquivariantGlNLinkHomology §2.2
   (Ehrig–Tubbenhauer–Wedrich's, invariant under first Reidemeister moves), with no homological
   shift. In the fork-compatible normalization of EquivariantGlNLinkHomology §3.3, the one to use
   for fork slides and framed applications, the positive crossing complex for `(aᵢ, aᵢ₊₁)` is
   `Φ_m(Θᵢ⁻¹1_a)` with the term `s` moved to cochain degree `s − min(aᵢ, aᵢ₊₁)`, and the negative one
   is `Φ_m(Θᵢ1_a)` with the term `s` moved to `min(aᵢ, aᵢ₊₁) − s`; the quantum shifts are converted
-  by the factor `q^(±min(N − min − 1))`, `min = min(aᵢ, aᵢ₊₁)`, of that section. These are the
+  by the factor `q^(±μ(N − μ − 1))`, `μ = min(aᵢ, aᵢ₊₁)`, of that section. These are the
   cochain degrees of Queffelec–Rose's shifted complexes (4.1)–(4.2) and, for the labels `(1, 1)`,
   of the Rouquier complexes of Liu–Mazel-Gee–Reutter–Stroppel–Wedrich, Definition 2.2.3:
   `F(σᵢ⁻¹)` for the positive crossing and `F(σᵢ)` for the negative one.
@@ -1248,6 +1260,8 @@ structure of §1.4.
   Quantum Topol. 4 (2013) 1–75, arXiv:1008.1348. (Defs. 3.1–3.2, Thm. 7.11.)
 - M. Ehrig, D. Tubbenhauer and P. Wedrich, *Functoriality of colored link homologies*, Proc. Lond.
   Math. Soc. 117 (2018) 996–1040, arXiv:1703.06691. (Prop. 2.20, Def. 3.3.)
+- D. E. V. Rose and P. Wedrich, *Deformations of colored sl(N) link homologies via foams*,
+  Geom. Topol. 20 (2016) 3431–3517, arXiv:1501.02567. ((2.10)–(2.13), Example 52, Remark 56.)
 - Y. L. Liu, A. Mazel-Gee, D. Reutter, C. Stroppel and P. Wedrich, *A braided monoidal
   (∞,2)-category of Soergel bimodules*, arXiv:2401.02956v2. (Def. 2.2.3.)
 - L.-H. Robert and E. Wagner, *A closed formula for the evaluation of foams*, Quantum Topol. 11
