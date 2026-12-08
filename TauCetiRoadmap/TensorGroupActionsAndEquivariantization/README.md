@@ -23,8 +23,7 @@ comparison and its centralizer consequences.
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
-mathematical sources. Drafting and the author-side source/interface repairs
-were AI-assisted; this attribution does not claim independent expert review.
+mathematical sources.
 
 ## Conventions
 
@@ -34,13 +33,13 @@ arbitrary characteristic; fusion and inverse-construction results in
 Layers 2–3 use characteristic zero. General finite tensor categories are
 not assumed semisimple. A coherent action consists of exact k-linear strong
 monoidal autoequivalences T_g, monoidal isomorphisms
-η_{g,h}: T_g T_h → T_{gh}, and a unit comparison T_e → Id. The tensorator
+`η_{g,h}`: T_g T_h → `T_{gh}`, and a unit comparison T_e → Id. The tensorator
 of T_g points `T_g(X) ⊗ T_g(Y) → T_g(X ⊗ Y)`.
 Source: [EGNO] Definitions 2.7.1–2.7.2 and 4.15.1. Composition of natural
 transformations is written right-to-left.
 
 An equivariant object has u_g: T_g(X) → X with
-u_g T_g(u_h) = u_{gh} η_{g,h,X} and the specified unit condition.
+u_g T_g(u_h) = `u_{gh}` `η_{g,h,X}` and the specified unit condition.
 All comparisons retain this coherence data, not just a homomorphism into
 isomorphism classes of autoequivalences. Central structures on A are
 written γ_X: X ⊗ A → A ⊗ X; converting a right A-action ρ_X to a left
@@ -73,6 +72,13 @@ induced action on right A-modules, including its tensor comparison when
 A is central commutative. Identify equivariant A-modules with modules over
 the corresponding algebra in C^G. Supply the forgetful comparisons and
 extension/restriction of scalars under equivariant algebra maps.
+Construct equivariant structures on module functors between the resulting
+module categories: action-intertwining natural isomorphisms must respect
+the module-functor tensor comparison and the action coherence of 0.1.
+Supply their transformations, composition and identity, and prove
+compatibility with extension/restriction of scalars. These equivariant
+module-functor refinements are constructed here, using the supplier’s
+underlying module-functor structures.
 *Needs:* 0.1 and FiniteTensorAndExactModuleCategories §§1.1–1.2, 3.1.
 Source: [DGNO] §4.2.4, applied to equivariant algebra/module objects;
 the internal-Hom comparison follows by the representability in that supplier.
@@ -117,7 +123,7 @@ projective representations, with the multiplier orientation derived from
 the equivariance equation. The dimension formula is
 FPdim(Y)=[G:G_X] dim_k(V) FPdim(X).
 Supply decomposition and induction maps, not just a numerical bijection.
-*Needs:* 1.1, CohomologyOfGroups scalar cochains and
+*Needs:* 1.1, CohomologyOfGroups Layer 6 scalar cochains/extension factor sets and
 RepresentationTheory/InductionRestriction Layer 7.
 Source: [EGNO] Remark 4.15.8 and Proposition 4.15.9.
 
@@ -156,7 +162,7 @@ the algebra object A; it is distinct from balanced products of categories.
 
 Right translations of Fun(G,k) induce the coherent action on D_G by
 twisting module structures. Specify the inverse in the pullback so
-T_g T_h ≅ T_{gh}; prove coherence and monoidality. Construct
+T_g T_h ≅ `T_{gh}`; prove coherence and monoidality. Construct
 D ≃ (D_G)^G via free modules with their regular equivariant structures,
 and (C^G)_G ≃ C, compatibly with the given G-actions and central Rep(G)
 embeddings. Extend these comparisons to intertwining tensor functors and
@@ -169,19 +175,23 @@ embedding retained. *Needs:* 2.1; [EGNO] Theorem 8.23.3, Remark 8.23.5;
 ### 3.1 Definition and equivariantization
 
 A braided G-crossed fusion category has a G-grading (not required faithful),
-an action T_g sending C_h to C_{ghg⁻¹}, and natural isomorphisms
-c_{X,Y}: X ⊗ Y → T_g(Y) ⊗ X for X in C_g. Use the equivariance and
+an action T_g sending C_h to `C_{ghg⁻¹}`, and natural isomorphisms
+`c_{X,Y}`: X ⊗ Y → T_g(Y) ⊗ X for X in C_g. Use the equivariance and
 two crossed hexagon diagrams of [EGNO] Definition 8.24.1, with the
 correct tensorator indices of the authors' errata. Construct their
 coherence, extension over finite sums of homogeneous objects, transport
 and morphism API. The neutral component is braided and the restricted
 G-action on it is braided.
 
-Construct the ordinary braiding on C^G by applying c_{X,Y} then
+Construct the ordinary braiding on C^G by applying `c_{X,Y}` then
 u_g^Y ⊗ id_X on each homogeneous summand X in C_g. Prove naturality,
 equivariance and both ordinary hexagons. This gives a braided fusion
 category with the canonical Tannakian subcategory Rep(G).
-*Needs:* Layers 0–1, graded finite-sum APIs and braided monoidal categories.
+*Needs:* Layers 0–1, Mathlib `CategoryTheory.HasFiniteBiproducts`
+for extension over finite homogeneous sums and
+`CategoryTheory.BraidedCategory` for the braided structure. The
+G-graded category and crossed-braiding carrier are constructed here;
+no pre-existing generic graded finite-sum interface is presumed.
 Source: [EGNO] Definition 8.24.1 and Theorem 8.24.3;
 [DGNO] Theorem 4.44 and §4.4.4.
 
@@ -190,7 +200,7 @@ Source: [EGNO] Definition 8.24.1 and Theorem 8.24.3;
 For a fully faithful braided embedding Rep(G) → D with D braided fusion,
 construct the central lift, grading and crossed braiding on D_G and prove
 the inverse equivalences of 2.2 are braided in the crossed sense. When
-the embedding lands in D′, prove that c_{M,N} descends directly to an
+the embedding lands in D′, prove that `c_{M,N}` descends directly to an
 ordinary braiding on M ⊗_A N and the recovered action is braided.
 For the general embedding, the neutral component is the
 de-equivariantization of the centralizer of Rep(G) in D. Prove the
@@ -218,7 +228,7 @@ characteristic-zero k; [EGNO] Proposition 8.23.8, Theorem 8.24.3;
   using `r_g` instead produces the opposite action.
 - In a pointed braided category, `γ_X` on degrees x,a is a nonzero
   scalar times the flip. The left action `ρ γ_X⁻¹` uses its inverse
-  scalar. With γ oriented `X⊗A→A⊗X`, `ρ γ_X` is not even composable.
+  scalar. This example distinguishes the scalar from its inverse.
 
 
 - Trivial action on Vec gives Vec^G ≃ Rep(G) and Vec ⋊ G ≃ Vec_G;
@@ -276,12 +286,13 @@ multiplicative coefficient k× to the existing additive cohomology API.
 
 ### From BraidedFusionAndModularData and PivotalSpherical
 
-Use braidings, Müger centralizers and nondegeneracy in Layer 3.
+Use braidings, Müger centralizers and nondegeneracy in Layer 3;
+no categorical global dimension is substituted for FP dimension.
+
 ### From ConcreteFusionCategories
 
 Sections 2.1–2.2 supply the pointed/pre-metric classification for the
-quotient example;
-no categorical global dimension is substituted for FP dimension.
+quotient example.
 
 ### From Mathlib and Tau Ceti
 
