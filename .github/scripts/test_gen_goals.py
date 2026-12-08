@@ -637,11 +637,12 @@ substitution; Alpha §1.2 for the topology.
         self.assertIn("goals/B-items.md [ ] Partial: #18", output)
         b.write_text(b.read_text(encoding="utf-8").replace("Partial: #18", "Partial:  #17"), encoding="utf-8")
         u = root / "umbrellas" / "U-targets.md"
-        u.write_text(u.read_text(encoding="utf-8").replace("(partial: #17; needs: none)", "(needs: none)"),
-                     encoding="utf-8")
+        u.write_text(u.read_text(encoding="utf-8").replace("(partial: #17; ", "("), encoding="utf-8")
+        self.assertNotIn("partial: #17", u.read_text(encoding="utf-8"))
         code, output = run("--fix")
         self.assertEqual(code, 0, output)
-        self.assertIn("- [ ] `Alpha.1.1` — §1.1 First (partial: #17; needs: none)", u.read_text(encoding="utf-8"))
+        item = next(line for line in u.read_text(encoding="utf-8").splitlines() if line.startswith("- [ ] `Alpha.1.1`"))
+        self.assertRegex(item, r"\(partial: #17; (fp: [0-9a-f]{12}; )?needs: none\)$")
         # a mark another list records is carried too: `[x]` in the umbrella's list, `[ ]` in the goals'
         b.write_text(b.read_text(encoding="utf-8").replace("Partial:  #17", "partial: #17"), encoding="utf-8")
         u.write_text(u.read_text(encoding="utf-8").replace("- [ ] `Alpha.1.1`", "- [x] `Alpha.1.1`"), encoding="utf-8")
