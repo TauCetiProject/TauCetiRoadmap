@@ -628,7 +628,8 @@ theorem Polynomial.forall_nonneg_iff_even_rootMultiplicity (f : Polynomial R) :
 
 /-- 7.2 The univariate core of the three-squares construction (Pfister–Scheiderer, *An elementary
 proof of Hilbert's theorem on ternary quartics*, arXiv:1009.3144v1, §§2.1–2.3, pp. 6–7, for binary
-forms over `ℝ`); the route over every ordered real closed field is written in the README. If
+forms of degrees 2, 3, 4 over `ℝ`); the route written in the README is over every ordered real
+closed field and for all degrees of `p₃`, `p₄`. If
 `deg p₂ ≤ 2`, `p₂ ≥ 0`, `p₄ ≥ 0` and `p₃² ≤ 4 p₂ p₄` pointwise, then
 `p₂ z² + p₃ z + p₄ = ξ² + (h₁ + l₁ z)² + (h₂ + l₂ z)²` for polynomials `l₁, l₂, h₁, h₂, ξ`. -/
 theorem Polynomial.exists_quartic_decomposition {p₂ p₃ p₄ : Polynomial R}

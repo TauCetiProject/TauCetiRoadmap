@@ -685,8 +685,9 @@ the statement over `ℝ`, with degree bounds; it is not used.
   `p₄ ≥ 0` and `p₃² ≤ 4 p₂ p₄` pointwise. Then there are polynomials `l₁, l₂, h₁, h₂, ξ` with
   `l₁² + l₂² = p₂`, `2(h₁l₁ + h₂l₂) = p₃` and `ξ² + h₁² + h₂² = p₄`, so that
   `p₂ z² + p₃ z + p₄ = ξ² + (h₁ + l₁z)² + (h₂ + l₂z)²` (Pfister–Scheiderer, arXiv:1009.3144v1,
-  §§2.1–2.3, pp. 6–7, with the same `l₁, l₂, h₁, h₂`, for binary forms over `ℝ`; the route here
-  is over every ordered real closed field).
+  §§2.1–2.3, pp. 6–7, with the same `l₁, l₂, h₁, h₂`, for binary forms of degrees 2, 3, 4
+  over `ℝ`; the route here is over every ordered real closed field and for all degrees of `p₃`,
+  `p₄`).
 - *Norm form, a step of the route* (prose): for a positive definite quadratic `p₂`, every
   nonnegative polynomial in one variable is `η² + p₂ ξ²` (Pfister–Scheiderer, Proposition 1.1
   (a), p. 5, over `ℝ`).
