@@ -83,6 +83,73 @@ underlying module-functor structures.
 Source: [DGNO] §4.2.4, applied to equivariant algebra/module objects;
 the internal-Hom comparison follows by the representability in that supplier.
 
+### 0.3 Commutative algebras and local tensor modules
+
+For this specialization take C to be a complex fusion category with a
+specified braiding, and A a commutative associative unital algebra object.
+Haploid means `dim Hom_C(1,A)=1`; it is a separate property of A.
+For a right action `ρ_X:X⊗A→X`, locality means
+`ρ_X c_(A,X) c_(X,A)=ρ_X`. Compare with the left-module convention of
+[KO] Definition 1.8 by `λ_X=ρ_X c_(A,X)`, keeping the order of both
+braidings. Construct the full local-module category `C_A^loc` inside right
+A-modules. Reuse the module, algebra and coequalizer interfaces of
+FiniteTensorAndExactModuleCategories and TensorMoritaAndCentres; locality
+and its braided consequences are additional constructions here.
+
+Use the left action `ρ_Y c_(A,Y)` to form `X⊗_A Y`. Prove that local
+modules are closed under this relative tensor product, that A is its unit,
+and that the ordinary braiding descends to the balanced quotient. Construct
+the associator, unitors, descended braiding and both hexagons from their
+universal properties. The full category of A-modules is monoidal, but
+an ordinary braiding on all of it requires an additional transparency
+hypothesis on A. Neither commutativity nor haploidity alone supplies it.
+Source: [KO] Theorems 1.5 and 1.10, Definition 1.8 and Remark 1.9;
+the conversion from left modules to the right-module suppliers is proved here.
+*Needs:* 0.2; TensorMoritaAndCentres §0.1; braiding from
+BraidedFusionAndModularData §0.1.
+
+For the rigid/ribbon endpoint use the precise [KO] Definition 1.11
+hypotheses: A is haploid, `ε_A:A→1` is normalized by `ε_A ι_A=id`,
+the pairing `ε_A μ:A⊗A→1` is nondegenerate, and its categorical
+dimension is nonzero. Require a specified ribbon structure on C and
+`θ_A=id_A`. Construct dual actions and evaluation/coevaluation in
+`C_A^loc`, retaining the `1/dim_C(A)` normalization, and prove both
+triangles. Prove locality iff θ_X is an A-module morphism, then descend
+the ribbon structure. Prove module semisimplicity using the explicit
+A-bimodule splitting of multiplication; do not infer it from haploidity.
+Source: [KO] Theorems 1.15, 1.17 and 3.3. This supplies the tensor-category
+part of the HKL target below without assuming the VOA extension exists.
+*Needs:* relative tensor and locality above; PivotalSpherical through the
+specified ribbon/duality structures of BraidedFusionAndModularData.
+
+### 0.4 Equivariantization of local modules
+
+Let the finite group G act on C by coherent braided strong monoidal
+functors, and let `a_g:T_g(A)→A` be an equivariant algebra structure.
+Construct the induced action on right A-modules: on T_g(X) the action is
+`T_g(ρ_X) J_g(X,A) (id⊗a_g⁻¹)`, where J_g is the tensorator.
+Prove its group coherence from the algebra equivariance of a, prove that
+it preserves locality, and construct its relative-tensor comparisons.
+The action restricts to `C_A^loc`; it preserves the ribbon structure when
+the original action preserves the specified twist.
+
+Prove the braided tensor equivalence
+`(C_A^loc)^G ≃ (C^G)_(A,a)^loc`, with the same underlying X, action ρ
+and equivariance maps u on each side. The compatibility equation is
+`u_g T_g(ρ_X) J_g(X,A)=ρ_X(u_g⊗a_g)`. Construct both functors and
+quasi-inverses, the balanced-tensor and unit comparisons, and prove that
+locality is preserved and reflected by the faithful braided forgetful
+functor. For the ribbon version verify the twist comparisons as well.
+This is an additional theorem proved from 0.1–0.3 and 1.1; neither HKL
+nor a bare statement about equivariant objects is cited as its proof.
+
+*Needs:* 0.1–0.3, 1.1 and its ordinary braiding for a braided action;
+no G-crossed braiding is used for this equivalence. In the fusion
+specialization require |G| invertible, as in 1.1. If the inherited algebra
+in C^G is to satisfy the rigid-algebra endpoint, also check its normalized
+pairing, nonzero dimension and haploidity; these are not inferred merely
+from an equivariant structure.
+
 ## Layer 1: equivariant objects and crossed products
 
 ### 1.1 The equivariantization category
@@ -96,14 +163,17 @@ that the forgetful functor U: C^G → C is exact, faithful and strong
 monoidal. Construct induction I(X)=⊕_g T_g(X) and both adjunctions with U,
 with the action on summands dictated by η. Prove finiteness for finite C,
 including enough projectives. Prove semisimplicity when C is semisimple
-and |G| is invertible in k by averaging a splitting.
+and |G| is invertible in k by averaging a splitting. For a coherent braided
+action, equip C^G with the underlying braiding of C and prove it is an
+equivariant morphism, with both hexagons inherited through the faithful
+forgetful functor. This ordinary braided-action construction supplies 0.4.
 
 Give the canonical tensor embedding Rep_k(G) → C^G via V ⊗ 1 and its
 braided lift to Z(C^G). Prove full faithfulness when End_C(1)=k and
 identify its composite with U with the ordinary vector-space forgetful
 functor followed by V ↦ V ⊗ 1. For finite tensor C, prove
 FPdim(C^G)=|G| FPdim(C), using the general projective-weighted FP dimension
-when C is not semisimple. *Needs:* Layer 0,
+when C is not semisimple. *Needs:* §§0.1–0.2,
 SheafTheoreticSmithTheory §7.3, FiniteTensorAndExactModuleCategories
 §§0.1–0.3, 0.5. Source: [EGNO] Definition 4.15.1, Proposition 8.23.1
 and Exercise 6.1.10(ii); [DGNO] Theorem 4.18(iii) and Proposition 4.26
@@ -212,7 +282,43 @@ BraidedFusionAndModularData §§0.1–0.2, 1.2 over algebraically closed
 characteristic-zero k; [EGNO] Proposition 8.23.8, Theorem 8.24.3;
 [DGNO] Theorem 4.44 and Proposition 4.56(i)–(ii).
 
+## Layer 4: HKL tensor-category interface
+
+The tensor-category endpoint is the haploid commutative algebra with
+trivial twist and its braided category of local modules from 0.3, together
+with the equivariant compatibility theorem of 0.4. State the additional
+VOA comparison with its full hypotheses rather than identifying an
+arbitrary braided category with a vertex tensor category.
+
+For [HKL] Theorem 3.2 take a VOA V whose module category C has the
+specified natural vertex tensor category structure, assume V simple,
+every V-module completely reducible, irreducible weights nonnegative
+real, W(0) nonzero exactly for the vacuum module, and dim V(0)=1.
+Then extensions V⊂A with dim A(0)=1 correspond to haploid commutative
+associative unital C-algebras A with θ_A=id. Theorem 3.4 identifies
+A-VOA modules with local C-algebra modules. Record the extension map,
+the intertwining-operator/multiplication correspondence and both inverse
+constructions, conditional on these vertex-tensor suppliers.
+
+The pure tensor constructions of 0.3–0.4 are owned here. Formal fields,
+intertwining operators, analytic convergence, parallel transport and the
+construction of the vertex tensor category belong to
+VertexOperatorAlgebrasAndTensorCategories §§8–10; they are additional
+inputs to the conditional HKL comparison, not dependencies of the general
+equivariantization theorem. For the stronger complete-reducibility and
+finite-simple endpoint of [HKL] Theorem 3.5 also require A simple as a
+C-algebra, finitely many irreducible V-modules and rigidity of C. Do not
+remove those hypotheses or claim an orbifold rationality theorem from
+this comparison. *Needs:* 0.3–0.4 for the tensor endpoint; the named
+VOA suppliers only for the conditional application.
+
 ## Worked examples
+
+- For A=1 with its canonical equivariant algebra structure, every module is
+  local and 0.4 reduces to the identity equivalence on C^G.
+- For a nontransparent Tannakian regular algebra, locality selects the
+  neutral centralizer part of de-equivariantization in 3.2; it does not give
+  an ordinary braiding on the entire crossed category.
 
 - For the stabilizer extension acting on `Hom(Y,X)`, where Y is
   equivariant and X is the chosen simple, the action is
@@ -249,7 +355,9 @@ characteristic-zero k; [EGNO] Proposition 8.23.8, Theorem 8.24.3;
 ## Scope and ownership
 
 This roadmap owns coherent tensor actions, equivariantization, crossed
-products, inverse de-equivariantization and braided G-crossed comparisons.
+products, inverse de-equivariantization and braided G-crossed comparisons. Sections
+0.3–0.4 additionally own locality, its braided/ribbon module structures and
+their equivariant compatibility; Layer 4 records the conditional HKL interface.
 It consumes projective representation theory and centralizer theory;
 classification of graded extensions by O₃/O₄ belongs to
 FusionExtensionsAndBrauerPicard. Full Tannakian recognition, super
@@ -311,3 +419,11 @@ Use existing Representation and group algebra APIs for Rep_k(G).
 - [DGNO] V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, *On braided fusion
   categories I*, Selecta Math. 16 (2010), 1–119, arXiv:0906.0620,
   §§4.2–4.4 (equivariantization, de-equivariantization and crossed structures).
+
+- [KO] A. Kirillov Jr. and V. Ostrik, *On a q-analog of the McKay
+  correspondence and the ADE classification of sl2 conformal field theories*,
+  Adv. Math. 171 (2002), 183–227, arXiv:math/0101219v3:
+  Definitions 1.8/1.11, Theorems 1.5/1.10/1.15/1.17/3.3.
+- [HKL] Y.-Z. Huang, A. Kirillov Jr. and J. Lepowsky, *Braided tensor
+  categories and extensions of vertex operator algebras*, arXiv:1406.3420v1:
+  Definition 3.1, Theorems 3.2/3.4/3.5.
