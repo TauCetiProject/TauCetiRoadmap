@@ -62,7 +62,7 @@ Prove:
 - In `d = 3`, `-(k * W) ^ 2 / (4 * T) ≤ dilationEnergy 3 k T W lam` for all `lam ∈ ℝ` when `0 < T`.
 - In `d = 4`, `BddBelow ((fun lam => dilationEnergy 4 k T W lam) '' Set.Ioi 0) ↔ k * W ≤ T`.
 - In `d ≥ 5`, `Tendsto (fun lam => dilationEnergy d k T W lam) atTop atBot` for `k, W > 0`.
-*Source:* Landau–Lifshitz (1977), §35, p. 114 (fall of a particle to the centre for `-β / r²` at `d = 3` and scaling instability).
+*Source:* Landau–Lifshitz (1977), §35, pp. 114–116 (the case `d = 3`); the statement for general `d` is the scaling computation of 3.1 (a check, no external source).
 
 ### 3.3 All-coupling uniqueness (`bddBelowAllCouplings_iff`)
 
