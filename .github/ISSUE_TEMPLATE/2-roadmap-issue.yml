@@ -194,6 +194,7 @@ body:
         - ConesOfRankKAndMonotoneFlows
         - ConformalMappingPartII
         - CongruenceSpectralGap
+        - ConjugatePriorsAndPosteriorUpdates
         - ConstructiveFieldTheoryPhi4
         - ConsumerTheoryDuality
         - ContinuousTimeMarkovChains
@@ -262,6 +263,7 @@ body:
         - EigenvalueIterations
         - EisensteinIdealAndRationalTorsion
         - ElectricalNetworksAndRandomWalks
+        - ElementarySubgroupsOfChevalleyGroups
         - EllAdicHomotopyTypesAndWeights
         - EllipticCohomology
         - EllipticCurveModularity
@@ -375,6 +377,7 @@ body:
         - GeneralAlgebraicKTheoryPartII
         - GeneralizedCohomology
         - GenericDoublePointInterpolation
+        - GenusOneCurvesAndJacobians
         - GeometricCurrents
         - GeometricFreyMazur
         - GeometricMeasureTheory
@@ -455,6 +458,7 @@ body:
         - HyperellipticCurves
         - Hyperfunctions
         - HypergeometricMotives
+        - HypergeometricTermsAndCreativeTelescoping
         - HypergradientsAndBilevelOptimization
         - IgusaVarietiesAndTorsionConcentration
         - IgusaVarietiesAndTorsionConcentrationPartII
@@ -687,6 +691,7 @@ body:
         - PaleyGraphsAndCharacterSums
         - ParabolicAndSpectralGalerkinMethods
         - ParametricApproximationAndModelReduction
+        - PartitionFunctionAsymptotics
         - PeckOrdersAndGaussianUnimodality
         - PerfectAndChordalGraphs
         - PerfectoidQuotients
@@ -706,6 +711,7 @@ body:
         - PointProcessLikelihood
         - PoissonApproximation
         - PolicyGradientMethods
+        - PolyaUrnsAndExchangeableSequences
         - PolylogarithmFunctions
         - Polylogarithms
         - PolynomialGaloisGroupsPartII
@@ -920,6 +926,7 @@ body:
         - SteinsMethodForNormalApproximation
         - StiefelPolarRetraction
         - StiffStabilityDAEsAndGeometricIntegration
+        - StirlingLahAndBellNumbers
         - StochasticApproximationAveraging
         - StochasticCalculus
         - StochasticOrders
@@ -933,6 +940,7 @@ body:
         - SubspaceTheorem
         - SuccessiveMinima
         - SurfaceGroupCharacterVarieties
+        - SymbolicMethodAndCombinatorialClasses
         - SymmetricChainDecompositions
         - SymmetricFunctions
         - SymmetricHyperbolicSystems
