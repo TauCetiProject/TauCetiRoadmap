@@ -47,8 +47,8 @@ characteristic roots of a matrix `B` over an algebraically closed field, a step 
 `algebraMap_hermiteMatrix_apply` (from Tau Ceti's `Matrix.det_aeval_eq_prod_roots_charpoly` and
 Mathlib's `Matrix.trace_eq_sum_roots_charpoly`); the Sylvester–Hermite theorem (the case `g = 1`
 of `rank_hermiteMatrix` and `sigPos_sigNeg_hermiteMatrix`, with Tau Ceti's
-`Polynomial.tarskiQuery_one_right`); and the isolation of the real roots by bisection from a
-root bound.
+`Polynomial.tarskiQuery_one_right`); and the isolation of the real roots by bisection: one root
+in each open interval with `V = 1`, none where `V = 0`, the other roots at points of subdivision.
 
 Conventions. Polynomials are Mathlib's `Polynomial`; degrees are `natDegree`, so that the zero
 polynomial has degree `0`. Roots are `Polynomial.roots`, counted with multiplicity, and
@@ -430,8 +430,7 @@ variable {R : Type*} [CommRing R]
 /-- **5.1** The transform of `f` by the Möbius map `y ↦ (αy + β)/(γy + δ)`: the polynomial
 `∑ᵢ fᵢ (αy + β)ⁱ (γy + δ)ⁿ⁻ⁱ`, `n = natDegree f`, which is `(γy + δ)ⁿ f((αy + β)/(γy + δ))`
 wherever `γy + δ` is invertible. The instance `homographicTransform p 1 1 1 (-1)` over `ℝ` is the
-transform `∑ cₖ (X + 1)ᵏ (X − 1)ⁿ⁻ᵏ` of the roadmap on Routh–Hurwitz criteria and stable
-polynomials, 4.1. -/
+transform `∑ cₖ (X + 1)ᵏ (X − 1)ⁿ⁻ᵏ` of the roadmap RouthHurwitzAndStablePolynomials, 4.1. -/
 def homographicTransform (f : R[X]) (α β γ δ : R) : R[X] :=
   ∑ i ∈ Finset.range (f.natDegree + 1),
     C (f.coeff i) * (C α * X + C β) ^ i * (C γ * X + C δ) ^ (f.natDegree - i)
@@ -499,9 +498,10 @@ theorem existsUnique_eq_sum_bernsteinBasis {a b : K} (hab : a ≠ b) (n : ℕ) {
     (hf : f.natDegree ≤ n) :
     ∃! c : Fin (n + 1) → K, f = ∑ i : Fin (n + 1), C (c i) * bernsteinBasis n a b i := sorry
 
-/-- **5.2** For `a < b`, `V_{a,b}(f)` is the number of sign variations of the coefficients of `f`
-in the Bernstein basis of `[a, b]` (Basu–Pollack–Roy, Proposition 10.27, p. 361). -/
-theorem intervalSignVariations_eq_signVariations_of_eq_sum (f : K[X]) {a b : K} (hab : a < b)
+/-- **5.2** For `a ≠ b`, in either order, `V_{a,b}(f)` is the number of sign variations of the
+coefficients of `f` in the Bernstein basis of `[a, b]` (Basu–Pollack–Roy, Proposition 10.27,
+p. 361). -/
+theorem intervalSignVariations_eq_signVariations_of_eq_sum (f : K[X]) {a b : K} (hab : a ≠ b)
     (c : ℕ → K)
     (hc : f = ∑ i ∈ Finset.range (f.natDegree + 1), C (c i) * bernsteinBasis f.natDegree a b i) :
     intervalSignVariations f a b = ((List.range (f.natDegree + 1)).map c).signVariations :=

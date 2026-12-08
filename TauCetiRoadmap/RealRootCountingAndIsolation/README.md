@@ -601,7 +601,7 @@ are triangular with respect to `1, X, …, Xⁿ` with nonzero diagonal.
 
 *Needs:* 5.1, Layer 2.
 
-- **Bernstein coefficients** (`intervalSignVariations_eq_signVariations_of_eq_sum`): for `a < b`,
+- **Bernstein coefficients** (`intervalSignVariations_eq_signVariations_of_eq_sum`): for `a ≠ b`,
   `V_{a,b}(f)` is the number of sign variations of the Bernstein coefficients of `f` of degree
   `deg f` on `[a, b]`, which exist and are unique by 5.1 (Basu–Pollack–Roy, Proposition 10.27,
   p. 361).
@@ -618,7 +618,13 @@ are triangular with respect to `1, X, …, Xⁿ` with nonzero diagonal.
 - **Change of ring** (`intervalSignVariations_map`): a strictly monotone ring homomorphism of
   linearly ordered commutative rings keeps `V_{a,b}(f)`.
 
-*Proof route.* For `a < b`, `y ↦ (a + by)/(1 + y)` is an increasing bijection from `(0, ∞)` onto
+*Proof route.* For the Bernstein form let `n = deg f`. With the exponent `n` kept, the transform
+`g ↦ (1 + y)ⁿ g((a + by)/(1 + y))` is additive on the polynomials of degree at most `n`, and it
+sends `bernsteinBasis n a b i` to `C(n, i) yⁱ`: `(a + by)/(1 + y) − a = (b − a) y/(1 + y)` and
+`b − (a + by)/(1 + y) = (b − a)/(1 + y)`, and the powers of `b − a` cancel against `(b − a)ⁿ`.
+So the transform of `f = ∑ᵢ cᵢ` times `bernsteinBasis n a b i` is `∑ᵢ cᵢ C(n, i) yⁱ`, whose
+coefficients have the signs of `c₀, …, cₙ`. The cancellation uses `a ≠ b` and no order of `a, b`.
+For `a < b`, `y ↦ (a + by)/(1 + y)` is an increasing bijection from `(0, ∞)` onto
 `(a, b)`; the multiplicities match because the factor `(1 + y)ⁿ` has no positive root. For `a = b`
 the transform is `f(a) (1 + y)ⁿ`, without positive roots, and the interval is empty; the source
 has `a < b`. For the change of ring, a strictly monotone homomorphism is injective, so it keeps
@@ -628,6 +634,10 @@ sends `0` to `0`.
 **Checks.**
 - The Bernstein coefficients `2, −1, −3, 4` on `[1, 3]` give `f = x³ − (9/4)x² − 3x + 25/4`,
   whose transform has the coefficients `2, −3, −9, 4`, and `V_{1,3}(f) = 2`.
+- The same `f` with `a = 3`, `b = 1` has the Bernstein coefficients `4, −3, −1, 2`; its transform
+  has the coefficients `4, −9, −3, 2`, and `V_{3,1}(f) = 2`.
+- `x` with `a = 3`, `b = 1` has the Bernstein coefficients `3, 1` and the transform `3 + y`, and
+  `V_{3,1} = 0`.
 - `(x − 1)(x − 2)²(x − 5)` on `[0, 3]`: the transform has the coefficients `20, −52, 21, 8, −4`,
   so `V = 3`, and it has three positive roots, as `f` has the roots `1, 2, 2` in `(0, 3)`.
 - `x² + 1` on `[−2, 2]`: the transform is `5y² − 6y + 5`, `V = 2` and there is no root.
@@ -764,8 +774,14 @@ empty; the source has `a < b`.
   `[a, b]` into `2ᴺ` intervals has `V ≤ 1` on every interval (Basu–Pollack–Roy, Remark 10.46,
   p. 372, and Algorithm 10.4 with its correctness proof, pp. 373–374).
 
-Prose target: starting from an interval containing all real roots, such as Cauchy's bound, the
-intervals with `V = 1` isolate the real roots and those with `V = 0` contain none.
+Prose target (isolation): for such a subdivision, each open interval of it with `V = 1` contains
+exactly one real root of `f`, each open interval with `V = 0` contains none, and the real roots
+in `[a, b]` that are not found in this way are points of the subdivision, `a` and `b` included,
+at which `f` vanishes; they are found by evaluating `f` at these points (Basu–Pollack–Roy,
+Algorithm 10.4, p. 374, which tests the sign of `f` at each midpoint). Here the real roots are
+the roots in `ℝ` of the image of `f`. If `[a, b]` contains all real roots, as with Cauchy's bound,
+this accounts for every real root. `V` counts roots of the open interval only: `V = 0` does not
+exclude a root at an end of the interval.
 
 *Proof route.* The field `K` embeds in `ℝ` by Mathlib's
 `ConditionallyCompleteLinearOrderedField.inducedOrderRingHom`, an injective order homomorphism
@@ -774,11 +790,20 @@ polynomials agree in characteristic `0` and separability is kept by field extens
 real closed and archimedean. Over `ℝ` the minimum distance between distinct complex roots of the
 image is positive, the archimedean property of `ℝ` gives `N` with `2(b − a)/2ᴺ` below it, and
 6.3 gives `V ≤ 1` on each interval. The ends of the intervals are images of the ends in `K`, so
-`intervalSignVariations_map` of 5.2 carries the bound back to `K`.
+`intervalSignVariations_map` of 5.2 carries the bound back to `K`. For the prose target, `V` of
+an interval of the subdivision is the same over `K` and over `ℝ`, and over `ℝ` it exceeds the
+number of roots in the open interval by a nonnegative even number (5.2): `V = 1` leaves exactly
+one root and `V = 0` none. A real root in `[a, b]` outside the open intervals is one of their
+ends, which lie in `K`.
 
 **Checks.**
 - `(x − 1/3)(x − 2/5)(x² + 1)` on `[0, 1]`: `N = 3` is the first level with all `V ≤ 1`.
 - `x³ − 2x − 5` on `[−4, 4]`: `N = 2`.
+- `x³ − x` on `[−2, 2]` with `N = 1`: `V = 1` on `[−2, 0]` and on `[0, 2]`, with the roots `−1`
+  and `1`, and the root `0` is the point of subdivision.
+- Negative control: `x` on `[−1, 1]` with `N = 1` has `V = 0` on `[−1, 0]` (transform `−1`) and on
+  `[0, 1]` (transform `y`), and no interval with `V = 1`; its root `0` is the point of
+  subdivision, so the intervals with `V = 0` are free of roots only as open intervals.
 - Negative control: `(x − 1/2)²` has `V = 2` on every interval `[1/2 − h, 1/2 + h]`, so
   squarefreeness is needed.
 
@@ -895,8 +920,8 @@ three circles and the termination of bisection (Layer 6); Vincent's theorem (Lay
   [RealAlgebraicGeometry] Layer 1. The variations of `Der(f)` at `c` are those of the list of
   these signs for `k ≤ deg f`; no statement here uses it.
 - Hurwitz and Schur stability of polynomials, the Routh–Hurwitz criterion, the Hermite–Biehler
-  theorem and the Schur–Cohn test belong to the roadmap on Routh–Hurwitz criteria and stable
-  polynomials. Its §4.1 defines, for a real polynomial `p = ∑ cₖ Xᵏ` of degree `n`, the
+  theorem and the Schur–Cohn test belong to the roadmap RouthHurwitzAndStablePolynomials. Its
+  §4.1 defines, for a real polynomial `p = ∑ cₖ Xᵏ` of degree `n`, the
   polynomial `∑ cₖ (X + 1)ᵏ (X − 1)ⁿ⁻ᵏ` and calls it the Möbius transform of `p`. That is
   `homographicTransform p 1 1 1 (-1)` over `ℝ`, the same sum term by term: the definition of 5.1
   is its generalization to four parameters over a commutative ring, under another name, and
@@ -904,7 +929,7 @@ three circles and the termination of bisection (Layer 6); Vincent's theorem (Lay
   roadmap.
 - The bound of the number of zeros in `(0, 1)` of a real polynomial `∑ₖ cₖ bₙ,ₖ`, with `bₙ,ₖ` the
   Bernstein polynomials of degree `n`, by the sign changes of `c₀, …, cₙ` (Pólya–Schoenberg) is
-  §3.2 of the roadmap on positive operators and Müntz theorems. It is Descartes' bound of 5.2 on
+  §3.2 of the roadmap PositiveOperatorsAndMuntzTheorems. It is Descartes' bound of 5.2 on
   `[0, 1]` in Bernstein form, for every degree `n` at least that of the polynomial. Here 5.2
   bounds the roots by `V_{a,b}(f)` and reads `V_{a,b}(f)` as the variations of the Bernstein
   coefficients of degree `deg f`; the two together give that bound when `n` is the degree of the
@@ -919,8 +944,11 @@ three circles and the termination of bisection (Layer 6); Vincent's theorem (Lay
   rank at size `deg f` is `deg f − deg gcd(f, g)`, and over a real closed field its signature is
   the Cauchy index of `g/f` on the whole line (Basu–Pollack–Roy, Theorem 9.4, p. 327), with the
   Tarski query as the signature for `f` and `f′ g % f` (Corollary 9.8, p. 329). These theorems
-  are not targets here and no route here uses them: Layer 4 proves Hermite's theorem by its own
-  route through linear forms, and 4.4 is the congruence that relates the two matrices.
+  belong to Layer 6 of the roadmap PolynomialRemainderSequencesAndResultants, the rank to its
+  §6.1 and the signature with its corollaries to its §6.2. They are not targets here and no
+  route here uses them: Layer 4 proves Hermite's theorem by its own route through linear forms,
+  and 4.4 is the congruence that relates the two matrices; with 4.4, those theorems give a second
+  proof of Hermite's theorem.
 - Continued fractions, their convergents and the determinant formula are Mathlib's; Layer 7
   defines none.
 - Exact algebraic values with isolating intervals and discs, and disjoint presentations of all
