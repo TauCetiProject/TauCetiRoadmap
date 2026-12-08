@@ -51,17 +51,17 @@ EnrichedHomotopyTheory §3.2.1` elsewhere, is one target.
 - **The base.** `V` is a closed symmetric monoidal model category in the sense of Part
   MonoidalModelCategories §2.1.1, combinatorial, satisfying the monoid axiom, unless a statement says
   otherwise. `Cat(V)` is the category of small `V`-categories and `V`-functors: Mathlib's
-  `CategoryTheory.EnrichedCat V` with Tau Ceti's `CategoryTheory.EnrichedCat.category` (at Tau Ceti `main`
-  after the pinned revision `2fd255d`). `Cat_S(V)` is its fiber over a set `S` of objects.
+  `CategoryTheory.EnrichedCat V` with Tau Ceti's `CategoryTheory.EnrichedCat.category`. `Cat_S(V)` is its
+  fiber over a set `S` of objects.
   Check: simplicial sets with the Kan–Quillen structure; sets with the trivial structure, for which `Cat(V)`
   is the category of small categories.
 - **Components.** `π₀ : V ⥤ Set` is the functor of maps from the unit in the homotopy category of `V`. It is
   lax symmetric monoidal through the derived tensor product, so a `V`-category `C` has a category `π₀ C`
   with the same objects. (Muro, §1.)
   Check: for simplicial sets `π₀` is the set of components and `π₀ C` is Tau Ceti's
-  `TauCeti.SimplicialHomotopyCategory C` (at Tau Ceti `main` after the pinned revision); for cochain
-  complexes of modules over a commutative ring `R` with the projective structure, `π₀` is the zeroth
-  cohomology and `π₀ C` is Tau Ceti's `TauCeti.DGHomotopyCategory` of a differential graded category.
+  `TauCeti.SimplicialHomotopyCategory C`; for cochain complexes of modules over a commutative ring `R`
+  with the projective structure, `π₀` is the zeroth cohomology and `π₀ C` is Tau Ceti's
+  `TauCeti.DGHomotopyCategory` of a differential graded category.
 - **Local properties.** A `V`-functor is a *local fibration*, *local weak equivalence*, and so on, when it
   has the property on each hom object; a `V`-category is *locally fibrant* or *locally cofibrant* when its
   hom objects are. (Muro, Def. 4.3.)
@@ -151,8 +151,7 @@ Kan replacement of `X`, a fibrant replacement, whose fibrant objects are the Kan
 KanQuillen §2.3.2; these components are those of `X` by Part KanQuillen §1.3.2.
 
 *Needs:* §2.2.1; Part MonoidalModelCategories §5.1.1; Part KanQuillen §1.3.2, §2.3.2; Tau Ceti
-`TauCeti.SimplicialHomotopyCategory`, `CategoryTheory.EnrichedFunctor.mapHomotopyCategory` (at Tau Ceti
-`main` after the pinned revision).
+`TauCeti.SimplicialHomotopyCategory`, `CategoryTheory.EnrichedFunctor.mapHomotopyCategory`.
 
 **2.2.3.** Prove: Dwyer–Kan equivalences are stable under filtered colimits when weak equivalences of `V`
 are, and form an accessible, accessibly embedded subcategory of the arrow category of `Cat(V)`. (HTT,
@@ -177,7 +176,9 @@ cofibration of a fiber. (Muro, (4.7), Props 4.4, 4.6, Cors 4.8, 4.9; HTT, proof 
 *Needs:* §1.1.2; EnrichedCategories §7.2.3.
 
 **3.1.2.** Define a `V`-interval: a `V`-category on `{0, 1}` in which `0` and `1` are isomorphic in `π₀`; and a
-generating set of intervals. Prove: a generating set of intervals exists. (Muro, Def. 4.10, Prop. 4.11.)
+generating set of intervals: a set `G` of intervals such that for every `V`-category `K` and distinct
+objects `x`, `y` of `K` isomorphic in `π₀ K` some `V`-functor from a member of `G` to `K` sends `0` to `x`
+and `1` to `y`. Prove: a generating set of intervals exists. (Muro, Def. 4.10, Prop. 4.11.)
 
 *Needs:* §2.1.1; EnrichedCategories §7.2.2.
 
@@ -273,7 +274,9 @@ fibrant. (Muro, §1, Rem. 10.3.)
 **4.2.1.** Prove: suppose in addition that the unit of `V` is cofibrant, `V` is right proper and weak
 equivalences of `V` are stable under filtered colimits. Call a `V`-category on `{0, 1}` that is cofibrant
 in its fiber and weakly equivalent there to the `V`-category with two objects and all hom objects the unit
-a *Berger–Moerdijk interval*. Then there is a set of Berger–Moerdijk intervals generating among such; the
+a *Berger–Moerdijk interval*. Then there is a set `G` of Berger–Moerdijk intervals that is generating in
+the sense that every Berger–Moerdijk interval is a retract, in `Cat_S(V)` for `S = {0, 1}`, of the target
+of a trivial cofibration there out of a member of `G` (a notion different from that of §3.1.2); the
 fibrant objects of §3.2.2 are the locally fibrant `V`-categories; the fibrations are the local fibrations
 with the right lifting property against the inclusions `[0]_V ⟶ H` of either endpoint of every
 Berger–Moerdijk interval `H`; a fibration whose target is locally fibrant has the isomorphism lifting
@@ -359,15 +362,18 @@ with the canonical map of §4.3.1.
 
 ### 4.5 Homotopy limits of enriched categories
 
-**4.5.1.** Prove, for `V` as in §4.3.2: if a cone of `V`-functors `f_j : C ⟶ C_j` over a diagram `J ⥤ Cat(V)`
-exhibits `C` as a homotopy limit, then for every pair of objects `x`, `y` of `C` the induced cone exhibits
-`C(x, y)` as a homotopy limit of the hom objects `C_j(f_j x, f_j y)` in `V`. (HTT, Prop. A.3.2.27.)
+**4.5.1.** Prove, for excellent `V` (every monomorphism a cofibration, cofibrations stable under products,
+weak equivalences stable under filtered colimits, and the invertibility hypothesis of §4.3.1), with no
+further condition on the monoidal structure (it need not be Cartesian): if a cone of `V`-functors `f_j : C ⟶ C_j` over a diagram
+`J ⥤ Cat(V)` exhibits `C` as a homotopy limit, then for every pair of objects `x`, `y` of `C` the induced
+cone exhibits `C(x, y)` as a homotopy limit of the hom objects `C_j(f_j x, f_j y)` in `V`. (HTT,
+Prop. A.3.2.27.)
 
-*Needs:* §4.3.2; Part ModelCategories §3.1.1, §6.2.2.
+*Needs:* §3.2.2, §4.3.1; Part ModelCategories §3.1.1, §6.2.2.
 
-**4.5.2.** Prove, for `V` as in §4.3.2: given `V`-functors `D ⟶ C ⟶ lim C_j` whose composite exhibits `D` as a
-homotopy limit of the diagram, the second functor exhibits `C` as a homotopy limit exactly when it does so
-on every hom object as in §4.5.1. (HTT, Cor. A.3.2.28.)
+**4.5.2.** Prove, for excellent `V` as in §4.5.1: given `V`-functors `D ⟶ C ⟶ lim C_j` whose composite
+exhibits `D` as a homotopy limit of the diagram, the second functor exhibits `C` as a homotopy limit exactly
+when it does so on every hom object as in §4.5.1. (HTT, Cor. A.3.2.28.)
 
 *Needs:* §4.5.1, §2.2.1.
 
@@ -387,12 +393,14 @@ Layers 1–3; Parts ModelCategories, MonoidalModelCategories, KanQuillen; Enrich
 
 ### 5.1 The projective structure
 
-**5.1.1.** Prove: for a cofibrantly generated `V`-model category `M` with small limits and colimits and a
-small `V`-category `C` such that the maps `C(c, c') ⊙ j` for generating trivial cofibrations `j` admit the
-small object argument and their cell complexes are weak equivalences, `[C, M]` has the projective model
-structure, cofibrantly generated by the maps `C(c, −) ⊙ i`, and it is a `V`-model category. The hypothesis
-holds when the hom objects of `C` are cofibrant and `M` is combinatorial. (Guillou–May, Def. 4.31,
-Thm 4.32; HTT, Prop. A.3.3.2, Rems A.3.3.4, A.3.3.5, for excellent `V`.)
+**5.1.1.** Prove: let `M` be a cofibrantly generated `V`-model category with small limits and colimits and
+generating sets `I`, `J`, and `C` a small `V`-category. Suppose that the free maps `C(c, −) ⊙ i` and
+`C(c, −) ⊙ j` of `[C, M]`, for objects `c` of `C`, `i` in `I` and `j` in `J`, admit the small object
+argument, and that the relative cell complexes of the free maps on `J` are levelwise weak equivalences. Then
+`[C, M]` has the projective model structure, with levelwise weak equivalences and fibrations, cofibrantly
+generated by the free maps on `I` and on `J`, and it is a `V`-model category. The hypotheses hold when the
+hom objects of `C` are cofibrant and `M` is combinatorial. (Guillou–May, Def. 4.31, Thm 4.32; HTT,
+Prop. A.3.3.2, Rems A.3.3.4, A.3.3.5, for excellent `V`.)
 
 *Needs:* Part ModelCategories §5.1.3; Part MonoidalModelCategories §3.1.1; EnrichedCategories §3.2.1,
 §4.2.3.
@@ -461,13 +469,13 @@ Part BousfieldLocalization uses §5.1.1.
 
 - **Already in the library, cited and not planned.** Mathlib's `EnrichedCat V` of small `V`-categories;
   Tau Ceti's differential graded categories with their homotopy categories `TauCeti.DGHomotopyCategory` and
-  quasi-equivalences `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`. At Tau Ceti `main` after the
-  pinned revision `2fd255d`: the category structure `CategoryTheory.EnrichedCat.category`, the homotopy
+  quasi-equivalences `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`. At Tau Ceti `main`, not yet at
+  the pinned revision: the category structure `CategoryTheory.EnrichedCat.category`, the homotopy
   category `TauCeti.SimplicialHomotopyCategory` of a simplicial category with
   `CategoryTheory.EnrichedFunctor.mapHomotopyCategory`. The supplier contracts list the declarations.
   Tau Ceti's `CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence`
-  (`TauCeti/AlgebraicTopology/SimplicialCategory/DwyerKan.lean`, after the pin) asks for realization weak
-  equivalences on mapping spaces; this roadmap does not use it, and its Dwyer–Kan equivalences of
+  (`TauCeti/AlgebraicTopology/SimplicialCategory/DwyerKan.lean`, at Tau Ceti `main`) asks for realization
+  weak equivalences on mapping spaces; this roadmap does not use it, and its Dwyer–Kan equivalences of
   simplicial categories are those of §2.2.2, with the weak homotopy equivalences of Part KanQuillen.
 - **GeneralizedCohomology §G2.11.** GeneralizedCohomology §G2.11 plans, for the Kan–Quillen base of its
   §G2.1 (whose weak equivalences are the realization weak equivalences) and by proofs specific to that
@@ -502,12 +510,12 @@ Part BousfieldLocalization uses §5.1.1.
 
 ### From Tau Ceti
 
-At the pinned revision `2fd255d`:
+At the pinned revision:
 
 - `TauCeti/CategoryTheory/DG/HomotopyCategory.lean`: `TauCeti.DGHomotopyCategory`.
   `DG/QuasiEquivalence.lean`: `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`.
 
-At Tau Ceti `main` after the pinned revision `2fd255d`:
+At Tau Ceti `main`, not yet at the pinned revision:
 
 - `TauCeti/CategoryTheory/Enriched/EnrichedCat.lean`: `CategoryTheory.EnrichedCat.category`, from
   `CategoryTheory.EnrichedCat.bicategory.strict`.
@@ -531,7 +539,8 @@ restriction), §7.1.1, §7.1.2 (graphs, fixed object sets, the bifibration over 
 - Part MonoidalModelCategories §2.1.1, §2.1.3, §2.3.1, §2.3.2 (monoidal model categories and their homotopy
   categories), §3.1.1, §3.2.2, §3.3.1 (`V`-model categories), §4.1.1, §4.1.2 (monoid axiom), §4.2.1
   (modules), §4.3.1 (monoids), §5.1.1 (simplicial sets).
-- Part KanQuillen §1.3.2 (components), §1.4.3 (diagonals), §2.3.2 (fibrations).
+- Part KanQuillen §1.3.2 (components), §1.4.3 (diagonals), §2.3.2 (fibrations), §6.1.1 (agreement with the
+  Kan–Quillen structure of GeneralizedCohomology, in Scope and ownership).
 
 ## References
 

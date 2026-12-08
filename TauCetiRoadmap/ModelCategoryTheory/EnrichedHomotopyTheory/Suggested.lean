@@ -10,22 +10,24 @@ public import TauCetiRoadmap.ModelCategoryTheory.KanQuillen.Suggested
 The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It imports Mathlib,
 the `Suggested.lean` of the roadmap EnrichedCategories, for its instance
 `TauCetiRoadmap.EnrichedCategories.enrichedCatCategory`, the category `Cat(V)` of the Conventions on
-Mathlib's `EnrichedCat V` (Tau Ceti's `CategoryTheory.EnrichedCat.category`, at Tau Ceti `main` after
-the pinned revision `2fd255d`), and Part KanQuillen's `Suggested.lean`, for its class
+Mathlib's `EnrichedCat V` (Tau Ceti's `CategoryTheory.EnrichedCat.category`, at Tau Ceti `main`, not
+yet at the pinned revision), and Part KanQuillen's `Suggested.lean`, for its class
 `KanQuillen.IsWeakHomotopyEquivalence` of weak homotopy equivalences of simplicial sets.
 
 The file contains:
 * for simplicial categories: `IsInverseInHomotopyCategory` and `IsoInHomotopyCategory`, describing
   isomorphisms of `π₀ C` through vertices of mapping spaces (Conventions; Tau Ceti's
-  `TauCeti.SimplicialHomotopyCategory` after the pin); `IsDwyerKanEquivalence` (Conventions, §2.2.2),
-  with the class of morphisms `dwyerKanEquivalences`; `IsLocalTrivialFibrationSurjective` with
+  `TauCeti.SimplicialHomotopyCategory`, at Tau Ceti `main`, not yet at the pinned revision);
+  `IsDwyerKanEquivalence` (Conventions, §2.2.2), with the class of morphisms
+  `dwyerKanEquivalences`; `IsLocalTrivialFibrationSurjective` with
   `localTrivialFibrationsSurjective`, `IsLocalKanFibration`, `IsLocallyKan` and `HasIsoLifting`
   (§4.1.1);
 * the headline §4.4.3, admitted with `sorry`: `exists_modelCategory_simplicialCategories`, the model
   structure on small simplicial categories with weak equivalences the Dwyer–Kan equivalences, trivial
   fibrations the local trivial fibrations surjective on objects, every fibration a local Kan fibration,
   fibrations with locally Kan target the local Kan fibrations with the isomorphism lifting property,
-  and fibrant objects the locally Kan simplicial categories.
+  and fibrant objects the locally Kan simplicial categories, stated as: the map to a terminal
+  simplicial category is a fibration exactly when the source is locally Kan.
 
 Headline statements not stated here, with what is missing at the pins:
 * the general Dwyer–Kan model structure (§3.2.2) and its fibrant objects and fibrations (§4.2.1,
@@ -36,7 +38,9 @@ Headline statements not stated here, with what is missing at the pins:
 * the projective structure and its invariance (§5.1.1, §5.3.1): a `Category` instance on `V`-functors
   with the `V`-natural transformations `CenterUnitGradedNatTrans` as morphisms, and the functor
   `V`-category `[C, M]` of EnrichedCategories §3.2.1; EnrichedCategories' `Suggested.lean` defines
-  `CenterUnitGradedNatTrans` with its identity and vertical composite but neither of these. Also
+  `CenterUnitGradedNatTrans` with its identity, and the components of its vertical composite with the
+  statement of their naturality (`CenterUnitGradedNatTrans.vcompApp`, `vcompApp_naturality`), but
+  neither of these. Also
   MonoidalModelCategories' `IsModelCategoryOver` is a model category with a left action of `V`, not a
   `V`-enriched category, so it gives no carrier for `V`-functors into a `V`-model category `M`.
 -/
@@ -119,7 +123,8 @@ def localTrivialFibrationsSurjective : MorphismProperty (EnrichedCat.{u, u + 1, 
 equivalences, its trivial fibrations the local trivial fibrations surjective on objects, every fibration
 is a local Kan fibration, a functor with locally Kan target is a fibration exactly when it is a local
 Kan fibration with the isomorphism lifting property, and the fibrant objects are the locally Kan
-simplicial categories. (README §3.2.2, §4.1.2, §4.4.3; Bergner, Thm 1.1;
+simplicial categories: the map from `C` to a terminal simplicial category is a fibration exactly
+when `C` is locally Kan. (README §3.2.2, §4.1.2, §4.4.3; Bergner, Thm 1.1;
 HTT, Ex. A.3.2.18, Thm A.3.2.24.) -/
 theorem exists_modelCategory_simplicialCategories :
     ∃ M : ModelCategory (EnrichedCat.{u, u + 1, u} SSet.{u}),
@@ -131,7 +136,9 @@ theorem exists_modelCategory_simplicialCategories :
       (∀ ⦃C D : EnrichedCat.{u, u + 1, u} SSet.{u}⦄ (F : C ⟶ D), IsLocallyKan D →
         ((@fibrations _ _ M.categoryWithFibrations) F ↔
           IsLocalKanFibration (C := C) (D := D) F ∧ HasIsoLifting (C := C) (D := D) F)) ∧
-      (letI := M; ∀ C : EnrichedCat.{u, u + 1, u} SSet.{u}, IsFibrant C ↔ IsLocallyKan C) := by
+      (∀ (T : EnrichedCat.{u, u + 1, u} SSet.{u}) (hT : Limits.IsTerminal T)
+        (C : EnrichedCat.{u, u + 1, u} SSet.{u}),
+        (@fibrations _ _ M.categoryWithFibrations) (hT.from C) ↔ IsLocallyKan C) := by
   sorry
 
 end TauCetiRoadmap.ModelCategoryTheory.EnrichedHomotopyTheory
