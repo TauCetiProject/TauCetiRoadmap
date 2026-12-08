@@ -5,8 +5,12 @@ data for each parameter; the posterior is the conditional law of the parameter g
 family of priors is conjugate when every posterior is again in the family. This roadmap proves the
 classical conjugate updates as exact identities for Mathlib's posterior kernel, and proves the
 theorems of Diaconis and Ylvisaker: for a natural exponential family the conjugate priors are
-proper exactly for the expected hyperparameters, and they are the only priors under which the
-posterior mean of the mean parameter is affine in the observation.
+proper exactly for the expected hyperparameters, and, when the natural parameter space is open,
+the support of the base measure contains a nonempty open set, and the prior is carried by the
+natural parameter space and is not a point mass, a posterior mean of the mean parameter that is
+finite and equal to `a x + b` almost surely after one observation forces the prior to have, with
+respect to Lebesgue measure, a density proportional to `exp (a⁻¹ ⟪b, θ⟫ − a⁻¹ (1 − a) M(θ))` on
+that space and zero off it (their Theorem 3, p. 275).
 
 The first headline: with positive hyperparameters, the posterior after `n` observations is
 
@@ -39,8 +43,8 @@ classical updates, independent of one another; Layer 2 the exponential-family th
 - **Posterior.** For a prior `π` on a standard Borel space and a kernel `κ` to the data, the
   posterior is Mathlib's `ProbabilityTheory.posterior`, written `κ†π`, determined up to null
   sets of the marginal law `κ ∘ₘ π`. On countable data spaces the statements hold at every point
-  of positive marginal mass; on continuous ones they hold `κ ∘ₘ π`-almost everywhere, and a
-  pointwise claim would be false there.
+  of positive marginal mass; on continuous ones they hold `κ ∘ₘ π`-almost everywhere, and at a
+  point of a null set a pointwise claim about the posterior kernel is not determined.
 - **Prior and kernel as variables.** Each theorem takes `π` and `κ` as variables with instances
   `IsProbabilityMeasure π` and `IsMarkovKernel κ` (or `IsFiniteKernel κ`) and equations `π = …`,
   `κ θ = …` for every `θ`. The instances follow from the equations, so nothing is lost, and no
@@ -55,7 +59,7 @@ classical updates, independent of one another; Layer 2 the exponential-family th
   `M = logPartition ν id`, `P_θ = exponentialFamilyMeasure ν id θ` (the exponential tilt of `ν`
   by `⟪θ, ·⟫`, the zero measure off `Θ`), and the mean parameter `m(θ) = ∫ x dP_θ`.
   `𝒳 = interior (convexHull ℝ ν.support)` with Mathlib's `Measure.support`; `volume` is
-  Lebesgue measure. Densities carry the indicator of `Θ`, where `M` has junk values.
+  Lebesgue measure. Densities carry the indicator of `Θ`, off which `M` has junk values.
 - Observations are indexed by `Fin n` and `n = 0` is allowed; every formula reduces to the prior.
 
 ## Layer 1: the classical conjugate updates
@@ -325,6 +329,10 @@ not integrable on `E` for `ι` nonempty. Source: Diaconis–Ylvisaker, Theorem 1
 - Normal location: `ν = N(0, 1)`, `M(θ) = θ²/2`, `Θ = ℝ`. For `n₀ ∈ {0, −1}`,
   `∫ exp (n₀ θ − n₀ θ²/2) dθ = ∞`.
 - `ι` empty: `E` is a point and the measure is finite for every `n₀`, so the hypothesis is needed.
+- `Θ = E` is needed; an open nonempty `Θ` is not enough. For Lebesgue measure on `(0, ∞)` in
+  dimension one, `Θ = (−∞, 0)` and `M(θ) = −log (−θ)`. With `n₀ = −1/2` and `x₀ = −1` the density
+  on `Θ` is `e^{θ/2} (−θ)^{−1/2}`, and the mass is `∫₀^∞ t^{−1/2} e^{−t/2} dt = √(2π) < ∞`
+  although `n₀ < 0`.
 
 ### 2.4 The prior mean of the mean parameter
 
@@ -369,7 +377,8 @@ hyperparameters `n₀ + n` and `y(x)`, and the posterior mean of the mean parame
 (`posterior_conjugatePrior`).
 
 Route (proved here, from 2.2 and 2.4). For `θ ∈ Θ`, `P_θ^{⊗ n}` has density
-`exp (⟪θ, ∑ xᵢ⟫ − n M(θ))` with respect to `ν^{⊗ n}`, and for `θ ∉ Θ` it is `0`. The algebra
+`exp (⟪θ, ∑ xᵢ⟫ − n M(θ))` with respect to `ν^{⊗ n}`; for `θ ∉ Θ` and `n ≥ 1` it is `0`, and
+`Θᶜ` is `π`-null (for `n = 0` it is the unit mass for every `θ`). The algebra
 `n₀ ⟪x₀, θ⟫ − n₀ M(θ) + ⟪θ, ∑ xᵢ⟫ − n M(θ) = (n₀ + n)(⟪y(x), θ⟫ − M(θ))` shows that the prior
 density times the likelihood is `f_{n₀+n, y(x)}`, up to the constant normalizer of `π`.
 

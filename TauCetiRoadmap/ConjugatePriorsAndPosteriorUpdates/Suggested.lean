@@ -168,10 +168,12 @@ theorem posterior_conjugatePrior {ν : Measure (EuclideanSpace ℝ ι)}
         (n₀ + n)⁻¹ • (n₀ • x₀ + ∑ i, x i) :=
   sorry
 
-/-- **2.6** The Diaconis–Ylvisaker characterization: if the support of `ν` contains a nonempty
-open set, the prior is not a point mass, and the posterior mean of the mean parameter after one
-observation is `a x + b` almost surely, then `a ≠ 0` and the prior has, up to a constant factor,
-the density `exp (a⁻¹ ⟪b, θ⟫ − a⁻¹ (1 − a) M(θ))` on the natural parameter space. -/
+/-- **2.6** The Diaconis–Ylvisaker characterization: if the natural parameter space is open, the
+support of `ν` contains a nonempty open set, the prior is carried by the natural parameter space
+and is not a point mass, and the posterior mean of the mean parameter after one observation is
+finite and equal to `a x + b` almost surely, then `a ≠ 0` and the prior has, up to a constant
+factor, the Lebesgue density `exp (a⁻¹ ⟪b, θ⟫ − a⁻¹ (1 − a) M(θ))` on the natural parameter space
+and `0` off it. -/
 theorem conjugatePrior_of_posterior_mean_eq {ν : Measure (EuclideanSpace ℝ ι)}
     (hΘ : IsOpen (naturalParameterSpace ν id)) {U : Set (EuclideanSpace ℝ ι)} (hU : IsOpen U)
     (hUne : U.Nonempty) (hUν : U ⊆ ν.support)
