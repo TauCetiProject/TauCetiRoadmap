@@ -547,7 +547,7 @@ each from the monomial test of 2.1, the derivatives being computed as in 1.1–1
   `k = 1` the family `x₂, …, x_k` is empty and defines no centre on `H`: WeightedBlowUps §6.5);
 - *exchange:* if `(x₁, …, x_r)` and `(x′₁, x₂, …, x_r)` are both regular systems of parameters at `p` and
   `J ≤ a₁·v(x′₁)`, that is, `J^{1/a₁}` is `(x′₁)`-admissible (for an integer `a₁`: `J` is
-  `(x′₁^{a₁})`-admissible), then `J = (x′₁^{a₁}, x₂^{a₂}, …, x_k^{a_k})` near `p`; and replacing `x_i` by
+  `(x′₁^{a₁})`-admissible), then `J = (x′₁^{a₁}, x₂^{a₂}, …, x_k^{a_k})` near `p`; and replacing one `x_i` by
   `x_i + Σ_{j ≠ i, a_j ≤ a_i} λ_{ij}x_j` does not change `J`. Route: both centres have the same monomial ideals
   `I_{x,w,m}` after completion, since one contains the other and both quotients are free over
   `κ(p)[[x_{k+1}, …, x_r]]` of the same finite rank (2.1).
@@ -666,7 +666,7 @@ Temkin, §6.4.18). Prove:
   are part of a regular system of parameters at `p`, so `1 ≤ k ≤ dim 𝒪_{Y,p}`, and on a neighbourhood of `p`
   they are weighted regular parameters (WeightedBlowUps §6.2; 1.1), so that `J_p(I)` is a centre at `p` with
   `inv_{J_p(I)}(p) = inv_I(p)`;
-- `a₁ ≤ a₂ ≤ ⋯ ≤ a_k`, and `inv_I(p) ∈ Γ_{dim 𝒪_{Y,p}} ⊆ Γ_n` with `b`-sequence `(b₁, …, b_k)` (0.2);
+- `a₁ ≤ a₂ ≤ ⋯ ≤ a_k`, and `inv_I(p) ∈ Γ_{dim 𝒪_{Y,p}}` with `b`-sequence `(b₁, …, b_k)` (0.2);
 - *concatenation:* `inv_I(p) = (a₁, inv_{I[2]}(p)/(a₁ − 1)!)`, the invariant of `I[2]` being taken on the smooth
   `k`-scheme `V(x₁)` (Abramovich–Temkin–Włodarczyk, after Definition 5.1.1; Quek, Lemma 6.3 (i));
 - `inv_I(p) = (a)` with `a ≥ 1` exactly when `I_p = (x^a)` for a regular parameter `x` at `p` (Quek, after
@@ -760,8 +760,8 @@ reordered presentation is `(y, x)`). If then
 `J′ = (x₁^{a₁})` has length one, the monomial test (2.1) gives `I_p ⊆ (x₁^{a₁})`, so `I_p = (x₁^{a₁})` as
 `ord_p(I) = a₁`, and `J′ = J` with `inv_I(p) = (a₁)` (3.1); otherwise the restriction to `V(x₁)` of `J′^{(a₁−1)!}`
 is admissible for `I[2]` (2.2, for length at least two), so the induction hypothesis applies; equality of the
-restricted centres lifts by the exchange lemma. For the fourth item, on an affine neighbourhood of `p` the set
-`{inv_I > inv_I(p)}` is `{inv_I ≥ α⁺}` for the successor `α⁺` of `inv_I(p)` in the well-ordered `Γ̄_n` (0.2),
+restricted centres lifts by the exchange lemma. For the fourth item, on an affine neighbourhood of `p`, of dimension `m`, the set
+`{inv_I > inv_I(p)}` is `{inv_I ≥ α⁺}` for the successor `α⁺` of `inv_I(p)` in the well-ordered `Γ̄_m` (0.2),
 closed by 3.3, which gives `U` with `inv_I ≤ inv_I(p)` on `U`; shrinking `U`, `J` is `I`-admissible on `U` with
 invariant `inv_I(p)` at every point of `V(J) ∩ U` (first item; 2.1), so the second item at these points gives
 `V(J) ∩ U ⊆ {inv_I = inv_I(p)}`, and the third gives the last clause. The reverse inclusion is proved by
@@ -1269,7 +1269,7 @@ ssf-birational-stack-morphisms, ssf-dm-local-structure. Within the layer 6.1 →
   the drop argument (5.1), and compares its invariant, for the trivial logarithmic structure, with that of 3.1.
 - A roadmap on McQuillan's resolution of excellent Deligne–Mumford champs and on weighted resolution of quasi-excellent
   schemes (Temkin, §7.2.2), comparing its centres and invariants with Layers 3–4.
-- WeightedBlowUpsPartII, the Part II on destackification that WeightedBlowUps places outside its own scope:
+- A proposed WeightedBlowUpsPartII, the Part II on destackification that WeightedBlowUps places outside its own scope:
   coarse resolution (Abramovich–Temkin–Włodarczyk, Theorem 8.1.3) destackifies the output of 6.2, whose
   stabilisers 6.5 describes.
 - Roadmaps that need resolution or principalization compatible with all smooth morphisms, hence with étale-local
