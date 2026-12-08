@@ -342,6 +342,11 @@ independent of the FP and Deligne foundations consumed in 0.1–0.2.
 
 Layers 0–2 supply quasi-bialgebras, quasi-antipodes,
 finite rigid modules and normalized twist equivalences.
+Section 3.1 supplies the correspondence between quasi-R-matrices and
+braidings of the module category, including recovery of `R` from the
+regular module for finite-dimensional `H`. Section 4.2 supplies the directly
+constructed `D^ω(G)`, its dimension `|G|²` and the equivalence
+`Rep_fd(D^ω(G)) ≃ Z(Vec_G^ω)`. These two sections are consumed in 2.3 only.
 Layers 1–2 here construct these from functorial data;
 the algebraic definitions are not repeated.
 
@@ -363,6 +368,6 @@ FiniteTensorAndExactModuleCategories §0.5; it is consumed in 0.1 here.
 - [Sz] K. Szlachányi, *Finite quantum groupoids and
   inclusions of finite type*, Fields Institute
   Communications 30 (2001), 393–407, arXiv:math/0011036.
-
 - [Majid] S. Majid, *Quantum double for quasi-Hopf algebras*,
+  Letters in Mathematical Physics 45 (1998), 1–9;
   [arXiv:q-alg/9701002v2](https://arxiv.org/abs/q-alg/9701002v2), Proposition 3.3.
