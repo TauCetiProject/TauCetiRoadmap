@@ -52,6 +52,7 @@ body:
         - AmenableTracesOnCStarAlgebras
         - AnabelianGeometryAndNonabelianChabauty
         - AnalysisOnTheSierpinskiGasket
+        - AnalyticCombinatoricsSingularityAnalysis
         - AnalyticNumberTheoryPartI
         - AnalyticNumberTheoryPartII
         - AnalyticNumberTheoryPartIII
@@ -121,10 +122,12 @@ body:
         - BordismFormalGroups
         - BorelEquivalenceRelations
         - BorelRegulators
+        - BorelSummabilityAndResurgence
         - BoundaryIntegralEquationsAndBoundaryElements
         - BoundsOnCodes
         - BranchingProcessesAndRandomGraphs
         - BrauerOvalsAndMinimalGersgorinSets
+        - BreuilKisinModules
         - BridgelandStability
         - BunGAndNewtonStrata
         - CATZeroSpaces
@@ -137,6 +140,7 @@ body:
         - CanonicalModelsAndGonality
         - CantorSetAndCompactMetricSpaces
         - CategoricalOperatorAlgebras
+        - CerfTheory
         - ChannelCoding
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
@@ -159,6 +163,7 @@ body:
         - CocliquesColouringsAndTheta
         - CohomologyComparisons
         - CohomologyComparisonsPartII
+        - CohomologyOfGroupSchemesAndCurrentAlgebras
         - CohomologyOfGroups
         - ColemanIntegration
         - ColemanIntegrationPartII
@@ -166,6 +171,7 @@ body:
         - CombinatorialHeegaardFloer
         - CombinatoricsOfWords
         - CommunicationComplexity
+        - CommutativityTheoremsForRings
         - CompactOperators
         - CompactQuantumMetricSpaces
         - ComparisonOfMarkovChains
@@ -271,6 +277,7 @@ body:
         - EllipticIntegrals
         - EllipticKTheory
         - EllipticLegendreCharacterInterfaces
+        - EllipticSurfacesAndUniruledness
         - EndoscopicTransferAndUnitaryTraceComparison
         - EndoscopicTransferAndUnitaryTraceComparisonPartII
         - EnhancedDerivedSheaves
@@ -281,6 +288,7 @@ body:
         - EquiangularLinesAndTwoGraphs
         - Equidistribution
         - Equipments
+        - EquivalenceOfGaussianMeasuresAndInfillAsymptotics
         - EquivariantIntersectionTheory
         - ErdosProgressionPowers
         - EtaleCohomologyFoundations
@@ -392,6 +400,7 @@ body:
         - GraphSpectra
         - GraphSymmetryAndCayleyGraphs
         - GraphicalModelsAndConditionalIndependence
+        - GraphsOfSpaces
         - GroebnerGeometry
         - GromovHausdorffProkhorov
         - GromovWittenTheory
@@ -426,6 +435,7 @@ body:
         - HilbertModularForms
         - HilbertModularSurfaces
         - HilbertModularVarietiesAndShimuraCurves
+        - HilbertModularVarietiesAndShimuraCurvesPartII
         - HilbertModules
         - HittingAndCoverTimes
         - HochschildHomologyAndHKR
@@ -451,6 +461,7 @@ body:
         - InductionRestrictionPartII
         - InertAnticyclotomicCMMainConjecture
         - InfinitaryModelExistence
+        - InfiniteVolumeGibbsPointProcesses
         - InfinitelyDivisibleLawsAndTriangularArrays
         - InformationTheoreticCryptography
         - InstantonFloerTheory
@@ -468,6 +479,7 @@ body:
         - IterativeMethodsForLinearSystems
         - JacobianChallenge
         - JacobianChallengePartII
+        - JetSchemesAndArcSpaces
         - K2SymbolsBrauer
         - K2SymbolsBrauerPartII
         - K3BlochGroups
@@ -577,6 +589,7 @@ body:
         - ModularFormsPartII
         - ModularIwasawaMainConjectures
         - ModularIwasawaMainConjecturesPartII
+        - ModularSchurWeyl
         - ModularSymbolsPadicLFunctions
         - ModularityAndLanglandsExtensions
         - ModularityAndLanglandsExtensionsPartII
@@ -676,6 +689,7 @@ body:
         - PivotalSpherical
         - Poincare3D
         - PoincareBendixson
+        - PointProcessLikelihood
         - PoissonApproximation
         - PolicyGradientMethods
         - PolylogarithmFunctions
@@ -733,6 +747,7 @@ body:
         - QuaternionArithmetic
         - QuaternionicAnalysis
         - QuaternionicModularForms
+        - QueueingNetworksAndReversibility
         - QuiverRepresentationsPartII
         - RamanujanGraphs
         - RamificationOfCompleteDiscretelyValuedFields
@@ -741,6 +756,7 @@ body:
         - RandomGraphs
         - RandomMatrices
         - RandomProjectionsAndSketching
+        - RandomTessellations
         - RandomWalkFluctuationTheory
         - RandomWalksOnFiniteGroups
         - RandomizedSmoothing
@@ -803,6 +819,7 @@ body:
         - SecondOrderRandomFields
         - SeibergWittenTheory
         - SelmerIwasawaCohomology
+        - SelmerIwasawaCohomologyPartII
         - SemiRiemannianFoundations
         - SemilinearWaveEquations
         - SemiringSchemes
@@ -869,6 +886,7 @@ body:
         - SpectralSequencesAndConvergencePartII
         - SpectralSparsification
         - SpectralSteepestDescent
+        - SphericalCodesAndKissingNumbers
         - SpinGeometry
         - SplinesAndMultiresolution
         - SporadicOrders
@@ -919,6 +937,7 @@ body:
         - TopologicalKTheory
         - TopologicalMirrorSymmetryForHitchinSystems
         - TopologicalSheafCohomology
+        - ToricIdealsAndMarkovBases
         - TorsionCohomologyInfrastructure
         - TraceInequalitiesAndQuantumEntropy
         - TracesOnCStarAlgebras
