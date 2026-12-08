@@ -79,11 +79,12 @@ metrics, then of Ricci flow with surgery, then of singular Ricci flows.
 2. **Curvature.** The curvature, Ricci and scalar curvature conventions are RicciFlow's
    (Conventions): `R(X,Y)Z = ∇_X∇_Y Z − ∇_Y∇_X Z − ∇_[X,Y] Z`, the unit sphere has sectional
    curvature `1`, and the Ricci flow is `∂_t g = −2 Ric(g)`. `|Rm|` is the `g`-norm of the
-   `(1,3)`-curvature tensor. A smooth metric on a closed manifold is RicciFlow's `SmoothMetric`,
-   its Ricci tensor `metricRicci`, its scalar curvature `metricScalar` and its sectional curvature
-   `metricSectional`; a Ricci flow on a time set `s` is RicciFlow's `IsRicciFlowOn`, built on
-   `IsSmoothMetricFamilyOn`. `Suggested.lean` restates these definitions verbatim in this
-   roadmap's namespace, since it imports only Mathlib and Tau Ceti modules.
+   `(1,3)`-curvature tensor. A smooth metric on a closed manifold is RicciFlow's `SmoothMetric`, its
+   Ricci tensor `metricRicci` and its sectional curvature `metricSectional` (RicciFlow's scalar
+   curvature `metricScalar` is not restated, since neither headline uses it); a Ricci flow on a time
+   set `s` is RicciFlow's `IsRicciFlowOn`, built on `IsSmoothMetricFamilyOn`. `Suggested.lean`
+   restates these definitions verbatim in this roadmap's namespace, since it imports only Mathlib
+   and Tau Ceti modules.
 3. **Curvature scale.** Fix once and for all the universal constant `c₀ > 0` of Bamler–Kleiner
    2019, §3.4: whenever an algebraic curvature tensor in dimension three has `R > 0` and all
    sectional curvatures at least `−R/10`, then `c₀ |Rm| ≤ R`. The curvature scale of a point of a
@@ -501,8 +502,10 @@ singular Ricci flows of §1.4 once the uniqueness theorem identifies them with t
 
 - The coarea identity for slabs (Kleiner–Lott, Lemma 5.7), the volume evolution
   `V(t₁) − V(t₀) = −∫_{𝓜_{[t₀, t₁]}} R` for spacetimes whose quasiparabolic metric is complete
-  along worldlines and whose bad worldlines form null sets in each slice (Proposition 5.11), with
-  `V` absolutely continuous with locally bounded upper right derivative.
+  along worldlines, whose bad worldlines form null sets in each slice, whose initial slice has
+  finite volume, and whose scalar curvature is proper and bounded below on each `𝓜_{≤ T}` with
+  `R ≥ −C` on `𝓜₀` (Proposition 5.11, hypotheses (a)–(d)), with `V` absolutely continuous with
+  locally bounded upper right derivative.
 - `R ∈ L^p(𝓜_t)` for every `p ∈ (0, 1)` with `∫ |R|^p ≤ C(p, T) V(0)` (Kleiner–Lott II,
   Theorem 1.1, Proposition 4.2), and local `α`-Hölder continuity of `V` (Theorem 1.2,
   Proposition 4.36).
@@ -709,7 +712,7 @@ Prove (Bamler–Kleiner 2019, §4 and §§4.3–4.5):
 - **Uniqueness** (Theorem 4.2): two such families with isometries of their time-zero families to
   `(M^s, g^s)` are isomorphic by a fibrewise isometry of Ricci flow spacetimes extending the
   given identifications; route through Lemma 4.38.
-- **Properness** (Theorem 4.3): for `s₀ ∈ X`, `r > 0` and `t ≥ 0` there is a family chart near
+- **Properness** (Theorem 4.3): for `s₀ ∈ X`, `r > 0` and `T ≥ 0` there is a family chart near
   `s₀` in which `{ρ ≥ r, t ≤ T}` over a neighbourhood of `s₀` lies in a compact subset of the
   chart's model; route through Lemma 4.41.
 
@@ -746,11 +749,12 @@ On closed manifolds (classical flows, RicciFlow's `IsRicciFlowOn`):
   `ricciFlow_almostFlat_stable`. A closed `(M, g)` is `ε`-almost flat when
   `sup |Rm| · diam(M, g)² ≤ ε`. For every `n` and `ε > 0` there is `δ(ε, n) > 0` such that the
   Ricci flow from a `δ`-almost flat closed `n`-manifold is immortal and `ε`-almost flat for all
-  `t ≥ 0`; and the quantitative step of Lemma 2.9 (with `K_t = sup |Rm_{g_t}|`, for `ε ≤ ε₀(n)` the
-  flow exists past `A K₀⁻¹`, stays `C ε`-almost flat on `[0, A K₀⁻¹]`, and at `A K₀⁻¹` is
-  `ε/2`-almost flat with `K ≤ K₀/2`). `Suggested.lean` measures `|Rm|` through the sectional
-  curvatures (`IsAlmostFlat`, with `metricDiam` the Riemannian diameter); the two forms differ by
-  a factor depending only on `n`, so the theorem in either form implies it in the other.
+  `t ≥ 0`; and the quantitative step of Lemma 2.9 (with `K_t = sup |Rm_{g_t}|`, for
+  `ε ≤ ε₀(n)` and `K₀ > 0` the flow exists past `A K₀⁻¹`, stays `C ε`-almost flat on
+  `[0, A K₀⁻¹]`, and at `A K₀⁻¹` is `ε/2`-almost flat with `K ≤ K₀/2`). `Suggested.lean`
+  measures `|Rm|` through the sectional curvatures (`IsAlmostFlat`, with `metricDiam` the
+  Riemannian diameter); the two forms differ by a factor depending only on `n`, so the theorem in
+  either form implies it in the other.
 
 **Checks.**
 - *Flat tori.* A flat metric is `0`-almost flat and static under the flow, consistent with the
@@ -775,18 +779,42 @@ with sufficiently precise cutoff:
    reconstruction applied to the finite history ending in the empty slice gives the connected
    sum, with Poincare3D §6.2's identification of discarded components.
 2. **Finite extinction without aspherical factors** (Perelman 2003b, Theorem 1.1, §§1.1–1.5;
-   Colding–Minicozzi 2005, Theorem 1.1): if the prime decomposition of `M` has no aspherical
-   factor, the flow is extinct in finite time. Route: Poincare3D Layers 9–11 (width of
-   `π₃`-families of loops and its decay), extended to irreducible `M` and to `M` with
-   `π₂(M) ≠ 0` (Perelman 2003b, §§1.1–1.3, with classes in `π₂(ΛM, M)`), and to general `M` by
-   Kneser finiteness of topologically nontrivial surgeries and Milnor uniqueness (§1.5).
-   **Uniform form**: for a compact `K ⊆ Met(M)`, the extinction time is bounded uniformly over
-   the flows from the normalized rescalings of the metrics in `K` and over the surgery
-   parameters. This form has no published proof located, and its route is the roadmap's own. For
-   irreducible `M`: Perelman's extinction bound (Perelman 2003b, Lemma 1.2 and the argument after
-   it) depends only on `A(α, g₀)` and on a lower bound for `R_min(g₀)`, and both are bounded over
-   `K`, since the metrics of `K` are uniformly bilipschitz to a fixed one and `R_min` is
-   continuous in the `C²` topology. For reducible `M` it is a target without a route here.
+   Colding–Minicozzi 2005, Theorem 1.1 and Corollary 1.2; Morgan–Tian, Theorem 18.1): if the
+   prime decomposition of `M` has no aspherical factor, the flow is extinct in finite time. Then
+   `π₁(M)` is a free product of finite and infinite cyclic groups, which is Morgan and Tian's
+   hypothesis: a prime factor other than `S² × S¹` is irreducible, so has `π₂ = 0` by the sphere
+   theorem, and is aspherical unless its fundamental group is finite (Morgan–Tian, after
+   Proposition 18.9). Route: Morgan and Tian's proof of Theorem 18.1 (Chapter 18, §§2–3).
+   - Poincare3D §9.5 supplies the least area of a homotopically nontrivial sphere and its
+     variation `A′ ≤ −4π − (R_min/2) A` (Lemmas 18.10 and 18.11); Poincare3D §§11.1–11.2 supply
+     the width `W_ξ` of a class `ξ ∈ π₃` transported along a path of components, its forward
+     estimate `D⁺W_ξ ≤ −2π − (R_min/2) W_ξ` and its lower semicontinuity at surgery times
+     (Proposition 18.18), through Poincare3D §6.2's comparison maps (Proposition 15.12).
+     Poincare3D concludes extinction only for simply connected data.
+   - Owned here is the extension beyond simply connected data: only finitely many surgeries are
+     along homotopically essential spheres (Proposition 18.7, through the maximal size of a
+     homotopically essential family of spheres, Claim 18.8); after the last of them the least
+     sphere area of a path of components with `π₂ ≠ 0` would become negative in finite time, so
+     from some time `T₁` on every component has `π₂ = 0` (Proposition 18.9); a component at a time
+     `T ≥ T₁` then has finite fundamental group, since a nontrivial free product or `ℤ` forces
+     `π₂ ≠ 0` (Claim 18.20), so its `π₃` is `ℤ` (Claim 18.19); and Poincare3D §11.2's width
+     comparison, run from `T₁` along each path of components with this class, bounds the
+     extinction time in terms of `T₁` and the slice `M_{T₁}` (Morgan–Tian, §3.2).
+
+   **Parameter-uniform form** (used by §7.3 items 3 and 7 to pass to singular Ricci flows): for
+   a fixed normalized `g₀` on `M` there is `t̄(g₀)` such that every Ricci flow with surgery from
+   `g₀` with sufficiently precise cutoff is, for `t ≥ t̄`, empty when `M` has no aspherical
+   factor, and otherwise has only components that are irreducible and aspherical or copies of
+   `S³` (the form used in Bamler–Kleiner 2017, proof of Theorem 2.16(3)). For irreducible `M` the
+   route is Perelman's: every surgery is topologically trivial, with a `(1 + ξ)`-Lipschitz
+   diffeomorphism from the pre-surgery component onto one post-surgery component and spheres as
+   the others (Perelman 2003b, §1.3), so every component is a copy of `M` or of `S³`; and when
+   `M` is not aspherical the extinction time is bounded in terms of `A(α, g₀)` and a lower bound
+   for `R_min(g₀)` alone (Lemma 1.2 and §1.3; §1.4 records the bound in terms of the initial
+   metric), neither of which depends on the surgery parameters. For reducible `M` the
+   parameter-uniform form is a target owned here; the route of the previous paragraph does not
+   give it, because the time of the last homotopically essential surgery, the time `T₁` and the
+   slice `M_{T₁}` depend on the flow (Morgan–Tian, §2.4 and §3.2).
 3. **Late components** (Bamler 2018, Theorem 1.1): the flow has only finitely many surgeries,
    and `|Rm| < C t⁻¹` for `t ≥ T`; with item 2, every component after the last surgery is
    aspherical (Bamler 2018, Theorem 1.4).
@@ -827,8 +855,9 @@ flow `𝓜` with closed orientable initial slice `𝓜₀`:
 2. filling the punctures and discarding the copies of `S³` gives a compact manifold `𝓜_t^fill`;
    for `t₁ < t₂` the prime decomposition of `𝓜_{t₂}^fill` is part of that of `𝓜_{t₁}^fill`, so it
    changes at only finitely many times;
-3. `𝓜_t^fill` is irreducible and aspherical for `t` larger than a time depending only on upper
-   bounds for the curvature and volume and a lower bound for the injectivity radius of `𝓜₀`;
+3. `𝓜_t^fill` is irreducible and aspherical (or empty) for `t` larger than a time depending on
+   `𝓜₀` (Bamler–Kleiner 2017 state the time as depending only on upper bounds for the curvature
+   and volume and a lower bound for the injectivity radius of `𝓜₀`);
 4. if `𝓜₀` is a spherical space form, there is `ω` such that for `t < ω` exactly one component of
    `𝓜_t` is a punctured copy of `𝓜₀` and the others are punctured `S³`s, for `t ≥ ω` all components
    are punctured `S³`s, and if `𝓜₀` is not `S³` or `RP³` that component is unpunctured near `ω`,
@@ -845,20 +874,32 @@ flow `𝓜` with closed orientable initial slice `𝓜₀`:
    there is `T_ext` such that every singular Ricci flow with initial slice isometric to some
    `(M, h)`, `h ∈ K`, is extinct from `T_ext` on.
 
-Routes (Bamler–Kleiner 2017, proof of Theorem 2.16; Bamler–Kleiner 2023, proof of Theorem 2.6):
-item 1 from Kleiner–Lott, Proposition 5.31 (§4.3); item 2 from §4.4's finiteness of bad
-worldlines; item 3 from §7.2 items 2–3 through §5.3's convergence of surgery; item 4 with
-Hamilton's convergence theorem (RicciFlow §7.1) and the derivative bound of Bamler–Kleiner 2022,
-Lemma 8.1; item 5 by passing Perelman's monotone quantity `R_min V^{2/3}` and the thick–thin
-decomposition (§7.2 item 4) to the limit through Kleiner–Lott's convergence (§3.3), then §7.1's
-stability of hyperbolic metrics; item 6 from §7.2 items 3 and 5(c) passed to the singular flow
-(at the dense non-singular times of §4.4), the exclusion of the torus-fibred alternative for
-non-Haken Nil manifolds (Bamler–Kleiner 2023, Lemma 2.7), §5.3's weak stability for the
-continuity of `T`, and §7.1's almost-flat stability. Item 7: Bamler–Kleiner 2019 prove Theorem
-3.30 by a pointer to Theorem 2.16(b) of Bamler–Kleiner 2017, whose arXiv v1 has items (1)–(5)
-and no extinction bound uniform over a compact set of metrics; the route here is the roadmap's
-own: the uniform form of §7.2 item 2, passed to the limit through §5.3's convergence of surgery
-and stability.
+Routes (Bamler–Kleiner 2017, proof of Theorem 2.16; Bamler–Kleiner 2023, proof of Theorem 2.6): item
+1 from Kleiner–Lott, Proposition 5.31 (§4.3); item 2 from §4.4's finiteness of bad worldlines; item
+3 from the parameter-uniform form of §7.2 item 2 for the initial metric of `𝓜₀`, through §5.3's
+convergence of surgery (a compact domain with spherical boundary whose interior is a component of
+`𝓜_t` embeds in the time-`t` slice of a Ricci flow with surgery from `𝓜₀`, Bamler–Kleiner 2017,
+proof of Theorem 2.16(3)); item 4 with Hamilton's convergence theorem (RicciFlow §7.1) and the
+derivative bound of Bamler–Kleiner 2022, Lemma 8.1; item 5 by passing Perelman's monotone quantity
+`R_min V^{2/3}` and the thick–thin decomposition (§7.2 item 4) to the limit through Kleiner–Lott's
+convergence (§3.3), then §7.1's stability of hyperbolic metrics; item 6 from §7.2 items 3 and 5(c)
+passed to the singular flow (at the dense non-singular times of §4.4), the exclusion of the
+torus-fibred alternative for non-Haken Nil manifolds (Bamler–Kleiner 2023, Lemma 2.7), §5.3's weak
+stability for the continuity of `T`, and §7.1's almost-flat stability. Item 7, by a route that is
+the roadmap's own. For `h ∈ Met(M)` let `𝓜^h` be the singular Ricci flow of `(M, h)`, unique by
+§5.3, and `T_ext(h)` its extinction time. First, `T_ext(h) < ∞`: the parameter-uniform form of §7.2
+item 2 for the normalized rescaling of `h`, passed to the limit through §5.3's convergence of
+surgery. Second, `T_ext` is upper semicontinuous on `Met(M)`. Let `𝓜^h_T = ∅` and fix `r ≤ T⁻¹`
+smaller than the scale `r_{can,ε₀}(r_initial(M, h′), T)` of Bamler–Kleiner 2019, Lemma 3.27(a), for
+all `h′` near `h` (continuity of `r_initial`, §1.4). For `h′` close enough to `h` the identity of
+`M` is a `δ(𝓜^h, r)`-isometry (Definition 3.33), so it extends to an `r`-isometry `φ̂ : U → U′` from
+`𝓜^h` to `𝓜^{h′}` (§5.3, stability of singular Ricci flows). Since `φ̂` preserves time and `𝓜^h_T =
+∅`, `U′` misses `𝓜^{h′}_T`, so `ρ ≤ r` on `𝓜^{h′}_T` (Definition 3.34(1)); there the canonical
+neighbourhood assumption holds, so `R = ρ^{−2} ≥ r^{−2}` (§1.2); and §4.1's bound with the reaction
+term `(2/3) R²`, applied to the slab `𝓜^{h′}_{[T, ∞)}`, on which `R` is proper on bounded time
+intervals by §4.3's properness, makes `𝓜^{h′}` extinct by `T + (3/2) r²`. Third, a compact `K` is
+covered by finitely many such neighbourhoods, which gives `T_ext`. For irreducible `M` every step
+has a route; for reducible `M` the first step rests on the target of §7.2 item 2.
 
 **Checks.**
 - *`S³`.* For `𝓜₀ = S³` item 4 holds with `ω = 0`: filling discards every punctured `S³`, so
@@ -868,7 +909,8 @@ and stability.
   `H(ℝ)/H(ℤ)` is a torus bundle over the circle and is Haken, which is why item 6 assumes
   non-Haken.
 
-*Needs:* §§3.3, 4.3–4.4, 5.3, 7.1–7.2; RicciFlow §7.1; GeometricTopology §§8.2–8.3, 8.6.
+*Needs:* §§1.2, 1.4, 3.3, 4.1, 4.3–4.4, 5.3, 7.1–7.2; RicciFlow §7.1;
+GeometricTopology §§8.2–8.3, 8.6.
 
 ### Dependencies
 
@@ -908,9 +950,11 @@ This roadmap owns, for three-dimensional orientable flows unless said otherwise:
   uniqueness and properness of continuous families of singular Ricci flows (Layer 6);
 - stability of the Ricci flow near hyperbolic metrics in every dimension at least three and near
   almost flat metrics in every dimension, extinction and long-time behaviour of Ricci flow with
-  surgery (Perelman's extinction theorems, Bamler's finiteness of surgeries and geometric
-  behaviour, Kleiner and Lott's locally collapsed three-manifolds), and the long-time structure of
-  singular Ricci flows (Layer 7).
+  surgery (Perelman's extinction theorems, with Morgan and Tian's extinction argument beyond
+  simply connected data and its parameter-uniform form, Bamler's finiteness of surgeries and
+  geometric behaviour, Kleiner and Lott's locally collapsed three-manifolds), and the long-time
+  structure of singular Ricci flows, including the upper semicontinuity of the extinction time in
+  the initial metric (Layer 7).
 
 It does not own:
 
@@ -967,7 +1011,8 @@ classification of shrinking models and pointed compactness); Layer 5 (§5.1 neck
 canonical neighbourhoods of ancient solutions, §5.2 high-curvature canonical neighbourhoods and
 singular-time limits); Layer 6 (§6.1 standard solution, §6.2 metric surgery and its comparison
 maps); Layer 7 (§7.1 control schedules, §7.2 global surgery flows and local finiteness); Layer 8
-(component ancestry); Layers 9–11 (width and finite extinction for simply connected data); §12.1
+(component ancestry); Layers 9–11 (§9.5 least sphere area and its variation, §9.6 width,
+§§11.1–11.2 width comparison and finite extinction for simply connected data); §12.1
 (reconstruction from a finite surgery history).
 
 ### From TauCetiRoadmap.RiemannianGeometry
@@ -988,7 +1033,7 @@ Layer 3 (flows of vector fields, time-dependent flows), Layer 5 (integration of 
 
 - B. Kleiner and J. Lott, *Singular Ricci flows I*, Acta Math. 219 (2017), 65–134;
   [arXiv:1408.2271](https://arxiv.org/abs/1408.2271) (cited as Kleiner–Lott, arXiv v3 numbering:
-  Theorems 1.1, 1.3, 1.13, 2.5, 2.20, 4.1, 6.1, 7.1; Definitions 1.2, 1.6, 1.9, 1.11, 2.1, 2.19;
+  Theorems 1.1, 1.3, 1.13, 2.5, 2.20, 4.1, 6.1, 7.1; Definitions 1.2, 1.6, 1.9, 1.11, 1.12, 2.1, 2.19;
   Corollaries 1.7, 2.15, 6.2, 7.11; Lemmas 2.11, 2.12, 2.14, 2.16, 2.26, 3.1, 3.3, 5.1, 5.5, 5.7,
   5.23, 5.29, 6.3, 6.7, 6.10, 6.11, 6.13; Propositions 3.5, 3.11, 5.11, 5.30–5.32, 5.38, 5.39,
   6.5, 6.12; Appendix A.5, A.8, A.9 and (A.16); Appendices B and C).
@@ -999,8 +1044,8 @@ Layer 3 (flows of vector fields, time-dependent flows), Layer 5 (integration of 
 - R. H. Bamler and B. Kleiner, *Uniqueness and stability of Ricci flow through singularities*,
   Acta Math. 228 (2022), 1–215; [arXiv:1709.04122](https://arxiv.org/abs/1709.04122) (cited as
   Bamler–Kleiner 2022, arXiv v2 numbering: §§1.2–1.3, 4.1, Theorems 1.3, 1.5 with its Addendum,
-  1.7, 9.8, 13.1, C.4; Corollaries 1.4, 1.6; Definitions 5.1, 5.4–5.7, 6.1, 6.11, 6.18, 6.19, 6.21,
-  7.1, 7.2, 7.4, 7.5, A.1; Lemmas 6.3, 6.23, 8.1, 8.4, 13.2, A.14, A.15, A.18–A.23, A.27, B.1, C.1,
+  1.7, 9.8, 13.1, C.4; Corollaries 1.4, 1.6; Definitions 5.1, 5.4–5.7, 6.9, 6.11, 6.16, 6.18, 6.19, 6.21,
+  7.1, 7.2, 7.4, 7.5, A.1; Lemmas 6.23, 8.1, 8.4, 13.2, A.14, A.15, A.18–A.23, A.27, B.1, C.1,
   C.2; Propositions 9.1, 9.3, 10.1, 10.3, 11.1, 12.1, 12.3, 12.22, A.24, A.26, A.32, A.33, C.3).
 - R. H. Bamler and B. Kleiner, *Ricci flow and diffeomorphism groups of 3-manifolds*, J. Amer. Math.
   Soc. 36 (2023), 563–589; [arXiv:1712.06197](https://arxiv.org/abs/1712.06197) (cited as
@@ -1008,9 +1053,10 @@ Layer 3 (flows of vector fields, time-dependent flows), Layer 5 (integration of 
   2.14–2.16; §6 properties (i)–(iii)).
 - R. H. Bamler and B. Kleiner, *Ricci flow and contractibility of spaces of metrics*,
   [arXiv:1909.08710](https://arxiv.org/abs/1909.08710) (2019) (cited as Bamler–Kleiner 2019, arXiv
-  v1 numbering: §§2, 3.4, 3.5, 4.1–4.5; Definitions 3.15, 3.18, 3.24, 3.26, 3.34, 4.4, 4.10, 4.13, 4.16,
+  v1 numbering: §§2, 3.4, 3.5, 4.1–4.5; Definitions 3.15, 3.18, 3.24, 3.26, 3.33, 3.34, 4.4, 4.10, 4.13, 4.16,
   4.19, 4.26, 4.28, 4.30; Theorems 3.2, 3.3, 3.16, 3.17, 3.28–3.31, 4.1–4.3; Lemmas 3.4, 3.8, 3.20,
-  3.27, 3.32, 3.35, 4.6, 4.15, 4.20, 4.22, 4.27, 4.33–4.35, 4.38, 4.41; Corollaries 4.24, 4.37).
+  3.27, 3.32, 3.35, 4.6, 4.15, 4.20, 4.22, 4.27, 4.33–4.35, 4.38, 4.41; Corollaries 4.24, 4.37;
+  Remarks 4.8, 4.17).
 - R. H. Bamler and B. Kleiner, *Diffeomorphism groups of prime 3-manifolds*, J. reine angew. Math.
   (2024); [arXiv:2108.03302](https://arxiv.org/abs/2108.03302) (cited as Bamler–Kleiner 2023,
   arXiv v2 numbering: Theorems 2.6, 2.8; Lemmas 2.7, 2.9).
@@ -1041,11 +1087,11 @@ Layer 3 (flows of vector fields, time-dependent flows), Layer 5 (integration of 
   §6.1, §§7.1–7.4).
 - G. Perelman, *Finite extinction time for the solutions to the Ricci flow on certain
   three-manifolds*, [arXiv:math/0307245](https://arxiv.org/abs/math/0307245) (2003) (cited as
-  Perelman 2003b: Theorem 1.1, §§1.1–1.5).
+  Perelman 2003b: Theorem 1.1, Lemma 1.2, §§1.1–1.5).
 - T. H. Colding and W. P. Minicozzi II, *Estimates for the extinction time for the Ricci flow on
   certain 3-manifolds and a question of Perelman*, J. Amer. Math. Soc. 18 (2005), 561–569;
   [arXiv:math/0308090](https://arxiv.org/abs/math/0308090) (cited as Colding–Minicozzi 2005:
-  Theorem 1.1).
+  Theorem 1.1, Corollary 1.2).
 - B. Kleiner and J. Lott, *Notes on Perelman's papers*, Geom. Topol. 12 (2008), 2587–2855;
   [arXiv:math/0605667](https://arxiv.org/abs/math/0605667) (cited as Kleiner–Lott 2008: §§87–91,
   Proposition 90.1).
@@ -1054,4 +1100,6 @@ Layer 3 (flows of vector fields, time-dependent flows), Layer 5 (integration of 
 - R. L. Bryant, *Ricci flow solitons in dimension three with SO(3)-symmetries*, notes (2005),
   author's web page (existence and asymptotics of the Bryant soliton).
 - J. W. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Math. Monogr. 3,
-  Amer. Math. Soc. (2007), through Poincare3D.
+  Amer. Math. Soc. (2007); [arXiv:math/0607607](https://arxiv.org/abs/math/0607607) (cited as
+  Morgan–Tian: Chapter 18, §§2.4, 3.2; Theorem 18.1; Propositions 15.12, 18.7, 18.9, 18.18;
+  Lemmas 18.10, 18.11; Claims 18.8, 18.19, 18.20).

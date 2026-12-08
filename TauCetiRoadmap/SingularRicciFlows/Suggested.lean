@@ -5,7 +5,6 @@ import TauCeti.Geometry.Manifold.Riemannian.Pullback.Topology
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Metric
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
-import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional
 
 /-!
@@ -16,7 +15,7 @@ specification; discharging these statements finishes neither a layer nor the roa
 
 The carriers restate the RicciFlow roadmap's definitions in this namespace, over Tau Ceti's
 curvature API: smooth metrics `SmoothMetric` on a closed manifold, their Ricci tensor
-`metricRicci`, scalar curvature `metricScalar` and sectional curvature `metricSectional`, the
+`metricRicci` and sectional curvature `metricSectional`, the
 smooth metric-family predicate `IsSmoothMetricFamilyOn` and the Ricci flow predicate
 `IsRicciFlowOn`, with Tau Ceti's chart `C^∞` topology on
 metrics (`Bundle.ContMDiffRiemannianMetric.chartCInftyTopology`), constant rescaling
@@ -76,11 +75,6 @@ noncomputable def metricRicci (g : SmoothMetric I M) (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
   letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   (CovariantDerivative.leviCivitaConnection I M).ricciTensor x
-
-/-- The scalar curvature of `g` at `x`: the `g`-trace of `metricRicci g x`. -/
-noncomputable def metricScalar (g : SmoothMetric I M) (x : M) : ℝ :=
-  letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x
 
 /-- The sectional curvature of `g` at `x` on the plane spanned by `u` and `v`:
 `⟪R(u,v)v, u⟫ / det Gram(u,v)`, a junk value on linearly dependent pairs. -/
