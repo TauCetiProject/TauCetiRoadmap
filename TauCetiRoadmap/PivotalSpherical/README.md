@@ -528,6 +528,46 @@ objects. Lean:
 `CategoryTheory.Center.sphericalCategory`.
 
 
+
+### 11.6 Frobenius–Perron dimension of the fusion centre
+
+For a fusion category `C` over an algebraically closed field of
+characteristic zero, with the canonical centre structures and the
+finiteness/Hom-finiteness/simple-unit interfaces of §11.3, prove
+
+`frobeniusPerronGlobalDim k (Center C) = (frobeniusPerronGlobalDim k C)^2`.
+
+No pivotal, spherical or pseudo-unitary structure on `C` is assumed.
+Use `Semisimple/FrobeniusPerron.lean` for the actual FP character,
+object dimension, positivity, tensor multiplicativity and global dimension;
+do not infer this equality from §11.4 or assume the two dimensions coincide.
+
+Supply the actual comparison with the canonical half-braiding centre and
+its simple-class/Grothendieck-ring model. A proof through the regular
+module category over `C ⊠ C^rev` must explicitly supply the fusion Deligne
+FP-dimension product, the module-dual FP-dimension invariance in this
+setting, and the dual-category/centre equivalence. Those are named proof
+obligations to reuse or supply, not consequences of a type synonym.
+The module-dual suppliers may be shared with TensorMoritaAndCentres
+Layers 0–1; they must not depend on the factorizability theorem that
+consumes this formula. Keep the proof within the fusion specialization;
+this target does not assert a general nonsemisimple FP-dimension API.
+
+*Needs:* §11.3, the existing fusion FP APIs, and the explicit
+Deligne/dual-category comparisons used by the chosen proof.
+Source: EGNO, *Tensor Categories* (AMS 205, 2015), Theorem 7.16.6,
+with its general finite-tensor statement specialized to this setting.
+
+**Checks.** `Vec_k` gives 1; `Vec_G` in characteristic zero gives
+`FPdim C=|G|` and `FPdim Z(C)=|G|²`. A non-pseudo-unitary fusion category
+must not be assigned its categorical global dimension in place of FPdim.
+
+**Consumer.** BraidedFusionAndModularData §1.2: after proving full
+faithfulness of the canonical central functor, the FP-dimension comparison
+establishes essential surjectivity. This target does not itself prove
+Müger nondegeneracy or the full braided equivalence.
+
+
 ### Examples
 
 - `Vec(C₂)` over `ℂ`: `I δ_e = 2 δ_e` underlying, decomposing as `(e, +) ⊕ (e, −)`; the averaging
