@@ -257,7 +257,9 @@ IntegralRepresentationsOfGeneralLinearGroups §§7.1, 7.9): it states nothing of
 proof, but lists the statements, of earlier sections or of other roadmaps, and the paragraphs
 **In standard terms** that make the comparison. Such a section may carry an `*Origin:*` that
 describes the comparison, a `*Needs:*` line that names the statements it lists and a
-`*Proof route:*` that only names them. The umbrella of the family leaves these layers out, except
+`*Proof route:*` that only names them. CompositeThetaLiftsAndShortForms §6.1 also restates,
+before its list, three statements that make its comparison, as (a), (b) and a reading on lengths,
+each with the section that proves it. The umbrella of the family leaves these layers out, except
 for a section that a section of an earlier layer needs, with what it needs in turn.
 CrystallineRepresentationsAndKisinModules identifies its objects with the standard ones in the
 sections that study them, and its comparison layer gathers these identifications under the numbers
