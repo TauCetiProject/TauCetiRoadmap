@@ -145,10 +145,10 @@ target. The second is derived: `Suggested.lean` proves it from the first, on whi
   `Q` of polynomials over an ordered real closed field is realized at some point of `R` if and only
   if it is realized at a root of `C C′`, or it is the sign condition of the family at `+∞`, or the
   one at `−∞` (adapted from Basu–Pollack–Roy, Lemma 2.75, p. 67, which treats strict sign conditions
-  with `C` the product of all members, and from Cohen–Mahboubi, §6.2.1, p. 31, which treats a
-  conjunction of strict inequalities `Qᵢ > 0` and finds the witness at `±∞` or at a root of the
-  derivative of the product; neither source has zero members, equalities or the polynomial
-  `C C′`).
+  with `C` the product of all members, and from Cohen–Mahboubi, §6.2.1, formula (6.2), p. 31, a
+  conjunction of strict inequalities `Qᵢ > 0`, for which the witness is found at `±∞` or at a root
+  of the derivative of the product; neither statement has zero members, equalities or the
+  polynomial `C C′`).
 - **Tarski-query form** (`exists_sign_eval_eq_iff_tarskiQuery`): in the same statement the root
   clause is the positivity of the `τ`-entry of `TauCeti.SignDetermination.fullInverse` applied
   to the vector of Tarski queries `TaQ(∏ⱼ Qⱼ^{eⱼ}, C C′)`, `e : J → {0, 1, 2}`
