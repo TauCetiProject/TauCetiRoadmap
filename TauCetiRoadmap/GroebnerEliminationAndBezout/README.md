@@ -298,8 +298,9 @@ at `m` and `n` are the leading coefficients, and that of `f` does not vanish at 
 first alternative of 7.1 fails and the two specializations have a common root.
 
 **Checks.**
-- `f = x₀ y − 1`, `g = x₀ z − 1` in `x₀` over `K[y, z]`: `Res(f, g) = z − y`. At `a = (2, 2)` it
-  vanishes and `x₀ = 1/2` is a common root.
+- `f = x₀ y − 1`, `g = x₀ z − 1` in `x₀` over `K[y, z]`: `Res(f, g) = z − y`. In
+  characteristic other than `2`, at `a = (2, 2)` it vanishes and `x₀ = 1/2` is a common root; in
+  characteristic `2` the point `(2, 2)` is `(0, 0)`, the case of the next Check.
 - Negative control: at `a = (0, 0)` the resultant vanishes too, but `lc(f)(a) = lc(g)(a) = 0`,
   the first alternative of 7.1, and `f(x₀, a) = g(x₀, a) = −1` have no root.
 - If `f` and `g` have degree `0` in `x₀`, the resultant is `1` and the hypothesis fails.
@@ -332,8 +333,9 @@ are not both `0`), hence vanishes at `a`, and the corollary of 2.1 gives a commo
 §3.6, proof of Theorem 8, pp. 169–170). No Gröbner basis and no finiteness of `S` is needed.
 
 **Checks.**
-- `S = {x₀ y − 1, x₀ z − 1}`: the first elimination ideal is `(y − z)`; `(2, 2)` extends to
-  `x₀ = 1/2` (Cox–Little–O'Shea IVA, §3.1, p. 124).
+- `S = {x₀ y − 1, x₀ z − 1}`: the first elimination ideal is `(y − z)`; in characteristic
+  other than `2`, `(2, 2)` extends to `x₀ = 1/2` (Cox–Little–O'Shea IVA, §3.1, p. 124).
+  In characteristic `2` it is the point `(0, 0)` of the next Check.
 - Negative control (leading coefficients): `(0, 0)` lies in `V(y − z)`, the leading coefficients
   `y, z` vanish there, and it does not extend.
 - Negative control (algebraic closure): over `ℝ`, `S = {x₀² − y, x₀² − z}` has leading
@@ -608,9 +610,10 @@ the sum of the exponents, and conversely.
 - `I = (x² + y²)` over `ℂ`: `V(I) = {[1 : i], [1 : −i]}`, and no power of `(x, y)` lies in `I`.
 - Negative control: over `ℝ`, `(x² + y²)` has no real projective zero but Hilbert polynomial `2`,
   so the field must be algebraically closed.
-- `I = (x − 1)` in `k[x, y]`, not homogeneous: `x − 1` vanishes at `(1, 0)` and not at `(2, 0)`,
-  so the point `[1 : 0]` is not in `projectiveZeroLocus I`. Negative control: a definition that
-  evaluates at one chosen representative would give an answer depending on the choice.
+- `I = (x − 1)` in `k[x, y]`, not homogeneous: `x − 1` vanishes at `(1, 0)` and at no other
+  vector `(c, 0)` of the line, so the point `[1 : 0]` is not in `projectiveZeroLocus I`. Negative
+  control: over a field with more than two elements, a definition that evaluates at one chosen
+  representative would give an answer depending on the choice.
 - No variables: `ℙ` of the zero space is empty, `V(I) = ∅`, and `idealOfVars = ⊥` lies in `I`.
 
 ### 4.5 The dimension theorem
@@ -814,8 +817,8 @@ most `(D + 1) ^ (2 ^ N) + 1`, which is at most `(d + 2) ^ (3 ^ N)` for `N ≥ 1`
   most `3` generate an ideal whose reduced basis contains `z⁵ − y⁴ w`, of degree `5 > 3`; the
   bound `5⁸¹` allows it.
 - `S = ∅`: the reduced basis is empty.
-- Negative control: the degree of the reduced basis is not bounded by `d`, as the first Check
-  shows.
+- Negative control: the degree of the reduced basis is not bounded by `d`, as the Check on
+  `z⁵ − y⁴ w` shows.
 
 ### 5.4 Reduced bases of all ideals
 
@@ -1010,9 +1013,10 @@ form is a combination of `η` plus `∑ aᵢ gᵢ` with forms `aᵢ`, and subtra
 Koszul syzygy, and subtracting it lowers the degree. So `η` is a basis of `k[x] ⧸ (f)`.
 
 **Checks.**
-- Circle and ellipse `x² + y² − 1`, `x²/4 + y² − 1`: leading forms with finite quotient of
-  dimension `4`, and `dim k[x, y]/(f) = 4 = 2 · 2`; the zeros `(0, ±1)` have multiplicity `2`
-  each.
+- Circle and ellipse `x² + y² − 1`, `x²/4 + y² − 1`, in characteristic other than `2` and `3`:
+  leading forms with finite quotient of dimension `4`, and `dim k[x, y]/(f) = 4 = 2 · 2`; the
+  zeros `(0, ±1)` have multiplicity `2` each. In characteristic `3` the two equations are the
+  same one and the quotients are infinite-dimensional.
 - `(x + x², y)`: dimension `2 = 2 · 1`; `(x² + 1, y)` over `ℝ`: dimension `2`, no real zero.
 - `n = 0`: the quotient is `k`, of dimension `1`, the empty product.
 - A nonzero constant member: `(1, y²)` gives quotient `0` and product `0 · 2 = 0`.
@@ -1104,10 +1108,11 @@ length of `M` over `R` is its dimension over `k`.
 
 **Checks.**
 - `p = [1 : 2 : 3]` has chart index `0` and chart point `(2, 3)`.
-- `p = [0 : 2 : 4]` has chart index `1` and chart point `(0, 2)`.
+- In characteristic other than `2`, `p = [0 : 2 : 4]` has chart index `1` and chart point
+  `(0, 2)`.
 - `p = [0 : 0 : 1]` has chart index `2` and chart point `(0, 0)`.
-- Negative control: the last nonzero coordinate would give `[1 : 2 : 3]` the chart index `2`
-  and the chart point `(1/3, 2/3)`.
+- Negative control: in characteristic other than `3`, the last nonzero coordinate would give
+  `[1 : 2 : 3]` the chart index `2` and the chart point `(1/3, 2/3)`.
 - For the cubics `f`, `g` of the first Check of 6.5, over `ℚ`, the point `[1 : 1 : 1]` has
   multiplicity `3` in the chart `z = 1`, in the chart `x = 1`, and as a zero of `(f, g, ℓ − 1)` for
   `ℓ = x + y + z` at `(1/3, 1/3, 1/3)`.
@@ -1131,8 +1136,10 @@ length of `M` over `R` is its dimension over `k`.
   of the local quotient by the powers `𝔪, 𝔪², 𝔪³, 𝔪⁴, 𝔪⁵` of the maximal ideal have dimensions
   `1, 3, 4, 5, 5`, so the factors of the chain of the `𝔪ʲM` have dimensions `1, 2, 1, 1` over
   the residue field `ℚ`: the dimension is `5` and the length is `5`.
-- Comparison, two charts: the conic `x₁x₂ − x₀²` and the line `x₁ − x₂` at `[1 : 1 : 1]` give
-  dimension `1` and length `1` in the chart of index `0` and in the chart of index `2`.
+- Comparison, two charts, in characteristic other than `2`: the conic `x₁x₂ − x₀²` and the
+  line `x₁ − x₂` at `[1 : 1 : 1]` give dimension `1` and length `1` in the chart of index `0`
+  and in the chart of index `2`. In characteristic `2` the line is tangent to the conic at this
+  point, and the dimension and the length are `2` in both charts.
 - Negative control (a common component): `f = x₀x₂`, `g = x₀x₁` are not relatively prime. At
   `[0 : 0 : 1]` they give `x` and `x y`, the quotient is the local ring of `k[y]` at `0`, which
   is infinite-dimensional and of infinite length: `Module.finrank` gives the multiplicity `0`
@@ -1153,7 +1160,7 @@ Tau Ceti `MonomialOrder.finrank_map_weightedHomogeneousSubmodule`; Mathlib `IsRe
 - **The bound** (`ncard_projectiveZeroLocus_le_mul`): over any field, two relatively prime forms
   `f, g ∈ k[x, y, z]` of degrees `m, n` have finitely many projective common zeros, at most
   `m n` (Cox–Little–O'Shea IVA, §8.7, Theorem 7, p. 456, over `ℂ`; Fulton, §5.3, Corollary 3,
-  p. 58).
+  p. 58, over an algebraically closed field).
 - **Bézout's theorem** (`bezout_plane`): over an algebraically closed field, they have finitely
   many projective common zeros, each of multiplicity at least `1`, and the multiplicities sum to
   `m n` (Fulton, §5.3, Bézout's theorem, p. 57; Cox–Little–O'Shea IVA, §8.7, Theorem 10, p. 459,
@@ -1555,7 +1562,8 @@ their routes; they carry no Lean name.
 - T. W. Dubé, The structure of polynomial ideals and Gröbner bases, *SIAM J. Comput.* 19 (1990),
   750–773 (attribution of the method of 5.3; cited by title, no locator is used).
 - W. Fulton, *Algebraic Curves*, 2008 edition. Used: §3.3, Theorem 3, p. 37; §5.3, Bézout's
-  theorem and its proof, Steps 1–3, pp. 57–58, Corollary 3, p. 58.
+  theorem and its proof, Steps 1–3, pp. 57–58, Corollary 3, p. 58. The field of the book is
+  algebraically closed from Chapter 2 on (p. 17).
 - Y. Liang, Degree bounds for Gröbner bases of modules, arXiv:1905.07517v3 (2020). Used: the
   introduction, p. 1 (Dubé's bound); Corollary 38, p. 17; Corollary 42, p. 19.
 - J. von zur Gathen and J. Gerhard, *Modern Computer Algebra*, 3rd ed., Cambridge, 2013. Used:
