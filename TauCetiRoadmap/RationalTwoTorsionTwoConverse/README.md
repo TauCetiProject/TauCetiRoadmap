@@ -246,12 +246,12 @@ Let A be an elliptic curve over ℚ and K = ℚ(√k) a quadratic field. Prove
 
   s₂(A/K) = s₂(A) + s₂(A^(k)).
 
-Identify A^(k) with A over K and let c generate Gal(K/ℚ). Restriction from the two Selmer groups
-over ℚ to Sel_(2^∞)(A/K), and the maps the other way given by corestriction composed with 1 + c and
-1 − c, have composites equal to multiplication by 2 up to finite kernels and cokernels. They respect
-the local Kummer images at every place, so after rationalization they give the identity of coranks.
-No integral decomposition of the Selmer groups is claimed; for odd p the corresponding identity is
-SelmerIwasawaCohomology §4.28. When A has complex multiplication by an order in K, A^(k) is
+Identify A^(k) with the quadratic twist A^χ of AbelianSchemesAndArithmeticModuli §A6.34 for the
+character χ of K/ℚ (Tau Ceti `WeierstrassCurve.quadraticTwistOf`). The identity is then the corank
+statement of SelmerIwasawaCohomology §2.12b at p = 2: the isogenies between Res_(K/ℚ)A_K and A ×
+A^(k) have composites equal to multiplication by 2, so the maps they induce on 2^∞-Selmer groups
+have finite kernels and cokernels. No integral decomposition of the Selmer groups is claimed; for
+odd p the same section gives one. When A has complex multiplication by an order in K, A^(k) is
 isogenous to A over ℚ and the identity reads s₂(A/K) = 2s₂(A); CMRankZeroConverse §4.3 proves this
 doubling for every p. This is `hasTwoInfinitySelmerCorank_baseChange` in `Suggested.lean`. (OAI
 Lemma 2.2, p. 5, and Lemma 9.2, p. 76.)
@@ -262,8 +262,9 @@ Lemma 2.2, p. 5, and Lemma 9.2, p. 76.)
 - P = (i, 1 − i) lies on y² = x³ − x over ℚ(i) and 2P = (0, 0), so A(ℚ(i)) has a point of order four
   that A(ℚ) lacks, while s₂(A/ℚ(i)) = 0. The identity is about coranks, not torsion or dim Sel₂.
 
-*Needs:* statement: §0.1. Route: SelmerIwasawaCohomology §§2.12 and 4.26; Tau Ceti
-`WeierstrassCurve.quadraticTwistOf` and its base-change comparison
+*Needs:* statement: §0.1. Route: SelmerIwasawaCohomology §§2.12, 2.12b and 4.26;
+AbelianSchemesAndArithmeticModuli §A6.34; Tau Ceti `WeierstrassCurve.quadraticTwistOf` and its
+base-change comparison
 `WeierstrassCurve.exists_smul_quadraticTwist_baseChange_eq`.
 
 ### 0.6 Parameters, filters and root numbers
@@ -324,7 +325,8 @@ SelmerIwasawaCohomology §§2.11–2.12a supplies coranks, the p^∞ Selmer carr
 cofinitely generated 2-primary groups; ArithmeticStatisticsPartVI supplies the forward low-rank
 theorem and 2-parity; EllipticCurveModularity supplies continuation, root numbers and isogeny
 invariance of L(E,s); EffectiveClassNumbers §2.3 supplies the root numbers of coprime twists. The
-finite-level corank of §0.1 and the dyadic quadratic identity of §0.5 are built here.
+finite-level corank of §0.1 is built here; §0.5 is the elliptic case of SelmerIwasawaCohomology
+§2.12b at p = 2.
 
 ## Layer 1: Central values of quadratic twists
 
@@ -835,7 +837,7 @@ zero otherwise. Its inverse determinant line
 
 in the convention of SelmerIwasawaCohomology §3.14 with the determinant functor of
 PadicMeasuresIwasawaAlgebras §5.1, is free of rank one with a basis ω_C given by the chosen bases.
-The cohomology determinant over Q (gap:det-cohomology-trivialization) identifies 𝒟(C) ⊗ Q with
+The cohomology determinant over Q (PadicMeasuresIwasawaAlgebras §5.1a) identifies 𝒟(C) ⊗ Q with
 H¹(C ⊗ Q) ⊗ H²(C ⊗ Q)^∨. For α ∈ H¹(C ⊗ Q) and φ ∈ H²(C ⊗ Q)^∨ define the class-dual coordinate
 u_C(α, φ) ∈ Q by α ⊗ φ = u_C(α, φ)·ω_C. For a cycle z ∈ C¹ ⊗ Q and a functional λ on C² ⊗ Q with
 λ ∘ d = 0 write u_C(z, λ). (OAI §5, p. 29, and §5.1, pp. 33–34.)
@@ -910,7 +912,7 @@ summand of the integral complexes lies in 𝒟(C_str) and is common to both side
   enters both coordinates, and the divisibility of w₀ enters neither.
 
 *Needs:* statement: SelmerIwasawaCohomology §3.14; PadicMeasuresIwasawaAlgebras §5.1 (`detLine`,
-`detLine_quasiIso`, `detLine_acyclic`, `detLine_cone`); gap:det-cohomology-trivialization; Mathlib
+`detLine_quasiIso`, `detLine_acyclic`, `detLine_cone`) and §5.1a (`detLine_cohomology`); Mathlib
 `CochainComplex.mappingCone`. Route: the same, with Mathlib `exteriorPower` for det F and det S.
 
 ### 2.8 Choosing an evaluation of rank two
@@ -1136,13 +1138,13 @@ claim. Only the constant coefficient of d_x is tested, whatever its negative par
 Layer 2 uses no earlier layer. It takes the ring 𝒪_ℰ from
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.1; determinant lines, cone presentations,
 quasi-isomorphism invariance, acyclic trivializations and base change from
-PadicMeasuresIwasawaAlgebras §5.1, with the cohomology determinant requested as
-gap:det-cohomology-trivialization; the inverse-determinant convention from SelmerIwasawaCohomology
-§3.14; finite germ evaluation from DeformationAndDerivedPatchingAlgebra §8.1; and flat continuous
-cochains from ArithmeticGaloisDuality §D7.3. From Tau Ceti it uses group-ring characters and local
-group rings, contractions with the basic perturbation lemma, and the height-one localizations of
-power-series rings; from Mathlib, Chevalley–Warning, Lucas's theorem, Goursat's lemma, polar forms,
-adjugates, Smith normal form, ultrafilters and discrete valuation rings.
+PadicMeasuresIwasawaAlgebras §5.1, with the cohomology determinant from §5.1a; the
+inverse-determinant convention from SelmerIwasawaCohomology §3.14; finite germ evaluation from
+DeformationAndDerivedPatchingAlgebra §8.1; and flat continuous cochains from ArithmeticGaloisDuality
+§D7.3. From Tau Ceti it uses group-ring characters and local group rings, contractions with the
+basic perturbation lemma, and the height-one localizations of power-series rings; from Mathlib,
+Chevalley–Warning, Lucas's theorem, Goursat's lemma, polar forms, adjugates, Smith normal form,
+ultrafilters and discrete valuation rings.
 
 ## Layer 3: Graph symbols and the address theorem
 
@@ -2419,7 +2421,7 @@ E^(c₂)(ℚ₂)[2^∞]; so the module is torsion and t does not divide its char
 
 Localization: H¹(C_(j,x)) = H¹(C_x), because every finite place has infinite decomposition group in
 ℚ_∞ (SelmerIwasawaCohomology §3.15, *Universal norms and the tower limit in degree one*). In degree
-two use the exact triangle of gap:jstar-localization-triangle, whose third vertex at an odd q ∈ S_F
+two use the exact triangle of SelmerIwasawaCohomology §3.15a, whose third vertex at an odd q ∈ S_F
 is the two-term complex W_(q,x) ⊗ Λ[1/2] → W_(q,x) ⊗ Λ[1/2] given by 1 − Fr_q in degrees one and
 two. Since D_(q,x) ≠ 0, this block has no H¹, and its H² has length v_𝔭(D_(q,x)) at 𝔭. Hence length
 H²(C_x)\_𝔭 ≤ length H²(C_(j,x))\_𝔭 + ∑\_(q∈S_F, q odd) v_𝔭(D_(q,x)).
@@ -2469,7 +2471,7 @@ height-one primes other than (2) lies in Λ[1/2]. Then §2.2 applies to u ∈ �
 5.1; PadicMeasuresIwasawaAlgebras §§4.6, 5.1; route: KatoEulerSystems §§4.1, 4.2, 4.4, 4.6, 4.7,
 5.1, 5.3, 7.1, 7.2; ModularIwasawaMainConjecturesPartII §§8.6–8.7;
 NoncommutativeAndEquivariantIwasawa §4.0; SelmerIwasawaCohomology §§3.3, 3.7, 3.14, 3.15 and
-gap:jstar-localization-triangle; ArithmeticGaloisDuality §R02.4.2; PadicMeasuresIwasawaAlgebras
+3.15a; ArithmeticGaloisDuality §R02.4.2; PadicMeasuresIwasawaAlgebras
 §4.3; Tau Ceti `TauCeti.completedGroupAlgebra.dyadicCoordinate`; Mathlib
 `PowerSeries.exists_isWeierstrassFactorization`.
 
@@ -2604,7 +2606,7 @@ interpolation, structure and bounds come from KatoEulerSystems §§2.0, 3.3, 4.1
 §§8.6–8.7, and the open image from NoncommutativeAndEquivariantIwasawa §4.0. Galois cohomology at 2
 with the real place comes from ArithmeticGaloisDuality (R02.3–R02.4, D7.1–D7.7),
 NoncommutativeAndEquivariantIwasawa §F.3 and SelmerIwasawaCohomology (§§2.12–2.12a, 3.1–3.3, 3.7,
-3.14–3.15, 4.26, with gap:jstar-localization-triangle); the tower and class groups from
+3.14–3.15a, 4.26); the tower and class groups from
 IntegralIwasawaTheory §§0.1–0.3 and 3.1; Iwasawa algebra and determinants from
 PadicMeasuresIwasawaAlgebras §§4.3, 4.6, 5.1–5.2; the dual exponential from PadicHodgeRegulators
 §1.4. Layer 8 consumes §5.6, and Layer 9 consumes §§5.6, 5.7.
@@ -2817,7 +2819,7 @@ choices and on d. (OAI Lemma 4.8, pp. 23–24.)
 
 A proof route: reduce to 𝔽₂⟦t⟧, where χ_h is trivial. Over Ω the full local complexes at the active
 places and their unramified subcomplexes are acyclic (§6.3), so the full condition there may be
-replaced by the unramified one, and gap:unramified-change-of-support removes the active places from
+replaced by the unramified one, and SelmerIwasawaCohomology §3.15b removes the active places from
 the support; this comparison is made at each Artin stage before the limit. The remaining complex has
 support 2N, r_i and I, and its Ω-dimensions are bounded by its residual dimensions at t = 0 (a
 minimal model over 𝔽₂⟦t⟧). For those, with F_E = ℚ(E[2]) as in the Conventions, KF_E/F_E is at most
@@ -2832,7 +2834,7 @@ for KF_E, E[2] is trivial over KF_E, and inflation–restriction bounds residual
 - The bound concerns ranks only: [𝒪 --2^n--> 𝒪] has total rank two for every n and torsion of length
   n, so no bound on torsion lengths follows from it.
 
-*Needs:* statement: §§4.3, 6.2, 6.3. Route: §2.4; gap:unramified-change-of-support;
+*Needs:* statement: §§4.3, 6.2, 6.3. Route: §2.4; SelmerIwasawaCohomology §3.15b;
 ArithmeticGaloisDuality §§R02.2.2, R02.3.3, R02.4.4; ProfiniteProPGroups Layer 3.
 
 ### 6.5 Evaluating limit classes on the product of Galois groups
@@ -3049,8 +3051,8 @@ Layer 0 supplies parameters, weights, the forward low-rank theorem and the quadr
 outer discrete valuation ring (§§2.4–2.6); §§4.2, 4.3 supply the Kummer condition and the Selmer
 complexes. ArithmeticGaloisDuality supplies derived local and global duality with local conditions
 and the finiteness, Kummer and Euler-characteristic inputs; SelmerIwasawaCohomology supplies Selmer
-complexes as mapping fibres, condition-change triangles and Kummer annihilators, with
-gap:unramified-change-of-support requested from it. GrossZagierAndArithmeticHeights and
+complexes as mapping fibres, condition-change triangles, the unramified change of support and
+Kummer annihilators. GrossZagierAndArithmeticHeights and
 HeegnerPointEulerSystems supply the Heegner points and the input of §6.1, ClassFieldTheory and
 ImaginaryQuadraticClassNumber the ring class fields, NoncommutativeAndEquivariantIwasawa and
 AdelicImagesAndModularCurves the 2-adic images, and Chebotarev the prime realizations.
@@ -3113,7 +3115,7 @@ when v₂(ℓ + 1) ≥ a + 1, so the new finite coordinate vanishes modulo 2^a; 
 E[2^i] with a − i ≥ e_E removes the torsion ambiguity. A new switch extends the same stage diagrams
 and ultrafilter (§6.10). These local formulas agree with the computation behind Howard 2004,
 Proposition 1.7.4, whose odd-p global hypotheses are not used. The identification of C_I with the
-complex that has ℓ in its support with the condition U_fin is gap:unramified-change-of-support.
+complex that has ℓ in its support with the condition U_fin is SelmerIwasawaCohomology §3.15b.
 
 Its API is:
 
@@ -3143,7 +3145,7 @@ Its API is:
 PadicMeasuresIwasawaAlgebras §5.1. Route: HeegnerPointEulerSystems §§0.4, 0.6, 2.2, 2.6;
 EulerSystemsAndKolyvaginSystems §§3.1, 3.5; ProfiniteCohomology Layer 7;
 NeronModelsAndSemistableAbelianVarieties §§1.10, 2.2, 6.4b; ReductiveGroupsPartII §RG2.3.7;
-gap:unramified-change-of-support.
+SelmerIwasawaCohomology §3.15b.
 
 ### 7.2 Integrality of the coordinate away from (2)
 
@@ -3240,14 +3242,14 @@ C_E does not depend on K, h, ω(h) or the moving character. (OAI Proposition 5.1
 
 A proof route for 1: A_h(ℚ) = E^(h)(K), Sha(A_h/ℚ) ≅ Sha(E^(h)/K), and there are isogenies A_h ⇄ B_h
 whose composites are multiplication by 2 (AbelianSchemesAndArithmeticModuli §A6.34 and
-gap:quadratic-abelian-sha). Apply ArithmeticStatisticsPartVI, "Selmer isogeny quotient", built on
-HeightsRationalPointsAndObstructions §3.18c, to A_h → B_h at the prime 2; the 2-primary parts of Sha
-are finite on both sides (§6.1), so the reduced 2-primary quotients are the full 2-primary groups.
-The terms Q(φ) and Q(φ^∨) are at most 2, both sides having rank one; the torsion ratios are bounded
-by §6.6 (4), and the real and dyadic factors by the degree. At primes split in K, which include
-those dividing 2Nh, A_h ≅ B_h over ℚ_p and the Tamagawa numbers agree; at an odd p | k, §4.5 gives
-c_p(B_h) = c_p(E^(hk)) = 2^(t_p) and c_p(A_h) = 1, with unit differential factors since p is odd; at
-other odd primes both have good reduction.
+SelmerIwasawaCohomology §2.12b). Apply ArithmeticStatisticsPartVI, "Selmer isogeny quotient", built
+on HeightsRationalPointsAndObstructions §3.18c, to A_h → B_h at the prime 2; the 2-primary parts of
+Sha are finite on both sides (§6.1), so the reduced 2-primary quotients are the full 2-primary
+groups. The terms Q(φ) and Q(φ^∨) are at most 2, both sides having rank one; the torsion ratios are
+bounded by §6.6 (4), and the real and dyadic factors by the degree. At primes split in K, which
+include those dividing 2Nh, A_h ≅ B_h over ℚ_p and the Tamagawa numbers agree; at an odd p | k, §4.5
+gives c_p(B_h) = c_p(E^(hk)) = 2^(t_p) and c_p(A_h) = 1, with unit differential factors since p is
+odd; at other odd primes both have good reduction.
 
 A proof route for 2: at stage i the split trace relation Tr_(H_(c r_i)/H_c) y_(c r_i) = (a_(r_i) −
 σ_(𝔯_i) − σ_(𝔯̄_i))y_c (HeegnerPointEulerSystems §2.3) shows that at t = 0 the class P_∅ is m_E·β_i
@@ -3272,9 +3274,9 @@ amount bounded in terms of E. Substitute item 1, Σ_(p | k) t_p ≤ 2ω(k) and 2
   with j_1 the index of y_K in E(K).
 
 *Needs:* statement: §§0.7, 2.10, 6.1, 7.1, 7.2. Route: §§4.2, 4.3, 4.5, 6.2, 6.6;
-HeegnerPointEulerSystems §2.3; AbelianSchemesAndArithmeticModuli §A6.34; gap:quadratic-abelian-sha;
-ArithmeticStatisticsPartVI, "Selmer isogeny quotient"; HeightsRationalPointsAndObstructions §3.18c;
-SelmerIwasawaCohomology §2.12a.
+HeegnerPointEulerSystems §2.3; AbelianSchemesAndArithmeticModuli §A6.34; SelmerIwasawaCohomology
+§2.12b; ArithmeticStatisticsPartVI, "Selmer isogeny quotient"; HeightsRationalPointsAndObstructions
+§3.18c; SelmerIwasawaCohomology §2.12a.
 
 ### 7.5 The universal relaxed class and unused primes
 
@@ -3303,13 +3305,13 @@ Lemma 5.11 and the construction before it, pp. 42–43.)
 
 A proof route: when q is unused at x, the split trace relation (HeegnerPointEulerSystems §2.3)
 multiplies the class by e_(q,x), the functional, being its dual, is multiplied by e_(q,x) as well,
-and the condition-change triangle (SelmerIwasawaCohomology §2.23) with
-gap:unramified-change-of-support inserts the singular local complexes at the two places above q,
-whose determinants are the two factors of l_(q,x); orientation conventions change only units. Modulo
-the maximal ideal (2, augmentation) of 𝒪[G], θ_q becomes (1 + t)^m with m odd, transcendental over
-𝔽₂; modulo 2, det(1 − q^(−1)θ Fr_q | T) ≡ 1 + a_qθ + θ², and (1 + a_qθ + θ²)(1 + a_qθ^(−1) +
-θ^(−2)) = (a_q + θ + θ^(−1))², so l_q ≡ e_q² mod 2 and both are units. Each factor of η evaluates at
-x to l_(q,x)/e_(q,x)² when λ_q(x) = 0 and to 1 when λ_q(x) = 1.
+and the condition-change triangle (SelmerIwasawaCohomology §2.23) with the unramified change of
+support of its §3.15b inserts the singular local complexes at the two places above q, whose
+determinants are the two factors of l_(q,x); orientation conventions change only units. Modulo the
+maximal ideal (2, augmentation) of 𝒪[G], θ_q becomes (1 + t)^m with m odd, transcendental over 𝔽₂;
+modulo 2, det(1 − q^(−1)θ Fr_q | T) ≡ 1 + a_qθ + θ², and (1 + a_qθ + θ²)(1 + a_qθ^(−1) + θ^(−2)) =
+(a_q + θ + θ^(−1))², so l_q ≡ e_q² mod 2 and both are units. Each factor of η evaluates at x to
+l_(q,x)/e_(q,x)² when λ_q(x) = 0 and to 1 when λ_q(x) = 1.
 
 **Checks.**
 
@@ -3320,7 +3322,7 @@ x to l_(q,x)/e_(q,x)² when λ_q(x) = 0 and to 1 when λ_q(x) = 1.
   l_q/e_q² − 1 ∈ 2𝒪[G].
 
 *Needs:* statement: §§2.1, 6.1–6.3, 7.1. Route: HeegnerPointEulerSystems §2.3;
-SelmerIwasawaCohomology §§2.23, 3.14; gap:unramified-change-of-support.
+SelmerIwasawaCohomology §§2.23, 3.14 and 3.15b.
 
 ### 7.6 A clearing factor bounded on the family
 
@@ -3333,8 +3335,8 @@ character. (OAI Proposition 5.14, p. 45.)
 
 A proof route: at augmentation the localization triangles present C_rel as the base complex C_base
 (h = 1, Kummer at 2N, full at r_i) extended by the singular local blocks of the places above the q ∈
-Q in degrees one and two, with upper triangular differential (SelmerIwasawaCohomology §2.23 and
-gap:unramified-change-of-support); this graded model lifts over Λ[G] by splitting disks over the
+Q in degrees one and two, with upper triangular differential (SelmerIwasawaCohomology §§2.23 and
+3.15b); this graded model lifts over Λ[G] by splitting disks over the
 local augmentation ring and lifting invertible basis changes. The block of q has determinant
 l_(q,0), of residual t-order at most 4: at each of its two places the residual polynomial 1 + a_qθ +
 θ² has t-order 0 when a_q is odd and 2 when a_q is even, since θ ≡ (1 + t)^m with m odd. Eliminate
@@ -3351,7 +3353,7 @@ Apply §2.12, with η and the inverse of the eliminated block determinant in the
   odd exponent.
 
 *Needs:* statement: §§2.11, 2.12, 7.5. Route: §§4.3, 6.2, 6.5, 6.6; SelmerIwasawaCohomology §§2.12a,
-2.23; gap:unramified-change-of-support.
+2.23 and 3.15b.
 
 ### 7.7 Verifying the hypotheses for all ring-class instances
 
@@ -3454,9 +3456,9 @@ terminal minor, derived specialization, Laurent elimination, clearing and binary
 point relations, derivative operators and descent; NeronModelsAndSemistableAbelianVarieties,
 ReductiveGroupsPartII and AbelianSchemesAndArithmeticModuli the Néron, Lang and Weil-restriction
 inputs; ArithmeticStatisticsPartVI and HeightsRationalPointsAndObstructions the isogeny invariance
-of the BSD quotient; GrossZagierAndArithmeticHeights the Gross–Zagier formula at the base. The
-requests gap:quadratic-abelian-sha and gap:unramified-change-of-support are addressed to
-SelmerIwasawaCohomology.
+of the BSD quotient; GrossZagierAndArithmeticHeights the Gross–Zagier formula at the base.
+SelmerIwasawaCohomology supplies the Weil-restriction comparisons of §2.12b and the unramified
+change of support of §3.15b.
 
 ## Layer 8: Coefficient systems of weight 3/2
 
@@ -3495,36 +3497,37 @@ v(L_\*(h)) ≥ 2w(h) + s(h) − C for every parameter h on the filter with L(E^(
 on S itself, and M_ev, η and g depend only on E, the filter and D₀. (OAI Proposition 7.1, p. 53;
 proof pp. 54–55.)
 
-A proof route: OAI pp. 54–55. Existence: L(E^(σD₀), 1) ≠ 0, so gap:waldspurger-packet-existence,
+A proof route: OAI pp. 54–55. Existence: L(E^(σD₀), 1) ≠ 0, so HalfIntegralWeightModularForms §5.6b,
 applied to the newform F of E^(−σ) with t = D₀, gives a genuine cuspidal automorphic representation
 of Mp₂(𝔸), holomorphic of weight 3/2 at ∞, in the Waldspurger packet of π_F ⊗ χ₋₄ relative to the
 additive character 𝐞 fixed there, with a nonzero 𝐞_(D₀)-Whittaker functional. Since χ₋₄ is the
 character of ℚ(√−1), π_F ⊗ χ₋₄ is the representation of E^(σ), so its coefficient at D tests the
-twist of E^(σ) by χ_D, which is E^(σD). Take
-spherical vectors outside S and the holomorphic weight-3/2 vector at ∞. At p ∈ S, project a vector
-with nonzero D₀-functional to additive frequency D₀ under a large compact upper-unipotent group,
-then onto the isotypic part of a unit character of 2-power order that agrees with the forced action
-of −1 (OAI p. 54); the neighbourhoods of 1 and −1 contribute with the same sign, so the functional
-stays nonzero. MetaplecticAutomorphicForms §7.49 turns this vector into a classical form of level
-supported on S with character ψ of 2-power order; set η = ψχ_(−σ). Restrict the coefficients to the
-filter by a combination of twists by quadratic characters of conductor dividing 8∏_(p ∈ S)p and by
-principal characters (gap:half-integral-twist); this commutes with T(p²) for p ∉ S and fixes a(D₀).
-Shimura's formula (HalfIntegralWeightModularForms §1.1) gives the recurrence, using (ψ/η)(p)(−n/p) =
-(σn/p). Orthogonality to unary theta series is automatic: T(p²) is normal, its eigenvalue on a unary
-theta series of character ψ′ is ψ′(p)(1 + p) (HalfIntegralWeightModularForms §4.5), and |a_p(E)| ≤
-2√p < p + 1 (EllipticCurves Layer 3).
+twist of E^(σ) by χ_D, which is E^(σD). Take spherical vectors outside S and the holomorphic
+weight-3/2 vector at ∞. At p ∈ S, project a vector with nonzero D₀-functional to additive frequency
+D₀ under a large compact upper-unipotent group, then onto the isotypic part of a unit character of
+2-power order that agrees with the forced action of −1 (OAI p. 54); the neighbourhoods of 1 and −1
+contribute with the same sign, so the functional stays nonzero. MetaplecticAutomorphicForms §7.49
+turns this vector into a classical form of level supported on S with character ψ of 2-power order;
+set η = ψχ_(−σ). Restrict the coefficients to the filter by a combination of twists by quadratic
+characters of conductor dividing 8∏_(p ∈ S)p and by principal characters
+(HalfIntegralWeightModularForms §4.8); this commutes with T(p²) for p ∉ S and fixes a(D₀). Shimura's
+formula (HalfIntegralWeightModularForms §1.1) gives the recurrence, using (ψ/η)(p)(−n/p) = (σn/p).
+Orthogonality to unary theta series is automatic: T(p²) is normal, its eigenvalue on a unary theta
+series of character ψ′ is ψ′(p)(1 + p) (HalfIntegralWeightModularForms §4.5), and |a_p(E)| ≤ 2√p <
+p + 1 (EllipticCurves Layer 3).
 
 Proportionality: let V be the space of forms in S_(3/2)(M_ev, ψ) satisfying the first two
 conditions. Since D/D₀ is a square in ℚ_p for every p | M_ev, the ratio identity with character
-(gap:waldspurger-ratio-character) gives a_h(D)² = ψ(D/D₀)·(L_\*(σD)/L_*(σD₀))·a_h(D₀)² for every h ∈
-V. Two linear functionals with proportional squares are proportional, so a_h(D) = ξ_D·a_h(D₀) on V
-for one scalar ξ_D. Algebraicity: V has a basis with algebraic coefficients
+(HalfIntegralWeightModularForms §5.6a) gives a_h(D)² = ψ(D/D₀)·(L_\*(σD)/L_*(σD₀))·a_h(D₀)² for
+every h ∈ V. Two linear functionals with proportional squares are proportional, so a_h(D) =
+ξ_D·a_h(D₀) on V for one scalar ξ_D. Algebraicity: V has a basis with algebraic coefficients
 (HalfIntegralWeightModularForms §4.7; the filter conditions are rational), so g may be taken
 algebraic. Descent: for γ ∈ Aut(ℂ) acting on 2-power roots of unity by ζ ↦ ζ^e with e odd, put ν =
 η^((e−1)/2). Then g^γ, with conjugated coefficients, and g ⊗ ν both lie in a space of the same kind
-with character ψ^e = ψν² and eigenvalues η(p)^e a_p(E) = ν(p)²η(p)a_p(E), at a level still supported
-on S. Proportionality there gives γ(ξ_D) = ν(D/D₀)ξ_D = z_D^(e−1)ξ_D, while γ(z_D) = z_D^e, so
-ξ_D/z_D is rational. Finally ψ(D/D₀) = z_D², which gives the displayed square identity.
+(HalfIntegralWeightModularForms §§4.8–4.9) with character ψ^e = ψν² and eigenvalues η(p)^e a_p(E) =
+ν(p)²η(p)a_p(E), at a level still supported on S. Proportionality there gives γ(ξ_D) = ν(D/D₀)ξ_D =
+z_D^(e−1)ξ_D, while γ(z_D) = z_D^e, so ξ_D/z_D is rational. Finally ψ(D/D₀) = z_D², which gives the
+displayed square identity.
 
 **Checks.**
 
@@ -3534,18 +3537,13 @@ on S. Proportionality there gives γ(ξ_D) = ν(D/D₀)ξ_D = z_D^(e−1)ξ_D, w
   filter η is odd. Taking η = ψ would put (−n/p) in place of (σn/p) in the recurrence when σ = 1,
   which is the recurrence of the opposite sign family.
 - At D = D₀, y_D = 1 and z_D = 1, and both sides of the square identity equal 1.
-- The packet of gap:waldspurger-packet-existence is that of π_F ⊗ χ₋₄, not π_F. Take F the newform
-  of 37a, y² + y = x³ − x, and t = 1. Its root number is −1 (a₃₇ = −1), so L(F, 1) = 0, while F ⊗
-  χ₋₄ has root number χ₋₄(−37)·(−1) = +1 and L(F ⊗ χ₋₄, 1) ≈ 2.4514 (from the first 400
-  coefficients). So the hypothesis of the request holds at t = 1, but by the normalization no
-  automorphic member of the packet of π_F has a nonzero 𝐞₁-Whittaker functional: with π_F in place of
-  π_F ⊗ χ₋₄ the request would be false.
+- The packet of HalfIntegralWeightModularForms §5.6b is that of π_F ⊗ χ₋₄, not π_F; its Checks
+  show at 37a with t = 1 that with π_F the statement would be false. Here the twist by χ₋₄ is what
+  makes the coefficient at D test E^(σD) rather than E^(−σD).
 
 *Needs:* statement: HalfIntegralWeightModularForms §§0.3–0.4, 1.1 and 4.5–4.6;
-EllipticCurveModularity R29.5; Conventions (L_*, w, s); route: gap:waldspurger-packet-existence and
-gap:waldspurger-ratio-character; gap:half-integral-twist and gap:half-integral-conjugation;
-MetaplecticAutomorphicForms §7.49; HalfIntegralWeightModularForms §§1.1, 4.5 and 4.7; EllipticCurves
-Layer 3.
+EllipticCurveModularity R29.5; Conventions (L_*, w, s); route: HalfIntegralWeightModularForms §§1.1,
+4.5, 4.7–4.9 and 5.6a–5.6b; MetaplecticAutomorphicForms §7.49; EllipticCurves Layer 3.
 
 ### 8.2 Kummer detection
 
@@ -3783,7 +3781,7 @@ Hecke relation is the neighbour count in M₂(ℤ_p) of OAI p. 59: neighbours co
 𝔽_p², a primitive nilpotent reduction has one invariant line, a nonzero reduction of norm n has 1 +
 (−n/p), and the weights are the Brandt neighbours (QuaternionArithmetic §7.1) with eigenvalue a_p(E)
 from 8.3. Scaling at the support contributes η_B(p), and the norm of a neighbour contributes
-χ_(h_\*)(p). Extraction is U(|h_*|) (gap:half-integral-U).
+χ_(h_\*)(p). Extraction is U(|h_*|) (HalfIntegralWeightModularForms §4.8).
 
 Weighted comparison: the x with Q(x) = |h_\*|D and f(z^(−1)xz) ≠ 0 are the images of √(Dh_\*) under
 optimal embeddings O_(K_D) → R_z; the 2-adic condition is integrality of (1 + √(Dh_\*))/2. Fix one
@@ -3807,10 +3805,9 @@ elements, and the factor is c₀·(1/2)·2^(ω(N)+1).
 - (|h_\*|/ℓ) = (−1/ℓ)(h_*/ℓ) = (−1)(−1) = 1, so the support condition of f_ℓ forces (D/ℓ) = 1 for
   extracted squarefree indices.
 
-*Needs:* statement: §§8.2, 8.3; HalfIntegralWeightModularForms §§0.3–0.4 and 1.1;
-gap:half-integral-U; route: MetaplecticAutomorphicForms §§2.2, 2.5, 4.4–4.5, 5.1, 7.1 and 7.49;
-HalfIntegralWeightModularForms §2.2; QuaternionArithmetic §§1.8, 3.5, 6.1–6.4 and 7.1;
-GrossZagierAndArithmeticHeights §0.12.
+*Needs:* statement: §§8.2, 8.3; HalfIntegralWeightModularForms §§0.3–0.4, 1.1 and 4.8; route:
+MetaplecticAutomorphicForms §§2.2, 2.5, 4.4–4.5, 5.1, 7.1 and 7.49; HalfIntegralWeightModularForms
+§2.2; QuaternionArithmetic §§1.8, 3.5, 6.1–6.4 and 7.1; GrossZagierAndArithmeticHeights §0.12.
 
 ### 8.5 Coefficients of the odd form and Heegner indices
 
@@ -3904,7 +3901,7 @@ primes outside S_src let w(U) = Σ_(p ∈ U) t_p/2, and put
   B_U = 2^(−⌈δ + w(U)⌉)·∏_(p ∈ U)(U(p) − η(p)V(p))g,  e_U = ⌈δ + w(U)⌉ − δ − w(U) ∈ {0, 1/2}.
 
 U is matching if e_U = 0 and opposite if e_U = 1/2. B_U lies in M_(3/2) at level multiplied by ∏\_(p
-∈ U) p with character ψ_U = ψ∏\_(p ∈ U)(p/·) (gap:half-integral-U, gap:half-integral-V). Write each n
+∈ U) p with character ψ_U = ψ∏\_(p ∈ U)(p/·) (HalfIntegralWeightModularForms §4.8). Write each n
 ≥ 1 uniquely as n = J·r·m², with J a product of primes of U and r squarefree prime to U, and put D =
 r·∏_(p ∈ U, p ∤ J) p. Prove:
 
@@ -3948,9 +3945,8 @@ series of HalfIntegralWeightModularForms §4.1.
 - For matching U, J = 1 and r = 1, the bound gives only v ≥ 0; these are exactly the coefficients
   that Θ₁ removes.
 
-*Needs:* statement: §§8.1, 8.4 and 8.6; HalfIntegralWeightModularForms §§1.1 and 4.1;
-gap:half-integral-U and gap:half-integral-V; Conventions (t_p, split and simple primes); route: the
-recurrences of §§8.1 and 8.4; §8.6.
+*Needs:* statement: §§8.1, 8.4 and 8.6; HalfIntegralWeightModularForms §§1.1, 4.1 and 4.8;
+Conventions (t_p, split and simple primes); route: the recurrences of §§8.1 and 8.4; §8.6.
 
 ### 8.8 Galois traces on the space of coefficient forms
 
@@ -4086,10 +4082,10 @@ is b·#E(𝔽_q)/2. Adding the two primes one at a time reduces arbitrary labels
 Layer 8 uses 1.3 to choose h_* and D_w, takes D₀ as given in 8.1, uses item 5.6 for the even lower
 bound, and states the conclusion of item 9.5 as an explicit hypothesis in 8.6–8.10.
 HalfIntegralWeightModularForms supplies the carriers, T(p²), unary theta series, the Shimura
-decomposition and fields of definition, and receives gap:waldspurger-packet-existence,
-gap:waldspurger-ratio-character, gap:half-integral-twist, gap:half-integral-U, gap:half-integral-V
-and gap:half-integral-conjugation. MetaplecticAutomorphicForms supplies the Weil representation, the
-theta kernel and the adelic–classical comparison. QuaternionArithmetic,
+decomposition and fields of definition, twists, U(t), V(t) and conjugation of coefficients
+(§§4.8–4.9), and Waldspurger's theorem with character and the existence of a packet member with a
+prescribed nonzero coefficient (§§5.6a–5.6b). MetaplecticAutomorphicForms supplies the Weil
+representation, the theta kernel and the adelic–classical comparison. QuaternionArithmetic,
 SerreWeightAndLevelOptimisation §2.6, EllipticCurvePeriodsAndModularParametrizations §4.10,
 ComplexMultiplicationAndExplicitReciprocity §§5.1–5.2 and GrossZagierAndArithmeticHeights supply
 quaternion orders, supersingular points, CM points and the Gross–Zagier formula.
@@ -4407,15 +4403,16 @@ roadmap, not a target of it.
 
 This roadmap owns the pointwise 2-converse for elliptic curves over ℚ with a rational point of order
 two, and everything specific to its proof: the finite-level form of the 2^∞-Selmer corank (§0.1) and
-the dyadic quadratic corank identity (§0.5); the fixed-progression moment and bounded-factor
-nonvanishing of twists (Layer 1); the algebra of binary cubes, integral interpolation in group
-rings, finite Artin models, ultrafilter limits of finite diagrams and the outer discrete valuation
-ring (Layer 2); the graph-symbol calculus, the all-minors matrix-tree theorem over a commutative
-ring and the address theorem (Layer 3); the positive global complex at 2 over ℚ, the integral dyadic
-Kummer condition and Selmer complexes at 2 over finite Artin rings (Layer 4); the cyclotomic
-missing-vertex theorem (Layer 5); the ring-class towers, Kolyvagin's derivative switch at 2 and the
-fixed-K missing-vertex theorem (Layers 6 and 7); the weight 3/2 coefficient systems, the weighted
-ternary theta lift and the rules of their symbols (Layer 8); and the assembly (Layer 9).
+its dyadic quadratic corank identity (§0.5), drawn from SelmerIwasawaCohomology §2.12b; the
+fixed-progression moment and bounded-factor nonvanishing of twists (Layer 1); the algebra of binary
+cubes, integral interpolation in group rings, finite Artin models, ultrafilter limits of finite
+diagrams and the outer discrete valuation ring (Layer 2); the graph-symbol calculus, the all-minors
+matrix-tree theorem over a commutative ring and the address theorem (Layer 3); the positive global
+complex at 2 over ℚ, the integral dyadic Kummer condition and Selmer complexes at 2 over finite
+Artin rings (Layer 4); the cyclotomic missing-vertex theorem (Layer 5); the ring-class towers,
+Kolyvagin's derivative switch at 2 and the fixed-K missing-vertex theorem (Layers 6 and 7); the
+weight 3/2 coefficient systems, the weighted ternary theta lift and the rules of their symbols
+(Layer 8); and the assembly (Layer 9).
 
 General theory keeps its owner and is consumed through the contracts below: Selmer groups, coranks,
 Selmer complexes and their duality (SelmerIwasawaCohomology, ArithmeticGaloisDuality), modularity,
@@ -4533,31 +4530,12 @@ Poitou–Tate for Selmer structures and Selmer complexes as mapping fibres; §2.
 triangles; §§3.1–3.3 and 3.7 Iwasawa cohomology, Shapiro, control and the twist φ_k; §3.14 the
 determinant convention 𝒟 = (det_Λ)^(−1); §3.15 the degree-one j_* comparison and the cohomology of
 G_m; §4.26 the elliptic Bloch–Kato comparison at every p, p = 2 included (Layers 0, 5 and 7).
-Section 4.28 gives the quadratic corank identity for odd p only; §0.5 proves it at p = 2. The
+Section 2.12b supplies the Weil restriction along a quadratic extension, with its points, Selmer
+groups and Sha, the isogenies with A × A^χ and the corank identity at every p (§§0.5, 7.4); §3.15a
+the j_* localization triangle along the cyclotomic tower (§5.4); and §3.15b the unramified change of
+support for Selmer complexes (§§6.4, 7.1, 7.5 and 7.6). The
 derived statements with real places are used only over ℚ in Layer 5, through ArithmeticGaloisDuality
 §§D7.5–D7.6; over imaginary quadratic fields the hypothesis "p odd or no real places" holds.
-
-What SelmerIwasawaCohomology must provide (gap:unramified-change-of-support): for a number field F,
-a complete Noetherian local ring R with finite residue field of characteristic p, finite sets S′ ⊆ S
-of finite places containing those above p and a finite free R-module M with continuous action of
-G_(F,S′), inflation identifies the Selmer complex over S′ with the Selmer complex over S having the
-same conditions at S′ and the unramified condition [M --(Fr_v − 1)--> M] at each v ∈ S ∖ S′, v ∤ p,
-compatibly with localization triangles and duality. With §2.23, relaxing such a v then adds exactly
-the singular complex in degrees one and two. Used in §§6.4, 7.1, 7.5 and 7.6.
-
-What SelmerIwasawaCohomology must provide (gap:quadratic-abelian-sha): for an abelian variety A over
-a number field F and a quadratic extension K/F, identify (Res_(K/F)A_K)(F) with A(K), Sel_(2ⁿ) of
-the restriction with Sel_(2ⁿ)(A/K) and Sha of the restriction with Sha(A/K), through Shapiro's lemma
-at every place and compatibly with the isogenies Res_(K/F)A_K ⇄ A × A^χ of
-AbelianSchemesAndArithmeticModuli §A6.34. This is the request of the same name in RankOneConverse;
-only F = ℚ with K imaginary quadratic is used (§7.4).
-
-What SelmerIwasawaCohomology must provide (gap:jstar-localization-triangle): for a number field F, a
-prime p, a finite free O-module T with continuous action of G_(F,S), X = Spec O_F[1/p] and j : U → X
-the complement of a finite set Σ₀ of places not above p containing the ramification of T, the
-truncation triangle j_*T → Rj_*T → R¹j_*T[−1] gives an exact triangle in D(Λ) of Iwasawa cohomology
-along the cyclotomic ℤ_p-extension, RΓ_Iw(X, j_*T) → RΓ_Iw(U, T) → ⊕\_(v∈Σ₀) RΓ(G_(k(v)), H¹(I_v, T)
-⊗ Λ^ι)[−1], natural in T, whose degree-one part is the Leray sequence of §3.15. Used in §5.4.
 
 ### From TauCetiRoadmap.ArithmeticGaloisDuality
 
@@ -4606,72 +4584,21 @@ prime to N (Cai–Shu–Tian, Theorem 1.1) and its elliptic form (§§6.1, 7.9, 
 HalfIntegralWeightModularForms §§0.3–0.4 supply the carrier with the theta multiplier and the
 vanishing for odd nebentypus, §1.1 Shimura's T(p²), §2.2 odd-rank lattice theta series with θ³ ∈
 M_(3/2)(4, 1), §§4.1 and 4.5–4.7 unary theta series, the theta subspace, the Shimura decomposition
-and fields of definition (Layer 8). MetaplecticAutomorphicForms §§2.2, 2.5, 4.4–4.5, 5.1, 7.1 and
-7.49 supply the Weil index and Hilbert symbol, the Weil operators on generators, the adelic Weil
-representation with its rational splitting, the theta kernel, the theta multiplier and the
-adelic–classical comparison at half-integral weight (§§8.1, 8.4).
-
-What HalfIntegralWeightModularForms must provide (gap:waldspurger-packet-existence): let F be a
-newform of weight two and trivial character, π_F its cuspidal automorphic representation of
-PGL₂(𝔸), and π′ = π_F ⊗ χ₋₄, with χ₋₄ the character of ℚ(√−1). Fix the additive character 𝐞 of
-𝔸/ℚ with 𝐞_∞(x) = e^(2πix), put 𝐞_t(x) = 𝐞(tx) for t ∈ ℚ^×, and normalize Whittaker functionals so
-that on the genuine automorphic form of a classical form of weight 3/2
-(MetaplecticAutomorphicForms §7.49) the 𝐞_t-Whittaker coefficient at the identity is the t-th
-Fourier coefficient. At every place v the local Waldspurger packet of π′\_v relative to 𝐞_v has one
-member when π′\_v is a principal series and two when it is a discrete series, and for each t ∈ ℚ_v^×
-exactly one member has a nonzero 𝐞_t-Whittaker functional. The packets are normalized so that, for
-a cuspidal π of PGL₂(𝔸), a cuspidal automorphic member of the packet of π relative to 𝐞 with a
-nonzero global 𝐞_t-Whittaker functional has L(1/2, π ⊗ χ_t) ≠ 0. For π = π′ this value is
-L(1/2, π_F ⊗ χ_(−t)) = L(F ⊗ χ_(−t), 1), the twist that the t-th coefficient of a classical form of
-weight 3/2 with Shimura lift F tests (HalfIntegralWeightModularForms §5.6 with k = 1); the packet of
-π_F itself would test F ⊗ χ_t instead (§8.1, Checks). Prove: if t ≥ 1 is a squarefree integer with
-L(F ⊗ χ_(−t), 1) ≠ 0, then the restricted tensor product over v of the members of the packets of
-π′\_v that have a nonzero 𝐞_(t,v)-Whittaker functional is a genuine cuspidal automorphic
-representation of Mp₂(𝔸), holomorphic of weight 3/2 at ∞, whose global 𝐞_t-Whittaker functional is
-nonzero. Used in §8.1. (Waldspurger 1981, Théorème 1, p. 378, is the classical form of this
-statement under its conditions (H1) and (H2).)
-
-What HalfIntegralWeightModularForms must provide (gap:waldspurger-ratio-character): §5.6 for every
-even Dirichlet character χ, not only χ = 1. Let F be a newform of weight 2k and character χ², χ₀ =
-χχ₋₄^k, and χ_t the quadratic character of ℚ(√t). If g ∈ S_(k+1/2)(N, χ, F) is a T(p²)-eigenform for
-p ∤ N and t, t′ are squarefree with t/t′ ∈ ℚ_p^(×2) for every p | N, then
-a_g(t)²·χ(t′/t)·t′^(k−1/2)·L(1/2, π_F ⊗ χ₀^(−1)χ_(t′)) = a_g(t′)²·t^(k−1/2)·L(1/2, π_F ⊗
-χ₀^(−1)χ_t). Nothing is assumed at 2. Waldspurger's proof starts from his condition (H2), that the
-local component π_(F,2) is not supercuspidal or that 16 divides the conductor of χ₀ or the level of
-F, and observes at its end that (H2) serves only to compare coefficients at indices in different
-square classes at 2, which the condition t/t′ ∈ ℚ₂^(×2) rules out. Used in §8.1. (Waldspurger 1981,
-Corollaire 2 and the end of its proof, pp. 483–484; (H2) is stated before Théorème 1, p. 378.)
-
-What HalfIntegralWeightModularForms must provide (gap:half-integral-twist): for f ∈ M_(k+1/2)(N, χ)
-with 4 | N and a Dirichlet character ν mod r, the twist Σ ν(n)a_f(n)qⁿ lies in M_(k+1/2)(Nr², χν²),
-intertwines T(p²) with ν(p)²T(p²) for p ∤ Nr, and preserves cusp forms and the theta subspace. Used
-in §8.1.
-
-What HalfIntegralWeightModularForms must provide (gap:half-integral-V): for f ∈ M_(k+1/2)(N, χ) with
-4 | N and t ≥ 1, V(t)f = f(tz) lies in M_(k+1/2)(Nt, χ·(4t/·)), and V(t) preserves cusp forms and
-the theta subspace. Used in §8.7.
-
-What HalfIntegralWeightModularForms must provide (gap:half-integral-U): for f ∈ M_(k+1/2)(N, χ) and
-t ≥ 1 with 4t | N, U(t)f = Σ a_f(tn)qⁿ lies in M_(k+1/2)(N, χ·(4t/·)), with (4t/·) the Kronecker
-symbol, and U(t) preserves cusp forms and the theta subspace. Used in §§8.4 and 8.7.
-
-What HalfIntegralWeightModularForms must provide (gap:half-integral-conjugation): for γ ∈ Aut(ℂ),
-conjugating the coefficients of f ∈ S_(k+1/2)(N, χ) gives an element of S_(k+1/2)(N, χ^γ), and this
-maps the theta subspace onto itself. Used in §8.1.
+and fields of definition, §4.8 twists and the operators U(t) and V(t), §4.9 conjugation of
+coefficients, §5.6a Waldspurger's theorem with character, and §5.6b the Waldspurger packets of π_F ⊗
+χ₋₄ with the existence of a member with a prescribed nonzero coefficient (Layer 8).
+MetaplecticAutomorphicForms §§2.2, 2.5, 4.4–4.5, 5.1, 7.1 and 7.49 supply the Weil index and Hilbert
+symbol, the Weil operators on generators, the adelic Weil representation with its rational
+splitting, the theta kernel, the theta multiplier and the adelic–classical comparison at
+half-integral weight (§§8.1, 8.4).
 
 ### From TauCetiRoadmap.PadicMeasuresIwasawaAlgebras
 
 Sections 4.1, 4.3 and 4.6 supply normality of Λ, the Weierstrass theory of O⟦T⟧ and characteristic
 ideals; §5.1 determinant lines of perfect complexes with `detLine_quasiIso`, `detLine_shortExact`,
-`detLine_baseChange`, `detLine_acyclic` and `detLine_cone`; §5.2 compact Nakayama (Layers 4 and 5).
-
-What PadicMeasuresIwasawaAlgebras must provide (gap:det-cohomology-trivialization): for a
-commutative ring A and a bounded complex P of finite projective A-modules whose cohomology modules
-are finite projective, a canonical isomorphism det_A(P) ≅ ⊗_i det_A(H^i(P))^((−1)^i) with the sign
-conventions of its §5.1, natural for quasi-isomorphisms, compatible with sums and base change, equal
-to `detLine_acyclic` when P is acyclic, and carrying `detLine_shortExact` to the determinant of the
-long exact cohomology sequence (Knudsen–Mumford, Chapter I). Used to define the class-dual
-coordinates of §2.7.
+`detLine_baseChange`, `detLine_acyclic` and `detLine_cone`; §5.1a the determinant of a complex with
+projective cohomology, used over Q for the class-dual coordinates (§2.7); §5.2 compact Nakayama
+(Layers 2, 4 and 5).
 
 ### From TauCetiRoadmap.EllipticCurveModularity and TauCetiRoadmap.EffectiveClassNumbers
 
@@ -4796,7 +4723,7 @@ entry names another version.
 - **Waldspurger.** Jean-Loup Waldspurger, Sur les coefficients de Fourier des formes modulaires de
   poids demi-entier, Journal de Mathématiques Pures et Appliquées 60 (1981), 375–484. Corollaire 2,
   pp. 483–484, with the end of its proof; Théorème 1 and the condition (H2), p. 378 (§8.1, through
-  gap:waldspurger-packet-existence and gap:waldspurger-ratio-character).
+  HalfIntegralWeightModularForms §§5.6a–5.6b).
 - **Shimura.** Goro Shimura,
   [On modular forms of half integral weight](https://doi.org/10.2307/1970831),
   Annals of Mathematics 97 (1973), 440–481. The operators T(p²), through
