@@ -25,8 +25,7 @@ Layers 3–4 give braidings and finite-group examples.
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
-mathematical sources. Drafting and the author-side source/interface repairs
-were AI-assisted; this attribution does not claim independent expert review.
+mathematical sources.
 
 ## Conventions
 
@@ -57,6 +56,8 @@ were AI-assisted; this attribution does not claim independent expert review.
 
 ### 0.1 Algebraic structures and morphisms
 
+The native `QuasiData` and `IsQuasiBialgebra` state the associator
+data and full normalized laws in `H⊗(H⊗H)`.
 Define the quasi-bialgebra structure with the displayed equations, its
 morphisms and isomorphisms, identity/composition, and transport along
 algebra isomorphisms. Prove the other two normalizations of `Φ` from the
@@ -120,6 +121,9 @@ lemma and its base-change/descent refinement are targets of this section.
 
 ### 2.1 Arbitrary normalized twists
 
+The native `IsNormalizedTwist`, `twistedAssociator` and
+`normalized_twist` specify the normalization, ordered associator
+formula and normalized-twist target.
 Prove the displayed twist formulas define a quasi-bialgebra, with a
 quasi-antipode `Sᴶ=S`, `αᴶ=Σ S(a_i)αb_i`,
 `βᴶ=Σ a'_iβS(b'_i)` for `J=Σ a_i⊗b_i`,
@@ -137,6 +141,9 @@ and compare gauge-equivalent twists through natural isomorphisms.
 
 When `Φ=1`, prove `Φᴶ=1` exactly when
 `(id⊗Δ)(J)(1⊗J)=(Δ⊗id)(J)(J⊗1)`.
+The native `twistedAssociator_eq_one_iff` pins this factor order by
+cancellation of units; it uses no quasi-bialgebra axioms and does
+not itself prove the twist-construction theorem of 2.1.
 For such a twist define `Q=Σ S(a_i)b_i`, prove its inverse is
 `Σ a'_i S(b'_i)` and obtain the ordinary antipode
 `Sᴶ(h)=Q⁻¹S(h)Q`. Compare the resulting ordinary Hopf module
@@ -164,11 +171,14 @@ and prove this distinction as a comparison. *Needs:* 2.2, finite
 duality and the cocycle equations. Source: [EGNO] Remark 8.3.24;
 NonsymmetricTannakaReconstruction §4.2.
 
-## Layer 3: quasi-R-matrices and braidings
+## Layer 3: R-matrices of quasi-bialgebras and braidings
 
 ### 3.1 The quasi-hexagon equations
 
-Define a quasi-R-matrix as a unit `R∈H⊗H` satisfying
+Here quasi-R-matrix means the universal R-matrix of a quasitriangular
+quasi-bialgebra. It is distinct from Lusztig’s nilpotent `Θ` in
+QuantumGroupsAtRootsOfUnity §2.1.
+Define this R-matrix as a unit `R∈H⊗H` satisfying
 `Δᵒᵖ(h)=RΔ(h)R⁻¹` and the equations
 
 `(id⊗Δ)R=Φ₂₃₁⁻¹R₁₃Φ₂₁₃R₁₂Φ₁₂₃⁻¹`,
@@ -186,7 +196,9 @@ associator. Recover `R` from the regular module as in the ordinary
 case; on finite modules this recovery requires finite-dimensional `H`.
 Prove the correspondence and the triangular/symmetric criterion
 `R₂₁R=1`. At `Φ=1`, recover exactly HopfBraidingAndDoubles Layer 1.
-*Needs:* 0.2 and tensor-leg maps. Source: [Kassel] §XV.2.
+*Needs:* 0.2, tensor-leg maps and HopfBraidingAndDoubles §§1.1–1.2
+for the ordinary specialization and regular-module recovery.
+Source: [Kassel] §XV.2.
 
 ### 3.2 Braided twisting
 
@@ -211,10 +223,16 @@ Prove all quasi-antipode identities and identify its finite modules
 with PivotalSpherical's `Vec_G^ω`. Compare cohomologous cocycles
 by diagonal twists, with explicit coboundary convention. The
 coproduct remains coassociative although `Φ` can be nontrivial.
-*Needs:* Layers 0–2, finite group functions and normalized group
-cochains. Source: [EGNO] Example 5.13.6 with its corrected `α`.
+*Needs:* Layers 0–2, finite group functions, normalized group
+cochains and PivotalSpherical §8.1, including cohomologous-cocycle
+comparisons. Source: [EGNO] Example 5.13.6 with its corrected `α`: the
+[authors’ corrections](https://math.mit.edu/~etingof/EGNOcorr.pdf),
+dated November 8, 2026, printed-p.114 entry on PDF p.6.
 
 ### 4.2 The twisted finite-group double
+
+The original twisted-double model is due to [DPR]; the explicit formulas
+and centre equivalence used here are sourced to [GM] and [Majid].
 
 Construct `D^ω(G)` directly as the function/group cocycle crossed
 presentation of [GM] §2 with `N=1`. Prove the multiplication, coproduct,
@@ -233,7 +251,7 @@ normalization is `α=1`, `β=Σ_g ω(g,g⁻¹,g)⁻¹p_g`. Compare with 4.1
 by `t=Σ_g ω(g,g⁻¹,g)⁻¹p_g`, including conjugation of `S`.
 [Majid]'s right-action/opposite-group presentation must be transported
 explicitly; matching the symbol `D^ω` is not a convention proof.
-The later reconstructed-model comparison is owned by the fibre roadmap,
+The later reconstructed-model comparison is owned by TensorFibreFunctorsAndReconstruction §2.3,
 not used here. Compare `ω=1` with the ordinary group double.
 *Needs:* 3.1, 4.1, HopfBraidingAndDoubles §§1.2, 3.1–3.2 and
 normalized group cochains. Source: [GM] §2; [Majid] Propositions 3.2–3.3.
@@ -285,6 +303,13 @@ monoidal functors, rigid/braided categories, finite group cohomology,
 and the existing Hopf/module and finite-dual carriers. Supply new
 quasi structures on these carriers, not substitute copies of modules.
 
+### From FiniteTensorAndExactModuleCategories
+
+Section 0.1 supplies finite algebra models and projective covers over
+an algebraically closed field. Section 1.2 here uses it only after
+extension to the algebraic closure; the one-sided-rigidity lemma and
+antipode determinant descent are proved here.
+
 ### From HopfBraidingAndDoubles
 
 Layer 1 supplies the ordinary R-matrix/representation dictionary;
@@ -313,9 +338,10 @@ distinct structures supplied to TensorFibreFunctorsAndReconstruction.
 
 ## References
 
-- P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
+- [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
   AMS, 2015, §§5.12–5.14 and 8.3, Example 8.5.4, with the authors'
-  corrections dated November 8, 2026.
+  [corrections](https://math.mit.edu/~etingof/EGNOcorr.pdf) dated
+  November 8, 2026; PDF p.6 corrects Example 5.13.6, printed p.114.
 - C. Kassel, *Quantum Groups*, Springer, 1995, Chapter XV.
 - [DPR] R. Dijkgraaf, V. Pasquier and P. Roche, *Quasi Hopf algebras,
   group cohomology and orbifold models*, Nuclear Physics B Proceedings
@@ -325,5 +351,5 @@ distinct structures supplied to TensorFibreFunctorsAndReconstruction.
   explicit multiplication, coproduct, associator and quasi-antipode.
 
 - [Majid] S. Majid, *Quantum double for quasi-Hopf algebras*,
-  arXiv:q-alg/9701002, §2 and Propositions 3.2–3.3. The finite-group
+  arXiv:q-alg/9701002v2, §2 and Propositions 3.2–3.3. The finite-group
   proof in Proposition 3.3 is direct, unlike general reconstruction.

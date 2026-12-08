@@ -7,9 +7,10 @@ All triple tensors use H ⊗ (H ⊗ H). The pentagon uses
 H ⊗ (H ⊗ (H ⊗ H)); every reassociation is an algebra equivalence.
 Normalized unitors are part of these axioms. Twist means Δᴶ=J⁻¹ΔJ,
 matching README 2.1. The admitted statements below are roadmap goals.
-Quasi-antipode/module-category carriers, VecTwisted, and D^ω(G) are
-subsequent constructions, not fictitious existing library declarations.
-OD elaboration evidence is recorded separately; these admitted goals are not proofs.
+The headline Rep(Hᴶ) ≃ Rep(H) needs the quasi-bialgebra module-category
+carrier; Rep_fd(D^ω(G)) ≃ Z(Vec_G^ω) needs VecTwisted and D^ω(G).
+Those carriers are subsequent constructions; these signatures do not
+state either headline equivalence.
 -/
 
 open scoped TensorProduct
@@ -76,8 +77,8 @@ theorem normalized_twist (q : QuasiData k H) (hq : IsQuasiBialgebra q)
       (q'.Φ : H ⊗[k] (H ⊗[k] H)) = twistedAssociator q J := by
   sorry
 
-/-- For an ordinary bialgebra, the twisted associator is one exactly for
-Drinfeld cocycles, in the README's J convention. -/
+/-- Cancellation of units pins the order of the Drinfeld twist equation
+in README 2.2. This statement uses no quasi-bialgebra laws. -/
 theorem twistedAssociator_eq_one_iff (q : QuasiData k H)
     (hΦ : (q.Φ : H ⊗[k] (H ⊗[k] H)) = 1) (J : (H ⊗[k] H)ˣ) :
     twistedAssociator q J = 1 ↔
