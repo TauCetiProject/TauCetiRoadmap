@@ -141,7 +141,8 @@ route names that theorem, and a `*Proof route:*` paragraph after the method give
 derivation is the proof to formalise, and the method records the argument of the formal proof. The sections of Layer
 8, which the formal proof does not contain, carry `*Proof route:*` in place of the method of the formal proof and have
 no `[ShortProof]` line. 1.1 (g), 1.4 (b) and the last sentence of 1.4 (a), which the formal proof does not contain, are
-proved by their `*Proof route:*`; 8.1 and 8.4 are indexes of 1.1 and of 1.4 and 7.1, with no statement of their own.
+proved by their `*Proof route:*`; 8.1 and 8.4 restate, under their letters, results of 1.1 and of 1.4 and 7.1, 8.4 (a)
+for an arbitrary subgroup `K` by the arguments of the proof route of 1.4, and carry no `*Proof route:*` of their own.
 A contribution may state a result more generally or prove it otherwise. The names `New.…` after `[ShortProof]` are
 declarations of that proof, at the repository and commit given in the family index, not of Mathlib or Tau Ceti.
 
@@ -2112,8 +2113,9 @@ cuspidal at the split place `w` in the sense of 7.1, which are supercusp forms a
 
 The standard theory is the reference for the objects of this roadmap: the integral against the quotient measure of a
 homogeneous space (1.1; 8.1 is an index), the unitary group of a hermitian space over `E⁺` with its adelic points
-(8.2), algebraic heights and Siegel sets (8.3), the Hecke algebra of a compact open subgroup (1.4, 7.1; 8.4 is an
-index), cusp forms with a discrete series at infinity (8.5), algebraic modular forms with `p`-adic coefficients (8.6),
+(8.2), algebraic heights and Siegel sets (8.3), the Hecke algebra of a compact open subgroup (1.4, 7.1; 8.4 restates
+their results, its (a) for an arbitrary subgroup), cusp forms with a discrete series at infinity (8.5), algebraic
+modular forms with `p`-adic coefficients (8.6),
 supercusp forms (8.7), and cuspidal automorphic representations with their multiplicities (8.8). This layer states how
 each object of the route is related to its standard counterpart, by an identification or by the implication that
 holds. The sections of Layers 1–7 that other roadmaps use state their results on the standard objects in paragraphs
