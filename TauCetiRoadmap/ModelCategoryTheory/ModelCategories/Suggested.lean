@@ -22,8 +22,10 @@ right- and left-induced structures (§5.1.2); and the projective and injective m
 of `colim`, and every diagram receives a levelwise weak equivalence from one whose colimit cocone
 exhibits a homotopy colimit; and the existence of the homotopy limit functor as a right derived
 functor of `lim`. The adjunctions with `Ho(const)` are not stated: they are instances of Mathlib's
-`Adjunction.derived` once the derived functors are known to be absolute, as §3.1.4 gives. Model structures are terms of Mathlib's `HomotopicalAlgebra.ModelCategory`; an
-existence theorem produces a term with prescribed classes.
+`Adjunction.derived` once the derived functors are known to be absolute, as §3.1.4 gives.
+
+Model structures are terms of Mathlib's `HomotopicalAlgebra.ModelCategory`; an existence theorem
+produces a term with prescribed classes.
 -/
 
 public section
