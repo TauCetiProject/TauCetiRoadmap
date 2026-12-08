@@ -5,7 +5,7 @@ their commuting finite-variable difference operators, stable Cauchy kernel,
 skew functions and specializations. Construct Jack functions independently of
 DAHA, and compare their coefficients with the Macdonald degeneration. The
 closed arm/leg evaluation and norm formulas, DAHA eigenfunctions and alcove-walk
-formulas belong to DoubleAffineHeckePolynomialRepresentations, downstream of this roadmap.
+formulas belong to DoubleAffineHeckeAlgebras, downstream of this roadmap.
 
 ## Conventions
 
