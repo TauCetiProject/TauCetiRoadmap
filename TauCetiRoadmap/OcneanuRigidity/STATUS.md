@@ -1,0 +1,40 @@
+<!--tauceti-status:v1 {"roadmap":"OcneanuRigidity","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"0.2 natural transformations on semisimple products, 0.3 linear endofunctors, 0.4 the action functor","state":"partial"},{"id":"Layer 1","remaining":"1.2 comparison with Center, 1.3 unitary comparison, 1.4-1.6 induction and coinduction, 1.7 averaging identity, 1.8 central comonad","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"the Davydov-Yetter complex, its functoriality, low degrees, and the comparison with comonad cochains","state":"untouched"},{"id":"Layer 4","remaining":"the vanishing theorem and its specializations and sharpness example","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"}],"readme_sha":"00f63028a07d4dd73ea31d4dfc43154f2d407ee330aef1710e229cbdad48f907","roadmap":"OcneanuRigidity","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: OcneanuRigidity
+
+This file documents the status of the OcneanuRigidity roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 2, comonad cohomology, is done, and it ends with vanishing for objects that are projective relative to the comonad. Layers 0 and 1 each have their first target: tensor powers of a functor, and the relative centre. The Davydov–Yetter complex, the vanishing theorem, formal rigidity and the finiteness theorems (Layers 3–9) have not begun.
+
+### Named results
+
+- **Vanishing of comonad cohomology for projective objects** — if the counit `G X ⟶ X` has a section, then the comonad cohomology of `X` with coefficients in any `Y` [is zero in every positive degree](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monad/Cochain/SplitCounit.html#CategoryTheory.Comonad.isZero_cochainComplex_homology) and [is `Hom(X, Y)` in degree zero](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monad/Cochain/SplitCounit.html#CategoryTheory.Comonad.cochainComplexHomologyZeroIso). This is the abstract half of the proof of Ocneanu rigidity ([GHS] Proposition 2.12).
+- **The split-counit contraction** — with the same hypothesis, the augmentation from `Hom(X, Y)` in degree zero to the comonad cochain complex is [a homotopy equivalence](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monad/Cochain/SplitCounit.html#CategoryTheory.Comonad.cochainComplexHomotopyEquiv). This is stronger than the exactness the roadmap asks for.
+- **Contraction by an extra codegeneracy** — an augmented cosimplicial object with an extra codegeneracy has its alternating coface complex [homotopy equivalent to the augmentation](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ExtraCodegeneracy.html#CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.homotopyEquiv). An extra codegeneracy on the reversed object [works as well](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ExtraCodegeneracy.html#CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.homotopyEquivOfOpFunctor), transported along [the sign comparison `(−1)^{n(n+1)/2}`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/AlternatingCofaceMapComplex.html#AlgebraicTopology.opFunctorCompAlternatingCofaceMapComplexIso).
+- **Free objects are projective** — at a free object `G W`, the comultiplication gives [an extra degeneracy of the reversed resolution](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monad/SimplicialResolution/SplitCounit.html#CategoryTheory.Comonad.freeOpResolutionExtraDegeneracy). This strengthens [GHS] Lemma 2.5(1). More generally, any section of the counit gives [such an extra degeneracy](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monad/SimplicialResolution/SplitCounit.html#CategoryTheory.Comonad.opResolutionExtraDegeneracy).
+
+### Notable definitions and infrastructure
+
+- **The relative centre Z(F)** — [objects of the target with half-braidings relative to a lax monoidal functor](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Center/Relative/Basic.html#CategoryTheory.Functor.RelativeCenter). It is [monoidal](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Center/Relative/Basic.html#CategoryTheory.Functor.RelativeCenter.instMonoidalCategory), linear, and has [finite biproducts](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Center/Relative/Preadditive.html#CategoryTheory.Functor.RelativeCenter.instHasFiniteBiproducts), with a faithful monoidal forgetful functor. This is the category on which the central comonad and the Davydov–Yetter coefficients will live.
+- **The comonad cochain complex** — [`Hom(G^{n+1} X, Y)` in degree `n`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monad/Cochain/Basic.html#CategoryTheory.Comonad.cochainComplex), contravariant in `X` and covariant in `Y`, with [its augmentation from `Hom(X, Y)`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monad/Cochain/Basic.html#CategoryTheory.Comonad.cochainComplexAugmentation). This is the complex that the comparison theorem 3.4 will identify with the Davydov–Yetter complex.
+- **Tensor powers of a functor** — [the `n`-fold tensor functor](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/TensorPow/Functor.html#CategoryTheory.Functor.tensorPow) on tuples, linear in each slot. Its [merge isomorphisms](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/TensorPow/Functor.html#CategoryTheory.Functor.tensorPowContractNthIso) and [unit-insertion isomorphisms](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/TensorPow/Functor.html#CategoryTheory.Functor.tensorPowInsertUnitIso) are exactly what the inner terms of the Davydov–Yetter differential need.
+
+### Roadmap coverage
+
+- **Layer 2 is done.** Targets 2.2–2.5 are proved, building on the augmented resolution of 2.1.
+- **Layer 0 is partial.** Only 0.1 is done. Restriction of natural transformations to simple tuples (0.2), the linear endofunctor category (0.3) and the action functor (0.4) remain.
+- **Layer 1 is partial.** Only 1.1 is done. The comparison with Mathlib's centre (1.2), the unitary comparison (1.3), induction and coinduction (1.4–1.6), the averaging identity (1.7) and the central comonad with relative projectivity (1.8) remain.
+- **Layers 3–9 are untouched.**
+
+## The frontier
+
+- **The Davydov–Yetter complex (3.1–3.3)** — define the complex on natural transformations `X ⊗ Tₙ(F) ⟶ Tₙ(F) ⊗ Y` and prove `δ ≫ δ = 0`, then establish functoriality and the low-degree description. The tensor powers and the relative centre it needs are already in place.
+- **Induction, coinduction and the averaging identity (1.2, 1.4–1.7)** — build the two adjoints of the forgetful functor from Z(F), compare them, and show that the composite is multiplication by the global dimension. This needs PivotalSpherical's squared-norm global dimension (6.1–6.2) and its induction and averaging identity for the centre (11.1–11.2).
+- **The central comonad (1.8)** — once 1.7 is in place, separability makes every object of Z(F) projective relative to the comonad, which is exactly the hypothesis of the Layer 2 vanishing result.
+- **Semisimple products (0.2)** — the linear equivalence between natural transformations and their values on tuples of simples. It is needed for the comparison 3.4, and with it for finite-dimensionality of cochains.
+- **Ocneanu rigidity in cohomological form (3.4, 4.1)** — the comparison of the Davydov–Yetter and comonad complexes is the main remaining computation. Once it lands, vanishing follows from 1.8 and the Layer 2 result. Formal rigidity (Layer 5) and everything after it wait on this, and on PresentationsOfMonoidalCategories' F- and R-symbols.

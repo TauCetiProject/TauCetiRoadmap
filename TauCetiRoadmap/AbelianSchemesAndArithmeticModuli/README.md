@@ -100,11 +100,13 @@ targets of FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.23.
   base. On an elliptic curve with `L = O(0)` this sends `a` to `O([−a] − [0])`; under the
   identification of the dual by `a ↦ O([−a] − [0])` (positive self-duality) `φ_{O(d·0)} = [d]`.
   The graph bundle `(id, λ)^*P` has Mumford map `2λ`, not `λ`.
-  ModularCurves 2D instead uses `λ_E(a) = O([a] − [0])`. Our identification is
-  `ι_E = λ_E ∘ [−1]`. Thus the Poincaré bundle on `E × E` pulled back through `ι_E`
-  is the pullback through `λ_E` followed by `id × [−1]`. For a fixed intrinsic torsion
-  pairing, inversion in its dual argument inverts its value; A3.5–A3.7 retain this sign
-  when comparing with ModularCurves 2E's equation-normalized Weil pairing.
+  Write `λ_E^can = φ_{O(0)}` for this positive principal polarization. ModularCurves §2.4's
+  Picard identification `j_E(a)=O([a]−[0])` is its negative: `λ_E^can=j_E∘[−1]`.
+  This identity fixes the Picard maps. Normalize the single intrinsic duality pairing of A3.5
+  so that `e_n^A(P,λ_E^can(Q))=e_n^E(P,Q)` exactly, where `e_n^E` is ModularCurves §2.5's
+  scheme pairing, compared with the existing `TauCeti.Isogeny.weilPairing` over separably closed fields with n invertible.
+  This is the standing normalization for all dimensions, Tate realizations and PEL levels;
+  the elliptic specialization uses the same arguments and positive polarization.
 - **Degrees and torsion.** The degree of an isogeny is the rank of the finite locally free
   morphism (Mathlib `Scheme.Hom.finrank`), which counts inseparable degree; a non-isogeny between
   varieties of equal dimension has degree `0`. `A[n]` is the scheme-theoretic kernel of `[n]`; a
@@ -327,7 +329,14 @@ the content here is the arbitrary base. Translation by a nonzero section is not 
 on `S = Spec K[ε]` an infinitesimal translation of `E_S` is a morphism different from the zero map.
 `Suggested.lean` states (1) for zero-preserving maps to any separated group scheme as
 `AbelianScheme.isMonHom_of_zero_preserving`, (2) as
-`AbelianScheme.isCommMonObj` and (4) as `AbelianScheme.eq_of_restrict_nilpotent`. *Needs:* A0.1, A0.3; SchemeAndStackFoundations §4.1 (formal smoothness).
+`AbelianScheme.isCommMonObj` and (4) as `AbelianScheme.eq_of_restrict_nilpotent`.
+(2) is registered as the canonical commutativity instance for abelian schemes: statements about an abelian scheme `A`, including
+base change of `A` and of its endomorphism ring, derive commutativity from this instance rather than take
+`[IsCommMonObj A.toOver]` as an explicit hypothesis. Examples are the base-change declarations
+`isCommMonObj_baseChange`, `commGrpMk_baseChange_toOver`, `endBaseChange` and
+`endBaseChange_apply_asHom_hom_hom_hom`, all in the namespace `TauCeti.AlgebraicGeometry.AbelianScheme`, in
+[`TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean` at Tau Ceti commit 0c703d5](https://github.com/TauCetiProject/TauCeti/blob/0c703d54281890e99b303ac2f25914c965a19b0a/TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean).
+*Needs:* A0.1, A0.3; SchemeAndStackFoundations §4.1 (formal smoothness).
 
 ### A1.3 Invariant differentials
 
@@ -649,7 +658,7 @@ bundle gives a group isomorphism `κ_A : A ≅ A^∨∨`, natural in `A`, with `
 duality of products (`(A ×_S B)^∨ ≅ A^∨ ×_S B^∨`, with Poincaré bundle the tensor product of the
 two pullbacks); the field comparison (over `Spec K` this is the dual abelian variety of
 JacobianChallenge Layer E, with its Poincaré bundle rigidified along both zero sections); the elliptic comparison (for an elliptic curve it
-is ModularCurves 2D's Picard dual, with self-duality compared by `ι_E = λ_E ∘ [−1]`
+is ModularCurves §2.4's Picard dual, with self-duality compared by `λ_E^can = j_E ∘ [−1]`
 and Poincaré pullback transported by `id × [−1]`).
 
 Prove the comparison normalizedPoincare: two pairs `(B, Q)` of an abelian scheme and a doubly
@@ -660,7 +669,7 @@ the two factors the intrinsic Weil pairings of A3.5 are inverse to each other, n
 uses the twofold rigidified universal property, fibrewise biduality from Layer E extended by A1.2,
 and records the evaluation/Cartier sign for A3 (Faltings–Chai I.1, pp. 3–5; Conrad, *Polarizations*,
 §1, pp. 1–5, and §3, p. 8). A line bundle pulled back from the base is excluded by the two
-rigidifications. *Needs:* A0.2, A0.3, A1.2, A2.1; JacobianChallenge Layer E; ModularCurves 2D.
+rigidifications. *Needs:* A0.2, A0.3, A1.2, A2.1; JacobianChallenge Layer E; ModularCurves §2.4.
 
 **Checks.**
 
@@ -929,7 +938,7 @@ principal. For a type-`(1, 2)` polarization of an abelian surface, `deg λ = 4` 
 
 ### Dependencies
 
-A0, A1; JacobianChallenge Layer E; ModularCurves 2D; AlgebraicModuli Layers 1 and 7;
+A0, A1; JacobianChallenge Layer E; ModularCurves §2.4; AlgebraicModuli Layers 1 and 7;
 SchemeAndStackFoundations Layer 1, Layer 5; ComplexComparisonPartII C3.2f.2.
 
 
@@ -1080,13 +1089,36 @@ pairings of finite étale group schemes with target `μ_n`; for `n = p` in chara
 finite-flat pairing is kept although geometric points do not detect it. *Needs:* A2.2, A3.3;
 ModularCurves 0B; Tau Ceti `cartierDualBaseChangeIso` over affine bases.
 
-For elliptic curves compare the Cartier–Nishi construction and its evaluation convention with
-ModularCurves 2D–2E through dual_elliptic. For the same intrinsic pairing `e_n`, the two
-self-duality pullbacks satisfy `e_n(x, ι_E y) = e_n(x, λ_E y)^{-1}`. Carry this identity through
-the theta commutator comparison in A3.6 and the polarized pairing in A3.7, and through
-ModularCurves 2E's weilPairing_eq_equationLevel over fields with `n` invertible. The comparison
-retains the order of the Poincaré trivializations as well as the inversion of the dual argument.
-*Needs:* ModularCurves 2D–2E in addition to the inputs above.
+**Evaluation convention and elliptic compatibility.** In dualIsogenyCartierKernel,
+use the fibre-coordinate Cartier-dual isomorphism β:ker(f^∨)≅H^D: a descended
+rigidified bundle has functions F(v+x)=β([M])(x)F(v). Define the intrinsic
+Poincaré pairing by inverse evaluation, e_n^A(x,[M])=β([M])(x)⁻¹. Equivalently,
+for [M]=[O(D)] and a trivializing rational function g with div(g)=[n]^*D,
+
+```text
+e_n^A(x,[O(D)]) = g / τ_x^*g,
+F(v+x) = e_n^A(x,[M])⁻¹ F(v).
+```
+
+Prove independence of the trivialization, descent and compatibility with the
+biextension construction above. This fixes the order of the two trivializations
+before proving compatibility. For an elliptic scheme, ModularCurves §2.4's
+j_E(Q)=O([Q]−[0]) and λ_E^can=φ_(O(0))=j_E∘[−1] then give
+
+```text
+e_n^A(P,λ_E^can(Q)) = e_n^E(P,Q),
+e_n^A(P,j_E(Q)) = e_n^E(P,Q)⁻¹.
+```
+
+Prove these as group-scheme pairing identities, with arbitrary base change.
+On E[n]×Pic⁰(E)[n], e_n^A is the inverse of ModularCurves §2.5's
+Cartier–Nishi pairing, which uses τ_P^*g/g and the Picard identification j_E.
+Thus the two Picard maps j_E and λ_E^can and both evaluation formulas are specified.
+Compare with TauCeti.Isogeny.weilPairing over separably closed fields with n
+invertible. Keep usual evaluation biduality and verify inverse-under-factor-exchange
+for this defined pairing. The exchange law is Conrad, Polarizations §3, p.8;
+Remark 2.4 and Example 2.5, p.7, distinguish j_E from the positive polarization.
+*Needs:* A2.5 and ModularCurves §§2.4–2.5 in addition to the inputs above.
 
 ### A3.6 Theta groups and polarized descent
 
@@ -1101,7 +1133,7 @@ For a commutative group object `G` over `S` and a bimultiplicative morphism
   exactness, so lifts of sections of `G` exist locally on each test scheme.
 
 These predicates use the shared `Grp (Over S)` and sheaf carriers; for finite locally free
-groups they apply to ModularCurves 2E's `GroupSchemePairing`, without another finite-flat-group
+groups they apply to ModularCurves §2.5's `GroupSchemePairing`, without another finite-flat-group
 carrier. Prove stronglyAlternatingPairing_diagonal and diagonallyAlternatingPairing_skew:
 strong alternation implies diagonal alternation, which implies skew symmetry by expanding
 `e(x + y, x + y)`. Neither converse holds in general. Prove
@@ -1130,7 +1162,9 @@ bimultiplicative morphism of `S`-group functors. The extension `G(L)` itself wit
 that `e_L` is strongly alternating; its diagonal identity follows because a lift commutes with
 itself, over every test scheme, nonreduced characteristic-two bases included.
 For `n ≥ 1`, `A[n] ⊆ K(L^n)` and the commutator of `G(L^n)`
-restricted to `A[n]` is `(x, y) ↦ e_n(x, φ_L(y))` with `e_n` of A3.5. (3) If `L` is relatively
+restricted to `A[n]` is `(x,y)↦e_n^A(x,φ_L(y))⁻¹` with A3.5's elliptically normalized
+pairing. With the stated theta-group multiplication, scalar inclusion and commutator
+order, compute this inverse from the two trivializations. (3) If `L` is relatively
 ample, `K(L)` is finite locally free of rank `χ(L_s)²` over `s ∈ S` and `e_L` identifies `K(L)` with
 its Cartier dual. (4) The formation of `G(L)`, of `e_L` and of the descent in
 (5) commutes with arbitrary base change `T → S`. (5) For a finite locally free subgroup `H ⊆ K(L)`,
@@ -1144,7 +1178,7 @@ p. 25, for the relative theta group, its commutator and nondegeneracy, and I.1.6
 relatively ample `L`; Milne 2022,
 Theorem 13.3(a), p. 25, for the order `χ(L)²` of `K(L)`). The construction composes translated
 isomorphisms, identifies the scalar kernel through A0.3(1), identifies the commutator with the
-biextension of A2.3 restricted to `K(L) × K(L)` and, on `A[n]`, with the Poincaré pairing of A3.5
+biextension of A2.3 restricted to `K(L) × K(L)` and, on `A[n]`, with the inverse of the Poincaré pairing of A3.5
 through `φ_{L^n} = φ_L ∘ [n]`, reads perfection off the Cartier-dual kernel of the isogeny `φ_L`
 (A2.5, A3.5), and descends invertible sheaves along the `H`-torsor by EquivariantIntersectionTheory
 §1.4. The API is ThetaGroup.mk,
@@ -1155,7 +1189,7 @@ commutator),
 ThetaGroup.descend (a splitting over a finite locally free `H` gives the descended rigidified line
 bundle on `A/H` with its pullback identification) and ThetaGroup.baseChange (an isomorphism of
 central extensions preserving the scalar inclusion, commutator and witness). *Needs:* A0.3, A2.3,
-A2.4, A2.5, A3.3, A3.5; ModularCurves 2E (the shared finite-flat pairing carrier);
+A2.4, A2.5, A3.3, A3.5; ModularCurves §2.5 (the shared finite-flat pairing carrier);
 SchemeAndStackFoundations §§1.1 and 1.15 (sheaves and torsors); EquivariantIntersectionTheory §§1.1,
 1.4 (linearized invertible sheaves and their descent).
 
@@ -1176,8 +1210,9 @@ SchemeAndStackFoundations §§1.1 and 1.15 (sheaves and torsors); EquivariantInt
   calculation after any fpqc base extension rules out a witness for the nontrivial `1 + xy`.
 - For `E` over an algebraically closed field of characteristic
   prime to `3`, let `L = O(0)`, `λ = φ_L`, and choose `P, Q ∈ E[3]` with
-  `e_3(P, λQ) = ζ₃` a primitive cube root. With the stated multiplication and scalar inclusion,
-  the commutator of lifts in `G(L³)` is `ζ₃`, whereas reversing the commutator gives `ζ₃^{-1} ≠ ζ₃`.
+  `e_3^E(P,Q)=e_3^A(P,λQ)=ζ₃` a primitive cube root. With the stated multiplication and scalar inclusion,
+  the commutator of lifts in `G(L³)` is `ζ₃⁻¹`; the reversed commutator is `ζ₃`.
+  This tests the theta convention independently of the canonical-polarization comparison.
   Evaluation at zero gives inverse frames, with scalar action `c`, compatibly with base change.
 - Over `S = Spec k[ε]/(ε²)` with `k` of characteristic `2`, the
   constant elliptic scheme `E_S` and `L = O(2·0)` rigidified along zero have `K(L) = E_S[2]`, finite
@@ -1193,17 +1228,20 @@ Prove polarizedWeilPairing. For a polarization `λ` and `n ≥ 1` put `e_{λ,n}(
 it is perfect iff `λ` restricts to an isomorphism on
 `A[n]`, equivalently iff `ker λ` has no `n`-primary part on any fibre, in particular when
 `gcd(n, deg λ) = 1`. For an isogeny `f`, `e_{f^∨μf, n}(x, y) = e_{μ,n}(fx, fy)`. The proof works fppf
-locally on `S` with a representative `L` of `λ` (A2.6), for which the extension `G(L^n)` restricted
-to `A[n]` has commutator `e_{λ,n}`. This local extension is retained as the fpqc-local witness
-of strong alternation; its diagonal identity and the pairing descend to `S`, without requiring a
+locally on `S` with a representative `L` of `λ` (A2.6). By A3.6 the restriction
+of `G(L^n)` to `A[n]` has commutator `e_{λ,n}⁻¹`. Push out its central `𝔾_m`
+along `z↦z⁻¹`; the resulting central extension has commutator `e_{λ,n}` and is
+the fpqc-local witness of strong alternation. Prove that inversion pushout inverts
+commutators and commutes with restriction and base change. This is a construction
+on central extensions, not a second Weil-pairing definition; its diagonal identity and the pairing descend to `S`, without requiring a
 global representative or a global extension. Export polarizedWeilPairing.stronglyAlternating
 with restriction and arbitrary-base-change compatibility. The proof reads perfection off
 Cartier duality composed with `λ[n]` prime by prime; pullback is naturality
 of the Poincaré bundle (Faltings–Chai I.1.6–1.8, pp. 4–5; Boxer–Calegari–Gee–Pilloni,
 Remark 10.3.2, p. 215). *Needs:* A2.5, A2.6, A3.5, A3.6.
-For elliptic curves the comparison with ModularCurves' equation-normalized pairing uses
-A3.5's inversion adapter, including its evaluation convention; the two self-duality
-pullbacks of a fixed intrinsic pairing are inverses.
+For elliptic curves require `e_{λ_E^can,n}=e_n^E` exactly, as group-scheme pairings,
+using A3.5's normalization. The API `polarizedWeilPairing` is the general pairing
+attached to λ; its elliptic specialization is e_n^E(P,Q), with the same arguments.
 
 **Checks.**
 
@@ -1213,8 +1251,6 @@ pullbacks of a fixed intrinsic pairing are inverses.
 - For a principal polarization of a supersingular elliptic curve in characteristic `2`,
   `E[2]` is connected of rank `4`; a local representative supplies the central extension witness,
   and a check on geometric points alone cannot supply it.
-- On `E/ℂ`, choose `x,y ∈ E[3]` with `e_3(x, λ_E y) = ζ₃`. Then
-  `e_3(x, ι_E y) = ζ₃^{-1} ≠ ζ₃`, detecting omission of the inversion adapter.
 
 ### A3.8 Full level structures
 
@@ -1394,11 +1430,14 @@ varieties*, §1.2, pp. 3–4, for the complex case). The API is AbelianTate.mk; 
 AbelianTate.modPow (`T_ℓ A / ℓ^r ≅ A[ℓ^r]`, compatibly with transitions); AbelianTate.map
 (homomorphisms induce continuous `ℤ_ℓ`-linear maps, additively and compatibly with composition);
 AbelianTate.baseChange; AbelianTate.dualPairing (`T_ℓ(A^∨) ≅ Hom_{ℤ_ℓ}(T_ℓ A, ℤ_ℓ(1))` through the
-pairings `e_{ℓ^r}` of A3.5, with `ℤ_ℓ(1) = lim μ_{ℓ^r}`); AbelianTate.divisible_iff (a homomorphism
+pairings `e_{ℓ^r}^A` of A3.5, with `ℤ_ℓ(1) = lim μ_{ℓ^r}`);
+AbelianTate.polarizedPairing (compose with `T_ℓ λ`), with finite-level reductions
+exactly A3.7 and, for `λ_E^can`, exactly WeierstrassCurve.tateModuleWeilPairing and its reduction theorem proj_tateModuleWeilPairing,
+including its argument order and transition maps; AbelianTate.divisible_iff (a homomorphism
 `f` is divisible by `ℓ^r` in `Hom(A, B)` iff `T_ℓ f` is divisible by `ℓ^r`, the realization form of A3.4).
 `Suggested.lean` states the field-level rank theorem as `OverField.tateModule_rank`, on
 `OverField.tateModule` of the geometric point group `OverField.geometricPoints`.
-*Needs:* A3.2, A3.4, A3.5; Tau Ceti `TateModule`; SchemeAndStackFoundations Layer 1.
+*Needs:* A2.5 and A3.7; A3.2, A3.4, A3.5; Tau Ceti `TateModule`; SchemeAndStackFoundations Layer 1.
 
 **Checks.**
 
@@ -1620,7 +1659,7 @@ level-one group; its construction uses A4.CR.7.2's deformation theory.
 - `(ℤ/p ⊕ ℤ/p²)_S` over a field is killed by `p²` but fails the level-two flatness condition:
   `ker[p]` has order `p²` and `im[p]` has order `p`.
 - For an elliptic curve `E/S`, `E[p^n]` has height two and rank `p^{2n}` and is the truncation
-  of A4.5's tower, with the Cartier duality of ModularCurves 2E.
+  of A4.5's tower, with the Cartier duality of ModularCurves §2.5.
 
 ### A4.6 The degree-one divided-power realization
 
@@ -2270,6 +2309,8 @@ ComplexComparisonPartII C−1.1–C−1.3, C1.9 (`properSchemeGagaPushforward`),
 C3.3, C5.1 (`properDeRhamBetti`), C5.2 (`relativeBettiLocalSystem`, `GaussManin`,
 `relativeDeRhamBetti`).
 
+
+
 **Checks.**
 
 - `E × (ℤ/2)` over a point is proper and smooth, and admits an ample pullback line bundle,
@@ -2277,6 +2318,32 @@ C3.3, C5.1 (`properDeRhamBetti`), C5.2 (`relativeBettiLocalSystem`, `GaussManin`
 - Constant periods on a manifold give the product family `T × (V/Λ)` with its zero section.
 - Integral changes of lattice basis give the same quotient family and satisfy the gluing cocycle;
   a period matrix with deficient real rank gives no compact fibre.
+
+### A5.6a Torsion-pairing comparison
+
+For the polarization λ represented by the Riemann
+form E of A5.2 on `V/Λ`, prove, for `x,y∈Λ` and `n≥1`,
+
+```text
+e_{λ,n}(x/n,y/n) = exp(2πi E(x,y)/n).
+```
+
+This compares A3.5–A3.7’s pairing with A5.3’s Appell–Humbert factors
+on A5.1’s lattice torsion.
+On `ℤ+τℤ`, E has `E(τ,1)=1`, so the standard frame `(τ/n,1/n)` has value ζ_n.
+In PEL notation `φ=2πi ψ` and `E=−ψ`, the formula is `exp(−φ(x,y)/n)`.
+The integral and rational Tate-module versions of this identity have the
+same sign, by passage to the compatible torsion limits of A4.1.
+
+**Check.** On E_τ=ℂ/(ℤ+τℤ), Im τ>0,
+e_(λ_E^can,3)(τ/3,1/3)=e_3^E(τ/3,1/3)=exp(2πi/3).
+
+*Needs:* A5.1 (AbelianLattice.tate), A5.2–A5.3, A3.5–A3.7 and A4.1.
+*Source:* The Poincaré divisor evaluation of A3.5, applied to the
+Appell–Humbert factors of automorphy in A5.3, gives the displayed exponential;
+Conrad, Polarizations §3, p.8, distinguishes evaluation orders. In genus one
+this agrees with ModularForms §10D's direct theta-product calculation.
+
 
 ### A5.7 Degree-one realization conventions
 
@@ -3841,7 +3908,8 @@ Here `AlgebraicModuli` abbreviates the roadmap AlgebraicModuliForArithmeticGeome
   property (Layer F). For a singular curve one first normalizes
   and chooses a point of the normalization.
 - *ModularCurves 0B, 0E, 1C, 1D, 2A–2F, 7E, 7F*: as listed above; the elliptic Picard dual is compared
-  through the inversion adapter `ι_E = λ_E ∘ [−1]` of the Conventions.
+  through the Picard-map identity `λ_E^can=j_E∘[−1]` of the Conventions,
+  while the Weil-pairing comparison through `λ_E^can` is literal equality.
 - *AlgebraicVectorBundles L0B, L0C, L2A, L2B*: finite locally free sheaves with their operations and
   the vector group `V(F)`.
 - *StableReduction, Layer 2*: relative Gorenstein-curve duality supplies the relatively ample

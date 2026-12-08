@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"RelativeFarguesFontaine","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"unassessed"},{"id":"Layer 1","state":"unassessed"},{"id":"Layer 2","state":"unassessed"},{"id":"Layer 3","state":"unassessed"},{"id":"Layer 4","state":"unassessed"},{"id":"Layer 5","state":"unassessed"},{"id":"Layer 6","remaining":"Kedlaya-Liu 1.3.9(b), finite etale gluing, glueable modules, Beauville-Laszlo, and the modification and B-pair sections 6.6-6.16","state":"partial"},{"id":"Layer 7","state":"unassessed"}],"readme_sha":"1650cb915b1e6f3280ad7aaa52a01774176ef75a8d463d145a2dc3e1eb3660ac","roadmap":"RelativeFarguesFontaine","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: RelativeFarguesFontaine
+
+This file documents the status of the RelativeFarguesFontaine roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** This is the first report on this roadmap, and it only covers the start of the algebraic patching layer, Layer 6. Exact squares, patching data, Kedlaya–Liu's Lemmas 1.3.8 and 1.3.9(a), and the basic theory of Stacks glueing pairs are in place. None of the four headline theorems has been established: the ramified Dwork criterion, non-noetherian Beauville–Laszlo, modifications as `B⁺`-lattices, and the `G`-bundle version. The supplied evidence does not show the state of the period-geometry layers 0–5 or of Layer 7.
+
+### Named results
+
+- **Kedlaya–Liu's finite projective patching lemma, part (a)** — assume the first comparison map is surjective for every finite projective datum over an exact square. Then the sections of such a datum form a [finitely presented](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/FiniteProjective.html#TauCeti.ExactSquare.finitePresentation_sections) module, and both comparison maps `Rᵢ ⊗ sections → Mᵢ` are bijective ([first](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/FiniteProjective.html#TauCeti.ExactSquare.bijective_compareLeft), [second](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/FiniteProjective.html#TauCeti.ExactSquare.bijective_compareRight)).
+- **Kedlaya–Liu's surjectivity lemma** — if the first comparison map of a patching datum is surjective, then [so is the second](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/FiniteProjective.html#TauCeti.ExactSquare.surjective_compareRight). When the pieces are finite, some finitely generated submodule of the sections [already surjects onto both](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/FiniteProjective.html#TauCeti.ExactSquare.exists_fg_surjective_compareLeft_compareRight).
+- **Recovery of flat modules over an exact square** — a module whose patching diagonal is injective, for instance a flat one, [is the sections of its canonical datum](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/Data.html#TauCeti.ExactSquare.canUnitEquiv), and its maps [descend uniquely](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/Data.html#TauCeti.ExactSquare.canHomEquiv). For the Zariski square of coprime `f, g` this is gluing of quasicoherent modules, because that square is [exact](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/ExactSquare.html#TauCeti.exactSquare_of_isCoprime).
+- **Regular completions are glueing pairs** — if `f` is a nonzerodivisor, then `R` and its `f`-adic completion [form a glueing pair](https://taucetiproject.org/docs/TauCeti/RingTheory/AdicCompletion/Fracture.html#IsRegular.glueingPair_adicCompletion), even though the completion map need not be flat. This is Stacks Remark 15.92.7, with no noetherian hypothesis.
+- **The spectral covering of a glueing pair** — `Spec R′` and `Spec R_f` [jointly cover](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/GlueingPair.html#TauCeti.GlueingPair.exists_isPrime_comap_eq) `Spec R` (Stacks 15.92.3). This is the maximal-ideal condition that the finite-projective gluing theorem will need.
+
+### Notable definitions and infrastructure
+
+- **[Exact squares](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/ExactSquare.html#TauCeti.ExactSquare)** — the topology-free setting for every patching statement in the layer. Glueing pairs [are a special case](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/GlueingPair.html#TauCeti.GlueingPair.exactSquare), and so are Zariski squares.
+- **[Patching data](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/Data.html#TauCeti.PatchingData)** and their [sections](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/Data.html#TauCeti.PatchingData.sections) — these form a category in which taking sections is [right adjoint to the canonical datum](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/Data.html#TauCeti.PatchingData.canAdjunction). Every later recovery and effectivity statement is phrased through this adjunction.
+- **[The universal patching hypothesis](https://taucetiproject.org/docs/TauCeti/RingTheory/Patching/FiniteProjective.html#TauCeti.UniversalPatching)** — the surjectivity input to Kedlaya–Liu 1.3.9, packaged so that each application needs to verify only this. Density for Tate glueing squares and the completion argument for Beauville–Laszlo are two examples.
+
+### Roadmap coverage
+
+Layer 6 is partial. Most of §6.1 is in place: exact squares, patching data and morphisms, sections, the canonical functor and its adjunction, flat recovery, and the identity and Zariski squares. Tensor products and duals of data, base change along maps of squares, and the comparison with AdicSpacesPartIII's Tate glueing squares are still missing. In §6.2, Lemma 1.3.8 and Lemma 1.3.9(a) are done, but 1.3.9(b), the finite projectivity of sections, is not. In §6.4, glueing pairs have their definition, exactness, quotient comparison, spectral surjectivity and the regular-completion case, but glueable modules, the module torsion criterion and flat-module glueability are missing. Nothing for §6.3 or §§6.5–6.16 appears in the evidence. Layers 0–5 and 7 are unassessed: the supplied material covers only this patching work.
+
+## The frontier
+
+- **Finite projective effectivity, `exactSquare_finiteProjective`** — prove Kedlaya–Liu 1.3.9(b): under the maximal-ideal condition, the sections are finite projective, using rank idempotents and Fitting ideals. The canonical datum then becomes an equivalence on finite projective modules. All of its inputs from §6.1 and §6.2 have landed.
+- **Glueable modules** — the rest of §6.4. This means `IsGlueable`, the module torsion criterion (Stacks 15.92.10), glueability of flat modules (15.92.11), and the flat-completion case.
+- **Non-noetherian Beauville–Laszlo (§6.5)** — the theorem has not been started. It needs glueable modules and the Tor-vanishing step (Stacks 15.92.13–15.92.15). For a nonzerodivisor `f` with finite projective data, there is a shorter route: verify the universal patching hypothesis for the completion square by density (Kedlaya–Liu Remark 2.7.9), then apply 1.3.9(b). The roadmap names AInfCohomology §AI.2.1 as the supplier of the regular-completion case.
+- **Finite étale gluing (§6.3, Kedlaya–Liu 1.3.10)** — this follows once 1.3.9(b) is in, together with AdicSpacesPartIII's trace-pairing criterion for étaleness.
+- **The ramified Dwork criterion (§0.2)** — the roadmap's first headline theorem. Its status is not established here, and the next report should check it.

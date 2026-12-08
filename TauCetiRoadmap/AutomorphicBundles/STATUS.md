@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"AutomorphicBundles","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the coefficient quotient Gᶜ, ineffective-stabilizer descent and the associated-coefficient functor","state":"untouched"},{"id":"Layer 1","remaining":"Deligne's finite tensor stabilizer (stated in Suggested.lean) and the canonical principal bundles of Hodge type","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","remaining":"holomorphic factor and slash congr (11.3–11.4); Hilbert weights 11.11; classical/cusp forms 11.1–11.2 and 11.9–11.21, which need Layers 0–5","state":"partial"},{"id":"Layer 12","state":"untouched"}],"readme_sha":"71aaea5fe5410f6e94700e1102184fa4a13b9e07d80fa6e883853a0b5f975264","roadmap":"AutomorphicBundles","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+# Status: AutomorphicBundles
+
+This file documents the status of the AutomorphicBundles roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Only the elementary, purely functional part of Layer 11 exists so far: automorphy factors, their sections and frame changes, and the adapter to Mathlib's slash actions (11.3 to 11.8, without the holomorphic refinement). No principal bundle, associated bundle, boundary extension or classical form has been started, so Layers 0 to 10 and 12 are untouched.
+
+### Named results
+
+- **Automorphy factors recover the classical slash action.** For the powers of the modular factor cτ + d, the slash action built from automorphy factors is Mathlib's weight-k slash action of SL(2, ℤ) on functions on the upper half-plane ([`slashActionOfAutomorphyFactor_denom`](https://taucetiproject.org/docs/TauCeti/Geometry/Shimura/AutomorphicBundles/ClassicalForms/Slash.html#TauCeti.AutomorphicBundles.slashActionOfAutomorphyFactor_denom)).
+- **Invariance is the transformation law.** A function is fixed by every weight-k slash operator exactly when f(gx) = J(g, x) f(x) for all g and x, so slash-invariant functions are the sections of the factor ([`slashActionOfAutomorphyFactor_invariant_iff`](https://taucetiproject.org/docs/TauCeti/Geometry/Shimura/AutomorphicBundles/ClassicalForms/Slash.html#TauCeti.AutomorphicBundles.slashActionOfAutomorphyFactor_invariant_iff)).
+- **A nonvanishing section detects the cocycle.** If a scalar function obeys the transformation law for some J, then J satisfies the shifted cocycle law at every point where the function is nonzero; the zero function imposes nothing ([`cocycle_at_of_automorphy_of_ne_zero`](https://taucetiproject.org/docs/TauCeti/Geometry/Shimura/AutomorphicBundles/ClassicalForms/AutomorphyFactor.html#TauCeti.AutomorphicBundles.cocycle_at_of_automorphy_of_ne_zero)).
+- **The inverse-base right cocycle.** For the right base action x ↦ g⁻¹x, the factor (x, g) ↦ J(g⁻¹, x) satisfies the right cocycle law, keeping the base action and the slash action as separate constructions ([`AutomorphyFactor.map_mul_inv_rev`](https://taucetiproject.org/docs/TauCeti/Geometry/Shimura/AutomorphicBundles/ClassicalForms/AutomorphyFactor.html#TauCeti.AutomorphicBundles.AutomorphyFactor.map_mul_inv_rev)).
+
+### Notable definitions and infrastructure
+
+- **Normalized automorphy factors** ([`AutomorphyFactor`](https://taucetiproject.org/docs/TauCeti/Geometry/Shimura/AutomorphicBundles/ClassicalForms/AutomorphyFactor.html#TauCeti.AutomorphicBundles.AutomorphyFactor)), valued in an arbitrary monoid and carrying the base-point shift that some printed sources omit. They come with modules of [sections](https://taucetiproject.org/docs/TauCeti/Geometry/Shimura/AutomorphicBundles/ClassicalForms/AutomorphyFactor.html#TauCeti.AutomorphicBundles.AutomorphyFactor.sections) and [frame change](https://taucetiproject.org/docs/TauCeti/Geometry/Shimura/AutomorphicBundles/ClassicalForms/AutomorphyFactor.html#TauCeti.AutomorphicBundles.AutomorphyFactor.changeFrame), which composes in the specified order and identifies section modules. This is the transformation-law side of the later analytic comparison in 11.9.
+- **The slash adapter** ([`slashActionOfAutomorphyFactor`](https://taucetiproject.org/docs/TauCeti/Geometry/Shimura/AutomorphicBundles/ClassicalForms/Slash.html#TauCeti.AutomorphicBundles.slashActionOfAutomorphyFactor)) turns a weight-indexed family of factors into a Mathlib `SlashAction`. It is linear in the coefficients and intertwines frame changes, so modular, Hilbert and Siegel weight conventions can be checked against one interface.
+
+### Roadmap coverage
+
+Layer 11 is partial. The functional automorphy-factor and slash-adapter targets 11.3 to 11.8 are in place, except for the holomorphic refinement of 11.3, its forgetful map to the adapter, and the congruence lemma `slashActionOfAutomorphyFactor_congr` of 11.4. Classical and cusp forms (11.1, 11.2), the analytic comparison and the GL₂, Hilbert, Siegel and unitary weight examples (11.9 to 11.17), and field base change and integral forms (11.18 to 11.21) have not begun. Layers 0 to 10 and Layer 12 are untouched: none of the coefficient quotient, the canonical principal bundles, the associated bundles and realizations, the boundary extensions, the logarithmic periods, the dual BGG complex, the Hodge–Tate tower, the Hecke operators or the expansion principles has been started. Deligne's tensor-stabilizer theorem is stated in `Suggested.lean` but not proved.
+
+## The frontier
+
+- **Arithmetic Hilbert weights (11.11).** The weight labels (k_τ; w) with k_τ ≡ w mod 2, the determinant exponents m_τ = (w − k_τ)/2, and their addition and extensionality. The roadmap lists only Mathlib integer parity as a prerequisite, so this is the nearest target.
+- **Finishing the automorphy-factor targets (11.3, 11.4).** The holomorphic factor, requiring holomorphy in the base point, and its forgetful map to the existing adapter; also the congruence lemma saying that pointwise-equal coefficient families give equal slash values.
+- **Deligne's tensor-stabilizer theorem (1.1).** Finitely many mixed tensors cut out a connected reductive group over every coefficient algebra; `finiteTensorStabilizer` is already stated in `Suggested.lean`. It is the entry point to the canonical principal bundles of Layer 1 and relies on Tau Ceti's comodule representations and linear reductivity.
+- **The coefficient quotient Gᶜ (0.1).** The factorization adapter for G/Z_s, the first step of Layer 0. It depends on ShimuraData §4.9's quotient morphism and on the reductive-group layers named in the README.
+- **Classical and cusp forms (11.1, 11.2).** These are global sections of the canonical and subcanonical extensions, so they wait on 5.3 and 5.4, and through them on Layers 0 to 3.

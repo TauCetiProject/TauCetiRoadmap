@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"SerreWeightAndLevelOptimisation","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2","ts":"2026-12-06T15:09:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"integral degeneracy sequence (1.1), Hecke and Eisenstein application of the congruence module (1.3), Deligne-Serre descent and Jacobian support (1.4)","state":"partial"},{"id":"Layer 2","remaining":"Jacobian map sigma and norm-map identity (2.5), q-new existence in Diamond's criterion (2.4); sections 2.1-2.3 and 2.6-2.13 untouched","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"N(E[l]) comparison for the reduced level (6.1), and sections 6.2-6.12 from the residual newform at M0 to the KW exports","state":"partial"}],"readme_sha":"c4e150e4ec47457d93343e1491920ffbbf4b53ba7cc1d61b1afe0b5835033ea3","roadmap":"SerreWeightAndLevelOptimisation","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2"}-->
+# Status: SerreWeightAndLevelOptimisation
+
+This file documents the status of the SerreWeightAndLevelOptimisation roadmap up until `742227b` (2026-12-06T15:09:54Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Three layers have started and none is finished. Layer 1 has the abstract congruence-module theory and the residual-support criterion. Layer 2 has the algebra of the degeneracy matrix and of Diamond's level-raising criterion, but none of the geometry. Layer 6 has the reduced elliptic level M₀ of §6.1. The weight optimisation, coefficient-prime and dyadic work of Layers 3–5 has not begun.
+
+### Named results
+
+- **U_q on the two degeneracy maps** — for a prime q with qM ∣ N, U_q at level N sends δ(f, g) = V₁f + q^{k−1}V_q g to δ(T_q f + q^{k−1}g, −⟨q⟩f), in any weight and with the diamond character kept ([`HeckeRing.GL2.heckeTCuspNat_degeneracyPair`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/HeckeSlash/BadPrime/Degeneracy.html#HeckeRing.GL2.heckeTCuspNat_degeneracyPair)).
+- **Eigenvalues of ratio q** — a 2 × 2 matrix over a field with determinant qs has characteristic polynomial (X − a)(X − qa) exactly when its trace squared is (q + 1)²s and s is a square. This is the algebra inside Diamond's criterion ([`Matrix.exists_charpoly_eq_X_sub_C_mul_X_sub_C_mul_iff_fin_two`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Charpoly/FinTwo.html#Matrix.exists_charpoly_eq_X_sub_C_mul_X_sub_C_mul_iff_fin_two)).
+- **The reduced level loses exactly the level-lowering primes** — a prime divides M₀ exactly when it divides the conductor M and is not one of the primes q ∥ M with ℓ ∣ v_q(|Δ|) ([`Nat.prime_dvd_reducedEllipticLevel_iff`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/ReducedLevel.html#Nat.prime_dvd_reducedEllipticLevel_iff)).
+- **The congruence module of a free module** — if M is free of rank r over A, then Ψ_φ(M) ≅ (O/η_φ)^r ([`AlgHom.congruenceModuleEquivOfBasis`](https://taucetiproject.org/docs/TauCeti/RingTheory/CongruenceModule/Basic.html#AlgHom.congruenceModuleEquivOfBasis)).
+- **Occurrence of characters** — a character φ : A → k of a module-finite O-algebra has a nonzero joint eigenvector in k ⊗ L exactly when φ kills the annihilator of L. This is the algebraic half of the residual-support test of §1.4 ([`AlgHom.exists_ne_zero_forall_baseChange_eq_smul_iff_annihilator_le`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Eigenspace/JointEigenvector/BaseChange.html#AlgHom.exists_ne_zero_forall_baseChange_eq_smul_iff_annihilator_le)).
+
+### Notable definitions and infrastructure
+
+- **The degeneracy Hecke matrix** — U = [[t, c], [−e, 0]], built from the T_q- and ⟨q⟩-eigenvalues, through which U_q and the level-raising operator η = U_q² − s act on the plane of an eigenform. In weight two, Ribet's factorization of U² − 1 holds as a matrix identity ([`TauCeti.degeneracyHeckeMatrix`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/HeckeSlash/BadPrime/Degeneracy.html#TauCeti.degeneracyHeckeMatrix), [`TauCeti.degeneracyHeckeMatrix_sq_sub_one`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/HeckeSlash/BadPrime/Degeneracy.html#TauCeti.degeneracyHeckeMatrix_sq_sub_one)).
+- **The congruence module and congruence ideal** — Ψ_φ(M) = coker(M[ker φ] → (M/(ker φ)M)_tf) and η_φ = φ(Ann ker φ) for an augmentation φ : A → O. Both are unchanged by localization at denominators that φ sends to units, provided ker φ is finitely generated ([`AlgHom.congruenceModule`](https://taucetiproject.org/docs/TauCeti/RingTheory/CongruenceModule/Basic.html#AlgHom.congruenceModule), [`AlgHom.congruenceModuleLocalizationEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/CongruenceModule/Localization.html#AlgHom.congruenceModuleLocalizationEquiv)).
+- **The reduced elliptic level** — M₀ is defined from integers alone. For a curve over ℚ it can be computed from any globally minimal integral model, which makes it an invariant of the curve ([`Nat.reducedEllipticLevel`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/ReducedLevel.html#Nat.reducedEllipticLevel), [`WeierstrassCurve.IsGlobalMinimal.reducedLevel_eq`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/ReducedLevel.html#WeierstrassCurve.IsGlobalMinimal.reducedLevel_eq)).
+
+### Roadmap coverage
+
+Layer 1 is partial. The integral degeneracy sequence of §1.1 is untouched. §1.2 has the rank-two lattice-index comparison and a torsion criterion stated through localization. §1.3 has the abstract congruence-module API but not the Hecke or Eisenstein application. §1.4 has the occurrence criterion but not Deligne–Serre descent or Jacobian support. Layer 2 is partial. §2.5 has the degeneracy relation on cusp forms, the matrix U and the weight-two factorization of η, but not the Jacobian map σ, the norm-map identity or the character-group transpose. §2.4 has the determinant and ratio-q translation but not the existence of a q-new form. The rest of Layer 2 (§§2.1–2.3, 2.6–2.13) is untouched. Layer 6 is partial: §6.1's definition and arithmetic are done, but the comparison of M₀ with N(E[ℓ]) is missing and §§6.2–6.12 have not started. Layers 3, 4 and 5 are untouched.
+
+## The frontier
+
+- **§2.5 on Jacobians** — construct the Hecke-equivariant σ : J₀(Nq) → J₀(N)² with σ∘δ = η, prove δ′δ = [[q + 1, T_q], [T_q, q + 1]] for the norm maps, and transpose to character groups. This needs ModularCurvesPartII Layers 13–14 and §§12.2–12.4.
+- **The integral degeneracy sequence of §1.1, and with it Diamond's criterion** — §2.4 still needs a vanishing determinant turned into a congruent q-new eigenform. That requires compact Ihara from ModularCurvesPartII §15.7, its parabolic Sym^{k−2} extension, and Deligne–Serre lifting. The same sequence opens Ribet lowering in §2.10.
+- **Finishing §1.2's finite-torsion statement** — the spanning criterion still has to be specialised to O a DVR and H finite free with complementary localizations.
+- **The Eisenstein specialisation in §1.3** — specialise the supplied Eisenstein module at an arithmetic weight and identify Ψ and η with O/(ξ_φ) through the constant-term pairing. This needs IntegralIwasawaTheory §9.1 and ordinary control.
+- **The residual conductor comparison in §6.1** — at ℓ ≥ 5 with E[ℓ] irreducible, identify M₀'s prime-to-ℓ part with N(E[ℓ]). This waits on NeronModelsAndSemistableAbelianVarieties §5.3h.

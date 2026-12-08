@@ -145,10 +145,10 @@ access by posting `awaiting-review` on its own line in a new PR comment; see
 list the roadmaps, and all four are derived from the set of directories that contain a
 `README.md`: the "Roadmaps" list in `README.md`, the `area` dropdown in each of the two issue
 templates, and the root `TauCetiRoadmap.lean`. The first three are regenerated and committed by
-the sync bot after your PR merges, and `TauCetiRoadmap.lean` carries no import list at all
-because `lakefile.toml` globs every module under `TauCetiRoadmap/`. Adding your roadmap to any
-of them by hand does nothing except conflict with every other open roadmap PR, so leave them
-alone; if you want to check what the generated list will look like, run
+the sync bot within about two hours of your PR merging, and `TauCetiRoadmap.lean` carries no
+import list at all because `lakefile.toml` globs every module under `TauCetiRoadmap/`. Adding your
+roadmap to any of them by hand does nothing except conflict with every other open roadmap PR,
+so leave them alone; if you want to check what the generated list will look like, run
 `python3 .github/scripts/check_roadmap_areas.py --fix` locally and then discard the result.
 
 **A new roadmap's directory holds a `metadata.toml` naming its arXiv topic**, as described under

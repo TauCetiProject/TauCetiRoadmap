@@ -216,7 +216,7 @@ the left side by `(E(Y - θm)² P(Y > θm))^{1/2}`, with `E(Y - θm)² = Var Y +
 - `Y ∈ {0, 2}` with probability `1/2` each, `θ = 1/2`: left `1/4`, right `1/2 · 2 = 1`; the
   variance form gives `1/2 · (1 + 1/4) = 0.625`.
 - Negative control: the first form fails for `θ < 0`: `Y = 1`, `θ = -1` gives `4 > 1`.
-- `Y = m` constant, `θ < 1`: both forms are equalities.
+- For constant `Y = m ≥ 0` and `0 ≤ θ < 1`, the variance form is an equality; the first form is an equality exactly when `m = 0` or `θ = 0`.
 
 ### Examples
 
