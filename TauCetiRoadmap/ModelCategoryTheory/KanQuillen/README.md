@@ -437,7 +437,7 @@ projective cofibrations to the diagrams `J(j, −) · K`, for which the simplici
 For an arbitrary `F`, compare through a projectively cofibrant replacement `F' ⟶ F` (Part ModelCategories
 §6.2.2).
 
-*Needs:* §1.4.3, §3.4.2; Part ModelCategories §3.1.4, §3.2.5, §3.2.6, §6.1.3, §6.2.2.
+*Needs:* §1.3.1, §1.4.3, §3.4.2; Part ModelCategories §3.1.4, §3.2.5, §3.2.6, §6.1.3, §6.2.2.
 
 **Checks.**
 
@@ -713,8 +713,8 @@ Layer 1; Part ModelCategories; GeneralizedCohomology §G2.1.
 
 ## Downstream consumers
 
-Part MonoidalModelCategories uses §1.2.1, §1.2.2, §1.3.2, §1.4.3, §2.3.2 and §3.3.2. Part
-EnrichedHomotopyTheory uses §1.3.2, §1.4.3 and §2.3.2, and §6.1.1 in Scope and ownership. Part
+Part MonoidalModelCategories uses §1.2.1, §1.2.2, §1.3.2, §1.4.3, §2.3.2 and §3.3.2, and §6.1.1 in Scope and
+ownership. Part EnrichedHomotopyTheory uses §1.3.2, §1.4.3 and §2.3.2, and §6.1.1 in Scope and ownership. Part
 BousfieldLocalization uses §1.2.1, §1.2.2 and §2.3.2, and §5.1.2 in a Check.
 
 ## Scope and ownership
