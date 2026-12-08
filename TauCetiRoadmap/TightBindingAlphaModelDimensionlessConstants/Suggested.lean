@@ -258,23 +258,43 @@ theorem massConstantSq_three : massConstantSq 3 = 0 := by
 theorem massConstantSq_four_eq : massConstantSq 4 = (94 - 42 * Real.sqrt 5) / 5 := by
   sorry
 
-/-- `README.md`, Layer 5, `5.2`: positivity from `1 < C_N(d)²` (3.2). -/
-theorem massConstantSq_pos {d : ℕ} (hC : 1 < coherenceConstantSq d) : 0 < massConstantSq d := by
+/-- `README.md`, Layer 5, `5.2`: positivity for `4 ≤ d`. -/
+theorem massConstantSq_pos {d : ℕ} (hd : 4 ≤ d) : 0 < massConstantSq d := by
   sorry
 
-/-- `README.md`, Layer 5, `5.2`: upper bound from `C_N(d)² < π² / 3 - 2` (3.2). -/
-theorem massConstantSq_lt {d : ℕ} (hC : coherenceConstantSq d < Real.pi ^ 2 / 3 - 2) :
-    massConstantSq d < Real.pi ^ 2 / 3 - 3 := by
+/-- `README.md`, Layer 5, `5.2`: for `2 ≤ d`, zero exactly at `d = 2, 3`. -/
+theorem massConstantSq_eq_zero_iff {d : ℕ} (hd : 2 ≤ d) :
+    massConstantSq d = 0 ↔ d = 2 ∨ d = 3 := by
   sorry
 
 /-- `README.md`, Layer 5, `5.3`: the unified lattice gap is positive. -/
-theorem latticeUnifiedGap_pos {N d : ℕ} (hN : 2 ≤ N) (hC : 1 < coherenceConstantSq d) :
+theorem latticeUnifiedGap_pos {N d : ℕ} (hN : 2 ≤ N) (hd : 4 ≤ d) :
     0 < latticeUnifiedGap N d := by
   sorry
 
 /-- `README.md`, Layer 5, `5.3`: at `N = d = 4` the mass constant is the smaller, positive gap. -/
 theorem latticeUnifiedGap_four_four :
     latticeUnifiedGap 4 4 = massConstantSq 4 ∧ 0 < latticeUnifiedGap 4 4 := by
+  sorry
+
+/-- The Mandelstam–Tamm / Cramér–Rao ratio `1 / C_N(d)²` of the maximal-current state. -/
+noncomputable def mandelstamTammRatio (d : ℕ) : ℝ := 1 / coherenceConstantSq d
+
+/-- `README.md`, Layer 5, `5.4`: attained at `d = 2`. -/
+theorem mandelstamTammRatio_two : mandelstamTammRatio 2 = 1 := by
+  sorry
+
+/-- `README.md`, Layer 5, `5.4`: attained at `d = 3`. -/
+theorem mandelstamTammRatio_three : mandelstamTammRatio 3 = 1 := by
+  sorry
+
+/-- `README.md`, Layer 5, `5.4`: missed for `4 ≤ d`. -/
+theorem mandelstamTammRatio_lt_one {d : ℕ} (hd : 4 ≤ d) : mandelstamTammRatio d < 1 := by
+  sorry
+
+/-- `README.md`, Layer 5, `5.4`: the deficit is the mass constant over `C_N(d)²`. -/
+theorem one_sub_mandelstamTammRatio {d : ℕ} (hC : coherenceConstantSq d ≠ 0) :
+    1 - mandelstamTammRatio d = massConstantSq d / coherenceConstantSq d := by
   sorry
 
 end TauCetiRoadmap.TightBindingAlphaModelDimensionlessConstants
