@@ -40,7 +40,8 @@ in its own supplier contracts.
 6. [**KanQuillen**](KanQuillen/README.md): the Kan–Quillen model structure on simplicial sets as an instance
    of Part CylinderModelStructures; Kan's `Ex^∞`, right properness and the identification of the fibrations
    with the Kan fibrations; homotopy groups, the long exact sequence and Whitehead's theorem; connectivity,
-   diagonals of bisimplicial sets and hypercovers; Postnikov towers and Eilenberg–MacLane complexes.
+   diagonals of bisimplicial sets and hypercovers; Postnikov towers and Eilenberg–MacLane complexes; the
+   comparison of its weak equivalences with the realization weak equivalences (Layer 6).
 
 ## Scope and boundaries
 
@@ -48,6 +49,9 @@ in its own supplier contracts.
   localizations in Mathlib's sense, derived functors are Mathlib's, and a model structure is a hypothesis
   that supplies a derivability structure. Part ModelCategories Layer 1 sets this up and every later Part
   follows it.
-- **No topological realization.** The equivalence of the weak homotopy equivalences of Part KanQuillen with
-  the realization weak equivalences is owned by GeneralizedCohomology (G2, item 1); comparisons with
-  topological spaces belong to GeneralizedCohomology and AlgebraicTopology.
+- **Topological realization only in a final comparison.** Part KanQuillen builds the Kan–Quillen model
+  structure for `SSet.IsWeakHomotopyEquivalence` without geometric realization; its standalone last layer
+  (Part KanQuillen §6.1.1) proves that these are exactly the maps whose geometric realization is a weak
+  homotopy equivalence, so that its model structure is GeneralizedCohomology §G2.1's
+  `kanQuillen_modelCategory`. No other target of the family uses that comparison. All other comparisons
+  with topological spaces belong to GeneralizedCohomology and AlgebraicTopology.
