@@ -102,7 +102,7 @@ API:
 
 ### 1.5 Smooth tables and C3.1
 
-Prove that for a table of class `C^∞`, the map `Complex.orthonormalBasisOneI.repr ∘ γ` satisfies the hypotheses of SymplecticGeometry/CotangentLagrangian C3.1's convex billiards paragraph and of `exists_billiard_periodic_reflection`: it is smooth, `ℓ`-periodic, of unit speed, injective on `[0, ℓ)`, positively oriented and meets each tangent line only at its point of tangency (BialyMironov2022, Section 2, p. 4, lines 159–164, for the coordinates; the comparison is constructed here). Route: the linear isometry preserves norms and the cross product up to the fixed orientation of `(Re, Im)`. *Needs:* §1.1; Mathlib `Complex.orthonormalBasisOneI`; SymplecticGeometry/CotangentLagrangian C3.1.
+Prove that for a table of class `C^∞`, the map `Complex.orthonormalBasisOneI.repr ∘ γ` satisfies the hypotheses of SymplecticGeometry/CotangentLagrangian §3.1's convex billiards paragraph and of `exists_billiard_periodic_reflection`: it is smooth, `ℓ`-periodic, of unit speed, injective on `[0, ℓ)`, positively oriented and meets each tangent line only at its point of tangency (BialyMironov2022, Section 2, p. 4, lines 159–164, for the coordinates; the comparison is constructed here). Route: the linear isometry preserves norms and the cross product up to the fixed orientation of `(Re, Im)`. *Needs:* §1.1; Mathlib `Complex.orthonormalBasisOneI`; SymplecticGeometry/CotangentLagrangian §3.1.
 
 **Checks.**
 
@@ -176,7 +176,7 @@ Prove that `I ∘ T` reverses the oriented line of a state: with `Λ` the homeom
 
 ### 2.5 Comparison with C3.1
 
-Prove that for a table of class `C^∞`, `Ψ(s, δ) = (s, cos δ)` is a homeomorphism `A → AddCircle ℓ × (−1, 1)` with `Ψ ∘ T = β ∘ Ψ`, where `β` is the next-collision map of SymplecticGeometry/CotangentLagrangian C3.1 for the table `Complex.orthonormalBasisOneI.repr ∘ γ`; C3.1's coordinate `v` is the tangential component `cos δ` of the outgoing velocity (BialyMironov2022, Section 2, p. 4, lines 159–164, for the coordinate meaning). Transport C3.1's circular formula and rational-periodicity criterion through `Ψ`; the circle is smooth whatever finite regularity label is used. *Needs:* §1.5, §2.1; SymplecticGeometry/CotangentLagrangian C3.1.
+Prove that for a table of class `C^∞`, `Ψ(s, δ) = (s, cos δ)` is a homeomorphism `A → AddCircle ℓ × (−1, 1)` with `Ψ ∘ T = β ∘ Ψ`, where `β` is the next-collision map of SymplecticGeometry/CotangentLagrangian §3.1 for the table `Complex.orthonormalBasisOneI.repr ∘ γ`; C3.1's coordinate `v` is the tangential component `cos δ` of the outgoing velocity (BialyMironov2022, Section 2, p. 4, lines 159–164, for the coordinate meaning). Transport C3.1's circular formula and rational-periodicity criterion through `Ψ`; the circle is smooth whatever finite regularity label is used. *Needs:* §1.5, §2.1; SymplecticGeometry/CotangentLagrangian §3.1.
 
 **Checks.**
 
@@ -317,7 +317,7 @@ API:
 - For the map `(x, y) ↦ (x, y²)` of `AddCircle 1 × [0, 1]` only the two boundary circles are non-wandering.
 - For the translation `x ↦ x + 1` of `ℝ` the non-wandering set is empty.
 
-*Needs:* Mathlib `MeasureTheory.MeasurePreserving.conservative`, `MeasureTheory.Conservative.ae_frequently_mem_of_mem_nhds`; SymplecticGeometry/CotangentLagrangian C3.1.
+*Needs:* Mathlib `MeasureTheory.MeasurePreserving.conservative`, `MeasureTheory.Conservative.ae_frequently_mem_of_mem_nhds`; SymplecticGeometry/CotangentLagrangian §3.1.
 
 ### Examples
 
@@ -409,7 +409,7 @@ Prove: if `ρ(C) = p/q` in lowest terms (`q ≥ 1`), then `C` contains a periodi
 
 ### 5.6 The circular table, totally integrable
 
-Prove that the phase cylinder of the circular table is foliated by the rotational invariant curves `δ = c`, `c ∈ (0, π)`, with rotation numbers `c/π`, and that these are all its rotational invariant curves. (Tabachnikov2005, Chapter 3). *Needs:* §2.5, §5.3, §5.4; SymplecticGeometry/CotangentLagrangian C3.1 (circular formula).
+Prove that the phase cylinder of the circular table is foliated by the rotational invariant curves `δ = c`, `c ∈ (0, π)`, with rotation numbers `c/π`, and that these are all its rotational invariant curves. (Tabachnikov2005, Chapter 3). *Needs:* §2.5, §5.3, §5.4; SymplecticGeometry/CotangentLagrangian §3.1 (circular formula).
 
 **Checks.**
 

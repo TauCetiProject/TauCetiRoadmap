@@ -265,7 +265,7 @@ The finite locally free quotients `Q_r = G[p^r]/H[p^r]` have rank `p^{r(ht G −
 
 Source: [Stacks, Proposition 39.23.9, Tag 03BM](https://stacks.math.columbia.edu/tag/03BM), applied over affine opens of `S` to translation by `H[p^r]` on `G[p^r]`; descent and the torsion-level exact sequences give the stated family quotient.
 
-*Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.5–R07.1.6 (torsion levels and divisibility); ModularCurves Layer 0C (finite locally free fppf quotients and descent).
+*Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.5–R07.1.6 (torsion levels and divisibility); ModularCurves Layer 0.3 (finite locally free fppf quotients and descent).
 
 **Checks.**
 
@@ -288,7 +288,7 @@ Assume `N ≥ 3` and `K=K(N)`. The source first defines a Deligne–Mumford modu
 
 The interface consists of the moduli functor and its representing scheme on the good base, smoothness at good primes, the universal `p`-divisible group with `G`-structure, the prime-to-`p` Hecke correspondences, the identification with the supplied good-prime PEL model, and the level-forgetting and complex-uniformization transitions.
 
-*Needs:* Layer 0; PELModuli M1, M0, M2; ModularCurves §5B (the cyclotomic primitive-root scheme); EndoscopicTransferAndUnitaryTraceComparison §7.1 (the same good-prime PEL model)
+*Needs:* Layer 0; PELModuli M1, M0, M2; ModularCurves §5.2 (the cyclotomic primitive-root scheme); EndoscopicTransferAndUnitaryTraceComparison §7.1 (the same good-prime PEL model)
 
 **Checks.**
 
@@ -870,7 +870,7 @@ Assume `ℓ ≠ p`; `K^p` neat.
 
 The interface consists of the compactly supported and ordinary complexes, their smoothness, finite-level finiteness, coefficient change, the Hecke action and the forgetful map from compact support.
 
-*Needs:* EndoscopicTransferAndUnitaryTraceComparison §§7.3, 7.8–7.10; Layer 1; EtaleCohomologyFoundations §§F.0–F.3; Mathlib `AlgebraicGeometry.Scheme.smallEtaleTopology`; SmoothRepresentationsOfLocalGroups SR.0, SR.2, SR.0d
+*Needs:* EndoscopicTransferAndUnitaryTraceComparison §§7.3, 7.8–7.10; Layer 1; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3; Mathlib `AlgebraicGeometry.Scheme.smallEtaleTopology`; SmoothRepresentationsOfLocalGroups SR.0, SR.2, SR.0d
 
 **Checks.**
 
@@ -1819,7 +1819,7 @@ Use ClassicalAdicEtaleCohomology §§4.4–4.5 for algebraic formal completion o
 
 For the cofinal affinoids of 4.3, choose an admissible formal model from an algebraization of the étale map to the finite-level minimal Shimura variety, after admissible blowup if necessary. The toroidal proper map, the interior open immersion and both level maps extend to the same finite diagram. Prove its scheme/adic nearby comparison by the preceding ClassicalAdic theorem, including its naturality under the open/closed support triangle. Relate a power-bounded model `Spf B°` to such models by normalization and the filtered system of finite integral subalgebras. Formal étale neighborhoods descend to a finite diagram and have the same strict-local generic fibre. Thus the nearby comparison passes to these models by the continuity in 4.0c, rather than applying a noetherian theorem to `B°` without a finiteness check. This constructs the nearby comparison and its proper pushforward exchange for the actual `p`-level/`ℓ`-level diagram.
 
-The interface consists of the valuation models, their algebraization, the nearby comparison and its proper-pushforward exchange, perverse exactness of valuation nearby cycles and level compatibility. Source: HS relative, Theorem 4.1 and Corollary 4.2, pp.16–17, Lemma 6.3, p.28; CSnc, proof of Theorem 4.6.1, pp.61–63. The analytic statement can also be checked by BH, Theorem 4.2(8), pp.31–32, for algebraically closed characteristic-zero `K`, prime-to-`p` finite coefficients and a formal model. *Needs:* ClassicalAdicEtaleCohomology §§4.4–4.5, 5.4, 6.2–6.3; LPV.0, LPV.6.1–6.2; EtaleCohomologyFoundations §§F.0–F.3, F.5–F.6, F.8; EtaleDualityAndPerverseSheaves §2.11; AdicCoefficientsAndComparisons L2 (finite-diagram approximation and continuity); ShimuraCompactifications §§7.3, 7.16 and PerfectoidShimuraVarieties Layers 0–4 for the eligible models.
+The interface consists of the valuation models, their algebraization, the nearby comparison and its proper-pushforward exchange, perverse exactness of valuation nearby cycles and level compatibility. Source: HS relative, Theorem 4.1 and Corollary 4.2, pp.16–17, Lemma 6.3, p.28; CSnc, proof of Theorem 4.6.1, pp.61–63. The analytic statement can also be checked by BH, Theorem 4.2(8), pp.31–32, for algebraically closed characteristic-zero `K`, prime-to-`p` finite coefficients and a formal model. *Needs:* ClassicalAdicEtaleCohomology §§4.4–4.5, 5.4, 6.2–6.3; LPV.0, LPV.6.1–6.2; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.5–F.6, F.8; EtaleDualityAndPerverseSheaves §2.11; AdicCoefficientsAndComparisons L2 (finite-diagram approximation and continuity); ShimuraCompactifications §§7.3, 7.16 and PerfectoidShimuraVarieties Layers 0–4 for the eligible models.
 
 **Checks.**
 

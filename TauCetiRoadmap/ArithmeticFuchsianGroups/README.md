@@ -124,7 +124,7 @@ consequence and the analytic transplantation suppliers.
 - For `γ ∈ PSL₂(ℝ)` the squared trace `tr(γ̃²)` is the same for both lifts `±γ̃ ∈ SL₂(ℝ)`.
 - The completed Dedekind zeta function is `Λ_k(s) = |d_k|^(s/2) Γ_ℝ(s)^(r₁) Γ_ℂ(s)^(r₂) ζ_k(s)` in
   LFunctions' normalization, with `Γ_ℝ(s) = π^(−s/2) Γ(s/2)` and `Γ_ℂ(s) = 2(2π)^(−s) Γ(s)`.
-- Adelic measures carry the AA.2.4 Tamagawa normalization. Local volumes are computed in the gauge
+- Adelic measures carry the AdelicAlgebraicGroups §2.4 Tamagawa normalization. Local volumes are computed in the gauge
   `vol(𝒪_v) = 1` for the additive measure self-dual for the reduced-trace pairing and a character
   of conductor `𝒪_v`, with the single global multiplier `|d_k|^(−3/2)`.
 - For `G = PSL₂(ℝ)` or `PGL₂(ℝ)`, `Comm_G(Γ)` is Mathlib's `Subgroup.Commensurable.commensurator`
@@ -212,13 +212,13 @@ Finite-index subgroups and nonmaximal orders are included. Lattices are the cofi
 `Subgroup.IsCofinite` of Tau Ceti (Conventions).
 
 - `isCofinite_normOneImage`: for a totally real number field `k`, a real splitting `S` of `ℍ[k,a,b]`
-  and an order `O`, `Γ(O)` is a lattice: discrete, with finite covolume. Route: AA.3.4's finiteness
+  and an order `O`, `Γ(O)` is a lattice: discrete, with finite covolume. Route: AdelicAlgebraicGroups §3.4's finiteness
   of arithmetic quotients for `SL₁(B)` over `k`; the factors of `SL₁(B)(k ⊗ ℝ)` at the ramified real
   places are compact, so projection to the distinguished factor `SL₂(ℝ)` gives a discrete subgroup
   of finite covolume (Voight, Proposition 38.3.8 for discreteness).
 - `cocompact_normOneImage_iff_anisotropic`: under the same hypotheses, the translates of one compact
   set cover `ℍ` exactly when the norm form of `ℍ[k,a,b]` is anisotropic, that is, when `B` is a
-  division algebra. The division case is AA.3.4's anisotropic compactness (Voight, Main Theorem
+  division algebra. The division case is AdelicAlgebraicGroups §3.4's anisotropic compactness (Voight, Main Theorem
   38.4.3); in the split case `k = ℚ`, `B = M₂(ℚ)`, and `Γ(O)` is commensurable up to conjugacy with
   `PSL₂(ℤ)` and contains parabolic elements, so the quotient has a cusp.
 - Every arithmetic group is a lattice, and every finite-index subgroup of an arithmetic group is
@@ -254,7 +254,7 @@ Finite-index subgroups and nonmaximal orders are included. Lattices are the cofi
 `TauCeti.QuaternionAlgebra.instIsCentral`, `TauCeti.QuaternionAlgebra.instIsSimpleRing`,
 `TauCeti.IntegralOrder.IsOrder`, `TauCeti.IntegralOrder.IsMaximalOrder`, `Subgroup.IsCofinite`,
 `Subgroup.isCofinite_iff_isCofinite_and_finiteIndex`, `Subgroup.isCofinite_conjAct_smul_iff`;
-AdelicAlgebraicGroups AA.3.4;
+AdelicAlgebraicGroups §3.4;
 GL2AutomorphicRepresentationsAndTransfer R17.1.5; FuchsianOrbifolds Layer 0 items 1–3 and L2.1.
 (Voight, Proposition 38.3.8 and Main Theorem 38.4.3; Borel 1981, §§3–4.)
 
@@ -285,7 +285,7 @@ fundamental domain, is
 The formula covers the division case and the split case `k = ℚ`, `B = M₂(ℚ)`, `O ≃ M₂(ℤ)`, where it
 reads `π/3`. Route, in four steps:
 
-- (a) Tamagawa number one: `τ(SL₁(B)) = 1` for the AA.2.4 measure,
+- (a) Tamagawa number one: `τ(SL₁(B)) = 1` for the AdelicAlgebraicGroups §2.4 measure,
   EndoscopicTransferAndUnitaryTraceComparison §6.2 applied to the inner form `SL₁(B)` of `SL₂`;
   `SL₁(B)` is simply connected and semisimple with trivial character group, so `ρ_G = 1` and no
   convergence factors occur.
@@ -301,7 +301,7 @@ reads `π/3`. Route, in four steps:
   norm-one volume: `1 − q⁻²` at a split place and `(1 − q⁻²)/(q − 1)` at a division place. The
   product over all finite places is `ζ_k(2)⁻¹ ∏_(𝔭 ∈ Ram_f)(N𝔭 − 1)⁻¹` by
   `TauCeti.dedekindZeta_eulerProduct_hasProd` at `s = 2`.
-- (d) Strong approximation for `SL₁(B)`, noncompact at `v₀` (AA.4.2), identifies the adelic quotient
+- (d) Strong approximation for `SL₁(B)`, noncompact at `v₀` (AdelicAlgebraicGroups §4.2), identifies the adelic quotient
   with `Γ(O)\SL₂(ℝ)` times the compact local factors; with the global multiplier `|d_k|^(−3/2)`,
   `1 = |d_k|^(−3/2) (π/2) area(Γ(O)\ℍ) (4π²)^(n−1) ζ_k(2)⁻¹ ∏(N𝔭 − 1)⁻¹`, which rearranges to the
   displayed formula.
@@ -370,8 +370,8 @@ positivity of the reduced norm is well defined modulo scalars. Define
   finite-index scaling; it is the intersection of the two maximal orders at adjacent vertices of the
   tree at `2`.
 
-*Needs:* §1.1; EndoscopicTransferAndUnitaryTraceComparison §6.2; AdelicAlgebraicGroups AA.2.4 and
-AA.4.2; ClassicalArithmeticCompletion §7.60; ReductiveGroupsPartII RG2.2.1, RG2.2.2, RG2.2.4;
+*Needs:* §1.1; EndoscopicTransferAndUnitaryTraceComparison §6.2; AdelicAlgebraicGroups §2.4 and
+§4.2; ClassicalArithmeticCompletion §7.60; ReductiveGroupsPartII RG2.2.1, RG2.2.2, RG2.2.4;
 Tau Ceti `TauCeti.dedekindZeta_eulerProduct_hasProd`; Mathlib `NumberField.dedekindZeta`,
 `IsDedekindDomain.HeightOneSpectrum.adicCompletion`; FuchsianOrbifolds L2.1.
 (Voight, Main Theorem 39.1.8, Theorem 39.1.2; Borel 1981, Theorem 7.3.)
@@ -589,7 +589,7 @@ Route, for `C > 0`, with `d_C = ⌊C/π⌋ + 4` and `C′ = 2^(d_C) C`; write `c
 - Maximal-order types: for a maximal order `O` put `G = PGL₁(B)` and let `U ≤ G(𝔸_(k,f))` be the image
   of the normalizer of the adelic completion of `O`; `U` is compact open, local maximal orders are
   conjugate, and an order is determined by its localizations, so `G(k)\G(𝔸_(k,f))/U` is in bijection
-  with the maximal orders modulo `B^×`-conjugacy, a finite set by AA.3.4 (`Reduction.finite_classes`).
+  with the maximal orders modulo `B^×`-conjugacy, a finite set by AdelicAlgebraicGroups §3.4 (`Reduction.finite_classes`).
   Through the splitting, `B^×`-conjugate maximal orders give `PGL₂(ℝ)`-conjugate groups `Λ = Γ(O)`,
   so by the index-two inclusion above finitely many `PSL₂(ℝ)`-classes of `Λ` occur. The split case
   is handled by its own covolume formula and contributes only cusped signatures.
@@ -654,7 +654,7 @@ For a fixed signature the same steps run with the signature's own generator coun
 4 item 5 and Layer 5 item 7, FreeGroupsAndLimitGroups §§6.0a–6.1a and Mathlib `PresentedGroup`; for
 the index-two inclusion, Mathlib `Matrix.ProjectiveSpecialLinearGroup.toPGL`, `toPGL_injective` and
 `toPGL_surj_iff`; for the route, §§1.1–1.3b, the standard presentation and the index-two inclusion,
-FuchsianOrbifolds Layer 4a and Layer 5 item 7, AdelicAlgebraicGroups AA.3.4,
+FuchsianOrbifolds Layer 4a and Layer 5 item 7, AdelicAlgebraicGroups §3.4,
 GL2AutomorphicRepresentationsAndTransfer R17.1.5, ReductiveGroupsPartII RG2.2.2, Tau Ceti
 `MeasureTheory.covolume_eq_card_mul_covolume` and `MeasureTheory.covolume_conjAct_smul`, and Mathlib
 `NumberField.finite_of_discr_bdd` and `Ring.HasFiniteQuotients.finite_absNorm_heightOneSpectrum_le`.
@@ -754,7 +754,7 @@ kernel in the explicit formula of SmallRamificationAndAbelianVarietyBaseCases §
 
 FuchsianOrbifolds Layers 0, 2 (items 1 and 3–5), 4 (item 5), 4a and 5 (item 7).
 FreeGroupsAndLimitGroups §§6.0a–6.1a. EndoscopicTransferAndUnitaryTraceComparison §6.2.
-AdelicAlgebraicGroups AA.2.4, AA.3.4, AA.4.2.
+AdelicAlgebraicGroups §2.4, §3.4, §4.2.
 GL2AutomorphicRepresentationsAndTransfer R17.1.5. ClassicalArithmeticCompletion §7.60.
 ReductiveGroupsPartII RG2.2.1, RG2.2.2, RG2.2.4. SemisimpleAlgebras Layer 3. LFunctions Layer 3.
 ZerosOfLFunctions §1.4, §3.1, §§3.4–3.5, Layer 5. SmallRamificationAndAbelianVarietyBaseCases §§1.0,
@@ -1198,7 +1198,7 @@ PseudodifferentialOperators P7a.
   quaternionic statements about them.
 - Tamagawa number one for `SL₁(B)`: EndoscopicTransferAndUnitaryTraceComparison §6.2 proves
   `τ(S)=1` for every simply connected semisimple group over a number field, inner forms included,
-  with the measure of AdelicAlgebraicGroups §2.4 (AA.2.4). GeometryOfNumbersAndQuadraticArithmetic
+  with the measure of AdelicAlgebraicGroups §2.4. GeometryOfNumbersAndQuadraticArithmetic
   reaches the same value for a quaternion algebra through the zeta-residue calculation in its proof
   that the adjoint group `PGL₁(D)` has Tamagawa number two. The adelic Fourier analysis and Poisson summation behind that
   calculation are AnalyticNumberTheoryPartII §§5.3g–5.3h; nothing here uses them directly.
@@ -1224,7 +1224,7 @@ PseudodifferentialOperators P7a.
   asymptotics, finite order, strip growth and Hadamard factorization: ZerosOfLFunctions §1.4,
   §3.1, §§3.4–3.5 and Layer 5.
 - Strong approximation, adelic class-number finiteness, arithmetic-quotient finiteness and the
-  Tamagawa normalization: AdelicAlgebraicGroups AA.2.4, AA.3.4 and AA.4.2.
+  Tamagawa normalization: AdelicAlgebraicGroups §2.4, §3.4 and §4.2.
 - Bruhat–Tits buildings and the tree of `SL₂` and `PGL₂` over a local field: ReductiveGroupsPartII
   RG2.2.1, RG2.2.2 and RG2.2.4.
 - Surface groups `S⁺(g, m)` with their peripheral elements, finite polygonal surface models, their
@@ -1366,13 +1366,13 @@ the compactified quotient, and the orbifold area formula
 ### From TauCetiRoadmap.EndoscopicTransferAndUnitaryTraceComparison
 
 §6.2: `τ(S) = 1` for every simply connected semisimple group `S` over a number field, with the
-AA.2.4 Tamagawa measure; applied to `S = SL₁(B)`, an inner form of `SL₂`.
+AdelicAlgebraicGroups §2.4 Tamagawa measure; applied to `S = SL₁(B)`, an inner form of `SL₂`.
 
 ### From TauCetiRoadmap.AdelicAlgebraicGroups
 
-AA.2.4 (gauge forms, the Tamagawa normalization and quotient volumes), AA.3.4 (finiteness of the
+§2.4 (gauge forms, the Tamagawa normalization and quotient volumes), AdelicAlgebraicGroups §3.4 (finiteness of the
 volume of arithmetic quotients, compactness of anisotropic quotients, and the finiteness of
-`G(k)\G(𝔸_(k,f))/U` for compact open `U`, its `Reduction.finite_classes`), AA.4.2 (strong
+`G(k)\G(𝔸_(k,f))/U` for compact open `U`, its `Reduction.finite_classes`), AdelicAlgebraicGroups §4.2 (strong
 approximation for simply connected absolutely almost simple groups noncompact at a given place).
 
 ### From TauCetiRoadmap.GL2AutomorphicRepresentationsAndTransfer

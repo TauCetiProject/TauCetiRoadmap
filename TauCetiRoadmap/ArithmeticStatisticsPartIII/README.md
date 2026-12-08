@@ -1322,7 +1322,7 @@ For the proof, For index `p^k` use the local suborder bound `O(p^min(2k−2,20k/
 
 Consume ArithmeticGaloisDuality §R02.3.2, global function fields: its idele group, `S`-units and `S`-class group, the degree of a principal idele, the `S`-unit exact sequence and the finiteness of the `S`-class group, with their finite/nonempty-`S` hypotheses. Tau Ceti's `TauCeti.riemannRochSpace` and `TauCeti.Divisor.dim` (module `TauCeti.FieldTheory.FunctionField.RiemannRoch.Basic`) supply the Riemann–Roch spaces of divisors and their dimensions; AlgebraicCurves Layers 3–5 supply the Riemann–Roch theorem and the `deg D≥2g−1` dimension formula. Use these to construct ideal-lattice fundamental sets and count divisor-bounded sections. The completion-valued charts, their covolumes and their representation action are targets here.
 
-*Needs:* ArithmeticGaloisDuality §R02.3.2, AlgebraicCurves Layers 3–5, AdelicAlgebraicGroups AA.0.
+*Needs:* ArithmeticGaloisDuality §R02.3.2, AlgebraicCurves Layers 3–5, AdelicAlgebraicGroups Layer 0.
 
 ([8], §§3–4.1, pp. 9–12, and §9, pp. 25–28; [19], Theorem 1.5.15, for the Riemann–Roch theorem behind AlgebraicCurves Layer 4.)
 
@@ -1336,7 +1336,7 @@ Consume ArithmeticGaloisDuality §R02.3.2, global function fields: its idele gro
 
 Use the `S`-unit and ideal-class statements in the preceding target, Riemann–Roch lattice counts on local boxes, and the explicit root-group elimination/reduction argument for these split groups. The root-group and torus reduction, bounded-overlap multiset and compact approximation are owned here.
 
-*Needs:* function-field lattices and shells (§2.10), AdelicAlgebraicGroups AA.0 restricted-product measures only.
+*Needs:* function-field lattices and shells (§2.10), AdelicAlgebraicGroups Layer 0 restricted-product measures only.
 
 ([8], §4.3, (16)–(17), Theorem 4.1, pp. 12–14, §§4.4–4.6, pp. 14–19, and §9.2, pp. 26–27.)
 
@@ -2266,7 +2266,7 @@ OperatorTheory, PolarDecomposition Part `C`, targets PD-`C09`–PD-`C18` supply 
 
 ### From AdelicAlgebraicGroups
 
-For number fields, Layers 0–4 supply the restricted-product Haar measure, adelic points, quotient integration, invariant differential/Tamagawa normalization, arithmetic reduction and central-isogeny measure comparison. Only AA.0 is used unchanged for function fields; their reduction and lattice estimates are targets in §2.10. In particular §§2.2–2.4 and §3.4 supply the quotient and fundamental-multiset integrals used in the windowed cubic count. Finite volume does not assert volume one: Local mass and assembly (Supporting uniform estimates) includes the separate `SL₂` volume theorem with its full number-field and differential normalization.
+For number fields, Layers 0–4 supply the restricted-product Haar measure, adelic points, quotient integration, invariant differential/Tamagawa normalization, arithmetic reduction and central-isogeny measure comparison. Only AdelicAlgebraicGroups Layer 0 is used unchanged for function fields; their reduction and lattice estimates are targets in §2.10. In particular §§2.2–2.4 and §3.4 supply the quotient and fundamental-multiset integrals used in the windowed cubic count. Finite volume does not assert volume one: Local mass and assembly (Supporting uniform estimates) includes the separate `SL₂` volume theorem with its full number-field and differential normalization.
 
 ### From SchemeAndStackFoundations and AlgebraicCurves
 
