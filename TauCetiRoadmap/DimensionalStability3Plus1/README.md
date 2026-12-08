@@ -22,7 +22,7 @@ Define `radialForce (L k : ℝ) (d : ℕ) (r : ℝ) : ℝ := L ^ 2 / r ^ 3 - k *
 ### 1.2 Restoring derivative identity (`deriv_radialForce_at_orbit`)
 
 Prove that at any circular orbit `r₀ > 0` (`radialForce L k d r₀ = 0`), `deriv (radialForce L k d) r₀ = ((d : ℝ) - 4) * k * r₀ ^ (-(d : ℤ))`, and in particular vanishes for `d = 4`.
-*Source:* Ehrenfest (1917), Proc. Amsterdam Acad. 20, 200–209, §2; Tangherlini (1963), Nuovo Cimento 27, 636–651, §2.
+*Source:* Ehrenfest (1917), Proc. Amsterdam Acad. 20, 200–209, §2; Tangherlini (1963), Nuovo Cimento 27, 636–651.
 
 ### 1.3 Restoring-rate dimension equivalence (`deriv_radialForce_lt_zero_iff`, `allCircularOrbitsStable_iff`)
 
@@ -54,7 +54,7 @@ Define `ngonPerimeter n = 2 * (n : ℝ) * Real.sin (Real.pi / n)` (the perimeter
 ### 3.1 Dilation scaling functional (`dilationEnergy`)
 
 Define `dilationEnergy (d : ℕ) (k T W lam : ℝ) : ℝ := lam ^ 2 * T - k * lam ^ ((d : ℤ) - 2) * W`.
-*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651, §3; Landau–Lifshitz (1977), §35, pp. 114–116.
+*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651; Landau–Lifshitz (1977), §35, pp. 114–116.
 
 ### 3.2 Sharp dimension classification (`dilationEnergy_three_ge`, `dilationEnergy_four_bddBelow_iff`, `dilationEnergy_tendsto_atBot`)
 
@@ -67,7 +67,7 @@ Prove:
 ### 3.3 All-coupling uniqueness (`bddBelowAllCouplings_iff`)
 
 Among `d ≥ 3` with `T, W > 0`, prove `BddBelowAllCouplings d T W ↔ d = 3`.
-*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651, §3.
+*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651 (stable bound orbits only for `n = 3`, in the gravitational setting); the all-coupling statement for `-β / r²` is proposed here as a check.
 
 ### 3.4 Unitary dilation group and `C_c^∞(ℝ^d \ {0})` quadratic-form classification (`coulombForm_three_ge`, `coulombForm_four_nonneg_iff`, `coulombForm_unbounded_of_five_le`)
 
