@@ -528,7 +528,8 @@ theorem existsUnique_mixed (Ω : Opens (EuclideanSpace ℝ (Fin (n + 1))))
 /-- **Betti's reciprocity theorem** (§4.3). With the major symmetry `C_{iαjβ} = C_{jβiα}`,
 `∫ C∇u : ∇v = ∫ C∇v : ∇u`, which under the minor symmetries is
 `∫ C e(u) : e(v) = ∫ C e(v) : e(u)`; so if `u` and `v` solve a problem with loads `ℓ` and `m`,
-then `ℓ(v) = m(u)`. -/
+then `ℓ(v) = m(u)`. This is a check on the definition of `systemEnergyForm` rather than a target:
+it holds by unfolding the definition and using the major symmetry pointwise. -/
 theorem systemEnergyForm_comm {ι : Type*} [Fintype ι] (Ω : Opens (EuclideanSpace ℝ ι))
     {C : EuclideanSpace ℝ ι → Matrix (ι × ι) (ι × ι) ℝ} (hmajor : ∀ x, (C x)ᵀ = C x)
     (u v : ι → W1p volume Ω 2) :
@@ -564,13 +565,13 @@ def lameOperator (lam mu : ℝ) (φ : EuclideanSpace ℝ ι → EuclideanSpace �
     (lam + mu) *
       ∑ β, iteratedFDeriv ℝ 2 φ x ![EuclideanSpace.single i 1, EuclideanSpace.single β 1] β
 
-/-- **Kelvin's fundamental solution** (§4.4). For `d ≥ 2`, `μ > 0` and `λ + 2μ > 0`,
+/-- **Kelvin's fundamental solution** (§4.4). For `d ≥ 2`, `μ ≠ 0` and `λ + 2μ ≠ 0`,
 `−L(Γe_j) = δ₀e_j` in the sense of distributions: `∫ Γe_j · Lφ = −φ_j(0)` for every smooth
 compactly supported field `φ` (McLean, Chapter 10; Love, §§130–132). This is the distributional
 identity only; the smoothness, symmetry and homogeneity of `Γ` and the solution formula
 `u = Γ * f` are in the README. -/
-theorem kelvin_fundamentalSolution (hd : 2 ≤ Fintype.card ι) {lam mu : ℝ} (hmu : 0 < mu)
-    (hlam : 0 < lam + 2 * mu) {φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
+theorem kelvin_fundamentalSolution (hd : 2 ≤ Fintype.card ι) {lam mu : ℝ} (hmu : mu ≠ 0)
+    (hlam : lam + 2 * mu ≠ 0) {φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ) (j : ι) :
     ∫ x, ∑ i, kelvinMatrix lam mu x i j * lameOperator lam mu φ x i = -φ 0 j := by
   sorry
@@ -892,12 +893,12 @@ def stokesletPressure (x : EuclideanSpace ℝ ι) (j : ι) : ℝ :=
   x j / (‖x‖ ^ Fintype.card ι * sphereArea ι)
 
 /-- **The Stokeslet is the fundamental solution of the Stokes system** (§10.2). For `d ≥ 2` and
-`ν > 0`, `−νΔ(Ue_j) + ∇P_j = δ₀e_j` and `div(Ue_j) = 0` in the sense of distributions:
+`ν ≠ 0`, `−νΔ(Ue_j) + ∇P_j = δ₀e_j` and `div(Ue_j) = 0` in the sense of distributions:
 `−ν∫ Ue_j · Δφ − ∫ P_j div φ = φ_j(0)` for smooth compactly supported fields `φ`, and
 `∫ Ue_j · ∇ψ = 0` for smooth compactly supported functions `ψ` (Galdi, §IV.2). These are the
 distributional identities; the solution formulas `u = Σ_j Ue_j * f_j`, `p = Σ_j P_j * f_j` are in
 the README. -/
-theorem stokeslet_fundamentalSolution (hd : 2 ≤ Fintype.card ι) {ν : ℝ} (hν : 0 < ν) (j : ι) :
+theorem stokeslet_fundamentalSolution (hd : 2 ≤ Fintype.card ι) {ν : ℝ} (hν : ν ≠ 0) (j : ι) :
     (∀ φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι, ContDiff ℝ ∞ φ → HasCompactSupport φ →
       -ν * (∫ x, ∑ i, stokesletVelocity ν x i j *
             ∑ α, iteratedFDeriv ℝ 2 φ x

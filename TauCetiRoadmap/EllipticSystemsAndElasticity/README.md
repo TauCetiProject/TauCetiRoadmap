@@ -176,8 +176,8 @@ Let `F : ℝ^{N×d} → ℝ` be `C²` and `u ∈ C¹(Ω; ℝ^N)` with `∫_K F(�
 `∫ D²F(∇u)(∇φ, ∇φ) ≥ 0`, then the test maps `φ_ε(y) = ε χ(y) sin(η · y / ε) ζ` with
 `χ ∈ C_c^∞(Ω)`: `∇φ_ε = χ cos(η·y/ε) ζ⊗η + O(ε)`, and `cos²(η·y/ε) → 1/2` weakly, give
 `∫ χ² D²F(∇u)(ζ⊗η, ζ⊗η) ≥ 0` for every `χ`. The one-variable case `d = 1` is Legendre's condition of
-[ClassicalCalculusOfVariations](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3557) §2.2
-(for curves in `ℝ^N`); the scalar case `N = 1` says that `D²F(∇u(x))` is positive semidefinite.
+ClassicalCalculusOfVariations §2.2 (for curves in `ℝ^N`); the scalar case `N = 1` says that
+`D²F(∇u(x))` is positive semidefinite.
 
 **Checks.**
 
@@ -405,14 +405,15 @@ Prove:
   (Nečas, Chapter 3; Galdi, §III.3), and the norming of `Lᵖ` by pairings with simple functions.
 - The two-sided form `‖q‖_p ≤ C(‖q‖_{W^{−1,p}} + ‖∇q‖_{W^{−1,p}})`, where
   `‖q‖_{W^{−1,p}} = sup{∫ qφ : ‖φ‖_{W^{1,p′}_0} ≤ 1}`: test against a fixed `φ ∈ C_c^∞(Ω)` with
-  `∫φ = 1` to bound `q_Ω = ∫ qφ − ∫(q − q_Ω)φ`.
+  `∫φ = 1` to bound `q_Ω = ∫ qφ − ∫(q − q_Ω)φ` (Amrouche–Girault (1994), Theorem 2.3 with
+  `m = 0`).
 - **De Rham's theorem in `W^{−1,p}`** (`exists_pressure_of_forall_div_eq_zero`). If
   `ℓ ∈ W^{−1,p}(Ω)^d` vanishes on every `v ∈ W^{1,p′}_0(Ω)^d` with `div v = 0`, there is exactly
   one `q ∈ L^p_0(Ω)` with `ℓ(v) = ∫_Ω q div v` for every `v`, that is `ℓ = −∇q`, and
   `‖q‖_p ≤ C‖ℓ‖`. Route: `g ↦ ℓ(B(g − g_Ω))` is a bounded functional on `L^{p′}(Ω)`, represented
   by BanachSpaceTheory §5.6 by some `q ∈ Lᵖ(Ω)`, of mean zero because the functional vanishes on
   constants; and `v − B(div v)` is divergence free, so `ℓ(v) = ℓ(B div v) = ∫ q div v`
-  (Amrouche–Girault (1994); Galdi, §III.5).
+  (Amrouche–Girault (1994), Lemma 2.7 with `m = 1`; Galdi, §III.5).
 
 **Checks.**
 
@@ -433,8 +434,8 @@ every open `Ω ⊆ ℝ^d` and `1 < p < ∞` there is `C = C(d, p)` with
 `‖∇u‖_p ≤ C‖e(u)‖_p` for every `u ∈ W^{1,p}_0(Ω)^d`. Route: extend by zero and use test maps;
 from `∂_j∂_k u_i = ∂_j e_{ik} + ∂_k e_{ij} − ∂_i e_{jk}`,
 `∂_k u_i = e_{ik} + Σ_j (M_{jk} e_{ij} − M_{ji} e_{jk})`, where `M_{jm}` is the Fourier multiplier
-`ξ_jξ_m/|ξ|²`, bounded on `Lᵖ` by the Mihlin–Hörmander theorem of PDE §2.3 (Ciarlet, §6.3;
-Oleinik–Shamaev–Yosifian, Chapter I). For `p = 2` prove the identity
+`ξ_jξ_m/|ξ|²`, bounded on `Lᵖ` by the Mihlin–Hörmander theorem of PDE §2.3. For `p = 2` (Ciarlet,
+§6.3; Oleinik–Shamaev–Yosifian, Chapter I) prove the identity
 `‖∇u‖²₂ = 2‖e(u)‖²₂ − ‖div u‖²₂` on `H¹₀(Ω)^d` (from `∫ ∂_j u_i ∂_i u_j = ∫ (div u)²`, a null
 Lagrangian of §1.1), so `C = √2`, with equality for divergence-free `u`; in `d = 1`,
 `e(u) = u′` and `C = 1`.
@@ -463,10 +464,10 @@ Prove:
 - **Korn's second inequality** (`korn_second`). `‖u‖_{W^{1,p}} ≤ C(‖u‖_p + ‖e(u)‖_p)` for
   `u ∈ W^{1,p}(Ω)^d`, also when `Ω` is not connected. Route: apply the two-sided Nečas inequality
   of §3.1 to `q = ∂_k u_i`, with `‖∂_k u_i‖_{W^{−1,p}} ≤ ‖u_i‖_p` and
-  `‖∇∂_k u_i‖_{W^{−1,p}} ≤ C‖e(u)‖_p` by the identity of §3.2 (Ciarlet, §6.3; Nitsche (1981)). A
-  bounded Lipschitz domain has finitely many components, each a bounded connected Lipschitz domain
-  (each chart of PDE §1.6 meets one component, and finitely many charts cover the boundary), so
-  the inequality on each component gives it on `Ω`.
+  `‖∇∂_k u_i‖_{W^{−1,p}} ≤ C‖e(u)‖_p` by the identity of §3.2 (for `p = 2`: Ciarlet, §6.3;
+  Nitsche (1981)). A bounded Lipschitz domain has finitely many components, each a bounded
+  connected Lipschitz domain (each chart of PDE §1.6 meets one component, and finitely many charts
+  cover the boundary), so the inequality on each component gives it on `Ω`.
 - **Modulo rigid motions** (`korn_rigid`). `inf_r ‖u − r‖_{W^{1,p}} ≤ C‖e(u)‖_p`, the infimum over
   rigid motions `r`. Route: by contradiction, with Korn's second inequality and the compactness of
   `W^{1,p}(Ω) → Lᵖ(Ω)` of PDE §1.6.
@@ -578,9 +579,10 @@ Prove:
 
 ### 4.3 Betti's reciprocity theorem
 
-Let `C` have the major symmetry. Prove **Betti's theorem** (`systemEnergyForm_comm`, which states
-the symmetry `a(u, v) = a(v, u)`): if `u₁, u₂` solve the traction or the mixed problem with loads
-`ℓ₁, ℓ₂`, then `ℓ₁(u₂) = ℓ₂(u₁)`, both being `a(u₁, u₂) = a(u₂, u₁)`; and
+Let `C` have the major symmetry. Prove **Betti's theorem** (`systemEnergyForm_comm` states the
+symmetry `a(u, v) = a(v, u)`, a check on the definition that holds by unfolding it): if `u₁, u₂`
+solve the traction or the mixed problem with loads `ℓ₁, ℓ₂`, then `ℓ₁(u₂) = ℓ₂(u₁)`, both being
+`a(u₁, u₂) = a(u₂, u₁)`; and
 **Clapeyron's theorem** `ℓ(u) = a(u, u)`, twice the stored energy (Ciarlet, Chapter 6). For the
 loads of §4.2, Betti's identity reads
 `∫_Ω f₁ · u₂ + ∫_{∂Ω} g₁ · Tu₂ = ∫_Ω f₂ · u₁ + ∫_{∂Ω} g₂ · Tu₁`.
@@ -596,7 +598,7 @@ loads of §4.2, Betti's identity reads
 
 ### 4.4 Kelvin's fundamental solution
 
-For isotropic `λ, μ` with `μ > 0` and `λ + 2μ > 0` define `Γ : ℝ^d ∖ {0} → ℝ^{d×d}`
+For isotropic `λ, μ` with `μ ≠ 0` and `λ + 2μ ≠ 0` define `Γ : ℝ^d ∖ {0} → ℝ^{d×d}`
 (`kelvinMatrix`) by
 
 `Γ_ij(x) = ((λ + 3μ)δ_ij |x|^{2−d}/(d − 2) + (λ + μ) x_i x_j |x|^{−d}) / (2μ(λ + 2μ)ω_d)` for
@@ -612,6 +614,16 @@ homogeneous of degree `2 − d` (for `d ≥ 3`); and for `f ∈ C_c^∞(ℝ^d)^d
 `−Lu = f` (McLean, Chapter 10; Love, §§130–132). Route: `LΓ e_j = 0` off `0` by differentiation,
 and the traction flux `∫_{|x|=r} σ(Γ e_j) x/r dH^{d−1} = −e_j` for every `r > 0`, with
 `σ(u) = λ(div u)I + 2μ e(u)`.
+
+Ellipticity, `μ > 0` and `λ + 2μ > 0`, is the natural setting, but the identity needs only `μ ≠ 0`
+and `λ + 2μ ≠ 0`, and the route above does not use positivity. Alternatively, for a fixed `φ` the
+left side, a sum of integrals of the locally integrable kernels `|x|^{2−d}`, `log|x|` and
+`x_ix_j|x|^{−d}` against test functions, is `P(λ, μ)/(μ(λ + 2μ))` for a polynomial `P`, and
+`P(λ, μ) = −μ(λ + 2μ)φ_j(0)` on the open set where both are positive, hence everywhere. For `d = 3`,
+`Γ e_j` is Kelvin's displacement of HalfSpaceElasticityAndHertzContact §1.2 for the force `e_j`, and
+the identity is its distributional identity, under the same hypotheses; this section adds the other
+dimensions, the matrix form, the symmetry and homogeneity of `Γ`, and `u = Γ * f` (Scope and
+ownership).
 
 **Checks.**
 
@@ -1020,8 +1032,8 @@ Giaquinta–Martinazzi, Chapter 9):
 
 ### 9.2 Meyers' higher integrability
 
-Prove (`meyers_system`, which states the case `F = 0` without the bound; Meyers (1963);
-Giaquinta–Martinazzi, Chapter 6): for `0 < λ ≤ Λ` and `q > 2` there is
+Prove (`meyers_system`, which states the case `F = 0` without the bound; Meyers (1963), Theorem 2,
+for `N = 1`; Giaquinta–Martinazzi, Chapter 6): for `0 < λ ≤ Λ` and `q > 2` there is
 `δ = δ(d, N, λ, Λ, q) ∈ (0, q − 2)` such that if `A` is measurable, satisfies the Legendre
 condition with constant `λ` and `|A^{αβ}_{ij}| ≤ Λ`, and `u ∈ H¹(B_R)^N` solves
 `−div(A∇u) = −div F` with `F ∈ L^q(B_R)`, then `∇u ∈ L^{2+δ}(B_{R/2})`, with
@@ -1108,7 +1120,7 @@ Define the Stokeslet `(U, P)` (`stokesletVelocity`, `stokesletPressure`):
 Galdi, §IV.2): `−νΔ(Ue_j) + ∇P_j = δ₀e_j` and `div(Ue_j) = 0` in the sense of distributions,
 that is `−ν∫ Ue_j · Δφ − ∫ P_j div φ = φ_j(0)` and `∫ Ue_j · ∇ψ = 0` for test maps `φ` and test
 functions `ψ`; and for `f ∈ C_c^∞(ℝ^d)^d`, `u = U * f` and `p = Σ_j P_j * f_j` solve the Stokes
-system on `ℝ^d`.
+system on `ℝ^d`. Here `ν > 0` can be weakened to `ν ≠ 0`, since `νU` does not depend on `ν`.
 
 **Checks.**
 
@@ -1204,17 +1216,39 @@ in the plane; and the stationary Stokes system on bounded Lipschitz domains with
   only for the divergence of vector fields, the top degree of the de Rham complex.
 - **BanachSpaceTheory** owns the duality `(Lᵖ(μ))* ≅ L^q(μ)` (§5.6), which de Rham's theorem in
   §3.1 consumes.
-- **[ClassicalCalculusOfVariations](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3557)**
-  owns, in its §2.2, Legendre's necessary condition for curves at weak local minima; for a
-  Lagrangian `F(y′)` it implies the case `d = 1` of §1.2, which §1.2 proves with the other
-  dimensions without consuming it.
+- **HalfSpaceElasticityAndHertzContact** states, in its §1.2, Kelvin's solution in `ℝ³` for
+  `μ ≠ 0`, `λ + 2μ ≠ 0`, with its smoothness and decay; its distributional identity is the case
+  `d = 3` of the identity of §4.4. §4.4 states the identity in every dimension `d ≥ 2`, in matrix
+  form, with the symmetry and homogeneity of `Γ` and the solution formula `u = Γ * f`, and consumes
+  nothing from that roadmap. Either identity gives the other at `d = 3` (take `F = e_j`, or sum over
+  `j`, each column being integrable), after identifying `ι` with `Fin 3`, computing `ω₃ = 4π` and
+  matching the two forms of the operator. Its point loads on the half-space and Hertz's contact
+  theory are outside this roadmap, and it leaves Korn's inequalities, the Lamé system on bounded
+  domains and Betti's and Clapeyron's theorems, which Layers 3 and 4 own, outside its scope.
+- **ClassicalCalculusOfVariations** owns, in its §2.2, Legendre's necessary condition for curves at
+  weak local minima; for a Lagrangian `F(y′)` it implies the case `d = 1` of §1.2, which §1.2 proves
+  with the other dimensions without consuming it.
 - **Prior formalization.** [PDEAtlas](https://github.com/lean-dojo/PDEAtlas) (Apache-2.0, read at
   commit `bf55108`) proves the Legendre–Hadamard condition at interior points for `C²` maps that
   minimize along every compactly supported smooth direction
   (`lagrangian_hessian_rankOne_nonneg_of_isLocalMin` in
   `PDE/CalculusOfVariations/SecondVariation/Legendre.lean`), the necessary condition of §1.2 for
   `C²` maps and Lagrangians depending also on `u` and `x`; §1.2 is developed independently and
-  consumes nothing from it.
+  consumes nothing from it. Google DeepMind's
+  [formal-papers](https://github.com/google-deepmind/formal-papers) (Apache-2.0, read at commit
+  `91adefe6`), a library built on Tau Ceti, has in `PaperLib/Analysis/EllipticBoundarySystems/`
+  Lean proofs (the files named have no `sorry`; the files they import were not read) of: the
+  hierarchy of ellipticity conditions for constant coefficients with the thresholds of the isotropic
+  tensors (`LegendreHadamard.lean`); for `p = 2`, the identity of §3.2 and Korn's first inequality
+  on `H¹₀`, the rigid motions, Korn's inequality for `H¹` maps vanishing on a boundary part of
+  positive surface measure of a connected bounded Lipschitz domain, and Korn's second inequality on
+  bounded Lipschitz domains (`KornElasticity.lean`, `KornClampedProof.lean`,
+  `KornInequalityProof.lean`); the weak displacement and mixed problems for isotropic tensors with
+  `μ > 0`, `2μ + dλ > 0` (`KornElasticity.lean`), and the `H^{k+2}` regularity of the mixed problem
+  on bounded `C^{k+2,γ}` domains whose Dirichlet and traction parts are separated
+  (`MixedLame.lean`, `LameRegularity.lean`); and Bogovskiĭ's right inverse of the divergence in
+  `L^q` on bounded connected Lipschitz domains of `ℝ³` (`BogovskiiLipschitzExistence.lean`). This
+  roadmap was written without it and consumes nothing from it.
 - Not part of this roadmap: Schauder and `Lᵖ` estimates up to the boundary for systems; the
   Lopatinskii–Shapiro condition and the Agmon–Douglis–Nirenberg theory of general boundary
   problems; Stokes regularity up to the boundary (Cattabriga's theorem), and weak tractions,
