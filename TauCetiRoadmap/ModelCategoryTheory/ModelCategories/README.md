@@ -19,8 +19,8 @@ WeakFactorizationSystems.
 **Headline theorems.**
 - A left Quillen functor has an absolute left derived functor computed on cofibrant objects, and a Quillen
   adjunction induces an adjunction of derived functors (§1.1, §2.1).
-- Pushouts along cofibrations between cofibrant objects are homotopy cocartesian, and a model category whose
-  objects are all cofibrant is left proper (§3.3).
+- Pushouts of maps between cofibrant objects along cofibrations are homotopy cocartesian, and a model category
+  whose objects are all cofibrant is left proper (§3.3).
 - In an accessible model category the weak equivalences form an accessible, accessibly embedded
   subcategory of the arrow category (§4.1).
 - Smith's recognition theorem (§4.2).
@@ -86,7 +86,7 @@ within that section — and a single labeled statement, cited as `§3.1.1` here 
 ### 1.1 Deriving functors
 
 **1.1.1.** Prove: let `C` be a model category, `(D, W_D)` a category with weak equivalences that contain the
-isomorphisms and satisfy two out of three, and `F : C ⥤ D` a functor sending trivial cofibrations between
+identities and satisfy two out of three, and `F : C ⥤ D` a functor sending trivial cofibrations between
 cofibrant objects into `W_D`. Then `F` sends weak equivalences between cofibrant objects into `W_D`; that is,
 `(CofibrantObject.localizerMorphism C).Derives (F ⋙ L_D)`. Dually for trivial fibrations between fibrant
 objects and `FibrantObject.localizerMorphism`. (Cisinski, Prop. 2.2.7; Hovey, Lemma 1.1.12.)
@@ -98,16 +98,32 @@ objects and `FibrantObject.localizerMorphism`. (Cisinski, Prop. 2.2.7; Hovey, Le
 **1.1.2.** Prove: in the situation of §1.1.1, `F ⋙ L_D` has a pointwise left derived functor with respect to
 the weak equivalences of `C`; a pair `(LF, α)` is a left derived functor exactly when `α` is an isomorphism
 on cofibrant objects; and for every functor `G` out of the homotopy category of `D`, `LF ⋙ G` is a left
-derived functor of `F ⋙ L_D ⋙ G`. (Cisinski, Prop. 2.3.3, Cor. 2.3.4.)
+derived functor of `F ⋙ L_D ⋙ G`. Dually for right derived functors, computed on fibrant objects.
+(Cisinski, Prop. 2.3.3, Cor. 2.3.4.)
 
-*Needs:* §1.1.1; Mathlib `Derives.hasPointwiseLeftDerivedFunctor`, `Derives.isLeftDerivedFunctor_iff_isIso`;
-Tau Ceti `Derives.isLeftDerivedFunctor_comp`.
+*Needs:* §1.1.1; Mathlib `Derives.hasPointwiseLeftDerivedFunctor`, `Derives.isLeftDerivedFunctor_iff_isIso`
+and their duals; Tau Ceti `main` (after `2fd255d`) `LocalizerMorphism.Derives.isLeftDerivedFunctor_comp`,
+`LocalizerMorphism.Derives.isRightDerivedFunctor_comp`.
 
 **1.1.3.** Prove: for model categories `C`, `C'`, `C''` and functors `F : C ⥤ C'`, `F' : C' ⥤ C''` that
 preserve cofibrant objects and trivial cofibrations between them, the composite of the total left derived
 functors is a total left derived functor of `F ⋙ F'`. (Cisinski, Prop. 2.3.6; Hovey, Thm 1.3.7.)
 
 *Needs:* §1.1.2.
+
+**1.1.4.** Prove: for a model category `C` and `L : C ⥤ H` with `L.IsLocalization (weakEquivalences C)`, a
+map `f` of `C` is a weak equivalence exactly when `L.map f` is an isomorphism. (Cisinski, Cor. 2.2.19;
+Hovey, Thm 1.2.10 (iv).)
+
+*Proof route.* Cofibrant and fibrant replacement and two out of three reduce to a map `f` between bifibrant
+objects. The bifibrant objects compute the localization (Mathlib `BifibrantObject.localizerMorphism` is a
+localized equivalence, and `BifibrantObject.toHoCat` is a localization), so `L.map f` is invertible exactly
+when `f` is a homotopy equivalence. A homotopy equivalence between bifibrant objects is a weak equivalence:
+factor it as a trivial cofibration followed by a fibration `p`, and exhibit `p` as a retract of a weak
+equivalence (Hovey, Prop. 1.2.8).
+
+*Needs:* Mathlib `BifibrantObject.HoCat`, `BifibrantObject.toHoCat` with `toHoCat.IsLocalization`,
+`BifibrantObject.localizerMorphism` with `IsLocalizedEquivalence`.
 
 ### 1.2 Independence of the model structure
 
@@ -134,8 +150,8 @@ weak equivalences as in §1.1.1 such that `F(X, −)` and `F(−, Y)` send trivi
 objects into `W_D` for cofibrant `X`, `Y`. Then `F` is derived by the product of the cofibrant derivability
 structures, and has a left derived bifunctor computed on pairs of cofibrant objects. (Hovey, Prop. 4.3.1.)
 
-*Needs:* §1.1.1; Mathlib product derivability structures, `IsLeftDerivedFunctor₂`; Tau Ceti
-`isLeftDerivedFunctor₂_comp`.
+*Needs:* §1.1.1; Mathlib product derivability structures, `IsLeftDerivedFunctor₂`; Tau Ceti `main` (after
+`2fd255d`) `LocalizerMorphism.Derives.isLeftDerivedFunctor₂_comp`.
 
 **Checks.**
 
@@ -164,12 +180,17 @@ Rem. 2.3.8; Hovey, Def. 1.3.1, Lemma 1.3.4.)
 
 *Needs:* Mathlib `Adjunction.hasLiftingProperty_iff`.
 
-**2.1.2.** Prove: identities and composites of Quillen adjunctions are Quillen; the opposite of a Quillen
-adjunction is one; a Quillen adjunction induces Quillen adjunctions on `Over` and `Under` categories; for a
-map `x : X ⟶ X'`, pushout along `x` and composition with `x` form a Quillen adjunction between `Under X` and
-`Under X'`.
+**2.1.2.** Prove: for an object `X` of a model category `C`, `Under X` is a model category whose weak
+equivalences, cofibrations and fibrations are the maps that the forgetful functor sends to such. Identities
+and composites of Quillen adjunctions are Quillen; the opposite of a Quillen adjunction is one; a Quillen
+adjunction induces Quillen adjunctions on `Over` and `Under` categories; for a map `x : X ⟶ X'`, pushout
+along `x` and composition with `x` form a Quillen adjunction between `Under X` and `Under X'`. (Standard.)
 
-*Needs:* §2.1.1; Mathlib `ModelCategory.over`, `ModelCategory.under`.
+*Proof route.* The structure on `Under X` is Mathlib's `ModelCategory.over` on `Over (op X)` in `Cᵒᵖ`,
+transported along `Over.opEquivOpUnder` and passed to opposites.
+
+*Needs:* §2.1.1; Mathlib `ModelCategory.over`, the model structure on `Cᵒᵖ`, `ModelCategory.transport`,
+`Over.opEquivOpUnder`.
 
 **2.1.3.** Prove: for a Quillen adjunction the total left derived functor of `F` and the total right derived
 functor of `G` exist and are adjoint. (Cisinski, Thm 2.3.9; Hovey, Lemma 1.3.10.)
@@ -180,7 +201,7 @@ functor of `G` exist and are adjoint. (Cisinski, Thm 2.3.9; Hovey, Lemma 1.3.10.
 preserves cofibrations and `G` preserves fibrations between fibrant objects. (Hirschhorn, Prop. 8.5.4;
 Joyal–Tierney, *Quasi-categories vs Segal spaces*, Prop. 7.15.)
 
-*Needs:* §2.1.1, §1.1.1.
+*Needs:* §2.1.1, §1.1.1, §1.1.4.
 
 ### 2.2 Quillen equivalences
 
@@ -190,11 +211,11 @@ equivalence with each of: the derived adjunction is an equivalence; for cofibran
 `F X ⟶ Y` is a weak equivalence exactly when its adjunct is; the derived unit and counit conditions.
 (HTT, Prop. A.2.5.1; Hovey, Def. 1.3.12, Prop. 1.3.13, Cor. 1.3.16.)
 
-*Needs:* §2.1.3; Mathlib `IsLocalizedEquivalence`.
+*Needs:* §1.1.4, §2.1.3; Mathlib `IsLocalizedEquivalence`.
 
 **2.2.2.** Prove: Quillen equivalences satisfy two out of three among composable Quillen adjunctions, and
 the identity adjunction between two model structures with the same weak equivalences, when it is Quillen, is
-a Quillen equivalence. (Hovey, Cors 1.3.14, 1.3.15.)
+a Quillen equivalence. (Hovey, Cor. 1.3.15; the identity clause follows from §2.2.1.)
 
 *Needs:* §2.2.1.
 
@@ -220,17 +241,29 @@ and every map is connected to one between cofibrant objects by trivial fibration
 ### 2.4 Quillen bifunctors
 
 **2.4.1.** Define: a bifunctor `F : C₁ ⥤ C₂ ⥤ C₃` between model categories is a *left Quillen bifunctor* when
-the pushout-product (Mathlib `Functor.PushoutObjObj`) of a cofibration of `C₁` with a cofibration of `C₂` is a
+it preserves initial objects in each variable (`F(∅, Y)` and `F(X, ∅)` are initial for all `X`, `Y`) and the
+pushout-product (Mathlib `Functor.PushoutObjObj`) of a cofibration of `C₁` with a cofibration of `C₂` is a
 cofibration, and a trivial cofibration if one of the two is. Prove: for cofibrant `X` the functor `F(X, −)`
 is left Quillen in the sense of preserving cofibrations and trivial cofibrations, and symmetrically; `F`
-satisfies the hypothesis of §1.3.1. (Hovey, Def. 4.2.1; HTT, Def. A.3.1.1.)
+satisfies the hypothesis of §1.3.1. (Hovey, Def. 4.2.1; HTT, Def. A.3.1.1, whose condition (b), preservation
+of small colimits in each variable, implies the condition on initial objects and holds for the left adjoint
+of an adjunction of two variables.)
+
+*Proof route.* For `∅ ⟶ X` and `j : K ⟶ L` the source of the pushout-product is the pushout of `F(X, K)`
+along the map from the initial object `F(∅, K)` to `F(∅, L)`, which is initial too, so the pushout-product is
+`F(X, j)`.
 
 *Needs:* §1.3.1, §2.1.1.
 
 **Checks.**
 
-- The identity adjunction from the trivial structure on sets to the injective–surjective one is Quillen
-  and not a Quillen equivalence: the derived functor is the functor from sets to a point.
+- The identity adjunction from the trivial structure on sets to the structure on sets with all maps weak
+  equivalences and cofibrations and the isomorphisms as fibrations is Quillen: every map goes to a
+  cofibration and every bijection to a trivial cofibration. It is not a Quillen equivalence: the derived
+  functor is the functor from sets to a point.
+- Neither identity functor between the trivial and the injective–surjective structures on sets is left
+  Quillen: the first sends the cofibration `∗ ⊔ ∗ ⟶ ∗` to a map that is not injective, the second sends the
+  trivial cofibration `∅ ⟶ ∗` to a map that is not a bijection.
 - For Mathlib's model structure on bounded-below cochain complexes and an exact functor between abelian
   categories with enough injectives that has an exact left adjoint, the induced adjunction on complexes is
   Quillen; if the functor is an equivalence it is a Quillen equivalence.
@@ -268,12 +301,13 @@ for which `colim ⊣ const` is a Quillen adjunction, the hypothesis of §3.1.3 h
 homotopy colimit exactly when for some, equivalently every, weak equivalence `F' ⟶ F` with `F'` cofibrant in
 `M_J` the induced map `colim F' ⟶ X` is a weak equivalence. (Cisinski, Ex. 2.3.21.)
 
-*Needs:* §2.1.3, §3.1.3.
+*Needs:* §1.1.4, §2.1.3, §3.1.3.
 
 **3.1.5.** Prove: a left Quillen functor `G : C ⥤ C'` between model categories, in the presence of model
-structures as in §3.1.4 on `J ⥤ C` and `J ⥤ C'` for which postcomposition with `G` is left Quillen, sends a
-cocone with cofibrant point on a levelwise cofibrant diagram that exhibits a homotopy colimit to one that
-exhibits a homotopy colimit.
+structures as in §3.1.4 on `J ⥤ C` and `J ⥤ C'` for which postcomposition with `G` is left Quillen and whose
+cofibrant diagrams are levelwise cofibrant, as for the projective structures, sends a cocone with cofibrant
+point on a levelwise cofibrant diagram that exhibits a homotopy colimit to one that exhibits a homotopy
+colimit.
 
 *Needs:* §1.1.3, §3.1.4.
 
@@ -309,10 +343,11 @@ Prop. 2.3.25.)
 *Needs:* §3.1.4, §3.2.1, §3.2.2.
 
 **3.2.4.** Prove: a square with two parallel weak equivalences is homotopy cocartesian; in a homotopy
-cocartesian square one of two parallel maps is a weak equivalence if the other is; the pasting law for
-homotopy cocartesian squares. (Cisinski, Prop. 2.3.26, for the first assertion.)
+cocartesian square, if a map out of the initial corner is a weak equivalence, so is the parallel map into
+the terminal corner; the pasting law for homotopy cocartesian squares. (Cisinski, Prop. 2.3.26, for the
+first assertion.)
 
-*Needs:* §3.1.2, §3.2.3.
+*Needs:* §1.1.4, §3.1.2, §3.2.3.
 
 **3.2.5.** Prove the gluing lemma: a map of spans of cofibrant objects whose legs toward one side are
 cofibrations and whose three components are weak equivalences induces a weak equivalence of pushouts.
@@ -331,26 +366,33 @@ direct categories.)
 **3.2.7.** Prove the dual statements for homotopy cartesian squares: a pullback square in which all maps are
 fibrations between fibrant objects is homotopy cartesian; a square is homotopy cartesian exactly when its
 transpose is; a square with two parallel weak equivalences is homotopy cartesian; in a homotopy cartesian
-square one of two parallel maps is a weak equivalence if the other is; the pasting law; invariance under
-levelwise weak equivalence of squares; and the dual of the gluing lemma for cospans of fibrant objects.
+square, if a map into the terminal corner is a weak equivalence, so is the parallel map out of the initial
+corner; the pasting law; invariance under levelwise weak equivalence of squares; and the dual of the gluing
+lemma for cospans of fibrant objects.
 (Cisinski, Def. 2.3.22, Props 2.3.25, 2.3.26, dualized.)
 
 *Needs:* §3.1.2, §3.2.2–§3.2.5; Mathlib model structure on `Cᵒᵖ`.
 
 ### 3.3 Properness
 
-**3.3.1.** Define `ModelCategory.IsLeftProper`: the pushout of a weak equivalence along a cofibration is a
-weak equivalence; and `IsRightProper` dually. Prove: `C` is right proper exactly when `Cᵒᵖ` is left proper;
+**3.3.1.** Define `IsLeftProper`: the pushout of a weak equivalence along a cofibration is a weak
+equivalence; and `IsRightProper` dually. Prove: `C` is right proper exactly when `Cᵒᵖ` is left proper;
 properness passes to `Over` and `Under` categories. (HTT, Def. A.2.4.1.)
 
+*Needs:* §2.1.2; Mathlib `ModelCategory.over`, the model structure on `Cᵒᵖ`.
+
 **3.3.2.** Prove: in any model category, the pushout of a weak equivalence between cofibrant objects along a
-cofibration is a weak equivalence, and such a pushout square is homotopy cocartesian. Hence a model
-category in which every object is cofibrant is left proper. (Cisinski, Prop. 2.3.27, Cor. 2.3.28; HTT,
-Prop. A.2.4.2.)
+cofibration is a weak equivalence, and every pushout square of a map between cofibrant objects along a
+cofibration is homotopy cocartesian. Hence a model category in which every object is cofibrant is left
+proper. (Cisinski, Prop. 2.3.27, Cor. 2.3.28; HTT, Prop. A.2.4.2.)
 
-*Proof route.* Cisinski's: the Quillen adjunction between under-categories of §2.1.2 and §1.1.1.
+*Proof route.* Cisinski's: for `x : X ⟶ X'` the derived adjunction (§2.1.3) of the Quillen adjunction between
+`Under X` and `Under X'` of §2.1.2; its unit at a cofibration `X ⟶ Y` is the image of the map `Y ⟶ Y'` of
+the pushout square, and §1.1.4 turns its invertibility into a weak equivalence; Brown's lemma (§1.1.1)
+reduces to trivial cofibrations `x`. For the second assertion factor the map between cofibrant objects as a
+cofibration followed by a weak equivalence and paste with §3.2.3.
 
-*Needs:* §1.1.1, §2.1.2, §3.2.3.
+*Needs:* §1.1.1, §1.1.4, §2.1.2, §2.1.3, §3.2.3.
 
 **3.3.3.** Prove: in a left proper model category every pushout square one of whose legs is a cofibration is
 homotopy cocartesian. (HTT, Prop. A.2.4.4.)
@@ -367,9 +409,9 @@ Cor. 2.3.28, dualized; HTT, Prop. A.2.4.4.)
 **Checks.**
 
 - Pushing weak equivalences along arbitrary maps fails: in bounded-below cochain complexes of abelian
-  groups, with `D` the complex `ℤ = ℤ` in degrees `n`, `n + 1` and `S` the complex `ℤ` in degree `n + 1`,
-  the pushout of the quasi-isomorphism `D ⟶ 0` along the projection `D ⟶ S`, which is not a monomorphism,
-  is `S ⟶ 0`.
+  groups, with `D` the complex `ℤ = ℤ` in degrees `n`, `n + 1` and `S` the complex `ℤ` in degree `n`, the
+  pushout of the quasi-isomorphism `D ⟶ 0` along the projection `D ⟶ S`, which is not a monomorphism, is
+  `S ⟶ 0`, which is not a quasi-isomorphism.
 - The square with corners `S ⟵ 0 ⟶ 0` and terminal corner `S` is a pushout along a cofibration and is
   homotopy cocartesian; the square `0 ⟵ S ⟶ 0` with terminal corner `0` is a pushout and is not homotopy
   cocartesian: the homotopy pushout is the shift of `S`.
@@ -465,7 +507,7 @@ weak equivalences `W` and cofibrations `I.rlp.llp`. (HTT, Def. A.2.6.12, Prop. A
 operations generating `I.rlp.llp`; this gives the stability hypothesis of §4.2.2 and left properness; the
 hypothesis on `W` gives accessibility, so §4.2.1 applies.
 
-*Needs:* §4.2.1, §4.2.2, §3.3.1; Part WeakFactorizationSystems §1.1.1.
+*Needs:* §4.2.1, §4.2.2, §3.3.1; Part WeakFactorizationSystems §2.1.2.
 
 **Checks.**
 
@@ -475,20 +517,27 @@ hypothesis on `W` gives accessibility, so §4.2.1 applies.
 
 ### 4.3 The canonical model structure on small categories
 
-**4.3.1.** Prove: in the category of small categories, the categories with finitely many objects and
-morphisms are finitely presentable; in particular the empty category, the point, the two-point discrete
-category, the arrow `[1]`, the parallel pair, and the category with two objects and one isomorphism between
-them.
+**4.3.1.** Prove: the category `Cat` of small categories is locally finitely presentable, and the
+categories with finitely many objects and morphisms are finitely presentable in it; in particular the
+empty category, the point, the two-point discrete category, the arrow `[1]`, the parallel pair, and the
+category with two objects and one isomorphism between them. (Standard.)
 
-*Needs:* Part AccessibleLimits §5.2.2.
+*Proof route.* Filtered colimits in `Cat` are computed on the sets of objects and of morphisms, filtered
+colimits of sets commuting with the finite limit of composable pairs; a functor out of a finite category is
+a finite family of objects and morphisms subject to finitely many equations, hence factors, essentially
+uniquely, through a stage of a filtered colimit. The arrow `[1]` is a strong generator: a monomorphism of
+`Cat` through which every functor out of `[1]` factors is bijective on morphisms. Conclude with the
+colimits in `Cat`.
+
+*Needs:* Mathlib colimits in `Cat`, `IsCardinalLocallyPresentable.iff_exists_isStrongGenerator`.
 
 **4.3.2.** Prove: the category of small categories has a combinatorial model structure whose weak
 equivalences are the equivalences of categories, whose cofibrations are the functors injective on objects
 and whose fibrations are the isofibrations; it is generated by the functors from the empty category to the
 point, from the two-point discrete category to `[1]`, from the parallel pair to `[1]`, and by the inclusion of
 an object in the category with two objects and one isomorphism; every object is cofibrant and fibrant, and
-it is left and right proper. (Joyal–Tierney, *Strong stacks and classifying spaces*; Rezk, *A model
-category for categories*.)
+it is left and right proper. (Joyal–Tierney, *Strong stacks and classifying spaces*, the model structure on
+internal categories, for the topos of sets; Rezk, *A model category for categories*, the main theorem.)
 
 *Needs:* §4.1.4, §4.3.1, §3.3.1; Part WeakFactorizationSystems §2.1.1; Part AccessibleLimits §3.2.1.
 
@@ -520,7 +569,7 @@ and they are accessible. (GKR, Cor. 2.7; HKRS, Cor. 3.3.4.)
 right-induced structure is combinatorial with generators `I.map F`, `J.map F`. For `M` cofibrantly generated
 and `C` with small limits and colimits such that `I.map F` and `J.map F` admit the small object argument,
 the right-induced structure exists exactly when `U` sends `(J.map F).rlp.llp` into weak equivalences.
-(Hovey, Thm 2.1.19; Berger–Moerdijk, §2.5; Crans.)
+(Hovey, Thm 2.1.19; Berger–Moerdijk, §2.5; Crans, the transfer theorem along a right adjoint.)
 
 *Needs:* §4.1.4, §5.1.1; Part WeakFactorizationSystems §1.1.2, §4.2.4.
 
@@ -538,7 +587,7 @@ Thm 2.2.1.)
 factorization systems, the right acyclicity condition holds if every object `X` of `C` has a map `X ⟶ RX`
 sent by `U` to a weak equivalence with `U(RX)` fibrant, every map of `C` lifts to these, and the diagonal of
 each `RX` factors as a map sent by `U` to a weak equivalence followed by one sent to a fibration. (HKRS,
-Thm 2.2.1, dual form; Berger–Moerdijk, §2.6; Quillen.)
+Thm 2.2.1, dual form; Berger–Moerdijk, §2.6.)
 
 *Needs:* §5.1.1.
 
@@ -599,7 +648,8 @@ cell complexes, the projective structure exists and is cofibrantly generated by 
 
 **6.1.4.** Prove: projective cofibrations are levelwise cofibrations and injective fibrations are levelwise
 fibrations; the identity is a left Quillen equivalence from the projective to the injective structure;
-each of the two structures is left proper when `M` is, and right proper when `M` is. (HTT, Rem. A.2.8.5, Rem. A.2.8.6.)
+each of the two structures is left proper when `M` is, and right proper when `M` is. (HTT, Rems A.2.8.4,
+A.2.8.5, A.2.8.6.)
 
 *Needs:* §6.1.2, §2.2.2, §3.3.1.
 
@@ -642,14 +692,15 @@ homotopy colimits over `J'`.
 
 *Needs:* §6.2.2, §6.2.4.
 
-**6.2.6.** Prove: for a left Quillen bifunctor `⊗ : K ⥤ L ⥤ M` between accessible model categories with small
-colimits and a small category `D`, the functor tensor product `K^{Dᵒᵖ} × L^D ⥤ M`, the coend of `X(d) ⊗ Y(d')`,
-is a left Quillen bifunctor for the projective structure on one side and the injective structure on the
-other. (HTT, Rem. A.2.9.27.)
+**6.2.6.** Prove: for a left Quillen bifunctor `⊗ : K ⥤ L ⥤ M` that is the left adjoint of an adjunction
+of two variables, between accessible model categories with small colimits, and a small category `D`, the
+functor tensor product `K^{Dᵒᵖ} × L^D ⥤ M`, the coend of `X(d) ⊗ Y(d')`, is a left Quillen bifunctor for the
+projective structure on one side and the injective structure on the other. (HTT, Rem. A.2.9.27.)
 
-*Proof route.* For the projective structure on `L^D`: by adjunction it suffices that the right adjoint in the
-first variable sends fibrations of `M` and cofibrations of `L^D` to levelwise fibrations, which is checked
-on the generating projective cofibrations `D(d, −) · j`, where the coend reduces to `X(d) ⊗ j`.
+*Proof route.* HTT's, for the projective structure on `L^D`: the pushout-product with an injective
+cofibration `i` of `K^{Dᵒᵖ}` preserves colimits in the other variable, so it suffices to treat a generating
+projective cofibration `D(d, −) · j`; by the co-Yoneda lemma the coend reduces the pushout-product to
+`i(d) □ j`, a cofibration by §2.4.1 since injective cofibrations are levelwise, trivial if `i` or `j` is.
 
 *Needs:* §2.4.1, §6.1.2, §6.1.3; Mathlib `coend`.
 
@@ -670,19 +721,29 @@ Layers 1–5; Parts AccessibleLimits, WeakFactorizationSystems.
 
 ## Downstream consumers
 
-Every later Part of the family uses Layers 1–3. Part ReedyCategories uses §6.1.2. Part
-CylinderModelStructures uses §4.2.3 and §3.3.2. Part KanQuillen uses §3.2, §3.3 and §4.1.1. Parts
-MonoidalModelCategories, EnrichedHomotopyTheory and BousfieldLocalization use Layers 4–6.
+Part ReedyCategories uses §1.1.1, §2.1.1, §2.4.1, §3.1.4, §3.2.1, §4.1.1 and §6.1.2. Part
+CylinderModelStructures uses §2.1.1, §2.3.2, §3.3.2, §4.1.1 and §4.2.3. Part KanQuillen uses §2.1.1, §2.3.2,
+§3.1.4, §3.2.2–§3.2.6, §3.3.1, §3.3.2, §3.3.4, §4.1.1, §6.1.3 and §6.2.2. Part MonoidalModelCategories uses §1.1.1,
+§1.1.4, §1.3.1, §2.1.1–§2.1.3, §2.2.1, §2.4.1, §3.1.4, §3.2.5, §3.3.1, §4.1.1, §5.1.3, §5.2.1, §6.1.1–§6.1.3,
+§6.2.2 and §6.2.6. Part EnrichedHomotopyTheory uses §1.1.1, §2.1.1, §2.2.1, §3.1.1, §3.3.1, §4.1.3, §4.1.4,
+§4.3.2, §5.1.2, §5.1.3, §6.1.2 and §6.2.2. Part BousfieldLocalization uses §1.1.1, §1.1.4, §2.1.1, §2.1.3,
+§2.1.4, §2.2.1, §2.3.2, §2.4.1, §3.1.1, §3.1.4, §3.2.5, §3.2.6, §3.3.1, §4.1.1–§4.1.3, §4.2.1, §4.2.2,
+§6.1.2–§6.1.4 and §6.2.2.
 
 ## Scope and ownership
 
 Already in the library, cited and not planned: Mathlib's `HomotopicalAlgebra.ModelCategory` with `mk'`, its
-model structures on `Cᵒᵖ`, `Over X` and `Under X` and its transport along equivalences; cylinders, path
-objects, homotopy relations and the fundamental lemma; the homotopy categories of cofibrant, fibrant and
-bifibrant objects; the left derivability structure of cofibrant objects and the right derivability structure
-of fibrant objects; Mathlib's localizer morphisms, derivability structures, pointwise and total derived
+model structures on `Cᵒᵖ` and `Over X` and its transport along equivalences; cylinders, path objects,
+homotopy relations and the fundamental lemma; the homotopy categories of cofibrant, fibrant and bifibrant
+objects; the left derivability structure of cofibrant objects and the right derivability structure of
+fibrant objects; Mathlib's localizer morphisms, derivability structures, pointwise and total derived
 functors, derived functors of bifunctors, derived adjunctions, Guitart exact squares; Tau Ceti's absoluteness
-of derived functors computed by a derivability structure.
+of derived functors computed by a derivability structure, at Tau Ceti `main` after the pinned revision.
+
+The roadmap GeneralizedCohomology (stage G2) constructs the model structures it uses on pointed simplicial
+sets `Under Δ[0]` and on symmetric spectra, and owns those instances; §2.1.2 is the model structure on
+`Under X` for every model category, and §6.1.2 the projective and injective structures for every accessible
+model category.
 
 Not in this roadmap: Reedy model structures (Part ReedyCategories); model structures built from cylinders
 (Part CylinderModelStructures); monoidal and enriched model categories (Part MonoidalModelCategories); left
@@ -695,17 +756,17 @@ Bousfield localization (Part BousfieldLocalization).
 - `AlgebraicTopology/ModelCategory/`: `ModelCategory`, `ModelCategory.mk'`, `CategoryWithCofibrations`,
   `CategoryWithFibrations`, `CategoryWithWeakEquivalences`, `cofibrations`, `fibrations`, `weakEquivalences`,
   `trivialCofibrations`, `trivialFibrations`, `IsCofibrant`, `IsFibrant`, `CofibrantObject`, `FibrantObject`,
-  `BifibrantObject`, `ModelCategory.over`, `ModelCategory.under`, the instance on `Cᵒᵖ`,
-  `ModelCategory.transport`; `Cylinder`, `PathObject`, `LeftHomotopyRel`, `RightHomotopyRel`,
-  `leftHomotopyRel_iff_rightHomotopyRel`; `CofibrantBrownFactorization`, `FibrantBrownFactorization`;
-  `bijective_leftHomotopyClassToHom`; `BifibrantObject.HoCat` with `toHoCat.IsLocalization`;
+  `BifibrantObject`, `ModelCategory.over`, the instance on `Cᵒᵖ`, `ModelCategory.transport`; `Cylinder`,
+  `PathObject`, `LeftHomotopyRel`, `RightHomotopyRel`, `leftHomotopyRel_iff_rightHomotopyRel`;
+  `CofibrantBrownFactorization`, `FibrantBrownFactorization`; `bijective_leftHomotopyClassToHom`;
+  `BifibrantObject.HoCat`, `BifibrantObject.toHoCat` with `toHoCat.IsLocalization`;
   `CofibrantObject.localizerMorphism` with its `IsLocalizedEquivalence` and `IsLeftDerivabilityStructure`
   instances; `FibrantObject.localizerMorphism` with `IsRightDerivabilityStructure`;
   `BifibrantObject.localizerMorphism` and the two inclusions of bifibrant objects with
   `IsLocalizedEquivalence`.
 - `CategoryTheory/Localization/`: `Functor.IsLocalization`, `LocalizerMorphism`,
   `LocalizerMorphism.localizedFunctor`, `IsLocalizedEquivalence`, `LeftResolution`, `RightResolution`,
-  `IsLeftDerivabilityStructure`, `IsRightDerivabilityStructure`, `IsLeftDerivabilityStructure.mk'`, the
+  `IsLeftDerivabilityStructure`, `IsRightDerivabilityStructure`, `IsRightDerivabilityStructure.mk'`, the
   product of derivability structures, `LocalizerMorphism.Derives`,
   `Derives.hasPointwiseLeftDerivedFunctor`, `Derives.isLeftDerivedFunctor_iff_isIso` and duals,
   `Adjunction.localization`.
@@ -713,6 +774,13 @@ Bousfield localization (Part BousfieldLocalization).
   `HasLeftDerivedFunctor`, `HasPointwiseLeftDerivedFunctor`, `totalLeftDerived`, `IsLeftDerivedFunctor₂`,
   `HasLeftDerivedFunctor₂`, `Adjunction.derived`.
 - `CategoryTheory/GuitartExact/`: `TwoSquare.GuitartExact`, the comma-square and base-change statements.
+- `CategoryTheory/LiftingProperties/Adjunction.lean`: `Adjunction.hasLiftingProperty_iff`.
+  `CategoryTheory/Limits/Shapes/Pullback/PullbackObjObj.lean`: `Functor.PushoutObjObj`.
+  `CategoryTheory/Limits/Shapes/End.lean`: `coend`. `CategoryTheory/Comma/Over/Basic.lean`:
+  `Over.opEquivOpUnder`.
+- `CategoryTheory/Category/Cat/Colimit.lean`: colimits in `Cat`. `CategoryTheory/Presentable/`:
+  `IsCardinalLocallyPresentable.iff_exists_isStrongGenerator`, the solution-set condition for accessible
+  functors (`SolutionSetCondition.lean`).
 - `CategoryTheory/MorphismProperty/`: `functorCategory`, `HasTwoOutOfThreeProperty`, and the contract of
   Part WeakFactorizationSystems.
 - `CategoryTheory/Functor/KanExtension/`: `Functor.lan`, `Functor.ran`, `lanAdjunction`, `ranAdjunction`,
@@ -722,36 +790,39 @@ Bousfield localization (Part BousfieldLocalization).
 
 ### From Tau Ceti
 
-- `TauCeti/CategoryTheory/Localization/DerivabilityStructure/Derives.lean`:
-  `LocalizerMorphism.Derives.isLeftDerivedFunctor_comp`, `isRightDerivedFunctor_comp`,
-  `isLeftDerivedFunctor₂_comp`.
-- `TauCeti/CategoryTheory/Localization/DerivabilityStructure/OfFunctorialResolutions.lean`: the left
-  derivability structure of a functorial left resolution.
+- At Tau Ceti `main` after the pinned revision `2fd255d`:
+  `TauCeti/CategoryTheory/Localization/DerivabilityStructure/Derives.lean`, with
+  `CategoryTheory.LocalizerMorphism.Derives.isLeftDerivedFunctor_comp`,
+  `CategoryTheory.LocalizerMorphism.Derives.isRightDerivedFunctor_comp` (§1.1.2) and
+  `CategoryTheory.LocalizerMorphism.Derives.isLeftDerivedFunctor₂_comp` (§1.3.1).
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part AccessibleLimits
 
-§6.2.1, §6.2.2 (preimages and intersections of accessibly embedded subcategories), §7.1.1 (completeness),
-§7.1.2 (adjoint functor theorems), §7.1.4 (functor categories).
+§3.2.1 (isofibrations), §5.2.1, §5.2.2 (accessibility of categories of coalgebras and algebras), §6.2.1
+(preimages of accessibly embedded subcategories), §7.1.1 (completeness), §7.1.3 (an accessible category is
+complete exactly when it is cocomplete), §7.1.4 (functor categories).
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part WeakFactorizationSystems
 
-§1.1.1–§1.1.3 (lifting classes), §2.1.1–§2.1.3 (small object argument), §3.2.1–§3.2.3 (accessible weak
-factorization systems), §4.2.3, §4.2.4 (lifting theorem).
+§1.1.1–§1.1.3 (lifting classes), §2.1.1, §2.1.2 (small object argument), §3.2.1–§3.2.3 (accessible weak
+factorization systems), §3.3.2 (cloven maps), §4.2.3, §4.2.4 (lifting theorem).
 
 ## References
 
 - **Cisinski.** Denis-Charles Cisinski, *Higher Categories and Homotopical Algebra*, Cambridge Studies in
   Advanced Mathematics 180, Cambridge University Press, 2019,
-  [author's PDF](https://cisinski.app.uni-regensburg.de/CatLR.pdf). Prop. 2.2.7; §2.3: Props 2.3.3, 2.3.6,
-  Cor. 2.3.4, Def. 2.3.7, Rem. 2.3.8, Thm 2.3.9, Props 2.3.11–2.3.13, 2.3.14, Cors 2.3.17–2.3.19,
-  Def. 2.3.20, Ex. 2.3.21, Def. 2.3.22, Ex. 2.3.23, Rem. 2.3.24, Props 2.3.25–2.3.27, Cors 2.3.28, 2.3.29.
+  [author's PDF](https://cisinski.app.uni-regensburg.de/CatLR.pdf). Prop. 2.2.7, Cor. 2.2.19; §2.3:
+  Props 2.3.3, 2.3.6, Cor. 2.3.4, Def. 2.3.7, Rem. 2.3.8, Thm 2.3.9, Props 2.3.11–2.3.13, 2.3.14,
+  Cors 2.3.17–2.3.19, Def. 2.3.20, Ex. 2.3.21, Def. 2.3.22, Ex. 2.3.23, Rem. 2.3.24, Props 2.3.25–2.3.27,
+  Cors 2.3.28, 2.3.29.
 - **Hovey.** Mark Hovey, *Model Categories*, Mathematical Surveys and Monographs 63, American Mathematical
-  Society, 1999. Lemma 1.1.12; §1.3: Def. 1.3.1, Lemma 1.3.4, Thm 1.3.7, Lemma 1.3.10, Def. 1.3.12,
-  Prop. 1.3.13, Cors 1.3.14–1.3.16; Def. 2.1.17, Thm 2.1.19; Prop. 4.3.1; Thm 5.1.3.
+  Society, 1999. Lemma 1.1.12; Prop. 1.2.8, Thm 1.2.10; §1.3: Def. 1.3.1, Lemma 1.3.4, Thm 1.3.7,
+  Lemma 1.3.10, Def. 1.3.12, Prop. 1.3.13, Cors 1.3.14–1.3.16; Def. 2.1.17, Thm 2.1.19; Prop. 4.3.1;
+  Thm 5.1.3.
 - **HTT.** Jacob Lurie, *Higher Topos Theory*, author's PDF, version of 9 April 2017,
   [math.ias.edu/~lurie/papers/HTT.pdf](https://www.math.ias.edu/~lurie/papers/HTT.pdf). Prop. A.2.3.1,
   Def. A.2.4.1, Props A.2.4.2, A.2.4.4, Prop. A.2.5.1, Def. A.2.6.1, Cor. A.2.6.8, Prop. A.2.6.10,
-  Def. A.2.6.12, Prop. A.2.6.15, Prop. A.2.8.2, Rems A.2.8.5, A.2.8.6, Prop. A.2.8.7, Rem. A.2.8.8,
+  Def. A.2.6.12, Prop. A.2.6.15, Prop. A.2.8.2, Rems A.2.8.4–A.2.8.6, Prop. A.2.8.7, Rem. A.2.8.8,
   Prop. A.2.8.9, Rem. A.2.9.27, Def. A.3.1.1.
 - **HKRS.** Kathryn Hess, Magdalena Kędziorek, Emily Riehl and Brooke Shipley, *A necessary and sufficient
   condition for induced model structures*, J. Topol. 10 (2017), 324–369,
@@ -760,7 +831,7 @@ factorization systems), §4.2.3, §4.2.4 (lifting theorem).
 - **GKR.** Richard Garner, Magdalena Kędziorek and Emily Riehl, *Lifting accessible model structures*,
   J. Topol. 13 (2020), 59–76, [arXiv:1802.09889](https://arxiv.org/abs/1802.09889). Prop. 2.3, Cor. 2.7.
 - **Rosický.** Jiří Rosický, *Accessible model categories*, Appl. Categ. Structures 25 (2017), 187–196,
-  [arXiv:1503.05010](https://arxiv.org/abs/1503.05010). Rem. 4.2, Def. 5.1, Rem. 5.2.
+  [arXiv:1503.05010](https://arxiv.org/abs/1503.05010). Def. 5.1, Rem. 5.2.
 - **Beke.** Tibor Beke, *Sheafifiable homotopy model categories*, Math. Proc. Cambridge Philos. Soc. 129
   (2000), 447–475, [arXiv:math/0102087](https://arxiv.org/abs/math/0102087). Def. 1.5, Thm 1.7, Prop. 1.15.
 - **Simpson.** Carlos Simpson, *Homotopy Theory of Higher Categories*, New Mathematical Monographs 19,
@@ -770,15 +841,18 @@ factorization systems), §4.2.3, §4.2.4 (lifting theorem).
   Math. Helv. 78 (2003), 805–831, [arXiv:math/0206094](https://arxiv.org/abs/math/0206094). §2.5, §2.6;
   cited by locator only.
 - **Joyal.** André Joyal, *The theory of quasi-categories and its applications*, lecture notes, CRM
-  Barcelona, 2008. Prop. E.1.10, as cited in Muro, *Dwyer–Kan homotopy theory of enriched categories*, §1;
-  cited by locator only.
+  Barcelona, 2008. Prop. E.1.10, as cited in Muro, §1; cited by locator only.
+- **Muro.** Fernando Muro, *Dwyer–Kan homotopy theory of enriched categories*, J. Topol. 8 (2015), 377–413,
+  [arXiv:1201.1575](https://arxiv.org/abs/1201.1575). §1, for Joyal's Prop. E.1.10.
 - **Joyal–Tierney.** André Joyal and Myles Tierney, *Strong stacks and classifying spaces*, in Category
-  Theory (Como, 1990), Lecture Notes in Math. 1488, Springer, 1991; *Quasi-categories vs Segal spaces*,
-  Contemp. Math. 431 (2007), Prop. 7.15. Cited by locator only.
-- **Rezk.** Charles Rezk, *A model category for categories*, unpublished note. Cited by locator only.
+  Theory (Como, 1990), Lecture Notes in Math. 1488, Springer, 1991, cited for its model structure on
+  internal categories, for the topos of sets; *Quasi-categories vs Segal spaces*, Contemp. Math. 431 (2007),
+  Prop. 7.15.
+- **Rezk.** Charles Rezk, *A model category for categories*, unpublished note; its main theorem, the model
+  structure on `Cat`.
 - **Crans.** Sjoerd E. Crans, *Quillen closed model structures for sheaves*, J. Pure Appl. Algebra 101
-  (1995), 35–57. Cited by locator only.
+  (1995), 35–57; its transfer theorem for cofibrantly generated model structures along a right adjoint.
 - **Hirschhorn.** Philip S. Hirschhorn, *Model Categories and Their Localizations*, Mathematical Surveys and
   Monographs 99, American Mathematical Society, 2003. Prop. 8.5.4, Thm 11.6.1; cited by locator only.
 - **KM.** Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*, Adv. Math. 218 (2008),
-  1286–1318. The source of Mathlib's derivability structures; cited by locator only.
+  1286–1318. The source of Mathlib's derivability structures.
