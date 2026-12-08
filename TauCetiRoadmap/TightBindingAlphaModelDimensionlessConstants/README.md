@@ -1,6 +1,6 @@
 # Roadmap: Dimensionless invariant constants on the tight-binding alpha discrete lattice model
 
-**Summary.** This roadmap plans the formalization of five connected layers for finite open tight-binding chains on a discrete lattice: (1) the open-chain hopping Hamiltonian `H = -t · A(P_N)` and position observable `X` on `ℓ²(Fin N)`, its standing-wave sine eigenvectors, and the fundamental transport mode `modeOneState` (`pathSinVec N 1` normalized) whose position variance `variance X ψ` ties to the dimensionless ratio `C_N(d)` (connecting to `adjSpectrum_pathGraph` in `GraphSpectra` §2.6); (2) the maximal group velocity `maxCurrent = |a * t| * λ₁(P_N)`, lattice-spacing cancellation in `tauStep`, and the step-time energy-scale convention; (3) the closed-form dimensionless constant `C_N(d)` (`coherenceConstantSq 4 = (99 - 42√5) / 5 > 1`), its saturation iff `d ∈ {2, 3}`, strict monotonicity on `{d | 3 ≤ d}`, `1 < coherenceConstantSq d < π² / 3 - 2` for `d ≥ 4`, and its asymptotic limit `Tendsto coherenceConstant atTop (𝓝 √(π² / 3 - 2))`; and (4) as a linear-algebra prerequisite for correlation decay on the discrete lattice, exponential decay of connected correlations for real symmetric transfer matrices whose leading eigenvalue `μ_{i₀}` is separated from `[0, λ₁]`; and (5) the dimensionless spectral gap of the open chain `chainSpectralGap N = 2 cos(π/(N+1)) - 2 cos(2π/(N+1))` (in units of `|t|`, equal to `1` at `N = 4`), the dimensionless mass constant `massConstantSq d = coherenceConstantSq d - 1` (zero iff `d ∈ {2, 3}`, positive for `d ≥ 4`), and the unified lattice gap `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d) > 0`.
+**Summary.** This roadmap plans the formalization of five connected layers for finite open tight-binding chains on a discrete lattice: (1) the open-chain hopping Hamiltonian `H = -t · A(P_N)` and position observable `X` on `ℓ²(Fin N)`, its standing-wave sine eigenvectors, and the fundamental transport mode `modeOneState` (`pathSinVec N 1` normalized) whose position variance `variance X ψ` ties to the dimensionless ratio `C_N(d)` (connecting to `adjSpectrum_pathGraph` in `GraphSpectra` §2.6); (2) the maximal group velocity `maxCurrent = |a * t| * λ₁(P_N)`, lattice-spacing cancellation in `tauStep`, and the step-time energy-scale convention; (3) the closed-form dimensionless constant `C_N(d)` (`coherenceConstantSq 4 = (99 - 42√5) / 5 > 1`), its saturation iff `d ∈ {2, 3}`, strict monotonicity on `{d | 3 ≤ d}`, `1 < coherenceConstantSq d < π² / 3 - 2` for `d ≥ 4`, and its asymptotic limit `Tendsto coherenceConstant atTop (𝓝 √(π² / 3 - 2))`; and (4) as a linear-algebra prerequisite for correlation decay on the discrete lattice, exponential decay of connected correlations for real symmetric transfer matrices whose leading eigenvalue `μ_{i₀}` is separated from `[0, λ₁]`; and (5) the dimensionless spectral gap of the open chain `chainSpectralGap N = 2 cos(π/(N+1)) - 2 cos(2π/(N+1))` (in units of `|t|`, equal to `1` at `N = 4`), the dimensionless mass constant `massConstantSq d = coherenceConstantSq d - 1` (zero at `d = 2, 3`, positive whenever `1 < C_N(d)²`), and the unified lattice gap `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d) > 0`.
 
 ## Conventions
 
@@ -80,20 +80,20 @@ In the setting of 4.1 and with `0 < λ₁ < hT.eigenvalues i0` (every non-`i0` e
 
 ## Layer 5: Lattice spectral gap, dimensionless mass constant, and unified lattice gap
 
-*Needs:* Layers 1 and 3 (`openHamiltonian_mulVec_pathSinVec`, `two_mul_cos_pi_div_five_eq_goldenRatio`, `coherenceConstantSq_eq_one_iff`, `one_lt_coherenceConstantSq_lt`, `coherenceConstantSq_four_eq`) and Mathlib (`Real.cos_lt_cos_of_nonneg_of_le_pi`, `Real.cos_pi_div_five`).
+*Needs:* Layers 1 and 3 (`openHamiltonian_mulVec_pathSinVec`, `two_mul_cos_pi_div_five_eq_goldenRatio`, `coherenceConstantSq_four_eq`; the bounds of 3.2 only as hypotheses) and Mathlib (`Real.cos_lt_cos_of_nonneg_of_le_pi`, `Real.cos_pi_div_five`).
 
 ### 5.1 Spectral gap of the open chain (`chainSpectralGap_pos`, `chainSpectralGap_four`)
 
 By 1.2, for `t > 0` the two lowest eigenvalues of `openHamiltonian t N` are `-2 t cos(π/(N+1))` and `-2 t cos(2π/(N+1))`, so their difference is `t * chainSpectralGap N`. Prove `0 < chainSpectralGap N` for `2 ≤ N`, and `chainSpectralGap 4 = 1` (from `2 cos(π/5) = φ` and `2 cos(2π/5) = φ - 1`).
 *Source:* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), §1.4.4 (*The path*, p. 9).
 
-### 5.2 Dimensionless mass constant (`massConstantSq_eq_zero_iff`, `massConstantSq_pos`, `massConstantSq_four_eq`)
+### 5.2 Dimensionless mass constant (`massConstantSq_two`, `massConstantSq_three`, `massConstantSq_four_eq`, `massConstantSq_pos`, `massConstantSq_lt`)
 
-For `2 ≤ d`, prove `massConstantSq d = 0 ↔ d = 2 ∨ d = 3` (from 3.1), `0 < massConstantSq d < Real.pi ^ 2 / 3 - 3` for `4 ≤ d` (from 3.2), and `massConstantSq 4 = (94 - 42 * Real.sqrt 5) / 5`.
+Prove `massConstantSq 2 = 0`, `massConstantSq 3 = 0`, and `massConstantSq 4 = (94 - 42 * Real.sqrt 5) / 5`; and, for any `d`, `0 < massConstantSq d` from `1 < coherenceConstantSq d` and `massConstantSq d < Real.pi ^ 2 / 3 - 3` from `coherenceConstantSq d < Real.pi ^ 2 / 3 - 2`. Both hypotheses hold for `4 ≤ d` by 3.2 (`TightBindingChain.one_lt_uncertaintyRatio`, `TightBindingChain.uncertaintyRatio_lt_sqrt_pi_sq_div_three_sub_two` in physlib), so this layer does not need the monotonicity of 3.2.
 
-### 5.3 Unified lattice gap (`latticeUnifiedGap_pos`)
+### 5.3 Unified lattice gap (`latticeUnifiedGap_pos`, `latticeUnifiedGap_four_four`)
 
-For `2 ≤ N` and `4 ≤ d`, prove `0 < latticeUnifiedGap N d`, and `latticeUnifiedGap 4 4 = massConstantSq 4` (since `massConstantSq 4 < 1 = chainSpectralGap 4`).
+For `2 ≤ N` and `1 < coherenceConstantSq d`, prove `0 < latticeUnifiedGap N d`; and prove `latticeUnifiedGap 4 4 = massConstantSq 4` and `0 < latticeUnifiedGap 4 4` (since `0 < massConstantSq 4 < 1 = chainSpectralGap 4`).
 
 ## Scope and ownership
 
