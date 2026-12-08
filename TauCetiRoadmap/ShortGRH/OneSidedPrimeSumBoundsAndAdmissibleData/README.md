@@ -1567,7 +1567,8 @@ quotient; the comparisons are made in 1.1, and this section lists where.
 - *One generating family and elementary divisors:* 1.1 (h), and for a basis 1.1, paragraph *In standard terms*.
 - *Fitting ideals:* 1.1 (i), and 1.1 (j) for modules that are not finitely generated.
 
-*Needs:* 1.1.
+*Needs:* 1.1; PadicMeasuresIwasawaAlgebras §6.5a (over a discrete valuation ring, `len_O(Q) = v_O(Fitt₀(Q))` for every
+finitely generated `Q`, from which the paragraph *In standard terms* of 1.1 derives the equivalence with lengths).
 
 ### 7.4 The remainders `R_q` and the Riesz remainders of Dirichlet characters
 
