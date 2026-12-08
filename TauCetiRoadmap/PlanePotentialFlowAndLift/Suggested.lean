@@ -1,6 +1,7 @@
 import Mathlib
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
 import TauCeti.Analysis.Contour.Winding.Number.Basic
+import TauCeti.Analysis.Green.Basic
 
 /-!
 # Plane potential flow and the theory of lift: target signatures
@@ -23,8 +24,9 @@ past a circular cylinder with circulation and its stagnation points (`cylinder_f
 force and moment theorems (`blasius_force`, `blasius_moment`), the circle identity
 behind Kutta–Joukowski (`circleIntegral_sq_eq_two_mul_circleIntegral`) and, for a body, the
 Kutta–Joukowski theorem with d'Alembert's paradox (`kutta_joukowski`); the Joukowski map
-(`joukowski_mapping`), the Kutta condition (`kutta_condition`) and the lift on a Joukowski aerofoil
-(`joukowski_aerofoil_force`).
+(`joukowski_mapping`), its injectivity on the exterior of an aerofoil circle
+(`joukowski_injOn_aerofoil_exterior`), the Kutta condition (`kutta_condition`) and the lift on a
+Joukowski aerofoil (`joukowski_aerofoil_force`).
 -/
 
 noncomputable section
@@ -45,10 +47,6 @@ def velocity (w : ℂ → ℂ) (z : ℂ) : ℂ :=
 Fréchet derivative. -/
 def planarDiv (u : ℂ → ℂ) (z : ℂ) : ℝ :=
   (fderiv ℝ u z 1).re + (fderiv ℝ u z I).im
-
-/-- Conventions. The scalar curl (vorticity) `∂ₓu₂ − ∂ᵧu₁` of a plane vector field `u : ℂ → ℂ`. -/
-def planarCurl (u : ℂ → ℂ) (z : ℂ) : ℝ :=
-  (fderiv ℝ u z 1).im - (fderiv ℝ u z I).re
 
 /-- Conventions. Bernoulli's pressure `C − ρ‖W‖²/2` at a point where the complex velocity is `W`,
 for density `ρ` and Bernoulli constant `C`. -/
@@ -104,10 +102,11 @@ theorem potential_kinematics {w : ℂ → ℂ} {z : ℂ} (hw : DifferentiableAt 
 
 /-- 1.2. The velocity field of a complex potential holomorphic on an open set is divergence free
 and irrotational there, and with Bernoulli's pressure it solves the steady Euler equations
-`ρ (u·∇)u + ∇p = 0`. -/
+`ρ (u·∇)u + ∇p = 0`. The scalar curl is Tau Ceti's `TauCeti.Green.curl` of the components. -/
 theorem steady_euler_of_potential {Ω : Set ℂ} (hΩ : IsOpen Ω) {w : ℂ → ℂ}
     (hw : DifferentiableOn ℂ w Ω) {z : ℂ} (hz : z ∈ Ω) (ρ C : ℝ) :
-    planarDiv (velocity w) z = 0 ∧ planarCurl (velocity w) z = 0 ∧
+    planarDiv (velocity w) z = 0 ∧
+      TauCeti.Green.curl (fun x => (velocity w x).re) (fun x => (velocity w x).im) z = 0 ∧
       (ρ : ℂ) * fderiv ℝ (velocity w) z (velocity w z) +
         gradient (fun x => bernoulliPressure ρ C (deriv w x)) z = 0 := by
   sorry
@@ -146,7 +145,7 @@ Then `u` is the velocity field of a complex potential holomorphic on `Ω` if and
 piecewise-`C¹` curve `γ` in `Ω`. -/
 theorem exists_complexPotential_iff {Ω : Set ℂ} (hΩ : IsOpen Ω) {u : ℂ → ℂ}
     (hu : DifferentiableOn ℝ u Ω) (hdiv : ∀ z ∈ Ω, planarDiv u z = 0)
-    (hcurl : ∀ z ∈ Ω, planarCurl u z = 0) :
+    (hcurl : ∀ z ∈ Ω, TauCeti.Green.curl (fun x => (u x).re) (fun x => (u x).im) z = 0) :
     (∃ w : ℂ → ℂ, DifferentiableOn ℂ w Ω ∧ ∀ z ∈ Ω, velocity w z = u z) ↔
       ∀ (γ : ℝ → ℂ) (a b : ℝ), TauCeti.IsPiecewiseC1On γ a b → MapsTo γ (uIcc a b) Ω →
         γ a = γ b → ∫ t in a..b, deriv γ t * conj (u (γ t)) = 0 := by
@@ -223,13 +222,15 @@ theorem circleIntegral_sq_eq_two_mul_circleIntegral {W : ℂ → ℂ} {R₀ R : 
 
 /-- 3.4. **The Kutta–Joukowski theorem and d'Alembert's paradox.** Let `W` be holomorphic on an
 open set `Ω` containing `‖z‖ > R₀`, with limit `A` at infinity. Let `γ` be a closed
-piecewise-`C¹` streamline in `Ω` winding once round every point outside `Ω`, with circulation
-`∮_γ W dz = Γ` (real). Then the Bernoulli pressure force on `γ` is `−iρΓ conj A`: perpendicular to
-the velocity `conj A` at infinity, so the drag vanishes. -/
+piecewise-`C¹` streamline in `Ω` with the same winding number `n` round every point outside `Ω`
+(`n = 1` for a body), with circulation `∮_γ W dz = Γ` (real). Then the Bernoulli pressure force
+on `γ` is `−iρΓ conj A`: perpendicular to the velocity `conj A` at infinity, so the drag
+vanishes. -/
 theorem kutta_joukowski {Ω : Set ℂ} (hΩ : IsOpen Ω) {W : ℂ → ℂ} (hW : DifferentiableOn ℂ W Ω)
     {R₀ : ℝ} (hfar : {z : ℂ | R₀ < ‖z‖} ⊆ Ω) {A : ℂ} (hA : Tendsto W (cobounded ℂ) (𝓝 A))
     {γ : ℝ → ℂ} {a b : ℝ} (hγ : TauCeti.IsPiecewiseC1On γ a b) (hclosed : γ a = γ b)
-    (hγΩ : MapsTo γ (uIcc a b) Ω) (hwind : ∀ z ∉ Ω, TauCeti.Contour.windingNumber γ a b z = 1)
+    (hγΩ : MapsTo γ (uIcc a b) Ω)
+    (hwind : ∃ n : ℤ, ∀ z ∉ Ω, TauCeti.Contour.windingNumber γ a b z = n)
     (hstream : ∀ t ∈ uIcc a b, (W (γ t) * deriv γ t).im = 0) {Γ : ℝ}
     (hΓ : ∫ t in a..b, deriv γ t * W (γ t) = Γ) (ρ C : ℝ) :
     pressureForce (fun t => bernoulliPressure ρ C (W (γ t))) γ a b = -I * ρ * Γ * conj A := by
@@ -254,9 +255,20 @@ theorem joukowski_mapping {c : ℝ} (hc : 0 < c) :
         {z : ℂ | (z.re / (R + c ^ 2 / R)) ^ 2 + (z.im / (R - c ^ 2 / R)) ^ 2 = 1} := by
   sorry
 
-/-- 4.2. **The Kutta condition.** Take the circle of radius `a` through the trailing-edge point
+/-- 4.2. **Injectivity on the exterior of an aerofoil circle.** Let the circle of radius `a`
+with centre `ζ₀ = c − a e^{−iβ}`, which passes through `c`, enclose `−c`. Every `ζ` with
+`‖ζ − ζ₀‖ ≥ a`, `ζ ≠ c`, is nonzero, has its Joukowski partner `c²/ζ` inside the open disc
+`‖ζ − ζ₀‖ < a`, and has `J'(ζ) = 1 − c²/ζ² ≠ 0`; and `J` is injective on `‖ζ − ζ₀‖ ≥ a`. -/
+theorem joukowski_injOn_aerofoil_exterior {c a β : ℝ}
+    (hlead : ‖-(c : ℂ) - aerofoilCentre c a β‖ < a) :
+    (∀ ζ : ℂ, a ≤ ‖ζ - aerofoilCentre c a β‖ → ζ ≠ c →
+        ζ ≠ 0 ∧ ‖(c : ℂ) ^ 2 / ζ - aerofoilCentre c a β‖ < a ∧ 1 - (c : ℂ) ^ 2 / ζ ^ 2 ≠ 0) ∧
+      InjOn (joukowski c) {ζ : ℂ | a ≤ ‖ζ - aerofoilCentre c a β‖} := by
+  sorry
+
+/-- 4.3. **The Kutta condition.** Take the circle of radius `a` through the trailing-edge point
 `c` with centre `ζ₀ = c − a e^{−iβ}`, and the flow past it with velocity `U e^{iα}` at infinity
-and circulation `Γ`. The velocity `W / J'` of the mapped flow stays bounded near the trailing
+and circulation `Γ`. The velocity `W / J'`, a function of `ζ`, stays bounded near the trailing
 edge, outside the circle, if and only if `Γ = −4πaU sin (α + β)`. -/
 theorem kutta_condition {c a : ℝ} (hc : 0 < c) (ha : 0 < a) (β U α Γ : ℝ) :
     (∃ δ > 0, ∃ M : ℝ, ∀ ζ : ℂ, a < ‖ζ - aerofoilCentre c a β‖ → ‖ζ - c‖ < δ →
@@ -264,7 +276,7 @@ theorem kutta_condition {c a : ℝ} (hc : 0 < c) (ha : 0 < a) (β U α Γ : ℝ)
       Γ = -4 * π * a * U * Real.sin (α + β) := by
   sorry
 
-/-- 4.3. **Lift on a Joukowski aerofoil.** If the circle of 4.2 also encloses `−c`, the Bernoulli
+/-- 4.4. **Lift on a Joukowski aerofoil.** If the circle of 4.3 also encloses `−c`, the Bernoulli
 pressure force on the aerofoil `J ∘ γ`, `γ` the counterclockwise circle, with the Kutta
 circulation `Γ = −4πaU sin (α + β)` and velocity `W / J'` along the profile, is
 `4πiρaU² sin (α + β) e^{iα}`: a lift `4πρaU² |sin (α + β)|` perpendicular to the stream and no
