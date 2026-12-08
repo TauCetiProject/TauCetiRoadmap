@@ -326,7 +326,7 @@ determinants differing by the nonsquare `5`. -/
 theorem IntegralLattice.padicDiscriminant_eq_squareClass_gramDet
     {V : Type u} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V) [L.IsNondegenerate]
     (A : TauCeti.FiniteQuadraticModule.{u}) (D : NikulinDecomposition A) (p : ℕ) [Fact p.Prime]
-    (hp : p ≠ 2 ∨ ¬ HasCyclicTwoSummand (primaryComponent A 2))
+    (hp : p ≠ 2 ∨ ¬ FiniteQuadraticModule.HasCyclicTwoSummand (primaryComponent A 2))
     (hL : L.IsEven) {ι : Type*} [Fintype ι] [DecidableEq ι] (e : Module.Basis ι ℤ L.carrier)
     (hrank : Fintype.card ι = AddGroup.rank (primaryComponent A p))
     (hq : Nonempty (TauCeti.FiniteQuadraticModule.Isometry

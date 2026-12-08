@@ -1128,7 +1128,7 @@ instead of leaving a stale name in the README. -/
 
 #check @ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub
 #check @ProbabilityTheory.strong_law_ae
-#check @tendstoInDistribution_iff_tendstoInDistribution_inner
+#check @MeasureTheory.tendstoInDistribution_iff_tendstoInDistribution_inner
 #check @Polynomial.hermite
 #check @MeasureTheory.tvDist
 #check @MeasureTheory.Measure.map

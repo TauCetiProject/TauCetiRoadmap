@@ -657,7 +657,7 @@ noncomputable def ofCurve {S : Scheme.{u}} (E : EllipticCurveGeom S) :
 /-! ## Layer 5.1: the relative dimension of `Y₁(N)` -/
 
 /-- Layer 5.1, item 6: for `N ≥ 4` invertible on `B`, the fine curve `Y₁(N)`, the base of the
-pinned `EllObj.yOne B N hN`, is smooth of relative dimension one over `B`. The pin proves that
+pinned `EllObj.yOne B N`, is smooth of relative dimension one over `B`. The pin proves that
 it is smooth (`EllObj.smooth_yOne_structureMap`), as a retract of a finite étale cover of the base
 `B × Spec ℤ[a, b, Δ⁻¹]` of the universal Tate normal form, which has relative dimension two; the
 dimension of the fibres of `Y₁(N)` is read off a rigidifier: over `B[1/3]` and over `B[1/2]` the
@@ -667,7 +667,8 @@ surjective over `Y₁(N)` and finite étale over the base of the rigidifier, a r
 `Y₁(N)` with its diamond action. -/
 theorem smoothOfRelativeDimension_one_yOne_structureMap (B : Scheme.{u}) (N : ℕ)
     (hN : ∀ b : B, (N : B.residueField b) ≠ 0) (h4 : 4 ≤ N) :
-    SmoothOfRelativeDimension 1 (EllObj.yOne B N hN).structureMap :=
+    letI : NeZero N := ⟨by omega⟩
+    SmoothOfRelativeDimension 1 (EllObj.yOne B N).structureMap :=
   sorry
 
 /-! ## Layer 5.2: the full ordered-basis scheme `Y_full(N)` -/

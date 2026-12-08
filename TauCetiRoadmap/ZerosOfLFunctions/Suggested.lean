@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.NumberTheory.Chebyshev
 import TauCeti.Analysis.Meromorphic.Continuation
 import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.VonMangoldt

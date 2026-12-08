@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.NumberTheory.LSeries.DirichletContinuation
+import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 import TauCeti.Analysis.Meromorphic.Continuation
 import TauCeti.Analysis.SpecialFunctions.Exp.StretchedDecay
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Basic

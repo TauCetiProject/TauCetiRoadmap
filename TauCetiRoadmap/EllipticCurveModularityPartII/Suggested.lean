@@ -94,7 +94,7 @@ def martinValue (N : ℕ) : ℚ :=
 /-- The dimension of the native weight-two newspace with trivial nebentypus. -/
 abbrev newDimension (N : ℕ) [NeZero N] : ℕ :=
   Module.finrank ℂ ↥(TauCeti.cuspFormsNew N 2 ⊓
-    cuspFormCharSpace 2 (1 : (ZMod N)ˣ →* ℂˣ))
+    TauCeti.cuspFormCharSpace 2 (1 : (ZMod N)ˣ →* ℂˣ))
 
 /-- Martin's arithmetic expression equals the actual trivial-character newspace
 dimension (Theorem 1 at weight two). -/
@@ -220,7 +220,7 @@ integers, coefficient membership through the Gamma0 Sturm bound implies membersh
 at every coefficient (Kraus, Appendix II, Proposition 1, p. 1158). -/
 theorem integral_sturm_congruence (N : ℕ) [NeZero N] (k : ℕ)
     (χ : (ZMod N)ˣ →* ℂˣ) {K : Type*} [Field K] [NumberField K]
-    (σ : K →ₐ[ℚ] ℂ) (J : Ideal (𝓞 K)) (f : modFormCharSpace (k : ℤ) χ)
+    (σ : K →ₐ[ℚ] ℂ) (J : Ideal (𝓞 K)) (f : TauCeti.modFormCharSpace (k : ℤ) χ)
     (a : ℕ → 𝓞 K)
     (ha : ∀ n, (UpperHalfPlane.qExpansion 1 f.val).coeff n = σ (a n : K))
     (hsmall : ∀ n : ℕ, 12 * n ≤ k * (CongruenceSubgroup.Gamma0 N).index → a n ∈ J) :

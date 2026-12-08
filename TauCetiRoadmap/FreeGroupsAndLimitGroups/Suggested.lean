@@ -1,6 +1,7 @@
 import Mathlib
 import TauCeti.GroupTheory.TrivialIntersection
 import TauCeti.GroupTheory.GroupAlgGeom.AlgebraicSet
+import TauCeti.GroupTheory.GroupAlgGeom.CoordGroup
 
 /-!
 # FreeGroupsAndLimitGroups: representative target signatures

@@ -2887,7 +2887,7 @@ end Layer8
 #check @ProbabilityTheory.Kernel.comp
 #check @ProbabilityTheory.HasSubgaussianMGF
 #check @ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub
-#check @tendstoInDistribution_iff_tendstoInDistribution_inner
+#check @MeasureTheory.tendstoInDistribution_iff_tendstoInDistribution_inner
 #check @MeasureTheory.tendsto_ae_condExp
 #check @MeasureTheory.tendsto_eLpNorm_condExp
 #check @ProbabilityTheory.IsPreBrownianReal
@@ -2943,8 +2943,8 @@ end Layer8
 #check @TauCeti.two_mul_sq_measureReal_sub_le_klDiv
 #check @TauCeti.klDiv_prod_prod
 #check @TauCeti.klDiv_prod_prod_eq_add
-#check @TauCeti.klDiv_prod_left
-#check @TauCeti.klDiv_prod_right
+#check @MeasureTheory.Measure.klDiv_prod_left
+#check @MeasureTheory.Measure.klDiv_prod_right
 #check @TauCeti.klDiv_compProd_eq_add_lintegral
 #check @TauCeti.klDiv_smul_add_smul_le
 #check @TauCeti.klDiv_eq_sum_klFun_singleton

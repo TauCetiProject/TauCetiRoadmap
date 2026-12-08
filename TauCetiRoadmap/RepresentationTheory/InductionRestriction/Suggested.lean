@@ -310,9 +310,13 @@ theorem cliffordObstruction_eq_zero_iff {N : Subgroup G} [N.Normal]
 theorem cliffordObstruction_eq_native [IsAlgClosed k] {N : Subgroup G} [N.Normal]
     (V : FDRep k N) [Simple V]
     (hScalar : ∀ f : V ⟶ V, ∃ c : k, f = c • 𝟙 V) :
-    cliffordObstruction V hScalar = TauCeti.cliffordObstruction V := by
+    letI : Nontrivial V := (FDRep.isIrreducible_of_simple V).nontrivial
+    cliffordObstruction V hScalar =
+      TauCeti.cliffordObstruction V (fun f => (hScalar f).imp fun c hc => hc.symm) := by
+  letI : Nontrivial V := (FDRep.isIrreducible_of_simple V).nontrivial
   unfold cliffordObstruction
   exact TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq_cliffordObstruction
+    (fun f => (hScalar f).imp fun c hc => hc.symm)
     (exists_scalarProjectiveInertiaExtension V hScalar).choose_spec.choose_spec
 
 end Projective

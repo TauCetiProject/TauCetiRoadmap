@@ -2840,7 +2840,7 @@ Every result that is not listed in a layer belongs to the
 - **Kullback–Leibler** (`TauCeti/InformationTheory/KullbackLeibler/`): Pinsker
   `TauCeti.etvDist_sq_le_two_mul_klDiv` and `TauCeti.two_mul_sq_measureReal_sub_le_klDiv`
   (`Pinsker.lean`); `TauCeti.klDiv_prod_prod`, `TauCeti.klDiv_prod_prod_eq_add`,
-  `TauCeti.klDiv_prod_left`, `TauCeti.klDiv_prod_right`,
+  `MeasureTheory.Measure.klDiv_prod_left`, `MeasureTheory.Measure.klDiv_prod_right`,
   `TauCeti.klDiv_compProd_eq_add_lintegral` (`ChainRule.lean`); convexity
   `TauCeti.klDiv_smul_add_smul_le` (`Convex.lean`); `TauCeti.klDiv_eq_sum_klFun_singleton`
   (`Finite.lean`); `TauCeti.lowerSemicontinuous_klDiv_probabilityMeasure` (`Variational.lean`).

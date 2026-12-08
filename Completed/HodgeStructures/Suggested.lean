@@ -50,7 +50,7 @@ directly rather than about a local copy. Three differences from the proposals ar
 * `MixedHodgeStructure.graded_pure` asks for a Hodge structure on each complexified graded piece
   whose filtration *is* the induced filtration `gradedF`. This is stronger than the README's
   `Nonempty (HodgeStructureOn …)`, which does not tie the Hodge structure to the given `F`.
-* The symmetry group `Aut(V, Qint)` is `TauCeti.BilinForm.isometryGroup Qint`, a `Subgroup`
+* The symmetry group `Aut(V, Qint)` is `LinearMap.isometryGroup Qint`, a `Subgroup`
   of `V ≃ₗ[ℤ] V`, rather than a separate `IsLatticeIsometry` predicate.
 
 The successor *Variations of Hodge structure* roadmap is outside this roadmap by its own text,

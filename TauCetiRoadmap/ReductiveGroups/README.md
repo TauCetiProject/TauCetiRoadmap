@@ -119,7 +119,7 @@ extension. Layer 9D owns the relative forms of these results over an arbitrary a
 `S = Spec R`, groups of multiplicative type there included. Cartier duality of finite locally
 free commutative group schemes belongs to ModularCurves §0B and is distinct from the character
 duality of diagonalizable groups. The generic isometry subgroup is
-`TauCeti.BilinForm.isometryGroup`;
+`LinearMap.isometryGroup`;
 Layer 9A specializes it to the ADE lattice and constructs the new lift action.
 The generic finite-index induction dimension formula is `TauCeti.finrank_indFDRep`;
 Layer 7c uses its complex specialization.
@@ -1264,7 +1264,7 @@ closed immersion of a reductive group, and
 invariants, and `TauCeti.HopfIdeal.fppfHomogeneousQuotientBaseChangeIso`
 (`Homogeneous/BaseChange.lean`) identifies the quotient after any field extension `K/k` with
 `Spec (K ⊗[k] O(G)^N)`. Use
-`TauCeti.BilinForm.isometryGroup` and `TauCeti.BilinForm.mem_isometryGroup_iff`
+`LinearMap.isometryGroup` and `LinearMap.mem_isometryGroup_iff`
 from `TauCeti/LinearAlgebra/BilinearForm/Isometry.lean` for the subgroup of linear
 automorphisms preserving a bilinear form. No definiteness or ADE hypothesis is
 needed to construct that subgroup.
@@ -4038,7 +4038,7 @@ algebra by its Killing-semisimple part.
      algebra of 9A.1.
 
    **9A.1a-L. The group of all kernel-fixing ADE cover lifts.**
-   On the ordered cover of 9A.1a, let A be `TauCeti.BilinForm.isometryGroup` of the integral
+   On the ordered cover of 9A.1a, let A be `LinearMap.isometryGroup` of the integral
    lattice form. Pinned and consumed (supplier contracts): the faithful permutation action of the
    isometries on the norm-two shell (`Matrix.normTwoShellPermHom_injective`) and finiteness of the
    isometry group for positive definite B with diagonal 2
