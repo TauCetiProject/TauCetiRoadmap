@@ -2,7 +2,7 @@
 
 **Summary.** This roadmap formalizes the unified discrete-lattice interface of the *Tight-Binding Alpha Model* (downstream consumer of `TightBindingAlphaModelDimensionlessConstants` and `HorizonThermodynamicsAndUnruh`, tying together the dimensional bit-gate, continuum curvature limits, boundary-bit cosmological constant, and soft-coupling transfer matrix): (1) the dimensional bit-gate `CM d = CoherenceConstantSq d - 1` and available boundary-bit count `bitsAvailable`, restricted to `d ≥ 2`, which vanishes at `d = 2, 3` and opens at `d = 4` (`0 < CM 4`, and for all `d ≥ 4` via `TightBindingAlphaModelDimensionlessConstants` §3.1–§3.2); (2) the sphere-diameter normal-curvature, Gaussian-curvature, and chord-step limits (`2 / n → 0`, `4 / n² → 0`, `n sin(a / n) → a`) and the boundary-bit cosmological constant `Λ = 3 π / (ℓ² N log 2)` matching the de Sitter horizon area `12 π / Λ = N a₀`; and (3) the dimensionless soft-coupling attenuation `softCoupling κ = 1 / (1 + κ)` and positive semidefinite dark-ring transfer matrix `darkRingTransfer N κ v`. Together, these layers provide a single discrete-lattice / semiclassical-horizon interface combining bit availability, large-diameter continuum convergence, and positive-semidefinite coupling.
 
-**Scope note on novelty.** Standard physical ingredients (Bekenstein–Hawking bit area `4 ℓ² log 2`, de Sitter area relation `12 π / Λ`, and classical sphere curvature) are used as background conventions up to where standard literature reaches. The combined framework (*Tight-Binding Alpha Model* / *Elemental Dimensional Uncertainty*) and its definitions (`CM`, `bitsAvailable`, `cosmologicalConstantBits`, `softCoupling`, `darkRingTransfer`) are **new definitions and results introduced by this roadmap**, formalized directly over `Mathlib`.
+**Scope note on novelty.** Classical sphere curvature is used as background geometry. The combined framework (*Tight-Binding Alpha Model* / *Elemental Dimensional Uncertainty*) and its definitions (`CM`, `bitsAvailable`, `cosmologicalConstantBits`, `softCoupling`, `darkRingTransfer`) are **new definitions and results proposed by this roadmap**, formalized directly over `Mathlib`.
 
 ## Conventions
 
@@ -35,7 +35,7 @@ Sanity checks on the large-diameter spherical geometry definitions: prove `Tends
 
 For `1 ≤ N` and `ℓ ≠ 0`, prove `0 < cosmologicalConstantBits N ℓ` (sanity check), and for all `N : ℕ` and `ℓ : ℝ` (with `1 ≤ N` and `ℓ ≠ 0` in the physical reading), prove `12 * Real.pi / cosmologicalConstantBits N ℓ = (N : ℝ) * (4 * ℓ ^ 2 * Real.log 2)` (sanity check).
 *Needs:* `HorizonThermodynamicsAndUnruh`, Conventions (`bitAreaOfLength`).
-*Source:* New framework identity matching Bekenstein–Hawking bit area (`4 ℓ² log 2`, Bekenstein 1973; section/equation locator not given) with de Sitter horizon area `12 π / Λ` (Gibbons & Hawking 1977; section/equation locator not given).
+*Source:* *Definition proposed in this roadmap* (no external source; the statements are checks of the stated definitions).
 
 ## Layer 3: Soft-coupling attenuation and dark-ring transfer matrix
 
@@ -54,10 +54,8 @@ For `0 ≤ κ` and `v : Fin N → ℝ`, prove `(darkRingTransfer N κ v).PosSemi
 
 - This roadmap owns the *Tight-Binding Alpha Model* definitions and combined chain targets (`CM`, `bitsAvailable`, `sphereNormalCurvature`, `sphereGaussianCurvature`, `sphereChordStep`, `cosmologicalConstantBits`, `softCoupling`, `darkRingTransfer`).
 - `Nreal`, `theta`, `CoherenceConstantSq`, `planckLengthSq`, and `bitArea` are the suppliers' definitions (`TightBindingAlphaModelDimensionlessConstants` Conventions and §3.1–§3.2; `HorizonThermodynamicsAndUnruh` Conventions and Layer 3), repeated in `Suggested.lean` solely so the statements elaborate against `Mathlib`.
-- It explicitly distinguishes standard background ingredients (Bekenstein–Hawking bit area, de Sitter horizon area `12 π / Λ`) from the framework-specific definitions and results introduced here.
+- The bit-area and horizon-area definitions (`cosmologicalConstantBits`, `12 π / Λ = N (4 ℓ² log 2)`) are definitions proposed in this roadmap (no external source).
 
 ## References
 
-- J. D. Bekenstein, *Black holes and entropy*, Phys. Rev. D 7 (1973), 2333–2346 (background bit-area quantization; section/equation locator not given).
-- G. W. Gibbons and S. W. Hawking, *Cosmological event horizons, thermodynamics, and particle creation*, Phys. Rev. D 15 (1977), 2738–2751 (de Sitter horizon area `12 π / Λ`; section/equation locator not given).
 - Standard `Mathlib` analysis and matrix modules (`tendsto_const_div_atTop_nhds_zero_nat`, `Real.hasDerivAt_sin`, `Matrix.posSemidef_vecMulVec_self_star`).
