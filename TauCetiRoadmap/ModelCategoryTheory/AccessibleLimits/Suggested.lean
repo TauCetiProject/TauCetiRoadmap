@@ -125,7 +125,9 @@ def Functor.IsIsofibration (P : A ⥤ B) : Prop :=
   ∀ (a : A) (b : B) (i : P.obj a ≅ b), ∃ (a' : A) (j : a ≅ a') (h : P.obj a' = b),
     i = P.mapIso j ≪≫ eqToIso h
 
-/-- The inclusion of a replete full subcategory is an isofibration. (README §3.2.1.) -/
+/-- The inclusion of a replete full subcategory is an isofibration. (README §3.2.1.) This holds by
+unfolding `Functor.IsIsofibration`; it is stated as a sanity check on that definition, and it is the
+instance README §6.2.1 uses. -/
 theorem Functor.isIsofibration_ι (P : ObjectProperty A) [P.IsClosedUnderIsomorphisms] :
     Functor.IsIsofibration P.ι := by
   sorry
@@ -243,17 +245,18 @@ section Preimage
 variable {K : Type u} [Category.{v} K] {M : Type u'} [Category.{v'} M]
   [IsAccessibleCategory.{w} K] [IsAccessibleCategory.{w} M] (F : K ⥤ M) [F.IsAccessible.{w}]
   (P : ObjectProperty M) [P.IsClosedUnderIsomorphisms] [IsAccessibleCategory.{w} P.FullSubcategory]
-  (κ : Cardinal.{w}) [Fact κ.IsRegular] [P.IsClosedUnderCardinalFilteredColimits κ]
 
 /-- The preimage of an accessible, accessibly embedded replete full subcategory under an accessible
 functor is accessible. (README §6.2.1; Adámek–Rosický, Rem. 2.50.) -/
-theorem isAccessibleCategory_inverseImage :
+theorem isAccessibleCategory_inverseImage (κ : Cardinal.{w}) [Fact κ.IsRegular]
+    [P.IsClosedUnderCardinalFilteredColimits κ] :
     IsAccessibleCategory.{w} (P.inverseImage F).FullSubcategory := by
   sorry
 
 /-- The preimage of an accessible, accessibly embedded replete full subcategory under an accessible
 functor is accessibly embedded. (README §6.2.1; Adámek–Rosický, Rem. 2.50.) -/
-theorem exists_isClosedUnderCardinalFilteredColimits_inverseImage :
+theorem exists_isClosedUnderCardinalFilteredColimits_inverseImage (κ : Cardinal.{w})
+    [Fact κ.IsRegular] [P.IsClosedUnderCardinalFilteredColimits κ] :
     ∃ (μ : Cardinal.{w}) (_ : Fact μ.IsRegular),
       (P.inverseImage F).IsClosedUnderCardinalFilteredColimits μ := by
   sorry
@@ -279,10 +282,10 @@ theorem hasLimitsOfSize_iff_hasColimitsOfSize [IsAccessibleCategory.{w} C] :
 
 variable {C}
 
-/-- A functor between locally presentable categories is a left adjoint exactly when it preserves
-small colimits. (README §7.1.2; Adámek–Rosický, Thm 1.66.) -/
+/-- A functor from a locally presentable category to a locally small category is a left adjoint
+exactly when it preserves small colimits. (README §7.1.2; Adámek–Rosický, Thm 1.66.) -/
 theorem isLeftAdjoint_iff_preservesColimitsOfSize [IsLocallyPresentable.{w} C]
-    [IsLocallyPresentable.{w} D] (F : C ⥤ D) :
+    [LocallySmall.{w} D] (F : C ⥤ D) :
     F.IsLeftAdjoint ↔ PreservesColimitsOfSize.{w, w} F := by
   sorry
 
