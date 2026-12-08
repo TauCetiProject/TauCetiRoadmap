@@ -858,8 +858,9 @@ Let `a ∈ K` and `ϑ` a root of `Xᵖ − X − a` with `[K(ϑ) : K] = p`. Prov
 
 - If `v(a) ≤ 0` then `v(ϑ) = v(a)/p`, and if `v(ϑ) > 0` then `v(ϑ) = v(a)`; if `v(a) > 0`, exactly one
   root of `Xᵖ − X − a` has positive value, equal to `v(a)`, and the other `p − 1` have value `0`
-  (K10a Lemma 2.27, in the wording of the author's corrected version; the arXiv v1 wording "if
-  `v(a) ≥ 0` then `v(ϑ) = v(a)`" fails for the roots of residue `1, …, p − 1`).
+  (K10a Lemma 2.27, corrected: for `v(a) > 0` every root has value `≥ 0` and reduces to a root of
+  `Xᵖ − X`, of which `0` is a simple root; the arXiv v1 wording "if `v(a) ≥ 0` then `v(ϑ) = v(a)`"
+  fails for the roots of nonzero residue).
 - If `v(a) > 0`, or `v(a) = 0` and `Xᵖ − X − ā` has a root in `κ_K`, then `ϑ ∈ Kʰ`, `V` has exactly `p`
   prolongations to `K(ϑ)` and `K` is defectless in `K(ϑ)`; if `v(a) = 0` and `Xᵖ − X − ā` has no root
   in `κ_K`, the residue extension is separable of degree `p` and `K(ϑ)/K` is defectless; hence a
@@ -872,11 +873,13 @@ Let `a ∈ K` and `ϑ` a root of `Xᵖ − X − a` with `[K(ϑ) : K] = p`. Prov
   generators are the `iϑ + c` with `1 ≤ i < p` and `c ∈ K` (K10a Lemma 2.26). If it is a defect
   extension, then `v(ϑ − c) < 0` for every `c ∈ K`, so `dist(ϑ, K) ≤ 0⁻` (K10a Corollary 2.30);
   conversely, if `dist(ϑ, K) ≤ 0⁻` and `v(ϑ − K)` has no largest element, then `K(ϑ)/K` is unibranched
-  and immediate, a defect extension (K10a Lemma 2.31). Route for unibranchedness: since `K(ϑ)/K` is
-  normal of degree `p` it suffices that `ϑ ∉ Kʰ`; otherwise §3.5 gives a coset `α + Δ` cofinal in
-  `v(ϑ − K)` below `0`, and rescaling `ϑ` by `d` with `v(d) = −α` produces a purely inseparable `η`
-  with `v(dϑ − η) > v(dϑ − K)`, against K11b Theorem 1.2 (the author's corrected version of K10a,
-  proof of Lemma 2.31).
+  and immediate, a defect extension (K10a Lemma 2.31). Route for unibranchedness, from K11b
+  Theorems 1.1 and 1.2 (§3.5): since `K(ϑ)/K` is normal of degree `p` it suffices that `ϑ ∉ Kʰ`;
+  otherwise §3.5 gives a coset `α + Δ` cofinal in `v(ϑ − K)` and below `0`, so `α < Δ`. Replace `ϑ`
+  by `ϑ − c` and `a` by `a − cᵖ + c` for some `c ∈ K` with `v(ϑ − c) ∈ α + Δ`, and take `d ∈ K` with
+  `v(d) = −α` and `η` with `ηᵖ = dᵖa`, purely inseparable over `K`. Then `(dϑ − η)ᵖ = d^{p−1}·dϑ`
+  gives `p·v(dϑ − η) = (p − 1)(−α) + v(dϑ)` with `v(dϑ) ∈ Δ`, so `v(dϑ − η)` lies above `Δ`, hence
+  above `v(dϑ − K)`, against K11b Theorem 1.2.
 - All Artin–Schreier generators of an Artin–Schreier defect extension have the same distance, the
   *distance* of the extension (K10a Lemma 4.1; KR23 Corollary 3.6).
 
@@ -1966,8 +1969,8 @@ AbhyankarLemma §0.1 (§2.3). These roadmaps supply nothing a target here needs.
 
 - [K10a] F.-V. Kuhlmann, A classification of Artin–Schreier defect extensions and a characterization
   of defectless fields, Illinois J. Math. 54 (2010), 397–448; arXiv:1003.5639v1, whose numbering is
-  used. The author's corrected version of 24 February 2020 is used for Lemmas 2.27 and 2.31; from
-  Proposition 4.4 on, the journal numbering of §4 is one lower.
+  used; from Proposition 4.4 on, the journal numbering of §4 is one lower. Lemma 2.27 is used in the
+  corrected form stated in §5.1.
 - [K19c] F.-V. Kuhlmann, Correction and notes to the paper "A classification of Artin–Schreier defect
   extensions and characterizations of defectless fields", Illinois J. Math. 63 (2019), 463–468;
   arXiv:1812.01836.
