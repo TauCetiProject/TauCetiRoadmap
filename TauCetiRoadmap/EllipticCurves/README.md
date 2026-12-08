@@ -265,8 +265,9 @@ Mathlib's `Affine.CoordinateRing`, `Affine.FunctionField`, `Point.toClass` and v
 AlgebraicCurves Layer 10's early Weierstrass local-ring milestone supplies the places, the
 Dedekind property and the dictionary; it starts after AlgebraicCurves Layer 0 and uses no genus,
 different, completion or later Kähler/Weil comparison. The fundamental identity of induced places
-is AlgebraicCurves Layer 6, which follows its Layers 0–3 independently of Riemann–Roch. The count of
-geometric fibres of isogenies also uses Layer 1's separable-⟹-unramified milestone.
+is AlgebraicCurves Layer 6, which follows its Layers 0–3 independently of Riemann–Roch. The identity
+is used by Layer 1, with its separable-⟹-unramified milestone, to count the geometric fibres of
+isogenies.
 
 ### Layer 0.5: base change, Galois actions, translations, and descent (cross-cutting)
 
@@ -316,8 +317,8 @@ being distributed as bookkeeping. Its milestones:
 
 Mathlib's base change of Weierstrass curves and points and its group law over the function field;
 Layer 0's places, which the translations transport. The translations are built from the native
-addition formulas, independently of AlgebraicCurves. The lane starts early because Layers 1, 2, 4
-and 5 all use it.
+addition formulas, independently of AlgebraicCurves. The lane starts early because it is used by
+Layers 1, 2, 4 and 5.
 
 ### Layer 1: isogenies, the dual, the invariant differential, and formal groups (AEC II.2, III.4–6, IV)
 
@@ -1399,7 +1400,7 @@ rather than repeated at each use site.
 
 Layer 4's local minimality and `localMinimalDiscriminant`; Mathlib's
 `IsDedekindDomain.HeightOneSpectrum` and `ClassGroup`. Layers 1–3 are not inputs, and the converse
-construction of a global equation is §Layer 4.5b's.
+construction of a global equation is a later application in §Layer 4.5b.
 
 ### Layer 4.5b: global equation construction over a number field
 
@@ -1674,8 +1675,9 @@ scheme-facing roadmap. This layer deliberately does not conflate the two.
 #### Dependencies
 
 §Layer 1's `Aut (E, O)` and its identification with the stabiliser in Mathlib's `VariableChange`
-group; §Layer 0.5's Galois descent; the continuous nonabelian `H¹` lane described in §Layer 7's
-dependency note, which this layer's classification uses; Mathlib's reduction predicates for the
+group; §Layer 0.5's Galois descent; the continuous nonabelian `H¹` lane, this layer's own
+prerequisite, which its classification uses (the dependency note of the Selmer-group layer spells
+out its contents); Mathlib's reduction predicates for the
 split-reduction headline.
 
 ### Layer 6: the Mordell–Weil theorem (AEC VIII)
