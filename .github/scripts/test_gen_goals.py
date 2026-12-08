@@ -748,7 +748,7 @@ substitution; Alpha §1.2 for the topology.
         # state reaches the umbrella's list again, `Partial: #18` does not
         b.write_text(b.read_text(encoding="utf-8").replace("partial: #18", "Partial: #18"), encoding="utf-8")
         code, output = run()
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("goals/B-items.md [ ] Partial: #18", output)
         b.write_text(b.read_text(encoding="utf-8").replace("Partial: #18", "Partial:  #17"), encoding="utf-8")
         u = root / "umbrellas" / "U-targets.md"
