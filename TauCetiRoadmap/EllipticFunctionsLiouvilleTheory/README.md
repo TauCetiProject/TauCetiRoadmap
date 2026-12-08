@@ -266,7 +266,7 @@ be the boundary of `P(a)` traversed through its corners with `P(a)` on the left
 each of `[0, 1]`, …, `[3, 4]`; let `U` be an open parallelogram slightly larger than `P(a)`
 containing no further such point, and `S` the finitely many such points in `U`, all interior to
 `P(a)`. Then `γ` is null-homologous in the convex set `U`
-(`TauCeti.Contour.isNullHomologous_of_starConvex`), and its winding number about each `s ∈ S`
+(`TauCeti.Contour.Cycle.isNullHomologous_of_starConvex`), and its winding number about each `s ∈ S`
 is `1`: it is the sum of the four edge winding numbers (`TauCeti.Contour.windingNumber_concat`,
 `TauCeti.Contour.windingNumber_segment_interval`), each with real part in `(0, 1/2)` because `s`
 lies strictly to the left of every edge (`TauCeti.Contour.windingNumber_segment_re_mem_Ioo`),
@@ -277,7 +277,7 @@ integrals over opposite edges cancel by periodicity.
 
 *Needs:* §1.2; Tau Ceti `TauCeti.Contour.residue`,
 `TauCeti.Contour.classicalResidueTheorem_nullHomologous`,
-`TauCeti.Contour.isNullHomologous_of_starConvex`, `TauCeti.Contour.windingNumber_concat`,
+`TauCeti.Contour.Cycle.isNullHomologous_of_starConvex`, `TauCeti.Contour.windingNumber_concat`,
 `TauCeti.Contour.windingNumber_segment_interval`,
 `TauCeti.Contour.windingNumber_segment_re_mem_Ioo`,
 `TauCeti.Contour.exists_int_windingNumber_of_closed`.
@@ -344,12 +344,12 @@ at `z` times `z` (Tau Ceti
 edges give `−ω₂ ∫ f′/f` and `ω₁ ∫ f′/f` over an edge, and `(1/2πi) ∫ f′/f` over an edge from
 `b` to `b + ωⱼ` is an integer because `f(b + ωⱼ) = f(b)`: it is the winding number about `0`
 of the closed curve that `f` traces along the edge (Lawden (8.2.11), p. 211;
-`TauCeti.Contour.windingNumber_comp_eq_integral_logDeriv` and
+`AbsolutelyContinuousOnInterval.windingNumber_comp_eq_integral_logDeriv` and
 `TauCeti.Contour.exists_int_windingNumber_of_closed`). For another corner the representatives
 move by lattice vectors, so the sum changes by a lattice vector.
 
 *Needs:* §§2.2–2.3; Tau Ceti `TauCeti.Contour.classicalResidueTheorem_nullHomologous`,
-`TauCeti.Contour.windingNumber_comp_eq_integral_logDeriv`,
+`AbsolutelyContinuousOnInterval.windingNumber_comp_eq_integral_logDeriv`,
 `TauCeti.Contour.exists_int_windingNumber_of_closed`.
 
 **Checks.**
@@ -766,7 +766,7 @@ Owned here:
   (`TauCeti/Analysis/Contour/Residue/Cycle.lean`, imported): the residue theorem for a closed
   piecewise-`C¹` curve null-homologous in the complement of finitely many poles. Used in §§2.2,
   2.4.
-- `TauCeti.Contour.isNullHomologous_of_starConvex`
+- `TauCeti.Contour.Cycle.isNullHomologous_of_starConvex`
   (`TauCeti/Analysis/Contour/Winding/StarConvex.lean`, imported): a closed piecewise-`C¹` curve
   in a star-convex set is null-homologous there.
   `TauCeti.Contour.windingNumber_concat` (`TauCeti/Analysis/Contour/Winding/Number/Concat.lean`,
@@ -777,7 +777,7 @@ Owned here:
   of a segment does not depend on its affine parametrization, and has real part in `(0, 1/2)`
   about a point strictly to its left. `TauCeti.Contour.exists_int_windingNumber_of_closed`
   (`TauCeti/Analysis/Contour/Winding/Integer.lean`, imported): the winding number of a closed
-  curve is an integer. `TauCeti.Contour.windingNumber_comp_eq_integral_logDeriv`
+  curve is an integer. `AbsolutelyContinuousOnInterval.windingNumber_comp_eq_integral_logDeriv`
   (`TauCeti/Analysis/Contour/LogDerivFTC.lean`, imported): the winding number about `0` of
   `h` along a curve is `(2πi)⁻¹ ∫ h′/h`. Used in §§2.2 and 2.4.
 - `TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt`

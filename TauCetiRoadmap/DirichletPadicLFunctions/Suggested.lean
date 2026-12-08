@@ -346,12 +346,12 @@ theorem ferreroGreenberg_derivative (p : ℕ) [Fact p.Prime]
 
 /-- A weighted division relation for a finite set of roots. -/
 def divisionRelator {X : Type*} [AddCommGroup X] (m w : ℕ) (a : X) (s : Finset X) :
-    FreeAbelianGroup X :=
-  m ^ w • (∑ b ∈ s, FreeAbelianGroup.of b) - FreeAbelianGroup.of a
+    FreeAddCommGroup X :=
+  m ^ w • (∑ b ∈ s, FreeAddCommGroup.of b) - FreeAddCommGroup.of a
 
 /-- The native quotient uses exactly the finite sets equal to entire multiplication fibers. -/
 abbrev universalWeightedDistribution (X : Type*) [AddCommGroup X] (S : Set ℕ+) (w : ℕ) :=
-  FreeAbelianGroup X ⧸ AddSubgroup.closure
+  FreeAddCommGroup X ⧸ AddSubgroup.closure
     {r | ∃ m : ℕ+, m ∈ S ∧ ∃ (a : X) (s : Finset X),
       (∀ b, b ∈ s ↔ (m : ℕ) • b = a) ∧ r = divisionRelator (m : ℕ) w a s}
 
@@ -361,7 +361,7 @@ theorem universalWeightedDistribution_finiteBasis (d N w : ℕ) (hd : 0 < d) (hN
     let Q := universalWeightedDistribution (Fin d → AddCircle (1 : ℚ)) Set.univ w
     let V : AddSubgroup Q := AddSubgroup.closure
       (Set.range fun x : {x : Fin d → AddCircle (1 : ℚ) // N • x = 0} =>
-        (QuotientAddGroup.mk (FreeAbelianGroup.of x.val) : Q))
+        (QuotientAddGroup.mk (FreeAddCommGroup.of x.val) : Q))
     Module.Free ℤ V ∧ Module.rank ℤ V =
       (Nat.card {x : Fin d → AddCircle (1 : ℚ) // addOrderOf x = N} : Cardinal) := by
   sorry

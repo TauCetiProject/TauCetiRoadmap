@@ -374,12 +374,12 @@ The Mathlib and Tau Ceti declarations named in the README. -/
 #check @TauCeti.Contour.residue
 #check @TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt
 #check @TauCeti.Contour.classicalResidueTheorem_nullHomologous
-#check @TauCeti.Contour.isNullHomologous_of_starConvex
+#check @TauCeti.Contour.Cycle.isNullHomologous_of_starConvex
 #check @TauCeti.Contour.windingNumber_concat
 #check @TauCeti.Contour.windingNumber_segment_interval
 #check @TauCeti.Contour.windingNumber_segment_re_mem_Ioo
 #check @TauCeti.Contour.exists_int_windingNumber_of_closed
-#check @TauCeti.Contour.windingNumber_comp_eq_integral_logDeriv
+#check @AbsolutelyContinuousOnInterval.windingNumber_comp_eq_integral_logDeriv
 #check @TauCeti.RiemannSurface.MeromorphicFunction
 #check @TauCeti.RiemannSurface.MeromorphicFunction.finitePart
 #check @TauCeti.RiemannSurface.MeromorphicFunction.instField

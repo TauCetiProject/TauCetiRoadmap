@@ -438,7 +438,7 @@ theorem exists_fundamentalGroupSelfGlueEquiv [PathConnectedSpace B] [PathConnect
         HNNExtension (FundamentalGroup M (i₀ z₀)) (FundamentalGroup.map i₀ z₀).range
           ((FundamentalGroup.fundamentalGroupMulEquivOfPath η).toMonoidHom.comp
             (FundamentalGroup.map i₁ z₀)).range
-          (GraphOfGroups.loopEquiv _ _ hinj₀ hinj₁),
+          (MonoidHom.rangeEquivRange _ _ (MonoidHom.ker_eq_ker_of_injective hinj₀ hinj₁)),
       ∀ g : FundamentalGroup M (i₀ z₀),
         e (FundamentalGroup.map (selfGlueMk i₀ i₁) (i₀ z₀) g) = HNNExtension.of g :=
   sorry

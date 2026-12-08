@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Operator.Compact.Basic
+import Mathlib.Analysis.Normed.Operator.Fredholm.Basic
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 import TauCeti.Analysis.Normed.Ring.PseudoUniformizer
 import TauCeti.Analysis.Normed.Operator.RingOpNorm
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
