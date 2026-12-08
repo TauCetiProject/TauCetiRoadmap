@@ -6,7 +6,9 @@ factorizability and invertibility of the modular S-matrix. For modular
 categories it proves the S-matrix square identity, Verlinde formula, Gauss-sum
 relations and the resulting projective action of the modular group.
 
-The base field is `ℂ`. Braided fusion categories need not start with a
+Layers 0 and the pivot-free part of 1.2 work over any algebraically
+closed field `k` of characteristic zero. Trace/matrix Layers 1.1 and
+2–3 work over `ℂ`. Braided fusion categories need not start with a
 pivotal structure; the modular-data layers explicitly assume a spherical
 structure and its ribbon twist. PivotalSpherical supplies traces, dimensions,
 ribbon compatibility and the fusion centre. Existing braided and centre APIs
@@ -14,6 +16,12 @@ are reused. TensorMoritaAndCentres supplies broader centre comparisons but
 is not needed to derive Verlinde from a modular category. Layers 0–1 build
 centralizers and S-data; Layers 2–3 prove modular identities and the centre
 example, followed by Gauss sums and the projective modular-group action.
+
+**Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
+and authorized publication. The original roadmap draft was developed with
+**sol 6.1**, using **the textbooks and papers cited in References** as
+mathematical sources. Drafting and the author-side source/interface repairs
+were AI-assisted; this attribution does not claim independent expert review.
 
 ## Conventions
 
@@ -43,7 +51,8 @@ that centralization is symmetric, centralizers reverse inclusion, and
 the transparent centre `C'`, its symmetric braiding and the canonical
 finite-vector-space embedding. Prove its characterization by transparent
 simple classes. *Needs:* existing braided/rigid and split simple-family APIs;
-[EGNO] Definition 8.20.1 and the closure argument in §8.20.
+[EGNO] Definition 8.20.1 and the statement in §8.20 that D′ is
+a fusion subcategory; closure and inherited-structure proofs are targets here.
 
 ### 0.2 The central tensor functor
 
@@ -52,7 +61,10 @@ half-braidings. Here `revBraided` has braiding
 `β^rev_(X,Y) = (β_(Y,X))⁻¹` on the same tensor category; neither arrows nor
 tensor order are reversed. Supply tensorators,
 half-braiding coherence and full-faithfulness comparison with `C'`.
-*Needs:* 0.1, existing fusion Deligne product and centre APIs;
+Give the braided Deligne product and the induced braided functor from
+two centralizing braided images as explicit targets, not presumed APIs.
+*Needs:* 0.1, FiniteTensorAndExactModuleCategories §0.4 for the
+finite Deligne product and PivotalSpherical §6.4 for its fusion comparison;
 [EGNO] §§8.6 and 8.20. Construct centre dimension/finiteness inputs used
 in its equivalence proof through the cited PivotalSpherical contracts.
 
@@ -63,7 +75,7 @@ in its equivalence proof through the cited PivotalSpherical contracts.
 Under a spherical structure, construct `S`, prove symmetry, duality and
 unit-row formulas, and show independence of simple representatives.
 Establish the multiplicative character identities
-`h_j(i)=S_ij/d_j`, including nonvanishing of the simple dimensions and the
+`h_j(i)=S_ij/d_j`, consuming `TauCeti.leftDim_ne_zero_of_simple` for nonvanishing and the
 fusion-coefficient relation. Distinguish the ordinary trace-pairing
 nondegeneracy from invertibility of this matrix.
 *Needs:* Layer 0, existing spherical traces and split Grothendieck ring;
@@ -71,20 +83,25 @@ nondegeneracy from invertibility of this matrix.
 
 ### 1.2 Transparent centre and factorizability
 
-Without a pivotal assumption, prove that `C' ≃ Vec_ℂ` iff the functor
-in 0.2 is a braided equivalence. Prove its full faithfulness by comparing
+Over algebraically closed characteristic-zero `k`, without a pivotal
+assumption, prove that `C' ≃ Vec_k` iff the functor
+in 0.2 is a braided equivalence. Prove its full faithfulness under the trivial-centre hypothesis by comparing
 the intersection of the two central images with `C'`, then use the
 Frobenius–Perron dimension equality to prove it is an equivalence.
+Own the fully faithful equal-FP-dimension tensor-functor criterion
+([EGNO] Proposition 6.3.3), and consume the product identity from
+FiniteTensorAndExactModuleCategories §0.5. The pivot-free criterion
+is [DGNO] Proposition 3.7, at this general base-field scope.
 This needs `FPdim Z(C)=FPdim(C)²` with the actual hypotheses of [EGNO]
 Theorem 7.16.6; a pivotal global-dimension formula is not its substitute.
 Consume PivotalSpherical §11.6 for this centre FP-dimension supplier;
 its canonical-centre and non-pivotal hypotheses must match.
 
-For spherical `C`, prove equivalence with invertibility of `S` using the
+For spherical `C` over `ℂ`, prove equivalence with invertibility of `S` using the
 centralizer/rank argument, including the necessary simple-character
 comparison. *Needs:* 0.1–0.2 and 1.1; [EGNO] Theorem 8.20.7 and
-Proposition 8.20.12. The latter is the equivalence statement; Theorem
-8.20.7 alone is a rank theorem. The transparent-centre criterion is not
+Proposition 8.20.12. The former already gives the S-matrix/nondegeneracy criterion;
+Proposition 8.20.12 supplies the factorizability equivalence. The transparent-centre criterion is not
 inferred from nondegeneracy of a pivotal trace pairing.
 
 ## Layer 2: modular identities
@@ -98,7 +115,7 @@ PivotalSpherical nonvanishing; [EGNO] Proposition 8.14.2.
 
 ### 2.2 Verlinde and fusion diagonalization
 
-For simples `Y,Z,W`, prove
+For modular `C` and simples `Y,Z,W`, prove
 `N_YZ^W = dim(C)⁻¹ * Σ_X (S_XY * S_XZ * S_X,Wᘁ / d_X)`.
 Prove the corresponding simultaneous diagonalization of fusion matrices.
 For the convention with row `Z`, column `W` equal to `N_YZ^W`, the column
@@ -106,14 +123,18 @@ vector indexed by `Z` with entries `S_XZ` is an eigenvector with eigenvalue
 `S_XY/d_X`. State the transposed convention separately instead of leaving
 the eigenvector orientation unspecified.
 *Needs:* 2.1 and the fusion identities of 1.1;
-[EGNO] Corollary 8.14.4 and §§8.14.5–8.14.6.
+[EGNO] Corollaries 8.14.4–8.14.5.
 
 ### 2.3 The modular centre
 
-For a spherical fusion category, prove its Drinfeld centre with the
+For a spherical fusion category, first prove its Drinfeld centre
+is factorizable ([EGNO] Proposition 8.6.3), using the dual description
+of the centre and Morita centre transport from TensorMoritaAndCentres
+§§3.1–3.2. Then prove its Drinfeld centre with the
 inherited structure is modular, with dimension the square of that of `C`.
 Use the existing pivotal dimension-square theorem only under its real
-pivotal hypotheses. *Needs:* 1.2 and PivotalSpherical §§11.3–11.5;
+pivotal hypotheses. *Needs:* 1.2, TensorMoritaAndCentres §§3.1–3.2 and
+PivotalSpherical §§11.3–11.5;
 [EGNO] Corollaries 8.20.13–8.20.14. This is not a claim that an arbitrary
 fusion category itself is modular.
 
@@ -121,11 +142,11 @@ fusion category itself is modular.
 
 ### 3.1 Gauss sums
 
-Define `τ± = Σ_i θ_i^±1 d_i²`, prove `τ+ τ- = dim(C)` and nonvanishing,
+For modular `C`, define `τ± = Σ_i θ_i^±1 d_i²`, prove `τ+ τ- = dim(C)` and nonvanishing,
 and record their behavior under inverse braiding. Before normalization,
-prove that `dim(C)` is a strictly positive real scalar, using the
-spherical categorical-dimension/norm-global-dimension comparison
-(or the applicable positivity theorem of [EGNO] 7.21.12). Nonvanishing
+consume `TauCeti.endAlgEquivOfSimple_globalDim` and
+`TauCeti.globalDim_ne_zero` to obtain strict positivity of `dim(C)`
+as a real scalar over `ℂ`. Nonvanishing
 alone does not select a positive real square root. Then fix that square
 root when normalizing `S`. *Needs:* Layer 2, the stated positivity
 supplier and ribbon
@@ -133,17 +154,30 @@ balancing; [EGNO] §8.15, especially Proposition 8.15.4.
 
 ### 3.2 Projective modular action
 
-Prove `(ST)^3 = τ- S²` and `S⁴ = dim(C)² I`, using the inverse-twist
+For modular `C`, prove `(ST)^3 = τ- S²` and `S⁴ = dim(C)² I`, using the inverse-twist
 convention above. Construct the projective `SL₂(ℤ)` representation through
 its presentation, with `s ↦ S/sqrt(dim C)` and `t ↦ T`.
 Do not assert a canonical linear lift or congruence-kernel theorem.
-*Needs:* 3.1 and the modular-group presentation;
+*Needs:* 3.1, FuchsianOrbifolds Layer 2 for the PSL₂ quotient, and the
+SL₂ presentation and central-extension comparison constructed in this target;
 [EGNO] Theorem 8.16.1. Construct the homomorphism to the projective linear group of
 `ℂ^(SimpleClasses C)`, prove its generators satisfy the group relations,
-and supply the presentation-to-`SL₂(ℤ)` comparison if it is not already in
-library group APIs; matrix relations alone are not the representation.
+and prove here the presentation
+`SL₂(ℤ)=⟨s,t | (st)³=s², s⁴=1⟩` of [EGNO] (8.63), using the
+PSL₂ quotient supplied by FuchsianOrbifolds Layer 2 and a central
+extension comparison. This is a definite target, not a conditional
+library assumption; a projective representation need not factor through
+PSL₂ since the dual permutation need not be scalar.
 
 ## Checks
+
+- Symmetric `Rep(C₂)` has `τ+τ-=4` but dimension `2`; its S matrix
+  is singular. The modular Gauss-product claim must not apply to it.
+- Super vector spaces with the sign twist have zero Gauss sums despite
+  nonzero global dimension; they are another nonmodular control.
+- For nondegenerate pointed `C₃`, `S²=3E` with `E` swapping the two
+  nontrivial classes, detecting an incorrect identity permutation.
+
 
 - `Vec_ℂ`: `S=(1)`, `T=(1)`, `dim=1`, Gauss sums both one.
 - `Rep(C₂)` with its symmetric braiding is spherical with nondegenerate
@@ -169,15 +203,24 @@ Squared norms, characteristic-zero nonvanishing, ribbon compatibility and
 centre fusion/global-dimension statements are used under their specified
 hypotheses. Section 11.6 supplies the pivot-free fusion centre FP-dimension
 square for 1.2; 11.4's squared-norm/categorical formula is different.
-The FP formula requires the actual induction/Grothendieck/dual-category
-comparisons, not a replacement of one dimension by the other.
+The FP formula uses the induction and positive-character comparisons
+of 11.1/11.6, independently of module-dual FP invariance.
+
+### From FiniteTensorAndExactModuleCategories and TensorMoritaAndCentres
+
+FiniteTensorAndExactModuleCategories §§0.4–0.5 supplies finite monoidal
+Deligne products and their FP-dimension formula. TensorMoritaAndCentres
+§§3.1–3.2 supplies the finite centre and braided Morita comparison.
+The braided Deligne refinement and the equal-FP-dimension fully faithful
+equivalence criterion are constructed in 0.2 and 1.2 here.
 
 ### From Mathlib and Tau Ceti
 
-`Semisimple/FrobeniusPerron.lean` supplies FP characters/dimensions,
+`TauCeti.frobeniusPerronGlobalDim`, `TauCeti.frobeniusPerronDim_tensorObj`
+and `TauCeti.SplitK0.frobeniusPerronChar` supply FP characters/dimensions,
 tensor multiplicativity, duality, positivity and FP global dimension
-without a pivotal assumption. `Center.forgetInductionAdjunction` is
-available for rigid split finite semisimple categories without pivotality.
+without a pivotal assumption. PivotalSpherical 11.1 supplies the forgetful/induction adjunction for
+rigid split finite semisimple categories without pivotality.
 `Pivotal/FrobeniusPerron.lean` supplies pivotal norm bounds, not the centre
 FP square. `Pivotal/Nondegenerate.lean` supplies trace-pairing results,
 not Müger transparency or S-matrix invertibility. Use the actual matrix,
@@ -203,3 +246,7 @@ Verlinde argument.
 Mathematical Surveys and Monographs 205, AMS, 2015, §§8.6, 8.13–8.16,
 8.19–8.20, especially Proposition 8.14.2, Corollary 8.14.4,
 Theorem 8.16.1 and Proposition 8.20.12.
+
+- [DGNO] V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik,
+  *On braided fusion categories I*, arXiv:0906.0620, Proposition 3.7
+  for the pivot-free general characteristic-zero criterion.
