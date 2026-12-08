@@ -437,7 +437,7 @@ Let `j ∈ {0, 1}`.
   `1/2 ≤ Re s ≤ 2`.
 
 HalfIntegralWeightModularForms §4.1 has the Fricke identity, with the Gauss sum, for primitive even characters, and
-LFunctions §§5.4, 6.8 the Mellin representation on `Re s > 1`; they do not give (a) for odd characters or (b) on
+LFunctions §§5.5, 6.13 the Mellin representation on `Re s > 1`; they do not give (a) for odd characters or (b) on
 `0 < Re s ≤ 1`; 4.4 (c) states the transformation, with the root number, for both parities.
 
 *Needs:* 3.1; Mathlib `HurwitzZeta.evenKernel_functional_equation`, `HurwitzZeta.oddKernel_functional_equation`,
@@ -816,7 +816,10 @@ with root number `ε(χ) = τ(χ)/(i^j√q)`, and take the theta series of 3.1 o
 `θ_χ(1/(qt)) = ε(χ)·θ_χ̄(t)`. As `|ε(χ)| = 1` and `θ_χ̄(t)` is the complex conjugate of `θ_χ(t)`, 3.2 (a) is the
 absolute value of this identity: it does not record the root number. For even `χ` the identity is the Fricke identity
 of HalfIntegralWeightModularForms §4.1, with the parameter `t` of that section equal to `1` and `z` on the imaginary
-axis; for odd `χ` it is stated here.
+axis. For both parities, the kernel law of LFunctions §6.8 (`heckeMellinTotal_inv`) over `ℚ`, for the presentation
+at its conductor of the Hecke character of `χ`, is this identity with its constant `W`, of absolute value `1` by §6.11,
+in place of `ε(χ)`: there the total kernel at `u = qt²` is `q^{−j/2}t^{−j−1/2}θ_χ(t)`. LFunctions writes that kernel as
+a Dirichlet theta series only in Checks for single characters, so the identity is stated here.
 
 1.2 does not record multiplicities, 1.3 replaces the bound of order `l` for primitive characters by a power of `l`,
 and 3.2 (a) does not record the root number.

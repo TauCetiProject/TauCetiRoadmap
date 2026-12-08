@@ -463,8 +463,9 @@ def IsClassRepresentatives (𝔪 : GNF.Modulus K) (rep : ClassGroup (𝓞 K) →
 integral ideals `𝔟` of that class are the `a 𝔞⁻¹` for `a ∈ 𝔞 ∖ 0` modulo units, so
 `ζ(𝔎, s) = N(𝔞)^s ∑_{a ∈ 𝔞*/𝔬*} |N(a)|^(-s)`; Mathlib already has that bijection through its
 fundamental cone (`fundamentalCone.idealSetEquiv`, `card_isPrincipal_norm_eq_mul_torsion`), which
-is why that cone is also the fundamental domain of `unitFundamentalDomain`. Pinned on `Re s > 1`
-by the two sums below and everywhere by `meromorphic_completedPartialZeta`. -/
+is why that cone is also the fundamental domain of `unitFundamentalDomain`. It agrees with the
+completed series on `Re s > 1` only once a continuation exists, which `dedekindFEPair` supplies
+(`completedPartialZeta_eq_tsum`); the Mellin identity on the series is `mellin_mellinKernel`. -/
 noncomputable def completedPartialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : ℂ → ℂ :=
   meromorphicContinuation 1 fun s ↦
     ((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K *
@@ -476,7 +477,10 @@ noncomputable def completedPartialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
 
 /-- On `Re s > 1` the completed partial zeta function is `|d_K|^(s/2) Γ_ℝ(s)^r₁ Γ_ℂ(s)^r₂` times
 the sum of `N𝔟^(-s)` over the nonzero integral ideals `𝔟` with `𝔟 I` principal: the content of
-the continuation. -/
+the continuation. The `Λ` of `dedekindFEPair` at `s/2` is meromorphic and equals the series on
+`Re s > 1` (`WeakFEPair.hasMellin` with `mellin_mellinKernel`), so its normal form continues the
+series and `meromorphicContinuation_eqOn` applies. ⚠ Not before that continuation: without one the
+canonical continuation is `0`. -/
 theorem completedPartialZeta_eq_tsum (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (hs : 1 < s.re) :
     completedPartialZeta K I s =
@@ -488,7 +492,8 @@ theorem completedPartialZeta_eq_tsum (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s 
           (Ideal.absNorm (𝔟 : Ideal (𝓞 K)) : ℂ) ^ (-s) := sorry
 
 /-- (5.3)–(5.4) in Mathlib's vocabulary: the same sum over the nonzero points of `σ(𝔞)` in the
-fundamental cone, each ideal being hit `w = #μ(K)` times, `|N(a)| = N(𝔞) N(a𝔞⁻¹)`. -/
+fundamental cone, each ideal being hit `w = #μ(K)` times, `|N(a)| = N(𝔞) N(a𝔞⁻¹)`; the
+identity of the series read through `completedPartialZeta_eq_tsum`. -/
 theorem completedPartialZeta_eq_tsum_fundamentalCone (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (hs : 1 < s.re) :
     completedPartialZeta K I s =
@@ -513,7 +518,10 @@ theorem completedPartialZeta_eq_partialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)
       ((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K *
         Gammaℂ s ^ nrComplexPlaces K * partialZeta K (GNF.Modulus.one K) c s := sorry
 
-/-- The completed Dedekind zeta function is the sum over a system of class representatives. -/
+/-- The completed Dedekind zeta function is the sum over a system of class representatives: the
+classes partition the nonzero integral ideals, and `completedPartialZeta_eq_tsum` reads each
+summand as its series; the sum, meromorphic on `ℂ`, is the continuation of the completed Dedekind
+series. -/
 theorem completedDedekindZeta_eq_sum_completedPartialZeta
     (rep : ClassGroup (𝓞 K) → Ideal (𝓞 K))
     (hrep : IsClassRepresentatives K (GNF.Modulus.one K) rep) {s : ℂ} (hs : 1 < s.re) :
@@ -549,7 +557,8 @@ constants: `2^r₂` from the Euclidean normalization of the complex coordinates 
 of `e^{-π y |z|²}` against `y^{2s} dy/y` is `π^{-2s} Γ(2s) |z|^{-4s} = 2^{2s-1} Γ_ℂ(2s) |z|^{-4s}`),
 `1/w` from the torsion, and the covolume `V_𝔞 = N(𝔞) 2^(-r₂) √|d_K|`, whose square rescales the
 parameter so that the discriminant power `|d_K|^(s/2)` and the factor `N(𝔞)^s` of (5.4) both come
-out. -/
+out. The unfolding is an identity of the series; this reads it through
+`completedPartialZeta_eq_tsum`, after the continuation. -/
 theorem completedPartialZeta_eq_integral_unitCone {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ} (hs : 1 < s.re) :
     completedPartialZeta K I s =
@@ -581,10 +590,29 @@ noncomputable def mellinKernel (D : Set (mixedEmbedding.realSpace K))
       latticeTheta K L (surfaceScale (x : mixedEmbedding.realSpace K) (u / ZLattice.covolume L ^ 2))
         ∂(surfaceHaar K)
 
+/-- **Neukirch (5.5) on the series**: for `Re s > 1`, the Mellin transform at `s/2` of the kernel
+minus its constant term, `∫_0^∞ (f_D(𝔞, u) - a₀) u^(s/2) du/u`, is the completed series
+`|d_K|^(s/2) Γ_ℝ(s)^r₁ Γ_ℂ(s)^r₂ ∑_{𝔟 𝔞 principal} N𝔟^(-s)`: the unfolding over the cone of `D`
+(`summable_integral_unitCone`) in the coordinates of `surfaceScale`. It reads the series, not the
+canonical `completedPartialZeta`, which agrees with it only once a continuation exists
+(`completedPartialZeta_eq_tsum`); it is the identity from which `dedekindFEPair` continues the
+series. -/
+theorem mellin_mellinKernel {D : Set (mixedEmbedding.realSpace K)}
+    (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ} (hs : 1 < s.re) :
+    mellin (fun u ↦ mellinKernel K D (mixedEmbedding.idealLattice K I) u - (mellinConstant K : ℂ))
+        (s / 2) =
+      ((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K *
+        Gammaℂ s ^ nrComplexPlaces K *
+        ∑' 𝔟 : {𝔟 : Ideal (𝓞 K) // 𝔟 ≠ ⊥ ∧ ∃ x : Kˣ,
+            (𝔟 : FractionalIdeal (𝓞 K)⁰ K) * (I : FractionalIdeal (𝓞 K)⁰ K) =
+              FractionalIdeal.spanSingleton (𝓞 K)⁰ (x : K)},
+          (Ideal.absNorm (𝔟 : Ideal (𝓞 K)) : ℂ) ^ (-s) := sorry
+
 /-- **The Mellin transform**, Neukirch (5.5) `Z(𝔎, 2s) = L(f, s)`: for `Re s > 1`,
-`Z(𝔎, s) = ∫_0^∞ (f_D(𝔞, u) - a₀) u^(s/2) du/u`, Mathlib's `mellin` at `s/2`. ⚠ The completed
-function at `s` is the Mellin transform at `s/2`; Mathlib's `mellin f s = ∫ t^(s-1) f(t) dt` is
-Neukirch's `L(f, s)` of (1.4), and it is the transform in Mathlib's `WeakFEPair.hasMellin`. -/
+`Z(𝔎, s) = ∫_0^∞ (f_D(𝔞, u) - a₀) u^(s/2) du/u`, Mathlib's `mellin` at `s/2`: `mellin_mellinKernel`
+read through `completedPartialZeta_eq_tsum`, after the continuation. ⚠ The completed function at
+`s` is the Mellin transform at `s/2`; Mathlib's `mellin f s = ∫ t^(s-1) f(t) dt` is Neukirch's
+`L(f, s)` of (1.4), and it is the transform in Mathlib's `WeakFEPair.hasMellin`. -/
 theorem completedPartialZeta_eq_mellin {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ} (hs : 1 < s.re) :
     completedPartialZeta K I s =
@@ -698,9 +726,9 @@ noncomputable def dedekindFEPair {D : Set (mixedEmbedding.realSpace K)}
     filter_upwards [eventually_gt_atTop 0] with u hu
     rw [Set.indicator_of_mem (show u ∈ Set.Ioi (0 : ℝ) from hu)]
 
-/-- Mathlib's `WeakFEPair.hasMellin` for `dedekindFEPair`, read against
-`completedPartialZeta_eq_mellin`: the Mellin transform only sees `(0, ∞)`, where the pair's `f` is
-the kernel. -/
+/-- Mathlib's `WeakFEPair.hasMellin` for `dedekindFEPair`, read against the series through
+`mellin_mellinKernel` and `completedPartialZeta_eq_tsum`: the Mellin transform only sees `(0, ∞)`,
+where the pair's `f` is the kernel. -/
 theorem dedekindFEPair_completed {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D)
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ} (hs : 1 < s.re) :
@@ -711,7 +739,7 @@ theorem dedekindFEPair_completed {D : Set (mixedEmbedding.realSpace K)}
           (mellinConstant K : ℂ)) (s / 2) := by
     refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun u hu ↦ ?_
     simp only [dedekindFEPair, Set.indicator_of_mem hu]
-  rw [completedPartialZeta_eq_mellin K hD I hs, ← hmellin]
+  rw [completedPartialZeta_eq_tsum K I hs, ← mellin_mellinKernel K hD I hs, ← hmellin]
   refine ((dedekindFEPair K hD I).toWeakFEPair.hasMellin ?_).2.symm
   show (1 / 2 : ℝ) < (s / 2).re
   rw [Complex.div_ofNat_re]
@@ -936,92 +964,85 @@ theorem exists_mellin_completedHeckeLFunction (χ : PrimitiveRayClassCharacter K
       completedHeckeLFunction K χ s =
         ∫ t in Set.Ioi (0 : ℝ), θ t * (t : ℂ) ^ s / (t : ℂ) := sorry
 
-/-- **Neukirch VII (6.3), the Gauss sum** of a character `ρ` of the residue ring `𝓞/𝔪₀` of the
-conductor of a primitive ray-class character `ψ`, at `y ∈ 𝔪₀⁻¹𝔡⁻¹`:
-`τ_𝔪(ρ, y) = ∑_{x ∈ (𝓞/𝔪₀)ˣ} ρ(x) e^(2πi Tr(xy))`, a finite sum (the quotient by a nonzero ideal
-is finite, so the `finsum` is a sum). The character is read on the residue class itself; only the
-trace needs a representative, and `Tr(xy) mod ℤ` depends only on `x mod 𝔪₀` for such `y`, so
-`Quotient.out` may be used (`gaussSum_eq_sum`). The theorems below take for `ρ` the **residue
-character of `ψ`**: `ρ(a mod 𝔪₀) = ψ([(a)]) ∏_{w ∈ 𝔪∞} sgn(w(a))` for `a` prime to `𝔪₀`. It exists
-and is unique — it is Hecke's residue character `existsUnique_residueCharacter` of the
-finite-order presentation of `ψ`, whose archimedean value at `a` is that product of signs — and
-it is not the coefficient of the presented series at a representative: at conductor one the
-representative of the one residue class may be `0`, where that coefficient is `0`, while the
-Gauss sum is `1` (`gaussSum_of_finitePart_eq_top`). -/
-noncomputable def gaussSum (ψ : PrimitiveRayClassCharacter K)
-    (ρ : MulChar (𝓞 K ⧸ ψ.conductor.finitePart) ℂ) (y : K) : ℂ :=
-  ∑ᶠ x : (𝓞 K ⧸ ψ.conductor.finitePart)ˣ,
-    ρ (x : 𝓞 K ⧸ ψ.conductor.finitePart) *
+/-- **Primitivity of a residue character** (Neukirch VII §6, the definition following (6.2)): `ρ`
+factors through `𝓞/𝔫` for no ideal `𝔫` strictly containing `𝔪₀`, that is, for every such `𝔫`
+there is `b ∈ 𝓞` prime to `𝔪₀` with `b ≡ 1 mod 𝔫` and `ρ(b) ≠ 1`. The residue character of every
+algebraic Hecke character presented at its finite conductor is primitive
+(`Grossencharacter.residueCharacter_isPrimitive`); it need not come from a ray-class character. -/
+def IsPrimitiveResidueCharacter {𝔪₀ : Ideal (𝓞 K)} (ρ : MulChar (𝓞 K ⧸ 𝔪₀) ℂ) : Prop :=
+  ∀ 𝔫 : Ideal (𝓞 K), 𝔪₀ < 𝔫 →
+    ∃ b : 𝓞 K, IsCoprime (Ideal.span {b}) 𝔪₀ ∧ b - 1 ∈ 𝔫 ∧ ρ (Ideal.Quotient.mk 𝔪₀ b) ≠ 1
+
+/-- **Neukirch VII (6.3), the Gauss sum** of a character `ρ` of the residue ring `𝓞/𝔪₀` of a
+nonzero ideal `𝔪₀`, at `y ∈ 𝔪₀⁻¹𝔡⁻¹`: `τ_𝔪(ρ, y) = ∑_{x ∈ (𝓞/𝔪₀)ˣ} ρ(x) e^(2πi Tr(xy))`, a finite
+sum when `𝔪₀ ≠ ⊥` (the theorems below assume it). The character is read on the residue class
+itself; only the trace needs a representative, and `Tr(xy) mod ℤ` depends only on `x mod 𝔪₀` for
+such `y`, so `Quotient.out` may be used (`gaussSum_eq_sum`). The theorems take any primitive `ρ`
+(`IsPrimitiveResidueCharacter`), as Neukirch's (6.4) does: the residue character of an algebraic
+Hecke character (`Grossencharacter.existsUnique_residueCharacter`) need not be that of a
+ray-class character. For a primitive ray-class character `ψ` of conductor `𝔪` it is
+`ρ(a mod 𝔪₀) = ψ([(a)]) ∏_{w ∈ 𝔪∞} sgn(w(a))`, the residue character of the finite-order
+presentation of `ψ` at its conductor. ⚠ It is not the coefficient of the presented series at a
+representative: at conductor one the representative of the one residue class may be `0`, where
+that coefficient is `0`, while the Gauss sum is `1` (`gaussSum_of_finitePart_eq_top`). -/
+noncomputable def gaussSum (𝔪₀ : Ideal (𝓞 K)) (ρ : MulChar (𝓞 K ⧸ 𝔪₀) ℂ) (y : K) : ℂ :=
+  ∑ᶠ x : (𝓞 K ⧸ 𝔪₀)ˣ,
+    ρ (x : 𝓞 K ⧸ 𝔪₀) *
       Complex.exp (2 * Real.pi * Complex.I *
-        ((Algebra.trace ℚ K (algebraMap (𝓞 K) K (Quotient.out
-          (x : 𝓞 K ⧸ ψ.conductor.finitePart)) * y) : ℚ) : ℂ))
+        ((Algebra.trace ℚ K (algebraMap (𝓞 K) K (Quotient.out (x : 𝓞 K ⧸ 𝔪₀)) * y) : ℚ) : ℂ))
 
 /-- The Gauss sum does not depend on the representatives, for `y ∈ 𝔪₀⁻¹𝔡⁻¹`: changing `x` by an
 element of `𝔪₀` changes `Tr(xy)` by an element of `Tr(𝔡⁻¹) = ℤ`, and the character is read on the
 residue class. -/
-theorem gaussSum_eq_sum (ψ : PrimitiveRayClassCharacter K)
-    (ρ : MulChar (𝓞 K ⧸ ψ.conductor.finitePart) ℂ) (y : K)
-    (hy : y ∈ FractionalIdeal.dual ℤ ℚ (ψ.conductor.finitePart : FractionalIdeal (𝓞 K)⁰ K))
-    (rep : (𝓞 K ⧸ ψ.conductor.finitePart)ˣ → 𝓞 K)
-    (hrep : ∀ x, Ideal.Quotient.mk ψ.conductor.finitePart (rep x) =
-      (x : 𝓞 K ⧸ ψ.conductor.finitePart)) :
-    gaussSum K ψ ρ y = ∑ᶠ x : (𝓞 K ⧸ ψ.conductor.finitePart)ˣ,
-      ρ (x : 𝓞 K ⧸ ψ.conductor.finitePart) *
+theorem gaussSum_eq_sum (𝔪₀ : Ideal (𝓞 K)) (h𝔪₀ : 𝔪₀ ≠ ⊥) (ρ : MulChar (𝓞 K ⧸ 𝔪₀) ℂ) (y : K)
+    (hy : y ∈ FractionalIdeal.dual ℤ ℚ (𝔪₀ : FractionalIdeal (𝓞 K)⁰ K))
+    (rep : (𝓞 K ⧸ 𝔪₀)ˣ → 𝓞 K)
+    (hrep : ∀ x, Ideal.Quotient.mk 𝔪₀ (rep x) = (x : 𝓞 K ⧸ 𝔪₀)) :
+    gaussSum K 𝔪₀ ρ y = ∑ᶠ x : (𝓞 K ⧸ 𝔪₀)ˣ,
+      ρ (x : 𝓞 K ⧸ 𝔪₀) *
         Complex.exp (2 * Real.pi * Complex.I *
           ((Algebra.trace ℚ K (algebraMap (𝓞 K) K (rep x) * y) : ℚ) : ℂ)) := sorry
 
-/-- **Neukirch (6.4), first half**, for `y ∈ 𝔪₀⁻¹𝔡⁻¹` and the residue character `ρ` of a primitive
-character: `τ_𝔪(ρ, a y) = conj(ρ(a)) τ_𝔪(ρ, y)`, with `ρ(a)` the residue character at `a mod 𝔪₀`.
-Reindexing the sum by `x ↦ x a⁻¹` produces the **inverse** value `ρ(a)⁻¹`, which is
-`conj(ρ(a))` for a unit-modulus character — Mathlib's `gaussSum_mulShift_eq` states exactly this
-convention — and for `(a, 𝔪₀) ≠ 1` both sides are `0` (primitivity; `a` is then not a unit mod
-`𝔪₀`, where the `MulChar` vanishes), so one equation covers (6.4)'s two cases. ⚠ At conductor one
-every `a`, `0` included, is a unit mod `𝔪₀` of character value `1`, and both sides are `1`; with
-the coefficient of the presented series at `a` in place of the residue character the equation
-would read `1 = 0` at `a = 0`.
+/-- **Neukirch (6.4), first half**, for a primitive `ρ` and `y ∈ 𝔪₀⁻¹𝔡⁻¹`:
+`τ_𝔪(ρ, a y) = conj(ρ(a)) τ_𝔪(ρ, y)`, with `ρ(a)` the character at `a mod 𝔪₀`. Reindexing the sum
+by `x ↦ x a⁻¹` produces the **inverse** value `ρ(a)⁻¹`, which is `conj(ρ(a))` for a unit-modulus
+character — Mathlib's `gaussSum_mulShift_eq` states exactly this convention — and for
+`(a, 𝔪₀) ≠ 1` both sides are `0` (primitivity; `a` is then not a unit mod `𝔪₀`, where the
+`MulChar` vanishes), so one equation covers (6.4)'s two cases. ⚠ At conductor one every `a`, `0`
+included, is a unit mod `𝔪₀` of character value `1`, and both sides are `1`; with the coefficient
+of the presented series at `a` in place of the residue character the equation would read `1 = 0`
+at `a = 0`.
 ⚠ Quadratic characters cannot detect the inverse; an even primitive character of order `3`
 modulo `7` with `ρ(3) = ω` gives `τ(ρ, 3/7) = ω⁻¹ τ(ρ, 1/7)`. ⚠ The domain hypothesis is needed
 for the vanishing case: over `ℚ` with the even character mod `5`, `a = 5` and `y = 1/25` (not in
 `(1/5)ℤ`) would give `τ(ρ, 1/5) = 0`, against `norm_gaussSum`. -/
-theorem gaussSum_mul (ψ : PrimitiveRayClassCharacter K)
-    (ρ : MulChar (𝓞 K ⧸ ψ.conductor.finitePart) ℂ)
-    (hρ : ∀ (a : 𝓞 K) (ha : ψ.conductor.IsCoprimeTo (Ideal.span {a})),
-      ρ (Ideal.Quotient.mk ψ.conductor.finitePart a) =
-        ((ψ.character (GNF.idealClass ψ.conductor ⟨Ideal.span {a}, ha⟩) : ℂˣ) : ℂ) *
-          ∏ w ∈ ψ.conductor.infinitePart,
-            ((Real.sign (InfinitePlace.embedding_of_isReal w.2 (algebraMap (𝓞 K) K a)) : ℝ) : ℂ))
-    (y : K) (hy : y ∈ FractionalIdeal.dual ℤ ℚ (ψ.conductor.finitePart : FractionalIdeal (𝓞 K)⁰ K))
-    (a : 𝓞 K) :
-    gaussSum K ψ ρ (algebraMap (𝓞 K) K a * y) =
-      starRingEnd ℂ (ρ (Ideal.Quotient.mk ψ.conductor.finitePart a)) * gaussSum K ψ ρ y := sorry
+theorem gaussSum_mul (𝔪₀ : Ideal (𝓞 K)) (h𝔪₀ : 𝔪₀ ≠ ⊥) (ρ : MulChar (𝓞 K ⧸ 𝔪₀) ℂ)
+    (hρ : IsPrimitiveResidueCharacter K ρ) (y : K)
+    (hy : y ∈ FractionalIdeal.dual ℤ ℚ (𝔪₀ : FractionalIdeal (𝓞 K)⁰ K)) (a : 𝓞 K) :
+    gaussSum K 𝔪₀ ρ (algebraMap (𝓞 K) K a * y) =
+      starRingEnd ℂ (ρ (Ideal.Quotient.mk 𝔪₀ a)) * gaussSum K 𝔪₀ ρ y := sorry
 
-/-- Neukirch (6.4), second half: `|τ_𝔪(ρ, y)| = √N(𝔪₀)` for the residue character `ρ` of a
-primitive character, when `y ∈ 𝔪₀⁻¹𝔡⁻¹` and the integral ideal `y 𝔪₀ 𝔡` is prime to `𝔪₀`.
-Consistency check with `gaussSum_mul`: over `ℚ` with the even character mod `5`, `y = 1/5` gives
-`y 𝔪₀ 𝔡 = ℤ`, so `|τ(ρ, 1/5)| = √5`. -/
-theorem norm_gaussSum (ψ : PrimitiveRayClassCharacter K)
-    (ρ : MulChar (𝓞 K ⧸ ψ.conductor.finitePart) ℂ)
-    (hρ : ∀ (a : 𝓞 K) (ha : ψ.conductor.IsCoprimeTo (Ideal.span {a})),
-      ρ (Ideal.Quotient.mk ψ.conductor.finitePart a) =
-        ((ψ.character (GNF.idealClass ψ.conductor ⟨Ideal.span {a}, ha⟩) : ℂˣ) : ℂ) *
-          ∏ w ∈ ψ.conductor.infinitePart,
-            ((Real.sign (InfinitePlace.embedding_of_isReal w.2 (algebraMap (𝓞 K) K a)) : ℝ) : ℂ))
-    (y : K) (hy : y ∈ FractionalIdeal.dual ℤ ℚ (ψ.conductor.finitePart : FractionalIdeal (𝓞 K)⁰ K))
-    (hcop : ∃ 𝔟 : Ideal (𝓞 K), ψ.conductor.IsCoprimeTo 𝔟 ∧
-      FractionalIdeal.spanSingleton (𝓞 K)⁰ y *
-          (ψ.conductor.finitePart : FractionalIdeal (𝓞 K)⁰ K) *
+/-- Neukirch (6.4), second half: `|τ_𝔪(ρ, y)| = √N(𝔪₀)` for a primitive `ρ`, when
+`y ∈ 𝔪₀⁻¹𝔡⁻¹` and the integral ideal `y 𝔪₀ 𝔡` is prime to `𝔪₀`. Consistency check with
+`gaussSum_mul`: over `ℚ` with the even character mod `5`, `y = 1/5` gives `y 𝔪₀ 𝔡 = ℤ`, so
+`|τ(ρ, 1/5)| = √5`. Over `ℚ(i)` the residue character `u ↦ u⁻¹` of `(𝓞/(1 + i)³)ˣ`, which comes
+from no ray-class character, has `|τ| = √8`. -/
+theorem norm_gaussSum (𝔪₀ : Ideal (𝓞 K)) (h𝔪₀ : 𝔪₀ ≠ ⊥) (ρ : MulChar (𝓞 K ⧸ 𝔪₀) ℂ)
+    (hρ : IsPrimitiveResidueCharacter K ρ) (y : K)
+    (hy : y ∈ FractionalIdeal.dual ℤ ℚ (𝔪₀ : FractionalIdeal (𝓞 K)⁰ K))
+    (hcop : ∃ 𝔟 : Ideal (𝓞 K), IsCoprime 𝔟 𝔪₀ ∧
+      FractionalIdeal.spanSingleton (𝓞 K)⁰ y * (𝔪₀ : FractionalIdeal (𝓞 K)⁰ K) *
           (differentIdeal ℤ (𝓞 K) : FractionalIdeal (𝓞 K)⁰ K) = 𝔟) :
-    ‖gaussSum K ψ ρ y‖ = Real.sqrt (Ideal.absNorm ψ.conductor.finitePart) := sorry
+    ‖gaussSum K 𝔪₀ ρ y‖ = Real.sqrt (Ideal.absNorm 𝔪₀) := sorry
 
 /-- ⚠ **The Gauss sum at conductor one is `1`**, at every `y ∈ 𝔡⁻¹`: `(𝓞/𝓞)ˣ` has one element,
 every character is `1` there, and `Tr(x y) ∈ ℤ`. Conductor-one characters, the trivial one
 among them, stay in the programme through this value; it is the `τ(χ_f) = 1` in Neukirch's root
 number of `ζ_K`. -/
-theorem gaussSum_of_finitePart_eq_top (ψ : PrimitiveRayClassCharacter K)
-    (ρ : MulChar (𝓞 K ⧸ ψ.conductor.finitePart) ℂ)
-    (h : ψ.conductor.finitePart = ⊤) (y : K)
-    (hy : y ∈ FractionalIdeal.dual ℤ ℚ (ψ.conductor.finitePart : FractionalIdeal (𝓞 K)⁰ K)) :
-    gaussSum K ψ ρ y = 1 := sorry
+theorem gaussSum_of_finitePart_eq_top (𝔪₀ : Ideal (𝓞 K)) (ρ : MulChar (𝓞 K ⧸ 𝔪₀) ℂ)
+    (h : 𝔪₀ = ⊤) (y : K)
+    (hy : y ∈ FractionalIdeal.dual ℤ ℚ (𝔪₀ : FractionalIdeal (𝓞 K)⁰ K)) :
+    gaussSum K 𝔪₀ ρ y = 1 := sorry
 
 /-! ## Layer 6: Grossencharacters -/
 
@@ -1193,8 +1214,12 @@ critical line is `Re s = 1/2 + shift`, and `completed_one_sub` relates it at `s`
 completion of the inverse, whose shift is `-shift` and whose critical line is
 `Re s = 1/2 - shift`, at `1 - s`. So the polar divisor that restricts `completed_one_sub` is read
 off this card at `s - shift`. The root number and the completed function are those of
-`AnalyticLFunctionData.ofSeries`. The polar divisor is the simple poles at `0` and `1` exactly
-when the unitary part is trivial. -/
+`AnalyticLFunctionData.ofSeries`: the canonical continuation of the completed series and
+`Λ(2) / conj Λ(-1)`, both `0` when no continuation exists. Agreement with the series and the
+identification of the root number come from the theta kernel, after the continuation
+(`grossencharacterData_hasDirichletAgreement`,
+`Grossencharacter.rootNumber_eq_of_heckeMellinTotal_inv`). The polar divisor is the simple poles
+at `0` and `1` exactly when the unitary part is trivial. -/
 noncomputable def grossencharacterData
     {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪) : AnalyticLFunctionData :=
   AnalyticLFunctionData.ofSeries
@@ -1218,10 +1243,6 @@ namespace Grossencharacter
 /-- The root number of a presented Grossencharacter: the root number of `grossencharacterData`. -/
 noncomputable def rootNumber {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪) : ℂ :=
   (grossencharacterData K χ).rootNumber
-
-/-- The root number of a presented Grossencharacter has absolute value `1`. -/
-theorem norm_rootNumber {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪) :
-    ‖rootNumber K χ‖ = 1 := sorry
 
 /-- The completed L-function of the unitary part `χ_u = χ N^(-shift)`, at the conductor: the
 completed function of the analytic card `grossencharacterData`. -/
@@ -1396,49 +1417,6 @@ theorem Grossencharacter.rootNumber_congr {𝔪 𝔫 : GNF.Modulus K} (χ : Gros
     Grossencharacter.rootNumber K χ = Grossencharacter.rootNumber K ψ :=
   congrArg AnalyticLFunctionData.rootNumber (grossencharacterData_congr K χ ψ h)
 
-/-- On `Re s > 1` the completed function of the card is its conductor power times its gamma factor
-times its Dirichlet series. -/
-theorem grossencharacterData_hasDirichletAgreement
-    {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪) :
-    (grossencharacterData K χ).HasDirichletAgreement := sorry
-
-/-- The card of a Grossencharacter has meromorphic continuation with exact poles: simple poles at
-`0` and `1` when the unitary part is trivial, and none otherwise. -/
-theorem grossencharacterData_hasContinuation
-    {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪) :
-    (grossencharacterData K χ).HasMeromorphicContinuation := sorry
-
-/-- The card of a Grossencharacter satisfies the functional equation of the record: off the
-poles, the unitary completion at `s` is the root number times the completed function of the dual
-card at `1 - s`. -/
-theorem grossencharacterData_hasFunctionalEquation
-    {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪) :
-    (grossencharacterData K χ).HasFunctionalEquation := sorry
-
-/-- ⚠ The integral norm powers `N^m` show why the hypotheses are needed: `completed (N^m) s` is
-`Λ_K(s - m)`, with poles at `m` and `1 + m`, so the values on the two sides are junk there. The
-pointwise equation carries the polar divisors of the two analytic cards, read at `s - shift`
-because the cards are those of the unitary parts; the germ equality below carries none. The
-equation reflects against any presentation `ψ` of the inverse Hecke character
-(`Grossencharacter.exists_inverse`). -/
-theorem Grossencharacter.completed_one_sub
-    {𝔪 : GNF.Modulus K} (χ ψ : Grossencharacter K 𝔪)
-    (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹) (s : ℂ)
-    (hs : (grossencharacterData K χ).polarOrder (s - (χ.idealShift : ℂ)) = 0)
-    (hs' : (grossencharacterData K ψ).polarOrder
-      (1 - (s - (χ.idealShift : ℂ))) = 0) :
-    Grossencharacter.completed K χ s = Grossencharacter.rootNumber K χ *
-      Grossencharacter.completed K ψ (1 - s) := sorry
-
-/-- The functional equation `Grossencharacter.completed_one_sub` as an equality of punctured germs
-at every point, with no condition on the poles. -/
-theorem Grossencharacter.completed_one_sub_eventuallyEq
-    {𝔪 : GNF.Modulus K} (χ ψ : Grossencharacter K 𝔪)
-    (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹) (s : ℂ) :
-    Grossencharacter.completed K χ =ᶠ[𝓝[≠] s]
-      fun z ↦ Grossencharacter.rootNumber K χ *
-        Grossencharacter.completed K ψ (1 - z) := sorry
-
 /-! ### The theta kernel of a Grossencharacter
 
 Neukirch VII (6.1)–(6.4), (7.4)–(7.8) and (8.2)–(8.5), in this roadmap's normalization: the
@@ -1518,12 +1496,29 @@ the finite places only, differ at the finite idele coordinates by a principal un
 residue class has a nonzero representative (`𝔪₀ ≠ 0`). ⚠ The comparison is on nonzero elements
 only, and this is needed at conductor one: there `𝓞/𝔪₀` has one element, the unit `1`, where every
 character is `1`, while the coefficient is `0` at `0`. This is **Hecke's residue character**
-`χ_f` of `(𝓞/𝔪₀)ˣ`, Neukirch VII (6.1); for the presentation of a primitive ray-class character it
-is the character that the Gauss sum `gaussSum` evaluates and in which Neukirch's (6.4) is stated
-(`gaussSum_mul`). -/
+`χ_f` of `(𝓞/𝔪₀)ˣ`, Neukirch VII (6.1). At a presentation whose modulus has finite part the
+finite conductor it is primitive (`residueCharacter_isPrimitive`), and its Gauss sum `gaussSum`,
+in which Neukirch's (6.4) is stated (`gaussSum_mul`), enters the kernel law
+`heckeMellinTotal_inv`; for the presentation of a primitive ray-class character it is the
+ray-class residue character. -/
 theorem existsUnique_residueCharacter {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪) :
     ∃! ρ : MulChar (𝓞 K ⧸ 𝔪.finitePart) ℂ,
       ∀ a : 𝓞 K, a ≠ 0 → ρ (Ideal.Quotient.mk 𝔪.finitePart a) = finiteCharacter K χ a := sorry
+
+/-- **The residue character of a presentation at its finite conductor is primitive** (Neukirch VII
+(6.2) and the definition of the conductor after it): the input of the Gauss sums of the kernel
+laws, `heckeMellinTotal_inv` and its per-class form. At `a` prime to `𝔣₀` the principal
+idele of `a` gives `finiteCharacter a = ∏_{v ∣ 𝔣₀} χ_v(a)⁻¹`, the supplier's local components at the
+primes of `𝔣₀` (`toHeckeCharacter_primeIdele` away from them, `archimedeanValue` at the infinite
+places); so `ρ` factors through `𝓞/𝔫` exactly when each `χ_v` is trivial on `1 + 𝔭_v^(n_v)`, which
+the minimality of the conductor exponents (the supplier's `conductorExponent_le_iff` and
+`pow_dvd_finiteConductor_iff`) excludes for `𝔫 ⊋ 𝔣₀`. The residue character is taken with its
+characterizing property (`existsUnique_residueCharacter`). -/
+theorem residueCharacter_isPrimitive {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪)
+    (h𝔪 : 𝔪.finitePart = (primitiveConductor K χ).finitePart)
+    (ρ : MulChar (𝓞 K ⧸ 𝔪.finitePart) ℂ)
+    (hρ : ∀ a : 𝓞 K, a ≠ 0 → ρ (Ideal.Quotient.mk 𝔪.finitePart a) = finiteCharacter K χ a) :
+    IsPrimitiveResidueCharacter K ρ := sorry
 
 /-- **On nonzero elements the coefficient depends only on the residue mod `𝔪₀`**, with no condition
 on signs: both values are the residue character's (`existsUnique_residueCharacter`). ⚠ Not at `0`:
@@ -1564,7 +1559,7 @@ noncomputable def harmonicExponent {𝔪 : GNF.Modulus K} (χ : Grossencharacter
 
 /-- Neukirch's `Tr(p)`, the total degree of the harmonic polynomial: the number of odd real places
 plus the sum of `|n_τ - n_τ̄|` over the complex places. It is the amount by which the Mellin
-variable is shifted in `unitaryCompletion_eq_mellin`, and it is invariant under passing to the
+variable is shifted in `mellin_heckeMellinTotal`, and it is invariant under passing to the
 inverse presentation (`harmonicDegree_inverse`). -/
 noncomputable def harmonicDegree {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪) : ℕ :=
   ∑ w : InfinitePlace K, harmonicExponent K χ w
@@ -1640,7 +1635,7 @@ noncomputable def heckeEpsilon {𝔪 : GNF.Modulus K} (χ : Grossencharacter K �
 /-- **The twisted theta series**, Neukirch's `θ^p(𝔎, χ_f, z)` (VII §7, p. 489) at `z = i y`, over
 the nonzero integral ideal `𝔞`: `ε(χ) + ∑_{a ∈ 𝔞} χ_f(a) N(a^p) exp(-π ∑_w y_w |a_w|²)`, with the
 finite character `finiteCharacter` of the presentation, which is `0` at `a = 0`. The kernel is
-used at a presentation at its conductor (`unitaryCompletion_eq_mellin`), where the completion
+used at a presentation at its conductor (`mellin_heckeMellinTotal`), where the completion
 lives, and at integral ideals prime to it, which represent every class. For the trivial character
 it is `latticeTheta` of `σ(𝔞)`. -/
 noncomputable def heckeTheta {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪)
@@ -1701,8 +1696,11 @@ theorem heckeMellinKernel_one {D : Set (mixedEmbedding.realSpace K)}
       mellinKernel K D (mixedEmbedding.idealLattice K (idealUnit K 𝔞 h𝔞)) u := sorry
 
 /-- The per-class completed unitary L-function, Neukirch's `Λ(𝔎, χ, s)` (VII §8, p. 497) for the
-unitary part: `(|d_K| N𝔣₀)^(s/2) γ(s) ∑_{𝔟 𝔞 principal} χ_u(𝔟) N𝔟^(-s)`, with `γ` the gamma factor
-of `grossencharacterData` and `χ_u` the unitary weight of the presentation. -/
+unitary part: the canonical continuation of the per-class completed series
+`(|d_K| N𝔣₀)^(s/2) γ(s) ∑_{𝔟 𝔞 principal} χ_u(𝔟) N𝔟^(-s)`, with `γ` the gamma factor of
+`grossencharacterData` and `χ_u` the unitary weight of the presentation. It agrees with the series
+only once a continuation exists (`unitaryPartialCompletion_eq_tsum`); the Mellin identity on the
+series is `mellin_heckeMellinKernel`. -/
 noncomputable def unitaryPartialCompletion {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪)
     (𝔞 : Ideal (𝓞 K)) : ℂ → ℂ :=
   meromorphicContinuation 1 fun s ↦
@@ -1713,47 +1711,30 @@ noncomputable def unitaryPartialCompletion {𝔪 : GNF.Modulus K} (χ : Grossenc
             FractionalIdeal.spanSingleton (𝓞 K)⁰ (x : K)},
         χ.unitaryWeight.1 𝔟 * (Ideal.absNorm (𝔟 : Ideal (𝓞 K)) : ℂ) ^ (-s)
 
-/-- On `Re s > 1`, for `𝔞` prime to the conductor, the per-class completion is the conductor power
-and gamma factor of the card times `∑ χ_u(𝔟) N𝔟^(-s)` over the nonzero integral ideals `𝔟` with
-`𝔟 𝔞` principal. -/
-theorem unitaryPartialCompletion_eq_tsum {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪)
-    (𝔞 : Ideal (𝓞 K)) (h𝔞 : (primitiveConductor K χ).IsCoprimeTo 𝔞) {s : ℂ} (hs : 1 < s.re) :
-    unitaryPartialCompletion K χ 𝔞 s =
-      ((grossencharacterData K χ).conductor : ℂ) ^ (s / 2) *
-        (grossencharacterData K χ).gammaFactor s *
-        ∑' 𝔟 : {𝔟 : Ideal (𝓞 K) // 𝔟 ≠ ⊥ ∧ ∃ x : Kˣ,
-            (𝔟 : FractionalIdeal (𝓞 K)⁰ K) * (𝔞 : FractionalIdeal (𝓞 K)⁰ K) =
-              FractionalIdeal.spanSingleton (𝓞 K)⁰ (x : K)},
-          χ.unitaryWeight.1 𝔟 * (Ideal.absNorm (𝔟 : Ideal (𝓞 K)) : ℂ) ^ (-s) := sorry
-
-/-- The unitary completion of a presentation at its conductor is the sum of the per-class
-completions over a system of representatives prime to the conductor. At a presentation that is
-not at its conductor the per-class sums miss the Euler factors at the primes dividing the
-modulus and not the conductor, while `unitaryCompletion` does not (`unitaryCompletion_congr`). -/
-theorem unitaryCompletion_eq_sum {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪)
-    (hχ : primitiveConductor K χ = 𝔪)
-    (rep : ClassGroup (𝓞 K) → Ideal (𝓞 K))
-    (hrep : IsClassRepresentatives K (primitiveConductor K χ) rep) {s : ℂ} (hs : 1 < s.re) :
-    unitaryCompletion K χ s = ∑ c : ClassGroup (𝓞 K), unitaryPartialCompletion K χ (rep c) s :=
-  sorry
-
-/-- **Neukirch (8.3), the per-class Mellin identity**: for a presentation at its conductor, `𝔞`
-prime to it and `Re s > 1`,
-`Λ(𝔎, χ_u, s) = χ_u(𝔞)⁻¹ ∫_0^∞ (f_D(χ, 𝔞, u) - ε(χ) a₀) u^((s + Tr p / n)/2) du/u`, the class of
-`𝔞` entering through `χ_u((a)) = χ_u(a 𝔞⁻¹) χ_u(𝔞)`; the Mellin variable is shifted by `Tr(p)/n`
-because the weight `N(y^(p/2))` is `N(x^(p/2)) t^(Tr p / 2n)` in the coordinates of
-`surfaceScale`. ⚠ At a larger modulus `χ_u(𝔞)` vanishes at an `𝔞` prime to the conductor but not
-to `𝔪`, and the right side is `0`. -/
-theorem unitaryPartialCompletion_eq_mellin {𝔪 : GNF.Modulus K}
+/-- **Neukirch (8.3), the per-class Mellin identity, on the series**: for a presentation at its
+conductor, `𝔞` prime to it and `Re s > 1`, the Mellin transform at `(s + Tr p / n)/2` of the
+per-class kernel minus its constant term is `χ_u(𝔞)` times the per-class completed series
+`(|d_K| N𝔣₀)^(s/2) γ(s) ∑_{𝔟 𝔞 principal} χ_u(𝔟) N𝔟^(-s)`, the class of `𝔞` entering through
+`χ_u((a)) = χ_u(a 𝔞⁻¹) χ_u(𝔞)`; the Mellin variable is shifted by `Tr(p)/n` because the weight
+`N(y^(p/2))` is `N(x^(p/2)) t^(Tr p / 2n)` in the coordinates of `surfaceScale`. It reads the
+series, not the canonical `unitaryPartialCompletion`, which agrees with the series only once a
+continuation exists (`unitaryPartialCompletion_eq_tsum`). ⚠ At a larger modulus `χ_u(𝔞)` vanishes
+at an `𝔞` prime to the conductor but not to `𝔪`. -/
+theorem mellin_heckeMellinKernel {𝔪 : GNF.Modulus K}
     {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (χ : Grossencharacter K 𝔪)
     (hχ : primitiveConductor K χ = 𝔪) (𝔞 : Ideal (𝓞 K))
     (h𝔞 : (primitiveConductor K χ).IsCoprimeTo 𝔞) {s : ℂ} (hs : 1 < s.re) :
-    unitaryPartialCompletion K χ 𝔞 s =
-      (χ.unitaryWeight.1 𝔞)⁻¹ *
-        mellin (fun u ↦ heckeMellinKernel K D χ 𝔞 h𝔞.1 u -
-            heckeEpsilon K χ * (mellinConstant K : ℂ))
-          ((s + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) / 2) := sorry
+    mellin (fun u ↦ heckeMellinKernel K D χ 𝔞 h𝔞.1 u -
+          heckeEpsilon K χ * (mellinConstant K : ℂ))
+        ((s + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) / 2) =
+      χ.unitaryWeight.1 𝔞 *
+        (((grossencharacterData K χ).conductor : ℂ) ^ (s / 2) *
+          (grossencharacterData K χ).gammaFactor s *
+          ∑' 𝔟 : {𝔟 : Ideal (𝓞 K) // 𝔟 ≠ ⊥ ∧ ∃ x : Kˣ,
+              (𝔟 : FractionalIdeal (𝓞 K)⁰ K) * (𝔞 : FractionalIdeal (𝓞 K)⁰ K) =
+                FractionalIdeal.spanSingleton (𝓞 K)⁰ (x : K)},
+            χ.unitaryWeight.1 𝔟 * (Ideal.absNorm (𝔟 : Ideal (𝓞 K)) : ℂ) ^ (-s)) := sorry
 
 /-- The total kernel over a system of class representatives, with the class factors
 `χ_u(rep c)⁻¹`. For a presentation at its conductor it is the Mellin inverse of the unitary
@@ -1783,20 +1764,24 @@ theorem heckeMellinTotal_congr {𝔪 : GNF.Modulus K} {D : Set (mixedEmbedding.r
     (hrep' : IsClassRepresentatives K (primitiveConductor K χ) rep') (u : ℝ) :
     heckeMellinTotal K D χ rep hrep u = heckeMellinTotal K D χ rep' hrep' u := sorry
 
-/-- **The unitary completion is a Mellin transform**, with the kernel identified: for a
-presentation at its conductor and `Re s > 1`,
-`Λ(χ_u, s) = ∫_0^∞ (F_D(χ, u) - a₀(χ)) u^((s + Tr p / n)/2) du/u`, Mathlib's `mellin` at
-`(s + Tr p / n)/2`. Every Hecke character has such a presentation (`primitiveConductor_dvd_iff`),
-and `unitaryCompletion_congr` carries the identity to every other presentation. In the
-finite-order case `exists_mellin_completedHeckeLFunction` abbreviates this statement. -/
-theorem unitaryCompletion_eq_mellin {𝔪 : GNF.Modulus K} {D : Set (mixedEmbedding.realSpace K)}
+/-- **The total kernel is the Mellin inverse of the completed series of the card**: for a
+presentation at its conductor and `Re s > 1`, `∫_0^∞ (F_D(χ, u) - a₀(χ)) u^((s + Tr p / n)/2) du/u`
+is `(|d_K| N𝔣₀)^(s/2) γ(s) L(χ_u, s)` with the coefficients, conductor and gamma factor of
+`grossencharacterData`: the class factors `χ_u(rep c)⁻¹` cancel the `χ_u(rep c)` of
+`mellin_heckeMellinKernel`, and the per-class series sum to the series of the card. Every Hecke
+character has such a presentation (`primitiveConductor_dvd_iff`), and `grossencharacterData_congr`
+carries the identity to every other presentation. It reads the series, not `unitaryCompletion`,
+the canonical continuation, which agrees with it only after
+`grossencharacterData_hasDirichletAgreement` (`unitaryCompletion_eq_mellin`). -/
+theorem mellin_heckeMellinTotal {𝔪 : GNF.Modulus K} {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (χ : Grossencharacter K 𝔪)
     (hχ : primitiveConductor K χ = 𝔪)
     (rep : ClassGroup (𝓞 K) → Ideal (𝓞 K))
     (hrep : IsClassRepresentatives K (primitiveConductor K χ) rep) {s : ℂ} (hs : 1 < s.re) :
-    unitaryCompletion K χ s =
-      mellin (fun u ↦ heckeMellinTotal K D χ rep hrep u - heckeMellinConstant K χ rep)
-        ((s + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) / 2) :=
+    mellin (fun u ↦ heckeMellinTotal K D χ rep hrep u - heckeMellinConstant K χ rep)
+        ((s + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) / 2) =
+      (((grossencharacterData K χ).conductor : ℕ) : ℂ) ^ (s / 2) *
+        (grossencharacterData K χ).gammaFactor s * LSeries (grossencharacterData K χ).coeff s :=
   sorry
 
 /-- The total kernel is continuous on `(0, ∞)`, for the reason of `continuousOn_mellinKernel`: the
@@ -1816,50 +1801,83 @@ theorem heckeMellinTotal_sub_const_isBigO {𝔪 : GNF.Modulus K} {D : Set (mixed
       (fun u : ℝ ↦ heckeMellinTotal K D χ rep hrep u - heckeMellinConstant K χ rep) =O[atTop]
         fun u : ℝ ↦ Real.exp (-c * u ^ ((1 : ℝ) / Module.finrank ℚ K)) := sorry
 
-/-- **Neukirch (8.4), the transformation law**, from Hecke's lemma and the theta transformation
-(7.7) with its Gauss sum (`gaussSum`), for a presentation `χ` at its conductor and the
-presentation `ψ` of the inverse Hecke character at the same modulus:
-`F_D(χ, 1/u) = W(χ) u^(1/2 + Tr p / n) F_{D⁻¹}(χ⁻¹, u)`.
-The constant is the root number: this law is what pins `Grossencharacter.rootNumber`, and
-Neukirch's closed form `W(χ) = [i^(Tr p) N((md/|md|)^p)]⁻¹ τ(χ_f) / √N(𝔪)` of (8.5) is its
-evaluation. ⚠ The right-hand side is the *inverse* character, which for a unitary character is
-the conjugate; the exponent `1/2 + Tr p / n` is the weight of the functional-equation pair,
-and `harmonicDegree_inverse` says the two sides shift the Mellin variable by the same amount. -/
+/-- **Neukirch (8.4), the transformation law, with its own constant**, for a presentation `χ` at
+its conductor and the presentation `ψ` of the inverse Hecke character at the same modulus: there
+is exactly one `W` with `F_D(χ, 1/u) = W u^(1/2 + Tr p / n) F_{D⁻¹}(χ⁻¹, u)` for every `u > 0`. It
+exists by Hecke's lemma and the theta transformation (7.7) with the Gauss sum `gaussSum` of the
+residue character, primitive by `residueCharacter_isPrimitive`, which produce it as Neukirch's
+`[i^(Tr p) N((md/|md|)^p)]⁻¹ τ(χ_f) / √N(𝔣₀)`; it is unique because `F_{D⁻¹}(ψ, ·)` is not
+identically zero (by `mellin_heckeMellinTotal` for `ψ`, which inversion leaves at its conductor —
+the finite part by `HeckeCharacter.finiteConductor_inv`, the real places because
+`HeckeCharacter.infinityType_inv` keeps every parity — its Mellin transform minus constant is the
+completed series of the card of `ψ`, a Dirichlet series with first coefficient `1`). The
+constant is defined by the kernels alone: the statements below take it as an argument with this
+property, and `rootNumber_eq_of_heckeMellinTotal_inv` identifies it with the root number of the
+card only after the continuation. ⚠ The right-hand side is the *inverse* character, which for a
+unitary character is the conjugate; the exponent `1/2 + Tr p / n` is the weight of the
+functional-equation pair, and `harmonicDegree_inverse` says the two sides shift the Mellin variable
+by the same amount. -/
 theorem heckeMellinTotal_inv {𝔪 : GNF.Modulus K} {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (χ : Grossencharacter K 𝔪)
     (hχ : primitiveConductor K χ = 𝔪) (ψ : Grossencharacter K 𝔪)
     (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹)
     (rep rep' : ClassGroup (𝓞 K) → Ideal (𝓞 K))
     (hrep : IsClassRepresentatives K (primitiveConductor K χ) rep)
-    (hrep' : IsClassRepresentatives K (primitiveConductor K ψ) rep')
-    {u : ℝ} (hu : 0 < u) :
-    heckeMellinTotal K D χ rep hrep u⁻¹ =
-      rootNumber K χ *
-        ((u : ℝ) : ℂ) ^ ((1 : ℂ) / 2 + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) *
-        heckeMellinTotal K D⁻¹ ψ rep' hrep' u := sorry
+    (hrep' : IsClassRepresentatives K (primitiveConductor K ψ) rep') :
+    ∃! W : ℂ, ∀ u : ℝ, 0 < u →
+      heckeMellinTotal K D χ rep hrep u⁻¹ =
+        W * ((u : ℝ) : ℂ) ^ ((1 : ℂ) / 2 + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) *
+          heckeMellinTotal K D⁻¹ ψ rep' hrep' u := sorry
+
+/-- **The constant of the kernel law has absolute value `1`**, so it is nonzero, as the pair
+`grossencharacterFEPair` needs. Hecke's argument, `W(λ) W(λ̄) = 1` with `W(λ̄) = conj W(λ)`
+(*Eine neue Art von Zetafunktionen II*, §5, (27)–(28), p. 29): the total kernel depends neither on
+the fundamental domain nor on the representatives, and that of `ψ` is the complex conjugate of
+that of `χ`, so conjugating the law gives `F_D(ψ, 1/u) = conj W u^(1/2 + Tr p / n) F_D(χ, u)`;
+put into the law at `1/u` it gives `F_D(χ, u) = |W|² F_D(χ, u)`, and `F_D(χ, ·)` is not
+identically zero by `mellin_heckeMellinTotal`. The root number of the card is this constant only
+by `rootNumber_eq_of_heckeMellinTotal_inv`, which then gives `norm_rootNumber`. -/
+theorem norm_of_heckeMellinTotal_inv {𝔪 : GNF.Modulus K} {D : Set (mixedEmbedding.realSpace K)}
+    (hD : IsUnitFundamentalDomain K D) (χ : Grossencharacter K 𝔪)
+    (hχ : primitiveConductor K χ = 𝔪) (ψ : Grossencharacter K 𝔪)
+    (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹)
+    (rep rep' : ClassGroup (𝓞 K) → Ideal (𝓞 K))
+    (hrep : IsClassRepresentatives K (primitiveConductor K χ) rep)
+    (hrep' : IsClassRepresentatives K (primitiveConductor K ψ) rep') (W : ℂ)
+    (hW : ∀ u : ℝ, 0 < u →
+      heckeMellinTotal K D χ rep hrep u⁻¹ =
+        W * ((u : ℝ) : ℂ) ^ ((1 : ℂ) / 2 + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) *
+          heckeMellinTotal K D⁻¹ ψ rep' hrep' u) :
+    ‖W‖ = 1 := sorry
 
 /-- **The Grossencharacter instance of the Mellin principle**, for a presentation `χ` at its
-conductor and the presentation `ψ` of the inverse Hecke character: `f = F_D(χ, ·)` and
-`g = F_{D⁻¹}(ψ, ·)` on `(0, ∞)` (Tau Ceti's carrier takes them `0` on `t ≤ 0`), level `1`, weight
-`1/2 + Tr p / n`, `ε = W(χ)`. Each hypothesis of the pair is discharged from a named property of
-the kernel: local integrability from `continuousOn_heckeMellinTotal`, the law from
-`heckeMellinTotal_inv`, the rapid decay from the exponential decay of
-`heckeMellinTotal_sub_const_isBigO`, `ε ≠ 0` from `norm_rootNumber`, and the weight is positive.
-Its `Λ` at `(s + Tr p / n)/2` is `unitaryCompletion χ` at `s` (`grossencharacterFEPair_completed`),
-which is how the unitary completion is continued and `grossencharacterData_hasFunctionalEquation`
-proved; `Grossencharacter.completed` then follows by recentering. -/
+conductor, the presentation `ψ` of the inverse Hecke character and the constant `W` of their
+kernel law (`heckeMellinTotal_inv`): `f = F_D(χ, ·)` and `g = F_{D⁻¹}(ψ, ·)` on `(0, ∞)` (Tau
+Ceti's carrier takes them `0` on `t ≤ 0`), level `1`, weight `1/2 + Tr p / n`, `ε = W`. Each
+hypothesis of the pair is discharged from a named property of the kernel: local integrability
+from `continuousOn_heckeMellinTotal`, the law from `hW`, the rapid decay from the exponential
+decay of `heckeMellinTotal_sub_const_isBigO`, `ε ≠ 0` from `norm_of_heckeMellinTotal_inv`, and the
+weight is positive. Its `Λ` at `(s + Tr p / n)/2` is the completed series of the card at `s`
+(`grossencharacterFEPair_completed`), which is the witness from which
+`grossencharacterData_hasDirichletAgreement` and `grossencharacterData_hasContinuation` follow
+and, through `rootNumber_eq_of_heckeMellinTotal_inv`, the functional equation of the card;
+`Grossencharacter.completed` then follows by recentering. -/
 noncomputable def grossencharacterFEPair {𝔪 : GNF.Modulus K} {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (χ : Grossencharacter K 𝔪)
     (hχ : primitiveConductor K χ = 𝔪) (ψ : Grossencharacter K 𝔪)
     (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹)
     (rep rep' : ClassGroup (𝓞 K) → Ideal (𝓞 K))
     (hrep : IsClassRepresentatives K (primitiveConductor K χ) rep)
-    (hrep' : IsClassRepresentatives K (primitiveConductor K ψ) rep') :
+    (hrep' : IsClassRepresentatives K (primitiveConductor K ψ) rep') (W : ℂ)
+    (hW : ∀ u : ℝ, 0 < u →
+      heckeMellinTotal K D χ rep hrep u⁻¹ =
+        W * ((u : ℝ) : ℂ) ^ ((1 : ℂ) / 2 + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) *
+          heckeMellinTotal K D⁻¹ ψ rep' hrep' u) :
     TauCeti.FEPairWithLevel ℂ where
   f := (Set.Ioi 0).indicator (heckeMellinTotal K D χ rep hrep)
   g := (Set.Ioi 0).indicator (heckeMellinTotal K D⁻¹ ψ rep' hrep')
   k := 1 / 2 + (harmonicDegree K χ : ℝ) / Module.finrank ℚ K
-  ε := rootNumber K χ
+  ε := W
   f₀ := heckeMellinConstant K χ rep
   g₀ := heckeMellinConstant K ψ rep'
   N := 1
@@ -1872,7 +1890,7 @@ noncomputable def grossencharacterFEPair {𝔪 : GNF.Modulus K} {D : Set (mixedE
   hg_nonpos t ht := Set.indicator_of_notMem (fun h ↦ (not_lt.mpr ht) h) _
   hk := by positivity
   hε h := by
-    have := norm_rootNumber K χ
+    have := norm_of_heckeMellinTotal_inv K hD χ hχ ψ hψ rep rep' hrep hrep' W hW
     rw [h, norm_zero] at this
     exact zero_ne_one this
   h_feq t ht := by
@@ -1880,7 +1898,7 @@ noncomputable def grossencharacterFEPair {𝔪 : GNF.Modulus K} {D : Set (mixedE
     rw [show (1 : ℝ) / (1 * t) = t⁻¹ by ring,
       Set.indicator_of_mem (show t⁻¹ ∈ Set.Ioi (0 : ℝ) from inv_pos.mpr ht'),
       Set.indicator_of_mem ht,
-      heckeMellinTotal_inv K hD χ hχ ψ hψ rep rep' hrep hrep' ht',
+      hW t ht',
       smul_eq_mul, Complex.ofReal_cpow (le_of_lt ht')]
     push_cast
     ring
@@ -1897,32 +1915,38 @@ noncomputable def grossencharacterFEPair {𝔪 : GNF.Modulus K} {D : Set (mixedE
     filter_upwards [eventually_gt_atTop 0] with u hu
     rw [Set.indicator_of_mem (show u ∈ Set.Ioi (0 : ℝ) from hu)]
 
-/-- Mathlib's Mellin representation for `grossencharacterFEPair`, read against
-`unitaryCompletion_eq_mellin`. With `Tr p = 0` it is `WeakFEPair.hasMellin`, since
-`k = 1/2 < Re s / 2`. With `Tr p > 0` the half-plane `Re s > 1` reaches below `k`, but then
-`ε(χ) = ε(χ⁻¹) = 0`, both constants vanish, and it is Mathlib's strong-pair
-`IsStrongFEPair.hasMellin`, valid at every `s`. -/
+/-- Mathlib's Mellin representation for `grossencharacterFEPair`, read against the completed
+series of the card through `mellin_heckeMellinTotal` (not against the canonical
+`unitaryCompletion`, which needs the continuation this pair supplies). With `Tr p = 0` it is
+`WeakFEPair.hasMellin`, since `k = 1/2 < Re s / 2`. With `Tr p > 0` the half-plane `Re s > 1`
+reaches below `k`, but then `ε(χ) = ε(χ⁻¹) = 0`, both constants vanish, and it is Mathlib's
+strong-pair `IsStrongFEPair.hasMellin`, valid at every `s`. -/
 theorem grossencharacterFEPair_completed {𝔪 : GNF.Modulus K} {D : Set (mixedEmbedding.realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (χ : Grossencharacter K 𝔪)
     (hχ : primitiveConductor K χ = 𝔪) (ψ : Grossencharacter K 𝔪)
     (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹)
     (rep rep' : ClassGroup (𝓞 K) → Ideal (𝓞 K))
     (hrep : IsClassRepresentatives K (primitiveConductor K χ) rep)
-    (hrep' : IsClassRepresentatives K (primitiveConductor K ψ) rep') {s : ℂ}
-    (hs : 1 < s.re) :
-    (grossencharacterFEPair K hD χ hχ ψ hψ rep rep' hrep hrep').Λ
+    (hrep' : IsClassRepresentatives K (primitiveConductor K ψ) rep') (W : ℂ)
+    (hW : ∀ u : ℝ, 0 < u →
+      heckeMellinTotal K D χ rep hrep u⁻¹ =
+        W * ((u : ℝ) : ℂ) ^ ((1 : ℂ) / 2 + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) *
+          heckeMellinTotal K D⁻¹ ψ rep' hrep' u)
+    {s : ℂ} (hs : 1 < s.re) :
+    (grossencharacterFEPair K hD χ hχ ψ hψ rep rep' hrep hrep' W hW).Λ
         ((s + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) / 2) =
-      unitaryCompletion K χ s := by
+      (((grossencharacterData K χ).conductor : ℕ) : ℂ) ^ (s / 2) *
+        (grossencharacterData K χ).gammaFactor s * LSeries (grossencharacterData K χ).coeff s := by
   have hmellin : ∀ z : ℂ,
-      mellin (fun u ↦ (grossencharacterFEPair K hD χ hχ ψ hψ rep rep' hrep hrep').f u -
+      mellin (fun u ↦ (grossencharacterFEPair K hD χ hχ ψ hψ rep rep' hrep hrep' W hW).f u -
           heckeMellinConstant K χ rep) z =
         mellin (fun u ↦ heckeMellinTotal K D χ rep hrep u - heckeMellinConstant K χ rep) z := by
     intro z
     refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun u hu ↦ ?_
     simp only [grossencharacterFEPair, Set.indicator_of_mem hu]
-  rw [unitaryCompletion_eq_mellin K hD χ hχ rep hrep hs, ← hmellin]
+  rw [← mellin_heckeMellinTotal K hD χ hχ rep hrep hs, ← hmellin]
   by_cases hT : harmonicDegree K χ = 0
-  · refine ((grossencharacterFEPair K hD χ hχ ψ hψ rep rep' hrep hrep').toWeakFEPair.hasMellin
+  · refine ((grossencharacterFEPair K hD χ hχ ψ hψ rep rep' hrep hrep' W hW).toWeakFEPair.hasMellin
       ?_).2.symm
     show 1 / 2 + (harmonicDegree K χ : ℝ) / Module.finrank ℚ K <
       ((s + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) / 2).re
@@ -1932,17 +1956,172 @@ theorem grossencharacterFEPair_completed {𝔪 : GNF.Modulus K} {D : Set (mixedE
       simp [heckeMellinConstant, heckeEpsilon, hT]
     have hg₀ : heckeMellinConstant K ψ rep' = 0 := by
       simp [heckeMellinConstant, heckeEpsilon, harmonicDegree_inverse K χ ψ hψ, hT]
-    have hM : HasMellin (grossencharacterFEPair K hD χ hχ ψ hψ rep rep' hrep hrep').f
+    have hM : HasMellin (grossencharacterFEPair K hD χ hχ ψ hψ rep rep' hrep hrep' W hW).f
         ((s + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) / 2)
-        ((grossencharacterFEPair K hD χ hχ ψ hψ rep rep' hrep hrep').Λ
+        ((grossencharacterFEPair K hD χ hχ ψ hψ rep rep' hrep hrep' W hW).Λ
           ((s + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) / 2)) :=
       IsStrongFEPair.hasMellin
-        (P := (grossencharacterFEPair K hD χ hχ ψ hψ rep rep' hrep hrep').toWeakFEPair)
+        (P := (grossencharacterFEPair K hD χ hχ ψ hψ rep rep' hrep hrep' W hW).toWeakFEPair)
         ⟨hf₀, hg₀⟩ _
     rw [← hM.2]
     congr 1
     funext u
     simp only [hf₀, sub_zero]
+end Grossencharacter
+
+/-- On `Re s > 1` the completed function of the card is its conductor power times its gamma factor
+times its Dirichlet series. ⚠ Not definitional: the completed function of `ofSeries` is the
+canonical continuation, `0` when none exists, and Tau Ceti's `hasDirichletAgreement_ofSeries` needs
+a normal-form continuation as witness; it is the normal form of the `Λ` of
+`grossencharacterFEPair` (`grossencharacterFEPair_completed`). -/
+theorem grossencharacterData_hasDirichletAgreement
+    {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪) :
+    (grossencharacterData K χ).HasDirichletAgreement := sorry
+
+/-- The card of a Grossencharacter has meromorphic continuation with exact poles: simple poles at
+`0` and `1` when the unitary part is trivial, and none otherwise. The canonical completed function
+is the normal form of the pair's `Λ` (`meromorphicContinuation_eqOn`), so its poles are the
+pair's. -/
+theorem grossencharacterData_hasContinuation
+    {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪) :
+    (grossencharacterData K χ).HasMeromorphicContinuation := sorry
+
+/-- **The root number of the card is the constant of the kernel law.** The pair's `Λ_eq` gives
+`Λ(χ_u, s) = W Λ(ψ_u, 1 - s)` off the poles, and `Λ(ψ_u, s) = conj Λ(χ_u, conj s)` since the card
+of `ψ` has the conjugate coefficients and the same conductor and gamma shifts; so
+`Λ(χ_u, 2) = W conj Λ(χ_u, -1)`, with `Λ(χ_u, 2) ≠ 0` by the Euler product, and Tau Ceti's
+`ofSeries_rootNumber` reads `rootNumber = W`. ⚠ Only after the continuation: without one,
+`ofSeries` gives the root number `0`. -/
+theorem Grossencharacter.rootNumber_eq_of_heckeMellinTotal_inv {𝔪 : GNF.Modulus K}
+    {D : Set (mixedEmbedding.realSpace K)}
+    (hD : IsUnitFundamentalDomain K D) (χ : Grossencharacter K 𝔪)
+    (hχ : Grossencharacter.primitiveConductor K χ = 𝔪) (ψ : Grossencharacter K 𝔪)
+    (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹)
+    (rep rep' : ClassGroup (𝓞 K) → Ideal (𝓞 K))
+    (hrep : IsClassRepresentatives K (Grossencharacter.primitiveConductor K χ) rep)
+    (hrep' : IsClassRepresentatives K (Grossencharacter.primitiveConductor K ψ) rep') (W : ℂ)
+    (hW : ∀ u : ℝ, 0 < u →
+      Grossencharacter.heckeMellinTotal K D χ rep hrep u⁻¹ =
+        W * ((u : ℝ) : ℂ) ^ ((1 : ℂ) / 2 +
+            (Grossencharacter.harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) *
+          Grossencharacter.heckeMellinTotal K D⁻¹ ψ rep' hrep' u) :
+    Grossencharacter.rootNumber K χ = W := sorry
+
+/-- The root number of a presented Grossencharacter has absolute value `1`: it is the constant of
+the kernel law (`Grossencharacter.rootNumber_eq_of_heckeMellinTotal_inv`), whose absolute value is
+`1` (`Grossencharacter.norm_of_heckeMellinTotal_inv`). -/
+theorem Grossencharacter.norm_rootNumber {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪) :
+    ‖Grossencharacter.rootNumber K χ‖ = 1 := sorry
+
+/-- The card of a Grossencharacter satisfies the functional equation of the record: off the
+poles, the unitary completion at `s` is the root number times the completed function of the dual
+card at `1 - s`. -/
+theorem grossencharacterData_hasFunctionalEquation
+    {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪) :
+    (grossencharacterData K χ).HasFunctionalEquation := sorry
+
+/-- ⚠ The integral norm powers `N^m` show why the hypotheses are needed: `completed (N^m) s` is
+`Λ_K(s - m)`, with poles at `m` and `1 + m`, so the values on the two sides are junk there. The
+pointwise equation carries the polar divisors of the two analytic cards, read at `s - shift`
+because the cards are those of the unitary parts; the germ equality below carries none. The
+equation reflects against any presentation `ψ` of the inverse Hecke character
+(`Grossencharacter.exists_inverse`). -/
+theorem Grossencharacter.completed_one_sub
+    {𝔪 : GNF.Modulus K} (χ ψ : Grossencharacter K 𝔪)
+    (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹) (s : ℂ)
+    (hs : (grossencharacterData K χ).polarOrder (s - (χ.idealShift : ℂ)) = 0)
+    (hs' : (grossencharacterData K ψ).polarOrder
+      (1 - (s - (χ.idealShift : ℂ))) = 0) :
+    Grossencharacter.completed K χ s = Grossencharacter.rootNumber K χ *
+      Grossencharacter.completed K ψ (1 - s) := sorry
+
+/-- The functional equation `Grossencharacter.completed_one_sub` as an equality of punctured germs
+at every point, with no condition on the poles. -/
+theorem Grossencharacter.completed_one_sub_eventuallyEq
+    {𝔪 : GNF.Modulus K} (χ ψ : Grossencharacter K 𝔪)
+    (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹) (s : ℂ) :
+    Grossencharacter.completed K χ =ᶠ[𝓝[≠] s]
+      fun z ↦ Grossencharacter.rootNumber K χ *
+        Grossencharacter.completed K ψ (1 - z) := sorry
+
+namespace Grossencharacter
+
+open scoped Classical
+
+/-! ### The canonical completions as Mellin transforms
+
+Each statement below reads a canonical continuation, which is `0` when no continuation exists, so
+it follows the continuation of the card (`grossencharacterData_hasDirichletAgreement`): the
+Mellin identities on the series are `mellin_heckeMellinKernel` and `mellin_heckeMellinTotal`. -/
+
+/-- **The unitary completion is a Mellin transform**, with the kernel identified: for a
+presentation at its conductor and `Re s > 1`,
+`Λ(χ_u, s) = ∫_0^∞ (F_D(χ, u) - a₀(χ)) u^((s + Tr p / n)/2) du/u`, Mathlib's `mellin` at
+`(s + Tr p / n)/2`. Every Hecke character has such a presentation (`primitiveConductor_dvd_iff`),
+and `unitaryCompletion_congr` carries the identity to every other presentation. In the
+finite-order case `exists_mellin_completedHeckeLFunction` abbreviates this statement. It is
+`mellin_heckeMellinTotal` read through `grossencharacterData_hasDirichletAgreement`. -/
+theorem unitaryCompletion_eq_mellin {𝔪 : GNF.Modulus K} {D : Set (mixedEmbedding.realSpace K)}
+    (hD : IsUnitFundamentalDomain K D) (χ : Grossencharacter K 𝔪)
+    (hχ : primitiveConductor K χ = 𝔪)
+    (rep : ClassGroup (𝓞 K) → Ideal (𝓞 K))
+    (hrep : IsClassRepresentatives K (primitiveConductor K χ) rep) {s : ℂ} (hs : 1 < s.re) :
+    unitaryCompletion K χ s =
+      mellin (fun u ↦ heckeMellinTotal K D χ rep hrep u - heckeMellinConstant K χ rep)
+        ((s + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) / 2) :=
+  sorry
+
+/-- On `Re s > 1`, for every presentation and `𝔞` prime to the conductor, the per-class completion
+is the conductor power and gamma factor of the card times `∑ χ_u(𝔟) N𝔟^(-s)` over the nonzero
+integral ideals `𝔟` with `𝔟 𝔞` principal. At the conductor the per-class kernel law (Hecke, *Eine
+neue Art von Zetafunktionen II*, §6, (42)–(44), p. 34; Neukirch VII (8.4)), which relates
+`f_D(χ, 𝔞, ·)` to the kernel of the inverse at
+an ideal of the class of `(𝔞 𝔣₀ 𝔡)⁻¹` with a constant of absolute value `1`, gives a pair whose `Λ`
+is `χ_u(𝔞)` times the series (`mellin_heckeMellinKernel`), and `meromorphicContinuation_eqOn`
+identifies that continuation with the canonical one. At a larger modulus the series is a finite
+combination, by inclusion–exclusion over the primes dividing the modulus and not the conductor, of
+the per-class series of the presentation at the conductor, so no conductor hypothesis is needed. -/
+theorem unitaryPartialCompletion_eq_tsum {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪)
+    (𝔞 : Ideal (𝓞 K)) (h𝔞 : (primitiveConductor K χ).IsCoprimeTo 𝔞) {s : ℂ} (hs : 1 < s.re) :
+    unitaryPartialCompletion K χ 𝔞 s =
+      ((grossencharacterData K χ).conductor : ℂ) ^ (s / 2) *
+        (grossencharacterData K χ).gammaFactor s *
+        ∑' 𝔟 : {𝔟 : Ideal (𝓞 K) // 𝔟 ≠ ⊥ ∧ ∃ x : Kˣ,
+            (𝔟 : FractionalIdeal (𝓞 K)⁰ K) * (𝔞 : FractionalIdeal (𝓞 K)⁰ K) =
+              FractionalIdeal.spanSingleton (𝓞 K)⁰ (x : K)},
+          χ.unitaryWeight.1 𝔟 * (Ideal.absNorm (𝔟 : Ideal (𝓞 K)) : ℂ) ^ (-s) := sorry
+
+/-- **Neukirch (8.3), the per-class Mellin identity**: for a presentation at its conductor, `𝔞`
+prime to it and `Re s > 1`,
+`Λ(𝔎, χ_u, s) = χ_u(𝔞)⁻¹ ∫_0^∞ (f_D(χ, 𝔞, u) - ε(χ) a₀) u^((s + Tr p / n)/2) du/u`, the class of
+`𝔞` entering through `χ_u((a)) = χ_u(a 𝔞⁻¹) χ_u(𝔞)`; the Mellin variable is shifted by `Tr(p)/n`
+because the weight `N(y^(p/2))` is `N(x^(p/2)) t^(Tr p / 2n)` in the coordinates of
+`surfaceScale`. ⚠ At a larger modulus `χ_u(𝔞)` vanishes at an `𝔞` prime to the conductor but not
+to `𝔪`, and the right side is `0`. It is `mellin_heckeMellinKernel` read through
+`unitaryPartialCompletion_eq_tsum`. -/
+theorem unitaryPartialCompletion_eq_mellin {𝔪 : GNF.Modulus K}
+    {D : Set (mixedEmbedding.realSpace K)}
+    (hD : IsUnitFundamentalDomain K D) (χ : Grossencharacter K 𝔪)
+    (hχ : primitiveConductor K χ = 𝔪) (𝔞 : Ideal (𝓞 K))
+    (h𝔞 : (primitiveConductor K χ).IsCoprimeTo 𝔞) {s : ℂ} (hs : 1 < s.re) :
+    unitaryPartialCompletion K χ 𝔞 s =
+      (χ.unitaryWeight.1 𝔞)⁻¹ *
+        mellin (fun u ↦ heckeMellinKernel K D χ 𝔞 h𝔞.1 u -
+            heckeEpsilon K χ * (mellinConstant K : ℂ))
+          ((s + (harmonicDegree K χ : ℂ) / (Module.finrank ℚ K : ℂ)) / 2) := sorry
+
+/-- The unitary completion of a presentation at its conductor is the sum of the per-class
+completions over a system of representatives prime to the conductor. At a presentation that is
+not at its conductor the per-class sums miss the Euler factors at the primes dividing the
+modulus and not the conductor, while `unitaryCompletion` does not (`unitaryCompletion_congr`).
+It is the regrouping of the series by classes, read through
+`grossencharacterData_hasDirichletAgreement` and `unitaryPartialCompletion_eq_tsum`. -/
+theorem unitaryCompletion_eq_sum {𝔪 : GNF.Modulus K} (χ : Grossencharacter K 𝔪)
+    (hχ : primitiveConductor K χ = 𝔪)
+    (rep : ClassGroup (𝓞 K) → Ideal (𝓞 K))
+    (hrep : IsClassRepresentatives K (primitiveConductor K χ) rep) {s : ℂ} (hs : 1 < s.re) :
+    unitaryCompletion K χ s = ∑ c : ClassGroup (𝓞 K), unitaryPartialCompletion K χ (rep c) s :=
+  sorry
 
 end Grossencharacter
 
