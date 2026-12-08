@@ -74,7 +74,9 @@ Check: at `k = 0`, `Φ_0 = N` and the statement is the harmonicity of the Newton
 origin.
 
 *Needs:* Tau Ceti `TauCeti.newtonianKernel_def`; Mathlib
-`InnerProductSpace.laplacian_eq_iteratedFDeriv_stdOrthonormalBasis`. (Proved here.)
+`InnerProductSpace.laplacian_eq_iteratedFDeriv_stdOrthonormalBasis`. Source for the statement:
+Stamnes, §0.5.2, (0.5.33)–(0.5.35), whose Green's function is `G = −Φ_k`; Mansuripur, §3,
+Eqs. (20)–(21), whose `G = e^(ikr)/r` is `4πΦ_k`. (Proved here.)
 
 *Route.* With `n = 3` the volume of the unit ball is `4π/3`, so `newtonianKernel_def` gives
 `N(x) = 1/(4π‖x‖)`. Off the origin `‖x‖` is smooth, hence so is `Φ_k(x) = f(‖x‖)` with
@@ -96,8 +98,7 @@ Check: `k = 0` and `u ≡ 1` give Gauss's law `∫ ∂_{ν,y} N(x − y) dσ(y) 
 *Needs:* 1.1; Mathlib `Real.smoothTransition`, `exists_contMDiff_zero_iff_one_iff_of_isClosed`,
 `intervalIntegral.integral_eq_sub_of_hasDerivAt`; Tau Ceti
 `TauCeti.integral_eq_integral_Ioi_integral_toSphere`. Source for the statement: Bempp handbook,
-Green's representation theorem; Mansuripur, §4, Eq. (22); Stamnes, PHYS261 notes, (0.1.21).
-(Proved here.)
+Green's representation theorem; Mansuripur, §4, Eq. (22). (Proved here.)
 
 *Route.* The divergence theorem is a hypothesis, applied to the real and imaginary parts of a
 complex field separately. Put `φ(y) = Φ_k(x − y)` and `W = u ∇φ − φ ∇u` on `U \ {x}`. There `W` is
@@ -131,7 +132,8 @@ The same argument without the cut-off at `x` gives Green's second identity
 - On the ball `‖y‖ < 1` with surface measure and outer normal, the plane wave
   `u(y) = e^(ik⟪d, y⟫)`, `‖d‖ = 1`, is reproduced at the centre:
   `1 = ∫ (ik⟪d, y⟫ − (ik − 1)) (e^(ik)/(4π)) e^(ik⟪d, y⟫) dσ(y)`. By
-  `∫_S e^(ik⟪d, ω⟫) dω = 4π sin k/k` and its derivative in `k`, the two terms are
+  `∫_S e^(ik⟪d, ω⟫) dω = 4π sin k/k` (read as `4π` at `k = 0`, and likewise below) and its
+  derivative in `k`, the two terms are
   `e^(ik) (cos k − sin k/k)` and `−(ik − 1) e^(ik) sin k/k`, whose sum is `e^(ik) e^(−ik) = 1`.
 
 ### Dependencies
@@ -174,8 +176,9 @@ Check: integrability is needed. For `k ≠ 0` and `g ≡ 1`, `|K_k(x, y)|` behav
 `0` and `g(ξ) = 1`; the hypotheses exclude it. (For `k = 0`, `K_0 = P` is integrable and
 `RS_0 1 = 1`.)
 
-*Needs:* Tau Ceti `TauCeti.tendsto_halfSpacePoissonIntegral`,
-`TauCeti.integral_halfSpacePoissonKernel`. (Proved here.)
+*Needs:* 2.1 (the kernel and the integral); Tau Ceti `TauCeti.tendsto_halfSpacePoissonIntegral`,
+`TauCeti.integral_halfSpacePoissonKernel`. Source for the statement: Stamnes, (0.1.6) and (0.1.9),
+where the field at `z = 0` is the data. (Proved here.)
 
 *Route.* Write `K_k = P + D` with `D(x, y) = P(x, y) (f(R) − 1)`, `f(R) = (1 − ikR) e^(ikR)`. As
 `f(0) = 1` and `f′(R) = k² R e^(ikR)`, `|f(R) − 1| ≤ k² R²/2`; also `|f(R) − 1| ≤ 2 + |k| R`.
@@ -199,7 +202,9 @@ needs on the side faces of its boxes.
 **Theorem** (`isRadiating_rayleighSommerfeld`). For real `k` and `g` integrable and vanishing
 outside the disc `‖y‖ ≤ ρ`, `RS_k g` is radiating.
 
-*Needs:* 2.1 (derivatives under the integral). (Proved here.)
+*Needs:* 2.1 (derivatives under the integral). Source for the radial form of the condition:
+Mansuripur, §4, the paragraph before Eq. (23) (`ψ ~ f(θ, φ) e^(ikr)/r` and
+`∂_n ψ ~ (ik − 1/r) ψ` on a far sphere). (Proved here.)
 
 *Route.* Let `‖y‖ ≤ ρ` and `‖x‖ ≥ 2ρ + 1`, so `‖x‖/2 ≤ R ≤ 2‖x‖`. Write `K_k(x, y) = z h(R)` with
 `h(s) = (s⁻³ − ik s⁻²) e^(iks)/(2π)`. Since `z ≤ R`, `|K_k| ≤ (1 + |k|R)/(2πR²)`, and with
@@ -220,12 +225,17 @@ half-space, continuous on the closed half-space, a solution of `Δu + k²u = 0` 
 half-space and radiating. Then for every `x` in the open half-space, `y ↦ K_k(x, y) u(y)` is
 integrable on the plane and `u(x) = RS_k (u|plane)(x)`.
 
-Check: the plane wave `e^(ik⟪v, x⟫)` solves the equation and is continuous up to the plane but is
-not radiating (`‖x‖ ‖u(x)‖` is unbounded); its trace `1` is not integrable, so the representation
-cannot hold for it, and the hypothesis excludes it. At `k = 0`, 2.4 is the Poisson representation
-of harmonic functions that are `O(1/‖x‖)` with gradient `o(1/‖x‖)`.
+Check: the plane wave `u(x) = e^(ik⟪v, x⟫)` solves the equation and is continuous up to the plane
+but is not radiating (`‖x‖ ‖u(x)‖` is unbounded). For `k ≠ 0` the conclusion fails for it: its
+trace is `1`, `y ↦ K_k(x, y) · 1` is not integrable because `|K_k(x, y)|` behaves like
+`z|k|/(2π‖y‖²)` for large `y` (Check of 2.2), so the Bochner integral is `0 ≠ e^(ikz) = u(x)`;
+the hypothesis excludes it. For `k = 0` it is `u ≡ 1`, and the conclusion holds
+(`∫ P(x, y) dy = 1`, `TauCeti.integral_halfSpacePoissonKernel`): being radiating is sufficient,
+not necessary. At `k = 0`, 2.4 is the Poisson representation of harmonic functions that are
+`O(1/‖x‖)` with gradient `o(1/‖x‖)`.
 
-*Needs:* 1.1, 1.2 (and Green's second identity from its route); Mathlib
+*Needs:* 1.1, 1.2 (and Green's second identity from its route), 2.1 (the kernel and the
+integral), 2.3 (the radiation condition and the kernel bounds of its route); Mathlib
 `integral_divergence_of_hasFDerivAt_off_countable_of_equiv`,
 `tendsto_integral_of_dominated_convergence`. Source for the statement: Stamnes, (0.1.18);
 Mansuripur, §5, Eq. (25), and Appendix J. (Proved here.)
@@ -262,10 +272,11 @@ which also gives the integrability claim.
 - `k = 0`: `K_0 = P` and `RS_0 g` is the Poisson integral of `g`.
 - For a point `x₀` with `⟪v, x₀⟫ < 0`, `u(x) = Φ_k(x − x₀)` satisfies the hypotheses of 2.4, so
   `Φ_k(x − x₀) = ∫ K_k(x, y) Φ_k(y − x₀) dy` in the open half-space.
-- Disc on the axis: for `g` the indicator of `‖y‖ ≤ a` and `x = z v`,
+- Disc on the axis: for `a > 0`, `g` the indicator of `‖y‖ ≤ a` and `x = z v`,
   `RS_k g(zv) = e^(ikz) − z e^(ik√(a² + z²))/√(a² + z²)`, from the primitive
   `−e^(ikR)/R` of `(1 − ikR) e^(ikR)/R²` in `R = √(r² + z²)`. It tends to `1 = g(0)` as `z → 0`
-  (2.2) and behaves like `−(ika²/(2z)) e^(ikz)` as `z → ∞`.
+  (2.2) and, for `k ≠ 0`, behaves like `−(ika²/(2z)) e^(ikz)` as `z → ∞` (for `k = 0` it is
+  `1 − z/√(a² + z²)`, of order `a²/(2z²)`).
 
 ### Dependencies
 
@@ -287,8 +298,9 @@ which is `0` for `s < |k|` (`Real.sqrt` of a negative number is `0`). At `w = 0`
 `(k²/2 + 1/z²)/(2π)`, a real number, while `K_k(x, y) = (1 − ikz) e^(ikz)/(2πz²)` is not real, e.g.
 for `k = −2`, `z = 1`.
 
-*Needs:* Mathlib `fourier_gaussian_innerProductSpace'`, `integral_gaussian`,
-`integral_integral_swap`, `hasDerivAt_integral_of_dominated_loc_of_deriv_le`,
+*Needs:* 2.1 (the kernel); Mathlib `fourier_gaussian_innerProductSpace'`, `integral_gaussian`,
+`integral_image_eq_integral_abs_deriv_smul` (the substitutions of Step 0), `integral_integral_swap`,
+`hasDerivAt_integral_of_dominated_loc_of_deriv_le`,
 `DifferentiableOn.analyticOnNhd`, `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`,
 `tendsto_integral_filter_of_dominated_convergence`. Source: Mansuripur, (J3) and Appendix E;
 Stamnes, (0.1.16)–(0.1.17). Prior formalization: PaperLib's undifferentiated form, see Scope.
@@ -297,7 +309,7 @@ Stamnes, (0.1.16)–(0.1.17). Prior formalization: PaperLib's undifferentiated f
 *Route.* Put `w = x_∥ − y` (so `⟪ξ, x − y⟫ = ⟪ξ, w⟫` for `ξ` in the plane), `R² = ‖w‖² + z²`,
 `s = 2π‖ξ‖`.
 
-Step 0 (two integrals). For `a ≥ 0`, `b > 0`:
+Step 0 (three integrals). For `a > 0`, `b > 0`:
 `∫_0^∞ t^(−1/2) e^(−a/t − bt) dt = √(π/b) e^(−2√(ab))`.
 Proof: with `t = σ²` the left side is `2 e^(−2√(ab)) ∫_0^∞ e^(−(√b σ − √a/σ)²) dσ`; the substitution
 `σ ↦ √a/(√b σ)` and averaging give `2J = ∫_0^∞ (1 + √a/(√b σ²)) e^(−(√b σ − √a/σ)²) dσ`, and
@@ -337,8 +349,8 @@ integrability at `ε = 0`.
 open half-space with height `z`. Then `ξ ↦ 𝓕g(ξ) e^(2πi⟪ξ, x⟫) e^(iγ(k, 2π‖ξ‖) z)` is integrable
 and its integral is `RS_k g(x)`.
 
-*Needs:* 3.1; Mathlib `integral_integral_swap`. Source: Stamnes, (0.1.15)–(0.1.18); Mansuripur,
-(J1)–(J5). (Proved here.)
+*Needs:* 2.1 (the integral), 3.1; Mathlib `integral_integral_swap`. Source: Stamnes,
+(0.1.15)–(0.1.18); Mansuripur, (J1)–(J5). (Proved here.)
 
 *Route.* By 3.1, `RS_k g(x) = ∫_y g(y) ∫_ξ e^(2πi⟪ξ, x − y⟫) e^(iγz) dξ dy`. The modulus of the
 integrand is `|g(y)| |e^(iγz)|`, and `|e^(iγz)|` is integrable in `ξ` by the bound of 3.1, Step 3
@@ -368,8 +380,8 @@ outside `‖y‖ ≤ ρ`, and `x` at height `z > 0` with `‖x_∥‖ ≤ ρ′`
 
 Check: `k = 0` gives `|∫ P g| ≤ ‖g‖₁/(2πz²)`, the trivial bound `P ≤ 1/(2πz²)`.
 
-*Needs:* Mathlib `Real.norm_exp_I_mul_ofReal_sub_one_le`. Source for the approximation: Stamnes,
-(0.2.1)–(0.2.9). (Proved here.)
+*Needs:* 2.1 (the kernel and the integral); Mathlib `Real.norm_exp_I_mul_ofReal_sub_one_le`.
+Source for the approximation: Stamnes, (0.2.1)–(0.2.9). (Proved here.)
 
 *Route.* Let `d = ‖x_∥ − y‖ ≤ D` for `y` in the support, `R = √(z² + d²)` and
 `φ = z + d²/(2z)`. Then `0 ≤ φ − R = (φ² − R²)/(φ + R) = (d⁴/(4z²))/(φ + R) ≤ d⁴/(8z³)`. Split
@@ -388,8 +400,8 @@ and zero outside `‖y‖ ≤ ρ`, `θ` a unit vector with `⟪v, θ⟫ > 0`, an
 
 Check: if `ρ = 0` then `g = 0` almost everywhere and both sides vanish.
 
-*Needs:* Mathlib `Real.norm_exp_I_mul_ofReal_sub_one_le`. Source for the approximation: Stamnes,
-(0.2.10)–(0.2.13). (Proved here.)
+*Needs:* 2.1 (the kernel and the integral); Mathlib `Real.norm_exp_I_mul_ofReal_sub_one_le`.
+Source for the approximation: Stamnes, (0.2.10)–(0.2.13). (Proved here.)
 
 *Route.* Let `‖y‖ ≤ ρ`, `s = ⟪θ, y⟫`, `R = ‖rθ − y‖`, `z = r⟪v, θ⟫ ≤ r`. Then
 `R² = r² − 2rs + ‖y‖²` and `(r − s)² = r² − 2rs + s²`, so `R² − (r − s)² = ‖y‖² − s² ∈ [0, ρ²]`;
@@ -409,9 +421,9 @@ indicator of the disc `‖y‖ ≤ a`, `θ` a unit vector with `⟪v, θ⟫ > 0`
 With `θ_∥ = θ − ⟪v, θ⟫ v`,
 `‖RS_k g(rθ) − (k⟪v, θ⟫/(2πi)) (e^(ikr)/r) πa² Λ(ka‖θ_∥‖)‖ ≤ (8 + 10|k|a + k²a²) a²/(2r²)`.
 
-Check: `Λ(0) = 1`, so on the axis the leading term is `−(ika²/(2r)) e^(ikr)`, the large-`z` form of
-the exact axial field in the examples of Layer 2. The first dark ring is at the first positive zero
-`3.8317…` of `J₁`.
+Check: `Λ(0) = 1`, so on the axis the leading term is `−(ika²/(2r)) e^(ikr)`, for `k ≠ 0` the
+large-`z` form of the exact axial field in the examples of Layer 2. The first dark ring is at the
+first positive zero `3.8317…` of `J₁`.
 
 *Needs:* 4.2; TauCetiRoadmap.SpecialFunctionsMotionGroupsBessel `fourier_radial`; Mathlib
 `Complex.besselJ_def`, `stdOrthonormalBasis`, `LinearIsometryEquiv.measurePreserving`,
@@ -439,8 +451,8 @@ gives `(t J₁(t))′ = ∑_m (−1)^m t^(2m+1)/(2^(2m) m!²) = t J₀(t)`. Henc
   `0.00656` of 4.1 (`ρ′ = 0`, `‖g‖₁ = π`), and the Fraunhofer term `−(3i/20) e^(30i)` within
   `0.0162`, under the bound `0.235` of 4.2.
 - Rectangular aperture `[−α, α] × [−β, β]` (in coordinates on the plane): by Fubini its far-field
-  integral is `4αβ sinc(kα θ₁) sinc(kβ θ₂)`, with `sinc t = sin t/t`, and 4.2 applies with
-  `ρ = √(α² + β²)`.
+  integral is `4αβ sinc(kα θ₁) sinc(kβ θ₂)`, with `sinc t = sin t/t` and `sinc 0 = 1`, and 4.2
+  applies with `ρ = √(α² + β²)`.
 
 ### Dependencies
 
@@ -454,6 +466,12 @@ Helmholtz–Kirchhoff formula (Layer 1); the first Rayleigh–Sommerfeld integra
 regularity, boundary values and radiation, and the representation of radiating solutions
 (Layer 2); Weyl's identity in derivative form and the angular spectrum (Layer 3); the Fresnel and
 Fraunhofer approximations with explicit errors and the Airy pattern (Layer 4).
+
+**Intended use.** These are the exact free-space propagation laws that Fourier optics starts from.
+2.4 applied to `x ↦ RS_k g(x + z₁v)` (admissible by 2.1 and 2.3 after a translation) shows that
+propagating data of bounded support to height `z₁` and then by `z₂` is propagation to `z₁ + z₂`;
+3.2 identifies `e^(iγz)` as the transfer function of free space; 4.2 and 4.3 are the far-field and
+circular-aperture formulas behind the resolution limit of diffraction-limited imaging.
 
 **Used from other roadmaps.** SpecialFunctionsMotionGroupsBessel: the Fourier transform of radial
 functions (5.3) in 4.3. SpecialFunctionsBessel owns the classical identities of `J_ν`; the one
@@ -533,6 +551,9 @@ or in Tau Ceti.
   `Mathlib/Analysis/Calculus/ParametricIntegral.lean`; `tendsto_integral_of_dominated_convergence`,
   `tendsto_integral_filter_of_dominated_convergence`,
   `Mathlib/MeasureTheory/Integral/DominatedConvergence.lean`.
+- `integral_image_eq_integral_abs_deriv_smul` (one-dimensional change of variables for a map
+  injective and differentiable on a measurable set),
+  `Mathlib/MeasureTheory/Function/JacobianOneDim.lean`.
 - `integral_integral_swap` (Fubini for an integrable function on a product),
   `Mathlib/MeasureTheory/Integral/Prod.lean`.
 - `fourier_gaussian_innerProductSpace'` (`𝓕 (e^(−b‖x‖² + 2πi⟪w, x⟫))` for `0 < Re b`),
@@ -582,9 +603,9 @@ or in Tau Ceti.
 
 - J. J. Stamnes, PHYS 261 Physical Optics, lecture notes, Part 2, University of Bergen (2005),
   https://folk.uib.no/nfylk/PHYS261/phys261_Part_II.pdf: §0.1.1 (0.1.6)–(0.1.10), §0.1.2
-  (0.1.15)–(0.1.21), §0.2.1–0.2.4 (0.2.1)–(0.2.19).
+  (0.1.15)–(0.1.18), §0.2.1–0.2.4 (0.2.1)–(0.2.19), §0.5.2 (0.5.33)–(0.5.35).
 - M. Mansuripur, *A Tutorial on the Classical Theories of Electromagnetic Scattering and
   Diffraction*, arXiv:2009.06706v1 (2020), https://arxiv.org/abs/2009.06706:
-  §4 Eq. (22), §5 Eq. (25), Appendix E, Appendix J (J1)–(J5).
+  §3 Eqs. (20)–(21), §4 Eqs. (22)–(23), §5 Eq. (25), Appendix E, Appendix J (J1)–(J5).
 - Bempp handbook, *Green's representation theorem*,
   https://bempp.com/handbook/theory/greens_representation.html.
