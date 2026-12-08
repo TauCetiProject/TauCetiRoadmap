@@ -8311,7 +8311,8 @@ Ramakrishna 1993, Lemmas 3.1–3.2 and 4.3–4.4,
 pp.274–275, 280, applied without replacing the endomorphism kernel by scalars;
 §§R07.3.11 and R07.3.18.
 
-*Needs:* §R07.1.20; §R07.1.24; §R07.1.24a; §R07.3.11; §R07.3.4; §R07.3.18; §R07.5.7.
+*Needs:* §R07.1.20; §R07.1.24; §R07.1.24a; §R07.3.11; §R07.3.4; §R07.3.18; §R07.5.7;
+TauCetiRoadmap.ModularCurves Layers 0.3 and 0.10.
 
 **Checks.**
 
