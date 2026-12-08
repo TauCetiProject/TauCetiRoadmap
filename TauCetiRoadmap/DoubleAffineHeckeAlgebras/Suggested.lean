@@ -29,7 +29,7 @@ structure CyclicData (k A : Type u) [Field k] [Ring A] [Algebra k A]
     algebraMap k A (↑(q⁻¹) : k) * (X 0 : A)
   cyclic_t : ∀ i j : Fin n, i.val + 1 = j.val → π * T i * π⁻¹ = T j
   wrap_t : ∀ i : Fin n, i.val + 1 = n →
-    π^2 * T i * (π⁻¹)^2 = T ⟨0, by omega⟩
+    π^2 * T i * (π⁻¹)^2 = T ⟨0, Nat.lt_of_le_of_lt (Nat.zero_le i.val) i.isLt⟩
 
 variable {k A : Type u} [Field k] [Ring A] [Algebra k A]
   {q t : kˣ} {n : ℕ}
