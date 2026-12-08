@@ -17,17 +17,17 @@ of the laws of an action) or on the tilt of its integers, Colmez's rings `A_max`
 `B_max` with their Frobenius and Galois actions, the period `t`, or anything built on them:
 auxiliary B_max-admissibility, Hodge–Tate jumps, the linear Frobenius, the finite
 condition `H¹_f`, charts and Breuil–Kisin modules. The imported crystalline predicate instead uses
-the B_cris comparison map of PadicPeriodRings §4.3; its definition needs neither
+the B_cris comparison map of PadicPeriodRings §7.3; its definition needs neither
 finite ℚ_p-dimension nor a chosen additional coefficient field.
 
 * Tate's vanishing theorem (1.6 (a)). It can be stated at the pins, on Mathlib's
   `PadicComplex`, `PadicAlgCl` and `cyclotomicCharacter`, with the Galois action written through
-  `UniformSpace.Completion.map`. Its vanishing clause is the `H⁰` part of PadicPeriodRings §1.4,
+  `UniformSpace.Completion.map`. Its vanishing clause is the `H⁰` part of PadicPeriodRings §1.9,
   whose `Suggested.lean` states it as `tateSen_H0`, and its trace bound is the normalised trace of
-  PadicPeriodRings §1.3; so it is not stated a second time here.
+  PadicPeriodRings §1.6; so it is not stated a second time here.
 * The fundamental exact sequence for `B_max` (1.5 (c)): it needs the `B_max` supplied by
-  PadicPeriodRings §4.1, with its Frobenius and embedding in Mathlib's `BDeRham`, and it is
-  derived from the sequences for `B_cris` of PadicPeriodRings §4.3 and
+  PadicPeriodRings §§5.1–5.3, with its Frobenius and embedding in Mathlib's `BDeRham`, and it is
+  derived from the sequences for `B_cris` of PadicPeriodRings §7.4 and
   NoncommutativeAndEquivariantIwasawa §F.6. Section 1.3 reuses those carriers; its quotient and
   completion descriptions are presentation theorems.
 * The existence of Kummer charts (2.4 (b)): it needs `A_inf` with its Frobenius and its Galois
