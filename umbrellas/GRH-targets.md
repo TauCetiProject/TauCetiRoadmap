@@ -234,11 +234,18 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `AlgebraicCurves.7.1` — §7.1 The different exponent and divisor (needs: AlgebraicCurves.6.1, AlgebraicCurves.6.2, AlgebraicCurves.6.3, AlgebraicCurves.6.4, AlgebraicCurves.6.5)
 - [ ] `AlgebraicCurves.7.2` — §7.2 Dedekind's different theorem (needs: AlgebraicCurves.7.1)
 - [ ] `AlgebraicCurves.7.3` — §7.3 The cotrace of Weil differentials (needs: AlgebraicCurves.4.1, AlgebraicCurves.4.2, AlgebraicCurves.4.3, AlgebraicCurves.4.4, AlgebraicCurves.7.1, AlgebraicCurves.7.2)
+- [ ] `AlgebraicCurves.7.4` — §7.4 The Hurwitz genus formula (needs: AlgebraicCurves.5.7, AlgebraicCurves.7.1, AlgebraicCurves.7.2, AlgebraicCurves.7.3)
 - [ ] `AlgebraicCurves.8.1` — §8.1 Constant-field extensions and their three inputs (needs: AlgebraicCurves.0.1, AlgebraicCurves.0.2, AlgebraicCurves.0.3, AlgebraicCurves.0.4, AlgebraicCurves.0.5, AlgebraicCurves.3.1, AlgebraicCurves.3.2, AlgebraicCurves.3.3, AlgebraicCurves.3.4, AlgebraicCurves.3.5, AlgebraicCurves.3.6, AlgebraicCurves.6.2)
 - [ ] `AlgebraicCurves.8.2` — §8.2 Genus and divisor base change on the smooth model (needs: AlgebraicCurves.3.4, AlgebraicCurves.4.4, AlgebraicCurves.8.1, AlgebraicCurves.12B.0c)
 - [ ] `AlgebraicCurves.9.1` — §9.1 Ω[F⁄k] is one-dimensional (needs: AlgebraicCurves.0.1, AlgebraicCurves.0.2, AlgebraicCurves.0.3, AlgebraicCurves.0.4, AlgebraicCurves.0.5, AlgebraicCurves.1.1, AlgebraicCurves.1.2, AlgebraicCurves.2.1, AlgebraicCurves.2.2, AlgebraicCurves.2.3, AlgebraicCurves.3.1, AlgebraicCurves.3.2, AlgebraicCurves.3.3, AlgebraicCurves.3.4, AlgebraicCurves.3.5, AlgebraicCurves.3.6)
 - [ ] `AlgebraicCurves.9.2` — §9.2 Local expansions and residues (needs: AlgebraicCurves.5.7, AlgebraicCurves.9.1, FormalLaurentPuiseux.L1, FormalLaurentPuiseux.L2, FormalLaurentPuiseux.L3)
 - [ ] `AlgebraicCurves.9.3` — §9.3 The comparison theorem and the residue theorem (needs: AlgebraicCurves.5.7, AlgebraicCurves.7.3, AlgebraicCurves.9.1, AlgebraicCurves.9.2)
+- [ ] `AlgebraicCurves.10.1` — §10.1 Elliptic function fields (needs: AlgebraicCurves.5.1, AlgebraicCurves.7.4, AlgebraicCurves.8.1)
+- [ ] `AlgebraicCurves.10.2` — §10.2 The Mathlib compatibility statements (needs: AlgebraicCurves.3.6, AlgebraicCurves.10.1, AlgebraicCurves.10.3)
+- [ ] `AlgebraicCurves.10.3` — §10.3 The elliptic invariant differential (needs: AlgebraicCurves.0.1, AlgebraicCurves.0.2, AlgebraicCurves.0.3, AlgebraicCurves.0.4, AlgebraicCurves.0.5, AlgebraicCurves.7.1, AlgebraicCurves.7.2, AlgebraicCurves.7.3, AlgebraicCurves.7.4, AlgebraicCurves.9.3, AlgebraicCurves.10.1)
+- [ ] `AlgebraicCurves.10.4` — §10.4 Hyperelliptic function fields (needs: AlgebraicCurves.5.1, AlgebraicCurves.7.4, AlgebraicCurves.10.6)
+- [ ] `AlgebraicCurves.10.5` — §10.5 Smooth plane curves (needs: AlgebraicCurves.7.4, AlgebraicCurves.8.2, AlgebraicCurves.9.3, AlgebraicCurves.12B.0)
+- [ ] `AlgebraicCurves.10.6` — §10.6 Kummer and Artin–Schreier covers (needs: AlgebraicCurves.6.5, AlgebraicCurves.7.4)
 - [ ] `AlgebraicCurves.12B.0` — §12B.0 The early regular model, regular constants and smooth-model base change (needs: none)
 - [ ] `AlgebraicCurves.12B.0c` — §12B.0c sections and divisor transport before cohomology (needs: none)
 - [ ] `AlgebraicCurves.12A` — §12A Dimension-one schemes, closed points, and orders of vanishing (needs: AlgebraicCurves.0.1, AlgebraicCurves.0.2, AlgebraicCurves.0.3, AlgebraicCurves.0.4, AlgebraicCurves.0.5)
@@ -691,7 +698,21 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `EigenvalueAndSingularValueInequalities.4.2` — §4.2 Real parts (serves: AuxiliaryAlgebraAndAnalysisForThetaLifts; needs: none)
 
 ## EllipticCurves
-- [ ] `EllipticCurves.Layer1` — Layer 1 [AEC II.2, III.4–6]: isogenies, the dual, the invariant differential, and formal groups (needs: none)
+- [ ] `EllipticCurves.Layer0` — Layer 0: the function field, places, and divisors (needs: AlgebraicCurves.0.1, AlgebraicCurves.0.2, AlgebraicCurves.0.3, AlgebraicCurves.0.4, AlgebraicCurves.0.5, AlgebraicCurves.6.1, AlgebraicCurves.6.2, AlgebraicCurves.6.3, AlgebraicCurves.6.4, AlgebraicCurves.6.5, AlgebraicCurves.10.1, AlgebraicCurves.10.2, AlgebraicCurves.10.3, AlgebraicCurves.10.4, AlgebraicCurves.10.5, AlgebraicCurves.10.6)
+- [ ] `EllipticCurves.Layer0.5` — Layer 0.5: base change, Galois actions, translations, and descent (needs: EllipticCurves.Layer0)
+- [ ] `EllipticCurves.Layer1` — Layer 1 [AEC II.2, III.4–6]: isogenies, the dual, the invariant differential, and formal groups (needs: AlgebraicCurves.0.1, AlgebraicCurves.0.2, AlgebraicCurves.0.3, AlgebraicCurves.0.4, AlgebraicCurves.0.5, AlgebraicCurves.10.1, AlgebraicCurves.10.2, AlgebraicCurves.10.3, AlgebraicCurves.10.4, AlgebraicCurves.10.5, AlgebraicCurves.10.6, EllipticCurves.Layer0, EllipticCurves.Layer0.5)
+- [ ] `EllipticCurves.Layer2` — Layer 2 [AEC III.6–8]: torsion, the Weil pairing, and the Tate module (needs: EllipticCurves.Layer0, EllipticCurves.Layer0.5, EllipticCurves.Layer1)
+- [ ] `EllipticCurves.Layer3` — Layer 3 [AEC V.1]: elliptic curves over finite fields: the Hasse bound (needs: EllipticCurves.Layer0.5, EllipticCurves.Layer1, EllipticCurves.Layer2)
+- [ ] `EllipticCurves.Layer4` — Layer 4: elliptic curves over local fields: reduction, Tate's algorithm, the Tate curve (needs: EllipticCurves.Layer1, EllipticCurves.Layer2, EllipticCurves.Layer3)
+- [ ] `EllipticCurves.Layer5` — Layer 5 [AEC X.2, X.5]: twists (needs: EllipticCurves.Layer0.5, EllipticCurves.Layer1)
+- [ ] `EllipticCurves.Layer6` — Layer 6: the Mordell–Weil theorem (needs: EllipticCurves.Layer4)
+- [ ] `EllipticCurves.Layer7` — Layer 7 [AEC X.4]: Selmer groups and Sha (needs: EllipticCurves.Layer1, EllipticCurves.Layer5, EllipticCurves.Layer6)
+> Dropped to break a cycle: `EllipticCurves.Layer0` needs `EllipticCurves.Layer1`.
+> Dropped to break a cycle: `EllipticCurves.Layer0.5` needs `EllipticCurves.Layer1`.
+> Dropped to break a cycle: `EllipticCurves.Layer0.5` needs `EllipticCurves.Layer2`.
+> Dropped to break a cycle: `EllipticCurves.Layer0.5` needs `EllipticCurves.Layer4`.
+> Dropped to break a cycle: `EllipticCurves.Layer0.5` needs `EllipticCurves.Layer5`.
+> Dropped to break a cycle: `EllipticCurves.Layer5` needs `EllipticCurves.Layer7`.
 
 ## EndoscopicTransferAndUnitaryTraceComparison
 - [ ] `EndoscopicTransferAndUnitaryTraceComparison.1.3` — §1.3 Rational, geometric and stable conjugacy of semisimple elements (needs: ReductiveGroups.Layer2, ReductiveGroups.Layer4, ReductiveGroups.Layer6, ReductiveGroups.Layer7, ReductiveGroups.8.1, ReductiveGroups.8.2)
