@@ -15,11 +15,17 @@ PivotalSpherical supplies Vec_G^ω and Frobenius–Perron dimensions.
 InductionRestriction supplies projective representations and twisted group
 algebras. FiniteTensorAndExactModuleCategories and TensorMoritaAndCentres
 supply internal algebras, module reconstruction and dual categories.
-FusionExtensionsAndBrauerPicard supplies the extension realization used
-for the Tambara–Yamagami classification. Layers 0–1 treat pointed
+The direct Tambara–Yamagami normal-form classification here is upstream
+of the extension roadmap's obstruction-theoretic interpretation. Layers 0–1 treat pointed
 categories and their modules, Layer 2 braided pointed categories,
 Layer 3 Tambara–Yamagami categories, and Layer 4 group-theoretical
 categories and their module comparisons.
+
+**Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
+and authorized publication. The original roadmap draft was developed with
+**sol 6.1**, using **the textbooks and papers cited in References** as
+mathematical sources. Drafting and the author-side source/interface repairs
+were AI-assisted; this attribution does not claim independent expert review.
 
 ## Conventions
 
@@ -35,8 +41,8 @@ requires dψ=(ω|_H)⁻¹. All inverse/cochain conventions must be
 transported when using a source with the opposite associator.
 
 Left algebra modules form right module categories: X⋅V=X⊗V.
-Their simple degrees are indexed by left cosets H\G. Right algebra
-modules form left module categories, indexed by right cosets G/H.
+Their simple degrees are indexed by right cosets H\G. Right algebra
+modules form left module categories, indexed by left cosets G/H.
 For a right C-module M, Fun_C(M,M) has ordinary functor composition;
 the bimodule realization has the reversed tensor product indicated by
 TensorMoritaAndCentres. Do not use the same symbol for this reversal and
@@ -47,13 +53,17 @@ for reversing a braiding.
 ### 0.1 Group-graded carriers and change of associator
 
 Consume the Vec_G^ω construction of PivotalSpherical Layer 8. Extend its
-API to graded morphisms, finite sums, tensor support, inverse-degree
-duals and evaluation/coevaluation scalars. Prove it is pointed fusion
-and FPdim(Vec_G^ω)=|G|. Identify its group of invertible objects with G.
+API to graded morphisms, finite sums and tensor support. Consume
+inverse-degree duals and their evaluation/coevaluation scalars from
+PivotalSpherical §8.1, and the invertible-group identification from §9.1.
+Use its FP character to obtain `FPdim(Vec_G^ω)=|G|`.
 For an isomorphism f:G→G′ and a cochain trivializing the difference
 between ω and f*ω′, construct the monoidal equivalence with its explicit
 tensorator and prove the converse classification. Include monoidal
-natural-isomorphism/gauge equivalence and the identity cases.
+natural-isomorphism/gauge equivalence. The identity-f case is already
+PivotalSpherical §8.1. *Needs:* PivotalSpherical §§6.1, 8.1, 9.1.
+Source: [EGNO] Proposition 2.6.1; the group-isomorphism transport is
+its explicit graded-carrier extension here.
 
 ### 0.2 Tensor functors and fibre functors of pointed categories
 
@@ -64,7 +74,9 @@ cohomological condition; the H² torsor statement applies only when this
 condition holds. For f:G→1, show a fibre functor on Vec_G^ω exists iff
 [ω]=1 in H³(G,k×). No nontrivial associator is erased by the ordinary
 vector-space forgetful functor. *Needs:* 0.1 and CohomologyOfGroups;
-ordinary reconstruction is consumed from NonsymmetricTannakaReconstruction.
+ordinary reconstruction is consumed from
+NonsymmetricTannakaReconstruction §§2.1–2.4.
+Source: [EGNO] Proposition 2.6.1 and its normalized cochain proof.
 
 ## Layer 1: subgroup algebras and pointed module classification
 
@@ -75,11 +87,13 @@ A(H,ψ)=⊕_{h∈H}δ_h and its multiplication, unit and separability.
 Construct left modules as graded vector spaces with projective H-action,
 including every associator scalar in the action relation. Show their
 right Vec_G^ω-module category M(H,ψ) is indecomposable and has one
-simple object for each left coset H\G. Supply explicit free modules,
+simple object for each right coset H\G. Supply explicit free modules,
 coset representatives, action maps and change-of-representative
 isomorphisms. Their module associator is inherited from Vec_G^ω.
 The category's rank is [G:H], not the number of irreducible ordinary
 H-representations.
+*Needs:* 0.1–0.2, FiniteTensorAndExactModuleCategories §1.2.
+Source: [EGNO] Example 9.7.2; [Natale] §1 and §2.1.
 
 ### 1.2 Exhaustion and the corrected equivalence relation
 
@@ -103,8 +117,12 @@ our dψ=ω⁻¹ convention. Derive it from the monoidal inner-action
 comparison and construct the algebra/module equivalences from a
 trivializing 1-cochain. [Natale] uses associator ω⁻¹, so its cocycle
 parameter is the inverse of ours; this accounts for Ω_g⁻¹ here.
-Bare conjugation of ψ is correct only for ω=1.
-*Needs:* 1.1, algebra/module reconstruction and scalar cohomology.
+Bare conjugation of ψ is correct for ω=1 and fails in general
+([Natale] Example 3.6). More generally it is sufficient when the
+restricted correction Ω_g is a coboundary; cyclic subgroups are a check.
+*Needs:* 1.1, FiniteTensorAndExactModuleCategories §§3.1–3.2,
+CohomologyOfGroups normalized scalar cochains.
+Source: [Natale] Theorem 1.1, (3.1), Lemma 3.2 and Theorem 1.2.
 
 ### 1.3 Module functors and bimodule coordinates
 
@@ -115,7 +133,8 @@ representations of L∩gHg⁻¹. Derive the multiplier from the two algebra
 actions and ω, prove representative-change invariance, and construct
 composition via ⊗_{A(H,ψ)}. Provide the summand/intertwiner maps as well
 as the classification. *Needs:* 1.1–1.2, InductionRestriction Layer 7 and
-TensorMoritaAndCentres module-functor/bimodule equivalence.
+TensorMoritaAndCentres §0.2. Source: [Natale] §2.1 and
+[EGNO] Example 9.7.4, with projective stabilizer representations.
 
 ## Layer 2: braided pointed examples and metric data
 
@@ -136,15 +155,18 @@ construction supplied as a target here; [EGNO] §8.4, especially Theorem 8.4.12.
 ### 2.2 Centralizers, quotients and canonical ribbon data
 
 Identify the Müger centre with rad(b_q) and nondegeneracy with b_q
-nondegenerate. A subgroup B is isotropic when q|_B=1. If B⊂rad(b_q),
+nondegenerate. A subgroup B is isotropic when q|_B=1. If B is isotropic and B⊂rad(b_q),
 construct the braided quotient with group A/B and descended q; prove
 well-definedness and identify its radical. An arbitrary isotropic subgroup
 need not produce an ordinary braided quotient of all of A.
 With the canonical dimension-one pivotal structure on the pointed
 category, identify its ribbon twist with q. Compute the unnormalized
 S-matrix b_q and dimension |A| using the conventions of
-BraidedFusionAndModularData. *Needs:* 2.1 and that supplier's centralizer,
+BraidedFusionAndModularData. *Needs:* 2.1 and that supplier's §§0.1–0.2, 1.2, 2.1–2.2 for centralizer,
 ribbon and modular matrix APIs.
+
+Source for the S-matrix/quotient comparisons: [EGNO] Example 8.13.5
+and Example 8.23.7, Proposition 8.23.8.
 
 ## Layer 3: Tambara–Yamagami categories
 
@@ -171,15 +193,17 @@ and Fourier matrix inversion are elementary finite-sum targets here.
 
 ### 3.2 Classification and extension comparison
 
-Prove every fusion category with these fusion rules is tensor equivalent
-to TY(A,χ,τ), and two parameter triples give equivalent categories iff
-there is a group isomorphism preserving χ and τ. Include the trivial
-A case, where the category is pointed and the two signs retain their
-associator class. Compare its faithful C₂-grading with the corresponding
-invertible Vec_A-bimodule class, and recover the classification via the
-O₃/O₄ construction of FusionExtensionsAndBrauerPicard and [ENO] 9.4.
-This comparison consumes that construction; the basic TY construction
-and pentagon proof in 3.1 do not depend on extension classification.
+Prove directly that every fusion category with these fusion rules is
+tensor equivalent to `TY(A,χ,τ)`, and parameter triples are equivalent
+iff a group isomorphism preserves `χ` and `τ`. Use the normal-form
+associator calculation, not an O₃/O₄ obstruction theorem. Include
+trivial `A`, where the two signs retain their associator class.
+Identify the faithful C₂-grading and its invertible `Vec_A` odd bimodule.
+The later derivation of this classification from extension obstructions
+has its sole owner in the extension roadmap; it is not a prerequisite here.
+*Needs:* 3.1, TensorMoritaAndCentres §§0.1–0.2, 2.2.
+Source: [TY] direct classification, [Siehler] §2.2; [ENO] Example 9.4
+states the extension interpretation, which is not used for existence.
 
 ### 3.3 Module categories and fibre functor recognition
 
@@ -243,7 +267,8 @@ produce tensor equivalences and the induced braided centre equivalences.
 A fusion category is group-theoretical iff it is tensor equivalent to
 such a bimodule category, equivalently Morita equivalent to a pointed
 category. This is not a classification of all fusion categories.
-*Needs:* Layer 1 and TensorMoritaAndCentres.
+*Needs:* Layer 1 and TensorMoritaAndCentres §§0.2, 2.2–3.2.
+Source: [EGNO] Definition 9.7.1 and Example 9.7.4; [Natale] §2.1.
 
 ### 4.2 Module categories via the Morita witness
 
@@ -253,7 +278,8 @@ using 1.3. Retain the equivalence data, so the classification does not
 identify inequivalent module categories merely by equal rank. Rank-one
 modules recover fibre functors when they exist, and their ordinary Hopf
 reconstruction is supplied by NonsymmetricTannakaReconstruction.
-*Needs:* 4.1 and the module 2-equivalence of TensorMoritaAndCentres.
+*Needs:* 4.1 and the module 2-equivalence of TensorMoritaAndCentres §2.2.
+Source: [EGNO] Theorem 7.12.16, applied to the Morita witnesses of 4.1.
 
 ## Worked examples
 
@@ -294,8 +320,10 @@ its scalar realization; reuse the existing categorical centralizer APIs.
 
 ### From FiniteTensorAndExactModuleCategories and TensorMoritaAndCentres
 
-Use algebra objects, internal Homs, semisimple module reconstruction,
-module-functor/bimodule equivalence and tensor Morita witnesses in
+Use FiniteTensorAndExactModuleCategories §§1.2, 3.1–3.2 for algebra
+objects, internal Homs and semisimple reconstruction;
+TensorMoritaAndCentres §§0.1–0.2, 2.2–3.2 for module-functor/bimodule
+equivalence and tensor Morita witnesses in
 Layers 1, 3 and 4. Apply the reversed-composition comparison explicitly.
 
 ### From CohomologyOfGroups and InductionRestriction
@@ -304,12 +332,6 @@ Use normalized scalar cocycles, trivializations, gauge and projective
 representations/twisted group algebras. Their ordinary group algebra
 results do not supply a coproduct on k^ψ[H] for general ψ.
 
-### From FusionExtensionsAndBrauerPicard
-
-Use O₃/O₄ and the Vec_A-bimodule/metric-group calculation only in 3.2.
-That supplier consumes the independent pointed classification of
-Layers 0–2 here, not the TY classification depending on its extension
-calculation. The layer-level dependency graph is acyclic.
 
 ### From NonsymmetricTannakaReconstruction and TensorFibreFunctorsAndReconstruction
 
@@ -327,16 +349,20 @@ interfaces. Scalar associators and algebra objects extend those carriers.
 ## References
 
 - [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*,
-  AMS, 2015: §§2.6, 7.12, 8.4, 8.9, 9.7, with authors' errata.
+  AMS, 2015: Proposition 2.6.1, Theorem 7.12.16, Lemma 8.4.2,
+  Theorems 8.4.9/8.4.12, Example 8.13.5, Example 8.23.7,
+  Definition 9.7.1 and Examples 9.7.2/9.7.4;
+  https://math.mit.edu/~etingof/EGNOcorr.pdf, p. 287 entries.
 - [Natale] S. Natale, *On the equivalence of module categories over a
   group-theoretical fusion category*, SIGMA 13 (2017), 042,
   arXiv:1608.04435, Theorems 1.1–1.2 and Example 3.6.
 - [TY] D. Tambara, S. Yamagami, *Tensor categories with fusion rules of
-  self-duality for finite abelian groups*, J. Math. Soc. Japan 50 (1998),
-  181–191, associator construction and classification.
+  self-duality for finite abelian groups*, J. Algebra 209 (1998),
+  692–707, associator construction and classification.
 - [MM] E. Meir, E. Musicantov, *Module categories over graded fusion
   categories*, J. Pure Appl. Algebra 216 (2012), 2449–2466,
-  arXiv:1010.4333, Theorems 1–3 and §§8–9, graded-module construction
+  arXiv:1010.4333v2, using the second text (journal numbering) in
+  the concatenated PDF: Theorems 1–3 and §§8–9, graded-module construction
   and TY module classification.
 - [ENO] P. Etingof, D. Nikshych, V. Ostrik, *Fusion categories and homotopy
   theory*, Quantum Topol. 1 (2010), 209–273, arXiv:0909.3140, §9.2.
