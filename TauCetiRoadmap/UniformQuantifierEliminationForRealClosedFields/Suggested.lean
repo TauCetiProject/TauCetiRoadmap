@@ -15,11 +15,12 @@ import TauCeti.RingTheory.Polynomial.Subresultant.Signed
 # Uniform elimination for real closed fields: suggested statements
 
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
-checklist. It states, against the pinned Mathlib and Tau Ceti, the statements of the README that
-carry a Lean name, each with every conclusion the README attaches to it, together with the
-definitions their statements need.
+checklist. It states, against the pinned Mathlib and Tau Ceti, the headline theorems of the
+README, each with every conclusion the README attaches to it, and the three definitions they
+need: `RealClosedPred`, `IsUniformlySemialgebraic` and `semialgebraicExtension`.
 
-Eleven theorems are admitted with `sorry`; they are the targets. They are realizability on the
+Eleven theorems are admitted with `sorry`. They are the headline theorems, and a formalization
+of the roadmap is tested against these eleven. They are realizability on the
 line `exists_sign_eval_eq_iff`; uniform Tarski queries
 `isUniformlySemialgebraic_tarskiQuery_map_eq`; the Tarski–Seidenberg principle
 `isUniformlySemialgebraic_exists_sign_eval_map_eq`, the uniform projection
@@ -41,14 +42,17 @@ semialgebraic sets, and `exists_sign_eval_map_iff` and `exists_sign_aeval_iff_of
 are the cases of model completeness and of completeness for existential formulas. The README
 gives the route of each from that section and the algebraic route of this roadmap.
 
-Twenty-five statements are short and are proved here from the pinned libraries; they are API and
-not targets: the signs beyond the roots of the sampling polynomial,
+The other theorems of the file are proved here and are not targets. They are sanity checks of
+the definitions and of the forms of the headline theorems: they show that the definitions
+support the steps the routes take, and that the headline theorems give the corollaries the
+README draws from them.
+
+Twenty are proved from the pinned libraries: the signs beyond the roots of the sampling
+polynomial,
 `sign_eval_eq_sign_leadingCoeff_of_forall_lt` and
 `sign_eval_eq_sign_leadingCoeff_mul_of_forall_gt`; for `IsUniformlySemialgebraic`,
 `isUniformlySemialgebraic_sign`, `IsUniformlySemialgebraic.congr`,
 `isUniformlySemialgebraic_const`, `IsUniformlySemialgebraic.combine`,
-`IsUniformlySemialgebraic.not`, `IsUniformlySemialgebraic.and`, `IsUniformlySemialgebraic.or`,
-`IsUniformlySemialgebraic.iInter`, `IsUniformlySemialgebraic.iUnion`,
 `IsUniformlySemialgebraic.comp_aeval`, `IsUniformlySemialgebraic.isSemialgebraic` and
 `IsUniformlySemialgebraic.apply_comp_ringHom_iff`; the conditions on parametric families
 `isUniformlySemialgebraic_forall_coeff_eq_zero`, `isUniformlySemialgebraic_natDegree_map_eq`,
@@ -59,7 +63,7 @@ not targets: the signs beyond the roots of the sampling polynomial,
 `MvPolynomial.exists_aeval_X_C_eq` and `MvPolynomial.eval_map_aeval_X_C`; and the two lemmas on
 `ULift`, `isStrictOrderedRing_ulift` and `isRealClosed_ulift`.
 
-Ten statements are derived: each is proved here from an admitted target and depends on it. From
+Ten are derived: each is proved here from an admitted target and depends on it. From
 `exists_sign_eval_eq_iff`: its Tarski-query form `exists_sign_eval_eq_iff_tarskiQuery`. From
 `isUniformlySemialgebraic_tarskiQuery_map_eq`: `isUniformlySemialgebraic_tarskiQuery_map`. From
 `semialgebraicExtension_setOf_sign_eval`: `isSemialgebraic_semialgebraicExtension`,
@@ -67,10 +71,11 @@ Ten statements are derived: each is proved here from an admitted target and depe
 `preimage_semialgebraicExtension`, `semialgebraicExtension_subset_semialgebraicExtension_iff`,
 `semialgebraicExtension_comp` and `semialgebraicExtension_of_finite`.
 
-The README's other targets are stated there in prose, each because it is a short step from a
-Lean-named statement: the renaming of variables in 2.2 (the case `q = X ∘ g` of
-`IsUniformlySemialgebraic.comp_aeval`); the stable elimination family of 4.1 (the finite union
-over all sign conditions of
+The README's other statements are made there in prose, each because it is a short step from a
+Lean-named statement: negation and binary and finite conjunctions and disjunctions in 2.2 (one
+application each of `IsUniformlySemialgebraic.combine`); the renaming of variables in 2.2 (the
+case `q = X ∘ g` of `IsUniformlySemialgebraic.comp_aeval`); the stable elimination family of
+4.1 (the finite union over all sign conditions of
 `isUniformlySemialgebraic_exists_sign_eval_map_eq`); the evaluation of an integer polynomial in
 the variables `Option σ` through `MvPolynomial.optionEquivLeft` and universal quantification in
 4.2 (an induction on the polynomial, and complements of
@@ -250,38 +255,6 @@ theorem IsUniformlySemialgebraic.combine {ι : Type*} [Finite ι] {S : ι → Re
   exact (isUniformlySemialgebraic_sign (ι := Σ i, Fin (m i)) (fun k => p k.1 k.2)
     fun s => F fun i => Φ i fun j => s ⟨i, j⟩).congr fun R _ _ _ _ x => by simp only [h]
 
-/-- 2.2. Negation. -/
-theorem IsUniformlySemialgebraic.not {S : RealClosedPred.{u} σ}
-    (hS : IsUniformlySemialgebraic S) :
-    IsUniformlySemialgebraic fun R _ _ _ _ x => ¬ S R x :=
-  IsUniformlySemialgebraic.combine (S := fun _ : Unit => S) (fun _ => hS) fun P => ¬ P ()
-
-/-- 2.2. Conjunction. -/
-theorem IsUniformlySemialgebraic.and {S T : RealClosedPred.{u} σ}
-    (hS : IsUniformlySemialgebraic S) (hT : IsUniformlySemialgebraic T) :
-    IsUniformlySemialgebraic fun R _ _ _ _ x => S R x ∧ T R x :=
-  IsUniformlySemialgebraic.combine (S := fun b : Bool => bif b then S else T)
-    (fun b => by cases b <;> assumption) fun P => P true ∧ P false
-
-/-- 2.2. Disjunction. -/
-theorem IsUniformlySemialgebraic.or {S T : RealClosedPred.{u} σ}
-    (hS : IsUniformlySemialgebraic S) (hT : IsUniformlySemialgebraic T) :
-    IsUniformlySemialgebraic fun R _ _ _ _ x => S R x ∨ T R x :=
-  IsUniformlySemialgebraic.combine (S := fun b : Bool => bif b then S else T)
-    (fun b => by cases b <;> assumption) fun P => P true ∨ P false
-
-/-- 2.2. Finite conjunctions. -/
-theorem IsUniformlySemialgebraic.iInter {ι : Type*} [Finite ι] {S : ι → RealClosedPred.{u} σ}
-    (hS : ∀ i, IsUniformlySemialgebraic (S i)) :
-    IsUniformlySemialgebraic fun R _ _ _ _ x => ∀ i, S i R x :=
-  IsUniformlySemialgebraic.combine hS fun P => ∀ i, P i
-
-/-- 2.2. Finite disjunctions. -/
-theorem IsUniformlySemialgebraic.iUnion {ι : Type*} [Finite ι] {S : ι → RealClosedPred.{u} σ}
-    (hS : ∀ i, IsUniformlySemialgebraic (S i)) :
-    IsUniformlySemialgebraic fun R _ _ _ _ x => ∃ i, S i R x :=
-  IsUniformlySemialgebraic.combine hS fun P => ∃ i, P i
-
 /-- 2.2. **Substitution of integer polynomials.** If `S` is uniformly semialgebraic on `σ → R`,
 so is `y ↦ S (fun i => q i (y))` on `τ → R` for integer polynomials `q i` in the variables `τ`. -/
 theorem IsUniformlySemialgebraic.comp_aeval {S : RealClosedPred.{u} σ}
@@ -350,16 +323,23 @@ theorem isUniformlySemialgebraic_natDegree_map_eq (P : (MvPolynomial σ ℤ)[X])
       simp [natDegree_le_iff_coeff_eq_zero]
   cases d with
   | zero => exact (hle 0).congr fun R _ _ _ _ x => by simp
-  | succ d => exact ((hle (d + 1)).and (hle d).not).congr fun R _ _ _ _ x => by omega
+  | succ d =>
+    exact (IsUniformlySemialgebraic.combine (fun b : Bool => hle (bif b then d + 1 else d))
+      fun T => T true ∧ ¬ T false).congr fun R _ _ _ _ x => by
+        simp only [Bool.cond_true, Bool.cond_false]; omega
 
 /-- 2.3. The sign of the leading coefficient of the specialized family, its sign at `+∞`. -/
 theorem isUniformlySemialgebraic_sign_leadingCoeff_map (P : (MvPolynomial σ ℤ)[X])
     (ε : SignType) :
     IsUniformlySemialgebraic.{u} fun _ _ _ _ _ x =>
       SignType.sign (P.map (aeval x).toRingHom).leadingCoeff = ε := by
-  refine (IsUniformlySemialgebraic.iUnion (ι := Fin (P.natDegree + 1)) fun d =>
-    (isUniformlySemialgebraic_natDegree_map_eq P d).and (isUniformlySemialgebraic_sign
-      (fun _ : Unit => P.coeff d) fun s => s () = ε)).congr fun R _ _ _ _ x => ?_
+  refine (IsUniformlySemialgebraic.combine
+    (ι := Fin (P.natDegree + 1) ⊕ Fin (P.natDegree + 1)) (S := Sum.elim _ _)
+    (fun k => by
+      rcases k with d | d
+      exacts [isUniformlySemialgebraic_natDegree_map_eq P d,
+        isUniformlySemialgebraic_sign (fun _ : Unit => P.coeff d) fun s => s () = ε])
+    fun T => ∃ d, T (.inl d) ∧ T (.inr d)).congr fun R _ _ _ _ x => ?_
   constructor
   · rintro ⟨d, hd, h⟩
     rwa [leadingCoeff, hd, coeff_map]
@@ -372,10 +352,14 @@ theorem isUniformlySemialgebraic_sign_leadingCoeff_mul_neg_one_pow_map
     IsUniformlySemialgebraic.{u} fun _ _ _ _ _ x =>
       SignType.sign ((P.map (aeval x).toRingHom).leadingCoeff *
         (-1) ^ (P.map (aeval x).toRingHom).natDegree) = ε := by
-  refine (IsUniformlySemialgebraic.iUnion (ι := Fin (P.natDegree + 1)) fun d =>
-    (isUniformlySemialgebraic_natDegree_map_eq P d).and (isUniformlySemialgebraic_sign
-      (fun _ : Unit => P.coeff d * (-1) ^ (d : ℕ)) fun s => s () = ε)).congr
-        fun R _ _ _ _ x => ?_
+  refine (IsUniformlySemialgebraic.combine
+    (ι := Fin (P.natDegree + 1) ⊕ Fin (P.natDegree + 1)) (S := Sum.elim _ _)
+    (fun k => by
+      rcases k with d | d
+      exacts [isUniformlySemialgebraic_natDegree_map_eq P d,
+        isUniformlySemialgebraic_sign (fun _ : Unit => P.coeff d * (-1) ^ (d : ℕ))
+          fun s => s () = ε])
+    fun T => ∃ d, T (.inl d) ∧ T (.inr d)).congr fun R _ _ _ _ x => ?_
   simp only [map_mul, map_pow, map_neg, map_one]
   constructor
   · rintro ⟨d, hd, h⟩

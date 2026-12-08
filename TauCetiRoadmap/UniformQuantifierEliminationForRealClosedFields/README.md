@@ -32,10 +32,10 @@ substitution of integer polynomials and under existential quantification. The ro
 
 - the Tarski–Seidenberg theorem over every ordered real closed field, with closures for the order
   topology;
-- the transfer principle: a finite system of polynomial sign conditions with coefficients in `R`
-  is solvable in `R` exactly when it is solvable in a real closed field `R′` receiving `R` by a
-  ring homomorphism (Bochnak–Coste–Roy, Proposition 4.1.1, the step behind the Artin–Lang
-  homomorphism theorem);
+- the transfer principle: a finite system of polynomial sign conditions with coefficients in an
+  ordered real closed field `R` is solvable in `R` exactly when it is solvable in a real closed
+  field `R′` receiving `R` by a ring homomorphism (Bochnak–Coste–Roy, Proposition 4.1.1, the step
+  behind the Artin–Lang homomorphism theorem);
 - solvability of integer systems: a system of sign conditions on integer polynomials is solvable
   in one ordered real closed field exactly when it is solvable in every other;
 - the extension of semialgebraic sets along homomorphisms of real closed fields, which commutes
@@ -145,7 +145,10 @@ target. The second is derived: `Suggested.lean` proves it from the first, on whi
   `Q` of polynomials over an ordered real closed field is realized at some point of `R` if and only
   if it is realized at a root of `C C′`, or it is the sign condition of the family at `+∞`, or the
   one at `−∞` (adapted from Basu–Pollack–Roy, Lemma 2.75, p. 67, which treats strict sign conditions
-  with `C` the product of all members; Cohen–Mahboubi, §6.2.1, p. 31).
+  with `C` the product of all members, and from Cohen–Mahboubi, §6.2.1, p. 31, which treats a
+  conjunction of strict inequalities `Qᵢ > 0` and finds the witness at `±∞` or at a root of the
+  derivative of the product; neither source has zero members, equalities or the polynomial
+  `C C′`).
 - **Tarski-query form** (`exists_sign_eval_eq_iff_tarskiQuery`): in the same statement the root
   clause is the positivity of the `τ`-entry of `TauCeti.SignDetermination.fullInverse` applied
   to the vector of Tarski queries `TaQ(∏ⱼ Qⱼ^{eⱼ}, C C′)`, `e : J → {0, 1, 2}`
@@ -227,14 +230,14 @@ The three statements of this section are API lemmas, proved in `Suggested.lean`.
 *Needs:* 2.1; Tau Ceti `TauCeti.isSemialgebraic_setOf_sign_eval`,
 `RingHom.strictMono_of_isRealClosed`; Mathlib `MvPolynomial.bind₁`.
 
-The statements of this section are API lemmas, proved in `Suggested.lean`.
+The statements of this section that carry a Lean name are API lemmas, proved in
+`Suggested.lean`.
 
 - **Boolean combinations** (`IsUniformlySemialgebraic.combine`): uniformly semialgebraic
   properties are closed under any fixed combination of finitely many.
-- **Negation, conjunctions and disjunctions** (`IsUniformlySemialgebraic.not`,
-  `IsUniformlySemialgebraic.and`, `IsUniformlySemialgebraic.or`,
-  `IsUniformlySemialgebraic.iInter`, `IsUniformlySemialgebraic.iUnion`): the cases of negation
-  and of binary and finite conjunctions and disjunctions of the combination statement.
+- **Negation, conjunctions and disjunctions**: uniformly semialgebraic properties are closed
+  under negation and under binary and finite conjunctions and disjunctions. Each is one
+  application of the combination statement and is not stated separately.
 - **Substitution** (`IsUniformlySemialgebraic.comp_aeval`): if `S` is uniformly semialgebraic on
   `σ → R`, then so is `y ↦ S (q(y))` on `τ → R` for a family `q` of integer polynomials in the
   variables `τ`. The renaming of variables along a map `g : σ → τ` is the case `q i = X (g i)`.
@@ -953,7 +956,10 @@ README.
 
 ## Beyond this roadmap
 
-- The real Nullstellensatz and the Positivstellensatz over a real closed field, which use 6.1.
+- The real Nullstellensatz and the Positivstellensatz over a real closed field, which can use 6.1
+  (the route of Bochnak–Coste–Roy, Theorem 4.1.4, p. 84, and Theorem 4.4.2, p. 92). The roadmap
+  PositivstellensatzAndHilbertSeventeenth owns them (its Layers 2 and 3) and takes the points it
+  needs from the Artin–Lang theorem of [RealSurfacePeriodIndex] §0.5a instead.
 - Effective bounds on the size of the elimination: the degrees and number of polynomials in the
   description of 4.1 (Basu–Pollack–Roy, Chapter 14) are not tracked.
 - Hardt triviality and the finiteness of topological types over an arbitrary real closed field.
@@ -988,7 +994,7 @@ README.
 - J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik 36,
   Springer, 1998 (numbers and pages are those of this English edition): §1.4 (Theorem 1.4.2,
   p. 17), Theorem 2.2.1 (p. 26), Proposition 2.2.2 (p. 27), Proposition 4.1.1 (pp. 83–84),
-  Theorem 4.1.2 (p. 84),
+  Theorem 4.1.2 (p. 84), Theorem 4.1.4 (p. 84), Theorem 4.4.2 (p. 92),
   §5.1–5.3 (Propositions 5.1.1–5.1.4, Definition 5.1.2, Remark 5.1.5, pp. 97–98; Propositions
   5.2.1 and 5.2.3, pp. 98–99; Proposition 5.3.1, p. 100).
 - S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
