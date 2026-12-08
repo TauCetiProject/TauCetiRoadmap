@@ -119,10 +119,13 @@ the adjoint recurrences with the supplied stable Hall form to prove
 `⟨P_λ,P_λ⟩_{q,t}=∏_{s∈λ}(1-q^{a(s)+1}t^{l(s)})/(1-q^{a(s)}t^{l(s)+1})`.
 
 Macdonald2003's finite constant-term norm is a different form. Own the
-finite/stable comparison or the Pieri-adjoint recurrence; never cite its finite
-norm as the stable hook formula without that bridge. The 1995 book's historical
-conjectural/general-root statements require the later proof route, not simply
-their equation numbers. (Macdonald1995 VI.6,VI.9; Macdonald2003 §§5.3,5.6,5.8.)
+finite/stable comparison or the stable Pieri/duality argument; never cite its
+finite norm as the stable hook formula without that bridge. Macdonald1995
+VI.6 proves the symmetric evaluation (6.17), stable Hall norm (6.19) and
+Pieri (6.24) formulas; these are not claimed conjectural. Its VI.9 finite
+constant-term form and historical general-root conjectures are distinguished
+and use the later proof route where required. (Macdonald1995 VI.6,VI.9;
+Macdonald2003 §§5.3,5.6,5.8.)
 *Needs:* §§2.2,3.1; MacdonaldPolynomials §§1.2,2.1–2.2. These formulas are not
 incoming requirements for that roadmap's existence or Jack construction.
 
