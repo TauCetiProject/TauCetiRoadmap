@@ -601,7 +601,7 @@ Layer 2, §§3.0–3.0a's Milnor residues, norms, differential symbols and motiv
 - For the weight-j complex line ℂ(j), its C_(p^a)-fixed dimension is one if p^a divides j and zero otherwise; geometric fixed points of its representation sphere use this fixed subspace.
 - For trivial-action Hℤ, homotopy fixed points and Tate have π₀ equal to ℤ and ℤ/p respectively. They cannot be identified with one another.
 
-*Needs:* GeneralizedCohomology G2's spectra, stable model structures and derived smash, finite/circle representations and classifying spaces, and BordismFormalGroups §F6.5's finite-group Tate functor, also consumed by AInfCohomology §AI.7.2.
+*Needs:* GeneralizedCohomology Layer 2's spectra, stable model structures and derived smash, finite/circle representations and classifying spaces, and BordismFormalGroups §F6.5's finite-group Tate functor, also consumed by AInfCohomology §AI.7.2.
 
 **Cyclic homology foundations.** Use DGAInfinity Layer 8's derived Hochschild chains over the specified base, their normalized comparison and derived Morita invariance, for ordinary algebras viewed as DG algebras in degree zero. Construct the cyclic structure on these chains, the Connes mixed complex, cyclic, negative cyclic and periodic homology and the SBI sequence. Prove functoriality, relative fibres, products and the HKR comparison HHₙ(A/k)≃Ωⁿ_(A/k) for smooth commutative k-algebras, with the characteristic-zero de Rham comparison for cyclic homology. Keep absolute HH over ℤ distinct from HH over a coefficient field (K-book Open Problem V.4.2.2 p.401; Hesselholt05 §3, Proposition 7 p.22 and Theorem 10 p.28).
 

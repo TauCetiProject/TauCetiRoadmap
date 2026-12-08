@@ -98,7 +98,7 @@ nothing here is imported from it. ReductiveGroupsPartII RG2.3.7 states Lang's th
 again under its own name; it is a consumer of Layer 7a, not a second supplier of it.
 IntegralHeckeAndGaloisDeterminants §0.7 states the rational cohomology and induction of
 Layer 1.1; it is a consumer of Layer 1.1 and is not imported here.
-AdelicAlgebraicGroups AA.3.1 states the characteristic-zero Levi decomposition of Layer 6A
+AdelicAlgebraicGroups §3.1 states the characteristic-zero Levi decomposition of Layer 6A
 again, for closed subgroups, and is a consumer of Layer 6A.
 
 Generic fpqc descent of quasi-coherent modules and sheaves belongs to
@@ -1337,7 +1337,7 @@ Citations of this roadmap in its earlier layer numbering map as follows (old →
   p. 116, for flat sheaves and sheafification). Construct the Hopf/points descent adapters
   and prove the group-specific representability theorems of Layer 3. *Needs:* Tau Ceti's
   base-change functors and `CommHopfAlgCat.baseChangePointsMulEquiv`; SchemeAndStackFoundations
-  §1.1, §§1.13–1.15; ModularCurves §0E; the native fppf quotient sheaves.
+  §1.1, §§1.13–1.15; ModularCurves §0.5; the native fppf quotient sheaves.
 
 ### Examples
 
@@ -1369,7 +1369,7 @@ Citations of this roadmap in its earlier layer numbering map as follows (old →
 ### Dependencies
 
 Tau Ceti's affine group-scheme dictionary, points functors and base change (supplier
-contracts); SchemeAndStackFoundations §1.1, §§1.13–1.15 and ModularCurves §0E for the descent
+contracts); SchemeAndStackFoundations §1.1, §§1.13–1.15 and ModularCurves §0.5 for the descent
 adapters.
 
 ## Layer 1: representations = comodules
@@ -1700,7 +1700,7 @@ and tangent dimensions, not for constructing the tangent Lie algebra.
   `k`, and for `N = 1` they are all of `O(G)`. *Needs:* the native fppf quotient sheaves
   and the pinned geometrically reduced case; Layer 1's faithful representations (the quotient
   is constructed inside a representation); SchemeAndStackFoundations §§1.13–1.15 for torsors;
-  ModularCurves §0E's affine faithfully flat descent for the base-change statement.
+  ModularCurves §0.5's affine faithfully flat descent for the base-change statement.
 - **Takeuchi correspondence:** for a commutative Hopf algebra `A = O(G)` of finite type over a
   field, `B ↦ A·B⁺` (with `B⁺ = B ∩ ker ε`; the pinned
   `TauCeti.CommHopfAlgCat.kernelHopfIdeal (hopfSubalgebraι hB)`, normal by
@@ -1748,7 +1748,7 @@ and tangent dimensions, not for constructing the tangent Lie algebra.
 
   *Needs:* Layer 0's dictionary; the quotient construction above; the pinned identity
   component `TauCeti.FiniteTypeCommHopfAlgCat.identityComponent` over an algebraically closed
-  field (supplier contracts, *Native reductive structure*); ModularCurves §0E for descent
+  field (supplier contracts, *Native reductive structure*); ModularCurves §0.5 for descent
   along the field extension; Mathlib's connected components and idempotents.
   ⚠ Reserve the term **connected–étale sequence** for *finite* group schemes; here use
   "identity component and component group", and "connected" always means the geometric
@@ -1799,7 +1799,7 @@ and tangent dimensions, not for constructing the tangent Lie algebra.
 Layers 0–2; the native fppf quotient sheaves, closed-subgroup classification and scheme kernels,
 and the pinned image factorization, its faithful flatness for a geometrically reduced source and
 the faithfully flat descent of points, and the identity component over an algebraically closed
-field (supplier contracts); SchemeAndStackFoundations §§1.13–1.15; ModularCurves §0E.
+field (supplier contracts); SchemeAndStackFoundations §§1.13–1.15; ModularCurves §0.5.
 
 ## Layer 3A: algebraic actions, orbit boundaries and projective closed orbits
 
@@ -5569,14 +5569,14 @@ uses §9B.9, and §9B precedes the distributions of §9C.
   comparisons; Layers 5–7 for the geometric radicals, the reductivity predicate over fields and
   root-datum extraction on the fibres; §§9B and 9B.0–9B.4 for the split integral models;
   SchemeAndStackFoundations §0.9 for the finite-presentation comparison, §1.1 for descent and
-  gluing along open covers, §§1.13–1.16 and ModularCurves §0E. For the multiplicative-type
+  gluing along open covers, §§1.13–1.16 and ModularCurves §0.5. For the multiplicative-type
   theory over `S`: the pinned
   `TauCeti.DiagonalizableGroup.groupScheme`, `TauCeti.DiagonalizableGroup.fullyFaithfulSchemeFunctor`,
   `TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom_iff`,
   `TauCeti.multiplicativeTypeAffineGroupSchemeProperty` and the finite splitting field of a group
   of multiplicative type (supplier contracts); SchemeAndStackFoundations §0.9 for the reduction
   to a noetherian base; EtaleCohomologyFoundations F.0.1 for étale module sheaves and their
-  stalks; and F.0.2 for the étale fundamental group and its monodromy equivalence.
+  stalks; and EtaleCohomologyFoundations §F.0.2 for the étale fundamental group and its monodromy equivalence.
 
 - **Pseudo-reductive basic theory over arbitrary fields.** For any field k, the basic theory
   is pinned and consumed (supplier contracts): the native k-unipotent radical with its
@@ -5697,7 +5697,7 @@ uses §9B.9, and §9B precedes the distributions of §9C.
 ### Dependencies
 
 Layers 0, 3, 4, 5, 6, 7 and 8.1–8.2; §§9B and 9B.0–9B.4; Tau Ceti's Cartan–Killing classification and numbered root data (supplier contracts); SchemeAndStackFoundations §§0.9, 1.1 and
-1.13–1.16; ModularCurves §0E; EtaleCohomologyFoundations F.0.1–F.0.2; Tau Ceti's diagonalizable
+1.13–1.16; ModularCurves §0.5; EtaleCohomologyFoundations F.0.1–F.0.2; Tau Ceti's diagonalizable
 group schemes and multiplicative-type theory, pseudo-reductive theory and Weil restriction of
 `𝔾_m` (supplier contracts).
 
@@ -6129,7 +6129,7 @@ coherent vanishing and compatible Frobenius splitting are owned by that
 application, not used as unnamed assumptions to establish this generic algebra.
 *Needs:* Layer 1's comodules and cotensor induction; 9A–9C's integral form and
 distributions; 10A–10C; Tau Ceti's binary forms and matrix-monoid extension criterion
-(supplier contracts); GroebnerGeometry G5 for the flag-minor comparison.
+(supplier contracts); GroebnerGeometry Layer 5 for the flag-minor comparison.
 
 **Checks.**
 - On the `SL₂/N⁺` overlap, `s_a·n(t)=[[a,at],[c,ct+a⁻¹]]`, and `t=−1/(ac)` gives
@@ -6155,7 +6155,7 @@ distributions; 10A–10C; Tau Ceti's binary forms and matrix-monoid extension cr
 
 ### Dependencies
 
-Layers 1, 4, 6, 7 and 9; LieHighestWeight Layers 3–4; GroebnerGeometry G5; SchubertGeometry
+Layers 1, 4, 6, 7 and 9; LieHighestWeight Layer 3 and Tau Ceti's highest-weight classification (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`); GroebnerGeometry Layer 5; SchubertGeometry
 only as a consumer.
 
 ---

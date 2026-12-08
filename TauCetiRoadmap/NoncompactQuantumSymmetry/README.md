@@ -76,7 +76,7 @@ For the trivial group, C*(G)=ℂ and the nonzero trivial representation has supp
 
 ### Dependencies
 
-Tau Ceti `TauCeti.CStarAction.CovariantRepresentation`, `TauCeti.CStarAction.CovariantRepresentation.integratedFull`, `TauCeti.CStarAction.FullCrossedProduct` with `TauCeti.CStarAction.FullCrossedProduct.norm_le_iff` and `TauCeti.CStarAction.FullCrossedProduct.groupMultiplier`, and `NonUnitalStarAlgHom.multiplierExtension`; OperatorAlgebraDynamics D1 (restriction to closed subgroups, recovery of covariant pairs), D3 and D4.Harmonic; CStarAlgebras C1/C2; VonNeumannAlgebras V11. The kernel-inclusion and Fourier comparisons of this layer are inputs to M1–M6.
+Tau Ceti `TauCeti.CStarAction.CovariantRepresentation`, `TauCeti.CStarAction.CovariantRepresentation.integratedFull`, `TauCeti.CStarAction.FullCrossedProduct` with `TauCeti.CStarAction.FullCrossedProduct.norm_le_iff` and `TauCeti.CStarAction.FullCrossedProduct.groupMultiplier`, and `NonUnitalStarAlgHom.multiplierExtension`; OperatorAlgebraDynamics D1 (restriction to closed subgroups, recovery of covariant pairs), D3 and D4.Harmonic; CStarAlgebras C1/C2; VonNeumannAlgebras Layer 11. The kernel-inclusion and Fourier comparisons of this layer are inputs to M1–M6.
 
 ## Layer 1: P — Rays, operator groups and locally continuous multipliers
 
@@ -450,7 +450,7 @@ componentwise on `L²(ℝ³;V)` for a finite-dimensional Hilbert space V, which 
 the form M3 consumes.
 
 *Needs:* SelfAdjointSpectralTheory (Stone's theorem, multiplication
-operators); VonNeumannAlgebras V11 (Plancherel); Mathlib `SchwartzMap` and
+operators); VonNeumannAlgebras Layer 11 (Plancherel); Mathlib `SchwartzMap` and
 `VectorFourier.fourierIntegral`, whose character is rescaled to the ℏ
 normalization above.
 
@@ -476,7 +476,7 @@ define `Symⁿ(H)` and `Λⁿ(H)` as their ranges. For n=2 these are `(Id±Σ)/2
 for the completed flip Σ, whose ±1 eigenspaces are `Sym²` and `Λ²`. M6 owns
 every further tensor decomposition; this item supplies only the projectors.
 
-*Needs:* VonNeumannAlgebras V2; Tau Ceti
+*Needs:* VonNeumannAlgebras Layer 2; Tau Ceti
 `PiTensorProduct.reindexRepresentation`.
 
 **Checks.**
@@ -646,7 +646,7 @@ For A=ℂ⊕ℂ, the two irreducible kernels are distinct and each image is ℂ=
 
 ### Dependencies
 
-CStarAlgebras C1/C2, including C2.2 (irreducibility, scalar commutant) and C2.3 (the same-kernel lemma); VonNeumannAlgebras V3/V4 and V5's factor condition; HilbertModules H3; Tau Ceti `NonUnitalStarAlgHom.IsNondegenerate` and `VonNeumannAlgebra.adjoin`. HilbertModules H5 supplies the small dual; TypeIComparison precedes M2 disintegration.
+CStarAlgebras C1/C2, including C2.2 (irreducibility, scalar commutant) and C2.3 (the same-kernel lemma); VonNeumannAlgebras Layers 3 and 4 and Layer 5's factor condition; HilbertModules H3; Tau Ceti `NonUnitalStarAlgHom.IsNondegenerate` and `VonNeumannAlgebra.adjoin`. HilbertModules H5 supplies the small dual; TypeIComparison precedes M2 disintegration.
 
 ## Layer 3: M0 — Smooth vectors, compact types and semisimple representation bridges
 
@@ -1690,7 +1690,7 @@ For H=G the quotient is a point, k_s(g,*)=g for s(*)=1 and r_g=1, so induction r
 
 ### Dependencies
 
-P.1–P.3; Layer 0; OperatorAlgebraDynamics D1 (with D1.BorelPrefix) and D3; HilbertModules H3; VonNeumannAlgebras V3 and V4.0.Fields; InductionRestriction Layer 2.1 (almost-conjugacy for the finite-quotient deck models); Tau Ceti `TauCeti.ProjValMeasure`, `TauCeti.ProjValMeasure.map`, `TauCeti.exists_measurable_forall_mem` and `ContRepresentation.IsUnitary`. M1.MeasuredTensor precedes M2.InducedRefinement; no type-I hypothesis is added to the intermediate induced decomposition.
+P.1–P.3; Layer 0; OperatorAlgebraDynamics D1 (with D1.BorelPrefix) and D3; HilbertModules H3; VonNeumannAlgebras Layer 3 and §V4.0.Fields; InductionRestriction Layer 2.1 (almost-conjugacy for the finite-quotient deck models); Tau Ceti `TauCeti.ProjValMeasure`, `TauCeti.ProjValMeasure.map`, `TauCeti.exists_measurable_forall_mem` and `ContRepresentation.IsUnitary`. M1.MeasuredTensor precedes M2.InducedRefinement; no type-I hypothesis is added to the intermediate induced decomposition.
 
 ## Layer 5: M2 — Regular Mackey machine
 
@@ -2030,7 +2030,7 @@ For the shear t·(a,b)=(a+tb,b), b=1 has orbit ℝ×{1} and trivial stabilizer; 
 
 ### Dependencies
 
-P.2; M0a.1 TypeIComparison; M0; M1; OperatorAlgebraDynamics D1.BorelPrefix and D1.TwistedBorel; CStarAlgebras C1/C2/C5; HilbertModules H3; VonNeumannAlgebras V3 and V4.0.Fields/Decomposition; SelfAdjointSpectralTheory SA-B85. ParameterizedRefinement follows TypeIDisintegration and RectangularField.
+P.2; M0a.1 TypeIComparison; M0; M1; OperatorAlgebraDynamics D1.BorelPrefix and D1.TwistedBorel; CStarAlgebras C1/C2/C5; HilbertModules H3; VonNeumannAlgebras Layer 3 and §V4.0.Fields/Decomposition; SelfAdjointSpectralTheory SA-B85. ParameterizedRefinement follows TypeIDisintegration and RectangularField.
 
 ## Layer 6: M3 — Euclidean, Galilei and Bargmann models
 
@@ -2258,7 +2258,7 @@ native Hermitian model. For the spacelike stabilizer fix
 `C₀ k_t C₀⁻¹=δ(0,2t)`. This conjugacy determines the signed compact weights
 and both discrete-series orientations; prove the orbit measures/Borel sections required by M2.
 
-*Needs:* M0 item 1 (common invariant smooth-vector core, derived action and the Stone self-adjoint closures); UnboundedOperators UO-B04/B05 (joint Stone generators and their PVM); Tau Ceti `realCliffordThreeOneVectorEquivHermitian` and the Lorentzian Clifford/Spin equivalence named in Scope and ownership; Mathlib `PontryaginDual` and `Circle`; VonNeumannAlgebras V11 (positive-character convention); P.2 (the connected-component corollary).
+*Needs:* M0 item 1 (common invariant smooth-vector core, derived action and the Stone self-adjoint closures); UnboundedOperators UO-B04/B05 (joint Stone generators and their PVM); Tau Ceti `realCliffordThreeOneVectorEquivHermitian` and the Lorentzian Clifford/Spin equivalence named in Scope and ownership; Mathlib `PontryaginDual` and `Circle`; VonNeumannAlgebras Layer 11 (positive-character convention); P.2 (the connected-component corollary).
 
 **M4.SL2R — fixed weight generators and Casimir.**
 
@@ -2330,7 +2330,7 @@ Prove compatibility of Plancherel with these projections and hence, for every n�
 `Ind_K^Gχ_n ≃ ∫_(ν>0)^⊕I_(n mod2,iν)dν ⊕ ⊕_(2≤l≤|n|,l≡n mod2)D_l^(sign n)`.
 The discrete sum is empty at n=0. This is the Hilbert space of sections with `f(gk)=χ_n(k)⁻¹f(g)`, not the opposite-covariance space. Principal/discrete compact weights occur once. Under M4's normalized induction, prove `q_B=(1+ν²)/4` for I_(e,iν) and `q_B=l(2−l)/4` for D_l^±. M6 consumes this named unitary/measure comparison, including its measurable fundamental sections; a dual list alone supplies no Plancherel theorem.
 
-*Needs:* M0 items 1 and 3 (smooth and admissible-module comparisons); M1 (Hilbert induction carriers and induction in stages); M4.SL2R (fixed generators and `q_B`); CompactGroups (characters of K=SO(2)); VonNeumannAlgebras V11 (Haar normalization).
+*Needs:* M0 items 1 and 3 (smooth and admissible-module comparisons); M1 (Hilbert induction carriers and induction in stages); M4.SL2R (fixed generators and `q_B`); CompactGroups (characters of K=SO(2)); VonNeumannAlgebras Layer 11 (Haar normalization).
 
 **M4.Lorentz — normalized Lorentz principal and complementary carriers.**
 
@@ -2360,7 +2360,7 @@ and the Fourier transform of the Gaussian, first on `C_c∞(ℂ)` with the requi
 This is the shared model-specific Riesz/Fourier and completed-carrier
 adapter, owned here before full graded models and M6 restrictions.
 
-*Needs:* VonNeumannAlgebras V11 (Haar/Plancherel layer and positive-character convention); Mathlib `FourierTransform.fourierCLE`, `SchwartzMap.integral_inner_fourier_fourier` and `TemperedDistribution`; M4.Lorentz (the positive complementary kernel and its completion); M0 (smooth compact-picture vectors).
+*Needs:* VonNeumannAlgebras Layer 11 (Haar/Plancherel layer and positive-character convention); Mathlib `FourierTransform.fourierCLE`, `SchwartzMap.integral_inner_fourier_fourier` and `TemperedDistribution`; M4.Lorentz (the positive complementary kernel and its completion); M0 (smooth compact-picture vectors).
 
 **M4.Angular — angular homogeneous distributions and normalized Weyl kernels.**
 
@@ -2417,7 +2417,7 @@ unitary multiplier agree on their actual common domains. The angular
 continuation and these model comparisons are owned by M4; the shared
 Fourier/Plancherel carrier remains with its suppliers.
 
-*Needs:* M4.Riesz (carriers and the Gaussian/Mellin route); VonNeumannAlgebras V11; Mathlib `FourierTransform.fourierCLE`, `TemperedDistribution` and `Complex.Gamma` with its meromorphic continuation; M4.Lorentz (Möbius covariance of the principal and complementary models).
+*Needs:* M4.Riesz (carriers and the Gaussian/Mellin route); VonNeumannAlgebras Layer 11; Mathlib `FourierTransform.fourierCLE`, `TemperedDistribution` and `Complex.Gamma` with its meromorphic continuation; M4.Lorentz (Möbius covariance of the principal and complementary models).
 
 **M4.Endpoints — Lorentz endpoint sequences and classification.**
 
@@ -9267,7 +9267,7 @@ three-atom PairField Checks distinguish effective support and probability normal
 
 P.6; M0 compact multiplicities; M1.MeasuredTensor; M2.TypeIDisintegration,
 RectangularField, ParameterizedRefinement and DerivedDI; the complete M3/M4
-models; VonNeumannAlgebras V2 and V4.0.Fields; SchurWeyl Layers 3–5;
+models; VonNeumannAlgebras Layer 2 and §V4.0.Fields; SchurWeyl Layers 3–5;
 Tau Ceti `ContRepresentation.exists_isUnitary_congr`, `ContRepresentation.schur_orthogonality_self`
 and `ContRepresentation.schur_orthogonality`; native finite-kernel RN and disintegration.
 The order is ordered pair transforms → effective-support normalization →

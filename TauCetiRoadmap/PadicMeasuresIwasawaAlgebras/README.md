@@ -2918,7 +2918,7 @@ number of blocks Λ/(π^a), whereas that of M_cycl is the sum of their exponents
 ### Dependencies
 
 PadicFunctionalAnalysis §5.3, clause 4, and §3.4, clause 4 for the measure comparison in the
-coordinate; NewtonPolygons §6.3, clause 3 for preparation; the
+coordinate; Tau Ceti `PowerSeries.exists_pow_mul_distinguished_mul_unit` for preparation; the
 Galois-orbit decomposition of §4.6 evaluates through Mathlib's `MonoidAlgebra.lift` and does not
 depend on §6.1 (Layer 6 consumes Layer 4's character idempotents, not the other way round). Mathlib:
 `Module.Dual`, `LocalizedModule`, `Module.IsReflexive`, `Module.IsReflexive.to_isTorsionFree`,

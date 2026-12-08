@@ -198,7 +198,7 @@ Prove they are self-adjoint and strongly commute through the two marginal PVMs, 
 
 Develop closedness, scalar multiplication, adjoints, resolvents, restrictions to reducing subspaces (Tau Ceti's `LinearPMap.IsReducing`, with self-adjoint reduced parts by `LinearPMap.IsReducing.isSelfAdjoint_restrict`), kernels, eigenspaces, and the polar decomposition of a closed normal operator, specializing VNA V10's general polar decomposition. Identify V10's `|T|=(T*T)^(1/2)` with the UO-A01 spectral square root by uniqueness of positive square roots and equality of their actual domains; then prove the normal-operator domain equalities. Prove the closed symmetric normal criterion: a closed symmetric operator is normal exactly when it is self-adjoint (normality as in Teschl (2009), p.91, after (3.27); the polar decomposition of a closed operator as in Teschl Problem 3.11, p.99).
 
-*Needs:* HilbertModules H6 closed adjoints; VonNeumannAlgebras V10 polar decomposition; §1.1–§1.3 for the square-root comparison.
+*Needs:* HilbertModules H6 closed adjoints; VonNeumannAlgebras Layer 10 polar decomposition; §1.1–§1.3 for the square-root comparison.
 
 **API.**
 
@@ -216,7 +216,7 @@ Develop closedness, scalar multiplication, adjoints, resolvents, restrictions to
 
 Construct the normalized PVM on `ℂ`, prove the square-integrability domain and the spectral integral theorem, and derive the real/imaginary marginal PVMs. The scalar control measures and cyclic multiplication models consume V10. The headline `existsUnique_projValMeasure_of_normal` states that a closed densely defined N with `dom N*=dom N` and `‖Nx‖=‖N*x‖` there has exactly one normalized PVM `P_N` on `ℂ` (a `TauCeti.ProjValMeasure ℂ H`) with `dom N={x : ∫|z|² dμ_N^x<∞}` and `⟪y,Nx⟫=∫ z dμ_(y,x)` for the polarized measures; by §1.1 this says `N=z[P_N]`.
 
-*Needs:* §2.1; §1.1–§1.3 on `X=ℂ`; VonNeumannAlgebras V10 cyclic models.
+*Needs:* §2.1; §1.1–§1.3 on `X=ℂ`; VonNeumannAlgebras Layer 10 cyclic models.
 
 ### 2.3 Strong commutation (UO-B03)
 
@@ -287,7 +287,7 @@ Compute the integral cellular chain complex `ℤ⁸ → ℤ¹⁶ → ℤ²` of t
 
 For a finite family of pairwise strongly commuting self-adjoint operators, construct the unique joint PVM on `ℝⁿ` with each `P_{A_j}` as a marginal (the pairwise statement is Teschl (2009), Problem 4.2, p.117; the joint measure is constructed here). Strong commutation is Teschl's (4.24), p.117: resolvents commute at one nonreal parameter of each operator and at its conjugate. Commuting resolvents `R_{A_j}(i)R_{A_k}(i)=R_{A_k}(i)R_{A_j}(i)` for all j,k suffice, because `R_{A_j}(i)` is normal with adjoint `R_{A_j}(−i)` and Fuglede's theorem moves the commutation to the conjugate parameter. The headline `existsUnique_jointProjValMeasure` states, under that hypothesis, that there is exactly one normalized PVM P on `ℝⁿ` (a `TauCeti.ProjValMeasure (Fin n → ℝ) H`) with `dom A_j={x : ∫|t_j|² dμˣ<∞}` and `⟪y,A_j x⟫=∫ t_j dμ_(y,x)` for every j; by §1.1 this says `A_j=t_j[P]`, and the marginals of P are the `P_{A_j}`. For n=0 the space `ℝ⁰` is a point and P is its unique PVM. Integrate coordinate and Borel functions with their full domains. Prove joint spectral subspaces reduce every coordinate operator and give the common spectral-cut core.
 
-*Needs:* §1.1–§1.3 and §2.3; scalar measure extension and polarization; VonNeumannAlgebras V2 bounded projections.
+*Needs:* §1.1–§1.3 and §2.3; scalar measure extension and polarization; VonNeumannAlgebras Layer 2 bounded projections.
 
 **API.**
 
@@ -368,7 +368,7 @@ For every self-adjoint `A`, split H into the mutually orthogonal reducing subspa
 
 For the spectral types, prove explicitly `H_pp=closure(span(⋃_λ ker(A−λ)))`. The closure of the union alone is not `H_pp`: diag(0,1) on ℂ² has two closed eigenspace axes whose union omits (1,1). Use the singleton-projection expansion of each pure-point vector for the closed span. Prove `σ(A_pp)=closure(σ_p(A))` and `σ(A)=σ(A_pp)∪σ(A_ac)∪σ(A_sc)`, with empty restriction spaces contributing empty spectra; these restriction spectra can overlap. The inclusion `σ_c(A)⊆σ(A_ac)∪σ(A_sc)` is false: the rational diagonal of the Worked examples has H_pp=H, H_ac=H_sc=0 and σ_c(A)=ℝ\ℚ. Topological continuous spectrum is not the spectrum of the continuous-measure summands. A vector-dependent scalar-measure partition does not by itself give a global PVM value for a type projection; apply the existing finite-control-measure qualification and arbitrary-H construction above.
 
-*Needs:* §1.1 and §3.1; Tau Ceti's `TauCeti.ProjValMeasure`; SelfAdjointSpectralTheory SA-E06 and SA-E07; Mathlib positive Lebesgue decomposition; VonNeumannAlgebras V2 orthogonal projection calculus.
+*Needs:* §1.1 and §3.1; Tau Ceti's `TauCeti.ProjValMeasure`; SelfAdjointSpectralTheory SA-E06 and SA-E07; Mathlib positive Lebesgue decomposition; VonNeumannAlgebras Layer 2 orthogonal projection calculus.
 
 **API.**
 
@@ -511,7 +511,7 @@ Make the notion of a boundary value precise using D04's existing Hilbert quotien
 
 For `S=−i d/dx` on `L²(0,∞)` with domain `H₀¹(0,∞)`, prove the deficiency indices are `(1,0)`, no self-adjoint extension exists, and the spectrum is the closed lower half-plane (Teschl (2009), Problem 2.27, p.84, in the `+i` sign). For the same expression on `L²(0,1)` with minimal domain `H₀¹(0,1)`, consume HilbertModules H7's deficiency indices `(1,1)` and its parametrization of the self-adjoint extensions `D_λ`, `λ∈𝕋`, by `α₊=λα₋`; do not prove them again. Prove here that, for the positive normalized deficiency vectors `φ₊=Ce·e^{−x}` spanning `ker(S*−i)` and `φ₋=Ce^{x}` spanning `ker(S*+i)`, `C=√(2/(e²−1))`, the domain of `D_λ` is `{u∈H¹(0,1) : u(1)=e^{iθ}u(0)}` with `e^{iθ}=(λ+e)/(1+eλ)`: the vector `λφ₊+φ₋` has `u(0)=C(1+eλ)≠0` and `u(1)=C(λ+e)`, and both domains contain `H₀¹(0,1)` with codimension one in `H¹(0,1)`. The map `λ↦(λ+e)/(1+eλ)` is a bijection of the unit circle. Prove that the spectrum of the realization with `u(1)=e^{iθ}u(0)` is `{θ+2πk:k∈ℤ}`, the eigenfunctions being `e^{i(θ+2πk)x}`. At `λ=1` the condition is periodic, `θ=0`, and the spectrum `2πℤ` is `−i` times V10's spectrum `2πiℤ` for `Tf=f′` with periodic domain; at `λ=−1` it is antiperiodic, with spectrum `π+2πℤ`. Compute the minimal/maximal adjoints and the resolvents on their actual domains; consume V10’s interval derivative calculations after multiplying the expression by `−i`. These generic examples exercise the H6 classification through H7's interval example; the split-line derivative and the endpoint-zero interval derivative of the Worked examples are further acceptance cases, with their domains stated exactly.
 
-*Needs:* §4.1, §4.3 and §4.5; HilbertModules H7 interval example (indices and `D_λ`); VonNeumannAlgebras V10 interval derivatives; PDE H¹ traces and weak ODEs.
+*Needs:* §4.1, §4.3 and §4.5; HilbertModules H7 interval example (indices and `D_λ`); VonNeumannAlgebras Layer 10 interval derivatives; PDE H¹ traces and weak ODEs.
 
 ### 4.7 Closed forms and the Friedrichs extension (UO-D06)
 
@@ -869,7 +869,7 @@ For closed densely defined operators A and B, construct the closure of the algeb
 
 For analytic independent factor vectors the binomial norm-series estimate bounds the tensor-sum analytic series by the product of the two factor series at a radius below both. Finite elementary-tensor sums retain a common smaller radius. This proves the analytic-vector tensor lemma. Its later arbitrary factor graph-core domain instead uses the existing independent polynomial/power-core adapter with degree1 in each factor and F02's full joint(s+t)-moment closure. No analytic premise on every Coulomb C_c∞ vector is inferred. Transport the resulting core by the stated coordinate unitary. These are adapters on the existing tensor carrier and factor-core theorem.
 
-*Needs:* HilbertModules H6 closed graphs; VonNeumannAlgebras V2 completed Hilbert tensors and V2.RectangularL2; VonNeumannAlgebras V10.ClosedOperators polar decomposition for the general adjoint identity.
+*Needs:* HilbertModules H6 closed graphs; VonNeumannAlgebras Layer 2 completed Hilbert tensors and §V2.RectangularL2; VonNeumannAlgebras V10.ClosedOperators polar decomposition for the general adjoint identity.
 
 **API.**
 
@@ -915,7 +915,7 @@ Prove the core statement by rectangular joint spectral cutoffs, finite elementar
 
 If A and B are essentially self-adjoint on invariant analytic-vector cores, prove the algebraic tensor core consists of joint analytic vectors for the sum under explicit growth bounds; conclude essential self-adjointness of the tensor sum by the single-operator analytic-vector theorem (Nelson (1959), Lemma 5.1, as in §5.3) and identify its closure with UO-F02 (Teschl (2009), Theorem 4.14, p.121). Cover finite direct sums and tensor powers.
 
-*Needs:* §5.2–§5.3; §6.1–§6.2; elementary-tensor density from VonNeumannAlgebras V2.
+*Needs:* §5.2–§5.3; §6.1–§6.2; elementary-tensor density from VonNeumannAlgebras Layer 2.
 
 ### Examples
 
