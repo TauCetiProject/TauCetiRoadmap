@@ -1376,7 +1376,7 @@ ResolutionOfSingularitiesCharacteristicZero §7.7; SchemeAndStackFoundations §�
   proper models produced by 6.1 and 6.2, which are strictly semistable by 5.2.
 - Skeleta of semistable models after base change, an extension of NormalizedLinksAndModelFunctions in its own
   direction, use 3.1, 3.2, 5.3 and 6.1.
-- Compactifications of moduli of higher-dimensional varieties (Kollár–Nicaise–Xu) use 6.2 and 8.3–8.5.
+- Compactifications of moduli of higher-dimensional varieties (Kollár–Nicaise–Xu) use 5.4, 6.1 and 6.2.
 
 ## Scope and ownership
 
@@ -1403,7 +1403,9 @@ Owned elsewhere and cited:
 - ConeComplexesAndSubdivisions owns cone complexes, morphisms, subdivisions, lattice alterations, convex functions,
   projective, star, barycentric and regular subdivisions, lattice polytopal complexes, canonical refinements and the
   Knudsen–Mumford–Waterman theorem for complexes, including its semistable form over the half-line (§11.2), which
-  1.2 extends to horizontal rays and to all multiples.
+  1.2 extends to horizontal rays and to all multiples. Over a base of dimension at least two, the combinatorial
+  semistable reduction is stated here only in relative dimension at most three (2.3); the general statement
+  (Abramovich–Karu, Conjecture 8.4; Adiprasito–Liu–Temkin, Theorem 2.7) is stated by neither roadmap.
 - CrystallineCohomology CR.5:log-algebra.1–4 owns monoids, log structures, charts, strict, integral and Kummer
   morphisms, fine saturated fibre products, log smoothness, Kato's chart criterion and log regularity; saturated
   morphisms are asked of CR.5:log-algebra.2 (below).
