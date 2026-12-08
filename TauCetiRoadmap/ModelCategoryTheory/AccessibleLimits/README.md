@@ -59,7 +59,7 @@ within that section — and a single labeled statement, cited as `§2.1.1` here 
 - **Chains.** For an infinite cardinal `λ`, a λ-indexed chain in `C` is a functor `λ.ord.ToType ⥤ C`. The
   standing hypothesis of Layers 1–5, written `(κ, λ)`, is: `κ` regular, `λ < κ` infinite, the categories
   are κ-accessible and have colimits of λ-indexed chains, and the functors preserve κ-filtered colimits
-  and colimits of λ-indexed chains. (Pos, §3, p. 7.) So `κ` is uncountable.
+  and colimits of λ-indexed chains.
   Check: for `κ = ℵ₁`, `λ = ℵ₀` the hypothesis on a functor says it preserves ℵ₁-filtered colimits and
   sequential colimits; `X ↦ X^ℕ` on sets satisfies the first and fails the second.
 - **Which functor preserves presentable objects.** In an inserter or an equifier of `F, G : K ⥤ L` only
@@ -365,14 +365,6 @@ applied to the finite family of functors, gives `κ` sharply above `λ` for whic
 *Needs:* §1.1.2, §1.2.4, §2.1.4, §3.1.1, §5.2.1, §5.2.2; Mathlib
 `IsCardinalAccessibleCategory.uniformization_of_small`, `Cardinal.SharplyLT`.
 
-**6.1.2.** Prove: for a κ-small 2-category `Γ` and a 2-functor from `Γ` to κ-accessible categories with
-colimits of λ-indexed chains and functors preserving κ-filtered colimits and those chains, the oplax
-limit is κ-accessible with κ-presentable objects detected componentwise; if the functors preserve
-κ-presentable objects, the same holds for the lax limit and the pseudolimit. (Pos, Thms 8.1–8.3,
-pp. 24–26.)
-
-*Needs:* §1.2.5, §2.1.5, §3.1.2.
-
 ### 6.2 Preimages of accessibly embedded subcategories
 
 **6.2.1.** Prove: let `F : K ⥤ M` be an accessible functor between accessible categories and `P` a replete
@@ -531,8 +523,8 @@ None.
 - **Pos.** Leonid Positselski, *Notes on limits of accessible categories*, arXiv:2310.16773,
   [arXiv](https://arxiv.org/abs/2310.16773). Statement numbers and pages are those of the arXiv version.
   Prop. 1.2 (p. 6); Prop. 2.1 (p. 7); Thm 3.1, Prop. 3.2, Rem. 3.3 (pp. 7–9); Thm 4.1, Props 4.2–4.4,
-  Lemma 4.5, Rem. 4.6 (pp. 9–17); Cor. 5.1, Rem. 5.2 (pp. 17–19); Thm 6.1 (p. 19); Thms 8.1–8.3
-  (pp. 24–26); Cor. 9.2, Rem. 9.3 (p. 28).
+  Lemma 4.5, Rem. 4.6 (pp. 9–17); Cor. 5.1, Rem. 5.2 (pp. 17–19); Thm 6.1 (p. 19); Cor. 9.2,
+  Rem. 9.3 (p. 28).
 - **AR.** Jiří Adámek and Jiří Rosický, *Locally presentable and accessible categories*, London Math.
   Soc. Lecture Note Series 189, Cambridge University Press, 1994. Cor. 1.28 (completeness), Thm 1.66
   (adjoint functor theorem), Cor. 2.47, Rem. 2.50, Thm 2.78; cited by locator only.
