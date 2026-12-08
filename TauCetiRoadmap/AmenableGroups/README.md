@@ -914,9 +914,9 @@ convolution integrand is the pointwise formula of §7.3 and its orbit-integral m
 
 ### 7.1 Haar L∞ and the comparison with UCB
 
-`L∞(G, μ)` is `MeasureTheory.Lp ℝ ∞ μ`, with the constant class `TauCeti.linftyOne`. Left
+`L∞(G, μ)` is `MeasureTheory.Lp ℝ ∞ μ`, with the constant class `1`. Left
 translation `MeasureTheory.Lp.leftTranslation μ ∞ ℝ g` is a linear isometry, positive
-(`MeasureTheory.Lp.leftTranslation_mono`) and unital (`MeasureTheory.Lp.leftTranslation_linftyOne`).
+(`MeasureTheory.Lp.leftTranslation_mono`) and unital (`MeasureTheory.Lp.leftTranslation_one`).
 Taking classes, `BoundedContinuousFunction.toLpTop μ ℝ`, maps `UCB(G)` to `L∞(G, μ)` positively
 (`BoundedContinuousFunction.toLpTop_mono`), unitally (`BoundedContinuousFunction.toLpTop_one`) and
 equivariantly (`MeasureTheory.Lp.leftTranslation_toLpTop`); because a Haar measure is positive on
@@ -1049,7 +1049,7 @@ which does not depend on representatives (`MeasureTheory.Lp.convolutionUCB_apply
   (`MeasureTheory.Lp.convolutionUCBL`).
 - Positivity for `h ≥ 0` (`MeasureTheory.Lp.convolutionUCB_nonneg`,
   `MeasureTheory.Lp.convolutionUCB_mono`) and `C_h 1 = (∫ h) 1`
-  (`MeasureTheory.Lp.convolutionUCB_linftyOne`).
+  (`MeasureTheory.Lp.convolutionUCB_one`).
 - Mixed associativity `C_(h ⋆ k) φ = C_h (C_k φ)`, with `C_k φ` viewed in `L∞` through `toLpTop`
   (`MeasureTheory.Lp.convolutionUCB_convolutionL`).
 - Translation: `C_(L_g h) φ = L_g (C_h φ)` (`MeasureTheory.Lp.convolutionUCB_leftTranslation_apply`)
@@ -1667,7 +1667,7 @@ recorded in the sections above.
   `GroupTheory/Amenable/Abelian.lean`: `TauCeti.Amenable.of_commGroup` (Layer 6).
 - `MeasureTheory/Function/Lp/One.lean`, `LeftTranslation.lean`, `RightTranslation.lean`,
   `BoundedContinuous.lean`, `GroupConvolution.lean`, `Indicator.lean`, `AddContent.lean`,
-  `AbsolutelyContinuous.lean` and `Restriction.lean`: `TauCeti.linftyOne`,
+  `AbsolutelyContinuous.lean` and `Restriction.lean`: the constant class `1`,
   `PositiveLinearMap.continuous_lpTop`, `MeasureTheory.Lp.leftTranslation`,
   `MeasureTheory.Lp.rightTranslation`, `BoundedContinuousFunction.toLpTop`,
   `MeasureTheory.Lp.convolutionL`, `TauCeti.linftyIndicator`,

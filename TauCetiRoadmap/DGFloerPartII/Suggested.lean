@@ -48,9 +48,9 @@ Stated here:
   and the unit quaternions;
 * Theorem G, Theorem 7.1 of the source (README 4.6), on the carriers of Theorem B, with the
   embedded sphere and the transverse submanifold given by Tau Ceti's `TauCeti.SmoothEmbedding`,
-  transversality by their tangent ranges `TauCeti.SmoothEmbedding.tangentRange`, and the
+  transversality by their tangent ranges `Manifold.IsImmersion.tangentRange`, and the
   triviality of the normal bundle by a linear Mathlib `Bundle.Trivialization` over the whole
-  submanifold of Tau Ceti's intrinsic normal bundle `TauCeti.SmoothEmbedding.NormalSpace`.
+  submanifold of Tau Ceti's intrinsic normal bundle `Manifold.IsImmersion.NormalSpace`.
 
 Not statable at the pins, and stated in the README only:
 
@@ -323,13 +323,13 @@ theorem hasContractibleAlmostExistence_of_knottedSphere {E Q F' Y S : Type}
     (y : SmoothEmbedding 𝓘(ℝ, F') 𝓘(ℝ, E) ∞ Y Q)
     (a : Metric.sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) (b : Y)
     (hab : Set.range s ∩ Set.range y = {y b}) (has : s a = y b)
-    (htr : (s.tangentRange a (WithTop.coe_ne_zero.2 ENat.top_ne_zero) : Submodule ℝ E) ⊔
-      (y.tangentRange b (WithTop.coe_ne_zero.2 ENat.top_ne_zero) : Submodule ℝ E) = ⊤)
+    (htr : (s.isImmersion.tangentRange a (WithTop.coe_ne_zero.2 ENat.top_ne_zero) : Submodule ℝ E) ⊔
+      (y.isImmersion.tangentRange b (WithTop.coe_ne_zero.2 ENat.top_ne_zero) : Submodule ℝ E) = ⊤)
     (hY : PathConnectedSpace Y ∧
       ∀ i : ℕ, i + 1 ≤ (if Even k then 2 * k - 2 else k - 1) → Subsingleton (π_ (i + 1) Y b))
     (htriv : ∃ e : Trivialization (EuclideanSpace ℝ (Fin k))
           (TotalSpace.proj : TotalSpace (EuclideanSpace ℝ (Fin k))
-            (fun x ↦ y.NormalSpace x (WithTop.coe_ne_zero.2 ENat.top_ne_zero)) → Y),
+            (fun x ↦ y.isImmersion.NormalSpace x (WithTop.coe_ne_zero.2 ENat.top_ne_zero)) → Y),
         e.IsLinear ℝ ∧ e.baseSet = Set.univ)
     [TopologicalSpace S] [T2Space S] [ChartedSpace F' S] [IsManifold 𝓘(ℝ, F') ∞ S]
     [CompactSpace S] (oS : HomologicalOrientation S F' (Module.finrank ℝ F'))

@@ -696,8 +696,8 @@ end TauCetiRoadmap.ConvexAnalysisAndDuality
 #check @TauCeti.IsCyclicallyMonotone
 #check @TauCeti.pairingCost
 #check @TauCeti.isCyclicallyMonotone_pairingCost_iff_exists_fenchelConjugate
-#check @TauCeti.contDiff_fenchelConjugate_toReal_of_superlinear
-#check @TauCeti.mem_subdifferential_iff_eq_gradient_fenchelConjugate_of_superlinear
+#check @StrictConvexOn.contDiff_legendreTransformToReal_of_superlinear
+#check @StrictConvexOn.mem_subdifferential_iff_eq_gradient_legendreTransformToReal_of_superlinear
 #check @TauCeti.convexOn_of_hasFDerivAt_gradient
 #check @TauCeti.isCompact_toWeakSpace_of_isClosed_of_convex_of_isBounded
 #check @TauCeti.recessionConstant

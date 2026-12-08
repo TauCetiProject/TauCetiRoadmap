@@ -1231,8 +1231,8 @@ Every result that is not listed in a layer belongs to the
   `ConvexOn.ae_differentiableAt_of_mem_interior` (`TauCeti/Analysis/Calculus/Rademacher.lean`),
   `ConvexOn.ae_existsUnique_isPositive_isLittleO` (`TauCeti/Analysis/Convex/Alexandrov.lean`).
 - **Strong convexity and superlinear conjugates:** `StrongConvexOn.add_add_le_of_hasFDerivWithinAt`
-  (`TauCeti/Analysis/Convex/Strong.lean`), `contDiff_fenchelConjugate_toReal_of_superlinear` and
-  `mem_subdifferential_iff_eq_gradient_fenchelConjugate_of_superlinear`
+  (`TauCeti/Analysis/Convex/Strong.lean`), `StrictConvexOn.contDiff_legendreTransformToReal_of_superlinear` and
+  `StrictConvexOn.mem_subdifferential_iff_eq_gradient_legendreTransformToReal_of_superlinear`
   (`TauCeti/Analysis/Convex/Superlinear.lean`).
 - **Cyclic monotonicity** (`TauCeti/MeasureTheory/OptimalTransport/CTransform/Rockafellar.lean`
   and its imports): `TauCeti.IsCyclicallyMonotone`, `TauCeti.pairingCost` (the cost

@@ -18,14 +18,14 @@ morphism of ringed spaces is a continuous map `f` of `TopCat` with sheaves of co
 both sides and a morphism `φ` of sheaves of rings from the target's structure sheaf to the
 pushforward of the source's; its module pullback is Mathlib's `SheafOfModules.pullback φ` with Tau
 Ceti's oplax monoidal structure `TauCeti.SheafOfModules.pullbackOplaxMonoidal`, and its power
-comparisons are Tau Ceti's `TauCeti.SheafOfModules.pullbackSymmetricPowerComparison` and
-`TauCeti.SheafOfModules.pullbackExteriorPowerComparison`. A morphism of schemes `f` is the
+comparisons are Tau Ceti's `SheafOfModules.pullbackSymmetricPowerComparison` and
+`SheafOfModules.pullbackExteriorPowerComparison`. A morphism of schemes `f` is the
 instance `f.base`, `f.toRingCatSheafHom`, at which these are definitionally Tau Ceti's scheme-level
 `Scheme.Modules.pullback f` and its comparisons. The existence of the left adjoint,
 `(SheafOfModules.pushforward φ).IsRightAdjoint`, is carried as an instance argument: it holds for
 every such `φ` by Mathlib's construction of `SheafOfModules.pullback`, but instance search does not
 find it for a general continuous map. On schemes the internal-Hom base-change comparison is Tau
-Ceti's `pullbackIhomComparison`, and the determinant and Picard group are Tau Ceti's
+Ceti's `CategoryTheory.Functor.ihomComparison`, and the determinant and Picard group are Tau Ceti's
 `FiniteLocallyFreeSheaf.det` and `LineBundleClass`.
 
 The names `isFiniteLocallyFree`, `FiniteLocallyFreeSheaf`, `isFiniteLocallyFreeOfRank` and
@@ -114,13 +114,13 @@ theorem pullback_tensor_isIso {X Y : TopCat.{u}} (f : Y ⟶ X)
 /-- Along a flat morphism of schemes `f : X ⟶ Y`, the canonical comparison
 `f^* Hom(M, N) → Hom(f^* M, f^* N)` is an isomorphism for every finitely presented `M` and every
 `𝒪_Y`-module `N`, quasi-coherent or not (Stacks Project, Tag 0C6I). Tau Ceti proves this for a
-quasi-coherent target (`Scheme.Hom.isIso_pullbackIhomComparison_app`), and for a finite locally free
-source and every target and morphism (`FiniteLocallyFreeSheaf.isIso_pullbackIhomComparison`). The
+quasi-coherent target (`Scheme.Hom.isIso_pullback_ihomComparison_app`), and for a finite locally free
+source and every target and morphism (`FiniteLocallyFreeSheaf.isIso_pullback_ihomComparison`). The
 comparison is built on the quasi-coherence of `M`, which finite presentation implies; it is carried
 as an instance argument because instance search does not derive it on `Y.Modules`. -/
 theorem isIso_pullbackIhomComparison_app_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
     (M N : Y.Modules) [M.IsFinitePresentation] [M.IsQuasicoherent] :
-    IsIso ((pullbackIhomComparison M f).app N) := by
+    IsIso (((Scheme.Modules.pullback f).ihomComparison M).app N) := by
   sorry
 
 /-! ## Layer 3: symmetric and exterior powers, determinant -/
@@ -139,7 +139,7 @@ theorem symmetricPower_pullback_isIso {X Y : TopCat.{u}} (f : X ⟶ Y)
       ((Opens.map f).sheafPushforwardContinuous RingCat.{u} _ _).obj
         (TauCeti.SheafOfModules.ringCatSheaf 𝒪X))
     [(SheafOfModules.pushforward.{u} φ).IsRightAdjoint] (n : ℕ) :
-    IsIso (TauCeti.SheafOfModules.pullbackSymmetricPowerComparison
+    IsIso (SheafOfModules.pullbackSymmetricPowerComparison
       (SheafOfModules.pullbackPushforwardAdjunction.{u} φ) n) := by
   sorry
 
@@ -157,7 +157,7 @@ theorem exteriorPower_pullback_isIso {X Y : TopCat.{u}} (f : X ⟶ Y)
       ((Opens.map f).sheafPushforwardContinuous RingCat.{u} _ _).obj
         (TauCeti.SheafOfModules.ringCatSheaf 𝒪X))
     [(SheafOfModules.pushforward.{u} φ).IsRightAdjoint] (n : ℕ) :
-    IsIso (TauCeti.SheafOfModules.pullbackExteriorPowerComparison
+    IsIso (SheafOfModules.pullbackExteriorPowerComparison
       (SheafOfModules.pullbackPushforwardAdjunction.{u} φ) n) := by
   sorry
 

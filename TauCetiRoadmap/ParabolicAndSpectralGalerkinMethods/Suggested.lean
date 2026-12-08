@@ -549,7 +549,7 @@ theorem bernstein_fourierPoly (N : ℕ) (c : ℤ → ℂ) (m : ℕ) :
 /-- **Maximum-norm truncation error** (README 5.2), with the constant `2 / (2m - 1)`. -/
 theorem norm_sub_truncation_sq_le (u : C(AddCircle (2 * π), ℂ)) {m : ℝ} (hm : 1 / 2 < m)
     {N : ℕ} (hN : 1 ≤ N) (x : AddCircle (2 * π)) :
-    ‖u x - ∑ k ∈ Finset.Icc (-(N : ℤ)) N, fourierCoeff u k • fourier k x‖ₑ ^ 2 ≤
+    ‖u x - ∑ k ∈ Finset.Icc (-(N : ℤ)) N, fourierCoeff u k • AddCircle.fourier k x‖ₑ ^ 2 ≤
       ENNReal.ofReal (2 / (2 * m - 1) * (N : ℝ) ^ (1 - 2 * m)) *
         ∑' k : ℤ, ENNReal.ofReal (|(k : ℝ)| ^ (2 * m)) * ‖fourierCoeff u k‖ₑ ^ 2 := sorry
 
@@ -560,13 +560,13 @@ def trigNode (N j : ℕ) : AddCircle (2 * π) := ((π * j / N : ℝ) : AddCircle
 
 /-- The discrete Fourier coefficient `(2N)⁻¹ ∑_{j<2N} u(x_j) e^{-ikx_j}`. -/
 def discreteCoeff (N : ℕ) (u : AddCircle (2 * π) → ℂ) (k : ℤ) : ℂ :=
-  (2 * N : ℂ)⁻¹ * ∑ j ∈ Finset.range (2 * N), u (trigNode N j) * fourier (-k) (trigNode N j)
+  (2 * N : ℂ)⁻¹ * ∑ j ∈ Finset.range (2 * N), u (trigNode N j) * AddCircle.fourier (-k) (trigNode N j)
 
 /-- The trigonometric interpolant on `2N` equispaced nodes, with the coefficients at `k = ±N`
 halved. -/
 def trigInterpolant (N : ℕ) (u : AddCircle (2 * π) → ℂ) (x : AddCircle (2 * π)) : ℂ :=
   ∑ k ∈ Finset.Icc (-(N : ℤ)) N,
-    (discreteCoeff N u k / (if |k| = N then 2 else 1)) * fourier k x
+    (discreteCoeff N u k / (if |k| = N then 2 else 1)) * AddCircle.fourier k x
 
 /-- **The interpolant interpolates** (README 5.3). -/
 theorem trigInterpolant_trigNode {N : ℕ} (hN : 1 ≤ N) (u : AddCircle (2 * π) → ℂ) {j : ℕ}
@@ -742,10 +742,10 @@ end LegendreGalerkin
 #check @TauCeti.PDE.IsWeakSolutionDirichlet
 #check @TauCeti.PDE.existsUnique_galerkinSolution
 #check @MeasureTheory.memLp_top_const
-#check @fourierBasis
+#check @AddCircle.fourierBasis
 #check @fourierBasis_repr
 #check @fourierCoeff
-#check @fourier
+#check @AddCircle.fourier
 #check @AddCircle.haarAddCircle
 #check @hasSum_sq_fourierCoeff
 #check @has_pointwise_sum_fourier_series_of_summable

@@ -124,8 +124,8 @@ algebra on quasi-compact quasi-separated schemes over `X`. The layers are indepe
   map `𝒪_{Y,f(x)} → 𝒪_{X,x}` induced by `φ` is flat (Stacks Project, Tag 02N3); for schemes this is
   Mathlib's `AlgebraicGeometry.Flat`.
 - For a morphism of ringed spaces `f : X → Y`, the power comparisons are Tau Ceti's
-  `TauCeti.SheafOfModules.pullbackSymmetricPowerComparison` and
-  `TauCeti.SheafOfModules.pullbackExteriorPowerComparison` for the adjunction
+  `SheafOfModules.pullbackSymmetricPowerComparison` and
+  `SheafOfModules.pullbackExteriorPowerComparison` for the adjunction
   `SheafOfModules.pullbackPushforwardAdjunction φ`; for schemes they are
   `Scheme.Modules.pullbackSymmetricPowerComparison f n` and
   `Scheme.Modules.pullbackExteriorPowerComparison f n`. They run from `Symⁿ_Y ⋙ f^*` to
@@ -324,7 +324,7 @@ comparison `c_{M,N} : f^* Hom(M, N) → Hom(f^* M, f^* N)` as the curry of
 `f^*(ev) ∘ δ⁻¹ : f^* M ⊗ f^* Hom(M, N) → f^* N`, where `ev : M ⊗ Hom(M, N) → N` is evaluation and
 `δ` is the tensor comparison of §1.2 at `(M, Hom(M, N))`; prove that it is natural in `M` and `N`
 and compatible with `SheafOfModules.pullbackComp`. On a scheme with `M` quasi-coherent, `c_{M,N}`
-is Tau Ceti's `(pullbackIhomComparison M f).app N` (`pullbackIhomComparison_app_eq_curry`). Prove
+is Tau Ceti's `((Scheme.Modules.pullback f).ihomComparison M).app N` (`CategoryTheory.Functor.ihomComparison_app_eq_curry`). Prove
 that `c_{M,N}` is an isomorphism when `f` is flat and `M` is finitely presented, for every `N`
 (Stacks Project, Tag 0C6I). Route (the stalk proof of Tag 0C6I): `f^* M` is finitely presented
 by the first statement of this section; at `x ∈ X`, §1.1 and `SheafOfModules.ihomStalkEquiv`
@@ -337,25 +337,25 @@ bijective for the flat `𝒪_{Y,f(x)} → 𝒪_{X,x}` and the finitely presented
 
 Prove `isIso_pullbackIhomComparison_app_of_flat`: for a flat morphism of schemes `f : X ⟶ Y`, a
 finitely presented `M : Y.Modules` and an arbitrary `N : Y.Modules`, the pinned comparison
-`(pullbackIhomComparison M f).app N` is an isomorphism. Tau Ceti's
-`Scheme.Hom.isIso_pullbackIhomComparison_app` proves this for quasi-coherent `N`. The statement
+`((Scheme.Modules.pullback f).ihomComparison M).app N` is an isomorphism. Tau Ceti's
+`Scheme.Hom.isIso_pullback_ihomComparison_app` proves this for quasi-coherent `N`. The statement
 carries `M`'s quasi-coherence, which finite presentation implies, because the pinned comparison is
 built on it. It is the ringed-space theorem at `f.base`, `f.toRingCatSheafHom`, through
-`pullbackIhomComparison_app_eq_curry`. A second route stays on schemes: invertibility is checked on
+`CategoryTheory.Functor.ihomComparison_app_eq_curry`. A second route stays on schemes: invertibility is checked on
 the preimages of an open cover of `Y` (`Scheme.Modules.isIso_iff_of_isOpenCover`), and the
-comparison restricts to opens (`Scheme.Opens.isIso_pullbackIhomComparison_app`,
-`Scheme.Hom.isIso_pullbackIhomComparison_app_comp_iff`); over an open on which `M` has a
+comparison restricts to opens (`Scheme.Opens.isIso_pullback_ihomComparison_app`,
+`Scheme.Hom.isIso_pullback_ihomComparison_app_comp_iff`); over an open on which `M` has a
 presentation `𝒪^a → 𝒪^b → M → 0`, left exactness of `Hom(−, N)` gives
 `Hom(M, N) = ker(N^b → N^a)`, flat pullback preserves this kernel by §2.1, `f^* M` has the
 pulled-back presentation, and the comparisons for `𝒪^a` and `𝒪^b` are invertible by
-`isIso_pullbackIhomComparison_of_exactPairing`. *Needs:* §1.1 and §1.2 (the comparison and the
+`CategoryTheory.Functor.ihomComparison_isIso_of_exactPairing`. *Needs:* §1.1 and §1.2 (the comparison and the
 stalk route), the finite presentation of `f^* M` above (the stalk route), §2.1 (the scheme route
-only); Tau Ceti `SheafOfModules.ihomStalkEquiv`, `pullbackIhomComparison`,
-`pullbackIhomComparison_app_eq_curry`, `Scheme.Modules.isFinitePresentation_pullback` (the scheme
+only); Tau Ceti `SheafOfModules.ihomStalkEquiv`, `CategoryTheory.Functor.ihomComparison`,
+`CategoryTheory.Functor.ihomComparison_app_eq_curry`, `Scheme.Modules.isFinitePresentation_pullback` (the scheme
 route only), `Scheme.Modules.isIso_iff_of_isOpenCover`,
-`Scheme.Opens.isIso_pullbackIhomComparison_app`,
-`Scheme.Hom.isIso_pullbackIhomComparison_app_comp_iff`,
-`isIso_pullbackIhomComparison_of_exactPairing`; Mathlib `Module.FinitePresentation.isBaseChange_map`,
+`Scheme.Opens.isIso_pullback_ihomComparison_app`,
+`Scheme.Hom.isIso_pullback_ihomComparison_app_comp_iff`,
+`CategoryTheory.Functor.ihomComparison_isIso_of_exactPairing`; Mathlib `Module.FinitePresentation.isBaseChange_map`,
 `TopCat.Presheaf.isIso_iff_stalkFunctor_map_iso`, `AlgebraicGeometry.Flat`.
 
 - On schemes, with `M` quasi-coherent, the naturality of the comparison in `M` and `N` and its
@@ -406,8 +406,8 @@ and `∧ⁿ` commute with filtered colimits and with extension of scalars
 
 Prove `symmetricPower_pullback_isIso` and `exteriorPower_pullback_isIso`: for every morphism of
 ringed spaces `(f, φ) : X → Y` and `n : ℕ`, Tau Ceti's comparisons
-`TauCeti.SheafOfModules.pullbackSymmetricPowerComparison` and
-`TauCeti.SheafOfModules.pullbackExteriorPowerComparison` for the adjunction
+`SheafOfModules.pullbackSymmetricPowerComparison` and
+`SheafOfModules.pullbackExteriorPowerComparison` for the adjunction
 `SheafOfModules.pullbackPushforwardAdjunction φ`, natural maps `f^* Symⁿ(M) → Symⁿ(f^* M)` and
 `f^* ∧ⁿ(M) → ∧ⁿ(f^* M)`, are isomorphisms at every `𝒪_Y`-module `M` (Stacks Project, Tag 01CI).
 For a morphism of schemes they are `Scheme.Modules.pullbackSymmetricPowerComparison f n` and
@@ -422,8 +422,8 @@ degree zero the comparison is `SheafOfModules.pullbackObjUnitToUnit` under
 symmetric comparison carries `f^*` of `SheafOfModules.symmetricPowerMul` to
 `SheafOfModules.symmetricPowerMul` of `f^* M` through the strong monoidal structure of §1.2.
 *Needs:* §1.1 (the stalk route), §1.2 (the multiplicative compatibility only); Tau Ceti
-`TauCeti.SheafOfModules.pullbackSymmetricPowerComparison`,
-`TauCeti.SheafOfModules.pullbackExteriorPowerComparison`,
+`SheafOfModules.pullbackSymmetricPowerComparison`,
+`SheafOfModules.pullbackExteriorPowerComparison`,
 `PresheafOfModules.sheafificationStalkEquiv`, `IsBaseChange.symmetricPowerEquiv`,
 `IsBaseChange.exteriorPowerEquiv`, `SheafOfModules.symmetricPowerZeroIso`,
 `SheafOfModules.exteriorPowerZeroIso`, `SheafOfModules.symmetricPowerMul`; Mathlib
@@ -704,8 +704,8 @@ to `TauCeti/AlgebraicGeometry/`):
   (TensorProduct/Stalk.lean); stalks of internal Hom from a finitely presented source
   `SheafOfModules.ihomStalkEquiv` (InternalHom/FinitePresentation.lean); and the pullback
   comparisons of powers for any adjunction with pushforward,
-  `TauCeti.SheafOfModules.pullbackSymmetricPowerComparison` and
-  `TauCeti.SheafOfModules.pullbackExteriorPowerComparison` (SymmetricPower/Pullback.lean,
+  `SheafOfModules.pullbackSymmetricPowerComparison` and
+  `SheafOfModules.pullbackExteriorPowerComparison` (SymmetricPower/Pullback.lean,
   ExteriorPower/Pullback.lean);
 - the monoidal, symmetric and closed structures on `X.Modules` (Modules/TensorProduct.lean); the
   oplax monoidal pullback with invertible tensor comparison when one factor is quasi-coherent,
@@ -719,11 +719,11 @@ to `TauCeti/AlgebraicGeometry/`):
   (VectorBundle/Dual/Dualizable.lean);
 - quasi-coherence of internal Hom from a finitely presented source,
   `isQuasicoherent_ihom_of_isFinitePresentation` (Modules/InternalHom/Quasicoherent.lean); the
-  base-change comparison `pullbackIhomComparison` for a quasi-coherent source
+  base-change comparison `CategoryTheory.Functor.ihomComparison` for a quasi-coherent source
   (Modules/Pullback/InternalHom/Basic.lean); its invertibility for a finite locally free source
-  and any target and morphism, `FiniteLocallyFreeSheaf.isIso_pullbackIhomComparison`
+  and any target and morphism, `FiniteLocallyFreeSheaf.isIso_pullback_ihomComparison`
   (VectorBundle/InternalHom/Pullback.lean), and for a flat morphism, a finitely presented source
-  and a quasi-coherent target, `Scheme.Hom.isIso_pullbackIhomComparison_app`
+  and a quasi-coherent target, `Scheme.Hom.isIso_pullback_ihomComparison_app`
   (Modules/Pullback/InternalHom/Flat.lean); `Hom(E, 𝒪_X) ⊗ N ≅ Hom(E, N)` for locally free `E` of
   finite type, `Scheme.Modules.isIso_dualTensorIhom_of_isLocallyFree` (Modules/Dual.lean);
 - the ranks of powers of a finite locally free `E` at a point `x`, the simp lemmas
@@ -877,13 +877,13 @@ At Tau Ceti `2fd255d9`, besides the declarations listed under Scope and ownershi
   extension of powers `IsBaseChange.symmetricPowerEquiv` and `IsBaseChange.exteriorPowerEquiv`
   (TauCeti/LinearAlgebra/SymmetricAlgebra/Localization.lean,
   TauCeti/LinearAlgebra/ExteriorPower/Localization.lean);
-- internal Hom: `pullbackIhomComparison`, its description `pullbackIhomComparison_app_eq_curry` as
+- internal Hom: `CategoryTheory.Functor.ihomComparison`, its description `CategoryTheory.Functor.ihomComparison_app_eq_curry` as
   the curry of the pulled-back evaluation after the inverse tensor comparison, its invertibility for
-  a source with a quasi-coherent dual `isIso_pullbackIhomComparison_of_exactPairing`
+  a source with a quasi-coherent dual `CategoryTheory.Functor.ihomComparison_isIso_of_exactPairing`
   (TauCeti/AlgebraicGeometry/Modules/Pullback/InternalHom/Evaluation.lean),
-  `Scheme.Hom.isIso_pullbackIhomComparison_app` (…/InternalHom/Flat.lean), its restriction to opens
-  `Scheme.Opens.isIso_pullbackIhomComparison_app` (…/InternalHom/Restriction.lean) and its
-  composition criterion `Scheme.Hom.isIso_pullbackIhomComparison_app_comp_iff`
+  `Scheme.Hom.isIso_pullback_ihomComparison_app` (…/InternalHom/Flat.lean), its restriction to opens
+  `Scheme.Opens.isIso_pullback_ihomComparison_app` (…/InternalHom/Restriction.lean) and its
+  composition criterion `Scheme.Hom.isIso_pullback_ihomComparison_app_comp_iff`
   (…/InternalHom/Coherence.lean); finite presentation of a pullback
   `Scheme.Modules.isFinitePresentation_pullback`, through pullback read on slice sites
   `Scheme.Modules.pullbackOver` and its value `Scheme.Modules.pullbackOverObjIso` on `M.over V`
