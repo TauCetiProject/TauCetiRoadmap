@@ -274,15 +274,18 @@ every `c_β ∈ (A^× ∩ B) ∪ {0}`, and these truncations converge in the com
 `Σ_{|β| = e} c̄_β Y^β` of an admissible expansion of a nonzero `f` is nonzero, where
 `e = max{n : f ∈ mⁿ}`.
 
-*Needs:* Mathlib `IsRegularLocalRing`, `AdicCompletion`; Tau Ceti
-`TauCeti.IsRegularLocalRing.isDomain`, `TauCeti.IsRegularLocalRing.isRegular_of_ofList_eq_maximalIdeal`,
+*Needs:* Mathlib `IsRegularLocalRing`, `AdicCompletion`; GroebnerGeometry §4.2 (the associated graded
+ring `gr_I R` and its generator map from `(R/I)[Y₁, …, Y_s]` for a finite generating family of `I`);
+Tau Ceti `TauCeti.IsRegularLocalRing.isDomain`,
+`TauCeti.IsRegularLocalRing.isRegular_of_ofList_eq_maximalIdeal`,
 `TauCeti.IsRegularLocalRing.quotient_span_singleton`.
 
 **Checks.**
 - In `k[x, y]_{(x, y)}`, `y = 1·y` and `y = (1 + x)·y − 1·xy` are two admissible expansions of `y`;
   both have lowest-degree part `Y`.
 - Unit coefficients matter: `x² = x·x` has the expansion with coefficient `x` at the exponent
-  `(1, 0)`, which is not admissible, and its lowest-degree part would wrongly be `X` of degree one.
+  `(1, 0)`, which is not admissible: no exponent has degree `e = 2` and the coefficient `x` has
+  residue `0`, so the lowest-degree part of this expansion is `0`, although `x² ≠ 0`.
 
 ### 1.2 Monomial valuations
 
@@ -377,7 +380,7 @@ mixed-characteristic weights `(1, 1/2)` on `ℤ_{(p)}[y]_{(p, y)}`.
 Layer 0; Mathlib `IsRegularLocalRing`, `AddValuation`, `AdicCompletion`; Tau Ceti
 `TauCeti.IsRegularLocalRing.isDomain`, `TauCeti.IsRegularLocalRing.isRegular_of_ofList_eq_maximalIdeal`,
 `TauCeti.IsRegularLocalRing.quotient_span_singleton`, `TauCeti.IsRegularRing.of_isLocalization`;
-IntegralClosureOfIdealsAndReductionsPartII §§8.1, 9.6.
+GroebnerGeometry §4.2; IntegralClosureOfIdealsAndReductionsPartII §§8.1, 9.6.
 
 ## Layer 2: local blow-ups along a valuation
 
@@ -1290,20 +1293,20 @@ Layers 0–3; §§6.2, 6.4 (Checks); SchemeAndStackFoundations §§0.21, 4.11, 4
 ## Scope and ownership
 
 **Owned here.** Domination, centres and the Abhyankar inequality for Noetherian local domains with its
-equality case (Layer 0); the associated graded ring of a regular local ring, expansions with unit
-coefficients, monomial valuations of regular local rings in every residue characteristic and with
-weights in `ℝ_{≥0}`, the order valuation and Sally's theorem (Layer 1); local blow-ups along a
-valuation, monoidal, quadratic and Perron transforms, their behaviour under composite valuations,
-Abhyankar's factorization of two-dimensional regular local rings, and quasi-monomial valuations
-(Layers 2 and 4); the integrality, the modification property and the composites of blow-ups of
-integral schemes along nonzero ideal sheaves of finite type, the local, scheme, cofinal, logarithmic and
-base-ring forms of local uniformization, monomialization with and without divisibility, and the étale
-ascent (Layer 3); positive bases of
-finitely generated ordered groups and the uniformization of valued rational function fields (Layer
-4); the uniformization theorems for valuations without transcendence defect, their density and the
-necessary condition of inertial generation (Layer 5); the characteristic-zero and low-dimensional
-cases as consequences of global resolution (Layer 6); the reductions to height one (Layer 7). No other
-roadmap states any of these; two state special cases of the monomial valuations of §1.2.
+equality case (Layer 0); the polynomial structure of the associated graded ring of a regular local
+ring, expansions with unit coefficients, monomial valuations of regular local rings in every residue
+characteristic and with weights in `ℝ_{≥0}`, the order valuation and Sally's theorem (Layer 1);
+local blow-ups along a valuation, monoidal, quadratic and Perron transforms, their behaviour under
+composite valuations, Abhyankar's factorization of two-dimensional regular local rings, and
+quasi-monomial valuations (Layers 2 and 4); the integrality, the modification property and the
+composites of blow-ups of integral schemes along nonzero ideal sheaves of finite type, the local,
+scheme, cofinal, logarithmic and base-ring forms of local uniformization, monomialization with and
+without divisibility, and the étale ascent (Layer 3); positive bases of finitely generated ordered
+groups and the uniformization of valued rational function fields (Layer 4); the uniformization
+theorems for valuations without transcendence defect, their density and the necessary condition of
+inertial generation (Layer 5); the characteristic-zero and low-dimensional cases as consequences of
+global resolution (Layer 6); the reductions to height one (Layer 7). No other roadmap states any of
+these; two state special cases of the monomial valuations of §1.2.
 LogCalabiYauPairs §3.2 defines `v_{c,w}`, with positive integer weights, at a stratum of a normal
 crossings divisor on a variety, through the branch equations in the completed strictly henselian local
 ring; on a strict normal crossings stratum it is `val_{t,w}` for the local ring at the generic point of
@@ -1318,8 +1321,9 @@ uniformization is their first user.
 field extensions and the étale criterion for unramified extensions: LocalFieldsRamificationPartII §§2.1,
 2.3, 5.1–5.3. Transcendence defect and standard valuation transcendence bases, defectless fields,
 trivially valued fields, inertial generation and the absolute inertia field: DefectOfValuedFields,
-Conventions and §§2.1, 2.3, 8.1, 8.4. Cohen's dimension inequality, the dimension formula and Ratliff's
-theorem, the bounds for the analytic spread, Rees valuations and divisorial valuations:
+Conventions and §§2.1, 2.3, 8.1, 8.4. The associated graded ring of an ideal and its generator map
+from a polynomial ring: GroebnerGeometry §4.2. Cohen's dimension inequality, the dimension formula
+and Ratliff's theorem, the bounds for the analytic spread, Rees valuations and divisorial valuations:
 IntegralClosureOfIdealsAndReductionsPartII §§8.1, 9.6, 12.2, 12.5, 12.7. Strong resolution and
 principalization of Noetherian quasi-excellent `ℚ`-schemes: ResolutionOfSingularitiesCharacteristicZero
 §§7.5, 7.7. Universal resolvability in dimension at most three, strict normal crossings supports and
@@ -1458,6 +1462,13 @@ domains, equality over universally catenary rings, the dimension formula); §9.6
 §12.2 (existence and construction of Rees valuations); §12.5 (c) (Ratliff: universally catenary
 Noetherian domains are the locally formally equidimensional ones); §12.7 (c) (the residue transcendence
 degree of a Rees valuation).
+
+### From TauCetiRoadmap.GroebnerGeometry
+
+§4.2 (for an ideal `I` of a commutative ring `R`, the associated graded ring
+`gr_I R = ⊕ Iⁿ/Iⁿ⁺¹` on Mathlib's direct sums, its degree-zero identification with `R/I`, and the
+generator map `(R/I)[X₁, …, X_s] → gr_I R` sending `Xᵢ` to the degree-one class of the `i`-th member
+of a finite generating family of `I`).
 
 ### From TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero
 
