@@ -23,27 +23,30 @@ of Schur and Suzuki (`Polynomial.exists_primes_schur`,
 variables, convergence (`MvPolynomial.volume_setOf_eval_torusPoint_eq_zero`,
 `MvPolynomial.integrableOn_log_norm_eval_torusPoint`), the iterated formula
 `MvPolynomial.logMahlerMeasure_eq_integral_logMahlerMeasure`, the leading-coefficient bound
-`MvPolynomial.logMahlerMeasure_leadingCoeff_le`, additivity `MvPolynomial.logMahlerMeasure_mul`,
-the comparison with one variable `MvPolynomial.logMahlerMeasure_eq_polynomial`, the changes of
-variables `MvPolynomial.logMahlerMeasure_rename` and `MvPolynomial.logMahlerMeasure_bind₁_X_pow`,
+`MvPolynomial.logMahlerMeasure_leadingCoeff_le`, additivity
+`MvPolynomial.logMahlerMeasure_mul_eq_add_logMahlerMeasure`, the comparison with one variable
+`MvPolynomial.logMahlerMeasure_eq_polynomial`, the changes of variables
+`MvPolynomial.logMahlerMeasure_rename` and `MvPolynomial.logMahlerMeasure_bind₁_X_pow`,
 the bound `MvPolynomial.one_le_mahlerMeasure_map_int` and the coefficient bounds
 `MvPolynomial.norm_coeff_le_prod_choose_mul_mahlerMeasure`,
 `MvPolynomial.mahlerMeasure_le_sum_norm_coeff_le` and
 `MvPolynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff`.
 
-Thirteen further statements are not targets. Eight are proved here, without `sorry`, as short
-compositions of supplier lemmas: `Polynomial.cyclotomic_mul_mul_X_pow_sub_one`,
+Thirteen further statements are not targets. Eight are proved here, without `sorry`. Five of the
+eight are short compositions of supplier lemmas: `Polynomial.cyclotomic_mul_mul_X_pow_sub_one`,
 `Polynomial.coeff_cyclotomic_105` (a kernel computation),
 `Polynomial.mahlerMeasure_map_prod_cyclotomic`,
-`Polynomial.norm_eq_one_of_mem_aroots_of_norm_le_one`, `MvPolynomial.torusPoint_apply`,
-`MvPolynomial.torusPoint_eq_torusMap`, `MvPolynomial.mahlerMeasure_of_ne_zero` and
-`MvPolynomial.mahlerMeasure_zero`. Five are derived here from admitted headlines, on which
-their proofs depend: `Polynomial.discr_cyclotomic` and
+`Polynomial.norm_eq_one_of_mem_aroots_of_norm_le_one` and `MvPolynomial.torusPoint_eq_torusMap`.
+The other three unfold the definitions of 6.1 and are closed by `rfl` or one `simp`; they are
+kept as sanity checks of the definitions and as rewriting API: `MvPolynomial.torusPoint_apply`,
+`MvPolynomial.mahlerMeasure_of_ne_zero` and `MvPolynomial.mahlerMeasure_zero`. Five are derived
+here from admitted headlines, on which their proofs depend: `Polynomial.discr_cyclotomic` and
 `Polynomial.discr_cyclotomic_mul_prod_primeFactors` (from
 `Polynomial.discr_cyclotomic_eq_numberField_discr`), `Polynomial.coeff_cyclotomic_mem_of_lt_105`
 (from `Polynomial.coeff_cyclotomic_mem_of_card_odd_primeFactors_le_two`),
 `Polynomial.exists_lt_abs_coeff_cyclotomic` (from `Polynomial.exists_coeff_cyclotomic_eq`) and
-`MvPolynomial.mahlerMeasure_mul` (from `MvPolynomial.logMahlerMeasure_mul`).
+`MvPolynomial.mahlerMeasure_mul` (from
+`MvPolynomial.logMahlerMeasure_mul_eq_add_logMahlerMeasure`).
 
 Kronecker's theorem for polynomials, that a monic integer polynomial with all its complex roots on
 the unit circle is a product of cyclotomic polynomials, is owned by CurvesOverFiniteFields 1.1 and
@@ -73,10 +76,16 @@ occur in no statement or proof are named, with their files, in the docstrings of
 that use them.
 
 The declarations live in the namespace `TauCetiRoadmap.CyclotomicPolynomialsAndMahlerMeasure`; in
-Tau Ceti they belong to the namespace `TauCeti`. The names `Polynomial.mahlerMeasure_eq_one_iff`
-and `MvPolynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff` of this file are distinct from Tau
-Ceti's `TauCeti.mahlerMeasure_eq_one_iff` (algebraic numbers) and Mathlib's
-`Polynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff` (one variable).
+Tau Ceti they belong to the namespace `TauCeti`. Seven names of this file differ from pinned names
+only in the prefix. `Polynomial.mahlerMeasure_eq_one_iff` (integer polynomials) is distinct from
+Tau Ceti's `TauCeti.mahlerMeasure_eq_one_iff` (algebraic numbers). `MvPolynomial.logMahlerMeasure`,
+`MvPolynomial.mahlerMeasure`, `MvPolynomial.mahlerMeasure_zero`, `MvPolynomial.mahlerMeasure_mul`,
+`MvPolynomial.logMahlerMeasure_mul_eq_add_logMahlerMeasure` and
+`MvPolynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff` (several variables) are distinct from
+Mathlib's `Polynomial.` declarations of the same names (one variable), and the second and third
+also from Tau Ceti's `TauCeti.mahlerMeasure` and `TauCeti.mahlerMeasure_zero` (algebraic numbers):
+`TauCeti.mahlerMeasure_zero` gives the value `1` at the algebraic number `0`, while
+`MvPolynomial.mahlerMeasure_zero` gives the value `0` at the zero polynomial.
 -/
 
 noncomputable section
@@ -379,7 +388,7 @@ variable {σ : Type*}
 def torusPoint (t : σ → ℝ) : σ → ℂ :=
   fun i ↦ Complex.exp (2 * Real.pi * Complex.I * t i)
 
-/-- 6.1: unfolding `torusPoint`. -/
+/-- 6.1: unfolding `torusPoint`; a sanity check of the definition, closed by `rfl`. -/
 theorem torusPoint_apply (t : σ → ℝ) (i : σ) :
     torusPoint t i = Complex.exp (2 * Real.pi * Complex.I * t i) := rfl
 
@@ -403,12 +412,14 @@ p. 30). -/
 def mahlerMeasure [Fintype σ] (P : MvPolynomial σ ℂ) : ℝ :=
   open scoped Classical in if P ≠ 0 then Real.exp (logMahlerMeasure P) else 0
 
-/-- 6.1: the Mahler measure of a nonzero polynomial is `e^{m(P)}`. -/
+/-- 6.1: the Mahler measure of a nonzero polynomial is `e^{m(P)}`; a sanity check of the
+definition, closed by `simp`. -/
 theorem mahlerMeasure_of_ne_zero [Fintype σ] {P : MvPolynomial σ ℂ} (hP : P ≠ 0) :
     mahlerMeasure P = Real.exp (logMahlerMeasure P) := by
   simp [mahlerMeasure, hP]
 
-/-- 6.1: the Mahler measure of `0` is `0`. -/
+/-- 6.1: the Mahler measure of the zero polynomial is `0`; a sanity check of the definition,
+closed by `simp`. -/
 theorem mahlerMeasure_zero [Fintype σ] : mahlerMeasure (0 : MvPolynomial σ ℂ) = 0 := by
   simp [mahlerMeasure]
 
@@ -457,13 +468,15 @@ theorem logMahlerMeasure_leadingCoeff_le {τ : Type*} [Fintype τ]
   sorry
 
 /-- 6.3: **additivity of `m`** (Brunault–Zudilin, p. 30): `m(PQ) = m(P) + m(Q)` for
-`P, Q ≠ 0`. -/
-theorem logMahlerMeasure_mul [Fintype σ] {P Q : MvPolynomial σ ℂ} (hP : P ≠ 0) (hQ : Q ≠ 0) :
+`PQ ≠ 0`, that is for `P, Q ≠ 0`. The name and the hypothesis are those of Mathlib's one-variable
+`Polynomial.logMahlerMeasure_mul_eq_add_logMahlerMeasure`. -/
+theorem logMahlerMeasure_mul_eq_add_logMahlerMeasure [Fintype σ] {P Q : MvPolynomial σ ℂ}
+    (hPQ : P * Q ≠ 0) :
     logMahlerMeasure (P * Q) = logMahlerMeasure P + logMahlerMeasure Q := by
   sorry
 
 /-- 6.3: **multiplicativity of `M`** (Brunault–Zudilin, p. 30): `M(PQ) = M(P) M(Q)` for all
-`P, Q`. Derived from `logMahlerMeasure_mul`. -/
+`P, Q`. Derived from `logMahlerMeasure_mul_eq_add_logMahlerMeasure`. -/
 theorem mahlerMeasure_mul [Fintype σ] (P Q : MvPolynomial σ ℂ) :
     mahlerMeasure (P * Q) = mahlerMeasure P * mahlerMeasure Q := by
   rcases eq_or_ne P 0 with rfl | hP
@@ -471,7 +484,8 @@ theorem mahlerMeasure_mul [Fintype σ] (P Q : MvPolynomial σ ℂ) :
   rcases eq_or_ne Q 0 with rfl | hQ
   · simp [mahlerMeasure_zero]
   rw [mahlerMeasure_of_ne_zero hP, mahlerMeasure_of_ne_zero hQ,
-    mahlerMeasure_of_ne_zero (mul_ne_zero hP hQ), logMahlerMeasure_mul hP hQ, Real.exp_add]
+    mahlerMeasure_of_ne_zero (mul_ne_zero hP hQ),
+    logMahlerMeasure_mul_eq_add_logMahlerMeasure (mul_ne_zero hP hQ), Real.exp_add]
 
 /-- 6.3: **one variable** (Brunault–Zudilin, p. 30): in one variable, through
 `MvPolynomial.uniqueAlgEquiv`, `m` and `M` are Mathlib's one-variable Mahler measures. -/
@@ -479,6 +493,10 @@ theorem logMahlerMeasure_eq_polynomial [Fintype σ] [Unique σ] (P : MvPolynomia
     logMahlerMeasure P = (MvPolynomial.uniqueAlgEquiv ℂ σ P).logMahlerMeasure ∧
       mahlerMeasure P = (MvPolynomial.uniqueAlgEquiv ℂ σ P).mahlerMeasure := by
   sorry
+
+-- The one-variable statements of Mathlib whose names and forms 6.1 and 6.3 follow.
+#check @Polynomial.mahlerMeasure_zero
+#check @Polynomial.logMahlerMeasure_mul_eq_add_logMahlerMeasure
 
 -- Route tool of 6.4: a product measure is preserved by a reindexing of the coordinates.
 #check @MeasureTheory.volume_measurePreserving_piCongrLeft

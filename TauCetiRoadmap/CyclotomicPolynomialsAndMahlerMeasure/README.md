@@ -67,11 +67,20 @@ builds the Mahler measure in several variables.
 - **Conjugates.** The conjugates of an algebraic integer `β ∈ ℂ` are the complex roots of
   `minpoly ℤ β`, read as `(minpoly ℤ β).aroots ℂ`.
 - **Names.** The Lean names of this roadmap are written with the prefixes `Polynomial.` and
-  `MvPolynomial.` of the objects they are about. Two of them differ from pinned names only in the
-  prefix: `Polynomial.mahlerMeasure_eq_one_iff` (5.2, integer polynomials) beside Tau Ceti's
-  `TauCeti.mahlerMeasure_eq_one_iff` (algebraic numbers), and
-  `MvPolynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff` (6.5, several variables) beside Mathlib's
-  `Polynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff` (one variable).
+  `MvPolynomial.` of the objects they are about. Seven of them differ from pinned names only in the
+  prefix. One is about integer polynomials where Tau Ceti's name is about algebraic numbers:
+  `Polynomial.mahlerMeasure_eq_one_iff` (5.2) beside `TauCeti.mahlerMeasure_eq_one_iff`. Six are
+  about several variables where Mathlib's name is about one variable:
+  `MvPolynomial.logMahlerMeasure`, `MvPolynomial.mahlerMeasure` and
+  `MvPolynomial.mahlerMeasure_zero` (6.1), `MvPolynomial.mahlerMeasure_mul` and
+  `MvPolynomial.logMahlerMeasure_mul_eq_add_logMahlerMeasure` (6.3) and
+  `MvPolynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff` (6.5), beside
+  `Polynomial.logMahlerMeasure`, `Polynomial.mahlerMeasure`, `Polynomial.mahlerMeasure_zero`,
+  `Polynomial.mahlerMeasure_mul`, `Polynomial.logMahlerMeasure_mul_eq_add_logMahlerMeasure` and
+  `Polynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff`. Two of the six also stand beside Tau
+  Ceti's `TauCeti.mahlerMeasure` and `TauCeti.mahlerMeasure_zero`, which are about an algebraic
+  number: `TauCeti.mahlerMeasure_zero` gives the value `1` at the algebraic number `0`, while
+  `MvPolynomial.mahlerMeasure_zero` gives the value `0` at the zero polynomial.
 - **Proved and derived statements.** A statement marked "proved in `Suggested.lean`" carries its
   proof there, without `sorry`. A statement marked "derived in `Suggested.lean`" carries a proof
   there that rests on the admitted target or the derived statement named with it. Both kinds are
@@ -532,10 +541,12 @@ closing remark 5.3.
 `MvPolynomial.measure_pi_setOfPred_eval_eq_zero`.
 
 Owned definitions: `MvPolynomial.torusPoint`, `MvPolynomial.logMahlerMeasure`,
-`MvPolynomial.mahlerMeasure` (Brunault–Zudilin, (3.1), p. 30), with the lemmas
-`MvPolynomial.torusPoint_apply`, `MvPolynomial.torusPoint_eq_torusMap`,
-`MvPolynomial.mahlerMeasure_of_ne_zero` and `MvPolynomial.mahlerMeasure_zero`, proved in
-`Suggested.lean`.
+`MvPolynomial.mahlerMeasure` (Brunault–Zudilin, (3.1), p. 30). With them `Suggested.lean` proves
+the comparison `MvPolynomial.torusPoint_eq_torusMap` with Mathlib's `torusMap` and three unfolding
+lemmas, `MvPolynomial.torusPoint_apply`, `MvPolynomial.mahlerMeasure_of_ne_zero` and
+`MvPolynomial.mahlerMeasure_zero`. The three restate the definitions and are closed by `rfl` or
+one `simp`; they are kept as sanity checks of the definitions and as rewriting API, and ask
+nothing of an implementer.
 
 - **Zeros on the torus** (`MvPolynomial.volume_setOf_eval_torusPoint_eq_zero`): for `P ≠ 0` the
   set of `t : σ → ℝ` with `P(torusPoint t) = 0` is a Lebesgue null set.
@@ -616,8 +627,10 @@ sides are `0`.
 *Needs:* 6.1; Mathlib `MvPolynomial.uniqueAlgEquiv`, `Polynomial.logMahlerMeasure`,
 `Polynomial.mahlerMeasure`, `Real.circleAverage`.
 
-- **Additivity of `m`** (`MvPolynomial.logMahlerMeasure_mul`): `m(PQ) = m(P) + m(Q)` for
-  `P, Q ≠ 0` (Brunault–Zudilin, p. 30).
+- **Additivity of `m`** (`MvPolynomial.logMahlerMeasure_mul_eq_add_logMahlerMeasure`):
+  `m(PQ) = m(P) + m(Q)` for `PQ ≠ 0`, that is for `P, Q ≠ 0` (Brunault–Zudilin, p. 30). The name
+  and the hypothesis are those of Mathlib's one-variable
+  `Polynomial.logMahlerMeasure_mul_eq_add_logMahlerMeasure`.
 - **Multiplicativity of `M`** (`MvPolynomial.mahlerMeasure_mul`, derived in `Suggested.lean` from
   the additivity of `m`): `M(PQ) = M(P) M(Q)` for all `P, Q` (Brunault–Zudilin, p. 30).
 - **One variable** (`MvPolynomial.logMahlerMeasure_eq_polynomial`): in one variable `m` and `M`
@@ -634,7 +647,7 @@ variable `[0, 1]^σ` is `[0, 1]` and the integral is the circle average after th
 - `m(2 + xy) = log 2`.
 - In one variable, `m(x − 2) = log 2`.
 - Negative control: `P = 0`, `Q = 2`: `m(0 · 2) = m(0) = 0` but `m(0) + m(2) = log 2`; additivity
-  needs `P, Q ≠ 0`, multiplicativity of `M` does not.
+  needs `PQ ≠ 0`, multiplicativity of `M` does not.
 
 ### 6.4 Changes of variables
 
