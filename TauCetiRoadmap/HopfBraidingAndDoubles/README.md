@@ -1,0 +1,260 @@
+# Roadmap: Hopf algebra braidings, ribbon structures and doubles
+
+**Summary.** This roadmap connects algebraic R-matrices with braidings on
+representation categories. A quasitriangular Hopf algebra gives a braiding;
+a compatible ribbon element gives a ribbon structure. For a finite-dimensional
+Hopf algebra, its Drinfeld double has a factorizable R-matrix and its finite
+representation category is braided equivalent to the centre of the original
+representation category. None of these assertions assumes semisimplicity.
+
+QuantumGroups supplies finite Hopf-module tensor products and duals;
+HopfologicalAlgebra supplies finite Hopf structure results and Yetter–Drinfeld
+modules. NonsymmetricTannakaReconstruction supplies the finite reconstruction
+used to compare the coordinate double with the categorical one. The results
+feed QuasiHopfAlgebrasAndTwists and GenericQuantumGroupTensorCategories.
+Layer 0 fixes representation and duality comparisons, Layer 1 develops
+R-matrices and their categorical dictionary, Layer 2 develops ribbon
+structures, and Layer 3 constructs and compares doubles.
+
+## Conventions
+
+- Let `k` be a field. Use Mathlib's `Bialgebra`, `HopfAlgebra`, tensor products
+  and algebra homomorphisms. Finite-dimensionality is stated on each result
+  that needs it; the basic R-matrix theory does not require it.
+- `Rep_fd(H)` means finite-dimensional left modules. For arbitrary `H`,
+  rigidity uses a bijective antipode. Finite-dimensional Hopf algebras have
+  a bijective antipode by the HopfologicalAlgebra supplier.
+- Write `R = Σ a_i ⊗ b_i`. The convention is
+  `Δᵒᵖ(h)=R Δ(h) R⁻¹`, `(Δ⊗id)R=R₁₃R₂₃`, and
+  `(id⊗Δ)R=R₁₃R₁₂`. The braiding is `τ ∘ R`, namely
+  `x⊗y ↦ Σ b_i y ⊗ a_i x`.
+- A half-braiding in Mathlib's centre has direction `Z⊗X → X⊗Z`.
+  EGNO's centre uses `X⊗Z → Z⊗X`. Every centre comparison must state the
+  inversion and the induced braiding/opposite comparisons explicitly.
+  Put ε_{X,Z}=γ_{Z,X}⁻¹. The monoidal inversion comparison sends
+  EGNO's c_{Z,W}=ε_{Z,W} to γ_{W,Z}⁻¹, the reverse of the
+  Mathlib-centre braiding γ_{Z,W}.
+- The Drinfeld element is `u=Σ S(b_i)a_i`. A ribbon element is an invertible
+  central `v` with `ε(v)=1`, `S(v)=v`,
+  `Δ(v)=(v⊗v)(R₂₁R)⁻¹` and `v²=uS(u)`. Its categorical twist is the action
+  of `v⁻¹`, not `v`.
+- Define factorizability by invertibility of the linear Drinfeld map
+  `H* → H`, `f ↦ (id⊗f)(R₂₁R)`. This is a finite-dimensional definition.
+  Do not identify it with a categorical nondegeneracy theorem without
+  a comparison proof and its hypotheses.
+
+## Layer 0: representations and finite dual comparisons
+
+### 0.1 Underlying tensor and rigid categories
+
+Consume QuantumGroups Q8's finite left Hopf-module category. Supply the
+comparison with the ordinary finite-dimensional subcategory of `ModuleCat H`,
+the faithful exact `k`-linear forgetful functor, and the restriction of the
+all-module tensor structure supplied by HopfologicalAlgebra. Preserve
+associators, unitors and both duals under these comparisons. Separate
+bialgebra monoidality from antipode-dependent rigidity; no braiding is
+assumed here. Reuse existing Hopf-algebra/category equivalences rather than
+introducing incompatible carriers. *Needs:* existing modules, monoidal
+functors and the two named suppliers. Source: [EGNO] §§5.2–5.3.
+
+### 0.2 Pairings and opposite structures
+
+Consume the Hopf structure on the finite linear dual. Prove the required
+evaluation, dual-basis and naturality identities, including independence
+of the coevaluation tensor from the chosen basis. Provide opposite-algebra
+and opposite-coalgebra adapters, with the correct `S⁻¹` where needed.
+The adapter cannot replace `H*cop` by `H*` in a double. *Needs:* 0.1,
+finite-dimensional linear duality and the existing finite-dual Hopf API.
+Source: [EGNO] §5.2 and Proposition 7.14.3.
+
+## Layer 1: quasitriangular and coquasitriangular structures
+
+### 1.1 R-matrices and their API
+
+Define an R-matrix as a unit of `H⊗H` satisfying the three displayed
+identities. Prove the counit identities, antipode inverse formulas,
+Yang–Baxter equation, and transport along Hopf isomorphisms. Construct
+the braiding on all left modules, and its restriction to finite modules.
+Prove naturality, both hexagons, the inverse formula and compatibility
+with the forgetful tensor functor. Triangular means `R₂₁R=1`; prove it
+is equivalent to symmetry of the resulting braiding. The R-matrix
+`(R₂₁)⁻¹` gives the reversed braiding. *Needs:* 0.1 and tensor algebra
+leg-placement maps. Source: [EGNO] Definition 8.3.1 and §§8.3.1–8.3.4;
+[Kassel] Chapter VIII.
+
+### 1.2 Recovering an R-matrix
+
+For the category of all left modules, recover `R` from the braiding on
+the regular module by evaluation at `1⊗1`, and prove that naturality
+forces the formula on all modules. Establish inverse constructions,
+not only an existence result. If `H` is finite-dimensional, prove the
+same dictionary for `Rep_fd(H)`, since the regular module is then an
+object of that category. Do not apply this argument to only finite
+modules over an infinite-dimensional algebra: their braiding can come
+from a completed R-matrix. *Needs:* 1.1. Source: [EGNO] §8.3.
+
+### 1.3 Finite-dual comparison with coquasitriangular structures
+
+Consume the convolution-invertible R-form, its multiplication identities
+and the braided reconstruction dictionary of NonsymmetricTannakaReconstruction
+Layer 3. Supply the left/right coaction comparison needed for finite duality.
+For left comodules, use the
+corrected braiding `x⊗y ↦ R(y₋₁,x₋₁)y₀⊗x₀`. Prove its naturality,
+hexagons and inverse, and the corresponding cotriangular/symmetric
+criterion. For finite-dimensional `H`, prove the dual dictionary with
+quasitriangular structures, preserving the stated coaction and tensor
+conventions. Include morphisms, base extension and comparison with
+finite duals. *Needs:* 0.2 and comodule tensor products. Source: [EGNO]
+§8.3, including the corrections to Examples 8.3.20–22.
+
+## Layer 2: Drinfeld elements and ribbon representations
+
+### 2.1 The Drinfeld element and pivotal action
+
+Prove invertibility of `u`, `S²(h)=u h u⁻¹`, and the coproduct identity
+for `u`. Identify its action with the categorical Drinfeld morphism
+through the concrete module duals. For a ribbon element `v`, prove
+`g=u v⁻¹` is grouplike and implements `S²`, and construct the associated
+pivotal structure. Include the naturality and monoidality comparisons;
+an inner square of the antipode alone is not a pivotal structure.
+*Needs:* 1.1, rigid module comparisons and the existing Drinfeld-morphism
+and pivotal-category API. Source: [Kassel] Chapter XIV; [EGNO] §§8.9–8.11.
+
+### 2.2 The ribbon dictionary
+
+Construct the twist from `v⁻¹` and prove the balancing and dual-compatibility
+equations. Recover a ribbon element from a ribbon structure on all modules,
+and on finite modules when `H` is finite-dimensional. Prove the two
+constructions are inverse and are compatible with Hopf isomorphisms.
+Provide quantum trace/dimension formulas using `g`, with separate left
+and right traces before invoking sphericity. Compare with existing
+`RibbonCategory` and pivotal/ribbon APIs; do not redefine categorical
+balancing or traces. *Needs:* 2.1. Source: [EGNO] Definition 8.11.1 and
+Proposition 8.11.2 with its corrected `v⁻¹` convention; [Kassel] Chapter XIV.
+
+## Layer 3: the finite Drinfeld double
+
+### 3.1 Categorical and coordinate constructions
+
+For finite-dimensional `H`, use the exact faithful composite
+`Z(Rep_fd(H)) → Rep_fd(H) → Vec_fd(k)` and finite Hopf reconstruction
+to construct its endomorphism Hopf algebra `D(H)`. Prove the forgetful
+functor is exact and that the centre is finite using the named finite
+centre supplier; these are hypotheses of reconstruction, not assumptions
+hidden in the name `D(H)`.
+
+Construct a coordinate model and prove its equivalence with the categorical
+one. The source coordinate presentation is the algebra generated by `H`
+and `H*cop` with cross relation [EGNO] (7.46), multiplication (7.47),
+and vector-space factorization `H⊗H*cop`. Implement the opposite/inversion
+adapters required by the half-braiding convention, and record their
+effect on multiplication, coproduct, antipode and canonical R-matrix.
+The inversion comparison is tensor but reverses the braiding: if R_E
+is the R-matrix for the EGNO-centre presentation, the corresponding
+Mathlib-centre R-matrix on the same Hopf algebra is (R_E)₂₁⁻¹.
+Prove this equality on regular modules; do not assert the inversion
+comparison is braided with the unchanged R_E.
+Prove the cross-relation universal property, injectivity of both factors,
+the vector-space factorization and `dim D(H)=(dim H)²`. A basis-dependent
+presentation must be compared with the basis-independent construction.
+*Needs:* 0.2, TensorMoritaAndCentres' finite centre, and
+NonsymmetricTannakaReconstruction's finite Hopf reconstruction.
+Source: [EGNO] Definition 7.14.5 and Propositions 7.14.6–8.
+
+### 3.2 Braided equivalence and factorizability
+
+Recover the canonical R-matrix from the centre braiding by 1.2, identify
+its coordinate coevaluation expression through 3.1, and prove
+`Rep_fd(D(H)) ≃ Z(Rep_fd(H))` as braided monoidal categories. Compare
+with the Yetter–Drinfeld model of HopfologicalAlgebra, transporting its
+action/coaction convention explicitly. Prove that the Drinfeld map of
+`D(H)` is bijective by its coordinate formula. No semisimplicity or
+ribbon element is needed for this result; do not assert every double
+has a ribbon element. *Needs:* 1.2, 3.1 and the existing centre braiding.
+Source: [EGNO] §§7.14–7.15 and Proposition 8.3.8; [Kassel] Chapter IX.
+
+## Worked examples
+
+- The cocommutative group algebra has `R=1⊗1`; its finite modules have
+  their ordinary symmetric tensor product.
+- For `k[C₂]` in characteristic different from two, compare the ordinary
+  R-matrix with the super R-matrix of [EGNO] Example 8.3.6. They yield
+  different symmetry data on the same underlying module category.
+- For nonabelian finite `G`, `k^G` has no R-matrix: the product of simple
+  graded objects is not commutative on isomorphism classes.
+- Construct `D(kG)` as the conjugation crossed product and match its
+  graded-equivariant representation model. Its dimension is `|G|²` and
+  it has the ribbon element given by its Drinfeld element in every
+  characteristic. Do not infer fusion when the characteristic divides
+  `|G|`.
+- A cotriangular bicharacter satisfies `R(a,b)R(b,a)=1`, not merely
+  `R(a,b)=R(b,a)`.
+
+## Scope and ownership
+
+This roadmap owns the R-matrix/ribbon dictionaries, their comparison with
+existing categorical structures, and the finite double/centre dictionary.
+It does not own Hopf integrals, Frobenius theory, basic Hopf-module tensor
+products, Nichols algebras or bosonization. Those are named suppliers.
+General quasi-Hopf twisting and quasi-R-matrices belong to
+QuasiHopfAlgebrasAndTwists. Completed R-matrices for generic quantum groups
+belong to QuantumGroupsAtRootsOfUnity; GenericQuantumGroupTensorCategories
+supplies their model and coefficient comparisons; the all-module recovery
+theorem here does not turn such completions into elements of `U_q⊗U_q`.
+Weak Hopf reconstruction belongs to TensorFibreFunctorsAndReconstruction.
+Categorical centralizers and modular-data theorems belong to
+BraidedFusionAndModularData.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+Use `HopfAlgebra`, `Bialgebra`, tensor products, convolution, finite duality,
+`ModuleCat`, monoidal/rigid/braided categories, monoidal functors and
+`Center`. Adopt the carrier/category equivalences between algebraic Hopf
+algebras and Hopf objects in modules; required adapters preserve the
+chosen multiplication and antipode conventions.
+
+### From QuantumGroups
+
+Q8 item 5 supplies `FiniteHopfModuleCat`, its tensor product over `k`,
+unit via the counit and duals using `S` and `S⁻¹`. Layer 0 supplies only
+the restriction/forgetful and representation-model comparisons.
+
+### From HopfologicalAlgebra
+
+Layer 1 supplies antipode bijectivity for finite-dimensional Hopf algebras;
+Layer 2 supplies all-module monoidality and its finite restriction;
+Layer 3 supplies finite-dual comparisons; §7.3 supplies the
+Yetter–Drinfeld ambient. Layer 3 here supplies the double/centre comparison,
+not another definition of that ambient.
+
+### From Tau Ceti
+
+Reuse `TauCeti.ConvolutionDual.instHopfAlgebra`, existing comodule and
+finite-module carriers, centre/half-braiding structures, and the pivotal,
+Drinfeld-morphism and ribbon-category APIs. None supplies an algebraic
+R-matrix or a double merely by having the categorical definition.
+
+### From TensorMoritaAndCentres
+
+Its finite centre construction supplies finiteness and the exact forgetful
+functor required in 3.1. The centre is not restricted to semisimple objects.
+
+### From NonsymmetricTannakaReconstruction
+
+Sections 1.3 and 2.1–2.4 supply finite exact faithful strong-monoidal
+reconstruction, the Hopf structure on the finite dual endomorphism algebra,
+and a tensor equivalence preserving the fibre functor. Layer 3 supplies
+the R-form and coquasitriangular/braided reconstruction dictionary;
+§1.3 here adds only the finite-dual and left/right-coaction adapters.
+This supplier does not depend on Layer 3 here.
+
+## References
+
+- P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
+  Mathematical Surveys and Monographs 205, AMS, 2015, §§5.2–5.3,
+  7.14–7.15, 8.3 and 8.9–8.11; with the authors' corrections dated
+  November 8, 2026.
+- C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155,
+  Springer, 1995, Chapters VIII–IX and XIV.
