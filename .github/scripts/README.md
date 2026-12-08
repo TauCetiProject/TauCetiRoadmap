@@ -460,20 +460,25 @@ Lake's dependency traces, from the latest compatible compiled-roadmap snapshot.
 Mathlib and Tau Ceti still use their separate caches; `.lake/packages` is not part
 of this snapshot. The build continues to run `lake build` on the entire target
 set, letting Lake rebuild changed modules and their transitive dependents rather
-than maintaining a second dependency scanner in CI. Deleted or renamed source
-modules are resolved from the current source tree, not the cached output tree.
+than maintaining a second dependency scanner in CI. After a restore, the workflow
+prunes cached module outputs and traces whose roadmap source no longer exists,
+including old paths when a module moves into `Completed/`.
 
 Cache keys include the runner OS/architecture, a hash of `lean-toolchain`,
-`lake-manifest.json` and either Lake configuration file, and a fingerprint of every tracked Lean source’s contents and path. Prefix restoration is allowed only within
-the same pin/configuration hash. Changing a library pin therefore starts with an
-empty roadmap cache and checks all targets. A missing or evicted cache also
-falls back to a full build.
+`lake-manifest.json` and either Lake configuration file, and a fingerprint of
+every tracked Lean source’s contents and path. Prefix restoration is allowed
+only within the same pin/configuration hash. Changing a library pin therefore
+starts with an empty roadmap cache and checks all targets. A missing or evicted
+cache also falls back to a full build.
 
-Only successful pushes to `main` save snapshots. PRs (including forks) and merge
-candidates restore the default-branch cache but do not publish outputs. GitHub
-scopes caches saved on temporary PR/queue refs to those refs, so the `main` push
-must run its own incremental build to refresh the shared baseline even when the
-queue already built that commit. The first such build is cold; later builds
-reuse its outputs. The Lean-source suffix avoids saving identical snapshots for
-Markdown-only pushes. Cache hits never bypass the build check, and failed builds
-never publish a snapshot. Ordinary PR Markdown-only skip rules remain in place.
+Only successful pushes to `main` save snapshots. PRs and merge candidates can
+restore that shared cache. The `main` push skips Lean setup and build only when
+an early lookup finds the exact snapshot and this workflow passed for the
+pushed SHA under `merge_group`. Otherwise it builds and can publish a new
+baseline. Merge candidates always run Lake across the entire target set, and
+the existing Markdown-only PR skip rules still apply.
+
+The job summary records the restore result and the unpacked sizes before
+pruning, after pruning, and after compilation. The separate restore, build,
+and save step durations are recorded in the Actions log. The save step also
+logs the compressed archive size when a snapshot is uploaded.
