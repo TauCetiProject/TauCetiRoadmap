@@ -1369,8 +1369,8 @@ Let k be a field. A *toroidal embedding over k* in Thuillier's sense is an open 
 k-schemes of finite type such that X has an étale cover by schemes V with étale morphisms to toric
 varieties over k under which the preimage of X₀ in V is the preimage of the torus; it is *simple* when
 the cover can be taken Zariski
-(Thuillier §3; the definitions of Abramovich–Karu–Matsuki–Włodarczyk, Definition 1.5.1, and Włodarczyk 2003,
-§1.1, are the case of characteristic 0). *Needs:* 1.1, 2.2, 2.3, 3.1, 9.1; gap
+(Thuillier §3; Abramovich–Karu–Matsuki–Włodarczyk, Definition 1.5.1, and Włodarczyk 2003, §1.1, define
+the simple ones over an algebraically closed field, of characteristic 0 in the former). *Needs:* 1.1, 2.2, 2.3, 3.1, 9.1; gap
 `kato-completed-local-structure`; CrystallineCohomology CR.5.1 (Logarithmic differentials),
 CR.5:log-algebra.3 (Kato chart criterion), .4 (Log regular schemes, Log smoothness over log regular
 schemes); AdicCoefficientsAndComparisonsPartII §4.1; SchemeAndStackFoundations §4.17 (Checks).
