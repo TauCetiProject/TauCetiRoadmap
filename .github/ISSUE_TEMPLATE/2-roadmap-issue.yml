@@ -46,6 +46,7 @@ body:
         - AlmostPeriodicityAndBohrSets
         - AmenableGroups
         - AmenableTracesOnCStarAlgebras
+        - AmitsurLevitzki
         - AnabelianGeometryAndNonabelianChabauty
         - AnalysisOnTheSierpinskiGasket
         - AnalyticCombinatoricsSingularityAnalysis
@@ -236,6 +237,7 @@ body:
         - DiamondsAndVStacksPartII
         - DifferentialEntropyAndEntropyPower
         - DifferentialGeometry
+        - DiffusionODESamplerGuarantee
         - DiffusionReverseStepKLBound
         - DimerModelsAndLozengeTilings
         - DiophantineApproximationAndTranscendence
@@ -298,6 +300,7 @@ body:
         - ExceptionalThetaCorrespondencesForG2
         - ExcursionOperatorsAndSpectralActionPartII
         - ExoticMonoidalStructuresAndAbstractAutomorphicity
+        - ExpanderCodes
         - ExpanderConstructions
         - ExpanderGraphs
         - ExplicitCharacterSumsAndSieves
@@ -393,6 +396,7 @@ body:
         - GraphColouring
         - GraphConnectivityAndFlows
         - GraphReconstruction
+        - GraphSearchStructure
         - GraphSpectra
         - GraphSymmetryAndCayleyGraphs
         - GraphicalModelsAndConditionalIndependence
@@ -401,6 +405,7 @@ body:
         - GromovHausdorffProkhorov
         - GromovWittenTheory
         - GrossZagierAndArithmeticHeights
+        - GrossZagierAndArithmeticHeightsPartII
         - GrothendieckEulerForms
         - GroupActionsOnRiemannSurfaces
         - GroupSchemesOverABase
@@ -490,6 +495,7 @@ body:
         - KalmanFiltering
         - KatoEulerSystems
         - KernelsAndSpectralMethods
+        - KestenAmenabilityAndSpectralRadius
         - KestenStigumAndCriticalBranching
         - KhovanovHomology
         - KleinianGroups
@@ -517,10 +523,12 @@ body:
         - LieHighestWeightPartII
         - LineSystemsAndSwitching
         - LinearAlgebraMethodInCombinatorics
+        - LinearAutoencodersAndPCA
         - LinearFormsInLogarithms
         - LinearMultistepMethods
         - LinearQuadraticControl
         - LinearSystemsAndControl
+        - LocalAnabelianGeometry
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
         - LocalGaloisDeformationRingsPartII
@@ -575,8 +583,10 @@ body:
         - MeansMajorizationAndDiscreteInequalities
         - MetaplecticAutomorphicForms
         - MetaplecticAutomorphicFormsPartII
+        - MinimumCostFlowsAndWeightedBipartiteMatching
         - MixedAndNonconformingFiniteElements
         - MixedHodgeModulesAndIrregularHodgeTheory
+        - ModalLogicCompleteness
         - ModpRepresentationsOfGL2OverLocalFields
         - ModularCharactersAndBlocksPartII
         - ModularCurves
@@ -601,6 +611,7 @@ body:
         - MultiArmedBandits
         - MultilevelAndDomainDecompositionMethods
         - MultiquadraticPartII
+        - NBodyProblemAndCentralConfigurations
         - NashBlowups
         - NeronModelsAndSemistableAbelianVarieties
         - NeronModelsAndSemistableAbelianVarietiesPartII
@@ -739,10 +750,12 @@ body:
         - QuantumOptimization
         - QuasiMonteCarloSparseGridsAndTractability
         - QuasiRiemannHypothesis
+        - QuasirandomGraphs
         - QuasiregularMaps
         - QuaternionArithmetic
         - QuaternionicAnalysis
         - QuaternionicModularForms
+        - QueueingModels
         - QueueingNetworksAndReversibility
         - QuiverRepresentationsPartII
         - RamanujanGraphs
@@ -759,6 +772,7 @@ body:
         - Rank24LatticeConstructions
         - RankOneConverse
         - RankZeroOneBSDPartII
+        - RationalAnalyticPrismatization
         - RationalHomotopyModels
         - ReLUNetworkExpressivity
         - RealAnalyticGeometry
