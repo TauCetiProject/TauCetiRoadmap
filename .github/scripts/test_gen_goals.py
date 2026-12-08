@@ -460,6 +460,26 @@ substitution; Alpha §1.2 for the topology.
         self.assertEqual({s: (i["mark"], i["needs"]) for s, i in items.items() if s.startswith("Work.")},
                          {"Work.2.1-alpha": (" ", ["Alpha.1.1"]), "Work.2.2-beta": (" ", ["Zeta.1.1"])})
 
+    def test_a_cited_section_id_is_no_local_scope(self) -> None:
+        # the ids of a citation, resolved or not, never say which sections of the layer a clause is about
+        work = "# Roadmap: work\n\n## Layer 1: work\n\n### 1.1 First\n\n### 1.2 Second\n\n### Dependencies\n\n{}\n"
+        missing = "unresolved reference Missing §1.1"
+        for n, (text, first, second) in enumerate((
+                ("TauCetiRoadmap.Missing §1.1.", (missing, []), (missing, [])),
+                ("MissingRoadmap §1.1.", ("unresolved reference MissingRoadmap §1.1", []),
+                 ("unresolved reference MissingRoadmap §1.1", [])),
+                ("TauCetiRoadmap.Missing §§1.1, 1.2.", (missing + ", unresolved reference Missing §1.2", []),
+                 (missing + ", unresolved reference Missing §1.2", [])),
+                ("TauCetiRoadmap.Missing §1.1; Alpha §1.2.", (missing, ["Alpha.1.2"]), (missing, ["Alpha.1.2"])),
+                ("Alpha §1.1.", (None, ["Alpha.1.1"]), (None, ["Alpha.1.1"])),
+                ("§1.1 uses TauCetiRoadmap.Missing §1.2.", ("unresolved reference Missing §1.2", []), (None, [])))):
+            with self.subTest(text=text):
+                root = self.tree(f"cited{n}", {**SUPPLIERS, "Work": work.format(text)},
+                                 goals={"Cited": goal(("Work", None))})
+                items = self.items(self.generate(root, "Cited"))
+                self.assertEqual([(items[s]["clauses"].get("held"), items[s]["needs"]) for s in ("Work.1.1", "Work.1.2")],
+                                 [first, second])
+
     def test_route_choice(self) -> None:
         # A needs B or C, B needs A, C is done: A is held for the choice, which creates no need, so no cycle is
         # reported; B needs A. A recorded `[x]` outranks the hold; once the README chooses, the hold goes.
@@ -724,9 +744,21 @@ substitution; Alpha §1.2 for the topology.
         self.assertIn("TauCetiRoadmap/Alpha/README.md:5: the lists record different state for it: "
                       "umbrellas/U-targets.md [ ] partial: #17, goals/A-items.md [ ] partial: #17, "
                       "goals/B-items.md [ ] partial: #18", output)
-        # a mark another list records is carried too: `[x]` in the umbrella's list, `[ ]` in the goals'
-        b.write_text(b.read_text(encoding="utf-8").replace("partial: #18", "partial: #17"), encoding="utf-8")
+        # a clause is compared by its key and value: `Partial:  #17` agrees with `partial: #17` and the agreed
+        # state reaches the umbrella's list again, `Partial: #18` does not
+        b.write_text(b.read_text(encoding="utf-8").replace("partial: #18", "Partial: #18"), encoding="utf-8")
+        code, output = run()
+        self.assertEqual(code, 1, output)
+        self.assertIn("goals/B-items.md [ ] Partial: #18", output)
+        b.write_text(b.read_text(encoding="utf-8").replace("Partial: #18", "Partial:  #17"), encoding="utf-8")
         u = root / "umbrellas" / "U-targets.md"
+        u.write_text(u.read_text(encoding="utf-8").replace("(partial: #17; needs: none)", "(needs: none)"),
+                     encoding="utf-8")
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        self.assertIn("- [ ] `Alpha.1.1` — §1.1 First (partial: #17; needs: none)", u.read_text(encoding="utf-8"))
+        # a mark another list records is carried too: `[x]` in the umbrella's list, `[ ]` in the goals'
+        b.write_text(b.read_text(encoding="utf-8").replace("Partial:  #17", "partial: #17"), encoding="utf-8")
         u.write_text(u.read_text(encoding="utf-8").replace("- [ ] `Alpha.1.1`", "- [x] `Alpha.1.1`"), encoding="utf-8")
         code, output = run("--fix")
         self.assertEqual(code, 0, output)
