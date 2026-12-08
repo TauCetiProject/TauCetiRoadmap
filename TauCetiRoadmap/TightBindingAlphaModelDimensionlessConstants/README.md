@@ -76,7 +76,7 @@ With `0 < λ₁ < hT.eigenvalues i0`, prove `(x ⬝ᵥ ((T ^ k) *ᵥ x) - hT.eig
 ## Scope and ownership
 
 - This roadmap owns the Mathlib-based open-chain Hamiltonian, position observable, fundamental transport mode `modeOneState`, tight-binding group-velocity and step-time identities, closed-form dimensionless constant `C_N(d)` and its asymptotic limit, and the transfer-matrix spectral-gap correlation-decay prerequisite on the discrete lattice.
-- The path-graph adjacency spectrum connects to `GraphSpectra` §2.6 (`adjSpectrum_pathGraph`).
+- The path-graph adjacency spectrum connects to `GraphSpectra` §2.6 (`adjSpectrum_pathGraph`). `adjSpectrum_pathGraph` and `largestEigenvalue_pathGraph_four` have since landed in Tau Ceti (`TauCeti/Combinatorics/SimpleGraph/PathGraph/AdjSpectrum.lean`); 1.2–1.3 will cite them once the pin advances.
 - Full operator-level velocity-band threshold (`TightBindingChain.threshold`), speed-limit (`TightBindingChain.maxCurrent`), Mandelstam–Tamm current bounds, and the prior formalization of `C_N(d)` are in `leanprover-community/physlib` under `PhyslibAlpha/CondensedMatter/TightBindingChain/`:
   - `VelocityBand/Basic.lean` (`TightBindingChain.threshold`)
   - `Current/SpeedLimit.lean` (`TightBindingChain.maxCurrent`)
