@@ -19,8 +19,8 @@ categories and actions; Layers 2–3 establish exactness and reconstruction.
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
-mathematical sources. Drafting and the author-side source/interface repairs
-were AI-assisted; this attribution does not claim independent expert review.
+mathematical sources. The draft and revisions were AI-assisted; this
+attribution does not claim independent expert review.
 
 ## Conventions
 
@@ -40,15 +40,26 @@ were AI-assisted; this attribution does not claim independent expert review.
   is the additional projectivity condition.
 - Internal Hom uses `Hom_C(X, [m,n]) ≃ Hom_M(X ⋅ m,n)`.
   Algebra modules in reconstruction are right modules; their left-module
-  implementation uses the explicit opposite-algebra comparison.
+  implementation uses the algebra `A` in the monoidal opposite `Cᴹᵒᵖ`: its
+  left modules encode right `A`-modules. This comparison also transports the
+  action. An opposite multiplication in `C` would require a braiding. For
+  ordinary finite-dimensional algebras in 0.1, the usual opposite algebra
+  is available.
 
 ## Layer 0: finite categories and tensor exactness
+
+The native interfaces in `Suggested.lean` are `IsFiniteLinear`,
+`IsFiniteLinearAction` and `IsExactModule`, corresponding respectively to
+the finite-category, exact-in-each-variable action, and projective-action
+conditions above. The README is the roadmap; the Lean file gives target
+statements for 2.1, 2.2, 3.1 and 3.3 and names the missing carriers for the
+remaining headline constructions.
 
 ### 0.1 Finite algebra models: supplier comparisons
 
 For each simple representative `S_i`, choose a projective object with an
-epimorphism `P_i→S_i`, using enough projectives. Prove by finite-length
-induction that `P=⊕_i P_i` is a projective generator, before using
+epimorphism `E_i→S_i`, using enough projectives. Prove by finite-length
+induction that `P=⊕_i E_i` is a projective generator, before using
 projective covers. Consume the ordinary progenerator equivalence of
 ArtinAlgebras §1.3 and supply its `k`-linear refinement and restriction
 to finite-dimensional modules through `Hom(P,-)`. Identify the action
@@ -66,7 +77,9 @@ linear equivalence preserves and reflects essential epimorphisms from
 projectives and essential monomorphisms into injectives. Restrict covers
 to finite-dimensional modules using a finite-free lift and its split
 retract. Obtain finite hulls by opposite-algebra duality and transport
-along the finite model, consuming ArtinAlgebras §2.3.
+along the finite model, consuming ArtinAlgebras §2.3. From here onward,
+`P_i→S_i` denotes a projective cover, hence an essential epimorphism from
+an indecomposable projective, and never an arbitrary choice `E_i→S_i`.
 
 *Needs:* abelian categories, projectives, finite biproducts, linear Hom,
 finite-dimensional modules; ArtinAlgebras §§1.3, 2.3 and the named
@@ -85,6 +98,7 @@ adjunctions. Source: [EGNO] Propositions 4.2.1, 4.2.12 and 6.1.3.
 
 Prove the finite Eilenberg–Watts theorem here: an additive `k`-linear
 functor between finite-dimensional left module categories `A-mod → B-mod`
+for finite-dimensional `k`-algebras `A,B`
 is right exact iff it is naturally isomorphic to `V ⊗_A -` for a finite
 `(B,A)`-bimodule `V`. Construct the bimodule as `F(A)` and prove the
 comparison by finite free presentations, including transformations.
@@ -108,11 +122,18 @@ finite algebra models and its universal property for right-exact bilinear
 functors, including natural transformations and equivalence independence.
 For finite tensor categories give the product its componentwise monoidal
 structure, rigid duals and simple unit. Prove it is a finite tensor category;
-its simples are `S_i ⊠ T_j`, its projective covers are `P_i ⊠ Q_j`, and
+its simples are `S_i ⊠ T_j`, its projective covers are `P_i ⊠ Q_j`, where
+`P_i→S_i` and `Q_j→T_j` are the projective covers of 0.1, and
 its Grothendieck ring is the tensor product of the two Grothendieck rings.
 Compare with the split semisimple product of PivotalSpherical §6.4.
-*Needs:* 0.1–0.3, rigid tensor exactness. Source: [EGNO] Proposition 4.6.1
-and Corollary 4.6.2. Relative balanced module products remain in
+*Needs:* 0.1–0.3, rigid tensor exactness. Source: [EGNO] Definition 1.11.1
+and Proposition 1.11.2 for the product/universal property, Proposition 4.6.1
+and Corollary 4.6.2 for its monoidal structure. The simple/cover bases and
+the ring comparison are finite-algebra deductions owned here, using the
+split simple models of [EGNO] Proposition 1.8.4 and Definitions 1.8.5–6
+and the product of their finite algebra models. The dimension-product
+identity is the regular-cover calculation in 0.5, using [EGNO] Definitions
+6.1.6–7. Relative balanced module products remain in
 TensorMoritaAndCentres, which consumes this ordinary product.
 
 ### 0.5 Finite tensor Frobenius–Perron theory
@@ -122,7 +143,12 @@ Jordan–Hölder multiplicities, the ring multiplication from exact tensoring,
 and the positive dimension character, its uniqueness, exact-sequence
 additivity, multiplicativity, duality and strict positivity on nonzero objects.
 A monomorphism of equal FP dimension is an isomorphism. Construct
-`R_C = Σ_i FPdim(S_i)[P_i]` and prove
+the split Grothendieck group `K₀(proj C)` of projective objects, with
+direct-sum relations and its projective-cover basis. Exact tensoring gives
+left and right actions of the ordinary Grothendieck ring on this group.
+In `K₀(proj C) ⊗_ℤ ℝ`, define
+`R_C = Σ_i FPdim(S_i)[P_i]`, where `P_i` is the projective cover of `S_i`
+from 0.1, and prove
 `[X] R_C = FPdim(X) R_C = R_C [X]`, with
 `FPdim(C) = Σ_i FPdim(S_i) FPdim(P_i)`.
 The sum of squares is only the semisimple specialization. Compare with
@@ -130,10 +156,19 @@ The sum of squares is only the semisimple specialization. Compare with
 and PivotalSpherical Layer 6, without imposing fusion-ring unit
 multiplicities on a nonsemisimple Grothendieck ring. Prove
 `FPdim(C ⊠ D) = FPdim(C) FPdim(D)` using 0.4's simples and covers.
-For a surjective tensor functor `F:C→D` with right adjoint `I`, prove
-`FPdim(I(X)) = FPdim(C)/FPdim(D) · FPdim(X)`.
+For an exact `k`-linear strong monoidal functor `F:C→D`, define
+surjectivity by requiring **every object** of `D` to be a subquotient of
+some `F(X)` ([EGNO] Definition 1.8.3 with the corrections-list entry for
+p. 9; the uncorrected simple-only condition is insufficient). For such a
+surjective functor, first prove preservation of projectives ([EGNO]
+Theorem 6.1.16), then the identity
+`F(R_C) = FPdim(C)/FPdim(D) · R_D` in the real projective Grothendieck
+module ([EGNO] Theorem 6.2.1). Finally, for its right adjoint `I`, prove
+`FPdim(I(X)) = FPdim(C)/FPdim(D) · FPdim(X)` ([EGNO] Lemma 6.2.4).
 *Needs:* 0.1–0.4, Jordan–Hölder and the existing nonnegative-ring/Perron
-API. Source: [EGNO] §§3.3, 4.5, 6.1 and Lemma 6.2.4. This shared
+API and the projective-preservation/regular-image steps of this section.
+Source: [EGNO] §§3.3, 4.5, Definitions 6.1.6–7, Proposition 6.1.11,
+Theorems 6.1.16 and 6.2.1, and Lemma 6.2.4. This shared
 foundation has no dependency on a fibre functor or a centre theorem.
 
 ## Layer 1: module actions and module functors
@@ -159,16 +194,18 @@ adjunction. *Needs:* 0.1–0.2, 1.1. Source: [EGNO] §7.8.
 
 ### 2.1 Projectivity and components
 
-Define exactness by `Projective P → Projective (P ⋅ m)` for every `m`.
+Define exactness (`IsExactModule` in `Suggested.lean`) by
+`Projective P → Projective (P ⋅ m)` for every `m`.
 Prove invariance under module equivalence, the epimorphism `P₀ ⋅ m → m` from a projective object via the
-projective cover `P₀` of the unit, and projective iff injective. Construct the
+projective cover `P₀` of the unit, and projective iff injective (`projective_iff_injective`). Construct the
 finite decomposition into indecomposable module components using the
 relation generated by simple subquotients of action objects. *Needs:* 0–1;
 [EGNO] Definition 7.5.1, Lemmas 7.6.1, 7.6.3, Corollary 7.6.4 and Proposition 7.6.7.
 
 ### 2.2 Exactness of module functors
 
-An additive module functor with exact source is exact. Prove this with all
+An additive module functor with exact source is exact
+(`module_functor_exact` in `Suggested.lean`). Prove this with all
 linearity/action hypotheses, using projective action objects to split
 sequences. Construct module structures on adjoints between finite exact
 module categories and the adjunction unit/counit as module transformations.
@@ -180,7 +217,8 @@ for the module-category projectivity condition.
 
 ### 3.1 Representability and internal end
 
-Prove representability of the contravariant functor
+The native representability target is `internalHom_representable` in
+`Suggested.lean`. Prove representability of the contravariant functor
 `X ↦ Hom_M(X ⋅ m,n)`, including its linear naturality, by applying the
 finite-category representability theorem of 0.3 to `Cᵒᵖ`. This construction
 only needs the action to be right exact in `C` and is stated with that
@@ -220,7 +258,7 @@ See [DSPS] Theorem 2.24 and Lemma 2.25 for this weaker-input construction.
 
 ### 3.3 Comparing the action conventions
 
-For finite module action data right exact in `C`, prove the action is
+The native target is `action_exact_of_rightExact` in `Suggested.lean`. For finite module action data right exact in `C`, prove the action is
 actually exact in both variables by identifying the category with algebra
 modules through 3.2. This is [DSPS] Corollary 2.26. Compare the resulting
 module categories and functors with the convention in [EGNO] Definition
@@ -235,6 +273,14 @@ that proves it.
   and is not an internal-Hom convention in a general tensor category.
 
 
+- In `Rep(C₂)` with characteristic different from two, projective covers
+  give `R_C=1+s` and `FPdim(C)=2`. Replacing the unit cover by the
+  arbitrary projective surjection `1⊕s→1` produces `1+2s`, which is not
+  an FP eigenvector and gives the wrong dimension 3.
+- In characteristic two, the trivial-object functor
+  `Vec_k→Rep(C₂)` reaches the only simple but is not surjective in the
+  corrected subquotient-of-every-object sense: its images are semisimple
+  and cannot have the nonsemisimple projective cover as a subquotient.
 - Over `Vec_k`, a finite module category is exact iff it is semisimple.
 - Finite modules over `k[ε]/(ε²)` provide a nonexact `Vec_k`-module category:
   the unit acts as the identity, but the one-dimensional simple is not projective.
@@ -287,9 +333,10 @@ assume characteristic-zero global-dimension nonvanishing.
 ## References
 
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
-Mathematical Surveys and Monographs 205, AMS, 2015, §§1.8, 3.3, 4.2,
-4.5–4.6, 6.1–6.2, 7.1–7.2,
-7.5–7.6 and 7.8–7.10.
+Mathematical Surveys and Monographs 205, AMS, 2015, §§1.8, 1.11, 3.3,
+4.2, 4.5–4.6, 6.1–6.2, 7.1–7.3, 7.5–7.6, 7.8–7.10 and 7.12, with
+[the authors’ corrections dated November 8, 2026](https://math.mit.edu/~etingof/EGNOcorr.pdf),
+especially the p. 9 correction to Definition 1.8.3.
 
 [DSPS] C. L. Douglas, C. Schommer-Pries and N. Snyder, *The balanced tensor
 product of module categories*, [arXiv:1406.4204v3](https://arxiv.org/abs/1406.4204v3),

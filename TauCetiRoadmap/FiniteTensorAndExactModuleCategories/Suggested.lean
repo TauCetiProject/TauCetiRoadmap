@@ -3,15 +3,21 @@ import Mathlib
 /-!
 # Finite tensor and exact module categories: native target signatures
 
-The definitions below retain finite length, finite-dimensional Homs, enough
-projectives, and finitely many simple isomorphism classes. Exact module means
-projective action, independently of exactness of the action functors. Theorems
-with `sorry` are roadmap goals, not proofs. The right-module reconstruction of
-3.2 requires the finite right algebra-object module carrier and the module
-structure on an equivalence; these comparisons are not encoded by an unmarked
-underlying category equivalence. The weaker right-exact action/reconstruction
-interface of 3.3 is a separate construction in the README. OD elaboration evidence for these signatures is recorded separately
-in the submission ledger.
+The README is the roadmap. `IsFiniteLinear`, `IsFiniteLinearAction` and
+`IsExactModule` encode respectively its finite-category, action-exactness,
+and projective-action conditions. Theorems with `sorry` are target
+statements, not proofs: projective/injective comparison (2.1), exact module
+functors (2.2), internal-Hom representability (3.1), and exactness from an
+action right exact in C (3.3).
+
+The finite Deligne product (0.4) is not stated here because the pins have no
+carrier with its right-exact bilinear universal property. The regular-object
+and dimension constructions (0.5) need the projective-cover Grothendieck
+module with real coefficients and its finite-tensor FP character; the
+existing split fusion-ring character does not provide this general carrier.
+Right-module reconstruction (3.2) needs finite right algebra-object modules
+with the left C-action and the module structure on the equivalence. These
+constructions remain targets in the README.
 -/
 
 open CategoryTheory CategoryTheory.Limits
@@ -70,6 +76,22 @@ theorem module_functor_exact
     (hactM : IsFiniteLinearAction k C M) (hactN : IsFiniteLinearAction k C N)
     (hexact : IsExactModule C M) :
     PreservesFiniteLimits F ∧ PreservesFiniteColimits F := by
+  sorry
+
+/-- Section 3.1: the internal Hom represents X ↦ Hom(X ⋅ m, n). -/
+theorem internalHom_representable (hC : IsFiniteLinear k C) (hM : IsFiniteLinear k M)
+    (hlin : ∀ m : M, (MonoidalLeftAction.actionRight C m).Linear k)
+    (hrex : ∀ m : M, PreservesFiniteColimits (MonoidalLeftAction.actionRight C m))
+    (m n : M) :
+    ((MonoidalLeftAction.actionRight C m).op ⋙ yoneda.obj n).IsRepresentable := by
+  sorry
+
+/-- Section 3.3, DSPS Corollary 2.26: the weaker action is exact in both variables. -/
+theorem action_exact_of_rightExact (hC : IsFiniteLinear k C) (hM : IsFiniteLinear k M)
+    (hlin : ∀ m : M, (MonoidalLeftAction.actionRight C m).Linear k)
+    (hlin' : ∀ X : C, (MonoidalLeftAction.actionLeft M X).Linear k)
+    (hrex : ∀ m : M, PreservesFiniteColimits (MonoidalLeftAction.actionRight C m)) :
+    IsFiniteLinearAction k C M := by
   sorry
 
 end TauCetiRoadmap.FiniteTensorAndExactModuleCategories
