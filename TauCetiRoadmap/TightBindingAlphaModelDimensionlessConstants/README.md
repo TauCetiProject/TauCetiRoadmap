@@ -1,6 +1,6 @@
 # Roadmap: Dimensionless invariant constants on the tight-binding alpha discrete lattice model
 
-**Summary.** This roadmap plans the formalization of six connected layers for finite open tight-binding chains on a discrete lattice: (1) the open-chain hopping Hamiltonian `H = -t · A(P_N)` and position observable `X` on `ℓ²(Fin N)`, its standing-wave sine eigenvectors, and the fundamental transport mode `modeOneState` (`pathSinVec N 1` normalized) whose position variance `variance X ψ` ties to the dimensionless ratio `C_N(d)` (connecting to `adjSpectrum_pathGraph` in `GraphSpectra` §2.6); (2) the maximal group velocity `maxCurrent = |a * t| * λ₁(P_N)`, lattice-spacing cancellation in `tauStep`, and the step-time energy-scale convention; (3) the closed-form dimensionless constant `C_N(d)` (`coherenceConstantSq 4 = (99 - 42√5) / 5 > 1`), its saturation iff `d ∈ {2, 3}`, strict monotonicity on `{d | 3 ≤ d}`, `1 < coherenceConstantSq d < π² / 3 - 2` for `d ≥ 4`, and its asymptotic limit `Tendsto coherenceConstant atTop (𝓝 √(π² / 3 - 2))`; (4) as a linear-algebra prerequisite for correlation decay on the discrete lattice, exponential decay of connected correlations for real symmetric transfer matrices whose leading eigenvalue `μ_{i₀}` is separated from `[0, λ₁]`; (5) the dimensionless spectral gap of the open chain `chainSpectralGap N = 2 cos(π/(N+1)) - 2 cos(2π/(N+1))` (in units of `|t|`, equal to `1` at `N = 4`), the dimensionless mass constant `massConstantSq d = coherenceConstantSq d - 1` (zero exactly at `d = 2, 3`, positive for `d ≥ 4`), the unified lattice gap `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d) > 0`, and the Mandelstam–Tamm / Cramér–Rao ratio `1 / C_N(d)²`, attained exactly at `d = 2, 3`; and (6) the staggered-mass chain `m S − t A(P_N)`, whose eigenvalues satisfy `|m| ≤ |E|`, with equality attained for odd `N`.
+**Summary.** This roadmap plans the formalization of nine connected layers for finite open tight-binding chains on a discrete lattice: (1) the open-chain hopping Hamiltonian `H = -t · A(P_N)` and position observable `X` on `ℓ²(Fin N)`, its standing-wave sine eigenvectors, and the fundamental transport mode `modeOneState` (`pathSinVec N 1` normalized) whose position variance `variance X ψ` ties to the dimensionless ratio `C_N(d)` (connecting to `adjSpectrum_pathGraph` in `GraphSpectra` §2.6); (2) the maximal group velocity `maxCurrent = |a * t| * λ₁(P_N)`, lattice-spacing cancellation in `tauStep`, and the step-time energy-scale convention; (3) the closed-form dimensionless constant `C_N(d)` (`coherenceConstantSq 4 = (99 - 42√5) / 5 > 1`), its saturation iff `d ∈ {2, 3}`, strict monotonicity on `{d | 3 ≤ d}`, `1 < coherenceConstantSq d < π² / 3 - 2` for `d ≥ 4`, and its asymptotic limit `Tendsto coherenceConstant atTop (𝓝 √(π² / 3 - 2))`; (4) as a linear-algebra prerequisite for correlation decay on the discrete lattice, exponential decay of connected correlations for real symmetric transfer matrices whose leading eigenvalue `μ_{i₀}` is separated from `[0, λ₁]`; (5) the dimensionless spectral gap of the open chain `chainSpectralGap N = 2 cos(π/(N+1)) - 2 cos(2π/(N+1))` (in units of `|t|`, equal to `1` at `N = 4`), the dimensionless mass constant `massConstantSq d = coherenceConstantSq d - 1` (zero exactly at `d = 2, 3`, positive for `d ≥ 4`), the unified lattice gap `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d) > 0`, and the Mandelstam–Tamm / Cramér–Rao ratio `1 / C_N(d)²`, attained exactly at `d = 2, 3`; (6) the staggered-mass chain `m S − t A(P_N)`, whose eigenvalues satisfy `|m| ≤ |E|`, with equality attained for odd `N`; (7) proper time on the lattice: crossing `n` sites at a speed `0 < v ≤ maxCurrent` takes at least `n` step times, with equality exactly at the speed limit; (8) the open cube `P_N □ P_N □ P_N` and its product sine eigenvectors; and (9) the parity sublattice of the open cube and the staggered cube, whose eigenvalues satisfy `|m| ≤ |E|`. Every object is a finite discrete lattice: no continuum limit and no statement on `ℝ⁴` or Minkowski space is made, and the gaps are spectral gaps of finite matrices.
 
 ## Conventions
 
@@ -118,9 +118,63 @@ From 6.1, `‖staggeredPathHamiltonian t m N *ᵥ v‖² = m² ‖v‖² + t² �
 For odd `N`, `pathSinVec N ((N + 1) / 2)` has eigenvalue `2 cos (π / 2) = 0` under `openChainAdj N` and vanishes on the odd vertices, so it is fixed by `pathSublattice N` and is an eigenvector of `staggeredPathHamiltonian t m N` with eigenvalue `m`. Prove that some eigenvalue `E` has `|E| = |m|`. Only `m` is attained: `-m` is not an eigenvalue when `t ≠ 0` and `m ≠ 0`, so the spectrum-free interval around `0` is wider than `2 |m|` (at `N = 3`, `t = m = 1` it is `(-√3, 1)`).
 *Source:* J. Kogut and L. Susskind, *Hamiltonian formulation of Wilson's lattice gauge theories*, Phys. Rev. D 11 (1975), 395–408, cited for the staggered mass term only; the statement for the open chain with odd `N` is the computation of 6.1–6.2 above (a check, no external locator).
 
+## Layer 7: Proper time on the lattice: the step bound
+
+*Needs:* Layer 2 (`maxCurrent`, `tauStep`, 2.1).
+
+The causal structure here is that of the lattice: `maxCurrent t a N` is the speed limit of the chain, and the lattice spacing `a` drops out of the time bound (2.1). This is a single-particle speed limit of Lieb–Robinson type on lattice observables, not a light cone of Minkowski space; the many-body Lieb–Robinson bound is not stated in this roadmap.
+
+### 7.1 The step bound (`natCast_mul_tauStep_le`)
+
+For `0 < v ≤ maxCurrent t a N`, prove `n * tauStep t N ≤ n * |a| / v`: crossing `n` sites at speed `v` takes at least `n` step times.
+
+### 7.2 Saturation at the speed limit (`natCast_mul_tauStep_eq_iff`)
+
+For `1 ≤ n` and `0 < v ≤ maxCurrent t a N`, prove `n * tauStep t N = n * |a| / v ↔ v = maxCurrent t a N`.
+*Source:* the computation of 2.1 (a check, no external source); the operator version for states with nonzero current is in the author's Proper-Time-General-Relativity repository (`elapsed_le_travelTime`). For the many-body bound see Lieb–Robinson (1972).
+
+## Layer 8: The open cube as a Cartesian product of paths
+
+*Needs:* 1.2 and Mathlib (`SimpleGraph.boxProd`, `SimpleGraph.boxProd_adj`).
+
+`openCubeGraph N = (P_N □ P_N) □ P_N` on `(Fin N × Fin N) × Fin N`, `openCubeAdj N` is its real adjacency matrix, and `cubeSinVec N i j k x = pathSinVec N i x₁ · pathSinVec N j x₂ · pathSinVec N k x₃`.
+
+### 8.1 Product eigenvectors (`openCubeAdj_mulVec_cubeSinVec`)
+
+Prove `openCubeAdj N *ᵥ cubeSinVec N i j k = (2 cos (π i / (N + 1)) + 2 cos (π j / (N + 1)) + 2 cos (π k / (N + 1))) • cubeSinVec N i j k`, from `A_{Γ □ Δ} = A_Γ ⊗ I + I ⊗ A_Δ` and 1.2.
+*Source:* Brouwer–Haemers (2012), §1.4.6 (*Cartesian products*, p. 10): if `u` and `v` are eigenvectors of `Γ` and `Δ` with eigenvalues `θ` and `η`, then `w(x, y) = u_x v_y` is an eigenvector of `Γ □ Δ` with eigenvalue `θ + η`.
+
+### 8.2 The fundamental mode of the cube at `N = 4` (`openCubeAdj_four_mulVec_cubeSinVec_one`)
+
+Prove `openCubeAdj 4 *ᵥ cubeSinVec 4 1 1 1 = (3 φ) • cubeSinVec 4 1 1 1` (sanity check of the definitions, from 8.1 and 1.3).
+
+## Layer 9: Crystal sublattices of the open cube and the staggered cube
+
+*Needs:* Layer 8, and the argument of 6.1–6.2.
+
+`cubeSublattice N = Matrix.diagonal (fun x => (-1) ^ (x₁ + x₂ + x₃))` splits the cube into its even and odd sites, and `staggeredCubeHamiltonian t m N = m • cubeSublattice N - t • openCubeAdj N`.
+
+### 9.1 Parity anticommutation (`cubeSublattice_mul_self`, `cubeSublattice_mul_openCubeAdj`)
+
+Prove `cubeSublattice N * cubeSublattice N = 1` and `cubeSublattice N * openCubeAdj N = -(openCubeAdj N * cubeSublattice N)`: every edge of the cube changes one coordinate by `1`, so it changes the parity of `x₁ + x₂ + x₃`.
+*Source:* Brouwer–Haemers (2012), §1.3.6 (*Bipartite graphs*): the spectrum of a bipartite graph is symmetric with respect to `0`; Proposition 3.4.1 gives the converse.
+
+### 9.2 Bound for the staggered cube (`abs_le_abs_of_staggeredCubeHamiltonian_mulVec`)
+
+From 9.1, as in 6.2, prove that every eigenvalue `E` of `staggeredCubeHamiltonian t m N` satisfies `|m| ≤ |E|`.
+
+## Closing the model
+
+The model is closed by roadmaps that consume this one; their objects are owned there and are not restated here.
+
+- **Horizon bits and boundary entropy:** `HorizonThermodynamicsAndUnruh`, Layers 2–3 (`bitArea`, `areaEntropy`, `horizonBitEnergy`, the chain to `k_B T log 2`).
+- **Quantum information (bit gate):** `TightBindingAlphaModel` 1.1–1.2 (`bitsAvailable`, opened exactly from `d = 4`, where `massConstantSq` of 5.2 becomes positive) and `HorizonThermodynamicsAndUnruh` 3.1.
+- **Tight-binding alpha model:** `TightBindingAlphaModel`, the downstream consumer of Layers 3 and 5.
+- **Dark ring:** `TightBindingAlphaModel`, Layer 3 (`softCoupling`, `darkRingTransfer`).
+
 ## Scope and ownership
 
-- This roadmap owns the Mathlib-based open-chain Hamiltonian, position observable, fundamental transport mode `modeOneState`, tight-binding group-velocity and step-time identities, closed-form dimensionless constant `C_N(d)` and its asymptotic limit, the transfer-matrix spectral-gap correlation-decay prerequisite on the discrete lattice, the Layer 5 objects `chainSpectralGap`, `massConstantSq`, `latticeUnifiedGap` and `mandelstamTammRatio`, and the Layer 6 staggered-mass chain (`pathSublattice`, `staggeredPathHamiltonian`).
+- This roadmap owns the Mathlib-based open-chain Hamiltonian, position observable, fundamental transport mode `modeOneState`, tight-binding group-velocity and step-time identities, closed-form dimensionless constant `C_N(d)` and its asymptotic limit, the transfer-matrix spectral-gap correlation-decay prerequisite on the discrete lattice, the Layer 5 objects `chainSpectralGap`, `massConstantSq`, `latticeUnifiedGap` and `mandelstamTammRatio`, the Layer 6 staggered-mass chain (`pathSublattice`, `staggeredPathHamiltonian`), the Layer 8 open cube (`openCubeGraph`, `openCubeAdj`, `cubeSinVec`) and the Layer 9 staggered cube (`cubeSublattice`, `staggeredCubeHamiltonian`).
 - 1.2 is the multiple by `-t` of the sine-eigenvector equation for the adjacency matrix of the path; `GraphSpectra` §2.6 derives `adjSpectrum_pathGraph` from those eigenvectors (`TauCeti.pathSinVec` and `SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec` in Tau Ceti's `PathGraph/AdjSpectrum.lean`).
 - Full operator-level velocity-band threshold (`TightBindingChain.threshold`), speed-limit (`TightBindingChain.maxCurrent`), Mandelstam–Tamm current bounds, and the prior formalization of `C_N(d)` are in `leanprover-community/physlib` under `PhyslibAlpha/CondensedMatter/TightBindingChain/`:
   - `VelocityBand/Basic.lean` (`TightBindingChain.threshold`)
@@ -134,7 +188,8 @@ For odd `N`, `pathSinVec N ((N + 1) / 2)` has eigenvalue `2 cos (π / 2) = 0` un
 ## References
 
 - J. Kogut and L. Susskind, *Hamiltonian formulation of Wilson's lattice gauge theories*, Phys. Rev. D 11 (1975), 395–408, DOI `10.1103/PhysRevD.11.395`.
-- A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), DOI `10.1007/978-1-4614-1939-6`, §1.4.4 (*The path*, p. 9).
+- A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), DOI `10.1007/978-1-4614-1939-6`, §1.3.6 (*Bipartite graphs*), §1.4.4 (*The path*, p. 9), §1.4.6 (*Cartesian products*, p. 10), Proposition 3.4.1.
+- E. H. Lieb and D. W. Robinson, *The finite group velocity of quantum spin systems*, Commun. Math. Phys. 28 (1972), no. 3, 251–257, DOI `10.1007/BF01645779`.
 - `leanprover-community/physlib` (prior formalization):
   - `PhyslibAlpha/CondensedMatter/TightBindingChain/VelocityBand/Basic.lean` (`TightBindingChain.threshold`)
   - `PhyslibAlpha/CondensedMatter/TightBindingChain/Current/SpeedLimit.lean` (`TightBindingChain.maxCurrent`)

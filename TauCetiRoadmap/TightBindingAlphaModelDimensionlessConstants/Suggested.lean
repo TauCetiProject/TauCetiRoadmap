@@ -339,4 +339,79 @@ theorem exists_staggeredPathHamiltonian_mulVec_abs_eq {N : ℕ} (hN : Odd N) (t 
       |E| = |m| := by
   sorry
 
+/-! ## Layer 7: Proper time on the lattice: the step bound -/
+
+/-- `README.md`, Layer 7, `7.1`: crossing `n` sites at a speed `0 < v ≤ maxCurrent t a N` takes
+at least `n` step times; the lattice spacing `a` drops out of the bound. -/
+theorem natCast_mul_tauStep_le {t a v : ℝ} {N : ℕ} (n : ℕ) (hv : 0 < v)
+    (hvc : v ≤ maxCurrent t a N) : (n : ℝ) * tauStep t N ≤ n * |a| / v := by
+  sorry
+
+/-- `README.md`, Layer 7, `7.2`: for `1 ≤ n` the bound of 7.1 is saturated exactly at the speed
+limit `v = maxCurrent t a N`. -/
+theorem natCast_mul_tauStep_eq_iff {t a v : ℝ} {N n : ℕ} (hn : 1 ≤ n) (hv : 0 < v)
+    (hvc : v ≤ maxCurrent t a N) :
+    (n : ℝ) * tauStep t N = n * |a| / v ↔ v = maxCurrent t a N := by
+  sorry
+
+/-! ## Layer 8: The open cube as a Cartesian product of paths -/
+
+/-- The open cube `P_N □ P_N □ P_N` on `(Fin N × Fin N) × Fin N`. -/
+abbrev openCubeGraph (N : ℕ) : SimpleGraph ((Fin N × Fin N) × Fin N) :=
+  SimpleGraph.boxProd (SimpleGraph.boxProd (SimpleGraph.pathGraph N) (SimpleGraph.pathGraph N))
+    (SimpleGraph.pathGraph N)
+
+/-- The real adjacency matrix of the open cube. -/
+noncomputable def openCubeAdj (N : ℕ) :
+    Matrix ((Fin N × Fin N) × Fin N) ((Fin N × Fin N) × Fin N) ℝ :=
+  letI := Classical.decRel (openCubeGraph N).Adj
+  (openCubeGraph N).adjMatrix ℝ
+
+/-- The product sine vector `x ↦ pathSinVec N i x₁ · pathSinVec N j x₂ · pathSinVec N k x₃`. -/
+noncomputable def cubeSinVec (N i j k : ℕ) (x : (Fin N × Fin N) × Fin N) : ℝ :=
+  pathSinVec N i x.1.1 * pathSinVec N j x.1.2 * pathSinVec N k x.2
+
+/-- `README.md`, Layer 8, `8.1`: product sine vectors are eigenvectors of the open cube, with
+eigenvalue the sum of the three path eigenvalues. -/
+theorem openCubeAdj_mulVec_cubeSinVec (N i j k : ℕ) :
+    openCubeAdj N *ᵥ cubeSinVec N i j k =
+      (2 * Real.cos (Real.pi * i / (N + 1)) + 2 * Real.cos (Real.pi * j / (N + 1)) +
+        2 * Real.cos (Real.pi * k / (N + 1))) • cubeSinVec N i j k := by
+  sorry
+
+/-- `README.md`, Layer 8, `8.2` (sanity check of the definitions): at `N = 4` the fundamental
+mode of the cube has eigenvalue `3 φ`. -/
+theorem openCubeAdj_four_mulVec_cubeSinVec_one :
+    openCubeAdj 4 *ᵥ cubeSinVec 4 1 1 1 = (3 * Real.goldenRatio) • cubeSinVec 4 1 1 1 := by
+  sorry
+
+/-! ## Layer 9: Crystal sublattices of the open cube and the staggered cube -/
+
+/-- The sublattice sign `(-1) ^ (x₁ + x₂ + x₃)` of the open cube. -/
+noncomputable def cubeSublattice (N : ℕ) :
+    Matrix ((Fin N × Fin N) × Fin N) ((Fin N × Fin N) × Fin N) ℝ :=
+  Matrix.diagonal fun x => (-1) ^ ((x.1.1 : ℕ) + x.1.2 + x.2)
+
+/-- The open cube with staggered mass `m`: `m S - t A(P_N □ P_N □ P_N)`. -/
+noncomputable def staggeredCubeHamiltonian (t m : ℝ) (N : ℕ) :
+    Matrix ((Fin N × Fin N) × Fin N) ((Fin N × Fin N) × Fin N) ℝ :=
+  m • cubeSublattice N - t • openCubeAdj N
+
+/-- `README.md`, Layer 9, `9.1`: the cube sublattice sign squares to the identity. -/
+theorem cubeSublattice_mul_self (N : ℕ) : cubeSublattice N * cubeSublattice N = 1 := by
+  sorry
+
+/-- `README.md`, Layer 9, `9.1`: every edge of the cube changes the parity of `x₁ + x₂ + x₃`, so
+the sublattice sign anticommutes with the cube adjacency. -/
+theorem cubeSublattice_mul_openCubeAdj (N : ℕ) :
+    cubeSublattice N * openCubeAdj N = -(openCubeAdj N * cubeSublattice N) := by
+  sorry
+
+/-- `README.md`, Layer 9, `9.2`: every eigenvalue `E` of the staggered cube satisfies
+`|m| ≤ |E|`. -/
+theorem abs_le_abs_of_staggeredCubeHamiltonian_mulVec {t m E : ℝ} {N : ℕ}
+    {v : (Fin N × Fin N) × Fin N → ℝ} (hv : v ≠ 0)
+    (hE : staggeredCubeHamiltonian t m N *ᵥ v = E • v) : |m| ≤ |E| := by
+  sorry
+
 end TauCetiRoadmap.TightBindingAlphaModelDimensionlessConstants
