@@ -205,9 +205,9 @@ make pullback strong symmetric monoidal on module sheaves, extending Tau Ceti's
 `QuasicoherentSheaf.pullbackBraided`. Identify the resulting identity and composition coherences
 with Mathlib's `SheafOfModules.pullbackId` and `SheafOfModules.pullbackComp` (on schemes
 `Scheme.Modules.pullbackId` and `Scheme.Modules.pullbackComp`), using the unit, symmetry and
-composition laws `TauCeti.SheafOfModules.pullback_η`,
-`TauCeti.SheafOfModules.pullback_map_braiding_hom_comp_δ`, `TauCeti.SheafOfModules.pullback_comp_η`
-and `TauCeti.SheafOfModules.pullback_comp_δ`. *Needs:* §1.1; Mathlib `SheafOfModules.pullback`,
+composition laws `SheafOfModules.pullback_η`,
+`SheafOfModules.pullback_map_braiding_hom_comp_δ`, `SheafOfModules.pullback_comp_η`
+and `SheafOfModules.pullback_comp_δ`. *Needs:* §1.1; Mathlib `SheafOfModules.pullback`,
 `SheafOfModules.pullbackId`, `SheafOfModules.pullbackComp`,
 `TopCat.Presheaf.isIso_iff_stalkFunctor_map_iso`; Tau Ceti
 `SheafOfModules.pullbackOplaxMonoidal`, `TauCeti.SheafOfModules.tensorStalkEquiv` and the
@@ -227,8 +227,7 @@ four laws just named.
   `e_j ⊗ e_i`; a structure compatible only with the associator would not pin this.
 - For `X = 𝔸¹_k`, `U = D(t)` with open immersion `j`, and `E = F = j_! 𝒪_U` (global sections `0`,
   stalk `𝒪_{X,x}` at `x ∈ U`, so not quasi-coherent), pull back along a point `x`: by §1.1 both
-  sides are `κ(x)` for `x ∈ U` and `0` at the origin. Tau Ceti's quasi-coherent case does not cover
-  this instance.
+  sides are `κ(x)` for `x ∈ U` and `0` at the origin.
 - The theorem is about morphisms of ringed spaces, whose inverse images are filtered colimits, and
   fails for a general continuous functor of sites: for the functor from the discrete category on two
   objects `a`, `b` to the one-object category, both with the trivial topology and constant
@@ -338,9 +337,7 @@ bijective for the flat `𝒪_{Y,f(x)} → 𝒪_{X,x}` and the finitely presented
 Prove `isIso_pullbackIhomComparison_app_of_flat`: for a flat morphism of schemes `f : X ⟶ Y`, a
 finitely presented `M : Y.Modules` and an arbitrary `N : Y.Modules`, the pinned comparison
 `((Scheme.Modules.pullback f).ihomComparison M).app N` is an isomorphism. Tau Ceti's
-`Scheme.Hom.isIso_pullback_ihomComparison_app` proves this for quasi-coherent `N`. The statement
-carries `M`'s quasi-coherence, which finite presentation implies, because the pinned comparison is
-built on it. It is the ringed-space theorem at `f.base`, `f.toRingCatSheafHom`, through
+`Scheme.Hom.isIso_pullback_ihomComparison_app` proves this for every `N`. The statement carries `M`'s quasi-coherence, which finite presentation implies, as an instance argument. It is the ringed-space theorem at `f.base`, `f.toRingCatSheafHom`, through
 `CategoryTheory.Functor.ihomComparison_app_eq_curry`. A second route stays on schemes: invertibility is checked on
 the preimages of an open cover of `Y` (`Scheme.Modules.isIso_iff_of_isOpenCover`), and the
 comparison restricts to opens (`Scheme.Opens.isIso_pullback_ihomComparison_app`,
@@ -375,8 +372,7 @@ route only), `Scheme.Modules.isIso_iff_of_isOpenCover`,
 - On `Y = 𝔸¹_k` with `U = D(t)` and `j : U → Y`, take `M = 𝒪_Y/(t)` and the non-quasi-coherent
   `N = j_! 𝒪_U ⊕ 𝒪_Y/(t)`, and let `f : Spec k[t]_(t) → Y` be the flat localization at the origin.
   `Hom(M, N)` is the `t`-torsion of `N`; the stalks of `j_! 𝒪_U` are `0` or domains, so it is the
-  skyscraper `k` at the origin, and both sides of the comparison are `k` at the closed point. The
-  pinned theorem does not apply, since `N` is not quasi-coherent.
+  skyscraper `k` at the origin, and both sides of the comparison are `k` at the closed point.
 - `M = 0` and `M = 𝒪_Y`: both sides are `0`, respectively `f^* N`, and the comparison is the
   identity under `Hom(𝒪, −) = id`.
 
@@ -412,7 +408,7 @@ ringed spaces `(f, φ) : X → Y` and `n : ℕ`, Tau Ceti's comparisons
 `f^* ∧ⁿ(M) → ∧ⁿ(f^* M)`, are isomorphisms at every `𝒪_Y`-module `M` (Stacks Project, Tag 01CI).
 For a morphism of schemes they are `Scheme.Modules.pullbackSymmetricPowerComparison f n` and
 `Scheme.Modules.pullbackExteriorPowerComparison f n`, the instance `f.base`, `f.toRingCatSheafHom`;
-Tau Ceti proves them invertible at quasi-coherent `M` and in degree one. Route: by §1.1 and the
+Tau Ceti proves them invertible for every `M`. Route: by §1.1 and the
 stalk formula above, at `x` both sides are `Symⁿ` (respectively `∧ⁿ`) over `𝒪_{X,x}` of
 `𝒪_{X,x} ⊗ M_{f(x)}`, the stalk of the comparison is the scalar-extension isomorphism
 `IsBaseChange.symmetricPowerEquiv` (respectively `IsBaseChange.exteriorPowerEquiv`), and stalks
@@ -439,7 +435,7 @@ symmetric comparison carries `f^*` of `SheafOfModules.symmetricPowerMul` to
   comparison sends `e₁ ∧ e₂` to `e₁ ∧ e₂`, not to its negative; `∧³` is `0` on both sides.
 - `Y = 𝔸¹_k`, `M = j_! 𝒪_U` for `U = D(t)` (not quasi-coherent), `f` the inclusion of a point `x`:
   `Sym²` gives `κ(x)` on both sides for `x ∈ U` and `0` at the origin, and `∧²` gives `0` on both
-  sides; Tau Ceti's quasi-coherent case does not cover this instance.
+  sides.
 
 ### 3.2 The determinant of an extension
 
@@ -718,11 +714,11 @@ to `TauCeti/AlgebraicGeometry/`):
   (VectorBundle/Dual/Dualizable.lean);
 - quasi-coherence of internal Hom from a finitely presented source,
   `isQuasicoherent_ihom_of_isFinitePresentation` (Modules/InternalHom/Quasicoherent.lean); the
-  base-change comparison `CategoryTheory.Functor.ihomComparison` for a quasi-coherent source
+  base-change comparison `CategoryTheory.Functor.ihomComparison`
   (TauCeti/CategoryTheory/Monoidal/Closed/Functor.lean); its invertibility for a finite locally free source
   and any target and morphism, `FiniteLocallyFreeSheaf.isIso_pullback_ihomComparison`
   (VectorBundle/InternalHom/Pullback.lean), and for a flat morphism, a finitely presented source
-  and a quasi-coherent target, `Scheme.Hom.isIso_pullback_ihomComparison_app`
+  and any target, `Scheme.Hom.isIso_pullback_ihomComparison_app`
   (Modules/Pullback/InternalHom/Flat.lean); `Hom(E, 𝒪_X) ⊗ N ≅ Hom(E, N)` for locally free `E` of
   finite type, `Scheme.Modules.isIso_dualTensorIhom_of_isLocallyFree` (Modules/Dual.lean);
 - the ranks of powers of a finite locally free `E` at a point `x`, the simp lemmas
@@ -864,9 +860,9 @@ At Tau Ceti `2fd255d9`, besides the declarations listed under Scope and ownershi
   quasi-coherent sheaves `Scheme.Hom.exact_map_pullback_of_flat` and
   `Scheme.Hom.preservesKernel_pullback_of_flat` (TauCeti/AlgebraicGeometry/Modules/Pullback/Flat.lean);
 - module sheaves on a space: `TauCeti.SheafOfModules.ringCatSheaf`; the unit, tensor, symmetry and
-  composition laws of the oplax monoidal pullback, `TauCeti.SheafOfModules.pullback_η`,
-  `TauCeti.SheafOfModules.pullback_δ`, `TauCeti.SheafOfModules.pullback_map_braiding_hom_comp_δ`,
-  `TauCeti.SheafOfModules.pullback_comp_η` and `TauCeti.SheafOfModules.pullback_comp_δ`
+  composition laws of the oplax monoidal pullback, `SheafOfModules.pullback_η`,
+  `SheafOfModules.pullback_δ`, `SheafOfModules.pullback_map_braiding_hom_comp_δ`,
+  `SheafOfModules.pullback_comp_η` and `SheafOfModules.pullback_comp_δ`
   (TauCeti/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Pushforward.lean); the stalk module
   `SheafOfModules.stalkModule` and the invariance of stalks under sheafification
   `PresheafOfModules.sheafificationStalkEquiv` (…/Sheaf/Stalk.lean); exactness of forgetting the

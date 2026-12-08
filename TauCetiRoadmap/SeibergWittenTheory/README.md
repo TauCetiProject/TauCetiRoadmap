@@ -261,13 +261,13 @@ action of compact Spin and its differential, the Fock comparison and the SU(2) l
 The Hodge star of middle-degree forms on an oriented Riemannian four-manifold, the smooth self-dual
 and anti-self-dual forms, the projections `(1 ± ⋆)/2` and the rank three of the fibres are Tau Ceti's
 (`TauCeti.RoughForm.hodgeStar`, `TauCeti.SmoothForm.selfDualForms`, `TauCeti.SmoothForm.antiSelfDualForms`,
-`TauCeti.SmoothForm.selfDualPart`, `TauCeti.RoughForm.two_mul_finrank_map_proj_selfDualForms`), and
+`TauCeti.SmoothForm.selfDualPart`, `TauCeti.two_mul_finrank_selfDualSubspace`), and
 ComplexKahlerGeometry §5.1 uses the same star. The pointwise star alone does not give the bundles:
 construct from these forms the smooth rank-three eigenbundles
 `Λ± ⊂ Λ²T*X` as smooth vector subbundles whose smooth sections are these forms, with the orthogonal
 bundle projections `(1 ± ⋆)/2`. *Needs:* ComplexKahlerGeometry §5.1; Tau Ceti
 `TauCeti.SmoothForm.selfDualForms`, `TauCeti.SmoothForm.selfDualPart`,
-`TauCeti.RoughForm.two_mul_finrank_map_proj_selfDualForms`; Mathlib `ContMDiffVectorBundle`.
+`TauCeti.two_mul_finrank_selfDualSubspace`; Mathlib `ContMDiffVectorBundle`.
 
 Pointwise, on a Hermitian Clifford module over V with positive half W⁺ of complex dimension two, the
 Clifford map `C(iα) = i c₂(α)|W⁺` is Tau Ceti's `TauCeti.SeibergWitten.cliffordRestriction`, a real
@@ -1651,7 +1651,7 @@ All the declarations below are proved at the pin.
 - *Self-dual forms* (`TauCeti/Geometry/Manifold/Riemannian/SelfDual/Basic.lean`,
   `TauCeti/Geometry/Manifold/Riemannian/HodgeStar/Basic.lean`): `TauCeti.RoughForm.hodgeStar`,
   `TauCeti.SmoothForm.selfDualForms`, `TauCeti.SmoothForm.antiSelfDualForms`, `TauCeti.SmoothForm.selfDualPart`,
-  `TauCeti.RoughForm.two_mul_finrank_map_proj_selfDualForms`.
+  `TauCeti.two_mul_finrank_selfDualSubspace`.
 - *The Fock module of an orthogonal complex structure* (`TauCeti/RepresentationTheory/Spin/Polarization/`,
   `TauCeti/Analysis/InnerProductSpace/HodgeStar/Kahler/Basic.lean`): `TauCeti.AlmostComplexStructure.realFockAction`,
   `TauCeti.AlmostComplexStructure.positiveHalfSpinors_realFockAction`,

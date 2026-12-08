@@ -37,7 +37,7 @@ Headline theorems of the roadmap that are not statable at the pins:
 
 * flat base change of internal Hom from a finitely presented source along a morphism of ringed
   spaces (Layer 2): the base-change comparison `f^* Hom(M, N) → Hom(f^* M, f^* N)` exists at the
-  pin only on schemes and for a quasi-coherent source, where it is built from the inverse of the
+  pin on schemes, where it is built from the inverse of the
   tensor comparison; the scheme case is stated;
 * the canonical isomorphism `det E′ ⊗ det E″ ≅ det E` of a short exact sequence of finite locally
   free sheaves, given locally by `e′ ⊗ ẽ″ ↦ e′ ∧ ẽ″` for lifts `ẽ″`, and its split case
@@ -129,8 +129,8 @@ spaces `(f, φ) : X → Y` and every `n`, Tau Ceti's canonical comparison
 `f^* (Symⁿ M) → Symⁿ (f^* M)` for the pullback adjunction is a natural isomorphism, for every
 `𝒪_Y`-module `M` (Stacks Project, Tag 01CI). For a morphism of schemes this is the instance
 `f.base`, `f.toRingCatSheafHom`, which is `Scheme.Modules.pullbackSymmetricPowerComparison f n`;
-Tau Ceti proves invertibility there at quasi-coherent `M`
-(`isIso_pullbackSymmetricPowerComparison_app`) and in degree one. -/
+Tau Ceti proves invertibility there for every `M`
+(`isIso_pullbackSymmetricPowerComparison_app`). -/
 theorem symmetricPower_pullback_isIso {X Y : TopCat.{u}} (f : X ⟶ Y)
     {𝒪X : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u}}
     {𝒪Y : Sheaf (Opens.grothendieckTopology Y) CommRingCat.{u}}
@@ -147,8 +147,8 @@ spaces `(f, φ) : X → Y` and every `n`, Tau Ceti's canonical comparison
 `f^* (∧ⁿ M) → ∧ⁿ (f^* M)` for the pullback adjunction is a natural isomorphism, for every
 `𝒪_Y`-module `M` (Stacks Project, Tag 01CI). For a morphism of schemes this is the instance
 `f.base`, `f.toRingCatSheafHom`, which is `Scheme.Modules.pullbackExteriorPowerComparison f n`;
-Tau Ceti proves invertibility there at quasi-coherent `M`
-(`isIso_pullbackExteriorPowerComparison_app`) and in degree one. -/
+Tau Ceti proves invertibility there for every `M`
+(`isIso_pullbackExteriorPowerComparison_app`). -/
 theorem exteriorPower_pullback_isIso {X Y : TopCat.{u}} (f : X ⟶ Y)
     {𝒪X : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u}}
     {𝒪Y : Sheaf (Opens.grothendieckTopology Y) CommRingCat.{u}}
