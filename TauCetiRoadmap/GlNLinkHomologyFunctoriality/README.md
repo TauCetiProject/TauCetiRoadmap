@@ -475,8 +475,8 @@ distinct-root statements: the crossing calculation that a positive crossing with
 (negative crossings `−k`), the splitting of tangle complexes, and the diagonality of the
 Reidemeister equivalences. Neither its tensor decomposition for repeated roots nor the split
 deformation theorem of its §5.3 enters: the scalar detection of Ehrig–Tubbenhauer–Wedrich,
-Lemmas 4.9–4.10 (§5.4), needs only the generic specialization and a simple resolution on which
-the maps are nonzero.
+Lemmas 4.9–4.10 (§5.4), needs only the split specialization `sp_Σ` and a simple resolution on
+which the maps are nonzero.
 
 *Needs:* §§3.1, 4.1; EquivariantGlNLinkHomology §5.2 (the split separable case).
 
