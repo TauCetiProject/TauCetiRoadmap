@@ -30,6 +30,10 @@ entries one at a time by one-sided Poisson summation (Layer 6). The factor `b^(�
 reduction fixes a given vector. The roadmap ends with the share of bad types in the regular representation of
 `∏ GL_r(𝔽_q)` (8.2), which the spanning theorem needs for the dimension of the good forms.
 
+Layer 9 compares one statement of the route with the standard theory, and no other layer uses it: the bound for the
+sums over sublattices (1.1 (c)) also follows from the count of the submodules of given colength over a discrete
+valuation ring.
+
 The statements are made for filling data over a CM field, the abstract structure of SecondMomentsOfPoincareSeries §4.1,
 and not on the admissible data directly. SecondMomentsOfPoincareSeries §5.5 builds filling data from the admissible data
 of OneSidedPrimeSumBoundsAndAdmissibleData §3.2, and SecondMomentsOfPoincareSeries applies the results of this roadmap
@@ -42,7 +46,12 @@ there.
 proof introduces, `this roadmap's own formulation:`, or `definitions and conventions`. `*Method of the formal proof:*`
 says how the formal proof proves it. `*Needs:*` lists the sections the statement rests on. `[ShortProof]` names the
 shorter formal proof that this family follows; a path is under its directory `src/`, followed by the declaration. Where a
-section states more than [ShortProof] proves, its last sentence says which case [ShortProof] proves.
+section states more than [ShortProof] proves, its last sentence says which case [ShortProof] proves. A `*Proof route:*`
+paragraph after the method line (7.4, 8.2 (a) and the sections of Layer 9) derives the statement from theorems of other
+roadmaps; that derivation is the proof this roadmap asks for, and the method line records how [ShortProof] proves the
+statement. A paragraph **In standard terms.** says what an object or a statement of the route is in the standard
+theory, or names a standard theorem that also implies a statement; it creates no dependency. The sections of Layer 9
+state such comparisons as statements to prove.
 
 **Fields.** `E` is a CM field with complex conjugation `x ↦ x̄`, `f` the number of its infinite places, `Φ_v` the chosen
 complex embedding at the infinite place `v`, `rd_E` its root discriminant, `𝔸_f` its finite adeles and `Ô` their
@@ -99,7 +108,7 @@ places, `ϱ` (with `m = 2ϱ + 2` lifts), `k` (the rank of `X₀`) and `r = 2ϱ +
 
 **Two letters with two meanings.** `f` is the number of infinite places in exponents, products and counts, and the
 frame in `f_a`, `γf`, `sf` and the like. `r` is `2ϱ + k + 1` except where a section gives it another meaning: the rank
-of a lattice in 1.1, 5.2 and 5.3, a real number or a tuple of scales in 6.2, 6.3 and 7.5, and any rank in 8.2.
+of a lattice in 1.1, 5.2, 5.3 and 9.1, a real number or a tuple of scales in 6.2, 6.3 and 7.5, and any rank in 8.2.
 
 ## Layer 1: Lattices over a CM field
 
@@ -133,6 +142,9 @@ index of `Ô` (both sides in `[0, ∞]`).
 (d) More generally, let `R` be a commutative ring whose ideals of finite index are principal. Then
 `Σ_{M ⊂ R^r of finite index} [R^r : M]^(−(r+μ)) ≤ (Σ_I [R : I]^(−μ))^r`. The ring `Ô` has this property.
 
+**In standard terms.** Statement (c) is the case `R = Ô` of (d); it also follows from the count of the submodules of
+given colength over the completions of `𝒪_E` (9.1).
+
 *Needs:* none.
 
 [ShortProof], `New/Spanning/RemainingTerms/Discriminants.lean` (`New.Filling.IsLatticeOfRank.tsum_submoduleIndex_inv_pow_le`,
@@ -161,6 +173,11 @@ places together. For a subspace `U ⊂ E^κ` let `d(U)` be the discriminant (1.1
 
 (b) *Height zeta function.* For every `s`, `Σ_U d(U)^(−(k+1)) ≤ (200fk·rd_E)^(f(k+1)s)`, the sum over all subspaces
 `U ⊂ E^κ` of codimension `s`.
+
+The bound (b) does not depend on `u` and is explicit in `f`, `k` and `rd_E`, as 5.3 requires: there it is applied to
+`Λ_u` for every `u` that the average over the classes runs through, and `b` is tied to `E` only through the size
+conditions of the filling data. An asymptotic count of the subspaces `U` with `d(U) ≤ B`, whose constants depend on
+`E` and on `u`, gives the convergence of the sum in (b) and not such a bound.
 
 *Needs:* 1.1, AdelicHeightsAndSuccessiveMinima §3.1 (Minkowski's second theorem over a number field), ShortGRH
 background (Jacobi's identity over `Ô ⊂ 𝔸_f`: let `J` be a unimodular hermitian matrix, `F` an integral matrix and
@@ -796,6 +813,15 @@ Let `E` be a totally complex number field with `f` infinite places. For `ν ∈ 
 `ρ_k(r) = r^k·min(1, r)⁶` and `[y]_T` is the generalised index at `T`. Both products are over the infinite places `v`
 of `E`; on the right the factor `(bB²)³` is inside the product, so the bound is `(bB²)^{3f}·∏_v |x_v|^k`.
 
+**In standard terms.** The summand of (a) is `H(ν)^(−3)` for Mathlib's multiplicative height `H = Height.mulHeight₁`
+on `E`: by `NumberField.mulHeight₁_eq`, `H(ν)` is the product of the `max(1, |Φ_v ν|)²` over the infinite places, a
+complex place counting twice, and of the `max(1, |ν|_𝔭)` over the finite places, for the absolute values of
+`NumberField.FinitePlace`, normalised by `|ϖ_𝔭|_𝔭 = N𝔭^(−1)`; this last product is `N(𝔡(ν))`. So (a) bounds the
+partial sums of the height zeta function of the projective line over `E` at `3`. The bound of (a) is explicit and
+depends on the degree only, so that the size conditions of the filling data absorb it into the power of `b` in (b), for
+every admissible field; this is the form 6.4 uses. An asymptotic count of the `ν` with `H(ν) ≤ B`, field by field,
+gives the convergence of the sum and no bound of this kind.
+
 *Needs:* none.
 
 [ShortProof], `New/Spanning/MainTerm/Frequencies.lean` (`New.sum_height_inv_cube_le`),
@@ -820,6 +846,11 @@ integral off `T`. Let `F ≥ 0` be integrable and lower semicontinuous at the po
 `β` satisfy `|∫ χ(ξx)F(x) dx| ≤ β(ξ)·B₀` for every unit `ξ`, and let `ε` bound every finite sum of
 `β(P_{r'}(y))` over nonzero `T`-integers `y`, where `r'_v = 2πi/(Φ_v(ϖ)r_v)`. Then
 `Σ_{t∈V} F(P_r(t)) ≤ (vol(Ô)/∏_v r_v²)·(εB₀ + ∫F)`.
+
+The equality of AnalyticNumberTheoryPartII §5.3h is for Schwartz–Bruhat functions, and the functions to which 6.4
+applies this inequality are not of that class: they are built from the forms of the sieve systems of 6.4, whose entry
+maps send every non-unit to `1`, so that they are in general discontinuous at the non-units, the point `0` among them,
+and below the top form 6.1 (b) gives only their lower semicontinuity.
 
 *Needs:* AnalyticNumberTheoryPartII §5.3h (Poisson summation on the adeles; the self-dual measure),
 AdelicUnitaryGroupsAndAlgebraicModularForms §2.3 (b) (one-sided Poisson summation on the adeles of a totally complex
@@ -981,11 +1012,65 @@ and uniqueness of the factorisation `u⁻¹w_pσu′`); DivisibilityOfThetaDeriv
 
 *Origin:* adapted from Siegel's main theorem (Siegel (1935); Shimura (1997)): here, an upper bound, with the factor
 `1 + b^(−6)`, for the sum over the classes and the rational vectors of given norm of a test function at `T`. It is
-bounded by its integral over the sphere at `T`, times the archimedean density and the Siegel constant.
+bounded by its integral over the sphere at `T`, times the archimedean density and the Siegel constant. It is a
+consequence of Siegel's class-sum formula, SiegelWeilAndRallisFormulasOnUnitaryGroups §3.3 (a), itself derived from
+HermitianFormsAndLattices §6.5 (a), and of the bounds for densities of §§3.4, 3.7 there.
 
 *Method of the formal proof:* the density of a test function that is `Ψ` at `T` and the indicator of the lattice off `T`
 splits into an integral of Gauss sums of the lattice times the density of `Ψ` at `T`. The Gauss sums are bounded by
 `1 + b^(−6)` times the volume of the lattice. Siegel's formula as a class sum then gives the bound.
+
+*Proof route:* from Siegel's class-sum formula; below, "there" refers to SiegelWeilAndRallisFormulasOnUnitaryGroups.
+Put `β = (tt̄ − N²)/N`, self-adjoint with `Φ_v(β) = (|Φ_vt|² − N²)/N > 0` at every `v`, and on `𝔸_f^κ` let
+`Φ₀(x) = Ψ(P^T_t(x_T))` if `x` is integral off `T` and `Φ₀(x) = 0` otherwise.
+
+*The test function.* `Ψ` has compact support and is invariant under small translations, and `P^T_t` is a closed
+embedding (PairsOfFramesAtOnePlace §6.1 (b)), so `Φ₀ ≥ 0` is locally constant with compact support. The level
+`K_X = ι⁻¹(K(M))` of SecondMomentsOfPoincareSeries §4.1 stabilises `Ô^κ`, so it preserves integrality off `T`. For
+`g ∈ K_X`, `ι(g)` lies in `K(M)` and fixes the basis vectors off `X₀` (those of the hyperbolic planes and `z`), so `Ψ`
+is invariant under its component at `T`, and `ι(g)P_t(x) = P_t(gx)`; hence `Φ₀(gx) = Φ₀(x)`.
+
+*Siegel's formula.* §3.3 (a) there, for the standard form of `X₀ = E^κ` (rank `k ≥ 3`), the level `K_X`, `Φ₀` and
+`α = β`, reads as follows, because `K_X` is free (SecondMomentsOfPoincareSeries §4.1): every stabiliser in the class
+sum of AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 is trivial, and the class sum of `1` is `n_X`.
+`Σ_c Σ_{v ∈ E^κ, v*v = β} Φ₀(g_c⁻¹v) = n_X·|D_E|^{1/4}·∏_v (π^k·Φ_v(β)^{k−1}/(k − 1)!)·δ(Φ₀, β)`, with the density
+`δ(Φ₀, β)` of §3.1 (c) there. Each pair of `𝔖` gives a term of the left side, equal to `Ψ(P_t(x_z) at T)`, distinct
+pairs giving distinct terms, and every term is `≥ 0`.
+
+*The density splits.* Write `x = (x_T, x^T)` and `η = (η_T, η^T)` for the components at `T` and off `T` of a vector of
+`𝔸_f^κ` and of a self-adjoint finite adele. The measure of §3.1 (c) there on `𝔸_f^κ` is the product of the Haar
+measure of `E_T^κ` giving `O_T^κ` volume `1` and of the one giving the integral vectors off `T` volume `vol(Ô)^k`; on
+the self-adjoint finite adeles it is the product of the two giving volume `1` to the `η_T`, resp. `η^T`, with
+`ψ_f(ηO) = 1`. For each `η` the integral over `x` is `B(η_T)·G^T(η^T)`, where
+`B(η_T) = ∫ Ψ(P^T_t(x))·ψ_f(η_T(x*x − β)/2) dx` over `E_T^κ`, and `G^T(η^T)` is the integral of
+`ψ_f(η^T(x*x − β)/2)` over the integral vectors off `T`. With the convention of §3.7 (a) there that the integral of a
+function that is not integrable is `0`, this gives `|δ(Φ₀, β)| ≤ |∫ B|·∫ |G^T|`: by Fubini's theorem when `B` is
+integrable, as `∫ |G^T| < ∞` (below); otherwise `η ↦ B(η_T)G^T(η^T)` is not integrable unless `G^T = 0` almost
+everywhere, and both sides are `0`.
+
+*Off `T`.* `ζ_Ô(3ϱ + 4) ≤ 1 + 2^{−ϱ} ≤ 1 + b^{−6} ≤ 2` by §3.4 (d) there with `n = 1`, `v = 2ϱ` and `u = ϱ`, and by
+the conditions `(ϱ + 1)[E : ℚ] ≤ 2^{2ϱ}` and `2^{−ϱ} ≤ b^{−6}` of SecondMomentsOfPoincareSeries §4.1. As `E/E⁺` is
+unramified, the trace from `E` to `E⁺` maps the integers onto the integers, so `ψ_f(η_Ta/2) = 1` for every integral
+self-adjoint `a` when `ψ_f(η_TO_T) = 1`. For such `η_T`, a set of volume `1`, the Gauss sum `G(η)` of `Ô^κ` of §3.4 (b)
+there, with `Γ = β`, has modulus `|G^T(η^T)|`. So `∫ |G^T| ≤ ∫ |G(η)| dη ≤ ζ_Ô(3ϱ + 4)·vol(Ô)^k` by §3.4 (c) there,
+as `k ≥ 1000(2ϱ + 2)⁹ ≥ 2(3ϱ + 5)`.
+
+*At `T`.* `E_T` is a finite place with the character `ψ_T(x) = ψ_f(−x/ϖ)` (7.2 (d)), and `ψ_T(x + x̄) = 1` as `ϖ` is
+skew. For `b` skew and `η_T = −b/ϖ`, `ψ_f(η_T(x*x − β)/2) = ψ_T(τb(x*x − β))` for the element `τ` of the place, with
+`τ + τ̄ = 1`, both sides depending only on the trace of the argument to `E⁺`. `b` is integral exactly when
+`ψ_f(η_TO_T) = 1`, as `ϖ` generates the different, so `η_T ↦ b` carries the measure above to the measure of the place
+on the skew elements. So §3.7 (a) there, for `J = 1`, the continuous compactly supported function `Ψ∘P^T_t`, the
+sphere `y*y = β = tt̄/N − N` and the disintegration of PairsOfFramesAtOnePlace §6.1 (a), gives
+`|∫ B| ≤ ∫ Ψ(P^T_t(y)) dμ_t(y)`.
+
+*The constant.* `|D_E|^{1/4} = rd_E^{f/2}`, `vol(Ô) = (2/rd_E)^f` and
+`∏_v Φ_v(β)^{k−1} = N^{−f(k−1)}·(∏_v (|Φ_vt|² − N²))^{k−1}`, so
+`n_X·|D_E|^{1/4}·∏_v (π^k·Φ_v(β)^{k−1}/(k − 1)!)·(1 + b^{−6})·vol(Ô)^k` equals
+`(1 + b^{−6})·n_X·c_S·N^f·(∏_v (|Φ_vt|² − N²))^{k−1}`.
+Finally `mod(π_T) = N^{−f}`: `π` is a unit off the places of norm `N` (SecondMomentsOfPoincareSeries §4.1), which lie
+in `T` as `N⁻¹` is integral off `T`, so `mod(π_T)` is the module of the idele `π`; it equals that of `π̄`, and their
+product is the module of `N`, `N^{−2f}`. Together: the left side of 7.4 is at most the class sum, which is at most its
+right side.
 
 Let `S` be admissible over a CM field that has Weil data, with `M⁻¹` and `N⁻¹` integral off
 `T`, and `F` a filling datum at `T` (7.2 (d)). Let `Ψ ≥ 0` on `E_T^r` have compact support and be invariant under small
@@ -1000,7 +1085,11 @@ with `π_T` and the image of `t`. The integral is over the sphere `h(y, y) = (tt
 measure `μ_t` of PairsOfFramesAtOnePlace §6.1.
 
 *Needs:* 7.2, HermitianFormsAndLattices §6.5 (Siegel's main theorem), PairsOfFramesAtOnePlace §6.1 (fiber measures of the
-standard form on spheres); DivisibilityOfThetaDerivatives §1.4 (c) (Weil data).
+standard form on spheres, the closed embedding `P_t`);
+SiegelWeilAndRallisFormulasOnUnitaryGroups §3.3 (a), §3.7 (a), §3.4 (c), (d) (Siegel's class-sum formula, the density
+at `T`, the integral of the Gauss sums and the ideal zeta value); SecondMomentsOfPoincareSeries §4.1, §4.2 (the free
+level `K_X`, the size conditions, the classes); AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (class sums);
+DivisibilityOfThetaDerivatives §1.4 (c) (Weil data).
 
 [ShortProof], `New/Spanning/MainTerm/SiegelTopBound.lean` (`New.Filling.IsFillingData.siegel_sum_le_lintegral_sphere`,
 `New.Filling.IsFillingData.enorm_normDensity_le_mul_lintegral_normFiberMeasure`)
@@ -1101,13 +1190,24 @@ data).
 *Origin:* adapted from the counts of squarefree, irreducible and primitive polynomials over a finite field (Lidl and
 Niederreiter (1983), ch. 3), and from the degree formula for the irreducible characters of `GL_r(𝔽_q)` (Green (1955)):
 here, a bound for the coefficient at the identity of the element `1 − Σ e_{(c_w)}` of `ℂ[∏_w GL_n(k_w)]`, the sum over
-the good tuples of labels (c).
+the good tuples of labels (c). Statement (a) is a consequence of the count of squarefree monic polynomials over a
+finite field (ArithmeticStatisticsPartI §0.9).
 
 *Method of the formal proof:* a monic polynomial that is not allowed has a square factor or a root that is `0` or an
 `M`-th root of unity, which bounds their number. There are at least `φ(q^r − 1)/r` primitive polynomials, and
 `m ≤ φ(m)(2 log m + 1)`. Each good tuple contributes at least `∏_w (1 − r/q)/q^r` to the coefficient at the identity, by
 the degree bound for the characters of labels. Allowed tuples weigh at least `(1 − ε)^f`, those with no primitive label
 at most `exp(−u)^f`.
+
+*Proof route:* (a) from the count of squarefree monic polynomials. A monic polynomial of degree `r` over `k_w` that is
+not allowed has a square factor, or the root `0`, or a root `x ∈ k_w` with `x^M = 1`. By ArithmeticStatisticsPartI
+§0.9, exactly `q^r − (q^r − q^(r−1)) = q^(r−1)` monic polynomials of degree `r ≥ 2` have a square factor, and none of
+degree `1`. For `r ≥ 1` the monic polynomials of degree `r` with a given root `a` are the `(X − a)B` with `B` monic of
+degree `r − 1`, so there are `q^(r−1)` of them, and at most `1 + M` elements of `k_w` are `0` or satisfy `x^M = 1`, as
+`M ≥ 1`. So at most `(2 + M)q^(r−1) ≤ (1 + M + r)q^(r−1)` monic polynomials of degree `r ≥ 1` are not allowed; in
+degree `0` the only monic polynomial, `1`, is allowed. For `1 < r < q` put `η = (1 + M + r)/q` and `θ = r/q < 1`: the
+allowed polynomials weigh at least `max(0, 1 − η)·(1 − θ) ≥ (1 − η)(1 − θ) ≥ 1 − η − θ = 1 − (1 + M + 2r)/q`, which is
+at least `1 − ε`. Statements (b) and (c) follow the method above.
 
 Let `k_w`, `w` in a set of `f` elements, be fields with `q` elements, `n` a set of `r` elements, and `M ≥ 1`. A *label*
 of degree `r` over `k_w` (in this section only; not the label of a term of 2.4) is a monic squarefree polynomial of
@@ -1126,13 +1226,56 @@ multiplicative group of an algebraic closure of `k_w`. For a tuple, `e_{(c_w)} =
 (c) For `1 < r < q`, `(1 + M + 2r)/q ≤ ε ≤ 1` and `2r(2r log q + 1)·L ≤ f`, the coefficient at the identity of
 `1 − Σ_{good tuples} e_{(c_w)}` has real part at most `fε + exp(−L)`.
 
-*Needs:* FiniteReductiveGroups §5.7 (a squarefree label `c` of degree `r` carries one irreducible character `Ξ_c` of
-`GL_r(𝔽_q)`, with central idempotent `e_c` and degree `ψ_r(q)/∏_O ψ_1(q_O)` over the irreducible factors `O` of `c`;
-this gives the bound `Ξ_c(1)²/|GL_r(𝔽_q)| ≥ (1 − r/q)/q^r` that is used).
+*Needs:* ArithmeticStatisticsPartI §0.9 (the counts `q` in degree `1` and `q^n − q^{n−1}` in degree `n ≥ 2` of the
+squarefree monic polynomials over a field with `q` elements); FiniteReductiveGroups §5.7 (a squarefree label `c` of
+degree `r` carries one irreducible character `Ξ_c` of `GL_r(𝔽_q)`, with central idempotent `e_c` and degree
+`ψ_r(q)/∏_O ψ_1(q_O)` over the irreducible factors `O` of `c`; this gives the bound
+`Ξ_c(1)²/|GL_r(𝔽_q)| ≥ (1 − r/q)/q^r` that is used).
 
 [ShortProof], `New/Spanning/MainTerm/BadTypes.lean` (`New.card_not_isAllowedPolynomial_le`,
 `New.one_sub_le_card_allowed_mul`, `New.totient_le_mul_card_isPrimitivePolynomial`, `New.card_not_primitive_mul_le`,
 `New.re_coeff_one_sub_sum_tupleIdem_le`)
+
+## Layer 9: Comparison with the standard theory
+
+This layer derives a statement of the route from a standard theorem of another roadmap. No section of Layers 1–8 rests
+on it. The formal proof proves 1.1 (c) through 1.1 (d) and does not contain this derivation; the section gives a
+`*Proof route:*`.
+
+### 9.1 Sums over sublattices and the count of sublattices
+
+*Origin:* this roadmap's own formulation: the case `R = Ô` of 1.1 (d), which is 1.1 (c), as a consequence of the
+count of the submodules of given colength of `O^j` over a discrete valuation ring `O`
+(HermitianFormsAndLattices §4.10 (a)).
+
+*Proof route:* Let `L` be the `Ô`-span of the columns of `B = x·a` as in 1.1 (a), of rank `r ≥ 1`, and `μ ∈ ℕ`.
+*Reduction to `Ô^r`.* The matrix `x` has a left inverse over `E` and `a` is invertible, so `v ↦ Bv` is an isomorphism
+of `Ô^r` onto `L`; it carries the submodules of finite index of `Ô^r` onto those of `L`, with the same indices.
+*Place by place.* `Ô` is the product of the completions `O_𝔭` of `𝒪_E` at its finite places `𝔭`, each a discrete
+valuation ring whose residue field has `N𝔭` elements. A submodule `M ⊂ Ô^r` of finite index `m` contains `mÔ^r`, and
+`Ô^r/mÔ^r` is the product of the `O_𝔭^r/mO_𝔭^r` over the `𝔭` that divide `m`, a module over the product of the rings
+`O_𝔭/mO_𝔭`, whose submodules are the products of submodules of the factors. So `M ↦ (M_𝔭)_𝔭`, with `M_𝔭` the image
+of `M` in `O_𝔭^r`, is a bijection from the submodules of finite index of `Ô^r` onto the families of submodules
+`M_𝔭 ⊂ O_𝔭^r` of finite colengths `e_𝔭`, almost all `0`, and `[Ô^r : M] = ∏_𝔭 N𝔭^{e_𝔭}`. *The count.* Hence the sum
+of 1.1 (c) is the sum, over the families `(e_𝔭)` of natural numbers almost all `0`, of the nonnegative terms
+`∏_𝔭 s_𝔭(e_𝔭)·N𝔭^(−e_𝔭(r+μ))`. The only submodule of colength `0` is `O_𝔭^r`, so `s_𝔭(0) = 1`, and this sum is the
+product over `𝔭` of the sums `Σ_{e≥0} s_𝔭(e)·N𝔭^(−e(r+μ))`, in `[0, ∞]`. By HermitianFormsAndLattices §4.10 (a),
+`s_𝔭(e) ≤ N𝔭^{er}`, so this product is at most `∏_𝔭 Σ_{e≥0} N𝔭^(−eμ)`. The same bijection for `r = 1`, where
+`s_𝔭(e) = 1` for every `e`, identifies this last product with `ζ_Ô(μ)`. Finally `ζ_Ô(μ) ≥ 1`, the ideal `Ô`
+contributing `1`, so `ζ_Ô(μ) ≤ ζ_Ô(μ)^r`.
+
+Let `E` be a stably unramified CM field and `κ` a finite set. For a finite place `𝔭` of `E` let `O_𝔭` be the
+completion of `𝒪_E` at `𝔭`, and for `r ≥ 1` and `e ≥ 0` let `s_𝔭(e)` be the number of `O_𝔭`-submodules of `O_𝔭^r` of
+colength `e`.
+
+(a) For every lattice `L ⊂ 𝔸_f^κ` of rank `r ≥ 1` (1.1 (a)) and every `μ ∈ ℕ`,
+`Σ_{M ⊂ L of finite index} [L : M]^(−(r+μ)) = ∏_𝔭 Σ_{e≥0} s_𝔭(e)·N𝔭^(−e(r+μ)) ≤ ζ_Ô(μ)`, the product over the finite
+places of `E` read in `[0, ∞]` as the supremum of its finite partial products, every factor being at least `1`; both
+sides lie in `[0, ∞]`. In particular the inequality of 1.1 (c) holds; for `r = 0` both of its sides are
+`1`.
+
+*Needs:* 1.1; HermitianFormsAndLattices §4.10 (a) (the number of submodules of colength `e` of `O^j`, over a discrete
+valuation ring `O` whose residue field has `q` elements, is at most `q^{ej}`).
 
 ## Downstream consumers
 
@@ -1155,6 +1298,7 @@ this gives the bound `Ξ_c(1)²/|GL_r(𝔽_q)| ≥ (1 − r/q)/q^r` that is used
 - Sieve systems, sums over frequencies, one-sided Poisson summation at a set of places and the sieve over all places
   (Layer 6).
 - The passage from class sums to local integrals (Layer 7), the main-term bound and the bad share (Layer 8).
+- The derivation of the bound for the sums over sublattices from the count of sublattices (Layer 9).
 
 ### Not owned here
 
@@ -1188,14 +1332,18 @@ the last entry), used in Layers 7 and 8.
 
 - AdelicHeightsAndSuccessiveMinima §3.1 (Minkowski's second theorem over a number field), for 1.2.
 - AdelicUnitaryGroupsAndAlgebraicModularForms §2.3 (b) (one-sided Poisson summation on the adeles of a totally complex
-  field), for 6.3.
+  field), for 6.3; §1.4 (class sums), for 7.4.
 - AnalyticNumberTheoryPartII §5.3h (Poisson summation on the adeles; the self-dual measure), for 6.3 and 7.2.
+- ArithmeticStatisticsPartI §0.9 (the count of squarefree monic polynomials over a finite field), for 8.2 (a).
 - DivisibilityOfThetaDerivatives §1.4 (c) (Weil data), for 7.2 to 7.6 and 8.1.
 - FiniteReductiveGroups §5.7 (the character and the central idempotent of a squarefree label, with its degree), for
   8.2.
-- HermitianFormsAndLattices §6.5 (Siegel's main theorem), for 7.4.
+- HermitianFormsAndLattices §6.5 (Siegel's main theorem), for 7.4; §4.10 (a) (the number of submodules of given
+  colength over a discrete valuation ring), for the comparison 9.1.
 - HolomorphicDiscreteSeriesOfUnitaryGroups §2.4 (a), (b) (the big cell: existence and uniqueness of the factorisation),
   for 7.3.
+- SiegelWeilAndRallisFormulasOnUnitaryGroups §3.3 (a) (Siegel's class-sum formula), §3.4 (c), (d) (the integral of the
+  Gauss sums and the ideal zeta value), §3.7 (a) (the density at a finite set of places), for 7.4.
 
 ## References
 
