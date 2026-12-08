@@ -351,7 +351,7 @@ jobs:
       # so there is no axiom audit or warning-as-error here.
       - name: Build
         if: github.event_name == 'merge_group' || steps.scope.outputs.lean != 'skip'
-        run: lake build
+        run: lake build --log-level=warning
 
       # Only successful default-branch pushes publish shared outputs. Neither a PR nor a queue
       # candidate can replace the trusted main baseline. Cache-save failures are an optimisation
