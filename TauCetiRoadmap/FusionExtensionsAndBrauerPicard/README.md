@@ -1,6 +1,6 @@
 # Roadmap: fusion extensions and the Brauer–Picard categorical 2-group
 
-**Summary.** This roadmap constructs the Brauer–Picard categorical group
+**Summary.** This roadmap constructs the Brauer–Picard categorical 2-group
 of a fusion category and classifies its faithful finite-group graded
 extensions by invertible bimodule categories and two successive
 cohomological obstructions. Over an algebraically closed field of
@@ -18,7 +18,7 @@ the classification torsor actions using the existing group-action vocabulary.
 TensorGroupActionsAndEquivariantization supplies coherent actions and
 G-crossed structures. ConcreteFusionCategories supplies pointed and
 pre-metric coordinates for explicit Brauer–Picard computations.
-Layer 0 builds the categorical groups, Layer 1 the centre and metric
+Layer 0 builds the categorical 2-groups, Layer 1 the centre and metric
 comparisons, Layer 2 the O₃/product theory, Layer 3 the O₄/associator
 classification, and Layer 4 braided crossed extensions and concrete
 applications.
@@ -26,13 +26,12 @@ applications.
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
-mathematical sources. Drafting and the author-side source/interface repairs
-were AI-assisted; this attribution does not claim independent expert review.
+mathematical sources.
 
 ## Conventions
 
 k is algebraically closed of characteristic zero, C is a fusion category,
-and G is finite. A G-extension E=⊕_{g∈G}E_g has faithful grading and
+and G is finite. A G-extension `E=⊕_{g∈G}E_g` has faithful grading and
 an identified neutral tensor category E_e≃C. Equivalences preserve the
 G labels and this neutral identification up to the specified comparison.
 For fixed component bimodules and product systems the finer gauge
@@ -45,7 +44,8 @@ universal property. A central invertible object acts on a bimodule via
 its central structure. Write Z_inv=Inv(Z(C)), the abelian group of
 isomorphism classes of invertible objects of the braided centre. A
 homomorphism c:G→BrPic(C) induces the coefficient action on Z_inv
-through the centre-transport homomorphism of Layer 1. k× has trivial
+by conjugation on regular-bimodule autoequivalences as constructed
+in 0.2. Section 1.1 identifies it with centre transport. k× has trivial
 G-action. Use normalized multiplicative cochains and translate to the
 existing additive cohomology API through Additive(k×) and Additive(Z_inv).
 
@@ -56,7 +56,7 @@ homotopy groups are Z_inv and k×. This bookkeeping does not require
 formalizing arbitrary spaces or a general homotopy classification theorem.
 The construction below uses the algebraic proof of [ENO] §8.
 
-## Layer 0: invertible bimodules and categorical groups
+## Layer 0: invertible bimodules and categorical 2-groups
 
 ### 0.1 Invertibility and transport
 
@@ -74,14 +74,15 @@ Morita witnesses and its effect on invertible bimodules.
 Construct BrPic(C) as equivalence classes of invertible C-C bimodules,
 its multiplication, identity, inverse and invariance under Morita
 transport. Build the categorical 2-group with equivalences and natural isomorphisms,
-then its 1-truncation by identifying isomorphic equivalences, as well as
+then its categorical 1-group truncation by identifying isomorphic
+1-morphisms, as well as
 its group of components. Identify bimodule autoequivalences of the
 regular bimodule with invertible central objects. Identify automorphisms
 of the identity bimodule equivalence with k×, using End(1)=k.
 Prove these identifications natural under conjugation by invertible
 bimodules; this supplies the coefficient action used in Layer 2.
 *Needs:* 0.1 and TensorMoritaAndCentres §§0.2, 3.1.
-Source: [ENO] §§4.1–4.2, Proposition 7.1.
+Source: [ENO] §4.1 and Proposition 7.1 (proof in §7.2).
 
 ### 0.3 Picard groups of braided categories
 
@@ -112,7 +113,7 @@ bimodule from a braided centre autoequivalence, prove invertibility,
 and establish both inverse comparisons. The group statement requires
 full faithfulness of the categorical transport on equivalences, not
 merely the assertion that equal centres imply existence of some Morita
-witness. Prove the equivalence of the associated 2-truncations and its
+witness. Prove the equivalence of the associated categorical 1-group truncations and its
 identification of the Z_inv coefficient action. *Needs:* Layer 0 and
 TensorMoritaAndCentres Layer 3; [ENO] Theorems 1.1 and 5.2.
 
@@ -134,7 +135,7 @@ the full subcategory of Lag on hyperbolic metric groups `A⊕A*`.
 This assertion concerns untwisted pointed categories and hyperbolic
 metric groups, not arbitrary pointed or braided categories.
 Isomorphisms in Lag are exactly graphs of metric isometries.
-*Needs:* 1.1, ConcreteFusionCategories §§0.1–0.2, 1.1, 2.1–2.2 and
+*Needs:* 1.1, ConcreteFusionCategories §§0.1–0.2, 1.1–1.3, 2.1–2.2 and
 finite abelian duality. Source: [ENO] Lemma 10.1, Proposition 10.2,
 Proposition 10.3, Theorem 10.4 and Corollary 10.5 in §§10.1–10.3.
 
@@ -143,21 +144,22 @@ Proposition 10.3, Theorem 10.4 and Corollary 10.5 in §§10.1–10.3.
 ### 2.1 Components of a faithful grading
 
 For a G-extension E, prove each E_g is an invertible C-bimodule and
-E_g⊠_C E_h→E_{gh} is an equivalence, not merely a tensor functor.
+`E_g⊠_C E_h→E_{gh}` is an equivalence, not merely a tensor functor.
 Identify the component map c:G→BrPic(C) and its neutral component.
 Conversely choose representatives M_g of a homomorphism c, M_e=C,
-and bimodule equivalences m_{g,h}:M_g⊠_C M_h→M_{gh}, normalized
+and bimodule equivalences `m_{g,h}:M_g⊠_C M_h→M_{gh}`, normalized
 at e. Construct the direct-sum finite semisimple category and the
 bilinear homogeneous tensor products. *Needs:* Layer 0 and balanced
 products; [ENO] Theorem 6.1 and §8.3.
 
 ### 2.2 O₃ and systems of products
 
-Compare m_{gh,l}(m_{g,h}⊠id) and m_{g,hl}(id⊠m_{h,l}) with the
+Compare `m_{gh,l}(m_{g,h}⊠id)` and `m_{g,hl}(id⊠m_{h,l})` with the
 balanced associator. Their defect is a bimodule autoequivalence of
-M_{ghl}; transport it to Z_inv through 0.2. Prove that conjugation on regular-bimodule autoequivalences from 0.2
-agrees with the centre-transport action of 1.1, including composition
-order. Prove the normalized 3-cocycle identity with this single action induced by c. Define
+`M_{ghl}`; transport it to Z_inv through 0.2. Use that conjugation
+coefficient action to prove the normalized 3-cocycle identity. Its
+comparison with centre transport, including composition order, is
+proved in 1.1; it is not needed to construct O₃ here. Define
 O₃(c)∈H³(G,Z_inv), prove independence of representatives/product
 choices and naturality under group restriction and Morita transport.
 
@@ -165,7 +167,7 @@ O₃(c)=1 iff one can choose products with natural associativity
 isomorphisms, without yet imposing the pentagon. Given one such product
 system, classify all product systems up to the fixed-component gauge
 relation as a torsor over H²(G,Z_inv). Construct the action by twisting
-m_{g,h} with central invertible objects, prove freeness and transitivity,
+`m_{g,h}` with central invertible objects, prove freeness and transitivity,
 and show why no preferred origin exists before choosing a product
 system. *Needs:* 2.1, 0.2 and cohomology; [ENO] 8.3–8.5.
 
@@ -174,7 +176,7 @@ system. *Needs:* 2.1, 0.2 and cohomology; [ENO] 8.3–8.5.
 ### 3.1 O₄ and coherence
 
 Fix a product system M after O₃ has vanished. Choose normalized
-associativity isomorphisms α_{g,h,l}; compute the scalar defect of the
+associativity isomorphisms `α_{g,h,l}`; compute the scalar defect of the
 pentagon on four homogeneous components using the two paths in the
 pentagon, with the orientation of [ENO] equation (58). Prove it is a
 4-cocycle in k×, and that changing α by a 3-cochain changes it by the
@@ -226,9 +228,9 @@ O₄(c,LM)/O₄(c,M)=PW_M(L).
 
 ### 4.1 Braided G-crossed extensions
 
-Use the Picard categorical group of 0.3 to classify faithful braided
+Use the Picard categorical 2-group of 0.3 to classify faithful braided
 G-crossed extensions of a braided fusion category B with identified
-neutral component B. Specify the lift of G to that categorical group,
+neutral component B. Specify the lift of G to that categorical 2-group,
 its action on Inv(B), the O₃∈H³(G,Inv(B)) and O₄∈H⁴(G,k×)
 obstructions, and the H²/H³ torsors after their vanishing. Construct the
 crossed braiding and coherent action from the lift and prove the inverse
@@ -283,7 +285,7 @@ TensorGroupActionsAndEquivariantization §1.3, ConcreteFusionCategories
 
 ## Scope and ownership
 
-This roadmap owns invertible bimodule/Picard categorical groups, their
+This roadmap owns invertible bimodule/Picard categorical 2-groups, their
 centre comparisons, pointed metric computations, fusion and braided
 crossed extension obstructions and their classification. Balanced tensor
 and general categorical Morita theory belong to TensorMoritaAndCentres.
@@ -300,7 +302,7 @@ are not required to discharge the algebraic targets.
 Use §§0.1–0.2, 2.1 for mixed balanced bimodule products,
 §§1.1–1.2, 2.2 for inverse witnesses and the module 2-equivalence,
 and §§3.1–3.2 for braided centre transport. The stronger
-2-truncation/full-faithfulness argument for 1.1 is a target here; do not
+categorical 1-group truncation/full-faithfulness argument for 1.1 is a target here; do not
 infer it solely from existence of a Morita witness with given centres.
 
 ### From CohomologyOfGroups
@@ -343,7 +345,7 @@ no placeholder Prop field replaces their pentagon laws.
 - [ENO] P. Etingof, D. Nikshych, V. Ostrik, *Fusion categories and homotopy
   theory*, Quantum Topol. 1 (2010), 209–273, arXiv:0909.3140:
   Theorems 1.1/5.2 (centre comparison), §§3–6 (bimodules), §7
-  (categorical groups and crossed extensions), §8 (algebraic obstruction
+  (categorical 2-groups and crossed extensions), §8 (algebraic obstruction
   proof), §§9.2/10 (TY and Lagrangian calculations).
 
 - [DN] A. Davydov, D. Nikshych, *The Picard crossed module of a braided
