@@ -1,0 +1,12 @@
+# Progress log: QuadratureRulesAndPeanoKernels
+
+An append-only record of what landed on the QuadratureRulesAndPeanoKernels roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"b4f58d633ff66985dfc0d2a1b91ff23b0ebf44a1","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#10129"],"roadmap":"QuadratureRulesAndPeanoKernels","to_sha":"68e6e891de3ec36fdda9d845a25db1ced3d7e907"}-->
+## QuadratureRulesAndPeanoKernels: 2026-12-02 to 2026-12-05 (`b4f58d6` to `68e6e89`)
+
+The [Peano kernel theorem](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/PeanoKernel.html#TauCeti.integral_sub_sum_eq_integral_peanoKernel) landed, completing the roadmap's first layer in a single pull request (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/10129). For a rule with nodes in `[a, b]` that is exact on polynomials of degree at most `m`, and an integrand of class `C^{m+1}` on `[a, b]`, the error is `1/m!` times the integral of the [Peano kernel](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/PeanoKernel.html#TauCeti.peanoKernel) against `f⁽ᵐ⁺¹⁾`; the kernel is the rule's error on the truncated power `(y − t)₊ᵐ`. Its [mean value form](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/PeanoKernel.html#TauCeti.exists_integral_sub_sum_eq_of_peanoKernel_sign) came with it: when the kernel keeps one sign, the error is the error on `x^{m+1}`, divided by `(m + 1)!`, times `f⁽ᵐ⁺¹⁾(ξ)` for some `ξ ∈ [a, b]`. Derivatives are taken within `[a, b]`, as the roadmap prescribes.
+
+The supporting work is small: integrability of the kernel, its closed form at points of `[a, b]`, and a general lemma that [iterated derivatives within nested uniquely differentiable sets agree](https://taucetiproject.org/docs/TauCeti/Analysis/Calculus/IteratedDeriv/Within.html#ContDiffOn.iteratedDerivWithin_eq_of_subset) for a `C^n` function, which the proof needs to compare Taylor expansions on `[a, x]` and `[a, b]`. The same comparison will be needed to apply the theorem panel by panel to the composite midpoint and Simpson rules, which is the obvious next step. Nothing has yet landed for composite rules, Newton–Cotes weights, the convergence criterion or periodic integrands.

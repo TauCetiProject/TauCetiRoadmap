@@ -118,8 +118,9 @@ states the headline theorems of each layer and the definitions they need.
   `GHPSpace.toGHSpace_toGHPSpace`, `GHPSpace.scale_toGHPSpace`,
   `GHPSpace.sampledDistanceLaw_toGHPSpace`, `dist_toRootedGHPSpace`,
   `RootedGHPSpace.forgetRoot_toRootedGHPSpace` and `RootedGHPSpace.scale_toRootedGHPSpace`.
-- **Correspondences** are TopologicalDataAnalysis 5.4's `IsCorrespondence` and `distortion`, the
-  latter in `ℝ≥0∞` and without the factor `1/2` of some sources (EPW, (2.4), p. 9; M, §6.1, p. 38).
+- **Correspondences** are TopologicalDataAnalysis 5.4's `IsCorrespondence` and `distortion`.
+  The distortion is the plain supremum as in EPW, (2.4), p. 9, and M, §6.1, p. 38, taken here
+  in `ℝ≥0∞`. Some sources halve it (see TopologicalDataAnalysis 5.4).
 - "Proved here" means that the route given is the whole proof; it claims no novelty.
 - **Terminology.** The branching process of Bienaymé, Galton and Watson is called the
   Bienaymé–Galton–Watson (BGW) process; PopulationDynamics' `IsGaltonWatson` is the BGW process.
@@ -470,7 +471,7 @@ distance at most `r` from `f(X)`, and `levyProkhorovEDist (μ.map f) ν ≤ p`. 
 is a metric coupling (the two mixed triangle inequalities use the distortion bound), its Hausdorff
 term is at most `δ + r` (`g x (f x) = δ`), and its Lévy–Prokhorov term is at most `δ + p`, by
 comparing thickenings in the glued space with thickenings in `Y`. (Proved here; M, Proposition 7,
-p. 42, for the maximum convention and measurable `ε`-isometries; EPW, Lemma 2.4, pp. 12–13, for
+p. 42, for the maximum convention and measurable `ε`-isometries; EPW, Lemma 2.4, p. 13, for
 root-invariant `ε`-isometries between rooted compact real trees in the Gromov–Hausdorff case.)
 
 **Checks.**
@@ -697,8 +698,7 @@ convergent subsequence converges. (ADH, Theorem 2.3 (ii), p. 4; M, Proposition 8
 - `X_n = {0, 1}` with `d = 1` and `μ_n = (1 − 1/n) δ₀ + (1/n) δ₁` for `n ≥ 2` is Cauchy, by 3.4
   (the Lévy–Prokhorov distance of `μ_n` and `μ_m` is `|1/n − 1/m|`), and converges to
   `({0, 1}, δ₀)`. The limit measure does not have full support although every `μ_n`, `n ≥ 2`,
-  does (`μ_1 = δ₁` does not): the classes with full support do not form a closed set, and a
-  complete space of classes needs the whole carrier.
+  does (`μ_1 = δ₁` does not), so the full-support classes are not complete for this distance.
 
 *Needs:* 3.5, 4.1; Mathlib `GromovHausdorff.GHSpace` (`CompleteSpace`), `cauchySeq_tendsto_of_complete`.
 
@@ -755,9 +755,10 @@ is 7.1.
 - The two hypotheses carry the Checks of 4.2 and 4.3. Completeness: the Cauchy sequence of
   full-support classes of 4.2 converges to a class without full support. Separability: finite
   classes with positive rational weights are dense.
-- Polishness depends on the topology. The classes of compact spaces up to isometry of supports
-  are not Polish for the Gromov–Prokhorov topology, while the whole-carrier classes are Polish for
-  the Gromov–Hausdorff–Prokhorov topology (HW, Appendix A, p. 19).
+- The classes of compact spaces up to isometry of supports are not Polish in the
+  Gromov–Prokhorov topology and are Polish in their GHP topology, which uses Hausdorff convergence
+  of the supports (HW, Appendix A, p. 19). The whole-carrier classes are Polish for the
+  Gromov–Hausdorff–Prokhorov distance by 4.2 and 4.3.
 
 *Needs:* 4.2, 4.3; Mathlib `PolishSpace`.
 
@@ -939,12 +940,16 @@ GHP convergence implies GH convergence.)
 
 ### 6.2 Gromov–Prokhorov
 
-Prove `TauCeti.gromovProkhorovEDist μ ν ≤ ghpEDist μ ν` (`gromovProkhorovEDist_le_ghpEDist`): for each
-metric coupling the Lévy–Prokhorov term of the cost is the quantity whose infimum is the
-Gromov–Prokhorov distance of OptimalTransport §15.6. So convergence of classes implies
-Gromov–Prokhorov convergence of the measures. The converse fails, and the Gromov–Prokhorov distance
-is a function of the support classes only (GPW, Definition 2.1, p. 4, and Definition 5.1, p. 14;
-Tau Ceti's `MetricMeasureSpace.gromovProkhorovEDist_supportSpace`). (Proved here.)
+As a sanity check on the shared metric couplings, `TauCeti.gromovProkhorovEDist μ ν ≤ ghpEDist μ ν`
+(`gromovProkhorovEDist_le_ghpEDist`). For each coupling the Lévy–Prokhorov term of the cost is the
+quantity whose infimum is the Gromov–Prokhorov distance of OptimalTransport §15.6. Prove that
+convergence of classes implies Gromov–Prokhorov convergence of the measures
+(`tendsto_gromovProkhorovEDist_of_tendsto_toGHPSpace`). Use the distance computation of 2.4 and
+finiteness from 2.1 to pass to extended distances, then squeeze the Gromov–Prokhorov distance
+between zero and the GHP distance. The converse fails, and the Gromov–Prokhorov distance is a
+function of the support classes only (GPW, Definition 2.1, p. 4, and Definition 5.1, p. 14, and
+Tau Ceti's `MetricMeasureSpace.gromovProkhorovEDist_supportSpace`).
+(Proved here.)
 
 **Checks.**
 
@@ -955,7 +960,7 @@ Tau Ceti's `MetricMeasureSpace.gromovProkhorovEDist_supportSpace`). (Proved here
   Gromov–Prokhorov distance; its distance here to a point stays at least the Gromov–Hausdorff
   distance `1/2` of the carriers (3.5). In 6.3 the supports `[0, 1]` do not converge to a point either.
 
-*Needs:* 2.1 (3.5 for the second Check); Tau Ceti `TauCeti.gromovProkhorovEDist`,
+*Needs:* 2.1, 2.4 (3.5 for the second Check); Tau Ceti `TauCeti.gromovProkhorovEDist`,
 `TauCeti.MetricMeasureSpace.gromovProkhorovEDist_supportSpace`.
 
 ### 6.3 Measured Gromov–Hausdorff convergence on the support quotient
@@ -1036,7 +1041,7 @@ subtree is the single leaf and the stem extends all the way to it.
 
 ### Dependencies
 
-6.1 uses 3.5, 4.1, 5.1 and 5.5. 6.2 uses 2.1 and Tau Ceti's `gromovProkhorovEDist` and
+6.1 uses 3.5, 4.1, 5.1 and 5.5. 6.2 uses 2.1, 2.4 and Tau Ceti's `gromovProkhorovEDist` and
 `MetricMeasureSpace.gromovProkhorovEDist_supportSpace`. Its second Check uses 3.5. 6.3 uses 3.6 and
 4.2 and Mathlib's supports and portmanteau theorem. The comparison in 6.3 restates the convergence
 of OptimalTransport §15.6. The worked example uses 5.1.
@@ -1055,18 +1060,17 @@ Equip `GHPSpace` and `RootedGHPSpace` with their Borel σ-algebras (instances `M
   when `f` is not onto;
 - `(x₀, μ) ↦ toRootedGHPSpace X x₀ μ` is continuous on `X × ProbabilityMeasure X`
   (`continuous_toRootedGHPSpace`), by 5.1;
-- `GHPSpace.toGHSpace`, `RootedGHPSpace.forgetRoot`, and the scalings `GHPSpace.scale` and
-  `RootedGHPSpace.scale` jointly in a factor `a : ℝ≥0` and the class, are continuous, hence Borel
-  measurable (6.1, 3.7, 5.4). Each composition below is measurable, hence a random variable; it need
-  not be continuous, since `Ω` carries only a σ-algebra. The three cases differ in their input:
+- `GHPSpace.toGHSpace` and `RootedGHPSpace.forgetRoot` are continuous, as are `GHPSpace.scale` and
+  `RootedGHPSpace.scale` jointly in a real factor `a` with `0 ≤ a` and the class (6.1, 3.7, 5.4).
+  These maps are Borel measurable, so each composition below is a random variable on `Ω`.
   - for a random variable `P : Ω → GHPSpace`, `GHPSpace.toGHSpace ∘ P` is a random variable in
     `GHSpace`, and `ω ↦ (P ω).scale a` is one in `GHPSpace` for a fixed `a ≥ 0`;
   - `RootedGHPSpace.forgetRoot` takes a random variable `R : Ω → RootedGHPSpace`, and
     `RootedGHPSpace.forgetRoot ∘ R` is a random variable in `GHPSpace`;
-  - scaling by a random factor `a : Ω → ℝ≥0` needs the pair `ω ↦ (a ω, P ω)`, measurable into
-    `ℝ≥0 × GHPSpace` when `a` and `P` are (both factors are second countable, so the Borel
-    σ-algebra of the product is the product σ-algebra); then `ω ↦ (P ω).scale (a ω)` is a random
-    variable, and likewise for `R`.
+  - for a measurable `a : Ω → ℝ` with `0 ≤ a ω` for every `ω`, the pair `ω ↦ (a ω, P ω)` is
+    measurable into `{a : ℝ | 0 ≤ a} × GHPSpace` when `P` is measurable. Both factors are second
+    countable, so the Borel σ-algebra of the product is the product σ-algebra. Then
+    `ω ↦ (P ω).scale (a ω)` is a random variable, and likewise for `R`.
 
   Laws are pushed forward by `ProbabilityMeasure.map`. Because the maps are continuous on the class
   spaces, they transport convergence in law
@@ -1266,8 +1270,7 @@ quotient `MeasuredGHSpace` in the next universe, and a real-valued distance `ghp
 infimum of the costs over common ambient metric spaces in the universe of the carriers, where this
 roadmap takes an infimum in `ℝ≥0∞` over metric couplings. All modules below are in
 `BGW/MetricMeasure/`, none is an `Aux` module, and all are imported by `import BGW` through
-`BGW.MetricMeasure`; the library's `docs/RESULT_INDEX.md` lists few of these declarations, so every
-name was checked in the source. Names are relative to `BGW.MetricMeasure`.
+`BGW.MetricMeasure`. Names are relative to `BGW.MetricMeasure`.
 
 | Item | 1.0 declarations | Module |
 |---|---|---|
@@ -1289,8 +1292,7 @@ name was checked in the source. Names are relative to `BGW.MetricMeasure`.
 | 7.3 | `MeasuredGHSpace.sampledDistanceLaw`, `MeasuredGHSpace.continuous_sampledDistanceLaw` | `SampledDistanceLaw`, `SampledDistanceContinuity` |
 
 **What this roadmap takes from the library.** The library's author is the author of this roadmap,
-and the library is released under Apache-2.0. Each declaration name of `Suggested.lean` was
-searched for in the library's `BGW/` directory at `v1.0.1`.
+and the library is released under Apache-2.0.
 
 - *Names.* Comparing final identifiers, with the root namespace ignored (`BGW.MetricMeasure` there,
   `TauCetiRoadmap.GromovHausdorffProkhorov` here), a few declarations of `Suggested.lean` share their
