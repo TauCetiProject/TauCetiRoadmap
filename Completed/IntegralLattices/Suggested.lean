@@ -4,6 +4,8 @@ import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Cardinality
 import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
 import TauCeti.LinearAlgebra.IntegralLattice.Examples
+import TauCeti.LinearAlgebra.IntegralLattice.Dual.Finiteness
+import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.Affine
 import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Index
 import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.Bilinear
 import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.OrthogonalSum
@@ -186,8 +188,14 @@ theorem discriminantGroup_eq (L : IntegralLattice V) :
 is where the mixin is load-bearing, since a radical vector spans a rational line inside the dual. -/
 theorem dual_isLattice_iff (L : IntegralLattice V) :
     L.dualCarrier.IsLattice ℚ ↔ L.IsNondegenerate := by
-  rw [L.isLattice_dualCarrier_iff_nondegenerate]
-  exact (isNondegenerate_iff_form L).symm
+  constructor
+  · intro h
+    letI := h
+    haveI : Module.Finite ℤ L.dualCarrier := Submodule.IsLattice.finite ℚ L.dualCarrier
+    exact ⟨L.nondegenerate_of_moduleFinite_dualCarrier⟩
+  · intro h
+    letI := h
+    infer_instance
 
 theorem dual_isLattice (L : IntegralLattice V) [L.IsNondegenerate] :
     L.dualCarrier.IsLattice ℚ :=
@@ -300,7 +308,7 @@ theorem isLagrangian_iff (H : AddSubgroup A) :
 /-- The cardinality formula for a subgroup of a nondegenerate finite bilinear module. -/
 theorem natCard_mul_natCard_orthogonalComplement (hA : A.IsNondegenerate) (H : AddSubgroup A) :
     Nat.card H * Nat.card (A.orthogonalComplement H) = Nat.card A :=
-  TauCeti.FiniteBilinearModule.IsNondegenerate.card_mul_card_orthogonalComplement A hA H
+  TauCeti.FiniteBilinearModule.IsNondegenerate.card_mul_card_orthogonalComplement hA H
 
 /-- The explicit quotient type `H^⊥/H` used in the gluing theorem: the orthogonal complement
 modulo the copy of `H` inside it. -/
@@ -355,7 +363,7 @@ theorem orthogonalQuotient_toFiniteBilinearModule (H : AddSubgroup A) (hH : A.Is
 nondegenerate. -/
 theorem orthogonalQuotient_isNondegenerate (hA : A.IsNondegenerate) (H : AddSubgroup A)
     (hH : A.IsIsotropic H) : (A.orthogonalQuotient H hH).IsNondegenerate :=
-  TauCeti.FiniteQuadraticModule.IsNondegenerate.isNondegenerate_orthogonalQuotient A hA hH
+  TauCeti.FiniteQuadraticModule.IsNondegenerate.isNondegenerate_orthogonalQuotient hA hH
 
 end FiniteQuadraticModule
 
@@ -668,23 +676,38 @@ theorem hyperbolicPlane_isIndefinite : hyperbolicPlane.IsIndefinite :=
 /-- The affine `Ã₁` Gram matrix `!![2,-2;-2,2]`: even, positive-semidefinite, and degenerate.  It is
 a lattice of the same type, which is the point of keeping nondegeneracy out of the structure. -/
 theorem affineA1_form_apply (x y : Fin 2 → ℚ) :
-    affineA1.form x y = 2 * (x 0 - x 1) * (y 0 - y 1) :=
-  _root_.TauCeti.IntegralLattice.affineA1_form_apply x y
+    (AffineDynkinType.A 1).rootLattice.form x y = 2 * (x 0 - x 1) * (y 0 - y 1) := by
+  rw [AffineDynkinType.rootLattice_form_apply]
+  simp [Fin.sum_univ_two]
+  ring
 
-theorem affineA1_isEven : affineA1.IsEven := isEven_affineA1
+theorem affineA1_isEven : (AffineDynkinType.A 1).rootLattice.IsEven :=
+  AffineDynkinType.isEven_rootLattice
 
-theorem affineA1_signature : affineA1.signature = (1, 1, 0) :=
-  _root_.TauCeti.IntegralLattice.affineA1_signature
+theorem affineA1_signature : (AffineDynkinType.A 1).rootLattice.signature = (1, 1, 0) := by
+  simpa using AffineDynkinType.signature_rootLattice (t := .A 1) (by decide)
 
-theorem affineA1_isPositiveSemidefinite : affineA1.IsPosSemidef := isPosSemidef_affineA1
+theorem affineA1_isPositiveSemidefinite : (AffineDynkinType.A 1).rootLattice.IsPosSemidef :=
+  AffineDynkinType.isPosSemidef_rootLattice (by decide)
 
-theorem affineA1_not_isNondegenerate : ¬ affineA1.IsNondegenerate := fun h ↦
-  affineA1.isDegenerate_iff_not_nondegenerate.mp isDegenerate_affineA1 h.nondegenerate
+theorem affineA1_not_isNondegenerate : ¬ (AffineDynkinType.A 1).rootLattice.IsNondegenerate :=
+  fun h ↦ (AffineDynkinType.A 1).rootLattice.isDegenerate_iff_not_nondegenerate.mp
+    (AffineDynkinType.isDegenerate_rootLattice (by decide)) h.nondegenerate
 
 /-- Quotienting out the radical of `Ã₁` gives the `A₁` root lattice `⟨2⟩`. -/
 noncomputable abbrev affineA1RadicalQuotientIsometry :
-    affineA1.radicalQuotient.Isometry a1 :=
-  _root_.TauCeti.IntegralLattice.affineA1RadicalQuotientIsometry
+    (AffineDynkinType.A 1).rootLattice.radicalQuotient.Isometry a1 := by
+  refine (AffineDynkinType.radicalQuotientIsometry (t := .A 1) (by decide)).trans ?_
+  refine
+    { toIsometryEquiv :=
+        { LinearEquiv.piUnique ℚ (fun _ : Fin 1 ↦ ℚ) with map_app' := ?_ }
+      map_carrier := ?_ }
+  · intro x y
+    simp [DynkinType.rootLattice_form_apply, a1_form_apply, DynkinType.cartanMatrix_A,
+      CartanMatrix.A, LinearEquiv.piUnique] <;> ring
+  · ext x
+    rw [Submodule.mem_map_equiv]
+    simp [DynkinType.mem_rootLattice_carrier_iff, mem_a1_carrier_iff, LinearEquiv.piUnique]
 
 /-- `A₁` is the rank-one lattice `⟨2⟩`. -/
 theorem a1_eq_rankOne : a1 = rankOne 2 := (rankOne_two).symm

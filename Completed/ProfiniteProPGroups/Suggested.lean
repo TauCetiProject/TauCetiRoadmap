@@ -1,4 +1,3 @@
-import Mathlib
 import TauCetiRoadmap.ProfiniteCohomology.Suggested
 import TauCeti.Algebra.Category.ModuleCat.Topology.Zero
 import TauCeti.GroupTheory.FiniteGroupClass

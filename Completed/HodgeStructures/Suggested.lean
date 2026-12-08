@@ -570,8 +570,8 @@ theorem PeriodDomain.Point.pol {n : ℤ} {Qint : LinearMap.BilinForm ℤ V} {hty
 omit [Module.Free ℤ V] [Module.Finite ℤ V] in
 /-- **The symmetry group** `Aut(V, Qint)`: the integral automorphisms preserving the form. -/
 theorem mem_isometryGroup_iff (Qint : LinearMap.BilinForm ℤ V) (e : V ≃ₗ[ℤ] V) :
-    e ∈ BilinForm.isometryGroup Qint ↔ ∀ x y, Qint (e x) (e y) = Qint x y :=
-  BilinForm.mem_isometryGroup_iff
+    e ∈ LinearMap.isometryGroup Qint ↔ ∀ x y, Qint (e x) (e y) = Qint x y :=
+  LinearMap.mem_isometryGroup_iff
 
 end L3
 

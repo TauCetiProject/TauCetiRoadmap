@@ -286,8 +286,7 @@ branch is built against.
   (`Analysis/Sobolev/WeakDeriv/Basic.lean:248,209`): weak derivatives of locally integrable
   functions on an open set, through the test-function pairing.
 - `TauCeti.W1p` (`Analysis/Sobolev/W1p/Basic.lean:355`) with its completeness (`:359`),
-  `W1p.value` and `W1p.gradient` (`:367,378`) and their continuous versions `W1p.valueL`,
-  `W1p.gradientL` (`:363,374`); `TauCeti.Wkp` with `Wkp.instCompleteSpace`
+  the continuous linear maps `W1p.value` and `W1p.gradient`; `TauCeti.Wkp` with `Wkp.instCompleteSpace`
   (`Analysis/Sobolev/Wkp/Basic.lean:145,165`), `Wkp.value`, `Wkp.lowerOrder`, `Wkp.firstOrder`
   and `Wkp.iteratedGradient` (`:236,181,195,221`): the weak Sobolev spaces of every order on an
   open set, for every `1 ≤ p ≤ ∞` and an additive Haar measure, with `k = 0` the native `Lᵖ`.

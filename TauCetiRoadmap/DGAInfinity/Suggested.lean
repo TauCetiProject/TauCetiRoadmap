@@ -74,7 +74,7 @@ universe uK uA uB
 /-- An internal `ℤ`-grading of a `k`-module: a family of submodules whose direct sum is the
 module, Tau Ceti's `TauCeti.InternalGrading` (README, Convention 5 and §0.1). -/
 abbrev InternalGrading (k A : Type*) [CommRing k] [AddCommGroup A] [Module k A] :=
-  TauCeti.InternalGrading k A
+  TauCeti.InternalGrading k A ℤ
 
 /-- An element is homogeneous of degree `p` for an internal grading when it lies in the degree-`p`
 summand. -/

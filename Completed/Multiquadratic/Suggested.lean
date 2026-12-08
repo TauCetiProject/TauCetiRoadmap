@@ -1,4 +1,3 @@
-import Mathlib
 import TauCeti.Algebra.Group.PowMonoidHom
 import TauCeti.FieldTheory.IntermediateField.Quadratic
 import TauCeti.FieldTheory.SquareClassGroup.Basic
@@ -133,7 +132,7 @@ theorem squareClass_of_sq_mem [NeZero (2 : K)] (d : ℕ → K) (root : ℕ → L
 theorem squareClass_of_sqrt_mem (c : ℕ → ℚ) {n : ℕ} (hc : ∀ j < n, 0 ≤ c j) {r : ℚ} (hr : 0 ≤ r)
     (hmem : (Real.sqrt r : ℝ) ∈ sqrtTower (K := ℚ) (fun j => Real.sqrt (c j)) n) :
     ∃ (T : Finset ℕ) (s : ℚ), ↑T ⊆ Set.Iio n ∧ r = s ^ 2 * ∏ j ∈ T, c j :=
-  TauCeti.Multiquadratic.squareClass_of_sqrt_mem c hc hr hmem
+  TauCeti.Multiquadratic.squareClass_of_sqrt_mem c hr hmem
 
 /-- **Layer 0, the degree.** If no nonempty subset product of the radicands is a square, then
 `[K(√d₁, …, √dₙ) : K] = 2ⁿ`. -/
@@ -327,21 +326,21 @@ section Layer2
 square, and every element is the image of a class. -/
 theorem classGroup_elementaryTwoQuotientMk_eq_iff (R : Type*) [CommRing R] [IsDomain R]
     (C D : ClassGroup R) :
-    TauCeti.ClassGroup.elementaryTwoQuotientMk R C =
-        TauCeti.ClassGroup.elementaryTwoQuotientMk R D ↔ IsSquare (C / D) :=
-  TauCeti.ClassGroup.elementaryTwoQuotientMk_eq_iff R C D
+    ClassGroup.elementaryTwoQuotientMk (R := R) C =
+        ClassGroup.elementaryTwoQuotientMk (R := R) D ↔ IsSquare (C / D) :=
+  ClassGroup.elementaryTwoQuotientMk_eq_iff (R := R) C D
 
 theorem classGroup_elementaryTwoQuotientMk_surjective (R : Type*) [CommRing R] [IsDomain R] :
-    Function.Surjective (TauCeti.ClassGroup.elementaryTwoQuotientMk R) :=
-  TauCeti.ClassGroup.elementaryTwoQuotientMk_surjective R
+    Function.Surjective (ClassGroup.elementaryTwoQuotientMk (R := R)) :=
+  ClassGroup.elementaryTwoQuotientMk_surjective (R := R)
 
 /-- The quotient is a different object from the `2`-torsion subgroup `Cl(R)[2]`, of the same
 cardinality when the class group is finite. -/
 theorem card_elementaryTwoQuotient_eq_card_twoTorsion (R : Type*) [CommRing R] [IsDomain R]
     [Finite (ClassGroup R)] :
-    Nat.card (TauCeti.ClassGroup.ElementaryTwoQuotient R) =
+    Nat.card (ClassGroup.ElementaryTwoQuotient R) =
       Nat.card {C : ClassGroup R // C ^ 2 = 1} :=
-  TauCeti.ClassGroup.card_elementaryTwoQuotient_eq_card_twoTorsion R
+  ClassGroup.card_elementaryTwoQuotient_eq_card_twoTorsion R
 
 /-- **The unit-square index**, migrated as `units_sq_index_le`: `[𝓞_F^× : (𝓞_F^×)²] ≤ 2^[F:ℚ]`,
 together with its exact value `2^(rank + 1)` and the abstract input on finitely generated
@@ -396,7 +395,7 @@ theorem natCard_ambiguousClasses_of_forall_pos {s : Finset ℤ}
     Nat.card {C : ClassGroup (𝓞 K) //
       ClassGroup.mulEquiv (ringOfIntegersQuadraticConj hmin hgen) C = C} =
       2 ^ ((ramifiedPrimes K).ncard - 1) :=
-  natCard_mulEquiv_ringOfIntegersQuadraticConj_eq_self_eq_two_pow_of_forall_pos hs heven hprod
+  natCard_mulEquiv_ringOfIntegersQuadraticConj_eq_self_eq_two_pow_of_forall_pos hs hprod
     hmin hgen hsf hpos
 
 theorem natCard_ambiguousClasses_of_neg_primeDiscriminant {s : Finset ℤ}
@@ -408,7 +407,7 @@ theorem natCard_ambiguousClasses_of_neg_primeDiscriminant {s : Finset ℤ}
     Nat.card {C : ClassGroup (𝓞 K) //
       ClassGroup.mulEquiv (ringOfIntegersQuadraticConj hmin hgen) C = C} =
       2 ^ ((ramifiedPrimes K).ncard - 2) :=
-  natCard_mulEquiv_ringOfIntegersQuadraticConj_eq_self_eq_two_pow_of_neg hs heven hprod hmin hgen
+  natCard_mulEquiv_ringOfIntegersQuadraticConj_eq_self_eq_two_pow_of_neg hs hprod hmin hgen
     hsf hd hP hneg
 
 end Layer2
@@ -488,8 +487,7 @@ theorem candidateGenusField_eq_adjoin {d : ℤ} (hd : Squarefree d) :
       ∏ P ∈ genusPrimeDiscriminants hd, P = fundamentalDiscriminant d :=
   ⟨candidateGenusField_def hd, genusFieldRoot_sq hd,
     fun P hP => ⟨(genusPrimeDiscriminants_spec hd).1 P hP,
-      primeDiscriminant_eq_radicand_or_eq_four_mul_radicand
-        ((genusPrimeDiscriminants_spec hd).1 P hP)⟩,
+      primeDiscriminant_eq_radicand_or_eq_four_mul_radicand P⟩,
     (genusPrimeDiscriminants_spec hd).2.2⟩
 
 theorem finrank_candidateGenusField {d : ℤ} (hd : Squarefree d) :
@@ -552,12 +550,11 @@ theorem exists_autCandidateGenusFieldEquivElementaryTwoQuotient {d : ℤ} (hd : 
     (hneg : d < 0) :
     ∃ e : (candidateGenusField hd ≃ₐ[candidateGenusFieldBase hd] candidateGenusField hd) ≃*
         Multiplicative
-          (TauCeti.ClassGroup.ElementaryTwoQuotient (𝓞 (candidateGenusFieldBase hd))),
+          (ClassGroup.ElementaryTwoQuotient (𝓞 (candidateGenusFieldBase hd))),
       ∀ (S : Finset (IsDedekindDomain.HeightOneSpectrum (𝓞 (candidateGenusFieldBase hd))))
         (I : TauCeti.NumberFieldArithmetic.idealsAway (K := candidateGenusFieldBase hd) S),
         e (TauCeti.NumberFieldArithmetic.artinHomAway IsMulCommutative.is_comm.comm S
-            (fun v _ Q _ _ ↦ isUnramifiedIn_candidateGenusField hd
-              (not_isSquare_of_neg (by exact_mod_cast hneg)) v.asIdeal Q
+            (fun v _ Q _ _ ↦ isUnramifiedIn_candidateGenusField hd v.asIdeal Q
               inferInstance inferInstance) I) =
           Multiplicative.ofAdd (TauCeti.elementaryTwoQuotientMk
             (ClassGroup.mk (candidateGenusFieldBase hd)
@@ -575,13 +572,13 @@ theorem exists_autCandidateGenusFieldRealEquivElementaryTwoQuotient {d : ℤ} (h
     ∃ e : (candidateGenusFieldReal hd ≃ₐ[candidateGenusFieldBase hd]
           candidateGenusFieldReal hd) ≃*
         Multiplicative
-          (TauCeti.ClassGroup.ElementaryTwoQuotient (𝓞 (candidateGenusFieldBase hd))),
+          (ClassGroup.ElementaryTwoQuotient (𝓞 (candidateGenusFieldBase hd))),
       ∀ (S : Finset (IsDedekindDomain.HeightOneSpectrum (𝓞 (candidateGenusFieldBase hd))))
         (I : TauCeti.NumberFieldArithmetic.idealsAway (K := candidateGenusFieldBase hd) S),
         e (TauCeti.NumberFieldArithmetic.artinHomAway (L := candidateGenusFieldReal hd)
             (fun σ τ ↦ (commute_iff_eq σ τ).2 (IsMulCommutative.is_comm.comm σ τ)) S
             (isUnramifiedAway_of_intermediateField (candidateGenusFieldReal hd) S
-              (fun v _ Q _ _ ↦ isUnramifiedIn_candidateGenusField hd hnsq v.asIdeal Q
+              (fun v _ Q _ _ ↦ isUnramifiedIn_candidateGenusField hd v.asIdeal Q
                 inferInstance inferInstance)) I) =
           Multiplicative.ofAdd (TauCeti.elementaryTwoQuotientMk
             (ClassGroup.mk (candidateGenusFieldBase hd)
@@ -598,7 +595,7 @@ theorem exists_autCandidateGenusFieldEquivNarrowElementaryTwoQuotient {d : ℤ}
       ∀ (S : Finset (IsDedekindDomain.HeightOneSpectrum (𝓞 (candidateGenusFieldBase hd))))
         (I : TauCeti.NumberFieldArithmetic.idealsAway (K := candidateGenusFieldBase hd) S),
         e (TauCeti.NumberFieldArithmetic.artinHomAway IsMulCommutative.is_comm.comm S
-            (fun v _ Q _ _ ↦ isUnramifiedIn_candidateGenusField hd hnsq v.asIdeal Q
+            (fun v _ Q _ _ ↦ isUnramifiedIn_candidateGenusField hd v.asIdeal Q
               inferInstance inferInstance) I) =
           Multiplicative.ofAdd (TauCeti.elementaryTwoQuotientMk
             (NarrowClassGroup.mk (I : (FractionalIdeal (𝓞 (candidateGenusFieldBase hd))⁰
@@ -618,13 +615,13 @@ theorem ncard_ramifiedPrimes_eq_card (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (heven : ∀ P ∈ s, ∀ Q ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant Q → P = Q)
     (hprod : ∏ P ∈ s, P = fundamentalDiscriminant d) :
     (ramifiedPrimes K).ncard = s.card :=
-  TauCeti.Multiquadratic.ncard_ramifiedPrimes_eq_card hmin hgen hsf hs heven hprod
+  TauCeti.Multiquadratic.ncard_ramifiedPrimes_eq_card hmin hgen hsf hs hprod
 
 /-- The `2`-rank is the `ZMod 2`-dimension of `Cl/Cl²`, ordinary or narrow. -/
 theorem classGroup_twoRank_def (R : Type*) [CommRing R] [IsDomain R] :
-    TauCeti.ClassGroup.twoRank R =
-      Module.finrank (ZMod 2) (TauCeti.ClassGroup.ElementaryTwoQuotient R) :=
-  TauCeti.ClassGroup.twoRank_def R
+    ClassGroup.twoRank R =
+      Module.finrank (ZMod 2) (ClassGroup.ElementaryTwoQuotient R) :=
+  ClassGroup.twoRank_def R
 
 theorem narrowClassGroup_twoRank_def :
     NarrowClassGroup.twoRank K =
@@ -634,7 +631,7 @@ theorem narrowClassGroup_twoRank_def :
 /-- **Layer 3, the `2`-rank formula for imaginary `K`:** `2-rank Cl(K) = t - 1`. -/
 theorem twoRank_eq_ncard_ramifiedPrimes_sub_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd : d < 0) :
-    TauCeti.ClassGroup.twoRank (𝓞 K) = (ramifiedPrimes K).ncard - 1 :=
+    ClassGroup.twoRank (𝓞 K) = (ramifiedPrimes K).ncard - 1 :=
   TauCeti.Multiquadratic.twoRank_eq_ncard_ramifiedPrimes_sub_one hmin hgen hsf hd
 
 /-- **Layer 3, the narrow `2`-rank formula** `2-rank Cl⁺(K) = t - 1`, for either signature. -/
@@ -645,13 +642,13 @@ theorem narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one (hmin : minpoly ℤ θ = X
 
 /-- For imaginary `K` the narrow and ordinary `2`-ranks agree. -/
 theorem narrowTwoRank_eq_classGroupTwoRank [IsTotallyComplex K] :
-    NarrowClassGroup.twoRank K = TauCeti.ClassGroup.twoRank (𝓞 K) :=
+    NarrowClassGroup.twoRank K = ClassGroup.twoRank (𝓞 K) :=
   NarrowClassGroup.twoRank_eq_classGroupTwoRank K
 
 /-- For real `K` the ordinary `2`-rank is `t - 1` or `t - 2`. -/
 theorem twoRank_eq_ncard_ramifiedPrimes_sub_one_or_sub_two (hK : Module.finrank ℚ K = 2) :
-    TauCeti.ClassGroup.twoRank (𝓞 K) = (ramifiedPrimes K).ncard - 1 ∨
-      TauCeti.ClassGroup.twoRank (𝓞 K) = (ramifiedPrimes K).ncard - 2 :=
+    ClassGroup.twoRank (𝓞 K) = (ramifiedPrimes K).ncard - 1 ∨
+      ClassGroup.twoRank (𝓞 K) = (ramifiedPrimes K).ncard - 2 :=
   TauCeti.Multiquadratic.twoRank_eq_ncard_ramifiedPrimes_sub_one_or_sub_two hK
 
 /-- **The ordinary `2`-rank drops for `ℚ(√3)`:** `t = 2` and class number `1`, so the ordinary
@@ -659,7 +656,7 @@ theorem twoRank_eq_ncard_ramifiedPrimes_sub_one_or_sub_two (hK : Module.finrank 
 theorem sqrt_three (hmin : minpoly ℤ θ = X ^ 2 - C (3 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     (ramifiedPrimes K).ncard = 2 ∧ NumberField.classNumber K = 1 ∧
-      TauCeti.ClassGroup.twoRank (𝓞 K) = 0 ∧ NarrowClassGroup.twoRank K = 1 ∧
+      ClassGroup.twoRank (𝓞 K) = 0 ∧ NarrowClassGroup.twoRank K = 1 ∧
       Nat.card (NarrowClassGroup K) = 2 :=
   ⟨ncard_ramifiedPrimes_eq_two_of_minpoly_eq_X_sq_sub_three hmin hgen,
     TauCeti.NumberField.classNumber_eq_one_of_minpoly_eq_X_sq_sub_three hmin hgen,
@@ -684,8 +681,8 @@ variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 theorem sqrt_neg_five (hmin : minpoly ℤ θ = X ^ 2 - C (-5 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     NumberField.classNumber K = 2 ∧ ramifiedPrimes K = {2, 5} ∧
-      TauCeti.ClassGroup.twoRank (𝓞 K) = 1 ∧
-      TauCeti.ClassGroup.twoRank (𝓞 K) = (ramifiedPrimes K).ncard - 1 := by
+      ClassGroup.twoRank (𝓞 K) = 1 ∧
+      ClassGroup.twoRank (𝓞 K) = (ramifiedPrimes K).ncard - 1 := by
   have hd : Squarefree (-5 : ℤ) := (Int.prime_iff_natAbs_prime.mpr (by decide)).squarefree
   obtain ⟨hs, -, hprod⟩ := genusPrimeDiscriminants_spec hd
   rw [genusPrimeDiscriminants_neg_five] at hs hprod
@@ -707,8 +704,8 @@ theorem sqrt_neg_twenty_one (hmin : minpoly ℤ θ = X ^ 2 - C (-21 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     NumberField.discr K = -84 ∧
       Nonempty (ClassGroup (𝓞 K) ≃* Multiplicative (ZMod 2 × ZMod 2)) ∧
-      ramifiedPrimes K = {2, 3, 7} ∧ TauCeti.ClassGroup.twoRank (𝓞 K) = 2 ∧
-      TauCeti.ClassGroup.twoRank (𝓞 K) = (ramifiedPrimes K).ncard - 1 := by
+      ramifiedPrimes K = {2, 3, 7} ∧ ClassGroup.twoRank (𝓞 K) = 2 ∧
+      ClassGroup.twoRank (𝓞 K) = (ramifiedPrimes K).ncard - 1 := by
   have hd := squarefree_neg_twenty_one
   obtain ⟨hs, -, hprod⟩ := genusPrimeDiscriminants_spec hd
   rw [genusPrimeDiscriminants_neg_twenty_one] at hs hprod
@@ -736,8 +733,7 @@ theorem finrank_candidateGenusField_neg_twenty_one :
       Module.finrank (candidateGenusFieldBase squarefree_neg_twenty_one)
         (candidateGenusField squarefree_neg_twenty_one) = 4 := by
   refine ⟨candidateGenusField_neg_twenty_one_eq, ?_⟩
-  rw [finrank_candidateGenusField_over_candidateGenusFieldBase _
-      (not_isSquare_of_neg (by norm_num)),
+  rw [finrank_candidateGenusField_over_candidateGenusFieldBase _,
     genusPrimeDiscriminants_neg_twenty_one]
   rfl
 

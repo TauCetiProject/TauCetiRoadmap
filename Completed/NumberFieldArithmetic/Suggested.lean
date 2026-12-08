@@ -1,4 +1,3 @@
-import Mathlib
 import TauCeti.Algebra.GroupAction.AlgHom
 import TauCeti.Algebra.GroupAction.PermutationRepresentation
 import TauCeti.FieldTheory.Galois.SubfieldDictionary
@@ -45,6 +44,7 @@ import TauCeti.NumberTheory.NumberField.IntrinsicLabel
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Completion
 import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
 import TauCeti.RingTheory.DedekindDomain.Different.Localization
+import TauCeti.RingTheory.DedekindDomain.Different.Completion
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Exponent
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Permutation
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Tame
@@ -684,13 +684,13 @@ example (Q : Ideal (𝓞 L)) [Q.IsPrime] [Algebra.IsUnramifiedAt (𝓞 K) Q] {σ
 example (Q : Ideal (𝓞 L)) [Q.IsPrime] (hQ : Q ≠ ⊥) [Algebra.IsUnramifiedAt (𝓞 K) Q]
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     orderOf σ = Q.inertiaDeg (𝓞 K) :=
-  Ideal.orderOf_eq_inertiaDeg_of_isArithFrobAt Q hQ hσ
+  Ideal.orderOf_eq_inertiaDeg_of_isArithFrobAt Q hσ
 
 /-- **Layer 2.3, `zpowers (Frob Q)` is the decomposition group**, at an unramified `Q`. -/
 example (Q : Ideal (𝓞 L)) [Q.IsPrime] (hQ : Q ≠ ⊥) [Algebra.IsUnramifiedAt (𝓞 K) Q]
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     Subgroup.zpowers σ = MulAction.stabilizer (L ≃ₐ[K] L) Q :=
-  Ideal.zpowers_eq_stabilizer_of_isArithFrobAt Q hQ hσ
+  Ideal.zpowers_eq_stabilizer_of_isArithFrobAt Q hσ
 
 /-- **Layer 2.3, the image of `Frob Q` in the residue Galois group is the residue Frobenius.** -/
 example (Q : Ideal (𝓞 L)) [Q.IsPrime] (hQ : Q ≠ ⊥) {σ : L ≃ₐ[K] L}
@@ -699,7 +699,7 @@ example (Q : Ideal (𝓞 L)) [Q.IsPrime] (hQ : Q ≠ ⊥) {σ : L ≃ₐ[K] L}
     letI := Fintype.ofFinite (𝓞 K ⧸ Q.under (𝓞 K))
     Ideal.Quotient.stabilizerHom Q (Q.under (𝓞 K)) (L ≃ₐ[K] L) ⟨σ, hσ.mem_stabilizer⟩ =
       FiniteField.frobeniusAlgEquivOfAlgebraic (𝓞 K ⧸ Q.under (𝓞 K)) (𝓞 L ⧸ Q) :=
-  Ideal.stabilizerHom_eq_frobeniusAlgEquivOfAlgebraic Q hQ hσ
+  Ideal.stabilizerHom_eq_frobeniusAlgEquivOfAlgebraic Q hσ
 
 end Layer2_3
 
@@ -812,7 +812,7 @@ theorem artinHomAway_apply_prime (I : idealsAway (K := K) S) (v : HeightOneSpect
     (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver v.asIdeal] (σ : L ≃ₐ[K] L)
     (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     artinHomAway (L := L) hab S hur I = σ :=
-  TauCeti.NumberFieldArithmetic.artinHomAway_apply_prime hab S hur I v hv hI Q σ hσ
+  TauCeti.NumberFieldArithmetic.artinHomAway_apply_prime hab S hur I v hI Q σ hσ
 
 /-- **Layer 2.5, the values on primes determine the map.** -/
 theorem artinHomAway_eq_of_apply_prime (φ : idealsAway (K := K) S →* (L ≃ₐ[K] L))
@@ -856,7 +856,7 @@ theorem artinHomAwayIntegral_apply_prime (v : HeightOneSpectrum (𝓞 K)) (hv : 
     (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver v.asIdeal] (σ : L ≃ₐ[K] L)
     (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     artinHomAwayIntegral (L := L) hab S hur ⟨v.asIdeal, hmem⟩ = σ :=
-  TauCeti.NumberFieldArithmetic.artinHomAwayIntegral_apply_prime hab S hur v hv hmem Q σ hσ
+  TauCeti.NumberFieldArithmetic.artinHomAwayIntegral_apply_prime hab S hur v hmem Q σ hσ
 
 end ArtinHomAway
 
@@ -1325,7 +1325,7 @@ above `p` fails `Algebra.IsUnramifiedAt`. No residue separability. -/
 example [Algebra.IsSeparable (FractionRing A) (FractionRing B)] {p : Ideal A} [p.IsPrime]
     (hp : p ≠ ⊥) :
     p ∣ relDiscr A B ↔ ∃ P : p.primesOver B, ¬ Algebra.IsUnramifiedAt A (P : Ideal B) :=
-  dvd_relDiscr_iff_exists_not_isUnramifiedAt hp
+  dvd_relDiscr_iff_exists_not_isUnramifiedAt
 
 variable (K : Type*) [Field K] [NumberField K]
 
@@ -1345,7 +1345,7 @@ example {L : Type*} [Field L] [NumberField L] [Algebra K L] {p : Ideal (𝓞 K)}
     (hp : p ≠ ⊥) :
     p ∣ relDiscr (𝓞 K) (𝓞 L) ↔
       ∃ P : p.primesOver (𝓞 L), 1 < (P : Ideal (𝓞 L)).ramificationIdx (𝓞 K) :=
-  TauCeti.NumberField.dvd_relDiscr_iff_exists_one_lt_ramificationIdx hp
+  TauCeti.NumberField.dvd_relDiscr_iff_exists_one_lt_ramificationIdx
 
 end Layer4_2
 
@@ -1572,15 +1572,15 @@ noncomputable example :
     v.adicCompletion K ⊗[K] L ≃ₐ[v.adicCompletion K]
       ((w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal}) →
         w.1.adicCompletion L) :=
-  semilocalEquiv L v
+  v.adicCompletionSemilocalEquiv K (𝓞 L) L
 
 /-- **Layer 5.3, its value on pure tensors**, which determines it. -/
 example (a : v.adicCompletion K) (x : L)
     (w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal}) :
-    semilocalEquiv L v (a ⊗ₜ x) w =
+    v.adicCompletionSemilocalEquiv K (𝓞 L) L (a ⊗ₜ x) w =
       algebraMap (v.adicCompletion K) (w.1.adicCompletion L) a *
         algebraMap L (w.1.adicCompletion L) x :=
-  semilocalEquiv_tmul a x w
+  v.adicCompletionSemilocalEquiv_tmul a x w
 
 /-- **Layer 5.3, the two spellings of the index set**, `W v ≃ primesOver v (𝓞 L)`. -/
 example (w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal}) :
@@ -1591,7 +1591,7 @@ example (w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal}) :
 example :
     ∑ w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal},
         Module.finrank (v.adicCompletion K) (w.1.adicCompletion L) = Module.finrank K L :=
-  sum_finrank_adicCompletion_eq_finrank L v
+  v.sum_finrank_adicCompletion_of_finite (K := K) (B := 𝓞 L) (L := L)
 
 /-- **Layer 5.3, the named construction steps**: the bijection between the irreducible factors of
 the primitive-element polynomial over `K_v` and the places above `v`; the factor-field equivalence
@@ -1602,7 +1602,8 @@ example (q : completionFactors L v) (x : L) :
       algebraMap L ((completionFactorsEquivPlaces L v q).1.adicCompletion L) x :=
   factorFieldEquivCompletion_algebraMap L v q x
 
-example : semilocalEquiv L v = (semilocalCrtEquiv L v).trans (factorFieldsEquivCompletions L v) :=
+example : v.adicCompletionSemilocalEquiv K (𝓞 L) L =
+    (semilocalCrtEquiv L v).trans (factorFieldsEquivCompletions L v) :=
   semilocalEquiv_eq_crt L v
 
 /-- **Layer 5.4, norm and trace as products and sums of local ones.** -/
@@ -1614,7 +1615,8 @@ example (x : L) :
         ∑ w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal},
           Algebra.trace (v.adicCompletion K) (w.1.adicCompletion L)
             (algebraMap L (w.1.adicCompletion L) x) :=
-  ⟨algebraMap_norm_eq_prod_norm L v x, algebraMap_trace_eq_sum_trace L v x⟩
+  ⟨v.algebraMap_norm_eq_prod_norm_adicCompletion (B := 𝓞 L) x,
+    v.algebraMap_trace_eq_sum_trace_adicCompletion (B := 𝓞 L) x⟩
 
 /-- **Layer 5.4, the base-change package**: norm and trace of `1 ⊗ x` after scalar extension. -/
 example {R A B : Type*} [CommRing R] [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
@@ -1641,8 +1643,9 @@ example {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] {B : ι → Type*} [�
 example (ξ : v.adicCompletion K ⊗[K] L) :
     Algebra.trace (v.adicCompletion K) (v.adicCompletion K ⊗[K] L) ξ =
       ∑ w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal},
-        Algebra.trace (v.adicCompletion K) (w.1.adicCompletion L) (semilocalEquiv L v ξ w) :=
-  trace_eq_sum_trace_semilocalEquiv L v ξ
+        Algebra.trace (v.adicCompletion K) (w.1.adicCompletion L)
+          (v.adicCompletionSemilocalEquiv K (𝓞 L) L ξ w) :=
+  v.trace_eq_sum_trace_adicCompletionSemilocalEquiv (B := 𝓞 L) ξ
 
 end Layer5_3
 
@@ -1812,16 +1815,17 @@ example (x : w.adicCompletionIntegers L)
 /-- **Layer 5.7, the integral semilocal equivalence** and its pure-tensor formula. -/
 example (a : v.adicCompletionIntegers K) (x : 𝓞 L)
     (u : {u : HeightOneSpectrum (𝓞 L) // u.asIdeal.LiesOver v.asIdeal}) :
-    TauCeti.integralSemilocalEquiv L v (a ⊗ₜ x) u =
+    v.adicCompletionIntegersSemilocalEquiv K (𝓞 L) L (a ⊗ₜ x) u =
       algebraMap (v.adicCompletionIntegers K) (u.1.adicCompletionIntegers L) a *
         algebraMap (𝓞 L) (u.1.adicCompletionIntegers L) x :=
-  TauCeti.integralSemilocalEquiv_tmul a x u
+  v.adicCompletionIntegersSemilocalEquiv_tmul a x u
 
 /-- **Layer 5.7, compatibility of the integral and field semilocal equivalences.** -/
 example (z : v.adicCompletionIntegers K ⊗[𝓞 K] 𝓞 L) :
-    TauCeti.semilocalEquiv L v (TauCeti.integralSemilocalToField L v z) =
-      fun u ↦ (TauCeti.integralSemilocalEquiv L v z u : u.1.adicCompletion L) :=
-  TauCeti.integralSemilocalEquiv_fieldCompatibility z
+    v.adicCompletionSemilocalEquiv K (𝓞 L) L
+        (v.adicCompletionIntegersSemilocalToField K (𝓞 L) L z) =
+      fun u ↦ (v.adicCompletionIntegersSemilocalEquiv K (𝓞 L) L z u : u.1.adicCompletion L) :=
+  v.adicCompletionIntegersSemilocalEquiv_fieldCompatibility z
 
 /-- **Layer 5.7, the localization-to-completion map**: dense, and carrying every power of the
 maximal ideal of `(𝓞 K)_v` to the corresponding power for `𝒪_v`. -/
@@ -1856,7 +1860,7 @@ example (x : w.adicCompletionIntegers L)
 example :
     (differentIdeal (𝓞 K) (𝓞 L)).map (algebraMap (𝓞 L) (w.adicCompletionIntegers L)) =
       differentIdeal (v.adicCompletionIntegers K) (w.adicCompletionIntegers L) :=
-  map_differentIdeal_eq_differentIdeal_adicCompletionIntegers v w
+  (v.differentIdeal_adicCompletionIntegers_eq_map (K := K) (L := L) w).symm
 
 /-- **Layer 5.9, the trace-dual step of the localization chain.** -/
 example :
@@ -1865,7 +1869,7 @@ example :
           Submodule.traceDual (𝓞 K) K (1 : Submodule (𝓞 L) L)) =
       Submodule.traceDual (v.adicCompletionIntegers K) (v.adicCompletion K)
         (1 : Submodule (w.adicCompletionIntegers L) (w.adicCompletion L)) :=
-  span_traceDual_one_eq_traceDual_one_adicCompletionIntegers v w
+  (v.traceDual_one_adicCompletionIntegers_eq_span (K := K) (L := L) w).symm
 
 /-- **Layer 5.9, the trace step of the completion chain**: a trace-dual expansion of `L` over `K`
 remains one of `L_w` over `K_v`. The trace itself is the sum of local traces, Layer 5.4. -/
@@ -1874,7 +1878,7 @@ example {ι : Type*} [Fintype ι] (b y : ι → L)
     ∑ i, Algebra.trace (v.adicCompletion K) (w.adicCompletion L)
         (z * algebraMap L (w.adicCompletion L) (b i)) • algebraMap L (w.adicCompletion L) (y i) =
       z :=
-  sum_trace_mul_smul_algebraMap_eq v w b y h z
+  v.sum_trace_adicCompletion_mul_smul_eq w b y h z
 
 /-- **Layer 5.9, the fractional-dual step of the completion chain.** -/
 example :
@@ -1883,7 +1887,7 @@ example :
           (FaithfulSMul.algebraMap_injective (𝓞 L) (w.adicCompletionIntegers L))) =
       FractionalIdeal.dual (v.adicCompletionIntegers K) (v.adicCompletion K)
         (1 : FractionalIdeal (w.adicCompletionIntegers L)⁰ (w.adicCompletion L)) :=
-  extended_dual_one_eq_dual_one_adicCompletionIntegers v w
+  (v.dual_one_adicCompletionIntegers_eq_extended (K := K) (L := L) w).symm
 
 end Layer5_7
 
@@ -1896,7 +1900,7 @@ example {A B : Type*} [CommRing A] [IsDedekindDomain A] [CommRing B] [IsDedekind
     (p : Ideal A) [p.IsMaximal] (hp : p ≠ ⊥) (hd : differentIdeal A B ≠ ⊥) :
     multiplicity p (TauCeti.relDiscr A B) =
       ∑ P ∈ (p.primesOver B).toFinset, P.inertiaDeg A * multiplicity P (differentIdeal A B) :=
-  TauCeti.multiplicity_relDiscr B p hp hd
+  TauCeti.multiplicity_relDiscr B p
 
 /-- **Layer 5.10, for number fields**, where the different is nonzero. -/
 example {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
@@ -1904,7 +1908,7 @@ example {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
     multiplicity p (TauCeti.relDiscr (𝓞 K) (𝓞 L)) =
       ∑ P ∈ (p.primesOver (𝓞 L)).toFinset,
         P.inertiaDeg (𝓞 K) * multiplicity P (differentIdeal (𝓞 K) (𝓞 L)) :=
-  TauCeti.multiplicity_relDiscr (𝓞 L) p hp differentIdeal_ne_bot
+  TauCeti.multiplicity_relDiscr (𝓞 L) p
 
 end Layer5_10
 
@@ -2288,7 +2292,7 @@ example (hr : rank K = 1) (hp : Nat.Prime (Module.finrank ℚ K))
     {w : NumberField.InfinitePlace K} (hw : w.IsReal) (v : (𝓞 K)ˣ) {B : ℝ}
     (hlo : 1 < w.embedding_of_isReal hw (v : K)) (hhi : w.embedding_of_isReal hw (v : K) ≤ B) :
     minpoly ℤ (v : 𝓞 K) ∈ unitCandidates K B :=
-  minpoly_mem_unitCandidates hr hp hw v hlo hhi
+  minpoly_mem_unitCandidates hr hw v hlo hhi
 
 /-- **Layer 7.4, the proof-carrying elimination certificate**: every candidate carries either a
 root test (no real root in `(1, B)`) or a field test (it is not the minimal polynomial of an
@@ -2315,7 +2319,7 @@ example {u : (𝓞 K)ˣ} {w : NumberField.InfinitePlace K}
     (h : UnitCandidateEliminationCertificate K (w u)) (hr : rank K = 1)
     (hp : Nat.Prime (Module.finrank ℚ K)) (hw : w.IsReal) (hu : 1 < w u) :
     Subgroup.closure {u} ⊔ torsion K = ⊤ :=
-  h.sound hr hp hw hu
+  h.sound hr hw hu
 
 /-- **Layer 7.4, the evaluation** `regulator K = w.mult · log (w u)`, with `w.mult` kept. -/
 example (hr : rank K = 1) (u : (𝓞 K)ˣ) (hu : Subgroup.closure {u} ⊔ torsion K = ⊤)

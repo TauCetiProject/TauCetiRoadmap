@@ -883,7 +883,7 @@ theorem ContinuousOut.totallyDisconnectedSpace (hfg : TauCeti.IsTopologicallyFin
 
 /-- **Layer 2.2, closedness of the conjugacy relation** in a compact, totally disconnected group. -/
 theorem isClosed_isConj_pair : IsClosed {q : G × G | IsConj q.1 q.2} :=
-  TauCeti.isClosed_isConj_pair G
+  TauCeti.isClosed_isConj_prod (G := G)
 
 /-- **Layer 2.2, closedness of the automorphism conditions.** -/
 theorem ContinuousAut.isClosed_setOf_apply_eq (hfg : TauCeti.IsTopologicallyFinitelyGenerated G)
