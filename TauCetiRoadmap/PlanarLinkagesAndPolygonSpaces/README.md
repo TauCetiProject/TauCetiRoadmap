@@ -101,7 +101,7 @@ radius `S + c` and inner radius `max(0, r − c, c − S)`. Since `r − c = max
 and `−c ≤ 0`, this equals `max(0, max_i (2ℓ_i − (S + c)), 2c − (S + c))`, the inner radius for
 the enlarged family. The polygon inequality is the case `z = 0`.
 
-**Check.** Positivity of the lengths is needed for the formula: for `ℓ = (−1)` the endpoints are
+**Check.** Nonnegativity of the lengths is needed for the formula: for `ℓ = (−1)` the endpoints are
 the unit circle, while the formula gives `{z | ‖z‖ ≤ −1 ∧ −1 ≤ ‖z‖} = ∅`.
 
 ### 1.2 Generic smoothness
@@ -122,7 +122,9 @@ a manifold of dimension `n − 2`. It is compact, being closed and bounded in `�
 *Needs:* Tau Ceti `TauCeti.IsRegularValue`; Mathlib `mfderiv_eq_fderiv`,
 `hasStrictFDerivAt_norm_sq`; 1.0.
 
-*Route (proved here).* On normed spaces `mfderiv` is `fderiv`. At `z` the derivative is
+*Route (proved here).* On normed spaces `mfderiv` is `fderiv` composed on both sides with
+continuous linear equivalences (`mfderiv_eq_fderiv`), so one is surjective exactly when the
+other is. At `z` the derivative is
 `D(h) = ((2 Re(conj(z_i) h_i))_i, ∑ ℓ_i h_i)`. Let `z` be a zero, so `|z_i| = 1`, and write
 `h_i = (a_i + i t_i) z_i` with real `a_i, t_i` (every `h_i` has this form). Then
 `D(h) = ((2a_i)_i, ∑ ℓ_i a_i z_i + i ∑ ℓ_i t_i z_i)`. Given a target `(c, w)`, the choice
@@ -337,11 +339,11 @@ the midpoint one, and `‖OP‖ ‖OQ‖ = (1 + √3)² ≠ 2`. Coincident arms:
 the pen of the Peaucellier–Lipkin linkage traces exactly
 `{Q | 2⟪Q − O, X − O⟫ = b² − a² ∧ b − a < dist O Q < b + a}`.
 
-For `X ≠ O` this is the part of the line perpendicular to `O X` at distance
+For `X ≠ O` and `0 < a` this is the part of the line perpendicular to `O X` at distance
 `h = (b² − a²)/(2 dist O X)` from `O` lying strictly between the circles of radii `b − a` and
-`b + a` about `O`: one open segment if `b − a ≤ h < b + a`, two open segments symmetric about the
-foot of the perpendicular if `h < b − a` (that is, `2 dist O X > b + a`), and empty if
-`h ≥ b + a`. For `X = O` it is empty.
+`b + a` about `O`: one open segment if `b − a < h < b + a`, two open segments symmetric about the
+foot of the perpendicular if `h ≤ b − a` (that is, `2 dist O X ≥ b + a`), and empty if
+`h ≥ b + a`. For `X = O`, and for `a ≤ 0`, it is empty.
 
 *Needs:* 3.1; Mathlib `EuclideanGeometry.inversion_inversion`,
 `EuclideanGeometry.dist_inversion_center`; the plane hypothesis.
@@ -369,7 +371,9 @@ The midpoint `(3/2, 0)` is reached with `P = inversion O √3 (3/2, 0) = (2, 0)`
 circle `dist X P = 1`. With `X = (2, 0)` instead (`h = 3/4 < 1`) the trace is the two open
 segments of the line `x = 3/4` with `√7/4 < |y| < √135/4`: the crank positions with
 `3 ≤ dist O P ≤ 4` would need `dist O P ≥ b + a`, where the circles about `O` and `P` no longer
-meet in two points.
+meet in two points. With `X = (3/2, 0)` (`h = 1 = b − a`) the trace is
+`{(1, y) | 0 < |y| < 2√2}`, two open segments: the foot `(1, 0)` would need
+`P = inversion O √3 (1, 0) = (3, 0)`, at distance `b + a` from `O`.
 
 ### 3.3 Hart's inversor
 
@@ -399,8 +403,13 @@ collinearity needs the antiparallelogram: the parallelogram `A = (0, 0)`, `B = (
 **Theorem** (`hartTrace_eq`). In a Euclidean plane, for `a ≠ b`, `t ≠ 0`, `t ≠ 1` and any points
 `O`, `X`, the pen of Hart's linkage traces exactly the points `Q` with
 `2⟪Q − O, X − O⟫ = t (1 − t)(b² − a²)` and `|1 − t| |a − b| < dist O Q < |1 − t| (a + b)`.
-As in 3.2, for `X ≠ O` this is one open segment of a line perpendicular to `O X`, two, or none;
-for `X = O` it is empty.
+For `X ≠ O` and `a, b > 0` this is, as in 3.2, the part of a line perpendicular to `O X` at
+distance `h = |t (1 − t)(b² − a²)|/(2 dist O X)` from `O` lying strictly between the circles of
+radii `|1 − t| |a − b|` and `|1 − t| (a + b)` about `O`: one open segment if
+`|1 − t| |a − b| < h < |1 − t| (a + b)`, two open segments symmetric about the foot of the
+perpendicular if `h ≤ |1 − t| |a − b|` (that is, `2 dist O X ≥ |t| (a + b)`), and empty if
+`h ≥ |1 − t| (a + b)`. For `X = O`, and when `a ≤ 0` or `b ≤ 0`, it is empty
+(then `|a − b| ≥ a + b`).
 
 *Needs:* 3.3; the plane hypothesis.
 
@@ -471,6 +480,13 @@ functional-linkage gadgets; the carpenter's rule theorem and expansive motions (
 Demaine and Rote); coupler curves of the four-bar. Each needs a large body of theory that no
 statement here uses.
 
+**What the layers are for.** No consumer of these statements is declared. Layer 1 is where the
+topology of polygon spaces starts: the Betti numbers and the component count for `n ≥ 5` listed
+above are statements about the polygon space, the quotient by rotations of the closed polygons
+(a manifold by 1.2 when `ℓ` is generic), and the polygon inequality of 1.1 says when it is
+nonempty. Layer 2 is the case `n = 4` of the component count, done by elementary means. Layer 3
+stands alone: inversion by a linkage and the exact straight-line motion it produces.
+
 **Prior formalization.** google-deepmind/formal-papers (PaperLib, commit `91adefe64`, Apache-2.0)
 proves the planar realization of side lengths in vertex form for `k ≥ 3` sides:
 `PaperLib.Polygon.exists_planar_edgeLength_eq_iff` in
@@ -501,8 +517,12 @@ these libraries is a dependency of Tau Ceti, so the statements are made here in 
 ### From Mathlib
 
 - `Circle` (unit complex numbers, a topological group), `Mathlib/Analysis/Complex/Circle.lean`.
-- `mfderiv_eq_fderiv` (`mfderiv 𝓘(𝕜, E) 𝓘(𝕜, E') f = fderiv 𝕜 f`),
-  `Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean`; `hasStrictFDerivAt_norm_sq`,
+- `mfderiv_eq_fderiv` (`mfderiv% f x` is `fderiv 𝕜 f x` composed on the right with
+  `NormedSpace.fromTangentSpace x` and on the left with
+  `(NormedSpace.fromTangentSpace (f x)).symm`),
+  `Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean`; `NormedSpace.fromTangentSpace v`
+  (`TangentSpace 𝓘(𝕜, E) v ≃L[𝕜] E`),
+  `Mathlib/Geometry/Manifold/IsManifold/Basic.lean`; `hasStrictFDerivAt_norm_sq`,
   `Mathlib/Analysis/InnerProductSpace/Calculus.lean`.
 - `intermediate_value_Icc`, `Mathlib/Topology/Order/IntermediateValue.lean`; `norm_add_le`,
   `norm_sub_norm_le`; `Finset.induction_on`.
