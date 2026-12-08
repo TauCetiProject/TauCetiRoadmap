@@ -333,7 +333,7 @@ theorem abs_le_abs_of_staggeredPathHamiltonian_mulVec {t m E : ℝ} {N : ℕ} {v
   sorry
 
 /-- `README.md`, Layer 6, `6.3`: for odd `N` the bound is attained (by the eigenvalue `m`;
-`-m` is not an eigenvalue when `t ≠ 0`). -/
+`-m` is not an eigenvalue when `t ≠ 0` and `m ≠ 0`). -/
 theorem exists_staggeredPathHamiltonian_mulVec_abs_eq {N : ℕ} (hN : Odd N) (t m : ℝ) :
     ∃ (E : ℝ) (v : Fin N → ℝ), v ≠ 0 ∧ staggeredPathHamiltonian t m N *ᵥ v = E • v ∧
       |E| = |m| := by
