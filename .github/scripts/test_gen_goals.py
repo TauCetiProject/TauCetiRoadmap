@@ -1039,6 +1039,31 @@ substitution; Alpha §1.2 for the topology.
         self.assertEqual(tails["Fp.unit_eq"], tails["unit_eq"])
         self.assertNotIn("self_eq", tails)
         self.assertNotIn("tail", tails)
+        # a `_root_` declaration writes its whole full name
+        self.assertEqual(sigs["TopLevel.tail"][1], 2)
+        self.assertEqual(tails["TopLevel.tail"], ["TopLevel.tail"])
+
+    def test_lean_root_declaration_in_fingerprint(self) -> None:
+        # a section that names a `_root_` declaration by its full name carries its statement, not its proof
+        readme = "# Roadmap: lean\n\n## Layer 1: pins\n\n### 1.1 Full\n\n`TopLevel.tail` holds.\n\n" \
+                 "### 1.2 Short\n\n`tail` holds.\n"
+        lean = "namespace Fp\ntheorem _root_.TopLevel.tail (n : Nat) : n = n := rfl\nend Fp\n"
+        root = self.tree("root-name", {"Lean": readme}, goals={"All": goal(("Lean", None))})
+        path = root / "TauCetiRoadmap" / "Lean" / "Suggested.lean"
+        path.write_text(lean, encoding="utf-8")
+        first = self.fingerprints(root, "All")
+
+        def changed(old: str, new: str) -> list[str]:
+            self.assertIn(old, lean)
+            path.write_text(lean.replace(old, new), encoding="utf-8")
+            try:
+                fps = self.fingerprints(root, "All")
+            finally:
+                path.write_text(lean, encoding="utf-8")
+            return sorted(s for s in first if fps[s] != first[s])
+
+        self.assertEqual(changed("(n : Nat)", "(n : Int)"), ["Lean.1.1"])
+        self.assertEqual(changed(":= rfl", ":= by rfl"), [])
 
     def test_lean_obligation_in_fingerprint(self) -> None:
         # §1.1 names a theorem whose statement binds a `variable`, §1.2 a structure: a changed variable, an
@@ -1109,6 +1134,31 @@ theorem other : True := by
             self.assertEqual(changed(wrapper + "\n" + after, wrapper.replace("N1", "N2") + "\n" + after), [], wrapper + after)
             self.assertEqual(gg.lean_signatures(lean)["same"][0], "theorem same : True")
             self.assertEqual(gg.lean_signatures(lean)["other"][0], wrapper + "\ntheorem other : True")
+        # an `example`, a `#check` or another command that gives no signature ends the command before it, a
+        # context command, a scope or a structure, and is in no signature
+        for lean, old, new, full, sig in (
+                ("variable {n : Nat}\nexample : True := trivial\ntheorem same : n = n := rfl\n",
+                 "trivial", "by trivial", "same", "variable {n : Nat}\ntheorem same : n = n"),
+                ("open Nat\n@[simp] example : True :=\n  trivial\n\ntheorem same : True := trivial\n",
+                 "  trivial\n\n", "  by trivial\n\n", "same", "open Nat\ntheorem same : True"),
+                ("section\nvariable {n : Nat}\n#check (1 : Nat)\ntheorem same : n = n := rfl\nend\n",
+                 "(1 : Nat)", "(2 : Nat)", "same", "section\nvariable {n : Nat}\ntheorem same : n = n"),
+                ("namespace N\nexample : True := trivial\ntheorem same : True := rfl\nend N\n",
+                 "trivial", "by trivial", "N.same", "namespace N\ntheorem same : True"),
+                ("structure Same where\n  val : Nat\nexample : Same := ⟨1⟩\n",
+                 "⟨1⟩", "⟨2⟩", "Same", "structure Same where\n  val : Nat")):
+            path.write_text(lean, encoding="utf-8")
+            first = self.fingerprints(root, "All")
+            self.assertEqual(changed(old, new), [], lean)
+            self.assertEqual(gg.lean_signatures(lean)[full][0], sig)
+        # a `mutual` block's `end` closes the block, not the section around it
+        lean = "namespace Demo\nsection\nvariable {n : Nat}\nmutual\ndef f : Nat → Nat\n  | 0 => 0\n  | k + 1 => g k\n" \
+               "def g : Nat → Nat\n  | 0 => 0\n  | k + 1 => f k\nend\ntheorem same : n = n := rfl\nend\nend Demo\n"
+        path.write_text(lean, encoding="utf-8")
+        first = self.fingerprints(root, "All")
+        self.assertEqual(changed("variable {n : Nat}", "variable {n : Int}"), ["Lean.1.1"])
+        self.assertEqual(gg.lean_signatures(lean)["Demo.same"][0],
+                         "namespace Demo\nsection\nvariable {n : Nat}\ntheorem same : n = n")
         # the same inside an indented namespace: a context command after a declaration at its indentation is
         # in scope for the next one, while a tactic block's `open ... in`, indented past its theorem, is not
         lean = """import Mathlib
