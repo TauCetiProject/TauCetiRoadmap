@@ -5,12 +5,15 @@ import Mathlib
 
 Germs are formal power series `f ∈ K⟦x_σ⟧` over a field `K`, in finitely many variables, up to
 right equivalence (`IsRightEquiv`: `g = φ f` for a `K`-algebra automorphism `φ`). The headline
-theorems are the determinacy criterion of Boubakri, Greuel and Markwig
+results are the determinacy criterion of Boubakri, Greuel and Markwig
 (`isDetermined_of_pow_le_mul_jacobianIdeal`), the splitting lemma with the uniqueness of the
 residual part (`exists_splitting`, `residual_unique`), the completeness of the unfolding
 `f + ∑ gᵢ sᵢ` (`exists_inducing_of_span`), and the normal forms in corank at most one and in
 corank two with Milnor number at most four (`classification_corank_le_one`,
-`classification_corank_two`).
+`classification_corank_two`). The roadmap is `README.md`; this file states its headline
+results and the targets their routes use. The Jacobian matrix at the origin is a verbatim copy
+of the definition of the roadmap FormalLagrangeInversion, whose inverse function theorem the
+route of 1.2 consumes.
 -/
 
 open MvPowerSeries
@@ -40,11 +43,6 @@ equivalent to `f`. -/
 def IsDetermined (k : ℕ) (f : MvPowerSeries σ K) : Prop :=
   ∀ g, f - g ∈ IsLocalRing.maximalIdeal (MvPowerSeries σ K) ^ (k + 1) → IsRightEquiv f g
 
-/-- (Conventions) The linear part of a family `a` of series: the matrix of the coefficients of
-the variables `x_j` in `a i`. -/
-noncomputable def linearPart (a : σ → MvPowerSeries σ K) : Matrix σ σ K :=
-  fun i j ↦ coeff (Finsupp.single j 1) (a i)
-
 /-- (Conventions) The Hessian matrix at the origin, `H_{ij} = (∂ᵢ ∂ⱼ f)(0)`. -/
 noncomputable def hessian (f : MvPowerSeries σ K) : Matrix σ σ K :=
   fun i j ↦ constantCoeff (pderiv i (pderiv j f))
@@ -70,6 +68,17 @@ noncomputable def cubicPart (f : MvPowerSeries (Fin 2) K) : Cubic K :=
 
 end Definitions
 
+noncomputable section InverseFunction
+
+variable {σ τ υ R : Type*} [CommRing R]
+
+/-- (Conventions) The linear part `L(g)`: the Jacobian matrix at `0` of a family `g`, with
+entries the linear coefficients `[xⱼ] gᵢ` (copied verbatim from FormalLagrangeInversion 3.1). -/
+def jacobianAtZero (g : σ → MvPowerSeries τ R) : Matrix σ τ R :=
+  Matrix.of fun i j ↦ MvPowerSeries.coeff (Finsupp.single j 1) (g i)
+
+end InverseFunction
+
 section Layer1
 
 variable {σ K : Type*} [Field K] [Fintype σ]
@@ -80,12 +89,13 @@ theorem algEquiv_eq_subst (φ : MvPowerSeries σ K ≃ₐ[K] MvPowerSeries σ K)
     (∀ i, constantCoeff (φ (X i)) = 0) ∧ ∀ f, φ f = subst (fun i ↦ φ (X i)) f := by
   sorry
 
-/-- 1.2 Formal inverse function theorem: a family `a` with zero constant terms is the family of
-images of the variables under an automorphism exactly when its linear part is invertible. -/
+/-- 1.2 Automorphisms with prescribed images of the variables: a family `a` with zero constant
+terms is the family of images of the variables under an automorphism exactly when its linear
+part is invertible. -/
 theorem exists_algEquiv_iff_det_ne_zero [DecidableEq σ] (a : σ → MvPowerSeries σ K)
     (ha : ∀ i, constantCoeff (a i) = 0) :
     (∃ φ : MvPowerSeries σ K ≃ₐ[K] MvPowerSeries σ K, ∀ i, φ (X i) = a i) ↔
-      (linearPart a).det ≠ 0 := by
+      (jacobianAtZero a).det ≠ 0 := by
   sorry
 
 /-- 1.3 The Jacobian ideal is carried along by automorphisms; the Milnor number is a right
@@ -95,15 +105,44 @@ theorem map_jacobianIdeal (φ : MvPowerSeries σ K ≃ₐ[K] MvPowerSeries σ K)
     (jacobianIdeal f).map φ = jacobianIdeal (φ f) ∧ milnorNumber (φ f) = milnorNumber f := by
   sorry
 
+/-- 1.4 Roots of units in several variables: if `(m : K) ≠ 0`, `c ≠ 0` and the constant
+coefficient of `w` is `cᵐ`, then `w = vᵐ` for a series `v` with constant coefficient `c`. -/
+theorem exists_pow_eq_of_constantCoeff_eq_pow {m : ℕ} (hm : (m : K) ≠ 0)
+    {w : MvPowerSeries σ K} {c : K} (hc : c ≠ 0) (hw : constantCoeff w = c ^ m) :
+    ∃ v : MvPowerSeries σ K, v ^ m = w ∧ constantCoeff v = c := by
+  sorry
+
+/-- 1.5 An ideal `I` with `dim_K K⟦x⟧ / I ≤ d` contains `𝔪^d`; for `I = J(f)` and
+`d = μ(f)` this is `𝔪^μ ⊆ J(f)`. -/
+theorem maximalIdeal_pow_le_of_length_le {I : Ideal (MvPowerSeries σ K)} {d : ℕ}
+    (hI : Module.length K (MvPowerSeries σ K ⧸ I) ≤ d) :
+    IsLocalRing.maximalIdeal (MvPowerSeries σ K) ^ d ≤ I := by
+  sorry
+
+/-- 1.6 Series in fewer variables: for an embedding `e : τ ↪ σ`, the series free of the
+variables outside the range of `e` are exactly the renamed series `rename e g`. -/
+theorem isFreeOf_compl_range_iff {τ : Type*} (e : τ ↪ σ) (g : MvPowerSeries σ K) :
+    IsFreeOf (Set.range e)ᶜ g ↔ g ∈ Set.range (rename e) := by
+  sorry
+
+/-- 1.6 Extension by the identity: an automorphism `ψ` of `K⟦x_τ⟧` extends, along an embedding
+`e : τ ↪ σ`, to an automorphism of `K⟦x_σ⟧` that fixes the variables outside the range of `e`
+and commutes with `rename e`. -/
+theorem exists_algEquiv_rename_comm {τ : Type*} (e : τ ↪ σ)
+    (ψ : MvPowerSeries τ K ≃ₐ[K] MvPowerSeries τ K) :
+    ∃ φ : MvPowerSeries σ K ≃ₐ[K] MvPowerSeries σ K,
+      (∀ i ∉ Set.range e, φ (X i) = X i) ∧ ∀ g, φ (rename e g) = rename e (ψ g) := by
+  sorry
+
 end Layer1
 
 section Layer2
 
 variable {σ K : Type*} [Field K] [Fintype σ]
 
-/-- 2.1 Boubakri–Greuel–Markwig, in every characteristic: if `0 ≠ f ∈ 𝔪²` has order `o` and
-`𝔪^(k+2) ⊆ 𝔪² J(f)`, then `f` is `(2k + 2 - o)`-determined. -/
-theorem isDetermined_of_pow_le_mul_jacobianIdeal {f : MvPowerSeries σ K} (hf0 : f ≠ 0)
+/-- 2.1 Boubakri–Greuel–Markwig, in every characteristic: if `f ∈ 𝔪²` has order `o` (so
+`f ≠ 0`) and `𝔪^(k+2) ⊆ 𝔪² J(f)`, then `f` is `(2k + 2 - o)`-determined. -/
+theorem isDetermined_of_pow_le_mul_jacobianIdeal {f : MvPowerSeries σ K}
     (hf : f ∈ IsLocalRing.maximalIdeal (MvPowerSeries σ K) ^ 2) {o k : ℕ}
     (ho : f.order = o)
     (hk : IsLocalRing.maximalIdeal (MvPowerSeries σ K) ^ (k + 2) ≤
@@ -148,9 +187,9 @@ theorem residual_unique (hK : ringChar K ≠ 2) (S : Finset σ) (a : σ → K)
       (∀ i ∈ S, φ (X i) = X i) ∧ (∀ j ∉ S, IsFreeOf (↑S : Set σ) (φ (X j))) ∧ φ g₀ = g₁ := by
   sorry
 
-/-- 3.4 Umbilics are `3`-determined (`char K ≠ 2, 3`): if `f ∈ 𝔪³ ⊆ K⟦x, y⟧` and the cubic part
-of `f` has nonzero discriminant, then `f` is right equivalent to its cubic part. -/
-theorem isRightEquiv_cubicPart (h2 : ringChar K ≠ 2) (h3 : ringChar K ≠ 3)
+/-- 3.4 Umbilics are `3`-determined (`char K ≠ 3`): if `f ∈ 𝔪³ ⊆ K⟦x, y⟧` and the cubic part of
+`f` has nonzero discriminant, then `f` is right equivalent to its cubic part. -/
+theorem isRightEquiv_cubicPart (h3 : ringChar K ≠ 3)
     {f : MvPowerSeries (Fin 2) K}
     (hf : f ∈ IsLocalRing.maximalIdeal (MvPowerSeries (Fin 2) K) ^ 3)
     (hΔ : (cubicPart f).discr ≠ 0) :
