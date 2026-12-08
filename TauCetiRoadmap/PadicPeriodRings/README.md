@@ -583,7 +583,48 @@ none depends on the downstream PadicHodgeTheory roadmap.
 
 Construct `B_st=B_cris[u]` in a logarithmic frame, its Galois action, `φ` and the derivation `N_p` with `N_p(u)=−1` and `φ(u)=pu`. With compatible `p`-power roots of `p`, `g(u)=u+c(g)t` for the Kummer cocycle `c(g)`; prove independence of this presentation under changes of the compatible roots. Prove `N_p φ=pφN_p`, Galois commutation, `ker N_p=B_cris` and compatibility of the extending Frobenius. A chosen logarithm branch fixes the injective `B_st→B_dR` and its pullback filtration. State its transformation under a change of branch and distinguish structures intrinsic to `B_st` from this chosen filtered embedding. For `ord_K(π)=1` retain `N=eN_p`, `e=ord_K(p)`, throughout scalar extension and functoriality.
 
-*Needs:* §§3.1–3.3, 5.1; Mathlib polynomial rings, derivations and the Kummer character.
+**The semistable tensor embedding.** For every complete discretely valued mixed-characteristic
+`K` with perfect residue field, every prime p including 2, and each specified compatible logarithm
+branch, construct and prove injective the `K`-algebra maps
+`K⊗_{K₀}B_st⁺→B_dR⁺` and `K⊗_{K₀}B_st→B_dR`, extending §5.4's crystalline tensor embedding.
+Here `B_st⁺=B_cris⁺[u]` in the same logarithmic frame. For the branch `log_K(p)=0`, the image of u is
+`ℓ_p=log_dR([p^♭]/p)=Σ_(n≥1)(−1)^(n+1)ξⁿ/(npⁿ)`, with `ξ=[p^♭]−p`.
+Prove that `ℓ_p` is transcendental over the image of `Frac(K⊗_{K₀}B_cris)` in `B_dR`;
+in particular it is transcendental over `Frac(B_cris)`. The fraction field exists through the
+crystalline tensor embedding of §5.4. The abstract polynomial presentation alone does not prove
+injectivity of the map obtained by evaluating u at this logarithm.
+
+Use the separated p-adic series estimates in the crystalline/maximal presentations to prove that
+`ℓ_p∉Frac(B_cris)`, then the minimal-polynomial/Galois-translation argument to exclude algebraicity.
+Carry out the argument over `K₀`; any de Rham constant-field identity used at this step is proved
+directly from §§1.9, 2.8 and the complete de Rham filtration of §3.3, not imported from Layer 7.
+Since `K/K₀` is finite totally ramified even when k is infinite, `Frac(K⊗_{K₀}B_cris)` is algebraic
+over `Frac(B_cris)`; transcendence persists over it. Evaluation on the polynomial algebra now gives
+the plus tensor embedding, and inverting t gives the rational embedding. This proof belongs here;
+PadicHodgeTheory §0.5 and the implication theorem of §7.3 consume it.
+
+Prove Galois equivariance, compatibility with the crystalline restriction and finite valued base
+extensions, and the change-of-branch formula. With the subspace filtration pulled back from `B_dR`,
+prove the filtered embeddings and their injective associated-graded maps. For a uniformizer π,
+express the chosen branch by `u_π↦log_dR([π^♭]/π)+log_K(π)`, retaining `N_p(u_π)=−1/e_K`.
+Compare the branch `log_K(π)=0` used in BreuilKisinModules with `log_K(p)=0` by the specified
+translation of the logarithmic variable; do not change the monodromy normalization.
+
+*Source and proof route:* Fontaine–Ouyang, Proposition 6.11, Lemma 6.12 and Theorem 6.14(2),
+pp.119–121; Brinon–Conrad, Theorem 9.2.10 and its proof, p.143; Fontaine, Le corps des périodes
+p-adiques, §§4.3.2–4.3.3, for the separated-series and transcendence argument cited there.
+The target is at the general base above, not just finite extensions of `ℚ_p`.
+
+**Checks.**
+
+- For the zero-p branch, `ℓ_p≡ξ/p mod Fil²B_dR⁺`, with a plus sign.
+- The embedding fixes K, restricts to the canonical crystalline tensor embedding and sends 1 to 1.
+- Apply it to `K=Frac W(F̄_p)` and to `K=Frac W(𝔽_p(s)^perf)`; a valued embedding of K into Cp is
+  not required.
+- Changing the branch translates the logarithmic variable by a constant in K, preserving
+  transcendence and injectivity. Its pullback filtration is transported by that translation.
+
+*Needs:* §§1.9, 2.8, 3.1–3.3, 5.1–5.4; Mathlib polynomial rings, derivations, algebraic field extensions and the Kummer character.
 
 ### 5.6 Period topologies and base-change compatibility
 
@@ -660,7 +701,7 @@ For finite-dimensional continuous `V`, the tensor coefficients are topological a
 
 **General-base period identities.** For the same `K` and its canonical period topologies, prove `B_cris^{G_K}=B_st^{G_K}=K₀` and `(B_dR^+)^{G_K}=B_dR^{G_K}=K`. Prove that the embedding `K→B_dR^+` of §3.1 is `G_K`-fixed, has composite `K→C_K` with theta, and localizes to the same constant embedding `K→B_dR`. The plus fixed-field identity follows by restricting `B_dR^{G_K}=K` along the equivariant injection `B_dR^+→B_dR`.
 
-Use §2.8 on the de Rham graded quotients and their completed inverse limit; use the convergent divided-power and logarithmic constructions for crystalline and semistable fixed fields.
+Use §2.8 on the de Rham graded quotients and their completed inverse limit, reusing the de Rham constant-field calculation needed in §5.5’s transcendence proof; use the convergent divided-power and logarithmic constructions for crystalline and semistable fixed fields.
 
 *Source:* Brinon–Conrad, §§4.3–4.4, pp. 52–64, §9.1, pp. 128–135 (crystalline structures and the kernel identity); §9.3, equation (9.3.1), p. 151 (fundamental exact sequence), and §9.2, pp. 135–146 (semistable periods and regularity); Colmez–Fontaine, Construction des représentations `p`-adiques semi-stables, Proposition 1.3(iv)–(v), author version pp. 11–12 (filtered surjectivity and its union); Fontaine, Le corps des périodes `p`-adiques, §§1.5.1–1.5.2, p. 71 (the constants in `B_dR^+`), and §1.5.7, p. 74 (both de Rham fixed fields); Fontaine, Représentations `p`-adiques semi-stables, Proposition 1.4.2, pp. 123–124, Proposition 5.1.2 and Lemma 5.1.3, pp. 155–156.
 
@@ -751,7 +792,7 @@ Use §2.8's Tate–Sen calculation on the de Rham graded quotients and their com
 
 PadicPeriodRings owns the completed algebraic closure and its Galois action, Ax–Sen–Tate, trace estimates and Tate–Sen cohomology (Layers 1–2); the canonical field de Rham, crystalline, maximal and semistable rings, their topology and structure maps (Layers 3–5); the concrete algebraic invariant functors and natural comparison maps (Layer 6); and their fixed fields, regularity, dimension bounds, rational comparison-map predicates, crystalline⇒semistable⇒de Rham and underlying fundamental sequence (Layer 7). Every field-period construction and theorem uses the general perfect-residue base. Finite `K/ℚ_p` specializations and all specified embeddings into ℂ_p use these same carriers and their comparison maps. Layer 0 supplies the cochain preliminaries and records the consumed ramification contracts.
 
-The boundary with **PadicHodgeTheory** is as follows. Its §3.1 owns the abstract regular-period-ring theorem for general F,G,B and the exact tensor-category theory of B-admissible representations. The concrete fixed-field and injectivity statements here are proved from the period constructions and Tate–Sen estimates, without depending on that abstract theorem. PadicHodgeTheory §§3.2–3.6 uses the supplied D_cris, D_st and D_dR, rational predicates and comparison maps: it adds filtered exactness on admissible objects, Hodge–Tate descent, labelled weights, induction and base-change dictionaries, and the stated classification comparisons. Its Layer 0 adds relative perfectoid-affinoid periods, stronger integral presentations and additional logarithmic/graded results. It does not construct second field period rings or invariant functors. Its filtered (φ,N)-module carrier, weak admissibility and Colmez–Fontaine equivalence are supplied by PadicLocalLanglandsForGL2Qp §0.2; neither this roadmap nor PadicHodgeTheory introduces a second such carrier.
+The boundary with **PadicHodgeTheory** is as follows. Its §3.1 owns the abstract regular-period-ring theorem for general F,G,B and the exact tensor-category theory of B-admissible representations. The concrete fixed-field and injectivity statements here are proved from the period constructions and Tate–Sen estimates, without depending on that abstract theorem. PadicHodgeTheory §§3.2–3.6 uses the supplied D_cris, D_st and D_dR, rational predicates and comparison maps: it adds filtered exactness on admissible objects, Hodge–Tate descent, labelled weights, induction and base-change dictionaries, and the stated classification comparisons. Its Layer 0 adds relative perfectoid-affinoid periods, stronger integral presentations and additional logarithmic/graded results; the field semistable tensor embedding and its logarithmic-transcendence proof are supplied by §5.5 here. It does not construct second field period rings or invariant functors. Its filtered (φ,N)-module carrier, weak admissibility and Colmez–Fontaine equivalence are supplied by PadicLocalLanglandsForGL2Qp §0.2; neither this roadmap nor PadicHodgeTheory introduces a second such carrier.
 
 **RamificationOfCompleteDiscretelyValuedFields** owns the perfect-residue lower and upper ramification filtrations, different, Herbrand theory, Hasse–Arf, proalgebraic unit groups and norm-kernel components, and completed maximal unramified comparison, recorded in §0.3. **ClassFieldTheory** Layer 7 owns unit-filtration reciprocity over nonarchimedean local fields, consumed in §1.3. On this substrate §1.3 owns the finite-isogeny fundamental group of the proalgebraic unit group, geometric reciprocity over algebraically closed residue fields and eventual upper-break spacing; §2.3 records its base-change comparison; §§2.2, 2.4–2.8 own the trace and Tate–Sen consequences.
 
