@@ -45,7 +45,8 @@ in its own supplier contracts.
 7. [**MonoidalModelCategories**](MonoidalModelCategories/README.md): Quillen bifunctors; monoidal model
    categories with the unit axiom and their homotopy categories; model categories enriched over a monoidal
    model category; the monoid axiom and model structures on monoids, modules and commutative monoids;
-   simplicial model categories and the realization of simplicial objects.
+   simplicial model categories, the realization of simplicial objects and homotopy colimits by Reedy
+   cofibrant weights.
 
 ## Scope and boundaries
 
@@ -59,6 +60,7 @@ in its own supplier contracts.
   homotopy equivalence, so that its model structure is GeneralizedCohomology §G2.1's
   `kanQuillen_modelCategory`. No other target of the family uses that comparison. All other comparisons
   with topological spaces belong to GeneralizedCohomology and AlgebraicTopology.
-- **No model structures on chain complexes.** Injective and projective model structures on complexes, on
-  differential graded algebras and modules belong to DerivedModuleAlgebra and DGAInfinity, which apply the
-  existence theorems of Parts ModelCategories and MonoidalModelCategories.
+- **No model structures on chain complexes.** Model structures on chain complexes, differential graded
+  modules and differential graded algebras are outside this family; neither DerivedModuleAlgebra nor
+  DGAInfinity constructs them. A roadmap constructing them applies the existence theorems of Parts
+  ModelCategories and MonoidalModelCategories.
