@@ -1,0 +1,3 @@
+# Retired section tags (see the section `section_tags.py` of .github/scripts/README.md), one per line.
+# A tag is retired when the content of its unit is deleted, or when its unit is merged into another
+# that keeps its own tag. A retired tag is never given to a unit again and never leaves this list.

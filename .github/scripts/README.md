@@ -452,3 +452,196 @@ To add an umbrella, write `umbrellas/NAME.toml` with a one-line `description`
 and the `root` directory (optionally a `goal`, the statement the target list
 opens with, and `exclude_layers`), run `--fix`, and commit both files. An umbrella file without `root`
 is left as it is.
+
+The generator reads every README through `strip_tags`, as it would be written
+without section tags (below), and reports the line numbers of the file.
+
+## `section_tags.py`
+
+A roadmap README is divided into units, the structural units of
+`gen_umbrella.py` (`Roadmap.units`): sections (`### 3.2 Title`), layers
+(`## Layer 3: Title`) and bold labels (`**1.2 Title.**`). Dividing a README
+anew changes the numbers of its units. A section tag is a permanent name for a
+unit, which stays with the unit whatever its number. Tags are optional: an
+untagged unit is never a problem.
+
+- A tag is six characters: a digit from 2 to 9, then five of
+  `23456789bcdfghjkmnpqrstvwxz`, at least one of them a letter. There is no
+  vowel, no `0`, `1` or `l` and no capital, since GitHub lowercases anchor ids,
+  and the letter keeps every number out.
+- A unit carries its tag as an anchor `<a id="7k2qxb"></a>` on the line that
+  defines it. On a heading the anchor is glued to the last character of the
+  heading's text, with no space before it, and before a closing run of `#`
+  (`### 3.2 Title<a id="7k2qxb"></a>`), so that the heading's text, and the
+  anchor GitHub makes for the heading, do not change. On a bold label it
+  follows the closing `**` (`- **1.2 Title.**<a id="7k2qxb"></a> Text`).
+- The title of a unit is the text of its heading, or of its bold label between
+  the `**`, after its id and the keyword before it (`Layer`, `Section`, `§`),
+  without the separators around it (spaces, `:`, `.`, dashes). Normalised, it
+  is also without Markdown emphasis (`*`, and `_` at the edge of a word),
+  lower-cased, each run of white space one space. A heading or a label that is
+  an id alone (`### 2.6`, `- **2.1.17**: in …`) has no title; the text after a
+  label is not its title.
+- `assign` derives the tag of a unit from the SHA-256 digest of its roadmap's
+  name, its kind (`section` or `layer`), its own id, its normalised title and a
+  counter, joined by NUL bytes, and counts on while the result has no letter
+  or is taken: on an anchor anywhere in the tree, retired, named as the
+  replacement of a retired tag, or given earlier in the same run (`derive`,
+  `fresh_tag`). Two branches that tag the same unit give it the same tag, so
+  their changes merge, unless its first derivation is taken in one tree and not
+  in the other; then the two anchors differ, the merge is a git conflict on
+  that line, and it is resolved by keeping one of them. Two branches that give
+  two different units the same tag merge without a conflict, and the merged
+  tree fails check 1 below; one side removes its anchor and runs `assign`
+  again. A new section that takes the number of a
+  deleted one under another title gets another tag, so the deleted section's
+  tag is lost and must be retired. An untitled unit has only its id: a new
+  untitled unit that takes a deleted untitled unit's id gets its tag, and
+  nothing tells the two apart. Once given, a tag is only a string: nothing
+  derives it again, and it stays with its unit when the unit's id or title
+  changes.
+
+The invariant: `strip_tags` (in `gen_umbrella.py`) removes the anchors of the
+tag syntax and nothing else, so it changes no line, and the text that is left
+is the README as it would be written without tags. `gen_umbrella.py` reads
+every README so. Any other tool that parses a roadmap README, or hashes it to
+identify a version of it, reads `strip_tags` of it, one substitution:
+
+```python
+re.sub(r'<a id="[2-9](?=[2-9]{0,4}[bcdfghjkmnpqrstvwxz])[2-9bcdfghjkmnpqrstvwxz]{5}"></a>', "", text)
+```
+
+For the same reason a roadmap README does not show the anchor of a real tag
+in code font: it is read as a tag wherever it stands. Write `<a id="TAG"></a>`.
+
+The commands run from anywhere in the checkout. A PATH is a README or a
+directory, which stands for every roadmap's README in it.
+
+- `python3 .github/scripts/section_tags.py assign PATH ...` gives an anchor to
+  each structural unit of the named roadmaps that has none; `assign --all`
+  does so for every roadmap under `TauCetiRoadmap/`. Without either it is a
+  usage error (exit 2). It never writes under `Completed/`, nor a README that
+  is not valid UTF-8, and it refuses a README whose text without tags would
+  change. It leaves alone, and lists as `not tagged: path:line: reason`, a unit
+  whose anchor would be wrong:
+  - a bold label that does not open a block: the line before it is text
+    (neither blank, nor a heading, nor a code fence), and the label is no list
+    item. Such a line renders inside the paragraph above it. Most of these are
+    bold ids in running prose (`AutomorphicGaloisRepresentations **§1.5** and` /
+    `**§6.1**; and …`); a section label written so is tagged once a blank line
+    separates it from the paragraph above;
+  - a bold label indented four columns or more (a tab counting to the next
+    multiple of four) after a blank line, outside a list item that it
+    continues: an indented code block, which would show the anchor as text;
+  - a shape whose rendering the anchor would change: a label closed by `***`, a
+    label whose closing `**` lies inside a code span or inside `$…$` math, a
+    closing `**` that closes nothing (escaped, after a space, or after
+    punctuation and before a letter or a digit), and a heading whose text ends
+    in a backslash.
+
+  Running it again changes nothing.
+- `check [--base REV] [--all-problems]` is described below.
+- `where TAG ...` prints `TAG  path:line  Roadmap §id  title` for each unit
+  that carries the tag, `TAG  path:line  on a line that defines no unit` for
+  an anchor elsewhere, or says that the tag is retired or unknown; it exits 1
+  if one is unknown.
+- `strip PATH` prints the README without the anchors.
+
+The rules:
+
+- A unit that moves, inside its README, to another roadmap or under
+  `Completed/`, keeps its tag: the anchor moves with the heading or the label.
+  Renumbering or retitling a unit leaves its anchor as it is.
+- When a unit is split, the tag stays with the part that keeps the main
+  statement, and the other part gets a new tag (`assign`).
+- When units merge, one tag stays on the merged unit, and the other is retired.
+- A tag is retired only when the content of its unit is deleted, or when its
+  unit is merged into another: it is added, one per line, to
+  `retired_section_tags.txt` (`#` starts a comment). A retired tag is never
+  given again and never leaves the list.
+
+`check` prints one line `path:line: message` per problem and exits 1, or
+prints a summary line and exits 0. It fails on:
+
+1. a tag that two units carry;
+2. an anchor on a line that defines no structural unit (a heading inside a code
+   fence is none), on a unit that `assign` does not tag (for a bold label in
+   running prose: put a blank line before it), not where the syntax puts it on
+   its line, or two anchors on one line;
+3. a retired tag that a unit carries;
+4. a line of `retired_section_tags.txt` that is no tag, or a tag listed twice. A
+   line `TAG -> NEWTAG` is read as well, and fails when no unit carries NEWTAG
+   and NEWTAG is not retired, or when such lines loop;
+5. a README that is not valid UTF-8.
+
+With `--base REV` it reads the READMEs and the retired list of the commit REV
+from git, without a checkout and only the READMEs that differ from the
+checkout, each README on its own, and fails as well on:
+
+6. a tag that a unit carries at REV and no unit carries now, unless it is
+   retired now;
+7. a tag retired at REV and not now;
+8. a tag that has left its section. For a tag that one unit A carries at REV
+   (in roadmap R, with normalised title X and id i) and one unit B carries now,
+   in a README that differs: B is the same section when it is in R and has the
+   title X, whatever its id, or, X being empty, when it is in R with the id i.
+   A README moved to another folder with its text as it was (a renamed roadmap,
+   or one moved under `Completed/`) is still R: its units are the same
+   sections, and one line `README moved: P -> Q` under `to confirm:` says so.
+   Otherwise the tag has left its section when X is not empty, A was the one
+   unit of R titled X at REV, one unit A' of R is titled X now, A' is not B,
+   and A' carries no tag, or carries a tag that has itself left its own section
+   (at REV it was on a unit of another title or roadmap): the section stands
+   under its title, and the tag sits elsewhere. So are reported, one problem
+   per tag, a rotation of tags among sections, and a run of tags shifted by
+   one (a section inserted in front of a numbered run, the anchors left on
+   their numbers, then `assign`). The message gives both ways out: put the
+   anchor back on the section that keeps the title; or, if that section was
+   split or rewritten, give the tag to the part that keeps the main statement
+   and run `assign` for the other part. Two tags each of which sits on the
+   unit that now stands, in that sense, for the other's section are one
+   problem, a swap.
+
+In every other case where B is not the same section, `check` prints a line
+`tag T: was "R §i X", is "R' §j Y"` under `to confirm:` and does not fail: a
+retitle, several sections retitled at once, a section moved to another
+roadmap with its tag, a tag on a unit of another title while its old title is
+gone, shared by two units, or carried by a tag that is in its own section, and
+an untitled unit whose tag sits under another id. Two sections of one title
+whose tags swap pass unseen.
+
+A problem of the list 1–5 that the tree of REV has as well is printed under
+`already at REV:` and does not fail: only what a change adds fails. Problems
+are matched by what they are, not by their line: the tag, the README, the id
+of the unit or the text of the line, and the units that carry a duplicate, so
+that a duplicate that moves to another unit is new, and each problem of REV
+matches one problem now. An empty or unknown REV is a usage error (exit 2).
+`--all-problems` makes the problems of REV fail as well: it is the audit to
+run on main, where `check` alone lists every problem of the list 1–5.
+
+Known limits:
+
+- a bold label whose `**…**` is longer than a line, re-wrapped onto two lines,
+  is no unit any more, so its tag is lost and its anchor is on a line that
+  defines no unit;
+- nothing reads the text of a section, so a section rewritten under its title
+  keeps its tag silently;
+- a problem that REV already has counts as new once its unit is renumbered,
+  its line edited or its README moved, since those are part of what names it;
+- a second section under the old title of a section that a tag has left makes
+  the title shared, and the problem a note;
+- `check` reads each README on its own, so it reads a tree with two roadmaps
+  of one name, which the generator refuses.
+
+The [`section-tags`](../workflows/section-tags.yml) workflow runs on every pull
+request and every merge-queue candidate, with no path filter, so that it can
+be made a required check. Whether it is required is the repository ruleset's
+business; until it is, a failing run stops no merge, and a problem can land.
+On a pull request it checks GitHub's merge of the pull request into its base,
+with the scripts of that merge; in the merge queue, the candidate on top of
+what is ahead of it. In both cases the base is the commit's first parent,
+`HEAD^1`. It runs `test_section_tags.py`, then `check --base`.
+`test_section_tags.py` runs the commands on trees held in memory, the script
+on throwaway trees and `--base` on throwaway git repositories, and the
+generator on a tagged tree and its untagged twin; `test_gen_umbrella.py`
+checks that the generator's files and `--stats` are the same on both.
