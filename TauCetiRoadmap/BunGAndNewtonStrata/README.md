@@ -65,7 +65,7 @@ The API:
 
 Source: SW, Theorems 19.5.1–19.5.2, pp. 178–180; Zie15, Theorem 1.3, p. 2, §4.3, Theorems 4.14–4.16, pp. 24–25, and Proposition 4.24, Lemma 4.25, Theorem 4.26, pp. 26–27; FS, Proposition III.5.2, p. 105.
 
-*Needs:* RelativeFarguesFontaine §7.0 (tensor–torsor dictionary); HodgeTateAndCanonicalSubgroups §2.14 (filtered fibre functors); PadicHodgeTheory §5.5 (tensor-isomorphism torsor); ReductiveGroups Layer 1 (representations and comodules); ReductiveGroups Layer 7 (structure theory); ModularCurves §0E (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness).
+*Needs:* RelativeFarguesFontaine §7.0 (tensor–torsor dictionary); HodgeTateAndCanonicalSubgroups §2.14 (filtered fibre functors); PadicHodgeTheory §5.5 (tensor-isomorphism torsor); ReductiveGroups Layer 1 (representations and comodules); ReductiveGroups Layer 7 (structure theory); ModularCurves §0.5 (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness).
 
 ### 0.6 The Kottwitz set B(G)
 
@@ -125,7 +125,7 @@ The API:
 
 Source: FS, III.4.1 p. 100.
 
-*Needs:* RelativeFarguesFontaine §7.0 (tensor–torsor dictionary); ModularCurves §0E (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks).
+*Needs:* RelativeFarguesFontaine §7.0 (tensor–torsor dictionary); ModularCurves §0.5 (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks).
 
 ### 0.8 Families of `G`-isocrystals
 
@@ -150,7 +150,7 @@ The API:
 
 Source: FS, I.2 pp. 10–11; Ans22, Lemma 11.3 pp. 34–35 and Theorem 11.4 pp. 35–36.
 
-*Needs:* VStackSheavesAndLisseCategories §VS4.0; ModularCurves §0E (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”, and Layer 1, “Finite isocrystals over the completed maximal unramified coefficient field”; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks).
+*Needs:* VStackSheavesAndLisseCategories §VS4.0; ModularCurves §0.5 (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”, and Layer 1, “Finite isocrystals over the completed maximal unramified coefficient field”; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks).
 
 ### 0.9 Locally profinite classifying stacks
 
@@ -499,7 +499,7 @@ The API:
 
 Source: Kot97, Sections 4.3–4.4 pp. 268–269; Kisin17, 1.2.12 p. 14; FS, Example III.4.4 pp. 101–102.
 
-*Needs:* VStackSheavesAndLisseCategories §VS4.0; §1.8 Newton and Kottwitz invariants; §1.12 Existence of decent representatives; §0.2 Relative tensor torsors and filtered automorphism groups; §1.6 Rational Levi descent, elliptic tori and transfer of maximal tori; ReductiveGroups Layer 7 (structure theory); ModularCurves §0E (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); VectorBundlesAndIsocrystals Layer 1, “Division endomorphisms of a simple isocrystal”; VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”; Mathlib `Subgroup`, `Algebra.TensorProduct.map`, `Algebra.TensorProduct.congr`; Tau Ceti `ReductiveAffineGroupSchemeCat`, `AlgHom.mapValue`, `FGComoduleCat.scalarExtensionMonoidalFunctor`, `Comodule.pointsAction`, `Tannaka.scalarExtensionComponent`, `Tannaka.fgPointTensorIsoEquiv`.
+*Needs:* VStackSheavesAndLisseCategories §VS4.0; §1.8 Newton and Kottwitz invariants; §1.12 Existence of decent representatives; §0.2 Relative tensor torsors and filtered automorphism groups; §1.6 Rational Levi descent, elliptic tori and transfer of maximal tori; ReductiveGroups Layer 7 (structure theory); ModularCurves §0.5 (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); VectorBundlesAndIsocrystals Layer 1, “Division endomorphisms of a simple isocrystal”; VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”; Mathlib `Subgroup`, `Algebra.TensorProduct.map`, `Algebra.TensorProduct.congr`; Tau Ceti `ReductiveAffineGroupSchemeCat`, `AlgHom.mapValue`, `FGComoduleCat.scalarExtensionMonoidalFunctor`, `Comodule.pointsAction`, `Tannaka.scalarExtensionComponent`, `Tannaka.fgPointTensorIsoEquiv`.
 
 ### 1.14 Change of sigma-centralizer representative
 
@@ -547,7 +547,7 @@ For the degree-r unramified extension `K_0/Q_p, δ∈G(K_0), σ^r=id`, and `γ=�
 
 Source: Kisin17, Section 2.1.2 p. 29.
 
-*Needs:* §1.13 Algebraic sigma-centralizer; §0.2 Relative tensor torsors and filtered automorphism groups; ReductiveGroups Layer 7 (structure theory); ModularCurves §0E (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness).
+*Needs:* §1.13 Algebraic sigma-centralizer; §0.2 Relative tensor torsors and filtered automorphism groups; ReductiveGroups Layer 7 (structure theory); ModularCurves §0.5 (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness).
 
 ### 1.17 Central Newton morphism of the centralizer
 
@@ -1227,7 +1227,7 @@ denominator and tensor-preservation requirements of the family theorem.
 
 Source: FS, Theorem I.2.1, p. 11; Iva23, Corollary 5.6, p. 13, Lemmas 5.8–5.9 and Proposition 5.10, pp. 14–15; Ans22, Lemmas 11.2–11.3 and Theorem 11.4, pp. 34–36; HK22, v5, Lemmas 2.8–2.9, pp. 7–8, Proposition 2.10, p. 8, and Theorem 2.11, p. 9; Zin01, Lemma 9 and its proof, pp. 11–12 of the author copy; Conrad12, proof of Lemma A.2.1, p. 62 (the local continuous-section argument for a smooth map); GIZ26, Theorem 6.8, p. 41; RR96, Theorem 3.6(ii) and proof, pp. 171–172; HV11, Theorem 7.3, p. 28 of arXiv v3.
 
-*Needs:* §0.8 Families of `G`-isocrystals; §1.13 Algebraic sigma-centralizer; §2.16 Kottwitz invariant in isocrystal families; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); ModularCurves §0E (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”, and Layer 1, “Finite isocrystals over the completed maximal unramified coefficient field”; DiamondsAndVStacks Layer D2 (pro-étale and v-sites); ReductiveGroups Layer 1 (representations and comodules); ReductiveGroupsPartII RG2.3 (parahoric group schemes and Lang’s theorem); Mathlib `Submodule`.
+*Needs:* §0.8 Families of `G`-isocrystals; §1.13 Algebraic sigma-centralizer; §2.16 Kottwitz invariant in isocrystal families; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); ModularCurves §0.5 (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”, and Layer 1, “Finite isocrystals over the completed maximal unramified coefficient field”; DiamondsAndVStacks Layer D2 (pro-étale and v-sites); ReductiveGroups Layer 1 (representations and comodules); ReductiveGroupsPartII RG2.3 (parahoric group schemes and Lang’s theorem); Mathlib `Submodule`.
 
 ### 2.18 Grassmannian components and Kottwitz sign
 

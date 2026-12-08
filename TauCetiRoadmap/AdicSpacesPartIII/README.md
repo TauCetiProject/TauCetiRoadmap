@@ -1783,7 +1783,7 @@ Tau Ceti `TauCeti.SheafOfModules.ringCatSheaf`, `TauCeti.SheafOfModules.tensorPr
 `SheafOfModules.linearHomSectionsEquiv`, `TauCeti.AlgebraicGeometry.tildeMonoidal`,
 `AlgebraicGeometry.Scheme.Modules.instMonoidalClosed`, `isFinitePresentation_tensorObj`,
 `Presentation.pullbackTensorIso`, `isIso_pullback_δ_of_isQuasicoherent`, `pullback_δ`,
-`ihomStalkEquiv`; AlgebraicVectorBundles layers L0A and L0B.
+`ihomStalkEquiv`; AlgebraicVectorBundles Layers 1 and 2.
 
 **Checks.**
 
@@ -2310,7 +2310,7 @@ sheaves, the instance in Tau Ceti `AlgebraicGeometry/Cohomology/Flasque.lean` th
 is Mathlib `CategoryTheory.Sheaf.H` of the Zariski site of `X`. For `X` a point, `H^i = 0` for
 `i > 0` and the statement reduces to `H^0(lim F_k) = lim H^0(F_k)`; on a noetherian formal scheme
 `𝔛` with ideal of definition `𝒥` and a coherent `F`, the system `F_k = F/𝒥^{k+1}F` on the affine
-formal basis satisfies (i)–(iii). *Needs:* DerivedModuleAlgebra §§1.T.1 and 1.1; SchemeAndStackFoundations §2.5
+formal basis satisfies (i)–(iii). *Needs:* DerivedModuleAlgebra §1.1 and Tau Ceti's module towers; SchemeAndStackFoundations §2.5
 (`godementResolution`); Mathlib `CategoryTheory.Sheaf.H`, `TopCat.Presheaf.IsFlasque`,
 `CategoryTheory.Functor.IsMittagLeffler`; Tau Ceti `TauCeti.AlgebraicGeometry.Cohomology.Flasque`
 (the flasque-acyclicity instance).
@@ -2563,7 +2563,7 @@ the section transitions and projections from the limit. Apply it to the reductio
 of each twist above after choosing a common bound for the initial term and graded kernels.
 *Needs:*
 *graded-cohomology-finiteness*; *coherent-as-inverse-system*; *adic-systems-equivalence*;
-*affine-coherent-equivalence*; DerivedModuleAlgebra §§1.T.1 and 1.1; *proper-formal-morphism*;
+*affine-coherent-equivalence*; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers; *proper-formal-morphism*;
 *projective-bundles-ample-serre*; Tau Ceti
 `TauCeti.AlgebraicGeometry.Scheme.Modules.sections_surjective`,
 `TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyδ`,
@@ -5104,7 +5104,7 @@ prove that `f` is finite if and only if its base change to `Y'` is finite. Desce
 both affineness and finiteness of the coordinate algebra; ring-level descent alone
 requires the source to be affine and cannot supply the first step
 (EGA IV₂ 2.7.1(xiii), (xv), pp. 29–30).
-*Needs:* ModularCurves §0E, effective faithfully flat descent of affine schemes;
+*Needs:* ModularCurves §0.5, effective faithfully flat descent of affine schemes;
 Mathlib `RingHom.Finite.codescendsAlong_faithfullyFlat`, scheme fibre products,
 `AlgebraicGeometry.Flat`, `AlgebraicGeometry.QuasiCompact`, `AlgebraicGeometry.IsFinite`.
 
@@ -10953,7 +10953,7 @@ coevaluation, the endomorphism,
 the symmetry and evaluation give an endomorphism of the unit `R`. Left and right
 traces agree by the symmetric duality, and evaluation at `1` gives the scalar trace
 (Stacks Tag 02DU, Exercise 111.22.6; Mathlib's evaluation and coevaluation for exact pairings).
-*Needs:* PivotalSpherical Layers 0–2 and 10 (generic trace, coherence, cyclicity and
+*Needs:* PivotalSpherical Layers 2 and 10 with Tau Ceti's duals, double duals and pivotal structures (generic trace, coherence, cyclicity and
 symmetric pivotal/spherical structures); the pinned symmetric category and finite-projective duals in
 `TauCeti/Algebra/Category/ModuleCat/FiniteProjective/Monoidal.lean` and `Dualizable.lean`;
 `CategoryTheory.ExactPairing.evaluation`, `CategoryTheory.ExactPairing.coevaluation`
@@ -11001,7 +11001,7 @@ target. The target here is the comparison: prove that the scalar categorical tra
 free, equivalently finite projective, module; Stacks Tag 0BVH, §49.3, the sheaf version for
 finite locally free modules; KL15 §1.1, Def. 1.1.2, p. 11, finite projective modules as the
 setting).
-*Needs:* PivotalSpherical Layers 0–2 and 10;
+*Needs:* PivotalSpherical Layers 2 and 10 with Tau Ceti's duals, double duals and pivotal structures;
 `TauCeti/Algebra/Category/ModuleCat/FiniteProjective/Monoidal.lean` and
 `TauCeti/Algebra/Category/ModuleCat/FiniteProjective/Dualizable.lean`;
 AlgebraicVectorBundles L0B for the affine comparison with finite locally free sheaves;

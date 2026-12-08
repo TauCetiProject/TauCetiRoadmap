@@ -77,7 +77,7 @@ The API:
 
 Source: [Hein](#references), Proposition 1 and its proof, p. 4 (smooth affine models and their deformation theory); [AH19](#references), Theorem 2.5, p. 8 (flat affine models of finite type); [Var](#references), §2, Notation 2.1(a), p. 4; [VL](#references), §12.1, p. 148.
 
-*Needs:* Mathlib `AlgebraicGeometry.Scheme`; Mathlib `CategoryTheory.Pseudofunctor.IsStack`; SchemeAndStackFoundations Layer 1 (§§1.1, 1.15–1.16 descent, torsors and contracted products; §§1.18–1.21 algebraic and Deligne–Mumford stacks, inertia and quotient stacks); ReductiveGroups Layers 0, 1 and 7 (functor of points, representations as comodules, structure theory); EndoscopicTransferAndUnitaryTraceComparison §3.1, *Bundles on the fixed global curve*; AlgebraicVectorBundles Layers L0A–L2B; SchemeAndStackFoundations §4.14 (Hilbert and Quot schemes).
+*Needs:* Mathlib `AlgebraicGeometry.Scheme`; Mathlib `CategoryTheory.Pseudofunctor.IsStack`; SchemeAndStackFoundations Layer 1 (§§1.1, 1.15–1.16 descent, torsors and contracted products; §§1.18–1.21 algebraic and Deligne–Mumford stacks, inertia and quotient stacks); ReductiveGroups Layers 0, 1 and 7 (functor of points, representations as comodules, structure theory); EndoscopicTransferAndUnitaryTraceComparison §3.1, *Bundles on the fixed global curve*; AlgebraicVectorBundles Layers 1–4; SchemeAndStackFoundations §4.14 (Hilbert and Quot schemes).
 
 ### 0.2 Deformations of bundles
 
@@ -140,7 +140,7 @@ The API:
 
 Source: [YZ](#references), §3.1, Definitions 3.1–3.2 and (3.1)–(3.4), pp. 17–19 (arXiv v2).
 
-*Needs:* [§0.1 *Bundles on the global curve*](#01-bundles-on-the-global-curve); SchemeAndStackFoundations Layer 1 (§§1.1, 1.15–1.16 descent, torsors and contracted products; §§1.18–1.21 algebraic and Deligne–Mumford stacks, inertia and quotient stacks); AlgebraicVectorBundles Layers L0A–L2B.
+*Needs:* [§0.1 *Bundles on the global curve*](#01-bundles-on-the-global-curve); SchemeAndStackFoundations Layer 1 (§§1.1, 1.15–1.16 descent, torsors and contracted products; §§1.18–1.21 algebraic and Deligne–Mumford stacks, inertia and quotient stacks); AlgebraicVectorBundles Layers 1–4.
 
 ### 0.5 Slopes and Harder–Narasimhan data
 
@@ -723,7 +723,7 @@ In the simply connected semisimple complex setting of Lusztig–Yun, the normali
 
 Source: [Zhu](#references), §0.1.4, p. 3; §0.2, pp. 4–5; [LY](#references), arXiv:1203.0521v1, Lemma 3.3 and §3.4, pp. 9–11.
 
-*Needs:* [§1.9 *Classical geometric Satake*](#19-classical-geometric-satake); AlgebraicVectorBundles Layer L0C (exterior powers and determinant); SchemeAndStackFoundations Layer 1 (§§1.1, 1.15–1.16 descent, torsors and contracted products; §§1.18–1.21 algebraic and Deligne–Mumford stacks, inertia and quotient stacks).
+*Needs:* [§1.9 *Classical geometric Satake*](#19-classical-geometric-satake); AlgebraicVectorBundles Layer 3 (exterior powers and determinant); SchemeAndStackFoundations Layer 1 (§§1.1, 1.15–1.16 descent, torsors and contracted products; §§1.18–1.21 algebraic and Deligne–Mumford stacks, inertia and quotient stacks).
 
 ### 1.14 Integral geometric Satake
 
@@ -948,7 +948,7 @@ The API:
 
 Source: [Sp](#references), §4.1, Remark 4.3(b), p. 622, and §5.2, Definition 5.9, Proposition 5.10 and Remark 5.11(a), pp. 651–653 (the ordinary rank-n chain via the matrix-order equivalence); [YZ](#references), §3.2.3–§3.2.4, Lemma 3.7, pp. 22–23 (arXiv v2).
 
-*Needs:* [§0.4 *Iwahori flags and fractional twists*](#04-iwahori-flags-and-fractional-twists); [§2.4 *Fractional-infinity shtukas*](#24-fractional-infinity-shtukas); AlgebraicVectorBundles Layers L0A–L2B; SchemeAndStackFoundations §§1.1 and 1.15–1.16 (descent).
+*Needs:* [§0.4 *Iwahori flags and fractional twists*](#04-iwahori-flags-and-fractional-twists); [§2.4 *Fractional-infinity shtukas*](#24-fractional-infinity-shtukas); AlgebraicVectorBundles Layers 1–4; SchemeAndStackFoundations §§1.1 and 1.15–1.16 (descent).
 
 ### 2.8 PGL₂ horocycles
 

@@ -341,7 +341,7 @@ The API includes the following facts.
 
 A proof can proceed as follows. Import the Grassmannian universal summand and its formal completion; the complete-local splitting lifts the residual normal basis. Prove the stated functorial description of its points.
 
-*Needs:* §0.6 (Normal-decomposable frame pair); §0.1 (Zink coefficient ring); Mathlib `Module.Grassmannian.functor`; SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0G.
+*Needs:* §0.6 (Normal-decomposable frame pair); §0.1 (Zink coefficient ring); Mathlib `Module.Grassmannian.functor`; SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0.7.
 
 
 ### 1.2 Tilde factorization through an enlarged frame ideal
@@ -555,7 +555,7 @@ The API includes the following facts.
 
 A proof can proceed as follows. Take the indicated completed local rings and pull back the universal summand. Obtain flatness, normality and the orbit description from gap:scheme-local-model-representative; the immersion is the given good embedding of §2.1. Formal completion alone does not establish these properties.
 
-*Needs:* §2.1 (Integral tensor and local-model datum); §1.1 (Universal marked filtration pair); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0G; gap:scheme-local-model-representative.
+*Needs:* §2.1 (Integral tensor and local-model datum); §1.1 (Universal marked filtration pair); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0.7; gap:scheme-local-model-representative.
 
 
 ### 2.4 Integral tensors on the filtration lattice
@@ -1094,7 +1094,7 @@ A proof can proceed as follows. After a finite scalar extension and a marked �
 
 Regularity of R_G[1/p] turns equality of tangent spaces into the completed-ideal containment; finite dimensionality of the tangent spaces gives the stabilization; p-torsion-freeness of the quotients gives the contraction, by `IsLocalization.algebraMap_mem_map_algebraMap_iff`; T-adic separatedness of B gives ∩ₙI_n=ker(R_E→B), by `Ideal.iInf_pow_smul_eq_bot_of_le_jacobson`.
 
-*Needs:* §4.10 (Four infinitesimal adaptedness criteria); §4.9 (Interpolation of two tensor displays); §1.6 (The rational section preserves lifted tensors); §2.3 (Completed orbit deformation ring); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0G; Mathlib `Ideal.iInf_pow_smul_eq_bot_of_le_jacobson` and `IsLocalization.algebraMap_mem_map_algebraMap_iff`; gap:scheme-local-model-representative; gap:formal-dvr-point-detection.
+*Needs:* §4.10 (Four infinitesimal adaptedness criteria); §4.9 (Interpolation of two tensor displays); §1.6 (The rational section preserves lifted tensors); §2.3 (Completed orbit deformation ring); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0.7; Mathlib `Ideal.iInf_pow_smul_eq_bot_of_le_jacobson` and `IsLocalization.algebraMap_mem_map_algebraMap_iff`; gap:scheme-local-model-representative; gap:formal-dvr-point-detection.
 
 
 ### 4.12 Versal adapted deformation theorem
@@ -1301,7 +1301,7 @@ The API includes the following facts.
 
 A proof can proceed as follows. Construct the ambient connection by crystalline evaluation. Its rational construction can also use iteration in the Frobenius-stable Lie algebra Lie(GL(D[1/p])). Formal characteristic-zero integration gives its parallel sections on A. Apply the iteration separately on R_G in Lie(G) after inverting p, retaining Frobenius-conjugation stability; identify the result with the pulled-back connection by Frobenius horizontality and uniqueness. Express their images in the finite locally free quotient by Fil⁰ and take the closed ideal of their coefficients.
 
-*Needs:* §5.4 (Hyperspecial adapted lift); §1.6 (The rational section preserves lifted tensors); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0G; AbelianSchemesAndArithmeticModuli §A4.CR.7.2; CrystallineCohomology §CR.7.1.
+*Needs:* §5.4 (Hyperspecial adapted lift); §1.6 (The rational section preserves lifted tensors); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0.7; AbelianSchemesAndArithmeticModuli §A4.CR.7.2; CrystallineCohomology §CR.7.1.
 
 
 ### 5.11 Equality of the horizontal Fil⁰ locus and the adapted locus

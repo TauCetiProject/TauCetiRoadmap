@@ -3078,7 +3078,7 @@ configurations above, `χ(X_k̄) = m − 1 + ε(E)`
 (Milne, *Étale Cohomology*, Ch. III, §4, the Kummer sequence and Picard groups;
 Saito 1988, §1; Liu 1994, Introduction, p. 51).
 *Needs:* 5.3a–5.3b; ArithmeticGaloisRepresentations §6.1 (elliptic Tate comparison)
-and §3.4 (conductor duality); EtaleCohomologyFoundations §F.0
+and §3.4 (conductor duality); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2
 `universalHomeomorphismEtaleEquivalence`, §F.1 `finiteCoefficientCohomology`,
 §F.3 `etaleFiniteness`, and §F.4 `classicalAdicRealization`,
 `rationalAdicRealization`, `adicFiniteness`; AbelianSchemesAndArithmeticModuli

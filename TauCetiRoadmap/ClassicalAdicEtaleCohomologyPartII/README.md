@@ -1071,7 +1071,7 @@ For Z=Spec A the equivalence identifies scheme constructibility with rigid Zaris
 - A skyscraper at a classical point algebraizes to the corresponding closed-point sheaf; its complement need not be an adic constructible stratum.
 - For Z=Spec K and the constant (ℤ/n)ʳ sheaf, analytification preserves the finite coefficient module (ℤ/n)ʳ in degree zero.
 
-*Needs:* RigidAnalyticGeometry §§1.1–1.2 (affinoid excellence); ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.8 (scheme resolution over an affinoid algebra); the quasi-excellent-direct-images contract; §7.1; ClassicalAdicEtaleCohomology §§2.5, 8.2 and 11.1 (absolute affinoid, proper, field-base and regular-boundary purity comparison); AdicSpacesPartIII §§R3.1–R3.8 (coherent sheaves, GAGA, differentials and finite traces); AdicSpacesPartV RZ.1 (normalization, irreducible components and Riemann extension) with the finite-branched-covers contract; EtaleCohomologyFoundations §§G.1–G.3 and F.0 (scheme compactification and constructible coefficients).
+*Needs:* RigidAnalyticGeometry §§1.1–1.2 (affinoid excellence); ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.8 (scheme resolution over an affinoid algebra); the quasi-excellent-direct-images contract; §7.1; ClassicalAdicEtaleCohomology §§2.5, 8.2 and 11.1 (absolute affinoid, proper, field-base and regular-boundary purity comparison); AdicSpacesPartIII §§R3.1–R3.8 (coherent sheaves, GAGA, differentials and finite traces); AdicSpacesPartV RZ.1 (normalization, irreducible components and Riemann extension) with the finite-branched-covers contract; EtaleCohomologyFoundations §§G.1–G.3 and F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 (scheme compactification and constructible coefficients).
 
 ### 7.3 Locality and finite-cover generators
 
