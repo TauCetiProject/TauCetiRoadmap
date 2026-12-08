@@ -36,8 +36,8 @@ them and from products. Layer 3 obtains the pseudopullback as an inserter follow
 introduces isofibrations and identifies strict pullbacks along them with pseudopullbacks. Layer 4 treats
 functor categories the same way. Layer 5 expresses every category of algebras or coalgebras as an inserter
 followed by a joint equifier. Layer 6 removes the cardinals by uniformization and deduces the preimage
-theorem. Layer 7 is independent of Layers 1–6 except for §7.1.3, and supplies the facts about locally
-presentable categories that the later Parts use.
+theorem. Layer 7 is independent of Layers 1–6 and supplies the facts about locally presentable
+categories that the later Parts use.
 
 ## Conventions
 
@@ -69,10 +69,12 @@ within that section — and a single labeled statement, cited as `§2.1.1` here 
   does not, since `2^ℕ` is uncountable.
 - **Subcategories.** A full subcategory is an `ObjectProperty`; it is *replete* when closed under
   isomorphism (`ObjectProperty.IsClosedUnderIsomorphisms`). It is *accessibly embedded* when it is closed
-  under κ-filtered colimits for some regular κ, and *accessible* when its `FullSubcategory` is an
-  accessible category.
-  Check: in abelian groups the torsion-free groups are accessible and accessibly embedded; the free
-  abelian groups are not accessibly embedded, since ℚ is a filtered colimit of copies of ℤ.
+  under κ-filtered colimits for some regular κ (Mathlib
+  `ObjectProperty.IsClosedUnderCardinalFilteredColimits`), and *accessible* when its `FullSubcategory` is
+  an accessible category.
+  Check: in abelian groups the torsion-free groups are accessible and accessibly embedded. In sets the
+  finite sets are closed under ℵ₁-filtered colimits, so accessibly embedded, but not under filtered
+  colimits, since ℕ is the union of its finite subsets; so the regular cardinal cannot be fixed at ℵ₀.
 - **Pseudopullback.** The pseudopullback of `F : A ⥤ B`, `G : C ⥤ B` is Mathlib's
   `Limits.CategoricalPullback F G`, whose objects are triples `(a, c, F a ≅ G c)`. The *strict* pullback
   has objects the pairs with `F a = G c`.
@@ -96,13 +98,11 @@ over `S` is cofinal in its canonical diagram over all κ-presentable objects.
 
 *Needs:* Mathlib `Presentable/Dense.lean`, `Functor.Final`.
 
-**1.1.2.** Prove: for regular `λ ≤ κ`, a λ-accessible functor preserves κ-filtered colimits and colimits
-of λ-indexed chains, and a locally presentable category has colimits of λ-indexed chains. Hence the
-hypothesis `(κ, λ)` holds for every finite family of accessible functors between locally presentable
-categories, for suitable `λ < κ`.
+**1.1.2.** Prove: for regular `λ ≤ κ`, a λ-accessible category has colimits of λ-indexed chains, and a
+λ-accessible functor preserves κ-filtered colimits and colimits of λ-indexed chains.
 
 *Proof route.* A κ-filtered category is λ-filtered; the ordinal `λ` is a λ-directed poset because `λ` is
-regular.
+regular, so a λ-indexed chain is a λ-filtered diagram. (Pos, proof of Cor. 9.2, p. 28.)
 
 *Needs:* Mathlib `IsCardinalFiltered`, `isCardinalFiltered_preorder`.
 
@@ -123,7 +123,7 @@ regular.
 ### 1.2 Equifiers
 
 **1.2.1.** Define, for functors `F, G : K ⥤ L` and natural transformations `φ, ψ : F ⟶ G`, the equifier
-`Equifier φ ψ : ObjectProperty K` of the objects `X` with `φ.app X = ψ.app X`, and the joint equifier of a
+`equifier φ ψ : ObjectProperty K` of the objects `X` with `φ.app X = ψ.app X`, and the joint equifier of a
 family of such pairs.
 
 **1.2.2.** Prove: the equifier is replete, is closed under every colimit that `F` preserves and under
@@ -156,8 +156,9 @@ an object of it is κ-presentable exactly when it is κ-presentable in `K`, and 
 - For `F = G = 𝟭` on sets, `φ = 𝟙` and `ψ = 𝟙` the equifier is everything. For `K` the category of sets
   with an endomorphism, `F = G` the forgetful functor, `φ` the endomorphism and `ψ` the identity, the
   equifier is the category of sets, embedded as the sets with identity endomorphism.
-- The hypothesis on `F` cannot be moved to `G`: the statement is used in §5.2.1 with `F` an identity
-  functor and `G` arbitrary.
+- In §5.2.1 the source functors of the equifiers are forgetful functors of `Inserter (𝟭 _) T`, which
+  preserve κ-presentable objects by §2.1.4, and the target functors involve `T`, which need not; so the
+  asymmetric hypothesis is the one used. (Pos, Rem. 9.3, p. 28.)
 
 ### Dependencies
 
@@ -167,8 +168,9 @@ Mathlib.
 
 ### 2.1 The inserter of two accessible functors
 
-**2.1.1.** Prove: if `G` preserves κ-filtered colimits and `F X` is κ-presentable, then `(X, ψ)` is
-κ-presentable in `Inserter F G` whenever `X` is κ-presentable. (Pos, Prop. 4.2, pp. 9–10.)
+**2.1.1.** Prove: if `K` and `L` have κ-filtered colimits, `F` and `G` preserve them and `F X` is
+κ-presentable, then `(X, ψ)` is κ-presentable in `Inserter F G` whenever `X` is κ-presentable. (Pos,
+Prop. 4.2, pp. 9–10; the hypotheses are the standing assumptions of Pos, §4, p. 9.)
 
 *Proof route.* The hom set out of `(X, ψ)` is an equalizer of hom sets out of `X` and out of `F X`, and
 κ-filtered colimits commute with equalizers.
@@ -246,7 +248,8 @@ functors of §5.1 are isofibrations.
 
 **3.2.2.** Prove: for an isofibration `P : E ⥤ B` and any `F : A ⥤ B`, the functor from the strict
 pullback of categories to `CategoricalPullback F P` sending `(a, e)` to `(a, e, 𝟙)` is an equivalence,
-compatible with the projections to `A` and `E`. (Joyal–Street; used at GKR, proof of Lemma 2.14, p. 8.)
+compatible with the projections to `A` and `E`. (Joyal–Street, Thm 1; used at GKR, proof of Lemma 2.14,
+p. 8.)
 
 *Proof route.* The functor is fully faithful for any `P`; essential surjectivity lifts the isomorphism
 `θ` through `P`.
@@ -283,8 +286,10 @@ functors.
 
 - For `C` the category with two objects and one arrow, §4.1.1 recovers Mathlib's accessibility of
   `Arrow K`, which holds for every regular κ without the chain hypothesis.
-- The bound on `C` is needed for the description of presentable objects: for `C` a countable discrete
-  category and `K` sets, the constant functor at a point is not finitely presentable.
+- The bound on `C` is needed for the description of presentable objects: for `C` a discrete category with
+  ℵ₁ objects, `K` sets, `κ = ℵ₁` and `λ = ℵ₀`, the constant functor at a point is not ℵ₁-presentable,
+  being the ℵ₁-directed union of the functors that are a point on countably many objects and empty
+  elsewhere, none of which receives a map from it.
 
 ### Dependencies
 
@@ -327,7 +332,8 @@ categories of algebras for `T`, for a pointed structure on `T`, and for a monad 
 Thm 2.78 is the cardinal-free form.)
 
 *Proof route.* The inserter of `(T, 𝟭)`, followed by the joint equifier whose source functors are the
-forgetful functor composed with `T` and with `T ⋙ T`.
+forgetful functor `U` for the unit law and `U ⋙ T ⋙ T` for the associativity; both preserve κ-presentable
+objects by §2.1.4 and the hypothesis on `T`.
 
 *Needs:* §1.2.5, §2.1.4, §5.1.2.
 
@@ -348,12 +354,13 @@ Layers 1, 2 and §3.2.1.
 
 **6.1.1.** Prove: for accessible categories and accessible functors, the inserter, the equifier, the
 pseudopullback and the categories of (co)algebras of Layer 5 for accessible (co)pointed endofunctors and
-(co)monads are accessible, and their projections and forgetful functors are accessible; for locally
-presentable categories the hypotheses of chains are automatic. (Pos, Cor. 9.2, p. 28; Makkai–Paré,
-Thm 5.1.6.)
+(co)monads are accessible, and their projections and forgetful functors are accessible. (Pos,
+Cor. 9.2, p. 28; Makkai–Paré, Thm 5.1.6.)
 
-*Proof route.* §1.1.2 and Mathlib's uniformization, applied to the finite family of functors involved,
-give `λ < κ` for which `(κ, λ)` holds and the source functors preserve κ-presentable objects.
+*Proof route.* Choose a regular `λ` for which all the categories and functors involved are
+λ-accessible; by §1.1.2 they have and preserve colimits of λ-indexed chains. Mathlib's uniformization,
+applied to the finite family of functors, gives `κ` sharply above `λ` for which the categories are
+κ-accessible and the source functors preserve κ-presentable objects, so `(κ, λ)` holds.
 
 *Needs:* §1.1.2, §1.2.4, §2.1.4, §3.1.1, §5.2.1, §5.2.2; Mathlib
 `IsCardinalAccessibleCategory.uniformization_of_small`, `Cardinal.SharplyLT`.
@@ -413,15 +420,28 @@ preserves small colimits; it is a right adjoint exactly when it is accessible an
 a right adjoint between locally presentable categories is accessible. (AR, Thm 1.66.)
 
 *Proof route.* For the right adjoint, Mathlib's solution-set condition for accessible functors and the
-general adjoint functor theorem, with §7.1.1; for the left adjoint, the special adjoint functor theorem
-through a strong generator, or the dual argument through §7.1.1 and well-copoweredness.
+general adjoint functor theorem, with §7.1.1. For the left adjoint, let `F : C ⥤ D` preserve colimits
+and let `A` be the small dense subcategory of κ-presentable objects of `C`. For `d` in `D` let `c_d` be
+the colimit in `C` of the small diagram of pairs `(a, F a ⟶ d)` with `a` in `A`; since `F` preserves
+it there is a map `F c_d ⟶ d`, and every `F c ⟶ d` factors through it because `c` is the colimit of
+its canonical diagram over `A`. This is the solution-set condition for `F.op`, and the general adjoint
+functor theorem applies to `F.op` because `Cᵒᵖ` is complete; `Adjunction.unop` returns the adjunction.
 
-*Needs:* §7.1.1; Mathlib `SolutionSetCondition.lean`, `AdjointFunctorTheorems.lean`,
+*Needs:* §7.1.1; Mathlib `SolutionSetCondition.lean`,
+`isRightAdjoint_of_preservesLimits_of_solutionSetCondition`, `Presentable/Dense.lean`, `Adjunction.unop`,
 `Adjunction.isCardinalPresentable_leftAdjoint_obj`.
 
 **7.1.3.** Prove: an accessible category is complete exactly when it is cocomplete. (AR, Cor. 2.47.)
 
-*Needs:* §7.1.1, §7.1.2.
+*Proof route.* A cocomplete accessible category is locally presentable, hence complete by §7.1.1. For
+the converse, let `C` be κ-accessible and complete; the restricted Yoneda functor from `C` to presheaves
+on its κ-presentable objects is fully faithful, preserves limits and κ-filtered colimits, so it satisfies
+the solution-set condition and has a left adjoint by the general adjoint functor theorem. So `C` is
+reflective in a cocomplete category, hence cocomplete.
+
+*Needs:* §7.1.1; Mathlib `SolutionSetCondition.of_isCardinalAccessible`,
+`isRightAdjoint_of_preservesLimits_of_solutionSetCondition`, `Presentable/Dense.lean`,
+`Presentable/Presheaf.lean`, `hasColimits_of_reflective`.
 
 **7.1.4.** Prove: for a small category `C` and a locally presentable `K`, `C ⥤ K` is locally presentable.
 
@@ -443,13 +463,14 @@ through a strong generator, or the dual argument through §7.1.1 and well-copowe
 
 ### Dependencies
 
-Mathlib; §7.1.3 uses Layer 6 through §7.1.2 only.
+Mathlib.
 
 ## Downstream consumers
 
-Part WeakFactorizationSystems uses §3.1.1, §3.2.2, §5.1.2, §5.1.3, §5.2.1, §5.2.2, §6.1.1, §7.1.1 and
-§7.1.2. Part ModelCategories uses §6.2.1, §6.2.2, §7.1.1 and §7.1.4. Part ReedyCategories and Part
-EnrichedHomotopyTheory use §7.1.4.
+Part WeakFactorizationSystems uses §3.2.2, §5.1.2, §5.1.3, §6.1.1, §7.1.1, §7.1.2 and §7.1.3. Part
+ModelCategories uses §3.2.1, §5.2.1, §5.2.2, §6.2.1, §7.1.1, §7.1.3 and §7.1.4. Part
+CylinderModelStructures uses §7.1.2; Part MonoidalModelCategories uses §5.2.2; Part
+EnrichedHomotopyTheory uses §5.2.2 and §6.2.1; Part BousfieldLocalization uses §6.2.1.
 
 ## Scope and ownership
 
@@ -457,11 +478,8 @@ Already in the library, cited and not planned: Mathlib's `IsCardinalAccessibleCa
 `IsCardinalLocallyPresentable`, accessible functors, `Cardinal.SharplyLT`, uniformization, the
 accessibility of comma, arrow, over and under categories, the solution-set condition for accessible
 functors, reflective accessibly embedded subcategories, `CategoricalPullback` with its universal property,
-`Inserter` with its limits and colimits, `Endofunctor.Algebra`, `Monad.Algebra`; Tau Ceti's pasting,
-symmetry and equivalence invariance of categorical pullbacks.
-
-Mathlib's `CategoryTheory/Inserter/Accessible.lean` proves the accessibility of the inserter along the
-argument of §2.1. Layer 2 adopts the names and statement shapes of that file.
+`Inserter` with its limits and colimits, `Endofunctor.Algebra`, `Monad.Algebra`; Tau Ceti's equivalence
+invariance of categorical pullbacks.
 
 Not in this roadmap: weak factorization systems and the small object argument (Part
 WeakFactorizationSystems); accessible classes of weak equivalences (Part ModelCategories §4.1); enriched
@@ -489,13 +507,15 @@ accessibility.
 - `CategoryTheory/Limits/Shapes/Pullback/Categorical/Basic.lean`: `Limits.CategoricalPullback`, `π₁`, `π₂`,
   `CategoricalPullback.functorEquiv`, `CatCommSq`.
 - `CategoryTheory/Inserter/`: `Inserter F G`, `Inserter.proj`, `Inserter.τ`, limits and colimits in
-  `Inserter F G` (`Limits.lean`), and the accessibility statements of `Accessible.lean`.
+  `Inserter F G` (`Limits.lean`).
 - `CategoryTheory/Endofunctor/Algebra.lean`: `Endofunctor.Algebra`, `Endofunctor.Coalgebra`, their
   forgetful functors. `CategoryTheory/Monad/`: `Monad.Algebra`, `Comonad.Coalgebra`, `Monad.forget`,
   creation of limits by `Monad.forget`.
-- `CategoryTheory/ObjectProperty/`: `ObjectProperty`, `FullSubcategory`, `IsClosedUnderIsomorphisms`,
-  `IsClosedUnderColimitsOfShape`. `CategoryTheory/Adjunction/AdjointFunctorTheorems.lean`: the general
-  adjoint functor theorem. `CategoryTheory/Category/Cat/Limit.lean`: limits in `Cat`.
+- `CategoryTheory/ObjectProperty/`: `ObjectProperty`, `FullSubcategory`, `inverseImage`,
+  `IsClosedUnderIsomorphisms`, `IsClosedUnderColimitsOfShape`, `IsClosedUnderCardinalFilteredColimits`.
+  `CategoryTheory/Adjunction/AdjointFunctorTheorems.lean`: the general adjoint functor theorem.
+  `CategoryTheory/Adjunction/Opposites.lean`: `Adjunction.unop`. `CategoryTheory/Category/Cat/Limit.lean`:
+  limits in `Cat`.
 
 ### From Tau Ceti
 
@@ -520,7 +540,8 @@ None.
   model theory*, Contemporary Mathematics 104, American Mathematical Society, 1989. Thm 5.1.6 (the limit
   theorem); cited by locator only.
 - **Joyal–Street.** André Joyal and Ross Street, *Pullbacks equivalent to pseudopullbacks*, Cahiers Topologie
-  Géom. Différentielle Catég. 34 (1993), 153–156. Cited by locator only.
+  Géom. Différentielle Catég. 34 (1993), 153–156,
+  [Numdam](https://www.numdam.org/item/CTGDC_1993__34_2_153_0/). Thm 1.
 - **GKR.** Richard Garner, Magdalena Kędziorek and Emily Riehl, *Lifting accessible model structures*,
   J. Topol. 13 (2020), 59–76, [arXiv:1802.09889](https://arxiv.org/abs/1802.09889). Statement numbers and
   pages are those of the arXiv version. Lemma 2.11 (p. 7), Lemma 2.14 (p. 8).
