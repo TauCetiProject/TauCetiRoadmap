@@ -10,17 +10,17 @@ field inversion criterion, the semisimple fixed-dimension criterion, and the
 matching pair and double-coset count. The matching Specht fixed-dimension target
 uses the native complex Specht representation and expresses even row lengths.
 
-The headline Z_λ = J_λ^(2) is not yet statable: the stable symmetric-function
-ring and Jack basis are supplier targets of MacdonaldPolynomials §3.1, rather
-than declarations at these pins. The finite-variable Frobenius characteristic
+The headline Z_λ = J_λ^(2) needs the stable ring of SchurWeyl §7.5
+and the Jack basis of MacdonaldPolynomials §3.1. Its finite/stable characteristic
+and basis comparisons are pending constructions. The finite-variable Frobenius characteristic
 and Specht modules do exist; the fixed-dimension statement specifies the
 multiplicity-free decomposition of README §2.2 without an invented carrier.
 `sorry` marks unproved roadmap goals.
 -/
-universe u
+universe u v
 namespace TauCetiRoadmap.FiniteGelfandPairsAndZonalPolynomials
 noncomputable section
-variable {k G : Type u} [Field k] [Group G] [Fintype G]
+variable {k : Type u} {G : Type v} [Field k] [Group G] [Fintype G]
 
 /-- Counting convolution, meaningful even when the group order vanishes in k. -/
 def rawConvolution (f g : G → k) : G → k :=
@@ -39,13 +39,13 @@ def IsGelfandPair (K : Subgroup G) : Prop :=
   ∀ f g : G → k, BiInvariant K f → BiInvariant K g →
     rawConvolution f g = rawConvolution g f
 
-/-- Bi-invariant functions are closed under normalized convolution. -/
+/-- Counting convolution preserves bi-invariance in every characteristic. -/
 theorem convolution_biinvariant (K : Subgroup G) (f g : G → k)
     (hf : BiInvariant K f) (hg : BiInvariant K g) :
-    BiInvariant K (convolution f g) := by
+    BiInvariant K (rawConvolution f g) := by
   sorry
 
-/-- Counting and probability Gelfand predicates agree in good characteristic. -/
+/-- Normalization sanity check: counting and probability predicates agree. -/
 theorem gelfand_iff_normalized (K : Subgroup G) (hcard : (Fintype.card G : k) ≠ 0) :
     IsGelfandPair (k := k) K ↔
     ∀ f g : G → k, BiInvariant K f → BiInvariant K g →
@@ -59,7 +59,8 @@ theorem gelfand_trick (K : Subgroup G)
   sorry
 
 /-- The semisimple criterion, using native restricted invariants. -/
-theorem gelfand_iff_fixed_dimension [CharZero k] [IsAlgClosed k] (K : Subgroup G) :
+theorem gelfand_iff_fixed_dimension [IsAlgClosed k] (K : Subgroup G)
+    (hcard : (Fintype.card G : k) ≠ 0) :
     IsGelfandPair (k := k) K ↔
     ∀ (V : Type u) [AddCommGroup V] [Module k V] [Module.Finite k V]
       (ρ : Representation k G V), ρ.IsIrreducible →
@@ -67,10 +68,10 @@ theorem gelfand_iff_fixed_dimension [CharZero k] [IsAlgClosed k] (K : Subgroup G
           (ρ.comp K.subtype : Representation k K V)) ≤ 1 := by
   sorry
 
-/-- The centralizer of a fixed-point-free involution is a complex Gelfand pair. -/
+/-- The matching centralizer is a Gelfand pair over every coefficient field. -/
 theorem matching_isGelfandPair (n : ℕ) (τ : Equiv.Perm (Fin (2 * n)))
     (hτ : τ * τ = 1) (hfix : ∀ i, τ i ≠ i) :
-    IsGelfandPair (k := ℂ) (Subgroup.centralizer {τ}) := by
+    IsGelfandPair (k := k) (Subgroup.centralizer {τ}) := by
   sorry
 
 /-- Matching double cosets are counted by the partitions of n. -/
