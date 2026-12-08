@@ -7,8 +7,12 @@ closed product formulas and the Ram–Yip expansion with explicit normalization.
 
 ## Conventions
 
-K=Q(q,v), q,v algebraically independent, t=v². Finite T_i have eigenvalues t,-1,
-while Macdonald2003's normalized generator has eigenvalues v,-v^{-1}.
+The presentation, Y-commutation and PBW targets use a commutative base ring
+with units q,t. The eigenfunction and product formulas use `K=ℚ(q,v)`,
+q,v algebraically independent and `t=v²`. Finite T_i have eigenvalues t,-1;
+Macdonald 2003 uses the normalized generator `U_i=v⁻¹T_i`, with
+eigenvalues `v,-v⁻¹`. The supplied P-functions are base-changed along
+`ℚ(q,t)→ℚ(q,v)`, `t↦v²`.
 N≥2 for the cyclic T-presentation; N=1 is the quantum torus treated separately.
 Weights are Z^N for GL_N. This roadmap does not claim all root data, unequal
 parameters, roots of unity, positive-characteristic or analytic-unitary DAHA.
@@ -19,7 +23,7 @@ parameters, roots of unity, positive-characteristic or analytic-unitary DAHA.
 
 Start with AffineHeckePolynomialRepresentations' X,T generators and adjoin a unit π such that
 
-`πX_iπ^{-1}=X_(i+1)` (i<N), `πX_Nπ^{-1}=q^{-1}X_1`,
+`πX_iπ⁻¹=X_(i+1)` (i<N), `πX_Nπ^{-1}=q^{-1}X_1`,
 `πT_iπ^{-1}=T_(i+1)` (i<N-1), `π²T_(N-1)π^{-2}=T_1`.
 
 Construct the initial algebra and prove equivalence with the extended double
@@ -33,12 +37,14 @@ do not silently interpret an empty cyclic list as imposing T_1=1.
 
 Use the supplied Demazure–Lusztig T-action, and
 `(πf)(x_1,…,x_N)=f(x_2,…,x_N,q^{-1}x_1)`.
-Set ω=π^{-1}, and for prose indices1≤i≤N define
+Set `ω=π⁻¹`, and for prose indices 1≤i≤N define
 
 `Y_i=t^{i-N} T_i⋯T_(N-1) ω T_1^{-1}⋯T_(i-1)^{-1}`.
 
-Prove Y_i commute, T_i^{-1}Y_iT_i^{-1}=t^{-1}Y_(i+1), distant commutation,
-and Y_i(1)=t^{1-i}. Prove faithfulness and the actual PBW basis X^λT_wY^μ.
+The native `CyclicData` records the generator relations and `Y` the
+normalized element. Prove `Y_commute`, distant commutation and `Y_i(1)=t^(1-i)`.
+`Y_cross` checks `T_i⁻¹Y_iT_i⁻¹=t⁻¹Y_(i+1)` directly from the definition;
+the nontrivial relation-dependent target is Y-commutation. Prove faithfulness and the actual PBW basis X^λT_wY^μ.
 The powers of t are part of the convention, not optional scalar normalizations.
 (Macdonald2003 §§4.6–4.7, especially (4.7.4)–(4.7.5), after the explicit
 cyclic and lattice adapters.) *Needs:* §1.1; AffineHeckePolynomialRepresentations §1.3.
@@ -46,9 +52,9 @@ cyclic and lattice adapters.) *Needs:* §1.1; AffineHeckePolynomialRepresentatio
 ### Examples
 
 For N=1, Yf(x)=f(qx) and YX=qXY. This GL_1 quantum torus is not root type A_1.
-For N=2, Y_1=t^{-1}T_1ω and Y_2=ωT_1^{-1}; Y_1(1)=1,Y_2(1)=t^{-1}.
+For N=2, `Y_1=t⁻¹T_1ω` and `Y_2=ωT_1⁻¹`; `Y_1(1)=1`, `Y_2(1)=t⁻¹`.
 The operator `t^{r(N-1)}e_r(Y)` on symmetric polynomials equals D_N^r;
-at N=2,r=2 its value on1 is t. Rank-one root A_1 has a different lattice
+at N=2,r=2 its value on 1 is t. Rank-one root A_1 has a different lattice
 and is compared only through a stated adapter, not by reusing the GL_1 example.
 
 ## Layer 2: nonsymmetric eigenfunctions and the symmetric comparison
@@ -66,35 +72,49 @@ here is explicit rather than inferred from a name. Define
 
 Construct the monic triangular eigenfunction E_a with
 `Y_iE_a=q^{a_i}t^{-l'_a(i)}E_a`. Prove the rank-one and cyclic intertwiner
-recurrences, regularity at generic parameters, uniqueness and norm recurrence.
-For a=0 the eigenvalues are t^{1-i}. At N=2,
+recurrences and uniqueness. Explicitly, if `a_i<a_(i+1)`, set
+`y_j(a)=q^(a_j)t^(-l'_a(j))` and prove
+
+`t E_(s_i a)=(T_i+(1-t)/(1-y_(i+1)(a)/y_i(a))) E_a`,
+`E_(a_2,…,a_N,a_1+1)=q^(-a_1)x_N ω(E_a)`.
+
+Prove the first denominator is nonzero for generic q,t; no positivity or
+analytic convergence is assumed for these rational recurrences.
+For a=0 the eigenvalues are `t^(1-i)`. At N=2,
 `E_(0,1)=x_2`, `E_(1,0)=x_1+q(t-1)/(qt-1)x_2`; these fix the order,
 the q-shift and the Y normalization simultaneously. The cyclic scalar and
 source-order adapters remain owned proof obligations. (Macdonald2003 (2.7.5),
-§§5.2,5.4,5.6.) *Needs:* §§1.1–1.2; finite Bruhat
-order and the owned affine-order adapter.
+§§5.2,5.4,5.6.) *Needs:* §§1.1–1.2; native `CoxeterSystem.BruhatLE`
+and its subword/lifting API; the affine-order and source-weight adapters
+constructed here. The co-leg for compositions agrees with the diagram
+co-leg on decreasing partitions.
 
 ### 2.2 Symmetrizers and P_λ
 
 Prove the finite Hecke symmetrizer projects to symmetric Laurent polynomials,
-compute its nonzero generic normalization, and identify the normalized
+consume `TauCeti.TypeAHeckeAlgebra.parabolicEigenSum` and
+`parabolicEigenSum_q_mul_self`, and identify the normalized
 symmetrization of E_λ with MacdonaldPolynomials §1.2's P_λ. Establish the
 operator comparison `D_N^r=t^{r(N-1)}e_r(Y)` on the symmetric subspace before
 using eigenvalue uniqueness. Shift negative dominant weights by a determinant
 power, recording its q-eigenvalue. (Macdonald2003 §§5.3–5.5,5.7.)
-*Needs:* §2.1; MacdonaldPolynomials §§1.1–1.2; finite Hecke symmetrizer.
+Under `T_i=vU_i`, the native weighted sum is `Σ_w T_w` and its
+quasi-idempotence scalar is `Σ_w t^ℓ(w)`, nonzero generically. Own the
+symmetric-image and polynomial-eigenfunction comparison, rather than another
+construction of the finite symmetrizer. *Needs:* §2.1; MacdonaldPolynomials
+§§1.1–1.2; TypeAHeckeAlgebras symmetrizer and its native declarations.
 
 ## Layer 3: evaluation duality and product formulas
 
 ### 3.1 Anti-duality and normalized evaluation
 
-Prove the anti-isomorphism φ(X_i)=Y_i^{-1}, φ(Y_i)=X_i^{-1}, φ(T_i)=T_i,
+Prove the anti-isomorphism `φ(X_i)=Y_i⁻¹, φ(Y_i)=X_i⁻¹, φ(T_i)=T_i`,
 fixing q,t, by checking the defining relations. Construct the evaluation
-pairing at X_i=t^{i-1} and prove its compatibility with φ. Derive normalized
+pairing at `X_i=t^(i-1)` and prove its compatibility with φ. Derive normalized
 evaluation symmetry in the inverse points `(q^{-μ_i}t^{i-1})_i`; translate,
 using simultaneous q,t inversion from MacdonaldPolynomials §2.1 and homogeneity,
 to the usual points `(q^{μ_i}t^{N-i})_i`. Explicitly, for partitions λ,μ of
-length≤N and x_ν=(q^{ν_i}t^{N-i})_i,
+length≤N and `x_ν=(q^(ν_i)t^(N-i))_i`,
 
 `P_λ(x_μ)/P_λ(x_0)=P_μ(x_λ)/P_μ(x_0)`.
 
@@ -104,7 +124,7 @@ Prove the generic denominators nonzero before forming these ratios.
 
 ### 3.2 Principal evaluation, Pieri and stable Hall norms
 
-With a,l the arm and leg lengths, a'=j-1,l'=i-1 and n(λ)=Σ(i-1)λ_i,
+With a,l the arm and leg lengths, `a'=j-1`, `l'=i-1` and `n(λ)=Σ_i(i-1)λ_i`,
 prove
 
 `P_λ(1,t,…,t^{N-1})=t^{n(λ)}∏_{s∈λ}(1-q^{a'(s)}t^{N-l'(s)})/(1-q^{a(s)}t^{l(s)+1})`.
@@ -114,45 +134,92 @@ Derive `e_r P_μ=Σ_λ ψ'_(λ/μ)P_λ`, summing over vertical r-strips, with
 respectively, the columns and rows intersecting λ\μ. The local ratio is
 `b_λ(s)=(1-q^{a(s)}t^{l(s)+1})/(1-q^{a(s)+1}t^{l(s)})`, with the
 convention b_λ(s)=1 outside λ. Use
-the adjoint recurrences with the supplied stable Hall form to prove
+the supplied stable Hall form and the q,t involution to prove
 
-`⟨P_λ,P_λ⟩_{q,t}=∏_{s∈λ}(1-q^{a(s)+1}t^{l(s)})/(1-q^{a(s)}t^{l(s)+1})`.
+`⟨P_λ,P_λ⟩_(q,t)=H_λ`,
+`H_λ=∏_(s∈λ)(1-q^(a(s)+1)t^l(s))/(1-q^a(s)t^(l(s)+1))`.
 
-Macdonald2003's finite constant-term norm is a different form. Own the
-finite/stable comparison or the stable Pieri/duality argument; never cite its
-finite norm as the stable hook formula without that bridge. Macdonald1995
-VI.6 proves the symmetric evaluation (6.17), stable Hall norm (6.19) and
-Pieri (6.24) formulas; these are not claimed conjectural. Its VI.9 finite
-constant-term form and historical general-root conjectures are distinguished
-and use the later proof route where required. (Macdonald1995 VI.6,VI.9;
-Macdonald2003 §§5.3,5.6,5.8.)
-*Needs:* §§2.2,3.1; MacdonaldPolynomials §§1.2,2.1–2.2. These formulas are not
-incoming requirements for that roadmap's existence or Jack construction.
+The proof uses the free-parameter evaluation
+`ε_(u,t)(p_r)=(1-u^r)/(1-t^r)` and, for degree d,
+`ε_(u,t)ω_(t,q)(f)=(-q)^(-d)ε_(u,q⁻¹)(f)`.
+Apply this to `P_(λ')(t,q)` using the supplied involution and simultaneous
+parameter inversion. With `Q_λ=b_λP_λ`, it gives
+`b_λ ε_(u,t)P_λ(q,t)=(-q)^(-|λ|)ε_(u,q⁻¹)P_(λ')(t⁻¹,q⁻¹)`.
+Substitute the proved evaluation product, compare rational functions in u,
+and obtain `b_λ=H_λ⁻¹`. All divisions require generic nonzero witnesses.
+This specifies the stable Hall-norm proof without an undefined nonsymmetric
+form or an assumed finite/stable norm identification.
+
+Macdonald 1995 VI.6 (6.11), reformulated as (6.11′), gives the principal
+specialization; (6.17) is the free-u evaluation used above. Formula (6.19)
+is the stable Hall b-factor and (6.24) is Pieri. The finite constant-term
+norm of Macdonald 2003 is not an input to this proof. Sources: Macdonald
+1995 VI.6, printed pp. 335–341; Macdonald 2003 §§5.3–5.5 for the finite
+DAHA evaluation comparisons. *Needs:* §§2.2,3.1; MacdonaldPolynomials
+§§1.2,2.1–2.2. These formulas are downstream of that roadmap's basis and
+Jack construction.
 
 ### 3.3 Alcove walks
 
-Construct the signed folded alcove-walk data, root sequence and crossing/folding
-weights on the affine word carrier. Prove the nonsymmetric E-expansion by
-iterating the intertwiners, then obtain the symmetric formula via §2.2.
-Verify q,t and monic normalization against rank-one and degree-two calculations;
-do not identify Yip's thesis with the joint journal paper. (Ram–Yip,
-arXiv:0803.1146v1, Theorem2.2 for intertwiner products, Theorem3.1 for
-nonsymmetric and Theorem3.4 for symmetric alcove-walk formulas;
-Yip2010 thesis, Chapter2 for the polynomial setup, as supplementary exposition.)
-*Needs:* §§1.1,2.1–2.2. This result is downstream of DAHA and cannot be used to
-construct the incoming Macdonald basis.
+Work with the extended affine action on compositions generated by swaps
+and `r(a)=(a_2,…,a_N,a_1+1)`. For a, choose the minimal-length element
+`w_a=g s_(i_1)…s_(i_ℓ)` sending zero to a, with g of length zero; its
+stabilizer coset is the finite symmetric group. Construct walks following
+this word, beginning on its length-zero sheet. Each step crosses its wall
+or folds positively or negatively relative to the periodic orientation.
+The endpoint has translation weight `wt(p)` and finite direction `φ(p)`.
+
+Set `U_i=v⁻¹T_i`, `Ŷ_i=v^(N-1)Y_i`, and use the reversed root sequence
+`β_k=s_(i_ℓ)…s_(i_(k+1))(α_(i_k))`. For
+`β_k=-γ_k+j_kδ`, define
+`c_k=ev_0(Ŷ^(-β_k))=q^(j_k)t^⟨γ_k,ρ⟩`,
+where `ρ_i=(N+1-2i)/2`; the root difference makes the t-exponent integral.
+The affine-q and root-orientation comparison with the composition action
+is a construction here and must be verified before applying this expression.
+For crossings the fold multiplier is one; positive and negative folds have
+respective multipliers
+`v⁻¹(1-t)/(1-c_k)` and `v⁻¹(1-t)c_k/(1-c_k)`.
+Prove nonzero denominators and the expansion
+
+`E_a=C_a⁻¹Σ_p x^(wt(p))v^ℓ(φ(p)) ∏_(k∈f⁺(p)) v⁻¹(1-t)/(1-c_k) ∏_(k∈f⁻(p)) v⁻¹(1-t)c_k/(1-c_k)`.
+
+Here `C_a` is the coefficient of `x^a` in the displayed finite sum; prove it
+is the nonzero monomial `v^ℓ(m_a)` for the finite direction of the minimal
+coset representative. This monic normalization is essential: Ram–Yip's
+Theorem 3.1 has leading coefficient `t^(ℓ(m_a)/2)`. For a dominant λ,
+the symmetric formula is explicitly
+`P_λ=[m_λ](𝒮_tE_λ)⁻¹ Σ_w T_w(Σ_p weight(p)/C_λ)`,
+where `𝒮_t=Σ_w T_w` and the notation means divide the whole polynomial
+by its `m_λ` coefficient. Prove this coefficient is nonzero via §2.2.
+
+The source assumes an irreducible finite-Weyl action, which the GL_N lattice
+`ℤ^N` does not satisfy. Prove the extension here: project each weight to
+`a°=a-(Σ_i a_i)/N·1` in the type-A weight space, retain its central degree,
+and preserve the compatibility of that degree with the root-weight class
+modulo N. Central translations cross no root walls but contribute the
+corresponding determinant monomial and q-character. Prove the local
+intertwiner expansion on this extended lattice directly, and show it descends
+from the root-weight/central cover to the original Laurent ring. This avoids
+applying an irreducible-root theorem to the unreduced GL_N action.
+
+Check N=2, a=(1,0): the no-fold term contributes x₁, and the negative-fold
+term contributes `q(t-1)/(qt-1)x₂`; together they give §2.1's E-function.
+Also check determinant shifts and N=1's separate torus. Source: Ram–Yip,
+arXiv:0803.1146v1, Theorem 2.2 (intertwiner product), Theorem 3.1
+(nonsymmetric sum), Theorem 3.4 (symmetric sum), and Remark 3.2
+(nonmonic normalization). Yip's 2010 thesis, Chapter 2, is supplementary
+exposition. *Needs:* §§1.1,2.1–2.2; the GL_N lattice, root orientation and
+normalization adapters constructed in this subsection.
 
 ## Koornwinder comparison boundary
 
-Sahi [1999, Introduction, printed pp.267–268] constructs the six-parameter
-Koornwinder DAHA for nonreduced type `(C_N∨,C_N)`. Every symmetric Macdonald
-polynomial of classical type A, B, C, D and the two BC families is obtained
-from Koornwinder polynomials by a suitable limiting procedure; at `N=1` they
-are Askey–Wilson polynomials. This is a polynomial limiting statement:
-it does not by itself identify every DAHA as a quotient or specialization
-of one fixed algebra, and it does not assert the exceptional-type cases.
-A future algebra comparison must specify root/weight lattices, parameter
-maps and any required limits before transporting the GL_N constructions.
+Sahi's six-parameter construction uses the nonreduced root datum
+`(C_N∨,C_N)`. Its polynomial family connects the present type-A scope to
+van Diejen's classical-root degeneration results, as cited in Sahi's
+Introduction, pp. 267–268. The rank-one family recovers the Askey–Wilson
+parameters. Transporting an algebra requires separate root/weight-lattice
+and parameter maps; polynomial limits alone do not supply such an algebra
+comparison or a statement for exceptional root data.
 
 ## Ownership and dependencies
 
@@ -161,38 +228,36 @@ Outgoing: later representation-theoretic Macdonald trace formulas may consume
 this comparison, but quantum-group reconstruction is not a supplier here.
 No finite Gelfand/zonal theorem is used. All-root-data and unequal-parameter
 versions require new root/lattice adapters; they are not implied by this GL_N
-family. The Cherednik lecture excerpt's root-A_1 presentation is a convention
-check, with q and lattice translations stated, not a proof of GL_N PBW.
+family.
 
 ## References
 
 - S. Sahi, *Nonsymmetric Koornwinder polynomials and duality*,
-  Annals of Mathematics150 (1999),267–282, arXiv:q-alg/9710032v2,
-  Introduction pp.267–268 and §3 for the six-parameter DAHA.
+  Annals of Mathematics 150 (1999), 267–282, arXiv:q-alg/9710032v2,
+  Introduction pp. 267–268 and §3 for the six-parameter DAHA.
 
-- I. G. Macdonald, *Affine Hecke Algebras and Orthogonal Polynomials*, CUP2003,
-  §§3.4–3.5,4.6–4.7,5.2–5.8, printed pp45–48,77–84,97–136.
-- I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed.,1995,
-  VI.6 and VI.9; used together with the later DAHA proof route.
+- I. G. Macdonald, *Affine Hecke Algebras and Orthogonal Polynomials*, CUP 2003,
+  §§3.4–3.5,4.6–4.7,5.2–5.8, printed pp. 45–48, 77–84, 97–136.
+- I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., 1995,
+  VI.6, especially (6.11), (6.11′), (6.17)–(6.19) and (6.24).
 - A. Ram and M. Yip, *A combinatorial formula for Macdonald polynomials*,
-  arXiv:0803.1146v1 (2008), the retrieved version; its exact normalization is
+  arXiv:0803.1146v1 (2008); its normalization is
   translated in §3.3 rather than replaced by a guessed later theorem number.
 - M. Yip, *Combinatorics of Macdonald Polynomials*, Wisconsin–Madison PhD
-  dissertation,2010, supplemental exposition, not the Ram–Yip paper.
-- I. Cherednik, lecture excerpt “Double Affine Hecke Algebras and Macdonald
-  Polynomials”, §5, Definition5.1 and PBW(5.22), hosted on Arun Ram's website;
-  original author and host are distinguished.
+  dissertation, 2010, supplemental exposition, not the Ram–Yip paper.
 
-## Supplier baseline and native statements
+## Native target signatures
 
-Roadmap suppliers were read at main commit `ee5214c45779e73a3a2f136fbff00bdb3e4561f0`. The elaboration baseline is
-different: TauCetiRoadmap `0898bafcac6cb467e8f9775b52a8e06bd8201d92`, TauCeti
-`2fd255d997f47c0b5d834ee416c7015d55444ce5`, Mathlib
-`1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, Lean 4.36.0-rc2.
-An accepted roadmap target is not automatically an implemented declaration.
-`Suggested.lean` gives actual definitions and statable goals on native carriers;
-goals with `sorry` are specifications, not proved results. Elaboration is checked
-on OD only, with the exact receipt recorded in the PR description.
+The README specifies the constructions. `CyclicData`, `Y`, `Y_commute` and
+`Y_cross` give the generator input and normalized Y targets on native algebras.
+PBW needs the affine quotient and its transport from
+AffineHeckePolynomialRepresentations §§1.1–1.2. The faithful action and E_a
+need that supplier's Laurent action (§1.3). Symmetrization to P_λ, evaluation,
+principal evaluation, Pieri and Hall norm need the P-basis and difference
+operators planned by MacdonaldPolynomials §§1.1–1.2. The alcove sum needs
+those E-functions and the walk/root-sequence carriers constructed in §3.3.
+These headlines are not hidden behind opaque stand-ins at the native pins.
+Goals marked `sorry` are unproved specifications.
 
 ## Authorship and sources
 
