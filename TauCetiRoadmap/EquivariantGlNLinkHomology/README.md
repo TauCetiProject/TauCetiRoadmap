@@ -24,7 +24,9 @@ The headline theorems are these.
   and the dot `x` quantum degree `−2`; for `1`-labelled links at `e = 0` its graded Euler
   characteristic is the unreduced `sl(N)` polynomial.
 - *The split deformation theorem.* If `P = ∏_λ (x − λ)^{N_λ}` splits over `R` with distinct roots
-  whose pairwise differences are units, the homology of a colored link `L(a₁, …, a_k)` is isomorphic,
+  whose pairwise differences are units, and, if some root is repeated, each
+  `∏_{μ≠λ} (x − μ)^{N_μ}` is a square in `R[x]/((x − λ)^{N_λ})` (as over `ℂ`, §5.2), the homology
+  of a colored link `L(a₁, …, a_k)` is isomorphic,
   after a shift of cochain degree on each summand, to the direct sum over all decompositions `a_i = Σ_λ b_{i,λ}`
   with `0 ≤ b_{i,λ} ≤ N_λ` of the homology of the tensor product over the roots `λ` of the
   undeformed `gl(N_λ)` complexes of the sublinks `L(b_{1,λ}, …, b_{k,λ})` of the components with
@@ -666,30 +668,61 @@ source states them.
   monochrome surface of the pigment `i`. The proof is an inspection of the definition: only the
   colorings by subsets of `G_λ` survive the idempotents; for `i ∈ G_λ` and `j ∉ G_λ` the bichrome
   surface `F_ij(c)` is `F_i(c)` and there are no circles of type `(i, j)`; and the sign and Foams'
-  normalization factor involve only the monochrome surfaces of the pigments used. The weight is a
+  normalization factor involve only the monochrome surfaces of the pigments used and the circles of
+  type `(i, j)` with `i`, `j` both in `G_λ`. The weight is a
   unit of `A` that depends on `c`, so the right side is not the rank-`N_λ` evaluation of `F` with
   decorations shifted by `λ` alone. For instance, if `N_λ = 1` the undecorated `1`-labelled sphere
   with the `λ`-idempotent evaluates, over `R`, to `∏_{μ≠λ} (λ − μ)^{−N_μ}` times its rank-one
   value; for simple roots this is Ehrig–Tubbenhauer–Wedrich, Lemma 2.31.
-- *The identification of the tensorands.* Over every coefficient system split with unit gaps,
-  prove that Foams' disk categories of rank `N_λ` over `R` with polynomial `(x − λ)^{N_λ}` are
-  isomorphic, compatibly with planar composition, to the `λ`-colored part of Foams' disk categories
-  over `(R, φ)`, by an isomorphism that is the identity on webs and sends a generating foam of Foams
-  §6 to the same foam with the `λ`-idempotent on every facet, multiplied by a unit decoration chosen
-  to absorb the weight above. The route proposed here: the weight is multiplicative under gluing
-  along circles and seams, since Euler characteristics of monochrome surfaces add; the resulting
-  functor multiplies closed evaluations by units, so by the universal construction it descends to
-  the evaluated categories and is faithful; it is full since by Lemma 67 the `λ`-colored part is
-  spanned by foams carrying the `λ`-idempotent. The change of variable `x ↦ x + λ` of §1.2 then
-  identifies the source with the undeformed theory `(R, x^{N_λ})`, as Robert–Wagner's Lemma 4.4
-  does over `ℂ` for a single root.
+- *The identification of the tensorands.* Write `A_λ = R[x]/((x − λ)^{N_λ})`; the image of
+  `g_λ(x)` in `A_λ` is `∏_{μ≠λ} (x − μ)^{N_μ}`, a unit, also written `g_λ`. Assume the *square-root
+  hypothesis*: each `g_λ` is a square in `A_λ`, and fix `h_λ ∈ A_λ` with `h_λ² = g_λ`. It holds for
+  coefficient systems over `ℂ`, and whenever `2` is a unit of `R` and `c_λ = ∏_{μ≠λ} (λ − μ)^{N_μ}`
+  is a square in `R`: then `g_λ = c_λ(1 + (x − λ)u)` in `A_λ`, and the binomial series of
+  `(1 + (x − λ)u)^{1/2}`, whose coefficients lie in `ℤ[1/2]`, terminates because `x − λ` is
+  nilpotent in `A_λ`. Under this hypothesis, prove that Foams' disk categories of rank `N_λ` over
+  `R` with polynomial `(x − λ)^{N_λ}` are isomorphic, compatibly with planar composition, to the
+  `λ`-colored part of Foams' disk categories over `(R, φ)`, by an isomorphism that is the identity
+  on webs and sends a generating foam of Foams §6 to the same foam with the `λ`-idempotent on every
+  facet, multiplied by a unit decoration, built from `h_λ^{±1}` on its facets, chosen to absorb the
+  weight above. The hypothesis cannot be dropped. For `1`-labelled webs the morphisms from the
+  empty web to the `λ`-colored circle, from that circle to the empty web, and between the two
+  matchings of four points are free of rank one over `A_λ` on the cup, the cap and the saddle, so
+  such an isomorphism multiplies them by `β`, `γ`, `α ∈ A_λ`; a birth followed by a saddle and a
+  saddle followed by a death are identities of an arc, so `αβ = αγ = 1`, and comparing decorated
+  spheres by the first target gives `βγ = g_λ`, so `g_λ = α^{−2}`. For `R = ℚ`, `P = x²(x − 2)`
+  and `λ = 0` the gaps are units and `g_λ = x − 2` is not a square in `ℚ[x]/(x²)`, since
+  `(a + bx)² = a² + 2abx` would need `a² = −2`.
+
+  The route proposed here, which is this roadmap's own. Composition in the disk categories glues
+  monochrome surfaces along the arcs and circles of the boundary webs, so for a foam `F` from `W`
+  to `W'` the exponent `χ(F_i(c)) − (χ(W_i(c)) + χ(W'_i(c)))/2`, with `W_i(c)` the part of the web
+  of the pigment `i`, is additive under vertical and planar composition and equals `χ(F_i(c))` for
+  closed foams. On a cup or a cap between `1`-labelled arcs it is `1` and on a saddle `−1`, so the
+  share of the weight carried by a generating foam is a half-integer power of `g_λ`, absorbed by
+  the decoration `h_λ` on a cup or a cap and `h_λ^{−1}` on a saddle; that such decorations exist for
+  the generating foams with seams and singular vertices is part of this target. The resulting
+  functor of prefoams preserves closed evaluations. It is onto the `λ`-colored part of each state
+  space modulo the kernel of evaluation: the state spaces are free, with perfect pairings and
+  explicit dual bases, also after specialization (Foams §§2.8, 2.10), so the images of a basis of a
+  rank-`N_λ` state space and of its dual basis pair to the identity matrix and span a free direct
+  summand of the `λ`-colored part; that part is a direct summand of a free module, the base change
+  of its counterpart over `A`, and its rank, computed over the fraction field of `A`, where `P_N` is
+  split separable, is the number of colorings of the web by subsets of `G_λ` (§5.1), which is the
+  rank of the rank-`N_λ` state space. The complement is projective of rank `0`, hence zero. A
+  rank-`N_λ` foam that pairs to zero with every test foam therefore has an image that pairs to zero
+  with every test foam carrying the `λ`-idempotent, which span, so the functor descends to the
+  evaluated categories; it is faithful because it preserves the pairings and full by the spanning.
+  The change of variable `x ↦ x + λ` of §1.2 then identifies the source with the undeformed theory
+  `(R, x^{N_λ})`, as Robert–Wagner's Lemma 4.4 does over `ℂ` for a single root.
 
 With these targets the tensor product decomposition is stated over every coefficient system split
-with unit gaps. For split separable `P` every `N_λ` is `1`,
-each colored web has endomorphism algebra `R` (§5.1), and no identification of foam categories is
-needed.
+with unit gaps that satisfies the square-root hypothesis. Without it this roadmap claims nothing:
+whether the decomposition holds by a comparison of complexes rather than of categories is a further
+question. For split separable `P` every `N_λ` is `1`, each colored web has endomorphism algebra `R`
+(§5.1), and no identification of foam categories is needed.
 
-*Needs:* §§1.2, 1.5, 3.1, 5.1; Foams §§1.1–1.2, 6.5.
+*Needs:* §§1.2, 1.5, 3.1, 5.1; Foams §§1.1–1.2, 2.8, 2.10, 6.5.
 
 **Checks.**
 - A `1`-labelled positive crossing with both strands colored `λ` gives the colored oriented
@@ -710,8 +743,9 @@ unit `R` in bidegree `(0, 0)`. The cochain shift is computed on the original col
 `L`, crossings between components that some factor deletes included. When `R` is a field, the Künneth theorem
 identifies each summand with `⨂_λ KhR_{N_λ}(L_λ; R)` (Rose–Wedrich, Theorem 1 and the examples
 after it; Lewark–Lobb, *New quantum obstructions*, Theorem 3.11, for knots). The sources work over
-`ℂ`; the statement here is over every coefficient system that splits with unit gaps, and for a
-repeated root it rests on the targets of §5.2 that are this roadmap's own.
+`ℂ`; the statement here is over every coefficient system that splits with unit gaps and, if some
+root is repeated, satisfies the square-root hypothesis of §5.2, and for a repeated root it rests on
+the targets of §5.2 that are this roadmap's own.
 
 Deduce the *generalized Lee theorem* for split separable `P`: `KhR_N(L; φ)` is free over `R` with a
 basis `[v_c]` indexed by the colorings `c` assigning to each component `K_i` an `a_i`-element subset
@@ -895,8 +929,8 @@ colored tangle diagrams, colored tangle complexes and their homology over `Λ_N`
 specialization, with their Euler characteristic (Layer 2); their invariance up to homotopy, fork
 slides and the fork-compatible normalization of crossing complexes with its conversion to the
 normalization of §2.2 (Layer 3); symmetries, connected sums and reduced homology (Layer 4); idempotent colorings, the splitting
-of complexes, the split deformation theorem
-and the generalized Lee theorem with the behaviour of
+of complexes, the split deformation theorem (for a repeated root, under the square-root
+hypothesis of §5.2) and the generalized Lee theorem with the behaviour of
 its generators under Reidemeister moves (Layer 5); the quantum filtration, the Lee–Gornik spectral
 sequence, reduced theories and generic deformations (Layer 6); and the filtration degrees `j_r` of
 knots with their mirror symmetry, and the reduced, colored and sloped filtration invariants
@@ -1026,12 +1060,13 @@ three- and four-term cancellations.
 ### From Foams
 
 Conventions (the equivariant ring, normalization `σ = 1`, foam degree and shifts); §§0.7–0.8
-(gl(N) labelling instances, Frobenius reconstruction and transport); §2.1 (state spaces); §§2.2–2.3 (zero-label erasure,
+(gl(N) labelling instances, Frobenius reconstruction and transport); §§1.1–1.2 (the Robert–Wagner
+coloring formula and its unit normalization, for §5.2); §2.1 (state spaces); §§2.2–2.3 (zero-label erasure,
 vanishing above the rank); §§2.6–2.8 (local relations, planar reduction, integral freeness); §2.10
 (reconstruction, tensor products and specialization); §2.11 (the circle algebras `A_(a,N)` with
 Schur bases, traces, Frobenius maps and coefficient change); Layer 3 (formal shifts); §4.1 (the
 gl(N) foam monoidal 2-category); §5.1 (spatial duality); §§6.1–6.2 (elementary foams, zip and unzip, merge–split
-adjunctions); §§7.1–7.3 (canopolis, planar operations and disk categories).
+adjunctions); §6.5 (relations as the kernel of compilation, for §5.2); §§7.1–7.3 (canopolis, planar operations and disk categories).
 
 ### From KhovanovHomology
 
@@ -1113,7 +1148,7 @@ the symmetric polynomials, for the `U(1)ᴺ`-equivariant ring of §1.1).
 - D. E. V. Rose, P. Wedrich, *Deformations of colored sl(N) link homologies via foams*, Geom.
   Topol. 20 (2016), 3431–3517, cited in the numbering of arXiv:1501.02567v1: Theorems 1, 2 (§1.1)
   and the examples after Theorem 1, Theorem 13 (§3.3), Proposition 20 (§3.4), Lemmas 60, 61 (§5.1),
-  Remark 63 and Theorem 65 (§5.2), Proposition 68 (§5.3).
+  Remark 63 and Theorem 65 (§5.2), Definition 66, Lemma 67 and Proposition 68 (§5.3).
 - J. Sussan, *Category O and sl(k) link invariants*, arXiv:math/0701045.
 - B. Webster, *Knot invariants and higher representation theory*, Mem. Amer. Math. Soc. 250 (2017),
   no. 1191, cited in the numbering of arXiv:1309.3796v3: Theorems A.1, A.2.
