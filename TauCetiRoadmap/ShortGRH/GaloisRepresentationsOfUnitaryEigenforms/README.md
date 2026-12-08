@@ -73,7 +73,8 @@ for cuspidal types, the trace formula on definite forms and the Galois represent
 PEL models; on IdelicReciprocityCountsAndCyclotomicClassGroups for places of a fixed algebraic closure, local Artin maps,
 Hecke characters and their `ℓ`-adic avatars; on IntegralRepresentationsOfGeneralLinearGroups for Schur matrices, Green's
 characters, Shintani lifting and Iwahori-level Hecke operators; on WeilRepresentationsOnBanachSpacesOfData for Weil data,
-the Hecke operators at split places and theta lifts; and, for the theta lift of 7.1, also on
+the Hecke operators at split places and theta lifts; on ProfiniteCohomology and SelmerIwasawaCohomology for continuous
+Galois cohomology, Selmer groups and Selmer complexes (Layer 9); and, for the theta lift of 7.1, also on
 SiegelWeilAndRallisFormulasOnUnitaryGroups and HolomorphicDiscreteSeriesOfUnitaryGroups. Its results are used by
 CongruencesOfTwistedThetaLifts and SelmerBoundsForAnticyclotomicTwists; its Hilbert 90 statements (5.2, 5.3) are used
 across the background.
@@ -94,9 +95,9 @@ the congruences that change the weight. Layer 4 gives the criterion on free weig
 cuspidal types and multiplicity-free sums. Layer 5 is base change of prime degree between definite unitary groups.
 Layer 6 constructs the representations in odd rank, and from those of rank one the local behaviour of the `ℓ`-adic
 avatars of algebraic Hecke characters; Layer 7 constructs the representations in every rank. Layer 8 is local–global
-compatibility at split places. Layer 9 holds the Taylor–Wiles operators and the Selmer modules of cocycles.
-Layer 10 compares the objects of the route with the standard ones and states the results of Layers 5 and 7–9 in
-standard terms.
+compatibility at split places. Layer 9 holds the Taylor–Wiles operators and the Selmer groups, with their local
+conditions, that the lower bound uses. Layer 10 compares the objects of the route with the standard ones and states
+the results of Layers 5 and 7–9 in standard terms.
 
 ## Conventions and notation
 
@@ -108,7 +109,7 @@ PadicPeriodRings §7.3, pulled back along each local datum as in CrystallineRepr
 potentially crystalline means this holds over one finite extension of the local base. These predicates apply
 directly to `ℚ̄_ℓ`-representations without finite `ℚ_ℓ`-dimension, continuity or a chosen coefficient-field model
 as definitional hypotheses. Their equivalence with the route's `B_max` conditions is
-CrystallineRepresentationsAndKisinModules §7.2(g), including the potential criterion for finite-dimensional
+CrystallineRepresentationsAndKisinModules §3.1 (a), including the potential criterion for finite-dimensional
 `ℚ̄_ℓ`-representations. Hodge–Tate jumps, Weil pairs and the linearised Frobenius on periods are those of
 CrystallineRepresentationsAndKisinModules §3.1; places of
 `Ω`, decomposition and inertia groups, local Artin maps at places of `Ω`, algebraic Hecke characters, characters of
@@ -127,7 +128,7 @@ CrystallineRepresentationsAndKisinModules §3.1; places of
 | Frobenius datum | a triple `(w, A, s)`: `q_w` prime, `A` over `w`, `s` a geometric Frobenius at `A` of norm `q_w` |
 | `ℓ`, `ℚ̄_ℓ`, `ℂ_ℓ`, `ι` | a prime, an algebraic closure of `ℚ_ℓ`, its completion, a fixed field isomorphism `ι : ℂ ≃ ℚ̄_ℓ` |
 | `ℓ`-adic representation | a homomorphism `r : G_E → GL_n(ℚ̄_ℓ)`; continuity is stated separately |
-| semisimple | over a field `k`, `r : G → GL_n(k)` is semisimple if every `x` in the `k`-span of `r(G)` with `tr(x·r(g)) = 0` for all `g` is `0` (non-degeneracy of the trace form); in characteristic `0` this is the usual notion, `kⁿ` a direct sum of irreducible representations (10.1) |
+| semisimple | over a field `k`, `r : G → GL_n(k)` is semisimple if `kⁿ` is a semisimple representation of `G`: every subrepresentation has a complement (Mathlib `Representation.IsSemisimpleRepresentation`), so that `kⁿ` is a direct sum of irreducible subrepresentations; in characteristic `0` this holds exactly when the trace form is non-degenerate on the `k`-span of `r(G)`, every `x` in that span with `tr(x·r(g)) = 0` for all `g` being `0` (2.1 (f), (g)), the form in which [ShortProof] states semisimplicity |
 | `𝔸_f`, `Ô` | the finite adeles and the completed integers of `E` |
 | `G_f(n)`, `K₀`, `U(n)(E)` | as in AdelicUnitaryGroupsAndAlgebraicModularForms §3.1: the finite adelic points `{g ∈ GL_n(𝔸_f) : ḡᵀg = 1}` of the unitary group of the standard definite hermitian form `x₁x̄₁ + ⋯ + xₙx̄ₙ`; `K₀ = G_f(n) ∩ GL_n(Ô)`; the rational points |
 | `ι_w`, `K_w` | for split `w`, the embedding `GL_n(E_w) → G_f(n)` of AdelicUnitaryGroupsAndAlgebraicModularForms §3.1 (component `g` at `w`, the component forced by unitarity at `w̄`, `1` elsewhere); for any finite `w`, split or not, `K_w` the elements of `K₀` supported at `w` and `w̄`, and `f` is *spherical at `w`* if `K_w` fixes it, as in WeilRepresentationsOnBanachSpacesOfData §9.2 |
@@ -203,7 +204,10 @@ most Frobenii at `g` is a proper filter.
 
 **In standard terms.** By (b), a property of all but finitely many places holds for most Frobenius data; the converse
 fails (10.2 (c)). 10.2 compares attachment along this filter with the usual attachment at all but finitely many
-places.
+places. The cofinite filter of places does not take the place of this one: in 4.1 a monic polynomial of degree `n` that
+kills `r(s)` is forced to be the characteristic polynomial of `r(s)` only where `r(s)` is non-derogatory, an open
+condition on `s` that need not hold at all but finitely many places, and the representations glued in 6.4 (c) are
+compared with `P_w` at sets of places that depend on `T`.
 
 *Needs:* `ArithmeticGaloisRepresentations §5.1` (Chebotarev's density theorem); Tau Ceti
 `NumberField.Chebotarev.infinite_frobeniusPrimeSet_inter_setOf_inertiaDeg_eq_one` (existence form);
@@ -309,6 +313,10 @@ Let `P = (P_w)` be a system of complex polynomials indexed by the finite places 
   attached to `P` is compatible with `f` in rank `N` at every place of `Ω` over `w`. When `N = n` it is written
   `SphCompat(E, n, w)`.
 
+Attachment at almost all places (10.2) does not take the place of this notion: the limit of 6.3 (a) bounds the
+coefficients of `det(X − R(s)) − ι(P_w)` by `η` on a member of the filter that depends on `η`, and 6.4 (a), (c)
+compare representations of open subgroups `N ⊆ G_E`, through `j`, with the polynomials `P_w` of `E`.
+
 **In standard terms.** A representation attached to `P` in the usual sense, at almost all places (10.2: trivial on
 inertia, with characteristic polynomial `ι(P_w)` at geometric Frobenius, at all but finitely many places of prime
 norm), is attached to `P` in the sense above, and when one exists the representations attached to `P` in the sense
@@ -354,21 +362,31 @@ avatars).
 
 ## Layer 2: Semisimple representations, lattices, pseudocharacters and limits of traces
 
-Semisimplicity is non-degeneracy of the trace form on the span of the image, over an algebraically closed field of
-characteristic `0`. This layer gives the conjugacy, continuity and cancellation statements, lattices, a weak form of the
-pseudocharacter theorem, and the passage of traces to the limit that the weight congruences of Layer 3 require.
+Over a field of characteristic `0`, semisimplicity is non-degeneracy of the trace form on the span of the image
+(2.1 (f), (g)), the form in which [ShortProof] states and uses it. This layer gives the conjugacy, continuity and
+cancellation statements, lattices, a weak form of the pseudocharacter theorem, and the passage of traces to the limit
+that the weight congruences of Layer 3 require.
 
 ### 2.1 Semisimple representations: conjugacy, continuity, twists and cancellation
 
 *Origin:* adapted from the published theory of semisimple representations in characteristic zero (Wedderburn–Artin,
-Clifford, Brauer–Nesbitt): here semisimplicity is non-degeneracy of the trace form, and the cancellation of two
-families of characters with no common member is added.
+Clifford, Brauer–Nesbitt): here semisimplicity is read through the non-degeneracy of the trace form ((f), (g)), and
+the cancellation of two families of characters with no common member is added.
 
 *Method of the formal proof:* the Wedderburn–Artin theorem for maps whose span is semiprime writes the representation
 through a product of matrix algebras; Clifford's theorem handles a normal subgroup; an intertwiner is built from the
 matrix units; continuity follows because the entries of `r(g)` are linear functionals of the traces of `r(gh)`; for
 cancellation, the virtual character takes natural values on the primitive idempotents of a common Wedderburn
 decomposition, so it is a character.
+
+*Proof route* of (f), (g), not part of the formal proof, which defines semisimplicity by the trace form:
+(f) an element `x` of the Jacobson radical of `A` makes every `xa`, `a ∈ A`, nilpotent, so `tr(xa) = 0` and `x = 0`;
+a finite-dimensional algebra with zero radical is semisimple, and so is every module over it, `kⁿ` among them. (g) the
+radical of `A` acts by zero on every simple module, so a faithful semisimple module makes `A` semisimple; in
+characteristic `0` it stays semisimple after extension of scalars to an algebraic closure `k̄`, where
+`A ⊗ k̄ ≅ Π_i M_{d_i}(k̄)` acts on `k̄ⁿ ≅ ⊕_i (k̄^{d_i})^{m_i}` with every `m_i ≥ 1`, so that
+`tr(xy) = Σ_i m_i·tr(x_iy_i)`; this form is non-degenerate, because the trace form of a matrix algebra is and every
+`m_i` is invertible in `k̄`, and non-degeneracy over `k̄` gives it over `k` (the Gram determinant on a basis of `A`).
 
 Let `k` be an algebraically closed field of characteristic `0`, `G` a group, and `r : G → GL_n(k)` semisimple.
 (a) For a homomorphism `f : H → G` with normal image, `r ∘ f` is semisimple.
@@ -381,10 +399,17 @@ representations with equal traces are conjugate.
 (e) Let `r_0, r_1 : G → GL_{n+t}(k)` be semisimple and `ψ_{i,1}, …, ψ_{i,t} : G → k^×` characters (`i = 0, 1`) with
 `ψ_{0,l} ≠ ψ_{1,l′}` for all `l, l′`. If `tr r_i − Σ_l ψ_{i,l}` is the same function `T` for `i = 0, 1`, then `T = tr s`
 for a semisimple `s : G → GL_n(k)`.
+(f) Let `k` be any field, `r : G → GL_n(k)` a homomorphism and `A` the `k`-span of `r(G)`. If the trace form
+`(x, y) ↦ tr(xy)` is non-degenerate on `A`, then `A` is a semisimple algebra and `r` is semisimple.
+(g) In (f), if `k` has characteristic `0`, `r` is semisimple exactly when the trace form is non-degenerate on `A`.
 
-The library has the uniqueness half of (b) for semisimple representations in Mathlib's sense, over any field of
-characteristic `0`: `Representation.nonempty_equiv_of_character_eq_of_isSemisimpleRepresentation`; using it needs the
-equivalence of semisimplicity with the non-degeneracy of the trace form.
+The library has the uniqueness half of (b) over every field of characteristic `0`, for finite-dimensional semisimple
+representations of a monoid with the same character:
+`Representation.nonempty_equiv_of_character_eq_of_isSemisimpleRepresentation`. It has the analogue of (f), (g) for the
+regular trace form of a finite-dimensional algebra, `TauCeti.isSemisimpleRing_of_nondegenerate_regularTraceForm` and, in
+characteristic `0`, `TauCeti.isSemisimpleRing_iff_nondegenerate_regularTraceForm`; Mathlib's
+`Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule` relates the semisimplicity of the
+Conventions to that of `kⁿ` as a module over the group algebra.
 
 *Needs:* none.
 
@@ -441,9 +466,18 @@ Let `k` be an algebraically closed field of characteristic `0`, `G` a group and 
 every polynomial `B` in variables indexed by `G` that vanishes at `(tr x(g))_{g∈G}` for every homomorphism
 `x : G → GL_n(k)` also vanishes at `(T(g))_{g∈G}`. Then `T = tr r` for a semisimple `r : G → GL_n(k)`.
 
-The hypothesis implies the pseudocharacter identities of dimension `n`, so the semisimple reconstruction of
-`IntegralHeckeAndGaloisDeterminants §1.2`, with the identification of determinants and pseudocharacters over
-`ℚ`-algebras of its §0.5, also gives the statement.
+**In standard terms.** The statement is also a consequence of the semisimple reconstruction of field determinants,
+IntegralHeckeAndGaloisDeterminants §1.2, with its §§0.2, 0.5: for `n = 0` the polynomial `X_g` vanishes at the traces of
+the representations of rank `0`, so `T = 0`, the trace of the representation of rank `0`. Let `n ≥ 1` and extend `T`
+linearly to `k[G]`. The polynomials `X_1 − n`, `X_{gh} − X_{hg}` and, for `g_1, …, g_{n+1} ∈ G`,
+`Σ_{σ∈S_{n+1}} sgn(σ) Π X_{g_{j_1}⋯g_{j_s}}`, the product over the cycles `(j_1 … j_s)` of `σ`, vanish at the traces of
+every homomorphism `x : G → GL_n(k)`, whose linear extension to `k[G]` is an algebra map to `M_n(k)` and has an
+`n`-dimensional pseudocharacter as trace (IntegralHeckeAndGaloisDeterminants §0.2, *Pseudocharacters*). So they vanish
+at `T`, and, the identities being multilinear, `T` is an `n`-dimensional `k`-valued pseudocharacter on `k[G]`. As `k` is
+a `ℚ`-algebra, `T` is the trace of an `n`-dimensional determinant `D` on `k[G]` (§0.5 there, *Over ℚ-algebras
+determinants are pseudocharacters*); as `k` is algebraically closed, `D = det ∘ ρ` for an algebra map
+`ρ : k[G] → M_n(k)` that makes `kⁿ` a semisimple `k[G]`-module (§1.2 there, *Semisimple reconstruction of field
+determinants*). Then `r = ρ|_G` takes values in `GL_n(k)`, is semisimple, and has trace `T`, the trace of `D = det ∘ ρ`.
 
 *Needs:* 2.1.
 
@@ -697,12 +731,55 @@ stabilisation. Hilbert 90 in several forms supplies the local and global descent
 
 ### 5.1 Steps, twisted norms, tame actions, matching pairs and weak base change
 
-*Origin:* definitions and conventions.
+*Origin:* definitions and conventions; (a) is this roadmap's own formulation: the equivalence of the definition of
+`ℤ`-adically profinite rings with the condition on limits along an ultrafilter by which [ShortProof] defines them; (b)
+is particular to this proof, which proves it for that condition: the properties of these rings that 5.2, 5.3 and 5.7
+use.
 
 *Method of the formal proof:* the definitions avoid orbital integrals and stabilisation: an element of twisted norm
 `γ` is produced as `z(γ)z(γ)^{*−1}`, inside the algebra generated by `γ`, from a polynomial `z` attached to the
 characteristic polynomial of `γ`, and matching compares `f` at `γ` with `φ` at such elements; an idempotent finite
-adele `u` records the places at which this is required.
+adele `u` records the places at which this is required. `ℤ`-adically profinite rings are defined in the formal proof
+by the condition of (a) for a fixed non-principal ultrafilter, and limits along it carry solutions of equations from
+the finite quotients to the ring.
+
+*Proof route* of (a), (b) and of the two descriptions that follow the definition of `ℤ`-adically profinite rings.
+The formal proof defines these rings by the condition of (a) and proves, for that condition, the finiteness of the
+`R/MR`, the properties of the limit in (a), and the case of (b) stated after (b); the equivalence of (a) and the two
+descriptions are not part of it. *Topology:* the `ℤ`-adic topology of `R` is the one induced by the map
+`R → lim_M R/MR`, each `R/MR` being discrete; when the `R/MR` are finite the limit is compact and Hausdorff, and a
+bijection onto it is a homeomorphism. Conversely, in a compact Hausdorff `R` the open subgroups `MR` have finite
+index and intersection `0`, and the classes of a compatible family are closed cosets with the finite intersection
+property, the class modulo `M₁⋯M_kR` lying in those modulo `M₁R`, …, `M_kR`; so they have a common point.
+*Product:* `R/MR` is the product of the `R/p^kR` over the prime powers `p^k` that exactly divide `M`, so
+`lim_M R/MR = Π_p R_p`, and `p` is invertible in `R_q` for every prime `q ≠ p`. If `R → Π_p R_p` is bijective, then
+`R/p^kR = R_p/p^kR_p`, so `R_p` is `p`-adically complete and separated; if moreover `R/pR` is finite, lifts of
+generators of `R_p/pR_p` generate `R_p` over `ℤ_p` by successive approximation. Conversely, if `R → Π_p R_p` is
+bijective and each `R_p` is finitely generated over `ℤ_p`, then `R/MR = Π_{p | M} R_p/MR_p` is finite. *Examples:*
+a finite ring `R` is killed by some `M₀ ≥ 1`, and `R/MR = R` for the `M` divisible by `M₀`; `ℤ_p/Mℤ_p = ℤ/p^kℤ` for
+the power `p^k` that exactly divides `M`; for the completed integers `Ô` of a number field `E`, `Ô/MÔ ≅ 𝒪_E/M𝒪_E`
+(AdelicUnitaryGroupsAndAlgebraicModularForms §2.4 (e)), and `Ô = Π_w 𝒪_w` is the limit of these quotients, each `𝒪_w`
+being complete; a ring of characteristic `c > 0` has `R/cR = R`; `Mℚ = ℚ` for every `M ≥ 1`; and the compatible
+family of the classes that are `1` modulo the powers of `2` and `0` modulo the odd integers comes from no integer, an
+integer divisible by every odd integer being `0`.
+(a) The limits along `𝒰` of the constant sequence `0` are the elements of `⋂ MR`, and two limits of one sequence
+agree modulo every `MR`, as two sets of `𝒰` meet. Let every `R/MR` be finite and `R → lim_M R/MR` surjective. For
+a sequence `(x_N)` and each `M`, exactly one class of `R/MR` contains `x_N` for all `N` in a set of `𝒰`; these
+classes are compatible, so they are the classes of one `L`, which is a limit along `𝒰`. Conversely, let `𝒰` be
+non-principal and let every sequence have a limit along `𝒰`. A compatible family `(c_M)` is the family of classes
+of a limit of a sequence `(x_N)` with `x_N` in the class `c_{N!}`, since `M | N!` for `N ≥ M` and the cofinite sets
+belong to `𝒰`; and an infinite `R/MR` contains a sequence of pairwise distinct classes, which has no limit, as no
+finite set belongs to `𝒰`. For the principal ultrafilter at `N₀`, `x_{N₀}` is a limit of `(x_N)`. The properties
+of the limit hold because the `MR` are ideals with `σ(MR) ⊆ MR` for every ring endomorphism `σ`, and because a
+sequence `(x_N)` with `x_N ∈ N!·R` has limit `0`.
+(b) `M(R × R′) = MR × MR′`, and a ring free of rank `n` over `R` is `R^n` as an abelian group, with
+`M·R^n = (MR)^n`. For a subring `S` with an additive retraction `r : R → S`, `MS = S ∩ MR` (if `Mx ∈ S` then
+`Mx = r(Mx) = M·r(x)`); so `S/MS` embeds in `R/MR`, `⋂ MS = 0`, and `r` carries an element of `R` with given classes
+modulo the `MR` to an element of `S` with the same classes modulo the `MS`. For the fixed points of `σ`, the map
+`r(x) = Σ_{i<p} σ^i(ex)` takes fixed values and is the identity on fixed elements. For the last statement, lift a
+solution modulo `N!·R` to `R` for each `N` and take the limits along a non-principal ultrafilter: by (a) they
+satisfy every equation of the system. Equivalently, the solutions in the `R/MR`, which exist as `M | M!`, form an
+inverse system of nonempty finite sets, whose limit is nonempty.
 
 - A *step* `E′/E` with character `μ`: `E` is a CM field containing a primitive `5040`-th root of unity, `E′` is a CM field
   Galois over `E` of prime degree `p`, some integer of `E′` has trace `1` to `E`, and `μ` is a character of the finite
@@ -718,12 +795,20 @@ adele `u` records the places at which this is required.
 - A ring endomorphism `σ` of a commutative ring `R` is *tame at level* `m ∈ R`, with exponent `p`, if `σ(m) = m`, some `e`
   has `Σ_{i<p} σ^i(e) ≡ 1 mod m`, `σ^p = 1` with `p > 0`, and for `0 < i < p` every prime ideal modulo which `σ^i` is the
   identity contains `m`.
-- `R` is *`ℤ`-adically profinite* if every sequence `(x_N)` in `R` has exactly one `L` such that for every `M ≠ 0` in
-  `ℕ`, `M` divides `x_N − L` for all `N` in a set of a fixed non-principal ultrafilter on `ℕ`. [ShortProof] calls
-  such rings profinite (`New.IsProfiniteRing`). The ring `Ô` is `ℤ`-adically profinite. By 10.8 `R` is `ℤ`-adically
-  profinite exactly when every `R/MR` with `M ≥ 1` is finite and `R` is their inverse limit. In the literature a
-  profinite ring is any inverse limit of finite rings, which is wider: `𝔽_p⟦t⟧` is profinite and not `ℤ`-adically
-  profinite (10.8). The route uses the definition with the ultrafilter.
+- A commutative ring `R` is *`ℤ`-adically profinite* if every quotient `R/MR` with `M ≥ 1` is finite and the
+  canonical map from `R` to the inverse limit of the rings `R/MR`, over the positive integers ordered by
+  divisibility, is bijective: `⋂_{M ≥ 1} MR = 0`, and every family of classes `c_M ∈ R/MR` with `c_{M′} ↦ c_M`
+  whenever `M | M′` is the family of classes of one element of `R`. Equivalently, `R` is compact and Hausdorff in
+  its *`ℤ`-adic topology*, in which the ideals `MR` form a base of neighbourhoods of `0`; equivalently, the
+  canonical map from `R` to the product over the primes `p` of the rings `R_p = lim_k R/p^kR` is bijective and each
+  `R_p` is finitely generated as a `ℤ_p`-module. The condition involves only the additive group of `R`, and every
+  ring endomorphism of `R` is continuous for the `ℤ`-adic topology. Finite rings, `ℤ_p` and the ring `Ô` of
+  completed integers of a number field are `ℤ`-adically profinite; a ring of positive characteristic is
+  `ℤ`-adically profinite exactly when it is finite; `ℤ` is not `ℤ`-adically profinite (the map to the limit is not
+  surjective), nor is `ℚ` (it is not injective). In the literature a profinite ring is any inverse limit of finite
+  rings: a `ℤ`-adically profinite ring is profinite, while `𝔽_p⟦t⟧` is profinite and not `ℤ`-adically profinite,
+  `R/pR = R` being infinite. (a) is the form of the condition in which [ShortProof] states and uses it; (b) gives
+  the properties of these rings that 5.2, 5.3 and 5.7 use.
 - Let `R` be a commutative ring with involution `*`, `σ` an endomorphism commuting with `*`, `u ∈ R` (in use the
   idempotent of a set of places), `D ≤ R^×` and `P ∈ R[X]`. A polynomial `z ∈ R[X]` is a *norm root* for `P` (with `u`, `D`)
   if `(1 − u)z = (1 − u)`, and for every unitary `γ` with characteristic polynomial `P`: `det z(A) ∈ D` for every square
@@ -750,6 +835,26 @@ adele `u` records the places at which this is required.
   integral elements above `Z` whose cocycles split above `Z`, such that `(F_j ∘ r, F′_j ∘ r′)` match above `Z` at level `K`
   for the indices `j` in a given set.
 
+(a) Let `R` be a commutative ring and `𝒰` an ultrafilter on `ℕ`. An element `L` of `R` is a *limit along `𝒰`* of a
+sequence `(x_N)` in `R` if, for every `M ≥ 1`, the set of the `N` with `x_N − L ∈ MR` belongs to `𝒰`. No sequence
+in `R` has two limits along `𝒰` exactly when `⋂_{M ≥ 1} MR = 0`. If `𝒰` is non-principal, every sequence in `R` has
+a limit along `𝒰` exactly when every `R/MR` is finite and the map `R → lim_M R/MR` is surjective. Hence, for one
+(equivalently every) non-principal ultrafilter `𝒰` on `ℕ`, `R` is `ℤ`-adically profinite exactly when every
+sequence in `R` has exactly one limit along `𝒰`. For a principal ultrafilter every sequence in every ring has a
+limit, and the condition of exactly one limit is only `⋂ MR = 0`, which `ℤ` satisfies. For `ℤ`-adically profinite
+`R` and non-principal `𝒰`, the limit along `𝒰` is a ring homomorphism from the ring of sequences in `R` to `R`; it is
+the identity on constant sequences, commutes with every ring endomorphism of `R` applied term by term, and takes
+the same value on two sequences `(x_N)`, `(y_N)` with `x_N − y_N ∈ N!·R` for all `N`.
+(b) A finite product of `ℤ`-adically profinite rings is `ℤ`-adically profinite. Let `R` be `ℤ`-adically profinite.
+Then so are a commutative ring that is free of finite rank as an `R`-module, such as `R[X]/Q` for a monic `Q`, and a
+subring of `R` that is a direct summand of `R` as an abelian group, such as the ring of fixed points of a ring
+endomorphism `σ` with `σ^p = 1`, `p ≥ 1`, for which some `e` has `Σ_{i<p} σ^i(e) = 1`. A ring endomorphism `σ` of
+`R` induces an endomorphism of every `R/MR`; if a system of polynomial equations over `R` in finitely many unknowns
+`t_j` and their images `σ^i(t_j)` has a solution in `R/N!·R` for every `N ≥ 1`, it has a solution in `R`.
+[ShortProof] proves the case of (b), for the condition of (a), in which the ring is `R^n` as an abelian group, an
+additive retract of `R` or the fixed ring of an endomorphism tame at level `0`; in place of the last statement it
+gives an `R`-algebra homomorphism from the product of the `R/N!·R` to `R` that commutes with `σ`.
+
 Here *weak base change* is a relation between forms on the definite unitary groups over `E` and over `E′`, and
 *matching* is the pointwise condition above; in the literature weak base change names a lift to `GL_n` compatible with
 the local base change at almost all places (`EndoscopicTransferAndUnitaryTraceComparison §6.29`), and matching an
@@ -758,11 +863,15 @@ identity of twisted and stable orbital integrals (`EndoscopicTransferAndUnitaryT
 **In standard terms.** Let `f` have a nonzero component in an automorphic representation whose weak base change to
 `GL_n` is an isobaric sum of cuspidal representations. An automorphic representation over `E′` whose weak base change
 to `GL_n` is the cyclic base change of that one, and which is spherical at the places not split over `E′⁺` above the
-step-unramified places where `f` is spherical, contains a weak base change of `f` in the sense above (10.6).
+step-unramified places where `f` is spherical, contains a weak base change of `f` in the sense above (10.6). For a
+cuspidal cyclic base change, 10.6 (b) gives this descent, with a weak base change off a finite set of places that it
+does not control; 6.4 (d) applies 5.9 off `∅` to every form of odd rank, among them the theta lifts of 7.3, whose base
+change to the general linear group is not cuspidal, and 5.10 (c), 5.11 (b) prescribe the data at a given place.
 
-*Needs:* AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 3.1 (operators of functions; `G_f(n)`, levels).
+*Needs:* AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 2.1, 2.4, 3.1 (operators of functions; `Ô`; the
+quotients `Ô/IÔ`; `G_f(n)`, levels).
 
-[ShortProof], `Lib/GaloisRep/BaseChange/Defs` (`New.twistedNorm`, `New.IsTameAtLevel`, `New.IsProfiniteRing`, `New.IsRootQuotient`, `New.IsNormRoot`, `New.IsMatchingPair`, `New.CocyclesSplit`, `New.baseChangeGf`, `New.galoisGf`), with `Lib/GaloisRep/BaseChange/CommutingHeckeFamilies` (`New.IsStep`, `New.CMTypeOver`, `New.IsMatched`, `New.IsMatchingPairAbove`, `New.IsLocalRetraction`), `Lib/GaloisRep/BaseChange/CongruenceLevelMatching` (`New.IsStepUnramifiedAt`), `Lib/GaloisRep/BaseChange/PrimeDegreeTransfer` (`New.IsWeakBaseChange`, `New.IsLocalMatching`) and `Lib/GaloisRep/BaseChange/TwistedTraceIdentity` (`New.Weight.baseChange`)
+[ShortProof], `Lib/GaloisRep/BaseChange/Defs` (`New.twistedNorm`, `New.IsTameAtLevel`, `New.IsProfiniteRing`, `New.IsRootQuotient`, `New.IsNormRoot`, `New.IsMatchingPair`, `New.CocyclesSplit`, `New.baseChangeGf`, `New.galoisGf`), with `Lib/GaloisRep/BaseChange/CommutingHeckeFamilies` (`New.IsStep`, `New.CMTypeOver`, `New.IsMatched`, `New.IsMatchingPairAbove`, `New.IsLocalRetraction`), `Lib/GaloisRep/BaseChange/CongruenceLevelMatching` (`New.IsStepUnramifiedAt`), `Lib/GaloisRep/Hilbert90/TameActions` (`New.isProfiniteRing_intAdeles`, `New.IsProfiniteRing.of_retract`, `New.IsProfiniteRing.of_addEquiv_pi`, `New.IsProfiniteRing.eqLocus`, `New.IsProfiniteRing.exists_algHom_semiconj`, `New.IsProfiniteRing.finite_quotient_natCast`), `Lib/GaloisRep/BaseChange/PrimeDegreeTransfer` (`New.IsWeakBaseChange`, `New.IsLocalMatching`) and `Lib/GaloisRep/BaseChange/TwistedTraceIdentity` (`New.Weight.baseChange`)
 
 ### 5.2 Hilbert 90 for `GL_n` and for units under tame actions
 
@@ -773,11 +882,12 @@ simple Shimura varieties* (2013), Lemma 2.2: here the group is generated by one 
 is only tame at a level `m` (5.1), the commutative ring is Artinian, finite or `ℤ`-adically profinite, and every
 element involved is congruent to `1` modulo `m`.
 
-*Method of the formal proof:* a `ℤ`-adically profinite ring is reduced to the finite rings `R/N!R`, which are
-Artinian, by limits along the ultrafilter of 5.1. For Artinian `R`, `k` in (a) is an invertible matrix among the fixed
-points of the `σ`-semilinear map `v ↦ c·σ(v)` that are congruent to `1` modulo `m`, found by an extremal choice: of
-these, one whose determinant lies in the fewest maximal ideals lies in none, as a correction at one of them would give
-a better choice. For finite `R`, (c) is a count, with (b) describing the kernel of the norm on the units `≡ 1 mod m`.
+*Method of the formal proof:* a `ℤ`-adically profinite ring is reduced to the finite rings `R/N!·R`, which are
+Artinian and on which `σ` induces an endomorphism tame at the image of `m`, by limits along an ultrafilter
+(5.1 (a), (b)). For Artinian `R`, `k` in (a) is an invertible matrix among the fixed points of the `σ`-semilinear map
+`v ↦ c·σ(v)` that are congruent to `1` modulo `m`, found by an extremal choice: of these, one whose determinant lies
+in the fewest maximal ideals lies in none, as a correction at one of them would give a better choice.
+For finite `R`, (c) is a count, with (b) describing the kernel of the norm on the units `≡ 1 mod m`.
 
 Let `R` be a commutative ring and `σ` a ring endomorphism tame at level `m` with exponent `p`.
 (a) If `R` is Artinian or `ℤ`-adically profinite and `c ∈ GL_n(R)` has `c ≡ 1 mod m` and `N_σ(c) = 1` (`σ` on
@@ -798,7 +908,7 @@ the revision pinned here: the cyclic form as an equivalence, `TauCeti.exists_smu
 
 *Needs:* 5.1.
 
-[ShortProof], `Lib/GaloisRep/Hilbert90/TameActions` (`New.isTameAtLevel_gal`, `New.IsTameAtLevel.of_sq_eq_one_of_isUnit_sub`, `New.isProfiniteRing_intAdeles`, `New.IsTameAtLevel.exists_algHom_semiconj_quotientNatMap`, `New.IsTameAtLevel.hilbert90_gl`, `New.IsTameAtLevel.hilbert90_unit`, `New.IsTameAtLevel.exists_prod_range_pow_apply_eq`)
+[ShortProof], `Lib/GaloisRep/Hilbert90/TameActions` (`New.isTameAtLevel_gal`, `New.IsTameAtLevel.of_sq_eq_one_of_isUnit_sub`, `New.IsTameAtLevel.exists_algHom_semiconj_quotientNatMap`, `New.IsTameAtLevel.hilbert90_gl`, `New.IsTameAtLevel.hilbert90_unit`, `New.IsTameAtLevel.exists_prod_range_pow_apply_eq`)
 
 ### 5.3 Hilbert 90 for unitary groups over `ℤ`-adically profinite rings, and for finite ideles
 
@@ -806,11 +916,12 @@ the revision pinned here: the cyclic form as an equivalence, `TauCeti.exists_smu
 `ℤ`-adically profinite ring with involution and a tame endomorphism, with a congruence modulo `m`, and for the finite
 ideles of a number field and one automorphism.
 
-*Method of the formal proof:* (a) and (b): the hermitian matrix has a `τ`-fixed twisted square root that is a polynomial
-in it, obtained from `τ`-fixed units of `O[X]/Q` supplied by 5.2. (c): the solutions of `x = u·σ(x)` in the finite
-adeles are closed under the place-by-place choice of the coordinate of larger absolute value, which divides both; as
-Galois descent, from `Π σ^i(u) = 1`, writes `1` as an `L`-linear combination of finitely many solutions, a solution
-dividing all of these divides `1` and is the finite idele `c`.
+*Method of the formal proof:* (a) and (b): the hermitian matrix has a `τ`-fixed twisted square root that is a
+polynomial in it, obtained from `τ`-fixed units of `O[X]/Q` supplied by 5.2, which applies to the rings made from
+`O` by the operations of 5.1 (b). (c): the solutions of `x = u·σ(x)` in the finite adeles are closed under the
+place-by-place choice of the coordinate of larger absolute value, which divides both; as Galois descent, from
+`Π σ^i(u) = 1`, writes `1` as an `L`-linear combination of finitely many solutions, a solution dividing all of these
+divides `1` and is the finite idele `c`.
 
 Let `O` be a `ℤ`-adically profinite commutative ring with an involution `*`, and `τ` an endomorphism commuting with
 `*`, tame at level `0` with exponent `p`, fixing some `c` with `c − c*` a unit.
@@ -917,9 +1028,11 @@ some simple Shimura varieties* (2013), Proposition 2.1 (norms inverted inside `O
 functions of principal congruence levels of unitary groups over a `ℤ`-adically profinite ring with a tame action, and
 levels of base change below any open subgroup that are maximal at the step-unramified places.
 
-*Method of the formal proof:* a norm root congruent to `1` modulo the level is built inside `O[γ]` from 5.2 (c); Hilbert
-90 at the level (5.3 (b)) splits the cocycles; at the places that are not totally ramified the action is tame at every
-fixed level, and the totally ramified ones dividing a fixed integer are absorbed into the level.
+*Method of the formal proof:* a norm root congruent to `1` modulo the level is built inside `O[γ]` from
+5.2 (b) and (c), applied to `O[X]/Q` for a monic `Q` and to its `τ`-fixed ring, which are `ℤ`-adically profinite by
+5.1 (b); Hilbert 90 at the level (5.3 (b)) splits the cocycles; at the places that are not totally ramified the
+action is tame at every fixed level, and the totally ramified ones dividing a fixed integer are absorbed into the
+level.
 
 Let `E′/E` be a step with character `μ` and `σ ≠ 1`.
 (a) Let `O` be `ℤ`-adically profinite with involution and integrally closed in `R`, `τ` an endomorphism of `O` with
@@ -1163,7 +1276,8 @@ all `g`, then `ρ` is compatible with `f` in rank `a` at every place over `u`.
 place such that `u` and every place above `ℓ` lie over places of `ℚ(√−D)` split prime to the discriminant. Then
 `SphCompat(E, a, u)` holds.
 
-*Needs:* 1.5, 1.6, 2.4, 3.3, 4.3, 6.1, 6.2; CrystallineRepresentationsAndKisinModules §6.4 (local clauses at trace limits).
+*Needs:* 1.5, 1.6, 2.1, 2.4, 3.3, 4.3, 6.1, 6.2; CrystallineRepresentationsAndKisinModules §6.4 (local clauses at trace
+limits).
 
 [ShortProof], `Lib/GaloisRep/Main/SplitCase` (`New.GaloisRep.IsPlaceApart`, `New.GaloisRep.exists_place_apart`, `New.HasHeckePolyAt.coeff_pred_mem`, `New.GaloisRep.exists_attached_of_isApproximatingMonoid`, `New.GaloisRep.exists_isLevel_of_localCongruence_hom`, `New.GaloisRep.isCompatibleAt_of_isApproximatingMonoid`, `New.GaloisRep.sphericalCompat_of_split`)
 
@@ -1221,9 +1335,11 @@ restriction of `θ` to `E_w^×`), with labelled Hodge–Tate weight `−n_σ` at
 complex embedding `σ` (cyclotomic character of weight `−1`). This is the standard local behaviour of the `ℓ`-adic
 character of an algebraic Hecke character: `AutomorphicGaloisRepresentationsPartII` AG2.0 (The `l`-adic character
 `r_{l,ι}(χ)` of an algebraic Hecke character, its Hodge–Tate numbers and its weight) away from `ℓ` and for the
-weights, and above `ℓ` the rank-one case of AG2.6 (Full polarized local–global compatibility at `ℓ`), which local
-class field theory supplies; `r_θ` is the character of AG2.0 of the Hecke character with finite part `θ`, as both take
-the value `ι(θ(ϖ_w))` at the geometric Frobenius elements of the places away from `ℓ` where `θ` is unramified
+weights, and above `ℓ` the case `n = 1` of AG2.6 (Nonselfdual de Rham comparison at `ℓ`): for an algebraic Hecke
+character `χ` of a CM field and a place `w ∣ ℓ`, the restriction of `r_{ℓ,ι⁻¹}(χ)` to `G_{E_w}` is de Rham with `N = 0`
+and Weil–Deligne representation `ι∘χ_w∘Art_{E_w}^{−1}` (the `ι` of AG2.0 is the inverse of the `ι` here). Taking for `χ`
+the Hecke character with finite part `θ`, of weight `a_τ = −n_τ` in the sense of AG2.0, `r_θ` is `r_{ℓ,ι⁻¹}(χ)`, as both
+take the value `ι(θ(ϖ_w))` at the geometric Frobenius elements of the places away from `ℓ` where `θ` is unramified
 (IdelicReciprocityCountsAndCyclotomicClassGroups §9.1 (a)), which are dense (`ArithmeticGaloisRepresentations §5.1`).
 
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1` states the Galois
@@ -1342,42 +1458,8 @@ characteristic polynomial `P_w(BC(Π)_w; X)` of Frobenius at every `w ∤ ℓ` a
 de Rham with labelled weights `{i − 1 − λ_{τ,i}}` at every `w ∣ ℓ`, and crystalline at each `w ∣ ℓ` at which `BC(Π)_w` is
 unramified. (Its `ι` is an isomorphism `ℚ̄_ℓ ≅ ℂ`, the inverse of the `ι` of this roadmap.) Here `[E⁺:ℚ] ≥ 2` holds, since
 `E` contains `ℚ(ζ_5040)`. The route does not use §16.1, and the statement above is the target of the route; it is also
-a consequence of §16.1, as follows, through the comparisons of 10.3 named in (iv); 10.4 states the result.
-
-(i) *From `f` to `Π`.* By `AutomorphicFormsOnReductiveGroups §7.5` (automorphic realisation of the forms with
-`F(γg) = ρ(γ)F(g)`; `π_∞ ≅ V_ℂ^∨` for irreducible coefficients), an eigenform `f` has a nonzero component in an automorphic
-representation `Π` of the unitary group, and the projection commutes with right translation, so `Π` has a vector fixed by
-`K_w` wherever `f` is spherical at `w`, with the eigenvalues of `f` under the `T_{w,j}` at split such `w`. The coefficient
-representation `ρ_κ` lets a component act through its entrywise conjugate (AdelicUnitaryGroupsAndAlgebraicModularForms
-§6.1), so it is the dual of the representation of highest weight `λ_v` read through `Φ_v`, and `Π_v` has highest weight
-`λ_v` at `τ = Φ_v` and `−w₀λ_v` at the other embedding over `v`.
-(ii) *Existence.* `BC(Π)_w` is unramified wherever `Π` is, and at a split `w` it is the component of `Π` read on `GL_n(E_w)`
-(§16.1, with the local matching at unramified and split finite places of
-`EndoscopicTransferAndUnitaryTraceComparison §6.29`). At a split `w ∤ ℓ` where `f` has Hecke polynomial `Q`, the Satake
-parameters `α_i` of `Π_w` have `q_w^{j(n−j)/2}e_j(α)` as eigenvalue of `T_{w,j}`, so
-`P_w(BC(Π)_w; X) = Π_i (X − q_w^{(n−1)/2}α_i) = H_{q_w,n}(t) = Q`. Hence the characteristic polynomial of `r_{ℓ,ι}(Π)` at
-every geometric Frobenius over `w` is `ι(P_w)`, for all but finitely many `w` of prime norm, and `r_{ℓ,ι}(Π)` is attached
-to `P` in the sense of 1.5, with `O = V` in 1.2 and equality in place of the bound by `η`.
-(iii) *Every attached representation.* Two representations attached to `P` have the same traces (1.6 (b)), so they are
-conjugate (2.1 (b)), and the local conditions of 1.3 are unchanged by conjugation. So it is enough to treat
-`r_{ℓ,ι}(Π)`.
-(iv) *Local conditions at a place where `f` is spherical.* For `w ∤ ℓ`: `r_{ℓ,ι}(Π)` is unramified over `w` by §16.1, and
-at a split `w` the polynomial `ι(Q)` is the characteristic polynomial of geometric Frobenius, so it kills it. For `w ∣ ℓ`:
-§16.1 gives a crystalline representation with labelled weights `{i − 1 − λ_{v,i}}` at `Φ_v` and, since
-`λ_{τ∘c} = −w₀λ_τ`, `{λ_{v,i} + n − i}` at the other embedding, which are the jumps `J_κ` in rank `n`. Reading this in the
-terms of 1.3 is 10.3 (b): it rests on the comparison of the auxiliary `B_max` criteria and Hodge–Tate jumps of
-CrystallineRepresentationsAndKisinModules §3.1 with the imported crystalline predicate and the notions of
-PadicHodgeTheory §§3.3–3.5,
-which is CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory). The signs agree as
-they stand: in §16.1 and in 3.1 of
-that roadmap the cyclotomic character has weight, respectively jump, `−1` (in PadicHodgeTheory it has weight `+1`, so
-a jump `u` is a weight `−u` there). The last clause at a split `w ∣ ℓ` (that `ι(Q)` kills the
-linearised Frobenius on the periods) is not in §16.1: it follows from §15.1 of that roadmap applied to each block
-`π_i ⊗ |det|^{s_{ij}}`, whose parameter at `w` is a sum of unramified characters with `N = 0`, which gives
-`WD(D_pst)^{F-ss} ≅ ι⁻¹rec^T` on all of `W_{E_w}`; reading it in the terms of 1.3 is again 10.3 (b), through the
-comparison of the linearised
-Frobenius of CrystallineRepresentationsAndKisinModules §3.1 with the Frobenius of `WD(D_pst)` in
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory).
+a consequence of §16.1, through the comparisons of 10.2 and 10.3: the route of 10.4 gives the derivation, and 10.4 (d)
+states the result.
 
 *Needs:* 6.4, 7.1, 7.2; 1.6; IdelicReciprocityCountsAndCyclotomicClassGroups §§8.5, 9.1 (unramified `θ_{k,j}(μ)`;
 `ℓ`-adic avatars).
@@ -1511,6 +1593,11 @@ zero on `y`, such that `Π_i (X − ι(θ_i(ϖ)d_i^b))` kills `F·T^b` for every
 `diag(ϖ, 1, …, 1)`, then
 `tr((T − 1)M)·G(U)y = tr(G(F)(T − 1)M)·y` (through `ι`) for every complex polynomial `G` and every matrix `M`.
 
+In the literature the compatibility at a Taylor–Wiles place is a splitting `r|_{G_{E_w}} ≅ s ⊕ ψ` of a lift, which
+Hensel's lemma gives from a decomposition `s̄ ⊕ ψ̄` of the residual representation in which the eigenvalue of Frobenius
+on `ψ̄` is not one of `s̄` (PotentialAutomorphyInfrastructurePartII §4.1). (b) is an identity in characteristic `0` for
+the representation `r_x` and uses no decomposition of a residual representation.
+
 *Needs:* 7.4, 8.2; IdelicReciprocityCountsAndCyclotomicClassGroups §2.1 (local Artin map at a place);
 IntegralRepresentationsOfGeneralLinearGroups §§6.1, 6.7 (parahoric subgroups, exponents, eigenspaces).
 
@@ -1531,11 +1618,25 @@ is a product of linear factors. Then the form is an Iwahori eigenvector whose ch
 applied to units of `E_w`, yields the killing polynomial; the passage from local Artin symbols of units to tame
 exponents (IdelicReciprocityCountsAndCyclotomicClassGroups §§1.4, 2.1) puts it in the stated form.
 
-For a place `A` of `Ω` over `w`, `h ≥ 1` and a faithful character `T` of the multiplicative group of an algebraically closed
-extension of `k_w` (as in 8.1), `s ∈ G_E` has *tame exponent* `a` at level `h` if `s ∈ I_A` and, for a uniformiser `π ∈ E` at
-`w` and `z ∈ Ω` with `z^{q_w^h − 1} = π`, the unit `s(z)/z` reduces to an element on which `T` takes the value
-`exp(2πi/(q_w^h − 1))^a`, the reduction being by a homomorphism from the integers of `Ω` that kills the maximal ideal of `A` and
-extends `𝒪_E → k_w`. At every level `h!`, every element of `I_A` has a tame exponent, and some element has tame exponent `1`.
+For a place `A` of `Ω` over `w`, `h ≥ 1` and a faithful character `T` of the multiplicative group of an algebraically
+closed extension of `k_w` (as in 8.1), let `p` be the characteristic of `k_w`, `m = q_w^h − 1`, which is prime to `p`,
+`e : Ω → ℚ̄_p` an embedding inducing `A` and `j : D_A → Gal(ℚ̄_p/E_w)` the isomorphism it gives
+(IdelicReciprocityCountsAndCyclotomicClassGroups §1.3 (a), (b)); `j` carries `I_A` onto the inertia group of `E_w`, both
+being the elements that act trivially on the residue field, which `e` identifies. For `s ∈ I_A` let `κ_A(s)` be the
+`m`-th root of unity of `Ω` such that `e(κ_A(s))` is the value at `j(s)` of the Kummer character at level `m` of a
+uniformiser of `E_w` on the inertia group of `E_w` (`TauCeti.inertiaKummerCharacter`, for the local field `E_w` with
+algebraic closure `ℚ̄_p`). Then `s ∈ G_E` has *tame exponent* `a` at level `h` if `s ∈ I_A` and
+`T(φ(κ_A(s))) = exp(2πi/m)^a` for some homomorphism `φ` from the integers of `Ω` to the field of `T` that kills the
+maximal ideal of `A` and extends `𝒪_E → k_w`. `κ_A` does not depend on the uniformiser
+(`TauCeti.inertiaKummerCharacter_eq_of_isUniformizer`), nor on `e`, being `s ↦ s(z)/z` by the presentation below.
+Prove the presentation: for every uniformiser `π ∈ E` at `w` and every `z ∈ Ω` with `z^m = π`, `κ_A(s) = s(z)/z` for
+every `s ∈ I_A` (`e(π)` is a uniformiser of `E_w` and `e(z)` an `m`-th root of it, so
+`TauCeti.coe_inertiaKummerCharacter_apply` gives the value `j(s)(e(z))/e(z) = e(s(z)/z)`). So `s` has tame exponent
+`a` at level `h` exactly when `s ∈ I_A` and, for a uniformiser `π ∈ E` at `w` and `z ∈ Ω` with `z^m = π`, the unit
+`s(z)/z` reduces to an element on which `T` takes the value `exp(2πi/m)^a`, the reduction being by a homomorphism from
+the integers of `Ω` that kills the maximal ideal of `A` and extends `𝒪_E → k_w`: the form in which the formal proof
+defines it. This presentation is a theorem, not a second definition. At every level `h!`, every element of `I_A` has a
+tame exponent, and some element has tame exponent `1`.
 Let `E` be a CM field with Weil data, `f` a form of weight `κ` on `U(n)` (`n ≥ 1`) that is an eigenform for `P`, `r` attached to `P`,
 `w` split, and suppose `f` has the product label `(d, c, χ, t)` at `w`. Let `A` lie over `w`. Then (a) `r` is of finite type at
 `A`, (b) `r` has the jumps `J_κ` at `A`, and (c) for every `s` of tame exponent `a` at level `d!`, the polynomial
@@ -1551,21 +1652,29 @@ the Weil groups of unramified extensions of `E_w`, and its characteristic polyno
 at level `d!` is `Π_x (X − T^a(x))`. When `c` is a product of linear factors over `k_w`, this description follows from
 the form of `Π_w` at Iwahori level, and (a)–(c) are consequences of the standard comparison (10.5 (c), (d)); for
 general `c` the route proves (a)–(c) through the base changes of 5.11, which make the polynomial of the label split.
+The reduction at `A` of `κ_A` is the fundamental character of niveau `h·[k_w : 𝔽_p]` of PadicLocalLanglandsForGL2Qp
+§0.3, the reduction of the Kummer character of a root of a uniformiser, read on `I_A` through `j`. As `φ` ranges over
+the embeddings over `k_w`, the tame exponents of `s` at level `h` are determined up to multiplication by a power of
+`q_w` modulo `m`.
 
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §14.2` is the depth-zero
 comparison away from `ℓ` for regular algebraic polarized cuspidal representations of `GL_n` over a CM field, at a place
 of depth zero up to twist where the supercuspidal support is pairwise unlinked, with `N = 0` and the isomorphism class
 on inertia; the case above `ℓ` is its §15.1.
 
-*Needs:* 5.11, 8.1, 8.2; 5.1; IdelicReciprocityCountsAndCyclotomicClassGroups §§1.4, 2.1 (tame inertia; local Artin map);
-IntegralRepresentationsOfGeneralLinearGroups §§4.4, 5.3, 5.4 (names of characters, labels, Shintani lifts).
+*Needs:* 5.11, 8.1, 8.2; 5.1; IdelicReciprocityCountsAndCyclotomicClassGroups §§1.3, 1.4, 2.1 (decomposition groups as
+Galois groups of completions; tame inertia; local Artin map); Tau Ceti `TauCeti.inertiaKummerCharacter`,
+`TauCeti.coe_inertiaKummerCharacter_apply`, `TauCeti.inertiaKummerCharacter_eq_of_isUniformizer` (the Kummer character
+of inertia); IntegralRepresentationsOfGeneralLinearGroups §§4.4, 5.3, 5.4 (names of characters, labels, Shintani
+lifts).
 
 [ShortProof], `Lib/GaloisRep/LocalGlobal/LabelCompatibility` (`New.GaloisRep.IsTameExponent`, `New.GaloisRep.IsLabelledAt`, `New.GaloisRep.IsTameExponent.pow_apply_charName`, `New.GaloisRep.exists_isTameExponent`, `New.GaloisRep.Attached.isLabelledAt_one`, `New.GaloisRep.exists_isStepOfLocalChar_inert`, `New.GaloisRep.Attached.isLabelledAt`)
 
-## Layer 9: Taylor–Wiles data and Selmer modules
+## Layer 9: Taylor–Wiles data and Selmer groups
 
 The lower bound of the argument applies Ribet's method at Taylor–Wiles places to the forms of this roadmap; it needs
-integral operators at auxiliary places, and it counts cocycles rather than cohomology classes.
+integral operators at auxiliary places, and bounds for Selmer groups of the Galois representations of Layers 6–8 and
+of characters, whose definitions are fixed here (9.2, 9.3).
 
 ### 9.1 Taylor–Wiles places, the integral Hecke algebra and Higman operators
 
@@ -1613,114 +1722,237 @@ algebra consists of the functions on eigensystems whose action keeps the integra
 condition, and (b) holds with no hypothesis on the stabilisers. If the integral forms were free over the group ring of
 `Δ` (as §3.4 there gives in its setting, for abelian `ℓ`-groups, when no stabiliser has an element of order `ℓ`), the
 projection onto the coefficient of `1` for a basis would have conjugates under `Δ` adding up to the identity, which is
-(b) with `1` in place of `c`; (b) is the form of this that holds for every `Δ`.
+(b) with `1` in place of `c`; (b) is the form of this that holds for every `Δ`. At the level `K₀`, for `E` containing a
+primitive `5040`-th root of unity, the hypothesis of §3.4 fails for `ℓ ∈ {2, 3, 5, 7}`: the scalar matrix `ζ_ℓ` lies in
+`U(n)(E) ∩ gK₀g⁻¹` for every `g`, an element of order `ℓ` in every stabiliser. The Taylor–Wiles data of §4.1 there are
+defined for an absolutely irreducible residual representation, while the places here serve Ribet's method (Layer 9),
+for representations that are residually reducible.
 
 *Needs:* 1.2, 7.4, 8.1; AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 3.9 (class sums, stabilisers; congruence
 levels); IntegralRepresentationsOfGeneralLinearGroups §6.1 (pro-`p` Iwahori operators `U_t`).
 
 [ShortProof], `Lib/GaloisRep/TaylorWiles` (`New.Patching.TaylorWilesPlaces`, `New.Patching.BaseLevel`, `New.Patching.BaseLevel.ellIntegralForms`, `New.Patching.BaseLevel.formsOfLevel`, `New.Patching.BaseLevel.IsOffLevel`, `New.Patching.BaseLevel.heckeAlgebra`, `New.Patching.BaseLevel.isClosed_heckeAlgebra`, `New.Patching.BaseLevel.localOperators`, `New.Patching.BaseLevel.residueRep`, `New.Patching.BaseLevel.mem_formsOfLevel_empty_iff_residueRep_fixed`, `New.Patching.BaseLevel.localOperators.commute_heckeAction`, `New.Patching.BaseLevel.residueRep_mem_localOperators`, `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`, `New.Patching.BaseLevel.exists_higman_operator`)
 
-### 9.2 Selmer modules of cocycles
+### 9.2 Selmer groups
 
-*Origin:* definitions and conventions.
+*Origin:* definitions and conventions; the statements that accompany the definitions (the conditions and the Selmer
+group of an induced structure, the identification of the odd Selmer group for odd `ℓ`, and the component as an
+extension of a Selmer group) are this roadmap's own formulation.
 
-*Method of the formal proof:* Selmer conditions are linear relations on functions on the Galois group; the modules are
-modules of cocycles, not of classes. A *Selmer module* here is such a module of cocycles, while in the literature a
-Selmer group is a group of classes in Galois cohomology with local conditions (`SelmerIwasawaCohomology §2.9`); 10.7
-relates the two, and the route uses only the modules of cocycles.
+*Method of the formal proof:* definitions. The formal proof works with modules of cocycles, not of classes: its
+Selmer conditions are linear relations on functions on the Galois group, its odd module consists, for `e ≥ 1`, of
+cocycles of `G_E` that are odd under `g ↦ cgc`, and its component consists of cocycles of `Gal(Ω/ℚ)` that vanish at
+`c`. 10.7 gives these modules and their relation to the groups defined here.
 
-Let `O` be a commutative ring, `ρ : G_E → M_n(O)`, `B` an `O`-module, `S` a set of finite places and `L` a set of relations
-(finitely supported functions `G_E → M_n(O)`; a function `c : G_E → Bⁿ` *obeys* `R` if `Σ_g R(g)c(g) = 0`).
-- The *Selmer module* is the module of locally constant `c : G_E → Bⁿ` with `c(gh) = c(g) + ρ(g)c(h)`, `c = 0` on the inertia
-  groups at the places of `Ω` over places not in `S`, and obeying every relation of `L`.
-- For `ℓ`, a `ℤ_ℓ`-algebra `Λ` and `e ≥ 0`, the Tate twist `Λ(−e)` is the character `cyc^{−e}`. The *odd module*
-  `Ш⁻(E, Λ/ℓ^ν, e)` is the module of `z` in the Selmer module of `Λ(−e)` with coefficients `Λ/ℓ^ν`, unramified outside the
-  places over `ℓ`, vanishing on the inertia groups above `ℓ` if `e = 0` and on the elements of the decomposition groups above
-  `ℓ` with trivial cyclotomic character if `e ≠ 0`, and odd under `g ↦ cgc` (`c` a fixed complex conjugation) if `e ≠ 0`.
-- Over `ℚ`, for `Υ = cyc^e·ψ` with `ψ` a Dirichlet character modulo `N`, the *component* of `Υ` is the module of locally
-  constant cocycles for `Υ⁻¹` on `Gal(Ω/ℚ)` with values in `O/l^ν` vanishing at `c` and at every element of
-  `Gal(Ω/ℚ(μ_N))` that belongs to the inertia group of some place not above `l`, or that belongs to the decomposition
-  group of some place above `l` and has trivial `l`-adic cyclotomic character.
+*Proof route* of the statements that accompany the definitions. *Unramified classes:* if `ρ(I_A)` acts trivially on
+`Bⁿ`, the coboundaries vanish on `I_A` and the cocycles of `I_A` are its homomorphisms, so the restriction of a class
+to `I_A` is the restriction of any of its cocycles. *Induced structure:* under the hypothesis on inertia, `f` induces an
+injective map `Hom(I_A, B′ⁿ) → Hom(I_A, Bⁿ)`, so a class with coefficients `B′ⁿ` is unramified at `A` exactly when
+its image under `f_*` is; with the conditions `f_*⁻¹(ℒ_v)` at the places of `T`, a class lies in the Selmer group of
+the induced structure exactly when its image lies in `H¹_𝓛(E, Bⁿ)`. *Odd Selmer group for odd `ℓ`:*
+`H¹(⟨c⟩, M_e⁻) = M_e⁻/2M_e⁻ = 0`; the groups `H^i(Gal(E/E⁺), (M_e⁻)^{G_E})`, `i = 1, 2`, are killed by `2`,
+corestriction after restriction to the trivial subgroup being multiplication by `2` (`ProfiniteCohomology §6.3`),
+and `2` is invertible on them, so the five-term sequence (`ProfiniteCohomology §5.5`) makes restriction an
+isomorphism from `H¹(Gal(Ω/E⁺), M_e⁻)` onto the classes of `H¹(G_E, M_e)` fixed by `Gal(E/E⁺)`, on which `c` acts
+by `x ↦ −x^c`, as `c` acts by `−1` on `M_e⁻`; and `x ↦ x^c` keeps `H¹_{(ℓ)}(E, M_e)`, since `g ↦ cgc` carries `I_A`
+to `I_{cA}` and `D_A ∩ ker cyc` to `D_{cA} ∩ ker cyc`, and the conditions do not depend on the place of `Ω` chosen
+over a place of `E`: these subgroups fix `M_e`, so that a cocycle `z` has `z(hgh⁻¹) = h·z(g)` on them for
+`h ∈ G_E`, and the places of `Ω` over a place of `E` are conjugate under `G_E`
+(IdelicReciprocityCountsAndCyclotomicClassGroups §1.2 (b)). *Component:* the maps on `H¹` from the local conditions to
+the local complexes are injective, so the long exact sequence of the mapping fibre (`SelmerIwasawaCohomology §2.22`)
+presents its first cohomology group as an extension of the kernel of
+`H¹(G_{ℚ,S}, M) → H¹(⟨c⟩, M) ⊕ ⊕_v H¹(D_{A_v}, M)/L_v` by the cokernel of
+`H⁰(G_{ℚ,S}, M) ⊕ ⊕_v H⁰(U(L_v)) → M^c ⊕ ⊕_v H⁰(D_{A_v}, M)`, `v` running over the finite places of `S`. As
+`H⁰(U(L_v)) = H⁰(D_{A_v}, M)` and the zero complex has no `H⁰`, the cokernel is `M^c/M^{G_ℚ}`; the kernel is
+`H¹_𝒞(ℚ, M)`, the classes of `G_{ℚ,S}` being those of `Gal(Ω/ℚ)` unramified outside `S` (`§2.9` there). With `U(0)` in
+place of the zero complex at the real place the cokernel would be `0`.
+
+Let `E ⊂ Ω` be a number field, `O` a commutative ring, `ρ : G_E → GL_n(O)` a homomorphism and `B` an `O`-module such
+that every element of `Bⁿ` is fixed, under `ρ`, by an open subgroup of `G_E`. Then `Bⁿ` is a discrete `G_E`-module;
+`H^i(G_E, Bⁿ)` and, for a place `A` of `Ω`, `H^i(D_A, Bⁿ)` are its continuous cohomology groups
+(`ProfiniteCohomology` Conventions, *Cohomology objects*), `O`-modules (*Coefficient rings* there), with the
+restrictions `res_A : H¹(G_E, Bⁿ) → H¹(D_A, Bⁿ)`. Lengths are lengths of these `O`-modules.
+- For a place `A` over a finite place, the *unramified classes* are `H¹_ur(D_A, Bⁿ) = ker(H¹(D_A, Bⁿ) → H¹(I_A, Bⁿ))`
+  (`SelmerIwasawaCohomology §2.7`). If `ρ(I_A)` acts trivially on `Bⁿ`, then `H¹(I_A, Bⁿ) = Hom(I_A, Bⁿ)`, and a
+  class is unramified at `A` exactly when its restriction to `I_A`, a homomorphism, is zero.
+- A *Selmer structure* `𝓛` for `(ρ, B)` consists of a set `S` of finite places of `E`, a finite set `T` of finite
+  places and, for each `v ∈ T`, a place `A_v` of `Ω` over `v` and an `O`-submodule `ℒ_v ⊆ H¹(D_{A_v}, Bⁿ)`, the
+  *local condition* at `v`; it is *relaxed* at `v` if `ℒ_v` is everything and *strict* if `ℒ_v = 0`. The *Selmer
+  group* `H¹_𝓛(E, Bⁿ)` is the `O`-module of the classes `x ∈ H¹(G_E, Bⁿ)` such that `res_A x` is unramified for
+  every `A` over a finite place not in `S`, and `res_{A_v} x ∈ ℒ_v` for every `v ∈ T`. No condition is imposed at the
+  infinite places. It is the Selmer module (`SelmerIwasawaCohomology §2.2`) of the Selmer data (`§2.1` there) with
+  global module `H¹(G_E, Bⁿ)`, local modules `H¹(D_A, Bⁿ)`, localisations `res_A` and these conditions.
+- Let `ρ(I_A)` act trivially on `Bⁿ` for every place `A` over a finite place not in `S`, and let `f : B′ → B` be an
+  injective `O`-linear map. The structure *induced* by `𝓛` on `B′` has the same `S`, `T`, `A_v` and the conditions
+  `f_*⁻¹(ℒ_v)`. Every condition of the induced structure, the unramified ones included, is then the inverse image
+  under `f_*` of the corresponding condition of `𝓛` (`Hom(I_A, B′ⁿ) → Hom(I_A, Bⁿ)` is injective): it is the backward
+  propagation of `𝓛` (`SelmerIwasawaCohomology §2.5`), and its Selmer group is the inverse image of `H¹_𝓛(E, Bⁿ)`
+  under `f_* : H¹(G_E, B′ⁿ) → H¹(G_E, Bⁿ)`.
+- For a prime `ℓ`, a `ℤ_ℓ`-algebra `Λ` and `e ≥ 0`, the Tate twist `Λ(−e)` is `Λ` with `G_E` acting through
+  `cyc^{−e}`, `cyc` the `ℓ`-adic cyclotomic character; put `M_e = (Λ/ℓ^ν)(−e)`. Let `E` be a CM field, `E⁺` its
+  maximal totally real subfield, `c` a fixed complex conjugation and `ε` the character of `Gal(Ω/E⁺)` with kernel
+  `G_E`. `M_e⁻ = M_e ⊗ ε^{e+1}` is the module `Λ/ℓ^ν` on which `Gal(Ω/E⁺)` acts through `cyc^{−e}ε^{e+1}`: it
+  restricts to `M_e` on `G_E`, and every complex conjugation acts on it by `−1`. For `e ≥ 1`, `H¹_{(ℓ)}(E, M_e)` is
+  the Selmer group of `M_e` over `E` (as above, with `n = 1`, `O = Λ`, `B = Λ/ℓ^ν`, `ρ = cyc^{−e}`) with `S = T` the
+  places above `ℓ` and, at the place `A_v` over each `v ∈ T`, the condition
+  `ker(H¹(D_{A_v}, M_e) → H¹(D_{A_v} ∩ ker cyc, M_e))`. The *odd Selmer group* `Ш⁻(E, Λ/ℓ^ν, e)` is, for `e = 0`, the
+  group of the everywhere unramified classes of `H¹(G_E, Λ/ℓ^ν)`; for `e ≥ 1`, the group of the classes
+  `x ∈ H¹(Gal(Ω/E⁺), M_e⁻)` with `res_{G_E} x ∈ H¹_{(ℓ)}(E, M_e)` and `res_{⟨c⟩} x = 0`, where `⟨c⟩` is the
+  decomposition group of the real place of `E⁺` that `c` defines. The condition at `⟨c⟩` is a condition at an
+  infinite place, which a Selmer structure in the sense above does not carry; it is part of this definition. For
+  `e ≥ 1` and `ℓ = 2` the group is defined relative to that real place. For `e ≥ 1` and odd `ℓ` the condition at
+  `⟨c⟩` is empty, and restriction to `G_E` identifies `Ш⁻(E, Λ/ℓ^ν, e)` with the part `H¹_{(ℓ)}(E, M_e)^−` of
+  `H¹_{(ℓ)}(E, M_e)` on which `x ↦ x^c` is `−1`, that is, on which complex conjugation, acting on `G_E` and on `M_e`,
+  is `(−1)^{e+1}`; here `x ↦ x^c` is the automorphism of `H¹(G_E, M_e)` induced by the compatible pair of `g ↦ cgc`
+  and the identity of `M_e` (`ProfiniteCohomology` Conventions, *Functoriality is by compatible pairs*).
+- Over `ℚ`, with the decomposition and inertia groups of the places of `Ω` taken in `Gal(Ω/ℚ)`, let `l` be a prime, `O`
+  the ring of integers of a finite extension of `ℚ_l`, `ψ` a Dirichlet character modulo `N` with values in `O`, `e ≥ 0`,
+  `Υ = cyc^e·ψ` (`cyc` the `l`-adic cyclotomic character) and `M = (O/l^ν)(Υ⁻¹)`, the module `O/l^ν` on which `Gal(Ω/ℚ)`
+  acts through `Υ⁻¹`; `M^c` is the submodule fixed by `c`. Let `S` be the set of the places of `ℚ` dividing `Nl∞` and
+  `G_{ℚ,S}` the Galois group of the largest extension of `ℚ` in `Ω` unramified outside `S`. For each finite `v ∈ S` fix
+  a place `A_v` of `Ω` over `v`, and let `L_v ⊆ H¹(D_{A_v}, M)` be the classes whose restriction to
+  `I_{A_v} ∩ Gal(Ω/ℚ(μ_N))` is zero if `v ≠ l`, and whose restriction to `D_{A_v} ∩ Gal(Ω/ℚ(μ_N)) ∩ ker cyc` is zero if
+  `v = l`. The *component* of `Υ` with values in `O/l^ν` is the first cohomology group of the Selmer complex of `M`
+  (`SelmerIwasawaCohomology §2.21`) formed with: the continuous cochains of `G_{ℚ,S}` in `M` as global complex; the
+  ordinary local diagram, in which the local complex at every `v ∈ S`, the real place included, is the complex of
+  continuous cochains in `M` of `D_{A_v}`, with `D_{A_∞} = ⟨c⟩`, and localisation is restriction; the zero complex as
+  the condition at the real place (the strict condition); and at each finite `v ∈ S` the simple condition `U(L_v)` of
+  `§2.22a` there, whose classical condition is `L_v`. Let `H¹_𝒞(ℚ, M)` be the group of the classes of `H¹(Gal(Ω/ℚ), M)`
+  that are unramified outside `S`, whose restriction to `D_{A_v}` lies in `L_v` for every finite `v ∈ S`, and whose
+  restriction to `⟨c⟩` is `0`. By the long exact sequence of the mapping fibre (`§2.22` there) the component is an
+  extension `0 → M^c/M^{G_ℚ} → (component) → H¹_𝒞(ℚ, M) → 0`. The first term is `0` exactly when `M^c = M^{G_ℚ}`, in
+  particular if `l` is odd and `Υ(c) = −1`, and then the component is `H¹_𝒞(ℚ, M)`. The condition at the real place is
+  the zero complex, not the simple condition `U(0)`: both have the classical condition `0`, and `U(0)` would give
+  `H¹_𝒞(ℚ, M)` itself, without the first term.
 - A Galois character `χ` *comes from* `U(1)` (for sets `S`, `I` of places) if it is locally constant and `χ(Art x) = η(x/x̄)`
   for a character `η` of the finite ideles, trivial on `E^×` and on the ideles that are units off `S ∪ S̄` and congruent to `1`
   at the places of `I` off `S ∪ S̄`.
 
-**In standard terms.** Let `ρ` take values in `GL_n(O)`, act continuously on the discrete `Bⁿ` and trivially on it
-through the inertia groups above the places not in `S`, and let the relations of `L` be those that hold on given
-modules `ℒ_v` of local cocycles containing the coboundaries, at finitely many places `v`. Then the Selmer module
-contains the cocycles of the Selmer group of classes with the local conditions `ℒ_v/B¹` and unramified outside `S`,
-and is contained in those of the Selmer group whose local conditions are cut out by the relations; it is the full
-preimage of the first when each `ℒ_v` is cut out by its relations, and in all cases its length bounds the length of
-the first (10.7).
+**In standard terms.** When `S` is finite, `O` is the ring of integers of a finite extension of `ℚ_ℓ`, `ρ` is continuous
+and trivial on the inertia groups at the places not in `S`, and `B = O/a` with `a ≠ 0` or `B = Frac(O)/O`, a Selmer
+structure `𝓛` is, with `Σ` the places of `S ∪ T` and those above `ℓ` and `∞`, a Selmer structure with a condition at
+each place of `Σ` and the unramified condition elsewhere (`SelmerIwasawaCohomology §2.9`, `p = ℓ`; for `B = O/a` a
+Selmer structure of `§2.13` there): relaxed on `S ∖ T` and at the infinite places, `ℒ_v` on `T ∩ S`, `ℒ_v` intersected
+with the unramified classes on `T ∖ S`, and the unramified classes at the other places of `Σ`; and `H¹_𝓛(E, Bⁿ)` is the
+Selmer group `Sel_L(E, Bⁿ)` of `§2.9` there. `D_A` is read as the absolute Galois group of the completion through
+IdelicReciprocityCountsAndCyclotomicClassGroups §1.3 (b). An induced structure has the inverse-image conditions that
+`EulerSystemsAndKolyvaginSystems §0.4` asks of a cartesian structure, along the one injection `f`. For `e = 0` the odd
+Selmer group is `Hom(Cl(E), Λ/ℓ^ν)`, through the Hilbert class field of `E` (`ClassFieldTheory §13.1`). For `e ≥ 1` and
+`Λ` the ring of integers of a finite extension of `ℚ_ℓ`, it is the Selmer group of `SelmerIwasawaCohomology §2.9` over
+`E⁺` for `M_e⁻`, with `Σ` the places above `ℓ∞` and the finite places ramified in `E`, and the conditions, with `D_A`,
+`I_A` the decomposition and inertia groups in `Gal(Ω/E⁺)`: at a place above `ℓ`, the classes whose restriction to
+`D_A ∩ G_E ∩ ker cyc` is zero; at the other finite places of `Σ`, the classes whose restriction to `I_A ∩ G_E` is zero;
+strict at the real place of `c`; relaxed at the other real places. The group `H¹_𝒞(ℚ, M)` of a component is the Selmer
+group of `§2.9` over `ℚ` for `Σ = S`, with the conditions `L_v` at the finite places and strict at the real place.
 
-*Needs:* IdelicReciprocityCountsAndCyclotomicClassGroups §§1.1, 2.2 (places, inertia, cyclotomic character; Artin map).
+*Needs:* IdelicReciprocityCountsAndCyclotomicClassGroups §§1.1, 1.2, 1.4, 2.2 (places, decomposition and inertia
+groups, the conjugacy of the places over a place, the cyclotomic character and its triviality on inertia away from
+`ℓ`; the Artin map); `ProfiniteCohomology` Conventions (*Cohomology objects*, *Coefficient rings*, *Functoriality
+is by compatible pairs*); `ProfiniteCohomology §5.5` (The five-term sequence, for profinite `G` and closed normal
+`N`); `ProfiniteCohomology §6.3` (The identities); `SelmerIwasawaCohomology §2.1` (Compact and rational Selmer data);
+`SelmerIwasawaCohomology §2.2` (Compact and rational Selmer kernel); `SelmerIwasawaCohomology §2.5` (Propagating local
+conditions); `SelmerIwasawaCohomology §2.7` (The unramified condition); `SelmerIwasawaCohomology §2.9` (Compact and
+rational Galois Selmer groups); `SelmerIwasawaCohomology §2.21` (Selmer complex as a mapping fibre);
+`SelmerIwasawaCohomology §2.22` (The `H⁰` correction before the classical Selmer kernel);
+`SelmerIwasawaCohomology §2.22a` (Simple local conditions and classical Selmer structures).
 
-[ShortProof], `Lib/GaloisRep/Main/SelmerModules` (`New.CMFieldWithRoot5040`, `New.IsFromU1`, `New.twistRep`, `New.selmerModule`, `New.Selmer.tateTwist`, `New.Selmer.shaLocalSet`, `New.Selmer.shaOdd`, `New.cyclotomicPowDirichlet`, `New.OddPart.component`)
+[ShortProof], `Lib/GaloisRep/Main/SelmerModules` (`New.CMFieldWithRoot5040`, `New.IsFromU1`, `New.twistRep`, `New.selmerModule`, `New.Selmer.tateTwist`, `New.Selmer.shaLocalSet`, `New.Selmer.shaOdd`, `New.cyclotomicPowDirichlet`, `New.OddPart.component`), with the modules of cocycles of 10.7 in place of the groups defined here
 
 ### 9.3 Torsion and divisible coefficients
 
-*Origin:* adapted from the published theory of Selmer groups in Galois cohomology, which compares the Selmer group with
-coefficients `O/a` with the `a`-torsion of the one with coefficients `Frac(O)/O`: here for the Selmer modules of
-cocycles of 9.2, where the module with coefficients `O/a` is the `a`-torsion of the one with coefficients `Frac(O)/O`,
-so its length is bounded by the length with divisible coefficients.
+*Origin:* adapted from the published comparison of a Selmer group with torsion coefficients with the torsion of the
+Selmer group with divisible coefficients, which `SelmerIwasawaCohomology §2.18` states as a surjection for the
+structures with finite conditions outside a finite set and relaxed on it, and
+`EulerSystemsAndKolyvaginSystems §0.6 (b)` as an isomorphism at finite level under the vanishing of invariants: here
+for an arbitrary Selmer structure and the structure it induces, with the kernel; the clause *Propagated conditions
+are induced* is this roadmap's own formulation.
 
-*Method of the formal proof:* the conditions of 9.2 (the cocycle relation, local constancy, vanishing on inertia, the
-relations of `L`) are conditions on the functions themselves, preserved and reflected by an injective map of
-coefficients; so composition with `O/a → Frac(O)/O` identifies the module with coefficients `O/a` with the `a`-torsion
-of the one with coefficients `Frac(O)/O`.
+*Method of the formal proof:* on the modules of cocycles of 10.7 the conditions (the cocycle relation, local
+constancy, vanishing on inertia, the relations) are conditions on the functions themselves, preserved and reflected by
+an injective map of coefficients, so composition with `f` is a bijection from the module with coefficients `O/a` onto
+the `a`-torsion of the module with coefficients `B`, for every function `ρ : G_E → M_n(O)` and every set of
+relations, and the length with coefficients `O/a` is at most the length with coefficients `Frac(O)/O`. 10.7 (d)
+relates that bijection to the statement below.
 
-Let `O` be a discrete valuation ring, `ρ : G_E → M_n(O)`, `S` a set of places, `L` a set of relations and `a ≠ 0`. For an
-injective `f : O/a → B` onto the `a`-torsion of `B`, composition with `f` maps the Selmer module with coefficients `O/a` onto the
-`a`-torsion of the Selmer module with coefficients `B`. In particular the Selmer module with coefficients `O/a` has the length
-of the `a`-torsion of the Selmer module with coefficients `Frac(O)/O`, and so at most its length, the *divisible Selmer
-length*.
+*Proof route:* the long exact sequence of `0 → Bⁿ[a] → Bⁿ → aBⁿ → 0`, the second map multiplication by `a`
+(`ProfiniteCohomology §5.3`), gives the kernel `δ((aBⁿ)^{G_E}) ≅ (aBⁿ)^{G_E}/a·(Bⁿ)^{G_E}` of
+`H¹(G_E, Bⁿ[a]) → H¹(G_E, Bⁿ)` and its image `ker(H¹(G_E, Bⁿ) → H¹(G_E, aBⁿ))`, which lies in the `a`-torsion; that
+of `0 → aBⁿ → Bⁿ → Bⁿ/aBⁿ → 0` shows that this image is the whole `a`-torsion when `(Bⁿ/aBⁿ)^{G_E} = 0`. Through `f`,
+`(O/a)ⁿ` is `Bⁿ[a]`. By 9.2 (induced structure) the Selmer group of the induced structure is the inverse image of
+`H¹_𝓛(E, Bⁿ)` under `f_*`; the classes in the kernel become `0` in `H¹(G_E, Bⁿ)` and so lie in it. For
+`B = Frac(O)/O`, `aBⁿ = Bⁿ` and `Bⁿ/aBⁿ = 0`. *Propagated conditions are induced:* let `V = Oⁿ ⊗ Frac(O)`,
+`W = (Frac(O)/O)ⁿ` and `D = D_{A_v}`. Every injective `f : O/a → Frac(O)/O` onto the `a`-torsion is a unit of `O`
+times `f₀ : x ↦ a⁻¹x`, and `L(O/a)`, `L(Frac(O)/O)` are `O`-submodules, so it is enough to treat `f₀`. The image of
+`t ∈ L` in `H¹(D, (O/a)ⁿ)` goes under `f₀` to the image of `a⁻¹t ∈ L ⊗ Frac(O)`. Conversely let the image of `x`
+under `f₀` be the image of `u ∈ L ⊗ Frac(O)`. The long exact sequences of `0 → Oⁿ → Oⁿ → (O/a)ⁿ → 0` (multiplication
+by `a`) and of `0 → Oⁿ → V → W → 0` (`ArithmeticGaloisDuality §R02.1.2`, *Long exact sequences for continuous
+cohomology*) have the same connecting map on `x` and on its image under `f₀`, and that of the second sequence is `0`
+on the image of `H¹(D, V)`; so `x` is the reduction of some `t₀ ∈ H¹(D, Oⁿ)`, and `a⁻¹t₀ − u` is the image of some
+`t₁ ∈ H¹(D, Oⁿ)`. Then `t₀ − at₁` maps to `au ∈ L ⊗ Frac(O)` in `H¹(D, V) = H¹(D, Oⁿ) ⊗ Frac(O)`
+(`ArithmeticGaloisDuality §R02.1.3`, *Rationalisation of lattice cohomology*), so it lies in `L`, the quotient by `L`
+being torsion-free; and `x` is its reduction.
 
-**In standard terms.** For relations cut out by local conditions as in 10.7, vanishing on the coboundaries, the
-corresponding map on Selmer groups of classes, `H¹_ℒ(G_E, (O/a)ⁿ) → H¹_ℒ(G_E, (Frac(O)/O)ⁿ)[a]`, is onto, with kernel
-the image of the invariants `((Frac(O)/O)ⁿ)^{G_E}` (10.7 (d)); on modules of cocycles no coboundaries are divided out,
-and the map is bijective.
+Let `O` be a discrete valuation ring, `ρ : G_E → GL_n(O)`, `B` and `𝓛 = (S, T, (A_v, ℒ_v))` as in 9.2, with `ρ(I_A)`
+acting trivially on `Bⁿ` for every place `A` over a finite place not in `S`. Let `a ≠ 0`, `f : O/a → B` injective
+onto `B[a]`, and `𝓛[a]` the structure induced by `𝓛` on `O/a` along `f`. Then `f` induces a map
+`H¹_{𝓛[a]}(E, (O/a)ⁿ) → H¹_𝓛(E, Bⁿ)[a]` whose kernel is the image of `(aBⁿ)^{G_E}` under the connecting map of
+`0 → Bⁿ[a] → Bⁿ → aBⁿ → 0` (the second map multiplication by `a`; through `f`, `(O/a)ⁿ` is `Bⁿ[a]`), isomorphic to
+`(aBⁿ)^{G_E}/a·(Bⁿ)^{G_E}`, and which is onto if `(Bⁿ/aBⁿ)^{G_E} = 0`. In particular, for
+`B = Frac(O)/O`,
+`0 → (Bⁿ)^{G_E}/a·(Bⁿ)^{G_E} → H¹_{𝓛[a]}(E, (O/a)ⁿ) → H¹_𝓛(E, Bⁿ)[a] → 0`
+is exact, so that
+`len H¹_{𝓛[a]}(E, (O/a)ⁿ) = len H¹_𝓛(E, Bⁿ)[a] + len((Bⁿ)^{G_E}/a·(Bⁿ)^{G_E})`,
+which is at most the *divisible Selmer length* `len H¹_𝓛(E, (Frac(O)/O)ⁿ)` plus `len((Bⁿ)^{G_E}/a·(Bⁿ)^{G_E})`. If
+`(Bⁿ)^{G_E} = 0`, as when some `γ ∈ G_E` has `ρ(γ) = ζ·1` with `ζ − 1` a unit of `O`, the map is an isomorphism
+`H¹_{𝓛[a]}(E, (O/a)ⁿ) ≅ H¹_𝓛(E, (Frac(O)/O)ⁿ)[a]`, and the length with coefficients `O/a` is at most the divisible
+Selmer length.
+*Propagated conditions are induced.* Let `O` be the ring of integers of a finite extension of `ℚ_ℓ` and `ρ`
+continuous. For `v ∈ T` let `L ⊆ H¹(D_{A_v}, Oⁿ)` (continuous cohomology of the lattice `Oⁿ` with its `ℓ`-adic
+topology, `ArithmeticGaloisDuality §R02.1.2`) be an `O`-submodule with torsion-free quotient, and for `B = O/a`
+(`a ≠ 0`) or `B = Frac(O)/O` let `L(B) ⊆ H¹(D_{A_v}, Bⁿ)` be the image of `L`, respectively of `L ⊗ Frac(O)`. Then
+`L(O/a)` is the inverse image of `L(Frac(O)/O)` under `f_*`: a structure whose conditions are such images is the
+structure induced by the one with coefficients `Frac(O)/O`.
 
-*Needs:* 9.2.
+**In standard terms.** For the structures of `SelmerIwasawaCohomology §2.18` (finite conditions outside a finite set,
+relaxed on it), whose conditions with coefficients `O/a` are the inverse images of those with coefficients
+`Frac(O)/O`, the statement with `B = Frac(O)/O` is the surjection stated there, with its kernel.
 
-[ShortProof], `Lib/GaloisRep/Main/DivisibleSelmerModules` (`New.Selmer.range_selmerModuleMapOfInjective`, `New.Selmer.length_torsionBy_selmerModule_divisibleQuot`, `New.Selmer.length_selmerModule_le_divisibleQuot`, `New.Selmer.divisibleSelmerLength`, `New.Selmer.length_le_divisibleSelmerLength`)
+*Needs:* 9.2; `ProfiniteCohomology §5.3` (The long exact sequence); `ArithmeticGaloisDuality §R02.1.2` (Continuous
+cochains into inverse limits); `ArithmeticGaloisDuality §R02.1.3` (Lattices, rational and torsion coefficients).
+
+[ShortProof], `Lib/GaloisRep/Main/DivisibleSelmerModules` (`New.Selmer.range_selmerModuleMapOfInjective`, `New.Selmer.length_torsionBy_selmerModule_divisibleQuot`, `New.Selmer.length_selmerModule_le_divisibleQuot`, `New.Selmer.divisibleSelmerLength`, `New.Selmer.length_le_divisibleSelmerLength`), for the bijection on the modules of cocycles of 10.7 (d)
 
 ## Layer 10: Comparison with the standard theory
 
 The standard theory is the reference for the objects of this roadmap: semisimple representations; Galois
 representations attached at almost all places; unramified, crystalline and potentially crystalline representations,
 with their labelled Hodge–Tate weights and Weil–Deligne representations; base change through `GL_n`; Selmer groups of
-cohomology classes. This layer states how each object of the route is related to its standard counterpart, by an
-identification or by the implication that holds, and states the results of Layers 5 and 7–9 on the standard objects.
-The standard theorems are those of AutomorphicGaloisRepresentationsPartII, EndoscopicTransferAndUnitaryTraceComparison
-and PotentialAutomorphyInfrastructurePartII, assembled for definite unitary groups in
+cohomology classes, which 9.2 defines and 10.7 relates to the modules of cocycles with which the formal proof works.
+This layer states how each object of the route is related to its standard counterpart, by an identification or by the
+implication that holds, and states the results of Layers 5 and 7–9 on the standard objects. The standard theorems
+are those of AutomorphicGaloisRepresentationsPartII, EndoscopicTransferAndUnitaryTraceComparison and
+PotentialAutomorphyInfrastructurePartII, assembled for definite unitary groups in
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §§14.1, 15.1, 16.1`; the
-`p`-adic notions of CrystallineRepresentationsAndKisinModules are compared with Fontaine's in
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory). The route does not use this
-layer.
+`p`-adic notions of CrystallineRepresentationsAndKisinModules are identified with Fontaine's in its
+§§3.1, 3.4, 3.5, 3.7. The route does not use this layer.
 
 ### 10.1 Semisimplicity and the non-degenerate trace form
 
-*Origin:* comparison of the definition of semisimplicity in the Conventions with the usual one; not part of the formal
-proof.
+*Origin:* comparison of the semisimplicity of the Conventions with the non-degeneracy of the trace form, the form in
+which the formal proof states semisimplicity; not part of the formal proof.
 
-*Route:* (a) an element `x` of the Jacobson radical of `A` makes every `xa`, `a ∈ A`, nilpotent, so `tr(xa) = 0` and
-`x = 0`; a finite-dimensional algebra with zero radical is semisimple, and so is every module over it. (b) the radical
-of `A` acts by zero on every simple module, so a faithful semisimple module makes `A` semisimple; in characteristic
-`0` it stays semisimple after extension of scalars to an algebraic closure `k̄`, where `A ⊗ k̄ ≅ Π_i M_{d_i}(k̄)` acts
-on `k̄ⁿ ≅ ⊕_i (k̄^{d_i})^{m_i}` with every `m_i ≥ 1`, so that `tr(xy) = Σ_i m_i·tr(x_iy_i)`; this form is
-non-degenerate, because the trace form of a matrix algebra is and every `m_i` is invertible in `k̄`, and
-non-degeneracy over `k̄` gives it over `k` (the Gram determinant on a basis of `A`). (c) is a computation.
+*Route:* (a) is 2.1 (f). (b) is 2.1 (g). (c) is a computation.
 
 Let `k` be a field, `G` a group, `r : G → GL_n(k)` a homomorphism and `A ⊆ M_n(k)` the `k`-span of `r(G)`, a subalgebra.
-(a) If `r` is semisimple in the sense of the Conventions (the trace form `(x, y) ↦ tr(xy)` is non-degenerate on `A`),
-then `A` is a semisimple algebra and `kⁿ` is a semisimple representation of `G`, a direct sum of irreducible
-subrepresentations (Mathlib's `IsSemisimpleModule` over the group algebra), in every characteristic.
-(b) If `k` has characteristic `0`, the converse holds: `r` is semisimple in the sense of the Conventions exactly when
-`kⁿ` is a semisimple representation of `G`.
+(a) If the trace form `(x, y) ↦ tr(xy)` is non-degenerate on `A`, then `A` is a semisimple algebra and `kⁿ` is a
+semisimple representation of `G`, a direct sum of irreducible subrepresentations (Mathlib's `IsSemisimpleModule` over
+the group algebra), in every characteristic.
+(b) If `k` has characteristic `0`, the converse holds: `kⁿ` is a semisimple representation of `G` exactly when the trace
+form is non-degenerate on `A`.
 (c) In characteristic `p > 0` the converse fails: the trivial representation of rank `p` is semisimple, while `A = k`
 and `tr(1) = p = 0`.
 
-*Needs:* none.
+*Needs:* 2.1.
 
 ### 10.2 Attached representations and attachment at almost all places
 
@@ -1730,8 +1962,8 @@ functoriality under twist, dual, conjugation and base change); not part of the f
 
 *Route:* (a) for `w` outside the exceptional set, every Frobenius datum `(w, A, s)` satisfies the bound of 1.5 for
 every `η`, so the condition of 1.2 holds with `O = V`. (b) a representation attached to `P` in the sense of 1.5 has
-the traces of `r₀` (1.6 (b), with (a)); both are semisimple in the sense of the Conventions (10.1 (b) for `r₀`), so
-they are conjugate (2.1 (b)); conversely the conditions of (a) and of 1.5 are unchanged by conjugation. (c) every
+the traces of `r₀` (1.6 (b), with (a)); both are semisimple, so they are conjugate (2.1 (b)); conversely the
+conditions of (a) and of 1.5 are unchanged by conjugation. (c) every
 Frobenius datum at `w_k` has `s ∈ H_k = Gal(Ω/E(μ_{ℓ^k}))`; the `H_k` decrease to a closed subgroup of infinite index,
 which has empty interior, so a nonempty open `V` is contained in no `H_K` for `K` large, and then `O = V ∖ H_K` is a
 nonempty open set that meets no Frobenius datum at `w_k` for `k ≥ K`, which is the condition of 1.2 for the stated
@@ -1739,7 +1971,7 @@ sets. With 1.2 (a), the sets of data at which the bound of 1.5 holds for `P` and
 contain most Frobenii together.
 
 Let `E ⊂ Ω` be a number field, `P = (P_w)` a system of complex polynomials indexed by the finite places, and `ℓ`, `ι`
-as in the Conventions. A continuous `r₀ : G_E → GL_n(ℚ̄_ℓ)`, semisimple in the usual sense, is *attached to `P` at
+as in the Conventions. A continuous semisimple `r₀ : G_E → GL_n(ℚ̄_ℓ)` is *attached to `P` at
 almost all places* if, for all but finitely many finite places `w` of prime norm, `r₀` is trivial on `I_A` and
 `det(X − r₀(s)) = ι(P_w)` for every place `A` over `w` and every geometric Frobenius `s` at `A` of norm `q_w`. When
 `P_w` is, for all but finitely many `w`, the polynomial `P_w(π_w; X)` of a regular algebraic cuspidal representation
@@ -1757,7 +1989,7 @@ the existence form of Chebotarev's theorem cited in 1.2 applied to the trivial c
 Frobenius data that contains all data at the places other than the `w_k` contains most Frobenii, so a system `P′` that
 differs from `P` only at the `w_k` has the same attached representations, in the sense of 1.5, as `P`.
 
-*Needs:* 1.2, 1.5, 1.6, 2.1, 10.1; `AutomorphicGaloisRepresentationsPartII` AG2.0 (A Galois representation attached to
+*Needs:* 1.2, 1.5, 1.6, 2.1; `AutomorphicGaloisRepresentationsPartII` AG2.0 (A Galois representation attached to
 `π` at the good places, and its functoriality under twist, dual, conjugation and base change).
 
 ### 10.3 The local conditions of 1.3 and the standard local conditions
@@ -1774,15 +2006,15 @@ both (Cayley–Hamilton). (b) `r_A` is continuous on a compact group, so it has 
 `ℚ̄_ℓ`, each a direct sum of copies of `V_C` as a representation over `ℚ_ℓ`. A period of `ℚ̄_ℓⁿ` fixed by a subgroup
 lies in some `B_max ⊗ V_{C′}`, and finitely many fixed periods spanning the image of a basis of `V_C` lie in one of
 them; so the `B_max`-spanning and near-`1` conditions on `ℚ̄_ℓⁿ` hold exactly when they do on `V_C`;
-by CrystallineRepresentationsAndKisinModules §7.2(g), these are exactly the imported crystalline and potentially
+by CrystallineRepresentationsAndKisinModules §3.1 (a), these are exactly the imported crystalline and potentially
 crystalline predicates on `ℚ̄_ℓⁿ`. Thus `ℚ̄_ℓⁿ` is crystalline, or potentially crystalline, exactly when `V_C` is,
 its periods fixed near `1` are the union of those of the `V_{C′}`, and its linearised
-Frobenius restricts to theirs. To the `V_{C′}`, read through `j` (§7.2 (d) there),
-CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory) applies: by its §7.2 (b), (c)
+Frobenius restricts to theirs. To the `V_{C′}`, read through `j` (§3.5 (f) there),
+CrystallineRepresentationsAndKisinModules §§3.4, 3.5, 3.7 apply: by its §3.5 (d), (e)
 the auxiliary `B_max` criteria are equivalent to the canonical comparison-map predicates (and the dimension
-criteria on these finite-dimensional `ℚ_ℓ`-models), by its §7.4 (b), (c) its
+criteria on these finite-dimensional `ℚ_ℓ`-models), by its §3.7 (g), (h) its
 linearised Frobenius of `(s, k)` is the operator of `s` of Fontaine's recipe extended linearly to the periods, and by
-its §7.3 (b), (c) its jumps at a coefficient embedding are labelled Hodge–Tate weights. A de Rham representation is
+its §3.4 (h), (i) its jumps at a coefficient embedding are labelled Hodge–Tate weights. A de Rham representation is
 potentially semistable, and it is potentially crystalline exactly when `N = 0` (`PadicHodgeTheory §5.3`). For the
 labels: a `g`-semilinear map as in 1.3, composed with `g⁻¹`, is linear for the coefficients, and the coefficients in
 `K` act on its target through `g⁻¹|_K`. Two local data at `A` differ by conjugation by an element of `Gal(ℚ̄_ℓ/ℚ_ℓ)`:
@@ -1830,43 +2062,60 @@ compatibility of `r` with `f` at `A` in rank `N` (1.5).
 polynomials that annihilate its operators, and of finite type asks `N = 0` without recording `N`; a polynomial that
 kills an element need not be the characteristic polynomial of its operator.
 
-*Needs:* 1.3, 2.2; CrystallineRepresentationsAndKisinModules §§7.2, 7.3, 7.4 (crystalline representations; Hodge–Tate
-jumps; the linear Frobenius and the Weil–Deligne representation) of its Layer 7 (Comparison with the standard theory);
-`ArithmeticGaloisRepresentations §2.1` (Decomposition groups); `ArithmeticGaloisRepresentations §2.4` (Arithmetic
-Weil–Deligne adapter); `PadicHodgeTheory §5.3` (Potentially semistable periods and Fontaine's recipe).
+*Needs:* 1.3, 2.2; CrystallineRepresentationsAndKisinModules §§3.1, 3.4, 3.5, 3.7 (the comparison criterion;
+Hodge–Tate jumps and labelled weights; crystalline representations and groups acting through `j`; the linear
+Frobenius and Fontaine's operators); `ArithmeticGaloisRepresentations §2.1` (Decomposition groups);
+`ArithmeticGaloisRepresentations §2.4` (Arithmetic Weil–Deligne adapter); `PadicHodgeTheory §5.3` (Potentially
+semistable periods and Fontaine's recipe).
 
 ### 10.4 The representation attached to an eigenform is the one attached to its base change to `GL_n`
 
 *Origin:* the standard theorem from which 7.3 is adapted (7.3, *Origin*), in its form for definite unitary groups
 through weak base change to `GL_n`; not part of the formal proof.
 
-*Route:* (a) is 7.3 (i). (b) `BC(Π)` and its blocks are given by `EndoscopicTransferAndUnitaryTraceComparison §6.29`
-(`[E⁺:ℚ] ≥ 2`, as `E` contains `ℚ(ζ_5040)`), and `r_{ℓ,ι}(Π)` by
+*Route:* (a) By `AutomorphicFormsOnReductiveGroups §7.5` (automorphic realisation of the forms with `F(γg) = ρ(γ)F(g)`;
+`π_∞ ≅ V_ℂ^∨` for irreducible coefficients), an eigenform `f` has a nonzero component in an automorphic representation
+`Π` of the unitary group, and the projection commutes with right translation, so `Π` has a vector fixed by `K_w`
+wherever `f` is spherical at `w`, with the eigenvalues of `f` under the `T_{w,j}` at split such `w`. The coefficient
+representation `ρ_κ` lets a component act through its entrywise conjugate (AdelicUnitaryGroupsAndAlgebraicModularForms
+§6.1), so it is the dual of the representation of highest weight `λ_v` read through `Φ_v`, and `Π_v` has highest weight
+`λ_v` at `τ = Φ_v` and `−w₀λ_v` at the other embedding over `v`. (b) `BC(Π)` and its blocks are given by
+`EndoscopicTransferAndUnitaryTraceComparison §6.29` (`[E⁺:ℚ] ≥ 2`, as `E` contains `ℚ(ζ_5040)`), and `r_{ℓ,ι}(Π)` by
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1`, from
-`AutomorphicGaloisRepresentationsPartII` AG2.3 (Arbitrary regular conjugate-self-dual existence) and AG2.2 (Twisting
-an essentially self-dual form into unitary type) for each block; for `ℓ` odd with every place above `ℓ` split in `E`
-it is also the representation of `PotentialAutomorphyInfrastructurePartII §3.6`, as §16.1 notes. At all but finitely
-many places `w` of prime norm, `w` is split and `f` has Hecke polynomial `P_w` at `w`, and the Satake computation of
-7.3 (ii) gives `P_w(BC(Π)_w; X) = P_w`; so §16.1 gives attachment at almost all places, and 10.2 (b) the rest. (c)
-Away from `ℓ`: §16.1, with `BC(Π)_w` unramified wherever `Π` has a vector fixed by `K_w` (the local matching at split
-and at unramified places of §6.29; `K_w` is hyperspecial at the places not split, `E/E⁺` being unramified), and 7.3
-(ii) at a split `w`. Above `ℓ`: §16.1 gives crystallinity and the labelled weights, which are `J_κ` by the computation
-of 7.3 (iv) (`AutomorphicGaloisRepresentationsPartII` AG2.0 (The Hodge–Tate multiset attached to a weight:
-`HT_τ = {a_{ιτ,1} + n − 1, …, a_{ιτ,n}}`) for the weight `a_σ = −w₀λ_σ` of `BC(Π)`), read through 10.3 (b). At a split
-`w ∣ ℓ`, `BC(Π)_w`, which is `Π_w` read through `ι_w`, is unramified, so its parameter is unramified with `N = 0`
-(`AutomorphicGaloisRepresentationsPartII` AG2.5 (Comparison of the early polynomial with normalized local Langlands)).
-The `π_{i,w}` are tempered (AG2.5 (Temperedness of regular unitary-type cuspidal forms), applied to the conjugate
-self-dual twist of AG2.2, which differs from `π_i` by a unitary character), so `BC(Π)_w` is the Langlands quotient of
-the `π_{i,w} ⊗ |det|^{(d_i−1)/2−j}` (`AutomorphicSpectralTheory §4.14a`, `AutomorphicSpectralTheory §7.0b`,
-`AutomorphicLFunctionsAndLocalFactors §AL.R.4`) and its parameter is the sum of theirs
-(`EndoscopicTransferAndUnitaryTraceComparison §10.26`, `EndoscopicTransferAndUnitaryTraceComparison §10.30`). Hence
-each `rec(π_{i,w})` is unramified with `N = 0`, and `π_{i,w}`, having the parameter of the spherical representation
-with the same Frobenius eigenvalues, is that representation (`rec` is injective on isomorphism classes, §10.26). So
-every block `π_i ⊗ |det|^{s_{ij}}` of §16.1 is regular algebraic, polarized, cuspidal and unramified at `w`, and
-`AutomorphicGaloisRepresentationsPartII` AG2.6 (Polarized admissibility at the coefficient prime), in its Iwahori
+`AutomorphicGaloisRepresentationsPartII` AG2.3 (Arbitrary regular conjugate-self-dual existence) and AG2.2 (Twisting an
+essentially self-dual form into unitary type) for each block; for `ℓ` odd with every place above `ℓ` split in `E` it is
+also the representation of `PotentialAutomorphyInfrastructurePartII §3.6`, as §16.1 notes. At a split `w`, `BC(Π)_w` is
+the component of `Π` read on `GL_n(E_w)` through `ι_w` (§16.1, with the local matching at unramified and split finite
+places of §6.29); where `f` has Hecke polynomial `Q` at `w`, the Satake parameters `α_i` of `Π_w` have
+`q_w^{j(n−j)/2}e_j(α)` as eigenvalue of `T_{w,j}`, so `P_w(BC(Π)_w; X) = Π_i (X − q_w^{(n−1)/2}α_i) = H_{q_w,n}(t) = Q`
+(`AutomorphicGaloisRepresentationsPartII` AG2.0 (Automorphic specialization of the integral Hecke polynomial)). At all
+but finitely many places `w` of prime norm, `w` is split, `w ∤ ℓ` and `f` has Hecke polynomial `P_w` at `w`, so
+`P_w(BC(Π)_w; X) = P_w` there; so §16.1 gives attachment at almost all places, and 10.2 (b) the rest. (c) The properties
+below are unchanged by conjugation, so by (b) it is enough to treat `r_{ℓ,ι}(Π)`. Away from `ℓ`: §16.1, with `BC(Π)_w`
+unramified wherever `Π` has a vector fixed by `K_w` (the local matching at split and at unramified places of §6.29;
+`K_w` is hyperspecial at the places not split, `E/E⁺` being unramified), and the Satake computation of (b) at a split
+`w`. Above `ℓ`: §16.1 gives crystallinity and the labelled weights `{i − 1 − λ_{v,i}}` at `Φ_v` and, since
+`λ_{τ∘c} = −w₀λ_τ`, `{λ_{v,i} + n − i}` at the other embedding over `v` (`AutomorphicGaloisRepresentationsPartII` AG2.0
+(The Hodge–Tate multiset attached to a weight: `HT_τ = {a_{ιτ,1} + n − 1, …, a_{ιτ,n}}`) for the weight `a_σ = −w₀λ_σ`
+of `BC(Π)`, with the highest weights of (a)), which are the jumps `J_κ` in rank `n`, read through 10.3 (b), that is,
+through the identification of the jumps of CrystallineRepresentationsAndKisinModules §3.1 with the labelled
+Hodge–Tate weights of PadicHodgeTheory §§3.3–3.5 in CrystallineRepresentationsAndKisinModules §3.4 (h), (i). The
+signs agree as they stand: in §16.1 the cyclotomic character has weight `−1`, and in
+CrystallineRepresentationsAndKisinModules §3.1 jump `−1` (in PadicHodgeTheory it has weight `+1`, so a jump `u` is a
+weight `−u` there). At a split `w ∣ ℓ`, `BC(Π)_w`, which is `Π_w` read through `ι_w`, is unramified, so its parameter is
+unramified with `N = 0` (`AutomorphicGaloisRepresentationsPartII` AG2.5 (Comparison of the early polynomial with
+normalized local Langlands)). The `π_{i,w}` are tempered (AG2.5 (Temperedness of regular unitary-type cuspidal forms),
+applied to the conjugate self-dual twist of AG2.2, which differs from `π_i` by a unitary character), so `BC(Π)_w` is the
+Langlands quotient of the `π_{i,w} ⊗ |det|^{(d_i−1)/2−j}` (`AutomorphicSpectralTheory §4.14a`,
+`AutomorphicSpectralTheory §7.0b`, `AutomorphicLFunctionsAndLocalFactors §AL.R.4`) and its parameter is the sum of
+theirs (`EndoscopicTransferAndUnitaryTraceComparison §10.26`, `EndoscopicTransferAndUnitaryTraceComparison §10.30`).
+Hence each `rec(π_{i,w})` is unramified with `N = 0`, and `π_{i,w}`, having the parameter of the spherical
+representation with the same Frobenius eigenvalues, is that representation (`rec` is injective on isomorphism classes,
+§10.26). So every block `π_i ⊗ |det|^{s_{ij}}` of §16.1 is regular algebraic, polarized, cuspidal and unramified at `w`,
+and `AutomorphicGaloisRepresentationsPartII` AG2.6 (Polarized admissibility at the coefficient prime), in its Iwahori
 case, and AG2.5 (Comparison of the early polynomial with normalized local Langlands) make its Weil–Deligne
-representation at `w` unramified, with Frobenius polynomial the factor of `P_w(BC(Π)_w; X)` contributed by the block
-(as computed in §16.1); the product of these factors is `ι(Q)`. (d) 10.3 (c), with (b) and (c).
+representation at `w` unramified, with Frobenius polynomial the factor of `P_w(BC(Π)_w; X)` contributed by the block (as
+computed in §16.1); the product of these factors is `ι(Q)`. (d) 10.3 (c), with (b) and (c).
 
 Let `E` be a CM field containing a primitive `5040`-th root of unity, `n ≥ 1`, `κ = (λ_v)` a weight and `f` an
 eigenform of weight `κ` on `U(n)` for a system `P`.
@@ -1894,12 +2143,14 @@ geometric Frobenius `s` at `A` of norm `q_w`.
 Weil data is the statement of 7.3. `SphCompat` alone does not give (c): a polynomial that kills an operator need not
 be its characteristic polynomial, and (c) comes from (b).
 
-*Needs:* 1.1, 1.5, 7.3, 10.2, 10.3; `AutomorphicFormsOnReductiveGroups §7.5` (Finite stabilizers, base change and
-automorphic realization); `EndoscopicTransferAndUnitaryTraceComparison §6.29` (Public cohomological unitary weak base
-change and descent);
+*Needs:* 1.1, 1.5, 7.3, 10.2, 10.3; AdelicUnitaryGroupsAndAlgebraicModularForms §6.1 (the coefficient
+representation); `AutomorphicFormsOnReductiveGroups §7.5` (Finite stabilizers, base change and automorphic
+realization); `EndoscopicTransferAndUnitaryTraceComparison §6.29` (Public cohomological unitary weak base change and
+descent);
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1` (Galois
-representations of definite unitary groups); `AutomorphicGaloisRepresentationsPartII` AG2.0 (The Hodge–Tate multiset
-attached to a weight: `HT_τ = {a_{ιτ,1} + n − 1, …, a_{ιτ,n}}`), AG2.2 (Twisting an essentially self-dual form into
+representations of definite unitary groups); `AutomorphicGaloisRepresentationsPartII` AG2.0 (Automorphic
+specialization of the integral Hecke polynomial), AG2.0 (The Hodge–Tate multiset attached to a weight:
+`HT_τ = {a_{ιτ,1} + n − 1, …, a_{ιτ,n}}`), AG2.2 (Twisting an essentially self-dual form into
 unitary type), AG2.3 (Arbitrary regular conjugate-self-dual existence), AG2.5 (Comparison of the early polynomial with
 normalized local Langlands), AG2.5 (Temperedness of regular unitary-type cuspidal forms), AG2.6 (Polarized
 admissibility at the coefficient prime); `AutomorphicSpectralTheory §4.14a` (Number-field `GLₙ` residual blocks);
@@ -2051,76 +2302,145 @@ polynomials above the matched split places; it asks nothing at the other places.
 `EndoscopicTransferAndUnitaryTraceComparison §6.29` (Public cohomological unitary weak base change and descent);
 `PotentialAutomorphyInfrastructurePartII §3.5` (Base change and descent between definite unitary groups and `GL_n`).
 
-### 10.7 Selmer modules of cocycles and Selmer groups of classes
+### 10.7 Cocycles of Selmer classes and the modules of cocycles of the formal proof
 
-*Origin:* comparison of the Selmer modules of 9.2 with Selmer groups in Galois cohomology; not part of the formal proof.
+*Origin:* comparison of the Selmer groups of 9.2 with the modules of cocycles, cut out by linear relations, with which
+the formal proof works; not part of the formal proof, except the bijection on functions in (d).
 
-*Route:* (a) A cocycle whose class lies in `H¹_ℒ` is continuous, hence locally constant as `Bⁿ` is discrete; it
-vanishes on `I_A` for `A` over a place not in `S`, because its restriction there is a coboundary and `ρ(I_A)` acts
-trivially; and its restriction to `D_{A_v}` lies in `ℒ_v`, which contains the coboundaries, so it obeys `L_v`. Global
-coboundaries are such cocycles. An element of the Selmer module is a continuous cocycle, unramified outside `S`, whose
-restriction to `D_{A_v}` obeys `L_v`, hence lies in `ℒ̄_v`. (b) and (c) follow. (d) Take the cohomology of
-`0 → Bⁿ[a] → Bⁿ → Bⁿ → 0`, the second map multiplication by `a`. A class of `H¹_ℒ(G_E, Bⁿ)` killed by `a` has a
-representative `c` with `a·c(g) = (g − 1)y`; with `a·y′ = y` (`B` is divisible), `c(g) − (g − 1)y′` takes values in
-`Bⁿ[a]`, still vanishes on the inertia groups outside `S`, and still obeys `L_v`, which gives surjectivity. The kernel
-is the image of the connecting map from `(Bⁿ)^{G_E}`, whose values are coboundaries into `Bⁿ`; these vanish on the
-inertia groups outside `S` and obey the relations. On cocycles, composition with `f` is the bijection of 9.3.
+*Route:* (a) A cocycle whose class lies in `H¹_𝓛(E, Bⁿ)` is continuous, hence locally constant as `Bⁿ` is discrete;
+it vanishes on `I_A` for `A` over a finite place not in `S`, because its restriction there is a coboundary and
+`ρ(I_A)` acts trivially; and its restriction to `D_{A_v}` lies in `ℒ_v^Z`, which contains the coboundaries, so it
+obeys `L_v`. Global coboundaries are such cocycles. An element of `Z¹(ρ, S, L; B)` is a continuous cocycle, unramified
+outside `S`, whose restriction to `D_{A_v}` obeys `L_v`, so that its class lies in `ℒ̄_v`. (b) If `ℒ_v = ℒ̄_v`, a
+cocycle of `D_{A_v}` obeys `L_v` exactly when it lies in `ℒ_v^Z`, which with (a) gives the equality; `d⁰` identifies
+`Bⁿ/(Bⁿ)^{G_E}` with the coboundaries, and the lengths are read off these exact sequences as the counts of
+`ProfiniteCohomology §2.1` (*Cocycle counts from class counts*) are. For `L₀`, a cocycle obeys the relations of `L₀`
+supported on `D_{A_v}` exactly when its restriction lies in `ℒ_v^Z`, that is, exactly when it obeys `L_v`. (c) follows
+from (a). (d) The bijection holds because the conditions are conditions on the functions themselves, kept and
+reflected by the injective `O`-linear `f`. A cocycle of `D_{A_v}` in `(O/a)ⁿ` obeys `L_v` exactly when its composite
+with `f` does; so the classes of these cocycles are the conditions `f_*⁻¹(ℒ_v)` of the induced structure, they contain
+the coboundaries, and (b) applies to `O/a` with the set of all relations that they obey, which has the same solutions
+as `L`. The exact sequence of (b) for `O/a` then maps to the `a`-torsion of that for `B`, which stays exact on the
+right because `B¹(G_E, Bⁿ) ≅ Bⁿ/(Bⁿ)^{G_E}` is divisible; on the coboundaries the map is the inclusion of
+`Bⁿ[a]/(Bⁿ)^{G_E}[a]` into `(Bⁿ/(Bⁿ)^{G_E})[a]`, whose cokernel is `(Bⁿ)^{G_E}/a·(Bⁿ)^{G_E}` as `Bⁿ` is divisible; and
+the snake lemma gives the sequence. (e) Subtract from a cocycle `c` the coboundary of `(ρ(γ) − 1)⁻¹c(γ)`; a coboundary
+`dy` vanishing at `γ` has `(ρ(γ) − 1)y = 0`, so `y = 0`; and `(Bⁿ)^{G_E}` lies in the kernel of `ρ(γ) − 1`. (f) A
+cocycle `Z` of `Gal(Ω/E⁺)` in `M_e⁻` with `Z(c) = 0` has `Z(gc) = Z(g)` and `Z(cgc) = c·Z(gc) = −Z(g)` for `g ∈ G_E`;
+conversely an odd cocycle `z` of `G_E` extends by `Z(gc) = z(g)` to a cocycle of `Gal(Ω/E⁺)` that vanishes at `c`.
+Every class with zero restriction to `⟨c⟩` has such a cocycle, as `H¹(⟨c⟩, M_e⁻) = M_e⁻/2M_e⁻` and a cocycle with
+`Z(c) = −2m = (c − 1)m` minus the coboundary of `m` vanishes at `c`; two of them differ by `dy` with
+`(c − 1)y = −2y = 0`, and the elements of `M_e⁻` killed by `2` are fixed by `Gal(Ω/E⁺)` (they are `0` for odd `ℓ`,
+and `cyc^{−e}ε^{e+1}` takes odd values for `ℓ = 2`), so `dy = 0`. The subgroups `I_A` (`A` not above `ℓ`) and
+`D_A ∩ ker cyc` (`A` above `ℓ`) of `G_E` fix `M_e`, so on them the conditions on classes and on cocycles agree, and
+`z(hgh⁻¹) = h·z(g)` there for `h ∈ G_E`, so that one place over each place of `E` suffices. For the transversal
+`1, c`, the corestriction of `ProfiniteCohomology` Conventions (*Corestriction*) sends a cocycle `z` of `G_E` to the
+cocycle equal to `z(g) + c·z(cgc) = z(g) − z(cgc)` at `g ∈ G_E` and to `0` at `c`; and `x^c` satisfies the conditions
+of `H¹_{(ℓ)}(E, M_e)` with `x`. For the evaluation, replacing `z` by `z + dy` replaces `b` by `b + y`, which changes
+both terms by `(g − 1)y`, and two choices of `b` differ by an element killed by `2`, which `g` fixes. (g) A cocycle of
+degree one of the Selmer complex of 9.2 is a family `(z, (u_v), (b_v))`: a continuous cocycle `z` of `G_{ℚ,S}`, for
+each finite `v ∈ S` a cocycle `u_v` of `D_{A_v}` with class in `L_v`, and `b_v ∈ M` for every `v ∈ S`, with
+`res_v z − u_v = d b_v` at the finite places and `res_∞ z = d b_∞`, the `b_v` being taken with the sign of the
+*Evaluation* of (g), for which these hold; in these components the coboundaries are the families
+`(dx, (dm_v), (x − m_v)_v, x)`, `x, m_v ∈ M`, with no `m_∞` as the condition at the real place is `0`. Subtracting the
+coboundary with `x = b_∞` and `m_v = b_∞ − b_v` leaves a representative with every `b_v = 0`, that is, a cocycle `Z`
+with `Z(c) = 0` whose restrictions have classes in the `L_v`; it is unique, as a coboundary with every `b`-component `0`
+has `x = 0` and `m_v = 0`. A cocycle of `Gal(Ω/ℚ)` that vanishes on `I_A` for every `A` not above `Nl` factors through
+`G_{ℚ,S}`, and a member of the module vanishes there, `ℚ(μ_N)` being unramified outside `N`, so that
+`I_A ⊆ Gal(Ω/ℚ(μ_N))`; the subgroups of the conditions fix `M`, so that on them the conditions on classes and on
+cocycles agree and, as in (f), one place over each place of `ℚ` suffices. A coboundary changes `z` by `dx` and `b_∞` by
+`x`, hence `z(g) − (g − 1)b_∞` by `0`. A class of `H¹_𝒞(ℚ, M)` has a cocycle vanishing at `c`, and two such cocycles
+differ by `dy` with `(c − 1)y = 0`.
 
-Let `O`, `ρ`, `B`, `S` be as in 9.2, with `ρ : G_E → GL_n(O)` a homomorphism, `B` discrete with every element of `Bⁿ`
-fixed by an open subgroup of `G_E`, and `ρ(I_A)` acting trivially on `Bⁿ` for every place `A` over a place not in `S`.
-Let `T` be a finite set of finite places and, for `v ∈ T`, `A_v` a place of `Ω` over `v` and `ℒ_v` an `O`-module of
-locally constant cocycles `D_{A_v} → Bⁿ` containing the coboundaries. Let `L` be the union of the sets `L_v` of
-relations supported on `D_{A_v}` that every element of `ℒ_v` obeys, and `ℒ̄_v ⊇ ℒ_v` the locally constant cocycles
-that obey `L_v`. Let `H¹_ℒ ⊆ H¹(G_E, Bⁿ)` be the classes unramified at the places not in `S` whose restriction to
-`D_{A_v}` lies in `ℒ_v/B¹(D_{A_v}, Bⁿ)` for every `v ∈ T`, `Z¹_ℒ` the cocycles representing them, and `H¹_{ℒ̄}`,
-`Z¹_{ℒ̄}` the same for the `ℒ̄_v`.
-(a) `B¹(G_E, Bⁿ) ⊆ Z¹_ℒ ⊆ Sel(ρ, S, L; B) ⊆ Z¹_{ℒ̄}`. Hence `c ↦ [c]` maps the Selmer module onto a module between
-`H¹_ℒ` and `H¹_{ℒ̄}`, with kernel `B¹(G_E, Bⁿ) ≅ Bⁿ/(Bⁿ)^{G_E}`.
-(b) If `ℒ_v = ℒ̄_v` for every `v ∈ T`, the Selmer module is `Z¹_ℒ`, the full preimage of `H¹_ℒ`. For `S` finite, `O`
-the ring of integers of a finite extension of `ℚ_ℓ`, `ρ` continuous and `B = O/a` with `a ≠ 0` or `B = Frac(O)/O`,
-`H¹_ℒ` is the Selmer group `Sel_L(E, Bⁿ)` of `SelmerIwasawaCohomology §2.9` for `p = ℓ`, with `Σ` the finite set of
-the places of `S ∪ T` and of the places above `ℓ` and `∞`, and with the local conditions: `ℒ_v/B¹` at the places of
-`T` (intersected with the unramified classes at those not in `S`), all classes at the places of `S` not in `T` and at
-the infinite places, which are complex, and the unramified classes at the other places of `Σ`.
-(c) When the Selmer module has finite length, `len H¹_ℒ ≤ len Sel(ρ, S, L; B) − len(Bⁿ/(Bⁿ)^{G_E})`: a bound for the
-length of the Selmer module bounds that of the Selmer group.
-(d) Let `O` be a discrete valuation ring, `B = Frac(O)/O`, `a ≠ 0` and `f : O/a → B` injective onto `B[a]`. Let `L` be
-a set of relations, each supported on some `D_{A_v}` with `v ∈ T` and vanishing on the coboundaries `D_{A_v} → Bⁿ`,
-and let `H¹_ℒ(G_E, (O/a)ⁿ)` and `H¹_ℒ(G_E, Bⁿ)` be defined as above with, for `ℒ_v`, the cocycles into `(O/a)ⁿ`,
-respectively into `Bⁿ`, that obey the relations of `L` supported on `D_{A_v}`. Then composition with `f` maps
-`H¹_ℒ(G_E, (O/a)ⁿ)` onto `H¹_ℒ(G_E, Bⁿ)[a]`, with kernel the image of `(Bⁿ)^{G_E}`, isomorphic to
-`(Bⁿ)^{G_E}/a·(Bⁿ)^{G_E}`, while on the Selmer modules `Sel(ρ, S, L; O/a)` and `Sel(ρ, S, L; B)` it is the bijection
-onto the `a`-torsion of 9.3.
+Let `O`, `ρ`, `B` be as in 9.2 (`ρ : G_E → GL_n(O)` a homomorphism, every element of `Bⁿ` fixed by an open subgroup
+of `G_E`), `S` a set of finite places such that `ρ(I_A)` acts trivially on `Bⁿ` for every place `A` over a finite
+place not in `S`, and `T` a finite set of finite places. A *relation* is a finitely supported function
+`R : G_E → M_n(O)`; a function `c : G_E → Bⁿ` *obeys* `R` if `Σ_g R(g)c(g) = 0`. For a set `L` of relations,
+`Z¹(ρ, S, L; B)` is the `O`-module of the locally constant cocycles `c : G_E → Bⁿ` that vanish on `I_A` for every `A`
+over a finite place not in `S` and obey every relation of `L` (the module `New.selmerModule` of `[ShortProof]`). For
+`v ∈ T` let `A_v` be a place of `Ω` over `v` and `ℒ_v^Z` an `O`-module of locally constant cocycles `D_{A_v} → Bⁿ`
+containing the coboundaries, `ℒ_v = ℒ_v^Z/B¹(D_{A_v}, Bⁿ) ⊆ H¹(D_{A_v}, Bⁿ)`, `L_v` the set of the relations
+supported on `D_{A_v}` that every element of `ℒ_v^Z` obeys, `L` the union of the `L_v`, and `ℒ̄_v ⊇ ℒ_v` the classes
+of the locally constant cocycles `D_{A_v} → Bⁿ` that obey `L_v`. Let `𝓛` and `𝓛̄` be the Selmer structures
+`(S, T, (A_v, ℒ_v))` and `(S, T, (A_v, ℒ̄_v))` of 9.2, and `Z¹_𝓛`, `Z¹_{𝓛̄}` the modules of the cocycles whose classes
+lie in `H¹_𝓛(E, Bⁿ)`, respectively in `H¹_{𝓛̄}(E, Bⁿ)`.
+(a) `B¹(G_E, Bⁿ) ⊆ Z¹_𝓛 ⊆ Z¹(ρ, S, L; B) ⊆ Z¹_{𝓛̄}`. Hence `c ↦ [c]` maps `Z¹(ρ, S, L; B)` onto a module between
+`H¹_𝓛(E, Bⁿ)` and `H¹_{𝓛̄}(E, Bⁿ)`, with kernel `B¹(G_E, Bⁿ) ≅ Bⁿ/(Bⁿ)^{G_E}`.
+(b) If `ℒ_v = ℒ̄_v` for every `v ∈ T`, then `Z¹(ρ, S, L; B) = Z¹_𝓛`, the full preimage of `H¹_𝓛(E, Bⁿ)`:
+`0 → Bⁿ/(Bⁿ)^{G_E} → Z¹(ρ, S, L; B) → H¹_𝓛(E, Bⁿ) → 0` is exact, and
+`len Z¹(ρ, S, L; B) = len H¹_𝓛(E, Bⁿ) + len(Bⁿ/(Bⁿ)^{G_E})`; for a submodule `U` of cocycles,
+`len U = len [U] + len(U ∩ B¹(G_E, Bⁿ))`. This covers the module `Z¹(ρ, S, L₀; B)` of every set `L₀` of relations,
+each supported on some `D_{A_v}`, `v ∈ T`, and vanishing on the coboundaries `D_{A_v} → Bⁿ`: with `ℒ_v^Z` the cocycles
+obeying the relations of `L₀` supported on `D_{A_v}`, one has `ℒ_v = ℒ̄_v` and `Z¹(ρ, S, L₀; B) = Z¹(ρ, S, L; B)`. For
+the identification of `H¹_𝓛(E, Bⁿ)` with the Selmer group of `SelmerIwasawaCohomology §2.9`, see 9.2.
+(c) When `Z¹(ρ, S, L; B)` has finite length, `len H¹_𝓛(E, Bⁿ) ≤ len Z¹(ρ, S, L; B) − len(Bⁿ/(Bⁿ)^{G_E})`: a bound for
+the length of the module of cocycles bounds that of the Selmer group.
+(d) Let `O` be a discrete valuation ring, `a ≠ 0` and `f : O/a → B` injective onto `B[a]`. Composition with `f` is a
+bijection `Z¹(ρ, S, L; O/a) → Z¹(ρ, S, L; B)[a]` for every set `L` of relations. This is a statement on functions,
+which `[ShortProof]` proves for every function `ρ : G_E → M_n(O)`
+(`New.Selmer.range_selmerModuleMapOfInjective`); the bijection on functions has no general class-level counterpart
+for arbitrary matrix-valued functions and unrestricted relations. For `L` as in (b) and `B = Frac(O)/O` the exact
+sequence of 9.3 follows from it: the exact sequence of (b) for `O/a`, with the structure induced along `f`, maps to the
+`a`-torsion of that for `B`; the map is bijective on the modules of cocycles and, on the coboundaries, injective with
+cokernel `(Bⁿ)^{G_E}/a·(Bⁿ)^{G_E}`, and the snake lemma gives the sequence.
+(e) *Normalised representatives.* Let `γ ∈ G_E` with `ρ(γ) − 1` invertible on `Bⁿ`, as when `ρ(γ) = ζ·1` with
+`ζ − 1` a unit of `O`. Then `(Bⁿ)^{G_E} = 0`, every class of `H¹(G_E, Bⁿ)` contains exactly one cocycle vanishing at
+`γ`, and for `L` as in (b), `c ↦ [c]` is an isomorphism from `Z¹(ρ, S, L ∪ {c(γ) = 0}; B)`, the module for `L` and
+the relation `c(γ) = 0`, onto `H¹_𝓛(E, Bⁿ)`.
+(f) *Odd cocycles.* For `e ≥ 1` (9.2), every class `x` of `Ш⁻(E, Λ/ℓ^ν, e)` has exactly one cocycle `Z_x` that
+vanishes at `c`, and `x ↦ Z_x|_{G_E}` is an isomorphism onto the module of the locally constant cocycles
+`z : G_E → (Λ/ℓ^ν)(−e)` that vanish on `I_A` for `A` not above `ℓ` and on `D_A ∩ ker cyc` for `A` above `ℓ` and
+satisfy `z(cgc) = −z(g)` (the module `New.Selmer.shaOdd` of `[ShortProof]`), at every prime `ℓ`. For a cocycle `z` of
+`G_E` in `M_e`, `z^c(g) = z(cgc)` is a cocycle of `[z]^c`, and `z − z^c` is the restriction to `G_E` of the cocycle
+vanishing at `c` of the corestriction `cor⁻[z]` of `[z]` from `G_E` to `Gal(Ω/E⁺)` with values in `M_e⁻`. For
+`x ∈ H¹_{(ℓ)}(E, M_e)`, `cor⁻(x)` lies in `Ш⁻(E, Λ/ℓ^ν, e)`, and `res_{G_E} cor⁻(x) = x − x^c`. *Evaluation.* For
+`x ∈ Ш⁻(E, Λ/ℓ^ν, e)` and `g ∈ Gal(Ω/E⁺)`, the element `ev^c_g(x) = z(g) − (g − 1)b` of `M_e⁻`, formed with any
+cocycle `z` of `x` and any `b ∈ M_e⁻` with `z(c) = (c − 1)b`, depends only on `x`; it is `Λ`-linear in `x`, and
+`g ↦ ev^c_g(x)` is the cocycle `Z_x` of `x` that vanishes at `c`.
+(g) *Components.* For `M = (O/l^ν)(Υ⁻¹)` as in 9.2, the module of the locally constant cocycles of `Gal(Ω/ℚ)` in `M`
+that vanish at `c`, on `I_A ∩ Gal(Ω/ℚ(μ_N))` for every `A` not above `l` and on `D_A ∩ Gal(Ω/ℚ(μ_N)) ∩ ker cyc` for
+every `A` above `l`, inertia and decomposition groups in `Gal(Ω/ℚ)` (the module `New.OddPart.component` of
+`[ShortProof]`), is isomorphic to the component of `Υ`:
+such a cocycle `Z`, with its restrictions to the `D_{A_v}` at the finite places of `S` and the element `0` of `M` at
+every place of `S`, is a cocycle of the Selmer complex, and each element `X` of the component has exactly one
+representative of this form, written `Z_X`. `Z ↦ [Z]` maps the module onto `H¹_𝒞(ℚ, M)` with kernel the coboundaries
+of the elements of `M^c`, isomorphic to `M^c/M^{G_ℚ}`; for `Υ(c) = −1` this is `M[2]/M[2]^{G_ℚ}`, which is `0` for
+`l` odd. *Evaluation.* For an element `X` of the component and `g ∈ Gal(Ω/ℚ)`, the element
+`ev^c_g(X) = z(g) − (g − 1)b_∞` of `M`, formed with any cocycle of the Selmer complex that represents `X`, with global
+component `z`, read on `Gal(Ω/ℚ)`, and with `b_∞ ∈ M` its component at the real place, taken with the sign for which
+the cocycle condition of the complex there reads `res_∞ z = d b_∞`, that is, `z(c) = (c − 1)b_∞`, depends only on
+`X`; it is `O`-linear in `X`, and `g ↦ ev^c_g(X)` is the cocycle `Z_X` of `X` that vanishes at `c`.
 
-*Needs:* 9.2, 9.3; `SelmerIwasawaCohomology §2.9` (Compact and rational Galois Selmer groups).
+*Needs:* 9.2, 9.3; `ProfiniteCohomology §2.1` (The complex; *Cocycle counts from class counts*);
+`ProfiniteCohomology §6.2` (Corestriction in degrees `0, 1, 2`); `SelmerIwasawaCohomology §2.21` (Selmer complex as a
+mapping fibre).
 
-### 10.8 `ℤ`-adically profinite rings and inverse limits of finite rings
-
-*Origin:* comparison of the definition of 5.1 with inverse limits of finite rings; not part of the formal proof.
-
-*Route:* Suppose every `R/MR` is finite and `R → lim R/MR` is bijective. For a sequence `(x_N)` and each `M`, the
-classes of the `x_N` in the finite set `R/MR` have a limit along the ultrafilter; these limits are compatible, so they
-are the classes of one `L`, which has the property of 5.1; any two such `L` agree modulo every `MR`, hence are equal.
-Conversely, uniqueness for the constant sequence `0` gives `∩_M MR = 0`; a compatible family `(c_M)` is the family of
-classes of the `L` of a sequence `x_N` lifting `c_{N!}`, since `M | N!` for `N ≥ M` and the cofinite sets belong to a
-non-principal ultrafilter; and an infinite `R/MR` contains a sequence of pairwise distinct classes, which has no `L`,
-as no finite set belongs to the ultrafilter.
-
-A commutative ring `R` is `ℤ`-adically profinite (5.1), for one (equivalently every) non-principal ultrafilter on
-`ℕ`, exactly when every `R/MR` with `M ≥ 1` is finite and the map from `R` to the inverse limit of the `R/MR`, over
-the positive integers ordered by divisibility, is bijective: that is, when `R` is the inverse limit of the finite
-rings `R/MR`. In the literature a profinite ring is any inverse limit of finite rings; such a ring need not be
-`ℤ`-adically profinite (`𝔽_p⟦t⟧`, for which `R/pR = R` is infinite). `ℤ_p`, `Ô` and the finite rings are
-`ℤ`-adically profinite and profinite.
-
-*Needs:* 5.1.
+[ShortProof], `Lib/GaloisRep/Main/DivisibleSelmerModules` (`New.Selmer.range_selmerModuleMapOfInjective`), for the bijection of (d)
 
 ## What the library already provides
 
+- The Kummer character of an element on the inertia group of a nonarchimedean local field, at every level prime to
+  the residue characteristic, with its value `σ(α)/α` at every root `α` and its independence of the uniformiser
+  (8.4): `TauCeti.inertiaKummerCharacter`, `TauCeti.coe_inertiaKummerCharacter_apply`,
+  `TauCeti.inertiaKummerCharacter_eq_of_isUniformizer`.
 - Chebotarev's density theorem, `NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`, and its consequence that
   every conjugacy class of a finite Galois extension of number fields is the Frobenius class of infinitely many
   unramified primes, `NumberField.Chebotarev.infinite_frobeniusPrimeSet`. The existence form used in 1.2 asks in
   addition for residue degree one over `ℚ`; the passage to open subsets of `G_E` and to places of `Ω` is small.
+- A non-principal ultrafilter on `ℕ`, with the facts that 5.1 (a) uses (it contains the cofinite sets and no finite
+  set): `Filter.hyperfilter`, `Filter.hyperfilter_le_cofinite`, `Filter.mem_hyperfilter_of_finite_compl`,
+  `Filter.notMem_hyperfilter_of_finite`; every ultrafilter is principal or finer than the cofinite filter
+  (`Ultrafilter.le_cofinite_or_eq_pure`). A nonempty limit of an inverse system of nonempty finite sets (5.1 (b)):
+  `nonempty_sections_of_finite_inverse_system`. Completeness for the powers of one ideal: `IsAdicComplete`, with
+  `AdicCompletion.of_bijective_iff`; for a `ℤ_p`-algebra `R`, the condition that defines `ℤ`-adically profinite rings
+  (5.1) is `IsAdicComplete` for the ideal `pR` together with the finiteness of `R/pR`. The integral finite adeles `Ô`
+  and their compactness: `IsDedekindDomain.FiniteAdeleRing.integralAdeles`,
+  `IsDedekindDomain.FiniteAdeleRing.isCompact_integralAdeles`.
+- Selmer structures on the explicit first cohomology group `TauCeti.ContCohomology.H1` and their Selmer groups (9.2):
+  `TauCeti.ContCohomology.SelmerStructure`, `TauCeti.ContCohomology.SelmerStructure.selmerGroup`,
+  `TauCeti.ContCohomology.SelmerStructure.mem_selmerGroup_iff`; the Selmer group there is an additive subgroup, and
+  the `O`-module structure and the decomposition groups at places of `Ω` are part of 9.2. The two nodes of the long
+  exact sequence that 9.3 uses: `TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H1A`,
+  `TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H1B`.
 
 On Tau Ceti's main branch, later than the revision pinned here:
 
@@ -2131,9 +2451,9 @@ On Tau Ceti's main branch, later than the revision pinned here:
 
 ## Results taken from other roadmaps
 
-- The crystalline comparison-map predicate (Conventions, 1.3, 7.3 (iv), 10.3): PadicPeriodRings §7.3,
+- The crystalline comparison-map predicate (Conventions, 1.3, 10.3, 10.4): PadicPeriodRings §7.3,
   imported through CrystallineRepresentationsAndKisinModules §3.1; its equivalence with the auxiliary `B_max`
-  criteria is CrystallineRepresentationsAndKisinModules §7.2(g).
+  criteria is CrystallineRepresentationsAndKisinModules §3.1 (a).
 - Chebotarev's density theorem (1.2): `ArithmeticGaloisRepresentations §5.1`.
 - Local class field theory at a finite place, with the Artin map normalised by Frobenius, its compatibility with norms
   and the image of the units in inertia (6.4, 8.2, 8.3, 8.4): `ClassFieldTheory §6.1`, `ClassFieldTheory §7.1`, read at
@@ -2147,7 +2467,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
   Hodge–Tate numbers and its weight), AG2.2 (Twisting an essentially self-dual form into unitary type), AG2.3
   (Arbitrary regular conjugate-self-dual existence), AG2.5 (Comparison of the early polynomial with normalized local
   Langlands; Caraiani’s full away-prime compatibility; Temperedness of regular unitary-type cuspidal forms), AG2.6
-  (Polarized admissibility at the coefficient prime; Full polarized local–global compatibility at `ℓ`); for definite
+  (Polarized admissibility at the coefficient prime; Nonselfdual de Rham comparison at `ℓ`, in rank one); for definite
   unitary groups, `PotentialAutomorphyInfrastructurePartII §3.6` and
   `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §§14.1, 15.1, 16.1`.
 - Base change between unitary groups and `GL_n`, cyclic base change, the local Langlands correspondence and
@@ -2160,11 +2480,22 @@ On Tau Ceti's main branch, later than the revision pinned here:
   `AutomorphicLFunctionsAndLocalFactors §AL.R.4`.
 - Weil–Deligne representations, Fontaine's recipe, Jacquet modules and the Langlands classification (10.3, 10.5):
   `ArithmeticGaloisRepresentations §2.1`, `ArithmeticGaloisRepresentations §2.4`, `PadicHodgeTheory §5.3`,
-  `SmoothRepresentationsOfLocalGroups §SR.2.2`, `SmoothRepresentationsOfLocalGroups §SR.3.3`; the comparison of the
-  `p`-adic notions of CrystallineRepresentationsAndKisinModules with Fontaine's is
-  CrystallineRepresentationsAndKisinModules Layer 7 (Comparison with the standard theory).
-- Selmer groups of cohomology classes and Taylor–Wiles data (10.7, and 9.1 in standard terms):
-  `SelmerIwasawaCohomology §2.9`; `PotentialAutomorphyInfrastructurePartII §3.4`,
+  `SmoothRepresentationsOfLocalGroups §SR.2.2`, `SmoothRepresentationsOfLocalGroups §SR.3.3`; the identification of
+  the `p`-adic notions of CrystallineRepresentationsAndKisinModules with Fontaine's is
+  CrystallineRepresentationsAndKisinModules §§3.1, 3.4, 3.5, 3.7.
+- Continuous cohomology of discrete modules, its long exact and five-term sequences, corestriction and the count of
+  cocycles from classes (9.2, 9.3, 10.7): `ProfiniteCohomology` Conventions, `ProfiniteCohomology §2.1`,
+  `ProfiniteCohomology §5.3`, `ProfiniteCohomology §5.5`, `ProfiniteCohomology §6.2`.
+- Selmer data, the unramified condition, propagation of local conditions, Galois Selmer groups and Selmer complexes
+  (9.2, 9.3, 10.7): `SelmerIwasawaCohomology §2.1`, `SelmerIwasawaCohomology §2.2`,
+  `SelmerIwasawaCohomology §2.5`, `SelmerIwasawaCohomology §2.7`, `SelmerIwasawaCohomology §2.9`,
+  `SelmerIwasawaCohomology §2.13`, `SelmerIwasawaCohomology §2.18`, `SelmerIwasawaCohomology §2.21`,
+  `SelmerIwasawaCohomology §2.22`, `SelmerIwasawaCohomology §2.22a`; cartesian conditions (9.2, 9.3 in standard
+  terms): `EulerSystemsAndKolyvaginSystems §0.4`, `EulerSystemsAndKolyvaginSystems §0.6`; class fields (9.2 in
+  standard terms): `ClassFieldTheory §13.1`.
+- Lattice, rational and torsion coefficients (9.3): `ArithmeticGaloisDuality §R02.1.2`,
+  `ArithmeticGaloisDuality §R02.1.3`.
+- Taylor–Wiles data (9.1 in standard terms): `PotentialAutomorphyInfrastructurePartII §3.4`,
   `PotentialAutomorphyInfrastructurePartII §4.1`.
 
 ## References

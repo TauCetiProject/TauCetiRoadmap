@@ -740,8 +740,9 @@ choice part of the ring statement.
 
 Use the first nonzero de Rham graded piece to determine i; apply the Tate–Sen character criterion
 of §2.8 to the normalized degree-zero period and completed unramified descent of §2.5 to its
-unramified factor. For the crystalline case, the Frobenius/valuation argument of Brinon–Conrad
-Proposition 9.1.6 identifies the normalized factor with a unit in the unramified constants.
+unramified factor. For the crystalline case, the tensor-embedding argument of Brinon–Conrad
+Proposition 9.1.6 applies §5.4 over the finite extension `P₀(a)` and identifies the normalized factor
+with a unit in the unramified constants.
 For `B_st=B_cris[u]`, compare top polynomial coefficients under the Galois action; the same
 classification and §5.5's logarithmic transcendence exclude positive u-degree for a stable
 rational line. This gives the semistable unit statement without an independent classification

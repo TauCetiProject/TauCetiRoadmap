@@ -462,12 +462,12 @@ Prove `BarsottiTate.exact_levels`. For a `p`-divisible group `G = (G_v)` of heig
 is killed by `p^t`, so `p^v` factors through `j : G_{v+t} → G_t`. Left exactness is `(i)`. The induced
 `G_{v+t}/G_v → G_t` is a monomorphism of finite locally free groups of the same rank `p^{ht}`, hence an
 isomorphism (a surjective endomorphism of a finitely generated module is bijective; quotients from
-ModularCurves Layer 0C). (iii) follows from `(ii)` with `t = 1: p` is levelwise the map `G_{v+1} → G_v`
+ModularCurves Layers 0C and 0.10). (iii) follows from `(ii)` with `t = 1: p` is levelwise the map `G_{v+1} → G_v`
 with kernel `G_1` of rank `p^h`. (Stix 2012, §9.1.1–9.1.3, Lemma 61, Proposition 62 and Corollary 64,
 pp. 54–55: the statement and proof.)
 
 *Needs:* AbelianSchemesAndArithmeticModuli §A4.5 (`BarsottiTate`); TauCetiRoadmap.ModularCurves
-Layer 0C.
+Layers 0C and 0.10.
 
 **Checks.**
 
@@ -647,7 +647,7 @@ p. 38: the finite-level sequence; Stix 2012, §9.2(5), p. 56: the tower-level st
 §8.1.1, Proposition 40(4), p. 39: the splitting in the opposite order.)
 
 *Needs:* §R07.1.6; §R07.1.5; AbelianSchemesAndArithmeticModuli §A4.5
-(`BarsottiTate.connectedEtale`); TauCetiRoadmap.ModularCurves Layers 0C and `7E`; Mathlib
+(`BarsottiTate.connectedEtale`); TauCetiRoadmap.ModularCurves Layers 0C, 0.10 and `7E`; Mathlib
 `HenselianLocalRing`.
 
 **Checks.**
@@ -682,7 +682,7 @@ paragraph after Proposition 4.6.2 and facts (1)–(2), supplies the definition a
 owned by AbelianSchemesAndArithmeticModuli §A4.5a.
 
 *Needs:* AbelianSchemesAndArithmeticModuli §A4.5a (`TruncatedBT` and its basic API);
-TauCetiRoadmap.ModularCurves Layers 0B and 0C (finite locally free groups, quotients and ranks).
+TauCetiRoadmap.ModularCurves Layers 0B, 0C and 0.10 (finite locally free groups, quotients and ranks).
 
 **Checks.**
 
@@ -1349,7 +1349,7 @@ the preimage `𝒥` of the ideal `I` of `H`; `𝒜/𝒥 ⊆ A/I` is torsion free
 `R`; it is finitely presented as a quotient of the finitely presented `R`-module `𝒜` by a submodule with
 flat quotient. Closure commutes with fibre products over `R` (flatness), so it takes the group law of
 `H` to one on `ℋ: ℋ` is a closed flat subgroup scheme, finite since `𝒢` is. The quotient `𝒢/ℋ` by a finite
-flat closed subgroup is representable and finite flat (ModularCurves Layer 0C). Bijection: a closed
+flat closed subgroup is representable and finite flat (ModularCurves Layers 0C and 0.10). Bijection: a closed
 `R`-flat subgroup `𝒳 ⊆ 𝒢` is the closure of `𝒳_K`, since its ring embeds in its generic ring. (Raynaud
 1974, §2.1, pp. 259–260: the statement and proof.)
 
@@ -1361,7 +1361,7 @@ coordinate algebra of `𝒢` it is zero. A generic sub-Hopf algebra instead desc
 a quotient group: its intersection with the integral coordinate algebra constructs
 a quotient Hopf order, rather than the closed subgroup `ℋ` in this target.
 
-*Needs:* TauCetiRoadmap.ModularCurves Layer 0C; Mathlib `IsDiscreteValuationRing`; Tau Ceti
+*Needs:* TauCetiRoadmap.ModularCurves Layers 0C and 0.10; Mathlib `IsDiscreteValuationRing`; Tau Ceti
 `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`.
 
 **Checks.**
@@ -1391,13 +1391,13 @@ There is a canonical `G_K`-equivariant exact sequence
 
 *Construction.* For each `n`, let `P_n = [p^n]⁻¹(H)` inside `G[p^{n+N}]`. The map `P_n → H` is
 the base change of the finite faithfully flat map `[p^n]`, so `P_n` is finite locally free.
-The finite quotient `P_n/H` is representable by ModularCurves Layer 0C. These are `Q[p^n]`,
+The finite quotient `P_n/H` is representable by ModularCurves Layers 0C and 0.10. These are `Q[p^n]`,
 of rank `p^{nh}`, and their transition sequences prove `p`-divisibility. Over `K̄` the exact
 sequence follows by taking compatible `p`-power lifts in `Q` and recording their boundary
 in `H`. (Tate 1967, §2, pp. 160–165: levels, isogenies and Tate modules; Stix 2012, §9.1,
-pp. 55–56: the sheaf definition and isogenies; ModularCurves Layer 0C: finite quotients.)
+pp. 55–56: the sheaf definition and isogenies; ModularCurves Layers 0C and 0.10: finite quotients.)
 
-*Needs:* §R07.1.5; §R07.1.6; §R07.1.8; §R07.1.20; ModularCurves Layer 0C.
+*Needs:* §R07.1.5; §R07.1.6; §R07.1.8; §R07.1.20; ModularCurves Layers 0C and 0.10.
 
 **Checks.**
 
@@ -2316,7 +2316,7 @@ finite projective modules, finite locally free group schemes and `p`-divisible g
 
 Tau Ceti `FiniteLocallyFreeCommAffineGroupSchemeCat` with Cartier duality and base change, and its
 constant and diagonalizable groups; Tau Ceti's fibrewise flatness criterion
-`Module.Flat.of_flat_fiber`; TauCetiRoadmap.ModularCurves Layers 0B, `0C, 0D, 0E`, `2B` and `7E`;
+`Module.Flat.of_flat_fiber`; TauCetiRoadmap.ModularCurves Layers 0B, `0C, 0D, 0E`, 0.10, `2B` and `7E`;
 TauCetiRoadmap.LocalFieldsRamification Layers 3 and `4`; TauCetiRoadmap.ClassFieldTheory Layers 7
 and `11`; GlobalNumberFields Layers 9–10; AbelianSchemesAndArithmeticModuli §§A4.5, A4.5a and
 Layer A3; DerivedModuleAlgebra §0.4; SchemeAndStackFoundations §§0.29 and 4.1;
@@ -2364,7 +2364,7 @@ with schematic closures. Sources: Mazur 1977, I §1(a)–(c), (f), pp.43–47,
 including Proposition 1.3; §R07.1.20 supplies the finite-flat closure over `U`.
 
 *Needs:* §§R07.1.2, R07.1.20, R07.1.24, R07.1.34–R07.1.35, R07.1.38;
-ModularCurves Layers 0C–0E; SchemeAndStackFoundations §1.2 (quasi-finite descent).
+ModularCurves Layers 0C–0E and 0.10; SchemeAndStackFoundations §1.2 (quasi-finite descent).
 
 **Checks.**
 
@@ -2630,9 +2630,9 @@ Prove `dyadic_amalgam_connectedEtale`: over `ℤ₂`, `G⁰ = M_{ℤ₂}` and
 its local generic connected subgroup is the restriction of the global subgroup
 `M_ℚ`. No μ-type hypothesis on `M` is required.
 Sources: Mazur 1977, II §17, amalgam definition and Lemma 17.3, pp.130–131;
-ModularCurves Layer 0C supplies the finite-flat quotient used in this construction.
+ModularCurves Layers 0C and 0.10 supply the finite-flat quotient used in this construction.
 
-*Needs:* §§R07.G1, R07.G7; §§R07.1.9, R07.1.20; ModularCurves Layers 0B–0C.
+*Needs:* §§R07.G1, R07.G7; §§R07.1.9, R07.1.20; ModularCurves Layers 0B–0C and 0.10.
 
 **Checks.**
 
@@ -2662,7 +2662,7 @@ ModularCurves Layer 0C supplies the finite-flat quotient used in this constructi
 ### Dependencies
 
 Layer R07.1 (§§R07.1.2, R07.1.9, R07.1.20, R07.1.24, R07.1.30, R07.1.34–R07.1.36 and
-R07.1.38–R07.1.39); TauCetiRoadmap.ModularCurves Layers 0B–0E and `7E`;
+R07.1.38–R07.1.39); TauCetiRoadmap.ModularCurves Layers 0B–0E, 0.10 and `7E`;
 SchemeAndStackFoundations §§1.2, 2.1, 2.3 and 2.10–2.11; EtaleCohomologyFoundations §0.7;
 TauCetiRoadmap.ClassFieldTheory Layers 11–13; CyclotomicClassGroupsAndStickelberger
 §§0.2–0.3, 2.1–2.5, 3.1–3.2 and 8.1–8.3; GlobalNumberFields (ideal classes and cyclotomic
@@ -8291,7 +8291,7 @@ equivariant additive maps throughout:
 These targets have no ramification bound. When coefficient actions are part of
 the models, maps and kernels retain those actions. Sources: Ramakrishna 1993,
 §1, Proposition 1.1 and Theorem 1.1, pp.270–272; §2, Lemma 2.1, p.272;
-§R07.1.20 and ModularCurves Layer 0C for closure and finite flat quotients.
+§R07.1.20 and ModularCurves Layers 0C and 0.10 for closure and finite flat quotients.
 
 Prove `flatTangent_finrank_le` without a scalar-endomorphism hypothesis. Over
 `ℚ_p`, `p>2`, let `V` be a finite-flat `k`-representation, `k` a finite field
@@ -8310,7 +8310,8 @@ Ramakrishna 1993, Lemmas 3.1–3.2 and 4.3–4.4,
 pp.274–275, 280, applied without replacing the endomorphism kernel by scalars;
 §§R07.3.11 and R07.3.18.
 
-*Needs:* §R07.1.20; §R07.1.24; §R07.1.24a; §R07.3.11; §R07.3.4; §R07.3.18; §R07.5.7.
+*Needs:* §R07.1.20; §R07.1.24; §R07.1.24a; §R07.3.11; §R07.3.4; §R07.3.18; §R07.5.7;
+TauCetiRoadmap.ModularCurves Layers 0C and 0.10.
 
 **Checks.**
 
@@ -8535,7 +8536,7 @@ for good reduction at `p > 2`, by Fontaine's bound against the root discriminant
 ### Dependencies
 
 Layers R07.1–R07.4; AbelianSchemesAndArithmeticModuli Layer A3 and §§A4.5 and A4.CR.7.2;
-DerivedModuleAlgebra §§0.4, 0.8; TauCetiRoadmap.ModularCurves Layers 0B, 0C, 0E, 2A and 7E;
+DerivedModuleAlgebra §§0.4, 0.8; TauCetiRoadmap.ModularCurves Layers 0B, 0C, 0E, 0.10, 2A and 7E;
 SchemeAndStackFoundations §§4.4 and 4.8;
 TauCetiRoadmap.LocalFieldsRamification Layers 3–4 (finite-residue ramification);
 RamificationOfCompleteDiscretelyValuedFields §§3a.1–3a.2, 4a.1 and 4a.3 (ramification over
@@ -8708,7 +8709,7 @@ Galois and cohomological Frobenius conventions and their bridge to scheme pullba
   supplier contracts*.
 - TauCetiRoadmap.ModularCurves: Layer 0B (the finite locally free carrier over any base, kernels,
   constant and diagonalizable groups, Cartier duality with evaluation, biduality, rank and base
-  change, and the theorem that a group of rank `N` is killed by `N`), Layer 0C (fppf quotients by
+  change, and the theorem that a group of rank `N` is killed by `N`), Layers 0C and 0.10 (fppf quotients by
   finite locally free subgroups), Layer 0D (the field-valued finite étale/Galois-set dictionary
   and transport of group objects), Layer 0E (effective descent for finite locally free schemes,
   groups and morphisms), Layers 2A–2B (multiplication maps of elliptic curves and their degree,
@@ -8911,7 +8912,7 @@ laws) with `FormalGroup.IsComm`.
 
 ### From TauCetiRoadmap.ModularCurves, LocalFieldsRamification, EllipticCurves, ProfiniteCohomology and ClassFieldTheory
 
-- **ModularCurves.** Layers 0B, `0C, 0D, 0E` and `7E` as listed under *Scope and ownership* (`0D`, the
+- **ModularCurves.** Layers 0B, `0C, 0D, 0E`, 0.10 and `7E` as listed under *Scope and ownership* (`0D`, the
   equivalence between finite étale schemes over a field and finite continuous Galois sets, is used
   in §R07.1.23). Nothing in this roadmap assumes more of them than is stated there; in particular
   the finite-level connected–étale sequence of `7E` is used over henselian local rings, and its

@@ -50,6 +50,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Amenable groups](TauCetiRoadmap/AmenableGroups/README.md)
 - [Amenable traces on C*-algebras](TauCetiRoadmap/AmenableTracesOnCStarAlgebras/README.md)
 - [Anabelian geometry and nonabelian Chabauty](TauCetiRoadmap/AnabelianGeometryAndNonabelianChabauty/README.md)
+- [Anabelian geometry of `p`-adic local fields](TauCetiRoadmap/LocalAnabelianGeometry/README.md)
 - [Analysis on the Sierpiński gasket](TauCetiRoadmap/AnalysisOnTheSierpinskiGasket/README.md)
 - [Analytic adic geometry for diamonds](TauCetiRoadmap/AdicEtaleGeometry/README.md)
 - [Analytic combinatorics: singularity analysis and saddle points](TauCetiRoadmap/AnalyticCombinatoricsSingularityAnalysis/README.md)
@@ -133,12 +134,14 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Bounds on codes](TauCetiRoadmap/BoundsOnCodes/README.md)
 - [Branching processes and the phase transition of random graphs](TauCetiRoadmap/BranchingProcessesAndRandomGraphs/README.md)
 - [Brauer ovals and minimal Geršgorin sets](TauCetiRoadmap/BrauerOvalsAndMinimalGersgorinSets/README.md)
+- [Breuil–Kisin modules of semistable lattices, their Galois refinements and their recognition](TauCetiRoadmap/BreuilKisinModules/README.md)
 - [Bridgeland stability conditions on triangulated categories](TauCetiRoadmap/BridgelandStability/README.md)
 - [C*-algebras, operator spaces and approximation](TauCetiRoadmap/CStarAlgebras/README.md)
 - [Calibrations, volume minimization and special Lagrangian geometry](TauCetiRoadmap/CalibratedGeometry/README.md)
 - [Canonical models, plane models, and gonality of curves](TauCetiRoadmap/CanonicalModelsAndGonality/README.md)
 - [CAT(0) spaces](TauCetiRoadmap/CATZeroSpaces/README.md)
 - [Categorical operator algebras and planar constructions](TauCetiRoadmap/CategoricalOperatorAlgebras/README.md)
+- [Cerf theory: one-parameter families of functions, handle moves and π₀ Diff⁺(S³) = 0](TauCetiRoadmap/CerfTheory/README.md)
 - [Certified robustness by Lipschitz margins, LipSDP and bound propagation](TauCetiRoadmap/RobustnessCertificates/README.md)
 - [Channel coding](TauCetiRoadmap/ChannelCoding/README.md)
 - [Character sums over finite fields](TauCetiRoadmap/CharacterSumsOverFiniteFields/README.md)
@@ -164,6 +167,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Coboundary expansion with group coefficients](TauCetiRoadmap/CoboundaryExpansion/README.md)
 - [Cocliques, colourings and theta](TauCetiRoadmap/CocliquesColouringsAndTheta/README.md)
 - [Cohomology comparisons, part II — classical syntomic producers and relative open-curve coefficients](TauCetiRoadmap/CohomologyComparisonsPartII/README.md)
+- [Cohomology of affine group schemes, pro-algebraic groups and current algebras](TauCetiRoadmap/CohomologyOfGroupSchemesAndCurrentAlgebras/README.md)
 - [Cohomology of groups](TauCetiRoadmap/CohomologyOfGroups/README.md)
 - [Coleman integration and noncritical Dirichlet `L`-values](TauCetiRoadmap/ColemanIntegration/README.md)
 - [Coleman integration, part ii — harmonic realizations, indices and descent](TauCetiRoadmap/ColemanIntegrationPartII/README.md)
@@ -272,6 +276,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Elliptic functions, Liouville's theorems and the field ℂ(℘, ℘′)](TauCetiRoadmap/EllipticFunctionsLiouvilleTheory/README.md)
 - [Elliptic index theory and the Atiyah–Singer theorem](TauCetiRoadmap/IndexTheory/README.md)
 - [Elliptic integrals, the AGM, and Jacobi elliptic functions](TauCetiRoadmap/EllipticIntegrals/README.md)
+- [Elliptic surfaces, birational invariants and uniruledness](TauCetiRoadmap/EllipticSurfacesAndUniruledness/README.md)
 - [Elliptic-curve factorization and Montgomery arithmetic](TauCetiRoadmap/ECM/README.md)
 - [Endoscopic transfer and unitary trace comparison](TauCetiRoadmap/EndoscopicTransferAndUnitaryTraceComparison/README.md)
 - [Endoscopic transfer and unitary trace comparison, part II — relative endoscopy for unitary Friedberg–Jacquet periods](TauCetiRoadmap/EndoscopicTransferAndUnitaryTraceComparisonPartII/README.md)
@@ -293,6 +298,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Exceptional theta correspondences for G₂](TauCetiRoadmap/ExceptionalThetaCorrespondencesForG2/README.md)
 - [Excursion operators and the spectral action, part II](TauCetiRoadmap/ExcursionOperatorsAndSpectralActionPartII/README.md)
 - [Exotic monoidal structures and abstract automorphicity](TauCetiRoadmap/ExoticMonoidalStructuresAndAbstractAutomorphicity/README.md)
+- [Expander codes](TauCetiRoadmap/ExpanderCodes/README.md)
 - [Expander constructions](TauCetiRoadmap/ExpanderConstructions/README.md)
 - [Expander graphs](TauCetiRoadmap/ExpanderGraphs/README.md)
 - [Explicit `K₂`: symbols, residues and reciprocity](TauCetiRoadmap/K2SymbolsBrauer/README.md)
@@ -387,12 +393,15 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Graph colouring](TauCetiRoadmap/GraphColouring/README.md)
 - [Graph reconstruction](TauCetiRoadmap/GraphReconstruction/README.md)
 - [Graph regularity, finite weak regularity, and arity-3 hypergraph complexes](TauCetiRoadmap/Regularity/README.md)
+- [Graph search structure](TauCetiRoadmap/GraphSearchStructure/README.md)
 - [Graph spectra](TauCetiRoadmap/GraphSpectra/README.md)
 - [Graph symmetry and Cayley graphs](TauCetiRoadmap/GraphSymmetryAndCayleyGraphs/README.md)
 - [Graphical models and conditional independence](TauCetiRoadmap/GraphicalModelsAndConditionalIndependence/README.md)
+- [Graphs of spaces and the van Kampen theorem for splittings](TauCetiRoadmap/GraphsOfSpaces/README.md)
 - [Gromov–Hausdorff–Prokhorov spaces](TauCetiRoadmap/GromovHausdorffProkhorov/README.md)
 - [Gromov–Witten theory of closed symplectic manifolds](TauCetiRoadmap/GromovWittenTheory/README.md)
 - [Gross–zagier formulas and arithmetic heights](TauCetiRoadmap/GrossZagierAndArithmeticHeights/README.md)
+- [Gross–Zagier formulas and arithmetic heights, part II — unitary special cycles and the arithmetic fundamental lemma](TauCetiRoadmap/GrossZagierAndArithmeticHeightsPartII/README.md)
 - [Grothendieck groups, cartan maps and euler forms, part II: explicit ring and curve K₀ and stable-matrix K₁](TauCetiRoadmap/KTheoryLowDegrees/README.md)
 - [Grothendieck groups, Cartan maps, and Euler forms](TauCetiRoadmap/GrothendieckEulerForms/README.md)
 - [Group schemes over a base](TauCetiRoadmap/GroupSchemesOverABase/README.md)
@@ -467,6 +476,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Isolated involutions and Glauberman's Z* theorem](TauCetiRoadmap/GlaubermanZStar/README.md)
 - [Iterative methods for linear systems](TauCetiRoadmap/IterativeMethodsForLinearSystems/README.md)
 - [Jacobian elliptic functions of a complex variable](TauCetiRoadmap/SpecialFunctionsJacobiElliptic/README.md)
+- [Jet schemes and arc spaces](TauCetiRoadmap/JetSchemesAndArcSpaces/README.md)
 - [K-theory of curves and elliptic curves](TauCetiRoadmap/EllipticKTheory/README.md)
 - [K-theory of finite and local fields](TauCetiRoadmap/KTheoryFiniteLocalFields/README.md)
 - [K-theory of schemes, localisation and operations](TauCetiRoadmap/SchemeKTheoryOperations/README.md)
@@ -479,6 +489,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Kalman filtering](TauCetiRoadmap/KalmanFiltering/README.md)
 - [Kato's Euler systems](TauCetiRoadmap/KatoEulerSystems/README.md)
 - [Kernels and spectral methods](TauCetiRoadmap/KernelsAndSpectralMethods/README.md)
+- [Kesten's amenability criterion and the spectral radius of random walks on groups](TauCetiRoadmap/KestenAmenabilityAndSpectralRadius/README.md)
 - [Khovanov homology of classical links](TauCetiRoadmap/KhovanovHomology/README.md)
 - [Kleinian groups, hyperbolic 3-manifolds, and arithmetic volume](TauCetiRoadmap/KleinianGroups/README.md)
 - [Kloosterman sheaves and Bessel F-isocrystals for reductive groups](TauCetiRoadmap/KloostermanSheavesAndBesselIsocrystals/README.md)
@@ -502,6 +513,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Lie algebroids, Lie groupoids and Poisson geometry](TauCetiRoadmap/LieGroupoidsPoisson/README.md)
 - [Lie groups, part II — minimal parabolic subgroups, the Bruhat decomposition and the self-adjoint matrix model of real reductive groups](TauCetiRoadmap/LieGroupsPartII/README.md)
 - [Line systems and switching](TauCetiRoadmap/LineSystemsAndSwitching/README.md)
+- [Linear autoencoders and principal components](TauCetiRoadmap/LinearAutoencodersAndPCA/README.md)
 - [Linear forms in logarithms, Baker's theorem over `ℂ` and `ℂ_p`](TauCetiRoadmap/LinearFormsInLogarithms/README.md)
 - [Linear multistep methods](TauCetiRoadmap/LinearMultistepMethods/README.md)
 - [Linear symmetric hyperbolic systems](TauCetiRoadmap/SymmetricHyperbolicSystems/README.md)
@@ -554,9 +566,11 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Metaplectic automorphic forms, part II: finite Weil–Heisenberg representations](TauCetiRoadmap/MetaplecticAutomorphicFormsPartII/README.md)
 - [Metaplectic groups, Weil representations and automorphic theta kernels](TauCetiRoadmap/MetaplecticAutomorphicForms/README.md)
 - [Minimal modularity lifting for GSp₄ in nonregular weight](TauCetiRoadmap/GSp4NonregularModularityLifting/README.md)
+- [Minimum-cost flows and weighted bipartite matching](TauCetiRoadmap/MinimumCostFlowsAndWeightedBipartiteMatching/README.md)
 - [Mixed and nonconforming finite elements](TauCetiRoadmap/MixedAndNonconformingFiniteElements/README.md)
 - [Mixed Hodge modules, exponential mixed Hodge structures and the irregular Hodge filtration](TauCetiRoadmap/MixedHodgeModulesAndIrregularHodgeTheory/README.md)
 - [Mixing of finite Markov chains](TauCetiRoadmap/MarkovChainMixing/README.md)
+- [Modal logic completeness](TauCetiRoadmap/ModalLogicCompleteness/README.md)
 - [Modular characters and blocks, Part II — the Glauberman correspondence and heights of characters](TauCetiRoadmap/ModularCharactersAndBlocksPartII/README.md)
 - [Modular curves, following Katz–Mazur](TauCetiRoadmap/ModularCurves/README.md)
 - [Modular curves, Part II — uniformization, integral boundary and Hecke cohomology](TauCetiRoadmap/ModularCurvesPartII/README.md)
@@ -690,6 +704,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Pro-étale cohomology of p-adic curves, Drinfeld half-spaces and the rank-two Drinfeld tower](TauCetiRoadmap/ProetaleCohomologyOfPAdicCurvesAndTowers/README.md)
 - [Probabilistic, metric and ergodic number theory](TauCetiRoadmap/ProbabilisticAndMetricNumberTheory/README.md)
 - [Probabilistic, metric and ergodic number theory, part II — transfer operators and uniform renewal counting](TauCetiRoadmap/ProbabilisticAndMetricNumberTheoryPartII/README.md)
+- [Product-form queueing networks, Kelly's reversal lemma and output theorems](TauCetiRoadmap/QueueingNetworksAndReversibility/README.md)
 - [Profile decompositions and scattering for critical dispersive equations](TauCetiRoadmap/CriticalDispersiveScattering/README.md)
 - [Projections, slices and Kakeya sets in the plane](TauCetiRoadmap/ProjectionsSlicesAndKakeya/README.md)
 - [Projective configuration theorems](TauCetiRoadmap/ProjectiveConfigurationTheorems/README.md)
@@ -714,9 +729,11 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Quantum groups: compact reconstruction and generic rank-one representations](TauCetiRoadmap/QuantumGroups/README.md)
 - [Quantum optimization: Ising and Max-Cut formulations, the adiabatic theorem and QAOA](TauCetiRoadmap/QuantumOptimization/README.md)
 - [Quasi-Monte Carlo integration, sparse grids and tractability](TauCetiRoadmap/QuasiMonteCarloSparseGridsAndTractability/README.md)
+- [Quasirandom graphs](TauCetiRoadmap/QuasirandomGraphs/README.md)
 - [Quasiregular maps](TauCetiRoadmap/QuasiregularMaps/README.md)
 - [Quaternionic analysis](TauCetiRoadmap/QuaternionicAnalysis/README.md)
 - [Quaternionic modular forms](TauCetiRoadmap/QuaternionicModularForms/README.md)
+- [Queueing models](TauCetiRoadmap/QueueingModels/README.md)
 - [Quiver representations, path algebras, and Gabriel’s theorem, part II: multisegment duality](TauCetiRoadmap/QuiverRepresentationsPartII/README.md)
 - [Ramanujan graphs](TauCetiRoadmap/RamanujanGraphs/README.md)
 - [Ramification of complete discretely valued fields](TauCetiRoadmap/RamificationOfCompleteDiscretelyValuedFields/README.md)
@@ -734,6 +751,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Rank-one converses and anticyclotomic localization](TauCetiRoadmap/RankOneConverse/README.md)
 - [Rank-two lifting inputs for Serre's conjecture over ℚ](TauCetiRoadmap/ClassicalSerreModularity/README.md)
 - [Rank-zero and rank-one Birch–Swinnerton-Dyer theory, part II — Eisenstein converses and twist proportions](TauCetiRoadmap/RankZeroOneBSDPartII/README.md)
+- [Rational analytic prismatization](TauCetiRoadmap/RationalAnalyticPrismatization/README.md)
 - [Rational homotopy models](TauCetiRoadmap/RationalHomotopyModels/README.md)
 - [Real functions, derivatives and variation](TauCetiRoadmap/RealFunctionsDerivativesAndVariation/README.md)
 - [Real semisimple Lie groups, parabolic subgroups and Riemannian symmetric spaces](TauCetiRoadmap/RealSemisimpleLieGroups/README.md)
@@ -872,6 +890,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Teichmüller geometry of closed surfaces](TauCetiRoadmap/TeichmullerGeometry/README.md)
 - [Temperley–Lieb diagrams, categories, and algebras](TauCetiRoadmap/TemperleyLieb/README.md)
 - [Temperley–Lieb operator algebras and annular modules](TauCetiRoadmap/TemperleyLiebOperatorAlgebras/README.md)
+- [The Amitsur–Levitzki theorem](TauCetiRoadmap/AmitsurLevitzki/README.md)
 - [The Appell functions](TauCetiRoadmap/SpecialFunctionsAppell/README.md)
 - [The arc-topology and descent for étale cohomology](TauCetiRoadmap/ArcTopologyAndDescent/README.md)
 - [The arithmetic formula for Li's coefficients](TauCetiRoadmap/LiCoefficientsArithmeticFormula/README.md)
@@ -909,6 +928,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [The Malliavin–Stein method and the fourth moment theorem](TauCetiRoadmap/MalliavinSteinAndFourthMoment/README.md)
 - [The matching polynomial](TauCetiRoadmap/MatchingPolynomial/README.md)
 - [The Mordell conjecture after Lawrence and Venkatesh, part II](TauCetiRoadmap/MordellLawrenceVenkateshPartII/README.md)
+- [The Newtonian n-body problem and central configurations](TauCetiRoadmap/NBodyProblemAndCentralConfigurations/README.md)
 - [The Ornstein–Uhlenbeck semigroup](TauCetiRoadmap/OrnsteinUhlenbeckSemigroup/README.md)
 - [The Poincaré–Bendixson theorem](TauCetiRoadmap/PoincareBendixson/README.md)
 - [The polar retraction on the Stiefel manifold, with explicit constants](TauCetiRoadmap/StiefelPolarRetraction/README.md)
@@ -944,6 +964,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Vector bundles and isocrystals, part II](TauCetiRoadmap/VectorBundlesAndIsocrystalsPartII/README.md)
 - [Virtual fundamental classes, part II: integral and non-separated Chow theory of Deligne–Mumford stacks and virtual classes over general bases](TauCetiRoadmap/VirtualFundamentalClassPartII/README.md)
 - [Von Neumann algebras, factors, and modular theory](TauCetiRoadmap/VonNeumannAlgebras/README.md)
+- [Wasserstein guarantee for the discretized flow sampler](TauCetiRoadmap/DiffusionODESamplerGuarantee/README.md)
 - [Weight and level optimisation of residual modular representations](TauCetiRoadmap/SerreWeightAndLevelOptimisation/README.md)
 - [Weighted perimeter, Gaussian isoperimetry and clusters](TauCetiRoadmap/GaussianIsoperimetryAndClusters/README.md)
 - [Weights in étale cohomology: arithmetic cohomology and eigenform applications](TauCetiRoadmap/WeightsInEtaleCohomology/README.md)
@@ -1114,6 +1135,52 @@ reviewers, can act on it without guessing.
   definition, section or roadmap, and a definition with no natural test has none. Every Check must
   be true and must test something, and a key definition with an evident plausible wrong variant
   deserves one that tells the two apart.
+
+- **State each section's inputs in a `*Needs:*` line.** A section closes its statement, before any
+  Checks, with a paragraph beginning `*Needs:*`; a section whose targets use different inputs may
+  give one per target, and needs them all. Tooling reads these lines, so write each reference in a
+  form it knows: the roadmap's own section ids (`§2.1`, `§§2.1–2.3`) and layers (`Layer 1`), and
+  for another roadmap its name and an id or layer (`AdicSpaces §0.5`, `SeibergWittenTheory §3.4`,
+  `StableReduction Layer 2`). `Mathlib …` and `Tau Ceti …` name library material and create no
+  dependency; end such a run with `;` before the next reference. An alternative ("§2.1 or
+  §2.2") is not a list of needs, and tooling cannot tell which route a contributor will take:
+  choose the route, or name it in the line and keep the other as a remark outside it.
+
+- **Keep the `*Needs:*` paragraph to needs.** Every sentence of the paragraph is read as a need,
+  not only the first. A pointer forward (`used by §4.5`), a note about a consumer (`KleinianGroups
+  states the Bianchi case`), a negation (`no Layer 6 input`) and any other remark go in the
+  section's prose, before the paragraph or after a blank line. Left inside it, such a sentence
+  makes the section wait for work that in fact waits for the section.
+
+- **Scope a layer's `Dependencies` block, and keep section numbers.** A section without its own
+  line takes its needs from its layer's `Dependencies` block, so a sentence there about some of
+  the layer's sections names them (`§§2.1–2.3 use Layers 0–1`). A section number, once published,
+  is not reused for different mathematics: other roadmaps' citations and work already done point
+  at it.
+
+- **Divide a layer into sections.** A section is the unit that is cited, scheduled and marked
+  done, so a layer of more than a page or two is divided into numbered sections (`### 2.3 Title`),
+  each with its own targets and `*Needs:*` paragraph. A layer left as one block can only be needed
+  whole: a consumer of its first definition then waits for its last theorem.
+
+- **Cite a section by the id its heading carries.** `§2.4` means the heading `### 2.4`; another
+  roadmap's section is its name and that id. A label no heading has (an abbreviation of the
+  roadmap's name before the number, a letter for a group of sections, a former numbering) resolves
+  to nothing, and the citing section cannot be ordered until it is corrected. When a roadmap is
+  renumbered, the citations of it change in the same pull request. Cite the sections used: `Layer
+  3` asks for every section of the layer, including ones added later. Before a bare `Layer N` that
+  belongs to this roadmap, after another roadmap has been named in the same sentence, end the other
+  roadmap's references with `;` first (`Beta §1.1; Layer 3`): a `§` alone continues the other
+  roadmap's list, and this roadmap's own name is not read there.
+
+- **No cycle among stated needs.** The needs of all roadmaps together must admit an order of work:
+  no section may need, directly or through others, a section that needs it. A cycle is usually one
+  of two things. A remark inside a `*Needs:*` paragraph: move it out. Or two sections that each
+  use part of the other: keep in the earlier section the part that stands on its own, and state
+  the part that uses the later section as a new section at the end of the layer where it can
+  first be done, with its own `*Needs:*` paragraph, updating the citations of what moved. The
+  same holds between roadmaps, where the new section goes in the roadmap that is later in the
+  order of suppliers.
 
 ### Prototyping
 
