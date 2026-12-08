@@ -471,8 +471,8 @@ the complexes of the diagrams of the Reidemeister moves decompose accordingly (t
 and the Reidemeister equivalences of §3.1 are diagonal with invertible colored foams as entries
 (their Lemma 3.15). Of EquivariantGlNLinkHomology §5.2, Layers 4 and 5 use only these
 distinct-root statements: the crossing calculation that a positive crossing with strands colored
-`A`, `B` contributes the colored web of its ladder term `k = min(a, b) − |A ∩ B|` and nothing else
-(negative crossings `−k`), the splitting of tangle complexes, and the diagonality of the
+`A`, `B` contributes the colored web of its ladder term `k = min(a, b) − |A ∩ B|` and nothing else,
+in cochain degree `k` (`−k` at a negative crossing), the splitting of tangle complexes, and the diagonality of the
 Reidemeister equivalences. Neither its tensor decomposition for repeated roots nor the split
 deformation theorem of its §5.3 enters: the scalar detection of Ehrig–Tubbenhauer–Wedrich,
 Lemmas 4.9–4.10 (§5.4), needs only the split specialization `sp_Σ` and a simple resolution on
@@ -510,7 +510,8 @@ roadmap is transported by conjugating with these isomorphisms for fixed numberin
 target, and its scalars on simple resolutions are those computed here, not recomputed in the other
 normalization. Recomputing them there would need reordering signs: the simple resolution of a
 positive `(a, b)` crossing lies in cochain degree `−min(a, b)` in that normalization, so Remark 4.11's
-argument that reorderings act by the identity holds only when every such degree is even.
+argument that reorderings act by the identity holds when every such degree is even, and fails as
+soon as two are odd.
 
 *Needs:* §§1.2, 2.2, 4.2; EquivariantGlNLinkHomology §3.3.
 
