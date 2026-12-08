@@ -190,8 +190,10 @@ the two components (Winkler, Theorem 2.2.2, p. 40, and Definition 2.2.1, p. 41).
 - **Uniqueness** (`eq_pseudoQuo_of_eq`): if `lc(g)` is not a zero divisor and
   `lc(g)^δ f = q′ g + r′` with `deg r′ < deg g`, then `q′` and `r′` are the pseudo-quotient and
   the pseudo-remainder (Bourbaki, loc. cit.).
+
+Derived in `Suggested.lean` from the admitted identity, as API and not as a target:
 - **Common divisors** (`dvd_pseudoRem`): over every commutative ring, every common divisor of `f`
-  and `g` divides the pseudo-remainder.
+  and `g` divides the pseudo-remainder, because `r = lc(g)^δ f − q g`.
 
 Corollaries in prose: for monic `g` the pseudo-quotient and pseudo-remainder are Mathlib's
 `/ₘ` and `%ₘ`, and over a field, for `g ≠ 0`, they are `lc(g)^δ (f / g)` and `lc(g)^δ (f % g)`;
@@ -204,7 +206,7 @@ pseudo-quotient of a nonzero constant `f` is `f`, not `0`.
 coefficient of `X^{deg g + j}` of `r` without creating higher ones, so after all steps
 `deg r < deg g` for `g ≠ 0`. Uniqueness: the difference of two representations gives
 `(q − q′) g = r′ − r`; a nonzero `q − q′` would give degree at least `deg g` on the left because
-`lc(g)` is regular. The divisibility is immediate from `r = lc(g)^δ f − q g`.
+`lc(g)` is regular.
 
 **Checks.**
 - `f = X³ + 1`, `g = tX + 1` over `ℤ[t]`: `δ = 3` and the pseudo-quotient is `t²X² − tX + 1`.
@@ -288,8 +290,6 @@ the divisor `0`; this makes every invariant true at the junk indices. The gcd in
 `EuclideanDomain.xgcdAux_rec`, `EuclideanDomain.xgcd_zero_left`, `EuclideanDomain.gcdA`,
 `EuclideanDomain.gcdB`.
 
-- **Decreasing degrees** (`natDegree_xgcdRemainder_lt`): for `i ≥ 1`, if `rᵢ` and `rᵢ₊₁` are
-  nonzero then `deg rᵢ₊₁ < deg rᵢ`.
 - **Length** (`exists_isXgcdLength`, `IsXgcdLength.le`): for `f ≠ 0` a length exists, and
   `ℓ ≤ deg g + 1` (von zur Gathen–Gerhard, p. 51).
 - **Cofactor degrees** (`IsXgcdLength.degree_xgcdCofactorLeft`,
@@ -302,6 +302,8 @@ the divisor `0`; this makes every invariant true at the junk indices. The gcd in
   p. 51); the sum is their consequence.
 
 Proved in `Suggested.lean`, as API and not as targets:
+- **Decreasing degrees** (`natDegree_xgcdRemainder_lt`): for `i ≥ 1`, if `rᵢ` and `rᵢ₊₁` are
+  nonzero then `deg rᵢ₊₁ < deg rᵢ`; it is `Polynomial.degree_mod_lt` at one index.
 - **Uniqueness of the length** (`IsXgcdLength.unique`), from the definition.
 - **Last remainder** (`IsXgcdLength.xgcdRemainder_eq`): `r_ℓ = lc(r_ℓ) · gcd(f, g)`, the case
   `i = ℓ` of `gcd_xgcdRemainder` (von zur Gathen–Gerhard, Lemma 3.8 (iii), p. 49).
@@ -321,11 +323,14 @@ Corollaries in prose:
   `IsXgcdLength.xgcdAux_eq` and `EuclideanDomain.xgcdAux_fst`; Mathlib's
   `EuclideanDomain.gcd_eq_gcd_ab` is then the Bézout invariant of 3.1 at `i = ℓ`.
 
-*Proof route.* Decreasing degrees is `Polynomial.degree_mod_lt` for `i ≥ 1`. The degrees
-`deg r₁ > deg r₂ > ⋯` give existence and the bound on `ℓ`. The cofactor
-degrees follow by induction from `sᵢ₊₁ = sᵢ₋₁ − qᵢ sᵢ` with `deg qᵢ = deg rᵢ₋₁ − deg rᵢ`, where
-the second term dominates; at `i = 2` the formula for `s` holds also when `deg f < deg g`,
-because then `q₁ = 0`. The quotient sum telescopes.
+*Proof route.* The degrees `deg r₁ > deg r₂ > ⋯` of `natDegree_xgcdRemainder_lt` give existence
+and the bound on `ℓ`. The cofactor degrees follow by induction from `sᵢ₊₁ = sᵢ₋₁ − qᵢ sᵢ` with
+`deg qᵢ = deg rᵢ₋₁ − deg rᵢ`, where the second term dominates. For `s` the base is
+`s₂ = s₀ − q₁ s₁ = 1` for every pair, since `s₁ = 0`, of degree `0 = deg g − deg r₁`, and the
+steps use `qᵢ` for `i ≥ 2` only, where `deg rᵢ ≤ deg rᵢ₋₁`; so the formula for `s` needs no
+hypothesis on the degrees (when `deg f < deg g`, `q₁ = 0` and `r₂ = f`, and `s₃ = −q₂` has the
+degree `deg g − deg f`). For `t` the base is `t₂ = −q₁`, whose degree is `deg f − deg g` only
+if `deg g ≤ deg f`. The quotient sum telescopes.
 
 **Checks.**
 - `f = X³ − 1`, `g = X² − 1`: `s₃ = −X − 1` has degree `1 = 2 − 1`.
@@ -402,19 +407,24 @@ Layer 2 (pseudo-remainders in 3.3); Mathlib's Euclidean domain `F[X]` with its e
 
 **Definition** (`squarefreeFactor`): `gᵢ` is the product of the distinct monic irreducible
 factors of `f` of multiplicity exactly `i` in Mathlib's normalized factorization (von zur
-Gathen–Gerhard, §14.6, p. 395, for monic nonconstant `f`). The source states §14.6 for monic `f`
-in characteristic `0`; the factor `lc(f)` and the condition `char F = 0` or `deg f < char F` of
-4.1–4.3 are this roadmap's.
+Gathen–Gerhard, §14.6, p. 395, for monic nonconstant `f` over an arbitrary field). The source
+states its Algorithms 14.19 and 14.21 in characteristic `0` and leaves positive characteristic
+to its Exercises 14.22 and 14.30 (pp. 425–426), which 4.2 and 4.3 cite; the factor `lc(f)` and
+the sufficient condition `deg f < char F` of 4.2–4.3 are this roadmap's.
 
 - **Basic properties** (`monic_squarefreeFactor`, `squarefree_squarefreeFactor`,
-  `isCoprime_squarefreeFactor`, `squarefreeFactor_eq_one`): each `gᵢ` is monic and squarefree,
-  `gᵢ` and `gⱼ` are coprime for `i ≠ j`, and `gᵢ = 1` for `i = 0` and for `i > deg f`.
+  `isCoprime_squarefreeFactor`): each `gᵢ` is monic and squarefree, and `gᵢ` and `gⱼ` are
+  coprime for `i ≠ j`.
 - **Radical** (`prod_squarefreeFactor_eq_radical`): `∏_{1 ≤ i ≤ deg f} gᵢ` is the radical of `f`.
 - **Existence** (`C_leadingCoeff_mul_prod_squarefreeFactor_pow`): for `f ≠ 0`,
   `f = lc(f) ∏_{1 ≤ i ≤ deg f} gᵢⁱ`.
 - **Uniqueness** (`squarefreeFactor_eq_of_C_mul_prod_pow_eq`): if `f = c ∏_{1 ≤ i ≤ m} hᵢⁱ` with
   `c ≠ 0` and `h₁, …, h_m` monic, squarefree and pairwise coprime, then `gᵢ = hᵢ` for
   `1 ≤ i ≤ m` and `gᵢ = 1` for `i > m`.
+
+Proved in `Suggested.lean`, as API and not as a target:
+- **Boundary indices** (`squarefreeFactor_eq_one`): `gᵢ = 1` for `i = 0` and for `i > deg f`,
+  because a factor has positive multiplicity and `f` has at most `deg f` irreducible factors.
 
 *Proof route.* Monic and squarefree from distinct normalized irreducible factors; coprimality
 since distinct monic irreducibles are coprime. Existence: regroup the normalized factorization
@@ -444,16 +454,38 @@ by multiplicity. Uniqueness: the multiplicity of each monic irreducible `p` in
 - **Squarefree part** (`div_gcd_derivative_eq`): under the same characteristic hypothesis,
   `f / gcd(f, f′) = lc(f) ∏_{1 ≤ i ≤ deg f} gᵢ`.
 
+The hypothesis on the characteristic is a sufficient condition. In prose, the forms that the
+route gives:
+- **Every field.** For `f ≠ 0` over any field, a monic irreducible factor `P` of `f` of
+  multiplicity `e` has multiplicity `e − 1` in `gcd(f, f′)` if `e ≠ 0` in `F` and `P` is
+  separable, and multiplicity `e` otherwise. Equivalently `f / gcd(f, f′)` is `lc(f)` times the
+  product of the monic irreducible factors `P` with `e P′ ≠ 0` (von zur Gathen–Gerhard, p. 394,
+  and Exercise 14.22 (ii), p. 425, for monic `f`).
+- **Separable factors.** If every irreducible factor of `f ≠ 0` is separable and no
+  multiplicity is divisible by `char F`, then `gcd(f, f′) = ∏ gᵢ^{i−1}` and
+  `f / gcd(f, f′) = lc(f) ∏ gᵢ`. The statements with a Lean name are the case `char F = 0` or
+  `deg f < char F`, in which the degree and the multiplicity of every irreducible factor are at
+  most `deg f`, hence nonzero in `F`.
+
+Over a perfect field every irreducible polynomial is separable, and the quotient form of the
+first statement is the squarefree part of FactorizationOfPolynomials 1.0, with the factors
+whose multiplicity is not divisible by the characteristic; that statement is owned there and
+is not a separate target here.
+
 Corollaries in prose: under the characteristic hypothesis `f / gcd(f, f′)` is `lc(f)` times the
 radical, by `prod_squarefreeFactor_eq_radical`; equivalently Mathlib's
 `EuclideanDomain.divRadical`, the quotient of `f` by its radical, is `lc(f) gcd(f, f′)`. The
 count of distinct roots `deg f − deg gcd(f, f′)` in characteristic `0` is
 [RealAlgebraicGeometry] Layer 2.
 
-*Proof route.* An irreducible `p` of multiplicity `i ≥ 1` has `i ≠ 0` in `F` under the
-hypothesis, so `p^{i−1}` exactly divides `f′`; compare multiplicities on both sides. The
-divisibility of `f′` by `∏ gᵢ^{i−1}` holds in every characteristic and is Mathlib's
-`divRadical_dvd_derivative` with 4.1.
+*Proof route.* Write `f = Pᵉ h` with `P` monic irreducible and `P ∤ h`. Then
+`f′ = e Pᵉ⁻¹ P′ h + Pᵉ h′`, so `Pᵉ⁻¹` divides `f′`, and `Pᵉ` divides `f′` exactly when `P`
+divides `e P′ h`, that is when `e P′ = 0`, because `P ∤ h` and `deg P′ < deg P`; an irreducible
+`P` is separable exactly when `P′ ≠ 0`. This is the form over every field, and comparing
+multiplicities gives the form for separable factors. Under the characteristic hypothesis
+`e ≤ deg f` is nonzero in `F` and `P′ ≠ 0` because `1 ≤ deg P ≤ deg f`. The divisibility of `f′`
+by `∏ gᵢ^{i−1}` holds in every characteristic and is Mathlib's `divRadical_dvd_derivative` with
+4.1.
 
 **Checks.**
 - `f = 3(X − 1)³(X + 2)²(X² + 1)` over `ℚ`: `gcd(f, f′) = (X − 1)²(X + 2)`.
@@ -463,6 +495,15 @@ divisibility of `f′` by `∏ gᵢ^{i−1}` holds in every characteristic and i
 - Negative control (`f ≠ 0`): `gcd(0, 0) = 0`, while the product is `1`.
 - Negative control (characteristic): over `GF(3)`, `f = X(X + 1)³` has `deg f = 4 ≥ 3`;
   `gcd(f, f′) = (X + 1)³`, not `g₃² = (X + 1)²`.
+- Same `f`, every field: the exponent of `X + 1` is `3`, because `3 = 0` in `F`, and that of `X`
+  is `1 − 1 = 0`.
+- Separable factors, over `GF(3)`: `f = X(X + 1)(X + 2)(X² + 1)` has degree `5 ≥ 3` and
+  multiplicities `1`; `f′ = 2(X⁴ + 1)` and `gcd(f, f′) = 1 = ∏ gᵢ^{i−1}`.
+- Separable factors, over `GF(3)`: `f = X²(X + 1)⁵` has degree `7` and multiplicities `2, 5`;
+  `gcd(f, f′) = X(X + 1)⁴ = g₂ g₅⁴`.
+- Negative control (separability): over `GF(3)(t)`, `f = X(X³ − t)` has the inseparable
+  irreducible factor `X³ − t` and multiplicities `1`; `f′ = X³ − t`, so `gcd(f, f′) = X³ − t`,
+  not `∏ gᵢ^{i−1} = 1`.
 
 ### 4.3 Yun's algorithm
 
@@ -479,12 +520,21 @@ Algorithm 14.21, p. 395).
 - **Correctness** (`yunFactor_eq_squarefreeFactor`): if moreover `f ≠ 0`, then `hᵢ = gᵢ` for
   every `i ≥ 1` (Lemma 14.22, p. 395, and Theorem 14.23, p. 396).
 
+Here too the hypothesis on the characteristic is a sufficient condition. In prose: the
+invariants, and for `f ≠ 0` the correctness, hold whenever every irreducible factor of `f` is
+separable and `char F = 0` or every multiplicity is below `char F` (von zur Gathen–Gerhard,
+Exercise 14.30 (i), p. 426, over a finite field). Multiplicities that are only not divisible by
+`char F` are not enough, as a Check shows.
+
 *Proof route.* Induction on `i`. At `i = 1`, `w₁ − v₁′` is computed from
 `f′ = lc(f) ∑ⱼ j gⱼ′ ∏_{k ≠ j} g_k · ∏ g_k^{k−1}` and 4.2. If the invariants hold at `i`, then
 `gcd(vᵢ, wᵢ − vᵢ′) = gᵢ`: `gᵢ` divides every term (the `j = i` term has the factor `0`), and a
 monic irreducible `p ∣ gⱼ` with `j > i` divides all terms but the `j`-th, which it does not
 divide because `gⱼ` is separable and `(j − i) ≠ 0`. Dividing by `gᵢ` gives the invariants at
-`i + 1`. For `i > deg f` the invariants give `vᵢ = lc(f)` and `wᵢ − vᵢ′ = 0`, and `hᵢ = 1`.
+`i + 1`. The characteristic enters only through 4.2 at `i = 1` and through `j − i ≠ 0` in `F`
+for `1 ≤ i < j` with `gⱼ ≠ 1`, which holds when every multiplicity `j` is below `char F`; this
+gives the prose form with the form of 4.2 for separable factors. For `i > deg f` the invariants
+give `vᵢ = lc(f)` and `wᵢ − vᵢ′ = 0`, and `hᵢ = 1`.
 For `f = 0` every `vᵢ` and `wᵢ` is `0`, since `0 / 0 = 0`, and both sides of the invariants
 vanish.
 
@@ -498,6 +548,11 @@ vanish.
 - Negative control (`f ≠ 0`): `yunFactor 0 i = gcd(0, 0) = 0`, while `squarefreeFactor 0 i = 1`.
 - Negative control: over `GF(3)`, `f = X(X + 1)³` gives `h₁, …, h₄ = X, 1, 1, 1`, missing
   `g₃ = X + 1`.
+- Multiplicities below the characteristic, over `GF(3)`: `f = X(X + 1)(X + 2)(X² + 1)` of
+  degree `5 ≥ 3` gives `(h₁, …, h₅) = (X⁵ − X, 1, 1, 1, 1)`, the squarefree factors.
+- Negative control (multiplicity above the characteristic): over `GF(3)`, `f = X²(X + 1)⁵` has
+  no multiplicity divisible by `3`, and Yun's factors are `h₂ = X(X + 1)` and `hᵢ = 1` for
+  `i ≠ 2`, while `g₂ = X` and `g₅ = X + 1` (compare Exercise 14.30 (ii), p. 426).
 - Negative control: over `GF(3)`, `f = (X + 1)³ = X³ + 1` has `f′ = 0`, and
   `f / gcd(f, f′) = 1`, not the radical `X + 1`.
 
@@ -543,8 +598,12 @@ distinct roots, so its degree is the number of elements of `rootSet`.
 
 - **Davenport's inequality** (`davenport`): if `2 ≠ 0` and `3 ≠ 0` in `F` and `f, g` are coprime
   and not both constant, then `deg f + 2 ≤ 2 deg(f³ − g²)` (Prasolov, Theorem 4.3.2, p. 155, for
-  relatively prime `f, g` of nonzero degree; Lang, p. 195, states the inequality for nonconstant
-  `f, g` with `f³ − g² ≠ 0`).
+  relatively prime `f, g` of nonzero degree).
+
+Corollary in prose, Lang's form: if `F` has characteristic `0` and `f, g` are not both constant
+with `f³ ≠ g²`, then `deg f + 2 ≤ 2 deg(f³ − g²)`, without coprimality (Lang, p. 195, for
+nonconstant `f, g`, and Exercise 13, p. 215). It is not a case of `davenport`, and it follows
+from 5.1. In characteristic `p` coprimality is needed, as the last Check shows.
 
 *Proof route.* If `g` is constant, `deg(f³ − g²) = 3 deg f` with `deg f ≥ 1`; if `f` is constant,
 `deg(f³ − g²) = 2 deg g ≥ 2`. Let both be nonconstant. Then `h = f³ − g² ≠ 0` by coprimality. If
@@ -557,11 +616,24 @@ happens only in characteristic `p ≥ 5`, then `f = f₁(Xᵖ)` and `g = g₁(X�
 `deg h = p deg(f₁³ − g₁²)`; by induction on `deg f`, the inequality for `f₁, g₁` gives
 `deg f + 2 ≤ p (deg f₁ + 2) ≤ 2 deg h`.
 
+Lang's form: if `f = 0` or `g = 0`, then `f³ − g²` is `−g²` or `f³` and the bound is immediate.
+Otherwise let `c = gcd(f³, g²)` and `h = f³ − g² ≠ 0`, and consider
+`f³/c + (−g²/c) + (−h/c) = 0`, whose first two terms are coprime. If the three terms are not
+all constant, their derivatives are not all `0` in characteristic `0`, the number of distinct
+roots of their product is at most `deg f + deg g + deg h − deg c`, and 5.1 gives
+`3 deg f + 1 ≤ deg f + deg g + deg h` and `2 deg g + 1 ≤ deg f + deg g + deg h`; the sum of the
+two is `deg f + 2 ≤ 2 deg h`. If the three terms are constant, then
+`deg h = deg c = 3 deg f = 2 deg g` with `deg f ≥ 2`.
+
 **Checks.**
 - Equality: `f = X² + 2`, `g = X³ + 3X` give `f³ − g² = 3X² + 8`, and `2 · 2 = 2 + 2`
   when `3 ≠ 0` (Prasolov, Remark, p. 156).
 - `f = X²`, `g = X³ + 1` over `ℚ`: `f³ − g² = −2X³ − 1`, and `2 + 2 ≤ 2 · 3`.
 - One constant: `f = 1`, `g = X` over `ℚ`: `f³ − g² = 1 − X²`, and `0 + 2 ≤ 2 · 2`.
+- Lang's form, not coprime, over `ℚ`: `f = X²`, `g = X³ + X` give `f³ − g² = −X²(2X² + 1)`, and
+  `2 + 2 ≤ 2 · 4`.
+- Lang's form, three constant terms: `f = 2X²`, `g = X³` over `ℚ` have `gcd(f³, g²) = X⁶` and
+  `f³ − g² = 7X⁶`; the terms are `8, −1, −7`, and `2 + 2 ≤ 2 · 6`.
 - Vanishing derivatives: over `GF(5)`, `f = X⁵`, `g = X⁵ + 1` have `f′ = g′ = 0`, and
   `f³ − g² = (X³ − X² − 2X − 1)⁵`, with `5 + 2 ≤ 2 · 15`.
 - Negative control (`3 = 0`): over `GF(3)`, `f = X² + 2`, `g = X³` give `f³ − g² = −1`, of
@@ -581,7 +653,9 @@ Mathlib's abc theorem for polynomials; Layer 5 does not use Layers 1–4.
 ### 6.1 Rank
 
 *Needs:* 3.1, 3.2; [HypergeometricMotives] §3.8; Mathlib `Matrix.rank`,
-`Matrix.rank_mul_eq_left_of_isUnit_det`, `Matrix.rank_mul_eq_right_of_isUnit_det`.
+`Matrix.rank_mul_eq_left_of_isUnit_det`, `Matrix.rank_mul_eq_right_of_isUnit_det`; for the
+corollary only, Mathlib `Polynomial.resultant_add_mul_right`, `Polynomial.resultant_comm`,
+`Polynomial.resultant_eq_zero_of_lt_lt`, and 7.1 for its last sentence.
 
 - **Euclidean step** (`rank_bezout_eq_add_rank_bezout_neg_mod`): if `g ≠ 0` and `deg g ≤ deg f`,
   the rank of the Bézout matrix of `f, g` at size `deg f` is `(deg f − deg g)` plus the rank of
@@ -597,7 +671,9 @@ the resultant by `Polynomial.resultant_add_mul_right` (and `Polynomial.resultant
 determinant identity of [HypergeometricMotives] §3.8 applies. If both have degree below `n`,
 the last row of the matrix is `0` and `Polynomial.resultant_eq_zero_of_lt_lt` gives
 `Res_{n,n} = 0`. In particular, for `n ≥ 1`, the Bézout matrix at size `n` is invertible over a
-field exactly when `f, g` are coprime and one of them has degree `n`.
+field exactly when `f, g` are coprime and one of them has degree `n`, by
+`map_resultant_eq_zero_iff` of 7.1 for the embedding into an algebraic closure, where a common
+root exists exactly when `f, g` are not coprime.
 
 *Proof route.* Write `f = q g + r` and `m = deg g`. Then
 `(f(X) g(Y) − f(Y) g(X))/(X − Y) = g(X) g(Y) (q(X) − q(Y))/(X − Y) + B_{g,−r}(X, Y)`, where
@@ -677,7 +753,7 @@ which have the same correction term; both hold also when `deg g = deg f`, and th
 ### Dependencies
 
 Layer 3 (the Euclidean algorithm, in the routes); [HypergeometricMotives] §3.8; Tau Ceti's Cauchy
-index.
+index; 7.1 for the last sentence of the corollary of 6.1 only.
 
 ## Layer 7: resultants under specialization, binomials and trinomials
 
@@ -753,19 +829,21 @@ Checks, Tau Ceti `Polynomial.discr_X_pow_sub_C`, `TauCeti.discr_depressedQuartic
 
 - **Binomials** (`resultant_X_pow_sub_C_X_pow_sub_C`): with `d = gcd(r, s)`, over every
   commutative ring, `Res_{r,s}(Xʳ − a, Xˢ − b) = (−1)^{(r+1)s} (a^{s/d} − b^{r/d})^d`, including
-  `r = 0` or `s = 0` (Prasolov, Example 1.3.10, p. 26, where the printed sign `(−1)ˢ` is
-  correct exactly when `r` or `s` is even).
+  `r = 0` or `s = 0` (Swan, Lemma 3, p. 1104, with the sign `(−1)ˢ` for the resultant
+  `bⁿ ∏ⱼ f(βⱼ)` over the roots `βⱼ` of `g`, which is `(−1)^{rs}` times Mathlib's; Prasolov,
+  Example 1.3.10, p. 26, where the sign `(−1)ˢ` is printed for the determinant of the Sylvester
+  matrix and is correct exactly when `r` or `s` is even).
 - **Swan's formula** (`discr_X_pow_add_C_mul_X_pow_add_C`): for `0 < k < n`, `d = gcd(n, k)`,
   `n₁ = n/d`, `k₁ = k/d` and `a, b` in any commutative ring,
   `Disc(Xⁿ + aXᵏ + b) = (−1)^{n(n−1)/2} b^{k−1} S^d` with
-  `S = n^{n₁} b^{n₁−k₁} + (−1)^{n₁+1} (n − k)^{n₁−k₁} k^{k₁} a^{n₁}` (Prasolov, Example 1.3.11,
-  p. 26).
+  `S = n^{n₁} b^{n₁−k₁} + (−1)^{n₁+1} (n − k)^{n₁−k₁} k^{k₁} a^{n₁}` (Swan, Theorem 2, p. 1105;
+  Prasolov, Example 1.3.11, p. 26).
 
 Corollary in prose: `Disc(Xⁿ + aX + b) = (−1)^{n(n−1)/2} [nⁿ b^{n−1} + (−1)^{n+1} (n − 1)^{n−1} aⁿ]`
 for `n ≥ 2`, the case `k = 1`.
 
-*Proof route.* Binomials: Prasolov's reduction, over a field and for `a, b ≠ 0`, by induction on
-`r + s`. For `r ≥ s > 0`, `Xʳ − a = X^{r−s} (Xˢ − b) + b (X^{r−s} − a/b)`, so
+*Proof route.* Binomials: the reduction of Swan and Prasolov, over a field and for `a, b ≠ 0`,
+by induction on `r + s`. For `r ≥ s > 0`, `Xʳ − a = X^{r−s} (Xˢ − b) + b (X^{r−s} − a/b)`, so
 `Polynomial.resultant_add_mul_right`, a change of formal degree and the factor `bˢ` for the
 scalar `b` reduce `(r, s, a, b)` to `(r − s, s, a/b, b)` up to a sign, and
 `bˢ ((a/b)^{s/d} − b^{(r−s)/d})^d = (a^{s/d} − b^{r/d})^d`; `Polynomial.resultant_comm` handles
@@ -798,7 +876,8 @@ formula (through the substitution `y = Xᵈ`) evaluates.
 - `b = 0`, `n = 4`, `k = 2`: both sides are `0` (`X⁴ + aX²` has the double root `0`).
 - `a = 0`, every `0 < k < n`: Swan's formula is `(−1)^{n(n−1)/2} nⁿ b^{n−1}`, because
   `S^d = nⁿ b^{n−k}`; this is Tau Ceti's `Polynomial.discr_X_pow_sub_C` at `−b`.
-- Negative control: the printed sign `(−1)ˢ` fails for `r = s = 1`, where it gives `b − a`.
+- Negative control: for Mathlib's resultant the sign `(−1)ˢ` fails at `r = s = 1`, where it
+  gives `b − a`; `b − a` is Swan's resultant `bⁿ ∏ⱼ f(βⱼ)` of `X − a` and `X − b`.
 - Negative control: `k = n = 3` is excluded; at `a = 1` the formula gives `−216 b²`, while
   `Disc(2X³ + b) = −108 b²`.
 
@@ -876,6 +955,12 @@ specialization of resultants, binomial resultants and Swan's formula (Layer 7).
   for two multivariate polynomials. The membership corollary of 7.1 is an application of
   Mathlib's `Polynomial.exists_mul_add_mul_eq_C_resultant` to polynomials in `x₀`; the
   homogeneous certificate of §0.15 is not restated here.
+- The squarefree part `f / gcd(f, f′)` over a perfect field as `lc(f)` times the product of the
+  irreducible factors whose multiplicity is not divisible by the characteristic, the part of
+  `gcd(f, f′)` with multiplicities divisible by it, and the reduction to squarefree polynomials
+  through `p`-th roots are FactorizationOfPolynomials 1.0. 4.2 states in prose the gcd with the
+  derivative over every field, whose quotient form over a perfect field is that squarefree
+  part, and gives a Lean name only to the case `char F = 0` or `deg f < char F`.
 - Tau Ceti's squarefree bases (`TauCeti/RingTheory/Polynomial/SquarefreeBasis.lean`) are a
   different object from the squarefree decomposition of Layer 4: a predicate on a finite set of
   primitive, squarefree, pairwise coprime polynomials over a GCD domain, through whose powers
@@ -982,8 +1067,11 @@ specialization of resultants, binomial resultants and Swan's formula (Layer 7).
   field operations; the degree sum of 3.2 is the input of such counts.
 - **Subresultant pseudo-remainder sequences** with scalar factors that keep coefficients small,
   which belong with subresultants.
-- **Squarefree decomposition in positive characteristic** when `deg f ≥ char F`, through `p`-th
-  roots of polynomials with vanishing derivative.
+- **Computing the squarefree decomposition over an imperfect field** of positive characteristic
+  when an irreducible factor is inseparable or a multiplicity is at least `char F`. 4.1 gives
+  the decomposition in every characteristic and 4.2 the gcd with the derivative over every
+  field; the computation through `p`-th roots over a perfect field is FactorizationOfPolynomials
+  1.0.
 - **The Bézoutian over a commutative ring as a factorization of the Sylvester matrix**, and the
   Hankel form of the Bézoutian.
 
@@ -1035,15 +1123,18 @@ versions are numbered differently.
   p. 168.
 - J. von zur Gathen and J. Gerhard, *Modern Computer Algebra*, 3rd ed., Cambridge University
   Press, 2013. Used: Algorithm 3.6, p. 48; Lemma 3.8, p. 49; p. 51; Lemma 3.10, p. 52;
-  Exercise 5.11, p. 134; Algorithm 14.19 and Theorem 14.20, p. 394; the squarefree decomposition,
-  Algorithm 14.21 and Lemma 14.22, p. 395; Theorem 14.23 and its proof, p. 396.
+  Exercise 5.11, p. 134; §14.6, p. 394, with Algorithm 14.19 and Theorem 14.20; the squarefree
+  decomposition, Algorithm 14.21 and Lemma 14.22, p. 395; Theorem 14.23 and its proof, p. 396;
+  Exercise 14.22, p. 425; Exercise 14.30, p. 426.
 - S. Lang, *Algebra*, revised 3rd ed., Springer GTM 211, 2002. Used: Ch. IV, §7, Theorem 7.1,
-  p. 194; p. 195.
+  p. 194; p. 195; Ch. IV, Exercise 13, p. 215.
 - M. Mignotte and D. Ştefănescu, *Polynomials: An Algorithmic Approach*, Springer, 1999. Used:
   §1.7.3, (36) and the Remark, p. 51.
 - B. Mishra, *Algorithmic Algebra*, Springer, 1993. Used: Theorem 5.2.1, p. 168.
 - V. V. Prasolov, *Polynomials*, Springer, 2004. Used: Examples 1.3.10 and 1.3.11, p. 26;
   p. 135; Theorem 4.3.1, p. 154; Theorem 4.3.2, p. 155; Remark and Theorem 4.3.3, p. 156.
+- R. G. Swan, *Factorization of polynomials over finite fields*, Pacific J. Math. 12 (1962),
+  1099–1106. Used: the resultant and Lemma 3, p. 1104; Theorem 2, p. 1105.
 - F. Winkler, *Polynomial Algorithms in Computer Algebra*, Springer, 1996. Used: Theorem 2.2.2,
   p. 40; Definition 2.2.1, p. 41.
 

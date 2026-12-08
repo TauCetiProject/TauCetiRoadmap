@@ -7,10 +7,12 @@ import TauCeti.Algebra.Polynomial.Sturm.CauchyIndex.Basic
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
 checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the targets
 of the README that carry a Lean name, each with every conclusion the README attaches to it,
-together with the definitions their statements need. Five statements are proved here, as API and
-not as targets: `IsXgcdLength.unique`, `IsXgcdLength.xgcdRemainder_eq` (from the admitted
-`gcd_xgcdRemainder`), and the bridge to Mathlib's extended Euclidean algorithm
-`IsXgcdLength.xgcdAux_eq` with its projections `IsXgcdLength.gcdA_eq` and `IsXgcdLength.gcdB_eq`.
+together with the definitions their statements need. Eight statements are proved here, as API and
+not as targets: `natDegree_xgcdRemainder_lt`, `IsXgcdLength.unique`, `squarefreeFactor_eq_one`,
+the bridge to Mathlib's extended Euclidean algorithm `IsXgcdLength.xgcdAux_eq` with its
+projections `IsXgcdLength.gcdA_eq` and `IsXgcdLength.gcdB_eq`, and two statements derived from
+admitted targets: `dvd_pseudoRem` (from `C_leadingCoeff_pow_mul_eq`) and
+`IsXgcdLength.xgcdRemainder_eq` (from `gcd_xgcdRemainder`).
 
 The headline theorems are Newton's form `interpolate_Ico_eq_sum_C_coeff_mul_nodal`, the
 pseudo-division identity `C_leadingCoeff_pow_mul_eq` with its uniqueness `eq_pseudoQuo_of_eq`,
@@ -44,6 +46,13 @@ Lean-named target or from a supplier lemma:
   `IsXgcdLength.exists_pseudoRemSeq_eq` over the fraction field);
 - the squarefree part as the radical (from `div_gcd_derivative_eq` and
   `prod_squarefreeFactor_eq_radical`);
+- the gcd with the derivative over every field, where an irreducible factor of multiplicity `e`
+  keeps the exponent `e` if `e = 0` in `F` or the factor is inseparable, and its consequences
+  for the gcd formula and for Yun's algorithm when every irreducible factor is separable and no
+  multiplicity is divisible by the characteristic, respectively every multiplicity is below it
+  (the route of `gcd_derivative_eq_prod_squarefreeFactor_pow` and of `yun_invariants`);
+- Davenport's inequality in characteristic `0` without coprimality (from `mason_stothers`
+  applied after division by `gcd(f³, g²)`);
 - Fermat's equation for polynomials with zero entries allowed (from Mathlib's `Polynomial.flt`
   and the cases with a zero entry), and the equality case of Davenport's inequality (a
   computation, kept as a Check);
@@ -179,8 +188,9 @@ theorem eq_pseudoQuo_of_eq {f g q r : R[X]} (hb : g.leadingCoeff ∈ nonZeroDivi
     q = pseudoQuo f g ∧ r = pseudoRem f g := sorry
 
 /-- **2.1** Every common divisor of `f` and `g` divides the pseudo-remainder, over every
-commutative ring. -/
-theorem dvd_pseudoRem {d f g : R[X]} (hf : d ∣ f) (hg : d ∣ g) : d ∣ pseudoRem f g := sorry
+commutative ring: proved API, derived from the admitted `C_leadingCoeff_pow_mul_eq`. -/
+theorem dvd_pseudoRem {d f g : R[X]} (hf : d ∣ f) (hg : d ∣ g) : d ∣ pseudoRem f g :=
+  (dvd_add_right (hg.mul_left _)).mp (C_leadingCoeff_pow_mul_eq f g ▸ hf.mul_left _)
 
 /-- **2.2** Pseudo-division commutes with a ring homomorphism that preserves the degrees of `f`
 and of `g`. -/
@@ -243,10 +253,13 @@ theorem gcd_xgcdRemainder_xgcdCofactorRight [DecidableEq F] (f g : F[X]) (i : �
     gcd (xgcdRemainder f g i) (xgcdCofactorRight f g i) = gcd f (xgcdCofactorRight f g i) :=
   sorry
 
-/-- **3.2** For `i ≥ 1`, if `rᵢ` and `rᵢ₊₁` are nonzero then `deg rᵢ₊₁ < deg rᵢ`. -/
+/-- **3.2** For `i ≥ 1`, if `rᵢ` and `rᵢ₊₁` are nonzero then `deg rᵢ₊₁ < deg rᵢ`: proved API,
+Mathlib's `Polynomial.degree_mod_lt` at one index. -/
 theorem natDegree_xgcdRemainder_lt (f g : F[X]) {i : ℕ} (hi : 1 ≤ i)
     (h : xgcdRemainder f g i ≠ 0) (h' : xgcdRemainder f g (i + 1) ≠ 0) :
-    (xgcdRemainder f g (i + 1)).natDegree < (xgcdRemainder f g i).natDegree := sorry
+    (xgcdRemainder f g (i + 1)).natDegree < (xgcdRemainder f g i).natDegree := by
+  obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
+  exact natDegree_lt_natDegree h' (degree_mod_lt _ h)
 
 /-- **3.2** For `f ≠ 0` the remainder sequence has a length. -/
 theorem exists_isXgcdLength {f : F[X]} (hf : f ≠ 0) (g : F[X]) : ∃ ℓ, IsXgcdLength f g ℓ :=
@@ -380,9 +393,28 @@ theorem squarefree_squarefreeFactor (f : F[X]) (i : ℕ) : Squarefree (squarefre
 theorem isCoprime_squarefreeFactor (f : F[X]) {i j : ℕ} (hij : i ≠ j) :
     IsCoprime (squarefreeFactor f i) (squarefreeFactor f j) := sorry
 
-/-- **4.1** The squarefree factors of index `0` or larger than `deg f` are `1`. -/
+open UniqueFactorizationMonoid in
+/-- **4.1** The squarefree factors of index `0` or larger than `deg f` are `1`: proved API (a
+factor has positive multiplicity, and the number of normalized factors is at most `deg f`). -/
 theorem squarefreeFactor_eq_one {f : F[X]} {i : ℕ} (hi : i = 0 ∨ f.natDegree < i) :
-    squarefreeFactor f i = 1 := sorry
+    squarefreeFactor f i = 1 := by
+  refine Finset.prod_eq_one fun p hp => absurd (Finset.mem_filter.mp hp).2 ?_
+  have hp' : p ∈ normalizedFactors f := Multiset.mem_toFinset.mp (Finset.mem_filter.mp hp).1
+  rcases hi with rfl | hi
+  · exact (Multiset.count_pos.mpr hp').ne'
+  · have hf : f ≠ 0 := by rintro rfl; simp at hp'
+    have h0 : (0 : F[X]) ∉ normalizedFactors f := fun h =>
+      (irreducible_of_normalized_factor 0 h).ne_zero rfl
+    have hdeg : (normalizedFactors f).prod.natDegree = f.natDegree :=
+      natDegree_eq_of_degree_eq (degree_eq_degree_of_associated (prod_normalizedFactors hf))
+    have hcard : (normalizedFactors f).card ≤ f.natDegree := by
+      rw [← hdeg, natDegree_multiset_prod _ h0]
+      simpa using Multiset.card_nsmul_le_sum (s := (normalizedFactors f).map natDegree) (a := 1)
+        (by
+          intro n hn
+          obtain ⟨q, hq, rfl⟩ := Multiset.mem_map.mp hn
+          exact (irreducible_of_normalized_factor q hq).natDegree_pos)
+    exact ((Multiset.count_le_card p _).trans hcard |>.trans_lt hi).ne
 
 /-- **4.1** The product of the squarefree factors is the radical. -/
 theorem prod_squarefreeFactor_eq_radical (f : F[X]) :
@@ -409,7 +441,8 @@ theorem separable_squarefreeFactor {f : F[X]}
     (squarefreeFactor f i).Separable := sorry
 
 /-- **4.2** If `f ≠ 0` and `ringChar F = 0` or `deg f < ringChar F`, then
-`gcd(f, f') = ∏_{1 ≤ i ≤ deg f} gᵢ^(i-1)`. -/
+`gcd(f, f') = ∏_{1 ≤ i ≤ deg f} gᵢ^(i-1)`. The hypothesis on the characteristic is a sufficient
+condition: the README states in prose the form over every field. -/
 theorem gcd_derivative_eq_prod_squarefreeFactor_pow {f : F[X]} (hf : f ≠ 0)
     (hchar : ringChar F = 0 ∨ f.natDegree < ringChar F) :
     gcd f (derivative f) = ∏ i ∈ Finset.Icc 1 f.natDegree, squarefreeFactor f i ^ (i - 1) := sorry
@@ -445,7 +478,9 @@ def yunFactor (f : F[X]) (i : ℕ) : F[X] :=
 
 /-- **4.3** Yun's invariants: if `ringChar F = 0` or `deg f < ringChar F`, then for `i ≥ 1`,
 `vᵢ = lc(f) ∏_{i ≤ j ≤ deg f} gⱼ` and
-`wᵢ - vᵢ' = lc(f) ∑_{i ≤ j ≤ deg f} (j - i) gⱼ' ∏_{i ≤ k ≤ deg f, k ≠ j} gₖ`. -/
+`wᵢ - vᵢ' = lc(f) ∑_{i ≤ j ≤ deg f} (j - i) gⱼ' ∏_{i ≤ k ≤ deg f, k ≠ j} gₖ`. The hypothesis on
+the characteristic is a sufficient condition: the README states in prose the form for separable
+irreducible factors of multiplicity below the characteristic. -/
 theorem yun_invariants {f : F[X]}
     (hchar : ringChar F = 0 ∨ f.natDegree < ringChar F) {i : ℕ} (hi : 1 ≤ i) :
     yunV f i = C f.leadingCoeff * ∏ j ∈ Finset.Icc i f.natDegree, squarefreeFactor f j ∧
