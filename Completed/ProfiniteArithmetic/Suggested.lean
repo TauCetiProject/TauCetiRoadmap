@@ -101,7 +101,7 @@ The deliberate differences between the README's requested forms and Tau Ceti's a
   hypothesis; the outer action `TauCeti.outerAction N` is defined for every normal subgroup `N`,
   and its continuity (`continuous_conjNormal`, `continuous_outerAction`) assumes only that `N` is
   compact, which covers the README's topologically finitely generated profinite `N`.
-* `TauCeti.isClosed_isConj_pair` assumes compact and Hausdorff; Hausdorffness follows from total
+* `TauCeti.isClosed_isConj_prod` assumes compact and Hausdorff; Hausdorffness follows from total
   disconnectedness in a topological group, so the README's form is a specialization.
 * The pro-`p` half of the pro-`p` automorphism theorem needs no finite generation; openness does.
   The free case holds for every finite generating set, here `Fin n`.

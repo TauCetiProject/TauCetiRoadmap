@@ -266,7 +266,7 @@ be the boundary of `P(a)` traversed through its corners with `P(a)` on the left
 each of `[0, 1]`, …, `[3, 4]`; let `U` be an open parallelogram slightly larger than `P(a)`
 containing no further such point, and `S` the finitely many such points in `U`, all interior to
 `P(a)`. Then `γ` is null-homologous in the convex set `U`
-(`TauCeti.Contour.Cycle.isNullHomologous_of_starConvex`), and its winding number about each `s ∈ S`
+(`AbsolutelyContinuousOnInterval.isNullHomologous_of_starConvex`), and its winding number about each `s ∈ S`
 is `1`: it is the sum of the four edge winding numbers (`TauCeti.Contour.windingNumber_concat`,
 `TauCeti.Contour.windingNumber_segment_interval`), each with real part in `(0, 1/2)` because `s`
 lies strictly to the left of every edge (`TauCeti.Contour.windingNumber_segment_re_mem_Ioo`),
@@ -277,7 +277,7 @@ integrals over opposite edges cancel by periodicity.
 
 *Needs:* §1.2; Tau Ceti `TauCeti.Contour.residue`,
 `TauCeti.Contour.classicalResidueTheorem_nullHomologous`,
-`TauCeti.Contour.Cycle.isNullHomologous_of_starConvex`, `TauCeti.Contour.windingNumber_concat`,
+`AbsolutelyContinuousOnInterval.isNullHomologous_of_starConvex`, `TauCeti.Contour.windingNumber_concat`,
 `TauCeti.Contour.windingNumber_segment_interval`,
 `TauCeti.Contour.windingNumber_segment_re_mem_Ioo`,
 `TauCeti.Contour.exists_int_windingNumber_of_closed`.
@@ -761,14 +761,14 @@ Owned here:
   at every `z`, `ζ′ = −℘` off `Λ`, differentiability off `Λ` and the locally uniform
   convergence of its series on `ℂ`. Used in §3.1.
 - `TauCeti.Contour.residue` (`TauCeti/Analysis/Contour/Residue/Basic.lean`, imported): the
-  residue, `0` where the function has no pole. Used in §§2.2, 3.1.
+  Laurent coefficient of degree −1, which vanishes at removable singularities. Used in §§2.2, 3.1.
 - `TauCeti.Contour.classicalResidueTheorem_nullHomologous`
   (`TauCeti/Analysis/Contour/Residue/Cycle.lean`, imported): the residue theorem for a closed
   piecewise-`C¹` curve null-homologous in the complement of finitely many poles. Used in §§2.2,
   2.4.
-- `TauCeti.Contour.Cycle.isNullHomologous_of_starConvex`
-  (`TauCeti/Analysis/Contour/Winding/StarConvex.lean`, imported): a closed piecewise-`C¹` curve
-  in a star-convex set is null-homologous there.
+- `AbsolutelyContinuousOnInterval.isNullHomologous_of_starConvex`
+  (`TauCeti/Analysis/Contour/Winding/AbsolutelyContinuous/StarConvex.lean`, imported):
+  a closed absolutely continuous curve in a star-convex set is null-homologous there.
   `TauCeti.Contour.windingNumber_concat` (`TauCeti/Analysis/Contour/Winding/Number/Concat.lean`,
   imported): additivity of the winding number over adjacent intervals.
   `TauCeti.Contour.windingNumber_segment_interval`,

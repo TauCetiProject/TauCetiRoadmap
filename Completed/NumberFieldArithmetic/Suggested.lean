@@ -159,18 +159,16 @@ Differences from the README's requested forms:
   `fractionalIdealDual_localization` is `extended_dual_one_eq_dual_one`,
   `differentIdeal_localization` is `map_differentIdeal_eq_differentIdeal`, and
   `relNorm_localization` is Mathlib's `Ideal.spanIntNorm_localization`. For 5.9,
-  `trace_completion` is `algebraMap_trace_eq_sum_trace` with `sum_trace_mul_smul_algebraMap_eq`,
+  `trace_completion` is `algebraMap_trace_eq_sum_trace_adicCompletion` with `sum_trace_adicCompletion_mul_smul_eq`,
   and `traceDual_completion` and `fractionalIdealDual_completion` are the `_adicCompletionIntegers`
   versions of the trace-dual and fractional-dual lemmas. The 6.2 engine is
   `denseRange_algebraMap_adicCompletionIntegers`, `denseRange_localizationToCompletionIntegers`,
   `isOpen_maximalIdeal_pow_adicCompletionIntegers` (closedness follows, as for any open ideal),
   `mem_asIdeal_pow_iff_valued_algebraMap_le` with `mem_maximalIdeal_pow_iff`, and
   `continuous_decompositionHom`.
-* 5.9's companion `differentIdeal_integralSemilocal`, the different of the integral semilocal
-  algebra read componentwise, is not at this pin. The localization of the different is proved
-  componentwise without it, which is the order README 5.9 now prescribes. Tau Ceti `main` proves
-  the companion from the componentwise identity since `df08111`, in
-  `NumberTheory/NumberField/LocalGlobal/Different/Basic.lean`.
+* The integral semilocal different is computed componentwise by
+  `differentIdeal_adicCompletionIntegersSemilocal` in
+  `TauCeti/RingTheory/DedekindDomain/Different/Completion.lean`.
 * Layer 3.10's reduction lemmas exist only in part. The binary discriminant formula
   `Polynomial.Monic.discr_mul`, separability from `discr ≠ 0`, `Polynomial.rootSet_mul`,
   `Polynomial.factorDegrees_mul` and `IsArithFrobAt.restrictNormal` are stated with 3.10 below.
@@ -1596,7 +1594,7 @@ example :
 /-- **Layer 5.3, the named construction steps**: the bijection between the irreducible factors of
 the primitive-element polynomial over `K_v` and the places above `v`; the factor-field equivalence
 with the completion, compatible with `L → L_w`; and the identification of the Chinese-remainder
-assembly with `semilocalEquiv`. -/
+assembly with `adicCompletionSemilocalEquiv`. -/
 example (q : completionFactors L v) (x : L) :
     factorFieldEquivCompletion L v q (factorFieldAlgHom L v q x) =
       algebraMap L ((completionFactorsEquivPlaces L v q).1.adicCompletion L) x :=
@@ -1639,7 +1637,7 @@ example {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] {B : ι → Type*} [�
       Algebra.norm R x = ∏ i, Algebra.norm R (x i) :=
   ⟨TauCeti.Algebra.trace_pi x, TauCeti.Algebra.norm_pi x⟩
 
-/-- **Layer 5.4, the trace along `semilocalEquiv`**, before specializing to `1 ⊗ x`. -/
+/-- **Layer 5.4, the trace along `adicCompletionSemilocalEquiv`**, before specializing to `1 ⊗ x`. -/
 example (ξ : v.adicCompletion K ⊗[K] L) :
     Algebra.trace (v.adicCompletion K) (v.adicCompletion K ⊗[K] L) ξ =
       ∑ w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal},

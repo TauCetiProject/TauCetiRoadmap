@@ -38,7 +38,7 @@ and the `D₈ ⊂ E₈` isometry. Where an earlier version of this file suggeste
 carried over, its disposition is recorded next to the section it belonged to, so that a removed
 target is dropped in writing rather than silently.
 
-The primary carrier is Mathlib's algebraic `Submodule.IsLattice ℚ`; the real-topological
+The primary carrier is Mathlib's algebraic `Submodule.IsFullLattice ℚ`; the real-topological
 `IsZLattice` API is not used as a replacement. The dual is literally `BilinForm.dualSubmodule`, the
 discriminant group is an actual quotient, and character duals use Mathlib's `CharacterModule`. The
 quadratic form is only constructed from an even lattice and uses `B(x,x) / 2` in
@@ -186,20 +186,14 @@ theorem discriminantGroup_eq (L : IntegralLattice V) :
 
 /-- The dual of a full lattice is again a full lattice exactly when the form is nondegenerate: this
 is where the mixin is load-bearing, since a radical vector spans a rational line inside the dual. -/
-theorem dual_isLattice_iff (L : IntegralLattice V) :
-    L.dualCarrier.IsLattice ℚ ↔ L.IsNondegenerate := by
-  constructor
-  · intro h
-    letI := h
-    haveI : Module.Finite ℤ L.dualCarrier := Submodule.IsLattice.finite ℚ L.dualCarrier
-    exact ⟨L.nondegenerate_of_moduleFinite_dualCarrier⟩
-  · intro h
-    letI := h
-    infer_instance
+theorem dual_isFullLattice_iff (L : IntegralLattice V) :
+    L.dualCarrier.IsFullLattice ℚ ↔ L.IsNondegenerate := by
+  rw [L.isFullLattice_dualCarrier_iff_nondegenerate]
+  exact (isNondegenerate_iff_form L).symm
 
-theorem dual_isLattice (L : IntegralLattice V) [L.IsNondegenerate] :
-    L.dualCarrier.IsLattice ℚ :=
-  (dual_isLattice_iff L).mpr ‹_›
+theorem dual_isFullLattice (L : IntegralLattice V) [L.IsNondegenerate] :
+    L.dualCarrier.IsFullLattice ℚ :=
+  (dual_isFullLattice_iff L).mpr ‹_›
 
 /-- The form identifies the dual lattice with the integral module dual. -/
 noncomputable abbrev dualEquivModuleDual (L : IntegralLattice V) [L.IsNondegenerate] :

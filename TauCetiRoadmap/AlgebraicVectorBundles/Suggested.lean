@@ -17,7 +17,7 @@ theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, on the nati
 morphism of ringed spaces is a continuous map `f` of `TopCat` with sheaves of commutative rings on
 both sides and a morphism `φ` of sheaves of rings from the target's structure sheaf to the
 pushforward of the source's; its module pullback is Mathlib's `SheafOfModules.pullback φ` with Tau
-Ceti's oplax monoidal structure `TauCeti.SheafOfModules.pullbackOplaxMonoidal`, and its power
+Ceti's oplax monoidal structure `SheafOfModules.pullbackOplaxMonoidal`, and its power
 comparisons are Tau Ceti's `SheafOfModules.pullbackSymmetricPowerComparison` and
 `SheafOfModules.pullbackExteriorPowerComparison`. A morphism of schemes `f` is the
 instance `f.base`, `f.toRingCatSheafHom`, at which these are definitionally Tau Ceti's scheme-level
@@ -94,7 +94,7 @@ noncomputable abbrev determinantObj {X : Scheme.{u}} (E : FiniteLocallyFreeSheaf
 canonical oplax tensor comparison `f^* (E ⊗ F) → f^* E ⊗ f^* F` of module pullback is invertible,
 without flatness or quasi-coherence assumptions (Stacks Project, Tag 01CD). For a morphism of
 schemes this is the instance `f.base`, `f.toRingCatSheafHom`, where Tau Ceti proves it when one
-factor is quasi-coherent (`Scheme.Modules.isIso_pullback_δ_of_isQuasicoherent`). Together with the
+factor is quasi-coherent (`Scheme.Modules.isIso_pullback_δ`). Together with the
 pinned unit isomorphism and symmetry law this makes pullback strong symmetric monoidal on all
 module sheaves. The argument `(SheafOfModules.pushforward φ).IsRightAdjoint` is the existence of
 the pullback, which holds for every `φ`. -/
@@ -113,8 +113,8 @@ theorem pullback_tensor_isIso {X Y : TopCat.{u}} (f : Y ⟶ X)
 
 /-- Along a flat morphism of schemes `f : X ⟶ Y`, the canonical comparison
 `f^* Hom(M, N) → Hom(f^* M, f^* N)` is an isomorphism for every finitely presented `M` and every
-`𝒪_Y`-module `N`, quasi-coherent or not (Stacks Project, Tag 0C6I). Tau Ceti proves this for a
-quasi-coherent target (`Scheme.Hom.isIso_pullback_ihomComparison_app`), and for a finite locally free
+`𝒪_Y`-module `N`, quasi-coherent or not (Stacks Project, Tag 0C6I). Tau Ceti proves this
+for any target (`Scheme.Hom.isIso_pullback_ihomComparison_app`), and for a finite locally free
 source and every target and morphism (`FiniteLocallyFreeSheaf.isIso_pullback_ihomComparison`). The
 comparison is built on the quasi-coherence of `M`, which finite presentation implies; it is carried
 as an instance argument because instance search does not derive it on `Y.Modules`. -/

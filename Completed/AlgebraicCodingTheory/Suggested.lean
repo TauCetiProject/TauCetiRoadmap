@@ -1310,7 +1310,7 @@ theorem mem_lattice {C : AdditiveCode (ZMod m) ι} {x : ι → ℚ} :
     x ∈ lattice m C ↔ ∃ z : ι → ℤ, (fun i ↦ (z i : ZMod m)) ∈ C ∧ (fun i ↦ (z i : ℚ)) = x :=
   ConstructionA.mem_lattice m
 
-example [Finite ι] (C : AdditiveCode (ZMod m) ι) : (lattice m C).IsLattice ℚ := inferInstance
+example [Finite ι] (C : AdditiveCode (ZMod m) ι) : (lattice m C).IsFullLattice ℚ := inferInstance
 
 theorem form_apply [Fintype ι] (x y : ι → ℚ) : form m x y = (x ⬝ᵥ y) / m :=
   ConstructionA.form_apply m x y

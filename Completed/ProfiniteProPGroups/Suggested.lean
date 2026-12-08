@@ -2371,9 +2371,8 @@ section UniversalProperty
 
 /-- **Layer 4, universal property of the free profinite group, on morphisms of `ProfiniteGrp`.**
 A map `X → G` into a profinite group extends uniquely to a morphism of profinite groups out of
-`freeProfiniteGroup X`. This adapts Tau Ceti's `TauCeti.freeProfiniteGroup.existsUnique_lift`,
-the same statement for continuous homomorphisms into an unbundled profinite group, to morphisms
-of the bundled category, through `ProfiniteGrp.Hom.hom`. -/
+`freeProfiniteGroup X`. Existence uses `TauCeti.freeProfiniteGroup.lift` and `lift_of`, and uniqueness uses
+`TauCeti.freeProfiniteGroup.hom_ext`. -/
 theorem freeProfiniteGroup.existsUnique_lift (X : Type u) (G : ProfiniteGrp.{u}) (f : X → G) :
     ∃! φ : TauCeti.freeProfiniteGroup X ⟶ G,
       ∀ x : X, φ (TauCeti.freeProfiniteGroup.of x) = f x := by

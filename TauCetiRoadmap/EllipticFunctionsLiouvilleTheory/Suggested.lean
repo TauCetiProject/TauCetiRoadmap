@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.StarConvex
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Zeta
 public import TauCeti.Analysis.Contour.Residue.Basic
 public import TauCeti.Analysis.Contour.Residue.LogDeriv
@@ -374,7 +375,7 @@ The Mathlib and Tau Ceti declarations named in the README. -/
 #check @TauCeti.Contour.residue
 #check @TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt
 #check @TauCeti.Contour.classicalResidueTheorem_nullHomologous
-#check @TauCeti.Contour.Cycle.isNullHomologous_of_starConvex
+#check @AbsolutelyContinuousOnInterval.isNullHomologous_of_starConvex
 #check @TauCeti.Contour.windingNumber_concat
 #check @TauCeti.Contour.windingNumber_segment_interval
 #check @TauCeti.Contour.windingNumber_segment_re_mem_Ioo

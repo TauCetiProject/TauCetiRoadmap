@@ -266,7 +266,7 @@ section Zeta
 variable (k F : Type*) [Field k] [Field F] [Algebra k F]
 
 /-- The number of effective divisors of degree `n` (finite over a finite constant field by
-`TauCeti.Divisor.finite_setOf_isEffective_degree_le`). -/
+`TauCeti.Divisor.finite_setOf_nonneg_degree_le`). -/
 noncomputable def effectiveDivisorCount (n : ℕ) : ℕ :=
   Nat.card {D : Divisor k F // 0 ≤ D ∧ Divisor.degree D = n}
 

@@ -13436,7 +13436,7 @@ Connect tame ramification to integral normal bases, local freeness and stable ar
 
 ### 7.0 Pseudobases and Steinitz classes of lattices over a Dedekind domain
 
-Let A be a Dedekind domain with fraction field K, V an n-dimensional K-vector space and M ⊆ V an A-lattice: a finitely generated A-submodule spanning V (Mathlib's Submodule.IsLattice). (a) For every K-basis `y_1`, …, `y_n` of V there are `x_1`, …, `x_n ∈ M` and nonzero fractional ideals `𝔞_1`, …, `𝔞_n` of A with `M = 𝔞_1x_1 ⊕ ⋯ ⊕ 𝔞_nx_n` and `x_j ∈ Ky_1 + ⋯ + Ky_j` for every j (a pseudobasis). (b) The class `st(M) = [𝔞_1⋯𝔞_n] ∈ Cl(A)`, the Steinitz class, does not depend on the pseudobasis and depends only on the isomorphism class of M as an A-module; st(M ⊕ N) = st(M)·st(N), and st(M) = 1 for n = 0. (c) For n ≥ 1, dropping the triangularity condition, one may take `𝔞_1 = ⋯ = 𝔞_(n−1) = A`, so `M ≅ A^(n−1) ⊕ 𝔞` with [𝔞] = st(M); two lattices are isomorphic exactly when they have the same rank and the same Steinitz class. (d) For lattices M, N ⊆ V there is a common pseudobasis, `M = ⊕ 𝔞_ix_i` and `N = ⊕ 𝔟_ix_i`, with `𝔡_i = 𝔟_i𝔞_i^(−1)` satisfying `𝔡_1 | ⋯ | 𝔡_n`, and these invariant factors of N relative to M are unique. Consequently every A-lattice is a finitely generated projective A-module, and it is free exactly when its Steinitz class is trivial.
+Let A be a Dedekind domain with fraction field K, V an n-dimensional K-vector space and M ⊆ V an A-lattice: a finitely generated A-submodule spanning V (Mathlib's Submodule.IsFullLattice). (a) For every K-basis `y_1`, …, `y_n` of V there are `x_1`, …, `x_n ∈ M` and nonzero fractional ideals `𝔞_1`, …, `𝔞_n` of A with `M = 𝔞_1x_1 ⊕ ⋯ ⊕ 𝔞_nx_n` and `x_j ∈ Ky_1 + ⋯ + Ky_j` for every j (a pseudobasis). (b) The class `st(M) = [𝔞_1⋯𝔞_n] ∈ Cl(A)`, the Steinitz class, does not depend on the pseudobasis and depends only on the isomorphism class of M as an A-module; st(M ⊕ N) = st(M)·st(N), and st(M) = 1 for n = 0. (c) For n ≥ 1, dropping the triangularity condition, one may take `𝔞_1 = ⋯ = 𝔞_(n−1) = A`, so `M ≅ A^(n−1) ⊕ 𝔞` with [𝔞] = st(M); two lattices are isomorphic exactly when they have the same rank and the same Steinitz class. (d) For lattices M, N ⊆ V there is a common pseudobasis, `M = ⊕ 𝔞_ix_i` and `N = ⊕ 𝔟_ix_i`, with `𝔡_i = 𝔟_i𝔞_i^(−1)` satisfying `𝔡_1 | ⋯ | 𝔡_n`, and these invariant factors of N relative to M are unique. Consequently every A-lattice is a finitely generated projective A-module, and it is free exactly when its Steinitz class is trivial.
 
 A is a Dedekind domain; n = 0 is allowed (empty pseudobasis). Fractional ideals are Mathlib's FractionalIdeal A⁰ K and the class group is Mathlib's ClassGroup A, not a narrow or ray class group. The isomorphism criterion in (c) uses the product identity I ⊕ J ≅ A ⊕ IJ, proved below without (c).
 
@@ -13467,7 +13467,7 @@ To prove this, (a) is induction on n: with `W = Ky_1 + ⋯ + Ky_(n−1)` and N =
 - Coefficient ideals themselves are not invariants: the lattice 2ℤ ⊆ ℚ has the pseudobases 2·1 with ideal ℤ and 1 with ideal 2ℤ; only their class is well defined.
 - For M = ℤ² and N = ℤ ⊕ 6ℤ in ℚ², the invariant factors of N relative to M are (1), (6); the pair (2), (3) is not a divisibility chain.
 
-*Needs:* Mathlib `Submodule.IsLattice`; Mathlib `FractionalIdeal`; Mathlib `ClassGroup`; Mathlib `Module.Projective`; Mathlib `IsDedekindDomain`.
+*Needs:* Mathlib `Submodule.IsFullLattice`; Mathlib `FractionalIdeal`; Mathlib `ClassGroup`; Mathlib `Module.Projective`; Mathlib `IsDedekindDomain`.
 
 ### 7.1 The ring of integers as a module over the group ring
 
@@ -13582,7 +13582,7 @@ So M is a direct summand of a projective R[G]-module `(Module.Projective.of_spli
 
 ### 7.4 Orders in finite-dimensional algebras
 
-Let R be a noetherian domain with fraction field F and E a finite-dimensional F-algebra. An R-order in E is an R-subalgebra Λ of E (a subring containing 1 and the image of R) that is an R-lattice in E: finitely generated as an R-module and spanning E over F (Mathlib's Submodule.IsLattice F). Examples: the group ring R[G] in F[G] for a finite group G, the integral closure of an integrally closed R in a finite separable field extension of F, `M_n(R)` in `M_n(F)`.
+Let R be a noetherian domain with fraction field F and E a finite-dimensional F-algebra. An R-order in E is an R-subalgebra Λ of E (a subring containing 1 and the image of R) that is an R-lattice in E: finitely generated as an R-module and spanning E over F (Mathlib's Submodule.IsFullLattice F). Examples: the group ring R[G] in F[G] for a finite group G, the integral closure of an integrally closed R in a finite separable field extension of F, `M_n(R)` in `M_n(F)`.
 
 R noetherian domain, F = Frac R, E a finite-dimensional F-algebra, not necessarily commutative. The integral-closure example requires R integrally closed. The integrality-to-order criterion additionally requires the regular-trace pairing to be nondegenerate; separability of a noncommutative algebra does not imply this in positive characteristic. For a separable algebra Voight's lemma uses the reduced trace, which Mathlib does not define; the regular-trace premise is a stronger Mathlib-expressible substitute and holds for F[G] exactly when |G| is invertible in F.
 
@@ -13600,7 +13600,7 @@ The supporting API comprises:
 
 (John Voight, [Quaternion Algebras](#john-voight--quaternion-algebras), Definition 10.2.1 (printed p. 152) and Lemma 10.3.7 (printed pp. 154–155).) The definition, and the integrality characterisation; Voight proves the latter for separable algebras with the reduced trace trd and without stating that R is integrally closed. The target uses the regular trace and the integrally closed premise instead.
 
-To prove this, define IsOrder Λ as Submodule.IsLattice F applied to the underlying R-submodule of Λ.
+To prove this, define IsOrder Λ as Submodule.IsFullLattice F applied to the underlying R-submodule of Λ.
 
 Every element of an order is integral over R: R[x] ⊆ Λ is a finitely generated R-module.
 
@@ -13618,7 +13618,7 @@ For an integrally closed noetherian R and a finite separable field extension of 
 - ℤ[1/2] ⊆ ℚ is a subring spanning ℚ but not an order: it is not finitely generated.
 - R itself is an order in F (E = F).
 
-*Needs:* Mathlib `Submodule.IsLattice`; Mathlib `MonoidAlgebra`; Mathlib `IsIntegralClosure`; Mathlib `IsIntegralClosure.finite`; Mathlib `IsIntegralClosure.isLocalization`.
+*Needs:* Mathlib `Submodule.IsFullLattice`; Mathlib `MonoidAlgebra`; Mathlib `IsIntegralClosure`; Mathlib `IsIntegralClosure.finite`; Mathlib `IsIntegralClosure.isLocalization`.
 
 The full API additionally uses [One trace-dual lattice bounds every overorder](#749-one-trace-dual-lattice-bounds-every-overorder).
 
@@ -14146,7 +14146,7 @@ For an order Λ: Λ·Λ ⊆ Λ gives `Λ ⊆ O_l(Λ)`, and 1 ∈ Λ gives `O_l(�
 - The left order of 2ℤ ⊆ ℚ is ℤ.
 - Rescaling a lattice in a field does not change its left order.
 
-*Needs:* [Orders in finite-dimensional algebras](#74-orders-in-finite-dimensional-algebras); Mathlib `Submodule.IsLattice`.
+*Needs:* [Orders in finite-dimensional algebras](#74-orders-in-finite-dimensional-algebras); Mathlib `Submodule.IsFullLattice`.
 
 ### 7.21 Maximal orders
 
@@ -16598,7 +16598,7 @@ The declarations and supplier layers used by this layer are:
 - Mathlib `Representation.norm_ofDistribMulAction_eq`.
 - Mathlib `Representation.ofDistribMulAction`.
 - Mathlib `Representation.single_smul`.
-- Mathlib `Submodule.IsLattice`.
+- Mathlib `Submodule.IsFullLattice`.
 - Mathlib `Submodule.eq_of_localization_maximal`.
 - Mathlib `Submodule.le_of_le_smul_of_le_jacobson_bot`.
 - Mathlib `ValuationSubring.isLocalRing`.

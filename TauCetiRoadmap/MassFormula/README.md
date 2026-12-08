@@ -419,7 +419,7 @@ are in namespace `TauCeti` unless they begin with `IntermediateField.`, `Polynom
 - *Layer 2*: `Matrix.card_quotient_range_mulVecLin_eq_pow`
   (`TauCeti/LinearAlgebra/FreeModule/CardQuotient.lean`); `integerBox` and
   `MeasureTheory.Measure.addHaar_image_mulVec`
-  (`TauCeti/MeasureTheory/Group/LocalFieldScaling.lean`).
+  (`TauCeti/NumberTheory/LocalField/Haar/Character.lean`).
 - *Layer 3*: `eisensteinSet`, `mem_eisensteinSet_iff_exists_isEisensteinAt` and
   `measure_eisensteinSet` (`Eisenstein/Region.lean`);
   `ae_separable_monicOfCoeff_restrict_eisensteinSet` (`Eisenstein/Separable.lean`);

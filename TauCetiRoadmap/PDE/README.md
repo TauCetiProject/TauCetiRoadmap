@@ -278,9 +278,7 @@ E20 are different sections. The stochastic programme X3 is PDE, Part II.
 
 ### From Tau Ceti
 
-All files are under `TauCeti/`; line numbers are those of the Tau Ceti revision pinned by the
-content repository's `lake-manifest.json` (`2fd255d`), the revision every roadmap on its main
-branch is built against.
+All files are under `TauCeti/`. Line numbers refer to revision `2fd255d`.
 
 - `TauCeti.HasWeakFDerivOn` and `TauCeti.HasWeakLineDerivOn`
   (`Analysis/Sobolev/WeakDeriv/Basic.lean:248,209`): weak derivatives of locally integrable

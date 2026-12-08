@@ -1340,7 +1340,7 @@ arithmetic lattices by covolume.
   (`TauCeti/Geometry/Manifold/Riemannian/Isometry/Distance.lean`): a Riemannian isometry preserves
   the Riemannian extended distance;
 - `TauCeti.UpperHalfPlane.poincareRiemannianMetric`
-  (`TauCeti/Analysis/Complex/UpperHalfPlane/Riemannian/Distance.lean`), the Poincaré metric
+  (`TauCeti/Analysis/Complex/UpperHalfPlane/Riemannian/Basic.lean`), the Poincaré metric
   `(Re v Re w + Im v Im w)/y²` on `ℍ` over the real model `𝓘(ℝ, ℂ)`, whose distance FuchsianOrbifolds
   L2.1 identifies with Mathlib's.
 

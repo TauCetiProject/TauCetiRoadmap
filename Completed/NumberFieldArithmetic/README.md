@@ -1701,7 +1701,7 @@ The proof is a named finite-projective chain, run componentwise: trace commutes 
 trace dual commutes with the base change to the completion; inverse fractional ideals commute
 with it; taking inverses gives the displayed equality. Cite `trace_completion`,
 `traceDual_completion` and `fractionalIdealDual_completion` on the way. The semilocal product
-identity `differentIdeal_integralSemilocal`, that the extended global different corresponds under
+identity `differentIdeal_adicCompletionIntegersSemilocal`, that the extended global different corresponds under
 the integral semilocal equivalence of Layer 5.7 to the product of the local differents, is then a
 consequence of the componentwise identity, not an input to it. Both sides of the displayed
 equality are ideals of `w.adicCompletionIntegers L`.

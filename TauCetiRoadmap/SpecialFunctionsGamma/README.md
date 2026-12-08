@@ -62,7 +62,7 @@ series of `ψ` and `ψ′` on `Re z > 0` from
 [ExplicitNumberFields](../ExplicitNumberFields/README.md) 1.1a.
 
 Suggested home: `TauCeti/Analysis/SpecialFunctions/Gamma/`, beside
-`TauCeti/Analysis/SpecialFunctions/Gamma.lean`, and `TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean`.
+`TauCeti/Analysis/SpecialFunctions/Gamma/Basic.lean`, and `TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean`.
 
 ## How to read the build
 

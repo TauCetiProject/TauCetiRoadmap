@@ -449,7 +449,7 @@ is unimodularity and not nondegeneracy.
 | Declarations | Location | Consumed by |
 | --- | --- | --- |
 | `squareClass`, `squareClass_eq_zero_iff`, `linearIndependent_squareClass_iff` | `TauCeti/FieldTheory/SquareClassGroup/Basic.lean` | 3C, 4C |
-| `orthogonalGroupToLinearIsometryEquiv` | `TauCeti/LinearAlgebra/Matrix/OrthogonalGroup/Basic.lean` | 2C |
+| `Matrix.UnitaryGroup.toLinearIsometryEquiv` | `TauCeti/Analysis/Matrix/EuclideanLin.lean` | 2C |
 | box packing and doubling counts | `TauCeti/NumberTheory/GeometryOfNumbers/Doubling.lean` | 2E, 2G |
 | `TauCeti.IntegralLattice.scale` (the `ℤ`-action `a • L`, the form twist `L(a)`), `TauCeti.IntegralLattice.dualCarrier_smul` | `TauCeti/LinearAlgebra/IntegralLattice/Scaling.lean`, `TauCeti/LinearAlgebra/IntegralLattice/Dual/Scaling.lean` | 0A, 1B, B2, 6A |
 | `TauCeti.IntegralLattice.restrictFull`, `TauCeti.IntegralLattice.restrict`, `TauCeti.IntegralLattice.restrictFullIsometry` | `TauCeti/LinearAlgebra/IntegralLattice/Restriction.lean` | 0A, B1 |

@@ -33,8 +33,8 @@ for the full inertia group `TauCeti.inertia V`, so the multiplicity functor of `
 comparisons involve has no carrier.
 
 The translation action of `G` on `N`-subrepresentations and on isotypic components (README §5.2)
-is data and is not stated; its laws are Tau Ceti's `TauCeti.Representation.conjSubrep_one` and
-`TauCeti.Representation.conjSubrep_conjSubrep`, and its transitivity, stabilizer and equivariance
+is data and is not stated; its laws are Tau Ceti's `Representation.conjSubrep_one` and
+`Representation.conjSubrep_conjSubrep`, and its transitivity, stabilizer and equivariance
 statements are about that action.
 
 Besides the headline theorems, the file states Mackey's formula as a finite biproduct (README §3.1,

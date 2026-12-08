@@ -1866,7 +1866,8 @@ an oriented Riemannian m-manifold, with `d*d*=0` (`codifferential_codifferential
 independence of the orientation (`codifferential_neg_orientation`), Green's formula
 `d(α∧*β)=⟨dα,β⟩vol−⟨α,d*β⟩vol` (`mextDeriv_wedge_hodgeStar`) and formal adjointness
 `∫⟨dα,β⟩vol=∫⟨α,d*β⟩vol` on a boundaryless Hausdorff σ-compact manifold when one of the two
-forms has compact support (`integralTopForm_inner_mextDeriv_eq_inner_codifferential`). Prove
+forms has compact support (`integralTopForm_inner_mextDeriv_eq_inner_codifferential`). Both
+Green-formula lemmas are in `TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green`. Prove
 that this `d*` is the L² adjoint of `d` in B2's L² sections and define the nonnegative Hodge
 Laplacian `Δ=d*d+dd*`, `σ_F(Δ_d)=|ξ|²_g Id`. Prove its self-adjoint realization with
 domain H² and compact resolvent by the shared estimates/weak-domain

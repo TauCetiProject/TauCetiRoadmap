@@ -84,7 +84,7 @@ theorem finite_isogenyClasses {K : Type*} [Field K] [NumberField K]
 def isStableLattice {l : ℕ} [Fact l.Prime] {Γ V : Type*} [Group Γ]
     [AddCommGroup V] [Module ℚ_[l] V] [Module ℤ_[l] V] [IsScalarTower ℤ_[l] ℚ_[l] V]
     (ρ : Representation ℚ_[l] Γ V) (L : Submodule ℤ_[l] V) : Prop :=
-  L.IsLattice ℚ_[l] ∧ ∀ γ x, x ∈ L → ρ γ x ∈ L
+  L.IsFullLattice ℚ_[l] ∧ ∀ γ x, x ∈ L → ρ γ x ∈ L
 
 /-- A finite-dimensional semisimple rational l-adic representation has finitely many stable
 full integral lattices up to equivariant rational automorphism; the finite set is empty when

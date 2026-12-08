@@ -102,9 +102,9 @@ index for `z₀ ∉ image γ`, and in general **non-integer** for `z₀` on the 
 noncomputable def windingNumber (γ : ℝ → ℂ) (a b : ℝ) (z₀ : ℂ) : ℂ :=
   TauCeti.Contour.windingNumber γ a b z₀
 
-/-- **Residue** at an isolated singularity: the order-`(−1)` Laurent coefficient of `f` at `z₀`
-(for a simple pole, `lim_{z→z₀}(z − z₀)·f z`), against the `meromorphicOrderAt` / principal-part
-API rather than a parallel order-of-vanishing notion. -/
+/-- **Residue** at an isolated singularity: the order-`(−1)` Laurent coefficient, computed
+by the limit of circle Laurent coefficients. At a simple pole it equals
+`lim_{z→z₀}(z − z₀)·f z`. -/
 noncomputable def residue (f : ℂ → ℂ) (z₀ : ℂ) : ℂ := TauCeti.Contour.residue f z₀
 
 /-- **Cauchy principal value** of a contour integral, existence-and-value form (HW): `HasCauchyPV γ

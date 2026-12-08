@@ -720,7 +720,7 @@ to `TauCeti/AlgebraicGeometry/`):
 - quasi-coherence of internal Hom from a finitely presented source,
   `isQuasicoherent_ihom_of_isFinitePresentation` (Modules/InternalHom/Quasicoherent.lean); the
   base-change comparison `CategoryTheory.Functor.ihomComparison` for a quasi-coherent source
-  (Modules/Pullback/InternalHom/Basic.lean); its invertibility for a finite locally free source
+  (TauCeti/CategoryTheory/Monoidal/Closed/Functor.lean); its invertibility for a finite locally free source
   and any target and morphism, `FiniteLocallyFreeSheaf.isIso_pullback_ihomComparison`
   (VectorBundle/InternalHom/Pullback.lean), and for a flat morphism, a finitely presented source
   and a quasi-coherent target, `Scheme.Hom.isIso_pullback_ihomComparison_app`
@@ -878,9 +878,10 @@ At Tau Ceti `2fd255d9`, besides the declarations listed under Scope and ownershi
   (TauCeti/LinearAlgebra/SymmetricAlgebra/Localization.lean,
   TauCeti/LinearAlgebra/ExteriorPower/Localization.lean);
 - internal Hom: `CategoryTheory.Functor.ihomComparison`, its description `CategoryTheory.Functor.ihomComparison_app_eq_curry` as
-  the curry of the pulled-back evaluation after the inverse tensor comparison, its invertibility for
+  the curry of the pulled-back evaluation after the inverse tensor comparison
+  (`TauCeti/CategoryTheory/Monoidal/Closed/Functor.lean`), its invertibility for
   a source with a quasi-coherent dual `CategoryTheory.Functor.ihomComparison_isIso_of_exactPairing`
-  (TauCeti/AlgebraicGeometry/Modules/Pullback/InternalHom/Evaluation.lean),
+  (TauCeti/CategoryTheory/Monoidal/Rigid/Functor.lean),
   `Scheme.Hom.isIso_pullback_ihomComparison_app` (…/InternalHom/Flat.lean), its restriction to opens
   `Scheme.Opens.isIso_pullback_ihomComparison_app` (…/InternalHom/Restriction.lean) and its
   composition criterion `Scheme.Hom.isIso_pullback_ihomComparison_app_comp_iff`
