@@ -176,8 +176,8 @@ NonsymmetricTannakaReconstruction §4.2.
 ### 3.1 The quasi-hexagon equations
 
 Here quasi-R-matrix means the universal R-matrix of a quasitriangular
-quasi-bialgebra. It is distinct from Lusztig’s nilpotent `Θ` in
-QuantumGroupsAtRootsOfUnity §2.1.
+quasi-bialgebra. It is distinct from the quasi-R-matrix `Θ` of
+QuantumGroupsAtRootsOfUnity §2.1 (Lusztig’s, up to inversion).
 Define this R-matrix as a unit `R∈H⊗H` satisfying
 `Δᵒᵖ(h)=RΔ(h)R⁻¹` and the equations
 
@@ -227,7 +227,7 @@ coproduct remains coassociative although `Φ` can be nontrivial.
 cochains and PivotalSpherical §8.1, including cohomologous-cocycle
 comparisons. Source: [EGNO] Example 5.13.6 with its corrected `α`: the
 [authors’ corrections](https://math.mit.edu/~etingof/EGNOcorr.pdf),
-dated November 8, 2026, printed-p.114 entry on PDF p.6.
+dated November 8, 2026, entry for printed p.114, Example 5.13.6.
 
 ### 4.2 The twisted finite-group double
 
@@ -341,7 +341,7 @@ distinct structures supplied to TensorFibreFunctorsAndReconstruction.
 - [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
   AMS, 2015, §§5.12–5.14 and 8.3, Example 8.5.4, with the authors'
   [corrections](https://math.mit.edu/~etingof/EGNOcorr.pdf) dated
-  November 8, 2026; PDF p.6 corrects Example 5.13.6, printed p.114.
+  November 8, 2026; entry for printed p.114, Example 5.13.6.
 - C. Kassel, *Quantum Groups*, Springer, 1995, Chapter XV.
 - [DPR] R. Dijkgraaf, V. Pasquier and P. Roche, *Quasi Hopf algebras,
   group cohomology and orbifold models*, Nuclear Physics B Proceedings
