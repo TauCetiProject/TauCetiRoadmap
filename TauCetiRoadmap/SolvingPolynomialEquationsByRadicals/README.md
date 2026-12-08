@@ -13,22 +13,23 @@ correspondence: in an algebraic closure, if `F` contains the `n`-th roots of uni
 the abelian extensions whose Galois group has exponent dividing `n`, and `Gal(F(B^{1/n})/F)` is
 isomorphic to `Hom(B/F^{×n}, μₙ)` through the Kummer pairing when `B/F^{×n}` is finite.
 
-The formulas of Cardano and Ferrari are proved over every field where they make sense: if `ω` is
-a primitive cube root of unity, `u³ + v³ = −q` and `uv = −p/3`, the roots of `X³ + pX + q` are
+The formulas of Cardano and Ferrari are proved over every field where they make sense: if `ω` is a
+primitive cube root of unity, `u³ + v³ = −q` and `uv = −p/3`, the roots of `X³ + pX + q` are
 `u + v`, `ωu + ω²v` and `ω²u + ωv`, and every factorization arises this way from the Lagrange
-resolvents of the roots; the roots of a depressed quartic are half-sums of square roots of the
-roots of Ferrari's cubic `X³ + 2bX² + (b² − 4d)X − c²`. Over every field `F` the fixed field of
-`Sₙ` acting on `F(t₁, …, tₙ)` is `F(s₁, …, sₙ)`, over which `F(t₁, …, tₙ)` is Galois of degree
-`n!`; the general polynomial `Xⁿ + a₁Xⁿ⁻¹ + ⋯ + aₙ` over `F(a₁, …, aₙ)` is irreducible for
-`n ≥ 1`, and for `n ≥ 5` none of its roots is expressible by radicals (Abel–Ruffini). For natural
-numbers `a`, `b` the quintic `X⁵ − aX + b` has Galois group `S₅` over `ℚ` whenever it is Eisenstein
-at a prime and `b < a`. A complex number is constructible with ruler and compass exactly when it
-lies in the smallest subfield of `ℂ` closed under square roots, exactly when it lies in a tower of
-quadratic extensions of `ℚ`; its degree is then a power of `2`, and the regular `n`-gon is
-constructible exactly when `φ(n)` is a power of `2`, that is, when `n` is a power of `2` times a
-product of distinct Fermat primes (Gauss–Wantzel). Finally, for a monic integer polynomial `f` that
-is separable over `ℚ`, the proportion of primes `p ≤ N` for which `f mod p` is separable with a
-given factorization pattern tends to the proportion of elements of `Gal(f/ℚ)` with that cycle type.
+resolvents of the roots; the roots of a depressed quartic are half-sums of square roots of the roots
+of Ferrari's cubic `X³ + 2bX² + (b² − 4d)X − c²`. Over every field `F` the fixed field of `Sₙ`
+acting on `F(t₁, …, tₙ)` is `F(s₁, …, sₙ)`, over which `F(t₁, …, tₙ)` is Galois of degree `n!`; the
+general polynomial `Xⁿ + a₁Xⁿ⁻¹ + ⋯ + aₙ` over `F(a₁, …, aₙ)` is irreducible for `n ≥ 1` and has
+Galois group `Sₙ` for every `n`, and for `n ≥ 5` none of its roots is expressible by radicals
+(Abel–Ruffini). For natural numbers `a`, `b` the quintic `X⁵ − aX + b` has Galois group `S₅` over
+`ℚ` whenever it is Eisenstein at a prime and `b < a`. A complex number is constructible with ruler
+and compass exactly when it lies in the smallest subfield of `ℂ` closed under square roots, exactly
+when it lies in a tower of quadratic extensions of `ℚ`; its degree is then a power of `2`, and the
+regular `n`-gon is constructible exactly when `φ(n)` is a power of `2`, that is, when `n` is a power
+of `2` times a product of distinct Fermat primes (Gauss–Wantzel). Finally, for a monic integer
+polynomial `f` that is separable over `ℚ`, the proportion of primes `p ≤ N` for which `f mod p` is
+separable with a given factorization pattern tends to the proportion of elements of `Gal(f/ℚ)` with
+that cycle type.
 
 The roadmap rests on Mathlib's splitting fields, Galois correspondence, Dedekind's independence of
 characters, cyclotomic fields and the field `solvableByRad` of elements expressible by radicals.
@@ -45,9 +46,9 @@ invariants of the permutation representation of `Sₙ`, an Example of its Layer 
 `F(t₁, …, tₙ)`. Galois's theorem that a polynomial in characteristic zero is solvable by radicals
 exactly when its Galois group is solvable is [Galois groups of polynomials, part III] 3.1–3.2; this
 roadmap consumes it and supplies the classical formulas and the general polynomial that make that
-theorem concrete. That the general polynomial of degree `n` has Galois group `Sₙ` follows, for
-every `n` and every field, from the fixed field of `Sₙ` (5.3), and the theorem of Abel and
-Ruffini uses it; for `n ≥ 2` and `(n, char F) ≠ (2, 2)` the same group is the first level of
+theorem concrete. The general polynomial of degree `n` has Galois group `Sₙ`, for every `n` and
+every field: 5.3 states it and derives it from the fixed field of `Sₙ`, and the theorem of Abel and
+Ruffini follows from it. For `n ≥ 2` and `(n, char F) ≠ (2, 2)` the same group is the first level of
 Odoni's theorem, [Arithmetic dynamics] 5.59. Lagrange resolvents for arbitrary characters of a
 finite Galois group, with their equivariance and their value at the trivial character, are
 [ClassicalArithmeticCompletion] 7.71; the cyclic resolvents here are their explicit form, and what
@@ -94,9 +95,9 @@ theorem for factorization patterns modulo primes.
   cycles of length `1`.
 - **Characteristic.** Each statement carries the characteristic hypothesis its route needs and no
   more: Cardano needs a primitive cube root of unity (so `3 ≠ 0`), Ferrari's factorization a nonzero
-  `w` with `w² = 2u` (so `2 ≠ 0`); the irreducibility of the general polynomial and the Abel–Ruffini
-  theorem hold over every field, since neither Mathlib's direction of Galois's theorem nor the
-  fixed field of `Sₙ` of 5.2 has a characteristic hypothesis.
+  `w` with `w² = 2u` (so `2 ≠ 0`); the irreducibility of the general polynomial, its Galois group
+  `Sₙ` and the Abel–Ruffini theorem hold over every field, since neither Mathlib's direction of
+  Galois's theorem nor the fixed field of `Sₙ` of 5.2 has a characteristic hypothesis.
 
 ## Layer 1: splitting fields
 
@@ -571,29 +572,32 @@ Escofier's count: `[F(t) : F(t)^{Sₙ}] = n!` by Artin's theorem, `F(t)` is a sp
 of Mathlib's `Polynomial.freeMonic F n` in the polynomial ring over the field of fractions.
 
 - **Irreducibility** (`irreducible_genericPolynomial`): over every field `F` and for `n ≥ 1`, the
-  general polynomial is irreducible.
+  general polynomial is irreducible. The sources do not state it; it follows from the Galois
+  group `Sₙ` of the next item, which is transitive on the roots, and the route below is direct.
+- **Galois group `Sₙ`** (`hasFullSymmetricGaloisGroup_genericPolynomial`): for every `n` and over
+  every field `F`, the general polynomial has Galois group `Sₙ` (Lang, Chapter VI, §2, Example 4,
+  p. 272; Stewart, Theorem 18.15, p. 210; Escofier, §12.5.4, p. 211, over `ℚ`).
 - **Abel–Ruffini** (`notMem_solvableByRad_of_mem_rootSet_genericPolynomial`): for `n ≥ 5`, no root
   of the general polynomial in an algebraic closure of `F(a₁, …, aₙ)` is expressible by radicals
   (Stewart, Theorem 18.16, p. 211, and Escofier, §12.5.4, p. 211, in characteristic `0`; the
-  statement here holds over every field).
+  statement here holds over every field). It is derived in `Suggested.lean` from the two items
+  above and is not a separate target.
 
-**The Galois group** of the general polynomial is `Sₙ`, for every `n` and over every field (Lang,
-Chapter VI, §2, Example 4, p. 272; Stewart, Theorem 18.15, p. 210). It is not a target with a
-Lean name: it follows from 5.1, 5.2 and 1.1 by the criterion by the order `n!`. By 5.1 the
-isomorphism `aⱼ ↦ (−1)ʲ sⱼ` of `F(a₁, …, aₙ)` with `F(s₁, …, sₙ)` carries the general polynomial
-to `∏ᵢ (X − tᵢ)`. The `tᵢ` are distinct, so this polynomial is separable, and so is the general
-polynomial; `F(t₁, …, tₙ)` is generated over `F(s)` by the `tᵢ`, so it is a splitting field of
-`∏ᵢ (X − tᵢ)` over `F(s)`, of degree `n!` by 5.2. By 1.1 the isomorphism extends to one of a
-splitting field of the general polynomial with `F(t)`, so that splitting field has degree `n!`
-over `F(a)`. For a separable polynomial this degree is the order of the Galois group
+*Proof route.* The Galois group follows from 5.1, 5.2 and 1.1 by the criterion by the order `n!`. By
+5.1 the isomorphism `aⱼ ↦ (−1)ʲ sⱼ` of `F(a₁, …, aₙ)` with `F(s₁, …, sₙ)` carries the general
+polynomial to `∏ᵢ (X − tᵢ)`. The `tᵢ` are distinct, so this polynomial is separable, and so is the
+general polynomial; `F(t₁, …, tₙ)` is generated over `F(s)` by the `tᵢ`, so it is a splitting field
+of `∏ᵢ (X − tᵢ)` over `F(s)`, of degree `n!` by 5.2. By 1.1 the isomorphism extends to one of a
+splitting field of the general polynomial with `F(t)`, so that splitting field has degree `n!` over
+`F(a)`. For a separable polynomial this degree is the order of the Galois group
 (`Polynomial.Gal.card_of_separable`), the general polynomial has degree `n`, and
-`Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree` concludes. No
-case is exceptional: the argument covers `n ≤ 1` and `(n, char F) = (2, 2)`. For `n ≥ 2` and
+`Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree` concludes. No case
+is exceptional: the argument covers `n ≤ 1` and `(n, char F) = (2, 2)`. For `n ≥ 2` and
 `(n, char F) ≠ (2, 2)` the same group is the first level of Odoni's theorem,
 [Arithmetic dynamics] 5.59, read through its 5.42; the route here does not use it.
 
-*Proof route.* Irreducibility does not use the Galois group, and the route is not taken from
-the sources, which do not state it. The free monic polynomial is monic over the unique
+The route to irreducibility does not use the Galois group and is not taken from the sources,
+which do not state irreducibility. The free monic polynomial is monic over the unique
 factorization domain `F[a₁, …, aₙ]`, so by Gauss's lemma
 (`Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map`) it is enough that it is
 irreducible there. Sending `a₁, …, aₙ₋₁` to `0` and `aₙ` to `t` is a ring homomorphism to `F[t]`
@@ -602,9 +606,10 @@ that maps it to `Xⁿ + t`, and a monic polynomial with an irreducible image is 
 criterion at the prime ideal `(t)` (`Polynomial.irreducible_of_eisenstein_criterion`). For
 Abel–Ruffini, a root in `solvableByRad` of the irreducible general polynomial would make its
 Galois group solvable (Mathlib `isSolvable_gal_of_irreducible`, with no characteristic
-hypothesis). The Galois group is isomorphic to the group of permutations of the `n` roots, by
-the paragraph above and `Polynomial.HasFullSymmetricGaloisGroup.nonempty_mulEquiv`, and for
-`n ≥ 5` that group is not solvable (`Equiv.Perm.not_isSolvable`).
+hypothesis). The Galois group is isomorphic to the group of permutations of `n` points, by
+`hasFullSymmetricGaloisGroup_genericPolynomial` and
+`Polynomial.HasFullSymmetricGaloisGroup.nonempty_mulEquiv`, and for `n ≥ 5` that group is not
+solvable (`Equiv.Perm.not_isSolvable`).
 
 **Checks.**
 - `n = 1`: `X + a₁` is irreducible. `n = 0`: the general polynomial is `1`, which is not
@@ -905,7 +910,8 @@ resolvents (Layer 2); the Kummer correspondence as an inclusion-preserving bijec
 and the Galois group of a Kummer extension as the character group with the explicit pairing (Layer
 3); the formulas of Cardano and Ferrari (Layer 4); `MvPolynomial.permAlgEquivHom`,
 `MvPolynomial.symmetricSubfield` and the fixed field of `Sₙ` in the form on rational functions,
-`genericPolynomial` with its irreducibility, the Abel–Ruffini theorem for it over every field and
+`genericPolynomial` with its irreducibility and its Galois group `Sₙ` for every `n` and every
+field, the Abel–Ruffini theorem for it over every field and
 the quintic family (Layer 5); ruler-and-compass constructibility, with
 `IsRulerCompassConstructible`, `constructibleField`, the tower and degree characterizations and the
 Gauss–Wantzel theorem (Layer 6); the density theorem for factorization patterns (Layer 7).
@@ -982,13 +988,15 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
   `TauCeti.finrank_eq_of_pow_eq_of_adjoin_eq_top`).
 - Odoni's theorem, that every iterate of the general polynomial of degree `d ≥ 2` over
   `k(s₀, …, s_{d−1})` has the full iterated wreath product of `S_d` as Galois group when
-  `(d, char k) ≠ (2, 2)`, is [Arithmetic dynamics] 5.59. Its first level is the Galois group
-  `S_d` of the general polynomial under those hypotheses. 5.3 derives that group for every `n`
-  and every field from 5.1 and 5.2, in prose and without a Lean name: the Galois group of the
-  general polynomial is not a target here, and no route here uses 5.59. 5.3 owns the
-  irreducibility, by a route that does not use the Galois group, and the theorem of Abel and
-  Ruffini; 5.2 owns the fixed field of `Sₙ` on `F(t₁, …, tₙ)` and the degree `n!`, which 5.59
-  does not state.
+  `(d, char k) ≠ (2, 2)`, is [Arithmetic dynamics] 5.59. Its first level is the Galois group `S_d`
+  of the general polynomial under those hypotheses, which 5.59 has in prose, as the case of level
+  `1` and among its Checks, and not in Lean. The target of 5.3 differs in three ways: it holds for
+  every `n` and every field, with `n = 0, 1` and `(n, char F) = (2, 2)` included; it has a Lean
+  statement, on Tau Ceti's predicate for Galois group `Sₙ`; and its route is the fixed field of `Sₙ`
+  (5.1 and 5.2), not the critical orbits and the specialization of 5.59. No route here uses 5.59.
+  5.3 also owns the irreducibility, by a route that does not use the Galois group, and the theorem
+  of Abel and Ruffini; 5.2 owns the fixed field of `Sₙ` on `F(t₁, …, tₙ)` and the degree `n!`, which
+  5.59 does not state.
 - Multiquadratic extensions `K(√d₁, …, √dₙ)` with radicands in the base field, their degree `2ⁿ`
   under square-class independence and their Galois group are the [Multiquadratic] roadmap
   (Tau Ceti's `TauCeti.Multiquadratic.sqrtTower`). The towers of 6.2 are iterated, each radicand
@@ -1189,7 +1197,8 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
   `x^d + s_{d−1} x^{d−1} + ⋯ + s₀` over `k(s₀, …, s_{d−1})` is separable and its Galois group is
   the full automorphism group of the preimage tree of `0`. At the first level, read through
   5.42 (the level group is `Polynomial.Gal` acting on the roots), this is the Galois group `Sₙ`
-  of the general polynomial, which 5.3 derives from 5.1 and 5.2 for every `n` and every field.
+  of the general polynomial, which 5.3 states for every `n` and every field, as a target of its
+  own with the route through 5.1 and 5.2.
   Named in the Summary, in 5.3 and in *Scope*; not used.
 
 ### From [Multiquadratic]

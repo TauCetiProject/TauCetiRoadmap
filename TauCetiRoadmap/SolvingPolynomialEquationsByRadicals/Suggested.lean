@@ -21,8 +21,8 @@ The statements with `sorry` are the targets. They are the degree bound
 `kummerField_le_kummerField_iff`, `exists_eq_kummerField_iff` with the Galois group
 `exists_algEquiv_kummerField_mulEquiv`; the fixed field of the symmetric group
 `MvPolynomial.fixedField_range_permAlgEquivHom`, the irreducibility of the general polynomial
-`irreducible_genericPolynomial`, the theorem of Abel and Ruffini
-`notMem_solvableByRad_of_mem_rootSet_genericPolynomial` and the quintics
+`irreducible_genericPolynomial`, its Galois group `Sₙ`
+`hasFullSymmetricGaloisGroup_genericPolynomial` and the quintics
 `hasFullSymmetricGaloisGroup_X_pow_five_sub_C_mul_X_add_C`; the agreement of geometric and
 algebraic constructibility `isRulerCompassConstructible_iff`, the quadratic towers
 `mem_constructibleField_iff_exists_tower`, the degrees
@@ -47,20 +47,20 @@ factorization `ferrari_factorization`. In Layer 5: the faithfulness of the actio
 on a polynomial is the renaming of its variables; `constructibleField` contains the square roots
 of its elements and lies in every subfield closed under square roots) are in prose in the README.
 
-Two statements are derived here from targets, and are proved once those are:
-`MvPolynomial.isGalois_symmetricSubfield`, from the fixed field of the symmetric group by Artin's
-theorem, and the theorem of Gauss and Wantzel in its geometric form
+Three statements are derived here from targets, and are proved once those are:
+`MvPolynomial.isGalois_symmetricSubfield`, from the fixed field of the symmetric group by the
+theorem of Artin; the theorem of Abel and Ruffini
+`notMem_solvableByRad_of_mem_rootSet_genericPolynomial`, from `irreducible_genericPolynomial` and
+`hasFullSymmetricGaloisGroup_genericPolynomial`; and the theorem of Gauss and Wantzel in its
+geometric form
 `isRulerCompassConstructible_exp_iff`, from `isRulerCompassConstructible_iff`,
 `exp_mem_constructibleField_iff_totient` and `Nat.totient_eq_two_pow_iff`.
 
 The README's other statements are in prose there, each because it is one step from a Lean-named
 statement or from a supplier: the uniqueness of splitting fields over `K` (the case `σ = id` of
-1.1, which is Mathlib's `Polynomial.IsSplittingField.algEquiv`); the algebraic independence of the
-elementary symmetric polynomials in 5.1 (Mathlib's `MvPolynomial.esymmAlgHom_injective` read
-through `algebraicIndependent_iff_injective_aeval`); and the Galois group `Sₙ` of the general
-polynomial in 5.3, which follows for every `n` and every field from 5.1, the degree `n!` of
-`MvPolynomial.isGalois_symmetricSubfield` and `IsSplittingField.exists_ringEquiv_extend`, by Tau
-Ceti's criterion by the order of the Galois group. Two statements of 2.1
+1.1, which is Mathlib's `Polynomial.IsSplittingField.algEquiv`), and the algebraic independence of
+the elementary symmetric polynomials in 5.1 (Mathlib's `MvPolynomial.esymmAlgHom_injective` read
+through `algebraicIndependent_iff_injective_aeval`). Two statements of 2.1
 are remarks there and not statements here, because ClassicalArithmeticCompletion 7.71 states
 them for the resolvents of a finite Galois group: the eigenvector identity in the Galois case,
 and `(1, y) ∈ F`, the trace.
@@ -696,34 +696,51 @@ def genericPolynomial : (FractionRing (MvPolynomial (Fin n) F))[X] :=
   (Polynomial.freeMonic F n).map
     (algebraMap (MvPolynomial (Fin n) F) (FractionRing (MvPolynomial (Fin n) F)))
 
-/-- **The general polynomial is irreducible** for `n ≥ 1`, over every field (Lang, Chapter VI,
-§2, Example 4, p. 272, where it follows from the Galois group). The route here is direct:
-setting the variables `k ≥ 1` to `0` gives `Xⁿ + t₀`, which is Eisenstein at `t₀`.
-
-That the general polynomial has Galois group `Sₙ` is not stated here; the README derives it in
-5.3, for every `n` and every field. The isomorphism `aⱼ ↦ (-1)ʲ sⱼ` of `F(a₁, …, aₙ)` with
-`F(s₁, …, sₙ)` carries the general polynomial to `∏ᵢ (X - tᵢ)`, whose splitting field
-`F(t₁, …, tₙ)` has degree `n!` (`MvPolynomial.isGalois_symmetricSubfield`); by
-`IsSplittingField.exists_ringEquiv_extend` the splitting field of the general polynomial has the
-same degree, which is the order of its Galois group (`Polynomial.Gal.card_of_separable`), and
-`Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree` concludes. -/
+/-- **The general polynomial is irreducible** for `n ≥ 1`, over every field. The sources do not
+state it; it follows from the Galois group `Sₙ` of Lang's Example 4 (Chapter VI, §2, p. 272),
+which is transitive on the roots. The route here is direct and does not use the Galois group:
+setting the variables `k ≥ 1` to `0` gives `Xⁿ + t₀`, which is Eisenstein at `t₀`. -/
 theorem irreducible_genericPolynomial (hn : 1 ≤ n) : Irreducible (genericPolynomial F n) := by
+  sorry
+
+/-- **The general polynomial has Galois group `Sₙ`**, for every `n` and over every field (Lang,
+Chapter VI, §2, Example 4, p. 272; Stewart, Theorem 18.15, p. 210). The isomorphism
+`aⱼ ↦ (-1)ʲ sⱼ` of `F(a₁, …, aₙ)` with `F(s₁, …, sₙ)` carries the general polynomial to
+`∏ᵢ (X - tᵢ)`, which is separable with splitting field `F(t₁, …, tₙ)` of degree `n!`
+(`MvPolynomial.isGalois_symmetricSubfield`); by `IsSplittingField.exists_ringEquiv_extend` the
+splitting field of the general polynomial has the same degree, which is the order of its Galois
+group (`Polynomial.Gal.card_of_separable`), and
+`Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree` concludes. No
+case is excepted: for `n = 0, 1` the polynomial is `1` or `X + a₁` and the group is trivial, and
+`X² + a₁X + a₂` is separable in characteristic `2`. -/
+theorem hasFullSymmetricGaloisGroup_genericPolynomial :
+    (genericPolynomial F n).HasFullSymmetricGaloisGroup := by
   sorry
 
 /-- **The theorem of Abel and Ruffini** (Stewart, Theorem 18.16, p. 211; Escofier, §12.5.4,
 p. 211): for `n ≥ 5` no root of the general polynomial in an algebraic closure of
-`F(a₁, …, aₙ)` is expressible by radicals, over every field. The route takes the irreducibility
-from `irreducible_genericPolynomial` and the Galois group `Sₙ` from the fixed field of `Sₙ`, as
-described there. For
-`n ≤ 4` the Galois group is solvable, by Tau Ceti's `TauCeti.isSolvable_gal_of_natDegree_le_four`
-(`TauCeti/FieldTheory/GaloisGroups/Degree.lean`). -/
+`F(a₁, …, aₙ)` is expressible by radicals, over every field. It is derived from
+`irreducible_genericPolynomial` and `hasFullSymmetricGaloisGroup_genericPolynomial`: a root
+expressible by radicals would make the Galois group solvable, and the group is isomorphic to the
+group of permutations of `n ≥ 5` points. For `n ≤ 4` the Galois group is solvable, by Tau Ceti's
+`TauCeti.isSolvable_gal_of_natDegree_le_four` (`TauCeti/FieldTheory/GaloisGroups/Degree.lean`). -/
 theorem notMem_solvableByRad_of_mem_rootSet_genericPolynomial (hn : 5 ≤ n)
     {x : AlgebraicClosure (FractionRing (MvPolynomial (Fin n) F))}
     (hx : x ∈ (genericPolynomial F n).rootSet
       (AlgebraicClosure (FractionRing (MvPolynomial (Fin n) F)))) :
     x ∉ solvableByRad (FractionRing (MvPolynomial (Fin n) F))
       (AlgebraicClosure (FractionRing (MvPolynomial (Fin n) F))) := by
-  sorry
+  intro hs
+  have hdeg : (genericPolynomial F n).natDegree = n := by
+    rw [genericPolynomial, (Polynomial.monic_freeMonic F n).natDegree_map,
+      Polynomial.natDegree_freeMonic]
+  have hsol := isSolvable_gal_of_irreducible hs (irreducible_genericPolynomial F n (by omega))
+    (Polynomial.mem_rootSet.mp hx).2
+  obtain ⟨e⟩ := (hasFullSymmetricGaloisGroup_genericPolynomial F n).nonempty_mulEquiv
+  rw [hdeg] at e
+  have : Group.IsSolvable (Equiv.Perm (Fin n)) :=
+    Group.isSolvable_of_isSolvable_injective (f := e.symm.toMonoidHom) e.symm.injective
+  exact Equiv.Perm.not_isSolvable (Fin n) (by simpa using hn) this
 
 /-- **A family of quintics with Galois group `S₅`**: if a prime `p` divides the natural numbers
 `a` and `b`, `p²` does not divide `b`, and `b < a`, then `X⁵ - aX + b` over `ℚ` has Galois group
@@ -745,9 +762,7 @@ theorem hasFullSymmetricGaloisGroup_X_pow_five_sub_C_mul_X_add_C {a b p : ℕ} (
 -- generation of the symmetric polynomials by the elementary ones (5.2), the three steps of the
 -- irreducibility of the general polynomial (Gauss's lemma, reduction along a ring homomorphism,
 -- Eisenstein), the order of the Galois group of a separable polynomial, Tau Ceti's criterion for
--- Galois group `Sₙ` by that order and the isomorphism with the permutations of the roots,
--- Mathlib's direction of Galois's theorem with the non-solvability of `Sₙ`, and the criterion
--- for prime degree.
+-- Galois group `Sₙ` by that order, and the criterion for prime degree.
 #check @MvPolynomial.esymmAlgHom_injective
 #check @algebraicIndependent_iff_injective_aeval
 #check @IsGaloisGroup.to_isFractionRing
@@ -757,9 +772,6 @@ theorem hasFullSymmetricGaloisGroup_X_pow_five_sub_C_mul_X_add_C {a b p : ℕ} (
 #check @Polynomial.irreducible_of_eisenstein_criterion
 #check @Polynomial.Gal.card_of_separable
 #check @Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree
-#check @Polynomial.HasFullSymmetricGaloisGroup.nonempty_mulEquiv
-#check @isSolvable_gal_of_irreducible
-#check @Equiv.Perm.not_isSolvable
 #check @Polynomial.Gal.galActionHom_bijective_of_prime_degree'
 
 /-! ## Layer 6: constructible numbers and the theorem of Gauss and Wantzel -/
