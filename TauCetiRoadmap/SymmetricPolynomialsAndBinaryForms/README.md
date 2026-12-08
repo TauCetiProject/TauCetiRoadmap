@@ -322,7 +322,10 @@ permutation `π` of the variables.
 Target in prose (a step of the route of 3.2): if `2` is a non-zero-divisor of `R`, then `xᵢ − xⱼ`
 divides every alternating polynomial for `i ≠ j`; a polynomial that changes sign under the one
 transposition `(i j)` suffices (Prasolov, proof of Theorem 3.1.2, p. 81, where `2` is invertible:
-the proof substitutes `x₁ = u + v`, `x₂ = u − v`).
+the proof changes variables by `x₁ = u + v`, `x₂ = u − v` and then reads "If `x₁ = x₂`, then
+`u = 0`", concluding that `f₁(u, v, x₃, …, xₙ)` is divisible by `u`; with the change of variables
+as printed it is `v` that vanishes for `x₁ = x₂`, and with either letter the change of variables
+divides by `2`).
 
 Corollaries in prose: alternating polynomials form a module over the symmetric polynomials, the
 product of two alternating polynomials is symmetric, and `Δ²` is symmetric.
@@ -347,11 +350,11 @@ Dividing `f` by the monic polynomial `xᵢ − xⱼ` in the variable `xᵢ` leav
 *Needs:* 3.1; Tau Ceti `TauCeti.alternant_fin_val_eq_vandermonde`,
 `TauCeti.alternant_ne_zero_of_injective`.
 
-- **Alternating means `Δ` times symmetric** (`IsAlternating.existsUnique_eq_alternant_mul`): if `2`
-  is a non-zero-divisor of `R`, every alternating `f` in `n` variables is `Δ g` for exactly one `g`,
-  and `g` is symmetric; the uniqueness is among all polynomials, symmetric or not (Prasolov,
-  Theorem 3.1.2, p. 81, where `2` is invertible, for the existence of a symmetric `g`; the
-  uniqueness of `g` is not in the source and is the regularity of `Δ` below).
+- **Alternating means `Δ` times symmetric** (`IsAlternating.exists_isSymmetric_eq_alternant_mul`):
+  if `2` is a non-zero-divisor of `R`, every alternating `f` in `n` variables is `Δ g` for exactly
+  one `g`, and `g` is symmetric; the uniqueness is among all polynomials, symmetric or not
+  (Prasolov, Theorem 3.1.2, p. 81, where `2` is invertible, for the existence of a symmetric `g`;
+  the uniqueness of `g` is not in the source and is the regularity of `Δ` below).
 
 Target in prose (a step of the route): `Δ` is a non-zero-divisor of `R[x₁, …, xₙ]`, over every
 commutative ring.

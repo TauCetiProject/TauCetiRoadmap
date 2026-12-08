@@ -23,7 +23,7 @@ which with the proved generation statements below give the presentations of the 
 polynomials on these families; Waring's formula
 `psum_eq_sum_esymmPart`, a sum over Mathlib's partitions, and its form in the complete homogeneous
 polynomials `psum_eq_sum_hsymmPart`; the division of alternating polynomials by the Vandermonde
-polynomial `IsAlternating.existsUnique_eq_alternant_mul` and the invariants of the alternating
+polynomial `IsAlternating.exists_isSymmetric_eq_alternant_mul` and the invariants of the alternating
 group `existsUnique_add_mul_alternant`; the converse of the Chevalley–Shephard–Todd theorem
 `pseudoreflectionSubgroup_eq_top_of_isBasicInvariants` with the product and the sum of the
 degrees (`prod_degrees_eq_natCard`, `sum_degrees_eq_add_card_pseudoreflections`); Hilbert's
@@ -398,7 +398,7 @@ non-zero-divisor of `R`, every alternating `f` is `Δ g` for exactly one `g`, an
 where `Δ = ∏_{i<j} (xⱼ - xᵢ)`. The uniqueness is among all polynomials `g'` with `f = Δ g'`,
 symmetric or not. Prasolov, Theorem 3.1.2, p. 81, where `2` is invertible, for the existence of a
 symmetric `g`; the uniqueness is the regularity of `Δ`. -/
-theorem IsAlternating.existsUnique_eq_alternant_mul {n : ℕ} (h2 : IsRegular (2 : R))
+theorem IsAlternating.exists_isSymmetric_eq_alternant_mul {n : ℕ} (h2 : IsRegular (2 : R))
     {f : MvPolynomial (Fin n) R} (hf : IsAlternating f) :
     ∃ g : MvPolynomial (Fin n) R,
       g.IsSymmetric ∧ f = (TauCeti.alternant (Fin n) R fun j ↦ (j : ℕ)) * g ∧
