@@ -178,14 +178,17 @@ theorem card_roots_toFinset_eq_natDegree_gcd {f : K[X]} (hf : f ≠ 0) :
   sorry
 
 /-- 1.2. The remainders `f₀ = f`, `f_{i+1} = fᵢ / gcd (X ^ (q ^ (i+1)) - X) fᵢ` of
-distinct-degree factorization. -/
+distinct-degree factorization. The definition is meant for a finite `K` with `q = Nat.card K`; over
+an infinite field `Nat.card K = 0`, and it has `1 - X` in place of `X ^ (q ^ (i+1)) - X`. -/
 def distinctDegreeRemainder (f : K[X]) : ℕ → K[X]
   | 0 => f
   | i + 1 => distinctDegreeRemainder f i /
       gcd (X ^ Nat.card K ^ (i + 1) - X) (distinctDegreeRemainder f i)
 
 /-- 1.2. The factors `gᵢ = gcd (X ^ (q ^ i) - X) f_{i-1}` of distinct-degree factorization, for
-`i ≥ 1`. The value at `i = 0` is `gcd 0 f`, the normalization of `f`. -/
+`i ≥ 1`. The value at `i = 0` is `gcd 0 f`, the normalization of `f`. The definition is meant for
+a finite `K` with `q = Nat.card K`; over an infinite field `Nat.card K = 0`, and for `i ≥ 1` it has
+`1 - X` in place of `X ^ (q ^ i) - X`. -/
 def distinctDegreeFactor (f : K[X]) (i : ℕ) : K[X] :=
   gcd (X ^ Nat.card K ^ i - X) (distinctDegreeRemainder f (i - 1))
 

@@ -224,7 +224,11 @@ squarefree polynomial.
 
 Define `Polynomial.distinctDegreeRemainder f` by `f₀ = f` and
 `f_{i+1} = fᵢ / gcd(X^(q^(i+1)) − X, fᵢ)`, and `Polynomial.distinctDegreeFactor f i` as
-`gcd(X^(q^i) − X, f_{i−1})` (von zur Gathen–Gerhard, Algorithm 14.3, p. 381).
+`gcd(X^(q^i) − X, f_{i−1})` (von zur Gathen–Gerhard, Algorithm 14.3, p. 381). The definitions
+are meant for a finite `K`; they are written with `Nat.card K` and need no finiteness instance,
+and over an infinite field, where `Nat.card K = 0`, they have `1 − X` in place of
+`X^(q^(i+1)) − X` and, for `i ≥ 1`, of `X^(q^i) − X`. The four statements below are for a finite
+`K`.
 
 - **Remainders** (`Polynomial.distinctDegreeRemainder_eq_prod`): for `f` monic and squarefree
   and every `j`, `fⱼ` is the product of the irreducible factors of `f` of degree `> j`.
