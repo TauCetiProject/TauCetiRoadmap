@@ -1,53 +1,67 @@
 import Mathlib
 
-/-! Bernstein generator data and actual Demazure–Lusztig polynomial operators.
-The universal algebra and PBW basis are consumed from SR.1.5; there is
-no assumed opaque affine-Hecke carrier here. `sorry` is an unproved goal. -/
+/-! The README is the roadmap; this file defines its polynomial operators and
+states preservation, quadratic, cross and braid relations on native carriers.
+The affine algebra, faithfulness as a representation of that algebra, its centre,
+principal series and localized intertwiners need the SR.1.5 affine quotient,
+which is not implemented at these pins. The Laurent extension additionally
+needs the integral lattice action constructed in README §1.3. These are not
+supplied carriers silently assumed here. `sorry` goals are specifications. -/
 universe u
 namespace TauCetiRoadmap.AffineHeckePolynomialRepresentations
 noncomputable section
 
-structure GeneratorData (k A : Type u) [Field k] [Ring A] [Algebra k A]
-    (t : kˣ) (n : ℕ) where
-  X : Fin (n + 1) → Aˣ
-  T : Fin n → Aˣ
-  x_comm : ∀ i j, X i * X j = X j * X i
-  quadratic : ∀ i, (T i : A) * (T i : A) =
-    algebraMap k A ((t : k) - 1) * (T i : A) + algebraMap k A (t : k)
-  braid : ∀ i j, i.val + 1 = j.val → T i * T j * T i = T j * T i * T j
-  distant : ∀ i j, i.val + 1 < j.val → T i * T j = T j * T i
-  cross : ∀ i, (T i : A) * (X i.castSucc : A) * (T i : A) =
-    algebraMap k A (t : k) * (X i.succ : A)
-  cross_distant : ∀ i j, j ≠ i.castSucc → j ≠ i.succ →
-    (T i : A) * (X j : A) = (X j : A) * (T i : A)
-
 variable {k : Type u} [Field k] {n : ℕ}
-abbrev Poly (k : Type u) [Field k] (n : ℕ) := MvPolynomial (Fin (n + 1)) k
-abbrev Rat (k : Type u) [Field k] (n : ℕ) := FractionRing (Poly k n)
-def x (i : Fin (n + 1)) : Rat k n :=
-  algebraMap (Poly k n) (Rat k n) (MvPolynomial.X i)
-def demazure (t : k) (i : Fin n) (f : Poly k n) : Rat k n :=
+/-- Polynomials in N=n+1 coordinates over the coefficient field. -/
+abbrev PolynomialSpace (k : Type u) [Field k] (n : ℕ) := MvPolynomial (Fin (n + 1)) k
+/-- Fraction field of the native multivariate polynomial ring. -/
+abbrev RatFun (k : Type u) [Field k] (n : ℕ) := FractionRing (PolynomialSpace k n)
+/-- Coordinate viewed in the fraction field. -/
+def coordinate (i : Fin (n + 1)) : RatFun k n :=
+  algebraMap (PolynomialSpace k n) (RatFun k n) (MvPolynomial.X i)
+/-- Demazure–Lusztig operator with X_i=theta_(-e_i) and eigenvalues t,-1. -/
+def demazure (t : k) (i : Fin n) (f : PolynomialSpace k n) : RatFun k n :=
   let swap := Equiv.swap i.castSucc i.succ
   let sf := MvPolynomial.rename swap f
-  algebraMap k (Rat k n) t * algebraMap (Poly k n) (Rat k n) f +
-    (algebraMap k (Rat k n) t * x i.castSucc - x i.succ) /
-      (x i.castSucc - x i.succ) *
-      (algebraMap (Poly k n) (Rat k n) sf - algebraMap (Poly k n) (Rat k n) f)
+  algebraMap k (RatFun k n) t * algebraMap (PolynomialSpace k n) (RatFun k n) f +
+    (algebraMap k (RatFun k n) t * coordinate i.castSucc - coordinate i.succ) /
+      (coordinate i.castSucc - coordinate i.succ) *
+      (algebraMap (PolynomialSpace k n) (RatFun k n) sf - algebraMap (PolynomialSpace k n) (RatFun k n) f)
 
 /-- The divided difference has a polynomial value even on nonsymmetric f. -/
-theorem demazure_preserves (t : k) (i : Fin n) (f : Poly k n) :
-    ∃ g : Poly k n,
-      algebraMap (Poly k n) (Rat k n) g = demazure t i f := by
+theorem demazure_preserves (t : k) (i : Fin n) (f : PolynomialSpace k n) :
+    ∃ g : PolynomialSpace k n,
+      algebraMap (PolynomialSpace k n) (RatFun k n) g = demazure t i f := by
   sorry
 
 /-- The quadratic relation in the (t,-1) normalization, stated using polynomial lifts. -/
-theorem demazure_quadratic (t : k) (i : Fin n) (f g : Poly k n)
-    (hg : algebraMap (Poly k n) (Rat k n) g = demazure t i f) :
-    demazure t i g = algebraMap k (Rat k n) (t - 1) * demazure t i f +
-      algebraMap k (Rat k n) t * algebraMap (Poly k n) (Rat k n) f := by
+theorem demazure_quadratic (t : k) (i : Fin n) (f g : PolynomialSpace k n)
+    (hg : algebraMap (PolynomialSpace k n) (RatFun k n) g = demazure t i f) :
+    demazure t i g = algebraMap k (RatFun k n) (t - 1) * demazure t i f +
+      algebraMap k (RatFun k n) t * algebraMap (PolynomialSpace k n) (RatFun k n) f := by
   sorry
 
-/-- Explicit finite-generator adapter; the finite supplier uses eigenvalues v,-v⁻¹. -/
+/-- The cross relation T_i X_i T_i = t X_(i+1), using polynomial lifts. -/
+theorem demazure_cross (t : k) (i : Fin n) (f g h : PolynomialSpace k n)
+    (hg : algebraMap (PolynomialSpace k n) (RatFun k n) g = demazure t i f)
+    (hh : algebraMap (PolynomialSpace k n) (RatFun k n) h =
+      demazure t i (MvPolynomial.X i.castSucc * g)) :
+    h = MvPolynomial.C t * MvPolynomial.X i.succ * f := by
+  sorry
+
+/-- Adjacent Demazure–Lusztig operators satisfy the braid relation. -/
+theorem demazure_braid (t : k) (i j : Fin n) (hij : i.val + 1 = j.val)
+    (f a b c a' b' c' : PolynomialSpace k n)
+    (ha : algebraMap (PolynomialSpace k n) (RatFun k n) a = demazure t i f)
+    (hb : algebraMap (PolynomialSpace k n) (RatFun k n) b = demazure t j a)
+    (hc : algebraMap (PolynomialSpace k n) (RatFun k n) c = demazure t i b)
+    (ha' : algebraMap (PolynomialSpace k n) (RatFun k n) a' = demazure t j f)
+    (hb' : algebraMap (PolynomialSpace k n) (RatFun k n) b' = demazure t i a')
+    (hc' : algebraMap (PolynomialSpace k n) (RatFun k n) c' = demazure t j b') :
+    c = c' := by
+  sorry
+
+/-- Scalar sanity check for T=vU; not a theorem on the finite Hecke carrier. -/
 theorem rescale_quadratic {A : Type u} [Ring A] [Algebra k A]
     (v : kˣ) (U : A)
     (h : U * U = algebraMap k A ((v : k) - ↑(v⁻¹)) * U + 1) :
