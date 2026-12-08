@@ -1687,9 +1687,11 @@ For this construction, Rubin's semilocal convention at every conductor `r≥1` i
 `ℤ_p[μ_r]:=ℤ[μ_r]⊗_ℤℤ_p ≅ ∏_{P|p}𝒪_(ℚ(μ_r)_P)` and
 `ℚ_p(μ_r):=ℚ(μ_r)⊗_ℚℚ_p ≅ ∏_{P|p}ℚ(μ_r)_P`.
 Use the native tensor algebras and their decompositions supplied by
-`TauCeti.integralSemilocalEquiv` and `TauCeti.semilocalEquiv`.
+`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersSemilocalEquiv` and
+`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`
+(`TauCeti/RingTheory/DedekindDomain/AdicValuation/Semilocal.lean`).
 Every trace below is the semilocal algebra trace: the absolute trace is
-the sum of the local field traces, as in `TauCeti.trace_eq_sum_trace_semilocalEquiv`;
+the sum of the local field traces, as in `IsDedekindDomain.HeightOneSpectrum.trace_eq_sum_trace_adicCompletionSemilocalEquiv`;
 relative traces sum over the upper primes above each lower prime.
 Norms and logarithms likewise use all components, with norms multiplied
 over the upper primes above each lower prime and logarithms applied

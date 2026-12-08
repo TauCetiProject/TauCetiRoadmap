@@ -417,7 +417,7 @@ are in namespace `TauCeti` unless they begin with `IntermediateField.`, `Polynom
   (`TauCeti/RingTheory/DiscreteValuationRing/Hensel.lean`, over a Henselian discrete valuation
   ring); `exists_card_aroots_eq` (`TauCeti/NumberTheory/LocalField/RootCount/Basic.lean`).
 - *Layer 2*: `Matrix.card_quotient_range_mulVecLin_eq_pow`
-  (`TauCeti/LinearAlgebra/FreeModule/CardQuotient.lean`); `integerBox` and
+  (`TauCeti/LinearAlgebra/FreeModule/CardQuotient.lean`); `integerBox` (`TauCeti/MeasureTheory/Group/LocalFieldScaling.lean`) and
   `MeasureTheory.Measure.addHaar_image_mulVec`
   (`TauCeti/NumberTheory/LocalField/Haar/Character.lean`).
 - *Layer 3*: `eisensteinSet`, `mem_eisensteinSet_iff_exists_isEisensteinAt` and

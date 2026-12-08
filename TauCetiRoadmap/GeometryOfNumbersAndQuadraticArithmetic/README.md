@@ -315,7 +315,7 @@ For 2.2.3, 2.2.4: R is a Dedekind domain; intersections are in the fixed K-space
 
 Define `IntegralQuadraticLattice.ofCarrier` (2.2.1): for a Dedekind domain R with fraction field K, a finite-dimensional K-space V and q:V→K quadratic, an integral quadratic lattice is L:Submodule R V with Submodule.IsFullLattice K L and q(L)⊆R. Nondegeneracy of q and unimodularity of its integral polar pairing are separate predicates. There is no global free-basis field.
 K has characteristic different from 2 for the field-classification interface; the integral quadratic-map definition itself does not require 2 to be a unit in R. The embedding R→K and scalar tower are fixed. Invariant-factor and genus work uses a nondegenerate generic fibre.
-The basic theory includes bundling a full finite submodule and q with q(L)⊆R; returning the original R-submodule, preserving its IsLattice instance; the restricted R-quadratic map extends back to q on the K-span; for fixed q, equal carriers yield equal bundled integral-lattice data.
+The basic theory includes bundling a full finite submodule and q with q(L)⊆R; returning the original R-submodule, preserving its IsFullLattice instance; the restricted R-quadratic map extends back to q on the K-span; for fixed q, equal carriers yield equal bundled integral-lattice data.
 (Source: Voight2026, §9.3 Definition 9.3.1 and §9.7 Definitions 9.7.1–9.7.8, printed pp.137,144–145.)
 The integral-lattice structure is defined for any commutative ring `R` with an `R`-algebra field `K`; the Dedekind hypothesis belongs to the theorems of 2.2.2–2.2.5.
 *Needs:* Mathlib `Submodule.IsFullLattice`, `QuadraticMap`, `QuadraticForm`.
@@ -509,7 +509,7 @@ The basic theory includes the exact unary or dyadic binary valuation predicate; 
 
 Define `IntegralHermitianLattice.ofCarrier` (2.7.1): let K be a field with involution, R⊂K a stable integral subring and V a finite K-space. A hermitian integral lattice consists of L:Submodule R V, Submodule.IsFullLattice K L and a sesquilinear H, conjugate-linear in its first argument and linear in its second, with H(y,x)=star H(x,y) and H(L,L)⊆R. Generic nondegeneracy is distinct from integral self-duality.
 Commutative K/R in this declaration; the quaternionic right-module variant is a separate target. For Li–Zhang density the extension is unramified quadratic F/F₀ and F₀ has characteristic different from 2; dyadic residue fields are allowed in §3 except its explicitly geometric branch.
-The basic theory includes bundling the full finite submodule and actual integral star-sesquilinear form; the R-submodule, with its IsLattice certificate; for fixed H, equality of carriers identifies bundled lattice data; Transport along a hermitian isometry; identity and composition laws.
+The basic theory includes bundling the full finite submodule and actual integral star-sesquilinear form; the R-submodule, with its IsFullLattice certificate; for fixed H, equality of carriers identifies bundled lattice data; Transport along a hermitian isometry; identity and composition laws.
 (Source: Li–Zhang2019v3, §1.7, physical p.8; §3 hypotheses, physical p.15.)
 *Needs:* Mathlib `Submodule.IsFullLattice`, `LinearMap.IsSymm`, `LinearMap.Nondegenerate`.
 **Checks.**

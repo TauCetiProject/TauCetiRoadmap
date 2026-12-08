@@ -2785,10 +2785,8 @@ is `AlgebraicGeometry.Scheme.Modules.instMonoidalClosed`, and the tensor product
 presented modules is finitely presented (`isFinitePresentation_tensorObj`); all of these are used,
 not restated. The content of this target is: (a) for every morphism of ringed spaces `f : Y → X`,
 `f^*(F ⊗ G) ≅ f^*F ⊗ f^*G` canonically (EGA I Ch. 0, 4.3.3.1, p. 41; `⊗` is Tau Ceti
-`SheafOfModules.tensorProduct`, `f^*` is Mathlib `SheafOfModules.pullback`); Tau Ceti has this
-only under a global presentation of one factor (`Presentation.pullbackTensorIso`), for an affine
-target (`isIso_pullback_δ_of_isQuasicoherent`) and as the bare comparison map `pullback_δ`, so the
-unconditional isomorphism is new. (b) If `F` is of finite presentation and `f` is flat, the
+`SheafOfModules.tensorProduct`, `f^*` is Mathlib `SheafOfModules.pullback`); Tau Ceti supplies the comparison `pullback_δ` and its invertibility for arbitrary module sheaves
+on schemes via `Scheme.Modules.isIso_pullback_δ`. (b) If `F` is of finite presentation and `f` is flat, the
 canonical map `f^*ℋom(F, G) → ℋom(f^*F, f^*G)` is an isomorphism (EGA I Ch. 0, 6.7.6, p. 60);
 this and the stalk formula `ℋom(F, G)_x ≅ Hom(F_x, G_x)` for finitely presented `F` are stated by
 AlgebraicVectorBundles layers L0A and L0B (with `ihomStalkEquiv` in Tau Ceti), and are cited
@@ -2817,7 +2815,7 @@ Tau Ceti `TauCeti.SheafOfModules.ringCatSheaf`, `TauCeti.SheafOfModules.tensorPr
 `SheafOfModules.monoidalClosed`, `SheafOfModules.ihom_obj`, `SheafOfModules.ihomObjEquiv`,
 `SheafOfModules.linearHomSectionsEquiv`, `TauCeti.AlgebraicGeometry.tildeMonoidal`,
 `AlgebraicGeometry.Scheme.Modules.instMonoidalClosed`, `isFinitePresentation_tensorObj`,
-`Presentation.pullbackTensorIso`, `isIso_pullback_δ_of_isQuasicoherent`, `pullback_δ`,
+`Presentation.pullbackTensorIso`, `isIso_pullback_δ`, `pullback_δ`,
 `ihomStalkEquiv`; AlgebraicVectorBundles layers L0A and L0B.
 
 **Checks.**

@@ -93,8 +93,8 @@ noncomputable abbrev determinantObj {X : Scheme.{u}} (E : FiniteLocallyFreeSheaf
 /-- For every morphism of ringed spaces `(f, φ) : Y → X` and every pair of `𝒪_X`-modules, the
 canonical oplax tensor comparison `f^* (E ⊗ F) → f^* E ⊗ f^* F` of module pullback is invertible,
 without flatness or quasi-coherence assumptions (Stacks Project, Tag 01CD). For a morphism of
-schemes this is the instance `f.base`, `f.toRingCatSheafHom`, where Tau Ceti proves it when one
-factor is quasi-coherent (`Scheme.Modules.isIso_pullback_δ`). Together with the
+schemes this is the instance `f.base`, `f.toRingCatSheafHom`, where Tau Ceti proves it for arbitrary
+module sheaves (`Scheme.Modules.isIso_pullback_δ`). Together with the
 pinned unit isomorphism and symmetry law this makes pullback strong symmetric monoidal on all
 module sheaves. The argument `(SheafOfModules.pushforward φ).IsRightAdjoint` is the existence of
 the pullback, which holds for every `φ`. -/
@@ -115,9 +115,8 @@ theorem pullback_tensor_isIso {X Y : TopCat.{u}} (f : Y ⟶ X)
 `f^* Hom(M, N) → Hom(f^* M, f^* N)` is an isomorphism for every finitely presented `M` and every
 `𝒪_Y`-module `N`, quasi-coherent or not (Stacks Project, Tag 0C6I). Tau Ceti proves this
 for any target (`Scheme.Hom.isIso_pullback_ihomComparison_app`), and for a finite locally free
-source and every target and morphism (`FiniteLocallyFreeSheaf.isIso_pullback_ihomComparison`). The
-comparison is built on the quasi-coherence of `M`, which finite presentation implies; it is carried
-as an instance argument because instance search does not derive it on `Y.Modules`. -/
+source and every target and morphism (`FiniteLocallyFreeSheaf.isIso_pullback_ihomComparison`).
+Finite presentation implies the quasi-coherence of `M`, which is carried as an instance argument. -/
 theorem isIso_pullbackIhomComparison_app_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
     (M N : Y.Modules) [M.IsFinitePresentation] [M.IsQuasicoherent] :
     IsIso (((Scheme.Modules.pullback f).ihomComparison M).app N) := by

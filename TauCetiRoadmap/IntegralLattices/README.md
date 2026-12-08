@@ -248,12 +248,12 @@ dual submodule:
 structure IntegralLattice (V : Type u) [AddCommGroup V] [Module ℚ V] where
   carrier : Submodule ℤ V
   form : LinearMap.BilinForm ℚ V
-  isLattice : carrier.IsLattice ℚ
+  isFullLattice : carrier.IsFullLattice ℚ
   isSymm : form.IsSymm
   le_dual : carrier ≤ form.dualSubmodule carrier
 ```
 
-`Submodule.IsLattice ℚ` supplies finite generation, freeness, full rational span, bases, and
+`Submodule.IsFullLattice ℚ` supplies finite generation, freeness, full rational span, bases, and
 rank; the field is explicit, and the instance on the carrier is derived from it. `le_dual` is
 integrality as the inclusion `L ≤ L^⋆` of the dual-lattice paragraph below: on `ℤe` with
 `B(e, e) = 1/2` it fails (`(ℤe)^⋆ = 2ℤe ⊉ ℤe`), and on `A₁ = ⟨2⟩` it holds (`(ℤe)^⋆ = ½ℤe`). An abstract finite free `ℤ`-module with an integral symmetric form is an input view,
@@ -464,7 +464,7 @@ is unimodularity and not nondegeneracy.
 | `radical`, `sigPos`, `sigNull`, `sigNeg`, `signature`, `signature_sum_eq_finrank`, `IsPosDef`, `IsNegDef`, `IsIndefinite`, `isPosDef_iff_isPosSemidef_and_nondegenerate`, `radicalQuotient`, `signature_radicalQuotient` | `Signature.lean`, `RadicalQuotient.lean` | 0E |
 | `orthogonalSum`, `determinant_orthogonalSum`, `orthogonalSplittingIsometry`, `unitNormSplittingIsometry`, `isCompl_orthogonal_of_restrict_bijective` | `Orthogonal/Sum.lean`, `Orthogonal/Isometry.lean`, `Orthogonal/UnitNorm.lean`, `Orthogonal/Splitting.lean` | 0F |
 | `a1`, `negativeA1`, `hyperbolicPlane`, `affineA1`, `affineA1RadicalQuotientIsometry`, `rankOne`, `coordinatePower`, `typeARootLattice`, `checkerboardLattice`, `typeE₆RootLattice`, `typeE₇RootLattice`, `typeE₈RootLattice`, `checkerboardPlusLattice`, `typeE₈IsometryD8Plus` | `Examples.lean`, `RankOne/Basic.lean`, `CoordinatePower.lean`, `RootLattice/` | 0G, 1K |
-| `RootfulNiemeierType` with `lattice`, `rootLattice`, `rootLattice_carrier_le_lattice_carrier`, `components_multiset_injective` and `span_vectorsOfNorm_two_lattice_of_ne`; `leechLattice` with `vectorsOfNorm_two_leechLattice`; `Isometry.map_span_vectorsOfNorm` | `Rank24/RootSystems.lean`, `Rank24/Niemeier.lean`, `Rank24/Leech/Basic.lean`, `Rank24/Leech/Minimum.lean`, `PosDef/RepresentationNumber.lean` | 6E |
+| `RootfulNiemeierType` with `lattice`, `rootLattice`, `rootLattice_carrier_le_lattice_carrier`, `components_multiset_injective` and `span_vectorsOfNorm_two_lattice`; `leechLattice` with `vectorsOfNorm_two_leechLattice`; `Isometry.map_span_vectorsOfNorm` | `Rank24/RootSystems.lean`, `Rank24/Niemeier.lean`, `Rank24/Leech/Basic.lean`, `Rank24/Leech/Minimum.lean`, `PosDef/RepresentationNumber.lean` | 6E |
 | `rationalizationIsometry`, `ofIntegralForm`, `carrierIsometry` | `Rationalization.lean` | 1A |
 | `dualCarrier`, `dualPairingEquiv`, `isLattice_dualCarrier_iff_nondegenerate`, `dualCarrier_orthogonalSum` | `Dual/Basic.lean`, `Dual/Finiteness.lean`, `Discriminant/Operations.lean` | 1B |
 | `DiscriminantGroup`, `finite_discriminantGroup_iff_nondegenerate`, `natCard_discriminantGroup_eq_natAbs_gramDet`, `discriminantGroupInvariantFactorsEquiv`, `discriminantPairing`, `discriminantBilinearModule`, `discriminantQuadraticMap`, `discriminantQuadraticModule`, `discriminantQuadraticIsometryOrthogonalSum` | `Discriminant/` | 1C, 1D |
@@ -2585,12 +2585,9 @@ the Leech lattice, since `N_r ⊇ R_r` contains roots and the Leech lattice has 
 (`RootfulNiemeierType.isEmpty_isometry_lattice_leechLattice`).
 
 The root-sublattice condition is a hypothesis of the first statement, and proving it is not part of
-this milestone. Tau Ceti proves it for the 19 rows other than `A₁²⁴`, `A₂¹²`, `D₄⁶` and `A₁₁D₇E₆`
-(`RootfulNiemeierType.span_vectorsOfNorm_two_lattice_of_ne`). For those four rows Tau Ceti has the
-root sublattices of separately glued models, and the statement for the table lattice itself is a
-completion criterion of Rank-24 lattice constructions, Layer 3. That roadmap consumes this one and
-is not consumed by it; a consumer that holds both obtains the unconditional separation of the 24
-by discharging the hypothesis there. The milestone states no completeness theorem in rank 24
+this milestone. Tau Ceti proves it for every row
+(`RootfulNiemeierType.span_vectorsOfNorm_two_lattice`), which discharges the hypothesis for the
+24 native lattices. The milestone states no completeness theorem in rank 24
 (that the 24 exhaust the genus is OTM §4.2's, from the mass) and no characterization of the Leech
 lattice beyond its rootlessness. *Needs:* the native rows 0F, 0G and 2B, and the native rank-24
 declarations of §*From Tau Ceti*.

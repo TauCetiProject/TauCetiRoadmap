@@ -846,7 +846,7 @@ or the posterior 3.5.
 - `TauCeti.MeasureTheory.measurable_infinitePi_const`
   (`TauCeti/MeasureTheory/Measure/ProductKernel.lean`).
 - `StdSimplex.extendWeights`, `StdSimplex.extendWeights_weights`
-  (`TauCeti/MeasureTheory/MeasurableSpace/StdSimplex.lean`) and
+  (`TauCeti/Geometry/Convex/ConvexSpace/Defs.lean`) and
   `StdSimplex.measurable_extendWeights`
   (`TauCeti/MeasureTheory/Constructions/BorelSpace/StdSimplex.lean`):
   reading a weight vector as a simplex point, with a fallback point off the simplex.

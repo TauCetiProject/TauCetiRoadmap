@@ -2489,7 +2489,7 @@ correction of traces between differently indexed generators and the trace-compat
   `TauCeti/AlgebraicGeometry/FormalScheme/Spf/Carrier.lean`).
 - `TauCeti.unitFiltration` (`TauCeti/NumberTheory/LocalField/UnitFiltration/Basic.lean`):
   `U(K,i) ⊂ Kˣ`, the image of `O_K^×` for `i = 0` and `1 + 𝔪_K^i` for `i ≥ 1`.
-- `TauCeti.teichmuller` (`TauCeti/RingTheory/Henselian/Teichmuller.lean`) and
+- `TauCeti.teichmuller` (`TauCeti/RingTheory/Henselian/Teichmuller/Basic.lean`) and
   `TauCeti.GlobalNumberFields.weakApproximation_denseRange`
   (`TauCeti/NumberTheory/NumberField/Global/Approximation/Weak.lean`).
 

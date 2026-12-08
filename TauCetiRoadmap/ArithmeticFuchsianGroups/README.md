@@ -113,8 +113,8 @@ consequence and the analytic transplantation suppliers.
   `QuaternionAlgebra.anisotropic_normForm_iff`), and otherwise `B ≃ M₂(k)` (Tau Ceti
   `TauCeti.QuaternionAlgebra.nonempty_algEquiv_matrix_iff_not_anisotropic_normForm`, for unit
   structure constants over a field in which `2` is invertible).
-- Orders of `B` are the `𝓞_k`-subalgebras `O` with `TauCeti.IntegralOrder.IsOrder k O`: `O` is an
-  `𝓞_k`-lattice in `B` (`Submodule.IsLattice`), finitely generated with `k`-span `B`. Maximal orders
+- Orders of `B` are the `𝓞_k`-subalgebras `O` with `TauCeti.IntegralOrder.IsOrder k O`: `O` is finitely
+  generated over `𝓞_k` and spans `B` over `k`. Maximal orders
   are those with `TauCeti.IntegralOrder.IsMaximalOrder k O`, maximal among orders for inclusion.
 - The arithmetic data are a totally real field `k` of degree `n`, a quaternion algebra `B` over `k`
   and a `RealSplitting`: a real place `v₀` at which `B` splits, every other real place ramified,
@@ -1294,7 +1294,7 @@ arithmetic lattices by covolume.
   over a field `K` in which `2` is invertible, `ℍ[K,a,b] ≃ M₂(K)` exactly when the norm form is
   isotropic) (`TauCeti/Algebra/Quaternion/SplittingCriterion.lean`);
 - `TauCeti.IntegralOrder.IsOrder` (`TauCeti/RingTheory/IntegralOrder/Basic.lean`: an `R`-subalgebra
-  whose underlying submodule is an `R`-lattice in the `F`-algebra, `Submodule.IsLattice F`) and
+  whose underlying submodule is finitely generated over `R` and spans the `F`-algebra) and
   `TauCeti.IntegralOrder.IsMaximalOrder` (`TauCeti/RingTheory/IntegralOrder/Maximal.lean`: `Maximal`
   for `IsOrder`, with `IsMaximalOrder.isOrder`); used with `R = 𝓞_k`, `F = k`, `E = ℍ[k,a,b]`;
 - `Subgroup.IsCofinite` (discrete, with `MeasureTheory.covolume Γ ℍ ≠ ∞`),

@@ -1351,7 +1351,7 @@ the residues of Gamma and of the Barnes kernels with this API; it defines no new
 - **Regularized hypergeometric series.** Tau Ceti's
   [`Complex.hasSum_regularizedHGFun`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean)
   supplies the `HasSum` statement whenever `a.card ≤ b.card`, including the singleton case of 1.1.
-- **Gamma.** `TauCeti/Analysis/SpecialFunctions/Gamma.lean` provides `Real.continuous_inv_Gamma`,
+- **Gamma.** `TauCeti/Analysis/SpecialFunctions/Gamma/Basic.lean` provides `Real.continuous_inv_Gamma`,
   `Real.exists_abs_inv_Gamma_le` and `Real.Gamma_nat_add_half_eq_factorial`, for the series and
   special-value arguments.
 - **Hermite.** `Polynomial.derivative_hermite`, `Polynomial.hermite_add_two` and

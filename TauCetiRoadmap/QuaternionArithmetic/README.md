@@ -2860,7 +2860,7 @@ untwisted, one pair for each `S`: two classes, the LMFDB's `39.1` being the pair
 
 - **Layer 0** (ramification, discriminant) rests on Tau Ceti, the consumed classification and
   ArithmeticFuchsianGroups §1.2's ramification set; it is independent of the other layers and can start at once.
-- **Layer 1** (orders) rests on Mathlib's `IsLattice` and 0.1; 1.6 and 1.11 consume
+- **Layer 1** (orders) rests on Mathlib's `IsFullLattice` and 0.1; 1.6 and 1.11 consume
   ArithmeticFuchsianGroups §§1.1–1.2; 1.8, 1.9 and 1.11 consume HilbertModularVarietiesAndShimuraCurves
   §R18.5.16a; 1.7 and 1.9 need 0.4, 1.9 needs CAC 7.60; 1.11 uses elementary divisors over a DVR;
   1.13 needs 0.7, 1.7 and 1.12.

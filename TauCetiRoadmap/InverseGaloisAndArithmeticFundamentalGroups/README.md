@@ -472,7 +472,7 @@ representations of `π₁^ét(X, x̄)` on finite free `ℤ_p`-modules, and betwe
 continuous representations on finite-dimensional `ℚ_p`-vector spaces. The representation carrier
 is `ContinuousRep` of EtaleCohomologyFoundations §F.4.0, and the stable lattice of a representation
 with compact image is its `ContinuousRep.exists_stable_lattice_iff`, with integral models
-`GaloisLattice.IntegralModel` on Mathlib's `Submodule.IsLattice`; no second carrier is built here. For `T ∈ ℤ_p-Loc(X)` and `m ≥ 0`, the lattices between `p^m T` and
+`GaloisLattice.IntegralModel` on Mathlib's `Submodule.IsFullLattice`; no second carrier is built here. For `T ∈ ℤ_p-Loc(X)` and `m ≥ 0`, the lattices between `p^m T` and
 `p^{−m} T` are parametrised by a finite étale `X`-scheme `L_m(T)`; an incidence subscheme of
 `L_m(T) ×_X L_m(T)` records inclusion, and finite sums give a canonical join. Using the join,
 effective descent holds for isogeny local systems along a faithfully flat finite étale ring map, and

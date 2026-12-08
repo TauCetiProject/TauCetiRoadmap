@@ -111,7 +111,7 @@ algebra on quasi-compact quasi-separated schemes over `X`. The layers are indepe
   sheaves of rings `φ : 𝒪_X → f_* 𝒪_Y`, in Mathlib's form
   `φ : ringCatSheaf 𝒪_X ⟶ ((Opens.map f).sheafPushforwardContinuous RingCat _ _).obj (ringCatSheaf 𝒪_Y)`.
   Its module pullback `f^*` is Mathlib's `SheafOfModules.pullback φ`, the left adjoint of
-  `SheafOfModules.pushforward φ`, with Tau Ceti's `TauCeti.SheafOfModules.pullbackOplaxMonoidal`. A
+  `SheafOfModules.pushforward φ`, with Tau Ceti's `SheafOfModules.pullbackOplaxMonoidal`. A
   morphism of schemes `f` is the instance `f.base`, `f.toRingCatSheafHom`, for which this pullback
   is `Scheme.Modules.pullback f`; formal schemes and adic spaces with their structure sheaves are
   further instances. The existence of the left adjoint,
@@ -192,9 +192,9 @@ change stalks. *Needs:* Mathlib `SheafOfModules.pullback`,
 
 Prove `pullback_tensor_isIso`: for every morphism of ringed spaces `(f, φ) : Y → X` and all
 `𝒪_X`-modules `E` and `F`, the oplax comparison `δ : f^* (E ⊗ F) → f^* E ⊗ f^* F` of
-`TauCeti.SheafOfModules.pullbackOplaxMonoidal` is invertible (Stacks Project, Tag 01CD). For a
+`SheafOfModules.pullbackOplaxMonoidal` is invertible (Stacks Project, Tag 01CD). For a
 morphism of schemes this is the instance `f.base`, `f.toRingCatSheafHom`, where Tau Ceti proves it
-when `E` or `F` is quasi-coherent; the statement here has no hypothesis on either. Route: by §1.1
+for arbitrary module sheaves (`Scheme.Modules.isIso_pullback_δ`). By §1.1
 and `TauCeti.SheafOfModules.tensorStalkEquiv`, the stalks at `y` of the two sides are
 `𝒪_{Y,y} ⊗ (E_{f(y)} ⊗ F_{f(y)})` and `(𝒪_{Y,y} ⊗ E_{f(y)}) ⊗_{𝒪_{Y,y}} (𝒪_{Y,y} ⊗ F_{f(y)})`, and
 the stalk of `δ` is the canonical isomorphism between them; a morphism of module sheaves on a space
@@ -210,7 +210,7 @@ composition laws `TauCeti.SheafOfModules.pullback_η`,
 and `TauCeti.SheafOfModules.pullback_comp_δ`. *Needs:* §1.1; Mathlib `SheafOfModules.pullback`,
 `SheafOfModules.pullbackId`, `SheafOfModules.pullbackComp`,
 `TopCat.Presheaf.isIso_iff_stalkFunctor_map_iso`; Tau Ceti
-`TauCeti.SheafOfModules.pullbackOplaxMonoidal`, `TauCeti.SheafOfModules.tensorStalkEquiv` and the
+`SheafOfModules.pullbackOplaxMonoidal`, `TauCeti.SheafOfModules.tensorStalkEquiv` and the
 four laws just named.
 
 - On free sheaves the tensor comparison is the identity of `𝒪_Y^(I × J)` under the free
@@ -698,7 +698,7 @@ Already at the pins, and consumed rather than restated (Tau Ceti at `2fd255d9`; 
 to `TauCeti/AlgebraicGeometry/`):
 
 - for module sheaves on a topological space, in `TauCeti/Algebra/Category/ModuleCat/Sheaf/`: the
-  oplax monoidal structure `TauCeti.SheafOfModules.pullbackOplaxMonoidal` of module pullback along
+  oplax monoidal structure `SheafOfModules.pullbackOplaxMonoidal` of module pullback along
   any continuous functor of sites, with its unit, symmetry and composition laws
   (TensorProduct/Pushforward.lean); stalks of tensor products `TauCeti.SheafOfModules.tensorStalkEquiv`
   (TensorProduct/Stalk.lean); stalks of internal Hom from a finitely presented source
@@ -708,9 +708,8 @@ to `TauCeti/AlgebraicGeometry/`):
   `SheafOfModules.pullbackExteriorPowerComparison` (SymmetricPower/Pullback.lean,
   ExteriorPower/Pullback.lean);
 - the monoidal, symmetric and closed structures on `X.Modules` (Modules/TensorProduct.lean); the
-  oplax monoidal pullback with invertible tensor comparison when one factor is quasi-coherent,
-  `Scheme.Modules.isIso_pullback_δ_of_isQuasicoherent` and
-  `Scheme.Modules.isIso_pullback_δ_of_isQuasicoherent_right` (Modules/Pullback/Quasicoherent.lean),
+  oplax monoidal pullback with invertible tensor comparison for arbitrary module sheaves
+  (`Scheme.Modules.isIso_pullback_δ`, Modules/Pullback/Basic.lean),
   and the strong symmetric monoidal pullback of quasi-coherent sheaves
   `QuasicoherentSheaf.pullbackBraided` (Modules/Pullback/Monoidal/Basic.lean);
 - the dualizability criterion on every scheme,
@@ -735,9 +734,9 @@ to `TauCeti/AlgebraicGeometry/`):
   `Scheme.Modules.pullbackExteriorPowerComparison` on all modules
   (Modules/SymmetricPower/Pullback/Basic.lean, Modules/ExteriorPower/Pullback/Basic.lean), their
   identity and composition coherences `pullbackSymmetricPowerComparison_comp` and
-  `pullbackExteriorPowerComparison_comp` (…/Pullback/Coherence.lean), and their invertibility at
-  quasi-coherent modules, `isIso_pullbackSymmetricPowerComparison_app` and
-  `isIso_pullbackExteriorPowerComparison_app` (…/Pullback/Quasicoherent.lean);
+  `pullbackExteriorPowerComparison_comp` (…/Pullback/Coherence.lean), and their invertibility on
+  arbitrary module sheaves, `isIso_pullbackSymmetricPowerComparison_app` and
+  `isIso_pullbackExteriorPowerComparison_app` (in the respective Pullback/Basic.lean files);
 - the determinant `FiniteLocallyFreeSheaf.det` at locally constant rank, its functoriality on the
   core `FiniteLocallyFreeSheaf.determinantCore` and its agreement
   `FiniteLocallyFreeSheaf.detIsoDeterminant` with the fixed-rank functor
