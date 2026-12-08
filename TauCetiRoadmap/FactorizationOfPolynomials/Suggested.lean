@@ -10,8 +10,8 @@ carry a Lean name, each with every conclusion the README attaches to it and each
 together with the definitions their statements need, some API statements with proofs, and three
 corollaries derived from targets. The definitions carry no `sorry`.
 
-The headline theorems are: the squarefree part `Polynomial.div_gcd_derivative_eq_C_mul_prod` over
-a perfect field; distinct-degree factorization `Polynomial.distinctDegreeFactor_eq_prod`;
+The headline theorems are: the `p`-th power part `Polynomial.gcd_derivative_div_gcd_pow_eq_prod`
+over a perfect field; distinct-degree factorization `Polynomial.distinctDegreeFactor_eq_prod`;
 Berlekamp's identity `Polynomial.prod_gcd_sub_C_eq` and the dimension
 `Polynomial.finrank_frobeniusFixedSubalgebra_adjoinRoot` of the Frobenius-fixed subalgebra; the
 proportion of proper splittings `Polynomial.ncard_proper_mul_two_pow`; the quadratic Hensel step
@@ -23,8 +23,11 @@ polynomials; the decrease `lllPotential_comp_swap_lt` of the potential and the e
 `exists_isLLLReduced` of reduced bases; the first vector of a reduced basis of the factor lattice,
 `Polynomial.dvd_of_isLLLReduced_factorLattice`; and Trager's factorization
 `Polynomial.associated_prod_gcd_of_squarefree_adjoinRootNorm`. The other admitted statements are
-the theory these rest on. The prose steps and prose corollaries of the README are not stated
-here.
+the theory these rest on. One of them, the squarefree part
+`Polynomial.div_gcd_derivative_eq_C_mul_prod` of 1.0, is the case of a perfect field of the gcd
+with the derivative over every field, a target of PolynomialRemainderSequencesAndResultants 4.2;
+it is consumed from there and stated here because the rest of 1.0 is built on it. The prose steps
+and prose corollaries of the README are not stated here.
 
 Seven statements are proved here from the pinned libraries and are API, not targets:
 `Polynomial.map_frobeniusEquiv_symm_contract_pow`,
@@ -48,9 +51,11 @@ its companion `IsCoprime.exists_mem_degreeLT_mul_add_mul_eq` (named in 4.2),
 ends with `#check` lines for the library declarations whose exact form the statements and routes
 depend on and that no declaration above them spells out in full.
 
-Conventions. `K` is a perfect field of characteristic `p` in 1.0, a finite field with
-`q = Fintype.card K` elements in the rest of Layers 1–3, and a field in Layer 8; Mathlib's
-divisibility criterion for `X ^ q ^ n - X` and Tau Ceti's membership lemma are stated with
+Conventions. `K` is a perfect field of characteristic `p` in 1.0, and a field in Layer 8. In the
+rest of Layer 1 and in Layer 3 it is a field with `[Finite K]` and `q = Nat.card K` elements, as
+in Mathlib's divisibility criterion for `X ^ q ^ n - X`. In Layer 2 it is a field with
+`[Fintype K]` and `q = Fintype.card K`, because the product over the elements of `K` and Tau
+Ceti's `frobeniusFixedSubalgebra` need the instance; Tau Ceti's membership lemma is stated with
 `Nat.card K`. Divisibility of integer polynomials modulo `m` is written
 `C m ∣ a - b`. The squared Euclidean norm of an integer polynomial `f` is
 `∑ i ∈ f.support, f.coeff i ^ 2`. Gram–Schmidt vectors are Mathlib's unnormalized
@@ -127,7 +132,9 @@ variable {K : Type*} [Field K] [PerfectField K] [DecidableEq K] [DecidableEq K[X
 
 /-- 1.0. Over a perfect field of characteristic `p` (`p = 0` allowed), `f / gcd f f'` is the
 leading coefficient of `f` times the product of the monic irreducible factors of `f` whose
-multiplicity is not divisible by `p`. Both sides are `0` for `f = 0`. -/
+multiplicity is not divisible by `p`. Both sides are `0` for `f = 0`. This is the case of a
+perfect field of PolynomialRemainderSequencesAndResultants 4.2 (over every field, the product is
+over the factors `g` of multiplicity `e` with `e * g' ≠ 0`), and is consumed from it. -/
 theorem div_gcd_derivative_eq_C_mul_prod (f : K[X]) :
     f / gcd f (derivative f) = C f.leadingCoeff *
       ∏ g ∈ (normalizedFactors f).toFinset with ¬ p ∣ (normalizedFactors f).count g, g := by
@@ -155,19 +162,19 @@ theorem gcd_eq_prod_filter_normalizedFactors {f : K[X]} (hsq : Squarefree f) (P 
     [DecidablePred (· ∣ P)] : gcd P f = ((normalizedFactors f).filter (· ∣ P)).prod := by
   sorry
 
-variable [Fintype K]
+variable [Finite K]
 
 /-- 1.1. The gcd of a squarefree `f` with `X ^ (q ^ i) - X` is the product of the monic
 irreducible factors of `f` of degree dividing `i`. -/
 theorem gcd_X_pow_card_pow_sub_X_eq_prod {f : K[X]} (hsq : Squarefree f) (i : ℕ) :
-    gcd (X ^ Fintype.card K ^ i - X) f =
+    gcd (X ^ Nat.card K ^ i - X) f =
       ((normalizedFactors f).filter (·.natDegree ∣ i)).prod := by
   sorry
 
 /-- 1.1. The number of distinct roots of a nonzero `f` in `K` is the degree of
 `gcd (X ^ q - X) f`. -/
 theorem card_roots_toFinset_eq_natDegree_gcd {f : K[X]} (hf : f ≠ 0) :
-    f.roots.toFinset.card = (gcd (X ^ Fintype.card K - X) f).natDegree := by
+    f.roots.toFinset.card = (gcd (X ^ Nat.card K - X) f).natDegree := by
   sorry
 
 /-- 1.2. The remainders `f₀ = f`, `f_{i+1} = fᵢ / gcd (X ^ (q ^ (i+1)) - X) fᵢ` of
@@ -175,12 +182,12 @@ distinct-degree factorization. -/
 def distinctDegreeRemainder (f : K[X]) : ℕ → K[X]
   | 0 => f
   | i + 1 => distinctDegreeRemainder f i /
-      gcd (X ^ Fintype.card K ^ (i + 1) - X) (distinctDegreeRemainder f i)
+      gcd (X ^ Nat.card K ^ (i + 1) - X) (distinctDegreeRemainder f i)
 
 /-- 1.2. The factors `gᵢ = gcd (X ^ (q ^ i) - X) f_{i-1}` of distinct-degree factorization, for
 `i ≥ 1`. The value at `i = 0` is `gcd 0 f`, the normalization of `f`. -/
 def distinctDegreeFactor (f : K[X]) (i : ℕ) : K[X] :=
-  gcd (X ^ Fintype.card K ^ i - X) (distinctDegreeRemainder f (i - 1))
+  gcd (X ^ Nat.card K ^ i - X) (distinctDegreeRemainder f (i - 1))
 
 /-- 1.2. The `j`-th remainder is the product of the irreducible factors of degree `> j`. -/
 theorem distinctDegreeRemainder_eq_prod {f : K[X]} (hm : f.Monic) (hsq : Squarefree f)
@@ -283,50 +290,50 @@ end Layer2
 
 section Layer3
 
-variable {K : Type*} [Field K] [Fintype K] [DecidableEq K]
+variable {K : Type*} [Field K] [Finite K] [DecidableEq K]
 
 /-- 3.1. For odd `q` and `g` irreducible of degree `d` not dividing `a`, exactly one of
 `a ^ ((q ^ d - 1) / 2) ∓ 1` is divisible by `g`. -/
-theorem xor_dvd_pow_sub_one_dvd_pow_add_one (hq : Odd (Fintype.card K)) {g a : K[X]}
+theorem xor_dvd_pow_sub_one_dvd_pow_add_one (hq : Odd (Nat.card K)) {g a : K[X]}
     (hg : Irreducible g) (ha : ¬ g ∣ a) :
-    Xor (g ∣ a ^ ((Fintype.card K ^ g.natDegree - 1) / 2) - 1)
-      (g ∣ a ^ ((Fintype.card K ^ g.natDegree - 1) / 2) + 1) := by
+    Xor (g ∣ a ^ ((Nat.card K ^ g.natDegree - 1) / 2) - 1)
+      (g ∣ a ^ ((Nat.card K ^ g.natDegree - 1) / 2) + 1) := by
   sorry
 
 /-- 3.2. The number of residues modulo a monic squarefree `f` that are coprime to `f`. -/
 theorem ncard_degree_lt_isCoprime {f : K[X]} (hf : f.Monic) (hsq : Squarefree f) :
     {a : K[X] | a.degree < f.natDegree ∧ IsCoprime a f}.ncard =
-      ((normalizedFactors f).map fun g ↦ Fintype.card K ^ g.natDegree - 1).prod := by
+      ((normalizedFactors f).map fun g ↦ Nat.card K ^ g.natDegree - 1).prod := by
   sorry
 
 /-- 3.2. Equidistribution of the sign patterns: for odd `q`, `f` monic squarefree with all
 irreducible factors of degree `d`, and any set `S` of polynomials, the coprime residues `a` for
 which the factors of `f` dividing `a ^ ((q ^ d - 1) / 2) - 1` are exactly those in `S` are a
 fraction `2 ^ (-r)` of all coprime residues. -/
-theorem ncard_signs_mul_two_pow (hq : Odd (Fintype.card K)) {f : K[X]} {d : ℕ}
+theorem ncard_signs_mul_two_pow (hq : Odd (Nat.card K)) {f : K[X]} {d : ℕ}
     (hf : f.Monic) (hsq : Squarefree f) (hdeg : ∀ g ∈ normalizedFactors f, g.natDegree = d)
     (S : Set K[X]) :
     {a : K[X] | a.degree < f.natDegree ∧ IsCoprime a f ∧ ∀ g ∈ normalizedFactors f,
-        (g ∣ a ^ ((Fintype.card K ^ d - 1) / 2) - 1 ↔ g ∈ S)}.ncard *
+        (g ∣ a ^ ((Nat.card K ^ d - 1) / 2) - 1 ↔ g ∈ S)}.ncard *
       2 ^ (normalizedFactors f).card =
-      (Fintype.card K ^ d - 1) ^ (normalizedFactors f).card := by
+      (Nat.card K ^ d - 1) ^ (normalizedFactors f).card := by
   sorry
 
 /-- 3.2. The proportion of proper splittings is `1 - 2 ^ (1 - r)`. -/
-theorem ncard_proper_mul_two_pow (hq : Odd (Fintype.card K)) {f : K[X]} {d : ℕ}
+theorem ncard_proper_mul_two_pow (hq : Odd (Nat.card K)) {f : K[X]} {d : ℕ}
     (hf : f.Monic) (hsq : Squarefree f) (hdeg : ∀ g ∈ normalizedFactors f, g.natDegree = d) :
     {a : K[X] | a.degree < f.natDegree ∧ IsCoprime a f ∧
-        gcd (a ^ ((Fintype.card K ^ d - 1) / 2) - 1) f ≠ 1 ∧
-        gcd (a ^ ((Fintype.card K ^ d - 1) / 2) - 1) f ≠ f}.ncard *
+        gcd (a ^ ((Nat.card K ^ d - 1) / 2) - 1) f ≠ 1 ∧
+        gcd (a ^ ((Nat.card K ^ d - 1) / 2) - 1) f ≠ f}.ncard *
       2 ^ ((normalizedFactors f).card - 1) =
       (2 ^ ((normalizedFactors f).card - 1) - 1) *
-        (Fintype.card K ^ d - 1) ^ (normalizedFactors f).card := by
+        (Nat.card K ^ d - 1) ^ (normalizedFactors f).card := by
   sorry
 
 /-- 3.3. In characteristic `2`, for `g` irreducible with `q ^ deg g = 2 ^ m` and any `a`, exactly
 one of `T`, `T + 1` is divisible by `g`, where `T = ∑_{i < m} a ^ (2 ^ i)`. -/
 theorem xor_dvd_sum_pow_two_pow [CharP K 2] {g : K[X]} (hg : Irreducible g) {m : ℕ}
-    (hm : Fintype.card K ^ g.natDegree = 2 ^ m) (a : K[X]) :
+    (hm : Nat.card K ^ g.natDegree = 2 ^ m) (a : K[X]) :
     Xor (g ∣ ∑ i ∈ Finset.range m, a ^ 2 ^ i) (g ∣ (∑ i ∈ Finset.range m, a ^ 2 ^ i) + 1) := by
   sorry
 
@@ -335,10 +342,10 @@ for which the factors of `f` dividing the trace polynomial are exactly those in 
 `2 ^ (-r)` of all residues. -/
 theorem ncard_trace_pattern_mul_two_pow [CharP K 2] {f : K[X]} {d m : ℕ}
     (hf : f.Monic) (hsq : Squarefree f) (hdeg : ∀ g ∈ normalizedFactors f, g.natDegree = d)
-    (hm : Fintype.card K ^ d = 2 ^ m) (S : Set K[X]) :
+    (hm : Nat.card K ^ d = 2 ^ m) (S : Set K[X]) :
     {a : K[X] | a.degree < f.natDegree ∧ ∀ g ∈ normalizedFactors f,
         (g ∣ ∑ i ∈ Finset.range m, a ^ 2 ^ i ↔ g ∈ S)}.ncard * 2 ^ (normalizedFactors f).card =
-      Fintype.card K ^ f.natDegree := by
+      Nat.card K ^ f.natDegree := by
   sorry
 
 end Layer3
@@ -369,8 +376,9 @@ theorem exists_hensel_lift_int {p : ℕ} {f g h : ℤ[X]}
       C (p : ℤ) ∣ hₖ - h ∧ hₖ.Monic ∧ hₖ.natDegree = h.natDegree := by
   sorry
 
-/-- 4.2. Uniqueness of the Hensel lift modulo `p ^ k`, for a prime `p`. -/
-theorem hensel_lift_int_unique {p : ℕ} (hp : p.Prime) {f g h : ℤ[X]}
+/-- 4.2. Uniqueness of the Hensel lift modulo `p ^ k`, for every natural number `p`, prime or
+not. -/
+theorem hensel_lift_int_unique {p : ℕ} {f g h : ℤ[X]}
     (hcop : IsCoprime (g.map (Int.castRingHom (ZMod p))) (h.map (Int.castRingHom (ZMod p))))
     {k : ℕ} {g₁ h₁ g₂ h₂ : ℤ[X]}
     (h₁f : C ((p : ℤ) ^ k) ∣ f - g₁ * h₁) (h₁g : C (p : ℤ) ∣ g₁ - g) (h₁h : C (p : ℤ) ∣ h₁ - h)

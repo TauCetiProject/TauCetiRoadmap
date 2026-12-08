@@ -29,7 +29,8 @@ Over `ℤ` the quadratic Hensel step lifts a factorization `f ≡ g h` and a Bé
 `s g + t h ≡ 1` from modulus `m` to `m²` over any commutative ring, with `h` monic and no bound
 on the degrees of `s` and `t`. Hensel's lemma over `ℤ` lifts a factorization `f ≡ g h` modulo
 a natural number `p`, with `h` monic and `g`, `h` coprime modulo `p`, to every power of `p`, and
-uniquely when `p` is prime; it has a form for several factors.
+the lift is unique modulo that power, for prime and for composite `p`; it has a form for several
+factors.
 Zassenhaus's recombination theorem states that, for a prime `p` not dividing `lc(f) disc(f)`,
 every divisor of a primitive `f` is, up to sign, the primitive part of the balanced residue
 modulo `p^l` of `lc(f)` times a product of lifted factors, once `p^l` exceeds twice the
@@ -46,10 +47,10 @@ LLL-reduced basis. Applied to the lattice of integer polynomials of degree `< j`
 `g` modulo `m` and `m` is large compared with `‖g‖`, then `g` divides the first vector of every
 LLL-reduced basis, and for `j = deg g + 1` that vector is `± g`. Finally, for a simple extension
 `L = K[y]/(P)`, the norm of a polynomial over `L` is a resultant, the norm of an irreducible
-polynomial is a power of an irreducible polynomial over `K`, and a polynomial with squarefree norm
-is factored by taking gcds with the irreducible factors of its norm (Trager's method); for
-separable `P` and a separable polynomial, a substitution `x ↦ x − s α` makes the norm squarefree
-for all but finitely many `s`.
+polynomial is, up to a constant factor, a power of an irreducible polynomial over `K`, and a
+polynomial with squarefree norm is factored by taking gcds with the irreducible factors of its
+norm (Trager's method); for separable `P` and a separable polynomial, a substitution
+`x ↦ x − s α` makes the norm squarefree for all but finitely many `s`.
 
 The neighbours are [ComputationalNumberTheory], which owns Rabin's irreducibility criterion, the
 checked factor presentations and the lifting of coprime monic factors modulo prime powers;
@@ -57,8 +58,9 @@ checked factor presentations and the lifting of coprime monic factors modulo pri
 their inequalities; [ClassicalArithmeticCompletion], which owns Mignotte's inequality for
 irreducible integer factors; [FormalLaurentPuiseux], which owns the lifting of coprime monic
 factors over power series rings; PolynomialRemainderSequencesAndResultants, which owns the
-squarefree decomposition and, in characteristic `0` or for degree below the characteristic, the
-squarefree part (its Layer 4); and PolynomialsOverFiniteFields, which owns the density of
+squarefree decomposition and the gcd with the derivative over every field, of which the
+squarefree part of 1.0 is the case of a perfect field (its Layer 4); and
+PolynomialsOverFiniteFields, which owns the density of
 irreducible polynomials and the order of a polynomial (its Layers 1 and 2).
 
 Layers 1–3 treat finite fields, beginning with the reduction to
@@ -69,17 +71,20 @@ Layers 1–5 and 8 are independent of Layers 6–7.
 ## Conventions
 
 - **Perfect fields.** In 1.0, `K` is a field with Mathlib's `PerfectField` and `[CharP K p]`;
-  `p = 0` is allowed in the two targets, and every finite field is an instance. The two proved
-  statements on `p`-th powers are for a commutative ring without zero divisors with
+  `p = 0` is allowed in the two admitted statements, and every finite field is an instance. The
+  two proved statements on `p`-th powers are for a commutative ring without zero divisors with
   `[Fact p.Prime]`, `[CharP R p]` and `PerfectRing`, where the `p`-th root of an element is the
   inverse of Mathlib's `frobeniusEquiv`. The quotient `f / g` of polynomials over a field is the
   quotient of the division with remainder, with `f / 0 = 0`, and `gcd 0 0 = 0`.
-- **Finite fields.** From 1.1 on in Layers 1–3, `K` is a field with `[Fintype K]` and
-  `q = Fintype.card K`;
-  the Frobenius of a `K`-algebra is Mathlib's `FiniteField.frobeniusAlgHom`, and its fixed
-  points are Tau Ceti's `TauCeti.FiniteField.frobeniusFixedSubalgebra` at the first iterate,
-  whose membership lemma is stated with `Nat.card K`. Statements about gcds and normalized
-  factors carry `[DecidableEq K]`.
+- **Finite fields.** From 1.1 on in Layer 1 and in Layer 3, `K` is a field with `[Finite K]` and
+  `q = Nat.card K`, as in Mathlib's divisibility criterion for `X^(qⁿ) − X`. In Layer 2, `K` is
+  a field with `[Fintype K]` and `q = Fintype.card K`: the product over the elements of `K` in
+  2.1 needs the instance, and so does Tau Ceti's
+  `TauCeti.FiniteField.frobeniusFixedSubalgebra`, the subalgebra of the fixed points of an
+  iterate of the Frobenius of a `K`-algebra, used at the first iterate; its membership lemma is
+  stated with `Nat.card K`, which is `Fintype.card K`. The Frobenius of a `K`-algebra is
+  Mathlib's `FiniteField.frobeniusAlgHom`. Statements about gcds and normalized factors carry
+  `[DecidableEq K]`.
 - **Proved and derived statements.** Seven statements of `Suggested.lean` are proved there from
   the pinned libraries; they are API and not targets, and are marked "proved" below. Three more
   are derived there from an admitted target; they are not targets either, and are marked
@@ -94,9 +99,8 @@ Layers 1–5 and 8 are independent of Layers 6–7.
 - **Congruences.** For polynomials over a commutative ring `R` and `m ∈ R`, `a ≡ b mod m` is
   written `C m ∣ a − b`. "`u` divides `g` modulo `m`" means `∃ w, C m ∣ g − u * w`, for monic
   `u` and, in 4.4, for any `u`. No quotient ring `R/(m)` appears in the statements over `ℤ`,
-  except for the reductions modulo `p`, which are maps to `ZMod p`; in the existence statement
-  of 4.2, `p` is any natural number, and `ZMod p` is `ℤ` for `p = 0` and the zero ring for
-  `p = 1`.
+  except for the reductions modulo `p`, which are maps to `ZMod p`; in 4.2, `p` is any natural
+  number, and `ZMod p` is `ℤ` for `p = 0` and the zero ring for `p = 1`.
 - **Norms of integer polynomials.** `‖f‖²` is `∑ᵢ aᵢ²` over the coefficients, an integer;
   inequalities between norms are stated squared, in `ℤ`, where the source has square roots. The
   recombination theorem keeps the real form with `√`.
@@ -117,7 +121,9 @@ Layers 1–5 and 8 are independent of Layers 6–7.
 ### 1.0 The squarefree part over a perfect field
 
 *Needs:* Mathlib `Polynomial.expand_contract`, `polynomial_expand_eq`,
-`PerfectField.separable_of_irreducible`, `UniqueFactorizationMonoid.normalizedFactors`.
+`PerfectField.separable_of_irreducible`, `UniqueFactorizationMonoid.normalizedFactors`;
+PolynomialRemainderSequencesAndResultants 4.2 (the gcd with the derivative over every field)
+for the squarefree part.
 
 Let `K` be a perfect field of characteristic `p` and `f = lc(f) ∏ g^(e_g)` the factorization of
 a nonzero `f ∈ K[X]` into monic irreducible factors. Put `u = gcd(f, f′)` and `v = f / u`.
@@ -133,12 +139,11 @@ a nonzero `f ∈ K[X]` into monic irreducible factors. Put `u = gcd(f, f′)` an
 - **The squarefree part** (`Polynomial.div_gcd_derivative_eq_C_mul_prod`): for every `f`, `v` is
   `lc(f)` times the product of the monic irreducible factors `g` of `f` with `p ∤ e_g` (von zur
   Gathen–Gerhard, Exercise 14.27(i), p. 426, for monic `f` over `𝔽_q`; Algorithm 14.19, p. 394,
-  in characteristic `0`). For `p = 0` and for `deg f < p`, where every factor of `f` occurs in
-  the product, this is the squarefree part of PolynomialRemainderSequencesAndResultants 4.2
-  (stated there over every field of characteristic `0` or with `deg f` below the
-  characteristic, as `lc(f)` times the product of its squarefree factors `gᵢ`) over a perfect
-  field, in another form. The content owned here is the case in which a multiplicity divisible
-  by `p` occurs.
+  in characteristic `0`). This is the case of a perfect field of
+  PolynomialRemainderSequencesAndResultants 4.2, which states over every field that, for
+  `f ≠ 0`, `f / gcd(f, f′)` is `lc(f)` times the product of the monic irreducible factors `g`
+  with `e_g g′ ≠ 0`. The statement is a target of that roadmap and is consumed from it; it has
+  a Lean name here because the two statements below and the reduction are built on this form.
 - **The `p`-th power part** (`Polynomial.gcd_derivative_div_gcd_pow_eq_prod`): for `f ≠ 0` of
   degree `n`, the quotient `w = u / gcd(u, v^n)` is the product of the `g^(e_g)` over the monic
   irreducible factors `g` of `f` with `p ∣ e_g` (von zur Gathen–Gerhard, Exercise 14.27(ii),
@@ -150,14 +155,16 @@ a nonzero `f ∈ K[X]` into monic irreducible factors. Put `u = gcd(f, f′)` an
   ends after at most `1 + log n / log p` steps (von zur Gathen–Gerhard, Exercise 14.27(iii),
   p. 426). A prose corollary of the four statements and of unique factorization.
 
-*Route.* Write `f = g^e a` with `g` monic irreducible and `g ∤ a`. By the Leibniz rule
-`f′ = e g^(e−1) g′ a + g^e a′` (compare von zur Gathen–Gerhard, (2), p. 394), so `g^(e−1)`
-divides `f′`, and `g^e` divides `f′` exactly when `g` divides `e g′ a`. Over a perfect field `g`
-is separable, so `g` is coprime to `g′`; hence `g^e ∣ f′` exactly when `p ∣ e`. The multiplicity
-of `g` in the monic `u` is therefore `e − 1` when `p ∤ e` and `e` when `p ∣ e`, and no other
-irreducible polynomial divides `u`; dividing `f` by `u` gives the third statement. For the fourth,
-`gcd(u, v^n)` is the product of the `g^(e_g − 1)` with `p ∤ e_g`, because `e_g − 1 ≤ n`. For
-`f = 0` both sides of the third statement are `0`.
+*Route.* The third statement, for `f ≠ 0`, is PolynomialRemainderSequencesAndResultants 4.2:
+over a perfect field every irreducible `g` is separable, so `g′ ≠ 0`, and `e_g g′ ≠ 0` exactly
+when `p ∤ e_g`. For `f = 0` both sides are `0`. The same 4.2 gives the multiplicities in `u`: a
+monic irreducible factor `g` of `f` of multiplicity `e` has multiplicity `e − 1` in the monic
+`u` when `p ∤ e` and `e` when `p ∣ e`, and no other irreducible polynomial divides `u`. (The
+argument there: write `f = g^e a` with `g ∤ a`; by the Leibniz rule
+`f′ = e g^(e−1) g′ a + g^e a′`, compare von zur Gathen–Gerhard, (2), p. 394, so `g^(e−1)`
+divides `f′`, and `g^e` divides `f′` exactly when `g` divides `e g′ a`.) For the fourth
+statement, `gcd(u, v^n)` is the product of the `g^(e_g − 1)` with `p ∤ e_g`, because
+`e_g − 1 ≤ n`, and dividing `u` by it leaves the `g^(e_g)` with `p ∣ e_g`.
 
 **Checks.**
 - Over `𝔽_2`, `f = X² + 1 = (X + 1)²`: `f′ = 0`, `u = f`, `v = 1`, `w = f`, and the root of `w` is
@@ -244,9 +251,10 @@ and exceeds `j`, that is, equals `j + 1`; dividing removes them.
 
 Mathlib finite fields and unique factorization of `K[X]`; for 1.0, Mathlib's perfect rings and
 perfect fields and the expansion `X ↦ X^p` of polynomials with its inverse on polynomials in
-`X^p`. 1.0 uses neither 1.1 nor 1.2; it reduces a general input to the squarefree inputs that
-1.1, 1.2 and Layers 2–3 assume. The product formula for `X^(qⁿ) − X` over all monic irreducible
-polynomials is not used: 1.1 needs only the divisibility criterion.
+`X^p`, and PolynomialRemainderSequencesAndResultants 4.2 for the squarefree part and the
+multiplicities in `gcd(f, f′)`. 1.0 uses neither 1.1 nor 1.2; it reduces a general input to the
+squarefree inputs that 1.1, 1.2 and Layers 2–3 assume. The product formula for `X^(qⁿ) − X`
+over all monic irreducible polynomials is not used: 1.1 needs only the divisibility criterion.
 
 ## Layer 2: Berlekamp's algorithm
 
@@ -487,17 +495,17 @@ used.
   `hₖ` monic and `deg hₖ = deg h` (von zur Gathen–Gerhard, Theorem 15.12, p. 447, for `p ≠ 0`
   and `k ≥ 1`, under the input specification of Algorithm 15.10, pp. 445–446, which includes
   `deg f = deg g + deg h` and `lc(f)` not a zero divisor modulo `p`).
-- **Uniqueness** (`Polynomial.hensel_lift_int_unique`): for `p` prime, two such lifts, with
-  monic second factors of degree `deg h`, are congruent modulo `p^k` (after von zur
-  Gathen–Gerhard, Theorem 15.14, p. 448, which assumes equal leading coefficients and degrees
-  for both factors).
+- **Uniqueness** (`Polynomial.hensel_lift_int_unique`): for every natural number `p` and
+  `g`, `h` coprime modulo `p`, two such lifts, with monic second factors of degree `deg h`, are
+  congruent modulo `p^k` (after von zur Gathen–Gerhard, Theorem 15.14, p. 448, which assumes
+  equal leading coefficients and degrees for both factors).
 
 The case of monic `f` and monic `g` is [ComputationalNumberTheory] 1.26: for `k ≥ 1`, a monic
 `f ∈ ℤ[X]` and a factorization of `f` modulo `p` into coprime monic `g₀`, `h₀`, there is exactly
 one pair of monic polynomials over `ZMod (p ^ k)` with product `f` and reductions `g₀`, `h₀`. It
 is not used here. Beyond it, 4.2 allows `f` and `g` that are not monic, including the case
-`p ∣ lc(f)`, and in the existence statement a modulus `p` that is not prime; where 4.1 applies
-its route produces the Bézout cofactors of the lifts.
+`p ∣ lc(f)`, and a modulus `p` that is not prime; where 4.1 applies its route produces the
+Bézout cofactors of the lifts.
 
 *Route.* A Bézout relation `s g + t h ≡ 1` modulo `p` exists by coprimality. Induct on `k ≥ 1`:
 write `f − gₖ hₖ = p^k e`, let `b` be an integer polynomial of degree `< deg h` congruent
@@ -514,7 +522,9 @@ degrees; the step above has no bound on the degree of `e` and bounds `b` only, s
 division by `h` instead. For uniqueness, induct on the exponent: if the two lifts agree modulo
 `p^j` with `1 ≤ j < k`, write `g₁ − g₂ = p^j A` and `h₁ − h₂ = p^j B` with `deg B < deg h`; then
 `h A + g B ≡ 0` modulo `p`, and Tau Ceti's `IsCoprime.eq_zero_of_mul_add_mul_eq_zero`, for the
-monic `h` coprime to `g` over `ZMod p`, gives `A ≡ B ≡ 0` modulo `p`.
+monic `h` coprime to `g` over `ZMod p`, gives `A ≡ B ≡ 0` modulo `p`. That lemma holds over
+every commutative ring, so `p` need not be prime; for `p = 0` the two lifts are equal to `g`,
+`h`, and for `p = 1` every congruence holds.
 
 **Checks.**
 - `f = X⁴ − 1`, `p = 5`: the root `2` lifts to `7` modulo `25` and `182` modulo `625`.
@@ -526,6 +536,10 @@ monic `h` coprime to `g` over `ZMod p`, gives `A ≡ B ≡ 0` modulo `p`.
   `(2X + 1) · X` modulo every `2^k`, whose first factor has a larger degree than `g`.
 - A composite modulus: `p = 6`, `f = X² + 3X + 8`, `g = X + 1`, `h = X + 2`, coprime because
   `h − g = 1`: the lift modulo `36` is `(X + 7)(X − 4)`.
+- Uniqueness for a composite modulus: `p = 6`, `k = 2`, `g = X + 1`, `h = X + 2`. The pairs
+  `X + a`, `X + b` modulo `36` with `a ≡ 1`, `b ≡ 2` modulo `6` and the product of the lift
+  above have `a + b ≡ 3` and `a b ≡ 8` modulo `36`, and `(a, b) = (7, 32)` is the only one of
+  the `36`.
 - `p = 0`: the hypothesis says `f = g h`, and `g`, `h` is a lift for every `k`.
 - `p = 1`: every congruence holds, and `g`, `h` is a lift.
 
@@ -540,8 +554,13 @@ monic `h` coprime to `g` over `ZMod p`, gives `A ≡ B ≡ 0` modulo `p`.
   p. 450, and Theorem 15.18, p. 451).
 
 For monic `f`, [ComputationalNumberTheory] 1.26 states the lifting of a finite pairwise coprime
-monic factorization over `ZMod (p ^ k)`. It is not used here; 4.3 adds the leading coefficient
-`lc(f)` prime to `p`.
+monic factorization over `ZMod (p ^ k)`. 4.3 adds the leading coefficient `lc(f)` prime to `p`,
+and for `k ≥ 1` it is one step from 1.26 by rescaling: since `p ∤ lc(f)` and
+`deg f = ∑ᵢ deg uᵢ`, there is a monic `F ∈ ℤ[X]` with `lc(f) F ≡ f` modulo `p^k`, obtained from
+`f` with the inverse of `lc(f)` modulo `p^k`; then `F ≡ ∏ᵢ uᵢ` modulo `p`, and the pairwise
+lifting theorem of 1.26 for `F` gives monic `vᵢ` with `F ≡ ∏ᵢ vᵢ`, hence `f ≡ lc(f) ∏ᵢ vᵢ`,
+modulo `p^k`. One proof serves both roadmaps. The route below goes through 4.2 instead and
+does not use 1.26.
 
 *Route.* Induction on the number of factors. Since `p ∤ lc(f)` and the `uᵢ` are monic,
 `deg f = ∑ᵢ deg uᵢ`. Split off one monic factor `u` by 4.2 from `g = lc(f)` times the product of
@@ -595,8 +614,9 @@ statement goes beyond the source for `u` not monic, for constant `u`, and for `p
 Mathlib polynomial division; Tau Ceti `TauCeti/RingTheory/Polynomial/DegreeLT.lean` for the
 uniqueness of a Bézout relation with a degree bound (4.2). No roadmap is consumed: the routes
 of 4.2 and 4.3 go through division by monic polynomials and the construction of 4.1.
-[ComputationalNumberTheory] 1.26 is their monic case,
-read over `ZMod (p ^ k)` (see 4.2), and 1.26a is its form over complete discrete valuation rings.
+[ComputationalNumberTheory] 1.26 is their monic case, read over `ZMod (p ^ k)` (see 4.2), and
+4.3 follows from it by a rescaling with the inverse of `lc(f)` (see 4.3); 1.26a is its form
+over complete discrete valuation rings.
 [FormalLaurentPuiseux] 5.2 is the same lifting for the `t`-adic filtration of a power series
 ring, for monic factors.
 For monic `f` and monic `g` the classes modulo `p^k` of the lifts of 4.2 are the pair of 1.26,
@@ -1027,10 +1047,10 @@ root of `P` and `γ` a root of the conjugate of `f` belonging to `β`. Two of th
 - **Irreducibility** (`Polynomial.irreducible_gcd_of_squarefree_adjoinRootNorm`): under the same
   hypotheses each `gcd(f, G)` is irreducible in `L[x]`.
 
-*Route.* `N(f)` is the product of the norms of the irreducible factors of `f`; each is a power
-of an irreducible polynomial by 8.2, and squarefreeness makes these powers first powers of
-distinct irreducible polynomials. So `G ↦ gcd(f, G)` matches the factors of `N(f)` with those of
-`f`.
+*Route.* `N(f)` is the product of the norms of the irreducible factors of `f`; each is, up to a
+constant factor, a power of an irreducible polynomial by 8.2, and squarefreeness makes these
+powers first powers of distinct irreducible polynomials. So `G ↦ gcd(f, G)` matches the factors
+of `N(f)` with those of `f`.
 
 **Checks.**
 - `P = y² − 2`, `f = x² − 2x − 1 = (x − 1 − α)(x − 1 + α)`: `N(f) = f²` is not squarefree; after
@@ -1053,8 +1073,8 @@ hypotheses stated here, every owned definition has the API its Checks name, and 
 `Suggested.lean` is proved (seven are proved there and three are derived there from targets, see
 *Conventions*).
 
-Owned here: the squarefree part and the `p`-th power part of a polynomial over a perfect field of
-characteristic `p`, with the reduction to squarefree polynomials (1.0); the gcd formula for
+Owned here: the `p`-th power part of a polynomial over a perfect field of characteristic `p`
+and the reduction to squarefree polynomials through `p`-th roots (1.0); the gcd formula for
 squarefree polynomials and distinct-degree factorization with
 `Polynomial.distinctDegreeRemainder` and `Polynomial.distinctDegreeFactor` (Layer 1); Berlekamp's
 identity, the structure and the dimension of the Frobenius-fixed subalgebra of `𝔽_q[X]/(f)`,
@@ -1080,8 +1100,10 @@ Hadamard's bound for the resultant, the common-factor lemma, `Polynomial.factorL
   `ZMod (p ^ k)`, and lifts of a finite pairwise coprime monic factorization; Hensel
   factorization over complete discrete valuation rings is 1.26a. Neither is consumed: 4.2 and
   4.3 have their own routes, by division by monic polynomials and the construction of 4.1.
-  Layer 4 owns the step with cofactors over a general commutative ring, and the lifting over
-  `ℤ` when `f` and `g` are not monic, where `p` may divide `lc(f)`.
+  4.3 is also one step from 1.26, by rescaling with the inverse of `lc(f)` modulo `p^k` (see
+  4.3). Layer 4 owns the step with cofactors over a general commutative ring, and the lifting
+  over `ℤ` when `f` and `g` are not monic, where `p` may divide `lc(f)` and, in 4.2, need not
+  be prime.
 - [FormalLaurentPuiseux] 5.2 lifts a factorization of a monic polynomial over a power series
   ring `R[[t]]` into coprime monic factors, with uniqueness, along the powers of `t`. It is the
   theorem of 4.2 for another filtration and for monic factors; it does not apply to `ℤ` and the
@@ -1109,15 +1131,17 @@ Hadamard's bound for the resultant, the common-factor lemma, `Polynomial.factorL
   divisors, a prose step from Mathlib's Mahler measure.
 - PolynomialRemainderSequencesAndResultants owns the squarefree decomposition
   `f = lc(f) ∏ gᵢ^i` into monic, squarefree, pairwise coprime `gᵢ` with its uniqueness and the
-  radical (4.1); over any field of characteristic `0` or with `deg f` below the characteristic,
-  the formula `gcd(f, f′) = ∏ gᵢ^(i−1)` and the squarefree part
-  `f / gcd(f, f′) = lc(f) ∏ gᵢ` (4.2) and Yun's algorithm (4.3); the remainders and cofactors of
-  the extended Euclidean algorithm with their degrees (3.1, 3.2); and the specialization of
-  resultants at formal degrees (7.1). For `p = 0` and for `deg f < p` the first target of 1.0 is
-  its 4.2 over a perfect field, written as a product over the normalized factors instead of
-  over the `gᵢ`. 1.0 owns what 4.2 excludes: the squarefree part and the `p`-th power part over
-  a perfect field when multiplicities divisible by `p` occur; it does not define the `gᵢ`. No
-  route here uses that roadmap.
+  radical (4.1); the gcd with the derivative over every field, with the squarefree part
+  `f / gcd(f, f′)` as `lc(f)` times the product of the monic irreducible factors `g` with
+  `e_g g′ ≠ 0`, and its forms `gcd(f, f′) = ∏ gᵢ^(i−1)` and `f / gcd(f, f′) = lc(f) ∏ gᵢ` in
+  characteristic `0` or for `deg f` below the characteristic (4.2); Yun's algorithm (4.3); the
+  remainders and cofactors of the extended Euclidean algorithm with their degrees (3.1, 3.2);
+  and the specialization of resultants at formal degrees (7.1). The squarefree part of 1.0 is
+  the case of a perfect field of that 4.2, where `g′ ≠ 0` for every irreducible `g`; it is
+  consumed from 4.2 and stated here with a Lean name, as a product over the normalized
+  factors, because the rest of 1.0 is built on it. 1.0 owns the `p`-th power part and the
+  reduction through `p`-th roots; it does not define the `gᵢ`. No other route here uses that
+  roadmap.
 - The criterion that a polynomial over a perfect field is squarefree exactly when it is coprime
   to its derivative (von zur Gathen–Gerhard, Corollary 14.25, p. 397) is Mathlib's
   `PerfectField.separable_iff_squarefree`, and is not a target.
@@ -1201,6 +1225,11 @@ Hadamard's bound for the resultant, the common-factor lemma, `Polynomial.factorL
   coefficients and of LLL-reduced families, copied verbatim; 5.1.4: for `n ≥ 1` and an
   LLL-reduced family `b`, every nonzero `x` in its `ℤ`-span satisfies `‖b₀‖² ≤ 2^(n−1) ‖x‖²`
   (7.3).
+- PolynomialRemainderSequencesAndResultants 4.2: for `f ≠ 0` over any field, a monic
+  irreducible factor `g` of `f` of multiplicity `e` has multiplicity `e − 1` in `gcd(f, f′)` if
+  `e ≠ 0` in the field and `g` is separable, and multiplicity `e` otherwise; equivalently
+  `f / gcd(f, f′)` is `lc(f)` times the product of the monic irreducible factors `g` with
+  `e g′ ≠ 0` (1.0).
 
 ## Beyond this roadmap
 
@@ -1243,7 +1272,7 @@ not as the specification:
   residues. The statements in characteristic `2` are not there.
 - POLY/FactorizationAlgorithms/Hensel.lean and Recombination.lean: the Hensel step with the
   additional hypothesis that `lc(f)` is not a zero divisor modulo `m`; and, as stated here, the
-  lift over `ℤ` for every natural number `p`, its uniqueness for prime `p`, and the transfer of
+  lift over `ℤ` for every natural number `p`, its uniqueness for prime `p` only, and the transfer of
   divisibility for any `u`. The multifactor form 4.3 is not there.
 - POLY/FactorizationAlgorithms/Zassenhaus.lean: balanced residues, the recombination theorem as
   stated here, and the Swinnerton-Dyer polynomials with the statements of 5.3, the bound for
