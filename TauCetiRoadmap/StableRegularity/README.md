@@ -60,6 +60,8 @@ Define `HasOrderProperty G k` (Definition 2.3) and the half-graph `halfGraph k` 
 `Fin k ⊕ Fin k`, in which `inl i ~ inr j` exactly when `i < j`. The half-graph has the `k`-order
 property. The order property is monotone in `k` and passes from an induced subgraph to the graph.
 
+*Needs:* Mathlib `SimpleGraph`, `SimpleGraph.induce`.
+
 **Checks.**
 
 - `halfGraph k` has the `k`-order property, with `a i = inl i` and `b j = inr j`.
@@ -70,8 +72,6 @@ property. The order property is monotone in `k` and passes from an induced subgr
 - A nonempty edgeless graph has the `1`-order property (the condition is vacuous) but not the
   `2`-order property.
 
-*Needs:* Mathlib `SimpleGraph`, `SimpleGraph.induce`.
-
 ### 0.2 Special trees and the tree bound
 
 Define `HasSpecialTreeIn G X t` (leaves in `X`, internal nodes anywhere) and
@@ -80,13 +80,13 @@ tree of height `2^(k+2) − 2`. The route is the Notes' Fact 1.7(1), stated for 
 graphs, through the implication of the Conventions; Hodges, *Model Theory*, Lemma 6.7.9 gives the
 underlying argument.
 
+*Needs:* §0.1.
+
 **Checks.**
 
 - A graph with an edge `uv` has a special tree of height `1`: `b = u`, right leaf `v`, left leaf
   `u` (by irreflexivity `¬ u ~ u`).
 - A nonempty edgeless graph has a special tree of height `0` and none of height `1`.
-
-*Needs:* §0.1.
 
 ### Examples
 
@@ -113,6 +113,9 @@ ambient type, so apply it to the family viewed on the finite subtype `↥A`, and
 family by its shatterer with `Finset.card_le_card_shatterer`. The vertices realizing the traces
 still range over all of `V`.
 
+*Needs:* §0.1; Mathlib `Finset.Shatters`, `Finset.vcDim`, `Finset.card_shatterer_le_sum_vcDim`,
+`Finset.card_le_card_shatterer`.
+
 **Checks.**
 
 - In `halfGraph n` the traces of the vertices `inr j` on `{inl i}` are the initial segments, `n`
@@ -120,9 +123,6 @@ still range over all of `V`.
 - In the bipartite graph between an `n`-set `X` and its power set, joining `x` to `S` when
   `x ∈ S`, the traces on `X` are all `2^n` subsets. This graph has the `n`-order property (the
   chain `Sⱼ = {xᵢ : i < j}` with `aᵢ = xᵢ`, `bⱼ = Sⱼ`), so the hypothesis is needed.
-
-*Needs:* §0.1; Mathlib `Finset.Shatters`, `Finset.vcDim`, `Finset.card_shatterer_le_sum_vcDim`,
-`Finset.card_le_card_shatterer`.
 
 ### Dependencies
 
@@ -139,6 +139,8 @@ Define `IsExcellent G ε A` (Definition 5.2(2) with `ε = ζ`): `A` is `ε`-good
 fail to have vote `σ` on `B`. Prove that an excellent `A` and a good `B` form a uniform pair
 (Claim 5.6), and that a singleton is excellent (Remark 5.3).
 
+*Needs:* Mathlib `Finset.filter`, `Finset.card`.
+
 **Checks.**
 
 - When `V` is nonempty, the empty set is not good: `#(disagree G ∅ b v) < η · 0` fails. On an
@@ -146,8 +148,6 @@ fail to have vote `σ` on `B`. Prove that an excellent `A` and a good `B` form a
 - A singleton `{a}` is `ε`-good and `ε`-excellent for every `ε`.
 - In `K_{3,3}` with parts `X, Y`, the set `X` is `ε`-good for every `ε`, with votes `0` from `X`
   and `1` from `Y`.
-
-*Needs:* Mathlib `Finset.filter`, `Finset.card`.
 
 ### 2.2 The bridge from goodness to excellence
 
@@ -157,14 +157,14 @@ Let `V` be nonempty, `0 < δ < 1/2` and `η ≤ δ(1 − 2δ)`. Then every `η`-
 of `A` voting against `σ` on `B` disagrees with `σ` on more than a `1 − 2δ` fraction of `B₀`;
 double counting the disagreeing pairs in `A × B₀` bounds such vertices by `η · #A / (1 − 2δ)`.
 
+*Needs:* §2.1.
+
 **Checks.**
 
 - The slack is needed: §4.2 gives a `1/3`-excellent set that is not `2/5`-excellent, so excellence
   at one tolerance does not give excellence at a larger one.
 - Nonemptiness is needed: on an empty vertex type, `∅` is `η`-good, and `∅` is a `δ`-good test with
   which it forms no uniform pair (`0 < 0` fails).
-
-*Needs:* §2.1.
 
 ### Dependencies
 
@@ -185,12 +185,12 @@ are nonempty because `s ≥ q`.
 This is Claim 5.4's tree argument, used to deliver goodness at prescribed sizes rather than
 excellence. Its proof is in `Suggested.lean`.
 
+*Needs:* §§0.2, 2.1.
+
 **Checks.**
 
 - `t = 1`: a set that is not `1/q`-good splits into two nonempty sides, a special tree of height
   `1`.
-
-*Needs:* §§0.2, 2.1.
 
 ### Dependencies
 
@@ -219,6 +219,8 @@ of `P` into `r` blocks, each `(η + γ)`-good. Route: a block of a uniform equip
 `P` and its vote; union-bound over the traces of §1.1 and the `r` blocks. Corollary: if
 `η + γ ≤ δ(1 − 2δ)`, the blocks are `δ`-excellent (§2.2).
 
+*Needs:* §§1.1, 2.1, 2.2, 4.1.
+
 **Checks.**
 
 - Claim 5.13(3) of the paper, which splits an `ε`-excellent set into `ε′`-excellent pieces for
@@ -229,8 +231,6 @@ of `P` into `r` blocks, each `(η + γ)`-good. Route: a block of a uniform equip
   tolerance admits new tests. Replacing each vertex of `A` by twins gives arbitrarily large
   examples with seven neighbourhood types. This lemma therefore splits goodness and reaches
   excellence only through §2.2.
-
-*Needs:* §§1.1, 2.1, 2.2, 4.1.
 
 ### Dependencies
 
@@ -275,11 +275,11 @@ least `q`, `⌈24/ε⌉` and every threshold of §4.2 for `r = q^j`, `j < t`, an
 one part suffices. For `ε ∈ (1/4, 1/2)` run the construction at a working `ε′ ≤ 1/4` with
 `ε′/2 ≤ ε(1 − 2ε)`.
 
+*Needs:* §§0.2, 2.2, 3.1, 4.2, 5.1.
+
 **Checks.**
 
 - The arithmetic `1/6 + 1/24 + 4/23 + 1/24 = 39/92 < 1/2` gives the strict inequality.
-
-*Needs:* §§0.2, 2.2, 3.1, 4.2, 5.1.
 
 ### 5.3 The bound on the number of parts
 
@@ -321,12 +321,12 @@ from the theorem of §5.2 itself: its parts are `u`-excellent, hence `u`-good, a
 Lean statement returns the regularity, the density dichotomy and the excellence on the same
 partition.
 
+*Needs:* §§2.2, 5.2, 5.3, 6.1.
+
 **Checks.**
 
 - Half-graphs show that the hypothesis is needed: Szemerédi's lemma admits exceptional pairs, and
   the half-graph forces them (§1 of the paper, p. 1552).
-
-*Needs:* §§2.2, 5.2, 5.3, 6.1.
 
 ### Dependencies
 
