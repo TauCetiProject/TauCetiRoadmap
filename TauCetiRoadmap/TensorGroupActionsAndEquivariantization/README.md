@@ -187,7 +187,7 @@ Construct the ordinary braiding on C^G by applying `c_{X,Y}` then
 u_g^Y ⊗ id_X on each homogeneous summand X in C_g. Prove naturality,
 equivariance and both ordinary hexagons. This gives a braided fusion
 category with the canonical Tannakian subcategory Rep(G).
-*Needs:* Layers 0–1, Mathlib `CategoryTheory.HasFiniteBiproducts`
+*Needs:* Layers 0–1, Mathlib `CategoryTheory.Limits.HasFiniteBiproducts`
 for extension over finite homogeneous sums and
 `CategoryTheory.BraidedCategory` for the braided structure. The
 G-graded category and crossed-braiding carrier are constructed here;
@@ -298,7 +298,7 @@ quotient example.
 
 Reuse `CategoryTheory.Functor.Monoidal`,
 `CategoryTheory.NatTrans.IsMonoidal`, functors, natural isomorphisms, limits, finite
-biproducts and existing centre/graded-category carriers. Action coherence
+biproducts and existing centre carriers. Action coherence
 is an extension of those structures, not a new dialect of tensor functors.
 Use existing Representation and group algebra APIs for Rep_k(G).
 
