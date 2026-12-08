@@ -467,10 +467,13 @@ route gives:
   `deg f < char F`, in which the degree and the multiplicity of every irreducible factor are at
   most `deg f`, hence nonzero in `F`.
 
-Over a perfect field every irreducible polynomial is separable, and the quotient form of the
-first statement is the squarefree part of FactorizationOfPolynomials 1.0, with the factors
-whose multiplicity is not divisible by the characteristic; that statement is owned there and
-is not a separate target here.
+The statement over every field is a target of this roadmap, in prose. Over a perfect field
+every irreducible polynomial is separable, so its quotient form is there `lc(f)` times the
+product of the monic irreducible factors whose multiplicity is not divisible by the
+characteristic. That perfect-field case is the squarefree part of FactorizationOfPolynomials
+1.0, which gives it a Lean name and builds on it the part of `gcd(f, f′)` with multiplicities
+divisible by the characteristic and the reduction to squarefree polynomials through `p`-th
+roots; those two are owned there.
 
 Corollaries in prose: under the characteristic hypothesis `f / gcd(f, f′)` is `lc(f)` times the
 radical, by `prod_squarefreeFactor_eq_radical`; equivalently Mathlib's
@@ -565,7 +568,8 @@ Mathlib's normalized factorization and radical; Layer 4 does not use Layers 1–
 ### 5.1 The bound by the number of distinct roots
 
 *Needs:* Mathlib `Polynomial.abc`, `Polynomial.rootSet`, `IsCoprime.map`,
-`Polynomial.derivative_map`, `UniqueFactorizationMonoid.radical`.
+`Polynomial.derivative_map`, `UniqueFactorizationMonoid.radical`; for the corollary only,
+Mathlib `Polynomial.flt`.
 
 - **Mason–Stothers** (`mason_stothers`): if `a + b + c = 0`, `a` and `b` are coprime and
   `a′, b′, c′` are not all `0`, then `max(deg a, deg b, deg c) + 1 ≤ n₀(abc)`, the number of
@@ -706,7 +710,9 @@ formula follows by induction along the Euclidean algorithm (3.2), with the Bézo
 `QuadraticForm.equivalent_weightedSumSquares`, `QuadraticForm.sigPos_of_equiv_weightedSumSquares`,
 `QuadraticForm.sigNeg_of_equiv_weightedSumSquares`, `QuadraticMap.Equivalent.sigPos_eq`,
 `QuadraticMap.Equivalent.sigNeg_eq`; Tau Ceti `Polynomial.cauchyIndex`,
-`Polynomial.cauchyIndex_univ_eq_add_cauchyIndex_neg_mod`, `Polynomial.cauchyIndex_mod`.
+`Polynomial.cauchyIndex_univ_eq_add_cauchyIndex_neg_mod`, `Polynomial.cauchyIndex_mod`; for the
+corollaries only, Tau Ceti `Polynomial.tarskiQuery`, `Polynomial.cauchyIndex_derivative_mul_univ`,
+`Polynomial.cauchyIndex_derivative`.
 
 - **Euclidean step** (`signature_bezout_eq_add`): over an ordered field, if `g ≠ 0` and
   `deg g ≤ deg f`, the signature of the Bézout matrix of `f, g` at size `deg f` is that of
@@ -760,7 +766,9 @@ index; 7.1 for the last sentence of the corollary of 6.1 only.
 ### 7.1 Specialization into an algebraically closed field
 
 *Needs:* Mathlib `Polynomial.resultant_map_map`, `Polynomial.resultant_add_right_deg`,
-`Polynomial.resultant_comm`, `Polynomial.resultant_eq_zero_iff`.
+`Polynomial.resultant_comm`, `Polynomial.resultant_eq_zero_iff`,
+`Polynomial.resultant_zero_right`; for the corollaries only, Mathlib
+`Polynomial.exists_mul_add_mul_eq_C_resultant`, `MvPolynomial.finSuccEquiv`.
 
 - **Specialization** (`map_resultant_eq_zero_iff`): for `f, g` over a commutative ring `A`,
   formal degrees `m ≥ deg f` and `n ≥ deg g`, not both `0`, and `φ : A →+* K` with `K`
@@ -793,9 +801,9 @@ degrees `m, n` that holds these two coefficients is `0`. Otherwise, by
 degree `m`. If `ḡ ≠ 0`, `Polynomial.resultant_add_right_deg` gives
 `Res_{m,n}(f̄, ḡ) = lc(f̄)^{n − deg ḡ} Res(f̄, ḡ)`, and `Polynomial.resultant_eq_zero_iff` over `K`
 turns the vanishing of `Res(f̄, ḡ)` into a common factor of positive degree, hence a common
-root. If `ḡ = 0` and `m ≥ 1`, then `Res_{m,n}(f̄, 0) = 0` and every root of `f̄` is a common
-root. If `ḡ = 0` and `m = 0`, then `n ≥ 1`, `Res_{0,n}(f̄, 0) = lc(f̄)ⁿ ≠ 0`, and the constant
-`f̄` has no root.
+root. If `ḡ = 0`, then `Res_{m,n}(f̄, 0) = 0ᵐ f̄(0)ⁿ` by `Polynomial.resultant_zero_right`: for
+`m ≥ 1` it is `0` and every root of `f̄` is a common root; for `m = 0`, where `n ≥ 1`, it is
+`lc(f̄)ⁿ ≠ 0`, and the constant `f̄` has no root.
 
 **Checks.**
 - `f = aX + 1`, `g = X² − 1` at the degrees `1, 2`, `a ↦ 0`: `Res = 1 − a²` and `φ(Res) = 1`; no
@@ -829,8 +837,9 @@ Checks, Tau Ceti `Polynomial.discr_X_pow_sub_C`, `TauCeti.discr_depressedQuartic
 
 - **Binomials** (`resultant_X_pow_sub_C_X_pow_sub_C`): with `d = gcd(r, s)`, over every
   commutative ring, `Res_{r,s}(Xʳ − a, Xˢ − b) = (−1)^{(r+1)s} (a^{s/d} − b^{r/d})^d`, including
-  `r = 0` or `s = 0` (Swan, Lemma 3, p. 1104, with the sign `(−1)ˢ` for the resultant
-  `bⁿ ∏ⱼ f(βⱼ)` over the roots `βⱼ` of `g`, which is `(−1)^{rs}` times Mathlib's; Prasolov,
+  `r = 0` or `s = 0` (Swan, Lemma 3, p. 1104, with the sign `(−1)ˢ` for his resultant, which for
+  monic `f, g` is the product of `f(βⱼ)` over the roots `βⱼ` of `g` and is `(−1)^{rs}` times
+  Mathlib's; Prasolov,
   Example 1.3.10, p. 26, where the sign `(−1)ˢ` is printed for the determinant of the Sylvester
   matrix and is correct exactly when `r` or `s` is even).
 - **Swan's formula** (`discr_X_pow_add_C_mul_X_pow_add_C`): for `0 < k < n`, `d = gcd(n, k)`,
@@ -877,7 +886,8 @@ formula (through the substitution `y = Xᵈ`) evaluates.
 - `a = 0`, every `0 < k < n`: Swan's formula is `(−1)^{n(n−1)/2} nⁿ b^{n−1}`, because
   `S^d = nⁿ b^{n−k}`; this is Tau Ceti's `Polynomial.discr_X_pow_sub_C` at `−b`.
 - Negative control: for Mathlib's resultant the sign `(−1)ˢ` fails at `r = s = 1`, where it
-  gives `b − a`; `b − a` is Swan's resultant `bⁿ ∏ⱼ f(βⱼ)` of `X − a` and `X − b`.
+  gives `b − a`; `b − a` is Swan's resultant of `X − a` and `X − b`, the value of `X − a` at the
+  root `b` of `X − b`.
 - Negative control: `k = n = 3` is excluded; at `a = 1` the formula gives `−216 b²`, while
   `Disc(2X³ + b) = −108 b²`.
 
@@ -955,12 +965,13 @@ specialization of resultants, binomial resultants and Swan's formula (Layer 7).
   for two multivariate polynomials. The membership corollary of 7.1 is an application of
   Mathlib's `Polynomial.exists_mul_add_mul_eq_C_resultant` to polynomials in `x₀`; the
   homogeneous certificate of §0.15 is not restated here.
-- The squarefree part `f / gcd(f, f′)` over a perfect field as `lc(f)` times the product of the
-  irreducible factors whose multiplicity is not divisible by the characteristic, the part of
-  `gcd(f, f′)` with multiplicities divisible by it, and the reduction to squarefree polynomials
-  through `p`-th roots are FactorizationOfPolynomials 1.0. 4.2 states in prose the gcd with the
-  derivative over every field, whose quotient form over a perfect field is that squarefree
-  part, and gives a Lean name only to the case `char F = 0` or `deg f < char F`.
+- The gcd with the derivative over every field, in the prose form of 4.2, is a target here; 4.2
+  gives a Lean name only to the case `char F = 0` or `deg f < char F`. Its perfect-field case,
+  the squarefree part `f / gcd(f, f′)` as `lc(f)` times the product of the irreducible factors
+  whose multiplicity is not divisible by the characteristic, is the statement that
+  FactorizationOfPolynomials 1.0 names. The part of `gcd(f, f′)` with multiplicities divisible
+  by the characteristic and the reduction to squarefree polynomials through `p`-th roots, which
+  that roadmap builds on it, are owned there.
 - Tau Ceti's squarefree bases (`TauCeti/RingTheory/Polynomial/SquarefreeBasis.lean`) are a
   different object from the squarefree decomposition of Layer 4: a predicate on a finite set of
   primitive, squarefree, pairwise coprime polynomials over a GCD domain, through whose powers
@@ -1018,6 +1029,7 @@ specialization of resultants, binomial resultants and Swan's formula (Layer 7).
 - `Polynomial.resultant`, `Polynomial.resultant_add_mul_right`, `Polynomial.resultant_comm`,
   `Polynomial.resultant_eq_zero_of_lt_lt`, `Polynomial.resultant_map_map`,
   `Polynomial.resultant_eq_zero_iff`, `Polynomial.resultant_add_right_deg`,
+  `Polynomial.resultant_zero_right` (`Res_{m,n}(f, 0) = 0ᵐ f(0)ⁿ`),
   `Polynomial.exists_mul_add_mul_eq_C_resultant` (for formal degrees not both `0`),
   `Polynomial.discr`, `MvPolynomial.finSuccEquiv`: resultants and discriminants (Layers 6–7).
 

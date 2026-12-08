@@ -645,6 +645,7 @@ end TauCetiRoadmap.PolynomialRemainderSequencesAndResultants
 #check @Polynomial.resultant_map_map
 #check @Polynomial.resultant_eq_zero_iff
 #check @Polynomial.resultant_add_right_deg
+#check @Polynomial.resultant_zero_right
 #check @Polynomial.exists_mul_add_mul_eq_C_resultant
 #check @Polynomial.discr
 #check @MvPolynomial.finSuccEquiv
