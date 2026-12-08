@@ -999,7 +999,7 @@ What VectorBundlesAndIsocrystals must provide (gap:bc-countable-inverse-limits):
 
 ### From TauCetiRoadmap.PadicPeriodRings
 
-Section 3.1 gives the density of the image of the canonical `G_K`-equivariant lift `K̄→B_dR⁺` for the inverse limit of the Banach quotient topologies, for every complete discretely valued `K` of characteristic zero with perfect residue field. Section 5.1 uses this through VectorBundlesAndIsocrystalsPartII §0.9 (CN25, Proposition 2.13(ii), p. 11).
+Section 3.1 gives the density of the image of the canonical `G_K`-equivariant lift `K̄→B_dR⁺` for the inverse limit of the Banach quotient topologies, for every complete discretely valued `K` of characteristic zero with perfect residue field. This roadmap’s §5.1 uses this through VectorBundlesAndIsocrystalsPartII §0.9 (CN25, Proposition 2.13(ii), p. 11).
 
 ### From TauCetiRoadmap.VectorBundlesAndIsocrystalsPartII
 
