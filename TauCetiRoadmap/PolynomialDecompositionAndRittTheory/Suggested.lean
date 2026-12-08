@@ -3,10 +3,9 @@ import Mathlib
 /-!
 # Polynomial decomposition and Ritt theory: suggested statements
 
-This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
-checklist. It states, against the pinned Mathlib, the targets of the README that carry a Lean
-name, each with every conclusion the README attaches to it, together with the definitions their
-statements need.
+This file is not the roadmap: the roadmap is `README.md`. This file states, against the pinned
+Mathlib, the headline theorems of the README and the lemmas their routes pass through, each with
+every conclusion the README attaches to it, together with the definitions their statements need.
 
 The headline theorems are the correspondence `bijOn_adjoin_rightComponents` with
 `indecomposable_iff_forall_le`, Engstrom's theorem `engstrom`, absolute indecomposability
@@ -348,10 +347,9 @@ theorem IsRittSolution.comp_eq {m n : ℕ} {G A H B : F[X]} (h : IsRittSolution 
 
 /-- **Descent** (Schinzel, §1.4, Lemma 2, pp. 25–27, for the algebraic closure and coprime
 `m`, `n`): a normal form of the images over an extension field gives a normal form over `F`.
-Coprimality and the degrees of `G`, `A`, `H` are not assumed. -/
+Coprimality and the degrees of `G`, `A`, `H`, `B` are not assumed. -/
 theorem isRittSolution_of_map {L : Type*} [Field L] (φ : F →+* L) {m n : ℕ} (hmn : n < m)
-    (hn : 1 < n) {G A H B : F[X]} (hB : B.natDegree = m) (hG' : derivative G ≠ 0)
-    (hH' : derivative H ≠ 0)
+    (hn : 1 < n) {G A H B : F[X]} (hG' : derivative G ≠ 0) (hH' : derivative H ≠ 0)
     (hL : IsRittSolution m n (G.map φ) (A.map φ) (H.map φ) (B.map φ)) :
     IsRittSolution m n G A H B := by
   sorry
@@ -380,7 +378,7 @@ theorem ritt_second {m n : ℕ} (hmn : n < m) (hn : 1 < n) (hcop : Nat.Coprime m
     G.comp A = H.comp B ↔ IsRittSolution m n G A H B := by
   refine ⟨fun h ↦ ?_, IsRittSolution.comp_eq⟩
   have hφ := (algebraMap F (AlgebraicClosure F)).injective
-  refine isRittSolution_of_map (algebraMap F (AlgebraicClosure F)) hmn hn hB hG' hH'
+  refine isRittSolution_of_map (algebraMap F (AlgebraicClosure F)) hmn hn hG' hH'
     (IsRittSolution.of_comp_eq_of_isAlgClosed hmn hn hcop ?_ ?_ ?_ ?_ ?_ ?_ ?_)
   · rw [natDegree_map, hG]
   · rw [natDegree_map, hB]

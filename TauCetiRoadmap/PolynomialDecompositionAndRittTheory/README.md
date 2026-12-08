@@ -414,11 +414,11 @@ Mathlib's Dickson and Chebyshev polynomials; Tau Ceti's Dickson evaluation and p
 
 - **Sufficiency** (`IsRittSolution.comp_eq`): a normal form satisfies `G ∘ A = H ∘ B` (Schinzel,
   §1.4, Lemma 1, pp. 24–25).
-- **Descent** (`isRittSolution_of_map`): for `m > n > 1`, `deg B = m`, `G′ ≠ 0` and `H′ ≠ 0`,
-  a normal form of the images of `(G, A, H, B)` under a homomorphism `φ : F → L` of fields gives
-  a normal form over `F` (Schinzel, §1.4, Lemma 2, pp. 25–27, for the algebraic closure of `F`
-  and under the hypotheses of his Theorem 8). The coprimality of `m`, `n` is not assumed, nor
-  are the degrees of `G`, `A`, `H`, which the normal form of the images and `G′ ≠ 0` determine.
+- **Descent** (`isRittSolution_of_map`): for `m > n > 1`, `G′ ≠ 0` and `H′ ≠ 0`, a normal form
+  of the images of `(G, A, H, B)` under a homomorphism `φ : F → L` of fields gives a normal form
+  over `F` (Schinzel, §1.4, Lemma 2, pp. 25–27, for the algebraic closure of `F` and under the
+  hypotheses of his Theorem 8). The coprimality of `m`, `n` is not assumed, nor are the degrees
+  of `G`, `A`, `H`, `B`, which the normal form of the images and `G′ ≠ 0` determine.
 - **Irreducibility** (`irreducible_map_C_sub_C`): for nonconstant `G`, `H` of coprime degrees,
   `G(y) − H(x)` is irreducible in `F[x][y]` (Schinzel, §1.4, Lemma 3, p. 27).
 
@@ -434,10 +434,12 @@ as `λᵢ(x + μᵢ)`. In the first normal form, comparing the coefficients of `
 `F[x]`. In the second normal form, `G′ ≠ 0` makes `m` nonzero in `F` (the derivative of `Dₘ`
 vanishes identically otherwise), the translations lie in `F` by the same comparison, and the third
 coefficient of `Dₘ` in the explicit formula (4.1) puts `λ₃²` and `λ₂²` in `F`; the parameter is
-`a = λ₂⁻²`. These comparisons use `m > n > 1`, `deg B = m` and the two derivatives; the
+`a = λ₂⁻²`. These comparisons use `m > n > 1`, the two derivatives and the degrees; the
 coprimality of `m`, `n`, which the source assumes throughout, does not enter, and in this the
 statement goes beyond the source. In a normal form of the images, `A` and `H` have degree `n`,
-and `G` has degree `m`, except in the first form with `P = 0`, which `G′ ≠ 0` excludes.
+and `G` and `B` have degree `m`, except in the first form with `P = 0`, which `G′ ≠ 0` excludes:
+linear maps and `φ` preserve degrees, `x^r P^n` and `x^r P(x^n)` have degree `r + n deg P = m`
+for `P ≠ 0`, and `Dₘ(x, a)` has degree `m`.
 Irreducibility: weight `x` by `m` and `y` by `n`; the top-weight part `a yᵐ − b xⁿ` of any
 factor would have the form `aᵢ y^μ + ⋯ + bᵢ x^ν` with `μ n = ν m`, `0 < μ < m`, impossible for
 coprime `m`, `n`.
@@ -447,8 +449,8 @@ coprime `m`, `n`.
 - `Dₘ(Dₙ(x, a), aⁿ) = Dₙ(Dₘ(x, a), aᵐ)` for `m, n ≤ 6` and `a ∈ {2, −3/2}`.
 - Descent at degrees that are not coprime: over `ℚ`, `((x² + 1)², x², x², x⁴ + 1)` is the first
   normal form with `m = 4`, `n = 2`, `r = 0`, `P = x² + 1`, both composites being `(x⁴ + 1)²`;
-  it satisfies the hypotheses `m > n > 1`, `deg B = 4`, `G′ ≠ 0`, `H′ ≠ 0` of
-  `isRittSolution_of_map`, with `gcd(m, n) = 2`.
+  it satisfies the hypotheses `m > n > 1`, `G′ ≠ 0`, `H′ ≠ 0` of `isRittSolution_of_map`, with
+  `gcd(m, n) = 2`.
 - Negative control: for `G = H = x²` the degrees are not coprime and
   `G(y) − H(x) = (y − x)(y + x)` is reducible.
 
@@ -635,8 +637,9 @@ its forms), and its second form reads `±Tₘ` and `±Tₙ`, without a sign cond
 do not commute). The roadmap assumes `deg f, deg g ≥ 2` and adds `σ^(n−1) = τ^(m−1)`, with which
 the three forms commute and the statement is an equivalence.
 
-*Proof route.* The route differs from the sources, which state the theorem without proof
-(Prasolov, p. 103; Rivlin, p. 197). It is the algebraic argument of the prior formalization. The
+*Proof route.* The route differs from the sources, which state the theorem without proof and
+attribute it to Ritt, Rivlin also to Julia (Prasolov, p. 103; Rivlin, p. 197). It is the
+algebraic argument of the prior formalization. The
 normal forms commute: `R(εx) = ε R(x)` when `ε^q = 1`, iterates of `R` commute,
 `Tₘ ∘ (τ Tₙ) = τ^m Tₘₙ` for `τ = ±1` (`Polynomial.Chebyshev.T_mul` with parity), and
 `x^m ∘ ε x^n = ε^m x^(mn)`. For the converse over `K`:
@@ -1091,15 +1094,16 @@ Seven statements of Suggested.lean are proved there from Mathlib and are API, no
   powers move one root to every root); the prime-degree case (with the hypothesis, which 7.3
   supplies, that an element fixing two roots fixes every root); Ritt's classification (the two
   directions as separate theorems); the theorems of 7.3 (for actions on `ZMod n` containing the
-  translation); and normalization (for monic `f`). It has in another form: the
+  translation); normalization (for monic `f`); and descent (with the hypothesis `deg B = m`,
+  which follows from the others, 5.1). It has in another form: the
   characteristic-`2` identity (for separable `S` of positive degree, which is equivalent to the
   hypotheses of 4.3, and with the further conclusion `λ ≠ 0`); and two critical values (for
   `char F = 0` or `char F > n`, without the hypothesis that `f` is monic and with a leading
   constant `α ≠ 0` in the conclusion, the simple root being unique and the multiple roots having
   one multiplicity). It has with the hypotheses and conclusions stated here, among others,
   membership (2.1), Engstrom's theorem (3.1), the Pell equation over every field with `2 ≠ 0`
-  (4.3), descent, Ritt's second theorem and its sharpness (5.1, 5.2), and correctness of the
-  procedure (8.2).
+  (4.3), sufficiency, Ritt's second theorem and its sharpness (5.1, 5.2), and correctness of
+  the procedure (8.2).
   - POLY/Composition/Basic.lean: Indecomposable, compList, IsCompleteDecomposition,
     natDegree_compList, comp_right_cancel, compList_append, exists_isCompleteDecomposition and
     one direction of linear invariance (1.1).
@@ -1142,7 +1146,7 @@ Seven statements of Suggested.lean are proved there from Mathlib and are API, no
 - J. von zur Gathen and J. Gerhard, *Modern Computer Algebra*, 3rd ed., Cambridge University
   Press, 2013. Used: §20.1, p. 576 (attribution to Kozen and Landau); Exercise 20.3 and
   Algorithm 20.4, pp. 581–582.
-- R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Cambridge University Press, 1996. Used:
+- R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Cambridge University Press, 1997. Used:
   (7.6) and (7.7), p. 355.
 - V. V. Prasolov, *Polynomials*, Springer, 2004. Used: Theorem 3.4.2 with its Corollary and
   Theorem 3.4.3, p. 102; Theorem 3.4.4, p. 103.
