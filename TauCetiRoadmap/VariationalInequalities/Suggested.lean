@@ -8,9 +8,10 @@ theorems against the pinned Mathlib, each with `sorry`, together with the defini
 all with real bodies; every headline is statable at the pins. The headlines are Minty's lemma
 (1.1), the projection iteration for strongly monotone Lipschitz operators (2.1), the
 Lions–Stampacchia theorem (2.2), existence under a compact sublevel condition with
-Hartman–Stampacchia as its compact case (3.1), unique solvability of strongly monotone problems
-in finite dimension (3.2), complementarity on cones (4.1, 4.2) and Rosen's theorems on concave
-games (5.1–5.3).
+Hartman–Stampacchia as its compact case (3.1), existence for monotone hemicontinuous operators on
+bounded closed convex sets of a Hilbert space (3.2), unique solvability of hemicontinuous strongly
+monotone problems on closed convex sets of a Hilbert space (3.3), complementarity on cones
+(4.1, 4.2) and Rosen's theorems on concave games (5.1–5.3).
 
 `IsMonotoneSet` is copied verbatim from ConvexAnalysisAndDuality 4.4, `convexProjection` from
 FirstOrderOptimization 3.1 and `IsPureNashEquilibrium` from KakutaniFixedPointAndContinuousGames
@@ -118,13 +119,14 @@ section Hilbert
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
 /-- 2.1 **The projection iteration.** Let `K` be nonempty, closed and convex, `F` strongly
-monotone on `K` with modulus `α > 0` and `L`-Lipschitz on `K`, and `0 < γ` with `γ L² < 2α`.
+monotone on `K` with modulus `α` and `L`-Lipschitz on `K`, and `0 < γ` with `γ L² < 2α` (which
+forces `α > 0`).
 Let `T x = convexProjection K (x - γ F x)`. Then the solutions of the variational inequality are
 exactly the fixed points of `T`; `T` is a contraction of `K` with factor
 `q = √(1 - 2γα + γ²L²) < 1`; the variational inequality has exactly one solution `x⋆`; and
 `‖Tⁿ x₀ - x⋆‖ ≤ qⁿ ‖x₀ - x⋆‖` for every `x₀ ∈ K`. -/
 theorem projectionIteration {K : Set E} (hne : K.Nonempty) (hcl : IsClosed K)
-    (hcv : Convex ℝ K) {F : E → E} {α γ : ℝ} {L : ℝ≥0} (hα : 0 < α)
+    (hcv : Convex ℝ K) {F : E → E} {α γ : ℝ} {L : ℝ≥0}
     (hF : IsStronglyMonotoneOnWith α K F) (hL : LipschitzOnWith L F K) (hγ : 0 < γ)
     (hγL : γ * (L : ℝ) ^ 2 < 2 * α) :
     (∀ x, x ∈ viSolutionSet K F ↔ x ∈ K ∧ convexProjection K (x - γ • F x) = x) ∧
@@ -165,11 +167,20 @@ theorem nonempty_viSolutionSet_of_isCompact_sublevel {K : Set E} (hcl : IsClosed
     (hcpt : IsCompact {y | y ∈ K ∧ ⟪F y, y - x₀⟫ ≤ 0}) : (viSolutionSet K F).Nonempty := by
   sorry
 
-/-- 3.2 In finite dimension, a continuous operator that is strongly monotone with modulus
+/-- 3.2 **Existence on bounded sets.** In a Hilbert space, an operator with monotone graph over a
+nonempty, bounded, closed and convex `K` that is hemicontinuous on `K` has a solution of its
+variational inequality. -/
+theorem nonempty_viSolutionSet_of_isBounded [CompleteSpace E] {K : Set E} (hne : K.Nonempty)
+    (hcl : IsClosed K) (hcv : Convex ℝ K) (hbdd : Bornology.IsBounded K) {F : E → E}
+    (hmono : IsMonotoneSet (innerₗ E) (K.graphOn F)) (hF : IsHemicontinuousOn K F) :
+    (viSolutionSet K F).Nonempty := by
+  sorry
+
+/-- 3.3 In a Hilbert space, an operator that is hemicontinuous and strongly monotone with modulus
 `α > 0` on a nonempty closed convex set has exactly one solution of its variational inequality. -/
-theorem existsUnique_mem_viSolutionSet_of_stronglyMonotone [FiniteDimensional ℝ E] {K : Set E}
-    (hne : K.Nonempty) (hcl : IsClosed K) (hcv : Convex ℝ K) {F : E → E} (hF : ContinuousOn F K)
-    {α : ℝ} (hα : 0 < α) (hmono : IsStronglyMonotoneOnWith α K F) :
+theorem existsUnique_mem_viSolutionSet_of_stronglyMonotone [CompleteSpace E] {K : Set E}
+    (hne : K.Nonempty) (hcl : IsClosed K) (hcv : Convex ℝ K) {F : E → E}
+    (hF : IsHemicontinuousOn K F) {α : ℝ} (hα : 0 < α) (hmono : IsStronglyMonotoneOnWith α K F) :
     ∃! x, x ∈ viSolutionSet K F := by
   sorry
 
@@ -231,9 +242,9 @@ own strategy, the others fixed at `s`, and let `r i > 0`. Then `s` is a pure Nas
 exactly when `s` lies in the product of the `S i` and `∑ i, r i ⟪g s i, t i - s i⟫ ≤ 0` for every
 profile `t` in it. -/
 theorem isPureNashEquilibrium_iff {S : ∀ i, Set (E i)} {u : ι → (∀ i, E i) → ℝ} {r : ι → ℝ}
-    {s : ∀ i, E i} (hr : ∀ i, 0 < r i)
-    (hconc : ∀ i, ConcaveOn ℝ (S i) fun t => u i (Function.update s i t))
-    (hdiff : ∀ i, DifferentiableAt ℝ (fun t => u i (Function.update s i t)) (s i)) :
+    {s : ∀ i, E i} (hwpos : ∀ i, 0 < r i)
+    (hcave : ∀ i, ConcaveOn ℝ (S i) fun t => u i (Function.update s i t))
+    (hgrad : ∀ i, DifferentiableAt ℝ (fun t => u i (Function.update s i t)) (s i)) :
     IsPureNashEquilibrium S u s ↔
       s ∈ Set.univ.pi S ∧
         ∀ t ∈ Set.univ.pi S, ∑ i, r i * ⟪pseudogradient u s i, t i - s i⟫ ≤ 0 := by
@@ -245,13 +256,13 @@ finite-dimensional spaces, the payoffs continuous on the product of the strategy
 profile of the product, and diagonally strictly concave for weights `r ≥ 0`. Then there is
 exactly one pure Nash equilibrium. -/
 theorem existsUnique_isPureNashEquilibrium [∀ i, FiniteDimensional ℝ (E i)]
-    {S : ∀ i, Set (E i)} {u : ι → (∀ i, E i) → ℝ} {r : ι → ℝ} (hS : ∀ i, IsCompact (S i))
-    (hne : ∀ i, (S i).Nonempty)
-    (hu : ∀ i, ContinuousOn (u i) (Set.univ.pi S))
-    (hconc : ∀ i, ∀ s ∈ Set.univ.pi S, ConcaveOn ℝ (S i) fun t => u i (Function.update s i t))
-    (hdiff : ∀ i, ∀ s ∈ Set.univ.pi S,
+    {S : ∀ i, Set (E i)} {u : ι → (∀ i, E i) → ℝ} {r : ι → ℝ}
+    (hSne : ∀ i, (S i).Nonempty) (hScpt : ∀ i, IsCompact (S i))
+    (hucont : ∀ i, ContinuousOn (u i) (Set.univ.pi S))
+    (hcave : ∀ i, ∀ s ∈ Set.univ.pi S, ConcaveOn ℝ (S i) fun t => u i (Function.update s i t))
+    (hgrad : ∀ i, ∀ s ∈ Set.univ.pi S,
       DifferentiableAt ℝ (fun t => u i (Function.update s i t)) (s i))
-    (hr : ∀ i, 0 ≤ r i) (hdsc : IsDiagonallyStrictlyConcaveOn S u r) :
+    (hwnn : ∀ i, 0 ≤ r i) (hrosen : IsDiagonallyStrictlyConcaveOn S u r) :
     ∃! s, IsPureNashEquilibrium S u s := by
   sorry
 

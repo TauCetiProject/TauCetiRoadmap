@@ -13,16 +13,17 @@ The headline theorems are these.
   `x` solves the inequality exactly when `⟪F y, y - x⟫ ≥ 0` for every `y ∈ K`. Hence the solution
   set is closed and convex when `K` is closed.
 - *The projection method.* Let `K` be nonempty, closed and convex in a Hilbert space, `F` strongly
-  monotone with modulus `α > 0` and `L`-Lipschitz on `K`, and `0 < γ` with `γ L² < 2α`. The map
-  `x ↦ P_K (x - γ F x)` contracts `K` with factor `√(1 - 2γα + γ²L²)`; its unique fixed point is
-  the unique solution, and the iterates converge to it geometrically.
+  monotone with modulus `α` and `L`-Lipschitz on `K`, and `0 < γ` with `γ L² < 2α` (so `α > 0`).
+  The map `x ↦ P_K (x - γ F x)` contracts `K` with factor `√(1 - 2γα + γ²L²)`; its unique fixed
+  point is the unique solution, and the iterates converge to it geometrically.
 - *Lions–Stampacchia.* For a bounded bilinear form `a` with `a(u, u) ≥ α ‖u‖²` and a nonempty
   closed convex `K`, each bounded linear functional `ℓ` gives exactly one `u ∈ K` with
   `a(u, v - u) ≥ ℓ(v - u)` for `v ∈ K`, and `α ‖u₁ - u₂‖ ≤ ‖ℓ₁ - ℓ₂‖`.
 - *Existence.* If `F` is continuous on a closed convex `K` and some `x₀ ∈ K` makes the set
   `{y ∈ K | ⟪F y, y - x₀⟫ ≤ 0}` compact, a solution exists. For compact `K` this is the
-  Hartman–Stampacchia theorem. In finite dimension a continuous strongly monotone operator on a
-  nonempty closed convex set has exactly one solution, with no Lipschitz hypothesis.
+  Hartman–Stampacchia theorem. In a Hilbert space a monotone hemicontinuous operator on a
+  nonempty bounded closed convex set has a solution, and a hemicontinuous strongly monotone
+  operator on a nonempty closed convex set has exactly one, with no Lipschitz hypothesis.
 - *Rosen's theorems on concave games.* With payoffs concave in each player's own strategy, the
   Nash equilibria are the solutions of a variational inequality for the weighted pseudogradient.
   Under diagonal strict concavity on nonempty compact strategy sets in finite dimension there is
@@ -32,7 +33,8 @@ The headline theorems are these.
 The roadmap builds on FirstOrderOptimization §3.1 (the projection onto a closed convex set and
 its firm nonexpansiveness) and on KakutaniFixedPointAndContinuousGames (Fan's KKM lemma, §4.2, for
 existence, and the existence of pure Nash equilibria, §5.2). Its monotonicity is the monotone-set
-notion of ConvexAnalysisAndDuality §4.4, applied to the graph of `F` over `K`.
+notion of ConvexAnalysisAndDuality §4.4, applied to the graph of `F` over `K`. Existence on
+bounded sets uses Tau Ceti's weak compactness of bounded closed convex sets in reflexive spaces.
 
 Layer 1 proves Minty's lemma and the uniqueness and stability estimates. Layer 2 proves the
 projection method and the Lions–Stampacchia theorem in Hilbert spaces. Layer 3 proves existence.
@@ -61,8 +63,7 @@ for `x, y ∈ K` and every `w ∈ E` the function `t ↦ ⟪F (x + t (y - x)), w
 point of `K` when it exists, and `x` otherwise. On a nonempty closed convex subset of a Hilbert
 space the nearest point exists and is unique (Mathlib's `exists_norm_eq_iInf_of_complete_convex`
 and `norm_eq_iInf_iff_real_inner_le_zero`), and
-`P_K z = x ↔ x ∈ K ∧ ∀ y ∈ K, ⟪z - x, y - x⟫ ≤ 0`. Current Tau Ceti main has
-`TauCeti.metricProj` with the same value there; it is not at the pin. Lean's `Real.sqrt` is `0`
+`P_K z = x ↔ x ∈ K ∧ ∀ y ∈ K, ⟪z - x, y - x⟫ ≤ 0`. Lean's `Real.sqrt` is `0`
 on negative numbers; the radicand `1 - 2γα + γ²L²` of 2.1 is at least `(1 - γα)² ≥ 0` whenever
 `K` has two points, since then `α ≤ L`.
 
@@ -122,8 +123,7 @@ half-spaces (or `E` when `F y = 0`).
 If `F` is strictly monotone on `K`, the inequality has at most one solution:
 `subsingleton_viSolutionSet`. If `F` is strongly monotone on `K` with modulus `α`, and `x₁`,
 `x₂` solve the inequalities of `F - f₁` and `F - f₂` on `K`, then `α ‖x₁ - x₂‖ ≤ ‖f₁ - f₂‖`:
-`mul_norm_sub_le_of_mem_viSolutionSet`. (Proved here; the computation is that of [C], proof of
-Theorem 2.2.)
+`mul_norm_sub_le_of_mem_viSolutionSet`. (Proved here.)
 
 Route. Test the inequality at `x₁` with `y = x₂` and the one at `x₂` with `y = x₁`, and add:
 `⟪x₁ - x₂, F x₁ - F x₂⟫ ≤ ⟪x₁ - x₂, f₁ - f₂⟫`. With `f₁ = f₂` and `x₁ ≠ x₂` this contradicts strict
@@ -143,8 +143,7 @@ monotonicity. In general strong monotonicity and Cauchy–Schwarz give
 
 - On `K = E` the inequality says `F x = 0` (test `y = x ± w`); for `F` the gradient of a convex
   differentiable function on a closed convex `K`, its solutions are the minimizers over `K`
-  (VariationalMethods §2.1; current Tau Ceti main, not the pin, proves this as
-  `ConvexOn.isMinOn_iff_forall_apply_sub_nonneg`).
+  (VariationalMethods §2.1).
 
 ### Dependencies
 
@@ -157,15 +156,15 @@ Throughout, `E` is complete.
 
 ### 2.1 The projection method
 
-Let `K` be nonempty, closed and convex, `F` strongly monotone on `K` with modulus `α > 0` and
-`L`-Lipschitz on `K`, and `0 < γ` with `γ L² < 2α`. Put `T x = P_K (x - γ F x)` and
-`q = √(1 - 2γα + γ²L²)`. Then `x` solves the inequality exactly when `x ∈ K` and `T x = x`;
-`q < 1`; `‖T x - T y‖ ≤ q ‖x - y‖` for `x, y ∈ K`; there is exactly one solution `x⋆`; and
-`‖Tⁿ x₀ - x⋆‖ ≤ qⁿ ‖x₀ - x⋆‖` for `x₀ ∈ K` and `n ≥ 0`: `projectionIteration`. Source: [C],
-Theorem 2.2 and its proof, for `F` affine; the estimate uses only strong monotonicity and the
-Lipschitz bound on differences, so it applies to nonlinear `F`. The fixed-point characterization,
-the contraction at the step `α/L²` and unique solvability are also in the PaperLib file named in
-Scope; the rate is not.
+Let `K` be nonempty, closed and convex, `F` strongly monotone on `K` with modulus `α` and
+`L`-Lipschitz on `K`, and `0 < γ` with `γ L² < 2α`; these force `α > 0`, as `γ L² ≥ 0`. Put
+`T x = P_K (x - γ F x)` and `q = √(1 - 2γα + γ²L²)`. Then `x` solves the inequality exactly when
+`x ∈ K` and `T x = x`; `q < 1`; `‖T x - T y‖ ≤ q ‖x - y‖` for `x, y ∈ K`; there is exactly one
+solution `x⋆`; and `‖Tⁿ x₀ - x⋆‖ ≤ qⁿ ‖x₀ - x⋆‖` for `x₀ ∈ K` and `n ≥ 0`: `projectionIteration`.
+Source: [C], Theorem 2.2 and its proof, for `F` affine; the estimate uses only strong monotonicity
+and the Lipschitz bound on differences, so it applies to nonlinear `F`. The fixed-point
+characterization, the contraction at the step `α/L²` and unique solvability are also in the PaperLib
+file named in Scope; the rate is not.
 
 Route. By the characterization of `P_K` in Conventions with `z = x - γ F x`, `T x = x` with
 `x ∈ K` says `⟪-γ F x, y - x⟫ ≤ 0` for `y ∈ K`, which is the inequality since `γ > 0`. `P_K` is
@@ -188,7 +187,7 @@ rate follow from `‖Tⁿ x₀ - x⋆‖ = ‖T (Tⁿ⁻¹ x₀) - T x⋆‖` by
   at `γ = 2/5`, `q² = 1 - 8/5 + 4/5 = 1/5`. The solution is `(1, 0)`: `F (1, 0) = (-1, 0)` and
   `⟪(-1, 0), y - (1, 0)⟫ = 1 - y₁ ≥ 0` on `K`.
 
-*Needs:* nothing beyond the definitions and the suppliers.
+*Needs:* FirstOrderOptimization §3.1 (`convexProjection_firmlyNonexpansive`).
 
 ### 2.2 The Lions–Stampacchia theorem
 
@@ -232,7 +231,7 @@ FirstOrderOptimization §3.1 (`convexProjection`, copied, and
 
 ## Layer 3: existence
 
-`E` is again any real inner product space.
+`E` is again any real inner product space; 3.2 and 3.3 assume it complete.
 
 ### 3.1 Existence under a compact sublevel condition
 
@@ -256,27 +255,73 @@ no `G yⱼ`, then `x ∈ K` and `⟪F x, yⱼ - x⟫ < 0` for each `j`, and the 
 - The second Check of 1.1 is monotone and not continuous, and has no solution on the compact
   `[0, 1]`.
 
-*Needs:* nothing beyond the definitions and the suppliers.
+*Needs:* KakutaniFixedPointAndContinuousGames §4.2 (`fan_kkm`).
 
-### 3.2 Strongly monotone operators in finite dimension
+### 3.2 Monotone operators on bounded sets
 
-In finite dimension, if `K` is nonempty, closed and convex and `F` is continuous on `K` and
-strongly monotone on `K` with modulus `α > 0`, the inequality has exactly one solution:
-`existsUnique_mem_viSolutionSet_of_stronglyMonotone`. (Proved here.) No Lipschitz bound is assumed,
-so this is not a case of 2.1.
+Let `E` be complete, `K` nonempty, bounded, closed and convex, and `F` monotone and
+hemicontinuous on `K`. Then the inequality has a solution: `nonempty_viSolutionSet_of_isBounded`.
+(Proved here.)
 
-Route. Fix `x₀ ∈ K`. For `y ∈ K`,
-`⟪F y, y - x₀⟫ = ⟪F y - F x₀, y - x₀⟫ + ⟪F x₀, y - x₀⟫ ≥ α ‖y - x₀‖² - ‖F x₀‖ ‖y - x₀‖`, so the
-set of 3.1 lies in the ball of radius `‖F x₀‖ / α` about `x₀`. It is closed, so compact in
-finite dimension (`Metric.isCompact_of_isClosed_isBounded`), and 3.1 gives a solution.
-Uniqueness is 1.3: modulus `α > 0` makes `F` strictly monotone.
+Route. Step 1: for a finite `t ⊆ K` some `x ∈ K` has `⟪F y, y - x⟫ ≥ 0` for all `y ∈ t`. For
+empty `t` take any point of `K`. Otherwise let `X` be the convex hull of `t`, compact
+(`Set.Finite.isCompact_convexHull`) and contained in `K` (`convexHull_min`), and for `y ∈ X` let
+`G y = {x ∈ X | ⟪F y, y - x⟫ ≥ 0}`, a closed subset of `X`, hence compact. KKM covering: if
+`x = ∑ λⱼ yⱼ` is a convex combination of points `yⱼ` of `X` and `x` lay in no `G yⱼ`, then
+`x ∈ K` and monotonicity gives `⟪F x, yⱼ - x⟫ ≤ ⟪F yⱼ, yⱼ - x⟫ < 0` for each `j`, and the
+convex combination gives `⟪F x, x - x⟫ < 0`, which is false. Fan's lemma
+(KakutaniFixedPointAndContinuousGames §4.2, `fan_kkm`) gives a point of `X` in every `G y`.
+
+Step 2. An inner product space is uniformly convex (`InnerProductSpace.toUniformConvexSpace`), so
+the complete `E` is reflexive (`TauCeti.surjective_inclusionInDoubleDual_of_uniformConvexSpace`)
+and the image of `K` in the weak topology is compact
+(`TauCeti.isCompact_toWeakSpace_of_isClosed_of_convex_of_isBounded`). For `y ∈ K` the set
+`H y = {x | ⟪F y, y - x⟫ ≥ 0}` is closed and convex, so its image in the weak topology is closed
+(`Convex.toWeakSpace_closure`). By step 1, `K` meets every finite intersection of the `H y`, so
+`IsCompact.inter_iInter_nonempty` gives a point of `K` in every `H y`. It is a Minty solution,
+and by 1.1 it solves the inequality.
+
+**Checks.**
+
+- Completeness is needed. Let `E` be the space of finitely supported real sequences with
+  `⟪x, y⟫ = ∑ xᵢ yᵢ`, `φ x = ∑ 2⁻ⁱ⁻¹ xᵢ` (so `|φ x| ≤ ‖x‖`), `K = {x | φ x = 1, ‖x‖ ≤ 2}`,
+  which is nonempty, bounded, closed and convex, and `F x = x`. A solution `x` has
+  `‖x‖² ≤ ⟪x, z⟫` for `z = (4/3) (e₀ + e₁) ∈ K`, so `‖x‖ ≤ ‖z‖ = 4√2/3 < 2`. Then
+  `y = x ± s v` with `v = 2⁻ʲ⁻¹ eᵢ - 2⁻ⁱ⁻¹ eⱼ` lies in `K` for small `s > 0`, so `⟪x, v⟫ = 0`
+  and `2ⁱ⁺¹ xᵢ` does not depend on `i`; a finitely supported `x` then vanishes, against
+  `φ x = 1`. `F` is continuous and strongly monotone with modulus `1`.
+- `K = ℝ`, `F ≡ 1` (unbounded `K`): no solution. The second Check of 1.1 (`F` not
+  hemicontinuous on the bounded `[0, 1]`): no solution.
+
+*Needs:* 1.1; KakutaniFixedPointAndContinuousGames §4.2 (`fan_kkm`).
+
+### 3.3 Strongly monotone operators
+
+Let `E` be complete, `K` nonempty, closed and convex, and `F` hemicontinuous and strongly
+monotone on `K` with modulus `α > 0`. Then the inequality has exactly one solution:
+`existsUnique_mem_viSolutionSet_of_stronglyMonotone`. (Proved here.) No Lipschitz bound is
+assumed, so this is not a case of 2.1. A finite-dimensional space is complete
+(`FiniteDimensional.complete`) and an operator continuous on a convex `K` is hemicontinuous on
+it, so every continuous operator strongly monotone with modulus `α > 0` on a nonempty closed
+convex subset of a finite-dimensional space is a case.
+
+Route. Fix `x₀ ∈ K` and `R > ‖F x₀‖ / α`, and let `K_R = K ∩ closedBall x₀ R`, which is
+nonempty, bounded, closed and convex. `F` is monotone and hemicontinuous on `K_R`, so 3.2 gives a
+solution `x` of the inequality on `K_R`. Its test at `y = x₀` gives `⟪F x, x - x₀⟫ ≤ 0`, so
+`α ‖x - x₀‖² ≤ ⟪x - x₀, F x - F x₀⟫ ≤ -⟪F x₀, x - x₀⟫ ≤ ‖F x₀‖ ‖x - x₀‖` and
+`‖x - x₀‖ ≤ ‖F x₀‖ / α < R`. For `y ∈ K` and `t ∈ (0, 1]` with
+`t ‖y - x‖ ≤ R - ‖x - x₀‖`, the point `x + t (y - x)` lies in `K_R`, so `t ⟪F x, y - x⟫ ≥ 0`;
+hence `x` solves the inequality on `K`. Uniqueness is 1.3: modulus `α > 0` makes `F` strictly
+monotone.
 
 **Checks.**
 
 - `α = 0` fails: `F ≡ 1` on `ℝ` is monotone and has no solution.
 - `K = [0, ∞)`, `F x = 2 x - 1`: the unique solution is `1/2`.
+- `K = ℝ`, `F x = x³ + x - 2` (modulus `1`, not Lipschitz on `ℝ`): the unique solution is `1`.
+- Completeness is needed: the first Check of 3.2 has no solution.
 
-*Needs:* 1.3, 3.1.
+*Needs:* 1.3, 3.2.
 
 ### Examples
 
@@ -285,8 +330,12 @@ Uniqueness is 1.3: modulus `α > 0` makes `F` strictly monotone.
 
 ### Dependencies
 
-KakutaniFixedPointAndContinuousGames §4.2 (`fan_kkm`); Mathlib
-`ContinuousOn.preimage_isClosed_of_isClosed`, `Metric.isCompact_of_isClosed_isBounded`.
+KakutaniFixedPointAndContinuousGames §4.2 (`fan_kkm`); Tau Ceti
+`TauCeti.surjective_inclusionInDoubleDual_of_uniformConvexSpace`,
+`TauCeti.isCompact_toWeakSpace_of_isClosed_of_convex_of_isBounded`; Mathlib
+`ContinuousOn.preimage_isClosed_of_isClosed`, `Set.Finite.isCompact_convexHull`, `convexHull_min`,
+`InnerProductSpace.toUniformConvexSpace`, `Convex.toWeakSpace_closure`,
+`IsCompact.inter_iInter_nonempty`, `FiniteDimensional.complete`.
 
 ## Layer 4: complementarity
 
@@ -315,8 +364,9 @@ continuous and positive on the unit sphere, which is compact, so it has a minimu
 (`IsCompact.exists_isMinOn`; for empty `ι` take `α = 1`); by homogeneity `F x = M x + q` is
 strongly monotone with modulus `α`. The orthant `{x | 0 ≤ x}` is a pointed convex cone, closed
 and nonempty, and `0 ≤ w` exactly when `⟪y, w⟫ ≥ 0` for all `0 ≤ y` (test the basis vectors).
-3.2 gives exactly one solution of the inequality and 4.1 identifies the solutions with those of
-the complementarity problem.
+`EuclideanSpace ℝ ι` is complete and the continuous `F` is hemicontinuous on the orthant, so 3.3
+gives exactly one solution of the inequality, and 4.1 identifies the solutions with those of the
+complementarity problem.
 
 **Checks.**
 
@@ -327,7 +377,7 @@ the complementarity problem.
   with `x₁ + x₂ = 1`, for which `M x + q = 0`, among them `(1, 0)` and `(0, 1)`; here
   `xᵀ M x = 0` at `x = (1, -1)`. `M = 0`, `q = 0` is solved by every `x ≥ 0`.
 
-*Needs:* 3.2, 4.1.
+*Needs:* 3.3, 4.1.
 
 ### Examples
 
@@ -394,7 +444,8 @@ if `s ≠ t` are equilibria, the first half of the route of 5.1 gives `⟪g s i,
 `a ∈ [-1, 1]` is an equilibrium, and the form vanishes at `d = (1, 1)`. At `c = 2` the
 equilibria are `(-1, -1)`, `(0, 0)` and `(1, 1)`.
 
-*Needs:* 5.1 (its first half).
+*Needs:* 5.1 (its first half); KakutaniFixedPointAndContinuousGames §5.2
+(`exists_isPureNashEquilibrium`).
 
 ### 5.3 Rosen's sufficient condition
 
@@ -433,9 +484,10 @@ KakutaniFixedPointAndContinuousGames §5.1 (`IsPureNashEquilibrium`, copied) and
 
 Owned here: Minty's lemma and the closedness and convexity of the solution set (1.1, 1.2),
 uniqueness and the Lipschitz dependence on data (1.3), the projection method (2.1), the
-Lions–Stampacchia theorem (2.2), existence under a compact sublevel condition and in finite
-dimension under strong monotonicity (3.1, 3.2), complementarity on cones and positive definite
-linear complementarity (4.1, 4.2), and Rosen's theorems on concave games (5.1–5.3).
+Lions–Stampacchia theorem (2.2), existence under a compact sublevel condition (3.1), for monotone
+hemicontinuous operators on bounded sets of a Hilbert space (3.2) and, with uniqueness, for
+strongly monotone ones (3.3), complementarity on cones and positive definite linear
+complementarity (4.1, 4.2), and Rosen's theorems on concave games (5.1–5.3).
 
 The projection onto a closed convex set and its firm nonexpansiveness are
 FirstOrderOptimization §3.1's; its characterization of the projection by an inequality is a
@@ -456,10 +508,7 @@ The Hartman–Stampacchia theorem for compact `K` is not a separate target: it i
 of 3.1, and also follows in three steps from Ky Fan's minimax inequality
 (KakutaniFixedPointAndContinuousGames §4.3) with `f x y = ⟪F y, y - x⟫`.
 
-Not treated: existence for monotone hemicontinuous operators on closed convex sets of an
-infinite-dimensional Hilbert space without compactness (it needs the KKM lemma in the weak
-topology, which no supplier states), so 3.2 is stated in finite dimension; equilibria of games
-with coupled constraints and Rosen's normalized equilibria;
+Not treated: equilibria of games with coupled constraints and Rosen's normalized equilibria;
 the existence theorem for P-matrix linear complementarity problems; quasi-variational
 inequalities; variational inequalities in reflexive Banach spaces and pseudomonotone operators;
 error bounds and sensitivity of solutions.
@@ -479,8 +528,14 @@ dimension) and uniqueness under strict monotonicity
 `PaperLib/Optimization/GameTheory/CoerciveInequality.lean`: an a priori bound
 `‖x - u₀‖ ≤ ‖F u₀‖ / α` for solutions of strongly monotone problems
 (`norm_sub_le_div_of_isVariationalInequalitySol_of_stronglyMonotone`, the bound used in the route
-of 3.2) and unique solvability of continuous strongly monotone problems in finite dimension
-(`existsUnique_isVariationalInequalitySol_of_continuousOn_stronglyMonotone`, 3.2). In
+of 3.3) and unique solvability of continuous strongly monotone problems in finite dimension
+(`existsUnique_isVariationalInequalitySol_of_continuousOn_stronglyMonotone`, the
+finite-dimensional case of 3.3). In `PaperLib/Analysis/Variational/BrowderMinty.lean`, for
+operators `A : E → StrongDual ℝ E` on reflexive spaces: existence for hemicontinuous monotone `A`
+on bounded closed convex sets (`exists_isDualVariationalInequalitySol_of_isBounded`, which gives
+3.2 through the Riesz map) and unique solvability under strict monotonicity and coercivity
+(`existsUnique_isDualVariationalInequalitySol_of_isDualCoerciveOn`, which with
+`IsStronglyMonotoneDualOn.isDualCoerciveOn` gives 3.3). In
 `PaperLib/Analysis/Variational/BilinearVariationalInequality.lean`: the Lions–Stampacchia theorem
 (`existsUnique_isBilinVISolution_of_isCoercive`, `norm_sub_le_of_isBilinVISolution`, 2.2). In
 `PaperLib/Optimization/Complementarity/Basic.lean`: the nonlinear complementarity problem as a
@@ -507,7 +562,7 @@ sets of any real inner product space (`exists_isVISolution_of_isCompact`, the co
 3.1), existence in finite dimension when `{x ∈ K | ⟪F x, x - x₀⟫ < 0}` is bounded
 (`exists_isVISolution_of_continuousOn_of_coercive`), unique solvability for strongly monotone
 hemicontinuous operators on closed convex sets of a Hilbert space
-(`existsUnique_isVISolution_of_stronglyMonotoneOn`, which contains 3.2) and Stampacchia's
+(`existsUnique_isVISolution_of_stronglyMonotoneOn`, which contains 3.3) and Stampacchia's
 theorem (`existsUnique_le_of_isCoercive`, 2.2 without the bound); its `IsVISolution` and
 `IsMintySolution` are our two solution sets written as predicates. Bridgekat's `numlib-auto`
 (commit `87ffbfaf`, Apache-2.0), in `Numlib/Analysis/Variational/Inequality/`, proves Minty's
@@ -526,8 +581,8 @@ strict monotonicity (`subsingleton_setOf_isVariationalInequalitySolution_of_stri
 (`compact_nonempty_setOf_isVariationalInequalitySolution_of_isBounded_radial_nonpos`,
 `Coercivity.lean`, 3.1 in finite dimension), unique solvability for continuous power-monotone
 operators in finite dimension (`existsUnique_isVariationalInequalitySolution_of_isPowerMonotoneOn`,
-`PowerMonotonicity.lean`, which contains 3.2), the P-matrix characterization of unique
-solvability of linear complementarity problems
+`PowerMonotonicity.lean`, which contains the finite-dimensional case of 3.3), the P-matrix
+characterization of unique solvability of linear complementarity problems
 (`hasPositivePrincipalMinors_iff_existsUnique_linear`, `Complementarity/PMatrixSolvability.lean`,
 which gives 4.2) and equilibria as solutions (`isEquilibrium_iff_isVariationalInequalitySolution`,
 `NashEquilibrium.lean`); its
@@ -537,23 +592,28 @@ facebookresearch's `atlas-lean` (commit `9b10bd32`), in
 coercive bilinear form (`exists_unique_stampacchia_bilinear`, 2.2 without the bound).
 bjbraams's `lean-CKMA` (commit `830a6508`, Apache-2.0) proves existence for hemicontinuous
 monotone maps on bounded closed convex sets of reflexive spaces
-(`exists_solution_variationalInequality`, `CKMA/Analysis/Nonlinear/Monotone/Variational.lean`),
-with Minty's lemma as a private lemma there. No declaration was copied from any of them.
+(`exists_solution_variationalInequality`, `CKMA/Analysis/Nonlinear/Monotone/Variational.lean`,
+which gives 3.2), with Minty's lemma as a private lemma there. No declaration was copied from
+any of them. Tau Ceti at commit `9704c2d8`, after the pin, has `TauCeti.metricProj` and
+`TauCeti.metricProj_eq_iff`, which agree with `convexProjection` and its characterization on
+nonempty closed convex sets, and `ConvexOn.isMinOn_iff_forall_apply_sub_nonneg`, the minimizer
+characterization in the Examples of Layer 1.
 
 **Relation to PaperLib.** Solutions form the set `viSolutionSet K F`, where PaperLib has the
-predicate `IsVariationalInequalitySol K F x`, and the Lions–Stampacchia inequality is written
-with the functional `a u - ℓ`. Monotonicity here is ConvexAnalysisAndDuality's monotone-set notion on
-the graph of `F` over `K`, so that it agrees with the monotone sets of that roadmap and of
-DescentSplittingAndPathFollowingMethods; PaperLib has its own `IsMonotoneOperatorOn`. Minty's
-lemma assumes hemicontinuity where PaperLib assumes `ContinuousOn`. The projection is the total
-function `convexProjection` of FirstOrderOptimization, which agrees with Tau Ceti main's
-`TauCeti.metricProj` on nonempty closed convex sets; PaperLib's `hilbertProjection` takes the
-nonemptiness, completeness and convexity proofs as arguments. Lipschitz bounds are Mathlib's
-`LipschitzOnWith` with `L : ℝ≥0`, and 2.1 allows every step `γ` with `γ L² < 2α` instead of the
-single step `α/L²`. Strategy profiles are plain dependent functions `∀ i, E i`, as in
-KakutaniFixedPointAndContinuousGames, with the weights written into the sum; PaperLib works on
-`PiLp 2 E` and folds the weights into a weighted pseudogradient. The bilinear form is a bare
-continuous bilinear map with an explicit coercivity constant, not a packaged structure.
+predicate `IsVariationalInequalitySol K F x`, and the Lions–Stampacchia inequality is written with
+the functional `a u - ℓ`. Monotonicity here is ConvexAnalysisAndDuality's monotone-set notion on the
+graph of `F` over `K`, so that it agrees with the monotone sets of that roadmap and of
+DescentSplittingAndPathFollowingMethods; PaperLib has its own `IsMonotoneOperatorOn`. Minty's lemma
+assumes hemicontinuity where PaperLib's inner-product file assumes `ContinuousOn`; 3.2 and 3.3 are
+stated for operators `E → E` on a Hilbert space, where PaperLib's `BrowderMinty.lean` has operators
+`E → StrongDual ℝ E` on reflexive spaces. The projection is the total function `convexProjection` of
+FirstOrderOptimization; PaperLib's `hilbertProjection` takes the nonemptiness, completeness and
+convexity proofs as arguments. Lipschitz bounds are Mathlib's `LipschitzOnWith` with `L : ℝ≥0`, and
+2.1 allows every step `γ` with `γ L² < 2α` instead of the single step `α/L²`. Strategy profiles are
+plain dependent functions `∀ i, E i`, as in KakutaniFixedPointAndContinuousGames, with the weights
+written into the sum; PaperLib works on `PiLp 2 E` and folds the weights into a weighted
+pseudogradient. The bilinear form is a bare continuous bilinear map with an explicit coercivity
+constant, not a packaged structure.
 
 ## Exact supplier contracts
 
@@ -571,8 +631,11 @@ Pins: Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, Tau Ceti
   `InnerProductSpace.toDual` (`Mathlib/Analysis/InnerProductSpace/Dual.lean`) (2.2);
   `IsCoercive.continuousLinearEquivOfBilin`
   (`Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean`) (2.2, Check).
-- `ContinuousOn.preimage_isClosed_of_isClosed`, `Metric.isCompact_of_isClosed_isBounded`,
-  `IsCompact.exists_isMinOn` (3.1, 3.2, 4.2).
+- `ContinuousOn.preimage_isClosed_of_isClosed` (3.1), `IsCompact.exists_isMinOn` (4.2).
+- `Set.Finite.isCompact_convexHull`, `convexHull_min`, `IsCompact.inter_iInter_nonempty`
+  (`Mathlib/Topology/Compactness/Compact.lean`), `InnerProductSpace.toUniformConvexSpace`
+  (`Mathlib/Analysis/InnerProductSpace/Convex.lean`), `Convex.toWeakSpace_closure`
+  (`Mathlib/Analysis/LocallyConvex/WeakSpace.lean`) (3.2); `FiniteDimensional.complete` (3.3).
 - `PointedCone`, `EuclideanSpace.inner_eq_star_dotProduct`, `Matrix.mulVec`,
   `dotProduct` (4.1, 4.2).
 - `gradient`, `ConcaveOn.quasiconcaveOn`, `IsLocalMaxOn.hasFDerivWithinAt_nonpos`,
@@ -581,9 +644,12 @@ Pins: Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, Tau Ceti
 
 ### From Tau Ceti
 
-Nothing at the pin is used. Current Tau Ceti main has `TauCeti.metricProj` and `metricProj_eq_iff`
-(`TauCeti/Analysis/InnerProductSpace/Projection/MetricProj.lean`), which agree with
-`convexProjection` on nonempty closed convex sets.
+- `TauCeti.surjective_inclusionInDoubleDual_of_uniformConvexSpace`
+  (`TauCeti/Analysis/Convex/Uniform/Basic.lean`): a complete uniformly convex normed space is
+  reflexive (3.2).
+- `TauCeti.isCompact_toWeakSpace_of_isClosed_of_convex_of_isBounded`
+  (`TauCeti/Analysis/Normed/Module/Dual/Reflexive/WeakCompact.lean`): in a reflexive space a
+  closed, convex, bounded set is compact in the weak topology (3.2).
 
 ### From TauCetiRoadmap.FirstOrderOptimization
 
