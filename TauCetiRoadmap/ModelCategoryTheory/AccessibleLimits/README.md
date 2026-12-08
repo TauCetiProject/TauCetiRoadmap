@@ -26,8 +26,8 @@ It builds on Mathlib's accessible and locally presentable categories.
   accessible pointed endofunctor or monad, is accessible (§5.2).
 - The preimage of an accessible, accessibly embedded full subcategory under an accessible functor is
   accessible and accessibly embedded (§6.2).
-- A locally presentable category is complete, and a functor between locally presentable categories is a
-  left adjoint exactly when it preserves colimits (§7.1).
+- A locally presentable category is complete, and a functor from a locally presentable category to a
+  locally small one is a left adjoint exactly when it preserves colimits (§7.1).
 
 ## How to read the build
 
@@ -102,7 +102,8 @@ over `S` is cofinal in its canonical diagram over all κ-presentable objects.
 λ-accessible functor preserves κ-filtered colimits and colimits of λ-indexed chains.
 
 *Proof route.* A κ-filtered category is λ-filtered; the ordinal `λ` is a λ-directed poset because `λ` is
-regular, so a λ-indexed chain is a λ-filtered diagram. (Pos, proof of Cor. 9.2, p. 28.)
+regular, so a λ-indexed chain is a λ-filtered diagram. (Implicit in Pos, the deduction of Cor. 9.2
+from Thm 9.1, p. 28.)
 
 *Needs:* Mathlib `IsCardinalFiltered`, `isCardinalFiltered_preorder`.
 
@@ -407,17 +408,19 @@ complete categories are complete.
 *Needs:* Mathlib `IsCardinalLocallyPresentable.iff_exists_isStrongGenerator`, `Presentable/Dense.lean`,
 `hasLimits_of_reflective`.
 
-**7.1.2.** Prove: a functor between locally presentable categories is a left adjoint exactly when it
-preserves small colimits; it is a right adjoint exactly when it is accessible and preserves small limits;
-a right adjoint between locally presentable categories is accessible. (AR, Thm 1.66.)
+**7.1.2.** Prove: a functor from a locally presentable category to a locally small category is a left
+adjoint exactly when it preserves small colimits; a functor between locally presentable categories is a
+right adjoint exactly when it is accessible and preserves small limits; a right adjoint between locally
+presentable categories is accessible. (AR, Thm 1.66.)
 
 *Proof route.* For the right adjoint, Mathlib's solution-set condition for accessible functors and the
 general adjoint functor theorem, with §7.1.1. For the left adjoint, let `F : C ⥤ D` preserve colimits
 and let `A` be the small dense subcategory of κ-presentable objects of `C`. For `d` in `D` let `c_d` be
 the colimit in `C` of the small diagram of pairs `(a, F a ⟶ d)` with `a` in `A`; since `F` preserves
 it there is a map `F c_d ⟶ d`, and every `F c ⟶ d` factors through it because `c` is the colimit of
-its canonical diagram over `A`. This is the solution-set condition for `F.op`, and the general adjoint
-functor theorem applies to `F.op` because `Cᵒᵖ` is complete; `Adjunction.unop` returns the adjunction.
+its canonical diagram over `A`. Of `D` this uses only that it is locally small, so that the diagram
+is small. This is the solution-set condition for `F.op`, and the general adjoint functor theorem
+applies to `F.op` because `Cᵒᵖ` is complete; `Adjunction.unop` returns the adjunction.
 
 *Needs:* §7.1.1; Mathlib `SolutionSetCondition.lean`,
 `isRightAdjoint_of_preservesLimits_of_solutionSetCondition`, `Presentable/Dense.lean`, `Adjunction.unop`,
@@ -445,13 +448,15 @@ reflective in a cocomplete category, hence cocomplete.
   needs cocompleteness.
 - The inclusion of abelian groups into groups preserves limits and filtered colimits, so §7.1.2 gives it a
   left adjoint, the abelianization. The contravariant power set functor from sets to the opposite of the
-  category of sets preserves colimits and is a left adjoint, although its target is not locally
-  presentable; §7.1.2 does not apply to it.
+  category of sets preserves colimits and is a left adjoint; its target is locally small but not locally
+  presentable, which is why the left-adjoint half of §7.1.2 asks only for a locally small target.
 
 ### Examples
 
-- The category of small categories is the category of algebras for a finitary monad on graphs; by §5.2.2
-  it is locally ℵ₁-presentable with ℵ₁-presentable objects the countable categories.
+- The category of small categories is the category of algebras for a finitary monad on graphs. By §5.2.2
+  it is ℵ₁-accessible with ℵ₁-presentable objects the countable categories; it is complete because
+  the forgetful functor to graphs creates limits (§5.1.3), hence cocomplete by §7.1.3, hence locally
+  ℵ₁-presentable.
 
 ### Dependencies
 
@@ -460,9 +465,10 @@ Mathlib.
 ## Downstream consumers
 
 Part WeakFactorizationSystems uses §3.2.2, §5.1.2, §5.1.3, §6.1.1, §7.1.1, §7.1.2 and §7.1.3. Part
-ModelCategories uses §3.2.1, §5.2.1, §5.2.2, §6.2.1, §7.1.1, §7.1.3 and §7.1.4. Part
+ModelCategories uses §3.2.1, §5.2.1, §5.2.2, §6.2.1, §6.2.2, §7.1.1, §7.1.3 and §7.1.4. Part
 CylinderModelStructures uses §7.1.2; Part MonoidalModelCategories uses §5.2.2; Part
-EnrichedHomotopyTheory uses §5.2.2 and §6.2.1; Part BousfieldLocalization uses §6.2.1.
+EnrichedHomotopyTheory uses §5.2.2 and §6.2.1; Part BousfieldLocalization uses §6.2.1. The roadmap
+EnrichedCategories uses §5.2.2.
 
 ## Scope and ownership
 
