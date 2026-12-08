@@ -4,15 +4,14 @@
 Hill numbers of ecology are each determined, up to a constant factor or exactly, by a short list
 of algebraic properties together with at most a mild regularity condition. This roadmap proves
 those uniqueness theorems for probability distributions on finite sets, together with the
-functional equations they rest on; statements and routes are those of Leinster's *Entropy and
-Diversity*.
+functional equations they rest on.
 
 Headline theorems:
 
-- **Faddeev's theorem, chain-rule form.** A sequence of functions `I` on the simplices that is
+- **Faddeev's theorem, chain-rule form.** A sequence of functions `I` on the simplices is
   continuous on each simplex and satisfies the chain rule
-  `I(w ∘ (p¹, …, pⁿ)) = I(w) + ∑ wᵢ I(pⁱ)` is a constant multiple of Shannon entropy. No symmetry
-  is assumed.
+  `I(w ∘ (p¹, …, pⁿ)) = I(w) + ∑ wᵢ I(pⁱ)` exactly when it is a constant multiple of Shannon
+  entropy. No symmetry is assumed.
 - **Information loss (Baez, Fritz and Leinster).** A real function `K` on measure-preserving maps
   between finite probability spaces that vanishes on isomorphisms, is additive under composition,
   satisfies `K(λf ⊔ (1 − λ)f′) = λK(f) + (1 − λ)K(f′)` for `λ ∈ [0, 1]` and is continuous in the
@@ -28,14 +27,17 @@ Headline theorems:
 
 Shannon entropy and weighted power means are taken from MeansMajorizationAndDiscreteInequalities,
 whose definitions are copied verbatim. The chain rule for Shannon entropy of finite-valued labels
-is a target of ProbabilisticAndMetricNumberTheory. For Faddeev's theorem, information loss
-and relative entropy only the characterizing direction is stated; the converse directions (that
-these functions have the listed properties) are direct computations and are not targets. The
-measurable Cauchy equation enters through Mathlib's continuity of measurable additive maps.
+is a target of ProbabilisticAndMetricNumberTheory; its form for composite distributions is a
+target here. For information loss and relative entropy only the characterizing direction is
+stated; the converse directions (that these functions have the listed properties) are direct
+computations and are not targets. The measurable Cauchy equation enters through Mathlib's
+continuity of measurable additive maps.
 
 Layer 1 proves the functional equations: measurable logarithms on `(0, 1]`, the
-Erdős–Kátai–Máté theorem on logarithmic sequences and the q-logarithm equation. Layer 2 proves
-Faddeev's theorem and the characterization of information loss. Layer 3 characterizes relative
+Erdős–Kátai–Máté theorem on logarithmic sequences, the product formula of the q-logarithm and the
+q-logarithm equation. Layer 2 proves the chain rule of Shannon entropy, the density of
+distributions with positive rational entries, Faddeev's theorem and the characterization of
+information loss. Layer 3 characterizes relative
 entropy. Layer 4 characterizes the q-logarithmic entropy and relative entropy, proves the chain
 rule of the Hill numbers and characterizes the Hill number of a given order.
 
@@ -55,7 +57,7 @@ rule of the Hill numbers and characterizes the Hill number of a given order.
   lexicographic position of `(i, j)` (Mathlib's `finSigmaFinEquiv`) is `wᵢ pⁱⱼ`.
   `tensorDist w p` on `Fin (n * k)` has entry `wᵢ pⱼ` at the lexicographic position of `(i, j)`
   (`finProdFinEquiv`); it is the composite with all `pⁱ = p`, up to the identification of the
-  index types. The order matters for 2.1, which assumes no symmetry.
+  index types. The order matters for 2.3, which assumes no symmetry.
 - **Logarithms.** `log` is the natural logarithm. The q-logarithm is
   `qLog q x = (x^(1−q) − 1)/(1 − q)` for `q ≠ 1` and `log x` for `q = 1`, used for `x > 0`.
 - **Entropies.** `entropy p = ∑ −pᵢ log pᵢ` (`Real.negMulLog`, so `0 log 0 = 0`).
@@ -70,7 +72,7 @@ rule of the Hill numbers and characterizes the Hill number of a given order.
   `(∑ wᵢ xᵢ^r)^{1/r}` otherwise; it is used with `x > 0`, where terms of zero weight drop out.
 - **Dominated pairs.** `IsDominatedPair p r`: both are distributions and `rᵢ = 0` forces `pᵢ = 0`
   (Leinster's `Aₙ`). Permutations act by `p ↦ p ∘ σ`.
-- **Finite probability spaces.** In 2.2 a measure-preserving map is a map `f : Y → X` of finite
+- **Finite probability spaces.** In 2.4 a measure-preserving map is a map `f : Y → X` of finite
   types in `Type` together with a distribution `s` on `Y`; its target distribution is the
   pushforward `pushforward f s`, `x ↦ ∑_{f y = x} s y`. An isomorphism is such a map with `f`
   bijective. `λf ⊔ (1 − λ)f′` is `Sum.map f f'` with source distribution
@@ -124,22 +126,37 @@ quotient stays `≥ N^k`, after `ℓ − k + 1` steps (`ℓ = ⌊log_N n⌋`) on
   every `ε < 1`; and `v₂` is not `c log n`, since `v₂(2) = 1` forces `c = 1/log 2` while
   `v₂(3) = 0`.
 
-### 1.3 The q-logarithm equation
+### 1.3 The product formula of the q-logarithm
+
+**Theorem** (`qLog_mul`). For real `q` and `x, y > 0`,
+`qLog q (xy) = qLog q x + x^(1−q) qLog q y`.
+
+*Needs:* Mathlib `Real.mul_rpow`, `Real.rpow_zero`, `Real.log_mul`. (Leinster, equation (1.18).)
+
+*Route.* For `q = 1`, `x^0 = 1` (`Real.rpow_zero`) and the formula is `Real.log_mul`. For `q ≠ 1`,
+`(xy)^(1−q) = x^(1−q) y^(1−q)` (`Real.mul_rpow`) and
+`(x^(1−q) y^(1−q) − 1)/(1 − q) = (x^(1−q) − 1)/(1 − q) + x^(1−q) (y^(1−q) − 1)/(1 − q)`.
+
+**Checks.**
+
+- The hypotheses `x, y > 0` are used: at `q = 1`, `x = 2`, `y = 0`, Lean's `log 0 = 0` makes the
+  left side `0` and the right side `log 2`.
+
+### 1.4 The q-logarithm equation
 
 **Theorem** (`qLog_functional_equation_iff`). Let `f : ℝ → ℝ` be measurable on `(0, ∞)`. There
 is a function `g : ℝ → ℝ` with `f(xy) = f(x) + g(x) f(y)` for all `x, y > 0` if and only if either
 `f = c · qLog q` on `(0, ∞)` for some real `c, q`, or `f` is constant on `(0, ∞)`.
 
-*Needs:* Mathlib `MeasureTheory.Measure.AddMonoidHom.continuous_of_measurable`,
-`AddMonoidHom.toRealLinearMap`, `Real.measurable_exp`, `Real.measurable_log`, `Real.rpow_add`,
+*Needs:* 1.3; Mathlib `MeasureTheory.Measure.AddMonoidHom.continuous_of_measurable`,
+`AddMonoidHom.toRealLinearMap`, `Real.measurable_exp`, `Real.measurable_log`,
 `Real.rpow_def_of_pos`. (Leinster, Theorem 1.3.2.)
 
 *Route.* Two auxiliary facts, each by the argument of 1.1 applied on all of `ℝ` with no extension
 step: (ii) a measurable `h` on `(0, ∞)` with `h(xy) = h(x) + h(y)` is `c log` (apply the linearity
 argument to `u ↦ h(eᵘ)`); (iii) a measurable `h > 0` on `(0, ∞)` with `h(xy) = h(x) h(y)` is
-`x ↦ x^t` (apply (ii) to `log h`). If `f = c qLog q`, take `g(x) = x^(1−q)`: the identity
-`qLog q (xy) = qLog q x + x^(1−q) qLog q y` follows from `Real.rpow_add` (and is `log` additivity at
-`q = 1`). If `f` is constant, take `g = 0`. Conversely, symmetry of `xy` gives
+`x ↦ x^t` (apply (ii) to `log h`). If `f = c qLog q`, take `g(x) = x^(1−q)` and use 1.3. If
+`f` is constant, take `g = 0`. Conversely, symmetry of `xy` gives
 `f(x)(1 − g(y)) = f(y)(1 − g(x))`. If `f = 0` on `(0, ∞)` it is constant. Otherwise pick `y₀` with
 `f(y₀) ≠ 0` and put `a = (1 − g(y₀))/f(y₀)`; then `g = 1 − a f` on `(0, ∞)`, so `g` is measurable
 there. If `a = 0`, `f(xy) = f(x) + f(y)` and (ii) gives `f = c log = c qLog 1`. If `a ≠ 0`,
@@ -149,7 +166,7 @@ substituting gives `g(xy) = g(x) g(y)`, so `g(x) = g(√x)² ≥ 0`; if `g(x₀)
 
 ### Examples
 
-- `f(x) = 1 − x²` satisfies 1.3 with `g(x) = x²`; it is `−2 qLog (−1)`, since
+- `f(x) = 1 − x²` satisfies 1.4 with `g(x) = x²`; it is `−2 qLog (−1)`, since
   `qLog (−1) x = (x² − 1)/2`.
 - The Erdős theorem (Leinster, Theorem 1.2.1) is the case of 1.2 for increasing `f`, which then
   has `c = f(2)/log 2 ≥ 0`.
@@ -160,46 +177,93 @@ Mathlib only (continuity of measurable additive maps, real exponential, logarith
 
 ## Layer 2: Shannon entropy and information loss
 
-### 2.1 Faddeev's theorem, chain-rule form
+### 2.1 The chain rule of Shannon entropy
 
-**Theorem** (`exists_eq_mul_entropy_of_chain_rule`). Let `I : (n : ℕ) → (Fin n → ℝ) → ℝ` be such
-that each `I n` is continuous on the distributions, and
-`I(composite w p) = I(w) + ∑ᵢ wᵢ I(pⁱ)` whenever `w` and every `pⁱ` are distributions. Then
-there is a real `c` with `I(p) = c · entropy p` for every distribution `p` on every `Fin n`.
+**Theorem** (`entropy_composite`). Let `w` be any real vector on `Fin n` and let `pⁱ` be real
+vectors on `Fin kᵢ` with `∑ⱼ pⁱⱼ = 1` for every `i`. Then
+`entropy (composite w p) = entropy w + ∑ᵢ wᵢ entropy pⁱ`. In particular this holds whenever `w`
+and every `pⁱ` are distributions.
 
-*Needs:* 1.2; Mathlib `Real.negMulLog_mul`, `Real.continuous_negMulLog`, `Filter.Tendsto.cesaro`,
-`finSigmaFinEquiv_apply`, `Equiv.sum_comp`, `Finset.sum_sigma`. (Leinster, Theorem 2.5.1, Lemmas
-1.2.4 and 2.5.3–2.5.7.)
+*Needs:* Mathlib `Real.negMulLog_mul`, `Equiv.sum_comp`, `finSigmaFinEquiv`, `Finset.sum_sigma`.
+(Leinster, Proposition 2.2.8, stated there for distributions.)
 
-*Route.* (a) Shannon entropy itself satisfies the chain rule: reindex the sum over
-`Fin (∑ k i)` by `finSigmaFinEquiv` and apply `Real.negMulLog_mul`:
-`∑ᵢ ∑ⱼ negMulLog(wᵢ pⁱⱼ) = ∑ᵢ negMulLog(wᵢ) ∑ⱼ pⁱⱼ + ∑ᵢ wᵢ ∑ⱼ negMulLog(pⁱⱼ)`, and `∑ⱼ pⁱⱼ = 1`.
-This is the vector form of the chain rule that ProbabilisticAndMetricNumberTheory §5.1a states
-for labels; it is used here only inside this route. (b) `composite uₘ (fun _ ↦ uₙ) = u_{mn}`, so
-`a(n) := I(uₙ)` satisfies `a(mn) = a(m) + a(n)`, and `a(1) = 0`. (c) `I(1, 0) = 0`: the distribution
-`(1, 0, 0)` is both `composite (1, 0) ((1, 0), u₁)` and `composite (1, 0) (u₁, (1, 0))`, so
-`2 I(1, 0) = I(1, 0, 0) = I(1, 0)`. (d) `u_{n+1} = composite (n/(n+1), 1/(n+1)) (uₙ, u₁)`, so
-`b(n) := a(n + 1) − (n/(n+1)) a(n) = I(n/(n+1), 1/(n+1)) → I(1, 0) = 0` by continuity of `I 2`.
-(e) From `n a(n) = ∑_{m ≤ n} m b′(m)` (with `b′(m) = a(m) − ((m−1)/m) a(m−1)`, `b′(1) = a(1)`),
-`a(n)/(n + 1)` is half the mean of the first `n(n+1)/2` terms of the sequence
-`b′(1), b′(2), b′(2), b′(3), b′(3), b′(3), …`, which tends to `0`; so `a(n)/(n+1) → 0` by
-`Filter.Tendsto.cesaro`, and `a(n + 1) − a(n) = b(n) − a(n)/(n+1) → 0`. (f) 1.2 gives
-`a(n) = c log n = c · entropy uₙ`. (g) If `p = (k₁/k, …, k_n/k)` with all `kᵢ ≥ 1` and
-`k = ∑ kᵢ`, then `composite p (fun i ↦ u_{kᵢ}) = u_k`, so the chain rule for `I` and (a) for
-`entropy` give `I(p) + ∑ pᵢ c log kᵢ = c log k = c entropy(p) + ∑ pᵢ c log kᵢ`. (h) Distributions
-with positive rational entries are dense among distributions on `Fin n`, `n ≥ 1`: for `p` and
-`N ≥ 1` the distribution `(⌊N pᵢ⌋ + 1)/∑ⱼ(⌊N pⱼ⌋ + 1)` has positive rational entries and tends to
-`p` as `N → ∞`, since `∑ⱼ (⌊N pⱼ⌋ + 1)/N → 1`. Continuity of `I n` and of `entropy`
-(`Real.continuous_negMulLog`) extends (g) to all distributions.
+*Route.* Reindex the sum over `Fin (∑ k i)` along `finSigmaFinEquiv.symm` (`Equiv.sum_comp`) and
+split it into blocks (`Finset.sum_sigma`). `Real.negMulLog_mul` holds for all real arguments, so
+`∑ᵢ ∑ⱼ negMulLog(wᵢ pⁱⱼ) = ∑ᵢ (∑ⱼ pⁱⱼ) negMulLog(wᵢ) + ∑ᵢ wᵢ ∑ⱼ negMulLog(pⁱⱼ)`, and
+`∑ⱼ pⁱⱼ = 1`.
 
 **Checks.**
 
 - `entropy (1/2, 1/4, 1/4) = (3/2) log 2`, and `(1/2, 1/4, 1/4) = composite (1/2, 1/2) (u₁, u₂)`
-  gives `log 2 + (1/2) log 2` by the chain rule.
-- The constant is `c = I(u₂)/log 2`, and every real `c` occurs, negative included: `c · entropy`
-  satisfies both hypotheses.
+  gives `log 2 + (1/2) log 2`.
+- The block sums are used: with `w = u₂`, `p¹ = (1/2)` on `Fin 1` and `p² = (1)`, the composite
+  is `(1/4, 1/2)` with entropy `log 2`, while the right side is `(5/4) log 2`.
 
-### 2.2 The Baez–Fritz–Leinster characterization of information loss
+### 2.2 Density of distributions with positive rational entries
+
+**Theorem** (`setOf_isDistribution_subset_closure_rat`). For a finite type `ι`, the set of
+distributions on `ι` is contained in the closure, in `ι → ℝ` with the product topology, of the set
+of distributions all of whose entries are positive rationals.
+
+*Needs:* Mathlib `Convexity.StdSimplex.range_toFun_comp_weights`, `Nat.floor_le`,
+`Nat.lt_floor_add_one`, `tendsto_pi_nhds`, `mem_closure_of_tendsto`. (Proved here; Leinster uses
+the density in the proof of Theorem 2.5.1.)
+
+*Route.* If `ι` is empty there is no distribution on `ι`. Otherwise let `p` be a distribution,
+`m = |ι|`, and for `N ≥ 1` put `aᵢ = ⌊N pᵢ⌋₊ + 1`, `S = ∑ⱼ aⱼ` and `rᴺᵢ = aᵢ / S`, a distribution
+with positive rational entries. From `N pᵢ < aᵢ ≤ N pᵢ + 1` (`Nat.floor_le`,
+`Nat.lt_floor_add_one`) and `∑ pⱼ = 1`: `0 < aᵢ/N − pᵢ ≤ 1/N` and `N < S ≤ N + m`, so
+`0 ≤ aᵢ/N − aᵢ/S = aᵢ (S − N)/(N S) ≤ m/N` as `aᵢ ≤ S`. Hence `|rᴺᵢ − pᵢ| ≤ (m + 1)/N`,
+`rᴺ → p` (`tendsto_pi_nhds`) and `p` is in the closure (`mem_closure_of_tendsto`).
+
+In the routes below, 2.2 is used in two forms. Two functions continuous on the distributions on
+`Fin n` that agree on those with positive rational entries agree on all distributions
+(`Set.EqOn.of_subset_closure`). A distribution on `Fin n` with positive rational entries is
+`(k₁/k, …, k_n/k)` with integers `kᵢ ≥ 1` and `k = ∑ kᵢ`, over a common denominator.
+
+**Checks.**
+
+- At the boundary point `p = (1, 0, 0)` and `N = 10`, `a = (11, 1, 1)` and
+  `r¹⁰ = (11/13, 1/13, 1/13)`, within `(3 + 1)/10` of `p` in each entry.
+
+### 2.3 Faddeev's theorem, chain-rule form
+
+**Theorem** (`entropy_characterization`). Let `I : (n : ℕ) → (Fin n → ℝ) → ℝ`. The following are
+equivalent: (i) each `I n` is continuous on the distributions, and
+`I(composite w p) = I(w) + ∑ᵢ wᵢ I(pⁱ)` whenever `w` and every `pⁱ` are distributions; (ii) there
+is a real `c` with `I(p) = c · entropy p` for every distribution `p` on every `Fin n`.
+
+*Needs:* 1.2, 2.1, 2.2; Mathlib `Real.continuous_negMulLog`, `ContinuousOn.congr`,
+`Set.EqOn.of_subset_closure`, `Filter.Tendsto.cesaro`, `finSigmaFinEquiv_apply`, `Equiv.sum_comp`,
+`Finset.sum_sigma`, `Convexity.StdSimplex.range_toFun_comp_weights`. (Leinster, Theorem 2.5.1,
+Lemmas 1.2.4 and 2.5.3–2.5.7.)
+
+*Route.* (ii) ⇒ (i): `entropy` is continuous (`Real.continuous_negMulLog`), so `I n`, equal to
+`c · entropy` on the distributions, is continuous there (`ContinuousOn.congr`). For distributions
+`w` and `pⁱ`, `composite w p` is a distribution: its entries `wᵢ pⁱⱼ` are nonnegative and,
+reindexed as in 2.1, sum to `∑ᵢ wᵢ ∑ⱼ pⁱⱼ = 1`. So `I(composite w p) = c entropy(composite w p)`,
+which 2.1 turns into `I(w) + ∑ wᵢ I(pⁱ)`.
+(i) ⇒ (ii): (a) `composite uₘ (fun _ ↦ uₙ) = u_{mn}`, so
+`a(n) := I(uₙ)` satisfies `a(mn) = a(m) + a(n)`, and `a(1) = 0`. (b) `I(1, 0) = 0`: the distribution
+`(1, 0, 0)` is both `composite (1, 0) ((1, 0), u₁)` and `composite (1, 0) (u₁, (1, 0))`, so
+`2 I(1, 0) = I(1, 0, 0) = I(1, 0)`. (c) `u_{n+1} = composite (n/(n+1), 1/(n+1)) (uₙ, u₁)`, so
+`b(n) := a(n + 1) − (n/(n+1)) a(n) = I(n/(n+1), 1/(n+1)) → I(1, 0) = 0` by continuity of `I 2`.
+(d) From `n a(n) = ∑_{m ≤ n} m b′(m)` (with `b′(m) = a(m) − ((m−1)/m) a(m−1)`, `b′(1) = a(1)`),
+`a(n)/(n + 1)` is half the mean of the first `n(n+1)/2` terms of the sequence
+`b′(1), b′(2), b′(2), b′(3), b′(3), b′(3), …`, which tends to `0`; so `a(n)/(n+1) → 0` by
+`Filter.Tendsto.cesaro`, and `a(n + 1) − a(n) = b(n) − a(n)/(n+1) → 0`. (e) 1.2 gives
+`a(n) = c log n = c · entropy uₙ`. (f) If `p = (k₁/k, …, k_n/k)` with all `kᵢ ≥ 1` and
+`k = ∑ kᵢ`, then `composite p (fun i ↦ u_{kᵢ}) = u_k`, so the chain rule for `I` and 2.1 for
+`entropy` give `I(p) + ∑ pᵢ c log kᵢ = c log k = c entropy(p) + ∑ pᵢ c log kᵢ`. (g) By 2.2 these
+are all the distributions with positive rational entries, and `I n` and `c · entropy` are
+continuous on the distributions, so they agree on all of them (`Set.EqOn.of_subset_closure`).
+
+**Checks.**
+
+- The constant is `c = I(u₂)/log 2`, and every real `c` occurs, negative included: `c · entropy`
+  satisfies (i).
+
+### 2.4 The Baez–Fritz–Leinster characterization of information loss
 
 **Theorem** (`exists_eq_mul_infoLoss`). Let `K` assign a real number `K(f, s)` to every map
 `f : Y → X` of finite types and every function `s` on `Y`, and suppose, for distributions `s`, `s′`:
@@ -209,8 +273,9 @@ pushforward; (c) `K(Sum.map f f′, Sum.elim (λs) ((1 − λ)s′)) = λ K(f, s
 there is a real `c` with `K(f, s) = c (entropy s − entropy (f s))` for every `f` and every
 distribution `s`.
 
-*Needs:* 2.1; Mathlib `Fintype.equivFin`, `finSigmaFinEquiv_apply`. (Leinster, Theorems 10.2.1 and
-10.2.2.)
+*Needs:* 2.3; Mathlib `Fintype.equivFin`, `finSigmaFinEquiv_apply`. (Leinster, Theorems 10.2.1 and
+10.2.2. Baez, Fritz and Leinster, Theorem 2, is the form with values in `[0, ∞)`, no separate
+axiom on isomorphisms and conclusion `c ≥ 0`; the real-valued form with (a) is Leinster's.)
 
 *Route.* For a distribution `p` on `X` put `J(X, p) = K(!, p)`, `!` the map to `Unit`. Since
 `! ∘ f = !`, (b) gives `K(f, s) = J(Y, s) − J(X, f s)`. So by (a), `J(Y, s) = J(X, e s)` for every
@@ -223,7 +288,7 @@ blocks when `λ = 0`), and move between `(i : Fin (n+1)) × …` and the sum typ
 `((i : Fin n) × …) ⊕ Fin kₙ` through bijections, on which `K` vanishes by (a) and composes by
 (b); the codomain `Fin n ⊕ Unit` is identified with `Fin (n+1)` the same way. Hence
 `J(composite w p) − J(w) = ∑ wᵢ J(pⁱ)`, using the bijection `finSigmaFinEquiv` and invariance
-of `J` under bijections. Now 2.1 applied to `I n p = J(Fin n, p)` gives
+of `J` under bijections. Now 2.3 applied to `I n p = J(Fin n, p)` gives
 `J(Fin n, p) = c entropy p`; for a finite type `Y` take `e = Fintype.equivFin Y`,
 so `J(Y, s) = J(Fin _, e s) = c entropy(e s) = c entropy s` (entropy is
 a sum over `Y`, invariant under `e` by `Equiv.sum_comp`).
@@ -233,8 +298,8 @@ So `K(f, s) = c (entropy s − entropy (f s))`.
 
 - The two-to-one map from four equally likely points to two loses `log 4 − log 2 = log 2`, one bit:
   information loss `entropy s − entropy (f s)` with `s = u₄`.
-- `entropy s − entropy (f s)` itself satisfies (a)–(d): (c) is the chain rule (a) of 2.1 for the
-  two-block composite with weights `(λ, 1 − λ)`.
+- `entropy s − entropy (f s)` itself satisfies (a)–(d): (c) is 2.1 for the two-block composite
+  with weights `(λ, 1 − λ)`, moved to sum types through bijections.
 
 ### Examples
 
@@ -243,7 +308,7 @@ So `K(f, s) = c (entropy s − entropy (f s))`.
 ### Dependencies
 
 Layer 1 (1.2). Mathlib: `Real.negMulLog` and its derivation rule, continuity, Cesàro means,
-`finSigmaFinEquiv`.
+`finSigmaFinEquiv`, closures and integer parts.
 
 ## Layer 3: relative entropy
 
@@ -304,12 +369,13 @@ The following are equivalent: (i) `I(p ∘ σ) = I(p)` for every distribution `p
 `σ`, and `I(tensorDist w p) = I(w) + supportPowerSum q w · I(p)` for all distributions `w`, `p`;
 (ii) `I = c · qLogEntropy q` on all distributions, for some real `c`. No regularity is assumed.
 
-*Needs:* Mathlib `Real.rpow_add`, `Real.mul_rpow`, `Equiv.sum_comp`, `finProdFinEquiv`.
-(Leinster, Theorem 4.1.5 and equations (4.3), (4.4).)
+*Needs:* 1.3; Mathlib `Real.inv_rpow`, `Real.rpow_neg`, `Real.mul_rpow`, `Equiv.sum_comp`,
+`finProdFinEquiv`. (Leinster, Theorem 4.1.5 and equations (4.3), (4.4).)
 
 *Route.* (ii) ⇒ (i): `qLogEntropy q` is a sum over the index set, so invariant under permutations
 (`Equiv.sum_comp`). For the tensor rule, on a term with `wᵢ pⱼ > 0`,
-`qLog q (1/(wᵢ pⱼ)) = qLog q (1/wᵢ) + wᵢ^(q−1) qLog q (1/pⱼ)`, the identity of 1.3; multiplying by
+`qLog q (1/(wᵢ pⱼ)) = qLog q (1/wᵢ) + wᵢ^(q−1) qLog q (1/pⱼ)`, by 1.3 with `x = 1/wᵢ`,
+`y = 1/pⱼ` and `(1/wᵢ)^(1−q) = wᵢ^(q−1)` (`Real.inv_rpow`, `Real.rpow_neg`); multiplying by
 `wᵢ pⱼ` and summing over `j` and then `i ∈ supp w` gives
 `qLogEntropy q w + supportPowerSum q w · qLogEntropy q p`; terms with `wᵢ pⱼ = 0` vanish on both
 sides. (i) ⇒ (ii): `p ⊗ w` and `w ⊗ p` differ by the permutation `(i, j) ↦ (j, i)` (after
@@ -335,11 +401,12 @@ under simultaneous permutation of dominated pairs, and for dominated pairs `(w, 
 `I(w ⊗ p, w′ ⊗ p′) = I(w, w′) + (∑_{supp w} wᵢ^q w′ᵢ^(1−q)) I(p, p′)`; (ii)
 `I = c · qLogRelEntropy q` on all dominated pairs, for some real `c`.
 
-*Needs:* Mathlib `Real.rpow_add`, `Real.mul_rpow`, `Equiv.sum_comp`. (Leinster, Theorem 4.1.9 and
-equation (4.6).)
+*Needs:* 1.3; Mathlib `Real.inv_rpow`, `Real.rpow_neg`, `Real.mul_rpow`, `Equiv.sum_comp`.
+(Leinster, Theorem 4.1.9 and equation (4.6).)
 
-*Route.* (ii) ⇒ (i) is the identity of 1.3 applied to `qLog q (w′ᵢ p′ⱼ/(wᵢ pⱼ))` on terms with
-`wᵢ pⱼ > 0` (where `w′ᵢ p′ⱼ > 0` by domination), as in 4.1. (i) ⇒ (ii): as in 4.1,
+*Route.* (ii) ⇒ (i) is 1.3 with `x = w′ᵢ/wᵢ`, `y = p′ⱼ/pⱼ` applied to
+`qLog q (w′ᵢ p′ⱼ/(wᵢ pⱼ))` on terms with `wᵢ pⱼ > 0` (where `w′ᵢ p′ⱼ > 0` by domination), as in
+4.1. (i) ⇒ (ii): as in 4.1,
 `(∑_{supp p} pᵢ^q p′ᵢ^(1−q) − 1) I(r, r′) = (∑_{supp r} rᵢ^q r′ᵢ^(1−q) − 1) I(p, p′)`; take
 `(r, r′) = ((1, 0), u₂)`, a dominated pair with `∑_{supp r} rᵢ^q r′ᵢ^(1−q) − 1 = 2^(q−1) − 1 ≠ 0`,
 and use `∑_{supp p} pᵢ^q p′ᵢ^(1−q) − 1 = (q − 1) qLogRelEntropy q p p′`; so
@@ -357,7 +424,7 @@ distributions `pⁱ` on `Fin kᵢ`,
 `dᵢ = hillNumber q pⁱ`.
 
 *Needs:* Mathlib `Real.mul_rpow`, `Real.rpow_mul`, `Real.exp_sum`, `Real.exp_log`,
-`Real.rpow_def_of_pos`, `finSigmaFinEquiv_apply`, `Finset.sum_sigma`; the chain rule (a) of 2.1.
+`Real.rpow_def_of_pos`, `finSigmaFinEquiv_apply`, `Finset.sum_sigma`; 2.1.
 (Proved here; Leinster, Propositions 4.4.10 and 4.4.12 and Lemma 4.4.11.)
 
 *Route.* Each `dᵢ > 0`. For `q ≠ 1`: `wᵢ pⁱⱼ ≠ 0` exactly when both factors are, and then
@@ -367,7 +434,7 @@ distributions `pⁱ` on `Fin kᵢ`,
 because `supportPowerSum q pⁱ = dᵢ^(1−q)` (`Real.rpow_mul` with `(1 − q)⁻¹ (1 − q) = 1`). Writing
 `P = supportPowerSum q w > 0`, the last sum is `P ∑ᵢ escortᵢ dᵢ^(1−q)`, and raising to `1/(1 − q)`
 (`Real.mul_rpow`) gives `hillNumber q w · powerMean (escort q w) d (1 − q)`. For `q = 1`,
-`escort 1 w = w` since `supportPowerSum 1 w = ∑_{supp w} wᵢ = 1`; the chain rule for `entropy` and
+`escort 1 w = w` since `supportPowerSum 1 w = ∑_{supp w} wᵢ = 1`; 2.1 and
 `Real.exp_sum` give `exp(entropy w) ∏ (exp entropy pⁱ)^{wᵢ} = hillNumber 1 w · powerMean w d 0`.
 
 **Checks.**
@@ -390,35 +457,40 @@ distributions on `Fin n` with
 `D(composite w p) = D(w) · powerMean (θ w) (fun i ↦ D(pⁱ)) (1 − q)` for all distributions `w` and
 `pⁱ`; (ii) `D(p) = hillNumber q p` for every distribution `p`.
 
-*Needs:* 4.3; Mathlib `Real.continuousAt_rpow_const`, `Real.continuous_negMulLog`,
-`Real.rpow_def_of_pos`, `Real.mul_rpow`. (Leinster, Theorem 4.5.1, Lemmas 4.2.29, 4.4.6(ii) and
+*Needs:* 1.3, 2.2, 4.3; Mathlib `Real.continuousAt_rpow_const`, `Real.continuous_negMulLog`,
+`Real.rpow_def_of_pos`, `Real.mul_rpow`, `Real.rpow_mul`, `Real.rpow_neg`, `Real.exp_log`,
+`Set.EqOn.of_subset_closure`. (Leinster, Theorem 4.5.1, Lemmas 4.2.29, 4.4.6(ii) and
 4.5.2–4.5.4.)
 
 *Route.* (ii) ⇒ (i): `hillNumber q p > 0`; for `q > 0`, `0^q = 0`, so `supportPowerSum q p = ∑ pᵢ^q`
 is continuous and positive on distributions and `hillNumber q` is continuous there
-(`Real.continuousAt_rpow_const`; `exp ∘ entropy` at `q = 1`); symmetry is reindexing; the
-effective-number property is the Check of 4.3; and `θ = escort q` with 4.3 gives the chain rule.
+(`Real.continuousAt_rpow_const`; `exp ∘ entropy` at `q = 1`); symmetry is reindexing;
+`hillNumber q uₙ = n` for `n ≥ 1`, since for `q ≠ 1` `supportPowerSum q uₙ = n · n^(−q) = n^(1−q)`
+and `(n^(1−q))^(1/(1−q)) = n` (`Real.rpow_mul`), and for `q = 1` `entropy uₙ = log n` and
+`exp(log n) = n` (`Real.exp_log`); and `θ = escort q` with 4.3 gives the chain rule.
 (i) ⇒ (ii): first, for `x > 0` and a distribution `t`,
 `qLog q (powerMean t x (1 − q)) = ∑ tᵢ qLog q xᵢ` (Leinster, Lemma 4.2.29; for `q ≠ 1` both sides
 are `(∑ tᵢ xᵢ^(1−q) − 1)/(1 − q)`, for `q = 1` it is `log ∏ xᵢ^{tᵢ}`). (a) With
 `p^♯ = composite p (u₂, u₁, …, u₁)`, the chain rule, `D(u₂) = 2`, `D(u₁) = 1` and this identity give
 `θ₁(p) = qLog q (D(p^♯)/D(p)) / qLog q 2`, and similarly for each coordinate; `qLog q 2 ≠ 0`. So
 `θ` is continuous on distributions. (b) Applying (a) to a composite and the quotient formula
-`qLog q (x/y) = y^(q−1)(qLog q x − qLog q y)` gives, at the position of `(j, 1)` in
+`qLog q (x/y) = y^(q−1)(qLog q x − qLog q y)` for `x, y > 0` (1.3 with `y` and `x/y` in place of
+`x` and `y`, and `Real.rpow_neg`; Leinster, equation (1.20)) gives, at the position of `(j, 1)` in
 `composite w p` (the first entry of block `j`, whose split is `composite w` of the family with
 `pʲ` replaced by `(pʲ)^♯`),
 `θ_(j,1)(composite w p) = θⱼ(w) D(pʲ)^(1−q) θ₁(pʲ) / ∑ᵢ θᵢ(w) D(pⁱ)^(1−q)`. (c) Symmetry of
 `D` gives `θ(uₙ) = uₙ`, as the composites defining `θ₁(uₙ)` and `θᵢ(uₙ)` are permutations of
-each other. For `w = (k₁/k, …, k_n/k)` with `kᵢ ≥ 1`, `composite w (u_{kᵢ}) = u_k`, and (b) with
+each other. Every distribution `w` with positive rational entries is `(k₁/k, …, k_n/k)` with
+`kᵢ ≥ 1` (2.2); then `composite w (u_{kᵢ}) = u_k`, and (b) with
 `θ(u_k) = u_k`, `θ(u_{kⱼ}) = u_{kⱼ}` and `D(u_{kⱼ}) = kⱼ` gives
 `1/k = θⱼ(w) kⱼ^(−q) / ∑ᵢ θᵢ(w) kᵢ^(1−q)`, that is,
 `θⱼ(w) = wⱼ^q ∑ᵢ θᵢ(w) wᵢ^(1−q)` for every `j`, so `θ(w)` is proportional to `(wⱼ^q)` and equals
-`escort q w`. `escort q` is continuous on distributions for `q > 0`, so continuity of `θ` and
-density (step (h) of 2.1) give `θ = escort q` on all distributions. (d) For such rational `w`,
+`escort q w`. `escort q` is continuous on distributions for `q > 0`, so continuity of `θ` and 2.2
+(`Set.EqOn.of_subset_closure`) give `θ = escort q` on all distributions. (d) For such rational `w`,
 applying `D` and `hillNumber q` to `composite w (u_{kᵢ}) = u_k` gives
 `D(w) · powerMean (escort q w) (kᵢ) (1 − q) = k` and
 `hillNumber q w · powerMean (escort q w) (kᵢ) (1 − q) = k`
-by the hypothesis and 4.3, so `D(w) = hillNumber q w`; continuity of both and density finish.
+by the hypothesis and 4.3, so `D(w) = hillNumber q w`; continuity of both and 2.2 finish.
 
 **Checks.**
 
@@ -435,15 +507,17 @@ by the hypothesis and 4.3, so `D(w) = hillNumber q w`; continuity of both and de
 
 ### Dependencies
 
-Layer 1 (the q-logarithm identity of 1.3), Layer 2 (the chain rule (a) and the density step (h)
-of the route of 2.1). MeansMajorizationAndDiscreteInequalities: the definitions `powerMean` and
-`entropy`, copied verbatim. Mathlib: real powers, exponential and logarithm.
+Layer 1 (1.3), Layer 2 (2.1 and 2.2). MeansMajorizationAndDiscreteInequalities: the definitions
+`powerMean` and `entropy`, copied verbatim. Mathlib: real powers, exponential and logarithm,
+closures.
 
 ## Scope and ownership
 
-**Owned here.** The measurable logarithm equation on `(0, 1]`, the Erdős–Kátai–Máté theorem and
-the q-logarithm equation (Layer 1); Faddeev's theorem in chain-rule form and the characterization
-of information loss (Layer 2); the characterization of relative entropy (Layer 3); the
+**Owned here.** The measurable logarithm equation on `(0, 1]`, the Erdős–Kátai–Máté theorem, the
+product formula of the q-logarithm and the q-logarithm equation (Layer 1); the chain rule of
+Shannon entropy for composite distributions, the density of distributions with positive rational
+entries, Faddeev's theorem in chain-rule form and the characterization of information loss
+(Layer 2); the characterization of relative entropy (Layer 3); the
 characterizations of the q-logarithmic entropy and relative entropy, the chain rule of the Hill
 numbers and the characterization of the Hill number of a given positive order (Layer 4); the
 definitions `IsDistribution`, `IsDominatedPair`, `composite`, `tensorDist`, `qLog`,
@@ -454,9 +528,9 @@ definitions `IsDistribution`, `IsDominatedPair`, `composite`, `tensorDist`, `qLo
 `entropy` (§5.4) are copied verbatim; its Schur-concavity of entropy, the maximum
 `entropy p ≤ log n` and its characterization of homogeneous means (§1.3) are not restated, and
 Leinster's Chapter 5 on means is left to it. ProbabilisticAndMetricNumberTheory §5.1a owns the
-entropy of finite-valued labels and its chain rule `H(X, Y) = H(Y) + H(X | Y)`; the vector form
-used in step (a) of the route of 2.1 is not a target here, and the converse halves of 2.1, 2.2
-and 3.1 (that Shannon entropy, information loss and relative entropy have the listed
+entropy of finite-valued labels and its chain rule `H(X, Y) = H(Y) + H(X | Y)`; the form for
+composite vectors on `Fin (∑ k i)` with any real weights, which 2.3, 4.3 and 4.4 use, is 2.1 here.
+The converse halves of 2.4 and 3.1 (that information loss and relative entropy have the listed
 properties) are not stated. StatisticalLearningTheory 1.3 owns the decomposition of cross
 entropy as entropy plus relative entropy, used in no route. EntropyAndSourceCoding (Shannon
 theory of labels: Shearer, Fano, source coding) and RenyiDivergenceAndPrivacy (Rényi
@@ -473,7 +547,7 @@ symmetry and measurability in place of continuity (Lee's theorem); characterizat
 monotonicity on uniform distributions (Shannon's and Khinchin's axioms).
 
 **Prior formalization.** Faddeev-type characterizations of Shannon entropy are proved in outside
-Lean developments, in files without `sorry`, each in a different form from 2.1, which assumes
+Lean developments, in files without `sorry`, each in a different form from 2.3, which assumes
 the general chain rule and no symmetry. zariuq/ks-foundations-of-inference (commit `c19eba7d`),
 `InformationTheory/ShannonEntropy/Faddeev.lean`, `InformationTheory.faddeev_H_eq_shannon`,
 restated by zariuq/MeTTapedia (commit `c25804cf`, MIT) as
@@ -497,9 +571,18 @@ increasing case of 1.2 (Leinster, Theorem 1.2.1). PaperLib also defines `tsallis
 theorem, and in `ParametricEntropy/FundamentalEquation.lean` solves the fundamental equation of
 information of degree `α` (`isParametricInfoSolution_iff_exists_eq`), the functional equation
 behind Daróczy's characterization of the entropies of degree `α`, which is not a statement here.
-None of these libraries is a dependency of Tau Ceti; 2.1 restates for Tau Ceti a theorem
-proved there in other forms. No Lean development of 1.1, the Erdős–Kátai–Máté theorem, 1.3, 2.2,
-3.1 or Layer 4 was found.
+The chain rule 2.1 for probability vectors on a sigma type is
+`Mettapedia.InformationTheory.shannonEntropyFin_comp` in MeTTapedia (same commit),
+`lean/mettapedia/Mettapedia/InformationTheory/ShannonEntropy/Shannon1948.lean`. The density of
+distributions with positive rational entries in the open simplex is proved in LeanPool/lean-pool
+(commit `6b508831`, Apache-2.0), `LeanPool/CencovPetz/RationalDensity.lean`,
+`LeanPool.CencovPetz.Simplex.dense_setOf_isRational`, and in PaperLib,
+`PaperLib/InformationTheory/FisherInformation/FisherRao/Chentsov.lean`,
+`InformationTheory.dense_rational_openProbSimplex`; 2.2 is the statement for the closed simplex.
+None of these libraries is a dependency of Tau Ceti; 2.3 restates for Tau Ceti a theorem
+proved there in other forms, and 2.1 and 2.2, which the routes here need, are stated here as
+targets. No Lean development of 1.1, the Erdős–Kátai–Máté theorem, 1.3, 1.4, 2.4, 3.1 or
+Layer 4 was found.
 
 **Relation to the outside formalizations.** (1) Distributions here are functions `Fin n → ℝ`
 with `IsDistribution` (ks-foundations-of-inference and MeTTapedia: `ProbVec n`;
@@ -525,11 +608,11 @@ to base `2`, TraceableAgency gives a nonnegative multiple under its nonnegativit
   `Mathlib/Analysis/Asymptotics/SpecificAsymptotics.lean`.
 - `finSigmaFinEquiv` and `finSigmaFinEquiv_apply` (the position of `⟨i, j⟩` is
   `∑_{i′ < i} k i′ + j`), `Mathlib/Algebra/BigOperators/Fin.lean`; `finProdFinEquiv` (the position
-  of `(i, j)` is `j + k i`), `Mathlib/Logic/Equiv/Fin/Basic.lean`.
+  of `(i, j)` in `Fin (n * k)` is `j + k * i`), `Mathlib/Logic/Equiv/Fin/Basic.lean`.
 - `Finset.sum_sigma`, `Mathlib/Algebra/BigOperators/Group/Finset/Sigma.lean`; `Equiv.sum_comp`;
   `Fintype.equivFin`.
-- `Real.mul_rpow` (`0 ≤ x`, `0 ≤ y`), `Real.rpow_mul` (`0 ≤ x`), `Real.rpow_add` (`0 < x`),
-  `Real.rpow_def_of_pos`, `Real.log_rpow` (`0 < x`),
+- `Real.mul_rpow` (`0 ≤ x`, `0 ≤ y`), `Real.rpow_mul` (`0 ≤ x`), `Real.inv_rpow` (`0 ≤ x`),
+  `Real.rpow_neg` (`0 ≤ x`), `Real.rpow_zero`, `Real.rpow_def_of_pos`,
   `Mathlib/Analysis/SpecialFunctions/Pow/Real.lean`;
   `Real.continuousAt_rpow_const` (`x ≠ 0 ∨ 0 ≤ q`),
   `Mathlib/Analysis/SpecialFunctions/Pow/Continuity.lean`.
@@ -537,6 +620,13 @@ to base `2`, TraceableAgency gives a nonnegative multiple under its nonnegativit
   `Real.log_mul` (`x ≠ 0`, `y ≠ 0`), `Mathlib/Analysis/SpecialFunctions/Log/Basic.lean`.
 - `Real.measurable_exp`, `Real.measurable_log`,
   `Mathlib/MeasureTheory/Function/SpecialFunctions/Basic.lean`.
+- `Set.EqOn.of_subset_closure` (functions continuous on `t`, with `s ⊆ t ⊆ closure s`, into a
+  Hausdorff space, that agree on `s` agree on `t`), `Mathlib/Topology/Separation/Hausdorff.lean`;
+  `ContinuousOn.congr`, `Mathlib/Topology/ContinuousOn.lean`; `mem_closure_of_tendsto`,
+  `Mathlib/Topology/Neighborhoods.lean`; `tendsto_pi_nhds`, `Mathlib/Topology/Constructions.lean`.
+- `Nat.floor_le` (`0 ≤ a`) and `Nat.lt_floor_add_one`, `Mathlib/Algebra/Order/Floor/Semiring.lean`.
+- `Convexity.StdSimplex.range_toFun_comp_weights` (the weight vectors of the standard simplex
+  are the nonnegative vectors with sum `1`), `Mathlib/Geometry/Convex/ConvexSpace/Defs.lean`.
 
 ### From Tau Ceti
 
@@ -556,9 +646,11 @@ states no characterization of an entropy.
   arXiv:2012.02113v4 (read for Corollaries 1.1.11, 1.1.13, 1.1.14, Theorems 1.2.1, 1.2.2, Lemma
   1.2.4, Theorem 1.3.2, Proposition 2.2.8, Theorem 2.5.1 with Lemmas 2.5.3–2.5.7, Theorem 3.5.1
   with Lemmas 3.5.2–3.5.5, Theorems 4.1.5, 4.1.9, Lemma 4.2.29, Lemma 4.4.6, Propositions 4.4.10,
-  4.4.12, Lemma 4.4.11, Theorem 4.5.1 with Lemmas 4.5.2–4.5.4, Theorems 10.2.1 and 10.2.2).
+  4.4.12, Lemma 4.4.11, Theorem 4.5.1 with Lemmas 4.5.2–4.5.4, Theorems 10.2.1 and 10.2.2,
+  equations (1.18) and (1.20)).
   https://arxiv.org/abs/2012.02113v4
 - John C. Baez, Tobias Fritz and Tom Leinster, *A characterization of entropy in terms of
-  information loss*, Entropy 13 (2011), 1945–1957; arXiv:1106.1791.
+  information loss*, Entropy 13 (2011), 1945–1957; arXiv:1106.1791v3, Theorem 2.
+  https://arxiv.org/abs/1106.1791v3
 - D. K. Faddeev, *On the concept of entropy of a finite probabilistic scheme*, Uspekhi Mat. Nauk
-  11 (1956), 227–231 (cited by Leinster; the route of 2.1 is Leinster's).
+  11 (1956), 227–231 (cited by Leinster; the route of 2.3 is Leinster's).

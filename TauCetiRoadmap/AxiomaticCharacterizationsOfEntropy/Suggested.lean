@@ -10,7 +10,7 @@ checklist. It states the README's targets against the pinned Mathlib, each with 
 with the definitions their statements need.
 
 Headlines: Faddeev's theorem in its chain-rule form without symmetry
-(`exists_eq_mul_entropy_of_chain_rule`), the Baez–Fritz–Leinster characterization of information
+(`entropy_characterization`), the Baez–Fritz–Leinster characterization of information
 loss (`exists_eq_mul_infoLoss`), the characterization of relative entropy
 (`exists_eq_mul_relEntropy`), the characterizations of the q-logarithmic entropies
 (`qLogEntropy_characterization`, `qLogRelEntropy_characterization`) and of the Hill number of a
@@ -130,7 +130,12 @@ theorem exists_eq_mul_log_of_logarithmic {f : ℕ → ℝ}
     ∃ c : ℝ, ∀ n, 0 < n → f n = c * Real.log n := by
   sorry
 
-/-- 1.3: the measurable solutions of `f (x y) = f x + g x f y` on `(0, ∞)` are the multiples of
+/-- 1.3: the product formula of the q-logarithm, `ln_q (x y) = ln_q x + x ^ (1 - q) ln_q y`. -/
+theorem qLog_mul (q : ℝ) {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+    qLog q (x * y) = qLog q x + x ^ (1 - q) * qLog q y := by
+  sorry
+
+/-- 1.4: the measurable solutions of `f (x y) = f x + g x f y` on `(0, ∞)` are the multiples of
 the q-logarithms and the constants. -/
 theorem qLog_functional_equation_iff {f : ℝ → ℝ}
     (hf : Measurable ((Ioi (0 : ℝ)).domRestrict f)) :
@@ -140,17 +145,30 @@ theorem qLog_functional_equation_iff {f : ℝ → ℝ}
 
 /-! ## Layer 2: Shannon entropy and information loss -/
 
-/-- 2.1: Faddeev's theorem, chain-rule form: functions on the simplices that are continuous and
-satisfy the chain rule are a constant multiple of Shannon entropy. -/
-theorem exists_eq_mul_entropy_of_chain_rule (I : (n : ℕ) → (Fin n → ℝ) → ℝ)
-    (hcont : ∀ n, ContinuousOn (I n) {p | IsDistribution p})
-    (hchain : ∀ n (k : Fin n → ℕ) (w : Fin n → ℝ) (p : (i : Fin n) → Fin (k i) → ℝ),
-      IsDistribution w → (∀ i, IsDistribution (p i)) →
-        I _ (composite w p) = I n w + ∑ i, w i * I (k i) (p i)) :
-    ∃ c : ℝ, ∀ n (p : Fin n → ℝ), IsDistribution p → I n p = c * entropy p := by
+/-- 2.1: the chain rule of Shannon entropy, for any real weights `w` and blocks summing to `1`. -/
+theorem entropy_composite {n : ℕ} {k : Fin n → ℕ} (w : Fin n → ℝ)
+    (p : (i : Fin n) → Fin (k i) → ℝ) (hp : ∀ i, ∑ j, p i j = 1) :
+    entropy (composite w p) = entropy w + ∑ i, w i * entropy (p i) := by
   sorry
 
-/-- 2.2: the Baez–Fritz–Leinster theorem: a functional on measure-preserving maps of finite
+/-- 2.2: every distribution on a finite type is a limit, in the topology of `ι → ℝ`, of
+distributions with positive rational entries. -/
+theorem setOf_isDistribution_subset_closure_rat (ι : Type*) [Fintype ι] :
+    {p : ι → ℝ | IsDistribution p} ⊆
+      closure {p : ι → ℝ | IsDistribution p ∧ ∀ i, ∃ r : ℚ, 0 < r ∧ p i = r} := by
+  sorry
+
+/-- 2.3: Faddeev's theorem, chain-rule form: functions on the simplices are continuous and
+satisfy the chain rule exactly when they are a constant multiple of Shannon entropy. -/
+theorem entropy_characterization (I : (n : ℕ) → (Fin n → ℝ) → ℝ) :
+    ((∀ n, ContinuousOn (I n) {p | IsDistribution p}) ∧
+      ∀ n (k : Fin n → ℕ) (w : Fin n → ℝ) (p : (i : Fin n) → Fin (k i) → ℝ),
+        IsDistribution w → (∀ i, IsDistribution (p i)) →
+          I _ (composite w p) = I n w + ∑ i, w i * I (k i) (p i)) ↔
+      ∃ c : ℝ, ∀ n (p : Fin n → ℝ), IsDistribution p → I n p = c * entropy p := by
+  sorry
+
+/-- 2.4: the Baez–Fritz–Leinster theorem: a functional on measure-preserving maps of finite
 probability spaces that vanishes on isomorphisms, is additive under composition, convex-linear
 and continuous is a constant multiple of the information loss `H(s) - H(f s)`. -/
 theorem exists_eq_mul_infoLoss
