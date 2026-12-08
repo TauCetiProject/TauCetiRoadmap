@@ -119,7 +119,7 @@ its inputs.
 | Complexes | Cochain complexes, shape `ComplexShape.up ℤ`, differential of cochain degree `+1` (EquivariantGlNLinkHomology, Conventions 6) |
 | Koszul signs | On a tensor product or a planar insertion with ordered inputs, `d(a ⊗ b) = da ⊗ b + (−1)^|a| a ⊗ db`, the sign of Mathlib's total complex and of KhovanovHomology §3.6. Ehrig–Tubbenhauer–Wedrich (Convention 3.1) use `(−1)^|b| da ⊗ b + a ⊗ db`; the two are identified by `a ⊗ b ↦ (−1)^(|a||b|) a ⊗ b` (EquivariantGlNLinkHomology, Conventions 6) |
 | Reordering | The isomorphism `A ⊗ B ≅ B ⊗ A` is `(−1)^(ab)` times the swap on `Aᵃ ⊗ Bᵇ`; the swap of foam objects is unsigned (EquivariantGlNLinkHomology, Conventions 6) |
-| Crossings | The positive crossing is the one of DiagrammaticCoherence §1.4, with sign `TauCeti.OrientedPDCode.crossingSign` `+1` on PD-codes. Crossing complexes and their shifts are those of EquivariantGlNLinkHomology §2.2 (Ehrig–Tubbenhauer–Wedrich, Definition 3.3): at a positive crossing of two `1`-labelled strands the oriented smoothing sits in cochain degree `0` and the merge–split web in degree `1`, at a negative one in degrees `0` and `−1`, and the first Reidemeister curls are equivalent to the strand with no shift |
+| Crossings | The positive crossing is the one of DiagrammaticCoherence §1.4, with sign `TauCeti.OrientedPDCode.crossingSign` `+1` on PD-codes. Crossing complexes and their shifts are those of EquivariantGlNLinkHomology §2.2 (Ehrig–Tubbenhauer–Wedrich, Definition 3.3, with the sign of the quantum shift `x` of their (3-2) corrected as there): at a positive crossing of two `1`-labelled strands the oriented smoothing sits in cochain degree `0` and the merge–split web in degree `1`, at a negative one in degrees `0` and `−1`, and the first Reidemeister curls are equivalent to the strand with no shift |
 | Composition | `f ≫ g` is first `f`, then `g`, for morphisms, chain maps and movies; in prose `g ∘ f := f ≫ g` |
 | Cobordisms | Smooth oriented compact surfaces, collared at the ends, each component carrying a label in `{1, …, N}`; boundary orientation outward normal first, `∂Σ = −L₀ ⊔ L₁`; slices are read as `(time, link)` (KhovanovHomology, Conventions) |
 | Bidegrees | Over `Λ_N`, and over `R` when `R` is graded and `φ` homogeneous (§1.4): homology in cochain degree `i` and quantum degree `j`; a cobordism map has bidegree `(0, Σ_a a(N − a)χ(Σ_a))`, equivalently foam degree `−Σ_a a(N − a)χ(Σ_a)` |
@@ -491,7 +491,7 @@ preserved by planar insertion and do not change when the sign of a crossing is c
 quantum shifts (their Remark 4.11).
 
 The crossing complexes here are those of §2.2, with the shifts of Ehrig–Tubbenhauer–Wedrich,
-Definition 3.3: the normalization in which the complexes are invariant under first Reidemeister
+Definition 3.3, as corrected in EquivariantGlNLinkHomology §2.2: the normalization in which the complexes are invariant under first Reidemeister
 moves (their Remark 3.8), in which the favourite summand of every crossing complex lies in cochain
 degree `0`. The movie calculation of §5.4 uses this normalization and not the alternative of their
 Remark 3.8, which shifts under first moves and is invariant under fork slides. Since every crossing
