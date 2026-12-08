@@ -388,7 +388,7 @@ theorem waldhausen_theorem (M N : Type u) [TopologicalSpace M] [TopologicalSpace
     (hM : TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold M)
     (hN : TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold N)
     (e : ContinuousMap.HomotopyEquiv M N) :
-    ∃ h : M ≃ₜ N, e.toFun.Homotopic (h : C(M, N)) := by
+    ∃ h : M ≃ₜ N, e.toFun.Homotopic h.toContinuousMap := by
   sorry
 
 /-- The JSJ theorem (Jaco–Shalen, Johannson; Hatcher, Theorem 1.9): every closed orientable

@@ -169,7 +169,7 @@ def ofL2 : Lp ℝ 2 (boundaryMeasure (Ω : Set (Ambient E))) →L[ℝ] HMinusHal
 /-- **The weak conormal derivative** of `u ∈ H¹(Ω)` (README 1.4): `v ↦ ∫_Ω ∇u · ∇(lift v)`,
 where `lift v` is the minimal-norm lifting. It is the Neumann trace when `u` is harmonic. -/
 def conormalDerivative (u : W1p volume Ω 2) : HMinusHalf hΩ hb :=
-  (innerSL ℝ (W1p.gradient u)).comp (W1p.gradientL.comp (HHalf.subtypeL hΩ hb))
+  (innerSL ℝ (W1p.gradient u)).comp (W1p.gradient.comp (HHalf.subtypeL hΩ hb))
 
 /-- The trace is injective on the trace space: `ker γ ∩ (ker γ)ᗮ = 0`. -/
 theorem HHalf.traceL_injective : Function.Injective (HHalf.traceL hΩ hb) := by
