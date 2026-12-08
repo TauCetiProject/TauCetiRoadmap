@@ -235,10 +235,10 @@ theorem crr_noArbitrage_iff {T : ℕ} {P : Measure (Fin T → Bool)}
     NoArbitrage P (crrFiltration T) (crrPrice T S₀ a b) T ↔ a < 0 ∧ 0 < b := by
   sorry
 
-/-- 4.3 When `-1 < a < 0 < b` the tree has exactly one equivalent martingale measure: the
-product measure with up-probability `-a / (b - a)`. -/
+/-- 4.3 When `a < 0 < b` and `a ≠ -1` the tree has exactly one equivalent martingale measure:
+the product measure with up-probability `-a / (b - a)`. -/
 theorem crr_equivMartingaleMeasures {T : ℕ} {P : Measure (Fin T → Bool)}
-    (hP : ∀ ω, P {ω} ≠ 0) {S₀ a b : ℝ} (hS₀ : 0 < S₀) (ha₁ : -1 < a) (ha : a < 0)
+    (hP : ∀ ω, P {ω} ≠ 0) {S₀ a b : ℝ} (hS₀ : 0 < S₀) (ha₁ : a ≠ -1) (ha : a < 0)
     (hb : 0 < b) :
     equivMartingaleMeasures P (crrFiltration T) (crrPrice T S₀ a b) T =
       {crrMeasure T (-a / (b - a))} := by
