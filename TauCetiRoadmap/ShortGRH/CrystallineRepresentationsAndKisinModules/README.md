@@ -297,8 +297,8 @@ The inclusions and `B_cris` comparisons of 1.4 (f), (g) and 1.5 (e) are theorems
 The original source names below identify the proof being ported, not an instruction to retain its separate ring
 definitions.
 
-*Needs:* 1.1, 1.2; PadicPeriodRings §§3.1–3.3, 4.3, 5.1–5.3 (Mathlib's de Rham carriers, the logarithmic period,
-the maximal period rings and their canonical maps, topology, filtration and action).
+*Needs:* 1.1, 1.2; PadicPeriodRings §§3.1–3.3, 4.3, 5.1–5.3 (de Rham carriers, the logarithmic period,
+crystalline and maximal period rings, comparison maps and injective Frobenius).
 
 [ShortProof], `Lib/PadicHodge/PeriodRings/CrystallineRings.lean` (`New.Period.Amax`, `New.Period.Amax.xiDivP`,
 `New.Period.BPlus`, `New.Period.Bmax`, `New.Period.BdRPlus`, `New.Period.actAmax`, `New.Period.actBPlus`,
@@ -865,7 +865,7 @@ PadicHodgeRegulators §1.1. The same holds for a group over `G_p` acting through
 being compared by inflation along `j`; and the statements on admissibility, periods, jumps and the linear Frobenius
 hold for coefficients in `ℚ̄_p` ((b), 3.4 (i), 3.7).
 
-*Needs:* 1.3, 1.5; PadicPeriodRings §5.2, 6.1, 7.2–7.3; ArithmeticGaloisRepresentations §1.5; Mathlib
+*Needs:* 1.3, 1.5; PadicPeriodRings §§5.1–5.2, 6.1, 7.2–7.3; ArithmeticGaloisRepresentations §1.5; Mathlib
 `groupCohomology.H1`, `groupCohomology.map`, `continuousCohomology`
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.tensorAction`, `New.Period.fixedPeriods`,
@@ -2395,7 +2395,7 @@ of PadicPeriodRings §7.4; each implies the other. The first statement of 1.5 (c
 `φ − 1` on `B_max` with a prescribed class modulo `B_dR⁺`, is not part of that sequence.
 
 *Needs:* 1.3, 1.4, 1.5; PadicPeriodRings §§3.1–3.3 (the topological de Rham period rings and the algebraic-closure embedding),
-4.1–4.3 (the principal Fontaine divided-power envelope), 5.1–5.3 (period carriers and their structure maps),
+4.1–4.3 (the principal Fontaine divided-power envelope), 5.1–5.3 (crystalline and maximal period rings, comparison maps and injective Frobenius),
 7.1–7.2, 7.4 (fixed fields, regularity and the fundamental exact sequence)
 
 ### 7.2 Crystalline representations

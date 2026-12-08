@@ -2694,7 +2694,7 @@ the norm of idele classes from an intermediate field; for 2.2 (c)).
 ## Results taken from other roadmaps
 
 - The crystalline predicate defined by the period-comparison isomorphism: PadicPeriodRings §7.3.
-  Used in 5.1 and 5.2, through CrystallineRepresentationsAndKisinModules §3.1.
+  Used in 5.1, 5.2 and 11.2, through CrystallineRepresentationsAndKisinModules §3.1.
 - Chebotarev's density theorem, in the form that the Frobenius elements at places of prime norm outside a finite set meet
   every nonempty open set: ArithmeticGaloisRepresentations §5.1 states that the Frobenius elements above any set of
   places of Dirichlet density one are dense, and the places of prime norm outside a finite set form such a set, those
