@@ -17,17 +17,17 @@ The results are classical (Ehrenfest 1918, communicated 1917; Landau–Lifshitz 
 ### 1.1 Effective radial force (`circular_orbit_exists`)
 
 Define `radialForce (L k : ℝ) (d : ℕ) (r : ℝ) : ℝ := L ^ 2 / r ^ 3 - k * r ^ (1 - (d : ℤ))` and prove that for any `k > 0` and `r₀ > 0`, there exists `L : ℝ` with `radialForce L k d r₀ = 0` (`L² = k r₀^(4 - d)`).
-*Source:* Ehrenfest (1918; communicated 1917), Proc. Amsterdam Acad. 20, 200–209, §1–2.
+*Source:* Ehrenfest (1918; communicated 1917), Proc. Amsterdam Acad. 20, 200–209, §1 (pp. 200–202) and Appendix I (pp. 205–206).
 
 ### 1.2 Restoring derivative identity (`deriv_radialForce_at_orbit`)
 
 Prove that at any circular orbit `r₀ > 0` (`radialForce L k d r₀ = 0`), `deriv (radialForce L k d) r₀ = ((d : ℝ) - 4) * k * r₀ ^ (-(d : ℤ))`, and in particular vanishes for `d = 4`.
-*Source:* Ehrenfest (1918; communicated 1917), Proc. Amsterdam Acad. 20, 200–209, §2. The identity `G'(r₀) = (d − 4) k r₀^(−d)` is a direct computation from `radialForce` (not quoted from Tangherlini).
+*Source:* Ehrenfest (1918; communicated 1917), Proc. Amsterdam Acad. 20, 200–209, §1 (pp. 200–202) and Appendix I (pp. 205–206). The identity `G'(r₀) = (d − 4) k r₀^(−d)` is a direct computation from `radialForce` (not quoted from Tangherlini).
 
 ### 1.3 Restoring-rate dimension equivalence (`deriv_radialForce_lt_zero_iff`, `allCircularOrbitsStable_iff`)
 
 For `k > 0` and `r₀ > 0` with `radialForce L k d r₀ = 0`, prove `deriv (radialForce L k d) r₀ < 0 ↔ d < 4`, and deduce that among `d ≥ 3`, `AllCircularOrbitsStable d ↔ d = 3`.
-*Source:* Ehrenfest (1918; communicated 1917), Proc. Amsterdam Acad. 20, 200–209, §2.
+*Source:* Ehrenfest (1918; communicated 1917), Proc. Amsterdam Acad. 20, 200–209, §1 (pp. 200–202) and Appendix I (pp. 205–206).
 
 ### 1.4 Nonlinear ODE Lyapunov stability and instability (`d = 3`, `d = 4`, `d ≥ 5`)
 
@@ -47,7 +47,7 @@ Formalize the planar norms on `ℝ²` whose unit circles have self-perimeters `6
 ### 2.2 Regular `n`-gon perimeter (`ngonPerimeter_lt_two_pi`, `ngonPerimeter_tendsto`)
 
 Define `ngonPerimeter n = 2 * (n : ℝ) * Real.sin (Real.pi / n)` (the perimeter of the regular `n`-gon inscribed in the unit circle). Prove `ngonPerimeter n < 2 * Real.pi` for `n ≥ 3` and `Tendsto ngonPerimeter atTop (𝓝 (2 * Real.pi))`.
-*Source:* Mathlib (`sin x < x` for `x > 0`, and `sin x / x → 1`); exact lemma names to be checked in Lean before use.
+*Source:* Mathlib (`Real.sin_lt`: `sin x < x` for `0 < x`; `Real.continuous_sinc` with `Real.sinc_zero`: `sinc` is continuous and `sinc 0 = 1`).
 
 ## Layer 3: Quantum dilation stability and quadratic-form lower bounds
 
@@ -67,12 +67,12 @@ Prove:
 ### 3.3 All-coupling uniqueness (`bddBelowAllCouplings_iff`)
 
 Among `d ≥ 3` with `T, W > 0`, prove `BddBelowAllCouplings d T W ↔ d = 3`.
-*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651, per the Springer abstract (full text is paywalled; only the abstract was checked): the postulate of stable bound orbits or states singles out `n = 3`; for the `n`-dimensional Schrödinger hydrogen atom it excludes `n > 3`; the all-coupling statement for `-β / r²` is proposed here as a check.
+*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651, per the Springer abstract (full text is paywalled; only the abstract was checked): the postulate of stable bound orbits or states singles out `n = 3`; for the `n`-dimensional Schrödinger hydrogen atom it excludes `n > 3`; the all-coupling statement for `-k / r^(d-2)` is proposed here as a check.
 
 ### 3.4 Unitary dilation group and `C_c^∞(ℝ^d \ {0})` quadratic-form classification (`coulombForm_three_ge`, `coulombForm_four_nonneg_iff`, `coulombForm_unbounded_of_five_le`)
 
 Using `QuantumFoundations` §8.1 (unitary dilation scaling of kinetic and homogeneous potential forms) and Hardy's inequality (`HardyHilbertAndCarlemanInequalities` for the radial reduction on `(0, ∞)`, and `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3 for the `d`-dimensional `C_c^∞(ℝ^d \ {0})` Hardy constant `(d - 2)² / 4`), classify the quadratic form `q_k(u) = ∫ |∇u|² - k ∫ |u|² / |x|^(d-2)` on `C_c^∞(ℝ^d \ {0})`:
-- `d = 3` (`coulombForm_three_ge`): bounded below by `-k² ‖u‖²` for every `k > 0` (from Hardy's constant `1/4` + Cauchy–Schwarz `W ≤ 2 ‖u‖ √T` and `3.2`: `T - k W ≥ T - 2 k ‖u‖ √T ≥ -k² ‖u‖²`; the bound `−k²‖u‖²` is not sharp; the sharp constant `−k²/4` (hydrogen ground-state scale, `ħ = 2m = 1`) is quoted from standard hydrogen theory and is not derived in this roadmap; it needs a primary citation before use; in `Suggested.lean`, `coulombForm_three_ge` is stated on all of `C_c^∞(ℝ³)` rather than `C_c^∞(ℝ³ \ {0})`, since `1/|x|` is locally integrable in `ℝ³`).
+- `d = 3` (`coulombForm_three_ge`): bounded below by `-k² ‖u‖²` for every `k > 0` (from Hardy's constant `1/4` + Cauchy–Schwarz `W ≤ 2 ‖u‖ √T` and `3.2`: `T - k W ≥ T - 2 k ‖u‖ √T ≥ -k² ‖u‖²`; the bound `−k²‖u‖²` is not sharp; the sharp bound is `−(k²/4) ‖u‖²` (hydrogen ground-state scale, `ħ = 2m = 1`), from `HardyAndRellichInequalitiesInSeveralVariables` 1.1 at `p = 1, s = 0, n = 3` (constant `1/2`) applied to `|u|²`: `∫ |u|² / |x| ≤ ½ ∫ |∇|u|²| ≤ ‖u‖ ‖∇u‖`, hence `T - k W ≥ T - k ‖u‖ √T ≥ -(k²/4) ‖u‖²`; in `Suggested.lean`, `coulombForm_three_ge` is stated on all of `C_c^∞(ℝ³)` rather than `C_c^∞(ℝ³ \ {0})`, since `1/|x|` is locally integrable in `ℝ³`).
 - `d = 4` (`coulombForm_four_nonneg_iff`): nonnegative on `C_c^∞(ℝ⁴ \ {0})` if and only if `k ≤ (4 - 2)² / 4 = 1`.
 - `d ≥ 5` (`coulombForm_unbounded_of_five_le`): unbounded below relative to `‖u‖²` for every `k > 0` (by dilation scaling `λ² T - k λ^(d - 2) W → -∞`).
 *Source:* Landau–Lifshitz (1977), Vol. 3, §35, pp. 114–116; `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3; `QuantumFoundations` §8.1.
@@ -87,7 +87,7 @@ For `d ≥ 3`, simultaneous classical Lyapunov stability of every circular-orbit
 ### 4.2 Check (`d = 4` and `d = 5`)
 
 Verify that `d = 4` fails both criteria (linearly drifting circular-orbit perturbations `(r₀ + ε t, ε)` and critical collapse for `k > 1`) and `d = 5` fails both (positive-eigenvalue orbital instability and unbounded-below quantum energy for every `k > 0`).
-*Source:* Ehrenfest (1918; communicated 1917); Tangherlini (1963, abstract only); Landau–Lifshitz (1977), §35, p. 114.
+*Source:* Ehrenfest (1918; communicated 1917); Tangherlini (1963, abstract only); Landau–Lifshitz (1977), Vol. 3, §35, pp. 114–116.
 
 ## Scope and ownership
 
@@ -109,7 +109,7 @@ Verify that `d = 4` fails both criteria (linearly drifting circular-orbit pertur
 
 ### From `HardyHilbertAndCarlemanInequalities` and `HardyAndRellichInequalitiesInSeveralVariables`
 - `HardyHilbertAndCarlemanInequalities` (`hardy_deriv_le`): half-line Hardy inequality `∫₀^∞ |F'(x)|² dx ≥ (1 / 4) ∫₀^∞ |F(x) / x|² dx` under the hypothesis that `F` is absolutely continuous on every `[a, b] ⊂ (0, ∞)` with `F(x) → 0` as `x → 0⁺` (used for the radial reduction).
-- `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3 (`p = 2, s = 0`, constant `(2 / (d - 2))²`): `d`-dimensional Hardy inequality on `C_c^∞(ℝ^d \ {0})` for `d ≥ 3` (needed for `d = 4` non-radial functions in 3.4).
+- `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3 (`p = 2, s = 0`, constant `(2 / (d - 2))²`): `d`-dimensional Hardy inequality on `C_c^∞(ℝ^d \ {0})` for `d ≥ 3` (needed for `d = 4` non-radial functions in 3.4); §1.1 at `p = 1, s = 0, n = 3` (constant `1/2`) for the sharp constant `−k²/4` in 3.4.
 
 ## Provenance
 
