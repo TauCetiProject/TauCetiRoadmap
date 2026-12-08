@@ -187,7 +187,7 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `IntegralLattices.6D` (TauCetiRoadmap/IntegralLattices/README.md:2523): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B, unresolved reference GlobalQuadraticForms Layer 0. Goals: LMFDB.
 - `IntegralLattices.6E` (TauCetiRoadmap/IntegralLattices/README.md:2558): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B. Goals: LMFDB.
 - `IntegralLattices.6G` (TauCetiRoadmap/IntegralLattices/README.md:2630): unresolved reference IntegralLattices §0F, unresolved reference IntegralLattices §0G, unresolved reference IntegralLattices §2B, unresolved reference GlobalQuadraticForms Layer 0. Goals: LMFDB.
-- `ModularCurves.3.2` (TauCetiRoadmap/ModularCurves/README.md:1979): route choice ModularCurves §0.8 or ModularCurves Layer 4. Goals: LMFDB.
+- `ModularCurves.3.2` (TauCetiRoadmap/ModularCurves/README.md:1981): route choice ModularCurves §0.8 or ModularCurves Layer 4. Goals: LMFDB.
 - `ModularForms.10D` (TauCetiRoadmap/ModularForms/README.md:1139): unresolved reference ModularCurves Layer 4C, unresolved reference ModularCurves Layer 0E, unresolved reference ModularCurves Layer 9E. Goals: LMFDB.
 - `Rank24LatticeConstructions.3.1` (TauCetiRoadmap/Rank24LatticeConstructions/README.md:483): route choice Rank24LatticeConstructions §2.1 or Rank24LatticeConstructions §2.2. Goals: LMFDB.
 
