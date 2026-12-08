@@ -1031,11 +1031,11 @@ split primes for a large level, and a bound for a Selmer group relaxed at split 
 *Method of the formal proof:* the formal proof works with the Selmer cocycles that may ramify at split primes and with
 *relations off a finite set `T`* (11.1), functions on `G_K` with the properties (i) and (ii) of the restrictions of
 dual Selmer classes, and proves its statements without local or global duality: there are finitely many relations
-off `T`; in (b) the level `q` is large, and for an open normal subgroup acting trivially on the `m`-th roots of the
+off `T`; in (b1), (b2) the level `q` is large, and for an open normal subgroup acting trivially on the `m`-th roots of the
 `U`-invariant `q`-units, Chebotarev's theorem gives split primes whose Frobenius elements meet each of its cosets that
 meets `U`, so that a linear form that vanishes on the values at the tame generators of all cocycles that may ramify at
 these primes is given by a relation; in (c) the count of 4.4 bounds the cocycles that may ramify at the split primes,
-and through them the group of linear forms that annihilate their values; and (d) puts (b) and (c) together into the
+and through them the group of linear forms that annihilate their values; and (d) puts (b1), (b2) and (c) together into the
 inequality `#Z(∅)·#M^{#S+r_∞} ≤ #(relations off T)·#M·∏_{v∈S} #A_v` of 11.1 (e), for `K` totally complex, `M`
 killed by `ℓ^r` and `σ` as in (d) central modulo `U`, when a prime `p` can be avoided, with `T ⊃ S` a finite set of
 places prime to `p`. The *Proof route* derives (i)–(iii), (b2) and (d) from class field theory and the formula of
@@ -1171,7 +1171,7 @@ of Greenberg and Wiles (ArithmeticGaloisDuality §R02.5.1) with 4.5 (b2) and Che
 
 *Method of the formal proof:* the formal proof states the bound for the reductions modulo `ℓ` of the relations off a
 finite set `T` (11.1), for local conditions given as modules of functions: the functions on `D_{A_v}` that vanish on
-`D_{A_v}`, respectively on `D_{A_v} ∩ ker κ`. By its form of 4.5 (b), linear forms on the group `M[ℓ]` of order `ℓ`
+`D_{A_v}`, respectively on `D_{A_v} ∩ ker κ`. By its form of 4.5 (b1), (b2), linear forms on the group `M[ℓ]` of order `ℓ`
 come from relations; against this, 4.4 (a) applies to `M[ℓ]` over the open subgroup acting trivially on `M[ℓ]` and on
 `μ_ℓ`, whose index is prime to `ℓ`, with the central element taken in the procyclic image of `κ`, and bounds the
 cocycles killed by `ℓ`.
@@ -1290,7 +1290,7 @@ of `L` is that of `−u − 1`; (c) the tensor product of lattices in `(F, K, U)
 `(F, K′, U′)` is in `(F, ∅, U + U′)`; (d) if `s` maps into inertia and `K`, `K′` relate `s` to monic `q`, `r` over `ℤ_p`, a
 monic polynomial of degree at most `deg q·deg r` over `ℤ_p` kills `s⁻¹` on the Tate dual of `Y ⊗ L`; (e) a lattice on which
 `Γ` acts through `χ^c` is in the class `(F, ∅, {−c})`; (f) in the setting of the last part of (3), the dual defect is
-`0` exactly when `H¹_f(K, L)^{⊥𝒬} = H¹_f(K, L)`.
+`0` exactly when `H¹_f(K, L)^{⊥𝒬} = H¹_f(K, L)`, a check of the definition, as an `O`-module of length `0` is `0`.
 
 *Needs:* CrystallineRepresentationsAndKisinModules §§3.1, 3.2, 3.3, 3.4, 3.6, 3.7, 4.1 (definitions, Tate twists, Hodge
 frames, jumps, admissibility, linear Frobenius, the Bloch–Kato condition on a lattice).
