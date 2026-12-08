@@ -249,7 +249,12 @@ since all factors other than `B − A ≤ 0` and `B' − A' ≤ 0` are nonnegati
 **Theorem** (`reliability_sShape`). If `W` is coherent and `ι` has at least two elements, there is
 `p₀ ∈ [0, 1]` such that `h(p) < p` for `0 < p < p₀` and `h(p) > p` for `p₀ < p < 1`, where `h(p)`
 is the reliability function at the constant vector `p`. (Brown–Mol, §1, p. 2, stating the results
-of Birnbaum, Esary and Saunders; the proof below is written here.)
+of Birnbaum, Esary and Saunders; Brown–Mol's coherent set systems are our monotone systems, and
+relevance is needed, see the Checks below; the proof below is written here.)
+
+"S-shape" here means that `h(p) − p` changes sign at most once on `(0, 1)`, from negative to
+positive; `p₀` may be `0` or `1`, as for the parallel and series systems in the Checks. Brown–Mol
+call `h` S-shaped when the crossing is interior; see the last Check for when it is.
 
 **Route.** (Proved here.)
 
@@ -287,6 +292,14 @@ of Birnbaum, Esary and Saunders; the proof below is written here.)
 - Two components are needed: the coherent system with one component has `h(p) = p` on `[0, 1]`.
   Relevance is needed: on two components, the family of sets containing component `0` has
   `h(p) = p`.
+- The interior case. If no singleton is a working set and every set of `n − 1` components is
+  one (`n = card ι`), then `0 < p₀ < 1`. (Proved here.) As in step 4, `∅ ∉ W` and `univ ∈ W`, so
+  `h(p) = ∑_{k ≥ 2} N_k p^k (1 − p)^(n−k) ≤ |W| p²` on `[0, 1]`, and `h(p) < p` for
+  `0 < p < 1/|W|`; hence `p₀ ≥ 1/|W| > 0`. The dual has no singleton (`{j} ∈ dual W` says
+  `univ \ {j} ∉ W`), `∅ ∉ dual W` and `univ ∈ dual W`, so the same bound and step 1 give
+  `1 − h(p) = h_dual(1 − p) < 1 − p` for `1 − 1/|dual W| < p < 1`, and `p₀ < 1`. The 2-out-of-3
+  system and the bridge are of this kind; an exact check over the coherent systems on two to four
+  components confirms the two bounds on `p₀` for the 61 systems of this kind.
 - An exact computation over all coherent systems with at most four components (the families
   closed upwards number 2, 3, 6, 20 and 168 for `n = 0, …, 4`) finds at most one root of
   `h(p) = p` in `(0, 1)` and the sign pattern above.
@@ -325,10 +338,14 @@ nonincreasing in `x`, stated without division. (Proved here.)
   towards `z` by `h = min(z − u, v − z)`. The hypothesis, with the pair `(u, v)` and the shift `h`
   (here `u ≤ v − h`), says the product of the values of `S` does not decrease; after at most `m`
   moves every point is `z`, so `S(x)^k S(y)^(m−k) ≤ S(z)^m`. For irrational `a`, take rationals
-  `a_n ↑ a`: the points `z_n = a_n x + (1 − a_n) y` decrease to `z`, `S(z_n) → S(z)` because
-  `S = 1 − cdf μ` is right-continuous (`StieltjesFunction.right_continuous`), and the left sides
-  converge by continuity of `Real.rpow` in the exponent for positive bases. Convert between
-  `μ (Ioi x)` and `μ.real (Ioi x)` through finiteness of `μ`.
+  `a_n ↑ a` with `a_n < a`: the points `z_n = a_n x + (1 − a_n) y` decrease to `z` and
+  `z_n − z = (a − a_n)(y − x) > 0`, so the sets `Ioi z_n` increase to `Ioi z` and
+  `μ (Ioi z_n) → μ (Ioi z)` by continuity from below
+  (`MeasureTheory.tendsto_measure_iUnion_atTop`); since `μ (Ioi z)` is finite,
+  `S(z_n) → S(z)` (`ENNReal.tendsto_toReal`). This holds for every finite measure, not only for
+  probability measures. The left sides converge by continuity of `Real.rpow` in the exponent for
+  positive bases (`Real.continuousAt_const_rpow`). Convert between `μ (Ioi x)` and
+  `μ.real (Ioi x)` through finiteness of `μ`.
 
 **Checks.**
 
@@ -340,8 +357,8 @@ nonincreasing in `x`, stated without division. (Proved here.)
   weights `1/3`, `2/3` (combination `0`) the product `S(−1)^(1/3) S(1/2)^(2/3) = 2^(−2/3) ≈ 0.630`
   exceeds `S(0) = 1/2`.
 
-*Needs:* `TauCeti.LogConcave`; Mathlib `ProbabilityTheory.cdf`,
-`StieltjesFunction.right_continuous`.
+*Needs:* `TauCeti.LogConcave`; Mathlib `MeasureTheory.tendsto_measure_iUnion_atTop`,
+`ENNReal.tendsto_toReal`, `Real.continuousAt_const_rpow`.
 
 ### 2.2 IFR ⇒ IFRA ⇒ NBU ⇒ NBUE
 
@@ -353,8 +370,8 @@ nonincreasing in `x`, stated without division. (Proved here.)
 
 **Route.** (Proved here; Enger proves the first implication for laws with a hazard rate.)
 
-- IFR ⇒ IFRA. First, `S(0) ∈ {0, 1}`: if `S(0) > 0`, right-continuity gives `t' > 0` with
-  `S(t') > 0`; for `δ > 0`, `0` is the combination of `−δ` and `t'` with weights
+- IFR ⇒ IFRA. First, `S(0) ∈ {0, 1}`: if `S(0) > 0`, the sets `Ioi (1/(k + 1))` increase to
+  `Ioi 0`, so continuity from below gives `t' > 0` with `S(t') > 0`; for `δ > 0`, `0` is the combination of `−δ` and `t'` with weights
   `t'/(t' + δ)` and `δ/(t' + δ)`, and `S(−δ) = 1`, so `S(0) ≥ S(t')^(δ/(t' + δ)) → 1`. If
   `S(0) = 0` then `S(t) = 0` for `t ≥ 0` and the IFRA inequality reads `0 ≤ S(αt)`. If `S(0) = 1`,
   log-concavity at `t` and `0` with weights `α` and `1 − α` gives `S(αt) ≥ S(t)^α`.
@@ -374,7 +391,7 @@ nonincreasing in `x`, stated without division. (Proved here.)
 - The atom at `0` in IFRA: the law `(1/2) δ_0 + (1/2) δ_1` is not IFRA, since at `t = 1/2`,
   `α = 1/2`, `S(t)^α = 1/√2 > S(αt) = 1/2`.
 
-*Needs:* `TauCeti.LogConcave`; Mathlib `StieltjesFunction.right_continuous`,
+*Needs:* `TauCeti.LogConcave`; Mathlib `MeasureTheory.tendsto_measure_iUnion_atTop`,
 `MeasureTheory.Integrable.integral_eq_integral_meas_lt`, `Real.rpow_add`.
 
 ### 2.3 Convolution
@@ -579,7 +596,9 @@ with `μ.real (Ioi t)` for the survival function where PaperLib has its own `sur
   equal), `Mathlib/Algebra/Polynomial/Roots.lean`.
 - `Finset.prod_add`, `Mathlib/Algebra/BigOperators/Ring/Finset.lean`.
 - `Real.rpow_le_rpow` (`0 ≤ x`, `x ≤ y`, `0 ≤ z`), `Real.rpow_add` (positive base).
-- `ProbabilityTheory.cdf` and `StieltjesFunction.right_continuous`.
+- `MeasureTheory.tendsto_measure_iUnion_atTop` (monotone family of sets, countably generated
+  `atTop`): continuity from below, `Mathlib/MeasureTheory/Measure/MeasureSpace.lean`;
+  `ENNReal.tendsto_toReal` (finite limit); `Real.continuousAt_const_rpow` (nonzero base).
 - `MeasureTheory.Integrable.integral_eq_integral_meas_lt` (integrable, almost everywhere
   nonnegative), `Mathlib/MeasureTheory/Integral/Layercake.lean`.
 - `MeasureTheory.Measure.conv_dirac`, `MeasureTheory.Measure.conv_assoc`,
