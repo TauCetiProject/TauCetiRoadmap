@@ -16,8 +16,8 @@ which is active here since `SSet.modelCategoryQuillen` is open.
 
 Cofibrations are the monomorphisms and fibrations the Kan fibrations, Mathlib's scoped classes in
 `SSet.modelCategoryQuillen`. Weak equivalences are Tau Ceti's `SSet.IsWeakHomotopyEquivalence`,
-which is in Tau Ceti `main` after the pinned revision `2fd255d` (file
-`TauCeti/AlgebraicTopology/SimplicialSet/WeakHomotopyEquivalence.lean`) and not at the pin. This
+which is on Tau Ceti `main` (file
+`TauCeti/AlgebraicTopology/SimplicialSet/WeakHomotopyEquivalence.lean`) and not yet at the pin. This
 file therefore restates that definition as `IsWeakHomotopyEquivalence` below, with the same body,
 and the statements are to be read with Tau Ceti's class in its place.
 
@@ -33,9 +33,10 @@ fibrations are Mathlib's.
 Headline statements not stated here, with what is missing at the pins:
 * combinatoriality (§1.2.2): no class of combinatorial model categories exists at the pins (Part
   ModelCategories §4.1.1 defines one); for this structure its content is that the cofibrations
-  are `modelCategoryQuillen.I.rlp.llp`, Tau Ceti's `SSet.modelCategoryQuillen.llp_rlp_I` after
-  the pin, and the trivial cofibrations `modelCategoryQuillen.J.rlp.llp`, Mathlib's
-  `SSet.anodyneExtensions_eq_llp_rlp` with `anodyneExtensions_eq` below;
+  are `modelCategoryQuillen.I.rlp.llp`, Tau Ceti's `SSet.modelCategoryQuillen.llp_rlp_I` (on
+  Tau Ceti `main`, not yet at the pin), and the trivial cofibrations
+  `modelCategoryQuillen.J.rlp.llp`, Mathlib's `SSet.anodyneExtensions_eq_llp_rlp` with
+  `anodyneExtensions_eq` below;
 * the second clause of §3.2.3, through `Ex^∞`: `SSet.exInfty` (§2.2.1) is built from the
   last-vertex map, which is not at the pin;
 * the connectivity of diagonals (§4.4.3): it needs the `n`-connective maps of §4.1.2, defined
