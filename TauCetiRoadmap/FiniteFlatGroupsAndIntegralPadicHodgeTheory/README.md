@@ -647,7 +647,7 @@ p. 38: the finite-level sequence; Stix 2012, §9.2(5), p. 56: the tower-level st
 §8.1.1, Proposition 40(4), p. 39: the splitting in the opposite order.)
 
 *Needs:* §R07.1.6; §R07.1.5; AbelianSchemesAndArithmeticModuli §A4.5
-(`BarsottiTate.connectedEtale`); TauCetiRoadmap.ModularCurves Layers 0C and `7E`; Mathlib
+(`BarsottiTate.connectedEtale`); TauCetiRoadmap.ModularCurves Layers 0C, 0.10 and `7E`; Mathlib
 `HenselianLocalRing`.
 
 **Checks.**
@@ -8536,7 +8536,7 @@ for good reduction at `p > 2`, by Fontaine's bound against the root discriminant
 ### Dependencies
 
 Layers R07.1–R07.4; AbelianSchemesAndArithmeticModuli Layer A3 and §§A4.5 and A4.CR.7.2;
-DerivedModuleAlgebra §§0.4, 0.8; TauCetiRoadmap.ModularCurves Layers 0B, 0C, 0E, 2A and 7E;
+DerivedModuleAlgebra §§0.4, 0.8; TauCetiRoadmap.ModularCurves Layers 0B, 0C, 0E, 0.10, 2A and 7E;
 SchemeAndStackFoundations §§4.4 and 4.8;
 TauCetiRoadmap.LocalFieldsRamification Layers 3–4 (finite-residue ramification);
 RamificationOfCompleteDiscretelyValuedFields §§3a.1–3a.2, 4a.1 and 4a.3 (ramification over
