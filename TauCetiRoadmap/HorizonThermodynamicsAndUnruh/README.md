@@ -19,7 +19,7 @@ The wedge and de Sitter thermal-state theorems are stated by no other roadmap; `
 ### 1.1 Rindler kinematics check (`rindlerSpace_sq_sub_rindlerTime_sq`, `rindlerVelocity_norm`, `rindlerAcceleration_norm`)
 
 Prove `rindlerSpace a τ ^ 2 - rindlerTime a τ ^ 2 = 1 / a ^ 2` and `deriv (deriv (rindlerSpace a)) τ ^ 2 - deriv (deriv (rindlerTime a)) τ ^ 2 = a ^ 2` (for all `a : ℝ`), and `deriv (rindlerTime a) τ ^ 2 - deriv (rindlerSpace a) τ ^ 2 = 1` for `a ≠ 0`.
-*Source:* Unruh (1976), Phys. Rev. D 14, 870–892, §II (uniformly accelerated worldline hyperbola parametrization in `(t, x)`).
+*Source:* Unruh (1976), Phys. Rev. D 14, 870–892, §II, Eqs. (2.1)–(2.2), p. 878 (uniformly accelerated worldline parametrization at constant `ρ` with `a = 1 / (2 √ρ)`).
 
 ### 1.2 Imaginary-time periodicity check (`worldlineC_antiperiodic_pi`, `worldlineC_periodic_two_pi`, `rindlerSpaceC_period_ge`)
 
@@ -29,7 +29,7 @@ For `a ≠ 0`, prove that `rindlerTimeC a` and `rindlerSpaceC a` are antiperiodi
 ### 1.3 Unruh inverse-temperature check (`unruhTemperature_mul_period`, `unruhTemperature_pos`)
 
 Prove `unruhTemperature a * (2 * Real.pi / a) = 1` for `a ≠ 0` and `0 < unruhTemperature a` for `0 < a`.
-*Source:* Unruh (1976), Phys. Rev. D 14, 870–892, §II (Unruh temperature scale `T_U = a / (2π)` in natural units).
+*Source:* Unruh (1976), Phys. Rev. D 14, 870–892, §III, Eq. (3.10) and the sentence following it, p. 885 ("thermal bath of scalar photons of temperature `a / 2π`" in natural units).
 
 ### 1.4 Right-wedge vacuum KMS state (headline target; not yet statable at pinned Tau Ceti)
 
@@ -87,5 +87,5 @@ For `kB ≠ 0`, `G ≠ 0`, `hbar ≠ 0`, `c ≠ 0`, prove `gibbonsHawkingTempera
 - J. J. Bisognano and E. H. Wichmann, *On the duality condition for a Hermitian scalar field*, J. Math. Phys. 16 (1975), 985–1007, DOI `10.1063/1.522605`.
 - J. D. Bekenstein, *Black holes and entropy*, Phys. Rev. D 7 (1973), 2333–2346.
 - S. W. Hawking, *Particle creation by black holes*, Commun. Math. Phys. 43 (1975), 199–220.
-- W. G. Unruh, *Notes on black-hole evaporation*, Phys. Rev. D 14 (1976), 870–892.
+- W. G. Unruh, *Notes on black-hole evaporation*, Phys. Rev. D 14 (1976), 870–892, DOI `10.1103/PhysRevD.14.870`.
 - G. W. Gibbons and S. W. Hawking, *Cosmological event horizons, thermodynamics, and particle creation*, Phys. Rev. D 15 (1977), 2738–2751.
