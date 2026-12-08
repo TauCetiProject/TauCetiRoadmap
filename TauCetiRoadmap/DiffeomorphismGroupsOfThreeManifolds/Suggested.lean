@@ -58,8 +58,11 @@ cylinder `S² × ℝ`; the Nil metrics of README §8.2, and with them the assemb
 whose Nil case is stated for a Nil metric; the homotopy equivalence `Isom(M) → Diff(M)` of README
 §5.3 for the standard geometric metric of an `ℍ² × ℝ` or `SL₂~` manifold, a metric that
 `TauCeti.HasGeometricStructure` (a homeomorphism to a quotient of the model space) does not
-provide; and the space of embedded spheres of README §3.1 and the embedding spaces of README
-§1.2, which need GeometricTopology §3.3's topology on `Emb(N, M)`.
+provide; the space of embedded spheres of README §3.1 and the embedding spaces of README
+§1.2, which need GeometricTopology §3.3's topology on `Emb(N, M)`; and the splitting
+`O(n + 1) × Diff(Dⁿ, ∂) → Diff(Sⁿ)`, `(A, f) ↦ A ∘ ι(f)`, of README §1.3, which needs the map
+`ι` extending a diffeomorphism of `Dⁿ` fixing the boundary by the identity to `Sⁿ`, absent at the
+pins.
 -/
 
 @[expose] public section
@@ -96,8 +99,9 @@ theorem cwType_discDiff (n : ℕ) [NeZero n] : TauCeti.CWType (TauCeti.DiscDiff 
 /-! ## Layer 1: the sphere and the disc in every dimension -/
 
 /-- In every dimension `n + 1 ≥ 1`, the reference inclusion `O(n + 2) → Diff(Sⁿ⁺¹)` is a homotopy
-equivalence exactly when `Diff(Dⁿ⁺¹, ∂)` is contractible (README §1.3): `Diff(Sⁿ⁺¹)` is
-homotopy equivalent to `O(n + 2) × Diff(Dⁿ⁺¹, ∂)` compatibly with the inclusion of `O(n + 2)`. -/
+equivalence exactly when `Diff(Dⁿ⁺¹, ∂)` is contractible (README §1.3). The route is the homotopy
+equivalence `O(n + 2) × Diff(Dⁿ⁺¹, ∂) → Diff(Sⁿ⁺¹)`, `(A, f) ↦ A ∘ ι(f)`, of README §1.3, which
+this statement does not record. -/
 theorem isHomotopyEquiv_orthogonalToDiffSphere_iff_contractibleSpace_discDiff (n : ℕ) :
     (∃ e : ContinuousMap.HomotopyEquiv (Matrix.orthogonalGroup (Fin (n + 2)) ℝ)
         (TauCeti.Diff (𝓡 (n + 1)) (sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1) ∞),

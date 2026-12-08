@@ -991,14 +991,30 @@ unique on a quotient of the cylinder, and on a quotient of the sphere the unique
 `∫ e^{−φ} dμ_g`; this `φ` depends continuously on `g` in the `C^∞` topology and is `0` on
 `Met_CC(M)`, so multiplying by `e^{2φ}` gives a null-homotopy in `Met_CC(M)`.
 
+Weak contractibility gives contractibility through CW type. For a quotient `M` of the round sphere,
+`Met_CC(M) = Met_1(M)` (quotients of the cylinder have infinite fundamental group), a metric ANR by
+§2.3. For a quotient of the round cylinder, `S² × S¹` or `RP³ # RP³` (Bamler–Kleiner 2019, proof of
+Lemma 9.2), `Met_CC(M)` is not one `Diff(M)`-orbit; prove that it is a metric ANR. Route: as in
+§2.3, for `g` near `g₀` the developing map `D_g : M̃ → S² × ℝ`, normalized at a `g`-orthonormal
+frame, continuous in `g`, whose last vector spans the kernel of `Ric_g`, and its holonomy `ρ_g`
+depend continuously on `g`. Choose `ρ₀`-to-`ρ` equivariant diffeomorphisms `F_ρ` of `S² × ℝ` for
+`ρ` in a neighbourhood `R` of `ρ₀` in `Hom(π₁M, Isom(S² × ℝ))`, continuous in `ρ`, with `F_{ρ₀}`
+the identity (GeometricTopologyPartII §1.3, item 1, carried out continuously in `ρ`), and let `m_ρ`
+be the metric on `M` that `F_ρ` pulls back from `(S² × ℝ)/ρ(π₁M)`. Then `F_{ρ_g}⁻¹ ∘ D_g` descends
+to a diffeomorphism `ψ_g` of `M`, continuous in `g`, with `ψ_g^* m_{ρ_g} = g`, so `g ↦ (ψ_g⁻¹, ρ_g)`
+is a continuous local section of `(φ, ρ) ↦ φ · m_ρ` and exhibits a neighbourhood of `g₀` as a
+retract of an open subset of `Diff(M) × R`. That product is a metric ANR by the argument of §1.1,
+`R` being a manifold (an open subset of `Isom(S² × ℝ)` when `π₁M = ℤ`; pairs of maps
+`(x, t) ↦ (−x, 2c − t)` when `π₁M = ℤ/2 ∗ ℤ/2`), and Hanner's theorem (§1.1) concludes.
+
 **Checks.**
 - *`T³`.* `π₁(T³) = ℤ³` is not a free product of finite and infinite cyclic groups, so `T³` is not
   a connected sum of spherical space forms and copies of `S² × S¹`, and `Met_PSC(T³)` is empty by
   the characterization above: the theorem needs "empty or", and is not the statement that
   `Met_PSC(M)` is contractible.
 
-*Needs:* §§6.1–6.2, 7.1 (SingularRicciFlows §§6.2, 7.2–7.3); §§1.1, 2.1; PositiveScalarCurvature Layers
-1–3.
+*Needs:* §§6.1–6.2, 7.1 (SingularRicciFlows §§6.2, 7.2–7.3); §§1.1, 2.1, 2.3;
+GeometricTopologyPartII §§1.1, 1.3; PositiveScalarCurvature Layers 1–3.
 
 ### 7.3 Hyperbolic manifolds
 
@@ -1055,7 +1071,8 @@ Kleiner), the Weeks manifold.
 
 ### Dependencies
 
-Layers 1–3 and 6 (SingularRicciFlows Layers 1–7); PositiveScalarCurvature; GeometricTopology §7.2.
+Layers 1–3 and 6 (SingularRicciFlows Layers 1–7); PositiveScalarCurvature; GeometricTopology §7.2;
+GeometricTopologyPartII §§1.1, 1.3.
 
 ## Layer 8: the remaining prime manifolds and the classification
 
@@ -1103,9 +1120,9 @@ and 3.1 that `M` is not Haken): for a closed connected three-manifold `M` that i
 `TauCeti.HasGeometricStructure M .nil` and a Nil metric `g₀`, `Isom(M, g₀) → Diff(M)` is a homotopy
 equivalence. Route (Bamler–Kleiner 2023, §§2–3): the unit-volume Nil metrics on `M` are unique up
 to isometry and scaling (Lemma 2.4), the metric form of §2.4 holds (Lemma 2.5), large-diameter
-behaviour is excluded (Lemma 2.7), curvature and time estimates for Ricci flow from almost-flat
-initial data (Lemma 2.9), a continuous projection of almost-flat metrics onto Nil metrics fixing
-Ricci flows of Nil metrics (Lemma 2.13), and
+behaviour is excluded (Lemma 2.7; SingularRicciFlows §7.3), curvature and time estimates for Ricci
+flow from almost-flat initial data (Lemma 2.9; SingularRicciFlows §7.1), a continuous projection
+of almost-flat metrics onto Nil metrics fixing Ricci flows of Nil metrics (Lemma 2.13), and
 extension over balls (Lemmas 3.1–3.2), following §7.3.
 
 **Checks.**
@@ -1160,7 +1177,9 @@ Layers 3–7; GeometricTopology Layer 8; GeometricTopologyPartII §8.3.
 This roadmap owns:
 
 - the CW type of diffeomorphism groups of closed manifolds, of `Diff(Dⁿ, ∂)` and of the relative
-  groups, with the Fréchet form of Dugundji's theorem and Hanner's theorem (§1.1);
+  groups, with the Fréchet form of Dugundji's theorem and Hanner's theorem (§1.1), including its
+  finite-dimensional case, that every finite-dimensional manifold is a metric ANR of CW type (the
+  statement FourManifolds asks of GeometricTopology for topological manifolds, owned here);
 - the relative restriction fibrations, the parametrized uniqueness of collars and linearization of
   germs, and the splitting `Diff(Sⁿ) ≃ O(n + 1) × Diff(Dⁿ, ∂)` with its consequences in every
   dimension (§§1.2–1.3);
@@ -1289,12 +1308,7 @@ metric and smooth isometries), Layer 3 (Gromov–Lawson surgery and connected su
 
 ### From TauCetiRoadmap.Poincare3D
 
-§1.3 (normalized metrics) and §3.2 (the spacetime carrier), through the SingularRicciFlows
-roadmap, which specializes it.
-
-### From TauCetiRoadmap.RicciFlow
-
-Layer 3 (maximal Ricci flows on closed manifolds, Shi's derivative estimates, continuation).
+§3.2 (the spacetime carrier), through the SingularRicciFlows roadmap, which specializes it.
 
 ### From the SingularRicciFlows roadmap
 
@@ -1354,45 +1368,23 @@ DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversalit
   358 (2006), 4057–4070 (Lemma 2.1).
 - R. H. Bamler and B. Kleiner, *Ricci flow and diffeomorphism groups of 3-manifolds*, J. Amer. Math.
   Soc. 36 (2023), 563–589; [arXiv:1712.06197](https://arxiv.org/abs/1712.06197) (cited as
-  Bamler–Kleiner 2017, arXiv v1 numbering: Conjecture 1.1, Theorem 1.2, Lemmas 2.1–2.2, Definition
-  2.3, Theorems 2.15–2.16, Lemmas 3.1–3.2, Proposition 4.1, Lemma 4.3, §6 with Lemma 6.1).
+  Bamler–Kleiner 2017, arXiv v1 numbering: Theorem 1.2, Lemmas 2.1–2.2, Definition 2.3, Lemmas
+  3.1–3.2, Proposition 4.1, Lemma 4.3, §6 with Lemma 6.1).
 - R. H. Bamler and B. Kleiner, *Ricci flow and contractibility of spaces of metrics*,
   [arXiv:1909.08710](https://arxiv.org/abs/1909.08710) (2019) (cited as Bamler–Kleiner 2019, arXiv
-  v1 numbering: Theorems 1.1–1.6, Definitions 3.1, 3.9, 3.12–3.15, 3.18, 4.4, 4.16, 4.19, 4.30,
-  5.1, 5.10, 6.3, 7.4, Theorems 3.2, 3.3, 3.16, 3.17, 3.28, 3.30, 3.31, 4.1–4.3, 5.12, 8.1, 9.1,
-  Propositions 6.15, 6.18, 7.5, 7.9, Lemmas 4.20, 4.33–4.35, 6.16, 6.20, 8.5, 9.2, Corollary 4.24).
+  v1 numbering: Theorems 1.1–1.3, 1.5, 3.2, 3.3, 4.1–4.3, 5.12, 8.1, 9.1, Definitions 3.15, 5.1,
+  5.10, 6.3, 6.21, 7.4, Propositions 6.15, 6.18, 7.5, 7.9, Lemmas 3.4, 3.8, 3.27, 3.32, 6.16, 6.20,
+  8.5, 9.2, §§4.1–4.2).
 - R. H. Bamler and B. Kleiner, *Diffeomorphism groups of prime 3-manifolds*, J. reine angew. Math.
   (published online 2023), doi:10.1515/crelle-2023-0069; [arXiv:2108.03302](https://arxiv.org/abs/2108.03302)
-  (cited as Bamler–Kleiner 2023, arXiv numbering: Theorem 1.1, Lemmas 2.4, 2.5, 2.7, 2.9, 2.13,
-  Theorems 2.6, 2.8, Lemmas 3.1–3.2, arXiv v2).
+  (cited as Bamler–Kleiner 2023, arXiv numbering: Theorem 1.1, §2.1, Lemmas 2.4, 2.5, 2.7, 2.9,
+  2.13, 3.1–3.2, arXiv v2).
 - R. H. Bamler and B. Kleiner, *Uniqueness and stability of Ricci flow through singularities*, Acta
-  Math. 228 (2022), 1–215; [arXiv:1709.04122](https://arxiv.org/abs/1709.04122) (Theorem 1.3,
-  Corollaries 1.4 and 1.6, Theorems 1.5 and 1.7, Definitions 5.4 and 5.7).
+  Math. 228 (2022), 1–215; [arXiv:1709.04122](https://arxiv.org/abs/1709.04122) (background for
+  the stability consumed in Layer 6).
 - B. Kleiner and J. Lott, *Singular Ricci flows I*, Acta Math. 219 (2017), 65–134;
-  [arXiv:1408.2271](https://arxiv.org/abs/1408.2271) (Theorems 1.1, 1.3 and 1.13).
-- G. Perelman, *Ricci flow with surgery on three-manifolds*,
-  [arXiv:math/0303109](https://arxiv.org/abs/math/0303109) (2003) (cited as Perelman 2003a: §6.1,
-  §§7.1–7.4).
-- G. Perelman, *Finite extinction time for the solutions to the Ricci flow on certain
-  three-manifolds*, [arXiv:math/0307245](https://arxiv.org/abs/math/0307245) (2003) (cited as
-  Perelman 2003b: Theorem 1.1 and §1.5).
-- T. H. Colding and W. P. Minicozzi II, *Estimates for the extinction time for the Ricci flow on
-  certain 3-manifolds and a question of Perelman*, J. Amer. Math. Soc. 18 (2005), 561–569;
-  [arXiv:math/0308090](https://arxiv.org/abs/math/0308090) (Theorem 1.1).
-- B. Kleiner and J. Lott, *Notes on Perelman's papers*, Geom. Topol. 12 (2008), 2587–2855;
-  [arXiv:math/0605667](https://arxiv.org/abs/math/0605667) (cited as Kleiner–Lott 2008, arXiv v5
-  numbering: Lemmas 79.11, 81.1 and 81.2).
-- R. H. Bamler, *Long-time behavior of 3-dimensional Ricci flow: Introduction*, Geom. Topol. 22
-  (2018), 757–774; [arXiv:1411.6658](https://arxiv.org/abs/1411.6658) (cited as Bamler 2018, arXiv
-  v2 numbering: Theorems 1.1 and 1.4), proved in its parts A–D, Geom. Topol. 22 (2018), 775–1068.
-- S. Brendle, *Ancient solutions to the Ricci flow in dimension 3*, Acta Math. 225 (2020), 1–102;
-  [arXiv:1811.02559](https://arxiv.org/abs/1811.02559) (cited as Brendle 2020, arXiv v3 numbering:
-  Theorem 1.3).
-- S. Brendle, *Rotational symmetry of ancient solutions to the Ricci flow in dimension 3 – the
-  compact case*, [arXiv:1904.07835](https://arxiv.org/abs/1904.07835) (2019) (cited as Brendle
-  2019: Theorem 1.2).
-- R. H. Bamler and B. Kleiner, *On the rotational symmetry of 3-dimensional κ-solutions*,
-  [arXiv:1904.05388](https://arxiv.org/abs/1904.05388) (2019) (Theorem 1.3).
+  [arXiv:1408.2271](https://arxiv.org/abs/1408.2271) (background for the existence consumed in
+  Layer 6).
 - J. Cerf, *Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)*, Lecture Notes in
   Math. 53, Springer (1968).
 - S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626.
