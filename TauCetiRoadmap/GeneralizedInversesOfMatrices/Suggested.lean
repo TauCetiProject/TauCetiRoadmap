@@ -196,7 +196,7 @@ end Layer4
 
 section Layer5
 
-variable {m n 𝕜 : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] [RCLike 𝕜]
+variable {m n 𝕜 : Type*} [Fintype m] [Fintype n] [RCLike 𝕜]
 
 /-- 5.1 **Continuity of the Moore–Penrose inverse.** Along any filter, if `A i → A₀` and `X i`,
 `X₀` are the Moore–Penrose inverses of `A i`, `A₀`, then `X i → X₀` exactly when eventually
@@ -212,8 +212,8 @@ open scoped Matrix.Norms.L2Operator in
 /-- 5.2 **Tikhonov regularization** (den Broeder–Charnes; Boyarintsev). If `X` is the
 Moore–Penrose inverse of `A`, then `(Aᴴ A + t I)⁻¹ Aᴴ → X` as `t → 0` in `𝕜` with `t ≠ 0`, and
 for real `t > 0` the error in the operator norm is at most `t ‖X‖³`. -/
-theorem tendsto_inv_add_smul_mul_and_norm_sub_le {A : Matrix m n 𝕜} {X : Matrix n m 𝕜}
-    (hX : IsMoorePenroseInverse A X) :
+theorem tendsto_inv_add_smul_mul_and_norm_sub_le [DecidableEq m] [DecidableEq n]
+    {A : Matrix m n 𝕜} {X : Matrix n m 𝕜} (hX : IsMoorePenroseInverse A X) :
     Tendsto (fun t : 𝕜 ↦ (Aᴴ * A + t • (1 : Matrix n n 𝕜))⁻¹ * Aᴴ) (𝓝[≠] 0) (𝓝 X) ∧
       ∀ t : ℝ, 0 < t →
         ‖X - (Aᴴ * A + (t : 𝕜) • (1 : Matrix n n 𝕜))⁻¹ * Aᴴ‖ ≤ t * ‖X‖ ^ 3 := by

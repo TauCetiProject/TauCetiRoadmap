@@ -45,6 +45,14 @@ matrices over the more general fields the algebra allows. It also restates, for 
 results that the PaperLib library of Google DeepMind's formal-papers project has proved in Lean
 (Scope and ownership).
 
+Two roadmaps on main have a use for these statements. The route of
+LowRankRandomizedAndTensorApproximation 2.3 takes `Γ† = Γᵀ (Γ Γᵀ)⁻¹` for a Gaussian matrix `Γ` of
+full row rank, and its route of 2.4 applies its bound 2.1 with `R = Ω₁† V₁ᵀ`, which needs
+`Ω₁ Ω₁† = 1` for `Ω₁` of full row rank; both facts are 2.2 with `F = 1`, read through the
+Conventions.
+SchurComplementsAndInertia states its theorems for a given `G` with `A G A = A`; 1.1 provides
+such a `G` for every matrix over a field.
+
 ## Conventions
 
 - Matrices are Mathlib's `Matrix m n R` with finite index types `m`, `n`; nothing requires an
@@ -90,7 +98,7 @@ route below.
 *Proof route.* Let `r = rank A`. Tau Ceti `Matrix.exists_eq_mul_fin_rank` gives
 `A = L R` with `L : Matrix m (Fin r) K` and `R : Matrix (Fin r) n K`; since
 `r ≤ min (rank L) (rank R)` (Mathlib `Matrix.rank_mul_le`) and both ranks are at most `r`, both
-are `r`. By Mathlib `Matrix.rank_eq_card_iff_mulVec_injective`, `L.mulVec` is injective, and so is
+are `r`. By Tau Ceti `Matrix.rank_eq_card_iff_mulVec_injective`, `L.mulVec` is injective, and so is
 `Rᵀ.mulVec` (`Matrix.rank_transpose`); Mathlib `LinearMap.exists_leftInverse_of_injective` gives
 matrices `L'` with `L' L = 1` and `R'` with `R R' = 1`. Then `X = R' L'` satisfies
 `A X A = L R R' L' L R = L R = A` and `X A X = R' L' L R R' L' = X`. (If `r = 0` then `A = 0` and
@@ -102,8 +110,8 @@ the column space of `X` when `rank X = rank A`, and the two are equal. Hence `X 
 `Y` (column by column). Multiplying by `A` on the left, `A X = A X A Y = A Y`, and therefore
 `X A X = X A Y = X`.
 
-*Needs:* Tau Ceti `Matrix.exists_eq_mul_fin_rank`; Mathlib `Matrix.rank_mul_le`,
-`Matrix.rank_eq_card_iff_mulVec_injective`, `Matrix.rank_transpose`,
+*Needs:* Tau Ceti `Matrix.exists_eq_mul_fin_rank`, `Matrix.rank_eq_card_iff_mulVec_injective`;
+Mathlib `Matrix.rank_mul_le`, `Matrix.rank_transpose`,
 `LinearMap.exists_leftInverse_of_injective`, `Submodule.eq_of_le_of_finrank_eq`.
 
 **Checks.**
@@ -151,8 +159,8 @@ distributivity are used, so any ring works.
 
 ### Dependencies
 
-Tau Ceti `Matrix.exists_eq_mul_fin_rank`; Mathlib rank theory (`Matrix.rank`,
-`Matrix.rank_mul_le`, `Matrix.rank_eq_card_iff_mulVec_injective`).
+Tau Ceti `Matrix.exists_eq_mul_fin_rank`, `Matrix.rank_eq_card_iff_mulVec_injective`; Mathlib
+rank theory (`Matrix.rank`, `Matrix.rank_mul_le`).
 
 ## Layer 2: the Moore–Penrose inverse over a star-ordered field
 
@@ -191,16 +199,16 @@ symmetrically `Y = Y A Y = (Y A)ᴴ Y = (A X A)ᴴ Yᴴ Y = (X A)ᴴ (Y A)ᴴ Y 
 Ben-Israel–Greville, Ch. 1 §6, Theorem 5, p. 48 (over `ℂ`, for `r > 0`). Proved here.
 
 *Proof route.* By Mathlib `Matrix.rank_conjTranspose_mul_self`, `rank (Fᴴ F) = rank F = card k`,
-and applied to `Gᴴ` (with Mathlib `Matrix.rank_conjTranspose_of_field`),
-`rank (G Gᴴ) = card k`; so both `k × k` matrices are invertible
-(`Matrix.rank_eq_card_iff_mulVec_injective`, `Matrix.mulVec_injective_iff_isUnit`), and their
+and applied to `Gᴴ` (with Tau Ceti `Matrix.rank_conjTranspose_of_field`),
+`rank (G Gᴴ) = card k`; so both `k × k` matrices are invertible (Tau Ceti
+`Matrix.rank_eq_card_iff_mulVec_injective`, Mathlib `Matrix.mulVec_injective_iff_isUnit`), and their
 inverses are Hermitian. Write `P = (Fᴴ F)⁻¹`, `Q = (G Gᴴ)⁻¹` and `X = Gᴴ Q P Fᴴ`. Then
 `A X = F G Gᴴ Q P Fᴴ = F P Fᴴ` and `X A = Gᴴ Q P Fᴴ F G = Gᴴ Q G`, both Hermitian;
 `A X A = F P Fᴴ F G = F G = A`; and `X A X = Gᴴ Q G Gᴴ Q P Fᴴ = X`. If `k` is empty, then `A = 0`
 and `X = 0`.
 
-*Needs:* Mathlib `Matrix.rank_conjTranspose_mul_self`, `Matrix.rank_conjTranspose_of_field`,
-`Matrix.rank_eq_card_iff_mulVec_injective`, `Matrix.mulVec_injective_iff_isUnit`.
+*Needs:* Mathlib `Matrix.rank_conjTranspose_mul_self`, `Matrix.mulVec_injective_iff_isUnit`; Tau
+Ceti `Matrix.rank_conjTranspose_of_field`, `Matrix.rank_eq_card_iff_mulVec_injective`.
 
 **Checks.**
 
@@ -235,8 +243,8 @@ just proved) give `rank (Y X) = rank (Bᴴ Aᴴ) = rank (A B)`, so `Y X` satisfi
 idempotent, `N = (1 − X A) Mᴴ` satisfies `Nᴴ N = 0`, so `N = 0`, which is (34). The same
 argument with the roles of `A` and `B` exchanged through conjugate transposes gives (33).
 
-*Needs:* 1.1, 2.1; Mathlib `Matrix.conjTranspose_mul_self_eq_zero`, `Matrix.rank_mul_le`,
-`Matrix.rank_conjTranspose_of_field`.
+*Needs:* 1.1, 2.1; Mathlib `Matrix.conjTranspose_mul_self_eq_zero`, `Matrix.rank_mul_le`; Tau
+Ceti `Matrix.rank_conjTranspose_of_field`.
 
 **Checks.**
 
@@ -253,8 +261,9 @@ argument with the roles of `A` and `B` exchanged through conjugate transposes gi
 
 ### Dependencies
 
-1.1; Mathlib `Matrix.rank_conjTranspose_mul_self`, `Matrix.rank_conjTranspose_of_field`,
-`Matrix.conjTranspose_mul_self_eq_zero`, `Matrix.mulVec_injective_iff_isUnit`.
+1.1; Mathlib `Matrix.rank_conjTranspose_mul_self`, `Matrix.conjTranspose_mul_self_eq_zero`,
+`Matrix.mulVec_injective_iff_isUnit`; Tau Ceti `Matrix.rank_conjTranspose_of_field`,
+`Matrix.rank_eq_card_iff_mulVec_injective`.
 
 ## Layer 3: least squares and minimum norm
 
@@ -418,8 +427,8 @@ exists, `rank A² = rank A` by the first lines of 4.1 (which do not use 4.2), so
 Ben-Israel–Greville, Ch. 4 §2, Definition 1, Lemma 1 and Theorem 1, pp. 153–155 (the device
 `m(λ) = c λ^ℓ (1 − λ q(λ))` of their (13)–(14), credited there to Hestenes), and Ch. 4 §6,
 Lemma 5 and Theorem 7, p. 164. The minimal polynomial there is replaced by the
-characteristic polynomial; Penrose 1955, p. 408, uses the characteristic polynomial in the same
-way. Proved here.
+characteristic polynomial, as Penrose 1955, p. 408, allows for the polynomial in `Aᴴ A` of his
+existence proof. Proved here.
 
 *Proof route.* Write the characteristic polynomial as `X^ℓ p` with `p(0) ≠ 0` (Mathlib
 `Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd` at `0`; it is monic, hence nonzero),
@@ -518,8 +527,9 @@ and `X i → X₀` (Mathlib `IsCompact.tendsto_nhds_of_unique_mapClusterPt`).
 
 - `A₀ = [1 0; 0 0]`, `A_k = [1 0; 0 1/k]`: `A_k → A₀` with rank `2 ≠ 1`, and
   `A_k⁺ = [1 0; 0 k]` diverges (Ben-Israel–Greville, Ch. 6 §6).
-- `A_k = [1 1/k; 0 0]`: rank `1` throughout, and `A_k⁺ = [1; 1/k] / (1 + 1/k²) → A₀⁺ = [1; 0]`,
-  with every entry of `A_k⁺ − A₀⁺` at most `1/k` in modulus.
+- `A_k = [1 1/k; 0 0]`: rank `1` throughout, and
+  `A_k⁺ = [1 0; 1/k 0] / (1 + 1/k²) → A₀⁺ = [1 0; 0 0]` (at `k = 10`, `[100/101 0; 10/101 0]`);
+  the entries of `A_k⁺ − A₀⁺` are `−1/(k² + 1)`, `k/(k² + 1)`, `0`, `0`, at most `1/k` in modulus.
 - `l = ⊥`: both sides hold. Constant `A i = A₀`: both sides hold.
 
 ### 5.2 Tikhonov regularization
@@ -604,8 +614,12 @@ whose finite-dimensional case with exponent `1` gives an `O(t)` error for real `
 right side in the range of `A`; 5.2 states the matrix form, for complex `t` as well, with the
 uniform constant `‖X‖³` in operator norm;
 OperatorTheory/PolarDecomposition characterizes `T⁺` by Penrose's conditions for
-operators. LinearSystemsAndControl has no generalized inverses. None of these states the
-results of this roadmap for matrices.
+operators. LinearSystemsAndControl has no generalized inverses.
+MatrixFactorizationsAndSparseElimination Layer 6 states least squares for matrices over `ℝ` and
+`ℂ` (the normal equations, existence, the common fitted value, the QR solution) and leaves out the
+Moore–Penrose inverse and minimum-norm solutions; Layer 3 here is about the inverses `X` whose
+products `X' b` are least-squares or minimum-norm solutions for every `b`, which that layer does
+not state. None of these states the results of this roadmap for matrices.
 
 **Prior formalization.** This roadmap restates for Tau Ceti results that PaperLib, the library
 of Google DeepMind's formal-papers project (Apache-2.0, commit `91adefe`), has proved in Lean;
@@ -682,8 +696,7 @@ forms of the Drazin inverse; and the theory for operators between infinite-dimen
 
 - `Mathlib/LinearAlgebra/Matrix/Rank.lean`: `Matrix.rank`, `Matrix.rank_mul_le`
   (`(A * B).rank ≤ min A.rank B.rank`, commutative semiring with the strong rank condition),
-  `Matrix.rank_transpose` (field), `Matrix.rank_conjTranspose_of_field`,
-  `Matrix.rank_eq_card_iff_mulVec_injective`, `Matrix.rank_conjTranspose_mul_self`
+  `Matrix.rank_transpose` (field), `Matrix.rank_conjTranspose_mul_self`
   (`(Aᴴ * A).rank = A.rank` over `[Field R] [PartialOrder R] [StarRing R] [StarOrderedRing R]`).
 - `Matrix.mulVec_injective_iff_isUnit`, `Matrix.isUnit_iff_isUnit_det`,
   `LinearMap.exists_leftInverse_of_injective`, `Submodule.eq_of_le_of_finrank_eq`.
@@ -703,7 +716,10 @@ forms of the Drazin inverse; and the theory for operators between infinite-dimen
 ### From Tau Ceti
 
 - `TauCeti/LinearAlgebra/Matrix/Rank.lean`: `Matrix.exists_eq_mul_fin_rank` (over a field,
-  `A = L * R` with `L : Matrix m (Fin A.rank) K`, `R : Matrix (Fin A.rank) n K`).
+  `A = L * R` with `L : Matrix m (Fin A.rank) K`, `R : Matrix (Fin A.rank) n K`),
+  `Matrix.rank_eq_card_iff_mulVec_injective` (`B.rank = card n ↔ Injective B.mulVec`, over a
+  nontrivial commutative semiring with the Orzech property) and
+  `Matrix.rank_conjTranspose_of_field` (`Aᴴ.rank = A.rank` over a field with a star).
 - `TauCeti/Analysis/Matrix/Eigenvalues/Basic.lean`:
   `Matrix.IsHermitian.abs_eigenvalues₀_sub_le_norm`
   (`|hA.eigenvalues₀ i − hB.eigenvalues₀ i| ≤ ‖A − B‖` for Hermitian `A`, `B` over `RCLike`).
@@ -728,14 +744,15 @@ forms of the Drazin inverse; and the theory for operators between infinite-dimen
 ## References
 
 - A. Ben-Israel and T. N. E. Greville, *Generalized Inverses: Theory and Applications*, 2nd ed.,
-  CMS Books in Mathematics, Springer, New York, 2003 (authors' PDF): Ch. 1, Theorem 1 p. 41,
-  Lemma 3 and Theorem 2 p. 45, Theorems 3 and 4 pp. 47–48, Theorem 5 p. 48; Ch. 2, Theorem 1
-  p. 52; Ch. 3, Theorem 1 p. 104, Lemma 1, Corollaries 2 and 3 and Theorem 2 pp. 108–109,
-  Ex. 25 and Ex. 27 pp. 115–116; Ch. 4, Definition 1, Lemma 1 and Theorem 1 pp. 153–155,
-  Theorems 2 and 3 pp. 156–157, Ex. 22 pp. 160–161, Lemma 5 and Theorem 7 p. 164; Ch. 6 §6,
-  pp. 238–240.
+  CMS Books in Mathematics, Springer, New York, 2003: Ch. 1, Theorem 1 p. 41, Lemma 3 and
+  Theorem 2 p. 45, Theorems 3 and 4 pp. 47–48, Theorem 5 p. 48; Ch. 2, Theorem 1 p. 52; Ch. 3,
+  Theorem 1 p. 104, Lemma 1, Corollaries 2 and 3 and Theorem 2 pp. 108–109, Ex. 25 and Ex. 27
+  pp. 115–116; Ch. 4, Definition 1, Lemma 1 and Theorem 1 pp. 153–155, Theorems 2 and 3
+  pp. 156–157, Ex. 22 pp. 160–161, Lemma 5 and Theorem 7 p. 164; Ch. 6 §6, pp. 238–240.
 - R. Penrose, *A generalized inverse for matrices*, Proc. Cambridge Philos. Soc. 51 (1955),
   406–413: Theorem 1 pp. 406–407, the remarks on p. 408, Theorem 2 p. 409.
+- R. Penrose, *On best approximate solutions of linear matrix equations*, Proc. Cambridge
+  Philos. Soc. 52 (1956), 17–19 (cited here through Ben-Israel–Greville, Ch. 3, Corollary 3).
 - PaperLib, google-deepmind/formal-papers, commit `91adefe6461210c45db016e24d90cbff62062886`.
 - bridgekat/numlib-auto, commit `87ffbfaf869f1f8c965770fdf1728966da445cf2`.
 - NLA-lib/NLAlib, commit `99fe439f938618f762ae83a73625494ecfeeabf0`.
