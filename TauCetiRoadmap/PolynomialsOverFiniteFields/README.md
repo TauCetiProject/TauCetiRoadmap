@@ -74,10 +74,11 @@ Galois groups over finite fields.
 - **Several variables.** Polynomials in several variables are `MvPolynomial σ K` with `σ` finite,
   their degree is Mathlib's total degree (which is `0` for the zero polynomial), and the common
   zeros of a family indexed by a finite set are counted with `Nat.card`.
-- **Proved API.** Eight statements of `Suggested.lean` are proved there and are API of the owned
-  definitions, not targets: the three unfolding lemmas of `Polynomial.order`,
-  `Polynomial.IsPermutationPolynomial` and `Polynomial.IsLinearized`, the two closure lemmas of 3.1
-  and the three of 4.1.
+- **Proved API.** Eight statements of `Suggested.lean` are proved there and are not targets.
+  They are sanity checks of the definitions and test nothing else: the three unfolding lemmas of
+  `Polynomial.order`, `Polynomial.IsPermutationPolynomial` and `Polynomial.IsLinearized`, which
+  hold by definition and repeat the wording of the definitions above, and the two closure lemmas
+  of 3.1 and the three of 4.1, each two or three lines from the definition.
 
 ## Layer 1: the number of irreducible polynomials
 
@@ -313,7 +314,8 @@ For the existence, Mathlib's extension of degree `m`
 ### Dependencies
 
 Mathlib `orderOf`, the quotients `K[X]/(f)`, minimal polynomials, cyclotomic polynomials over
-finite fields, extensions of finite fields.
+finite fields, extensions of finite fields; Tau Ceti
+`TauCeti/RingTheory/Polynomial/Monic/Irreducible.lean` (2.3).
 
 ## Layer 3: permutation polynomials
 
@@ -439,7 +441,8 @@ directions.
 ### Dependencies
 
 Mathlib power sums over finite fields, additive characters, quadratic characters, Dickson
-polynomials; Tau Ceti `TauCeti/Algebra/Polynomial/Dickson.lean`.
+polynomials; Tau Ceti `TauCeti/FieldTheory/Finite/PowerSums.lean` (3.2) and
+`TauCeti/Algebra/Polynomial/Dickson.lean` (3.3).
 
 ## Layer 4: linearized polynomials
 
@@ -475,7 +478,7 @@ use them.
 - Every polynomial `a X^(q²) + b X^q + c X` over `F` is additive and `𝔽_q`-linear on `F`, for
   `(q, F) = (2, 𝔽₄), (2, 𝔽₈), (2, 𝔽₁₆), (4, 𝔽₁₆), (3, 𝔽₉)`: `64, 512, 4096, 4096, 729`
   polynomials.
-- Composition: over `𝔽₄`, `(X² + X) ∘ (X² + X) = X⁴ + X`.
+- Composition: for `q = 2`, over `𝔽₄`, `(X² + X) ∘ (X² + X) = X⁴ + X`.
 
 ### 4.2 Roots
 
@@ -503,8 +506,8 @@ multiplicity at `β` is the multiplicity at `0`, the trailing degree.
 - `X^q − X` has the roots `𝔽_q`, each simple.
 - `X^(q²)` has the single root `0` of multiplicity `q²`; `X^(q²) − X^q = (X^q − X)^q` has the
   roots `𝔽_q`, each of multiplicity `q`.
-- Over `𝔽₄`, `X⁴ + X² = (X² + X)²` has the roots `0, 1`, each of multiplicity `2`, its trailing
-  degree.
+- For `q = 2`, over `𝔽₄`, `X⁴ + X² = (X² + X)²` has the roots `0, 1`, each of multiplicity `2`,
+  its trailing degree.
 - For the five pairs `(q, F)` of 4.1, the roots in `F` of each of the `63, 511, 4095, 4095, 728`
   nonzero polynomials `a X^(q²) + b X^q + c X` form an `𝔽_q`-subspace, and each root has
   multiplicity the trailing degree.
@@ -679,7 +682,8 @@ Mathlib Galois theory of finite fields.
 
 The roadmap is complete when every target is a theorem of the `TauCeti` namespace with the
 hypotheses stated here, every owned definition has the API its Checks name, and every statement in
-`Suggested.lean` is proved (eight are proved there, see *Conventions*).
+`Suggested.lean` is proved (eight are proved there as sanity checks of the definitions, see
+*Conventions*).
 
 Owned here: the density bound and the uniform asymptotics for `N_q(n)` (Layer 1);
 `Polynomial.order` with its API, the order of irreducible polynomials and of their powers, the
@@ -738,15 +742,17 @@ permutation criterion (Layer 4); Warning's second theorem with Lemma 6.10 and
   variables over a finite field has a nonzero zero ("finite fields are `C₁`") is a target of
   [QuadraticFormInvariantsPartII] 5.3, from Mathlib's theorem; its 5.4 uses norm forms of finite
   extensions as normic forms on its route, next to `MvPolynomial.normForm` of 5.2.
-- Rabin's irreducibility criterion is [ComputationalNumberTheory] 0.15; factorization algorithms
-  over finite fields (Berlekamp, distinct-degree and equal-degree factorization) belong to a roadmap
-  on factorization of polynomials.
+- Rabin's irreducibility criterion is [ComputationalNumberTheory] 0.15. Factorization algorithms
+  over finite fields belong to FactorizationOfPolynomials: distinct-degree factorization is its
+  1.2, Berlekamp's algorithm its Layer 2 and equal-degree splitting its Layer 3. It names the
+  density bound of 1.1 and the order of a polynomial of 2.1 as borders and uses neither.
 - Dickson polynomials as a family with their recursion are Mathlib's. The evaluation identity
   `D_k(x + y, xy) = x^k + y^k` over a commutative ring is in Tau Ceti; it is a target of
   [CurvesOverFiniteFields] 1.4, which uses it for Weil polynomials, and of [ArithmeticDynamics]
   6.25, which also owns the composition identity. The role of Dickson polynomials in the
-  decomposition of polynomials belongs to a roadmap on polynomial composition. Owned here is the
-  permutation criterion of 3.3.
+  decomposition of polynomials belongs to PolynomialDecompositionAndRittTheory (its Layer 4, and
+  the Dickson shapes of its Layers 5 to 7), which names the criterion of 3.3 as a border. Owned
+  here is the permutation criterion of 3.3.
 - The polynomial `∏_{c ∈ V} (X − c)` of a finite additive subgroup `V` of a commutative ring and its
   additivity are in Tau Ceti (`TauCeti/Algebra/Polynomial/AdditivePolynomial.lean`). That for an
   `𝔽_q`-subspace of a field it is a `q`-polynomial is consumed in 4.3 (the second bullet above).
@@ -754,8 +760,8 @@ permutation criterion (Layer 4); Warning's second theorem with Lemma 6.10 and
   modulo `p`) is [NumberFieldArithmetic] 3.10. That the degrees of the irreducible factors of a
   squarefree polynomial over a finite field are the orbit sizes of the Frobenius on its roots is
   Layer 5 of [Galois groups of polynomials], and is in Tau Ceti. The density of factorization
-  patterns modulo primes belongs to a roadmap on solving equations by radicals. 6.1 is the
-  finite-field statement next to them.
+  patterns modulo primes of a polynomial over `ℤ` is 7.2 of SolvingPolynomialEquationsByRadicals.
+  6.1 is the finite-field statement next to them.
 
 ## Exact supplier contracts
 

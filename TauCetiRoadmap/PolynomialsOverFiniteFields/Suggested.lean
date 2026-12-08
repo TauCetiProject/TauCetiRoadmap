@@ -30,9 +30,11 @@ because the README attaches a source result to each: `order_le_card_pow_sub_one`
 the exponent `q − 1`) and `MvPolynomial.exists_isHomogeneous_eval_eq_zero_iff` (the norm form of a
 basis).
 
-Eight statements are proved here and are API of the definitions, not targets: the unfolding
-lemmas `order_def`, `isPermutationPolynomial_iff` and `isLinearized_iff`, and
-`IsPermutationPolynomial.comp`, `isPermutationPolynomial_X`, `IsLinearized.add`,
+Eight statements are proved here and are not targets. They are sanity checks of the three
+definitions `order`, `IsPermutationPolynomial` and `IsLinearized` and test nothing else about the
+finished roadmap. Three are the unfolding lemmas `order_def`, `isPermutationPolynomial_iff` and
+`isLinearized_iff`, which hold by `rfl`; the other five, each two or three lines from the
+definition, are `IsPermutationPolynomial.comp`, `isPermutationPolynomial_X`, `IsLinearized.add`,
 `IsLinearized.C_mul` and `isLinearized_monomial`.
 
 The README states further results in prose. Its prose corollaries are each one step from a
@@ -77,7 +79,7 @@ namespace Polynomial
 
 /-! ## Layer 1: the number of irreducible polynomials -/
 
-section Layer2
+section Layer1
 
 variable (K : Type*) [Field K] [Finite K]
 
@@ -100,7 +102,7 @@ theorem tendsto_mul_ncard_monicIrreduciblesOfDegree_div (F : ℕ → Type*) [∀
       (Nat.card (F i) : ℝ) ^ n i) atTop (𝓝 1) := by
   sorry
 
-end Layer2
+end Layer1
 
 /-! ## Layer 2: the order of a polynomial and primitive polynomials -/
 
@@ -113,7 +115,7 @@ variable {K : Type*} [Field K]
 def order (f : K[X]) : ℕ :=
   sInf {e : ℕ | 0 < e ∧ f ∣ X ^ e - 1}
 
-/-- Unfolding `order`. -/
+/-- Unfolding `order` (sanity check of the definition; holds by `rfl`). -/
 theorem order_def (f : K[X]) : order f = sInf {e : ℕ | 0 < e ∧ f ∣ X ^ e - 1} := rfl
 
 /-- 2.1 `f` divides `X^c − 1` exactly when the order of `f` divides `c`, over every field and for
@@ -255,7 +257,7 @@ variable {R : Type*} [CommRing R]
 def IsPermutationPolynomial (f : R[X]) : Prop :=
   Function.Bijective fun c : R ↦ f.eval c
 
-/-- Unfolding `IsPermutationPolynomial`. -/
+/-- Unfolding `IsPermutationPolynomial` (sanity check of the definition; holds by `rfl`). -/
 theorem isPermutationPolynomial_iff {f : R[X]} :
     IsPermutationPolynomial f ↔ Function.Bijective fun c : R ↦ f.eval c :=
   Iff.rfl
@@ -380,7 +382,7 @@ AdditivePolynomialsAndWoundUnipotentGroups (Conventions and 1.1), with `q` in pl
 def IsLinearized (q : ℕ) (L : F[X]) : Prop :=
   ∀ n ∈ L.support, ∃ i : ℕ, n = q ^ i
 
-/-- Unfolding `IsLinearized`. -/
+/-- Unfolding `IsLinearized` (sanity check of the definition; holds by `rfl`). -/
 theorem isLinearized_iff {q : ℕ} {L : F[X]} :
     IsLinearized q L ↔ ∀ n ∈ L.support, ∃ i : ℕ, n = q ^ i :=
   Iff.rfl
