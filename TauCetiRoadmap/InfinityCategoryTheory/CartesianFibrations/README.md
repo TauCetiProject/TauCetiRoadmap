@@ -80,10 +80,10 @@ Boundaries with the other Parts of the family:
   isomorphisms and isofibrations, the Joyal model structure, equivalences, the covariant and contravariant
   model structures, morphism spaces, truncations, fully faithful functors and size conditions (Kerodon chapters
   3 and 4), including the homotopy coherent nerve and `hKan`.
-- Part Straightening owns Kerodon §5.4–§5.6: ∞-bicategories, `QC`, the classification of cocartesian fibrations
-  over an arbitrary base and the universal cocartesian fibration. Its section on Kerodon §5.6.7 cites §4.7 of
-  this roadmap, and its §4.1 owns the extension of morphisms of cocartesian fibrations along outer horns
-  (Cisinski–Nguyen, Thm 2.9 and Thm 2.11).
+- Part Straightening owns Kerodon §5.4–§5.6 apart from §5.6.7: ∞-bicategories, `QC`, the classification of
+  cocartesian fibrations over an arbitrary base and the universal cocartesian fibration. Its section on Kerodon
+  §5.6.7 cites §4.7.1 to §4.7.6 of this roadmap, and its §4.1 owns the extension of morphisms of cocartesian
+  fibrations along outer horns (Cisinski–Nguyen, Thm 2.9 and Thm 2.11).
 - Part AdjunctionsAndLocalizations owns Kerodon chapter 6; in particular the statement that locally cartesian
   edges of a cocartesian fibration are cartesian (Kerodon, Lemma 6.2.5.6, tag 05Q8) is not used here.
 - Part LimitsAndKanExtensions owns relative exponentials along arbitrary exponentiable fibrations (Kerodon
@@ -154,7 +154,8 @@ Boundaries with the other Parts of the family:
 - `SSet.Quasicategory`, `SSet.KanComplex`, `SSet.InnerFibration`, `SSet.innerAnodyneExtensions`, `SSet.Edge`,
   `SSet.Edge.map`, `SSet.Edge.mk'`, `SSet.Edge.CompStruct`, `SSet.rlp_monomorphisms`. Check: `SSet.Edge x y` is an
   edge from `x` to `y`, with `x` its face `δ 1`.
-- `CategoryTheory.nerve`, `CategoryTheory.nerveMap`, `nerve.edgeMk`, `SSet.hoFunctor`, `SSet.nerveAdjunction`
+- `CategoryTheory.nerve`, `CategoryTheory.nerveMap`, `nerve.edgeMk`, `SSet.hoFunctor`,
+  `CategoryTheory.nerveAdjunction`, `CategoryTheory.nerveFunctorCompHoFunctorIso`
   (`Mathlib/AlgebraicTopology/SimplicialSet/Nerve.lean`, `HomotopyCat.lean`, `NerveAdjunction.lean`). Check:
   `nerve C : SSet.{max u v}` for `C : Type u` with `Category.{v} C`.
 - `CategoryTheory.Functor.IsStronglyCartesian`, `IsStronglyCocartesian`, `Functor.IsFibered`
@@ -165,13 +166,15 @@ Boundaries with the other Parts of the family:
   `F.Elements` from `(C, x)` to `(C′, x′)` is `f : C ⟶ C′` with `F.map f x = x′`.
 - `CategoryTheory.SimplicialCategory`, `CategoryTheory.EnrichedCategory`.
 - `IsCoveringMap`, `FundamentalGroupoid`, `LocallyPathConnectedSpace`.
+- `SSet.opFunctor`, `SSet.opEquivalence` (`Mathlib/AlgebraicTopology/SimplicialSet/Op.lean`);
+  `CategoryTheory.ULiftHom`, `ULiftHom.equiv`, `CategoryTheory.uliftFunctor`.
 - `HomotopicalAlgebra.ModelCategory` with its slice structure and Whitehead's theorem for fibrant and cofibrant
   objects; `HasSmallObjectArgument`, `MorphismProperty.llp`, `MorphismProperty.rlp`, `IsLocallyPresentable`,
   `IsCardinalPresentable`.
 
 ### From Tau Ceti
 
-All paths are under `TauCeti/AlgebraicTopology/`.
+All paths are under `TauCeti/AlgebraicTopology/` unless they start with `TauCeti/`.
 
 - `Quasicategory/Cartesian/Basic.lean`: `SSet.Edge.IsCartesian`, `SSet.Edge.isCartesian_iff`,
   `SSet.Edge.IsCartesian.of_edge_eq`, `SSet.Edge.isCartesian_of_isIso`, `SSet.Edge.IsCartesian.of_isPullback`,
@@ -203,17 +206,18 @@ All paths are under `TauCeti/AlgebraicTopology/`.
   `CategoryTheory.nerve.isCoCartesian_edgeMk_of_isStronglyCocartesian`,
   `CategoryTheory.nerve.isStronglyCocartesian_of_isCoCartesian_edgeMk`,
   `CategoryTheory.nerve.coCartesianFibration_nerveMap_iff`, `SSet.coCartesianFunctors`,
-  `SSet.coCartesianSections`. Check: `coCartesianFunctors p q` is a subcomplex of `ihomOver q p`, with the source
-  fibration as first argument.
+  `SSet.coCartesianFunctors.comp`, `SSet.coCartesianFunctors.id`, `SSet.coCartesianSections`. Check:
+  `coCartesianFunctors p q` is a subcomplex of `ihomOver q p`, with the source fibration as first argument.
 - `SimplicialSet/Fiber.lean`, `Slice.lean`, `Coslice.lean`, `InternalHom/Basic.lean`, `Join/Basic.lean`,
   `CoherentIso.lean`: `SSet.fiber`, `SSet.fiber.map`, `SSet.fiber.isoOfIsPullback`, `SSet.slice`,
   `SSet.slice.restrictionMap`, `SSet.slice.homEquiv`, `SSet.coslice`, `SSet.ihomOver`, `SSet.coherentSections`,
-  `SSet.join`, `SSet.coherentIso`. Checks: `fiber q y` is a subcomplex of the source; `ihomOver p f` is the fiber
+  `SSet.join`, `SSet.join.π`, `SSet.join.inl`, `SSet.join.inr`, `SSet.join.map`, `SSet.join.homEquiv`,
+  `SSet.coherentIso`. Checks: `fiber q y` is a subcomplex of the source; `ihomOver p f` is the fiber
   over `f` of postcomposition with `p`.
 - `SimplicialSet/AnodyneExtensions/LeftRight/Basic.lean`, `Quasicategory/Core.lean`,
   `Quasicategory/CategoricalFibration.lean`, `Quasicategory/CatInfty.lean`, `Quasicategory/FullSubcategory.lean`:
   `SSet.LeftFibration`, `SSet.RightFibration`, `SSet.leftAnodyneExtensions`, `SSet.Edge.IsEquivalence`, `SSet.core`,
-  `SSet.CategoricalFibration`, `SSet.CatInftyΔ`, `SSet.fullEnhancedSubcategory`,
+  `SSet.CategoricalFibration`, `SSet.CatInftyΔ`, `SSet.CoreEnriched`, `SSet.fullEnhancedSubcategory`,
   `SSet.fiber.kanComplex_of_rightFibration`. Check: `SSet.CategoricalFibration` is an inner fibration lifting
   isomorphisms with prescribed source.
 - `SimplicialSet/Nerve/`: `CategoryTheory.nerve.opIso`, `nerve.cosliceIso`, `nerve.fiberIso`, `nerve.kanComplex`,
@@ -226,18 +230,33 @@ All paths are under `TauCeti/AlgebraicTopology/`.
   `MarkedSSet.markedAnodyneGenerators`, `MarkedSSet.markedAnodyneExtensions`, `MarkedSSet.lastEdgeHornι`,
   `MarkedSSet.markedAnodyneExtensions.flat_map`, `MarkedSSet.rlp_markedAnodyneExtensions_toUnit_sharp_obj`,
   `MarkedSSet.isEquivalence_of_mem_marked`, `MarkedSSet.mapFlat`, `MarkedSSet.mapSharp`,
-  `MarkedSSet.mapSharpToMapFlat`. Checks: `flat ⊣ forget ⊣ sharp`; an edge of a product is marked exactly when
-  both components are; the generators of `markedAnodyneExtensions` are those of HTT, Def. 3.1.1.1, with last
-  horns and last edges, so the class is the right-handed one; `mapFlat` and `mapSharp` are absolute, not
-  relative to a base.
+  `MarkedSSet.mapSharpToMapFlat`, `MarkedSSet.mono_mapSharpToMapFlat_app`, `MarkedSSet.mapFlat.objEquiv`,
+  `MarkedSSet.mapSharp.objEquiv`, `MarkedSSet.markedAnodyneExtensions_eq_llp_rlp`,
+  `MarkedSSet.innerFibration_hom_of_rlp_markedAnodyneExtensions`, `MarkedSSet.mem_marked_of_compStruct`,
+  `MarkedSSet.map_mem_marked_of_kanComplex`, `MarkedSSet.spineMarkedToSharp`. Checks: `flat ⊣ forget ⊣ sharp`;
+  an edge of a product is marked exactly when both components are; the generators of `markedAnodyneExtensions`
+  are those of HTT, Def. 3.1.1.1, with last horns and last edges, so the class is the right-handed one; `mapFlat`
+  and `mapSharp` are absolute, not relative to a base.
 - `TauCeti/Topology/Covering/` and `TauCeti/AlgebraicTopology/UniversalCover/Classification/Components.lean`:
   `TauCeti.CoveringSpace`, `TauCeti.CoveringSpace.monodromyFunctor`,
   `TauCeti.CoveringSpace.monodromyEquivalenceOfLocallyPathConnectedSpace`; `SemilocallySimplyConnectedSpace`.
+- `Quasicategory/PointwiseEquivalence.lean`, `Quasicategory/HomotopyCategory.lean`:
+  `SSet.Edge.isEquivalence_iff_forall_isEquivalence_map_evalAt`,
+  `SSet.Edge.isEquivalence_iff_isIso_homotopyCategoryHomMk`.
+- `Quasicategory/MappingSpace/Basic.lean`, `Quasicategory/LeftMappingSpace.lean`,
+  `Quasicategory/RightMappingSpace.lean`, `Quasicategory/MappingSpace/RelativePostcomposition.lean`:
+  `SSet.mappingSpace`, `SSet.leftMappingSpace`, `SSet.rightMappingSpaceOver`,
+  `SSet.rightMappingSpace.postcompSpace.relativeComparison`.
+- `SimplicialSet/Op.lean`, `SimplicialSet/Join/Op.lean`: `SSet.Edge.opEquiv`, the opposite isomorphism of joins.
+- `TauCeti/CategoryTheory/FiberedCategory/Opposite.lean`, `TauCeti/CategoryTheory/FiberedCategory/Elements.lean`:
+  `CategoryTheory.Functor.isStronglyCartesian_op_iff`, `CategoryTheory.Functor.Elements.πOp`,
+  `.isFiberedInGroupoids_πOp`, `.isDiscrete_fiber_πOp`, `.basedCategory`,
+  `CategoryTheory.NatTrans.basedMapElementsEquiv`. Check: `πOp F` is `(CategoryOfElements.π F).leftOp`.
 
 ### From ModelCategoryTheory
 
-The family is [ModelCategoryTheory](../../ModelCategoryTheory/README.md); a citation `Part P §X.Y.Z` is the statement
-with that label in its Part `P`.
+The family is [ModelCategoryTheory](../../ModelCategoryTheory/README.md); a citation `Part P §X.Y.Z` is the
+statement with that label in its Part `P`.
 
 - Part WeakFactorizationSystems §2.1.1, §2.1.2: the small object argument and the factorizations it produces.
 - Part AccessibleLimits §7.1.4: presheaf categories are locally presentable.
@@ -249,7 +268,8 @@ with that label in its Part `P`.
   the class generated by a set), §1.3.4 (deformation retracts), §2.1.2–§2.1.4, §2.2.1, §2.2.2 (the model structure
   of a homotopical structure), §2.2.4 (the left Quillen criterion, with an arbitrary model category as target),
   §3.1.1 (slices), §3.2.2 (final maps), §3.3.2 (pullbacks of deformation retracts).
-- Part KanQuillen §1.2.1: the Kan–Quillen model structure.
+- Part KanQuillen §1.2.1: the Kan–Quillen model structure; §3.4.1: weak homotopy equivalences over a base are
+  detected on the pullbacks to simplices of the base (§3.2.5).
 - Part MonoidalModelCategories §3.1.1, §5.1.1: enriched model categories, simplicial sets as a monoidal model
   category.
 
@@ -260,11 +280,13 @@ the locator of the literature:
 
 ### From earlier Parts
 
-From Part InfinityCategoryFoundations, by section, with the Kerodon tags quoted at each use:
+From Part InfinityCategoryFoundations, by section, with representative Kerodon tags; each use in the text quotes
+the tags it needs:
 - §1.1, §1.2: Kan fibrations, covering maps, `hKan` with its cartesian monoidal structure (tag 00TY), the
   fiberwise criterion for homotopy equivalences of Kan fibrations (tag 00XC).
-- §2.1, §2.2: homotopy pullback squares (tags 010Q, 0110, 0111), homotopy pushouts and the detection of weak
-  homotopy equivalences on simplices of the base (tags 032K, 032R, 032T); §3.9 (tag 0562).
+- §2.0.2: the isomorphism between `h Sing(S)` and `FundamentalGroupoid S` (tag 00HF).
+- §2.1, §2.2: homotopy pullback squares (tags 010Q, 0110, 0111) and homotopy pushouts (tags 032K, 032R); §3.9
+  (tag 0562).
 - §5: inner fibrations and inner anodyne maps, the factorization of a map into an inner anodyne map and an
   inner fibration (tag 01BP), pushout-products (tag 00J8), exponentiation (tags 01BT, 01GS).
 - §6: left and right fibrations, left covering maps (tag 022N), left and right anodyne maps, their
@@ -391,7 +413,8 @@ n]` is `e` has a solution. Dually `e` is `q`-cocartesian if and only if the same
 `SSet.Edge.isCartesian_of_hornFilling_last` and `SSet.Edge.IsCartesian.exists_lift_horn_last` (dually
 `SSet.Edge.isCoCartesian_of_hornFilling_zero` and `SSet.Edge.IsCoCartesian.exists_lift_horn_zero`), which rest on
 the identification of `Λ[n + 2, n + 2] ⊆ Δ[n + 2]` with the pushout-join of `∂Δ[n] ⊆ Δ[n]` and `{1} ⊆ Δ[1]` (Part
-InfinityCategoryFoundations §7.6, tag 018N); the target is the two `iff` statements.
+InfinityCategoryFoundations §7.6, tag 018N). The target packages the two library directions as `iff`
+statements, for cartesian and for cocartesian edges.
 
 *Needs:* §1.1.1; the four library theorems named (`Quasicategory/Cartesian/HornCriterion.lean`,
 `Quasicategory/EquivalenceCartesian.lean`, `Quasicategory/CoCartesian/HornFilling.lean`).
@@ -477,13 +500,14 @@ Kerodon, Def. 5.0.0.1 (tag 01RF), that is `q.IsStronglyCartesian (q.map g) g`, i
 `N(C)` is `N(q)`-cartesian. The dual statement, with `IsStronglyCocartesian` and `N(q)`-cocartesian edges, is
 supplied by `CategoryTheory.nerve.isCoCartesian_edgeMk_of_isStronglyCocartesian` and
 `CategoryTheory.nerve.isStronglyCocartesian_of_isCoCartesian_edgeMk`. The route: apply the supplied dual statement
-to `qᵒᵖ`, using `isStronglyCartesian_op_iff` of `TauCeti/CategoryTheory/FiberedCategory/Opposite.lean` and the
+to `qᵒᵖ`, using `CategoryTheory.Functor.isStronglyCartesian_op_iff` (Tau Ceti,
+`TauCeti/CategoryTheory/FiberedCategory/Opposite.lean`) and the
 identification of `N(Cᵒᵖ)` with `N(C)ᵒᵖ`; alternatively §1.2.1, the morphism spaces of a nerve being discrete (Part
 InfinityCategoryFoundations §12.8, tag 01PM).
 
 *Needs:* §1.1.1; Mathlib `CategoryTheory.Functor.IsStronglyCartesian`, `IsStronglyCocartesian`,
 `CategoryTheory.nerve`, `CategoryTheory.nerveMap`; the two library theorems named
-(`Quasicategory/CoCartesian/Nerve.lean`); `isStronglyCartesian_op_iff`.
+(`Quasicategory/CoCartesian/Nerve.lean`); Tau Ceti `CategoryTheory.Functor.isStronglyCartesian_op_iff`.
 
 **1.2.3.** Prove the criterion over a partially ordered set (Kerodon, Cor. 5.1.2.3, tag 01TQ). Let `Q` be a
 partially ordered set, `q : C ⟶ N(Q)` an inner fibration (so `C` is an ∞-category) and `g : Y ⟶ Z` a morphism of
@@ -566,7 +590,7 @@ applies.
 
 **1.3.3.** Prove uniqueness of locally cartesian lifts (Kerodon, Rem. 5.1.3.8, tag 01U5). Let `q : X ⟶ S` be an
 inner fibration, `g : y ⟶ z` a locally `q`-cartesian edge and `h : x ⟶ z` an edge with `q(h) = q(g)`; put `s = q(x)
-= q(y)`. Then there is a 2-simplex `σ` of `X` with `d₀σ = g`, `d₁σ = h` and `q(σ) = s₁(q(g))`, and for every such
+= q(y)`. Then there is a 2-simplex `σ` of `X` with `d₀σ = g`, `d₁σ = h` and `q(σ) = s₀(q(g))`, and for every such
 `σ` the edge `f = d₂σ` of the ∞-category `X_s` is an isomorphism of `X_s` if and only if `h` is locally
 `q`-cartesian. The dual statement concerns locally `q`-cocartesian edges with a common source; for `q`-cocartesian
 edges its existence clause and the implication from two cocartesian edges to an isomorphism are
@@ -958,7 +982,7 @@ Prop. 2.4.2.11, p. 125). Let `r : X ⟶ Y` be a morphism over `S`, with structur
 such that: `p` and `q` are locally cartesian fibrations and `r` is an inner fibration; `r` carries locally
 `p`-cartesian edges to locally `q`-cartesian edges; for every vertex `s` of `S` the map of fibers `r_s : X_s ⟶ Y_s`
 is a locally cartesian fibration. Then `r` is a locally cartesian fibration. Moreover an edge `e : x ⟶ z` of `X`
-over `ē : s ⟶ t` is locally `r`-cartesian if and only if there is a 2-simplex `σ` of `X` with `p(σ) = s₁(ē)`
+over `ē : s ⟶ t` is locally `r`-cartesian if and only if there is a 2-simplex `σ` of `X` with `p(σ) = s₀(ē)`
 degenerate, `d₁σ = e`, `d₀σ : y ⟶ z` locally `p`-cartesian and `d₂σ : x ⟶ y` a locally `r_s`-cartesian edge of
 `X_s`. The route (the common proof of Kerodon and HTT): pull back along `ē` (§1.3.1, §1.5.1), so that `S = Δ[1]`
 and `p`, `q` are cartesian fibrations; a `p`-cartesian edge `e″` lies over a `q`-cartesian edge and is therefore
@@ -1146,7 +1170,7 @@ inner fibrations over `C` by §1.7.4 (4), since over a simplex they are pullback
 Δ[n]` along an isofibration (Part InfinityCategoryFoundations §10.3, tag 01HJ). The statement fails for inner
 fibrations `V` (Kerodon, Warning 5.1.7.12, tag 028F; see Examples).
 
-*Needs:* §1.7.1, §1.7.3, §1.7.4; Part InfinityCategoryFoundations §8.3 (tag 01H5), §10.3 (tag 01HJ);
+*Needs:* §1.7.1, §1.7.3, §1.7.4; Part InfinityCategoryFoundations §8.3 (tag 01H4), §10.3 (tag 01HJ);
 `SSet.coherentIso`.
 
 **1.7.8.** Prove the retraction lemma (Kerodon, Lemma 5.1.7.13, tag 0289). Let `U : D ⟶ E` be an isofibration of
@@ -1227,9 +1251,10 @@ Cisinski, Thm 4.1.16), `F` is a contravariant equivalence over `E`. The route: �
 - Let `E` be an ∞-category and `E′ ⊊ E` a full subcategory whose inclusion `ι` is an equivalence of ∞-categories
   (for instance one vertex of the nerve of a contractible groupoid with two objects). Then `ι : E′ ⟶ E` is a
   categorical equivalence over `E` between the inner fibrations `ι` and `id_E`, and it is not an equivalence of
-  inner fibrations over `E`, since it is not bijective on the fibers over the vertices outside `E′` (Kerodon,
-  Warning 5.1.7.6, tag 0286). The same example with `V = ι`, `C = Δ[0]` and two isomorphic objects, one in `E′` and
-  one outside, shows that §1.7.7 fails for inner fibrations (Kerodon, Warning 5.1.7.12, tag 028F).
+  inner fibrations over `E`, since it is not an equivalence on the fibers over the vertices outside `E′`, where
+  the empty fiber of `ι` maps to the point (Kerodon, Warning 5.1.7.6, tag 0286). The same example with `V = ι`,
+  `C = Δ[0]` and two isomorphic objects, one in `E′` and one outside, shows that §1.7.7 fails for inner fibrations
+  (Kerodon, Warning 5.1.7.12, tag 028F).
 - A morphism of `C` is cartesian for `C ⟶ Δ[0]` if and only if it is an isomorphism
   (`SSet.Edge.isEquivalence_iff_isCartesian`); for the nerve of a category,
   `CategoryTheory.nerve.isCartesian_edgeMk_iff`.
@@ -1275,19 +1300,15 @@ an edge satisfying `SSet.Edge.IsEquivalence`.
 
 ### 2.0 Prerequisites
 
-**2.0.1.** Construct, for a topological space `S`, the equivalence of categories between the homotopy category `h
-Sing(S)` of the singular simplicial set (`SSet.HomotopyCategory` of `TopCat.toSSet.obj S`) and Mathlib's
-`FundamentalGroupoid S` (Kerodon, Exercise 1.3.6.2, tag 00HF). It is the identity on objects (points of `S`) and
-carries the class of a singular 1-simplex `γ : |Δ[1]| → S` to the homotopy class of the path `γ`. API: it is
-natural in `S` for continuous maps; it carries isomorphisms of `h Sing(S)` to isomorphisms, and both sides are
-groupoids. The route: `Sing(S)` is a Kan complex, so `h Sing(S)` is isomorphic to Mathlib's simplicial fundamental
-groupoid by `SSet.KanComplex.isoCatFundamentalGroupoid`; morphisms of the latter are homotopy classes of edges
-relative to endpoints, and a homotopy of singular 1-simplices relative to `∂Δ[1]` is, through the adjunction
-between geometric realization and `Sing` and the homeomorphism `|Δ[1]| ≅ [0, 1]`, a homotopy of paths relative to
-endpoints; composition is matched by the singular 2-simplex obtained from a concatenation of paths.
+**2.0.1.** For a topological space `S`, the homotopy category `h Sing(S)` of the singular simplicial set
+(`SSet.HomotopyCategory` of `TopCat.toSSet.obj S`) is isomorphic to Mathlib's `FundamentalGroupoid S` by Part
+InfinityCategoryFoundations §2.0.2 (Kerodon, Exercise 1.3.6.2, tag 00HF). The isomorphism is the identity on
+objects (points of `S`), carries the class of a singular 1-simplex `γ : |Δ[1]| → S` to the homotopy class of the
+path `γ` relative to its endpoints, and is natural in `S` for continuous maps. This layer uses it in §2.7.6 and
+§2.7.7; it is cited, not a target.
 
-*Needs:* Mathlib `FundamentalGroupoid`, `TopCat.toSSet`, `SSet.KanComplex.isoCatFundamentalGroupoid`,
-`SSet.HomotopyCategory`; Part InfinityCategoryFoundations Layer 1 (Kan complexes; `Sing(S)` is a Kan complex).
+*Needs:* Part InfinityCategoryFoundations §2.0.2 (tag 00HF); Mathlib `FundamentalGroupoid`, `TopCat.toSSet`,
+`SSet.HomotopyCategory`.
 
 ### 2.1 Exponentiation for cartesian fibrations
 
@@ -1512,7 +1533,7 @@ cocartesian and a cartesian fibration with Kan complexes as fibers, and the clas
 and `[f^*] ∈ Hom_{hKan}(E_D, E_C)` are inverse isomorphisms of the homotopy category `hKan` of Kan complexes. The
 route: the projection `π : Fun(E_C, E) ×_{Fun(E_C, C)} C → C` is a Kan fibration (Part InfinityCategoryFoundations
 Layer 1, tag 00TL). A witness for `f_!` and the composite of a witness for `f^*` with `f_! × id` are two edges of
-the total space over `f` with the same target; filling the horn `Λ[2, 2]` over the degenerate 2-simplex `s₁(f)`
+the total space over `f` with the same target; filling the horn `Λ[2, 2]` over the degenerate 2-simplex `s₀(f)`
 produces an edge over `id_C` from `id_{E_C}` to `f^* ∘ f_!`, which is a homotopy. The other composite is symmetric.
 
 *Needs:* §2.2.6, §2.2.9; §1.4 (tag 01UM); Part InfinityCategoryFoundations Layer 1 (tag 00TL; the homotopy category
@@ -1845,14 +1866,19 @@ vertices of `E_C` and `hTr_{E/C}([f])` the transport function `f_!` of §2.2.11.
 of sets into `hKan` as discrete simplicial sets, it corresponds to the functor of §2.5.2. API: functoriality for
 maps of left covering maps over `C`, giving a functor from the full subcategory of `Over C` on the left covering
 maps to `Fun(hC, Set)`; base change as in §2.5.4, with equality of the underlying sets replaced by the canonical
-bijection; for the forgetful functor from pointed sets, the representation of `nerve(Pointed) → nerve(Type u)` is
-isomorphic to the canonical equivalence `h(nerve(Type u)) ≃ Type u` (Kerodon, Example 5.2.0.6, tag 0354); for a
-right covering map the transport functions `f^*` form a functor `(hC)ᵒᵖ → Set`. The route: for a 2-simplex with
-edges `f`, `g`, `h` and a vertex `X` of `E_C`, the unique lift of the 2-simplex with initial vertex `X` shows
+bijection; for the forgetful functor from pointed sets, the representation `h(nerve(Type u)) ⥤ Type (u+1)` of
+`nerve(Pointed.{u}) → nerve(Type u)` (a left covering map in `SSet.{u+1}`) is isomorphic to the composite of the
+canonical equivalence `h(nerve(Type u)) ≃ Type u` with `uliftFunctor.{u+1} : Type u ⥤ Type (u+1)` (Kerodon,
+Example 5.2.0.6, tag 0354); the canonical equivalence is `CategoryTheory.nerveFunctorCompHoFunctorIso` at
+`ULiftHom.{u+1} (Type u)`, whose nerve is isomorphic to `nerve(Type u)`, followed by `ULiftHom.equiv`; for a right
+covering map the transport functions `f^*` form a functor `(hC)ᵒᵖ → Set`. The route: for a 2-simplex with edges
+`f`, `g`, `h` and a vertex `X` of `E_C`, the unique lift of the 2-simplex with initial vertex `X` shows
 `g_!(f_!(X)) = h_!(X)`.
 
 *Needs:* §2.2.11, §2.5.2; Mathlib `CategoryTheory.Pointed`, `CategoryTheory.nerve`,
-`SSet.nerveFunctorCompHoFunctorIso`; Part InfinityCategoryFoundations §6.3 (tags 01QL, 022N).
+`CategoryTheory.nerveFunctorCompHoFunctorIso`, `CategoryTheory.ULiftHom`, `ULiftHom.equiv`,
+`CategoryTheory.uliftFunctor`; Part
+InfinityCategoryFoundations §6.3 (tags 01QL, 022N).
 
 **2.5.6.** Construct the homotopy transport representation of a cartesian fibration (Kerodon, Construction 5.2.5.7,
 tag 019Z). Let `U : E → C` be a cartesian fibration. There is a unique functor `hTr_{E/C} : (hC)ᵒᵖ → hQCat` with
@@ -1883,10 +1909,11 @@ The category of elements is Mathlib's. For `F : C ⥤ Type w`, Kerodon's `∫_C 
 `CategoryTheory.Functor.Elements F`, with objects pairs `(C, x)`, `x ∈ F(C)`, a morphism `(C, x) → (C′, x′)` being
 a morphism `f : C → C′` with `F(f)(x) = x′`, and with forgetful functor `CategoryTheory.CategoryOfElements.π F`.
 For `F : Cᵒᵖ ⥤ Type w`, Kerodon's `∫^C F` (Variant 5.2.6.2, tag 01Q9) is the opposite category `(F.Elements)ᵒᵖ`
-with forgetful functor `(CategoryOfElements.π F).leftOp` to `C`: a morphism `(C, x) → (C′, x′)` is a morphism `f :
-C → C′` with `F(f)(x′) = x`; the isomorphism of Kerodon, Remark 5.2.6.3 (tag 01QA) is then the definition.
-Functoriality in `F` is `CategoryTheory.NatTrans.mapElements` and `CategoryTheory.Functor.elementsFunctor`. For a
-presheaf `F`, `(F.Elements)ᵒᵖ` is equivalent over `C` to the comma category of the Yoneda embedding over `F` by
+with forgetful functor `(CategoryOfElements.π F).leftOp` to `C`, which is Tau Ceti's
+`CategoryTheory.Functor.Elements.πOp F`: a morphism `(C, x) → (C′, x′)` is a morphism `f : C → C′` with
+`F(f)(x′) = x`; the isomorphism of Kerodon, Remark 5.2.6.3 (tag 01QA) is then the definition. Functoriality in
+`F` is `CategoryTheory.NatTrans.mapElements` and `CategoryTheory.Functor.elementsFunctor`. For a presheaf `F`,
+`(F.Elements)ᵒᵖ` is equivalent over `C` to the comma category of the Yoneda embedding over `F` by
 `CategoryTheory.CategoryOfElements.costructuredArrowYonedaEquivalence` (Kerodon, Remark 5.2.6.7, tag 01QE).
 
 **2.6.1.** Prove that the category of elements is the pullback of pointed sets (Kerodon, Remark 5.2.6.6, tag 01QD;
@@ -1906,37 +1933,45 @@ isomorphic over `C` to `Over X` (tag 01QC).
 functor: for every object `(C, x)` and morphism `f : C → C′` of `C` there is a unique morphism of `F.Elements` with
 source `(C, x)` lying over `f`. Hence `nerve(F.Elements) → nerve(C)` is a left covering map of simplicial sets,
 whose homotopy transport representation (§2.5.5), transported along `h(nerve C) ≅ C`, is canonically isomorphic to
-`F`. Dually, for `F : Cᵒᵖ ⥤ Type u`, the functor `(F.Elements)ᵒᵖ ⥤ C` is a right covering functor. The route:
-directly from the definition of morphisms of `F.Elements`, or from §2.6.1 and stability of left covering functors
-under pullback (Part InfinityCategoryFoundations §6.3, tags 01QL, 01QN); the nerve statement is tag 022W.
+`F`. Dually, for `F : Cᵒᵖ ⥤ Type u`, the functor `Functor.Elements.πOp F : (F.Elements)ᵒᵖ ⥤ C` is a right
+covering functor; this dual form is in Tau Ceti: `πOp F` is fibered in groupoids
+(`Functor.Elements.isFiberedInGroupoids_πOp`), so every morphism of `C` lifts with prescribed target, and its
+fibers are discrete (`Functor.Elements.isDiscrete_fiber_πOp`), so the lift is unique. The route for the covariant
+form: directly from the definition of morphisms of `F.Elements`, or from §2.6.1 and stability of left covering
+functors under pullback (Part InfinityCategoryFoundations §6.3, tags 01QL, 01QN); the nerve statement is tag 022W.
 
-*Needs:* §2.5.5, §2.6.1; Part InfinityCategoryFoundations §6.3 (tags 01QH, 01QL, 01QN, 022W).
+*Needs:* §2.5.5, §2.6.1; Part InfinityCategoryFoundations §6.3 (tags 01QH, 01QL, 01QN, 022W); Tau Ceti
+`CategoryTheory.Functor.Elements.πOp`, `.isFiberedInGroupoids_πOp`, `.isDiscrete_fiber_πOp`.
 
 **2.6.3.** Prove that the category of elements is a fully faithful functor to categories over `C` (Kerodon, Prop.
 5.2.6.8, tag 01QF). Let `C` be a category. (1) The functor `(C ⥤ Type u) ⥤ Cat_{/C}`, `F ↦ (F.Elements, π F)`,
 obtained from `CategoryTheory.Functor.elementsFunctor` and `CategoryTheory.NatTrans.mapElements_comp_π`, is fully
 faithful: every functor `T : F.Elements ⥤ G.Elements` with `T ⋙ π G = π F` is `NatTrans.mapElements φ` for a unique
-natural transformation `φ : F ⟶ G`. (2) The functor `(Cᵒᵖ ⥤ Type u) ⥤ Cat_{/C}`, `F ↦ ((F.Elements)ᵒᵖ, (π
-F).leftOp)`, is fully faithful. The statement is formulated for `C` of arbitrary size with `Cat_{/C}` replaced by
+natural transformation `φ : F ⟶ G`. (2) The functor `(Cᵒᵖ ⥤ Type u) ⥤ Cat_{/C}`, `F ↦ ((F.Elements)ᵒᵖ, πOp F)`,
+is fully faithful; this is in Tau Ceti as `CategoryTheory.NatTrans.basedMapElementsEquiv : (F ⟶ G) ≃
+(basedCategory F ⥤ᵇ basedCategory G)`, a based functor being a functor strictly over `C`, and only (1) is a
+target. The statement is formulated for `C` of arbitrary size with `Cat_{/C}` replaced by
 the corresponding hom-sets of functors strictly over `C`. The route: `φ_C(x)` is the second component of `T(C, x)`;
 naturality is the image under `T` of the morphism `(C, x) → (D, F(u) x)` lying over `u`.
 
 *Needs:* Mathlib `CategoryTheory.Functor.elementsFunctor`, `CategoryTheory.NatTrans.mapElements`,
-`CategoryTheory.NatTrans.mapElements_comp_π`, `CategoryTheory.Cat`, `CategoryTheory.Over`.
+`CategoryTheory.NatTrans.mapElements_comp_π`, `CategoryTheory.Cat`, `CategoryTheory.Over`; Tau Ceti
+`CategoryTheory.Functor.Elements.basedCategory`, `CategoryTheory.NatTrans.basedMapElementsEquiv`.
 
 ### 2.7 Covering space theory
 
 **2.7.1.** Prove that a left covering map is the category of elements of its transport representation (Kerodon,
 Prop. 5.2.7.2, tag 027V). Let `U : E → C` be a left covering map and `hTr_{E/C} : hC → Set` the functor of §2.5.5.
 There is a canonical isomorphism of simplicial sets over `C`, `E ≅ C ×_{nerve(hC)} nerve((hTr_{E/C}).Elements)`,
-where `C → nerve(hC)` is the unit of `SSet.nerveAdjunction`; it is natural in `E` for maps of left covering maps
-over `C`. The route: a vertex `X` of `E` is an element of `hTr_{E/C}(U X)`; this defines a functor `hE → Pointed`
-over `hTr_{E/C}`, hence by §2.6.1 a map `V : E → C ×_{nerve(hC)} nerve((hTr_{E/C}).Elements)` over `C`. Source and
-target are left covering maps over `C` (§2.6.2 and stability under pullback), so `V` is a left covering map (Part
-InfinityCategoryFoundations §6.3, tag 022U); `V` is bijective on vertices, hence an isomorphism (tag 022Z).
+where `C → nerve(hC)` is the unit of `CategoryTheory.nerveAdjunction`; it is natural in `E` for maps of left
+covering maps over `C`. The route: a vertex `X` of `E` is an element of `hTr_{E/C}(U X)`; this defines a functor
+`hE → Pointed` over `hTr_{E/C}`, hence by §2.6.1 a map `V : E → C ×_{nerve(hC)} nerve((hTr_{E/C}).Elements)` over
+`C`. Source and target are left covering maps over `C` (§2.6.2 and stability under pullback), so `V` is a left
+covering map (Part InfinityCategoryFoundations §6.3, tag 022U); `V` is bijective on vertices, hence an isomorphism
+(tag 022Z).
 
-*Needs:* §2.5.5, §2.6.1, §2.6.2; Mathlib `SSet.nerveAdjunction`; Part InfinityCategoryFoundations §6.3 (tags 022U,
-022V, 022Z).
+*Needs:* §2.5.5, §2.6.1, §2.6.2; Mathlib `CategoryTheory.nerveAdjunction`; Part InfinityCategoryFoundations §6.3
+(tags 022U, 022V, 022Z).
 
 **2.7.2.** Prove the classification of left covering maps (Kerodon, Cor. 5.2.7.3, tag 027W). Let `C` be a
 simplicial set and `LCov_C` the full subcategory of `Over C` (in `SSet.{u}`) on the left covering maps. Then `(U :
@@ -1962,11 +1997,11 @@ category. The fully faithful functor `F ↦ (F.Elements, π F)` of §2.6.3(1) ha
 functors `U : E ⥤ C`, and the functor of §2.6.3(2) has as essential image the right covering functors: for every
 left covering functor `U : E ⥤ C` there is a functor `F : C ⥤ Type u`, unique up to unique isomorphism, with an
 isomorphism of categories `E ≅ F.Elements` over `C`. The route: apply §2.7.2 to `nerve(C)`, using `h(nerve C) ≅ C`
-(`SSet.nerveFunctorCompHoFunctorIso`) and that left covering maps over `nerve(C)` are nerves of left covering
-functors (tag 022W); directly, `F(C)` is the set of objects of the fiber of `U` over `C`.
+(`CategoryTheory.nerveFunctorCompHoFunctorIso`) and that left covering maps over `nerve(C)` are nerves of left
+covering functors (tag 022W); directly, `F(C)` is the set of objects of the fiber of `U` over `C`.
 
-*Needs:* §2.6.2, §2.6.3, §2.7.2; Mathlib `SSet.nerveFunctorCompHoFunctorIso`; Part InfinityCategoryFoundations §6.3
-(tag 022W).
+*Needs:* §2.6.2, §2.6.3, §2.7.2; Mathlib `CategoryTheory.nerveFunctorCompHoFunctorIso`; Part
+InfinityCategoryFoundations §6.3 (tag 022W).
 
 **2.7.5.** Prove the classification of covering maps of a Kan complex (Kerodon, Cor. 5.2.7.6, tag 027Z). Let `C` be
 a Kan complex, with fundamental groupoid `π_{≤1}(C) = hC`. Then `(U : E → C) ↦ hTr_{E/C}` is an equivalence from
@@ -1974,8 +2009,7 @@ the category of covering maps `E → C` (the full subcategory of `Over C` on the
 InfinityCategoryFoundations Layer 1, tag 021A) to `Fun(π_{≤1}(C), Set)`. The route: over a Kan complex the covering
 maps are exactly the left covering maps (Part InfinityCategoryFoundations §8.3, tag 0237); apply §2.7.2.
 
-*Needs:* §2.7.2; Part InfinityCategoryFoundations §8.3 (tag 0237), Layer 1 (tag 021A);
-`SSet.KanComplex.isoCatFundamentalGroupoid`.
+*Needs:* §2.7.2; Part InfinityCategoryFoundations §8.3 (tag 0237), Layer 1 (tag 021A).
 
 **2.7.6.** Prove that the singular simplicial set carries covering maps to covering maps, compatibly with monodromy
 (Kerodon, Example 5.2.0.5, tag 027T). Let `p : X → S` be a covering map of topological spaces (`IsCoveringMap p`).
@@ -2171,10 +2205,11 @@ lemmas of `Quasicategory/CoCartesian/HornFilling.lean`, `SSet.fiber`, `SSet.ihom
 category functor `SSet.hoFunctor`, covering maps, fundamental groupoid and enriched categories. From Layer 1 it
 uses cartesian and cocartesian edges and fibrations, locally cocartesian edges and their uniqueness, and the
 fiberwise equivalence theorem. From Part InfinityCategoryFoundations it uses Kan fibrations and covering maps
-(Layer 1, including `hKan`), inner fibrations and inner anodyne maps (§5), left and right fibrations and left
-covering maps (§6), joins and slices (§7), isomorphisms and isofibrations (§8), equivalences and categorical
-equivalences with `hQCat` (§10), morphism spaces, oriented fiber products and the enriched homotopy category (§12),
-and the detection of categorical equivalences on simplices (§14.8).
+(Layer 1, including `hKan`), the isomorphism `h Sing(S) ≅ FundamentalGroupoid S` (§2.0.2), inner fibrations and
+inner anodyne maps (§5), left and right fibrations and left covering maps (§6), joins and slices (§7), isomorphisms
+and isofibrations (§8), equivalences and categorical equivalences with `hQCat` (§10), morphism spaces, oriented
+fiber products and the enriched homotopy category (§12), and the detection of categorical equivalences on
+simplices (§14.8).
 
 ## Layer 3: Fibrations over ordinary categories
 
@@ -2433,11 +2468,12 @@ to the pushout square of diagrams `F₀′ → F₀`, `F′ → F` on `[n]`, wit
 **3.2.5.** Prove invariance under levelwise weak homotopy equivalence (Kerodon, Prop. 5.3.2.17, tag 036B). If `α :
 F → G` is a natural transformation of diagrams `C ⥤ SSet` such that every `α_C` is a weak homotopy equivalence,
 then `holim→(α)` is a weak homotopy equivalence. The route (Kerodon's): weak homotopy equivalences over a base are
-detected on the pullbacks to simplices of the base (Part InfinityCategoryFoundations §2.2, tag 032T), which reduces
+detected on the pullbacks to simplices of the base (ModelCategoryTheory, Part KanQuillen §3.4.1), which reduces
 to `C = [n]` by §3.2.1; induct on `n` with the pushout square of §3.2.4 and the gluing property of pushouts along
 monomorphisms (Part InfinityCategoryFoundations §2.2, tag 032R).
 
-*Needs:* §3.2.1, §3.2.4; Part InfinityCategoryFoundations §2.2 (tags 032R, 032T).
+*Needs:* §3.2.1, §3.2.4; Part InfinityCategoryFoundations §2.2 (tag 032R); ModelCategoryTheory, Part KanQuillen
+§3.4.1.
 
 **3.2.6.** Prove invariance under levelwise categorical equivalence (Kerodon, Variant 5.3.2.18, tag 036C). If every
 `α_C` is a categorical equivalence of simplicial sets, then `holim→(α)` is a categorical equivalence. The route: as
@@ -3145,14 +3181,15 @@ construction and simplicial categories, and Tau Ceti's `SSet.ihomOver`, `SSet.co
 `SSet.coCartesianSections`, `SSet.fiber` and the nerve lemmas for cocartesian fibrations. From ModelCategoryTheory
 it uses Quillen adjunctions and equivalences (Part ModelCategories §2.1.1, §2.1.4, §2.2.1), projective model
 structures (§6.1.2, §6.1.3), homotopy colimit cocones (§3.1.1, §3.1.4), functor tensor products (§6.2.6), the left
-Quillen criterion (Part CylinderModelStructures §2.2.4) and the Kan–Quillen model structure (Part KanQuillen
-§1.2.1). From Layers 1 and 2 it uses cartesian edges and fibrations, fiberwise equivalence, equivalences of inner
-fibrations, exponentiation, covariant transport, the relative join and the classification of fibrations over
-`Δ[1]`. From Part InfinityCategoryFoundations it uses homotopy pushouts (§2.2), inner anodyne maps and
-factorizations (§5), left and right anodyne maps and left covering maps (§6), joins and slices (§7), isofibrations
-(§8), the Joyal model structure (Layer 9), categorical equivalences, minimal ∞-categories, isofibrant diagrams and
-relative exponentials (§10), the covariant model structure (Layer 11), oriented fiber products and blunt joins
-(§12), initial objects (§13), detection of categorical equivalences on simplices (§14.8) and size conditions (§15).
+Quillen criterion (Part CylinderModelStructures §2.2.4), the Kan–Quillen model structure (Part KanQuillen §1.2.1)
+and the detection of weak homotopy equivalences on simplices of the base (Part KanQuillen §3.4.1). From Layers 1 and
+2 it uses cartesian edges and fibrations, fiberwise equivalence, equivalences of inner fibrations, exponentiation,
+covariant transport, the relative join and the classification of fibrations over `Δ[1]`. From Part
+InfinityCategoryFoundations it uses homotopy pushouts (§2.2), inner anodyne maps and factorizations (§5), left and
+right anodyne maps and left covering maps (§6), joins and slices (§7), isofibrations (§8), the Joyal model structure
+(Layer 9), categorical equivalences, minimal ∞-categories, isofibrant diagrams and relative exponentials (§10), the
+covariant model structure (Layer 11), oriented fiber products and blunt joins (§12), initial objects (§13),
+detection of categorical equivalences on simplices (§14.8) and size conditions (§15).
 
 ## Layer 4: Marked simplicial sets and the cocartesian and cartesian model structures
 
@@ -3204,14 +3241,15 @@ B⁺` has underlying simplicial set the pullback, an edge being marked when both
 `MarkedSSet.mem_marked_iff_of_isLimit` (`SimplicialSet/Marked/Basic.lean`, `Marked/Limits.lean`).
 
 **4.1.2.** Construct the functor `μ : sSet⁺ ⥤ SSet` and the adjunction `(−)^♯ ⊣ μ` (Nguyen, 4.23). `μ(X, E)` is the
-simplicial subset of `X` of the simplices all of whose edges are marked. API: `μ(X^♯) = X`; `μ(X^♭)` is the set of
-vertices of `X` as a discrete simplicial set; `μ` preserves limits; together with the library adjunctions this
-gives the chain `(−)^♭ ⊣ U ⊣ (−)^♯ ⊣ μ`, so `(−)^♯` preserves limits and colimits and `(X × Y)^♯ = X^♯ × Y^♯`,
-while `(−)^♭` preserves colimits and `(X × Y)^♭ → X^♭ × Y^♭` is the identity on underlying simplicial sets and is
-an isomorphism if and only if `X` or `Y` has no nondegenerate edge or one of them is empty.
+simplicial subset of `X` of the simplices all of whose edges are marked. API: `μ(X^♯) = X`; `μ(X^♭)` is the
+simplicial subset of the simplices all of whose edges are degenerate, which is the discrete simplicial set on the
+vertices of `X` when `X` is the nerve of a category; `μ` preserves limits; together with the library adjunctions
+this gives the chain `(−)^♭ ⊣ U ⊣ (−)^♯ ⊣ μ`, so `(−)^♯` preserves limits and colimits and `(X × Y)^♯ = X^♯ ×
+Y^♯`, while `(−)^♭` preserves colimits and finite products: `(X × Y)^♭ → X^♭ × Y^♭` is the identity on underlying
+simplicial sets and an isomorphism, since an edge `(a, b)` of `X × Y` is degenerate exactly when `a` and `b` are.
 
-*Needs:* `MarkedSSet.sharp`, `MarkedSSet.flat`, `MarkedSSet.flatForgetAdj`, `MarkedSSet.forgetSharpAdj`; Mathlib
-`SSet.Subcomplex`.
+*Needs:* `MarkedSSet.sharp`, `MarkedSSet.flat`, `MarkedSSet.flatForgetAdj`, `MarkedSSet.forgetSharpAdj`,
+`MarkedSSet.mem_tensorObj_marked_iff`; Mathlib `SSet.Subcomplex`.
 
 **4.1.3.** Prove that `sSet⁺` is locally finitely presentable (Nguyen, 4.20; HTT, Rem. 3.1.1.3, p. 148, for the
 consequence used). The objects `(Δ[n])^♭`, `n ≥ 0`, and `(Δ[1])^♯` are finitely presentable and form a strong
@@ -3249,7 +3287,7 @@ in `sSet⁺`, between locally presentable categories (§4.1.3).
 commuting with `(−)^♭`, `(−)^♯`, `U`, `μ`, products and mapping objects, and inducing equivalences `sSet⁺/B ≌
 sSet⁺/Bᵒᵖ` (HTT, Rem. 3.1.1.2, p. 147).
 
-*Needs:* §4.1.1; Tau Ceti `SSet.opFunctor`, `SSet.opEquiv`.
+*Needs:* §4.1.1; Mathlib `SSet.opFunctor`, `SSet.opEquivalence`; Tau Ceti `SSet.Edge.opEquiv`.
 
 **4.1.6.** Prove that the morphisms of `sSet⁺` whose underlying map is a monomorphism (the marked cofibrations;
 HTT, Def. 3.1.2.2, p. 152) are the left class of a weak factorization system generated by the set `{(∂Δ[n])^♭ →
@@ -3701,7 +3739,7 @@ by §4.7.2 and §3.6.3 the simplicial sets `C` and `E` are categorically equival
 cocartesian fibration of ∞-categories with the same fibers, which is an isofibration (§1.4.5); apply the dual of
 §1.5.10.
 
-*Needs:* §1.4.5, §1.5.10, §3.6.3, §4.7.2; Part InfinityCategoryFoundations §15.5.
+*Needs:* §1.4.5, §1.5.10, §3.6.3, §4.7.2; Part InfinityCategoryFoundations §15.5 (tags 03SJ, 03SK).
 
 **4.7.7.** Prove the extension of morphisms along categorical equivalences (Cisinski–Nguyen, Prop. 2.7). Let `K →
 L` be a monomorphism of simplicial sets which is a categorical equivalence and `X → L` a cocartesian fibration.
@@ -3792,13 +3830,18 @@ it uses §1.1 to §1.5 and §1.7 (Layer 1), §2.1 (Layer 2) and §3.1, §3.6 (La
 
 ## Downstream consumers
 
-- Part Straightening: its section on Kerodon §5.6.7 cites §4.7.1 to §4.7.6; its layer on the universal
-  cocartesian fibration uses the cocartesian model structure, marked fibrations and cellular anodyne maps
-  (§4.2.5, §4.2.7, §4.6.2), the direct image along a monomorphism and the extension of equivalences (§4.6.5,
-  §4.6.6; Cisinski–Nguyen, Lemma 2.3, Thm 2.4), the extension of cocartesian fibrations and of their morphisms
-  along categorical equivalences (§4.7.1, §4.7.7; Cisinski–Nguyen, Cor. 2.5, Prop. 2.7), and the base change
-  statements of §4.6; the classification of cocartesian fibrations over an arbitrary base generalizes §3.5.5,
-  and its construction of `QC` uses the enriched transport representation of §2.8.
+- Part Straightening: it uses Layer 1 throughout (§1.1 to §1.7: cartesian and cocartesian edges and fibrations,
+  locally cartesian edges, fiberwise equivalence, equivalences over a base); exponentiation, covariant transport,
+  the homotopy transport representation, categories of elements, covering maps and parametrized transport (§2.1,
+  §2.2, §2.5 to §2.8); strict transport, the weighted nerve, the classification over a category and relative
+  exponentials (§3.1, §3.3, §3.5, §3.6); its section on Kerodon §5.6.7 cites §4.7.1 to §4.7.6; its layer on the
+  universal cocartesian fibration uses the local cartesian closedness of marked simplicial sets (§4.1.4), the
+  cocartesian model structure, marked fibrations and cellular anodyne maps (§4.2.5, §4.2.7, §4.6.2), the direct
+  image along a monomorphism and the extension of equivalences (§4.6.5, §4.6.6; Cisinski–Nguyen, Lemma 2.3, Thm
+  2.4), the extension of cocartesian fibrations and of their morphisms along categorical equivalences (§4.7.1,
+  §4.7.7; Cisinski–Nguyen, Cor. 2.5, Prop. 2.7), and the base change statements of §4.6; the classification of
+  cocartesian fibrations over an arbitrary base generalizes §3.5.5, and its construction of `QC` uses the
+  enriched transport representation of §2.8.
 - Part AdjunctionsAndLocalizations uses cartesian and cocartesian fibrations, covariant and contravariant
   transport (§2.2, §2.5) and the relative exponentials of §3.6.
 - Part LimitsAndKanExtensions uses relative joins (§2.3), homotopy colimits of simplicial sets and weighted

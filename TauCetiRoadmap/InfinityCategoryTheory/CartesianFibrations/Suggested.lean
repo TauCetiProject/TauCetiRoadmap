@@ -7,6 +7,8 @@ module
 public import Mathlib
 public import TauCeti.AlgebraicTopology.Quasicategory.Cartesian.Basic
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Basic
+public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalEquivalence
+public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalFibration
 public import TauCeti.AlgebraicTopology.Quasicategory.Core
 public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRight.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber
@@ -27,21 +29,30 @@ Stated here:
 * transitivity of cartesian edges (§1.2.6), detection of cartesian fibrations over simplices (§1.4.4), the
   characterization of right fibrations (§1.4.9), the composition theorem (§1.4.11), the criterion for a locally
   cartesian fibration to be cartesian (§1.5.4);
+* the fiberwise equivalence theorem (§1.6.3), equivalences of inner fibrations over a base (§1.7.1) and the
+  fiberwise criterion for them (§1.7.10);
 * exponentiation (§2.1.4) and existence of covariant transport (§2.2.6);
 * the homotopy colimit, the weighted nerve and the taut scaffold as data (§3.2.1, §3.3.1, §3.4.4), and the
   fibration theorem for weighted nerves (§3.3.4, §3.3.6);
-* the natural marking (§4.1.7), the handedness of the library's marked anodyne class (§4.2.2), and the
+* the natural marking (§4.1.7), a sanity check on the library's marked anodyne class (§4.2.2), and the
   reduction of cocartesian fibrations to ∞-categories (§4.7.2).
 
 Not stated, because the notions they need are targets of Part InfinityCategoryFoundations or of this roadmap
 and are not in Mathlib or Tau Ceti:
 * the morphism-space criterion (§1.2.1) and everything involving homotopy pullback squares or the Kan
   complexes `Hom_C(X, Y, Z)`;
-* fiberwise equivalence (§1.6.3) and equivalences of inner fibrations (§1.7): they need equivalences of
-  ∞-categories and categorical equivalences of arbitrary simplicial sets;
+* the comparison of equivalences of inner fibrations with categorical equivalences (§1.7.2): it needs
+  categorical equivalences of arbitrary simplicial sets (Part InfinityCategoryFoundations §9.1, tag 01E8);
+* the classification of mapping cylinders (§2.4.3): it needs categorical pushout squares (Part
+  InfinityCategoryFoundations §10.5);
 * the homotopy transport representation (§2.5.2, §2.8.8): it needs `hQCat` and its `hKan`-enrichment;
+* the classification of left covering maps (§2.7.2): it needs left covering maps (Part
+  InfinityCategoryFoundations §6.3) and the transport representation `hTr` of §2.5.5;
 * scaffolds and the classification theorem (§3.5.2, §3.5.5), relative exponentials (§3.6), oriented fiber
   products (§3.7), minimal fibrations (§3.8);
+* the Quillen equivalences between diagrams of spaces and left fibrations (§3.5.8): they need the projective
+  model structure on `C ⥤ SSet` and the covariant model structure over `nerve C` (Part
+  InfinityCategoryFoundations Layer 11) as terms of `HomotopicalAlgebra.ModelCategory`;
 * the marked left anodyne class, the cocartesian and cartesian model structures and all statements about
   their classes (§4.2 to §4.8): they need the generating set of §4.2.3, the functor `μ`, relative mapping
   objects, and terms of `HomotopicalAlgebra.ModelCategory (Over B)` with stated classes;
@@ -49,7 +60,7 @@ and are not in Mathlib or Tau Ceti:
   to §4.7.5).
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -121,6 +132,51 @@ theorem cartesianFibration_iff_of_locallyCartesianFibration {X S : SSet.{u}} (q 
       ∀ ⦃x y : X _⦋0⦌⦄ (e : Edge x y), IsLocallyCartesian e q → e.IsCartesian q := by
   sorry
 
+/-- The map of fibers `C_d ⟶ C′_{F̄(d)}` induced by a commutative square `F ≫ U′ = U ≫ F̄`, with `Fbar`
+standing for `F̄`. -/
+def fiberMapOfSquare {C C' D D' : SSet.{u}} (U : C ⟶ D) (U' : C' ⟶ D') (F : C ⟶ C') (Fbar : D ⟶ D')
+    (w : F ≫ U' = U ≫ Fbar) (d : D _⦋0⦌) :
+    (fiber U d : SSet) ⟶ (fiber U' (Fbar.app _ d) : SSet) :=
+  Subcomplex.lift ((fiber U d).ι ≫ F) (by sorry)
+
+/-- README §1.6.3: the fiberwise equivalence theorem (Kerodon, Thm 5.1.6.1, tag 023M). For a commutative
+square of ∞-categories with `U` a cartesian fibration, `U′` an isofibration and `F̄` (`Fbar`) an equivalence,
+`F` is an equivalence if and only if it is an equivalence on fibers and preserves cartesian edges. -/
+theorem isCategoricalEquivalence_iff_fiberwise {C C' D D' : SSet.{u}} [Quasicategory C]
+    [Quasicategory C'] [Quasicategory D] [Quasicategory D'] (U : C ⟶ D) (U' : C' ⟶ D')
+    [CartesianFibration U] [CategoricalFibration U'] (F : C ⟶ C') (Fbar : D ⟶ D')
+    (w : F ≫ U' = U ≫ Fbar)
+    (hFbar : QCat.IsCategoricalEquivalence (X := ⟨D, inferInstance⟩) (Y := ⟨D', inferInstance⟩)
+      (ObjectProperty.homMk Fbar)) :
+    QCat.IsCategoricalEquivalence (X := ⟨C, inferInstance⟩) (Y := ⟨C', inferInstance⟩)
+        (ObjectProperty.homMk F) ↔
+      (∀ d : D _⦋0⦌, QCat.IsCategoricalEquivalence (X := ⟨(fiber U d : SSet), inferInstance⟩)
+        (Y := ⟨(fiber U' (Fbar.app _ d) : SSet), inferInstance⟩)
+        (ObjectProperty.homMk (fiberMapOfSquare U U' F Fbar w d))) ∧
+      ∀ ⦃x y : C _⦋0⦌⦄ (e : Edge x y), e.IsCartesian U → (e.map F).IsCartesian U' := by
+  sorry
+
+/-- README §1.7.1 (Kerodon, Def. 5.1.7.1, tag 0281): a morphism `F` over `E` from `U` to `V` is an equivalence
+of inner fibrations over `E` when it has a homotopy inverse `G` over `E`: the composites `F ≫ G` and `G ≫ F`
+are isomorphic to the identities as vertices of `Fun_{/E}(C, C)` and `Fun_{/E}(D, D)` (`SSet.ihomOver`). -/
+def IsEquivalenceOverBase {C D E : SSet.{u}} (U : C ⟶ E) (V : D ⟶ E) (F : C ⟶ D) (hF : F ≫ V = U) :
+    Prop :=
+  ∃ (G : D ⟶ C) (hG : G ≫ U = V),
+    (∃ e : Edge ((ihomOver.obj₀Equiv (p := U) (f := U)).symm ⟨F ≫ G, by rw [Category.assoc, hG, hF]⟩)
+        ((ihomOver.obj₀Equiv (p := U) (f := U)).symm ⟨𝟙 C, Category.id_comp U⟩), e.IsEquivalence) ∧
+    ∃ e : Edge ((ihomOver.obj₀Equiv (p := V) (f := V)).symm ⟨G ≫ F, by rw [Category.assoc, hF, hG]⟩)
+        ((ihomOver.obj₀Equiv (p := V) (f := V)).symm ⟨𝟙 D, Category.id_comp V⟩), e.IsEquivalence
+
+/-- README §1.7.10: the fiberwise criterion for equivalences of locally cartesian fibrations (Kerodon,
+Prop. 5.1.7.15, tag 028B; HTT, Cor. 2.4.4.4). -/
+theorem isEquivalenceOverBase_iff {C D E : SSet.{u}} (U : C ⟶ E) (V : D ⟶ E) [LocallyCartesianFibration U]
+    [LocallyCartesianFibration V] (F : C ⟶ D) (hF : F ≫ V = U) :
+    IsEquivalenceOverBase U V F hF ↔
+      (∀ s : E _⦋0⦌, QCat.IsCategoricalEquivalence (X := ⟨(fiber U s : SSet), inferInstance⟩)
+        (Y := ⟨(fiber V s : SSet), inferInstance⟩) (ObjectProperty.homMk (fiber.map F hF s))) ∧
+      ∀ ⦃x y : C _⦋0⦌⦄ (e : Edge x y), IsLocallyCartesian e U → IsLocallyCartesian (e.map F) V := by
+  sorry
+
 /-! ## Layer 2 -/
 
 /-- README §2.1.4: exponentiation (Kerodon, Thm 5.2.1.1, tag 01VG), cocartesian form. -/
@@ -185,8 +241,9 @@ marked. -/
 def naturalMarking {X S : SSet.{u}} (p : X ⟶ S) : MarkedSSet.{u} :=
   MarkedSSet.ofEdges X {e | (Edge.mk' e).IsCoCartesian p}
 
-/-- README §4.2.2: the library's marked anodyne class is the right-handed one; its generator for `n = 0` is
-the inclusion of the vertex `1` into `Δ[1]` with its edge marked. -/
+/-- README §4.2.2, sanity check: the generator `lastEdgeHornι 0` lies in the saturated class, which holds
+because generators do. The handedness is in the generator itself: its underlying map is `Λ[1, 1].ι`
+(`MarkedSSet.lastEdgeHornι_hom`), and `Λ[1, 1]` is the vertex `1` of `Δ[1]` (`SSet.horn.isIso_ι_one`). -/
 theorem markedAnodyneExtensions_lastEdgeHornι_zero :
     MarkedSSet.markedAnodyneExtensions (MarkedSSet.lastEdgeHornι.{u} 0) := by
   sorry
