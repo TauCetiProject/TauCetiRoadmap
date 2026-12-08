@@ -61,7 +61,7 @@ theorem difference_commutes (q t : k) (r s : ℕ) (f g h : PolynomialSpace k N)
 
 /-- A unique monic dominance-triangular joint eigenpolynomial for a partition
 of length at most N; stable-ring construction is not an input to this target.
-Macdonald VI.4 (4.7), (4.15), pp323–325. -/
+Macdonald VI.4 (4.7), p322, and (4.15), pp324–325. -/
 theorem exists_unique_macdonald [Algebra ℚ k] (q t : k)
     (hqt : AlgebraicIndependent ℚ ![q, t]) {n : ℕ} (μ : n.Partition)
     (hμ : μ.parts.card ≤ N) :

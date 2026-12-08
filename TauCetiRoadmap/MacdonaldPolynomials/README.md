@@ -84,8 +84,10 @@ Prove in the degreewise completion
 
 `Σ_λ P_λ(X)Q_λ(Y)=exp(Σ_{r≥1} ((1-t^r)/(1-q^r))p_r(X)p_r(Y)/r)`.
 
-The q-Pochhammer product is interpreted coefficientwise, not as an assumed
-analytic infinite product. Define
+Define the kernel by this exponential in the degreewise completion.
+Its q-Pochhammer product representation requires a further q-adic completion
+(for example embedding ℚ(q,t) in ℚ(t)((q))); it is not an infinite
+coefficient sum in ℚ(q,t). Define
 `ω_{q,t}(p_r)=(-1)^{r-1}(1-q^r)/(1-t^r)p_r`,
 and prove `ω_{q,t}P_λ(q,t)=Q_{λ'}(t,q)`. Prove simultaneous inversion
 `P_λ(q^{-1},t^{-1})=P_λ(q,t)`, using that the Hall form on degree d is scaled
@@ -137,7 +139,8 @@ self-adjointness and stable compatibility. Do not define them by a limit whose
 existence still depends on the downstream DAHA norm or Pieri theorem. Set
 `J_λ^(α)=c_λ(α)P_λ^(α)`, with
 `c_λ(α)=∏_{s∈λ}(α a(s)+l(s)+1)`; this is the integral normalization, not a
-claim of coefficient positivity. For real α>0 prove regularity and positivity.
+claim of coefficient positivity. For real α>0 prove that coefficients of `P_λ^(α)` have no poles
+and that the α-Hall form is positive definite.
 (Macdonald VI.3 Example3, VI.4 Examples2–3, pp319–320,326–327,
 and VI.10, pp379–380; Stanley, *Some combinatorial properties of Jack
 symmetric functions*, Theorem1.1, printed pp77–78 for the normalization by
@@ -156,9 +159,9 @@ operator families and orthogonal forms. For power sums the ratio
 neither a branch of `t^α` nor an analytic choice is required. Derive the α=1
 Schur comparison and α=2 compatibility supplied to FiniteGelfandPairsAndZonalPolynomials.
 (VI.10, (10.1)–(10.14), including the independent construction pointer on
-p380.) *Needs:* §§1.2,3.1; Mathlib `PowerSeries` and `LaurentSeries` for the
+p380.) *Needs:* §§1.2,3.1; SchurWeyl §7.5 for the stable Schur basis; Mathlib `PowerSeries` and `LaurentSeries` for the
 formal-series coefficients. Unlike the textbook's
-tableau/Pieri route, this operator-limit comparison does not use DAHA §3.2.
+tableau/Pieri route, this operator-limit comparison does not use DoubleAffineHeckeAlgebras §3.2.
 
 ### Examples
 
@@ -169,7 +172,7 @@ The denominators are regular at α=2 but may fail at negative rational α.
 ## Ownership and dependency order
 
 Incoming: SchurWeyl and SymmetricFunctions; the q=0 comparison additionally
-consumes the Hall–Littlewood owner. Outgoing: DAHA consumes §§1–2; finite
+consumes the Hall–Littlewood owner. Outgoing: DoubleAffineHeckeAlgebras consumes §§1–2; finite
 Gelfand/zonal functions consume §3. No theorem or example here uses either
 consumer as a proof supplier. Closed principal evaluation, hook norm products,
 DAHA nonsymmetric E-functions and Ram–Yip alcove walks are owned downstream.
