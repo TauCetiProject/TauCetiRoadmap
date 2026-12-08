@@ -98,8 +98,8 @@ not only an existence result. If `H` is finite-dimensional, prove the
 same dictionary for `Rep_fd(H)`, since the regular module is then an
 object of that category. The native `exists_equiv_rMat_braidedCategory`
 selects an equivalence with the pure-tensor formula `Σ b_i y ⊗ a_i x`,
-rather than just an unspecified bijection. Its current signature uses
-`k,H : Type u` in the same universe; the general carriers allow independent
+rather than just an unspecified bijection. Its signature takes `k` and `H`
+in one universe; the general carriers allow independent
 universes. Do not apply this argument to only finite
 modules over an infinite-dimensional algebra: their braiding can come
 from a completed R-matrix. *Needs:* 1.1. Source: [EGNO] §8.3.
@@ -126,9 +126,9 @@ NonsymmetricTannakaReconstruction Layer 3. Source: [EGNO]
 
 ### 2.1 The Drinfeld element and pivotal action
 
-Define `RMat.u` and prove `RMat.antipode_sq`: invertibility of `u`,
-`S²(h)=u h u⁻¹`, and the coproduct identity
-for `u`. Identify its action with the categorical Drinfeld morphism
+Define `RMat.u` and prove invertibility of `u` and
+`S²(h)=u h u⁻¹` (`RMat.antipode_sq`), and separately the coproduct
+identity for `u`. Identify its action with the categorical Drinfeld morphism
 through the concrete module duals. For a ribbon element `v`, prove
 `g=u v⁻¹` is grouplike and implements `S²`. Consume the associated
 pivotal structure of QuantumGroups §8.5 and
@@ -167,7 +167,9 @@ For finite-dimensional `H` over any field `k`, first construct the
 coordinate algebra on `H⊗H*cop` with multiplication [EGNO] (7.47),
 prove its associativity, Hopf structure, factor injections and cross
 relation (7.46). Identify its finite modules with `Z(Rep_fd(H))` by the
-regular-module half-braiding argument of 1.2. This finite-dimensional
+regular-module half-braiding construction: evaluating at `1⊗z` gives
+the `H*cop`-action, and `H`-linearity gives the cross relation (7.46).
+This finite-dimensional
 coordinate algebra supplies finiteness of the centre over the same `k`.
 Prove exactness of `Z(Rep_fd(H)) → Rep_fd(H)` directly: kernels and
 cokernels of central morphisms inherit their half-braidings because tensoring
