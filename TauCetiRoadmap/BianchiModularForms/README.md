@@ -2475,7 +2475,7 @@ columns of `bmf_dims` are `gl2_dims` and `sl2_dims` with `cuspidal_dim` and `new
   (Layers 4 and 6 there), the Fricke sign for **trivial nebentypus** (Layer 7 there; Tau Ceti's
   `frickeCompletedL_sub_eq`, stated for `f.χ = 1`, the only case 6.4 uses), CM forms as
   self-twists (Layer 9), and the conjugate newform `f^σ` (Layer 8G).
-- From the [global-number-fields roadmap](../GlobalNumberFields/README.md) and Tau Ceti:
+- From the [global-number-fields roadmap](../../Completed/GlobalNumberFields/README.md) and Tau Ceti:
   `Modulus`, `RayClassGroup`, `idealClass`, `RayClassCharacter`, `HeckeCharacter`,
   `IsFiniteOrder`, `isFiniteOrder_iff_exists_rayClassCharacter` (Layers 2 and 9), and
   `rayClassQuotient` with `ker_rayClassQuotient`.

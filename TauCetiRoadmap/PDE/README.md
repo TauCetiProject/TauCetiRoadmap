@@ -1781,8 +1781,11 @@ identified. With homogeneous boundary data `u = g̃ + w`, `w ∈ H¹₀`, the we
 the homogeneous problem for `w` with forcing `ℓ − B(g̃, ·)`.
 
 - `B` is continuous on `H¹(Ω) × H¹(Ω)` with norm at most `Λ + ‖b‖_∞ + ‖c‖_∞`.
-- `B` is symmetric exactly when `b = 0` and `a` is almost everywhere symmetric (pinned
-  `energyFormH1_comm_of_isSymm_ae` for the forward direction).
+- For `a` almost everywhere symmetric, `B` is symmetric exactly when `b = 0` (pinned
+  `energyFormH1_comm_of_isSymm_ae` for the reverse direction). Symmetry of `B` does not force
+  symmetry of `a`: on `H¹₀(Ω)` a constant antisymmetric part changes nothing (see the checks).
+  On `H¹(Ω)` it adds a boundary term: for `a = [[1, −1], [1, 1]]`, `b = c = 0` on `(0, 1)²`,
+  `B(x₁, x₂) = 1` and `B(x₂, x₁) = −1`.
 - For `c ≥ 0` and `b = 0`, `B` is coercive on `H¹₀(Ω)` of a bounded `Ω` with constant
   `λ/(1 + C_P²)`, `C_P` the Poincaré constant `‖u‖_{L²} ≤ C_P‖∇u‖_{L²}`: from
   `B(u,u) ≥ λ‖∇u‖²` and `‖u‖²_{H¹} ≤ (1 + C_P²)‖∇u‖²`. The pinned
@@ -1886,9 +1889,9 @@ existence or uniqueness is asserted at resonance.
 
 - The finite-dimensional witness `L = [[1, 1], [0, 0]]` on `ℝ²`: `ker L = span(−1, 1)`,
   `ker Lᵀ = span(0, 1)`, range `L = span(1, 0) = (ker Lᵀ)^⊥`; `f = (1, 0)` annihilates the adjoint
-  kernel and `Lu = f` is solvable, `f = (0, 1)` does not and is not solvable, while `f = (0,1)`
-  does annihilate `ker L`. A condition against the kernel instead of the adjoint kernel is
-  refuted.
+  kernel and `Lu = f` is solvable, `f = (0, 1)` does not and is not solvable, while `f = (1, 1)`
+  annihilates `ker L` and is not solvable. A condition against the kernel instead of the adjoint
+  kernel is refuted.
 - Resonance on `(0, π)`: `−u'' − u = f` with zero boundary values has adjoint kernel
   `span(sin x)` (the form is symmetric); `f = 1` has `∫_0^π sin x = 2 ≠ 0`, so it is not
   solvable, and `f = sin 2x` is, with solution `sin(2x)/3` plus any multiple of `sin x`: for
@@ -2438,12 +2441,15 @@ fundamental solution of the frozen operator is a power; for every `n ≥ 1` the 
 estimate `λ‖u‖_p + ‖u‖_{W^{2,p}(ℝⁿ)} ≤ C‖(−aⁱʲ∂ᵢⱼ + λ)u‖_p` for `λ ≥ λ₀(n, p, λ, Λ, η)` and `a`
 bounded measurable in VMO, not necessarily symmetric, is Krylov (*Comm. Partial Differential
 Equations* 32 (2007), Theorem 2.6), and the interior estimate follows from it by a cutoff.
-State the global Dirichlet theorem on bounded `C^{1,1}` domains separately and with the
-dimension of its source: for `n ≥ 3`, `a` symmetric, `a ∈ VMO ∩ L^∞(ℝⁿ)` and `1 < p < ∞`, the
+State the global Dirichlet theorem on bounded `C^{1,1}` domains in every dimension `n ≥ 1`: for
+`a` bounded, uniformly elliptic and in VMO, not necessarily symmetric, and `1 < p < ∞`, the
 problem `−aⁱʲ∂ᵢⱼu = f`, `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`, has a unique solution for every
 `f ∈ Lᵖ(Ω)` with `‖u‖_{W^{2,p}(Ω)} ≤ C(n, p, Λ/λ, Ω, η)‖f‖_{Lᵖ(Ω)}` (Chiarenza–Frasca–Longo,
-*Trans. Amer. Math. Soc.* 336 (1993), Theorem 4.4, under its assumption (A), which fixes
-`n ≥ 3`). The lower dimensions are separate targets: for `n = 1` the problem on an interval is
+*Trans. Amer. Math. Soc.* 336 (1993), Theorem 4.4, whose assumption (A) fixes `n ≥ 3` and `a`
+symmetric). Symmetry is no restriction, since only `(a + aᵀ)/2` enters, with the same `λ, Λ`
+(Conventions) and a VMO modulus no larger than that of `a`. Krylov's estimate holds on all of
+`ℝⁿ` and gives no boundary estimate, so the dimensions below `3` have their own routes: for
+`n = 1` the problem on an interval is
 `u'' = −f/a` with `1/a ∈ L^∞`, solved by two integrations with the boundary values fixing the
 constants, so the estimate holds for every bounded measurable `a ≥ λ` with no VMO hypothesis;
 for `n = 2` and continuous `a` the theorem is Gilbarg–Trudinger, Theorem 9.15, whose proof
@@ -2460,8 +2466,10 @@ the modulus of continuity.
 
 **Checks.**
 
-- `Δu = f` on `ℝ²` with `f = 1_{B}`: `u ∈ W^{2,p}_loc` for every `p < ∞` but `D²u ∉ L^∞` near the
-  circle (a logarithmic singularity), so the `p = ∞` endpoint fails.
+- `Δu = f` on `ℝ²` with `f = 1_{B}`: `u ∈ W^{2,p}_loc` for every `p < ∞`, and in fact
+  `D²u ∈ L^∞_loc`, but `u` is not `C²` across the circle, where `D²u` jumps. So `1_B` does not
+  witness failure of the `p = ∞` endpoint. The indicator of the right-angled sector
+  `S = {|x₂| < x₁}` does: no solution of `Δu = 1_S` has a Lipschitz gradient near the vertex.
 - `a = I`: the commutator term vanishes and the VMO estimate reduces to the
   constant-coefficient one with `r₀` arbitrary.
 - The Riesz transform identity `∂ᵢ∂ⱼ(Φ * f) = R_iR_j f` for `f ∈ C_c^∞`: the multiplier of the
