@@ -165,6 +165,7 @@ body:
         - ColemanIntegration
         - ColemanIntegrationPartII
         - ColemanPowerSeries
+        - CombinatorialDiscrepancy
         - CombinatorialHeegaardFloer
         - CombinatoricsOfWords
         - CommunicationComplexity
@@ -288,6 +289,7 @@ body:
         - Equipments
         - EquivalenceOfGaussianMeasuresAndInfillAsymptotics
         - EquivariantIntersectionTheory
+        - EquivariantLayersAndConvolutionalNetworks
         - ErdosProgressionPowers
         - EtaleCohomologyFoundations
         - EtaleDualityAndPerverseSheaves
@@ -339,6 +341,7 @@ body:
         - FoliationCStarAlgebras
         - Forcing
         - FormalConnectionsOpers
+        - FormalLagrangeInversion
         - FormalLaurentPuiseux
         - FourManifolds
         - FourierAnalyticAdditiveCombinatorics
@@ -415,6 +418,7 @@ body:
         - HabiroNahmSeries
         - HabiroNumberFields
         - HabiroRings
+        - HadamardProductsAndDFiniteSeries
         - HalfIntegralWeightModularForms
         - HamiltonJacobiAndConservationLaws
         - HamiltonianCycles
@@ -451,6 +455,7 @@ body:
         - HyperellipticCurves
         - Hyperfunctions
         - HypergeometricMotives
+        - HypergradientsAndBilevelOptimization
         - IgusaVarietiesAndTorsionConcentration
         - IgusaVarietiesAndTorsionConcentrationPartII
         - IharaZetaFunction
@@ -558,6 +563,7 @@ body:
         - MappingClassGroupsAndCanonicalRepresentations
         - MarcinkiewiczSpaces
         - MarkovChainMixing
+        - MarkovChainMonteCarloGuarantees
         - MarkovChainsAndRenewal
         - MarkovDecisionProcesses
         - MarkovDiffusionOperators
@@ -587,6 +593,7 @@ body:
         - MixedAndNonconformingFiniteElements
         - MixedHodgeModulesAndIrregularHodgeTheory
         - ModalLogicCompleteness
+        - ModelCategoryTheory
         - ModpRepresentationsOfGL2OverLocalFields
         - ModularCharactersAndBlocksPartII
         - ModularCurves
