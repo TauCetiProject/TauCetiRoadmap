@@ -542,7 +542,7 @@ continuous-time chains and countable state spaces beyond 1.2.
 - `TauCeti/Probability/Kernel/Reachability.lean`:
   `ProbabilityTheory.Kernel.isIrreducible_count_iff_forall_reaches` (irreducibility for the
   counting measure is reachability of every state from every state).
-- `TauCeti/Probability/Kernel/Matrix.lean`: `ProbabilityTheory.Kernel.toMatrix`, used by the
+- `TauCeti/Probability/Kernel/Matrix/Basic.lean`: `ProbabilityTheory.Kernel.toMatrix`, used by the
   copied `transitionMatrix`.
 - `TauCeti/Probability/Kernel/PMF.lean`: `ProbabilityTheory.Kernel.ofPMF` and its
   `IsMarkovKernel` instance, used by the copied `walk`.

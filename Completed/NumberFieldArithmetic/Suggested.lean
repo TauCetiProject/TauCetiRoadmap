@@ -11,7 +11,7 @@ import TauCeti.NumberTheory.NumberField.ArtinSymbol
 import TauCeti.NumberTheory.NumberField.ComplexConjugation.Basic
 import TauCeti.NumberTheory.NumberField.ComplexConjugation.CMField
 import TauCeti.NumberTheory.NumberField.Cyclotomic.FiveSplitting
-import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius
+import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
 import TauCeti.NumberTheory.NumberField.Cyclotomic.SqrtFive
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Subfields
 import TauCeti.NumberTheory.NumberField.Discriminant.ArtinMap
@@ -44,7 +44,7 @@ import TauCeti.NumberTheory.NumberField.Index.PowerBasis
 import TauCeti.NumberTheory.NumberField.IntrinsicLabel
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Completion
 import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
-import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Basic
+import TauCeti.RingTheory.DedekindDomain.Different.Localization
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Exponent
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Permutation
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Tame
@@ -53,8 +53,7 @@ import TauCeti.NumberTheory.NumberField.LocalGlobal.Frobenius
 import TauCeti.NumberTheory.NumberField.LocalGlobal.RamificationGroup
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Basic
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Factorization
-import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Integers
-import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Norm.Trace
+import TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Norm.Units
 import TauCeti.NumberTheory.NumberField.Monogenic
 import TauCeti.NumberTheory.NumberField.NormalClosure
@@ -70,7 +69,7 @@ import TauCeti.NumberTheory.NumberField.Units.Elimination.GoldenRatio
 import TauCeti.NumberTheory.NumberField.Units.GeneratorCriterion
 import TauCeti.NumberTheory.NumberField.Units.Normalization
 import TauCeti.NumberTheory.NumberField.Units.Regulator.Basic
-import TauCeti.NumberTheory.NumberField.UnramifiedTower
+import TauCeti.NumberTheory.NumberField.Unramified.Tower
 import TauCeti.NumberTheory.NumberField.WorkedExamples.Cubic23.Invariants
 import TauCeti.NumberTheory.NumberField.WorkedExamples.Cubic23.Ramification
 import TauCeti.NumberTheory.NumberField.WorkedExamples.Cubic23.Splitting

@@ -2103,7 +2103,7 @@ here only as tests of the definitions.
   finite-dimensional models and C¹ metrics, `df_x(∇_v f^*Y) = ∇'_{df_x v} Y` for every vector field Y
   differentiable at f(x), f^*Y the pull-back), applied to open subsets with the restricted metrics
   (`Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace`,
-  `TauCeti/Geometry/Manifold/Riemannian/Restriction.lean`). `TauCeti.RiemannianIsometry`
+  `TauCeti/Geometry/Manifold/Riemannian/Restriction/Basic.lean`). `TauCeti.RiemannianIsometry`
   (`TauCeti/Geometry/Manifold/Riemannian/Isometry/Basic.lean`: a smooth diffeomorphism whose
   differentials preserve the inner products) and `TauCeti.RiemannianIsometry.riemannianExp_mfderiv`
   (`TauCeti/Geometry/Manifold/Riemannian/Isometry/Exponential.lean`: on finite-dimensional smooth,
@@ -2124,7 +2124,7 @@ here only as tests of the definitions.
   B_r(x)). These are HopfRinow Layers 1–2 in Tau Ceti; 6.2's normal ball B_ρ₀(x) is the image of
   a tangent ball that is a normal domain.
 - `CovariantDerivative.sectionalCurvature`
-  (`TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Sectional.lean`: for a
+  (`TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Sectional/Basic.lean`: for a
   metric connection, ⟨R(u, v)v, u⟩ divided by the Gram determinant of u, v, which is 0 when u, v are
   dependent) and the smoothness instance of the Levi-Civita connection
   (`…/CovariantDerivative/LeviCivita/Regularity.lean`); "sectional curvature at most κ" is this

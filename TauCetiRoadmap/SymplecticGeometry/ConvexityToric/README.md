@@ -1005,7 +1005,7 @@ cones and fans belong to AnalyticToricGeometry, independently of symplectic clas
   `TauCeti/Geometry/Manifold/TwoForm/Basic.lean`, with
   `TauCeti.SmoothTwoForm.IsSymplectic` in
   `TauCeti/Geometry/Symplectic/Manifold/TwoForm.lean`, and
-  `TauCeti.Toric.IsIntegralLattice` in `TauCeti/Geometry/Toric/Algebraic/Lattice.lean`.
+  `TauCeti.Toric.IsIntegralLattice` in `TauCeti/Geometry/Toric/Algebraic/Lattice/Basic.lean`.
   The last includes finite freeness and real scalar extension, rather than merely an
   injective additive map with spanning image.
   Two-forms are evaluated by `TauCeti.SmoothBundleForm.eval₂` in

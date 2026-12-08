@@ -1018,7 +1018,7 @@ convention drift.
   the spinor kernel, strictly smaller than `SO(Q)(ℚ)`. Stating it as "`SO(Q)(ℚ)` is the quotient of
   `Spin(Q)(ℚ)` by `±1`" is exactly the error the previous item is designed to catch (Layer 1F).
 - `O(Q)(ℝ)` for a definite `Q` is compact and agrees with the Euclidean orthogonal group of
-  `TauCeti/LinearAlgebra/OrthogonalGroup.lean`; for `Q = x² − y²`, pass to the isometric
+  `TauCeti/LinearAlgebra/Matrix/OrthogonalGroup/Basic.lean`; for `Q = x² − y²`, pass to the isometric
   `xy`-model and exhibit noncompactness with the diagonal torus
   `t ↦ diag(t, t⁻¹)`. The acceptance proof must also verify that `u^⊥ / ℝ u = 0` in
   dimension two, so the transvection family of 2C cannot serve as the witness there. In dimension

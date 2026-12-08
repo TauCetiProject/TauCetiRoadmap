@@ -1665,7 +1665,7 @@ target of this roadmap or of the named supplier, never a "native" API.
   evaluation at a point. It topologizes `Diff(M)` but proves no continuity of inversion; the
   topological-group structure of 4.3 is GeometricTopology Layer 3's.
 - `TauCeti.ComplexProjectiveSpace` and `TauCeti.QuaternionicProjectiveSpace` with their smooth
-  structures (`TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace.lean`, modelled on
+  structures (`TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace/Basic.lean`, modelled on
   `𝓘(ℂ, Fin d → ℂ)`, and `TauCeti/Geometry/Manifold/Instances/QuaternionicProjectiveSpace.lean`,
   modelled on `𝓘(ℝ, Fin d → ℍ)`), and `IsManifold.restrictScalars`
   (`TauCeti/Geometry/Manifold/IsManifold/RestrictScalars.lean`), which makes the first a real

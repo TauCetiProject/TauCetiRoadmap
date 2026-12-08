@@ -2127,7 +2127,7 @@ For Layer 8, Tau Ceti supplies the analytic carriers:
 - `TauCeti/Analysis/Complex/Fuchsian/Compactification/`: `Subgroup.CompactifiedQuotient Γ` for
   `Γ ≤ PSL(2, ℝ)`, a Riemann surface for discrete `Γ` (`Manifold.lean`, `instIsManifold`) and
   compact for a cofinite `Γ` (`Subgroup.IsCofinite.compactSpace_compactifiedQuotient`); with
-  `sl2zToPSL2R : SL(2, ℤ) →* PSL(2, ℝ)` (`TauCeti/LinearAlgebra/Matrix/ProjectiveSpecialLinearGroup.lean`),
+  `sl2zToPSL2R : SL(2, ℤ) →* PSL(2, ℝ)` (`TauCeti/LinearAlgebra/Matrix/ProjectiveSpecialLinearGroup/Basic.lean`),
   the discreteness of `Γ.map sl2zToPSL2R` (`TauCeti/Topology/Algebra/Matrix/ProjectiveSpecialLinearGroup.lean`)
   and `Subgroup.withCenter` (`TauCeti/GroupTheory/Index/Basic.lean`), so that
   `[PSL₂(ℤ) : Γ̄] = Γ.withCenter.index` (`Subgroup.relIndex_map_sl2zToPSL2R`).

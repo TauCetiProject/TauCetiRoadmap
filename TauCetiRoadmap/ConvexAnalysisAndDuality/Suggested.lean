@@ -2,17 +2,17 @@ module
 
 public import Mathlib
 public import TauCeti.Analysis.Convex.Conjugate
-public import TauCeti.Analysis.Convex.Subdifferential
+public import TauCeti.Analysis.Convex.Subdifferential.Basic
 public import TauCeti.Analysis.Convex.FenchelMoreau
 public import TauCeti.Analysis.Convex.Polyhedron.Basic
 public import TauCeti.Analysis.Convex.Superlinear
 public import TauCeti.Analysis.Convex.Differentiability
-public import TauCeti.Analysis.Convex.SubgradientImage
+public import TauCeti.Analysis.Convex.Subgradient.Image
 public import TauCeti.Analysis.Convex.Hessian
 public import TauCeti.Analysis.Convex.Alexandrov
 public import TauCeti.Analysis.Convex.Strong
 public import TauCeti.Analysis.Convex.EffectiveDomain
-public import TauCeti.Analysis.Convex.RecessionConstant
+public import TauCeti.Analysis.Convex.Recession.Constant
 public import TauCeti.Analysis.Calculus.Rademacher
 public import TauCeti.Analysis.LocallyConvex.Bipolar
 public import TauCeti.Geometry.Convex.Cone.Alternative

@@ -1,7 +1,7 @@
 import Mathlib
 import Completed.ProfiniteArithmetic.Suggested
 import TauCeti.Topology.Algebra.Group.Profinite.Free.ProP
-import TauCeti.Topology.Algebra.Group.Generation
+import TauCeti.Topology.Algebra.Group.Generation.Basic
 import TauCetiRoadmap.BelyiMaps.Suggested
 import TauCeti.NumberTheory.Padics.PrincipalUnits
 

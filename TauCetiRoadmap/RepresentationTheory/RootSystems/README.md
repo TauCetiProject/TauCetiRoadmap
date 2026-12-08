@@ -1417,7 +1417,7 @@ keep their native hypotheses.
   `CoxeterSystem.geometricForm_geometricRepresentation`,
   `CoxeterSystem.orderOf_simple_mul_simple`, and
   `CoxeterSystem.simple_injective` in
-  `TauCeti/GroupTheory/Coxeter/Geometric.lean` supply the form, action, generator
+  `TauCeti/GroupTheory/Coxeter/Geometric/Basic.lean` supply the form, action, generator
   formula, form invariance, exact pairwise orders and distinctness of the
   generators. These require neither nondegeneracy nor finite rank. They do not
   assert faithfulness.

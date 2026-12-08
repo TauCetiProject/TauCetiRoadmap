@@ -15,7 +15,7 @@ import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import TauCeti.AlgebraicGeometry.Morphisms.PureRelativeDimension
 import TauCeti.AlgebraicGeometry.Morphisms.Thickening
-import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver
+import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 import TauCeti.AlgebraicGeometry.VectorBundle.Degree
 import TauCeti.AlgebraicGeometry.VectorBundle.FixedRank

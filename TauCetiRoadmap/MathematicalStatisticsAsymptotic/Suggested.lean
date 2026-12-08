@@ -17,7 +17,7 @@ public import TauCeti.Probability.Process.EmpiricalMeasure
 public import TauCeti.Probability.Kernel.Randomization
 public import TauCeti.Data.Fin.Tuple.OrderStatistic
 public import TauCeti.Analysis.InnerProductSpace.MoorePenrose
-public import TauCeti.MeasureTheory.Integral.PrekopaLeindler
+public import TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic
 
 /-!
 # Asymptotic and robust statistics: target signatures

@@ -12,7 +12,7 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Trivia
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.DihedralPullback
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Colimit
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
-public import TauCeti.RepresentationTheory.Homological.ContCohomology.InhomogeneousF2
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inhomogeneous.F2
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2
@@ -26,7 +26,7 @@ public import TauCeti.FieldTheory.GaloisCohomology.Coefficients
 public import TauCeti.FieldTheory.GaloisCohomology.Corestriction.Basic
 public import TauCeti.FieldTheory.GaloisCohomology.Corestriction.Exact
 public import TauCeti.FieldTheory.GaloisCohomology.EvensNorm
-public import TauCeti.FieldTheory.GaloisCohomology.Kummer
+public import TauCeti.FieldTheory.GaloisCohomology.Kummer.Basic
 public import TauCeti.FieldTheory.GaloisCohomology.Restriction
 
 /-!

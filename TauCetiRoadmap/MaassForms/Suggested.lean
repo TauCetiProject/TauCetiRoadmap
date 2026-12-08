@@ -2,7 +2,7 @@ module
 
 import Mathlib
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Ring
-import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
 import TauCeti.MeasureTheory.Group.DirichletDomain.Basic
 

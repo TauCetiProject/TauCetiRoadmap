@@ -4,7 +4,7 @@ import TauCeti.Topology.Algebra.Group.Profinite.ZHat.ZMod
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Component
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Decomposition
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Units
-import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Pow
+import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Pow.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.PadicInt
 import TauCeti.Topology.Algebra.Group.Profinite.Completion
 import TauCeti.Topology.Algebra.Group.Profinite.Procyclic
@@ -41,7 +41,7 @@ import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.LieRing
 import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.PadicModule
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Heisenberg
-import TauCeti.Topology.Algebra.Group.Heisenberg
+import TauCeti.Topology.Algebra.Group.Heisenberg.Basic
 import TauCeti.Topology.Algebra.Group.Subgroup
 
 

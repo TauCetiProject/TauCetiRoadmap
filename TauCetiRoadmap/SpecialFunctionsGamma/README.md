@@ -62,7 +62,7 @@ series of `ψ` and `ψ′` on `Re z > 0` from
 [ExplicitNumberFields](../ExplicitNumberFields/README.md) 1.1a.
 
 Suggested home: `TauCeti/Analysis/SpecialFunctions/Gamma/`, beside
-`TauCeti/Analysis/SpecialFunctions/Gamma.lean`, and `TauCeti/Analysis/SpecialFunctions/Beta.lean`.
+`TauCeti/Analysis/SpecialFunctions/Gamma.lean`, and `TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean`.
 
 ## How to read the build
 
@@ -1519,7 +1519,7 @@ everything that rests on its remainder, the continued fraction for Binet's funct
 
 ### From Tau Ceti
 
-- `TauCeti/Analysis/SpecialFunctions/Beta.lean`: `TauCeti.integral_rpow_mul_one_sub_rpow`,
+- `TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean`: `TauCeti.integral_rpow_mul_one_sub_rpow`,
   `TauCeti.integral_rpow_mul_one_add_rpow` (Layer 2).
 - `TauCeti/MeasureTheory/Integral/Gamma.lean`: `TauCeti.integral_abs_rpow_mul_exp_neg_abs_rpow`
   (an input of 3.1).

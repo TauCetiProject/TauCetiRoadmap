@@ -3,7 +3,7 @@ import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.Induction.Mackey.Decomposition
 import TauCeti.RepresentationTheory.Induction.Clifford.Equivalence
 import TauCeti.RepresentationTheory.Induction.Clifford.Correspondence
-import TauCeti.RepresentationTheory.Induction.Clifford.Obstruction
+import TauCeti.RepresentationTheory.Induction.Clifford.Obstruction.Basic
 import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Module
 
 /-!

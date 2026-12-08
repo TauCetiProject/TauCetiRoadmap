@@ -4528,7 +4528,7 @@ The abelian-variety carrier and base change are in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`; its rigidity supplier is
 `TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` in `AbelianVariety/Hom/Rigidity.lean`.
 `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, in
-`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny.lean`, is the predicate that the underlying
+`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny/Basic.lean`, is the predicate that the underlying
 scheme morphism of a homomorphism is finite and surjective; it includes inseparable isogenies,
 and 5.2 states `GoodIsogeny` for it.
 The model uniqueness and flat generic-fibre extensionality suppliers are in

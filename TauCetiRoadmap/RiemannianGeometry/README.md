@@ -4308,7 +4308,7 @@ contractible by the instance `RealTopologicalVectorSpace.contractibleSpace` in
 Use `CovariantDerivative.ricciTensor_eq_of_curvatureTensor_eq_smul_sub`
 in `TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Ricci.lean`
 and `CovariantDerivative.scalarCurvature_eq_of_curvatureTensor_eq_smul_inner_sub`
-in `TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Scalar.lean`:
+in `TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Scalar/Basic.lean`:
 the tensor equation R(w,u)v=B(u,v)w−B(w,v)u gives Ric=(n−1)B,
 and its constant-curvature specialization gives Scal=n(n−1)κ.
 Use `TauCeti.SmoothEmbedding.NormalSpace` and
@@ -4586,7 +4586,7 @@ centre; and `TauCeti.Manifold.IsNormalDomain.mfderiv_inner_normalCoordinateField
 the first derivatives of q↦⟨X_(w₁)(q),X_(w₂)(q)⟩ vanish at p.
 
 For R4.1, `TauCeti.curvatureSine` and `TauCeti.curvatureCosine` in
-`TauCeti/Analysis/SpecialFunctions/Trigonometric/Curvature.lean` are the solutions
+`TauCeti/Analysis/SpecialFunctions/Trigonometric/Curvature/Basic.lean` are the solutions
 of y″+κy=0 with initial data (0,1) and (1,0), for every sign of κ, with their
 derivatives and smoothness.
 

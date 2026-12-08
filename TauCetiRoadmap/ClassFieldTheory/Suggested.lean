@@ -111,7 +111,7 @@ theorem normResidue_map_unitFiltration
     (unitFiltration K n).map
         ((normResidue K L).toMonoidHom.comp (QuotientGroup.mk' (normGroup K L))) =
       (LocalFieldsRamification.upperRamificationGroup K L
-          ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩).map Abelianization.of :=
+          ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩).map Group.Abelianization.of :=
   sorry
 
 /-- **The absolute upper ramification group of a local field.** For real `v ≥ -1`, an

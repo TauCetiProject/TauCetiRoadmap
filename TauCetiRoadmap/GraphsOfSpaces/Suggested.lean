@@ -5,7 +5,7 @@ public import TauCeti.GroupTheory.GraphOfGroups.OneEdge
 public import TauCeti.Combinatorics.Graph.Serre.SpanningTree
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Basic
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Functoriality
-public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
+public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic
 public import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.Basic
 public import TauCeti.Topology.MappingTorus.Basic
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Global

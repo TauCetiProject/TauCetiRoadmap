@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.Geometry.Hodge.Abelian
 import TauCeti.Geometry.Hodge.Dimension
-import TauCeti.Geometry.Hodge.Dual
+import TauCeti.Geometry.Hodge.Dual.Basic
 import TauCeti.Geometry.Hodge.HodgeForm
 import TauCeti.Geometry.Hodge.InternalHom.Basic
 import TauCeti.Geometry.Hodge.Mixed.Abelian
@@ -18,8 +18,8 @@ import TauCeti.Geometry.Hodge.Tate.TensorProduct
 import TauCeti.Geometry.Hodge.Tate.Twist
 import TauCeti.Geometry.Hodge.TensorProduct.Basic
 import TauCeti.Geometry.Hodge.WeightOne.Basic
-import TauCeti.Geometry.Hodge.WeightOne.Lattice
-import TauCeti.Geometry.Hodge.WeightOne.RiemannForm
+import TauCeti.Geometry.Hodge.WeightOne.Lattice.Basic
+import TauCeti.Geometry.Hodge.WeightOne.RiemannForm.Basic
 import TauCeti.Geometry.Hodge.WeightOne.Standard
 import TauCeti.Geometry.Hodge.WeilOperator
 import TauCeti.LinearAlgebra.BilinearForm.Isometry

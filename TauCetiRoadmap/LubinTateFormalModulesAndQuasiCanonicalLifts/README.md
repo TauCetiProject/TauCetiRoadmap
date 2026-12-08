@@ -2400,7 +2400,7 @@ correction of traces between differently indexed generators and the trace-compat
 ### From Tau Ceti
 
 - `TauCeti.FormalGroupHom` and `TauCeti.FormalGroupIso`
-  (`TauCeti/RingTheory/FormalGroup/Hom.lean`): origin-preserving homomorphism series and mutually
+  (`TauCeti/RingTheory/FormalGroup/Hom/Basic.lean`): origin-preserving homomorphism series and mutually
   inverse homomorphisms on the native formal-group carrier, with `TauCeti.FormalGroupHom.id`,
   `TauCeti.FormalGroupHom.comp` (composition is substitution, outer map first), base change
   `TauCeti.FormalGroupHom.map` and `TauCeti.FormalGroupIso.map`, and strictness

@@ -756,7 +756,7 @@ Owned here:
 - `PeriodPair.weierstrassZeta`, `PeriodPair.quasiPeriod`, `PeriodPair.weierstrassZeta_add_coe`,
   `PeriodPair.hasDerivAt_weierstrassZeta`, `PeriodPair.differentiableOn_weierstrassZeta`,
   `PeriodPair.hasSumLocallyUniformly_weierstrassZeta`
-  (`TauCeti/Analysis/SpecialFunctions/Elliptic/WeierstrassZeta.lean`, imported by
+  (`TauCeti/Analysis/SpecialFunctions/Elliptic/Weierstrass/Zeta.lean`, imported by
   `Suggested.lean`): `ζ`, the quasi-period homomorphism `η : Λ →+ ℂ`, `ζ(z + l) = ζ(z) + η(l)`
   at every `z`, `ζ′ = −℘` off `Λ`, differentiability off `Λ` and the locally uniform
   convergence of its series on `ℂ`. Used in §3.1.

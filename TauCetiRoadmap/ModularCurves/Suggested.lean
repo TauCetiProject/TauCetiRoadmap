@@ -6,7 +6,7 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Smooth
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Integral
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Degree
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Basic
-public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Relative
+public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Relative.Basic
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Affine
 public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel
 public import TauCeti.AlgebraicGeometry.GroupScheme.KilledByRank
@@ -42,7 +42,7 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.NaiveLevel
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Rigidity
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.ExactOrder.Scheme
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.ExactOrder.Comparison
-public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.CyclicSubgroup
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.CyclicSubgroup.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.DrinfeldBasis.Naive
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.TateNormalForm
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.LevelThreeNormalForm
@@ -54,7 +54,7 @@ public import TauCeti.AlgebraicGeometry.ModularCurve.Gamma.Full
 public import TauCeti.AlgebraicGeometry.ModularCurve.Gamma.One
 public import TauCeti.AlgebraicGeometry.ModularCurve.Gamma.Zero
 public import TauCeti.AlgebraicGeometry.ModularCurve.Comparison
-public import TauCeti.AlgebraicGeometry.ModularCurve.YOne
+public import TauCeti.AlgebraicGeometry.ModularCurve.YOne.Basic
 public import TauCeti.AlgebraicGeometry.ModularCurve.Rigidifier.LevelThree
 public import TauCeti.AlgebraicGeometry.ModularCurve.Rigidifier.Double
 public import TauCeti.AlgebraicGeometry.ModularCurve.Rigidifier.FreeAction

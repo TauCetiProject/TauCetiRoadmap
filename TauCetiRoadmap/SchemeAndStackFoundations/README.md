@@ -1472,7 +1472,7 @@ Complete intersections with an explicit certificate. Fix `c ≤ n` and homogeneo
 intersection* `projectiveCompleteIntersection hF` is `Proj (R[X₀, …, Xₙ] ⧸ (F_1, …, F_c))`, graded by
 total degree; it is proper over `Spec R` (Tau Ceti's instance
 `IsProper (Proj I.quotientGrading ↘ Spec (.of R))`,
-`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/PolynomialQuotient.lean`), and its base change
+`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/Polynomial/Quotient.lean`), and its base change
 along `R → k` is the scheme of the `F_a` mapped to `k` (Tau Ceti's `Proj.isPullback_baseChange`,
 §0.3, with `R[X] ⧸ (F) ⊗_R k ≅ k[X] ⧸ (F_k)`). The name records the intended case; no regularity
 is assumed in the definition. Write `Jac(F)` for the `c × (n + 1)` Jacobian matrix
@@ -8340,7 +8340,7 @@ normal-crossings boundary (de Jong, §§4.22–4.28; the split resolution as in 
   asking for smooth `X̄_1` would need a non-birational alteration here.
 
 Projectivity over an affine base is Tau Ceti's `AlgebraicGeometry.Scheme.IsProjectiveOver R`
-(`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveOver.lean:57`), for `X` with
+(`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveOver/Basic.lean:57`), for `X` with
 `[X.Over (Spec R)]`: a closed immersion over `Spec R` into `Proj (Sym_R M)` for a finite `R`-module
 `M`. This is Hartshorne's projectivity, a closed subscheme over `R` of some `ℙⁿ_R` (*Algebraic
 Geometry*, II.4, p. 103): a finite `M` is a quotient of `R^{n+1}`, so the surjection

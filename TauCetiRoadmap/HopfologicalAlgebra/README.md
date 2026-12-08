@@ -843,7 +843,7 @@ prime); `IsPrimitiveRoot`. Each is used as it stands at the pin.
   structures and conflation-exact functors. `TauCeti.ExactK0`
   (`TauCeti.CategoryTheory.GrothendieckGroup.Exact`) and `TauCeti.TriangulatedK0` with
   `TauCeti.TriangulatedK0.of_distTriang`, `TauCeti.TriangulatedK0.of_shift` (`[X⟦n⟧] = (−1)ⁿ[X]`)
-  and `TauCeti.TriangulatedK0.liftEquiv` (`TauCeti.CategoryTheory.GrothendieckGroup.Triangulated`):
+  and `TauCeti.TriangulatedK0.liftEquiv` (`TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic`):
   the exact and triangulated Grothendieck groups of an essentially small category, with their
   universal properties and functoriality. `TauCeti.TriangulatedK0.shiftZPow`
   (`TauCeti.CategoryTheory.GrothendieckGroup.Graded`): the `ℤ`-action `[M] ↦ [M{n}]` of a

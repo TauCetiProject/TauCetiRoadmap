@@ -2,7 +2,7 @@ module
 
 import Mathlib
 import TauCeti.RingTheory.Huber.Basic
-import TauCeti.RingTheory.Perfectoid.Integral
+import TauCeti.RingTheory.Perfectoid.Integral.Basic
 import TauCeti.RingTheory.Valuation.Continuous.Basic
 import TauCeti.RingTheory.Syntomic.StandardSyntomic
 

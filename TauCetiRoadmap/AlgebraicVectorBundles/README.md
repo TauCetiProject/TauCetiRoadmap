@@ -855,7 +855,7 @@ At Tau Ceti `2fd255d9`, besides the declarations listed under Scope and ownershi
 
 - monoidal structure: `Scheme.Modules.instMonoidalCategory`,
   `Scheme.Modules.instSymmetricCategory`, `Scheme.Modules.instMonoidalClosed` and
-  `Scheme.Modules.isMonoidal_isQuasicoherent` (TauCeti/AlgebraicGeometry/Modules/TensorProduct.lean);
+  `Scheme.Modules.isMonoidal_isQuasicoherent` (TauCeti/AlgebraicGeometry/Modules/Tensor/Product.lean);
 - pullback: `Scheme.Modules.pullbackOplaxMonoidal`, its comparison `Functor.OplaxMonoidal.δ`, the
   unit identification `Scheme.Modules.pullback_η` with `Scheme.Modules.pullbackObjUnitIso`, the
   symmetry law `Scheme.Modules.pullback_map_braiding_hom_comp_δ`, the composition law
@@ -880,7 +880,7 @@ At Tau Ceti `2fd255d9`, besides the declarations listed under Scope and ownershi
 - internal Hom: `pullbackIhomComparison`, its description `pullbackIhomComparison_app_eq_curry` as
   the curry of the pulled-back evaluation after the inverse tensor comparison, its invertibility for
   a source with a quasi-coherent dual `isIso_pullbackIhomComparison_of_exactPairing`
-  (TauCeti/AlgebraicGeometry/Modules/Pullback/InternalHom/Basic.lean),
+  (TauCeti/AlgebraicGeometry/Modules/Pullback/InternalHom/Evaluation.lean),
   `Scheme.Hom.isIso_pullbackIhomComparison_app` (…/InternalHom/Flat.lean), its restriction to opens
   `Scheme.Opens.isIso_pullbackIhomComparison_app` (…/InternalHom/Restriction.lean) and its
   composition criterion `Scheme.Hom.isIso_pullbackIhomComparison_app_comp_iff`

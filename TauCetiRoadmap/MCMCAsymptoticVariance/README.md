@@ -542,7 +542,7 @@ Left to other roadmaps and to the libraries:
 
 ### From Tau Ceti
 
-- `TauCeti/Probability/Kernel/Matrix.lean`: `ProbabilityTheory.Kernel.toMatrix` (entries
+- `TauCeti/Probability/Kernel/Matrix/Basic.lean`: `ProbabilityTheory.Kernel.toMatrix` (entries
   `κ a {b}` in `ℝ≥0`), `Kernel.coe_toMatrix_apply` (for a finite kernel), `Kernel.toMatrix_pow`
   (for a finite kernel on a finite type with measurable singletons) and
   `Kernel.toMatrix_mem_rowStochastic` (for a Markov kernel).

@@ -444,7 +444,7 @@ Pinned at `2fd255d997f47c0b5d834ee416c7015d55444ce5`.
   (`TauCeti/RingTheory/GradedAlgebra/HomogeneousLocalization/Dehomogenization.lean`) puts the class of
   each coordinate `Xⱼ` in degree one.
 - `HomogeneousIdeal.iSup_basicOpen_eq_top`
-  (`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/PolynomialQuotient.lean`): the standard charts `D₊(Xⱼ)`
+  (`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/Polynomial/Quotient.lean`): the standard charts `D₊(Xⱼ)`
   cover `Proj (R[X₀, …, Xₙ] ⧸ I)`. `AlgebraicGeometry.Proj.twistingSheaf`
   (`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/TwistingSheaf/Basic.lean`): the twisting sheaves
   `𝒪(n)`, `n ∈ ℤ`, on `Proj A` of a graded ring `A`;

@@ -2,7 +2,7 @@ import Mathlib
 import TauCeti.NumberTheory.ModularForms.Newforms.Basic
 import TauCeti.NumberTheory.ModularForms.DiamondOperators
 import TauCeti.NumberTheory.ModularForms.Newforms.Newform
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Kernel
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Add

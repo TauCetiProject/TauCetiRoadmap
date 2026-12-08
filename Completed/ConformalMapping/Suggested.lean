@@ -8,7 +8,7 @@ import TauCeti.Analysis.Complex.Conformal.Jordan.Approach
 import TauCeti.Analysis.Complex.Conformal.Jordan.Domain
 import TauCeti.Analysis.Complex.Conformal.LocalDegree
 import TauCeti.Analysis.Complex.Conformal.Monodromy
-import TauCeti.Analysis.Complex.Conformal.Montel.Basic
+import TauCeti.Analysis.Complex.HolomorphicFunctions.Montel.Basic
 import TauCeti.Analysis.Complex.Conformal.Morera
 import TauCeti.Analysis.Complex.Conformal.Poincare.MetricSpace
 import TauCeti.Analysis.Complex.Conformal.Reflection.Arc

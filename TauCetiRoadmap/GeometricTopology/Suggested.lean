@@ -4,7 +4,7 @@ public import TauCeti.Geometry.Diffeomorphism.Smale
 public import TauCeti.Geometry.Diffeomorphism.Disc
 public import TauCeti.Geometry.Diffeomorphism.Cerf
 public import TauCeti.Geometry.Manifold.Basic
-public import TauCeti.Geometry.Manifold.LocallyFlat.Annulus
+public import TauCeti.Geometry.Manifold.LocallyFlat.Annulus.Basic
 public import TauCeti.Geometry.Manifold.Irreducible
 public import TauCeti.Geometry.Manifold.Haken
 public import TauCeti.Geometry.Manifold.Foliation.EulerClass

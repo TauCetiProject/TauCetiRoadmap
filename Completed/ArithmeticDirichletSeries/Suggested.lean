@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Analysis.SpecialFunctions.LogIntegral
+import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.AbelSummation
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Cancellation
@@ -35,7 +35,7 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.VonMangoldt
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
 import TauCeti.NumberTheory.LFunctions.PrimeIdealBoundary
 import TauCeti.NumberTheory.LSeries.Convergence
-import TauCeti.NumberTheory.LSeries.Landau
+import TauCeti.NumberTheory.LSeries.Landau.Basic
 import TauCeti.NumberTheory.LSeries.Nonvanishing
 import TauCeti.NumberTheory.LSeries.ThreeFourOne
 import TauCeti.NumberTheory.LSeries.WienerIkehara.Ordered

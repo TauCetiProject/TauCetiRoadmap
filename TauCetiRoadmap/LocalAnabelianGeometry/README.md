@@ -984,7 +984,7 @@ Ceti:
   (`hasSum_log_of_mem_unitFiltration_one`, `continuous_log_unitFiltration`).
 - `TauCeti.inertiaSubgroup`, `TauCeti.wildInertiaSubgroup`, `TauCeti.maximalUnramifiedExtension`,
   and the Sylow statements `isProPSylow_wildInertiaSubgroup` and
-  `eq_subgroupOf_wildInertiaSubgroup_of_isProPSylow` (`TauCeti/NumberTheory/LocalField/WildInertia.lean`):
+  `eq_subgroupOf_wildInertiaSubgroup_of_isProPSylow` (`TauCeti/NumberTheory/LocalField/WildInertia/Basic.lean`):
   wild inertia is the unique Sylow pro-`p` subgroup of inertia, the `G_K` case of 2.3.
 - `TauCeti.localCyclotomicCharacter`, agreeing with Mathlib's `cyclotomicCharacter` (LocalGaloisGroups
   Layer 5).

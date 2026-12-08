@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.KnotTheory.Grid.Homology.Bigraded
+import TauCeti.KnotTheory.Grid.Homology.Bigraded.Basic
 import TauCeti.KnotTheory.Grid.Homology.HatBigrading
 import TauCeti.KnotTheory.Grid.Move.Components
 import TauCeti.KnotTheory.Grid.Move.Tau

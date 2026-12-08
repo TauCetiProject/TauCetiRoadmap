@@ -1039,7 +1039,7 @@ Use `PMF`, `PMF.tsum_coe`, `ENNReal.tsum_add` and nonnegative infinite sums. Nor
 
 ### From Tau Ceti
 
-Use `TauCeti.ClassGroup.ElementaryTwoQuotient` and `TauCeti.ClassGroup.card_elementaryTwoQuotient_eq_card_twoTorsion` in `TauCeti.NumberTheory.ClassGroup.ElementaryTwoQuotient`: for a finite class group, the square quotient and the two-torsion have equal cardinality. This gives the class-group specialization of the `p=2,k=1` rank comparison. Use `NumberField.NarrowClassGroup` from `TauCeti.NumberTheory.NumberField.NarrowClassGroup.Basic` and its `instFinite` from `TauCeti.NumberTheory.NumberField.NarrowClassGroup.Finite` when the input is `Cl⁺(K)`. No `narrow/wide` identification is assumed.
+Use `TauCeti.ClassGroup.ElementaryTwoQuotient` and `TauCeti.ClassGroup.card_elementaryTwoQuotient_eq_card_twoTorsion` in `TauCeti.RingTheory.ClassGroup.ElementaryTwoQuotient`: for a finite class group, the square quotient and the two-torsion have equal cardinality. This gives the class-group specialization of the `p=2,k=1` rank comparison. Use `NumberField.NarrowClassGroup` from `TauCeti.NumberTheory.NumberField.NarrowClassGroup.Basic` and its `instFinite` from `TauCeti.NumberTheory.NumberField.NarrowClassGroup.Finite` when the input is `Cl⁺(K)`. No `narrow/wide` identification is assumed.
 
 ### From roadmaps on main
 

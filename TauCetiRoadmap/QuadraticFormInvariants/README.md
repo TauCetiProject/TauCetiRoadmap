@@ -1889,7 +1889,7 @@ second copy of any of them would need a comparison theorem at every use site. Wh
 
   With it, the **Kummer class** `(a) ∈ H¹(G_K, 𝔽₂)` of a unit is `TauCeti.kummerClass a`, which is
   Tau Ceti's `TauCeti.kummerMapCanonical` at `n = 2`
-  (`TauCeti/FieldTheory/GaloisCohomology/Kummer.lean`) read through that transport, and not a
+  (`TauCeti/FieldTheory/GaloisCohomology/Kummer/Basic.lean`) read through that transport, and not a
   second Kummer cocycle. The **Kummer isomorphism on square classes**
   `Kˣ/(Kˣ)² ≃ H¹(G_K, 𝔽₂)` is `TauCeti.kummerSquareClassEquiv`, which sends a square class to the
   Kummer class of a representative (`TauCeti.kummerSquareClassEquiv_squareClass`). In particular
@@ -2549,7 +2549,7 @@ Kummer class is the class of this character, through
    `TauCeti.ContCohomology.f2CocycleClass`, the class of its inhomogeneous cochain
    `TauCeti.ContCohomology.inhomogeneousCochain2`; it kills coboundaries and is additive
    (`TauCeti.ContCohomology.f2CocycleClass_add`, `TauCeti.ContCohomology.f2CocycleClass_eq_add`, in
-   `TauCeti/RepresentationTheory/Homological/ContCohomology/InhomogeneousF2.lean`). The cup of the classes of two continuous homomorphisms
+   `TauCeti/RepresentationTheory/Homological/ContCohomology/Inhomogeneous/F2.lean`). The cup of the classes of two continuous homomorphisms
    `χ`, `ψ` is the class of `(g, h) ↦ χ(g) ψ(h)` (`TauCeti.ContCohomology.cup11_homClass`).
 2. **The representation on `W`.** `C₂ ≀ C₂` acts on `F²` by signed permutations,
    `(a, b, c) ↦ diag((−1)^a, (−1)^b) · e₂^c` (`TauCeti.wreathSignedPerm`). For `y ∈ L` put

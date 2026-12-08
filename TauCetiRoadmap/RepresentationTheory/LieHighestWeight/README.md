@@ -2995,7 +2995,7 @@ estimate is needed for that finite sum.
 - `TauCeti.SymmetricAlgebra.lieInvariants`,
   `TauCeti.SymmetricAlgebra.mem_lieInvariants_iff_mem_maxTrivSubmodule` and
   `TauCeti.SymmetricAlgebra.decompose_mem_lieInvariants_iff`, in
-  `TauCeti/LinearAlgebra/SymmetricAlgebra/LieModule.lean`, supply the Lie invariants
+  `TauCeti/LinearAlgebra/SymmetricAlgebra/Lie/Module.lean`, supply the Lie invariants
   `S(M)^L` over any commutative ring, as the maximal trivial submodule and degreewise.
   `TauCeti.killingCartanProjection`, `TauCeti.lieCartanRestriction`,
   `TauCeti.lieCartanRestriction_ι_cartan`, `TauCeti.lieCartanRestriction_ι_root`,

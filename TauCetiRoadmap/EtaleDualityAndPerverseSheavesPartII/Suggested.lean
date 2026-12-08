@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import TauCeti.RingTheory.RegularLocalRing.GRing
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic
-public import TauCeti.RingTheory.Perfectoid.Integral
+public import TauCeti.RingTheory.Perfectoid.Integral.Basic
 
 /-!
 # Étale duality and perverse sheaves, part II: target signatures

@@ -9,7 +9,7 @@ import TauCeti.Analysis.Contour.ModelSector.Winding
 import TauCeti.Analysis.Contour.Residue.Basic
 import TauCeti.Analysis.Contour.Residue.Theorem
 import TauCeti.Analysis.Contour.Winding.Number.Basic
-import TauCeti.Analysis.Contour.Winding.Number.Circle
+import TauCeti.Analysis.Contour.Winding.Number.Circle.Basic
 
 /-!
 # Contour integration and the HW generalized residue theorem: target signatures

@@ -1278,7 +1278,7 @@ oriented-isometry naturality and orientation-reversal sign (`hodgeStar_neg_orien
 `koszulDifferential_hodgeStar`, `…HodgeStar.Contraction`) and the smooth transport to real
 forms on an oriented Riemannian manifold, `TauCeti.SmoothForm.hodgeStar` for DifferentialGeometry 2.1's
 `Manifold.Orientation` and the Riemannian tangent bundle with `α∧*β=⟨α,β⟩vol` and
-`**=(−1)^(kl)` pointwise (`TauCeti.Geometry.Manifold.Riemannian.HodgeStar`), are pinned.
+`**=(−1)^(kl)` pointwise (`TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Basic`), are pinned.
 Construct the orientation line from the sign-of-determinant tangent-frame
 transition cocycle, identifying its square with the trivial line and its
 oriented trivializations with DifferentialGeometry's orientations. Without orientation the
@@ -1861,7 +1861,7 @@ the realification adapter and smoothness are owned here. Apply the same construc
 additional estimates.
 
 The codifferential on real forms is Tau Ceti's `TauCeti.SmoothForm.codifferential`
-(`TauCeti.Geometry.Manifold.Riemannian.Codifferential`), `d*=(−1)^(m(k+1)+1)*d*` on k-forms of
+(`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic`), `d*=(−1)^(m(k+1)+1)*d*` on k-forms of
 an oriented Riemannian m-manifold, with `d*d*=0` (`codifferential_codifferential`),
 independence of the orientation (`codifferential_neg_orientation`), Green's formula
 `d(α∧*β)=⟨dα,β⟩vol−⟨α,d*β⟩vol` (`mextDeriv_wedge_hodgeStar`) and formal adjointness
@@ -1891,7 +1891,7 @@ P1.1, RiemannianGeometry R7.4 and K5b consume this identity and that sign.
 *Needs:* PseudodifferentialOperators P1.0; HopfRinow Layer 1's Levi-Civita connection; 5.4's Sobolev
 scale; Tau Ceti's variational and compact-resolvent spectral theory
 (`TauCeti.Analysis.InnerProductSpace.Variational.Spectrum`, `LinearPMap.HasCompactResolvent`) and
-codifferential (`TauCeti.Geometry.Manifold.Riemannian.Codifferential`); DifferentialGeometry 8.5.
+codifferential (`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic`); DifferentialGeometry 8.5.
 
 **Checks.**
 
@@ -2580,7 +2580,7 @@ they differ by a unit scalar). Its charts `affineChart k` read the homogeneous r
 `ratio k (k.succAbove j)` on `affineOpen k={v_k≠0}`, with inverse `affineParam k` inserting the
 coordinate one (`TauCeti.Topology.ComplexProjectiveSpace.Charts`); they form `instChartedSpace`
 with model `Fin n → ℂ`, and `instIsManifold r` holds for every `r` including ω
-(`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace`). These are the coordinate
+(`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic`). These are the coordinate
 conventions above. Own the comparison of the two models, which neither pin has: through the
 identification of `Fin (n+1) → ℂ` with `EuclideanSpace ℂ (Fin (n+1))`, the map
 `[v]↦[v/‖v‖]` from `Projectivization ℂ (Fin (n+1) → ℂ)` to `TauCeti.ComplexProjectiveSpace n`
@@ -2632,7 +2632,7 @@ comparison (`TauCeti.Topology.Algebra.Projectivization`,
 `TauCeti.Geometry.Manifold.Instances.OnePoint.Projectivization`), whose proofs 7.1 repeats on
 Mathlib's instance; its sphere-quotient model with its instances, charts and manifold structure
 (`TauCeti.Topology.ComplexProjectiveSpace.Basic`, `TauCeti.Topology.ComplexProjectiveSpace.Charts`,
-`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace`), and its Euler characteristic
+`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic`), and its Euler characteristic
 `TauCeti.eulerChar_complexProjectiveSpace` with `Homeomorph.finiteCWType` and
 `Homeomorph.eulerChar_eq`.
 

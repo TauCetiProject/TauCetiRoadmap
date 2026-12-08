@@ -9,7 +9,7 @@ public import TauCeti.InformationTheory.KullbackLeibler.ChainRule
 public import TauCeti.InformationTheory.KullbackLeibler.Convex
 public import TauCeti.InformationTheory.KullbackLeibler.Finite
 public import TauCeti.InformationTheory.KullbackLeibler.Variational
-public import TauCeti.Probability.McDiarmid
+public import TauCeti.Probability.McDiarmid.Basic
 public import TauCeti.Probability.Distributions.PoissonBinomial.Count
 public import TauCeti.Probability.Distributions.Binomial.Tail
 public import TauCeti.Probability.Distributions.OrderStatistic.Joint
@@ -18,13 +18,13 @@ public import TauCeti.MeasureTheory.Function.Lp.Translation
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Basic
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.HilbertSchmidt
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Positive
-public import TauCeti.MeasureTheory.Measure.TotalVariation
+public import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 public import TauCeti.Probability.Distributions.Binomial.Basic
 public import TauCeti.Data.Fin.Tuple.OrderStatistic
 public import TauCeti.Probability.Quantile
 public import TauCeti.Probability.Distributions.Gaussian.Projection
 public import TauCeti.Probability.Process.EmpiricalMeasure
-public import TauCeti.MeasureTheory.Integral.PrekopaLeindler
+public import TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Basic

@@ -2731,7 +2731,7 @@ sections, such as `IsIntegralLattice`, `IsLatticeRational` and `Fan.IsSubdivisio
 
 ### From Tau Ceti
 
-- `TauCeti.Toric.IsIntegralLattice` (`TauCeti/Geometry/Toric/Algebraic/Lattice.lean`): an additive
+- `TauCeti.Toric.IsIntegralLattice` (`TauCeti/Geometry/Toric/Algebraic/Lattice/Basic.lean`): an additive
   map `i : N →+ V` from a finite free `ℤ`-module exhibits the real vector space `V` as `ℝ ⊗_ℤ N`.
   With it, `TauCeti.Toric.IsIntegralLattice.extend` (the real-linear extension of a lattice map,
   unique by `IsIntegralLattice.eq_extend`), `TauCeti.Toric.IsIntegralLattice.realCharacter` (the
@@ -2778,7 +2778,7 @@ sections, such as `IsIntegralLattice`, `IsLatticeRational` and `Fan.IsSubdivisio
   (`TauCeti/Algebra/Lie/InnerAutomorphism.lean`): the Lie automorphism `exp(ad x)` of an
   `ad`-nilpotent element, which on an associative algebra is conjugation by `exp x`. Used in
   §§0.4 and 0.6.
-- `TauCeti.heisenberg` (`TauCeti/Algebra/Lie/Heisenberg.lean`): the three-dimensional Heisenberg
+- `TauCeti.heisenberg` (`TauCeti/Algebra/Lie/Heisenberg/Basic.lean`): the three-dimensional Heisenberg
   Lie algebra of strictly upper triangular `3 × 3` matrices, spanned by `X = E₀₁`, `Y = E₁₂` and
   `Z = E₀₂` with `[X,Y] = Z` the only nonzero bracket. Used in the Checks of §§0.2–0.4 and 2.3–2.4.
 - `TauCeti.twistedMonoidAlgebra`, `TauCeti.IsFactorSet`, `TauCeti.TwistedMonoidAlgebra.of`,

@@ -2,7 +2,7 @@ import Mathlib
 import TauCeti.Algebra.Group.PowMonoidHom
 import TauCeti.FieldTheory.IntermediateField.Quadratic
 import TauCeti.FieldTheory.SquareClassGroup.Basic
-import TauCeti.NumberTheory.ClassGroup.ElementaryTwoQuotient
+import TauCeti.RingTheory.ClassGroup.ElementaryTwoQuotient
 import TauCeti.NumberTheory.DedekindDomain.Transversal
 import TauCeti.NumberTheory.EffectiveBounds.UnitSquares.Basic
 import TauCeti.NumberTheory.Multiquadratic.CMField.Basic

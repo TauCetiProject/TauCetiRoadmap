@@ -5187,7 +5187,7 @@ The following are consumed as they stand.
   constructed independently over an arbitrary base.
 - `AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier I f` with
   `IsRelativeEffectiveCartier.comap_of_flat` and `IsRelativeEffectiveCartier.comap_of_isPullback`
-  (file `TauCeti/AlgebraicGeometry/EffectiveCartierDivisor/Relative.lean`): the relative
+  (file `TauCeti/AlgebraicGeometry/EffectiveCartierDivisor/Relative/Basic.lean`): the relative
   effective Cartier divisor predicate of Layer 0.1, an effective Cartier divisor whose closed
   subscheme is flat over `S`, with its stability under flat pullback and under base change
   along a pullback square.

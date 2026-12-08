@@ -1649,7 +1649,7 @@ All the declarations below are proved at the pin.
   `TauCeti.SeibergWitten.deformationSymbol_injective`. Ellipticity of T as an operator, its Fredholm
   realizations and its index are not assumed from the library.
 - *Self-dual forms* (`TauCeti/Geometry/Manifold/Riemannian/SelfDual.lean`,
-  `TauCeti/Geometry/Manifold/Riemannian/HodgeStar.lean`): `TauCeti.RoughForm.hodgeStar`,
+  `TauCeti/Geometry/Manifold/Riemannian/HodgeStar/Basic.lean`): `TauCeti.RoughForm.hodgeStar`,
   `TauCeti.SmoothForm.selfDualForms`, `TauCeti.SmoothForm.antiSelfDualForms`, `TauCeti.SmoothForm.selfDualPart`,
   `TauCeti.RoughForm.two_mul_finrank_map_proj_selfDualForms`.
 - *The Fock module of an orthogonal complex structure* (`TauCeti/RepresentationTheory/Spin/Polarization/`,

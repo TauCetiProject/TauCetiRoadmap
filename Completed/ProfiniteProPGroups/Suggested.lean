@@ -175,7 +175,7 @@ import TauCeti.Topology.Algebra.Group.Profinite.Sylow.Order
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.PadicInt
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
-import TauCeti.Topology.Algebra.Group.TopologicalAbelianization
+import TauCeti.Topology.Algebra.Group.TopologicalAbelianization.Basic
 import TauCeti.Topology.Algebra.GroupExtension.Cohomology
 import TauCeti.Topology.Algebra.GroupExtension.ZModFour
 import TauCeti.Topology.Algebra.Module.Compact

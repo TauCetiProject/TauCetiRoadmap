@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Quotient
-import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic
+import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Cardinality
 import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
 import TauCeti.LinearAlgebra.IntegralLattice.Examples

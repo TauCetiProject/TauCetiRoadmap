@@ -228,7 +228,7 @@ theorem graphPresentation_rank [Finite V] [Finite E] (T : Γ.SpanningTree)
 theorem graphPresentation_abelianization (T : Γ.SpanningTree) (O : Set E)
     (hO : Γ.IsOrientation O) :
     Function.Bijective (FreeAbelianGroup.lift fun e : {e : E // e ∈ O ∧ e ∉ T.edges} =>
-      Additive.ofMul (Abelianization.of (PresentedGroup.of e.val : Γ.GraphPresentation T))) := by sorry
+      Additive.ofMul (Group.Abelianization.of (PresentedGroup.of e.val : Γ.GraphPresentation T))) := by sorry
 
 /-- Binary incidence in finite-function coordinates on actual edge type `O` (§2.2a).
 Both ends of a loop are counted. -/

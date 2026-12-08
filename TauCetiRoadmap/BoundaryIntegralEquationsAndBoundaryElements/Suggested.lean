@@ -6,7 +6,7 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.ContDiff
 public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic
 public import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Basic
 public import TauCeti.Analysis.Fredholm.CompactPerturbation
-public import TauCeti.Analysis.BoundedVariation.ReducedBoundary
+public import TauCeti.Analysis.BoundedVariation.ReducedBoundary.Basic
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Comparison
 public import TauCeti.Analysis.PDE.Perron.Barrier
 public import TauCeti.Analysis.Sobolev.Circle.Slobodeckij

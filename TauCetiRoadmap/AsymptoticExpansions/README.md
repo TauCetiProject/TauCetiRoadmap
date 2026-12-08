@@ -1548,7 +1548,7 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   (`TauCeti.circleLaurentCoeff_eq_of_differentiable_on_annulus_off_countable`), the monomial
   value (`TauCeti.circleLaurentCoeff_sub_zpow_smul`), additivity (`TauCeti.circleLaurentCoeff_add`)
   and the Cauchy estimate (`TauCeti.norm_circleLaurentCoeff_le`). 13.6 uses it for `f_n`.
-- `TauCeti/Analysis/SpecialFunctions/Beta.lean` has Euler's second Beta integral
+- `TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean` has Euler's second Beta integral
   `TauCeti.integral_rpow_mul_one_add_rpow`:
   `∫₀^∞ t^{a−1}(1 + t)^{−(a+b)} dt = B(a, b)` for real `a, b > 0`. 9.1 extends it.
 - `TauCeti/Analysis/Asymptotics/` has general `IsBigO` and summation lemmas in the namespace

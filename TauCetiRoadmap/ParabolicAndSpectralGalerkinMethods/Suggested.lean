@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import TauCeti.Analysis.PDE.DirichletProblem
 public import TauCeti.Analysis.PDE.EnergyForm.Sobolev
-public import TauCeti.Analysis.PDE.Parabolic.Galerkin
+public import TauCeti.Analysis.PDE.Parabolic.Galerkin.Basic
 public import TauCeti.Analysis.Sobolev.W1p.Zero
 public import TauCeti.Analysis.Sobolev.Wkp.Restriction
 
