@@ -75,6 +75,10 @@ relative normal form and derives the transverse-preimage theorem.
   Neither name is used, since *regular* already means cancellable in Mathlib (`IsRegular`) and
   regular points of maps in Tau Ceti (`TauCeti.IsRegularPoint`). The predicate is defined for
   topological modules over a semiring so that it applies to `mfderiv` between tangent spaces.
+  Its algebraic counterpart is Tau Ceti's `LinearMap.exists_comp_comp_eq_self`: every linear map
+  `f` of semisimple modules has a linear `g` with `f ∘ g ∘ f = f`, called a pseudo-inverse there.
+  For continuous linear maps the point is that `g` can be chosen continuous, which fails in
+  general (1.2).
 - **Differential hypotheses** use Mathlib's vocabulary for the derivative `mfderiv I J f x`:
   - `ContinuousLinearMap.HasLeftInverse` for a split injection;
   - `ContinuousLinearMap.HasRightInverse` for a split surjection;
@@ -118,7 +122,7 @@ topological modules over a semiring, `T.HasGeneralizedInverse` means
 
 The invariance under conjugation by equivalences is what 3.1 uses.
 
-Source: [DR, §2.1 and Remark 2.7], [Ha], [Di].
+Source: [DR, §2.1 and Remark 2.7].
 
 *Route.* Each item is a one-line computation with the given inverse: `S T S` for
 `exists_reflexive`, `e.symm ∘ S` and `S ∘ e.symm` for composition with an equivalence `e`, and
@@ -192,6 +196,10 @@ When `T` is injective, `S T = 1` follows from `T (S T x − x) = 0`. When `T` is
 
 **Theorems.**
 
+- `projectionOntoL_apply_apply_of_comp_comp_eq` and
+  `apply_projectionOntoL_apply_of_comp_comp_eq`: for any `S` with `T S T = T`,
+  `pr_C (S (T c)) = c` for `c ∈ C` and `T (pr_C (S y)) = y` for `y ∈ T.range`. These are the two
+  inverse laws of `coreEquiv`.
 - `generalizedInverse_spec`:
   - `generalizedInverse` is a reflexive generalized inverse;
   - `generalizedInverse ∘L T` is the projection onto `C` along `T.ker`;
@@ -204,11 +212,12 @@ When `T` is injective, `S T = 1` follows from `T (S T x − x) = 0`. When `T` is
 So reflexive generalized inverses correspond exactly to pairs of closed complements of the
 kernel and the range.
 
-Source: [DR, (2.3)], [Ha], [Di].
+Source: [DR, (2.3)].
 
 *Route.* `coreEquiv` is the restriction of `T` to `C`, which is a continuous linear bijection onto
 `T.range`. Its inverse is continuous: it is `y ↦ pr_C (S y)` for any generalized inverse `S`.
-The rest is algebra with the idempotents of 1.2.
+Both inverse laws hold because `S T c − c` lies in `T.ker`, since `T S T = T`. The rest is
+algebra with the idempotents of 1.2.
 
 **Checks.**
 
@@ -224,9 +233,11 @@ The rest is algebra with the idempotents of 1.2.
 - `ContinuousLinearMap.IsFredholm.hasGeneralizedInverse` (`[CompleteSpace 𝕜]`, the hypothesis of
   Mathlib's `IsFredholm.closedComplemented_range`): Fredholm operators have a generalized
   inverse.
-- `ContinuousLinearMap.FredholmPackage.hasGeneralizedInverse` (any nontrivially normed field): an
-  operator with a Fredholm package has the generalized inverse
-  `decDom.X₁.subtypeL ∘L equiv.symm ∘L decCodom.proj`.
+- `ContinuousLinearMap.FredholmPackage.comp_quasiInverse_comp` and
+  `FredholmPackage.hasGeneralizedInverse` (any nontrivially normed field): Mathlib's
+  `FredholmPackage.quasiInverse`, which is `decDom.X₁.subtypeL ∘L equiv.symm ∘L decCodom.proj`,
+  is a generalized inverse of `T`. Mathlib's `FredholmPackage.isQuasiInverse` says less: that it
+  inverts `T` up to maps of finite rank.
 - `hasGeneralizedInverse_of_finiteDimensional_range` (`RCLike 𝕜`): operators of finite rank have a
   generalized inverse.
 - `hasGeneralizedInverse_of_finiteDimensional_domain` and
@@ -238,7 +249,9 @@ The rest is algebra with the idempotents of 1.2.
 Source: [DR, Definition 2.9 and the remark after it] for Fredholm operators, [DR, Lemma 2.2]
 (the case `P = {0}`) for finite rank; the Hilbert case is the orthogonal decomposition.
 
-*Route.* For a Fredholm package, `T S T = T` follows from `eq_equiv`. For `IsFredholm`, apply
+*Route.* For a Fredholm package, `T ∘L quasiInverse ∘L T = T` follows from `eq_equiv`, since
+`decDom.proj` and `decCodom.proj` are the identity on `decDom.X₁` and `decCodom.X₁`. For
+`IsFredholm`, apply
 `hasGeneralizedInverse_iff` (1.2) to the fields `isStrictMap` and `closedComplemented_ker` of
 Mathlib's `IsFredholm` and to `IsFredholm.closedComplemented_range`. Strictness is needed here,
 because `E` and `F` are not assumed complete (Check of 1.2). For finite rank:
@@ -302,11 +315,13 @@ equations of `ImmersionAtProp` and `SubmersionAtProp`. Layer 4 uses them for eve
 normal-form charts.
 
 - `immersionEquiv A h : (E × A.cokernel) ≃L[𝕜] F` for `h : A.linear.ker = ⊥`, with
-  `immersionEquiv_apply`: `(u, q) ↦ A.linear u + q`.
+  `immersionEquiv_apply`: `(u, q) ↦ A.linear u + q`. Its bijectivity is `ker_coprod_subtypeL`
+  (using `h`) and `range_coprod_subtypeL`.
 - `eqOn_immersionEquiv`: `EqOn A (A.immersionEquiv h ∘ (·, 0)) A.source`.
 - `submersionEquiv A h : E ≃L[𝕜] F × A.linear.ker` for `h : A.cokernel = ⊥`, with
   `submersionEquiv_apply`: `u ↦ (A.linear u, pr_ker u)`, the projection onto the kernel along
-  `coimage`.
+  `coimage`. Its bijectivity is `ker_prod_projectionOntoL` and `range_prod_projectionOntoL`
+  (using `h`).
 - `eqOn_submersionEquiv`: `EqOn A (Prod.fst ∘ A.submersionEquiv h) A.source`.
 
 Source: [DR, Definition 3.1, (3.2), Proposition 3.3(1) and (2)].
@@ -590,8 +605,9 @@ complement to the source and applies the inverse function theorem. Keep all stat
 file unchanged, including `ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv` and its `_iff_`
 forms.
 
-Source: [DR, Proposition 3.3(2), Remarks 3.6(2)], [AMR, Theorem 2.5.12], [La, Chapter II],
-[Gl].
+Source: [DR, Proposition 3.3(2), Remarks 3.6(2)], [AMR, Theorem 2.5.12], [La, Chapter II].
+For comparison, [Gl, Theorem H] allows a locally convex target, but for a Banach domain it asks
+for `C^r` with `r ≥ 2`.
 
 *Route.*
 
@@ -625,7 +641,9 @@ Source: [DR, Proposition 3.3(2), Remarks 3.6(2)], [AMR, Theorem 2.5.12], [La, Ch
   `ContMDiffOn.isSubmersionAtOfComplement_iff`: `F` is isomorphic to `ker (mfderiv I J f x)`.
 - `ContMDiff.isSubmersionOfComplement_iff`: the global form.
 
-Source: [DR, Proposition 3.3(1)], [AMR, §2.5], [La, Chapter II], [Gl].
+Source: [DR, Proposition 3.3(1)], [AMR, §2.5], [La, Chapter II]. For comparison,
+[Gl, Theorem A] allows a locally convex domain, but for a Banach target it asks for `C^r` with
+`r ≥ 2`.
 
 *Route.*
 
@@ -682,7 +700,9 @@ adds that this linear map has a generalized inverse. The addition is needed for
 - `ContMDiffOn.isSubimmersionAt_iff_eventually_rank_eq`: at a point of finite rank, being a
   subimmersion is local constancy of the rank.
 
-Source: [DR, the paragraph after Definition 3.2, Proposition 3.3(3) and its proof].
+Source: [DR, the paragraph after Definition 3.2, Proposition 3.3(3) and its proof]. For
+comparison, [Gl, Theorem F] is the constant rank theorem for a locally convex domain and a
+finite-dimensional target.
 
 *Route* (constant rank).
 
@@ -841,6 +861,16 @@ Already in the libraries, and therefore not targets:
 - Tau Ceti's Banach slice chart of a split regular level on model spaces,
   `HasStrictFDerivAt.exists_isSliceChart_preimage_zero`. It is the model-space case of the local
   regular value theorem of 5.1, which is derived from 3.2 instead.
+- Tau Ceti's submersion theorem for real-valued functions at regular points,
+  `TauCeti.IsRegularPoint.isSubmersionAtOfComplement`, with the kernel of the derivative as
+  complement. It is the case of target `ℝ` of 4.2, which has a Banach target and is derived from
+  3.2 instead.
+- Tau Ceti's slice charts for transverse cuts on a Banach space,
+  `TauCeti.exists_isSliceChart_inter_preimage_zero` and
+  `TauCeti.exists_isSliceChart_inter_of_span_tangentConeAt_sup_eq_top`. They cut a slice-charted
+  set by a transverse regular level set or by a second slice-charted set. 5.2 takes the preimage
+  of a slice-charted set under a map between manifolds and is derived from the relative normal
+  form instead.
 - Tau Ceti's finite-dimensional regular values (`TauCeti.IsRegularPoint`,
   `regularFiberChartedSpace`), its Fredholm level sets (`TauCeti.levelSetChartedSpace`), and the
   Sard–Smale theorem.
@@ -889,22 +919,10 @@ Not treated here:
 - manifolds with boundary or corners;
 - global submanifold structure on images of immersions and on level sets.
 
-**Mathlib.** Open pull requests in this area:
-
-- [#34005](https://github.com/leanprover-community/mathlib4/pull/34005) states the manifold
-  inverse function theorem as `isLocalDiffeomorphAt_of_isInvertible_mfderiv` with an
-  `I.IsInteriorPoint` hypothesis.
-- [#40643](https://github.com/leanprover-community/mathlib4/pull/40643) (draft) states the
-  immersion criterion as `IsImmersionAt.of_isDiffImmersionAt`.
-- [#28905](https://github.com/leanprover-community/mathlib4/pull/28905) shows that immersions are
-  locally embeddings.
-- [#26391](https://github.com/leanprover-community/mathlib4/pull/26391) (draft) treats immersed
-  submanifolds.
-
-When #40643 or #34005 lands, the statements of 4.1 and the Check of 4.2 take Mathlib's names and
-hypothesis shapes, and the proofs through 3.2 stay. The `SliceModel` typeclass of
-[#26087](https://github.com/leanprover-community/mathlib4/pull/26087) has had no activity for more
-than six months. It is prior art for slice charts; this roadmap uses Tau Ceti's `IsSliceChart`.
+**Mathlib.** Where Mathlib has the manifold inverse function theorem or the criterion that a map
+with split injective derivative is an immersion, the statements of 4.1 and the Check of 4.2 take
+Mathlib's names and hypothesis shapes, and the proofs through 3.2 stay. Slice charts are Tau
+Ceti's `IsSliceChart`.
 
 ## Exact supplier contracts
 
@@ -919,6 +937,7 @@ than six months. It is prior art for slice charts; this roadmap uses Tau Ceti's 
   - `ContinuousLinearMap.IsFredholm` (with the fields `isStrictMap` and `closedComplemented_ker`),
     `IsFredholm.closedComplemented_range`,
     `ContinuousLinearMap.FredholmPackage`, `FredholmPackage.ker_eq`, `FredholmPackage.range_eq`,
+    `FredholmPackage.quasiInverse`, `FredholmPackage.isQuasiInverse`,
     `LinearMap.index`;
   - `Topology.IsStrictMap`, `ContinuousLinearMap.isOpenMap`, `ContinuousLinearEquiv.ofBijective`,
     `ContinuousLinearEquiv.equivOfInverse`;
@@ -936,6 +955,8 @@ than six months. It is prior art for slice charts; this roadmap uses Tau Ceti's 
     `MDifferentiableAt.mfderiv_abuse`;
   - `ModelWithCorners.Boundaryless`, `ModelWithCorners.toHomeomorph`,
     `OpenPartialHomeomorph.extend`, `Homeomorph.addRight`;
+  - `OpenPartialHomeomorph.contMDiffOn_extend`, `contMDiffOn_extend_symm`,
+    `OpenPartialHomeomorph.isOpen_extend_target`, `OpenPartialHomeomorph.extend_target'`;
   - `LiftSourceTargetPropertyAt`, `Manifold.IsLocalSourceTargetProperty`;
   - `Manifold.IsImmersionAt`, `IsImmersionAtOfComplement` (with `.congr_F` and `.mk_of_charts`),
     `IsImmersionOfComplement`, `IsImmersionAt.isDiffImmersionAt`, `IsDiffImmersionAt`;
@@ -981,12 +1002,8 @@ ownership whose chart statements follow from results here, see that section.
   3rd ed., Applied Mathematical Sciences, Springer (2002), §2.5.
 - [Ch] K.-C. Chang, *Methods in Nonlinear Analysis*, Springer Monographs in Mathematics (2005),
   §1.3.
-- [Di] T. Diez, *Normal form of equivariant maps and singular symplectic reduction in infinite
-  dimensions with applications to gauge field theory*, PhD thesis, Universität Leipzig (2019),
-  arXiv:1909.00744.
 - [Gl] H. Glöckner, *Fundamentals of submersions and immersions between infinite-dimensional
-  manifolds*, arXiv:1502.05795.
-- [Ha] R. Harte, *Invertibility and Singularity for Bounded Linear Operators*, CRC Press (1987).
+  manifolds*, arXiv:1502.05795v4 (2016), Theorems A, F and H.
 - [Ku] M. Kuranishi, *New proof for the existence of locally complete families of complex
   structures*, Proc. Conf. Complex Analysis (Minneapolis, 1964), Springer (1965), 142–154.
 - [La] S. Lang, *Fundamentals of Differential Geometry*, Graduate Texts in Mathematics 191,

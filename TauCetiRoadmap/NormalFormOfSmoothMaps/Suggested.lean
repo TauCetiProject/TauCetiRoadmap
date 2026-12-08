@@ -18,9 +18,10 @@ to its model vector space, centred at the base point. Manifolds have boundaryles
 or `ℂ` with complete model spaces; maps are `C^n` with `1 ≤ n` on an open set containing the base
 point, as in Tau Ceti's immersion theorem `ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv`.
 
-Every definition has a real body; only proofs of propositions are left as `sorry`. Theorems are
-`sorry` except for a few that follow in one line from the definitions or from other statements
-of this file, which are proved in place.
+Definitions contain no `sorry`: each proof obligation of a definition is a theorem of its own,
+stated before it. Theorems are `sorry`, except for a few that follow in one line from the
+definitions or from other statements of this file. These are proved in place, as sanity checks
+that the definitions say what the README says.
 -/
 
 noncomputable section
@@ -104,15 +105,29 @@ theorem hasGeneralizedInverse_and_surjective_iff :
 theorem hasGeneralizedInverse_and_bijective_iff :
     T.HasGeneralizedInverse ∧ Bijective T ↔ T.IsInvertible := sorry
 
+/-- 1.3 For a generalized inverse `S` and a complement `C` of the kernel, `pr_C ∘ S` undoes `T`
+on `C`. -/
+theorem projectionOntoL_apply_apply_of_comp_comp_eq {S : F →L[𝕜] E} (hS : T ∘L S ∘L T = T)
+    {C : Submodule 𝕜 E} (hC : T.ker.IsTopCompl C) (c : C) :
+    C.projectionOntoL T.ker hC.symm (S (T c)) = c := sorry
+
+/-- 1.3 For a generalized inverse `S` and a complement `C` of the kernel, `T` undoes `pr_C ∘ S`
+on the range. -/
+theorem apply_projectionOntoL_apply_of_comp_comp_eq {S : F →L[𝕜] E} (hS : T ∘L S ∘L T = T)
+    {C : Submodule 𝕜 E} (hC : T.ker.IsTopCompl C) {y : F} (hy : y ∈ T.range) :
+    T (C.projectionOntoL T.ker hC.symm (S y)) = y := sorry
+
 /-- 1.3 The core of a map with a generalized inverse: `T` restricted to a topological complement
 `C` of its kernel is an isomorphism onto its range. The inverse is `y ↦ pr_C (S y)` for the
-chosen generalized inverse `S`. -/
+chosen generalized inverse `S`; it does not depend on the choice. -/
 def coreEquiv (hT : T.HasGeneralizedInverse) {C : Submodule 𝕜 E} (hC : T.ker.IsTopCompl C) :
     C ≃L[𝕜] T.range :=
   ContinuousLinearEquiv.equivOfInverse
     ((T ∘L C.subtypeL).codRestrict T.range fun c ↦ ⟨c, rfl⟩)
     (C.projectionOntoL T.ker hC.symm ∘L Classical.choose hT ∘L T.range.subtypeL)
-    (fun c ↦ sorry) (fun y ↦ sorry)
+    (fun c ↦ projectionOntoL_apply_apply_of_comp_comp_eq (Classical.choose_spec hT) hC c)
+    (fun y ↦ Subtype.ext
+      (apply_projectionOntoL_apply_of_comp_comp_eq (Classical.choose_spec hT) hC y.2))
 
 /-- 1.3 The core isomorphism is `T` on the complement. -/
 theorem coe_coreEquiv_apply (hT : T.HasGeneralizedInverse) {C : Submodule 𝕜 E}
@@ -146,11 +161,14 @@ theorem eq_generalizedInverse_of_reflexive {S : F →L[𝕜] E} (h₁ : T ∘L S
     S = generalizedInverse ⟨S, h₁⟩ (isTopCompl_of_reflexive h₁ h₂).1
       (isTopCompl_of_reflexive h₁ h₂).2 := sorry
 
+/-- 1.4 Mathlib's quasi-inverse of a Fredholm package is a generalized inverse. -/
+theorem _root_.ContinuousLinearMap.FredholmPackage.comp_quasiInverse_comp
+    (pkg : ContinuousLinearMap.FredholmPackage T) : T ∘L pkg.quasiInverse ∘L T = T := sorry
+
 /-- 1.4 An operator with a Fredholm package has a generalized inverse, over any field. -/
 theorem _root_.ContinuousLinearMap.FredholmPackage.hasGeneralizedInverse
     (pkg : ContinuousLinearMap.FredholmPackage T) : T.HasGeneralizedInverse :=
-  ⟨pkg.decDom.X₁.subtypeL ∘L (pkg.equiv.symm : pkg.decCodom.X₁ →L[𝕜] pkg.decDom.X₁) ∘L
-    pkg.decCodom.proj, sorry⟩
+  ⟨pkg.quasiInverse, pkg.comp_quasiInverse_comp⟩
 
 /-- 1.4 Fredholm operators have a generalized inverse. `CompleteSpace 𝕜` is the hypothesis of
 Mathlib's `IsFredholm.closedComplemented_range`. -/
@@ -258,12 +276,21 @@ theorem singular_eq_zero_of_ker_eq_bot (A : AbstractNormalForm 𝕜 E F n)
 theorem hasGeneralizedInverse_linear [CompleteSpace E] [CompleteSpace F]
     (A : AbstractNormalForm 𝕜 E F n) : A.linear.HasGeneralizedInverse := sorry
 
+/-- 2.1 `(u, q) ↦ linear u + q` is injective when the linear part is. -/
+theorem ker_coprod_subtypeL (A : AbstractNormalForm 𝕜 E F n) (h : A.linear.ker = ⊥) :
+    (A.linear.coprod A.cokernel.subtypeL).ker = ⊥ := sorry
+
+/-- 2.1 `(u, q) ↦ linear u + q` is surjective, since the cokernel complements the range. -/
+theorem range_coprod_subtypeL (A : AbstractNormalForm 𝕜 E F n) :
+    (A.linear.coprod A.cokernel.subtypeL).range = ⊤ := sorry
+
 /-- 2.1 For an injective linear part, the isomorphism `E × cokernel ≃ F`,
 `(u, q) ↦ linear u + q`, a continuous linear bijection between Banach spaces. -/
 def immersionEquiv [CompleteSpace E] [CompleteSpace F] (A : AbstractNormalForm 𝕜 E F n)
     (h : A.linear.ker = ⊥) : (E × A.cokernel) ≃L[𝕜] F :=
   haveI : CompleteSpace A.cokernel := A.isTopCompl_cokernel_range.isClosed.completeSpace_coe
-  ContinuousLinearEquiv.ofBijective (A.linear.coprod A.cokernel.subtypeL) sorry sorry
+  ContinuousLinearEquiv.ofBijective (A.linear.coprod A.cokernel.subtypeL)
+    (A.ker_coprod_subtypeL h) A.range_coprod_subtypeL
 
 /-- 2.1 `immersionEquiv` is `(u, q) ↦ linear u + q`. -/
 theorem immersionEquiv_apply [CompleteSpace E] [CompleteSpace F]
@@ -277,12 +304,23 @@ theorem eqOn_immersionEquiv [CompleteSpace E] [CompleteSpace F]
     (A : AbstractNormalForm 𝕜 E F n) (h : A.linear.ker = ⊥) :
     EqOn A (A.immersionEquiv h ∘ fun u ↦ (u, 0)) A.source := sorry
 
+/-- 2.1 `u ↦ (linear u, pr_ker u)` is injective. -/
+theorem ker_prod_projectionOntoL (A : AbstractNormalForm 𝕜 E F n) :
+    (A.linear.prod (A.linear.ker.projectionOntoL A.coimage A.isTopCompl_ker_coimage)).ker = ⊥ :=
+  sorry
+
+/-- 2.1 `u ↦ (linear u, pr_ker u)` is surjective when the cokernel is trivial. -/
+theorem range_prod_projectionOntoL (A : AbstractNormalForm 𝕜 E F n) (h : A.cokernel = ⊥) :
+    (A.linear.prod (A.linear.ker.projectionOntoL A.coimage A.isTopCompl_ker_coimage)).range =
+      ⊤ := sorry
+
 /-- 2.1 For a trivial cokernel, the isomorphism `E ≃ F × ker`, `u ↦ (linear u, pr_ker u)`, a
 continuous linear bijection between Banach spaces. -/
 def submersionEquiv [CompleteSpace E] [CompleteSpace F] (A : AbstractNormalForm 𝕜 E F n)
     (h : A.cokernel = ⊥) : E ≃L[𝕜] (F × A.linear.ker) :=
   ContinuousLinearEquiv.ofBijective
-    (A.linear.prod (A.linear.ker.projectionOntoL A.coimage A.isTopCompl_ker_coimage)) sorry sorry
+    (A.linear.prod (A.linear.ker.projectionOntoL A.coimage A.isTopCompl_ker_coimage))
+    A.ker_prod_projectionOntoL (A.range_prod_projectionOntoL h)
 
 /-- 2.1 `submersionEquiv` is `u ↦ (linear u, pr_ker u)`. -/
 theorem submersionEquiv_apply [CompleteSpace E] [CompleteSpace F]
@@ -466,10 +504,20 @@ def _root_.OpenPartialHomeomorph.centredPartialDiffeomorph (e : OpenPartialHomeo
     (he : e ∈ IsManifold.maximalAtlas I n M) (x : M) : PartialDiffeomorph I 𝓘(𝕜, E) M E n where
   toPartialEquiv :=
     (e.extend I).trans (Homeomorph.addRight (-(e.extend I x))).toEquiv.toPartialEquiv
-  open_source := sorry
-  open_target := sorry
-  contMDiffOn_toFun := sorry
-  contMDiffOn_invFun := sorry
+  open_source := by
+    simpa [PartialEquiv.trans_source] using e.open_source
+  open_target := by
+    simpa [PartialEquiv.trans_target] using
+      e.isOpen_extend_target.preimage (Homeomorph.addRight (-(e.extend I x))).symm.continuous
+  contMDiffOn_toFun :=
+    ((contDiff_id.add contDiff_const).contMDiff.comp_contMDiffOn (e.contMDiffOn_extend he)).mono
+      (by simp [PartialEquiv.trans_source])
+  contMDiffOn_invFun := by
+    refine (contMDiffOn_extend_symm he).comp
+      (contDiff_id.add contDiff_const).contMDiff.contMDiffOn ?_
+    intro z hz
+    have hz' : (Homeomorph.addRight (-(e.extend I x))).symm z ∈ (e.extend I).target := hz.2
+    rwa [e.extend_target'] at hz'
 
 /-- 3.1 The centred chart has the source of the chart. -/
 theorem _root_.OpenPartialHomeomorph.centredPartialDiffeomorph_source
@@ -507,13 +555,13 @@ def NormalFormAt.restr (h : NormalFormAt I J n f x) (U : Set M) (hU : IsOpen U) 
     NormalFormAt I J n f x where
   domChart := h.domChart.restrOpen U hU
   codChart := h.codChart
-  mem_domChart_source := sorry
-  mapsTo := sorry
-  domChart_apply := sorry
+  mem_domChart_source := ⟨h.mem_domChart_source, hxU⟩
+  mapsTo := fun _ hy ↦ h.mapsTo hy.1
+  domChart_apply := h.domChart_apply
   codChart_apply := h.codChart_apply
   normalForm := h.normalForm
-  target_subset_source := sorry
-  eqOn := sorry
+  target_subset_source := fun _ hy ↦ h.target_subset_source hy.1
+  eqOn := fun _ hy ↦ h.eqOn hy.1
 
 /-- 3.1 Normal-form charts of `f` give normal-form charts of a map that agrees with `f` near `x`,
 after shrinking the source chart to the interior of the set where the two maps agree. -/
@@ -521,13 +569,15 @@ def NormalFormAt.congr {g : M → N} (h : NormalFormAt I J n f x) (hfg : f =ᶠ[
     NormalFormAt I J n g x where
   domChart := h.domChart.restrOpen (interior {y | f y = g y}) isOpen_interior
   codChart := h.codChart
-  mem_domChart_source := sorry
-  mapsTo := sorry
-  domChart_apply := sorry
-  codChart_apply := sorry
+  mem_domChart_source := ⟨h.mem_domChart_source, mem_interior_iff_mem_nhds.2 hfg⟩
+  mapsTo := fun y hy ↦ (interior_subset hy.2 : f y = g y) ▸ h.mapsTo hy.1
+  domChart_apply := h.domChart_apply
+  codChart_apply := hfg.eq_of_nhds ▸ h.codChart_apply
   normalForm := h.normalForm
-  target_subset_source := sorry
-  eqOn := sorry
+  target_subset_source := fun _ hy ↦ h.target_subset_source hy.1
+  eqOn := fun y hy ↦ by
+    have hfg' : f (h.domChart.symm y) = g (h.domChart.symm y) := interior_subset hy.2
+    exact (congrArg h.codChart hfg').symm.trans (h.eqOn hy.1)
 
 omit [CompleteSpace E] [CompleteSpace E'] [I.Boundaryless] [J.Boundaryless] [IsManifold I n M]
   [IsManifold J n N] in
