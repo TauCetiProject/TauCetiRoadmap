@@ -1232,6 +1232,7 @@ class Roadmap:
                                                        # (or *Prerequisites:* text)
         self.statements: dict[tuple[str, int], list] = {}   # (source, start) -> its clauses
         self.cite_spans: list[tuple[int, int, str]] = []    # (start, end, roadmap) of each citation
+        self.cite_runs: list[tuple[int, int]] = []       # (start, end) of each citation, name to last id
         self.plain = ""                                     # the text as `Tree.refs` reads it
         self.slug_misses: list[tuple[int, str]] = []   # (line, slug) of a slug no unit of the README defines
         self._heads = self._kinds = self._deps = self._leading = None
@@ -2182,6 +2183,7 @@ class Tree:
         # names, at their offsets (from a `Dependencies` subsection these count only for a layer
         # item: a section takes other roadmaps' units from there)
         cite_pos = sorted(ends.items())
+        rm.cite_runs = cite_pos
         # for the net (`Goal.find_unread`): where the reader read an id as a unit of another roadmap
         # (a citation's first id, or a member of a list under `§§` or `Layers`, even where that roadmap has no
         # such unit: it is that roadmap's, and the reader reports it as unresolved)
@@ -2902,15 +2904,13 @@ class Goal:
 
         def layer_sections(rm: Roadmap, layer: Unit, a: int, b: int) -> list[list[Unit]]:
             """The sections of `layer` that `rm.plain[a:b]` names by `§`, `§§` or `Section` and the ids
-            listed after it, as lists (`REF_JOIN`); not after another roadmap's name, nor before `of`
-            and one."""
+            listed after it, as lists (`REF_JOIN`); not an id the reader took for a citation of another
+            roadmap (`rm.cite_runs`), resolved or not."""
             text, found = rm.plain, []
+            runs = [(s, e) for s, e in rm.cite_runs if s < b and e > a]
             for m in SECTION_RUN.finditer(text, a, b):
-                before = re.search(r"([A-Za-z]\w*)[\s,]*$", text[max(a, m.start() - 80):m.start()])
-                after = re.match(r"\s+of\s+([A-Za-z]\w*)", text[m.end():b])
-                if any(x and x.group(1) in tree.names and x.group(1) != rm.name for x in (before, after)):
-                    continue
-                toks = list(re.finditer(r"(" + SECTION_ID + r")(\s*[–-]\s*)?", m.group(0)))
+                toks = [t for t in re.finditer(r"(" + SECTION_ID + r")(\s*[–-]\s*)?", m.group(0))
+                        if not any(s <= m.start() + t.start() < e for s, e in runs)]
                 idents, i = [], 0
                 while i < len(toks):
                     t = toks[i].group(1).rstrip(".")
