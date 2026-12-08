@@ -122,8 +122,7 @@ vector indexed by `Z` with entries `S_XZ` is an eigenvector with eigenvalue
 `S_XY/d_X`. State the transposed convention separately instead of leaving
 the eigenvector orientation unspecified. In the displayed definition preceding
 [EGNO] Corollary 8.14.5, `N^Z=(N_XY^Z)` fixes the output label and is not
-the multiplication-by-`Y` matrix used here; use row `Z`, column `W` equal
-to `N_YZ^W` for this diagonalization statement.
+the multiplication-by-`Y` matrix used here.
 *Needs:* 2.1 and the fusion identities of 1.1;
 [EGNO] Corollaries 8.14.4–8.14.5.
 
