@@ -2754,7 +2754,7 @@ sections, such as `IsIntegralLattice`, `IsLatticeRational` and `Fan.IsSubdivisio
 - `PointedCone.FG.finite_face` (`TauCeti/Geometry/Convex/Cone/Face/Finite.lean`): a finitely
   generated pointed cone over an ordered semiring has finitely many faces. Used in §1.1.
 - `TauCeti.IsPrimitive` and `TauCeti.exists_eq_zsmul_isPrimitive`
-  (`TauCeti/Algebra/Module/Primitive.lean`): a vector of a lattice is primitive when some integral
+  (`TauCeti/Algebra/Module/Primitive/Basic.lean`): a vector of a lattice is primitive when some integral
   functional takes the value `1` on it, and every nonzero vector of a free `ℤ`-module is a positive
   multiple of a primitive one. Used in §§0.1 and 3.1.
 - `TauCeti.UniversalEnvelopingAlgebra.instHopfAlgebra`
@@ -2767,7 +2767,7 @@ sections, such as `IsIntegralLattice`, `IsLatticeRational` and `Fan.IsSubdivisio
   symmetric algebra is isomorphic to the associated graded algebra of the PBW filtration. Used in
   §0.4.
 - `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrization`
-  (`TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Symmetrization.lean`): when `n!` is a unit of `R`,
+  (`TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Symmetrization/Basic.lean`): when `n!` is a unit of `R`,
   the linear map from the `n`-th symmetric power of `L` to `U_R(L)` averaging the ordered products
   of the generators. Used in §0.4.
 - `IsNilpotent.log`, `IsNilpotent.log_exp` and `IsNilpotent.exp_log`

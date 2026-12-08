@@ -1493,7 +1493,7 @@ keep their native hypotheses.
   in every type except D, where `TauCeti.DynkinType.coxeterMatrix_D_apply`
   gives the entries.
   `TauCeti.IsTree.nonempty_iso_pathGraph_of_degree_le_two` in
-  `TauCeti/Combinatorics/SimpleGraph/PathGraph.lean` makes a finite tree with
+  `TauCeti/Combinatorics/SimpleGraph/PathGraph/Basic.lean` makes a finite tree with
   all degrees at most 2 a path.
 - `RootPairing.existsUnique_nonempty_equiv_rationalRootSystem` and
   `RootPairing.Base.nonempty_equiv_rationalRootSystem_iff` in

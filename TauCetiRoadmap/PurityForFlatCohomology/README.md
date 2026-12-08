@@ -525,7 +525,7 @@ Pinned at `2fd255d997f47c0b5d834ee416c7015d55444ce5`.
   (`TauCeti/RingTheory/AdicCompletion/LocalRing.lean`, Stacks 07NV, 07NY): for a Noetherian local ring
   `R`, the completion along the maximal ideal has the same Krull dimension as `R`, and it is a regular
   local ring iff `R` is (§1.1).
-- `CategoryTheory.Sheaf.Torsor` (`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor.lean`): torsors
+- `CategoryTheory.Sheaf.Torsor` (`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor/Basic.lean`): torsors
   under a sheaf of groups on a site, with their category and `CategoryTheory.Sheaf.NonabelianH1`; the file
   has no functoriality along morphisms of sites, which §7.3 takes from SchemeAndStackFoundations §1.15.
 - `TauCeti.IsRegularLocalRing.isDomain` (`TauCeti/RingTheory/RegularLocalRing/Basic.lean`): the instance

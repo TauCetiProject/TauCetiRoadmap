@@ -424,7 +424,7 @@ are in namespace `TauCeti` unless they begin with `IntermediateField.`, `Polynom
   `measure_eisensteinSet` (`Eisenstein/Region.lean`);
   `ae_separable_monicOfCoeff_restrict_eisensteinSet` (`Eisenstein/Separable.lean`);
   `IntermediateField.rootCount` (`TauCeti/FieldTheory/IntermediateField/RootCount.lean`) over
-  `Polynomial.monicOfCoeff` (`TauCeti/RingTheory/Polynomial/Monic/OfCoeff.lean`);
+  `Polynomial.monicOfCoeff` (`TauCeti/RingTheory/Polynomial/Monic/OfCoeff/Basic.lean`);
   `ae_tsum_rootCount_eq` and `aemeasurable_rootCount_restrict_eisensteinSet` (`RootCount.lean`);
   `countable_totallyRamifiedOfDegree` (`Countable.lean`);
   `IntermediateField.existsUnique_isRoot_le_addVal_iff` (`Fibre.lean`);

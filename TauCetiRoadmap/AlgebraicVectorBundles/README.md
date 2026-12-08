@@ -748,7 +748,7 @@ to `TauCeti/AlgebraicGeometry/`):
   `LineBundleClass.mk` (LineBundle/Class.lean); and, over a ring, the wedge product
   `TauCeti.exteriorPower.wedgeTensor : ⋀ᵖ M ⊗ ⋀^q N → ⋀ⁿ (M × N)` and, over a field, the
   isomorphism `TauCeti.exteriorPower.shortExactEquiv` of a short exact sequence
-  (TauCeti/LinearAlgebra/ExteriorPower/Prod.lean, ShortExact.lean);
+  (TauCeti/LinearAlgebra/ExteriorPower/Prod/Basic.lean, ShortExact.lean);
 - relative Spec: the coordinate-algebra functor `affineFunctions` (RelativeSpec/AffineFunctions.lean),
   pullback of quasi-coherent algebras `QuasicoherentAlgebra.pullback` with its adjunction
   `QuasicoherentAlgebra.pullbackHomEquiv` (RelativeSpec/PullbackAlgebra.lean), the functor of

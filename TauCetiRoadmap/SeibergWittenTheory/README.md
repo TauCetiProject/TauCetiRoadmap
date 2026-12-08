@@ -1586,7 +1586,7 @@ Other roadmaps cite sections of this roadmap by the labels of its former numberi
 
 All the declarations below are proved at the pin.
 
-- *Spinᶜ(4) and its half-spin representations* (`TauCeti/LinearAlgebra/CliffordAlgebra/Spin/SpinC.lean`,
+- *Spinᶜ(4) and its half-spin representations* (`TauCeti/LinearAlgebra/CliffordAlgebra/Spin/SpinC/Basic.lean`,
   `…/Spin/HalfSpin.lean`, `TauCeti/Topology/Algebra/CliffordAlgebra/Spin/HalfSpin.lean`):
   `CliffordAlgebra.spinCGroup` (the quotient of Spin × U(1) by {1, (−1, −1)}, for any nonzero real
   quadratic form), `CliffordAlgebra.spinCGroup.det` with `CliffordAlgebra.spinCGroup.det_mk`
@@ -1648,12 +1648,12 @@ All the declarations below are proved at the pin.
   boundaryless Hausdorff manifold); `TauCeti.SeibergWitten.deformationSymbol`,
   `TauCeti.SeibergWitten.deformationSymbol_injective`. Ellipticity of T as an operator, its Fredholm
   realizations and its index are not assumed from the library.
-- *Self-dual forms* (`TauCeti/Geometry/Manifold/Riemannian/SelfDual.lean`,
+- *Self-dual forms* (`TauCeti/Geometry/Manifold/Riemannian/SelfDual/Basic.lean`,
   `TauCeti/Geometry/Manifold/Riemannian/HodgeStar/Basic.lean`): `TauCeti.RoughForm.hodgeStar`,
   `TauCeti.SmoothForm.selfDualForms`, `TauCeti.SmoothForm.antiSelfDualForms`, `TauCeti.SmoothForm.selfDualPart`,
   `TauCeti.RoughForm.two_mul_finrank_map_proj_selfDualForms`.
 - *The Fock module of an orthogonal complex structure* (`TauCeti/RepresentationTheory/Spin/Polarization/`,
-  `TauCeti/Analysis/InnerProductSpace/HodgeStar/Kahler.lean`): `TauCeti.AlmostComplexStructure.realFockAction`,
+  `TauCeti/Analysis/InnerProductSpace/HodgeStar/Kahler/Basic.lean`): `TauCeti.AlmostComplexStructure.realFockAction`,
   `TauCeti.AlmostComplexStructure.positiveHalfSpinors_realFockAction`,
   `TauCeti.AlmostComplexStructure.kahlerForm`, `TauCeti.AlmostComplexStructure.kahlerForm_eq_ιMulti_add_ιMulti`,
   `TauCeti.AlmostComplexStructure.norm_kahlerForm_sq`,

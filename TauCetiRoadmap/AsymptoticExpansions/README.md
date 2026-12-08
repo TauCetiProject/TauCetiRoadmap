@@ -491,7 +491,7 @@ for `j ≤ m`, then `q(t) = f(t) + o(t^{−m} e^{ct})`.
 
 Layers 1 and 3; Mathlib `Complex.Gamma`, the identity theorem, the Riemann–Lebesgue lemma
 `tendsto_integral_exp_inner_smul_cocompact`, and the unbounded-rectangle Cauchy theorems; Tau
-Ceti's `TauCeti/Analysis/Complex/LaplaceTransform.lean` (for 4.4).
+Ceti's `TauCeti/Analysis/LaplaceTransform/Truncated.lean` (for 4.4).
 
 ## Layer 5: Laplace's method and saddle points
 
@@ -1553,7 +1553,7 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   `∫₀^∞ t^{a−1}(1 + t)^{−(a+b)} dt = B(a, b)` for real `a, b > 0`. 9.1 extends it.
 - `TauCeti/Analysis/Asymptotics/` has general `IsBigO` and summation lemmas in the namespace
   `Asymptotics`; this roadmap adds to that namespace.
-- `TauCeti/Analysis/Complex/LaplaceTransform.lean` has, for `f : ℝ → ℂ` and the integrand
+- `TauCeti/Analysis/LaplaceTransform/Truncated.lean` has, for `f : ℝ → ℂ` and the integrand
   `f t * cexp (-z * t)`: `TauCeti.differentiable_intervalIntegral_mul_cexp_neg_mul` (each
   truncated transform `z ↦ ∫ t in a..b, f t * cexp (-z * t)` is entire for interval-integrable
   `f`), `TauCeti.integrableOn_mul_cexp_neg_mul` (integrability on `[0, ∞)` for bounded measurable

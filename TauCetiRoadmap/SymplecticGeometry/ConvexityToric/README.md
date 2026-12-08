@@ -1049,7 +1049,7 @@ cones and fans belong to AnalyticToricGeometry, independently of symplectic clas
   `TauCeti.SymplecticForm.exists_compatible_forall_isComplexLinearMap` (a continuous linear
   representation of a compact group preserving ω preserves some compatible complex
   structure). These are statements about one vector space, with no smoothness in a parameter.
-  The linear weight model is in `TauCeti/Geometry/Symplectic/Hamiltonian/WeightModel.lean`,
+  The linear weight model is in `TauCeti/Geometry/Symplectic/Hamiltonian/WeightModel/Basic.lean`,
   on pairs (q,p) of Euclidean vectors indexed by a finite type with the standard form:
   `TauCeti.weightRotation`, `TauCeti.weightMomentMap` (μ(q,p)=−½Σ(qᵢ²+pᵢ²)αᵢ for weights
   αᵢ∈t*), `TauCeti.hamiltonianVectorField_weightMomentMap` (the Hamiltonian field of μ_ξ

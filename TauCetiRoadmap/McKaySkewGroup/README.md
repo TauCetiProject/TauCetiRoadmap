@@ -490,7 +490,7 @@ two-dimensional simple, `V ⊗ χ ≅ V` for each of the four characters `χ`, a
 
 Layer 0; CharacterTheory Layers 2–3; Mathlib `FDRep.char_orthonormal`, `FDRep.char_tensor`,
 `FDRep.scalar_product_char_eq_finrank_equivariant`; Tau Ceti `TauCeti.irreducibleRepresentation`,
-`TauCeti.Representation.finrank_dvd_card`, `FDRep.char_biprod`,
+`Representation.finrank_dvd_card`, `FDRep.char_biprod`,
 `FDRep.finrank_hom_eq_sum_of_character_eq`, `TauCeti.AffineDynkinType`; RootSystems Layers 4–5;
 ReductiveGroups 9A.1a.
 
@@ -2059,7 +2059,7 @@ component bijection of Layer 7.
 - `TauCeti.irreducibleRepresentation`, the complete family of irreducibles indexed by
   `Fin (Nat.card (ConjClasses G))`, stated under `[Finite G] [IsAlgClosed k]
   [Invertible (Nat.card G : k)]` (`TauCeti/RepresentationTheory/CharacterTable/Table.lean`), and
-  `TauCeti.Representation.finrank_dvd_card` (`TauCeti/RepresentationTheory/CharacterTable/Degree.lean`).
+  `Representation.finrank_dvd_card` (`TauCeti/RepresentationTheory/CharacterTable/Degree/Basic.lean`).
 - Character recognition and multiplicities, for a finite group over a field of characteristic
   zero: `FDRep.nonempty_iso_of_character_eq` (two objects of `FDRep k G` with equal characters are
   isomorphic) and `FDRep.finrank_hom_eq_sum_of_character_eq` (a character identity

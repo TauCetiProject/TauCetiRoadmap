@@ -2092,7 +2092,7 @@ here only as tests of the definitions.
 - `TauCeti.Manifold.divergence` (`TauCeti/Geometry/Manifold/Riemannian/Laplacian.lean`: the trace
   of `CovariantDerivative.leviCivitaConnection` applied to the field, on a C² manifold with a C¹
   metric) and `TauCeti.Manifold.integral_divergence_eq_zero`
-  (`TauCeti/Geometry/Manifold/Riemannian/DivergenceTheorem.lean`: on a smooth, Hausdorff,
+  (`TauCeti/Geometry/Manifold/Riemannian/DivergenceTheorem/Basic.lean`: on a smooth, Hausdorff,
   σ-compact manifold with boundaryless model and a C¹ metric, the divergence of a compactly
   supported C¹ field has integral 0 against `TauCeti.riemannianVolume`).
 - `TauCeti.IsLocalRiemannianIsometry` (`TauCeti/Geometry/Manifold/Riemannian/Isometry/Local.lean`:

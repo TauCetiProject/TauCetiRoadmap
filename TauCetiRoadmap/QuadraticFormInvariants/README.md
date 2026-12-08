@@ -928,7 +928,7 @@ stated here.
 - **The invariant dictionary** (Tau Ceti's, consumed). Each source's named invariant is
   recorded once, in the docstrings of
   `TauCeti/LinearAlgebra/QuadraticForm/RegularFormClass/Hasse/Basic.lean` and
-  `TauCeti/LinearAlgebra/QuadraticForm/RegularFormClass/Clifford.lean`: O'Meara's `∏_{i≤j}`
+  `TauCeti/LinearAlgebra/QuadraticForm/RegularFormClass/Clifford/Basic.lean`: O'Meara's `∏_{i≤j}`
   symbol, Serre's `ε`, Lam's `s`, and Lam's `c`, with the ⚠ Wall caution of the conventions.
   The translation of O'Meara's symbol is the theorem
   `TauCeti.RegularFormClass.omearaHasseSymbol_eq`, and it is Layer 5's, because it mentions a
@@ -1202,8 +1202,8 @@ central simple in odd dimension (`TauCeti.CliffordAlgebra.isCentral_even_of_odd_
 `TauCeti/LinearAlgebra/CliffordAlgebra/CentralSimple/Even.lean`). Both constructions are invariant
 under isometry (`CliffordAlgebra.evenEquivOfIsometry`), so `c(q)`, the Brauer class of the algebra
 the parity selects, is Tau Ceti's `TauCeti.RegularFormClass.cliffordInvariant`
-(`TauCeti/LinearAlgebra/QuadraticForm/RegularFormClass/Clifford.lean`), computed on forms by
-`TauCeti.RegularFormClass.cliffordInvariant_formClass_of_even` and
+(`TauCeti/LinearAlgebra/QuadraticForm/RegularFormClass/Clifford/Basic.lean`), computed on forms by
+`TauCeti.RegularFormClass.cliffordInvariant_formClass_eq_mk` and
 `TauCeti.RegularFormClass.cliffordInvariant_formClass_of_odd`. The Lam V.3.20 comparison with the
 Hasse invariant is `TauCeti.RegularFormClass.cliffordInvariant_eq_hasseInvariant_mul`:
 
@@ -1938,7 +1938,7 @@ second copy of any of them would need a comparison theorem at every use site. Wh
   the cross term is a cup with `σ·y` and not with `y`. The part that mentions this roadmap's own
   notions is:
   - restriction on the multiplicative coefficients, `TauCeti.galoisResUnits`
-    (`TauCeti/FieldTheory/GaloisCohomology/UnitsRestriction.lean`), which is not an instance of
+    (`TauCeti/FieldTheory/GaloisCohomology/Units/Restriction.lean`), which is not an instance of
     `TauCeti.galoisRes`, because `TauCeti.UnitsCoeff K` and `TauCeti.UnitsCoeff L` are coefficient objects over
     different groups;
   - restriction of a Kummer class is the Kummer class of the image

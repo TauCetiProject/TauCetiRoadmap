@@ -549,7 +549,7 @@ Left to other roadmaps and to the libraries:
 - `TauCeti/Probability/Kernel/Reachability.lean`:
   `ProbabilityTheory.Kernel.isIrreducible_count_iff_forall_reaches` (with measurable singletons,
   irreducibility for counting measure means that every state reaches every state).
-- `TauCeti/Probability/Kernel/ClosedClass.lean`: `ProbabilityTheory.Kernel.IsClosedSet` (no mass
+- `TauCeti/Probability/Kernel/ClosedClass/Basic.lean`: `ProbabilityTheory.Kernel.IsClosedSet` (no mass
   leaves the set in one step), `ProbabilityTheory.Kernel.subtype` (the restriction to a measurable
   set) and `ProbabilityTheory.Kernel.isMarkovKernel_subtype_iff_isClosedSet` (for a Markov kernel the
   restriction is Markov exactly when the set is closed); used in 3.2.

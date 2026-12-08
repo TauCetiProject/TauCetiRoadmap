@@ -4598,7 +4598,7 @@ a discrete valuation ring. All over an arbitrary discrete valuation ring unless 
 
 Layer 8's low-degree cup uses
 `TauCeti.ContCohomology.explicitCup11 : H1 G M →+ H1 G N →+ H2 G P` in
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Product.lean`.
+`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Product/Basic.lean`.
 The input is a `G`-equivariant biadditive coefficient pairing `M →+ N →+ P`, with
 discrete coefficients in the Galois application. Section 4.12 uses it with the
 Weil pairing on `J[2]` and the class of `W[2]`; the target is the comparison with

@@ -3587,7 +3587,7 @@ them.
   indexed by the preorder for the colimit), with no sheaf condition and no hypothesis on the
   space, and are consumed in 2.5 and K4.P.
 - Čech cohomology results (`Cech/LongExactSequence.lean` and `Cech/ModuleCat.lean` in the same
-  directory, `TauCeti/Topology/Sheaves/Leray.lean` and `TauCeti/Topology/Sheaves/Cech/LocallyZero.lean`):
+  directory, `TauCeti/Topology/Sheaves/Leray/Basic.lean` and `TauCeti/Topology/Sheaves/Cech/LocallyZero.lean`):
   the connecting map `TauCeti.CategoryTheory.cechCohomologyδ` of the cover colimit with
   `TauCeti.CategoryTheory.cechCohomology_exact₁`, `TauCeti.CategoryTheory.cechCohomology_exact₂`
   and `TauCeti.CategoryTheory.cechCohomology_exact₃`, the long exact sequence for an abelian target

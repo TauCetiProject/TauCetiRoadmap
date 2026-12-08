@@ -604,7 +604,7 @@ prove them equivalent** rather than committing.
   over a finite separable extension. They also do not package the character functor as one
   equivalence over every field. These are Layer 4's targets.
 
-- **Cofree comodules.** `TauCeti/Algebra/Coalgebra/Comodule/Cofree.lean` supplies
+- **Cofree comodules.** `TauCeti/Algebra/Coalgebra/Comodule/Cofree/Basic.lean` supplies
   `TauCeti.Comodule.cofree`, `TauCeti.Comodule.Hom.cofreeUnit`,
   `TauCeti.Comodule.Hom.cofreeEquiv` and `TauCeti.ComoduleCat.cofree` over a
   commutative ring. `Comodule/Abelian.lean` supplies the abelian category and exact
@@ -618,7 +618,7 @@ prove them equivalent** rather than committing.
   `TauCeti.Comodule.pointsRepresentation` of the convolution monoid of points over a
   bialgebra; `TauCeti/Algebra/AlgebraicGroup/Representation/PointsAction/Basic.lean` supplies
   `TauCeti.Comodule.pointsAction`, the action by automorphisms over a Hopf algebra.
-  `TauCeti/Algebra/Coalgebra/Comodule/Induced.lean` supplies, for a coalgebra map
+  `TauCeti/Algebra/Coalgebra/Comodule/Induced/Basic.lean` supplies, for a coalgebra map
   `f : C →ₗc[R] D` over a commutative ring with `C` flat, the induced comodule
   `TauCeti.Comodule.induced`, Frobenius reciprocity `TauCeti.Comodule.inducedEquiv`, natural
   in both variables (`TauCeti.Comodule.inducedEquiv_comp`,

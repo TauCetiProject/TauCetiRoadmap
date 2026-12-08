@@ -218,9 +218,9 @@ pinned libraries; each is cited where it lives and is not a target here.
   `Scheme/CohenMacaulay.lean`, `Modules/Annihilator.lean`); perfect schemes (§0.24,
   `Frobenius/Perfect.lean`); the quasi-coherent pseudofunctor (§1.1, `Descent/QuasicoherentSheaf.lean`);
   cohomology pullback (§2.1, `TauCeti/CategoryTheory/Sites/SheafCohomology/Pullback.lean`); torsors and
-  `NonabelianH1` (§2.3, `TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor.lean`); slice-site
+  `NonabelianH1` (§2.3, `TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor/Basic.lean`); slice-site
   cohomology and the Godement resolution (§2.5, `SheafCohomology/Over.lean`,
-  `TauCeti/Topology/Sheaves/Godement.lean`); uniform vanishing of quasi-coherent cohomology (§2.6,
+  `TauCeti/Topology/Sheaves/Godement/Basic.lean`); uniform vanishing of quasi-coherent cohomology (§2.6,
   `Cohomology/QuasiSeparated.lean`); `𝔾_a`, `𝔾_m`, `μ_n` on the big site (§2.9,
   `Sites/Big/StructureSheaf.lean`); repleteness (§2.17, `TauCeti/CategoryTheory/Limits/Replete.lean`);
   global functions on geometrically integral schemes and the degree of bundles of constant rank
@@ -414,7 +414,7 @@ comparison `ν` with its change of coefficient universe (§2.10).
   `Mathlib/Algebra/Homology/DerivedCategory/ExactFunctor.lean`: the derived functor of an exact
   functor and its composition comparison; §2.18's derived restriction and its nested-open
   comparisons are these, applied to `Scheme.Modules.restrictFunctor`.
-- `AlgebraicGeometry.Scheme.ord`, `Mathlib/AlgebraicGeometry/OrderOfVanishing.lean`: the
+- `AlgebraicGeometry.Scheme.ord`, `Mathlib/AlgebraicGeometry/OrderOfVanishing/Basic.lean`: the
   principal-divisor coefficients in §5.1. Rational equivalence additionally allows locally
   finite families of integral closed subschemes.
 
@@ -579,7 +579,7 @@ open, `Γ(g⁻¹U, g^*M) = S ⊗_R Γ(U, M)`), for §§0.1, 0.11;
 iff `A(U)` is étale over `O_S(U)` for every affine open `U`), for §0.2;
 `AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrict_iso` and
 `exists_mono_restrict_iso_of_isQuasicoherent`
-(`TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Extension.lean:51`, `:62`: along a quasi-compact
+(`TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Extension/Basic.lean:60`, `:71`: along a quasi-compact
 open immersion `j : U → X`, every quasi-coherent `O_U`-module is `j^*G` for a quasi-coherent `G`,
 and every quasi-coherent submodule of `j^*G` is `j^*G'` for a quasi-coherent submodule `G' ⊆ G`;
 Stacks, Lemma 28.23.1 (01PE), parts (1) and (2)), for §0.4;
@@ -646,7 +646,7 @@ stalk maximal ideal; and Chow groups are graded by `Order.height`.
 `E`), its points `totalSpaceHomEquiv` (`:130`, morphisms `T → 𝕍(E)` over `X` are sections of `q^* E`)
 and base change `totalSpaceSchemeBaseChangeIso` (`:229`), with the graded form
 `TauCeti.AlgebraicGeometry.totalSpace X : FiniteLocallyFreeSheaf X ⥤ GeometricVectorBundle X`
-(`TauCeti/AlgebraicGeometry/VectorBundle/Geometric.lean:221`) and `totalSpaceForgetIso` (`:248`:
+(`TauCeti/AlgebraicGeometry/VectorBundle/Geometric/Basic.lean:221`) and `totalSpaceForgetIso` (`:248`:
 forgetting the grading of `totalSpace X` gives `totalSpaceScheme X`). `Suggested.lean` imports no
 roadmap module: its bundles of rank `r` are objects of Tau Ceti's `FiniteLocallyFreeSheaf.FixedRank X r`,
 whose defining predicate `isConstantRank X r` is the owner's rank predicate; the total space and
@@ -906,7 +906,7 @@ with no hypothesis on `X`, and are Tau Ceti's
 `AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrict_iso` (with `G = j_*F`) and
 `AlgebraicGeometry.Scheme.Modules.exists_mono_restrict_iso_of_isQuasicoherent` (with `G'` equal to
 `G` over every open where the submodule is all of `j^*G`)
-(`TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Extension.lean:51`, `:62`). A finite-type
+(`TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Extension/Basic.lean:60`, `:71`). A finite-type
 quasi-coherent submodule of `j^*G` is `j^*G'`
 for a finite-type quasi-coherent submodule `G' ⊆ G` (Lemma 28.23.2 (01PF)); a finite-type
 quasi-coherent `F` extends to a finite-type quasi-coherent `G`, and a finitely presented `F` to a
@@ -3202,10 +3202,10 @@ GeometricSatakeAndFusion.
 ### 1.1 Descent of quasi-coherent modules and of sheaves
 
 The pseudofunctor `T ↦ QCoh(T)` with pullback and its coherence isomorphisms is Tau Ceti's
-`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor : SchPseudofunctor` (`TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf.lean:139`;
-Stacks, Lemma 17.10.4 (01BG)): the full sub-pseudofunctor of `Descent.modulesPseudofunctor` (`:66`)
-on the property `Descent.isQuasicoherent` (`:113`), with `qcohPseudofunctor_obj` (`:143`),
-`qcohPseudofunctor_map_toFunctor` (`:164`) and `qcohPseudofunctor_not_isGroupoid` (`:202`). Prove
+`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor : SchPseudofunctor` (`TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf/Basic.lean:193`;
+Stacks, Lemma 17.10.4 (01BG)): the full sub-pseudofunctor of `Descent.modulesPseudofunctor` (`:73`)
+on the property `Descent.isQuasicoherent` (`:167`), with `qcohPseudofunctor_obj` (`:197`),
+`qcohPseudofunctor_map_toFunctor` (`:218`) and `qcohPseudofunctor_not_isGroupoid` (`:308`). Prove
 `qcoh_fpqc_descent`: it is a stack for
 Mathlib's `fpqcTopology` (descent data for quasi-coherent modules along an fpqc covering are
 effective and morphisms descend), by Mathlib's comonadicity of extension of scalars along a
@@ -3214,7 +3214,7 @@ faithfully flat ring map in the affine case and gluing in general (Stacks, Propo
 `U ↦ Sh(C/U, Ab)` (Stacks, Lemmas 7.26.1 (04TQ), 7.26.4 (04TR) for sheaves of sets; Lemma 7.26.5
 (04TS) makes `Sh(C/U)` equivalent to glueing data along a covering, compatibly with finite products,
 so the same holds for abelian group objects, which are the abelian sheaves). *Needs:* Tau Ceti
-`TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf.lean`; Mathlib `Pseudofunctor`, `IsStack`,
+`TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf/Basic.lean`; Mathlib `Pseudofunctor`, `IsStack`,
 `DescentData`, `fpqcTopology`, `comonadicExtendScalars` (`Mathlib/Algebra/Category/ModuleCat/Descent.lean`).
 
 **Checks.**
@@ -4770,17 +4770,17 @@ Mathlib `SpectralObject`, `HasSpectralSequence`, `Arrow.cechNerve`.
 ### 2.3 Torsors and the first cohomology: the carrier of torsor classes
 
 For a sheaf of groups `G` on a site `(C, J)`, torsors and their classes are Tau Ceti's
-(`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor.lean`, namespace `CategoryTheory.Sheaf`):
-`Torsor G` (`:61`; a sheaf of sets with a left `G`-action compatible with restriction that is
+(`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor/Basic.lean`, namespace `CategoryTheory.Sheaf`):
+`Torsor G` (`:91`; a sheaf of sets with a left `G`-action compatible with restriction that is
 locally nonempty, the objects over which it has a section covering the site in the sense of Mathlib's
 `GrothendieckTopology.CoversTop`, and on which `G` acts simply transitively, `(g, p) ↦ (g • p, p)`
-being a bijection on sections; Stacks, Definition 21.4.1 (03AH)) with `Torsor.trivial` (`:159`),
-`CategoryTheory.Sheaf.Torsor.isIso_hom` (`:136`; every morphism of torsors is an isomorphism, so
+being a bijection on sections; Stacks, Definition 21.4.1 (03AH)) with `Torsor.trivial` (`:341`),
+`CategoryTheory.Sheaf.Torsor.isIso_hom` (`:265`; every morphism of torsors is an isomorphism, so
 torsors form a groupoid)
-and `Torsor.trivialHomEquiv` (`:179`; morphisms from the trivial torsor are the global sections), and
-`NonabelianH1 G` (`:226`), the pointed set of isomorphism classes, with `NonabelianH1.mk` (`:234`),
-`NonabelianH1.mk_surjective` (`:248`), `NonabelianH1.mk_eq_mk_iff` (`:257`), `NonabelianH1.lift`
-(`:265`) and `NonabelianH1.mk_eq_one_iff` (`:276`; the base point iff `P` has a global section,
+and `Torsor.trivialHomEquiv` (`:361`; morphisms from the trivial torsor are the global sections), and
+`NonabelianH1 G` (`:634`), the pointed set of isomorphism classes, with `NonabelianH1.mk` (`:642`),
+`NonabelianH1.mk_surjective` (`:666`), `NonabelianH1.mk_eq_mk_iff` (`:675`), `NonabelianH1.lift`
+(`:683`) and `NonabelianH1.mk_eq_one_iff` (`:694`; the base point iff `P` has a global section,
 Stacks, Lemma 21.4.2 (03AI)). This is the **one carrier of torsor classes** of the roadmap: Layer 1's
 geometric torsor classes are `NonabelianH1` of the big fppf site over `S` with coefficients `h_G`
 (§1.15), and Layer 3's Picard torsors are its `𝔾_m`-instances. Prove the rest of its API: `map φ` for a
@@ -4793,7 +4793,7 @@ Sheaf.H G 1` sending `mk P` to the class of the extension `0 → G → P̃ → �
 compatible with `map`, `pullback` and `connecting` (the bijection itself is Stacks, Lemma 21.4.3
 (03AJ); `connecting`, `exact_sequence` and these compatibilities are targets of this roadmap, with no
 Stacks counterpart for sheaves of non-abelian groups). *Needs:* Tau Ceti
-`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor.lean`; Mathlib `Sheaf`, `GrpCat`, `Sheaf.H`. Čech refinement diagrams and their colimits are outside
+`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor/Basic.lean`; Mathlib `Sheaf`, `GrpCat`, `Sheaf.H`. Čech refinement diagrams and their colimits are outside
 the torsor-class interface here; an arbitrary family of objects is not a covering.
 
 **Checks.**
@@ -4840,9 +4840,9 @@ Stacks, Lemma 21.7.1 (03F3)). The Godement resolution of a sheaf `F` on a topolo
 with values in an abelian category `C` with products and colimits, with
 `G⁰(F) = ∏_x (i_x)_* F_x = f_* f^* F` for `f : ⨆_x {x} → X` and `G^{n+1}(F)` the Godement sheaf of
 the cokernel of the previous map, is Tau Ceti's
-`TauCeti.Topology.godementResolution C X` (`TauCeti/Topology/Sheaves/Godement.lean:365`) with the
-augmentation `toGodementResolution` (`:372`), `isFlasque_godementResolution_obj_X` (`:377`, every
-term flasque) and `quasiIso_toGodementResolution_app` (`:394`, the augmentation is a
+`TauCeti.Topology.godementResolution C X` (`TauCeti/Topology/Sheaves/Godement/Basic.lean:437`) with the
+augmentation `toGodementResolution` (`:444`), `isFlasque_godementResolution_obj_X` (`:449`, every
+term flasque) and `quasiIso_toGodementResolution_app` (`:466`, the augmentation is a
 quasi-isomorphism when `C` is concrete with a forgetful functor that preserves limits and filtered
 colimits and reflects isomorphisms, as for abelian groups and modules over a ring). Prove its
 remaining API: `_exact` (as a functor to complexes), `_restrict` (compatible with restriction to
@@ -7437,7 +7437,7 @@ is the quotient of `pr^* M` by its pulled-back `E`-power torsion (Stacks, Defini
 closure of `X ∩ U` in `S'`, the blow-up of `X` along `X ∩ C` in the blow-up case). *Needs:* §0.9,
 §2.7 (degree-zero supported sections); Tau Ceti `TauCeti/AlgebraicGeometry/Morphisms/Modification/`,
 `Scheme.IdealSheafData.ker_blowupBaseChangeHom` and `ker_blowupMap`
-(`TauCeti/AlgebraicGeometry/Blowup/StrictTransform.lean:76`, `:115`, the blow-up closures);
+(`TauCeti/AlgebraicGeometry/Blowup/StrictTransform/Basic.lean:83`, `:122`, the blow-up closures);
 Mathlib `IsProper`, `IsIntegral`, `Scheme.Birational`, `IdealSheafData`, scheme-theoretic closure;
 StableReduction Layer 4 (blow-ups and their strict transforms).
 

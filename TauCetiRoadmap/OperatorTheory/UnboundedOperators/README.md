@@ -1417,7 +1417,7 @@ star-algebra homomorphism on `TauCeti.BoundedBorelFunction X` (`ProjValMeasure/I
 SA-B44), with `TauCeti.ProjValMeasure.norm_sq_integral_apply` (SA-B52) and its continuity for the
 supremum norm on symbols, `TauCeti.ProjValMeasure.continuous_integral`, where simple symbols are
 dense (`TauCeti.BoundedBorelFunction.denseRange_ofSimpleFunc`,
-`TauCeti/MeasureTheory/Function/BoundedBorel.lean`); the polarized complex
+`TauCeti/MeasureTheory/Function/BoundedBorel/Basic.lean`); the polarized complex
 measures `TauCeti.ProjValMeasure.polarizedComplexMeasure`, with value `⟪ψ,P(B)ξ⟫` on `B`
 (`ProjValMeasure/Polarization.lean`, SA-B40), and
 `TauCeti.ProjValMeasure.integral_polarizedComplexMeasure_eq_inner_integral`, the matrix elements
