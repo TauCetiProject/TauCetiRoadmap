@@ -956,8 +956,9 @@ nonnegative-label instance, and `NFoam^prog` its progressive sub-2-category (Foa
   `Φ_m(Θᵢ⁻¹1_a)` with the term `s` moved to cochain degree `s − min(aᵢ, aᵢ₊₁)`, and the negative one
   is `Φ_m(Θᵢ1_a)` with the term `s` moved to `min(aᵢ, aᵢ₊₁) − s`; the quantum shifts are converted
   by the factor `q^(±min(N − min − 1))`, `min = min(aᵢ, aᵢ₊₁)`, of that section. These are the
-  cochain degrees of Queffelec–Rose's shifted complexes (4.1)–(4.2) and of the Rouquier complexes
-  of Liu–Mazel-Gee–Reutter–Stroppel–Wedrich, Definition 2.2.3.
+  cochain degrees of Queffelec–Rose's shifted complexes (4.1)–(4.2) and, for the labels `(1, 1)`,
+  of the Rouquier complexes of Liu–Mazel-Gee–Reutter–Stroppel–Wedrich, Definition 2.2.3:
+  `F(σᵢ⁻¹)` for the positive crossing and `F(σᵢ)` for the negative one.
 
 **Check.** `(a, b) = (1, 1)`: in `𝒰̇(gl₂)^(≥0)` the terms `s ≥ 2` of `Θ1_(1,1)` vanish, since
 `E₁^(s)1_(1,1)` ends at `(1 + s, 1 − s)`, so `Θ1_(1,1)` has the terms `F₁E₁1_(1,1)⟨1⟩` in
