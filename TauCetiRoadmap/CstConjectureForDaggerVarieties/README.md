@@ -824,7 +824,7 @@ A proof route uses the following steps. Reduce smooth B_st maps to B_dR maps equ
 
 - i=0: Ω⁻¹=0 and both Hom groups vanish trivially. Dagger disc over K, i=1: the class of T in O(X)/K is nonzero, but for a continuous G_K-equivariant map ψ the map c↦ψ(T⊗c) is a continuous G_K-map C→B_dR, hence zero; density of algebraic tensors then gives ψ=0.
 
-*Needs:* AdicSpacesPartIV F1.9, strict differential quotients; LocallyAnalyticDistributions §0.0, completed tensors and density; VectorBundlesAndIsocrystalsPartII §§0.8–0.9, density and continuous equivariant period-Hom vanishing over every finite L/K; the smooth Galois Hom interface of acyclic-arithmetic-period-hom.
+*Needs:* AdicSpacesPartIV F1.9, strict differential quotients; LocallyAnalyticDistributions §0.0, completed tensors and density; PadicPeriodRings §3.1, density of algebraic constants; VectorBundlesAndIsocrystalsPartII §0.9, continuous equivariant period-Hom vanishing over every finite L/K; the smooth Galois Hom interface of acyclic-arithmetic-period-hom.
 
 **5.2 Vanishing on the arithmetic torsion kernel.** For a small smooth dagger X/K whose base change to C has nonnegative de Rham slopes, set `A^(r,i)`=ker(Hⁱ(FʳRΓ_dR(X_C/B_dR⁺))→Hⁱ_dR(X_C/B_dR⁺)), i≤r. Then `Hom^sm_(G_K)`(`A^(r,i)`,B_st)=`Hom_(G_K)`(`A^(r,i)`,B_dR)=0. The topology and G_K action are the natural ones. The quasi-compact proof extends to the other small cases through the finite-free cohomology and strict Čech presentations used in §9.1.3.
 
@@ -907,7 +907,7 @@ For X a point over K the arithmetic Hom values are Fⁿʳ and K; over C the geom
 
 ### Dependencies
 
-Layers 0–3 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; PadicHodgeTheory §§3.4–3.7 and 5.2; VectorBundlesAndIsocrystalsPartII §§0.8–0.9, 2.3, 2.7–2.8, 5.1 and 6.6–6.7; its natural-period-hom and qbc-pairs presentation contracts; the acyclic-arithmetic-period-hom contract. Only the positive crystalline refinement uses positive-crystalline-hom.
+Layers 0–3 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; PadicHodgeTheory §§3.4–3.7 and 5.2; PadicPeriodRings §3.1; VectorBundlesAndIsocrystalsPartII §§0.9, 2.3, 2.7–2.8, 5.1 and 6.6–6.7; its natural-period-hom and qbc-pairs presentation contracts; the acyclic-arithmetic-period-hom contract. Only the positive crystalline refinement uses positive-crystalline-hom.
 
 ## Downstream consumers
 
