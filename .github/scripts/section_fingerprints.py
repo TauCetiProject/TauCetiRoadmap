@@ -50,7 +50,15 @@ LEAN_IN = re.compile(r"(?:\s+(?!in(?![\w.'])|#|@|\(*(?:" + LEAN_WORDS + r")(?![\
                      r"\s+in(?![\w.'])")
 LEAN_WRAPS = re.compile(r"(?<![\w.'])in\Z")
 LEAN_SPACE = re.compile(r"\s*")
-LEAN_OTHER = re.compile(r"(?:example|mutual|macro_rules|macro|syntax|elab|deriving)\b")    # unnamed commands
+# the other commands, which give no signature (`example`, `#check`, ...) but end the command before them;
+# `#` also begins term notation (`#s`), so only these words after it count
+LEAN_OTHER = re.compile(
+    r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*\n?[ \t]*)*(?:(?:private|protected|public|noncomputable|partial|unsafe|nonrec"
+    r"|local|scoped)[ \t]+)*(?P<kw>example|mutual|macro_rules|macro|syntax|elab_rules|elab|deriving[ \t]+instance"
+    r"|unseal|seal|initialize|builtin_initialize|run_cmd|run_elab|run_meta|alias|irreducible_def|proof_wanted"
+    r"|recall|suppress_compilation|assert_not_exists|library_note|add_decl_doc|#(?:check|check_failure|print"
+    r"|eval|reduce|synth|guard_msgs|guard|lint|exit|help|where|find|simp|norm_num|conv|adaptation_note|align"
+    r"|align_import|noalign))(?![\w.'])", re.M)
 LEAN_WHOLE = ("structure", "class", "inductive")    # kinds whose fields or constructors are their statement
 LEAN_OPEN = "([{⦃"
 LEAN_CLOSE = ")]}⦄"
@@ -121,12 +129,14 @@ def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
     `where` or first `|` outside brackets, or all of it for a structure, class or inductive type, after the
     commands in scope before it that open a namespace or section or change what a statement means
     (`LEAN_CONTEXT`: `variable`, `universe`, `open`, notation and the like), each normalized (`normalized`).
-    A command that ends in `in` is in scope for the one command after it.
+    A command that ends in `in` is in scope for the one command after it; an `example`, a `#check` and
+    the other commands that give no signature (`LEAN_OTHER`) are in none.
     A proof is outside it; a field, a constructor or a variable a statement binds is inside."""
     code = lean_blanked(src)
     marks = [(m.start(), "scope", m) for m in LEAN_SCOPE.finditer(code)]
     marks += [(m.start(), "context", m) for m in LEAN_CONTEXT.finditer(code)]
     marks += [(m.start(), "decl", m) for m in LEAN_DECL.finditer(code)]
+    marks += [(m.start(), "other", m) for m in LEAN_OTHER.finditer(code)]
     marks.sort(key=lambda x: x[0])
     marks = command_marks(code, marks)
     starts = [p for p, _k, _m in marks]
@@ -148,6 +158,11 @@ def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
                 continue
             parts = m.group("name").split(".") if m.group("kw") == "namespace" and m.group("name") else []
             frames.append((m.group("kw"), parts, [text(pos, nxt)]))
+            continue
+        if kind == "other":
+            wrappers = []
+            if m.group("kw") == "mutual":       # its `end` closes it, not the namespace or section around it
+                frames.append(("mutual", [], []))
             continue
         if kind == "context":
             own = text(pos, nxt)
@@ -179,10 +194,11 @@ def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
                     stop = i
                     break
                 i += 1
-        full = name[len("_root_."):] if name.startswith("_root_.") else \
-            ".".join([p for _k, parts, _c in frames for p in parts] + [name])
+        root = name.startswith("_root_.")
+        full = name[len("_root_."):] if root else ".".join([p for _k, parts, _c in frames for p in parts] + [name])
         context = [c for _k, _p, cs in frames for c in cs]
-        out.setdefault(full, (normalized("\n".join(context + before + [text(pos, stop)])), len(name.split("."))))
+        written = len(full.split(".")) if root else len(name.split("."))
+        out.setdefault(full, (normalized("\n".join(context + before + [text(pos, stop)])), written))
     return out
 
 
