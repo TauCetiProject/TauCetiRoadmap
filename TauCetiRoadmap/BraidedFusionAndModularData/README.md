@@ -20,8 +20,7 @@ example, followed by Gauss sums and the projective modular-group action.
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
-mathematical sources. Drafting and the author-side source/interface repairs
-were AI-assisted; this attribution does not claim independent expert review.
+mathematical sources. Drafting was AI-assisted.
 
 ## Conventions
 
@@ -121,17 +120,22 @@ Prove the corresponding simultaneous diagonalization of fusion matrices.
 For the convention with row `Z`, column `W` equal to `N_YZ^W`, the column
 vector indexed by `Z` with entries `S_XZ` is an eigenvector with eigenvalue
 `S_XY/d_X`. State the transposed convention separately instead of leaving
-the eigenvector orientation unspecified.
+the eigenvector orientation unspecified. In the displayed definition preceding
+[EGNO] Corollary 8.14.5, `N^Z=(N_XY^Z)` fixes the output label and is not
+the multiplication-by-`Y` matrix used here; use row `Z`, column `W` equal
+to `N_YZ^W` for this diagonalization statement.
 *Needs:* 2.1 and the fusion identities of 1.1;
 [EGNO] Corollaries 8.14.4–8.14.5.
 
 ### 2.3 The modular centre
 
-For a spherical fusion category, first prove its Drinfeld centre
-is factorizable ([EGNO] Proposition 8.6.3), using the dual description
-of the centre and Morita centre transport from TensorMoritaAndCentres
-§§3.1–3.2. Then prove its Drinfeld centre with the
-inherited structure is modular, with dimension the square of that of `C`.
+For a fusion category over an algebraically closed field of characteristic
+zero, prove its Drinfeld centre is factorizable ([EGNO] Proposition 8.6.3),
+using the dual description of the centre and Morita centre transport from
+TensorMoritaAndCentres §§3.1–3.2. By 1.2 its transparent centre is trivial.
+For a spherical fusion category over `ℂ`, prove the Drinfeld centre with
+its inherited spherical structure is modular, with dimension the square
+of that of `C`.
 Use the existing pivotal dimension-square theorem only under its real
 pivotal hypotheses. *Needs:* 1.2, TensorMoritaAndCentres §§3.1–3.2 and
 PivotalSpherical §§11.3–11.5;
@@ -143,7 +147,7 @@ fusion category itself is modular.
 ### 3.1 Gauss sums
 
 For modular `C`, define `τ± = Σ_i θ_i^±1 d_i²`, prove `τ+ τ- = dim(C)` and nonvanishing,
-and record their behavior under inverse braiding. Before normalization,
+and prove that reversing the braiding exchanges `τ+` and `τ-`. Before normalization,
 consume `TauCeti.endAlgEquivOfSimple_globalDim` and
 `TauCeti.globalDim_ne_zero` to obtain strict positivity of `dim(C)`
 as a real scalar over `ℂ`. Nonvanishing
@@ -221,10 +225,20 @@ and `TauCeti.SplitK0.frobeniusPerronChar` supply FP characters/dimensions,
 tensor multiplicativity, duality, positivity and FP global dimension
 without a pivotal assumption. PivotalSpherical 11.1 supplies the forgetful/induction adjunction for
 rigid split finite semisimple categories without pivotality.
-`Pivotal/FrobeniusPerron.lean` supplies pivotal norm bounds, not the centre
-FP square. `Pivotal/Nondegenerate.lean` supplies trace-pairing results,
-not Müger transparency or S-matrix invertibility. Use the actual matrix,
+`TauCeti.norm_leftDim_le_frobeniusPerronDim`,
+`TauCeti.norm_rightDim_le_frobeniusPerronDim` and
+`TauCeti.norm_globalDim_le_frobeniusPerronGlobalDim` supply pivotal norm
+bounds. `TauCeti.exists_leftTrace_comp_ne_zero` and
+`TauCeti.forall_leftTrace_comp_eq_zero_iff` supply trace-pairing results.
+These are separate from the centre FP square, Müger transparency and
+S-matrix invertibility. Use the actual matrix,
 trace, finite simple-family and group-presentation APIs.
+
+### From FuchsianOrbifolds
+
+Layer 2 supplies the presentation of `PSL₂(ℤ)` obtained from the modular
+triangle. Section 3.2 here constructs the `SL₂(ℤ)` presentation and its
+central-extension comparison.
 
 ### From PresentationsOfMonoidalCategories
 

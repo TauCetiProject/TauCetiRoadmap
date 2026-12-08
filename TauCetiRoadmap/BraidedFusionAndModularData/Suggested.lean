@@ -15,7 +15,11 @@ modularity hypothesis for the identities that require it. The dual matrix
 is the duality permutation, not the identity. All `sorry` statements are
 roadmap goals. The pivot-free Deligne/centre equivalence lacks the finite
 braided Deligne carrier built in README 0.2; it is not represented by a
-placeholder here. OD elaboration evidence is recorded separately for these signatures.
+placeholder here. The modular-centre theorem of README 2.3 additionally
+needs finite semisimplicity and finite simple classes of `Center C`, supplied
+by PivotalSpherical 11.3; inherited pivotal/spherical structures alone do not
+provide these. The projective SL₂(ℤ) representation of README 3.2 needs the
+group presentation and central-extension comparison constructed there.
 -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory TauCeti
@@ -54,6 +58,17 @@ noncomputable def simpleDim (i : SimpleClasses C) : ℂ :=
 noncomputable def gaussMinus : ℂ :=
   ∑ i : SimpleClasses C, tMatrix C i i * simpleDim C i ^ 2
 
+/-- The forward-twist Gauss sum. -/
+noncomputable def gaussPlus : ℂ := by
+  classical
+  exact ∑ i : SimpleClasses C, endAlgEquivOfSimple ℂ i.repr
+    (End.of ((balancedOfBraidedPivotal C).twist.hom.app i.repr)) * simpleDim C i ^ 2
+
+/-- EGNO Proposition 8.15.4: the product requires modularity. -/
+theorem gauss_mul [DecidableEq (SimpleClasses C)] (h : (sMatrix C).det ≠ 0) :
+    gaussPlus C * gaussMinus C = endAlgEquivOfSimple ℂ (𝟙_ C) (End.of (globalDim C)) := by
+  sorry
+
 /-- Transparency is trivial double braiding with every object. -/
 def IsTransparent (X : C) : Prop := ∀ Y : C,
   (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 (X ⊗ Y)
@@ -64,12 +79,23 @@ theorem sMatrix_sq [DecidableEq (SimpleClasses C)] (h : (sMatrix C).det ≠ 0) :
       endAlgEquivOfSimple ℂ (𝟙_ C) (End.of (globalDim C)) • dualMatrix C := by
   sorry
 
-/-- EGNO Corollary 8.14.5, written using native Hom-space fusion multiplicities. -/
+/-- EGNO (8.49), the fusion-character identity of README 1.1.
+It holds in a spherical braided fusion category without modularity. -/
 theorem verlinde_diagonalization [DecidableEq (SimpleClasses C)]
-    (h : (sMatrix C).det ≠ 0) (i j l : SimpleClasses C) :
+    (i j l : SimpleClasses C) :
     ∑ a : SimpleClasses C,
       (Module.finrank ℂ (a.repr ⟶ i.repr ⊗ j.repr) : ℂ) * sMatrix C a l =
       sMatrix C i l * sMatrix C j l / simpleDim C l := by
+  sorry
+
+/-- The modular Verlinde formula of README 2.2, EGNO Corollary 8.14.4.
+Multiplication by the duality matrix selects the dual of the output class. -/
+theorem verlinde [DecidableEq (SimpleClasses C)] (h : (sMatrix C).det ≠ 0)
+    (y z w : SimpleClasses C) :
+    (Module.finrank ℂ (w.repr ⟶ y.repr ⊗ z.repr) : ℂ) =
+      (endAlgEquivOfSimple ℂ (𝟙_ C) (End.of (globalDim C)))⁻¹ *
+        ∑ x : SimpleClasses C, sMatrix C x y * sMatrix C x z *
+          (sMatrix C * dualMatrix C) x w / simpleDim C x := by
   sorry
 
 /-- The modular inverse-twist relation; pre-modular categories are excluded. -/
@@ -77,7 +103,7 @@ theorem st_cube [DecidableEq (SimpleClasses C)] (h : (sMatrix C).det ≠ 0) :
     (sMatrix C * tMatrix C) ^ 3 = gaussMinus C • (sMatrix C * sMatrix C) := by
   sorry
 
-/-- The normalized fourth-power relation, before choosing a square root. -/
+/-- The fourth-power relation for the unnormalized matrix. -/
 theorem s_fourth [DecidableEq (SimpleClasses C)] (h : (sMatrix C).det ≠ 0) :
     sMatrix C ^ 4 =
       (endAlgEquivOfSimple ℂ (𝟙_ C) (End.of (globalDim C))) ^ 2 •
