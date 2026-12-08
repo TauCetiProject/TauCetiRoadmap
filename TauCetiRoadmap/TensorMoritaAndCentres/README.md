@@ -124,6 +124,13 @@ on `R(X)`. Prove `R(X) ⊗_A R(Y) ≅ R(X ⊗ Y)` and the unit comparison,
 then the tensor equivalence `C ≃ RightMod_Z(C)(A)`. The ordinary lax map
 `R(X) ⊗ R(Y) → R(X ⊗ Y)` need not be an isomorphism: it becomes the tensor
 comparison after passage to the balanced product over `A`.
+Using the projective-weighted finite-tensor Frobenius–Perron theory of
+TensorFibreFunctorsAndReconstruction §0.1, prove the Morita-dual and
+Deligne-product FP-dimension identities of [EGNO] §7.16. Deduce
+`FPdim Z(C)=FPdim(C)²` and `FPdim R(𝟙)=FPdim(C)` in the general
+finite tensor case. The latter is not a sum over simple objects unless
+`C` is semisimple. These supply the Lagrangian dimension comparison
+in 3.3; the fusion formula of PivotalSpherical is its specialization.
 Prove exactness of the `Z(C)`-module structure on `C` and the reconstruction
 hypotheses, with the projection formula and dominance argument used in the
 proof. Supply finite ends/coends or a finite-algebra-model realization of
@@ -141,14 +148,45 @@ centre dimensions. *Needs:* 2.2, 3.1 and existing Drinfeld-centre APIs;
 
 ### 3.3 Recovering a Morita witness from a braided equivalence
 
+Supply two-sided ideals, quotient algebra objects and maximal proper
+ideal quotients for a nonzero algebra in a finite tensor category. Prove
+that a simple algebra object is exact, and that an indecomposable
+commutative exact algebra in a braided finite tensor category is simple.
+The former is the finite-tensor simple-algebra theorem of [CSZ], not an
+ordinary semisimplicity assertion. Supply the projective-Kleisli
+comparison between categorical ideals of free projective modules and
+two-sided ideal objects, its stability under tensoring, and the radical
+criterion of [CSZ] §§2–7. Prove exactness iff the categorical radical
+vanishes, equivalently absence of nonzero nilpotent ideals, and compare
+the decomposition into simple algebra objects. This supplies the
+simple-algebra implication in characteristic-independent finite tensor
+categories, rather than importing the ordinary ring radical argument.
+Compare algebra exactness with
+projective exactness of its module category through internal Homs.
+
 Given a braided equivalence `a : Z(C) ≃ Z(D)`, transport the canonical
-central algebra of `D` to `L` in `Z(C)`. Prove the associated `C`-module
-category is exact. Decompose `L` into its appropriate indecomposable algebra
-components after forgetting to `C`, and construct a component whose dual
-is `D^rev`. Indecomposability in the centre does not imply indecomposability
-after forgetting. Establish the module/bimodule comparisons and tensor
-equivalence in the proof of [EGNO] Theorem 8.12.3; specify the quasi-inverse,
-tensorator and unit. *Needs:* 2.2, 3.1–3.2 and exact-module reconstruction.
+central algebra of `D` to `L` in `Z(C)`. It is an indecomposable
+commutative exact Lagrangian algebra. After forgetting to `C`, choose a
+maximal two-sided ideal of `F(L)` and put `Δ=F(L)/I`. By the preceding
+simple-algebra theorem, `Δ` is an indecomposable exact algebra in `C`.
+Construct the central functor `F_Δ : Z(C) → Bimod_C(Δ)` and its right
+adjoint `I_Δ`, through the Morita comparison of 3.2.
+
+The quotient map supplies an algebra map `F_Δ(L) → 1`; take its adjoint
+to construct `L → I_Δ(1)`. Prove it is an algebra map and a monomorphism
+using simplicity of `L`. Prove the canonical algebra `I_Δ(1)` is
+Lagrangian and both algebras have the same FP dimension, then prove the
+monomorphism is an isomorphism. Apply the canonical-central-algebra
+reconstruction of 3.1 to obtain the tensor equivalence with `D`, stating
+the right-module and reversed-composition adapters explicitly. Construct
+the Morita witness whose dual is `D^rev`, including its quasi-inverse,
+tensorator and unit.
+
+Do not deduce exactness of the forgotten `C`-module by restriction from
+an exact `C ⊠ C^rev` action: that implication is false in general.
+The simple-quotient argument supplies the exact algebra actually needed.
+*Needs:* 2.2, 3.1–3.2, finite algebra-object ideals and exact-module
+reconstruction; [CSZ] Theorem 7.1 and [OU] Theorem 5.13, Corollary 5.14.
 
 ## Checks
 
@@ -208,3 +246,8 @@ Mathematical Surveys and Monographs 205, AMS, 2015, §§7.11–7.12, 7.16,
 [DSPS] C. L. Douglas, C. Schommer-Pries and N. Snyder, *The balanced tensor
 product of module categories*, [arXiv:1406.4204v3](https://arxiv.org/abs/1406.4204v3),
 Theorem 3.3 and Remarks 3.5–3.7.
+
+- [CSZ] K. Coulembier, M. Stroiński, T. Zorman, *Simple algebras and exact
+  module categories*, arXiv:2501.06629, the simple-algebra exactness theorem.
+- [OU] V. Ostrik, A. Utiralova, *A non-semisimple Witt class*,
+  arXiv:2602.10519, §5.5, Theorem 5.13, Corollary 5.14 and Remark 5.15.
