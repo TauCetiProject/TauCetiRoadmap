@@ -534,7 +534,6 @@ quasi-measure-preserving action whose operators are bounded on `L²(μ)` is real
 representation. -/
 theorem exists_multiplierRepresentation [MeasurableSpace X] {μ : Measure X} {α : G → X → ℂ}
     (hα : IsMultiplierCocycle α)
-    (hmeas : ∀ g : G, Measurable (fun x : X => g • x))
     (hquasi : ∀ g : G, QuasiMeasurePreserving (fun x : X => g • x) μ μ)
     (hMem : ∀ g (f : Lp ℂ 2 μ), MemLp (multiplierAction α g f) 2 μ)
     (hbound : ∀ g, ∃ C : ℝ, ∀ f : Lp ℂ 2 μ,
