@@ -4,8 +4,9 @@
 categories and the Yoneda lemma, tensors and cotensors, weighted limits and colimits, Kan extensions, and
 the category of small `V`-categories.
 
-It builds on Mathlib's enriched categories and on Tau Ceti's category of enriched categories and tensor
-product of enriched categories.
+It builds on Mathlib's enriched categories, on Tau Ceti's category of enriched categories and tensor
+product of enriched categories, and, for local presentability, on ModelCategoryTheory, Part
+AccessibleLimits.
 
 - **The 2-category of `V`-categories (Layer 1).** Natural transformations, underlying categories, tensor
   product and opposite, change of base, adjunctions and equivalences.
@@ -23,7 +24,8 @@ product of enriched categories.
 - A tensored and cotensored `V`-category is the same as a category with a closed action of `V` (§4.2).
 - For a tensored, cotensored `V`-category with small limits and colimits, restriction of diagrams along a
   `V`-functor has both `V`-adjoints, computed pointwise (§6.2).
-- The category of small `V`-categories is cocomplete, and locally presentable when `V` is (§7.2).
+- For `V` cocomplete with `⊗` cocontinuous in each variable, the category of small `V`-categories is
+  cocomplete, and it is locally presentable when `V` is moreover locally presentable (§7.2).
 
 ## How to read the build
 
@@ -41,11 +43,15 @@ Locators such as (Kelly, §3.7) refer to the editions listed under [References](
 Every statement to prove, define or construct carries a label `X.Y.Z` — its section, then its position
 within that section — and a single labeled statement, cited as `§4.2.1`, is one target.
 
-- **The base.** `V` is a monoidal category. Layer 1 needs `V` monoidal, braided for opposites and tensor
-  products; from Layer 2 on `V` is symmetric monoidal closed (Mathlib `SymmetricCategory`,
-  `MonoidalClosed`); from Layer 3 on `V` has the small limits used, and from Layer 4 on small colimits.
+- **The base.** `V` is a monoidal category, never assumed Cartesian. Layer 1 needs `V` monoidal only,
+  braided for tensor products and opposites and symmetric where §1.2.1 says so. Layer 7 needs `V`
+  monoidal with the colimit hypotheses each target states. Layers 2–6 and 8 take `V` symmetric monoidal
+  closed (Mathlib `SymmetricCategory`, `MonoidalClosed`), the setting of Kelly from §1.6 on, in which
+  `Cᵒᵖ`, `Cᵒᵖ ⊗ C` and the functor `V`-categories are formed; from Layer 3 on `V` has the small limits
+  used, and from Layer 4 on small colimits.
   Check: sets, simplicial sets, modules over a commutative ring and cochain complexes of such modules are
-  symmetric monoidal closed, complete and cocomplete; the last two are not Cartesian.
+  symmetric monoidal closed, complete and cocomplete; the last two are not Cartesian, and the last gives
+  differential graded categories.
 - **Order of composition.** Mathlib's `eComp : (X ⟶[V] Y) ⊗ (Y ⟶[V] Z) ⟶ (X ⟶[V] Z)` is diagrammatic, and all
   formulas follow it.
   Check: for `V` abelian groups and a one-object `V`-category with endomorphism group `R`, `eComp` sends
@@ -53,12 +59,19 @@ within that section — and a single labeled statement, cited as `§4.2.1`, is o
 - **Sizes.** A `V`-category has a type of objects in a universe `u` and hom objects in `V`; it is *small*
   when its objects form a small type relative to the limits `V` has. Functor `V`-categories `[C, D]` are
   formed for small `C`.
-- **`V`-natural transformations.** A `V`-natural transformation between `V`-functors is Mathlib's
-  `EnrichedNatTrans`, a family of maps `𝟙_ V ⟶ (F X ⟶[V] G X)` with the `V`-naturality square. It is not a
-  natural transformation of the underlying ordinary functors in general.
-  Check: for `V` cochain complexes, a `V`-natural transformation has components closed of degree 0 and
-  commuting with all morphisms of every degree up to the Koszul sign; a natural transformation of
-  underlying functors is only required to commute with closed degree 0 morphisms.
+- **`V`-natural transformations.** A `V`-natural transformation `F ⟶ G` between `V`-functors is a family of
+  maps `𝟙_ V ⟶ (F X ⟶[V] G X)` with the `V`-naturality square (Kelly, (1.7)), for `V` monoidal. In Lean it is
+  `CenterUnitGradedNatTrans V F G`, Mathlib's `GradedNatTrans` at the unit `𝟙_ (Center V)` of the Drinfeld
+  center, whose half-braiding is given by the unitors (§1.1.1). Mathlib's `EnrichedNatTrans F G` is a natural
+  transformation `F.forget ⟶ G.forget` of the underlying ordinary functors, and so are the morphisms of
+  Mathlib's category `EnrichedFunctor.category` and the 2-cells of Mathlib's bicategory structure on
+  `EnrichedCat V`; none of these is used for `V`-natural transformations.
+  Check: for `V` cochain complexes over a field `k`, a `V`-natural transformation has components closed of
+  degree 0 commuting with all morphisms of every degree, while a natural transformation of underlying
+  functors commutes only with the closed degree 0 morphisms. For `A = k[x]/(x²)` with `x` in degree 1 and
+  zero differential, `B = M₂(k) ⊗ A`, both one-object, and `F : A ⥤ B` sending `x` to `e₁₁ ⊗ x`, the
+  natural transformations `F.forget ⟶ F.forget` are all of `M₂(k)`, and the `V`-natural ones `F ⟶ F`
+  are the diagonal matrices.
 - **Tensors and cotensors.** `K ⊙ X` and `K ⋔ X` denote the tensor and the cotensor of an object `X` of a
   `V`-category by an object `K` of `V`: `(K ⊙ X ⟶[V] Y) ≅ (ihom K).obj (X ⟶[V] Y) ≅ (X ⟶[V] K ⋔ Y)`.
   Check: in `V` itself `K ⊙ X = K ⊗ X` and `K ⋔ X = (ihom K).obj X`; in simplicial sets `Δ[1] ⋔ X` is the
@@ -68,37 +81,51 @@ within that section — and a single labeled statement, cited as `§4.2.1`, is o
 
 ### 1.1 Functors and natural transformations
 
-**1.1.1.** Prove: `V`-natural transformations compose vertically and horizontally and form, with
-`V`-categories and `V`-functors, a strict 2-category; Mathlib's `EnrichedNatTrans`, `GradedNatTrans` at the
-unit of the center and Tau Ceti's `UnitGradedNatTrans` are in natural bijection, compatibly with
-composition. (Kelly, §1.2.)
+**1.1.1.** Define, for `V` monoidal, `CenterUnitGradedNatTrans V F G` as Mathlib's
+`GradedNatTrans (𝟙_ (Center V)) F G`, its identity with components `eId`, its vertical composite (Kelly,
+(1.8)) and its whiskerings by `V`-functors on either side (Kelly, (1.9)). Prove: these make `V`-categories,
+`V`-functors and `V`-natural transformations a strict 2-category, a `Bicategory.Strict` instance on a type
+synonym of Mathlib's `EnrichedCat V` with the same objects and 1-cells; for braided `V`,
+`CenterUnitGradedNatTrans V F G` and Tau Ceti's `UnitGradedNatTrans F G` have the same components and are in
+bijection, compatibly with `UnitGradedNatTrans.id` and `UnitGradedNatTrans.unitComp`. (Kelly, §1.2.)
 
-**1.1.2.** Prove: the underlying-category construction is a 2-functor to categories; a `V`-natural
-transformation has an underlying natural transformation, and this is injective when `𝟙_ V` is a separator.
-(Kelly, §1.3.)
+*Needs:* Mathlib `GradedNatTrans`, `Center`, `EnrichedCat`, `Bicategory.Strict`; Tau Ceti
+`UnitGradedNatTrans`.
 
-*Needs:* §1.1.1; Mathlib `ForgetEnrichment`.
+**1.1.2.** Prove: the underlying-category construction (`ForgetEnrichment` on objects,
+`EnrichedFunctor.forget` on 1-cells) is a 2-functor from the 2-category of §1.1.1 to categories; a `V`-natural
+transformation has an underlying natural transformation
+`CenterUnitGradedNatTrans.toEnrichedNatTrans : CenterUnitGradedNatTrans V F G → EnrichedNatTrans F G` with the
+same components, which for braided `V` agrees with Tau Ceti's `UnitGradedNatTrans.toOrdinary` under §1.1.1;
+this passage is injective, and bijective when `𝟙_ V` is a separator (Mathlib `IsSeparator`). (Kelly, §1.3.)
+
+*Needs:* §1.1.1; Mathlib `ForgetEnrichment`, `EnrichedFunctor.forget`, `EnrichedNatTrans`, `IsSeparator`;
+Tau Ceti `UnitGradedNatTrans.toOrdinary`.
 
 ### 1.2 Tensor product, opposite, change of base
 
-**1.2.1.** Prove, for braided `V`: the tensor product of `V`-categories is functorial in both variables and,
-for symmetric `V`, symmetric and associative up to isomorphism with unit the one-object `V`-category on
-`𝟙_ V`; the opposite is an involution compatible with it. (Kelly, §1.4.)
+**1.2.1.** Prove, for braided `V`: the tensor product of `V`-categories is functorial in both variables.
+Prove, for symmetric `V`: it is symmetric and associative up to isomorphism with unit the one-object
+`V`-category on `𝟙_ V`, and the opposite is an involution compatible with it. (Kelly, §1.4.)
 
 *Needs:* Tau Ceti `tensorEnrichedCategory`; Mathlib `Enriched/Opposite.lean`.
 
 **1.2.2.** Prove: change of base along a lax monoidal functor `V ⥤ W` is a 2-functor from `V`-categories to
 `W`-categories, compatible with composition of lax monoidal functors and with underlying categories; a
-monoidal adjunction induces a 2-adjunction. (Kelly, §1.10; HTT, Rem. A.1.4.3.)
+monoidal adjunction induces a 2-adjunction. (HTT, Rem. A.1.4.3, for the construction on `V`-categories;
+Kelly, Introduction and §1.3, for the underlying-category 2-functor, the case `W` sets; the rest is
+standard.)
 
 *Needs:* §1.1.1; Mathlib `TransportEnrichment`.
 
 ### 1.3 Adjunctions and equivalences
 
-**1.3.1.** Define `V`-adjunctions and `V`-equivalences as adjunctions and equivalences in the 2-category of
-§1.1.1, and `V`-fully faithful functors. Prove: a `V`-adjunction is the same as a family of isomorphisms
-`(F X ⟶[V] Y) ≅ (X ⟶[V] G Y)` that is `V`-natural in both variables; a `V`-functor is a `V`-equivalence
-exactly when it is `V`-fully faithful and essentially surjective on underlying categories. (Kelly, §1.11.)
+**1.3.1.** Define `V`-adjunctions and `V`-equivalences as adjunctions and equivalences (Mathlib
+`Bicategory.Adjunction`, `Bicategory.Equivalence`) in the strict 2-category of §1.1.1, and `V`-fully
+faithful functors (`IsEnrichedFullyFaithful`: `F.map X Y` is an isomorphism for all `X`, `Y`). Prove: the
+underlying functor of a `V`-fully faithful `V`-functor is fully faithful (Kelly, §1.3); a `V`-functor is a
+`V`-equivalence exactly when it is `V`-fully faithful and essentially surjective on underlying categories.
+(Kelly, §1.11.)
 
 *Needs:* §1.1.1, §1.1.2.
 
@@ -130,8 +157,10 @@ and prove their composition calculus with ordinary `V`-natural transformations. 
 
 **2.2.1.** Prove: for a `V`-functor `F : C ⥤ V` and an object `X`, `V`-natural transformations
 `C(X, −) ⟶ F` are in bijection with maps `𝟙_ V ⟶ F X`. Hence the representing object of a representable
-`V`-functor is unique up to unique isomorphism, and a `V`-functor `G : D ⥤ C` has a left `V`-adjoint exactly
-when each `C(X, G −)` is representable. (Kelly, §§1.9–1.11.)
+`V`-functor is unique up to unique isomorphism; a `V`-adjunction `L ⊣ R` between `L : C ⥤ D` and
+`R : D ⥤ C` is the same as a family of isomorphisms `(L X ⟶[V] Y) ≅ (X ⟶[V] R Y)` that is `V`-natural in
+both variables; and a `V`-functor `G : D ⥤ C` has a left `V`-adjoint exactly when each `C(X, G −)` is
+representable. (Kelly, §§1.9–1.11.)
 
 *Needs:* §2.1.1, §1.3.1.
 
@@ -153,9 +182,9 @@ interchange of ends with `(ihom K).obj`. (Kelly, §2.1.)
 
 **3.2.1.** Construct, for a small `V`-category `C` and a `V`-category `D`, the `V`-category `[C, D]` on a type
 synonym of `EnrichedFunctor V C D`, with hom objects the ends of `D(F X, G X)`. Prove: its underlying
-category is the category of `V`-functors and `V`-natural transformations; evaluation is a `V`-functor
-`[C, D] ⊗ C ⥤ D`; for `C` the free `V`-category on an ordinary small category `J`, `[C, D]` is `J ⥤ D` with
-Mathlib's `enrichedHom`. (Kelly, §2.2, §2.5.)
+category is the category of `V`-functors and `V`-natural transformations of §1.1.1; evaluation is a
+`V`-functor `[C, D] ⊗ C ⥤ D`; for `C` the free `V`-category on an ordinary small category `J`, `[C, D]` is
+`J ⥤ D` with Mathlib's `enrichedHom`. (Kelly, §2.2, §2.5.)
 
 *Needs:* §3.1.1, §1.1.1; Mathlib `Enriched/FunctorCategory.lean`.
 
@@ -208,7 +237,8 @@ unique up to isomorphism; the two constructions are inverse. (Hovey, Defs 4.1.6,
 `K ⊙ F X ⟶ F (K ⊙ X)`; an ordinary functor between underlying categories with such maps, compatible with the
 action, underlies a unique `V`-functor; a `V`-functor between tensored and cotensored `V`-categories whose
 underlying functor has a left adjoint has a left `V`-adjoint exactly when it preserves cotensors. (Kelly,
-§1.11, §3.7; HTT, Rems A.3.1.8, A.3.1.9 for simplicial sets.)
+§1.11, §3.7; HTT, §A.3.1, the discussion before Rem. A.3.1.9, where the comparison maps are constructed
+for the ordinary left adjoint of a `V`-functor.)
 
 *Needs:* §4.2.1.
 
@@ -308,16 +338,21 @@ Layers 1–5.
 
 **7.1.1.** Define `V`-graphs with a fixed or varying set of objects, the forgetful functor from small
 `V`-categories, and its left adjoint, the free `V`-category on a `V`-graph, for `V` with coproducts
-preserved by `⊗` in each variable. Prove: the forgetful functor is monadic. (Wolff; Kelly–Lack; HTT,
-§A.3.2.)
+preserved by `⊗` in each variable. Prove: the forgetful functor is monadic. (Muro, §2, (2.5), for a fixed
+set of objects; the varying case is standard.)
 
-*Needs:* Tau Ceti `EnrichedCat.category`.
+*Needs:* Tau Ceti `EnrichedCat.category` (at Tau Ceti `main` after the pinned revision `2fd255d`).
 
-**7.1.2.** Prove: `V`-categories with object set `S` are the monoids in the monoidal category of
-`S × S`-indexed families of objects of `V` under matrix multiplication; the functor from small
-`V`-categories to sets sending a category to its objects is a bifibration, with cartesian lifts the
-pullbacks of hom objects and cocartesian lifts along a map of sets `S ⟶ S'` computed by free constructions.
-(Muro, §2, §3; Dwyer–Kan, §7 for simplicial sets.)
+**7.1.2.** Prove, for `V` with small coproducts preserved by `⊗` in each variable: `V`-categories with
+object set `S` are the monoids in the monoidal category of `S × S`-indexed families of objects of `V`
+under matrix multiplication, and the functor from small `V`-categories to sets sending a category to its
+objects is a fibration, with cartesian lifts the pullbacks of hom objects. Prove, for `V` cocomplete with
+`⊗` cocontinuous in each variable: each fiber, the category of `V`-categories with object set `S`, is
+cocomplete, with reflexive coequalizers computed on hom objects, because the free monoid exists and the
+monad it defines preserves reflexive coequalizers; reindexing `f^*` along a map of sets `f : S ⟶ S'`
+therefore has a left adjoint `f_!` by the adjoint lifting theorem, and the functor to sets is a
+bifibration with cocartesian lifts `C ⟶ f_! C`. (Muro, §2 and Prop. 2.6, for `V` closed symmetric
+monoidal; Dwyer–Kan, §7 for simplicial sets.)
 
 *Needs:* §7.1.1; Mathlib `Mon`.
 
@@ -325,17 +360,24 @@ pullbacks of hom objects and cocartesian lifts along a map of sets `S ⟶ S'` co
 
 **7.2.1.** Prove: for `V` cocomplete with `⊗` cocontinuous in each variable, the category of small
 `V`-categories is cocomplete; coproducts are disjoint unions; filtered colimits are computed on objects
-and on hom objects when `⊗` preserves filtered colimits. (Kelly–Lack; Wolff.)
+and on hom objects. (Muro, §2, for `V` closed symmetric monoidal.)
 
-*Needs:* §7.1.1.
+*Proof route.* A colimit is computed in the fiber of §7.1.2 over the colimit of the sets of objects, after
+pushing each `V`-category of the diagram forward by the cocartesian lifts of §7.1.2; the fibers are
+cocomplete by §7.1.2.
 
-**7.2.2.** Prove: if `V` is locally presentable and closed, the category of small `V`-categories is locally
-presentable. (Kelly–Lack.)
+*Needs:* §7.1.1, §7.1.2.
+
+**7.2.2.** Prove: if `V` is locally presentable with `⊗` cocontinuous in each variable (equivalently,
+locally presentable and biclosed), the category of small `V`-categories is locally presentable.
+(Kelly–Lack, Thm 4.5.)
 
 *Needs:* §7.2.1, §7.1.2; ModelCategoryTheory, Part AccessibleLimits §5.2.2.
 
-**7.2.3.** Define, for an object `K` of `V`, the `V`-category `[1]_K` with objects `0`, `1`, hom objects
-`𝟙_ V`, `K`, the initial object and `𝟙_ V`, and `[0]_V`. Prove: a pushout of a `V`-category `C` along
+**7.2.3.** Define, for `V` with an initial object preserved by `⊗` in each variable and an object `K` of
+`V`, the `V`-category `[1]_K` with objects `0`, `1`, hom objects `𝟙_ V`, `K`, the initial object and
+`𝟙_ V`, and the one-object `V`-category `[0]_V` with endomorphism object `𝟙_ V`. Prove, for `V`
+cocomplete with `⊗` cocontinuous in each variable: a pushout of a `V`-category `C` along
 `[1]_K ⟶ [1]_L` induced by `K ⟶ L` has the objects of `C`, and each of its hom objects is a sequential
 colimit of pushouts of maps built from `K ⟶ L` and hom objects of `C` by tensor products. (HTT, §A.3.2,
 proof of Prop. A.3.2.4; Muro, §5.)
@@ -348,19 +390,21 @@ proof of Prop. A.3.2.4; Muro, §5.)
   presentable and that adjoining a morphism to a category produces words alternating new and old
   morphisms.
 - For `V` abelian groups, `K = 0`, `L = ℤ` and `C` the one-object category on a ring `R` with both objects
-  of `[1]_K` sent to its object, the pushout of §7.2.3 is the ring `R⟨x⟩` of non-commutative polynomials,
-  filtered by the degree in `x`.
+  of `[1]_K` sent to its object, the pushout of §7.2.3 is the free product `R ∗ ℤ[x]` of rings, whose
+  elements are sums of words `r₀ x r₁ ⋯ x rₙ`, filtered by the number of letters `x`; for `R = ℤ[t]` it is
+  `ℤ⟨t, x⟩`, not `ℤ[t, x]`.
 
 ### Dependencies
 
-Layers 1, 4.
+Tau Ceti `EnrichedCat.category` (at Tau Ceti `main` after the pinned revision `2fd255d`);
+ModelCategoryTheory, Part AccessibleLimits (§7.2.2).
 
 ## Layer 8: Instances
 
 ### 8.1 Comparisons with existing notions
 
-**8.1.1.** Prove: for `V` sets, `[C, D]`, tensors, cotensors, weighted limits and Kan extensions are the
-ordinary functor categories, copowers, powers, weighted limits and Kan extensions of Mathlib.
+**8.1.1.** Prove: for `V` sets, `[C, D]`, tensors, cotensors and Kan extensions are the ordinary functor
+categories, copowers, powers and Kan extensions of Mathlib (weighted limits are §5.2.3).
 
 **8.1.2.** Prove: for `V` simplicial sets, `SSet` and `SimplicialObject D`, for `D` with the needed limits and
 colimits, are tensored and cotensored over simplicial sets, compatibly with Mathlib's `SimplicialCategory`
@@ -371,16 +415,22 @@ instances.
 **8.1.3.** Prove: for `V` modules over a commutative ring `R`, `V`-categories with their underlying
 categories are Mathlib's `Linear R` categories, and `V`-functors are `R`-linear functors.
 
-**8.1.4.** Prove: for `V` cochain complexes of modules over a commutative ring, `V`-categories are Tau Ceti's
-`DGCategory`, the `V`-category `[C, D]` is its differential graded category of differential graded functors,
-and §3.3.1 is `TauCeti.dgYoneda`.
+**8.1.4.** For `V` cochain complexes of modules over a commutative ring `R`, a `V`-category structure is by
+definition Tau Ceti's `DGCategory R`. Prove: the `V`-category `[C, D]` is isomorphic to Tau Ceti's
+differential graded category on `DGFunctor R C D`, and §3.3.1 specializes to `TauCeti.dgYoneda`.
 
 *Needs:* §3.2.1, §3.3.1; Tau Ceti `DGCategory`.
 
-**8.1.5.** Prove: the tensors and cotensors of pointed simplicial sets and of symmetric spectra constructed
-in Tau Ceti are tensors and cotensors in the sense of §4.1.1.
+**8.1.5.** Prove: pointed simplicial sets, with the action of simplicial sets by Tau Ceti's
+`TauCeti.PointedSSet.simplicialTensor` and its adjoints (`simplicialTensorHomEquiv`,
+`homSimplicialCotensorEquiv`), are by §4.2.1 a tensored and cotensored `V`-category for `V` simplicial
+sets, with cotensors `simplicialCotensor`. Construct the cotensor of a symmetric spectrum by a pointed
+simplicial set, levelwise the pointed mapping space, and prove: symmetric spectra, with the action of
+pointed simplicial sets by `TauCeti.SymmetricSpectrum.levelSmash` and its right adjoint `mappingSpace`
+(`levelSmashMappingSpaceAdjunction`), are by §4.2.1 a tensored and cotensored `V`-category for `V`
+pointed simplicial sets, with hom objects `mappingSpace`.
 
-*Needs:* §4.1.1.
+*Needs:* §4.2.1.
 
 ### Dependencies
 
@@ -388,17 +438,24 @@ Layers 1–6.
 
 ## Downstream consumers
 
-ModelCategoryTheory, Part MonoidalModelCategories uses Layers 1–6; Part EnrichedHomotopyTheory uses Layers
-3, 6 and 7; Part BousfieldLocalization uses Layers 4 and 6.
+ModelCategoryTheory, Part MonoidalModelCategories uses §1.3.1, §2.2.1, §4.2.1 and §4.2.2; Part
+EnrichedHomotopyTheory uses §1.2.2, §3.2.1, §4.2.3, §6.2.1, §7.1.1, §7.1.2 and §7.2.1–§7.2.3; Part
+BousfieldLocalization uses §4.2.1, §4.2.2 and §6.2.2.
 
 ## Scope and ownership
 
 Already in the library, cited and not planned: Mathlib's `EnrichedCategory`, `EnrichedFunctor`,
-`GradedNatTrans`, `EnrichedNatTrans`, `TransportEnrichment`, `ForgetEnrichment`, `EnrichedOrdinaryCategory`
-with `eHomFunctor`, the opposite `V`-category for braided `V`, the bicategory `EnrichedCat`, the enriched hom
-of ordinary functors into an enriched ordinary category, conical limits, `MonoidalClosed.enrichedCategorySelf`,
-`SimplicialCategory`, `Linear`, monoidal actions; Tau Ceti's `EnrichedCat.category`, unit-graded natural
-transformations, `tensorEnrichedCategory`, and its library of differential graded categories.
+`GradedNatTrans`, the Drinfeld center, `TransportEnrichment`, `ForgetEnrichment`, `EnrichedOrdinaryCategory`
+with `eHomFunctor`, the opposite `V`-category for braided `V`, the type `EnrichedCat V` of `V`-categories,
+the enriched hom of ordinary functors into an enriched ordinary category, conical limits,
+`MonoidalClosed.enrichedCategorySelf`, `SimplicialCategory`, `Linear`, monoidal actions, bicategorical
+adjunctions and equivalences; Tau Ceti's unit-graded natural transformations for braided `V`,
+`tensorEnrichedCategory`, its tensors of pointed simplicial sets and of symmetric spectra, its library of
+differential graded categories, and, at Tau Ceti `main` after the pinned revision `2fd255d`, its category
+`EnrichedCat.category` of `V`-categories and `V`-functors.
+Mathlib's `EnrichedNatTrans`, its category `EnrichedFunctor.category` and its bicategory structure on
+`EnrichedCat V` have the natural transformations of underlying functors as morphisms and 2-cells; the
+`V`-natural transformations and their strict 2-category are built here (§1.1.1).
 
 Not in this roadmap: model structures on enriched categories and on enriched diagram categories
 (ModelCategoryTheory, Parts MonoidalModelCategories and EnrichedHomotopyTheory); the theory specific to
@@ -410,11 +467,15 @@ enriched bicategories.
 ### From Mathlib
 
 - `CategoryTheory/Enriched/Basic.lean`: `EnrichedCategory`, `eId`, `eComp`, `EnrichedFunctor`,
-  `EnrichedFunctor.comp`, `GradedNatTrans`, `EnrichedNatTrans`, `TransportEnrichment`, `ForgetEnrichment`,
+  `EnrichedFunctor.comp`, `EnrichedFunctor.forget`, `GradedNatTrans`, `EnrichedNatTrans`,
+  `EnrichedFunctor.category`, `TransportEnrichment`, `ForgetEnrichment`,
   `enrichedCategoryTypeEquivCategory`. `Enriched/Ordinary/Basic.lean`: `EnrichedOrdinaryCategory`,
   `eHomEquiv`, `eHomFunctor`. `Enriched/Opposite.lean`. `Enriched/EnrichedCat.lean`: `EnrichedCat`.
   `Enriched/FunctorCategory.lean`: `enrichedHom`, `functorEnrichedHom`.
   `Enriched/Limits/HasConicalLimits.lean`: `HasConicalLimit`, `HasConicalLimitsOfShape`.
+- `CategoryTheory/Monoidal/Center.lean`: `Center`. `CategoryTheory/Bicategory/Strict/Basic.lean`:
+  `Bicategory.Strict`. `CategoryTheory/Bicategory/Adjunction/Basic.lean`: `Bicategory.Adjunction`,
+  `Bicategory.Equivalence`. `CategoryTheory/Generator/Basic.lean`: `IsSeparator`.
 - `CategoryTheory/Monoidal/Closed/`: `MonoidalClosed`, `ihom`, `MonoidalClosed.enrichedCategorySelf`.
   `CategoryTheory/Monoidal/Action/`: `MonoidalLeftAction`. `CategoryTheory/Monoidal/Mon.lean`: `MonObj`,
   `Mon`.
@@ -426,33 +487,38 @@ enriched bicategories.
 
 ### From Tau Ceti
 
-- `TauCeti/CategoryTheory/Enriched/EnrichedCat.lean`: `CategoryTheory.EnrichedCat.category`.
-- `TauCeti/CategoryTheory/Enriched/NaturalTransformation.lean`: `TauCeti.UnitGradedNatTrans`, its identity
-  and composition.
+- At Tau Ceti `main` after the pinned revision `2fd255d`:
+  `TauCeti/CategoryTheory/Enriched/EnrichedCat.lean`: `CategoryTheory.EnrichedCat.category`, from
+  `CategoryTheory.EnrichedCat.bicategory.strict`.
+- `TauCeti/CategoryTheory/Enriched/NaturalTransformation.lean`: `TauCeti.UnitGradedNatTrans`,
+  `UnitGradedNatTrans.id`, `UnitGradedNatTrans.unitComp`, `UnitGradedNatTrans.toOrdinary`.
 - `TauCeti/CategoryTheory/Enriched/TensorProduct.lean`: `TauCeti.tensorEnrichedCategory`.
-- `TauCeti/CategoryTheory/DG/`: `TauCeti.DGCategory`, the differential graded category of differential
-  graded functors, `TauCeti.dgYoneda`; used in Layer 8 only.
+- `TauCeti/CategoryTheory/DG/`: `TauCeti.DGCategory`, `TauCeti.DGFunctor` with its `DGCategory` instance
+  (`DG/Functor/Category.lean`), `TauCeti.dgYoneda`; used in Layer 8 only.
+- `TauCeti/AlgebraicTopology/SimplicialSet/Pointed/Tensor.lean`: `TauCeti.PointedSSet.simplicialTensor`,
+  `simplicialCotensor`, `simplicialTensorHomEquiv`, `homSimplicialCotensorEquiv`.
+  `TauCeti/AlgebraicTopology/Spectra/MappingSpace.lean`: `TauCeti.SymmetricSpectrum.levelSmash`,
+  `mappingSpace`, `levelSmashMappingSpaceAdjunction`. Used in §8.1.5 only.
 
-### From TauCetiRoadmap
+### From TauCetiRoadmap.ModelCategoryTheory
 
-None. §7.2.2 uses ModelCategoryTheory, Part AccessibleLimits §5.2.2.
+Part AccessibleLimits §5.2.2 (accessibility of categories of algebras), for §7.2.2.
 
 ## References
 
 - **Kelly.** G. M. Kelly, *Basic Concepts of Enriched Category Theory*, Reprints in Theory and Applications
-  of Categories 10 (2005), [TAC reprint](http://www.tac.mta.ca/tac/reprints/articles/10/tr10.pdf). §§1.2–1.11,
-  §§2.1–2.5, §§3.1–3.4, §3.7, §3.8, §3.10, §§4.1–4.4. Cited by section.
+  of Categories 10 (2005), [TAC reprint](http://www.tac.mta.ca/tac/reprints/articles/10/tr10.pdf).
+  Introduction, §§1.2–1.11 with (1.7)–(1.9), §§2.1–2.5, §§3.1–3.4, §3.7, §3.8, §3.10, §§4.1–4.4. Cited by
+  section and equation number.
 - **Hovey.** Mark Hovey, *Model Categories*, Mathematical Surveys and Monographs 63, American Mathematical
   Society, 1999. Defs 4.1.6, 4.1.12, 4.1.13.
 - **Kelly–Lack.** G. M. Kelly and Stephen Lack, *V-Cat is locally presentable or locally bounded if V is so*,
   Theory Appl. Categ. 8 (2001), 555–575,
-  [journal copy](http://www.tac.mta.ca/tac/volumes/8/n23/8-23abs.html). Cited by locator only.
-- **Wolff.** Harvey Wolff, *V-cat and V-graph*, J. Pure Appl. Algebra 4 (1974), 123–135. Cited by locator
-  only.
+  [journal copy](http://www.tac.mta.ca/tac/volumes/8/n23/8-23abs.html). Thm 4.5.
 - **Muro.** Fernando Muro, *Dwyer–Kan homotopy theory of enriched categories*, J. Topol. 8 (2015), 377–413,
-  [arXiv:1201.1575](https://arxiv.org/abs/1201.1575). §2, §3, §5.
+  [arXiv:1201.1575](https://arxiv.org/abs/1201.1575). §2 with (2.5) and Prop. 2.6, §3, §5.
 - **Dwyer–Kan.** W. G. Dwyer and D. M. Kan, *Simplicial localizations of categories*, J. Pure Appl. Algebra
   17 (1980), 267–284. §7; cited by locator only.
 - **HTT.** Jacob Lurie, *Higher Topos Theory*, author's PDF, version of 9 April 2017,
   [math.ias.edu/~lurie/papers/HTT.pdf](https://www.math.ias.edu/~lurie/papers/HTT.pdf). Rem. A.1.4.3, §A.1.4,
-  Rems A.3.1.8, A.3.1.9, §A.3.2.
+  §A.3.1 (the discussion before Rem. A.3.1.9), §A.3.2.
