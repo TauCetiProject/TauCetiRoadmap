@@ -4,7 +4,8 @@
 with a compatible action of them, and the model structures on monoids, modules and commutative monoids.
 
 It builds on Part ModelCategories, on the roadmap EnrichedCategories, and for simplicial model categories
-on Parts KanQuillen and ReedyCategories.
+on Parts KanQuillen and ReedyCategories. GeneralizedCohomology §G2.11 plans the simplicial-set cases of §5.1.1
+and §3.3.2 for its own Kan–Quillen structure; "Scope and ownership" says how the two relate.
 
 - **Quillen bifunctors (Layer 1).** Quillen adjunctions of two variables and their derived functors.
 - **Monoidal model categories (Layer 2).** The pushout-product and unit axioms; the monoidal homotopy
@@ -63,7 +64,8 @@ MonoidalModelCategories §4.3.1` elsewhere, is one target.
   cofibrations is a cofibration, trivial if one of the two is, and `F(∅, Y)`, `F(X, ∅)` are initial. Every
   bifunctor of this roadmap required to be a left Quillen bifunctor is a left adjoint in each variable, so
   it preserves small colimits in each variable, as HTT, Def. A.3.1.1 (b) asks. In `Suggested.lean`,
-  `IsLeftQuillenBifunctor`.
+  `IsLeftQuillenBifunctor`, and `IsLeftQuillenBifunctor.cofibration_map`: the partial functor at a cofibrant
+  object preserves cofibrations.
 - **Closedness.** A monoidal category is closed here when both `X ⊗ −` and `− ⊗ X` have right adjoints; for a
   symmetric monoidal category this is Mathlib's `MonoidalClosed`.
 - **Monoidal model category.** Hovey's: a closed monoidal category with a model structure such that `⊗` is a
@@ -144,13 +146,15 @@ Parts WeakFactorizationSystems, ModelCategories.
 with `IsCofibrant (𝟙_ V)` as a separate class. Prove: the unit axiom follows from a cofibrant unit and does
 not depend on the cofibrant replacement; it is equivalent to: `X ⟶ Hom(Q𝟙, X)` is a weak equivalence for
 fibrant `X`, for each of the two right adjoints `Hom(Q𝟙, −)` of `Q𝟙 ⊗ −` and `− ⊗ Q𝟙`. (Hovey, Def. 4.2.6,
-Lemma 4.2.7; HTT, Def. A.3.1.2, Rem. A.3.1.3.)
+Lemma 4.2.7; Hovey 1998, the paragraph after Def. 1.2, for the equivalence; HTT, Def. A.3.1.2,
+Rem. A.3.1.3.)
 
 *Needs:* §1.1.1.
 
 **2.1.2.** Prove: in a monoidal model category the cofibrant objects are closed under `⊗`, and `X ⊗ −`,
 `− ⊗ X` preserve weak equivalences between cofibrant objects for cofibrant `X`; if the unit is cofibrant the
-cofibrant objects form a monoidal subcategory. (Higher Algebra, Ex. 4.1.7.6.)
+cofibrant objects form a monoidal subcategory. (Higher Algebra, Ex. 4.1.7.6.) In `Suggested.lean`, the
+first assertion is `isCofibrant_tensor`.
 
 *Needs:* §2.1.1; Part ModelCategories §1.1.1, §2.4.1.
 
@@ -178,7 +182,9 @@ holds in every closed monoidal category with pushouts and an initial object. (Hi
 **2.3.1.** Prove: the homotopy category of a monoidal model category is closed monoidal, symmetric when `V`
 is, with tensor product the left derived bifunctor of `⊗`, internal homs the right derived functors of the
 internal homs, and unit the image of the unit; the localization functor is lax monoidal, and monoidal on
-cofibrant objects. (Hovey, Thm 4.3.2.)
+cofibrant objects. (Hovey, Thm 4.3.2.) In `Suggested.lean`, `hasLeftDerivedFunctor₂_tensor` (the derived
+bifunctor) and `exists_monoidalCategory_localization` (the closed monoidal structure, its tensor product and
+its unit).
 
 *Proof route.* Hovey's: associativity and unit constraints are derived from those of `V` on cofibrant
 objects; the unit axiom gives the unit isomorphisms.
@@ -240,7 +246,8 @@ category of `V`, by the left derived bifunctor of `⊙` and the right derived fu
 for `V` symmetric it is thereby tensored, cotensored and enriched over the homotopy category of `V`. For
 cofibrant `X` and fibrant `Y` the hom object `M(X, Y)` represents the derived hom, and maps from the unit to
 it in the homotopy category of `V` are the maps from `X` to `Y` in the homotopy category of `M`. (Hovey,
-Thm 4.3.4 (1); HTT, Rem. A.3.1.8 for simplicial sets.)
+Thm 4.3.4 (1); HTT, Rem. A.3.1.8 for simplicial sets.) In `Suggested.lean`, the derived bifunctor of `⊙`
+is `hasLeftDerivedFunctor₂_action`.
 
 *Needs:* §1.1.3, §2.3.1, §3.1.1; EnrichedCategories §4.2.1.
 
@@ -255,19 +262,28 @@ its *Needs:*: one direction is K. Brown's lemma, the other the Yoneda lemma in t
 
 **3.3.1.** Define a `V`-Quillen adjunction: a Quillen adjunction between `V`-model categories whose left
 adjoint is a module functor for the actions (Mathlib's `Functor.LeftLinear`). (Hovey, text after
-Def. 4.2.18.) Prove: for symmetric `V` these are the Quillen adjunctions that are `V`-adjunctions of the
-associated `V`-categories; a Quillen adjunction whose right adjoint is a `V`-functor is a `V`-Quillen
-adjunction exactly when the comparison maps `K ⊙ F X ⟶ F(K ⊙ X)` are isomorphisms. (HTT, §A.3.1, the
-paragraph after Rem. A.3.1.8, for the "if" direction; the converse is EnrichedCategories §4.2.2.)
+Def. 4.2.18.) For a Quillen adjunction `F ⊣ G` whose right adjoint is a `V`-functor, the *comparison maps*
+`F(K ⊙ X) ⟶ K ⊙ F X` are adjoint to `K ⊙ X ⟶ K ⊙ G F X ⟶ G(K ⊙ F X)`, the unit followed by the map that the
+enrichment of `G` provides (EnrichedCategories §4.2.2). Prove: for symmetric `V` the `V`-Quillen adjunctions
+are the Quillen adjunctions that are `V`-adjunctions of the associated `V`-categories; a Quillen adjunction
+whose right adjoint is a `V`-functor is a `V`-Quillen adjunction exactly when its comparison maps are
+isomorphisms. (HTT, §A.3.1, the paragraph after Rem. A.3.1.8, for the "if" direction, where the comparison
+maps are written in the direction `K ⊙ F X ⟶ F(K ⊙ X)`; the converse is EnrichedCategories §4.2.2.)
 
 *Needs:* §3.1.1; EnrichedCategories §1.3.1, §2.2.1, §4.2.1, §4.2.2; Mathlib `Functor.LeftLinear`.
 
 **3.3.2.** Prove: for symmetric `V` and a Quillen adjunction `F ⊣ G` between `V`-model categories with `G` a
-`V`-functor and comparison maps `K ⊙ F X ⟶ F(K ⊙ X)` weak equivalences for cofibrant `K` and `X`, the
-adjunction is a Quillen equivalence exactly when the induced functor between homotopy categories, enriched
-over the homotopy category of `V`, is an equivalence of enriched categories. (A variant of HTT,
-Prop. A.3.1.10, which assumes every object of the source cofibrant and compares the enriched categories of
-fibrant-cofibrant objects; the form here, on homotopy categories, follows the same argument.)
+`V`-functor and comparison maps `F(K ⊙ X) ⟶ K ⊙ F X` (§3.3.1) weak equivalences for cofibrant `K` and `X`,
+the adjunction is a Quillen equivalence exactly when the induced functor between homotopy categories,
+enriched over the homotopy category of `V` (§3.2.1), is an equivalence of enriched categories. (A variant of
+HTT, Prop. A.3.1.10, which assumes every object of the source cofibrant and compares the enriched
+categories of fibrant-cofibrant objects; the form here, on homotopy categories, follows the same argument.)
+For `V` simplicial sets and every object of the source cofibrant, the comparison maps are weak equivalences
+(HTT, Rem. A.3.1.9, for its maps `S ⊗ F X ⟶ F(S ⊗ X)`; the same induction on `K` applies to the maps of
+§3.3.1), `G` sends fibrant-cofibrant objects to fibrant-cofibrant objects, and an equivalence of
+the enriched homotopy categories is a Dwyer–Kan equivalence between the simplicial categories of
+fibrant-cofibrant objects; this case is the enriched Quillen-equivalence criterion of GeneralizedCohomology
+§G2.11.
 
 *Needs:* §3.2.1, §3.3.1; Part ModelCategories §2.2.1.
 
@@ -300,7 +316,7 @@ trivial cofibration and `X` an arbitrary object, is a weak equivalence. Prove: i
 cofibrant; for cofibrantly generated `V` with generating trivial cofibrations `J` it holds as soon as every
 map of the class generated in the same way by the maps `X ⊗ j` and `j ⊗ X` with `j` in `J` is a weak
 equivalence. (Schwede–Shipley, Def. 3.3, Lemma 3.5 (2); Higher Algebra, Def. 4.1.8.1, Rem. 4.1.8.2.) In
-`Suggested.lean`, `MonoidAxiom`.
+`Suggested.lean`, `MonoidAxiom`, whose generating maps `X ⊗ f` and `f ⊗ X` are `tensorTrivialCofibrations`.
 
 *Proof route.* Each `X ⊗ −` preserves colimits, so it sends the retracts of transfinite composites of
 pushouts of coproducts of maps of `J`, which are the trivial cofibrations, into the class generated by the
@@ -328,7 +344,9 @@ cofibrant its cofibrations are cofibrations of `V`. (Hovey 1998, Thm 2.1, Cor. 2
 Thm 4.1 (1).) Let moreover `V` be symmetric and `A` commutative. If `V` satisfies the monoid axiom, `⊗_A`
 satisfies the pushout-product axiom and the monoid axiom (Schwede–Shipley, Thm 4.1 (2)). If `A` is cofibrant
 in `V`, or `V` satisfies the monoid axiom and has a cofibrant unit, `A`-modules form a symmetric monoidal
-model category under `⊗_A`. (Hovey 1998, Prop. 2.8.)
+model category under `⊗_A`. (Hovey 1998, Prop. 2.8.) In `Suggested.lean`, the first assertion is
+`exists_modelCategory_mod`, with combinatorial model categories (Part ModelCategories §4.1.1) as
+`IsCombinatorialModel`.
 
 *Proof route.* Right induction along the forgetful functor, whose left adjoint is `A ⊗ −`; acyclicity is the
 monoid axiom, or the pushout-product axiom when `A` is cofibrant. The pushout-product axiom for `⊗_A` is
@@ -350,12 +368,20 @@ forgetful functor preserves colimits. (Higher Algebra, Rem. 4.3.3.16.)
 
 *Needs:* Part ModelCategories §5.1.3; Part AccessibleLimits §5.2.2.
 
-**4.2.4.** Prove: for an accessible `V`-model category `M` that is closed monoidal, with cofibrant unit of
-`V`, and a monoid `A` of `M` such that every right `A`-module receives a weak equivalence from a module
-whose underlying object is cofibrant, the category of right `A`-modules has the model structure
-left-induced from `M`. (HKRS, Thm 2.2.3.)
+**4.2.4.** Prove: let `V` be a monoidal model category with cofibrant unit and `M` an accessible `V`-model
+category that is closed monoidal, with natural isomorphisms `K ⊙ (X ⊗ Y) ≅ (K ⊙ X) ⊗ Y` compatible with the
+associators and unitors of `⊙` and `⊗`, as when `V = M` or when `V` acts through a strong monoidal left adjoint
+`L : V ⥤ M` by `K ⊙ X = L K ⊗ X`. For a monoid `A` of `M` such that every right `A`-module receives a weak
+equivalence from a module whose underlying object is cofibrant, the category of right `A`-modules has the
+model structure left-induced from `M`. (HKRS, Thm 2.2.3, whose proof uses this compatibility.)
 
-*Needs:* §3.1.1; Part ModelCategories §5.2.1; Part AccessibleLimits §5.2.2.
+*Proof route.* HKRS's: by the compatibility, `K ⊙ N` is a right `A`-module for a right `A`-module `N`. For a
+cylinder `𝟙 ⊔ 𝟙 ⟶ Cyl(𝟙) ⟶ 𝟙` of the unit in `V`, a cofibration followed by a weak equivalence between
+cofibrant objects, and `N` with cofibrant underlying object, `N ⊔ N ⟶ Cyl(𝟙) ⊙ N ⟶ N` is a cylinder of `N`
+in right `A`-modules: the first map is a cofibration of `M` by the pushout-product axiom, the second a weak
+equivalence by K. Brown's lemma. Conclude by the cylinder criterion of Part ModelCategories §5.2.1.
+
+*Needs:* §3.1.1; Part ModelCategories §1.1.1, §5.2.1; Part AccessibleLimits §5.2.2.
 
 ### 4.3 Monoids
 
@@ -371,6 +397,9 @@ sequential composite whose `n`-th step is a pushout of a map obtained from the `
 `i` by tensoring with copies of `X`; apply §4.1.2 or the pushout-product axiom. When `X` is cofibrant and
 `i` a cofibration, each step is a cofibration of `V` by the pushout-product axiom, which gives the last
 assertion for the cell complexes of the free maps on generating cofibrations, and for their retracts.
+
+In `Suggested.lean`, `exists_modelCategory_mon_of_isCofibrant` and `exists_modelCategory_mon_of_monoidAxiom`
+state the model structure in the two cases.
 
 *Needs:* §4.1.1, §4.1.2, §2.2.1; Part ModelCategories §4.1.1, §5.1.3; Part AccessibleLimits §5.2.2.
 
@@ -393,10 +422,12 @@ Thm 4.3.)
 
 **4.4.1.** Prove: for `V` combinatorial monoidal with cofibrant unit such that every object is cofibrant, or
 `V` symmetric with the monoid axiom, left proper with cofibrations generated by cofibrations between
-cofibrant objects: for a small sifted category `J` (Mathlib's `IsSifted`) such that homotopy colimits over
-`J` in `V` commute with the derived tensor product in each pair of variables and constant diagrams have
-homotopy colimit their value, the forgetful functor from monoids to `V` preserves cocones exhibiting
-homotopy colimits over `J`. (Higher Algebra, Lemma 4.1.8.13, the model-categorical part of its proof.)
+cofibrant objects: for a small sifted category `J` (Mathlib's `IsSifted`) such that, for all diagrams
+`X, Y : J ⥤ V` with cofibrant values, the canonical map from the homotopy colimit of `j ↦ X(j) ⊗ Y(j)` to the
+derived tensor product of the homotopy colimits of `X` and `Y`, induced by the diagonal `J ⥤ J × J`, is an
+isomorphism in the homotopy category of `V`, and constant diagrams have homotopy colimit their value, the
+forgetful functor from monoids to `V` preserves cocones exhibiting homotopy colimits over `J`. (Higher
+Algebra, Lemma 4.1.8.13, the model-categorical part of its proof.)
 
 *Proof route.* Higher Algebra's: siftedness makes the forgetful functor preserve colimits over `J`; the
 diagrams whose colimit cocone exhibits a homotopy colimit and whose terms and colimit are cofibrant are
@@ -451,7 +482,11 @@ Layers 1–3; Parts ModelCategories, AccessibleLimits.
 **5.1.1.** Prove: simplicial sets with the Kan–Quillen structure and the product form a symmetric monoidal
 model category with cofibrant unit, in which every object is cofibrant, weak equivalences are stable under
 filtered colimits, and the monoid axiom holds. So the simplicial model categories of §3.1.1 are the
-`V`-model categories for `V` simplicial sets. (HTT, Ex. A.3.1.4; Hovey, Prop. 4.2.8.)
+`V`-model categories for `V` simplicial sets. (HTT, Ex. A.3.1.4; Hovey, Prop. 4.2.8.) In `Suggested.lean`,
+`isMonoidalModelCategory_sSet` and `isCofibrant_and_monoidAxiom_sSet`, for every model structure on simplicial
+sets with the monomorphisms as cofibrations and the Kan fibrations as fibrations. GeneralizedCohomology
+§G2.11 plans the monoidal model axiom and the stability under filtered colimits for its structure
+`kanQuillen_modelCategory`, which is such a model structure (see "Scope and ownership").
 
 *Needs:* §1.1.2, §4.1.1; Mathlib `SSet.anodyneExtensions_pushoutObjObjι`; Part KanQuillen §1.2.1, §1.2.2,
 §2.3.2, §3.3.2.
@@ -507,8 +542,9 @@ Projectively cofibrant objects are Reedy cofibrant, so for Reedy cofibrant `X` t
 §4.1.4, §4.2.1.
 
 **5.2.3.** Prove: the realization of a bisimplicial set, as a simplicial object in simplicial sets, is its
-diagonal, every bisimplicial set is Reedy cofibrant, and so the diagonal exhibits the homotopy colimit of a
-simplicial object in simplicial sets. (HTT, Exs A.2.9.21, A.2.9.31.)
+diagonal, every bisimplicial set is Reedy cofibrant, and so the map of §5.2.2 from the homotopy colimit of
+a simplicial object in simplicial sets to its diagonal is an isomorphism in the homotopy category. (HTT,
+Exs A.2.9.21, A.2.9.31.)
 
 *Needs:* §5.2.2; Part KanQuillen §1.4.3; Part ReedyCategories §4.2.3; Tau Ceti `SimplicialObject.diag`.
 
@@ -564,6 +600,27 @@ Already in the library, cited and not planned: Mathlib's pushout-product and pul
 with their lifting adjunction, adjunctions of two variables, `MonoidalClosed`, monoidal actions and
 linear functors, monoid, module and commutative monoid objects, left derived bifunctors, localized
 monoidal categories; Mathlib's pushout-product theorem for anodyne extensions.
+
+GeneralizedCohomology §G2.11 plans, for the Kan–Quillen structure `kanQuillen_modelCategory` of its §G2.1 and
+by proofs specific to that base, the properties of an excellent model category: combinatoriality,
+stability of monomorphisms under products, stability of weak equivalences under filtered colimits and the
+monoidal model axiom. It also plans the enriched Quillen-equivalence criterion for simplicial model
+categories over that base, for a Quillen adjunction whose right adjoint is a simplicial functor and whose
+source has every object cofibrant (HTT, Prop. A.3.1.10). §5.1.1 is the same monoidal model axiom and
+stability under filtered colimits, with the cofibrancy of every object and the monoid axiom, for the
+structure of Part KanQuillen §1.2.1, proved from Part KanQuillen's own results; the two structures are the
+same by Part KanQuillen §6.1.1, so one proof serves both, and the Lean statements of §5.1.1 apply to every
+model structure with these cofibrations and fibrations. This roadmap keeps §5.1.1 because Parts
+EnrichedHomotopyTheory and BousfieldLocalization use it for the structure of Part KanQuillen §1.2.1, whose
+construction does not go through geometric realization. Combinatoriality is Part KanQuillen §1.2.2. §3.3.2 is
+the criterion for a general symmetric `V`, on homotopy categories enriched over the homotopy category of `V`
+and with weak equivalences as comparison maps; for `V` simplicial sets and every object of the source
+cofibrant it is GeneralizedCohomology's criterion, as §3.3.2 says.
+
+GeneralizedCohomology §G2.4 proves the pushout-product and monoid axioms for its symmetric spectra and
+constructs the transferred model structures on its strict associative ring spectra and their modules, and
+owns those instances; §4.2.1 and §4.3.1 are these transfers for every combinatorial monoidal model category
+satisfying the hypotheses stated there.
 
 Not in this roadmap: enriched category theory itself (EnrichedCategories); model structures on categories
 of enriched categories and on enriched diagram categories (Part EnrichedHomotopyTheory). Model structures
@@ -628,7 +685,8 @@ cotensored `V`-categories as closed actions), §4.2.2 (comparison maps of `V`-fu
   Society, 1999. §4.1: Defs 4.1.6, 4.1.12; §4.2: Def. 4.2.1, Lemma 4.2.2, Rem. 4.2.3, Cor. 4.2.5, Def. 4.2.6,
   Lemma 4.2.7, Prop. 4.2.8, Def. 4.2.16, Def. 4.2.18, Prop. 4.2.19; §4.3: Prop. 4.3.1, Thms 4.3.2–4.3.4.
 - **Hovey 1998.** Mark Hovey, *Monoidal model categories*, preprint, 1998,
-  [arXiv:math/9803002](https://arxiv.org/abs/math/9803002). Thm 2.1, Cor. 2.2, Prop. 2.8, Thms 3.1, 3.3.
+  [arXiv:math/9803002](https://arxiv.org/abs/math/9803002). The paragraph after Def. 1.2; Thm 2.1, Cor. 2.2,
+  Prop. 2.8, Thms 3.1, 3.3.
 - **Schwede–Shipley.** Stefan Schwede and Brooke Shipley, *Algebras and modules in monoidal model
   categories*, Proc. London Math. Soc. 80 (2000), 491–511,
   [arXiv:math/9801082](https://arxiv.org/abs/math/9801082). Def. 3.3, Lemma 3.5, Thms 4.1, 4.3. Statement
@@ -643,7 +701,7 @@ cotensored `V`-categories as closed actions), §4.2.2 (comparison maps of `V`-fu
 - **HTT.** Jacob Lurie, *Higher Topos Theory*, author's PDF, version of 9 April 2017,
   [math.ias.edu/~lurie/papers/HTT.pdf](https://www.math.ias.edu/~lurie/papers/HTT.pdf). Defs A.3.1.1, A.3.1.2,
   Rem. A.3.1.3, Ex. A.3.1.4, Def. A.3.1.5, Rem. A.3.1.6, Prop. A.3.1.7, Rem. A.3.1.8 and the paragraph after
-  it, Prop. A.3.1.10; Exs A.2.9.21, A.2.9.28, A.2.9.29, A.2.9.31, Cor. A.2.9.30.
+  it, Rem. A.3.1.9, Prop. A.3.1.10; Exs A.2.9.21, A.2.9.28, A.2.9.29, A.2.9.31, Cor. A.2.9.30.
 - **HKRS.** Kathryn Hess, Magdalena Kędziorek, Emily Riehl and Brooke Shipley, *A necessary and sufficient
   condition for induced model structures*, J. Topol. 10 (2017), 324–369,
   [arXiv:1509.08154](https://arxiv.org/abs/1509.08154). Thm 2.2.3.

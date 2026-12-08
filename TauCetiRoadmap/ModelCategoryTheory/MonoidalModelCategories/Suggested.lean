@@ -256,10 +256,10 @@ HTT, Ex. A.3.1.4.) -/
 theorem isCofibrant_and_monoidAxiom_sSet (M : ModelCategory SSet.{u})
     (hcof : @cofibrations _ _ M.categoryWithCofibrations = MorphismProperty.monomorphisms SSet.{u})
     (hfib : @fibrations _ _ M.categoryWithFibrations = SSet.modelCategoryQuillen.J.rlp) :
-    letI := M
-    (∀ X : SSet.{u}, IsCofibrant X) ∧
-      (weakEquivalences SSet.{u}).IsStableUnderFilteredColimits.{u, u} ∧
-        MonoidAxiom.{u} SSet.{u} := by
+    (∀ X : SSet.{u}, @IsCofibrant SSet.{u} _ M.categoryWithCofibrations _ X) ∧
+      MorphismProperty.IsStableUnderFilteredColimits.{u, u}
+        (@weakEquivalences SSet.{u} _ M.categoryWithWeakEquivalences) ∧
+        @MonoidAxiom.{u} SSet.{u} _ M _ := by
   sorry
 
 end TauCetiRoadmap.ModelCategoryTheory.MonoidalModelCategories
