@@ -84,7 +84,7 @@ In the setting of 4.1 and with `0 < λ₁ < hT.eigenvalues i0` (every non-`i0` e
   - `MaxCurrentState/UncertaintyRatio.lean` (`uncertaintyRatio_eq_one_iff`)
   - `MaxCurrentState/LongChainMonotonicity.lean` (`uncertaintyRatioSqForm_strictMonoOn`)
   - `MaxCurrentState/LongChainLimit.lean` (`uncertaintyRatio_sq_eq_uncertaintyRatioSqForm` for `N ≥ 2` — external to this roadmap, identifying `C_N(d)` with the energy–position uncertainty ratio — `tendsto_uncertaintyRatio`, `one_lt_sqrt_pi_sq_div_three_sub_two`)
-- *Consumers:* `TightBindingAlphaModel` 1.1; downstream chain coherence constant (`coherenceConstant`, Layer 3) and transfer-matrix spectral-gap / correlation-decay bounds (`connected_bounds`, `connected_le_exp`, Layer 4).
+- *Consumers:* `TightBindingAlphaModel` 1.1.
 
 ## References
 
