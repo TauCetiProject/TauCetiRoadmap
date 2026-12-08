@@ -1,20 +1,23 @@
 module
 
 public import Mathlib
+public import TauCetiRoadmap.ModelCategoryTheory.AccessibleLimits.Suggested
 
 /-!
 # Weak factorization systems and the small object argument: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It suggests a form for
-accessible weak factorization systems and states the roadmap's headline theorems of Layers 2–4, each
-admitted with `sorry`.
+The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It suggests forms
+for accessible weak factorization systems, for the categories of cloven maps of a functorial
+factorization and for algebraic weak factorization systems, and states the roadmap's three headline
+theorems, each admitted with `sorry`. Coalgebras for a copointed endofunctor and algebras for a
+pointed endofunctor are those of Part AccessibleLimits.
 -/
 
 public section
 
 namespace TauCetiRoadmap.ModelCategoryTheory.WeakFactorizationSystems
 
-open CategoryTheory Limits MorphismProperty
+open CategoryTheory Limits MorphismProperty TauCetiRoadmap.ModelCategoryTheory.AccessibleLimits
 
 universe w v v' u u'
 
@@ -42,6 +45,42 @@ theorem isAccessibleWFS_of_isSmall [IsLocallyPresentable.{w} C] (I : MorphismPro
     [I.IsSmall.{w}] : IsAccessibleWFS.{w} I.rlp.llp I.rlp := by
   sorry
 
+section Cloven
+
+variable {L R : MorphismProperty C} (F : FunctorialFactorizationData L R)
+
+/-- The endofunctor `Lfun` of `Arrow C` sending `f` to the first map `i_f` of its factorization.
+(README §3.1.1.) -/
+def lFun : Arrow C ⥤ Arrow C where
+  obj f := Arrow.mk (F.i.app f)
+  map φ := Arrow.homMk φ.left (F.Z.map φ) (F.i.naturality φ)
+
+/-- The endofunctor `Rfun` of `Arrow C` sending `f` to the second map `p_f` of its factorization.
+(README §3.1.1.) -/
+def rFun : Arrow C ⥤ Arrow C where
+  obj f := Arrow.mk (F.p.app f)
+  map φ := Arrow.homMk (F.Z.map φ) φ.right (F.p.naturality φ)
+
+/-- The copoint `ε : Lfun ⟶ 𝟭`, with components `(𝟙, p_f)`. (README §3.1.1.) -/
+def copoint : lFun F ⟶ 𝟭 (Arrow C) where
+  app f := Arrow.homMk (𝟙 f.left) (F.p.app f) (by simp [lFun])
+  naturality := sorry
+
+/-- The point `η : 𝟭 ⟶ Rfun`, with components `(i_f, 𝟙)`. (README §3.1.1.) -/
+def point : 𝟭 (Arrow C) ⟶ rFun F where
+  app f := Arrow.homMk (F.i.app f) (𝟙 f.right) (by simp [rFun])
+  naturality := sorry
+
+/-- The category `Clov(L)` of cloven left maps: coalgebras for the copointed endofunctor
+`(Lfun, ε)`. (README §3.3.1.) -/
+abbrev ClovenLeftMap := CopointedEndofunctor.Coalgebra (lFun F) (copoint F)
+
+/-- The category `Clov(R)` of cloven right maps: algebras for the pointed endofunctor `(Rfun, η)`.
+(README §3.3.1.) -/
+abbrev ClovenRightMap := PointedEndofunctor.Algebra (rFun F) (point F)
+
+end Cloven
+
 /-! ## Layer 4: lifting along adjunctions -/
 
 variable {K : Type u'} [Category.{v'} K]
@@ -58,6 +97,56 @@ category. (README §4.2.3; GKR, Thm 2.6.) -/
 theorem isAccessibleWFS_rightLifted {L R : MorphismProperty C} (h : IsAccessibleWFS.{w} L R)
     [IsLocallyPresentable.{w} K] (U : K ⥤ C) [U.IsRightAdjoint] :
     IsAccessibleWFS.{w} (R.inverseImage U).llp (R.inverseImage U) := by
+  sorry
+
+/-! ## Layer 5: algebraic weak factorization systems -/
+
+/-- An algebraic weak factorization system whose functorial factorization realizes `(L, R)`: a
+comultiplication `δ` making `(Lfun, ε, δ)` a comonad, a multiplication `μ` making `(Rfun, η, μ)` a
+monad, and the canonical transformation `Δ : Rfun ⋙ Lfun ⟶ Lfun ⋙ Rfun`, whose components are the
+middle maps of `δ_f` and `μ_f`, a distributive law. When `(L, R)` is a weak factorization system it
+is the underlying weak factorization system of README §5.1.2. (README §5.1.1; GKR, Def. 3.2.) -/
+structure AlgebraicWFS (L R : MorphismProperty C) where
+  /-- The functorial factorization. -/
+  fact : FunctorialFactorizationData L R
+  /-- The comultiplication of the comonad `Lfun`. -/
+  δ : lFun fact ⟶ lFun fact ⋙ lFun fact
+  /-- The multiplication of the monad `Rfun`. -/
+  μ : rFun fact ⋙ rFun fact ⟶ rFun fact
+  left_counit (f : Arrow C) : δ.app f ≫ (copoint fact).app ((lFun fact).obj f) = 𝟙 _
+  right_counit (f : Arrow C) : δ.app f ≫ (lFun fact).map ((copoint fact).app f) = 𝟙 _
+  coassoc (f : Arrow C) :
+    δ.app f ≫ (lFun fact).map (δ.app f) = δ.app f ≫ δ.app ((lFun fact).obj f)
+  left_unit (f : Arrow C) : (point fact).app ((rFun fact).obj f) ≫ μ.app f = 𝟙 _
+  right_unit (f : Arrow C) : (rFun fact).map ((point fact).app f) ≫ μ.app f = 𝟙 _
+  assoc (f : Arrow C) :
+    (rFun fact).map (μ.app f) ≫ μ.app f = μ.app ((rFun fact).obj f) ≫ μ.app f
+  /-- The canonical transformation `Lfun (Rfun f) ⟶ Rfun (Lfun f)`, determined by `Δ_left` and
+  `Δ_right`. -/
+  Δ : rFun fact ⋙ lFun fact ⟶ lFun fact ⋙ rFun fact
+  Δ_left (f : Arrow C) : (Δ.app f).left = (δ.app f).right
+  Δ_right (f : Arrow C) : (Δ.app f).right = (μ.app f).left
+  Δ_point (f : Arrow C) :
+    (lFun fact).map ((point fact).app f) ≫ Δ.app f = (point fact).app ((lFun fact).obj f)
+  Δ_copoint (f : Arrow C) :
+    Δ.app f ≫ (rFun fact).map ((copoint fact).app f) = (copoint fact).app ((rFun fact).obj f)
+  Δ_μ (f : Arrow C) :
+    (lFun fact).map (μ.app f) ≫ Δ.app f =
+      Δ.app ((rFun fact).obj f) ≫ (rFun fact).map (Δ.app f) ≫ μ.app ((lFun fact).obj f)
+  Δ_δ (f : Arrow C) :
+    Δ.app f ≫ (rFun fact).map (δ.app f) =
+      δ.app ((rFun fact).obj f) ≫ (lFun fact).map (Δ.app f) ≫ Δ.app ((lFun fact).obj f)
+
+/-- An algebraic weak factorization system is accessible when `C` is locally presentable and its
+middle-object functor is accessible. (README §5.2.1; HKRS, Def. 3.1.3.) -/
+def AlgebraicWFS.IsAccessible {L R : MorphismProperty C} (A : AlgebraicWFS L R) : Prop :=
+  IsLocallyPresentable.{w} C ∧ A.fact.Z.IsAccessible.{w}
+
+/-- A weak factorization system is accessible exactly when it underlies an accessible algebraic weak
+factorization system. (README §5.2.3; GKR, Prop. 3.5; Rosický, Thm 4.3.) -/
+theorem isAccessibleWFS_iff_exists_algebraicWFS (L R : MorphismProperty C) :
+    IsAccessibleWFS.{w} L R ↔
+      IsWeakFactorizationSystem L R ∧ ∃ A : AlgebraicWFS L R, A.IsAccessible.{w} := by
   sorry
 
 end TauCetiRoadmap.ModelCategoryTheory.WeakFactorizationSystems

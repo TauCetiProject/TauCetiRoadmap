@@ -7,8 +7,8 @@ adjunction.
 It builds on Mathlib's lifting properties, weak factorization systems and small object argument, and on Part
 AccessibleLimits.
 
-- **Lifting classes (Layer 1).** The closure properties of lifting classes that Mathlib does not have, and
-  the two-variable calculus.
+- **Lifting classes (Layer 1).** Monotonicity of generated classes, lifting classes along adjunctions, weak
+  factorization systems on opposite, slice and product categories, and the two-variable calculus.
 - **The small object argument (Layer 2).** Every small set of maps in a locally presentable category admits
   the small object argument, and the factorization functor is accessible.
 - **Accessible weak factorization systems (Layer 3).** The definition, and the categories of cloven maps.
@@ -45,7 +45,11 @@ WeakFactorizationSystems §4.2.1` elsewhere, is one target.
 
 - **Lifting classes.** For a class `W` of maps, `W.llp` is the class of maps with the left lifting property
   against `W` and `W.rlp` the class with the right lifting property (Mathlib). The class *generated* by `I` is
-  `I.rlp.llp`; no separate notion of weakly saturated class is introduced.
+  `I.rlp.llp`; no separate notion of weakly saturated class is introduced. Its closure properties are
+  Mathlib's: `W.llp` is stable under small coproducts (`llp_isStableUnderCoproductsOfShape`), and
+  `I.rlp.llp` contains the coproducts, pushouts, transfinite composites and retracts of maps of `I`
+  (`coproducts_le_llp_rlp`, `pushouts_le_llp_rlp`, `transfiniteCompositions_le_llp_rlp`,
+  `retracts_le_llp_rlp`), with `I.rlp.llp.rlp = I.rlp` (`rlp_llp_rlp`).
   Check: in sets, for `I` the single map `∅ ⟶ ∗`, `I.rlp` is the class of surjections and `I.rlp.llp` the
   class of injections; for `I` the single map `∗ ⊔ ∗ ⟶ ∗`, `I.rlp` is the class of injections and
   `I.rlp.llp` the class of surjections.
@@ -76,14 +80,12 @@ WeakFactorizationSystems §4.2.1` elsewhere, is one target.
 
 ### 1.1 Closure properties
 
-**1.1.1.** Prove: for a class `W`, `W.llp` is stable under small coproducts, and `I.rlp.llp` contains the
-coproducts, pushouts, transfinite composites and retracts of maps of `I`. Prove `I.rlp.llp.rlp = I.rlp` and
-that `I ≤ J.rlp.llp` implies `I.rlp.llp ≤ J.rlp.llp`. (HTT, Prop. A.1.2.3; the parts not in Mathlib.)
+**1.1.1.** Prove: if `I ≤ J.rlp.llp` then `I.rlp.llp ≤ J.rlp.llp`. (Standard.)
 
-*Needs:* Mathlib `rlp_llp_rlp`, `gc_llp_rlp`, `coproducts_le_llp_rlp`.
+*Needs:* Mathlib `le_llp_iff_le_rlp`, `antitone_llp`.
 
 **1.1.2.** Prove: for an adjunction `F ⊣ G` and a class `I` in the source of `F`,
-`(I.map F).rlp = (I.rlp).inverseImage G` and `(I.rlp.llp).map F ≤ (I.map F).rlp.llp`.
+`(I.map F).rlp = (I.rlp).inverseImage G` and `(I.rlp.llp).map F ≤ (I.map F).rlp.llp`. (Standard.)
 
 *Needs:* Mathlib `Adjunction.hasLiftingProperty_iff`.
 
@@ -99,11 +101,11 @@ factorization realizes at most one weak factorization system: its classes are th
 **1.2.1.** Prove: let `F : C₁ ⥤ C₂ ⥤ C₃` be part of an adjunction of two variables, and `I₁`, `I₂`, `K`
 classes of maps of `C₁`, `C₂`, `C₃` such that the pushout-product of a map of `I₁` with a map of `I₂` lies
 in `K.rlp.llp`. Then the pushout-product of a map of `I₁.rlp.llp` with a map of `I₂.rlp.llp` lies in
-`K.rlp.llp`. (Hovey, Lemma 4.2.4; Riehl, Lemma 3.10.)
+`K.rlp.llp`. (Hovey, Lemma 4.2.4; Riehl, Lemma 3.10 and Rem. 3.11.)
 
 *Proof route.* Hovey's: transpose twice through the pullback-hom.
 
-*Needs:* §1.1.1; Mathlib `ParametrizedAdjunction.hasLiftingProperty_iff`, `Functor.PushoutObjObj`.
+*Needs:* Mathlib `rlp_llp_rlp`, `ParametrizedAdjunction.hasLiftingProperty_iff`, `Functor.PushoutObjObj`.
 
 **Checks.**
 
@@ -131,8 +133,8 @@ applied to κ-indexed chains.
 *Needs:* Mathlib `IsCardinalForSmallObjectArgument`, `IsCardinalPresentable`, `IsLocallyPresentable`.
 
 **2.1.2.** Prove: for `I` small in a locally presentable category, `(I.rlp.llp, I.rlp)` is a weak
-factorization system, and `I.rlp.llp` is the class of retracts of transfinite composites of pushouts of
-coproducts of maps of `I`.
+factorization system, whose left class is described by Mathlib's `llp_rlp_of_hasSmallObjectArgument`.
+(Standard.)
 
 *Needs:* §2.1.1; Mathlib `llp_rlp_of_hasSmallObjectArgument`, `HasFunctorialFactorization`.
 
@@ -140,16 +142,16 @@ coproducts of maps of `I`.
 `(I.rlp.llp, I.rlp)` whose middle-object functor `Arrow C ⥤ C` is accessible. (Rosický, Rem. 4.2 (2).)
 
 *Proof route.* For the cardinal κ of §2.1.1, one step of the small object argument is a pushout of a
-coproduct indexed by the squares from maps of `I`; the set of such squares is a κ-accessible functor of the
-arrow, because sources and targets of the maps of `I` are κ′-presentable for some κ′ ≥ κ; the iteration is a
-colimit of accessible functors.
+coproduct indexed by the squares from maps of `I`; the set of such squares is a κ′-accessible functor of the
+arrow, for a regular κ′ ≥ κ for which the sources and targets of the maps of `I` are κ′-presentable; the
+iteration of length κ is then a colimit of κ′-accessible functors.
 
 *Needs:* §2.1.1; Mathlib `SmallObject.functor`, `SmallObject.iteration`, the accessibility of `Arrow C`.
 
-**2.1.4.** Prove: if the sources and targets of the maps of a small set `I` are κ-presentable, for a regular
-cardinal κ, there is a functorial factorization for `(I.rlp.llp, I.rlp)` whose middle-object functor
-preserves κ-filtered colimits; in particular it preserves filtered colimits when they are finitely
-presentable. (HTT, Prop. A.1.2.5, with its proof.)
+**2.1.4.** Prove: in a locally presentable category, if the sources and targets of the maps of a small set
+`I` are κ-presentable, for a regular cardinal κ, there is a functorial factorization for
+`(I.rlp.llp, I.rlp)` whose middle-object functor preserves κ-filtered colimits; in particular it preserves
+filtered colimits when they are finitely presentable. (HTT, Prop. A.1.2.5, with its proof.)
 
 *Needs:* §2.1.3.
 
@@ -158,9 +160,9 @@ presentable. (HTT, Prop. A.1.2.5, with its proof.)
 - On sets with `I = {∅ ⟶ ∗}` the factorization at κ = ℵ₀ sends `f : X ⟶ Y` to an injection followed by a
   surjection; its middle object after one step is `X ⊔ Y`, which is already a factorization, and the
   functor `f ↦ X ⊔ Y` preserves filtered colimits.
-- The set `I` must be small: the class of all maps between sets of a given universe has `I.rlp` the
-  bijections and `I.rlp.llp` all maps, a weak factorization system that is realized by the functorial
-  factorization `f = 𝟙 ≫ f` although `I` is not small.
+- Smallness of `I` is sufficient, not necessary: the class of all maps between sets of a given universe has
+  `I.rlp` the bijections and `I.rlp.llp` all maps, a weak factorization system that is realized by the
+  functorial factorization `f = f ≫ 𝟙` although `I` is not small.
 
 ### Dependencies
 
@@ -171,11 +173,13 @@ Mathlib.
 ### 3.1 The pointed and copointed endofunctors of a factorization
 
 **3.1.1.** Define, for `FunctorialFactorizationData L R` on `C`, the endofunctors `Lfun`, `Rfun` of `Arrow C`
-with their copoint `ε` and point `η` of the Conventions. (GKR, (2.10), p. 7.)
+with their copoint `ε` and point `η` of the Conventions (in `Suggested.lean`, `lFun F`, `rFun F`, `copoint F`
+and `point F`). (GKR, (2.10), p. 7.)
 
 **3.1.2.** Prove: a functorial factorization, for classes not assumed to form a weak factorization system,
 realizes a weak factorization system exactly when every `Lfun f` admits a coalgebra structure for `(Lfun, ε)`
-and every `Rfun f` an algebra structure for `(Rfun, η)`. (GKR, Lemma 3.1, p. 10, after Rosický–Tholen.)
+and every `Rfun f` an algebra structure for `(Rfun, η)`. (GKR, Lemma 3.1, p. 10, after Rosický–Tholen,
+Thm 2.4.)
 
 *Needs:* §3.1.1, §1.1.3; Part AccessibleLimits §5.1.2.
 
@@ -191,7 +195,7 @@ category is accessible. (Rosický, Rem. 4.2 (2); GKR, p. 3.)
 *Needs:* §2.1.2, §2.1.3.
 
 **3.2.3.** Prove: accessible weak factorization systems are stable under small products of categories and
-under passage to `Over X` and `Under X`.
+under passage to `Over X` and `Under X`. (Standard.)
 
 *Needs:* §1.1.3, §3.2.1; Mathlib accessibility of `Over`, `Under`.
 
@@ -201,6 +205,8 @@ under passage to `Over X` and `Under X`.
 algebras for `(Rfun, η)`. An object of `Clov(L)` is a map `f : A ⟶ B` with `s : B ⟶ Z f` such that
 `f ≫ s = i_f` and `s ≫ p_f = 𝟙`; an object of `Clov(R)` is `g : C ⟶ D` with `r : Z g ⟶ C` such that
 `i_g ≫ r = 𝟙` and `r ≫ g = p_g`. (GKR, Def. 2.8, p. 6.)
+
+*Needs:* §3.1.1; Part AccessibleLimits §5.1.2.
 
 **3.3.2.** Prove: for an accessible weak factorization system, `Clov(L)` and `Clov(R)` are locally
 presentable; `Clov(L) ⥤ Arrow C` is a left adjoint isofibration whose image is the class `L`; `Clov(R) ⥤
@@ -220,9 +226,12 @@ structure `t` such that `(𝟙, g)` is a morphism `(f, s) ⟶ (f ≫ g, t)` of `
 **Checks.**
 
 - For the factorization `X ⟶ X ⊔ Y ⟶ Y` on sets, a cloven structure on `f` is a map `s : Y ⟶ X ⊔ Y` over `Y`
-  extending the inclusion on the image of `f`; it exists exactly when `f` is injective, and is unique then,
-  so `Clov(L)` is the category of injections. A cloven structure on `g` is a section of `g`; `Clov(R)` is
-  the category of surjections with a chosen section, and its forgetful functor is not full.
+  extending the inclusion on the image of `f`; it exists exactly when `f` is injective, and is unique then.
+  The objects of `Clov(L)` are the injections, and its morphisms are the pullback squares between them: a
+  square `(u, v)` commutes with the cloven structures exactly when `v` sends the complement of the image of
+  `f` into that of `f'`, which fails for the square from `∅ ⟶ ∗` to `𝟙 : ∗ ⟶ ∗`. A cloven structure on `g`
+  is a section of `g`; `Clov(R)` is the category of surjections with a chosen section, its morphisms the
+  squares `(u, v)` with `s ≫ u = v ≫ s'`. Neither forgetful functor is full.
 - The identity factorization `f = 𝟙 ≫ f` has `Clov(L)` the isomorphisms with their inverses and `Clov(R)`
   all maps.
 
@@ -285,8 +294,9 @@ presentable, and both are accessible. (GKR, Thm 2.6, p. 6.)
 
 *Needs:* §4.2.2; Part AccessibleLimits §7.1.2.
 
-**4.2.4.** Prove: if the weak factorization system on `M` is generated by a small set `I` and `F ⊣ U` with
-`U : C ⥤ M`, the right-lifted system on `C` is generated by `I.map F`.
+**4.2.4.** Prove: for `M` and `C` locally presentable, if the weak factorization system on `M` is generated
+by a small set `I` and `F ⊣ U` with `U : C ⥤ M`, the right-lifted system on `C` is generated by `I.map F`.
+(Standard.)
 
 *Needs:* §1.1.2, §2.1.2.
 
@@ -306,7 +316,9 @@ Layers 1–3; Part AccessibleLimits.
 
 **5.1.1.** Define an algebraic weak factorization system on `C`: a functorial factorization, a comonad
 structure on `(Lfun, ε)` and a monad structure on `(Rfun, η)` such that the canonical natural transformation
-`Lfun ⋙ Rfun ⟶ Rfun ⋙ Lfun` built from the comultiplication and the multiplication is a distributive law.
+`Rfun ⋙ Lfun ⟶ Lfun ⋙ Rfun`, whose component `Lfun (Rfun f) ⟶ Rfun (Lfun f)` is the square formed by the
+middle maps `Z f ⟶ Z(i_f)` of the comultiplication `δ_f` and `Z(p_f) ⟶ Z f` of the multiplication `μ_f`, is
+a distributive law.
 (GKR, Def. 3.2, p. 11; HKRS, Def. 3.1.2.)
 
 **5.1.2.** Prove: the underlying classes — retracts of maps admitting a coalgebra structure for the comonad,
@@ -335,7 +347,8 @@ middle-object functor accessible. (HKRS, Def. 3.1.3; GKR, p. 11.)
 **5.2.2.** Prove: a small category `J` with a functor to `Arrow C`, `C` locally presentable, generates an
 accessible algebraic weak factorization system whose algebras are the maps equipped with lifts against the
 objects of `J`, natural in the morphisms of `J`; for `J` discrete on a small set `I`, its underlying weak
-factorization system is `(I.rlp.llp, I.rlp)`. (HKRS, Prop. 3.1.4, after Garner; GKR, Rem. 3.4, p. 11.)
+factorization system is `(I.rlp.llp, I.rlp)`. (HKRS, Prop. 3.1.4 and Rem. 3.1.5, after Garner, 4.22; GKR,
+Rem. 3.4, p. 11.)
 
 *Proof route.* Garner's: the algebras form a category over `Arrow C` that is an inserter-and-equifier
 construction, hence accessible with limits created; its forgetful functor has a left adjoint by Part
@@ -388,8 +401,10 @@ Layers 1–4; Part AccessibleLimits.
 
 ## Downstream consumers
 
-Part ModelCategories uses §1.1.1–§1.1.3, §2.1.1–§2.1.4, §3.2.1–§3.2.3, §4.2.3 and §4.2.4. Parts ReedyCategories
-and MonoidalModelCategories use §1.2.1. Part CylinderModelStructures uses §1.1.1, §1.2.1 and §2.1.2.
+Part ModelCategories uses §1.1.1–§1.1.3, §2.1.1, §2.1.2, §3.2.1–§3.2.3, §3.3.2, §4.2.3 and §4.2.4. Part
+ReedyCategories uses §1.1.2, §1.2.1, §3.2.1, §4.2.3 and §4.2.4. Part CylinderModelStructures uses §1.1.1,
+§1.1.3 and §2.1.2. Part MonoidalModelCategories uses §1.2.1. Part BousfieldLocalization uses §2.1.2 and
+§2.1.3.
 
 ## Scope and ownership
 
@@ -410,8 +425,11 @@ this roadmap: no statement here or downstream uses it.
 ### From Mathlib
 
 - `CategoryTheory/MorphismProperty/LiftingProperty.lean`: `llp`, `rlp`, `gc_llp_rlp`, `le_llp_rlp`,
-  `rlp_llp_rlp`, `llp_rlp_llp`, `pushouts_le_llp_rlp`, `coproducts_le_llp_rlp`, `retracts_le_llp_rlp`,
-  `rlp_pushouts`, `rlp_coproducts`, `rlp_retracts`.
+  `le_llp_iff_le_rlp`, `antitone_llp`, `antitone_rlp`, `rlp_llp_rlp`, `llp_rlp_llp`,
+  `llp_isStableUnderCoproductsOfShape` and the instance `IsStableUnderCoproducts.{w} T.llp`,
+  `pushouts_le_llp_rlp`, `coproducts_le_llp_rlp`, `retracts_le_llp_rlp`, `rlp_pushouts`, `rlp_coproducts`,
+  `rlp_retracts`. `CategoryTheory/SmallObject/TransfiniteCompositionLifting.lean`:
+  `transfiniteCompositions_le_llp_rlp`.
 - `MorphismProperty/WeakFactorizationSystem.lean`: `IsWeakFactorizationSystem`, `mk'`.
   `MorphismProperty/RetractArgument.lean`: `RetractArrow.ofLeftLiftingProperty`,
   `RetractArrow.ofRightLiftingProperty`. `MorphismProperty/Factorization.lean`: `MapFactorizationData`,
@@ -436,10 +454,12 @@ None.
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part AccessibleLimits
 
-- §3.1.1 (pseudopullbacks), §3.2.1 (isofibrations), §3.2.2 (strict pullbacks along isofibrations).
-- §5.1.2, §5.1.3 (algebras for pointed endofunctors and monads, coalgebras; their forgetful functors),
-  §5.2.1, §5.2.2 and §6.1.1 (their accessibility).
-- §7.1.1 (completeness), §7.1.2 (adjoint functor theorems).
+- §3.2.2 (strict pullbacks along isofibrations).
+- §5.1.2, §5.1.3 (algebras for pointed endofunctors and monads, coalgebras; their forgetful functors).
+- §6.1.1 (accessibility of inserters, equifiers and pseudopullbacks, hence of categories of algebras and
+  coalgebras).
+- §7.1.1 (completeness), §7.1.2 (adjoint functor theorems), §7.1.3 (an accessible category is complete
+  exactly when it is cocomplete).
 
 ## References
 
@@ -450,7 +470,7 @@ None.
   Prop. 3.9, Exs 3.14, 3.15; Props 4.1, 4.2, 4.5.
 - **HKRS.** Kathryn Hess, Magdalena Kędziorek, Emily Riehl and Brooke Shipley, *A necessary and sufficient
   condition for induced model structures*, J. Topol. 10 (2017), 324–369,
-  [arXiv:1509.08154](https://arxiv.org/abs/1509.08154). Defs 3.1.2, 3.1.3, Prop. 3.1.4.
+  [arXiv:1509.08154](https://arxiv.org/abs/1509.08154). Defs 3.1.2, 3.1.3, Prop. 3.1.4, Rem. 3.1.5.
 - **Rosický.** Jiří Rosický, *Accessible model categories*, Appl. Categ. Structures 25 (2017), 187–196,
   [arXiv:1503.05010](https://arxiv.org/abs/1503.05010). Def. 4.1, Rem. 4.2, Thm 4.3, Rem. 4.5.
 - **Beke.** Tibor Beke, *Sheafifiable homotopy model categories*, Math. Proc. Cambridge Philos. Soc. 129
@@ -458,11 +478,12 @@ None.
 - **Hovey.** Mark Hovey, *Model Categories*, Mathematical Surveys and Monographs 63, American Mathematical
   Society, 1999. Lemma 4.2.4.
 - **Riehl.** Emily Riehl, *Inductive presentations of generalized Reedy categories*, preprint, 15 February
-  2017, [author's page](https://emilyriehl.github.io/files/generalized-reedy.pdf). Lemma 3.10.
+  2017, [author's page](https://emilyriehl.github.io/files/generalized-reedy.pdf). Lemma 3.10, Rem. 3.11.
 - **HTT.** Jacob Lurie, *Higher Topos Theory*, author's PDF, version of 9 April 2017,
-  [math.ias.edu/~lurie/papers/HTT.pdf](https://www.math.ias.edu/~lurie/papers/HTT.pdf). Prop. A.1.2.3,
-  Prop. A.1.2.5.
+  [math.ias.edu/~lurie/papers/HTT.pdf](https://www.math.ias.edu/~lurie/papers/HTT.pdf). Prop. A.1.2.5.
+- **Rosický–Tholen.** Jiří Rosický and Walter Tholen, *Lax factorization algebras*, J. Pure Appl. Algebra
+  175 (2002), 355–382. Thm 2.4, cited through GKR, Lemma 3.1.
 - **Garner.** Richard Garner, *Understanding the small object argument*, Appl. Categ. Structures 17 (2009),
-  247–285. Cited by locator only.
+  247–285. 4.22; cited through HKRS, Prop. 3.1.4.
 - **Bourke–Garner.** John Bourke and Richard Garner, *Algebraic weak factorisation systems I: accessible
   AWFS*, J. Pure Appl. Algebra 220 (2016), 108–147. Thm 6, Prop. 13; cited by locator only.
