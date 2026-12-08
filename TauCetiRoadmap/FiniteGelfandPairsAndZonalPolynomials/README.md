@@ -11,11 +11,14 @@ are consumed from their existing owners.
 G is finite and K≤G. Algebraic equivalences use an algebraically closed field
 of characteristic zero; spherical positivity and conjugate orthogonality use C.
 Representations are native `Representation k G V`, with finite-dimensional V.
-Define normalized convolution
+Define counting convolution `f*g=Σ_y f(xy⁻¹)g(y)` over any field.
+`IsGelfandPair` means commutativity of this counting convolution. When
+`(|G| : k)≠0`, define normalized convolution
 
 `(f⋆g)(x)=|G|^{-1}Σ_y f(xy^{-1})g(y)`.
 
-For bi-K-invariant functions the identity is `(|G|/|K|)1_K`, not 1_K. Macdonald
+Over C the pairing is `⟨f,g⟩_G=|G|⁻¹Σ_x f(x)conj(g(x))`.
+For normalized bi-K-invariant functions the identity is `(|G|/|K|)1_K`, rather than `1_K`. Macdonald
 VII.1 uses unnormalized group-algebra convolution; the map f↦f/|G| is the
 algebra isomorphism from this normalized convention to his. Keep this adapter
 when importing his idempotents. The invariant subspace is `Representation.invariants (ρ.comp K.subtype : Representation k K V)`.
@@ -27,13 +30,16 @@ when importing his idempotents. The invariant subspace is `Representation.invari
 Consume SmoothRepresentationsOfLocalGroups SR.1.2 `permutation-hecke-algebra`
 and `hecke-ring-comparison` at the finite discrete group. Own the explicit
 normalized finite-function adapter: its identity and comparison with e_K C[G] e_K,
-where e_K=|K|^{-1}Σ_{k∈K}k. Prove the appropriate opposite-endomorphism
-comparison with End_G(Ind_K^G1), specifying left modules and composition order.
+where `e_K=|K|⁻¹Σ_(k∈K)k`. Realize the induced left G-module as
+functions on G/K. The explicit map is `F_f(φ)=φ⋆f`: right convolution
+commutes with left translation and satisfies `F_f∘F_g=F_(g⋆f)`. Thus it
+gives an algebra map to `End_G(Ind_K^G 1)^op`, via right multiplication
+on the left group-algebra module `C[G]e_K`. Prove it is an isomorphism.
 Derive the elementary convolution laws through the supplied algebra; do not
 reconstruct its general Hecke/endomorphism theorem. No commutativity is assumed
 to erase an opposite before proving the criterion.
-(Macdonald VII.1, pp388–390.) *Needs:* CharacterTheory Maschke/Schur;
-InductionRestriction induction and Frobenius reciprocity; the two SR.1.2
+(Macdonald VII.1, pp388–390.) *Needs:* CharacterTheory Layer 2 (Maschke/Schur);
+InductionRestriction Layer 2 (induction and Frobenius reciprocity); the two SR.1.2
 Hecke comparisons; native finite sums,
 subgroups, group algebras and invariant submodules.
 
@@ -41,30 +47,48 @@ subgroups, group algebras and invariant submodules.
 
 Prove: the double-coset algebra is commutative iff Ind_K^G1 is
 multiplicity-free iff dim(V^K)≤1 for every irreducible V. Name the coefficient
-and semisimplicity hypotheses; this is not a modular statement. Prove the
+and semisimplicity hypotheses; this is not a modular statement. The native `gelfand_iff_fixed_dimension` states the last equivalence.
+Keep `gelfand_trick` as the algebraic general-field variant of the
+locally compact criterion owned by SpecialFunctionsGroupModels §5.1. Over C,
+prove our `IsGelfandPair` equals its predicate for the discrete topology and
+Haar probability measure: all functions are continuous and compactly supported,
+and `z=xy⁻¹` converts our convolution to `Σ_z f(z)g(z⁻¹x)/|G|`.
+Prove the
 Gelfand trick: if inversion preserves every K-double coset, the algebra is
 commutative. The inversion criterion is sufficient, not an asserted necessary
 condition. (VII.1, (1.1)–(1.3).) *Needs:* §1.1; ordinary irreducible
-decomposition, Schur and Frobenius reciprocity from the existing suppliers.
+decomposition and Schur from CharacterTheory Layer 2; Frobenius reciprocity
+from InductionRestriction Layer 2; SpecialFunctionsGroupModels §5.1 for the
+complex comparison. `gelfand_iff_normalized` records the nonzero-order adapter.
 
 ### 1.3 Spherical basis and Fourier inversion
 
 For each spherical irreducible π set
 `ω_π(g)=|K|^{-1}Σ_{k∈K}χ_π(gk)`.
-Prove ω_π(e)=1, bi-invariance, its unit K-fixed matrix-coefficient expression,
+Our label uses `χ_π`, whereas Macdonald VII.1 (1.3) uses `conj(χ_π)`;
+our `ω_π` is his function for the dual representation. For symmetric-group
+representations these agree because the characters are real.
+Prove `ω_π(e)=1`, bi-invariance, and `ω_π(g)=tr(π(g)P_K)`,
+where `P_K=|K|⁻¹Σ_k π(k)` projects onto the fixed line,
 orthogonality `⟨ω_π,ω_ρ⟩_G=δ_{πρ}/dim π`, and
 `ω_π⋆ω_ρ=δ_{πρ}ω_π/(dim π)`. Thus `(dim π)ω_π` are the primitive
-idempotents in our normalized convention. Prove spherical Fourier inversion
-and its double-coset Plancherel weights. (VII.1, (1.4)–(1.10), after the
-convolution adapter.) *Needs:* §1.2; CharacterTheory character orthogonality
-and invariant Hermitian forms over C.
+idempotents in our normalized convention. For bi-K-invariant f prove
+
+`f=Σ_π (dim π)⟨f,ω_π⟩_G ω_π`,
+`⟨f,f⟩_G=Σ_π (dim π)|⟨f,ω_π⟩_G|²`.
+
+The coefficient is also `Σ_D (|D|/|G|)f(g_D)conj(ω_π(g_D))` over
+double cosets D, which specifies the Plancherel weights. (VII.1, (1.4)–(1.10), after the
+convolution adapter.) *Needs:* §1.2; CharacterTheory Layer 3 (character orthogonality); finite averaging
+and trace of the projection `P_K`. No positive invariant form is assumed from
+a supplier that does not provide it.
 
 ### Examples
 
-K=G gives the one-dimensional constant algebra and identity1. K={e} gives
+`K=G` gives the one-dimensional constant algebra and identity 1. `K={e}` gives
 the group algebra and is Gelfand exactly when G is abelian. For a nonabelian
 G this prevents conflating class functions with double-coset functions.
-For G=C_2,K={e}, ω_triv=1 and ω_sign=sign satisfy ω⋆ω=ω.
+For `G=C_2`, `K={e}`, `ω_triv=1` and `ω_sign=sign` satisfy `ω⋆ω=ω`.
 
 ## Layer 2: the perfect-matching pair
 
@@ -72,19 +96,24 @@ For G=C_2,K={e}, ω_triv=1 and ω_sign=sign satisfy ω⋆ω=ω.
 
 Let G=S_(2n), K=H_n the stabilizer of the standard perfect matching
 {(1,2),(3,4),…}; equivalently the centralizer of its fixed-point-free
-involution. Prove |H_n|=2^n n!, and classify H_n-double cosets by μ⊢n using
-the alternating red/blue cycles of the union of the standard and transported
-matchings. A cycle of length2r contributes a part r, including coincident
+involution. Read `|H_n|=2^n n!` from `Equiv.Perm.nat_card_centralizer`
+with cycle type `2ⁿ`, and classify H_n-double cosets by μ⊢n using
+the alternating red/blue cycles of an owned two-coloured union multigraph:
+each vertex has one edge of each colour, coming from the standard and
+transported matchings. Coincident edges remain distinct, so the components
+are even cycles, including two-edge cycles; a simple graph would lose this case. A cycle of length 2r contributes a part r, including coincident
 matching edges as the r=1 case. Prove inversion preserves this type, hence
-the pair is Gelfand. For z_μ=∏r^{m_r}m_r!, prove
+the pair is Gelfand. For `z_μ=∏_r r^(m_r)m_r!`, prove
 
 `|H_ng_μH_n|=2^{2n-ℓ(μ)}(n!)²/z_μ`,
 `|H_ng_μH_n/H_n|=2^{n-ℓ(μ)}n!/z_μ`.
 
 (Macdonald VII.2, (2.1)–(2.3), pp401–402.) *Needs:* §1.2; native
-permutations/partitions, matching orbit-stabilizer and the owned graph adapter.
+permutations/partitions, `Equiv.Perm.nat_card_centralizer`, matching
+orbit-stabilizer and the two-coloured union multigraph just defined.
+`matching_isGelfandPair` and `card_doubleCosets` state the native targets.
 The wreath-product group description is used only for H_n; general
-wreath-product character/PSH theory remains with open #4565.
+wreath-product character/PSH theory remains with PSHAlgebras (wreath-product character and characteristic maps).
 
 ### 2.2 The permutation representation
 
@@ -94,9 +123,11 @@ lengths; it is not λ∪λ nor a transpose. Consume the supplied Specht
 classification, Frobenius characteristic, cycle-index/plethysm identities;
 own their perfect-matching action and subgroup-induction comparison. Do not
 reprove the general plethystic identity under a new owner. Deduce the K-fixed
-dimension1 for shapes2λ and0 for the others. (VII.2, (2.4)–(2.6);
-I.7 Example4 and I.8 Examples5,6(a).) *Needs:* §2.1; SchurWeyl Layers4–6,
-§§7.5–7.6; SymmetricFunctions §§4.3–4.5,4.7; InductionRestriction.
+dimension 1 for shapes 2λ and 0 for the others. (VII.2, (2.4)–(2.6);
+I.7 Example 4 and I.8 Examples 5, 6(a).) *Needs:* §2.1; SchurWeyl Layers 4–6,
+§§7.5–7.6; SymmetricFunctions §§4.3–4.5,4.7; InductionRestriction Layer 2.
+`matching_specht_fixed_dimension` states the native multiplicities: a Specht
+module has a one-dimensional fixed space exactly when all row lengths are even.
 
 ## Layer 3: the zonal characteristic and Jack comparison
 
@@ -107,10 +138,12 @@ of coset type μ. Define
 
 `Z_λ=Σ_(μ⊢n) (2^{n-ℓ(μ)}n!/z_μ)ω_λ(g_μ)p_μ`.
 
-Prove this equals |H_n|^{-1}ch'(ω_λ) in Macdonald's characteristic map;
+Prove this equals `|H_n|⁻¹ch'(ω_λ)` in Macdonald's characteristic map;
 construct its graded induction product separately from fixed-degree
 convolution. The ch' isomorphism sends his averaging basis φ_μ to p_μ,
-and the isometry has the factor |H_n|^{-1}. Never identify this induction
+and `|H_n|⁻¹ch'` is an isometry for Macdonald’s counting pairing
+`Σ_g f(g)conj(h(g))`. For our probability pairing its squared norm is
+`(2n)!⟨f,f⟩_G`; keep this factor explicit. Never identify this induction
 product with ⋆. Prove rational spherical values and integral Z power-sum
 coefficients by the spherical eigenvalue/algebraic-integer argument.
 (VII.2, (2.7)–(2.14), pp403–405.) *Needs:* §§1.3,2.1–2.2;
@@ -118,7 +151,7 @@ SchurWeyl/SymmetricFunctions stable graded ring and power-sum basis.
 
 ### 3.2 Integral Jack functions at α=2
 
-Using ⟨p_μ,p_ν⟩_2=δ_{μν}2^{ℓ(μ)}z_μ, prove
+Using `⟨p_μ,p_ν⟩_2=δ_(μν)2^(ℓ(μ))z_μ`, prove
 `⟨Z_λ,Z_ρ⟩_2=δ_{λρ}(2n)!/dim S^(2λ)`.
 Establish the dominance-leading coefficient of Z_λ using the matching
 characteristic and the dual complete/monomial bases. Compare with the unique
@@ -127,54 +160,55 @@ Jack basis supplied by MacdonaldPolynomials §3.1 to prove
 `Z_λ=J_λ^(2)=∏_(s∈λ)(2a(s)+l(s)+1) P_λ^(2)`.
 
 Use the Specht hook formula to identify the norm with the hook product
-h(2λ)=∏_(s∈λ)(2a+l+1)(2a+l+2); the norm proof does not require the
-downstream DAHA stable norm theorem. (VII.2, (2.15)–(2.22), pp406–408;
+`h(2λ)=∏_(s∈λ)(2a+l+1)(2a+l+2)`; the norm proof does not require the
+downstream DAHA stable norm theorem. (VII.2, (2.15)–(2.23), pp406–408;
 VI.10 for the consumed Jack convention.) *Needs:* §3.1; MacdonaldPolynomials
-§3.1; SchurWeyl Layer5 hook-length formula.
+§3.1; SchurWeyl Layer 5 hook-length formula.
 
 ### Examples
 
-n=1: Z_(1)=p_1. n=2: coset counts are1 and2,
-`Z_(2)=p_1²+2p_2`, `Z_(1,1)=p_1²-p_2`; their norms are24 and12.
-S_4 Specht dimensions for shapes(4),(2,2) are1,2, so the norm formula agrees.
-These examples check the powers of2 and distinguish integral J from monic P.
+n=1: `Z_(1)=p_1`. n=2: coset counts are 1 and 2,
+`Z_(2)=p_1²+2p_2`, `Z_(1,1)=p_1²-p_2`; their norms are 24 and 12.
+S_4 Specht dimensions for shapes(4),(2,2) are 1, 2, so the norm formula agrees.
+These examples check the powers of 2 and distinguish integral J from monic P.
 
 ## Ownership and dependencies
 
 Existing CharacterTheory and InductionRestriction own ordinary/modular finite
 group representation foundations; SchurWeyl owns Specht modules, character
 tables, hooks and Frobenius characteristic; SymmetricFunctions owns the bases
-and plethysm. Open SymmetricGroupBlocks #3512 owns modular symmetric-group
+and plethysm. SymmetricGroupBlocks (modular block theory) owns modular symmetric-group
 blocks, outside the characteristic-zero pair here. The general Hecke/permutation algebra remains with SR.1.2. This roadmap owns
 the finite normalized Gelfand/corner and spherical comparisons, perfect-matching double cosets,
 the zonal characteristic and its α=2 Jack identification. It consumes
 MacdonaldPolynomials §3.1; there is no reverse dependency or incoming DAHA
-norm formula. Compact or locally compact spherical analysis is outside scope.
+norm formula. SpecialFunctionsGroupModels §5.1 owns the complex locally compact
+Gelfand predicate and anti-automorphism criterion; §1.2 identifies its finite
+instance with ours. The general-field algebraic variant, multiplicity-free
+comparison and finite spherical basis are the additional targets here.
 
 ## References
 
 - I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed.,1995,
-  VII.1, pp388–400; VII.2, pp401–413, especially (2.1)–(2.22).
+  VII.1, pp388–400; VII.2, pp401–413, especially (2.1)–(2.23).
 - J.-P. Serre, *Linear Representations of Finite Groups*, Springer,1977,
   Chapters2–3, ordinary character and induced-representation foundations,
   consumed through their existing roadmap owners.
 
-## Supplier baseline and native statements
+## Native target signatures
 
-Roadmap suppliers were read at main commit `ee5214c45779e73a3a2f136fbff00bdb3e4561f0`. The elaboration baseline is
-different: TauCetiRoadmap `0898bafcac6cb467e8f9775b52a8e06bd8201d92`, TauCeti
-`2fd255d997f47c0b5d834ee416c7015d55444ce5`, Mathlib
-`1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, Lean 4.36.0-rc2.
-An accepted roadmap target is not automatically an implemented declaration.
-`Suggested.lean` gives actual definitions and statable goals on native carriers;
-goals with `sorry` are specifications, not proved results. Elaboration is checked
-on OD only, with the exact receipt recorded in the PR description.
+`Suggested.lean` defines `rawConvolution`, `convolution`, `BiInvariant` and
+`IsGelfandPair` on native groups and fields. `convolution_biinvariant` is the
+closure target of §1.1; §§1.2 and 2.1–2.2 name the remaining theorem signatures.
+These are unproved goals marked with `sorry`. The stable zonal/Jack equality
+of §3.2 awaits the stable ring and Jack basis supplied by MacdonaldPolynomials
+§3.1; neither is an implemented declaration at the elaboration baseline.
 
 ## Authorship and sources
 
 Scope and publication: **Jin-Cheng Guu (@jcguu95)**. This supplements the owner's
 roadmap campaign originally drafted with **sol 6.1**; this supplement was prepared
-with AI assistance and checked against the textbooks and papers listed below.
+with AI assistance and checked against the textbooks listed under References.
 The sol 6.1 credit describes the campaign's recorded drafting provenance; it is
 not an assertion about the runtime model of every subsequent revision. Mathematical
 results are attributed to the textbook and paper authors.

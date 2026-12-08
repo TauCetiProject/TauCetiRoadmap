@@ -1,39 +1,92 @@
 import Mathlib
+import TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic
 
-/-! Actual normalized convolution and the finite Gelfand criterion.
-The matching graph / stable zonal characteristic is constructed in README
-Layers2–3, rather than hidden behind an invented Z-polynomial carrier.
-`sorry` denotes unproved roadmap goals. -/
+/-! Target signatures for finite Gelfand pairs and perfect matchings.
+
+`rawConvolution` defines the algebraic predicate in every characteristic.
+`convolution` is its probability normalization, equivalent when |G| is nonzero.
+The signatures below cover convolution closure, this comparison, the general
+field inversion criterion, the semisimple fixed-dimension criterion, and the
+matching pair and double-coset count. The matching Specht fixed-dimension target
+uses the native complex Specht representation and expresses even row lengths.
+
+The headline Z_λ = J_λ^(2) is not yet statable: the stable symmetric-function
+ring and Jack basis are supplier targets of MacdonaldPolynomials §3.1, rather
+than declarations at these pins. The finite-variable Frobenius characteristic
+and Specht modules do exist; the fixed-dimension statement specifies the
+multiplicity-free decomposition of README §2.2 without an invented carrier.
+`sorry` marks unproved roadmap goals.
+-/
 universe u
 namespace TauCetiRoadmap.FiniteGelfandPairsAndZonalPolynomials
 noncomputable section
 variable {k G : Type u} [Field k] [Group G] [Fintype G]
+
+/-- Counting convolution, meaningful even when the group order vanishes in k. -/
+def rawConvolution (f g : G → k) : G → k :=
+  fun x => ∑ y : G, f (x * y⁻¹) * g y
+
+/-- Probability normalization; use a nonzero group order for its algebra laws. -/
 def convolution (f g : G → k) : G → k :=
-  fun x => (Fintype.card G : k)⁻¹ * ∑ y : G, f (x * y⁻¹) * g y
+  fun x => (Fintype.card G : k)⁻¹ * rawConvolution f g x
+
+/-- Invariance under left and right translation by K. -/
 def BiInvariant (K : Subgroup G) (f : G → k) : Prop :=
   ∀ a b : K, ∀ x : G, f (a * x * b) = f x
+
+/-- Commutativity of counting convolution on the bi-invariant functions. -/
 def IsGelfandPair (K : Subgroup G) : Prop :=
   ∀ f g : G → k, BiInvariant K f → BiInvariant K g →
-    convolution f g = convolution g f
+    rawConvolution f g = rawConvolution g f
 
+/-- Bi-invariant functions are closed under normalized convolution. -/
 theorem convolution_biinvariant (K : Subgroup G) (f g : G → k)
     (hf : BiInvariant K f) (hg : BiInvariant K g) :
     BiInvariant K (convolution f g) := by
   sorry
 
-/-- Inversion of each double coset is sufficient; no converse is asserted. -/
+/-- Counting and probability Gelfand predicates agree in good characteristic. -/
+theorem gelfand_iff_normalized (K : Subgroup G) (hcard : (Fintype.card G : k) ≠ 0) :
+    IsGelfandPair (k := k) K ↔
+    ∀ f g : G → k, BiInvariant K f → BiInvariant K g →
+      convolution f g = convolution g f := by
+  sorry
+
+/-- Inversion of every double coset is sufficient over any field. -/
 theorem gelfand_trick (K : Subgroup G)
     (h : ∀ x : G, ∃ a b : K, x⁻¹ = a * x * b) :
     IsGelfandPair (k := k) K := by
   sorry
 
-/-- The ordinary semisimple criterion, using native restricted invariants. -/
+/-- The semisimple criterion, using native restricted invariants. -/
 theorem gelfand_iff_fixed_dimension [CharZero k] [IsAlgClosed k] (K : Subgroup G) :
     IsGelfandPair (k := k) K ↔
     ∀ (V : Type u) [AddCommGroup V] [Module k V] [Module.Finite k V]
       (ρ : Representation k G V), ρ.IsIrreducible →
         Module.finrank k (Representation.invariants
           (ρ.comp K.subtype : Representation k K V)) ≤ 1 := by
+  sorry
+
+/-- The centralizer of a fixed-point-free involution is a complex Gelfand pair. -/
+theorem matching_isGelfandPair (n : ℕ) (τ : Equiv.Perm (Fin (2 * n)))
+    (hτ : τ * τ = 1) (hfix : ∀ i, τ i ≠ i) :
+    IsGelfandPair (k := ℂ) (Subgroup.centralizer {τ}) := by
+  sorry
+
+/-- Matching double cosets are counted by the partitions of n. -/
+theorem card_doubleCosets (n : ℕ) (τ : Equiv.Perm (Fin (2 * n)))
+    (hτ : τ * τ = 1) (hfix : ∀ i, τ i ≠ i) :
+    Nat.card (DoubleCoset.Quotient
+      (Subgroup.centralizer {τ} : Set (Equiv.Perm (Fin (2 * n))))
+      (Subgroup.centralizer {τ})) = Nat.card (Nat.Partition n) := by
+  sorry
+
+/-- Precisely the even-row complex Specht modules have a matching-fixed line. -/
+theorem matching_specht_fixed_dimension (n : ℕ) (τ : Equiv.Perm (Fin (2 * n)))
+    (hτ : τ * τ = 1) (hfix : ∀ i, τ i ≠ i) (μ : Nat.Partition (2 * n)) :
+    Module.finrank ℂ (Representation.invariants
+      ((TauCeti.spechtModuleℂ μ).ρ.comp (Subgroup.centralizer {τ}).subtype)) =
+      if ∀ r ∈ μ.parts, Even r then 1 else 0 := by
   sorry
 end
 end TauCetiRoadmap.FiniteGelfandPairsAndZonalPolynomials
