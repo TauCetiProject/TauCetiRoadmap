@@ -16,6 +16,8 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:3929): Dependencies line 5429 names sections of the layer in more than one place. Goals: GRH.
 - `ReductiveGroups.9A.1c` (TauCetiRoadmap/ReductiveGroups/README.md:4398): Dependencies line 5429 names sections of the layer in more than one place. Goals: GRH.
 - `ReductiveGroups.9A.5` (TauCetiRoadmap/ReductiveGroups/README.md:4493): Dependencies line 5429 names sections of the layer in more than one place. Goals: GRH.
+- `ModularCurves.3.2` (TauCetiRoadmap/ModularCurves/README.md:1981): route choice ModularCurves §0.8 or ModularCurves Layer 4. Goals: LMFDB.
+- `Rank24LatticeConstructions.3.1` (TauCetiRoadmap/Rank24LatticeConstructions/README.md:483): route choice Rank24LatticeConstructions §2.1 or Rank24LatticeConstructions §2.2. Goals: LMFDB.
 
 ## References that do not resolve
 
