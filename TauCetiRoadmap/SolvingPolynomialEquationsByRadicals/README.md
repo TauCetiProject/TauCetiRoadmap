@@ -45,10 +45,11 @@ invariants of the permutation representation of `Sₙ`, an Example of its Layer 
 `F(t₁, …, tₙ)`. Galois's theorem that a polynomial in characteristic zero is solvable by radicals
 exactly when its Galois group is solvable is [Galois groups of polynomials, part III] 3.1–3.2; this
 roadmap consumes it and supplies the classical formulas and the general polynomial that make that
-theorem concrete. That the general polynomial of degree `n ≥ 2` has Galois group `Sₙ`, when
-`(n, char F) ≠ (2, 2)`, is the first level of Odoni's theorem, [Arithmetic dynamics] 5.59; the
-theorem of Abel and Ruffini consumes it. Lagrange resolvents for arbitrary characters of a finite
-Galois group, with their equivariance and their value at the trivial character, are
+theorem concrete. That the general polynomial of degree `n` has Galois group `Sₙ` follows, for
+every `n` and every field, from the fixed field of `Sₙ` (5.3), and the theorem of Abel and
+Ruffini uses it; for `n ≥ 2` and `(n, char F) ≠ (2, 2)` the same group is the first level of
+Odoni's theorem, [Arithmetic dynamics] 5.59. Lagrange resolvents for arbitrary characters of a
+finite Galois group, with their equivariance and their value at the trivial character, are
 [ClassicalArithmeticCompletion] 7.71; the cyclic resolvents here are their explicit form, and what
 7.71 states is not a target here.
 
@@ -94,8 +95,8 @@ theorem for factorization patterns modulo primes.
 - **Characteristic.** Each statement carries the characteristic hypothesis its route needs and no
   more: Cardano needs a primitive cube root of unity (so `3 ≠ 0`), Ferrari's factorization a nonzero
   `w` with `w² = 2u` (so `2 ≠ 0`); the irreducibility of the general polynomial and the Abel–Ruffini
-  theorem hold over every field, since Mathlib's direction of Galois's theorem has no characteristic
-  hypothesis and [Arithmetic dynamics] 5.59 has none in degree at least `3`.
+  theorem hold over every field, since neither Mathlib's direction of Galois's theorem nor the
+  fixed field of `Sₙ` of 5.2 has a characteristic hypothesis.
 
 ## Layer 1: splitting fields
 
@@ -161,7 +162,8 @@ field over `E` of the cofactor of degree `n − k`, and `k! (n − k)!` divides 
 **Checks.**
 - `X³ − 2` over `ℚ`: `[L : ℚ] = 6 = 3!`.
 - Over `𝔽₂(s, t)`, `f = (X² − s)(X² − t)` is inseparable, its splitting field `𝔽₂(√s, √t)` has
-  degree `4`, and `4` divides `4! = 24`; the separable statement of Tau Ceti does not apply.
+  degree `4`, and `4` divides `4! = 24`; Tau Ceti's statement bounds the group, of order `1`
+  here, not the degree.
 - `X^p − t` over `𝔽_p(t)`: the splitting field has degree `p`, which divides `p!`, while the Galois
   group is trivial; the degree, not the group order, is what the theorem bounds.
 - Negative control: `[L : K] ≤ n` is false (`X³ − 2` over `ℚ` gives `6 > 3`); divisibility of
@@ -488,8 +490,7 @@ evaluation at `(s₁, …, sₙ)`, which is Mathlib's `MvPolynomial.esymmAlgHom_
 fundamental theorem of symmetric polynomials) followed by the inclusion of the symmetric
 subalgebra. Over a field `F` it says that `aⱼ ↦ (−1)ʲ sⱼ` extends to an `F`-isomorphism
 `F(a₁, …, aₙ) ≅ F(s₁, …, sₙ)`, which carries the general polynomial of 5.3 to `∏ᵢ (X − tᵢ)`.
-A Check of 5.3 uses it to compare the degree `n!` of 5.2 with the Galois group of the general
-polynomial.
+5.3 uses it, with the degree `n!` of 5.2, for the Galois group of the general polynomial.
 
 **Checks.**
 - `n = 0`: the empty family is independent.
@@ -507,10 +508,9 @@ symmetric algebras; they belong to the material of [Reflection invariant theory]
 Examples of its Layer 2); 1.2 for the alternative route only.
 
 **Definitions.** `MvPolynomial.permAlgEquivHom F n : Sₙ →* Aut_F F(t₁, …, tₙ)` renames the
-variables; `MvPolynomial.symmetricSubfield F n` is `F(s₁, …, sₙ)`. The API
-`MvPolynomial.permAlgEquivHom_algebraMap` (on a polynomial the action is the renaming of its
-variables) and `MvPolynomial.permAlgEquivHom_injective` (the action is faithful) is proved in
-`Suggested.lean`.
+variables; `MvPolynomial.symmetricSubfield F n` is `F(s₁, …, sₙ)`. On a polynomial the action
+is the renaming of its variables, which holds by unfolding the definition. The API
+`MvPolynomial.permAlgEquivHom_injective` (the action is faithful) is proved in `Suggested.lean`.
 
 Tau Ceti has the content of this section for symmetric algebras. For a faithful representation
 `ρ` of a finite group `G` on `M` with `Sym M` a domain, `Frac(Sym M)` is Galois over
@@ -543,7 +543,7 @@ a Galois group of `F[t]` over the symmetric polynomials in the sense of Mathlib'
 `s₁, …, sₙ` (`MvPolynomial.esymmAlgHom_surjective`), so the quotient lies in `F(s)`; the inclusion
 `F(s) ⊆ F(t)^{Sₙ}` holds because the `sⱼ` are symmetric. What remains beyond the pinned theorems
 is this bookkeeping: the action on `F(t)` induced from `F[t]` is `MvPolynomial.permAlgEquivHom`
-(by `MvPolynomial.permAlgEquivHom_algebraMap`), and the fraction field of the symmetric
+(it renames the variables of a polynomial), and the fraction field of the symmetric
 polynomials, embedded in `F(t)`, is the intermediate field `F(s)`. Alternatively, transport the
 Tau Ceti theorems along the coordinate isomorphism of `Sym` with `F[t]`. A third route is
 Escofier's count: `[F(t) : F(t)^{Sₙ}] = n!` by Artin's theorem, `F(t)` is a splitting field of
@@ -558,15 +558,13 @@ Escofier's count: `[F(t) : F(t)^{Sₙ}] = n!` by Artin's theorem, `F(t)` is a sp
 
 ### 5.3 The general polynomial and Abel–Ruffini
 
-*Needs:* [Arithmetic dynamics] 5.59 (the Galois group `Sₙ`), read through its 5.42 (the level-one
-group is `Polynomial.Gal` acting on the roots); Mathlib `Polynomial.freeMonic`,
-`Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map`,
+*Needs:* 1.1 (the extension of isomorphisms), 5.1 and 5.2 (the Galois group `Sₙ`); Mathlib
+`Polynomial.freeMonic`, `Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map`,
 `Polynomial.Monic.irreducible_of_irreducible_map`, `Polynomial.irreducible_of_eisenstein_criterion`,
-`Polynomial.separable_iff_derivative_ne_zero`, `isSolvable_gal_of_irreducible`,
+`Polynomial.Gal.card_of_separable`, `isSolvable_gal_of_irreducible`,
 `Equiv.Perm.not_isSolvable`; Tau Ceti `Polynomial.HasFullSymmetricGaloisGroup`,
-`Polynomial.HasFullSymmetricGaloisGroup.nonempty_mulEquiv`,
-`TauCeti.isPretransitive_iff_irreducible`; for the Checks, 5.1, 5.2,
 `Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree`,
+`Polynomial.HasFullSymmetricGaloisGroup.nonempty_mulEquiv`; for the Checks,
 `TauCeti.isSolvable_gal_of_natDegree_le_four` and [Galois groups of polynomials, part III] 3.2.
 
 **Definition** (`genericPolynomial F n`): `Xⁿ + a₁Xⁿ⁻¹ + ⋯ + aₙ` over `F(a₁, …, aₙ)`, the image
@@ -579,20 +577,20 @@ of Mathlib's `Polynomial.freeMonic F n` in the polynomial ring over the field of
   (Stewart, Theorem 18.16, p. 211, and Escofier, §12.5.4, p. 211, in characteristic `0`; the
   statement here holds over every field).
 
-**The Galois group** of the general polynomial is `Sₙ` over every field (Lang, Chapter VI, §2,
-Example 4, p. 272; Stewart, Theorem 18.15, p. 210). It is not a target with a Lean name.
-- For `n ≥ 2` and `(n, char F) ≠ (2, 2)` it is a corollary of [Arithmetic dynamics] 5.59 at its
-  first level. The polynomial `x^d + s_{d−1} x^{d−1} + ⋯ + s₀` over `k(s₀, …, s_{d−1})` of 5.59
-  is `genericPolynomial F n` for `k = F`, `d = n` and `s_k` the variable `k`. By 5.59 it is
-  separable and its level-one group is the group of all permutations of its `n` roots, and by
-  5.42 of that roadmap this group is `Polynomial.Gal` acting on the roots through
-  `Polynomial.Gal.galActionHom`. Both together are `Polynomial.HasFullSymmetricGaloisGroup`.
-- For `n ≤ 1` the general polynomial is `1` or `X + a₁`: it is separable and has at most one
-  root, so the statement holds with a trivial group.
-- For `n = 2`, in particular in characteristic `2`, where 5.59 does not apply: `X² + a₁X + a₂`
-  is irreducible by the first statement and its derivative `2X + a₁` is not `0`, so it is
-  separable (`Polynomial.separable_iff_derivative_ne_zero`). Its Galois group is transitive on
-  the two roots (`TauCeti.isPretransitive_iff_irreducible`), hence contains the transposition.
+**The Galois group** of the general polynomial is `Sₙ`, for every `n` and over every field (Lang,
+Chapter VI, §2, Example 4, p. 272; Stewart, Theorem 18.15, p. 210). It is not a target with a
+Lean name: it follows from 5.1, 5.2 and 1.1 by the criterion by the order `n!`. By 5.1 the
+isomorphism `aⱼ ↦ (−1)ʲ sⱼ` of `F(a₁, …, aₙ)` with `F(s₁, …, sₙ)` carries the general polynomial
+to `∏ᵢ (X − tᵢ)`. The `tᵢ` are distinct, so this polynomial is separable, and so is the general
+polynomial; `F(t₁, …, tₙ)` is generated over `F(s)` by the `tᵢ`, so it is a splitting field of
+`∏ᵢ (X − tᵢ)` over `F(s)`, of degree `n!` by 5.2. By 1.1 the isomorphism extends to one of a
+splitting field of the general polynomial with `F(t)`, so that splitting field has degree `n!`
+over `F(a)`. For a separable polynomial this degree is the order of the Galois group
+(`Polynomial.Gal.card_of_separable`), the general polynomial has degree `n`, and
+`Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree` concludes. No
+case is exceptional: the argument covers `n ≤ 1` and `(n, char F) = (2, 2)`. For `n ≥ 2` and
+`(n, char F) ≠ (2, 2)` the same group is the first level of Odoni's theorem,
+[Arithmetic dynamics] 5.59, read through its 5.42; the route here does not use it.
 
 *Proof route.* Irreducibility does not use the Galois group, and the route is not taken from
 the sources, which do not state it. The free monic polynomial is monic over the unique
@@ -604,10 +602,9 @@ that maps it to `Xⁿ + t`, and a monic polynomial with an irreducible image is 
 criterion at the prime ideal `(t)` (`Polynomial.irreducible_of_eisenstein_criterion`). For
 Abel–Ruffini, a root in `solvableByRad` of the irreducible general polynomial would make its
 Galois group solvable (Mathlib `isSolvable_gal_of_irreducible`, with no characteristic
-hypothesis). For `n ≥ 5` the Galois group is isomorphic to the group of permutations of the `n`
-roots, by [Arithmetic dynamics] 5.59 as read above and
-`Polynomial.HasFullSymmetricGaloisGroup.nonempty_mulEquiv`; the exception `(2, 2)` of 5.59 does
-not occur. That group is not solvable (`Equiv.Perm.not_isSolvable`).
+hypothesis). The Galois group is isomorphic to the group of permutations of the `n` roots, by
+the paragraph above and `Polynomial.HasFullSymmetricGaloisGroup.nonempty_mulEquiv`, and for
+`n ≥ 5` that group is not solvable (`Equiv.Perm.not_isSolvable`).
 
 **Checks.**
 - `n = 1`: `X + a₁` is irreducible. `n = 0`: the general polynomial is `1`, which is not
@@ -620,12 +617,8 @@ not occur. That group is not solvable (`Equiv.Perm.not_isSolvable`).
   `X² + a₁X + a₂` is separable and irreducible. The discriminant test of the two Checks above
   needs `2 ≠ 0`; in characteristic `2` the discriminant of the general polynomial is a square for
   every `n`, since `∏_{i<j} (tᵢ − tⱼ) = ∏_{i<j} (tᵢ + tⱼ)` is symmetric.
-- Every `n` and `F`: by 5.1 the splitting field of the general polynomial corresponds to `F(t)`
-  over `F(s)`, of degree `n!` by 5.2, which is the order of `Sₙ`; by
-  `Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree` a separable
-  polynomial of degree `n` has Galois group `Sₙ` exactly when its Galois group has `n!` elements.
-  So 5.2 agrees with the Galois group stated above in every case, including `n ≤ 1` and
-  `(n, char F) = (2, 2)`.
+- `n = 0, 1`: the general polynomial is `1` or `X + a₁`, separable with at most one root; its
+  splitting field is `F(a)` itself, of degree `1 = 0! = 1!`, and the Galois group is trivial.
 - `n ≤ 4` over a field `F` of characteristic `0`: the Galois group is solvable (Tau Ceti's
   `TauCeti.isSolvable_gal_of_natDegree_le_four`), so the roots are expressible by radicals by
   [Galois groups of polynomials, part III] 3.2, and `n ≥ 5` cannot be weakened there.
@@ -641,16 +634,20 @@ Tau Ceti `Polynomial.HasFullSymmetricGaloisGroup`; [Galois groups of polynomials
 
 - **Quintics with group `S₅`** (`hasFullSymmetricGaloisGroup_X_pow_five_sub_C_mul_X_add_C`): if a
   prime `p` divides `a` and `b` in `ℕ`, `p²` does not divide `b`, and `b < a`, then `X⁵ − aX + b`
-  has Galois group `S₅` over `ℚ` (Stewart, Lemma 15.9, p. 176, and Theorem 15.10, p. 177; Lang,
-  Chapter VI, §2, Example 6, p. 273). Its roots are not expressible by radicals by
-  [Galois groups of polynomials, part III] 3.2.
+  has Galois group `S₅` over `ℚ`. Its roots are not expressible by radicals by
+  [Galois groups of polynomials, part III] 3.2. The sources state the criterion, that an
+  irreducible polynomial of prime degree `p` over `ℚ` with exactly two nonreal roots has Galois
+  group `S_p` (Stewart, Lemma 15.9, p. 176; Lang, Chapter VI, §2, Example 6, p. 273), and one
+  quintic each: `X⁵ − 6X + 3` (Stewart, Theorem 15.10, p. 177) and `X⁵ − 4X + 2` (Lang, in the
+  same example). The family with these hypotheses is that of the Mathlib Archive,
+  `AbelRuffini.irreducible_Phi` and `AbelRuffini.gal_Phi`.
 
 *Prior formalization.* The Mathlib Archive proves this statement with the same hypotheses, in
 `Archive/Wiedijk100Theorems/AbelRuffini.lean`: `AbelRuffini.irreducible_Phi` (irreducibility)
 and `AbelRuffini.gal_Phi` (the Galois group acts on the five complex roots as `S₅`), with
 `AbelRuffini.not_solvable_by_rad` for the roots. The Archive is not part of Mathlib and cannot be
-imported from Tau Ceti, so the statement is a target; the work is to bring that proof into Tau
-Ceti with the conclusion `Polynomial.HasFullSymmetricGaloisGroup`.
+imported from Tau Ceti, so the statement is a target, with the conclusion
+`Polynomial.HasFullSymmetricGaloisGroup`.
 
 *Proof route.* The route of the Archive proof. Eisenstein at `p` gives irreducibility. The
 polynomial is positive at `0`, at most `0` at `1` (as `b + 1 ≤ a`), and nonzero there by
@@ -674,9 +671,8 @@ prime degree give `S₅` by `Polynomial.Gal.galActionHom_bijective_of_prime_degr
 ### Dependencies
 
 Tau Ceti's Galois theory of symmetric algebras for 5.2, whose route is the one of that theorem;
-Layer 1 enters 5.2 only through the alternative route by 1.2;
-[Arithmetic dynamics] 5.59 for the Galois group in 5.3; 5.1 and 5.2 enter 5.3 through a Check
-only; 5.4 uses only Mathlib and Tau Ceti.
+Layer 1 enters 5.2 only through the alternative route by 1.2, and 5.3 through 1.1; 5.3 uses 5.1
+and 5.2 for the Galois group of the general polynomial; 5.4 uses only Mathlib and Tau Ceti.
 
 ## Layer 6: constructible numbers and the theorem of Gauss and Wantzel
 
@@ -689,9 +685,9 @@ Escofier, §5.1, p. 79): `0` and `1` are constructible, and so is every intersec
 distinct lines through constructible points, of such a line with a circle whose centre is
 constructible and whose radius is the distance between two distinct constructible points, and of
 two distinct such circles. `constructibleField`: the smallest subfield of `ℂ` that contains a square
-root of each of its elements (Stewart's Pythagorean closure of `ℚ`, Definition 7.6, p. 92), with
-the API `mem_constructibleField_of_sq_mem` and `constructibleField_le`, proved in
-`Suggested.lean`.
+root of each of its elements (Stewart's Pythagorean closure of `ℚ`, Definition 7.6, p. 92). By
+the definition as an infimum it contains every `z` with `z² ∈ constructibleField`, and it lies in
+every subfield of `ℂ` closed under square roots.
 
 - **Geometry and algebra agree** (`isRulerCompassConstructible_iff`): `z` is constructible exactly
   when `z ∈ constructibleField` (Stewart, Theorem 7.7, p. 93; Escofier, §5.5, p. 83, and §5.7,
@@ -937,7 +933,7 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
   for an arithmetic Frobenius and does not restate it.
 - The elementary symmetric polynomials are algebraically independent by Mathlib's fundamental
   theorem of symmetric polynomials (`MvPolynomial.esymmAlgHom_injective`); 5.1 states the
-  two-line consequence in prose, and a Check of 5.3 uses it.
+  two-line consequence in prose, and 5.3 uses it for the Galois group of the general polynomial.
 - The intermediate fields of a finite Kummer extension `F(Δ^{1/n})/F`, each the Kummer field of
   `Δ ∩ L^{×n}` with degree `[Δ ∩ L^{×n} : Δ ∩ F^{×n}]`, are Tau Ceti's
   (`TauCeti.kummerField_inf_comap_eq`, `TauCeti.finrank_eq_relIndex_inf_comap`), as are the degree
@@ -987,9 +983,9 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
 - Odoni's theorem, that every iterate of the general polynomial of degree `d ≥ 2` over
   `k(s₀, …, s_{d−1})` has the full iterated wreath product of `S_d` as Galois group when
   `(d, char k) ≠ (2, 2)`, is [Arithmetic dynamics] 5.59. Its first level is the Galois group
-  `S_d` of the general polynomial under those hypotheses, and 5.3 consumes it: the Galois group
-  of the general polynomial is not a target here. The cases outside 5.59 (`n ≤ 1`, and `n = 2`
-  in characteristic `2`) are remarks of 5.3 with their one-line reasons. 5.3 owns the
+  `S_d` of the general polynomial under those hypotheses. 5.3 derives that group for every `n`
+  and every field from 5.1 and 5.2, in prose and without a Lean name: the Galois group of the
+  general polynomial is not a target here, and no route here uses 5.59. 5.3 owns the
   irreducibility, by a route that does not use the Galois group, and the theorem of Abel and
   Ruffini; 5.2 owns the fixed field of `Sₙ` on `F(t₁, …, tₙ)` and the degree `n!`, which 5.59
   does not state.
@@ -1002,8 +998,12 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
 - The Galois group over a finite field of a polynomial, of order the least common multiple of
   the degrees of its distinct irreducible factors, is 6.1 of the roadmap
   PolynomialsOverFiniteFields, whose Scope leaves the density of factorization patterns modulo
-  primes to this roadmap. Symmetric polynomials in finitely many variables beyond their
-  algebraic independence belong to a roadmap on symmetric polynomials and binary forms.
+  primes to this roadmap.
+- Symmetric polynomials in finitely many variables beyond the algebraic independence of the
+  elementary ones are the roadmap SymmetricPolynomialsAndBinaryForms: its Layer 1 has the
+  generation of the symmetric polynomials by the complete homogeneous polynomials and by power
+  sums, and its Layer 3 the alternating polynomials. It states neither the fixed field of `Sₙ`
+  on rational functions nor the general polynomial, and nothing of it is used here.
 
 ## Exact supplier contracts
 
@@ -1046,8 +1046,8 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
   integrally closed domain, irreducibility of a monic polynomial from that of its image under a
   ring homomorphism of domains, and Eisenstein's criterion at a prime ideal (5.3,
   irreducibility).
-- `Polynomial.separable_iff_derivative_ne_zero`: an irreducible polynomial over a field is
-  separable exactly when its derivative is not `0` (5.3, the quadratic).
+- `Polynomial.Gal.card_of_separable`: the Galois group of a separable polynomial has as many
+  elements as the degree of its splitting field (5.3, the Galois group).
 - `isSolvable_gal_of_irreducible`, `Equiv.Perm.not_isSolvable`: Abel–Ruffini (5.3).
 - `Polynomial.Gal.galActionHom_bijective_of_prime_degree'`: the prime-degree criterion (5.4).
 - `Sylow.exists_subgroup_card_pow_succ`: subgroups of `2`-groups (6.3).
@@ -1092,9 +1092,6 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
   separable polynomial whose Galois group induces every permutation of the roots; the
   isomorphism of the Galois group with the permutations of the roots; and the criterion by the
   order `n!` for a separable polynomial of degree `n` (5.3, 5.4).
-- `TauCeti.isPretransitive_iff_irreducible` (`TauCeti/FieldTheory/GaloisGroups/Orbits.lean`):
-  for a separable polynomial of positive degree, transitivity on the roots and irreducibility
-  are equivalent (5.3, the quadratic).
 - `MvPolynomial.renameStabilizer` (`TauCeti/FieldTheory/GaloisGroups/Resolvent/Symmetric.lean`):
   the stabilizer of a polynomial under renaming of the variables (named in *Scope*).
 - `Representation.isGaloisGroup_fractionRing_symmetricAlgebraInvariants`,
@@ -1190,12 +1187,10 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
 
 - 5.59: for `d ≥ 2` and a field `k` with `(d, char k) ≠ (2, 2)`, every iterate of
   `x^d + s_{d−1} x^{d−1} + ⋯ + s₀` over `k(s₀, …, s_{d−1})` is separable and its Galois group is
-  the full automorphism group of the preimage tree of `0`. Consumed at the first level, where
-  that group is the group of all permutations of the `d` roots: the Galois group `Sₙ` of the
-  general polynomial in 5.3 and the route of the theorem of Abel and Ruffini, for `n ≥ 5`.
-- 5.42: for a separable iterate, the level group is `Polynomial.Gal` acting on the roots through
-  `Polynomial.Gal.galActionHom`; it turns the statement of 5.59 into
-  `Polynomial.HasFullSymmetricGaloisGroup` (5.3).
+  the full automorphism group of the preimage tree of `0`. At the first level, read through
+  5.42 (the level group is `Polynomial.Gal` acting on the roots), this is the Galois group `Sₙ`
+  of the general polynomial, which 5.3 derives from 5.1 and 5.2 for every `n` and every field.
+  Named in the Summary, in 5.3 and in *Scope*; not used.
 
 ### From [Multiquadratic]
 
@@ -1212,9 +1207,9 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
 
 ## Prior formalization
 
-[lean-POLY](https://github.com/bjbraams/lean-POLY) (Apache-2.0), by the author of this roadmap,
-at commit `ee86ee8`, proves without `sorry` the statements of this roadmap in other forms. It is
-cited as a source, not as the specification:
+[lean-POLY](https://github.com/bjbraams/lean-POLY) (Apache-2.0), at commit `ee86ee8`, proves
+without `sorry` the statements of this roadmap in other forms. It is cited as a source, not as
+the specification:
 - POLY/Galois/SplittingField.lean: exists_ringEquiv_extend, of_map_eq_mul and
   finrank_dvd_factorial_natDegree; the homomorphism form of 1.1 is not stated separately.
 - POLY/Galois/Kummer.lean: lagrangeResolvent as a function rather than a linear map, with
@@ -1229,8 +1224,8 @@ cited as a source, not as the specification:
 - POLY/Galois/GeneralPolynomial.lean and QuinticExamples.lean: permAlgEquivHom, symmetricSubfield,
   genericPolynomial, fixedField_range_permAlgEquivHom, isGalois_symmetricSubfield,
   exists_irreducible_hasFullSymmetricGaloisGroup, hasFullSymmetricGaloisGroup_genericPolynomial
-  (the Galois group that 5.3 takes from [Arithmetic dynamics] 5.59, there for every degree and
-  field through the fixed field of 5.2), not_solvableByRadicals_genericPolynomial (in
+  (the Galois group of 5.3, for every degree and field, by the route given there through the
+  fixed field of 5.2), not_solvableByRadicals_genericPolynomial (in
   characteristic `0`, through its own radical-tower predicate) and
   hasFullSymmetricGaloisGroup_X_pow_five_sub_C_mul_X_add_C.
 - POLY/Galois/Constructible.lean, QuadraticTower.lean and Tower.lean: constructibleField,
@@ -1245,7 +1240,7 @@ two of the hundred theorems of Wiedijk's list:
   `AbelRuffini.gal_Phi` and `AbelRuffini.not_solvable_by_rad`, for `X⁵ − aX + b` with a prime `p`
   dividing `a` and `b`, `p²` not dividing `b`, and `b < a`. These are the hypotheses of 5.4, and
   the conclusion of `AbelRuffini.gal_Phi`, that the Galois group acts bijectively on the complex
-  roots, is that of 5.4 for an irreducible polynomial. 5.4 is a port of that proof.
+  roots, is that of 5.4 for an irreducible polynomial. That proof is the route of 5.4.
 - `Archive/Wiedijk100Theorems/SolutionOfCubicQuartic.lean`: `Theorems100.cubic_eq_zero_iff` and
   `Theorems100.quartic_eq_zero_iff`, the roots of the general cubic over a field in which `2` and
   `3` are invertible and of the general quartic over a field in which `2` is invertible, with

@@ -41,9 +41,11 @@ and of isomorphisms to splitting fields, `IsSplittingField.exists_ringHom_extend
 non-vanishing `exists_lagrangeResolvent_ne_zero`. All of Layer 4: Cardano's formula `cardano`
 with `exists_cardano` and `exists_cardano_of_roots`, Vieta's formulas `vieta_of_X_pow_four_add`,
 Ferrari's cubic `ferrari_prod_X_sub_C_sq` with `ferrari_prod` and `ferrari_sum`, and Ferrari's
-factorization `ferrari_factorization`. In Layer 5: `MvPolynomial.permAlgEquivHom_algebraMap` and
-`MvPolynomial.permAlgEquivHom_injective`. In Layer 6: `mem_constructibleField_of_sq_mem` and
-`constructibleField_le`. In Layer 7: the class-function sum `sum_natCard_carrier_filter`.
+factorization `ferrari_factorization`. In Layer 5: the faithfulness of the action
+`MvPolynomial.permAlgEquivHom_injective`. In Layer 7: the class-function sum
+`sum_natCard_carrier_filter`. The facts that hold by unfolding a definition (the action of `Sₙ`
+on a polynomial is the renaming of its variables; `constructibleField` contains the square roots
+of its elements and lies in every subfield closed under square roots) are in prose in the README.
 
 Two statements are derived here from targets, and are proved once those are:
 `MvPolynomial.isGalois_symmetricSubfield`, from the fixed field of the symmetric group by Artin's
@@ -56,9 +58,9 @@ statement or from a supplier: the uniqueness of splitting fields over `K` (the c
 1.1, which is Mathlib's `Polynomial.IsSplittingField.algEquiv`); the algebraic independence of the
 elementary symmetric polynomials in 5.1 (Mathlib's `MvPolynomial.esymmAlgHom_injective` read
 through `algebraicIndependent_iff_injective_aeval`); and the Galois group `Sₙ` of the general
-polynomial in 5.3, which for `n ≥ 2` and `(n, char F) ≠ (2, 2)` is the first level of Odoni's
-theorem, ArithmeticDynamics 5.59, and in the remaining cases (`n ≤ 1`, and the quadratic in
-characteristic `2`) follows in a line from the irreducibility stated here. Two statements of 2.1
+polynomial in 5.3, which follows for every `n` and every field from 5.1, the degree `n!` of
+`MvPolynomial.isGalois_symmetricSubfield` and `IsSplittingField.exists_ringEquiv_extend`, by Tau
+Ceti's criterion by the order of the Galois group. Two statements of 2.1
 are remarks there and not statements here, because ClassicalArithmeticCompletion 7.71 states
 them for the resolvents of a finite Galois group: the eigenvector identity in the Galois case,
 and `(1, y) ∈ F`, the trace.
@@ -632,14 +634,6 @@ def MvPolynomial.symmetricSubfield :
     algebraMap (MvPolynomial (Fin n) F) _
       (MvPolynomial.esymm (Fin n) F ((i : ℕ) + 1)))
 
-/-- On polynomials the action of `Sₙ` on `F(t₁, …, tₙ)` renames the variables. -/
-theorem MvPolynomial.permAlgEquivHom_algebraMap (σ : Equiv.Perm (Fin n))
-    (p : _root_.MvPolynomial (Fin n) F) :
-    permAlgEquivHom F n σ (algebraMap _ _ p) =
-      algebraMap _ (FractionRing (_root_.MvPolynomial (Fin n) F))
-        (_root_.MvPolynomial.rename σ p) := by
-  simp [permAlgEquivHom]
-
 /-- The action of `Sₙ` on `F(t₁, …, tₙ)` is faithful: a permutation is determined by its effect
 on the variables. -/
 theorem MvPolynomial.permAlgEquivHom_injective : Function.Injective (permAlgEquivHom F n) := by
@@ -706,18 +700,21 @@ def genericPolynomial : (FractionRing (MvPolynomial (Fin n) F))[X] :=
 §2, Example 4, p. 272, where it follows from the Galois group). The route here is direct:
 setting the variables `k ≥ 1` to `0` gives `Xⁿ + t₀`, which is Eisenstein at `t₀`.
 
-That the general polynomial has Galois group `Sₙ` is not stated here. For `n ≥ 2` and
-`(n, char F) ≠ (2, 2)` it is the first level of Odoni's theorem, ArithmeticDynamics 5.59. For
-`n ≤ 1` there is at most one root. For `n = 2` the polynomial is irreducible and separable, so the
-group is transitive on the two roots, by Tau Ceti's `TauCeti.isPretransitive_iff_irreducible`
-(`TauCeti/FieldTheory/GaloisGroups/Orbits.lean`). -/
+That the general polynomial has Galois group `Sₙ` is not stated here; the README derives it in
+5.3, for every `n` and every field. The isomorphism `aⱼ ↦ (-1)ʲ sⱼ` of `F(a₁, …, aₙ)` with
+`F(s₁, …, sₙ)` carries the general polynomial to `∏ᵢ (X - tᵢ)`, whose splitting field
+`F(t₁, …, tₙ)` has degree `n!` (`MvPolynomial.isGalois_symmetricSubfield`); by
+`IsSplittingField.exists_ringEquiv_extend` the splitting field of the general polynomial has the
+same degree, which is the order of its Galois group (`Polynomial.Gal.card_of_separable`), and
+`Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree` concludes. -/
 theorem irreducible_genericPolynomial (hn : 1 ≤ n) : Irreducible (genericPolynomial F n) := by
   sorry
 
 /-- **The theorem of Abel and Ruffini** (Stewart, Theorem 18.16, p. 211; Escofier, §12.5.4,
 p. 211): for `n ≥ 5` no root of the general polynomial in an algebraic closure of
-`F(a₁, …, aₙ)` is expressible by radicals, over every field. The route takes the Galois group `Sₙ`
-from ArithmeticDynamics 5.59 and the irreducibility from `irreducible_genericPolynomial`. For
+`F(a₁, …, aₙ)` is expressible by radicals, over every field. The route takes the irreducibility
+from `irreducible_genericPolynomial` and the Galois group `Sₙ` from the fixed field of `Sₙ`, as
+described there. For
 `n ≤ 4` the Galois group is solvable, by Tau Ceti's `TauCeti.isSolvable_gal_of_natDegree_le_four`
 (`TauCeti/FieldTheory/GaloisGroups/Degree.lean`). -/
 theorem notMem_solvableByRad_of_mem_rootSet_genericPolynomial (hn : 5 ≤ n)
@@ -728,13 +725,16 @@ theorem notMem_solvableByRad_of_mem_rootSet_genericPolynomial (hn : 5 ≤ n)
       (AlgebraicClosure (FractionRing (MvPolynomial (Fin n) F))) := by
   sorry
 
-/-- **A family of quintics with Galois group `S₅`** (Stewart, Lemma 15.9, p. 176, and
-Theorem 15.10, p. 177; Lang, Chapter VI, §2, Example 6, p. 273): if a prime `p` divides the
-natural numbers `a` and `b`, `p²` does not divide `b`, and `b < a`, then `X⁵ - aX + b` over `ℚ`
-has Galois group `S₅`. The Mathlib Archive proves this with the same hypotheses
-(`AbelRuffini.irreducible_Phi` and `AbelRuffini.gal_Phi`, with `AbelRuffini.not_solvable_by_rad`
-for the roots, in `Archive/Wiedijk100Theorems/AbelRuffini.lean`); the Archive is not part of
-Mathlib and cannot be imported, so the statement is a target, and that proof is the route. -/
+/-- **A family of quintics with Galois group `S₅`**: if a prime `p` divides the natural numbers
+`a` and `b`, `p²` does not divide `b`, and `b < a`, then `X⁵ - aX + b` over `ℚ` has Galois group
+`S₅`. The sources state the criterion (an irreducible polynomial of prime degree `p` over `ℚ`
+with exactly two nonreal roots has group `S_p`: Stewart, Lemma 15.9, p. 176; Lang, Chapter VI,
+§2, Example 6, p. 273) and one quintic each (`X⁵ - 6X + 3` in Stewart, Theorem 15.10, p. 177;
+`X⁵ - 4X + 2` in Lang's example). The family with these hypotheses is that of the Mathlib
+Archive (`AbelRuffini.irreducible_Phi` and `AbelRuffini.gal_Phi`, with
+`AbelRuffini.not_solvable_by_rad` for the roots, in
+`Archive/Wiedijk100Theorems/AbelRuffini.lean`); the Archive is not part of Mathlib and cannot be
+imported, so the statement is a target, and that proof is the route. -/
 theorem hasFullSymmetricGaloisGroup_X_pow_five_sub_C_mul_X_add_C {a b p : ℕ} (hp : p.Prime)
     (hpa : p ∣ a) (hpb : p ∣ b) (hp2b : ¬p ^ 2 ∣ b) (hab : b < a) :
     (X ^ 5 - C (a : ℚ) * X + C (b : ℚ)).HasFullSymmetricGaloisGroup := by
@@ -744,9 +744,10 @@ theorem hasFullSymmetricGaloisGroup_X_pow_five_sub_C_mul_X_add_C {a b p : ℕ} (
 -- algebraic independence (5.1), the passage of a Galois group to fraction fields with the
 -- generation of the symmetric polynomials by the elementary ones (5.2), the three steps of the
 -- irreducibility of the general polynomial (Gauss's lemma, reduction along a ring homomorphism,
--- Eisenstein), the separability of an irreducible polynomial, Tau Ceti's criterion for Galois
--- group `Sₙ` and the isomorphism with the permutations of the roots, Mathlib's direction of
--- Galois's theorem with the non-solvability of `Sₙ`, and the criterion for prime degree.
+-- Eisenstein), the order of the Galois group of a separable polynomial, Tau Ceti's criterion for
+-- Galois group `Sₙ` by that order and the isomorphism with the permutations of the roots,
+-- Mathlib's direction of Galois's theorem with the non-solvability of `Sₙ`, and the criterion
+-- for prime degree.
 #check @MvPolynomial.esymmAlgHom_injective
 #check @algebraicIndependent_iff_injective_aeval
 #check @IsGaloisGroup.to_isFractionRing
@@ -754,7 +755,7 @@ theorem hasFullSymmetricGaloisGroup_X_pow_five_sub_C_mul_X_add_C {a b p : ℕ} (
 #check @Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map
 #check @Polynomial.Monic.irreducible_of_irreducible_map
 #check @Polynomial.irreducible_of_eisenstein_criterion
-#check @Polynomial.separable_iff_derivative_ne_zero
+#check @Polynomial.Gal.card_of_separable
 #check @Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree
 #check @Polynomial.HasFullSymmetricGaloisGroup.nonempty_mulEquiv
 #check @isSolvable_gal_of_irreducible
@@ -791,16 +792,6 @@ inductive IsRulerCompassConstructible : ℂ → Prop
 root of each of its elements (Stewart's Pythagorean closure of `ℚ`, Definition 7.6, p. 92). -/
 def constructibleField : Subfield ℂ :=
   sInf {K : Subfield ℂ | ∀ z : ℂ, z ^ 2 ∈ K → z ∈ K}
-
-/-- `constructibleField` contains the square roots of its elements. -/
-theorem mem_constructibleField_of_sq_mem {z : ℂ} (hz : z ^ 2 ∈ constructibleField) :
-    z ∈ constructibleField :=
-  Subfield.mem_sInf.2 fun K hK ↦ hK z (Subfield.mem_sInf.1 hz K hK)
-
-/-- `constructibleField` lies in every subfield closed under square roots. -/
-theorem constructibleField_le {K : Subfield ℂ} (hK : ∀ z : ℂ, z ^ 2 ∈ K → z ∈ K) :
-    constructibleField ≤ K :=
-  sInf_le hK
 
 /-- **Ruler-and-compass constructibility is membership in `constructibleField`** (Stewart,
 Theorem 7.7, p. 93; Escofier, §5.5, p. 83, and §5.7, p. 85). -/
@@ -948,8 +939,7 @@ the proportion among the rational primes `p ≤ N`. -/
 theorem tendsto_card_primes_factorDegrees {f : ℤ[X]} (hf : f.Monic)
     (hsep : (f.map (Int.castRingHom ℚ)).Separable) (lam : Multiset ℕ) :
     Tendsto (fun N : ℕ ↦
-        (((Finset.range (N + 1)).filter fun p ↦ ∃ hp : p.Prime,
-            haveI := Fact.mk hp
+        (((Finset.range (N + 1)).filter fun p ↦ ∃ _ : Fact p.Prime,
             (f.map (Int.castRingHom (ZMod p))).Separable ∧ f.factorDegrees p = lam).card : ℝ) /
           ((Finset.range (N + 1)).filter Nat.Prime).card)
       atTop
