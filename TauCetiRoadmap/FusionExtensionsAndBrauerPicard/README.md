@@ -1,4 +1,4 @@
-# Roadmap: fusion extensions and the Brauer–Picard categorical group
+# Roadmap: fusion extensions and the Brauer–Picard categorical 2-group
 
 **Summary.** This roadmap constructs the Brauer–Picard categorical group
 of a fusion category and classifies its faithful finite-group graded
@@ -13,7 +13,8 @@ chosen cohomology classes.
 
 TensorMoritaAndCentres supplies exact bimodule categories, balanced
 products and centre transport. CohomologyOfGroups supplies cochains,
-cohomology with nontrivial coefficient actions and torsors.
+cohomology with nontrivial coefficient actions. This roadmap constructs
+the classification torsor actions using the existing group-action vocabulary.
 TensorGroupActionsAndEquivariantization supplies coherent actions and
 G-crossed structures. ConcreteFusionCategories supplies pointed and
 pre-metric coordinates for explicit Brauer–Picard computations.
@@ -21,6 +22,12 @@ Layer 0 builds the categorical groups, Layer 1 the centre and metric
 comparisons, Layer 2 the O₃/product theory, Layer 3 the O₄/associator
 classification, and Layer 4 braided crossed extensions and concrete
 applications.
+
+**Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
+and authorized publication. The original roadmap draft was developed with
+**sol 6.1**, using **the textbooks and papers cited in References** as
+mathematical sources. Drafting and the author-side source/interface repairs
+were AI-assisted; this attribution does not claim independent expert review.
 
 ## Conventions
 
@@ -42,7 +49,7 @@ through the centre-transport homomorphism of Layer 1. k× has trivial
 G-action. Use normalized multiplicative cochains and translate to the
 existing additive cohomology API through Additive(k×) and Additive(Z_inv).
 
-The Brauer–Picard categorical group has objects invertible C-bimodule
+The Brauer–Picard categorical 2-group has objects invertible C-bimodule
 categories, 1-morphisms bimodule equivalences and 2-morphisms natural
 isomorphisms. Its connected-component group is BrPic(C); its next two
 homotopy groups are Z_inv and k×. This bookkeeping does not require
@@ -66,26 +73,32 @@ Morita witnesses and its effect on invertible bimodules.
 
 Construct BrPic(C) as equivalence classes of invertible C-C bimodules,
 its multiplication, identity, inverse and invariance under Morita
-transport. Build the categorical group with transformations as well as
+transport. Build the categorical 2-group with equivalences and natural isomorphisms,
+then its 1-truncation by identifying isomorphic equivalences, as well as
 its group of components. Identify bimodule autoequivalences of the
 regular bimodule with invertible central objects. Identify automorphisms
 of the identity bimodule equivalence with k×, using End(1)=k.
 Prove these identifications natural under conjugation by invertible
 bimodules; this supplies the coefficient action used in Layer 2.
-*Needs:* 0.1 and the module-functor/centre comparison.
+*Needs:* 0.1 and TensorMoritaAndCentres §§0.2, 3.1.
+Source: [ENO] §§4.1–4.2, Proposition 7.1.
 
 ### 0.3 Picard groups of braided categories
 
 For braided fusion B, equip a B-module with the right action induced by
-the braiding and define the Picard categorical group of invertible
+the braiding and define the Picard categorical 2-group of invertible
 B-modules under balanced products. Construct the comparison to BrPic(B)
 with its coherent product maps. Define the two α-induction functors
 B→Fun_B(M,M) using braiding and inverse braiding, respectively. For
 invertible M prove these are equivalences and define the induced braided
-autoequivalence when B is nondegenerate. Specify composition order and
+autoequivalence `∂_M=(α⁻_M)⁻¹ α⁺_M` for every braided B. Specify composition order and
 prove the resulting Pic(B)→Aut_br(B) comparison is an isomorphism in
 the nondegenerate case. Do not claim this is an isomorphism for arbitrary
-braided B. *Needs:* 0.1–0.2 and braided centralizers; [ENO] §5.
+braided B. *Needs:* 0.1–0.2 and
+BraidedFusionAndModularData §§0.1–0.2, 1.2 over algebraically closed
+characteristic-zero k. Source: [DN] §2.9, Theorem 4.3, Lemma 4.4,
+Remark 4.5 and Corollary 4.6. The latter proves the isomorphism
+under factorizability; [ENO] §5 alone is not its proof.
 
 ## Layer 1: centres and pointed computations
 
@@ -105,20 +118,25 @@ TensorMoritaAndCentres Layer 3; [ENO] Theorems 1.1 and 5.2.
 
 ### 1.2 Pointed metric coordinates and Lagrangian correspondences
 
-For finite abelian A, identify Z(Vec_A) with the pointed category on
-A⊕A* and q(a,χ)=χ(a), where A*=Hom(A,k×). Identify the centre's
-braided autoequivalences with automorphisms preserving q, and prove
-BrPic(Vec_A)≅O(A⊕A*,q). The parameter is the quadratic form q,
-not just its associated bicharacter in even order.
+For finite abelian A, identify `Z(Vec_A)` with the pointed category on
+`A⊕A*` and `q(a,χ)=χ(a)`, where `A*=Hom(A,k×)`. Identify its braided
+autoequivalences with metric isometries and prove
+`BrPic(Vec_A)≅O(A⊕A*,q)`. The quadratic form, rather than its
+bicharacter alone, is required in even order. Source: [ENO] Corollary 1.2.
 
-Construct the category of Lagrangian correspondences between finite
-metric groups: a correspondence is a Lagrangian subgroup of the product
-with one quadratic form inverted. Prove the relation/composition
-construction and its correspondence with pointed bimodule categories,
-including multiplicities for noninvertible compositions. For invertible
-bimodules identify the graphs of metric isometries and recover the group
-calculation. *Needs:* 1.1, ConcreteFusionCategories Layers 0–2,
-finite abelian duality and [ENO] §§2.6, 10.
+Construct the category Lag of finite metric groups, with morphisms
+formal nonnegative-integer combinations of Lagrangian subgroups of
+`(E₁⊕E₂,q₁⁻¹⊕q₂)`. Relational composition is weighted by the number
+of intermediate elements; prove associativity with that multiplicity.
+Prove the equivalence between the category of finite abelian groups with
+`Vec_A–Vec_B` bimodule-category equivalence classes as morphisms and
+the full subcategory of Lag on hyperbolic metric groups `A⊕A*`.
+This assertion concerns untwisted pointed categories and hyperbolic
+metric groups, not arbitrary pointed or braided categories.
+Isomorphisms in Lag are exactly graphs of metric isometries.
+*Needs:* 1.1, ConcreteFusionCategories §§0.1–0.2, 1.1, 2.1–2.2 and
+finite abelian duality. Source: [ENO] Lemma 10.1, Proposition 10.2,
+Proposition 10.3, Theorem 10.4 and Corollary 10.5 in §§10.1–10.3.
 
 ## Layer 2: product systems and the first obstruction
 
@@ -137,8 +155,9 @@ products; [ENO] Theorem 6.1 and §8.3.
 
 Compare m_{gh,l}(m_{g,h}⊠id) and m_{g,hl}(id⊠m_{h,l}) with the
 balanced associator. Their defect is a bimodule autoequivalence of
-M_{ghl}; transport it to Z_inv through 0.2. Prove the normalized
-3-cocycle identity with the action induced by c. Define
+M_{ghl}; transport it to Z_inv through 0.2. Prove that conjugation on regular-bimodule autoequivalences from 0.2
+agrees with the centre-transport action of 1.1, including composition
+order. Prove the normalized 3-cocycle identity with this single action induced by c. Define
 O₃(c)∈H³(G,Z_inv), prove independence of representatives/product
 choices and naturality under group restriction and Morita transport.
 
@@ -216,13 +235,20 @@ crossed braiding and coherent action from the lift and prove the inverse
 extraction. The ordinary BrPic extension classification lacks this
 crossed braiding data. *Needs:* 0.3, the algebraic obstruction machinery
 of Layers 2–3 and TensorGroupActionsAndEquivariantization Layer 3;
-[ENO] Theorem 7.12 and its Picard categorical-group interpretation.
+[ENO] Theorem 7.12 proves the categorical 2-group correspondence,
+with crossed braiding extracted through (39). The O₃/O₄ and torsor
+formulation is a target here: adapt the algebraic defect proof of
+[ENO] §§8.3–8.9 to Pic(B), identify its higher groups as Inv(B), k×,
+and retain the α-induction action on Inv(B). The source does not
+state all of these crossed obstruction formulas directly.
 
 ### 4.2 Crossed products and Tambara–Yamagami extensions
 
 For a coherent tensor G-action on C, identify the extension data of
 C⋊G, prove its obstructions vanish with their displayed trivializations,
-and relate its centre to C^G by the supplied Morita witness.
+and relate its centre to C^G by TensorGroupActionsAndEquivariantization
+§1.3. Source: [ENO] Remark 7.11; the explicit crossed-product
+construction and Morita witness are supplied by that section.
 
 For C=Vec_A and G=C₂, construct the component class associated with a
 nondegenerate symmetric bicharacter χ. Identify the induced action on
@@ -231,8 +257,11 @@ H^i(C₂,A⊕A*)=0 for i>0 in this induced module. Compute
 H⁴(C₂,k×)=0 and H³(C₂,k×)≅{±1}, then realize the two choices as
 TY(A,χ,τ), τ²=|A|⁻¹, with the explicit comparison to
 ConcreteFusionCategories 3.1. This calculation does not require its
-classification theorem in 3.2. *Needs:* 1.2, Layers 2–3, scalar cyclic
-group cohomology and the independent TY construction; [ENO] 9.2.
+classification theorem in 3.2. *Needs:* 1.2, Layers 2–3,
+TensorGroupActionsAndEquivariantization §1.3, ConcreteFusionCategories
+§3.1, CohomologyOfGroups §1.4 for Shapiro and Mathlib’s
+`Rep.FiniteCyclicGroup` API for cyclic cohomology; [ENO] Example
+9.4 in §9.2.
 
 ## Worked examples
 
@@ -268,15 +297,17 @@ are not required to discharge the algebraic targets.
 
 ### From TensorMoritaAndCentres
 
-Use mixed balanced bimodule products, inverse Morita witnesses, the
-module 2-equivalence and braided centre transport. The stronger
+Use §§0.1–0.2, 2.1 for mixed balanced bimodule products,
+§§1.1–1.2, 2.2 for inverse witnesses and the module 2-equivalence,
+and §§3.1–3.2 for braided centre transport. The stronger
 2-truncation/full-faithfulness argument for 1.1 is a target here; do not
 infer it solely from existence of a Morita witness with given centres.
 
 ### From CohomologyOfGroups
 
-Use normalized cochains with a specified action, H²/H³/H⁴, coboundaries,
-restriction, cyclic calculations and Shapiro's lemma. Twisted coefficients
+Use §6.1 for normalized cochains with a specified action, H²/H³/H⁴
+and coboundaries, and §1.4 for Shapiro’s lemma. Finite cyclic
+calculations use Mathlib’s `Rep.FiniteCyclicGroup` API. Twisted coefficients
 on Inv(Z(C)) are required for O₃; k× coefficients for O₄ are trivial.
 Torsor actions use the existing group-action/torsor vocabulary.
 
@@ -285,18 +316,23 @@ Torsor actions use the existing group-action/torsor vocabulary.
 Layers 0–2 supply Vec_A, abelian cocycles, pre-metric quadratic forms
 and their braided classification for 1.2. Its independent TY construction
 3.1 supplies the example comparison in 4.2. Its later classification
-3.2 consumes 4.2 here; these layer-level dependencies form no cycle.
+3.2 proves direct normal-form classification without this roadmap.
+The obstruction-theoretic interpretation is owned only by 4.2 here;
+there is no reverse supplier edge.
 
 ### From TensorGroupActionsAndEquivariantization
 
-Use coherent actions, crossed products and the definition/transport of
-braided G-crossed categories, including crossed hexagons, in Layer 4.
+Use §0.1 for coherent actions, §1.3 for crossed products and their
+Morita witness, and §§3.1–3.2 for braided G-crossed categories
+and crossed hexagons in Layer 4.
 That roadmap uses general Morita theory but not this obstruction
 classification to build its actions or inverse equivariantization.
 
 ### From BraidedFusionAndModularData and Mathlib/Tau Ceti
 
-Use the centre's braided carrier, centralizers and nondegeneracy,
+Use the centre's braided carrier and BraidedFusionAndModularData
+§§0.1–0.2, 1.2 for centralizers and nondegeneracy over algebraically
+closed characteristic-zero k,
 existing module functors, natural isomorphisms, monoidal structures,
 balanced universal properties, quotient groups, group actions and scalar
 cohomology carriers. New categorical-group structures extend this data;
@@ -309,5 +345,7 @@ no placeholder Prop field replaces their pentagon laws.
   Theorems 1.1/5.2 (centre comparison), §§3–6 (bimodules), §7
   (categorical groups and crossed extensions), §8 (algebraic obstruction
   proof), §§9.2/10 (TY and Lagrangian calculations).
-- [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*,
-  AMS, 2015: §§7.12, 7.16, 8.23–8.24 and 9.7, with authors' errata.
+
+- [DN] A. Davydov, D. Nikshych, *The Picard crossed module of a braided
+  tensor category*, arXiv:1202.0061, §2.9, Theorem 4.3, Lemma 4.4,
+  Remark 4.5 and Corollary 4.6.
