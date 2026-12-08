@@ -2248,6 +2248,8 @@ AdelicUnitaryGroupsAndAlgebraicModularForms §3.6 (the Iwasawa decomposition), �
 products, the `p`-adic gauge and the integrality of class-sum pairings), and its §5.1, §8.5 (c), §8.6 (a), (b)
 (the Petersson product as the inner product of `L²` for the quotient measure, forms of a parameter as cusp forms,
 algebraic forms and their gauge as algebraic modular forms with `p`-adic coefficients and their lattice);
+IntegralRepresentationsOfGeneralLinearGroups §1.1 (i), §2.2 (b) (the hook number `H(κ)` as the Fock norm of the highest
+weight vector, and its bound `H ≤ (L^L)^3` for `‖κ‖ ≤ L`);
 IdelicReciprocityCountsAndCyclotomicClassGroups §7.1 (b), (d) (the class group of `U(1)` of level `Q`, finite, and
 the characters of weight `0` with tame part trivial off `Q` as its characters), §7.5 (a), §8.5 (c) (the values of an
 algebraic Hecke character, and the base change times a power of the idele norm as an algebraic Hecke character with its
