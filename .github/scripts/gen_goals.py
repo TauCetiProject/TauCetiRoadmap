@@ -589,7 +589,8 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]]) -> list[str]:
     of them. What a list records for a section (a mark other than `[ ]`, a clause the generator does not
     write) is projected into every list that contains it, into each goal's `state`, a list keeping what it
     records itself; two lists that record different marks (`[x]`, `[~]`) or different values of one
-    clause (`partial: #17`, `partial: #18`) for a section conflict, and nothing is projected for it. A
+    clause (`partial: #17`, `Partial: #18`) for a section conflict, and nothing is projected for it. A
+    clause is its key, in any case, and its value up to spacing; the first spelling read is projected. A
     section must also have one key in all of them. The problems, keys and conflicts, are returned."""
     keys: dict[tuple[str, str], dict] = collections.defaultdict(dict)
     keyed: dict[tuple[str, int], dict] = collections.defaultdict(dict)
@@ -621,7 +622,7 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]]) -> list[str]:
         values, clauses = collections.defaultdict(set), []
         for _f, _m, kept in recs:
             for c in kept:
-                values[clause_key(c)].add(" ".join(c.split()))
+                values[clause_key(c)].add(" ".join(c.partition(":")[2].split()))
                 if clause_key(c) not in {clause_key(x) for x in clauses}:
                     clauses.append(c)
         if len(marks) > 1 or any(len(v) > 1 for v in values.values()):
