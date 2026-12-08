@@ -1711,7 +1711,9 @@ henselian reconstruction, coefficient descent and Layer 3b, absolute irreducibil
 that representation: `IsAbsolutelyIrreducible` asks of the family of matrices `ρ̄(g)` that `d > 0`
 and that after every extension to an algebraically closed field no proper nonzero subspace is
 stable. Two copies of the trivial character are not absolutely irreducible, while every character
-is.
+is. ArithmeticGaloisRepresentations §1.7 defines the same notion for a representation on a module,
+`ContinuousRep.IsAbsolutelyIrreducible`, in Burnside's form, with its equivalence with irreducibility
+over the algebraic closure.
 
 **Checks.**
 

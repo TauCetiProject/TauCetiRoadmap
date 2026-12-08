@@ -2263,8 +2263,9 @@ under this roadmap.
 - **The Bahadur–Kiefer theorem**: the almost sure order
   `limsup n^{3/4} |Rₙ|/(log log n)^{3/4} = (32 p(1 - p)/27)^{1/4}/f(ξ_p)` of the Bahadur remainder.
   It needs the law of the iterated logarithm for the oscillation modulus of the uniform empirical
-  process, and neither Mathlib nor Tau Ceti has a law of the iterated logarithm; 5.8 owns the
-  representation in probability.
+  process, which LawOfTheIteratedLogarithm does not state: it supplies the scalar laws for partial
+  sums, and StochasticCalculus §6.3 the law for Brownian motion; 5.8 owns the representation in
+  probability.
 - **Hampel's general optimal bounded-influence estimators** beyond the location case of 9.5.
 - **Further empirical-process theory**: Talagrand's and Bousquet's concentration inequalities,
   multiplier and exchangeable bootstrap central limit theorems, empirical processes of dependent
