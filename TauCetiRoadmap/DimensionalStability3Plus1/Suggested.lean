@@ -20,7 +20,7 @@ namespace TauCetiRoadmap.DimensionalStability3Plus1
 open Real Filter Set
 open scoped Topology
 
-/-! ## Layer 1: Classical orbital restoring rate (Ehrenfest 1917) -/
+/-! ## Layer 1: Classical orbital restoring rate (Ehrenfest 1918) -/
 
 /-- Effective radial force `G(r) = L² / r³ - k r^(1 - d)` in `d` spatial dimensions. -/
 noncomputable def radialForce (L k : ℝ) (d : ℕ) (r : ℝ) : ℝ :=

@@ -2,7 +2,7 @@
 
 **Summary.** In `d` spatial dimensions under Gauss's inverse-power law `F(r) = -k / r^(d-1)` (`k > 0`), a circular orbit of radius `r₀` under the effective radial force `G(r) = L² / r³ - k / r^(d-1)` has restoring derivative `G'(r₀) = (d - 4) k r₀^(-d)`, so circular-orbit equilibria `(r₀, 0)` of the radial ODE `(r, v)' = (v, G(r))` on `(0, ∞) × ℝ` are Lyapunov stable if and only if `d < 4`. On the quantum side, under a spatial dilation `λ > 0`, the kinetic–potential scaling functional `E(λ) = λ² T - k λ^(d-2) W` (`T, W > 0`) is bounded below for every coupling `k > 0` if and only if `d = 3` among `d ≥ 3` (while `d = 4` requires `k W ≤ T` and `d ≥ 5` is unbounded below), matching the `C_c^∞(ℝ^d \ {0})` quadratic form classification of `-Δ - k |x|^(-(d-2))`. Together, classical Lyapunov orbital stability and uniform-in-coupling quantum lower-boundedness among `d ≥ 3` hold if and only if `d = 3` (`d + 1 = 4`, with the `+1` temporal axis taken by construction).
 
-The results are classical (Ehrenfest 1917, Tangherlini 1963, Landau–Lifshitz (1977), §35). The roadmap builds on `IntegrableSystems` (§4.2 planar central forces on `T*ℝ_(>0)`), `LyapunovStabilityOfODEs` (1.2 `IsLyapunovStable`), and `BertrandsTheoremAndTheKeplerProblem` (1.2 instability at a potential maximum), `QuantumFoundations` (§8.1 unitary dilation group on `L²(ℝ^d)` and virial scaling), `HardyHilbertAndCarlemanInequalities` (half-line Hardy inequality for radial reductions), and `HardyAndRellichInequalitiesInSeveralVariables` (§1.1, §1.3 for the `d`-dimensional `C_c^∞(ℝ^d \ {0})` Hardy constant).
+The results are classical (Ehrenfest 1918, communicated 1917; Landau–Lifshitz (1977), §35; Tangherlini (1963) for the dimensionality-of-space selection, cited from its abstract only). The roadmap builds on `IntegrableSystems` (§4.2 planar central forces on `T*ℝ_(>0)`), `LyapunovStabilityOfODEs` (1.2 `IsLyapunovStable`), and `BertrandsTheoremAndTheKeplerProblem` (1.2 instability at a potential maximum), `QuantumFoundations` (§8.1 unitary dilation group on `L²(ℝ^d)` and virial scaling), `HardyHilbertAndCarlemanInequalities` (half-line Hardy inequality for radial reductions), and `HardyAndRellichInequalitiesInSeveralVariables` (§1.1, §1.3 for the `d`-dimensional `C_c^∞(ℝ^d \ {0})` Hardy constant).
 
 ## Conventions
 
@@ -12,22 +12,22 @@ The results are classical (Ehrenfest 1917, Tangherlini 1963, Landau–Lifshitz (
 - **Dilation scaling energy and coupling-uniform predicates.** `dilationEnergy d k T W lam = lam ^ 2 * T - k * lam ^ ((d : ℤ) - 2) * W`. `BddBelowAllCouplings d T W` means: for all `k > 0`, `(fun lam => dilationEnergy d k T W lam) '' Set.Ioi 0` is `BddBelow`. `QuantumCoulombStable d` means: for all `k > 0`, there exists `M : ℝ` such that `-M * ∫ u² ≤ ∫ ‖∇u‖² - k ∫ u² / ‖x‖^(d-2)` for all `u ∈ C_c^∞(ℝ^d \ {0})`.
 - **Units and couplings.** Attraction strength `k : ℝ`, angular momentum `L : ℝ`, kinetic expectation `T : ℝ`, and potential expectation `W : ℝ` are strictly positive unless stated otherwise.
 
-## Layer 1: Classical orbital restoring rate and Lyapunov stability (Ehrenfest 1917)
+## Layer 1: Classical orbital restoring rate and Lyapunov stability (Ehrenfest 1918)
 
 ### 1.1 Effective radial force (`circular_orbit_exists`)
 
 Define `radialForce (L k : ℝ) (d : ℕ) (r : ℝ) : ℝ := L ^ 2 / r ^ 3 - k * r ^ (1 - (d : ℤ))` and prove that for any `k > 0` and `r₀ > 0`, there exists `L : ℝ` with `radialForce L k d r₀ = 0` (`L² = k r₀^(4 - d)`).
-*Source:* Ehrenfest (1917), Proc. Amsterdam Acad. 20, 200–209, §1–2.
+*Source:* Ehrenfest (1918; communicated 1917), Proc. Amsterdam Acad. 20, 200–209, §1–2.
 
 ### 1.2 Restoring derivative identity (`deriv_radialForce_at_orbit`)
 
 Prove that at any circular orbit `r₀ > 0` (`radialForce L k d r₀ = 0`), `deriv (radialForce L k d) r₀ = ((d : ℝ) - 4) * k * r₀ ^ (-(d : ℤ))`, and in particular vanishes for `d = 4`.
-*Source:* Ehrenfest (1917), Proc. Amsterdam Acad. 20, 200–209, §2; Tangherlini (1963), Nuovo Cimento 27, 636–651.
+*Source:* Ehrenfest (1918; communicated 1917), Proc. Amsterdam Acad. 20, 200–209, §2. The identity `G'(r₀) = (d − 4) k r₀^(−d)` is a direct computation from `radialForce` (not quoted from Tangherlini).
 
 ### 1.3 Restoring-rate dimension equivalence (`deriv_radialForce_lt_zero_iff`, `allCircularOrbitsStable_iff`)
 
 For `k > 0` and `r₀ > 0` with `radialForce L k d r₀ = 0`, prove `deriv (radialForce L k d) r₀ < 0 ↔ d < 4`, and deduce that among `d ≥ 3`, `AllCircularOrbitsStable d ↔ d = 3`.
-*Source:* Ehrenfest (1917), Proc. Amsterdam Acad. 20, 200–209, §2.
+*Source:* Ehrenfest (1918; communicated 1917), Proc. Amsterdam Acad. 20, 200–209, §2.
 
 ### 1.4 Nonlinear ODE Lyapunov stability and instability (`d = 3`, `d = 4`, `d ≥ 5`)
 
@@ -42,7 +42,7 @@ For the reduced radial system on `T*ℝ_(>0)` (`(r, v)' = (v, radialForce L k d 
 ### 2.1 Hexagonal and square unit circles
 
 Formalize the planar norms on `ℝ²` whose unit circles have self-perimeters `6` (the hexagonal norm `‖(x, y)‖ = max(|x|, max(|y|, |x - y|))`, whose unit ball is the affinely regular hexagon with vertices `±(1, 0), ±(1, 1), ±(0, 1)`) and `8` (sup-norm square), and prove that the hexagonal norm fails the parallelogram law at `u = (1, 0)`, `v = (0, 1)` (`‖u + v‖² + ‖u - v‖² = 1 + 4 = 5 ≠ 4 = 2(‖u‖² + ‖v‖²)`).
-*Source:* Gołąb (1932), Trav. Acad. Mines Cracovie 6, 1–79 (extremal unit-circle self-perimeters `6` and `8`, as stated in Martini–Shcherba (2013), Colloq. Math. 131, §1, p. 70; see also Martini–Swanepoel–Weiß, survey Part I, §7.4).
+*Source:* Gołąb (1932), Trav. Acad. Mines Cracovie 6, 1–79 (page range from index sources; original volume not consulted) (extremal unit-circle self-perimeters `6` and `8`, as stated in Martini–Shcherba (2013), Colloq. Math. 131, §1, p. 70; see also Martini–Swanepoel–Weiß, survey Part I, §7.4).
 
 ### 2.2 Regular `n`-gon perimeter (`ngonPerimeter_lt_two_pi`, `ngonPerimeter_tendsto`)
 
@@ -54,7 +54,7 @@ Define `ngonPerimeter n = 2 * (n : ℝ) * Real.sin (Real.pi / n)` (the perimeter
 ### 3.1 Dilation scaling functional (`dilationEnergy`)
 
 Define `dilationEnergy (d : ℕ) (k T W lam : ℝ) : ℝ := lam ^ 2 * T - k * lam ^ ((d : ℤ) - 2) * W`.
-*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651; Landau–Lifshitz (1977), Vol. 3, §35, pp. 114–116.
+*Source:* Landau–Lifshitz (1977), Vol. 3, §35, pp. 114–116 (the scaling computation in this roadmap is the check; Tangherlini is not the source of this definition).
 
 ### 3.2 Sharp dimension classification (`dilationEnergy_three_ge`, `dilationEnergy_four_bddBelow_iff`, `dilationEnergy_tendsto_atBot`)
 
@@ -67,7 +67,7 @@ Prove:
 ### 3.3 All-coupling uniqueness (`bddBelowAllCouplings_iff`)
 
 Among `d ≥ 3` with `T, W > 0`, prove `BddBelowAllCouplings d T W ↔ d = 3`.
-*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651, abstract: the postulate of stable bound orbits or states singles out `n = 3`; for the `n`-dimensional Schrödinger hydrogen atom it excludes `n > 3`; the all-coupling statement for `-β / r²` is proposed here as a check.
+*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651, per the Springer abstract (full text is paywalled; only the abstract was checked): the postulate of stable bound orbits or states singles out `n = 3`; for the `n`-dimensional Schrödinger hydrogen atom it excludes `n > 3`; the all-coupling statement for `-β / r²` is proposed here as a check.
 
 ### 3.4 Unitary dilation group and `C_c^∞(ℝ^d \ {0})` quadratic-form classification (`coulombForm_three_ge`, `coulombForm_four_nonneg_iff`, `coulombForm_unbounded_of_five_le`)
 
@@ -82,12 +82,12 @@ Using `QuantumFoundations` §8.1 (unitary dilation scaling of kinetic and homoge
 ### 4.1 Object-level stability lock (`quantumCoulombStable_iff`, `spacetime_four_of_stability`)
 
 For `d ≥ 3`, simultaneous classical Lyapunov stability of every circular-orbit equilibrium `(r₀, 0)` of the radial system on `T*ℝ_(>0)` (for all `k > 0, r₀ > 0`, via 1.4) and coupling-uniform lower-boundedness of the Schrödinger quadratic form (`QuantumCoulombStable d`, via 3.4) hold if and only if `d = 3` (`d + 1 = 4`). In `Suggested.lean`, `quantumCoulombStable_iff` states the quantum headline `QuantumCoulombStable d ↔ d = 3` on `C_c^∞(ℝ^d \ {0})`, and `spacetime_four_of_stability` states the scalar counterpart `(AllCircularOrbitsStable d ∧ BddBelowAllCouplings d T W) ↔ d + 1 = 4`.
-*Source:* Ehrenfest (1917), Proc. Amsterdam Acad. 20, 200–209; Tangherlini (1963), Nuovo Cimento 27, 636–651.
+*Source:* Ehrenfest (1918; communicated 1917), Proc. Amsterdam Acad. 20, 200–209; Tangherlini (1963), Nuovo Cimento 27, 636–651 (abstract only).
 
 ### 4.2 Check (`d = 4` and `d = 5`)
 
 Verify that `d = 4` fails both criteria (linearly drifting circular-orbit perturbations `(r₀ + ε t, ε)` and critical collapse for `k > 1`) and `d = 5` fails both (positive-eigenvalue orbital instability and unbounded-below quantum energy for every `k > 0`).
-*Source:* Ehrenfest (1917); Tangherlini (1963); Landau–Lifshitz (1977), §35, p. 114.
+*Source:* Ehrenfest (1918; communicated 1917); Tangherlini (1963, abstract only); Landau–Lifshitz (1977), §35, p. 114.
 
 ## Scope and ownership
 
