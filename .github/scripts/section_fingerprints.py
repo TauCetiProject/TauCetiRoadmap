@@ -179,10 +179,11 @@ def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
                     stop = i
                     break
                 i += 1
-        full = name[len("_root_."):] if name.startswith("_root_.") else \
-            ".".join([p for _k, parts, _c in frames for p in parts] + [name])
+        root = name.startswith("_root_.")
+        full = name[len("_root_."):] if root else ".".join([p for _k, parts, _c in frames for p in parts] + [name])
         context = [c for _k, _p, cs in frames for c in cs]
-        out.setdefault(full, (normalized("\n".join(context + before + [text(pos, stop)])), len(name.split("."))))
+        written = len(full.split(".")) if root else len(name.split("."))
+        out.setdefault(full, (normalized("\n".join(context + before + [text(pos, stop)])), written))
     return out
 
 

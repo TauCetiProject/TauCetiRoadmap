@@ -965,6 +965,31 @@ substitution; Alpha §1.2 for the topology.
         self.assertEqual(tails["Fp.unit_eq"], tails["unit_eq"])
         self.assertNotIn("self_eq", tails)
         self.assertNotIn("tail", tails)
+        # a `_root_` declaration writes its whole full name
+        self.assertEqual(sigs["TopLevel.tail"][1], 2)
+        self.assertEqual(tails["TopLevel.tail"], ["TopLevel.tail"])
+
+    def test_lean_root_declaration_in_fingerprint(self) -> None:
+        # a section that names a `_root_` declaration by its full name carries its statement, not its proof
+        readme = "# Roadmap: lean\n\n## Layer 1: pins\n\n### 1.1 Full\n\n`TopLevel.tail` holds.\n\n" \
+                 "### 1.2 Short\n\n`tail` holds.\n"
+        lean = "namespace Fp\ntheorem _root_.TopLevel.tail (n : Nat) : n = n := rfl\nend Fp\n"
+        root = self.tree("root-name", {"Lean": readme}, goals={"All": goal(("Lean", None))})
+        path = root / "TauCetiRoadmap" / "Lean" / "Suggested.lean"
+        path.write_text(lean, encoding="utf-8")
+        first = self.fingerprints(root, "All")
+
+        def changed(old: str, new: str) -> list[str]:
+            self.assertIn(old, lean)
+            path.write_text(lean.replace(old, new), encoding="utf-8")
+            try:
+                fps = self.fingerprints(root, "All")
+            finally:
+                path.write_text(lean, encoding="utf-8")
+            return sorted(s for s in first if fps[s] != first[s])
+
+        self.assertEqual(changed("(n : Nat)", "(n : Int)"), ["Lean.1.1"])
+        self.assertEqual(changed(":= rfl", ":= by rfl"), [])
 
     def test_lean_obligation_in_fingerprint(self) -> None:
         # §1.1 names a theorem whose statement binds a `variable`, §1.2 a structure: a changed variable, an
