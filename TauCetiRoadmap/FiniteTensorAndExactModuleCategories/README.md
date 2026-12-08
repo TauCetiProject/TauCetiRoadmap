@@ -16,6 +16,12 @@ reused with comparison theorems. No braiding, fibre functor, nonzero global
 dimension or pivotal structure is assumed. Layers 0–1 establish finite
 categories and actions; Layers 2–3 establish exactness and reconstruction.
 
+**Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
+and authorized publication. The original roadmap draft was developed with
+**sol 6.1**, using **the textbooks and papers cited in References** as
+mathematical sources. Drafting and the author-side source/interface repairs
+were AI-assisted; this attribution does not claim independent expert review.
+
 ## Conventions
 
 - Work over an algebraically closed field `k`, with arbitrary characteristic.
@@ -33,48 +39,38 @@ categories and actions; Layers 2–3 establish exactness and reconstruction.
   convention in 3.3, after reconstruction, using [DSPS] Corollary 2.26. Exactness of the module category
   is the additional projectivity condition.
 - Internal Hom uses `Hom_C(X, [m,n]) ≃ Hom_M(X ⋅ m,n)`.
-  Algebra modules in reconstruction are right modules. Do not identify them
-  with left modules without a proved comparison.
+  Algebra modules in reconstruction are right modules; their left-module
+  implementation uses the explicit opposite-algebra comparison.
 
 ## Layer 0: finite categories and tensor exactness
 
 ### 0.1 Finite algebra models: supplier comparisons
 
 For each simple representative `S_i`, choose a projective object with an
-epimorphism `P_i → S_i`, using enough projectives. Prove the finite sum
-`P=⊕ P_i` is a projective generator by finite-length induction; this step
-must not assume projective covers. Consume ArtinAlgebras §1.3 for the ordinary progenerator equivalence.
-For a projective generator `P`, supply its `k`-linear refinement and the
-finite-dimensional-module restriction through `Hom(P,-)`, with its
-action by precomposition; do not rebuild the underlying additive equivalence. Specify the
-multiplication and the opposite-algebra comparison to the source's left-module
-convention; the word `End` must not conceal a reversed multiplication.
-Prove finite-dimensionality of that algebra and compatibility of the
-refined equivalence with the supplied unit/counit identities, finite
-length and projectivity.
-Reuse ordinary algebra/module Morita APIs; this is not tensor Morita.
-ArtinAlgebras §1.3 supplies the ordinary progenerator model. Match its
-right-End convention with the opposite-algebra left-module implementation,
-and prove the finite-dimensional and linear refinements.
+epimorphism `P_i→S_i`, using enough projectives. Prove by finite-length
+induction that `P=⊕_i P_i` is a projective generator, before using
+projective covers. Consume the ordinary progenerator equivalence of
+ArtinAlgebras §1.3 and supply its `k`-linear refinement and restriction
+to finite-dimensional modules through `Hom(P,-)`. Identify the action
+by precomposition, the multiplication on `End(P)` and the
+opposite-algebra conversion to its left-module implementation. Prove
+finite-dimensionality of the algebra and compatibility with the supplied
+unit/counit, finite length and projectivity.
 
-*Needs:* abelian categories, projectives, finite biproducts, linear Hom and
-finite-dimensional module categories. Then obtain projective covers and
-injective hulls through the finite algebra model and prove their transport
-and uniqueness. Reuse `TauCeti.HasProjectiveCover`,
-`TauCeti.IsEssentialEpi.exists_iso`, `Functor.hasProjectiveCover_obj_iff`,
-and `TauCeti.IsEssentialMono.exists_iso` rather than redefining covers,
-uniqueness or equivalence transport. These APIs do not by themselves
-prove that every object of a finite category has a cover or envelope;
-reuse landed `TauCeti.exists_isProjectiveCover_of_finite` and
-`TauCeti.exists_projectiveCover` for the finite algebra. Consume ArtinAlgebras §2.3 for the finite
-projective/injective duality and finite hulls. Supply only the required
-restriction and categorical/action comparisons not already provided there.
-For the cover restriction, the finite-free lift, essential epi and split
-retract give the finite-dimensionality proof if needed. The finite-hull
-route is duality applied to opposite-algebra projective covers; it does
-not require unrestricted injective-envelope existence. Source: [EGNO] §1.8; [DSPS] Proposition 1.4;
-ArtinAlgebras §§1.3 and 2.3.
+Obtain covers and envelopes through this finite algebra model. Reuse
+`TauCeti.exists_isProjectiveCover_of_finite` and
+`TauCeti.exists_projectiveCover` for the finite algebra, and
+`TauCeti.IsEssentialEpi.exists_iso` /
+`TauCeti.IsEssentialMono.exists_iso` for uniqueness. Prove that the
+linear equivalence preserves and reflects essential epimorphisms from
+projectives and essential monomorphisms into injectives. Restrict covers
+to finite-dimensional modules using a finite-free lift and its split
+retract. Obtain finite hulls by opposite-algebra duality and transport
+along the finite model, consuming ArtinAlgebras §2.3.
 
+*Needs:* abelian categories, projectives, finite biproducts, linear Hom,
+finite-dimensional modules; ArtinAlgebras §§1.3, 2.3 and the named
+projective-cover APIs. Source: [EGNO] §1.8; [DSPS] Proposition 1.4.
 
 ### 0.2 Tensor and duality
 
@@ -83,28 +79,62 @@ of projectives when tensoring a projective with an arbitrary object, and
 the finite-tensor-category projective/injective comparison. Specify duality
 as a contravariant equivalence and its effect on projectives/injectives;
 it is not a covariant exact endofunctor. *Needs:* 0.1 and existing rigid
-adjunctions. Source: [EGNO] §6.1.
+adjunctions. Source: [EGNO] Propositions 4.2.1, 4.2.12 and 6.1.3.
 
 ### 0.3 Representable functors and adjoints
 
-Consume the ordinary Eilenberg–Watts and linear-enrichment suppliers of
-NoncommutativeFlatness §0.10, and prove their finite-category specialization
-and the required restriction/extension comparisons. Then prove that an additive
-linear left-exact functor to finite-dimensional vector spaces is represented
-by an object. Include the opposite-category form used for contravariant
-internal-Hom representability. Prove that right-exact linear functors between
-finite categories have right adjoints and left-exact ones have left adjoints;
-exact functors have both. State representability as `F ≅ Hom_C(V,-)`;
-a transformation `Hom_C(V,-) → Hom_C(W,-)` corresponds to `W → V`,
-not `V → W`. For `Cᵒᵖ`, translate this to `Hom_C(-,V)` explicitly.
-Build the naturality, unit/counit and triangle APIs.
-*Needs:* 0.1, finite algebra modules; [EGNO] Proposition 1.8.10 and Corollary
-1.8.11; [DSPS] §1. These are finite-category statements, not an appeal to
-an unrestricted adjoint-functor theorem.
-Use NoncommutativeFlatness §0.10 for the full ordinary module-category
-comparison, with its stated colimit and linearity hypotheses; justify
-the finite-module restriction or colimit-preserving extension explicitly.
+Prove the finite Eilenberg–Watts theorem here: an additive `k`-linear
+functor between finite-dimensional left module categories `A-mod → B-mod`
+is right exact iff it is naturally isomorphic to `V ⊗_A -` for a finite
+`(B,A)`-bimodule `V`. Construct the bimodule as `F(A)` and prove the
+comparison by finite free presentations, including transformations.
+NoncommutativeFlatness §0.10 supplies only the ordinary Morita
+characterization for equivalences, not this right-exact-functor theorem.
 
+Deduce that a left-exact additive linear functor from a finite category
+to finite vector spaces is `Hom_C(V,-)`. A transformation
+`Hom_C(V,-) → Hom_C(W,-)` corresponds to `W→V`. On `Cᵒᵖ` obtain
+`Hom_C(-,V)` explicitly. Right-exact linear functors between finite
+categories have right adjoints; left-exact ones have left adjoints;
+exact ones have both. Give naturality, units, counits and triangles.
+*Needs:* 0.1 and finite free presentations. Source: [EGNO] Proposition
+1.8.10, Corollary 1.8.11; [DSPS] §1. No unrestricted adjoint-functor
+existence theorem is used.
+
+### 0.4 Finite Deligne products
+
+For finite linear abelian categories `C,D`, construct `C ⊠ D` through
+finite algebra models and its universal property for right-exact bilinear
+functors, including natural transformations and equivalence independence.
+For finite tensor categories give the product its componentwise monoidal
+structure, rigid duals and simple unit. Prove it is a finite tensor category;
+its simples are `S_i ⊠ T_j`, its projective covers are `P_i ⊠ Q_j`, and
+its Grothendieck ring is the tensor product of the two Grothendieck rings.
+Compare with the split semisimple product of PivotalSpherical §6.4.
+*Needs:* 0.1–0.3, rigid tensor exactness. Source: [EGNO] Proposition 4.6.1
+and Corollary 4.6.2. Relative balanced module products remain in
+TensorMoritaAndCentres, which consumes this ordinary product.
+
+### 0.5 Finite tensor Frobenius–Perron theory
+
+Starting from `TauCeti.AbelianK0`, supply the simple-class basis with
+Jordan–Hölder multiplicities, the ring multiplication from exact tensoring,
+and the positive dimension character, its uniqueness, exact-sequence
+additivity, multiplicativity, duality and strict positivity on nonzero objects.
+A monomorphism of equal FP dimension is an isomorphism. Construct
+`R_C = Σ_i FPdim(S_i)[P_i]` and prove
+`[X] R_C = FPdim(X) R_C = R_C [X]`, with
+`FPdim(C) = Σ_i FPdim(S_i) FPdim(P_i)`.
+The sum of squares is only the semisimple specialization. Compare with
+`TauCeti.SplitK0.frobeniusPerronChar`, `TauCeti.frobeniusPerronDim`
+and PivotalSpherical Layer 6, without imposing fusion-ring unit
+multiplicities on a nonsemisimple Grothendieck ring. Prove
+`FPdim(C ⊠ D) = FPdim(C) FPdim(D)` using 0.4's simples and covers.
+For a surjective tensor functor `F:C→D` with right adjoint `I`, prove
+`FPdim(I(X)) = FPdim(C)/FPdim(D) · FPdim(X)`.
+*Needs:* 0.1–0.4, Jordan–Hölder and the existing nonnegative-ring/Perron
+API. Source: [EGNO] §§3.3, 4.5, 6.1 and Lemma 6.2.4. This shared
+foundation has no dependency on a fibre functor or a centre theorem.
 
 ## Layer 1: module actions and module functors
 
@@ -130,11 +160,11 @@ adjunction. *Needs:* 0.1–0.2, 1.1. Source: [EGNO] §7.8.
 ### 2.1 Projectivity and components
 
 Define exactness by `Projective P → Projective (P ⋅ m)` for every `m`.
-Prove invariance under module equivalence, enough projectives via the
-projective cover of the unit, and projective iff injective. Construct the
+Prove invariance under module equivalence, the epimorphism `P₀ ⋅ m → m` from a projective object via the
+projective cover `P₀` of the unit, and projective iff injective. Construct the
 finite decomposition into indecomposable module components using the
 relation generated by simple subquotients of action objects. *Needs:* 0–1;
-[EGNO] Definition 7.5.1, Lemmas 7.6.1–3 and Proposition 7.6.7.
+[EGNO] Definition 7.5.1, Lemmas 7.6.1, 7.6.3, Corollary 7.6.4 and Proposition 7.6.7.
 
 ### 2.2 Exactness of module functors
 
@@ -166,7 +196,7 @@ exact-module internal-Hom conclusions use Layer 2; the core
 representability used in 3.2 does not. The rigid action adjunctions used
 here must also be stated for the weaker right-exact-in-`C` action data,
 without using 3.3. [EGNO] opening of §7.9, Definition 7.9.2
-and §§7.9.4–7.9.7. Remark 7.9.1 concerns the ind-object extension; it is
+and Lemma 7.9.4 through Proposition 7.9.7. Remark 7.9.1 concerns the ind-object extension; it is
 not a proposition establishing the finite-case representability.
 
 ### 3.2 Reconstruction with its two hypotheses
@@ -176,7 +206,9 @@ of `X ⋅ m` for some `X`. Prove the module equivalence
 `M ≌ RightMod_C([m,m])`, full faithfulness, essential surjectivity and the
 module compatibility of its unit/counit. Establish the hypotheses for a
 projective generator in any finite module category and for a module generator
-in an exact one. *Needs:* 1.2 and the core representability/composition
+in an exact one. Here a module generator means that every simple is
+a subquotient of some `X ⋅ m`; prove this is equivalent, under exactness,
+to every object being a quotient of some `X ⋅ m`. *Needs:* 1.2 and the core representability/composition
 part of 3.1. Only the exact-module generator specialization uses Layer 2.
 [EGNO] Theorem 7.10.1 and Corollary 7.10.5.
 The generator condition must not disappear when exactness is assumed.
@@ -197,6 +229,11 @@ Do not use this comparison as a premise of the weaker-input reconstruction
 that proves it.
 
 ## Checks
+
+- For the regular left action, `[m,n]=n⊗m*`; its evaluation places m
+  on the right. The reversed tensor order requires an additional braiding
+  and is not an internal-Hom convention in a general tensor category.
+
 
 - Over `Vec_k`, a finite module category is exact iff it is semisimple.
 - Finite modules over `k[ε]/(ε²)` provide a nonexact `Vec_k`-module category:
@@ -224,16 +261,18 @@ not duplicate ordinary proofs.
 
 ### From NoncommutativeFlatness
 
-Section 0.10 supplies ordinary Morita/Eilenberg–Watts and its linear
-enrichment. Restriction to finite modules and extension from a right-exact
+Section 0.10 supplies the ordinary Morita characterization and its
+linear refinement; the finite Eilenberg–Watts theorem is owned by 0.3 here. Restriction to finite modules and extension from a right-exact
 finite-category functor must be justified; an additive colimit-preserving
 functor on full ModCat is a different input.
 
 ### From Mathlib and Tau Ceti
 
 Reuse abelian/projective/linear, finite biproduct and module APIs.
-`Projective/Cover.lean`, `Injective/Envelope.lean` and their abelian
-extensions supply essentiality, uniqueness and transport.
+`TauCeti.IsEssentialEpi.exists_iso` and
+`TauCeti.IsEssentialMono.exists_iso` supply uniqueness. Equivalence
+transport of covers and envelopes is a target of 0.1, not an existing
+abelian-extension API.
 `Monoidal/Action/Exact.lean` supplies restricted-action exactness, not the
 projective-action condition defining an exact module category.
 `Monoidal/Mod/InternalHom.lean` supplies algebra-module internal Homs;
@@ -248,10 +287,9 @@ assume characteristic-zero global-dimension nonvanishing.
 ## References
 
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
-Mathematical Surveys and Monographs 205, AMS, 2015, §§1.8, 6.1, 7.1–7.2,
+Mathematical Surveys and Monographs 205, AMS, 2015, §§1.8, 3.3, 4.2,
+4.5–4.6, 6.1–6.2, 7.1–7.2,
 7.5–7.6 and 7.8–7.10.
-[EO] P. Etingof and V. Ostrik, *Finite tensor categories*,
-[arXiv:math/0301027](https://arxiv.org/abs/math/0301027).
 
 [DSPS] C. L. Douglas, C. Schommer-Pries and N. Snyder, *The balanced tensor
 product of module categories*, [arXiv:1406.4204v3](https://arxiv.org/abs/1406.4204v3),
