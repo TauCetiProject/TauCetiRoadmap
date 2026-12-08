@@ -1,4 +1,3 @@
-import Mathlib
 import TauCeti.Topology.Algebra.RestrictedProduct.Away.Basic
 import TauCeti.Topology.Algebra.RestrictedProduct.Away.Decomposition
 import TauCeti.Topology.Algebra.RestrictedProduct.Basic

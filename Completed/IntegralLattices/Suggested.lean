@@ -677,9 +677,11 @@ theorem hyperbolicPlane_isIndefinite : hyperbolicPlane.IsIndefinite :=
 a lattice of the same type, which is the point of keeping nondegeneracy out of the structure. -/
 theorem affineA1_form_apply (x y : Fin 2 → ℚ) :
     (AffineDynkinType.A 1).rootLattice.form x y = 2 * (x 0 - x 1) * (y 0 - y 1) := by
-  rw [AffineDynkinType.rootLattice_form_apply]
-  simp [Fin.sum_univ_two]
-  ring
+  calc
+    _ = ∑ i : Fin 2, x i * ∑ j : Fin 2,
+        (((AffineDynkinType.A 1).cartanMatrix i j : ℤ) : ℚ) * y j :=
+      AffineDynkinType.rootLattice_form_apply (t := .A 1) x y
+    _ = _ := by simp [Fin.sum_univ_two]; ring
 
 theorem affineA1_isEven : (AffineDynkinType.A 1).rootLattice.IsEven :=
   AffineDynkinType.isEven_rootLattice
@@ -698,16 +700,21 @@ theorem affineA1_not_isNondegenerate : ¬ (AffineDynkinType.A 1).rootLattice.IsN
 noncomputable abbrev affineA1RadicalQuotientIsometry :
     (AffineDynkinType.A 1).rootLattice.radicalQuotient.Isometry a1 := by
   refine (AffineDynkinType.radicalQuotientIsometry (t := .A 1) (by decide)).trans ?_
+  change ((DynkinType.A 1).rootLattice (by decide)).Isometry a1
   refine
     { toIsometryEquiv :=
         { LinearEquiv.piUnique ℚ (fun _ : Fin 1 ↦ ℚ) with map_app' := ?_ }
       map_carrier := ?_ }
   · intro x y
-    simp [DynkinType.rootLattice_form_apply, a1_form_apply, DynkinType.cartanMatrix_A,
-      CartanMatrix.A, LinearEquiv.piUnique] <;> ring
+    convert (DynkinType.rootLattice_form_apply (.A 1) (by decide) x y).symm using 1
+    change a1.form (x (0 : Fin 1)) (y (0 : Fin 1)) =
+      ∑ i : Fin 1, x i * ∑ j : Fin 1, (((DynkinType.A 1).cartanMatrix i j : ℤ) : ℚ) * y j
+    simp [a1_form_apply, DynkinType.cartanMatrix_A, CartanMatrix.A] <;> ring
   · ext x
     rw [Submodule.mem_map_equiv]
-    simp [DynkinType.mem_rootLattice_carrier_iff, mem_a1_carrier_iff, LinearEquiv.piUnique]
+    rw [DynkinType.mem_rootLattice_carrier_iff (.A 1) (by decide), mem_a1_carrier_iff]
+    change (∀ _ : Fin 1, ∃ z : ℤ, (z : ℚ) = x) ↔ ∃ z : ℤ, (z : ℚ) = x
+    simp
 
 /-- `A₁` is the rank-one lattice `⟨2⟩`. -/
 theorem a1_eq_rankOne : a1 = rankOne 2 := (rankOne_two).symm
