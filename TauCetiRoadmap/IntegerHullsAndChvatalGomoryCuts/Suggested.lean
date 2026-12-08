@@ -10,9 +10,9 @@ Polyhedra are cut out by integer systems `A x ≤ b` in `n → ℝ`, and a vecto
 of its coordinates is the image of an integer, as in IntegerPolyhedraAndTotalUnimodularity. The
 headlines are the integer hull theorem `integerHull_intPolyhedron`, the integer Farkas lemma
 `exists_int_mulVec_eq_iff`, polyhedrality of the Chvátal closure `exists_chvatalClosure_eq`,
-finite Chvátal rank of bounded polyhedra `exists_iterate_chvatalClosure_eq_integerHull`, the rank
-lower bound `chvatalTriangle_rank`, and integrality from total dual integrality
-`integral_of_mem_extremePoints_of_isTDI`.
+Chvátal's theorem `exists_iterate_chvatalClosure_eq_integerHull` (finitely many rounds of closures
+reach the integer hull, bounded or not), the rank lower bound `chvatalTriangle_rank`, and
+integrality from total dual integrality `integerHull_eq_of_isTDI`.
 -/
 
 namespace TauCetiRoadmap.IntegerHullsAndChvatalGomoryCuts
@@ -162,10 +162,9 @@ theorem chvatalClosure_inter_hyperplane (A : Matrix m n ℤ) (b : m → ℤ) (a 
       chvatalClosure (intPolyhedron A b) ∩ {x | ∑ j, (a j : ℝ) * x j = β} := by
   sorry
 
-/-- 3.3 Chvátal's theorem: finitely many rounds of Chvátal closures turn a bounded polyhedron of
-an integer system into its integer hull. -/
-theorem exists_iterate_chvatalClosure_eq_integerHull (A : Matrix m n ℤ) (b : m → ℤ)
-    (hbdd : Bornology.IsBounded (intPolyhedron A b)) :
+/-- 3.3 Chvátal's theorem: finitely many rounds of Chvátal closures turn the polyhedron of an
+integer system, bounded or not, into its integer hull. -/
+theorem exists_iterate_chvatalClosure_eq_integerHull (A : Matrix m n ℤ) (b : m → ℤ) :
     ∃ t : ℕ, chvatalClosure^[t] (intPolyhedron A b) = integerHull (intPolyhedron A b) := by
   sorry
 
@@ -192,18 +191,17 @@ section Layer4
 
 variable {m n : Type*} [Fintype m] [Fintype n]
 
-/-- 4.1 Integral optimal values force integral vertices: if every integer linear function that
-attains its maximum on the rational polyhedron `{x | A x ≤ b}` has an integer maximum, every
-vertex of the polyhedron is integral. -/
-theorem integral_of_mem_extremePoints_of_forall_isMaxOn (A : Matrix m n ℚ) (b : m → ℚ)
+/-- 4.1 Integral optimal values force integral polyhedra: if every integer linear function that
+attains its maximum on the rational polyhedron `{x | A x ≤ b}` has an integer maximum, the
+polyhedron equals its integer hull. -/
+theorem integerHull_eq_of_forall_isMaxOn (A : Matrix m n ℚ) (b : m → ℚ)
     (h : ∀ (c : n → ℤ) (x₀ : n → ℝ),
       x₀ ∈ {x : n → ℝ | A.map ((↑) : ℚ → ℝ) *ᵥ x ≤ fun i => (b i : ℝ)} →
       IsMaxOn (fun x : n → ℝ => ∑ j, (c j : ℝ) * x j)
         {x : n → ℝ | A.map ((↑) : ℚ → ℝ) *ᵥ x ≤ fun i => (b i : ℝ)} x₀ →
-      ∃ k : ℤ, ∑ j, (c j : ℝ) * x₀ j = k)
-    {z : n → ℝ}
-    (hz : z ∈ Set.extremePoints ℝ {x : n → ℝ | A.map ((↑) : ℚ → ℝ) *ᵥ x ≤ fun i => (b i : ℝ)}) :
-    ∀ j, ∃ k : ℤ, z j = k := by
+      ∃ k : ℤ, ∑ j, (c j : ℝ) * x₀ j = k) :
+    integerHull {x : n → ℝ | A.map ((↑) : ℚ → ℝ) *ᵥ x ≤ fun i => (b i : ℝ)} =
+      {x : n → ℝ | A.map ((↑) : ℚ → ℝ) *ᵥ x ≤ fun i => (b i : ℝ)} := by
   sorry
 
 /-- 4.2 Total dual integrality in optimisation form: for every integer vector `c`, if
@@ -215,12 +213,12 @@ def IsTDI (A : Matrix m n ℚ) (b : m → ℚ) : Prop :=
     ∃ y : m → ℕ, (fun i => (y i : ℝ)) ᵥ* A.map ((↑) : ℚ → ℝ) = (fun j => (c j : ℝ)) ∧
       (fun i => (y i : ℝ)) ⬝ᵥ (fun i => (b i : ℝ)) = y₀ ⬝ᵥ (fun i => (b i : ℝ))
 
-/-- 4.2 Total dual integrality with an integral right-hand side gives integral vertices. -/
-theorem integral_of_mem_extremePoints_of_isTDI (A : Matrix m n ℚ) (b : m → ℤ)
-    (hA : IsTDI A (fun i => (b i : ℚ))) {z : n → ℝ}
-    (hz : z ∈ Set.extremePoints ℝ
-      {x : n → ℝ | A.map ((↑) : ℚ → ℝ) *ᵥ x ≤ fun i => (b i : ℝ)}) :
-    ∀ j, ∃ k : ℤ, z j = k := by
+/-- 4.2 A totally dual integral system with an integral right-hand side defines a polyhedron equal
+to its integer hull. -/
+theorem integerHull_eq_of_isTDI (A : Matrix m n ℚ) (b : m → ℤ)
+    (hA : IsTDI A (fun i => (b i : ℚ))) :
+    integerHull {x : n → ℝ | A.map ((↑) : ℚ → ℝ) *ᵥ x ≤ fun i => (b i : ℝ)} =
+      {x : n → ℝ | A.map ((↑) : ℚ → ℝ) *ᵥ x ≤ fun i => (b i : ℝ)} := by
   sorry
 
 end Layer4
