@@ -67,7 +67,7 @@ Prove `Tendsto coherenceConstant atTop (𝓝 coherenceConstantInf)` (`C_N(d) →
 
 ### 4.1 Spectral-gap bounds on connected correlations (`connected_bounds`)
 
-For a real symmetric transfer matrix `T : Matrix (Fin n) (Fin n) ℝ` (`hT : T.IsHermitian`) with leading index `i0` and all other eigenvalues in `[0, λ₁]`, prove `0 ≤ x ⬝ᵥ ((T ^ k) *ᵥ x) - hT.eigenvalues i0 ^ k * ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖ ^ 2 ≤ λ₁ ^ k * (x ⬝ᵥ x - ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖ ^ 2)`.
+For a real symmetric transfer matrix `T : Matrix (Fin n) (Fin n) ℝ` (`hT : T.IsHermitian`) with leading index `i0` and all non-vacuum eigenvalues (eigenvalues `hT.eigenvalues j` for `j ≠ i0`) in `[0, λ₁]`, prove `0 ≤ x ⬝ᵥ ((T ^ k) *ᵥ x) - hT.eigenvalues i0 ^ k * ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖ ^ 2 ≤ λ₁ ^ k * (x ⬝ᵥ x - ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖ ^ 2)`, where the connected correlation is `x ⬝ᵥ ((T ^ k) *ᵥ x) - μ_{i₀}^k c_{i₀}^2` with `μ_{i₀} = hT.eigenvalues i0` and `c_{i₀} = ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖`.
 
 ### 4.2 Exponential decay from a spectral gap (`connected_le_exp`)
 
