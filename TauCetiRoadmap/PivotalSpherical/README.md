@@ -531,41 +531,51 @@ objects. Lean:
 
 ### 11.6 Frobenius–Perron dimension of the fusion centre
 
-For a fusion category `C` over an algebraically closed field of
-characteristic zero, with the canonical centre structures and the
-finiteness/Hom-finiteness/simple-unit interfaces of §11.3, prove
+**Authorship and sources for 11.6.** **Jin-Cheng Guu (@jcguu95)** selected
+this amendment's scope and authorized publication. Its original draft was
+developed with **sol 6.1**, using the **EGNO and ENO textbook/paper sources
+cited in 11.6**. Drafting and author-side source/interface repair were
+AI-assisted. This attribution applies to 11.6 and its target signature.
 
-`frobeniusPerronGlobalDim k (Center C) = (frobeniusPerronGlobalDim k C)^2`.
-
+For a fusion category `C` over an algebraically closed field of characteristic
+zero, with the canonical centre and the finiteness, Hom-finiteness, simple-unit
+and essential-smallness interfaces of 11.3, prove
+`TauCeti.frobeniusPerronGlobalDim k (Center C) =
+ (TauCeti.frobeniusPerronGlobalDim k C)^2`.
+Lean: `frobeniusPerronGlobalDim_center`.
 No pivotal, spherical or pseudo-unitary structure on `C` is assumed.
-Use `Semisimple/FrobeniusPerron.lean` for the actual FP character,
-object dimension, positivity, tensor multiplicativity and global dimension;
-do not infer this equality from §11.4 or assume the two dimensions coincide.
 
-Supply the actual comparison with the canonical half-braiding centre and
-its simple-class/Grothendieck-ring model. A proof through the regular
-module category over `C ⊠ C^rev` must explicitly supply the fusion Deligne
-FP-dimension product, the module-dual FP-dimension invariance in this
-setting, and the dual-category/centre equivalence. Those are named proof
-obligations to reuse or supply, not consequences of a type synonym.
-The module-dual suppliers may be shared with TensorMoritaAndCentres
-Layers 0–1; they must not depend on the factorizability theorem that
-consumes this formula. Keep the proof within the fusion specialization;
-this target does not assert a general nonsemisimple FP-dimension API.
+For the forgetful `F : Center C → C` and adjoint `I` of 11.1, prove
+`FPdim(I(1)) = FPdim(Center C)/FPdim(C)` by the positive regular-element
+identity `F(R_{Center C}) = (FPdim(Center C)/FPdim(C)) R_C`
+([EGNO] Lemma 6.2.4). The identity is a target here, obtained from dominance
+and uniqueness of the positive FP character. Dominance follows because X is
+the unit-indexed summand of `F(I(X))`. The induction decomposition of 11.1
+then gives `F(I(1)) = ⊕_S S⊗S*`, whose FP dimension is `FPdim(C)`.
+The character comparison follows from
+`TauCeti.SplitK0.eq_frobeniusPerronChar`, since `FPdim ∘ F` is nonnegative
+on simples. Combining the two identities proves the square formula
+([EGNO] Proposition 7.16.5(ii), Theorem 7.16.6, p. 168;
+[ENO] Proposition 5.4, Proposition 8.8, Proposition 8.12).
 
-*Needs:* §11.3, the existing fusion FP APIs, and the explicit
-Deligne/dual-category comparisons used by the chosen proof.
-Source: EGNO, *Tensor Categories* (AMS 205, 2015), Theorem 7.16.6,
-with its general finite-tensor statement specialized to this setting.
+*Needs:* 11.1, 11.3; `TauCeti.frobeniusPerronGlobalDim`,
+`TauCeti.SplitK0.eq_frobeniusPerronChar` and the FP multiplicativity/duality
+of Layer 6. No module-dual FP invariance is used: in these sources it is a
+later corollary of this square formula.
 
 **Checks.** `Vec_k` gives 1; `Vec_G` in characteristic zero gives
-`FPdim C=|G|` and `FPdim Z(C)=|G|²`. A non-pseudo-unitary fusion category
-must not be assigned its categorical global dimension in place of FPdim.
+`FPdim C=|G|` and `FPdim Z(C)=|G|²`. For the Yang–Lee category with
+`φ=(1+√5)/2`, the FP square is `(1+φ²)² ≈ 13.09`, whereas the
+categorical-dimension square is `(1+φ⁻²)² ≈ 1.91`. In characteristic two,
+`Z(Vec(C₂))` has two one-dimensional simples but is not semisimple; its
+simple-square sum is two, while the projective-weighted FP dimension is four.
+Thus 11.6 is the characteristic-zero fusion assertion, not a simple-square
+formula for every finite centre.
 
-**Consumer.** BraidedFusionAndModularData §1.2: after proving full
-faithfulness of the canonical central functor, the FP-dimension comparison
-establishes essential surjectivity. This target does not itself prove
-Müger nondegeneracy or the full braided equivalence.
+**Consumer.** BraidedFusionAndModularData 1.2 uses this equality after its
+full-faithfulness proof. TensorMoritaAndCentres supplies a separate general
+finite-tensor statement; it is a consumer of existing fusion comparisons,
+not a prerequisite of this fusion induction proof.
 
 
 ### Examples
@@ -581,7 +591,8 @@ Müger nondegeneracy or the full braided equivalence.
 
 ### Dependencies
 
-Layers 3, 6 and 10; supplier contracts of Layer 10.
+Layers 3, 6 and 10; supplier contracts of Layer 10. Layer 6 supplies the
+Frobenius–Perron character and global dimension used in 11.6.
 
 ## Downstream consumers
 
@@ -696,10 +707,10 @@ Each item is implemented at the pin and is consumed, not rebuilt.
   pp. 40–43 (duals); §§3.2–3.3, pp. 51–56 (Perron–Frobenius, based rings); §4.7, pp. 73–76
   (pivotal and spherical structures, traces); §7.21, pp. 179–183 (global dimension); §1.11, §4.6
   (Deligne product); §§7.9, 7.18, 7.19 (canonical algebra, Hopf bimodules, the Radford
-  isomorphism).
+  isomorphism); §7.16, p. 168 (centre Frobenius–Perron dimension).
 - [ENO] P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. 162 (2005),
   arXiv:math/0203060: Proposition 2.1, Definition 2.2, Theorem 2.3, §2.4, Theorem 2.15,
-  Remark 3.1, Proposition 8.23.
+  Remark 3.1, Propositions 5.4, 8.8, 8.12, 8.23.
 - [ENO04] P. Etingof, D. Nikshych, V. Ostrik, *An analogue of Radford's S⁴ formula for finite
   tensor categories*, Int. Math. Res. Not. 2004, no. 54, arXiv:math/0404504v1: Theorem 3.3,
   Theorem 7.3 and Corollary 7.6 (p. 11).

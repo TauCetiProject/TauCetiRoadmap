@@ -267,6 +267,13 @@ braiding and pivotal structure. -/
 theorem ribbonCategory_center [PivotalCategory C] [SphericalCategory C] :
     @RibbonCategory (Center C) _ _ _ _ (balancedOfBraidedPivotal (Center C)) := sorry
 
+/-- The pivot-free fusion centre FP square (README 11.6). The centre's
+finite semisimplicity and essential smallness are explicit inputs. -/
+theorem frobeniusPerronGlobalDim_center [IsFiniteSemisimpleCategory (Center C)]
+    [Fintype (SimpleClasses (Center C))] [EssentiallySmall.{w} (Center C)] :
+    frobeniusPerronGlobalDim.{w} k (Center C) = (frobeniusPerronGlobalDim.{w} k C) ^ 2 := by
+  sorry
+
 end CenterFusion
 
 end TauCetiRoadmap.PivotalSpherical
