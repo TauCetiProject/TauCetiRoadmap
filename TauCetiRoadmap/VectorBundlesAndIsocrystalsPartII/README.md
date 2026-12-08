@@ -582,7 +582,7 @@ If `f ∈ O_C{Y, Z}` satisfies `f(Y, Z) − f(X+Y, Z) + f(X, Y+Z) − f(X, Y) = 
 
 A proof route: subtract the constant cocycle and integrate the first `Y`-derivative to find `u` formally; the cocycle identity forces the remaining homogeneous pieces to vanish. For each degree `k ≥ 2` use the coefficient `b_(i, k−i)`, with `i = 1` when `p ∤ k` and `i = p^(r−1)` for `r = v_p(k) ≥ 1`. Then `1 ≤ i < k` and `v_p(binom(k, i)) = 1` in the second case. So `|a_k| ≤ p |b_(i, k−i)|`, including when `k` is a power of `p`, which bounds `a_k` and proves `a_k → 0`. For a constant `c`, add `−c` to the primitive, since the coboundary of a constant is its negative.
 
-*Needs:* §3.1; LocallyAnalyticDistributions §0.0; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 7.1–7.4.
+*Needs:* §3.1; LocallyAnalyticDistributions §0.0.
 
 **Checks.**
 
