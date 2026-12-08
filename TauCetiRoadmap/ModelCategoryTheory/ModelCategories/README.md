@@ -88,9 +88,9 @@ within that section — and a single labeled statement, cited as `§3.1.1` here 
 
 **1.1.1.** Prove: let `C` be a model category, `(D, W_D)` a category with weak equivalences that contain the
 identities and satisfy two out of three, and `F : C ⥤ D` a functor sending trivial cofibrations between
-cofibrant objects into `W_D`. Then `F` sends weak equivalences between cofibrant objects into `W_D`; that is,
-`(CofibrantObject.localizerMorphism C).Derives (F ⋙ L_D)`. Dually for trivial fibrations between fibrant
-objects and `FibrantObject.localizerMorphism`. (Cisinski, Prop. 2.2.7; Hovey, Lemma 1.1.12.)
+cofibrant objects into `W_D`. Then `F` sends weak equivalences between cofibrant objects into `W_D`; in
+particular, `(CofibrantObject.localizerMorphism C).Derives (F ⋙ L_D)`. Dually for trivial fibrations between
+fibrant objects and `FibrantObject.localizerMorphism`. (Cisinski, Prop. 2.2.7; Hovey, Lemma 1.1.12.)
 
 *Proof route.* K. Brown's argument through Mathlib's `CofibrantBrownFactorization`.
 
@@ -305,11 +305,14 @@ homotopy colimit exactly when for some, equivalently every, weak equivalence `F'
 
 *Needs:* §1.1.4, §2.1.3, §3.1.3.
 
-**3.1.5.** Prove: a left Quillen functor `G : C ⥤ C'` between model categories, in the presence of model
-structures as in §3.1.4 on `J ⥤ C` and `J ⥤ C'` for which postcomposition with `G` is left Quillen and whose
-cofibrant diagrams are levelwise cofibrant, as for the projective structures, sends a cocone with cofibrant
-point on a levelwise cofibrant diagram that exhibits a homotopy colimit to one that exhibits a homotopy
-colimit.
+**3.1.5.** Prove: a left Quillen functor `G : C ⥤ C'` between model categories that preserves colimits of
+shape `J` (for instance a left adjoint), in the presence of model structures as in §3.1.4 on `J ⥤ C` and
+`J ⥤ C'` for which postcomposition with `G` is left Quillen and whose cofibrant diagrams are levelwise
+cofibrant, as for the projective structures, sends a cocone with cofibrant point on a levelwise cofibrant
+diagram that exhibits a homotopy colimit to one that exhibits a homotopy colimit.
+
+*Proof route.* For a weak equivalence `F' ⟶ F` with `F'` cofibrant, `G (colim F') ≅ colim (F' ⋙ G)` since
+`G` preserves colimits of shape `J`; then §1.1.3 and §3.1.4.
 
 *Needs:* §1.1.3, §3.1.4.
 
@@ -345,9 +348,10 @@ Prop. 2.3.25.)
 *Needs:* §3.1.4, §3.2.1, §3.2.2.
 
 **3.2.4.** Prove: a square with two parallel weak equivalences is homotopy cocartesian; in a homotopy
-cocartesian square, if a map out of the initial corner is a weak equivalence, so is the parallel map into
-the terminal corner; the pasting law for homotopy cocartesian squares. (Cisinski, Prop. 2.3.26, for the
-first assertion.)
+cocartesian square, if a map out of the initial corner is a weak equivalence, so is the parallel map into the
+terminal corner; the pasting law: of two squares sharing an edge, if the one containing the initial corner of
+the composite rectangle is homotopy cocartesian, the other is homotopy cocartesian exactly when the composite
+rectangle is. (Cisinski, Prop. 2.3.26, for the first assertion.)
 
 *Needs:* §1.1.4, §3.1.2, §3.2.3.
 
@@ -369,9 +373,10 @@ direct categories.)
 fibrations between fibrant objects is homotopy cartesian; a square is homotopy cartesian exactly when its
 transpose is; a square with two parallel weak equivalences is homotopy cartesian; in a homotopy cartesian
 square, if a map into the terminal corner is a weak equivalence, so is the parallel map out of the initial
-corner; the pasting law; invariance under levelwise weak equivalence of squares; and the dual of the gluing
-lemma for cospans of fibrant objects.
-(Cisinski, Def. 2.3.22, Props 2.3.25, 2.3.26, dualized.)
+corner; the pasting law: of two squares sharing an edge, if the one containing the terminal corner of the
+composite rectangle is homotopy cartesian, the other is homotopy cartesian exactly when the composite
+rectangle is; invariance under levelwise weak equivalence of squares; and the dual of the gluing lemma for
+cospans of fibrant objects. (Cisinski, Def. 2.3.22, Props 2.3.25, 2.3.26, dualized.)
 
 *Needs:* §3.1.2, §3.2.2–§3.2.5; Mathlib model structure on `Cᵒᵖ`.
 
@@ -435,8 +440,10 @@ Def. 5.1.)
 
 *Needs:* Part WeakFactorizationSystems §3.2.1, §3.2.2.
 
-**4.1.2.** Prove: an accessible model category has functorial factorizations with accessible middle-object
-functors, hence accessible functorial cofibrant and fibrant replacements.
+**4.1.2.** Prove: in an accessible model category, for functorial factorizations of its two weak
+factorization systems with accessible middle-object functors (§4.1.1), the functors `Arrow C ⥤ Arrow C`
+giving the two factors are accessible, and so are the induced functorial cofibrant and fibrant
+replacements `C ⥤ C`. (Standard.)
 
 *Needs:* §4.1.1.
 
