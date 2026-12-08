@@ -14,12 +14,18 @@ NonsymmetricTannakaReconstruction owns ordinary coalgebra, Hopf and
 base-algebra reconstruction and is consumed here. QuasiHopfAlgebrasAndTwists
 supplies the new algebraic associators and quasi-antipodes;
 FiniteTensorAndExactModuleCategories supplies finite algebra models and
-module actions. TensorMoritaAndCentres supplies finite Deligne products.
-The output supplies the algebraic models used by twisted doubles and
-concrete fusion categories. Layer 0 supplies finite-category dimension
+module actions and finite Deligne products.
+The later twisted-double and concrete-category comparisons consume
+independently constructed categories. Layer 0 consumes finite-category dimension
 comparisons, Layers 1–2 build and reconstruct quasi-fibre functors,
 and Layers 3–4 build weak Hopf representations and separable-base
 reconstruction.
+
+**Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
+and authorized publication. The original roadmap draft was developed with
+**sol 6.1**, using **the textbooks and papers cited in References** as
+mathematical sources. Drafting and the author-side source/interface repairs
+were AI-assisted; this attribution does not claim independent expert review.
 
 ## Conventions
 
@@ -53,33 +59,26 @@ reconstruction.
 
 ### 0.1 Finite tensor Frobenius–Perron theory
 
-Extend the existing finite-rank nonnegative-ring/Frobenius–Perron API
-to the Grothendieck ring of a finite tensor category. Supply the
-positive dimension character, its uniqueness, additive/multiplicative
-and duality laws, and the projective regular element
-`R_C=Σ_i FPdim(S_i)[P_i]`. Prove
-`[X] R_C=FPdim(X) R_C=R_C [X]` and the formula for `FPdim(C)`.
-Compare with existing fusion-category Frobenius–Perron theory when
-the category is semisimple. Do not impose the fusion-ring unit
-multiplicity axiom on a nonsemisimple Grothendieck ring. Define
-integrality by integral simple dimensions and prove it extends to
-all objects. *Needs:* finite projective covers, Jordan–Hölder,
-Grothendieck groups and exact tensoring from
-FiniteTensorAndExactModuleCategories; existing Perron theory.
-Source: [EGNO] §§3.3, 4.5 and 6.1.
+Consume FiniteTensorAndExactModuleCategories §0.5 for the positive
+character, exact-sequence additivity, projective regular element and
+`FPdim(C)=Σ_i FPdim(S_i) FPdim(P_i)`, including its fusion comparison.
+Define integrality by integer simple dimensions and prove it extends to
+all objects by finite length. The shared Grothendieck/Jordan–Hölder and
+FP theory is not re-owned here. *Needs:* that supplier's §§0.1, 0.5.
+Source: [EGNO] §§4.5, 6.1.
 
 ### 0.2 Ordinary reconstruction comparisons
 
-Consume the finite coend/endomorphism comparison and ordinary Hopf
-reconstruction of NonsymmetricTannakaReconstruction §§1.3 and 2.1–2.4.
-Use Tau Ceti's landed `Functor.reconstructionEquivalence` for the
-underlying abelian/comodule equivalence. The new comparisons here
-identify finite-dimensional left modules over `End(F)` with those
-comodules and preserve the given fibre functor. The underlying
-coalgebra reconstruction is not proved again. Consume the finite
-Deligne product through finite algebra models from
-TensorMoritaAndCentres §2.1, including the universal property on
-right-exact bilinear functors. *Needs:* the named suppliers.
+Consume the finite coend/endomorphism comparison, module/comodule
+equivalence and ordinary Hopf reconstruction of
+NonsymmetricTannakaReconstruction §§1.3, 2.1–2.4. Its §1.3 already
+identifies `End(F)`-modules with the finite comodules, preserving `F`;
+no second owner is introduced here. This comparison is supplied by that
+roadmap; no reconstruction declaration is presumed at the pinned library.
+Consume FiniteTensorAndExactModuleCategories §0.4 for the finite Deligne
+product and right-exact bilinear universal property. Its finite algebra
+model supplies the exact-functor comparisons used in 1.2.
+*Needs:* these named sections.
 
 ## Layer 1: quasi-fibre functors
 
@@ -146,6 +145,20 @@ every integral category has a coherent fibre functor.
 *Needs:* 1.2, 2.1, finite module comparisons and twist equivalences.
 Source: [EGNO] Theorems 5.12.7, 5.13.7 and Corollary 6.1.15.
 
+### 2.3 Twisted-double reconstruction comparison
+
+For `Vec_G^ω`, apply 2.1–2.2 to its centre's graded-vector-space
+quasi-fibre functor and compare the result with the explicit crossed
+presentation of QuasiHopfAlgebrasAndTwists §4.2. Identify the multiplication,
+associator, quasi-antipode and quasi-R-matrix through the reconstruction
+maps, retaining the half-braiding inversion convention. This target is a
+comparison, not the existence proof of that explicit double.
+*Needs:* 2.2, QuasiHopfAlgebrasAndTwists §4.2 and
+TensorMoritaAndCentres §3.1 for the finite exact centre.
+Source: [EGNO] Theorems 5.12.7, 5.13.7; [Majid] Proposition 3.3 as
+cited by the explicit-model supplier. This direction creates no reverse
+supplier edge.
+
 ## Layer 3: weak Hopf algebras and representations
 
 ### 3.1 Weak unit, counit and antipode
@@ -156,12 +169,16 @@ homomorphisms, isomorphisms, transport and the ordinary Hopf
 specialization. Construct the source and target counital maps,
 prove idempotence, commutation of their images, separability
 of the two base algebras and their exchange by the antipode.
+Define regularity by `S²=id` on the minimal weak Hopf subalgebra
+generated by the source and target bases (the subalgebra `H_min` of
+[EGNO] (7.94)); it is not regularity of the acting module category.
 For finite-dimensional algebras prove antipode bijectivity and
 the dual weak Hopf structure. Ordinary Hopf is equivalent to
 the unital-coproduct or multiplicative-counit specialization;
 prove both criteria. *Needs:* existing coalgebra/algebra, finite
 duality and separable-algebra APIs. Source: [EGNO] §7.23;
-[BNS] §§2–3.
+[BNS] Theorem 2.10 (antipode and bases), Proposition 2.11
+(separability, with tensors `S(1₁)⊗1₂` and `1₁⊗S(1₂)`).
 
 ### 3.2 The representation tensor product
 
@@ -177,7 +194,8 @@ The forgetful functor is not strong monoidal into `Vec_k`;
 give its strong-monoidal factorization through base bimodules
 and its split tensor maps into vector spaces.
 *Needs:* 3.1 and finite-module idempotent splittings.
-Source: [EGNO] Exercises 7.23.3–7; [BNS].
+Source: [EGNO] Exercises 7.23.3–7; [BNS] §§2–3, especially
+Theorem 2.10 and Proposition 2.11 for base and antipode identities.
 
 ## Layer 4: separable-base reconstruction
 
@@ -211,7 +229,12 @@ do not claim uniqueness of the weak Hopf algebra independent
 of the fibre functor and splitting. *Needs:* 3.1–3.2,
 finite module-category actions and the named base supplier.
 Source: [EGNO] Proposition 7.23.11 and Exercises 7.23.12–13,
-with their nondegeneracy corrections; [Sz].
+with their nondegeneracy corrections (the p. 188 entries for Exercise
+7.23.12, hint, and Exercise 7.23.13 in
+https://math.mit.edu/~etingof/EGNOcorr.pdf, dated November 8, 2026);
+[Sz] Definition 1.5,
+(1.13)–(1.15), Definition 1.7 and Theorem 1.8. The tensor must
+carry a Frobenius counit; a bimodule splitting alone is not enough.
 
 ### 4.2 Reconstruction and its exact applicability criterion
 
@@ -228,9 +251,15 @@ Include multifusion categories with the required faithfulness
 on every unit component and compare ordinary Hopf models
 when the base is `k`. *Needs:* 4.1 and the regular action.
 Source: [EGNO] Proposition 7.23.11 and Exercises 7.23.14–15;
-[Sz], [BNS].
+[Sz] Theorem 1.8 and [BNS] Theorem 2.10, Proposition 2.11.
 
 ## Worked examples
+
+- Sweedler's four-dimensional Hopf algebra has two one-dimensional
+  simples and two projective covers of dimension two. Thus
+  `FPdim(C)=1·2+1·2=4=dim H`, whereas the simple-dimension-square
+  sum is two. This checks the shared finite FP convention.
+
 
 - `Vec_G^ω` has its evident quasi-fibre functor. An ordinary
   coherent fibre functor exists exactly when `[ω]=0`; when
@@ -238,7 +267,8 @@ Source: [EGNO] Proposition 7.23.11 and Exercises 7.23.14–15;
 - A Fibonacci fusion category has simple dimension
   `(1+√5)/2`, hence has no ordinary quasi-Hopf model with
   a vector-space quasi-fibre functor. It nevertheless has
-  the regular weak Hopf model of 4.2.
+  the regular weak Hopf model of 4.2. Its simple vector-space sizes
+  are `2` and `3`, so its algebra has dimension `2²+3²=13`.
 - The parity-forgetting functor from super vector spaces is
   strong monoidal but not symmetric for the ordinary flip.
   Ordinary nonsymmetric reconstruction does apply to it;
@@ -254,8 +284,7 @@ Source: [EGNO] Proposition 7.23.11 and Exercises 7.23.14–15;
 
 ## Scope and ownership
 
-This roadmap owns finite-tensor Frobenius–Perron extensions
-needed for quasi-fibre recognition, quasi-fibre functors,
+This roadmap owns integrality recognition, quasi-fibre functors,
 finite quasi-Hopf reconstruction, and weak Hopf structures,
 representations and separable-base reconstruction. It consumes
 ordinary coend, bialgebra, Hopf, bialgebroid and Hopf-algebroid
@@ -274,23 +303,19 @@ to QuasiHopfAlgebrasAndTwists.
 
 Use finite modules, projective covers, linear categories,
 Grothendieck groups, finite tensor products, coalgebras,
-separable algebras and idempotent splittings. The landed
-`Functor.reconstructionEquivalence` supplies the underlying
-abelian/finite-comodule equivalence over a field.
+separable algebras and idempotent splittings. Use the ordinary
+reconstruction supplier of 0.2, NonsymmetricTannakaReconstruction §1.3,
+for the abelian/finite-comodule equivalence.
 
 ### From FiniteTensorAndExactModuleCategories
 
-Layer 0 supplies finite algebra models, projective covers,
-representability and finite-category adjoints; Layer 1
+Sections 0.1–0.3 supply finite algebra models, projective covers,
+representability and finite-category adjoints; §§0.4–0.5 supply finite
+Deligne products and general FP dimension; Layer 1
 supplies action functors and algebra-object modules. These
 support 0.1, 1.1–1.2 and 4.1 without a semisimplicity assumption
 on the acting tensor category.
 
-### From TensorMoritaAndCentres
-
-Section 2.1 supplies the finite Deligne product and its
-right-exact bilinear universal property. No general finite
-product is replaced by its split semisimple special case.
 
 ### From NonsymmetricTannakaReconstruction
 
@@ -302,6 +327,12 @@ lift to weak Hopf data. Ordinary braided reconstruction,
 bi-Galois objects and coherent fibre-functor twisting retain
 their existing owner.
 
+### From TensorMoritaAndCentres
+
+Section 3.1 supplies the finite centre for the downstream comparison
+with the directly constructed twisted double in 2.3. This input is
+independent of the FP and Deligne foundations consumed in 0.1–0.2.
+
 ### From QuasiHopfAlgebrasAndTwists
 
 Layers 0–2 supply quasi-bialgebras, quasi-antipodes,
@@ -311,10 +342,10 @@ the algebraic definitions are not repeated.
 
 ### From PivotalSpherical
 
-Layer 5 supplies the fusion Frobenius–Perron API and Layer 8
-the pointed-category examples. Section 0.1 here adds the
-nonsemisimple Grothendieck/projective-regular-element
-theory and its fusion comparison, not new fusion dimensions.
+Layer 6 and `TauCeti.SplitK0.frobeniusPerronChar` / 
+`TauCeti.frobeniusPerronDim` supply the fusion specialization;
+Layer 8 supplies pointed examples. Shared nonsemisimple FP theory is
+FiniteTensorAndExactModuleCategories §0.5; it is consumed in 0.1 here.
 
 ## References
 
