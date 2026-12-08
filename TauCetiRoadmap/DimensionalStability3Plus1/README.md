@@ -117,7 +117,7 @@ Prior Mathlib formalization of the scalar layers exists at `https://github.com/n
 
 ## References
 
-- P. Ehrenfest, *In what way does it become manifest in the fundamental laws of physics that space has three dimensions?*, Proc. Amsterdam Acad. 20 (1917), 200–209.
+- P. Ehrenfest, *In what way does it become manifest in the fundamental laws of physics that space has three dimensions?*, Proc. Amsterdam Acad., vol. 20 (1918), pp. 200–209 (communicated 26 May 1917).
 - S. Gołąb, *Quelques problèmes métriques de la géométrie de Minkowski* (in Polish, French summary), Trav. Acad. Mines Cracovie (Prace Akademii Górniczej w Krakowie) 6 (1932), 1–79, as stated in H. Martini and A. Shcherba, *On the stability of the unit circle with minimal self-perimeter in normed planes*, Colloq. Math. 131 (2013), no. 1, 69–87, DOI `10.4064/cm131-1-7`, §1, p. 70; see also H. Martini, K. J. Swanepoel, and G. Weiß, *The geometry of Minkowski spaces — a survey. Part I*, §7.4 (*Circumference and area of the unit circle*, p. 40, ref. [74]), `arXiv:0708.2900`.
 - F. R. Tangherlini, *Schwarzschild field in `n` dimensions and the dimensionality of space problem*, Nuovo Cimento 27 (1963), 636–651.
 - L. D. Landau and E. M. Lifshitz, *Quantum Mechanics: Non-Relativistic Theory* (*Course of Theoretical Physics*, Vol. 3), 3rd revised ed., Pergamon, Oxford (1977), ISBN `0-08-020940-8`, §35 (*Fall of a particle to the centre*, p. 114).
