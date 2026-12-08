@@ -2362,14 +2362,14 @@ restriction of `χ` to `I_K ≅ G_{K̂^ur}` (§3.0) has finite abelian image, so
 breaks are the upper jumps of a finite abelian extension of `K̂^ur`, integers by Hasse–Arf over
 the perfect residue field `k̄` (Serre 1961, n° 3.7, (33), p. 138; Serre, *Local Fields*, VI §2).
 Prove that for `K` a nonarchimedean local field and `χ` of finite order,
-`a(χ) = characterConductorExp (χ ∘ artinMap)`: by gap:unit-filtration-reciprocity,
+`a(χ) = characterConductorExp (χ ∘ artinMap)`: by ClassFieldTheory §7.1,
 `χ ∘ artinMap` is trivial on `U_K^n` iff `χ` is trivial on `G_K^n`, iff
 `n ≥ 1 + u(χ)` for ramified `χ` and `n ≥ 0` for unramified `χ`, and `characterConductorExp` is
 the least such `n`. At the completion of a number field this comparison is
 AnalyticNumberTheoryPartI §2.2a's character value; here `K` may have characteristic `p`.
 *Needs:* RamificationOfCompleteDiscretelyValuedFields §3a.3 (Hasse–Arf in both characteristics) and §4a.3 (the completed maximal-unramified comparison), as recorded in
 §3.0; §3.1 (breaks); ClassFieldTheory Layer 7 (`artinMap`, `characterConductorExp`) and
-gap:unit-filtration-reciprocity for the local-field character-conductor comparison.
+ClassFieldTheory §7.1 for the local-field character-conductor comparison.
 
 **Checks.**
 - A nontrivial tame quadratic character over `ℚ_p`, `p` odd, has break `0` and Artin conductor `1`;
@@ -2645,7 +2645,8 @@ Layers 1 and 2; `TauCetiRoadmap.RamificationOfCompleteDiscretelyValuedFields` §
 functions and the completed maximal-unramified comparison);
 `TauCetiRoadmap.LocalFieldsRamification` (unramified extensions and Frobenius, the ramification
 filtration, the absolute Galois group);
-`TauCetiRoadmap.ClassFieldTheory` layers 7 (with gap:unit-filtration-reciprocity) and 9;
+`TauCetiRoadmap.ClassFieldTheory` layers 7 (with the unit-filtration reciprocity of
+ClassFieldTheory §7.1) and 9;
 `TauCetiRoadmap.NumberFieldArithmetic` layer 5;
 `TauCetiRoadmap.AnalyticNumberTheoryPartI` §2.2a (finite-level Artin and Swan conductors, their
 integrality, the induction and conductor–discriminant formulas);
@@ -5225,7 +5226,7 @@ The roadmap owns:
   comparison), representation break decompositions on that absolute upper-numbering filtration
   of `G_K`, the derived eventual Herbrand formula used for induction, the
   representation-theoretic character-conductor comparison given by the unit-filtration
-  reciprocity declared on ClassFieldTheory as gap:unit-filtration-reciprocity, Swan and Artin
+  reciprocity of ClassFieldTheory §7.1, Swan and Artin
   conductors of representations of `G_K` with finite wild image, with integrality, induction
   and twist formulas, on the finite-level conductors of AnalyticNumberTheoryPartI §2.2a,
   the conductor of a Weil–Deligne representation,
@@ -5283,8 +5284,7 @@ characteristics, with the structure of the lower quotients, Hilbert's different 
 Hasse–Arf, the absolute upper filtration with its inertia `G_K^0` and wild inertia `G_K^{0+}`,
 the finite-separable transition functions and the completed maximal-unramified comparison, is
 `TauCetiRoadmap.RamificationOfCompleteDiscretelyValuedFields` §§3a.1–3a.3 and 4a.1–4a.3, and
-unit-filtration reciprocity at every depth is what `TauCetiRoadmap.ClassFieldTheory` must
-provide, declared as gap:unit-filtration-reciprocity in the supplier contracts; §3.0
+unit-filtration reciprocity at every depth is `TauCetiRoadmap.ClassFieldTheory` §7.1; §3.0
 records the part of these contracts the conductor theory uses, and §§3.1–3.2 use them for
 representation breaks and conductors.
 Other supplied inputs are
@@ -5591,16 +5591,15 @@ the ones §2.7 uses, so no conversion factor enters.
 Layer 7: `artinMap` with its normalisation (a uniformiser maps to an arithmetic Frobenius lift,
 `isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`), finite-quotient and norm compatibility,
 `normResidue` and `characterConductorExp` with its attained minimum and unramified criterion.
-What ClassFieldTheory must provide (gap:unit-filtration-reciprocity): for a nonarchimedean local
-field `F` of either characteristic, every finite abelian `L/F` inside a fixed separable closure
-and every integer `n ≥ 0`, depth zero included, `normResidue` carries the image of `U_F^n` in
-`F^×/N(L^×)` onto the image of the upper ramification group `Gal(L/F)^n`, and the closure of
-`artinMap(U_F^n)` in `G_F^{ab}` is the image of the absolute upper group `G_F^n` of
-RamificationOfCompleteDiscretelyValuedFields §4a.1. Section 3.2 here compares the
-representation-theoretic Artin conductor of a finite-order character with
-`characterConductorExp` through gap:unit-filtration-reciprocity; the conductor targets Layer 7
-does state (the attained minimum `characterConductorExp` and the norm-group bounds) do not give
-the depth-by-depth identification that comparison needs.
+ClassFieldTheory §7.1: unit-filtration reciprocity at every depth
+(`normResidue_map_unitFiltration`, `map_artinMap_unitFiltration_eq_upper`): for a nonarchimedean
+local field `F` of either characteristic, every finite abelian `L/F` inside a fixed separable
+closure and every integer `n ≥ 0`, depth zero included, `normResidue` carries the image of `U_F^n`
+in `F^×/N(L^×)` onto the image of the upper ramification group `Gal(L/F)^n`, and the closure of
+`artinMap(U_F^n)` in `G_F^{ab}` is the image of the absolute upper group `G_F^n`, which
+RamificationOfCompleteDiscretelyValuedFields §4a.1 identifies on a local field with its own.
+Section 3.2 here compares the representation-theoretic Artin conductor of a finite-order
+character with `characterConductorExp` through this depth-by-depth identification.
 Layer 9: `WeilGroup K` with the Weil
 topology in which inertia is open (`isOpenEmbedding_inertiaToWeil`), `weilDegree` (kernel inertia, value
 `1` on arithmetic lifts through `unramifiedCoordinate_weilDegree`), `weilTransfer` with
