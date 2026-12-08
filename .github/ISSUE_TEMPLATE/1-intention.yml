@@ -267,6 +267,7 @@ body:
         - EigenvalueIterations
         - EisensteinIdealAndRationalTorsion
         - ElectricalNetworksAndRandomWalks
+        - ElementarySubgroupsOfChevalleyGroups
         - EllAdicHomotopyTypesAndWeights
         - EllipticCohomology
         - EllipticCurveModularity
@@ -380,6 +381,7 @@ body:
         - GeneralAlgebraicKTheoryPartII
         - GeneralizedCohomology
         - GenericDoublePointInterpolation
+        - GenusOneCurvesAndJacobians
         - GeometricCurrents
         - GeometricFreyMazur
         - GeometricMeasureTheory
