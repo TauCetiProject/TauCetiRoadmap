@@ -17,7 +17,7 @@ parameters, roots of unity, positive-characteristic or analytic-unitary DAHA.
 
 ### 1.1 The cyclic presentation
 
-Start with AffineHeckeAlgebras' X,T generators and adjoin a unit π such that
+Start with AffineHeckePolynomialRepresentations' X,T generators and adjoin a unit π such that
 
 `πX_iπ^{-1}=X_(i+1)` (i<N), `πX_Nπ^{-1}=q^{-1}X_1`,
 `πT_iπ^{-1}=T_(i+1)` (i<N-1), `π²T_(N-1)π^{-2}=T_1`.
@@ -27,7 +27,7 @@ affine braid quotient. Retain GL_N's central lattice direction when adapting
 Macdonald's root-data presentation. For N=2 the last relation is π²T_1=T_1π²;
 do not silently interpret an empty cyclic list as imposing T_1=1.
 (Macdonald2003 §§3.4–3.5,4.7; the cyclic GL_N translation is owned here.)
-*Needs:* AffineHeckeAlgebras §§1.1–1.2, its normalization and lattice adapters.
+*Needs:* AffineHeckePolynomialRepresentations §§1.1–1.2, its normalization and lattice adapters.
 
 ### 1.2 Laurent polynomial representation and commuting Y's
 
@@ -41,7 +41,7 @@ Prove Y_i commute, T_i^{-1}Y_iT_i^{-1}=t^{-1}Y_(i+1), distant commutation,
 and Y_i(1)=t^{1-i}. Prove faithfulness and the actual PBW basis X^λT_wY^μ.
 The powers of t are part of the convention, not optional scalar normalizations.
 (Macdonald2003 §§4.6–4.7, especially (4.7.4)–(4.7.5), after the explicit
-cyclic and lattice adapters.) *Needs:* §1.1; AffineHeckeAlgebras §1.3.
+cyclic and lattice adapters.) *Needs:* §1.1; AffineHeckePolynomialRepresentations §1.3.
 
 ### Examples
 
@@ -55,18 +55,23 @@ and is compared only through a stated adapter, not by reusing the GL_1 example.
 
 ### 2.1 Orders, intertwiners and E_a
 
-For a∈Z^N fix the usual nonsymmetric order: first dominance of the decreasing
-rearrangement a^+, then the minimal permutation's Bruhat order, with its direction
-verified against the monic triangular representation. Define
+For a,b∈Z^N of the same total degree, let w_a be the shortest permutation
+with w_a(a^+)=a, where a^+ is decreasing. Define b≺a when b^+<a^+ in
+dominance, or when b^+=a^+ and w_b>w_a in Bruhat order. Different total
+degrees are incomparable. Prove the negative-weight/inverse-lattice adapter
+to Macdonald2003 (2.7.5), whose source weights are -a; the finite-order direction
+here is explicit rather than inferred from a name. Define
 
 `l'_a(i)=#{j<i:a_j≥a_i}+#{j>i:a_j>a_i}`.
 
 Construct the monic triangular eigenfunction E_a with
 `Y_iE_a=q^{a_i}t^{-l'_a(i)}E_a`. Prove the rank-one and cyclic intertwiner
 recurrences, regularity at generic parameters, uniqueness and norm recurrence.
-For a=0 the eigenvalues are t^{1-i}. The precise order and cyclic scalar
-adapter are proof obligations; no merely named “Bruhat order” substitutes for
-them. (Macdonald2003 §§5.2,5.4,5.6.) *Needs:* §§1.1–1.2; finite Bruhat
+For a=0 the eigenvalues are t^{1-i}. At N=2,
+`E_(0,1)=x_2`, `E_(1,0)=x_1+q(t-1)/(qt-1)x_2`; these fix the order,
+the q-shift and the Y normalization simultaneously. The cyclic scalar and
+source-order adapters remain owned proof obligations. (Macdonald2003 (2.7.5),
+§§5.2,5.4,5.6.) *Needs:* §§1.1–1.2; finite Bruhat
 order and the owned affine-order adapter.
 
 ### 2.2 Symmetrizers and P_λ
@@ -136,7 +141,7 @@ construct the incoming Macdonald basis.
 
 ## Ownership and dependencies
 
-Incoming: AffineHeckeAlgebras §§1.1–1.3 and MacdonaldPolynomials §§1–2.
+Incoming: AffineHeckePolynomialRepresentations §§1.1–1.3 and MacdonaldPolynomials §§1–2.
 Outgoing: later representation-theoretic Macdonald trace formulas may consume
 this comparison, but quantum-group reconstruction is not a supplier here.
 No finite Gelfand/zonal theorem is used. All-root-data and unequal-parameter
