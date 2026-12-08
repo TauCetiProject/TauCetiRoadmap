@@ -315,7 +315,8 @@ layer pin its definitions and conventions; the `### Dependencies` paragraph list
 
 Two statements are given first for ∞-categories and then, in Layer 4, over arbitrary simplicial sets: that
 cartesian fibrations are isofibrations (§1.4.5, §4.7.3) and that they are exponentiable (§3.6.4, §4.7.4). Layers
-1 to 3 use only the first forms.
+1 to 3 use only the first forms, together with the lifting property of §1.4.18 against categorical anodyne
+extensions, which holds over an arbitrary base.
 
 ## Layer 1: Cartesian fibrations
 
@@ -676,7 +677,7 @@ prescribed source. Hence `q` is an isofibration, that is `SSet.CategoricalFibrat
 lift of an isomorphism is an isomorphism (§1.1.3); the two lifting conditions for an inner fibration of
 ∞-categories are equivalent (Part InfinityCategoryFoundations §8.1, tag 01EQ). The statement for cartesian
 fibrations over an arbitrary simplicial set (Kerodon, Rem. 5.1.4.10, tag 01UH) is §4.7.3; nothing in Layers 1 to 3
-uses it.
+uses it, and the weaker lifting property that they use over an arbitrary base is §1.4.18.
 
 *Needs:* §1.1.3, §1.4.1; `SSet.CategoricalFibration`; Part InfinityCategoryFoundations §8.1 (tags 01ES, 01EQ).
 
@@ -806,6 +807,28 @@ InfinityCategoryFoundations §7.6, tag 01BZ), hence an isofibration of simplicia
 categorical equivalence is left anodyne (Part InfinityCategoryFoundations Layer 11; Cisinski, Cor. 5.3.3).
 
 *Needs:* §1.4.3, §1.4.15, §1.4.16; Part InfinityCategoryFoundations §7.6 (tag 01BZ), §10.6 (tag 01FV), Layer 11.
+
+**1.4.18.** Prove that cartesian and cocartesian fibrations over an arbitrary simplicial set lift against
+categorical anodyne extensions (proved here from its *Needs:* items; compare Kerodon, Rem. 5.1.4.10, tag 01UH). Let
+`q : X ⟶ S` be a cartesian or a cocartesian fibration of simplicial sets. Then `q` has the right lifting property
+against every categorical anodyne extension (`SSet.categoricalAnodyneExtensions`, Part InfinityCategoryFoundations
+§9.2.3). Consequently, for a monomorphism `i : A ⟶ B` and a morphism `B ⟶ S`, the restriction map
+`Fun_{/S}(B, X) ⟶ Fun_{/S}(A, X)` is an isofibration of ∞-categories. The route: the morphisms with the left
+lifting property against `q` form a saturated class, so by Part InfinityCategoryFoundations §9.2.4 it suffices to
+lift against the inner horn inclusions, which holds because `q` is an inner fibration, and against the maps
+`({ε} ⟶ J) □ (∂Δ[n] ⟶ Δ[n])` for `n ≥ 0` and `ε = 0, 1`. The target `J × Δ[n]` of such a map is the nerve of a
+category, hence an ∞-category. A lifting problem against it over `g : J × Δ[n] ⟶ S` is a lifting problem for the
+pullback `q_g : X_g ⟶ J × Δ[n]`, which is a cartesian or cocartesian fibration (§1.4.3) whose source is an
+∞-category (`SSet.quasicategory_of_innerFibration`); so `q_g` is an isofibration of ∞-categories (§1.4.5) and lifts
+against every categorical anodyne extension by Joyal's theorem (Part InfinityCategoryFoundations §9.3.1). For the
+consequence, `Fun_{/S}(A, X)` is an ∞-category because `q` is an inner fibration (Part InfinityCategoryFoundations
+§5.4, tag 01GQ), so by Joyal's theorem it suffices that the restriction map lifts against every categorical anodyne
+extension `K ⟶ L`; by adjunction this is a lifting problem for `q` against the pushout-product of `i` with
+`K ⟶ L`, which is a categorical anodyne extension (Part InfinityCategoryFoundations §9.2.5). The stronger statement
+that `q` lifts against every monomorphism which is a categorical equivalence is §4.7.3.
+
+*Needs:* §1.4.3, §1.4.5; Mathlib `SSet.quasicategory_of_innerFibration`; Part InfinityCategoryFoundations §5.4
+(tag 01GQ), §9.2.3, §9.2.4, §9.2.5, §9.3.1.
 
 ### 1.5 Locally cartesian fibrations
 
@@ -2261,9 +2284,10 @@ C` a morphism, `E₀ = C₀ ×_C E`, `E′₀ = C₀ ×_C E′`. Pullback along 
 → Fun^{CCart}_{/C₀}(E′₀, E₀)`, functorial in `T` and compatible with the composition of §3.1.2. If `T` is a
 monomorphism, `T^*` is an isofibration of ∞-categories. The route: `Fun^{CCart}_{/C}(E′, E)` is a replete
 subcategory of `Fun^{CCart}_{/C₀}(E′₀, E₀) ×_{Fun_{/C}(E′₀, E)} Fun_{/C}(E′, E)` by §3.1.2, and `Fun_{/C}(E′, E) →
-Fun_{/C}(E′₀, E)` is an isofibration because `U` is an isofibration of simplicial sets.
+Fun_{/C}(E′₀, E)` is an isofibration of ∞-categories by §1.4.18 (Kerodon cites instead Cor. 4.5.6.16, tag 02VQ,
+which requires `U` to be an isofibration of simplicial sets, §4.7.3).
 
-*Needs:* §3.1.2; Part InfinityCategoryFoundations §10.6 (tags 01G3, 02VQ), §8.1 (tag 01EX).
+*Needs:* §1.4.18, §3.1.2; Part InfinityCategoryFoundations §8.1 (tag 01EX).
 
 **3.1.5.** Prove the compatibility with cotensors (Kerodon, Rem. 5.3.1.19, tag 02T6). Let `U : E → C` and `U′ : E′
 → C` be cocartesian fibrations of simplicial sets and `K` a simplicial set. Then the projection `C ×_{Fun(K,C)}
