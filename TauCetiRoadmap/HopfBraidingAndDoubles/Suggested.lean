@@ -14,8 +14,11 @@ TauCeti.FiniteHopfModuleCat monoidal carrier; the all-module correspondence
 needs the monoidal structure supplied by HopfologicalAlgebra 2.1. The double
 D(H) and its braided centre equivalence lack the double carrier at the pin:
 these are constructed by Layer 3 of the README. No formal double symbol or
-placeholder centre-equivalence proposition is introduced here. OD status is
-recorded separately; these source signatures are not a compile receipt.
+placeholder centre-equivalence proposition is introduced here. The ribbon
+dictionary of README 2.2 needs explicit rigid and braiding instances: the
+native `FiniteHopfModuleCat.rigidCategory` is a definition depending on
+antipode bijectivity, and no braiding is yet attached to each R-matrix.
+A `RibbonCategory` statement therefore needs those supplied instance data.
 -/
 
 open scoped TensorProduct
@@ -52,13 +55,18 @@ theorem RMat.antipode_sq {k H : Type*} [Field k] [Ring H] [HopfAlgebra k H]
       HopfAlgebra.antipode k (HopfAlgebra.antipode k h) * r.u = r.u * h := by
   sorry
 
-/-- For finite-dimensional H, the regular module detects exactly the R-matrices.
-The constructed equivalence is required in README 1.2 to act by flip after R;
-this existence statement records its native source and target carriers. -/
-theorem finite_braiding_correspondence (k H : Type u) [Field k] [Ring H]
+/-- The finite R-matrix/braiding dictionary pins flip-after-R on pure tensors.
+The native statement uses k and H in the same universe u. -/
+open TauCeti CategoryTheory in
+theorem exists_equiv_rMat_braidedCategory (k H : Type u) [Field k] [Ring H]
     [HopfAlgebra k H] [Module.Finite k H] :
-    Nonempty (RMat k H ≃ CategoryTheory.BraidedCategory
-      (TauCeti.FiniteHopfModuleCat k H)) := by
+    ∃ e : RMat k H ≃ BraidedCategory (FiniteHopfModuleCat k H),
+      ∀ (r : RMat k H) (M N : FiniteHopfModuleCat k H) (m : M) (n : N),
+        BialgebraModule.tensorEquiv k H N M
+          (((e r).braiding M N).hom.hom.hom (BialgebraModule.tmul k H m n)) =
+        TensorProduct.map ((LinearMap.toSpanSingleton H N n).restrictScalars k)
+          ((LinearMap.toSpanSingleton H M m).restrictScalars k)
+          (TensorProduct.comm k H H (r.R : H ⊗[k] H)) := by
   sorry
 
 end TauCetiRoadmap.HopfBraidingAndDoubles

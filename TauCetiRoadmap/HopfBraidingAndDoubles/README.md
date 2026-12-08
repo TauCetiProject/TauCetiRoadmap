@@ -19,8 +19,7 @@ structures, and Layer 3 constructs and compares doubles.
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
-mathematical sources. Drafting and the author-side source/interface repairs
-were AI-assisted; this attribution does not claim independent expert review.
+mathematical sources. Drafting was AI-assisted.
 
 ## Conventions
 
@@ -37,9 +36,9 @@ were AI-assisted; this attribution does not claim independent expert review.
 - A half-braiding in Mathlib's centre has direction `Z⊗X → X⊗Z`.
   EGNO's centre uses `X⊗Z → Z⊗X`. Every centre comparison must state the
   inversion and the induced braiding/opposite comparisons explicitly.
-  Put e_{X,Z}=γ_{Z,X}⁻¹. The monoidal inversion comparison sends
-  EGNO's c_{Z,W}=e_{Z,W} to γ_{W,Z}⁻¹, the reverse of the
-  Mathlib-centre braiding γ_{Z,W}.
+  Put `e_{X,Z}=γ_{Z,X}⁻¹`. The monoidal inversion comparison sends
+  EGNO's `c_{Z,W}=e_{Z,W}` to `γ_{W,Z}⁻¹`, the reverse of the
+  Mathlib-centre braiding `γ_{Z,W}`.
 - The Drinfeld element is `u=Σ S(b_i)a_i`. A ribbon element is an invertible
   central `v` with `ε(v)=1`, `S(v)=v`,
   `Δ(v)=(v⊗v)(R₂₁R)⁻¹` and `v²=uS(u)`. Its categorical twist is the action
@@ -77,8 +76,8 @@ Source: [EGNO] §5.2 and Proposition 7.14.3.
 
 ### 1.1 R-matrices and their API
 
-Define an R-matrix as a unit of `H⊗H` satisfying the three displayed
-identities. Prove the counit identities, antipode inverse formulas,
+Define an R-matrix (`RMat` in `Suggested.lean`) as a unit of `H⊗H`
+satisfying the three displayed identities. Prove the counit identities, antipode inverse formulas,
 Yang–Baxter equation, and transport along Hopf isomorphisms. Construct
 the braiding on all left modules, and its restriction to finite modules.
 Prove naturality, both hexagons, the inverse formula and compatibility
@@ -97,7 +96,11 @@ the regular module by evaluation at `1⊗1`, and prove that naturality
 forces the formula on all modules. Establish inverse constructions,
 not only an existence result. If `H` is finite-dimensional, prove the
 same dictionary for `Rep_fd(H)`, since the regular module is then an
-object of that category. Do not apply this argument to only finite
+object of that category. The native `exists_equiv_rMat_braidedCategory`
+selects an equivalence with the pure-tensor formula `Σ b_i y ⊗ a_i x`,
+rather than just an unspecified bijection. Its current signature uses
+`k,H : Type u` in the same universe; the general carriers allow independent
+universes. Do not apply this argument to only finite
 modules over an infinite-dimensional algebra: their braiding can come
 from a completed R-matrix. *Needs:* 1.1. Source: [EGNO] §8.3.
 
@@ -115,19 +118,22 @@ hexagons and inverse, and the corresponding cotriangular/symmetric
 criterion. For finite-dimensional `H`, prove the dual dictionary with
 quasitriangular structures, preserving the stated coaction and tensor
 conventions. Include morphisms, base extension and comparison with
-finite duals. *Needs:* 0.2 and comodule tensor products. Source: [EGNO]
+finite duals. *Needs:* 0.2, 1.1, comodule tensor products and
+NonsymmetricTannakaReconstruction Layer 3. Source: [EGNO]
 §8.3, including the corrections to Examples 8.3.20–22.
 
 ## Layer 2: Drinfeld elements and ribbon representations
 
 ### 2.1 The Drinfeld element and pivotal action
 
-Prove invertibility of `u`, `S²(h)=u h u⁻¹`, and the coproduct identity
+Define `RMat.u` and prove `RMat.antipode_sq`: invertibility of `u`,
+`S²(h)=u h u⁻¹`, and the coproduct identity
 for `u`. Identify its action with the categorical Drinfeld morphism
 through the concrete module duals. For a ribbon element `v`, prove
 `g=u v⁻¹` is grouplike and implements `S²`. Consume the associated
 pivotal structure of QuantumGroups §8.5 and
-`TauCeti.FiniteHopfModuleCat.Pivotal.unitEvalNatIso` with its monoidality;
+`TauCeti.FiniteHopfModuleCat.unitEvalNatIso` and
+`TauCeti.FiniteHopfModuleCat.unitEvalNatIso_isMonoidal`;
 prove the new identification with the Drinfeld element and twist here. Include the naturality and monoidality comparisons;
 an inner square of the antipode alone is not a pivotal structure.
 *Needs:* 1.1, rigid module comparisons and the existing Drinfeld-morphism
@@ -145,8 +151,8 @@ For finite-dimensional `H`, `Rep_fd(H)` is rigid and contains the regular
 module. Prove that dual compatibility is equivalent to `S(v)=v`, giving
 the ribbon dictionary on finite modules. Prove `v²=uS(u)` and `ε(v)=1`
 as consequences where redundant, not independent existence assumptions.
-For infinite-dimensional `H` with bijective antipode, a ribbon element
-gives a ribbon structure on `Rep_fd(H)`; no converse from just finite
+For infinite-dimensional quasitriangular `H`, a ribbon element
+gives a ribbon structure on `Rep_fd(H)` (its antipode is bijective by 2.1); no converse from just finite
 modules is claimed. Give separate left/right traces through the pivot `g`,
 then compare the supplied pivotal/ribbon APIs.
 *Needs:* 2.1 and the finite rigid comparisons of 0.1.
@@ -157,30 +163,38 @@ of `v`; [Kassel] Chapter XIV.
 
 ### 3.1 Categorical and coordinate constructions
 
-For finite-dimensional `H`, use the exact faithful composite
-`Z(Rep_fd(H)) → Rep_fd(H) → Vec_fd(k)` and finite Hopf reconstruction
-to construct its endomorphism Hopf algebra `D(H)`. Prove the forgetful
-functor is exact and that the centre is finite using the named finite
-centre supplier; these are hypotheses of reconstruction, not assumptions
-hidden in the name `D(H)`.
+For finite-dimensional `H` over any field `k`, first construct the
+coordinate algebra on `H⊗H*cop` with multiplication [EGNO] (7.47),
+prove its associativity, Hopf structure, factor injections and cross
+relation (7.46). Identify its finite modules with `Z(Rep_fd(H))` by the
+regular-module half-braiding argument of 1.2. This finite-dimensional
+coordinate algebra supplies finiteness of the centre over the same `k`.
+Prove exactness of `Z(Rep_fd(H)) → Rep_fd(H)` directly: kernels and
+cokernels of central morphisms inherit their half-braidings because tensoring
+is exact in both variables. These constructions supply the hypotheses of
+finite reconstruction without an algebraically closed-field restriction.
 
-Construct a coordinate model and prove its equivalence with the categorical
-one. The source coordinate presentation is the algebra generated by `H`
-and `H*cop` with cross relation [EGNO] (7.46), multiplication (7.47),
-and vector-space factorization `H⊗H*cop`. Implement the opposite/inversion
+Use the exact faithful composite
+`Z(Rep_fd(H)) → Rep_fd(H) → Vec_fd(k)` and finite Hopf reconstruction
+to construct its endomorphism Hopf algebra. Compare it with the coordinate
+`D(H)` through the equivalence preserving the forgetful functor. The
+TensorMoritaAndCentres §3.1 finite-centre construction supplies the separate
+general comparison when `k` is algebraically closed.
+Implement the opposite/inversion
 adapters required by the half-braiding convention, and record their
 effect on multiplication, coproduct, antipode and canonical R-matrix.
-The inversion comparison is tensor but reverses the braiding: if R_E
+The inversion comparison is tensor but reverses the braiding: if `R_E`
 is the R-matrix for the EGNO-centre presentation, the corresponding
-Mathlib-centre R-matrix on the same Hopf algebra is (R_E)₂₁⁻¹.
+Mathlib-centre R-matrix on the same Hopf algebra is `(R_E)₂₁⁻¹`.
 Prove this equality on regular modules; do not assert the inversion
-comparison is braided with the unchanged R_E.
+comparison is braided with the unchanged `R_E`.
 Prove the cross-relation universal property, injectivity of both factors,
 the vector-space factorization and `dim D(H)=(dim H)²`. A basis-dependent
 presentation must be compared with the basis-independent construction.
-*Needs:* 0.2, TensorMoritaAndCentres' finite centre, and
-NonsymmetricTannakaReconstruction's finite Hopf reconstruction.
-Source: [EGNO] Definition 7.14.5 and Propositions 7.14.6–8.
+*Needs:* 0.2, 1.2 and NonsymmetricTannakaReconstruction §§1.3, 2.1–2.4
+for finite Hopf reconstruction; TensorMoritaAndCentres §3.1 only for the
+algebraically closed-field comparison. Source: [EGNO] Definition 7.14.5,
+Proposition 7.14.6, Exercise 7.14.7 and Proposition 7.14.8.
 
 ### 3.2 Braided equivalence and factorizability
 
@@ -193,7 +207,8 @@ NonsymmetricTannakaReconstruction §5.4, whose braiding is
 action/coaction convention explicitly. Prove that the Drinfeld map of
 `D(H)` is bijective by its coordinate formula. No semisimplicity or
 ribbon element is needed for this result; do not assert every double
-has a ribbon element. *Needs:* 1.2, 3.1 and the existing centre braiding.
+has a ribbon element. *Needs:* 1.2, 3.1, the existing centre braiding and
+NonsymmetricTannakaReconstruction §5.4.
 Source: [EGNO] §§7.14–7.15, Proposition 8.3.8 and
 Exercise 8.6.4(i) for factorizability; [Kassel] Chapter IX.
 
@@ -274,8 +289,10 @@ R-matrix or a double merely by having the categorical definition.
 
 ### From TensorMoritaAndCentres
 
-Its finite centre construction supplies finiteness and the exact forgetful
-functor required in 3.1. The centre is not restricted to semisimple objects.
+Section 3.1 supplies the general finite-centre comparison when `k` is
+algebraically closed. Over an arbitrary field, the coordinate module model
+and exact-tensor kernel/cokernel construction of 3.1 here supply finiteness
+and exactness directly. Neither comparison assumes semisimplicity.
 
 ### From NonsymmetricTannakaReconstruction
 
@@ -288,9 +305,13 @@ This supplier does not depend on Layer 3 here.
 
 ## References
 
-- P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
+- [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
   Mathematical Surveys and Monographs 205, AMS, 2015, §§5.2–5.3,
   7.14–7.15, 8.3 and 8.9–8.11; with the authors' corrections dated
   November 8, 2026.
-- C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155,
-  Springer, 1995, Chapters VIII–IX and XIV.
+- [Kassel] C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155,
+  Springer, 1995, Theorem VIII.2.4, Propositions VIII.3.1 and VIII.4.1,
+  Definition IX.4.1, Lemma IX.4.2, Theorem IX.4.4 and Propositions
+  XIV.6.2–XIV.6.4. Kassel uses the factor order `(H^op)* ⊗ H`;
+  the coordinate model here follows EGNO (7.47) on `H ⊗ H*cop`,
+  with the comparison adapters of 3.1.
