@@ -347,7 +347,8 @@ braidings of the module category, including recovery of `R` from the
 regular module for finite-dimensional `H`. Section 4.2 supplies the directly
 constructed `D^ω(G)`, its dimension `|G|²` and the equivalence
 `Rep_fd(D^ω(G)) ≃ Z(Vec_G^ω)`. These two sections are consumed in 2.3 only.
-Layers 1–2 here construct these from functorial data;
+Layers 1–2 here construct quasi-bialgebra and quasi-antipode structures
+from functorial data;
 the algebraic definitions are not repeated.
 
 ### From PivotalSpherical
