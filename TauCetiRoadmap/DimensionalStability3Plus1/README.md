@@ -42,12 +42,12 @@ For the reduced radial system on `T*ℝ_(>0)` (`(r, v)' = (v, radialForce L k d 
 ### 2.1 Hexagonal and square unit circles
 
 Formalize the planar norms on `ℝ²` whose unit circles have self-perimeters `6` (the hexagonal norm `‖(x, y)‖ = max(|x|, max(|y|, |x - y|))`, whose unit ball is the affinely regular hexagon with vertices `±(1, 0), ±(1, 1), ±(0, 1)`) and `8` (sup-norm square), and prove that the hexagonal norm fails the parallelogram law at `u = (1, 0)`, `v = (0, 1)` (`‖u + v‖² + ‖u - v‖² = 1 + 4 = 5 ≠ 4 = 2(‖u‖² + ‖v‖²)`).
-*Source:* Gołąb (1932), Trav. Acad. Mines Cracovie 6, 1–79 (page range from index sources; original volume not consulted) (extremal unit-circle self-perimeters `6` and `8`, as stated in Martini–Shcherba (2013), Colloq. Math. 131, §1, p. 70; see also Martini–Swanepoel–Weiß, survey Part I, §7.4).
+*Source:* Gołąb (1932), Trav. Acad. Mines Cracovie 6, 1–79 (page range from index sources; original volume not consulted) (extremal unit-circle self-perimeters `6` and `8`, as stated in Martini–Shcherba (2013), Colloq. Math. 131, §1, p. 70; see also Martini–Swanepoel–Weiß, survey Part I, §7.4; this survey pointer has not yet been checked against the source).
 
 ### 2.2 Regular `n`-gon perimeter (`ngonPerimeter_lt_two_pi`, `ngonPerimeter_tendsto`)
 
 Define `ngonPerimeter n = 2 * (n : ℝ) * Real.sin (Real.pi / n)` (the perimeter of the regular `n`-gon inscribed in the unit circle). Prove `ngonPerimeter n < 2 * Real.pi` for `n ≥ 3` and `Tendsto ngonPerimeter atTop (𝓝 (2 * Real.pi))`.
-*Source:* Mathlib (`Real.sin_lt`, `Real.continuous_sinc`).
+*Source:* Mathlib (`sin x < x` for `x > 0`, and `sin x / x → 1`); exact lemma names to be checked in Lean before use.
 
 ## Layer 3: Quantum dilation stability and quadratic-form lower bounds
 
@@ -72,7 +72,7 @@ Among `d ≥ 3` with `T, W > 0`, prove `BddBelowAllCouplings d T W ↔ d = 3`.
 ### 3.4 Unitary dilation group and `C_c^∞(ℝ^d \ {0})` quadratic-form classification (`coulombForm_three_ge`, `coulombForm_four_nonneg_iff`, `coulombForm_unbounded_of_five_le`)
 
 Using `QuantumFoundations` §8.1 (unitary dilation scaling of kinetic and homogeneous potential forms) and Hardy's inequality (`HardyHilbertAndCarlemanInequalities` for the radial reduction on `(0, ∞)`, and `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3 for the `d`-dimensional `C_c^∞(ℝ^d \ {0})` Hardy constant `(d - 2)² / 4`), classify the quadratic form `q_k(u) = ∫ |∇u|² - k ∫ |u|² / |x|^(d-2)` on `C_c^∞(ℝ^d \ {0})`:
-- `d = 3` (`coulombForm_three_ge`): bounded below by `-k² ‖u‖²` for every `k > 0` (from Hardy's constant `1/4` + Cauchy–Schwarz `W ≤ 2 ‖u‖ √T` and `3.2`: `T - k W ≥ T - 2 k ‖u‖ √T ≥ -k² ‖u‖²`; the bound `−k²‖u‖²` is not sharp; the sharp bound is `−(k²/4)‖u‖²`, from `HardyAndRellichInequalitiesInSeveralVariables` 1.1 at `p = 1, s = 0, n = 3` applied to `u²`; in `Suggested.lean`, `coulombForm_three_ge` is stated on all of `C_c^∞(ℝ³)` rather than `C_c^∞(ℝ³ \ {0})`, since `1/|x|` is locally integrable in `ℝ³`).
+- `d = 3` (`coulombForm_three_ge`): bounded below by `-k² ‖u‖²` for every `k > 0` (from Hardy's constant `1/4` + Cauchy–Schwarz `W ≤ 2 ‖u‖ √T` and `3.2`: `T - k W ≥ T - 2 k ‖u‖ √T ≥ -k² ‖u‖²`; the bound `−k²‖u‖²` is not sharp; the sharp constant `−k²/4` (hydrogen ground-state scale, `ħ = 2m = 1`) is quoted from standard hydrogen theory and is not derived in this roadmap; it needs a primary citation before use; in `Suggested.lean`, `coulombForm_three_ge` is stated on all of `C_c^∞(ℝ³)` rather than `C_c^∞(ℝ³ \ {0})`, since `1/|x|` is locally integrable in `ℝ³`).
 - `d = 4` (`coulombForm_four_nonneg_iff`): nonnegative on `C_c^∞(ℝ⁴ \ {0})` if and only if `k ≤ (4 - 2)² / 4 = 1`.
 - `d ≥ 5` (`coulombForm_unbounded_of_five_le`): unbounded below relative to `‖u‖²` for every `k > 0` (by dilation scaling `λ² T - k λ^(d - 2) W → -∞`).
 *Source:* Landau–Lifshitz (1977), Vol. 3, §35, pp. 114–116; `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3; `QuantumFoundations` §8.1.
