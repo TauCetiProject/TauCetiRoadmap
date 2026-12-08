@@ -242,18 +242,18 @@ end EnrichedCat
 
 /-- For `V` cocomplete with `⊗` cocontinuous in each variable, the category of small
 `V`-categories is cocomplete. (README §7.2.1.) -/
-theorem hasColimits_enrichedCat (V : Type (u + 1)) [Category.{u} V] [MonoidalCategory V]
+theorem hasColimits_enrichedCat (V : Type v) [Category.{u} V] [MonoidalCategory V]
     [HasColimits V] [∀ X : V, PreservesColimits (tensorLeft X)]
     [∀ X : V, PreservesColimits (tensorRight X)] :
-    HasColimits (EnrichedCat.{u, u + 1, u} V) :=
+    HasColimits (EnrichedCat.{u, v, u} V) :=
   sorry
 
 /-- For `V` locally presentable with `⊗` cocontinuous in each variable, the category of small
 `V`-categories is locally presentable. (README §7.2.2; Kelly–Lack, Thm 4.5.) -/
-theorem isLocallyPresentable_enrichedCat (V : Type (u + 1)) [Category.{u} V]
+theorem isLocallyPresentable_enrichedCat (V : Type v) [Category.{u} V]
     [MonoidalCategory V] [IsLocallyPresentable.{u} V]
     [∀ X : V, PreservesColimits (tensorLeft X)] [∀ X : V, PreservesColimits (tensorRight X)] :
-    IsLocallyPresentable.{u} (EnrichedCat.{u, u + 1, u} V) :=
+    IsLocallyPresentable.{u} (EnrichedCat.{u, v, u} V) :=
   sorry
 
 end TauCetiRoadmap.EnrichedCategories

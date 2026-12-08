@@ -23,7 +23,7 @@ AccessibleLimits.
   `V`-category, and the Yoneda lemma holds in it (§3.2, §3.3).
 - A tensored and cotensored `V`-category is the same as a category with a closed action of `V` (§4.2).
 - For a tensored, cotensored `V`-category with small limits and colimits, restriction of diagrams along a
-  `V`-functor has both `V`-adjoints, computed pointwise (§6.2).
+  `V`-functor between small `V`-categories has both `V`-adjoints, computed pointwise (§6.2).
 - For `V` cocomplete with `⊗` cocontinuous in each variable, the category of small `V`-categories is
   cocomplete, and it is locally presentable when `V` is moreover locally presentable (§7.2).
 
@@ -126,12 +126,11 @@ standard.)
 ### 1.3 Adjunctions and equivalences
 
 **1.3.1.** Define `V`-adjunctions and `V`-equivalences as adjunctions and equivalences (Mathlib
-`Bicategory.Adjunction`, `Bicategory.Equivalence`) in the strict 2-category of §1.1.1, and `V`-fully
-faithful functors (`IsEnrichedFullyFaithful`: `F.map X Y` is an isomorphism for all `X`, `Y`). Prove: the
+`Bicategory.Adjunction`, `Bicategory.Equivalence`) in the strict 2-category of §1.1.1, and `V`-fully faithful
+functors (`IsEnrichedFullyFaithful`: `F.map X Y` is an isomorphism for all `X`, `Y`; Kelly, §1.2). Prove: the
 underlying functor of a `V`-fully faithful `V`-functor is fully faithful
-(`IsEnrichedFullyFaithful.full_and_faithful_forget`; Kelly, §1.3); a `V`-functor is a
-`V`-equivalence exactly when it is `V`-fully faithful and essentially surjective on underlying categories.
-(Kelly, §1.11.)
+(`IsEnrichedFullyFaithful.full_and_faithful_forget`; Kelly, §1.3); a `V`-functor is a `V`-equivalence exactly
+when it is `V`-fully faithful and essentially surjective on underlying categories. (Kelly, §1.11.)
 
 *Needs:* §1.1.1, §1.1.2.
 
@@ -249,8 +248,8 @@ unique up to isomorphism; the two constructions are inverse. (Hovey, Defs 4.1.6,
 **4.2.2.** Prove: for `V`-categories with tensors, a `V`-functor `F` has natural comparison maps
 `K ⊙ F X ⟶ F (K ⊙ X)`; an ordinary functor between underlying categories with such maps, compatible with the
 action, underlies a unique `V`-functor; a `V`-functor between tensored and cotensored `V`-categories whose
-underlying functor has a left adjoint has a left `V`-adjoint exactly when it preserves cotensors. (Kelly,
-§1.11, §3.7.)
+underlying functor has a left adjoint has a left `V`-adjoint exactly when it preserves cotensors. (Standard,
+for the first two clauses; Kelly, Thm 4.85, for the last.)
 
 *Needs:* §4.2.1.
 
@@ -483,7 +482,9 @@ Mathlib's `EnrichedNatTrans`, its category `EnrichedFunctor.category` and its bi
 Not in this roadmap: model structures on enriched categories and on enriched diagram categories
 (ModelCategoryTheory, Parts MonoidalModelCategories and EnrichedHomotopyTheory); the theory specific to
 differential graded and `A∞`-categories (DGAInfinity); density, sketches and locally bounded categories;
-enriched bicategories.
+enriched bicategories. For `V` sets, the weighted colimit of §5.1.1 is the coend `W ∗_A X` that
+ModelCategoryTheory, Part ReedyCategories §2.1.1 defines for ordinary categories; that Part owns the
+set-weighted colimits, and this roadmap the enriched ones.
 
 ## Exact supplier contracts
 
@@ -535,15 +536,15 @@ Part AccessibleLimits §5.2.2 (accessibility of categories of algebras), for §7
 
 - **Kelly.** G. M. Kelly, *Basic Concepts of Enriched Category Theory*, Reprints in Theory and Applications
   of Categories 10 (2005), [TAC reprint](http://www.tac.mta.ca/tac/reprints/articles/10/tr10.pdf).
-  Introduction, §§1.2–1.11 with (1.7)–(1.9), §§2.1–2.5, §§3.1–3.4, §3.7, §3.8, §3.10, §§4.1–4.4. Cited by
-  section and equation number.
+  Introduction, §§1.2–1.11 with (1.7)–(1.9), §§2.1–2.5, §§3.1–3.4, §3.7, §3.8, §3.10, §§4.1–4.4, Thm 4.85.
+  Cited by section and equation number.
 - **Hovey.** Mark Hovey, *Model Categories*, Mathematical Surveys and Monographs 63, American Mathematical
   Society, 1999. Defs 4.1.6, 4.1.12, 4.1.13.
 - **Kelly–Lack.** G. M. Kelly and Stephen Lack, *V-Cat is locally presentable or locally bounded if V is so*,
   Theory Appl. Categ. 8 (2001), 555–575,
   [journal copy](http://www.tac.mta.ca/tac/volumes/8/n23/8-23abs.html). Thm 4.5.
 - **Muro.** Fernando Muro, *Dwyer–Kan homotopy theory of enriched categories*, J. Topol. 8 (2015), 377–413,
-  [arXiv:1201.1575](https://arxiv.org/abs/1201.1575). §2 with (2.5) and Prop. 2.6, §3, §5.
+  [arXiv:1201.1575](https://arxiv.org/abs/1201.1575). §2 with (2.5) and Prop. 2.6, §5.
 - **Dwyer–Kan.** W. G. Dwyer and D. M. Kan, *Simplicial localizations of categories*, J. Pure Appl. Algebra
   17 (1980), 267–284. §7; cited by locator only.
 - **HTT.** Jacob Lurie, *Higher Topos Theory*, author's PDF, version of 9 April 2017,
