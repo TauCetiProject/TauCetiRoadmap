@@ -24,7 +24,8 @@ The headline theorems are these.
   and the dot `x` quantum degree `−2`; for `1`-labelled links at `e = 0` its graded Euler
   characteristic is the unreduced `sl(N)` polynomial.
 - *The split deformation theorem.* If `P = ∏_λ (x − λ)^{N_λ}` splits over `R` with distinct roots
-  whose pairwise differences are units, the homology of a colored link `L(a₁, …, a_k)` is isomorphic,
+  whose pairwise differences are units, and either all roots are simple or the coefficient system
+  is over `ℂ` (§5.2), the homology of a colored link `L(a₁, …, a_k)` is isomorphic,
   after a shift of cochain degree on each summand, to the direct sum over all decompositions `a_i = Σ_λ b_{i,λ}`
   with `0 ≤ b_{i,λ} ≤ N_λ` of the homology of the tensor product over the roots `λ` of the
   undeformed `gl(N_λ)` complexes of the sublinks `L(b_{1,λ}, …, b_{k,λ})` of the components with
@@ -253,8 +254,9 @@ coefficient ring, and is stated for every `N ≥ 1`, over `Λ_N` and over every 
   with inputs `b₁, …, b_k` and output `b`, define the insertion `𝒟_*(C₁, …, C_k)` of complexes as
   the iterated total complex (`HomologicalComplex₂.total`) of the termwise insertions, with the
   Koszul sign of Conventions 6, as KhovanovHomology §3.6 does for Bar-Natan's formal complexes.
-  Prove that insertion is additive and exact in each input, carries chain maps, homotopies and
-  homotopy equivalences in one input (the others fixed) to chain maps, homotopies and homotopy
+  Prove that insertion is additive in each input, carries mapping cones in one input (the others
+  fixed) to mapping cones, up to the canonical isomorphism of total complexes, carries chain maps,
+  homotopies and homotopy equivalences in one input to chain maps, homotopies and homotopy
   equivalences, and satisfies the identity, substitution and boundary-transport laws up to the
   canonical reindexing isomorphisms of total complexes, with relabelling of inputs acting by the
   reordering signs of Conventions 6. Prove that it commutes with scalar change and with the
@@ -337,12 +339,15 @@ Foams' foam 2-category over `Λ_N` (Foams §4.1) and that `d² = 0`.
 In their `q`-powers, in which a foam `q^l V → q^k W` is a morphism of degree zero exactly when its
 degree is `k − l` (their Definition 2.13, with the foam degrees of their Definition 2.12, zip and
 unzip of degree `ab`), the generators are these. The positive `(1, 1)` crossing complex is
-`q^(1−N)·(oriented smoothing)` in cochain degree `0`, then the zip foam (Foams §6.1) as
-differential, then `q^(2−N)·(merge–split web)` in cochain degree `1`. The negative one is
-`q^(N−2)·(merge–split web)` in cochain degree `−1`, the unzip foam, `q^(N−1)·(oriented smoothing)`
+`q^(N−1)·(oriented smoothing)` in cochain degree `0`, then the zip foam (Foams §6.1) as
+differential, then `q^N·(merge–split web)` in cochain degree `1`. The negative one is
+`q^(−N)·(merge–split web)` in cochain degree `−1`, the unzip foam, `q^(1−N)·(oriented smoothing)`
 in cochain degree `0`. For general labels the term `k` of the positive `(a, b)` complex is
-`q^(k − x)` times its ladder web, `x = min(a, b)(N − min(a, b))`, and the negative complex inverts
-both degrees. This is the normalization of Layers 2–7, in which first Reidemeister curls are
+`q^(k + x)` times its ladder web, `x = min(a, b)(N − min(a, b))`, and the negative complex inverts
+both degrees. Their display (3-2) prints `q^(k − x)`; with the foam degrees of their Definitions
+2.12–2.13 that sign is not invariant under the first Reidemeister move (a positive `1`-labelled
+curl would give the strand times `q^(2−2N)`, Check of §3.1), and `+x` is the sign for which their
+Remark 3.8 holds. This is the normalization of Layers 2–7, in which first Reidemeister curls are
 equivalent to the strand with no shift (their Remark 3.8, §3.1). It is not invariant under fork
 slides; §3.3 gives the fork-compatible normalization and the conversion between the two.
 
@@ -433,10 +438,13 @@ roadmap.
 
 **Checks.**
 - The positive `1`-labelled curl: the oriented smoothing is the strand with a `1`-labelled circle,
-  which deloops into `N` shifted strands `{N − 1}, {N − 3}, …, {1 − N}`, and the merge–split web
-  closes to a strand with a digon, which deloops into `N − 1` shifted strands; Gaussian elimination
-  leaves one strand with shift `0`, as the normalization of Ehrig–Tubbenhauer–Wedrich's shifts
-  (their Remark 3.8) requires.
+  which deloops into `N` strands `q^(N−1−2i)`, `0 ≤ i ≤ N − 1`, and the merge–split web closes to a
+  strand with a digon, which deloops into `N − 1` strands `q^(N−2−2l)`, `0 ≤ l ≤ N − 2`. With the
+  shifts `q^(N−1)` and `q^N` of §2.2, cochain degree `0` holds the strands `q^(2N−2−2i)` and cochain
+  degree `1` the strands `q^(2N−2−2l)`; Gaussian elimination cancels the `N − 1` equal pairs and
+  leaves the strand `q^0` in cochain degree `0`, as Ehrig–Tubbenhauer–Wedrich's Remark 3.8
+  requires. Decategorified, `q^(N−1)[N] − q^N[N − 1] = 1`; the printed shifts `q^(1−N)`, `q^(2−N)`
+  would give `q^(1−N)[N] − q^(2−N)[N − 1] = q^(2−2N)`.
 
 ### 3.2 Invariance of link complexes and of colored homology
 
@@ -456,7 +464,7 @@ between choices.
 ### 3.3 Fork slides and the fork-compatible normalization
 
 Here every crossing and vertex is *upward*: all strands oriented upward. An upward *fork slide*
-moves a `c`-labelled strand, over or under, across a merge `a + b → a + b` (or a split); on the
+moves a `c`-labelled strand, over or under, across a merge `(a, b) → a + b` (or a split); on the
 *thick side* it crosses the `(a + b)`-labelled edge once, on the *thin side* it crosses the `a`- and
 `b`-labelled edges, all crossings of the same sign.
 
@@ -472,28 +480,35 @@ moves a `c`-labelled strand, over or under, across a merge `a + b → a + b` (or
   displaced so that its term `k` lies in cochain degree `k + s(a, b)`, the second Reidemeister move
   forces the negative one to `−k − s(a, b)`, and upward fork slides of either strand preserve cochain
   degree exactly when `s(a, b) + min(a, b)` is additive in each label. Hence
-  `s(a, b) = m·ab − min(a, b)` with `m = s(1, 1) + 1`.
-- *The fork-compatible normalization* is `m = 0`, with quantum shifts making the generators
+  `s(a, b) = δ·ab − min(a, b)` with `δ = s(1, 1) + 1`.
+- *The fork-compatible normalization* is `δ = 0`, with quantum shifts making the generators
   independent of `N`: the term `k` of the positive `(a, b)` complex lies in cochain degree
   `k − min(a, b)` with `q^(k − min(a, b))`, and the term `k` of the negative one in cochain degree
   `min(a, b) − k` with `q^(min(a, b) − k)` (the `q`-powers of §2.2). So the positive crossing complex
   is that of §2.2 shifted by cochain degree `−min(a, b)` and multiplied by
-  `q^(min(a, b)(N − min(a, b) − 1))`, the negative one inversely. The positive `(1, 1)` generator is
+  `q^(−min(a, b)(N − min(a, b) + 1))`, since
+  `(k − min(a, b)) − (k + x) = −min(a, b)(N − min(a, b) + 1)`, the negative one inversely (by
+  `q^(min(a, b)(N − min(a, b) + 1))`). The positive `(1, 1)` generator is
   `q^(−1)·(oriented smoothing)` in cochain degree `−1`, the zip foam, `q^0·(merge–split web)` in
   cochain degree `0`; the negative one is `q^0·(merge–split web)` in cochain degree `0`, the unzip
   foam, `q^1·(oriented smoothing)` in cochain degree `1`. Prove that upward fork slides preserve both
   gradings in this normalization, that is, `ε(c; a, b) = r(c, a + b) − r(c, a) − r(c, b)` with
-  `r(a, b) = min(a, b)(N − min(a, b) − 1)`; the second Check below is the case `c = a = b = 1`, and
-  since fork slides determine `r` from `r(1, 1)` by this recursion, the general case is a computation
+  `r(a, b) = −min(a, b)(N − min(a, b) + 1)`, the exponent of the conversion factor; the second
+  Check below is the case `c = a = b = 1`, and since fork slides determine `r` from `r(1, 1)` by this recursion, the general case is a computation
   of `ε` from Queffelec–Rose's fork slide equivalences. Prove that the second and third Reidemeister
   moves preserve both gradings too (they preserve the multiset of signed labelled crossings). The
-  quantum shifts remain free up to `q^(m′·ab)` at positive crossings and `q^(−m′·ab)` at negative
+  quantum shifts remain free up to `q^(κ·ab)` at positive crossings and `q^(−κ·ab)` at negative
   ones, which preserves fork slides.
 - *First Reidemeister moves.* Deduce that in the fork-compatible normalization a positive curl on
   an `a`-labelled strand is equivalent to the strand shifted by cochain degree `−a` and multiplied
-  by `q^(a(N − a − 1))`, and a negative curl to the strand shifted by `+a` and multiplied by
-  `q^(−a(N − a − 1))`; for `a = 1` the positive curl has bidegree `(−1, N − 2)` in the `q`-powers of
-  §2.2.
+  by `q^(r(a, a)) = q^(−a(N − a + 1))`, and a negative curl to the strand shifted by `+a` and
+  multiplied by `q^(a(N − a + 1))`; for `a = 1` the positive curl has bidegree `(−1, −N)` in the
+  `q`-powers of §2.2. Directly: the fork-compatible positive `(1, 1)` generator closes into strands
+  `q^(−1)·q^(N−1−2i) = q^(N−2−2i)` in cochain degree `−1` and `q^(N−2−2l)` in cochain degree `0`,
+  and Gaussian elimination leaves `q^(−N)` in cochain degree `−1`. These are Queffelec–Rose's values:
+  in the proof of their Theorem 4.8 the change of framing is `q^(−a(n−a+1))` with the shift `[a]`
+  (`C[k]^• = C^(•+k)`, cochain degree `−a`, the positive curl) and `q^(a(n−a+1))` with `[−a]`, for
+  their rescaled complexes, whose `(1, 1)` generator (4.5) is the fork-compatible one above.
 - *Comparison with the Soergel bimodule literature.* Under the dictionary sending `R` to the
   oriented smoothing and `B_i` to the merge–split web, the Rouquier complex
   `F(σ_i⁻¹) = (R⟨1⟩ → B_i)` of Liu–Mazel-Gee–Reutter–Stroppel–Wedrich, Definition 2.2.3, with `B_i`
@@ -501,12 +516,12 @@ moves a `c`-labelled strand, over or under, across a merge `a + b → a + b` (or
   and `F(σ_i) = (B_i → R⟨−1⟩)` the degrees `0, 1` of the negative one; their cabled crossings
   (Definition 2.2.7), composites of `mn` such generators, lie in cochain degrees `[−mn, 0]`,
   respectively `[0, mn]`, those of the fork-compatible complexes of an `m`-strand and an `n`-strand
-  cable. So `m = 0` is their choice. Their further shift `⟨∓mn⟩` is biadditive, an instance of the
-  freedom `m′`. Queffelec–Rose's rescaled Rickard complexes (their (4.1)–(4.2), shift
+  cable. So `δ = 0` is their choice. Their further shift `⟨∓mn⟩` is biadditive, an instance of the
+  freedom `κ`. Queffelec–Rose's rescaled Rickard complexes (their (4.1)–(4.2), shift
   `[min(a, b)]`, `C[k]^• = C^(•+k)`) have the same cochain degrees.
 - *Conversion.* For a diagram `D` with numbered crossings, the fork-compatible complex is
   `𝒟_*` of the fork-compatible crossing complexes (§2.3), isomorphic to `⟦D⟧` shifted by cochain
-  degree `Σ ∓min(a, b)` and by the quantum shift `Σ ±min(a, b)(N − min(a, b) − 1)` over its
+  degree `Σ ∓min(a, b)` and by the quantum shift `Σ ∓min(a, b)(N − min(a, b) + 1)` over its
   crossings (upper signs at positive crossings), through the shift isomorphisms of the total
   complex (Mathlib `HomologicalComplex₂.total`) taken in the crossing order. Chain maps between the
   complexes of §2.2 transport along these isomorphisms for a fixed numbering. Renumbering crossings
@@ -518,7 +533,7 @@ moves a `c`-labelled strand, over or under, across a merge `a + b → a + b` (or
 
 **Checks.**
 - *A fork slide that the second Reidemeister move does not see.* Slide a positive upward
-  `1`-labelled strand across a merge `1 + 1 → 2`, the merging strands colored by distinct simple
+  `1`-labelled strand across a merge `(1, 1) → 2`, the merging strands colored by distinct simple
   roots `λ`, `μ` and the passing strand by `λ` (§5.2). In the normalization of §2.2 the thick side
   has cochain degree `min(1, 2) − |{λ} ∩ {λ, μ}| = 0` (Ehrig–Tubbenhauer–Wedrich, Lemma 3.13) and the
   thin side `0 + 1 = 1`, with the same merge on both sides; so §2.2 is not fork-slide invariant.
@@ -526,14 +541,14 @@ moves a `c`-labelled strand, over or under, across a merge `a + b → a + b` (or
 - *The quantum shift of the smallest fork slide.* For `c = a = b = 1` in the normalization of §2.2,
   let `W` be the web that merges the two merging strands, splits the result and merges one of the
   two with the passing strand. On the thick side `W` is the merge followed by the term `k = 0` of the
-  `(1, 2)` crossing, in cochain degree `0` with `q^(1−N)` (`x = N − 1`). On the thin side it is the
+  `(1, 2)` crossing, in cochain degree `0` with `q^(N−1)` (`x = N − 1`). On the thin side it is the
   oriented smoothing at the first crossing and the merge–split web at the second, followed by the
-  merge, in cochain degree `1` with `q^((1−N) + (2−N))`. Gaussian elimination removes the term with
+  merge, in cochain degree `1` with `q^((N−1) + N)`. Gaussian elimination removes the term with
   two smoothings against one half of the digon in the term with the first merge–split web, and the
   term with two merge–split webs decomposes, by a square switch and a Serre relation of ladder
   webs, into the thick side's term `k = 1` (preceded by the merge) and a merge, which cancels the
   other half of that digon. So `W` survives once on each side, the thin side is the thick side
-  shifted by `(1, 2 − N)`, and `r(1, 2) − 2r(1, 1) = (N − 2) − 2(N − 2) = 2 − N`.
+  shifted by `(1, N)`, and `r(1, 2) − 2r(1, 1) = −N + 2N = N`.
 - On the summands of the positive Hopf link coloring both components by the same root, each
   crossing factor lies in cochain degree `−1` in the fork-compatible normalization, so renumbering
   the two crossings acts there by `(−1)^((−1)(−1)) = −1`, while in §2.2 it acts by `+1`.
@@ -623,6 +638,20 @@ over the crossings, of labels `(a, b)` with strands carrying `a_λ` and `b_λ` c
 ladder term with a nonzero summand of these colorings has rung `k = Σ_λ max(0, b_λ − a_λ)`,
 Rose–Wedrich, Remark 63); for split separable `P` this is the degree above.
 
+Rose–Wedrich work over `ℂ`, with the foam 2-category given by Queffelec–Rose's generators and
+relations. Their Lemma 67 needs only the Chinese remainder idempotents, which exist with unit gaps
+(§1.3), and their relation-by-relation check of the 2-functor `ι_λ` in Proposition 68 uses only
+integer binomial coefficients; but the identification needs that the `λ`-colored part of Foams'
+evaluated foam category over `R` is presented by those relations, which neither they nor Foams
+prove over a ring that is not a `ℂ`-algebra. So for `P` with a repeated root this roadmap states the
+tensor product decomposition only for coefficient systems *over `ℂ`*: `φ` the composite of a ring
+map `Λ_N → ℂ`, along which `P` splits with distinct roots `λ ∈ ℂ`, and a ring map `ℂ → R`. These
+follow from the case `R = ℂ` by scalar change, which commutes with the complexes (§2.3) and carries
+homotopy equivalences to homotopy equivalences. Over other rings with a repeated root, `ℚ`-algebras
+that are not `ℂ`-algebras included, nothing is claimed. For split separable `P` every `N_λ` is `1`, no identification of
+foam categories is needed (§5.1: each colored web has endomorphism algebra `R`), and the statement
+holds over every coefficient system with unit gaps.
+
 *Needs:* §§1.5, 3.1, 5.1.
 
 **Checks.**
@@ -641,11 +670,12 @@ over `R` of the complexes of the undeformed rank-`N_λ` theories (`P = x^{N_λ}`
 `L_λ = L(b_{1,λ}, …, b_{k,λ})` is the sublink, with its diagram, of the components `K_i` with
 `b_{i,λ} > 0`, carrying the labels `b_{i,λ}`; if every `b_{i,λ}` vanishes, `⟦L_λ⟧` is the tensor
 unit `R` in bidegree `(0, 0)`. The cochain shift is computed on the original colored diagram of
-`L`, crossings between components that some factor deletes included. When `R` is a field, the
-Künneth theorem identifies each summand with `⨂_λ KhR_{N_λ}(L_λ; R)` (Rose–Wedrich, Theorem 1 and
-the examples after it;
-Lewark–Lobb, *New quantum obstructions*, Theorem 3.11, for knots). The sources work over `ℂ`; the
-statement here is over every coefficient system that splits with unit gaps, by §§1.3, 5.1–5.2.
+`L`, crossings between components that some factor deletes included. When `R` is a field, and
+whenever `P` has a repeated root (then `R` is a `ℂ`-algebra, flat over `ℂ`), the Künneth theorem
+identifies each summand with `⨂_λ KhR_{N_λ}(L_λ; R)` (Rose–Wedrich, Theorem 1 and the examples
+after it; Lewark–Lobb, *New quantum obstructions*, Theorem 3.11, for knots). The sources work over
+`ℂ`; the statement here is over every coefficient system that splits with unit gaps when `P` is
+separable, and over every coefficient system over `ℂ` (§5.2) when `P` has a repeated root.
 
 Deduce the *generalized Lee theorem* for split separable `P`: `KhR_N(L; φ)` is free over `R` with a
 basis `[v_c]` indexed by the colorings `c` assigning to each component `K_i` an `a_i`-element subset
@@ -676,13 +706,6 @@ all `N` generators lie in cochain degree `0`.
   empty sublink and `KhR_3(K⁰) = KhR_2(K⁰) = ℂ` in bidegree `(0, 0)`; the first has rank one and the
   last is `KhR_3(K²)`, of rank `binom(3, 2) = 3` for the unknot (Rose–Wedrich, the second example
   after Theorem 1).
-- Over `ℤ` the homology of a tensor product of complexes is not the tensor product of the
-  homologies. At `N = 4`, `P = x²(x − 1)²` (roots `0` and `1`, gap `1`) and `L = T ⊔ T` with `T` a
-  `1`-labelled trefoil, each of the four colorings contributes `H(A ⊗ A)`, with `A` the undeformed
-  rank-two complex of `T`. Its homology `H(A)` is the Khovanov homology of `T`, which has a `ℤ/2`
-  summand (KhovanovHomology §6.3), so `H(A ⊗ A)` contains `Tor₁(ℤ/2, ℤ/2) = ℤ/2` beyond
-  `H(A) ⊗ H(A)`: replacing the two colorings that separate the components by `H(A) ⊗ H(A)` loses
-  these summands.
 
 ### 5.4 Generators under Reidemeister moves
 
@@ -723,8 +746,9 @@ the matrix factorization model).
 
 Apply SpectralSequencesAndConvergence §5.1 to the filtration of §6.1 (Gornik, Theorem 1): the first page is
 `KhR_N(D; k)` at `P = xᴺ`, the spectral sequence converges strongly to the associated graded of
-`KhR_N(D; φ)` (SpectralSequencesAndConvergence §§3.4, 5.3), degenerates at a finite page, and from
-the second page on is a link invariant (Wu, *On the quantum filtration*, Theorem 1.2; Lewark,
+`KhR_N(D; φ)` (SpectralSequencesAndConvergence §§3.4, 5.3), degenerates at a finite page, and every
+page `E_k`, `k ≥ 1`, with its two gradings, is a link invariant (Wu, *On the quantum filtration*,
+Theorem 1.2, with `E_1` the undeformed homology; Lewark,
 *Rasmussen's spectral sequences and the sl_N-concordance invariants*, Propositions 2.3 and 2.4). For split separable `P` over a field, deduce from §5.3 that
 `dim KhR_N^i(L; k) ≥` the number of colorings `c` whose generator `[v_c]` lies in cochain degree
 `i`; in particular the
@@ -835,7 +859,8 @@ colored tangle diagrams, colored tangle complexes and their homology over `Λ_N`
 specialization, with their Euler characteristic (Layer 2); their invariance up to homotopy, fork
 slides and the fork-compatible normalization of crossing complexes with its conversion to the
 normalization of §2.2 (Layer 3); symmetries, connected sums and reduced homology (Layer 4); idempotent colorings, the splitting
-of complexes, the split deformation theorem and the generalized Lee theorem with the behaviour of
+of complexes, the split deformation theorem (for a repeated root, over coefficient systems over `ℂ`, §5.2)
+and the generalized Lee theorem with the behaviour of
 its generators under Reidemeister moves (Layer 5); the quantum filtration, the Lee–Gornik spectral
 sequence, reduced theories and generic deformations (Layer 6); and the filtration degrees `j_r` of
 knots with their mirror symmetry, and the reduced, colored and sloped filtration invariants
@@ -914,8 +939,10 @@ three- and four-term cancellations.
   universal ring, split separable polynomials, the split decomposition of circle algebras, and the
   complexes over the foam disk categories with Gaussian elimination and homology functors, which its
   strict DG canopolis refines), §§2.1–2.3 and 3.1–3.2 (colored tangle diagrams, crossing complexes,
-  tangle complexes, Reidemeister equivalences and invariance) and §§5.1–5.2 (idempotent colorings
-  and the splitting of complexes), for its normalization of the Reidemeister equivalences and its
+  tangle complexes, Reidemeister equivalences and invariance), §3.3 (the fork-compatible
+  normalization of crossing complexes and its conversion to the Reidemeister-invariant one, which
+  its §4.3 compares with the normalization it uses) and §§5.1–5.2 (idempotent colorings and the
+  splitting of complexes), for its normalization of the Reidemeister equivalences and its
   computation of the scalars of movie moves. From its cobordism maps it proves the concordance
   properties of the invariants of Layer 7, consuming §§1.2, 1.4, 4.1–4.2, 5.3–5.4, 6.1–6.3 and
   Layer 7.
@@ -928,7 +955,8 @@ three- and four-term cancellations.
   §9.3 compares Webster's homology for `sl_n` with fundamental labels with `KhR_n(L; φ)` over `ℂ`
   at `P_φ = xⁿ`.
 - The TwoKacMoodyAlgebras roadmap consumes §2.2 (crossing complexes over `Λ_N`), which its §5.3
-  compares with the images of Rickard complexes.
+  compares with the images of Rickard complexes, and §3.3 (the fork-compatible normalization and
+  its conversion factor).
 - The SkeinLasagnaModules roadmap consumes §1.1 (the universal ring and its specializations) and
   §6.1 (the quantum filtration) in its §§1.3–1.4.
 
