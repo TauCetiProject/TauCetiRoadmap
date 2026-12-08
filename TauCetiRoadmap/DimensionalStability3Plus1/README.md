@@ -42,7 +42,7 @@ For the reduced radial system on `T*ℝ_(>0)` (`(r, v)' = (v, radialForce L k d 
 ### 2.1 Hexagonal and square unit circles
 
 Formalize the planar norms on `ℝ²` whose unit circles have self-perimeters `6` (the hexagonal norm `‖(x, y)‖ = max(|x|, max(|y|, |x - y|))`, whose unit ball is the affinely regular hexagon with vertices `±(1, 0), ±(1, 1), ±(0, 1)`) and `8` (sup-norm square), and prove that the hexagonal norm fails the parallelogram law at `u = (1, 0)`, `v = (0, 1)` (`‖u + v‖² + ‖u - v‖² = 1 + 4 = 5 ≠ 4 = 2(‖u‖² + ‖v‖²)`).
-*Source:* Gołąb (1932), Trav. Acad. Mines Cracovie 6, 1–79 (page range from index sources; original volume not consulted) (extremal unit-circle self-perimeters `6` and `8`, as stated in Martini–Shcherba (2013), Colloq. Math. 131, §1, p. 70; see also Martini–Swanepoel–Weiß, survey Part I, §7.4; this survey pointer has not yet been checked against the source).
+*Source:* Gołąb (1932), Trav. Acad. Mines Cracovie 6, 1–79 (page range from index sources; original volume not consulted) (extremal unit-circle self-perimeters `6` and `8`, as stated in Martini–Shcherba (2013), Colloq. Math. 131, §1, p. 70; see also Martini–Swanepoel–Weiß, survey Part I, §7.4).
 
 ### 2.2 Regular `n`-gon perimeter (`ngonPerimeter_lt_two_pi`, `ngonPerimeter_tendsto`)
 
