@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.Combinatorics.Enumerative.PerfectMatching
 
 /-!
 # ExpanderGraphsPartII: target signatures
@@ -137,11 +138,13 @@ def SimpleGraphtoMultiDiGraph {V : Type*} [Fintype V] [DecidableEq V]
     intro e _
     simp
 
+/-- Adjacency matrix of the simple graph as a multidigraph -/
 theorem SimpleGraphtoMultiDiGraph_adjacencyMatrix {V : Type*} [Fintype V]
     [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
     (SimpleGraphtoMultiDiGraph G).adjacencyMatrix = G.adjMatrix ℕ := by
   sorry
 
+/-- IsRegularOfDegree property for the simple graph as a multidigraph -/
 theorem SimpleGraphtoMultiDiGraph_isRegularOfDegree {V : Type*} [Fintype V]
     [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ)
     (h : G.IsRegularOfDegree d) :
@@ -243,12 +246,9 @@ in- and out-degree exactly `D`. Parallel edges and loops are allowed.
 The sample space is the finite set of perfect matchings of the `N * D` half-edges,
 with the uniform distribution. NOTE: this induces a non-uniform distribution on the
 resulting multigraphs (weighted by loops and edge multiplicities); it is not "uniform over
-D-regular multigraphs". 
+D-regular multigraphs".
 -/
 
-/-- A perfect matching of a set of half-edges, as a fixed-point-free involution. -/
-def IsPerfectMatching {α : Type*} (σ : Equiv.Perm α) : Prop :=
-  Function.Involutive σ ∧ ∀ x, σ x ≠ x
 
 /-- The symmetric multidigraph of a matching `σ` of the half-edges `Fin N × Fin D`;
 the edge type is the set of half-edges themselves. -/
@@ -265,7 +265,7 @@ open Classical in
 /-- The finite sample space: all perfect matchings of the `N * D` half-edges.
 Empty unless `N * D` is even. -/
 noncomputable def allPairings (N D : ℕ) : Finset (Equiv.Perm (Fin N × Fin D)) :=
-  Finset.univ.filter (fun σ => IsPerfectMatching σ)
+  Finset.univ.filter (fun σ => TauCeti.IsPerfectMatching σ)
 
 open Classical in
 /-- The matchings whose graph is an `(α N, A)` vertex expander. -/
@@ -281,20 +281,26 @@ theorem pairingGraph_isRegularOfDegree (N D : ℕ) (σ : Equiv.Perm (Fin N × Fi
     (pairingGraph N D σ).isRegularOfDegree D := by
   sorry
 
+theorem pairingGraph_adjacencyMatrix_apply (N D : ℕ)
+    (σ : Equiv.Perm (Fin N × Fin D)) (u v : Fin N) :
+    (pairingGraph N D σ).adjacencyMatrix u v
+      = #{p : Fin N × Fin D | p.1 = u ∧ (σ p).1 = v} := by
+  sorry
+
+theorem pairingGraph_inDegree (N D : ℕ) (σ : Equiv.Perm (Fin N × Fin D)) (v : Fin N) :
+    (pairingGraph N D σ).InDegree v = D := by
+  sorry
+
 /-- A matching gives a symmetric adjacency matrix, i.e. an undirected multigraph. -/
 theorem pairingGraph_adjacencyMatrix_isSymm (N D : ℕ)
-    (σ : Equiv.Perm (Fin N × Fin D)) (hσ : IsPerfectMatching σ) :
+    (σ : Equiv.Perm (Fin N × Fin D)) (hσ : TauCeti.IsPerfectMatching σ) :
     (pairingGraph N D σ).adjacencyMatrix.IsSymm := by
   sorry
 
-/-- The sample space is nonempty exactly when `N * D` is even. -/
-theorem allPairings_nonempty_iff (N D : ℕ) :
-    (allPairings N D).Nonempty ↔ Even (N * D) := by
-  sorry
 
 /-! ### Headline target -/
 
-/-- Random regular graphs are good expanders (cf. Ref [2, Theorem 4.2]).
+/-- Random regular graphs are good expanders (cf. Ref [2, Theorem 4.2]). Proof route in the README
 For every `D ≥ 3` there is `α > 0` such that for all sufficiently large `N` with `N * D`
 even, a uniformly random pairing gives a `(α N, D - 1.01)` vertex expander with
 probability at least `1/2`.
