@@ -1044,8 +1044,13 @@ API, proved here:
   the order does not matter), regular, and projective over D; on the complex of a regular fan with S
   one cone it is `TauCeti.Toric.Fan.starSubdivisionAlong`, and with S several cones lying in no common
   cone it is the composite of the elementary steps along them in any order.
-- The barycentric subdivision `B(D)` is reached from D by the simultaneous star subdivisions along all
-  cones of each dimension in decreasing order (ConeComplexesAndSubdivisions §6.3).
+- The barycentric subdivision `B(D)` is reached from D by simultaneous star subdivisions, for d from
+  the largest dimension of a cone of D down to 2, of the complex given by the steps for larger
+  dimensions along its cells that are the d-dimensional cones of D (ConeComplexesAndSubdivisions
+  §6.3; at the rays the step changes nothing). Each step satisfies the hypothesis on S: a cone of
+  that complex is spanned by a face γ of a cone of D, of dimension at most d, and barycentres of
+  cones of D of larger dimension containing γ, so γ is its only face that can be a d-dimensional
+  cone of D.
 - The pullback of a subdivision is a subdivision; the pullback of `D_f` along φ is `D′_{f ∘ φ}`, so
   pullback preserves projectivity and regularity; the pullback of `B(D)` is `B(D′)`.
 - If φ is a surjective face map and S′ a subdivision of D whose subdivided complex is a cone complex,
@@ -1284,11 +1289,13 @@ Tau Ceti has no projective fans, no cone complexes and no cobordisms of fans.
 
 ### From TauCetiRoadmap.WeilConjectures
 
-- §6.3: for every complete fan Φ, a regular subdivision Φ′ of Φ that is absolutely projective in the
-  function form of Conventions: a rational function, linear on the cones of Φ′, convex on all of V,
-  and additive on two points only when they lie in a common cone of Φ′. 1.4 consumes this form; it
-  does not pass from a projective toric variety to such a function, a geometric statement that this
-  roadmap does not make (Scope and ownership above).
+- §6.3: for every complete fan Φ, a regular subdivision Φ′ of Φ that is absolutely projective. §6.3
+  states it as a target of the proof route of its rational cycle comparison without fixing the form
+  of projectivity; this roadmap assumes it in the function form of Conventions: a rational function,
+  linear on the cones of Φ′, convex on all of V, and additive on two points only when they lie in a
+  common cone of Φ′. 1.4 consumes this form; it does not pass from a projective toric variety to
+  such a function, a geometric statement that this roadmap does not make (Scope and ownership
+  above).
 - §6.4: a complete regular fan that is not absolutely projective (Checks of 1.4 and 5.1).
 
 ## References
