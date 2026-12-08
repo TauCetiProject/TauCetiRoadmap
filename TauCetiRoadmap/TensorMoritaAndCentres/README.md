@@ -45,8 +45,9 @@ category. Supply the right-module comparison, mixed-algebra action
 interfaces and any universal-property/coherence bridges not already
 provided by that bicategory. No opposite
 algebra or `A ⊗ B^op` model is assumed in an unbraided category.
-*Needs:* FiniteTensorAndExactModuleCategories §§0.1, 0.2, 1.2 for exact
-tensoring, coequalizers and algebra modules; [EGNO] §§7.8 and 7.11.
+*Needs:* FiniteTensorAndExactModuleCategories §§0.2, 1.2 for exact
+tensoring and algebra modules; coequalizers from the abelian structure
+(Mathlib `CategoryTheory.Abelian.hasCoequalizers`); [EGNO] §§7.8 and 7.11.
 
 ### 0.2 The module-functor/bimodule equivalence
 
