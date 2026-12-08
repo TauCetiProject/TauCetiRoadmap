@@ -136,6 +136,9 @@ product and gives full Jacobi on M. Do not assume a vacuum or vacuum generation
 on M, faithfulness, or an extra translation on M; its adjoint module is not a
 substitute. Smooth current representations with their residue-commutator law are
 worked consumers of this construction.
+Source: Li, Theorem 3.2.10 and Corollary 3.2.11. Use the purely even
+specialization and the vacuum/truncation/Jacobi weak-action convention here;
+Li separately distinguishes modules carrying an additional translation d.
 
 1.6 Build full FHL ordinary intertwiners, their linear spaces, pre/postcomposition,
 skew and contragredient transformations, weight shifts, truncation and derivative
@@ -171,6 +174,11 @@ Prove equality with any derivative-span presentation used by a proof source.
 For a negative weight, use truncation to justify the finite residue sum; the
 nonnegative binomial cutoff cannot silently replace it.
 
+**Check:** For homogeneous u, creation gives u*1=u and
+u∘1=(L(−1)+L(0))u. In the circle residue, the only surviving terms are
+u_(−2)1+wt(u)u_(−1)1. An exponent wt(u)−1 or denominator z in the
+circle product fails this check.
+
 2.2 Prove the necessary O(V) relations, two-sided ideal laws, associativity,
 vacuum unit and central conformal class. Construct the actual ring/ℂ-algebra
 structures, not a record assuming ideal or associator laws.
@@ -180,7 +188,8 @@ n∈ℕ. Give Ω_0 the action o(u)=u_(wt(u)−1), prove A(V)-module laws, annihi
 and morphism functoriality. Compare ordinary lowest eigenspaces and admissible
 level-zero spaces with their exact hypotheses, keeping zero spaces/modules.
 
-2.4 For nonnegatively graded VOAs, construct DLM higher Zhu algebras A_n(V).
+2.4 For the general integer-graded conformal VOAs of 0.1, construct DLM
+higher Zhu algebras A_n(V).
 For homogeneous u, define u∘_n v as the residue of
 (1+z)^(wt(u)+n)Y(u,z)v/z^(2n+2), and define u*_n v as
 Σ_(m=0)^n (−1)^m binom(n+m,n) Res_z((1+z)^(wt(u)+n)Y(u,z)v/z^(n+m+1)).
@@ -189,6 +198,7 @@ product/circle relations, unit, associativity, central conformal class,
 maps A_n→A_(n−1) for n≥1, and
 actions on Ω_n/Ω_(n−1), with Ω_(−1)=0 for the n=0 action. Prove the stated level-n correspondence; A_0 alone
 does not replace the higher-level conditions.
+Source: Dong–Li–Mason, equations (2.1)–(2.2) and Theorem 2.3.
 
 ## Layer 3: mode Lie algebra, induction and correspondence
 
@@ -231,6 +241,8 @@ only the canonical quotient statement. At n=0, use A_0=A(V), Ω_(−1)=0
 and the separate Zhu correspondence of 3.1–3.3; no algebra A_(−1) is used.
 Treat zero objects explicitly;
 do not claim an unrestricted equivalence for all indecomposable modules.
+Source: Dong–Li–Mason, Theorem 4.9, with the corrected restrictions in
+Barron–Vander Werf–Yang, Theorems 3.1/3.7/3.11 and Corollary 3.13.
 
 ## Layer 4: C₂ and finite representation theory
 
@@ -247,7 +259,7 @@ C₂ is not asserted stable under all modes. Build functoriality for native VA
 morphisms, identity/composition and naturality. Graded specialization supplies
 homogeneity, internal quotient grading, product degree and bracket degree −1.
 
-Express C₂-cofiniteness by Module.Finite ℂ R_V. Prove the nonzero-level
+Express C₂-cofiniteness by Module.Finite ℂ R_V. Prove the all-level
 rank-one Heisenberg example is not C₂-cofinite by independence of the classes
 of a_(−1)^n vacuum. This example is not a prerequisite of the raw quotient.
 
@@ -275,6 +287,8 @@ submodule and show its modes exhaust the cyclic span. The reverse route proves
 generalized grading, finite pieces and lower bounds for arbitrary finitely
 generated weak modules through genuine spanning and finite-length induction.
 These routes do not require semisimplicity or finite total dimension.
+Source: McRae, Proposition 2.11 and §2.3; use the nonnegative grading and
+module conventions stated there rather than silently restricting to CFT type.
 
 For general nonnegative grading, retain zero-weight homogeneous C₂
 representatives in strict-decrease spanning/counting and C_m quotient proofs.
@@ -292,6 +306,8 @@ a general A(V)-module does not produce an ordinary realization.
 
 4.2b Prove the complete-reducibility/rationality comparisons actually used and
 the higher-Zhu semisimple characterization with all n conditions.
+Source: Dong–Li–Mason, Theorems 4.10–4.11. Semisimplicity of A_0 alone
+is not substituted for the all-n characterization.
 
 4.3 Prove ordinary Hom finiteness by a realized eigenvector evaluation,
 mode-stable kernel and finite target weight piece. Supply finite simple types,
@@ -309,25 +325,53 @@ of the future tensor object.
 **Needs:** Conformal/ordinary modules and Zhu theory, the used growth and
 finite-family suppliers, and modular forms/complex-analysis/ODE APIs.
 Ordinary traces do not depend on logarithmic coherence.
+The ordinary branch 5.2–5.3 also uses the complete-reducibility comparison
+of 4.2b; the nonsemisimple branch 5.4–5.5 has its separate higher-Zhu suppliers.
 
 5.1 Construct square-bracket coordinates, graded traces, formal block
 identities, all-state coefficient growth and analytic block inclusion,
 retaining complex weights and q^h.
 
-5.2 Construct the globally linear square-weight slash action, finite block
-space and trace-span/modular transformation of the selected ordinary family.
-Prove required independence/rank and canonical family existence.
+5.2 Let V be nonnegatively graded and C₂-cofinite, and assume every
+ℕ-gradable weak V-module is completely reducible. Use 4.2b to obtain the
+semisimplicity of A(V) required by Zhu's theorem. Choose the finite family
+of irreducible ordinary V-modules up to isomorphism, whose existence is a
+conclusion of Layers 3–4. For v∈V_[k] and q=exp(2πiτ), construct
+Z_W(v,τ)=tr_W(o(v)q^(L(0)−c/24)), with o extended linearly in the original
+weight decomposition. Construct the globally linear square-weight slash
+action and finite one-point block space. Prove the all-state trace-span
+and required independence/rank statements; fixed-v specializations may have
+smaller rank and are not asserted to be linearly independent.
 
-5.3 Prove complete Zhu modularity for the stated ordinary trace family.
+Source: Zhu, §5; Miyamoto, math/0209101v2, §1, explicitly states the
+C₂-cofiniteness/semisimple-A(V) hypotheses and the irreducible ordinary family.
+
+5.3 Under exactly the hypotheses of 5.2, prove that for every v∈V_[k]
+the span of the Z_W(v,τ) is stable under the weight-k SL₂(ℤ) slash action.
+Construct the compatible module-family transformation matrices for all v.
 Common MLDEs, slash membership or numerical matrices do not replace modular
-transformation and trace-span conclusions. Genus-zero/genus-one sewing comparisons
-are targets of 10.3, after the tensor and multi-point analytic suppliers.
+transformation and trace-span conclusions.
 
-5.4 Build the nonsemisimple rational-weight supplier used in 5.5: finite
-higher-Zhu/generalized-Verma theory, the required symmetric finite algebra and
-pseudo-traces, finite SL₂ orbit/generalized-character modularity,
-ℂ[τ]-coefficient character description and rational-exponent arithmetic.
-Connect Miyamoto's §§5.5,5.8–5.10 to their actual DLM/Anderson–Moore suppliers.
+**Check:** C₂-cofiniteness without semisimplicity does not imply that ordinary
+traces span an SL₂(ℤ)-stable space. The nonsemisimple conclusion uses the
+pseudo-trace space constructed in 5.4.
+
+5.4 Build the nonsemisimple rational-weight supplier used in 5.5. For a
+one-point block, construct its lowest q/log coefficient as a symmetric linear
+functional on a sufficiently high finite-dimensional A_n(V), with the central
+nilpotent-polynomial relation. Prove annihilation of O_n(V), not just O_(n+1)(V).
+Use its radical quotients and basic symmetric corners to construct the
+interlocked generalized-Verma modules and their pseudo-traces; A_n(V) itself
+is not assumed symmetric. Prove the one-point-block spanning theorem,
+finite SL₂ orbit/generalized-character modularity, the ℂ[τ]-coefficient
+ordinary-character description and rational-exponent arithmetic.
+
+Source: Miyamoto, Propositions 4.4/4.5 and Lemma 5.7 supply the functional;
+Theorem 3.10 supplies the symmetric corners; §4 and Theorem 5.5 supply
+interlocked modules and spanning. Theorem 5.8, Proposition 5.9 and Corollary
+5.10 supply the modular/character/arithmetic conclusions. Prove the adaptation
+of Anderson–Moore Proposition 3 and Dong–Li–Mason Theorem 11.3 to the
+ℂ[τ]-coefficient q-expansions used in Miyamoto's Corollary 5.10.
 Preserve nonnegative grading and C₂ without adding CFT or semisimplicity.
 This branch uses its actual higher-Zhu and generalized-grading prerequisites,
 not ordinary finite Zhu alone.
@@ -350,6 +394,10 @@ the finite fusion spaces and their category-level functoriality.
 6.2 Construct T and an actual intertwiner Y such that
 Hom_V(T,N)→Intertwining_V(A,B;N), f↦f∘Y, is a bijection for every ordinary
 target N. Prove full-mode factorization, uniqueness and naturality.
+Source: HLZ III, Definition 4.15 and Propositions 4.8/4.17 specify the
+universal property and its intertwiner comparison. Construct existence from
+the finite fusion spaces and split decomposition of 6.1 and Layer 4;
+Proposition 4.17 alone assumes existence and does not supply it.
 
 6.3 Construct the tensor bifunctor, finite fusion decomposition and natural
 comparisons of representative/basis choices. Algebraic fusion existence does
@@ -377,6 +425,8 @@ generalized target N, with uniqueness for all modes/log powers. Target finite
 generation is a conclusion of the category theorem, not a new hypothesis.
 Prove the CFT specialization and its comparison with the general construction;
 connect global-bound and per-coset module conventions by Layers 1 and 4.
+Source: Huang, 0712.4109, Definition 2.5 and Corollary 3.9, with its
+grading/finite-generation conventions compared explicitly.
 
 7.3 Prove actual tensor objects have finite generation/length, the used
 module C₁/C₂-cofiniteness, finite cosets and uniform Jordan bounds. Prove
@@ -392,10 +442,24 @@ and canonical complex-analysis, series and ODE APIs.
 analytic continuation. Use the C₁-cofiniteness and quasi-finite-dimensionality
 conventions of Layer 4 and prove the implications used by each selected category.
 
-8.2 Prove product/iterate comparison, configuration-space continuation,
-regular-singular expansions and triple-intertwiner convergence. Build the
+8.2 For the trivial-strong-grading categories used by the ordinary and C₂
+endpoints, establish the ambient category requirements of HLZ VI Assumption
+10.1 from Layers 1–7, including product/contragredient closure, V∈C and the
+real-weight/uniform-Jordan suppliers. Prove convergence and extension in each
+of these two explicit cases: every object is C₁-cofinite and
+quasi-finite-dimensional; or every object is an ordinary direct sum of the
+finitely many C₁-cofinite irreducible types. Prove the expansion condition,
+product/iterate comparison, configuration-space continuation,
+regular-singular expansions and the full triple-intertwiner absolute
+convergence required by HLZ VIII Assumption 12.2. Build the
 required coefficient ODE, algebraic finiteness, Fuchsian and analytic-growth
 suppliers. A scalar genus-one MLDE is not a multi-point convergence theorem.
+Source: HLZ VIII Remark 12.3, with the ambient assumptions retained; its
+sufficient conditions discharge both the expansion and triple analytic inputs.
+For the ordinary specialization, Huang, math/0206206v3, Theorems
+1.4/1.6, 2.3/2.5 and 3.5/3.7/3.9 supply the coefficient ODE and
+convergence route; math/0303049v4, Theorem 7.2 supplies the headline
+hypothesis bridge, including real weights.
 
 8.3 Construct products for every z≠0, parallel transport, homotopy
 invariance and natural associativity/swap isomorphisms.
@@ -412,10 +476,12 @@ and a per-object exponent K>0 with (L(0)−L(0)_s)^K=0; closure under images,
 contragredients, finite sums and P(z)-products for a nonzero z; V∈C; the
 expansion condition and the full HLZ VIII §12 triple-intertwiner absolute
 convergence, multivalued continuation and regular-singular conditions.
+Source: HLZ VI Assumption 10.1 and HLZ VIII Assumptions 12.1–12.2.
 
 9.2 Under those hypotheses, construct unit, associator and braiding, prove
 naturality, pentagon, triangle and both hexagons, giving an additive braided
 monoidal category; when C is also abelian, give its braided tensor category.
+Source: HLZ VIII Theorem 12.15.
 
 9.3 For the C₂ category in Layer 7, prove every closure and analytic supplier
 and the exact bridge to HLZ's real-weight category, then construct its actual
@@ -432,17 +498,45 @@ with trivial strong grading and Jordan exponent K=1: 5.5 supplies real weights,
 6 supplies ordinary product closure, and 8 supplies the required analytic
 hypotheses. Its pentagon, triangle and hexagons precede rigidity.
 
+10.0a Under the ordinary headline hypotheses, construct the genus-one
+q-traces of products of geometrically modified intertwining operators among
+irreducible modules, including the two-intertwiner blocks used in the fusion
+identities. Prove convergence in the ordered q-annuli, multivalued analytic
+continuation on the punctured elliptic configuration space, the required
+genus-one associativity identities and SL₂(ℤ) transformation laws. These are
+blocks with intertwiner insertions, not merely traces of module zero modes.
+Source: Huang, *Differential equations, duality and modular invariance*,
+Theorems 3.9/4.1/4.2/4.3/5.4/7.3; Theorem 7.2 proves the required hypothesis
+bridge from the headline's reducibility and C₂ conditions.
+
+10.0b Use 10.0a and the genus-zero fusing/braiding transformations of Layers
+8–9 to prove that the genus-one S action diagonalizes the fusion matrices.
+With 0 denoting the vacuum type, prove S_0d≠0 and
+N_ab^c=Σ_d S_ad S_bd (S⁻¹)_dc/S_0d. Prove that each vacuum/contragredient
+fusing coefficient F_a used to normalize e_a=F_a⁻¹·hat_e_a is nonzero.
+Source: Huang, *Vertex operator algebras and the Verlinde conjecture*,
+Proposition 5.1, Theorem 5.2, Corollary 5.4 and Theorem 5.5.
+
 10.1 Construct actual evaluation/coevaluation and both triangle identities,
 left/right dualities and naturality, with contragredients as the specified duals.
+Use the nonzero fusing coefficients proved in 10.0b to normalize the
+evaluation maps. Source: Huang, math/0502533v2, §3 and Theorem 3.8.
 
 10.2 Construct the canonical twist, balance, pivotal/ribbon coherence and
 categorical dimension comparisons. Prove monoidality of the pivotal structure;
 double-dual naturality alone does not supply it.
 
-10.3 Prove the genus-zero/genus-one sewing comparisons for the ordinary
-headline. Compare the genus-one modular S with categorical S, prove
-nondegeneracy and the Verlinde consumers, and construct the intrinsic modular
-tensor category. Do not add positive nonvacuum conformal weights or a
+10.3 Construct the categorical Hopf-link matrix H using the duality and
+ribbon structures of 10.1–10.2. Specify the contragredient labels and
+index conversion in Huang's closed double-braiding diagram and prove
+S_ab=S_00 H_ab in those conventions, with S_00≠0 from 10.0b. Thus the
+analytic S agrees with the normalized categorical matrix, not the
+unnormalized Hopf-link traces. Prove categorical nondegeneracy and construct
+the intrinsic modular tensor category; use the already proved Verlinde
+formula for the fusion consumers.
+Source: Huang, math/0502533v2, §2 display s-form-3, Corollary 4.4 and
+Theorems 4.5–4.6.
+Do not add positive nonvacuum conformal weights or a
 PseudoUnitary premise absent from Huang's stated theorem.
 
 ## Worked examples and downstream consumers
@@ -498,8 +592,8 @@ comparisons. A weaker source pivotal record does not replace monoidality.
 ### From analytic and modular-form libraries
 
 [ModularFormsPartII](../ModularFormsPartII/README.md) supplies the scalar modular
-forms contract and points to Mathlib's `normalizedDerivOfComplex` and
-`serreDerivative` APIs. Use those canonical differential operators directly. Mathlib complex analysis supplies
+forms contract and points to Mathlib's `Derivative.normalizedDerivOfComplex` and
+`Derivative.serreDerivative` APIs. Use those canonical differential operators directly. Mathlib complex analysis supplies
 power-series/analytic functions and differentiation. Layers 5 and 8 build the
 missing VOA coefficient ODE, convergence, regular-singular, block and
 pseudo-trace connections explicitly. Neither a formal connection nor an MLDE
@@ -518,6 +612,8 @@ supplies the whole analytic tensor theorem.
   the Hom bounds used in 7.2. Dual finite generation uses the proved dual closure.
 - Ordinary genus-one traces are independent of logarithmic coherence. 5.4
   supplies the rational-weight bridge of 5.5 used in 9.3.
+- Genus-one intertwiner blocks and the Verlinde/nonzero-fusing suppliers of
+  10.0 precede duality in 10.1. Categorical S identification follows duality.
 
 ### Secondary provenance
 
@@ -537,8 +633,8 @@ specialization comparison.
   strict-spanning and finite-window producers inform 3–4. Positive-generator
   CFT arguments supply their specialization, not the general zero-weight case.
 - LogTensorIntertwining/Structure/Graded, finite fusion and compatible/P(z)
-  constructions inform Layers 4 and 7–9. Follow actual theorem bodies beyond
-  older status comments or named, unproved target Props.
+  constructions inform Layers 4 and 7–9. Inspect the theorem bodies and their
+  transitive hypotheses; a named target Prop alone is not a proof supplier.
 - Ordinary fusion, sewing/hexagon, rigidity and modularity producers inform
   Layers 5–10. Source StronglyRational uses its stated weak-complement notion;
   prove the comparison with this roadmap's reducibility hypothesis. Source
@@ -551,8 +647,18 @@ specialization comparison.
   (1996), §§1–5.
 - Frenkel–Huang–Lepowsky, *On axiomatic approaches to vertex operator algebras
   and modules*, Mem. AMS 104 (1993), no. 494.
+- Li, *Local systems of vertex operators, vertex superalgebras and modules*,
+  [hep-th/9406185](https://arxiv.org/abs/hep-th/9406185),
+  Theorem 3.2.10 and Corollary 3.2.11.
 - Dong–Li–Mason, *Vertex operator algebras and associative algebras*,
-  [q-alg/9612010](https://arxiv.org/abs/q-alg/9612010), §§2–4.
+  [q-alg/9612010](https://arxiv.org/abs/q-alg/9612010),
+  equations (2.1)–(2.2), Theorems 2.3/4.9–4.11.
+- Dong–Li–Mason, *Modular-invariance of trace functions in orbifold theory
+  and generalized Moonshine*, Comm. Math. Phys. 214 (2000), 1–56,
+  Theorem 11.3; its arithmetic argument is adapted to generalized characters
+  in Miyamoto's Corollary 5.10.
+- Anderson–Moore, *Rationality in conformal field theory*,
+  Comm. Math. Phys. 117 (1988), 441–450, Proposition 3.
 - Barron–Vander Werf–Yang, *Higher level Zhu algebras and modules for vertex
   operator algebras*, [1710.04767v2](https://arxiv.org/abs/1710.04767v2),
   Theorems 3.1/3.7/3.11, Proposition 3.9 and Corollary 3.13.
@@ -560,17 +666,32 @@ specialization comparison.
   [hep-th/0009235v2](https://arxiv.org/abs/hep-th/0009235v2), Proposition 8 and
   Theorem 11; its CFT/positive-generator specialization is stated separately.
 - Huang, *Rigidity and modularity of vertex tensor categories*,
-  [math/0502533v2](https://arxiv.org/abs/math/0502533v2).
+  [math/0502533v2](https://arxiv.org/abs/math/0502533v2),
+  Theorems 1.1/3.8/4.5/4.6 and Corollary 4.4.
+- Huang, *Differential equations and intertwining operators*,
+  [math/0206206v3](https://arxiv.org/abs/math/0206206v3),
+  Theorems 1.4/1.6/2.3/2.5/3.5/3.7/3.9.
+- Huang, *Differential equations, duality and modular invariance*,
+  [math/0303049v4](https://arxiv.org/abs/math/0303049v4),
+  Theorems 3.9/4.1/4.2/4.3/5.4/7.2/7.3.
+- Huang, *Vertex operator algebras and the Verlinde conjecture*,
+  [math/0406291v3](https://arxiv.org/abs/math/0406291v3),
+  Proposition 5.1, Theorem 5.2, Corollary 5.4 and Theorem 5.5.
 - Huang–Lepowsky–Zhang, logarithmic tensor-category theory:
   [II:1012.4196](https://arxiv.org/abs/1012.4196), Definition 3.10;
+  [III:1012.4197](https://arxiv.org/abs/1012.4197),
+  Definition 4.15 and Propositions 4.8/4.17;
   [VI:1012.4202](https://arxiv.org/abs/1012.4202), Assumption 10.1;
   [VII:1110.1929](https://arxiv.org/abs/1110.1929), §11;
-  [VIII:1110.1931](https://arxiv.org/abs/1110.1931), §12.
+  [VIII:1110.1931](https://arxiv.org/abs/1110.1931),
+  Assumptions 12.1–12.2, Remark 12.3 and Theorem 12.15.
 - Huang, *Cofiniteness conditions, projective covers and the logarithmic tensor
-  product theory*, [0712.4109](https://arxiv.org/abs/0712.4109), §3.
+  product theory*, [0712.4109](https://arxiv.org/abs/0712.4109),
+  Definition 2.5 and Corollary 3.9.
 - McRae, *On rationality for C₂-cofinite vertex operator algebras*,
   [2108.01898v3](https://arxiv.org/abs/2108.01898v3), Definition 2.4 and
   Proposition 2.11.
 - Miyamoto, *Modular invariance of vertex operator algebras satisfying
   C₂-cofiniteness*, [math/0209101v2](https://arxiv.org/abs/math/0209101v2),
-  Lemma 2.4, Theorems 2.5/2.7, Corollary 5.10 and its §§5.5/5.8/5.9 suppliers.
+  Lemmas 2.4/5.7, Theorems 2.5/2.7/3.10/5.5/5.8, Proposition 5.9 and
+  Corollary 5.10.

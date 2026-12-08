@@ -4,19 +4,18 @@ import Mathlib
 # Vertex operator algebras and their tensor categories: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It records its headline
-acceptance targets against the pinned APIs and explains which are not statable.
+acceptance targets and the canonical objects their signatures require.
 It is not an exhaustive checklist of the mathematics to develop.
 
-The pins are Lean v4.36.0-rc2, Mathlib
-1b1ccf4b088b32fa3f23f2de1127433254a81e1e, and Tau Ceti
-2fd255d997f47c0b5d834ee416c7015d55444ce5. At these pins, Mathlib has
-`HVertexOperator` and `VertexOperator`, and Tau Ceti adds coefficientwise locality
-and extensionality. Neither library has the canonical formal vertex-algebra
-state carrier required by this roadmap, its full weak actions, or a conformal
-VOA carrier. An arbitrary linear state-to-field map does not supply those axioms.
+Mathlib's `HVertexOperator` and `VertexOperator` describe formal fields.
+The AffineLieAlgebras roadmap specifies the formal vertex-algebra state carrier
+`FormalVertexAxioms` and its full weak actions. That roadmap's Suggested file is
+a specification, not an importable library implementation. The headline targets
+here require the library realization of those objects, conformal VOA and module
+carriers, and full intertwiner interfaces. An arbitrary linear state-to-field
+map does not supply those axioms.
 
-The following headline results therefore cannot yet be stated on their actual
-objects at these pins:
+The headline targets require the following canonical mathematical objects:
 
 * Layers 0–1: conformal VOA construction, module categories, bottom recovery,
   contragredient closure and the local-system VA with its original-space action.
@@ -54,13 +53,15 @@ objects at these pins:
 * Layer 10: Huang rigidity, ribbon coherence, nondegeneracy and the modular
   tensor category of ordinary modules. These require the actual ordinary-module
   category, constructed VOA fusion product, contragredient evaluation and
-  coevaluation, analytic associativity and genus-one/categorical S comparison.
+  coevaluation, analytic associativity, genus-one q-traces of intertwiner
+  products, fusion diagonalization/nonzero fusing coefficients and the
+  normalized genus-one/categorical S comparison.
   A theorem assuming an arbitrary rigid or modular category would not state
   Huang's construction for the VOA and its stated hypotheses.
 
-No placeholder carrier, assumed future tensor object, or admitted data definition
-is introduced in place of these missing canonical objects. Target signatures
-are added on those objects as their prerequisite APIs become available.
+No placeholder carrier, assumed tensor object, or admitted data definition is
+introduced in place of these canonical objects. Their library construction is
+part of the stated supplier contracts; target statements must use that construction.
 -/
 
 namespace TauCetiRoadmap.VertexOperatorAlgebrasAndTensorCategories
