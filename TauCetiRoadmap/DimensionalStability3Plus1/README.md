@@ -2,7 +2,7 @@
 
 **Summary.** In `d` spatial dimensions under Gauss's inverse-power law `F(r) = -k / r^(d-1)` (`k > 0`), a circular orbit of radius `r₀` under the effective radial force `G(r) = L² / r³ - k / r^(d-1)` has restoring derivative `G'(r₀) = (d - 4) k r₀^(-d)`, so circular-orbit equilibria `(r₀, 0)` of the radial ODE `(r, v)' = (v, G(r))` on `(0, ∞) × ℝ` are Lyapunov stable if and only if `d < 4`. On the quantum side, under a spatial dilation `λ > 0`, the kinetic–potential scaling functional `E(λ) = λ² T - k λ^(d-2) W` (`T, W > 0`) is bounded below for every coupling `k > 0` if and only if `d = 3` among `d ≥ 3` (while `d = 4` requires `k W ≤ T` and `d ≥ 5` is unbounded below), matching the `C_c^∞(ℝ^d \ {0})` quadratic form classification of `-Δ - k |x|^(-(d-2))`. Together, classical Lyapunov orbital stability and uniform-in-coupling quantum lower-boundedness among `d ≥ 3` hold if and only if `d = 3` (`d + 1 = 4`, with the `+1` temporal axis taken by construction).
 
-The results are classical (Ehrenfest 1917, Tangherlini 1963, Landau–Lifshitz §35). The roadmap builds on `IntegrableSystems` (§4.2 planar central forces on `T*ℝ_(>0)`), `LyapunovStabilityOfODEs` (1.2 `IsLyapunovStable`), and `BertrandsTheoremAndTheKeplerProblem` (1.2 instability at a potential maximum), `QuantumFoundations` (§8.1 unitary dilation group on `L²(ℝ^d)` and virial scaling), `HardyHilbertAndCarlemanInequalities` (half-line Hardy inequality for radial reductions), and `HardyAndRellichInequalitiesInSeveralVariables` (§1.1, §1.3 for the `d`-dimensional `C_c^∞(ℝ^d \ {0})` Hardy constant).
+The results are classical (Ehrenfest 1917, Tangherlini 1963, Landau–Lifshitz (1977), §35). The roadmap builds on `IntegrableSystems` (§4.2 planar central forces on `T*ℝ_(>0)`), `LyapunovStabilityOfODEs` (1.2 `IsLyapunovStable`), and `BertrandsTheoremAndTheKeplerProblem` (1.2 instability at a potential maximum), `QuantumFoundations` (§8.1 unitary dilation group on `L²(ℝ^d)` and virial scaling), `HardyHilbertAndCarlemanInequalities` (half-line Hardy inequality for radial reductions), and `HardyAndRellichInequalitiesInSeveralVariables` (§1.1, §1.3 for the `d`-dimensional `C_c^∞(ℝ^d \ {0})` Hardy constant).
 
 ## Conventions
 
@@ -42,7 +42,7 @@ For the reduced radial system on `T*ℝ_(>0)` (`(r, v)' = (v, radialForce L k d 
 ### 2.1 Hexagonal and square unit circles
 
 Formalize the planar norms on `ℝ²` whose unit circles have self-perimeters `6` (the hexagonal norm `‖(x, y)‖ = max(|x|, max(|y|, |x - y|))`, whose unit ball is the affinely regular hexagon with vertices `±(1, 0), ±(1, 1), ±(0, 1)`) and `8` (sup-norm square), and prove that the hexagonal norm fails the parallelogram law at `u = (1, 0)`, `v = (0, 1)` (`‖u + v‖² + ‖u - v‖² = 1 + 4 = 5 ≠ 4 = 2(‖u‖² + ‖v‖²)`).
-*Source:* Gołąb (1932), Trav. Acad. Mines Cracovie 6 (extremal unit-circle self-perimeters `6` and `8`).
+*Source:* Gołąb (1932), Trav. Acad. Mines Cracovie 6, 1–79 (extremal unit-circle self-perimeters `6` and `8`, as stated in H. Martini, K. J. Swanepoel, G. Weiß, *The geometry of Minkowski spaces — a survey. Part I*, §7.4, p. 40, `arXiv:0708.2900`).
 
 ### 2.2 Regular `n`-gon perimeter (`ngonPerimeter_lt_two_pi`, `ngonPerimeter_tendsto`)
 
@@ -54,7 +54,7 @@ Define `ngonPerimeter n = 2 * (n : ℝ) * Real.sin (Real.pi / n)` (the perimeter
 ### 3.1 Dilation scaling functional (`dilationEnergy`)
 
 Define `dilationEnergy (d : ℕ) (k T W lam : ℝ) : ℝ := lam ^ 2 * T - k * lam ^ ((d : ℤ) - 2) * W`.
-*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651, §3; Landau–Lifshitz, *Quantum Mechanics*, §35.
+*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651, §3; Landau–Lifshitz (1977), §35, p. 114.
 
 ### 3.2 Sharp dimension classification (`dilationEnergy_three_ge`, `dilationEnergy_four_bddBelow_iff`, `dilationEnergy_tendsto_atBot`)
 
@@ -62,7 +62,7 @@ Prove:
 - In `d = 3`, `-(k * W) ^ 2 / (4 * T) ≤ dilationEnergy 3 k T W lam` for all `lam ∈ ℝ` when `0 < T`.
 - In `d = 4`, `BddBelow ((fun lam => dilationEnergy 4 k T W lam) '' Set.Ioi 0) ↔ k * W ≤ T`.
 - In `d ≥ 5`, `Tendsto (fun lam => dilationEnergy d k T W lam) atTop atBot` for `k, W > 0`.
-*Source:* Landau–Lifshitz, *Quantum Mechanics*, §35 (fall to the center for `-β / r²` at `d = 3` and scaling instability).
+*Source:* Landau–Lifshitz (1977), §35, p. 114 (fall of a particle to the centre for `-β / r²` at `d = 3` and scaling instability).
 
 ### 3.3 All-coupling uniqueness (`bddBelowAllCouplings_iff`)
 
@@ -75,7 +75,7 @@ Using `QuantumFoundations` §8.1 (unitary dilation scaling of kinetic and homoge
 - `d = 3` (`coulombForm_three_ge`): bounded below by `-k² ‖u‖²` for every `k > 0` (from Hardy's constant `1/4` + Cauchy–Schwarz `W ≤ 2 ‖u‖ √T` and `3.2`: `T - k W ≥ T - 2 k ‖u‖ √T ≥ -k² ‖u‖²`; the bound `−k²‖u‖²` is not sharp; the sharp bound is `−(k²/4)‖u‖²`, from `HardyAndRellichInequalitiesInSeveralVariables` 1.1 at `p = 1, s = 0, n = 3` applied to `u²`; in `Suggested.lean`, `coulombForm_three_ge` is stated on all of `C_c^∞(ℝ³)` rather than `C_c^∞(ℝ³ \ {0})`, since `1/|x|` is locally integrable in `ℝ³`).
 - `d = 4` (`coulombForm_four_nonneg_iff`): nonnegative on `C_c^∞(ℝ⁴ \ {0})` if and only if `k ≤ (4 - 2)² / 4 = 1`.
 - `d ≥ 5` (`coulombForm_unbounded_of_five_le`): unbounded below relative to `‖u‖²` for every `k > 0` (by dilation scaling `λ² T - k λ^(d - 2) W → -∞`).
-*Source:* Landau–Lifshitz §35; `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3; `QuantumFoundations` §8.1.
+*Source:* Landau–Lifshitz (1977), §35, p. 114; `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3; `QuantumFoundations` §8.1.
 
 ## Layer 4: Combined 3 + 1 dimensional lock
 
@@ -87,7 +87,7 @@ For `d ≥ 3`, simultaneous classical Lyapunov stability of every circular-orbit
 ### 4.2 Check (`d = 4` and `d = 5`)
 
 Verify that `d = 4` fails both criteria (linearly drifting circular-orbit perturbations `(r₀ + ε t, ε)` and critical collapse for `k > 1`) and `d = 5` fails both (positive-eigenvalue orbital instability and unbounded-below quantum energy for every `k > 0`).
-*Source:* Ehrenfest (1917); Tangherlini (1963); Landau–Lifshitz §35.
+*Source:* Ehrenfest (1917); Tangherlini (1963); Landau–Lifshitz (1977), §35, p. 114.
 
 ## Scope and ownership
 
@@ -118,6 +118,6 @@ Prior Mathlib formalization of the scalar layers exists at `https://github.com/n
 ## References
 
 - P. Ehrenfest, *In what way does it become manifest in the fundamental laws of physics that space has three dimensions?*, Proc. Amsterdam Acad. 20 (1917), 200–209.
-- S. Gołąb, *Quelques problèmes métriques de la géométrie de Minkowski*, Trav. Acad. Mines Cracovie 6 (1932).
+- S. Gołąb, *Quelques problèmes métriques de la géométrie de Minkowski*, Trav. Acad. Mines Cracovie (Prace Akademii Górniczej w Krakowie) 6 (1932), 1–79, as stated in H. Martini, K. J. Swanepoel, and G. Weiß, *The geometry of Minkowski spaces — a survey. Part I*, §7.4 (*Circumference and area of the unit circle*, p. 40, ref. [74]), `arXiv:0708.2900`.
 - F. R. Tangherlini, *Schwarzschild field in `n` dimensions and the dimensionality of space problem*, Nuovo Cimento 27 (1963), 636–651.
-- L. D. Landau and E. M. Lifshitz, *Quantum Mechanics: Non-Relativistic Theory*, §35 (Fall to the center).
+- L. D. Landau and E. M. Lifshitz, *Quantum Mechanics: Non-Relativistic Theory* (*Course of Theoretical Physics*, Vol. 3), 3rd revised ed., Pergamon, Oxford (1977), ISBN `0-08-020940-8`, §35 (*Fall of a particle to the centre*, p. 114).
