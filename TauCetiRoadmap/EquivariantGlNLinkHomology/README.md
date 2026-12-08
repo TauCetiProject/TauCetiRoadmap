@@ -38,7 +38,7 @@ The headline theorems are these.
 - *Spectral sequences.* For constants `P` over a field the quantum grading becomes a filtration
   whose spectral sequence starts at Khovanov–Rozansky homology and converges to the associated
   graded of the deformed homology (Lee, Gornik, Wu), which the split deformation theorem
-  computes.
+  computes when `P` satisfies the hypotheses of that theorem.
 - *Filtration invariants of knots.* For a knot `K` and a polynomial `P ∈ ℂ[x]` of degree `N ≥ 2`
   with simple roots, the deformed homology is `N`-dimensional in cochain degree `0`, and its
   filtration degrees `j_1(K) ≤ ⋯ ≤ j_N(K)` are knot invariants with
@@ -825,7 +825,7 @@ Theorem 1.2, with `E_1` the undeformed homology; Lewark,
 Khovanov–Rozansky homology of a `1`-labelled knot has dimension at least `N` in cochain degree `0`.
 For every `P` the abutment is the associated graded of the deformed homology (Wu, *On the quantum
 filtration*, Theorem 1.2, for every polynomial), whose underlying vector space §5.3 computes when
-`P` splits.
+`P` splits and, if some root is repeated, satisfies the square-root hypothesis of §5.2.
 At `N = 2` and `P = x² − 1` this is Lee's spectral sequence (Rasmussen, *Khovanov homology and the
 slice genus*, Theorem 2.1 in §2.3).
 
