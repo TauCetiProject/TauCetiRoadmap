@@ -18,11 +18,11 @@ integers. The principal theorems, with their hypotheses, are these.
 - *Small values*: Pólya's theorem (a polynomial of degree `n` with `n` small nonzero values at
   integers is irreducible over `ℚ`); Schur's theorems on `(x − a₁)⋯(x − aₙ) ± 1` and
   `(x − a₁)²⋯(x − aₙ)² + 1` for distinct integers `aᵢ`, with the exact exceptional sets; and the
-  irreducibility of the truncated exponential `1 + x + ⋯ + xⁿ/n!`, by Coleman's `p`-adic Newton
+  irreducibility of the truncated exponential `1 + x + ⋯ + xⁿ/n!`, by its `p`-adic Newton
   polygons.
-- *Ljunggren's theorem*: for `n > 2m ≥ 2` and signs `ε, ε'`, the trinomial `xⁿ + εxᵐ + ε'` is
-  irreducible except in three explicit families, where it is a cyclotomic quadratic factor in
-  `x^gcd(n,m)` times an irreducible polynomial.
+- *Ljunggren's theorem*: for `0 < m < n` and signs `ε, ε'`, the trinomial `xⁿ + εxᵐ + ε'` is
+  irreducible outside three explicit families; a trinomial of these families with `n > 2m` is a
+  cyclotomic quadratic factor in `x^gcd(n,m)` times an irreducible polynomial.
 - *Integer-valued polynomials and rational functions*: the fixed divisor of a primitive
   `f ∈ ℤ[x]`, the greatest common divisor of its values at the integers, divides `(deg f)!`; a
   rational function over `ℚ` with integer values at infinitely many integers is a polynomial.
@@ -41,10 +41,10 @@ from [ClassicalArithmeticCompletion]; thin sets and their integral count from
 [InverseGaloisAndArithmeticFundamentalGroups] IG.2.5, from which it derives irreducible
 specializations at integer points over `ℚ` and, by its own descent, over number fields; Schur's
 theorem for one integer polynomial from [ArithmeticDynamics] 6.17; and the Newton polygon of a
-polynomial over a valued ring, with its slopes, from Tau Ceti, for Coleman's argument. Its Newton
-polytope is that of [NonnegativePolynomialsAndSumsOfSquares] 1.2 with a commutative semiring of
-coefficients in place of `ℝ`, and its prime divisors of general polynomial values sit beside the
-prime divisors of cyclotomic values in [PrimitivePrimeDivisors].
+polynomial over a valued ring, with its slopes, from Tau Ceti, for the truncated exponential. Its
+Newton polytope is that of [NonnegativePolynomialsAndSumsOfSquares] 1.2 with a commutative
+semiring of coefficients in place of `ℝ`, and its prime divisors of general polynomial values sit
+beside the prime divisors of cyclotomic values in [PrimitivePrimeDivisors].
 
 Layer 1 treats Newton polytopes and Ostrowski's theorem; Layer 2 criteria with a dominant
 coefficient; Layer 3 small values and the truncated exponential; Layer 4 trinomials; Layer 5
@@ -67,18 +67,19 @@ Layer 5, and Layer 7 uses Layer 6.
   [ClassicalArithmeticCompletion] 3.6 describes in prose.
 - **Junk values.** `RatFunc.eval` is `0` at a pole; `natDegree 0 = 0`; a polynomial of
   `natDegree 0` with a prime constant is irreducible in `ℤ[X]` and a unit in `ℚ[X]`.
-- **Sources.** Pólya–Szegő problems are those of Part VIII, Chapter 2; Prasolov, Schinzel and
-  Mignotte–Ştefănescu are cited by number and printed page of the editions listed in
+- **Sources.** Pólya–Szegő problems are those of Part VIII, Chapter 2; Prasolov, Schinzel,
+  Mignotte–Ştefănescu and Lang are cited by number and printed page of the editions listed in
   *References*.
 - **The truncated exponential.** The polynomial `1 + x + ⋯ + xⁿ/n!` of `ℚ[X]` is Mathlib's
   `PowerSeries.trunc (n + 1) (PowerSeries.exp ℚ)`, written `eₙ` in the prose of 3.3.
   `PowerSeries.trunc m` keeps the degrees below `m`, so that the order `n` has the index `n + 1`:
   the indices `1`, `2`, `3` give `1`, `1 + x`, `1 + x + x²/2`, and the index `0` gives `0`.
-- **Proved and derived statements.** Eight statements of `Suggested.lean` carry no `sorry` of
-  their own. Five are *proved*: their proofs use no target and follow in a few lines from a
-  definition or from pinned lemmas. Three are *derived*: `irreducible_of_osada`,
-  `irreducible_of_brauer` and `infinite_primeDivisors` have complete proofs from the targets
-  named with them, and they hold when those targets do. Each is marked below.
+- **Proved and derived statements.** A statement marked *proved* is API of a definition or a
+  composition of pinned lemmas. It is proved in `Suggested.lean` without use of a target, it is
+  not a target, and it serves as a check of the definition it accompanies. A statement marked
+  *derived* (`irreducible_of_osada`, `irreducible_of_brauer`, `infinite_primeDivisors`) has in
+  `Suggested.lean` a complete proof from the targets named with it, and it holds when those
+  targets do.
 - **Prose corollaries.** A statement one step from a Lean-named statement or from a supplier is
   stated in prose, with that step, and carries no Lean name.
 - **Namespace.** Declarations live in `TauCetiRoadmap.IrreducibilityCriteriaAndPrimeDivisors`;
@@ -97,10 +98,10 @@ which `Suggested.lean` restates with a commutative semiring of coefficients:
 - `MvPolynomial.newtonPolytope`: for `f ∈ R[x_σ]`, the convex hull in `σ → ℝ` of the exponent
   vectors of the terms of `f`.
 
-The target of this section is one lemma on sums.
+This section has no target. One lemma on sums accompanies the definition.
 
 - **Sums** (`MvPolynomial.newtonPolytope_add_subset`): `C(f + g)` lies in the convex hull of
-  `C(f) ∪ C(g)`. Proved.
+  `C(f) ∪ C(g)`. Proved; not a target.
 
 **Checks.**
 - `f = 1 + x + y`: `C(f)` is the triangle with vertices `(0, 0)`, `(1, 0)`, `(0, 1)`.
@@ -163,7 +164,8 @@ of nonempty sets is the sum of the direction spaces.
 
 - **Segment criterion** (`MvPolynomial.irreducible_of_newtonPolytope_eq_segment`): over a field,
   if `C(f)` is the segment between the distinct exponent vectors of `a` and `b`, the only lattice
-  points on it are its endpoints, and no variable `xᵢ` divides `f`, then `f` is irreducible.
+  points on it are its endpoints, and no variable `xᵢ` divides `f`, then `f` is irreducible
+  (a corollary of Ostrowski's theorem: Schinzel, §1.10, Theorem 18, p. 89).
 
 *Proof route.* By Ostrowski's theorem, `f = gh` makes `C(g) + C(h)` this segment, so `C(g)` and
 `C(h)` are parallel lattice segments or points whose endpoints add up to `a` and `b`. If both had
@@ -335,7 +337,7 @@ contradicting the lemma.
   Problem 2.6(a), p. 74; Mignotte–Ştefănescu, Proposition 1.8.6, p. 62, for `n ≥ 2`).
 - **Plus one, exceptional sets** (`IsSchurExceptional.exists_prod_X_sub_C_add_one_eq_sq`): for
   `{c, c + 2}` and `{c, …, c + 3}`, `(x − a₁)⋯(x − aₙ) + 1` is a square. Proved, with the
-  squares `(x − c − 1)²` and `((x − c)² − 3(x − c) + 1)²`.
+  squares `(x − c − 1)²` and `((x − c)² − 3(x − c) + 1)²`; not a target.
 - **Plus one** (`irreducible_prod_X_sub_C_add_one_iff`): `(x − a₁)⋯(x − aₙ) + 1` is irreducible
   in `ℤ[X]` exactly when the set is not exceptional (Pólya–Szegő, Problem 122, p. 133;
   Prasolov, Problem 2.6(b), p. 74; Mignotte–Ştefănescu, Proposition 1.8.7, p. 63, for `n ≥ 6`).
@@ -389,22 +391,26 @@ for that expression. Its coefficient of `xʲ` is `1/j!` for `j ≤ n` and `0` fo
 - **Multiplicities of slopes** (`Polynomial.den_dvd_count_newtonSlopes`): for an additive
   valuation with integer values on the nonzero elements of a ring, and a nonzero polynomial, the
   multiplicity of a rational number `q` among the Newton slopes is a multiple of the denominator
-  of `q`. Proved, from the two face lemmas named above. Tau Ceti has the case in which every
-  slope of the polynomial is `q` (`Polynomial.den_dvd_card_newtonSlopes`, and with it the
-  divisibility of the degree of a factor, in `TauCeti/NumberTheory/NewtonPolygon/Irreducible.lean`).
+  of `q`. Proved, from the two face lemmas named above; not a target. Tau Ceti has the case in
+  which every slope of the polynomial is `q` (`Polynomial.den_dvd_card_newtonSlopes`, and with it
+  the divisibility of the degree of a factor, in
+  `TauCeti/NumberTheory/NewtonPolygon/Irreducible.lean`).
   The polygon of `eₙ` has several slopes (`n = 12`, `p = 2`: `−7/8` and `−3/4`), whence the form
   with multiplicities.
-- **Coleman's lemma** (`PowerSeries.exists_eq_of_mem_newtonSlopes_trunc_exp`): for the `p`-adic
+- **The slopes** (`PowerSeries.exists_eq_of_mem_newtonSlopes_trunc_exp`): for the `p`-adic
   valuation on `ℚ`, if `pᵏ` divides `n`, every Newton slope of `eₙ` is
   `−(pᵗ − 1)/((p − 1)pᵗ)` for some `t ≥ k`.
-- **Coleman's divisibility** (`PowerSeries.pow_dvd_natDegree_of_dvd_trunc_exp`): if `pᵏ` divides
+- **Degrees of factors** (`PowerSeries.pow_dvd_natDegree_of_dvd_trunc_exp`): if `pᵏ` divides
   `n`, then `pᵏ` divides the degree of every factor of `eₙ` in `ℚ[X]`.
 - **Schur's theorem** (`PowerSeries.irreducible_trunc_exp`): `eₙ` is irreducible over `ℚ` for
   `n ≥ 1` (statement: Prasolov, Example 2.1.6, p. 51).
 
-*Proof route.* The argument is Coleman's (*On the Galois groups of the exponential Taylor
-polynomials*, cited by title); it is given here in full. *The valuation.* The `p`-adic valuation
-on `ℚ` with values in `ℝ ∪ {∞}` is the restriction to `ℚ` of
+The statement on the slopes and the statement on the degrees of factors are this roadmap's own:
+neither is quoted from a source, and the route below is complete. Only the irreducibility of
+`eₙ` carries a locator.
+
+*Proof route.* By the `p`-adic Newton polygons of `eₙ`, one prime at a time. *The valuation.* The
+`p`-adic valuation on `ℚ` with values in `ℝ ∪ {∞}` is the restriction to `ℚ` of
 `TauCeti.NormedRing.PseudoUniformizer.addValuation` at the uniformizer `p` of `ℚ_p`, which is the
 `p`-adic valuation by
 `TauCeti.NormedRing.PseudoUniformizer.addValuation_eq_map_padicAddValuation` and
@@ -433,12 +439,12 @@ multiple of `pᵗ`, hence of `pᵏ`. The number of slopes of `g` is `deg g`
   irreducible.
 - Negative control for the index in Schur's theorem: with the truncation of index `n` in place
   of `n + 1`, the case `n = 1` is the unit `1`.
-- Negative control for the index in Coleman's divisibility: with the truncation of index `n`,
+- Negative control for the index in the degrees of factors: with the truncation of index `n`,
   the case `n = 2`, `p = 2`, `k = 1` is `1 + x`, a factor of itself of degree `1`.
 - `e₁ = 1 + x`, the truncation of index `2`, is irreducible.
 - `e₂ = 1 + x + x²/2`, the truncation of index `3`, has discriminant `−1` and is irreducible.
 - `4! e₄ = x⁴ + 4x³ + 12x² + 24x + 24` is Eisenstein at no prime (`3 ∤ 4`, `4 ∣ 24`),
-  but Coleman at `p = 2`, `k = 2` gives `4 ∣ deg g` for every factor.
+  but the statement on degrees at `p = 2`, `k = 2` gives `4 ∣ deg g` for every factor.
 - `n = 12`, `p = 2`: the polygon has vertices `(0, 0)`, `(8, −7)`, `(12, −10)` and slopes `−7/8`
   on a face of width `8` and `−3/4` on a face of width `4`; both widths are multiples of `4`.
 - `eₙ` is irreducible for every `n` from `1` to `20`.
@@ -477,8 +483,10 @@ equation, and the remaining case gives `λ³ⁿ = ε'` and `λ³ᵐ = εε'`, he
 - `(5, 1, 1, 1)` is exceptional, and `x⁵ + x + 1 = (x² + x + 1)(x³ − x² + 1)`.
 - Negative control: `(4, 1, 1, 1)` is not exceptional (`4 + 1 = 5`), and `x⁴ + x + 1` is
   irreducible.
-- `n = 2m` falls outside the classification: `(36, 18, −1, 1)` satisfies the pattern, yet
-  `x³⁶ − x¹⁸ + 1` is the cyclotomic polynomial `Φ₁₀₈`, irreducible.
+- `n = 2m` falls outside the exceptional factorization of 4.2: `(36, 18, −1, 1)` satisfies the
+  pattern, yet `x³⁶ − x¹⁸ + 1` is the cyclotomic polynomial `Φ₁₀₈`, irreducible.
+- For `n = 2m` the pattern holds exactly when `ε' = 1`: `(2, 1, 1, −1)` is not exceptional, and
+  `x² + x − 1` is irreducible.
 - The common-root bound `z^(6d) = 1` holds in all `1104` cases `0 < m < n ≤ 24` with the four
   choices of signs.
 
@@ -486,27 +494,36 @@ equation, and the remaining case gives `λ³ⁿ = ε'` and `λ³ᵐ = εε'`, he
 
 *Needs:* 4.1; Mathlib `Polynomial.IsUnitTrinomial.irreducible_of_coprime'`.
 
-- **Irreducibility** (`irreducible_X_pow_add_C_mul_X_pow_add_C`): for `n > 2m ≥ 2`, a
-  non-exceptional `xⁿ + εxᵐ + ε'` is irreducible (Prasolov, Theorem 2.3.5, p. 63).
+- **Irreducibility** (`irreducible_X_pow_add_C_mul_X_pow_add_C`): for `0 < m < n`, a
+  non-exceptional `xⁿ + εxᵐ + ε'` is irreducible (Prasolov, Theorem 2.3.5, p. 63, for `n ≥ 2m`).
 - **Exceptional factorization** (`IsLjunggrenExceptional.exists_eq_mul`): for `n > 2m ≥ 2`, an
   exceptional trinomial is `x^(2d) + ε^(m₁)ε'^(n₁)x^d + 1` times an irreducible polynomial
   (Prasolov, Theorem 2.3.5, p. 63).
 - **The trinomial `xⁿ + x + 1`** (`irreducible_X_pow_add_X_add_one_iff`): irreducible in `ℤ[X]`
   exactly when `n = 2` or `n ≢ 2 (mod 3)` (Prasolov, Theorem 2.3.5, p. 63, with `m = 1`).
 
-The statements deviate from Prasolov's print in two respects. He assumes `n ≥ 2m`; the case
-`n = 2m` is excluded here (third Check of 4.1). He prints the quadratic factor with the exponents
-`m`, `n`; the correct exponents are `m₁`, `n₁`, as the second Check below shows. As a corollary,
-for `n > 2m ≥ 2` the trinomial is irreducible exactly when it is not exceptional: the quadratic
-factor has degree `2d < n`, so an exceptional trinomial is reducible.
+The statements deviate from Prasolov's print in two respects. He assumes `n ≥ 2m`. The
+irreducibility statement has no condition on `n` and `2m`, because the route below uses none.
+The exceptional factorization is stated for `n > 2m`: for `n = 2m` an exceptional trinomial is
+the quadratic factor itself (third Check of 4.1). He prints the quadratic factor with the
+exponents `m`, `n`; the correct exponents are `m₁`, `n₁`, as the second Check below shows. As a
+corollary, for `n > 2m ≥ 2` the trinomial is irreducible exactly when it is not exceptional: the
+quadratic factor has degree `2d < n`, so an exceptional trinomial is reducible. The mirror of the
+trinomial is `ε'(xⁿ + εε'xⁿ⁻ᵐ + ε')`; it has `n − m` in place of `m` and is exceptional exactly
+when the trinomial is, so the corollary holds for `m < n < 2m` as well. For `n = 2m` it fails
+(sixth Check below).
 
 *Proof route.* Mathlib's `Polynomial.IsUnitTrinomial.irreducible_of_coprime'` gives
-irreducibility of a unit trinomial without common roots with its mirror, which is the
-non-exceptional case: by 4.1 a common root has `z^(6d) = 1`, and substituting such a root into
-the trinomial forces the exceptional pattern. In the exceptional case the common roots are the
-roots of the quadratic factor in `x^d`; they are simple roots of the trinomial (Prasolov,
-Theorem 2.3.4, p. 63: the roots of unity among the roots of a trinomial are simple), so the
-cofactor `g` has no root in common with its mirror `g*`. The cofactor is not a unit trinomial,
+irreducibility of a unit trinomial without common roots with its mirror, with no condition on
+the exponents, and that is the non-exceptional case for every `0 < m < n`: by 4.1 a common root
+`z` has `z^(6d) = 1`, so `zⁿ`, `εzᵐ` and `ε'` are three numbers of modulus `1` with sum `0`,
+whence `zⁿ = ε'ω` and `zᵐ = εε'ω⁻¹` for a primitive cube root of unity `ω`; with `w = z^d` these
+read `w^(n₁) = ε'ω`, `w^(m₁) = εε'ω⁻¹`, and since `n₁`, `m₁` are coprime they have a solution `w`
+exactly when `3 ∣ n₁ + m₁` and `ε^(n₁)ε'^(n₁+m₁) = 1`, which is the exceptional pattern. In the
+exceptional case, with `n > 2m`, the common roots are the roots of the quadratic factor in
+`x^d`; they are simple roots of the trinomial (Prasolov, Theorem 2.3.4, p. 63: the roots of
+unity among the roots of a trinomial are simple), so the cofactor `g` has no root in common
+with its mirror `g*`. The cofactor is not a unit trinomial,
 and the Mathlib criterion does not apply to it. Ljunggren's argument is applied to the trinomial
 `f` itself: if `g = ab`, put `k = q·a·b*` with `q` the quadratic factor, which is its own mirror
 up to sign; then `k·k* = ±f·f*`, and comparing the sums of squares of the coefficients and the
@@ -524,6 +541,14 @@ unit. The case `xⁿ + x + 1` is `m = 1`,
   does not divide. The printed factor fails in `11` of the `98` exceptional cases.
 - Negative control: in none of the `98` cases does the quadratic with the opposite middle sign
   divide.
+- All `1740` trinomials with `0 < m < n ≤ 30` and the four choices of signs: `226` are
+  exceptional, and each of the `1514` others is irreducible; a common root with the mirror
+  exists exactly in the `226` exceptional cases.
+- `x⁵ − x⁴ + 1`, with `n < 2m`, is not exceptional and is irreducible; its mirror is
+  `x⁵ − x + 1`.
+- Negative control for `n = 2m`: of the `30` exceptional trinomials with `n = 2m ≤ 30`, `11` are
+  irreducible, among them `x² + x + 1`, and `19` are reducible, among them
+  `x⁴ + x² + 1 = (x² + x + 1)(x² − x + 1)`.
 - `x⁵ + x + 1` is reducible; `x² + x + 1` is irreducible although `2 ≡ 2 (mod 3)`.
 - `xⁿ + x + 1` is irreducible in `ℤ[X]` exactly when `n = 2` or `n ≢ 2 (mod 3)`, for every `n`
   from `0` to `39`; at `n = 0` and `n = 1` the polynomials are `x + 2` and `2x + 1`.
@@ -618,7 +643,8 @@ nonnegative integers; here `n` runs over `ℤ`, which gives the same primes for 
 polynomial by the next statement).
 
 - **Roots modulo `p`** (`mem_primeDivisors_map_iff`): for `0 ≠ f ∈ ℤ[X]`, `p` is a prime divisor
-  exactly when `f` has a root modulo `p`.
+  exactly when `f` has a root modulo `p` (used without statement in Pólya–Szegő, solutions 98
+  and 99, p. 322, and solution 100, p. 323).
 
 *Proof route.* A root `a` modulo `p` gives values `f(a + kp)` divisible by `p`, nonzero for some
 `k ≥ 0` because `f ≠ 0` has finitely many roots.
@@ -687,7 +713,8 @@ multiplicativity of the Legendre symbol, and `p = 2` divides `f(0) = −36`.
 `IsDedekindDomain.HeightOneSpectrum`; Tau Ceti `NumberField.Chebotarev.infinite_frobeniusPrimeSet`.
 
 - **Jordan's lemma** (`exists_forall_smul_ne`): a group acting transitively on a finite set with
-  more than one element has an element without fixed points.
+  more than one element has an element without fixed points (Lang, Chapter I, Exercise 15,
+  p. 76, for a finite group).
 - **Primes without roots over a number field** (`infinite_setOf_forall_eval_notMem`): a monic
   `f ∈ 𝓞_K[X]` of degree at least `2`, irreducible over `K`, has no root modulo infinitely many
   primes `𝔭` of `𝓞_K` (Pólya–Szegő, Problem 100, p. 131, for degree `2` over `ℚ`).
@@ -728,7 +755,8 @@ Layer 5 for 6.2 and 6.3; [ArithmeticDynamics] 6.17 for 6.2; Tau Ceti Chebotarev;
 **Definition** (`MvPolynomial.specialize`): for `t : ι → R`, the `R`-algebra map
 `R[x_{ι ⊕ κ}] → R[x_κ]` sending the parameter `x_{inl i}` to `t i` and keeping `x_{inr k}`.
 
-- **Basic API** (`MvPolynomial.specialize_X_inl`, `MvPolynomial.specialize_X_inr`): proved.
+- **Basic API** (`MvPolynomial.specialize_X_inl`, `MvPolynomial.specialize_X_inr`): the values
+  on the two kinds of variables. Proved; not targets.
 
 **Checks.**
 - `F = x² − t` with `t = 2`: the specialization `x² − 2` is irreducible over `ℚ`.
@@ -740,10 +768,12 @@ Layer 5 for 6.2 and 6.3; [ArithmeticDynamics] 6.17 for 6.2; Tau Ceti Chebotarev;
 
 *Needs:* 6.4; [InverseGaloisAndArithmeticFundamentalGroups] IG.2.5.
 
-- **Integral irreducible specialization** (`MvPolynomial.exists_irreducible_map_eval`): over a
+- **Integral irreducible specialization** (`Polynomial.exists_irreducible_map_eval`): over a
   number field `K`, an irreducible `H ∈ K[t₁, …, t_r][y]`, monic in `y`, has an irreducible
-  specialization `H(t₀, y) ∈ K[y]` at some `t₀ ∈ ℤ^r`.
-- **Schinzel's Lemma 2** (`MvPolynomial.exists_prime_forall_not_isRoot_map_eval`): over a number
+  specialization `H(t₀, y) ∈ K[y]` at some `t₀ ∈ ℤ^r` (the case `h = 1`, `s = 1`, `F₀ = 1` of
+  Schinzel, §4.4, Theorem 46, p. 298, for monic `H`; here it is a step towards that theorem,
+  with the route below).
+- **Schinzel's Lemma 2** (`Polynomial.exists_prime_forall_not_isRoot_map_eval`): over a number
   field `K`, an irreducible `H ∈ K[t₁, …, t_r][y]`, monic of degree greater than `1` in `y`, has for
   every `N ≠ 0` a prime `p ∤ N` and `b ∈ ℤ^r` such that `H(t*, y)` has no root in `K` whenever
   `t* ∈ ℤ^r` and `t* ≡ b (mod p)` (Schinzel, §4.4, Lemma 2, p. 299; route differs).
@@ -805,7 +835,7 @@ infinitely many primes `𝔭` of `𝓞_K`. Choose `𝔭` above a prime `p` that 
 
 *Needs:* Mathlib `FractionRing`.
 
-- **Resolvent** (`MvPolynomial.exists_monic_resolvent`): for a domain `A` of characteristic zero
+- **Resolvent** (`Polynomial.exists_monic_resolvent`): for a domain `A` of characteristic zero
   and a monic `F ∈ A[x]` irreducible over the fraction field, there is a monic `R ∈ A[y]` without
   a root in the fraction field such that, for every ring homomorphism `φ` from `A` to a field
   `L`, `F^φ` is irreducible whenever `R^φ` has no root in `L` (Schinzel, §1.8, Theorem 15, p. 71,
@@ -892,13 +922,14 @@ substitution.
 ## Scope and ownership
 
 The roadmap is complete when every target is a theorem of the `TauCeti` namespace with the
-hypotheses stated here, every owned definition has the API its Checks name, and every statement in
-`Suggested.lean` is proved.
+hypotheses stated here and every owned definition has the API its Checks name. The statements
+marked *proved* are not targets: they are proved in `Suggested.lean` and check the definitions
+of 1.1, 3.2 and 7.1 and the supplier lemmas of 3.3.
 
 Owned here: Ostrowski's theorem with its corollaries on a Newton polytope over a commutative
 semiring, the segment criterion, and the Newton polytope of a Laurent polynomial in
 `AddMonoidAlgebra` form with its Ostrowski theorem (Layer 1); Osada's and Brauer's criteria
-(Layer 2); Pólya's theorem, Schur's products, `IsSchurExceptional`, Coleman's lemma and the
+(Layer 2); Pólya's theorem, Schur's products, `IsSchurExceptional`, the Newton slopes and the
 irreducibility of the truncated exponential (Layer 3); `IsLjunggrenExceptional` and
 Ljunggren's theorem (Layer 4); the fixed divisor of a primitive polynomial and the rational
 functions with infinitely many integer values (Layer 5); `primeDivisors`, common prime divisors,
@@ -1058,7 +1089,7 @@ route above, the resolvent reduction and Theorem 46 (Layer 7).
 - **Hilbertian fields beyond number fields**, rational function fields and Schinzel's Theorem 47,
   and the effective forms of Hilbert's theorem.
 - **Galois groups of the truncated exponential** (Schur: the full symmetric or alternating group),
-  of which Coleman's argument is the irreducibility part.
+  of which 3.3 has only the irreducibility.
 
 ## Prior formalization
 
@@ -1082,15 +1113,14 @@ route above, the resolvent reduction and Theorem 46 (Layer 7).
 
 ## References
 
-- R. F. Coleman, *On the Galois groups of the exponential Taylor polynomials*, L'Enseignement
-  Mathématique (2) 33 (1987), 183–189 (cited by title, not read; the argument of 3.3 is written
-  out in full).
+- S. Lang, *Algebra*, revised third edition, Graduate Texts in Mathematics 211, Springer, 2002.
+  Used: Chapter I, Exercise 15, p. 76.
 - M. Mignotte and D. Ştefănescu, *Polynomials: An Algorithmic Approach*, Springer, 1999. Used:
   Proposition 1.8.6, p. 62; Proposition 1.8.7, p. 63.
 - G. Pólya and G. Szegő, *Problems and Theorems in Analysis II*, Grundlehren 216, Springer, 1976
   (English edition), Part VIII, Chapter 2. Used: Problems 85, 86, p. 129; 93, 98, p. 130;
-  100–102, 108, p. 131; 118, p. 132; 121–126, p. 133; solutions: 100, p. 323; 121–123,
-  pp. 326–327.
+  100–102, 108, p. 131; 118, p. 132; 121–126, p. 133; solutions: 98, 99, p. 322; 100, p. 323;
+  121–123, pp. 326–327.
 - V. V. Prasolov, *Polynomials*, Algorithms and Computation in Mathematics 11, Springer, 2004
   (English edition, whose numbering and pages are used). Used: Example 2.1.6, p. 51;
   Theorem 2.2.6, p. 57; Theorem 2.2.7 and Theorem 2.2.8 with its Lemma, p. 58; Lemma 2.3.2,

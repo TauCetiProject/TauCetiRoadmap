@@ -21,7 +21,7 @@ The headline theorems, each with `sorry`, are:
   `irreducible_of_osada_of_le`, and Brauer's root location `card_outer_roots_brauer`;
 * Layer 3: Pólya's theorem `irreducible_of_abs_eval_lt`, Schur's products
   `irreducible_prod_X_sub_C_sub_one`, `irreducible_prod_X_sub_C_add_one_iff` and
-  `irreducible_prod_X_sub_C_sq_add_one`, Coleman's lemma
+  `irreducible_prod_X_sub_C_sq_add_one`, the Newton slopes
   `PowerSeries.exists_eq_of_mem_newtonSlopes_trunc_exp` and the irreducibility
   `PowerSeries.irreducible_trunc_exp` of the truncated exponential;
 * Layer 4: Ljunggren's theorem `irreducible_X_pow_add_C_mul_X_pow_add_C` with the exceptional
@@ -31,8 +31,8 @@ The headline theorems, each with `sorry`, are:
   `exists_eq_algebraMap_of_infinite`;
 * Layer 6: the common prime divisors `infinite_setOf_forall_mem_primeDivisors`, Jordan's lemma
   `exists_forall_smul_ne` and the primes without roots `infinite_setOf_forall_eval_notMem`;
-* Layer 7: the integral irreducible specialization `MvPolynomial.exists_irreducible_map_eval`,
-  the resolvent `MvPolynomial.exists_monic_resolvent` and Hilbert's irreducibility theorem on an
+* Layer 7: the integral irreducible specialization `Polynomial.exists_irreducible_map_eval`,
+  the resolvent `Polynomial.exists_monic_resolvent` and Hilbert's irreducibility theorem on an
   arithmetic progression `MvPolynomial.exists_forall_irreducible_specialize`.
 The other statements with `sorry` are steps of these and their companions:
 `MvPolynomial.newtonPolytope_mul_subset`, `existsUnique_add_of_mem_extremePoints`,
@@ -41,14 +41,15 @@ The other statements with `sorry` are steps of these and their companions:
 `pow_eq_one_of_aeval_eq_zero_of_aeval_mirror_eq_zero`, `irreducible_X_pow_add_X_add_one_iff`,
 `mem_primeDivisors_map_iff`, `finite_setOf_not_mem_primeDivisors`,
 `mem_primeDivisors_X_sq_sub_two_mul`, `infinite_setOf_not_mem_primeDivisors`,
-`MvPolynomial.exists_prime_forall_not_isRoot_map_eval` and `infinite_setOf_irreducible_map_eval`.
+`Polynomial.exists_prime_forall_not_isRoot_map_eval` and `infinite_setOf_irreducible_map_eval`.
 
-Eight statements carry no `sorry` of their own. Five are proved, with no use of a target. Three
-are API of the definitions: `MvPolynomial.newtonPolytope_add_subset`,
-`MvPolynomial.specialize_X_inl` and `MvPolynomial.specialize_X_inr`.
-`IsSchurExceptional.exists_prod_X_sub_C_add_one_eq_sq` exhibits the two squares, and
-`Polynomial.den_dvd_count_newtonSlopes` is a composition of pinned Tau Ceti lemmas. Three are
-derived: corollaries with complete proofs that depend on `sorry` through targets, Osada's criterion
+Five statements are proved here, with no use of a target. They are not targets: they check the
+definitions and supply a step. Three are API of the definitions,
+`MvPolynomial.newtonPolytope_add_subset`, `MvPolynomial.specialize_X_inl` and
+`MvPolynomial.specialize_X_inr`; `IsSchurExceptional.exists_prod_X_sub_C_add_one_eq_sq` exhibits
+the two squares; and `Polynomial.den_dvd_count_newtonSlopes` is a composition of pinned Tau Ceti
+lemmas. Three statements are derived, corollaries with complete proofs that depend on `sorry`
+through targets: Osada's criterion
 `irreducible_of_osada`, from `one_lt_norm_of_osada` and `irreducible_of_osada_of_le`; Brauer's
 criterion `irreducible_of_brauer`, from `card_outer_roots_brauer`; and Schur's theorem
 `infinite_primeDivisors`, from `infinite_setOf_forall_mem_primeDivisors`.
@@ -372,8 +373,9 @@ end Polynomial
 
 #check @Polynomial.den_dvd_card_newtonSlopes
 
-/-- **Coleman's lemma**: let `v` be the `p`-adic valuation on `ℚ` with real values. If `pᵏ`
-divides `n`, every Newton slope of the truncated exponential `1 + x + ⋯ + xⁿ/n!`, which is
+/-- **The Newton slopes of the truncated exponential**: let `v` be the `p`-adic valuation on `ℚ`
+with real values. If `pᵏ` divides `n`, every Newton slope of the truncated exponential
+`1 + x + ⋯ + xⁿ/n!`, which is
 `PowerSeries.trunc (n + 1) (PowerSeries.exp ℚ)`, is `-(pᵗ - 1)/((p - 1)pᵗ)` for some `t ≥ k`.
 Such a `v` is the restriction to `ℚ` of
 `TauCeti.NormedRing.PseudoUniformizer.addValuation` at the uniformizer `p` of `ℚ_[p]`
@@ -393,8 +395,9 @@ theorem PowerSeries.exists_eq_of_mem_newtonSlopes_trunc_exp {p : ℕ} (hp : p.Pr
 #check @PowerSeries.coeff_trunc
 #check @PowerSeries.coeff_exp
 
-/-- **Coleman's divisibility**: if `pᵏ` divides `n`, then `pᵏ` divides the degree of every factor
-of the truncated exponential of order `n`. The route uses `Polynomial.newtonSlopes_le_of_dvd`
+/-- **Degrees of factors of the truncated exponential**: if `pᵏ` divides `n`, then `pᵏ` divides
+the degree of every factor of the truncated exponential of order `n`. The route uses
+`Polynomial.newtonSlopes_le_of_dvd`
 (`TauCeti/NumberTheory/NewtonPolygon/Mul.lean`) and `Polynomial.card_newtonSlopes`. -/
 theorem PowerSeries.pow_dvd_natDegree_of_dvd_trunc_exp {p k n : ℕ} (hp : p.Prime)
     (hk : p ^ k ∣ n) {g : ℚ[X]} (hg : g ∣ PowerSeries.trunc (n + 1) (PowerSeries.exp ℚ)) :
@@ -429,16 +432,19 @@ theorem pow_eq_one_of_aeval_eq_zero_of_aeval_mirror_eq_zero {n m : ℕ} (hm : 0 
     z ^ (6 * n.gcd m) = 1 := by
   sorry
 
-/-- **Ljunggren's theorem** (Prasolov, Theorem 2.3.5, p. 63): for `n > 2m ≥ 2` and units `ε, ε'`,
-the trinomial `xⁿ + ε xᵐ + ε'` is irreducible when it is not exceptional. -/
-theorem irreducible_X_pow_add_C_mul_X_pow_add_C {n m : ℕ} (hm : 1 ≤ m) (hmn : 2 * m < n)
+/-- **Ljunggren's theorem** (Prasolov, Theorem 2.3.5, p. 63, there for `n ≥ 2m`): for
+`0 < m < n` and units `ε, ε'`, the trinomial `xⁿ + ε xᵐ + ε'` is irreducible when it is not
+exceptional. There is no condition on `n` and `2m`: Mathlib's
+`Polynomial.IsUnitTrinomial.irreducible_of_coprime'` has none. -/
+theorem irreducible_X_pow_add_C_mul_X_pow_add_C {n m : ℕ} (hm : 0 < m) (hmn : m < n)
     {ε ε' : ℤˣ} (h : ¬ IsLjunggrenExceptional n m ε ε') :
     Irreducible (X ^ n + C (ε : ℤ) * X ^ m + C (ε' : ℤ) : ℤ[X]) := by
   sorry
 
 /-- **Ljunggren's exceptional factorization** (Prasolov, Theorem 2.3.5, p. 63, with the
-exponents `m₁`, `n₁` in place of the printed `m`, `n`): an exceptional trinomial is the product
-of `x^{2d} + ε^{m₁} ε'^{n₁} x^d + 1`, `d = gcd(n, m)`, and an irreducible polynomial. -/
+exponents `m₁`, `n₁` in place of the printed `m`, `n`): for `n > 2m ≥ 2` an exceptional trinomial
+is the product of `x^{2d} + ε^{m₁} ε'^{n₁} x^d + 1`, `d = gcd(n, m)`, and an irreducible
+polynomial. -/
 theorem IsLjunggrenExceptional.exists_eq_mul {n m : ℕ} (hm : 1 ≤ m) (hmn : 2 * m < n)
     {ε ε' : ℤˣ} (h : IsLjunggrenExceptional n m ε ε') :
     ∃ g : ℤ[X], Irreducible g ∧
@@ -581,6 +587,10 @@ theorem specialize_X_inr (t : ι → R) (k : κ) :
     specialize t (X (Sum.inr k) : MvPolynomial (ι ⊕ κ) R) = X k := by
   simp [specialize]
 
+end MvPolynomial
+
+namespace Polynomial
+
 /-- **The resolvent reduction** (Schinzel, §1.9, Lemma 2, p. 77, with §1.8, Theorem 15, p. 71):
 for a monic `F ∈ A[x]` irreducible over the fraction field of a domain `A` of characteristic
 zero, there is a monic `R ∈ A[y]` without a root in the fraction field such that every
@@ -599,7 +609,7 @@ theorem exists_monic_resolvent {A : Type u} [CommRing A] [IsDomain A] [CharZero 
 `t₀ ∈ ℤ^r`. -/
 theorem exists_irreducible_map_eval {K : Type*} [Field K] [NumberField K] {r : ℕ}
     {H : Polynomial (MvPolynomial (Fin r) K)} (hH : H.Monic) (hirr : Irreducible H) :
-    ∃ t₀ : Fin r → ℤ, Irreducible (H.map (eval fun i ↦ (t₀ i : K))) := by
+    ∃ t₀ : Fin r → ℤ, Irreducible (H.map (MvPolynomial.eval fun i ↦ (t₀ i : K))) := by
   sorry
 
 /-- **Schinzel's Lemma 2** (Schinzel, §4.4, Lemma 2, p. 299; route differs): an irreducible
@@ -609,8 +619,17 @@ theorem exists_prime_forall_not_isRoot_map_eval {K : Type*} [Field K] [NumberFie
     {H : Polynomial (MvPolynomial (Fin r) K)} (hH : H.Monic) (hirr : Irreducible H)
     (hdeg : 1 < H.natDegree) {N : ℕ} (hN : N ≠ 0) :
     ∃ p : ℕ, p.Prime ∧ ¬ p ∣ N ∧ ∃ b : Fin r → ℤ, ∀ t : Fin r → ℤ,
-      (∀ i, t i ≡ b i [ZMOD p]) → ∀ z : K, ¬ (H.map (eval fun i ↦ (t i : K))).IsRoot z := by
+      (∀ i, t i ≡ b i [ZMOD p]) →
+        ∀ z : K, ¬ (H.map (MvPolynomial.eval fun i ↦ (t i : K))).IsRoot z := by
   sorry
+
+end Polynomial
+
+namespace MvPolynomial
+
+open _root_.MvPolynomial
+
+variable {R ι κ : Type*} [CommSemiring R]
 
 /-- **Hilbert's irreducibility theorem on an arithmetic progression** (Schinzel, §4.4,
 Theorem 46, p. 298): over a number field `K`, for irreducible `F₁, …, F_h` in the parameters
