@@ -25,7 +25,7 @@ structure CyclicData (k A : Type u) [Field k] [Ring A] [Algebra k A]
     (T i : A) * (X j : A) = (X j : A) * (T i : A)
   π : Aˣ
   cyclic_x : ∀ i : Fin n, π * X i.castSucc * π⁻¹ = X i.succ
-  wrap_x : (π : A) * (X (Fin.last n) : A) * (π⁻¹ : A) =
+  wrap_x : (π : A) * (X (Fin.last n) : A) * ((π⁻¹ : Aˣ) : A) =
     algebraMap k A (↑(q⁻¹) : k) * (X 0 : A)
   cyclic_t : ∀ i j : Fin n, i.val + 1 = j.val → π * T i * π⁻¹ = T j
   wrap_t : ∀ i : Fin n, i.val + 1 = n →
@@ -36,9 +36,9 @@ variable {k A : Type u} [Field k] [Ring A] [Algebra k A]
 def Y (d : CyclicData k A q t n) (i : Fin (n + 1)) : A :=
   algebraMap k A ((t : k) ^ ((i.val : ℤ) - n)) *
     ((List.finRange n).filter (fun j => i.val ≤ j.val)).foldl
-      (fun a j => a * (d.T j : A)) 1 * (d.π⁻¹ : A) *
+      (fun a j => a * (d.T j : A)) 1 * ((d.π⁻¹ : Aˣ) : A) *
     ((List.finRange n).filter (fun j => j.val < i.val)).foldl
-      (fun a j => a * ((d.T j)⁻¹ : A)) 1
+      (fun a j => a * (((d.T j)⁻¹ : Aˣ) : A)) 1
 
 /-- Commuting Y's follow from the cyclic relations, including the n=0 torus case. -/
 theorem Y_commute (d : CyclicData k A q t n) (i j : Fin (n + 1)) :
@@ -47,7 +47,7 @@ theorem Y_commute (d : CyclicData k A q t n) (i j : Fin (n + 1)) :
 
 /-- This scalar is essential when translating to Macdonald's Y-normalization. -/
 theorem Y_cross (d : CyclicData k A q t n) (i : Fin n) :
-    ((d.T i)⁻¹ : A) * Y d i.castSucc * ((d.T i)⁻¹ : A) =
+    (((d.T i)⁻¹ : Aˣ) : A) * Y d i.castSucc * (((d.T i)⁻¹ : Aˣ) : A) =
       algebraMap k A (↑(t⁻¹) : k) * Y d i.succ := by
   sorry
 end

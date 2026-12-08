@@ -142,6 +142,18 @@ Yip2010 thesis, Chapter2 for the polynomial setup, as supplementary exposition.)
 *Needs:* §§1.1,2.1–2.2. This result is downstream of DAHA and cannot be used to
 construct the incoming Macdonald basis.
 
+## Koornwinder comparison boundary
+
+Sahi [1999, Introduction, printed pp.267–268] constructs the six-parameter
+Koornwinder DAHA for nonreduced type `(C_N∨,C_N)`. Every symmetric Macdonald
+polynomial of classical type A, B, C, D and the two BC families is obtained
+from Koornwinder polynomials by a suitable limiting procedure; at `N=1` they
+are Askey–Wilson polynomials. This is a polynomial limiting statement:
+it does not by itself identify every DAHA as a quotient or specialization
+of one fixed algebra, and it does not assert the exceptional-type cases.
+A future algebra comparison must specify root/weight lattices, parameter
+maps and any required limits before transporting the GL_N constructions.
+
 ## Ownership and dependencies
 
 Incoming: AffineHeckePolynomialRepresentations §§1.1–1.3 and MacdonaldPolynomials §§1–2.
@@ -153,6 +165,10 @@ family. The Cherednik lecture excerpt's root-A_1 presentation is a convention
 check, with q and lattice translations stated, not a proof of GL_N PBW.
 
 ## References
+
+- S. Sahi, *Nonsymmetric Koornwinder polynomials and duality*,
+  Annals of Mathematics150 (1999),267–282, arXiv:q-alg/9710032v2,
+  Introduction pp.267–268 and §3 for the six-parameter DAHA.
 
 - I. G. Macdonald, *Affine Hecke Algebras and Orthogonal Polynomials*, CUP2003,
   §§3.4–3.5,4.6–4.7,5.2–5.8, printed pp45–48,77–84,97–136.
@@ -180,9 +196,6 @@ on OD only, with the exact receipt recorded in the PR description.
 
 ## Authorship and sources
 
-Scope and publication: **Jin-Cheng Guu (@jcguu95)**. This supplements the owner's
-roadmap campaign originally drafted with **sol 6.1**; this supplement was prepared
-with AI assistance and checked against the textbooks and papers listed below.
-The sol 6.1 credit describes the campaign's recorded drafting provenance; it is
-not an assertion about the runtime model of every subsequent revision. Mathematical
-results are attributed to the textbook and paper authors.
+Scope and publication: **Jin-Cheng Guu (@jcguu95)**. Original roadmap campaign:
+**sol 6.1** assistance. Mathematical sources: **the textbooks and papers
+cited in References**, with results attributed to their authors.
