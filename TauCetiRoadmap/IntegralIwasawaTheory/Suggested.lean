@@ -8,7 +8,13 @@ import Mathlib
 **This file is not the roadmap and is not exhaustive.** The definitive document is
 `README.md`; these statements suggest Lean forms for its mathematical targets.
 
-The statements below give the prime-power Hasse unit index (§1.5), the full and real
+The Layer 0 statements prototype the multivariate tower API, including closed uniform
+subgroups for arbitrary index types, open normal subgroups in finite rank, and scalar-tower
+existence theorems with no canonical choice of basis. The rank-one `TauCeti.ZpExtension`
+structure has landed upstream but is not available at this roadmap's pins; its conversions
+and additional API are specified in the README rather than introducing a duplicate structure.
+
+The remaining statements give the prime-power Hasse unit index (§1.5), the full and real
 circular-unit indices for every prime (§§1.5–1.6), class-number growth for every
 number-field ℤₚ-extension (§3.3), Ferrero–Washington for every abelian number field
 (§5.6), and Vandiver propagation (§7.4). The growth theorem uses native fixed fields
@@ -55,6 +61,105 @@ noncomputable section
 namespace TauCetiRoadmap.IntegralIwasawaTheory
 
 open scoped NumberField
+
+/-! ## Layer 0: products of p-adic integers and multivariate towers -/
+
+universe u v
+
+/-- §0.2b: a multivariate ℤₚ-extension with a chosen product of p-adic coordinates.
+The index type need not be finite or inhabited. -/
+@[ext]
+structure MvZpExtension (p : ℕ) [Fact p.Prime] (ι K L : Type*)
+    [Field K] [Field L] [Algebra K L] where
+  /-- The extension is Galois. -/
+  isGalois : IsGalois K L
+  /-- The Galois group with its product coordinates and Krull topology. -/
+  galEquiv : Gal(L/K) ≃ₜ* Multiplicative (ι → ℤ_[p])
+
+namespace MvZpExtension
+
+variable {p : ℕ} [Fact p.Prime] {ι : Type u}
+    {K L : Type*} [Field K] [Field L] [Algebra K L]
+    (E : MvZpExtension p ι K L)
+
+/-- The closed subgroup corresponding to coordinatewise multiplication by pⁿ. -/
+def layerSubgroup (n : ℕ) : ClosedSubgroup Gal(L/K) where
+  toSubgroup :=
+    (powMonoidHom (α := Multiplicative (ι → ℤ_[p])) (p ^ n)).range.comap
+      E.galEquiv.toMonoidHom
+  isClosed' := by sorry
+
+instance layerSubgroup_normal (n : ℕ) : (E.layerSubgroup n).toSubgroup.Normal := by
+  sorry
+
+/-- For a finite index type, the same subgroup is open and normal. -/
+def layerOpenSubgroup [Finite ι] (n : ℕ) : OpenNormalSubgroup Gal(L/K) where
+  toOpenSubgroup :=
+    { toSubgroup := (E.layerSubgroup n).toSubgroup
+      isOpen' := by sorry }
+  isNormal' := by infer_instance
+
+theorem layerOpenSubgroup_toSubgroup [Finite ι] (n : ℕ) :
+    (E.layerOpenSubgroup n).toSubgroup = (E.layerSubgroup n).toSubgroup := rfl
+
+/-- This is a uniform layer, not necessarily finite over K when ι is infinite. -/
+def layer (n : ℕ) : IntermediateField K L :=
+  IntermediateField.fixedField (E.layerSubgroup n).toSubgroup
+
+theorem isAbelianGalois : IsAbelianGalois K L := by
+  sorry
+
+instance (n : ℕ) : IsAbelianGalois K (E.layer n) := by
+  sorry
+
+/-- The uniform layer is independent of the choice of the realization `MvZpExtension`.
+Here we use the fact that if `[Nonempty ι]`, then the `p` and the cardinality of `ι` in
+`MvZpExtension p ι K L` are unique. -/
+theorem layer_eq {p' : ℕ} [Fact p'.Prime] {ι' : Type v} (E' : MvZpExtension p' ι' K L) (n : ℕ) :
+    E.layer n = E'.layer n := by
+  sorry
+
+theorem layer_zero : E.layer 0 = ⊥ := by
+  sorry
+
+theorem layer_mono : Monotone E.layer := by
+  sorry
+
+theorem iSup_layer : ⨆ n, E.layer n = ⊤ := by
+  sorry
+
+instance [Finite ι] (n : ℕ) : FiniteDimensional K (E.layer n) := by
+  sorry
+
+theorem finrank_layer [Finite ι] (n : ℕ) :
+    Module.finrank K (E.layer n) = p ^ (n * Nat.card ι) := by
+  sorry
+
+/-- Every finite intermediate field is contained in a uniform layer, even in infinite rank. -/
+theorem exists_le_layer (M : IntermediateField K L) [FiniteDimensional K M] :
+    ∃ n : ℕ, M ≤ E.layer n := by
+  sorry
+
+variable {M : Type*} [Field M] [Algebra K M] [Algebra M L] [IsScalarTower K M L]
+
+/-- The top extension in a scalar tower has some product coordinates, with index type
+in the same universe and of no greater cardinality. -/
+theorem nonempty_towerTop :
+    ∃ ι' : Type u, Cardinal.mk ι' ≤ Cardinal.mk ι ∧
+      Nonempty (MvZpExtension p ι' M L) := by
+  sorry
+
+/-- Finite base change within the tower preserves the product rank, without choosing a basis. -/
+theorem nonempty_towerTop_of_finite [FiniteDimensional K M] :
+    Nonempty (MvZpExtension p ι M L) := by
+  sorry
+
+/-- The inequality holds for arbitrary choices of coordinates on the two extensions. -/
+theorem lift_cardinalMk_towerTop_le {ι' : Type v} (E' : MvZpExtension p ι' M L) :
+    Cardinal.lift.{u} (Cardinal.mk ι') ≤ Cardinal.lift.{v} (Cardinal.mk ι) := by
+  sorry
+
+end MvZpExtension
 
 /-! ## Layer 1: circular units and integral index formulas -/
 
