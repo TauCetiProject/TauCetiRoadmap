@@ -146,7 +146,7 @@ Parts WeakFactorizationSystems, ModelCategories.
 with `IsCofibrant (𝟙_ V)` as a separate class. Prove: the unit axiom follows from a cofibrant unit and does
 not depend on the cofibrant replacement; it is equivalent to: `X ⟶ Hom(Q𝟙, X)` is a weak equivalence for
 fibrant `X`, for each of the two right adjoints `Hom(Q𝟙, −)` of `Q𝟙 ⊗ −` and `− ⊗ Q𝟙`. (Hovey, Def. 4.2.6,
-Lemma 4.2.7; Hovey 1998, the paragraph after Def. 1.2, for the equivalence; HTT, Def. A.3.1.2,
+Lemma 4.2.7; Hovey 1998, the text after Def. 1.2, for the equivalence; HTT, Def. A.3.1.2,
 Rem. A.3.1.3.)
 
 *Needs:* §1.1.1.
@@ -370,18 +370,28 @@ forgetful functor preserves colimits. (Higher Algebra, Rem. 4.3.3.16.)
 
 **4.2.4.** Prove: let `V` be a monoidal model category with cofibrant unit and `M` an accessible `V`-model
 category that is closed monoidal, with natural isomorphisms `K ⊙ (X ⊗ Y) ≅ (K ⊙ X) ⊗ Y` compatible with the
-associators and unitors of `⊙` and `⊗`, as when `V = M` or when `V` acts through a strong monoidal left adjoint
-`L : V ⥤ M` by `K ⊙ X = L K ⊗ X`. For a monoid `A` of `M` such that every right `A`-module receives a weak
-equivalence from a module whose underlying object is cofibrant, the category of right `A`-modules has the
-model structure left-induced from `M`. (HKRS, Thm 2.2.3, whose proof uses this compatibility.)
+associators and unitors of `⊙` and `⊗`, as when `V = M` or when `V` acts through a strong monoidal left
+adjoint `L : V ⥤ M` by `K ⊙ X = L K ⊗ X`. For a monoid `A` of `M` whose right modules admit
+underlying-cofibrant replacements — every right `A`-module `N` has a map of modules `ε_N : QN ⟶ N` that is a
+weak equivalence in `M` with `QN` cofibrant in `M`, and every map of modules `f : N ⟶ N'` lifts to a map of
+modules `Qf : QN ⟶ QN'` with `Qf ≫ ε_N' = ε_N ≫ f` — the category of right `A`-modules has the model structure
+left-induced from `M`. (HKRS, Thm 2.2.3, whose proof uses the compatibility of `⊙` with `⊗`, and
+Terminology 2.2.2.)
 
 *Proof route.* HKRS's: by the compatibility, `K ⊙ N` is a right `A`-module for a right `A`-module `N`. For a
 cylinder `𝟙 ⊔ 𝟙 ⟶ Cyl(𝟙) ⟶ 𝟙` of the unit in `V`, a cofibration followed by a weak equivalence between
-cofibrant objects, and `N` with cofibrant underlying object, `N ⊔ N ⟶ Cyl(𝟙) ⊙ N ⟶ N` is a cylinder of `N`
-in right `A`-modules: the first map is a cofibration of `M` by the pushout-product axiom, the second a weak
-equivalence by K. Brown's lemma. Conclude by the cylinder criterion of Part ModelCategories §5.2.1.
+cofibrant objects, and `N` with cofibrant underlying object, `N ⊔ N ⟶ Cyl(𝟙) ⊙ N ⟶ N` is a cylinder of `N` in
+right `A`-modules: the first map is a cofibration of `M` by the pushout-product axiom, the second a weak
+equivalence by K. Brown's lemma. The replacements `ε_N` and their lifts `Qf` are the first two hypotheses of
+the cylinder criterion of Part ModelCategories §5.2.1, these cylinders of the `QN` the third; conclude by that
+criterion.
 
 *Needs:* §3.1.1; Part ModelCategories §1.1.1, §5.2.1; Part AccessibleLimits §5.2.2.
+
+**Checks.**
+
+- When every object of `M` is cofibrant, `QN = N`, `ε_N = 𝟙` and `Qf = f` are underlying-cofibrant
+  replacements, so §4.2.4 applies to every monoid of `M`. (HKRS, Thm 2.2.3.)
 
 ### 4.3 Monoids
 
@@ -685,7 +695,7 @@ cotensored `V`-categories as closed actions), §4.2.2 (comparison maps of `V`-fu
   Society, 1999. §4.1: Defs 4.1.6, 4.1.12; §4.2: Def. 4.2.1, Lemma 4.2.2, Rem. 4.2.3, Cor. 4.2.5, Def. 4.2.6,
   Lemma 4.2.7, Prop. 4.2.8, Def. 4.2.16, Def. 4.2.18, Prop. 4.2.19; §4.3: Prop. 4.3.1, Thms 4.3.2–4.3.4.
 - **Hovey 1998.** Mark Hovey, *Monoidal model categories*, preprint, 1998,
-  [arXiv:math/9803002](https://arxiv.org/abs/math/9803002). The paragraph after Def. 1.2; Thm 2.1, Cor. 2.2,
+  [arXiv:math/9803002](https://arxiv.org/abs/math/9803002). The text after Def. 1.2; Thm 2.1, Cor. 2.2,
   Prop. 2.8, Thms 3.1, 3.3.
 - **Schwede–Shipley.** Stefan Schwede and Brooke Shipley, *Algebras and modules in monoidal model
   categories*, Proc. London Math. Soc. 80 (2000), 491–511,
