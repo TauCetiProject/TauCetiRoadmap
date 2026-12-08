@@ -4,9 +4,11 @@ import Mathlib
 states preservation, quadratic, cross and braid relations on native carriers.
 The affine algebra, faithfulness as a representation of that algebra, its centre,
 principal series and localized intertwiners need the SR.1.5 affine quotient,
-which is not implemented at these pins. The Laurent extension additionally
-needs the integral lattice action constructed in README §1.3. These are not
-supplied carriers silently assumed here. `sorry` goals are specifications. -/
+which is not implemented at these pins. The native polynomial model is over
+a field. Extend it to the existing Laurent ring by localization at the symmetric
+product of all coordinates, which commutes with the operators (README §1.3).
+The action extension and universal integral specialization are pending targets.
+`sorry` goals are specifications. -/
 universe u
 namespace TauCetiRoadmap.AffineHeckePolynomialRepresentations
 noncomputable section
@@ -26,7 +28,8 @@ def demazure (t : k) (i : Fin n) (f : PolynomialSpace k n) : RatFun k n :=
   algebraMap k (RatFun k n) t * algebraMap (PolynomialSpace k n) (RatFun k n) f +
     (algebraMap k (RatFun k n) t * coordinate i.castSucc - coordinate i.succ) /
       (coordinate i.castSucc - coordinate i.succ) *
-      (algebraMap (PolynomialSpace k n) (RatFun k n) sf - algebraMap (PolynomialSpace k n) (RatFun k n) f)
+      (algebraMap (PolynomialSpace k n) (RatFun k n) sf -
+        algebraMap (PolynomialSpace k n) (RatFun k n) f)
 
 /-- The divided difference has a polynomial value even on nonsymmetric f. -/
 theorem demazure_preserves (t : k) (i : Fin n) (f : PolynomialSpace k n) :
