@@ -912,6 +912,10 @@ topology of `j(Γ) = G_{K_Γ}`, and `Y`, `L` are potentially crystalline lattice
   `V ⊆ [−η, η] ∪ ε·[b, b + W]`. The *gap condition* `NoMult(p, n, b)` says that `p` divides no nonzero integer within
   distance `n` of `0`, `b` or `−b`.
 
+Lattices, Tate duals, classes, pairings modulo `p^m`, cup-orthogonality, the dual defect and the cup exponent are
+the definitions of IdelicReciprocityCountsAndCyclotomicClassGroups §5.1 (1)–(3), for `O` and `j` as in this
+section, repeated here for the reader.
+
 **In standard terms.** Let `j` be an open embedding, so that `Γ` is the absolute Galois group of the field `K_Γ` fixed
 by `j(Γ)`. Admissibility, jumps and killing polynomials are compared with crystalline and potentially crystalline
 representations, with Hodge–Tate weights and with the Weil–Deligne representation of Fontaine's recipe in
@@ -2122,8 +2126,8 @@ semistable periods and Fontaine's recipe); ArithmeticGaloisRepresentations §2.3
   and the descent (Layer 1).
 - Polynomial twists, Stickelberger systems, the restriction to a line, the estimate at roots of unity and the general
   twisting theorem (Layer 2).
-- Lattices over a local Galois group, classes of lattices, pairings, cup-orthogonality, dual defects and cup
-  exponents; Kummer charts, sides and the walk; the exponent bounds and the bounds for dual defects (Layer 3).
+- Tame types, windows and the gap condition; Kummer charts, sides and the walk; the exponent bounds and the bounds
+  for dual defects (Layer 3).
 - Main summand weights, the crystalline loss and the defect bound, and the local loss above `ℓ` on the data (Layer 4).
 - Main summands as Selmer data, the `L`-values of a ramified pair as integral measures and Stickelberger systems, and
   the twisting theorem on the data (Layer 5).
@@ -2140,6 +2144,8 @@ semistable periods and Fontaine's recipe); ArithmeticGaloisRepresentations §2.3
 - Conjugate self-dual representations of a level, main summands, Ribet classes and Ribet cocycles, twisted lattices
   and Selmer lengths with divisible coefficients, and the use of the bounds of this roadmap in Ribet's method:
   CongruencesOfTwistedThetaLifts.
+- Lattices over a local Galois group, classes of lattices, pairings, cup-orthogonality, dual defects and cup
+  exponents: IdelicReciprocityCountsAndCyclotomicClassGroups §5.1 (1)–(3); 3.1 repeats these definitions.
 - The background results cited on the *Needs:* lines: places of `Ω`, Frobenius elements, tame generators, the Artin
   map and the existence theorem, values of classes, the local Euler characteristic, global duality, reciprocity at
   split primes and the formula of Greenberg and Wiles in a relation setting, local duality for the Bloch–Kato
@@ -2213,7 +2219,8 @@ IdelicReciprocityCountsAndCyclotomicClassGroups §§1.1, 1.4, 2.1, 2.2 (places o
 generators, the Artin map), §1.3 (decomposition groups as absolute Galois groups of completions), §2.3 (the existence
 theorem), §3.1 (1) (values of classes), §3.2 (b) (the local Euler characteristic at a place not above `ℓ`), §4.1
 (tame generators of order `m`), §4.5 (global duality, reciprocity at split primes and the formula of Greenberg and
-Wiles), §5.1 (a) (closure of a class of lattices), §5.2 (local duality for the Bloch–Kato condition modulo `ℓ^m`),
+Wiles), §5.1 (1)–(3) (lattices, classes, pairings, cup-orthogonality, the dual defect and the cup exponent, repeated
+in 3.1), §5.1 (a) (closure of a class of lattices), §5.2 (local duality for the Bloch–Kato condition modulo `ℓ^m`),
 §7.4 (characters coming from `U(1)`), §9.1 (the `ℓ`-adic avatar); GaloisRepresentationsOfUnitaryEigenforms §5.3
 (Hilbert's Theorem 90 for finite ideles), §9.2 (Selmer groups of Selmer structures, characters coming from `U(1)`),
 §9.3 (torsion and divisible coefficients), §10.7 (cocycles of Selmer classes and the modules of cocycles of the
