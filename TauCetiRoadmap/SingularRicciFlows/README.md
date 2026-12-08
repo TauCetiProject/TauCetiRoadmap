@@ -979,7 +979,7 @@ uniqueness the disjoint union of their singular Ricci flows. Rescale so that the
   `H(ℝ)/H(ℤ)` is a torus bundle over the circle and is Haken, which is why item 6 assumes
   non-Haken.
 
-*Needs:* §§1.2, 1.4, 3.3, 4.1, 4.3–4.4, 5.3, 7.1–7.2; RicciFlow §7.1;
+*Needs:* §§1.2, 1.4–1.5, 3.3, 4.1, 4.3–4.4, 5.3, 7.1–7.2; RicciFlow §7.1;
 GeometricTopology §§8.2–8.3, 8.6.
 
 ### Dependencies
