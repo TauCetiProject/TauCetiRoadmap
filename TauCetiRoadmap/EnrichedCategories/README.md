@@ -82,8 +82,11 @@ within that section — and a single labeled statement, cited as `§4.2.1`, is o
 ### 1.1 Functors and natural transformations
 
 **1.1.1.** Define, for `V` monoidal, `CenterUnitGradedNatTrans V F G` as Mathlib's
-`GradedNatTrans (𝟙_ (Center V)) F G`, its identity with components `eId`, its vertical composite (Kelly,
-(1.8)) and its whiskerings by `V`-functors on either side (Kelly, (1.9)). Prove: these make `V`-categories,
+`GradedNatTrans (𝟙_ (Center V)) F G`, its identity `CenterUnitGradedNatTrans.id` with components `eId`, its
+vertical composite (Kelly, (1.8)) with components `CenterUnitGradedNatTrans.vcompApp`, and its whiskerings
+`CenterUnitGradedNatTrans.whiskerLeft` and `CenterUnitGradedNatTrans.whiskerRight` by `V`-functors on either
+side (Kelly, (1.9)). Prove: the components of the vertical composite are `V`-natural
+(`CenterUnitGradedNatTrans.vcompApp_naturality`); these make `V`-categories,
 `V`-functors and `V`-natural transformations a strict 2-category, a `Bicategory.Strict` instance on a type
 synonym of Mathlib's `EnrichedCat V` with the same objects and 1-cells; for braided `V`,
 `CenterUnitGradedNatTrans V F G` and Tau Ceti's `UnitGradedNatTrans F G` have the same components and are in
@@ -97,7 +100,9 @@ bijection, compatibly with `UnitGradedNatTrans.id` and `UnitGradedNatTrans.unitC
 transformation has an underlying natural transformation
 `CenterUnitGradedNatTrans.toEnrichedNatTrans : CenterUnitGradedNatTrans V F G → EnrichedNatTrans F G` with the
 same components, which for braided `V` agrees with Tau Ceti's `UnitGradedNatTrans.toOrdinary` under §1.1.1;
-this passage is injective, and bijective when `𝟙_ V` is a separator (Mathlib `IsSeparator`). (Kelly, §1.3.)
+this passage is injective (`CenterUnitGradedNatTrans.toEnrichedNatTrans_injective`), and bijective when
+`𝟙_ V` is a separator (Mathlib `IsSeparator`; `CenterUnitGradedNatTrans.toEnrichedNatTrans_bijective`).
+(Kelly, §1.3.)
 
 *Needs:* §1.1.1; Mathlib `ForgetEnrichment`, `EnrichedFunctor.forget`, `EnrichedNatTrans`, `IsSeparator`;
 Tau Ceti `UnitGradedNatTrans.toOrdinary`.
@@ -123,7 +128,8 @@ standard.)
 **1.3.1.** Define `V`-adjunctions and `V`-equivalences as adjunctions and equivalences (Mathlib
 `Bicategory.Adjunction`, `Bicategory.Equivalence`) in the strict 2-category of §1.1.1, and `V`-fully
 faithful functors (`IsEnrichedFullyFaithful`: `F.map X Y` is an isomorphism for all `X`, `Y`). Prove: the
-underlying functor of a `V`-fully faithful `V`-functor is fully faithful (Kelly, §1.3); a `V`-functor is a
+underlying functor of a `V`-fully faithful `V`-functor is fully faithful
+(`IsEnrichedFullyFaithful.full_and_faithful_forget`; Kelly, §1.3); a `V`-functor is a
 `V`-equivalence exactly when it is `V`-fully faithful and essentially surjective on underlying categories.
 (Kelly, §1.11.)
 
@@ -133,8 +139,9 @@ underlying functor of a `V`-fully faithful `V`-functor is fully faithful (Kelly,
 
 - For `V` sets all notions reduce to the ordinary ones through Mathlib's `enrichedCategoryTypeEquivCategory`.
 - For `V` abelian groups, a `V`-functor between one-object `V`-categories is a ring homomorphism, and it is
-  a `V`-equivalence exactly when it is an isomorphism; Morita equivalent rings are not `V`-equivalent as
-  one-object categories.
+  a `V`-equivalence exactly when it is an isomorphism. So Morita equivalent rings need not be
+  `V`-equivalent as one-object categories: a field `k` and the matrix ring `M₂(k)` are Morita equivalent
+  and not isomorphic.
 
 ### Dependencies
 
@@ -152,6 +159,8 @@ Mathlib, Tau Ceti.
 
 **2.1.2.** Define extraordinary `V`-natural families `K ⟶ T(X, X)` and `T(X, X) ⟶ K` for `T : Cᵒᵖ ⊗ C ⥤ V`,
 and prove their composition calculus with ordinary `V`-natural transformations. (Kelly, §1.7.)
+
+*Needs:* §1.1.1, §1.2.1; Mathlib `MonoidalClosed.enrichedCategorySelf`.
 
 ### 2.2 The weak Yoneda lemma
 
@@ -183,10 +192,14 @@ interchange of ends with `(ihom K).obj`. (Kelly, §2.1.)
 **3.2.1.** Construct, for a small `V`-category `C` and a `V`-category `D`, the `V`-category `[C, D]` on a type
 synonym of `EnrichedFunctor V C D`, with hom objects the ends of `D(F X, G X)`. Prove: its underlying
 category is the category of `V`-functors and `V`-natural transformations of §1.1.1; evaluation is a
-`V`-functor `[C, D] ⊗ C ⥤ D`; for `C` the free `V`-category on an ordinary small category `J`, `[C, D]` is
-`J ⥤ D` with Mathlib's `enrichedHom`. (Kelly, §2.2, §2.5.)
+`V`-functor `[C, D] ⊗ C ⥤ D`. For `V` with small coproducts, define the free `V`-category on an ordinary
+small category `J`: its objects are those of `J`, its hom objects the copowers `J(i, j) · 𝟙_ V` (the
+coproduct of copies of `𝟙_ V` indexed by `J(i, j)`), and its composition is induced by that of `J`, through
+`(J(i, j) · 𝟙_ V) ⊗ (J(j, l) · 𝟙_ V) ≅ (J(i, j) × J(j, l)) · 𝟙_ V`, since `⊗` preserves coproducts in each
+variable for closed `V`. Prove: for `C` this free `V`-category and `D` an `EnrichedOrdinaryCategory`, `[C, D]`
+is `J ⥤ D` with Mathlib's `enrichedHom`. (Kelly, §2.2, §2.5.)
 
-*Needs:* §3.1.1, §1.1.1; Mathlib `Enriched/FunctorCategory.lean`.
+*Needs:* §3.1.1, §1.1.1; Mathlib `Enriched/FunctorCategory.lean`, `EnrichedOrdinaryCategory`.
 
 **3.2.2.** Prove the isomorphism of `V`-categories `[C ⊗ D, E] ≅ [C, [D, E]]`, natural in the three
 variables. (Kelly, §2.3.)
@@ -237,12 +250,13 @@ unique up to isomorphism; the two constructions are inverse. (Hovey, Defs 4.1.6,
 `K ⊙ F X ⟶ F (K ⊙ X)`; an ordinary functor between underlying categories with such maps, compatible with the
 action, underlies a unique `V`-functor; a `V`-functor between tensored and cotensored `V`-categories whose
 underlying functor has a left adjoint has a left `V`-adjoint exactly when it preserves cotensors. (Kelly,
-§1.11, §3.7; HTT, §A.3.1, the discussion before Rem. A.3.1.9, where the comparison maps are constructed
-for the ordinary left adjoint of a `V`-functor.)
+§1.11, §3.7.)
 
 *Needs:* §4.2.1.
 
-**4.2.3.** Prove: for small `C` and `D` with tensors or cotensors, `[C, D]` has them levelwise.
+**4.2.3.** Prove: for small `C` and `D` with tensors or cotensors, `[C, D]` has them levelwise. (Kelly,
+§3.3, for weighted limits and colimits existing pointwise, of which cotensors and tensors are cases by
+§3.7.)
 
 *Needs:* §3.2.1, §4.1.1.
 
@@ -290,6 +304,8 @@ limits, with `{W, F}` the end of `W j ⋔ F j`; dually for colimits. (Kelly, §3
 **5.2.3.** Prove: for `V` sets, weighted limits are Mathlib's unenriched weighted limits and conical limits
 are limits. (Kelly, §3.4.)
 
+*Needs:* §5.1.1, §5.1.2; Mathlib `WeightedCone`, `HasWeightedLimit`, `enrichedCategoryTypeEquivCategory`.
+
 **Checks.**
 
 - In simplicial sets, enriched over themselves, the limit of a cospan weighted by `Δ[0] ⟶ Δ[1] ⟵ Δ[0]` is
@@ -322,8 +338,9 @@ weighted limits it has a right `V`-adjoint `u_*`; `u_!` and `u_*` are `V`-fully 
 *Needs:* §6.1.1, §5.2.2, §3.2.1.
 
 **6.2.2.** Prove: for a small `V`-category `C`, `[Cᵒᵖ, V]` is the free `V`-cocompletion: for cocomplete `D`,
-left Kan extension along the Yoneda embedding is an equivalence from `[C, D]` to the cocontinuous
-`V`-functors `[Cᵒᵖ, V] ⥤ D`. Every `V`-functor `Cᵒᵖ ⥤ V` is the colimit of representables weighted by
+left Kan extension along the Yoneda embedding is an equivalence of ordinary categories from the
+underlying category of `[C, D]` to the category of cocontinuous `V`-functors `[Cᵒᵖ, V] ⥤ D` and `V`-natural
+transformations. Every `V`-functor `Cᵒᵖ ⥤ V` is the colimit of representables weighted by
 itself. (Kelly, §4.4.)
 
 *Needs:* §6.2.1, §3.3.1.
@@ -341,7 +358,7 @@ Layers 1–5.
 preserved by `⊗` in each variable. Prove: the forgetful functor is monadic. (Muro, §2, (2.5), for a fixed
 set of objects; the varying case is standard.)
 
-*Needs:* Tau Ceti `EnrichedCat.category` (at Tau Ceti `main` after the pinned revision `2fd255d`).
+*Needs:* Tau Ceti `EnrichedCat.category`.
 
 **7.1.2.** Prove, for `V` with small coproducts preserved by `⊗` in each variable: `V`-categories with
 object set `S` are the monoids in the monoidal category of `S × S`-indexed families of objects of `V`
@@ -359,8 +376,8 @@ monoidal; Dwyer–Kan, §7 for simplicial sets.)
 ### 7.2 Colimits
 
 **7.2.1.** Prove: for `V` cocomplete with `⊗` cocontinuous in each variable, the category of small
-`V`-categories is cocomplete; coproducts are disjoint unions; filtered colimits are computed on objects
-and on hom objects. (Muro, §2, for `V` closed symmetric monoidal.)
+`V`-categories is cocomplete (`hasColimits_enrichedCat`); coproducts are disjoint unions; filtered colimits
+are computed on objects and on hom objects. (Muro, §2, for `V` closed symmetric monoidal.)
 
 *Proof route.* A colimit is computed in the fiber of §7.1.2 over the colimit of the sets of objects, after
 pushing each `V`-category of the diagram forward by the cocartesian lifts of §7.1.2; the fibers are
@@ -369,8 +386,8 @@ cocomplete by §7.1.2.
 *Needs:* §7.1.1, §7.1.2.
 
 **7.2.2.** Prove: if `V` is locally presentable with `⊗` cocontinuous in each variable (equivalently,
-locally presentable and biclosed), the category of small `V`-categories is locally presentable.
-(Kelly–Lack, Thm 4.5.)
+locally presentable and biclosed), the category of small `V`-categories is locally presentable
+(`isLocallyPresentable_enrichedCat`). (Kelly–Lack, Thm 4.5.)
 
 *Needs:* §7.2.1, §7.1.2; ModelCategoryTheory, Part AccessibleLimits §5.2.2.
 
@@ -396,15 +413,19 @@ proof of Prop. A.3.2.4; Muro, §5.)
 
 ### Dependencies
 
-Tau Ceti `EnrichedCat.category` (at Tau Ceti `main` after the pinned revision `2fd255d`);
-ModelCategoryTheory, Part AccessibleLimits (§7.2.2).
+Tau Ceti `EnrichedCat.category`; ModelCategoryTheory, Part AccessibleLimits (§7.2.2).
 
 ## Layer 8: Instances
 
 ### 8.1 Comparisons with existing notions
 
-**8.1.1.** Prove: for `V` sets, `[C, D]`, tensors, cotensors and Kan extensions are the ordinary functor
-categories, copowers, powers and Kan extensions of Mathlib (weighted limits are §5.2.3).
+**8.1.1.** Prove: for `V` sets, `[C, D]` is the ordinary functor category, the tensor `K ⊙ X` and the
+cotensor `K ⋔ X` are the coproduct and the product of copies of `X` indexed by `K`, and the Kan extensions
+of §6.1.1 are Kan extensions in Mathlib's sense (`Functor.IsLeftKanExtension`,
+`Functor.IsRightKanExtension`); weighted limits are §5.2.3.
+
+*Needs:* §3.2.1, §4.1.1, §6.1.1; Mathlib `enrichedCategoryTypeEquivCategory`,
+`Functor.IsLeftKanExtension`, `Functor.IsRightKanExtension`.
 
 **8.1.2.** Prove: for `V` simplicial sets, `SSet` and `SimplicialObject D`, for `D` with the needed limits and
 colimits, are tensored and cotensored over simplicial sets, compatibly with Mathlib's `SimplicialCategory`
@@ -414,6 +435,8 @@ instances.
 
 **8.1.3.** Prove: for `V` modules over a commutative ring `R`, `V`-categories with their underlying
 categories are Mathlib's `Linear R` categories, and `V`-functors are `R`-linear functors.
+
+*Needs:* §1.1.2; Mathlib `Preadditive`, `Linear`, `Functor.Linear`.
 
 **8.1.4.** For `V` cochain complexes of modules over a commutative ring `R`, a `V`-category structure is by
 definition Tau Ceti's `DGCategory R`. Prove: the `V`-category `[C, D]` is isomorphic to Tau Ceti's
@@ -451,8 +474,8 @@ the enriched hom of ordinary functors into an enriched ordinary category, conica
 `MonoidalClosed.enrichedCategorySelf`, `SimplicialCategory`, `Linear`, monoidal actions, bicategorical
 adjunctions and equivalences; Tau Ceti's unit-graded natural transformations for braided `V`,
 `tensorEnrichedCategory`, its tensors of pointed simplicial sets and of symmetric spectra, its library of
-differential graded categories, and, at Tau Ceti `main` after the pinned revision `2fd255d`, its category
-`EnrichedCat.category` of `V`-categories and `V`-functors.
+differential graded categories, and its category `EnrichedCat.category` of `V`-categories and
+`V`-functors, which is on Tau Ceti's main branch only (see the supplier contracts).
 Mathlib's `EnrichedNatTrans`, its category `EnrichedFunctor.category` and its bicategory structure on
 `EnrichedCat V` have the natural transformations of underlying functors as morphisms and 2-cells; the
 `V`-natural transformations and their strict 2-category are built here (§1.1.1).
@@ -479,17 +502,21 @@ enriched bicategories.
 - `CategoryTheory/Monoidal/Closed/`: `MonoidalClosed`, `ihom`, `MonoidalClosed.enrichedCategorySelf`.
   `CategoryTheory/Monoidal/Action/`: `MonoidalLeftAction`. `CategoryTheory/Monoidal/Mon.lean`: `MonObj`,
   `Mon`.
-- `CategoryTheory/Limits/Shapes/End.lean`: `end_`, `coend`. `CategoryTheory/Limits/Weighted/`: unenriched
-  weighted limits.
+- `CategoryTheory/Limits/Shapes/End.lean`: `end_`, `coend`.
+  `CategoryTheory/Limits/Weighted/HasWeightedLimit.lean`: `WeightedCone`, `HasWeightedLimit`.
+  `CategoryTheory/Functor/KanExtension/Basic.lean`: `Functor.IsLeftKanExtension`,
+  `Functor.IsRightKanExtension`.
 - `AlgebraicTopology/SimplicialCategory/Basic.lean`: `SimplicialCategory`. `CategoryTheory/Linear/Basic.lean`:
-  `Linear`.
+  `Linear`. `CategoryTheory/Linear/LinearFunctor.lean`: `Functor.Linear`.
+  `CategoryTheory/Preadditive/Basic.lean`: `Preadditive`.
 - `CategoryTheory/Presentable/`: `IsLocallyPresentable`.
 
 ### From Tau Ceti
 
-- At Tau Ceti `main` after the pinned revision `2fd255d`:
+- At Tau Ceti `main`, not yet at the pinned revision:
   `TauCeti/CategoryTheory/Enriched/EnrichedCat.lean`: `CategoryTheory.EnrichedCat.category`, from
-  `CategoryTheory.EnrichedCat.bicategory.strict`.
+  `CategoryTheory.EnrichedCat.bicategory.strict`. `Suggested.lean` uses in its place the instance
+  `enrichedCatCategory`, with the same morphisms, identities and composition.
 - `TauCeti/CategoryTheory/Enriched/NaturalTransformation.lean`: `TauCeti.UnitGradedNatTrans`,
   `UnitGradedNatTrans.id`, `UnitGradedNatTrans.unitComp`, `UnitGradedNatTrans.toOrdinary`.
 - `TauCeti/CategoryTheory/Enriched/TensorProduct.lean`: `TauCeti.tensorEnrichedCategory`.
@@ -521,4 +548,4 @@ Part AccessibleLimits §5.2.2 (accessibility of categories of algebras), for §7
   17 (1980), 267–284. §7; cited by locator only.
 - **HTT.** Jacob Lurie, *Higher Topos Theory*, author's PDF, version of 9 April 2017,
   [math.ias.edu/~lurie/papers/HTT.pdf](https://www.math.ias.edu/~lurie/papers/HTT.pdf). Rem. A.1.4.3, §A.1.4,
-  §A.3.1 (the discussion before Rem. A.3.1.9), §A.3.2.
+  §A.3.2.
