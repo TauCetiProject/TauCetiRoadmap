@@ -697,7 +697,7 @@ the reader could not settle.
 - [ ] `ModularCurves.0.7` — §0.7 Parameter spaces for subgroup schemes (fp: ddc28e0bb305; needs: ModularCurves.0.2)
 - [ ] `ModularCurves.0.8` — §0.8 Full sets, A-structures, and generators (fp: cdffab261451; needs: ModularCurves.0.1, ModularCurves.0.6)
 - [ ] `ModularCurves.0.9` — §0.9 Henselisation, regularity, and flatness (fp: ad65e3afc4b3; needs: ModularCurves.0.2)
-- [ ] `ModularCurves.0.10` — §0.10 Quotients by finite locally free subgroups (fp: 4b321bf2ac60; needs: ModularCurves.0.2, ModularCurves.0.3)
+- [ ] `ModularCurves.0.10` — §0.10 Quotients by finite locally free subgroups (fp: cabcea9e4d38; needs: ModularCurves.0.2, ModularCurves.0.3)
 - [ ] `ModularCurves.1.1` — §1.1 Projective Weierstrass models (serves: ModularForms; fp: fb762a3a3a22; needs: none)
 - [ ] `ModularCurves.1.2` — §1.2 The points dictionary (serves: ModularForms; fp: 77a4d1ebca0d; needs: ModularCurves.0.5, ModularCurves.1.1)
 - [ ] `ModularCurves.1.3` — §1.3 Pole sheaves, Weierstrass coordinates, and variable changes (serves: ModularForms; fp: 8c076e8cb1c0; needs: JacobianChallenge.B.4, ModularCurves.0.1, ModularCurves.0.5, ModularCurves.1.1, ModularCurves.1.2)
