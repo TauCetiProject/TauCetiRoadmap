@@ -42,7 +42,7 @@ For the reduced radial system on `T*ℝ_(>0)` (`(r, v)' = (v, radialForce L k d 
 ### 2.1 Hexagonal and square unit circles
 
 Formalize the planar norms on `ℝ²` whose unit circles have self-perimeters `6` (the hexagonal norm `‖(x, y)‖ = max(|x|, max(|y|, |x - y|))`, whose unit ball is the affinely regular hexagon with vertices `±(1, 0), ±(1, 1), ±(0, 1)`) and `8` (sup-norm square), and prove that the hexagonal norm fails the parallelogram law at `u = (1, 0)`, `v = (0, 1)` (`‖u + v‖² + ‖u - v‖² = 1 + 4 = 5 ≠ 4 = 2(‖u‖² + ‖v‖²)`).
-*Source:* Gołąb (1932), Trav. Acad. Mines Cracovie 6, 1–79 (extremal unit-circle self-perimeters `6` and `8`, as stated in H. Martini, K. J. Swanepoel, G. Weiß, *The geometry of Minkowski spaces — a survey. Part I*, §7.4, p. 40, `arXiv:0708.2900`).
+*Source:* Gołąb (1932), Trav. Acad. Mines Cracovie 6, 1–79 (extremal unit-circle self-perimeters `6` and `8`, as stated in Martini–Shcherba (2013), Colloq. Math. 131, §1, p. 70; see also Martini–Swanepoel–Weiß, survey Part I, §7.4).
 
 ### 2.2 Regular `n`-gon perimeter (`ngonPerimeter_lt_two_pi`, `ngonPerimeter_tendsto`)
 
@@ -118,6 +118,6 @@ Prior Mathlib formalization of the scalar layers exists at `https://github.com/n
 ## References
 
 - P. Ehrenfest, *In what way does it become manifest in the fundamental laws of physics that space has three dimensions?*, Proc. Amsterdam Acad. 20 (1917), 200–209.
-- S. Gołąb, *Quelques problèmes métriques de la géométrie de Minkowski*, Trav. Acad. Mines Cracovie (Prace Akademii Górniczej w Krakowie) 6 (1932), 1–79, as stated in H. Martini, K. J. Swanepoel, and G. Weiß, *The geometry of Minkowski spaces — a survey. Part I*, §7.4 (*Circumference and area of the unit circle*, p. 40, ref. [74]), `arXiv:0708.2900`.
+- S. Gołąb, *Quelques problèmes métriques de la géométrie de Minkowski*, Trav. Acad. Mines Cracovie (Prace Akademii Górniczej w Krakowie) 6 (1932), 1–79, as stated in H. Martini and A. Shcherba, *On the stability of the unit circle with minimal self-perimeter in normed planes*, Colloq. Math. 131 (2013), no. 1, 69–87, DOI `10.4064/cm131-1-7`, §1, p. 70; see also H. Martini, K. J. Swanepoel, and G. Weiß, *The geometry of Minkowski spaces — a survey. Part I*, §7.4 (*Circumference and area of the unit circle*, p. 40, ref. [74]), `arXiv:0708.2900`.
 - F. R. Tangherlini, *Schwarzschild field in `n` dimensions and the dimensionality of space problem*, Nuovo Cimento 27 (1963), 636–651.
 - L. D. Landau and E. M. Lifshitz, *Quantum Mechanics: Non-Relativistic Theory* (*Course of Theoretical Physics*, Vol. 3), 3rd revised ed., Pergamon, Oxford (1977), ISBN `0-08-020940-8`, §35 (*Fall of a particle to the centre*, p. 114).
