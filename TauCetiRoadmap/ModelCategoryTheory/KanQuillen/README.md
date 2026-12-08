@@ -2,10 +2,15 @@
 
 **Summary.** This roadmap builds the Kan–Quillen model structure on simplicial sets — cofibrations the
 monomorphisms, fibrations the Kan fibrations, weak equivalences the weak homotopy equivalences — and the
-homotopy theory of Kan complexes around it, with no topological input.
+homotopy theory of Kan complexes around it, with no topological input outside its last layer, which
+compares it with geometric realization.
 
-It builds on Parts ModelCategories, ReedyCategories and CylinderModelStructures, and on the anodyne extensions,
-factorizations, homotopy groups and long exact sequence already in Mathlib and Tau Ceti.
+It builds on Parts ModelCategories, ReedyCategories and CylinderModelStructures, on Mathlib's anodyne
+extensions and subdivision, and on Tau Ceti's homotopy groups of Kan complexes, weak homotopy equivalences and
+long exact sequence of a Kan fibration. Parts MonoidalModelCategories, EnrichedHomotopyTheory and
+BousfieldLocalization use the model structure and its properness. GeneralizedCohomology reaches a model
+structure with the same cofibrations and fibrations through geometric realization; Layer 6 proves that the two
+are the same.
 
 - **The model structure (Layer 1).** Existence, as the model structure of the cylinder `Δ[1] ⊗ −` and the
   anodyne extensions; products; diagonals of bisimplicial sets.
@@ -17,6 +22,8 @@ factorizations, homotopy groups and long exact sequence already in Mathlib and T
 - **Connectivity (Layer 4).** Connective maps and their lifting characterization; connectivity of
   diagonals of bisimplicial sets; hypercovers.
 - **Postnikov towers and Eilenberg–MacLane complexes (Layer 5).**
+- **Comparison with geometric realization (Layer 6).** The weak homotopy equivalences are the realization
+  weak equivalences.
 
 **Headline theorems.**
 - The Kan–Quillen model structure exists, is combinatorial with generating cofibrations the boundary
@@ -29,6 +36,8 @@ factorizations, homotopy groups and long exact sequence already in Mathlib and T
 - A map of bisimplicial sets that is a weak homotopy equivalence in simplicial degrees at most `n` has an
   `n`-connective diagonal, and the diagonal of a hypercover of a Kan complex is weakly equivalent to it
   (§4.4).
+- A map of simplicial sets is a weak homotopy equivalence exactly when its geometric realization is one, so
+  this model structure is the one of GeneralizedCohomology §G2.1 (§6.1).
 
 ## How to read the build
 
@@ -39,7 +48,9 @@ this stage fibrations are identified with Kan fibrations only between Kan comple
 and from it the identification of all fibrations and trivial cofibrations. Layer 3 completes the theory of
 homotopy groups and proves the three statements that need them. Layer 4 is the theory of connectivity,
 with its application to diagonals of bisimplicial sets and to hypercovers. Layer 5 is the theory of
-truncation.
+truncation. Layer 6 identifies the weak homotopy equivalences with the maps whose geometric realization is a
+weak homotopy equivalence, so that the model structure of Layer 1 is the one of GeneralizedCohomology §G2.1.
+Layer 6 is standalone: no other layer of this roadmap and no later Part uses it.
 
 ## Conventions
 
@@ -62,19 +73,22 @@ Simplicial sets are Mathlib's `SSet.{u}` with `Δ[n]`, `∂Δ[n]`, `Λ[n, i]`; `
   `∂Δ[1] ⊆ Δ[1]` is not.
 - **Weak homotopy equivalences.** `f : X ⟶ Y` is one when precomposition with `f` is a bijection
   `π₀ Fun(Y, Z) ⟶ π₀ Fun(X, Z)` for every Kan complex `Z` (Kerodon, Def. 3.1.7.12; Tau Ceti
-  `SSet.IsWeakHomotopyEquivalence`).
+  `SSet.IsWeakHomotopyEquivalence`, at Tau Ceti `main` after the pinned revision, see the supplier contracts).
   Check: `∂Δ[1] ⟶ Δ[0]` is not one: for `Z = Δ[0] ⊔ Δ[0]` the two sets have two and four elements.
 - **The cylinder.** The functorial cylinder is `X ↦ X ⊗ Δ[1]` with ends Mathlib's `ι₀`, `ι₁`. The comparison
   with Part CylinderModelStructures, written there with `I X`, is through this functor; `∂₁` is `ι₁`.
   Check: the homotopy `Δ[0] ⊗ Δ[1] ⟶ Δ[1]` given by the identity goes from the vertex 0 to the vertex 1.
 - **Homotopy groups.** `π n X x` is Tau Ceti's `SSet.KanComplex.π n X x`. The product `[p] · [q]` is the class
   of the face `d_n` of an `(n + 1)`-simplex whose faces `d_{n−1}`, `d_{n+1}` are `q`, `p` and whose other
-  faces are constant.
-  Check: in the nerve of a group `G`, `g ↦ [g]` is an anti-isomorphism from `G` to `π 1`.
+  faces are constant. For `n = 1` this multiplies paths in the order "first `p`, then `q`", the opposite of
+  Kerodon's convention (Kerodon, Warning 3.2.2.14).
+  Check: in the nerve of a group `G`, the nerve of Mathlib's one-object category `SingleObj G`, in which
+  `f ≫ g = g * f`, `g ↦ [g]` is an anti-isomorphism from `G` to `π 1`.
 - **Fibers.** The fiber of `p : E ⟶ B` over a vertex `b` is Tau Ceti's `SSet.fiber p b`.
 - **Connectivity and truncation.** A Kan complex is `n`-connective, `n ≥ 0`, when it is non-empty and
-  `π m X x` is trivial for `m < n` and all `x`; it is `n`-truncated when `π m X x` is trivial for `m > n`. A
-  simplicial set is `n`-connective when `Ex^∞` of it is. (Kerodon, Def. 3.5.1.1, Def. 3.5.7.1.)
+  `π m X x` is trivial for `m < n` and all `x`; it is `n`-truncated, `n ≥ 0`, when `π m X x` is trivial for
+  `m > n`. A simplicial set is `n`-connective when `Ex^∞` of it is. Negative `n` is treated in §4.1.1 and
+  §5.1.1. (Kerodon, Def. 3.5.1.1, Variant 3.5.1.6; Def. 3.5.7.1 with Prop. 3.5.7.9.)
   Check: `K(A, n)` for `A ≠ 0` is `n`-connective, `n`-truncated and not `(n + 1)`-connective; `∂Δ[2]` is
   1-connective and not 2-connective, although every loop in it is degenerate.
 - **Bisimplicial sets and diagonals.** A bisimplicial set is a simplicial object `X` in simplicial sets;
@@ -85,8 +99,20 @@ Simplicial sets are Mathlib's `SSet.{u}` with `Δ[n]`, `∂Δ[n]`, `Λ[n, i]`; `
   formula `[n] ↦ X_{n,0}` would give the discrete simplicial set on the two vertices. For the external
   product `([k], [l]) ↦ Δ[p]_k × Δ[q]_l` the diagonal is `Δ[p] ⊗ Δ[q]`.
 - **Last-vertex map.** `Ex X` has `n`-simplices the maps `sd Δ[n] ⟶ X`; the comparison `X ⟶ Ex X` is induced
-  by Tau Ceti's `SSet.lastVertex : sd ⟶ 𝟭`.
+  by Tau Ceti's `TauCeti.SSet.lastVertex : sd ⟶ 𝟭`.
   Check: at `Δ[1]` it sends the non-degenerate edge to the zigzag `0 → 1 ← 1`.
+- **Lean names.** `SSet.modelCategoryKanQuillen`, `SSet.exInfty`, `SSet.toExInfty`, `SSet.IsConnective`,
+  `SSet.IsTruncated`, `SSet.postnikovSection` and `SSet.eilenbergMacLane` are the names proposed for targets of
+  this roadmap; they are declared by no library. `Suggested.lean`, in the namespace
+  `TauCetiRoadmap.ModelCategoryTheory.KanQuillen`, gives suggested forms of §1.2.1 and §2.3.2
+  (`exists_modelCategoryKanQuillen`, `rlp_monomorphisms_eq`, `anodyneExtensions_eq`), of the left properness
+  of §1.2.2 (`isWeakHomotopyEquivalence_of_isPushout`), of §2.3.1 (`isWeakHomotopyEquivalence_of_isPullback`),
+  of §3.2.3 (`isWeakHomotopyEquivalence_iff_bijective_mapπ`), of §3.3.2
+  (`isStableUnderFilteredColimits_weakHomotopyEquivalences`), of §3.4.1
+  (`isWeakHomotopyEquivalence_of_isWeaklyContractible_pullback`) and of §6.1.1
+  (`isWeakHomotopyEquivalence_iff_weakEquivalence`). Every other declaration name in code font
+  is Mathlib's or Tau Ceti's, as listed in the supplier contracts, except `kanQuillen_modelCategory`, which is
+  GeneralizedCohomology's.
 
 ## Layer 1: The model structure
 
@@ -95,7 +121,7 @@ Simplicial sets are Mathlib's `SSet.{u}` with `Δ[n]`, `∂Δ[n]`, `Λ[n, i]`; `
 **1.1.1.** Prove: `X ↦ X ⊗ Δ[1]` is an exact cylinder for (monomorphisms, trivial fibrations) on simplicial
 sets. (Cisinski, Ex. 2.4.10.)
 
-*Needs:* Part CylinderModelStructures §1.1.4.
+*Needs:* Part CylinderModelStructures §1.1.4; Tau Ceti `SSet.modelCategoryQuillen.isWeakFactorizationSystem_monomorphisms`.
 
 **1.1.2.** Prove: the class generated by the inclusions of `∂Δ[n] ⊗ Δ[1] ∪ Δ[n] ⊗ {1}` in `Δ[n] ⊗ Δ[1]`,
 `n ≥ 0`, is the class generated by the horn inclusions `Λ[n, k] ⊆ Δ[n]` with `n ≥ 1`, `0 < k ≤ n`; with
@@ -107,7 +133,9 @@ first kind is a composite of pushouts of horns along the filtration of the prism
 **1.1.3.** Prove: `SSet.anodyneExtensions` is a class of right and of left anodyne extensions for the
 cylinder of §1.1.1, and is the smallest class that is both. (Cisinski, Prop. 3.1.2.)
 
-*Needs:* §1.1.2; Mathlib `SSet.anodyneExtensions_pushoutObjObjι`; Part CylinderModelStructures §1.2.3.
+*Needs:* §1.1.2; Mathlib `SSet.anodyneExtensions_pushoutObjObjι`; Part CylinderModelStructures §1.2.3; Tau Ceti
+`SSet.anodyneExtensions_le_monomorphisms`, `SSet.anodyneExtensions_ι₀`,
+`SSet.anodyneExtensions_ι₁`.
 
 ### 1.2 Existence
 
@@ -120,18 +148,24 @@ cofibrations and every fibration is a Kan fibration. (Cisinski, Thm 3.1.8, Def. 
 *Proof route.* The right fibrant objects are the Kan complexes by §1.1.3; homotopy classes of maps into a
 Kan complex `Z` for the cylinder are the elements of `π₀ Fun(−, Z)`.
 
-*Needs:* §1.1.3; Part CylinderModelStructures §2.2.1, §2.2.2.
+*Needs:* §1.1.3; Part CylinderModelStructures §2.2.1, §2.2.2; Tau Ceti `SSet.IsWeakHomotopyEquivalence`,
+`SSet.isWeakHomotopyEquivalence_iff_homotopy`.
 
 **1.2.2.** Prove: the Kan–Quillen model structure is combinatorial with generating cofibrations the boundary
-inclusions, every object is cofibrant, and it is left proper.
+inclusions, every object is cofibrant, and it is left proper. (Proved here from its *Needs:*.)
 
-*Needs:* §1.2.1; Tau Ceti `llp_rlp_I`; Part ModelCategories §3.3.2, §4.1.1.
+*Needs:* §1.2.1; Part CylinderModelStructures §2.2.2; Part ModelCategories §3.3.1, §3.3.2, §4.1.1; Mathlib
+`Presentable/Presheaf.lean`; Tau Ceti `SSet.modelCategoryQuillen.hasSmallObjectArgument_I`,
+`SSet.modelCategoryQuillen.llp_rlp_I`.
 
-**1.2.3.** Prove: a map between Kan complexes is a weak homotopy equivalence exactly when it is a homotopy
-equivalence, and the homotopy category of the Kan–Quillen structure is equivalent to the category of Kan
-complexes and homotopy classes of maps.
+**1.2.3.** Prove: the homotopy category of the Kan–Quillen structure is equivalent to the category of Kan
+complexes and homotopy classes of maps. That a map between Kan complexes is a weak homotopy equivalence
+exactly when it is a homotopy equivalence is Tau Ceti's
+`SSet.isWeakHomotopyEquivalence_iff_exists_homotopy_inverse`. (Cisinski, Prop. 2.4.26, through Part
+CylinderModelStructures §2.2.3.)
 
-*Needs:* §1.2.1; Part CylinderModelStructures §2.2.3.
+*Needs:* §1.2.1; Part CylinderModelStructures §2.2.3; Tau Ceti
+`SSet.isWeakHomotopyEquivalence_iff_exists_homotopy_inverse`.
 
 ### 1.3 Products and components
 
@@ -172,12 +206,10 @@ levelwise weak equivalences are weak equivalences of that structure by §1.4.2, 
 Quillen by Part CylinderModelStructures §2.2.4.
 
 *Needs:* §1.4.2; Part CylinderModelStructures §1.1.4, §1.4.1, §1.4.3, §2.2.1, §2.2.4; Tau Ceti
-`SimplicialObject.diag`.
+`CategoryTheory.SimplicialObject.diag`.
 
 **Checks.**
 
-- §1.2.1 does not yet say that a Kan fibration is a fibration: for a Kan fibration with target not a Kan
-  complex this is §2.3.2.
 - `∂Δ[2] ⟶ Δ[0]` is not a weak homotopy equivalence, while every horn `Λ[n, k] ⟶ Δ[0]` is.
 
 ### Dependencies
@@ -192,11 +224,11 @@ Parts ModelCategories, CylinderModelStructures.
 for the Kan–Quillen structure and `ex` preserves Kan fibrations and Kan complexes. (Cisinski,
 Prop. 3.1.18.)
 
-*Needs:* §1.4.1; Part CylinderModelStructures §3.2.3; Part ModelCategories §2.1.1.
+*Needs:* §1.4.1; Part CylinderModelStructures §2.2.4, §3.2.3; Part ModelCategories §2.1.1.
 
 **2.1.2.** Prove: the last-vertex map `sd X ⟶ X` is a weak homotopy equivalence. (Cisinski, Prop. 3.1.19.)
 
-*Needs:* §1.4.2; Tau Ceti `SSet.lastVertex`.
+*Needs:* §1.4.2; Tau Ceti `TauCeti.SSet.lastVertex`.
 
 **2.1.3.** Define the comparison `ρ : 𝟭 ⟶ ex`, adjoint to the last-vertex map. Prove: `ρ_X` is a monomorphism,
 bijective on vertices, and a weak homotopy equivalence; `ex` preserves and detects weak homotopy
@@ -216,13 +248,13 @@ colimits. (Cisinski, 3.1.22, Prop. 3.1.23, Lemma 3.1.24.)
 *Needs:* §2.1.1; Mathlib `SSet.sdExAdjunction`, `Presentable.lean`.
 
 **2.2.2.** Prove: `exInfty.obj X` is a Kan complex for every `X`. (Cisinski, Lemmas 3.1.25, 3.1.26,
-Thm 3.1.27; Kerodon, Prop. 3.3.6.7.)
+Thm 3.1.27; Kerodon, Prop. 3.3.6.9.)
 
 *Needs:* §2.2.1; Mathlib `SSet.stdSimplex.sdIso`.
 
 **2.2.3.** Prove: `toExInfty.app X` is a monomorphism and a weak homotopy equivalence, hence a trivial
 cofibration; a map `f` is a weak homotopy equivalence exactly when `exInfty.map f` is a homotopy
-equivalence. (Cisinski, 3.1.22; Kerodon, Prop. 3.3.6.9.)
+equivalence. (Cisinski, 3.1.22; Kerodon, Prop. 3.3.6.7.)
 
 *Needs:* §2.1.3, §2.2.2, §1.2.3; Part ModelCategories §3.2.6.
 
@@ -232,9 +264,9 @@ equivalence. (Cisinski, 3.1.22; Kerodon, Prop. 3.3.6.9.)
 equivalence along a Kan fibration is one. (Cisinski, Cor. 3.1.28.)
 
 *Proof route.* Apply `exInfty`, which preserves the pullback and the fibration, to reduce to a pullback of
-Kan complexes along a fibration of §1.2.1, where the dual of Part ModelCategories §3.3.2 applies.
+Kan complexes along a fibration of §1.2.1, where Part ModelCategories §3.3.4 applies.
 
-*Needs:* §2.2.1–§2.2.3, §1.2.1; Part ModelCategories §3.3.2.
+*Needs:* §2.2.1–§2.2.3, §1.2.1; Part ModelCategories §3.3.1, §3.3.4.
 
 **2.3.2.** Prove: a map is a fibration of the Kan–Quillen structure exactly when it is a Kan fibration, and a
 trivial cofibration exactly when it is an anodyne extension. Equivalently: a Kan fibration is a trivial
@@ -246,17 +278,20 @@ equivalence is a trivial fibration; by §2.3.1 and base change to simplices one 
 the inclusion of the fiber over the vertex 0 is a deformation retract, hence anodyne, and the fiber is a
 contractible Kan complex; conclude with the two-out-of-three property of final maps.
 
-*Needs:* §2.3.1; Part CylinderModelStructures §2.1.3, §3.2.2–§3.2.4, §3.3.2; Tau Ceti
-`rlp_monomorphisms_iff_isWeakHomotopyEquivalence`.
+*Needs:* §2.3.1; Part CylinderModelStructures §2.1.3, §3.1.1, §3.2.2–§3.2.4, §3.3.2; Tau Ceti
+`SSet.modelCategoryQuillen.isWeakFactorizationSystem_anodyneExtensions`,
+`SSet.rlp_monomorphisms_iff_isWeakHomotopyEquivalence`, `SSet.anodyneExtensions_iff_isWeakHomotopyEquivalence`.
 
 **2.3.3.** Prove: a Kan fibration is a weak homotopy equivalence exactly when its fibers over all vertices
-are weakly contractible.
+are weakly contractible. (Kerodon, Prop. 3.3.7.6.)
 
-*Needs:* §2.3.1, §2.3.2; Tau Ceti `SSet.fiber`, `SSet.IsWeaklyContractible`.
+*Needs:* §2.3.1, §2.3.2; Tau Ceti `SSet.fiber`, `SSet.IsWeaklyContractible`,
+`SSet.isWeaklyContractible_iff_isWeakHomotopyEquivalence`.
 
 **Checks.**
 
-- `ρ` at `Δ[1]` is not an isomorphism: `Ex Δ[1]` has the non-degenerate edge `0 → 1 ← 1`.
+- `ρ` at `Δ[1]` is not an isomorphism: `Ex Δ[1]` has the non-degenerate loop `0 → 1 ← 0` at the vertex 0,
+  which is not in the image of `ρ` since `Δ[1]` has no non-degenerate loop.
 - `∂Δ[2]` is not a Kan complex and all its loops are degenerate, while `exInfty.obj (∂Δ[2])` has `π 1`
   isomorphic to `ℤ`.
 - Right properness fails for pullbacks along maps that are not fibrations: the pullback of the weak
@@ -271,31 +306,37 @@ Layer 1; Parts ModelCategories, CylinderModelStructures.
 ### 3.1 Abelian groups, change of basepoint, the end of the long exact sequence
 
 **3.1.1.** Prove: for a Kan complex `X`, `π n X x` is abelian for `n ≥ 2`. (Kerodon,
-Props 3.2.3.8–3.2.3.9.)
+Lemmas 3.2.3.8–3.2.3.9.)
 
-*Needs:* Tau Ceti `π.mul_mk_eq_iff`.
+*Needs:* Tau Ceti `SSet.KanComplex.π.group`, `SSet.KanComplex.π.mul_mk_eq_iff`.
 
 **3.1.2.** Construct, for a Kan complex `X` and an edge `e` from `x` to `y`, the change-of-basepoint bijection
 `π n X x ≃ π n X y`, a group isomorphism for `n ≥ 1`, through the trivial fibration `Fun(Δ[1], X) ⟶ X`.
 Prove: it depends only on the class of `e` in the fundamental groupoid, is functorial in `e`, and is natural
-in `X`. (Kerodon, Constr. 3.2.2.17–Prop. 3.2.2.19.)
+in `X`. (Kerodon, Rem. 3.2.2.17, Ex. 3.2.2.18, Warning 3.2.2.19.)
 
-*Needs:* Tau Ceti `rlp_monomorphisms_pre_app`; Mathlib `SSet.FundamentalGroupoid`.
+*Needs:* Tau Ceti `SSet.rlp_monomorphisms_pre_app`, `SSet.KanComplex.π.map`, `SSet.KanComplex.π.mapHom`; Mathlib
+`SSet.FundamentalGroupoid`.
 
 **3.1.3.** Prove: for `x` a vertex of a Kan complex `X`, the automorphism group of `x` in
-`SSet.FundamentalGroupoid X` is anti-isomorphic to `π 1 X x`, naturally. (Kerodon, Prop. 3.2.2.14.)
+`SSet.FundamentalGroupoid X` is anti-isomorphic to `π 1 X x`, naturally. (Kerodon, Warning 3.2.2.14, whose
+product on `π 1` is the opposite of the one of the Conventions.)
+
+*Needs:* Tau Ceti `SSet.KanComplex.π.mul_mk_eq_iff`; Mathlib `SSet.FundamentalGroupoid`.
 
 **3.1.4.** Prove: homotopic maps of Kan complexes induce maps on homotopy groups that agree up to change of
-basepoint; a homotopy equivalence induces bijections on `π₀` and on every `π n` at every vertex.
+basepoint; a homotopy equivalence induces bijections on `π₀` and on every `π n` at every vertex. (Kerodon,
+Rem. 3.2.2.17 for homotopy equivalences; the first clause is proved here from its *Needs:*.)
 
 *Needs:* §3.1.2.
 
 **3.1.5.** Construct, for a Kan fibration `p : E ⟶ B` of Kan complexes and a vertex `e` over `b`, the action of
 `π 1 B b` on `π₀` of the fiber. Prove: two components of the fiber have the same image in `π₀ E` exactly when
 they are in one orbit, and the stabilizer of the component of `e` is the image of `π 1 E e`. (Kerodon,
-Constr. 3.2.5.5, Thm 3.2.6.1.)
+Variant 3.2.5.5, Thm 3.2.6.1.)
 
-*Needs:* Tau Ceti `HomotopySequence.δ`, `map_fiber_ι_eq_one_iff`.
+*Needs:* Tau Ceti `SSet.fiber`, `SSet.KanComplex.HomotopySequence.δ`,
+`SSet.KanComplex.HomotopySequence.map_fiber_ι_eq_one_iff`.
 
 ### 3.2 Whitehead's theorem
 
@@ -304,30 +345,31 @@ Constr. 3.2.5.5, Thm 3.2.6.1.)
 of three and are stable under retracts, and it suffices to test one vertex in each component. (Kerodon,
 Thm 3.2.7.1.)
 
-*Needs:* §3.1.2, §3.1.4.
+*Needs:* §3.1.2, §3.1.4; Tau Ceti `SSet.KanComplex.π`, `SSet.KanComplex.π.map`.
 
 **3.2.2.** Prove: a Kan fibration between Kan complexes is a trivial fibration exactly when it is a
 π-isomorphism. (Kerodon, Prop. 3.2.7.2.)
 
-*Needs:* §3.1.5; Tau Ceti `δ_eq_one_iff`, `map_fiber_ι_eq_one_iff`, `map_eq_one_iff`,
+*Needs:* §3.1.5; Tau Ceti `SSet.KanComplex.HomotopySequence.δ_eq_one_iff`,
+`SSet.KanComplex.HomotopySequence.map_fiber_ι_eq_one_iff`, `SSet.KanComplex.HomotopySequence.map_eq_one_iff`,
 `SSet.rlp_monomorphisms_iff`.
 
 **3.2.3.** Prove Whitehead's theorem: a map of Kan complexes is a weak homotopy equivalence exactly when it
 is a π-isomorphism; a map of simplicial sets is a weak homotopy equivalence exactly when `exInfty` of it is
 a π-isomorphism. (Kerodon, Thm 3.2.7.1; Cisinski, Cor. 3.8.14.)
 
-*Needs:* §3.2.2, §2.2.3; Tau Ceti `isWeakFactorizationSystem_anodyneExtensions`,
-`rlp_monomorphisms_iff_isWeakHomotopyEquivalence`.
+*Needs:* §3.2.2, §2.2.3; Tau Ceti `SSet.modelCategoryQuillen.isWeakFactorizationSystem_anodyneExtensions`,
+`SSet.rlp_monomorphisms_iff_isWeakHomotopyEquivalence`.
 
 ### 3.3 Filtered colimits
 
 **3.3.1.** Prove: `π₀` and the homotopy groups of Kan complexes commute with filtered colimits of Kan
-complexes, and a filtered colimit of Kan complexes is a Kan complex.
+complexes, and a filtered colimit of Kan complexes is a Kan complex. (Kerodon, Rem. 3.1.1.8, Rem. 3.2.2.16.)
 
-*Needs:* Mathlib `SSet/Presentable.lean`.
+*Needs:* Mathlib `SSet/Presentable.lean`; Tau Ceti `SSet.KanComplex.π`, `SSet.KanComplex.π.map`.
 
 **3.3.2.** Prove: weak homotopy equivalences are stable under filtered colimits in the arrow category.
-(Cisinski, proof of Cor. 3.9.8; Kerodon, Prop. 3.2.8.3.)
+(Kerodon, Prop. 3.2.8.3.)
 
 *Needs:* §2.2.1, §3.2.3, §3.3.1.
 
@@ -343,13 +385,14 @@ equivalence contains the simplices and is closed under coproducts, pushouts alon
 sequential colimits of monomorphisms, since pullback along a map of simplicial sets preserves colimits and
 monomorphisms; conclude by the skeletal filtration of `S`.
 
-*Needs:* §1.2.2; Part ModelCategories §3.2.5, §3.2.6; Mathlib `SSet.skeleton`.
+*Needs:* §1.2.2; Part ModelCategories §3.2.5, §3.2.6; Mathlib `SSet.skeleton`; Tau Ceti
+`SSet.IsWeaklyContractible`, `SSet.isWeaklyContractible_iff_isWeakHomotopyEquivalence`.
 
 **3.4.2.** Prove: a natural transformation between functors induces a homotopy between the maps of nerves; a
 functor with an adjoint induces a weak homotopy equivalence of nerves; the nerve of a category with an
 initial or a terminal object is weakly contractible. (Kerodon, Ex. 3.1.5.7, Prop. 3.1.7.9.)
 
-*Needs:* Mathlib `CategoryTheory.nerve`; Tau Ceti `IsWeakHomotopyEquivalence.of_homotopy`.
+*Needs:* Mathlib `CategoryTheory.nerve`; Tau Ceti `SSet.IsWeakHomotopyEquivalence.of_homotopy`.
 
 ### 3.5 Categories of simplices, Theorem A and homotopy colimits
 
@@ -402,7 +445,7 @@ diagrams `J(j, −) · K`, for which the simplicial replacement is the product o
 
 ### Dependencies
 
-Layers 1, 2.
+Layers 1, 2; Parts ModelCategories, CylinderModelStructures.
 
 ## Layer 4: Connectivity
 
@@ -411,7 +454,7 @@ Layers 1, 2.
 **4.1.1.** Define `SSet.IsConnective (n : ℤ) X` as in the Conventions, with every simplicial set
 `n`-connective for `n < 0`. Prove: it is invariant under weak homotopy equivalence, monotone in `n`, stable
 under finite products, and for a Kan complex agrees with the condition on its own homotopy groups.
-(Kerodon, Def. 3.5.1.1, Rem. 3.5.1.2.)
+(Kerodon, Def. 3.5.1.1, Rem. 3.5.1.2, Variant 3.5.1.6.)
 
 *Needs:* §2.2.2, §3.2.3.
 
@@ -422,9 +465,11 @@ equivalence of maps; for composable `f`, `g`: if both are `n`-connective so is `
 `n`-connective and `f` is `(n − 1)`-connective then `g` is `n`-connective; if `f ≫ g` is `n`-connective and
 `g` is `(n + 1)`-connective then `f` is `n`-connective; and a map is a weak homotopy equivalence exactly
 when it is `n`-connective for all `n`. (Kerodon, Def. 3.5.1.13,
-Props 3.5.1.15, 3.5.1.19, 3.5.1.22, 3.5.1.28.)
+Variant 3.5.1.15, Rem. 3.5.1.19, Prop. 3.5.1.22, Cor. 3.5.1.28.)
 
-*Needs:* §4.1.1, §2.3.3; Tau Ceti long exact sequence.
+*Needs:* §4.1.1, §2.3.3; Tau Ceti `SSet.KanComplex.HomotopySequence.δ`,
+`SSet.KanComplex.HomotopySequence.δ_eq_one_iff`, `SSet.KanComplex.HomotopySequence.map_fiber_ι_eq_one_iff`,
+`SSet.KanComplex.HomotopySequence.map_eq_one_iff`.
 
 ### 4.2 The lifting characterization
 
@@ -436,34 +481,35 @@ all vertices are `n`-connective; `p` has the right lifting property against ever
 *Needs:* §4.1.2; Mathlib `SSet.relativeCellComplexOfMono`.
 
 **4.2.2.** Prove: a monomorphism `A ⟶ B` such that every non-degenerate simplex of `B` outside the image of
-`A` has dimension greater than `n` is `n`-connective.
+`A` has dimension greater than `n` is `n`-connective. (Kerodon, Cor. 3.5.2.2.)
 
 *Needs:* §4.2.1.
 
 ### 4.3 Homotopy pushouts
 
-**4.3.1.** Prove: in a homotopy cocartesian square of simplicial sets, if one map is `n`-connective so is the
-parallel one. (Kerodon, Cor. 3.5.2.7.)
+**4.3.1.** Prove: in a homotopy cocartesian square of simplicial sets, if a map out of the initial corner is
+`n`-connective, so is the parallel map into the terminal corner. (Kerodon, Cor. 3.5.2.7.)
 
-*Needs:* §4.2.1, §4.2.2; Part ModelCategories §3.2.3, §3.2.4.
+*Needs:* §4.2.1, §4.2.2; Part ModelCategories §3.2.2–§3.2.4.
 
 ### 4.4 Diagonals of bisimplicial sets and hypercovers
 
 **4.4.1.** Prove: the diagonal functor from bisimplicial sets to simplicial sets preserves colimits and
 monomorphisms, and for a bisimplicial set `X` and `n ≥ 0` the map from the diagonal of the `n`-skeleton of
 `X` in the outer direction to the diagonal of `X` is a monomorphism all of whose new non-degenerate
-simplices have dimension greater than `n`; hence it is `n`-connective.
+simplices have dimension greater than `n`; hence it is `n`-connective. (Proved here from its *Needs:*.)
 
 *Proof route.* The outer skeletal filtration presents `sk_{k−1} X ⟶ sk_k X` as a pushout of the
 pushout-product of the latching map `L_k X ⟶ X_k`, a monomorphism, with `∂Δ[k] ⊆ Δ[k]` in the outer
 direction; its diagonal is the pushout-product in simplicial sets, whose non-degenerate simplices outside
 the source have dimension at least `k`.
 
-*Needs:* §4.2.2; Part ReedyCategories §3.2.1, §4.1.5; Tau Ceti `SimplicialObject.diag`; Mathlib
+*Needs:* §4.2.2; Part ReedyCategories §3.2.1, §4.1.5; Tau Ceti `CategoryTheory.SimplicialObject.diag`; Mathlib
 `SSet.relativeCellComplexOfMono`.
 
 **4.4.2.** Prove: the `n`-skeleton in the outer direction sends maps of bisimplicial sets that are weak
-homotopy equivalences in outer degrees at most `n` to levelwise weak homotopy equivalences.
+homotopy equivalences in outer degrees at most `n` to levelwise weak homotopy equivalences. (Proved here from
+its *Needs:*.)
 
 *Proof route.* Every bisimplicial set is Reedy cofibrant for the Kan–Quillen structure, and the left
 adjoint of restriction to degrees at most `n` is left Quillen for the Reedy structures.
@@ -492,11 +538,16 @@ every `k`, lifting a vertex and extending along `{0} ⊆ Δ[k]`. So for each `k`
 simplicial set at `X_k`. These are the components of the transpose of `U_•`, mapping to the transpose of the
 constant bisimplicial set at `X`; apply §1.4.3 to the transposes.
 
-*Needs:* §1.4.3; Tau Ceti `SimplicialObject.matchingMap`, `SSet.rlp_monomorphisms_iff`.
+*Needs:* §1.4.3; Tau Ceti `CategoryTheory.SimplicialObject.matchingMap`,
+`CategoryTheory.SimplicialObject.IsHypercover`, `SSet.rlp_monomorphisms_iff`.
 
 **Checks.**
 
 - `∂Δ[n] ⊆ Δ[n]` is `(n − 1)`-connective and not `n`-connective; `Δ[n]/∂Δ[n]` is `n`-connective.
+- §4.3.1 does not hold from the terminal corner back: for an acyclic Kan complex `X` with non-trivial `π 1` (the
+  singular complex of the Poincaré homology sphere with an open ball removed), the homotopy pushout of
+  `Δ[0] ⟵ X ⟶ Δ[0]` is simply connected and acyclic, hence weakly contractible. The map from `Δ[0]` to that pushout
+  is `n`-connective for every `n`, while the parallel map `X ⟶ Δ[0]` is 1-connective and not 2-connective.
 - A 0-connective map is one that is surjective on `π₀`: `Δ[0] ⟶ Δ[0] ⊔ Δ[0]` is `(−1)`-connective only.
 - In §4.4.3 the bound is sharp: for `Y_k` the discrete simplicial set on the `k`-simplices of `Δ[n + 1]` and
   `X` its outer `n`-skeleton, the inclusion is an isomorphism in outer degrees at most `n` and its diagonal
@@ -506,17 +557,17 @@ constant bisimplicial set at `X`; apply §1.4.3 to the transposes.
 
 ### Dependencies
 
-Layers 1–3; Part ReedyCategories.
+Layers 1–3; Parts ModelCategories, ReedyCategories.
 
 ## Layer 5: Truncation, Postnikov towers and Eilenberg–MacLane complexes
 
 ### 5.1 Truncation and Postnikov sections
 
-**5.1.1.** Define `SSet.IsTruncated (n : ℤ) X`: for a Kan complex, `π m X x` is trivial for all `m > n` and all
-vertices `x`, with the convention that for `n < 0` this means that `X` is empty or weakly contractible; for
-an arbitrary simplicial set, the condition on `exInfty.obj X`. Prove: invariance under weak homotopy
-equivalence, monotonicity in `n`, stability under products and under passage to fibers of Kan fibrations
-between truncated Kan complexes. (Kerodon, Def. 3.5.7.1, Prop. 3.5.7.9.)
+**5.1.1.** Define `SSet.IsTruncated (n : ℤ) X`: for a Kan complex and `n ≥ 0`, `π m X x` is trivial for all
+`m > n` and all vertices `x`; for `n = −1`, `X` is empty or weakly contractible; for `n ≤ −2`, `X` is weakly
+contractible; for an arbitrary simplicial set, the condition on `exInfty.obj X`. Prove: invariance under weak
+homotopy equivalence, monotonicity in `n`, stability under products and under passage to fibers of Kan
+fibrations between truncated Kan complexes. (Kerodon, Def. 3.5.7.1, Exs 3.5.7.3, 3.5.7.4, Prop. 3.5.7.9.)
 
 *Needs:* §2.2.2, §3.2.3.
 
@@ -528,37 +579,51 @@ inducing isomorphisms on `π m` for `m ≤ n`, and it commutes with products. (M
 
 *Needs:* §5.1.1; Mathlib `SSet.coskAdj`.
 
-**5.1.3.** Prove: every map from a Kan complex `X` to an `n`-truncated Kan complex factors through
-`postnikovSection n X`, uniquely up to homotopy.
+**5.1.3.** Prove: let `X` be a Kan complex, `n ≥ 0` and `q : X ⟶ postnikovSection n X` the map of §5.1.2. For
+every map `g` from `X` to an `n`-truncated Kan complex `Z` there is a map `h : postnikovSection n X ⟶ Z` with
+`q ≫ h` homotopic to `g`, and `h` is unique up to homotopy; equivalently, precomposition with `q` is a
+bijection on homotopy classes of maps to `Z`. (Kerodon, Prop. 3.5.7.30.)
 
-*Needs:* §5.1.2, §4.2.1.
+*Proof route.* Existence: `Z ⟶ postnikovSection n Z` is a Kan fibration between Kan complexes and a
+π-isomorphism, hence a trivial fibration by §3.2.2 with a section `s`; take `h = postnikovSection n g ≫ s`.
+Uniqueness: `postnikovSection n` preserves products and fixes `Δ[1]`, hence preserves homotopies; it sends `q`
+to an isomorphism, and the map `q'` of §5.1.2 for `postnikovSection n X` is an isomorphism. So `q ≫ h ≃ q ≫ h'` gives
+`postnikovSection n h ≃ postnikovSection n h'`, and `h ≃ q' ≫ postnikovSection n h ≫ s` by naturality, since
+the trivial fibration `Z ⟶ postnikovSection n Z` followed by `s` is homotopic to `𝟙 Z`.
+
+*Needs:* §5.1.2, §3.2.1, §3.2.2; Tau Ceti `SSet.exists_homotopy_of_rlp_monomorphisms`.
 
 ### 5.2 The Postnikov tower
 
-**5.2.1.** Prove: the maps `postnikovSection (n + 1) X ⟶ postnikovSection n X` are Kan fibrations, natural in
-`X`, with fibers whose homotopy groups vanish outside degree `n + 1`; and `X` is the limit of the tower.
-(May, §8; Goerss–Jardine, §VI.2.)
+**5.2.1.** Prove: for a Kan complex `X`, the maps `postnikovSection (n + 1) X ⟶ postnikovSection n X` are Kan
+fibrations, natural in `X`, with fibers whose homotopy groups vanish outside degree `n + 1`. For every
+simplicial set `X`, `X` is the limit of the tower. (May, §8; Goerss–Jardine, §VI.2.)
 
-*Needs:* §5.1.2; Tau Ceti long exact sequence.
+*Needs:* §5.1.2; Tau Ceti `SSet.fiber`, `SSet.KanComplex.HomotopySequence.δ`,
+`SSet.KanComplex.HomotopySequence.δ_eq_one_iff`, `SSet.KanComplex.HomotopySequence.map_fiber_ι_eq_one_iff`,
+`SSet.KanComplex.HomotopySequence.map_eq_one_iff`.
 
 **5.2.2.** Prove: for a tower of Kan fibrations of Kan complexes in which the map on `π m` is an isomorphism
 from stage `n + 1` to stage `n` for `m ≤ n`, the limit is a Kan complex and its `π m` maps isomorphically to
 that of stage `n` for `m ≤ n`. (Goerss–Jardine, §VI.2.)
 
-*Needs:* §3.2.2; Tau Ceti long exact sequence.
+*Needs:* §3.2.2; Tau Ceti `SSet.KanComplex.HomotopySequence.δ`,
+`SSet.KanComplex.HomotopySequence.δ_eq_one_iff`, `SSet.KanComplex.HomotopySequence.map_fiber_ι_eq_one_iff`,
+`SSet.KanComplex.HomotopySequence.map_eq_one_iff`.
 
 ### 5.3 Eilenberg–MacLane complexes
 
 **5.3.1.** Define, for an abelian group `A` and `n ≥ 0`, `SSet.eilenbergMacLane A n`, the simplicial set
 underlying the simplicial abelian group corresponding to `A` in degree `n` under Dold–Kan, as a functor of
-`A` with its basepoint; for a group `G`, `K(G, 1)` is the nerve of `G`; for a set `S`, `K(S, 0)` is the
-constant simplicial set. Prove: the nerve of an abelian group `A` is isomorphic to `eilenbergMacLane A 1`.
-(Kerodon, Constr. 2.5.6.9.)
+`A` with its basepoint; for a group `G`, `K(G, 1)` is the nerve of `SingleObj Gᵐᵒᵖ`, so that by the Check of
+the Conventions `g ↦ [g]` is an isomorphism `G ≃* π 1 (K(G, 1))`; for a set `S`, `K(S, 0)` is the constant
+simplicial set. Prove: the nerve of `SingleObj A` for an abelian group `A` is isomorphic to
+`eilenbergMacLane A 1`. (Kerodon, Constr. 2.5.6.9.)
 
 *Needs:* Mathlib `DoldKan.equivalence`; Tau Ceti `SSet.kanComplex_of_group`.
 
 **5.3.2.** Construct an isomorphism `π n (eilenbergMacLane A n) ≃ A`, natural in `A`, and prove that the other
-homotopy groups are trivial. (Kerodon, Constr. 2.5.6.9, Ex. 3.2.2.22.)
+homotopy groups are trivial. (Kerodon, Constr. 2.5.6.9, Exercise 3.2.2.22; proved here from its *Needs:*.)
 
 *Needs:* §5.3.1; Tau Ceti `ChainComplex.doldKanPiAddEquivHomology`.
 
@@ -569,19 +634,21 @@ with coefficients in `A`, and homotopy classes to cohomology classes. (May, §23
 
 **5.3.4.** Prove: an `n`-connective Kan complex with basepoint, `n ≥ 1`, contains the subcomplex of simplices
 whose `(n − 1)`-skeleton is at the basepoint, which is a Kan complex and whose inclusion is a weak homotopy
-equivalence. (May, §8; Kerodon, Props 3.5.2.9–3.5.2.10.)
+equivalence. (May, §8. Kerodon, Prop. 3.5.2.9 with Rem. 3.5.2.10, gives a reduced Kan complex weakly
+equivalent to `X` by another construction, a quotient.)
 
 *Needs:* §4.2.1, §3.2.3.
 
 **5.3.5.** Prove: a pointed Kan complex `X` that is `n`-connective and `n`-truncated, `n ≥ 1`, is homotopy
-equivalent to `K(π n X x, n)` by an equivalence inducing the identity on `π n` through §5.3.2, with the
-nerve of `π 1 X x` for `n = 1`; conversely `K(G, n)` is `n`-connective and `n`-truncated. A Kan complex `X` is
-0-truncated exactly when the map `X ⟶ K(π₀ X, 0)` is a homotopy equivalence. (Kerodon, Prop. 3.5.7.19.)
+equivalent to `K(π n X x, n)` by an equivalence inducing the identity of `π n X x` through the identification
+of `π n (K(π n X x, n))` with `π n X x` of §5.3.2 for `n ≥ 2` and of §5.3.1 for `n = 1`; conversely `K(G, n)`
+is `n`-connective and `n`-truncated. A Kan complex `X` is 0-truncated exactly when the map `X ⟶ K(π₀ X, 0)`
+is a homotopy equivalence. (Kerodon, Cor. 3.5.7.19.)
 
 *Needs:* §5.3.2–§5.3.4, §5.1.3.
 
-**5.3.6.** Prove: the fiber of `postnikovSection (n + 1) X ⟶ postnikovSection n X` over a vertex in the
-component of `x` is homotopy equivalent to `K(π (n + 1) X x, n + 1)`. (May, §8.)
+**5.3.6.** Prove: for a Kan complex `X`, the fiber of `postnikovSection (n + 1) X ⟶ postnikovSection n X` over
+a vertex in the component of the image of `x` is homotopy equivalent to `K(π (n + 1) X x, n + 1)`. (May, §8.)
 
 *Needs:* §5.2.1, §5.3.5.
 
@@ -602,28 +669,70 @@ contractible. (May, §23.)
 
 Layers 1–4.
 
+## Layer 6: Comparison with geometric realization
+
+### 6.1 The realization weak equivalences
+
+**6.1.1.** Prove: a map `f` of simplicial sets satisfies `SSet.IsWeakHomotopyEquivalence f` exactly when its
+geometric realization is a weak homotopy equivalence, that is, exactly when `f` is a weak equivalence for Tau
+Ceti's scoped `SSet.modelCategoryQuillen.instCategoryWithWeakEquivalences`. Hence
+`SSet.modelCategoryKanQuillen` and GeneralizedCohomology §G2.1's `kanQuillen_modelCategory` have the same
+weak equivalences, and are the same model structure. (Kerodon, Cor. 3.6.4.3.)
+
+*Proof route.* That a weak homotopy equivalence realizes to a weak homotopy equivalence is Tau Ceti's
+`SSet.modelCategoryQuillen.weakEquivalence_of_isWeakHomotopyEquivalence`. For the converse, the model
+structure of §1.2.1 and `kanQuillen_modelCategory` both have the monomorphisms as cofibrations and the Kan
+complexes as fibrant objects (the fibrations of `kanQuillen_modelCategory` are the Kan fibrations), so Part
+ModelCategories §2.3.2 shows that they have the same weak equivalences.
+
+*Needs:* §1.2.1; Part ModelCategories §2.3.2; GeneralizedCohomology §G2.1 (`kanQuillen_modelCategory`); Tau
+Ceti `SSet.modelCategoryQuillen.instCategoryWithWeakEquivalences`,
+`SSet.modelCategoryQuillen.weakEquivalence_of_isWeakHomotopyEquivalence`.
+
+**Checks.**
+
+- `∂Δ[1] ⟶ Δ[0]` is in neither class: its realization has two path components, and the Check of the
+  Conventions shows that it is not a weak homotopy equivalence.
+- `Δ[1] ⟶ Δ[0]` is in both classes, although `Δ[1]` is not a Kan complex: it is a homotopy equivalence, and
+  its realization is the contraction of an interval.
+
+### Dependencies
+
+Layer 1; Part ModelCategories; GeneralizedCohomology §G2.1.
+
 ## Downstream consumers
 
-Part MonoidalModelCategories uses §1.2.1, §1.2.2, §1.3.1, §1.3.2, §1.4.3, §2.3.1, §2.3.2 and §3.3.2. Parts
-EnrichedHomotopyTheory and BousfieldLocalization use the same statements through it.
-GeneralizedCohomology (G2, item 1) uses §1.2.1 and §2.3.2.
+Part MonoidalModelCategories uses §1.2.1, §1.2.2, §1.3.2, §1.4.3, §2.3.2 and §3.3.2. Part
+EnrichedHomotopyTheory uses §1.3.2, §1.4.3 and §2.3.2. Part BousfieldLocalization uses §1.2.1, §1.2.2 and §2.3.2, and
+§5.1.2 in a Check.
 
 ## Scope and ownership
 
-- **Weak equivalences.** The weak equivalences are Tau Ceti's `SSet.IsWeakHomotopyEquivalence`. The model
-  structure is a term of `ModelCategory SSet`, not an instance. No statement of this roadmap involves
-  geometric realization: the equivalence of `SSet.IsWeakHomotopyEquivalence` with the realization weak
-  equivalences of `TauCeti/AlgebraicTopology/SimplicialSet/WeakEquivalence.lean` is owned by
-  GeneralizedCohomology (G2, item 1), which takes the model structure from this roadmap.
+- **Weak equivalences.** The weak equivalences are Tau Ceti's `SSet.IsWeakHomotopyEquivalence`, defined by
+  maps into Kan complexes. The model structure is a term of `ModelCategory SSet`, not an instance, and no
+  statement of this roadmap outside Layer 6 involves geometric realization.
+- **GeneralizedCohomology §G2.1.** GeneralizedCohomology §G2.1 plans `kanQuillen_modelCategory`, a model
+  structure on `SSet` with the same cofibrations (the monomorphisms) and fibrations (the Kan fibrations), whose
+  weak equivalences are the maps whose geometric realization is a weak homotopy equivalence (Tau Ceti's scoped
+  `SSet.modelCategoryQuillen.instCategoryWithWeakEquivalences`), built by Quillen's topological route with
+  realization ⊣ Sing as a Quillen equivalence; EtaleHomotopyTypes, RationalHomotopyModels and
+  StableHomotopyKTheory take their Kan–Quillen structure from there. This roadmap builds the structure
+  combinatorially, as an instance of Part CylinderModelStructures, for `SSet.IsWeakHomotopyEquivalence`,
+  together with its properness, its fibrations and the homotopy theory of Layers 3–5. This roadmap owns the
+  comparison of the two classes of weak equivalences, and so of the two structures (§6.1.1); it uses
+  `kanQuillen_modelCategory` there and nowhere else.
 - **Already in the library, cited and not planned.** Mathlib: Kan complexes and Kan fibrations, anodyne
   extensions with the pushout-product theorem, the subdivision adjunction, `π₀`, the fundamental groupoid,
-  skeleta and the cell structure of monomorphisms, coskeleta, the Dold–Kan correspondence. Tau Ceti: the two
-  weak factorization systems with functorial factorizations; the homotopy groups of a Kan complex with
-  their group structure; the long exact sequence of a Kan fibration with its connecting homomorphism; weak
-  homotopy equivalences with two out of three and their characterization between Kan complexes; anodyne
-  extensions are weak homotopy equivalences; the identification of trivial fibrations and of anodyne
-  extensions among Kan fibrations and monomorphisms *with Kan target*; the last-vertex map; fibers; simplicial
-  groups are Kan; the homotopy groups of a simplicial abelian group.
+  skeleta and the cell structure of monomorphisms, coskeleta, nerves, the Dold–Kan correspondence. Tau Ceti at
+  the pinned revision `2fd255d`: weakly contractible simplicial sets; trivial fibrations as Kan fibrations
+  with a shrinking; the homotopy groups of a Kan complex with their group structure; simplicial groups are
+  Kan; the homotopy groups of the Dold–Kan simplicial module; diagonals, matching maps and hypercovers of
+  simplicial objects; the realization weak equivalences as a scoped class of weak equivalences. Tau Ceti
+  `main` after the pinned revision: the two weak factorization systems; weak homotopy equivalences and their
+  characterization between Kan complexes; the identification of trivial fibrations and of anodyne extensions
+  among Kan fibrations and monomorphisms *with Kan target*; the long exact sequence of a Kan fibration with its
+  connecting map; fibers; the last-vertex map; weak homotopy equivalences realize to weak homotopy
+  equivalences. The supplier contracts list the declarations.
 - **Not here.** The simplicial monoidal structure of the model category (Part MonoidalModelCategories §5.1);
   model structures on other presheaf categories; left and right fibrations.
 
@@ -638,45 +747,55 @@ GeneralizedCohomology (G2, item 1) uses §1.2.1 and §2.3.2.
 - `Subdivision.lean`: `SSet.sd`, `SSet.ex`, `SSet.sdExAdjunction`, `SSet.stdSimplex.sdIso`.
 - `PiZero.lean`: `SSet.π₀`. `FundamentalGroupoid/`: `SSet.FundamentalGroupoid`. `Homotopy.lean`:
   `SSet.Homotopy`. `Skeleton.lean`: `SSet.skeleton`, `SSet.relativeCellComplexOfMono`. `Degenerate.lean`:
-  the uniqueness of the non-degenerate representative of a simplex. `Coskeletal.lean`: `SSet.cosk`,
+  the uniqueness of the non-degenerate representative of a simplex. `Basic.lean`: `SSet.cosk`,
   `SSet.coskAdj`. `Monomorphisms.lean`: stability of monomorphisms under colimits. `Presentable.lean`.
 - `AlgebraicTopology/DoldKan/`: `CategoryTheory.Abelian.DoldKan.equivalence`.
 - `CategoryTheory/Presentable/Presheaf.lean`: `SSet` is locally presentable.
+- `AlgebraicTopology/SimplicialSet/Nerve.lean`: `CategoryTheory.nerve`. `CategoryTheory/SingleObj.lean`:
+  `CategoryTheory.SingleObj`.
 
 ### From Tau Ceti
 
-- `SimplicialSet/Factorization.lean`: `SSet.modelCategoryQuillen.hasSmallObjectArgument_I`, `llp_rlp_I`,
-  `isWeakFactorizationSystem_monomorphisms`, `isWeakFactorizationSystem_anodyneExtensions`,
-  `SSet.anodyneExtensions_le_monomorphisms`.
-- `SimplicialSet/WeakHomotopyEquivalence.lean`: `SSet.IsWeakHomotopyEquivalence`,
-  `isWeakHomotopyEquivalence_iff_homotopy`, `IsWeakHomotopyEquivalence.of_precomp`, `of_postcomp`,
-  `of_homotopy`, `isWeakHomotopyEquivalence_iff_exists_homotopy_inverse`,
-  `isWeaklyContractible_iff_isWeakHomotopyEquivalence`. `WeaklyContractible.lean`:
-  `SSet.IsWeaklyContractible`.
-- `SimplicialSet/AnodyneExtensions/WeakHomotopyEquivalence.lean`:
-  `SSet.anodyneExtensions.isWeakHomotopyEquivalence`, `SSet.rlp_monomorphisms_pre_app`.
-  `AnodyneExtensions/Cylinder.lean`: `SSet.anodyneExtensions_ι₀`, `SSet.anodyneExtensions_ι₁`.
-- `SimplicialSet/WeakHomotopyEquivalence/TrivialFibration.lean`:
-  `SSet.isWeakHomotopyEquivalence_of_rlp_monomorphisms`,
-  `SSet.rlp_monomorphisms_iff_isWeakHomotopyEquivalence` (Kan fibrations with Kan target),
-  `SSet.anodyneExtensions_iff_isWeakHomotopyEquivalence` (monomorphisms with Kan target).
-- `SimplicialSet/TrivialFibration.lean`: `SSet.rlp_monomorphisms_iff`,
-  `SSet.bijective_mapπ₀_of_rlp_monomorphisms`.
-- `SimplicialSet/KanComplex/HomotopyGroup.lean`: `SSet.KanComplex.π`, `π.map`, `π.mapHom`, `π.zeroEquiv`,
-  `π.mul_mk_eq_iff`, the group structure in positive degrees. `KanComplex/HomotopySequence.lean`:
-  `HomotopySequence.δ`, `δHom`, `δ_eq_one_iff`, `map_fiber_ι_eq_one_iff`, `map_eq_one_iff`.
-- `SimplicialSet/Fiber.lean`: `SSet.fiber`. `SimplicialSet/Subdivision.lean`: `SSet.lastVertex`.
-- `SimplicialSet/KanComplex/SimplicialGroup/`: `SSet.kanComplex_of_group`. `DoldKan/HomotopyGroups.lean`:
+At the pinned revision `2fd255d`, under `TauCeti/AlgebraicTopology/`:
+
+- `SimplicialSet/WeaklyContractible.lean`: `SSet.IsWeaklyContractible`.
+- `SimplicialSet/WeakEquivalence.lean`: the scoped instance
+  `SSet.modelCategoryQuillen.instCategoryWithWeakEquivalences` (realization weak equivalences).
+- `SimplicialSet/TrivialFibration.lean`: `SSet.rlp_monomorphisms_iff`, `SSet.exists_homotopy_of_rlp_monomorphisms`.
+- `SimplicialSet/KanComplex/HomotopyGroup.lean`: `SSet.KanComplex.π`, `SSet.KanComplex.π.map`,
+  `SSet.KanComplex.π.mapHom`, `SSet.KanComplex.π.mul_mk_eq_iff`, the group structure `SSet.KanComplex.π.group`.
+- `SimplicialSet/KanComplex/SimplicialGroup.lean`: `SSet.kanComplex_of_group`. `DoldKan/HomotopyGroups.lean`:
   `ChainComplex.doldKanPiAddEquivHomology`.
-- `SimplicialObject/Bisimplicial.lean`: `CategoryTheory.SimplicialObject.diag`.
-  `SimplicialObject/Matching.lean`: `CategoryTheory.SimplicialObject.matchingMap`.
-  `SimplicialObject/Hypercover.lean`: `CategoryTheory.SimplicialObject.IsHypercover`.
+- `SimplicialObject/Bisimplicial.lean`: `CategoryTheory.SimplicialObject.diag`. `SimplicialObject/Matching.lean`:
+  `CategoryTheory.SimplicialObject.matchingMap`. `SimplicialObject/Hypercover.lean`:
+  `CategoryTheory.SimplicialObject.IsHypercover`.
+
+At Tau Ceti `main` after the pinned revision `2fd255d`, under `TauCeti/AlgebraicTopology/SimplicialSet/`:
+
+- `Factorization.lean`: `SSet.modelCategoryQuillen.hasSmallObjectArgument_I`,
+  `SSet.modelCategoryQuillen.llp_rlp_I`, `SSet.modelCategoryQuillen.isWeakFactorizationSystem_monomorphisms`,
+  `SSet.modelCategoryQuillen.isWeakFactorizationSystem_anodyneExtensions`,
+  `SSet.anodyneExtensions_le_monomorphisms`.
+- `WeakHomotopyEquivalence.lean`: `SSet.IsWeakHomotopyEquivalence`, `SSet.isWeakHomotopyEquivalence_iff_homotopy`,
+  `SSet.IsWeakHomotopyEquivalence.of_homotopy`, `SSet.isWeakHomotopyEquivalence_iff_exists_homotopy_inverse`,
+  `SSet.isWeaklyContractible_iff_isWeakHomotopyEquivalence`.
+- `AnodyneExtensions/WeakHomotopyEquivalence.lean`: `SSet.rlp_monomorphisms_pre_app`.
+  `AnodyneExtensions/Cylinder.lean`: `SSet.anodyneExtensions_ι₀`, `SSet.anodyneExtensions_ι₁`.
+- `WeakHomotopyEquivalence/TrivialFibration.lean`: `SSet.rlp_monomorphisms_iff_isWeakHomotopyEquivalence` (Kan
+  fibrations with Kan target), `SSet.anodyneExtensions_iff_isWeakHomotopyEquivalence` (monomorphisms with Kan
+  target). `WeakHomotopyEquivalence/Realization.lean`:
+  `SSet.modelCategoryQuillen.weakEquivalence_of_isWeakHomotopyEquivalence`.
+- `KanComplex/HomotopySequence.lean`: `SSet.KanComplex.HomotopySequence.δ`,
+  `SSet.KanComplex.HomotopySequence.δ_eq_one_iff`, `SSet.KanComplex.HomotopySequence.map_fiber_ι_eq_one_iff`,
+  `SSet.KanComplex.HomotopySequence.map_eq_one_iff`.
+- `Fiber.lean`: `SSet.fiber`. `Subdivision.lean`: `TauCeti.SSet.lastVertex`.
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part ModelCategories
 
-§2.1.1 (Quillen adjunctions), §2.2.1 (Quillen equivalences), §3.1.4 (homotopy colimits), §3.2.2–§3.2.6
-(homotopy cocartesian squares, gluing lemma, sequential colimits), §3.3.1, §3.3.2 (properness), §4.1.1
-(combinatorial model categories), §6.1.3, §6.2.2 (projective structures, homotopy colimits).
+§2.1.1 (Quillen adjunctions), §2.3.2 (uniqueness of a model structure), §3.1.4
+(homotopy colimits), §3.2.2–§3.2.6 (homotopy cocartesian squares, gluing lemma, sequential colimits), §3.3.1,
+§3.3.2, §3.3.4 (properness), §4.1.1 (combinatorial model categories), §6.1.3, §6.2.2 (projective structures,
+homotopy colimits).
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part ReedyCategories
 
@@ -685,9 +804,14 @@ GeneralizedCohomology (G2, item 1) uses §1.2.1 and §2.3.2.
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part CylinderModelStructures
 
-§1.1.3, §1.1.4 (presheaf categories), §1.2.3 (smallest anodyne class), §1.4.1, §1.4.3, §1.4.4
-(Eilenberg–Zilber categories), §2.1.3, §2.1.4, §2.2.1–§2.2.4 (the
-model structure), §3.1.1, §3.2.2–§3.2.4 (slices and final maps), §3.3.2.
+§1.1.4 (presheaf categories), §1.2.3 (smallest anodyne class), §1.4.1, §1.4.3, §1.4.4 (Eilenberg–Zilber
+categories), §2.1.3, §2.2.1–§2.2.4 (the model structure), §3.1.1, §3.2.2–§3.2.4 (slices and final maps),
+§3.3.2.
+
+### From GeneralizedCohomology
+
+§G2.1: `kanQuillen_modelCategory`, the model structure on `SSet` with cofibrations the monomorphisms,
+fibrations the Kan fibrations and weak equivalences the realization weak equivalences (§6.1.1).
 
 ## References
 
@@ -696,12 +820,16 @@ model structure), §3.1.1, §3.2.2–§3.2.4 (slices and final maps), §3.3.2.
   [author's PDF](https://cisinski.app.uni-regensburg.de/CatLR.pdf). Ex. 2.4.10; §3.1: Prop. 3.1.2,
   Lemma 3.1.3, Cor. 3.1.4, Thm 3.1.8, Def. 3.1.9, Cor. 3.1.10, Props 3.1.13, 3.1.14, Thm 3.1.16,
   Props 3.1.18, 3.1.19, Lemma 3.1.20, Prop. 3.1.21, 3.1.22, Prop. 3.1.23, Lemmas 3.1.24–3.1.26, Thm 3.1.27,
-  Cor. 3.1.28, Thm 3.1.29, Prop. 3.1.31; Cor. 3.8.14; proof of Cor. 3.9.8.
+  Cor. 3.1.28, Thm 3.1.29, Prop. 3.1.31; Prop. 2.4.26; Cor. 3.8.14.
 - **Kerodon.** Jacob Lurie, *Kerodon*, an online resource for homotopy-coherent mathematics,
-  [kerodon.net](https://kerodon.net). Def. 3.1.7.12; Ex. 3.1.5.7, Prop. 3.1.7.9; §3.2 (homotopy groups,
-  Thm 3.2.6.1, Thm 3.2.7.1, Prop. 3.2.7.2, Prop. 3.2.8.3); §3.3 (Props 3.3.6.7, 3.3.6.9, 3.3.7.6,
-  Cor. 3.3.7.7); §3.4 (Prop. 3.4.2.16, Cor. 3.4.2.17); §3.5 (Def. 3.5.1.1, Def. 3.5.1.13, Prop. 3.5.2.1,
-  Cor. 3.5.2.7, Def. 3.5.7.1, Prop. 3.5.7.19); Constr. 2.5.6.9. Cited by locator.
+  [kerodon.net](https://kerodon.net). Constr. 2.5.6.9; Rem. 3.1.1.8, Ex. 3.1.5.7, Prop. 3.1.7.9,
+  Def. 3.1.7.12; §3.2 (Warning 3.2.2.14, Rems 3.2.2.16, 3.2.2.17, Ex. 3.2.2.18, Warning 3.2.2.19,
+  Exercise 3.2.2.22, Lemmas 3.2.3.8, 3.2.3.9, Variant 3.2.5.5, Thm 3.2.6.1, Thm 3.2.7.1, Prop. 3.2.7.2,
+  Prop. 3.2.8.3); §3.3 (Props 3.3.6.7, 3.3.6.9, 3.3.7.6, Cor. 3.3.7.7); §3.4 (Prop. 3.4.2.16,
+  Cor. 3.4.2.17); §3.5 (Def. 3.5.1.1, Rem. 3.5.1.2, Variant 3.5.1.6, Def. 3.5.1.13, Variant 3.5.1.15,
+  Rem. 3.5.1.19, Prop. 3.5.1.22, Cor. 3.5.1.28, Prop. 3.5.2.1, Cors 3.5.2.2, 3.5.2.7, Prop. 3.5.2.9,
+  Rem. 3.5.2.10, Def. 3.5.7.1, Exs 3.5.7.3, 3.5.7.4, Prop. 3.5.7.9, Cor. 3.5.7.19, Prop. 3.5.7.30);
+  §3.6 (Cor. 3.6.4.3).
 - **Quillen.** Daniel Quillen, *Higher algebraic K-theory I*, Lecture Notes in Math. 341, Springer, 1973.
   Theorem A; cited by locator only.
 - **Bousfield–Kan.** A. K. Bousfield and D. M. Kan, *Homotopy Limits, Completions and Localizations*,
