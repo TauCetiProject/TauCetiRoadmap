@@ -860,7 +860,7 @@ or the posterior 3.5.
   law `Beta(a i, ∑ j ≠ i, a j)`); `map_euclideanFiberSum_dirichletMeasure`
   (`Dirichlet/Aggregation.lean`).
 - `categoricalMeasure`, `categoricalMeasure_singleton`, `measurable_categoricalMeasure`
-  (`TauCeti/Probability/Distributions/Categorical.lean`).
+  (`TauCeti/Probability/Distributions/Categorical/Basic.lean`).
 - `multinomialMeasure_real_singleton`, `isProbabilityMeasure_multinomialMeasure`
   (`TauCeti/Probability/Distributions/Multinomial/Basic.lean`) and `measurable_multinomialMeasure`
   (`Multinomial/Measurability.lean`).
