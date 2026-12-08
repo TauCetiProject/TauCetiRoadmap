@@ -962,12 +962,14 @@ nonnegative-label instance, and `NFoam^prog` its progressive sub-2-category (Foa
   times the differential of EquivariantGlNLinkHomology §2.2; rescaling the terms by these units
   then gives the isomorphism of complexes.
 - **Convention.** The theorem is stated in the normalization of EquivariantGlNLinkHomology §2.2
-  (Ehrig–Tubbenhauer–Wedrich's, invariant under first Reidemeister moves), with no homological
+  (Ehrig–Tubbenhauer–Wedrich's, with the sign of their quantum shift `x` in (3-2) corrected as
+  there, invariant under first Reidemeister moves), with no homological
   shift. In the fork-compatible normalization of EquivariantGlNLinkHomology §3.3, the one to use
   for fork slides and framed applications, the positive crossing complex for `(aᵢ, aᵢ₊₁)` is
   `Φ_m(Θᵢ⁻¹1_a)` with the term `s` moved to cochain degree `s − min(aᵢ, aᵢ₊₁)`, and the negative one
   is `Φ_m(Θᵢ1_a)` with the term `s` moved to `min(aᵢ, aᵢ₊₁) − s`; the quantum shifts are converted
-  by the factor `q^(±μ(N − μ − 1))`, `μ = min(aᵢ, aᵢ₊₁)`, of that section. These are the
+  by the factor of that section, `q^(−μ(N − μ + 1))` for the positive crossing and
+  `q^(μ(N − μ + 1))` for the negative one, `μ = min(aᵢ, aᵢ₊₁)`. These are the
   cochain degrees of Queffelec–Rose's shifted complexes (4.1)–(4.2) and, for the labels `(1, 1)`,
   of the Rouquier complexes of Liu–Mazel-Gee–Reutter–Stroppel–Wedrich, Definition 2.2.3:
   `F(σᵢ⁻¹)` for the positive crossing and `F(σᵢ)` for the negative one.
