@@ -7,16 +7,26 @@ builds the algebraic structures, their representation categories and gauge
 transformations, then develops quasitriangular quasi-Hopf algebras and their
 braided representations. Twisted function algebras and finite-group doubles
 provide concrete examples of how group cohomology changes associativity.
+For finite `G` and normalized `ω∈Z³(G,k×)`, construct a double of
+dimension `|G|²` with `Rep_fd(D^ω(G))≃Z(Vec_G^ω)` as braided
+categories. A normalized twist `J` gives a monoidal equivalence
+`Rep(Hᴶ)≃Rep(H)` that is the identity on underlying modules.
 
 HopfBraidingAndDoubles supplies the ordinary R-matrix convention;
 PivotalSpherical supplies the pointed categories of graded vector spaces.
 TensorFibreFunctorsAndReconstruction consumes the algebraic theory to
-reconstruct finite categories with quasi-fibre functors, and supplies the
-reconstruction used for twisted doubles. InductionRestriction supplies
+reconstruct finite categories with quasi-fibre functors. Its later
+reconstruction comparison consumes the explicit twisted double here. InductionRestriction supplies
 projective representations and twisted group algebras, which are compared
 with these constructions rather than redefined. Layers 0–1 give
 quasi-bialgebras, antipodes and modules; Layer 2 gives gauge transformations;
 Layers 3–4 give braidings and finite-group examples.
+
+**Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
+and authorized publication. The original roadmap draft was developed with
+**sol 6.1**, using **the textbooks and papers cited in References** as
+mathematical sources. Drafting and the author-side source/interface repairs
+were AI-assisted; this attribution does not claim independent expert review.
 
 ## Conventions
 
@@ -93,10 +103,18 @@ basis-independent and satisfy the duality identities with the module
 associator. With bijective `S`, construct the other dual, naturality,
 and the comparison after a change of quasi-antipode. Prove that a
 finite-dimensional quasi-bialgebra with a quasi-antipode has bijective
-`S` by the finite-category duality argument; supply its actual
-finite-category assumptions. *Needs:* 0.2, 1.1 and
-FiniteTensorAndExactModuleCategories Layer 0. Source: [EGNO]
-§5.13, Remark 5.13.3 and the finite duality results of §4.2.
+`S`. Own the required one-sided-rigidity theorem here: a finite linear
+abelian ring category with simple unit and left duals has right duals
+([EGNO] Proposition 4.2.10 over an algebraically closed field). Apply it
+to the finite module category, then use the right-dual module identities
+to prove antipode bijectivity. Over an arbitrary field use algebraic
+closure, finite-dimensional scalar extension of the quasi-antipode data,
+and descent of the nonzero determinant of `S`. This proof does not use
+finite-tensor FP theory before rigidity has been established. *Needs:* 0.2, 1.1 and
+FiniteTensorAndExactModuleCategories §0.1 for finite algebra models;
+the one-sided-rigidity input and base-change proof are owned here. Source: [EGNO]
+§5.13, Remark 5.13.3 and Proposition 4.2.10. The one-sided-rigidity
+lemma and its base-change/descent refinement are targets of this section.
 
 ## Layer 2: twisting and gauge equivalence
 
@@ -126,6 +144,10 @@ equivalence with 2.1. State gauge equivalence explicitly as
 `J₂=Δ(t)J₁(t⁻¹⊗t⁻¹)` for a counit-normalized unit `t`.
 The classification of fibre functors obtained from these twists
 is consumed from NonsymmetricTannakaReconstruction, not repeated.
+For finite-dimensional H, the coherent fibre-functor classification
+is transported through the finite-dual comparison of 2.3 from
+NonsymmetricTannakaReconstruction §4.2. It is a conclusion of 2.3,
+not a prerequisite of the algebraic 2.2 cocycle criterion.
 *Needs:* 2.1. Source: [EGNO] §5.14.
 
 ### 2.3 Convolution cocycles versus tensor twists
@@ -153,8 +175,12 @@ Define a quasi-R-matrix as a unit `R∈H⊗H` satisfying
 
 `(Δ⊗id)R=Φ₃₁₂R₁₃Φ₁₃₂⁻¹R₂₃Φ₁₂₃`.
 
-Use [Kassel] Proposition XV.2.2's tensor-permutation convention for
-the subscripts, with explicit permutation maps in the API. Prove
+For `Φ=Σ a⊗b⊗c`, the subscript records the destination of each
+original leg: `Φ₂₃₁=Σ c⊗a⊗b` and `Φ₃₁₂=Σ b⊗c⊗a`;
+`Φ₂₁₃=Σ b⊗a⊗c` and `Φ₁₃₂=Σ a⊗c⊗b`. Express these with
+explicit permutation maps and derive the displayed identities from
+the module associator and `c=τ∘R`. Compare with [Kassel]
+Proposition XV.2.2, equations (2.1)–(2.3), pp. 371–372. Prove
 `τ∘R` is a braiding on the representation category with its `Φ`
 associator. Recover `R` from the regular module as in the ordinary
 case; on finite modules this recovery requires finite-dimensional `H`.
@@ -190,26 +216,29 @@ cochains. Source: [EGNO] Example 5.13.6 with its corrected `α`.
 
 ### 4.2 The twisted finite-group double
 
-Compose the centre forgetful functor of `Vec_G^ω` with its
-underlying graded-vector-space quasi-fibre functor, and use
-TensorFibreFunctorsAndReconstruction to construct `D^ω(G)`.
-Recover its quasi-R-matrix from the centre braiding. Give its
-explicit function/group crossed presentation and compare the
-cocycle, associator and antipode formulas with the reconstructed
-model. Prove `dim D^ω(G)=|G|²` and a braided equivalence
-`Rep_fd(D^ω(G)) ≃ Z(Vec_G^ω)`. Compare `ω=1` with
-HopfBraidingAndDoubles' ordinary group double. This statement
-does not require treating `kG` as the quasi-Hopf algebra of
-`Vec_G^ω`. *Needs:* 3.1, 4.1, finite centre and quasi reconstruction.
-Use [GM] §2 with N=1 for explicit crossed-product coordinates. Its
-associator is the inverse of its cocycle parameter, so substitute ω⁻¹
-to match 4.1. Its quasi-antipode normalization has α=1 and
-β=Σ_g ω(g,g⁻¹,g)⁻¹p_g; compare to the normalization of 4.1
-by the unit t=Σ_g ω(g,g⁻¹,g)⁻¹p_g using 1.1, including conjugation
-of S. For centre braidings apply the explicit half-braiding inversion
-and R₂₁⁻¹ comparison of HopfBraidingAndDoubles; do not identify
-coordinate R-matrices before this comparison.
-Source: [DPR], [GM] §2; [EGNO] Example 8.5.4 with its corrections.
+Construct `D^ω(G)` directly as the function/group cocycle crossed
+presentation of [GM] §2 with `N=1`. Prove the multiplication, coproduct,
+associator and quasi-antipode identities from the scalar 3-cocycle, and
+`dim D^ω(G)=|G|²`. Give its modules as graded vector spaces with
+cocycle-conjugation action, and prove the half-braiding dictionary directly
+on homogeneous vectors as in [Majid] §2, Proposition 3.2 and Proposition
+3.3. This proves `Rep_fd(D^ω(G)) ≃ Z(Vec_G^ω)` without assuming a
+finite-centre reconstruction theorem. Recover and compare the quasi-R
+structure from these explicit maps, with the half-braiding inversion and
+`R₂₁⁻¹` adapter of HopfBraidingAndDoubles.
+
+[GM]'s associator is the inverse of its cocycle parameter; substitute
+`ω⁻¹` throughout its formulas to match 4.1. After this substitution its
+normalization is `α=1`, `β=Σ_g ω(g,g⁻¹,g)⁻¹p_g`. Compare with 4.1
+by `t=Σ_g ω(g,g⁻¹,g)⁻¹p_g`, including conjugation of `S`.
+[Majid]'s right-action/opposite-group presentation must be transported
+explicitly; matching the symbol `D^ω` is not a convention proof.
+The later reconstructed-model comparison is owned by the fibre roadmap,
+not used here. Compare `ω=1` with the ordinary group double.
+*Needs:* 3.1, 4.1, HopfBraidingAndDoubles §§1.2, 3.1–3.2 and
+normalized group cochains. Source: [GM] §2; [Majid] Propositions 3.2–3.3.
+[EGNO] Example 8.5.4 treats only the untwisted double and is not a proof
+of this twisted centre comparison.
 
 ## Worked examples
 
@@ -218,14 +247,18 @@ Source: [DPR], [GM] §2; [EGNO] Example 8.5.4 with its corrections.
 - A nontrivial scalar group 2-cocycle yields an associative twisted
   group algebra, but the grouplike coproduct on its basis is not
   multiplicative in general.
-- The two cocycle sectors tensor by `(α,β) ↦ αβ`. Fixed-`α`
+- The two cocycle sectors tensor by `(σ,τ) ↦ στ`. Fixed-`σ`
   projective representations are not automatically a tensor category.
 - For `G=C₂` in characteristic different from two, the scalar
   3-cocycle with `ω(g,g,g)=-1` yields a nontrivial associator and
   corrected quasi-antipode scalar `α_g=-1`. A coherent ordinary
   fibre functor exists only if that 3-class is trivial.
+- Over ℂ let `ζ=exp(2πi/3)` and on `C₃` use
+  `ω(a,b,c)=ζ^(a floor((b+c)/3))`, with representatives 0,1,2.
+  Then `ω(1,2,1)=ζ` and the coefficient `α₁=ζ⁻¹`; this
+  distinguishes the corrected inverse from the uninverted coefficient.
 - At `Φ=1` and an ordinary Hopf twist, the construction agrees
-  with the ordinary antipode and R-matrix formulas of Layer 2.
+  with the ordinary antipode and R-matrix formulas of 2.1–2.2 and the braided twist of 3.2.
 
 ## Scope and ownership
 
@@ -277,12 +310,6 @@ convolution cocycles. Its ordinary Hopf reconstruction is not
 restated here; quasi-fibre functors and quasi-Hopf algebras are
 distinct structures supplied to TensorFibreFunctorsAndReconstruction.
 
-### From TensorFibreFunctorsAndReconstruction and TensorMoritaAndCentres
-
-Quasi-fibre reconstruction supplies the finite quasi-Hopf model
-of the centre in 4.2; the finite centre supplier proves its
-finiteness and exact forgetful functor. Neither supplier uses
-the twisted double to establish reconstruction or finiteness.
 
 ## References
 
@@ -296,3 +323,7 @@ the twisted double to establish reconstruction or finiteness.
 - [GM] C. Goff, G. Mason, *Generalized Twisted Quantum Doubles and
   the McKay Correspondence*, arXiv:0912.0300, §2 with N=1 for the
   explicit multiplication, coproduct, associator and quasi-antipode.
+
+- [Majid] S. Majid, *Quantum double for quasi-Hopf algebras*,
+  arXiv:q-alg/9701002, §2 and Propositions 3.2–3.3. The finite-group
+  proof in Proposition 3.3 is direct, unlike general reconstruction.
