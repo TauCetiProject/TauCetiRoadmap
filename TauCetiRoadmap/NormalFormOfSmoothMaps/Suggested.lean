@@ -1,4 +1,6 @@
 import Mathlib
+import TauCeti.Analysis.Fredholm.NormalForm
+import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.LocallyFlat.Basic
 
 /-!
@@ -15,7 +17,10 @@ the submodule). Charts in normal-form statements are Mathlib `PartialDiffeomorph
 to its model vector space, centred at the base point. Manifolds have boundaryless models over `ℝ`
 or `ℂ` with complete model spaces; maps are `C^n` with `1 ≤ n` on an open set containing the base
 point, as in Tau Ceti's immersion theorem `ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv`.
-Every definition has a real body and every theorem is `sorry`.
+
+Every definition has a real body; only proofs of propositions are left as `sorry`. Theorems are
+`sorry` except for a few that follow in one line from the definitions or from other statements
+of this file, which are proved in place.
 -/
 
 noncomputable section
@@ -39,12 +44,43 @@ def _root_.ContinuousLinearMap.HasGeneralizedInverse {R : Type*} [Semiring R] {E
 section Linear
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-  {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {E F G : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {T : E →L[𝕜] F}
 
 /-- 1.1 A generalized inverse can be chosen reflexive: `S T S = S` as well. -/
 theorem _root_.ContinuousLinearMap.HasGeneralizedInverse.exists_reflexive
     (hT : T.HasGeneralizedInverse) : ∃ S : F →L[𝕜] E, T ∘L S ∘L T = T ∧ S ∘L T ∘L S = S := sorry
+
+/-- 1.1 The zero map has a generalized inverse. -/
+theorem hasGeneralizedInverse_zero : (0 : E →L[𝕜] F).HasGeneralizedInverse := ⟨0, by simp⟩
+
+/-- 1.1 A continuous left inverse is a generalized inverse. -/
+theorem _root_.ContinuousLinearMap.HasLeftInverse.hasGeneralizedInverse
+    (h : T.HasLeftInverse) : T.HasGeneralizedInverse := sorry
+
+/-- 1.1 A continuous right inverse is a generalized inverse. -/
+theorem _root_.ContinuousLinearMap.HasRightInverse.hasGeneralizedInverse
+    (h : T.HasRightInverse) : T.HasGeneralizedInverse := sorry
+
+/-- 1.1 An isomorphism has a generalized inverse, its inverse. -/
+theorem _root_.ContinuousLinearMap.IsInvertible.hasGeneralizedInverse
+    (h : T.IsInvertible) : T.HasGeneralizedInverse := sorry
+
+/-- 1.1 Composing on the left with an equivalence does not change whether a generalized inverse
+exists. -/
+theorem hasGeneralizedInverse_equiv_comp_iff (e : F ≃L[𝕜] G) :
+    ((e : F →L[𝕜] G) ∘L T).HasGeneralizedInverse ↔ T.HasGeneralizedInverse := sorry
+
+/-- 1.1 Composing on the right with an equivalence does not change whether a generalized inverse
+exists. -/
+theorem hasGeneralizedInverse_comp_equiv_iff (e : G ≃L[𝕜] E) :
+    (T ∘L (e : G →L[𝕜] E)).HasGeneralizedInverse ↔ T.HasGeneralizedInverse := sorry
+
+/-- 1.1 Generalized inverses of the factors give one of the product map. -/
+theorem _root_.ContinuousLinearMap.HasGeneralizedInverse.prodMap {G' : Type*}
+    [NormedAddCommGroup G'] [NormedSpace 𝕜 G'] {T' : G →L[𝕜] G'} (hT : T.HasGeneralizedInverse)
+    (hT' : T'.HasGeneralizedInverse) : (T.prodMap T').HasGeneralizedInverse := sorry
 
 /-- 1.2 A generalized inverse exists exactly for strict maps with complemented kernel and
 range. -/
@@ -64,13 +100,23 @@ theorem hasGeneralizedInverse_and_injective_iff :
 theorem hasGeneralizedInverse_and_surjective_iff :
     T.HasGeneralizedInverse ∧ Surjective T ↔ T.HasRightInverse := sorry
 
-/-- 1.3 The core of a map with a generalized inverse: `T` restricted to a topological complement
-of its kernel is an isomorphism onto its range. -/
-def coreEquiv (hT : T.HasGeneralizedInverse) {C : Submodule 𝕜 E} (hC : T.ker.IsTopCompl C) :
-    C ≃L[𝕜] T.range := sorry
+/-- 1.2 A bijective map with a generalized inverse is an isomorphism, and conversely. -/
+theorem hasGeneralizedInverse_and_bijective_iff :
+    T.HasGeneralizedInverse ∧ Bijective T ↔ T.IsInvertible := sorry
 
+/-- 1.3 The core of a map with a generalized inverse: `T` restricted to a topological complement
+`C` of its kernel is an isomorphism onto its range. The inverse is `y ↦ pr_C (S y)` for the
+chosen generalized inverse `S`. -/
+def coreEquiv (hT : T.HasGeneralizedInverse) {C : Submodule 𝕜 E} (hC : T.ker.IsTopCompl C) :
+    C ≃L[𝕜] T.range :=
+  ContinuousLinearEquiv.equivOfInverse
+    ((T ∘L C.subtypeL).codRestrict T.range fun c ↦ ⟨c, rfl⟩)
+    (C.projectionOntoL T.ker hC.symm ∘L Classical.choose hT ∘L T.range.subtypeL)
+    (fun c ↦ sorry) (fun y ↦ sorry)
+
+/-- 1.3 The core isomorphism is `T` on the complement. -/
 theorem coe_coreEquiv_apply (hT : T.HasGeneralizedInverse) {C : Submodule 𝕜 E}
-    (hC : T.ker.IsTopCompl C) (c : C) : (coreEquiv hT hC c : F) = T c := sorry
+    (hC : T.ker.IsTopCompl C) (c : C) : (coreEquiv hT hC c : F) = T c := rfl
 
 /-- 1.3 The reflexive generalized inverse with range `C` and kernel `Q`. -/
 def generalizedInverse (hT : T.HasGeneralizedInverse) {C : Submodule 𝕜 E} {Q : Submodule 𝕜 F}
@@ -88,10 +134,17 @@ theorem generalizedInverse_spec (hT : T.HasGeneralizedInverse) {C : Submodule �
       generalizedInverse hT hC hQ ∘L T = C.projectionL T.ker hC.symm ∧
       T ∘L generalizedInverse hT hC hQ = T.range.projectionL Q hQ.symm := sorry
 
-/-- 1.3 Every reflexive generalized inverse arises this way: its range is a topological
-complement of the kernel and its kernel a topological complement of the range. -/
+/-- 1.3 The range of a reflexive generalized inverse is a topological complement of the kernel,
+and its kernel a topological complement of the range. -/
 theorem isTopCompl_of_reflexive {S : F →L[𝕜] E} (h₁ : T ∘L S ∘L T = T)
     (h₂ : S ∘L T ∘L S = S) : T.ker.IsTopCompl S.range ∧ S.ker.IsTopCompl T.range := sorry
+
+/-- 1.3 Every reflexive generalized inverse is the `generalizedInverse` of its own range and
+kernel. -/
+theorem eq_generalizedInverse_of_reflexive {S : F →L[𝕜] E} (h₁ : T ∘L S ∘L T = T)
+    (h₂ : S ∘L T ∘L S = S) :
+    S = generalizedInverse ⟨S, h₁⟩ (isTopCompl_of_reflexive h₁ h₂).1
+      (isTopCompl_of_reflexive h₁ h₂).2 := sorry
 
 /-- 1.4 An operator with a Fredholm package has a generalized inverse, over any field. -/
 theorem _root_.ContinuousLinearMap.FredholmPackage.hasGeneralizedInverse
@@ -99,7 +152,8 @@ theorem _root_.ContinuousLinearMap.FredholmPackage.hasGeneralizedInverse
   ⟨pkg.decDom.X₁.subtypeL ∘L (pkg.equiv.symm : pkg.decCodom.X₁ →L[𝕜] pkg.decDom.X₁) ∘L
     pkg.decCodom.proj, sorry⟩
 
-/-- 1.4 Fredholm operators have a generalized inverse. -/
+/-- 1.4 Fredholm operators have a generalized inverse. `CompleteSpace 𝕜` is the hypothesis of
+Mathlib's `IsFredholm.closedComplemented_range`. -/
 theorem _root_.ContinuousLinearMap.IsFredholm.hasGeneralizedInverse [CompleteSpace 𝕜]
     (hT : T.IsFredholm) : T.HasGeneralizedInverse := sorry
 
@@ -113,6 +167,16 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 /-- 1.4 Operators of finite rank have a generalized inverse. -/
 theorem hasGeneralizedInverse_of_finiteDimensional_range (T : E →L[𝕜] F)
     [FiniteDimensional 𝕜 T.range] : T.HasGeneralizedInverse := sorry
+
+/-- 1.4 Operators with finite-dimensional source have a generalized inverse. -/
+theorem hasGeneralizedInverse_of_finiteDimensional_domain [FiniteDimensional 𝕜 E]
+    (T : E →L[𝕜] F) : T.HasGeneralizedInverse :=
+  hasGeneralizedInverse_of_finiteDimensional_range T
+
+/-- 1.4 Operators with finite-dimensional target have a generalized inverse. -/
+theorem hasGeneralizedInverse_of_finiteDimensional_codomain [FiniteDimensional 𝕜 F]
+    (T : E →L[𝕜] F) : T.HasGeneralizedInverse :=
+  hasGeneralizedInverse_of_finiteDimensional_range T
 
 /-- 1.4 Between Hilbert spaces, having a generalized inverse is closedness of the range. -/
 theorem hasGeneralizedInverse_iff_isClosed_range {E F : Type*}
@@ -159,8 +223,23 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 instance : CoeFun (AbstractNormalForm 𝕜 E F n) (fun _ ↦ E → F) :=
   ⟨fun A x ↦ A.linear x + A.singular x⟩
 
+/-- 2.1 A normal form sends `0` to `0`. -/
+theorem apply_zero (A : AbstractNormalForm 𝕜 E F n) : A 0 = 0 := sorry
+
 /-- 2.1 The derivative of a normal form at `0` is its linear part. -/
 theorem hasFDerivAt_zero (A : AbstractNormalForm 𝕜 E F n) : HasFDerivAt A A.linear 0 := sorry
+
+/-- 2.1 A normal form is `C^n` on its source. -/
+theorem contDiffOn (A : AbstractNormalForm 𝕜 E F n) : ContDiffOn 𝕜 n A A.source := sorry
+
+/-- 2.1 The range component of `A x` is `linear x`. -/
+theorem projectionL_range_apply (A : AbstractNormalForm 𝕜 E F n) {x : E} (hx : x ∈ A.source) :
+    A.linear.range.projectionL A.cokernel A.isTopCompl_cokernel_range.symm (A x) =
+      A.linear x := sorry
+
+/-- 2.1 `A x` lies in the range of the linear part exactly when the singular part vanishes. -/
+theorem apply_mem_range_iff (A : AbstractNormalForm 𝕜 E F n) {x : E} (hx : x ∈ A.source) :
+    A x ∈ A.linear.range ↔ A.singular x = 0 := sorry
 
 /-- 2.1 The zero set of a normal form is the zero set of the singular part on the kernel. -/
 theorem apply_eq_zero_iff (A : AbstractNormalForm 𝕜 E F n) {x : E} (hx : x ∈ A.source) :
@@ -168,7 +247,8 @@ theorem apply_eq_zero_iff (A : AbstractNormalForm 𝕜 E F n) {x : E} (hx : x �
 
 /-- 2.1 With trivial cokernel the singular part vanishes. -/
 theorem singular_eq_zero_of_cokernel_eq_bot (A : AbstractNormalForm 𝕜 E F n)
-    (h : A.cokernel = ⊥) {x : E} (hx : x ∈ A.source) : A.singular x = 0 := sorry
+    (h : A.cokernel = ⊥) {x : E} (hx : x ∈ A.source) : A.singular x = 0 := by
+  simpa [h] using A.singular_mem_cokernel x hx
 
 /-- 2.1 With trivial kernel the singular part vanishes. -/
 theorem singular_eq_zero_of_ker_eq_bot (A : AbstractNormalForm 𝕜 E F n)
@@ -179,10 +259,13 @@ theorem hasGeneralizedInverse_linear [CompleteSpace E] [CompleteSpace F]
     (A : AbstractNormalForm 𝕜 E F n) : A.linear.HasGeneralizedInverse := sorry
 
 /-- 2.1 For an injective linear part, the isomorphism `E × cokernel ≃ F`,
-`(u, q) ↦ linear u + q`. -/
+`(u, q) ↦ linear u + q`, a continuous linear bijection between Banach spaces. -/
 def immersionEquiv [CompleteSpace E] [CompleteSpace F] (A : AbstractNormalForm 𝕜 E F n)
-    (h : A.linear.ker = ⊥) : (E × A.cokernel) ≃L[𝕜] F := sorry
+    (h : A.linear.ker = ⊥) : (E × A.cokernel) ≃L[𝕜] F :=
+  haveI : CompleteSpace A.cokernel := A.isTopCompl_cokernel_range.isClosed.completeSpace_coe
+  ContinuousLinearEquiv.ofBijective (A.linear.coprod A.cokernel.subtypeL) sorry sorry
 
+/-- 2.1 `immersionEquiv` is `(u, q) ↦ linear u + q`. -/
 theorem immersionEquiv_apply [CompleteSpace E] [CompleteSpace F]
     (A : AbstractNormalForm 𝕜 E F n) (h : A.linear.ker = ⊥) (u : E) (q : A.cokernel) :
     A.immersionEquiv h (u, q) = A.linear u + q := sorry
@@ -194,10 +277,14 @@ theorem eqOn_immersionEquiv [CompleteSpace E] [CompleteSpace F]
     (A : AbstractNormalForm 𝕜 E F n) (h : A.linear.ker = ⊥) :
     EqOn A (A.immersionEquiv h ∘ fun u ↦ (u, 0)) A.source := sorry
 
-/-- 2.1 For a trivial cokernel, the isomorphism `E ≃ F × ker`, `u ↦ (linear u, pr_ker u)`. -/
+/-- 2.1 For a trivial cokernel, the isomorphism `E ≃ F × ker`, `u ↦ (linear u, pr_ker u)`, a
+continuous linear bijection between Banach spaces. -/
 def submersionEquiv [CompleteSpace E] [CompleteSpace F] (A : AbstractNormalForm 𝕜 E F n)
-    (h : A.cokernel = ⊥) : E ≃L[𝕜] (F × A.linear.ker) := sorry
+    (h : A.cokernel = ⊥) : E ≃L[𝕜] (F × A.linear.ker) :=
+  ContinuousLinearEquiv.ofBijective
+    (A.linear.prod (A.linear.ker.projectionOntoL A.coimage A.isTopCompl_ker_coimage)) sorry sorry
 
+/-- 2.1 `submersionEquiv` is `u ↦ (linear u, pr_ker u)`. -/
 theorem submersionEquiv_apply [CompleteSpace E] [CompleteSpace F]
     (A : AbstractNormalForm 𝕜 E F n) (h : A.cokernel = ⊥) (u : E) :
     A.submersionEquiv h u =
@@ -252,6 +339,13 @@ theorem projectionL_range_apply_lyapunovSchmidtChart_symm {f : E → F} {a : E}
     T.range.projectionL Q hQ.symm (f ((lyapunovSchmidtChart hf hT hC hQ).symm y) - f a) =
       T y := sorry
 
+/-- 2.2 The kernel component of the inverse chart is that of its argument, shifted by `a`. -/
+theorem projectionL_ker_lyapunovSchmidtChart_symm {f : E → F} {a : E}
+    (hf : HasStrictFDerivAt f T a) (hT : T.HasGeneralizedInverse) (hC : T.ker.IsTopCompl C)
+    (hQ : Q.IsTopCompl T.range) {y : E} (hy : y ∈ (lyapunovSchmidtChart hf hT hC hQ).target) :
+    T.ker.projectionL C hC ((lyapunovSchmidtChart hf hT hC hQ).symm y - a) =
+      T.ker.projectionL C hC y := sorry
+
 /-- 2.2 The inverse Lyapunov–Schmidt chart is `C^n` at every point of its target over which `f`
 is `C^n`, over any field and for every `n`. -/
 theorem contDiffAt_lyapunovSchmidtChart_symm {f : E → F} {a : E} {n : ℕ∞ω}
@@ -259,6 +353,26 @@ theorem contDiffAt_lyapunovSchmidtChart_symm {f : E → F} {a : E} {n : ℕ∞ω
     (hQ : Q.IsTopCompl T.range) {y : E} (hy : y ∈ (lyapunovSchmidtChart hf hT hC hQ).target)
     (hcont : ContDiffAt 𝕜 n f ((lyapunovSchmidtChart hf hT hC hQ).symm y)) :
     ContDiffAt 𝕜 n (lyapunovSchmidtChart hf hT hC hQ).symm y := sorry
+
+/-- 2.2 The inverse Lyapunov–Schmidt chart is `C^n` on its target when `f` is `C^n` on the
+source. -/
+theorem contDiffOn_lyapunovSchmidtChart_symm {f : E → F} {a : E} {n : ℕ∞ω}
+    (hf : HasStrictFDerivAt f T a) (hT : T.HasGeneralizedInverse) (hC : T.ker.IsTopCompl C)
+    (hQ : Q.IsTopCompl T.range)
+    (hcont : ContDiffOn 𝕜 n f (lyapunovSchmidtChart hf hT hC hQ).source) :
+    ContDiffOn 𝕜 n (lyapunovSchmidtChart hf hT hC hQ).symm
+      (lyapunovSchmidtChart hf hT hC hQ).target := sorry
+
+/-- 2.4 Tau Ceti's Fredholm normal-form coordinates are the Lyapunov–Schmidt map for the
+package's complements, followed by the affine isomorphism `y ↦ (pr_range (f a + T y), pr_ker y)`
+onto `decCodom.X₁ × decDom.X₀`. -/
+theorem _root_.ContinuousLinearMap.FredholmPackage.normalFormMap_eq
+    (pkg : ContinuousLinearMap.FredholmPackage T) (hC : T.ker.IsTopCompl pkg.decDom.X₁)
+    (hQ : pkg.decCodom.X₀.IsTopCompl T.range) (f : E → F) (a x : E) :
+    pkg.normalFormMap f a x =
+      (pkg.decCodom.proj (f a + T (lyapunovSchmidtMap f a pkg.hasGeneralizedInverse hC hQ x)),
+        pkg.decDom.X₀.projectionOntoL pkg.decDom.X₁ pkg.decDom.isTopCompl.symm
+          (lyapunovSchmidtMap f a pkg.hasGeneralizedInverse hC hQ x)) := sorry
 
 end OneSided
 
@@ -289,6 +403,18 @@ theorem exists_normalForm {f : E → F} {U : Set E} {a : E} (hf : ContDiffOn �
 theorem _root_.ContDiffOn.isSubmersionAt_of_hasRightInverse {f : E → F} {s : Set E} {x : E}
     (hf : ContDiffOn 𝕜 n f s) (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n)
     (hdf : (fderiv 𝕜 f x).HasRightInverse) : IsSubmersionAt 𝓘(𝕜, E) 𝓘(𝕜, F) n f x := sorry
+
+/-- 4.2 On Banach spaces, a `C^n` map is a submersion at `x` exactly when its derivative is a
+split surjection. -/
+theorem _root_.ContDiffOn.isSubmersionAt_iff_hasRightInverse {f : E → F} {s : Set E} {x : E}
+    (hf : ContDiffOn 𝕜 n f s) (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) :
+    IsSubmersionAt 𝓘(𝕜, E) 𝓘(𝕜, F) n f x ↔ (fderiv 𝕜 f x).HasRightInverse := sorry
+
+/-- 4.2 With finite-dimensional target, a `C^n` map is a submersion at `x` exactly when its
+derivative is surjective. -/
+theorem _root_.ContDiffOn.isSubmersionAt_iff_surjective_fderiv [FiniteDimensional 𝕜 F]
+    {f : E → F} {s : Set E} {x : E} (hf : ContDiffOn 𝕜 n f s) (hs : IsOpen s) (hx : x ∈ s)
+    (hn : 1 ≤ n) : IsSubmersionAt 𝓘(𝕜, E) 𝓘(𝕜, F) n f x ↔ Surjective (fderiv 𝕜 f x) := sorry
 
 end Banach
 
@@ -328,6 +454,33 @@ def HasNormalFormAt (f : M → N) (x : M) : Prop := Nonempty (NormalFormAt I J n
 variable [I.Boundaryless] [J.Boundaryless] [IsManifold I n M] [IsManifold J n N]
   {f : M → N} {s : Set M} {x : M}
 
+/-- 3.1 On a boundaryless model, a `C^n` partial diffeomorphism from `M` to the model vector
+space is the extension of a chart of the maximal atlas, namely `I.symm ∘ e`. -/
+theorem _root_.PartialDiffeomorph.exists_maximalAtlas_extend_eq
+    (e : PartialDiffeomorph I 𝓘(𝕜, E) M E n) :
+    ∃ φ ∈ IsManifold.maximalAtlas I n M, φ.extend I = e.toPartialEquiv := sorry
+
+/-- 3.1 Conversely, a chart of the maximal atlas, translated so that `x` goes to `0`, is a `C^n`
+partial diffeomorphism from its source to the model vector space. -/
+def _root_.OpenPartialHomeomorph.centredPartialDiffeomorph (e : OpenPartialHomeomorph M H)
+    (he : e ∈ IsManifold.maximalAtlas I n M) (x : M) : PartialDiffeomorph I 𝓘(𝕜, E) M E n where
+  toPartialEquiv :=
+    (e.extend I).trans (Homeomorph.addRight (-(e.extend I x))).toEquiv.toPartialEquiv
+  open_source := sorry
+  open_target := sorry
+  contMDiffOn_toFun := sorry
+  contMDiffOn_invFun := sorry
+
+/-- 3.1 The centred chart has the source of the chart. -/
+theorem _root_.OpenPartialHomeomorph.centredPartialDiffeomorph_source
+    (e : OpenPartialHomeomorph M H) (he : e ∈ IsManifold.maximalAtlas I n M) (x : M) :
+    (e.centredPartialDiffeomorph he x).source = e.source := sorry
+
+/-- 3.1 The centred chart is `y ↦ e.extend I y - e.extend I x`. -/
+theorem _root_.OpenPartialHomeomorph.centredPartialDiffeomorph_apply
+    (e : OpenPartialHomeomorph M H) (he : e ∈ IsManifold.maximalAtlas I n M) (x y : M) :
+    e.centredPartialDiffeomorph he x y = e.extend I y - e.extend I x := sorry
+
 /-- 3.1 Normal-form charts come from charts of the maximal atlases in which `f` is written as
 the normal form. This is the input of Mathlib's chart-based constructors such as
 `IsImmersionAtOfComplement.mk_of_charts`. -/
@@ -337,21 +490,62 @@ theorem NormalFormAt.exists_maximalAtlas_eqOn (h : NormalFormAt I J n f x) :
       x ∈ φ.source ∧ MapsTo f φ.source ψ.source ∧
       EqOn ((ψ.extend J) ∘ f ∘ (φ.extend I).symm) h.normalForm (φ.extend I).target := sorry
 
+/-- 3.1 At every point of the source chart, the chart derivatives conjugate the derivative of
+`f` to the derivative of the normal form. -/
+theorem NormalFormAt.mfderiv_eq (h : NormalFormAt I J n f x) (hn : 1 ≤ n) {y : M}
+    (hy : y ∈ h.domChart.source) :
+    mfderiv J 𝓘(𝕜, E') h.codChart (f y) ∘L mfderiv I J f y =
+      fderiv 𝕜 h.normalForm (h.domChart y) ∘L mfderiv I 𝓘(𝕜, E) h.domChart y := sorry
+
 /-- 3.1 The derivative of a map with normal-form charts has a generalized inverse: it is
 conjugate to the linear part by the derivatives of the charts. -/
 theorem NormalFormAt.hasGeneralizedInverse_mfderiv (h : NormalFormAt I J n f x) (hn : 1 ≤ n) :
     (mfderiv I J f x).HasGeneralizedInverse := sorry
 
+/-- 3.1 Shrinking the source chart of normal-form charts to an open neighbourhood of `x`. -/
+def NormalFormAt.restr (h : NormalFormAt I J n f x) (U : Set M) (hU : IsOpen U) (hxU : x ∈ U) :
+    NormalFormAt I J n f x where
+  domChart := h.domChart.restrOpen U hU
+  codChart := h.codChart
+  mem_domChart_source := sorry
+  mapsTo := sorry
+  domChart_apply := sorry
+  codChart_apply := h.codChart_apply
+  normalForm := h.normalForm
+  target_subset_source := sorry
+  eqOn := sorry
+
+/-- 3.1 Normal-form charts of `f` give normal-form charts of a map that agrees with `f` near `x`,
+after shrinking the source chart to the interior of the set where the two maps agree. -/
+def NormalFormAt.congr {g : M → N} (h : NormalFormAt I J n f x) (hfg : f =ᶠ[𝓝 x] g) :
+    NormalFormAt I J n g x where
+  domChart := h.domChart.restrOpen (interior {y | f y = g y}) isOpen_interior
+  codChart := h.codChart
+  mem_domChart_source := sorry
+  mapsTo := sorry
+  domChart_apply := sorry
+  codChart_apply := sorry
+  normalForm := h.normalForm
+  target_subset_source := sorry
+  eqOn := sorry
+
+omit [CompleteSpace E] [CompleteSpace E'] [I.Boundaryless] [J.Boundaryless] [IsManifold I n M]
+  [IsManifold J n N] in
+/-- 3.1 Maps that agree near `x` have normal-form charts at `x` together. -/
+theorem hasNormalFormAt_congr {g : M → N} (hfg : f =ᶠ[𝓝 x] g) :
+    HasNormalFormAt I J n f x ↔ HasNormalFormAt I J n g x :=
+  ⟨fun ⟨h⟩ ↦ ⟨h.congr hfg⟩, fun ⟨h⟩ ↦ ⟨h.congr hfg.symm⟩⟩
+
 /-- 3.2 **The normal form theorem** (Diez–Rudolph, Theorem 3.5): a `C^n` map between Banach
 manifolds can be brought into normal form at `x` exactly when its derivative at `x` has a
 generalized inverse. -/
-theorem ContMDiffOn.hasNormalFormAt_iff (hf : ContMDiffOn I J n f s) (hs : IsOpen s)
+theorem _root_.ContMDiffOn.hasNormalFormAt_iff (hf : ContMDiffOn I J n f s) (hs : IsOpen s)
     (hx : x ∈ s) (hn : 1 ≤ n) :
     HasNormalFormAt I J n f x ↔ (mfderiv I J f x).HasGeneralizedInverse := sorry
 
 /-- 3.2 The refined form: the linear part is the derivative of `f` itself, and its coimage and
 cokernel are any prescribed topological complements of the kernel and range of the derivative. -/
-theorem ContMDiffOn.exists_normalFormAt (hf : ContMDiffOn I J n f s) (hs : IsOpen s)
+theorem _root_.ContMDiffOn.exists_normalFormAt (hf : ContMDiffOn I J n f s) (hs : IsOpen s)
     (hx : x ∈ s) (hn : 1 ≤ n) (hT : (mfderiv I J f x).HasGeneralizedInverse)
     {C : Submodule 𝕜 E} {Q : Submodule 𝕜 E'} (hC : (mfderiv I J f x).ker.IsTopCompl C)
     (hQ : Q.IsTopCompl (mfderiv I J f x).range) :
@@ -363,7 +557,7 @@ theorem ContMDiffOn.exists_normalFormAt (hf : ContMDiffOn I J n f s) (hs : IsOpe
 
 /-- 3.3 Every `C^n` map with finite-dimensional source or target model has a normal form at
 every point of its domain. -/
-theorem ContMDiffOn.hasNormalFormAt_of_finiteDimensional
+theorem _root_.ContMDiffOn.hasNormalFormAt_of_finiteDimensional
     (hf : ContMDiffOn I J n f s) (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n)
     (hfin : FiniteDimensional 𝕜 E ∨ FiniteDimensional 𝕜 E') : HasNormalFormAt I J n f x :=
   sorry
@@ -372,15 +566,16 @@ theorem ContMDiffOn.hasNormalFormAt_of_finiteDimensional
 
 /-- 4.1 The complement of an immersion is a topological complement of the range of the
 derivative, up to isomorphism. -/
-theorem ContMDiffOn.isImmersionAtOfComplement_iff (hf : ContMDiffOn I J n f s) (hs : IsOpen s)
-    (hx : x ∈ s) (hn : 1 ≤ n) {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] :
+theorem _root_.ContMDiffOn.isImmersionAtOfComplement_iff (hf : ContMDiffOn I J n f s)
+    (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace 𝕜 F] :
     IsImmersionAtOfComplement F I J n f x ↔
       (mfderiv I J f x).HasLeftInverse ∧
         ∃ Q : Submodule 𝕜 E', Q.IsTopCompl (mfderiv I J f x).range ∧ Nonempty (F ≃L[𝕜] Q) :=
   sorry
 
 /-- 4.1 The global complement form of the immersion theorem. -/
-theorem ContMDiff.isImmersionOfComplement_iff (hf : ContMDiff I J n f) (hn : 1 ≤ n)
+theorem _root_.ContMDiff.isImmersionOfComplement_iff (hf : ContMDiff I J n f) (hn : 1 ≤ n)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] :
     IsImmersionOfComplement F I J n f ↔
       ∀ x, (mfderiv I J f x).HasLeftInverse ∧
@@ -388,17 +583,17 @@ theorem ContMDiff.isImmersionOfComplement_iff (hf : ContMDiff I J n f) (hn : 1 �
   sorry
 
 /-- 4.2 **The submersion theorem** for Banach manifolds. -/
-theorem ContMDiffOn.isSubmersionAt_of_hasRightInverse_mfderiv (hf : ContMDiffOn I J n f s)
+theorem _root_.ContMDiffOn.isSubmersionAt_of_hasRightInverse_mfderiv (hf : ContMDiffOn I J n f s)
     (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) (hdf : (mfderiv I J f x).HasRightInverse) :
     IsSubmersionAt I J n f x := sorry
 
 /-- 4.2 With Tau Ceti's `Manifold.IsSubmersionAt.hasRightInverse_mfderiv`, the converse. -/
-theorem ContMDiffOn.isSubmersionAt_iff_hasRightInverse_mfderiv (hf : ContMDiffOn I J n f s)
-    (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) :
+theorem _root_.ContMDiffOn.isSubmersionAt_iff_hasRightInverse_mfderiv
+    (hf : ContMDiffOn I J n f s) (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) :
     IsSubmersionAt I J n f x ↔ (mfderiv I J f x).HasRightInverse := sorry
 
 /-- 4.2 The complement of a submersion is the kernel of the derivative, up to isomorphism. -/
-theorem ContMDiffOn.isSubmersionAtOfComplement_iff (hf : ContMDiffOn I J n f s)
+theorem _root_.ContMDiffOn.isSubmersionAtOfComplement_iff (hf : ContMDiffOn I J n f s)
     (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] :
     IsSubmersionAtOfComplement F I J n f x ↔
@@ -406,7 +601,7 @@ theorem ContMDiffOn.isSubmersionAtOfComplement_iff (hf : ContMDiffOn I J n f s)
 
 /-- 4.2 The global complement form: `f` is a submersion with complement `F` exactly when every
 derivative is a split surjection with kernel isomorphic to `F`. -/
-theorem ContMDiff.isSubmersionOfComplement_iff (hf : ContMDiff I J n f) (hn : 1 ≤ n)
+theorem _root_.ContMDiff.isSubmersionOfComplement_iff (hf : ContMDiff I J n f) (hn : 1 ≤ n)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] :
     IsSubmersionOfComplement F I J n f ↔
       ∀ x, (mfderiv I J f x).HasRightInverse ∧ Nonempty (F ≃L[𝕜] (mfderiv I J f x).ker) :=
@@ -414,17 +609,24 @@ theorem ContMDiff.isSubmersionOfComplement_iff (hf : ContMDiff I J n f) (hn : 1 
 
 /-- 4.2 With a finite-dimensional target model, a submersion is a map with surjective
 derivative. -/
-theorem ContMDiffOn.isSubmersionAt_iff_surjective_mfderiv [FiniteDimensional 𝕜 E']
+theorem _root_.ContMDiffOn.isSubmersionAt_iff_surjective_mfderiv [FiniteDimensional 𝕜 E']
     (hf : ContMDiffOn I J n f s) (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) :
     IsSubmersionAt I J n f x ↔ Surjective (mfderiv I J f x) := sorry
 
 variable (I J M N) in
 /-- 4.3 The local property of reading as a linear map with a generalized inverse in a pair of
-charts. -/
+charts. Diez–Rudolph's subimmersions read as linear maps; the generalized inverse is added here,
+since without it the linear map need not have a normal form. -/
 def SubimmersionAtProp :
     (M → N) → OpenPartialHomeomorph M H → OpenPartialHomeomorph N G → Prop :=
   fun f φ ψ ↦ ∃ L : E →L[𝕜] E', L.HasGeneralizedInverse ∧
     EqOn (ψ.extend J ∘ f ∘ (φ.extend I).symm) L (φ.extend I).target
+
+variable (I J M N) in
+/-- 4.3 Reading as a linear map with a generalized inverse is a local property, which gives the
+restriction API of `LiftSourceTargetPropertyAt`. -/
+theorem isLocalSourceTargetProperty_subimmersionAtProp :
+    IsLocalSourceTargetProperty (SubimmersionAtProp I J M N) := sorry
 
 variable (I J n) in
 /-- 4.3 `f` is a subimmersion at `x`: in suitable charts of the maximal atlases around `x` and
@@ -447,6 +649,17 @@ theorem _root_.Manifold.IsImmersionAt.isSubimmersionAt (h : IsImmersionAt I J n 
 theorem _root_.Manifold.IsSubmersionAt.isSubimmersionAt (h : IsSubmersionAt I J n f x) :
     IsSubimmersionAt I J n f x := sorry
 
+/-- 4.3 Constant maps are subimmersions. -/
+theorem isSubimmersionAt_const (y₀ : N) : IsSubimmersionAt I J n (fun _ : M ↦ y₀) x := sorry
+
+/-- 4.3 A subimmersion at `x` is a subimmersion at every point near `x`. -/
+theorem IsSubimmersionAt.eventually (h : IsSubimmersionAt I J n f x) :
+    ∀ᶠ y in 𝓝 x, IsSubimmersionAt I J n f y := sorry
+
+/-- 4.3 The derivative of a subimmersion has a generalized inverse. -/
+theorem IsSubimmersionAt.hasGeneralizedInverse_mfderiv (h : IsSubimmersionAt I J n f x)
+    (hn : 1 ≤ n) : (mfderiv I J f x).HasGeneralizedInverse := sorry
+
 /-- 4.3 The rank of the derivative of a subimmersion is locally constant. -/
 theorem IsSubimmersionAt.eventually_rank_eq (h : IsSubimmersionAt I J n f x) (hn : 1 ≤ n) :
     ∀ᶠ y in 𝓝 x, Module.rank 𝕜 (mfderiv I J f y).range = Module.rank 𝕜 (mfderiv I J f x).range :=
@@ -454,14 +667,14 @@ theorem IsSubimmersionAt.eventually_rank_eq (h : IsSubimmersionAt I J n f x) (hn
 
 /-- 4.3 **The constant rank theorem** for Banach manifolds: a `C^n` map whose derivative has the
 same finite rank at all points near `x` is a subimmersion at `x`. -/
-theorem ContMDiffOn.isSubimmersionAt_of_eventually_rank_eq (hf : ContMDiffOn I J n f s)
+theorem _root_.ContMDiffOn.isSubimmersionAt_of_eventually_rank_eq (hf : ContMDiffOn I J n f s)
     (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) {r : ℕ}
     (hr : ∀ᶠ y in 𝓝 x, Module.rank 𝕜 (mfderiv I J f y).range = r) :
     IsSubimmersionAt I J n f x := sorry
 
 /-- 4.3 At a point of finite rank, a `C^n` map is a subimmersion exactly when its rank is
 locally constant. -/
-theorem ContMDiffOn.isSubimmersionAt_iff_eventually_rank_eq (hf : ContMDiffOn I J n f s)
+theorem _root_.ContMDiffOn.isSubimmersionAt_iff_eventually_rank_eq (hf : ContMDiffOn I J n f s)
     (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) [FiniteDimensional 𝕜 (mfderiv I J f x).range] :
     IsSubimmersionAt I J n f x ↔
       ∀ᶠ y in 𝓝 x, Module.rank 𝕜 (mfderiv I J f y).range =
@@ -477,15 +690,15 @@ theorem NormalFormAt.isSliceChart_preimage (h : NormalFormAt I J n f x) :
 
 /-- 5.1 **Local regular value theorem**: at a point where the derivative is a split surjection,
 a `C^n` chart centred at `x` flattens the level set onto the kernel of the derivative. -/
-theorem ContMDiffOn.exists_isSliceChart_preimage (hf : ContMDiffOn I J n f s) (hs : IsOpen s)
-    (hx : x ∈ s) (hn : 1 ≤ n) (hdf : (mfderiv I J f x).HasRightInverse) :
+theorem _root_.ContMDiffOn.exists_isSliceChart_preimage (hf : ContMDiffOn I J n f s)
+    (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) (hdf : (mfderiv I J f x).HasRightInverse) :
     ∃ κ : PartialDiffeomorph I 𝓘(𝕜, E) M E n, x ∈ κ.source ∧ κ x = 0 ∧
       TauCeti.IsSliceChart κ.toOpenPartialHomeomorph {v : E | mfderiv I J f x v = 0}
         (f ⁻¹' {f x}) := sorry
 
 /-- 5.1 **Finite-dimensional reduction**: at a point where the derivative is Fredholm, the
 Kuranishi map is a map between finite-dimensional spaces whose dimensions differ by the index. -/
-theorem ContMDiffOn.exists_normalFormAt_of_isFredholm (hf : ContMDiffOn I J n f s)
+theorem _root_.ContMDiffOn.exists_normalFormAt_of_isFredholm (hf : ContMDiffOn I J n f s)
     (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) (hdf : (mfderiv I J f x).IsFredholm) :
     ∃ h : NormalFormAt I J n f x, FiniteDimensional 𝕜 h.normalForm.linear.ker ∧
       FiniteDimensional 𝕜 h.normalForm.cokernel ∧
@@ -500,10 +713,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {X Y : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X]
   [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [CompleteSpace Y]
 
+omit [CompleteSpace X] [CompleteSpace Y] in
 /-- 5.2 The kernel of the transverse component of `T` relative to `Z` is the preimage of `Z`. -/
 theorem _root_.ContinuousLinearMap.ker_projectionOntoL_comp (T : X →L[𝕜] Y)
     {W Z : Submodule 𝕜 Y} (h : W.IsTopCompl Z) :
-    (W.projectionOntoL Z h ∘L T).ker = Z.comap (T : X →ₗ[𝕜] Y) := sorry
+    (W.projectionOntoL Z h ∘L T).ker = Z.comap (T : X →ₗ[𝕜] Y) := by
+  ext x; simp
 
 /-- 5.2 Linear transversality: the transverse component of `T` relative to `Z` is a split
 surjection exactly when `T.range + Z` is everything and `T⁻¹ Z` is complemented. -/
@@ -530,9 +745,10 @@ centred at `f x` flattening `P` onto the closed subspace `Z`, with topological c
 the `W`-component of the derivative of `ψ ∘ f` at `x` has a generalized inverse, there are
 `C^n` charts `κ` at `x` and `ρ` at `f x`, with `ρ` still flattening `P` onto `Z`, in which `f`
 is an abstract normal form valued in `W` plus a `C^n` map valued in `Z`. -/
-theorem ContMDiffOn.exists_relativeNormalForm (hf : ContMDiffOn I J n f s) (hs : IsOpen s)
-    (hx : x ∈ s) (hn : 1 ≤ n) {P : Set N} (ψ : PartialDiffeomorph J 𝓘(𝕜, E') N E' n)
-    (hψ : f x ∈ ψ.source) (hψ0 : ψ (f x) = 0) {W Z : Submodule 𝕜 E'} (hWZ : W.IsTopCompl Z)
+theorem _root_.ContMDiffOn.exists_relativeNormalForm (hf : ContMDiffOn I J n f s)
+    (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) {P : Set N}
+    (ψ : PartialDiffeomorph J 𝓘(𝕜, E') N E' n) (hψ : f x ∈ ψ.source) (hψ0 : ψ (f x) = 0)
+    {W Z : Submodule 𝕜 E'} (hWZ : W.IsTopCompl Z)
     (hP : TauCeti.IsSliceChart ψ.toOpenPartialHomeomorph (Z : Set E') P)
     (hT : (W.projectionOntoL Z hWZ ∘L mfderiv I 𝓘(𝕜, E') (ψ ∘ f) x).HasGeneralizedInverse) :
     ∃ (κ : PartialDiffeomorph I 𝓘(𝕜, E) M E n) (ρ : PartialDiffeomorph J 𝓘(𝕜, E') N E' n)
@@ -546,8 +762,8 @@ theorem ContMDiffOn.exists_relativeNormalForm (hf : ContMDiffOn I J n f s) (hs :
 
 /-- 5.2 **Transverse preimages**: if the `W`-component of the derivative of `ψ ∘ f` at `x` is a
 split surjection, a `C^n` chart centred at `x` flattens `f ⁻¹' P` onto its kernel. -/
-theorem ContMDiffOn.exists_isSliceChart_preimage_of_transverse (hf : ContMDiffOn I J n f s)
-    (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) {P : Set N}
+theorem _root_.ContMDiffOn.exists_isSliceChart_preimage_of_transverse
+    (hf : ContMDiffOn I J n f s) (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) {P : Set N}
     (ψ : PartialDiffeomorph J 𝓘(𝕜, E') N E' n) (hψ : f x ∈ ψ.source) (hψ0 : ψ (f x) = 0)
     {W Z : Submodule 𝕜 E'} (hWZ : W.IsTopCompl Z)
     (hP : TauCeti.IsSliceChart ψ.toOpenPartialHomeomorph (Z : Set E') P)
@@ -555,7 +771,7 @@ theorem ContMDiffOn.exists_isSliceChart_preimage_of_transverse (hf : ContMDiffOn
     ∃ κ : PartialDiffeomorph I 𝓘(𝕜, E) M E n, x ∈ κ.source ∧ κ x = 0 ∧
       TauCeti.IsSliceChart κ.toOpenPartialHomeomorph
         {v : E | W.projectionOntoL Z hWZ (mfderiv I 𝓘(𝕜, E') (ψ ∘ f) x v) = 0} (f ⁻¹' P) :=
-        sorry
+  sorry
 
 end Manifold
 

@@ -36,8 +36,8 @@ special cases, with their statements unchanged:
   HeegaardFloer roadmap consume.
 
 The chart statements of the finite-dimensional submersion and constant rank theorems in the
-LieGroupoidsPoisson and AbelianSchemesAndArithmeticModuliPartII roadmaps are the
-finite-dimensional cases of the theorems here.
+LieGroupoidsPoisson and AbelianSchemesAndArithmeticModuliPartII roadmaps follow from the theorems
+here after a linear change of coordinates; those roadmaps keep their own statements and routes.
 
 Layer 1 is the linear theory of generalized inverses. Layer 2 proves the normal form on
 Banach spaces, first one-sided (a Lyapunov–Schmidt chart of the source) and then two-sided.
@@ -108,13 +108,13 @@ topological modules over a semiring, `T.HasGeneralizedInverse` means
 
 - `HasGeneralizedInverse.exists_reflexive`: if `S` is a generalized inverse, then `S T S` is a
   reflexive one.
-- The zero map has a generalized inverse.
+- `hasGeneralizedInverse_zero`: the zero map has a generalized inverse.
 - So do maps with a left inverse (`HasLeftInverse.hasGeneralizedInverse`), maps with a right
   inverse (`HasRightInverse.hasGeneralizedInverse`) and isomorphisms
   (`IsInvertible.hasGeneralizedInverse`).
 - Having a generalized inverse is unchanged by composing with continuous linear equivalences on
   either side (`hasGeneralizedInverse_equiv_comp_iff`, `hasGeneralizedInverse_comp_equiv_iff`).
-- It is preserved by `prodMap`.
+- `HasGeneralizedInverse.prodMap`: it is preserved by `prodMap`.
 
 The invariance under conjugation by equivalences is what 3.1 uses.
 
@@ -174,13 +174,18 @@ When `T` is injective, `S T = 1` follows from `T (S T x − x) = 0`. When `T` is
 - The diagonal operator `D e_k = e_k / (k + 1)` on `ℓ²(ℕ, ℝ)` is injective and has dense,
   non-closed range, so it has no generalized inverse. So injectivity gives neither a generalized
   inverse nor `HasLeftInverse`.
+- On the finitely supported sequences, the identity from the `ℓ¹` norm to the sup norm is a
+  continuous bijection, so its kernel and range are complemented. Its inverse is unbounded, and a
+  generalized inverse of a bijection is its inverse, so it has none. So strictness cannot be
+  dropped from `hasGeneralizedInverse_iff` when the spaces are not complete.
 
 ### 1.3 The core isomorphism and reflexive generalized inverses
 
 **Definitions.**
 
 - `coreEquiv hT hC : C ≃L[𝕜] T.range`, for `hT : T.HasGeneralizedInverse` and
-  `hC : T.ker.IsTopCompl C`. This is `T` restricted to `C`; see `coe_coreEquiv_apply`.
+  `hC : T.ker.IsTopCompl C`. This is `T` restricted to `C` (`coe_coreEquiv_apply`), with
+  inverse `y ↦ pr_C (S y)` for the generalized inverse `S` chosen from `hT`.
 - `generalizedInverse hT hC hQ : F →L[𝕜] E`, for `hQ : Q.IsTopCompl T.range`. It is the
   inclusion of `C` composed with `(coreEquiv hT hC).symm` and the projection onto `T.range`
   along `Q`.
@@ -216,8 +221,9 @@ The rest is algebra with the idempotents of 1.2.
 
 **Theorems.**
 
-- `ContinuousLinearMap.IsFredholm.hasGeneralizedInverse`: Fredholm operators have a generalized
-  inverse, from the fields `closedComplemented_ker` and `IsFredholm.closedComplemented_range`.
+- `ContinuousLinearMap.IsFredholm.hasGeneralizedInverse` (`[CompleteSpace 𝕜]`, the hypothesis of
+  Mathlib's `IsFredholm.closedComplemented_range`): Fredholm operators have a generalized
+  inverse.
 - `ContinuousLinearMap.FredholmPackage.hasGeneralizedInverse` (any nontrivially normed field): an
   operator with a Fredholm package has the generalized inverse
   `decDom.X₁.subtypeL ∘L equiv.symm ∘L decCodom.proj`.
@@ -229,10 +235,13 @@ The rest is algebra with the idempotents of 1.2.
 - `hasGeneralizedInverse_iff_isClosed_range` (complete inner product spaces): having a
   generalized inverse is closedness of the range.
 
-Source: [DR, Definition 2.9 and the remark after it]; the Hilbert case is the orthogonal
-decomposition.
+Source: [DR, Definition 2.9 and the remark after it] for Fredholm operators, [DR, Lemma 2.2]
+(the case `P = {0}`) for finite rank; the Hilbert case is the orthogonal decomposition.
 
-*Route.* For a Fredholm package, `T S T = T` follows from `eq_equiv`. For finite rank:
+*Route.* For a Fredholm package, `T S T = T` follows from `eq_equiv`. For `IsFredholm`, apply
+`hasGeneralizedInverse_iff` (1.2) to the fields `isStrictMap` and `closedComplemented_ker` of
+Mathlib's `IsFredholm` and to `IsFredholm.closedComplemented_range`. Strictness is needed here,
+because `E` and `F` are not assumed complete (Check of 1.2). For finite rank:
 
 - the range is finite-dimensional, hence complemented (Mathlib
   `Submodule.ClosedComplemented.of_finiteDimensional`);
@@ -306,9 +315,10 @@ Source: [DR, Definition 3.1, (3.2), Proposition 3.3(1) and (2)].
 `singular x ∈ cokernel` lie in complementary subspaces, and that `linear x = 0` means
 `x ∈ ker`.
 
-For the immersion and submersion forms, both maps are continuous linear bijections between
-Banach spaces, so Mathlib's `ContinuousLinearEquiv.ofBijective` (open mapping theorem) makes them
-equivalences. `(u, q) ↦ linear u + q` is bijective because `linear` is injective and
+For the immersion and submersion forms, both maps, `A.linear.coprod A.cokernel.subtypeL` and
+`A.linear.prod pr_ker`, are continuous linear bijections between Banach spaces (`cokernel` and
+`ker` are closed), so Mathlib's `ContinuousLinearEquiv.ofBijective` (open mapping theorem) makes
+them equivalences. `(u, q) ↦ linear u + q` is bijective because `linear` is injective and
 `range ⊕ cokernel = F`. `u ↦ (linear u, pr_ker u)` is bijective because `linear` is onto and
 restricts to a bijection `coimage → F`. The `eqOn` statements are these formulas together with
 `singular_eq_zero_of_ker_eq_bot` and `singular_eq_zero_of_cokernel_eq_bot`.
@@ -460,10 +470,24 @@ Layer 1. Mathlib's `HasStrictFDerivAt.toOpenPartialHomeomorph`, `PartialDiffeomo
 
 `HasNormalFormAt I J n f x` is `Nonempty (NormalFormAt I J n f x)`.
 
+**Further definitions.**
+
+- `OpenPartialHomeomorph.centredPartialDiffeomorph e he x`, for a chart
+  `he : e ∈ IsManifold.maximalAtlas I n M` on a boundaryless model: the partial diffeomorphism
+  `y ↦ e.extend I y − e.extend I x` (`centredPartialDiffeomorph_apply`) with source `e.source`
+  (`centredPartialDiffeomorph_source`). It sends `x` to `0`, and is the converse of
+  `exists_maximalAtlas_extend_eq`. Tau Ceti's `TauCeti.extChartPartialDiffeomorph` is the case of
+  the preferred chart, uncentred.
+- `NormalFormAt.restr h U hU hxU`: the same charts with `domChart` restricted to an open `U ∋ x`
+  by `PartialDiffeomorph.restrOpen`.
+- `NormalFormAt.congr h hfg`: for `hfg : f =ᶠ[𝓝 x] g`, normal-form charts of `g`, with `domChart`
+  restricted to the interior of `{y | f y = g y}`.
+
 **Theorems.**
 
-- `NormalFormAt.mem_maximalAtlas_domChart`: on a boundaryless model, `I.symm ∘ domChart` is a
-  chart of `IsManifold.maximalAtlas I n M` whose extension is `domChart`, and likewise for
+- `PartialDiffeomorph.exists_maximalAtlas_extend_eq`: on a boundaryless model, every
+  `e : PartialDiffeomorph I 𝓘(𝕜, E) M E n` is the extension of a chart of
+  `IsManifold.maximalAtlas I n M`, namely `I.symm ∘ e`. It applies to `domChart` and
   `codChart`.
 - `NormalFormAt.exists_maximalAtlas_eqOn`: there are charts `φ ∈ IsManifold.maximalAtlas I n M`
   and `ψ ∈ IsManifold.maximalAtlas J n N` with `φ.extend I = domChart` and
@@ -471,27 +495,22 @@ Layer 1. Mathlib's `HasStrictFDerivAt.toOpenPartialHomeomorph`, `PartialDiffeomo
   `MapsTo f φ.source ψ.source`, and `(ψ.extend J) ∘ f ∘ (φ.extend I).symm = normalForm` on
   `(φ.extend I).target`. This is the input of Mathlib's chart-based constructors
   `IsImmersionAtOfComplement.mk_of_charts` and `IsSubmersionAtOfComplement.mk_of_charts`.
-- `NormalFormAt.mfderiv_eq` (`1 ≤ n`): at every `y ∈ domChart.source`, the derivatives of the
-  charts at `y` and `f y` conjugate `mfderiv I J f y` to `fderiv 𝕜 normalForm (domChart y)`; at
-  `y = x` this is `normalForm.linear`.
-- `OpenPartialHomeomorph.centredPartialDiffeomorph`: on a boundaryless model, a chart
-  `e ∈ IsManifold.maximalAtlas I n M` and `x ∈ e.source` give the partial diffeomorphism
-  `y ↦ e.extend I y − e.extend I x` from `e.source` to `E`, sending `x` to `0`. This is the
-  converse of `mem_maximalAtlas_domChart`; Tau Ceti's `TauCeti.extChartPartialDiffeomorph` is the
-  case of the preferred chart, uncentred.
+- `NormalFormAt.mfderiv_eq` (`1 ≤ n`): at every `y ∈ domChart.source`, the chain rule
+  identity `D codChart (f y) ∘L mfderiv I J f y = D normalForm (domChart y) ∘L D domChart y`,
+  with `D` for `mfderiv` and `fderiv`. The chart derivatives are invertible, and at `y = x` the
+  derivative of `normalForm` is `normalForm.linear` (2.1).
 - `NormalFormAt.hasGeneralizedInverse_mfderiv`.
-- `NormalFormAt.congr` and `hasNormalFormAt_congr`: maps that agree near `x` have the same
-  normal-form charts after shrinking `domChart`.
-- `NormalFormAt.restr`: shrinking `domChart` to an open neighbourhood of `x`.
+- `hasNormalFormAt_congr`: maps that agree near `x` have normal-form charts at `x` together.
 
 Source: [DR, Definition 3.2 and the paragraph after it].
 
 *Route.*
 
-- `mem_maximalAtlas_domChart`: Mathlib's `OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn`,
-  with `I` a homeomorphism `H ≃ E` (`ModelWithCorners.toHomeomorph`).
+- `exists_maximalAtlas_extend_eq`: Mathlib's
+  `OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn`, with `I` a homeomorphism `H ≃ E`
+  (`ModelWithCorners.toHomeomorph`).
 - `exists_maximalAtlas_eqOn`: `φ = I.symm ∘ domChart` and `ψ = J.symm ∘ codChart` from
-  `mem_maximalAtlas_domChart`; the equation is the field `eqOn`.
+  `exists_maximalAtlas_extend_eq`; the equation is the field `eqOn`.
 - `centredPartialDiffeomorph`: Mathlib's `contMDiffOn_of_mem_maximalAtlas` and
   `contMDiffOn_symm_of_mem_maximalAtlas`, composed with a translation.
 - `mfderiv_eq`: the chain rule on `codChart ∘ f = normalForm ∘ domChart` on `domChart.source`. The
@@ -539,7 +558,8 @@ Source: [DR, Theorem 3.5].
 finite-dimensional, every `C^n` map, `1 ≤ n`, has normal-form charts at every point of its
 domain.
 
-Source: [DR, Theorem 3.5, last sentence].
+Source: [DR, Theorem 3.5 with Lemma 2.2 (the case `P = {0}`)], and [DR, Theorem 3.7, second
+sentence] for a finite-dimensional target.
 
 *Route.* 3.2 and 1.4.
 
@@ -638,14 +658,18 @@ Source: [DR, Proposition 3.3(1)], [AMR, §2.5], [La, Chapter II], [Gl].
   continuous linear map with a generalized inverse on `(φ.extend I).target`.
 - `IsSubimmersionAt I J n f x := LiftSourceTargetPropertyAt I J n f x (SubimmersionAtProp I J M N)`.
 
-The chart framework is that of Mathlib's `IsImmersionAt`.
+The chart framework is that of Mathlib's `IsImmersionAt`. [DR, the paragraph after Definition
+3.2] calls a map a subimmersion when it is locally equivalent to a linear map; `SubimmersionAtProp`
+adds that this linear map has a generalized inverse. The addition is needed for
+`isSubimmersionAt_iff_exists_normalFormAt`, as the operator `D` of 1.2 shows (Checks).
 
 **Theorems.**
 
 - `isSubimmersionAt_iff_exists_normalFormAt`: `f` is a subimmersion at `x` exactly when it has
   normal-form charts whose singular part vanishes.
-- `SubimmersionAtProp` satisfies Mathlib's `Manifold.IsLocalSourceTargetProperty`, which gives
-  the restriction API of `LiftSourceTargetPropertyAt`.
+- `isLocalSourceTargetProperty_subimmersionAtProp`: `SubimmersionAtProp` satisfies Mathlib's
+  `Manifold.IsLocalSourceTargetProperty`, which gives the restriction API of
+  `LiftSourceTargetPropertyAt`.
 - `IsImmersionAt.isSubimmersionAt`, `IsSubmersionAt.isSubimmersionAt`.
 - `isSubimmersionAt_const`.
 - `IsSubimmersionAt.eventually`: subimmersions at `x` are subimmersions near `x`.
@@ -692,6 +716,9 @@ inverse by `hasGeneralizedInverse_linear` (2.1). The converse direction centres 
 - `(x, y) ↦ (x, 0)` on `ℝ²` is a subimmersion of rank `1` at every point, and neither an
   immersion nor a submersion.
 - A constant map is a subimmersion of rank `0`.
+- The operator `D` of 1.2, read in the identity charts of `ℓ²`, is a linear map, so it is a
+  subimmersion in the sense of [DR]. It is not one here: it has no generalized inverse, hence no
+  normal-form charts (3.2).
 
 ### Dependencies
 
@@ -712,7 +739,10 @@ Ceti's submersion and immersion API in `TauCeti/Geometry/Manifold/Submersion.lea
   zero set `{y ∈ normalForm.linear.ker | normalForm.singular y = 0}` of the Kuranishi map.
 - The local regular value theorem `ContMDiffOn.exists_isSliceChart_preimage`: if
   `mfderiv I J f x` has a right inverse, a `C^n` chart centred at `x` is a slice chart of
-  `f⁻¹ {f x}` onto `ker (mfderiv I J f x)`.
+  `f⁻¹ {f x}` onto `ker (mfderiv I J f x)`. It is a variant of the Banach split-regular-level
+  theorem that LieGroupoidsPoisson G5.2 owns (see Scope and ownership): it is stated on manifolds
+  with a centred `PartialDiffeomorph` as slice chart, includes `n = ω`, and is the case `Q = ⊥`
+  of 3.2.
 - Finite-dimensional reduction, `ContMDiffOn.exists_normalFormAt_of_isFredholm`: if
   `mfderiv I J f x` is Fredholm, there are normal-form charts whose kernel and cokernel are
   finite-dimensional with `dim ker − dim coker = (mfderiv I J f x).toLinearMap.index` (Mathlib
@@ -828,13 +858,18 @@ Owned elsewhere:
 - **AbelianSchemesAndArithmeticModuliPartII B2.10** owns the extension of these to `C^k` and
   real-analytic maps.
 
-  The chart statements of G0.1 and B2.10 are the finite-dimensional real cases of 4.2 and 4.3.
-  The coordinates `(u, v) ↦ (u, 0)` come from a further linear change of coordinates in the
-  subimmersion charts. Those roadmaps prescribe their own routes, through an invertible minor.
-  Whichever of the two is formalized first, the other is derived from it rather than proved
-  again. Their fibre and universal-property APIs are not built here.
-- **LieGroupoidsPoisson G5.2** owns the global split-regular-level Banach manifold of its path
-  spaces. 5.1 is the local slice chart and builds no global manifold structure on level sets.
+  Those roadmaps own their finite-dimensional statements and their routes, through an
+  invertible minor. 4.2 and 4.3 are the Banach statements: finite rank instead of finite
+  dimension, `1 ≤ n ≤ ω`, and the subimmersion predicate. The finite-dimensional real chart
+  statements of G0.1 and B2.10 are consequences of them after a linear change of coordinates,
+  which turns the subimmersion charts into the coordinates `(u, v) ↦ (u, 0)`. Their fibre and
+  universal-property APIs are not built here.
+- **LieGroupoidsPoisson G5.2** owns the Banach split-regular-level theorem for `C^k` maps,
+  `1 ≤ k ≤ ∞`, proved by the inverse function theorem on a complement of the kernel with the
+  level as a `C^k` graph over the kernel, and the split Banach submanifold of admissible paths
+  that it gives. The local regular value theorem of 5.1 is a variant: it is stated on manifolds
+  with a centred `PartialDiffeomorph` as slice chart, includes `n = ω`, and is the case `Q = ⊥`
+  of 3.2. 5.1 builds no global manifold structure on level sets.
 - **HeegaardFloer F0.0** owns Fredholm transversality, sharp Sard–Smale and zero manifolds of
   Fredholm sections. It consumes the Fredholm normal form whose statements 2.4 keeps.
 - **DeRhamCohomologyAndDuality §5.3** owns the transversality predicate `IsTransverseAt` of two
@@ -842,9 +877,9 @@ Owned elsewhere:
 - **AlgebraicTopology §8.13** and **TangentialBordism** own the global finite-dimensional
   transversality theorems (parametric, relative, facewise). Their local step is a case of 5.2.
 - **AdicSpacesPartV §6.1** owns the analytic constant rank theorem for finite-dimensional
-  manifolds over complete fields of characteristic zero. Over `ℝ` and `ℂ` its statement is the
-  case `n = ω` of 4.3 with finite-dimensional models; the same rule applies: whichever is
-  formalized first, the other is derived from it.
+  manifolds over complete fields of characteristic zero, with its own route through the analytic
+  inverse function theorem. Over `ℝ` and `ℂ` its chart statement is a consequence of the case
+  `n = ω` of 4.3 with finite-dimensional models.
 
 Not treated here:
 
@@ -881,10 +916,14 @@ than six months. It is prior art for slice charts; this roadmap uses Tau Ceti's 
   - `ContinuousLinearMap.HasLeftInverse` (with `HasLeftInverse.complement`), `HasRightInverse`
     (with `HasRightInverse.of_surjective_of_finiteDimensional`), `IsInvertible`;
   - `ContinuousLinearMap.ker_closedComplemented_of_finiteDimensional_range`;
-  - `ContinuousLinearMap.IsFredholm`, `IsFredholm.closedComplemented_range`,
+  - `ContinuousLinearMap.IsFredholm` (with the fields `isStrictMap` and `closedComplemented_ker`),
+    `IsFredholm.closedComplemented_range`,
     `ContinuousLinearMap.FredholmPackage`, `FredholmPackage.ker_eq`, `FredholmPackage.range_eq`,
     `LinearMap.index`;
-  - `Topology.IsStrictMap`, `ContinuousLinearMap.isOpenMap`, `ContinuousLinearEquiv.ofBijective`;
+  - `Topology.IsStrictMap`, `ContinuousLinearMap.isOpenMap`, `ContinuousLinearEquiv.ofBijective`,
+    `ContinuousLinearEquiv.equivOfInverse`;
+  - `ContinuousLinearMap.codRestrict`, `ContinuousLinearMap.coprod`, `ContinuousLinearMap.prod`,
+    `Submodule.IsTopCompl.isClosed`, `IsClosed.completeSpace_coe`;
   - `Submodule.HasOrthogonalProjection`, `Submodule.orthogonal`.
 - **Calculus:** `HasStrictFDerivAt.toOpenPartialHomeomorph`, `ContDiffAt.hasStrictFDerivAt`,
   `HasStrictFDerivAt.implicitToOpenPartialHomeomorphOfComplemented`.
@@ -895,7 +934,8 @@ than six months. It is prior art for slice charts; this roadmap uses Tau Ceti's 
     `isInvertible_mfderiv_extend`;
   - `extChartAt`, `mfderiv_extChartAt_self`, `writtenInExtChartAt`,
     `MDifferentiableAt.mfderiv_abuse`;
-  - `ModelWithCorners.Boundaryless`, `ModelWithCorners.toHomeomorph`;
+  - `ModelWithCorners.Boundaryless`, `ModelWithCorners.toHomeomorph`,
+    `OpenPartialHomeomorph.extend`, `Homeomorph.addRight`;
   - `LiftSourceTargetPropertyAt`, `Manifold.IsLocalSourceTargetProperty`;
   - `Manifold.IsImmersionAt`, `IsImmersionAtOfComplement` (with `.congr_F` and `.mk_of_charts`),
     `IsImmersionOfComplement`, `IsImmersionAt.isDiffImmersionAt`, `IsDiffImmersionAt`;
@@ -922,6 +962,7 @@ than six months. It is prior art for slice charts; this roadmap uses Tau Ceti's 
   `Manifold.IsSubmersionAtOfComplement.hasRightInverse_mfderiv`,
   `Manifold.isSubmersionOfComplement_iff`.
 - **Fredholm normal form** (statements kept, construction replaced by 2.4):
+  `ContinuousLinearMap.FredholmPackage.normalFormMap`,
   `ContinuousLinearMap.FredholmPackage.normalFormOpenPartialHomeomorph`, `obstructionMap`,
   `obstructionSlice`, `apply_normalFormOpenPartialHomeomorph_symm`, and the `contDiffAt_*` and
   `hasStrictFDerivAt_*` lemmas of that file.
@@ -930,7 +971,7 @@ than six months. It is prior art for slice charts; this roadmap uses Tau Ceti's 
 ### From other roadmaps
 
 None: this roadmap uses nothing from other roadmaps. For the roadmaps named under Scope and
-ownership whose chart statements are cases of results here, see that section.
+ownership whose chart statements follow from results here, see that section.
 
 ## References
 
