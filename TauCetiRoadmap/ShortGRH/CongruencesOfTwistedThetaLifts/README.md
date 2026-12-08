@@ -2636,9 +2636,11 @@ Hecke operators `T_{w,j}` at a split place, acting through `ι_w`), §6.3 (Finit
 ## Downstream consumers
 
 - DeterminantsOfThetaLiftChains §6.2 uses the regular families of `m`-fold twists (7.3) in the proof of Theorem C.
-- SelmerBoundsForAnticyclotomicTwists §4.8 uses the local conditions of 1.1; its §§5.1 and 5.4 use main summands
-  (1.3) and Selmer lengths with divisible coefficients, twisted lattices and the twist allowance (1.5); its §§4.1 and
-  4.3 use the Ribet classes (3.1 (2)), their Ribet cocycles and the universal class (8.5 (a), (b)).
+- SelmerBoundsForAnticyclotomicTwists §4.8 uses the local conditions of 1.1 and the representations of a level of
+  1.2; its §§5.1 and 5.4 use the bad places (1.1), representations of a level (1.2), main summands (1.3), Selmer
+  lengths with divisible coefficients, twisted lattices and the twist allowance (1.5) and the auxiliary twists (4.1),
+  and its §6.1 representations of a level and main summands (1.2, 1.3); its §§4.1 and 4.3 use the Ribet classes
+  (3.1 (2)), their Ribet cocycles and the universal class (8.5 (a), (b)).
 - NormsOfThetaLiftsAndExchangeIdentities cites the lift settings of the main pairs (2.2) and the use of its §6.3 (b)
   in 7.2 (e).
 
