@@ -49,14 +49,14 @@ Define `stepTimeEnergyCost ħ τ = ħ / (2 * τ)` and `hoppingEnergyScale ħ t N
 
 ### 3.1 Saturation at `d = 2, 3`, mode-1 variance bridge, and closed form at `d = 4` (`coherenceConstantSq_two`, `coherenceConstantSq_three`, `coherenceConstantSq_four_eq`, `coherenceConstantSq_eq_variance`, `coherenceConstantSq_eq_one_iff`)
 
-Verify `coherenceConstantSq 2 = 1`, `coherenceConstantSq 3 = 1`, `coherenceConstantSq 4 = (99 - 42 * Real.sqrt 5) / 5`, the mode-1 position-variance bridge `coherenceConstantSq d = 4 * ((d : ℝ) - 1) * Real.sin (theta d) ^ 2 / (((d : ℝ) + 1) * Real.cos (theta d) ^ 2) * (variance (positionOp a d) (modeOneState d) / a ^ 2)` for `2 ≤ d` and `a ≠ 0` (where the prefactor equals `Var H / (t * cos θ) ^ 2`, so `C_N(d)² = Var H · Var X / (a * t * cos θ)²`, using `(((d + 1)² + 2) / 6) sin²θ - 1 = 2 sin²θ · Var_mode1(X / a)`), and the saturation characterization `coherenceConstantSq d = 1 ↔ d = 2 ∨ d = 3` for `2 ≤ d`. (For `d = 0, 1`, the closed form takes junk values `2` and `0`.)
+Verify `coherenceConstantSq 2 = 1`, `coherenceConstantSq 3 = 1`, `coherenceConstantSq 4 = (99 - 42 * Real.sqrt 5) / 5`, the mode-1 position-variance bridge `coherenceConstantSq d = 4 * ((d : ℝ) - 1) * Real.sin (theta d) ^ 2 / (((d : ℝ) + 1) * Real.cos (theta d) ^ 2) * (variance (positionOp a d) (modeOneState d) / a ^ 2)` for `2 ≤ d` and `a ≠ 0` (where, for the maximal-current state `ψ_x = iˣ (modeOneState d)_x` and hopping `t ≠ 0`, the prefactor equals `Var_ψ H / (t * cos θ) ^ 2` and `Var_ψ X = Var_mode1 X`, so `C_N(d)² = Var_ψ H · Var_ψ X / (a * t * cos θ)²`, using `(((d + 1)² + 2) / 6) sin²θ - 1 = 2 sin²θ · Var_mode1(X / a)`), and the saturation characterization `coherenceConstantSq d = 1 ↔ d = 2 ∨ d = 3` for `2 ≤ d`. (For `d = 0, 1`, the closed form takes junk values `2` and `0`.)
 *Proof sketch:* Direct closed-form evaluation of `coherenceConstantSq` on the `d`-site open chain and mode-1 position variance.
 *Source:* `leanprover-community/physlib` (`PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/UncertaintyRatio.lean`, `uncertaintyRatio_eq_one_iff`; `MaxCurrentState/LongChainLimit.lean`, `uncertaintyRatio_sq_eq_uncertaintyRatioSqForm` for `N ≥ 2`).
 
 ### 3.2 Strict positivity at `d = 4`, monotonicity, and two-sided bounds (`geometricGap_four_pos`, `coherenceConstantSq_strictMonoOn`, `one_lt_coherenceConstantSq_lt`)
 
 Prove `0 < geometricGap 4` (`coherenceConstant 4 > 1`, corresponding to `C_N(4)² = (99 - 42√5) / 5 ≈ 1.01703 > 1`), `StrictMonoOn coherenceConstantSq {d | 3 ≤ d}` (strict monotonicity from `d = 3`, after saturation `1` at `d = 2, 3`), and `1 < coherenceConstantSq d ∧ coherenceConstantSq d < Real.pi ^ 2 / 3 - 2` for every `4 ≤ d` (`one_lt_coherenceConstantSq_lt`).
-*Source:* `leanprover-community/physlib` (`PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/LongChainMonotonicity.lean`, `uncertaintyRatioSqForm_strictMonoOn`).
+*Source:* `leanprover-community/physlib` (`PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/LongChainMonotonicity.lean`, `uncertaintyRatioSqForm_strictMonoOn`, monotone for `d ≥ 4` there, and `uncertaintyRatio_lt_sqrt_pi_sq_div_three_sub_two`; `MaxCurrentState/UncertaintyRatio.lean`, `one_lt_uncertaintyRatio`). The step `d = 3 → 4` is by the values of 3.1.
 
 ### 3.3 Asymptotic limit and positive excess (`tendsto_coherenceConstant`, `deltaInf_pos`)
 
@@ -66,7 +66,7 @@ Prove `Tendsto coherenceConstant atTop (𝓝 coherenceConstantInf)` (`C_N(d) →
 
 ## Layer 4: Transfer-matrix spectral gap prerequisite for correlation decay
 
-*Needs:* Mathlib (`Matrix.IsHermitian.spectral_theorem`, `Matrix.IsHermitian.eigenvalues`, `eigenvectorBasis`, `Real.log`, `Real.exp`).
+*Needs:* Mathlib (`Matrix.IsHermitian.spectral_theorem`, `Matrix.IsHermitian.eigenvalues`, `Matrix.IsHermitian.eigenvectorBasis`, `Real.log`, `Real.exp`).
 *Source:* Spectral theorem for real symmetric matrices (`Mathlib`, `Matrix.IsHermitian.spectral_theorem`).
 
 ### 4.1 Spectral-gap bounds on connected correlations (`connected_bounds`)
@@ -80,7 +80,7 @@ In the setting of 4.1 and with `0 < λ₁ < hT.eigenvalues i0` (every non-`i0` e
 ## Scope and ownership
 
 - This roadmap owns the Mathlib-based open-chain Hamiltonian, position observable, fundamental transport mode `modeOneState`, tight-binding group-velocity and step-time identities, closed-form dimensionless constant `C_N(d)` and its asymptotic limit, and the transfer-matrix spectral-gap correlation-decay prerequisite on the discrete lattice.
-- 1.2 is the multiple by `-t` of the sine-eigenvector equation for the adjacency matrix of the path; `GraphSpectra` §2.6 derives `adjSpectrum_pathGraph` from those eigenvectors (`TauCeti.pathSinVec` and `SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec` on `TauCeti` `main`, not yet in the pinned `TauCeti` commit).
+- 1.2 is the multiple by `-t` of the sine-eigenvector equation for the adjacency matrix of the path; `GraphSpectra` §2.6 derives `adjSpectrum_pathGraph` from those eigenvectors (`TauCeti.pathSinVec` and `SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec` in Tau Ceti's `PathGraph/AdjSpectrum.lean`).
 - Full operator-level velocity-band threshold (`TightBindingChain.threshold`), speed-limit (`TightBindingChain.maxCurrent`), Mandelstam–Tamm current bounds, and the prior formalization of `C_N(d)` are in `leanprover-community/physlib` under `PhyslibAlpha/CondensedMatter/TightBindingChain/`:
   - `VelocityBand/Basic.lean` (`TightBindingChain.threshold`)
   - `Current/SpeedLimit.lean` (`TightBindingChain.maxCurrent`)
