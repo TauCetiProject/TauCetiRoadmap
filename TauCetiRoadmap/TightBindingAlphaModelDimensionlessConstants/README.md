@@ -8,6 +8,7 @@
 - **Tight-binding kinematics and velocity threshold.** For hopping `t : ℝ`, lattice spacing `a : ℝ`, and `N : ℕ` sites, `maxCurrent t a N = 2 * |a * t| * Real.cos (Real.pi / (N + 1))` (corresponding to `TightBindingChain.maxCurrent` in `PhyslibAlpha/CondensedMatter/TightBindingChain/Current/SpeedLimit.lean`), `tauStep t N = 1 / (2 * |t| * Real.cos (Real.pi / (N + 1)))`, and the band velocity threshold `TightBindingChain.threshold` is defined in `PhyslibAlpha/CondensedMatter/TightBindingChain/VelocityBand/Basic.lean`.
 - **Dimensionless constant `C_N(d)`.** `C_N(d)` is the energy–position uncertainty ratio of the maximal-current state on the `d`-site open chain, given here in closed form via `theta d = Real.pi / ((d : ℝ) + 1)`, `coherenceConstantSq d = 2 * ((d : ℝ) - 1) / (((d : ℝ) + 1) * Real.cos (theta d) ^ 2) * (((((d : ℝ) + 1) ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)`, and `coherenceConstant d = Real.sqrt (coherenceConstantSq d)`, together with `coherenceConstantInf = Real.sqrt (Real.pi ^ 2 / 3 - 2)`, `geometricGap d = coherenceConstant d - 1`, and `deltaInf = coherenceConstantInf - 1`.
 - **Lattice spectral gap, mass constant, and Mandelstam–Tamm ratio.** `mandelstamTammRatio d = 1 / coherenceConstantSq d`; `chainSpectralGap N = 2 * Real.cos (Real.pi / (N + 1)) - 2 * Real.cos (2 * Real.pi / (N + 1))`, `massConstantSq d = coherenceConstantSq d - 1`, and `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d)`.
+- **Staggered mass.** `pathSublattice N = Matrix.diagonal (fun x => (-1) ^ (x : ℕ))` is the sublattice sign of the path, and `staggeredPathHamiltonian t m N = m • pathSublattice N - t • openChainAdj N` is the open chain with staggered (Kogut–Susskind) mass `m`; for a Yukawa coupling `y` to a scalar field with vacuum expectation value `v`, `m = y * v`.
 
 ## Layer 1: Open tight-binding chain, observables, and path-graph spectrum
 
@@ -100,6 +101,23 @@ For `2 ≤ N` and `4 ≤ d`, prove `0 < latticeUnifiedGap N d`; and prove `latti
 With `mandelstamTammRatio d = 1 / coherenceConstantSq d`, the ratio `⟨J⟩² / (4 Var H · Var X)` of the maximal-current state, prove that it equals `1` at `d = 2, 3`, is `< 1` for `4 ≤ d`, and that `1 - mandelstamTammRatio d = massConstantSq d / coherenceConstantSq d` when `coherenceConstantSq d ≠ 0`.
 *Source:* `leanprover-community/physlib` (`PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/MandelstamTamm.lean`, `mandelstamTammRatio_maxCurrentState`; `Current/MandelstamTamm.lean`, `mandelstam_tamm`, `cramer_rao`).
 
+## Layer 6: Staggered mass and the Dirac gap
+
+*Needs:* Layer 1 (`openChainAdj`, and the sine eigenvectors of 1.2 through `GraphSpectra` §2.6: `TauCeti.pathSinVec`, `SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec`, `TauCeti.pathSinVec_ne_zero`) and Mathlib (`SimpleGraph.pathGraph_adj`, `SimpleGraph.transpose_adjMatrix`, `Matrix.dotProduct_self_eq_zero`).
+
+### 6.1 Sublattice anticommutation (`pathSublattice_mul_self`, `pathSublattice_mul_adjMatrix`)
+
+Prove `pathSublattice N * pathSublattice N = 1` and `pathSublattice N * openChainAdj N = -(openChainAdj N * pathSublattice N)`: adjacent vertices of the path have opposite parity, so the chain is bipartite for every `N`.
+
+### 6.2 Gap bound (`staggeredPathHamiltonian_mulVec_dotProduct_self`, `abs_le_abs_of_staggeredPathHamiltonian_mulVec`)
+
+From 6.1, `‖staggeredPathHamiltonian t m N *ᵥ v‖² = m² ‖v‖² + t² ‖openChainAdj N *ᵥ v‖²`. Hence every eigenvalue `E` (with `v ≠ 0` and `staggeredPathHamiltonian t m N *ᵥ v = E • v`) satisfies `|m| ≤ |E|`: the open interval `(-|m|, |m|)` of width `2 |m|` carries no spectrum.
+
+### 6.3 The gap is exactly `2 |m|` for odd `N` (`exists_staggeredPathHamiltonian_mulVec_abs_eq`)
+
+For odd `N`, `pathSinVec N ((N + 1) / 2)` has eigenvalue `2 cos (π / 2) = 0` under `openChainAdj N` and vanishes on the odd vertices, so it is fixed by `pathSublattice N` and is an eigenvector of `staggeredPathHamiltonian t m N` with eigenvalue `m`. Prove that some eigenvalue `E` has `|E| = |m|`.
+*Source:* J. Kogut and L. Susskind, *Hamiltonian formulation of Wilson's lattice gauge theories*, Phys. Rev. D 11 (1975), 395–408.
+
 ## Scope and ownership
 
 - This roadmap owns the Mathlib-based open-chain Hamiltonian, position observable, fundamental transport mode `modeOneState`, tight-binding group-velocity and step-time identities, closed-form dimensionless constant `C_N(d)` and its asymptotic limit, and the transfer-matrix spectral-gap correlation-decay prerequisite on the discrete lattice.
@@ -115,6 +133,7 @@ With `mandelstamTammRatio d = 1 / coherenceConstantSq d`, the ratio `⟨J⟩² /
 
 ## References
 
+- J. Kogut and L. Susskind, *Hamiltonian formulation of Wilson's lattice gauge theories*, Phys. Rev. D 11 (1975), 395–408, DOI `10.1103/PhysRevD.11.395`.
 - A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), DOI `10.1007/978-1-4614-1939-6`, §1.4.4 (*The path*, p. 9).
 - `leanprover-community/physlib` (prior formalization):
   - `PhyslibAlpha/CondensedMatter/TightBindingChain/VelocityBand/Basic.lean` (`TightBindingChain.threshold`)

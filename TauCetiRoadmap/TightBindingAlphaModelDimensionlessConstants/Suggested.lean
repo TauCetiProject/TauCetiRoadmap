@@ -297,4 +297,40 @@ theorem one_sub_mandelstamTammRatio {d : ℕ} (hC : coherenceConstantSq d ≠ 0)
     1 - mandelstamTammRatio d = massConstantSq d / coherenceConstantSq d := by
   sorry
 
+/-! ## Layer 6: Staggered mass and the Dirac gap -/
+
+/-- The sublattice sign matrix `diagonal ((-1) ^ x)` of the path. -/
+noncomputable def pathSublattice (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
+  Matrix.diagonal fun x => (-1) ^ (x : ℕ)
+
+/-- The open chain with staggered (Kogut–Susskind) mass `m`: `m S - t A(P_N)`. -/
+noncomputable def staggeredPathHamiltonian (t m : ℝ) (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
+  m • pathSublattice N - t • openChainAdj N
+
+/-- `README.md`, Layer 6, `6.1`: the sublattice sign squares to the identity. -/
+theorem pathSublattice_mul_self (N : ℕ) : pathSublattice N * pathSublattice N = 1 := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.1`: the sublattice sign anticommutes with the path adjacency. -/
+theorem pathSublattice_mul_adjMatrix (N : ℕ) :
+    pathSublattice N * openChainAdj N = -(openChainAdj N * pathSublattice N) := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.2`: `‖(m S - t A) v‖² = m² ‖v‖² + t² ‖A v‖²`. -/
+theorem staggeredPathHamiltonian_mulVec_dotProduct_self (t m : ℝ) (N : ℕ) (v : Fin N → ℝ) :
+    (staggeredPathHamiltonian t m N *ᵥ v) ⬝ᵥ (staggeredPathHamiltonian t m N *ᵥ v) =
+      m ^ 2 * (v ⬝ᵥ v) + t ^ 2 * ((openChainAdj N *ᵥ v) ⬝ᵥ (openChainAdj N *ᵥ v)) := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.2`: every eigenvalue `E` satisfies `|m| ≤ |E|`. -/
+theorem abs_le_abs_of_staggeredPathHamiltonian_mulVec {t m E : ℝ} {N : ℕ} {v : Fin N → ℝ}
+    (hv : v ≠ 0) (hE : staggeredPathHamiltonian t m N *ᵥ v = E • v) : |m| ≤ |E| := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.3`: for odd `N` the bound is attained, so the gap is `2 |m|`. -/
+theorem exists_staggeredPathHamiltonian_mulVec_abs_eq {N : ℕ} (hN : Odd N) (t m : ℝ) :
+    ∃ (E : ℝ) (v : Fin N → ℝ), v ≠ 0 ∧ staggeredPathHamiltonian t m N *ᵥ v = E • v ∧
+      |E| = |m| := by
+  sorry
+
 end TauCetiRoadmap.TightBindingAlphaModelDimensionlessConstants
