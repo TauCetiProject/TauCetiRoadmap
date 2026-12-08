@@ -163,8 +163,8 @@ theorem areaEntropy_bitArea {kB G hbar c : ℝ} (hG : G ≠ 0) (hhb : hbar ≠ 0
     areaEntropy kB G hbar c (bitArea G hbar c) = kB * Real.log 2 := by
   sorry
 
-/-- `README.md`, Layer 3, `3.2`: Clausius slope identity `T_GH · (k_B c³ / (4 G ħ)) = H c³ / (8 π G)`
-(`kB, hbar ≠ 0`). -/
+/-- `README.md`, Layer 3, `3.2`: Clausius slope identity
+`T_GH · (k_B c³ / (4 G ħ)) = H c³ / (8 π G)` (`kB, hbar ≠ 0`). -/
 theorem clausius_density {kB G hbar c H : ℝ} (hkB : kB ≠ 0) (hhb : hbar ≠ 0) :
     gibbonsHawkingTemperature kB hbar H * (kB * c ^ 3 / (4 * G * hbar)) =
       H * c ^ 3 / (8 * Real.pi * G) := by
