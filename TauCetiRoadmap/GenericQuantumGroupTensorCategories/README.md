@@ -299,7 +299,7 @@ hexagons and ribbon structure.
 
 Layer 3 supplies finite-dimensional density and double-centralizer
 refinements for 2.1. The simultaneous finite-family split-simple
-coefficient consequence is proved here. 
+coefficient consequence is proved here.
 
 ### From Mathlib and Tau Ceti
 
