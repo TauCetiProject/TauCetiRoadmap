@@ -405,6 +405,7 @@ body:
         - GromovHausdorffProkhorov
         - GromovWittenTheory
         - GrossZagierAndArithmeticHeights
+        - GrossZagierAndArithmeticHeightsPartII
         - GrothendieckEulerForms
         - GroupActionsOnRiemannSurfaces
         - GroupSchemesOverABase
@@ -525,6 +526,7 @@ body:
         - LinearMultistepMethods
         - LinearQuadraticControl
         - LinearSystemsAndControl
+        - LocalAnabelianGeometry
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
         - LocalGaloisDeformationRingsPartII
@@ -763,6 +765,7 @@ body:
         - Rank24LatticeConstructions
         - RankOneConverse
         - RankZeroOneBSDPartII
+        - RationalAnalyticPrismatization
         - RationalHomotopyModels
         - ReLUNetworkExpressivity
         - RealAnalyticGeometry
