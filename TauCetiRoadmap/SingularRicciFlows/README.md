@@ -90,8 +90,14 @@ metrics, then of Ricci flow with surgery, then of singular Ricci flows.
    sectional curvatures at least `−R/10`, then `c₀ |Rm| ≤ R`. The curvature scale of a point of a
    Riemannian three-manifold is `ρ = min(R₊^{−1/2}, (c₀ |Rm|)^{−1/2})`, with `R₊ = max(R, 0)` and
    `ρ = ∞` at flat points (Bamler–Kleiner 2019, Definition 3.18). There is a universal `C` with
-   `C⁻¹ ρ^{−2} ≤ |Rm| ≤ C ρ^{−2}` (Lemma 3.20). Every statement of this roadmap is invariant
-   under replacing `ρ` by another function with this two-sided bound, after changing constants.
+   `C⁻¹ ρ^{−2} ≤ |Rm| ≤ C ρ^{−2}` (Lemma 3.20). The definitions of Layer 1 and the theorems of
+   §5.3 are invariant under replacing `ρ` by another function with this two-sided bound, after
+   changing constants (Bamler–Kleiner 2022, §5, after (5.3), for its main results). Two statements
+   use this particular `ρ`: the identity `ρ = R^{−1/2}` of §1.2 at points satisfying the canonical
+   neighbourhood assumption (with `ρ′ = |Rm|^{−1/2}` the ratio `R/|Rm|` is `1` on the round
+   cylinder and `√3` on the round sphere, so no change of constants restores an identity), which
+   §7.3's route for item 7 uses; and the hypothesis that the scale has not decreased in §4.3's
+   Bryant-like geometry (Bamler–Kleiner 2019, remark after Lemma 3.32).
 4. **Closeness.** A pointed Riemannian manifold `(M, g, x)` is `ε`-close to `(M̄, ḡ, x̄)` at scale
    `λ > 0` when there is a diffeomorphism onto its image `ψ : B^{M̄}(x̄, ε⁻¹) → M` with
    `ψ(x̄) = x` and `‖λ⁻² ψ* g − ḡ‖_{C^{[ε⁻¹]}} < ε` on that ball, where the norm is the sum of the
@@ -370,7 +376,9 @@ isometry,
    two-spheres, whose blow-downs `(M, R(x, s) g_s, x)` as `s → −∞` converge to a pointed round
    cylinder or Bryant soliton;
 
-and in cases 1–3 it is a `κ₀`-solution. Routes: for noncompact solutions, Brendle 2020, Theorems
+and in cases 1, 3 and 4 it is a `κ₀`-solution (Bamler–Kleiner 2022, Lemma C.1(a); the last
+sentence of Bamler–Kleiner 2019, Theorem 3.2, says cases (a)–(c), which include the round
+quotients of case 2, and is corrected here). Routes: for noncompact solutions, Brendle 2020, Theorems
 1.1–1.3 (the rotationally symmetric case, then rotational symmetry of noncompact `κ`-solutions
 with positive sectional curvature, with the splitting off of a line otherwise); for compact solutions, Bamler–Kleiner's rotational symmetry paper, Theorem 1.3
 (every three-dimensional `κ`-solution is rotationally symmetric or a round quotient), and
@@ -384,8 +392,10 @@ universal `κ₀` of §2.1.
 - *Orientability.* The quotient `RP² × ℝ` of the cylinder is a `κ`-solution only on a
   nonorientable manifold, and is excluded by Conventions 1, consistently with case 1.
 - *Uniform `κ₀`.* Round quotients `S³/Γ` with `|Γ|` growing have no common noncollapsing
-  constant (Poincare3D §4.2, Checks), which is why the universal `κ₀` is asserted only in cases
-  1–3 and case 2 is listed separately in the compactness theorem.
+  constant (Poincare3D §4.2, Checks), which is why the universal `κ₀` is asserted only outside
+  case 2 and case 2 is listed separately in the compactness theorem. For the round `S³/Γ` of
+  curvature `1`, `|Rm| = 2√3`, so the noncollapsing condition applies at `r = 12^{−1/4}` and gives
+  `κ ≤ vol(S³/Γ)/r³ = 2π²/(|Γ| r³)`, which tends to `0` as `|Γ|` grows.
 
 *Needs:* §§2.1–2.2; Poincare3D §§4.1–4.2.
 
@@ -411,7 +421,8 @@ Theorem 2.20, Lemma 2.26): the comparison maps preserve the time function, and t
 fields converge.
 
 **Checks.**
-- *Complete case.* With `ψ` the distance from a fixed point, Theorem 2.5 recovers Hamilton's
+- *Complete case.* With `ψ` a smoothing of the distance from a fixed point with controlled
+  derivatives (the distance itself is not smooth, as Definition 2.1 requires), Theorem 2.5 recovers Hamilton's
   compactness theorem of Poincare3D §2.4 for pointed complete manifolds with bounded geometry on
   balls.
 
@@ -567,13 +578,13 @@ Layers 1–3; Poincare3D §§2.3, 5.1; DifferentialGeometry Layer 5.
 
 ### 5.1 Harmonic map heat flow between spacetimes
 
-Develop the analytic tools of Bamler–Kleiner 2022, §6.5 and Appendix A, on possibly noncompact
+Develop the analytic tools of Bamler–Kleiner 2022, §§6.5–6.6 and Appendix A, on possibly noncompact
 and incomplete flows:
 
 - the harmonic map heat flow `∂_t χ = Δ_{g′, g} χ` of maps `χ_t : M′ → M` between two families
   of metrics `g′` on `M′` and `g` on `M`, its Ricci–DeTurck perturbation `h = (χ⁻¹)* g′ − g`, a
   tensor on `M` when the `χ_t` are diffeomorphisms, and the equation it satisfies (Definitions
-  6.11, A.1; §6.5, (6.13)–(6.15)); on spacetimes, time-equivariant maps evolving by harmonic map heat flow (Definition 6.19),
+  6.11, A.1; §6.5, (6.13)–(6.15)); on spacetimes (§6.6), time-equivariant maps evolving by harmonic map heat flow (Definition 6.19),
   `∂_t`-preserving maps (Definition 6.18), Ricci–DeTurck perturbations on domains of `𝓜`
   (Definition 6.21) and Lemma 6.23;
 - local derivative estimates for the Ricci–DeTurck flow and for harmonic map heat flow (Lemmas
@@ -801,20 +812,55 @@ with sufficiently precise cutoff:
      comparison, run from `T₁` along each path of components with this class, bounds the
      extinction time in terms of `T₁` and the slice `M_{T₁}` (Morgan–Tian, §3.2).
 
-   **Parameter-uniform form** (used by §7.3 items 3 and 7 to pass to singular Ricci flows): for
-   a fixed normalized `g₀` on `M` there is `t̄(g₀)` such that every Ricci flow with surgery from
-   `g₀` with sufficiently precise cutoff is, for `t ≥ t̄`, empty when `M` has no aspherical
-   factor, and otherwise has only components that are irreducible and aspherical or copies of
-   `S³` (the form used in Bamler–Kleiner 2017, proof of Theorem 2.16(3)). For irreducible `M` the
-   route is Perelman's: every surgery is topologically trivial, with a `(1 + ξ)`-Lipschitz
-   diffeomorphism from the pre-surgery component onto one post-surgery component and spheres as
-   the others (Perelman 2003b, §1.3), so every component is a copy of `M` or of `S³`; and when
-   `M` is not aspherical the extinction time is bounded in terms of `A(α, g₀)` and a lower bound
-   for `R_min(g₀)` alone (Lemma 1.2 and §1.3; §1.4 records the bound in terms of the initial
-   metric), neither of which depends on the surgery parameters. For reducible `M` the
-   parameter-uniform form is a target owned here; the route of the previous paragraph does not
-   give it, because the time of the last homotopically essential surgery, the time `T₁` and the
-   slice `M_{T₁}` depend on the flow (Morgan–Tian, §2.4 and §3.2).
+   **Parameter-uniform form for irreducible `M`** (used by §7.3 items 3 and 7 to pass to
+   singular Ricci flows): for a fixed normalized `g₀` on an irreducible `M` there is `t̄(g₀)` such
+   that every Ricci flow with surgery from `g₀` with sufficiently precise cutoff is, for `t ≥ t̄`,
+   empty when `M` is not aspherical, and otherwise has only components that are copies of `M` or
+   of `S³` (the form used in Bamler–Kleiner 2017, proof of Theorem 2.16(3)). The route is
+   Perelman's: every surgery is topologically trivial, with a `(1 + ξ)`-Lipschitz diffeomorphism
+   from the pre-surgery component onto one post-surgery component and spheres as the others
+   (Perelman 2003b, §1.3), so every component is a copy of `M` or of `S³`; and when `M` is not
+   aspherical the extinction time is bounded in terms of `A(α, g₀)` and a lower bound for
+   `R_min(g₀)` alone (Lemma 1.2 and §1.3; §1.4 records the bound in terms of the initial metric),
+   neither of which depends on the surgery parameters. For reducible `M` this roadmap does not
+   claim the parameter-uniform form: the route of the previous paragraph does not give it, because
+   the time of the last homotopically essential surgery, the time `T₁` and the slice `M_{T₁}`
+   depend on the flow (Morgan–Tian, §2.4 and §3.2). §7.3 needs only the following.
+
+   **Uniform time of the first essential surgery** (the roadmap's own statement, from the proofs
+   of Morgan–Tian, Lemma 18.11 and Proposition 18.9): let `M` be connected with `π₂(M) ≠ 0`, let
+   `g₀` be normalized, let `W₂(g₀) > 0` be the least area of a homotopically nontrivial sphere in
+   `(M, g₀)` (Lemma 18.10), and put `t* = ((1 + W₂(g₀)/4π)⁴ − 1)/4`. Then in every Ricci flow with
+   surgery from `g₀` with sufficiently precise cutoff, every component of the slice at every time
+   `t > t*` is `S³` or has fewer prime summands than `M`, and its prime summands other than `S³`
+   are among those of `M`. The time `t*` depends only on `W₂(g₀)`, not on the surgery parameters.
+   Route:
+   - Let `X(t)` be the path of components with `X(0) = M`, continued through surgery times as in
+     Morgan–Tian, §2.4, until the first surgery time `T` at which `X` is removed or one of its
+     surgery spheres is homotopically essential (Definition 18.6). On `[0, T)` every surgery on
+     `X` is along homotopically trivial spheres, so `X(t)` is homotopy equivalent to `M` and has
+     `π₂ ≠ 0`. The proof of Lemma 18.11 uses only this: the forward estimate
+     `D⁺W₂ ≤ −4π − (R_min/2) W₂` at every time (Claim 18.12), and `W₂(t) ≤ liminf_{t′→t−} W₂(t′)`
+     at a surgery time through the `(1 + η)`-Lipschitz homotopy equivalences of Proposition 15.12,
+     which exist because the surgery spheres in `X` are homotopically trivial, so separating.
+     So it holds on `[0, T)`, not only after the last essential surgery.
+   - With `R_min(t) ≥ −6/(1 + 4t)` (normalized initial data; Morgan–Tian, proof of
+     Proposition 18.9) and Lemma 2.22, `W₂(t) ≤ w₂(t)` on `[0, T)`, where
+     `w₂(t) = (1 + 4t)^{3/4} (W₂(g₀) + 4π − 4π (1 + 4t)^{1/4})` solves
+     `w₂′ = −4π + 3 w₂/(1 + 4t)` with `w₂(0) = W₂(g₀)` (Proposition 18.9 with `T₀ = 0`). Since
+     `w₂ < 0` on `(t*, ∞)` and `W₂ > 0`, `T ≤ t*`.
+   - Topology. A homotopically trivial embedded sphere bounds a homotopy ball (Morgan–Tian, proof of
+     Claim 18.8), hence a ball by the Poincaré conjecture (GeometricTopology §8.6). So before `T`
+     the components other than `X` are copies of `S³`, and the descendants of a copy of `S³` are
+     copies of `S³`; if `X` is removed at `T`, only copies of `S³` remain. An essential surgery
+     sphere either separates `X` as `A # B` with `A` and `B` not `S³`, or is non-separating with
+     `X = X′ # (S² × S¹)`; by uniqueness of the prime decomposition (GeometricTopology §8.2), every
+     component obtained has fewer prime summands than `X`, all among those of `X`, and no later
+     surgery along a sphere increases the number of prime summands of a component or introduces new
+     ones.
+
+   This does not bound the times of later essential surgeries; §7.3 uses it only through an
+   induction on singular Ricci flows.
 3. **Late components** (Bamler 2018, Theorem 1.1): the flow has only finitely many surgeries,
    and `|Rm| < C t⁻¹` for `t ≥ T`; with item 2, every component after the last surgery is
    aspherical (Bamler 2018, Theorem 1.4).
@@ -876,10 +922,7 @@ flow `𝓜` with closed orientable initial slice `𝓜₀`:
 
 Routes (Bamler–Kleiner 2017, proof of Theorem 2.16; Bamler–Kleiner 2023, proof of Theorem 2.6): item
 1 from Kleiner–Lott, Proposition 5.31 (§4.3); item 2 from §4.4's finiteness of bad worldlines; item
-3 from the parameter-uniform form of §7.2 item 2 for the initial metric of `𝓜₀`, through §5.3's
-convergence of surgery (a compact domain with spherical boundary whose interior is a component of
-`𝓜_t` embeds in the time-`t` slice of a Ricci flow with surgery from `𝓜₀`, Bamler–Kleiner 2017,
-proof of Theorem 2.16(3)); item 4 with Hamilton's convergence theorem (RicciFlow §7.1) and the
+3 by the induction below; item 4 with Hamilton's convergence theorem (RicciFlow §7.1) and the
 derivative bound of Bamler–Kleiner 2022, Lemma 8.1; item 5 by passing Perelman's monotone quantity
 `R_min V^{2/3}` and the thick–thin decomposition (§7.2 item 4) to the limit through Kleiner–Lott's
 convergence (§3.3), then §7.1's stability of hyperbolic metrics; item 6 from §7.2 items 3 and 5(c)
@@ -887,9 +930,7 @@ passed to the singular flow (at the dense non-singular times of §4.4), the excl
 torus-fibred alternative for non-Haken Nil manifolds (Bamler–Kleiner 2023, Lemma 2.7), §5.3's weak
 stability for the continuity of `T`, and §7.1's almost-flat stability. Item 7, by a route that is
 the roadmap's own. For `h ∈ Met(M)` let `𝓜^h` be the singular Ricci flow of `(M, h)`, unique by
-§5.3, and `T_ext(h)` its extinction time. First, `T_ext(h) < ∞`: the parameter-uniform form of §7.2
-item 2 for the normalized rescaling of `h`, passed to the limit through §5.3's convergence of
-surgery. Second, `T_ext` is upper semicontinuous on `Met(M)`. Let `𝓜^h_T = ∅` and fix `r ≤ T⁻¹`
+§5.3, and `T_ext(h)` its extinction time. First, `T_ext(h) < ∞`, by the induction below. Second, `T_ext` is upper semicontinuous on `Met(M)`. Let `𝓜^h_T = ∅` and fix `r ≤ T⁻¹`
 smaller than the scale `r_{can,ε₀}(r_initial(M, h′), T)` of Bamler–Kleiner 2019, Lemma 3.27(a), for
 all `h′` near `h` (continuity of `r_initial`, §1.4). For `h′` close enough to `h` the identity of
 `M` is a `δ(𝓜^h, r)`-isometry (Definition 3.33), so it extends to an `r`-isometry `φ̂ : U → U′` from
@@ -898,8 +939,35 @@ all `h′` near `h` (continuity of `r_initial`, §1.4). For `h′` close enough 
 neighbourhood assumption holds, so `R = ρ^{−2} ≥ r^{−2}` (§1.2); and §4.1's bound with the reaction
 term `(2/3) R²`, applied to the slab `𝓜^{h′}_{[T, ∞)}`, on which `R` is proper on bounded time
 intervals by §4.3's properness, makes `𝓜^{h′}` extinct by `T + (3/2) r²`. Third, a compact `K` is
-covered by finitely many such neighbourhoods, which gives `T_ext`. For irreducible `M` every step
-has a route; for reducible `M` the first step rests on the target of §7.2 item 2.
+covered by finitely many such neighbourhoods, which gives `T_ext`.
+
+Item 3 and the first step of item 7, by induction on the number `n(M)` of prime summands of
+`M = 𝓜₀` other than `S³`; this route is the roadmap's own and is in none of the cited sources
+(Bamler–Kleiner 2017, proof of Theorem 2.16(3), asserts a time uniform over surgery flows by
+citation). The statement proved for `M` is item 3 for every singular Ricci flow with initial slice
+diffeomorphic to `M`, and, when `M` is a connected sum of spherical space forms and copies of
+`S² × S¹`, finite extinction of every such flow. Rescale so that the initial metric `g₀` is
+normalized.
+
+- *`π₂(M) = 0`.* Then `M` is irreducible: a sphere not bounding a ball is homotopically essential
+  (§7.2 item 2, topology). The parameter-uniform form of §7.2 item 2 for `g₀` passes to `𝓜`
+  through §5.3's convergence of surgery (a compact domain with spherical boundary whose interior is
+  a component of `𝓜_t` embeds in the time-`t` slice of a Ricci flow with surgery from `g₀`,
+  Bamler–Kleiner 2017, proof of Theorem 2.16(3)). This includes `n(M) ≤ 1` except `S² × S¹`.
+- *`π₂(M) ≠ 0`.* Take `t*` from §7.2 item 2 (uniform time of the first essential surgery) and a
+  non-singular time `t₁ > t*` (§4.4), so every component `C` of `𝓜_{t₁}` is closed. By §5.3's
+  convergence of surgery (in the sense of §3.3, whose comparison maps cover every region
+  `{t ≤ t̄, R ≤ R̄}` for large `j`), for small surgery scale a time-preserving comparison map
+  embeds `C` into the time-`t₁` slice of the spacetime of a Ricci flow with surgery from `g₀`
+  (§1.5; at a surgery time that slice is open in the post-surgery manifold). A closed
+  three-manifold embedded in a three-manifold is open and compact, so it is a whole component; by
+  §7.2 item 2, `C` is `S³` or has fewer prime summands than `M`, all among those of `M`.
+- *Induction.* The conditions of §1.4 restrict to `𝓜_{[t₁, ∞)}`, so after shifting time it is a
+  singular Ricci flow with initial slice `𝓜_{t₁}`, hence by §5.3's uniqueness the disjoint union
+  of the singular Ricci flows of the finitely many components `C`. The induction hypothesis for
+  each `C` gives item 3 for `𝓜` from `t₁` plus the largest of their times, and finite extinction
+  when `M` is a connected sum of spherical space forms and copies of `S² × S¹`, since then so is
+  each `C`.
 
 **Checks.**
 - *`S³`.* For `𝓜₀ = S³` item 4 holds with `ω = 0`: filling discards every punctured `S³`, so
@@ -951,7 +1019,8 @@ This roadmap owns, for three-dimensional orientable flows unless said otherwise:
 - stability of the Ricci flow near hyperbolic metrics in every dimension at least three and near
   almost flat metrics in every dimension, extinction and long-time behaviour of Ricci flow with
   surgery (Perelman's extinction theorems, with Morgan and Tian's extinction argument beyond
-  simply connected data and its parameter-uniform form, Bamler's finiteness of surgeries and
+  simply connected data, its parameter-uniform form for irreducible manifolds and the uniform time
+  of the first homotopically essential surgery, Bamler's finiteness of surgeries and
   geometric behaviour, Kleiner and Lott's locally collapsed three-manifolds), and the long-time
   structure of singular Ricci flows, including the upper semicontinuity of the extinction time in
   the initial metric (Layer 7).
