@@ -31,15 +31,16 @@ statements with `sorry` are the finite formula for `T(g)` (`mem_preorderingClosu
 membership criterion for the real radical (`Ideal.mem_realRadical_iff`) and the two statements on
 polynomials in one variable.
 
-Fourteen statements have short proofs from the pinned libraries and are proved here, without
-`sorry`; they are not targets: `preorderingClosure_le_iff`,
-`isPreordering_preorderingClosure_iff`, `map_preorderingClosure_le`, `map_preorderingClosure`,
-`exists_le_isOrdering_of_isPreordering`, `Ideal.isReal_iff_isFormallyReal_quotient`,
-`Ideal.IsReal.isRadical`, `Ideal.IsReal.of_mem_minimalPrimes`,
-`Ideal.isReal_iff_isSemireal_fractionRing`, `Ideal.isReal_realRadical`,
-`Ideal.realRadical_le_iff`, `Ideal.realRadical_eq_sInf`, `pythagorasNumber_le_iff` and
-`pfisterForm_neg_one`. One statement is derived here from an admitted one and is not a target
-either: Pfister's bound `exists_eq_sum_sq_of_isSumSq_of_trdeg_le`, from
+Fourteen statements are proved here, without `sorry`, from the pinned libraries. Ten are targets
+whose proofs are given, to be moved to Tau Ceti as they stand; the routes use them:
+`map_preorderingClosure_le`, `map_preorderingClosure`, `exists_le_isOrdering_of_isPreordering`,
+`Ideal.isReal_iff_isFormallyReal_quotient`, `Ideal.IsReal.isRadical`,
+`Ideal.IsReal.of_mem_minimalPrimes`, `Ideal.isReal_iff_isSemireal_fractionRing`,
+`Ideal.realRadical_eq_sInf`, `pythagorasNumber_le_iff` and `pfisterForm_neg_one`. Four hold by
+unfolding a definition and are sanity checks of the definitions, moved with them:
+`preorderingClosure_le_iff`, `isPreordering_preorderingClosure_iff`, `Ideal.isReal_realRadical`
+and `Ideal.realRadical_le_iff`. One statement is derived here from an admitted one, and its
+derivation is given as well: Pfister's bound `exists_eq_sum_sq_of_isSumSq_of_trdeg_le`, from
 `exists_sum_pfisterForm_mul_sq_eq_of_isSumSq`.
 
 The README's other targets are stated there in prose, each because it is a short step from a
@@ -80,8 +81,8 @@ the docstrings of the statements that use them.
 
 The declarations live in the namespace `TauCetiRoadmap.PositivstellensatzAndHilbertSeventeenth`;
 in Tau Ceti they belong to the namespace `TauCeti` or to the namespaces of the objects they are
-about. `IsArchimedeanCone` is a verbatim local copy of a definition owned by the roadmap on
-multivariate moment problems (its §1.1).
+about. `IsArchimedeanCone` is a verbatim local copy of a definition owned by the roadmap
+MultivariateMomentProblemsAndPositivstellensatze (its §1.1).
 -/
 
 noncomputable section
@@ -98,7 +99,7 @@ section LocalCopy
 
 variable {A : Type*} [CommRing A] [Algebra ℝ A]
 
-/-- Verbatim copy of §1.1 of the roadmap on multivariate moment problems: a subset `Q` is
+/-- Verbatim copy of §1.1 of MultivariateMomentProblemsAndPositivstellensatze: a subset `Q` is
 Archimedean when every element is bounded above by a scalar: `c - a ∈ Q` for some real `c`
 (Schmüdgen 2017, Definition 12.5). -/
 def IsArchimedeanCone (Q : Set A) : Prop :=
@@ -119,7 +120,7 @@ def preorderingClosure (g : ι → A) : Subsemiring A :=
   Subsemiring.closure ({x | IsSquare x} ∪ Set.range g)
 
 /-- 1.1 `T(g)` is the least subsemiring containing the squares and the `g i`: the universal
-property of `Subsemiring.closure`. Proved here; API of the definition. -/
+property of `Subsemiring.closure`. Proved here by unfolding; a sanity check of the definition. -/
 theorem preorderingClosure_le_iff {g : ι → A} {S : Subsemiring A} :
     preorderingClosure g ≤ S ↔ (∀ x : A, IsSquare x → x ∈ S) ∧ ∀ i, g i ∈ S := by
   simp [preorderingClosure, Subsemiring.closure_le, Set.subset_def, or_imp, forall_and]
@@ -131,8 +132,8 @@ theorem mem_preorderingClosure_iff [Fintype ι] {g : ι → A} {p : A} :
       p = ∑ e ∈ Finset.univ.powerset, s e * ∏ i ∈ e, g i := by
   sorry
 
-/-- 1.1 `T(g)` is a preordering exactly when it does not contain `-1`. Proved here; API of the
-definition. -/
+/-- 1.1 `T(g)` is a preordering exactly when it does not contain `-1`. Proved here by unfolding;
+a sanity check of the definition. -/
 theorem isPreordering_preorderingClosure_iff (g : ι → A) :
     (preorderingClosure g).IsPreordering ↔ -1 ∉ preorderingClosure g :=
   ⟨fun h => h.neg_one_notMem, fun h => ⟨fun hx => Subsemiring.subset_closure (Or.inl hx), h⟩⟩
@@ -395,13 +396,13 @@ theorem Ideal.mem_realRadical_iff {I : Ideal A} {a : A} :
     a ∈ realRadical I ↔ ∃ m : ℕ, ∃ s : A, IsSumSq s ∧ a ^ (2 * m) + s ∈ I := by
   sorry
 
-/-- 3.2 The real radical is real: an intersection of real ideals is real. Proved here; API of
-the definition. -/
+/-- 3.2 The real radical is real: an intersection of real ideals is real. Proved here by
+unfolding; a sanity check of the definition. -/
 theorem Ideal.isReal_realRadical (I : Ideal A) : IsReal (realRadical I) :=
   fun n a h i => Ideal.mem_sInf.2 fun {_} hJ => hJ.2 n a (Ideal.mem_sInf.1 h hJ) i
 
-/-- 3.2 The real radical is the least real ideal containing `I`. Proved here; API of the
-definition. -/
+/-- 3.2 The real radical is the least real ideal containing `I`. Proved here by unfolding; a
+sanity check of the definition. -/
 theorem Ideal.realRadical_le_iff {I J : Ideal A} (hJ : IsReal J) : realRadical I ≤ J ↔ I ≤ J :=
   ⟨fun h => (le_sInf fun K (hK : I ≤ K ∧ Ideal.IsReal K) => hK.1).trans h,
     fun h => sInf_le ⟨h, hJ⟩⟩
@@ -545,7 +546,7 @@ theorem pfisterForm_neg_one {F : Type*} [Field F] :
 /-- 5.2 Pfister's bound: every sum of squares is a sum of `2ⁿ` squares (Bochnak–Coste–Roy,
 Theorem 6.4.17, p. 120, with `a₁ = ⋯ = aₙ = -1` in the sign convention of
 `TauCeti.pfisterForm`). Derived here from the admitted
-`exists_sum_pfisterForm_mul_sq_eq_of_isSumSq`; not a target. -/
+`exists_sum_pfisterForm_mul_sq_eq_of_isSumSq`; the derivation moves with that theorem. -/
 theorem exists_eq_sum_sq_of_isSumSq_of_trdeg_le (hF : Algebra.trdeg R F ≤ n) {b : F}
     (hb : IsSumSq b) : ∃ v : Fin (2 ^ n) → F, b = ∑ i, v i ^ 2 := by
   obtain ⟨v, hv⟩ := exists_sum_pfisterForm_mul_sq_eq_of_isSumSq hF (fun _ => -1) hb
@@ -625,19 +626,21 @@ theorem Polynomial.forall_nonneg_iff_even_rootMultiplicity (f : Polynomial R) :
       f = 0 ∨ (0 < f.leadingCoeff ∧ ∀ a : R, Even (f.rootMultiplicity a)) := by
   sorry
 
-/-- 7.2 The univariate core of the three-squares construction, after the paper of Pfister and
-Scheiderer, *An elementary proof of Hilbert's theorem on ternary quartics*; the route is written
-in the README. If `deg p₂ ≤ 2`, `p₂ ≥ 0`, `p₄ ≥ 0` and `p₃² ≤ 4 p₂ p₄` pointwise, then
+/-- 7.2 The univariate core of the three-squares construction (Pfister–Scheiderer, *An elementary
+proof of Hilbert's theorem on ternary quartics*, arXiv:1009.3144v1, §§2.1–2.3, pp. 6–7, for binary
+forms over `ℝ`); the route over every ordered real closed field is written in the README. If
+`deg p₂ ≤ 2`, `p₂ ≥ 0`, `p₄ ≥ 0` and `p₃² ≤ 4 p₂ p₄` pointwise, then
 `p₂ z² + p₃ z + p₄ = ξ² + (h₁ + l₁ z)² + (h₂ + l₂ z)²` for polynomials `l₁, l₂, h₁, h₂, ξ`. -/
 theorem Polynomial.exists_quartic_decomposition {p₂ p₃ p₄ : Polynomial R}
-    (hdeg : p₂.natDegree ≤ 2) (h₂ : ∀ t, 0 ≤ p₂.eval t) (h₄ : ∀ t, 0 ≤ p₄.eval t)
+    (hdeg : p₂.natDegree ≤ 2) (hp₂ : ∀ t, 0 ≤ p₂.eval t) (hp₄ : ∀ t, 0 ≤ p₄.eval t)
     (hD : ∀ t, p₃.eval t ^ 2 ≤ 4 * p₂.eval t * p₄.eval t) :
     ∃ l₁ l₂ h₁ h₂ ξ : Polynomial R, l₁ ^ 2 + l₂ ^ 2 = p₂ ∧ 2 * (h₁ * l₁ + h₂ * l₂) = p₃ ∧
       ξ ^ 2 + h₁ ^ 2 + h₂ ^ 2 = p₄ := by
   sorry
 
 /-- 7.3 A nonnegative ternary quartic form with a nontrivial zero is a sum of three squares of
-quadratic forms; the route, through 7.2, is written in the README. -/
+quadratic forms (Pfister–Scheiderer, arXiv:1009.3144v1, Proposition 2.4, p. 7, over `ℝ`); the
+route over every ordered real closed field, through 7.2, is written in the README. -/
 theorem exists_eq_sum_three_sq_of_eval_eq_zero {f : MvPolynomial (Fin 3) R}
     (hf : f.IsHomogeneous 4) (hnn : ∀ x : Fin 3 → R, 0 ≤ eval x f) {v : Fin 3 → R} (hv : v ≠ 0)
     (h0 : eval v f = 0) :

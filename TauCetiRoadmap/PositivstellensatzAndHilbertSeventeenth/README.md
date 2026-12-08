@@ -77,16 +77,18 @@ Pólya's theorem over Archimedean real closed fields.
   `⟨⟨a⟩⟩ = ⟨1, −a⟩`. Bochnak–Coste–Roy write `⟨⟨a⟩⟩ = ⟨1, a⟩` (Definition 6.4.10, p. 117); a
   statement for all `a` is the same in both conventions, and the form `⟨1, …, 1⟩` of dimension
   `2ⁿ` is the one with `a₁ = ⋯ = aₙ = −1` here.
-- **Proved API.** Fourteen statements of `Suggested.lean` have short proofs from the pinned
-  libraries and are proved there, without `sorry`; they are not targets:
-  `preorderingClosure_le_iff`, `isPreordering_preorderingClosure_iff`,
-  `map_preorderingClosure_le`, `map_preorderingClosure` (1.1);
+- **Proved API.** Fourteen statements of `Suggested.lean` are proved there, without `sorry`,
+  from the pinned libraries. Ten are targets whose proofs are given, to be moved to Tau Ceti as
+  they stand; the routes use them: `map_preorderingClosure_le`, `map_preorderingClosure` (1.1);
   `exists_le_isOrdering_of_isPreordering` (1.2); `Ideal.isReal_iff_isFormallyReal_quotient`,
   `Ideal.IsReal.isRadical`, `Ideal.IsReal.of_mem_minimalPrimes`,
-  `Ideal.isReal_iff_isSemireal_fractionRing` (3.1); `Ideal.isReal_realRadical`,
-  `Ideal.realRadical_le_iff`, `Ideal.realRadical_eq_sInf` (3.2); `pythagorasNumber_le_iff` (5.1);
-  `pfisterForm_neg_one` (5.2). One statement is derived there from an admitted one and is not a
-  target either: `exists_eq_sum_sq_of_isSumSq_of_trdeg_le` (5.2), from the theorem of 5.2.
+  `Ideal.isReal_iff_isSemireal_fractionRing` (3.1); `Ideal.realRadical_eq_sInf` (3.2);
+  `pythagorasNumber_le_iff` (5.1); `pfisterForm_neg_one` (5.2). Four hold by unfolding a
+  definition and are sanity checks of the definitions, moved with them:
+  `preorderingClosure_le_iff`, `isPreordering_preorderingClosure_iff` (1.1);
+  `Ideal.isReal_realRadical`, `Ideal.realRadical_le_iff` (3.2). One statement is derived there
+  from an admitted one and its derivation is given as well:
+  `exists_eq_sum_sq_of_isSumSq_of_trdeg_le` (5.2), from the theorem of 5.2.
 - Page numbers are printed pages.
 
 ## Layer 1: preorderings, prime cones and the formal Positivstellensatz
@@ -102,9 +104,10 @@ Ceti `Subsemiring.IsPreordering.adjoin`, `Subsemiring.IsPreordering.adjoin_le_if
 - **Finite families** (`mem_preorderingClosure_iff`): for a finite index type, `T(g)` consists of
   the sums `∑ₑ sₑ ∏_{i ∈ e} gᵢ` over the subsets `e` of the index type, with each `sₑ` a sum of
   squares (Prestel–Delzell, Notation 4.2.9, p. 90; Marshall, §2.1, p. 24).
-- *Proved API.* `T(g) ≤ S` exactly when `S` contains the squares and every `gᵢ`
-  (`preorderingClosure_le_iff`). `T(g)` is a preordering exactly when `−1 ∉ T(g)`
-  (`isPreordering_preorderingClosure_iff`). A ring homomorphism `f` maps `T(g)` into `T(f ∘ g)`
+- *Sanity checks of the definition, proved by unfolding it.* `T(g) ≤ S` exactly when `S`
+  contains the squares and every `gᵢ` (`preorderingClosure_le_iff`). `T(g)` is a preordering
+  exactly when `−1 ∉ T(g)` (`isPreordering_preorderingClosure_iff`).
+- *Proved API.* A ring homomorphism `f` maps `T(g)` into `T(f ∘ g)`
   (`map_preorderingClosure_le`), and onto it when `f` is surjective (`map_preorderingClosure`).
 - *Corollary.* For the empty family `T(g)` is the subsemiring of sums of squares.
 - *Corollary.* Adjoining one generator `a` to a family gives the cone `T(g) + a T(g)`; when
@@ -324,9 +327,9 @@ exponent. The statement on quotients is the definition read in `A / I`, after a 
 - *Proved API* (real primes, `Ideal.realRadical_eq_sInf`): the real radical is the intersection
   of the real prime ideals containing `I`; it is the unit ideal when there is none
   (Bochnak–Coste–Roy, Proposition 4.1.7, p. 85).
-- *Proved API.* The real radical is a real ideal, as an intersection of real ideals
-  (`Ideal.isReal_realRadical`), and for a real ideal `J` it is contained in `J` exactly when
-  `I ≤ J` (`Ideal.realRadical_le_iff`).
+- *Sanity checks of the definition, proved by unfolding it.* The real radical is a real ideal,
+  as an intersection of real ideals (`Ideal.isReal_realRadical`), and for a real ideal `J` it is
+  contained in `J` exactly when `I ≤ J` (`Ideal.realRadical_le_iff`).
 - *Corollary.* The radical of `I` is contained in its real radical, and `I` equals its real
   radical exactly when `I` is real.
 
@@ -505,7 +508,7 @@ quadratic extensions of real closed fields; Mathlib `Algebra.trdeg`.
 - *Derived corollary* (Pfister's bound, `exists_eq_sum_sq_of_isSumSq_of_trdeg_le`): in such a
   field every sum of squares is a sum of `2ⁿ` squares. This is the case `a₁ = ⋯ = aₙ = −1`, in
   which every weight is `1` (`pfisterForm_neg_one`, proved API). `Suggested.lean` derives the
-  bound from the theorem; it depends on the theorem and is not a target of its own.
+  bound from the theorem; the derivation is given there and moves with the theorem.
 - *Corollary* (Bochnak–Coste–Roy, Corollary 6.4.13, p. 118, in characteristic not `2`). The
   product of two sums of `2^m` squares in a field is a sum of `2^m` squares: when `2 ≠ 0` by
   roundness of the form `⟨1, …, 1⟩`; in characteristic `2` a sum of squares is a square.
@@ -581,12 +584,12 @@ growth of `p` by applying the lemma to an element that needs `p(F)` squares.
 
 Both theorems are over `ℝ`. A subset `Q` of an `ℝ`-algebra is Archimedean when for every `a`
 there is a real `c` with `c − a ∈ Q`; `IsArchimedeanCone` in `Suggested.lean` is a verbatim copy
-of the definition in §1.1 of the roadmap on multivariate moment problems and Positivstellensätze.
+of the definition in §1.1 of MultivariateMomentProblemsAndPositivstellensatze.
 
 ### 6.1 Wörmann's theorem
 
 *Needs:* 2.2; quadratic modules and the Archimedean property of §1.1, and the Archimedean
-criterion of §1.2, of the roadmap on multivariate moment problems and Positivstellensätze.
+criterion of §1.2, of MultivariateMomentProblemsAndPositivstellensatze.
 
 - **Wörmann's theorem** (`isArchimedeanCone_preorderingClosure_iff`): for a finite family `g` of
   real polynomials in finitely many variables, `T(g)` is Archimedean exactly when `K(g)` is
@@ -608,8 +611,8 @@ criterion of §1.2, of the roadmap on multivariate moment problems and Positivst
 
 ### 6.2 Schmüdgen's theorem
 
-*Needs:* 6.1; the representation theorem of §3.2 of the roadmap on multivariate moment problems
-and Positivstellensätze.
+*Needs:* 6.1; the representation theorem of §3.2 of
+MultivariateMomentProblemsAndPositivstellensatze.
 
 - **Schmüdgen's Positivstellensatz** (`mem_preorderingClosure_of_isCompact`): if `K(g)` is
   compact, every polynomial that is strictly positive on `K(g)` belongs to `T(g)` (Marshall,
@@ -657,7 +660,7 @@ polynomial over `R`.
   (Prasolov, §7.1.1, p. 243, over `ℝ`; Bochnak–Coste–Roy, Example 6.4.2, p. 114).
 - **Roots** (`Polynomial.forall_nonneg_iff_even_rootMultiplicity`): it is nonnegative exactly
   when it is zero, or its leading coefficient is positive and every root in `R` has even
-  multiplicity.
+  multiplicity. The statement is derived here, by the route below, and cites no source.
 
 *Proof route.* A nonnegative polynomial does not change sign at a root, so every root has even
 multiplicity (`Polynomial.sign_eval_eq_neg_sign_eval_iff_odd_rootMultiplicity`). The remaining
@@ -681,8 +684,12 @@ the statement over `ℝ`, with degree bounds; it is not used.
   polynomials in one variable over an ordered real closed field with `deg p₂ ≤ 2`, `p₂ ≥ 0`,
   `p₄ ≥ 0` and `p₃² ≤ 4 p₂ p₄` pointwise. Then there are polynomials `l₁, l₂, h₁, h₂, ξ` with
   `l₁² + l₂² = p₂`, `2(h₁l₁ + h₂l₂) = p₃` and `ξ² + h₁² + h₂² = p₄`, so that
-  `p₂ z² + p₃ z + p₄ = ξ² + (h₁ + l₁z)² + (h₂ + l₂z)²`. The method is that of the paper of
-  Pfister and Scheiderer listed in the references; the route is written here.
+  `p₂ z² + p₃ z + p₄ = ξ² + (h₁ + l₁z)² + (h₂ + l₂z)²` (Pfister–Scheiderer, arXiv:1009.3144v1,
+  §§2.1–2.3, pp. 6–7, with the same `l₁, l₂, h₁, h₂`, for binary forms over `ℝ`; the route here
+  is over every ordered real closed field).
+- *Norm form, a step of the route* (prose): for a positive definite quadratic `p₂`, every
+  nonnegative polynomial in one variable is `η² + p₂ ξ²` (Pfister–Scheiderer, Proposition 1.1
+  (a), p. 5, over `ℝ`).
 
 *Proof route.* A nonnegative `p₂` of degree at most `2` is zero, a square `l²`, or a positive
 definite quadratic. If `p₂ = 0` then `p₃ = 0`, and `p₄` is a sum of two squares by 7.1. If
@@ -720,7 +727,9 @@ with discriminant zero, that is `η²` with `η` of degree at most `1`, and
 
 - **Zero case** (`exists_eq_sum_three_sq_of_eval_eq_zero`): over an ordered real closed field, a
   nonnegative ternary quartic form with a nontrivial zero is a sum of three squares of quadratic
-  forms. The route is written here.
+  forms (Pfister–Scheiderer, arXiv:1009.3144v1, Proposition 2.4, p. 7, over `ℝ`; the route here
+  is over every ordered real closed field). The paper attributes this case to an earlier
+  article of Pfister, its reference [4].
 
 *Proof route.* After a linear change of variables the zero is `(0, 0, 1)`. Since the form is
 nonnegative, it has degree at most `2` in `z`: `f = p₂ z² + p₃ z + p₄` with binary forms `pᵢ` of
@@ -857,7 +866,8 @@ roadmap, hence in `R`. So `f` would be a sum of `N` such squares, a contradictio
 - **Pólya's theorem** (`coeff_pos_of_forall_pos`): over an Archimedean ordered real closed
   field, if a form `f` of degree `d` in `n` variables is positive on the standard simplex then
   for some `N` every monomial of degree `N + d` has a positive coefficient in
-  `(x₁ + ⋯ + xₙ)^N f`.
+  `(x₁ + ⋯ + xₙ)^N f`. The statement is derived here from §4.1 of
+  NonnegativePolynomialsAndSumsOfSquares, by the route below, and cites no source.
 
 *Proof route.* An Archimedean real closed field `R` is a subfield of `ℝ`
 (`ConditionallyCompleteLinearOrderedField.inducedOrderRingHom`); the sentence "`f > 0` on the
@@ -926,9 +936,9 @@ preserves the order.
 - **Completed/RealAlgebraicGeometry** proves that preorderings of fields extend to orderings (its
   Layer 1) and leaves the Positivstellensätze outside its scope. The ring-level statements of
   Layer 1 here generalize the field statements.
-- The roadmap on multivariate moment problems and Positivstellensätze owns quadratic modules,
-  the Archimedean property and its criterion (its §1.1–§1.2), the representation theorem
-  (§3.2) and Putinar's Positivstellensatz (§3.3). Schmüdgen's theorem and the Positivstellensatz
+- **MultivariateMomentProblemsAndPositivstellensatze** owns quadratic modules, the Archimedean
+  property and its criterion (its §1.1–§1.2), the representation theorem (§3.2) and Putinar's
+  Positivstellensatz (§3.3). Schmüdgen's theorem and the Positivstellensatz
   of Krivine and Stengle are owned here; Putinar's theorem is not stated here.
 - The roadmap UniformQuantifierEliminationForRealClosedFields owns the polynomial forms of
   Tarski's elimination: the Tarski–Seidenberg principle and the projection of uniformly
@@ -1046,12 +1056,13 @@ bound: for a form `f` of degree `d` with `f ≥ λ > 0` on the standard simplex 
 of `(x₁ + ⋯ + xₙ)^N f` in degree `N + d` positive), all over `ℝ` (8.1, 8.2). Its §2.1 (one
 variable, with degree bounds) is the statement of 7.1 over `ℝ` and is not consumed.
 
-### From the roadmap on multivariate moment problems and Positivstellensätze
+### From MultivariateMomentProblemsAndPositivstellensatze
 
 Its §1.1 (quadratic modules and the Archimedean property; the definition copied as
 `IsArchimedeanCone`), §1.2 (a quadratic module of `ℝ[x₁, …, xₙ]` is Archimedean exactly when it
-contains `N − ∑ xᵢ²` for some `N`) and §3.2 (the representation theorem for Archimedean
-quadratic modules) (6.1, 6.2).
+contains `N − ∑ xᵢ²` for some `N`) and §3.2 (the representation theorem: for an Archimedean
+quadratic module or preprime `Q`, an element that is positive under every character nonnegative
+on `Q` lies in `Q`) (6.1, 6.2).
 
 [rspi]: ../RealSurfacePeriodIndex/README.md
 [k3]: ../K3BlochGroups/README.md
@@ -1135,5 +1146,10 @@ quadratic modules) (6.1, 6.2).
   §7.1.1 (p. 243), Theorem 7.1.6 (p. 251), §7.1.4 and Theorem 7.1.8 (p. 253), Lemma 7.1.10 and
   its proof (pp. 256–258), Theorem 7.3.4 (p. 275).
 - A. Pfister, C. Scheiderer, An elementary proof of Hilbert's theorem on ternary quartics,
-  *Journal of Algebra* 371 (2012). Cited by title, for the method of 7.2 and 7.3; no statement
-  here rests on it, and the routes of 7.2, 7.3 and 7.5 are written out in this roadmap.
+  arXiv:1009.3144v1 (2010); the published version is in *Journal of Algebra* 371 (2012). The
+  numbers and pages are those of the arXiv version: Proposition 1.1 (a) (p. 5), Corollary 1.2
+  (p. 6), §§2.1–2.3 (pp. 6–7) and Proposition 2.4 (p. 7), all over `ℝ` (7.2, 7.3). The routes of
+  7.2 and 7.3 are written out in this roadmap over every ordered real closed field: the
+  discriminant of `q − s p₂` replaces the normalization `q = x² + 1`, and a divisibility
+  argument modulo `p₂` replaces the factorization over `ℂ`. The route of 7.5 uses 7.3 and is
+  otherwise not the paper's.
