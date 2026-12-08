@@ -16,9 +16,9 @@ The headline theorems are these.
   monotone with modulus `α` and `L`-Lipschitz on `K`, and `0 < γ` with `γ L² < 2α` (so `α > 0`).
   The map `x ↦ P_K (x - γ F x)` contracts `K` with factor `√(1 - 2γα + γ²L²)`; its unique fixed
   point is the unique solution, and the iterates converge to it geometrically.
-- *Lions–Stampacchia.* For a bounded bilinear form `a` with `a(u, u) ≥ α ‖u‖²` and a nonempty
-  closed convex `K`, each bounded linear functional `ℓ` gives exactly one `u ∈ K` with
-  `a(u, v - u) ≥ ℓ(v - u)` for `v ∈ K`, and `α ‖u₁ - u₂‖ ≤ ‖ℓ₁ - ℓ₂‖`.
+- *Lions–Stampacchia.* For a bounded bilinear form `a` with `a(u, u) ≥ α ‖u‖²` for some `α > 0`
+  and a nonempty closed convex `K`, each bounded linear functional `ℓ` gives exactly one `u ∈ K`
+  with `a(u, v - u) ≥ ℓ(v - u)` for `v ∈ K`, and `α ‖u₁ - u₂‖ ≤ ‖ℓ₁ - ℓ₂‖`.
 - *Existence.* If `F` is continuous on a closed convex `K` and some `x₀ ∈ K` makes the set
   `{y ∈ K | ⟪F y, y - x₀⟫ ≤ 0}` compact, a solution exists. For compact `K` this is the
   Hartman–Stampacchia theorem. In a Hilbert space a monotone hemicontinuous operator on a
@@ -53,11 +53,13 @@ concave games.
 the pairing `innerₗ E` in the sense of ConvexAnalysisAndDuality §4.4: `⟪x - y, F x - F y⟫ ≥ 0`
 for `x, y ∈ K`. `IsMonotoneSet` is copied verbatim from there. `IsStrictlyMonotoneOn K F` asks
 `⟪x - y, F x - F y⟫ > 0` for distinct `x, y ∈ K`, and `IsStronglyMonotoneOnWith α K F` asks
-`α ‖x - y‖² ≤ ⟪x - y, F x - F y⟫` for `x, y ∈ K`; the modulus `α` is any real number, so that
-`α ≤ 0` is allowed and says nothing. `F` is hemicontinuous on `K`, `IsHemicontinuousOn K F`, when
-for `x, y ∈ K` and every `w ∈ E` the function `t ↦ ⟪F (x + t (y - x)), w⟫` is continuous on
-`[0, 1]`; an operator continuous on a convex `K` is hemicontinuous on it. Lipschitz continuity on
-`K` is Mathlib's `LipschitzOnWith L F K` with `L : ℝ≥0`.
+`α ‖x - y‖² ≤ ⟪x - y, F x - F y⟫` for `x, y ∈ K`; the modulus `α` is any real number. Modulus
+`0` is monotonicity, a negative modulus is still a condition (`F x = -2 x` on `ℝ` is not strongly
+monotone with modulus `-1`), and for `α ≤ 0` the bound of 1.3 holds trivially. `F` is
+hemicontinuous on `K`, `IsHemicontinuousOn K F`, when for `x, y ∈ K` and every `w ∈ E` the
+function `t ↦ ⟪F (x + t (y - x)), w⟫` is continuous on `[0, 1]`; an operator continuous on a
+convex `K` is hemicontinuous on it. Lipschitz continuity on `K` is Mathlib's
+`LipschitzOnWith L F K` with `L : ℝ≥0`.
 
 `P_K` is `convexProjection K` of FirstOrderOptimization §3.1, copied verbatim: the unique nearest
 point of `K` when it exists, and `x` otherwise. On a nonempty closed convex subset of a Hilbert
@@ -325,8 +327,8 @@ monotone.
 
 ### Examples
 
-- `K = [0, 1]` and `F x = -x`: 3.1 gives the solutions `0` and `1`; there is no uniqueness
-  without monotonicity.
+- `K = [0, 1]` and `F x = -x`: 3.1 applies; the solutions are `0` and `1`; there is no
+  uniqueness without monotonicity.
 
 ### Dependencies
 
@@ -594,10 +596,7 @@ bjbraams's `lean-CKMA` (commit `830a6508`, Apache-2.0) proves existence for hemi
 monotone maps on bounded closed convex sets of reflexive spaces
 (`exists_solution_variationalInequality`, `CKMA/Analysis/Nonlinear/Monotone/Variational.lean`,
 which gives 3.2), with Minty's lemma as a private lemma there. No declaration was copied from
-any of them. Tau Ceti at commit `9704c2d8`, after the pin, has `TauCeti.metricProj` and
-`TauCeti.metricProj_eq_iff`, which agree with `convexProjection` and its characterization on
-nonempty closed convex sets, and `ConvexOn.isMinOn_iff_forall_apply_sub_nonneg`, the minimizer
-characterization in the Examples of Layer 1.
+any of them.
 
 **Relation to PaperLib.** Solutions form the set `viSolutionSet K F`, where PaperLib has the
 predicate `IsVariationalInequalitySol K F x`, and the Lions–Stampacchia inequality is written with
