@@ -1081,6 +1081,8 @@ Fix an integer `L>14`, put `x=m^L` and `T=m²`, and let `S` be the sum of `Λ(n)
 - The density bound must be log-free: a factor `(log QT)^A` in §1.7 would multiply the last term of the partial summation by `(3 log m)^A`, which no fixed `L` keeps below `1/24` for every `m`.
 - §0.34 enters through §0.6: without it the region would allow one real zero `β` of a real character with `1−β` much smaller than `1/log m`, whose term `(x^β−(x/2)^β)/β` nearly cancels the principal term for every fixed `L`; the classical route then needs the Deuring–Heilbronn repulsion.
 
+See [99][R99], §6, Théorème 13, p. 39, where the least such prime is at most `m^(C₀)` for every `m≥2`, with an effectively computable `C₀`.
+
 *Needs:* §0.6; §1.4; §1.4c; §1.4d; §1.7; `DirichletCharacter.primitiveCharacter`; `DirichletCharacter.sum_char_inv_mul_char_eq`; `Nat.forall_exists_prime_gt_and_eq_mod`; the qualitative prime asymptotics listed under Prerequisites and boundaries.
 
 ### Proof-route checks
