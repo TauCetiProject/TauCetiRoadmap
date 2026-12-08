@@ -944,10 +944,12 @@ covered by finitely many such neighbourhoods, which gives `T_ext`.
 Item 3 and the first step of item 7, by induction on the number `n(M)` of prime summands of
 `M = 𝓜₀` other than `S³`; this route is the roadmap's own and is in none of the cited sources
 (Bamler–Kleiner 2017, proof of Theorem 2.16(3), asserts a time uniform over surgery flows by
-citation). The statement proved for `M` is item 3 for every singular Ricci flow with initial slice
-diffeomorphic to `M`, and, when `M` is a connected sum of spherical space forms and copies of
-`S² × S¹`, finite extinction of every such flow. Rescale so that the initial metric `g₀` is
-normalized.
+citation). The statement proved for connected `M` is item 3 for every singular Ricci flow with
+initial slice diffeomorphic to `M`, and, when `M` is a connected sum of spherical space forms and
+copies of `S² × S¹`, finite extinction of every such flow. For disconnected `𝓜₀`, item 3 follows by
+applying it to each of the finitely many components: as in the induction step, `𝓜` is by §5.3's
+uniqueness the disjoint union of their singular Ricci flows. Rescale so that the initial metric
+`g₀` is normalized.
 
 - *`π₂(M) = 0`.* Then `M` is irreducible: a sphere not bounding a ball is homotopically essential
   (§7.2 item 2, topology). The parameter-uniform form of §7.2 item 2 for `g₀` passes to `𝓜`
