@@ -68,16 +68,17 @@ a slug with the roadmap's id, an umbrella's included.
                                                         # have), whatever the generated files say
     python3 .github/scripts/gen_goals.py --items FILE   # the items file of the goal file FILE, which
                                                         # may be anywhere, on standard output
-    python3 .github/scripts/gen_goals.py --material KEY [--at REV]  # what the item KEY asks for,
-                                                        # as JSON (`section_material`), here or at REV
+    python3 .github/scripts/gen_goals.py --material KEY [--at REV | --worktree]  # what the item KEY
+                                                        # asks for, as JSON (`section_material`), at
+                                                        # HEAD, at REV, or in the working tree
 
 The pieces, for other tools: `stated_graph` reads the dependencies of every unit of the checkout,
 `members` cuts a goal's units from such a graph, `Closure` is a goal's units with the needs that
 order them, `items_text` renders a closure as an items file, `Fingerprints` fingerprints a unit,
 `changed_sections` compares two checkouts and `section_material` gives what one item asks for.
 
-It reads only this checkout (with `--changed` and `--at`, also the local repository's history) and needs
-Python 3.11 or later, for `tomllib`.
+It reads only this checkout (with `--changed` and `--material`, also the local repository's history)
+and needs Python 3.11 or later, for `tomllib`.
 """
 
 from __future__ import annotations
@@ -827,24 +828,38 @@ def section_material(tree: GoalTree, graph: Closure, u: Unit, commit: str | None
     }
 
 
-def material(key: str, at: str | None) -> int:
-    """`--material KEY [--at REV]`: the item's material (`section_material`) as JSON on standard output,
-    read from this checkout or from the commit REV of the local repository; exit 1 with one line on an
-    unknown or ambiguous key or one that names no item."""
+def read_files_differ(root: pathlib.Path) -> bool:
+    """Whether a file `GoalTree` reads, a `FP_FILES` name under the roadmap and archive directories, is
+    staged, modified, untracked or ignored in the working tree of `root`, so that `HEAD` does not hold
+    what it reads."""
+    specs = [f":(glob){top}/**/{name}" for top in (gu.ROADMAP_DIR, gu.COMPLETED_DIR) for name in FP_FILES]
+    got = subprocess.run(["git", "-C", str(root), "status", "--porcelain=v1", "-z", "--untracked-files=all",
+                          "--ignored=matching", "--", *specs], check=True, capture_output=True)
+    return bool(got.stdout)
+
+
+def material(key: str, at: str | None, worktree: bool = False) -> int:
+    """`--material KEY [--at REV | --worktree]`: the item's material (`section_material`) as JSON on
+    standard output, read from the commit REV of the local repository (`HEAD` by default) or, with
+    `worktree`, from the working tree, naming `HEAD` only if nothing it reads differs from it; exit 1
+    with one line on an unknown or ambiguous key, one that names no item, or a commit the repository
+    lacks."""
     def rev(r: str) -> str | None:
         got = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", f"{r}^{{commit}}"],
                              capture_output=True, text=True)
         return got.stdout.strip() if got.returncode == 0 else None
 
     try:
-        if at is None:
+        if worktree:
             tree = GoalTree(ROOT)
             graph, u = find_item(tree, key)
-            data = section_material(tree, graph, u, rev("HEAD"))
+            head = rev("HEAD")
+            data = section_material(tree, graph, u, head if head and not read_files_differ(ROOT) else None)
         else:
-            commit = rev(at)
+            commit = rev(at or "HEAD")
             if commit is None:
-                raise GoalError(f"--at {at}: not a commit of this repository")
+                raise GoalError(f"--at {at}: not a commit of this repository" if at else
+                                "HEAD is not a commit of this repository; --worktree reads the working tree")
             with tempfile.TemporaryDirectory() as tmp:
                 checkout_at(ROOT, commit, pathlib.Path(tmp))
                 tree = GoalTree(pathlib.Path(tmp), strict=False)
@@ -1101,8 +1116,9 @@ def validate(base: str | None) -> int:
 
 def main(argv: list[str]) -> int:
     graph_file = extra = None
-    if argv[:1] == ["--material"] and (len(argv) == 2 or len(argv) == 4 and argv[2] == "--at"):
-        return material(argv[1], argv[3] if len(argv) == 4 else None)
+    if argv[:1] == ["--material"] and (len(argv) == 2 or len(argv) == 4 and argv[2] == "--at"
+                                       or len(argv) == 3 and argv[2] == "--worktree"):
+        return material(argv[1], argv[3] if len(argv) == 4 else None, argv[2:] == ["--worktree"])
     if argv[:1] in (["--graph"], ["--changed"], ["--validate"]) and len(argv) == 2:
         mode, graph_file = argv
     elif argv == ["--validate"]:
@@ -1111,7 +1127,7 @@ def main(argv: list[str]) -> int:
         mode, extra = argv[0], pathlib.Path(argv[1]).resolve()
     elif len(argv) > 1 or (argv and argv[0] not in ("--fix", "--stats")):
         print(f"usage: python3 {SCRIPT} [--fix | --stats | --graph FILE | --changed BASE | --validate [BASE] | "
-              "--items FILE | --material KEY [--at REV]]", file=sys.stderr)
+              "--items FILE | --material KEY [--at REV | --worktree]]", file=sys.stderr)
         return 2
     else:
         mode = argv[0] if argv else "check"

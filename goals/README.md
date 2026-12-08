@@ -116,18 +116,22 @@ an umbrella's included, starts a slug with the roadmap's id, which archival keep
 
 ## What a section asks for
 
-`python3 .github/scripts/gen_goals.py --material KEY [--at REV]` prints, as one JSON object, what the
-item whose slug is `KEY` (`ModularCurves.10.4`) asks for, for a reader that judges whether evidence
-completes it. It reads the roadmaps of this checkout, or with `--at` those of the commit `REV` of the
-local repository, and writes nothing. A key that no roadmap or README defines, one that two items would
+`python3 .github/scripts/gen_goals.py --material KEY [--at REV | --worktree]` prints, as one JSON
+object, what the item whose slug is `KEY` (`ModularCurves.10.4`) asks for, for a reader that judges
+whether evidence completes it. It reads the roadmaps of the commit `HEAD` of the local repository, or
+with `--at` those of the commit `REV`, so the commit it names holds the text it prints; uncommitted
+edits are not read. `--worktree` reads the roadmaps of the working tree instead, as a preview, and
+writes nothing; the two options do not combine. A key that no roadmap or README defines, one that two items would
 carry, an alias rather than the item's own key, or the id of something that is not an item (a layer
 that has sections) exits 1 with one line on standard error. An item of an archived roadmap works. The
 object, schema `tauceti-section-material/v1`:
 
 - `schema`, `key`; `section`, `{focus, id}` as a worker's target marker names it: the area heading
   of the item in a list (`Completed/NAME` for an archived roadmap) and the slug;
-- `roadmap`, `{id, path, archived}`; `roadmap_commit`, the commit read in full: `REV`, or `HEAD` of
-  this checkout (`null` outside a repository), whose working tree is read as it stands;
+- `roadmap`, `{id, path, archived}`; `roadmap_commit`, the commit read in full, `HEAD` or `REV`;
+  with `--worktree`, `HEAD` when no `README.md`, `Suggested.lean` or `metadata.toml` under
+  `TauCetiRoadmap/` or `Completed/` is staged, modified, untracked or ignored, and otherwise `null`,
+  as it is outside a repository: a reader that needs committed text refuses `null`;
 - `fp`, the whole fingerprint, `fp_shown`, its first 12 hex digits as the lists show it, and
   `fp_rule`;
 - `title` and `line`, the README line that defines the item;

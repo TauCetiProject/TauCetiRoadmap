@@ -155,12 +155,15 @@ conventions changes all of that roadmap's.
   and always exits zero: it is for a reviewer to read.
   `--items FILE` prints the items file of a goal file kept anywhere, such as
   the example in `goals/README.md`, and writes nothing.
-  `--material KEY [--at REV]` prints, as JSON (`tauceti-section-material/v1`,
-  described in `goals/README.md`), what the item `KEY` asks for: its text, the
-  inherited text and `Suggested.lean` signatures its fingerprint hashes, the
-  SHA-256 of each piece hashed, its stated needs and holds; with `--at`, as the
-  commit `REV` of the local repository has them. It writes nothing; a key that
-  names no item, or two, exits non-zero.
+  `--material KEY [--at REV | --worktree]` prints, as JSON
+  (`tauceti-section-material/v1`, described in `goals/README.md`), what the item
+  `KEY` asks for: its text, the inherited text and `Suggested.lean` signatures
+  its fingerprint hashes, the SHA-256 of each piece hashed, its stated needs and
+  holds, as the commit `HEAD` of the local repository has them, or with `--at`
+  the commit `REV`, and names that commit. `--worktree` reads the working tree
+  instead and names `HEAD` only when none of the roadmap files it reads differs
+  from it, `null` otherwise. It writes nothing; a key that names no item, or
+  two, exits non-zero.
 
 [`goals.yml`](../workflows/goals.yml) runs `test_gen_goals.py` and the check on
 pull requests that touch them and uploads the graph as an artifact; on every

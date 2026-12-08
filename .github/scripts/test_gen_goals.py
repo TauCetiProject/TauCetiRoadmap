@@ -1512,24 +1512,52 @@ public theorem same (n : Nat) : n = n := rfl
         subprocess.run(git + ["commit", "-qm", "base"], check=True)
         head = subprocess.run(git + ["rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
         run = self.command(root)
-        readme = root / "TauCetiRoadmap" / "Fp" / "README.md"
-        readme.write_text(FINGERPRINTED.replace("`unit_eq` holds.", "`unit_eq` holds, and more."), encoding="utf-8")
         before = sorted(p for p in root.rglob("*") if ".git" not in p.parts)
 
-        code, output = run("--material", "Fp.2.1")
-        self.assertEqual(code, 0, output)
-        now = json.loads(output)
-        self.assertEqual((now["roadmap_commit"], now["text"]), (head, "### 2.1 Norms\n\n`unit_eq` holds, and more."))
-        self.assertEqual(fp_from_material(now), now["fp"])
-        # `--at` reads the commit, and names it in full
-        code, output = run("--material", "Fp.2.1", "--at", "HEAD")
-        self.assertEqual(code, 0, output)
-        then = json.loads(output)
+        def export(*args) -> tuple[str, dict]:
+            code, output = run("--material", "Fp.2.1", *args)
+            self.assertEqual(code, 0, output)
+            return output, json.loads(output)
+
+        # a clean tree: every form names HEAD and gives what it holds
+        committed, then = export("--at", "HEAD")
         self.assertEqual((then["roadmap_commit"], then["text"]), (head, "### 2.1 Norms\n\n`unit_eq` holds."))
-        self.assertNotEqual(then["fp"], now["fp"])
         self.assertEqual(fp_from_material(then), then["fp"])
+        self.assertEqual(export()[0], committed)
+        self.assertEqual(export("--worktree")[0], committed)
+        # an uncommitted edit: the default still reads HEAD; `--worktree` reads the edit and names no commit
+        readme = root / "TauCetiRoadmap" / "Fp" / "README.md"
+        readme.write_text(FINGERPRINTED.replace("`unit_eq` holds.", "`unit_eq` holds, and more."), encoding="utf-8")
+        self.assertEqual(export()[0], committed)
+        self.assertEqual(export("--at", "HEAD")[0], committed)
+        _output, now = export("--worktree")
+        self.assertEqual((now["roadmap_commit"], now["text"]), (None, "### 2.1 Norms\n\n`unit_eq` holds, and more."))
+        self.assertNotEqual(now["fp"], then["fp"])
+        self.assertEqual(fp_from_material(now), now["fp"])
+        # what an audit relies on: an export that names a commit has that commit's fingerprint, so a preview
+        # of edited text can only reach it with a null commit, which it refuses
+        readme.write_text(FINGERPRINTED, encoding="utf-8")
+        for dirty in (root / "TauCetiRoadmap" / "Fp" / "metadata.toml", root / "TauCetiRoadmap" / "New" / "README.md",
+                      root / "Completed" / "Lattices" / "Suggested.lean"):
+            dirty.parent.mkdir(exist_ok=True)
+            dirty.write_text("# Roadmap: new\n" if dirty.name == "README.md" else "\n", encoding="utf-8")
+            self.assertIsNone(export("--worktree")[1]["roadmap_commit"], dirty)
+            dirty.unlink()
+        (root / "TauCetiRoadmap" / "New").rmdir()
+        subprocess.run(git + ["add", "TauCetiRoadmap/Fp/README.md"], check=True)
+        for args in ((), ("--at", "HEAD"), ("--worktree",)):
+            data = export(*args)[1]
+            self.assertEqual(data["roadmap_commit"], head, args)
+            self.assertEqual(data["fp"], then["fp"], args)
+        readme.write_text(FINGERPRINTED.replace("`unit_eq` holds.", "`unit_eq` holds, and more."), encoding="utf-8")
+        subprocess.run(git + ["add", "TauCetiRoadmap/Fp/README.md"], check=True)
+        self.assertIsNone(export("--worktree")[1]["roadmap_commit"])
+        self.assertEqual(export()[0], committed)
         self.assertEqual(json.loads(run("--material", "LatticesWithForms.1.1", "--at", head[:10])[1])["roadmap"],
                          {"id": "LatticesWithForms", "path": "Completed/Lattices", "archived": True})
+        # `--at` and `--worktree` together are a usage error
+        self.assertEqual(run("--material", "Fp.2.1", "--at", "HEAD", "--worktree")[0], 2)
+        self.assertEqual(run("--material", "Fp.2.1", "--worktree", "--at", "HEAD")[0], 2)
         # an unknown key, a key that names no item or only an alias, a commit the repository lacks: one
         # line, exit 1
         for args, message in ((["Omega.1.1"], "error: Omega.1.1: no roadmap has the id 'Omega'"),
@@ -1543,9 +1571,16 @@ public theorem same (n : Nat) : n = n := rfl
             self.assertEqual(run("--material", *args), (1, message + "\n"), args)
         self.assertEqual(run("--material")[0], 2)
         self.assertEqual(sorted(p for p in root.rglob("*") if ".git" not in p.parts), before)
+        # outside a repository only the working tree can be read, and it names no commit
+        run = self.command(self.tree("material-norepo", {"One": "# Roadmap: one\n\n### 1.1 First\n"}))
+        self.assertEqual(run("--material", "One.1.1"),
+                         (1, "error: HEAD is not a commit of this repository; --worktree reads the working tree\n"))
+        code, output = run("--material", "One.1.1", "--worktree")
+        self.assertEqual(code, 0, output)
+        self.assertIsNone(json.loads(output)["roadmap_commit"])
         # `A1` and `Aα1` both serialize to `Fam.A1`
         twice = self.tree("material-twice", {"Fam": "# Roadmap: fam\n\n### A1 One\n\n### Aα1 Two\n"})
-        code, output = self.command(twice)("--material", "Fam.A1")
+        code, output = self.command(twice)("--material", "Fam.A1", "--worktree")
         self.assertEqual((code, output), (1, "error: Fam.A1 is ambiguous: it names TauCetiRoadmap/Fam/README.md:3 and "
                                              "TauCetiRoadmap/Fam/README.md:5\n"))
 
