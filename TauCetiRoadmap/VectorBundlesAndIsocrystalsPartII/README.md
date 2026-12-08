@@ -165,7 +165,7 @@ A proof route: Fontaine's general-base argument, which CN25 Proposition 2.13(i) 
 
 ### 0.8 Density of algebraic constants
 
-Use the canonical `G_K`-equivariant lift `ι:K̄→B_dR^+` of `K̄⊂C_K` and Colmez's theorem that its image is dense in the inverse limit of the Banach quotient topologies, both supplied by PadicPeriodRings §3.1 for the general base field of the Conventions.
+Use the canonical `G_K`-equivariant lift `ι:K̄→B_dR⁺` of `K̄⊂C` and Colmez's theorem that its image is dense in the inverse limit of the Banach quotient topologies, both supplied by PadicPeriodRings §3.1 for the general base field of the Conventions.
 
 *Needs:* PadicPeriodRings §3.1.
 
