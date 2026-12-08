@@ -15,14 +15,16 @@ Jacobi symbols, integrals and filters, so all of them are stated below.
   (1.4 (c)): `eventually_LFunction_ne_zero_and_norm_logDeriv_le` for a character that is not
   principal, and `eventually_LFunctionTrivChar₁_ne_zero_and_norm_logDeriv_le` for the principal
   character, whose function `E_χ` of 1.1 is Mathlib's `DirichletCharacter.LFunctionTrivChar₁`.
-  The uniform form 1.4 (b), which 2.2 (b) uses, is a step and has no signature here.
+  The uniform form 1.4 (b), which [ShortProof] uses for 2.2 (b), is a step and has no signature
+  here.
 * The Tauberian theorem with a rate (2.1): `eventually_abs_le_inv_pow_of_laplace_transform`.
 * A prime `≡ 1` modulo a power of a fixed modulus in every logarithmic window (2.2 (c)):
   `eventually_exists_prime_modEq_one_log_mem_window`.
-* The choice of `d` (3.5 (b)): `exists_prime_twist_LFunction_ne_zero`. Neither pinned library has
-  the twist `ξ·(·/d)` as a named character; the statement singles it out among the characters
-  modulo `qd` by its values `ξ(n)·(n/d)`, with Mathlib's Jacobi symbol, which is the Legendre
-  symbol because `d` is prime.
+* The choice of `d` (3.5 (b)): `exists_prime_twist_LFunction_ne_zero`. The twist `ξ·(·/d)` of 1.1
+  is the product of `ξ` and the Legendre character modulo `d`, both changed to level `qd`
+  (Mathlib `DirichletCharacter.changeLevel`, `quadraticChar`); the statement singles it out among
+  the characters modulo `qd` by its values `ξ(n)·(n/d)`, which determine it, with Mathlib's Jacobi
+  symbol, which is the Legendre symbol because `d` is prime.
 
 The growth bounds of 1.3, the parts (a) and (b) of 2.2, the theta series and tail integrals of
 3.1–3.4 and the density count 3.5 (a) are steps towards these; no signature is given for them in
@@ -92,8 +94,9 @@ theorem eventually_exists_prime_modEq_one_log_mem_window {m : ℕ} (hm : 0 < m) 
 /-- **The choice of `d`** (README 3.5 (b)). Let `q ≥ 1` and let `a` be an invertible class modulo
 `q` such that every prime `d ≡ a (mod q)` satisfies `d ≡ 7 (mod 8)` and `gcd(d, q) = 1`. For every
 `β > 1/2` and real `H` there is a prime `d ≡ a (mod q)` such that, for every Dirichlet character
-`ξ` modulo `q`, the twist `ξ·(·/d)` (the character `χ` modulo `qd` with `χ(n) = ξ(n)·(n/d)` for
-every integer `n`) has no zero `s` with `Re s ≥ β` and `|Im s| ≤ H`. -/
+`ξ` modulo `q`, the twist `ξ·(·/d)` (the product of `ξ` and the Legendre character modulo `d` at
+level `qd`, that is, the character `χ` modulo `qd` with `χ(n) = ξ(n)·(n/d)` for every integer `n`)
+has no zero `s` with `Re s ≥ β` and `|Im s| ≤ H`. -/
 theorem exists_prime_twist_LFunction_ne_zero {q : ℕ} [NeZero q] {a : ZMod q} (ha : IsUnit a)
     (hclass : ∀ d : ℕ, d.Prime → (d : ZMod q) = a → d % 8 = 7 ∧ d.Coprime q)
     {β : ℝ} (hβ : 1 / 2 < β) (H : ℝ) :
