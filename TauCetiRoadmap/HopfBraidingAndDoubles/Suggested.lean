@@ -55,9 +55,9 @@ theorem RMat.antipode_sq {k H : Type*} [Field k] [Ring H] [HopfAlgebra k H]
       HopfAlgebra.antipode k (HopfAlgebra.antipode k h) * r.u = r.u * h := by
   sorry
 
+open TauCeti CategoryTheory in
 /-- The finite R-matrix/braiding dictionary pins flip-after-R on pure tensors.
 The native statement uses k and H in the same universe u. -/
-open TauCeti CategoryTheory in
 theorem exists_equiv_rMat_braidedCategory (k H : Type u) [Field k] [Ring H]
     [HopfAlgebra k H] [Module.Finite k H] :
     ∃ e : RMat k H ≃ BraidedCategory (FiniteHopfModuleCat k H),
