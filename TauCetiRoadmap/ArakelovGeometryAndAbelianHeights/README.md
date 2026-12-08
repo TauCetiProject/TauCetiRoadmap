@@ -995,6 +995,39 @@ The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-198
 
 - For `27.a3` over `ℚ, h(E/ℚ) − h_st(E) ≥ (log 3)/[ℚ(E[15]):ℚ]`.
 
+### 3.7 The semistable hermitian tangent bundle of a polarized abelian variety
+
+Let `A` be an abelian variety of dimension `g ≥ 0` over a number field `K` and `L` an ample line bundle on `A`. For `σ ∈ Σ_K` write `A_σ(ℂ) = V_σ/Λ_σ` with `V_σ = Lie(A) ⊗_{K,σ} ℂ`, and let `H_{L,σ}` be the Riemann form of `L_σ`: a positive definite hermitian form on `V_σ`, linear in its first variable, with `Im H_{L,σ}` integral on `Λ_σ` (**AbelianSchemesAndArithmeticModuli** §§A5.2–A5.3). Let `K′/K` be a finite extension over which `A` has semistable reduction at every prime (§3.4) and `𝒜′` the Néron model of `A_{K′}` over `O_{K′}`. The semistable hermitian tangent bundle of `(A, L)` over `K′` is `t̄(A, L; K′) = (Lie(𝒜′/O_{K′}), (h_τ)_{τ∈Σ_{K′}})`, with `h_τ(v, w) = H_{L,τ|K}(w, v)` on `Lie(𝒜′) ⊗_{O_{K′},τ} ℂ = V_{τ|K}`, so that `‖v‖²_τ = H_{L,τ|K}(v, v)`. Its dual `t̄^∨(A, L; K′)` is the module `ω_{𝒜′}` of invariant differentials with the dual metrics (§1.2), and for `n ≥ 0` the symmetric powers `Sym^n t̄` and `Sym^n t̄^∨` are the modules `Sym^n_{O_{K′}}`, each the quotient of the `n`-th tensor power by a saturated submodule, with the quotient metrics of §1.2. For every finite extension `K″/K′` the map `Lie(𝒜′) ⊗_{O_{K′}} O_{K″} → Lie(𝒜″)` induced by the morphism `𝒜′ ⊗_{O_{K′}} O_{K″} → 𝒜″` of the Néron mapping property is an isomorphism and an isometry at every `τ ∈ Σ_{K″}`. Hence `t̄(A, L; K′)_{O_{K″}} ≅ t̄(A, L; K″)` isometrically, compatibly with composite extensions, and likewise for `t̄^∨`, `Sym^n t̄` and `Sym^n t̄^∨`; and the saturated sub-bundle of any of these bundles on a `K′`-subspace `W` of its generic fibre pulls back to the saturated sub-bundle on `W ⊗_{K′} K″`. Consequently the normalized slope `deĝ(Ē)/([K′:ℚ]·rank Ē)` of each of these bundles `Ē` of positive rank, and of each of their nonzero saturated sub-bundles, is unchanged under passage to `K″`. Fix an algebraic closure `K̄` of `K`: if `K₁, K₂ ⊂ K̄` are finite extensions of `K` over which `A` has semistable reduction at every prime, each of `t̄`, `t̄^∨`, `Sym^n t̄` and `Sym^n t̄^∨` has the same normalized slope over `K₁` as over `K₂`, and for a subspace of `Lie(A) ⊗_K K̄` (or of the corresponding `K̄`-space of the dual or of a symmetric power) that is defined over both `K₁` and `K₂`, the saturated sub-bundles on it over `K₁` and over `K₂` have equal normalized slopes. The metrics depend on `L` only through its polarization, and `t̄(A, L^{⊗m}; K′) = t̄(A, L; K′)(−½ log m)` for `m ≥ 1`, in the notation `Ē(c)` of §1.1.
+
+`A` an abelian variety over a number field `K` and `L` ample on `A` over `K`; `K′` any finite extension over which `A` is semistable at every prime, which exists by §3.4; `n ≥ 0`. The finite lattice is that of the Néron model after semistable extension: before it, the Néron lattice changes under finite extension (§3.6).
+
+Provide the following maps and identities.
+
+- `t̄(A, L; K′)`: the hermitian vector bundle of rank `g` on `Lie(𝒜′/O_{K′})` with the Riemann metrics of `L`.
+- `t̄^∨(A, L; K′)` on `ω_{𝒜′}`, and `Sym^n t̄`, `Sym^n t̄^∨` with the quotient metrics, for every `n ≥ 0`.
+- The isometry `t̄(A, L; K′)_{O_{K″}} ≅ t̄(A, L; K″)` for `K″/K′` finite, compatible with identities and composites, and the induced isometries of the duals and the symmetric powers.
+- Under these isometries, saturated sub-bundles pull back to saturated sub-bundles.
+- Invariance of the normalized slopes of these bundles and of their saturated sub-bundles under finite extension, and their independence of the semistable extension.
+- Dependence on `L` only through its polarization, and `t̄(A, L^{⊗m}; K′) = t̄(A, L; K′)(−½ log m)`.
+
+Module: `Lie(𝒜′/O_{K′})` is the dual of `ω_{𝒜′} = e^*Ω¹`, projective of rank `g` by the imported Hodge-line interface; it equals `Lie(𝒜′⁰)` because `𝒜′⁰` is an open subgroup containing the unit section; its generic fibre is `Lie(A) ⊗_K K′`, and at `τ` its complexification is the tangent space `V_{τ|K}` of **AbelianSchemesAndArithmeticModuli** §A5.1.
+
+Metric: `h_τ` is positive definite and conjugate-linear in its first argument, as the Conventions require. The conjugation condition of §1.1 holds because `A_{σ̄}` is the conjugate variety of `A_σ`: complex conjugation identifies the period lattices, reverses the complex structure and changes the sign of the first Chern class, hence of `Im H`, so `H_{L,σ̄}` is the complex conjugate of `H_{L,σ}` on `Lie(A) ⊗ 1`.
+
+Base change: as `A_{K′}` is semistable, `𝒜′⁰ ⊗_{O_{K′}} O_{K″} → 𝒜″⁰` is an isomorphism (**NeronModelsAndSemistableAbelianVarieties** §3.3, as in §3.3), so the map on `Lie`, which commutes with base change, is an isomorphism; it is the identity on generic fibres, and at `τ ∈ Σ_{K″}` both metrics are the Riemann form of `L` at `τ|K`. Duals commute with base change (§1.2); for the symmetric powers the module isomorphism is Tau Ceti's `pullbackSymmetricPowerIso`, with `tildeSymmetricPowerIso` on `Spec O_{K′}`, and the quotient metrics are computed in the same complex spaces. The base change of a saturated submodule along the flat `O_{K′} → O_{K″}` has projective quotient, so it is the saturated submodule on `W ⊗ K″`.
+
+Slopes: §1.6 multiplies degrees by `[K″:K′]`. For `K₁` and `K₂`, the compositum `K₁K₂ ⊂ K̄` is finite over `K` and `A` is semistable over it (**NeronModelsAndSemistableAbelianVarieties** §3.3); compare both bundles with the bundle over it. Polarization: changing `L` by an element of `Pic⁰` leaves its Riemann form unchanged, and `L^{⊗m}` has Riemann form `m·H_L` (**AbelianSchemesAndArithmeticModuli** §A5.3), so every norm is multiplied by `√m`.
+
+*Needs:* §1.1; §1.2; §1.3; §1.6; §3.3; §3.4; the imported Hodge-line interface; **AbelianSchemesAndArithmeticModuli** §A5.1 (`AbelianLattice`); **AbelianSchemesAndArithmeticModuli** §A5.2 (`RiemannForm.hermitian`); **AbelianSchemesAndArithmeticModuli** §A5.3 (`appellHumbert`); **NeronModelsAndSemistableAbelianVarieties** §1.1 (`NeronMappingProperty`); **NeronModelsAndSemistableAbelianVarieties** §1.11 (`DifferentialLattice`); **NeronModelsAndSemistableAbelianVarieties** §3.3 (`SemistableIdentityBasechange`); Tau Ceti `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.symmetricPower`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackSymmetricPowerIso` and `TauCeti.AlgebraicGeometry.tildeSymmetricPowerIso`; Mathlib `InnerProductSpace`.
+
+**Checks.**
+
+- On `ℂ/(ℤ + iℤ)` with `L = O([0])` the Riemann form is `H(v, w) = v w̄`, so the period `1` has length `1`; for `L^{⊗4}` it has length `2` and the dual norm of `dz` is `½`. Accordingly, for every elliptic curve the normalized slope of the tangent line drops by `log 2` when `L` is replaced by `L^{⊗4}`.
+- For an elliptic curve `E` semistable over `K` and `L = O_E(m[0])` with `m ≥ 1`, the Riemann form on `ℂ/Λ_σ` is `H(v, w) = m·v w̄/covol(Λ_σ)`, so `dz` has squared norm `covol(Λ_σ)/m` in `t̄^∨`, while `‖dz‖²_Fal = covol(Λ_σ)` (§2.1); hence `deĝ(t̄^∨)/[K:ℚ] = h(E/K) + ½ log m` and `deĝ(t̄)/[K:ℚ] = −h(E/K) − ½ log m`. For `11.a2` over `ℚ` and `m = 1` the tangent line has degree `≈ 0.3080`; over `ℚ(i)` its degree doubles and its normalized slope is unchanged.
+- The semistable extension is needed: for `E : y² + y = x³` (27.a3) and a finite `K′/ℚ` over which `E` is semistable at every prime, the Néron tangent line over `ℚ` with the same metrics has normalized degree `−h(E/ℚ) − ½ log m`, strictly below the value `−h_st(E) − ½ log m` for `t̄(E, O_E(m[0]); K′)` (§§3.3–3.4); after base change its Néron lattice is a proper sublattice of the semistable one.
+- In dimension zero `t̄` is the zero bundle and `Sym^0 t̄ = Ō_{K′}`, of slope `0`.
+- If `e₁, e₂` are orthonormal for `h_τ`, the monomials `e₁², e₁e₂, e₂²` of `Sym² t̄` have squared quotient norms `1, ½, 1`; giving every monomial norm `1` is the wrong metric.
+
 ### Examples
 
 For a semistable elliptic curve, the relative and stable heights agree, and passing to `ℚ(i)` doubles the unnormalized degree while preserving the height. Quadratic twists have the same stable height but can have different relative heights at their additive primes. For `27.a3` the correction is positive at residue characteristic 3 and is at least `log 3` divided by the semistability field’s absolute degree.
@@ -1705,6 +1738,8 @@ FaltingsFinitenessAndIsogenyTheorems, Layers R28.1–R28.2, imports the metric, 
 ShimuraCompactifications imports the semi-abelian family predicate and the homomorphism extension theorem of §2.0 and the principal Siegel compactifications of §§5.0a–5.0b, extends them to general degeneration and PEL data, and proves agreement on the principal Siegel case.
 
 GrossZagierAndArithmeticHeights uses the hermitian degree and arithmetic-divisor pairing, including proper cycles inside a non-proper arithmetic scheme. HilbertModularVarietiesAndShimuraCurves uses the metrized arithmetic Hodge line. CM height developments use the Deligne normalization, the hermitian dual pairing and the integral component-line convention. Period and isogeny bounds use the metric dictionary and degree estimates; uniform Bogomolov applications use the stable height of a Jacobian, whose determinant metric is identified in Szpiro, Lemma 3.2.1, p. 26, and Yuan, Lemma 3.4, pp. 43–44.
+
+FaltingsFinitenessAndIsogenyTheoremsPartII uses the semistable hermitian tangent bundle of §3.7, with its dual and their symmetric powers, for the tangent heights of its period and endomorphism estimates.
 
 ## Provenance
 

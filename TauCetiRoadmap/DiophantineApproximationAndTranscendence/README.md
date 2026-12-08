@@ -3835,6 +3835,20 @@ The conjecture on algebraic independence of logarithms asserts that every finite
 
 Use `Algebra.trdeg`; `AlgebraicIndependent`; `Complex.exp`.
 
+### 5.8 Galochkin's condition forces regular singularities with rational exponents
+
+Let T≠0 and M be a polynomial and an n×n polynomial matrix with coefficients in ℚ̄ (hence in a number field K⊂ℂ) such that GalochkinCondition T M holds (§5.3), and put G=M/T. Then for every ξ∈ℙ¹(ℂ), with local parameter t=z−ξ (t=1/z at ξ=∞), the system y′=Gy is regular singular at ξ: some P∈GL_n(ℂ(z)) transforms it by y=Pw into a system dw/dt=Hw whose matrix H has at most a simple pole at t=0. For every such P the exponents at ξ, the eigenvalues of the residue of H at t=0, are rational numbers. Hence the local monodromy at ξ, the continuation of the solutions on a punctured disc at ξ once around ξ, is quasi-unipotent: its eigenvalues are roots of unity. For a scalar equation Σ_(i≤n)pᵢy^(i)=0 over ℚ̄[z] with p_n≠0 whose companion system satisfies the condition, this gives Fuchs's criterion ord_ξ(p_n)−ord_ξ(pᵢ)≤n−i whenever pᵢ≠0, at every finite ξ, the same criterion in the parameter 1/z at ∞, and rational roots of every indicial polynomial.
+
+The proof composes two theorems. By the Bombieri–André theorem, Galochkin's condition makes the p-curvature (PCurvature §1.1) of the reduction of the system modulo 𝔭 nilpotent (PCurvature §1.5) for a set of primes 𝔭 of K of Dirichlet density one. By Katz's local monodromy theorem, nilpotence on a set of primes of density one makes every point of ℙ¹ regular singular, with exponents whose reductions modulo 𝔭 lie in the prime field for a set of 𝔭 of density one, hence rational. A system with at most a simple pole at ξ and residue R has local monodromy with eigenvalues exp(2πiλ), λ running over the eigenvalues of R, and exp(2πiλ) is a root of unity exactly when λ is rational. (CDT, proof of Theorem 7.3.3, p. 691, which applies this composite of the Bombieri–André and Katz theorems.)
+
+**Checks.**
+
+- T=1−z, M=1 satisfies the condition (§5.3). In t=z−1 the system is dy/dt=−y/t, with residue −1 at z=1; in t=1/z it is dy/dt=y/(t(1−t)), with residue 1 at ∞. The solutions c/(1−z) are single-valued, so the monodromy is trivial.
+- T=2z, M=1 has P_m=2^m·binom(1/2, m), whose denominator divides 2^(m−1)·m, so the condition holds with q_s=2^(s−1)·lcm(1, …, s). The solution z^(1/2) has exponent 1/2 at 0 and −1/2 at ∞, and monodromy −1, a root of unity.
+- T=1, M=1 fails the condition (§5.3). The solution e^z has an irregular singularity at ∞: in t=1/z the system is dw/dt=−w/t², and e^(1/t) grows faster than every power of 1/|t|, which no system with a simple pole allows. The hypothesis cannot be dropped.
+
+*Needs:* §5.3; PCurvature §§1.1, 1.5; ConformalMappingPartII §0.3.
+
 ### Examples
 
 The E-series for exp z has a_n=1, whereas the same analytic function has G-series coefficients 1/n!, which fail the denominator bound. The scaled system recurrence T=1,M=1 gives P₂=1/2. For the Laplace transform g=1/(x−1), xg−1=g; the initial-value correction is essential. The dependent tuple (1,2) in Schanuel has transcendence degree 1, so distinctness cannot replace ℚ-independence.
@@ -4006,3 +4020,4 @@ Mathlib's Lindemann–Weierstrass file `Mathlib/NumberTheory/Transcendental/Lind
 - **Fonseca**: T. J. Fonseca, [A geometric introduction to transcendence questions on values of modular forms](https://arxiv.org/abs/2011.14401), §§2.2,3.1–3.3.
 - **Nesterenko–Philippon**: Y. V. Nesterenko and P. Philippon (eds.), *Introduction to algebraic independence theory*, Lecture Notes in Mathematics 1752 (2001), Chapter 3, §§2–3 and Lemma 3.3.
 - **Philippon**: P. Philippon, [Critères pour l'indépendance algébrique](https://www.numdam.org/item/PMIHES_1986__64__5_0/), Publications Mathématiques de l'IHÉS 64 (1986), 5–52, Theorem 1.
+- **CDT**: Frank Calegari, Vesselin Dimitrov and Yunqing Tang, [The unbounded denominators conjecture](https://doi.org/10.1090/jams/1053). J. Amer. Math. Soc. 38 (2025), 627–702; [author's copy](https://www.math.uchicago.edu/~fcale/papers/UDC.pdf); arXiv:2109.09040. Cited by journal page.

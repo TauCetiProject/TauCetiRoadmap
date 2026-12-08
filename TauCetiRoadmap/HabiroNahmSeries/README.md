@@ -451,7 +451,7 @@ The sawtooth is x−⌊x⌋−1/2 off integers and zero at integers. Prove its m
               exp(−π²/(6mε)+ε/(24m)).
 ```
 
-After this exponential and square root are removed, the remaining error is flat to every order. The phase is fixed by the factor logs, including m=1. GZ (23), p. 7, gives the m=1 calculation; the general phase follows by the root-of-unity splitting and the eta multiplier of QSeriesPartitionsAndMockModularForms §5.2 with gap:qseries-root-modularity, as in CGZ (48)–(49), p. 38. The often used printed phase `ν_{a,m}=e(N(m−1)(m−2)a/(24m))` need not equal `χ_{a,m}^N`. Any series normalised with ν must be multiplied by `ν/χ^N` before using the normalisation below.
+After this exponential and square root are removed, the remaining error is flat to every order. The phase is fixed by the factor logs, including m=1. GZ (23), p. 7, gives the m=1 calculation; the general phase follows by the root-of-unity splitting and the eta multiplier of QSeriesPartitionsAndMockModularForms §5.2, as in CGZ (48)–(49), p. 38. The often used printed phase `ν_{a,m}=e(N(m−1)(m−2)a/(24m))` need not equal `χ_{a,m}^N`. Any series normalised with ν must be multiplied by `ν/χ^N` before using the normalisation below.
 
 For the radial Pochhammer remainder, use the following API (GZ (4)–(5), p. 3).
 
@@ -731,7 +731,7 @@ The A=2, B=C=0 radial expansion at one has a positive leading constant and first
 
 ### Dependencies
 
-Layer 1; GeometryOfNumbersAndQuadraticArithmetic §4.3, HabiroCyclotomicCompletions §1.1 and QSeriesPartitionsAndMockModularForms §§1.6, 2.4, 3.3, 5.2 with gap:qseries-root-modularity; PolylogarithmFunctions §§1.1–1.7 and 3.1–3.6 for Li₂ and distribution; the HabiroNumberFields arithmetic contract only for the arithmetic coefficient and finite-Chern comparisons. The analytic proof uses existing eta, Gaussian and Fourier foundations, StandardDistributions Layers 1 and 5, and lattice Poisson summation from ThetaSeries Layer 1. radialKummerCoefficientIdentity and radialChernConstantComparison are explicit arithmetic proof obligations. No knot or Habiro module theorem is needed for the analytic estimate.
+Layer 1; GeometryOfNumbersAndQuadraticArithmetic §4.3, HabiroCyclotomicCompletions §1.1 and QSeriesPartitionsAndMockModularForms §§1.6, 2.4, 3.3, 3.6, 3.7, 5.2, 5.8; PolylogarithmFunctions §§1.1–1.7 and 3.1–3.6 for Li₂ and distribution; the HabiroNumberFields arithmetic contract only for the arithmetic coefficient and finite-Chern comparisons. The analytic proof uses existing eta, Gaussian and Fourier foundations, StandardDistributions Layers 1 and 5, and lattice Poisson summation from ThetaSeries Layer 1. radialKummerCoefficientIdentity and radialChernConstantComparison are explicit arithmetic proof obligations. No knot or Habiro module theorem is needed for the analytic estimate.
 
 ## Layer 3: finite-index cusps and scalar growth
 
@@ -919,7 +919,7 @@ Using the same Dedekind normalisation as §2.6, prove modularConstant_boundedPow
 u=μ⁻¹ω_d⁻¹ e(−Cb/d)e(−λc/d) K.
 ```
 
-The sign of the λ phase follows by taking the inverse transformation at `b/d+ih/(2πd)`: its imaginary-axis exponent is evaluated at `ε=dh/(1−ich/(2π))`, so `Λ/ε=Λ/(dh)−2πiλc/d`. Choose one positive integer s divisible by 24, 2den(B), den(C) and den(λ). Then `u^s∈F(ζ)ˣ⊂E_dˣ` for every such d. The Gauss factor stays inside u. When using the printed binomial phase of GZ instead of μ, rescale u by that phase quotient before invoking the Chern comparison. Source: CGZ proof of Theorem 7.5, p. 40 (with the inverse-transformation sign and the displayed prefactors retained); GZ Theorem 3.1, pp. 5–6. *Needs:* §§2.6, 4.2, the fixed integral lift and the eta multiplier of QSeriesPartitionsAndMockModularForms §5.2 with gap:qseries-root-modularity.
+The sign of the λ phase follows by taking the inverse transformation at `b/d+ih/(2πd)`: its imaginary-axis exponent is evaluated at `ε=dh/(1−ich/(2π))`, so `Λ/ε=Λ/(dh)−2πiλc/d`. Choose one positive integer s divisible by 24, 2den(B), den(C) and den(λ). Then `u^s∈F(ζ)ˣ⊂E_dˣ` for every such d. The Gauss factor stays inside u. When using the printed binomial phase of GZ instead of μ, rescale u by that phase quotient before invoking the Chern comparison. Source: CGZ proof of Theorem 7.5, p. 40 (with the inverse-transformation sign and the displayed prefactors retained); GZ Theorem 3.1, pp. 5–6. *Needs:* §§2.6, 4.2, the fixed integral lift and the eta multiplier of QSeriesPartitionsAndMockModularForms §5.2.
 
 There are unbounded good d without a congruence assumption on Γ. Choose L divisible by the excluded primes such that T^L and the lower unipotent of entry L lie in Γ. Their products `((1,Lk),(L,1+L²k))` lie in Γ for k≥1, and d=1+L²k is prime to every excluded prime. No claim that these d are prime is needed.
 
@@ -951,7 +951,7 @@ The two Rogers–Ramanujan data in §1.1 satisfy the modular order-one cancellat
 
 ### Dependencies
 
-Layers 1–3; the K3BlochGroups integral-comparison contract; the HabiroNumberFields arithmetic contract; QSeriesPartitionsAndMockModularForms §5.2 with gap:qseries-root-modularity; the finite-generation and restriction–corestriction supplier contracts stated above. The precise rational-data bridge uses a fixed radical field and the corrected arithmetic radial comparisons. No formal Gaussian integrality or Habiro module membership from Layers 5–7 is a prerequisite.
+Layers 1–3; the K3BlochGroups integral-comparison contract; the HabiroNumberFields arithmetic contract; QSeriesPartitionsAndMockModularForms §§3.6, 3.7, 5.2, 5.8; the finite-generation and restriction–corestriction supplier contracts stated above. The precise rational-data bridge uses a fixed radical field and the corrected arithmetic radial comparisons. No formal Gaussian integrality or Habiro module membership from Layers 5–7 is a prerequisite.
 
 ## Layer 5: formal admissibility and Gaussian comparison
 
@@ -1414,6 +1414,21 @@ For the rank-one WKB normalisation, use the following API (GSWZ (140)–(162), p
 - At A=3,t=1, `δ=−z²−z−2`; the primes dividing its norm 23 must be inverted for the nondegenerate specialisation.
 - At A=0 or A=1 the displayed b₁ is zero. At A=3 its coefficient is 3X², with z₀=1−t+3t²−12t³+… and X=−t+5t²−28t³+…. The signed branch instead has z=1+t+3t²+12t³+…; using it without the change of variable fails the q-system.
 - Substituting a ramified or δ=0 solution is excluded even if it satisfies the undeleted Nahm equations.
+
+**5.8 The plethystic exponential over complete Adams-filtered algebras.** Let R be a commutative ℚ-algebra with a decreasing filtration by ideals F¹⊇F²⊇⋯, multiplicative (`F^aF^b⊆F^(a+b)`), complete and separated (R→lim R/F^a is bijective), and let (ψ_r)_(r≥1) be ring endomorphisms of R with ψ₁=id, ψ_rψ_s=ψ_(rs) and the scaling condition `ψ_r(F^a)⊆F^(ra)` for all a,r≥1; each ψ_r is then continuous. The Adams operations of a special λ-structure on a ℚ-algebra (SchemeKTheoryOperations §6.2.2) are such a family whenever they satisfy the scaling condition. With the ordinary exponential on F¹, the ordinary logarithm on 1+F¹ and the Möbius function μ, put
+
+```text
+Exp(x)=exp(∑_{r≥1} ψ_r(x)/r),                 x∈F¹,
+Log(1+y)=∑_{r≥1} (μ(r)/r) ψ_r(log(1+y)),      y∈F¹;
+```
+
+both sums converge because their r-th terms lie in F^r. Prove: (i) Exp:F¹→1+F¹ and Log:1+F¹→F¹ are mutually inverse bijections, with Exp(x+y)=Exp(x)Exp(y), Log(uv)=Log(u)+Log(v) and Exp(0)=1; (ii) coefficientwise functoriality: a ring map g:R→R′ between two such algebras with `g(F^a)⊆F′^a` and gψ_r=ψ′_rg commutes with Exp and Log; (iii) the finite-extension Möbius identity: for a ring map ev:R→S into a complete separated filtered ℚ-algebra with `ev(F^a)⊆S^a`, `ev(Exp x)=exp(∑_{r≥1}ev(ψ_r x)/r)` and `ev(Log u)=∑_{r≥1}(μ(r)/r)log(ev(ψ_r u))`, so that when ev∘ψ_r is the specialization over the degree-r extension of a finite field, the plethystic logarithm is recovered from the ordinary logarithms of the generating series over all finite extensions; (iv) augmentation-complete series: for a commutative ℚ-algebra R₀ with ring endomorphisms ψ_r satisfying ψ₁=id and ψ_rψ_s=ψ_(rs), and variables t=(t₁,…,t_N), the ring R₀[[t]], filtered by total t-degree, with ψ_r acting on coefficients and by `ψ_r(t_i)=t_i^r`, satisfies the hypotheses, so every coefficient parameter and every grading variable takes part in the Adams operations; (v) the plethystic coefficient family: if moreover q∈R₀ has ψ_r(q)=q^r and q−1 is a unit, then every q^r−1=ψ_r(q−1) is a unit, and for F∈1+(t)R₀[[t]] the elements `L_n(F)=(q−1)[tⁿ]Log F`, n≠0 in ℕ^N, form the unique family with `log F=∑_{n≠0}∑_{ℓ≥1}ψ_ℓ(L_n(F))t^(ℓn)/(ℓ(q^ℓ−1))`, with L(FG)=L(F)+L(G) and L(F⁻¹)=−L(F); for R₀=ℚ(q) and ψ_ℓ(q)=q^ℓ this is the family L_n of §5.1; (vi) agreement with HabiroCyclotomicCompletions §1.1: on tℚ((q))[[t]], with ψ_r the combined substitution q↦q^r, t↦t^r, Exp is that section's plethystic exponential PE, and Laurent expansion at q=0, an injective ring map ℚ(q)→ℚ((q)) commuting with q↦q^r, carries Exp and Log over ℚ(q)[[t]] to PE and its inverse. For the proof, put P(x)=∑_r ψ_r(x)/r and M(z)=∑_r(μ(r)/r)ψ_r(z); continuity and ψ_rψ_s=ψ_(rs) give M(P(x))=∑_n(ψ_n(x)/n)∑_{r∣n}μ(r)=x and likewise P(M(z))=z, so Exp=exp∘P and Log=M∘log are inverse, and additivity of P gives the product law. *Needs:* §5.1; SchemeKTheoryOperations §6.2.2; HabiroCyclotomicCompletions §1.1; Mathlib `ArithmeticFunction.moebius`, `PowerSeries.exp`.
+
+**Checks.**
+
+- On ℚ[[t]] with ψ_r(t)=t^r, `∑_rψ_r(t)/r=−log(1−t)`, so Exp(t)=(1−t)⁻¹, Exp(−t)=1−t and Log((1−t)⁻¹)=t; the Möbius sum returns t because `∑_{r∣n}μ(r)` is 1 at n=1 and 0 otherwise.
+- The scaling condition cannot be weakened to continuity: with every ψ_r the identity, as for the binomial λ-structure, the partial sums of `∑_rψ_r(t)/r` modulo t² are t, 3t/2, 11t/6, … and do not converge.
+- Over ℚ(q), Log((T;q)_∞)=T/(q−1), so L₁=1 and every other L_n is 0, as in §5.1; ψ₂((q−1)⁻¹)=(q²−1)⁻¹, which is 1/3 at q=2, not 1.
 
 ### Examples
 
@@ -2013,7 +2028,7 @@ It is independent of the primitive root. For every odd natural number p and ever
 For a modular Rogers–Ramanujan test define the rational kernel
 `J(z,q)=∑_{k≥0}q^(k(k+1))z^(2k)/(qz;q)_k` and its residue family at w^m=ξ, where ξ²+ξ−1=0. Here F_m is the sum of the raw residues of J(w,q)dw/w at the specified roots. At A=2,t=1 this is the negative of the normalized symmetrisation in §7.1, whose prefactor is −1. Use the same local variable u in q=ζ_m(1−u), then convert to x=−ζ_mu when comparing other sections. Prove rational expansion with denominator `1−z^m−z^(2m)` and constancy of the residues in u. For ξ=(−1−√5)/2 the first residues are
 `F₁=−1/2−√5/10`, `F₂=F₃=−1/2+√5/10`, `F₄=F₁`; F₅ depends on the compatible embedding and is 0 or −1. Prove the exact identity
-`−5F_m²−5F_m=1` for gcd(m,5)=1 and 0 otherwise, with the resulting collection in `H_{ℤ[1/5]}`. These facts use the Rogers–Ramanujan modularity of QSeriesPartitionsAndMockModularForms §5.2 with gap:qseries-root-modularity and the cusp expansion, not merely the field being abelian. Source: GSWZ Example 4.5, (291)–(295), pp. 57–58. *Needs:* the q-series/modular supplier and the residue comparison.
+`−5F_m²−5F_m=1` for gcd(m,5)=1 and 0 otherwise, with the resulting collection in `H_{ℤ[1/5]}`. These facts use the Rogers–Ramanujan modularity of QSeriesPartitionsAndMockModularForms §§5.2, 5.8 and the cusp expansion, not merely the field being abelian. Source: GSWZ Example 4.5, (291)–(295), pp. 57–58. *Needs:* the q-series/modular supplier and the residue comparison.
 
 For the rational Gauss scalar and constant family, use the following API (GSWZ (289), p. 57).
 
@@ -2116,11 +2131,13 @@ The cubic root numerator and the quartic integral basis give exact algebraic tes
 
 ### Dependencies
 
-Layers 1–6; the q-binomial, q-Lucas and Rogers–Ramanujan results of HabiroCyclotomicCompletions §1.1 and QSeriesPartitionsAndMockModularForms §§2.4, 3.3, 5.2 with gap:qseries-root-modularity; the HabiroNumberFields arithmetic contract; HabiroRings §5.9 and §§6.1–6.6, with HabiroCohomologyFoundations §4.21. Topological identifications are downstream uses in ArithmeticQuantumTopology, for its topological invariant comparisons. Higher cohomology and its analytic realisations use gap:higher-habiro-comparison from HabiroCohomologyFoundations §§5.13, 6.1 and 8.1–8.18; they are separate from the algebraic scalar statements here.
+Layers 1–6; the q-binomial, q-Lucas and Rogers–Ramanujan results of HabiroCyclotomicCompletions §1.1 and QSeriesPartitionsAndMockModularForms §§2.4, 3.3, 3.6, 3.7, 5.2, 5.8; the HabiroNumberFields arithmetic contract; HabiroRings §5.9 and §§6.1–6.6, with HabiroCohomologyFoundations §4.21. Topological identifications are downstream uses in ArithmeticQuantumTopology, for its topological invariant comparisons. Higher cohomology and its analytic realisations use gap:higher-habiro-comparison from HabiroCohomologyFoundations §§5.13, 6.1 and 8.1–8.18; they are separate from the algebraic scalar statements here.
 
 ## Downstream consumers
 
 `ArithmeticQuantumTopology` consumes the signed Nahm equations, the coherent Gaussian normalisation, selected number-field factors, coefficient extensions and classes with exact relation witnesses to compare triangulation series with its invariants. The Neumann–Zagier dictionary exports its invertibility and integrality hypotheses; it does not export presentation independence or quantum modularity.
+
+CountingBundlesAndHallAlgebrasOfCurves and MotivicStructuresInModuliOfCurves consume the plethystic exponential and logarithm of §5.8 over complete Adams-filtered coefficient algebras.
 
 The analytic cyclic-dilogarithm acceptance calculation, explicit Nahm examples, signed and unsigned boundary calculations and quartic basis are applications owned here. HabiroNumberFields and K3BlochGroups supply the arithmetic contracts above; these applications impose no reverse prerequisite on their general constructions. The full finite étale coefficient extension and global module descent include the split determinant case.
 
@@ -2219,11 +2236,11 @@ From HabiroCyclotomicCompletions §1.1 consume QToolkit.pochhammer, pochhammerIn
 
 From QSeriesPartitionsAndMockModularForms §1.6 consume locally uniform finite-prefix convergence on ℂ×{|q|<1} and the finite-prefix/tail identity, dividing only by a nonzero tail. Consume §2.4 for analytic binomial/Euler evaluation, §3.3 for Rogers–Ramanujan and §5.2 for the normalized eta multiplier, and §3.1 for the signed lower-index Gaussian adapter. This adapter does not include negative upper indices.
 
-What QSeriesPartitionsAndMockModularForms must provide (gap:qseries-root-modularity): extensions of §§3.1, 3.3 and 5.2 giving general q-Lucas evaluation, the Andrews–Gordon identities in the Nahm-matrix normalisation of §2.7, and all-cusp modular theta-quotient transformations of the normalized Rogers–Ramanujan functions. These are additional contracts, not assertions that those sections state them. The root-of-unity applications are CGZ §7.2 and GSWZ Example 4.5. QuantumEnvelopingAlgebras §QEA6 supplies the integer upper-index Laurent-polynomial extension in its symmetric parameter; §7.1 uses its standard Gaussian normalisation.
+From QSeriesPartitionsAndMockModularForms consume §3.6 for general q-Lucas evaluation, §3.7 for the Andrews–Gordon identities in the Nahm-matrix normalisation of §2.7, and §5.8 for the all-cusp modular theta-quotient transformations of the normalized Rogers–Ramanujan functions. The root-of-unity applications are CGZ §7.2 and GSWZ Example 4.5. QuantumEnvelopingAlgebras §QEA6 supplies the integer upper-index Laurent-polynomial extension in its symmetric parameter; §7.1 uses its standard Gaussian normalisation.
 
 ### From TauCetiRoadmap.QuantumEnvelopingAlgebras
 
-From QuantumEnvelopingAlgebras §QEA6 consume the Laurent-polynomial extension of the symmetric Gaussian binomial to integer upper index r and natural lower index k. In the Laurent indeterminate v, q=v² and the standard Gaussian coefficient is v^(k(r−k)) times the symmetric one. This injective change of parameter identifies the quotient in §7.1 and its Laurent integrality, including negative upper indices. Its root-of-unity Lucas theorem retains the stated odd-order hypotheses; the all-order standard-parameter extension remains in gap:qseries-root-modularity. No quantum group or quantum Frobenius theorem is an input.
+From QuantumEnvelopingAlgebras §QEA6 consume the Laurent-polynomial extension of the symmetric Gaussian binomial to integer upper index r and natural lower index k. In the Laurent indeterminate v, q=v² and the standard Gaussian coefficient is v^(k(r−k)) times the symmetric one. This injective change of parameter identifies the quotient in §7.1 and its Laurent integrality, including negative upper indices. Its root-of-unity Lucas theorem retains the stated odd-order hypotheses; the all-order standard-parameter extension is QSeriesPartitionsAndMockModularForms §3.6. No quantum group or quantum Frobenius theorem is an input.
 
 ### Number-field module contract
 

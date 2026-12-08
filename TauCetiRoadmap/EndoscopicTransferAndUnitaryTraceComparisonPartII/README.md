@@ -130,7 +130,7 @@ A proof route identifies, in split coordinates, closed regular orbits with separ
 
 Work in the étale setting. On invertible Hom maps, r₁ is a right U(W₂)-torsor over Herm(W₁)^inv as a morphism of F-varieties. On F-points its image is the open and closed subset Ω(W₁,W₂) of invertible y∈Herm(W₁) for which the Hermitian form −h₁(·,y⁻¹·) is isometric to h₂; no rational surjectivity onto all invertible Hermitian endomorphisms is asserted. At X, the projection (g₁,g₂)↦g₁ identifies H_X with the centralizer T_r₁(X) of r₁(X) in U(W₁), with inverse t↦(t,X⁻¹tX). For regular semisimple X it induces an isomorphism D(H_X,U(W₁)×U(W₂);F)≅D(T_r₁(X),U(W₁);F), compatible with inv and with the rational orbits inside a stable class (Leslie25, Lemma 2.3, p. 15; Leslie19, Lemmas 3.6 and 3.9, pp. 12–13; Source corrections, E19 and E20).
 
-*Needs:* §0.4; EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.5, 1.14, 1.17; gap:hermitian-field-classification.
+*Needs:* §0.4; EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.5, 1.14, 1.17; HermitianFormsAndLattices §2.1.
 
 A proof route checks that the geometric fibres are free transitive right U(W₂)-orbits and descends the torsor; solves tX=Xg₂ for the inverse stabilizer map; and uses the determinant description of unitary H¹ to identify the two kernel conditions, the two component obstruction maps agreeing on H¹(F,H_X).
 
@@ -222,7 +222,7 @@ In unramified standard rank one the whole layer is explicit. The representation 
 
 ### Dependencies
 
-Mathlib `Matrix.conjTranspose`, `Matrix.IsHermitian`, `Matrix.isHermitian_mul_conjTranspose_self`, `Matrix.isHermitian_conjTranspose_mul_self`, `Matrix.charpoly`, `Matrix.charpoly_mul_comm`, `HasStrictFDerivAt.implicitFunction`, `HasStrictFDerivAt.implicitFunctionDataOfComplemented`; Tau Ceti `ImplicitFunctionData.analyticAt_implicitFunction`; GeometryOfNumbersAndQuadraticArithmetic §2.9; MetaplecticAutomorphicForms §3.2a; SchemeAndStackFoundations §1.24; ReductiveGroupsPartII §RG2.0.2; AdelicAlgebraicGroups §2.2; EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.5, 1.14, 1.17, 2.1, 2.4, 3.3; gap:hermitian-field-classification.
+Mathlib `Matrix.conjTranspose`, `Matrix.IsHermitian`, `Matrix.isHermitian_mul_conjTranspose_self`, `Matrix.isHermitian_conjTranspose_mul_self`, `Matrix.charpoly`, `Matrix.charpoly_mul_comm`, `HasStrictFDerivAt.implicitFunction`, `HasStrictFDerivAt.implicitFunctionDataOfComplemented`; Tau Ceti `ImplicitFunctionData.analyticAt_implicitFunction`; GeometryOfNumbersAndQuadraticArithmetic §2.9; MetaplecticAutomorphicForms §3.2a; SchemeAndStackFoundations §1.24; ReductiveGroupsPartII §RG2.0.2; AdelicAlgebraicGroups §2.2; EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.5, 1.14, 1.17, 2.1, 2.4, 3.3; HermitianFormsAndLattices §2.1.
 
 ## Layer 1: relative endoscopic data and transfer
 
@@ -232,7 +232,7 @@ Transport ordinary endoscopic data through contraction, keeping form labels, cha
 
 Work in the étale setting, with n=a+b and a,b>0. A relative endoscopic datum Ξ consists of an ordinary elliptic endoscopic datum (U(V_a)×U(V_b),s,ξ) for U(W₁) together with Hermitian forms α on E^a and β on E^b. Its symmetric representation is Hom_E(V_α,V_a)⊕Hom_E(V_β,V_b), with acting group (U(V_a)×U(V_α))×(U(V_b)×U(V_β)), and its contraction is r_α,β=(r₁,r₁) into Herm(V_a)⊕Herm(V_b) (Leslie25, §2.3, p. 20). The reference spaces V_a,V_b and the varying spaces V_α,V_β are kept separately even when their unitary groups are isomorphic. For split E there is one Hermitian class in each rank, U(W)=GL_n, and no proper elliptic datum of this block shape exists; the construction is applied only to an existing ordinary datum.
 
-*Needs:* §§0.1, 0.2; EndoscopicTransferAndUnitaryTraceComparison §§1.4, 1.17; gap:hermitian-field-classification.
+*Needs:* §§0.1, 0.2; EndoscopicTransferAndUnitaryTraceComparison §§1.4, 1.17; HermitianFormsAndLattices §2.1.
 
 A proof route imports the ordinary datum and the local Hermitian isometry classes and applies §0.1 separately in ranks a and b.
 
@@ -341,7 +341,7 @@ For a=b=1 over an unramified quadratic field extension, with source spaces W₁=
 
 ### Dependencies
 
-§§0.1, 0.2, 0.5, 0.6, 0.7, 0.8, 0.9; EndoscopicTransferAndUnitaryTraceComparison §§1.4, 1.14, 1.17, 2.1, 2.4, 2.9, 2.11, 4.7; gap:hermitian-field-classification; gap:unitary-factor-all-quadratic.
+§§0.1, 0.2, 0.5, 0.6, 0.7, 0.8, 0.9; EndoscopicTransferAndUnitaryTraceComparison §§1.4, 1.14, 1.17, 2.1, 2.4, 2.9, 2.11, 4.7; HermitianFormsAndLattices §2.1; gap:unitary-factor-all-quadratic.
 
 ## Layer 2: Hermitian spherical functions and base change
 
@@ -351,9 +351,9 @@ Keep every dominant integral coweight and, in positive rank, both Hermitian form
 
 Work in the unramified setting. Let X_n={y∈GL_n(E): y*=y}, with GL_n(E) acting by g∗y=gyg*. For n>0 both GL_n(E)-orbits of Hermitian forms are kept; X_0 is a single point and H(X_0)=ℂe_0. Define H(X_n)=C_c^∞(X_n)^(K_n,E), a module over the spherical Hecke algebra H_n,E of GL_n(E) by (φ∗f)(y)=∫φ(g)f(g⁻¹∗y)dg with vol K_n,E=1. Its basis consists of the indicators e_λ of the K_n,E-orbits K_n,E∗π^λ, for dominant λ∈ℤ^n, negative entries included; e_0 is the indicator of the integral unimodular orbit (Leslie25, §3.2, equation (3.7), p. 26). No convolution product on X_n is implicit in this definition.
 
-*Needs:* GeometryOfNumbersAndQuadraticArithmetic §2.9; gap:hermitian-field-classification; gap:unramified-hermitian-lattice-orbits; SmoothRepresentationsOfLocalGroups §SR.4.1 (*satake-isomorphism*); AdelicAlgebraicGroups §2.2 (Weil's formula for integrable functions).
+*Needs:* GeometryOfNumbersAndQuadraticArithmetic §2.9; HermitianFormsAndLattices §§2.1, 4.1, 4.2; SmoothRepresentationsOfLocalGroups §SR.4.1 (*satake-isomorphism*); AdelicAlgebraicGroups §2.2 (Weil's formula for integrable functions).
 
-A proof route classifies K_n,E-orbits by dominant integral tuples using integral Hermitian diagonalization (gap:unramified-hermitian-lattice-orbits), notes that a compactly supported invariant function meets finitely many of these open orbits, and obtains the module laws by group convolution and Fubini.
+A proof route classifies K_n,E-orbits by dominant integral tuples using integral Hermitian diagonalization (HermitianFormsAndLattices §§4.1, 4.2), notes that a compactly supported invariant function meets finitely many of these open orbits, and obtains the module laws by group convolution and Fubini.
 
 The supporting API comprises:
 
@@ -435,7 +435,7 @@ In rank one everything is explicit: X_1=F^×, the orbits are π^jO_F^× (j even 
 
 ### Dependencies
 
-§2.1 for §§2.2–2.3; GeometryOfNumbersAndQuadraticArithmetic §2.9; SmoothRepresentationsOfLocalGroups §§SR.4.1, SR.4.3; AdelicAlgebraicGroups §2.2; Tau Ceti `TauCeti.mem_normGroup_iff_dvd_normalizedValuation`; gap:hermitian-field-classification; gap:unramified-hermitian-lattice-orbits.
+§2.1 for §§2.2–2.3; GeometryOfNumbersAndQuadraticArithmetic §2.9; SmoothRepresentationsOfLocalGroups §§SR.4.1, SR.4.3; AdelicAlgebraicGroups §2.2; Tau Ceti `TauCeti.mem_normGroup_iff_dvd_normalizedValuation`; HermitianFormsAndLattices §§2.1, 4.1, 4.2.
 
 ## Layer 3: local comparison reductions
 
@@ -445,7 +445,7 @@ Use the imported orbit torsor and the local Jacquet–Rallis contracts to derive
 
 Work in the field setting. Use the isometry torsor and inv of EndoscopicTransferAndUnitaryTraceComparison §1.17(b) across pure forms. For regular semisimple x∈gl_n(F) with F[x]=∏F_i, put E_i=E⊗_F F_i and S₁={i: E_i is a field}. Prove that matching (x,v,v*ζ) with (y_ζ,w_ζ), for a cyclic reference triple, gives a bijection F[x]^×/N(E[x]^×)→S onto the set S of regular Hermitian orbits matching x on both forms, equivariant for the imported H¹(F,T_y)-action; in these coordinates the character attached to Σ⊆S₁ is κ_Σ(ζ)=∏_(i∈S₁∖Σ)η_(E_i/F_i)(ζ_i) (Leslie25, Proposition 4.5, Lemma 4.6 and the definition of κ_Σ, pp. 35–36; Xiao18, Proposition 3.8, pp. 11–12, and Lemma 4.6, pp. 19–20).
 
-*Needs:* EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.14, 1.17; gap:hermitian-field-classification; gap:jr-local-comparison.
+*Needs:* EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.14, 1.17; HermitianFormsAndLattices §2.1; gap:jr-local-comparison.
 
 A proof route imports the torsor from EndoscopicTransferAndUnitaryTraceComparison §1.17(b), identifies each factor form with its norm class by equality of the cyclic Gram invariants, uses nondegeneracy and cyclicity for injectivity and surjectivity, and evaluates the complementary-coordinate characters; no second torsor or inv map is constructed.
 
@@ -563,9 +563,9 @@ A proof route: if A+B=A′+B′ then A−A′=B′−B lies in the intersection,
 
 Work in the unramified setting. Fix n≥1 and φ∈H_n,E. Suppose that BC_n(φ) and {φ∗e_0,0} match for the conjugation action of GL_(n−1)(F) on GL_n(F) against U(V_(n−1)) on the invertible part of Herm(V_(n−1)⊕Ee₀), in the block Jacquet–Rallis sense. Prove that then BC_n(φ)⊗1_(L_n) and {(φ∗e_0)⊗1_(Λ_n),0} are augmented Jacquet–Rallis transfers in rank n, the nonreference-form zero clause included (Leslie25, Proposition 5.2, pp. 42–43; BP21, §2, Lemma 1, pp. 4–5, and §3, Proposition 1 and its proof, pp. 5–8).
 
-*Needs:* §§2.1, 3.7; GeometryOfNumbersAndQuadraticArithmetic §2.7 (`IntegralHermitianLattice.ofCarrier`, `IntegralHermitianLattice.dual`); MetaplecticAutomorphicForms §§2.1 (`weilIndex`), 2.5 (`weil_generators`); Tau Ceti `TauCeti.map_normUnits_unitFiltration`; gap:unramified-hermitian-lattice-orbits; gap:unramified-unit-vector-transitivity; gap:jr-weil-descent; gap:jr-local-comparison.
+*Needs:* §§2.1, 3.7; GeometryOfNumbersAndQuadraticArithmetic §2.7 (`IntegralHermitianLattice.ofCarrier`, `IntegralHermitianLattice.dual`); MetaplecticAutomorphicForms §§2.1 (`weilIndex`), 2.5 (`weil_generators`); Tau Ceti `TauCeti.map_normUnits_unitFiltration`; HermitianFormsAndLattices §§4.1, 4.2; gap:unramified-unit-vector-transitivity; gap:jr-weil-descent; gap:jr-local-comparison.
 
-A proof route: the lattice indicators vanish when |q(a)|>1. For |q(a)|=1, `TauCeti.map_normUnits_unitFiltration` at depth zero rescales to norm one, and gap:unramified-unit-vector-transitivity moves the vector to a fixed unit vector w. The projection v↦w·h(w,v)/h(w,w), whose denominator is a unit, splits off an integral unit-norm line; the complement is self-dual and of reference type by gap:unramified-hermitian-lattice-orbits. This gives the rank-(n−1) reduction on both forms without division by 2. The lattice indicators are Fourier self-dual for the trace and hyperbolic pairings, so on the orbital-image sum of §3.7 the defect is fixed by the Weyl element; since the defect is supported where q(a)∈πO_F, every upper unipotent n(t) with t∈π⁻¹O_F fixes it; these elements and the Weyl element generate SL_2(F). For q(a)≠0, choosing t with ψ(tq(a))≠1 forces the defect to vanish there, and local constancy and density finish the proof.
+A proof route: the lattice indicators vanish when |q(a)|>1. For |q(a)|=1, `TauCeti.map_normUnits_unitFiltration` at depth zero rescales to norm one, and gap:unramified-unit-vector-transitivity moves the vector to a fixed unit vector w. The projection v↦w·h(w,v)/h(w,w), whose denominator is a unit, splits off an integral unit-norm line; the complement is self-dual and of reference type by HermitianFormsAndLattices §4.2. This gives the rank-(n−1) reduction on both forms without division by 2. The lattice indicators are Fourier self-dual for the trace and hyperbolic pairings, so on the orbital-image sum of §3.7 the defect is fixed by the Weyl element; since the defect is supported where q(a)∈πO_F, every upper unipotent n(t) with t∈π⁻¹O_F fixes it; these elements and the Weyl element generate SL_2(F). For q(a)≠0, choosing t with ψ(tq(a))≠1 forces the defect to vanish there, and local constancy and density finish the proof.
 
 **Checks.**
 
@@ -579,7 +579,7 @@ In unramified rank one with the augmented lattice unit 1_(O_F)⊗1_(L_1) and a u
 
 ### Dependencies
 
-§§1.4, 2.1, 2.2, 2.3; GeometryOfNumbersAndQuadraticArithmetic §2.7; MetaplecticAutomorphicForms §§2.1, 2.5; SmoothRepresentationsOfLocalGroups §§SR.4.1, SR.4.3; AdelicAlgebraicGroups §2.2; AutomorphicLFunctionsAndLocalFactors AL.1.1.2, AL.1.2.1, AL.1.2.3; EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.14, 1.17, 2.1, 2.4, 2.9, 2.11; Tau Ceti `TauCeti.map_normUnits_unitFiltration`, `TauCeti.ClassFieldTheory.artinMap_norm`, `TauCeti.ClassFieldTheory.mem_normGroup_of_mk_eq_artinMap_of_fixes`, `TauCeti.index_normGroup_of_isCyclic`; gap:hermitian-field-classification; gap:jr-local-comparison; gap:jr-weil-descent; gap:unitary-factor-all-quadratic; gap:unramified-hermitian-lattice-orbits; gap:unramified-unit-vector-transitivity.
+§§1.4, 2.1, 2.2, 2.3; GeometryOfNumbersAndQuadraticArithmetic §2.7; MetaplecticAutomorphicForms §§2.1, 2.5; SmoothRepresentationsOfLocalGroups §§SR.4.1, SR.4.3; AdelicAlgebraicGroups §2.2; AutomorphicLFunctionsAndLocalFactors AL.1.1.2, AL.1.2.1, AL.1.2.3; EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.14, 1.17, 2.1, 2.4, 2.9, 2.11; Tau Ceti `TauCeti.map_normUnits_unitFiltration`, `TauCeti.ClassFieldTheory.artinMap_norm`, `TauCeti.ClassFieldTheory.mem_normGroup_of_mk_eq_artinMap_of_fixes`, `TauCeti.index_normGroup_of_isCyclic`; HermitianFormsAndLattices §§2.1, 4.1, 4.2; gap:jr-local-comparison; gap:jr-weil-descent; gap:unitary-factor-all-quadratic; gap:unramified-unit-vector-transitivity.
 
 ## Layer 4: the unit fundamental lemma
 
@@ -675,9 +675,9 @@ A proof route feeds §4.5 in all three ranks into §3.6, applies the target cycl
 
 Work in the unramified setting. Put Φ_n=r₋,!1_(End(Λ_n)), equal to r₊,!1_(End(Λ_n)) by §4.1. For d∈ℤ let X_n,d={T∈X_n: v_F(det T)=d} and Φ_n,d=Φ_n·1_(X_n,d) (pointwise product). Prove that each Φ_n,d lies in H(X_n); that Φ_n,d=0 for d<0 or d odd; and that for d≥0, Φ_n,2d=Σ m₀(π^λ)e_λ, the sum over dominant λ with nonnegative entries and |λ|=2d, where m₀(T) is the number of self-dual integral lattices L′ with L⊆L′⊆L∨ for the lattice L of Gram matrix T (Leslie25, equation (3.8), Lemma 3.8 and Remark 3.9, pp. 28–29). Prove that m₀(T) equals the representation density of GeometryOfNumbersAndQuadraticArithmetic §3.2 for representing T by the rank-n unimodular lattice, divided by the reference self-density ∏_(j=1)^n(1−(−q)^(−j)), which is positive for q≥2 (the empty product being 1). For n>0, Φ_n has infinitely many nonzero grades and is not in H(X_n); for n=0, X_0 is a point and Φ_0=Φ_0,0=e_0.
 
-*Needs:* §§0.8, 2.1, 4.1; GeometryOfNumbersAndQuadraticArithmetic §§2.7 (`IntegralHermitianLattice.ofCarrier`, `IntegralHermitianLattice.dual`), 3.2; Tau Ceti `TauCeti.mem_normGroup_iff_dvd_normalizedValuation`; gap:unramified-hermitian-lattice-orbits.
+*Needs:* §§0.8, 2.1, 4.1; GeometryOfNumbersAndQuadraticArithmetic §§2.7 (`IntegralHermitianLattice.ofCarrier`, `IntegralHermitianLattice.dual`), 3.2; Tau Ceti `TauCeti.mem_normGroup_iff_dvd_normalizedValuation`; HermitianFormsAndLattices §§4.1, 4.2.
 
-A proof route: integral Gram matrices have nonnegative elementary divisors, and the reference norm component has even determinant valuation, since det(XX*)=N(det X) and norms have valuation divisible by the inertia degree 2 (`TauCeti.mem_normGroup_iff_dvd_normalizedValuation`); fixing the grade leaves finitely many nonnegative dominant tuples. For T=xx* put L=x*Λ_n; the cosets hU(Λ_n) with xh integral correspond to self-dual L′ with L⊆L′⊆L∨ via L′=hΛ_n, and finiteness follows from finiteness of L∨/L. Self-dual transitivity is gap:unramified-hermitian-lattice-orbits.
+A proof route: integral Gram matrices have nonnegative elementary divisors, and the reference norm component has even determinant valuation, since det(XX*)=N(det X) and norms have valuation divisible by the inertia degree 2 (`TauCeti.mem_normGroup_iff_dvd_normalizedValuation`); fixing the grade leaves finitely many nonnegative dominant tuples. For T=xx* put L=x*Λ_n; the cosets hU(Λ_n) with xh integral correspond to self-dual L′ with L⊆L′⊆L∨ via L′=hΛ_n, and finiteness follows from finiteness of L∨/L. Self-dual transitivity is HermitianFormsAndLattices §4.2.
 
 The supporting API comprises:
 
@@ -740,7 +740,7 @@ A proof route compares, for each pair (α,β), relative and ordinary orbital int
 
 Work in the unramified setting, for every characteristic-zero F, residue characteristic two included. Let n=a+b with a,b>0, V_n=(E^n,I_n), Λ_n=O_E^n=Λ_a⊕Λ_b and W₁=W₂=V_n. Fix a relative elliptic datum Ξ=(U(V_a)×U(V_b),s,ξ,α,β), with the unramified ordinary transfer normalization and hyperspecial Haar volumes one. Prove that the source test 1_(End(Λ_n)) transfers, in the sense of §1.4, to 1_(End(Λ_a))⊗1_(End(Λ_b)) if (α,β)=(I_a,I_b), and to the zero test for every other pair of Hermitian isometry classes (Leslie25, Theorem 2.12, p. 21; Proposition 3.12, pp. 30–31; §11.2, p. 86; Source corrections, E18).
 
-*Needs:* §§1.4, 4.6, 4.8, 4.9; GeometryOfNumbersAndQuadraticArithmetic §2.7 (`IntegralHermitianLattice.ofCarrier`); gap:unramified-hermitian-lattice-orbits; gap:unitary-factor-all-quadratic.
+*Needs:* §§1.4, 4.6, 4.8, 4.9; GeometryOfNumbersAndQuadraticArithmetic §2.7 (`IntegralHermitianLattice.ofCarrier`); HermitianFormsAndLattices §§4.1, 4.2; gap:unitary-factor-all-quadratic.
 
 A proof route applies §4.6 to each determinant-shell function c_n,d, identifies the transferred compact grade pair by §4.8, and applies §4.9, which gives the assertion for all four pairs (α,β) on the fixed ordinary datum at once; §4.1 recovers the full relative lattice indicators from the signed contraction.
 
@@ -757,7 +757,7 @@ For n=2, a=b=1 the chain is explicit. The determinant-degree function c_2,1 has 
 
 ### Dependencies
 
-§§0.2, 0.8, 0.9, 1.4, 2.1, 2.3, 3.6, 3.8; GeometryOfNumbersAndQuadraticArithmetic §§2.7, 3.2; SmoothRepresentationsOfLocalGroups §§SR.4.1, SR.4.3; AdelicAlgebraicGroups §2.2; EndoscopicTransferAndUnitaryTraceComparison §§1.17, 2.11, 2.12; Mathlib `MvPolynomial.hsymm`, `MvPolynomial.bind₁`; Tau Ceti `TauCeti.map_normUnits_unitFiltration`, `TauCeti.mem_normGroup_iff_dvd_normalizedValuation`; gap:jr-local-comparison; gap:jr-product-base-change; gap:unitary-factor-all-quadratic; gap:unramified-hermitian-lattice-orbits.
+§§0.2, 0.8, 0.9, 1.4, 2.1, 2.3, 3.6, 3.8; GeometryOfNumbersAndQuadraticArithmetic §§2.7, 3.2; SmoothRepresentationsOfLocalGroups §§SR.4.1, SR.4.3; AdelicAlgebraicGroups §2.2; EndoscopicTransferAndUnitaryTraceComparison §§1.17, 2.11, 2.12; Mathlib `MvPolynomial.hsymm`, `MvPolynomial.bind₁`; Tau Ceti `TauCeti.map_normUnits_unitFiltration`, `TauCeti.mem_normGroup_iff_dvd_normalizedValuation`; gap:jr-local-comparison; gap:jr-product-base-change; gap:unitary-factor-all-quadratic; HermitianFormsAndLattices §§4.1, 4.2.
 
 ## Layer 5: the full spherical operator
 
@@ -839,7 +839,7 @@ The following corrections refer to the versions listed in References.
 
 **E18 (gap), Leslie25, Lemma 10.6, p. 76, Corollary 10.8, p. 78, and the proof of Theorem 11.1, pp. 78–85.** Theorem 11.1 is stated for every unramified extension of p-adic fields, but Lemma 10.6 evaluates the normalized unitary-period functional (8.7) on the spherical Whittaker vector as 1, and that value is Lemma 8.6, p. 61, which is stated for odd residue characteristic; Corollary 10.8 and the last step of the proof of Theorem 11.1 apply Lemma 10.6 at the place under study. The dyadic case of Theorem 11.1, hence of §§4.4, 4.6 and 4.10 here, needs either that evaluation at residue characteristic two or an argument without it. In the source's argument the value enters both places as the same factor: if it is a nonzero number c depending only on Π_v0, Lemma 10.6 holds with the factor c, Corollary 10.8 gives C(Π_v0,x,y)=c, and c cancels in (11.6). gap:jr-product-base-change asks for Theorem 11.1 in every residue characteristic.
 
-**E19 (scope), Leslie19, §3, p. 9.** The section on the Lie algebra of the symmetric space, which contains Lemmas 3.6 and 3.9 and §3.2 and on which Proposition 4.5, p. 15, rests, assumes a quadratic field extension of odd residue characteristic. §§0.5, 0.8 and 1.5 here are stated in the étale setting in every residue characteristic, as Leslie25 states the corresponding Lemma 2.3 and equation (2.4) (Part 1, p. 13: any nonarchimedean F and any quadratic étale algebra). Their routes use the geometric torsor, gap:hermitian-field-classification for the determinant description of unitary H¹ and, for split E, H¹(F,GL_n)=1, and Waldspurger's transfer through EndoscopicTransferAndUnitaryTraceComparison §4.7, none of which needs the hypothesis.
+**E19 (scope), Leslie19, §3, p. 9.** The section on the Lie algebra of the symmetric space, which contains Lemmas 3.6 and 3.9 and §3.2 and on which Proposition 4.5, p. 15, rests, assumes a quadratic field extension of odd residue characteristic. §§0.5, 0.8 and 1.5 here are stated in the étale setting in every residue characteristic, as Leslie25 states the corresponding Lemma 2.3 and equation (2.4) (Part 1, p. 13: any nonarchimedean F and any quadratic étale algebra). Their routes use the geometric torsor, HermitianFormsAndLattices §2.1 for the determinant description of unitary H¹ and, for split E, H¹(F,GL_n)=1, and Waldspurger's transfer through EndoscopicTransferAndUnitaryTraceComparison §4.7, none of which needs the hypothesis.
 
 **E20 (error), Leslie19, proof of Lemma 3.9, p. 13.** The proof reduces the lemma to |C(H_x/F)|=2^(|S₁|−1) and squeezes |C(H_x/F)| between 2^(|S₁|−1) and itself. When S₁ is empty both kernels are trivial and have one element, not 2^(−1). The statement of the lemma is unaffected: for S₁ empty, Lemma 2.1 read with the empty product makes C(T_δ/F) trivial, so the injection C(H_x/F)→C(T_δ/F) is an isomorphism of trivial groups, and for S₁ nonempty the source's count applies as written (§0.5).
 
@@ -883,24 +883,7 @@ What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:unitary-facto
 
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 
-Consume §2.7 `IntegralHermitianLattice.ofCarrier` (integral Hermitian lattices in a finite space over a field with involution) and `IntegralHermitianLattice.dual` (the dual lattice over a Dedekind domain, integrality being L⊆L∨), §2.9 `SignedHermitianSpace` with `signedHermitianAdjoint`, `signedHermitianAdjoint_comp` and `signedHermitianAdjoint_involutive` (the carrier and the adjoint of an endomorphism of one space, with composition reversal and involutivity, over any commutative field with involution and finite-dimensional space; the adjoint between two different spaces is constructed from it in §0.1), and §3.2 (local Hermitian representation densities over an unramified quadratic extension, dyadic residue fields allowed). The classification theorems of §2.9 are stated for odd residue characteristic. Generic densities do not by themselves supply the congruence-orbit or unit-vector transitivity contracts below.
-
-What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:hermitian-field-classification): Classify nondegenerate Hermitian spaces over every quadratic extension of nonarchimedean local fields of characteristic zero by dimension and discriminant, including dyadic and ramified extensions, as used in Xiao18 §2.2, p. 5, and Leslie19 Lemma 4.6, p. 16.
-
-**Checks.**
-
-- The archimedean extension ℂ/ℝ is excluded: diag(1,1) and diag(−1,−1) both have dimension 2 and discriminant 1 in ℝ^×/N(ℂ^×)={±1}, but signatures (2,0) and (0,2), so they are not isometric.
-- At rank zero the discriminant is 1 and there is a single form, not two.
-- At positive rank one, ⟨1⟩ and ⟨ε⟩ with ε∉N(E^×) have distinct discriminants in F^×/N(E^×), so they are not isometric even though their unitary groups are isomorphic.
-- Over F×F the norm (u,v)↦uv is onto and there is one Hermitian class in each rank; a two-class field statement does not apply there.
-
-What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:unramified-hermitian-lattice-orbits): For unramified quadratic E/F in every residue characteristic prove the unique dominant-integral congruence representatives K_n,E∗π^λ of Leslie25 (3.7), p. 26, including that every self-dual rank-n lattice is integrally isometric to O_E^n with Gram I_n.
-
-**Checks.**
-
-- In rank one the classes π^jO_F^× for j=0,1,−1 have distinct valuations and none may be dropped.
-- A self-dual rank-one lattice has unit Gram determinant; Gram π has dual quotient of O_E-length 1 and is not self-dual.
-- At q=2, N(𝔽₄^×)=𝔽₂^× and Tr(𝔽₄/𝔽₂) is onto; division by 2 is unavailable integrally and is not used.
+Consume §2.7 `IntegralHermitianLattice.ofCarrier` (integral Hermitian lattices in a finite space over a field with involution) and `IntegralHermitianLattice.dual` (the dual lattice over a Dedekind domain, integrality being L⊆L∨), §2.9 `SignedHermitianSpace` with `signedHermitianAdjoint`, `signedHermitianAdjoint_comp` and `signedHermitianAdjoint_involutive` (the carrier and the adjoint of an endomorphism of one space, with composition reversal and involutivity, over any commutative field with involution and finite-dimensional space; the adjoint between two different spaces is constructed from it in §0.1), and §3.2 (local Hermitian representation densities over an unramified quadratic extension, dyadic residue fields allowed). The classification theorems of §2.9 are stated for odd residue characteristic. Generic densities do not by themselves supply the congruence-orbit classification of HermitianFormsAndLattices §§4.1, 4.2 or the unit-vector transitivity contract below.
 
 What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:unramified-unit-vector-transitivity): For unramified quadratic E/F in every residue characteristic prove U(Λ_n) transitive on {w∈Λ_n:h(w,w)=1}, including n=1 and p=2, as used in BP21 §2, Lemma 1, pp. 4–5.
 
@@ -909,6 +892,25 @@ What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:unramified-unit-v
 - In rank one any norm-one unit w is taken to 1 by multiplication by w⁻¹∈U(Λ₁).
 - For h(w,w)=1 the integral projector p(v)=w·h(w,v) has p(w)=w and p²=p, in residue characteristic two as well.
 - The vector 0 has norm 0 and is excluded; enlarging the claim to all vectors would put 0 in the orbit of a unit vector, which is impossible.
+
+### From TauCetiRoadmap.RiemannHypothesisForDirichletLFunctions.HermitianFormsAndLattices
+
+Consume §2.1(a), (b): over every quadratic field extension E/F of nonarchimedean local fields, dyadic and ramified extensions included, nondegenerate Hermitian spaces are classified by dimension and discriminant, the determinant class in F^×/N(E^×), and both classes occur in every positive rank, as used in Xiao18 §2.2, p. 5, and Leslie19 Lemma 4.6, p. 16.
+
+**Checks.**
+
+- The archimedean extension ℂ/ℝ is excluded: diag(1,1) and diag(−1,−1) both have dimension 2 and discriminant 1 in ℝ^×/N(ℂ^×)={±1}, but signatures (2,0) and (0,2), so they are not isometric.
+- At rank zero the discriminant is 1 and there is a single form, not two.
+- At positive rank one, ⟨1⟩ and ⟨ε⟩ with ε∉N(E^×) have distinct discriminants in F^×/N(E^×), so they are not isometric even though their unitary groups are isomorphic.
+- Over F×F the norm (u,v)↦uv is onto and there is one Hermitian class in each rank; a two-class field statement does not apply there.
+
+Consume §4.1(a), (b) and §4.2(a): for unramified quadratic E/F in every residue characteristic, every lattice is an orthogonal sum of π^a-modular lattices whose Jordan type is an invariant, and every self-dual rank-n lattice is integrally isometric to O_E^n with Gram I_n. Applying §4.2(a) to each π^a-modular piece, with its form rescaled by π^(−a), gives the unique dominant-integral congruence representatives K_n,E∗π^λ of Leslie25 (3.7), p. 26.
+
+**Checks.**
+
+- In rank one the classes π^jO_F^× for j=0,1,−1 have distinct valuations and none may be dropped.
+- A self-dual rank-one lattice has unit Gram determinant; Gram π has dual quotient of O_E-length 1 and is not self-dual.
+- At q=2, N(𝔽₄^×)=𝔽₂^× and Tr(𝔽₄/𝔽₂) is onto; division by 2 is unavailable integrally and is not used.
 
 ### From TauCetiRoadmap.AdelicAlgebraicGroups
 

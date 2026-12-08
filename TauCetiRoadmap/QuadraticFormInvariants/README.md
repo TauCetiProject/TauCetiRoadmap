@@ -2694,6 +2694,43 @@ as the true value does and is false; over `ℚ_2` with `d = −1` and `t = 2` it
 value is `(2) ∪ (5) ≠ 0`. The lift of `C₂ ≀ C₂` built with `e_i² = −1` is `Q₁₆`, and its class is
 not the norm.
 
+### The exact sequence of a quadratic extension
+
+- **Restriction, transfer and multiplication by `⟨⟨a⟩⟩` form an exact cycle** (Lam VII
+  Theorem 3.5, cited by locator only). Let `K` be a field with `Invertible (2 : K)`, `a ∈ Kˣ` not a square,
+  `L = K(√a)`, and `s : L → K` a nonzero `K`-linear functional with `s(1) = 0`; every such `s` is
+  `c · s₀` for a unique `c ∈ Kˣ`, where `s₀(1) = 0` and `s₀(√a) = 1`. Write
+  `r : W(K) → W(L)` for `TauCeti.WittRing.baseChange`, `s_* : W(L) → W(K)` for
+  `TauCeti.WittRing.scharlauTransfer` along `s`, and `m : W(K) → W(K)` for multiplication by
+  `⟨⟨a⟩⟩ = ⟨1, −a⟩`, that is by `TauCeti.oneFoldPfisterClass`. Prove that the cyclic sequence
+
+  ```text
+  W(K) --m--> W(K) --r--> W(L) --s_*--> W(K) --m--> W(K)
+  ```
+
+  is exact at each of its three middle terms: `ker r = ⟨1, −a⟩ · W(K)`, `ker s_* = r(W(K))`, and
+  `s_*(W(L)) = ann(⟨1, −a⟩) = {x ∈ W(K) : ⟨1, −a⟩ · x = 0}`. Hence `s_*` induces an isomorphism
+  of `W(K)`-modules from the cokernel `W(L)/r(W(K))` of restriction onto `ann(⟨1, −a⟩)`. The
+  three composites vanish by the milestones above: `r(⟨1, −a⟩) = 0` because `a` is a square in
+  `L`; `s_*(r(x)) = s_*(⟨1⟩) · x` by Frobenius reciprocity, and `s_*(⟨1⟩)`, the binary form
+  `y ↦ s(y²)`, is regular and isotropic at `y = 1`, hence hyperbolic; and
+  `⟨1, −a⟩ · s_*(z) = s_*(r(⟨1, −a⟩) · z) = 0`. Exactness beyond these composites is the content
+  of the theorem. The kernel and image of `s_*` do not depend on the choice of `s`: replacing `s`
+  by `c · s` multiplies `s_*` by the unit `⟨c⟩` of `W(K)`.
+
+  *Needs:* Layer 1's hyperbolic plane and Witt cancellation; Layer 4's Witt ring, its base change
+  and `TauCeti.oneFoldPfisterClass`; the Scharlau transfer bullets above (regularity, Frobenius
+  reciprocity, change of functional and the descent to Witt rings).
+
+  **Checks.**
+
+  - `K = ℝ`, `a = −1`, `L = ℂ`, `s(x + iy) = y`: `W(ℝ) = ℤ` by the signature and `W(ℂ) = ℤ/2` by
+    the rank, so `ker r = 2ℤ = ⟨1, 1⟩ · W(ℝ)`; `s_*(⟨1⟩)` is `(x, y) ↦ 2xy`, hyperbolic, so
+    `s_* = 0` on `W(ℂ)`, matching `ann(⟨1, 1⟩) = 0` in `ℤ`.
+  - The hypothesis `s(1) = 0` cannot be dropped: for the trace, `Tr_*⟨1⟩ ≅ ⟨2, 2a⟩` (the trace
+    form above), and for `K = ℚ`, `a = 2` this is `⟨2, 4⟩ ≅ ⟨1, 2⟩`, positive definite and
+    nonzero in `W(ℚ)`, so `Tr_* ∘ r ≠ 0` and exactness at `W(L)` fails.
+
 ### Examples
 
 - `Tr_*⟨1⟩ ≅ ⟨2, 2d⟩` for `ℚ(√d)/ℚ` and for `ℚ_2(√d)/ℚ_2`, which recovers the `ℂ/ℝ` computation of

@@ -3386,10 +3386,10 @@ Layers 4–6; ThetaSeries 1A, 3A.
   normalisation (6.2(c)); the gluing counts of 4.9(c), (d); the metric neighbour chain (5.4); the strict inequality
   `t(M_v) < n′` (4.9(e), 6.4a); the exponent `(9s + 8 + 4l)/2` with cyclic
   discriminant modules (6.4c); and `2k < n` (6.5(a), (d)).
-- EndoscopicTransferAndUnitaryTraceComparisonPartII names two statements proved here as gaps: its
-  `gap:hermitian-field-classification` is 2.1(a), (b) (every characteristic, dyadic and ramified extensions included),
-  and its `gap:unramified-hermitian-lattice-orbits` is 4.1(a), (b) with 4.2(a) at an unramified place (diagonal Jordan
-  representatives `ϖ^λ`, unique, and every unimodular lattice with an orthonormal basis).
+- EndoscopicTransferAndUnitaryTraceComparisonPartII: the classification of Hermitian spaces over a nonarchimedean
+  local field by dimension and determinant class, with both classes occurring (2.1(a), (b), every characteristic, dyadic
+  and ramified extensions included), and Jordan splittings and unimodular lattices at an unramified place (4.1(a), (b)
+  with 4.2(a): diagonal Jordan representatives `ϖ^λ`, unique, and every unimodular lattice with an orthonormal basis).
 
 ## Scope and ownership
 
@@ -3423,8 +3423,8 @@ a given lattice (6.4a), the mass formula for every signature and its closed form
 total mass of the integral lattices of given discriminant and the weighted count of subspaces (6.4b,
 6.4c), Siegel's main theorem in Weil's form for every space, in the lattice form for definite spaces and
 for primitive representations, and the volumes of stabilisers (Layer 6); Hermitian theta series of definite lattices, their
-transformation laws and their genus averages (Layer 7). 2.1(a) is the local classification that
-EndoscopicTransferAndUnitaryTraceComparisonPartII asks of GeometryOfNumbersAndQuadraticArithmetic, and
+transformation laws and their genus averages (Layer 7). 2.1(a), (b) are the local classification that
+EndoscopicTransferAndUnitaryTraceComparisonPartII takes from this roadmap, and
 3.1–3.2 are the Hasse classification and existence of global Hermitian spaces that
 SelmerIwasawaCohomologyPartII and PELModuliPartII ask of AdelicAlgebraicGroups: those requests are met
 here.

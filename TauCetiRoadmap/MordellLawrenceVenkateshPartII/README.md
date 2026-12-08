@@ -2341,8 +2341,7 @@ log-concavity of `β`.
 - At `n = 3`: `2·(2/9) + 2·4·(1/36) = 2/3 = 4/6`.
 - The descent count of a random permutation of `Fin 2` is Bernoulli `1/2`, of variance `1/4 = 3/12`.
 
-*Needs:* §8.2; ClassicalArithmeticCompletion §§2.18, 2.39 with gap:eulerian-descent-variance, and §2.56
-with gap:eulerian-row-log-concavity and gap:log-concave-convolution.
+*Needs:* §8.2; ClassicalArithmeticCompletion §§2.18, 2.39, 2.56, 2.82–2.84.
 
 ### 8.4 The central Eulerian convolution mass is at most one half
 
@@ -2466,7 +2465,7 @@ the variance bound give the central-mass estimate; Cauchy–Schwarz controls the
   gives `E|D| ∼ √(n/6)·√(2/π)`, so the sum is of order `√n`, not `n`.
 - `40/√n < 1/2` only for `n > 6400`, so §8.4 is not a consequence of this asymptotic bound.
 
-*Needs:* §8.3; ClassicalArithmeticCompletion §2.18 with gap:eulerian-central-limit.
+*Needs:* §8.3; ClassicalArithmeticCompletion §§2.18, 2.85.
 
 ### 8.9 Large ambient dimension and degree satisfy the Lawrence–Venkatesh inequalities
 
@@ -2500,8 +2499,8 @@ primitive projector.
 
 ### Dependencies
 
-Layer 2; ClassicalArithmeticCompletion §§2.18, 2.39, 2.56; SheafConvolutionOnAbelianVarieties §§3.1, 3.3;
-ComplexComparisonPartII §C5.3 with gap:griffiths-residue-hodge-filtration; Mathlib
+Layer 2; ClassicalArithmeticCompletion §§2.18, 2.39, 2.56, 2.82–2.85; SheafConvolutionOnAbelianVarieties
+§§3.1, 3.3; ComplexComparisonPartII §C5.3 with gap:griffiths-residue-hodge-filtration; Mathlib
 `RingTheory.Sequence.IsRegular`.
 
 ## Layer 9: Projective hypersurface application
@@ -3365,10 +3364,17 @@ finiteness for the quotient of the hypersurface parameter space by `PGL_(n+1)`.
 - §2.18 (Eulerian numbers, `A(n, q)` counting permutations of `Fin n` with `q` descents), §2.39
   (the factorial sum, symmetry, recurrence and Worpitzky's identity) and §2.56 (unimodality of the
   rows); consumed in Layer 8.
-- What ClassicalArithmeticCompletion must provide (gap:eulerian-row-log-concavity): for every `n`, the row `q ↦ A(n, q)` is positive exactly on `0 ≤ q < n` when `n ≥ 1` and on `{0}` when `n = 0` (the empty permutation gives `A(0, 0) = 1`), and `A(n, q)² ≥ A(n, q − 1)·A(n, q + 1)` for every `q ≥ 1`.
-- What ClassicalArithmeticCompletion must provide (gap:log-concave-convolution): if `a, b : ℤ → ℝ` are nonnegative, finitely supported, supported on integer intervals and log-concave (`a_k² ≥ a_(k−1)·a_(k+1)` for every `k`), then the convolution `k ↦ Σ_j a_j·b_(k−j)` and the reflection `k ↦ a_(−k)` have the same four properties.
-- What ClassicalArithmeticCompletion must provide (gap:eulerian-descent-variance): for `n ≥ 2` the descent number of a uniformly random permutation of `Fin n` has mean `(n − 1)/2` and variance `(n + 1)/12`, that is `Σ_q q·A(n, q) = n!·(n − 1)/2` and `Σ_q (q − (n − 1)/2)²·A(n, q) = n!·(n + 1)/12`.
-- What ClassicalArithmeticCompletion must provide (gap:eulerian-central-limit): for a uniformly random permutation of `Fin n`, `(des − (n − 1)/2)/√n` converges in law to the centred normal law of variance `1/12` as `n → ∞`.
+- §2.84: for every `n`, the row `q ↦ A(n, q)` is positive exactly on `0 ≤ q < n` when `n ≥ 1` and on
+  `{0}` when `n = 0` (the empty permutation gives `A(0, 0) = 1`), and
+  `A(n, q)² ≥ A(n, q − 1)·A(n, q + 1)` for every `q ≥ 1`. Consumed in §8.3.
+- §2.83: if `a, b : ℤ → ℝ` are nonnegative, finitely supported, supported on integer intervals and
+  log-concave (`a_k² ≥ a_(k−1)·a_(k+1)` for every `k`), then the convolution `k ↦ Σ_j a_j·b_(k−j)` and
+  the reflection `k ↦ a_(−k)` have the same four properties. Consumed in §8.3.
+- §2.82: for `n ≥ 2` the descent number of a uniformly random permutation of `Fin n` has mean
+  `(n − 1)/2` and variance `(n + 1)/12`, that is `Σ_q q·A(n, q) = n!·(n − 1)/2` and
+  `Σ_q (q − (n − 1)/2)²·A(n, q) = n!·(n + 1)/12`. Consumed in §8.3.
+- §2.85: for a uniformly random permutation of `Fin n`, `(des − (n − 1)/2)/√n` converges in law to the
+  centred normal law of variance `1/12` as `n → ∞`. Consumed in §8.8.
 
 ### From TauCetiRoadmap.ReductiveGroups
 

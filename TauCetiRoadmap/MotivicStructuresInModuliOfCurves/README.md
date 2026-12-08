@@ -216,13 +216,13 @@ API:
 
 In the completed ring of SchurWeyl, gap:completed-symmetric-functions, put `Ch(V) = Σ_{g,n} h^{g−1} ch(V(g, n))` and `Δ = Σ_{r≥1} h^r ((r/2) ∂²/∂p_r² + ∂/∂p_{2r})`. Prove `Ch(MV) = Log(exp(Δ) Exp(Ch(V)))`, where `exp(Δ)` is the ordinary exponential of the operator and `Exp`, `Log` are the plethystic exponential and logarithm (GK, Theorem 8.13; BFP, proof of Proposition 9.6, p. 1354, which applies it; the opening of BFP §9, p. 1351, cites it as Theorem 8.3). Route: `Exp` forms unordered collections of vertices, `exp(Δ)` joins pairs of flags (the factor `r/2` counts edges joining two flags in an `r`-cycle and the `p_{2r}` term edges whose endpoints are exchanged), and `Log` selects connected graphs; Euler's formula gives the exponent of `h`. For point counts specialize `ψ_r(q) = q^r`.
 
-*Needs:* §1.3; §1.2; SchurWeyl, gap:completed-symmetric-functions; SchemeKTheoryOperations §§6.2.1–6.2.2; HabiroNahmSeries §5.1 with gap:complete-adams-series.
+*Needs:* §1.3; §1.2; SchurWeyl, gap:completed-symmetric-functions; SchemeKTheoryOperations §§6.2.1–6.2.2; HabiroNahmSeries §§5.1, 5.8.
 
 **Checks.**
 
 - `Δ(p₁²) = h·(1/2)·2 = h` and `Δ(p₂) = h`: both terms of `Δ` are pinned by these two values.
 - The positive-edge part `Ch(MV) − Ch(V)` vanishes in genus zero with three legs: `M̄_{0,3}` has no boundary.
-- `Exp` needs Adams operations that scale the filtration (`ψ_r(F^a) ⊂ F^{ra}`, gap:complete-adams-series). On `ℚ[[t]]` with `ψ_r(t) = t^r`, `Σ_r ψ_r(t)/r = Σ_r t^r/r`, so `Exp(t) = (1 − t)^{−1}` and `Log((1 − t)^{−1}) = t`. With the binomial λ-structure, whose Adams operations are all the identity, the partial sums of `Σ_r ψ_r(t)/r` modulo `t²` are `t, 3t/2, 11t/6, …` and do not converge; `ψ₂(t) = t ∉ F²` excludes it.
+- `Exp` needs Adams operations that scale the filtration (`ψ_r(F^a) ⊂ F^{ra}`, HabiroNahmSeries §5.8). On `ℚ[[t]]` with `ψ_r(t) = t^r`, `Σ_r ψ_r(t)/r = Σ_r t^r/r`, so `Exp(t) = (1 − t)^{−1}` and `Log((1 − t)^{−1}) = t`. With the binomial λ-structure, whose Adams operations are all the identity, the partial sums of `Σ_r ψ_r(t)/r` modulo `t²` are `t, 3t/2, 11t/6, …` and do not converge; `ψ₂(t) = t ∉ F²` excludes it.
 - On the collection `V(0, 3) = ℚ` (trivial) and zero otherwise, `MV(0, 4)` is three-dimensional with the permutation representation of `S₄` on the three partitions of four labels into pairs, matching the three boundary points of `M̄_{0,4}`.
 
 ### 1.5 Polynomial counts of open moduli and of the boundary
@@ -255,7 +255,7 @@ Prove that `M̄_{g,n}` has polynomial point count over every finite field, with 
 
 ### Dependencies
 
-Layer 0; StableReductionPartII §§0.4, 3.10, 7.11; StableReduction, Layer 1; SchemeAndStackFoundations §§1.18–1.21; WeilConjectures, WC.1, WC.5, WC.6; DeligneWeightsAndPurity §8.24; MixedHodgeModulesAndIrregularHodgeTheory with gap:dm-stack-mixed-hodge; SchurWeyl, Layer 7 with gap:completed-symmetric-functions; SchemeKTheoryOperations §§6.2.1–6.2.2; HabiroNahmSeries §5.1 with gap:complete-adams-series; Tau Ceti representation rings.
+Layer 0; StableReductionPartII §§0.4, 3.10, 7.11; StableReduction, Layer 1; SchemeAndStackFoundations §§1.18–1.21; WeilConjectures, WC.1, WC.5, WC.6; DeligneWeightsAndPurity §8.24; MixedHodgeModulesAndIrregularHodgeTheory with gap:dm-stack-mixed-hodge; SchurWeyl, Layer 7 with gap:completed-symmetric-functions; SchemeKTheoryOperations §§6.2.1–6.2.2; HabiroNahmSeries §§5.1, 5.8; Tau Ceti representation rings.
 
 ## Layer 2: Dimension bounds and odd vanishing in low degree
 
@@ -1950,7 +1950,7 @@ Consumed: §§6.2.1–6.2.2 (pre-λ-rings, special λ-rings, universal identitie
 
 Consumed: §5.1 (augmentation-complete multivariate logarithm and exponential over a `ℚ`-algebra, with inverse laws and coefficient formulas).
 
-What HabiroNahmSeries must provide (gap:complete-adams-series): for a commutative `ℚ`-algebra `R` with a special λ-structure, complete and separated for a decreasing multiplicative filtration `F^•` (`F^a F^b ⊂ F^{a+b}`), whose Adams operations `ψ_r` are commuting continuous ring endomorphisms with `ψ_r(F^a) ⊂ F^{ra}` for all `a ≥ 1` and `r ≥ 1`, the plethystic exponential `Exp(x) = exp(Σ_{r≥1} ψ_r(x)/r)` and logarithm `Log(1 + y) = Σ_{r≥1} (μ(r)/r) ψ_r(log(1 + y))`, as mutually inverse bijections `F^1 → 1 + F^1` with `Exp(x + y) = Exp(x) Exp(y)`, extending the augmentation-complete calculus of §5.1, where augmentation variables satisfy `ψ_r(t_i) = t_i^r`. The scaling condition is what makes `Σ ψ_r(x)/r` converge; continuity alone does not. The completed symmetric functions of §1.4 are such an algebra, `ψ_r` multiplying the degree (`deg p_i = i`, `deg h = 2`) by `r`.
+Consumed: §5.8 (the plethystic exponential over complete Adams-filtered algebras): for a commutative `ℚ`-algebra `R` with a special λ-structure, complete and separated for a decreasing multiplicative filtration `F^•` (`F^a F^b ⊂ F^{a+b}`), whose Adams operations `ψ_r` are commuting continuous ring endomorphisms with `ψ_r(F^a) ⊂ F^{ra}` for all `a ≥ 1` and `r ≥ 1`, the plethystic exponential `Exp(x) = exp(Σ_{r≥1} ψ_r(x)/r)` and logarithm `Log(1 + y) = Σ_{r≥1} (μ(r)/r) ψ_r(log(1 + y))`, as mutually inverse bijections `F^1 → 1 + F^1` with `Exp(x + y) = Exp(x) Exp(y)`, extending the augmentation-complete calculus of §5.1, where augmentation variables satisfy `ψ_r(t_i) = t_i^r`. The scaling condition is what makes `Σ ψ_r(x)/r` converge; continuity alone does not. The completed symmetric functions of §1.4 are such an algebra, `ψ_r` multiplying the degree (`deg p_i = i`, `deg h = 2`) by `r`.
 
 ### From MappingClassGroupsAndCanonicalRepresentations
 

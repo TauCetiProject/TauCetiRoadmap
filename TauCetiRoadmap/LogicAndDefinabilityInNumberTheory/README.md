@@ -108,6 +108,31 @@ Instantiate the interpretation semantics theorem with the native ring language a
 
 *Needs:* [0.2 Semantics and composition of interpretations](#02-semantics-and-composition-of-interpretations); [0.3 Fraction fields as interpreted structures](#03-fraction-fields-as-interpreted-structures).
 
+### 0.5 Homotopy of interpretations and bi-interpretability
+
+Let f and g be interpretations of B in A (§0.1) with domains D_f⊆A^m and D_g⊆A^n and quotient maps π_f:D_f→B and π_g:D_g→B, each the quotient by the kernel followed by the supplied bijection. Call f and g homotopic if the relation {(x,y)∈D_f×D_g : π_f(x)=π_g(y)}⊆A^(m+n) is definable in A with parameters. Equivalently, the bijection D_f/E_f≃B≃D_g/E_g between the two interpreted copies of B has a definable graph on representatives; it is then an isomorphism of the interpreted L_B-structures. The arities m and n may differ.
+
+A parametric bi-interpretation between A and B is a pair of an interpretation f of B in A and an interpretation g of A in B such that the composite interpretation of A in A (g, then f, composed as in §0.2) is homotopic to the identity interpretation of A, and the composite interpretation of B in B (f, then g) is homotopic to the identity interpretation of B. A and B are bi-interpretable when such a pair exists. The two conditions say exactly that both comparison maps, from A to its copy interpreted in A and from B to its copy interpreted in B, are definable.
+
+Prove:
+
+- (a) Homotopy is an equivalence relation on the interpretations of B in A.
+- (b) Homotopy is compatible with composition: if f and f′ are homotopic interpretations of B in A and h and h′ are homotopic interpretations of C in B, then the composite of h with f and the composite of h′ with f′ are homotopic interpretations of C in A.
+- (c) Composing an interpretation with an identity interpretation, on either side, gives an interpretation homotopic to it, and composition of interpretations is associative up to homotopy.
+- (d) Bi-interpretability is an equivalence relation on nonempty structures: identity interpretations give reflexivity, exchanging f and g gives symmetry, and if (f,g) is a bi-interpretation between A and B and (f′,g′) one between B and C, then the composite of f′ with f, interpreting C in A, and the composite of g with g′, interpreting A in C, form a bi-interpretation between A and C.
+
+One proof route is as follows. For (a), reflexivity uses the definable kernel, symmetry exchanges the coordinates, and transitivity quantifies over the domain of the middle interpretation. For (b), if ψ defines in A the homotopy of f and f′ and θ defines in B the homotopy of h and h′, a pair of representative tuples of the two composites is related exactly when some tuple related by ψ, blockwise, to the second satisfies the f-translation of θ together with the first; the semantics of §0.2 proves this. The named parameter tuples are enlarged by the parameters of the homotopies (§0.1). (c) follows from the flattening of tuples in §0.2, and (d) from (a)–(c): the composite of A in B in C in B in A is homotopic to that of A in B in A, hence to the identity.
+
+**Checks.**
+
+- The ring ℤ interprets itself on pairs (a,b) modulo a+d=b+c, with (a,b)↦a−b. This interpretation of arity two is homotopic to the identity interpretation of arity one, since the relation x=a−b is definable.
+- In the field ℂ, the domain ℂ, equality and the bijection z↦z̄ form an interpretation of ℂ in itself, because complex conjugation is a ring automorphism, so every symbol graph pulls back to itself. It is not homotopic to the identity interpretation: definable subsets of ℂ² are constructible, while the graph of conjugation is Zariski dense in ℂ² and meets every vertical line in exactly one point.
+- The structure (ℕ,+,·,0,1) and the ring ℤ are bi-interpretable: ℕ is defined in ℤ as the set of sums of four squares, and ℤ is interpreted in ℕ on pairs modulo a+d=b+c. The composite interpretation of ℤ in ℤ lives on pairs of sums of four squares and is compared with ℤ by x=a−b; the composite interpretation of ℕ in ℕ lives on the pairs with a≥b and is compared with ℕ by a=x+b. Both relations are definable.
+
+(Matthias Aschenbrenner, Anatole Khélif, Eudes Naziazeno and Thomas Scanlon, *The logical complexity of finitely generated commutative rings*, §2.3, p. 10, homotopy of interpretations and bi-interpretation.)
+
+*Needs:* [0.1 Interpretations on definable quotients](#01-interpretations-on-definable-quotients); [0.2 Semantics and composition of interpretations](#02-semantics-and-composition-of-interpretations); Mathlib `Set.Definable`; Mathlib `FirstOrder.Language.Formula`.
+
 ### Examples
 
 In the fraction interpretation of ℤ, (1,2) and (2,4) give the same rational, and (1,0) is outside the domain. Translating an existential assertion must quantify over legal pairs modulo cross multiplication.
@@ -2003,3 +2028,4 @@ Page numbers for author copies are the printed page numbers of the indicated PDF
 - Eduardo Cattani, Pierre Deligne and Aroldo Kaplan, [*On the locus of Hodge classes*](https://arxiv.org/pdf/alg-geom/9402009), Theorem 1.1.
 - Lou van den Dries, *Tame Topology and O-minimal Structures*, Cambridge University Press, 1998, Chapters 3–4 and 9–10.
 - Lou van den Dries, Angus Macintyre and David Marker, *The Elementary Theory of Restricted Analytic Fields with Exponentiation*, 1994, analytic cell decomposition as cited by van den Dries–Miller §4.2, p.12.
+- Matthias Aschenbrenner, Anatole Khélif, Eudes Naziazeno and Thomas Scanlon, *The logical complexity of finitely generated commutative rings*, International Mathematics Research Notices 2020, 112–166; arXiv:1610.04768v1, whose numbering and pages are cited.

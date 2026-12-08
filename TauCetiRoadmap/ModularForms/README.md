@@ -582,6 +582,44 @@ cusp through the native cusp-form class (Diamond–Shurman §5.9).
 *Needs:* §0.1; native coefficient bounds, Mathlib L-series abscissa and Cauchy–Schwarz;
 the strict-period mean-square contract and dyadic summation.
 
+### 7.2 Conjugation and one removed Euler factor on the continued L-function
+
+Let f be a native newform of weight k≥1, level N and character χ, let f̄ be the conjugate
+newform `HeckeRing.GL2.Newform.conj f`, with coefficients conj(aₙ(f)) and character χ⁻¹, and
+let L(f,s) be `ModularForm.L` of the underlying cusp form, an entire function of s∈ℂ.
+
+- Conjugation: prove L(f̄,s)=conj(L(f,conj s)) for every s∈ℂ. In particular L(f̄,s) and
+  L(f,s) are complex conjugates for real s, at the central point s=k/2 among them, so they
+  vanish together there.
+- One removed Euler factor: for a prime p put P_p(f,X)=1−aₚ(f)X+χ(p)p^(k−1)X², which is
+  1−aₚ(f)X when p∣N. Prove that the removed-factor series
+  L^(p)(f,s)=Σ_(n≥1, p∤n) aₙ(f)n^(−s) converges absolutely for Re(s)>k/2+1, where it equals
+  both the Euler product over the primes ℓ≠p and P_p(f,p^(−s))L(f,s). Hence s↦P_p(f,p^(−s))L(f,s)
+  is its unique entire continuation, and L^(p)(f,s₀)≠0 implies L(f,s₀)≠0 at every s₀∈ℂ.
+
+Both statements hold for every newform, so they apply to f̄ and to the embedded newforms f^σ.
+For the proof, s↦conj(L(f,conj s)) is entire and agrees with the Dirichlet series of f̄ on
+Re(s)>k/2+1 by the conjugate coefficient identity, so the identity theorem on ℂ gives the
+first statement. For the second, split the absolutely convergent series by the power of p
+dividing n: multiplicativity of the coefficients and the prime recurrence, which at p∣N reads
+a(pʳ)=aₚʳ, give Σ_(r≥0)a(pʳ)Xʳ=P_p(f,X)⁻¹; uniqueness is again the identity theorem.
+
+**Checks.**
+- For Δ the coefficients are real, so the conjugate newform is Δ and L(Δ,s) is real for real s;
+  P_2(Δ,X)=1+24X+2048X².
+- At level 11 and weight two, a₁₁=1 and χ(11)=0, so P₁₁(f,X)=1−X and
+  L^(11)(f,1)=(10/11)L(f,1). The good-prime polynomial 1−X+11X² would give the factor
+  1−1/11+1/11=1 instead.
+- For the level-27 weight-two newform, 3² divides the level and the character is trivial, so
+  a₃=0, P₃(f,X)=1 and L^(3)=L.
+- Off the real axis the identity needs conj s: for a newform with a nonreal a₂, the 2^(−s)
+  terms of L(f̄,s) and conj(L(f,s)) are conj(a₂)2^(−s) and conj(a₂)2^(−conj s).
+
+*Needs:* Tau Ceti `HeckeRing.GL2.Newform.conj`, `HeckeRing.GL2.Newform.qExpansion_conj`,
+`HeckeRing.GL2.Newform.L_eulerProduct_tprod`, native newform coefficient multiplicativity, prime
+recurrence and coefficient bounds; Mathlib `ModularForm.L`, `CuspForm.differentiable_L`, absolute
+convergence of Dirichlet series and the identity theorem.
+
 ### Examples
 
 The pole of E₄ at 4 distinguishes sharp convergence from the entire cusp-form completion.
@@ -1348,6 +1386,40 @@ comparison, and the function-field equality are targets of this subsection, in t
 The finite frame and projection conventions are those of ModularCurves Convention 5;
 the analytic and Tate pairing values are proved here without ModularCurvesPartII.
 
+### 10E Vanishing of high twists of vector bundles on compact Riemann surfaces
+
+Let C be a compact Riemann surface, not necessarily connected, hence a finite disjoint union of
+connected compact Riemann surfaces C₁,…,C_r (r=0 allowed); let E be a holomorphic vector bundle
+of finite rank on C, the rank allowed to vary between components; and let D be an effective
+divisor on C of positive degree on every Cᵢ. Put E(nD)=E⊗𝒪(nD), with 𝒪(nD) the holomorphic line
+bundle of the divisor nD, built on each component as in §10B. Prove that there is n₀ such that
+H¹(C;E(nD))=0 for every n≥n₀. Here H¹ is the Dolbeault group H^(0,1)(C;E(nD)), identified with
+the first cohomology of the sheaf of holomorphic sections by the bundle-valued Dolbeault
+theorem; equivalently, for n≥n₀ every smooth E(nD)-valued (0,1)-form is ∂̄ of a smooth section of
+E(nD). For a line bundle L on a connected C of genus g, any n with deg L+n·deg D>2g−2 works, as
+§10B shows.
+
+For the proof, Serre duality for holomorphic vector bundles on a compact base, which allows
+varying rank and several components, identifies H¹(C;E(nD)) with the dual of
+H⁰(C;E*⊗K_C(−nD)). The latter is the subspace of the finite-dimensional H⁰(C;E*⊗K_C) of
+sections vanishing to order at least n·mult_P(D) at every point P of D. These subspaces decrease
+with n, and a section lying in all of them vanishes to infinite order at a point of D on each
+component, so it is zero by the identity theorem, since D meets every component. A decreasing
+chain of subspaces of a finite-dimensional space with zero intersection is eventually zero.
+
+**Checks.**
+- On ℙ¹ with D a point and E=𝒪(−3)⊕𝒪, E(nD)=𝒪(n−3)⊕𝒪(n), and H¹ vanishes exactly for n≥2;
+  at n=1, H¹(𝒪(−2)) is one-dimensional. The threshold is set by the most negative summand.
+- For C the disjoint union of two genus-one surfaces X₁,X₂ and D a point of X₁,
+  H¹(C;𝒪(nD)) contains H¹(X₂;𝒪), of dimension one, for every n: a nonzero divisor missing a
+  component does not suffice.
+- For D=0 on a connected surface of genus g≥1, H¹(C;𝒪) has dimension g for every n.
+- On the empty surface, or for the zero bundle, every group is zero and n₀=0 works.
+
+*Needs:* §10B; ComplexKahlerGeometry §§2.5, 4.1, 4.4 and 5.10 for holomorphic vector bundles,
+their tensor products and duals, the bundle-valued Dolbeault theorem and Serre duality on a
+compact base; Mathlib identity theorem for holomorphic functions.
+
 ### Examples
 
 The five dimensions 1,2,0,2,2 at S₂(Γ₀(11)), S₂(Γ₀(23)), S₂(Γ₀(2)), M₂(Γ₀(11))
@@ -1454,6 +1526,7 @@ Dedekind-sum and Kronecker forms of the eta multiplier, the reciprocity law and 
 of eta quotients from §0.2, besides the rest of Layers 0–10.
 LeanBridge consumes finite-coefficient uniqueness and
 newform invariants for its explicit examples; its computations are not library targets here.
+CMRankZeroConverse takes §7.2 for central L-values, and QSeriesPartitionsAndMockModularForms §10E.
 
 ## Worked examples
 

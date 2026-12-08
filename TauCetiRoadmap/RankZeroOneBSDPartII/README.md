@@ -64,7 +64,7 @@ A proof route is to bundle the existing predicates and kernel-character equality
 
 (CGLS Introduction, standing hypotheses, pp. 518–521, and Theorem E, p. 522; Theorem 5.2.1, p. 574; CGLS lines 79–95, 219 and 2145.)
 
-*Needs:* EllipticCurves Layers 1–2, 4–5 and gap:eisenstein-local-dictionary.
+*Needs:* EllipticCurves Layers 1–2, 4–5, with Layer 2 “The characters of a Galois-stable subgroup of prime order”, Layer 4 “A Galois-stable subgroup of order p at a good odd prime (discrete strand)” and Layer 5 “Quadratic twists of a subgroup of order p at a good odd prime, and the case p = 3”.
 
 ### 0.2 A Selmer group of dimension zero or one
 
@@ -288,7 +288,7 @@ A proof route is to pull back the good-reduction and local-character conditions 
 
 (CGLS Corollary 5.2.3 and proof, p. 575; BKLOS §2, family and height conventions, pp. 2–3; BKLOS lines 78–84.)
 
-*Needs:* §0.1; EllipticCurves Layers 2, 4–5 and gap:eisenstein-local-dictionary; ArithmeticStatisticsPartI §0.2 family defined by local conditions and §0.5 quadratic twist squareclass family.
+*Needs:* §0.1; EllipticCurves Layers 2, 4–5, with Layer 2 “The characters of a Galois-stable subgroup of prime order”, Layer 4 “A Galois-stable subgroup of order p at a good odd prime (discrete strand)” and Layer 5 “Quadratic twists of a subgroup of order p at a good odd prime, and the case p = 3”; ArithmeticStatisticsPartI §0.2 family defined by local conditions and §0.5 quadratic twist squareclass family.
 
 ### 4.2 Positive Selmer-ratio strata within the admissible family
 
@@ -306,7 +306,7 @@ A proof route first fixes at 3 a local squareclass d₀u for which the twist is 
 
 (BKLOS Proposition 10.1, p. 14; Theorem 10.5, pp. 15–16; Proposition 10.7, p. 17; §11 proof of Theorem 2.6, p. 18; CGLS Corollary 5.2.3 proof, p. 575; BKLOS lines 674, 713, 764 and 798–811.)
 
-*Needs:* §4.1; GlobalNumberFields Layer 1 via Tau Ceti `TauCeti.GlobalNumberFields.weakApproximation_denseRange`; ArithmeticStatisticsPartVII §5.10 local Selmer ratios and stratum density and §5.32 “Attainable local three-isogeny ratios”; ArithmeticStatisticsPartI §0.2 family defined by local conditions and §0.15 positive squareclass denominator; gap:eisenstein-local-dictionary.
+*Needs:* §4.1; GlobalNumberFields Layer 1 via Tau Ceti `TauCeti.GlobalNumberFields.weakApproximation_denseRange`; ArithmeticStatisticsPartVII §5.10 local Selmer ratios and stratum density and §5.32 “Attainable local three-isogeny ratios”; ArithmeticStatisticsPartI §0.2 family defined by local conditions and §0.15 positive squareclass denominator; EllipticCurves Layer 2 “The characters of a Galois-stable subgroup of prime order”, Layer 4 “A Galois-stable subgroup of order p at a good odd prime (discrete strand)” and Layer 5 “Quadratic twists of a subgroup of order p at a good odd prime, and the case p = 3”.
 
 ### 4.3 Analytic-rank bounds in prescribed admissible families
 
@@ -396,7 +396,7 @@ A proof route is to compute Δ=−19, hence good reduction at 3. Count six point
 
 (CGLS Remark 5.2.4, p. 575; BKLOS §2, pp. 2–5; §9.2, p. 14; CGLS line 2206; BKLOS lines 180–185 and 654.)
 
-*Needs:* §5.1; §§4.1, 4.3; EllipticCurves Layers 1–2, 4–5 and gap:eisenstein-local-dictionary; ArithmeticStatisticsPartI §0.6 squarefree residue counts and §0.1 relative density.
+*Needs:* §5.1; §§4.1, 4.3; EllipticCurves Layers 1–2, 4–5, with Layer 2 “The characters of a Galois-stable subgroup of prime order”, Layer 4 “A Galois-stable subgroup of order p at a good odd prime (discrete strand)” and Layer 5 “Quadratic twists of a subgroup of order p at a good odd prime, and the case p = 3”; ArithmeticStatisticsPartI §0.6 squarefree residue counts and §0.1 relative density.
 
 ### 5.3 A three-isogeny does not guarantee a good-at-three twist
 
@@ -509,7 +509,7 @@ Consume `HeckeRing.GL2.Newform.analyticRank`, `HeckeRing.GL2.Newform.analyticOrd
 
 Layers 1–2 supply degree, duals, the rational quotient by a stable cyclic subgroup, Weil pairing and actual kernel character; Layers 4–5 supply the local model, invariant differential, formal group, isogeny invariance of good reduction, twist transport and j-invariance; Layer 7 supplies Kummer exact sequences and finite Selmer conditions. The chord/tangent law identifies the two nonidentity flexes above as order-three points. The reduction used at 3 is of the integral coefficient tuple; there is no unital map ℚ→𝔽₃.
 
-What EllipticCurves must provide (gap:eisenstein-local-dictionary): For a fixed rational cyclic odd-prime isogeny at good reduction, identify its actual kernel and quotient characters, deduce ordinarity and local p-torsion vanishing under the two-character exclusion, and at p=3 prove the good unramified versus bad ramified twist dictionary with its connected/étale kernel alternatives.
+For a fixed rational cyclic odd-prime isogeny at good reduction, Layer 2 “The characters of a Galois-stable subgroup of prime order” supplies its actual kernel and quotient characters, Layer 4 “A Galois-stable subgroup of order p at a good odd prime (discrete strand)” supplies ordinarity and local p-torsion vanishing under the two-character exclusion together with the connected/étale kernel alternatives, and Layer 5 “Quadratic twists of a subgroup of order p at a good odd prime, and the case p = 3” supplies at p=3 the good unramified versus bad ramified twist dictionary.
 
 ### From TauCetiRoadmap.EllipticCurveModularity and TauCetiRoadmap.ModularForms
 

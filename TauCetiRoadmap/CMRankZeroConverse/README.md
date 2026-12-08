@@ -247,7 +247,7 @@ By §1.4 its dual exponential is nonzero. Choose an F-basis γ₁,γ₂ before c
 
 **Checks.** At k=2 the exponent is zero, the sign is +1 and 1≤h=1≤k−1. At k=4 the exponent is one and the sign is −1; at k=6 the exponent is two and the sign is +1. If the Euler polynomial evaluates to zero, the product is zero for every finite full L-value, so it cannot satisfy the nonzero-product hypothesis; no inverse of zero occurs.
 
-*Needs:* statement: §§0.3, 2.2; Mathlib `ModularForm.L`; KatoEulerSystems §5.3 in its stated range and gap:all-coefficient-places-zeta for the full range. Route: §1.4; the F-rational structure in AutomorphicGaloisRepresentations §1.5; gap:newform-central-analytic-interface and the native newform Euler factors.
+*Needs:* statement: §§0.3, 2.2; Mathlib `ModularForm.L`; KatoEulerSystems §5.3 in its stated range and gap:all-coefficient-places-zeta for the full range. Route: §1.4; the F-rational structure in AutomorphicGaloisRepresentations §1.5; ModularForms §7.2 and the native newform Euler factors.
 
 ### 3.2 The converse under rational Kato equality
 
@@ -297,7 +297,7 @@ For any imaginary quadratic K, elliptic A/K with End_K(A) an order in K and any 
 
 **Checks.** The implication allows p=2 when K=ℚ(i), p=3 ramified in ℚ(ζ₃), and p dividing the conductor of the CM order. For two nonzero central factors a,b the central product ab is nonzero. The conclusion alone says nothing about finiteness of the whole Tate–Shafarevich group or its BSD valuation.
 
-*Needs:* statement: the actual CM action, classical p∞ Selmer group and full analytic L-function in §4.1. Route: §§3.3, 4.1; ComplexMultiplicationAndExplicitReciprocity §4.2, “Full elliptic CM L-factorization, including bad primes”; GL2AutomorphicRepresentationsAndTransfer §R17.4.16 quadraticInduction; gap:theta-induction-arbitrary-cm-curve and gap:newform-central-analytic-interface.
+*Needs:* statement: the actual CM action, classical p∞ Selmer group and full analytic L-function in §4.1. Route: §§3.3, 4.1; ComplexMultiplicationAndExplicitReciprocity §4.2, “Full elliptic CM L-factorization, including bad primes”; GL2AutomorphicRepresentationsAndTransfer §R17.4.16 quadraticInduction; gap:theta-induction-arbitrary-cm-curve and ModularForms §7.2.
 
 ### 4.3 Rational Selmer corank doubles
 
@@ -571,7 +571,7 @@ Use `TauCeti.SquareClassGroup` and `TauCeti.squareClass_toMul_out` in `TauCeti/F
 
 ### From TauCetiRoadmap.ModularForms
 
-What ModularForms must provide (gap:newform-central-analytic-interface): for every normalized cuspidal newform of weight k≥2 and every coefficient embedding, export L(f*,h)=conjugate L(f,h) for the coefficient-conjugate cusp form, and L⁽ᵖ⁾(f*,s)=P_p(f*,p⁻ˢ)L(f*,s) on all of ℂ, with the actual bad-prime factor when p divides the level.
+Section 7.2, “Conjugation and one removed Euler factor on the continued L-function”, supplies, for every normalized cuspidal newform of weight k≥2 and every coefficient embedding, L(f*,h)=conjugate L(f,h) for the coefficient-conjugate cusp form, and L⁽ᵖ⁾(f*,s)=P_p(f*,p⁻ˢ)L(f*,s) on all of ℂ, with the actual bad-prime factor when p divides the level.
 
 ### From TauCetiRoadmap.EllipticCurveModularity
 

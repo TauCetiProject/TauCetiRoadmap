@@ -826,7 +826,7 @@ One proof route is to sum §5.6 over ray classes and choose representatives away
 - For E:y²=x³−x over ℚ(i), ω₀=dx/(2y) and χ((λ))=λ⁻⁴, write its period lattice Ω₀ℤ[i]. Then g₂=4 gives Σ_(λ∈Ω₀ℤ[i],λ≠0)λ⁻⁴=1/15, and four generators per ideal give 3!L(χ,0)/Ω₀⁴=(6/4)(1/15)=1/10. Rescaling ω₀ by 2 gives 1/160∈ℚ. Over R=ℤ[i,1/210,t,t⁻¹] with transcendental t, the allowed basis tω₀ gives 1/(10t⁴), which is transcendental. General-R regularized integrality remains meaningful there, but the algebraicity clause does not apply.
 - For χ((λ))=λ⁻⁴ on ℚ(i), c=(7) and c′=(3), the raw distribution factor is 80·(49−2401)=−188160. Multiplying by χ(c)χ(c′)=1/(2401·81) gives (80/81)(49/2401−1)=−1280/1323. These scalars lie in the localization at N(cc′)=441; neither requires division by a smoothing factor that could vanish.
 
-*Needs:* §5.6; §5.1; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (gap:ray-tower-tame-unit-kernel).
+*Needs:* §5.6; §5.1; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (§13.2).
 
 ### 5.8 Katz–Shimura algebraicity for totally imaginary extensions
 
@@ -871,7 +871,7 @@ At α=(3,2), β=0 the derivative factorial is 2!·1!=2, whereas the factorial of
 
 ### Dependencies
 
-Earlier layers 0, 1, 2, 3, 4; ComplexMultiplicationAndExplicitReciprocity §§1.2 and 2.1; AbelianSchemesAndArithmeticModuli A2.2, A4.3, A5.1 and A5.3; ComplexComparisonPartII C5.1; Mathlib `FractionalIdeal.dual_eq_mul_inv` and `coeIdeal_differentIdeal`; AbelianSchemesAndArithmeticModuliPartII P2.4; GlobalNumberFields Layers 9–10; AnalyticNumberTheoryPartI §2.3a; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (gap:ray-tower-tame-unit-kernel); PeriodsAndSpecialValues PS.0 (gap:hecke-motive-periods); PeriodsAndSpecialValues PS.1 (gap:critical-cm-deligne-period). The individual statement and proof-route inputs are specified above.
+Earlier layers 0, 1, 2, 3, 4; ComplexMultiplicationAndExplicitReciprocity §§1.2 and 2.1; AbelianSchemesAndArithmeticModuli A2.2, A4.3, A5.1 and A5.3; ComplexComparisonPartII C5.1; Mathlib `FractionalIdeal.dual_eq_mul_inv` and `coeIdeal_differentIdeal`; AbelianSchemesAndArithmeticModuliPartII P2.4; GlobalNumberFields Layers 9–10; AnalyticNumberTheoryPartI §2.3a; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (§13.2); PeriodsAndSpecialValues PS.0 (gap:hecke-motive-periods); PeriodsAndSpecialValues PS.1 (gap:critical-cm-deligne-period). The individual statement and proof-route inputs are specified above.
 
 ## Layer 6: Ordinary levels and p-adic theta coordinates
 
@@ -1199,7 +1199,7 @@ One proof route uses the native pushforward and PadicMeasuresIwasawaAlgebras §2
 - On ℤ₂× the measure δ_1−δ_(−1) has Amice transform 2T−T²+T³−⋯; half of it has power moments 0,1,0,1,… but takes the indicator of 1+4ℤ₂ to 1/2. Weighting by t⁻¹ gives δ_1+δ_(−1), whose pushforward to the ±1 quotient is 2δ_[1]. Division there gives the integral δ_[1], with mass 1. This is the quotient counterpart to the theta obstruction of §6.3.
 - At subgroup index one ν=μ; for zero residue data both are zero at every finite quotient. In a chain with [U_f:Γ₀]=2 and [Γ₀:Γ₁]=3, ν_(Γ₀)=2η and ν_(Γ₁)=6η give the same normalized η. Thus the subgroup rule and divisibility must hold together, including when p=2 or 3.
 
-*Needs:* §7.1; §7.4; §8.1; §8.2; §5.7; §2.3; §1.1 and §5.5 for the residue distribution; §4.3 for the class sign; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (gap:ray-tower-tame-unit-kernel); AutomorphicGaloisRepresentationsPartII AG2.0, “The `l`-adic character `r_{l,ι}(χ)` of an algebraic Hecke character”; ComplexMultiplicationAndExplicitReciprocity §1.2; PadicMeasuresIwasawaAlgebras §§1.2 and 2.1 for bounded Artin translation, convolution and pushforward.
+*Needs:* §7.1; §7.4; §8.1; §8.2; §5.7; §2.3; §1.1 and §5.5 for the residue distribution; §4.3 for the class sign; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (§13.2); AutomorphicGaloisRepresentationsPartII AG2.0, “The `l`-adic character `r_{l,ι}(χ)` of an algebraic Hecke character”; ComplexMultiplicationAndExplicitReciprocity §1.2; PadicMeasuresIwasawaAlgebras §§1.2 and 2.1 for bounded Artin translation, convolution and pushforward.
 
 ### 8.4 Bounded removal of auxiliary ideals
 
@@ -1259,7 +1259,7 @@ For Nc=7 and χ(c)=2, the smoothing atom evaluates to 13/2 and χ(c)Nc−1=13. O
 
 ### Dependencies
 
-Earlier layers 0, 1, 2, 3, 4, 5, 6, 7; AutomorphicLFunctionsAndLocalFactors AL.1.3, “Local epsilon factors and Gauss sums”; Mathlib `AbstractMeasure.dirac` and `AbstractMeasure.diracHom`; Mathlib `AbstractMeasure.dirac`; PadicMeasuresIwasawaAlgebras §1.2; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (gap:ray-tower-tame-unit-kernel); AutomorphicGaloisRepresentationsPartII AG2.0, “The `l`-adic character `r_{l,ι}(χ)` of an algebraic Hecke character”; ComplexMultiplicationAndExplicitReciprocity §1.2; PadicMeasuresIwasawaAlgebras §2.1; PadicMeasuresIwasawaAlgebras §3.1 (gap:bounded-fraction-criterion); Mathlib `AbstractMeasure`. The individual statement and proof-route inputs are specified above.
+Earlier layers 0, 1, 2, 3, 4, 5, 6, 7; AutomorphicLFunctionsAndLocalFactors AL.1.3, “Local epsilon factors and Gauss sums”; Mathlib `AbstractMeasure.dirac` and `AbstractMeasure.diracHom`; Mathlib `AbstractMeasure.dirac`; PadicMeasuresIwasawaAlgebras §1.2; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (§13.2); AutomorphicGaloisRepresentationsPartII AG2.0, “The `l`-adic character `r_{l,ι}(χ)` of an algebraic Hecke character”; ComplexMultiplicationAndExplicitReciprocity §1.2; PadicMeasuresIwasawaAlgebras §2.1; PadicMeasuresIwasawaAlgebras §3.1 (gap:bounded-fraction-criterion); Mathlib `AbstractMeasure`. The individual statement and proof-route inputs are specified above.
 
 ## Downstream consumers
 
@@ -1314,7 +1314,7 @@ Use `TauCeti.GlobalNumberFields.AlgebraicInfinityType` and `TauCeti.GlobalNumber
 
 GlobalNumberFields Layers 2, 7 and 9–10 supply ray classes, the ideal/idelic character comparison, continuous and algebraic infinity types, finite-order twists, unit compatibility, purity and norm base change. ClassFieldTheory Layers 7 and 11–13 supply normalized local/global Artin reciprocity, the finite ray extensions and the inverse-limit identification for the modulus fp∞. The kernel over a fixed tame ray class is the local unit group modulo the closure of units congruent to one modulo f. At f=O_L this becomes the full unit closure. Arithmetic Frobenius, inversion and the norm shift must agree with §§5.3 and 8.3. The kernel identification with local units is ideal-theoretic, inverse to the local idelic Artin map; its avatar formula is χ(q_f(u))=χ_fin(u)u^(β−α), with q_f followed by that inclusion.
 
-What ClassFieldTheory must provide (gap:ray-tower-tame-unit-kernel): Supply the inverse-limit fp∞ ray-class Galois comparison and exact kernel over Cl_f equal to the local p-unit group modulo the closure of O_f×, with arithmetic Artin on ideals, the ideal-theoretic local-unit inclusion inverse to local idelic Artin, and finite-level transition compatibility.
+ClassFieldTheory §13.2 supplies, for f prime to p and a modulus with no infinite part, the inverse-limit fp∞ ray-class Galois comparison and exact kernel over Cl_f equal to the local p-unit group modulo the closure of O_f×, with arithmetic Artin on ideals, the ideal-theoretic local-unit inclusion inverse to local idelic Artin, and finite-level transition compatibility.
 
 ### From TauCetiRoadmap.ShimuraVarieties
 

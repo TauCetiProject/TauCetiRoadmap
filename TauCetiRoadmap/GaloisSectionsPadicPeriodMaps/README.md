@@ -1270,7 +1270,7 @@ Let Y have genus g ≥ 2. The argument of this roadmap proves `Y(K_v)^LV_{X_q,S}
 
 (bs, Remark 6.23 (I)–(III), pp. 53–54; bs, §1, Remark 1.3 and footnote 1, p. 3).
 
-A proof can proceed as follows. For the density-one assertion choose r₀ above 100, every odd divisor of the Galois-closure degree and every rational prime ramified in that closure. Take the least prime q≡3 mod 4 and q≡2 modulo every odd prime<r₀. The Linnik contract and elementary prime estimates give log q=O(r₀). Every odd divisor of q−1 is≥r₀, so there are O(r₀/log r₀) such divisors. Cyclotomic ramification and the ramified-prime bound give disjointness from the Galois closure. Chebotarev bounds the permitted-place density below by `∏_{r|q−1,r odd}max(1−18/(r−1),0)`, which tends to 1. The other comparison assertions follow by testing the stated inequalities; they impose no restriction on the end theorem’s set of places.
+A proof can proceed as follows. For the density-one assertion choose r₀ above 100, every odd divisor of the Galois-closure degree and every rational prime ramified in that closure. Take the least prime q≡3 mod 4 and q≡2 modulo every odd prime<r₀. TauCetiRoadmap.AnalyticNumberTheoryPartI §1.10 and elementary prime estimates give log q=O(r₀). Every odd divisor of q−1 is≥r₀, so there are O(r₀/log r₀) such divisors. Cyclotomic ramification and the ramified-prime bound give disjointness from the Galois closure. Chebotarev bounds the permitted-place density below by `∏_{r|q−1,r odd}max(1−18/(r−1),0)`, which tends to 1. The other comparison assertions follow by testing the stated inequalities; they impose no restriction on the end theorem’s set of places.
 
 **Checks.**
 
@@ -1278,7 +1278,7 @@ A proof can proceed as follows. For the density-one assertion choose r₀ above 
 - Over ℚ with g = 3: every q_v makes 3, 5 and 7 divide `q_v·∏_{i≤7}(q_v^i − 1)`, so q − 1 ≡ 2 mod 4 must avoid 3, 5, 7; q = 3 fails (3°) since 4·ζ(6)·8/8 > 1/6, and q = 7, 11, 19 are excluded, leaving 23, with 4·ζ(6)·8/22³ ≈ 0.0031 < 1/56. For (1)–(3), q = 11 works at a good place with q_v ≡ 2 or 3 mod 5, since 2·ζ(6)·8/10³ ≈ 0.0163 < 1/26.
 - Over the totally real field K = ℚ(√5, ζ₁₁ + ζ₁₁⁻¹) every residue cardinality q_v = p^f with p ≠ 5 satisfies q_v ≡ ±1 mod 5, because f is a multiple of the residue degree of p in ℚ(√5), which is 2 exactly when p ≡ ±2 mod 5 (including p = 2); likewise q_v ≡ ±1 mod 11 for p ≠ 11, because f is a multiple of the order of p in (ℤ/11)^×/{±1} = Gal(ℚ(ζ₁₁ + ζ₁₁⁻¹)/ℚ). Hence 5 divides q_v(q_v² − 1) and 11 divides q_v(q_v² − 1) at every place, so q = 11 violates (2) and q = 23 violates (2°) everywhere: the genus-three minima over ℚ do not transfer to this K.
 
-*Needs:* §8.4; §8.5; §3.1; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.Chebotarev Layers 10, 13 and 14, Dirichlet density, prime counting and natural density; TauCetiRoadmap.AnalyticNumberTheoryPartI §0.32 and gap:linnik-polynomial-least-prime.
+*Needs:* §8.4; §8.5; §3.1; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.Chebotarev Layers 10, 13 and 14, Dirichlet density, prime counting and natural density; TauCetiRoadmap.AnalyticNumberTheoryPartI §§0.32, 1.10.
 
 ### Examples
 
@@ -1286,7 +1286,7 @@ Over ℚ₅ the quadratic subfields are ℚ₅(√2), ℚ₅(√5), ℚ₅(√10
 
 ### Dependencies
 
-TauCetiRoadmap.LocalFieldsRamification Layer 1, power classes and the dyadic square-class count; TauCetiRoadmap.ClassFieldTheory Layer 5, Kummer theory; Mathlib `MulAction.orbit`; TauCetiRoadmap.MordellLawrenceVenkatesh §7.1; TauCetiRoadmap.LocalFieldsRamification Layers 0, 2 and 4; Mathlib `IntermediateField`; TauCetiRoadmap.MordellLawrenceVenkatesh §§0.4–0.5, 0.9–0.12, 0.18; TauCetiRoadmap.EtaleDualityAndPerverseSheaves §§0.3, 0.5, curve H¹ duality and equivariant alternating cup product; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.8 and the characteristic-zero local-fibre contract; Mathlib `hasSum_zeta_four`; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.10, Kodaira–Parshin full monodromy; Mathlib `Nat.forall_exists_prime_gt_and_eq_mod`; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.Chebotarev Layers 10, 13 and 14, Dirichlet density, prime counting and natural density; TauCetiRoadmap.LocalGaloisGroups Layer 7; TauCetiRoadmap.AnalyticNumberTheoryPartI §0.32 and gap:linnik-polynomial-least-prime. Internal dependencies are specified in each subsection.
+TauCetiRoadmap.LocalFieldsRamification Layer 1, power classes and the dyadic square-class count; TauCetiRoadmap.ClassFieldTheory Layer 5, Kummer theory; Mathlib `MulAction.orbit`; TauCetiRoadmap.MordellLawrenceVenkatesh §7.1; TauCetiRoadmap.LocalFieldsRamification Layers 0, 2 and 4; Mathlib `IntermediateField`; TauCetiRoadmap.MordellLawrenceVenkatesh §§0.4–0.5, 0.9–0.12, 0.18; TauCetiRoadmap.EtaleDualityAndPerverseSheaves §§0.3, 0.5, curve H¹ duality and equivariant alternating cup product; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.8 and the characteristic-zero local-fibre contract; Mathlib `hasSum_zeta_four`; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.10, Kodaira–Parshin full monodromy; Mathlib `Nat.forall_exists_prime_gt_and_eq_mod`; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.Chebotarev Layers 10, 13 and 14, Dirichlet density, prime counting and natural density; TauCetiRoadmap.LocalGaloisGroups Layer 7; TauCetiRoadmap.AnalyticNumberTheoryPartI §§0.32, 1.10. Internal dependencies are specified in each subsection.
 
 ## Layer 9: Finiteness of the Lawrence–Venkatesh locus, of Selmer localisations and of finite-descent projections
 
@@ -1513,7 +1513,7 @@ Layer 10 supplies Dirichlet-density Chebotarev for finite Galois extensions, and
 
 Section 0.32 supplies quantitative prime distribution in arithmetic progressions in its stated logarithmic-modulus range. The density-one comparison in §8.6 needs the stronger least-prime input below; it is used only for that comparison, not to exclude any finite place from the end theorems.
 
-What AnalyticNumberTheoryPartI must provide (gap:linnik-polynomial-least-prime): There are absolute constants C>0 and L>0 such that every coprime residue class a modulo m≥2 contains a prime q≤C m^L, with constants independent of a and m.
+Section 1.10 supplies Linnik's theorem: there are absolute constants C>0 and L>0 such that every coprime residue class a modulo m≥2 contains a prime q≤C m^L, with constants independent of a and m.
 
 ## References
 

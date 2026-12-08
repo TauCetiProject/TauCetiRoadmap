@@ -1613,12 +1613,13 @@ The route of Esnault–Groechenig and Klevdal–Patrikis has five steps, with th
    are again `G`-cohomologically rigid, `G`-irreducible and pairwise non-conjugate (Klevdal–Patrikis,
    Proposition 6.2(2)–(3)).
 5. *Return to `ℂ`.* Pull the companions back along the tame specialization surjection
-   (gap:tame-specialization) and transport them by the Betti–étale comparison (ComplexComparisonPartII
+   (InverseGaloisAndArithmeticFundamentalGroups §IG.1.5) and transport them by the Betti–étale
+   comparison (ComplexComparisonPartII
    §C6.3, `artinComparison`): they are `N = #S(G, h)` distinct members of `S(G, h)` with values in
    `G(ℤ̄_{λ′})`, hence all of them, so every member is integral at `λ′` (Klevdal–Patrikis, §6.2,
    KP20 line 761).
 
-*Needs:* §§1.4, 5.9, 5.9a; gap:curve-companions; gap:tame-specialization;
+*Needs:* §§1.4, 5.9, 5.9a; gap:curve-companions; InverseGaloisAndArithmeticFundamentalGroups §IG.1.5;
 InverseGaloisAndArithmeticFundamentalGroups §IG.1.3; DeligneWeightsAndPurity §§7.8, 8.14, 8.19;
 ComplexComparisonPartII §C6.3; ArithmeticGaloisRepresentations §1.11; LanglandsParameterStacks
 §2.2; ResolutionOfSingularitiesCharacteristicZero §6.2; SchemeAndStackFoundations Layer 0.
@@ -1697,7 +1698,7 @@ ComplexCurveModuli D3.4;
 ArithmeticGaloisRepresentations §1.11; LanglandsParameterStacks §2.2; SchemeAndStackFoundations
 §2.2; ResolutionOfSingularitiesCharacteristicZero §6.2; AutomorphicLFunctionsAndLocalFactors
 §§AL.3.10.13–AL.3.10.14 and gap:curve-companions; DeligneWeightsAndPurity §§5.5, 7.8, 8.14, 8.19;
-InverseGaloisAndArithmeticFundamentalGroups §IG.1.3 and gap:tame-specialization.
+InverseGaloisAndArithmeticFundamentalGroups §§IG.1.3 and IG.1.5.
 
 ## Layer 6: higher Prym representations and the Putman–Wieland property
 
@@ -3010,7 +3011,7 @@ It also owns the following foundational targets:
   purity, geometric semisimplicity and monodromy of lisse sheaves over finite fields:
   DeligneWeightsAndPurity §§5.5, 7.8, 8.14 and 8.19; tame and prime-to-`p` specialization of
   fundamental groups: InverseGaloisAndArithmeticFundamentalGroups §§IG.1.2–IG.1.3, with the
-  surjection onto the tame group requested there (gap:tame-specialization);
+  surjection onto the tame group of §IG.1.5;
 - local coefficients, relative homology, cup and cap products, Poincaré duality and the
   intersection pairing, transfer for finite covers and Serre fibrations: AlgebraicTopology
   Layers 1, 2, 5 and 6; the homotopy exact sequence of a Serre fibration: DGFloer Layer 1
@@ -3295,13 +3296,14 @@ families with specified topological monodromy* (a chart dominant and étale over
 `H`-cover of its universal punctured curve with prescribed topological monodromy, and the refinement
 carrying a section).
 
-What InverseGaloisAndArithmeticFundamentalGroups must provide (gap:tame-specialization): in the
-setting of §IG.1.3's *Tame specialization with a relative boundary*, prove that the specialization
-homomorphism `π₁^ét(U_η̄) → π₁^t(U_s̄)` onto the tame fundamental group of the special fibre (§IG.1.2)
-is surjective, compatibly with the prime-to-`p` identification (Klevdal–Patrikis, §5.2, footnote 3,
-KP20 line 549, and its use in §6.2, KP20 line 761). In residue characteristic zero it
-is the identification itself; for an ordinary elliptic curve over `ℤ_p^{ur}` with `U = X` it is
-surjective but not injective on maximal pro-`p` quotients (`ℤ_p² → ℤ_p`).
+§IG.1.5, *Tame specialization onto the tame group*: in the setting of §IG.1.3's *Tame
+specialization with a relative boundary*, in every relative dimension, the specialization
+homomorphism `π₁^ét(U_η̄) → π₁^t(U_s̄)` onto the tame fundamental group of the special fibre (for a
+relative curve the tame group of §IG.1.2) is surjective, compatibly with the prime-to-`p`
+identification (Klevdal–Patrikis, §5.2, footnote 3, KP20 line 549, and its use in §6.2, KP20 line
+761). In residue characteristic zero it is the identification itself; for an ordinary elliptic
+curve over `ℤ_p^{ur}` with `U = X` it is surjective but not injective on maximal pro-`p` quotients
+(`ℤ_p² → ℤ_p`).
 
 ### From TauCetiRoadmap.ArithmeticGaloisRepresentations
 

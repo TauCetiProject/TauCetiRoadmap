@@ -1352,8 +1352,8 @@ unit class; §4.6 then gives even valuations.
   `GL_n(R)`.
 - `spinor_charpoly_obstruction` uses all primes, `p = 2` included.
 
-*Needs:* §4.6; GeometryOfNumbersAndQuadraticArithmetic §2.4.2 for `p` odd and the unit property
-requested there (gap:integral-spinor-norm-units) for `p = 2`; Mathlib `Matrix.toQuadraticForm'`,
+*Needs:* §4.6; GeometryOfNumbersAndQuadraticArithmetic §2.4.2 for `p` odd and
+GeometryOfNumbersAndQuadraticArithmetic §2.10 for `p = 2`; Mathlib `Matrix.toQuadraticForm'`,
 `Matrix.charpoly`, `PadicInt`.
 
 **Checks.**
@@ -1598,8 +1598,9 @@ For `SO₃` the recovered masses give
 
 AutomorphicSpectralTheory §§6.9, 6.17, 6.19–6.20; SymplecticReidemeisterTorsionModSquares §4.1;
 OrthogonalSpinGroups Layer 1 and Tau Ceti's `CliffordAlgebra.orthogonalSpinorNorm`;
-GeometryOfNumbersAndQuadraticArithmetic §2.4; LieHighestWeight Layer 6; ClassicalGroups Layers 4–5;
-Mathlib's level-one dimension formula, characteristic polynomials and `p`-adic integers; Layers 1–3.
+GeometryOfNumbersAndQuadraticArithmetic §§2.4, 2.10; LieHighestWeight Layer 6; ClassicalGroups
+Layers 4–5; Mathlib's level-one dimension formula, characteristic polynomials and `p`-adic integers;
+Layers 1–3.
 
 ## Layer 5: cuspidal classifications through motivic weight twenty-four
 
@@ -2919,7 +2920,7 @@ It leaves to named roadmaps, by section:
 - Classes of even unimodular lattices of ranks 16 and 24, the uniqueness of the rootless rank-24
   class, the mass of even unimodular lattices and automorphism orders: OrthogonalTamagawaAndLatticeMass
   §§3.1, 4.1 and 4.2. Genus theory and integral spinor norms: GeometryOfNumbersAndQuadraticArithmetic
-  §2.4.
+  §§2.4 and 2.10.
 - The closed formulas and rational enclosures of the eight explicit-formula scalars, rational Gram
   witnesses, the multiplicity lift and ellipsoid covers:
   ComputationalNumberTheory §§4.17, 4.17a, 4.18, 4.26 and 4.29–4.34, and §5.1 for the
@@ -3167,10 +3168,9 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
   `R^× K^{×2}`. For `p` odd a regular quadratic form on `ℤ_pⁿ` is unimodular for its polar form
   (`det(c + cᵀ) = ±1` or `±2`, a unit), and in rank one `SO(q)` is trivial, so §2.4.2 supplies the
   odd primes of §4.7.
-- What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:integral-spinor-norm-units): for
-  `p = 2` and every regular quadratic form `q` on `ℤ₂ⁿ` (nondegenerate, or of odd rank with unit
-  half-discriminant), the spinor norm of every element of `SO(q)(ℤ₂)` lies in the image of `ℤ₂^×`
-  in `ℚ₂^×/ℚ₂^{×2}`, proved by lifting to `GSpin(q)(ℤ₂)`.
+- §2.10: for `p = 2` and every regular quadratic form `q` on `ℤ₂ⁿ` (nondegenerate, or of odd rank
+  with unit half-discriminant), the spinor norm of every element of `SO(q)(ℤ₂)` lies in the image of
+  `ℤ₂^×` in `ℚ₂^×/ℚ₂^{×2}`, proved by lifting to `GSpin(q)(ℤ₂)`.
 
 ### From TauCetiRoadmap.OrthogonalTamagawaAndLatticeMass
 

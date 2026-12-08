@@ -1174,6 +1174,48 @@ The quotient calculation retains the shared fibre/deck convention.
 - `𝔾_m` is not semisimple and has geometric fundamental group `ẑ(1)`, so the semisimplicity
   hypothesis cannot be dropped.
 
+### IG.1.5 The tame specialization surjection
+
+**Tame specialization onto the tame group.** Let `R`, its residue characteristic exponent `p`,
+`X → Spec R`, `D = D₁ + ⋯ + D_m` (possibly empty) and `U = X ∖ D` be as in *Tame specialization
+with a relative boundary*, with geometric points `η̄` and `s̄` over the generic and closed points.
+In every relative dimension let `π₁^t(U_{s̄})` be the quotient of `π₁^ét(U_{s̄})` classifying the
+finite étale covers of `U_{s̄}` tamely ramified along `D_{s̄}`: at the generic point of each
+irreducible component of `D_{s̄}`, a discrete valuation of the function field of `X_{s̄}`, every
+point above it in the normalization of `X_{s̄}` in the cover has ramification index prime to `p`
+and separable residue field extension. These covers form a Galois subcategory, closed under
+fibre products, quotients and connected components, so the quotient exists; for a relative curve
+it is the tame group of §IG.1.2. Every such cover extends, uniquely up to unique isomorphism, to
+a finite étale cover of `U` tamely ramified along `D`, and restricting that extension to `U_{η̄}`
+defines the specialization homomorphism `sp^t : π₁^ét(U_{η̄}) → π₁^t(U_{s̄})`, well defined after
+a choice of transport between the two geometric points and up to the resulting inner
+automorphisms. Prove that `sp^t` is continuous and surjective; that its composite with
+`π₁^t(U_{s̄}) → π₁^{(p′)}(U_{s̄})` is the composite of `π₁^ét(U_{η̄}) → π₁^{(p′)}(U_{η̄})` with the
+prime-to-`p` identification of *Tame specialization with a relative boundary*; and that in residue
+characteristic zero (`p = 1`) it is that identification of the full groups. No injectivity is
+asserted when `p > 1`. *Proof sketch.* The extension of tame covers is the tame lifting theorem
+used in *Tame specialization with a relative boundary*; surjectivity amounts to the
+connectedness of the geometric generic fibre of the extension of every connected tame cover of
+`U_{s̄}`; on prime-to-`p` covers the construction is the identification of that unit. Sources:
+[SGA 1](https://arxiv.org/pdf/math/0206203v2), Exposé XIII, Theorem 2.4, pp. 282–285, Corollaries
+2.8 and 2.9, pp. 288–289, and §§2.10–2.12, pp. 289–290. *Needs:* *Tame and prime-to-`p`
+fundamental quotients*, *Finite étale covers over a henselian local base*, *Tame specialization
+with a relative boundary*; Supplied by EtaleCohomologyFoundations §F.0 /
+`VanishingCycles.finiteEtaleGaloisCategory`; SchemeAndStackFoundations Layer 3.
+Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
+locally Noetherian schemes or the componentwise groupoid.
+
+**Checks.**
+
+- In residue characteristic zero every finite cover is tame, so `π₁^t(U_{s̄}) = π₁^ét(U_{s̄})` and
+  `sp^t` is the isomorphism of *Tame specialization with a relative boundary*.
+- For an ordinary elliptic curve over the completion of `ℤ_p^{ur}` with `U = X`, the tame group of
+  the special fibre is its full fundamental group, and on maximal pro-`p` quotients `sp^t` is a
+  surjection `ℤ_p² → ℤ_p`, surjective but not injective.
+- The tame group can be larger than the prime-to-`p` quotient: the étale cyclic cover of degree
+  `p` of that ordinary special fibre is tame, lifts, and is detected by `sp^t` although the
+  prime-to-`p` identification does not see it.
+
 ### Examples
 
 - `X = ℙ¹ ∖ {0, 1, ∞}` over `ℚ`: the geometric group is the profinite completion of the free group
@@ -6703,6 +6745,62 @@ prime-power order for the characteristic prime.
 - `r ≥ 1` cannot be dropped: `P¹` has no nontrivial connected finite étale cover, although `ℤ/p` is
   quasi-`p`.
 
+### IG.5.9 Configuration carriers over arbitrary spaces and rings
+
+**Configurations in an arbitrary space.** For every topological space `T`, with no separation
+hypothesis, and every `n ≥ 0`, let `PConf_n(T)` be the subspace of `T^n` of injective maps
+`Fin n → T`, let `S_n` act on it on the left by `(σ · x)(i) = x(σ⁻¹(i))`, and let
+`Conf_n(T) = PConf_n(T)/S_n` with the quotient topology. For Hausdorff `T` these are the spaces of
+§IG.5.1 with the same topologies and action. Prove that the action is free and by homeomorphisms;
+that the projection `PConf_n(T) → Conf_n(T)` is continuous and open and identifies exactly the
+`S_n`-orbits; that two ordered configurations are equal iff their coordinates are, and two
+unordered ones iff their tuples differ by a permutation; and embedding functoriality: a
+continuous injective map `f : T → T′` induces the continuous `S_n`-equivariant map
+`PConf_n(f) : x ↦ f ∘ x` and a continuous map `Conf_n(f)` commuting with the projections, with
+identity and composition laws; if `f` is a topological embedding so is `PConf_n(f)`, and if `f`
+is an open embedding so are `PConf_n(f)` and `Conf_n(f)`. The covering theorem of §IG.5.1 keeps
+its Hausdorff hypothesis. *Proof sketch.* The carriers are Mathlib's subtype, product and orbit
+quotient topologies; a quotient map by a group action is open; an open embedding carries
+saturated open sets to saturated open sets. *Needs:* §IG.5.1; Mathlib `MulAction.orbitRel`,
+`Topology.IsEmbedding`, `Topology.IsOpenEmbedding`.
+
+**Checks.**
+
+- `PConf_0(T)` and `Conf_0(T)` are one point for every `T`, including `T = ∅`; `PConf_1(T)` and
+  `Conf_1(T)` are homeomorphic to `T`; for a one-point `T`, `PConf_2(T)` and `Conf_2(T)` are empty.
+- Hausdorffness is needed for the covering theorem only: for the indiscrete two-point space `T`,
+  `PConf_2(T)` is an indiscrete two-point space and `Conf_2(T)` a point; the action is free, but
+  the projection is not a covering map, since its fibre is not discrete.
+- `(σ · (τ · x))(i) = x(τ⁻¹(σ⁻¹(i))) = ((στ) · x)(i)`, so the action is a left action; the
+  formula `x(σ(i))` defines a right action.
+
+**Monic polynomials over every ring.** For every commutative ring `R`, including the zero ring,
+and every `n ≥ 0`, a monic polynomial of formal degree `n` is its coefficient tuple
+`c = (c_0, …, c_{n−1}) ∈ R^n`, standing for `X^n + c_{n−1}X^{n−1} + ⋯ + c_0`; the formal degree is
+carried by the tuple and not read off the polynomial, so the description is natural in `R` and
+remains valid over the zero ring, where `R^n` is one point. Let `disc_n ∈ ℤ[c_0, …, c_{n−1}]` be
+the discriminant (Mathlib `Polynomial.discr`) of the universal monic polynomial of degree `n`
+over `ℤ[c_0, …, c_{n−1}]`, and let `e : R^n → R^n` send `x` to the coefficient tuple of
+`∏_i (X − x_i)`, so `c_{n−k} = (−1)^k e_k(x)`. Then `PConf_n(A¹)(R)` is the set of `x ∈ R^n` with
+`x_i − x_j ∈ Rˣ` for all `i ≠ j`, with the left action `(σ · x)(i) = x(σ⁻¹(i))`;
+`Conf_n(A¹)(R)` is the set of `c ∈ R^n` with `disc_n(c) ∈ Rˣ`; and `e` is `S_n`-invariant,
+natural in `R`, and maps `PConf_n(A¹)(R)` into `Conf_n(A¹)(R)` because
+`disc_n(e(x)) = ∏_(i<j) (x_i − x_j)²` in `ℤ[x_1, …, x_n]`. These are the functors of points of the
+schemes of §IG.5.1, whose torsor and complex comparison theorems are unchanged. *Proof sketch.*
+Evaluate the universal identities over `ℤ[x_1, …, x_n]` along every ring map. *Needs:* §IG.5.1;
+Mathlib `Polynomial.discr`, `MvPolynomial.esymm`.
+
+**Checks.**
+
+- Over `ℤ`, `(0, 2)` is not a point of `PConf_2(A¹)`, and `e(0, 2)` is the tuple of `X² − 2X`, with
+  discriminant `4`, not a unit.
+- Over `𝔽₂`, `X² + X` has discriminant `1` and roots `0, 1` with unit difference, although
+  `2! = 0`.
+- Over the zero ring every element is a unit, so `PConf_n(A¹)` and `Conf_n(A¹)` each have one
+  point for every `n`, the tuple keeping the formal degree `n`; the polynomial itself is `0`, of
+  natural degree `0`, so reading the degree off the polynomial would lose `n`.
+- `disc_0 = disc_1 = 1`: `Conf_0(A¹)(R)` is a point and `Conf_1(A¹)(R) = R` for every `R`.
+
 ### Examples
 
 - **Two points.** `PConf_2(A¹) ≅ G_m × G_a` by `(p_1, p_2) ↦ (p_2 − p_1, p_1)` (here
@@ -7166,6 +7264,8 @@ irreducibility (Layer IG.2) is used by arithmetic dynamics (ArithmeticDynamics),
 integral thin-set count of Layer IG.2 by the sieve roadmaps; the finite Hurwitz cohomology and trace
 statements of Layers IG.0 and IG.5 by the roadmap on weights; and the lifting invariants and Hurwitz component counts of Layers
 IG.3–IG.5 by arithmetic statistics (Cohen–Lenstra and nonabelian Cohen–Lenstra heuristics).
+AlgebraicTopologyPartII uses the configuration carriers of §IG.5.9, and
+MappingClassGroupsAndCanonicalRepresentations the tame specialization surjection of §IG.1.5.
 
 ## Existing formalizations outside Tau Ceti
 

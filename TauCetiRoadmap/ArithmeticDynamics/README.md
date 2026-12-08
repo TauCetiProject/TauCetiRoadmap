@@ -4805,11 +4805,11 @@ Let c ∈ ℚ. (1) z² + c has rational points of period 1 and of period 2 iff c
 
 f_c(z) = z² + c with c ∈ ℚ; exact period is Mathlib's `Function.minimalPeriod` of f_c on ℚ (0 for non-periodic points).
 
-(1) By Rational points of period 1, 2, 3 for z² + c, c = 1/4 − ρ² = −3/4 − σ² with σ ≠ 0; this conic has the rational point (ρ, σ) = (1, 0), and µ = (1 − ρ)/σ parametrises it: ρ = −(µ² + 1)/(µ² − 1), σ = 2µ/(µ² − 1). (2) With period 1 and 3: (τ, 2τ(τ + 1)ρ) lies on y² = x⁶ + 2x⁵ + 5x⁴ + 10x³ + 10x² + 4x + 1 (a model of X₁(18)); with period 2 and 3: (τ, 2τ(τ + 1)σ) lies on y² = x⁶ + 2x⁵ + x⁴ + 2x³ + 6x² + 4x + 1 (X₁(13)). Each of these genus-2 curves has exactly six rational points, the two at infinity and (−1, ±1), (0, ±1): these are the declared supplier gaps `gap:x1-18-rational-points` and `gap:x1-13-rational-points` of the EffectiveDiophantineMethods contract. These points have τ ∈ {0, −1}, excluded.
+(1) By Rational points of period 1, 2, 3 for z² + c, c = 1/4 − ρ² = −3/4 − σ² with σ ≠ 0; this conic has the rational point (ρ, σ) = (1, 0), and µ = (1 − ρ)/σ parametrises it: ρ = −(µ² + 1)/(µ² − 1), σ = 2µ/(µ² − 1). (2) With period 1 and 3: (τ, 2τ(τ + 1)ρ) lies on y² = x⁶ + 2x⁵ + 5x⁴ + 10x³ + 10x² + 4x + 1 (a model of X₁(18)); with period 2 and 3: (τ, 2τ(τ + 1)σ) lies on y² = x⁶ + 2x⁵ + x⁴ + 2x³ + 6x² + 4x + 1 (X₁(13)). Each of these genus-2 curves has exactly six rational points, the two at infinity and (−1, ±1), (0, ±1): for X₁(18) this is the declared supplier gap `gap:x1-18-rational-points` of the EffectiveDiophantineMethods contract; for X₁(13) it is EisensteinIdealAndRationalTorsion §8.6 on the model y′² + (x³ + x² + 1)y′ = x² + x of EisensteinIdealAndRationalTorsion §8.1, whose six rational cusps the substitution y = 2y′ + x³ + x² + 1 carries to these six points. These points have τ ∈ {0, −1}, excluded.
 
-*Needs:* [Rational points of period 1, 2, 3 for z² + c](#375-rational-points-of-period-1-2-3-for-z²--c); `gap:x1-13-rational-points`; `gap:x1-18-rational-points`; `Function.minimalPeriod`.
+*Needs:* [Rational points of period 1, 2, 3 for z² + c](#375-rational-points-of-period-1-2-3-for-z²--c); EisensteinIdealAndRationalTorsion §§8.1, 8.6; `gap:x1-18-rational-points`; `Function.minimalPeriod`.
 
-([poonen95](#poonen95), §2, Theorem 2, p. 5 — Part (2); [poonen95](#poonen95), §2, proof of Theorem 2, p. 6 — The two point lists declared as supplier gaps on X₁(13) and X₁(18).)
+([poonen95](#poonen95), §2, Theorem 2, p. 5 — Part (2); [poonen95](#poonen95), §2, proof of Theorem 2, p. 6 — The point lists on X₁(13) and X₁(18), the latter declared as a supplier gap.)
 
 **Endpoint checks.** c = −29/16 has a 3-cycle and no rational fixed point or 2-cycle (Figure 1 of Poonen 1995).
 
@@ -10336,13 +10336,15 @@ Consume EffectiveDiophantineMethods §3.26 with its explicit arithmetic-data hyp
 
 ### From TauCetiRoadmap.EffectiveDiophantineMethods — declared gaps (genus-2 modular point lists)
 
-EffectiveDiophantineMethods Layer 3 states complete rational-point lists for the elliptic curves of §3.26 and the genus-2 curves C₀(5) and C₁(3₂) of §§3.27–3.28, but not for the three genus-2 modular curves that the quadratic cycle and type reductions above require. Each is a single complete point list on an explicit model; the descent and torsion computation that certify it belong to the supplier.
+EffectiveDiophantineMethods Layer 3 states complete rational-point lists for the elliptic curves of §3.26 and the genus-2 curves C₀(5) and C₁(3₂) of §§3.27–3.28; for the genus-2 models of X₁(16) and X₁(18) its §§3.30–3.31 state the lists only under a rank datum rank J(ℚ) ≤ 0 with supplied descent tables, which the quadratic cycle and type reductions above do not assume. Each of the two is a single complete point list on an explicit model; the descent and torsion computation that certify it belong to the supplier.
 
 What EffectiveDiophantineMethods must provide (gap:x1-16-rational-points): the rational points of the genus-2 curve v² = u(u² + 1)(1 + 2u − u²) over ℚ, a model of X₁(16), are exactly (0, 0), (±1, ±2) and the single point at infinity of its smooth projective model (Washington's determination, as used in Morton 1998, Proposition 3 and the proof of Theorem 4, printed p. 93). Consumed by §3.57.
 
-What EffectiveDiophantineMethods must provide (gap:x1-13-rational-points): the rational points of the genus-2 curve y² = x⁶ + 2x⁵ + x⁴ + 2x³ + 6x² + 4x + 1 over ℚ, a model of X₁(13), are exactly (−1, ±1), (0, ±1) and the two points at infinity of its smooth projective model (Poonen 1995, proof of Theorem 2, p. 6: the six rational points of X₁(13) are its cusps). Consumed by §3.77.
-
 What EffectiveDiophantineMethods must provide (gap:x1-18-rational-points): the rational points of the genus-2 curve y² = x⁶ + 2x⁵ + 5x⁴ + 10x³ + 10x² + 4x + 1 over ℚ, a model of X₁(18), are exactly (−1, ±1), (0, ±1) and the two points at infinity of its smooth projective model (Poonen 1995, proof of Theorem 2, p. 6: the six rational points of X₁(18) are its cusps). Consumed by §3.77.
+
+### From TauCetiRoadmap.EisensteinIdealAndRationalTorsion — §§8.1, 8.6
+
+Consume §8.6 with the model of §8.1: X₁(13)(ℚ) consists of its six rational cusps, which on the model y′² + (x³ + x² + 1)y′ = x² + x of §8.1, identified with X₁(13) over ℚ, are (0, 0), (0, −1), (−1, 0), (−1, −1) and the two points at infinity. The substitution y = 2y′ + x³ + x² + 1 carries this model to the genus-2 curve y² = x⁶ + 2x⁵ + x⁴ + 2x³ + 6x² + 4x + 1 and these cusps to (0, ±1), (−1, ±1) and the two points at infinity, so the rational points of that curve are exactly (−1, ±1), (0, ±1) and the two points at infinity of its smooth projective model (Poonen 1995, proof of Theorem 2, p. 6: the six rational points of X₁(13) are its cusps). Consumed by §3.77.
 
 ### From TauCetiRoadmap.EffectiveDiophantineMethods — Layer 3
 

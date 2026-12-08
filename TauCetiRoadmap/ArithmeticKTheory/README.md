@@ -1109,7 +1109,7 @@ The number-ring finite-generation consequence below also uses the number-ring
 signature contract and finite localized Picard group.
 
 For every number field F and finite S, use the number-ring signature contract
-of GeometryOfNumbersAndQuadraticArithmetic §6.11 to prove that
+of GeometryOfNumbersAndQuadraticArithmetic §6.12 to prove that
 W^s(O_(F,S)) is finitely generated: its kernel is finite and its image is a
 subgroup of ℤ^r₁, hence finitely generated. Its rank is r₁ by the supplied
 image-rank theorem. (Calmès et al., Corollary 2.3.16 and proof, pp. 47–48.)
@@ -1124,8 +1124,8 @@ total degree n≥0 to 0≤p≤n; the resulting finite filtration gives the claim
 while negative abutment groups vanish. Apply this to the coherent duality
 C₂-action on K(O). (Calmès et al., proof of Corollary 2.3.18, p. 48.)
 
-*Needs:* GeometryOfNumbersAndQuadraticArithmetic §6.11's
-number-ring-witt-signature contract, its §6.4.2 symmetric Witt carrier
+*Needs:* GeometryOfNumbersAndQuadraticArithmetic §6.12 (signatures on
+Witt groups of S-integers), its §6.4.2 symmetric Witt carrier
 `ExactW0` and §6.10a's integral signature normalization;
 StableHomotopyKTheory Layer 7's connective-c2-homotopy-orbit-spectral-sequence
 contract; the coherent action and orbit
@@ -4580,7 +4580,7 @@ hermitian carriers, coherent duality action, GW–L fibre sequence and localizat
 HermitianKTheoryOfPoincareCategories supplies their comparison theorems.
 GeometryOfNumbersAndQuadraticArithmetic §6.10a supplies the integral ℤ L-groups; §3.5 owns the Dedekind
 Witt injection and symmetric/quadratic L-tables. The number-ring signature theorem
-belongs to GeometryOfNumbersAndQuadraticArithmetic §6.11 through the exact
+belongs to GeometryOfNumbersAndQuadraticArithmetic §6.12 through the exact
 contract below; the connective homotopy-orbit spectral sequence for
 C₂-actions belongs to StableHomotopyKTheory Layer 7 through its exact contract.
 Section 3.5 consumes both for arithmetic finite generation.
@@ -4917,14 +4917,13 @@ injection and L-tables on the supplier's Poincaré carriers.
 
 Section 6.4.2 supplies the metabolic-quotient symmetric Witt carrier
 `ExactW0`; §6.10a supplies its integral signature normalization.
-What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:number-ring-witt-signature):
-for every number field F and finite S of finite primes, the symmetric Witt
-real-signature map W^s(O_(F,S)) → ℤ^r₁ has finite kernel and image of rank r₁.
-This §6.11 contract uses the specified carrier and the map obtained by extension
-to F, then to each real embedding, followed by real signature. It is additive,
-kills metabolic forms, commutes with S-enlargement and field transport, and
-sends a positive real line to 1. Section 3.5 deduces finite generation from
-this contract. (Calmès et al., Corollary 2.3.16 and proof, pp. 47–48.)
+Section 6.12 supplies, for every number field F and finite S of finite primes,
+the symmetric Witt real-signature map W^s(O_(F,S)) → ℤ^r₁ with finite kernel
+and image of rank r₁. It uses the specified carrier and the map obtained by
+extension to F, then to each real embedding, followed by real signature. It is
+additive, kills metabolic forms, commutes with S-enlargement and field
+transport, and sends a positive real line to 1. Section 3.5 deduces finite
+generation from it. (Calmès et al., Corollary 2.3.16 and proof, pp. 47–48.)
 
 ### From TauCetiRoadmap.HermitianKTheoryOfPoincareCategories
 
