@@ -67,7 +67,7 @@ Prove:
 ### 3.3 All-coupling uniqueness (`bddBelowAllCouplings_iff`)
 
 Among `d ≥ 3` with `T, W > 0`, prove `BddBelowAllCouplings d T W ↔ d = 3`.
-*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651 (stable bound orbits only for `n = 3`, in the gravitational setting); the all-coupling statement for `-β / r²` is proposed here as a check.
+*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651, abstract: the postulate of stable bound orbits or states singles out `n = 3`; for the `n`-dimensional Schrödinger hydrogen atom it excludes `n > 3`; the all-coupling statement for `-β / r²` is proposed here as a check.
 
 ### 3.4 Unitary dilation group and `C_c^∞(ℝ^d \ {0})` quadratic-form classification (`coulombForm_three_ge`, `coulombForm_four_nonneg_iff`, `coulombForm_unbounded_of_five_le`)
 
