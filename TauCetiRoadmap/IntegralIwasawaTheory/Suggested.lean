@@ -82,6 +82,8 @@ variable {p : ℕ} [Fact p.Prime] {ι : Type u}
     {K L : Type*} [Field K] [Field L] [Algebra K L]
     (E : MvZpExtension p ι K L)
 
+include E
+
 /-- The closed subgroup corresponding to coordinatewise multiplication by pⁿ. -/
 def layerSubgroup (n : ℕ) : ClosedSubgroup Gal(L/K) where
   toSubgroup :=

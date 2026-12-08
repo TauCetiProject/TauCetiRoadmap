@@ -94,11 +94,11 @@ Define `MvZpExtension p ι K L` as a structure with fields `isGalois : IsGalois 
 - Define `layerSubgroup n` as the closed subgroup of Γ corresponding to pⁿ times the product; provide its normality instance, and for `[Finite ι]` define `layerOpenSubgroup n` as an open normal subgroup with equal underlying subgroup.
 - Define `layer n` by the fixed field of `layerSubgroup n`; identify the subgroup with the range of the intrinsic pⁿ-power map and prove independence of coordinates, including reindexing.
 - Prove the zeroth-layer, monotonicity (strict monotone if `[Nonempty ι]`) and supremum results: K₀=K, K_n⊆K_m for n≤m, and ⨆ₙ K_n=L.
-- Identify Gal(L/K_n) with the pⁿ-power subgroup via restriction to the ambient field and Gal(K_n/K) with the product of copies of ℤ/pⁿℤ.
+- Identify Gal(L/K_n) with the pⁿ-power subgroup via restriction of scalars and Gal(K_n/K) with the product of copies of ℤ/pⁿℤ; prove that the latter identifications commute with restriction between layers and coordinatewise reduction.
 - For `[Finite ι]` and d=Nat.card ι, prove finiteness of K_n/K and `[K_n:K]=p^(nd)`, and `[K_m:K_n]=p^((m−n)d)` (LHS is `IntermediateField.relfinrank` in Mathlib) for n≤m; in infinite rank the positive uniform layers are not finite.
 - Prove that every finite intermediate field of a multivariate ℤ_p-tower is contained in a uniform layer, including for infinite ι; if its degree is p^a it lies in K_a, by the exponent bound on its finite Galois group.
 - For `ZpExtension`, prove that every finite intermediate field is a unique layer, characterized by its degree, and that every proper intermediate field is finite over the base.
-- If `[Nonempty ι]`, then the `p` and the cardinality of `ι` in `MvZpExtension p ι K L` are unique. In particular, `layer n` is independent of the realization `MvZpExtension`, even if a priori `p` and `ι` are not fixed.
+- If `[Nonempty ι]`, then the `p` and the cardinality of `ι` in `MvZpExtension p ι K L` are unique. In particular, `layer n` is independent of the realization `MvZpExtension`, even if a priori `p` and `ι` are not fixed: in the case that the index type is empty, the extension is trivial and every layer is the base field.
 
 **Towers and composita.**
 
