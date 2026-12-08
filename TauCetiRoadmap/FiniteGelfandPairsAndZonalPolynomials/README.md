@@ -18,7 +18,7 @@ Define normalized convolution
 For bi-K-invariant functions the identity is `(|G|/|K|)1_K`, not 1_K. Macdonald
 VII.1 uses unnormalized group-algebra convolution; the map f↦f/|G| is the
 algebra isomorphism from this normalized convention to his. Keep this adapter
-when importing his idempotents. The invariant subspace is `(ρ.comp K.subtype).invariants`.
+when importing his idempotents. The invariant subspace is `Representation.invariants (ρ.comp K.subtype : Representation k K V)`.
 
 ## Layer 1: double-coset algebra and the multiplicity-free criterion
 

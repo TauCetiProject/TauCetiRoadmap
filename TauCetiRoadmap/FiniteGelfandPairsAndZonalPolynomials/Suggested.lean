@@ -32,7 +32,8 @@ theorem gelfand_iff_fixed_dimension [CharZero k] [IsAlgClosed k] (K : Subgroup G
     IsGelfandPair (k := k) K ↔
     ∀ (V : Type u) [AddCommGroup V] [Module k V] [Module.Finite k V]
       (ρ : Representation k G V), ρ.IsIrreducible →
-        Module.finrank k (ρ.comp K.subtype).invariants ≤ 1 := by
+        Module.finrank k (Representation.invariants
+          (ρ.comp K.subtype : Representation k K V)) ≤ 1 := by
   sorry
 end
 end TauCetiRoadmap.FiniteGelfandPairsAndZonalPolynomials
