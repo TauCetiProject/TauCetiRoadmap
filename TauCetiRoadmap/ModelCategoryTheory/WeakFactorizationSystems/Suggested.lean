@@ -13,7 +13,7 @@ theorems, each admitted with `sorry`. Coalgebras for a copointed endofunctor and
 pointed endofunctor are those of Part AccessibleLimits.
 -/
 
-public section
+@[expose] public section
 
 namespace TauCetiRoadmap.ModelCategoryTheory.WeakFactorizationSystems
 
