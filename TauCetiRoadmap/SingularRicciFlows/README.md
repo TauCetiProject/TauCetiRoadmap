@@ -934,8 +934,8 @@ the roadmap's own. For `h ∈ Met(M)` let `𝓜^h` be the singular Ricci flow of
 smaller than the scale `r_{can,ε₀}(r_initial(M, h′), T)` of Bamler–Kleiner 2019, Lemma 3.27(a), for
 all `h′` near `h` (continuity of `r_initial`, §1.4). For `h′` close enough to `h` the identity of
 `M` is a `δ(𝓜^h, r)`-isometry (Definition 3.33), so it extends to an `r`-isometry `φ̂ : U → U′` from
-`𝓜^h` to `𝓜^{h′}` (§5.3, stability of singular Ricci flows). Since `φ̂` preserves time and `𝓜^h_T =
-∅`, `U′` misses `𝓜^{h′}_T`, so `ρ ≤ r` on `𝓜^{h′}_T` (Definition 3.34(1)); there the canonical
+`𝓜^h` to `𝓜^{h′}` (§5.3, stability of singular Ricci flows). Since `φ̂` preserves time and
+`𝓜^h_T = ∅`, `U′` misses `𝓜^{h′}_T`, so `ρ ≤ r` on `𝓜^{h′}_T` (Definition 3.34(1)); there the canonical
 neighbourhood assumption holds, so `R = ρ^{−2} ≥ r^{−2}` (§1.2); and §4.1's bound with the reaction
 term `(2/3) R²`, applied to the slab `𝓜^{h′}_{[T, ∞)}`, on which `R` is proper on bounded time
 intervals by §4.3's properness, makes `𝓜^{h′}` extinct by `T + (3/2) r²`. Third, a compact `K` is
