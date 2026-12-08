@@ -54,7 +54,7 @@ Define `ngonPerimeter n = 2 * (n : ℝ) * Real.sin (Real.pi / n)` (the perimeter
 ### 3.1 Dilation scaling functional (`dilationEnergy`)
 
 Define `dilationEnergy (d : ℕ) (k T W lam : ℝ) : ℝ := lam ^ 2 * T - k * lam ^ ((d : ℤ) - 2) * W`.
-*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651; Landau–Lifshitz (1977), §35, pp. 114–116.
+*Source:* Tangherlini (1963), Nuovo Cimento 27, 636–651; Landau–Lifshitz (1977), Vol. 3, §35, pp. 114–116.
 
 ### 3.2 Sharp dimension classification (`dilationEnergy_three_ge`, `dilationEnergy_four_bddBelow_iff`, `dilationEnergy_tendsto_atBot`)
 
@@ -62,7 +62,7 @@ Prove:
 - In `d = 3`, `-(k * W) ^ 2 / (4 * T) ≤ dilationEnergy 3 k T W lam` for all `lam ∈ ℝ` when `0 < T`.
 - In `d = 4`, `BddBelow ((fun lam => dilationEnergy 4 k T W lam) '' Set.Ioi 0) ↔ k * W ≤ T`.
 - In `d ≥ 5`, `Tendsto (fun lam => dilationEnergy d k T W lam) atTop atBot` for `k, W > 0`.
-*Source:* Landau–Lifshitz (1977), §35, pp. 114–116 (the case `d = 3`); the statement for general `d` is the scaling computation of 3.1 (a check, no external source).
+*Source:* Landau–Lifshitz (1977), Vol. 3, §35, pp. 114–116: for `U = -β/r²` the critical value is `γ = 2mβ/ħ² = 1/4` (fall to the centre for `γ > 1/4`), `d = 3`; the statement for general `d` is the scaling computation of 3.1 (a check, no external source).
 
 ### 3.3 All-coupling uniqueness (`bddBelowAllCouplings_iff`)
 
@@ -75,7 +75,7 @@ Using `QuantumFoundations` §8.1 (unitary dilation scaling of kinetic and homoge
 - `d = 3` (`coulombForm_three_ge`): bounded below by `-k² ‖u‖²` for every `k > 0` (from Hardy's constant `1/4` + Cauchy–Schwarz `W ≤ 2 ‖u‖ √T` and `3.2`: `T - k W ≥ T - 2 k ‖u‖ √T ≥ -k² ‖u‖²`; the bound `−k²‖u‖²` is not sharp; the sharp bound is `−(k²/4)‖u‖²`, from `HardyAndRellichInequalitiesInSeveralVariables` 1.1 at `p = 1, s = 0, n = 3` applied to `u²`; in `Suggested.lean`, `coulombForm_three_ge` is stated on all of `C_c^∞(ℝ³)` rather than `C_c^∞(ℝ³ \ {0})`, since `1/|x|` is locally integrable in `ℝ³`).
 - `d = 4` (`coulombForm_four_nonneg_iff`): nonnegative on `C_c^∞(ℝ⁴ \ {0})` if and only if `k ≤ (4 - 2)² / 4 = 1`.
 - `d ≥ 5` (`coulombForm_unbounded_of_five_le`): unbounded below relative to `‖u‖²` for every `k > 0` (by dilation scaling `λ² T - k λ^(d - 2) W → -∞`).
-*Source:* Landau–Lifshitz (1977), §35, pp. 114–116; `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3; `QuantumFoundations` §8.1.
+*Source:* Landau–Lifshitz (1977), Vol. 3, §35, pp. 114–116; `HardyAndRellichInequalitiesInSeveralVariables` §1.1, §1.3; `QuantumFoundations` §8.1.
 
 ## Layer 4: Combined 3 + 1 dimensional lock
 
