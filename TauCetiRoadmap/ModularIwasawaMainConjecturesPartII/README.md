@@ -30,6 +30,8 @@ Define the *CM ray group* of `(K, p, f)` as `G = Gal(K(p^∞f)/K)` with its prof
 - Restriction to `K(μ_{p^∞})` induces `R_O → O[[G_∞]]`. It is onto when `K ⊄ ℚ(μ_{p^∞})`. When `K ⊂ ℚ(μ_{p^∞})` it is onto `O[[G′_∞]]` with `G′_∞ = Gal(ℚ(μ_{p^∞})/K)`, of index two in `G_∞`.
 - `R_O` is a domain exactly when `Δ` is trivial. It is always reduced, since it is torsion-free and embeds in `O[[Γ]] ⊗ Frac(O)[Δ]`. When `O` contains the values of the characters of `Δ`, it is a finite product of normal domains exactly when `p ∤ #Δ`.
 
+The multivariate ℤ_p-extension structure, its finite-layer API, and the rank-two description of the maximal ℤ_p-extension of an imaginary quadratic field are supplied by IntegralIwasawaTheory §§0.2a–0.2b and 2.7a. The cyclotomic and anticyclotomic specializations and the arithmetic constructions specific to the imaginary quadratic setting remain targets here.
+
 **Checks.**
 
 - For `K = ℚ(i)`, `p = 2`, `f = (1)`: `ℤ_2[i]^× = μ_4 × ℤ_2²` and the global units are `μ_4`, so `Δ` is trivial and `G ≅ ℤ_2²`. A model taking `Δ` to be the image of the global units would give `μ_4` instead.
