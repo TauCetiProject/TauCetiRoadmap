@@ -24,8 +24,7 @@ categories and their module comparisons.
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
-mathematical sources. Drafting and the author-side source/interface repairs
-were AI-assisted; this attribution does not claim independent expert review.
+mathematical sources.
 
 ## Conventions
 
@@ -33,14 +32,14 @@ k is algebraically closed of characteristic zero; G is finite, and A is
 finite abelian. Categories are finite semisimple k-linear with simple
 unit unless specified as module categories. Use additive notation for A
 and multiplicative notation for G. Vec_G^ω has simple objects δ_g,
-δ_g⊗δ_h=δ_{gh}, and associator multiplication by a normalized
+`δ_g⊗δ_h=δ_{gh}`, and associator multiplication by a normalized
 3-cocycle ω(g,h,l). For a normalized 2-cochain ψ, use
 (dψ)(g,h,l)=ψ(h,l)ψ(g,hl)/(ψ(gh,l)ψ(g,h)).
-Thus the algebra with product e_g e_h=ψ(g,h)e_{gh} on ⊕_{h∈H}δ_h
+Thus the algebra with product `e_g e_h=ψ(g,h)e_{gh}` on `⊕_{h∈H}δ_h`
 requires dψ=(ω|_H)⁻¹. All inverse/cochain conventions must be
 transported when using a source with the opposite associator.
 
-Left algebra modules form right module categories: X⋅V=X⊗V.
+Left algebra modules form right module categories: `V⋅X=V⊗X`.
 Their simple degrees are indexed by right cosets H\G. Right algebra
 modules form left module categories, indexed by left cosets G/H.
 For a right C-module M, Fun_C(M,M) has ordinary functor composition;
@@ -56,12 +55,12 @@ Consume the Vec_G^ω construction of PivotalSpherical Layer 8. Extend its
 API to graded morphisms, finite sums and tensor support. Consume
 inverse-degree duals and their evaluation/coevaluation scalars from
 PivotalSpherical §8.1, and the invertible-group identification from §9.1.
-Use its FP character to obtain `FPdim(Vec_G^ω)=|G|`.
+Use `TauCeti.frobeniusPerronDim`, as consumed in PivotalSpherical §6.3, to obtain `FPdim(Vec_G^ω)=|G|`.
 For an isomorphism f:G→G′ and a cochain trivializing the difference
 between ω and f*ω′, construct the monoidal equivalence with its explicit
 tensorator and prove the converse classification. Include monoidal
 natural-isomorphism/gauge equivalence. The identity-f case is already
-PivotalSpherical §8.1. *Needs:* PivotalSpherical §§6.1, 8.1, 9.1.
+PivotalSpherical §8.1. *Needs:* PivotalSpherical §§6.3, 8.1, 9.1.
 Source: [EGNO] Proposition 2.6.1; the group-isomorphism transport is
 its explicit graded-carrier extension here.
 
@@ -73,7 +72,7 @@ between ω and f*ω′, modulo normalized 1-cochains. Their existence is a
 cohomological condition; the H² torsor statement applies only when this
 condition holds. For f:G→1, show a fibre functor on Vec_G^ω exists iff
 [ω]=1 in H³(G,k×). No nontrivial associator is erased by the ordinary
-vector-space forgetful functor. *Needs:* 0.1 and CohomologyOfGroups;
+vector-space forgetful functor. *Needs:* 0.1 and CohomologyOfGroups §6.1;
 ordinary reconstruction is consumed from
 NonsymmetricTannakaReconstruction §§2.1–2.4.
 Source: [EGNO] Proposition 2.6.1 and its normalized cochain proof.
@@ -83,7 +82,7 @@ Source: [EGNO] Proposition 2.6.1 and its normalized cochain proof.
 ### 1.1 The algebra A(H,ψ) and its modules
 
 For H≤G and normalized ψ with dψ=ω|_H⁻¹, construct the algebra
-A(H,ψ)=⊕_{h∈H}δ_h and its multiplication, unit and separability.
+`A(H,ψ)=⊕_{h∈H}δ_h` and its multiplication, unit and separability.
 Construct left modules as graded vector spaces with projective H-action,
 including every associator scalar in the action relation. Show their
 right Vec_G^ω-module category M(H,ψ) is indecomposable and has one
@@ -92,7 +91,9 @@ coset representatives, action maps and change-of-representative
 isomorphisms. Their module associator is inherited from Vec_G^ω.
 The category's rank is [G:H], not the number of irreducible ordinary
 H-representations.
-*Needs:* 0.1–0.2, FiniteTensorAndExactModuleCategories §1.2.
+*Needs:* 0.1–0.2, FiniteTensorAndExactModuleCategories §1.2,
+transported from its right-algebra-module/left-category-action convention
+through the monoidal-opposite comparison in its Conventions.
 Source: [EGNO] Example 9.7.2; [Natale] §1 and §2.1.
 
 ### 1.2 Exhaustion and the corrected equivalence relation
@@ -119,9 +120,11 @@ trivializing 1-cochain. [Natale] uses associator ω⁻¹, so its cocycle
 parameter is the inverse of ours; this accounts for Ω_g⁻¹ here.
 Bare conjugation of ψ is correct for ω=1 and fails in general
 ([Natale] Example 3.6). More generally it is sufficient when the
-restricted correction Ω_g is a coboundary; cyclic subgroups are a check.
+restricted correction Ω_g is a coboundary. For cyclic subgroups
+`H²(L,k×)=0`, so the full cocycle criterion reduces to conjugacy of
+subgroups; this does not assert that the restricted Ω_g is a cocycle.
 *Needs:* 1.1, FiniteTensorAndExactModuleCategories §§3.1–3.2,
-CohomologyOfGroups normalized scalar cochains.
+CohomologyOfGroups §6.1 normalized scalar cochains.
 Source: [Natale] Theorem 1.1, (3.1), Lemma 3.2 and Theorem 1.2.
 
 ### 1.3 Module functors and bimodule coordinates
@@ -131,7 +134,7 @@ categories with the appropriate (A(L,ξ),A(H,ψ))-bimodules. Classify the
 simple bimodules by double cosets L\G/H and irreducible projective
 representations of L∩gHg⁻¹. Derive the multiplier from the two algebra
 actions and ω, prove representative-change invariance, and construct
-composition via ⊗_{A(H,ψ)}. Provide the summand/intertwiner maps as well
+composition via `⊗_{A(H,ψ)}`. Provide the summand/intertwiner maps as well
 as the classification. *Needs:* 1.1–1.2, InductionRestriction Layer 7 and
 TensorMoritaAndCentres §0.2. Source: [Natale] §2.1 and
 [EGNO] Example 9.7.4, with projective stabilizer representations.
@@ -162,8 +165,10 @@ need not produce an ordinary braided quotient of all of A.
 With the canonical dimension-one pivotal structure on the pointed
 category, identify its ribbon twist with q. Compute the unnormalized
 S-matrix b_q and dimension |A| using the conventions of
-BraidedFusionAndModularData. *Needs:* 2.1 and that supplier's §§0.1–0.2, 1.2, 2.1–2.2 for centralizer,
-ribbon and modular matrix APIs.
+BraidedFusionAndModularData. *Needs:* 2.1,
+BraidedFusionAndModularData §§0.1–0.2, 1.1–1.2, 2.1–2.2 for
+centralizers and modular matrix APIs, and PivotalSpherical Layer 10
+for the ribbon structure.
 
 Source for the S-matrix/quotient comparisons: [EGNO] Example 8.13.5
 and Example 8.23.7, Proposition 8.23.8.
@@ -174,12 +179,12 @@ and Example 8.23.7, Proposition 8.23.8.
 
 For (A,χ,τ) with χ:A×A→k× a nondegenerate symmetric bicharacter
 and τ²=|A|⁻¹, construct the skeletal category with simples A and m,
-a⊗b=a+b, a⊗m=m=m⊗a, m⊗m=⊕_{a∈A}a.
+a⊗b=a+b, a⊗m=m=m⊗a, `m⊗m=⊕_{a∈A}a`.
 Use the normalized associator of [TY] (the normal-basis table in [Siehler] §2.2): all-A, (a,b,m) and (m,a,b)
 associators are identities, (a,m,b) is χ(a,b) id_m,
 (m,a,m) acts by χ(a,x) on the x summand, (a,m,m) and (m,m,a)
 are the corresponding translation reindexings of the A summands, and
-(m,m,m) has matrix (τ χ(x,y)⁻¹)_{x,y∈A}.
+(m,m,m) has matrix `(τ χ(x,y)⁻¹)_{x,y∈A}`.
 Specify the source/target summand identifications with these reindexings,
 then prove all pentagons, the unit constraints and naturality.
 
@@ -219,11 +224,11 @@ classes in Layer 1, including when N is σ-invariant.
 For the full subgroup C₂, take N=M(H,ψ) that is σ-invariant. Choose
 its algebra presentation A₀=k^ψ[H] in D. Define the parameter group
 Λ of isomorphism classes of invertible A₀-bimodules supported in the
-even or odd component, with product ⊗_{A₀}; its neutral subgroup is
+even or odd component, with product `⊗_{A₀}`; its neutral subgroup is
 Γ, the invertible even bimodules. Construct
 1→Γ→Λ→C₂→1. An extension requires a splitting, represented by an
 invertible odd bimodule X with an isomorphism
-b:X⊗_{A₀}X→A₀. Impose the associativity equation on three copies of
+`b:X⊗_{A₀}X→A₀`. Impose the associativity equation on three copies of
 X, with the TY associator, and construct the algebra B=A₀⊕X. The
 scalar defect of this equation must equal 1; its H³(C₂,k×) class is
 the final module-extension obstruction. Quotient the parameters by
@@ -278,7 +283,8 @@ using 1.3. Retain the equivalence data, so the classification does not
 identify inequivalent module categories merely by equal rank. Rank-one
 modules recover fibre functors when they exist, and their ordinary Hopf
 reconstruction is supplied by NonsymmetricTannakaReconstruction.
-*Needs:* 4.1 and the module 2-equivalence of TensorMoritaAndCentres §2.2.
+*Needs:* 4.1 and the module 2-equivalence of TensorMoritaAndCentres §2.2,
+transported to the right-module convention by the monoidal opposite.
 Source: [EGNO] Theorem 7.12.16, applied to the Morita witnesses of 4.1.
 
 ## Worked examples
@@ -292,7 +298,8 @@ Source: [EGNO] Theorem 7.12.16, applied to the Morita witnesses of 4.1.
   its radical is all of C₂, but its nontrivial subgroup is not isotropic.
 - TY(A,χ,τ) with |A| not a perfect square has nonintegral FPdim(m), so
   it cannot have a fibre functor to Vec. Its weak reconstruction remains
-  available via its regular semisimple module category.
+  available via its regular semisimple module category, using
+  TensorFibreFunctorsAndReconstruction §§4.1–4.2.
 - TY on C₂ has simples 1,a,m and m²=1+a: its FP dimensions are
   1,1,√2, not all integers. The two choices of τ are not identified.
 - Vec_G and Rep(G) are group-theoretical and Morita equivalent; their
@@ -336,8 +343,9 @@ results do not supply a coproduct on k^ψ[H] for general ψ.
 ### From NonsymmetricTannakaReconstruction and TensorFibreFunctorsAndReconstruction
 
 Ordinary Hopf reconstruction consumes actual fibre functors from Layers
-0, 3 and 4. Quasi/weak reconstruction consumes the examples after their
-fusion category has been constructed; neither recognition theorem is
+0, 3 and 4. TensorFibreFunctorsAndReconstruction §§4.1–4.2 supplies weak
+reconstruction of the TY worked example through its regular semisimple
+module category, after the fusion category has been constructed; neither recognition theorem is
 used to assert existence of a fibre functor without an actual module.
 
 ### From Mathlib and Tau Ceti
