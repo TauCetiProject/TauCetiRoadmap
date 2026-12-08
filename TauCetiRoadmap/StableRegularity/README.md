@@ -7,8 +7,12 @@ that half-graphs are the only obstruction. If a graph does not have the `k`-orde
 (Definition 2.3 of their paper, a half-graph pattern of size `k`), then for every `ε` it has an
 equipartition into at most `m(ε, k)` parts in which every pair is regular, every pair has density
 below `ε` or at least `1 − ε` on its large subsets, and every part is `ε`-excellent, a strong
-indivisibility condition. The number of parts is polynomial in `1/ε`, against the tower-type bounds
-that Szemerédi's lemma requires.
+indivisibility condition. For `0 < ε < 1/2` this is an existence result. For sufficiently large
+graphs the construction gives at most `2(8/ε)^t` parts when `ε ≤ 1/4`, and at most `2(4/ε)^(2t)` in
+the regular form when `ε ≤ 2/5`, where `t ≤ 2^(k+2) − 2` is the tree bound: polynomial in `1/ε`,
+against the tower-type bounds that Szemerédi's lemma requires. The form for graphs of every size
+uses at most `max(m, N)` parts, and the calculation gives no polynomial estimate for the size
+threshold `N`.
 
 The roadmap formalizes the main result of Malliaris–Shelah, *Regularity lemmas for stable graphs*,
 §5, with a repaired proof route for its probabilistic step. It builds on Mathlib's finite graphs,
@@ -322,7 +326,7 @@ partition.
 - Half-graphs show that the hypothesis is needed: Szemerédi's lemma admits exceptional pairs, and
   the half-graph forces them (§1 of the paper, p. 1552).
 
-*Needs:* §§2.2, 5.2, 6.1.
+*Needs:* §§2.2, 5.2, 5.3, 6.1.
 
 ### Dependencies
 
