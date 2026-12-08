@@ -71,7 +71,7 @@ For a real symmetric transfer matrix `T : Matrix (Fin n) (Fin n) ℝ` (`hT : T.I
 
 ### 4.2 Exponential decay from a spectral gap (`connected_le_exp`)
 
-With `0 < λ₁ < hT.eigenvalues i0`, prove `(x ⬝ᵥ ((T ^ k) *ᵥ x) - hT.eigenvalues i0 ^ k * ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖ ^ 2) / hT.eigenvalues i0 ^ k ≤ Real.exp (-(Real.log (hT.eigenvalues i0 / λ₁) * k)) * (x ⬝ᵥ x)`.
+In the setting of 4.1 and with `0 < λ₁ < hT.eigenvalues i0` (every non-`i0` eigenvalue lying in `[0, λ₁]`), prove `(x ⬝ᵥ ((T ^ k) *ᵥ x) - hT.eigenvalues i0 ^ k * ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖ ^ 2) / hT.eigenvalues i0 ^ k ≤ Real.exp (-(Real.log (hT.eigenvalues i0 / λ₁) * k)) * (x ⬝ᵥ x)`.
 
 ## Scope and ownership
 
