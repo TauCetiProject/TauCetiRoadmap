@@ -110,7 +110,7 @@ Main TypeAHeckeAlgebras owns the finite Hecke tower, Specht modules, traces,
 Jucys–Murphy elements and positive quotients; none is reproposed here.
 SmoothRepresentationsOfLocalGroups SR.1.5 owns the generic lattice extension,
 Bernstein/PBW and centre. This roadmap owns their GL_N normalization adapters,
-Laurent action, localized intertwiners and generic affine principal-series model. DoubleAffineHeckePolynomialRepresentations
+Laurent action, localized intertwiners and generic affine principal-series model. DoubleAffineHeckeAlgebras
 consumes §§1.1–1.3. There is no incoming Macdonald or DAHA dependency. The SR.1.5 generic
 construction is an incoming supplier, and is distinguished from its p-adic
 specialization; this roadmap does not import SR.4 spherical comparisons.
