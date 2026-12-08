@@ -54,7 +54,7 @@ For `0 ≤ κ` and `v : Fin N → ℝ`, prove `(darkRingTransfer N κ v).PosSemi
 
 - This roadmap owns the *Tight-Binding Alpha Model* definitions and combined chain targets (`CM`, `bitsAvailable`, `sphereNormalCurvature`, `sphereGaussianCurvature`, `sphereChordStep`, `cosmologicalConstantBits`, `softCoupling`, `darkRingTransfer`).
 - `Nreal`, `theta`, `CoherenceConstantSq`, `planckLengthSq`, and `bitArea` are the suppliers' definitions (`TightBindingAlphaModelDimensionlessConstants` Conventions and §3.1–§3.2; `HorizonThermodynamicsAndUnruh` Conventions and Layer 3), repeated in `Suggested.lean` solely so the statements elaborate against `Mathlib`.
-- The bit-area and horizon-area definitions (`cosmologicalConstantBits`, `12 π / Λ = N (4 ℓ² log 2)`) are definitions proposed in this roadmap (no external source).
+- The identification `12 π / Λ = N (4 ℓ² log 2)` (`cosmologicalConstantBits`) is proposed in this roadmap (no external source); the bit area `4 ℓ² log 2` is supplied by `HorizonThermodynamicsAndUnruh`.
 
 ## References
 
