@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-!
-# Dimensionless constants on the tight-binding alpha model: target signatures
+# Dimensionless invariant constants on the tight-binding alpha discrete lattice model: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 definitions and theorems against Mathlib, with proofs left as `sorry`.
@@ -223,6 +223,50 @@ theorem connected_le_exp {n : ℕ} {T : Matrix (Fin n) (Fin n) ℝ}
         hT.eigenvalues i0 ^ k * ‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖ ^ 2) /
         hT.eigenvalues i0 ^ k ≤
       Real.exp (-(Real.log (hT.eigenvalues i0 / l1) * k)) * (x ⬝ᵥ x) := by
+  sorry
+
+/-! ## Layer 5: Lattice spectral gap, dimensionless mass constant, and unified lattice gap -/
+
+/-- Dimensionless spectral gap `2 cos (π / (N + 1)) - 2 cos (2π / (N + 1))` of the open chain,
+in units of the hopping `|t|`. -/
+noncomputable def chainSpectralGap (N : ℕ) : ℝ :=
+  2 * Real.cos (Real.pi / (N + 1)) - 2 * Real.cos (2 * Real.pi / (N + 1))
+
+/-- Dimensionless mass constant `C_N(d)² - 1`. -/
+noncomputable def massConstantSq (d : ℕ) : ℝ := coherenceConstantSq d - 1
+
+/-- Unified lattice gap: the smaller of the chain spectral gap and the mass constant. -/
+noncomputable def latticeUnifiedGap (N d : ℕ) : ℝ := min (chainSpectralGap N) (massConstantSq d)
+
+/-- `README.md`, Layer 5, `5.1`: the open-chain spectral gap is positive for `2 ≤ N`. -/
+theorem chainSpectralGap_pos {N : ℕ} (hN : 2 ≤ N) : 0 < chainSpectralGap N := by
+  sorry
+
+/-- `README.md`, Layer 5, `5.1`: at `N = 4` the spectral gap is `φ - (φ - 1) = 1`. -/
+theorem chainSpectralGap_four : chainSpectralGap 4 = 1 := by
+  sorry
+
+/-- `README.md`, Layer 5, `5.2`: the mass constant vanishes exactly at `d = 2, 3`. -/
+theorem massConstantSq_eq_zero_iff {d : ℕ} (hd : 2 ≤ d) :
+    massConstantSq d = 0 ↔ d = 2 ∨ d = 3 := by
+  sorry
+
+/-- `README.md`, Layer 5, `5.2`: for `4 ≤ d`, `0 < massConstantSq d < π² / 3 - 3`. -/
+theorem massConstantSq_pos {d : ℕ} (hd : 4 ≤ d) :
+    0 < massConstantSq d ∧ massConstantSq d < Real.pi ^ 2 / 3 - 3 := by
+  sorry
+
+/-- `README.md`, Layer 5, `5.2`: closed form at `d = 4`. -/
+theorem massConstantSq_four_eq : massConstantSq 4 = (94 - 42 * Real.sqrt 5) / 5 := by
+  sorry
+
+/-- `README.md`, Layer 5, `5.3`: the unified lattice gap is positive. -/
+theorem latticeUnifiedGap_pos {N d : ℕ} (hN : 2 ≤ N) (hd : 4 ≤ d) :
+    0 < latticeUnifiedGap N d := by
+  sorry
+
+/-- `README.md`, Layer 5, `5.3`: at `N = d = 4` the mass constant is the smaller gap. -/
+theorem latticeUnifiedGap_four_four : latticeUnifiedGap 4 4 = massConstantSq 4 := by
   sorry
 
 end TauCetiRoadmap.TightBindingAlphaModelDimensionlessConstants
