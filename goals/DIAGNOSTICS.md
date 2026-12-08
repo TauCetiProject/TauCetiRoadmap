@@ -159,18 +159,18 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `StableHomotopyKTheory.3.22` (TauCetiRoadmap/StableHomotopyKTheory/README.md:1186): unresolved reference AlgebraicTopology §3.18. Goals: GRH.
 - `StableHomotopyKTheory.3.23` (TauCetiRoadmap/StableHomotopyKTheory/README.md:1198): unresolved reference AlgebraicTopology §3.16. Goals: GRH.
 - `StableHomotopyKTheory.4.14` (TauCetiRoadmap/StableHomotopyKTheory/README.md:1573): unresolved reference AlgebraicKTheory §3.25, unresolved reference AlgebraicKTheory §3.28, unresolved reference AlgebraicKTheory §1.31, unresolved reference AlgebraicKTheory §4.6, unresolved reference AlgebraicKTheory §4.13, unresolved reference AlgebraicKTheory §3.12, unresolved reference AlgebraicKTheory §1.17, unresolved reference AlgebraicKTheory §3.15, unresolved reference AlgebraicKTheory §3.27. Goals: GRH.
-- `VonNeumannAlgebras.V7.StandardAmplifications` (TauCetiRoadmap/VonNeumannAlgebras/README.md:1941): unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V2. Goals: GRH.
-- `VonNeumannAlgebras.V7.AmplificationTrace` (TauCetiRoadmap/VonNeumannAlgebras/README.md:1981): unresolved reference VonNeumannAlgebras §V6. Goals: GRH.
-- `VonNeumannAlgebras.V7.Dimension` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2040): unresolved reference VonNeumannAlgebras §V2. Goals: GRH.
-- `VonNeumannAlgebras.V7.SumsAndCorners` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2069): unresolved reference VonNeumannAlgebras §V5, unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V4. Goals: GRH.
-- `VonNeumannAlgebras.V7.CountableAndTypeI` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2113): unresolved reference VonNeumannAlgebras §V3. Goals: GRH.
-- `VonNeumannAlgebras.V7.Index` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2138): unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V5. Goals: GRH.
-- `VonNeumannAlgebras.Layer8` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2207): unresolved reference VonNeumannAlgebras §V5, unresolved reference VonNeumannAlgebras §V7. Goals: GRH.
-- `VonNeumannAlgebras.V8.GroupApplications` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2255): unresolved reference VonNeumannAlgebras §V2, unresolved reference VonNeumannAlgebras §V6. Goals: GRH.
-- `VonNeumannAlgebras.V8.BernoulliArbitraryDiscrete` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2410): unresolved reference VonNeumannAlgebras §V5, unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V2. Goals: GRH.
-- `VonNeumannAlgebras.Layer9` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2483): unresolved reference VonNeumannAlgebras §V8. Goals: GRH.
-- `VonNeumannAlgebras.Layer11` (TauCetiRoadmap/VonNeumannAlgebras/README.md:3300): unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V2, unresolved reference VonNeumannAlgebras §V1, unresolved reference VonNeumannAlgebras §V8. Goals: GRH.
-- `VonNeumannAlgebras.V11.FourierUniqueness` (TauCetiRoadmap/VonNeumannAlgebras/README.md:3769): unresolved reference VonNeumannAlgebras §V2. Goals: GRH.
+- `VonNeumannAlgebras.V7.StandardAmplifications` (TauCetiRoadmap/VonNeumannAlgebras/README.md:1945): unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V2. Goals: GRH.
+- `VonNeumannAlgebras.V7.AmplificationTrace` (TauCetiRoadmap/VonNeumannAlgebras/README.md:1985): unresolved reference VonNeumannAlgebras §V6. Goals: GRH.
+- `VonNeumannAlgebras.V7.Dimension` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2044): unresolved reference VonNeumannAlgebras §V2. Goals: GRH.
+- `VonNeumannAlgebras.V7.SumsAndCorners` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2073): unresolved reference VonNeumannAlgebras §V5, unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V4. Goals: GRH.
+- `VonNeumannAlgebras.V7.CountableAndTypeI` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2117): unresolved reference VonNeumannAlgebras §V3. Goals: GRH.
+- `VonNeumannAlgebras.V7.Index` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2142): unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V5. Goals: GRH.
+- `VonNeumannAlgebras.Layer8` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2211): unresolved reference VonNeumannAlgebras §V5, unresolved reference VonNeumannAlgebras §V7. Goals: GRH.
+- `VonNeumannAlgebras.V8.GroupApplications` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2259): unresolved reference VonNeumannAlgebras §V2, unresolved reference VonNeumannAlgebras §V6. Goals: GRH.
+- `VonNeumannAlgebras.V8.BernoulliArbitraryDiscrete` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2414): unresolved reference VonNeumannAlgebras §V5, unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V2. Goals: GRH.
+- `VonNeumannAlgebras.Layer9` (TauCetiRoadmap/VonNeumannAlgebras/README.md:2487): unresolved reference VonNeumannAlgebras §V8. Goals: GRH.
+- `VonNeumannAlgebras.Layer11` (TauCetiRoadmap/VonNeumannAlgebras/README.md:3304): unresolved reference VonNeumannAlgebras §V6, unresolved reference VonNeumannAlgebras §V2, unresolved reference VonNeumannAlgebras §V1, unresolved reference VonNeumannAlgebras §V8. Goals: GRH.
+- `VonNeumannAlgebras.V11.FourierUniqueness` (TauCetiRoadmap/VonNeumannAlgebras/README.md:3773): unresolved reference VonNeumannAlgebras §V2. Goals: GRH.
 - `AlgebraicCurves.8.9` (TauCetiRoadmap/AlgebraicCurves/README.md:1309): unresolved reference LocalFieldsRamification Layer 3. Goals: LMFDB.
 - `BelyiMaps.8.2` (TauCetiRoadmap/BelyiMaps/README.md:3093): unresolved reference ConformalMapping §L0. Goals: LMFDB.
 - `ComplexKahlerGeometry.1.3` (TauCetiRoadmap/ComplexKahlerGeometry/README.md:219): unresolved reference SmoothBundlesConnections §B2. Goals: LMFDB.
@@ -661,31 +661,31 @@ names no unit of that roadmap, so the item is held until the README is corrected
 - TauCetiRoadmap/StableHomotopyKTheory/README.md:1591: AlgebraicKTheory §3.28: not in the README. Goals: GRH.
 - TauCetiRoadmap/StableHomotopyKTheory/README.md:1591: AlgebraicKTheory §4.13: not in the README. Goals: GRH.
 - TauCetiRoadmap/StableHomotopyKTheory/README.md:1591: AlgebraicKTheory §4.6: not in the README. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:1978: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:1978: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2037: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2067: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2110: VonNeumannAlgebras §V4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2110: VonNeumannAlgebras §V5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2110: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2136: VonNeumannAlgebras §V3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2175: VonNeumannAlgebras §V5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2175: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2227: VonNeumannAlgebras §V5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2227: VonNeumannAlgebras §V7: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2264: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2264: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2421: VonNeumannAlgebras §V5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2454: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2464: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2508: VonNeumannAlgebras §V8: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:2529: VonNeumannAlgebras §V8: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:3356: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:3454: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:3525: VonNeumannAlgebras §V1: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:3666: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:3666: VonNeumannAlgebras §V8: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
-- TauCetiRoadmap/VonNeumannAlgebras/README.md:3840: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:1982: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:1982: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2041: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2071: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2114: VonNeumannAlgebras §V4: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2114: VonNeumannAlgebras §V5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2114: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH, GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2140: VonNeumannAlgebras §V3: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2179: VonNeumannAlgebras §V5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2179: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2231: VonNeumannAlgebras §V5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2231: VonNeumannAlgebras §V7: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2268: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2268: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2425: VonNeumannAlgebras §V5: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2458: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2468: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2512: VonNeumannAlgebras §V8: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:2533: VonNeumannAlgebras §V8: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:3360: VonNeumannAlgebras §V6: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:3458: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:3529: VonNeumannAlgebras §V1: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:3670: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:3670: VonNeumannAlgebras §V8: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
+- TauCetiRoadmap/VonNeumannAlgebras/README.md:3844: VonNeumannAlgebras §V2: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 
 ## Dependencies set aside
 

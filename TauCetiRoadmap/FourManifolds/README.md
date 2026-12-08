@@ -30,6 +30,18 @@ and their Kirby–Siebenmann numbers agree. For example, capping the positive E�
 plumbing with a contractible topological manifold realizes the form E₈ with
 Kirby–Siebenmann number 1.
 
+The same classification recognizes the four-sphere. A closed, simply
+connected topological four-manifold with Euler characteristic 2 has the
+integral homology of S⁴ by Poincaré duality, universal coefficients and
+Hurewicz, hence is homotopy equivalent to S⁴, hence homeomorphic to it. In
+particular every topological four-manifold homotopy equivalent to S⁴ is
+homeomorphic to S⁴: the topological Poincaré conjecture in dimension four.
+An exotic four-sphere is a smooth manifold homeomorphic but not
+diffeomorphic to S⁴. The smooth four-dimensional Poincaré conjecture fails
+exactly when one exists, and exactly when some closed simply connected
+smooth four-manifold with Euler characteristic 2 is not diffeomorphic to
+S⁴. The roadmap proves these equivalences and asserts neither side.
+
 The surgery part also proves two theorems about embeddings. By the annulus
 theorem in dimension four, if two locally flat three-spheres lie in ℝ⁴
 (locally like ℝ³ in ℝ⁴), the second inside the open region bounded by the
@@ -64,7 +76,8 @@ SeibergWittenTheory builds on the Spinᶜ structures constructed here.
 
 The first two layers compute the forms of basic models and framed-link
 handlebodies and prove the homotopy classification. The third carries out
-topological surgery and proves the topological theorems above. The fourth
+topological surgery and proves the topological theorems above, ending
+with the recognition of homotopy four-spheres. The fourth
 treats Spinᶜ structures and Wu classes, and expresses the Kirby–Siebenmann
 number through characteristic surfaces. The fifth is the gauge theory. The
 sixth and seventh treat blowups, pencils and elliptic surfaces. They also
@@ -73,7 +86,8 @@ alone does not give a Spin structure. The eighth realizes every finitely
 presented group as the fundamental group of a closed, connected, oriented
 smooth n-manifold for each n ≥ 4. It shows that for some fixed k no algorithm
 on finite triangulations of closed connected four-manifolds decides
-homeomorphism to #k(S²×S²).
+homeomorphism to #k(S²×S²). It also defines exotic four-spheres and
+relates their existence to the smooth Poincaré conjecture.
 
 ## How to read the build
 
@@ -550,7 +564,8 @@ layer. Those end theorems are the dimension-four annulus theorem
 and Freedman's slice theorem `freedmanSliceTheorem`, which is the pinned
 statement `TauCeti.FreedmanSliceTheorem`; both are stated in `Suggested.lean`
 and proved in §3.6. §3.7–§3.9 then realize and classify the closed simply
-connected manifolds. The TOP inputs are GeometricTopology Layer 1's collars
+connected manifolds, and §3.10 recognizes homotopy four-spheres and
+proves the topological Poincaré conjecture in dimension four. The TOP inputs are GeometricTopology Layer 1's collars
 and the declared gaps; no triangulation of a topological four-manifold is
 assumed anywhere in the layer.
 
@@ -1606,8 +1621,8 @@ Thus the unexplained cap in the source is a specified construction.
 Include negative plumbings and orientation reversal when translating
 indefinite normal-form decompositions. Construct the two odd
 rank-one homotopy-CP² examples. F5 proves the definite non-diagonalizable
-forms cannot be smooth. Treat the topological Poincaré conclusion for the
-zero form separately from the unsolved smooth four-sphere problem.
+forms cannot be smooth. The topological Poincaré conclusion for the
+zero form is §3.10's; the smooth four-sphere problem is §8.4's.
 Compare the earlier
 marked contractible TOP four-ball theorem with the
 relative-surgery proof: construct the marked degree-one normal map to D⁴;
@@ -1623,6 +1638,152 @@ is asserted.
 cap, marked ball theorem and relative surgery; §4.2's characteristic-surface
 formula; §5.3's definite-form theorem for the non-smoothability statements;
 IntegralLattices' indefinite normal forms.
+
+### 3.10 Homotopy four-spheres and the topological Poincaré conjecture
+
+Throughout this subsection M is a closed simply connected topological
+four-manifold: a Hausdorff compact type charted on
+`EuclideanSpace ℝ (Fin 4)` with Mathlib's `SimplyConnectedSpace`, which
+includes nonemptiness and path connectedness. No orientation is assumed:
+Tau Ceti's `TauCeti.HomologicalOrientation.ofSimplyConnectedSpace` extends
+a local orientation at one point to a homological orientation o, and
+`TauCeti.HomologicalOrientation.fundamentalClassEquiv` identifies ℤ with
+H₄(M;ℤ) by c ↦ c·[M]. The first takes M and its model space in one
+universe and the second takes both in `Type`. For M in another universe
+the model space is lifted by `ULift`, as in AlgebraicTopology 6.4, and
+Tau Ceti's `TauCeti.singularHomologyIsoOfSimplyConnectedSpace`, which needs
+no orientation, gives H₄(M;ℤ)≅ℤ with coefficients `ULift ℤ`. The Euler
+characteristic χ(M) is Tau Ceti's `TauCeti.eulerChar M`, which is defined
+for spaces of finite CW type (`TauCeti.FiniteCWType`) and equals the alternating sum of the rational
+Betti numbers (`TauCeti.eulerChar_eq_finsum_finrank_singularHomology`).
+The Suggested signatures carry `[TauCeti.FiniteCWType M]` as an instance
+argument so that χ(M) can be written; item 1 discharges it.
+
+1. **Finite CW type.** Prove `finiteCWType_of_simplyConnected`: M has
+   finite CW type. §2.1 gives a homotopy equivalence from M to the
+   mapping cone of a map S³→∨ʳS², a finite CW complex with one 0-cell,
+   r two-cells and one 4-cell, where r is the rank of H₂(M;ℤ); transport
+   along it by Tau Ceti's `ContinuousMap.HomotopyEquiv.finiteCWType`.
+   For a smooth M, AlgebraicTopology 8.7's `compactManifoldFiniteCWType`
+   gives the same instance without §2.1.
+
+2. **Homology.** Prove `homologySphere_of_simplyConnected_of_eulerChar_eq_two`:
+   if χ(M)=2 then Hₖ(M;ℤ)=0 for k∉{0,4} and H₄(M;ℤ)≅ℤ, in the exact
+   form of the hypotheses of AlgebraicTopology 8.7's
+   `nonempty_homotopyEquiv_sphere_of_homologySphere` (integer coefficients
+   lifted to the universe of M). The proof uses only Poincaré duality,
+   universal coefficients and Hurewicz, in this order.
+   - Hₖ(M;ℤ)=0 for k>4 by AlgebraicTopology 6.3's vanishing above the
+     dimension (Hatcher, Theorem 3.26(c), p.236), H₀(M;ℤ)≅ℤ by path
+     connectedness, and H₄(M;ℤ)≅ℤ as above.
+   - H₁(M;ℤ)≅π₁(M)ᵃᵇ=0 by Tau Ceti's
+     `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv` for M in `Type`, and in
+     every universe by AlgebraicTopology 8.3's vanishing of the reduced
+     homology of a simply connected space below degree two.
+   - The universal coefficient splitting
+     `TopCat.singularUniversalCoefficientEquiv` gives
+     Hⁿ⁺¹(M;ℤ)≅Ext(Hₙ(M;ℤ),ℤ)×Hom(Hₙ₊₁(M;ℤ),ℤ) (Hatcher, Theorem 3.2,
+     p.195). With H₀ free and H₁=0 this gives H¹(M;ℤ)=0 and
+     H²(M;ℤ)≅Hom(H₂(M;ℤ),ℤ).
+   - AlgebraicTopology 6.4's `poincareDuality_of_isFundamentalClass`
+     with R the integers lifted to the universe of M and μ=[M] (Hatcher,
+     Theorem 3.30, p.241) gives H₃(M;ℤ)≅H¹(M;ℤ)=0 and
+     H³(M;ℤ)≅H₁(M;ℤ)=0. The universal coefficient
+     splitting in degree three then gives Ext(H₂(M;ℤ),ℤ)=0. Since
+     H₂(M;ℤ) is finitely generated
+     (`TauCeti.finite_singularHomology_of_finiteCWType`), it is
+     torsion free and hence free (Mathlib
+     `Module.free_of_finite_type_torsion_free'`), say of rank b.
+   - Rationally, the Künneth sequence
+     `TopCat.singularHomologyKunnethShortComplex_shortExact` with first
+     factor a point carrying the coefficient ℚ and second factor M
+     carrying ℤ identifies Hₖ(M;ℚ) with ℚ⊗Hₖ(M;ℤ), the Tor term vanishing
+     because ℚ is flat over ℤ. So the rational Betti numbers are
+     1,0,b,0,1 and χ(M)=2+b. Hence χ(M)=2 forces b=0 and H₂(M;ℤ)=0.
+
+   The argument uses simple connectivity only through H₁=0 and the
+   orientation, so its homology conclusion holds verbatim for a closed
+   oriented topological four-manifold with H₁(M;ℤ)=0 and χ(M)=2; the
+   next item needs π₁=1 itself.
+
+3. **Homotopy type.** Prove
+   `nonempty_homotopyEquiv_sphere_four_of_eulerChar_eq_two`: such an M is
+   homotopy equivalent to the unit sphere of ℝ⁵. Apply AlgebraicTopology
+   8.7's `nonempty_homotopyEquiv_sphere_of_homologySphere` with n=4, the
+   instance `TauCeti.CWType M` coming from `TauCeti.FiniteCWType.toCWType`.
+   That corollary is Hurewicz (Hatcher, Theorem 4.32, p.366, and Theorem
+   4.37, p.371) followed by the homological Whitehead theorem (Hatcher,
+   Corollary 4.33, p.367).
+
+4. **Topological Poincaré conjecture.** Prove
+   `nonempty_homeomorph_sphere_four`: a Hausdorff topological four-manifold
+   M with a homotopy equivalence to S⁴ is homeomorphic to S⁴. This is the
+   case n=4 of the `proof_wanted`
+   `ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere` in Mathlib's
+   `Wanted/Geometry/Manifold/PoincareConjecture.lean`, with the same
+   hypotheses: neither compactness nor second countability is assumed.
+   - M is simply connected by Mathlib's
+     `ContinuousMap.HomotopyEquiv.simplyConnectedSpace` and Tau Ceti's
+     `TauCeti.simplyConnectedSpace_sphere_euclideanSpace`, and its
+     integral homology is that of S⁴ by homotopy invariance of singular
+     homology.
+   - M is compact: H₄(M;ℤ)≅ℤ≠0, while AlgebraicTopology 6.3 proves
+     H₄(U;ℤ)=0 for every connected noncompact four-manifold U (Hatcher,
+     Proposition 3.29, p.239). Then M is second countable by Mathlib's
+     `ChartedSpace.secondCountable_of_sigmaCompact`.
+   - The intersection form of M (Conventions) is the rank-zero form, the
+     same as that of S⁴ (§1.1). It is even, w₂(M)=0 since H²(M;ℤ/2)=0,
+     and §4.2's characteristic-surface formula with F=∅ gives
+     KS(M)=σ(M)/8=0 mod 2, the value for S⁴.
+   - §3.8's classification, applied to the unique isometry between the
+     two rank-zero forms, gives an oriented homeomorphism M≅S⁴.
+
+   Freedman–Quinn prove the same statement by another route, as
+   Corollary 7.1B (Corollary 7.2.1, printed p. 106, in the 2013 reformat),
+   from the five-dimensional topological h-cobordism theorem applied to the
+   cone on M with a ball removed;
+   here §3.8, which this layer already owns, makes that second route
+   unnecessary.
+
+5. **Recognition.** Prove `nonempty_homeomorph_sphere_four_of_eulerChar_eq_two`:
+   a closed simply connected topological four-manifold with χ(M)=2 is
+   homeomorphic to S⁴, by items 3 and 4. Conversely S⁴ is simply
+   connected with χ=2 (Checks), so for closed topological four-manifolds
+   "π₁=1 and χ=2" characterizes S⁴ up to homeomorphism.
+
+**Checks.**
+
+- S⁴ satisfies the hypotheses: it is simply connected by Tau Ceti's
+  `TauCeti.simplyConnectedSpace_sphere_euclideanSpace`, and
+  `TauCeti.eulerChar_sphere` with n=4 gives χ=1+(−1)⁴=2. The
+  conclusions hold with the identity.
+- CP² is simply connected with χ(CP²)=3 by Tau Ceti's
+  `TauCeti.eulerChar_complexProjectiveSpace` at n=2, and H₂(CP²;ℤ)=ℤ
+  (§1.1); it is excluded by χ, and item 2's rank count gives b=1, not 0.
+- S²×S² is simply connected with χ=2·2=4 by `TauCeti.eulerChar_prod` and
+  `TauCeti.eulerChar_sphere`; b=2 and the form is H (§1.1).
+- S¹×S³ # S²×S² has χ=0+4−2=2: `TauCeti.eulerChar_prod` gives
+  χ(S¹×S³)=0·2=0, and GeometricTopology §1.4 gives χ(M#N)=χ(M)+χ(N)−χ(S⁴).
+  Its fundamental group is π₁(S¹×S³)∗π₁(S²×S²)=ℤ by the same
+  section's formula, and H₁=ℤ, H₂=ℤ², H₃=ℤ. The Euler characteristic
+  alone does not recognize S⁴; simple connectivity is used in item 2.
+- Let Σ be the Poincaré homology sphere and X the result of surgery on
+  the circle {p}×S¹ in Σ×S¹, replacing S¹×D³ by D²×S². Then
+  π₁(X)=π₁(Σ), the perfect binary icosahedral group of order 120, so
+  H₁(X;ℤ)=0, and χ(X)=0−0+2=2 since χ(S¹×D³)=0 and χ(D²×S²)=2. By the
+  remark after item 2, X has the integral homology of S⁴, but it is not
+  homotopy equivalent to S⁴ because π₁(X)≠1. Item 3 needs simple
+  connectivity, not only H₁=0.
+
+*Needs:* §1.1's S⁴ model; §2.1's mapping-cone model for item 1;
+§3.8's classification and §4.2's characteristic-surface formula for
+item 4; AlgebraicTopology 6.3's fundamental class and vanishing above
+and in the top degree for noncompact manifolds, 6.4's Poincaré duality,
+8.3's Hurewicz theorems and 8.7's recognition corollary; GeometricTopology
+§1.4's connected-sum formulas for the Checks; Tau Ceti's universal
+coefficient splitting, Künneth sequence, degree-one Hurewicz isomorphism,
+orientation of simply connected manifolds and Euler characteristic of
+spaces of finite CW type (supplier contracts).
 
 ### Examples
 
@@ -1643,6 +1804,8 @@ AlgebraicKTheory A2 and GeneralAlgebraicKTheory §10.3, §10.5, §10.12a and
 §10.13 supply the K-theoretic vanishings of §3.4. The
 generic TOP, PL, normal-bundle and algebraic-surgery inputs are the gaps
 declared in the supplier contracts and named at their individual uses above.
+§3.10 adds AlgebraicTopology 6.3–6.4's duality and 8.3/8.7's Hurewicz and
+sphere recognition to §2.1, §3.8 and §4.2.
 
 ## Layer 4: Spinᶜ, Wu and torsion
 
@@ -2791,7 +2954,7 @@ geometry uses AffineMorseLefschetz A0/A5/A6 and ComplexKahlerGeometry K7;
 IndexTheory I7.5 supplies the analytic index. F4 identifies the torsion
 obstruction; the elementary polynomial and freeness results do not use it.
 
-## Layer 8: Presentation realization, nonrecognition and exotic four-space
+## Layer 8: Presentation realization, nonrecognition, exotic four-space and exotic four-spheres
 
 ### 8.1 Presentation realization and nonrecognition
 
@@ -2920,8 +3083,65 @@ in the common collar; transport it to the K3 collar and cap to obtain a
 smooth simply connected definite manifold of form 2(−E₈), contradicting F5.
 Give the actual cap, form and end comparisons. This is
 [Gompf, §1, Theorem 1.2](https://projecteuclid.org/journals/journal-of-differential-geometry/volume-18/issue-2/Three-exotic-mathbfR4s-and-other-anomalies/10.4310/jdg/1214437666.pdf).
-No conclusion about smooth S⁴
-recognition or the smooth four-dimensional Poincaré conjecture is requested.
+Smooth S⁴ recognition and the smooth four-dimensional Poincaré
+conjecture are §8.4's; this construction draws no conclusion about them.
+
+### 8.4 Exotic four-spheres and the smooth Poincaré conjecture
+
+Define `IsExoticFourSphere M` for a type M charted on
+`EuclideanSpace ℝ (Fin 4)` with `IsManifold (𝓡 4) ∞ M`: M is homeomorphic
+to the unit sphere S⁴ of ℝ⁵ and there is no diffeomorphism
+`M ≃ₘ⟮𝓡 4, 𝓡 4⟯ S⁴`, the target carrying Mathlib's standard smooth
+structure on the sphere. The homeomorphism supplies Hausdorffness,
+compactness, second countability and simple connectivity; the atlas is
+part of the data and the model has no boundary.
+
+The smooth four-dimensional Poincaré conjecture is Mathlib's
+`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 4`, for every
+Hausdorff type M: every smooth structure on M for which M is homotopy
+equivalent to S⁴ makes M diffeomorphic to S⁴ (Mathlib,
+`Geometry/Manifold/PoincareConjecture.lean`). Prove
+`exists_isExoticFourSphere_iff_not_nonemptyDiffeomorphSphere`: an exotic
+four-sphere exists exactly when this statement fails for some M. If M is
+exotic, its homeomorphism to S⁴ is a homotopy equivalence
+(`Homeomorph.toHomotopyEquiv`) and the conjecture fails for M with its
+given atlas. Conversely, a smooth M homotopy equivalent to S⁴ and not
+diffeomorphic to it is homeomorphic to S⁴ by §3.10's
+`nonempty_homeomorph_sphere_four`, hence exotic. This direction and the
+backward direction of the next equivalence use topological surgery, through
+§3.10; the forward directions do not.
+
+Prove `exists_isExoticFourSphere_iff_exists_eulerChar_eq_two`, the smooth
+recognition form: an exotic four-sphere exists exactly when some closed
+simply connected smooth four-manifold M with χ(M)=2 is not diffeomorphic
+to S⁴. Forward, an exotic M is compact and simply connected through its
+homeomorphism, has finite CW type by AlgebraicTopology 8.7's
+`compactManifoldFiniteCWType`, and `Homeomorph.eulerChar_eq` with
+`TauCeti.eulerChar_sphere` gives χ(M)=2. Backward, §3.10's
+`nonempty_homeomorph_sphere_four_of_eulerChar_eq_two` makes M homeomorphic
+to S⁴. Neither the existence nor the nonexistence of an exotic four-sphere
+is a target; the two equivalences relate the open statement to its
+standard reformulations without deciding it.
+
+**Checks.**
+
+- S⁴ with Mathlib's atlas is not exotic: the identity is a
+  diffeomorphism.
+- An exotic four-sphere is not an exotic ℝ⁴ in the sense of §8.3: it is
+  compact with H₄=ℤ, while ℝ⁴ is contractible and noncompact.
+- The fake example of §3.10, S¹×S³ # S²×S², is a closed smooth manifold
+  with χ=2 that is not diffeomorphic to S⁴ because π₁=ℤ; the simple
+  connectivity in the smooth recognition form excludes it.
+- In dimension seven the analogous definition has examples (Milnor's
+  spheres, the `proof_wanted` `exists_homeomorph_isEmpty_diffeomorph_sphere_seven`
+  of Mathlib's `Wanted/Geometry/Manifold/PoincareConjecture.lean`); the
+  definition here is the dimension-four instance of the same pattern.
+
+*Needs:* §3.10's topological Poincaré conjecture and recognition;
+AlgebraicTopology 8.7's finite CW type of compact smooth manifolds;
+Mathlib's `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere`, the
+smooth structure on `Metric.sphere` and `Diffeomorph`; Tau Ceti's
+`TauCeti.eulerChar_sphere` and `Homeomorph.eulerChar_eq`.
 
 ### Examples
 
@@ -2937,7 +3157,8 @@ F1 supplies handle forms; F3 supplies TOP classification, caps and
 Casson-handle controls; F4 supplies the characteristic-link KS comparison;
 F5 supplies Donaldson's obstruction; F7 supplies the marked K3 form.
 The nonrecognition statement additionally uses the finite-presentation
-undecidability proof described in §8.1.
+undecidability proof described in §8.1. §8.4 uses only F3's §3.10 and
+AlgebraicTopology 8.7's finite CW type of compact smooth manifolds.
 
 ## Downstream consumers
 
@@ -2948,6 +3169,16 @@ Freedman's slice theorem imports §3.6's `annulusTheorem_four` and
 carriers and consumes nothing from here. Elliptic and exotic
 four-manifold comparisons retain their actual orientations and marked
 intersection forms for subsequent geometric applications.
+
+A roadmap that builds a closed simply connected four-manifold as a union
+of two pieces and wants to identify it with S⁴ consumes §3.10's
+`nonempty_homeomorph_sphere_four_of_eulerChar_eq_two` (and, for smooth
+pieces, §8.4's smooth recognition form). It supplies π₁=1 by the van
+Kampen theorem for gluing along collared boundary pieces, the
+GraphsOfSpaces roadmap §6.2, and χ=2 by
+inclusion–exclusion, Tau Ceti's `TauCeti.eulerChar_union_add_eulerChar_inter`
+for two open sets of finite CW type. This roadmap does not build that
+union form.
 
 
 
@@ -3022,6 +3253,20 @@ four-dimensional calculus Layer 5 uses, namely the energy identity, the
 first and second variations, the gauge-fixed operator and conformal
 invariance, is a target of Layer 5, since no earlier roadmap states it.
 
+The recognition of homotopy four-spheres is owned here, in §3.10, and not
+by AlgebraicTopology: its homology computation and homotopy conclusion
+consume AlgebraicTopology 6.3–6.4's duality and 8.7's
+`nonempty_homotopyEquiv_sphere_of_homologySphere` without adding to them,
+while the homeomorphism conclusion needs §3.8. The dimension-four case of
+Mathlib's `proof_wanted` `ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere`
+is §3.10's `nonempty_homeomorph_sphere_four`. The definition of an exotic
+four-sphere and its relation to Mathlib's smooth statement
+`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere` are §8.4's; neither
+the smooth four-dimensional Poincaré conjecture nor its negation is a
+target. The two-open van Kampen theorem is AlgebraicTopology §1.4's, and
+its form for gluing along collared boundary pieces is the GraphsOfSpaces
+roadmap's (§6.2), on which nothing in this roadmap depends.
+
 ## Exact supplier contracts
 
 From Mathlib, use `MvPolynomial`, its evaluation maps, `fderiv`, and
@@ -3079,12 +3324,41 @@ the total map is onto, and `ContinuousLinearMap.parameterProj_surjective_iff`;
 and `TauCeti.isMeagre_image_criticalPoints_of_isFredholm` in
 `TauCeti.Analysis.Fredholm.SardSmale`, the Sard–Smale theorem for a Fredholm
 map on an open subset of a separable Banach space that is `C^k` at each
-point with `k ≥ (dim ker)² + 1`. The roadmap suppliers are listed below.
+point with `k ≥ (dim ker)² + 1`.
+
+For §3.10 and §8.4, use from Tau Ceti: the classes `TauCeti.FiniteCWType` and
+`TauCeti.CWType`, with `TauCeti.FiniteCWType.toCWType` and
+`ContinuousMap.HomotopyEquiv.finiteCWType`; the Euler characteristic
+`TauCeti.eulerChar` of a space of finite CW type, the alternating cell count
+of any homotopy equivalent finite CW complex, with
+`TauCeti.eulerChar_eq_finsum_finrank_singularHomology` (alternating sum of
+Betti numbers over any division ring), `Homeomorph.eulerChar_eq`,
+`TauCeti.eulerChar_sphere` (χ=1+(−1)ⁿ for the unit sphere of an
+(n+1)-dimensional space), `TauCeti.eulerChar_complexProjectiveSpace`
+(χ(CPⁿ)=n+1), `TauCeti.eulerChar_prod` and
+`TauCeti.eulerChar_union_add_eulerChar_inter`, and
+`TauCeti.finite_singularHomology_of_finiteCWType` for finite generation of
+homology; `TopCat.singularUniversalCoefficientEquiv`, the split universal
+coefficient sequence Hⁿ⁺¹≅Ext(Hₙ,M)×Hom(Hₙ₊₁,M) over a hereditary ring;
+`TopCat.singularHomologyKunnethShortComplex_shortExact`, the Künneth short
+exact sequence; `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv`, the
+isomorphism π₁(X,x)ᵃᵇ≅H₁(X;ℤ) for path-connected X in `Type`;
+`TauCeti.HomologicalOrientation.ofSimplyConnectedSpace`, for M and its model
+space in one universe, and
+`TauCeti.HomologicalOrientation.fundamentalClassEquiv`, for both in `Type`;
+`TauCeti.singularHomologyIsoOfSimplyConnectedSpace`, Hₙ(M;N)≅N for a compact
+Hausdorff simply connected n-manifold M, n>0, and a module N, with M, its
+model space, N and its ring in one universe; and
+`TauCeti.simplyConnectedSpace_sphere_euclideanSpace`. From Mathlib use
+`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere`,
+`ContinuousMap.HomotopyEquiv.simplyConnectedSpace`,
+`ChartedSpace.secondCountable_of_sigmaCompact` and
+`Module.free_of_finite_type_torsion_free'`. The roadmap suppliers are listed below.
 
 | Supplier | Exact use and ownership here |
 | --- | --- |
 | GT Layers 1, 2, 4 and 5; its smoothing-and-triangulation comparison, item 3 | Handles, collars, gluing, connected sum with §1.4’s fundamental-group and Euler-characteristic formulas, and tubular neighbourhoods; locally flat embeddings and Brown's collaring, pinned as `TauCeti.brownBicollaring`; framed links, Seifert surfaces, Seifert matrices and the Conway-normalized Alexander polynomial; Dehn surgery; §2.2 generalized Schoenflies, §4.3 oriented linking and Seifert S-equivalence, §4.4 the Alexander module, Seifert presentation, Crowell comparison and perfect-commutator criterion, §4.3.1 finite Arf algebra and knot/proper-link refinements, §6.2.1 smooth and TOP slice vanishing, and §11.2 relative three-dimensional smoothing; the statement of the Kirby–Siebenmann obstruction. The remaining prerequisites are listed below. F3 owns the dimension-four disk-embedding, classification, annulus and slice theorems; no GeometricTopology layer consumes this roadmap. |
-| AT Stages 2–4, 6, 8 | Native chains/cochains, normalized sphere generators, orientation-local-system duality, ordinary obstruction/EM comparisons, 4.4's reduced suspension, 8.16's Hopf projection S³→S² and proper 8.5 plus its end API for the early opened cobordism and product theorem. F1/F2 own the actual handle/link/intersection computations, the Hopf invariant and the Whitehead products. |
+| AT Stages 2–4, 6, 8 | Native chains/cochains, normalized sphere generators, orientation-local-system duality (6.4's `poincareDuality_of_isFundamentalClass`; 6.3's vanishing above the dimension and in the top degree for connected noncompact manifolds), 8.3's Hurewicz theorems, 8.7's `nonempty_homotopyEquiv_sphere_of_homologySphere` and `compactManifoldFiniteCWType` for §3.10 and §8.4, ordinary obstruction/EM comparisons, 4.4's reduced suspension, 8.16's Hopf projection S³→S² and proper 8.5 plus its end API for the early opened cobordism and product theorem. F1/F2 own the actual handle/link/intersection computations, the Hopf invariant and the Whitehead products. |
 | IntegralLattices | Native integral symmetric lattices, inertia, parity, characteristic vectors and indefinite/unimodular classification. F3/F5/F7 prove manifold realizations/restrictions. |
 | CKG K7, TopK T1/T6 and G4.0b | One native projective/Grassmannian carrier, its smooth model comparison and tautological bundles; CKG K7.2 (§7.3)'s normalized projective cup ring and transported cellular generators; TopK T1.5's Stiefel connectivity for §4.3's finite-to-stable comparison. F6/F7 own blowup, hypersurface and elliptic constructions on them. |
 | AffineMorseLefschetz A4.0 and A0/A5/A6; GroebnerGeometry G1 | A4.0's generic noncompact boundary/BM/support duality precedes the early proper cobordism; single projective zero-locus carrier, weak hyperplane theorem and finite Veronese comparison; single elimination/saturation engine. F6/F7 own cubic/quartic discriminant and elliptic-example comparisons. |
@@ -3294,14 +3568,17 @@ Appl. Math. 18 (1965); Serre, *Trees*, Springer (1980); Moise, *Geometric
 Topology in Dimensions 2 and 3*, GTM 47 (1977); Munkres, *Obstructions to the
 smoothing of piecewise-differentiable homeomorphisms*, Ann. of Math. 72
 (1960); Whitehead, *Manifolds with transverse fields in Euclidean space*,
-Ann. of Math. 73 (1961); Dold–Whitney, *Classification of oriented sphere
+Ann. of Math. 73 (1961); Freedman–Quinn, Corollary 7.1B, which is
+Corollary 7.2.1, printed p. 106, in the 2013 reformat, for the
+four-dimensional topological Poincaré conjecture; Dold–Whitney, *Classification of oriented sphere
 bundles over a 4-complex*, Ann. of Math. 69 (1959), 667–677; Hanner, *Some
 theorems on absolute neighborhood retracts*, Ark. Mat. 1 (1951); and Gompf,
 *Three exotic ℝ⁴'s and other anomalies*, J. Differential Geom. 18 (1983).
 
 Additional locators above use George Torres, *Four Manifold Topology*,
 notes on Bob Gompf's course, 2018 (revised 2019), §1.1 and §3.6;
-Allen Hatcher, *Algebraic Topology*, 2002, Theorem 3.43, Example 4.52,
+Allen Hatcher, *Algebraic Topology*, 2002, Theorem 3.2, Theorem 3.26(c), Proposition 3.29,
+Theorem 3.30, Theorem 3.43, Theorem 4.32, Corollary 4.33, Theorem 4.37, Example 4.52,
 §4.B and Proposition 4C.3; Dietmar Salamon, *Spin Geometry and
 Seiberg–Witten Invariants*, August 1999, §5.2, Theorem 5.8;
 Mark Hamilton, *On symplectic 4-manifolds and contact 5-manifolds*,
