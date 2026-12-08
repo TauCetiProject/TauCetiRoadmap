@@ -3,7 +3,10 @@ import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Topology
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Rescale
 import TauCeti.Geometry.Manifold.Riemannian.Pullback.Topology
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Metric
-import TauCetiRoadmap.RicciFlow.Suggested
+import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
+import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
+import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar
+import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional
 
 /-!
 # Singular Ricci flows in dimension three: target signatures
@@ -11,9 +14,11 @@ import TauCetiRoadmap.RicciFlow.Suggested
 These signatures are suggested forms, not an exhaustive checklist. `README.md` is the definitive
 specification; discharging these statements finishes neither a layer nor the roadmap.
 
-The carriers are RicciFlow's: smooth metrics `TauCetiRoadmap.RicciFlow.SmoothMetric` on a closed
-manifold, their sectional curvature `TauCetiRoadmap.RicciFlow.metricSectional` and the Ricci flow
-predicate `TauCetiRoadmap.RicciFlow.IsRicciFlowOn`, with Tau Ceti's chart `C^∞` topology on
+The carriers restate the RicciFlow roadmap's definitions in this namespace, over Tau Ceti's
+curvature API: smooth metrics `SmoothMetric` on a closed manifold, their Ricci tensor
+`metricRicci`, scalar curvature `metricScalar` and sectional curvature `metricSectional`, the
+smooth metric-family predicate `IsSmoothMetricFamilyOn` and the Ricci flow predicate
+`IsRicciFlowOn`, with Tau Ceti's chart `C^∞` topology on
 metrics (`Bundle.ContMDiffRiemannianMetric.chartCInftyTopology`), constant rescaling
 (`Bundle.ContMDiffRiemannianMetric.rescaleHomeomorph`) and pullback along diffeomorphisms
 (`Diffeomorph.pullbackMetricHomeomorph`).
@@ -37,9 +42,11 @@ of the slices; neither the Lie derivative of a metric on a distribution nor the 
 structure of the level sets of a submersion exists in Mathlib or Tau Ceti. This covers the
 definition of singular Ricci flows, Kleiner and Lott's existence theorem, Bamler and Kleiner's
 uniqueness and stability theorems, continuous families and the long-time structure theorems of
-README §7.3. The classification of `κ`-solutions and the Bryant soliton (README Layer 2) need
-complete noncompact ancient flows, noncollapsing at all scales and the Hessian of a function,
-which are not at the pins either. Ricci flow with surgery (README §7.2) is Poincare3D's carrier.
+README §7.3. The classification of `κ`-solutions and the Bryant soliton (README Layer 2): the
+Riemannian Hessian (`TauCeti.Manifold.hessian`), the Riemannian volume (`TauCeti.riemannianVolume`)
+and distance (`Manifold.riemannianEDist`) are at the pins, and `IsRicciFlowOn` accepts any time
+set, but the Bryant soliton itself and pointed smooth convergence of flows (needed for case 4 of
+the classification and for the compactness theorem) are not. Ricci flow with surgery (README §7.2) is Poincare3D's carrier.
 -/
 
 open Bundle Set Filter Topology
@@ -47,7 +54,59 @@ open scoped Manifold ContDiff ENNReal
 
 namespace TauCetiRoadmap.SingularRicciFlows
 
-open TauCetiRoadmap.RicciFlow
+open scoped TauCeti.MetricCInfty
+
+section Metrics
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace H M]
+  [IsManifold I ∞ M]
+
+/-- A smooth Riemannian metric on `M`: Mathlib's `ContMDiffRiemannianMetric` of order `∞` on the
+tangent bundle (the RicciFlow roadmap's `SmoothMetric`). -/
+abbrev SmoothMetric (I : ModelWithCorners ℝ E H) (M : Type*)
+    [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [IsManifold I ∞ M] :=
+  ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)
+
+/-- The Ricci tensor of the Levi-Civita connection of `g` at `x`, with the metric instance
+installed locally: `Ric(u,v) = trace (w ↦ R(w,u)v)`, positive on the round sphere. -/
+noncomputable def metricRicci (g : SmoothMetric I M) (x : M) :
+    TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
+  letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+  (CovariantDerivative.leviCivitaConnection I M).ricciTensor x
+
+/-- The scalar curvature of `g` at `x`: the `g`-trace of `metricRicci g x`. -/
+noncomputable def metricScalar (g : SmoothMetric I M) (x : M) : ℝ :=
+  letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+  (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x
+
+/-- The sectional curvature of `g` at `x` on the plane spanned by `u` and `v`:
+`⟪R(u,v)v, u⟫ / det Gram(u,v)`, a junk value on linearly dependent pairs. -/
+noncomputable def metricSectional (g : SmoothMetric I M) (x : M)
+    (u v : TangentSpace I x) : ℝ :=
+  letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+  (CovariantDerivative.leviCivitaConnection I M).sectionalCurvature
+    (CovariantDerivative.isMetricCompatible_leviCivitaConnection I) x u v
+
+/-- A family of smooth metrics is smooth on the time set `s` when the coefficient map
+`(t, x) ↦ g_t(x)` is a smooth section over `s × M` of the bilinear-form bundle. -/
+def IsSmoothMetricFamilyOn (g : ℝ → SmoothMetric I M) (s : Set ℝ) : Prop :=
+  ContMDiffOn (𝓘(ℝ, ℝ).prod I)
+    (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
+    (fun tx : ℝ × M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
+      (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
+      tx.2 ((g tx.1).inner tx.2)) (s ×ˢ univ)
+
+/-- The unnormalized Ricci flow `∂_t g = −2 Ric(g)` on the time set `s`: a smooth metric family
+whose coefficients `g_t(x)(v,w)` have, within `s`, time derivative `−2 Ric(g_t)_x(v,w)`. -/
+def IsRicciFlowOn (g : ℝ → SmoothMetric I M) (s : Set ℝ) : Prop :=
+  IsSmoothMetricFamilyOn g s ∧ ∀ t ∈ s, ∀ x (v w : TangentSpace I x),
+    HasDerivWithinAt (fun τ => (g τ).inner x v w)
+      (-2 * metricRicci (g t) x v w) s t
+
+end Metrics
 
 section ClosedFlows
 
@@ -84,7 +143,6 @@ theorem ricciFlow_tendsto_hyperbolic [CompactSpace M] (hn : 3 ≤ Module.finrank
         g₀.inner x v v ≤ (1 + ε) * gbar.inner x v v) →
       ∃ g : ℝ → SmoothMetric I M, g 0 = g₀ ∧ IsRicciFlowOn g (Ici 0) ∧
         ∃ Φ : ℝ → (M ≃ₘ^∞⟮I, I⟯ M),
-          letI := ContMDiffRiemannianMetric.chartCInftyTopology (I := I) (M := M)
           Tendsto (fun t : ℝ ↦ Diffeomorph.pullbackMetricHomeomorph ⊤ (Φ t)
               (ContMDiffRiemannianMetric.rescaleHomeomorph ⊤
                 (c := (2 * ((Module.finrank ℝ E : ℝ) - 1) * max t 1)⁻¹)
