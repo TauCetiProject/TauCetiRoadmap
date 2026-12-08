@@ -13,7 +13,8 @@ of which `mᵢ` equal `i`. That in an integral domain with `n! ≠ 0` the power 
 determine a tuple up to order is supplied as proved API. The roadmap proves that the
 alternating polynomials are `Δ` times a unique symmetric polynomial when `2` is a non-zero-divisor,
 where `Δ = ∏_{i<j}(xⱼ − xᵢ)`, that the invariants of the alternating group are `g + hΔ` with unique
-symmetric `g, h` when `2` is invertible, and the discriminant formulas for two and three variables.
+symmetric `g, h` when `2` is invertible; the formulas for `Δ²` in two and three variables are
+Checks.
 
 The second half is invariant theory. For a finite group `G` acting faithfully and linearly on a
 finite-dimensional vector space `V` over a field `K` in which `|G|` is invertible, it proves the
@@ -318,12 +319,10 @@ Mathlib's Newton identities, and [SymmetricFunctions] 1.4 with [SchurWeyl] 7.5 f
 **Definition** (`IsAlternating`): `f` is alternating if `rename π f = sign(π) f` for every
 permutation `π` of the variables.
 
-`isAlternating_alternant` is proved API in `Suggested.lean`: every alternant `det(x_i^{αⱼ})` is
-alternating, by `TauCeti.rename_alternant`.
-
 Target in prose (a step of the route of 3.2): if `2` is a non-zero-divisor of `R`, then `xᵢ − xⱼ`
 divides every alternating polynomial for `i ≠ j`; a polynomial that changes sign under the one
-transposition `(i j)` suffices (Prasolov, proof of Theorem 3.1.2, p. 81).
+transposition `(i j)` suffices (Prasolov, proof of Theorem 3.1.2, p. 81, where `2` is invertible:
+the proof substitutes `x₁ = u + v`, `x₂ = u − v`).
 
 Corollaries in prose: alternating polynomials form a module over the symmetric polynomials, the
 product of two alternating polynomials is symmetric, and `Δ²` is symmetric.
@@ -333,6 +332,8 @@ product of two alternating polynomials is symmetric, and `Δ²` is symmetric.
 Dividing `f` by the monic polynomial `xᵢ − xⱼ` in the variable `xᵢ` leaves the remainder `φ f`.
 
 **Checks.**
+- Every alternant `det(x_i^{αⱼ})` is alternating, over every commutative ring: one rewrite by
+  `TauCeti.rename_alternant`.
 - `Δ = ∏_{i<j}(xⱼ − xᵢ)` is alternating for `n = 1, 2, 3, 4`.
 - `x₀ − x₁` is alternating in two variables, and `x₀ + x₁` is not over `ℚ`.
 - Every polynomial is alternating in one variable.
@@ -348,7 +349,8 @@ Dividing `f` by the monic polynomial `xᵢ − xⱼ` in the variable `xᵢ` leav
 
 - **Alternating means `Δ` times symmetric** (`IsAlternating.existsUnique_eq_alternant_mul`): if `2`
   is a non-zero-divisor of `R`, every alternating `f` in `n` variables is `Δ g` for exactly one `g`,
-  and `g` is symmetric (Prasolov, Theorem 3.1.2, p. 81, for the existence of a symmetric `g`; the
+  and `g` is symmetric; the uniqueness is among all polynomials, symmetric or not (Prasolov,
+  Theorem 3.1.2, p. 81, where `2` is invertible, for the existence of a symmetric `g`; the
   uniqueness of `g` is not in the source and is the regularity of `Δ` below).
 
 Target in prose (a step of the route): `Δ` is a non-zero-divisor of `R[x₁, …, xₙ]`, over every
@@ -396,22 +398,15 @@ Uniqueness: `g + hΔ = 0` with `g, h` symmetric gives `g − hΔ = 0` after appl
 
 *Needs:* Mathlib `MvPolynomial.esymm`; Tau Ceti `TauCeti.alternant_fin_val_eq_vandermonde`.
 
-The two identities of this subsection are proved in `Suggested.lean`; they are API of the
-Vandermonde polynomial and not targets.
-
-- **Two variables** (`sq_alternant_fin_two`): `Δ² = e₁² − 4e₂` (Lang, Exercise IV.12(a), p. 215).
-- **Three variables** (`sq_alternant_fin_three`):
-  `Δ² = e₁²e₂² − 4e₂³ − 4e₁³e₃ + 18e₁e₂e₃ − 27e₃²` (Lang, p. 194, and Exercise IV.12(b), p. 215,
-  with `a₀ = 1`, `a₁ = −e₁`, `a₂ = e₂`, `a₃ = −e₃`).
-
-These are `disc(e₁, e₂)` and `disc(e₁, e₂, e₃)` in the relation `Δ² = disc(e₁, …, eₙ)` of
-[GroebnerGeometry] 5.6.
-
-*Proof.* Expand `Δ` by `TauCeti.alternant_fin_val_eq_vandermonde` and the `eᵢ` in the
-variables; both sides are explicit polynomials and `ring` closes the goal.
+The two identities of this subsection are Checks of `Δ` and of 3.2, not targets and without Lean
+names: by `TauCeti.alternant_fin_val_eq_vandermonde` and the expansion of the `eᵢ` in the
+variables, both sides of each are explicit polynomials, equal by `ring`. They are `disc(e₁, e₂)`
+and `disc(e₁, e₂, e₃)` in the relation `Δ² = disc(e₁, …, eₙ)` of [GroebnerGeometry] 5.6.
 
 **Checks.**
-- Both identities hold as polynomial identities over `ℤ`, so over every commutative ring.
+- Two variables: `Δ² = e₁² − 4e₂` over every commutative ring (Lang, Exercise IV.12(a), p. 215).
+- Three variables: `Δ² = e₁²e₂² − 4e₂³ − 4e₁³e₃ + 18e₁e₂e₃ − 27e₃²` over every commutative ring
+  (Lang, p. 194, and Exercise IV.12(b), p. 215, with `a₀ = 1`, `a₁ = −e₁`, `a₂ = e₂`, `a₃ = −e₃`).
 - At `(x₀, x₁, x₂) = (0, 1, 2)`: `Δ = 2`, `Δ² = 4`, `e = (3, 2, 0)` and the right side is
   `9 · 4 − 4 · 8 = 4`.
 - Negative control: with `+27e₃²` the three-variable identity fails.
@@ -970,7 +965,7 @@ hypotheses stated here, every owned definition has the API its Checks name, and 
 Owned here: `hsymmAlgHom`, `psumAlgHom` with their proved generation statements, the independence
 statements of Layer 1 and the proved determination of tuples by power sums; Waring's formula with
 its coefficients `waringCoeff` (Layer 2); `IsAlternating`, divisibility by `Δ`, the module form of
-the invariants of `Aₙ` and the proved discriminants of two and three variables (Layer 3); the rank
+the invariants of `Aₙ` (Layer 3); the rank
 `∏ dᵢ` over a homogeneous system of parameters, the product of the degrees over every field, the
 comparison of degrees with a subgroup, the Jacobian of generating invariants over every field with
 the vanishing of derivations away from the inertia, and the nonmodular converse of the
@@ -1002,7 +997,7 @@ reciprocity and the invariant algebras of degrees `2, 3, 4` (Layer 5).
   [ClassicalArithmeticCompletion] 6.9, the special case of 1.3 for fields of characteristic `0`.
 - The invariants of the alternating group over a field of characteristic different from `2`, as
   the algebra on `e₁, …, eₙ, Δ` with the relation `Δ² = disc(e₁, …, eₙ)`, are [GroebnerGeometry]
-  5.6, the special case of 3.3 for fields; 3.4 gives `disc` for `n = 2, 3`.
+  5.6, the special case of 3.3 for fields; the Checks of 3.4 give `disc` for `n = 2, 3`.
 - Polynomials antisymmetric under the Weyl group of a Levi subgroup, a product of symmetric
   groups, and their division by the product of the Vandermonde polynomials of the blocks, with a
   quantitative form, are 8.14c of the roadmap
@@ -1013,14 +1008,24 @@ reciprocity and the invariant algebras of degrees `2, 3, 4` (Layer 5).
   of parameters, with the regular sequence, is [ReflectionInvariantTheory] 1.2; 4.1 consumes it
   and owns the algebraic independence and the rank `∏ dᵢ`.
 - Systems of basic invariants and their API (algebraic independence, `dᵢ ≥ 1`, `n = dim V`,
-  Hilbert series, uniqueness of the degree multiset) are [ReflectionInvariantTheory] 2.1. Its 2.2
-  and 2.4 state the Jacobian factorization with `∑ (dᵢ − 1) = N` and the converse of the
-  Shephard–Todd theorem over algebraically closed fields of characteristic `0`, and its 3.6 the
-  identities `∏ dᵢ = |G|` and `∑ dᵢ = n + N` over fields of characteristic `0` for faithful groups
-  generated by pseudoreflections. These are special cases of 4.2–4.5 here, in two ways: 4.4 and
-  4.5 assume `|G|` invertible in place of characteristic `0`, 4.2 and 4.3 no condition on the
-  field; and 4.2 and 4.5 assume basic invariants only, not generation by pseudoreflections, which
-  for `|G|` invertible is the conclusion of 4.4, and on which the route of 4.2 does not rest.
+  Hilbert series, uniqueness of the degree multiset) are [ReflectionInvariantTheory] 2.1.
+- [ReflectionInvariantTheory] 2.2 states, for basic invariants of a faithful action over an
+  algebraically closed field of characteristic `0`, the Jacobian factorization and
+  `∑ (dᵢ − 1) = N`. Both are the special case of 4.5 for such fields: 4.5 has the same
+  hypotheses with `|G|` invertible in place of the condition on the field, the factorization as a
+  target in prose and the sum with a Lean name.
+- [ReflectionInvariantTheory] 2.4 states the converse of the Shephard–Todd theorem over an
+  algebraically closed field of characteristic `0`, for a faithful action whose invariants are a
+  polynomial algebra on any generators, homogeneous or not, and the form for an action that is
+  not faithful. Neither 2.4 nor 4.4 contains the other: 4.4 has `|G|` invertible in place of the
+  condition on the field, for homogeneous generators (basic invariants) of a faithful action; the
+  forms for inhomogeneous generators and for actions that are not faithful remain there.
+- [ReflectionInvariantTheory] 3.6 states `∏ dᵢ = |G|` and `∑ dᵢ = n + N` over a field of
+  characteristic `0` for a faithful group generated by pseudoreflections, and that the
+  coinvariant algebra is the regular representation. The two identities are special cases of 4.2
+  (every field) and of 4.5 (`|G|` invertible), which assume basic invariants and not generation
+  by pseudoreflections; for `|G|` invertible generation is the conclusion of 4.4, and the route of
+  4.2 does not rest on it. The statement on the regular representation remains there.
 - The Hilbert series `∏ (1 + t + ⋯ + t^(dᵢ − 1))` of the coinvariant algebra of a group generated
   by pseudoreflections in characteristic `0` is [ReflectionInvariantTheory] 3.5. For `θ` a system
   of basic invariants it is the Hilbert series of `Sym W/(θ)` that the route of 4.1 computes over

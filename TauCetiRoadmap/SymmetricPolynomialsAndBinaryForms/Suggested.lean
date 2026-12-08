@@ -39,16 +39,14 @@ parameters `algebraicIndependent_and_finrank_adjoin_eq_prod`, the two Jacobian s
 algebras of the binary quadratic and cubic (`formInvariants_two_two`,
 `formInvariants_two_three`).
 
-Six statements are proved here; they are API and not targets: the generation of the symmetric
+Three statements are proved here; they are API and not targets: the generation of the symmetric
 polynomials by the complete homogeneous polynomials `hsymmAlgHom_surjective` (the relations
 between the `eᵢ` and the `hᵢ`, Tau Ceti's `TauCeti.sum_range_hsymm_mul_neg_one_pow_mul_esymm`,
 then Mathlib's fundamental theorem) and by the power sums `psumAlgHom_surjective` (Tau Ceti's
-`Multiset.esymm_mem_of_sum_map_pow_mem`, then the fundamental theorem), the determination of a
-tuple by its power sums `exists_perm_of_sum_pow_eq` (Newton's identities for a multiset, Tau Ceti's
-`Multiset.mul_esymm_eq_sum`, then the roots of `∏ (X - aᵢ)` and Tau Ceti's
-`Function.exists_perm_of_map_univ_eq`), `isAlternating_alternant` (one rewrite by Tau Ceti's
-`TauCeti.rename_alternant`) and the discriminants in two and three variables
-`sq_alternant_fin_two` and `sq_alternant_fin_three` (an expansion closed by `ring`).
+`Multiset.esymm_mem_of_sum_map_pow_mem`, then the fundamental theorem) and the determination of
+a tuple by its power sums `exists_perm_of_sum_pow_eq` (Newton's identities for a multiset, Tau
+Ceti's `Multiset.mul_esymm_eq_sum`, then the roots of `∏ (X - aᵢ)` and Tau Ceti's
+`Function.exists_perm_of_map_univ_eq`).
 
 The README's other targets are stated there in prose:
 * the isomorphism `R[Y₁, …, Yₙ] ≃ R[x]^{S_σ}` onto the complete homogeneous polynomials and the
@@ -395,19 +393,17 @@ of `π`. -/
 def IsAlternating (f : MvPolynomial σ R) : Prop :=
   ∀ π : Equiv.Perm σ, rename π f = ((Equiv.Perm.sign π : ℤˣ) : ℤ) • f
 
-variable (R) in
-/-- Alternants are alternating (3.1): proved API of `IsAlternating`. -/
-theorem isAlternating_alternant (α : σ → ℕ) : IsAlternating (TauCeti.alternant σ R α) :=
-  fun π ↦ by rw [TauCeti.rename_alternant, Units.smul_def]
-
 /-- **Alternating polynomials are divisible by the Vandermonde polynomial** (3.2): if `2` is a
 non-zero-divisor of `R`, every alternating `f` is `Δ g` for exactly one `g`, and `g` is symmetric,
-where `Δ = ∏_{i<j} (xⱼ - xᵢ)`. Prasolov, Theorem 3.1.2, p. 81, for the existence of a symmetric
-`g`; the uniqueness is the regularity of `Δ`. -/
+where `Δ = ∏_{i<j} (xⱼ - xᵢ)`. The uniqueness is among all polynomials `g'` with `f = Δ g'`,
+symmetric or not. Prasolov, Theorem 3.1.2, p. 81, where `2` is invertible, for the existence of a
+symmetric `g`; the uniqueness is the regularity of `Δ`. -/
 theorem IsAlternating.existsUnique_eq_alternant_mul {n : ℕ} (h2 : IsRegular (2 : R))
     {f : MvPolynomial (Fin n) R} (hf : IsAlternating f) :
-    ∃! g : MvPolynomial (Fin n) R,
-      g.IsSymmetric ∧ f = (TauCeti.alternant (Fin n) R fun j ↦ (j : ℕ)) * g := by
+    ∃ g : MvPolynomial (Fin n) R,
+      g.IsSymmetric ∧ f = (TauCeti.alternant (Fin n) R fun j ↦ (j : ℕ)) * g ∧
+        ∀ g' : MvPolynomial (Fin n) R,
+          f = (TauCeti.alternant (Fin n) R fun j ↦ (j : ℕ)) * g' → g' = g := by
   sorry
 
 /-- **Invariants of the alternating group** (3.3): if `2` is invertible and `n ≥ 2`, every
@@ -420,50 +416,12 @@ theorem existsUnique_add_mul_alternant [Invertible (2 : R)] {n : ℕ} (hn : 2 �
         f = p.1 + p.2 * TauCeti.alternant (Fin n) R fun j ↦ (j : ℕ) := by
   sorry
 
-variable (R) in
-/-- The discriminant in two variables (3.4): `Δ² = e₁² - 4 e₂`; proved API. Lang,
-Exercise IV.12, p. 215. -/
-theorem sq_alternant_fin_two :
-    (TauCeti.alternant (Fin 2) R fun j ↦ (j : ℕ)) ^ 2 =
-      esymm (Fin 2) R 1 ^ 2 - 4 * esymm (Fin 2) R 2 := by
-  simp [TauCeti.alternant_fin_val_eq_vandermonde, esymm, Finset.powersetCard_one,
-    Fin.sum_univ_two, Fin.prod_univ_two,
-    show (Finset.univ : Finset (Fin 2)).powersetCard 2 = {Finset.univ} from by decide,
-    show Finset.Ioi (0 : Fin 2) = {1} from by decide,
-    show Finset.Ioi (1 : Fin 2) = ∅ from by decide]
-  ring
-
-variable (R) in
-/-- The discriminant in three variables (3.4):
-`Δ² = e₁² e₂² - 4 e₂³ - 4 e₁³ e₃ + 18 e₁ e₂ e₃ - 27 e₃²`; proved API. Lang, p. 194, and
-Exercise IV.12(b), p. 215. -/
-theorem sq_alternant_fin_three :
-    (TauCeti.alternant (Fin 3) R fun j ↦ (j : ℕ)) ^ 2 =
-      esymm (Fin 3) R 1 ^ 2 * esymm (Fin 3) R 2 ^ 2 - 4 * esymm (Fin 3) R 2 ^ 3 -
-        4 * esymm (Fin 3) R 1 ^ 3 * esymm (Fin 3) R 3 +
-        18 * esymm (Fin 3) R 1 * esymm (Fin 3) R 2 * esymm (Fin 3) R 3 -
-        27 * esymm (Fin 3) R 3 ^ 2 := by
-  have h1 : esymm (Fin 3) R 1 = X 0 + X 1 + X 2 := by
-    simp [esymm, Finset.powersetCard_one, Fin.sum_univ_three]
-  have h2 : esymm (Fin 3) R 2 = X 0 * X 1 + X 0 * X 2 + X 1 * X 2 := by
-    rw [esymm,
-      show (Finset.univ : Finset (Fin 3)).powersetCard 2 = {{0, 1}, {0, 2}, {1, 2}} from by decide,
-      Finset.sum_insert (by decide), Finset.sum_pair (by decide), Finset.prod_pair (by decide),
-      Finset.prod_pair (by decide), Finset.prod_pair (by decide), add_assoc]
-  have h3 : esymm (Fin 3) R 3 = X 0 * X 1 * X 2 := by
-    rw [esymm, show (Finset.univ : Finset (Fin 3)).powersetCard 3 = {Finset.univ} from by decide,
-      Finset.sum_singleton, Fin.prod_univ_three]
-  rw [h1, h2, h3, TauCeti.alternant_fin_val_eq_vandermonde, Fin.prod_univ_three,
-    show Finset.Ioi (0 : Fin 3) = {1, 2} from by decide,
-    show Finset.Ioi (1 : Fin 3) = {2} from by decide,
-    show Finset.Ioi (2 : Fin 3) = ∅ from by decide,
-    Finset.prod_pair (by decide), Finset.prod_singleton, Finset.prod_empty]
-  ring
-
--- Route tool of Layer 3 (Tau Ceti, `TauCeti/RingTheory/MvPolynomial/Symmetric/Alternant.lean`):
--- an alternant with distinct exponents is nonzero. The identification of the alternant of the
--- exponents `0, …, n - 1` with `∏_{i<j} (xⱼ - xᵢ)`, `TauCeti.alternant_fin_val_eq_vandermonde`,
--- is used in the two proofs above.
+-- Route tools of Layer 3 (Tau Ceti, `TauCeti/RingTheory/MvPolynomial/Symmetric/Alternant.lean`):
+-- the action of a permutation of the variables on an alternant, by which every alternant is
+-- alternating; the identification of the alternant of the exponents `0, …, n - 1` with
+-- `∏_{i<j} (xⱼ - xᵢ)`; an alternant with distinct exponents is nonzero.
+#check @TauCeti.rename_alternant
+#check @TauCeti.alternant_fin_val_eq_vandermonde
 #check @TauCeti.alternant_ne_zero_of_injective
 
 end Alternating
