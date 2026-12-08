@@ -50,6 +50,7 @@ body:
         - AlmostPeriodicityAndBohrSets
         - AmenableGroups
         - AmenableTracesOnCStarAlgebras
+        - AmitsurLevitzki
         - AnabelianGeometryAndNonabelianChabauty
         - AnalysisOnTheSierpinskiGasket
         - AnalyticCombinatoricsSingularityAnalysis
@@ -168,6 +169,7 @@ body:
         - ColemanIntegration
         - ColemanIntegrationPartII
         - ColemanPowerSeries
+        - CombinatorialDiscrepancy
         - CombinatorialHeegaardFloer
         - CombinatoricsOfWords
         - CommunicationComplexity
@@ -196,6 +198,7 @@ body:
         - ConesOfRankKAndMonotoneFlows
         - ConformalMappingPartII
         - CongruenceSpectralGap
+        - ConjugatePriorsAndPosteriorUpdates
         - ConstructiveFieldTheoryPhi4
         - ConsumerTheoryDuality
         - ContinuousTimeMarkovChains
@@ -240,6 +243,7 @@ body:
         - DiamondsAndVStacksPartII
         - DifferentialEntropyAndEntropyPower
         - DifferentialGeometry
+        - DiffusionODESamplerGuarantee
         - DiffusionReverseStepKLBound
         - DimerModelsAndLozengeTilings
         - DiophantineApproximationAndTranscendence
@@ -290,6 +294,7 @@ body:
         - Equipments
         - EquivalenceOfGaussianMeasuresAndInfillAsymptotics
         - EquivariantIntersectionTheory
+        - EquivariantLayersAndConvolutionalNetworks
         - ErdosProgressionPowers
         - EtaleCohomologyFoundations
         - EtaleDualityAndPerverseSheaves
@@ -302,6 +307,7 @@ body:
         - ExceptionalThetaCorrespondencesForG2
         - ExcursionOperatorsAndSpectralActionPartII
         - ExoticMonoidalStructuresAndAbstractAutomorphicity
+        - ExpanderCodes
         - ExpanderConstructions
         - ExpanderGraphs
         - ExplicitCharacterSumsAndSieves
@@ -340,6 +346,7 @@ body:
         - FoliationCStarAlgebras
         - Forcing
         - FormalConnectionsOpers
+        - FormalLagrangeInversion
         - FormalLaurentPuiseux
         - FourManifolds
         - FourierAnalyticAdditiveCombinatorics
@@ -397,6 +404,7 @@ body:
         - GraphColouring
         - GraphConnectivityAndFlows
         - GraphReconstruction
+        - GraphSearchStructure
         - GraphSpectra
         - GraphSymmetryAndCayleyGraphs
         - GraphicalModelsAndConditionalIndependence
@@ -415,6 +423,7 @@ body:
         - HabiroNahmSeries
         - HabiroNumberFields
         - HabiroRings
+        - HadamardProductsAndDFiniteSeries
         - HalfIntegralWeightModularForms
         - HamiltonJacobiAndConservationLaws
         - HamiltonianCycles
@@ -451,6 +460,8 @@ body:
         - HyperellipticCurves
         - Hyperfunctions
         - HypergeometricMotives
+        - HypergeometricTermsAndCreativeTelescoping
+        - HypergradientsAndBilevelOptimization
         - IgusaVarietiesAndTorsionConcentration
         - IgusaVarietiesAndTorsionConcentrationPartII
         - IharaZetaFunction
@@ -495,6 +506,7 @@ body:
         - KalmanFiltering
         - KatoEulerSystems
         - KernelsAndSpectralMethods
+        - KestenAmenabilityAndSpectralRadius
         - KestenStigumAndCriticalBranching
         - KhovanovHomology
         - KleinianGroups
@@ -522,6 +534,7 @@ body:
         - LieHighestWeightPartII
         - LineSystemsAndSwitching
         - LinearAlgebraMethodInCombinatorics
+        - LinearAutoencodersAndPCA
         - LinearFormsInLogarithms
         - LinearMultistepMethods
         - LinearQuadraticControl
@@ -556,6 +569,7 @@ body:
         - MappingClassGroupsAndCanonicalRepresentations
         - MarcinkiewiczSpaces
         - MarkovChainMixing
+        - MarkovChainMonteCarloGuarantees
         - MarkovChainsAndRenewal
         - MarkovDecisionProcesses
         - MarkovDiffusionOperators
@@ -581,8 +595,11 @@ body:
         - MeansMajorizationAndDiscreteInequalities
         - MetaplecticAutomorphicForms
         - MetaplecticAutomorphicFormsPartII
+        - MinimumCostFlowsAndWeightedBipartiteMatching
         - MixedAndNonconformingFiniteElements
         - MixedHodgeModulesAndIrregularHodgeTheory
+        - ModalLogicCompleteness
+        - ModelCategoryTheory
         - ModpRepresentationsOfGL2OverLocalFields
         - ModularCharactersAndBlocksPartII
         - ModularCurves
@@ -607,6 +624,7 @@ body:
         - MultiArmedBandits
         - MultilevelAndDomainDecompositionMethods
         - MultiquadraticPartII
+        - NBodyProblemAndCentralConfigurations
         - NashBlowups
         - NeronModelsAndSemistableAbelianVarieties
         - NeronModelsAndSemistableAbelianVarietiesPartII
@@ -675,6 +693,7 @@ body:
         - PaleyGraphsAndCharacterSums
         - ParabolicAndSpectralGalerkinMethods
         - ParametricApproximationAndModelReduction
+        - PartitionFunctionAsymptotics
         - PeckOrdersAndGaussianUnimodality
         - PerfectAndChordalGraphs
         - PerfectoidQuotients
@@ -745,10 +764,12 @@ body:
         - QuantumOptimization
         - QuasiMonteCarloSparseGridsAndTractability
         - QuasiRiemannHypothesis
+        - QuasirandomGraphs
         - QuasiregularMaps
         - QuaternionArithmetic
         - QuaternionicAnalysis
         - QuaternionicModularForms
+        - QueueingModels
         - QueueingNetworksAndReversibility
         - QuiverRepresentationsPartII
         - RamanujanGraphs
@@ -906,6 +927,7 @@ body:
         - SteinsMethodForNormalApproximation
         - StiefelPolarRetraction
         - StiffStabilityDAEsAndGeometricIntegration
+        - StirlingLahAndBellNumbers
         - StochasticApproximationAveraging
         - StochasticCalculus
         - StochasticOrders
@@ -919,6 +941,7 @@ body:
         - SubspaceTheorem
         - SuccessiveMinima
         - SurfaceGroupCharacterVarieties
+        - SymbolicMethodAndCombinatorialClasses
         - SymmetricChainDecompositions
         - SymmetricFunctions
         - SymmetricHyperbolicSystems
