@@ -246,28 +246,32 @@ theorem chainSpectralGap_pos {N : ℕ} (hN : 2 ≤ N) : 0 < chainSpectralGap N :
 theorem chainSpectralGap_four : chainSpectralGap 4 = 1 := by
   sorry
 
-/-- `README.md`, Layer 5, `5.2`: the mass constant vanishes at `d = 2`. -/
+/-- `README.md`, Layer 5, `5.2` (sanity check of the definitions):
+the mass constant vanishes at `d = 2`. -/
 theorem massConstantSq_two : massConstantSq 2 = 0 := by
   sorry
 
-/-- `README.md`, Layer 5, `5.2`: the mass constant vanishes at `d = 3`. -/
+/-- `README.md`, Layer 5, `5.2` (sanity check of the definitions):
+the mass constant vanishes at `d = 3`. -/
 theorem massConstantSq_three : massConstantSq 3 = 0 := by
   sorry
 
-/-- `README.md`, Layer 5, `5.2`: closed form at `d = 4`. -/
+/-- `README.md`, Layer 5, `5.2` (sanity check of the definitions): closed form at `d = 4`. -/
 theorem massConstantSq_four_eq : massConstantSq 4 = (94 - 42 * Real.sqrt 5) / 5 := by
   sorry
 
-/-- `README.md`, Layer 5, `5.2`: positivity for `4 ≤ d`. -/
+/-- `README.md`, Layer 5, `5.2` (sanity check of the definitions): positivity for `4 ≤ d`. -/
 theorem massConstantSq_pos {d : ℕ} (hd : 4 ≤ d) : 0 < massConstantSq d := by
   sorry
 
-/-- `README.md`, Layer 5, `5.2`: for `2 ≤ d`, zero exactly at `d = 2, 3`. -/
+/-- `README.md`, Layer 5, `5.2` (sanity check of the definitions):
+for `2 ≤ d`, zero exactly at `d = 2, 3`. -/
 theorem massConstantSq_eq_zero_iff {d : ℕ} (hd : 2 ≤ d) :
     massConstantSq d = 0 ↔ d = 2 ∨ d = 3 := by
   sorry
 
-/-- `README.md`, Layer 5, `5.3`: the unified lattice gap is positive. -/
+/-- `README.md`, Layer 5, `5.3` (sanity check of the definitions): the unified lattice gap is
+positive. -/
 theorem latticeUnifiedGap_pos {N d : ℕ} (hN : 2 ≤ N) (hd : 4 ≤ d) :
     0 < latticeUnifiedGap N d := by
   sorry
@@ -280,19 +284,20 @@ theorem latticeUnifiedGap_four_four :
 /-- The Mandelstam–Tamm / Cramér–Rao ratio `1 / C_N(d)²` of the maximal-current state. -/
 noncomputable def mandelstamTammRatio (d : ℕ) : ℝ := 1 / coherenceConstantSq d
 
-/-- `README.md`, Layer 5, `5.4`: attained at `d = 2`. -/
+/-- `README.md`, Layer 5, `5.4` (sanity check of the definitions): attained at `d = 2`. -/
 theorem mandelstamTammRatio_two : mandelstamTammRatio 2 = 1 := by
   sorry
 
-/-- `README.md`, Layer 5, `5.4`: attained at `d = 3`. -/
+/-- `README.md`, Layer 5, `5.4` (sanity check of the definitions): attained at `d = 3`. -/
 theorem mandelstamTammRatio_three : mandelstamTammRatio 3 = 1 := by
   sorry
 
-/-- `README.md`, Layer 5, `5.4`: missed for `4 ≤ d`. -/
+/-- `README.md`, Layer 5, `5.4` (sanity check of the definitions): missed for `4 ≤ d`. -/
 theorem mandelstamTammRatio_lt_one {d : ℕ} (hd : 4 ≤ d) : mandelstamTammRatio d < 1 := by
   sorry
 
-/-- `README.md`, Layer 5, `5.4`: the deficit is the mass constant over `C_N(d)²`. -/
+/-- `README.md`, Layer 5, `5.4` (sanity check of the definitions): the deficit is the mass constant
+over `C_N(d)²`. -/
 theorem one_sub_mandelstamTammRatio {d : ℕ} (hC : coherenceConstantSq d ≠ 0) :
     1 - mandelstamTammRatio d = massConstantSq d / coherenceConstantSq d := by
   sorry
@@ -327,7 +332,8 @@ theorem abs_le_abs_of_staggeredPathHamiltonian_mulVec {t m E : ℝ} {N : ℕ} {v
     (hv : v ≠ 0) (hE : staggeredPathHamiltonian t m N *ᵥ v = E • v) : |m| ≤ |E| := by
   sorry
 
-/-- `README.md`, Layer 6, `6.3`: for odd `N` the bound is attained, so the gap is `2 |m|`. -/
+/-- `README.md`, Layer 6, `6.3`: for odd `N` the bound is attained (by the eigenvalue `m`;
+`-m` is not an eigenvalue when `t ≠ 0`). -/
 theorem exists_staggeredPathHamiltonian_mulVec_abs_eq {N : ℕ} (hN : Odd N) (t m : ℝ) :
     ∃ (E : ℝ) (v : Fin N → ℝ), v ≠ 0 ∧ staggeredPathHamiltonian t m N *ᵥ v = E • v ∧
       |E| = |m| := by

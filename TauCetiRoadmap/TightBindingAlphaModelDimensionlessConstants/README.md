@@ -1,6 +1,6 @@
 # Roadmap: Dimensionless invariant constants on the tight-binding alpha discrete lattice model
 
-**Summary.** This roadmap plans the formalization of five connected layers for finite open tight-binding chains on a discrete lattice: (1) the open-chain hopping Hamiltonian `H = -t · A(P_N)` and position observable `X` on `ℓ²(Fin N)`, its standing-wave sine eigenvectors, and the fundamental transport mode `modeOneState` (`pathSinVec N 1` normalized) whose position variance `variance X ψ` ties to the dimensionless ratio `C_N(d)` (connecting to `adjSpectrum_pathGraph` in `GraphSpectra` §2.6); (2) the maximal group velocity `maxCurrent = |a * t| * λ₁(P_N)`, lattice-spacing cancellation in `tauStep`, and the step-time energy-scale convention; (3) the closed-form dimensionless constant `C_N(d)` (`coherenceConstantSq 4 = (99 - 42√5) / 5 > 1`), its saturation iff `d ∈ {2, 3}`, strict monotonicity on `{d | 3 ≤ d}`, `1 < coherenceConstantSq d < π² / 3 - 2` for `d ≥ 4`, and its asymptotic limit `Tendsto coherenceConstant atTop (𝓝 √(π² / 3 - 2))`; and (4) as a linear-algebra prerequisite for correlation decay on the discrete lattice, exponential decay of connected correlations for real symmetric transfer matrices whose leading eigenvalue `μ_{i₀}` is separated from `[0, λ₁]`; and (5) the dimensionless spectral gap of the open chain `chainSpectralGap N = 2 cos(π/(N+1)) - 2 cos(2π/(N+1))` (in units of `|t|`, equal to `1` at `N = 4`), the dimensionless mass constant `massConstantSq d = coherenceConstantSq d - 1` (zero exactly at `d = 2, 3`, positive for `d ≥ 4`), the unified lattice gap `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d) > 0`, and the Mandelstam–Tamm / Cramér–Rao ratio `1 / C_N(d)²`, attained exactly at `d = 2, 3`.
+**Summary.** This roadmap plans the formalization of six connected layers for finite open tight-binding chains on a discrete lattice: (1) the open-chain hopping Hamiltonian `H = -t · A(P_N)` and position observable `X` on `ℓ²(Fin N)`, its standing-wave sine eigenvectors, and the fundamental transport mode `modeOneState` (`pathSinVec N 1` normalized) whose position variance `variance X ψ` ties to the dimensionless ratio `C_N(d)` (connecting to `adjSpectrum_pathGraph` in `GraphSpectra` §2.6); (2) the maximal group velocity `maxCurrent = |a * t| * λ₁(P_N)`, lattice-spacing cancellation in `tauStep`, and the step-time energy-scale convention; (3) the closed-form dimensionless constant `C_N(d)` (`coherenceConstantSq 4 = (99 - 42√5) / 5 > 1`), its saturation iff `d ∈ {2, 3}`, strict monotonicity on `{d | 3 ≤ d}`, `1 < coherenceConstantSq d < π² / 3 - 2` for `d ≥ 4`, and its asymptotic limit `Tendsto coherenceConstant atTop (𝓝 √(π² / 3 - 2))`; and (4) as a linear-algebra prerequisite for correlation decay on the discrete lattice, exponential decay of connected correlations for real symmetric transfer matrices whose leading eigenvalue `μ_{i₀}` is separated from `[0, λ₁]`; (5) the dimensionless spectral gap of the open chain `chainSpectralGap N = 2 cos(π/(N+1)) - 2 cos(2π/(N+1))` (in units of `|t|`, equal to `1` at `N = 4`), the dimensionless mass constant `massConstantSq d = coherenceConstantSq d - 1` (zero exactly at `d = 2, 3`, positive for `d ≥ 4`), the unified lattice gap `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d) > 0`, and the Mandelstam–Tamm / Cramér–Rao ratio `1 / C_N(d)²`, attained exactly at `d = 2, 3`; and (6) the staggered-mass chain `m S − t A(P_N)`, whose eigenvalues satisfy `|m| ≤ |E|`, with equality attained for odd `N`.
 
 ## Conventions
 
@@ -103,7 +103,7 @@ With `mandelstamTammRatio d = 1 / coherenceConstantSq d`, the ratio `⟨J⟩² /
 
 ## Layer 6: Staggered mass and the Dirac gap
 
-*Needs:* Layer 1 (`openChainAdj`, and the sine eigenvectors of 1.2 through `GraphSpectra` §2.6: `TauCeti.pathSinVec`, `SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec`, `TauCeti.pathSinVec_ne_zero`) and Mathlib (`SimpleGraph.pathGraph_adj`, `SimpleGraph.transpose_adjMatrix`, `Matrix.dotProduct_self_eq_zero`).
+*Needs:* 1.2 (at `j = (N + 1) / 2`, where `pathSinVec N j` is `1` at the vertex `0`), 6.1 (for 6.2 and 6.3), and Mathlib (`SimpleGraph.pathGraph_adj`, `SimpleGraph.transpose_adjMatrix`, `dotProduct_self_eq_zero`).
 
 ### 6.1 Sublattice anticommutation (`pathSublattice_mul_self`, `pathSublattice_mul_adjMatrix`)
 
@@ -113,14 +113,14 @@ Prove `pathSublattice N * pathSublattice N = 1` and `pathSublattice N * openChai
 
 From 6.1, `‖staggeredPathHamiltonian t m N *ᵥ v‖² = m² ‖v‖² + t² ‖openChainAdj N *ᵥ v‖²`. Hence every eigenvalue `E` (with `v ≠ 0` and `staggeredPathHamiltonian t m N *ᵥ v = E • v`) satisfies `|m| ≤ |E|`: the open interval `(-|m|, |m|)` of width `2 |m|` carries no spectrum.
 
-### 6.3 The gap is exactly `2 |m|` for odd `N` (`exists_staggeredPathHamiltonian_mulVec_abs_eq`)
+### 6.3 The bound `|m| ≤ |E|` is attained for odd `N` (`exists_staggeredPathHamiltonian_mulVec_abs_eq`)
 
-For odd `N`, `pathSinVec N ((N + 1) / 2)` has eigenvalue `2 cos (π / 2) = 0` under `openChainAdj N` and vanishes on the odd vertices, so it is fixed by `pathSublattice N` and is an eigenvector of `staggeredPathHamiltonian t m N` with eigenvalue `m`. Prove that some eigenvalue `E` has `|E| = |m|`.
-*Source:* J. Kogut and L. Susskind, *Hamiltonian formulation of Wilson's lattice gauge theories*, Phys. Rev. D 11 (1975), 395–408.
+For odd `N`, `pathSinVec N ((N + 1) / 2)` has eigenvalue `2 cos (π / 2) = 0` under `openChainAdj N` and vanishes on the odd vertices, so it is fixed by `pathSublattice N` and is an eigenvector of `staggeredPathHamiltonian t m N` with eigenvalue `m`. Prove that some eigenvalue `E` has `|E| = |m|`. Only `m` is attained: `-m` is not an eigenvalue when `t ≠ 0` and `m ≠ 0`, so the spectrum-free interval around `0` is wider than `2 |m|` (at `N = 3`, `t = m = 1` it is `(-√3, 1)`).
+*Source:* J. Kogut and L. Susskind, *Hamiltonian formulation of Wilson's lattice gauge theories*, Phys. Rev. D 11 (1975), 395–408, cited for the staggered mass term only; the statement for the open chain with odd `N` is the computation of 6.1–6.2 above (a check, no external locator).
 
 ## Scope and ownership
 
-- This roadmap owns the Mathlib-based open-chain Hamiltonian, position observable, fundamental transport mode `modeOneState`, tight-binding group-velocity and step-time identities, closed-form dimensionless constant `C_N(d)` and its asymptotic limit, and the transfer-matrix spectral-gap correlation-decay prerequisite on the discrete lattice.
+- This roadmap owns the Mathlib-based open-chain Hamiltonian, position observable, fundamental transport mode `modeOneState`, tight-binding group-velocity and step-time identities, closed-form dimensionless constant `C_N(d)` and its asymptotic limit, the transfer-matrix spectral-gap correlation-decay prerequisite on the discrete lattice, the Layer 5 objects `chainSpectralGap`, `massConstantSq`, `latticeUnifiedGap` and `mandelstamTammRatio`, and the Layer 6 staggered-mass chain (`pathSublattice`, `staggeredPathHamiltonian`).
 - 1.2 is the multiple by `-t` of the sine-eigenvector equation for the adjacency matrix of the path; `GraphSpectra` §2.6 derives `adjSpectrum_pathGraph` from those eigenvectors (`TauCeti.pathSinVec` and `SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec` in Tau Ceti's `PathGraph/AdjSpectrum.lean`).
 - Full operator-level velocity-band threshold (`TightBindingChain.threshold`), speed-limit (`TightBindingChain.maxCurrent`), Mandelstam–Tamm current bounds, and the prior formalization of `C_N(d)` are in `leanprover-community/physlib` under `PhyslibAlpha/CondensedMatter/TightBindingChain/`:
   - `VelocityBand/Basic.lean` (`TightBindingChain.threshold`)
@@ -129,7 +129,7 @@ For odd `N`, `pathSinVec N ((N + 1) / 2)` has eigenvalue `2 cos (π / 2) = 0` un
   - `MaxCurrentState/UncertaintyRatio.lean` (`uncertaintyRatio_eq_one_iff`)
   - `MaxCurrentState/LongChainMonotonicity.lean` (`uncertaintyRatioSqForm_strictMonoOn`)
   - `MaxCurrentState/LongChainLimit.lean` (`uncertaintyRatio_sq_eq_uncertaintyRatioSqForm` for `N ≥ 2` — external to this roadmap, identifying `C_N(d)` with the energy–position uncertainty ratio — `tendsto_uncertaintyRatio`, `one_lt_sqrt_pi_sq_div_three_sub_two`)
-- *Consumers:* `TightBindingAlphaModel` 1.1.
+- *Consumers:* `TightBindingAlphaModel` 1.1 (its `CM` is `massConstantSq` of 5.2).
 
 ## References
 
