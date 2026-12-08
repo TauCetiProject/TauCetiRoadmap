@@ -104,7 +104,10 @@ for `b ∈ V`, is at most `Σ_{i ≤ k} C(#A, i)` (Claim 2.6). The trace family 
 of subsets of `A` realized as a trace by some vertex of the whole graph; it is finite for any vertex
 type, so `V` need not be finite and every outside vertex still counts. Route: a set shattered by the
 traces gives a half-graph on it, hence the `k`-order property, so the family of traces has VC
-dimension less than `k`; then apply Mathlib's Sauer–Shelah bound `card_shatterer_le_sum_vcDim`.
+dimension less than `k`. Mathlib's Sauer–Shelah bound `card_shatterer_le_sum_vcDim` needs a finite
+ambient type, so apply it to the family viewed on the finite subtype `↥A`, and bound the trace
+family by its shatterer with `Finset.card_le_card_shatterer`. The vertices realizing the traces
+still range over all of `V`.
 
 **Checks.**
 
@@ -114,7 +117,8 @@ dimension less than `k`; then apply Mathlib's Sauer–Shelah bound `card_shatter
   `x ∈ S`, the traces on `X` are all `2^n` subsets. This graph has the `n`-order property (the
   chain `Sⱼ = {xᵢ : i < j}` with `aᵢ = xᵢ`, `bⱼ = Sⱼ`), so the hypothesis is needed.
 
-*Needs:* §0.1; Mathlib `Finset.Shatters`, `Finset.vcDim`, `Finset.card_shatterer_le_sum_vcDim`.
+*Needs:* §0.1; Mathlib `Finset.Shatters`, `Finset.vcDim`, `Finset.card_shatterer_le_sum_vcDim`,
+`Finset.card_le_card_shatterer`.
 
 ### Dependencies
 
