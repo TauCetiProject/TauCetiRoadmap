@@ -1110,7 +1110,7 @@ criterion) and `crystalline_isDeRham` (the imported implication above). They are
 - The supplied de Rham predicate (§7.3).
 - The supplied equivalence between dimension equality and the crystalline comparison
   isomorphism (§7.3).
-- The general `crystalline_isDeRham` theorem supplied by PadicPeriodRings §7.3, specialized here without a second definition or proof.
+- Every crystalline representation is de Rham: the general `crystalline_isDeRham` theorem of PadicPeriodRings §7.3, specialized here to finite `K` without a second definition or proof.
 
 **Checks.**
 
@@ -1321,7 +1321,7 @@ uniquely since `H^1(G_K, C(1)) = 0 = H^0(G_K, C(1))` (Stix Corollaries `92`–`9
 `(ii)`. (Tate 1967, (4.1), Theorem 3 and its Corollary 1, pp. 179–180: parts `(i)` and (iii); Stix 2012,
 §11.7, Theorem 91 and Corollaries `92`–`93`, pp. 73–75: part `(ii)`, with a full proof of `(i)`.)
 
-*Needs:* §R07.1.8; §R07.1.14; §R07.1.15; §R07.1.7; §R07.1.13; PadicPeriodRings §§2.1, 2.8 (`PadicFieldCompletion`, `tateSen_H0`, `tateSen_H1`).
+*Needs:* §R07.1.8; §R07.1.14; §R07.1.15; §R07.1.7; §R07.1.13; PadicPeriodRings §§1.1, 1.9, 2.8 (`PadicFieldCompletion`, `tateSen_H0`, `tateSen_H1`).
 
 **Checks.**
 
@@ -9020,8 +9020,8 @@ laws) with `FormalGroup.IsComm`.
   `B_dR^+`, `B_dR`, the period `t` with `g(t) = χ(g)t`, the continuous Galois action,
   `padicComplex_fixed_eq`, `tate_normalizedTrace`, `tate_almostEtale`,
   `tateSen_H0` and `tateSen_H1`.
-  Sections 1.4 and 2.2–2.4 supply `periodTraceIdeal`, `senUpperBreaks` and `senTowerEstimates`.
-  Section 2.3 owns the separate geometric reciprocity input over algebraically closed residue
+  Sections 1.3–1.4 and 2.2–2.4 supply `periodTraceIdeal`, `senUpperBreaks` and `senTowerEstimates`.
+  Section 1.3 owns the separate geometric reciprocity input over algebraically closed residue
   fields used in these estimates.
   Sections 4.1–4.3 supply the canonical `O_C` envelope, its principal presentation and completion,
   `θ_cris` and logarithm. Sections 3.1–3.3, 5.1–5.6, 6.1–6.3 and 7.1–7.4 supply the crystalline and semistable carriers, actions,

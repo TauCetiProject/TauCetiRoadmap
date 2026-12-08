@@ -126,7 +126,7 @@ results of Layers 5–7 on étale cohomology, the Hodge–Tate decomposition, `D
   (CohomologyOfFunctorsOnTestRings §8.3 (b)), the limit being finitely generated over `ℤ_p` by §F.4.4; a group acting
   on `Ω` by `R`-algebra automorphisms acts on them through the maps `Y_Ω → Y_Ω` it induces, as on `Vⁿ(Y)`
   (CohomologyOfFunctorsOnTestRings §3.4). `A_cris`, `B_cris⁺ = A_cris[1/p]` and `B_cris = B_cris⁺[1/t]`, for
-  Fontaine's period `t`, with their Frobenius `φ`, are those of PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6. For a group `Γ` over `G_p` with
+  Fontaine's period `t`, with their Frobenius `φ`, are those of PadicPeriodRings §5.1. For a group `Γ` over `G_p` with
   field `K_Γ` (CrystallineRepresentationsAndKisinModules, Conventions) and a representation `ρ` of `Γ` on a
   `ℚ_p`-vector space `T`, `D_cris(T) = (B_cris ⊗ T)^Γ`, `Γ` acting by `g ↦ j(g) ⊗ ρ(g)`; it is a vector space over the
   maximal unramified subfield `K_0` of `K_Γ`, with the semilinear Frobenius `φ ⊗ 1`. Crystalline means that the canonical
@@ -161,7 +161,7 @@ results of Layers 5–7 on étale cohomology, the Hodge–Tate decomposition, `D
 | `𝔡(D)` | `{x : n! ∣ xⁿ for all n}` | 7.3 |
 | `D_S` | `(A_max ⊗_{A_inf} W(S♭))^` | 7.4 |
 | `Hⁿ_ét(Y_Ω, Λ), Hⁿ_ét(Y_Ω, ℚ_p)` | étale and `p`-adic étale cohomology of `Y_Ω` | Conventions |
-| `B_cris, D_cris` | the crystalline period ring of Fontaine and its invariants | Conventions; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3 |
+| `B_cris, D_cris` | the crystalline period ring of Fontaine and its invariants | Conventions; PadicPeriodRings §§5.1, 6.1 |
 | `ι_Y` | the comparison `Vⁿ(Y) ≅ Hⁿ_ét(Y_Ω, ℚ_p)` | 8.1 |
 | `F, F_0, f` | the field fixed by `j(D_A)`, its maximal unramified subfield, its residue degree | 8.2, 8.3 |
 | `D_J` | the divided power envelope of `JT` relative to `(S, pS)` | 8.4 |
@@ -1453,7 +1453,7 @@ cohomology of `𝔛 ×_{O_F} ℂ_p`, transported along `e`; that section moreove
 conclusion of 7.6 (a): `MaxAdmissible ρ` holds.
 
 *Needs:* 5.3, 7.6, 8.1; CrystallineRepresentationsAndKisinModules §§1.3, 1.4, 1.5, 3.1, 3.5, 3.7 (`B_max` and `B_cris`
-inside it; crystalline, its comparison criterion and its invariants; linear Frobenius); PadicPeriodRings §§5.1–5.2 (the crystalline and maximal carriers and their comparison maps),
+inside it; crystalline, its comparison criterion and its invariants; linear Frobenius); PadicPeriodRings §§5.1–5.2, 6.1 (the crystalline and maximal carriers, their comparison maps and `D_cris`),
 §§7.1–7.3 (fixed fields, regularity and the crystalline comparison-isomorphism predicate);
 PadicHodgeTheory §8.1 (Proper smooth, crystalline and semistable realizations); EtaleCohomologyFoundations
 §F.2.2 (Smooth base change in the rotated square).
