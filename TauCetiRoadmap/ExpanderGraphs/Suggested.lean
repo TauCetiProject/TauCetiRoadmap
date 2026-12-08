@@ -627,7 +627,7 @@ theorem binomialRandom_spectrum {p : unitInterval} (hp0 : 0 < (p : ℝ)) (hp1 : 
       atTop (𝓝 0) := by
   sorry
 
-/-! ## Library declarations consumed -/
+/-! Library declarations that the statements above and `README.md` rely on, pinned. -/
 
 #check @SimpleGraph.interedges
 #check @SimpleGraph.lapMatrix
