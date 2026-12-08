@@ -43,9 +43,10 @@ noncomputable def planckLengthSq (G hbar c : ℝ) : ℝ := G * hbar / c ^ 3
 /-- Area of one boundary bit `a₀ = 4 ℓ_P² log 2` (supplier: `HorizonThermodynamicsAndUnruh`). -/
 noncomputable def bitArea (G hbar c : ℝ) : ℝ := 4 * planckLengthSq G hbar c * Real.log 2
 
-/-- Number of boundary bits available on area `A` when the dimensional gate `0 < CM d` is open. -/
+/-- Number of boundary bits available on area `A` when `2 ≤ d` and the dimensional gate
+`0 < CM d` is open. -/
 noncomputable def bitsAvailable (G hbar c : ℝ) (d : ℕ) (A : ℝ) : ℕ :=
-  if 0 < CM d then ⌊A / bitArea G hbar c⌋₊ else 0
+  if 2 ≤ d ∧ 0 < CM d then ⌊A / bitArea G hbar c⌋₊ else 0
 
 /-- `README.md`, Layer 1, `1.2`: at `d = 4`, at least one boundary bit is available iff
 `bitArea G hbar c ≤ A`. -/
