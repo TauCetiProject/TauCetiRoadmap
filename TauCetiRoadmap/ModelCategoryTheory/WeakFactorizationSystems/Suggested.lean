@@ -1,23 +1,21 @@
 module
 
 public import Mathlib
-public import TauCetiRoadmap.ModelCategoryTheory.AccessibleLimits.Suggested
 
 /-!
 # Weak factorization systems and the small object argument: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It suggests forms
-for accessible weak factorization systems, for the categories of cloven maps of a functorial
-factorization and for algebraic weak factorization systems, and states the roadmap's three headline
-theorems, each admitted with `sorry`. Coalgebras for a copointed endofunctor and algebras for a
-pointed endofunctor are those of Part AccessibleLimits.
+for accessible weak factorization systems, for the pointed and copointed endofunctors of a
+functorial factorization and for algebraic weak factorization systems, and states the roadmap's
+three headline theorems, each admitted with `sorry`.
 -/
 
 @[expose] public section
 
 namespace TauCetiRoadmap.ModelCategoryTheory.WeakFactorizationSystems
 
-open CategoryTheory Limits MorphismProperty TauCetiRoadmap.ModelCategoryTheory.AccessibleLimits
+open CategoryTheory Limits MorphismProperty
 
 universe w v v' u u'
 
@@ -64,20 +62,18 @@ def rFun : Arrow C ⥤ Arrow C where
 /-- The copoint `ε : Lfun ⟶ 𝟭`, with components `(𝟙, p_f)`. (README §3.1.1.) -/
 def copoint : lFun F ⟶ 𝟭 (Arrow C) where
   app f := Arrow.homMk (𝟙 f.left) (F.p.app f) (by simp [lFun])
-  naturality := sorry
+  naturality f g φ := by
+    ext
+    · exact (Category.comp_id _).trans (Category.id_comp _).symm
+    · exact F.p.naturality φ
 
 /-- The point `η : 𝟭 ⟶ Rfun`, with components `(i_f, 𝟙)`. (README §3.1.1.) -/
 def point : 𝟭 (Arrow C) ⟶ rFun F where
   app f := Arrow.homMk (F.i.app f) (𝟙 f.right) (by simp [rFun])
-  naturality := sorry
-
-/-- The category `Clov(L)` of cloven left maps: coalgebras for the copointed endofunctor
-`(Lfun, ε)`. (README §3.3.1.) -/
-abbrev ClovenLeftMap := CopointedEndofunctor.Coalgebra (lFun F) (copoint F)
-
-/-- The category `Clov(R)` of cloven right maps: algebras for the pointed endofunctor `(Rfun, η)`.
-(README §3.3.1.) -/
-abbrev ClovenRightMap := PointedEndofunctor.Algebra (rFun F) (point F)
+  naturality f g φ := by
+    ext
+    · exact F.i.naturality φ
+    · exact (Category.comp_id _).trans (Category.id_comp _).symm
 
 end Cloven
 
