@@ -78,7 +78,9 @@ Since `q` has infinite order and `X,Y` are in perfect duality, distinct
 weights have distinct families of `K_y`-eigenvalues. Every module map
 therefore preserves weights in every characteristic; the graded morphisms
 of the supplier coincide with all module morphisms here.
-*Needs:* QEA §§1.1–1.3, 3.1–3.2; QuantumGroupsAtRootsOfUnity
+*Needs:* QuantumEnvelopingAlgebras §§1.1–1.3, 2.3, 3.1–3.2;
+§2.3 supplies the graded dimensions of the positive and negative halves
+used for injectivity of the specialization comparison; QuantumGroupsAtRootsOfUnity
 §§1.1, 3.1. Source route: the suppliers' integral/PBW comparison; the
 generic specialization is an explicit target here, not a field map out of ℚ(v).
 
@@ -108,7 +110,8 @@ are the source of the transport target.
 ### 1.1 The locally finite R action
 
 Consume `Θ`, `D` and `c=τDΘ` of QuantumGroupsAtRootsOfUnity 2.1–2.2.
-Its normalized nilpotent factor has `Θ_0=1⊗1` and
+Its quasi-R factor is invertible, with `Θ_0=1⊗1`;
+only its positive-degree part acts locally nilpotently on finite modules. It has
 `Θ_{α_i}=(q_i-q_i⁻¹)F_i⊗E_i`, and `D` acts by `b(λ,μ)`.
 Transport these operators to the generic module model of 0.1 and
 prove equality of the braidings. Supply the finite homogeneous-sum
@@ -250,7 +253,7 @@ This roadmap owns the generic/divided-power representation-model
 comparisons, their R/pivotal transport, and the coefficient Hopf algebra
 and finite-comodule equivalence. QuantumGroupsAtRootsOfUnity owns the
 type-1 category, R construction, ribbon/quantum dimension and generic
-semisimplicity; QEA owns the algebra, pairing, PBW and characters;
+semisimplicity; QuantumEnvelopingAlgebras owns the algebra, pairing, PBW and characters;
 KacMoodyPartII owns integrable complete reducibility. None is repeated
 as an independent target here. Generic `q` over any field and every
 finite-type root datum are included; root-of-unity, affine, h-adic and analytic
@@ -270,9 +273,9 @@ objects' basic theories again.
 
 ### From QuantumEnvelopingAlgebras and KacMoodyPartII
 
-Use QEA's generic U and fixed coproduct (1.1–1.3), pairing (1.4–1.5),
+Use QuantumEnvelopingAlgebras’ generic U and fixed coproduct (1.1–1.3), pairing (1.4–1.5),
 integral form/base change (3.1–3.2), highest-weight characters (2.3),
-and KMII's `V(λ)`, complete reducibility and contravariant forms (Layer 1).
+and KacMoodyPartII’s `V(λ)`, complete reducibility and contravariant forms (Layer 1).
 The generic integral-specialization isomorphism is proved in 0.1 with
 their generators/relations; ℚ(v) specialization is not assumed at an
 algebraic value of q.
@@ -296,7 +299,7 @@ hexagons and ribbon structure.
 
 Layer 3 supplies finite-dimensional density and double-centralizer
 refinements for 2.1. The simultaneous finite-family split-simple
-coefficient consequence is proved here. This supplier is on main.
+coefficient consequence is proved here. 
 
 ### From Mathlib and Tau Ceti
 
