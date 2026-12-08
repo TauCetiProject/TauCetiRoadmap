@@ -113,8 +113,8 @@ bimodule from a braided centre autoequivalence, prove invertibility,
 and establish both inverse comparisons. The group statement requires
 full faithfulness of the categorical transport on equivalences, not
 merely the assertion that equal centres imply existence of some Morita
-witness. Prove the equivalence of the associated categorical 1-group truncations and its
-identification of the Z_inv coefficient action. *Needs:* Layer 0 and
+witness. Prove the equivalence of the associated categorical 1-group
+truncations and its identification of the Z_inv coefficient action. *Needs:* Layer 0 and
 TensorMoritaAndCentres Layer 3; [ENO] Theorems 1.1 and 5.2.
 
 ### 1.2 Pointed metric coordinates and Lagrangian correspondences
@@ -302,8 +302,8 @@ are not required to discharge the algebraic targets.
 Use §§0.1–0.2, 2.1 for mixed balanced bimodule products,
 §§1.1–1.2, 2.2 for inverse witnesses and the module 2-equivalence,
 and §§3.1–3.2 for braided centre transport. The stronger
-categorical 1-group truncation/full-faithfulness argument for 1.1 is a target here; do not
-infer it solely from existence of a Morita witness with given centres.
+categorical 1-group truncation/full-faithfulness argument for 1.1 is a target
+here; do not infer it solely from existence of a Morita witness with given centres.
 
 ### From CohomologyOfGroups
 
@@ -337,7 +337,7 @@ Use the centre's braided carrier and BraidedFusionAndModularData
 closed characteristic-zero k,
 existing module functors, natural isomorphisms, monoidal structures,
 balanced universal properties, quotient groups, group actions and scalar
-cohomology carriers. New categorical-group structures extend this data;
+cohomology carriers. New categorical 2-group structures extend this data;
 no placeholder Prop field replaces their pentagon laws.
 
 ## References
