@@ -22,6 +22,8 @@ The full cyclotomic tower `K(μ_{p^∞})` retains the finite torsion in `Γ_K`. 
 
 Names in this README are target names relative to TauCetiRoadmap.PadicPeriodRings. [Suggested.lean](Suggested.lean) states headline theorems supported by the pinned libraries, with real-bodied definitions where needed; this README is the definitive specification of every target. Use Mathlib's existing carriers and API, adopting its extensions as they become available and constructing the specified missing theory in Tau Ceti.
 
+Names in code font denote the proposed API unless explicitly attributed to a specified implementation revision; they need not be declarations at the dependency pin.
+
 ## Layer 0: Continuous cohomology and elementary preliminaries
 
 ### 0.1 `H¹` of a procyclic group
@@ -73,7 +75,7 @@ Let `K` be a field complete for a discrete valuation with perfect residue field 
 `padicUnitLog(x) = m⁻¹·Σ_{n≥1} (−1)^{n−1}(x^m−1)^n/n`,
 that is, `m⁻¹·log(x^m)` for the power series of `log(1+y)`. Since `x^{p−1}≡1 mod p`, and `x²≡1 mod 8` when `p=2`, the element `x^m−1` has positive valuation (at least 3 when `p=2`), so the series converges for every prime; one exponent serves all primes. Prove that `padicUnitLog` is a continuous homomorphism `ℤ_p^×→ℚ_p`, from the multiplicative to the additive group, that it vanishes exactly on the roots of unity in `ℤ_p`, that it agrees with the series `log(x)` whenever `x≡1 mod p`, and that it takes values in `ℤ_p` with image `pℤ_p` for odd `p` and `4ℤ₂` for `p=2`. Composed with `χ` it is the homomorphism `log χ : G_K→ℚ_p` of `tateSen_H1`.
 
-*Source:* Brinon–Conrad, §9.2, p. 139 (the logarithm on units that kills Teichmüller lifts and is the series on principal units) and §1.3, p. 9 (the images `pℤ_p` and `4ℤ₂`).
+*Source:* Brinon–Conrad, §9.2, p. 139 (the logarithm on units that kills Teichmüller lifts and is the series on principal units) and §1.3, p. 8 (the images `pℤ_p` and `4ℤ₂`).
 
 **Checks.**
 
@@ -101,7 +103,7 @@ that is, `m⁻¹·log(x^m)` for the power series of `log(1+y)`. Since `x^{p−1}
 
 **The full cyclotomic extension — `cyclotomicTower`.** For a field `K`, an extension `L` and a prime `p`, `cyclotomicTower p K L` is the subfield of `L` generated over `K` by all `x` with `x^{p^n}=1` for some `n≥0`. Prove that it is the increasing union of the subfields `K(μ_{p^n})`, that it is Galois over `K` when `L` is algebraically closed of characteristic different from `p`, and that the cyclotomic character embeds its Galois group in `ℤ_p^×`, with image open for every `K` of the Conventions; its fixing subgroup in `G_K` is the kernel of `χ`.
 
-*Source:* Serre, Local Fields, Chapter IV, §4 (cyclotomic extensions of `ℚ_p`); Brinon–Conrad, §1.3, p. 9. For general `K`, every finite extension still has discrete value group and therefore contains p-power roots of unity only of bounded order; the cyclotomic tower cannot be finite. Its cyclotomic image is a closed infinite subgroup of `ℤ_p^×`, hence open. This uses discreteness, not a finite residue field.
+*Source:* Serre, Local Fields, Chapter IV, §4 (cyclotomic extensions of `ℚ_p`); Brinon–Conrad, §1.3, p. 8. For general `K`, every finite extension still has discrete value group and therefore contains p-power roots of unity only of bounded order; the cyclotomic tower cannot be finite. Its cyclotomic image is a closed infinite subgroup of `ℤ_p^×`, hence open. This uses discreteness, not a finite residue field.
 
 **Checks.**
 
@@ -141,7 +143,7 @@ Throughout, `K` has the generality of the Conventions. Put `C_K=completion(K̄)`
 - `H = G_{ℚ_p}`: the fixed points are `ℚ_p`; `ℂ_p` has no transcendental Galois invariants.
 - `H = Gal(PadicAlgCl p/ℚ_p(μ_{p^∞}))`: the fixed points are the completion of `ℚ_p(μ_{p^∞})`, which strictly contains `ℚ_p(μ_{p^∞})`: an infinite-dimensional normed `ℚ_p`-space of countable dimension is not complete (Baire), so the closure cannot be dropped.
 
-*Needs:* §1.1; Mathlib algebraic closures, nonarchimedean completions and closed subgroups; LocalFieldsRamification Layer 3 (valuation estimates).
+*Needs:* §1.1; Mathlib algebraic closures, nonarchimedean completions and closed subgroups. The Ax–Sen valuation estimate is a proof target here for every K of the Conventions; the local-field valuation API supplies its finite-residue specialization only.
 
 ### 1.3 Reciprocity and upper-break spacing
 
@@ -291,13 +293,13 @@ Use `PadicFieldCompletion` and the general action and fixed-point theorems of §
 
 ### 2.2 Trace ideals over a general base
 
-Use periodTraceIdeal of §1.4 at the general base. Prove compatibility with valued isomorphisms and completed maximal unramified base change, retaining integer-normalized valuations, fractional ideals and the floor in the trace-ideal formula. Consume the different formula and valuation normalization of RamificationOfCompleteDiscretelyValuedFields §§3a.1–3a.2.
+Use periodTraceIdeal of §1.4 at the general base. Prove compatibility with valued isomorphisms and completed maximal unramified base change, retaining integer-normalized valuations, fractional ideals and the floor in the trace-ideal formula. For a finite separable L/F, decompose `L⊗_F F̂^un` into field factors L′. Prove for each factor that `e(L′/F̂^un)=e(L/F)` and `d(L′/F̂^un)=d(L/F)` with integer-normalized different exponent d, and identify the trace-ideal formula in that factor. Valued field isomorphisms transport the integer rings, powers of the maximal ideal, different and trace to these same formulas. Consume the different formula and valuation normalization of RamificationOfCompleteDiscretelyValuedFields §§3a.1–3a.2.
 
 *Needs:* §1.4; RamificationOfCompleteDiscretelyValuedFields §§3a.1–3a.2; Mathlib field traces, fractional ideals and complete discrete valuations.
 
 ### 2.3 Geometric reciprocity and eventual upper-break spacing
 
-Use the general geometric reciprocity construction and `senUpperBreaks` of §1.3. Prove its compatibility with completed maximal unramified base change and finite extensions of the base, retaining the actual unit depths and `ord_K(p)`. For finite residue fields compare the resulting upper-break spacing with classical unit-filtration reciprocity. This is a comparison of the same ramification filtration, not a second construction of `senUpperBreaks` or a second finite-base version.
+Use the general geometric reciprocity construction and `senUpperBreaks` of §1.3. Prove its compatibility with completed maximal unramified base change and finite extensions of the base, retaining the actual unit depths and `ord_K(p)`. In particular, for a totally ramified `ℤ_p`-extension K∞/K, prove that completed maximal unramified base change identifies its Galois group and upper ramification filtration, so each upper break `y_m` is unchanged. Under a finite ramified base change use the supplied Herbrand transition function rather than asserting unchanged breaks; the eventual increment is the new integer-normalized `ord(p)`. For finite residue fields compare the resulting upper-break spacing with classical unit-filtration reciprocity. This is a comparison of the same ramification filtration, not a second construction of `senUpperBreaks` or a second finite-base version.
 
 *Needs:* §§0.3, 1.3; RamificationOfCompleteDiscretelyValuedFields §§3a.1–3a.3 and 4a.1–4a.3.
 
@@ -438,7 +440,7 @@ These maps form the filtered multiplicative interface; the canonical topology on
 
 **Checks.**
 
-- `K=ℚ_p` gives the same Mathlib PadicComplex, BDeRhamPlus and BDeRham as §1, with the same `θ` and `t`. A second de Rham completion with discrete quotient topology fails this check.
+- For `K=ℚ_p`, the §2.1 valued-embedding comparison identifies the resulting carriers with Mathlib PadicComplex, BDeRhamPlus and BDeRham, preserving `θ` and `t`. A second de Rham completion with discrete quotient topology fails this check.
 - For `K=ℚ_p` and every prime, including `p=2`, put `A=B_dR^+`. Every zero-neighbourhood in `A` contains `ξᴺA` for some `N≥0`, since finitely many quotient projections test a basic inverse-limit neighbourhood. It therefore contains every `p⁻ᵐξᴺ`. For fixed `N`, `pᵐξ⁻ᴺ→0` in `ξ⁻ᴺA` and hence in `B_dR`. Given a zero-neighbourhood `U` in `B_dR` excluding 1, any zero-neighbourhoods `V,W` contain a pair `p⁻ᵐξᴺ∈V`, `pᵐξ⁻ᴺ∈W` with product 1: first pull `V` back to `A` to choose `N`, then choose `m` using convergence into `W`. Thus global multiplication is not jointly continuous at (0,0), although all the displayed fixed-stage maps are jointly continuous. This argument uses no coefficient-field section `C_K→A`.
 
 *Needs:* §3.1; Mathlib inverse-limit and locally convex inductive-limit topologies.
@@ -461,9 +463,9 @@ On the carriers of §3.1, prove that `t=log[ε]` is a uniformizer, `g(t)=χ(g)t`
 
 **The local envelope prerequisite — `periodPDEnvelope`.** Let `C` be a complete algebraically closed nonarchimedean field of characteristic zero and residue characteristic `p`, `O_C` its valuation ring, `A=W(O_C^♭)`, and `θ:A→O_C` the supplied Fontaine map. Put `I=ker θ`. The public construction takes the ideal `I`, not a chosen generator. Its domain requires that `I` admit a generator regular modulo `p`, as supplied by the primitive-kernel theorem, but a generator is not part of the ring's defining data. The same ideal-based interface must support the p-torsion-free perfectoid-affinoid Fontaine data consumed by PadicHodgeTheory §0.4; the additional relative presentation theorems remain there.
 
-Define `D(I)=A[xⁿ/n! | x∈I, n≥1]` as a subalgebra of `A[1/p]`. Define `J₀` using all these positive divided powers and `J=J₀+pD(I)`. Construct their divided powers, compatibility with the canonical base `(ℤ_p,(p),γ)`, `γ_n(p)=pⁿ/n!`, and the quotients `D(I)/J₀≅A/I` and `D(I)/J≅A/(I+pA)`. Consume the augmentation API of DerivedModuleAlgebra §0.DP.3, including the existing DividedPowerAlgebra operations. This target on regular principal Fontaine kernels does not require a general crystalline site or an arbitrary-ideal envelope theorem.
+Define `D(I)=A[xⁿ/n! | x∈I, n≥1]` as a subalgebra of `A[1/p]`. Define `J₀` using all these positive divided powers and `J=J₀+pD(I)`. Construct their divided powers, compatibility with the canonical base `(ℤ_p,(p),γ)`, `γ_n(p)=pⁿ/n!`, and the quotients `D(I)/J₀≅A/I` and `D(I)/J≅A/(I+pA)`. Consume the augmentation API of DerivedModuleAlgebra §0.DP.3, including the existing DividedPowerAlgebra operations. For every regular generator `I=(ξ)`, construct the base-compatible principal divided-power presentation by adjoining divided powers of X and imposing `X=ξ`. Prove that this quotient presentation embeds into `A[1/p]` by the regular-sequence argument, with image exactly `D(I)`, and prove its p-torsion-freeness. Identify its divided-power ideals and operations with those on `D(I)`. This presentation theorem supplies existence in §4.2's universal property; defining `D(I)` as a subalgebra alone does not establish that universal property. This target on regular principal Fontaine kernels does not require a general crystalline site or an arbitrary-ideal envelope theorem.
 
-For every `ξ` with `I=(ξ)`, prove equality of subalgebras `D(I)=A[ξⁿ/n! | n≥1]`: writing `x=aξ` gives `xⁿ/n!=aⁿξⁿ/n!`. Retain the existing [`TauCeti.periodPDEnvelope p A ξ`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/DividedPowers/Padic/PrincipalEnvelope.lean), its `xiIdeal`, `pdIdeal` and divided-power API as the principal presentation of this canonical object. Prove the presentation comparison fixes `A`, preserves both ideals and all divided powers, and agrees with the existing operations; reuse those proofs rather than redeveloping a parallel theory. A generator may be chosen in proofs of the presentation, regularity or universal property, never in the definition of the canonical carrier.
+For every `ξ` with `I=(ξ)`, prove equality of subalgebras `D(I)=A[ξⁿ/n! | n≥1]`: writing `x=aξ` gives `xⁿ/n!=aⁿξⁿ/n!`. Retain the principal-presentation construction [`TauCeti.periodPDEnvelope p A ξ`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RingTheory/DividedPowers/Padic/PrincipalEnvelope.lean), its `xiIdeal`, `pdIdeal` and divided-power API as the principal presentation of this canonical object. Prove the presentation comparison fixes `A`, preserves both ideals and all divided powers, and agrees with the existing operations; reuse those proofs rather than redeveloping a parallel theory. A generator may be chosen in proofs of the presentation, regularity or universal property, never in the definition of the canonical carrier.
 
 *Needs:* DerivedModuleAlgebra §0.DP.3; PerfectoidSpaces §§P1.16–P1.18; Mathlib DividedPowerAlgebra, rational divided powers and localization.
 
@@ -477,7 +479,7 @@ Give the generator-independent universal property: for a `ℤ_p`-algebra `E` wit
 
 ### 4.3 Completion and the integral logarithmic period
 
-Define the canonical public `TauCeti.Perfectoid.ACris` as the separated `p`-adic completion of `D(I)` using Mathlib's ordinary AdicCompletion. Its parameters include the Fontaine data or kernel ideal and do not include a chosen theta-kernel generator or cyclotomic sequence. For each `I=(ξ)`, prove the canonical presentation equivalence with `TauCeti.periodPDEnvelopeCompletion p A ξ`, fixing `A` and compatible with all structure maps. Retain that general principal-completion construction and reuse its existing API, including the maps in [`Perfectoid/AMax/ACris.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/Perfectoid/AMax/ACris.lean), through these presentation theorems. Do not define `ACris` by choosing a generator internally. Refactor the public period-ring interfaces to the canonical carrier; the old generator-based construction is retained as its explicit presentation, not as a competing public period ring. Extend the powers to the closed PD ideal, prove `p`-torsion-freeness and the complete version of the initial property for `p`-adically complete separated `E`. The unique extension of base-compatible divided-power maps to this completion is `periodPDEnvelope_complete_universal` in Suggested.lean, with `periodPDEnvelopeCompletion` the ordinary adic completion of the explicit subalgebra. Give `θ_cris:A_cris→O_C`, extending `θ`, killing `γ_n(ξ)` for `n≥1`, with kernel the closure of `J₀` and quotient `O_C`. Functorial maps commute with `θ_cris` and completion. For a primitive roots-of-unity sequence `ε`, prove that
+Define the canonical public `TauCeti.Perfectoid.ACris` as the separated `p`-adic completion of `D(I)` using Mathlib's ordinary AdicCompletion. Its parameters include the Fontaine data or kernel ideal and do not include a chosen theta-kernel generator or cyclotomic sequence. For each `I=(ξ)`, prove the canonical presentation equivalence with `TauCeti.periodPDEnvelopeCompletion p A ξ`, fixing `A` and compatible with all structure maps. Retain that general principal-completion construction and reuse its existing API, including the maps in [`Perfectoid/AMax/ACris.lean`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RingTheory/Perfectoid/AMax/ACris.lean), through these presentation theorems. Do not define `ACris` by choosing a generator internally. Public period-ring interfaces use the canonical carrier; the old generator-based construction is retained as its explicit presentation, not as a competing public period ring. Extend the powers to the closed PD ideal, prove `p`-torsion-freeness and the complete version of the initial property for `p`-adically complete separated `E`. The unique extension of base-compatible divided-power maps to this completion is `periodPDEnvelope_complete_universal` in Suggested.lean, with `periodPDEnvelopeCompletion` the ordinary adic completion of the explicit subalgebra. Give `θ_cris:A_cris→O_C`, extending `θ`, killing `γ_n(ξ)` for `n≥1`, with kernel the closure of `J₀` and quotient `O_C`. Functorial maps commute with `θ_cris` and completion. For a primitive roots-of-unity sequence `ε`, prove that
 `log[ε] = Σ_{n≥1}(−1)^{n−1}(n−1)! γ_n([ε]−1)`
 converges `p`-adically in `A_cris`. Include the `p=2` convergence estimates. Construct the canonical logarithmic map `ℤ_p(1)=lim μ_(p^n)(C)→ACris` on the whole Tate module, without choosing a basis, and its rationalization `ℚ_p(1)→BCrisPlus`. Prove additivity, `ℤ_p`-linearity, injectivity, Galois equivariance and Frobenius scaling by `p`. Here `t=log[ε]` denotes the image of a chosen basis only when stating a presentation or formula. Changing `ξ` gives the unique same completed envelope fixing `A`; changing `ε` by a `ℤ_p`-unit rescales `t` by that unit.
 
@@ -500,7 +502,7 @@ converges `p`-adically in `A_cris`. Include the `p=2` convergence estimates. Con
 `A_inf(C_K)=W(O_C^♭)`, `A_cris(O_C)` as the completed principal envelope of §4.3,
 `B_cris^+=A_cris[1/p]`, `B_cris=B_cris^+[1/t]`.
 
-**Canonical public names.** Supply `TauCeti.Perfectoid.ACris`, `TauCeti.Perfectoid.BCrisPlus` and `TauCeti.Perfectoid.BCris` on the stated Fontaine data, alongside `AMax` and `BMaxPlus`. Define `BCrisPlus` as the named localization of `ACris` at `p`, and `BCris` by the canonical cyclotomic-period localization specified below. These public names use the generator-independent completion of §4.3 and its localizations. The public definitions require no chosen cyclotomic sequence or Tate-module basis. Existing generator-dependent constructions are retained as presentations, with their maps and lemmas refactored to the canonical carriers. Refactor every in-repository period-ring use to these names, including domains and codomains of Frobenius, Fontaine maps, comparison maps and their lemmas. In particular `frobeniusToBCrisPlus` and `frobeniusToBCrisPlus_algebraMap` must use the named `BCrisPlus` rather than an anonymous `Localization.Away` of `periodPDEnvelopeCompletion`. General-purpose envelope theorems retain their general names. Update affected declarations and consumers together, removing obsolete specialized names rather than retaining compatibility aliases.
+**Canonical public names.** Supply `TauCeti.Perfectoid.ACris`, `TauCeti.Perfectoid.BCrisPlus` and `TauCeti.Perfectoid.BCris` on the stated Fontaine data, alongside `AMax` and `BMaxPlus`. Define `BCrisPlus` as the named localization of `ACris` at `p`, and `BCris` by the canonical cyclotomic-period localization specified below. These public names use the generator-independent completion of §4.3 and its localizations. The public definitions require no chosen cyclotomic sequence or Tate-module basis. Existing generator-dependent constructions are retained as presentations, with their maps and lemmas refactored to the canonical carriers. Public period-ring maps and lemma signatures use these canonical carriers, including domains and codomains of Frobenius, Fontaine maps, comparison maps and their lemmas. In particular `frobeniusToBCrisPlus` and `frobeniusToBCrisPlus_algebraMap` must use the named `BCrisPlus` rather than an anonymous `Localization.Away` of `periodPDEnvelopeCompletion`. General-purpose envelope theorems retain their general names. Update affected declarations and consumers together, removing obsolete specialized names rather than retaining compatibility aliases.
 
 **Localization without a Tate basis.** Let `L_cris` be the image of the canonical `ℚ_p`-linear logarithmic map `ℚ_p(1)→BCrisPlus` of §4.3. Define `BCris` by localization at the multiplicative submonoid generated by all nonzero elements of this line, not by selecting a period. Prove that this set consists of nonzerodivisors on the stated Fontaine domain. For every basis `ε` of `ℤ_p(1)` and `t=log[ε]`, give the canonical `BCrisPlus`-algebra presentation `BCris≃BCrisPlus[1/t]`; it fixes the plus carrier and is compatible with the structure maps. Every nonzero rational Tate period is `a t` for `a∈ℚ_pˣ`, so all these presentations describe the same localization. The definition must not select a basis internally. Frobenius and Galois act on the whole period line and therefore extend canonically. Transport the standard topology and filtration through any presentation and prove independence, including at `p=2`.
 
@@ -516,13 +518,13 @@ Construct Witt Frobenius on `A_cris`, including the estimate `φ(ξ)∈(p,ξᵖ)
 
 **Maximal periods.** On the same Fontaine data put `A=A_inf` and `I=ker θ`. Define `A_max` as the separated `p`-adic completion of the subalgebra `A[I/p]=A[x/p | x∈I]⊆A[1/p]`, with no generator chosen in its data or definition. Set `B_max⁺=A_max[1/p]`. Define `BMax` by localizing at the multiplicative submonoid generated by the nonzero elements of the canonical cyclotomic period line in `BMaxPlus`, the image of §4.3’s `ℚ_p(1)` under the crystalline-to-maximal map. Prove this line is embedded and its nonzero elements are nonzerodivisors, and supply `BMax≃BMaxPlus[1/t]` for every chosen Tate basis as a presentation. The public definition chooses no `t` or cyclotomic sequence. Require compatibility of these localizations with `BCris→BMax`, Frobenius, Galois, topology and filtration, using the same period-line construction as §5.1.
 
-For every generator `ξ` of `I`, prove `A[I/p]=A[ξ/p]` as subalgebras, and the induced completion and localization presentation equivalences. Retain the existing [`TauCeti.Perfectoid.AMaxPre`, `AMax` and `BMaxPlus`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/Perfectoid/AMax.lean) construction and API as these explicit presentations when `ξ=xi p ε`. Refactor the public `AMax` and `BMaxPlus` definitions to the ideal-based carriers and keep the generator-based constructions under descriptive presentation names; update all in-repository uses together without compatibility-only aliases. Prove that the presentation equivalences fix `A`, commute with Frobenius, theta, Galois actions and comparison maps, and are compatible with changes of generator. Construct maps directly from maps of Fontaine data preserving the kernel ideals, with identity and composition laws. ShortGRH/CrystallineRepresentationsAndKisinModules §1.3 consumes the canonical rings and their presentation theorems. This reuses the existing constructions and proofs as the computational API of the canonical objects, rather than retaining parallel period-ring theories.
+For every generator `ξ` of `I`, prove `A[I/p]=A[ξ/p]` as subalgebras, and the induced completion and localization presentation equivalences. Retain the principal-presentation [`TauCeti.Perfectoid.AMaxPre`, `AMax` and `BMaxPlus`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RingTheory/Perfectoid/AMax.lean) construction and API as these explicit presentations when `ξ=xi p ε`. The public `AMax` and `BMaxPlus` are the ideal-based carriers; generator-based constructions are their descriptive presentation interfaces, not compatibility aliases. Prove that the presentation equivalences fix `A`, commute with Frobenius, theta, Galois actions and comparison maps, and are compatible with changes of generator. Construct maps directly from maps of Fontaine data preserving the kernel ideals, with identity and composition laws. ShortGRH/CrystallineRepresentationsAndKisinModules §1.3 consumes the canonical rings and their presentation theorems. The implementation references here use Tau Ceti revision f98bd9c3c208db35fc8f57a4d28b8c152fb83008, which is later than the dependency pin; they are presentation APIs to be compared with the canonical objects, not assertions that those declarations exist at the pin.
 Prove `p`-torsion-freeness of `A_max`, the injectivity of the maps from `A_inf`, and independence of the primitive
 kernel generator and Tate generator. Supply the extended Frobenius, commuting continuous Galois action and
 `θ:A_max→O_C`, with `θ(ξ/p)=0`, and their rationalized maps on the plus carrier. Give the `p`-adic topology on
 `A_max`, the resulting Banach `ℚ_p`-topology on `B_max⁺`, and the inductive-limit additive `ℚ_p`-module topology
 on `B_max=⋃_(r≥0)t⁻ʳB_max⁺`, with jointly continuous Galois action. Construct the compatible injective maps
-`A_cris→A_max`, `B_cris⁺→B_max⁺→B_dR⁺` and `B_cris→B_max→B_dR`. Use the existing `TauCeti.Perfectoid.toAMaxPre`, `toAMax`, `toBMaxPlus`, `frobeniusToACris` and `frobeniusToBCrisPlus` from `Perfectoid/AMax/ACris.lean` for the corresponding maps and Frobenius factorizations. Prove injectivity of the completed and rationalized comparisons on the stated Fontaine domain; it is a separate theorem from the construction of these maps. The first integral map sends
+`A_cris→A_max`, `B_cris⁺→B_max⁺→B_dR⁺` and `B_cris→B_max→B_dR`. Use the presentation maps `TauCeti.Perfectoid.toAMaxPre`, `toAMax`, `toBMaxPlus`, `frobeniusToACris` and `frobeniusToBCrisPlus` from `Perfectoid/AMax/ACris.lean` for the corresponding maps and Frobenius factorizations. Prove injectivity of the completed and rationalized comparisons on the stated Fontaine domain; it is a separate theorem from the construction of these maps. The first integral map sends
 `γ_n(ξ)` to `(p^n/n!)(ξ/p)^n`; prove `φ(A_max)⊆A_cris`, `φ(B_max)⊆B_cris` inside `B_dR`, and injectivity of
 Frobenius on `B_max`. These are the single maximal period carriers for consumers; the additional logarithm
 and associated-graded comparison theory belongs to PadicHodgeTheory §0.5.
@@ -587,7 +589,7 @@ Construct `B_st=B_cris[u]` in a logarithmic frame, its Galois action, `φ` and t
 `K` with perfect residue field, every prime p including 2, and each specified compatible logarithm
 branch, construct and prove injective the `K`-algebra maps
 `K⊗_{K₀}B_st⁺→B_dR⁺` and `K⊗_{K₀}B_st→B_dR`, extending §5.4's crystalline tensor embedding.
-Here `B_st⁺=B_cris⁺[u]` in the same logarithmic frame. For the branch `log_K(p)=0`, the image of u is
+Here `B_st⁺=B_cris⁺[u]` in the same logarithmic frame. The branch parameter is `c∈K`; the image of u is `ℓ_p+c`. Here
 `ℓ_p=log_dR([p^♭]/p)=Σ_(n≥1)(−1)^(n+1)ξⁿ/(npⁿ)`, with `ξ=[p^♭]−p`.
 Prove that `ℓ_p` is transcendental over the image of `Frac(K⊗_{K₀}B_cris)` in `B_dR`;
 in particular it is transcendental over `Frac(B_cris)`. The fraction field exists through the
@@ -605,14 +607,21 @@ PadicHodgeTheory §0.5 and the implication theorem of §7.3 consume it.
 
 Prove Galois equivariance, compatibility with the crystalline restriction and finite valued base
 extensions, and the change-of-branch formula. With the subspace filtration pulled back from `B_dR`,
-prove the filtered embeddings and their injective associated-graded maps. For a uniformizer π,
-express the chosen branch by `u_π↦log_dR([π^♭]/π)+log_K(π)`, retaining `N_p(u_π)=−1/e_K`.
+prove the filtered embeddings. Their associated-graded maps are injective by the definition of the pullback filtration; record this as a consequence. For a uniformizer π,
+write `π^e=p·v` with v a unit, `e=e_K`, and define the branch by the parameter `c∈K`.
+Its value at π is `ℓ_c(π)=(c+log(v))/e`; the unit logarithm uses the Cohen/Teichmüller
+decomposition and the convergent logarithm on principal units. Define the image by
+`u_π↦log_dR([π^♭]/π)+ℓ_c(π)`, retaining `N_p(u_π)=−1/e_K`.
+Here `log_K(p)=c` and `log_K(π)=ℓ_c(π)` are notation for this parameterized branch interface,
+not a prerequisite invoking a logarithm on all of `K̄ˣ`. PadicHodgeTheory §0.5 constructs that
+full extension and compares it with this formula.
 Compare the branch `log_K(π)=0` used in BreuilKisinModules with `log_K(p)=0` by the specified
 translation of the logarithmic variable; do not change the monodromy normalization.
 
-*Source and proof route:* Fontaine–Ouyang, Proposition 6.11, Lemma 6.12 and Theorem 6.14(2),
-pp.119–121; Brinon–Conrad, Theorem 9.2.10 and its proof, p.143; Fontaine, Le corps des périodes
-p-adiques, §§4.3.2–4.3.3, for the separated-series and transcendence argument cited there.
+*Source and proof route:* Brinon–Conrad, Theorem 9.2.10 and its proof, p.143;
+Fontaine, Le corps des périodes p-adiques, Theorem 4.2.4, p.86, with the separated-series
+and transcendence argument in §§4.3.2–4.3.3, pp.87–89. These locators specify the edition;
+Fontaine–Ouyang editions use different chapter and proposition numbering.
 The target is at the general base above, not just finite extensions of `ℚ_p`.
 
 **Checks.**
@@ -642,7 +651,7 @@ Prove `t/ξ∈B_cris^+` by the logarithm expansion, hence `tx_n→0` there. Thus
 
 **Checks.**
 
-- `K=ℚ_p` gives the same Mathlib PadicComplex, BDeRhamPlus and BDeRham as §1, with the same `θ` and `t`. A second de Rham completion with discrete quotient topology fails this check.
+- For `K=ℚ_p`, the §2.1 valued-embedding comparison identifies the resulting carriers with Mathlib PadicComplex, BDeRhamPlus and BDeRham, preserving `θ` and `t`. A second de Rham completion with discrete quotient topology fails this check.
 - For `K=ℚ_p` and every prime, including `p=2`, put `A=B_dR^+`. Every zero-neighbourhood in `A` contains `tᴺA` for some `N≥0`, since finitely many quotient projections test a basic inverse-limit neighbourhood. It therefore contains every `p⁻ᵐtᴺ`. For fixed `N`, `pᵐt⁻ᴺ→0` in `t⁻ᴺA` and hence in `B_dR`. Given a zero-neighbourhood `U` in `B_dR` excluding 1, any zero-neighbourhoods `V,W` contain a pair `p⁻ᵐtᴺ∈V`, `pᵐt⁻ᴺ∈W` with product 1: first pull `V` back to `A` to choose `N`, then choose `m` using convergence into `W`. Thus global multiplication is not jointly continuous at (0,0), although all the displayed fixed-stage maps are jointly continuous. This argument uses no coefficient-field section `C_K→A`.
 - `K=Frac W(𝔽_p(s)^perf)` is allowed despite being infinite over `ℚ_p`; `K₀=K`, and no finite-residue-field or local compactness assumption is inserted.
 - `ξ∈pA_max`, and the map from the principal envelope sends every `γ_n(ξ)` to
@@ -717,7 +726,37 @@ Galois transform, forcing every coefficient to be fixed and hence to lie in `B^{
 Dimension bounds and the period-line invertibility criterion characterizing dimension equality are stated
 for finite-dimensional continuous `V`, as in the usual regularity theorem.
 
-*Needs:* §§5.1–5.6, 6.1, 7.1; Mathlib fraction fields, invariants and finite-dimensional linear algebra.
+**Stable period lines and invertibility.** This section owns the classification and unit statements
+for the concrete period rings, at the general base of the Conventions. Put `P₀=W(k̄)[1/p]`, the
+completed maximal unramified constants inside `C_K`, and let P be its algebraic closure inside
+`C_K`. Use the unique compatible Henselian lift of these algebraic constants into `B_dR⁺`.
+For nonzero b in `B_dR` whose `ℚ_p`-line is `G_K`-stable, prove `b=a·t^i` for some integer i and
+`a∈Pˣ`, algebraic over `P₀`. If b lies in `B_cris` or `B_st`, prove `a∈P₀ˣ`; in particular b
+lies in `B_crisˣ`. These descriptions refer to a chosen period t only to state a presentation;
+the stable-line and invertibility statements are intrinsic. Prove the classification, the fact
+that every nonzero stable rational line in `B_cris` or `B_st` consists of units, and their
+compatibility as one development on the same rings. Do not make a finite coefficient-field
+choice part of the ring statement.
+
+Use the first nonzero de Rham graded piece to determine i; apply the Tate–Sen character criterion
+of §2.8 to the normalized degree-zero period and completed unramified descent of §2.5 to its
+unramified factor. For the crystalline case, the Frobenius/valuation argument of Brinon–Conrad
+Proposition 9.1.6 identifies the normalized factor with a unit in the unramified constants.
+For `B_st=B_cris[u]`, compare top polynomial coefficients under the Galois action; the same
+classification and §5.5's logarithmic transcendence exclude positive u-degree for a stable
+rational line. This gives the semistable unit statement without an independent classification
+in a consumer. PadicHodgeTheory §3.1 imports this entire concrete package and retains the
+abstract regular-period-ring/admissible-category theorem.
+
+*Source:* Brinon–Conrad, Proposition 9.1.6 and proof, pp.131–132, and Proposition 9.2.11 and proof,
+p.144, for the crystalline and semistable regularity/period-line arguments.
+
+**Checks.** The stable line generated by t is not a unit line in `B_dR⁺`, which is why that plus
+ring is excluded from the invertibility statement. In `B_cris` it is a unit line. An unramified
+character may have a period in `P₀` not algebraic over K; the classification does not replace
+`P₀` by the algebraic maximal unramified extension.
+
+*Needs:* §§2.5, 2.8, 5.1–5.6, 6.1, 7.1; Mathlib fraction fields, invariants and finite-dimensional linear algebra.
 
 ### 7.3 Comparison-isomorphism predicates, implications and coefficient independence
 
@@ -767,7 +806,7 @@ For the semistable-to-de Rham step construct `K⊗_{K₀}D_st(V)→D_dR(V)` usin
 
 This section owns the general theorems. PadicHodgeTheory and FiniteFlatGroupsAndIntegralPadicHodgeTheory consume them, including finite-dimensional continuous and finite-`K` specializations. No finite residue field, local compactness, or embedding into `ℂ_p` is required. Retain §6.2’s algebraic identity `D_cris(V)=D_st(V)^(N_p=0)` for arbitrary V; dimension-equality characterizations remain separate finite-dimensional continuous corollaries.
 
-*Source:* Fontaine, Représentations p-adiques semi-stables, §§5.1–5.2 (the period comparison implications at perfect-residue base); Brinon–Conrad, Proposition 9.1.9 and the semistable/de Rham comparison in §9.2 for the finite-base presentation. The algebraic proof above uses the general period embeddings, injective comparison maps and scalar extension, rather than a dimension count.
+*Source:* Fontaine, Représentations p-adiques semi-stables, §5.1.7, pp.157–158 (the period comparison implications at perfect-residue base); Brinon–Conrad, Proposition 9.1.9, p.133, and Lemmas 9.2.12–9.2.13, p.145, at arbitrary perfect residue field. The algebraic proof above uses the general period embeddings, injective comparison maps and scalar extension, rather than a dimension count.
 
 *Needs:* §§5.4–5.5, 6.1–6.2, 7.1–7.2; Mathlib algebraic scalar extension, bases and faithful flatness.
 
