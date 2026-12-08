@@ -392,8 +392,9 @@ for that expression. Its coefficient of `xʲ` is `1/j!` for `j ≤ n` and `0` fo
   valuation with integer values on the nonzero elements of a ring, and a nonzero polynomial, the
   multiplicity of a rational number `q` among the Newton slopes is a multiple of the denominator
   of `q`. Proved, from the two face lemmas named above; not a target. Tau Ceti has the case in
-  which every slope of the polynomial is `q` (`Polynomial.den_dvd_card_newtonSlopes`, and with it
-  the divisibility of the degree of a factor, in
+  which every slope of the polynomial is `q` (`Polynomial.den_dvd_card_newtonSlopes`, in
+  `TauCeti/NumberTheory/NewtonPolygon/Slopes.lean`) and, from it, the divisibility of the degree
+  of a factor in that case (`Polynomial.den_dvd_natDegree_of_dvd`, in
   `TauCeti/NumberTheory/NewtonPolygon/Irreducible.lean`).
   The polygon of `eₙ` has several slopes (`n = 12`, `p = 2`: `−7/8` and `−3/4`), whence the form
   with multiplicities.
@@ -658,7 +659,7 @@ polynomial by the next statement).
 
 ### 6.2 Common prime divisors and Schur's theorem
 
-*Needs:* 5.1, 6.1; [ArithmeticDynamics] 6.17.
+*Needs:* 5.1, 6.1; Mathlib `Field.exists_primitive_element`; [ArithmeticDynamics] 6.17.
 
 - **Common prime divisors** (`infinite_setOf_forall_mem_primeDivisors`): finitely many nonconstant
   integer-valued polynomials have infinitely many common prime divisors (Prasolov, Theorem 5.1.6,
@@ -671,11 +672,12 @@ polynomial by the next statement).
 primes `p` with a root of `g` modulo `p`; these are prime divisors by 6.1. For the family, the
 first corollary of 5.1 gives `(deg fᵢ)! fᵢ ∈ ℤ[X]`, which changes prime divisors only at the
 primes dividing `(deg fᵢ)!`. Take a root `αᵢ` of each, a primitive element `α` of
-`ℚ(α₁, …, α_n)` with `αᵢ = φᵢ(α)`, `φᵢ ∈ ℚ[X]`, and an integer multiple `g` of the minimal
-polynomial of `α`: `g` divides `(deg fᵢ)! fᵢ(φᵢ(x))` in `ℚ[X]`. At the infinitely many primes `p`
+`ℚ(α₁, …, α_n)` (`Field.exists_primitive_element`) with `αᵢ = φᵢ(α)`, `φᵢ ∈ ℚ[X]`, and an
+integer multiple `g` of the minimal polynomial of `α`: `g` divides `(deg fᵢ)! fᵢ(φᵢ(x))` in
+`ℚ[X]`. At the infinitely many primes `p`
 outside the denominators that occur and with a root `β` of `g` modulo `p`, `φᵢ(β)` is a root of
-`fᵢ` modulo `p` for every `i`. Prasolov prints the union of the sets of prime divisors; his proof
-gives the intersection, stated here.
+`fᵢ` modulo `p` for every `i`. The English edition of Prasolov prints the union `M₁ ∪ ⋯ ∪ M_n`
+of the sets of prime divisors (p. 190); the proof gives the intersection, stated here.
 
 **Checks.**
 - `x² + 1` and `x² − 2` have below `200` the common prime divisors
@@ -766,7 +768,9 @@ Layer 5 for 6.2 and 6.3; [ArithmeticDynamics] 6.17 for 6.2; Tau Ceti Chebotarev;
 
 ### 7.2 Integral specializations and Schinzel's Lemma 2
 
-*Needs:* 6.4; [InverseGaloisAndArithmeticFundamentalGroups] IG.2.5.
+*Needs:* 6.4; Mathlib `MvPolynomial.schwartz_zippel_totalDegree`,
+`Field.exists_primitive_element`, `Field.finite_intermediateField_of_exists_primitive_element`;
+[InverseGaloisAndArithmeticFundamentalGroups] IG.2.5.
 
 - **Integral irreducible specialization** (`Polynomial.exists_irreducible_map_eval`): over a
   number field `K`, an irreducible `H ∈ K[t₁, …, t_r][y]`, monic in `y`, has an irreducible
@@ -796,16 +800,22 @@ vanish at `t₀`, the roots of `G` in `B` map injectively, and compatibly with `
 of `G(t₀, y)` in the fibre. So the Galois group of the fibre is transitive on the roots of
 `G(t₀, y)`, which are distinct, and `G(t₀, y)` is irreducible. *The count.* By IG.2.5 (*The
 integral thin-set count*), `E` has at most `C_E N^(r−1/2) log N` points `a ∈ ℤ^r` with `|aᵢ| ≤ N`,
-for `N ≥ 2`; the zeros of `D` among these points are at most `deg D · (2N + 1)^(r−1)` (Schinzel,
-§4.4, Lemma 1, p. 298); and the box has `(2N + 1)^r` points. For large `N` some integer point is
+for `N ≥ 2`; the zeros of `D` among these points are at most `deg D · (2N + 1)^(r−1)`, with
+`deg D` the total degree (the Schwartz–Zippel lemma `MvPolynomial.schwartz_zippel_totalDegree`
+for the set of the `2N + 1` integers `|a| ≤ N`; Schinzel, §4.4, Lemma 1, p. 298); and the box has
+`(2N + 1)^r` points. For large `N` some integer point is
 outside both sets.
 
 *(2) Descent to `K`.* Let `K = ℚ(θ)` of degree `n` and `H` as in the statement; `H` is irreducible
 over `K(t)` by Gauss's lemma. For an integer `c` put `G(t, y) = ∏_σ H^σ(t, y − cσ(θ))`, the
 product over the `n` embeddings `σ` of `K` in `ℂ`, a monic polynomial of degree `n · deg H` in
 `ℚ[t][y]`. If `β` is a root of `H` over `K(t)`, then `β + cθ` is a root of `G`, the field
-`K(t)(β)` has degree `n · deg H` over `ℚ(t)`, and for all but finitely many `c` the element
-`β + cθ` generates it; for such `c`, `G` is the minimal polynomial of `β + cθ` and is irreducible.
+`K(t)(β) = ℚ(t)(θ, β)` has degree `n · deg H` over `ℚ(t)`, and for all but finitely many `c` the
+element `β + cθ` generates it: the extension has a primitive element
+(`Field.exists_primitive_element`), hence finitely many intermediate fields
+(`Field.finite_intermediateField_of_exists_primitive_element`), and an intermediate field that
+contains `β + cθ` for two integers `c` contains `θ` and `β`. For such `c`, `G` is the minimal
+polynomial of `β + cθ` and is irreducible.
 Take `t₀ ∈ ℤ^r` from (1) with `G(t₀, y)` irreducible over `ℚ`, and let `γ` be a root of
 `H(t₀, y)`. Then `γ + cθ` is a root of `G(t₀, y)`, of degree `n · deg H` over `ℚ`, and it lies in
 `K(γ)`, of degree `n · [K(γ) : K] ≤ n · deg H`. So `[K(γ) : K] = deg H`, and `H(t₀, y)` is
@@ -833,7 +843,7 @@ infinitely many primes `𝔭` of `𝓞_K`. Choose `𝔭` above a prime `p` that 
 
 ### 7.3 The resolvent reduction
 
-*Needs:* Mathlib `FractionRing`.
+*Needs:* Mathlib `FractionRing`, `MvPolynomial.esymmAlgEquiv`.
 
 - **Resolvent** (`Polynomial.exists_monic_resolvent`): for a domain `A` of characteristic zero
   and a monic `F ∈ A[x]` irreducible over the fraction field, there is a monic `R ∈ A[y]` without
@@ -845,7 +855,8 @@ infinitely many primes `𝔭` of `𝓞_K`. Choose `𝔭` above a prime `p` that 
 the product over `0 < d < n` and over the `d`-element sub-multisets `S` of the roots of `F` of
 the factors `y − ∏_{a∈S}(c − a)`. Its coefficients are symmetric in the roots, hence integer
 polynomials in the coefficients of the monic `F` by the fundamental theorem of symmetric
-polynomials; so `R ∈ A[y]`, `R` is monic, and `R^φ` is the same construction for `F^φ`. A monic
+polynomials (`MvPolynomial.esymmAlgEquiv`, over `ℤ`); so `R ∈ A[y]`, `R` is monic, and `R^φ` is
+the same construction for `F^φ`. A monic
 factor of `F^φ` of degree `d` is `∏_{a∈S}(x − a)` for such an `S`, and its value at `φ(c)` is a
 root of `R^φ`; a reducible monic `F^φ` has such a factor. For the fraction field `k` of `A`: `F`
 is irreducible, so for each `S` the polynomial `∏_{a∈S}(u − a)`, a proper monic divisor of `F`,
@@ -863,8 +874,8 @@ interpolation; an integer `c` outside these finitely many values gives `R` witho
 
 ### 7.4 Theorem 46
 
-*Needs:* 7.1–7.3; Tau Ceti `Finsupp.exists_injOn_weight`,
-`MvPolynomial.coeff_aeval_X_pow_weight`.
+*Needs:* 7.1–7.3; Mathlib `MvPolynomial.schwartz_zippel_totalDegree`; Tau Ceti
+`Finsupp.exists_injOn_weight`, `MvPolynomial.coeff_aeval_X_pow_weight`.
 
 - **Hilbert's irreducibility theorem on a progression**
   (`MvPolynomial.exists_forall_irreducible_specialize`): over a number field `K`, let
@@ -882,8 +893,9 @@ The route uses two steps that are stated here with their inputs and carry no Lea
 - *Nonvanishing on a class.* For `0 ≠ P ∈ K[t₁, …, t_r]` and `N ≠ 0` there are a prime `p ∤ N`
   and `b ∈ ℤ^r` with `P(t) ≠ 0` for all `t ∈ ℤ^r`, `t ≡ b (mod p)`. Take `𝔭` of `𝓞_K` above a
   prime `p ∤ N`, `p > deg P`, at which the coefficients of `P` are integral and not all zero
-  modulo `𝔭`. By Schinzel, §4.4, Lemma 1, p. 298, over the residue field, with `U` the image of
-  `ℤ`, of `p` elements, the reduction of `P` has at most `deg P · p^(r−1) < p^r` zeros in `U^r`;
+  modulo `𝔭`. By the Schwartz–Zippel lemma (`MvPolynomial.schwartz_zippel_totalDegree`;
+  Schinzel, §4.4, Lemma 1, p. 298) over the residue field, with `U` the image of `ℤ`, of `p`
+  elements, the reduction of `P` has at most `deg P · p^(r−1) < p^r` zeros in `U^r`;
   a point `b` that is not a zero serves.
 - *Several variables to one.* For an irreducible `F ∈ K[t][x₁, …, x_s]` involving some `xₖ` and
   `d` greater than its degree in each `xₖ`, let `S_d F ∈ K[t][x]` be its image under
@@ -999,6 +1011,16 @@ route above, the resolvent reduction and Theorem 46 (Layer 7).
 - `fwdDiff_iter_eq_sum_shift`, `RatFunc.eval`: differences and rational functions (Layer 5).
 - `ZMod`, `MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group`,
   `IsDedekindDomain.HeightOneSpectrum`: residues, Burnside's lemma and primes of `𝓞_K` (Layer 6).
+- `Field.exists_primitive_element`, `Field.finite_intermediateField_of_exists_primitive_element`:
+  a finite separable extension of fields is generated by one element, and an algebraic extension
+  generated by one element has finitely many intermediate fields (6.2, 7.2).
+- `MvPolynomial.schwartz_zippel_totalDegree`: the Schwartz–Zippel lemma, a nonzero polynomial `P`
+  in `n` variables over a domain has at most `deg P · |S|^(n−1)` zeros in `Sⁿ` for a finite set
+  `S`, with `deg P` the total degree; there as the inequality between the number of zeros divided
+  by `|S|ⁿ` and `deg P / |S|` (7.2, 7.4).
+- `MvPolynomial.esymmAlgEquiv`: the fundamental theorem of symmetric polynomials, the algebra of
+  symmetric polynomials in `n` variables is the polynomial algebra on the elementary symmetric
+  polynomials `e₁, …, eₙ` (7.3).
 - `FractionRing`: Layer 7.
 
 ### From Tau Ceti

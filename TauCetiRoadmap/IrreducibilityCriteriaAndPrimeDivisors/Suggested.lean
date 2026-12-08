@@ -510,6 +510,8 @@ theorem infinite_setOf_forall_mem_primeDivisors {ι : Type*} (s : Finset ι) (f 
     {p : ℕ | p.Prime ∧ ∀ i ∈ s, p ∈ primeDivisors (f i)}.Infinite := by
   sorry
 
+#check @Field.exists_primitive_element
+
 /-- **Schur's theorem** (Pólya–Szegő, Part VIII, Problem 108, p. 131; Prasolov, Theorem 5.1.6,
 p. 190): a nonconstant integer-valued polynomial has infinitely many prime divisors. Derived: it
 is the case of one polynomial of `infinite_setOf_forall_mem_primeDivisors`. -/
@@ -624,6 +626,10 @@ theorem exists_prime_forall_not_isRoot_map_eval {K : Type*} [Field K] [NumberFie
   sorry
 
 end Polynomial
+
+#check @MvPolynomial.esymmAlgEquiv
+#check @MvPolynomial.schwartz_zippel_totalDegree
+#check @Field.finite_intermediateField_of_exists_primitive_element
 
 namespace MvPolynomial
 
