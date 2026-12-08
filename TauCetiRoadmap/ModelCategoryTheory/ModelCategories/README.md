@@ -38,7 +38,8 @@ colimit cocones by a universal property in the homotopy category of diagrams, sh
 structure on diagrams for which the colimit functor is left Quillen computes them, and develops the case of
 squares. Layer 4 introduces the three classes of model categories for which existence theorems hold and
 proves Smith's theorem. Layer 5 transports model structures along adjunctions. Layer 6 applies Layer 5 to
-diagram categories and returns to Layer 3 with the existence of all homotopy colimits and Kan extensions.
+diagram categories and returns to Layer 3 with the homotopy colimit and limit functors, computed by
+cofibrant and fibrant replacement of diagrams, and homotopy Kan extensions.
 
 ## Conventions
 
@@ -102,7 +103,7 @@ derived functor of `F ⋙ L_D ⋙ G`. Dually for right derived functors, compute
 (Cisinski, Prop. 2.3.3, Cor. 2.3.4.)
 
 *Needs:* §1.1.1; Mathlib `Derives.hasPointwiseLeftDerivedFunctor`, `Derives.isLeftDerivedFunctor_iff_isIso`
-and their duals; Tau Ceti `main` (after `2fd255d`) `LocalizerMorphism.Derives.isLeftDerivedFunctor_comp`,
+and their duals; Tau Ceti `LocalizerMorphism.Derives.isLeftDerivedFunctor_comp`,
 `LocalizerMorphism.Derives.isRightDerivedFunctor_comp`.
 
 **1.1.3.** Prove: for model categories `C`, `C'`, `C''` and functors `F : C ⥤ C'`, `F' : C' ⥤ C''` that
@@ -150,8 +151,8 @@ weak equivalences as in §1.1.1 such that `F(X, −)` and `F(−, Y)` send trivi
 objects into `W_D` for cofibrant `X`, `Y`. Then `F` is derived by the product of the cofibrant derivability
 structures, and has a left derived bifunctor computed on pairs of cofibrant objects. (Hovey, Prop. 4.3.1.)
 
-*Needs:* §1.1.1; Mathlib product derivability structures, `IsLeftDerivedFunctor₂`; Tau Ceti `main` (after
-`2fd255d`) `LocalizerMorphism.Derives.isLeftDerivedFunctor₂_comp`.
+*Needs:* §1.1.1; Mathlib product derivability structures, `IsLeftDerivedFunctor₂`; Tau Ceti
+`LocalizerMorphism.Derives.isLeftDerivedFunctor₂_comp`.
 
 **Checks.**
 
@@ -234,9 +235,10 @@ applications*, Prop. E.1.10.)
 *Proof route.* The trivial fibrations are determined by the cofibrations; so are cylinders, hence the
 homotopy relation on maps from a cofibrant object to a fibrant one; a map between cofibrant objects is a
 weak equivalence exactly when it induces bijections on homotopy classes of maps into every fibrant object,
-and every map is connected to one between cofibrant objects by trivial fibrations.
+by §1.1.4 and the Yoneda lemma in the homotopy category, and every map is connected to one between
+cofibrant objects by trivial fibrations.
 
-*Needs:* Mathlib `bijective_leftHomotopyClassToHom`, `Cylinder`.
+*Needs:* §1.1.4; Mathlib `bijective_leftHomotopyClassToHom`, `Cylinder`.
 
 ### 2.4 Quillen bifunctors
 
@@ -662,11 +664,28 @@ Rem. A.2.8.6.)
 
 *Needs:* §6.1.2, §2.1.1.
 
-**6.2.2.** Prove: for an accessible model category `M` and every small category `J`, every diagram has a
-cocone exhibiting a homotopy colimit and a cone exhibiting a homotopy limit; the homotopy colimit is a
-functor on the homotopy category of `J ⥤ M`, left adjoint to `Ho(const)`.
+**6.2.2.** Prove: for an accessible model category `M` and a small category `J`, `colim : (J ⥤ M) ⥤ M`
+composed with a localization `L` of `M` has a left derived functor `Lcolim` for the levelwise weak
+equivalences, left adjoint to `Ho(const)` with the derived counit, so the hypothesis of §3.1.3 holds: `Lcolim`
+is the homotopy colimit functor on the homotopy category of `J ⥤ M`, and a cocone on `F` with point `X`
+exhibits a homotopy colimit exactly when the induced map `Lcolim F ⟶ L X` is an isomorphism. The colimit
+cocone of a projectively cofibrant diagram exhibits a homotopy colimit, and every diagram `F` receives a
+levelwise trivial fibration `F' ⟶ F` from a projectively cofibrant `F'`, so that `Lcolim F` is isomorphic to
+`L (colim F')`. Dually, `lim` composed with the localization has a right derived functor `Rlim`, right adjoint
+to `Ho(const)`, the homotopy limit functor; the limit cone of an injectively fibrant diagram exhibits a
+homotopy limit, and every diagram `F` maps by a levelwise trivial cofibration `F ⟶ F''` to an injectively
+fibrant `F''`, so that `Rlim F` is isomorphic to `L (lim F'')`. A cocone on `F` itself need not exhibit a
+homotopy colimit (Checks below). (Cisinski, 2.3.14, Def. 2.3.20, Ex. 2.3.21; HTT, text after Prop. A.2.8.7 and
+Rem. A.2.8.8, for homotopy limits in combinatorial `M`.)
 
-*Needs:* §3.1.4, §6.2.1.
+*Proof route.* By §6.2.1 for the functor from `J` to the terminal category, `colim ⊣ const` is a Quillen
+adjunction for the projective structure and `const ⊣ lim` for the injective one (§6.1.2). Apply §3.1.4 to
+the projective structure, and to `Mᵒᵖ` with the model structure on `Jᵒᵖ ⥤ Mᵒᵖ` transported from the
+opposite of the injective structure along `(J ⥤ M)ᵒᵖ ≌ Jᵒᵖ ⥤ Mᵒᵖ`. The replacements are the
+factorizations of `∅ ⟶ F` in the projective structure and of `F ⟶ ∗` in the injective one; projective
+trivial fibrations and injective trivial cofibrations are levelwise.
+
+*Needs:* §3.1.4, §6.1.2, §6.2.1; Mathlib the model structure on `Cᵒᵖ`, `ModelCategory.transport`.
 
 **6.2.3.** Define: for `f : D ⥤ D'`, `F : D ⥤ M`, `G : D' ⥤ M`, a map `F ⟶ f^* G` *exhibits `G` as a
 homotopy left Kan extension of `F` along `f`* by the universal property of §3.1.1 with `Ho(f^*)` in place of
@@ -686,23 +705,36 @@ of this form preserves projectively cofibrant diagrams.
 
 **6.2.5.** Prove, for an accessible model category: if `J` has a terminal object `t`, a cocone on `F : J ⥤ M`
 exhibits a homotopy colimit exactly when its component at `t` is a weak equivalence; restriction along a
-functor `u : J' ⥤ J` that is a right adjoint preserves cocones exhibiting homotopy colimits; and a cocone on
-a diagram indexed by `J × J'` exhibits a homotopy colimit exactly when it does so for the diagram on `J` of
-homotopy colimits over `J'`.
+functor `u : J' ⥤ J` that is a right adjoint preserves cocones exhibiting homotopy colimits; and if
+`F ⟶ pr^* G` exhibits `G : J ⥤ M` as a homotopy left Kan extension of `F : J × J' ⥤ M` along the projection
+`pr : J × J' ⥤ J`, then a cocone on `G` exhibits a homotopy colimit exactly when the composite cocone on `F`
+does.
 
-*Needs:* §6.2.2, §6.2.4.
+*Proof route.* For the last clause, `colim` over `J × J'` is the composite of `pr_!` and `colim` over `J`,
+both left Quillen for the projective structures (§6.2.1), so by §1.1.3 `Lcolim` over `J × J'` is the
+composite of `L pr_!` and `Lcolim` over `J`. The map from `Lcolim F` to the point of the composite cocone
+is then `Lcolim (L pr_! F) ⟶ Lcolim G`, an isomorphism by §6.2.3, followed by the map from `Lcolim G` to the
+point of the cocone on `G`.
+
+*Needs:* §1.1.3, §6.2.2, §6.2.3, §6.2.4.
 
 **6.2.6.** Prove: for a left Quillen bifunctor `⊗ : K ⥤ L ⥤ M` that is the left adjoint of an adjunction
 of two variables, between accessible model categories with small colimits, and a small category `D`, the
 functor tensor product `K^{Dᵒᵖ} × L^D ⥤ M`, the coend of `X(d) ⊗ Y(d')`, is a left Quillen bifunctor for the
 projective structure on one side and the injective structure on the other. (HTT, Rem. A.2.9.27.)
 
-*Proof route.* HTT's, for the projective structure on `L^D`: the pushout-product with an injective
-cofibration `i` of `K^{Dᵒᵖ}` preserves colimits in the other variable, so it suffices to treat a generating
-projective cofibration `D(d, −) · j`; by the co-Yoneda lemma the coend reduces the pushout-product to
-`i(d) □ j`, a cofibration by §2.4.1 since injective cofibrations are levelwise, trivial if `i` or `j` is.
+*Proof route.* For the projective structure on `L^D`, the injective case being symmetric, through the
+adjunction of two variables, which needs no generators: the functor tensor product is the left adjoint of
+an adjunction of two variables, so it preserves initial objects in each variable, and its pullback-hom
+of an injective cofibration `i` of `K^{Dᵒᵖ}` and a fibration `p` of `M` is, at `d`, the pullback-hom of
+`i(d)` and `p`. By Mathlib `ParametrizedAdjunction.hasLiftingProperty_iff`, a projective
+cofibration `j` gives `i □ j` lifting against `p` exactly when `j` lifts against that pullback-hom. Since
+injective cofibrations are levelwise, each `i(d)` is a cofibration, and §2.4.1 with the same lemma makes
+the pullback-hom of `i(d)` and `p` a fibration, trivial if `i` or `p` is; projective cofibrations lift
+against levelwise trivial fibrations and projective trivial cofibrations against levelwise fibrations.
 
-*Needs:* §2.4.1, §6.1.2, §6.1.3; Mathlib `coend`.
+*Needs:* §2.4.1, §6.1.2; Mathlib `coend`, `ParametrizedAdjunction.hasLiftingProperty_iff`,
+`Functor.PullbackObjObj`.
 
 **Checks.**
 
@@ -710,6 +742,16 @@ projective cofibration `D(d, −) · j`; by the co-Yoneda lemma the coend reduce
   structure, the projective and injective structures coincide. For `M` the injective–surjective structure,
   a `G`-set is projectively cofibrant exactly when `G` acts freely on it, and every `G`-set is injectively
   cofibrant.
+- A cocone on a diagram need not exhibit its homotopy colimit, though a cofibrant replacement's colimit
+  cocone does. In bounded-below cochain complexes of abelian groups, with cofibrations the monomorphisms
+  and the projective structure on spans of §3.2.1 (this category is not locally presentable, so `Lcolim`
+  here is that of §3.1.4), take the span `0 ⟵ S ⟶ 0`, `S` the complex `ℤ` in degree
+  `n`. Every cocone on it factors through the colimit cocone with point `0`, so its map from `Lcolim`
+  factors through `L 0 = 0`. The span `D' ⟵ S ⟶ D'`, with `D'` the complex `ℤ = ℤ` in degrees `n − 1`, `n`
+  containing `S` in degree `n`, is projectively cofibrant and maps to `0 ⟵ S ⟶ 0` by a levelwise
+  quasi-isomorphism; its colimit `D' ⊔_S D'` has `ℤ ⊕ ℤ` in degree `n − 1`, `ℤ` in degree `n` and
+  differential the sum, so its only cohomology is `ℤ` in degree `n − 1`: `Lcolim` is the shift of `S`,
+  which is not `0`.
 - For `D` the arrow category the projective cofibrant objects are the cofibrations between cofibrant
   objects and the injective fibrant objects the fibrations between fibrant objects; in simplicial sets with
   cofibrations the monomorphisms, the arrow `Δ[0] ⊔ Δ[0] ⟶ Δ[0]` is injectively cofibrant and not
@@ -723,12 +765,12 @@ Layers 1–5; Parts AccessibleLimits, WeakFactorizationSystems.
 
 Part ReedyCategories uses §1.1.1, §2.1.1, §2.4.1, §3.1.4, §3.2.1, §4.1.1 and §6.1.2. Part
 CylinderModelStructures uses §2.1.1, §2.3.2, §3.3.2, §4.1.1 and §4.2.3. Part KanQuillen uses §2.1.1, §2.3.2,
-§3.1.4, §3.2.2–§3.2.6, §3.3.1, §3.3.2, §3.3.4, §4.1.1, §6.1.3 and §6.2.2. Part MonoidalModelCategories uses §1.1.1,
-§1.1.4, §1.3.1, §2.1.1–§2.1.3, §2.2.1, §2.4.1, §3.1.4, §3.2.5, §3.3.1, §4.1.1, §5.1.3, §5.2.1, §6.1.1–§6.1.3,
-§6.2.2 and §6.2.6. Part EnrichedHomotopyTheory uses §1.1.1, §2.1.1, §2.2.1, §3.1.1, §3.3.1, §4.1.3, §4.1.4,
-§4.3.2, §5.1.2, §5.1.3, §6.1.2 and §6.2.2. Part BousfieldLocalization uses §1.1.1, §1.1.4, §2.1.1, §2.1.3,
-§2.1.4, §2.2.1, §2.3.2, §2.4.1, §3.1.1, §3.1.4, §3.2.5, §3.2.6, §3.3.1, §4.1.1–§4.1.3, §4.2.1, §4.2.2,
-§6.1.2–§6.1.4 and §6.2.2.
+§3.1.4, §3.2.2–§3.2.6, §3.3.1, §3.3.2, §3.3.4, §4.1.1, §6.1.3 and §6.2.2. Part MonoidalModelCategories uses
+§1.1.1, §1.1.4, §1.3.1, §2.1.1–§2.1.3, §2.2.1, §2.4.1, §3.1.4, §3.2.5, §3.3.1, §4.1.1, §5.1.3, §5.2.1,
+§6.1.1–§6.1.3, §6.2.2 and §6.2.6. Part EnrichedHomotopyTheory uses §1.1.1, §2.1.1, §2.2.1, §3.1.1, §3.3.1,
+§4.1.3, §4.1.4, §4.3.2, §5.1.2, §5.1.3, §6.1.2 and §6.2.2. Part BousfieldLocalization uses §1.1.1, §1.1.4,
+§2.1.1, §2.1.3, §2.1.4, §2.2.1, §2.3.2, §2.4.1, §3.1.1, §3.1.4, §3.2.5, §3.2.6, §3.3.1, §4.1.1–§4.1.3, §4.2.1,
+§4.2.2, §6.1.2–§6.1.4 and §6.2.2.
 
 ## Scope and ownership
 
@@ -738,7 +780,7 @@ homotopy relations and the fundamental lemma; the homotopy categories of cofibra
 objects; the left derivability structure of cofibrant objects and the right derivability structure of
 fibrant objects; Mathlib's localizer morphisms, derivability structures, pointwise and total derived
 functors, derived functors of bifunctors, derived adjunctions, Guitart exact squares; Tau Ceti's absoluteness
-of derived functors computed by a derivability structure, at Tau Ceti `main` after the pinned revision.
+of derived functors computed by a derivability structure (see "From Tau Ceti").
 
 The roadmap GeneralizedCohomology (stage G2) constructs the model structures it uses on pointed simplicial
 sets `Under Δ[0]` and on symmetric spectra, and owns those instances; §2.1.2 is the model structure on
@@ -775,9 +817,11 @@ Bousfield localization (Part BousfieldLocalization).
   `HasLeftDerivedFunctor₂`, `Adjunction.derived`.
 - `CategoryTheory/GuitartExact/`: `TwoSquare.GuitartExact`, the comma-square and base-change statements.
 - `CategoryTheory/LiftingProperties/Adjunction.lean`: `Adjunction.hasLiftingProperty_iff`.
-  `CategoryTheory/Limits/Shapes/Pullback/PullbackObjObj.lean`: `Functor.PushoutObjObj`.
-  `CategoryTheory/Limits/Shapes/End.lean`: `coend`. `CategoryTheory/Comma/Over/Basic.lean`:
-  `Over.opEquivOpUnder`.
+  `CategoryTheory/LiftingProperties/ParametrizedAdjunction.lean`:
+  `ParametrizedAdjunction.hasLiftingProperty_iff`.
+  `CategoryTheory/Limits/Shapes/Pullback/PullbackObjObj.lean`: `Functor.PushoutObjObj`,
+  `Functor.PullbackObjObj`. `CategoryTheory/Limits/Shapes/End.lean`: `coend`.
+  `CategoryTheory/Comma/Over/Basic.lean`: `Over.opEquivOpUnder`.
 - `CategoryTheory/Category/Cat/Colimit.lean`: colimits in `Cat`. `CategoryTheory/Presentable/`:
   `IsCardinalLocallyPresentable.iff_exists_isStrongGenerator`, the solution-set condition for accessible
   functors (`SolutionSetCondition.lean`).
@@ -790,7 +834,7 @@ Bousfield localization (Part BousfieldLocalization).
 
 ### From Tau Ceti
 
-- At Tau Ceti `main` after the pinned revision `2fd255d`:
+- In Tau Ceti `main`, not yet at the pinned revision:
   `TauCeti/CategoryTheory/Localization/DerivabilityStructure/Derives.lean`, with
   `CategoryTheory.LocalizerMorphism.Derives.isLeftDerivedFunctor_comp`,
   `CategoryTheory.LocalizerMorphism.Derives.isRightDerivedFunctor_comp` (§1.1.2) and
