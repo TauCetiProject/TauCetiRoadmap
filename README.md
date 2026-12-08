@@ -172,6 +172,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Coleman integration and noncritical Dirichlet `L`-values](TauCetiRoadmap/ColemanIntegration/README.md)
 - [Coleman integration, part ii — harmonic realizations, indices and descent](TauCetiRoadmap/ColemanIntegrationPartII/README.md)
 - [Coleman power series, local units and cyclotomic-unit quotients](TauCetiRoadmap/ColemanPowerSeries/README.md)
+- [Combinatorial discrepancy](TauCetiRoadmap/CombinatorialDiscrepancy/README.md)
 - [Combinatorial Heegaard Floer and grid homology](TauCetiRoadmap/CombinatorialHeegaardFloer/README.md)
 - [Combinatorics of words](TauCetiRoadmap/CombinatoricsOfWords/README.md)
 - [Communication complexity](TauCetiRoadmap/CommunicationComplexity/README.md)
@@ -288,6 +289,8 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Equidistribution, three gaps and rhythm on the circle](TauCetiRoadmap/Equidistribution/README.md)
 - [Equivalence of Gaussian measures and infill asymptotics](TauCetiRoadmap/EquivalenceOfGaussianMeasuresAndInfillAsymptotics/README.md)
 - [Equivariant intersection theory and Picard groups of quotient stacks](TauCetiRoadmap/EquivariantIntersectionTheory/README.md)
+- [Equivariant layers and convolutional networks](TauCetiRoadmap/EquivariantLayersAndConvolutionalNetworks/README.md)
+- [Error guarantees for markov chain monte carlo on finite state spaces](TauCetiRoadmap/MarkovChainMonteCarloGuarantees/README.md)
 - [Euclidean isoperimetry, sharp inequalities, and rigidity](TauCetiRoadmap/Isoperimetry/README.md)
 - [Euclidean Jordan algebras, symmetric cones and sequential products](TauCetiRoadmap/EuclideanJordanAlgebras/README.md)
 - [Euclidean motion groups and Bessel functions](TauCetiRoadmap/SpecialFunctionsMotionGroupsBessel/README.md)
@@ -333,6 +336,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Foams](TauCetiRoadmap/Foams/README.md)
 - [Forcing, generic extensions, and Boolean-valued semantics](TauCetiRoadmap/Forcing/README.md)
 - [Formal algebraic connections, loop gauge groupoids and opers](TauCetiRoadmap/FormalConnectionsOpers/README.md)
+- [Formal Lagrange inversion](TauCetiRoadmap/FormalLagrangeInversion/README.md)
 - [Formal Laurent fields, Puiseux expansions and continuous differential calculus](TauCetiRoadmap/FormalLaurentPuiseux/README.md)
 - [Foundations of adic spaces, part II — morphisms and analytification](TauCetiRoadmap/AdicSpacesPartII/README.md)
 - [Foundations of adic spaces, part III — formal geometry, formal models and coherent sheaves](TauCetiRoadmap/AdicSpacesPartIII/README.md)
@@ -407,6 +411,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Group schemes over a base](TauCetiRoadmap/GroupSchemesOverABase/README.md)
 - [Gröbner bases, affine semigroups and algebraic degenerations](TauCetiRoadmap/GroebnerGeometry/README.md)
 - [Habiro cohomology foundations, Part II — trace q-Hodge pairs and their Habiro descent](TauCetiRoadmap/HabiroCohomologyFoundationsPartII/README.md)
+- [Hadamard products, diagonals and D-finite series](TauCetiRoadmap/HadamardProductsAndDFiniteSeries/README.md)
 - [Hamiltonian cycles](TauCetiRoadmap/HamiltonianCycles/README.md)
 - [Hamiltonian Floer operations: geometric product and multiplicative PSS](TauCetiRoadmap/HamiltonianFloerOperations/README.md)
 - [Hamilton–Jacobi equations and scalar conservation laws](TauCetiRoadmap/HamiltonJacobiAndConservationLaws/README.md)
@@ -448,6 +453,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Hyperbolic dynamics and thermodynamic formalism](TauCetiRoadmap/HyperbolicDynamicsAndThermodynamicFormalism/README.md)
 - [Hyperelliptic curves — Weierstrass models, genus-2 invariants, minimal models and cluster pictures](TauCetiRoadmap/HyperellipticCurves/README.md)
 - [Hypergeometric motives over ℚ](TauCetiRoadmap/HypergeometricMotives/README.md)
+- [Hypergradients and bilevel optimization](TauCetiRoadmap/HypergradientsAndBilevelOptimization/README.md)
 - [Hölder maps between manifolds and Hölder diffeomorphism groups](TauCetiRoadmap/HolderMapsBetweenManifolds/README.md)
 - [Igusa varieties and torsion concentration, Part II: compact unitary Shimura varieties](TauCetiRoadmap/IgusaVarietiesAndTorsionConcentrationPartII/README.md)
 - [Igusa varieties, compactified period fibres and torsion concentration](TauCetiRoadmap/IgusaVarietiesAndTorsionConcentration/README.md)
@@ -571,6 +577,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Mixed Hodge modules, exponential mixed Hodge structures and the irregular Hodge filtration](TauCetiRoadmap/MixedHodgeModulesAndIrregularHodgeTheory/README.md)
 - [Mixing of finite Markov chains](TauCetiRoadmap/MarkovChainMixing/README.md)
 - [Modal logic completeness](TauCetiRoadmap/ModalLogicCompleteness/README.md)
+- [Model category theory](TauCetiRoadmap/ModelCategoryTheory/README.md)
 - [Modular characters and blocks, Part II — the Glauberman correspondence and heights of characters](TauCetiRoadmap/ModularCharactersAndBlocksPartII/README.md)
 - [Modular curves, following Katz–Mazur](TauCetiRoadmap/ModularCurves/README.md)
 - [Modular curves, Part II — uniformization, integral boundary and Hecke cohomology](TauCetiRoadmap/ModularCurvesPartII/README.md)
@@ -1135,6 +1142,52 @@ reviewers, can act on it without guessing.
   definition, section or roadmap, and a definition with no natural test has none. Every Check must
   be true and must test something, and a key definition with an evident plausible wrong variant
   deserves one that tells the two apart.
+
+- **State each section's inputs in a `*Needs:*` line.** A section closes its statement, before any
+  Checks, with a paragraph beginning `*Needs:*`; a section whose targets use different inputs may
+  give one per target, and needs them all. Tooling reads these lines, so write each reference in a
+  form it knows: the roadmap's own section ids (`§2.1`, `§§2.1–2.3`) and layers (`Layer 1`), and
+  for another roadmap its name and an id or layer (`AdicSpaces §0.5`, `SeibergWittenTheory §3.4`,
+  `StableReduction Layer 2`). `Mathlib …` and `Tau Ceti …` name library material and create no
+  dependency; end such a run with `;` before the next reference. An alternative ("§2.1 or
+  §2.2") is not a list of needs, and tooling cannot tell which route a contributor will take:
+  choose the route, or name it in the line and keep the other as a remark outside it.
+
+- **Keep the `*Needs:*` paragraph to needs.** Every sentence of the paragraph is read as a need,
+  not only the first. A pointer forward (`used by §4.5`), a note about a consumer (`KleinianGroups
+  states the Bianchi case`), a negation (`no Layer 6 input`) and any other remark go in the
+  section's prose, before the paragraph or after a blank line. Left inside it, such a sentence
+  makes the section wait for work that in fact waits for the section.
+
+- **Scope a layer's `Dependencies` block, and keep section numbers.** A section without its own
+  line takes its needs from its layer's `Dependencies` block, so a sentence there about some of
+  the layer's sections names them (`§§2.1–2.3 use Layers 0–1`). A section number, once published,
+  is not reused for different mathematics: other roadmaps' citations and work already done point
+  at it.
+
+- **Divide a layer into sections.** A section is the unit that is cited, scheduled and marked
+  done, so a layer of more than a page or two is divided into numbered sections (`### 2.3 Title`),
+  each with its own targets and `*Needs:*` paragraph. A layer left as one block can only be needed
+  whole: a consumer of its first definition then waits for its last theorem.
+
+- **Cite a section by the id its heading carries.** `§2.4` means the heading `### 2.4`; another
+  roadmap's section is its name and that id. A label no heading has (an abbreviation of the
+  roadmap's name before the number, a letter for a group of sections, a former numbering) resolves
+  to nothing, and the citing section cannot be ordered until it is corrected. When a roadmap is
+  renumbered, the citations of it change in the same pull request. Cite the sections used: `Layer
+  3` asks for every section of the layer, including ones added later. Before a bare `Layer N` that
+  belongs to this roadmap, after another roadmap has been named in the same sentence, end the other
+  roadmap's references with `;` first (`Beta §1.1; Layer 3`): a `§` alone continues the other
+  roadmap's list, and this roadmap's own name is not read there.
+
+- **No cycle among stated needs.** The needs of all roadmaps together must admit an order of work:
+  no section may need, directly or through others, a section that needs it. A cycle is usually one
+  of two things. A remark inside a `*Needs:*` paragraph: move it out. Or two sections that each
+  use part of the other: keep in the earlier section the part that stands on its own, and state
+  the part that uses the later section as a new section at the end of the layer where it can
+  first be done, with its own `*Needs:*` paragraph, updating the citations of what moved. The
+  same holds between roadmaps, where the new section goes in the roadmap that is later in the
+  order of suppliers.
 
 ### Prototyping
 
