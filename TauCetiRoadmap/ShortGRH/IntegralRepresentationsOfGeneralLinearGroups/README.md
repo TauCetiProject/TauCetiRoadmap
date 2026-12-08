@@ -146,6 +146,8 @@ of one family of fillings, for instance the standard bideterminants, are a basis
 ring, with Weyl's character, and that the model is the induced module over every ring (1.2), and gives the Schur
 matrices, the matrices of the action on the Weyl module, their properties and the representation over `ℂ` (1.3).
 
+<a id="11-the-polynomial-model"></a>
+
 ### 1.1 The dual Weyl and Weyl modules in the polynomial model
 
 *Origin:* definitions and conventions: the induced module and the Weyl module of a split reductive group, with the
@@ -275,6 +277,8 @@ Both sides are polynomials in the entries of `z` with integer coefficients, and 
 `New.schurDetExp`, `New.FitsRanks`, `New.schur`, `New.highestPoly`, `New.weylKernel`, `New.weylGram`, `New.toPoly`,
 `New.fockPairing`, `New.hookNumber`, `New.fockPairing_linSubst`, `New.fockPairing_rowSubst`);
 `Lib/GLn/SchurModule/TensorModel` (`New.ColumnFilling`, `New.fillingPoly`, `New.fillingMatrix`, `New.minorsMatrix`)
+
+<a id="12-a-basis-of-products-of-minors-over-every-ring-and-its-character"></a>
 
 ### 1.2 Bases of products of minors over every ring, the character, and the induced module
 
