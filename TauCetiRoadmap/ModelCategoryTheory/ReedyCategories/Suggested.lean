@@ -57,25 +57,18 @@ structure ReedyData (W₁ W₂ : MorphismProperty C) [W₁.IsMultiplicative] [W�
 variable {W₁ W₂ : MorphismProperty C} [W₁.IsMultiplicative] [W₂.IsMultiplicative]
   {α : Type*} [LinearOrder α] [OrderBot α] [SuccOrder α] [WellFoundedLT α]
 
-/-- A Reedy structure on a category whose isomorphisms are identities is a Mathlib `ReedyStructure`
-with the same degree function. (README §1.1.4.) -/
-def ReedyData.toReedyStructure (R : ReedyData W₁ W₂ α)
-    (h : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), IsIso f → identities C f) : ReedyStructure W₁ W₂ α where
-  deg := R.deg
-  lt₁ f hf hf' := R.lt₁ f hf (fun hi ↦ hf' (h f hi))
-  lt₂ f hf hf' := R.lt₂ f hf (fun hi ↦ hf' (h f hi))
-  nonempty_unique f := sorry
+/-- A Reedy structure on a category whose isomorphisms are identities gives a Mathlib
+`ReedyStructure` with the same degree function. (README §1.1.4.) -/
+theorem ReedyData.exists_reedyStructure (R : ReedyData W₁ W₂ α)
+    (h : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), IsIso f → identities C f) :
+    ∃ r : ReedyStructure W₁ W₂ α, r.deg = R.deg := by
+  sorry
 
-/-- A Mathlib `ReedyStructure` is a Reedy structure in the sense of the roadmap, with the same
+/-- A Mathlib `ReedyStructure` gives a Reedy structure in the sense of the roadmap, with the same
 degree function. (README §1.1.4.) -/
-noncomputable def ReedyData.ofReedyStructure (r : ReedyStructure W₁ W₂ α) : ReedyData W₁ W₂ α where
-  deg := r.deg
-  deg_eq_of_iso e := r.deg_eq_of_iso e
-  lt₁ := sorry
-  lt₂ := sorry
-  inf_eq := sorry
-  exists_fac f := ⟨r.mapFactorizationData f⟩
-  exists_iso := sorry
+theorem ReedyData.exists_of_reedyStructure (r : ReedyStructure W₁ W₂ α) :
+    ∃ R : ReedyData W₁ W₂ α, R.deg = r.deg := by
+  sorry
 
 end Structure
 
