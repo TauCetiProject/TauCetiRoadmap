@@ -49,7 +49,7 @@ Define `stepTimeEnergyCost ħ τ = ħ / (2 * τ)` and `hoppingEnergyScale ħ t N
 
 ### 3.1 Saturation at `d = 2, 3`, mode-1 variance bridge, and closed form at `d = 4` (`coherenceConstantSq_two`, `coherenceConstantSq_three`, `coherenceConstantSq_four_eq`, `coherenceConstantSq_eq_variance`, `coherenceConstantSq_eq_one_iff`)
 
-Verify `coherenceConstantSq 2 = 1`, `coherenceConstantSq 3 = 1`, `coherenceConstantSq 4 = (99 - 42 * Real.sqrt 5) / 5`, the mode-1 position-variance bridge `coherenceConstantSq d = 4 * ((d : ℝ) - 1) * Real.sin (theta d) ^ 2 / (((d : ℝ) + 1) * Real.cos (theta d) ^ 2) * (variance (positionOp a d) (modeOneState d) / a ^ 2)` for `2 ≤ d` and `a ≠ 0` (using `(((d + 1)² + 2) / 6) sin²θ - 1 = 2 sin²θ · Var_mode1(X / a)`), and the saturation characterization `coherenceConstantSq d = 1 ↔ d = 2 ∨ d = 3` for `2 ≤ d`.
+Verify `coherenceConstantSq 2 = 1`, `coherenceConstantSq 3 = 1`, `coherenceConstantSq 4 = (99 - 42 * Real.sqrt 5) / 5`, the mode-1 position-variance bridge `coherenceConstantSq d = 4 * ((d : ℝ) - 1) * Real.sin (theta d) ^ 2 / (((d : ℝ) + 1) * Real.cos (theta d) ^ 2) * (variance (positionOp a d) (modeOneState d) / a ^ 2)` for `2 ≤ d` and `a ≠ 0` (where the prefactor equals `Var H / (t * cos θ) ^ 2`, so `C_N(d)² = Var H · Var X / (a * t * cos θ)²`, using `(((d + 1)² + 2) / 6) sin²θ - 1 = 2 sin²θ · Var_mode1(X / a)`), and the saturation characterization `coherenceConstantSq d = 1 ↔ d = 2 ∨ d = 3` for `2 ≤ d`. (For `d = 0, 1`, the closed form takes junk values `2` and `0`.)
 *Proof sketch:* Direct closed-form evaluation of `coherenceConstantSq` on the `d`-site open chain and mode-1 position variance.
 
 ### 3.2 Strict positivity at `d = 4`, monotonicity, and two-sided bounds (`geometricGap_four_pos`, `coherenceConstantSq_strictMonoOn`, `one_lt_coherenceConstantSq_lt`)
@@ -83,7 +83,7 @@ With `0 < λ₁ < hT.eigenvalues i0`, prove `(x ⬝ᵥ ((T ^ k) *ᵥ x) - hT.eig
   - `MaxCurrentState/MandelstamTamm.lean`
   - `MaxCurrentState/UncertaintyRatio.lean` (`uncertaintyRatio_eq_one_iff`)
   - `MaxCurrentState/LongChainMonotonicity.lean` (`uncertaintyRatioSqForm_strictMonoOn`)
-  - `MaxCurrentState/LongChainLimit.lean` (`tendsto_uncertaintyRatio`, `one_lt_sqrt_pi_sq_div_three_sub_two`)
+  - `MaxCurrentState/LongChainLimit.lean` (`uncertaintyRatio_sq_eq_uncertaintyRatioSqForm` for `N ≥ 2` — external to this roadmap, identifying `C_N(d)` with the energy–position uncertainty ratio — `tendsto_uncertaintyRatio`, `one_lt_sqrt_pi_sq_div_three_sub_two`)
 - *Consumers:* `TightBindingAlphaModel` 1.1; downstream chain coherence constant (`coherenceConstant`, Layer 3) and transfer-matrix spectral-gap / correlation-decay bounds (`connected_bounds`, `connected_le_exp`, Layer 4).
 
 ## References
