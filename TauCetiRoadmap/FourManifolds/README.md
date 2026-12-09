@@ -3273,7 +3273,7 @@ From Mathlib, use `MvPolynomial`, its evaluation maps, `fderiv`, and
 `Projectivization.submodule` and `Projectivization.map` on the native
 projective quotient. These supply the polynomial and projective statements
 in Layer 7 without an assumed smooth atlas on their zero sets. From Tau Ceti,
-use `TopCat.singularCup` in `TauCeti.AlgebraicTopology.Cohomology.Cup` for
+use `TopCat.singularCup` in `TauCeti.AlgebraicTopology.Cohomology.Cup.Basic` for
 the cohomology pairing. Use
 `TauCeti.HomologicalOrientation.fundamentalClass` in
 `TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass` for a
@@ -3287,7 +3287,7 @@ Use `TauCeti.IntegralLattice.IsPosDef.finite_isometry` and
 `TauCeti.LinearAlgebra.IntegralLattice.PosDef.Finite` for finiteness of
 isometries into a definite integral lattice, without unimodularity. Use `TauCeti.IsLocallyFlat`,
 `TauCeti.CoboundAnnulus` and `TauCeti.AnnulusConjecture` in
-`TauCeti.Geometry.Manifold.LocallyFlat.Annulus` and `TauCeti.brownBicollaring`
+`TauCeti.Geometry.Manifold.LocallyFlat.Annulus.Basic` and `TauCeti.brownBicollaring`
 in `TauCeti.Geometry.Manifold.LocallyFlat.Brown`. The annulus statement
 `TauCeti.AnnulusConjecture 3` quantifies over two locally flat maps of the
 unit three-sphere into ℝ⁴, local flatness read in the model

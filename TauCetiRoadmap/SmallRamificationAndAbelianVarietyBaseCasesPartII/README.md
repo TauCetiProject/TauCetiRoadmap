@@ -203,7 +203,7 @@ A proof route is as follows. Use the period-truncation comparison to identify J(
 - For p=3 and the weight-one unit object, E=ℚ₃ has one solution and L=ℚ₃(π), π²=−3, has three: 1<3 and equality detects L.
 - Adjoining an independent algebraic extension to L leaves the solution count three, not three times the extension degree; the criterion is containment, not equality of fields.
 
-*Needs:* §§1.3–1.4; the finite torsion kernel-field contract (gap:finite-torsion-kernel-dictionary) of ArithmeticGaloisRepresentations.
+*Needs:* §§1.3–1.4; ArithmeticGaloisRepresentations §1.16.
 
 ### 1.6 Approximate integral embeddings recover the period field
 
@@ -267,7 +267,7 @@ At p=3,r=1 and π²=−3, v₀(π)=1/2, φ₁([π])=[π], and the weight-one exa
 
 ### Dependencies
 
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.4–R07.3.17 and R07.6.2–R07.6.3, the killed-p A_cris truncation contract (gap:fl-acris-truncation) and the refined approximate-embedding contract (gap:pm-remove-inverse-e); PadicPeriodRings §0.3; PadicHodgeTheory §§0.1, 0.4, 3.2–3.5; the finite torsion kernel-field contract (gap:finite-torsion-kernel-dictionary) of ArithmeticGaloisRepresentations; SchemeAndStackFoundations §§0.12, 0.14 for henselian étale lifting.
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.4–R07.3.17 and R07.6.2–R07.6.3, the killed-p A_cris truncation contract (gap:fl-acris-truncation) and the refined approximate-embedding contract (gap:pm-remove-inverse-e); PadicPeriodRings §0.3; PadicHodgeTheory §§0.1, 0.4, 3.2–3.5; ArithmeticGaloisRepresentations §1.16; SchemeAndStackFoundations §§0.12, 0.14 for henselian étale lifting.
 
 ## Layer 2: Global seven-adic devissage and filtration
 
@@ -295,7 +295,7 @@ The API records the following facts.
 - 𝔽₇(i), i=0,1,2,3, all belong.
 - 𝔽₇(4) is unramified outside 7 but its inertial FL weight is 4, hence it is excluded from this interval.
 
-*Needs:* ArithmeticGaloisRepresentations §§1.1, 1.9 and the finite torsion kernel-field contract (gap:finite-torsion-kernel-dictionary) for the ambient category; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.4–R07.3.5, R07.3.10–R07.3.12, R07.3.17 for the local essential image and closure.
+*Needs:* ArithmeticGaloisRepresentations §§1.1, 1.9, 1.16 for the ambient category; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.4–R07.3.5, R07.3.10–R07.3.12, R07.3.17 for the local essential image and closure.
 
 ### 2.2 The descending cyclotomic filtration
 
@@ -359,7 +359,7 @@ A proof route is as follows. A simple object is killed by 7. If E is its kernel 
 - For the tame fixed field, of degree 6n″≤36, rd≤7^(35/36)≈6.6317<6.93, so row (b) applies and 6n″≤10 forces n″=1: the next possible degree 12 is excluded. A tame inertia order 194 would give 7^(193/194)≈6.9301>6.93, so the divisibility e | 7^f−1, which gives e≤143 for tame F of degree at most 287, is needed for the final step.
 - The four characters on a tame generator of mod-seven value 3 have scalars 1,3,2,6; the next character has scalar 4 and weight four, outside the interval.
 
-*Needs:* §§1.7, 2.1; SmallRamificationAndAbelianVarietyBaseCases §§1.1, 1.9 (row (b)); LocalFieldsRamification Layer 3 for the injective tame character; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.8–R07.3.9; Tau Ceti p-group invariant theorem and normality; the finite torsion kernel-field contract (gap:finite-torsion-kernel-dictionary) of ArithmeticGaloisRepresentations.
+*Needs:* §§1.7, 2.1; SmallRamificationAndAbelianVarietyBaseCases §§1.1, 1.9 (row (b)); LocalFieldsRamification Layer 3 for the injective tame character; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.8–R07.3.9; Tau Ceti p-group invariant theorem and normality; ArithmeticGaloisRepresentations §1.16.
 
 ### 2.5 The unique possible orientation of a nonsplit mod-seven extension
 
@@ -441,7 +441,7 @@ The pure χ²-line has filtration dimensions (0,0,1,1,1) from index four to zero
 
 ### Dependencies
 
-Layer 1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.4–R07.3.17 and the weight-zero unramified contract (gap:fl-weight-zero-unramified), the rank-one inertia character contract (gap:fl-rank-one-inertia) and the oriented mod-p splitting contract (gap:fl-oriented-mod-p-splitting); SmallRamificationAndAbelianVarietyBaseCases §§1.1, 1.7, 1.9 (including row (b)); LocalFieldsRamification Layer 3; ArithmeticGaloisRepresentations §§1.1–1.3, 1.6, 1.9, 2.2 and the finite torsion kernel-field contract (gap:finite-torsion-kernel-dictionary); EtaleCohomologyFoundations §F.4.0; Mathlib representations, submodules and the unramified degree-one theorem; Tau Ceti p-group invariant theorem.
+Layer 1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.4–R07.3.17 and the weight-zero unramified contract (gap:fl-weight-zero-unramified), the rank-one inertia character contract (gap:fl-rank-one-inertia) and the oriented mod-p splitting contract (gap:fl-oriented-mod-p-splitting); SmallRamificationAndAbelianVarietyBaseCases §§1.1, 1.7, 1.9 (including row (b)); LocalFieldsRamification Layer 3; ArithmeticGaloisRepresentations §§1.1–1.3, 1.6, 1.9, 1.16, 2.2; EtaleCohomologyFoundations §F.4.0; Mathlib representations, submodules and the unramified degree-one theorem; Tau Ceti p-group invariant theorem.
 
 
 ## Layer 3: Low-degree cohomology and Hodge vanishing
@@ -645,9 +645,9 @@ Consume §0.3, ramification over a field complete for a discrete valuation with 
 
 ### From TauCetiRoadmap.ArithmeticGaloisRepresentations
 
-Consume §§1.1–1.3 for continuous representations, restrictions, duals, tensors and Tate twists; §§1.6 and 1.9 for integral models and reductions; §2.2 for global unramifiedness and its finite-image kernel-field interpretation. The torsion input also uses the following extension on the same carriers.
+Consume §§1.1–1.3 for continuous representations, restrictions, duals, tensors and Tate twists; §§1.6 and 1.9 for integral models and reductions; §2.2 for global unramifiedness and its finite-image kernel-field interpretation.
 
-What ArithmeticGaloisRepresentations must provide (gap:finite-torsion-kernel-dictionary), the finite torsion kernel-field contract: For a field K of characteristic zero and a finite abelian p-group U with continuous G(K)-action, kernel H and kernel field L=K̄^H: L/K is finite Galois and, for every algebraic E/K inside K̄, G(E) fixes U pointwise iff L⊆E; the kernel field of U⊕U′ is the compositum of the two kernel fields; and the kernel field of 𝔽₇(1) over ℚ is ℚ(ζ₇), of degree 6, with Galois group (ℤ/7)ˣ acting through χ₇ modulo 7.
+Consume §1.16 for the torsion input on the same carriers: for a field K of characteristic zero and a finite abelian p-group U with continuous G(K)-action, kernel H and kernel field L=K̄^H, L/K is finite Galois and, for every algebraic E/K inside K̄, G(E) fixes U pointwise iff L⊆E; the kernel field of U⊕U′ is the compositum of the two kernel fields; and the kernel field of 𝔽₇(1) over ℚ is ℚ(ζ₇), of degree 6, with Galois group (ℤ/7)ˣ acting through χ₇ modulo 7.
 
 ### From TauCetiRoadmap.SmallRamificationAndAbelianVarietyBaseCases
 
