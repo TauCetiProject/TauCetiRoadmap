@@ -3132,8 +3132,10 @@ It uses, and does not redevelop:
   Galois conjugate with uniform big monodromy on its orbit (§§8.2–8.3). The exceptional degrees are
   used exactly as that roadmap defines them: the pairs start at (1,5), (5,20), (20,76), and
   `D_j = binomial(a_j + b_j, a_j)/6` for `j ≥ 1`, so `D_1 = 8855`.
-- **ClassicalArithmeticCompletion** §§2.18, 2.39 and 2.56 own Eulerian numbers, their basic
-  identities and unimodality.
+- **ClassicalArithmeticCompletion** §§2.18, 2.39, 2.56 and 2.82–2.85 own Eulerian numbers, their basic
+  identities, the support, unimodality and log-concavity of the rows, the mean, variance and central
+  limit theorem of the descent number, and closure of log-concave sequences under convolution and
+  reflection.
 - **ReductiveGroups** owns algebraic groups, their closed subgroups, quotients and component groups
   (Layer 3), orbits of algebraic actions (Layer 3A), their tori (Layer 4), unipotent radicals
   (Layer 5), linear reductivity (Layer 6), characteristic-zero Levi complements (Layer 6A), root, Weyl,
