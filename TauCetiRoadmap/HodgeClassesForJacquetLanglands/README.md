@@ -747,13 +747,17 @@ similitude for `⋀^r g` with multiplier `ν(g)^r` (IP23, §5.1 and Proposition 
 
 ### 1.3 The exterior operator
 
-For `dim_E U = 4`, a sesquilinear `H` and `d_U : ⋀⁴U ≃ E`, the predicate `IsExteriorStar` says that a
-`σ`-semilinear `L : ⋀²U → ⋀²U` satisfies `d_U(L(u₁∧u₂) ∧ y) = det[H(u_i, ·)](y)` for all `u₁, u₂` and
+For `dim_E U = 4`, a sesquilinear `H` and `d_U : ⋀⁴U ≃ E`, call a `σ`-semilinear `L : ⋀²U → ⋀²U` an
+exterior operator of `H` if it satisfies `d_U(L(u₁∧u₂) ∧ y) = det[H(u_i, ·)](y)` for all `u₁, u₂` and
 `y ∈ ⋀²U`, the left side being Mathlib's `exteriorPower.wedgePairing` and the right side
-`exteriorPower.pairingDual` applied to `H u₁ ∧ H u₂`. Prove `existsUnique_isExteriorStar`: exactly one
-such `L` exists, for every sesquilinear `H` (IP23, §5.2, pp. 27–28: `L = ψ⁻¹ ∘ ι ∘ ∧²φ`). The
+`exteriorPower.pairingDual` applied to `H u₁ ∧ H u₂`. Prove that exactly one such `L` exists, for
+every sesquilinear `H` (IP23, §5.2, pp. 27–28: `L = ψ⁻¹ ∘ ι ∘ ∧²φ`). The
 construction regards the conjugate-linear map `φ : U → U^∨` as a linear map on the conjugate module
 before taking `⋀²`, and uses that the wedge pairing is perfect.
+
+*In Tau Ceti:* `LinearMap.IsExteriorStar`, `LinearMap.exteriorStar`,
+`LinearMap.existsUnique_isExteriorStar`, `LinearMap.smul_exteriorStar_of_apply_eq_mul`,
+`LinearMap.BilinForm.exteriorStar_eq_hodgeStar_symm`, `LinearMap.IsOrthoᵢ.smul_exteriorStar_exteriorPower`.
 
 - `L` is additive and `σ`-semilinear.
 - For an orthogonal basis with `H = diag(a₁,…,a₄)` and `d_U(e₁₂₃₄) = −1`, `L` sends
@@ -783,7 +787,7 @@ before taking `⋀²`, and uses that the wedge pairing is perfect.
 
 ### 1.4 The square of the exterior operator
 
-Prove `IsExteriorStar.comp_self`: if `H` is Hermitian and `L` satisfies `IsExteriorStar`, then
+Prove `IsExteriorStar.comp_self`: if `H` is Hermitian and `L` is an exterior operator of `H`, then
 `L (L x) = vol(H, d_U)·x` for every `x ∈ ⋀²U`, with the volume computed in any basis as in §1.1
 (IP23, Proposition 5.3, pp. 28–29). Nondegeneracy of `H` is not needed; the volume is zero exactly
 for degenerate `H`. For a diagonal form with `d_U(e₁₂₃₄) = −1`, every `L∘L` coefficient is
@@ -2540,7 +2544,7 @@ ArithmeticLocallySymmetricSpaces gap:shimura-matsushima-comparison; Mathlib `MvP
 
 ## Downstream consumers
 
-The Hermitian exterior construction of Layers 1–2 and the operator `L` of `IsExteriorStar` are general
+The Hermitian exterior construction of Layers 1–2 and the exterior operator `L` of §1.3 are general
 inputs for any treatment of `U(2,2)`-type exceptional isomorphisms and quaternionic theta pairs. The
 realization targets §§0.2–0.3 serve roadmaps on the cohomology of compact Shimura varieties with
 coefficients; the Hodge-type criterion of §8.6 and the local statement of §9.3 serve the same
