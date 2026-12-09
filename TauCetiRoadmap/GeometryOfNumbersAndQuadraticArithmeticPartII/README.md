@@ -522,7 +522,7 @@ Apply the supplied quadratic-extension restriction/transfer sequence with a=−3
 - Transfer of the unit line ⟨1⟩ along λ has Gram matrix [[λ(1),λ(s)],[λ(s),λ(s²)]]=[[0,1],[1,0]], a hyperbolic plane with Witt class zero, as exactness at W(E) requires of a restricted class. The ordinary trace Tr(a+bs)=2a gives instead diag(2,−6), whose signed determinant 12 is the nonsquare class 3 in ℚ₂, so its transfer of ⟨1⟩ is nonzero.
 - Transfer of the line ⟨s⟩ along λ has Gram matrix [[λ(s),λ(s²)],[λ(s²),λ(s³)]]=diag(1,−3), the class ⟨1,−3⟩=2u+c of §4.1. Along −λ it is ⟨−1,3⟩=6u+c. The two differ by 4u≠0, so the sign of λ is visible in the cokernel identification, which transfer of the class t of §5.4 alone cannot detect.
 
-*Needs:* §§0.3, 4.1 and 5.1; native Witt base change and Scharlau transfer; QuadraticFormInvariants Layer 9.
+*Needs:* §§0.3, 1.2, 4.1 and 5.1; native Witt base change and Scharlau transfer; QuadraticFormInvariants Layer 9.
 
 (Lam-2005, VII Theorem 3.5; cited by locator only, with the exact application specified in CDHHLMNNS-III-v4 lines 2175–2182.)
 
