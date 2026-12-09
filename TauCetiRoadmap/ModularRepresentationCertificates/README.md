@@ -26,7 +26,7 @@ The consumed presentation is exactly `⟨s,t | s⁴=1, (st)³=s²⟩`. Its centr
 
 *Needs:* BraidedFusionAndModularData §3.2, exact full-group presentation; FuchsianOrbifolds §§2.3, 2.6; Mathlib `FreeGroup.lift`, `PresentedGroup.toGroup`, `PresentedGroup.toGroup.of`, `PresentedGroup.toGroup.unique`; native `Representation`.
 
-**Checks.** A=B=I gives the trivial representation, including dimension zero. Scalar `A=-i`, `B=exp(2πi/12)` satisfies both relations and has `A²=-1`. Scalar A=1,B=2 fails `(AB)³=A²`. A pair satisfying the relations only up to scalar does not enter this exact linear certificate.
+**Checks.** A=B=I gives the trivial representation, including dimension zero. Scalar `A=-i`, `B=exp(2πi/12)` satisfies both relations and has `A²=-1`. Scalar A=1,B=2 fails `(AB)³=A²`. A pair satisfying the relations only up to scalar does not enter this exact linear certificate directly; §1.3 requires an independently supplied and checked scalar lift.
 
 ### 1.2 Exact word evaluation and generator equality
 
@@ -35,6 +35,28 @@ For a finite word in `s,s⁻¹,t,t⁻¹`, evaluate it with `A,A⁻¹,B,B⁻¹` i
 *Needs:* §1.1; Mathlib `SpecialLinearGroup.SL2Z_generators`; native group-homomorphism laws.
 
 **Checks.** The word `s²` evaluates to A², not I in a representation with nontrivial central action. The inverse word reverses the factor order. Replacing `st` by `ts` preserves its conjugacy class but changes the actual matrix coordinate identity.
+
+### 1.3 Supplied scalar lift of a projective generator pair
+
+Let A,B be invertible maps and let nonzero scalars a,b have exact witnesses
+
+`A⁴=aI`, `(AB)³=bA²`.
+
+These equations supply projective generator relations, not an exact linear certificate from §1.1. Independently supply nonzero scalars λ,μ and exact equations
+
+`λ⁴a=1`, `λμ³b=1`.
+
+Set `A'=λA`, `B'=μB`. Scalar commutation gives `(A')⁴=λ⁴aI=I` and
+
+`(A'B')³=λ³μ³bA²=λ²A²=(A')²`.
+
+Thus §1.1 constructs the unique linear representation for this chosen corrected pair. The projective classes of both generators are unchanged. Once the projective representation is independently established, generation and uniqueness identify the projectivization of the corrected representation with it. This target consumes exact scalar-relation witnesses and root choices; it neither chooses a canonical lift nor obtains exact identities from numerical projective agreement.
+
+The corrected central matrix is `λ²A²`. Compatibility on a proposed weight-k value subspace must therefore check `λ²A²J=(-1)^kJ`, together with its invariant inclusion equations for A',B', as in §2.3. Compatibility for the uncorrected A² cannot be reused without this correction. Distinct valid choices can change the central sign. No automorphic membership, finite image, translation order or congruence containment follows merely from solving these scalar equations.
+
+*Needs:* §1.1; BraidedFusionAndModularData §3.2's independently established projective relations and projective action; scalar commutation and group-homomorphism uniqueness; exact supplied λ,μ witnesses; §2.3 only when transporting a central-compatible subspace.
+
+**Checks.** On a nonzero space, take A=2I,B=3I,a=16,b=54. The supplied choices λ=1/2,μ=1/3 give A'=B'=I and central sign+1. The choice μ=-1/3 with the same λ fails λμ³b=1 and must be rejected. Alternatively λ=-i/2,μ=exp(2πi/12)/3 satisfies both scalar equations and gives A'=-iI,B'=exp(2πi/12)I with central sign-1. Thus the same raw projective pair does not determine the central-compatible weight parity. With a=b=1, λ=μ=1 recovers the original exact pair. Dimension zero retains the chosen nonzero scalar witnesses and the empty-map conventions; no scalar is recovered uniquely from an empty matrix equality.
 
 ## Layer 2: finite witnesses for transport
 
@@ -156,6 +178,7 @@ example {G : Type*} [Group G] {f : Fin 2 → G}
 | Specification interface | Exact inputs | Output |
 | --- | --- | --- |
 | `representation_of_generator_certificate` | Invertible A,B, two relation witnesses, owned presentation equivalence | Unique native representation with specified generators |
+| `representation_of_scalar_lift_witness` | Exact scalar projective relations and λ⁴a=1, λμ³b=1 | Chosen linear representation with corrected central matrix λ²A² |
 | `intertwiner_of_generator_witness` | Two certified pairs and PA=A'P, PB=B'P | Intertwiner for every group element |
 | `invariant_form_of_generator_witness` | Positive Hermitian Q and A*QA=B*QB=Q | Input for existing invariant-form transport |
 | `reindex_exponent_lifts` | Integer differences of exponent choices and exact coefficients | Laurent monomial shifts preserving actual exponents |
@@ -164,6 +187,8 @@ example {G : Type*} [Group G] {f : Fin 2 → G}
 ## Dependency DAG
 
 `Owned SL₂(ℤ) presentation + PresentedGroup → 1.1 → 1.2 → 2.1`.
+
+`Owned projective generator relations + exact scalar-root witnesses + 1.1 → 1.3`; its corrected pair may then feed Layers2–4 under their separate hypotheses.
 
 `2.1 + VectorValuedModularFunctions1.3 → 2.2`; `2.1 + VectorValuedModularFunctions1.2 → 2.3`.
 
@@ -195,7 +220,7 @@ VectorValuedModularFunctions §§1.2, 1.3, 2.1 retain value-span compatibility, 
 ## References and proof obligations
 
 - Keith Conrad, *SL₂(ℤ)*, [public author notes](https://kconrad.math.uconn.edu/blurbs/grouptheory/SL%282%2CZ%29.pdf), p.1 and Theorem1.1 for the chosen generators/relations; AppendixC, pp.17–19, for the projective normal-form route; Theorem3.2 and Corollary3.4, pp.7–8, for the reduction quotient. The full-group central comparison is the separate owned presentation target described in §1.1.
-- Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik, *Tensor Categories*, AMS (2015), [public author final version](https://math.mit.edu/~etingof/egnobookfinal.pdf), p.231, equation(8.63), as specified by BraidedFusionAndModularData §3.2, for the full modular-group presentation. The general certificate adapter consumes that statement alone.
+- Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik, *Tensor Categories*, AMS (2015), [public author final version](https://math.mit.edu/~etingof/egnobookfinal.pdf), p.231, equation(8.63), as specified by BraidedFusionAndModularData §3.2, for the full modular-group presentation. The full-group certificate adapter consumes that presentation. The scalar-lift adapter uses elementary scalar multiplication of the already supplied projective relations; it does not rederive categorical Gauss-sum identities or select roots canonically.
 - Terry Gannon, *The theory of vector-valued modular forms for the modular group*, [arXiv:1310.4458v1](https://arxiv.org/abs/1310.4458v1), Definition2.1, pp.5–6, for integral-weight central compatibility, and §2.2, pp.6–7, for exponent choices modulo integers. The generator convention here is fixed independently by the displayed native matrices; no unconverted source matrix convention is used.
 - Marvin Knopp and Geoffrey Mason, *Logarithmic vector-valued modular forms*, [arXiv:0910.3976v1](https://arxiv.org/abs/0910.3976v1), §2.2, pp.4–6, for polynomial/logarithmic expansions; consumed through QSeriesPartitionsAndMockModularForms. This roadmap treats only certified diagonal translations and does not reproduce that construction.
 - The native source interfaces and the exact owner sections in the supplier table.
