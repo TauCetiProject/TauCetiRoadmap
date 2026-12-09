@@ -451,11 +451,10 @@ Prove `exists_hermiteSchwartzMap_le_of_continuous`: for every continuous seminor
 Prove `hasSum_hermiteSchwartzMap_expansion`: for every `f ∈ 𝓢(ℝ, ℝ)`, the series
 `Σₙ (∫ hₙ f) hₙ` converges to `f` in the topology of `𝓢(ℝ, ℝ)`, unconditionally.
 
-(All three proved here. After the pins of this roadmap, Tau Ceti proved the first two, with the
-same names and statements, in `TauCeti/Analysis/SpecialFunctions/Hermite/Function/Schwartz/`,
-together with the uniform bound of step (a) as `TauCeti.hermiteFunction_sq_le`. They are not at the
-pins, so they are targets here; once the pin includes them, the first two are discharged by
-citation and only the third remains.)
+(All three proved here. At the pins Tau Ceti has the first two, with the same names and
+statements, in `TauCeti/Analysis/SpecialFunctions/Hermite/Function/Schwartz/Seminorm.lean`,
+together with the uniform bound of step (a) as `TauCeti.hermiteFunction_sq_le`. They are still
+stated here; they are discharged by citation, and only the third remains.)
 
 Route. (a) `hₙ(x)² ≤ 2(n + 1)` for every `x`. The function `hₙ²` tends to `0` at `−∞` and has the
 integrable derivative `2hₙhₙ′`, so `hₙ(x)² = ∫_(−∞)^x 2hₙhₙ′ ≤ ∫ (hₙ² + hₙ′²) = ‖hₙ‖₂² + ‖hₙ′‖₂²`,
@@ -650,9 +649,9 @@ kernel with the trace norm and diagonal integral of `e^{−tH}` (Layer 3), Mehle
 `e^{−itH}` on `(0, π)`, the exact rotation of position and momentum on Schwartz space, and the
 polynomial growth of the Schwartz seminorms of the Hermite functions with the convergence of
 Hermite expansions in Schwartz space (Layer 4). None of these is stated by a roadmap on main or by
-a pinned library; 4.0 says which of them Tau Ceti has proved since the pins. The metaplectic
-operator of a
-rotation, covariant with the Weyl operators, belongs to MetaplecticAutomorphicForms (§§1.3, 2.4c),
+a pinned library, except the polynomial growth of 4.0, which the pinned Tau Ceti has (see 4.0).
+The metaplectic operator of a rotation, covariant with the Weyl operators, belongs to
+MetaplecticAutomorphicForms (§§1.3, 2.4c),
 and ThetaKernelsForUnitaryDualPairs §3.45(ii) gives its action in the Fock model; 4.2 states how
 its own statement relates to them.
 
@@ -714,7 +713,7 @@ and an occupation basis. Nothing here is taken from it.
   `TauCeti.hermiteFunction_oscillator` (`.../Function/Oscillator.lean`),
   `TauCeti.hermiteFunction_neg` (`.../Function/Basic.lean`), `TauCeti.hermiteAnnihilationCLM`,
   `TauCeti.hermiteCreationCLM`, `TauCeti.hermiteOscillatorCLM` (`.../Function/Operator.lean`),
-  `TauCeti.hermiteSchwartzMap` (`.../Function/Schwartz.lean`).
+  `TauCeti.hermiteSchwartzMap` (`.../Function/Schwartz/Basic.lean`).
 - `TauCeti.twoPiHermiteFunction_def` (`.../Function/Fourier/Basic.lean`),
   `TauCeti.fourier_twoPiHermiteFunctionLp` (`.../Function/Fourier/HilbertBasis.lean`).
 - `TauCeti.gaussianHermiteHilbertBasis` (`Probability/Distributions/Gaussian/Hermite/Basis.lean`),

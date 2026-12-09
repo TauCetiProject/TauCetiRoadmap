@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Lp
-import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Schwartz
+import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Schwartz.Basic
 import TauCeti.Analysis.OperatorIdeal.Nuclear.Basic
 
 /-!
