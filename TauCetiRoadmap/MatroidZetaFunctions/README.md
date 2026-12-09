@@ -204,7 +204,7 @@ incidence-Möbius and arrangement theorems remain with their existing owners.
   [arXiv:1910.01291v1](https://arxiv.org/abs/1910.01291v1), Definitions 1.1, 2.5–2.8,
   Theorem 2.7 and Proposition 2.9, Theorems 1.6, 1.10–1.12, 3.1 and §7.
   All locators refer to v1. The published JLMS version has DOI
-  10.1112/jlms.12386; its theorem numbering has not been checked.
+  10.1112/jlms.12386.
 - [AHK] K. Adiprasito, J. Huh, E. Katz, *Hodge theory for combinatorial
   geometries*, Annals of Mathematics 188 (2018), 381–452;
   [arXiv:1511.02888v2](https://arxiv.org/abs/1511.02888v2), §6,
@@ -231,6 +231,5 @@ constructed before their full native statements. All goals marked
 
 ## Authorship and sources
 
-Authorship: Jin-Cheng Guu, with sol 6.1 assistance for the original roadmap
-campaign. Mathematical sources: the articles and explicitly qualified
+Authorship: Jin-Cheng Guu. Original drafting assistance: sol 6.1. Mathematical sources: the articles and explicitly qualified
 textbook citation above.
