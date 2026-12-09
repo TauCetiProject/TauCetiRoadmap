@@ -2882,7 +2882,8 @@ It leaves to named roadmaps, by section:
 
 - The adelic group, cuspidal and automorphic representations, restricted tensor products, the real
   Weil group and the local Langlands correspondence for `GL_n(ℝ)`, Clozel purity, holomorphic
-  discrete series, the `GL₂` adelization and algebraic modular forms for groups compact at
+  discrete series, the unitary lowest-weight modules of `Sp_{2g}(ℝ)` and their Enright–Howe–Wallach
+  criterion, the `GL₂` adelization and algebraic modular forms for groups compact at
   infinity: AutomorphicFormsOnReductiveGroups §§2.2, 2.4, 2.5, 3.2, 3.4, 3.5, 4.2, 5.1, 5.5, 6.7,
   6.8, 6.9, 7.2, 7.2a, 7.4 and 7.5.
 - Archimedean gamma and epsilon factors, the Jacquet–Shalika bound on Satake parameters,
