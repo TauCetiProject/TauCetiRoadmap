@@ -171,7 +171,7 @@ the classification of every prime-power irreducible in Nobs–Wolfart,
 Hauptsatz2, via Proposition2.11/§4.5, as well as the general product-group
 irreducible tensor-factorization theorem. Those general classification inputs
 are outside this restricted target and are not silently assumed available.
-The source uses `s_NWW=s⁻¹`; inverting a symmetric matrix preserves symmetry
+The source uses `s_source=s⁻¹`; inverting a symmetric matrix preserves symmetry
 and leaves the diagonal t-matrix unchanged. Obtain the unitary intertwiner
 from equivalence of unitary representations by polar decomposition. Every
 reconstructed solution must still satisfy FullAdmissible. The forward
