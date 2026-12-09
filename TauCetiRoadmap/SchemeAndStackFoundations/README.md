@@ -2843,7 +2843,7 @@ Prove, for such `p` and `D : TauCeti.DescentDatum p X`:
 - The canonical datum on `X₀ ×_S S'` is effective with model `X₀`; the empty datum descends to the
   empty scheme.
 
-### 1.2 Fppf descent of quasi-finite morphisms and of algebraic spaces
+### 1.2 Fppf descent of quasi-finite morphisms
 
 Prove `quasiFiniteDescent`: for an fppf sheaf `F` with a map `f : F → h_S` and an fppf covering
 `{S_i → S}` such that every base change `F ×_S S_i → S_i` is representable by a separated locally
@@ -2862,15 +2862,7 @@ properties by Mathlib's `MorphismProperty.of_isPullback_of_descendsAlong` with t
 `LocallyOfFiniteType` (Mathlib), `IsSeparated` (§0.2a) and `LocallyQuasiFinite` (§1.1a), hence so
 do its base changes, which represent the base changes of `F → h_S` (Stacks, Lemmas 35.23.6 (02KU),
 35.23.26 (02VI); the argument of Bootstrap, Lemma 80.5.2 (046J)).
-Prove `spaceFppfDescent`: an fppf sheaf `F` over `S` that is an
-algebraic space fppf-locally on `S` is an algebraic space: for an fppf covering `{S_i → S}` such that
-every `F_i = h_{S_i} × F` is an algebraic space and the coproduct `∐ F_i` is an algebraic space (which
-holds when étale covers `U_i → F_i` can be chosen with `∐ U_i` a scheme of the site, Stacks, Spaces,
-Lemma 65.8.4 (02WQ)), `F` is an algebraic space (Lemma 80.11.1 (04SK)); and a descent datum for
-algebraic spaces along an fppf covering `{X_i → X}` of algebraic spaces is effective when the index
-set is countable, or when every `Y_i → X_i` of the datum is of finite type (Lemma 80.11.3 (0ADV)).
-*Needs:* §0.2a, §1.1a, §1.3; §1.17 `artinBootstrap` for `spaceFppfDescent` (both Lemma 80.11.1
-(04SK) and Lemma 80.11.3 (0ADV) are proved from Theorem 80.10.1 (04S6)); Tau Ceti
+*Needs:* §0.2a, §1.1a, §1.3; Tau Ceti
 `TauCeti.DescentDatum`; Mathlib `Presheaf.IsSheaf`, `MorphismProperty.presheaf`,
 `MorphismProperty.of_isPullback_of_descendsAlong`, `LocallyOfFiniteType`, `LocallyQuasiFinite`,
 `IsSeparated`, `Scheme.fppfTopology`.
@@ -2910,7 +2902,7 @@ Mathlib's `relativelyRepresentable.of_diag`, `diag_iff`, `respectsIso`, `Morphis
 representable diagonal admitting a family of representable étale maps `h_{U_j} → F`, indexed by a type
 of the universe of the site and jointly surjective after every base change to a scheme, is an algebraic
 space, with atlas `h_{∐ U_j} → F`; the argument of Stacks, Spaces, Lemma 65.8.4 (02WQ), used by
-§1.2). *Needs:* Tau Ceti
+§1.14a). *Needs:* Tau Ceti
 `TauCeti/AlgebraicGeometry/AlgebraicSpace/Basic.lean`; Mathlib `Functor.relativelyRepresentable`,
 `yoneda`, `MorphismProperty.presheaf`, `Etale`, `Surjective`, `Presheaf.IsSheaf`, `fppfTopology`.
 
@@ -3411,6 +3403,31 @@ Mathlib `IsGroupoid`, `pullback`.
 - For `μ_p` acting on `𝔸¹` by scaling in characteristic `p`, the
   stabilizer at the origin is `Spec k[λ]/(λ^p − 1) = Spec k[λ]/((λ − 1)^p)`, one nonreduced point.
 
+### 1.14a Artin's bootstrap and fppf descent of algebraic spaces
+
+Prove `artinBootstrap`: an fppf sheaf `F` with a map `U → F`
+from an algebraic space that is representable by algebraic spaces, flat, locally of finite
+presentation and fppf locally surjective, is an algebraic space (Stacks, Theorem 80.10.1 (04S6),
+Lemmas 80.11.1 (04SK), 80.11.6 (06PG), 80.11.7 (06PH)).
+*Needs:* for `artinBootstrap`, only §§1.4–1.6, §§1.8–1.9, §1.14, §1.2
+`quasiFiniteDescent` and §1.9a (its Lemma 80.5.3 (046K) goes through Lemma 80.5.2 (046J), which is
+`quasiFiniteDescent` after an étale atlas, and through Proposition 67.50.2 (03XX)), and not §1.15.
+
+Prove `spaceFppfDescent`: an fppf sheaf `F` over `S` that is an
+algebraic space fppf-locally on `S` is an algebraic space: for an fppf covering `{S_i → S}` such that
+every `F_i = h_{S_i} × F` is an algebraic space and the coproduct `∐ F_i` is an algebraic space (which
+holds when étale covers `U_i → F_i` can be chosen with `∐ U_i` a scheme of the site, Stacks, Spaces,
+Lemma 65.8.4 (02WQ)), `F` is an algebraic space (Lemma 80.11.1 (04SK)); and a descent datum for
+algebraic spaces along an fppf covering `{X_i → X}` of algebraic spaces is effective when the index
+set is countable, or when every `Y_i → X_i` of the datum is of finite type (Lemma 80.11.3 (0ADV)).
+*Needs:* §0.2a, §1.1a, §1.3; `artinBootstrap` for `spaceFppfDescent` (both Lemma 80.11.1
+(04SK) and Lemma 80.11.3 (0ADV) are proved from Theorem 80.10.1 (04S6)); Tau Ceti
+`TauCeti.DescentDatum`; Mathlib `Presheaf.IsSheaf`, `MorphismProperty.presheaf`,
+`MorphismProperty.of_isPullback_of_descendsAlong`, `LocallyOfFiniteType`, `LocallyQuasiFinite`,
+`IsSeparated`, `Scheme.fppfTopology`.
+
+*Lean:* `Groups.artinBootstrap`.
+
 ### 1.15 Torsors, torsor classes and the multiplicative group
 
 Define `IsTorsor G P` for a group space `G` over `S` and `P` over `h_S` with an action: `P` is an
@@ -3451,10 +3468,10 @@ sheaf `P` over `S` with an `h_G`-action that is a pseudo-torsor and trivial over
 of `S`, with no algebraicity assumed on `P`, is an algebraic space and a torsor in the sense of
 `IsTorsor`: it is fppf-locally the algebraic space `G ×_S S_i`, the coproduct of these pieces is the
 algebraic space `G ×_S ∐ S_i`, and with that coproduct hypothesis the algebraic-space predicate is
-fppf local (§1.2; Stacks, Lemma 80.11.1 (04SK); Poonen 2017, Remark 6.5.11, p. 182; Poonen's
+fppf local (§1.14a; Stacks, Lemma 80.11.1 (04SK); Poonen 2017, Remark 6.5.11, p. 182; Poonen's
 Theorem 6.5.10 (i), representability by a scheme, is the narrower case of an fppf group scheme `G`
 affine over a locally Noetherian `S`).
-*Needs:* §1.2, §1.13, §2.3, §2.11; Mathlib `PresheafOfGroups.H1`, `fppfTopology`; Tau Ceti
+*Needs:* §1.14a, §1.13, §2.3, §2.11; Mathlib `PresheafOfGroups.H1`, `fppfTopology`; Tau Ceti
 `LineBundleClass`, `CommHopfAlgCat.isPullback_fppfQuotientTorsor`.
 
 **Checks.**
@@ -3538,7 +3555,7 @@ forms it uses the same isomorphism relation (Poonen 2017, Theorem 4.5.2, §§5.1
   twisted by itself, the contracted product is `Spec K ⊔ Spec K`, with `K`-points, while the presheaf
   quotient has none.
 
-### 1.17 Categorical and geometric quotients, and Artin's bootstrap
+### 1.17 Categorical and geometric quotients
 
 For a pre-relation `s, t : R → U` of algebraic spaces over `B` (for instance the action groupoid),
 define `IsInvariant s t φ` (`s ≫ φ = t ≫ φ`) and `IsCategoricalQuotient s t φ`: `φ : U → X` is
@@ -3566,10 +3583,6 @@ pullback functor. The invariant
 sheaf is the native categorical equalizer of `pushforwardStructureSheafMap s` and
 `pushforwardStructureSheafMap t`; `structureSheafToInvariants` is its lift of
 `structureSheafMap φ` (Stacks, Definition 83.8.1 (04AA), Definition 83.10.1 (04AE)).
-Prove `artinBootstrap`: an fppf sheaf `F` with a map `U → F`
-from an algebraic space that is representable by algebraic spaces, flat, locally of finite
-presentation and fppf locally surjective, is an algebraic space (Stacks, Theorem 80.10.1 (04S6),
-Lemmas 80.11.1 (04SK), 80.11.6 (06PG), 80.11.7 (06PH)).
 
 Prove `finiteGroupQuotient_projective`: let `S` be a Noetherian scheme, `f : Y → S` projective, and
 `Γ` a finite group acting on `Y` by `S`-automorphisms; the action need not be free and `|Γ|` need
@@ -3592,9 +3605,7 @@ Proposition (4.7), case (B′), and its proof, pp. 20–22, Remark (4.9)(4), pp.
 Section 39.23 (03BE)). Formation of `Y/Γ` is asserted to commute with flat base change on `S` only
 (Stacks, Lemma 15.112.7 (0BRH)). *Needs:* for the quotient predicates and
 `finiteGroupQuotient_projective`, §0.3, §1.7, §1.9, §1.10, §1.14, §1.15 and Tau Ceti
-`TauCeti.AffineInvariantQuotient`; for `artinBootstrap`, only §§1.4–1.6, §§1.8–1.9, §1.14, §1.2
-`quasiFiniteDescent` and §1.9a (its Lemma 80.5.3 (046K) goes through Lemma 80.5.2 (046J), which is
-`quasiFiniteDescent` after an étale atlas, and through Proposition 67.50.2 (03XX)), and not §1.15.
+`TauCeti.AffineInvariantQuotient`.
 
 **Checks.**
 - For `Y=S=ℙ¹_k`, `f=id`, `Γ=1`, and `L=O(−1)`,
@@ -3658,7 +3669,7 @@ Section 39.23 (03BE)). Formation of `Y/Γ` is asserted to commute with flat base
   over `A_0` and not over `k`, `relativeProj A = Y` and `q` is the identity. The algebra is the one
   of §0.3's two-component projective-line Check.
 
-*Lean:* `Groups.artinBootstrap`. The invariant and categorical quotient predicates,
+The invariant and categorical quotient predicates,
 invariant sections, `IsGeometricQuotient`, *IsCategoricalQuotient.unique* and
 `finiteGroupQuotient_projective` are specified in this README only.
 
