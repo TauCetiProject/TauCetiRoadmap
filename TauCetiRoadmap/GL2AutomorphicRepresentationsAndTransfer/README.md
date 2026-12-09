@@ -1122,7 +1122,7 @@ N>0; χ(−1)=−1; existing primitive newform carrier with k=1 and exact conduc
 Let f be a normalized primitive newform of weight k≥1, level N>0 and nebentypus χ.
 Use R16.6.1 for k≥2 and R16.6.6 for k=1. Let π be its unitary automorphic
 representation, Π its finite part, and E⊂ℂ the coefficient field of ModularForms Conventions and §8.2 (using §8.1 in weight one).
-For k≥2 put π_alg=Π⊗|det|_f^{−(k−2)/2}; R16.4.5 identifies E with its rationality field.
+For k≥2 put `π_alg=Π⊗|det|_f^{−(k−2)/2}`; R16.4.5 identifies E with its rationality field.
 Fix ArithmeticGaloisRepresentations §2.7's character ψ:ℚ\𝔸_ℚ→ℂ×, with
 ψ_∞(x)=exp(2πix) and ψ_p of conductor ℤ_p. Let W_unit° be the tensor of the
 value-one Casselman vectors in the finite ψ_f-Whittaker model of Π, supplied by
@@ -1138,7 +1138,7 @@ K₁(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : c ≡ 0, d ≡ 1 (mod N) }
 
 The local groups are those of R16.1.3 and AL.2.2.1. Its finite image
 is levelGamma1Mu, and ModularCurvesPartII §§3.9 and 5.17 identify its curve with
-Y_μ(N). The subgroup K₁^{pt}(N)={a≡1,c≡0} has finite image levelGamma1
+Y_μ(N). The subgroup `K₁^{pt}(N)={a≡1,c≡0}` has finite image levelGamma1
 and stabilizes the point projection Q. The finite K₁ quotient is the
 multiplicative level problem of ModularCurves Convention 5 and §§5.1a, 6.2.
 
@@ -1218,7 +1218,7 @@ with Betti or de Rham lattices, or integral coefficient assertion, is made.
 - The alternative correction diag(1,t_σ)=t_σ·diag(t_σ⁻¹,1) has the same
   Whittaker character but introduces σ(χ(t_σ))⁻¹. For complex conjugation and
   odd k it gives −1 at the identity, not 1. Applying the correct T_σ to a vector
-  normalized for K₁^{pt} instead gives σ(χ(t_σ)), also −1 in this test.
+  normalized for `K₁^{pt}` instead gives σ(χ(t_σ)), also −1 in this test.
   The alternative diag(1,t_σ⁻¹) fails already to preserve the ψ_f character.
 - If χ(d)=i, right K₀ translation gives −i and classical diamond gives i,
   as in R16.1.6. This separates the two character conventions.
