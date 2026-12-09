@@ -263,6 +263,87 @@ level-one identity has an interior pole under exact inputs `E₄(z)=0` and `E₆
 This conditional negative control uses exact scalar inputs, not approximate zeros;
 independence in rank one does not certify holomorphic coefficients.
 
+### 3.5 Full-group cusp indicial polynomial
+
+Specialize to the full modular group and strict cusp width one. Let `s≥1` and
+suppose an exact monic equation
+
+`∂_k^[s]y+Σ_(j<s)b_j∂_k^[j]y=0`
+
+has scalar coefficients holomorphic at the cusp, with normally convergent
+series `b_j=Σ_(m≥0)b_j(m)q^m`. Their modular weights are `2(s-j)` when this
+equation is obtained from §3.4. Cusp holomorphy is an independent hypothesis;
+the meromorphic equation of §3.3 alone does not supply it.
+
+Define the polynomials
+
+`P_0(X)=1`, `P_j(X)=Π_(0≤t<j)(X-(k+2t)/12)`,
+
+`I_L(X)=P_s(X)+Σ_(j<s)b_j(0)P_j(X)`.
+
+The changing weights in §2.1 and the constant term `E₂(0)=1` give these
+factors. For an already normally convergent shifted expansion
+`y=exp(2πirτ)Σ_(n≥n₀)c(n)q^n`, suppose `c(n₀)≠0` and put `α=n₀+r`.
+Coefficient comparison in the exact equation gives
+`I_L(α)c(n₀)=0`, hence `I_L(α)=0`. This statement applies separately to every
+nonzero component of a vector-valued solution. The actual leading exponent
+is used, not its reduction modulo an integer. The zero component has no
+leading exponent to test. Complex semisimple shifts are allowed; no real
+ordering of α is used.
+
+For the formal ansatz `y=exp(2πiατ)Σ_(n≥0)c_nq^n`, the coefficient at n is
+`I_L(α+n)c_n+R_n(c_0,…,c_(n-1))=0`, where R_n is obtained by finite convolution
+with the scalar coefficient series and the weight-indexed E₂ iterates.
+If `I_L(α+n)≠0`, this equation determines c_n. If it vanishes, the lower-data
+residual must vanish; then this equation leaves c_n free at that step.
+Later equations or global conditions may impose more constraints. A root of
+I_L alone does not establish a convergent solution or an automorphic form.
+This scalar-operator recurrence is distinct from the right-matrix fundamental
+matrix recurrence in PrincipalPartsOfVectorValuedModularForms §2.5.
+
+On a fixed slit q-disc with a chosen lift to ℍ, write `θ=q*d/dq`.
+The exact expansion of the iterates
+puts L in the form `θ^s+Σ_(j<s)u_j(q)θ^j`, with u_j holomorphic near q=0.
+Conversion to ordinary derivatives has leading term `q^s y^(s)` and analytic
+coefficients multiplying `q^j y^(j)`. This specifies the regular-singular
+adapter; it does not add general Frobenius theory. For s=2 the ordinary
+equation is
+
+`y''+(1+u_1(q))/q*y'+u_0(q)/q²*y=0`,
+
+whose native indicial polynomial
+`X(X-1)+(1+u_1(0))X+u_0(0)` equals I_L. Consume
+`TauCeti.le_radius_ofScalars_of_regularSingular` and
+`TauCeti.regularSingular_solution` only after supplying their actual scalar
+series, radius, recursion and slit-domain hypotheses. The latter gives a
+local slit-disc solution; it does not give the prescribed global S-law.
+Repeated roots and integral differences need the existing logarithmic
+solution interfaces and their hypotheses, not an assertion that resonance
+is absent. For higher order, a convergence theorem remains a separate
+supplier obligation; a second-order theorem is not used at arbitrary rank.
+
+The shifted q-expansion fixes local T-behavior. Its indicial roots or local
+monodromy conjugacy do not identify the independently specified representation
+in its chosen basis. Global continuation, elliptic holomorphy, the prescribed
+S-law, all-cusp growth and any normalization or principal-part uniqueness
+remain separate validation obligations.
+
+*Needs:* §§1.3, 2.1; an exact monic operator and scalar cusp-holomorphic
+coefficient expansions (for example §3.4); scalar E₂ expansion and normally
+convergent differentiation/products; finite polynomial and series arithmetic.
+The second-order analytic consumer uses native
+`TauCeti/Analysis/ODE/Complex/RegularSingularPoint.lean`; other orders require
+their own qualified supplier. This full-group formula is derived from the
+stated coefficient identities, not attributed as a subgroup theorem of Gannon.
+
+**Checks.** For k=0,s=2 and no lower terms,
+`I_L(X)=X(X-1/6)`, not X². At s=1,k=12 and b_0=0 the leading exponent of
+the actual solution Δ is one, a root of `X-1`. An integer lift of a cusp
+shift must be kept in the leading-exponent test. Meromorphic coefficients
+with a cusp pole cannot use this holomorphic-coefficient polynomial. A
+resonant equation with nonzero R_n rejects that formal extension; zero R_n
+does not establish global uniqueness or exclude logarithmic solutions.
+
 ## Layer 4: regular-domain solution comparison
 
 Choose a point τ₀ in Ω and a disk B about it with closure contained in Ω.
@@ -302,12 +383,16 @@ solution. A zero of W is excluded from the initial-point theorem.
 | ModularFormsPartII §§7.6–7.8 | Weight-zero local system, component continuation span and minimal ordinary operator in x | No local-system descent, minimal ordinary operator or rationality claim added here |
 | ModularFormsPartII §§7.9–7.12 | Arithmetic descent, weight normalization and congruence conclusions under their stated arithmetic hypotheses | No arithmetic monodromy or congruence-kernel conclusion inferred from an MLDE |
 | Tau Ceti complex linear ODE systems | Ordinary-point analytic existence and uniqueness | Only covariant-to-companion and jet adapters are owned here |
+| Tau Ceti `Analysis/ODE/Complex/RegularSingularPoint.lean` | Second-order scalar Frobenius convergence, slit-disc solutions and logarithmic solution interfaces under their exact hypotheses | §3.5 only transports the modular operator and its indicial polynomial; no new generic Frobenius theorem or arbitrary-rank inference |
 
 Build `1.1 → 1.2 → 1.3 → 2.1`; independently `1.1 → 2.2`.
 Then `2.1+2.2+1.2+1.3 → 3.1 → 3.2 → 3.3 → 3.4`.
 Layer 4 consumes `2.1+3.3` and the existing ordinary ODE supplier. Holomorphic
 refinement is not needed for regular-point uniqueness. No reverse edge uses
 sample fitting or solution existence to prove coefficient holomorphy.
+The cusp branch §3.5 consumes `1.3+2.1` and separately supplied scalar
+coefficient holomorphy, which §3.4 may provide. It is not used to prove §3.4,
+principal-part existence or the specified global transformation laws.
 
 ## Mathematical interface prototypes
 
@@ -321,6 +406,8 @@ sample fitting or solution existence to prove coefficient holomorphy.
 | `monic_coefficients_meromorphic` | W not identically zero → meromorphic b_l of scalar weight 2(s-l) |
 | `monic_coefficients_holomorphic` | Local divisibility at all W zeros and boundedness at all cusps → native scalar modular forms |
 | `regular_jet_solution_compare` | Exact equation and regular-point jets → local unique comparison through the ordinary supplier |
+| `mlde_cusp_indicial_leading` | Full-group exact monic operator with cusp-holomorphic coefficients and a nonzero leading shifted mode → I_L of its actual exponent is zero |
+| `mlde_secondOrder_frobenius_transport` | Exact q-coordinate conversion and the native scalar series/radius/recursion hypotheses → native slit-disc solution conclusions; no prescribed global representation law |
 
 These are mathematical interface specifications. Existing native declarations
 remain the suppliers; the new names describe the bounded adapters to implement.
