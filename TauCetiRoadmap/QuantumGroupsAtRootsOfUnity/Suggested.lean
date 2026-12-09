@@ -92,7 +92,10 @@ field (README 10.4), and the Jones–Wenzl projections as symmetrizers in charac
 `TauCeti.SpecialLinear.binaryForms`, the Clebsch–Gordan rule and the classification of the simple
 objects of `Rep(SL₂)` in characteristic zero (README 10.5). The equivalences of the Temperley–Lieb
 envelopes with tilting modules and with `Rep(SL₂)`, `Rep(GL₂)` and `Rep(PGL₂)` (README 10.4–10.7)
-need a linear Temperley–Lieb category, which is not at the pins.
+are statements about the extensions of TemperleyLieb §8.4's evaluation functor and of its variants
+in §§8.5–8.6, and over a general field about tilting modules. The pinned Tau Ceti has the linear
+Temperley–Lieb category `TauCeti.TLCat` and the monoidal structures on `Mat_` and `Karoubi`, but
+none of these functors and no tilting modules.
 -/
 
 noncomputable section
