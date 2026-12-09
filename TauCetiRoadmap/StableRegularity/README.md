@@ -235,8 +235,10 @@ every set of a finite family once the total count of violations is small enough.
   `1/3`-excellent but not `2/5`-excellent: `{b₁, b₂, b₃}` is a `2/5`-good test on which `a₁, a₂, a₃`
   vote `1` and the four isolated vertices vote `0`, a minority of `3/7 > 2/5`. Raising the
   tolerance admits new tests. Replacing each vertex of `A` by twins gives arbitrarily large
-  examples with seven neighbourhood types. This lemma therefore splits goodness and reaches
-  excellence only through §2.2.
+  examples with seven neighbourhood types. The Notes' Corollary 1.16 (p. 421) repeats the claim
+  for `k`-edge-stable graphs, and the same example refutes it: with seven neighbourhood types it
+  has no half-graph of size `8`. This lemma therefore splits goodness and reaches excellence only
+  through §2.2.
 
 ### Dependencies
 
@@ -387,7 +389,7 @@ from those tails is not done there.
 | §2.1 good, excellent, uniform | Malliaris–Shelah, Definition 5.2, Remark 5.3, Claim 5.6 (two tolerances equal) |
 | §2.2 bridge | A derived lemma of this roadmap |
 | §3.1 extraction | Malliaris–Shelah, Claim 5.4 (the tree argument, here delivering goodness) |
-| §§4.1–4.2 splitting | A derived replacement for Malliaris–Shelah, Claim 5.13(3), which is false as stated (§4.2 Checks) |
+| §§4.1–4.2 splitting | A derived replacement for Malliaris–Shelah, Claim 5.13(3), and Notes, Corollary 1.16, both false as stated (§4.2 Checks) |
 | §§5.2–5.3 assembly and bound | Malliaris–Shelah, Theorem 5.18 (statement and bound); the route is this roadmap's |
 | §6.1 uniform implies regular | Malliaris–Shelah, Claim 5.17(1)–(2), with both tolerances `u` and `ξ = ε` |
 | §6.2 regular form | Malliaris–Shelah, Conclusion 5.19 |
