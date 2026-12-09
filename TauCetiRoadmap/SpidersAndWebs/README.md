@@ -1058,7 +1058,7 @@ Paths are under `TauCeti/`.
   (`CategoryTheory/Preadditive/MorphismIdeal/Basic.lean`).
 - `TauCeti.MonoidalIdeal`, `TauCeti.MonoidalQuotient`, `TauCeti.toMonoidalQuotient`, with the
   `MonoidalPreadditive` and `MonoidalLinear` instances on the quotient
-  (`CategoryTheory/Monoidal/Envelope/Quotient.lean`).
+  (`CategoryTheory/Monoidal/Envelope/Quotient/Basic.lean`).
 - `TauCeti.PivotalCategory` (`CategoryTheory/Monoidal/Pivotal/Basic.lean`), and
   `TauCeti.PivotalCategory.instMulAction` (`CategoryTheory/Monoidal/Pivotal/Torsor.lean`): the
   monoidal natural automorphisms of the identity act on pivotal structures by precomposition, for
