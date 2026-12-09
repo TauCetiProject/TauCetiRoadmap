@@ -187,7 +187,7 @@ order-filter rings and PD only; supplied LGV and generic fan/lattice
 carriers. Sources: AHK Proposition 3.5, Definition 5.4 and the three graded
 pullback/product statements in §5.2 (pp. 20–21); the matroid-fan ring
 identification on p. 28; Proposition 7.7, Lemmas 7.8, 7.11,
-Propositions 7.13,7.15–7.16 (pp. 42–47). The star/product comparisons
+Propositions 7.13, 7.15–7.16 (pp. 42–47). The star/product comparisons
 and degree adapters above are new targets here.
 
 ## Layer 2: the Hodge theorem
@@ -365,8 +365,8 @@ and the analytic signature adapters are the remaining construction targets.
 Karim Adiprasito, June Huh and Eric Katz, *Hodge theory for combinatorial
 geometries*, [arXiv:1511.02888v2](https://arxiv.org/abs/1511.02888v2),
 Theorem 1.4; §§3–4; Definitions 7.1–7.4, Proposition 7.7, Lemma 7.8,
-Definition 5.4 and §5.2; Propositions 5.5,5.8, Definition 5.9,
-Proposition 5.10 and Definition 6.9; Propositions 7.13,7.15–7.16; Lemma 8.1, Propositions 8.2,8.5,8.7,
+Definition 5.4 and §5.2; Propositions 5.2, 5.5–5.6, 5.8, Definition 5.9,
+Proposition 5.10 and Definition 6.9; Propositions 7.13, 7.15–7.16; Lemma 8.1, Propositions 8.2, 8.5, 8.7,
 Theorem 8.8; Lemmas 9.3–9.4, Proposition 9.5, Lemmas 9.6–9.7,
 Proposition 9.8 and Theorem 9.9. Lemma 7.8 sketches the tensor determinant
 argument; §1.3 specifies its finite-grid and sign proof targets. Mixed
