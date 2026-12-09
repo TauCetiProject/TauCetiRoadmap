@@ -73,7 +73,7 @@ ALS.F.1–F.7; ALS.0.1–0.13; ALS.2.1–2.3; ALS.5a.1; ALS.2.4 (geometric claus
 ALS.1.1–1.6; ALS.2.4 (cohomological clause); ALS.1.7–1.8; ALS.2.5–2.10;
 ALS.3.1–3.8; ALS.3.11–3.12; ALS.3.9–3.10; ALS.3.13–3.14;
 ALS.5a.2–5a.4; ALS.4.1–4.7; ALS.4.9; ALS.4.10; ALS.4.8;
-ALS.4.11–4.13; ALS.5a.5–5a.6; ALS.5b.1–5b.9; ALS.6.1–6.4.
+ALS.4.11–4.15; ALS.5a.5–5a.6; ALS.5b.1–5b.9; ALS.6.1–6.5.
 ```
 
 Thus the Borel–Serre bordification, its compact quotients and the manifold-with-boundary bridge
@@ -3662,7 +3662,7 @@ of `M` tensored with the contragredient action on `∧^• 𝔫`, as in ALS.4.5.
 restriction or splitting field of a global group enters the hypotheses; ALS.4.5 is the case
 `H = 𝐆_E`. The proof is ALS.4.5's descent, which uses only the split group: `H`, `T`, `B` and `P`
 are of finite type, so they are defined, with `T` split, over a subfield `E₀ ⊂ E` finitely generated
-over `ℚ`; `E₀` embeds in `ℂ`, where Kostant's theorem holds, and the finite-dimensional cochain
+over `ℚ`; `E₀` embeds in `ℂ`, where Kostant's theorem holds ([Kos61]), and the finite-dimensional cochain
 complexes and the multiplicities of the absolutely irreducible `V^M_μ` are unchanged by the base
 changes `E₀ → ℂ` and `E₀ → E`. The statement assumes: `E` of characteristic zero; `H` split over `E`
 with `T`, `B` and `P` defined over `E`.
@@ -3740,7 +3740,7 @@ ALS.0.10.
 
 Layers ALS.0–ALS.3; the first four targets of Layer ALS.5a; IntegralHeckeAndGaloisDeterminants,
 Layers 2, 3a and 3b; SmoothRepresentationsOfLocalGroups SR.2.2 and SR.4.1; ReductiveGroupsPartII
-RG2.3.3, RG2.4.2 and RG2.4.4; Layer ALS.F (ALS.F.2 and ALS.F.5);
+RG2.3.3, RG2.4.2 and RG2.4.4; Layer ALS.F (ALS.F.2, ALS.F.5 and ALS.F.7);
 RepresentationTheory/LieHighestWeight,
 Layers 4, 5 and 9; Mathlib (`groupCohomology`,
 `CategoryTheory.IsIdempotentComplete`).
@@ -4642,7 +4642,7 @@ ALS.6.2 identifies the kernel of that restriction, Hecke-equivariantly, with
 `H¹(K/K′, H⁰(X_{K′}, k))`, whose support lies in that of `H⁰(X_{K′}, k)` and is therefore
 Eisenstein. The contraction of `𝔪` to the smaller Hecke algebra is still of Galois type and
 non-Eisenstein, so the localization vanishes. The statement assumes: `(n, F)` as above; `p > n`
-unramified in `F`; `𝔪` of Galois type and non-Eisenstein.
+unramified in `F`; `𝔪` of Galois type and non-Eisenstein. ([CG18, §9.1, Remark 9.3, p. 87])
 
 *Needs:* ALS.6.2; ALS.4.10; ALS.4.9; ALS.3.3; ALS.1.5; ALS.0.7; ALS.5a.4; KTheoryLowDegrees §11.6;
 AdelicAlgebraicGroups §4.2 (strong approximation for `SL_n`).
@@ -4672,7 +4672,7 @@ AdelicAlgebraicGroups §4.2 (strong approximation for `SL_n`).
 
 ### Dependencies
 
-Layers ALS.1–ALS.4; AlgebraicTopology, Stage 5; Mathlib (`groupCohomology`,
+Layers ALS.0–ALS.4; ALS.5a.4; AlgebraicTopology, Stage 5; Mathlib (`groupCohomology`,
 `CongruenceSubgroup.Gamma0`, `CongruenceSubgroup.Gamma1`, `UpperHalfPlane`); AdelicAlgebraicGroups
 §§3.4 and 4.2; KTheoryLowDegrees §11.6.
 
@@ -4704,22 +4704,25 @@ composition, compatibility with supports, boundary, coefficients and cup product
 topological–discrete comparison, the derived Hecke algebra of an arithmetic complex, twisting by
 characters, degeneracy maps. The boundary triangle, restriction to parabolics and the unnormalized
 Satake map, the Hecke action on strata, the Nomizu–van Est comparison, Kostant's theorem over a
-splitting field, the Kostant–van Est computation of strata, the Leray–Hochschild–Serre
+splitting field and for split reductive groups, the Kostant–van Est computation of strata, the Leray–Hochschild–Serre
 sequence of a stratum, boundary gluing, Eisenstein and non-Eisenstein maximal ideals of arithmetic
 complexes, the eigenvalue criterion for boundary vanishing, the `GL_n` and `U(n,n)` boundary
-theorems. The manifold-with-boundary structure of `X̄_K`, Poincaré–Verdier duality with orientation
+theorems, the localized boundary vanishing for `PGL₂` over imaginary quadratic fields at levels with
+stabilizers. The manifold-with-boundary structure of `X̄_K`, Poincaré–Verdier duality with orientation
 coefficients, the pairings, the Hecke adjoints, the dual boundary triangle and duality at non-neat
 level. The de Rham comparison with flat bundles and relative Lie algebra cochains, Borel's
 moderate-growth comparison, the automorphic comparison map, cuspidal cohomology, and the
 characteristic-zero applications. Finite-level descent, the Hochschild–Serre sequence with Hecke
-action, descent of the lowest localized degree, and the modular and quaternionic examples.
+action, descent of the lowest localized degree, the modular and quaternionic examples, and the
+vanishing of localized degrees zero and one at non-Eisenstein ideals for `PGL₃` over `ℚ` and `PGL₂`
+over CM quartic fields.
 
 **Used from Tau Ceti roadmaps.** AdelicAlgebraicGroups supplies the adelic points, the split
 component `A_G` (§2.1), rational parabolics and real Siegel coordinates (§§3.1–3.2), the algebraic
 inverse-adjoint Cartan datum and its existence for connected reductive rational groups (§3.7),
 finiteness of class numbers, level arithmetic groups, component decompositions, compactness criteria and unipotent
-class number one (§3.4), finiteness of cusps and Siegel sets (§3.6), neat elements and levels
-(§4.3), level quotients, level maps, finiteness of rational stabilizers, the proper arithmetic
+class number one (§3.4), finiteness of cusps and Siegel sets (§3.6), strong approximation for
+`SL_n` (§4.2), neat elements and levels (§4.3), level quotients, level maps, finiteness of rational stabilizers, the proper arithmetic
 action on level spaces, the covering property and fibre masses (§4.4) and Hecke
 correspondences with their degrees (§4.5), and its worked examples for `GL_1`, `GL_2` over `ℚ` and
 definite quaternion groups (§§5.1–5.3), which the checks above reuse; its level quotient
@@ -4790,6 +4793,10 @@ of Layer RG2.3, `classical-level-subgroups`), the Iwahori factorization (RG2.4.2
 `iwasawa-decomposition`, `iwasawa-integration-and-unimodularity`). ProfiniteCohomology supplies
 restriction, corestriction and the Mackey double-coset formula in all degrees for open subgroups of
 a profinite group (Layer 10), which this roadmap applies to finite discrete groups.
+KTheoryLowDegrees supplies, for `n = 3`, `F = ℚ` and for `n = 2`, `F` a CM quartic field, a
+congruence neighbourhood in the kernel of every homomorphism from an arithmetic subgroup of
+`Res_{F/ℚ} PGL_n` to the additive group of a finite field of characteristic `p > n` unramified in
+`F` (§11.6), which ALS.6.5 applies.
 
 **Discrete equivariant cohomology.** ALS.F.4 supplies the category of equivariant module sheaves
 on the topological spaces used here, enough injectives, invariant sections and their derived
@@ -4922,7 +4929,10 @@ canonical models and their compactifications are not treated.
   for `G(F)\G(𝔸_F)^1`, "Arithmetic quotients of anisotropic groups are compact" for
   `Γ∖(G(F_∞)/A_G(ℝ)^0)`, the component decomposition of a level quotient, unipotent groups have
   class number one), §3.6 (finitely many cusps; finitely many fixed-`K` Siegel sets cover, stated
-  there for connected semisimple groups over `ℚ`; finite overlaps of Siegel sets), §4.3
+  there for connected semisimple groups over `ℚ`; finite overlaps of Siegel sets), §4.2 (strong
+  approximation, with respect to a finite set `S` of places containing the archimedean ones, for
+  simply connected absolutely almost simple groups with noncompact points over `S`; applied to
+  `SL_n` in ALS.6.5), §4.3
   (`Neat.IsNeatAut`, `Neat.IsNeatLevel`, `Neat.IsFaithfulAlgebraicPointHom`, neat groups are torsion
   free), §4.4 (`LevelMaps.LevelQuotient`, `LevelMaps.levelMap`, *rational-stabilizer-finite*, "Proper arithmetic action on the level space", both for
   `K∞` closed, containing `A_G(ℝ)^0` and compact modulo it, free action and covering maps at neat
