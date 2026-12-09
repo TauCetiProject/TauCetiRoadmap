@@ -3887,8 +3887,9 @@ AnalyticNumberTheoryPartI §0.7 (for the paper's own form of the exceptional cla
   bounds give (lines 137–139).
 - Instances: under `GRH*(q, 2500)` for `q` in Rumely's list (§1.2), *RamareRumelyTable1* (the rows
   for every divisor of `q`, as `η_d` with `L₀ = 10¹⁰`), *RamareRumelyTabulation* (as `η_q = 1.745`
-  on `[1, 10¹⁰]`), *Ramare2002Tabulation* (§1.5) and *Ramare2002Tables* below: for every `q` in
-  Rumely's list and every unit `a` modulo `q`,
+  on `[1, 10¹⁰]`), *Ramare2002Tabulation* (§1.5), *Ramare2002Tables* below and
+  *BennettMartinOBryantRechnitzerRecord* (ExplicitZetaBounds §0.4b, which the first shape of §6.1
+  assumes): for every `q` in Rumely's list and every unit `a` modulo `q`,
   - `|logPsiAP q a x − log x/φ(q) − C(q, a)| ≤ 1` for every `x ≥ 1` (`ramare-2002` lines 181–187,
     Corollaire 5);
   - `|logPsiAP q a x − log x/φ(q) − C(q, a)| ≤ ε♯(q) ≤ 2/9` for `x ≥ 182` (lines 174–180,
