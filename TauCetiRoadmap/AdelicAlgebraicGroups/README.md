@@ -3658,7 +3658,14 @@ the adelic Siegel set of AA.3.4 with only the simple roots of `M_P` imposed, so 
 `𝔖^G(T_1, ω) = 𝔖(T_1, ω)` and `H_0(pak) = H_0(a)`. For `t > 0` let `Y_P^Q(t)` be the image in
 `Y_P^Q` of the `g ∈ 𝔖^P(T_1, ω)` with `β(H_0(g)) > log t` for every `β ∈ Δ_0^Q ∖ Δ_0^P`. For
 `P = Q` there is no such root, `Y_P^P(t)` is the image of the whole Siegel set and `p_P^P` is the
-identity.
+identity. The `P`-Siegel sets are those of [Arthur], §8, pp. 37–38, over `ℚ`. [BPCZ], §2.4,
+pp. 202–208, states the height comparison, fibre bound, deep separation and volume estimate of
+the four named targets below when `K` is a good maximal compact subgroup in good position
+relative to `M_0`, with the region of threshold `t` in `Y_P^Q` cut out by `d_P^Q > t`, `d_P^Q`
+the minimum over the roots `α` of `A_0` in `n_P/n_Q` of Franke's weights `d_{P,α}`, which are
+comparable to `e^{⟨α, H_0⟩}` on Siegel sets. Each such `α` is a nonnegative integral combination
+of `Δ_0^Q` with a positive coefficient on some root of `Δ_0^Q ∖ Δ_0^P`, so there are `0 < c ≤ 1`
+and `n ≥ 1` with `Y_P^Q(t)` inside the region of threshold `c·min(t, t^n)` for every `t > 0`.
 
 - **Siegel sets of a standard parabolic cover its quotient.** Prove that there are `T_1` and `ω`
   with `G(𝔸) = P(F)𝔖^P(T_1, ω)`; consequently `G(𝔸) = M_P(F)N_P(𝔸)𝔖^P(T_1, ω)`, and every point of
@@ -3675,7 +3682,8 @@ identity.
   `n_P(y) = inf_{x ∈ M_P(F)N_P(𝔸)} ‖xg‖`. Prove that the infimum is attained, that `n_P ≥ 1`, that
   `n_P(yh) ≤ n_P(y)‖h‖` for `h ∈ G(𝔸)`, and that `{y ∈ [G]_P : n_P(y) ≤ t}` is compact for every
   `t`, so `n_P` is a proper height on `[G]_P`. Prove that for every `T_1` and compact `ω` there are
-  `C, N > 0` with `n_P([g]) ≤ ‖g‖ ≤ C n_P([g])^N` for all `g ∈ 𝔖^P(T_1, ω)`. A second height of
+  `C, N > 0` with `n_P([g]) ≤ ‖g‖ ≤ C n_P([g])^N` for all `g ∈ 𝔖^P(T_1, ω)` ([BPCZ], (2.4.1.3),
+  p. 202, states it with `N = 1` for the height of an embedding). A second height of
   *Comparison of heights* changes `n_P` polynomially in both directions. Route:
   the orbit `M_P(F)N_P(𝔸)g` is closed and meets every compact height ball in a compact set; for
   the comparison write `g = nmk`, bound the height of the `M_P`-component of an element of `P(𝔸)`
@@ -3699,8 +3707,9 @@ identity.
   threshold on `Δ_0^Q ∖ Δ_0^P` is `log ε` and whose threshold on `Δ_0^P` is that of `T_1`. The fibre
   therefore has at most as many points as there are cosets `(P ∩ M_Q)(F)μ` of elements `μ ∈ M_Q(F)`
   with `μ𝔖 ∩ 𝔖 ≠ ∅` for that Siegel set `𝔖` of `M_Q`, a finite number by the *Siegel property* for
-  `M_Q`. That property gives no rate: the bound of the number of these cosets by a power of
-  `ε^{−1}`, uniform in `y`, is the content of the target.
+  `M_Q`. That property gives no rate. The bound by a power of `ε^{−1}`, uniform in `y`, is
+  [BPCZ], Lemma 2.4.4.1 (3), p. 207, for the regions cut out by `d_P^Q`; since `Y_P^Q(ε)` lies in
+  the region of threshold `cε^n`, it gives the bound here for such `K`, with `r` multiplied by `n`.
   *Needs:* AA.3.4; AA.3.5; AA.3.1.
   *Lean:* none; specified in the README only.
 
@@ -3713,7 +3722,9 @@ identity.
   - For `P = Q` every fibre is a single point.
 - **Deep points of `Y_P^Q` are separated.** (*parabolic-quotient-deep-separation*) Prove that for
   every `T_1`, compact `ω` and `ε > 0` there is `C ≥ ε` such that if `x ∈ Y_P^Q(ε)`,
-  `x′ ∈ Y_P^Q(C)` and `p_P^Q(x) = p_P^Q(x′)`, then `x = x′`. With both points in `Y_P^Q(C)` this is
+  `x′ ∈ Y_P^Q(C)` and `p_P^Q(x) = p_P^Q(x′)`, then `x = x′` ([BPCZ], Lemma 2.4.4.1 (4), p. 207,
+  for such `K` and the regions cut out by `d_P^Q`, which contain `Y_P^Q(ε)` and, for large `C`,
+  `Y_P^Q(C)` at the thresholds above). With both points in `Y_P^Q(C)` this is
   the adelic form, for a pair of standard parabolics, of *Deep self-intersections come from the
   parabolic* (AA.3.6).
   *Needs:* AA.3.4; AA.3.1.
@@ -3733,8 +3744,9 @@ identity.
   neighbourhood of `1` in `G(F_∞)`. Prove that for every `T_1` and compact `ω` there are `c, C > 0`
   with `c e^{−2ρ_0(H_0(g))} ≤ vol_{[G]_P}([g]U) ≤ C e^{−2ρ_0(H_0(g))}` for all `g ∈ 𝔖^P(T_1, ω)`,
   where `[g]U` is the image of `gU` in `[G]_P` and `ρ_0 = ρ_{P_0}`. The constants depend on `U`,
-  `T_1` and `ω`. Route: in `(N_P(𝔸), M_P(𝔸), K)` coordinates the quotient measure is `δ_P(m)^{−1} dm
-  dk` on `M_P(F)\M_P(𝔸) × K` (AA.3.1); this reduces the statement to `P = G` for `M_P`, where the
+  `T_1` and `ω` ([BPCZ], (2.4.5.23) and its proof, p. 208). Route: in `(N_P(𝔸), M_P(𝔸), K)`
+  coordinates the quotient measure is `δ_P(m)^{−1} dm dk` on `M_P(F)\M_P(𝔸) × K` (AA.3.1); this
+  reduces the statement to `P = G` for `M_P`, where the
   image of `gU` in `(P_0 ∩ M_P)(F)(N_0 ∩ M_P)(𝔸)\M_P(𝔸)` has mass comparable to
   `e^{−2ρ_0^P(H_0(g))}` (`ρ_0^P` is `ρ_{P_0 ∩ M_P}` for `M_P`). Both that quotient and
   `M_P(F)\M_P(𝔸)` receive `(P_0 ∩ M_P)(F)\M_P(𝔸)`. Upper bound: the map to `M_P(F)\M_P(𝔸)` does not
@@ -4985,7 +4997,8 @@ quaternion norms and compact abelian Fourier limits.
   Identify `(c_M^1)^*` with the linear forms on `c_M` vanishing on the Lie algebra of
   `A_M(ℝ)^0`, and `(a_M^G)^*` with the forms `λ ∘ dH_M` for `λ ∈ a_M^*` vanishing on `a_G`.
   Prove:
-  (i) `Z_M(𝔸) = Z_M(𝔸)^1 × A_M(ℝ)^0`, and `C_J = Z_M(F)\Z_M(𝔸)^1/J` is a compact abelian Lie
+  (i) `Z_M(𝔸) = Z_M(𝔸)^1 × A_M(ℝ)^0`, `Z_M(𝔸)/Z_M^0(𝔸)` is compact for the identity component
+  `Z_M^0`, and `C_J = Z_M(F)\Z_M(𝔸)^1/J` is a compact abelian Lie
   group, isomorphic to a compact torus times a finite group; its identity component is the image
   of the identity component of `Z_M(F_∞) ∩ Z_M(𝔸)^1` and has Lie algebra `c_M^1`.
   (ii) Let `X_J(ω)` be the set of continuous unitary characters `ξ` of `Z_M(F)\Z_M(𝔸)` trivial on
@@ -5000,8 +5013,13 @@ quaternion norms and compact abelian Fourier limits.
   `i(a_M^G)^*`-orbits in `X_J(ω)`.
   Route: (i) follows from *split-centre-decomposition* for `M`, compactness of
   `Z_M^0(F)\Z_M^0(𝔸)^1` (*Anisotropic groups have compact quotients* for the torus `Z_M^0`), the
-  compact component group of `Z_M(𝔸)` over `Z_M^0(𝔸)`, and openness of the product of the
-  identity component of `Z_M(F_∞) ∩ Z_M(𝔸)^1` with `J`. For (ii), two elements of `X_J(ω)` differ
+  compactness of `Z_M(𝔸)/Z_M^0(𝔸)`, and openness of the product of the
+  identity component of `Z_M(F_∞) ∩ Z_M(𝔸)^1` with `J`. That quotient is compact because at
+  almost every finite place `v`, where `Z_M` splits over an unramified extension, both
+  `Z_M(F_v)/Z_M(𝒪_v)` and `Z_M^0(F_v)/Z_M^0(𝒪_v)` map isomorphically, by valuations of characters,
+  onto the Frobenius-invariant cocharacters of `Z_M^0` (restriction maps `X*(Z_M)` onto
+  `X*(Z_M^0)` with finite kernel), so `Z_M(F_v) = Z_M^0(F_v)Z_M(𝒪_v)` there, while at the other
+  places `Z_M^0(F_v)` has finite index in `Z_M(F_v)`. For (ii), two elements of `X_J(ω)` differ
   by a character trivial on `J` and on `Z(𝔸)`; its restriction to `A_M(ℝ)^0` is `e^{⟨s, H_M⟩}` with
   `s` vanishing on `a_G`, and dividing by that twist leaves a character of `C_J` trivial on the
   image of `Z(𝔸)`. The differentials of characters of `C_J` form the full dual lattice of its
@@ -5464,7 +5482,8 @@ the neat levels of AA.4.3.
 | HilbertModularVarietiesAndShimuraCurves, R18.3 | AA.4.2 *quaternion-norm-one-strong-approximation*; AA.4.4 *s-arithmetic-double-cosets* | Quaternionic components use the specified split finite place and the actual away-level stabilizers. |
 | AutomorphicFormsOnReductiveGroups, §0.3 | AA.0.1 *linear-haar-change-of-variables*; AA.0.4 *adelic-borel-structure*, *idele-haar-character* and `μ_𝔸` | Integration uses the single product Borel structure and the normalized Haar measure; the additive rational fundamental domain has mass `\|d_F\|^{1/2}`. |
 | ClassicalArithmeticCompletion, §§7.26, 7.44 | AA.1.2 *restricted-product-comparison*; AA.3.4 the norm-one group `SL₁(D)` of a central division algebra; AA.4.2 the strong approximation predicate with `G(𝔸^S) = G(F)U` for every open `U`, strong approximation for semisimple groups (`Approximation.hasStrongApproximation_of_simplyConnected`) and its absolutely almost simple case *strong-approximation-sufficiency* | §7.26 constructs the norm-one groups `SL₁(C)` of the simple components itself, for every central simple `C`, as the kernel of the reduced norm, and identifies its `SL₁(D)` with AA.3.4's for a central division algebra `D`; §7.44 restates the predicate and the theorem for semisimple groups, citing AA.4.2 as their owner, and applies strong approximation to the norm-one groups `SL₁(C)` of the components satisfying Eichler's condition, with `S` the archimedean places. Its finite-image Artin functions (§7.30) are AnalyticNumberTheoryPartI §2.18a, which AA.2.4 consumes. |
-| AutomorphicSpectralTheoryPartII, §§2.1–2.4, 4.1, 4.5 and 4.8 | AA.3.9 *parabolic-quotient-height*, *parabolic-quotient-fibres*, *parabolic-quotient-deep-separation*, *parabolic-quotient-volumes*; AA.4.15 *levi-central-character-lattice* | Its weights, depth functions and volume function on `[G]_P` are compared with `e^{⟨λ, H_0⟩}` on the Siegel sets of AA.3.9, and its normalized central data lie on the affine lattice of AA.4.15. |
+| AutomorphicSpectralTheoryPartII, §§4.1, 4.5, 4.7 and 4.8 | AA.4.15 *levi-central-character-lattice* | Its normalized central data lie on the affine lattice of AA.4.15. |
+| AutomorphicSpectralTheoryPartII, the supplier contracts used by §§2.1–2.4 | AA.3.9 *parabolic-quotient-height*, *parabolic-quotient-fibres*, *parabolic-quotient-deep-separation*, *parabolic-quotient-volumes* | AA.3.9 gives its quotient heights, fibre bounds, deep-cusp separation and neighbourhood volumes for a `K` with `K ∩ M_R(𝔸)` admissible in `M_R(𝔸)` for every standard parabolic `R`; for the admissible `K` its conventions fix, these four statements remain contracts of that roadmap. |
 | BorelRegulators, §3.5 | AA.2.8 *rational-compact-open-mass* | Every finite factor, ramified ones included, has a positive rational mass for one rational gauge form. |
 | KleinianGroups, Layer 3, `isDiscrete_bianchi` | AA.3.4 arithmetic discreteness for the integral `SL₂` level over an imaginary quadratic field | KleinianGroups identifies the integral level and the chosen complex embedding, then passes through the finite centre to its Bianchi subgroup of `PSL₂(ℂ)`. |
 
@@ -6029,6 +6048,10 @@ number-field sources named there.
 
 - **Arthur**: James Arthur, *An introduction to the trace formula*. Clay Mathematics Proceedings 4
   (2005), pp. 1–263. <https://www.claymath.org/library/cw/arthur/pdf/62.pdf>
+- **BPCZ**: Raphaël Beuzart-Plessis, Pierre-Henri Chaudouard and Michał Zydor, *The global
+  Gan–Gross–Prasad conjecture for unitary groups: the endoscopic case*. Publications
+  mathématiques de l'IHÉS 135 (2022), pp. 183–336.
+  <https://pmihes.centre-mersenne.org/item/10.1007/s10240-021-00129-1.pdf>
 - **Borel**: Armand Borel, *Some finiteness properties of adele groups over number fields*.
   Publications mathématiques de l'IHÉS 16 (1963), pp. 5–30.
   <http://www.numdam.org/item/PMIHES_1963__16__5_0.pdf>
