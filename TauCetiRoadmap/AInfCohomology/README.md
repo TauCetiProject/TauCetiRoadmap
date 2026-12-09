@@ -1,168 +1,81 @@
 # Roadmap: integral `A_inf` cohomology and Breuil–Kisin–Fargues structures
 
-**Summary.** This roadmap builds the integral p-adic cohomology theory of Bhatt, Morrow and
-Scholze for smooth and semistable formal schemes over the ring of integers `O_C` of a complete
-algebraically closed extension `C` of `ℚ_p`, together with the Breuil–Kisin descent of
-Bhatt–Morrow–Scholze over a discretely valued base. It starts from Mathlib's Witt vectors,
-`PreTilt` and Fontaine's map `WittVector.fontaineTheta`, and from the roadmaps that supply
-perfectoid rings, derived completion, enhanced derived categories of sheaves, the pro-étale site
-of an adic space and crystalline and logarithmic crystalline cohomology. It constructs the
-cyclotomic period elements `μ = [ε] − 1`, `ξ` and `ξ̃ = φ(ξ)` of `A_inf = W(O_C^♭)`, the shifted finite
-Witt coefficient maps `θ̃_r` from the supplied `θ_r` and their kernels, coherence of `W_r(O_C)` and the
-intrinsic Breuil–Kisin twist `A_inf{1}`; the décalage operator `Lη_f` on complexes and on the
-derived category of a ringed topos, with its cohomology, multiplicativity, Bockstein
-description, behaviour under completion and base change, and its value on Koszul complexes; the
-structure theory of finitely presented `A_inf`-modules, Breuil–Kisin–Fargues modules and
-Fargues' classification of finite free ones by pairs `(T, Ξ)`; the integral pro-étale sheaf
-`𝔸_inf,X`, the complex `AΩ_𝔛 = Lη_μ Rν_* 𝔸_inf,X` and its toric and `q`-de Rham computation;
-the Hodge–Tate, de Rham, de Rham–Witt, crystalline and étale specializations of `AΩ`; the proper
-theory, with perfectness, the Breuil–Kisin–Fargues structure on each cohomology group and the
-torsion and freeness comparisons between étale, crystalline and de Rham cohomology; the
-semistable theory of Česnavičius and Koshikawa, with charts, root towers, log crystalline and
-log de Rham specializations, the canonical `B_dR⁺`-deformation of the generic fibre and the
-model-independent de Rham lattice; and finally the relative topological Hochschild homology of
-`O_K`-algebras over the sphere polynomial ring, the Breuil–Kisin cohomology `RΓ_𝔖(𝔛)` and its
-base change to `A_inf`, to de Rham and to crystalline cohomology. The end theorems are the
-properties of `RΓ_{A_inf}(𝔛)` for a proper smooth formal scheme over `O_C` (BMS1, Theorem 1.8,
-arXiv v3 p.5), their semistable version (ČK, (1.2.1), p.2, and Theorem 7.4, p.69), the torsion
-inequalities between étale and de Rham or crystalline cohomology (BMS1, Theorem 1.1, p.2; ČK,
-Theorems 7.9 and 7.12, pp.70–71), the functorial de Rham lattice of a semistable model (ČK,
-Theorem 8.7, p.74), and Breuil–Kisin descent (BMS2, Theorem 1.2, arXiv p.3).
+**Summary.** A proper smooth formal scheme `𝔛` over the valuation ring `O_C` of a complete
+algebraically closed extension `C` of `ℚ_p` has three p-adic cohomologies: étale cohomology of its
+generic fibre `X`, de Rham cohomology over `O_C`, and crystalline cohomology of its special fibre
+over `W(k)`, where `k` is the residue field. Their torsion need not agree. Bhatt, Morrow and
+Scholze built one theory, with coefficients in Fontaine's ring `A_inf = W(O_C^♭)`, that
+specializes to all three. This roadmap builds it for smooth and semistable formal schemes over
+`O_C`, and descends it to the Breuil–Kisin ring `𝔖` over a discretely valued base. No noetherian
+hypothesis on `O_C` or `A_inf` is made.
 
-The layers are:
+The theory is `RΓ_{A_inf}(𝔛) = RΓ(𝔛, AΩ_𝔛)`, where `AΩ_𝔛 = Lη_μ Rν_* 𝔸_inf,X` pushes the period
+sheaf `𝔸_inf,X` from the pro-étale site of `X` to `𝔛` and applies décalage along `μ = [ε] − 1`,
+for a compatible system `ε` of p-power roots of unity. Décalage quotients each cohomology group by
+its `μ`-torsion and twists it by a power of `(μ)`.
 
-| Layer | Title | Headline targets |
-| --- | --- | --- |
-| AI.0 | Cyclotomic periods and finite Witt coefficients | `μ`, `ξ`, `ξ̃`, `θ̃ = θ ∘ φ⁻¹`, the maps `θ_r`, `θ̃_r` and their kernels `(ξ_r)`, `(ξ̃_r)`, regularity of `(p, μ)`, coherence of `W_r(O_C)` |
-| AI.0:integral | Integral coefficient interfaces and the Breuil–Kisin twist | the residue map `A_inf → W(k)`, the Breuil–Kisin line `A_inf{1}`, Fontaine's `dlog`, `L̂_{O_C/ℤ_p} ≅ O_C{1}[1]`, `A_cris` as a coefficient ring |
-| AI.0:period-comparison | Comparison with the rational period rings | `A_inf → A_cris → B_cris⁺ → B_dR⁺`, flatness of `A_inf → B_dR⁺`, finite `ξ`-quotients |
-| AI.1 | The décalage operator `Lη` | `η_f` on complexes, `Lη_I` on `D(T, O)`, cohomology, monoidality, the Bockstein complex, completion, base change, Koszul complexes |
-| AI.2 | Breuil–Kisin–Fargues modules, lattices and modifications | the structure theorem for finitely presented `A_inf`-modules, BKF modules, lattice pairs `(T, Ξ)`, Fargues' classification, minuscule modules |
-| AI.3 | Integral pro-étale period sheaves and `AΩ` | `Ô⁺_X`, `Ô⁺♭_X`, `𝔸_inf,X`, `AΩ_𝔛`, the toric computation, the `q`-de Rham model, framing independence, Frobenius |
-| AI.4 | Local specializations of `AΩ` | Hodge–Tate, de Rham–Witt, de Rham, `A_cris` and `μ`-inverted étale specializations |
-| AI.5 | Proper `A_inf` cohomology and torsion control | perfectness, proper specializations, adjacent-degree freeness, the BKF structure on `H^i_{A_inf}(𝔛)` |
-| AI.6 | Semistable `AΩ` and logarithmic specializations | charts, root towers, semistable `AΩ`, log Hodge–Tate, log de Rham, log crystalline, the canonical `B_dR⁺`-deformation, the de Rham lattice |
-| AI.7 | Breuil–Kisin cohomology and relative traces | Breuil–Kisin coefficient maps, relative `THH` over `𝕊[z]`, `RΓ_𝔖(𝔛)`, base change to `A_inf`, de Rham and crystalline specializations |
+For `𝔛` proper and smooth over `O_C`, `RΓ_{A_inf}(𝔛)` is a perfect complex of `A_inf`-modules with
+a Frobenius. Its derived base change along Fontaine's map `θ` to `O_C` is the de Rham cohomology
+`RΓ_dR(𝔛/O_C)`. Its base change to `W(k)` is the crystalline cohomology of the special fibre,
+compatibly with Frobenius. After inverting `μ` it becomes `RΓ_ét(X, ℤ_p) ⊗ A_inf[1/μ]`. Each
+cohomology group is a Breuil–Kisin–Fargues module: finitely presented over `A_inf`, free after
+inverting `p`, with a Frobenius-semilinear isomorphism `M[1/ξ] → M[1/ξ̃]`, where `(ξ) = ker θ` and
+`ξ̃ = φ(ξ)`.
 
-The layer labels are the labels other roadmaps cite. They are built in the order of the table; see
-*How to read the build*.
+Torsion is compared in lengths: for all `i` and `n ≥ 0`, the torsion of `H^i_crys(𝔛_k/W(k))`
+modulo `p^n` has length at least that of the torsion of `H^i_ét(X, ℤ_p)` modulo `p^n`. For a lift
+of an Enriques surface in characteristic `2`, whose generic fibre has `H^1_ét(X, 𝔽_2) ≅ 𝔽_2`, this
+forces nonzero de Rham `H^1` on the special fibre. If the crystalline group in degree `i` is
+`p`-torsion-free, `H^i_{A_inf}(𝔛)` is a finite free Breuil–Kisin–Fargues module. By Fargues'
+classification such modules are equivalent to pairs `(T, Ξ)` of a finite free `ℤ_p`-module `T` and
+a `B_dR⁺`-lattice `Ξ` in `T ⊗ B_dR`; here `T = H^i_ét(X, ℤ_p)` and `Ξ = H^i_{A_inf}(𝔛) ⊗ B_dR⁺`.
 
-## Scope and ownership
+Česnavičius and Koshikawa extend this to formal schemes that are étale locally semistable, with
+`C` the completed algebraic closure of `W(k̄)[1/p]`, `k̄` algebraically closed. For proper `𝔛`
+each `H^i_{A_inf}(𝔛)` is again a finitely presented Breuil–Kisin–Fargues module, possibly with
+`p`-torsion, and étale torsion is bounded, in suitable lengths, by logarithmic crystalline and de
+Rham torsion. Arithmetically, let `K` be a complete discretely valued field of mixed
+characteristic with perfect residue field, and `𝔛₀` a proper flat semistable formal scheme over
+`O_K` with logarithmic de Rham cohomology free in degrees `i` and `i + 1`. Then `H^i_ét(X_C, ℤ_p)`
+is free, and `H^i_logdR(𝔛₀/O_K)` is the `O_K`-lattice in `H^i_dR(X_K/K)` that Breuil–Kisin–Fargues
+modules attach to it. Two such models of the same generic fibre give the same lattice.
 
-**Owned here.**
+The last part works over `O_K`, with Eisenstein polynomial `E`, residue field `k₀` and
+`𝔖 = W(k₀)[[u]]`. For `𝔛` proper and smooth over `O_K`, the Breuil–Kisin cohomology `RΓ_𝔖(𝔛)`,
+built from relative topological Hochschild homology, is a perfect complex of `𝔖`-modules. Its
+cohomology groups are finitely generated, possibly with `p`-torsion, and their linearized
+Frobenius is an isomorphism after inverting `E`. Base change along a Frobenius-twisted map
+`𝔖 → A_inf` gives the `A_inf`-cohomology of `𝔛 ⊗̂ O_C`; similar base changes give de Rham
+cohomology over `O_K` and crystalline cohomology of the special fibre.
 
-- *Cyclotomic and Witt coefficients (AI.0).* The elements `μ`, `ξ`, `ξ̃`, `ξ_r`, `ξ̃_r` of
-  `A_inf(S) = W(S^♭)` for an integral perfectoid ring `S` with a compatible system of primitive
-  `p`-power roots of unity; the shifted maps `θ̃ = θ ∘ φ⁻¹` and `θ̃_r=θ_r∘φ^(−r)`
-  from the finite Fontaine maps `θ_r` supplied by PerfectoidQuotients §0.2; their additional
-  Verschiebung compatibility and cyclotomic formulas for the kernels imported from
-  CrystallineCohomology §CR.4.4; the identification `A_inf = lim_F W_r(O_C)` and
-  the kernel of `A_inf → W(O_C)`;
-  regularity of `(p, μ)` and `(p, ξ)`; flatness of the cyclotomic
-  power-series maps `ℤ_p[[T]] → A_inf`; cyclotomic specializations of the supplied finite-Witt
-  Tor-independence theorem; coherence of `W_r(O_C)` and `W_r(O_C^♭)` for finite `r`.
-- *Integral twists (AI.0:integral).* The residue map `A_inf → W(k)`; the Breuil–Kisin line
-  `A_inf{1}` and its specializations `O_C{1}` and `ℤ_p(1)`; Fontaine's `dlog` theorem; the
-  description of `O_C{1}` by the completed cotangent complex; the integral crystalline
-  coefficient ring `A_cris` as an `A_inf`-algebra; regularity of the coefficients of an affinoid
-  perfectoid.
-- *Rational periods (AI.0:period-comparison).* The commuting maps
-  `A_inf → A_cris → B_cris⁺ → B_dR⁺`, flatness of `A_inf → B_dR⁺` and the finite `ξ`-quotients
-  of `B_dR⁺` with their Tate topologies.
-- *Décalage (AI.1).* The extension of the principal-`p` module core of CrystallineCohomology CR.4
-  to arbitrary regular `f` and ringed topoi: the operator `η_f` on cochain complexes with
-  `f`-torsion-free terms, its
-  extension `η_I` to an invertible ideal sheaf of a ringed topos and the derived functor `Lη_I`,
-  with its cohomology `H^i(Lη_I K) ≅ (H^i(K)/H^i(K)[I]) ⊗ I^{⊗i}`, filtered colimits,
-  truncations, lax symmetric monoidal structure, Bockstein description, completion,
-  composition, base change and its value on Koszul complexes of commuting operators.
-- *Modules (AI.2).* The structure theorem for finitely presented `A_inf`-modules that are free
-  after inverting `p`; Breuil–Kisin–Fargues modules; lattice pairs `(T, Ξ)` with `T` a finite
-  free `ℤ_p`-module and `Ξ` a `B_dR⁺`-lattice; the étale realization, full faithfulness and
-  essential surjectivity of Fargues' functor; continuous Galois descent; minuscule BKF linear
-  algebra. PrismaticCohomology owns the Dieudonné dictionary and its crystalline determination application.
-- *`AΩ` (AI.3–AI.5).* The pro-étale sheaves `Ô⁺_X`, `Ô⁺♭_X` and `𝔸_inf,X` and the complex
-  `AΩ_𝔛`; its local computation by `q`-de Rham complexes; its Hodge–Tate, de Rham–Witt, de
-  Rham, crystalline and étale specializations; the proper theory with its torsion and freeness
-  results.
-- *Semistable reduction (AI.6).* Semistable charts with their log structures and perfectoid root
-  towers, semistable `AΩ`, its log Hodge–Tate, log de Rham and log crystalline
-  specializations, the Hyodo–Kato comparison used with it, the canonical `B_dR⁺`-deformation of
-  the generic fibre (from the very small affinoid case to proper smooth rigid spaces), the
-  semistable `B_dR⁺` and étale comparisons, and the de Rham lattice `M_dR(T)` attached to a
-  `ℤ_p`-lattice in a de Rham representation.
-- *Breuil–Kisin descent (AI.7).* The cohomological normalization of the supplied maps
-  `𝔖 → A_inf`, the cohomological
-  Breuil–Kisin complex `RΓ_𝔖(𝔛)`, relative cyclotomic traces over `𝕊[z]`, the Frobenius-twisted
-  trace complex, its Bott-inverted descent, its trace-defined Frobenius and the base change and specialization theorems.
-- *Foundational inputs owned here.* Several general statements that the proofs need and that no
-  lower roadmap states are targets of this roadmap, in the layer that first uses them: tensor
-  powers of an invertible ideal sheaf, the Koszul complex of commuting endomorphisms, continuous
-  cochains as an integer-indexed complex, completed extension of scalars along a map of adic
-  rings, derived `p`-completion on a site that is not replete, and finitely presented modules
-  over a valuation ring with their Fitting ideals (AI.1); the boundary neighbourhoods of `Y^an`
-  and the gluing of vector bundles on it, and minuscule BKF modules over `A_inf`
-  (AI.2); the projection `ν` from the pro-étale site of the generic fibre and the operation `Sq^0`
-  on `E∞`-`𝔽_2`-algebras (AI.3); the primitive comparison over `A_inf` and rational Frobenius
-  bijectivity over `A_cris` (AI.5); log regularity, the algebraization and root towers of
-  semistable charts, formal GAGA and finiteness over rank-one valuation rings, the higher direct
-  images of `Ô_X`, extension across codimension two, acyclicity on affine formal schemes, the
-  log crystalline base change, finiteness and descent statements, the noetherian approximation,
-  connection and deformation statements behind the canonical `B_dR⁺`-deformation, and the log
-  differentials of a semistable curve (AI.6); circle actions, circle Tate constructions and the completed circle/finite-Tate comparison,
-  Dyer–Lashof operations on the supplied dual Steenrod generators, topological Hochschild homology as a
-  cyclotomic spectrum, Bökstedt periodicity, finite freeness of the Breuil–Kisin Frobenius and the
-  identification of `π_0 TP` over the sphere polynomial base (AI.7).
+The roadmap starts from Mathlib's Witt vectors, tilt and Fontaine's map. PerfectoidSpaces provides
+perfectoid rings, and CrystallineCohomology the crystalline and logarithmic crystalline theories
+used in the comparisons. PrismaticCohomology uses décalage, Breuil–Kisin–Fargues modules and `AΩ`;
+CohomologyComparisons uses the torsion and lattice statements in its comparison theorems for
+proper smooth rigid spaces.
 
-**Not here.**
+The first three layers concern the coefficients: they prove `ker θ = (ξ)` and the coherence of
+`W_r(O_C)`, and relate `A_inf` to the period rings. Décalage and module theory over `A_inf` take
+one layer each. Three layers define `AΩ` and prove its local and proper specializations, one
+treats semistable formal schemes, and the last builds Breuil–Kisin cohomology. The next section
+describes each layer.
 
-- Witt vectors, truncated Witt vectors, the Frobenius and Verschiebung, Teichmüller lifts,
-  `PreTilt`, `PreTilt.untilt`, Fontaine's `θ`, `BDeRhamPlus` and `BDeRham`, `continuousCohomology`,
-  `DividedPowers`, the ordinary derived category of an abelian category and Mathlib's
-  `PowerSeries` substitution: Mathlib, used as they stand.
-- The Huber ring `A_inf` with its `(p, [ϖ])`-adic topology, the open `𝒴 = D(p) ∩ D([ϖ])`, its
-  Frobenius windows, the interval rings `B^I` and the Fargues–Fontaine curve as an adic space:
-  TauCetiRoadmap AdicSpaces, Layer 6 (in Tau Ceti: `WittVector.isAdicComplete_span_p_teichmuller`,
-  `TauCeti.Huber.WittVector.isHuberRing_adicTopology_span_p_teichmuller`, `spaY`, `windowU`,
-  `windowV`, `spaX`). Here `A_inf` is the ring `W(O_C^♭)`; its topology is used only through
-  that layer.
-- The Koszul complex of a finite sequence and its exactness on regular sequences:
-  DerivedModuleAlgebra, §0.K.1. This roadmap builds the
-  Koszul complex of a family of commuting endomorphisms on top of it (AI.1.7).
-- Perfectoid rings, tilting, Fontaine's `θ` with its principal kernel, almost purity and
-  affinoid perfectoid spaces: PerfectoidSpaces (P1–P6); the affinoid-perfectoid basis of the
-  rigid pro-étale site over a general p-adic base and its root-torus objects: PerfectoidSpaces P7.16.
-- The cotangent complex, module derived completion and finite-sequence Koszul complexes:
-  DerivedModuleAlgebra §§0.K.1, 0.4–0.13, 1.1–1.9. Filtered completion and the Beilinson
-  t-structure: DerivedDeRhamCohomology §§1.14–1.22.
-- Enhanced derived categories of sheaves on ringed sites and topoi, K-flat and K-injective
-  replacements, derived tensor products, replete topoi, derived limits, derived completeness of
-  sheaves and algebra objects: EnhancedDerivedSheaves (E1, E2, E4, E5).
-- The pro-étale site of an analytic adic space and the morphism `ν` to the étale or Zariski site
-  of a formal model: AdicEtaleGeometry, A1.
-- Admissible formal schemes, Raynaud generic fibres, coherent sheaves on adic spaces and Tate
-  algebras: AdicSpacesPartII R0 and AdicSpacesPartIII F0, R2–R3.
-- Crystalline, logarithmic crystalline and Hyodo–Kato cohomology and de Rham–Witt complexes:
-  CrystallineCohomology CR.1–CR.6, including the arbitrary-ring finite Witt étale/base-change
-  theorem of CR.4, *Witt localization and étale descent*, and §CR.4.4's generic finite-Witt
-  Fontaine kernels, their regularity and perfectoid base change, Tor independence and
-  Verschiebung annihilator/image identities. Divided power envelopes and `A_cris` of a `p`-adically
-  complete ring: DerivedDeRhamCohomology §§PD.6–PD.7.
-- Finite-group Borel norms, Tate functors, coherent products and `can`: BordismFormalGroups
-  §F6.5. The actual dual Steenrod Hopf algebra `H_*(H𝔽_p;𝔽_p)`, its generators, coproduct
-  and conjugation conventions: TangentialBordism §B4, items 2 and 7. AI.7 transports these
-  inputs to (Sp) through EnhancedDerivedSheaves E5:spectra-comparison.
-- Breuil–Kisin modules of finite height, the coefficient rings `𝔖`, `𝒪_ℰ`, and Kisin's
-  functor: FiniteFlatGroupsAndIntegralPadicHodgeTheory (R07.2, R07.4). Its R07.4.15
-  owns `𝔖{1}` and its conormal/Frobenius data; R07.4.16 owns the scalar maps.
-- Normalized algebraic Hochschild chains: DGAInfinity Layer 8. AI.7 identifies them with
-  the Bökstedt page and owns its spectral structures.
-- Arithmetic period rings, their topologies, Galois actions and fixed points:
-  PadicPeriodRings §§1.1–1.5, 2–4. The required pro-étale period sheaves and constant-coefficient
-  rational comparison are owned by AI.3.1; the integral comparisons are in AI.4–AI.6.
-- The further rational `p`-adic comparison theorems of proper smooth rigid spaces and the uniform
-  geometric torsion statements over a general base, which use the exports of AI.5 and AI.6:
-  CohomologyComparisons.
+## How to read the build
+
+Layer AI.0 is commutative algebra over Mathlib's Witt vectors: it fixes the cyclotomic
+coefficients, imports the generic finite-Witt package of CrystallineCohomology §CR.4.4
+and proves the cyclotomic, coherence and almost-ideal refinements used throughout. Layer AI.0:integral adds
+the integral twists and the coefficient rings `W(k)` and `A_cris`; Layer AI.0:period-comparison
+relates `A_inf` to the rational period rings. Layer AI.1 is pure homological algebra: décalage on
+complexes and on derived categories of ringed topoi, with no `p`-adic geometry. Layer AI.2 is
+module theory over `A_inf`; its classification part uses the Fargues–Fontaine geometry of
+AdicSpaces, Layer 6. Layer AI.3 brings in the pro-étale site and defines `AΩ`; Layer AI.4 proves
+its local specializations and Layer AI.5 the global ones for proper smooth formal schemes,
+ending with the Breuil–Kisin–Fargues structure of `H^i_{A_inf}`. Layer AI.6 repeats AI.3–AI.5 for
+semistable formal schemes and owns the canonical `B_dR⁺`-deformation and the de Rham lattice.
+Layer AI.7 descends `A_inf`-cohomology to `𝔖` through relative topological Hochschild homology
+and proves its Frobenius-compatible specializations from relative traces. Within each layer the targets are in
+dependency order; a target cites earlier targets by title and section.
 
 ## Conventions
 
@@ -237,7 +150,7 @@ The witness for the two normalizations is the point `Spf O_C`: `θ(μ) = 0` and 
   enlarged.
 - **(dR)** `B_dR⁺` is the complete discrete valuation ring of AI.0:period-comparison, with
   uniformizer `ξ`, residue map `θ` to `C` and the Tate topologies on its finite quotients
-  `B_dR⁺/ξ^n`. For `C=K̄^∧` it agrees with PadicPeriodRings, §§1.5, 4.1.
+  `B_dR⁺/ξ^n`. For `C=K̄^∧` it agrees with PadicPeriodRings, §§3.1–3.3, 5.1–5.6.
 - **(Sp)** Spectra form a symmetric monoidal stable presentable `∞`-category with
   `E_∞`-algebras, geometric realizations, circle actions, homotopy fixed points and Tate
   constructions. EnhancedDerivedSheaves E5:abstract supplies operadic algebras;
@@ -252,284 +165,6 @@ The witness for the two normalizations is the point `Spf O_C`: `θ(μ) = 0` and 
 - **(Y)** `Y^an = Spa(A_inf, A_inf)` minus its closed non-analytic point, that is
   `D(p) ∪ D([ϖ^♭])`, with its two boundary points `x_{C^♭}` (radius `0`) and `x_L` (radius `∞`);
   the interior `𝒴 = D(p) ∩ D([ϖ^♭])` is the space of TauCetiRoadmap AdicSpaces, Layer 6.
-
-## Exact supplier contracts
-
-### From Mathlib (pinned at `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`)
-
-- **Witt vectors and the tilt.** `WittVector` with its ring structure, `WittVector.teichmuller`
-  (the multiplicative Teichmüller lift `R →* 𝕎 R`, so `[ε]`, `[π^♭]` and `[ϖ^♭]` are its values),
-  `WittVector.frobenius` and, for a perfect ring of characteristic `p`, the automorphism
-  `WittVector.frobeniusEquiv`, which supplies `φ⁻¹` in `θ̃ = θ ∘ φ⁻¹`; `WittVector.map` (Witt
-  functoriality, used for `W(k₀) → A_inf` and for the residue map `A_inf → W(k)`),
-  `WittVector.map_teichmuller`, `WittVector.map_surjective` and
-  `WittVector.frobenius_eq_map_frobenius` (the generic residue-map API);
-  `WittVector.isAdicCompleteIdealSpanP` (p-adic completeness of `W` of a perfect ring);
-  `TruncatedWittVector` and truncation; `PreTilt O p`, the perfection of `O/p`, and
-  `PreTilt.untilt`, the multiplicative map `x ↦ x^♯`.
-- **Fontaine's map.** `WittVector.fontaineTheta : 𝕎(PreTilt O p) →+* O` for `O` p-adically complete
-  with `p` not a unit, with `WittVector.fontaineTheta_teichmuller` (`θ([x]) = x^♯`) and
-  `WittVector.surjective_fontaineTheta`, which assumes that Frobenius is surjective on `O/p`. That `ker θ` is
-  principal is not in Mathlib; it is a clause of Tau Ceti's `TauCeti.Perfectoid.IsIntegralPerfectoid`
-  (below). That perfectoid pairs satisfy it, with a nonzerodivisor generator, is PerfectoidSpaces,
-  P1.18 and P1.25, and the cyclotomic generator for `O_C` is Layer AI.0.
-- **Rational periods.** `BDeRhamPlus` (the completion of `A_inf[1/p]` along `ker θ`) and `BDeRham`
-  (the localization at the images of generators). The discrete valuation, the topology and the
-  Galois action are PadicPeriodRings, §§1.5, 4.1.
-- **Isocrystals.** `WittVector.Isocrystal` and `WittVector.FractionRing.frobeniusRingHom`; Mathlib's
-  classification is of rank-one isocrystals only, and the analytic classification is Layer AI.2.
-- **Power series.** `PowerSeries` with `PowerSeries.coeff`, `PowerSeries.constantCoeff`,
-  `PowerSeries.map` (coefficientwise maps), `PowerSeries.substAlgHom` with
-  `PowerSeries.HasSubst.X_pow`, `PowerSeries.substAlgHom_X`, `PowerSeries.coeff_subst_X_pow` and
-  `PowerSeries.constantCoeff_subst_X_pow` (the substitution `u ↦ u^p` and its coefficient formula),
-  and `PowerSeries.expand`.
-- **Commutative and homological algebra.** `ModuleCat` with `ModuleCat.of`, `ModuleCat.ofHom` and
-  `ModuleCat.Hom.hom`; `CochainComplex` (indexed by `ℤ` here) with `CochainComplex.of`,
-  `CochainComplex.ofHom`, `HomologicalComplex.d_comp_d` and `HomologicalComplex.homology`;
-  `DerivedCategory` and its localization functor `DerivedCategory.Q` (the ordinary derived
-  category; the enhancement, derived tensor products and completions are EnhancedDerivedSheaves);
-  `continuousCohomology` (continuous cohomology with topological coefficients, compared with
-  integer-indexed complexes in Layer AI.1); `TensorProduct`, `LocalizedModule`, `AdicCompletion`
-  with `AdicCompletion.evalₐ`, `AdicCompletion.evalₐ_of`, `AdicCompletion.liftRingHom`,
-  `AdicCompletion.isAdicComplete` and `IsAdicComplete.liftRingHom` (classical completion, used
-  for chart rings; derived completion is DerivedModuleAlgebra, §§1.1–1.9); `MvPolynomial` with
-  `MvPolynomial.pderiv`; `Ideal.Quotient.mk`; `KaehlerDifferential`; `DividedPowers` and
-  `DividedPowerAlgebra` (divided power envelopes are DerivedDeRhamCohomology, §§PD.6–PD.7);
-  `comonadicExtendScalars` (faithfully flat module descent),
-  `Module.FaithfullyFlat.zero_iff_lTensor_zero` and
-  `Module.FaithfullyFlat.lTensor_bijective_iff_bijective`; `Module.equiv_free_prod_directSum` and
-  `Module.equiv_directSum_of_isTorsion` (finitely generated modules over a principal ideal domain,
-  applied to `ℤ_p` and `O_K`); `ValuationRing` (no rank-one or elementary-divisor theory; general cyclic decomposition is
-  in §AI.1.3 and the `A_inf` applications are in Layer AI.2); `Finsupp`, `Finset.max'` and its dual `Finset.min'`; `WeierstrassCurve.j`; `ExteriorAlgebra`; `Module.Invertible`.
-
-### From Tau Ceti (pinned at `2fd255d997f47c0b5d834ee416c7015d55444ce5`)
-
-- **Witt completeness.** `WittVector.isAdicComplete_span_p_teichmuller` and
-  `Valuation.Integers.isAdicComplete_span_p_teichmuller`, in
-  `TauCeti.RingTheory.WittVector.Complete`, give `(p, [ϖ])`-adic completeness for a perfect
-  characteristic-`p` ring complete at `ϖ`, and for the integers of a complete perfect
-  nonarchimedean field with `‖ϖ‖ < 1`, respectively. For `O_C^♭`, the nonzero elements
-  `ε − 1`, `ξ mod p` and a chosen `ϖ^♭` give cofinal valuation-ideal powers. Witt reduction
-  modulo `p` therefore identifies the `(p, μ)`-, `(p, ξ)`- and `(p, [ϖ^♭])`-adic
-  completeness inputs.
-- **Huber structure.** `WittVector.span_p_teichmuller_eq_top_iff` is in the same completeness
-  module. `TauCeti.Huber.WittVector.isHuberRing_adicTopology_span_p_teichmuller` and
-  `TauCeti.Huber.WittVector.isTateRing_adicTopology_span_p_teichmuller_iff`, in
-  `TauCeti.RingTheory.Huber.WittVector`, supply the Huber structure and the criterion that
-  this ring is Tate exactly when `ϖ` is a unit.
-- **Frobenius and analytic opens.** `WittVector.frobenius_teichmuller` and
-  `WittVector.frobeniusEquiv_symm_teichmuller` are in
-  `TauCeti.RingTheory.WittVector.Frobenius`. `TauCeti.FarguesFontaine.spaY` and
-  `TauCeti.FarguesFontaine.frobeniusHomeomorph` are in
-  `TauCeti.AlgebraicGeometry.AdicSpace.FarguesFontaine.Y`;
-  `TauCeti.FarguesFontaine.windowU` and `TauCeti.FarguesFontaine.windowV` are in the
-  corresponding `Window` module, and `TauCeti.FarguesFontaine.spaX` is in `Quotient`.
-  These are the opens, Frobenius action, windows and quotient of AdicSpaces Layer 6.
-- **Fitting ideals.** Use `TauCeti.fittingIdeal R M 0`,
-  `TauCeti.fittingIdeal_eq_minorsIdeal_ker` and `TauCeti.fittingIdeal_quotient_zero` from
-  `TauCeti.RingTheory.FittingIdeal.Basic`, and `TauCeti.fittingIdeal_baseChange` from
-  `TauCeti.RingTheory.FittingIdeal.BaseChange`. They apply to finite modules over a
-  commutative ring, using a finite free surjection, and commute with arbitrary base change.
-  §AI.1.3 adds diagonal presentations over valuation rings and §AI.6.7 adds normalized
-  valuation length; neither defines another Fitting ideal.
-- **Integral perfectoid rings.** `TauCeti.Perfectoid.IsIntegralPerfectoid p A`, in
-  `TauCeti.RingTheory.Perfectoid.Integral`, is the predicate of BMS1 Definition 3.5: some `π`
-  with `π^p ∣ p` makes `A` `π`-adically complete and separated, Frobenius is surjective on
-  `A/p`, and the kernel of Mathlib's `WittVector.fontaineTheta` is principal. The same module
-  proves `IsIntegralPerfectoid.isAdicComplete_span_natCast` (`A` is `p`-adically complete),
-  `IsIntegralPerfectoid.isPrincipal_ker_fontaineTheta` and `IsIntegralPerfectoid.of_perfectRing`
-  (a perfect ring of characteristic `p` is integral perfectoid, with `π = 0`).
-  `TauCeti.Perfectoid.isPerfectoidTateRing_of_isAlgClosed`, in
-  `TauCeti.RingTheory.Perfectoid.IsAlgClosed`, makes a complete algebraically closed
-  nonarchimedean field with `‖p‖ < 1`, such as `C`, a perfectoid Tate ring. The class is a
-  predicate only: that the integral rings of perfectoid pairs, `O_C` among them, satisfy it is
-  PerfectoidSpaces P1.25, the nonzerodivisor generator of `ker θ` is P1.18, and the cyclotomic
-  generator `ξ` is Layer AI.0.
-
-### From roadmaps on main
-
-- **AdicSpaces**, Layer 6, §§6.1–6.4: `A_inf = W(O_F)` as a complete Huber ring with pair of
-  definition `(A_inf, (p, [ϖ]))`; the open `𝒴 = D(p) ∩ D([ϖ])`, its Frobenius action and
-  power comparison; the analytic locus `D(p) ∪ D([ϖ])`; the windows `U_n`, `V_n`; the
-  interval rings `B^I` for closed `I ⊂ (0, ∞)`, strongly noetherian and sheafy; and the
-  quotient `𝒳 = 𝒴/φ^ℤ` with its window charts. AI.2.3 adds the boundary neighbourhoods of
-  `Y^an` at radius `0` and `∞`.
-- **SchemeAndStackFoundations**, §0.9 (`noetherian_approximation`,
-  `finite_presentation_limits`), §1.1 (`qcoh_fpqc_descent`), §2.18
-  (`torIndependent_baseChange`) and §§2.20, 3.3 (`cm_serre_duality`,
-  `curve_serre_duality_ext_hom`): noetherian approximation and spreading out, effective
-  fpqc descent of quasi-coherent modules, Tor-independent base change for quasi-coherent
-  complexes, and Serre duality for coherent sheaves on proper Cohen–Macaulay curves.
-- **AdicSpacesPartII**, §§R0.1b, R0.9, R0.17: noetherian completion, polynomial generation
-  of maximal ideals of Tate algebras, algebraic models of affinoid étale maps and étale
-  toric charts on smooth affinoids. Formal schemes and coherent geometry are the separate
-  AdicSpacesPartIII contracts below.
-
-### From other roadmaps
-
-These are mathematical contracts on the supplier's carriers. They do not assert that an
-unimplemented carrier is already available for a Lean declaration.
-
-- **DerivedModuleAlgebra**, §0.K.1: the homological Koszul complex of a finite sequence,
-  its signed tensor formula, functorial maps, multiplication null-homotopies and the
-  resolution of a weakly regular sequence with `H₀ = R/(x₁, …, x_r)`. AI.1.7 builds
-  cochain Koszul complexes of commuting endomorphisms and compares multiplication
-  operators with the ordered cochain dual of this supplied complex.
-  Sections 0.4, 0.6, 0.8–0.13 supply the full cotangent complex, its universal property,
-  transitivity, derived base change, localization and regular-quotient models.
-  Sections 1.T.1 and 1.1–1.9 supply module derived limits, ideal completeness, the
-  completion reflector, Koszul completion towers, regular-quotient comparisons, complete
-  flatness and complete faithfully flat module descent. Section 1.3's derived Nakayama
-  criterion and DerivedDeRhamCohomology §1.13's perfect-system effectivity control
-  perfectness after complete reduction.
-- **AdicEtaleGeometry**, A1: the corrected pro-étale site of a locally noetherian analytic
-  adic space, finite-étale towers with the corrected covering condition, analytic étale
-  sites, their structure sheaves and the projection to the analytic étale site. AI.3.1
-  composes that projection with the specialization to the étale site of a formal model.
-- **AdicSpacesPartIII**, F0.1–F0.8: formal spectra, formal schemes, coherent formal
-  modules, Grothendieck existence and formal GAGA. Sections R2.1–R2.7 and R2.9 supply
-  algebras topologically of finite presentation, admissible formal schemes, Raynaud and
-  Berthelot generic fibres, specialization, étale-site comparisons, admissible blow-ups,
-  flattening, saturated finite submodules and the Raynaud–Gruson projective-module input.
-  Sections R3.1–R3.2, R3.5 and R3.7 supply associated coherent sheaves, affinoid acyclicity,
-  Kiehl gluing and proper coherent GAGA.
-- **PerfectoidSpaces**, P0.2 and P0.5–P0.15: the basic almost setup of a nondiscrete
-  valuation ring, almost modules, algebras and their operations. P1.17–P1.18 supply
-  Fontaine's map for a perfectoid pair and its primitive nonzerodivisor kernel;
-  P1.24 supplies the properties of integral perfectoid rings beyond Tau Ceti's predicate
-  (bijectivity of Frobenius `R/π → R/π^p`, compatible `p`-power roots of a unit multiple of
-  `π`) and P1.25 the integral/Tate dictionary. P2 supplies
-  affinoid perfectoid spaces; P3 supplies almost purity; P6 supplies the affinoid
-  pro-étale perfectoid interpretation of the perfectoid objects of the rigid pro-étale
-  site. P7.16 supplies the general-base affinoid-perfectoid basis
-  (`ProEtaleSite.affinoidPerfectoid_basis`) and the root-torus site object
-  (`ProEtaleSite.proEtale_rootTorus_exists`), on AdicEtaleGeometry A1’s site.
-- **EnhancedDerivedSheaves**, §§0.1–0.3 and E1.3–E1.4: enhanced derived categories of
-  ringed sites, derived tensor and direct image, and the comparison with Mathlib's
-  derived category. In particular §0.2's `ClassicalDerived.replacements` supplies
-  functorial K-injective replacements and K-flat replacements with flat terms. Tensoring
-  the injection `I → O` with each flat term makes it `I`-torsion-free for an invertible
-  ideal; this is the input for AI.1.2, without another replacement construction here.
-  E2 supplies replete-topos derived limits and unbounded hypercover descent. E4.1–E4.5
-  supply derived complete sheaves, their colimits, completed tensor, coefficient-system
-  reconstruction and equivalences detected modulo the ideal. E4.3 supplies
-  `derivedComplete_iff_cohomology` and `derivedCompleteModules_weakSerre`, so completeness
-  is detected in every integer cohomological degree and preserved by kernels and
-  cokernels of maps of complete modules. E5:abstract supplies operadic algebras;
-  E5:presentability.2 supplies `spectra` and the
-  stable symmetric monoidal structure; E5:spectra-comparison supplies `eilenbergMacLane`
-  and `moduleSpectra_equiv_derived`; its `symmetricSpectra_equiv_spectra` transports the
-  concrete spectral constructions, their coherent action diagrams, products and `HR` objects
-  to this abstract stabilization.
-- **BordismFormalGroups**, §F6.5:
-  for every finite group `G`, Borel actions, homotopy orbits and fixed points, the norm and
-  its Tate cofibre, restriction and induction, and the coherent lax symmetric monoidal
-  Tate functor with `can` and module products. AI.7 uses its `G=C_p` specialization,
-  transported through EnhancedDerivedSheaves E5:spectra-comparison, and owns the circle
-  extension and Tate-orbit comparison.
-- **TangentialBordism**, §B4, items 2 and 7:
-  the actual mod-p Eilenberg–Mac Lane homology Hopf algebra, polynomial on `ξ_i` (`i≥1`)
-  at `p=2`, and polynomial on `ξ_i` (`i≥1`) tensor exterior on `τ_i` (`i≥0`) at odd `p`,
-  with its dual Steenrod coaction, coproduct and conjugation. Use its Milnor generators
-  and conjugates after the same concrete-to-abstract spectral comparison; AI.7 owns
-  their Dyer–Lashof values, suspension compatibility and Bökstedt differentials.
-- **ArithmeticGaloisDuality**, §D7.3, *Continuous cochains in the derived category*:
-  continuous cochains and their derived-category realization on its stated compact and
-  cofinite coefficient domain. AI.1.7 owns the comparison with Mathlib's continuous
-  cochains for inverse systems of arbitrary discrete continuous modules killed by `p^n`.
-- **DerivedDeRhamCohomology**, §§1.14–1.22: filtered derived categories, filtered and
-  completed tensor products, filtered completion and the Beilinson t-structure with its
-  heart identified with complexes. Sections PD.1–PD.2 and PD.4–PD.7 supply divided
-  powers, base-compatible PD envelopes and `A_cris` for a `p`-adically complete ring.
-  On `O_C`, PD.7 identifies that envelope with PadicPeriodRings §3's principal envelope.
-  Layer 2 supplies ordinary and derived de Rham complexes. Sections 5.1–5.5 supply the
-  quasisyntomic sites, quasiregular semiperfectoid objects, elementary covers, refinement
-  and symmetric monoidal sheaf unfolding; §5.23 supplies proper smooth de Rham
-  perfectness. These are the site and finiteness inputs of AI.7.
-- **CrystallineCohomology**, CR.1–CR.3: crystalline sites and cohomology, differentials
-  of a smooth envelope, the embedding computation and its independence, enhanced
-  crystalline direct image and global sections, derived crystalline base change and
-  proper smooth perfectness; CR.3:Frobenius-isogeny’s *p-power control for purely
-  inseparable pullback* supplies the smooth relative-Frobenius bound without properness.
-  Its *Rational crystalline Frobenius isogeny* additionally assumes properness.
-  CR.4, *Witt localization and étale descent*, supplies the coefficient theorem
-  that for any étale map `A→B` of commutative rings and `r≥1`, `W_r(A)→W_r(B)` is étale
-  and `W_r(A′)⊗_{W_r(A)}W_r(B)≅W_r(B⊗_A A′)` for arbitrary `A→A′` (BMS1, Theorem 10.4).
-  *Étale base change of Witt vectors* (§AI.0.3) restates this supplied theorem.
-  Section CR.4.4, *Finite Witt base change for integral perfectoid rings*, supplies the
-  regular generators of `ker θ_r` and `ker θ̃_r`, their behaviour under perfectoid maps,
-  both derived finite-Witt base-change equivalences (restriction and Frobenius), and
-  `Ann(V^j(1))=ker F^j`, `V^j(1)W_r(S)=V^jW_{r−j}(S)`. *Finite Witt kernel generators* (§AI.0.2) and
-  *Tor independence for finite Witt vectors* (§AI.0.3) transport these generic kernel,
-  regularity and base-change statements; AI.0 owns
-  the explicit cyclotomic generators, `q_(r,j)` formulas, coherence and almost ideals.
-  CR.4 also supplies relative Frobenius–Verschiebung procomplexes, relative Witt
-  forms over perfectoid bases, continuous relative de Rham–Witt, Laurent Witt weights,
-  finite and infinite crystalline comparisons, Nygaard/conjugate/Hodge/lift filtrations,
-  strict Dieudonné complexes as décalage fixed points, the saturated de Rham–Witt
-  complex and Bockstein reduction of principal `p`-décalage. CR.5:log-algebra supplies
-  prelog rings, integral morphisms, Kato's chart criterion and log regularity. CR.5
-  supplies fine and quasi-coherent log PD envelopes, PD-smooth log thickenings, the log
-  PD Poincaré lemma, log de Rham complexes, Cartier type and the semistable chart
-  differential formula. CR.6 supplies standard log Witt bases and Hyodo–Kato theory.
-- **ClassicalAdicEtaleCohomology**, §1.3: étale–pro-étale comparison, continuous
-  cohomology on profinite `G`-sets, Cartan–Leray descent with its coefficient-topology
-  hypothesis, and étale acyclicity of vector bundles on strongly sheafy affinoids.
-  Section 4.7 supplies, as the algebraization step of its Bloch–Kato–Hyodo construction,
-  local algebraization of semistable formal charts on its finite discretely valued base
-  domain. AI.6.1 states the extension needed over `O_C`.
-- **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.2 (in particular §R07.2.18,
-  *Frobenius-fixed Witt vectors are the p-adic integers*) and R07.4: Dieudonné theory,
-  the Breuil–Kisin rings `𝔖`, `O_ℰ`, `𝔖^ur`, `O` and `S`, finite-height modules,
-  Fontaine's equivalence for étale Frobenius modules over a Cohen ring, the torsion
-  structure theorem, finite-height lattices and Kisin's functor. The relevant named
-  targets are §§R07.4.1, R07.4.4, R07.4.12, R07.4.13, R07.4.15 and R07.4.16.
-  R07.4.15 supplies the rank-one twist `𝔖{1}`, its conormal inverse system and
-  Frobenius; R07.4.16's `kisinPeriodScalarMaps` supplies both embeddings `ι₀`, `ι₁`,
-  residues `ε₀`, `ε₁` and their Eisenstein-kernel identities. AI.7 transports
-  them and proves the cohomological specialization and twist comparisons.
-- **DGAInfinity**, Layer 8: normalized Hochschild chains of strictly unital DG algebras
-  with their bar differential and normalization comparison. AI.7 transports the
-  cohomological grading to the homological/internal grading of the Bökstedt page.
-- **PadicPeriodRings**, §§1.1–1.5: the finite-`ℚ_p` completion, period DVR, Fontaine map,
-  uniformizer, topologies, continuous actions and Tate–Sen calculations. Section 2's
-  `PadicFieldCompletion`, `tateSen_H0` and `tateSen_character` apply to every complete
-  discretely valued characteristic-zero `K` with perfect residue field of characteristic
-  `p`, with `C` the completed algebraic closure. They give `C^{G_K} = K` and
-  `C(η)^{G_K} = 0` for continuous `η : G_K → ℤ_p^×` with infinite inertia image;
-  intersecting with `O_C` gives `(O_C)^{G_K} = O_K`. Such characters have finite or
-  virtually `ℤ_p` image, as required there. Section 3 supplies the principal `A_cris`
-  envelope for general `C`. Sections 4.1–4.3 supply the general-base period rings,
-  `A_cris → B_dR⁺`, `B_st`, invariant functors, regularity and the fixed embedding of
-  `K`. Sections 1.5 and 4.1 identify Mathlib's `BDeRhamPlus` and `BDeRham` carriers.
-  For arbitrary `C` in (C), AI.0:period-comparison proves the corresponding completion
-  statements; arithmetic fixed-field assertions use `C = K̄^∧`.
-- **PerfectoidQuotients**, §0.2 supplies `finiteFontaineTheta`, its level-one, restriction,
-  Frobenius and Teichmüller identities, `frobenius_surjectivity_equivalences` and
-  `theta_map_preserves_generator`; §0.0 supplies `fontaine_tor_independence`.
-  Section 0.3 (`perfectoid_cotangent_mod_p_vanishes`,
-  `perfectoid_absolute_cotangent`): relative completed cotangent vanishing for maps of
-  integral perfectoid rings and the absolute cotangent/conormal-line comparison.
-  Section 0.5 supplies perfectoid completion of `p`-integral closures on its stated
-  torsion and completeness domain. Sections 1.3–1.4 supply `bhattRootExtension`, its
-  compatible roots, saturation and almost faithful flatness over a perfectoid field.
-
-## How to read the build
-
-Layer AI.0 is commutative algebra over Mathlib's Witt vectors: it fixes the cyclotomic
-coefficients, imports the generic finite-Witt package of CrystallineCohomology §CR.4.4
-and proves the cyclotomic, coherence and almost-ideal refinements used throughout. Layer AI.0:integral adds
-the integral twists and the coefficient rings `W(k)` and `A_cris`; Layer AI.0:period-comparison
-relates `A_inf` to the rational period rings. Layer AI.1 is pure homological algebra: décalage on
-complexes and on derived categories of ringed topoi, with no `p`-adic geometry. Layer AI.2 is
-module theory over `A_inf`; its classification part uses the Fargues–Fontaine geometry of
-AdicSpaces, Layer 6. Layer AI.3 brings in the pro-étale site and defines `AΩ`; Layer AI.4 proves
-its local specializations and Layer AI.5 the global ones for proper smooth formal schemes,
-ending with the Breuil–Kisin–Fargues structure of `H^i_{A_inf}`. Layer AI.6 repeats AI.3–AI.5 for
-semistable formal schemes and owns the canonical `B_dR⁺`-deformation and the de Rham lattice.
-Layer AI.7 descends `A_inf`-cohomology to `𝔖` through relative topological Hochschild homology
-and proves its Frobenius-compatible specializations from relative traces. Within each layer the targets are in
-dependency order; a target cites earlier targets by title and section.
 
 ## Layer AI.0: Cyclotomic periods and finite Witt coefficients
 
@@ -798,7 +433,7 @@ The API:
 - Changing `ε` transports the generator by the ratio dictated by `dlog(ε)/μ`; the intrinsic line is unchanged.
 - Étale realization of the line is `ℤ_p(1)`; `θ̃` reduction is `O_C{1}`.
 
-Construct the conormal transition maps and divide their `p` factors, proving integrality. Compare a compatible system of conormal generators with `dlog(ε)/μ`. Use tensor-dual evaluation to extend to all integer powers. (BMS1 (arXiv v3), Example 4.24 (intrinsic conormal-limit construction); printed p.41; BMS2 (arXiv), Proposition 6.5 and Remark 6.6 (agreement of the intrinsic twists); printed pp.40–41; this determines the divided maps in the p-torsion-free perfectoid setting). *Needs:* *Finite Witt kernel generators* (§AI.0.2); EnhancedDerivedSheaves, E1 (*Derived sheaf tensor*).
+Construct the conormal transition maps and divide their `p` factors, proving integrality. Compare a compatible system of conormal generators with `dlog(ε)/μ`. Use tensor-dual evaluation to extend to all integer powers. (BMS1 (arXiv v3), Example 4.24 (intrinsic conormal-limit construction); printed p.41; BMS2 (arXiv), Proposition 6.5 and Remark 6.6 (agreement of the intrinsic twists); printed pp.40–41; this determines the divided maps in the p-torsion-free perfectoid setting). *Needs:* *Finite Witt kernel generators* (§AI.0.2); EnhancedDerivedSheaves, §E1.4 (*Derived sheaf tensor*).
 
 **Checks.**
 
@@ -832,7 +467,7 @@ Use the completed cotangent calculation and the exact sequence of roots of unity
 
 ### AI.0:integral.2 Integral crystalline coefficients and perfectoid regularity
 
-**Integral crystalline coefficient interface**. Use the p-completed PD envelope `A_crys` of `(A_inf,ker θ)` from DerivedDeRhamCohomology §PD.7, with its `θ` augmentation and Witt residue map. Show the common coefficient maps commute and the Frobenius extends; no rational period-ring comparison is needed to construct this integral prefix.
+**Integral crystalline coefficient interface**. Use the p-completed PD envelope `A_crys` of `(A_inf,ker θ)` from DerivedDeRhamCohomology §PD.7, with its `θ` augmentation and Witt residue map. On `O_C`, use §PD.7's canonical identification with PadicPeriodRings §§4.1–4.3's `A_cris(O_C)`, preserving the structure map, completion and theta; `A_crys` is the same absolute coefficient ring, not another definition. Show the common coefficient maps commute and the Frobenius extends; no rational period-ring comparison is needed to construct this integral prefix.
 
 PD structure extends the canonical structure on `p` where required; `C` as above.
 
@@ -862,25 +497,25 @@ Earlier layers: AI.0. Other roadmaps: DerivedDeRhamCohomology §§PD.6–PD.7, D
 ## Layer AI.0:period-comparison: Comparison with the rational period rings
 
 This layer relates `A_inf` to Mathlib's `BDeRhamPlus` and to the rational period rings of
-PadicPeriodRings, §§1.5, 4.1. The integral constructions of AI.0 do not depend on it.
+PadicPeriodRings, §§3.1–3.3, 5.1–5.6. The integral constructions of AI.0 do not depend on it.
 
 ### AI.0:period-comparison.1 Rational period maps and finite de Rham quotients
 
-**Comparison with rational period rings**. Extend the common integral `A_inf` and `A_crys` maps to the rational rings supplied by PadicPeriodRings §§1.5, 4.1. Identify `B_dR⁺` with completion of `A_inf[1/p]` at `ker(θ[1/p])`, `B_dR=B_dR⁺[1/ξ]`, and the compatible `A_crys→B_dR⁺` and `B_crys` maps. Establish the Frobenius-twisted scalar-extension identities, not a second set of unrelated period constants.
+**Comparison with rational period rings**. Extend the common integral `A_inf` and `A_crys` maps to the rational rings supplied by PadicPeriodRings §§3.1–3.3, 5.1–5.6. Identify `B_dR⁺` with completion of `A_inf[1/p]` at `ker(θ[1/p])`, `B_dR=B_dR⁺[1/ξ]`, and the compatible `A_crys→B_dR⁺` and `B_crys` maps. Establish the Frobenius-twisted scalar-extension identities, not a second set of unrelated period constants.
 
-Standing hypotheses (C). On `C=K̄^∧`, use PadicPeriodRings §1.5 for finite `K/ℚ_p` and §§3–4 for arbitrary perfect residue field. For general `C`, the following argument supplies the same contract without an arithmetic fixed-field assertion.
+Standing hypotheses (C). On `C=K̄^∧`, use PadicPeriodRings §§3.1–3.3 (including its finite-`K/ℚ_p` identification) and §§4.1–4.3, 5.1–5.6 for arbitrary perfect residue field. For general `C`, the following argument supplies the same contract without an arithmetic fixed-field assertion.
 
-Starting with the primitive nonzerodivisor `ξ` and `A_inf/ξ=O_C`, localize at `p` and complete at `ξ` on Mathlib's existing carrier. Its quotient by `ξ` is `C`. Regularity of `ξ` persists in the completion, by the exact inverse systems of its finite quotients. A nonzero element has a finite `ξ-order` by separatedness; after dividing by that power its residue is nonzero in `C`, and a geometric-series inverse lifts the inverse residue. Hence the completion is a complete DVR with uniformizer `ξ`. Its finite quotients have the complete p-adic Tate topologies of `(A_inf/ξ^n)[1/p]`, and the inverse-limit topology is the same contract as PadicPeriodRings, not the `ξ`-adic topology with discrete `C` quotients. Section 3's principal PD presentation supplies the compatible `A_cris` map: on each finite `ξ-quotient` the divided generators `ξ^j/j!` vanish for `j≥n`, so the finite remaining coefficients give a continuous map from the p-completed envelope. The compatible quotient maps give `A_cris→B_dR⁺`; the separated PD presentation identifies it with the usual injection. Galois actions are used only when an action on `C` has been specified and then extend through these functorial constructions. This extends the primitive-kernel proof of PadicPeriodRings to all of (C), as in BMS1 Definition 3.22 and SW20 Definition 12.4.3 (including its Cartier-divisor proof, p.105).
+Starting with the primitive nonzerodivisor `ξ` and `A_inf/ξ=O_C`, localize at `p` and complete at `ξ` on Mathlib's existing carrier. Its quotient by `ξ` is `C`. Regularity of `ξ` persists in the completion, by the exact inverse systems of its finite quotients. A nonzero element has a finite `ξ-order` by separatedness; after dividing by that power its residue is nonzero in `C`, and a geometric-series inverse lifts the inverse residue. Hence the completion is a complete DVR with uniformizer `ξ`. Its finite quotients have the complete p-adic Tate topologies of `(A_inf/ξ^n)[1/p]`, and the inverse-limit topology is the same contract as PadicPeriodRings, not the `ξ`-adic topology with discrete `C` quotients. PadicPeriodRings §§4.1–4.3's principal PD presentation supplies the compatible `A_cris` map: on each finite `ξ-quotient` the divided generators `ξ^j/j!` vanish for `j≥n`, so the finite remaining coefficients give a continuous map from the p-completed envelope. The compatible quotient maps give `A_cris→B_dR⁺`; the separated PD presentation identifies it with the usual injection. Galois actions are used only when an action on `C` has been specified and then extend through these functorial constructions. This extends the primitive-kernel proof of PadicPeriodRings to all of (C), as in BMS1 Definition 3.22 and SW20 Definition 12.4.3 (including its Cartier-divisor proof, p.105).
 
-Compare Mathlib's completion and localization carriers with the universal properties of the rational period rings of PadicPeriodRings, §§1.5, 4.1. Extend maps only after their continuity and denominator conditions are checked. Transport `ξ` and `ξ̃` along `φ` when changing scalar maps. (BMS1 (arXiv v3), Definition 3.22(ii–iii), printed p.27; §4.3, printed pp.41–43; PadicPeriodRings §§1.5, 4.1 supply the arithmetic case and the preceding argument supplies general `C`; SW20, Definition 12.4.3 and Remark 12.4.4, printed pp.105–106 (PDF pp.115–116)). *Needs:* *Integral crystalline coefficient interface* (§AI.0:integral.2); Mathlib `BDeRhamPlus`; Mathlib `BDeRham`; PadicPeriodRings, §§1.5, 4.1 (*generalBasePeriodRings*: period topologies and continuous actions); PadicPeriodRings, §§1.5, 4.1 (primitive-kernel completion and separatedness); PadicPeriodRings, §§1.5, 4.1 (*generalBasePeriodRings*: de Rham DVR and residue); PadicPeriodRings, §§1.5, 4.1 (identification of the Mathlib completion carriers).
+Compare Mathlib's completion and localization carriers with the universal properties of the rational period rings of PadicPeriodRings, §§3.1–3.3, 5.1–5.6. Extend maps only after their continuity and denominator conditions are checked. Transport `ξ` and `ξ̃` along `φ` when changing scalar maps. (BMS1 (arXiv v3), Definition 3.22(ii–iii), printed p.27; §§4.3, printed pp.41–43; PadicPeriodRings §§3.1–3.3, 5.1–5.6 supply the arithmetic case and the preceding argument supplies general `C`; SW20, Definition 12.4.3 and Remark 12.4.4, printed pp.105–106 (PDF pp.115–116)). *Needs:* *Integral crystalline coefficient interface* (§AI.0:integral.2); Mathlib `BDeRhamPlus`; Mathlib `BDeRham`; PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (*generalBasePeriodRings*: period topologies and continuous actions); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (primitive-kernel completion and separatedness); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (*generalBasePeriodRings*: de Rham DVR and residue); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (identification of the Mathlib completion carriers).
 
 **Finite de Rham coefficient quotients and flatness**. The common map `A_inf→B_dR⁺` is flat. For `n≥1`, `B_dR⁺/ξ^n` identifies with `(A_inf/ξ^n)[1/p]`, as a complete Tate `ℚ_p`-algebra, with `A_inf/ξ^n` an open p-adic ring of definition. A finite extension of W(k)[1/p] embedded in `C` has its unique continuous lift into `B_dR⁺`. The same quotient topology is used in all infinitesimal-envelope completions. These are properties of the existing BDeRhamPlus carrier, not a new period ring.
 
 `Suggested.lean` states the flatness theorem as `ainf_deRhamPlus_flat` for the canonical localization/completion homomorphism `deRhamMap` into Mathlib's `BDeRhamPlus`.
 
-Standing hypotheses (C); `n>0`. The complete-DVR assertion is the preceding target, on all of (C); the algebraic constants lift by the finite étale/Henselian argument below. For `C=K̄^∧` these are the supplied PadicPeriodRings §§1.5, 4.1, 4.3 maps.
+Standing hypotheses (C); `n>0`. The complete-DVR assertion is the preceding target, on all of (C); the algebraic constants lift by the finite étale/Henselian argument below. For `C=K̄^∧` these are the supplied PadicPeriodRings §§3.1–3.3, 5.1–5.6, 7.1–7.4 maps.
 
-Identify the finite `ξ-quotients` before passing to the inverse limit; carry the p-adic ring-of-definition topology through localization. Flatness uses the valuation-ring flatness input cited in CK §6.1 and the period-ring presentation; its non-noetherian hypotheses are kept. For a finite extension of W(k)[1/p], lift its residue-field embedding through the nilpotent thickenings `B_dR⁺/ξ^n` using formal étaleness in characteristic zero, and pass to the inverse limit; the chosen coefficient-field embedding and continuity are retained. Uniqueness is the same finite étale lifting property. (ČK (arXiv v3), §6.1, printed p.60; §6.2, pp.60–61; BMS1 (arXiv v3), §13.1 before Lemma 13.4, printed p.105). *Needs:* *Comparison with rational period rings* (§AI.0:period-comparison.1); PadicPeriodRings, §§1.5, 4.1 (*generalBasePeriodRings*: de Rham DVR and residue); PadicPeriodRings, §§1.5, 4.3 (canonical algebraic constants and the fixed embedding `K→B_dR⁺`); Mathlib `BDeRhamPlus`; PadicPeriodRings, §§1.5, 4.1 (*generalBasePeriodRings*: period topologies and continuous actions).
+Identify the finite `ξ-quotients` before passing to the inverse limit; carry the p-adic ring-of-definition topology through localization. Flatness uses the valuation-ring flatness input cited in CK §6.1 and the period-ring presentation; its non-noetherian hypotheses are kept. For a finite extension of W(k)[1/p], lift its residue-field embedding through the nilpotent thickenings `B_dR⁺/ξ^n` using formal étaleness in characteristic zero, and pass to the inverse limit; the chosen coefficient-field embedding and continuity are retained. Uniqueness is the same finite étale lifting property. (ČK (arXiv v3), §6.1, printed p.60; §6.2, pp.60–61; BMS1 (arXiv v3), §13.1 before Lemma 13.4, printed p.105). *Needs:* *Comparison with rational period rings* (§AI.0:period-comparison.1); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (*generalBasePeriodRings*: de Rham DVR and residue); PadicPeriodRings, §§3.1–3.3, 7.1–7.4 (canonical algebraic constants and the fixed embedding `K→B_dR⁺`); Mathlib `BDeRhamPlus`; PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (*generalBasePeriodRings*: period topologies and continuous actions).
 
 **Checks.**
 
@@ -894,7 +529,7 @@ of `B_dR⁺`, so the Frobenius-twisted kernel plays no role in the rational peri
 
 ### Dependencies
 
-Earlier layers: AI.0:integral. Other roadmaps: PadicPeriodRings §§1.5, 2–4. Mathlib: `BDeRham`, `BDeRhamPlus`.
+Earlier layers: AI.0:integral. Other roadmaps: PadicPeriodRings §§2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. Mathlib: `BDeRham`, `BDeRhamPlus`.
 
 ## Layer AI.1: The décalage operator `Lη`
 
@@ -1077,7 +712,7 @@ The API:
 - for I-torsion-free `M`, `I^{⊗n} ⊗ M → M[1/I]` is injective with image `I^n M`.
 - where I `=` fO, the image of `I^{⊗n} ⊗ M` is `f^n M`, for every `n ∈ ℤ`.
 
-Locally `I = fO` with `f` a nonzerodivisor, so `I` is an invertible `O`-module; define negative powers by duals and check the multiplication maps locally, where they are multiplication of powers of `f`. Injectivity into M[1/I] is local and reduces to injectivity of multiplication by `f^n` on `M`. Gluing the local identifications `I^{⊗n} ⊗ M ≅ f^n M ⊂ M[1/f]` is independent of the generator, because two generators differ by a unit. (BMS1 (arXiv v3), Definition 6.2 and the paragraph before it, printed p.49). *Needs:* EnhancedDerivedSheaves, §0.2 (*K-injective and K-flat replacements*); EnhancedDerivedSheaves, E1 (*The enhanced derived category*); Mathlib `Module.Invertible`.
+Locally `I = fO` with `f` a nonzerodivisor, so `I` is an invertible `O`-module; define negative powers by duals and check the multiplication maps locally, where they are multiplication of powers of `f`. Injectivity into M[1/I] is local and reduces to injectivity of multiplication by `f^n` on `M`. Gluing the local identifications `I^{⊗n} ⊗ M ≅ f^n M ⊂ M[1/f]` is independent of the generator, because two generators differ by a unit. (BMS1 (arXiv v3), Definition 6.2 and the paragraph before it, printed p.49). *Needs:* EnhancedDerivedSheaves, §0.2 (*K-injective and K-flat replacements*); EnhancedDerivedSheaves, §E1.3 (*The enhanced derived category*); Mathlib `Module.Invertible`.
 
 **Checks.**
 
@@ -1135,7 +770,7 @@ The API:
 - The representative comparison commutes with the image of a chain map.
 - For `I=O` the derived functor is naturally isomorphic to the identity.
 
-Use E1 to choose strongly K-flat replacements and comparison roofs; their termwise flatness implies I-torsion-freeness. Use *Preservation of quasi-isomorphisms* (§AI.1.2) and the localization universal property to descend the complex-level construction. Compare an arbitrary I-torsion-free representative with a strongly K-flat one and use the same invariance. Do not give this functor an exact-functor instance: the short exact sequence `0→ℤ/p→ℤ/p²→ℤ/p→0` is a countertest. (BMS1 (arXiv v3), Lemma 6.1, Corollary 6.5 and Remark 6.6, printed pp.49–50). *Needs:* *Preservation of quasi-isomorphisms* (§AI.1.2); Mathlib `DerivedCategory`; Mathlib `DerivedCategory.Q`; EnhancedDerivedSheaves, §0.2 (*K-injective and K-flat replacements*); EnhancedDerivedSheaves, E1 (*The enhanced derived category*).
+Use E1 to choose strongly K-flat replacements and comparison roofs; their termwise flatness implies I-torsion-freeness. Use *Preservation of quasi-isomorphisms* (§AI.1.2) and the localization universal property to descend the complex-level construction. Compare an arbitrary I-torsion-free representative with a strongly K-flat one and use the same invariance. Do not give this functor an exact-functor instance: the short exact sequence `0→ℤ/p→ℤ/p²→ℤ/p→0` is a countertest. (BMS1 (arXiv v3), Lemma 6.1, Corollary 6.5 and Remark 6.6, printed pp.49–50). *Needs:* *Preservation of quasi-isomorphisms* (§AI.1.2); Mathlib `DerivedCategory`; Mathlib `DerivedCategory.Q`; EnhancedDerivedSheaves, §0.2 (*K-injective and K-flat replacements*); EnhancedDerivedSheaves, §E1.3 (*The enhanced derived category*).
 
 **Checks.**
 
@@ -1170,7 +805,7 @@ Use the good-truncation construction on torsion-free models, replacing the bound
 
 Invertible ideal I; integers `n≤m`; `H^n(C)[I]=0` for the second map.
 
-Use the explicit upper-truncated termwise-flat complex for the first map. For the lower map descend to the good-truncation boundary quotient: `f[z]=0` implies `[z]=0`, not containment of every degree n−1 term. Check the composite on an interval in a local generator, then glue line factors. (BMS1 (arXiv v3), Lemma 6.9, with repair of its printed intermediate quotient identity; printed p.51). *Needs:* *Ideal décalage* (§AI.1.2); *Cohomology of ideal décalage* (§AI.1.2); EnhancedDerivedSheaves, E1 (*Derived sheaf tensor*).
+Use the explicit upper-truncated termwise-flat complex for the first map. For the lower map descend to the good-truncation boundary quotient: `f[z]=0` implies `[z]=0`, not containment of every degree n−1 term. Check the composite on an interval in a local generator, then glue line factors. (BMS1 (arXiv v3), Lemma 6.9, with repair of its printed intermediate quotient identity; printed p.51). *Needs:* *Ideal décalage* (§AI.1.2); *Cohomology of ideal décalage* (§AI.1.2); EnhancedDerivedSheaves, §E1.4 (*Derived sheaf tensor*).
 
 **Connective comparison and localization**. For connective `C` whose `H^0` is I-torsion-free, the lower-truncation map `Lη_I C→C` is natural; after inverting I it is an equivalence. An unbounded complex has the localized comparison, not an unjustified integral map in all degrees.
 
@@ -1196,7 +831,7 @@ The API:
 - The map commutes with a pair of input morphisms.
 - Associativity, braiding with the cochain sign, and the unit diagrams commute.
 
-Choose strongly K-flat models C,D. Locally send `x` tensor `y` in normalized degrees i,j to `x` tensor `y` in degree i+j. The signed Leibniz identity puts it in the required divisibility submodule. Globally combine the line factors `I^⊗i` tensor `I^⊗j→I^⊗(i+j)`. The complexes `η_I C` and `η_I D` need not be K-flat. Resolve them before forming the derived source tensor and map that tensor to the ordinary tensor used by the element-level formula. Check coherence before passing to localization; E1 supplies independence of resolution and monoidal coherence in the shared category. (BMS1 (arXiv v3), Proposition 6.7, printed pp.50–51). *Needs:* *Derived décalage* (§AI.1.2); EnhancedDerivedSheaves, E1; *Tensor powers of an invertible ideal sheaf* (§AI.1.2).
+Choose strongly K-flat models C,D. Locally send `x` tensor `y` in normalized degrees i,j to `x` tensor `y` in degree i+j. The signed Leibniz identity puts it in the required divisibility submodule. Globally combine the line factors `I^⊗i` tensor `I^⊗j→I^⊗(i+j)`. The complexes `η_I C` and `η_I D` need not be K-flat. Resolve them before forming the derived source tensor and map that tensor to the ordinary tensor used by the element-level formula. Check coherence before passing to localization; E1 supplies independence of resolution and monoidal coherence in the shared category. (BMS1 (arXiv v3), Proposition 6.7, printed pp.50–51). *Needs:* *Derived décalage* (§AI.1.2); EnhancedDerivedSheaves, §§E1.2 and E1.4; *Tensor powers of an invertible ideal sheaf* (§AI.1.2).
 
 **Checks.**
 
@@ -1210,7 +845,7 @@ Choose strongly K-flat models C,D. Locally send `x` tensor `y` in normalized deg
 
 `V` a valuation ring (no rank or noetherian hypothesis).
 
-Use Mathlib’s valuation-ring instances for `IsBezout` and `IsLocalRing`. By `Module.Flat.flat_iff_torsion_eq_bot_of_isBezout`, torsion-freeness gives flatness; `Module.free_of_flat_of_isLocalRing` then makes the finitely generated module free. A submodule of a free module is torsion-free, so the same argument applies to a finitely generated submodule. (Stacks, Tags 0539 (torsion-free modules over a valuation ring are flat), 00NZ (finite flat modules over a local ring are free) and 0ASU (finite submodules of free modules over a Bézout domain)). *Needs:* Mathlib `ValuationRing`, `Submodule.isTorsionFree_iff_torsion_eq_bot`, `Module.Flat.flat_iff_torsion_eq_bot_of_isBezout`, `Module.free_of_flat_of_isLocalRing`; PerfectoidSpaces, P0 (*The basic setup (K°, K°°) of a valuation ring with non-principal maximal ideal*).
+Use Mathlib’s valuation-ring instances for `IsBezout` and `IsLocalRing`. By `Module.Flat.flat_iff_torsion_eq_bot_of_isBezout`, torsion-freeness gives flatness; `Module.free_of_flat_of_isLocalRing` then makes the finitely generated module free. A submodule of a free module is torsion-free, so the same argument applies to a finitely generated submodule. (Stacks, Tags 0539 (torsion-free modules over a valuation ring are flat), 00NZ (finite flat modules over a local ring are free) and 0ASU (finite submodules of free modules over a Bézout domain)). *Needs:* Mathlib `ValuationRing`, `Submodule.isTorsionFree_iff_torsion_eq_bot`, `Module.Flat.flat_iff_torsion_eq_bot_of_isBezout`, `Module.free_of_flat_of_isLocalRing`; PerfectoidSpaces, §P0.3 (*The basic setup (K°, K°°) of a valuation ring with non-principal maximal ideal*).
 
 **Checks.**
 
@@ -1535,7 +1170,7 @@ For each finite reduction use the standard completed Iwasawa resolution; compare
 
 The topology on `⊕̂_j M_j` is the completed direct-sum topology; all actions are continuous. The alternatives and p-torsion-freeness of the coefficient modules are part of the hypotheses.
 
-Write a cocycle coordinatewise. Its coordinate p-adic orders tend to infinity. Choose primitives at those orders, or with the fixed loss `n` in the bounded-torsion case. The primitives still tend to zero and form a cochain in the completed sum. (ČK (arXiv v3), Lemma 3.6 and proof, printed p.12). *Needs:* *Continuous cochains and Koszul complexes* (§AI.1.7); EnhancedDerivedSheaves, E2 (*Countable products in a replete topos*).
+Write a cocycle coordinatewise. Its coordinate p-adic orders tend to infinity. Choose primitives at those orders, or with the fixed loss `n` in the bounded-torsion case. The primitives still tend to zero and form a cochain in the completed sum. (ČK (arXiv v3), Lemma 3.6 and proof, printed p.12). *Needs:* *Continuous cochains and Koszul complexes* (§AI.1.7); EnhancedDerivedSheaves, §E2.1 (*Countable products in a replete topos*).
 
 **Checks.**
 
@@ -1718,7 +1353,7 @@ Tensor and dualize the localized Frobenius equivalences of finite free modules. 
 
 **Étale lattice and de Rham lattice pair**. A lattice pair `(T,Ξ)` has `T` finite free over `ℤ_p` and `Ξ` a finite free `B_dR⁺-submodule` of `T⊗ℤ_p B_dR` spanning that ambient `B_dR-vector` space. Morphisms are `ℤ_p`-linear maps whose `B_dR` scalar extensions preserve `Ξ`.
 
-Common `B_dR⁺` discrete valuation ring and `B_dR` supplied by PadicPeriodRings §§1.5, 4.1; finite ranks.
+Common `B_dR⁺` discrete valuation ring and `B_dR` supplied by PadicPeriodRings §§3.1–3.3, 5.1–5.6; finite ranks.
 
 The API:
 
@@ -1741,7 +1376,7 @@ Use a submodule of the existing scalar-extension carrier, with lattice condition
 
 `p` prime. Witt Frobenius is an automorphism. The `ℤ_p` coefficient map is canonical and Frobenius-fixed; `F=C^♭` is the BKF application.
 
-In the free case apply Artin–Schreier–Witt descent and algebraic closedness to trivialize the Frobenius module. Apply the finite-level descent statement over `W_n(F)` to torsion modules and pass through finite p-power filtrations; finite W(F)-modules split into free and bounded-torsion parts over the DVR. Identify the natural invariant/scalar-extension maps, including morphisms and tensor compatibility. This integral assertion precedes and differs from rational isocrystal classification. (BMS1 (arXiv v3), Lemma 4.26 and its proof, printed pp.41–42; SW20, Theorem 12.3.4 and proof, printed p.104 (PDF p.114); finite-level descent supplies the torsion extension used by BMS). *Needs:* Mathlib `WittVector`; Mathlib `ModuleCat`; Mathlib `TensorProduct`; FiniteFlatGroupsAndIntegralPadicHodgeTheory, R07.4 (*Fontaine's equivalence for étale φ-modules over a Cohen ring*); FiniteFlatGroupsAndIntegralPadicHodgeTheory, R07.2 (*Frobenius-fixed Witt vectors are the p-adic integers*).
+In the free case apply Artin–Schreier–Witt descent and algebraic closedness to trivialize the Frobenius module. Apply the finite-level descent statement over `W_n(F)` to torsion modules and pass through finite p-power filtrations; finite W(F)-modules split into free and bounded-torsion parts over the DVR. Identify the natural invariant/scalar-extension maps, including morphisms and tensor compatibility. This integral assertion precedes and differs from rational isocrystal classification. (BMS1 (arXiv v3), Lemma 4.26 and its proof, printed pp.41–42; SW20, Theorem 12.3.4 and proof, printed p.104 (PDF p.114); finite-level descent supplies the torsion extension used by BMS). *Needs:* Mathlib `WittVector`; Mathlib `ModuleCat`; Mathlib `TensorProduct`; FiniteFlatGroupsAndIntegralPadicHodgeTheory, §R07.4.4 (*Fontaine's equivalence for étale φ-modules over a Cohen ring*); FiniteFlatGroupsAndIntegralPadicHodgeTheory, §R07.2.18 (*Frobenius-fixed Witt vectors are the p-adic integers*).
 
 **Checks.**
 
@@ -1787,7 +1422,7 @@ The API:
 - the integral Robba stalk at `x_{C^♭}` and the local ring at `x_L`.
 - `φ` maps `Y_{[0, r]}` to `Y_{[0, pr]}` and `Y_{[r, ∞]}` to `Y_{[pr, ∞]}`.
 
-Describe `Y_{[0, r]}` and `Y_{[r, ∞]}` as rational subsets by the inequalities of the radius function between `|p|` and `|[ϖ^♭]|`. Compute their section rings as completions of `A_inf[1/p]` or `A_inf[1/[ϖ^♭]]` with the stated integrality, and show that they are sheafy; the interior windows come from the cited layer. Identify the stalks at `x_{C^♭}` and `x_L` as filtered colimits of the section rings over shrinking neighbourhoods. (SW20, Proposition 13.1.1, printed p.108, and Theorem 13.2.1, printed p.109: `Y` is an adic space; `φ`-modules over `Y_{[r, ∞)}` extend uniquely to `Y_{[r, ∞]}`; SW20, §14.2, Theorem 14.2.1, Lemmas 14.2.3–14.2.4 and the proof of Theorem 14.2.1, printed pp.116–120: vector bundles on `Y` extend across the closed point; the proof glues along the two boundary neighbourhoods.) *Needs:* TauCetiRoadmap AdicSpaces, Layer 6; AdicSpacesPartIII, R3 (*Kiehl glueing of finite projective modules over sheafy Tate affinoids*).
+Describe `Y_{[0, r]}` and `Y_{[r, ∞]}` as rational subsets by the inequalities of the radius function between `|p|` and `|[ϖ^♭]|`. Compute their section rings as completions of `A_inf[1/p]` or `A_inf[1/[ϖ^♭]]` with the stated integrality, and show that they are sheafy; the interior windows come from the cited layer. Identify the stalks at `x_{C^♭}` and `x_L` as filtered colimits of the section rings over shrinking neighbourhoods. (SW20, Proposition 13.1.1, printed p.108, and Theorem 13.2.1, printed p.109: `Y` is an adic space; `φ`-modules over `Y_{[r, ∞)}` extend uniquely to `Y_{[r, ∞]}`; SW20, §14.2, Theorem 14.2.1, Lemmas 14.2.3–14.2.4 and the proof of Theorem 14.2.1, printed pp.116–120: vector bundles on `Y` extend across the closed point; the proof glues along the two boundary neighbourhoods.) *Needs:* TauCetiRoadmap AdicSpaces, Layer 6; AdicSpacesPartIII, §R3.5 (*Kiehl glueing of finite projective modules over sheafy Tate affinoids*).
 
 **Checks.**
 
@@ -1833,13 +1468,13 @@ For full faithfulness reduce to invariant sections of an internal Hom. Use the N
 
 The space `Y^an` of (Y) and the cover of *Boundary neighbourhoods and section rings of Y^an*.
 
-On each sheafy affinoid, finite projective modules are vector bundles (Kedlaya–Liu; SW Theorem 5.2.8); glue along the two-open cover. Sections over the union are the equalizer of the two restrictions. (SW20, Theorem 5.2.8, printed p.38; SW20, §14.3, proof of Theorem 14.2.1, printed pp.119–121). *Needs:* *Boundary neighbourhoods and section rings of Y^an* (§AI.2.3); AdicSpacesPartIII, R3 (*Kiehl glueing of finite projective modules over sheafy Tate affinoids*).
+On each sheafy affinoid, finite projective modules are vector bundles (Kedlaya–Liu; SW Theorem 5.2.8); glue along the two-open cover. Sections over the union are the equalizer of the two restrictions. (SW20, Theorem 5.2.8, printed p.38; SW20, §14.3, proof of Theorem 14.2.1, printed pp.119–121). *Needs:* *Boundary neighbourhoods and section rings of Y^an* (§AI.2.3); AdicSpacesPartIII, §R3.5 (*Kiehl glueing of finite projective modules over sheafy Tate affinoids*).
 
 **Finite free A_inf modules and bundles on punctured analytic Y**. Restriction of finite free `A_inf`-modules to the punctured analytic `Y^an` induces an equivalence with finite-rank vector bundles on `Y^an`. This is distinct from the algebraic punctured spectrum `U=Spec(A_inf)` minus its closed point. Applying it to the extended one-leg shtuka recovers the finite free underlying module; its Frobenius is then linearized after inverting `ξ̃`.
 
 `C` complete algebraically closed of characteristic zero. `Y^an` is the punctured analytic locus of SW §12.2, printed pp.101–102; topology and endpoint carriers remain owned by AdicSpaces Layer 6. The space `Y^an` of (Y).
 
-Use the source two-open cover and the associated equalizer for sections; use the affinoid equivalence between finite projective modules and vector bundles (AdicSpacesPartIII, R3) and *Vector bundles on Y^an by gluing two opens* (§AI.2.3). Recover a finite free `A_inf`-module from a vector bundle by the source lattice and approximation argument. Identify scalar extension back to `Y` and the Hom equalizer, giving essential surjectivity and full faithfulness. (SW20, Theorem 14.2.1, printed pp.116–117, and its proof in §14.3, pp.119–121 (PDF pp.126–127,129–131)). *Needs:* *Linear module patching across a principal divisor* (§AI.2.1); TauCetiRoadmap AdicSpaces, Layer 6; *Boundary neighbourhoods and section rings of Y^an* (§AI.2.3); *Vector bundles on Y^an by gluing two opens* (§AI.2.3); AdicSpacesPartIII, R3 (*Kiehl glueing of finite projective modules over sheafy Tate affinoids*).
+Use the source two-open cover and the associated equalizer for sections; use the affinoid equivalence between finite projective modules and vector bundles (AdicSpacesPartIII, R3) and *Vector bundles on Y^an by gluing two opens* (§AI.2.3). Recover a finite free `A_inf`-module from a vector bundle by the source lattice and approximation argument. Identify scalar extension back to `Y` and the Hom equalizer, giving essential surjectivity and full faithfulness. (SW20, Theorem 14.2.1, printed pp.116–117, and its proof in §14.3, pp.119–121 (PDF pp.126–127,129–131)). *Needs:* *Linear module patching across a principal divisor* (§AI.2.1); TauCetiRoadmap AdicSpaces, Layer 6; *Boundary neighbourhoods and section rings of Y^an* (§AI.2.3); *Vector bundles on Y^an by gluing two opens* (§AI.2.3); AdicSpacesPartIII, §R3.5 (*Kiehl glueing of finite projective modules over sheafy Tate affinoids*).
 
 **Checks.**
 
@@ -1874,7 +1509,7 @@ Combine full faithfulness with reconstruction and its two unit/counit comparison
 
 `K` complete discretely valued with perfect residue field; continuity for the p-adic and period topologies. Finite free BKF modules and their lattice pairs for transport by Fargues classification. The explicit crystalline case begins with a `G_K-stable ℤ_p` lattice in a crystalline representation.
 
-Transport semilinear actions by the fully faithful Fargues functor. Check continuity using the topologies of PadicPeriodRings, §§1.5, 4.1, rather than infer it from algebraic equivariance. For lattices in crystalline `G_K` representations, use the Frobenius on W(k) and `T↦[π^♭]^p` in Proposition 4.32; Proposition 4.34 identifies the crystalline/de Rham lattice and its compatible action. (BMS1 (arXiv v3), §4.4, Lemma 4.30, Proposition 4.32 and Proposition 4.34; printed pp.33–44). *Needs:* *Fargues classification of finite free BKF modules* (§AI.2.3); PadicPeriodRings, §§1.5, 4.1 (*generalBasePeriodRings*: period topologies and continuous actions).
+Transport semilinear actions by the fully faithful Fargues functor. Check continuity using the topologies of PadicPeriodRings, §§3.1–3.3, 5.1–5.6, rather than infer it from algebraic equivariance. For lattices in crystalline `G_K` representations, use the Frobenius on W(k) and `T↦[π^♭]^p` in Proposition 4.32; Proposition 4.34 identifies the crystalline/de Rham lattice and its compatible action. (BMS1 (arXiv v3), §4.4, Lemma 4.30, Proposition 4.32 and Proposition 4.34; printed pp.43–44). *Needs:* *Fargues classification of finite free BKF modules* (§AI.2.3); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (*generalBasePeriodRings*: period topologies and continuous actions).
 
 ### AI.2.4 Minuscule modules
 
@@ -1908,7 +1543,7 @@ descent, not under the classification of finite free modules.
 
 ### Dependencies
 
-Earlier layers: AI.0, AI.0:period-comparison. Other roadmaps: AdicSpacesPartIII R3, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4, Tau Ceti `TauCeti.fittingIdeal`, PadicPeriodRings §§1.5, 2–4, PerfectoidSpaces P0, PerfectoidSpaces P1, TauCetiRoadmap AdicSpaces, Layer 6. Mathlib: `AdicCompletion`, `LocalizedModule`, `ModuleCat`, `TensorProduct`, `ValuationRing`, `WittVector`, `WittVector.FractionRing.frobeniusRingHom`, `WittVector.Isocrystal`.
+Earlier layers: AI.0, AI.0:period-comparison. Other roadmaps: AdicSpacesPartIII R3, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4, Tau Ceti `TauCeti.fittingIdeal`, PadicPeriodRings §§2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4, PerfectoidSpaces P0, PerfectoidSpaces P1, TauCetiRoadmap AdicSpaces, Layer 6. Mathlib: `AdicCompletion`, `LocalizedModule`, `ModuleCat`, `TensorProduct`, `ValuationRing`, `WittVector`, `WittVector.FractionRing.frobeniusRingHom`, `WittVector.Isocrystal`.
 
 ## Layer AI.3: Integral pro-étale period sheaves and `AΩ`
 
@@ -2095,7 +1730,7 @@ The API:
 - over `X_C` the zeroth associated graded structural sheaf has pushforward `O_{X_C}` and vanishing higher direct images, locally by toric continuous cohomology. Faltings' exact sequence is `0→Ô_X(1)→gr¹O𝔹_dR⁺→Ô_X⊗Ω¹_X→0`.
 - pullback and the `G_K` action preserve the filtered connection and the embedding of the horizontal sheaf.
 
-Use the strengthened small-chart power-series computation of Sch13-corr, item (3), p.2 (Sch13 Proposition 6.10, pp.37–38). The integral p-adic tensor completion makes the coordinate map and its inverse mutually inverse already at sufficiently large finite stage. The connection extends from the first tensor factor through these completions and has a formal antiderivative in each variable in characteristic zero. This proves the strict Poincaré lemma, Corollary 6.13 (p.39), and Faltings' extension, Corollary 6.14 (p.39). Proposition 6.16(i) (pp.39–40) proves the geometric pushforward after adjoining all roots of unity. It is distinct from arithmetic Proposition 6.16(ii), where `H¹` contains log `χ`. Descent makes the construction independent of charts. *Needs:* *Rational pro-étale de Rham period sheaves* (§AI.3.1); *Continuous cochains and Koszul complexes* (§AI.1.7); *Continuous cohomology of completed coefficient sums* (§AI.1.7); AdicSpacesPartIII, R2, R3 (smooth charts and differentials); ClassicalAdicEtaleCohomology, §1.3 (Cartan–Leray descent); PadicPeriodRings, §§1.1–1.5, 2, 4.1 (arithmetic period topologies and actions).
+Use the strengthened small-chart power-series computation of Sch13-corr, item (3), p.2 (Sch13 Proposition 6.10, pp.37–38). The integral p-adic tensor completion makes the coordinate map and its inverse mutually inverse already at sufficiently large finite stage. The connection extends from the first tensor factor through these completions and has a formal antiderivative in each variable in characteristic zero. This proves the strict Poincaré lemma, Corollary 6.13 (p.39), and Faltings' extension, Corollary 6.14 (p.39). Proposition 6.16(i) (pp.39–40) proves the geometric pushforward after adjoining all roots of unity. It is distinct from arithmetic Proposition 6.16(ii), where `H¹` contains log `χ`. Descent makes the construction independent of charts. *Needs:* *Rational pro-étale de Rham period sheaves* (§AI.3.1); *Continuous cochains and Koszul complexes* (§AI.1.7); *Continuous cohomology of completed coefficient sums* (§AI.1.7); AdicSpacesPartIII, R2, R3 (smooth charts and differentials); ClassicalAdicEtaleCohomology, §1.3 (Cartan–Leray descent); PadicPeriodRings, §§1.1–1.9, 2.1–2.8, 3.1–3.3, 5.1–5.6 (arithmetic period topologies and actions).
 
 **Checks.**
 
@@ -2107,7 +1742,7 @@ Use the strengthened small-chart power-series computation of Sch13-corr, item (3
 
 **Constant-coefficient rational de Rham comparison**. For `X` proper smooth over the `K` in the preceding target, `H^i_ét(X_C,ℤ_p)` is finitely generated, and the structural-period-sheaf comparison gives `H^i_ét(X_C,ℤ_p)⊗B_dR≃H^i_dR(X/K)⊗_K B_dR`, naturally, `G_K-equivariantly` and compatibly with filtrations, for all `i≥0`. The Hodge–de Rham spectral sequence degenerates. This target uses constant coefficients; arbitrary de Rham local systems belong to the downstream theory.
 
-Sch13 Theorem 7.11 (pp.46–47) and Theorem 8.4 (pp.48–49), specialized to the constant local system; BMS1 (arXiv v3), Theorem 5.1 and §5.2, pp.45,49–51. The primitive mod-p comparison, induction on `p^n`, derived inverse limit and p-inversion compare the constant étale complex tensored with the finite t-quotients of `𝔹_dR⁺` to period-sheaf cohomology. Almost errors vanish on these rational quotients. Taking the quotient limit and then inverting `t` gives the horizontal side of the structural Poincaré resolution. Its geometric pushforward identifies the other side with de Rham cohomology tensored with `B_dR`. Carry the filtrations through the strict resolution. The associated graded gives the Hodge–Tate direct-sum dimensions; comparison with the de Rham side forces degeneration. This proves the filtered constant-coefficient comparison without the canonical `B_dR⁺` deformation of AI.6, which later compares its own map to this one. *Needs:* *Primitive mod-p comparison and finiteness* (§AI.3.1); *Rational pro-étale de Rham period sheaves* (§AI.3.1); *Structural de Rham period sheaf and Poincaré lemma* (§AI.3.1); *Vector bundles and change of site* (§AI.3.1); ClassicalAdicEtaleCohomology, §1.3; EnhancedDerivedSheaves, E2 (derived limits and complete tensor); PadicPeriodRings, §4.1 (`B_dR` and its filtration).
+Sch13 Theorem 7.11 (pp.46–47) and Theorem 8.4 (pp.48–49), specialized to the constant local system; BMS1 (arXiv v3), Theorem 5.1 and §§5.2, pp.45,49–51. The primitive mod-p comparison, induction on `p^n`, derived inverse limit and p-inversion compare the constant étale complex tensored with the finite t-quotients of `𝔹_dR⁺` to period-sheaf cohomology. Almost errors vanish on these rational quotients. Taking the quotient limit and then inverting `t` gives the horizontal side of the structural Poincaré resolution. Its geometric pushforward identifies the other side with de Rham cohomology tensored with `B_dR`. Carry the filtrations through the strict resolution. The associated graded gives the Hodge–Tate direct-sum dimensions; comparison with the de Rham side forces degeneration. This proves the filtered constant-coefficient comparison without the canonical `B_dR⁺` deformation of AI.6, which later compares its own map to this one. *Needs:* *Primitive mod-p comparison and finiteness* (§AI.3.1); *Rational pro-étale de Rham period sheaves* (§AI.3.1); *Structural de Rham period sheaf and Poincaré lemma* (§AI.3.1); *Vector bundles and change of site* (§AI.3.1); ClassicalAdicEtaleCohomology, §1.3; EnhancedDerivedSheaves, E2 (derived limits and complete tensor); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (`B_dR` and its filtration).
 
 **Checks.**
 
@@ -3263,7 +2898,7 @@ Work on the functorial presheaf complexes over the Spf `R` of *All-coordinates r
 
 The log structure on `O_K/p` is induced by `O_K∖{0}→O_K/p`; its special log point has the chart `ℕ→k₀`, `1↦0`, with generator the class of `π_K`. The normalization is on the rational complex and its cohomology.
 
-The log class of `p` is `e_K` times the uniformizer class, up to a unit. Beilinson’s log-parameter rescaling identifies its monodromy with `e_K⁻¹N_raw`, compatibly with the p-torsor used by CK. Reuse CR.6’s ramified base change: under ramification index `d`, raw monodromy scales by `d` and `e_L=d e_K`, so the normalized operators agree. Rational scalar multiplication preserves nilpotence and the Frobenius–monodromy relation. (Beilinson, *On the crystalline period map*, §1.15(ii), pp.21–22, and §1.16, pp.24–25; [Nekovář–Nizioł, *Syntomic cohomology and p-adic regulators*](https://msp.org/ant/2016/10-8/ant-v10-n8-p04-s.pdf), §3A, p.1722, and Example 3.5(3), equation (29), pp.1727–1728; ČK, §9.1, p.75.) *Needs:* CrystallineCohomology, CR.6 (*Hyodo–Kato monodromy*, *Frobenius–monodromy relation*, *Nilpotence of Hyodo–Kato monodromy*, *Ramified Hyodo–Kato base change*); PadicPeriodRings, §4.1 (`generalBasePeriodRings`).
+The log class of `p` is `e_K` times the uniformizer class, up to a unit. Beilinson’s log-parameter rescaling identifies its monodromy with `e_K⁻¹N_raw`, compatibly with the p-torsor used by CK. Reuse CR.6’s ramified base change: under ramification index `d`, raw monodromy scales by `d` and `e_L=d e_K`, so the normalized operators agree. Rational scalar multiplication preserves nilpotence and the Frobenius–monodromy relation. (Beilinson, *On the crystalline period map*, §1.15(ii), pp.21–22, and §§1.16, pp.24–25; [Nekovář–Nizioł, *Syntomic cohomology and p-adic regulators*](https://msp.org/ant/2016/10-8/ant-v10-n8-p04-s.pdf), §3A, p.1722, and Example 3.5(3), equation (29), pp.1727–1728; ČK, §§9.1, p.75.) *Needs:* CrystallineCohomology, CR.6 (*Hyodo–Kato monodromy*, *Frobenius–monodromy relation*, *Nilpotence of Hyodo–Kato monodromy*, *Ramified Hyodo–Kato base change*); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (`generalBasePeriodRings`).
 
 **Checks.**
 
@@ -3274,9 +2909,9 @@ The log class of `p` is `e_K` times the uniformizer class, up to a unit. Beilins
 
 **Rational finiteness of log crystalline cohomology over A_cris**. For a proper fine log smooth log scheme `Y` of Cartier type over O/p, where `O` is the ring of integers of a finite extension of W(k̄)[1/p] in `C`, the cohomology modules of `RΓ_logcrys(Y_{O_C/p}/A_cris)[1/p]` are finite free over `A_cris[1/p]`; over `B_st⁺` there is a Frobenius-equivariant identification `RΓ_logcrys(Y_{k̄}/W(k̄)) ⊗^L_{W(k̄)} B_st⁺ ≅ RΓ_logcrys(Y_{O_C/p}/A_cris) ⊗^L_{A_cris} B_st⁺`. It intertwines `N_left=(e_O⁻¹N_raw)⊗1+1⊗N_p` with `N_right=1⊗N_p`, where `e_O=ord_(π_O)(p)` and `Nφ=pφN`.
 
-`Y` as stated; `Y_{k̄}` uses the uniformizer log point and its raw CR.6 boundary `N_raw`, with rational normalization from *Rational normalization of Hyodo–Kato monodromy* (§AI.6.4); descent to `k₀` requires the model of *Arithmetic Hyodo–Kato interface* (§AI.6.4); `B_st⁺` is the semistable period ring of PadicPeriodRings, §§1.5, 4.1.
+`Y` as stated; `Y_{k̄}` uses the uniformizer log point and its raw CR.6 boundary `N_raw`, with rational normalization from *Rational normalization of Hyodo–Kato monodromy* (§AI.6.4); descent to `k₀` requires the model of *Arithmetic Hyodo–Kato interface* (§AI.6.4); `B_st⁺` is the semistable period ring of PadicPeriodRings, §§3.1–3.3, 5.1–5.6.
 
-Apply the rational normalization adapter for `K=Frac(O)` before the Hyodo–Kato isomorphism over the divided power base of `A_st`. Construct this isomorphism from Frobenius and its contracting action on the divided power ideal (Beilinson, 1.16–1.18). The p-torsor identifies the normalized boundary on the first factor with the period derivation `N_p`, giving the stated total monodromy. (ČK (arXiv v3), Corollary 5.43 and its proof, printed pp.58–59; ČK (arXiv v3), §9.1 and Proposition 9.2, (9.2.2), printed pp.75–76). *Needs:* *Base change for log crystalline cohomology of Cartier type* (§AI.6.4); PadicPeriodRings, §4.1 (*generalBasePeriodRings*: `B_st`, Frobenius, monodromy and action); CrystallineCohomology, CR.6 (*Standard log Witt bases*); *Rational normalization of Hyodo–Kato monodromy* (§AI.6.4).
+Apply the rational normalization adapter for `K=Frac(O)` before the Hyodo–Kato isomorphism over the divided power base of `A_st`. Construct this isomorphism from Frobenius and its contracting action on the divided power ideal (Beilinson, 1.16–1.18). The p-torsor identifies the normalized boundary on the first factor with the period derivation `N_p`, giving the stated total monodromy. (ČK (arXiv v3), Corollary 5.43 and its proof, printed pp.58–59; ČK (arXiv v3), §9.1 and Proposition 9.2, (9.2.2), printed pp.75–76). *Needs:* *Base change for log crystalline cohomology of Cartier type* (§AI.6.4); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (*generalBasePeriodRings*: `B_st`, Frobenius, monodromy and action); CrystallineCohomology, CR.6 (*Standard log Witt bases*); *Rational normalization of Hyodo–Kato monodromy* (§AI.6.4).
 
 **Checks.**
 
@@ -3306,7 +2941,7 @@ Globalize *Absolute log crystalline comparison* (§AI.6.4) using E1/E4: for qcqs
 
 Standing hypotheses (SS). `K⊂C` is a complete discretely valued subfield with perfect residue field k₀, and `C` is the completion of an algebraic closure of `K` (CK §9.4). `𝔛₀` is a proper p-adic formal `O_K-scheme` with an étale cover by affines étale over `Spf(O_K{t₀,…,t_d}/(t₀⋯t_r−π))` for nonunits `π∈O_K∖{0}` (CK Theorem 9.5), with the log structure `O_{𝔛₀,ét}∩(O_{𝔛₀,ét}[1/p])^×`. Properness is used for the uncompleted tensor products. The base extension `W(k₀)→W(k̄)` is explicit; `N_raw` is CR.6’s integral boundary on the descended Hyodo–Kato object `RΓ_logcrys((𝔛₀)_{k₀}/W(k₀))`; clause (iv) uses `N_HK,p=e_K⁻¹N_raw` on its rationalization and `N_p` on `B_st⁺`. No monodromy on `AΩ` itself is asserted.
 
-By *Global crystalline and Witt specializations* (§AI.6.4) (CK (5.43.2)), `RΓ_Ainf(𝔛)⊗^L_{A_inf}W(k̄)≃RΓ_logcrys(𝔛_{k̄}/W(k̄))` with the log base `Q≥0→W(k̄)`. Apply CK Remark 5.44 to compare the rational-monoid and standard log-point cohomology. Let K̆ be the completion of the maximal unramified extension of `K` in `C`; it is a finite extension of W(k̄)[1/p]. By CK Claims 1.6.1 and 1.6.3 (*Divisorial semistable log structure* (§AI.6.1)) and Kato, Logarithmic structures of Fontaine–Illusie, 4.8, the reduction of `𝔛₀` over `O_K/p`, hence over `O_{K̆}/p`, is fine, log smooth and of Cartier type, and it descends `𝔛_{O_C/p}`. The base change theorem (Beilinson, On the crystalline period map (arXiv:1111.3316v4), (1.11.1); CR.5/CR.6) gives (5.44.1). Base change along `W(k₀)→W(k̄)`: `RΓ_logcrys((𝔛₀)_{k̄}/W(k̄))≃RΓ_logcrys((𝔛₀)_{k₀}/W(k₀))⊗^L_{W(k₀)}W(k̄)`, p-completed in general. This step is not written out in CK, which uses it in Remark 8.8 to pass to Galois invariants; it is base change of log crystalline cohomology for the map of log divided power bases `W(k₀)→W(k̄)` (CR.6), identification (iii) of the statement. For proper `𝔛₀` the complex `RΓ_logcrys((𝔛₀)_{k₀}/W(k₀))` is perfect (proper finiteness from CR.5), so no completion is needed; the last Check shows that it is needed otherwise. CK Proposition 9.2: the ring `A_st`, initial among `A_cris`-algebras trivialising the Fontaine–Hyodo–Kato torsor, is `A_cris[T]` for a choice of trivialisation, with `N_p=−d/dT` and `φ(T)=pT`, and `B_st⁺=A_st[1/p]` (CK §9.1); by Beilinson, On the crystalline period map (arXiv:1111.3316v4), §1.17, it agrees with Fontaine’s ring (PadicPeriodRings, §4.1 (*generalBasePeriodRings*: `B_st`, Frobenius, monodromy and action), where `B_st⁺=B_cris⁺[u]`, `N_p=−d/du` and `φ(u)=pu`). The descent `Y=(𝔛₀)_{O_K/p}` of `𝔛_{O_C/p}` is fine, log smooth and of Cartier type (second step), and (9.2.2) is Beilinson, (1.16.2) and (1.18.5) (CR.6); transport its Hyodo–Kato operator by *Rational normalization of Hyodo–Kato monodromy* (§AI.6.4). Beilinson’s `p` log parameter acts on the uniformizer chart with index `e_K`, so its operator is `e_K⁻¹N_raw`. Consequently the tensor operator is `(e_K⁻¹N_raw)⊗1+1⊗N_p` on the left and `1⊗N_p` on the right, and `G_K-equivariance` holds because `G_K` acts on both sides by functoriality (CK §9.4). (ČK (arXiv v3), Corollary 5.43, (5.43.2), p.58; ČK (arXiv v3), Remark 5.44, p.59; the descent is over the same algebraically closed field; ČK (arXiv v3), Remark 5.44, (5.44.1), p.59; ČK (arXiv v3), Remark 8.8, (8.8.1), p.74; ČK (arXiv v3), §9.1, p.75; ČK (arXiv v3), Proposition 9.2, (9.2.2), p.76; ČK (arXiv v3), Proposition 9.2, proof, p.76; ČK (arXiv v3), §9.4, p.76; ČK (arXiv v3), Theorem 9.5, p.76; ČK (arXiv v3), Theorem 9.5, (9.5.1), p.76; ČK (arXiv v3), Theorem 9.5, proof, p.76; ČK (arXiv v3), Remark 9.6, p.77). *Needs:* *Global crystalline and Witt specializations* (§AI.6.4); CrystallineCohomology, CR.5; *Cyclotomic period elements* (§AI.0.1); *Regularity of integral periods* (§AI.0.2); *Finite Witt coefficient maps* (§AI.0.2); *Flat cyclotomic power-series specialization* (§AI.0.2); *Witt residue specialization* (§AI.0:integral.1); *Intrinsic Breuil–Kisin twist* (§AI.0:integral.1); *Completed cotangent description of the twist* (§AI.0:integral.1); *Regularity of affinoid perfectoid coefficients* (§AI.0:integral.2); *Divisorial semistable log structure* (§AI.6.1); PadicPeriodRings, §4.1 (*generalBasePeriodRings*: `B_st`, Frobenius, monodromy and action); *Base change for log crystalline cohomology of Cartier type* (§AI.6.4); *Rational finiteness of log crystalline cohomology over A_cris* (§AI.6.4); CrystallineCohomology, CR.6 (*Standard log Witt bases*); *Rational normalization of Hyodo–Kato monodromy* (§AI.6.4).
+By *Global crystalline and Witt specializations* (§AI.6.4) (CK (5.43.2)), `RΓ_Ainf(𝔛)⊗^L_{A_inf}W(k̄)≃RΓ_logcrys(𝔛_{k̄}/W(k̄))` with the log base `Q≥0→W(k̄)`. Apply CK Remark 5.44 to compare the rational-monoid and standard log-point cohomology. Let K̆ be the completion of the maximal unramified extension of `K` in `C`; it is a finite extension of W(k̄)[1/p]. By CK Claims 1.6.1 and 1.6.3 (*Divisorial semistable log structure* (§AI.6.1)) and Kato, Logarithmic structures of Fontaine–Illusie, 4.8, the reduction of `𝔛₀` over `O_K/p`, hence over `O_{K̆}/p`, is fine, log smooth and of Cartier type, and it descends `𝔛_{O_C/p}`. The base change theorem (Beilinson, On the crystalline period map (arXiv:1111.3316v4), (1.11.1); CR.5/CR.6) gives (5.44.1). Base change along `W(k₀)→W(k̄)`: `RΓ_logcrys((𝔛₀)_{k̄}/W(k̄))≃RΓ_logcrys((𝔛₀)_{k₀}/W(k₀))⊗^L_{W(k₀)}W(k̄)`, p-completed in general. This step is not written out in CK, which uses it in Remark 8.8 to pass to Galois invariants; it is base change of log crystalline cohomology for the map of log divided power bases `W(k₀)→W(k̄)` (CR.6), identification (iii) of the statement. For proper `𝔛₀` the complex `RΓ_logcrys((𝔛₀)_{k₀}/W(k₀))` is perfect (proper finiteness from CR.5), so no completion is needed; the last Check shows that it is needed otherwise. CK Proposition 9.2: the ring `A_st`, initial among `A_cris`-algebras trivialising the Fontaine–Hyodo–Kato torsor, is `A_cris[T]` for a choice of trivialisation, with `N_p=−d/dT` and `φ(T)=pT`, and `B_st⁺=A_st[1/p]` (CK §9.1); by Beilinson, On the crystalline period map (arXiv:1111.3316v4), §§1.17, it agrees with Fontaine’s ring (PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (*generalBasePeriodRings*: `B_st`, Frobenius, monodromy and action), where `B_st⁺=B_cris⁺[u]`, `N_p=−d/du` and `φ(u)=pu`). The descent `Y=(𝔛₀)_{O_K/p}` of `𝔛_{O_C/p}` is fine, log smooth and of Cartier type (second step), and (9.2.2) is Beilinson, (1.16.2) and (1.18.5) (CR.6); transport its Hyodo–Kato operator by *Rational normalization of Hyodo–Kato monodromy* (§AI.6.4). Beilinson’s `p` log parameter acts on the uniformizer chart with index `e_K`, so its operator is `e_K⁻¹N_raw`. Consequently the tensor operator is `(e_K⁻¹N_raw)⊗1+1⊗N_p` on the left and `1⊗N_p` on the right, and `G_K-equivariance` holds because `G_K` acts on both sides by functoriality (CK §9.4). (ČK (arXiv v3), Corollary 5.43, (5.43.2), p.58; ČK (arXiv v3), Remark 5.44, p.59; the descent is over the same algebraically closed field; ČK (arXiv v3), Remark 5.44, (5.44.1), p.59; ČK (arXiv v3), Remark 8.8, (8.8.1), p.74; ČK (arXiv v3), §§9.1, p.75; ČK (arXiv v3), Proposition 9.2, (9.2.2), p.76; ČK (arXiv v3), Proposition 9.2, proof, p.76; ČK (arXiv v3), §§9.4, p.76; ČK (arXiv v3), Theorem 9.5, p.76; ČK (arXiv v3), Theorem 9.5, (9.5.1), p.76; ČK (arXiv v3), Theorem 9.5, proof, p.76; ČK (arXiv v3), Remark 9.6, p.77). *Needs:* *Global crystalline and Witt specializations* (§AI.6.4); CrystallineCohomology, CR.5; *Cyclotomic period elements* (§AI.0.1); *Regularity of integral periods* (§AI.0.2); *Finite Witt coefficient maps* (§AI.0.2); *Flat cyclotomic power-series specialization* (§AI.0.2); *Witt residue specialization* (§AI.0:integral.1); *Intrinsic Breuil–Kisin twist* (§AI.0:integral.1); *Completed cotangent description of the twist* (§AI.0:integral.1); *Regularity of affinoid perfectoid coefficients* (§AI.0:integral.2); *Divisorial semistable log structure* (§AI.6.1); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (*generalBasePeriodRings*: `B_st`, Frobenius, monodromy and action); *Base change for log crystalline cohomology of Cartier type* (§AI.6.4); *Rational finiteness of log crystalline cohomology over A_cris* (§AI.6.4); CrystallineCohomology, CR.6 (*Standard log Witt bases*); *Rational normalization of Hyodo–Kato monodromy* (§AI.6.4).
 
 **Checks.**
 
@@ -3542,7 +3177,7 @@ Use the reduced fibre theorem (Stacks Project, Tag 09IL) for (a). The base chang
 
 Standing hypotheses (SS). `X` is a smooth adic space over `C`; it is not assumed proper and is not assumed to be the generic fibre of a formal model. In part (2), `K` runs over finite extensions of W(k̄)[1/p] inside `C`; `B_dR⁺` is a K-algebra through Layer AI.0:period-comparison’s canonical lift, and its `ξ`-adic topology and the rings `B_dR⁺/ξⁿ=(A_inf/ξⁿ)[1/p]` are that layer’s.
 
-Bases for part (1): by Huber, Étale cohomology of rigid analytic varieties and adic spaces, 1.6.10 and 2.2.8, the analytic and the étale topology of `X` have bases of affinoids with coordinate maps (6.2.1); localising further gives the surjections (6.2.2). Huber’s results are those of AdicEtaleGeometry, A1. By BMS1 Lemma 13.12(ii) and Lemma 13.13 (*Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5)), for fixed Spa(A,A°) and `Ψ` large, `D_Ψ(A)` is `ξ`-torsion-free and `ξ`-adically complete, `Ω^•_{D_Ψ(A)/B_dR⁺}→Ω^•_{A/B_dR⁺}` is a quasi-isomorphism and `Ω^•_{D_Ψ(A)/B_dR⁺}/ξ≃Ω^{•,cont}_{A/C}`. By BMS1 Lemma 9.15 (*Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); for the étale site its analogue, as in the proof of CK Corollary 4.6), the definition with sheafification agrees with that of BMS1 §13, both complexes are derived `ξ`-complete (6.2.5), and their reductions modulo `ξ` are the de Rham complexes (6.2.6). (6.2.7): by the Hodge-to-de Rham spectral sequence and Scholze, p-adic Hodge theory for rigid-analytic varieties, Proposition 9.2(ii) (coherent cohomology is the same in the analytic and in the étale topology; AdicSpacesPartIII, R3), `RΓ(X,Ω^{•,cont}_{X/C})→RΓ(X_ét,Ω^{•,cont}_{X/C})` is an isomorphism. Both sides of (6.2.7) are derived `ξ`-complete and the pullback map is an isomorphism modulo `ξ`, hence an isomorphism. Descent for part (2): by Huber 1.7.3 iii) and limit arguments, (6.3.1) descends to (6.3.2) over a finite extension `K` of W(k̄)[1/p]; by the reduced fibre theorem (Stacks Project 09IL) `K` can be enlarged so that (6.3.3) holds. By BMS1 Lemma 13.4(ii) (*Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5)) each `D_{Ψ,Ξ,n}(A)` is a complete strongly noetherian Tate ring, with the image of `(A_inf/ξⁿ)⟨(X_u^{±1})_{u∈Ψ},(X_a)_{a∈Ξ}⟩` as a ring of definition. By the proof of BMS1 Lemma 13.11, which simplifies here because `A_0` is a free O-module (Raynaud–Gruson, Critères de platitude et de projectivité, I.3.3.5, and Stacks Project 0593), the ring `B_dR⁺⊗̂_K A_0[1/p]` is `ξ`-torsion-free and `ξ`-adically complete with reduction A, and `lim_n((B_dR⁺/ξⁿ)_0⊗̂_O A_0)` surjects onto A° ((6.3.6), (6.3.7)). The K-algebra structure of `B_dR⁺` is Layer AI.0:period-comparison’s. Lemma 6.3.8 (CK §6.4, adapting BMS1 Lemma 13.12(ii)): put `D_{0,n}=K⟨(x_u^{±1})_{u∈Ψ_0},(x_a)_{a∈Ξ_0}⟩/(Ker s_0)ⁿ` and `D_0=lim_n D_{0,n}`. Since `A_0[1/p]` is étale over `K[T_1,…,T_r,T_{r+1}^{±1},…,T_d^{±1}]`, the map `A_0[1/p]→Â_0[1/p]` lifts to `A_0[1/p]→D_0` with `T_i↦x_{T_i}` ((6.4.1)). By Gabber–Ramero, arXiv v3, Claim 7.3.14, p.203, the power-bounded elements of `D_{0,n}` are the preimage of those of `Â_0[1/p]`, so `A_0` maps into a ring of definition; composing with `D_{0,n}→D_{Ψ,Ξ,n}(A)` gives a continuous map `y` from the right side of (6.3.9) to `D_{Ψ,Ξ}(A)`. A continuous map `z` in the other direction is defined from `X_{T_i}↦T_i`, the expansion `X_u^{−1}=ũ^{−1}(1−ũ^{−1}(X_u−ũ)+…)` for `u∈Ψ` and `ξ`-adic completeness. Then `y∘z=id` by construction and `z∘y=id` by étaleness, so `z` is the isomorphism (6.3.9). (6.3.10) and enlargement: every `a∈Ψ∪Ξ` is a unit of A, so the proof of BMS1 Lemma 13.13 gives `Ω^•_{D_{Ψ,Ξ}(A)/B_dR⁺}/ξ≃Ω^{•,cont}_{A/C}`, compatibly with enlarging `Ψ` and `Ξ`; by the `ξ-completeness` and `ξ-torsion-freeness` of Lemma 6.3.8 the enlargement maps are quasi-isomorphisms. (6.3.11) and (6.3.12): for Spa(A,A°) in both bases, `D_Ψ(A)=D_{Ψ,∅}(A)`, and the map from `colim_Ψ` to `colim_{Ψ,Ξ}` is a quasi-isomorphism because for large indices both sides are computed by `ξ`-torsion-free, `ξ`-complete terms with the same reduction modulo `ξ` (CK state (6.3.11) as a consequence without further argument). The affinoids with `r=0` already form a basis of `X_ét`, so sheafifying gives `RΓ_crys(X_ét/B_dR⁺)`, and (6.2.7) gives (6.3.12). (ČK (arXiv v3), §6.2, p.60; ČK (arXiv v3), §6.2, (6.2.1), p.60; ČK (arXiv v3), §6.2, (6.2.5), p.61; ČK (arXiv v3), §6.2, (6.2.7), p.61; ČK (arXiv v3), §6.3, p.61; ČK (arXiv v3), §6.3, (6.3.2), p.61; ČK (arXiv v3), §6.3, (6.3.3), p.61; ČK (arXiv v3), §6.3, (6.3.5), p.62; ČK (arXiv v3), Lemma 6.3.8, p.62; ČK (arXiv v3), Lemma 6.3.8, last sentence, p.62; ČK (arXiv v3), §6.4, p.63; ČK (arXiv v3), §6.4, proof of Lemma 6.3.8, p.63; ČK (arXiv v3), §6.3, (6.3.10), p.62; ČK (arXiv v3), §6.3, (6.3.11)–(6.3.12), p.63; BMS1 (Publ. IHÉS), Lemma 13.12(ii), p.378; BMS1 (Publ. IHÉS), Lemma 13.4, p.370; BMS1 (Publ. IHÉS), Lemma 13.11, p.376; BMS1 (Publ. IHÉS), Lemma 9.15, p.331). *Needs:* *Finite infinitesimal Tate thickenings* (§AI.6.5); *Infinitesimal envelope of a very small affinoid* (§AI.6.5); *Smooth lifts and envelope normal form* (§AI.6.5); *Embedding independence and de Rham reduction* (§AI.6.5); *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); *Proper smooth spreading out for the deformation* (§AI.6.5); *Finite freeness of the canonical deformation* (§AI.6.5); *Canonical deformation-to-étale map* (§AI.6.5); *Canonical rational comparison and descended map agreement* (§AI.6.5); *Smooth integral and canonical deformation agreement* (§AI.6.5); *Comparison with rational period rings* (§AI.0:period-comparison.1); *Finite de Rham coefficient quotients and flatness* (§AI.0:period-comparison.1); PadicPeriodRings, §§3, 4.1 (principal PD envelope and `A_cris→B_dR⁺`); PadicPeriodRings, §§1.5, 4.1 (*generalBasePeriodRings*: de Rham DVR and residue); PadicPeriodRings, §§1.5, 4.3 (canonical algebraic constants and the fixed embedding `K→B_dR⁺`); AdicEtaleGeometry, A1; AdicSpacesPartIII, R3; *Integral models and power-bounded elements for B_dR⁺-thickenings* (§AI.6.6); AdicSpacesPartII, R0 (*Étale toric charts on smooth affinoids (Scholze 2013, Lemma 5.2)*); ClassicalAdicEtaleCohomology, §1.3 (*Étale acyclicity of vector bundles on strongly sheafy affinoids*).
+Bases for part (1): by Huber, Étale cohomology of rigid analytic varieties and adic spaces, 1.6.10 and 2.2.8, the analytic and the étale topology of `X` have bases of affinoids with coordinate maps (6.2.1); localising further gives the surjections (6.2.2). Huber’s results are those of AdicEtaleGeometry, A1. By BMS1 Lemma 13.12(ii) and Lemma 13.13 (*Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5)), for fixed Spa(A,A°) and `Ψ` large, `D_Ψ(A)` is `ξ`-torsion-free and `ξ`-adically complete, `Ω^•_{D_Ψ(A)/B_dR⁺}→Ω^•_{A/B_dR⁺}` is a quasi-isomorphism and `Ω^•_{D_Ψ(A)/B_dR⁺}/ξ≃Ω^{•,cont}_{A/C}`. By BMS1 Lemma 9.15 (*Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); for the étale site its analogue, as in the proof of CK Corollary 4.6), the definition with sheafification agrees with that of BMS1 §13, both complexes are derived `ξ`-complete (6.2.5), and their reductions modulo `ξ` are the de Rham complexes (6.2.6). (6.2.7): by the Hodge-to-de Rham spectral sequence and Scholze, p-adic Hodge theory for rigid-analytic varieties, Proposition 9.2(ii) (coherent cohomology is the same in the analytic and in the étale topology; AdicSpacesPartIII, R3), `RΓ(X,Ω^{•,cont}_{X/C})→RΓ(X_ét,Ω^{•,cont}_{X/C})` is an isomorphism. Both sides of (6.2.7) are derived `ξ`-complete and the pullback map is an isomorphism modulo `ξ`, hence an isomorphism. Descent for part (2): by Huber 1.7.3 iii) and limit arguments, (6.3.1) descends to (6.3.2) over a finite extension `K` of W(k̄)[1/p]; by the reduced fibre theorem (Stacks Project 09IL) `K` can be enlarged so that (6.3.3) holds. By BMS1 Lemma 13.4(ii) (*Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5)) each `D_{Ψ,Ξ,n}(A)` is a complete strongly noetherian Tate ring, with the image of `(A_inf/ξⁿ)⟨(X_u^{±1})_{u∈Ψ},(X_a)_{a∈Ξ}⟩` as a ring of definition. By the proof of BMS1 Lemma 13.11, which simplifies here because `A_0` is a free O-module (Raynaud–Gruson, Critères de platitude et de projectivité, I.3.3.5, and Stacks Project 0593), the ring `B_dR⁺⊗̂_K A_0[1/p]` is `ξ`-torsion-free and `ξ`-adically complete with reduction A, and `lim_n((B_dR⁺/ξⁿ)_0⊗̂_O A_0)` surjects onto A° ((6.3.6), (6.3.7)). The K-algebra structure of `B_dR⁺` is Layer AI.0:period-comparison’s. Lemma 6.3.8 (CK §§6.4, adapting BMS1 Lemma 13.12(ii)): put `D_{0,n}=K⟨(x_u^{±1})_{u∈Ψ_0},(x_a)_{a∈Ξ_0}⟩/(Ker s_0)ⁿ` and `D_0=lim_n D_{0,n}`. Since `A_0[1/p]` is étale over `K[T_1,…,T_r,T_{r+1}^{±1},…,T_d^{±1}]`, the map `A_0[1/p]→Â_0[1/p]` lifts to `A_0[1/p]→D_0` with `T_i↦x_{T_i}` ((6.4.1)). By Gabber–Ramero, arXiv v3, Claim 7.3.14, p.203, the power-bounded elements of `D_{0,n}` are the preimage of those of `Â_0[1/p]`, so `A_0` maps into a ring of definition; composing with `D_{0,n}→D_{Ψ,Ξ,n}(A)` gives a continuous map `y` from the right side of (6.3.9) to `D_{Ψ,Ξ}(A)`. A continuous map `z` in the other direction is defined from `X_{T_i}↦T_i`, the expansion `X_u^{−1}=ũ^{−1}(1−ũ^{−1}(X_u−ũ)+…)` for `u∈Ψ` and `ξ`-adic completeness. Then `y∘z=id` by construction and `z∘y=id` by étaleness, so `z` is the isomorphism (6.3.9). (6.3.10) and enlargement: every `a∈Ψ∪Ξ` is a unit of A, so the proof of BMS1 Lemma 13.13 gives `Ω^•_{D_{Ψ,Ξ}(A)/B_dR⁺}/ξ≃Ω^{•,cont}_{A/C}`, compatibly with enlarging `Ψ` and `Ξ`; by the `ξ-completeness` and `ξ-torsion-freeness` of Lemma 6.3.8 the enlargement maps are quasi-isomorphisms. (6.3.11) and (6.3.12): for Spa(A,A°) in both bases, `D_Ψ(A)=D_{Ψ,∅}(A)`, and the map from `colim_Ψ` to `colim_{Ψ,Ξ}` is a quasi-isomorphism because for large indices both sides are computed by `ξ`-torsion-free, `ξ`-complete terms with the same reduction modulo `ξ` (CK state (6.3.11) as a consequence without further argument). The affinoids with `r=0` already form a basis of `X_ét`, so sheafifying gives `RΓ_crys(X_ét/B_dR⁺)`, and (6.2.7) gives (6.3.12). (ČK (arXiv v3), §6.2, p.60; ČK (arXiv v3), §6.2, (6.2.1), p.60; ČK (arXiv v3), §6.2, (6.2.5), p.61; ČK (arXiv v3), §6.2, (6.2.7), p.61; ČK (arXiv v3), §§6.3, p.61; ČK (arXiv v3), §§6.3, (6.3.2), p.61; ČK (arXiv v3), §§6.3, (6.3.3), p.61; ČK (arXiv v3), §§6.3, (6.3.5), p.62; ČK (arXiv v3), Lemma 6.3.8, p.62; ČK (arXiv v3), Lemma 6.3.8, last sentence, p.62; ČK (arXiv v3), §§6.4, p.63; ČK (arXiv v3), §§6.4, proof of Lemma 6.3.8, p.63; ČK (arXiv v3), §§6.3, (6.3.10), p.62; ČK (arXiv v3), §§6.3, (6.3.11)–(6.3.12), p.63; BMS1 (Publ. IHÉS), Lemma 13.12(ii), p.378; BMS1 (Publ. IHÉS), Lemma 13.4, p.370; BMS1 (Publ. IHÉS), Lemma 13.11, p.376; BMS1 (Publ. IHÉS), Lemma 9.15, p.331). *Needs:* *Finite infinitesimal Tate thickenings* (§AI.6.5); *Infinitesimal envelope of a very small affinoid* (§AI.6.5); *Smooth lifts and envelope normal form* (§AI.6.5); *Embedding independence and de Rham reduction* (§AI.6.5); *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); *Proper smooth spreading out for the deformation* (§AI.6.5); *Finite freeness of the canonical deformation* (§AI.6.5); *Canonical deformation-to-étale map* (§AI.6.5); *Canonical rational comparison and descended map agreement* (§AI.6.5); *Smooth integral and canonical deformation agreement* (§AI.6.5); *Comparison with rational period rings* (§AI.0:period-comparison.1); *Finite de Rham coefficient quotients and flatness* (§AI.0:period-comparison.1); PadicPeriodRings, §§3.1–3.3, 4.1–4.3, 5.1–5.6 (principal PD envelope and `A_cris→B_dR⁺`); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (*generalBasePeriodRings*: de Rham DVR and residue); PadicPeriodRings, §§3.1–3.3, 7.1–7.4 (canonical algebraic constants and the fixed embedding `K→B_dR⁺`); AdicEtaleGeometry, A1; AdicSpacesPartIII, R3; *Integral models and power-bounded elements for B_dR⁺-thickenings* (§AI.6.6); AdicSpacesPartII, R0 (*Étale toric charts on smooth affinoids (Scholze 2013, Lemma 5.2)*); ClassicalAdicEtaleCohomology, §1.3 (*Étale acyclicity of vector bundles on strongly sheafy affinoids*).
 
 **Checks.**
 
@@ -3566,7 +3201,7 @@ The API:
 
   The degree-one map is `f¹(b·dlog X_τ)=f(b)·dlog X_{v(τ)}`; degree `j` uses its `j`-th exterior power over `f`, and degree zero is `f`. These maps intertwine the Koszul differentials. In particular `dlog X_{λ,0}=−∑_{i=1}^{r_λ}dlog X_{λ,i}` maps to `−∑_{i=1}^{r_λ}dlog X_{t_{λ,i}}`, consistently with the formula for `f(X_{λ,0})`. Empty fibres of `v` contribute zero, and repeated values add their source coefficients. The maps on forms commute with refinement of both presentations and with the formally étale restrictions `R→R′` of the compatibility statement above.
 
-The adic generic fibre `X_C^ad` is smooth over `C` by the charts (1.5.1) and Huber, Étale cohomology of rigid analytic varieties and adic spaces, 3.5.1 (CK §1.5). The target `RΓ_crys(X_C^ad/B_dR⁺)` is the object of *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); *B_dR⁺-cohomology in the étale topology and with non-unit coordinates* (§AI.6.6) computes it in the étale topology by means of the complexes `Ω^•_{D_{Ψ,Ξ}(A)/B_dR⁺}` ((6.2.7), (6.3.11), (6.3.12)). Target data (CK (6.5.2)): given Spf `R` with data `(Σ,Λ)` as in CK §5.17 (*All-coordinates root covers* (§AI.6.4)), put `A=R[1/p]`, so `A°≃R`, and let `Ψ`, `Ξ` be as the statement specifies. By CK (1.5.2) the étale maps (5.17.3) descend to the ring of integers of some finite extension `K` of W(k̄)[1/p] inside `C`, which provides the descended coordinate map (6.3.2); once `K` is enlarged, the closed immersion (5.17.2) also descends, to a surjection (6.3.4) for which `Ξ₀=∅`, and the units `Ψ₀` arising there are added to `Ψ` through their images. As a result Spa(A,A°) belongs to the refined basis and Lemma 6.3.8 is available for `Ψ` and `Ξ` (*B_dR⁺-cohomology in the étale topology and with non-unit coordinates* (§AI.6.6)). Chart ring: each `[(p^{1/p^∞})^{q_λ}]/(X_{t_{λ,1}}⋯X_{t_{λ,r_λ}})` in `D_{Ψ,Ξ,n}(A)` is power-bounded, as follows from the descent together with Gabber–Ramero, arXiv v3, Claim 7.3.14, p.203. So `(D_{Ψ,Ξ,n}(A))°` is an `A□_{Σ,Λ}`-algebra, `A□_{Σ,Λ}` being the ring of (5.22.1), via `X_σ↦X_{t_σ}`, `X_{λ,i}↦X_{t_{λ,i}}` (`1≤i≤d`) and `X_{λ,0}↦[(p^{1/p^∞})^{q_λ}]/(X_{t_{λ,1}}⋯X_{t_{λ,r_λ}})`; CK do not spell these assignments out, and they are read off from the presentation (5.19.2). Exactified chart: in the Q-algebra `D_{Ψ,Ξ,n}(A)` one has `ξ^m=0` whenever `m≥n`, and every `X_a` is invertible in `D_{Ψ,Ξ}(A)`; these facts let the universal relations (5.26.3) and (5.27.3) of *Log exactification of all-coordinates charts* (§AI.6.4) promote the `A□_{Σ,Λ}`-algebra structure just described to one over `(A□_{Σ,Λ}⊗_{A_inf}A_cris⁰)⊗_{Z[Q]}Z[P_{λ₀}]`, respecting both the maps to `R` ((6.5.3)) and the `change-of-λ₀` isomorphisms (5.26.7). Envelope: by Stacks Project 07GM, the kernel of `(D_{Ψ,Ξ,n}(A))°→R/p` carries one and only one divided power structure; since `D_{j_{λ₀}}` is the divided power envelope of CK §5.28 (*All-coordinates log PD envelope* (§AI.6.4)), universality yields `D_{j_{λ₀}}→(D_{Ψ,Ξ,n}(A))°` (6.5.4), landing in a ring of definition that is p-adically complete. Completion: Lemma 5.29, (5.29.1), identifies `D_{Σ,Λ}` with `D_{j_{λ₀}}` completed p-adically, so (6.5.4) extends to continuous maps `D_{Σ,Λ}→D_{Ψ,Ξ,n}(A)`; these are independent of `λ₀` and compatible as `n` varies, and together they give `D_{Σ,Λ}→D_{Ψ,Ξ}(A)` (6.5.5). Chain rule: write `f` for (6.5.5) and fix a target direction `a`. On the coordinate generators of `A□_{Σ,Λ}`, with each omitted `X_{λ,0}` handled through its formula, `D′_a∘f` equals the sum of the `f∘D_τ` over the occurrences `τ` whose value is `a`. Extensions through the log étale exactification and through the divided power envelope are unique (CK §5.31, *All-coordinates log PD envelope* (§AI.6.4)), so the identity holds on all of `D_{j_{λ₀}}`, and density together with continuity carries it to `D_{Σ,Λ}`. This is `d_target∘f=f¹∘d_source`; on exterior powers it makes `f` a chain map of Koszul complexes. Gluing: the coordinate-value maps, together with their exterior powers, are compatible with enlargement of the data and with formally étale restriction, even when a presentation repeats a coordinate value; this produces (6.5.6). The Koszul complexes compute `RΓ_logcrys(𝔛_{O_C/p}/A_cris)` on the source side (CK Proposition 5.23, (5.23.3), and §5.32; *All-coordinates log crystalline model* (§AI.6.4)) and `RΓ_crys(X_C^ad/B_dR⁺)` on the target side ((6.3.12)); sheafifying over `𝔛_ét` and then taking `RΓ(𝔛_ét,−)` gives (6.5.1). For the square (6.5.7), the maps to `Ω^{•,cont}_{R[1/p]/C}` to be matched are those given by (5.23.2) (last display of CK §5.32) and by (6.3.10). Since (6.5.5) respects the maps to R[1/p] (by construction and Lemma 5.29), BMS1 Lemma 13.13, applied as for (6.3.10), gives the agreement of (6.5.6) with these two maps. For proper `𝔛`, compose with the `A_cris` identification for proper `𝔛` of *Global crystalline and Witt specializations* (§AI.6.4) (CK Corollary 5.43, (5.43.2)). (ČK (arXiv v3), §6.5, map (6.5.1), p.64; properness is not assumed; ČK (arXiv v3), §6.5, (6.5.2), p.64; ČK (arXiv v3), §6.5, (6.5.4)–(6.5.5), p.65; ČK (arXiv v3), §6.5, (6.5.6), p.65; ČK (arXiv v3), §6.5, square (6.5.7), p.65; ČK (arXiv v3), Corollary 5.43, (5.43.2), p.58). *Needs:* *Global crystalline and Witt specializations* (§AI.6.4); *All-coordinates root covers* (§AI.6.4); *Log exactification of all-coordinates charts* (§AI.6.4); *All-coordinates log PD envelope* (§AI.6.4); *All-coordinates log crystalline model* (§AI.6.4); *B_dR⁺-cohomology in the étale topology and with non-unit coordinates* (§AI.6.6); *Finite infinitesimal Tate thickenings* (§AI.6.5); *Infinitesimal envelope of a very small affinoid* (§AI.6.5); *Smooth lifts and envelope normal form* (§AI.6.5); *Embedding independence and de Rham reduction* (§AI.6.5); *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); *Proper smooth spreading out for the deformation* (§AI.6.5); *Finite freeness of the canonical deformation* (§AI.6.5); *Canonical deformation-to-étale map* (§AI.6.5); *Canonical rational comparison and descended map agreement* (§AI.6.5); *Smooth integral and canonical deformation agreement* (§AI.6.5); *Comparison with rational period rings* (§AI.0:period-comparison.1); *Finite de Rham coefficient quotients and flatness* (§AI.0:period-comparison.1); EnhancedDerivedSheaves, E1 (*Derived sheaf tensor*); PadicPeriodRings, §§3, 4.1 (principal PD envelope and `A_cris→B_dR⁺`); PadicPeriodRings, §§1.5, 4.1 (*generalBasePeriodRings*: de Rham DVR and residue); PadicPeriodRings, §§1.5, 4.3 (canonical algebraic constants and the fixed embedding `K→B_dR⁺`); AdicEtaleGeometry, A1; *Algebraization and descent of semistable charts* (§AI.6.1); *Integral models and power-bounded elements for B_dR⁺-thickenings* (§AI.6.6).
+The adic generic fibre `X_C^ad` is smooth over `C` by the charts (1.5.1) and Huber, Étale cohomology of rigid analytic varieties and adic spaces, 3.5.1 (CK §1.5). The target `RΓ_crys(X_C^ad/B_dR⁺)` is the object of *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); *B_dR⁺-cohomology in the étale topology and with non-unit coordinates* (§AI.6.6) computes it in the étale topology by means of the complexes `Ω^•_{D_{Ψ,Ξ}(A)/B_dR⁺}` ((6.2.7), (6.3.11), (6.3.12)). Target data (CK (6.5.2)): given Spf `R` with data `(Σ,Λ)` as in CK §5.17 (*All-coordinates root covers* (§AI.6.4)), put `A=R[1/p]`, so `A°≃R`, and let `Ψ`, `Ξ` be as the statement specifies. By CK (1.5.2) the étale maps (5.17.3) descend to the ring of integers of some finite extension `K` of W(k̄)[1/p] inside `C`, which provides the descended coordinate map (6.3.2); once `K` is enlarged, the closed immersion (5.17.2) also descends, to a surjection (6.3.4) for which `Ξ₀=∅`, and the units `Ψ₀` arising there are added to `Ψ` through their images. As a result Spa(A,A°) belongs to the refined basis and Lemma 6.3.8 is available for `Ψ` and `Ξ` (*B_dR⁺-cohomology in the étale topology and with non-unit coordinates* (§AI.6.6)). Chart ring: each `[(p^{1/p^∞})^{q_λ}]/(X_{t_{λ,1}}⋯X_{t_{λ,r_λ}})` in `D_{Ψ,Ξ,n}(A)` is power-bounded, as follows from the descent together with Gabber–Ramero, arXiv v3, Claim 7.3.14, p.203. So `(D_{Ψ,Ξ,n}(A))°` is an `A□_{Σ,Λ}`-algebra, `A□_{Σ,Λ}` being the ring of (5.22.1), via `X_σ↦X_{t_σ}`, `X_{λ,i}↦X_{t_{λ,i}}` (`1≤i≤d`) and `X_{λ,0}↦[(p^{1/p^∞})^{q_λ}]/(X_{t_{λ,1}}⋯X_{t_{λ,r_λ}})`; CK do not spell these assignments out, and they are read off from the presentation (5.19.2). Exactified chart: in the Q-algebra `D_{Ψ,Ξ,n}(A)` one has `ξ^m=0` whenever `m≥n`, and every `X_a` is invertible in `D_{Ψ,Ξ}(A)`; these facts let the universal relations (5.26.3) and (5.27.3) of *Log exactification of all-coordinates charts* (§AI.6.4) promote the `A□_{Σ,Λ}`-algebra structure just described to one over `(A□_{Σ,Λ}⊗_{A_inf}A_cris⁰)⊗_{Z[Q]}Z[P_{λ₀}]`, respecting both the maps to `R` ((6.5.3)) and the `change-of-λ₀` isomorphisms (5.26.7). Envelope: by Stacks Project 07GM, the kernel of `(D_{Ψ,Ξ,n}(A))°→R/p` carries one and only one divided power structure; since `D_{j_{λ₀}}` is the divided power envelope of CK §5.28 (*All-coordinates log PD envelope* (§AI.6.4)), universality yields `D_{j_{λ₀}}→(D_{Ψ,Ξ,n}(A))°` (6.5.4), landing in a ring of definition that is p-adically complete. Completion: Lemma 5.29, (5.29.1), identifies `D_{Σ,Λ}` with `D_{j_{λ₀}}` completed p-adically, so (6.5.4) extends to continuous maps `D_{Σ,Λ}→D_{Ψ,Ξ,n}(A)`; these are independent of `λ₀` and compatible as `n` varies, and together they give `D_{Σ,Λ}→D_{Ψ,Ξ}(A)` (6.5.5). Chain rule: write `f` for (6.5.5) and fix a target direction `a`. On the coordinate generators of `A□_{Σ,Λ}`, with each omitted `X_{λ,0}` handled through its formula, `D′_a∘f` equals the sum of the `f∘D_τ` over the occurrences `τ` whose value is `a`. Extensions through the log étale exactification and through the divided power envelope are unique (CK §§5.31, *All-coordinates log PD envelope* (§AI.6.4)), so the identity holds on all of `D_{j_{λ₀}}`, and density together with continuity carries it to `D_{Σ,Λ}`. This is `d_target∘f=f¹∘d_source`; on exterior powers it makes `f` a chain map of Koszul complexes. Gluing: the coordinate-value maps, together with their exterior powers, are compatible with enlargement of the data and with formally étale restriction, even when a presentation repeats a coordinate value; this produces (6.5.6). The Koszul complexes compute `RΓ_logcrys(𝔛_{O_C/p}/A_cris)` on the source side (CK Proposition 5.23, (5.23.3), and §5.32; *All-coordinates log crystalline model* (§AI.6.4)) and `RΓ_crys(X_C^ad/B_dR⁺)` on the target side ((6.3.12)); sheafifying over `𝔛_ét` and then taking `RΓ(𝔛_ét,−)` gives (6.5.1). For the square (6.5.7), the maps to `Ω^{•,cont}_{R[1/p]/C}` to be matched are those given by (5.23.2) (last display of CK §5.32) and by (6.3.10). Since (6.5.5) respects the maps to R[1/p] (by construction and Lemma 5.29), BMS1 Lemma 13.13, applied as for (6.3.10), gives the agreement of (6.5.6) with these two maps. For proper `𝔛`, compose with the `A_cris` identification for proper `𝔛` of *Global crystalline and Witt specializations* (§AI.6.4) (CK Corollary 5.43, (5.43.2)). (ČK (arXiv v3), §§6.5, map (6.5.1), p.64; properness is not assumed; ČK (arXiv v3), §§6.5, (6.5.2), p.64; ČK (arXiv v3), §§6.5, (6.5.4)–(6.5.5), p.65; ČK (arXiv v3), §§6.5, (6.5.6), p.65; ČK (arXiv v3), §§6.5, square (6.5.7), p.65; ČK (arXiv v3), Corollary 5.43, (5.43.2), p.58). *Needs:* *Global crystalline and Witt specializations* (§AI.6.4); *All-coordinates root covers* (§AI.6.4); *Log exactification of all-coordinates charts* (§AI.6.4); *All-coordinates log PD envelope* (§AI.6.4); *All-coordinates log crystalline model* (§AI.6.4); *B_dR⁺-cohomology in the étale topology and with non-unit coordinates* (§AI.6.6); *Finite infinitesimal Tate thickenings* (§AI.6.5); *Infinitesimal envelope of a very small affinoid* (§AI.6.5); *Smooth lifts and envelope normal form* (§AI.6.5); *Embedding independence and de Rham reduction* (§AI.6.5); *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); *Proper smooth spreading out for the deformation* (§AI.6.5); *Finite freeness of the canonical deformation* (§AI.6.5); *Canonical deformation-to-étale map* (§AI.6.5); *Canonical rational comparison and descended map agreement* (§AI.6.5); *Smooth integral and canonical deformation agreement* (§AI.6.5); *Comparison with rational period rings* (§AI.0:period-comparison.1); *Finite de Rham coefficient quotients and flatness* (§AI.0:period-comparison.1); EnhancedDerivedSheaves, E1 (*Derived sheaf tensor*); PadicPeriodRings, §§3.1–3.3, 4.1–4.3, 5.1–5.6 (principal PD envelope and `A_cris→B_dR⁺`); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (*generalBasePeriodRings*: de Rham DVR and residue); PadicPeriodRings, §§3.1–3.3, 7.1–7.4 (canonical algebraic constants and the fixed embedding `K→B_dR⁺`); AdicEtaleGeometry, A1; *Algebraization and descent of semistable charts* (§AI.6.1); *Integral models and power-bounded elements for B_dR⁺-thickenings* (§AI.6.6).
 
 **Checks.**
 
@@ -3582,7 +3217,7 @@ The adic generic fibre `X_C^ad` is smooth over `C` by the charts (1.5.1) and Hub
 
 Standing hypotheses (SS). `𝔛` is as in CK §1.5 and proper over `O_C`.
 
-By *Perfect semistable A_inf cohomology* (§AI.6.3) (CK Corollary 4.20) and *Global crystalline and Witt specializations* (§AI.6.4) (CK Corollary 5.43, whose freeness assertion rests on Beilinson, On the crystalline period map (arXiv:1111.3316v4), §1.18, Theorem), `RΓ_logcrys(𝔛_{O_C/p}/A_cris)` is a perfect complex over `A_cris` whose cohomology modules are finite free after inverting p. Hence its base change to `B_dR⁺` is derived `ξ`-complete with finite free cohomology. The finite freeness is proved here, not deduced from the canonical deformation. By CK Remark 5.24, (5.24.1) (Beilinson, (1.11.1); CR.5), the map (5.23.2) is an isomorphism after `⊗^L O_C/p`; both `RΓ_logcrys(𝔛_{O_C/p}/A_cris)⊗^L_{A_cris}O_C` and `RΓ_logdR(𝔛/O_C)` are perfect over `O_C`, hence derived p-complete, so `RΓ_logcrys(𝔛_{O_C/p}/A_cris)⊗^L_{A_cris}O_C≃RΓ_logdR(𝔛/O_C)`. By *B_dR⁺-cohomology in the étale topology and with non-unit coordinates* (§AI.6.6) ((6.2.5), (6.2.6)), `RΓ_crys(X_C^ad/B_dR⁺)` is derived `ξ`-complete with reduction `RΓ_dR(X_C^ad/C)`. By the square (6.5.7) of *Canonical semistable B_dR⁺ comparison map* (§AI.6.6), the reduction modulo `ξ` of the map is `RΓ_logdR(𝔛/O_C)⊗_{O_C}C→RΓ_dR(X_C^ad/C)`. This is an isomorphism: coherent cohomology of the proper formal scheme and of its adic generic fibre agree after inverting `p`, and `Ω^j_{𝔛/O_C,log}[1/p]` is the sheaf of continuous differentials of the generic fibre. CK use this without citation; it is the statement taken from AdicSpacesPartIII, R3. By derived Nakayama for `ξ` (EnhancedDerivedSheaves, E4 (*Equivalences detected modulo the ideal*), Layer AI.5) the map is an isomorphism; this is (6.6.1), and the freeness of the `H^i_crys(X_C^ad/B_dR⁺)` follows from the first step. Combine with the `A_cris` identification for proper `𝔛` of *Global crystalline and Witt specializations* (§AI.6.4; ČK (5.43.2)) to obtain (6.6.2). The degreewise form is not in the statement of CK Theorem 6.6; it follows from the flatness of `B_dR⁺` over `A_inf` (CK §6.1, by Raynaud–Gruson, Critères de platitude et de projectivité, II.1.4.2.1; Layer AI.0:period-comparison), which gives `H^i(RΓ_Ainf(𝔛)⊗^L_{A_inf}B_dR⁺)=H^i_Ainf(𝔛)⊗_{A_inf}B_dR⁺`. CK use it in this form in the proof of Theorem 8.7. The compatibility modulo `ξ` with (4.18.1) follows from *Log crystalline and de Rham agreement* (§AI.6.4) (CK Proposition 5.41) and the commutativity of (6.5.7) (CK Theorem 6.6). (ČK (arXiv v3), Theorem 6.6, p.66; ČK (arXiv v3), Theorem 6.6, `mod-ξ` clause, p.66; ČK (arXiv v3), Theorem 6.6, proof, p.66; ČK (arXiv v3), Corollary 5.43, p.58; ČK (arXiv v3), Remark 5.24, (5.24.1), p.44; ČK (arXiv v3), Proposition 5.41, p.56; ČK (arXiv v3), §6.1, p.60). *Needs:* *Canonical semistable B_dR⁺ comparison map* (§AI.6.6); *Perfect semistable A_inf cohomology* (§AI.6.3); *Log de Rham specialization* (§AI.6.3); *Global crystalline and Witt specializations* (§AI.6.4); *Log crystalline and de Rham agreement* (§AI.6.4); *B_dR⁺-cohomology in the étale topology and with non-unit coordinates* (§AI.6.6); *Finite infinitesimal Tate thickenings* (§AI.6.5); *Infinitesimal envelope of a very small affinoid* (§AI.6.5); *Smooth lifts and envelope normal form* (§AI.6.5); *Embedding independence and de Rham reduction* (§AI.6.5); *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); *Proper smooth spreading out for the deformation* (§AI.6.5); *Finite freeness of the canonical deformation* (§AI.6.5); *Canonical deformation-to-étale map* (§AI.6.5); *Canonical rational comparison and descended map agreement* (§AI.6.5); *Smooth integral and canonical deformation agreement* (§AI.6.5); CrystallineCohomology, CR.5; *Comparison with rational period rings* (§AI.0:period-comparison.1); *Finite de Rham coefficient quotients and flatness* (§AI.0:period-comparison.1); *Perfectness of finitely presented A_inf modules* (§AI.2.1); *A_inf module structure theorem* (§AI.2.1); *Primitive rational crystalline Frobenius input* (§AI.5.1); *Length increase under Witt specialization* (§AI.5.2); *Rank and torsion-length comparison* (§AI.5.2); *Finite presentation and adjacent-degree freeness* (§AI.5.2); *p-local freeness from two period realizations* (§AI.2.1); *Cohomology finiteness from period realizations* (§AI.5.2); EnhancedDerivedSheaves, E4 (*Equivalences detected modulo the ideal*); PadicPeriodRings, §§3, 4.1 (principal PD envelope and `A_cris→B_dR⁺`); PadicPeriodRings, §§1.5, 4.1 (*generalBasePeriodRings*: de Rham DVR and residue); PadicPeriodRings, §§1.5, 4.3 (canonical algebraic constants and the fixed embedding `K→B_dR⁺`); AdicSpacesPartIII, R3; *Finiteness and base change for proper formal schemes over O_C* (§AI.6.3); ClassicalAdicEtaleCohomology, §1.3 (*Étale acyclicity of vector bundles on strongly sheafy affinoids*).
+By *Perfect semistable A_inf cohomology* (§AI.6.3) (CK Corollary 4.20) and *Global crystalline and Witt specializations* (§AI.6.4) (CK Corollary 5.43, whose freeness assertion rests on Beilinson, On the crystalline period map (arXiv:1111.3316v4), §1.18, Theorem), `RΓ_logcrys(𝔛_{O_C/p}/A_cris)` is a perfect complex over `A_cris` whose cohomology modules are finite free after inverting p. Hence its base change to `B_dR⁺` is derived `ξ`-complete with finite free cohomology. The finite freeness is proved here, not deduced from the canonical deformation. By CK Remark 5.24, (5.24.1) (Beilinson, (1.11.1); CR.5), the map (5.23.2) is an isomorphism after `⊗^L O_C/p`; both `RΓ_logcrys(𝔛_{O_C/p}/A_cris)⊗^L_{A_cris}O_C` and `RΓ_logdR(𝔛/O_C)` are perfect over `O_C`, hence derived p-complete, so `RΓ_logcrys(𝔛_{O_C/p}/A_cris)⊗^L_{A_cris}O_C≃RΓ_logdR(𝔛/O_C)`. By *B_dR⁺-cohomology in the étale topology and with non-unit coordinates* (§AI.6.6) ((6.2.5), (6.2.6)), `RΓ_crys(X_C^ad/B_dR⁺)` is derived `ξ`-complete with reduction `RΓ_dR(X_C^ad/C)`. By the square (6.5.7) of *Canonical semistable B_dR⁺ comparison map* (§AI.6.6), the reduction modulo `ξ` of the map is `RΓ_logdR(𝔛/O_C)⊗_{O_C}C→RΓ_dR(X_C^ad/C)`. This is an isomorphism: coherent cohomology of the proper formal scheme and of its adic generic fibre agree after inverting `p`, and `Ω^j_{𝔛/O_C,log}[1/p]` is the sheaf of continuous differentials of the generic fibre. CK use this without citation; it is the statement taken from AdicSpacesPartIII, R3. By derived Nakayama for `ξ` (EnhancedDerivedSheaves, E4 (*Equivalences detected modulo the ideal*), Layer AI.5) the map is an isomorphism; this is (6.6.1), and the freeness of the `H^i_crys(X_C^ad/B_dR⁺)` follows from the first step. Combine with the `A_cris` identification for proper `𝔛` of *Global crystalline and Witt specializations* (§AI.6.4; ČK (5.43.2)) to obtain (6.6.2). The degreewise form is not in the statement of CK Theorem 6.6; it follows from the flatness of `B_dR⁺` over `A_inf` (CK §6.1, by Raynaud–Gruson, Critères de platitude et de projectivité, II.1.4.2.1; Layer AI.0:period-comparison), which gives `H^i(RΓ_Ainf(𝔛)⊗^L_{A_inf}B_dR⁺)=H^i_Ainf(𝔛)⊗_{A_inf}B_dR⁺`. CK use it in this form in the proof of Theorem 8.7. The compatibility modulo `ξ` with (4.18.1) follows from *Log crystalline and de Rham agreement* (§AI.6.4) (CK Proposition 5.41) and the commutativity of (6.5.7) (CK Theorem 6.6). (ČK (arXiv v3), Theorem 6.6, p.66; ČK (arXiv v3), Theorem 6.6, `mod-ξ` clause, p.66; ČK (arXiv v3), Theorem 6.6, proof, p.66; ČK (arXiv v3), Corollary 5.43, p.58; ČK (arXiv v3), Remark 5.24, (5.24.1), p.44; ČK (arXiv v3), Proposition 5.41, p.56; ČK (arXiv v3), §6.1, p.60). *Needs:* *Canonical semistable B_dR⁺ comparison map* (§AI.6.6); *Perfect semistable A_inf cohomology* (§AI.6.3); *Log de Rham specialization* (§AI.6.3); *Global crystalline and Witt specializations* (§AI.6.4); *Log crystalline and de Rham agreement* (§AI.6.4); *B_dR⁺-cohomology in the étale topology and with non-unit coordinates* (§AI.6.6); *Finite infinitesimal Tate thickenings* (§AI.6.5); *Infinitesimal envelope of a very small affinoid* (§AI.6.5); *Smooth lifts and envelope normal form* (§AI.6.5); *Embedding independence and de Rham reduction* (§AI.6.5); *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); *Proper smooth spreading out for the deformation* (§AI.6.5); *Finite freeness of the canonical deformation* (§AI.6.5); *Canonical deformation-to-étale map* (§AI.6.5); *Canonical rational comparison and descended map agreement* (§AI.6.5); *Smooth integral and canonical deformation agreement* (§AI.6.5); CrystallineCohomology, CR.5; *Comparison with rational period rings* (§AI.0:period-comparison.1); *Finite de Rham coefficient quotients and flatness* (§AI.0:period-comparison.1); *Perfectness of finitely presented A_inf modules* (§AI.2.1); *A_inf module structure theorem* (§AI.2.1); *Primitive rational crystalline Frobenius input* (§AI.5.1); *Length increase under Witt specialization* (§AI.5.2); *Rank and torsion-length comparison* (§AI.5.2); *Finite presentation and adjacent-degree freeness* (§AI.5.2); *p-local freeness from two period realizations* (§AI.2.1); *Cohomology finiteness from period realizations* (§AI.5.2); EnhancedDerivedSheaves, E4 (*Equivalences detected modulo the ideal*); PadicPeriodRings, §§3.1–3.3, 4.1–4.3, 5.1–5.6 (principal PD envelope and `A_cris→B_dR⁺`); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (*generalBasePeriodRings*: de Rham DVR and residue); PadicPeriodRings, §§3.1–3.3, 7.1–7.4 (canonical algebraic constants and the fixed embedding `K→B_dR⁺`); AdicSpacesPartIII, R3; *Finiteness and base change for proper formal schemes over O_C* (§AI.6.3); ClassicalAdicEtaleCohomology, §1.3 (*Étale acyclicity of vector bundles on strongly sheafy affinoids*).
 
 **Checks.**
 
@@ -3735,7 +3370,7 @@ The API:
 - `M(T(n))≃M(T){n}=M(T)⊗_{A_inf}A_inf{1}^{⊗n}` as Breuil–Kisin–Fargues G-modules, and `L_dR(T(n))=L_dR(T)·(t^{−n}⊗ε^{⊗n})` inside `D_dR(T(n))=D_dR(T)·(t^{−n}⊗ε^{⊗n})`, where `ε` is a basis of `ℤ_p(1)` and `t=log[ε]`; the element `t^{−n}⊗ε^{⊗n}` does not depend on `ε`. This is not in CK; it is derived in the proof steps.
 - For `X` proper and smooth over `K` and `i≥0`, `L^i_ét(X)=H^i_ét(X_{K̄},ℤ_p)/torsion` is a lattice in a de Rham representation with `D_dR(L^i_ét(X))≃H^i_dR(X/K)` by (6.7.2), and `L^i_dR(X)=L_dR(L^i_ét(X))⊂H^i_dR(X/K)`; a morphism `X→Y` over `K` induces `H^i_dR(Y/K)→H^i_dR(X/K)` carrying `L^i_dR(Y)` into `L^i_dR(X)` (CK Example 8.6).
 
-From Layer AI.2 (CK §8.2): for a Breuil–Kisin–Fargues module `M`, the étale realization `M_ét` is a finitely generated `ℤ_p`-module with `M⊗_{A_inf}W(C^♭)≃M_ét⊗_{ℤ_p}W(C^♭)` and `M⊗_{A_inf}A_inf[1/μ]≃M_ét⊗_{ℤ_p}A_inf[1/μ]` (BMS1 Lemma 4.26); hence `M⊗_{A_inf}B_dR≃M_ét⊗_{ℤ_p}B_dR`, and `M⊗_{A_inf}B_dR⁺` is a `B_dR⁺`-lattice in it because M[1/p] is free. Fargues’ theorem (BMS1 Theorem 4.28): `(M,φ_M)↦(M_ét, M⊗_{A_inf}B_dR⁺)` is an equivalence from `A_inf-free` Breuil–Kisin–Fargues modules to pairs `(T,Ξ)`. Equivariant form (CK §8.3, Proposition 8.4): `G` acts on `A_inf`, `W(C^♭)` and `B_dR⁺` compatibly with `φ` and `θ` (CK §8.1). A semilinear G-action on `M` commuting with `φ_M` is a compatible family of isomorphisms between `M` and its twists by the elements of `G`; Fargues’ equivalence is compatible with these twists by transport of structure, so it gives the equivalence with pairs carrying a G-action. CK’s proof is the one sentence that the claim follows from §8.2. Construction of M(T) (CK §8.5): `D_dR(T)` and the G-equivariant isomorphism `T⊗_{ℤ_p}B_dR≃D_dR(T)⊗_K B_dR` for de Rham T[1/p] come from *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5) in the geometric case (6.7.2); the formalism of de Rham representations is that of PadicPeriodRings, §§4.2–4.3). With the canonical G-equivariant map `K→B_dR⁺` of Layer AI.0:period-comparison, `D_dR(T)⊗_K B_dR⁺` is a G-stable `B_dR⁺`-lattice; define M(T) by Proposition 8.4. Functoriality: a G-equivariant `ℤ_p`-linear map `T→T′` induces `D_dR(T)→D_dR(T′)`, so it carries the lattice into the lattice and is a morphism of pairs. De Rham realization (CK §8.5): M(T) is `A_inf-free`, so `M(T)⊗_{A_inf,θ}O_C` is a free `O_C`-module and an `O_C`-lattice in `M(T)⊗_{A_inf,θ}C=(M(T)⊗_{A_inf}B_dR⁺)/ξ`; this is identified with `D_dR(T)⊗_K C` through `B_dR⁺/ξ=C` and `K→B_dR⁺→C`. All maps are G-equivariant because `θ` is G-equivariant and `(ξ)` is G-stable. `L_dR(T)` is an `O_K`-lattice. CK state the functorial `O_K`-lattice conclusion without an argument. Argument: `(D_dR(T)⊗_K C)^G=D_dR(T)` because `C^G=K` (Ax–Sen–Tate; PadicPeriodRings, §§1.2, 2 (*tateSen*: general-base fixed points)), so `L_dR(T)=M(T)_dR∩D_dR(T)`. Choose an `O_K-lattice L_0` of `D_dR(T)`. Two `O_C`-lattices of one finite-dimensional C-vector space are commensurable, so `p^N(L_0⊗_{O_K}O_C)⊂M(T)_dR⊂p^{−N}(L_0⊗_{O_K}O_C)` for some `N`, and `(L_0⊗_{O_K}O_C)∩D_dR(T)=L_0` because `O_C∩K=O_K`. Hence `p^N L_0⊂L_dR(T)⊂p^{−N}L_0`; as `O_K` is a discrete valuation ring, `L_dR(T)` is a free `O_K`-module of rank `dim_K D_dR(T)=rank_{ℤ_p}T`. The inclusion `L_dR(T)⊗_{O_K}O_C⊂M(T)_dR` can be strict (see the tests). Example 8.6: the de Rham comparison (6.7.2) for `X` proper and smooth over `K`, functorial in `X`, G-equivariant and compatible with filtrations, comes from *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5) (Scholze; BMS1 Theorem 13.1 and Remark 13.20). It shows that `L^i_ét(X)[1/p]` is de Rham and gives (8.6.1). Define `L^i_dR(X)=L_dR(L^i_ét(X))`; functoriality in `X` follows from that of (6.7.2) and of `T↦L_dR(T)`. The identification of the étale cohomology of `X_{K̄}` and of `X_C` is used as in CK. Finite Galois extensions: for K′/K finite Galois inside K̄ and `G′=Gal(K̄/K′)`, `D_dR` for `G′` is `K′⊗_K D_dR(T)` (Galois descent for K′/K), so the lattice `D_dR(T)⊗_K B_dR⁺` and the Breuil–Kisin–Fargues module M(T) are the same for `G` and for `G′`, the G′-action being the restriction. Taking invariants in two stages gives `L_dR(T)=(L_dR(T|_{G′}))^{Gal(K′/K)}`. CK state this consequence of the definition for `L^i_dR(X)`. Tate twists (not in CK; they follow from the above): the functor to pairs and `D_dR` on de Rham representations are compatible with tensor products, so `M(T⊗T′)≃M(T)⊗_{A_inf}M(T′)` by Proposition 8.4. For `T=ℤ_p(1)` with basis `ε` and `t=log[ε]`, `D_dR=K·(t^{−1}⊗ε)` and the lattice is `ξ^{−1}(ℤ_p(1)⊗B_dR⁺)`, which is the pair of `A_inf{1}=μ^{−1}(A_inf⊗ℤ_p(1))` (BMS1 Example 4.24 and the sentence after Remark 4.29; Layer AI.2). Hence `M(T(n))≃M(T){n}`. Since `t/μ=1−μ/2+μ²/3−…` in `B_dR⁺` and `θ(μ)=0`, the generator `μ^{−1}⊗ε` reduces to `t^{−1}⊗ε` in `D_dR(ℚ_p(1))⊗_K C`; so `L_dR(ℤ_p(1))=O_K·(t^{−1}⊗ε)`, and `L_dR(T(n))=L_dR(T)·(t^{−n}⊗ε^{⊗n})` because `t^{−n}⊗ε^{⊗n}` is G-invariant. (ČK (arXiv v3), §8.1, p.72; ČK (arXiv v3), §8.1, Galois action, p.72; ČK (arXiv v3), §8.2, étale realization, p.72; ČK (arXiv v3), §8.2, Fargues’ theorem, p.72; ČK (arXiv v3), §8.3, p.72; ČK (arXiv v3), Proposition 8.4, p.73; ČK (arXiv v3), Proposition 8.4, proof, p.73; ČK (arXiv v3), §8.5, hypotheses on `T`, p.73; ČK (arXiv v3), §8.5, M(T), p.73; ČK (arXiv v3), §8.5, de Rham realization, p.73; ČK (arXiv v3), §8.5, the `O_K`-lattice, p.73; no argument is given there; ČK (arXiv v3), Example 8.6, p.73; ČK (arXiv v3), Example 8.6, (8.6.1), p.73; ČK (arXiv v3), Example 8.6, finite Galois extensions, p.73; BMS1 (Publ. IHÉS), Lemma 4.26, p.278; BMS1 (Publ. IHÉS), Theorem 4.28, p.279; BMS1 (Publ. IHÉS), Example 4.24, p.276; BMS1 (Publ. IHÉS), §4.3, sentence after Remark 4.29, p.280). *Needs:* *Breuil–Kisin–Fargues module* (§AI.2.2); *Operations in valid BKF subcategories* (§AI.2.2); *Étale realization of BKF modules* (§AI.2.2); *Fargues classification of finite free BKF modules* (§AI.2.3); *Intrinsic Breuil–Kisin twist* (§AI.0:integral.1); *Finite infinitesimal Tate thickenings* (§AI.6.5); *Infinitesimal envelope of a very small affinoid* (§AI.6.5); *Smooth lifts and envelope normal form* (§AI.6.5); *Embedding independence and de Rham reduction* (§AI.6.5); *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); *Proper smooth spreading out for the deformation* (§AI.6.5); *Finite freeness of the canonical deformation* (§AI.6.5); *Canonical deformation-to-étale map* (§AI.6.5); *Canonical rational comparison and descended map agreement* (§AI.6.5); *Smooth integral and canonical deformation agreement* (§AI.6.5); *Comparison with rational period rings* (§AI.0:period-comparison.1); *Finite de Rham coefficient quotients and flatness* (§AI.0:period-comparison.1); *Cyclotomic period elements* (§AI.0.1); *Regularity of integral periods* (§AI.0.2); *Finite Witt coefficient maps* (§AI.0.2); *Flat cyclotomic power-series specialization* (§AI.0.2); *Witt residue specialization* (§AI.0:integral.1); *Completed cotangent description of the twist* (§AI.0:integral.1); *Regularity of affinoid perfectoid coefficients* (§AI.0:integral.2); PadicPeriodRings, §§3, 4.1 (principal PD envelope and `A_cris→B_dR⁺`); PadicPeriodRings, §§1.5, 4.1 (*generalBasePeriodRings*: de Rham DVR and residue); PadicPeriodRings, §§1.5, 4.3 (canonical algebraic constants and the fixed embedding `K→B_dR⁺`); PadicPeriodRings, §§1.2, 2 (*tateSen*: general-base fixed points); PadicPeriodRings, §§1.4, 2 (*tateSen*: twists and continuous cohomology); PadicPeriodRings §2 (`tateSen_H0`, `tateSen_character`); *Étale cohomology over K̄ and over C* (§AI.6.7); PadicPeriodRings, §§4.2–4.3 (general-base invariant functors and de Rham predicate); PadicPeriodRings, §§4.2–4.3 (invariant comparison maps and regularity).
+From Layer AI.2 (CK §8.2): for a Breuil–Kisin–Fargues module `M`, the étale realization `M_ét` is a finitely generated `ℤ_p`-module with `M⊗_{A_inf}W(C^♭)≃M_ét⊗_{ℤ_p}W(C^♭)` and `M⊗_{A_inf}A_inf[1/μ]≃M_ét⊗_{ℤ_p}A_inf[1/μ]` (BMS1 Lemma 4.26); hence `M⊗_{A_inf}B_dR≃M_ét⊗_{ℤ_p}B_dR`, and `M⊗_{A_inf}B_dR⁺` is a `B_dR⁺`-lattice in it because M[1/p] is free. Fargues’ theorem (BMS1 Theorem 4.28): `(M,φ_M)↦(M_ét, M⊗_{A_inf}B_dR⁺)` is an equivalence from `A_inf-free` Breuil–Kisin–Fargues modules to pairs `(T,Ξ)`. Equivariant form (CK §§8.3, Proposition 8.4): `G` acts on `A_inf`, `W(C^♭)` and `B_dR⁺` compatibly with `φ` and `θ` (CK §8.1). A semilinear G-action on `M` commuting with `φ_M` is a compatible family of isomorphisms between `M` and its twists by the elements of `G`; Fargues’ equivalence is compatible with these twists by transport of structure, so it gives the equivalence with pairs carrying a G-action. CK’s proof is the one sentence that the claim follows from §8.2. Construction of M(T) (CK §8.5): `D_dR(T)` and the G-equivariant isomorphism `T⊗_{ℤ_p}B_dR≃D_dR(T)⊗_K B_dR` for de Rham T[1/p] come from *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5) in the geometric case (6.7.2); the formalism of de Rham representations is that of PadicPeriodRings, §§6.1–6.3, 7.1–7.4). With the canonical G-equivariant map `K→B_dR⁺` of Layer AI.0:period-comparison, `D_dR(T)⊗_K B_dR⁺` is a G-stable `B_dR⁺`-lattice; define M(T) by Proposition 8.4. Functoriality: a G-equivariant `ℤ_p`-linear map `T→T′` induces `D_dR(T)→D_dR(T′)`, so it carries the lattice into the lattice and is a morphism of pairs. De Rham realization (CK §8.5): M(T) is `A_inf-free`, so `M(T)⊗_{A_inf,θ}O_C` is a free `O_C`-module and an `O_C`-lattice in `M(T)⊗_{A_inf,θ}C=(M(T)⊗_{A_inf}B_dR⁺)/ξ`; this is identified with `D_dR(T)⊗_K C` through `B_dR⁺/ξ=C` and `K→B_dR⁺→C`. All maps are G-equivariant because `θ` is G-equivariant and `(ξ)` is G-stable. `L_dR(T)` is an `O_K`-lattice. CK state the functorial `O_K`-lattice conclusion without an argument. Argument: `(D_dR(T)⊗_K C)^G=D_dR(T)` because `C^G=K` (Ax–Sen–Tate; PadicPeriodRings, §§1.2, 2.1–2.8 (*tateSen*: general-base fixed points)), so `L_dR(T)=M(T)_dR∩D_dR(T)`. Choose an `O_K-lattice L_0` of `D_dR(T)`. Two `O_C`-lattices of one finite-dimensional C-vector space are commensurable, so `p^N(L_0⊗_{O_K}O_C)⊂M(T)_dR⊂p^{−N}(L_0⊗_{O_K}O_C)` for some `N`, and `(L_0⊗_{O_K}O_C)∩D_dR(T)=L_0` because `O_C∩K=O_K`. Hence `p^N L_0⊂L_dR(T)⊂p^{−N}L_0`; as `O_K` is a discrete valuation ring, `L_dR(T)` is a free `O_K`-module of rank `dim_K D_dR(T)=rank_{ℤ_p}T`. The inclusion `L_dR(T)⊗_{O_K}O_C⊂M(T)_dR` can be strict (see the tests). Example 8.6: the de Rham comparison (6.7.2) for `X` proper and smooth over `K`, functorial in `X`, G-equivariant and compatible with filtrations, comes from *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5) (Scholze; BMS1 Theorem 13.1 and Remark 13.20). It shows that `L^i_ét(X)[1/p]` is de Rham and gives (8.6.1). Define `L^i_dR(X)=L_dR(L^i_ét(X))`; functoriality in `X` follows from that of (6.7.2) and of `T↦L_dR(T)`. The identification of the étale cohomology of `X_{K̄}` and of `X_C` is used as in CK. Finite Galois extensions: for K′/K finite Galois inside K̄ and `G′=Gal(K̄/K′)`, `D_dR` for `G′` is `K′⊗_K D_dR(T)` (Galois descent for K′/K), so the lattice `D_dR(T)⊗_K B_dR⁺` and the Breuil–Kisin–Fargues module M(T) are the same for `G` and for `G′`, the G′-action being the restriction. Taking invariants in two stages gives `L_dR(T)=(L_dR(T|_{G′}))^{Gal(K′/K)}`. CK state this consequence of the definition for `L^i_dR(X)`. Tate twists (not in CK; they follow from the above): the functor to pairs and `D_dR` on de Rham representations are compatible with tensor products, so `M(T⊗T′)≃M(T)⊗_{A_inf}M(T′)` by Proposition 8.4. For `T=ℤ_p(1)` with basis `ε` and `t=log[ε]`, `D_dR=K·(t^{−1}⊗ε)` and the lattice is `ξ^{−1}(ℤ_p(1)⊗B_dR⁺)`, which is the pair of `A_inf{1}=μ^{−1}(A_inf⊗ℤ_p(1))` (BMS1 Example 4.24 and the sentence after Remark 4.29; Layer AI.2). Hence `M(T(n))≃M(T){n}`. Since `t/μ=1−μ/2+μ²/3−…` in `B_dR⁺` and `θ(μ)=0`, the generator `μ^{−1}⊗ε` reduces to `t^{−1}⊗ε` in `D_dR(ℚ_p(1))⊗_K C`; so `L_dR(ℤ_p(1))=O_K·(t^{−1}⊗ε)`, and `L_dR(T(n))=L_dR(T)·(t^{−n}⊗ε^{⊗n})` because `t^{−n}⊗ε^{⊗n}` is G-invariant. (ČK (arXiv v3), §§8.1, p.72; ČK (arXiv v3), §§8.1, Galois action, p.72; ČK (arXiv v3), §§8.2, étale realization, p.72; ČK (arXiv v3), §§8.2, Fargues’ theorem, p.72; ČK (arXiv v3), §§8.3, p.72; ČK (arXiv v3), Proposition 8.4, p.73; ČK (arXiv v3), Proposition 8.4, proof, p.73; ČK (arXiv v3), §§8.5, hypotheses on `T`, p.73; ČK (arXiv v3), §§8.5, M(T), p.73; ČK (arXiv v3), §§8.5, de Rham realization, p.73; ČK (arXiv v3), §§8.5, the `O_K`-lattice, p.73; no argument is given there; ČK (arXiv v3), Example 8.6, p.73; ČK (arXiv v3), Example 8.6, (8.6.1), p.73; ČK (arXiv v3), Example 8.6, finite Galois extensions, p.73; BMS1 (Publ. IHÉS), Lemma 4.26, p.278; BMS1 (Publ. IHÉS), Theorem 4.28, p.279; BMS1 (Publ. IHÉS), Example 4.24, p.276; BMS1 (Publ. IHÉS), §§4.3, sentence after Remark 4.29, p.280). *Needs:* *Breuil–Kisin–Fargues module* (§AI.2.2); *Operations in valid BKF subcategories* (§AI.2.2); *Étale realization of BKF modules* (§AI.2.2); *Fargues classification of finite free BKF modules* (§AI.2.3); *Intrinsic Breuil–Kisin twist* (§AI.0:integral.1); *Finite infinitesimal Tate thickenings* (§AI.6.5); *Infinitesimal envelope of a very small affinoid* (§AI.6.5); *Smooth lifts and envelope normal form* (§AI.6.5); *Embedding independence and de Rham reduction* (§AI.6.5); *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); *Proper smooth spreading out for the deformation* (§AI.6.5); *Finite freeness of the canonical deformation* (§AI.6.5); *Canonical deformation-to-étale map* (§AI.6.5); *Canonical rational comparison and descended map agreement* (§AI.6.5); *Smooth integral and canonical deformation agreement* (§AI.6.5); *Comparison with rational period rings* (§AI.0:period-comparison.1); *Finite de Rham coefficient quotients and flatness* (§AI.0:period-comparison.1); *Cyclotomic period elements* (§AI.0.1); *Regularity of integral periods* (§AI.0.2); *Finite Witt coefficient maps* (§AI.0.2); *Flat cyclotomic power-series specialization* (§AI.0.2); *Witt residue specialization* (§AI.0:integral.1); *Completed cotangent description of the twist* (§AI.0:integral.1); *Regularity of affinoid perfectoid coefficients* (§AI.0:integral.2); PadicPeriodRings, §§3.1–3.3, 4.1–4.3, 5.1–5.6 (principal PD envelope and `A_cris→B_dR⁺`); PadicPeriodRings, §§3.1–3.3, 5.1–5.6 (*generalBasePeriodRings*: de Rham DVR and residue); PadicPeriodRings, §§3.1–3.3, 7.1–7.4 (canonical algebraic constants and the fixed embedding `K→B_dR⁺`); PadicPeriodRings, §§1.2, 2.1–2.8 (*tateSen*: general-base fixed points); PadicPeriodRings, §§1.7–1.9, 2.1–2.8 (*tateSen*: twists and continuous cohomology); PadicPeriodRings §§2.1–2.8 (`tateSen_H0`, `tateSen_character`); *Étale cohomology over K̄ and over C* (§AI.6.7); PadicPeriodRings, §§6.1–6.3, 7.1–7.4 (general-base invariant functors and de Rham predicate); PadicPeriodRings, §§6.1–6.3, 7.1–7.4 (invariant comparison maps and regularity).
 
 **Checks.**
 
@@ -3752,7 +3387,7 @@ From Layer AI.2 (CK §8.2): for a Breuil–Kisin–Fargues module `M`, the étal
 
 Standing hypotheses (SS). `K` is a complete discretely valued field of mixed characteristic (0,p) with perfect residue field k₀; `C` is the completion of K̄ and `G_K=Gal(K̄/K)` acts continuously on `C` and on `A_inf` (CK §8.1). Both adjacent degrees `i` and i+1 are free; M(T) and `L_dR(T)` are those of *The de Rham lattice attached to an étale lattice* (§AI.6.7).
 
-Working locally one may replace `t_i` by `t_i^{±1}` for `r<i≤d`, so `𝔛=𝔛₀⊗̂_{O_K}O_C` satisfies the chart hypotheses of CK §1.5. By the Grothendieck comparison theorem and flat base change (CK Remark 4.19; CR.5), `H_logdR^j(𝔛/O_C)≃H_logdR^j(𝔛₀/O_K)⊗_{O_K}O_C` for `j=i` and `j=i+1`, hence `H_logdR^j(𝔛₀/O_K)=(H_logdR^j(𝔛/O_C))^{G_K}` ((8.7.4)). The passage to invariants uses `(O_C)^{G_K}=O_K`, that is, the theorem of Ax–Sen–Tate `C^{G_K}=K` (PadicPeriodRings, §§1.2, 2 (*tateSen*: general-base fixed points), supplied in §2 for every `K` in these hypotheses), which CK do not cite. By *One-degree semistable freeness criterion* (§AI.6.7) (CK Proposition 7.7) in degrees `i` and i+1, `H_A^i(𝔛)` and `H_A^{i+1}(𝔛)` are `A_inf-free`; by *Semistable cohomological BKF modules* (§AI.6.7), with the semilinear action of `G_K` of *Semistable AΩ complex* (§AI.6.2) and its compatibility with Frobenius stated there, they are Breuil–Kisin–Fargues `G_K`-modules in the sense of *The de Rham lattice attached to an étale lattice* (§AI.6.7) (CK §§8.1, 8.3). By the étale identification of *Degreewise semistable specialization sequences* (§AI.6.7; ČK (7.6.2)) and the Frobenius-compatibility and `G_K-equivariance` of *Semistable étale specialization* (§AI.6.6), the étale realization of `H_A^i(𝔛)` is `H_ét^i(X_C,ℤ_p)`, `G_K-equivariantly`; so `T` is `ℤ_p-free`. By *Étale and B_dR comparison agreement* (§AI.6.6) (CK Proposition 6.8), the `B_dR-base` change of this identification equals the composite of *Semistable B_dR⁺ comparison* (§AI.6.6) ((6.6.2)), *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5)’s identification (6.2.8) (BMS1 Remark 13.20) and the de Rham comparison (6.7.2). Hence the `B_dR⁺-lattice H_A^i(𝔛)⊗_{A_inf}B_dR⁺` of `T⊗_{ℤ_p}B_dR` is `D_dR(T)⊗_K B_dR⁺`, with `D_dR(T)≃H_dR^i(X_K/K)` ((8.6.1)). So `H_A^i(𝔛)` is an `A_inf-free` Breuil–Kisin–Fargues `G_K`-module with étale realization `T` and `B_dR⁺-lattice D_dR(T)⊗_K B_dR⁺`, and the characterisation of M(T) in *The de Rham lattice attached to an étale lattice* (§AI.6.7) (CK Proposition 8.4 and §8.5) gives `M(T)≃H_A^i(𝔛)`, which is (8.7.3). Under this identification, by the compatibility modulo `ξ` in *Semistable B_dR⁺ comparison* (§AI.6.6) (CK Theorem 6.6) and the sentence after (6.2.8), the identifications of `M(T)⊗_{A_inf,θ}C` and of `H_A^i(𝔛)⊗_{A_inf,θ}C` with `H_dR^i(X_C^ad/C)` agree. Since `H_A^{i+1}(𝔛)` is free, (7.6.3) gives `H_A^i(𝔛)⊗_{A_inf,θ}O_C=H_logdR^i(𝔛/O_C)` inside `H_dR^i(X_C^ad/C)`. Taking `G_K-invariants` and using the first step gives (8.7.2) (CK Theorem 8.7). Model independence: by *The de Rham lattice attached to an étale lattice* (§AI.6.7), `L_dR(T)=L^i_dR(X_K)` depends only on `T` with its `G_K-action`, hence only on the generic fibre (CK Example 8.6, (8.6.2)). (ČK (arXiv v3), Theorem 8.7, p.74; ČK (arXiv v3), Theorem 8.7, freeness hypothesis, p.74; `d`, `r` and `π` may vary with the chart; ČK (arXiv v3), §8.1, p.72; ČK (arXiv v3), Example 8.6, (8.6.2), p.73; ČK (arXiv v3), §8, introduction, p.72). *Needs:* *Degreewise semistable specialization sequences* (§AI.6.7); *One-degree semistable freeness criterion* (§AI.6.7); *Semistable cohomological BKF modules* (§AI.6.7); *Semistable étale specialization* (§AI.6.6); *Semistable B_dR⁺ comparison* (§AI.6.6); *Étale and B_dR comparison agreement* (§AI.6.6); *The de Rham lattice attached to an étale lattice* (§AI.6.7); CrystallineCohomology, CR.5; *Finite infinitesimal Tate thickenings* (§AI.6.5); *Infinitesimal envelope of a very small affinoid* (§AI.6.5); *Smooth lifts and envelope normal form* (§AI.6.5); *Embedding independence and de Rham reduction* (§AI.6.5); *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); *Proper smooth spreading out for the deformation* (§AI.6.5); *Finite freeness of the canonical deformation* (§AI.6.5); *Canonical deformation-to-étale map* (§AI.6.5); *Canonical rational comparison and descended map agreement* (§AI.6.5); *Smooth integral and canonical deformation agreement* (§AI.6.5); *Semistable AΩ complex* (§AI.6.2); PadicPeriodRings, §§1.2, 2 (*tateSen*: general-base fixed points); *Finiteness and base change for proper formal schemes over O_C* (§AI.6.3); PadicPeriodRings §2 (`tateSen_H0`, `tateSen_character`); *Étale cohomology over K̄ and over C* (§AI.6.7).
+Working locally one may replace `t_i` by `t_i^{±1}` for `r<i≤d`, so `𝔛=𝔛₀⊗̂_{O_K}O_C` satisfies the chart hypotheses of CK §1.5. By the Grothendieck comparison theorem and flat base change (CK Remark 4.19; CR.5), `H_logdR^j(𝔛/O_C)≃H_logdR^j(𝔛₀/O_K)⊗_{O_K}O_C` for `j=i` and `j=i+1`, hence `H_logdR^j(𝔛₀/O_K)=(H_logdR^j(𝔛/O_C))^{G_K}` ((8.7.4)). The passage to invariants uses `(O_C)^{G_K}=O_K`, that is, the theorem of Ax–Sen–Tate `C^{G_K}=K` (PadicPeriodRings, §§1.2, 2.1–2.8 (*tateSen*: general-base fixed points), supplied in §2 for every `K` in these hypotheses), which CK do not cite. By *One-degree semistable freeness criterion* (§AI.6.7) (CK Proposition 7.7) in degrees `i` and i+1, `H_A^i(𝔛)` and `H_A^{i+1}(𝔛)` are `A_inf-free`; by *Semistable cohomological BKF modules* (§AI.6.7), with the semilinear action of `G_K` of *Semistable AΩ complex* (§AI.6.2) and its compatibility with Frobenius stated there, they are Breuil–Kisin–Fargues `G_K`-modules in the sense of *The de Rham lattice attached to an étale lattice* (§AI.6.7) (CK §§8.1, 8.3). By the étale identification of *Degreewise semistable specialization sequences* (§AI.6.7; ČK (7.6.2)) and the Frobenius-compatibility and `G_K-equivariance` of *Semistable étale specialization* (§AI.6.6), the étale realization of `H_A^i(𝔛)` is `H_ét^i(X_C,ℤ_p)`, `G_K-equivariantly`; so `T` is `ℤ_p-free`. By *Étale and B_dR comparison agreement* (§AI.6.6) (CK Proposition 6.8), the `B_dR-base` change of this identification equals the composite of *Semistable B_dR⁺ comparison* (§AI.6.6) ((6.6.2)), *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5)’s identification (6.2.8) (BMS1 Remark 13.20) and the de Rham comparison (6.7.2). Hence the `B_dR⁺-lattice H_A^i(𝔛)⊗_{A_inf}B_dR⁺` of `T⊗_{ℤ_p}B_dR` is `D_dR(T)⊗_K B_dR⁺`, with `D_dR(T)≃H_dR^i(X_K/K)` ((8.6.1)). So `H_A^i(𝔛)` is an `A_inf-free` Breuil–Kisin–Fargues `G_K`-module with étale realization `T` and `B_dR⁺-lattice D_dR(T)⊗_K B_dR⁺`, and the characterisation of M(T) in *The de Rham lattice attached to an étale lattice* (§AI.6.7) (CK Proposition 8.4 and §8.5) gives `M(T)≃H_A^i(𝔛)`, which is (8.7.3). Under this identification, by the compatibility modulo `ξ` in *Semistable B_dR⁺ comparison* (§AI.6.6) (CK Theorem 6.6) and the sentence after (6.2.8), the identifications of `M(T)⊗_{A_inf,θ}C` and of `H_A^i(𝔛)⊗_{A_inf,θ}C` with `H_dR^i(X_C^ad/C)` agree. Since `H_A^{i+1}(𝔛)` is free, (7.6.3) gives `H_A^i(𝔛)⊗_{A_inf,θ}O_C=H_logdR^i(𝔛/O_C)` inside `H_dR^i(X_C^ad/C)`. Taking `G_K-invariants` and using the first step gives (8.7.2) (CK Theorem 8.7). Model independence: by *The de Rham lattice attached to an étale lattice* (§AI.6.7), `L_dR(T)=L^i_dR(X_K)` depends only on `T` with its `G_K-action`, hence only on the generic fibre (CK Example 8.6, (8.6.2)). (ČK (arXiv v3), Theorem 8.7, p.74; ČK (arXiv v3), Theorem 8.7, freeness hypothesis, p.74; `d`, `r` and `π` may vary with the chart; ČK (arXiv v3), §§8.1, p.72; ČK (arXiv v3), Example 8.6, (8.6.2), p.73; ČK (arXiv v3), §8, introduction, p.72). *Needs:* *Degreewise semistable specialization sequences* (§AI.6.7); *One-degree semistable freeness criterion* (§AI.6.7); *Semistable cohomological BKF modules* (§AI.6.7); *Semistable étale specialization* (§AI.6.6); *Semistable B_dR⁺ comparison* (§AI.6.6); *Étale and B_dR comparison agreement* (§AI.6.6); *The de Rham lattice attached to an étale lattice* (§AI.6.7); CrystallineCohomology, CR.5; *Finite infinitesimal Tate thickenings* (§AI.6.5); *Infinitesimal envelope of a very small affinoid* (§AI.6.5); *Smooth lifts and envelope normal form* (§AI.6.5); *Embedding independence and de Rham reduction* (§AI.6.5); *Canonical B_dR⁺ cohomology of the generic fibre* (§AI.6.5); *Proper smooth spreading out for the deformation* (§AI.6.5); *Finite freeness of the canonical deformation* (§AI.6.5); *Canonical deformation-to-étale map* (§AI.6.5); *Canonical rational comparison and descended map agreement* (§AI.6.5); *Smooth integral and canonical deformation agreement* (§AI.6.5); *Semistable AΩ complex* (§AI.6.2); PadicPeriodRings, §§1.2, 2.1–2.8 (*tateSen*: general-base fixed points); *Finiteness and base change for proper formal schemes over O_C* (§AI.6.3); PadicPeriodRings §§2.1–2.8 (`tateSen_H0`, `tateSen_character`); *Étale cohomology over K̄ and over C* (§AI.6.7).
 
 **Checks.**
 
@@ -3781,7 +3416,7 @@ The nodal conic `XY = πZ²` (see *Worked examples*): logarithmic de Rham cohomo
 
 ### Dependencies
 
-Earlier layers: AI.0, AI.0:integral, AI.0:period-comparison, AI.1, AI.2, AI.3, AI.4, AI.5. Other roadmaps: AdicEtaleGeometry A1, AdicSpacesPartIII F0, AdicSpacesPartII R0, AdicSpacesPartIII R2, AdicSpacesPartIII R3, ClassicalAdicEtaleCohomology §1.3, ClassicalAdicEtaleCohomology §4.7, DerivedDeRhamCohomology §§PD.6–PD.7, CrystallineCohomology CR.1, CrystallineCohomology CR.3, CrystallineCohomology CR.5, CrystallineCohomology CR.5:log-algebra, CrystallineCohomology CR.6, DerivedModuleAlgebra §§1.1–1.9, DerivedDeRhamCohomology §§1.14–1.22, EnhancedDerivedSheaves E1, EnhancedDerivedSheaves E2, EnhancedDerivedSheaves E4, EnhancedDerivedSheaves E5:abstract, PadicPeriodRings §§1.1–1.5, 2–4, PerfectoidQuotients §§0.3, 0.5, PerfectoidSpaces P1, PerfectoidSpaces P3, PerfectoidSpaces P4, SchemeAndStackFoundations §§0.6, 0.9, SchemeAndStackFoundations §§4.3–4.4, SchemeAndStackFoundations §2.18, SchemeAndStackFoundations §§2.20, 3.3. Mathlib: `AdicCompletion`, `AdicCompletion.evalₐ`, `AdicCompletion.evalₐ_of`, `AdicCompletion.isAdicComplete`, `AdicCompletion.liftRingHom`, `Algebra.Etale`, `Finset.max'`, `Ideal.Quotient.mk`, `IsAdicComplete.liftRingHom`, `MvPolynomial`, `MvPolynomial.pderiv`, `ValuationRing`.
+Earlier layers: AI.0, AI.0:integral, AI.0:period-comparison, AI.1, AI.2, AI.3, AI.4, AI.5. Other roadmaps: AdicEtaleGeometry A1, AdicSpacesPartIII F0, AdicSpacesPartII R0, AdicSpacesPartIII R2, AdicSpacesPartIII R3, ClassicalAdicEtaleCohomology §1.3, ClassicalAdicEtaleCohomology §4.7, DerivedDeRhamCohomology §§PD.6–PD.7, CrystallineCohomology CR.1, CrystallineCohomology CR.3, CrystallineCohomology CR.5, CrystallineCohomology CR.5:log-algebra, CrystallineCohomology CR.6, DerivedModuleAlgebra §§1.1–1.9, DerivedDeRhamCohomology §§1.14–1.22, EnhancedDerivedSheaves E1, EnhancedDerivedSheaves E2, EnhancedDerivedSheaves E4, EnhancedDerivedSheaves E5:abstract, PadicPeriodRings §§1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4, PerfectoidQuotients §§0.3, 0.5, PerfectoidSpaces P1, PerfectoidSpaces P3, PerfectoidSpaces P4, SchemeAndStackFoundations §§0.6, 0.9, SchemeAndStackFoundations §§4.3–4.4, SchemeAndStackFoundations §§2.18, SchemeAndStackFoundations §§2.20, 3.3. Mathlib: `AdicCompletion`, `AdicCompletion.evalₐ`, `AdicCompletion.evalₐ_of`, `AdicCompletion.isAdicComplete`, `AdicCompletion.liftRingHom`, `Algebra.Etale`, `Finset.max'`, `Ideal.Quotient.mk`, `IsAdicComplete.liftRingHom`, `MvPolynomial`, `MvPolynomial.pderiv`, `ValuationRing`.
 
 ## Layer AI.7: Breuil–Kisin cohomology and relative traces
 
@@ -3819,7 +3454,7 @@ Transport the scalar maps and their Eisenstein-kernel identities from R07.4.16. 
 
 Standing hypotheses (BK).
 
-Flatness is BMS1 Lemma 4.30: by approximation one may take `M` finitely generated; finite modules over the regular noetherian ring `𝔖` (FiniteFlatGroupsAndIntegralPadicHodgeTheory, R07.4 (*The Breuil–Kisin coefficient rings 𝔖, 𝒪_ℰ, 𝔖^ur, 𝒪 and S*)) are perfect; Artin–Rees reduces p-complete flatness to the DVR map `k₀[[u]]→O_C^♭`, which is torsion-free. Faithful flatness (asserted in BMS2 Notation 11.1, not proved in the sources): `f` is a local homomorphism of local rings (`A_inf` is local; Layer AI.0:integral), since `f(p)=p` and `f(u)=[π^♭]^p` lie in the maximal ideal of `A_inf`, and a flat local homomorphism is faithfully flat. Topological freeness (asserted in BMS2 Notation 11.1 and used in the proof of BMS2 Corollary 11.12(4) and in Remark 11.17; not proved in the sources): (p,u) is a regular sequence in `𝔖`, and `(p,[π^♭]^p)` is a regular sequence in `A_inf`, which is `(p,[π^♭])`-adically complete. Choose a basis `(e_i)_{i∈I}` of `A_inf/(p,[π^♭]^p)` over k₀, acting through `f`, with `e_{i₀}` the class of 1, and lifts `ẽ_i∈A_inf` with `ẽ_{i₀}=1`. The induced map from the (p,u)-adic completion of `⊕_I𝔖` to `A_inf` is an isomorphism modulo (p,u); both sides are derived (p,u)-complete and (p,u) is a regular sequence on them, so the map is an isomorphism by derived Nakayama (EnhancedDerivedSheaves, E4 (*Equivalences detected modulo the ideal*)). The coordinate at i₀ is an `𝔖`-linear retraction of `f`. Detection (not in the sources): for modules use faithful flatness; for perfect complexes use `Hom_{D(𝔖)}(P,Q)⊗_𝔖A_inf=Hom_{D(A_inf)}(P⊗^LA_inf,Q⊗^LA_inf)` and faithful flatness; for a derived (p,u)-complete complex `N` the retraction of the previous step makes `N` a retract of `N⊗̂^L_𝔖A_inf`, naturally in `N`, so a map killed by the extension is zero and a cone killed by it is zero. For `g` use that `φ_A` is an automorphism of `A_inf`. p-complete descent: `A_inf⊗^L_𝔖𝔖/p=O_C^♭` is faithfully flat over k₀[[u]] by the first two steps, and `𝔖`, `A_inf` are p-adically complete and p-torsion-free; these are the hypotheses of DerivedModuleAlgebra, §1.9 (*Complete faithful-flat module descent*). The p-completed tensor powers of `A_inf` over `𝔖` are p-adically complete, p-torsion-free and flat over k₀[[u]] modulo `p`, hence flat over the noetherian ring `𝔖` by BMS1 Remark 4.31. (BMS1 (Publ. IHÉS), Lemma 4.30, p.281; the lemma states flatness only; BMS1 (Publ. IHÉS), Lemma 4.30, proof, p.281; BMS1 (Publ. IHÉS), Remark 4.31, p.281; BMS2 (Publ. IHÉS), Notation 11.1, p.298; faithful flatness and topological freeness are proved above; BMS2 (Publ. IHÉS), Corollary 11.12, proof of part (4), p.305). *Needs:* *Cohomological Breuil–Kisin coefficient maps* (§AI.7.1); EnhancedDerivedSheaves, E1 (*Derived sheaf tensor*); EnhancedDerivedSheaves, E4 (*Equivalences detected modulo the ideal*); DerivedModuleAlgebra, §1.9 (*Complete faithful-flat module descent*); FiniteFlatGroupsAndIntegralPadicHodgeTheory, R07.4 (*The Breuil–Kisin coefficient rings 𝔖, 𝒪_ℰ, 𝔖^ur, 𝒪 and S*); *Cyclotomic period elements* (§AI.0.1); *Regularity of integral periods* (§AI.0.2); *Finite Witt coefficient maps* (§AI.0.2); *Flat cyclotomic power-series specialization* (§AI.0.2); *Witt residue specialization* (§AI.0:integral.1); *Intrinsic Breuil–Kisin twist* (§AI.0:integral.1); *Completed cotangent description of the twist* (§AI.0:integral.1); *Regularity of affinoid perfectoid coefficients* (§AI.0:integral.2); Mathlib `Module.FaithfullyFlat.zero_iff_lTensor_zero`; Mathlib `Module.FaithfullyFlat.lTensor_bijective_iff_bijective`.
+Flatness is BMS1 Lemma 4.30: by approximation one may take `M` finitely generated; finite modules over the regular noetherian ring `𝔖` (FiniteFlatGroupsAndIntegralPadicHodgeTheory, R07.4 (*The Breuil–Kisin coefficient rings 𝔖, 𝒪_ℰ, 𝔖^ur, 𝒪 and S*)) are perfect; Artin–Rees reduces p-complete flatness to the DVR map `k₀[[u]]→O_C^♭`, which is torsion-free. Faithful flatness (asserted in BMS2 Notation 11.1, not proved in the sources): `f` is a local homomorphism of local rings (`A_inf` is local; Layer AI.0:integral), since `f(p)=p` and `f(u)=[π^♭]^p` lie in the maximal ideal of `A_inf`, and a flat local homomorphism is faithfully flat. Topological freeness (asserted in BMS2 Notation 11.1 and used in the proof of BMS2 Corollary 11.12(4) and in Remark 11.17; not proved in the sources): (p,u) is a regular sequence in `𝔖`, and `(p,[π^♭]^p)` is a regular sequence in `A_inf`, which is `(p,[π^♭])`-adically complete. Choose a basis `(e_i)_{i∈I}` of `A_inf/(p,[π^♭]^p)` over k₀, acting through `f`, with `e_{i₀}` the class of 1, and lifts `ẽ_i∈A_inf` with `ẽ_{i₀}=1`. The induced map from the (p,u)-adic completion of `⊕_I𝔖` to `A_inf` is an isomorphism modulo (p,u); both sides are derived (p,u)-complete and (p,u) is a regular sequence on them, so the map is an isomorphism by derived Nakayama (EnhancedDerivedSheaves, E4 (*Equivalences detected modulo the ideal*)). The coordinate at i₀ is an `𝔖`-linear retraction of `f`. Detection (not in the sources): for modules use faithful flatness; for perfect complexes use `Hom_{D(𝔖)}(P,Q)⊗_𝔖A_inf=Hom_{D(A_inf)}(P⊗^LA_inf,Q⊗^LA_inf)` and faithful flatness; for a derived (p,u)-complete complex `N` the retraction of the previous step makes `N` a retract of `N⊗̂^L_𝔖A_inf`, naturally in `N`, so a map killed by the extension is zero and a cone killed by it is zero. For `g` use that `φ_A` is an automorphism of `A_inf`. p-complete descent: `A_inf⊗^L_𝔖𝔖/p=O_C^♭` is faithfully flat over k₀[[u]] by the first two steps, and `𝔖`, `A_inf` are p-adically complete and p-torsion-free; these are the hypotheses of DerivedModuleAlgebra, §1.9 (*Complete faithful-flat module descent*). The p-completed tensor powers of `A_inf` over `𝔖` are p-adically complete, p-torsion-free and flat over k₀[[u]] modulo `p`, hence flat over the noetherian ring `𝔖` by BMS1 Remark 4.31. (BMS1 (Publ. IHÉS), Lemma 4.30, p.281; the lemma states flatness only; BMS1 (Publ. IHÉS), Lemma 4.30, proof, p.281; BMS1 (Publ. IHÉS), Remark 4.31, p.281; BMS2 (Publ. IHÉS), Notation 11.1, p.298; faithful flatness and topological freeness are proved above; BMS2 (Publ. IHÉS), Corollary 11.12, proof of part (4), p.305). *Needs:* *Cohomological Breuil–Kisin coefficient maps* (§AI.7.1); EnhancedDerivedSheaves, §E1.4 (*Derived sheaf tensor*); EnhancedDerivedSheaves, §E4.5 (*Equivalences detected modulo the ideal*); DerivedModuleAlgebra, §1.9 (*Complete faithful-flat module descent*); FiniteFlatGroupsAndIntegralPadicHodgeTheory, §R07.4.1 (*The Breuil–Kisin coefficient rings 𝔖, 𝒪_ℰ, 𝔖^ur, 𝒪 and S*); *Cyclotomic period elements* (§AI.0.1); *Regularity of integral periods* (§AI.0.2); *Finite Witt coefficient maps* (§AI.0.2); *Flat cyclotomic power-series specialization* (§AI.0.2); *Witt residue specialization* (§AI.0:integral.1); *Intrinsic Breuil–Kisin twist* (§AI.0:integral.1); *Completed cotangent description of the twist* (§AI.0:integral.1); *Regularity of affinoid perfectoid coefficients* (§AI.0:integral.2); Mathlib `Module.FaithfullyFlat.zero_iff_lTensor_zero`; Mathlib `Module.FaithfullyFlat.lTensor_bijective_iff_bijective`.
 
 **Checks.**
 
@@ -3862,7 +3497,7 @@ The API:
 - `(X^{t𝕋})^∧_p≃(X^{tC_p})^{h(𝕋/C_p)}` on bounded-below circle spectra, naturally, multiplicatively and compatibly with `can`.
 - the multiplicative homotopy fixed point and Tate spectral sequences.
 
-Transport the supplied finite-group norms and coherent products through the symmetric monoidal spectral comparison. For the circle use its dualizing spectrum to construct the shifted norm; the induced-object tensor-ideal argument gives the coherent Tate product and `can`. The cellular filtration gives the spectral sequences. Prove the Tate-orbit lemma by Postnikov truncation and the Eilenberg–Mac Lane calculation. It identifies finite-stage `X^{tC_{p^n}}` with `(X^{tC_p})^{h(C_{p^n}/C_p)}`. Pass to the p-power subgroup tower and prove that the circle-to-tower map is p-completion; the norm diagrams and lax monoidal refinements give compatibility with `can` and products. (BMS2 (Publ. IHÉS), §2.3, p.216; NS, Lemma I.2.1, pp.13–18, Theorem I.3.1, p.18, Corollary I.4.3, p.28, and Lemmas II.4.1–II.4.2, pp.47–48.) *Needs:* BordismFormalGroups, §F6.5 (finite-group Borel norm and coherent Tate functor); EnhancedDerivedSheaves, E5:abstract (*Operadic algebras*); EnhancedDerivedSheaves, E5:presentability.2 (`spectra`); EnhancedDerivedSheaves, E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`); EnhancedDerivedSheaves, E2 (*Countable products in a replete topos*).
+Transport the supplied finite-group norms and coherent products through the symmetric monoidal spectral comparison. For the circle use its dualizing spectrum to construct the shifted norm; the induced-object tensor-ideal argument gives the coherent Tate product and `can`. The cellular filtration gives the spectral sequences. Prove the Tate-orbit lemma by Postnikov truncation and the Eilenberg–Mac Lane calculation. It identifies finite-stage `X^{tC_{p^n}}` with `(X^{tC_p})^{h(C_{p^n}/C_p)}`. Pass to the p-power subgroup tower and prove that the circle-to-tower map is p-completion; the norm diagrams and lax monoidal refinements give compatibility with `can` and products. (BMS2 (Publ. IHÉS), §2.3, p.216; NS, Lemma I.2.1, pp.13–18, Theorem I.3.1, p.18, Corollary I.4.3, p.28, and Lemmas II.4.1–II.4.2, pp.47–48.) *Needs:* BordismFormalGroups, §F6.5 (finite-group Borel norm and coherent Tate functor); EnhancedDerivedSheaves, §E5:abstract.2 (*Operadic algebras*); EnhancedDerivedSheaves, §E5:presentability.2 (`spectra`); EnhancedDerivedSheaves, Layer E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`); EnhancedDerivedSheaves, §E2.1 (*Countable products in a replete topos*).
 
 **Checks.**
 
@@ -3876,7 +3511,7 @@ Transport the supplied finite-group norms and coherent products through the symm
 
 **Spectral Tate diagonal**. For a prime `p`, construct the natural lax symmetric monoidal transformation `X→(X^⊗p)^{tC_p}` on spectra, with cyclic permutation action on the tensor power, and its coherent compatibility with finite tensor products and cyclic realization.
 
-Prove exactness of the Tate tensor-power functor by its filtration whose mixed terms are induced and have zero Tate construction. Determine the transformation by its sphere value, and equip it with the unique lax symmetric monoidal refinement. Use the equivariant finite-set construction in §III.3 for the cyclic realization maps. (Nikolaus–Scholze, Definition III.1.4, p.68; Proposition III.3.1, p.75; §III.3, pp.75–79). *Needs:* *Circle actions, homotopy fixed points and Tate constructions* (§AI.7.2); EnhancedDerivedSheaves, E5:abstract (operadic algebras), E5:presentability.2 (`spectra`) and E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`).
+Prove exactness of the Tate tensor-power functor by its filtration whose mixed terms are induced and have zero Tate construction. Determine the transformation by its sphere value, and equip it with the unique lax symmetric monoidal refinement. Use the equivariant finite-set construction in §III.3 for the cyclic realization maps. (Nikolaus–Scholze, Definition III.1.4, p.68; Proposition III.3.1, p.75; §III.3, pp.75–79). *Needs:* *Circle actions, homotopy fixed points and Tate constructions* (§AI.7.2); EnhancedDerivedSheaves, §E5:abstract.2 (operadic algebras); EnhancedDerivedSheaves, §E5:presentability.2 (`spectra`); EnhancedDerivedSheaves, Layer E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`).
 
 **Checks.**
 
@@ -3898,7 +3533,7 @@ The API:
 - `TP(A; ℤ_p) = THH(A; ℤ_p)^{t𝕋}`, with can and `φ`.
 - the HKR filtration with graded pieces `Ω^i[i]` for smooth A.
 
-Realize the cyclic bar construction of A in `E∞`-rings; the Tate-valued Frobenius is the composite of the Tate diagonal of A with the identification of the `C_p-Tate` construction of the p-fold smash power. Since `THH(A)` is connective, take homotopy fixed points of its `𝕋≅𝕋/C_p`-equivariant cyclotomic map and then use the completed comparison `(X^{t𝕋})^∧_p≃(X^{tC_p})^{h(𝕋/C_p)}` of *Circle actions, homotopy fixed points and Tate constructions* (§AI.7.2) inversely to obtain `φ:TC⁻(A;ℤ_p)→TP(A;ℤ_p)`. The compatibility with `can` is that of this comparison. (BMS2 (arXiv), §1.2, items (1)–(4), printed pp.3–5, and §2.2–2.3, printed pp.13–16). *Needs:* *Spectral Tate diagonal* (§AI.7.2); *Circle actions, homotopy fixed points and Tate constructions* (§AI.7.2); EnhancedDerivedSheaves, E5:abstract (*Operadic algebras*); EnhancedDerivedSheaves, E5:presentability.2 (`spectra`); EnhancedDerivedSheaves, E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`).
+Realize the cyclic bar construction of A in `E∞`-rings; the Tate-valued Frobenius is the composite of the Tate diagonal of A with the identification of the `C_p-Tate` construction of the p-fold smash power. Since `THH(A)` is connective, take homotopy fixed points of its `𝕋≅𝕋/C_p`-equivariant cyclotomic map and then use the completed comparison `(X^{t𝕋})^∧_p≃(X^{tC_p})^{h(𝕋/C_p)}` of *Circle actions, homotopy fixed points and Tate constructions* (§AI.7.2) inversely to obtain `φ:TC⁻(A;ℤ_p)→TP(A;ℤ_p)`. The compatibility with `can` is that of this comparison. (BMS2 (arXiv), §1.2, items (1)–(4), printed pp.3–5, and §2.2–2.3, printed pp.13–16). *Needs:* *Spectral Tate diagonal* (§AI.7.2); *Circle actions, homotopy fixed points and Tate constructions* (§AI.7.2); EnhancedDerivedSheaves, §E5:abstract.2 (*Operadic algebras*); EnhancedDerivedSheaves, §E5:presentability.2 (`spectra`); EnhancedDerivedSheaves, Layer E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`).
 
 **Checks.**
 
@@ -3918,7 +3553,7 @@ The API:
 - can is `𝔖^(−1)`-linear on relative coefficients; `φ` is `Witt-Frobenius/u^p-semilinear` after the coefficient identification.
 - p-completion and compatible base changes use spectral derived tensor and the stated completed limits; no ordinary ungraded tensor replaces them.
 
-Realize the cyclic bar of an `E∞`-algebra in spectra to obtain THH and its circle action. The spectral operations are those of *Circle actions, homotopy fixed points and Tate constructions* (§AI.7.2) and *Topological Hochschild homology as a cyclotomic spectrum* (§AI.7.2). Compute the monoid cyclic bar weightwise, using its inclusion in the free-loop model for `B^cyℤ`. Precomposition of `γ_{s,n}(z)=sz^n` by `z↦z^p` gives `γ_{s,pn}`. On the weight-`pn` target, `C_p` acts trivially and the residual action is `[λ]·s=λ^{pn}s`; transport through `[λ]↦λ^p` makes it `t·s=t^n s`. This constructs the equivariant lift with unchanged `s`. The square relating its augmentation to `z↦z^p` allows the relative tensor product to inherit the cyclotomic map by Construction 11.5. Take circle homotopy fixed points and the circle Tate construction for `can`. The relative THH spectrum is connective; take residual-circle fixed points of its cyclotomic map and use the completed comparison of *Circle actions, homotopy fixed points and Tate constructions* (§AI.7.2) inversely to obtain the p-completed `φ`, with the transported residual action and `z↦z^p` semilinearity. (BMS2 (Publ. IHÉS), §1.2, pp.201–203; Proposition 11.3 and Construction 11.5, pp.299–300, for the monoid model and relative tensor construction; Nikolaus–Scholze, Proposition IV.3.2(ii) and Corollary IV.3.3, printed pp.114–117, for the precomposition lift and its transported circle action). *Needs:* EnhancedDerivedSheaves, E5:abstract (*Operadic algebras*); EnhancedDerivedSheaves, E5:presentability.2 (`spectra`); EnhancedDerivedSheaves, E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`); EnhancedDerivedSheaves, E2 (*Countable products in a replete topos*); *Circle actions, homotopy fixed points and Tate constructions* (§AI.7.2); *Topological Hochschild homology as a cyclotomic spectrum* (§AI.7.2).
+Realize the cyclic bar of an `E∞`-algebra in spectra to obtain THH and its circle action. The spectral operations are those of *Circle actions, homotopy fixed points and Tate constructions* (§AI.7.2) and *Topological Hochschild homology as a cyclotomic spectrum* (§AI.7.2). Compute the monoid cyclic bar weightwise, using its inclusion in the free-loop model for `B^cyℤ`. Precomposition of `γ_{s,n}(z)=sz^n` by `z↦z^p` gives `γ_{s,pn}`. On the weight-`pn` target, `C_p` acts trivially and the residual action is `[λ]·s=λ^{pn}s`; transport through `[λ]↦λ^p` makes it `t·s=t^n s`. This constructs the equivariant lift with unchanged `s`. The square relating its augmentation to `z↦z^p` allows the relative tensor product to inherit the cyclotomic map by Construction 11.5. Take circle homotopy fixed points and the circle Tate construction for `can`. The relative THH spectrum is connective; take residual-circle fixed points of its cyclotomic map and use the completed comparison of *Circle actions, homotopy fixed points and Tate constructions* (§AI.7.2) inversely to obtain the p-completed `φ`, with the transported residual action and `z↦z^p` semilinearity. (BMS2 (Publ. IHÉS), §1.2, pp.201–203; Proposition 11.3 and Construction 11.5, pp.299–300, for the monoid model and relative tensor construction; Nikolaus–Scholze, Proposition IV.3.2(ii) and Corollary IV.3.3, printed pp.114–117, for the precomposition lift and its transported circle action). *Needs:* EnhancedDerivedSheaves, §E5:abstract.2 (*Operadic algebras*); EnhancedDerivedSheaves, §E5:presentability.2 (`spectra`); EnhancedDerivedSheaves, Layer E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`); EnhancedDerivedSheaves, §E2.1 (*Countable products in a replete topos*); *Circle actions, homotopy fixed points and Tate constructions* (§AI.7.2); *Topological Hochschild homology as a cyclotomic spectrum* (§AI.7.2).
 
 **Checks.**
 
@@ -3932,7 +3567,7 @@ Realize the cyclic bar of an `E∞`-algebra in spectra to obtain THH and its cir
 
 **Bökstedt spectral sequence**. For a connective associative ring spectrum `A` and prime `p`, construct the spectral sequence of the skeletal filtration of its cyclic bar, `E²_{s,t}=HH_s(H_*(A;𝔽_p))_t⇒H_{s+t}(THH(A);𝔽_p)`. Prove strong convergence in this first-quadrant setting, naturality and compatibility with the dual Steenrod coaction. For commutative `A`, construct the multiplicative structure and the Hochschild suspension `σ`. Flatness of `E²` over `H_*(A;𝔽_p)` supplies the initial-page coproduct compatible with `d²`. If every `Eʳ` for `r≥2` is flat over `H_*(A;𝔽_p)`, construct the Hopf spectral-sequence structure. If `H_*(THH(A);𝔽_p)` is flat over `H_*(A;𝔽_p)`, construct the abutment Hopf coproduct of AR05 Theorem 4.5(a). Verify these flatness hypotheses in the `H𝔽_p` calculation.
 
-Import DGAInfinity Layer 8's normalized Hochschild chains of the strictly unital graded algebra `Λ=H_*(A;𝔽_p)`, with zero internal differential. Transport its cohomological convention by placing `Λ_t` in degree `−t` and a normalized Hochschild tensor of length `s` and internal homological degree `t` in total cohomological degree `−(s+t)`. Thus `E¹_{s,t}=NC_s(Λ)_t`, `d¹=b:NC_s(Λ)_t→NC_{s−1}(Λ)_t`, and `E²_{s,t}=HH_s(Λ)_t`; use the transported Koszul signs. The field Künneth formula identifies this supplied complex with the skeletal page. AI.7 owns that identification, spectral suspension, products and coactions. Filter cyclic realization, and use subdivision to construct the spectral product and coproduct. (Angeltveit–Rognes, *Hopf algebra structure on topological Hochschild homology*, §4, (4.1), Propositions 4.2–4.3, Theorem 4.5 and Proposition 4.9, pp.1238–1244). *Needs:* DGAInfinity, Layer 8 (normalized algebraic Hochschild chains); TangentialBordism, §B4 items 2 and 7 (actual dual Steenrod Hopf algebras); *Topological Hochschild homology as a cyclotomic spectrum* (§AI.7.2); EnhancedDerivedSheaves, E5:presentability.2 (`spectra`) and E5:spectra-comparison (`symmetricSpectra_equiv_spectra`, `eilenbergMacLane`, `moduleSpectra_equiv_derived`).
+Import DGAInfinity Layer 8's normalized Hochschild chains of the strictly unital graded algebra `Λ=H_*(A;𝔽_p)`, with zero internal differential. Transport its cohomological convention by placing `Λ_t` in degree `−t` and a normalized Hochschild tensor of length `s` and internal homological degree `t` in total cohomological degree `−(s+t)`. Thus `E¹_{s,t}=NC_s(Λ)_t`, `d¹=b:NC_s(Λ)_t→NC_{s−1}(Λ)_t`, and `E²_{s,t}=HH_s(Λ)_t`; use the transported Koszul signs. The field Künneth formula identifies this supplied complex with the skeletal page. AI.7 owns that identification, spectral suspension, products and coactions. Filter cyclic realization, and use subdivision to construct the spectral product and coproduct. (Angeltveit–Rognes, *Hopf algebra structure on topological Hochschild homology*, §4, (4.1), Propositions 4.2–4.3, Theorem 4.5 and Proposition 4.9, pp.1238–1244). *Needs:* DGAInfinity, Layer 8 (normalized algebraic Hochschild chains); TangentialBordism, §B4 items 2 and 7 (actual dual Steenrod Hopf algebras); *Topological Hochschild homology as a cyclotomic spectrum* (§AI.7.2); EnhancedDerivedSheaves, §E5:presentability.2 (`spectra`); EnhancedDerivedSheaves, Layer E5:spectra-comparison (`symmetricSpectra_equiv_spectra`, `eilenbergMacLane`, `moduleSpectra_equiv_derived`).
 
 **Checks.**
 
@@ -3943,7 +3578,7 @@ Import DGAInfinity Layer 8's normalized Hochschild chains of the strictly unital
 
 **Dyer–Lashof operations and the dual Steenrod input**. Construct mod-p homology operations on commutative ring spectra from extended powers, including naturality, Cartan and Adem relations, instability and top-power identities. Import TangentialBordism §B4 items 2 and 7's actual computation of `H_*(H𝔽_p;𝔽_p)`, its dual Steenrod coaction, coproduct and conjugation, transported through EnhancedDerivedSheaves E5:spectra-comparison: at `p=2` it is polynomial on generators `ξ_i` of degree `2^i−1`; at odd `p` it is polynomial on `ξ_i` of degree `2p^i−2` tensor exterior on `τ_i` of degree `2p^i−1`. For conjugate generators prove `Q^{2^i}(ξ̄_i)=ξ̄_{i+1}` at `p=2` and `Q^{p^i}(τ̄_i)=τ̄_{i+1}` at odd `p`. Prove `Q^k(σx)=σQ^k(x)` and the odd-primary Bökstedt differential `d^{p−1}(γ_p(σx))=σ(βQ^i(x))` up to a nonzero scalar for `|x|=2i−1`.
 
-Construct extended powers and their homology operations on the supplied spectrum category. Prove the operation values on the supplied Milnor conjugate generators, then use suspension compatibility to resolve the spectral-sequence differentials and multiplicative extensions. (Bruner–May–McClure–Steinberger, *H∞ ring spectra and their applications*, Chapter III §1, Theorem 1.1, and §2, Theorems 2.2–2.4, pp.56–63; Angeltveit–Rognes, §5, (5.1)–(5.5), Propositions 5.6 and 5.9, and Theorem 5.12 at `m=0`, pp.1244–1255). *Needs:* TangentialBordism, §B4 items 2 and 7 (actual dual Steenrod Hopf algebras and conjugation); EnhancedDerivedSheaves, E5:spectra-comparison (`symmetricSpectra_equiv_spectra`); *Bökstedt spectral sequence* (§AI.7.2); EnhancedDerivedSheaves, E5:abstract (operadic algebras) and E5:presentability.2 (`spectra`).
+Construct extended powers and their homology operations on the supplied spectrum category. Prove the operation values on the supplied Milnor conjugate generators, then use suspension compatibility to resolve the spectral-sequence differentials and multiplicative extensions. (Bruner–May–McClure–Steinberger, *H∞ ring spectra and their applications*, Chapter III §1, Theorem 1.1, and §2, Theorems 2.2–2.4, pp.56–63; Angeltveit–Rognes, §5, (5.1)–(5.5), Propositions 5.6 and 5.9, and Theorem 5.12 at `m=0`, pp.1244–1255). *Needs:* TangentialBordism, §B4 items 2 and 7 (actual dual Steenrod Hopf algebras and conjugation); EnhancedDerivedSheaves, Layer E5:spectra-comparison (`symmetricSpectra_equiv_spectra`); *Bökstedt spectral sequence* (§AI.7.2); EnhancedDerivedSheaves, §E5:abstract.2 (operadic algebras); EnhancedDerivedSheaves, §E5:presentability.2 (`spectra`).
 
 **Checks.**
 
@@ -3989,7 +3624,7 @@ The API:
 - The cyclotomic Frobenius carries `N^{≥i}` to `ξ̃^iD̂` and therefore admits the divided Frobenius in the perfectoid coefficient convention.
 - Quasisyntomic pullback and Čech descent preserve the unfolded algebra and its complete filtration.
 
-Use the quasiregular cotangent-amplitude calculation and THH/HKR filtration to prove evenness and the p-complete flatness of the homotopy groups. The fixed-point/Tate spectral sequences degenerate; read the `v^i` filtration and use flat descent of derived exterior powers to prove sheaf acyclicity. Apply the symmetric monoidal unfolding equivalence on the basis (BMS2 Proposition 4.31). Recover the complete multiplicative filtered complex, not a chosen cochain model. (BMS2 (Publ. IHÉS), Proposition 4.31, p.230; Theorems 7.1–7.2, Constructions 7.4 and 7.7, and Proposition 7.9, pp.254–257; Corollary 7.10, pp.258–259). *Needs:* EnhancedDerivedSheaves, E5:presentability.2 (`spectra`); EnhancedDerivedSheaves, E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`); *Perfectoid trace coefficient calculation* (§AI.7.2); DerivedDeRhamCohomology, §1.18 (*The Beilinson t-structure*); EnhancedDerivedSheaves, E2 (*Unbounded hypercover descent*); *Topological Hochschild homology as a cyclotomic spectrum* (§AI.7.2); DerivedDeRhamCohomology, §§5.1–5.5, 5.23 (*Quasisyntomic sites, QRSP covers and sheaf unfolding*, §§5.1–5.5).
+Use the quasiregular cotangent-amplitude calculation and THH/HKR filtration to prove evenness and the p-complete flatness of the homotopy groups. The fixed-point/Tate spectral sequences degenerate; read the `v^i` filtration and use flat descent of derived exterior powers to prove sheaf acyclicity. Apply the symmetric monoidal unfolding equivalence on the basis (BMS2 Proposition 4.31). Recover the complete multiplicative filtered complex, not a chosen cochain model. (BMS2 (Publ. IHÉS), Proposition 4.31, p.230; Theorems 7.1–7.2, Constructions 7.4 and 7.7, and Proposition 7.9, pp.254–257; Corollary 7.10, pp.258–259). *Needs:* EnhancedDerivedSheaves, §E5:presentability.2 (`spectra`); EnhancedDerivedSheaves, Layer E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`); *Perfectoid trace coefficient calculation* (§AI.7.2); DerivedDeRhamCohomology, §1.18 (*The Beilinson t-structure*); EnhancedDerivedSheaves, §E2.6 (*Unbounded hypercover descent*); *Topological Hochschild homology as a cyclotomic spectrum* (§AI.7.2); DerivedDeRhamCohomology, §§5.1–5.5, 5.23 (*Quasisyntomic sites, QRSP covers and sheaf unfolding*, §§5.1–5.5).
 
 **Checks.**
 
@@ -4026,7 +3661,7 @@ Compare the mod-p trace reduction with derived de Rham. Compute the universal se
 
 Standing hypotheses (Sp). Standing hypotheses (BK), with residue field `k`. The Breuil–Kisin conventions for `𝔖`, `𝔖^{(−1)}`, `z`, `u` and `b`. Derived tensor is taken in `E∞`-rings; the ordinary quotient identification needs the indicated flatness.
 
-Use the spectral pushout for `z↦0` and the augmentation square to identify the residue algebra. The p-completed cotangent complex of the monoid algebra with all p-power roots vanishes. Its HKR filtration gives THH of that base equal to the base after p-completion; relative-to-absolute base change follows. Preserve the semilinear Frobenius on the base through both pushouts. (BMS2 (Publ. IHÉS), Lemma 11.6, Proposition 11.7 and Corollary 11.8, p.301). *Needs:* *Relative cyclotomic traces over the sphere polynomial ring* (§AI.7.2); EnhancedDerivedSheaves, E1 (*Derived sheaf tensor*); PerfectoidSpaces, P1; PerfectoidQuotients, §§1.3–1.4 (`bhattRootExtension`, almost faithful flatness).
+Use the spectral pushout for `z↦0` and the augmentation square to identify the residue algebra. The p-completed cotangent complex of the monoid algebra with all p-power roots vanishes. Its HKR filtration gives THH of that base equal to the base after p-completion; relative-to-absolute base change follows. Preserve the semilinear Frobenius on the base through both pushouts. (BMS2 (Publ. IHÉS), Lemma 11.6, Proposition 11.7 and Corollary 11.8, p.301). *Needs:* *Relative cyclotomic traces over the sphere polynomial ring* (§AI.7.2); EnhancedDerivedSheaves, §E1.4 (*Derived sheaf tensor*); PerfectoidSpaces, P1; PerfectoidQuotients, §§1.3–1.4 (`bhattRootExtension`, almost faithful flatness).
 
 **Checks.**
 
@@ -4329,6 +3964,385 @@ for a proper smooth formal scheme each torsion summand `ℤ_p/p^a` of `H^i(RΓ_�
 - **RefinedTraceMethods**: the perfectoid coefficients of AI.0, décalage (AI.1) and the absolute
   trace computations of AI.7.
 - **HeckeStacksAndLocalShtukas**: Fargues' classification (AI.2).
+
+## Scope and ownership
+
+**Owned here.**
+
+- *Cyclotomic and Witt coefficients (AI.0).* The elements `μ`, `ξ`, `ξ̃`, `ξ_r`, `ξ̃_r` of
+  `A_inf(S) = W(S^♭)` for an integral perfectoid ring `S` with a compatible system of primitive
+  `p`-power roots of unity; the shifted maps `θ̃ = θ ∘ φ⁻¹` and `θ̃_r=θ_r∘φ^(−r)`
+  from the finite Fontaine maps `θ_r` supplied by PerfectoidQuotients §0.2; their additional
+  Verschiebung compatibility and cyclotomic formulas for the kernels imported from
+  CrystallineCohomology §CR.4.4; the identification `A_inf = lim_F W_r(O_C)` and
+  the kernel of `A_inf → W(O_C)`;
+  regularity of `(p, μ)` and `(p, ξ)`; flatness of the cyclotomic
+  power-series maps `ℤ_p[[T]] → A_inf`; cyclotomic specializations of the supplied finite-Witt
+  Tor-independence theorem; coherence of `W_r(O_C)` and `W_r(O_C^♭)` for finite `r`.
+- *Integral twists (AI.0:integral).* The residue map `A_inf → W(k)`; the Breuil–Kisin line
+  `A_inf{1}` and its specializations `O_C{1}` and `ℤ_p(1)`; Fontaine's `dlog` theorem; the
+  description of `O_C{1}` by the completed cotangent complex; the integral crystalline
+  coefficient ring `A_cris` as an `A_inf`-algebra; regularity of the coefficients of an affinoid
+  perfectoid.
+- *Rational periods (AI.0:period-comparison).* The commuting maps
+  `A_inf → A_cris → B_cris⁺ → B_dR⁺`, flatness of `A_inf → B_dR⁺` and the finite `ξ`-quotients
+  of `B_dR⁺` with their Tate topologies.
+- *Décalage (AI.1).* The extension of the principal-`p` module core of CrystallineCohomology CR.4
+  to arbitrary regular `f` and ringed topoi: the operator `η_f` on cochain complexes with
+  `f`-torsion-free terms, its
+  extension `η_I` to an invertible ideal sheaf of a ringed topos and the derived functor `Lη_I`,
+  with its cohomology `H^i(Lη_I K) ≅ (H^i(K)/H^i(K)[I]) ⊗ I^{⊗i}`, filtered colimits,
+  truncations, lax symmetric monoidal structure, Bockstein description, completion,
+  composition, base change and its value on Koszul complexes of commuting operators.
+- *Modules (AI.2).* The structure theorem for finitely presented `A_inf`-modules that are free
+  after inverting `p`; Breuil–Kisin–Fargues modules; lattice pairs `(T, Ξ)` with `T` a finite
+  free `ℤ_p`-module and `Ξ` a `B_dR⁺`-lattice; the étale realization, full faithfulness and
+  essential surjectivity of Fargues' functor; continuous Galois descent; minuscule BKF linear
+  algebra. PrismaticCohomology owns the Dieudonné dictionary and its crystalline determination application.
+- *`AΩ` (AI.3–AI.5).* The pro-étale sheaves `Ô⁺_X`, `Ô⁺♭_X` and `𝔸_inf,X` and the complex
+  `AΩ_𝔛`; its local computation by `q`-de Rham complexes; its Hodge–Tate, de Rham–Witt, de
+  Rham, crystalline and étale specializations; the proper theory with its torsion and freeness
+  results.
+- *Semistable reduction (AI.6).* Semistable charts with their log structures and perfectoid root
+  towers, semistable `AΩ`, its log Hodge–Tate, log de Rham and log crystalline
+  specializations, the Hyodo–Kato comparison used with it, the canonical `B_dR⁺`-deformation of
+  the generic fibre (from the very small affinoid case to proper smooth rigid spaces), the
+  semistable `B_dR⁺` and étale comparisons, and the de Rham lattice `M_dR(T)` attached to a
+  `ℤ_p`-lattice in a de Rham representation.
+- *Breuil–Kisin descent (AI.7).* The cohomological normalization of the supplied maps
+  `𝔖 → A_inf`, the cohomological
+  Breuil–Kisin complex `RΓ_𝔖(𝔛)`, relative cyclotomic traces over `𝕊[z]`, the Frobenius-twisted
+  trace complex, its Bott-inverted descent, its trace-defined Frobenius and the base change and specialization theorems.
+- *Foundational inputs owned here.* Several general statements that the proofs need and that no
+  lower roadmap states are targets of this roadmap, in the layer that first uses them: tensor
+  powers of an invertible ideal sheaf, the Koszul complex of commuting endomorphisms, continuous
+  cochains as an integer-indexed complex, completed extension of scalars along a map of adic
+  rings, derived `p`-completion on a site that is not replete, and finitely presented modules
+  over a valuation ring with their Fitting ideals (AI.1); the boundary neighbourhoods of `Y^an`
+  and the gluing of vector bundles on it, and minuscule BKF modules over `A_inf`
+  (AI.2); the projection `ν` from the pro-étale site of the generic fibre and the operation `Sq^0`
+  on `E∞`-`𝔽_2`-algebras (AI.3); the primitive comparison over `A_inf` and rational Frobenius
+  bijectivity over `A_cris` (AI.5); log regularity, the algebraization and root towers of
+  semistable charts, formal GAGA and finiteness over rank-one valuation rings, the higher direct
+  images of `Ô_X`, extension across codimension two, acyclicity on affine formal schemes, the
+  log crystalline base change, finiteness and descent statements, the noetherian approximation,
+  connection and deformation statements behind the canonical `B_dR⁺`-deformation, and the log
+  differentials of a semistable curve (AI.6); circle actions, circle Tate constructions and the completed circle/finite-Tate comparison,
+  Dyer–Lashof operations on the supplied dual Steenrod generators, topological Hochschild homology as a
+  cyclotomic spectrum, Bökstedt periodicity, finite freeness of the Breuil–Kisin Frobenius and the
+  identification of `π_0 TP` over the sphere polynomial base (AI.7).
+
+**Not here.**
+
+- Witt vectors, truncated Witt vectors, the Frobenius and Verschiebung, Teichmüller lifts,
+  `PreTilt`, `PreTilt.untilt`, Fontaine's `θ`, `BDeRhamPlus` and `BDeRham`, `continuousCohomology`,
+  `DividedPowers`, the ordinary derived category of an abelian category and Mathlib's
+  `PowerSeries` substitution: Mathlib, used as they stand.
+- The Huber ring `A_inf` with its `(p, [ϖ])`-adic topology, the open `𝒴 = D(p) ∩ D([ϖ])`, its
+  Frobenius windows, the interval rings `B^I` and the Fargues–Fontaine curve as an adic space:
+  TauCetiRoadmap AdicSpaces, Layer 6 (in Tau Ceti: `WittVector.isAdicComplete_span_p_teichmuller`,
+  `TauCeti.Huber.WittVector.isHuberRing_adicTopology_span_p_teichmuller`, `spaY`, `windowU`,
+  `windowV`, `spaX`). Here `A_inf` is the ring `W(O_C^♭)`; its topology is used only through
+  that layer.
+- The Koszul complex of a finite sequence and its exactness on regular sequences:
+  DerivedModuleAlgebra, §0.K.1. This roadmap builds the
+  Koszul complex of a family of commuting endomorphisms on top of it (AI.1.7).
+- Perfectoid rings, tilting, Fontaine's `θ` with its principal kernel, almost purity and
+  affinoid perfectoid spaces: PerfectoidSpaces (P1–P6); the affinoid-perfectoid basis of the
+  rigid pro-étale site over a general p-adic base and its root-torus objects: PerfectoidSpaces P7.16.
+- The cotangent complex, module derived completion and finite-sequence Koszul complexes:
+  DerivedModuleAlgebra §§0.K.1, 0.4–0.13, 1.1–1.9. Filtered completion and the Beilinson
+  t-structure: DerivedDeRhamCohomology §§1.14–1.22.
+- Enhanced derived categories of sheaves on ringed sites and topoi, K-flat and K-injective
+  replacements, derived tensor products, replete topoi, derived limits, derived completeness of
+  sheaves and algebra objects: EnhancedDerivedSheaves (E1, E2, E4, E5).
+- The pro-étale site of an analytic adic space and the morphism `ν` to the étale or Zariski site
+  of a formal model: AdicEtaleGeometry, A1.
+- Admissible formal schemes, Raynaud generic fibres, coherent sheaves on adic spaces and Tate
+  algebras: AdicSpacesPartII R0 and AdicSpacesPartIII F0, R2–R3.
+- Crystalline, logarithmic crystalline and Hyodo–Kato cohomology and de Rham–Witt complexes:
+  CrystallineCohomology CR.1–CR.6, including the arbitrary-ring finite Witt étale/base-change
+  theorem of CR.4, *Witt localization and étale descent*, and §CR.4.4's generic finite-Witt
+  Fontaine kernels, their regularity and perfectoid base change, Tor independence and
+  Verschiebung annihilator/image identities. Divided power envelopes and `A_cris` of a `p`-adically
+  complete ring: DerivedDeRhamCohomology §§PD.6–PD.7.
+- Finite-group Borel norms, Tate functors, coherent products and `can`: BordismFormalGroups
+  §F6.5. The actual dual Steenrod Hopf algebra `H_*(H𝔽_p;𝔽_p)`, its generators, coproduct
+  and conjugation conventions: TangentialBordism §B4, items 2 and 7. AI.7 transports these
+  inputs to (Sp) through EnhancedDerivedSheaves E5:spectra-comparison.
+- Breuil–Kisin modules of finite height, the coefficient rings `𝔖`, `𝒪_ℰ`, and Kisin's
+  functor: FiniteFlatGroupsAndIntegralPadicHodgeTheory (R07.2, R07.4). Its R07.4.15
+  owns `𝔖{1}` and its conormal/Frobenius data; R07.4.16 owns the scalar maps.
+- Normalized algebraic Hochschild chains: DGAInfinity Layer 8. AI.7 identifies them with
+  the Bökstedt page and owns its spectral structures.
+- Arithmetic period rings, their topologies, Galois actions and fixed points:
+  PadicPeriodRings §§1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. The required pro-étale period sheaves and constant-coefficient
+  rational comparison are owned by AI.3.1; the integral comparisons are in AI.4–AI.6.
+- The further rational `p`-adic comparison theorems of proper smooth rigid spaces and the uniform
+  geometric torsion statements over a general base, which use the exports of AI.5 and AI.6:
+  CohomologyComparisons.
+
+## Exact supplier contracts
+
+### From Mathlib (pinned at `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`)
+
+- **Witt vectors and the tilt.** `WittVector` with its ring structure, `WittVector.teichmuller`
+  (the multiplicative Teichmüller lift `R →* 𝕎 R`, so `[ε]`, `[π^♭]` and `[ϖ^♭]` are its values),
+  `WittVector.frobenius` and, for a perfect ring of characteristic `p`, the automorphism
+  `WittVector.frobeniusEquiv`, which supplies `φ⁻¹` in `θ̃ = θ ∘ φ⁻¹`; `WittVector.map` (Witt
+  functoriality, used for `W(k₀) → A_inf` and for the residue map `A_inf → W(k)`),
+  `WittVector.map_teichmuller`, `WittVector.map_surjective` and
+  `WittVector.frobenius_eq_map_frobenius` (the generic residue-map API);
+  `WittVector.isAdicCompleteIdealSpanP` (p-adic completeness of `W` of a perfect ring);
+  `TruncatedWittVector` and truncation; `PreTilt O p`, the perfection of `O/p`, and
+  `PreTilt.untilt`, the multiplicative map `x ↦ x^♯`.
+- **Fontaine's map.** `WittVector.fontaineTheta : 𝕎(PreTilt O p) →+* O` for `O` p-adically complete
+  with `p` not a unit, with `WittVector.fontaineTheta_teichmuller` (`θ([x]) = x^♯`) and
+  `WittVector.surjective_fontaineTheta`, which assumes that Frobenius is surjective on `O/p`. That `ker θ` is
+  principal is not in Mathlib; it is a clause of Tau Ceti's `TauCeti.Perfectoid.IsIntegralPerfectoid`
+  (below). That perfectoid pairs satisfy it, with a nonzerodivisor generator, is PerfectoidSpaces,
+  P1.18 and P1.25, and the cyclotomic generator for `O_C` is Layer AI.0.
+- **Rational periods.** `BDeRhamPlus` (the completion of `A_inf[1/p]` along `ker θ`) and `BDeRham`
+  (the localization at the images of generators). The discrete valuation, the topology and the
+  Galois action are PadicPeriodRings, §§3.1–3.3, 5.1–5.6.
+- **Isocrystals.** `WittVector.Isocrystal` and `WittVector.FractionRing.frobeniusRingHom`; Mathlib's
+  classification is of rank-one isocrystals only, and the analytic classification is Layer AI.2.
+- **Power series.** `PowerSeries` with `PowerSeries.coeff`, `PowerSeries.constantCoeff`,
+  `PowerSeries.map` (coefficientwise maps), `PowerSeries.substAlgHom` with
+  `PowerSeries.HasSubst.X_pow`, `PowerSeries.substAlgHom_X`, `PowerSeries.coeff_subst_X_pow` and
+  `PowerSeries.constantCoeff_subst_X_pow` (the substitution `u ↦ u^p` and its coefficient formula),
+  and `PowerSeries.expand`.
+- **Commutative and homological algebra.** `ModuleCat` with `ModuleCat.of`, `ModuleCat.ofHom` and
+  `ModuleCat.Hom.hom`; `CochainComplex` (indexed by `ℤ` here) with `CochainComplex.of`,
+  `CochainComplex.ofHom`, `HomologicalComplex.d_comp_d` and `HomologicalComplex.homology`;
+  `DerivedCategory` and its localization functor `DerivedCategory.Q` (the ordinary derived
+  category; the enhancement, derived tensor products and completions are EnhancedDerivedSheaves);
+  `continuousCohomology` (continuous cohomology with topological coefficients, compared with
+  integer-indexed complexes in Layer AI.1); `TensorProduct`, `LocalizedModule`, `AdicCompletion`
+  with `AdicCompletion.evalₐ`, `AdicCompletion.evalₐ_of`, `AdicCompletion.liftRingHom`,
+  `AdicCompletion.isAdicComplete` and `IsAdicComplete.liftRingHom` (classical completion, used
+  for chart rings; derived completion is DerivedModuleAlgebra, §§1.1–1.9); `MvPolynomial` with
+  `MvPolynomial.pderiv`; `Ideal.Quotient.mk`; `KaehlerDifferential`; `DividedPowers` and
+  `DividedPowerAlgebra` (divided power envelopes are DerivedDeRhamCohomology, §§PD.6–PD.7);
+  `comonadicExtendScalars` (faithfully flat module descent),
+  `Module.FaithfullyFlat.zero_iff_lTensor_zero` and
+  `Module.FaithfullyFlat.lTensor_bijective_iff_bijective`; `Module.equiv_free_prod_directSum` and
+  `Module.equiv_directSum_of_isTorsion` (finitely generated modules over a principal ideal domain,
+  applied to `ℤ_p` and `O_K`); `ValuationRing` (no rank-one or elementary-divisor theory; general cyclic decomposition is
+  in §AI.1.3 and the `A_inf` applications are in Layer AI.2); `Finsupp`, `Finset.max'` and its dual `Finset.min'`; `WeierstrassCurve.j`; `ExteriorAlgebra`; `Module.Invertible`.
+
+### From Tau Ceti (pinned at `2fd255d997f47c0b5d834ee416c7015d55444ce5`)
+
+- **Witt completeness.** `WittVector.isAdicComplete_span_p_teichmuller` and
+  `Valuation.Integers.isAdicComplete_span_p_teichmuller`, in
+  `TauCeti.RingTheory.WittVector.Complete`, give `(p, [ϖ])`-adic completeness for a perfect
+  characteristic-`p` ring complete at `ϖ`, and for the integers of a complete perfect
+  nonarchimedean field with `‖ϖ‖ < 1`, respectively. For `O_C^♭`, the nonzero elements
+  `ε − 1`, `ξ mod p` and a chosen `ϖ^♭` give cofinal valuation-ideal powers. Witt reduction
+  modulo `p` therefore identifies the `(p, μ)`-, `(p, ξ)`- and `(p, [ϖ^♭])`-adic
+  completeness inputs.
+- **Huber structure.** `WittVector.span_p_teichmuller_eq_top_iff` is in the same completeness
+  module. `TauCeti.Huber.WittVector.isHuberRing_adicTopology_span_p_teichmuller` and
+  `TauCeti.Huber.WittVector.isTateRing_adicTopology_span_p_teichmuller_iff`, in
+  `TauCeti.RingTheory.Huber.WittVector`, supply the Huber structure and the criterion that
+  this ring is Tate exactly when `ϖ` is a unit.
+- **Frobenius and analytic opens.** `WittVector.frobenius_teichmuller` and
+  `WittVector.frobeniusEquiv_symm_teichmuller` are in
+  `TauCeti.RingTheory.WittVector.Frobenius`. `TauCeti.FarguesFontaine.spaY` and
+  `TauCeti.FarguesFontaine.frobeniusHomeomorph` are in
+  `TauCeti.AlgebraicGeometry.AdicSpace.FarguesFontaine.Y`;
+  `TauCeti.FarguesFontaine.windowU` and `TauCeti.FarguesFontaine.windowV` are in the
+  corresponding `Window` module, and `TauCeti.FarguesFontaine.spaX` is in `Quotient`.
+  These are the opens, Frobenius action, windows and quotient of AdicSpaces Layer 6.
+- **Fitting ideals.** Use `TauCeti.fittingIdeal R M 0`,
+  `TauCeti.fittingIdeal_eq_minorsIdeal_ker` and `TauCeti.fittingIdeal_quotient_zero` from
+  `TauCeti.RingTheory.FittingIdeal.Basic`, and `TauCeti.fittingIdeal_baseChange` from
+  `TauCeti.RingTheory.FittingIdeal.BaseChange`. They apply to finite modules over a
+  commutative ring, using a finite free surjection, and commute with arbitrary base change.
+  §AI.1.3 adds diagonal presentations over valuation rings and §AI.6.7 adds normalized
+  valuation length; neither defines another Fitting ideal.
+- **Integral perfectoid rings.** `TauCeti.Perfectoid.IsIntegralPerfectoid p A`, in
+  `TauCeti.RingTheory.Perfectoid.Integral`, is the predicate of BMS1 Definition 3.5: some `π`
+  with `π^p ∣ p` makes `A` `π`-adically complete and separated, Frobenius is surjective on
+  `A/p`, and the kernel of Mathlib's `WittVector.fontaineTheta` is principal. The same module
+  proves `IsIntegralPerfectoid.isAdicComplete_span_natCast` (`A` is `p`-adically complete),
+  `IsIntegralPerfectoid.isPrincipal_ker_fontaineTheta` and `IsIntegralPerfectoid.of_perfectRing`
+  (a perfect ring of characteristic `p` is integral perfectoid, with `π = 0`).
+  `TauCeti.Perfectoid.isPerfectoidTateRing_of_isAlgClosed`, in
+  `TauCeti.RingTheory.Perfectoid.IsAlgClosed`, makes a complete algebraically closed
+  nonarchimedean field with `‖p‖ < 1`, such as `C`, a perfectoid Tate ring. The class is a
+  predicate only: that the integral rings of perfectoid pairs, `O_C` among them, satisfy it is
+  PerfectoidSpaces P1.25, the nonzerodivisor generator of `ker θ` is P1.18, and the cyclotomic
+  generator `ξ` is Layer AI.0.
+
+### From roadmaps on main
+
+- **AdicSpaces**, Layer 6, §§6.1–6.4: `A_inf = W(O_F)` as a complete Huber ring with pair of
+  definition `(A_inf, (p, [ϖ]))`; the open `𝒴 = D(p) ∩ D([ϖ])`, its Frobenius action and
+  power comparison; the analytic locus `D(p) ∪ D([ϖ])`; the windows `U_n`, `V_n`; the
+  interval rings `B^I` for closed `I ⊂ (0, ∞)`, strongly noetherian and sheafy; and the
+  quotient `𝒳 = 𝒴/φ^ℤ` with its window charts. AI.2.3 adds the boundary neighbourhoods of
+  `Y^an` at radius `0` and `∞`.
+- **SchemeAndStackFoundations**, §0.9 (`noetherian_approximation`,
+  `finite_presentation_limits`), §1.1 (`qcoh_fpqc_descent`), §2.18
+  (`torIndependent_baseChange`) and §§2.20, 3.3 (`cm_serre_duality`,
+  `curve_serre_duality_ext_hom`): noetherian approximation and spreading out, effective
+  fpqc descent of quasi-coherent modules, Tor-independent base change for quasi-coherent
+  complexes, and Serre duality for coherent sheaves on proper Cohen–Macaulay curves.
+- **AdicSpacesPartII**, §§R0.1b, R0.9, R0.17: noetherian completion, polynomial generation
+  of maximal ideals of Tate algebras, algebraic models of affinoid étale maps and étale
+  toric charts on smooth affinoids. Formal schemes and coherent geometry are the separate
+  AdicSpacesPartIII contracts below.
+
+### From other roadmaps
+
+These are mathematical contracts on the supplier's carriers. They do not assert that an
+unimplemented carrier is already available for a Lean declaration.
+
+- **DerivedModuleAlgebra**, §0.K.1: the homological Koszul complex of a finite sequence,
+  its signed tensor formula, functorial maps, multiplication null-homotopies and the
+  resolution of a weakly regular sequence with `H₀ = R/(x₁, …, x_r)`. AI.1.7 builds
+  cochain Koszul complexes of commuting endomorphisms and compares multiplication
+  operators with the ordered cochain dual of this supplied complex.
+  Sections 0.4, 0.6, 0.8–0.13 supply the full cotangent complex, its universal property,
+  transitivity, derived base change, localization and regular-quotient models.
+  Sections 1.T.1 and 1.1–1.9 supply module derived limits, ideal completeness, the
+  completion reflector, Koszul completion towers, regular-quotient comparisons, complete
+  flatness and complete faithfully flat module descent. Section 1.3's derived Nakayama
+  criterion and DerivedDeRhamCohomology §1.13's perfect-system effectivity control
+  perfectness after complete reduction.
+- **AdicEtaleGeometry**, A1: the corrected pro-étale site of a locally noetherian analytic
+  adic space, finite-étale towers with the corrected covering condition, analytic étale
+  sites, their structure sheaves and the projection to the analytic étale site. AI.3.1
+  composes that projection with the specialization to the étale site of a formal model.
+- **AdicSpacesPartIII**, F0.1–F0.8: formal spectra, formal schemes, coherent formal
+  modules, Grothendieck existence and formal GAGA. Sections R2.1–R2.7 and R2.9 supply
+  algebras topologically of finite presentation, admissible formal schemes, Raynaud and
+  Berthelot generic fibres, specialization, étale-site comparisons, admissible blow-ups,
+  flattening, saturated finite submodules and the Raynaud–Gruson projective-module input.
+  Sections R3.1–R3.2, R3.5 and R3.7 supply associated coherent sheaves, affinoid acyclicity,
+  Kiehl gluing and proper coherent GAGA.
+- **PerfectoidSpaces**, P0.2 and P0.5–P0.15: the basic almost setup of a nondiscrete
+  valuation ring, almost modules, algebras and their operations. P1.17–P1.18 supply
+  Fontaine's map for a perfectoid pair and its primitive nonzerodivisor kernel;
+  P1.24 supplies the properties of integral perfectoid rings beyond Tau Ceti's predicate
+  (bijectivity of Frobenius `R/π → R/π^p`, compatible `p`-power roots of a unit multiple of
+  `π`) and P1.25 the integral/Tate dictionary. P2 supplies
+  affinoid perfectoid spaces; P3 supplies almost purity; P6 supplies the affinoid
+  pro-étale perfectoid interpretation of the perfectoid objects of the rigid pro-étale
+  site. P7.16 supplies the general-base affinoid-perfectoid basis
+  (`ProEtaleSite.affinoidPerfectoid_basis`) and the root-torus site object
+  (`ProEtaleSite.proEtale_rootTorus_exists`), on AdicEtaleGeometry A1’s site.
+- **EnhancedDerivedSheaves**, §§0.1–0.3 and E1.3–E1.4: enhanced derived categories of
+  ringed sites, derived tensor and direct image, and the comparison with Mathlib's
+  derived category. In particular §0.2's `ClassicalDerived.replacements` supplies
+  functorial K-injective replacements and K-flat replacements with flat terms. Tensoring
+  the injection `I → O` with each flat term makes it `I`-torsion-free for an invertible
+  ideal; this is the input for AI.1.2, without another replacement construction here.
+  E2 supplies replete-topos derived limits and unbounded hypercover descent. E4.1–E4.5
+  supply derived complete sheaves, their colimits, completed tensor, coefficient-system
+  reconstruction and equivalences detected modulo the ideal. E4.3 supplies
+  `derivedComplete_iff_cohomology` and `derivedCompleteModules_weakSerre`, so completeness
+  is detected in every integer cohomological degree and preserved by kernels and
+  cokernels of maps of complete modules. E5:abstract supplies operadic algebras;
+  E5:presentability.2 supplies `spectra` and the
+  stable symmetric monoidal structure; E5:spectra-comparison supplies `eilenbergMacLane`
+  and `moduleSpectra_equiv_derived`; its `symmetricSpectra_equiv_spectra` transports the
+  concrete spectral constructions, their coherent action diagrams, products and `HR` objects
+  to this abstract stabilization.
+- **BordismFormalGroups**, §F6.5:
+  for every finite group `G`, Borel actions, homotopy orbits and fixed points, the norm and
+  its Tate cofibre, restriction and induction, and the coherent lax symmetric monoidal
+  Tate functor with `can` and module products. AI.7 uses its `G=C_p` specialization,
+  transported through EnhancedDerivedSheaves E5:spectra-comparison, and owns the circle
+  extension and Tate-orbit comparison.
+- **TangentialBordism**, §B4, items 2 and 7:
+  the actual mod-p Eilenberg–Mac Lane homology Hopf algebra, polynomial on `ξ_i` (`i≥1`)
+  at `p=2`, and polynomial on `ξ_i` (`i≥1`) tensor exterior on `τ_i` (`i≥0`) at odd `p`,
+  with its dual Steenrod coaction, coproduct and conjugation. Use its Milnor generators
+  and conjugates after the same concrete-to-abstract spectral comparison; AI.7 owns
+  their Dyer–Lashof values, suspension compatibility and Bökstedt differentials.
+- **ArithmeticGaloisDuality**, §D7.3, *Continuous cochains in the derived category*:
+  continuous cochains and their derived-category realization on its stated compact and
+  cofinite coefficient domain. AI.1.7 owns the comparison with Mathlib's continuous
+  cochains for inverse systems of arbitrary discrete continuous modules killed by `p^n`.
+- **DerivedDeRhamCohomology**, §§1.14–1.22: filtered derived categories, filtered and
+  completed tensor products, filtered completion and the Beilinson t-structure with its
+  heart identified with complexes. Sections PD.1–PD.2 and PD.4–PD.7 supply divided
+  powers, base-compatible PD envelopes and `A_cris` for a `p`-adically complete ring.
+  On `O_C`, PD.7 identifies that envelope with PadicPeriodRings §§4.1–4.3's principal envelope.
+  Layer 2 supplies ordinary and derived de Rham complexes. Sections 5.1–5.5 supply the
+  quasisyntomic sites, quasiregular semiperfectoid objects, elementary covers, refinement
+  and symmetric monoidal sheaf unfolding; §5.23 supplies proper smooth de Rham
+  perfectness. These are the site and finiteness inputs of AI.7.
+- **CrystallineCohomology**, CR.1–CR.3: crystalline sites and cohomology, differentials
+  of a smooth envelope, the embedding computation and its independence, enhanced
+  crystalline direct image and global sections, derived crystalline base change and
+  proper smooth perfectness; CR.3:Frobenius-isogeny’s *p-power control for purely
+  inseparable pullback* supplies the smooth relative-Frobenius bound without properness.
+  Its *Rational crystalline Frobenius isogeny* additionally assumes properness.
+  CR.4, *Witt localization and étale descent*, supplies the coefficient theorem
+  that for any étale map `A→B` of commutative rings and `r≥1`, `W_r(A)→W_r(B)` is étale
+  and `W_r(A′)⊗_{W_r(A)}W_r(B)≅W_r(B⊗_A A′)` for arbitrary `A→A′` (BMS1, Theorem 10.4).
+  *Étale base change of Witt vectors* (§AI.0.3) restates this supplied theorem.
+  Section CR.4.4, *Finite Witt base change for integral perfectoid rings*, supplies the
+  regular generators of `ker θ_r` and `ker θ̃_r`, their behaviour under perfectoid maps,
+  both derived finite-Witt base-change equivalences (restriction and Frobenius), and
+  `Ann(V^j(1))=ker F^j`, `V^j(1)W_r(S)=V^jW_{r−j}(S)`. *Finite Witt kernel generators* (§AI.0.2) and
+  *Tor independence for finite Witt vectors* (§AI.0.3) transport these generic kernel,
+  regularity and base-change statements; AI.0 owns
+  the explicit cyclotomic generators, `q_(r,j)` formulas, coherence and almost ideals.
+  CR.4 also supplies relative Frobenius–Verschiebung procomplexes, relative Witt
+  forms over perfectoid bases, continuous relative de Rham–Witt, Laurent Witt weights,
+  finite and infinite crystalline comparisons, Nygaard/conjugate/Hodge/lift filtrations,
+  strict Dieudonné complexes as décalage fixed points, the saturated de Rham–Witt
+  complex and Bockstein reduction of principal `p`-décalage. CR.5:log-algebra supplies
+  prelog rings, integral morphisms, Kato's chart criterion and log regularity. CR.5
+  supplies fine and quasi-coherent log PD envelopes, PD-smooth log thickenings, the log
+  PD Poincaré lemma, log de Rham complexes, Cartier type and the semistable chart
+  differential formula. CR.6 supplies standard log Witt bases and Hyodo–Kato theory.
+- **ClassicalAdicEtaleCohomology**, §1.3: étale–pro-étale comparison, continuous
+  cohomology on profinite `G`-sets, Cartan–Leray descent with its coefficient-topology
+  hypothesis, and étale acyclicity of vector bundles on strongly sheafy affinoids.
+  Section 4.7 supplies, as the algebraization step of its Bloch–Kato–Hyodo construction,
+  local algebraization of semistable formal charts on its finite discretely valued base
+  domain. AI.6.1 states the extension needed over `O_C`.
+- **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.2 (in particular §R07.2.18,
+  *Frobenius-fixed Witt vectors are the p-adic integers*) and R07.4: Dieudonné theory,
+  the Breuil–Kisin rings `𝔖`, `O_ℰ`, `𝔖^ur`, `O` and `S`, finite-height modules,
+  Fontaine's equivalence for étale Frobenius modules over a Cohen ring, the torsion
+  structure theorem, finite-height lattices and Kisin's functor. The relevant named
+  targets are §§R07.4.1, R07.4.4, R07.4.12, R07.4.13, R07.4.15 and R07.4.16.
+  R07.4.15 supplies the rank-one twist `𝔖{1}`, its conormal inverse system and
+  Frobenius; R07.4.16's `kisinPeriodScalarMaps` supplies both embeddings `ι₀`, `ι₁`,
+  residues `ε₀`, `ε₁` and their Eisenstein-kernel identities. AI.7 transports
+  them and proves the cohomological specialization and twist comparisons.
+- **DGAInfinity**, Layer 8: normalized Hochschild chains of strictly unital DG algebras
+  with their bar differential and normalization comparison. AI.7 transports the
+  cohomological grading to the homological/internal grading of the Bökstedt page.
+- **PadicPeriodRings**, §§1.1–1.9, 3.1–3.3: the finite-`ℚ_p` completion, period DVR, Fontaine map,
+  uniformizer, topologies, continuous actions and Tate–Sen calculations. Section 2's
+  `PadicFieldCompletion`, `tateSen_H0` and `tateSen_character` apply to every complete
+  discretely valued characteristic-zero `K` with perfect residue field of characteristic
+  `p`, with `C` the completed algebraic closure. They give `C^{G_K} = K` and
+  `C(η)^{G_K} = 0` for continuous `η : G_K → ℤ_p^×` with infinite inertia image;
+  intersecting with `O_C` gives `(O_C)^{G_K} = O_K`. Such characters have finite or
+  virtually `ℤ_p` image, as required there. Sections 4.1–4.3 supply the canonical `A_cris` envelope and its principal presentation
+  for general `C`. Sections 5.1–5.6, 6.1–6.3 and 7.1–7.4 supply the general-base period rings,
+  `A_cris → B_dR⁺`, `B_st`, invariant functors and regularity; §3.1 constructs the
+  embedding of `K` and §7.1 proves it fixed. Section 3.1 identifies Mathlib's
+  `BDeRhamPlus` and `BDeRham` carriers.
+  For arbitrary `C` in (C), AI.0:period-comparison proves the corresponding completion
+  statements; arithmetic fixed-field assertions use `C = K̄^∧`.
+- **PerfectoidQuotients**, §0.2 supplies `finiteFontaineTheta`, its level-one, restriction,
+  Frobenius and Teichmüller identities, `frobenius_surjectivity_equivalences` and
+  `theta_map_preserves_generator`; §0.0 supplies `fontaine_tor_independence`.
+  Section 0.3 (`perfectoid_cotangent_mod_p_vanishes`,
+  `perfectoid_absolute_cotangent`): relative completed cotangent vanishing for maps of
+  integral perfectoid rings and the absolute cotangent/conormal-line comparison.
+  Section 0.5 supplies perfectoid completion of `p`-integral closures on its stated
+  torsion and completeness domain. Sections 1.3–1.4 supply `bhattRootExtension`, its
+  compatible roots, saturation and almost faithful flatness over a perfectoid field.
 
 ## References
 

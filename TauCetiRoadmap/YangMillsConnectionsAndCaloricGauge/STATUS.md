@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"YangMillsConnectionsAndCaloricGauge","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"transgression and Cartan forms (1.4); comparison of smooth gauge identities with principal connections on X × G (1.3)","state":"partial"},{"id":"Layer 2","remaining":"the classes G^{k,p}, smooth approximation, products and inverses, Maurer–Cartan continuity, annulus homotopy class (2.1–2.5)","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","remaining":"Ḣ¹ identification, the spaces Ẇ^{σ,p}, homogeneous product bounds (8.1); covariant Laplacian inverse (8.2); linear covariant heat bounds (8.3)","state":"partial"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"}],"readme_sha":"913df0a3a68eb3899d788c286a24d6709b8714ee3e5e2dab6753c10c4636c12a","roadmap":"YangMillsConnectionsAndCaloricGauge","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: YangMillsConnectionsAndCaloricGauge
+
+This file documents the status of the YangMillsConnectionsAndCaloricGauge roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done except for two pieces: §1.4's transgression and Cartan forms, and §1.3's identification with principal connections. Layers 2 and 8 have their first pieces: the component statement for weakly differentiable `G`-valued maps, and the homogeneous Besov realisation with frequency envelopes. Layers 3–7, 9 and 10 have not begun.
+
+### Named results
+
+- **The pointwise Bogomol'nyi inequality** — for a `𝔤`-valued 2-form on an oriented four-dimensional space, `|⋆⟨F ∧ F⟩| ≤ |F|²`, with equality exactly when `F` is self-dual or anti-self-dual ([`abs_vectorFormInner_vectorFormHodgeStar_le`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HodgeStar/VectorValued.html#Orientation.abs_vectorFormInner_vectorFormHodgeStar_le), [`abs_vectorFormInner_vectorFormHodgeStar_eq_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HodgeStar/VectorValued.html#Orientation.abs_vectorFormInner_vectorFormHodgeStar_eq_iff)). Layer 6's Bogomol'nyi bound will be built on it.
+- **The cubic bound for self-dual forms** — for a self-dual `𝔤`-valued 2-form `ω` on `ℝ⁴`, the Weitzenböck curvature term satisfies `|⟨ω, 𝔉_ω(ω)⟩| ≤ (2√6/3) γ₀ |ω|³` ([`abs_vectorFormInner_weitzenbockCurvatureTerm_le`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/YangMills/WeitzenbockCurvatureTerm.html#TauCeti.CompactMatrixStructureGroup.abs_vectorFormInner_weitzenbockCurvatureTerm_le)). Layer 7's energy gap needs this input.
+- **The structure constant through simple ideals** — for an `ad`-invariant inner product, `γ₀` equals the largest bracket norm of a simple ideal of the derived algebra ([`lieBracketNorm_toQuadraticMap_eq_iSup`](https://taucetiproject.org/docs/TauCeti/Algebra/Lie/InvariantForm/BracketNorm.html#LinearMap.BilinForm.lieBracketNorm_toQuadraticMap_eq_iSup)), because invariance forces distinct simple ideals to be orthogonal.
+- **The derivative of the nearest-point retraction** — on a tubular neighbourhood of `G` the nearest-point map is smooth, and at `g ∈ G` its derivative is the orthogonal projection onto the tangent space `g𝔤` ([`fderiv_matrixNearestPoint`](https://taucetiproject.org/docs/TauCeti/Geometry/Lie/Subgroup/Unitary/NearestPoint.html#ClosedSubgroup.fderiv_matrixNearestPoint)). For `U(n)` the map is the unitary polar factor.
+- **Gauge covariance of curvature** — for smooth data, `F[O·A] = Ad(O)F[A]` ([`connectionCurvature_gaugeAction`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/YangMills/GaugeIdentities.html#TauCeti.connectionCurvature_gaugeAction)). It comes with the Bianchi and Ricci identities and the Maurer–Cartan product and inverse rules.
+
+### Notable definitions and infrastructure
+
+- **Compact matrix structure group** — [`CompactMatrixStructureGroup`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/YangMills/StructureGroup/Basic.html#TauCeti.CompactMatrixStructureGroup) is a closed, possibly disconnected subgroup of `U(n)` with an `Ad`-invariant inner product on its Lie algebra. The Lie algebra now carries an inner-product-space structure, and `G` is a Lie group. It is closed under restriction, block products and reindexing, so every later statement can be made over it.
+- **The tangent space `g𝔤`** — [`matrixTangentSpace`](https://taucetiproject.org/docs/TauCeti/Geometry/Lie/Subgroup/Unitary/TangentSpace.html#ClosedSubgroup.matrixTangentSpace) is shown to be the tangent cone of `G` at `g` and to equal `𝔤g`. This is what the retraction's derivative and the `𝔤`-valuedness of Maurer–Cartan forms rest on.
+- **Low-frequency-vanishing distributions** — [`vanishingAtLowFrequencies`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/TemperedDistribution/VanishingAtLowFrequencies.html#TemperedDistribution.vanishingAtLowFrequencies), the space `𝒮'_h`, gives each critical-range homogeneous Besov class a unique representative ([`existsUnique_mem_vanishingAtLowFrequencies`](https://taucetiproject.org/docs/TauCeti/Analysis/FunctionalSpaces/BesovSpace/Homogeneous/Realization.html#TemperedDistribution.MemHomogeneousBesov.existsUnique_mem_vanishingAtLowFrequencies)). This is the realisation on which Layer 8's homogeneous spaces are to be defined.
+
+### Roadmap coverage
+
+Layer 1 is partial. §§1.1, 1.2, 1.5 and 1.6 are done, and so are their Checks for `U(1)`, `U(n)`, `{±1}` and the shear. In §1.3 every identity is proved for smooth data, but the comparison with SmoothBundlesConnections' principal connections is missing. §1.4 is untouched. Layer 2 is partial: only §2.1's component statement has landed, for maps with a weak derivative on a connected open set. The classes `G^{k,p}`, approximation, products, Maurer–Cartan continuity and the annulus homotopy class remain. Layer 8 is partial. Within §8.1 there are the Besov realisation in `𝒮'_h`, the heat-block decay for homogeneous Littlewood–Paley blocks, admissible frequency envelopes (in `Ḃ^s_{p,2}`) and Oh–Tataru's Lemma 3.5. The identification of `Ḣ¹`, the spaces `Ẇ^{σ,p}`, the homogeneous product bounds, and §§8.2–8.3 remain. Layers 3–7, 9 and 10 are untouched.
+
+## The frontier
+
+- **Transgression and Cartan forms (§1.4)** — the Euclidean form `T_f(A)` of the Chern–Simons transgression, `f(F ∧ … ∧ F) = d T_f(A)`, and the closed bi-invariant form `ω_f` on `G`, with the `SU(2)` value `∫_{S³} Φ*ω_f = −8π²`. This needs CharacteristicClasses C4 item 1 and C5a.3.
+- **Principal-connection comparison (§1.3)** — identify a smooth `𝔤`-valued 1-form with a principal connection on `X × G`, whose curvature and gauge action match `F[A]` and `O·A`. This needs SmoothBundlesConnections B3.1, B4.1 and B4.2.
+- **The critical class `G^{k,p}` (§2.1)** — define it via the vector-valued `W^{k,p}` (gap `vector-valued-wkp`), with `|O| = √N` and locality. The component result already proved then applies directly.
+- **Smooth approximation in `G^{k,d/k}` (§2.2)** — inhomogeneous mollification followed by the nearest-point retraction, which is now available. Products, inverses and Maurer–Cartan continuity (§§2.3–2.4) follow on from it.
+- **Homogeneous spaces on `ℝ⁴` (§8.1)** — `Ḣ¹` as `{u ∈ L⁴ : ∇u ∈ L²}` and as the realised `Ḃ¹_{2,2}`, the spaces `Ẇ^{σ,p}`, and the homogeneous paraproduct bounds.

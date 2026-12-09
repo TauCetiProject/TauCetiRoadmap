@@ -1,0 +1,14 @@
+# Progress log: StableHomotopyKTheoryPartII
+
+An append-only record of what landed on the StableHomotopyKTheoryPartII roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"d296036684ffa44396beb19b4c6da78c27322dc1","prs":[53533],"roadmap":"StableHomotopyKTheoryPartII","to_sha":"2b41f506460301a641a6ce8dd3942d3624351092"}-->
+## StableHomotopyKTheoryPartII: 2026-12-05 to 2026-12-05 (`d296036` to `2b41f50`)
+
+The first piece of the bounded-below Segal argument is in: a cofiltered system of finite sets whose limit is finite is pro-constant, meaning the comparison from the constant pro-set on the limit is an isomorphism ([isIso_lift_mapCone_of_finite](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Pro/FiniteSystem.html#TauCeti.Pro.isIso_lift_mapCone_of_finite)). This is Nikolaus–Scholze's Lemma III.1.8, the roadmap's §3.1, proved for arbitrary cofiltered diagrams rather than only ℕ-indexed towers, with no surjectivity assumed on the transition maps. The same statement holds for finite groups, finite commutative groups and finite abelian groups ([the group version](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Pro/FiniteSystem.html#TauCeti.Pro.isIso_lift_mapCone_of_finite_grpCat)) (TauCeti#53533).
+
+Two ingredients carry it. One is an explicit test for when the map from a constant pro-object to a cofiltered diagram is an isomorphism ([the pro-isomorphism criterion](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Pro/Hom.html#TauCeti.Pro.isIso_lift_mapCone_iff)): some leg of the cone must have a retraction that inverts the legs up to transition maps. Functors preserve this test and fully faithful ones reflect it. The other is two facts about finite systems: if there are only finitely many sections, then projecting them to every late enough stage is injective ([eventual injectivity](https://taucetiproject.org/docs/TauCeti/CategoryTheory/CofilteredSystem.html#CategoryTheory.Functor.eventually_injective_eval_section)), and the eventual range at each stage is exactly the image of the sections. Two of the roadmap's checks are now formal examples. One is the non-surjective tower {a,b} ← {a} ← ⋯. The other is the tower of bit strings with deletion maps: its limit is all infinite bit sequences, and [no projection from it is injective](https://taucetiproject.org/docs/TauCeti/Examples/CategoryTheory/CofilteredSystem.html#TauCeti.FiniteTowerExamples.not_injective_eval_section_deletionTower). That example shows the finiteness hypothesis on the limit is necessary.
+
+None of the declarations states §3.1's remark that a direct sum of copies of one such comparison stays pro-constant with a single index. Nothing spectral has landed yet: no truncated Tate functors, no Singer construction, and no Segal theorem in any case.

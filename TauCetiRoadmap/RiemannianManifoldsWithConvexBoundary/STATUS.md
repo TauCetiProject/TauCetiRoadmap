@@ -1,0 +1,43 @@
+<!--tauceti-status:v1 {"roadmap":"RiemannianManifoldsWithConvexBoundary","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4","ts":"2026-12-06T04:36:03Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"openness and stability of strict convexity for a smooth family of metrics (last item of 2.3)","state":"partial"},{"id":"Layer 3","remaining":"independence of the defining function (3.1); collar extension and double, extension of metrics, realisation theorem (3.3–3.5)","state":"partial"},{"id":"Layer 4","remaining":"second-order contact and tangent geodesics (4.2); normal exponential, boundary normal coordinates, convexity functions, enlargements (4.3–4.6)","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"exit times, non-trapping and scattering for the examples; small geodesic balls (6.4)","state":"partial"}],"readme_sha":"34ea06523dfc9aaa54332673cc956b37f0f6e3133ee63fce4d5c471daaf26284","roadmap":"RiemannianManifoldsWithConvexBoundary","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4"}-->
+# Status: RiemannianManifoldsWithConvexBoundary
+
+This file documents the status of the RiemannianManifoldsWithConvexBoundary roadmap up until `c84fe6f` (2026-12-06T04:36:03Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1, the boundary as a Riemannian hypersurface, is done. Layer 2, convexity, is done except for smooth families of metrics. Regular domains (Layer 3) and their geodesics (Layer 4) are partly in place, but the realisation theorem has not begun. Neither has anything about the exit time or the scattering relation (Layer 5). The examples of Layer 6 have their curvature computed but none of their exit-time behaviour.
+
+### Named results
+
+- **The Hessian characterisation of strict convexity**: for any boundary defining function `ρ` near `q`, the boundary is strictly convex at `q` exactly when `Hess ρ` is negative definite on `T_q∂M` ([`isStrictlyConvexAt_iff_forall_hessian_neg`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Boundary/Convexity/Hessian.html#TauCeti.IsBoundaryDefiningFunctionOn.isStrictlyConvexAt_iff_forall_hessian_neg)). The same holds for convexity and strict concavity, so none depends on the choice of `ρ`.
+- **Uniform convexity of a compact boundary**: a compact strictly convex boundary has `II ≥ c h` for some `c > 0` ([`exists_pos_mul_boundaryInducedForm_le_boundarySecondFundamentalForm`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Boundary/Convexity/Uniform.html#TauCeti.IsStrictlyConvexBoundary.exists_pos_mul_boundaryInducedForm_le_boundarySecondFundamentalForm)). In general, the strictly convex points form [an open set](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Boundary/Convexity/Open.html#TauCeti.isOpen_setOf_isStrictlyConvexAt). Compactness is needed: the hyperbola branch is strictly convex with [no uniform bound](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/RegularDomain/Examples/Hyperbola.html#TauCeti.not_exists_pos_mul_le_boundarySecondFundamentalForm_graphEpigraph_sqrt_one_add_sq).
+- **Convexity of a sublevel domain**: for a regular value `a`, the boundary of `{f ≤ a}` has `II = Hess f/|df|`. It is therefore strictly convex exactly where the level set is strictly concave from the superlevel sets ([`isStrictlyConvexAt_scalarRegularSublevel_iff`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/RegularDomain/ConcaveLevelSet.html#TauCeti.isStrictlyConvexAt_scalarRegularSublevel_iff)), Stefanov–Uhlmann–Vasy's form of convexity.
+- **Geodesics of a regular domain**: a curve in a regular sublevel is a geodesic exactly when its image is an ambient geodesic ([`isGeodesicCurveOn_subtypeVal_comp_scalarRegularSublevel_iff`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/RegularDomain/Geodesic/Basic.html#TauCeti.isGeodesicCurveOn_subtypeVal_comp_scalarRegularSublevel_iff)). Geodesics exist from a boundary point in every inward direction, and [no geodesic leaves in an outward direction](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/RegularDomain/Geodesic/Basic.html#TauCeti.not_isGeodesicCurveOnFrom_Ico_scalarRegularSublevel_of_isOutwardPointing).
+- **The conformal change laws**: for `ĝ = f g`, the second fundamental form, the Weingarten map, the principal curvatures and the [mean curvature](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Boundary/Conformal/Weingarten.html#Bundle.ContMDiffRiemannianMetric.boundaryMeanCurvature_rescale) all transform by `√f⁻¹(· − (2f)⁻¹ df(ν_in))`. So strict convexity for `ĝ` is [positive definiteness of a single explicit form](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Boundary/Convexity/Conformal.html#Bundle.ContMDiffRiemannianMetric.isStrictlyConvexAt_rescale_iff).
+
+### Notable definitions and infrastructure
+
+- [`IsStrictlyConvexAt`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Boundary/Convexity/Basic.html#TauCeti.IsStrictlyConvexAt) has companion predicates for convexity, strict concavity and convexity on sets. All are isometry-invariant and read off the principal curvatures; the geodesic and exit-time layers are phrased in them.
+- [`scalarRegularSublevelMetric`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/RegularDomain/Basic.html#TauCeti.scalarRegularSublevelMetric) makes `{f ≤ a}` a Riemannian manifold with boundary whose inclusion is a [local Riemannian isometry](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/RegularDomain/Basic.html#TauCeti.isLocalRiemannianIsometry_subtypeVal_scalarRegularSublevel). Ambient Hessians, gradients, distances and geodesics thereby work inside the domain.
+- [`IsBoundaryDefiningFunctionOn`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Boundary/DefiningFunction/Basic.html#TauCeti.IsBoundaryDefiningFunctionOn) has global existence, and any two defining functions differ by a positive factor. It connects the Hessian, sublevel and immersion descriptions of `II`.
+
+### Roadmap coverage
+
+Layer 1 is done. Layer 2 is done except for the last item of 2.3, openness and stability of strict convexity for a smooth family of metrics. Layer 3 is partial:
+- 3.2 and 3.6 are done. 3.6 covers `⟨B, ν_in⟩ = II`, the shape operator as the Weingarten map, and the Gauss equation.
+- 3.1 is done apart from independence of the defining function. It covers the metric, the local isometry, gradients, `II` and lengths.
+- The collar extension, the double, extension of metrics and the realisation theorem (3.3–3.5) are untouched.
+
+Layer 4 is partial. 4.1 is proved for regular sublevels, except its transfer through a realisation, which waits on 3.5. Sections 4.2–4.6 are untouched. Layer 5 is untouched. Layer 6 is partial. Every curvature statement in 6.1–6.3 and 6.5 has landed: balls, exteriors, half-spaces, the cylinder, spherical caps, hyperbolic balls, and the outer-boundary Herglotz test. The ball's geodesics are [its chords](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/RegularDomain/Examples/CentredBall/Geodesic.html#TauCeti.isGeodesicCurveOnFrom_closedBallSublevel_iff). Still missing are the exit times, non-trapping and scattering statements, and small geodesic balls (6.4).
+
+## The frontier
+
+- **Tangent geodesics leave a strictly convex boundary** (4.2): prove `(ρ ∘ γ)'' = −|dρ| II(u, u)` along tangent geodesics, then `not_exists_isGeodesicCurveOnFrom_of_isStrictlyConvexAt` and `mem_interior_of_isGeodesicCurveOn`. Its inputs are in place, and the ball's tangent chords are already shown to leave.
+- **Families of metrics** (2.3): prove that the strictly convex set in `P × ∂M` is open and that strict convexity of a compact boundary persists near `s₀`, for a `ContMDiffNondegenerateMetricFamily`. This closes Layer 2.
+- **Normal exponential, boundary normal coordinates and convexity functions** (4.3–4.6): the remaining geometric prerequisites for the exit time.
+- **The realisation theorem** (3.3–3.5): this needs GeometricTopology's collar extension and double and the half-space Seeley extension from ComplexKahlerGeometry. Independence of the defining function in 3.1 can be done first.
+- **Exit time and scattering relation** (Layer 5): this waits on 4.2–4.4. Once 5.5 exists, the non-trapping statements of Layer 6 follow: the hyperbolic identities `Hess u = u g` and `|du|² = u² − 1` are already proved.

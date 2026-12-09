@@ -1,16 +1,26 @@
 # Roadmap: prismatic cohomology, Part II — Nygaard filtration, absolute prisms and q-de Rham theory
 
-**Summary.** Construct canonical Breuil–Kisin twists and Nygaard filtrations, absolute cohomology through the Cartier–Witt stack, and multiplicative q-crystalline and q-de Rham models. The relative Nygaard object is the Frobenius pullback; orientation choices never enter its canonical definition.
+**Summary.** Prismatic cohomology attaches to a p-adic formal scheme X over `A/I`, for a prism `(A, I)`, a complex `Δ_{X/A}` with a Frobenius. A prism is a δ-ring A, so a ring with the Frobenius lift `φ(x) = x^p + pδ(x)`, together with an invertible ideal I satisfying conditions fixed in the first part of this series. This second part adds the Nygaard filtration with canonical Breuil–Kisin twists, an absolute theory over all prisms, and q-deformations of crystalline and de Rham cohomology. Throughout, p is a fixed prime and rings are commutative and unital, the zero ring included.
 
-## Scope and ownership
+The Nygaard filtration measures how divisible Frobenius is by the ideal. On a prism `(B, J)` its i-th step is the set of b with `φ(b) ∈ J^i`. On relative cohomology it lives on the Frobenius twist `φ_A^*Δ_{R/A}`, the base change of `Δ_{R/A}` along φ, not on `Δ_{R/A}`.
 
-The four roadmaps form the chain PrismaticCohomology (Layers 0–2) → PrismaticCohomologyPartII (Layers 3–5) → PrismaticCohomologyPartIII (Layers 6–7) → PrismaticCohomologyPartIV (Layer 8). Layer and section labels agree across the four parts. PerfectoidQuotients → AInfCohomology precede this chain; PadicHodgeTheory consumes it.
+The central theorem, due to Bhatt and Scholze, explains it. Let `(A, I)` be a bounded prism and R a p-completely smooth `A/I`-algebra. Then the relative Frobenius factors through the décalage `Lη_I Δ_{R/A}`, and the resulting map from the Frobenius twist is an isomorphism. On cohomology, `H^i` of the twist is `H^i(Δ_{R/A})` modulo I-torsion, tensored with `I^{⊗i}`. Under this isomorphism, the Nygaard filtration is the connective cover of the I-adic filtration for the Beilinson t-structure. For the crystalline prism `(W(k), (p))` the theorem is the Berthelot–Ogus isomorphism.
 
-This part consumes PrismaticCohomology Layers 0–2; PrismaticCohomologyPartIII and PrismaticCohomologyPartIV are downstream consumers. It owns canonical prism twists, the relative Nygaard filtration, the Cartier–Witt and absolute constructions, and the framed q-models. AInfCohomology supplies décalage and `AΩ`; ordinary monoidal derived and formal-stack foundations remain imports. The local enhancements and all-coordinate comparison maps are specified in Layers 3–5.
+A consequence is the de Rham comparison over every bounded prism. For a smooth p-adic formal scheme X over `A/I`, completed base change of `Δ_{X/A}` along φ and then to `A/I` gives the completed de Rham complex of X, as E∞-algebras. The first part proves it when `W(A/I)` is p-torsion-free. Alongside, every prism carries canonical Breuil–Kisin twists `A{n}` for all integers n, which reduce modulo I to the tensor powers of `I/I²`. `A{1}` has no canonical generator, even when I is principal.
 
-This roadmap owns the primitive AΩ/prismatic comparison (§5.23), the perfect-prism η-uniqueness theorem (§5.25), and absolute Nygaard, twist and divided-Frobenius data (§§3.9, 3.20, 4.25–4.31). These are the primitive inputs for CohomologyComparisons §1.7's agreement with its chosen crystalline, de Rham and étale specialization maps and §1.11's syntomic coefficients. On A_inf coefficients, §3.9 identifies the general prism twist with the line supplied by AInfCohomology §AI.0:integral.1.
+The absolute theory of Bhatt and Lurie gathers the relative complexes over all bounded prisms into one object on the Cartier–Witt stack WCart. Its points are certain generalized Cartier divisors on rings of Witt vectors. Quasi-coherent complexes on WCart are the same as prismatic crystals: compatible families of complete complexes over all bounded prisms. Its Hodge–Tate divisor is `Spf Zₚ × BG_m^♯`, the classifying stack of a divided-power variant of the multiplicative group. Sending a complex on it to its fibre at one point, with a Sen operator Θ, is fully faithful. Its image is the p-complete complexes on which `Θ^p − Θ` acts locally nilpotently on cohomology after derived reduction modulo p. For example, the twist `O{n}` with n ≠ 0 has cohomology Zₚ/n, in degree one only.
 
-Generalized Cartier divisors are supplied by SchemeAndStackFoundations §1.21; §4.2 records the imported interface for Cartier–Witt geometry.
+Taking global sections on WCart defines absolute prismatic cohomology. For algebras over `A/I`, with `(A, I)` a perfect prism, it recovers relative prismatic cohomology. For quasisyntomic schemes over Fₚ it is crystalline cohomology. For every animated ring R, the absolute prismatic cohomology of `R ⊗^L Fₚ` is the p-completed derived de Rham cohomology of R.
+
+The last part works over the q-de Rham prism `(Zₚ[[q−1]], ([p]_q))`, where `[p]_q = Σ_{i<p} q^i`. A q-PD pair `(D, I)` is a q-analogue of a divided-power thickening. For R p-completely smooth over `D/I`, q-crystalline cohomology reduces modulo q−1 to the crystalline cohomology of R over `D/(q−1)`. It is isomorphic, as an E∞-algebra and compatibly with Frobenius, to the prismatic cohomology over `(D, ([p]_q))` of the Frobenius twist of R. For a smooth Zₚ-algebra with étale coordinates it is computed by a complex of q-derivatives, independently of the coordinates. Over `A_inf(O_C)`, for a perfectoid field C of characteristic zero containing all p-power roots of unity and R smooth over its ring of integers, it agrees with the cohomology AΩ of Bhatt, Morrow and Scholze.
+
+Within Tau Ceti, PrismaticCohomology, the first of four parts, provides prisms and relative prismatic cohomology. AInfCohomology provides the décalage Lη and AΩ. PrismaticCohomologyPartIII builds syntomic complexes Zₚ(n) from the Nygaard completion and twists constructed here. CohomologyComparisons uses the comparison with AΩ to match its crystalline, de Rham and étale specialization maps.
+
+Layer 3 builds the Nygaard theory and the twists, Layer 4 the absolute theory, and Layer 5 the q-crystalline theory with its comparisons.
+
+## How to read the build
+
+Construct canonical Breuil–Kisin twists and Nygaard filtrations, absolute cohomology through the Cartier–Witt stack, and multiplicative q-crystalline and q-de Rham models. The relative Nygaard object is the Frobenius pullback; orientation choices never enter its canonical definition. Within a layer, the explicit prerequisites determine construction order. Earlier parts are consumed by roadmap name and section. `Suggested.lean` explains why the headline theorems have no signatures at the library pins: prisms, prismatic cohomology and its Nygaard filtration, Cartier–Witt geometry, q-crystalline cohomology and AΩ are absent. The Lean names in the layers specify the intended library API.
 
 ## Conventions
 
@@ -25,78 +35,6 @@ Nygaard filtrations are decreasing and conjugate filtrations increasing. The rel
 For cochain Koszul models with two commuting endomorphisms `D₁,D₂`, take the complex `M→M⊕M→M` with `d⁰(m)=(D₁m,D₂m)` and `d¹(a,b)=D₂a−D₁b`. Then `d¹d⁰=0`. On `M=Z` with `D₁(m)=2m` and `D₂(m)=3m, d¹d⁰(1)=6−6=0`; replacing the minus by plus gives 12. Reversing both terms changes the orientation and still defines a complex. The q-integer is `Σ_(i<n)q^i`, so `[0]_q=0, [2]_q=1+q` and `[n]_1=n`. The q-divided power `γ` is defined only on `φ⁻¹([p]_qD)`, with `[p]_q` a nonzerodivisor. At `q=1` it satisfies `pγ(x)=x^p`; it is not defined by a `0/0` specialization.
 
 Backticked names in the namespaces `Prismatic`, `QCrys`, `QDeRham`, `FormalQCoh`, `QCohPrestack`, `FramedAlgebra` and `QFraming` are the intended library interface names of this roadmap's targets, fixed so that the layers and their consumers refer to one declaration per notion; `Suggested.lean` declares none of them, because no headline theorem of this roadmap is statable at the library pins. Supplier declarations are cited by the names their roadmaps give them, or by section when the supplier states the result in prose.
-
-## Exact supplier contracts
-
-A supplier row specifies the interface used, under the hypotheses shown. Its theories are imported. Each target lists its own additional prerequisites.
-
-| Supplier | Layers | Required interface |
-| --- | --- | --- |
-| DGAInfinity Layer 1 | 5 | Unital cochain DG algebras, their morphisms and signed tensor products over a commutative coefficient ring. Section 5.18 constructs its specific skew product on this supplied kind of algebra. |
-| DerivedDeRhamCohomology §§PD.1–PD.2, PD.4–PD.7; CrystallineCohomology §§CR.DDR.5.20–CR.DDR.5.21 | 3, 4, 5 | PD envelopes with their initial property and flat base change, including p-completion. For p-torsion-free B and a sequence regular modulo p, retain p-torsion-freeness; in characteristic p use the divided-power monomial basis. `A_crys(S)` is the initial p-complete PD thickening of a semiperfect `F_p`-algebra S, with Frobenius and PD/conjugate filtrations. The `γ_p`-stability and `γ_k∘γ_p` identities are used with their p-torsion-free hypotheses (BS22 Lemmas 2.38, 16.11). |
-| CrystallineCohomology §CR.DDR.5.18 | 3, 4 | For quasiregular semiperfect `S` over `F_p`, `LWΩ_S = A_crys(S)` is a p-torsion-free ring in degree zero, its Nygaard levels are degree-zero submodules, and `φ_i` mod p on `gr_N^i` injects into `dR_(S/F_p)` with image `Fil_i^conj`. Sections 3.5 and 4.30 cite this as the characteristic-p instance of the Nygaard graded comparison and do not construct it again. |
-| DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1 | 3, 4, 5 | Derived completion at a finitely generated ideal, completed tensors, Nakayama and complete-flat descent; complete Tor-amplitude and the bounded-torsion discreteness criterion (BMS2 Lemmas 4.4–4.7). Filtered derived categories, Day tensor, graded pieces, completion, Beilinson t-structure/heart and Bocksteins retain their enhanced coherences. Derived complete M with perfect reduction is perfect. Negative tensor powers of invertible ideals are allowed; no unqualified classical-completion comparison is assumed. |
-| PrismaticCohomology §1.10 | 3–5 | Completed base change along a map of finite J-complete Tor-amplitude commutes with totalization of cosimplicial complexes with a common cohomological lower bound, for a finitely generated ideal J. The q-PD application is the Layer 3 subsection *Imported completed base change and totalization*. |
-| DerivedModuleAlgebra §§0.4–0.17, 0.25; DerivedDeRhamCohomology §1.23, §§5.1–5.4 | 4 | Full cotangent complexes, transitivity, derived exterior/divided powers, décalage `∧^i(M[1])≃Γ^i(M)[i]`, p-complete Tor-amplitude and quasisyntomic/QRSP predicates. Square-zero deformation classes, map-lifting and uniqueness under cotangent vanishing are affine inputs; scheme lifting groupoids are PrismaticCohomology §2.6. |
-| DerivedDeRhamCohomology Layer 2 | 3, 4 | Derived p-complete de Rham algebras with Hodge filtration, polynomial models, continuous forms for smooth algebras and crystalline base change; the logarithmic constructors are DerivedDeRhamCohomology §6.20. Comparison maps preserve multiplication and the stated filtrations. |
-| DerivedDeRhamCohomology §§5.1–5.7 | 3, 4, 5 | Quasisyntomic site and QRSP basis, completed faithfully flat cotangent-power descent, unfolding from QRSP objects and completed left Kan extension. BMS2 Lemma 4.34 supplies the relative cotangent-flatness condition only in its perfect-base range. |
-| CrystallineCohomology Layer CR.2, §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.4, CR.DDR.5.8–CR.DDR.5.10 | 3, 4, 5 | Crystalline–de Rham comparison on smooth lifts and its polynomial/derived extension with Frobenius and completed base change. No singular site comparison follows from the smooth theorem alone. |
-| EnhancedDerivedSheaves Layer E2 | 5 | Enhanced sheaves, hypercovers, effective epimorphisms, cohomological descent and replete-topos limits. Use space-valued fpqc sheafification, not just groupoid stackification. |
-| DerivedDeRhamCohomology §4.2; CrystallineCohomology §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.4, CR.DDR.5.8–CR.DDR.5.10 | 4 | The PD conjugate filtration and the derived de Rham–crystalline realization, with completed filtered modules and base change in their stated ranges; prismatic F-crystal comparison and integral lattice descent are local targets. |
-| SchemeAndStackFoundations §§1.1, 1.18–1.22 | 4 | Affine module/vector-bundle faithfully flat descent, stacks in groupoids, quotient stacks and line bundles with a section. Complete formal QCoh, compatible-tower effectivity and punctured derived-completion descent have explicit local owners where used. |
-| AInfCohomology §AI.0:integral.1 | 3–5 | `AInf.bkTwist`: the intrinsic A_inf coefficient line, its divided conormal projections, integer tensor and dual powers, and Frobenius. Section 3.9 constructs `Prismatic.BKTwist.ainfTwistIso` to identify the general prism twist with this supplied line in its coefficient range. |
-| AInfCohomology Layer AI.1 | 3, 5 | Derived `Lη` for an invertible ideal, torsion-free `η`-models, cohomology/truncation and Bockstein reduction, with the lax symmetric monoidal refinement and all coherences of §§AI.1.3–AI.1.4, hence functoriality on `E∞` algebras. Completed commuting-endomorphism Koszul models retain the exterior degree/sign adapter. |
-| EnhancedDerivedSheaves Layer E3 | 3, 5 | Coherent left/right Kan extensions, sifted colimits, totalizations and adjunctions in enhanced categories. Polynomial animation uses its universal property, not a choice of a single resolution. |
-| EnhancedDerivedSheaves Layer E5:animation | 3 | Animated commutative rings and prelog analogues, compact projective polynomial generators, free resolutions and the nonabelian-derived universal property. Completion and algebra structures use DerivedModuleAlgebra §§1.1–1.9, DerivedDeRhamCohomology Layer 1 and EnhancedDerivedSheaves Layer E5:abstract. |
-| CrystallineCohomology Layer CR.4 | 4 | de Rham–Witt and logarithmic de Rham–Witt sheaves on smooth characteristic-p schemes, Frobenius/Verschiebung/Nygaard operators, Cartier and crystalline comparisons, and their pro-étale coefficient range. |
-| AInfCohomology §§AI.3.1–AI.3.3 | 5 | `AΩ` on small smooth formal charts over the supplied complete algebraically closed characteristic-zero coefficient field, with Frobenius. Its étale, Hodge–Tate and crystalline specializations are §§AI.4.1–AI.4.4. Section 5.22 includes the chart construction over an arbitrary characteristic-zero perfectoid field containing all p-power roots of unity. |
-| AInfCohomology §§AI.3.2–AI.3.3, AI.4.1–AI.4.4 | 5 | Framed q-de Rham computations of `AΩ` and completed Čech/Koszul models with coordinate-injective maps (§§AI.3.2–AI.3.3), together with the specializations of §§AI.4.1–AI.4.4. Arbitrary coordinate identifications and multiplicative `E₁` coherence are constructed in §§5.18, 5.22. |
-| DerivedDeRhamCohomology Layer 3 | 3 | Polynomial Cartier maps and completed derived Cartier comparison, compatible with cotangent transitivity and the conjugate filtration. |
-| SchemeAndStackFoundations §§1.15, 1.18, 1.21 | 4 | Generic prestacks, groupoid stacks, torsors, stackification, 2-fibre products and quotient stacks on the fpqc site. Space-valued formal stacks and enhanced QCoh are the additional constructions of §4.0. |
-| PerfectoidSpaces §§P1.16–P1.18, P4.15.2–P4.15.5; PerfectoidQuotients §0.0 | 3–5 | Integral perfectoid rings, `A_inf, θ`, primitive kernels, initial and perfected prisms, semiperfectoid universal quotient, André covers and surjectivity are the same inputs as PrismaticCohomology Scope; complete étale δ-extension and perfectoid Tor-independence come from PerfectoidQuotients. |
-
-### Existing library interface
-
-| Declaration | Provision |
-| --- | --- |
-| Mathlib `WittVector.map` | Witt ring map induced by a coefficient-ring map. |
-| Mathlib `WittVector.ghostComponent` | Each ghost coordinate is a ring homomorphism on infinite Witt vectors. |
-| Mathlib `WittVector.constantCoeff` | The zeroth coordinate as a ring homomorphism. |
-| Mathlib `WittVector` | the p-typical Witt-vector carrier and its existing ring operations; the cofree δ-structure is supplied by PrismaticCohomology §0.56 |
-| Mathlib `WittVector.frobenius` | The Witt vector Frobenius as a ring endomorphism |
-| Mathlib `WittVector.teichmuller` | The Teichmüller lift `R →* 𝕎 R` as a monoid homomorphism; it supplies the Teichmüller coordinate values in §5.22. |
-| Mathlib `WittVector.fontaineTheta` | Fontaine’s map `θ : W(R♭) → R` for a p-adically complete commutative ring with [Fact ¬ IsUnit `(p : R)`]. Its direct use excludes the zero ring; handle the zero-ring perfectoid separately, and derive nonunit p from completeness for a nonzero ring. |
-| Mathlib `Module.Invertible` | Invertible modules: the Cartier divisor condition on a prism ideal |
-| Mathlib `DividedPowers` | Divided power structures on an ideal; the PD ideals obtained by reducing q-PD pairs at `q = 1`. |
-| Mathlib `Polynomial.cyclotomic` | Cyclotomic polynomials: `[p]_q` is the p-th one |
-| Mathlib `Polynomial.cyclotomic_prime` | The p-th cyclotomic polynomial is `1 + X + … + X^(p−1)` |
-| Mathlib `Polynomial.eval_one_cyclotomic_prime` | The p-th cyclotomic polynomial takes the value p at 1 |
-| Mathlib `DerivedCategory` | The derived category of an abelian category (homological complexes up to quasi-isomorphism); a 1-categorical shadow of `D(A)` underlying the enhanced categories used here. |
-| Mathlib `Ideal.Cotangent` | `I/I²` as a module over `R/I`; the Hodge–Tate twist of A/I-modules is built from it. |
-| Mathlib `WittVector.frobenius_verschiebung` | `F(V(x)) = p·x` for every commutative ring; gives `ψ(I) ⊂ pW(A/I)`. |
-| Mathlib `IsAdicComplete` | Classical I-adic completeness (Hausdorff and precomplete), the form of p-completeness available for rings with bounded `p^∞`-torsion |
-| Mathlib `Ideal.comap` | the preimage of an ideal under a ring map; the Nygaard ideal `Fil^i_N B` is the comap of `J^i` under the Frobenius |
-| Mathlib `Ideal.mem_comap` | `x ∈` comap f K ↔ `f x ∈ K`, the membership criterion for the Nygaard ideals |
-| Mathlib `Ideal.map` | the ideal generated by the image of an ideal; the ideals `(φ^r)^*(I) = φ^r(I)A` of a transversal prism |
-| Mathlib `Ideal.toCotangent` | the linear surjection `I → I/I²`, used to state the transition maps of the twist |
-| Mathlib `ModuleCat.extendScalars` | extension of scalars along a ring map as a functor of module categories; base change and Frobenius pullback of the twist |
-| Mathlib `Module.Dual` | the dual module`; I^{-1} = Hom_A(I, A)` in the target of the Frobenius of the twist |
-| Mathlib `Ideal.Quotient.factor` | the ring map `R/S → R/T` for `S ≤ T`; the transition maps of the tower `B/Fil^i_N B` |
-| Mathlib `frobenius` | the Frobenius `x ↦ x^p` of a ring of characteristic p, used in the characteristic-p Witt Frobenius formula |
-| Mathlib `Units` | the unit group `A^×`, used in the unit-group actions on Cartier–Witt divisors |
-| Mathlib `WittVector.frobenius_eq_map_frobenius` | In characteristic `p, F = W`(Frobenius of R); used for the Frobenius of WCart over `F_p`-algebras. |
-| Mathlib `WittVector.verschiebung` | The Verschiebung `V : W(R) → W(R)`, an additive map shifting coordinates`; V(1)` is the point `η`. |
-| Mathlib `WittVector.verschiebung_mul_frobenius` | `V(x F(y)) = V(x) y`; gives `u V(1) = V(F(u))` and `(1 + [ε]) V(y) = V(y)`. |
-| Mathlib `Polynomial.cyclotomic_prime_mul_X_sub_one` | cyclotomic `p R * (X − 1) = X^p − 1`; gives `φ(q−1) = (q−1)[p]_q`. |
-| Mathlib `geom_sum_mul` | `(Σ_{i<n} x^i)(x − 1) = x^n − 1` in any ring; the identity behind `[n]_q (q−1) = q^n − 1`. |
-| Mathlib `comonadicExtendScalars` | Extension of scalars along a faithfully flat ring homomorphism is a comonadic left adjoint; the fpqc stack and quotient-stack interfaces are supplied by SchemeAndStackFoundations §§1.18, 1.21. |
-| Mathlib `CategoryTheory.Pseudofunctor.IsStack` | Stack predicate extending IsPrestack and requiring essential surjectivity of covering-sieve descent functors. |
-| Mathlib `CategoryTheory.Pseudofunctor.DescentData` | Descent objects for a pseudofunctor and a covering family, with pullback maps and the self/composition coherences. |
-| Mathlib `Perfection` | The perfection `{f : ℕ → α // f (n+1)^p = f n}` of a monoid (with a CommMonoid instance via Perfection.submonoid); it encodes the compatible-root systems used for large quasisyntomic algebras (§3.12). |
-
-## How to read the build
-
-Construct canonical Breuil–Kisin twists and Nygaard filtrations, absolute cohomology through the Cartier–Witt stack, and multiplicative q-crystalline and q-de Rham models. The relative Nygaard object is the Frobenius pullback; orientation choices never enter its canonical definition. Within a layer, the explicit prerequisites determine construction order. Earlier parts are consumed by roadmap name and section. `Suggested.lean` explains why the headline theorems have no signatures at the library pins: prisms, prismatic cohomology and its Nygaard filtration, Cartier–Witt geometry, q-crystalline cohomology and AΩ are absent. The Lean names in the layers specify the intended library API.
 
 ## Layer 3: Nygaard filtration and Breuil–Kisin twists
 
@@ -186,7 +124,7 @@ Regularity is relative to R (BS22 Definition 2.42, `I=(p)`); in Proposition 12.8
 
 (BS22, Proposition 12.8 and its proof; p. 90; BS22, Proposition 12.8; p. 90.)
 
-*Needs:* §3.1, §3.2, PerfectoidSpaces §P4.15.3, PrismaticCohomology §2.3, PrismaticCohomology §2.8, PrismaticCohomology §2.17, PerfectoidSpaces §P4.15.4, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §3.1, §3.2, PerfectoidSpaces §P4.15.3, PrismaticCohomology §2.3, PrismaticCohomology §2.8, PrismaticCohomology §2.17, PerfectoidSpaces §P4.15.4, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §1.17.
 
 **Checks.**
 
@@ -205,7 +143,7 @@ Filtered objects lie in `DF(A)`, indexed by Z and constant below zero. BS22 Prop
 
 (BS22, Definition 12.9 and the paragraph before it (§12.4); p. 92; BS22, Proposition 12.10 and the paragraph after it; p. 92; BS22, §12.5, first paragraph; p.92.)
 
-*Needs:* §3.3, PrismaticCohomology §2.17, PrismaticCohomology §2.1, PrismaticCohomology §2.3, PrismaticCohomology §1.20, EnhancedDerivedSheaves Layer E3, DerivedDeRhamCohomology §§5.1–5.7, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §3.3, PrismaticCohomology §2.17, PrismaticCohomology §2.1, PrismaticCohomology §2.3, PrismaticCohomology §1.20, EnhancedDerivedSheaves Layer E3, DerivedDeRhamCohomology §§5.1–5.7, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.14, 1.17 and 1.22.
 
 - `Prismatic.Nygaard.filDerived`: The derived filtered `Δ` over a perfect prism.
 - `Prismatic.Nygaard.filDerivedZeroIso`: `Fil⁰≃Δ`.
@@ -448,7 +386,7 @@ For animated `R/A/I` set `Δ¹=Δ⊗̂^L_(A,φ_A)A`, with A-linear `φ_rel:Δ¹�
 
 (BS22, §15.1: Theorem 15.2, the paragraph after its proof, and Theorem 15.3 (first display); pp. 102, 103; BL22, Proposition 5.1.1 and its proof, Lemma 5.1.7; pp. 115, 116; BL22, Example 5.1.4, Remarks 5.1.6, 5.1.8, 5.1.9, 5.1.10; pp. 115, 119.)
 
-*Needs:* §3.13, §3.12, §3.4, PrismaticCohomology §2.1, PrismaticCohomology §2.17, PrismaticCohomology §2.3, PrismaticCohomology §1.21, PrismaticCohomology §1.9, DerivedDeRhamCohomology §§5.1–5.7, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, EnhancedDerivedSheaves Layer E3, EnhancedDerivedSheaves Layer E5:animation, Mathlib `DerivedCategory`.
+*Needs:* §3.13, §3.12, §3.4, PrismaticCohomology §2.1, PrismaticCohomology §2.17, PrismaticCohomology §2.3, PrismaticCohomology §1.21, PrismaticCohomology §1.9, DerivedDeRhamCohomology §§5.1–5.7, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.14, 1.17, 1.18 and 1.22, EnhancedDerivedSheaves Layer E3, EnhancedDerivedSheaves Layer E5:animation, Mathlib `DerivedCategory`.
 
 - `Prismatic.Nygaard.frobeniusTwist`: `Δ¹=φ_A*Δ`.
 - `Prismatic.Nygaard.relativeFrobenius`: The A-linear `φ_rel:Δ¹→Δ`.
@@ -480,7 +418,7 @@ R animated Ā-algebra; the conjugate filtration and the twist `{n} = ⊗ (I/I²)
 
 (BS22, Theorem 15.3 (= Theorem 1.16 (3)) and Theorem 15.2 (2); pp. 8, 102, 103; BL22, Remarks 5.1.2, 5.1.3, 5.1.5; p. 115; BS22, Remark 15.6; p. 105.)
 
-*Needs:* §3.14, §3.13, PrismaticCohomology §2.3, PrismaticCohomology §1.20, PrismaticCohomology §2.5, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §3.14, §3.13, PrismaticCohomology §2.3, PrismaticCohomology §1.20, PrismaticCohomology §2.5, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.14 and 1.18.
 
 **Proof route.** The graded isomorphism on large quasisyntomic algebras is the injection of `gr_N^i` with image `Fil_i^conj Δ̄{i}` of §3.13; both sides are right Kan extended from large algebras on quasisyntomic ones and left Kan extended from polynomial algebras in general (§3.14; the conjugate filtration commutes with sifted colimits), which gives the functorial isomorphism for all R (BL22 Remark 5.1.2 and the proof of Proposition 5.1.1).
 
@@ -492,7 +430,7 @@ Let `(A, I)` be a bounded prism and R a p-completely smooth A/I-algebra, `X = Sp
 
 (BS22, Theorem 15.3 (= Theorem 1.16 `(4)`) and its proof; pp. 8, 103; BL22, Corollaries 5.2.11 and 5.2.14; p.123; BMS2, Proposition 5.8 and its proof; p. 32; BMS1, Lemma 6.10 and Proposition 6.12; pp. 51, 52.)
 
-*Needs:* §3.14, §3.15, AInfCohomology §AI.1.2, AInfCohomology §AI.1.4, AInfCohomology §§AI.1.1–AI.1.2, AInfCohomology Layer AI.1, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, PrismaticCohomology §1.20, PrismaticCohomology §1.14, PrismaticCohomology §1.21, DerivedDeRhamCohomology §3.4, PrismaticCohomology §1.17, PrismaticCohomology §0.78, PrismaticCohomology §1.11, PrismaticCohomology §0.81.
+*Needs:* §3.0, §3.14, §3.15, AInfCohomology §AI.1.2, AInfCohomology §AI.1.4, AInfCohomology §§AI.1.1–AI.1.2, AInfCohomology Layer AI.1, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.14, 1.17, 1.18 and 1.19, PrismaticCohomology §1.20, PrismaticCohomology §1.14, PrismaticCohomology §1.21, DerivedDeRhamCohomology §3.4, PrismaticCohomology §1.17, PrismaticCohomology §0.78, PrismaticCohomology §1.11, PrismaticCohomology §0.81.
 
 **Proof route.** `(1)`: by §3.15 for smooth R, `gr^i_N ≅ τ^{≤i}Δ̄{i} ∈ D^{≤i}`, so `Fil^•_N φ_A^*Δ` is Beilinson connective and the filtered Frobenius factors uniquely through `τ^{≤0}_B(I^•Δ)`; its underlying complex is `Lη_IΔ` (BMS2 Proposition 5.8).
 
@@ -504,7 +442,7 @@ For smooth formal X over any bounded prism, `Δ_(X/A)⊗̂^L_(A,φ_A)A/I≃Ω̂*
 
 (BS22, Corollary 15.4 and its proof; p. 104; BL22, Proposition 5.2.5; p. 121; BMS1, Proposition 6.12; p. 52.)
 
-*Needs:* §3.16, AInfCohomology §AI.1.4, AInfCohomology Layer AI.1, PrismaticCohomology §1.20, PrismaticCohomology §1.19, PrismaticCohomology §1.22, PrismaticCohomology §2.1, DerivedDeRhamCohomology Layer 2, DerivedDeRhamCohomology §2.12, EnhancedDerivedSheaves Layer E3.
+*Needs:* §3.16, AInfCohomology §AI.1.4, AInfCohomology Layer AI.1, PrismaticCohomology §1.20, PrismaticCohomology §1.19, PrismaticCohomology §1.22, PrismaticCohomology §2.1, DerivedDeRhamCohomology §§2.12, 2.22, 2.26 and 2.27, EnhancedDerivedSheaves Layer E3.
 
 **Proof route.** Reduce `φ̃ : φ_A^*Δ ≅ Lη_IΔ` modulo I and apply AInfCohomology §AI.1.4 (BMS1 Proposition 6.12): `Lη_IΔ ⊗^L A/I` is represented by the complex with terms `H^i(Δ̄){i}` and the Bockstein differential `β_I`.
 
@@ -528,7 +466,7 @@ R animated Ā-algebra`; dR^∧_{R/Ā}` and its Hodge filtration are those of Der
 
 (BL22, Construction 5.2.1, Propositions 5.2.2 and 5.2.3; pp. 119, 120; BL22, Corollaries 5.2.8, 5.2.9, 5.2.15; pp.122–123.)
 
-*Needs:* §3.14, §3.15, §3.17, PrismaticCohomology §1.19, PrismaticCohomology §2.3, DerivedDeRhamCohomology Layer 2, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §3.14, §3.15, §3.17, PrismaticCohomology §1.19, PrismaticCohomology §2.3, DerivedDeRhamCohomology §§2.12, 2.21, 2.22, 2.24, 2.26 and 2.27, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.14 and 1.15.
 
 **Proof route.** The Bockstein description: `H^n(gr^n_N) ≅ H^n(Fil_n^conj Δ̄{n}) ≅ Ω̂^n_{R/Ā}` by §3.15 and the connectivity of the conjugate filtration; the Bockstein is identified with d on polynomial algebras through the Hodge–Tate comparison (PrismaticCohomology §1.19), hence in general; uniqueness because the de Rham complex is generated in degree 0 (BL22 Proposition 5.2.2).
 
@@ -540,7 +478,7 @@ For a prism define `B̂=lim_i B/Fil_N^i`, with kernel filtration; the API gives 
 
 (BS22, Theorem 13.1 and the proof of Lemma 13.2; p. 94; BL22, §5 introduction and Definition 5.8.5; p. 148; BMS2, Definition 5.1 and Lemma 5.2 (2); p. 28.)
 
-*Needs:* §3.1, §3.5, §3.10, §3.4, §3.14, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, Mathlib `Ideal.Quotient.factor`, Mathlib `IsAdicComplete`.
+*Needs:* §3.1, §3.5, §3.10, §3.4, §3.14, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.14, 1.15 and 1.22, Mathlib `Ideal.Quotient.factor`, Mathlib `IsAdicComplete`.
 
 - `Prismatic.Nygaard.completion`: `lim_iB/Fil^i` as compatible families.
 - `Prismatic.Nygaard.mem_completion_iff`: Compatibility under all quotient transitions.
@@ -620,7 +558,7 @@ For `Δ_S` of a quasiregular semiperfectoid S over an oriented perfect prism `(A
 
 (BS22, Theorem 13.1, Lemma 13.2 and the proof of Theorem 14.1, §§13–14; pp. 94–95, 97.)
 
-*Needs:* PrismaticCohomology §0.3, PrismaticCohomology §0.2, PerfectoidSpaces §P4.15.3, §3.1, §3.20, §3.2, §3.3, §3.5, PerfectoidSpaces §P4.15.4, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §3.1, §3.20, §3.2, §3.3, §3.5, PrismaticCohomology §0.3, PrismaticCohomology §0.2, PerfectoidSpaces §P4.15.3, PerfectoidSpaces §P4.15.4, DerivedModuleAlgebra §§1.1–1.9.
 
 **Checks.**
 
@@ -750,7 +688,7 @@ For bounded prisms define `FormalQCoh(Spf A)=D_(p,I)-comp(A)` and identify it wi
 
 **Proof route.** Establish affine enhanced faithfully flat descent using module descent and convergent truncation towers, then take the monoidal pointwise limits (SAG Proposition 6.2.3.1, p.492). Tensor associativity and completion prove the affine formulas; completed faithfully flat descent gives the formal Čech descriptions. Duality gives the projection formula for dualizable coefficients.
 
-*Needs:* EnhancedDerivedSheaves §§E0.4, E2.6–E2.7, E5:abstract.2–E5:abstract.4; DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1; SchemeAndStackFoundations §§1.1, 1.18, 1.21; AlgebraicVectorBundles §§L0A–L0B for ordinary module/sheaf conventions.
+*Needs:* EnhancedDerivedSheaves §§E0.4, E2.6–E2.7, E5:abstract.2–E5:abstract.4; DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §1.22; SchemeAndStackFoundations §§1.1, 1.18, 1.21; AlgebraicVectorBundles §§L0A–L0B for ordinary module/sheaf conventions.
 
 ### 4.1 The absolute prismatic site of a p-adic formal scheme
 
@@ -760,7 +698,7 @@ Site cohomology below assumes X bounded. All site prisms are bounded; an initial
 
 (BS23-FCRYS, Definition 2.3; p. 5; BL22, Definition 4.4.27 and Remark 4.4.28; pp. 94, 95; BS22, Remark 4.7 and the lemma inside it; p. 38.)
 
-*Needs:* PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.73, PrismaticCohomology §0.79, PrismaticCohomology §1.1, PrismaticCohomology §1.2, §3.9, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, EnhancedDerivedSheaves §§E2.1–E2.3
+*Needs:* §3.9, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.73, PrismaticCohomology §0.79, PrismaticCohomology §1.1, PrismaticCohomology §1.2, DerivedModuleAlgebra §§1.1–1.9, EnhancedDerivedSheaves §§E2.1–E2.3
 
 - `Prismatic.Absolute.SiteObj`: Bounded prism triples with `R→A/I`.
 - `Prismatic.Absolute.SiteObj.Hom`: Prism maps commuting over R.
@@ -784,6 +722,8 @@ Site cohomology below assumes X bounded. All site prisms are bounded; an initial
 SchemeAndStackFoundations §1.21, `lineBundleSectionStack`, supplies `Cart = [A¹/G_m]` as the stack of line bundles with a section. Use its dual convention: a point is an invertible module `I` with a linear map `α : I → R`, corresponding to the section `α` of `I∨`; arrows `ρ : I ≃ I′` satisfy `α′ρ = α`. Its fpqc stack structure is SchemeAndStackFoundations §§1.1, 1.18, 1.21. This roadmap consumes that stack and its base-change maps in constructing Cartier–Witt divisors. (BL22 Definition 3.1.1, Remarks 3.1.2–3.1.3, p.39.)
 
 The required interface includes principal points `(R, f·)`, the point `(I, inclusion)` for an invertible ideal, and pullback `(S ⊗ I, S ⊗ α)`, with identities and composition. The effective-Cartier subcategory is the one with injective `α`, whose automorphism groups are trivial; it need not be preserved by arbitrary pullback. Two principal points for `f,g` are isomorphic exactly when `g = u f` for a unit `u`. These are consequences of the supplied classification, with no second generalized-divisor carrier.
+
+*Needs:* SchemeAndStackFoundations §§1.1, 1.18 and 1.21.
 
 **Checks.**
 
@@ -865,7 +805,7 @@ Only transversal×bounded coproducts are used. General prism coproducts would re
 
 (BL22, Definition 2.1.3 with Remark 2.1.4; p. 19; BL22, Propositions 2.4.1, 2.4.5 and 2.4.9, Corollaries 2.4.7, 2.4.8 and 2.4.10; pp. 25, 27.)
 
-*Needs:* §3.7, §3.6, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.73, PrismaticCohomology §0.79, PrismaticCohomology §0.55, PrismaticCohomology §0.74, PrismaticCohomology §0.77, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, PrismaticCohomology §0.56.
+*Needs:* §3.7, §3.6, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.73, PrismaticCohomology §0.79, PrismaticCohomology §0.55, PrismaticCohomology §0.74, PrismaticCohomology §0.77, DerivedModuleAlgebra §§1.1–1.9, PrismaticCohomology §0.56.
 
 **Proof route.** Use the δ-ring and transversal-coproduct results owned by §3.7, with their algebraic universal properties.
 
@@ -900,7 +840,7 @@ Apply `Prismatic.WCart.prismPoint` and its prism-map naturality from §4.7 to th
 
 (BL22, Proposition 3.2.8 and Corollary 3.2.9; pp. 41, 42; BL22, Corollary 3.2.10; p. 42; BL22, Notation 3.3.9; p. 44.)
 
-*Needs:* §4.7, §4.5, §4.6, PrismaticCohomology §0.55, §4.0, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, SchemeAndStackFoundations §§1.15, 1.18, 1.21.
+*Needs:* §4.7, §4.5, §4.6, §4.0, PrismaticCohomology §0.55, DerivedModuleAlgebra §§1.1–1.9, SchemeAndStackFoundations §§1.15, 1.18, 1.21.
 
 **Proof route.** First apply §4.7's functorial divisor construction to the prism maps and verify the cocone identifications on the underlying Witt modules. Reduce `(1)` Zariski-locally to `I = (d_A), J = (d_B)`; factor through the universal oriented prism `(A^0, I^0) → (A, I), a_0 ↦ d_A`; the left square `Spf(C) = Spf(A) ×_{Spf(A^0)} Spf(C^0)` is a pullback because `(B, J) → (C^0, K^0)` is flat (§4.6).
 
@@ -920,7 +860,7 @@ Take the enhanced pointwise limit before the homotopy category. The formal ident
 
 (BL22, Definition 3.3.1, Examples 3.3.3 and 3.3.4; p. 43; BL22, Corollary 3.3.11; p. 44.)
 
-*Needs:* §4.4, §4.7, §4.8, §4.0, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, EnhancedDerivedSheaves §E5:abstract.4, EnhancedDerivedSheaves §§E0.1, E0.4, SchemeAndStackFoundations §§1.15, 1.18, 1.21.
+*Needs:* §4.4, §4.7, §4.8, §4.0, DerivedModuleAlgebra §§1.1–1.9, EnhancedDerivedSheaves §E5:abstract.4, EnhancedDerivedSheaves §§E0.1, E0.4, SchemeAndStackFoundations §§1.15, 1.18, 1.21.
 
 - `Prismatic.WCart.Carriers`: The displayed categories, functors and twists, with HT and F constructed below.
 - `Prismatic.WCart.carriers`: Their carrier package.
@@ -949,7 +889,7 @@ Boundedness gives the formal complete-module identification (BL22 Warning 3.3.6)
 
 (BL22, Proposition 3.3.5 with its proof, Warning 3.3.6 and Remark 3.3.7; pp. 43, 44; BL22, Lemma 3.3.10 and Example 3.3.8; p. 44; BS23-FCRYS, Proposition 2.7; p. 6.)
 
-*Needs:* §4.9, §4.5, §4.8, §4.6, §4.7, §4.1, PrismaticCohomology §0.63, §3.9, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, EnhancedDerivedSheaves §E2.6, EnhancedDerivedSheaves §§E0.1, E0.4, §4.0, SchemeAndStackFoundations §§1.15, 1.18, 1.21.
+*Needs:* §4.9, §4.5, §4.8, §4.6, §4.7, §4.1, §3.9, §4.0, PrismaticCohomology §0.63, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §1.13, EnhancedDerivedSheaves §E2.6, EnhancedDerivedSheaves §§E0.1, E0.4, SchemeAndStackFoundations §§1.15, 1.18, 1.21.
 
 **Proof route.** Tot description (Bhatt–Lurie, Lemma 3.3.10): `Spf(A^0) → WCart` is a Zariski surjection (§4.5) whose Čech nerve is `Spf(A^•)` (§4.8); cohomological descent for the Zariski topology gives `D(WCart) ≃ Tot D(Spf A^•) ≃ Tot D̂(A^•)`, each `A^n` being transversal, hence bounded.
 
@@ -1012,7 +952,7 @@ Define `D(WCart^HT)` by §4.0, equivalently `lim D̂(A/I)≃Tot D̂(A^•/I^•)
 
 (BL22, Construction 3.5.4, Remark 3.5.5, Example 3.5.6 and Notation 3.5.7; pp. 49, 50; BL22, Definition 3.5.1 and Remark 3.5.3; p. 49.)
 
-*Needs:* §4.12, §4.9, §4.10, §4.11, §3.9, Mathlib `WittVector.teichmuller`, Mathlib `WittVector.verschiebung_mul_frobenius`, §4.0, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, SchemeAndStackFoundations §§1.15, 1.18, 1.21.
+*Needs:* §4.12, §4.9, §4.10, §4.11, §3.9, §4.0, Mathlib `WittVector.teichmuller`, Mathlib `WittVector.verschiebung_mul_frobenius`, DerivedModuleAlgebra §§1.1–1.9, SchemeAndStackFoundations §§1.15, 1.18, 1.21.
 
 - `Prismatic.WCart.senOperator`: The natural `Θ` on `η`-fibres.
 - `Prismatic.WCart.senOperator_unit`: `Θ_O=0`.
@@ -1039,7 +979,7 @@ All colimits here are p-completed, including at `p=2`.
 
 (BL22, Theorem 3.5.8 with its proof; p. 50; BL22, Propositions 3.5.10, 3.5.11 and 3.5.15, Example 3.5.12, Corollaries 3.5.13, 3.5.14 and 3.5.16; pp. 51, 52, 53.)
 
-*Needs:* §4.13, §4.12, §4.11, §4.9, §4.0, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, SchemeAndStackFoundations §§1.15, 1.18, 1.21.
+*Needs:* §4.13, §4.12, §4.11, §4.9, §4.0, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §1.22, SchemeAndStackFoundations §§1.15, 1.18, 1.21.
 
 **Proof route.** The cohomology of O: `η` is faithfully flat, so it suffices to check after `η^*`, where it is the exactness of `0 → Z_p → Ô(G_m^♯) → Ô(G_m^♯) → 0` with second map `t ∂/∂t`; on series `Σ c_n (t−1)^n/n!` with `c_n → 0` the operator is `(c_n) ↦ (c_{n+1} + n c_n)`, surjective with kernel the constants (Bhatt–Lurie, Proposition 3.5.10).
 
@@ -1076,7 +1016,7 @@ BL22 Theorem 3.6.7’s E must be on WCart, not on `WCart^HT`.
 
 (BL22, Theorem 3.6.7 with its proof, Remark 3.6.8, Corollary 3.6.9 and Warning 3.6.11; pp. 56, 57; BL22, Lemma 3.6.19, Proposition 3.6.18 and Remark 3.6.20; pp. 59, 60, 62.)
 
-*Needs:* §4.15, §4.14, §4.13, §4.12, §4.9, §4.10, §4.8, §4.7, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, §3.6.
+*Needs:* §4.15, §4.14, §4.13, §4.12, §4.9, §4.10, §4.8, §4.7, §3.6, DerivedModuleAlgebra §§1.1–1.9.
 
 **Proof route.** Reduction to the Hodge–Tate divisor: E is the limit of the `E/I^n E`, so by induction it suffices to treat `E = ι_* G` with `G ∈ D(WCart^HT)` (Bhatt–Lurie, proof of Theorem 3.6.7).
 
@@ -1088,7 +1028,7 @@ Use Part I’s animated `Δ_(R/A)`, invariant under derived p-completion, and de
 
 (BL22, Theorem 4.3.6 with its proof, Proposition 4.3.4; p. 86; BL22, Corollary 4.3.14 and Example 4.3.15; pp. 89, 90; BL22, Propositions 4.2.5 and 4.2.8, Corollary 4.2.9; pp. 83, 84.)
 
-*Needs:* PrismaticCohomology §1.2, PrismaticCohomology §2.7, PrismaticCohomology §2.1, PrismaticCohomology §2.3, PrismaticCohomology §2.12, PrismaticCohomology §2.17, PrismaticCohomology §2.8, §4.6, §4.11, PerfectoidSpaces §P4.15.2, DerivedModuleAlgebra §§0.4–0.17, 0.25; DerivedDeRhamCohomology §1.23, §§5.1–5.4, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, DerivedDeRhamCohomology §§5.1–5.7, EnhancedDerivedSheaves §§E5:animation.1, E5:animation.4, EnhancedDerivedSheaves §E5:animation.1, EnhancedDerivedSheaves §E3.1, PrismaticCohomology §2.13, PrismaticCohomology §2.16
+*Needs:* §4.6, §4.11, PrismaticCohomology §1.2, PrismaticCohomology §2.7, PrismaticCohomology §2.1, PrismaticCohomology §2.3, PrismaticCohomology §2.12, PrismaticCohomology §2.17, PrismaticCohomology §2.8, PerfectoidSpaces §P4.15.2, DerivedModuleAlgebra §§0.4–0.17, 0.25; DerivedDeRhamCohomology §1.23, §§5.1–5.4, DerivedModuleAlgebra §§1.1–1.9, DerivedDeRhamCohomology §§5.1–5.7, EnhancedDerivedSheaves §§E5:animation.1, E5:animation.4, EnhancedDerivedSheaves §E5:animation.1, EnhancedDerivedSheaves §E3.1, PrismaticCohomology §2.13, PrismaticCohomology §2.16
 
 **Checks.**
 
@@ -1107,7 +1047,7 @@ No completeness of animated R is required. BL22 Construction 4.4.19’s affine-p
 
 (BL22, Construction 4.4.1, Remarks 4.4.2 and 4.4.3, Variant 4.4.6; pp. 90, 91; BL22, Constructions 4.4.10 and 4.4.19, Remark 4.4.11; pp. 92, 93.)
 
-*Needs:* §4.10, §4.9, §4.7, §4.17, §4.6, PrismaticCohomology §2.7, PrismaticCohomology §1.23, PrismaticCohomology §2.1, §3.9, EnhancedDerivedSheaves §§E5:animation.1, E5:animation.4, EnhancedDerivedSheaves §E5:animation.1, EnhancedDerivedSheaves §E3.1, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §4.10, §4.9, §4.7, §4.17, §4.6, §3.9, PrismaticCohomology §2.7, PrismaticCohomology §1.23, PrismaticCohomology §2.1, EnhancedDerivedSheaves §§E5:animation.1, E5:animation.4, EnhancedDerivedSheaves §E5:animation.1, EnhancedDerivedSheaves §E3.1, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §1.22.
 
 - `Prismatic.Absolute.prismaticSheaf`: `H_Δ(R)` with its specified prism evaluations.
 - `Prismatic.Absolute.prismaticSheafMap`: Variance in R.
@@ -1173,7 +1113,7 @@ Set `H_Δ̄(R)=ι*H_Δ(R), Δ̄_R{n}=RΓ_HT(H_Δ̄(R){n})`, and Ωhat^DHod_R`=η
 
 (BL22, Constructions 4.5.1 and 4.5.5, Remark 4.5.7, Propositions 4.5.8 and 4.5.10; pp. 96, 97, 98; BL22, Construction 4.7.1, Notation 4.7.2 and Remark 4.7.5; pp. 102, 103.)
 
-*Needs:* §4.18, §4.19, §4.13, §4.14, §4.12, §4.9, §4.10, PrismaticCohomology §1.5, PrismaticCohomology §2.3, §3.9, DerivedModuleAlgebra §§0.4–0.17, 0.25; DerivedDeRhamCohomology §1.23, §§5.1–5.4, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §4.18, §4.19, §4.13, §4.14, §4.12, §4.9, §4.10, §3.9, PrismaticCohomology §1.5, PrismaticCohomology §2.3, DerivedModuleAlgebra §§0.4–0.17, 0.25; DerivedDeRhamCohomology §1.23, §§5.1–5.4, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.14, 1.15 and 1.22.
 
 - `Prismatic.Absolute.hodgeTateSheaf`: `ι*H_Δ(R)`.
 - `Prismatic.Absolute.absoluteHodgeTate`: `RΓ_HT(H_Δ̄(R){n})`.
@@ -1199,7 +1139,7 @@ No qc or smoothness is assumed; the k-linear comparison requires the displayed F
 
 (BL22, Theorem 4.6.1 with its proof, Lemmas 4.6.8, 4.6.11 and 4.6.13; pp. 98, 99, 100, 101; BL22, Notation 4.6.4, Example 4.6.9 and Corollary 4.6.10; pp. 99–100; BL22, Warning 4.6.2, Remarks 4.6.5 and 4.6.6, Corollary 4.6.7; pp. 98, 99.)
 
-*Needs:* §4.18, §4.19, §4.20, §4.22, PrismaticCohomology §1.14, PerfectoidSpaces §P4.15.3, PrismaticCohomology §2.3, §3.5, DerivedDeRhamCohomology §§PD.1–PD.2, PD.4–PD.7; CrystallineCohomology §§CR.DDR.5.20–CR.DDR.5.21, CrystallineCohomology Layer CR.2, §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.4, CR.DDR.5.8–CR.DDR.5.10, DerivedDeRhamCohomology §4.2; CrystallineCohomology §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.4, CR.DDR.5.8–CR.DDR.5.10, DerivedDeRhamCohomology §§5.1–5.7, PrismaticCohomology §1.9, CrystallineCohomology Layer CR.4.
+*Needs:* §4.18, §4.19, §4.20, §4.22, §3.5, PrismaticCohomology §1.14, PerfectoidSpaces §P4.15.3, PrismaticCohomology §2.3, DerivedDeRhamCohomology §§PD.1–PD.2, PD.4–PD.7; CrystallineCohomology §§CR.DDR.5.20–CR.DDR.5.21, CrystallineCohomology Layer CR.2, §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.4, CR.DDR.5.8–CR.DDR.5.10, DerivedDeRhamCohomology §4.2; CrystallineCohomology §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.4, CR.DDR.5.8–CR.DDR.5.10, DerivedDeRhamCohomology §§5.1–5.7, PrismaticCohomology §1.9, CrystallineCohomology §§CR.DDR.4.5 and CR.DDR.5.22.
 
 **Checks.**
 
@@ -1219,7 +1159,7 @@ dRhat means p-complete, not Hodge-complete; the augmentation uses this distincti
 
 (BL22, Theorem 5.4.2, Proposition 5.4.8 with its proof, Constructions 5.4.7, 5.4.9 and 5.4.10; pp. 129, 130, 131; BL22, Corollary 5.4.14 and Remark 5.4.15; p. 133.)
 
-*Needs:* §4.18, §4.19, §4.16, §4.15, §4.14, §4.10, §4.23, §3.17, §3.14, §3.9, DerivedDeRhamCohomology Layer 2, DerivedDeRhamCohomology §§5.1–5.7, EnhancedDerivedSheaves §E5:animation.1.
+*Needs:* §4.18, §4.19, §4.16, §4.15, §4.14, §4.10, §4.23, §3.17, §3.14, §3.9, DerivedDeRhamCohomology §§2.22, 2.24 and 2.26, DerivedDeRhamCohomology §§5.1–5.7, EnhancedDerivedSheaves §E5:animation.1.
 
 **Proof route.** `Ρ_dR^* H_Δ(R) = Δ_{R̄/Z_p}` by construction, and `Δ_{R̄/Z_p} ≅ Δ_{R̄}` because `(Z_p, (p))` is perfect (§4.19; Bhatt–Lurie, Example 5.4.5).
 
@@ -1231,7 +1171,7 @@ The filtration uses p-complete de Rham without Hodge completion. Affine-point li
 
 (BL22, Notation 5.5.1, Remark 5.5.2, Construction 5.5.3 and Remark 5.5.6; pp. 133, 134; BL22, Remarks 5.5.7, 5.5.8 and 5.5.15, Corollary 5.5.14, Notation 5.5.23, Definition 5.8.5; pp. 134, 135, 136, 138, 148.)
 
-*Needs:* §4.24, §4.18, §4.22, §4.16, §4.15, §4.14, §4.10, §4.9, §3.14, §3.17, §3.9, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, DerivedDeRhamCohomology Layer 2, §3.19, §3.15.
+*Needs:* §4.24, §4.18, §4.22, §4.16, §4.15, §4.14, §4.10, §4.9, §3.14, §3.17, §3.9, §3.19, §3.15, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.14, 1.15 and 1.17, DerivedDeRhamCohomology §§2.22 and 2.26.
 
 - `Prismatic.Absolute.nygaardFil`: The absolute filtered complex.
 - `Prismatic.Absolute.nygaardTransition`: `Fil^(m+1)→Fil^m`.
@@ -1416,7 +1356,7 @@ Construct q-divided powers and q-crystalline envelopes over the distinguished cy
 
 ### 5.0 Complete delta-base framing foundations
 
-*Needs:* §5.1 (polynomial and Laurent q-integers); PerfectoidQuotients §0.0 (complete étale δ-extension); PrismaticCohomology §0.6 (torsion-free Frobenius reconstruction); DerivedModuleAlgebra §§1.1–1.9 and DerivedDeRhamCohomology Layer 1 (completion); Mathlib `Polynomial.derivative`.
+*Needs:* §5.1 (polynomial and Laurent q-integers); PerfectoidQuotients §0.0 (complete étale δ-extension); PrismaticCohomology §0.6 (torsion-free Frobenius reconstruction); DerivedModuleAlgebra §§1.1–1.9 (completion); DerivedDeRhamCohomology §§1.10 and 1.11 (flatness from complete flatness over Noetherian rings, quotient completeness); Mathlib `Polynomial.derivative`.
 
 Put `t=q−1, K=(t)` or `(p,t)`. `FramedAlgebra` is a discrete classically and derived K-complete D-algebra P with K-completely ind-étale framing `D[X_s]^∧_K→P` (or toric `X_s^±1`), with discrete source, classically complete `P/t` and `P/(tX_s)`, and each `tX_s` regular. These quotient conditions ensure actual divisibility, not just membership in a closed principal ideal. q becomes a unit after completion. Unique infinitesimal lifting of coordinate scaling constructs commuting D-automorphisms `γ_s`, with `γ_s(X_u)=q^(δ_su)X_u, γ_s−1` divisible by `tX_s`, inverse scaling by `q^−1` and identity modulo t. Coordinate-injective maps intertwine them, and extra target directions fix the image. (SQDEF §3, pp.6–7; BS22 Construction 16.19 and footnote 21, p.114.)
 
@@ -1491,7 +1431,7 @@ Completeness of the ideal is part of the definition (BS22 Remark 16.3`(a)`, Coro
 
 (BS22, Definition 16.2; p. 106; BS22, Definition 16.2, the paragraph after it; p. 106.)
 
-*Needs:* §5.1, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.73, PrismaticCohomology §0.77, PrismaticCohomology §0.81, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, Mathlib `IsAdicComplete`.
+*Needs:* §5.1, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.73, PrismaticCohomology §0.77, PrismaticCohomology §0.81, DerivedModuleAlgebra §§1.1–1.9, Mathlib `IsAdicComplete`.
 
 - `QCrys.QPDPair`: The complete δ-pair with the three stated conditions, using DerivedDeRhamCohomology Layer 1 for Tor-amplitude.
 - `QCrys.QPDPair.Hom`: δ-maps preserving q and the ideals.
@@ -1519,7 +1459,7 @@ Divided powers must lie in I, not just D; p-regularity makes them unique.
 
 (BS22, Remark 16.3; p. 107; BS22, Remark 16.4; p. 107.)
 
-*Needs:* PrismaticCohomology §1.10, §5.2, §5.1, Mathlib `DividedPowers`, DerivedDeRhamCohomology §§PD.1–PD.2, PD.4–PD.7; CrystallineCohomology §§CR.DDR.5.20–CR.DDR.5.21, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, PrismaticCohomology §0.74.
+*Needs:* §5.2, §5.1, PrismaticCohomology §1.10, Mathlib `DividedPowers`, DerivedDeRhamCohomology §§PD.1–PD.2, PD.4–PD.7; CrystallineCohomology §§CR.DDR.5.20–CR.DDR.5.21, DerivedModuleAlgebra §§1.1–1.9, PrismaticCohomology §0.74.
 
 **Proof route.** (⇐ of the characterization) With `q = 1` one has `[p]_q = p` and `γ(x) = x^p/p`, which lies in I by the divided-power hypothesis; D is p-torsion-free and p-complete, so `(D, (p))` is a bounded prism, and `D/(q−1) = D` gives condition (3) of §5.2.
 
@@ -1530,7 +1470,7 @@ Divided powers must lie in I, not just D; p-regularity makes them unique.
 
 (BS22, Lemma 16.5 and its proof; p. 107.)
 
-*Needs:* PrismaticCohomology §1.10, §5.2, §5.1, §5.3, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, PrismaticCohomology §0.81.
+*Needs:* §5.2, §5.1, §5.3, PrismaticCohomology §1.10, DerivedModuleAlgebra §§1.1–1.9, PrismaticCohomology §0.81.
 
 **Proof route.** `(1)` For `f ∈ I, φ(f) = f^p + pδ(f) ∈ [p]_q D`, so `f^p ∈ (p, [p]_q)`; derived `(p,[p]_q)`-completeness gives derived f^p-completeness, hence derived f-completeness.
 
@@ -1541,7 +1481,7 @@ Divided powers must lie in I, not just D; p-regularity makes them unique.
 
 (BS22, Lemma 16.7 and its proof; p. 108; BS22, Corollary 16.8 and its proof; p. 109; BS22, Example 16.9 (1); p. 109.)
 
-*Needs:* §5.1, §5.2, PrismaticCohomology §0.77, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.3, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §5.1, §5.2, PrismaticCohomology §0.77, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.3, DerivedModuleAlgebra §§1.1–1.9.
 
 **Proof route.** `(a)`, direct argument: apply `δ` to `[p]_q·z = φ(f)` and use `δ∘φ = φ∘δ` and the product formula for `δ: φ(δ(f)) = δ(z)·φ([p]_q) + z^p·δ([p]_q)`. With `φ([p]_q) = [p]_q^p + pδ([p]_q)` this gives `φ(z) − φ(δ(f)) = (1 − δ([p]_q))·φ(z) − δ(z)·[p]_q^p`, which lies in `[p]_q D` by the congruence `δ([p]_q) ≡ 1` mod `[p]_q` of §5.1.
 
@@ -1563,7 +1503,7 @@ For q-PD `(D,I)`, complete completely flat δ-D-algebra P and finite completely 
 
 (BS22, Lemma 16.10 `(1)`–`(2)` and its proof, with the quotient-completeness hypothesis above; pp. 110–111; BS22, Construction 16.13 and Remark 16.16; pp. 111–112.)
 
-*Needs:* §5.2, §5.4, §5.5, §5.1, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.60, PrismaticCohomology §0.69, PrismaticCohomology §0.81, DerivedDeRhamCohomology §§PD.1–PD.2, PD.4–PD.7; CrystallineCohomology §§CR.DDR.5.20–CR.DDR.5.21, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §5.2, §5.4, §5.5, §5.1, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.60, PrismaticCohomology §0.69, PrismaticCohomology §0.81, DerivedDeRhamCohomology §§PD.1–PD.2, PD.4–PD.7; CrystallineCohomology §§CR.DDR.5.20–CR.DDR.5.21, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §1.22, PrismaticCohomology §0.70.
 
 - `QCrys.envelope`: The specified envelope `D_(J,q)(P)`.
 - `QCrys.envelopeMap`: `P→E`.
@@ -1599,7 +1539,7 @@ For the quotient assertion with `P/J` derived complete, the completed PD-envelop
 
 (BS22, Lemma 16.10 (3); p. 110; BS22, Lemma 16.11 and its proof; p. 111.)
 
-*Needs:* §5.7, §5.3, PrismaticCohomology §0.69, PerfectoidSpaces §P4.15.2, DerivedDeRhamCohomology §§PD.1–PD.2, PD.4–PD.7; CrystallineCohomology §§CR.DDR.5.20–CR.DDR.5.21, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §5.7, §5.3, PrismaticCohomology §0.69, PerfectoidSpaces §P4.15.2, DerivedDeRhamCohomology §§PD.1–PD.2, PD.4–PD.7; CrystallineCohomology §§CR.DDR.5.20–CR.DDR.5.21, DerivedModuleAlgebra §§1.1–1.9.
 
 **Proof route.** `(a) E` is the free derived complete δ-P-algebra on the elements `φ(x_i)/[p]_q`, and complete regularity relative to the base is stable under base change, so the construction commutes with completed base change; K′ is identified by the universal property.
 
@@ -1611,7 +1551,7 @@ For q-PD `(D,I)` and p-completely smooth `R/D/I`, define (`R/D)_(`q-crys) as the
 
 (BS22, Definition 16.12; p. 111.)
 
-*Needs:* §5.2, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1, EnhancedDerivedSheaves §E5:abstract.2.
+*Needs:* §5.2, DerivedModuleAlgebra §§1.1–1.9, EnhancedDerivedSheaves §E5:abstract.2.
 
 - `QCrys.Thickening`: Relative q-PD thickenings with `R→E/J`.
 - `QCrys.Thickening.Hom`: Pair maps commuting with D,R.
@@ -1651,7 +1591,7 @@ This supplies §5.7’s quotient hypothesis after local regular presentations an
 
 (BS22, Construction 16.13; pp. 111–112; BS22, Remark 16.16; p. 112; Stacks, Tag [0920](https://stacks.math.columbia.edu/tag/0920), the Koszul description of derived completion.)
 
-*Needs:* §5.9, §5.7, §5.8, §5.4, PrismaticCohomology §0.55, PrismaticCohomology §1.7, EnhancedDerivedSheaves Layer E2, CrystallineCohomology Layer CR.2, §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.4, CR.DDR.5.8–CR.DDR.5.10, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §5.9, §5.7, §5.8, §5.4, PrismaticCohomology §0.55, PrismaticCohomology §1.7, EnhancedDerivedSheaves Layer E2, CrystallineCohomology Layer CR.2, §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.4, CR.DDR.5.8–CR.DDR.5.10, DerivedModuleAlgebra §§1.1–1.9.
 
 - `QCrys.cechAlexanderComplex`: The envelope cosimplicial cochain complex.
 - `QCrys.cechAlexanderIso`: Its identification with `qΩ`.
@@ -1704,7 +1644,7 @@ For q-PD `(D,I)` and smooth `R/D/I`, put `R¹=R⊗̂_(D/I,φ_D)D/[p]_q`; `φ_D(I
 
 (BS22, Theorem 16.18; p. 113; BS22, Theorem 16.18, proof; p. 113.)
 
-*Needs:* §5.12, §5.11, §5.10, §5.9, §5.4, PrismaticCohomology §1.2, PrismaticCohomology §1.4, PrismaticCohomology §1.21, PrismaticCohomology §1.14, PrismaticCohomology §1.9, PrismaticCohomology §0.74, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §5.12, §5.11, §5.10, §5.9, §5.4, PrismaticCohomology §1.2, PrismaticCohomology §1.4, PrismaticCohomology §1.21, PrismaticCohomology §1.14, PrismaticCohomology §1.9, PrismaticCohomology §0.74, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.11.1 and 1.12.
 
 **Proof route.** Construction of `α`: for `(E, J)` in the site, `φ_E(J) ⊂ [p]_q E`, so `φ_E` induces `a φ_D`-linear map `R → E/J → E/([p]_q)`, hence a D-linear map `R^{(1)} → E/([p]_q)` and an object of the prismatic site of `R^{(1)}` over `(D, ([p]_q))`; evaluating the prismatic structure sheaf gives `α`.
 
@@ -1718,7 +1658,7 @@ The topology is `(p,q−1)`, not merely p-adic: scaling must be infinitesimally 
 
 (BS22, Construction 16.19; p. 114; BS22, Construction 16.20, opening; p. 114.)
 
-*Needs:* §5.2, §5.7, §5.0, PrismaticCohomology §0.6, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1.
+*Needs:* §5.2, §5.7, §5.0, PrismaticCohomology §0.6, DerivedModuleAlgebra §§1.1–1.9.
 
 - `QCrys.FramedAlgebra`: §5.0’s framed algebra with the added `δ(X_s)=0`.
 - `QCrys.FramedAlgebra.delta_coord`: `δ(X_s)=0`.
@@ -2035,6 +1975,84 @@ PrismaticCohomology Layers 0–2, Layer 3; AInfCohomology Layer AI.1, AInfCohomo
 ## Downstream consumers
 
 PrismaticCohomologyPartIII Layers 6–7 consumes the Nygaard, absolute and q-comparison theory. Its syntomic complexes `Z_p(n)` are built from the Nygaard completion `Δ̂_S` of §3.20, with the filtration, Frobenius and divided Frobenius of §§3.10 and 3.20 and the twists `Δ̂{n}` of §3.9, without passing through topological Hochschild homology; its graded prismatic Beilinson square compares `Δ̂_S` with `π_0 TC^-(S; Z_p)` through the prismatic recognition statements of §3.26 and supplies the trace-theoretic inputs of BS22 Theorem 13.1 (BMS2 Corollary 9.12 and Theorem 8.17), identifying the BMS2 syntomic complexes with its own; and it uses the Frobenius isogeny of §3.18 on prismatic F-crystals of geometric origin. PrismaticCohomologyPartIV Layer 8 uses the logarithmic adapters of PrismaticCohomologyPartIII and the `Lη_I` factorisation of §3.16. HabiroCohomologyFoundations uses the local q-crystalline comparison of §5.21. PadicHodgeTheory and CohomologyComparisons consume the comparison interfaces; CohomologyComparisons §1.7 proves, from the primitive comparison of §5.23 and the specialisations of §5.24, the agreement with its separately constructed crystalline, de Rham and étale specialization maps, and its §1.11 takes the syntomic coefficients from §§4.25–4.31.
+
+## Scope and ownership
+
+The four roadmaps form the chain PrismaticCohomology (Layers 0–2) → PrismaticCohomologyPartII (Layers 3–5) → PrismaticCohomologyPartIII (Layers 6–7) → PrismaticCohomologyPartIV (Layer 8). Layer and section labels agree across the four parts. PerfectoidQuotients → AInfCohomology precede this chain; PadicHodgeTheory consumes it.
+
+This part consumes PrismaticCohomology Layers 0–2; PrismaticCohomologyPartIII and PrismaticCohomologyPartIV are downstream consumers. It owns canonical prism twists, the relative Nygaard filtration, the Cartier–Witt and absolute constructions, and the framed q-models. AInfCohomology supplies décalage and `AΩ`; ordinary monoidal derived and formal-stack foundations remain imports. The local enhancements and all-coordinate comparison maps are specified in Layers 3–5.
+
+This roadmap owns the primitive AΩ/prismatic comparison (§5.23), the perfect-prism η-uniqueness theorem (§5.25), and absolute Nygaard, twist and divided-Frobenius data (§§3.9, 3.20, 4.25–4.31). These are the primitive inputs for CohomologyComparisons §1.7's agreement with its chosen crystalline, de Rham and étale specialization maps and §1.11's syntomic coefficients. On A_inf coefficients, §3.9 identifies the general prism twist with the line supplied by AInfCohomology §AI.0:integral.1.
+
+Generalized Cartier divisors are supplied by SchemeAndStackFoundations §1.21; §4.2 records the imported interface for Cartier–Witt geometry.
+
+## Exact supplier contracts
+
+A supplier row specifies the interface used, under the hypotheses shown. Its theories are imported. Each target lists its own additional prerequisites.
+
+| Supplier | Layers | Required interface |
+| --- | --- | --- |
+| DGAInfinity Layer 1 | 5 | Unital cochain DG algebras, their morphisms and signed tensor products over a commutative coefficient ring. Section 5.18 constructs its specific skew product on this supplied kind of algebra. |
+| DerivedDeRhamCohomology §§PD.1–PD.2, PD.4–PD.7; CrystallineCohomology §§CR.DDR.5.20–CR.DDR.5.21 | 3, 4, 5 | PD envelopes with their initial property and flat base change, including p-completion. For p-torsion-free B and a sequence regular modulo p, retain p-torsion-freeness; in characteristic p use the divided-power monomial basis. `A_crys(S)` is the initial p-complete PD thickening of a semiperfect `F_p`-algebra S, with Frobenius and PD/conjugate filtrations. The `γ_p`-stability and `γ_k∘γ_p` identities are used with their p-torsion-free hypotheses (BS22 Lemmas 2.38, 16.11). |
+| CrystallineCohomology §CR.DDR.5.18 | 3, 4 | For quasiregular semiperfect `S` over `F_p`, `LWΩ_S = A_crys(S)` is a p-torsion-free ring in degree zero, its Nygaard levels are degree-zero submodules, and `φ_i` mod p on `gr_N^i` injects into `dR_(S/F_p)` with image `Fil_i^conj`. Sections 3.5 and 4.30 cite this as the characteristic-p instance of the Nygaard graded comparison and do not construct it again. |
+| DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology Layer 1 | 3, 4, 5 | Derived completion at a finitely generated ideal, completed tensors, Nakayama and complete-flat descent; complete Tor-amplitude and the bounded-torsion discreteness criterion (BMS2 Lemmas 4.4–4.7). Filtered derived categories, Day tensor, graded pieces, completion, Beilinson t-structure/heart and Bocksteins retain their enhanced coherences. Derived complete M with perfect reduction is perfect. Negative tensor powers of invertible ideals are allowed; no unqualified classical-completion comparison is assumed. |
+| PrismaticCohomology §1.10 | 3–5 | Completed base change along a map of finite J-complete Tor-amplitude commutes with totalization of cosimplicial complexes with a common cohomological lower bound, for a finitely generated ideal J. The q-PD application is the Layer 3 subsection *Imported completed base change and totalization*. |
+| DerivedModuleAlgebra §§0.4–0.17, 0.25; DerivedDeRhamCohomology §1.23, §§5.1–5.4 | 4 | Full cotangent complexes, transitivity, derived exterior/divided powers, décalage `∧^i(M[1])≃Γ^i(M)[i]`, p-complete Tor-amplitude and quasisyntomic/QRSP predicates. Square-zero deformation classes, map-lifting and uniqueness under cotangent vanishing are affine inputs; scheme lifting groupoids are PrismaticCohomology §2.6. |
+| DerivedDeRhamCohomology Layer 2 | 3, 4 | Derived p-complete de Rham algebras with Hodge filtration, polynomial models, continuous forms for smooth algebras and crystalline base change; the logarithmic constructors are DerivedDeRhamCohomology §6.20. Comparison maps preserve multiplication and the stated filtrations. |
+| DerivedDeRhamCohomology §§5.1–5.7 | 3, 4, 5 | Quasisyntomic site and QRSP basis, completed faithfully flat cotangent-power descent, unfolding from QRSP objects and completed left Kan extension. BMS2 Lemma 4.34 supplies the relative cotangent-flatness condition only in its perfect-base range. |
+| CrystallineCohomology Layer CR.2, §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.4, CR.DDR.5.8–CR.DDR.5.10 | 3, 4, 5 | Crystalline–de Rham comparison on smooth lifts and its polynomial/derived extension with Frobenius and completed base change. No singular site comparison follows from the smooth theorem alone. |
+| EnhancedDerivedSheaves Layer E2 | 5 | Enhanced sheaves, hypercovers, effective epimorphisms, cohomological descent and replete-topos limits. Use space-valued fpqc sheafification, not just groupoid stackification. |
+| DerivedDeRhamCohomology §4.2; CrystallineCohomology §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.4, CR.DDR.5.8–CR.DDR.5.10 | 4 | The PD conjugate filtration and the derived de Rham–crystalline realization, with completed filtered modules and base change in their stated ranges; prismatic F-crystal comparison and integral lattice descent are local targets. |
+| SchemeAndStackFoundations §§1.1, 1.18–1.22 | 4 | Affine module/vector-bundle faithfully flat descent, stacks in groupoids, quotient stacks and line bundles with a section. Complete formal QCoh, compatible-tower effectivity and punctured derived-completion descent have explicit local owners where used. |
+| AInfCohomology §AI.0:integral.1 | 3–5 | `AInf.bkTwist`: the intrinsic A_inf coefficient line, its divided conormal projections, integer tensor and dual powers, and Frobenius. Section 3.9 constructs `Prismatic.BKTwist.ainfTwistIso` to identify the general prism twist with this supplied line in its coefficient range. |
+| AInfCohomology Layer AI.1 | 3, 5 | Derived `Lη` for an invertible ideal, torsion-free `η`-models, cohomology/truncation and Bockstein reduction, with the lax symmetric monoidal refinement and all coherences of §§AI.1.3–AI.1.4, hence functoriality on `E∞` algebras. Completed commuting-endomorphism Koszul models retain the exterior degree/sign adapter. |
+| EnhancedDerivedSheaves Layer E3 | 3, 5 | Coherent left/right Kan extensions, sifted colimits, totalizations and adjunctions in enhanced categories. Polynomial animation uses its universal property, not a choice of a single resolution. |
+| EnhancedDerivedSheaves Layer E5:animation | 3 | Animated commutative rings and prelog analogues, compact projective polynomial generators, free resolutions and the nonabelian-derived universal property. Completion and algebra structures use DerivedModuleAlgebra §§1.1–1.9, DerivedDeRhamCohomology Layer 1 and EnhancedDerivedSheaves Layer E5:abstract. |
+| CrystallineCohomology Layer CR.4 | 4 | de Rham–Witt and logarithmic de Rham–Witt sheaves on smooth characteristic-p schemes, Frobenius/Verschiebung/Nygaard operators, Cartier and crystalline comparisons, and their pro-étale coefficient range. |
+| AInfCohomology §§AI.3.1–AI.3.3 | 5 | `AΩ` on small smooth formal charts over the supplied complete algebraically closed characteristic-zero coefficient field, with Frobenius. Its étale, Hodge–Tate and crystalline specializations are §§AI.4.1–AI.4.4. Section 5.22 includes the chart construction over an arbitrary characteristic-zero perfectoid field containing all p-power roots of unity. |
+| AInfCohomology §§AI.3.2–AI.3.3, AI.4.1–AI.4.4 | 5 | Framed q-de Rham computations of `AΩ` and completed Čech/Koszul models with coordinate-injective maps (§§AI.3.2–AI.3.3), together with the specializations of §§AI.4.1–AI.4.4. Arbitrary coordinate identifications and multiplicative `E₁` coherence are constructed in §§5.18, 5.22. |
+| DerivedDeRhamCohomology Layer 3 | 3 | Polynomial Cartier maps and completed derived Cartier comparison, compatible with cotangent transitivity and the conjugate filtration. |
+| SchemeAndStackFoundations §§1.15, 1.18, 1.21 | 4 | Generic prestacks, groupoid stacks, torsors, stackification, 2-fibre products and quotient stacks on the fpqc site. Space-valued formal stacks and enhanced QCoh are the additional constructions of §4.0. |
+| PerfectoidSpaces §§P1.16–P1.18, P4.15.2–P4.15.5; PerfectoidQuotients §0.0 | 3–5 | Integral perfectoid rings, `A_inf, θ`, primitive kernels, initial and perfected prisms, semiperfectoid universal quotient, André covers and surjectivity are the same inputs as PrismaticCohomology Scope; complete étale δ-extension and perfectoid Tor-independence come from PerfectoidQuotients. |
+
+### Existing library interface
+
+| Declaration | Provision |
+| --- | --- |
+| Mathlib `WittVector.map` | Witt ring map induced by a coefficient-ring map. |
+| Mathlib `WittVector.ghostComponent` | Each ghost coordinate is a ring homomorphism on infinite Witt vectors. |
+| Mathlib `WittVector.constantCoeff` | The zeroth coordinate as a ring homomorphism. |
+| Mathlib `WittVector` | the p-typical Witt-vector carrier and its existing ring operations; the cofree δ-structure is supplied by PrismaticCohomology §0.56 |
+| Mathlib `WittVector.frobenius` | The Witt vector Frobenius as a ring endomorphism |
+| Mathlib `WittVector.teichmuller` | The Teichmüller lift `R →* 𝕎 R` as a monoid homomorphism; it supplies the Teichmüller coordinate values in §5.22. |
+| Mathlib `WittVector.fontaineTheta` | Fontaine’s map `θ : W(R♭) → R` for a p-adically complete commutative ring with [Fact ¬ IsUnit `(p : R)`]. Its direct use excludes the zero ring; handle the zero-ring perfectoid separately, and derive nonunit p from completeness for a nonzero ring. |
+| Mathlib `Module.Invertible` | Invertible modules: the Cartier divisor condition on a prism ideal |
+| Mathlib `DividedPowers` | Divided power structures on an ideal; the PD ideals obtained by reducing q-PD pairs at `q = 1`. |
+| Mathlib `Polynomial.cyclotomic` | Cyclotomic polynomials: `[p]_q` is the p-th one |
+| Mathlib `Polynomial.cyclotomic_prime` | The p-th cyclotomic polynomial is `1 + X + … + X^(p−1)` |
+| Mathlib `Polynomial.eval_one_cyclotomic_prime` | The p-th cyclotomic polynomial takes the value p at 1 |
+| Mathlib `DerivedCategory` | The derived category of an abelian category (homological complexes up to quasi-isomorphism); a 1-categorical shadow of `D(A)` underlying the enhanced categories used here. |
+| Mathlib `Ideal.Cotangent` | `I/I²` as a module over `R/I`; the Hodge–Tate twist of A/I-modules is built from it. |
+| Mathlib `WittVector.frobenius_verschiebung` | `F(V(x)) = p·x` for every commutative ring; gives `ψ(I) ⊂ pW(A/I)`. |
+| Mathlib `IsAdicComplete` | Classical I-adic completeness (Hausdorff and precomplete), the form of p-completeness available for rings with bounded `p^∞`-torsion |
+| Mathlib `Ideal.comap` | the preimage of an ideal under a ring map; the Nygaard ideal `Fil^i_N B` is the comap of `J^i` under the Frobenius |
+| Mathlib `Ideal.mem_comap` | `x ∈` comap f K ↔ `f x ∈ K`, the membership criterion for the Nygaard ideals |
+| Mathlib `Ideal.map` | the ideal generated by the image of an ideal; the ideals `(φ^r)^*(I) = φ^r(I)A` of a transversal prism |
+| Mathlib `Ideal.toCotangent` | the linear surjection `I → I/I²`, used to state the transition maps of the twist |
+| Mathlib `ModuleCat.extendScalars` | extension of scalars along a ring map as a functor of module categories; base change and Frobenius pullback of the twist |
+| Mathlib `Module.Dual` | the dual module`; I^{-1} = Hom_A(I, A)` in the target of the Frobenius of the twist |
+| Mathlib `Ideal.Quotient.factor` | the ring map `R/S → R/T` for `S ≤ T`; the transition maps of the tower `B/Fil^i_N B` |
+| Mathlib `frobenius` | the Frobenius `x ↦ x^p` of a ring of characteristic p, used in the characteristic-p Witt Frobenius formula |
+| Mathlib `Units` | the unit group `A^×`, used in the unit-group actions on Cartier–Witt divisors |
+| Mathlib `WittVector.frobenius_eq_map_frobenius` | In characteristic `p, F = W`(Frobenius of R); used for the Frobenius of WCart over `F_p`-algebras. |
+| Mathlib `WittVector.verschiebung` | The Verschiebung `V : W(R) → W(R)`, an additive map shifting coordinates`; V(1)` is the point `η`. |
+| Mathlib `WittVector.verschiebung_mul_frobenius` | `V(x F(y)) = V(x) y`; gives `u V(1) = V(F(u))` and `(1 + [ε]) V(y) = V(y)`. |
+| Mathlib `Polynomial.cyclotomic_prime_mul_X_sub_one` | cyclotomic `p R * (X − 1) = X^p − 1`; gives `φ(q−1) = (q−1)[p]_q`. |
+| Mathlib `geom_sum_mul` | `(Σ_{i<n} x^i)(x − 1) = x^n − 1` in any ring; the identity behind `[n]_q (q−1) = q^n − 1`. |
+| Mathlib `comonadicExtendScalars` | Extension of scalars along a faithfully flat ring homomorphism is a comonadic left adjoint; the fpqc stack and quotient-stack interfaces are supplied by SchemeAndStackFoundations §§1.18, 1.21. |
+| Mathlib `CategoryTheory.Pseudofunctor.IsStack` | Stack predicate extending IsPrestack and requiring essential surjectivity of covering-sieve descent functors. |
+| Mathlib `CategoryTheory.Pseudofunctor.DescentData` | Descent objects for a pseudofunctor and a covering family, with pullback maps and the self/composition coherences. |
+| Mathlib `Perfection` | The perfection `{f : ℕ → α // f (n+1)^p = f n}` of a monoid (with a CommMonoid instance via Perfection.submonoid); it encodes the compatible-root systems used for large quasisyntomic algebras (§3.12). |
 
 ## References
 

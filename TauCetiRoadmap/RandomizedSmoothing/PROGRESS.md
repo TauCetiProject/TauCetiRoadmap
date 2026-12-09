@@ -1,0 +1,12 @@
+# Progress log: RandomizedSmoothing
+
+An append-only record of what landed on the RandomizedSmoothing roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"c690a1f9afa9f2f0f592d227b28af8329ec56017","prs":[46308],"roadmap":"RandomizedSmoothing","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+## RandomizedSmoothing: 2026-11-26 to 2026-12-04 (`c690a1f` to `cf3aa02`)
+
+The roadmap's first piece has landed: [Gaussian smoothing](https://taucetiproject.org/docs/TauCeti/Probability/RandomizedSmoothing/Basic.html#TauCeti.Probability.RandomizedSmoothing.smooth) of a function on a finite-dimensional real inner product space, together with the [positivity trichotomy](https://taucetiproject.org/docs/TauCeti/Probability/RandomizedSmoothing/Basic.html#TauCeti.Probability.RandomizedSmoothing.smooth_trichotomy): a smoothed probability function is identically zero, identically one, or strictly between zero and one at every point (TauCeti#46308). Around it sits the basic API, which shows that smoothing keeps values in the unit interval, is monotone, commutes with translation and with taking the complementary probability, and depends only on the almost-everywhere class of the function. A sharper form says that the smoothing equals one at a single point exactly when the function equals one almost everywhere ([`smooth_eq_one_iff`](https://taucetiproject.org/docs/TauCeti/Probability/RandomizedSmoothing/Basic.html#TauCeti.Probability.RandomizedSmoothing.smooth_eq_one_iff)).
+
+The trichotomy needs translates of the Gaussian to have the same null sets, and that input landed as general Gaussian infrastructure. Standard Gaussian measure and Lebesgue measure are mutually absolutely continuous ([`stdGaussian_absolutelyContinuous_volume`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/NullSets.html#TauCeti.Probability.stdGaussian_absolutelyContinuous_volume)), and an affine map with nonzero scalar part preserves Gaussian null sets ([`quasiMeasurePreserving_add_smul_stdGaussian`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/NullSets.html#TauCeti.Probability.quasiMeasurePreserving_add_smul_stdGaussian)). The analytic core of the roadmap has not started yet. That core is the Gaussian shift inequality and the Lipschitz bounds for the smoothed probit that follow from it.
