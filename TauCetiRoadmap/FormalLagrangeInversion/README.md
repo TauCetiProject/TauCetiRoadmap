@@ -956,7 +956,7 @@ the multivariate solution and Good's formula with `lagrangeGoodMatrix` (Layer 6)
 ### From Tau Ceti
 
 - `PowerSeries.logOf_mul`, `PowerSeries.logOf_inj`, `PowerSeries.subst_exp_logOf`,
-  `PowerSeries.logOf_subst_exp` (`TauCeti/RingTheory/PowerSeries/Log.lean`): over a commutative
+  `PowerSeries.logOf_subst_exp` (`TauCeti/RingTheory/PowerSeries/Log/Basic.lean`): over a commutative
   `ℚ`-algebra, `logOf` is multiplicative-to-additive and injective on series with constant
   coefficient `1`, with inverse `exp` (1.1, 1.3).
 - `PowerSeries.exists_pow_eq_of_constantCoeff_eq_pow`
@@ -973,7 +973,7 @@ the multivariate solution and Good's formula with `lagrangeGoodMatrix` (Layer 6)
   its composition law and the residue change of variables for series of order one (4.2, 4.4–4.6).
 - `LaurentSeries.coeff_neg_one_derivative` (`TauCeti/RingTheory/LaurentSeries/Derivative.lean`):
   residues of derivatives vanish (4.2, 4.6).
-- `PowerSeries.map_substInvOfIsUnit` (`TauCeti/RingTheory/PowerSeries/SubstInv.lean`): for
+- `PowerSeries.map_substInvOfIsUnit` (`TauCeti/RingTheory/PowerSeries/Subst/Inv.lean`): for
   `P(0) = 0` and `[X¹] P` a unit, the compositional inverse commutes with every ring homomorphism
   of coefficients (4.6).
 

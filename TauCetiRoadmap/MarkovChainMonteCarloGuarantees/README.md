@@ -731,7 +731,7 @@ stopping rules; continuous-time chains; Langevin and Hamiltonian Monte Carlo
 
 ### From Tau Ceti
 
-- `TauCeti/Probability/Kernel/Matrix.lean`: `ProbabilityTheory.Kernel.toMatrix` and
+- `TauCeti/Probability/Kernel/Matrix/Basic.lean`: `ProbabilityTheory.Kernel.toMatrix` and
   `Kernel.coe_toMatrix_apply` (for a finite kernel, the entry is `κ a {b}`).
 - `TauCeti/Probability/Process/MarkovChain.lean`: `TauCeti.Probability.markovChainLaw ν κ` (the
   path law on `ℕ → S`, a probability measure when `ν` is);

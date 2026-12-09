@@ -1545,7 +1545,7 @@ row follows from its equal-level case, since agreement at all good indices inclu
 agreement at the good primes.
 
 The native elliptic substrate is supplied by
-`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois`:
+`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic`:
 `WeierstrassCurve.pointGaloisAction` acts on geometric points and
 `WeierstrassCurve.torsionGaloisAction` restricts it to Mathlib's `AddSubgroup.torsionBy`.
 The action preserves addition and the point at infinity, and its restriction agrees with
