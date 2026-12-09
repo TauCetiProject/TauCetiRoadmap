@@ -7,8 +7,9 @@ public import Mathlib
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 definitions and targets against Mathlib, with proofs left as `sorry`. The supplier definitions
-`Nreal`, `theta`, `CoherenceConstantSq`, `planckLengthSq`, and `bitArea` are redeclared locally
-only so the file elaborates against Mathlib alone.
+`theta`, `coherenceConstantSq`, `CM` (the supplier's `massConstantSq`), `planckLengthSq`, and
+`bitArea` are redeclared locally only so the file elaborates against Mathlib alone; `Nreal` is a
+local abbreviation.
 -/
 
 @[expose] public section
@@ -20,8 +21,8 @@ open scoped Topology
 
 /-! ## Layer 1: Elemental dimensional uncertainty bit threshold (`CM` and `bitsAvailable`) -/
 
-/-- Effective chain parameter `N = d + 1` as a real number (supplier:
-`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`). -/
+/-- Local abbreviation for `(d : ℝ) + 1`, which the supplier
+`TightBindingDiscreteLatticeAlphaModelDimensionlessGap` writes in full. -/
 noncomputable def Nreal (d : ℕ) : ℝ := (d : ℝ) + 1
 
 /-- Fundamental standing-wave angle `θ_d = π / (d + 1)` (supplier:
@@ -30,12 +31,13 @@ noncomputable def theta (d : ℕ) : ℝ := Real.pi / Nreal d
 
 /-- Squared dimensionless mass constant `C_N(d)²` of the `d`-site open chain (supplier:
 `TightBindingDiscreteLatticeAlphaModelDimensionlessGap`). -/
-noncomputable def CoherenceConstantSq (d : ℕ) : ℝ :=
+noncomputable def coherenceConstantSq (d : ℕ) : ℝ :=
   2 * ((d : ℝ) - 1) / (Nreal d * Real.cos (theta d) ^ 2) *
     (((Nreal d ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)
 
-/-- Positivity defect `CM d = CoherenceConstantSq d - 1` (dimensional bit-gate). -/
-noncomputable def CM (d : ℕ) : ℝ := CoherenceConstantSq d - 1
+/-- Dimensional bit-gate `CM d = coherenceConstantSq d - 1`: the supplier's `massConstantSq d`
+(`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, §5.2). -/
+noncomputable def CM (d : ℕ) : ℝ := coherenceConstantSq d - 1
 
 /-- Squared Planck length `ℓ_P² = G ħ / c³` (supplier: `HorizonThermodynamicsAndUnruh`). -/
 noncomputable def planckLengthSq (G hbar c : ℝ) : ℝ := G * hbar / c ^ 3
