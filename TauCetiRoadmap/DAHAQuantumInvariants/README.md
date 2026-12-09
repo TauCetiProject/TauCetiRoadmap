@@ -282,9 +282,11 @@ so `ι(z)=Q^(−1/2)`. Use the §4.7 fibre `Q_T=Q⁻¹`, whose
 Drinfeld–Jimbo parameter is `√Q_T=ι(z)`. Prove the module isomorphism
 `F:ℂ⊗_(K_z,ι)V_gen(ω₁)≅V_QEA(ω₁;√Q_T)` in the specified
 normalized weight bases, intertwining E_i,F_i,K_y and the supplied coproduct.
-Prove `(F⊗F)∘(ι(s)c_gen) = T_Jimbo∘(F⊗F)`, with the checked-R
-and basis-order normalization of §4.7. Extend the same comparison to tensor
-powers. The reciprocal Q_T is explicit: this does not identify the
+Prove `(F⊗F)∘(ι(s)c_gen) = T_Jimbo∘(F⊗F)`, where `T_Jimbo` is the
+native generator at `q=√Q_T`, with eigenvalues `q` and `−q⁻¹`, namely
+`Q^(−1/2)` and `−Q^(1/2)`. The scaled checked-R generator `√Q_T T_Jimbo`
+instead has eigenvalues `Q_T` and `−1`. Retain the basis-order normalization
+of §4.7 and extend the native-generator comparison to tensor powers. The reciprocal Q_T is explicit: this does not identify the
 z=Q^(−1/2) module with the §4.7 fibre at Q itself.
 For generic z, identify the normalized Hecke
 generator with z^(1/N) times the supplied checked braiding
