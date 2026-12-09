@@ -301,18 +301,17 @@ this roadmap; an additional original-Jack integral target would require them.
 The concrete
 Dunkl–Laplace targets above retain their stated modern proof sources.
 
-For the requested circa-2000 open survey, Rösler's *Dunkl operators: theory
-and applications*, arXivmath/0210366v1 (2002), is a verified candidate,
-not a confirmed identification of the remembered article. Its §2.3 discusses
+Rösler's survey *Dunkl operators: theory and applications*,
+arXiv:math/0210366v1 (2002), gives further context. Its §2.3 discusses
 the Fischer/Dunkl pairing and Gaussian integral context; §2.6 defines the
-Fourier-type Dunkl transform on all real coordinates, and Example3.5(3)
+Fourier-type Dunkl transform on all real coordinates, and Examples 3.5(3)
 connects nonsymmetric Jack polynomials to generalized Hermite systems.
 That Fourier-type transform is distinct from the positive-orthant
-Dunkl–Laplace transform in §2.2 here. The survey explicitly omits proofs
-of Theorem2.41 (inversion/Plancherel) and refers to primary sources;
+Dunkl–Laplace transform in §2.2 here. Its Theorem 2.41
+(inversion/Plancherel) is stated without proof and refers to primary sources;
 those statements are supplementary context, not additional targets or
-proof inputs. The survey does not identify Jack's original integral(5),
-its surface domain/measure or the normalization adapter.
+proof inputs. The survey does not discuss Jack's original integral (5)
+or its normalization.
 
 
 No new scalar Selberg theorem, p-adic analysis, all-root-data Dunkl theory,
@@ -343,8 +342,8 @@ targets require substantive kernel and integrability development.
   Definition 6.1, Proposition 6.7, pp. 350–352.
 - M. Rösler, *Dunkl operators: theory and applications*,
   [arXiv:math/0210366v1](https://arxiv.org/abs/math/0210366v1) (2002),
-  §§2.3,2.6 and Example3.5(3), pp.7–9,15–16,20–22; supplementary
-  survey context only, not a proof source for Theorem2.41.
+  §§2.3, 2.6 and Examples 3.5(3), pp. 7–9, 15–16, 20–21; supplementary
+  survey context only; its Theorem 2.41 is stated there without proof.
 - M. Rösler, *Positivity of Dunkl's intertwining operator*, Duke Math. J. 98
   (1999), 445–463, Theorems 1.1–1.2, Proposition 5.1, Corollary 5.3.
 - M. Rösler, *Riesz distributions and the Laplace transform in the Dunkl
