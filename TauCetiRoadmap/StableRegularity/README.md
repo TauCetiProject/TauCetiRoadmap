@@ -37,8 +37,8 @@ Mathlib's regularity.
   tolerance `η` is a `v` with `#(disagree G P b v) < η · #P`. For `η < 1/2` a vote is unique when
   it exists.
 - **Tolerances.** `ε, δ, η, γ, u` are reals in `(0, 1/2)`. Inequalities in the definitions are
-  strict, as in the source. For the goodness splitting lemma in §4.2, `η` may be any real and `γ`
-  any positive real.
+  strict, as in the source. For the sampling estimate and the goodness splitting lemma in
+  §§4.1–4.2, `η` may be any real and `γ` any positive real.
 - **Order property.** Malliaris–Shelah's Definition 2.3: `G` has the `k`-order property when there
   are `a, b : Fin k → V` with `a i ~ b j` and `¬ a j ~ b i` whenever `i < j`. The Notes of
   Malliaris–Shelah use *`k`-edge stable* (no half-graph of length `k` on distinct vertices). A
