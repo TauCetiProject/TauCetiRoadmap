@@ -213,12 +213,14 @@ all `n` coordinates with every `cᵢ = 1`.
 
 ### 4.2 The splitting lemma
 
-Fix `k`, `r ≥ 1`, `η` and `γ > 0` with `η + γ < 1/2`. There is `N` such that for every `G` without
-the `k`-order property and every `η`-good `P` with `#P ≥ N` and `r ∣ #P`, there is an equipartition
-of `P` into `r` blocks, each `(η + γ)`-good. Route: a block of a uniform equipartition is a uniform
-`s`-subset; apply §4.1 to each exceptional set `E_b`, which depends only on the trace of `b` on
-`P` and its vote; union-bound over the traces of §1.1 and the `r` blocks. The related public
-repository `regularity-lemmata` proves this composition step in counting form:
+Fix `k`, `r ≥ 1`, `η` and `γ > 0`. There is `N` such that for every `G` without the `k`-order
+property and every `η`-good `P` with `#P ≥ N` and `r ∣ #P`, there is an equipartition of `P` into
+`r` blocks, each `(η + γ)`-good. Route: a block of a uniform equipartition is a uniform `s`-subset;
+apply §4.1 to each exceptional set `E_b`, which depends only on the trace of `b` on `P` and its
+vote. For each realized trace choose one vote witnessing that `P` is `η`-good; every vertex with
+that trace uses it, so there is at most one exceptional set per trace, and the vote need not be
+unique. Union-bound over the traces of §1.1 and the `r` blocks. Only `γ > 0` is used. The related
+public repository `regularity-lemmata` proves this composition step in counting form:
 `RegularityLemmata.exists_equiv_forall_blocks_window` gives one equal-block partition controlling
 every set of a finite family once the total count of violations is small enough. Corollary: if
 `η + γ ≤ δ(1 − 2δ)`, the blocks are `δ`-excellent (§2.2).

@@ -274,8 +274,7 @@ theorem card_powersetCard_filter_le [DecidableEq V] {P E : Finset V} {r : ℕ} (
 
 /-- §4.2, the splitting lemma: a large `η`-good set whose size `r` divides splits into `r` equal
 `(η + γ)`-good blocks. -/
-theorem exists_isEquipartition_isGood (k r : ℕ) (hr : 0 < r) {η γ : ℝ} (hγ : 0 < γ)
-    (hηγ : η + γ < 1 / 2) :
+theorem exists_isEquipartition_isGood (k r : ℕ) (hr : 0 < r) {η γ : ℝ} (hγ : 0 < γ) :
     ∃ N : ℕ, ∀ {W : Type u} [DecidableEq W] (H : SimpleGraph W) [DecidableRel H.Adj],
       ¬ HasOrderProperty H k → ∀ P : Finset W, IsGood H η P → N ≤ #P → r ∣ #P →
         ∃ Q : Finpartition P, Q.IsEquipartition ∧ #Q.parts = r ∧
