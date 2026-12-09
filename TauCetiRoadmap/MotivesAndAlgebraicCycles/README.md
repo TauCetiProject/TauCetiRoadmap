@@ -10,7 +10,7 @@ The third theorem needs no geometry. An essentially small linear abelian categor
 
 The fourth is a known case of the standard conjectures. Let `X` be smooth projective over a field with `q` elements. Suppose given integer polynomials `Π_i` whose image is `det(1 - TF | H^i)` for every `ℓ`, where `F` is the geometric Frobenius, and whose complex roots have absolute value `q^(-i/2)`. Then the Künneth projectors of `ℓ`-adic cohomology are classes of rational cycles on `X × X`, polynomials in the graph of Frobenius that are the same for every `ℓ`. WeilConjectures, which builds on this roadmap, constructs these polynomials.
 
-The roadmap builds on SchemeAndStackFoundations, which provides Chow groups, intersection theory and Chern classes, and on KTheoryFiniteLocalFields, which provides Bloch's higher cycle complexes. LefschetzStructures compares its Lefschetz structures with the standard conjectures as formulated here; PeriodsAndSpecialValues uses the formal period algebra and its evaluation.
+The roadmap builds on SchemeAndStackFoundations, which provides Chow groups, intersection theory and Chern classes, and on KTheoryFiniteLocalFields, which provides Bloch's higher cycle complexes. Lefschetz constructions use the standard-conjecture predicates formulated here; PeriodsAndSpecialValues uses the formal period algebra and its evaluation.
 
 Layers 0 and 1 build correspondences, adequate relations and the category of pure motives. Layer 2 constructs the Betti, de Rham and étale realizations, and Layer 3 studies numerical motives. Layer 4 builds Voevodsky's motives, Layer 5 builds Nori's, and Layer 6 proves the reconstruction theorems and treats formal periods. Layer 7 formulates the conjectures and proves the stated implications and specified cases; it also treats real varieties and arithmetic heights. The next section gives the order of construction.
 
@@ -140,6 +140,14 @@ inclusion. For smooth support it sends the positive normal Thom class to the
 complex-oriented Borel–Moore fundamental class. Check this identity on each
 normal fibre by excision and the pairing with its orientation generator.
 
+For Betti duality and its restriction and pushforward compatibilities use
+Bloch–Ogus, Definition (1.3), Lemma (1.4), pp.184–185, and the singular-cohomology
+and Borel–Moore example (2.3), p.187. Apply the dimension-bound induction of
+Lemma (2.1.2), p.186, to that Betti example to obtain the semi-purity above.
+The restriction isomorphism then follows from the nested-support sequence
+(1.1.1), pp.182–183. For the fundamental class and cycle map in Borel–Moore
+homology see also Totaro, *PCMI notes 1: Chow groups*, §6, pp.9–10.
+
 **Checks.**
 
 - For empty support every group is zero; full support recovers ordinary cohomology. For nested supports the connecting map raises cohomological degree by one.
@@ -232,7 +240,18 @@ The two projectors of `ℙ¹` determine all four action conventions and identify
 
 ### Dependencies
 
-SchemeAndStackFoundations supplies intersection theory and Picard geometry. The support arguments use its birational layer, the characteristic-power alteration construction of §0.5c, and the cohomology-with-supports/Gersten constructions of §§0.5a–0.5b; their real instances first use §§7.6a–7.6b. The low-degree hypersurface theorem and the torsion-cycle criterion are targets in this layer; the specified quadric data are hypotheses of its worked Check. No category of motives or conjectural cycle-class injectivity is used; the homological conclusion of §0.8 takes its stated geometric cycle map as input.
+SchemeAndStackFoundations supplies intersection theory and Picard geometry.
+For the Betti support construction use CharacteristicClasses §§C2.1, C2.4
+(positive Thom classes and embedding Gysin), ComplexKahlerGeometry §1.2
+(normal bundles), and ComplexComparisonPartII §§C-1.1, C4.5, C6.0
+(analytification, connectedness and stratified topology). The support arguments use
+SchemeAndStackFoundations' birational layer, the characteristic-power alteration
+construction of §0.5c, and the cohomology-with-supports/Gersten constructions of
+§§0.5a–0.5b. Their real instances first use §§7.6a–7.6b. The low-degree hypersurface
+theorem and the torsion-cycle criterion are targets in this layer. The specified
+quadric data are hypotheses of its worked Check. The homological conclusion of
+§0.8 takes its stated geometric cycle map as input and uses the support and
+intersection constructions of this layer.
 
 ## Layer 1: pure motives, twists, and duality
 
@@ -412,7 +431,11 @@ codimension-`r` subvariety `Z⊆X`, define the ordinary rational Betti cycle cla
 `cl_B(Z) ∈ H^{2r}(X(ℂ),ℚ)` as the image of §0.5a's supported fundamental class
 under the map forgetting support. For smooth `Z` this is the embedding Gysin
 image of `1`. Extend linearly to rational cycles and use `(2πi)^r cl_B(Z)` for
-the class in `H^{2r}(r)`. For `X/k` use this cycle map after base change along
+the class in `H^{2r}(r)`. For a general smooth separated finite-type `X/ℂ`,
+apply this construction on the equidimensional open-and-closed piece containing
+`Z`, take `r` to be its codimension in that piece, and extend the class by zero
+to the other pieces. Use Poincaré duality on each piece before extending by zero
+in the projective case. For `X/k` use this cycle map after base change along
 `σ` with the base-changed cycle's multiplicities.
 
 For smooth projective `X/ℂ`, identify `cl_B(Z)` with the Poincaré dual of the
@@ -433,13 +456,22 @@ For any characteristic-zero `k`, construct `DeRhamRealization k` from hypercohom
 
 Use Deligne's totalization and `dlog` conventions to construct the hypercohomological class `c′₁(L)` of Hodge II §2.2.4.1, and define the realization's first Chern class by `c₁,dR(L)=-c′₁(L)`. Equations (2.2.5.1)–(2.2.5.2) identify this negative with the positive exponential-sequence divisor class: for `σ:k→ℂ`, prove `comp_σ(c₁,dR(L))=2πi · c₁,ℤ(L_σ)` after coefficient change to complex cohomology, where `c₁,ℤ` is the positive integral class supplied by ComplexComparisonPartII §C5.4. Prove naturality, tensor additivity and dual negation over every characteristic-zero field, and that §2.4's Chern-character cycle map built with this first Chern class sends `[D]` to `c₁,dR(O(D))`. Supply all the Weil axioms from algebraic duality, the projective-bundle formula and this cycle construction. For `σ:k→ℂ` and `α∈H^{2d}_dR(X/k)`, prove `σ(Tr_dR(α))=(2πi)^(-d) ∫_{X_σ(ℂ)} comp_σ(α)`. Express the same identity as preservation of `H^{2d}(d)→𝟙` with the marked Tate line: `t_dR^⊗d` maps to `(2πi)^(-d)t_B^⊗d`. Thus the degree-`j` part of `(X,p,m)` is multiplied by `(2πi)^(-m)` relative to the raw comparison. (Grothendieck 1966, Theorem 1′, pp.95–96; Hodge II, §§2.2.4–2.2.5, pp.28–29; Deligne 1982, revised pp.8–11.)
 
-*Needs:* SchemeAndStackFoundations §§2.19–2.20 (coherent duality, trace and smooth dualizing modules); ComplexComparisonPartII §§C5.1, C5.3–C5.4 (algebraic de Rham, proper comparison, geometric Hodge theory and complex integration).
+*Needs:* §0.5a (the supported fundamental class and duality with supports);
+ComplexKahlerGeometry §6.4 (integral fundamental class and its local orientation);
+SchemeAndStackFoundations §§2.19–2.20 (coherent duality, trace and smooth dualizing modules);
+ComplexComparisonPartII §§C5.1, C5.3–C5.4 (algebraic de Rham, proper comparison, geometric Hodge theory and complex integration).
 
 **Checks.**
 
 - For a codimension-zero component `Z` of a smooth projective `X/ℂ`, `cl_B(Z)`
   is `1` on that component and `0` on the others. The rank-zero Thom class and
   the map forgetting support give exactly this degree-zero class.
+- For a point `P` in `ℙ¹`, `⟨cl_B(P), [ℙ¹(ℂ)]⟩ = +1` with the complex
+  orientation. The Tate-marked class `(2πi)cl_B(P)` evaluates to `2πi` after
+  passage to complex coefficients.
+- On `X = ℙ¹ ⊔ ℙ²`, the class of a point in the first component belongs to
+  `H²(X(ℂ),ℚ) = ℚ ⊕ ℚ` and is `(h,0)`, where `h` integrates to one on
+  `ℙ¹(ℂ)`. Its codimension is one in the component containing it.
 - Both realizations of `h(ℙ¹)` are a unit in degree zero and `𝟙(-1)` in degree two; the inverse Tate object occurs in degree `-2`.
 - For finite étale `K/k`, `H⁰_dR=K` with field trace, whereas Betti gives a coordinate for every embedding extending `σ`, with trace the sum.
 - An elliptic curve's two odd classes swap with a minus sign; using an unsigned tensor target breaks multiplicativity.
@@ -479,7 +511,10 @@ The divisors of a pointed curve detect graph variance, trace, Tate twist and the
 
 ### Dependencies
 
-Layers 0–1, the exact classical-cohomology contracts, and the rational gamma/Chow comparison. This layer supplies homological equivalence to Layer 3 without using its semisimplicity. The geometric Hodge and relative-pair extensions are explicit constructions, not consequences of the linear-algebraic Hodge API.
+Layers 0–1, the exact classical-cohomology contracts, and the rational gamma/Chow comparison.
+For the Betti cycle map use CharacteristicClasses §§C2.1, C2.4,
+ComplexKahlerGeometry §§1.2, 6.4, and ComplexComparisonPartII §§C-1.1, C4.5, C6.0,
+through §0.5a and the supported-to-ordinary comparison of §2.6. This layer supplies homological equivalence to Layer 3 without using its semisimplicity. The geometric Hodge and relative-pair extensions are explicit constructions, not consequences of the linear-algebraic Hodge API.
 
 ## Layer 3: numerical motives and semisimplicity
 
@@ -1322,10 +1357,14 @@ For a pure Hodge structure `hs` of weight `n` with finite-dimensional rational s
 
 For smooth projective `X/ℂ` of dimension `d`, give `H^i(X,ℚ)` the pure Hodge structure of weight `i` from ComplexComparisonPartII §C5.3, and use the Betti cohomology with supports of §0.5a. Define the coniveau filtration `N^pH^i(X,ℚ)` as the sum, over closed `Y⊆X` of codimension at least `p`, of the kernels of restriction `H^i(X,ℚ)→H^i(X∖Y,ℚ)`, that is, of the images of `H^i_Y(X,ℚ)`; these closed sets are directed under union. Define the Gysin coniveau `Ñ^pH^i(X,ℚ)` as the sum of the images of the Gysin maps `f_*:H^{i-2r}(Z,ℚ)(-r)→H^i(X,ℚ)` over morphisms `f:Z→X` from smooth projective `Z` of pure dimension `d-r` with `r≥p`. The generalized Hodge conjecture in bidegree `(i,p)` is the predicate `N^pH^i(X,ℚ)=L^pH^i(X,ℚ)`; for `X` it is the conjunction over all `i` and `p`. (Grothendieck 1969; Arapura–Kang, §1, p.1.)
 
-Prove unconditionally that `Ñ^p⊆N^p`, by factoring each `f_*` through cohomology supported on `f(Z)`, and that `Ñ^p⊆L^p`: through §7.1's correspondence action each Gysin map is a Hodge morphism out of a twisted structure whose `F^r` is everything, so its image is a rational Hodge substructure inside `F^r⊆F^p`. For `p≤0` all three filtrations are `H^i`. Use §0.5a's semi-purity to show that `N^p`, `Ñ^p` and `L^p` vanish on `H^i` for `i<2p`.
+Prove unconditionally that `Ñ^p⊆N^p`, by factoring each `f_*` through cohomology supported on `f(Z)`, and that `Ñ^p⊆L^p`: through §7.1's correspondence action each Gysin map is a Hodge morphism out of a twisted structure whose `F^r` is everything, so its image is a rational Hodge substructure inside `F^r⊆F^p`. For `p≤0` all three filtrations are `H^i`. By §0.5a's semi-purity `N^p`, and with it `Ñ^p`, vanishes on `H^i` for
+`i<2p`. The Hodge-symmetry argument in the first paragraph gives the vanishing of `L^p` there.
 In degree `2p`, remove the singular locus of `Y_red` and the components of codimension greater than `p`.
 The removed subset has codimension at least `p+1`. The restriction isomorphism of §0.5a identifies the
-supported group with the group on the remaining smooth pieces, generated by their positive Thom classes.
+supported group with the group on the remaining smooth pieces. Each piece is a nonempty
+Zariski-open subset of an irreducible complex component, hence its analytification is connected
+by ComplexComparisonPartII §C4.5. The Thom isomorphism identifies its degree-`2p` supported
+cohomology with `H⁰` of the piece, one copy of `ℚ` generated by its positive Thom class.
 Their images in ordinary cohomology are the classes of the codimension-`p` components by §2.6. Hence `N^pH^{2p}=Ñ^pH^{2p}` is the image of `CH^p(X)_ℚ` under the cycle class of §7.1, `L^pH^{2p}=Hdg^{2p}(X,ℚ)`, and bidegree `(2p,p)` is exactly §7.1's rational Hodge predicate in codimension `p`. The generalized conjecture for `X` therefore implies rational Hodge for `X` in every codimension.
 
 For `f:X→Y` with `dim X=n` and `dim Y=m`, prove `f_*N^pH^i(X,ℚ)⊆N^{p+m-n}H^{i+2(m-n)}(Y,ℚ)` by proper pushforward with supports, and `N^pH^i(X,ℚ)⊗N^qH^j(Y,ℚ)⊆N^{p+q}H^{i+j}(X×Y,ℚ)` under the Künneth product by products with supports; prove the same two statements for `Ñ`. For flat `f`, prove `f^*N^pH^i(Y,ℚ)⊆N^pH^i(X,ℚ)`, since flat preimages keep codimension. For every `f`, prove `f^*Ñ^pH^i(Y,ℚ)⊆Ñ^pH^i(X,ℚ)`: for `g:Z→Y` with `Z` smooth projective of pure dimension `m-r`, `f^*g_*` is the action (§2.3) of the composite of the correspondences of `g_*` and `f^*` (§0.2), a cycle class of dimension `n-r` on `Z×X`, and resolving the components of a representing cycle writes that action as a sum of Gysin maps into `X` from smooth projective varieties of pure dimension `n-r`. Restricting exterior products to the diagonal then gives `Ñ^pH^i(X,ℚ)∪Ñ^qH^j(X,ℚ)⊆Ñ^{p+q}H^{i+j}(X,ℚ)`. If the Gysin description of the next paragraph holds for the target `Y` of `f`, deduce `f^*N^pH^i(Y,ℚ)⊆N^pH^i(X,ℚ)`; if it holds for `X`, deduce `N^pH^i(X,ℚ)∪N^qH^j(X,ℚ)⊆N^{p+q}H^{i+j}(X,ℚ)`. (Arapura–Kang, Theorem 1.1(1)–(3), Corollary 1.2 and the proof of Theorem 1.1(1)–(2), p.2; the flat case, pp.3–4; arXiv v1.)
@@ -1726,7 +1765,10 @@ Layers 0–2 provide Chow operations and geometric realizations; Layers 3–6 pr
 
 ## Downstream consumers
 
-LefschetzStructures, Layer 2 (its §§2.1–2.4), imports §§0.1–0.2, 0.5, 2.2–2.3 and 7.3–7.4 of this roadmap by name; the Künneth components of §2.4 here reach it through the predicate `C_ℚ,H(X)` of §7.3. Its geometric Weil structure consists of this minimal theory equipped with separately stated weak/hard Lefschetz data. The forgetful map retains the underlying graded theory, cycle maps, traces and Tate markings, and hence its correspondence actions. Its correspondences use the same componentwise degrees, composition, exterior products and transpose, its homological/numerical comparison uses the same kernels, and its dictionary is with the rational-cycle predicates of §7.3, not with predicates of its own. Its Lefschetz linear algebra specializes these interfaces with an ample class. The algebra of algebraic cohomological operators uses the images of correspondences of every degree: `L` comes from correspondence degree `1`, and under B the Lefschetz inverse `Λ` comes from degree `-1`. Restricting to `CH^d(X×X)_ℚ` would retain only operators preserving cohomological degree. The shared implications and curve results are supplied here, with their Lefschetz hypotheses carried where used.
+Applications that equip a Weil theory with weak and hard Lefschetz data use the shared
+interfaces of §§0.1–0.2, 0.5, 2.2–2.4 and 7.3–7.4. The Künneth components of §2.4 are expressed
+by the predicate `C_ℚ,H(X)` of §7.3. Such a geometric Weil structure consists of this minimal
+theory equipped with separately stated weak and hard Lefschetz data. The forgetful map retains the underlying graded theory, cycle maps, traces and Tate markings, and hence its correspondence actions. Its correspondences use the same componentwise degrees, composition, exterior products and transpose, its homological/numerical comparison uses the same kernels, and its dictionary is with the rational-cycle predicates of §7.3, not with predicates of its own. Its Lefschetz linear algebra specializes these interfaces with an ample class. The algebra of algebraic cohomological operators uses the images of correspondences of every degree: `L` comes from correspondence degree `1`, and under B the Lefschetz inverse `Λ` comes from degree `-1`. Restricting to `CH^d(X×X)_ℚ` would retain only operators preserving cohomological degree. The shared implications and curve results are supplied here, with their Lefschetz hypotheses carried where used.
 
 Sections 6.1–6.4 supply generic neutral recognition, finite-type and characteristic-zero connectedness recognition, finite-piece relative reconstruction, coalgebra assembly, bialgebra reconstruction and the rigidity antipode to **PadicDifferentialEquationsAndRigidCohomology** RD.6.64 and **GeometricSatakeAndFusion** GS4. Their geometric categories and verification of the recognition hypotheses are applications. The retained RD6 neutral-recognition signature and GS4 named reconstruction contracts are application adapters: each is obtained by applying §§6.1–6.4 to its category and fiber, with the general proofs owned here.
 
@@ -1744,7 +1786,8 @@ The finite-field Künneth theorem of §7.4 takes the canonical integral factor f
 
 This roadmap owns graded correspondences, adequate relations on cycles, the contravariant category of pure motives, realization compatibility, numerical semisimplicity, finite correspondences, effective and geometric motives and their higher-Chow comparisons, Nori's diagram construction and its geometric realization, neutral and relative Tannaka reconstruction, and formal periods. It also owns the interfaces that distinguish rational, integral, equivariant, and arithmetic cycle conjectures, including Grothendieck's generalized Hodge conjecture and the coniveau and level filtrations it compares. Building the full constructions and the proof routes above is part of the roadmap: a theorem about an abstract realization does not supply a geometric realization.
 
-The shared cycle/cohomology core is §§0.1–0.2, 0.5 and 2.2–2.4: componentwise graded correspondences and their actions, minimal classical Weil cohomology, and homological/numerical equivalence. Sections 7.3–7.4 own the shared standard-conjecture predicates, their general implications and the curve case. **LefschetzStructures**, Layer 2, consumes these interfaces to compare its Lefschetz-structure properties with the predicates of §7.3. Weak and hard Lefschetz are additional data on the minimal Weil theory; forgetting those data preserves grading, cycle maps, traces, Tate markings and correspondence actions. The normalized realizations and motive-specific consequences belong here.
+The shared cycle/cohomology core is §§0.1–0.2, 0.5 and 2.2–2.4: componentwise graded correspondences and their actions, minimal classical Weil cohomology, and homological/numerical equivalence. Sections 7.3–7.4 own the shared standard-conjecture predicates, their general implications and the curve case. For geometric Weil theories with Lefschetz data, these interfaces support comparison
+with the predicates of §7.3. Weak and hard Lefschetz are additional data on the minimal Weil theory; forgetting those data preserves grading, cycle maps, traces, Tate markings and correspondence actions. The normalized realizations and motive-specific consequences belong here.
 
 Ordinary cycles, rational equivalence, refined intersection, projective bundles, Chern classes, degree, and Riemann–Roch belong to **SchemeAndStackFoundations**, §§5.1–5.8 (intersection theory). **KTheoryFiniteLocalFields**, §3.0a (`motivicCycles`), supplies Bloch's higher-cycle complexes, higher Chow groups, derived coefficients and their moving, localization, homotopy, product and transfer theory, consumed in §§4.7–4.8. This roadmap constructs finite correspondences, presheaves and Nisnevich sheaves with transfers, Suslin and Tate complexes, effective `𝔸¹` localization, relative-cycle specialization, cancellation, and the cdh comparison in §§4.1–4.10, followed by the motive-category comparisons in §§4.15–4.18. **MotivicEtaleKTheory** consumes these motivic constructions for its downstream comparisons and K-theoretic applications. Algebraic K-theory operations and the rational gamma-filtration comparison belong to **SchemeKTheoryOperations**, §§7.1–7.2.
 
@@ -1756,7 +1799,7 @@ The additive Grothendieck group of a triangulated category is Tau Ceti's `Triang
 
 ## Exact supplier contracts
 
-The four direct open-roadmap inputs are resolution from **ResolutionOfSingularitiesCharacteristicZero**, complex comparison from **ComplexComparisonPartII**, rational K-theory from **SchemeKTheoryOperations** and higher cycles from **KTheoryFiniteLocalFields**. The contracts below specify the sections and hypotheses used. The transitive prerequisites also include other authors' new roadmaps: GroebnerGeometry G4 supplies the ordinary associated-graded core used by ResolutionOfSingularitiesCharacteristicZero §1.10 and precedes it in the merge order. The motivic layers consume the resolution outputs specified below. LefschetzStructures and the reconstruction consumers receive the shared interfaces described under Downstream consumers.
+The four direct open-roadmap inputs are resolution from **ResolutionOfSingularitiesCharacteristicZero**, complex comparison from **ComplexComparisonPartII**, rational K-theory from **SchemeKTheoryOperations** and higher cycles from **KTheoryFiniteLocalFields**. The contracts below specify the sections and hypotheses used. The transitive prerequisites also include other authors' new roadmaps: GroebnerGeometry G4 supplies the ordinary associated-graded core used by ResolutionOfSingularitiesCharacteristicZero §1.10 and precedes it in the merge order. The motivic layers consume the resolution outputs specified below. Lefschetz applications and reconstruction consumers use the shared interfaces described under Downstream consumers.
 
 ### From Mathlib and Tau Ceti
 
@@ -1780,8 +1823,9 @@ From **SchemeAndStackFoundations**, §§2.12–2.14 supply `Nisnevich.nisnevichT
 
 **DifferentialGeometry**, Layers 5–8, supplies the analytic de Rham complex, Stokes, integration and analytic de Rham theorem, using Tau Ceti's singular cohomology and **AlgebraicTopology**, Stages 2–3 and 6 (relative cohomology, cup products, duality and cohomological Mayer–Vietoris). The algebraic-to-analytic comparison and compatibility with algebraic cycles remain the geometric supplier contract below; analytic de Rham alone does not provide them.
 
-For the Thom construction in §§0.5a and 2.6, **ComplexComparisonPartII** §§C-1.1 and C6.0
-supply analytification and the topology of the algebraically stratified complex points.
+For the Thom construction in §§0.5a and 2.6, **ComplexComparisonPartII** §§C-1.1, C4.5 and C6.0
+supply analytification, connectedness of the analytification of a nonempty Zariski-open
+subset of an irreducible complex variety, and the topology of algebraically stratified complex points.
 **SchemeAndStackFoundations** §0.7 supplies the dimension and codimension formulas.
 **ComplexKahlerGeometry** §1.2 supplies the holomorphic submanifold and normal bundle interfaces,
 and §6.4 supplies the integral fundamental class of a compact pure-dimensional analytic subvariety
@@ -1817,7 +1861,13 @@ Locators above use printed pages unless a version or PDF page is stated. The fol
 - M. Temkin, [Tame distillation and desingularization by p-alterations](https://math.huji.ac.il/~temkin/papers/Tame_Distillation.pdf), Ann. Math. 186 (2017), pp.97–126, Theorem 4.3.1.
 - J.-L. Colliot-Thélène and C. Voisin, [Cohomologie non ramifiée et conjecture de Hodge entière](https://www.cmls.polytechnique.fr/perso/voisin/Articlesweb/CTVoisin13juin11.pdf), 2011 preprint, especially §§2–3 and Appendix.
 - J. Kollár, [Esnault–Levine–Wittenberg indices](https://arxiv.org/pdf/1312.3923v2), §2, Proposition 14, p.4.
-- S. Bloch and A. Ogus, [Gersten’s conjecture and the homology of schemes](https://www.numdam.org/article/ASENS_1974_4_7_2_181_0.pdf), Theorem 4.2, p.190, and §§4–7 for the Gersten proof under the duality-with-supports axioms.
+- S. Bloch and A. Ogus, [Gersten’s conjecture and the homology of schemes](https://www.numdam.org/article/ASENS_1974_4_7_2_181_0.pdf),
+  Ann. Sci. École Norm. Sup. (4) 7 (1974), 181–201. Definition (1.3) and Lemma (1.4),
+  pp.184–185, give duality with supports and its compatibilities. Lemma (2.1.2), p.186,
+  gives the dimension-bound induction; Example (2.3), p.187, specifies Betti cohomology
+  and Borel–Moore homology. Theorem 4.2, p.190, and §§4–7 give the Gersten proof.
+- B. Totaro, [PCMI notes 1: Chow groups](https://www.ias.edu/sites/default/files/pcmi1.pdf),
+  July 2024, §6, pp.9–10, for Borel–Moore homology, complex orientations and the cycle map.
 - S. Bloch, [Torsion algebraic cycles and a theorem of Roitman](https://www.numdam.org/item/CM_1979__39_1_107_0.pdf), §§1–3, pp.108–118, for the prime-to-characteristic torsion cycle map over an algebraically closed field; the equivariant real adapter remains a separate target.
 - A. Roitman, [Rational equivalence of zero-cycles](https://www.mathnet.ru/php/getFT.phtml?jrnid=sm&option_lang=eng&paperid=3248&what=fullteng), §5, Theorem 6(a) and Lemma 17, pp.587–588, for the line-contact proof used in §0.7.
 - N. Karpenko, [Algebro-geometric invariants of quadratic forms](https://sites.ualberta.ca/~karpenko/publ/agiqf.pdf), the quadric-degree and middle-cycle results cited in §0.8.
@@ -1836,7 +1886,10 @@ Locators above use printed pages unless a version or PDF page is stated. The fol
 - P. Deligne, [Théorie de Hodge II](https://www.numdam.org/item/PMIHES_1971__40__5_0/), Publ. Math. IHÉS 40 (1971), especially §2.
 - P. Deligne, [Hodge cycles on abelian varieties](https://www.jmilne.org/math/Documents/Deligne82.pdf), §§1–2, comparison and absolute-Hodge conventions.
 - P. Deligne, [The Hodge conjecture](https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf), §§1–3, Hodge-class and cycle conventions.
-- The Formal Conjectures contributors, [HodgeConjecture, construction of the class of a subvariety](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeGuide/FundamentalClass.lean#L82), for the normal-chart normalization, extension by semi-purity and passage to ordinary cohomology.
+- The Formal Conjectures Authors, [HodgeConjecture, construction of the class of a subvariety](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeGuide/FundamentalClass.lean#L82),
+  for the normal-chart normalization, extension by semi-purity and passage to ordinary cohomology.
+  The file credits The Formal Conjectures Authors and specifies the
+  [Apache 2.0 licence](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/LICENSE).
 - J.-P. Demailly, [Complex analytic and differential geometry](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf), chapter III, integration currents.
 - J. S. Milne, [Lectures on étale cohomology](https://www.jmilne.org/math/CourseNotes/LEC.pdf), cycle classes, traces and comparison.
 - [SGA 4, tome 3](https://www.numdam.org/volume/SGA_1973__3_/), Exposé XVI, comparison and base change.
