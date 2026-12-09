@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.CategoryTheory.GrothendieckGroup.Triangulated
+import TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic
 import TauCeti.CategoryTheory.GrothendieckGroup.BoundedComplex
 
 /-!

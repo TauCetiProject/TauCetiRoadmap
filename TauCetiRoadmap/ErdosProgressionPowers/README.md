@@ -1670,7 +1670,7 @@ any commutative ring, the Weierstrass curve Y²=X(X−A)(X+B) with coefficients
 (0,B−A,0,−AB,0), with its coefficient lemmas. Layer 1's `progressionFreyCurve`
 is this curve at the normalized coefficients (a,c), not a second Frey carrier.
 Use `WeierstrassCurve.torsionGaloisAction` in
-`TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/Galois.lean`: the
+`TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/Galois/Basic.lean`: the
 action of the automorphisms of a field extension on the subgroup
 `AddSubgroup.torsionBy` of the points killed by an integer, whose value at an
 automorphism and a point is `WeierstrassCurve.Affine.Point.map` of that point
@@ -1760,7 +1760,7 @@ in `TauCeti/NumberTheory/LocalField/Herbrand/UpperQuotient.lean`: for a finite t
 M/L/K with L/K and M/K Galois, restriction maps G^v(M/K) onto G^v(L/K).
 Use `TauCeti.inertiaSubgroup` in
 `TauCeti/NumberTheory/LocalField/Unramified/Inertia/Basic.lean` and
-`TauCeti.wildInertiaSubgroup` in `TauCeti/NumberTheory/LocalField/WildInertia.lean`,
+`TauCeti.wildInertiaSubgroup` in `TauCeti/NumberTheory/LocalField/WildInertia/Basic.lean`,
 the subgroups I_K ⊇ P_K of the absolute Galois group fixing the maximal unramified
 and the maximal tamely ramified extension. For a finite Galois subextension L of
 the algebraic closure with a compatible local-field structure,

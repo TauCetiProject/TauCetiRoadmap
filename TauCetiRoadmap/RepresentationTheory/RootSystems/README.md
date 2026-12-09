@@ -718,7 +718,7 @@ If one label is 5, the fifth vector excludes a node of degree at least 3:
 such a node, two of its neighbours off the path to the edge with label 5, and
 that path would give the fifth configuration with 4 replaced by 5. A finite
 tree with all degrees at most 2 is a path, by
-`TauCeti.IsTree.nonempty_iso_pathGraph_of_degree_le_two`. The label 5 is not on
+`SimpleGraph.IsTree.nonempty_iso_pathGraph_of_degree_le_two`. The label 5 is not on
 an interior edge, by the sixth vector, and the path has at most four nodes, by
 the seventh. What remains is H3 and H4.
 
@@ -777,7 +777,7 @@ native `TauCeti.isFiniteType_of`, `TauCeti.diagramGraph`,
 `TauCeti.IsFiniteType.existsUnique_dynkinType`, the finite-type theorems for
 the standard Cartan matrices, `TauCeti.DynkinType.coxeterMatrix` with its entry
 and identification lemmas, and
-`TauCeti.IsTree.nonempty_iso_pathGraph_of_degree_le_two`; Mathlib's named
+`SimpleGraph.IsTree.nonempty_iso_pathGraph_of_degree_le_two`; Mathlib's named
 Coxeter matrices, `Real.cos_pi_div_five` and the values of cosine at π/3, π/4
 and π/6.
 
@@ -1428,7 +1428,7 @@ keep their native hypotheses.
   `CoxeterSystem.geometricForm_geometricRepresentation`,
   `CoxeterSystem.orderOf_simple_mul_simple`, and
   `CoxeterSystem.simple_injective` in
-  `TauCeti/GroupTheory/Coxeter/Geometric.lean` supply the form, action, generator
+  `TauCeti/GroupTheory/Coxeter/Geometric/Basic.lean` supply the form, action, generator
   formula, form invariance, exact pairwise orders and distinctness of the
   generators. These require neither nondegeneracy nor finite rank. They do not
   assert faithfulness.
@@ -1503,8 +1503,8 @@ keep their native hypotheses.
   `TauCeti.DynkinType.coxeterMatrix_G2` identify it with Mathlib's named matrix
   in every type except D, where `TauCeti.DynkinType.coxeterMatrix_D_apply`
   gives the entries.
-  `TauCeti.IsTree.nonempty_iso_pathGraph_of_degree_le_two` in
-  `TauCeti/Combinatorics/SimpleGraph/PathGraph.lean` makes a finite tree with
+  `SimpleGraph.IsTree.nonempty_iso_pathGraph_of_degree_le_two` in
+  `TauCeti/Combinatorics/SimpleGraph/PathGraph/Basic.lean` makes a finite tree with
   all degrees at most 2 a path.
 - `RootPairing.existsUnique_nonempty_equiv_rationalRootSystem` and
   `RootPairing.Base.nonempty_equiv_rationalRootSystem_iff` in

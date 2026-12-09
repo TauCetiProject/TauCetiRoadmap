@@ -20,3 +20,8 @@ in its own supplier contracts.
    isofibrations and the comparison of strict pullbacks with pseudopullbacks; diagram categories; categories
    of algebras and coalgebras for endofunctors, pointed endofunctors and monads; preimages of accessibly
    embedded subcategories; completeness and the adjoint functor theorems for locally presentable categories.
+2. [**WeakFactorizationSystems**](WeakFactorizationSystems/README.md): the calculus of lifting classes; the
+   small object argument for a small set in a locally presentable category and the accessibility of its
+   factorization functor; accessible weak factorization systems, cloven maps, and the theorem that
+   accessible weak factorization systems lift along left and right adjoints; algebraic weak factorization
+   systems and Garner's small object argument.

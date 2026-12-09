@@ -4528,7 +4528,7 @@ The abelian-variety carrier and base change are in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`; its rigidity supplier is
 `TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` in `AbelianVariety/Hom/Rigidity.lean`.
 `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, in
-`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny.lean`, is the predicate that the underlying
+`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny/Basic.lean`, is the predicate that the underlying
 scheme morphism of a homomorphism is finite and surjective; it includes inseparable isogenies,
 and 5.2 states `GoodIsogeny` for it.
 The model uniqueness and flat generic-fibre extensionality suppliers are in
@@ -4598,7 +4598,7 @@ a discrete valuation ring. All over an arbitrary discrete valuation ring unless 
 
 Layer 8's low-degree cup uses
 `TauCeti.ContCohomology.explicitCup11 : H1 G M →+ H1 G N →+ H2 G P` in
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Product.lean`.
+`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Product/Basic.lean`.
 The input is a `G`-equivariant biadditive coefficient pairing `M →+ N →+ P`, with
 discrete coefficients in the Galois application. Section 4.12 uses it with the
 Weil pairing on `J[2]` and the class of `W[2]`; the target is the comparison with
