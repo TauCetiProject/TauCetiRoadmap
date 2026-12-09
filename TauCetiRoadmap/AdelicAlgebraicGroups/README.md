@@ -2137,7 +2137,8 @@ subgroup orbit maps.
   define admissibility: a maximal compact subgroup `K = ∏_v K_v` of `G(𝔸_F)` is
   admissible relative to `M_0` if `K_v = 𝓗(𝒪_v)` is hyperspecial for all but finitely many `v`,
   each `K_v` is a special maximal compact subgroup in good position relative to `M_0` at finite
-  `v` and a maximal compact subgroup of `G(F_v)` at archimedean `v`. Prove
+  `v` and, at archimedean `v`, the subgroup of fixed points of a Cartan involution of `G(F_v)`
+  that stabilises `S_0(F_v)`, a maximal compact subgroup of `G(F_v)`. Prove
   `G(F_v) = P_0(F_v) K_v` at every place, finite and archimedean. Define the compact subgroup
   `∏_v K_v` of `G(𝔸)`, and prove that it is compact and
   that an admissible `K` exists for every minimal parabolic
@@ -2155,6 +2156,15 @@ subgroup orbit maps.
   and reductive fibres, and equality with that model's integral points. The global
   subgroup is the intersection of the comaps of all these local subgroups.
 
+  At archimedean `v` a Cartan involution stabilising `S_0(F_v)` exists ([Witte Morris], §19.4,
+  Exercise 1, p. 402, states it for `ℚ`-split tori of semisimple groups over `ℚ`; its argument
+  applies at every archimedean place). Prove that for every standard `P` the intersection `K ∩ M_P(𝔸)` is
+  admissible in `M_P(𝔸)` relative to `M_0`, for the minimal parabolic `P_0 ∩ M_P`. Route: at
+  archimedean `v` the involution inverts the positive real points of `S_0`, so it stabilises
+  `M_P`, the centraliser of `A_P ⊂ S_0`, and restricts to a Cartan involution of `M_P(F_v)`; at
+  finite `v` the special point fixed by `K_v` is special for `M_P` and `K_v ∩ M_P(F_v)` is its
+  stabiliser in `M_P(F_v)`, hyperspecial where `K_v` is.
+
   **Checks.**
   - For `GL_n` over `ℚ`, `O(n) × ∏_p GL_n(ℤ_p)` is admissible.
   - For the trivial group, the compact is the whole group.
@@ -2162,6 +2172,11 @@ subgroup orbit maps.
   - The Iwahori subgroup (upper triangular modulo `p`) is a proper subgroup of `GL_2(ℤ_p)`, so a
     product of Iwahori subgroups is not maximal compact and not admissible
     (including residue characteristic two).
+  - For `GL_2/ℚ`, `x ≠ 0` and `n(x) = [[1, x], [0, 1]]`, the maximal compact subgroup
+    `K_∞ × ∏_p GL_2(ℤ_p)` with `K_∞ = n(x) O(2) n(−x)` has `G(ℝ) = P_0(ℝ) K_∞` but is not
+    admissible: `n(−x) diag(a, b) n(x) = [[a, x(a − b)], [0, b]]` is orthogonal only for
+    `a = b = ±1`, so `K_∞` meets the diagonal torus `M_0(ℝ)` in `{±I}`, not in its maximal
+    compact subgroup `{diag(±1, ±1)}` as the intersection statement above requires.
 - **Adelic Iwasawa factorization.** For connected reductive `G/F`, minimal-parabolic data and
   an admissible `K`, prove that multiplication
   `N_P(𝔸) × M_P(𝔸)^1 × A_P(ℝ)^0 × K → G(𝔸)` is surjective and open for each standard `P`, and
@@ -3644,8 +3659,8 @@ These check the logarithm itself, beyond its simple-root evaluations.
 
 Throughout this subsection `G` is connected reductive over `F` with minimal-parabolic data, `K`
 is admissible, `‖·‖` is a height of *adelic-height* and `P ⊂ Q` are standard parabolic subgroups.
-For every standard parabolic `R`, `K ∩ M_R(𝔸)` is assumed to be an admissible maximal compact
-subgroup of `M_R(𝔸)` relative to `M_0`, for the minimal parabolic `P_0 ∩ M_R` of `M_R`; the Siegel
+For every standard parabolic `R`, `K ∩ M_R(𝔸)` is an admissible maximal compact subgroup of
+`M_R(𝔸)` relative to `M_0` (AA.3.1), for the minimal parabolic `P_0 ∩ M_R` of `M_R`; the Siegel
 sets of `M_R` are formed with it, and `H_0` for `M_R` is then the restriction of `H_0`. Put
 `[G]_P = M_P(F)N_P(𝔸)\G(𝔸)`, a quotient by a closed unimodular subgroup, and
 `Y_P^Q = P(F)N_Q(𝔸)\G(𝔸)`; since `M_P(F)N_P(𝔸) = P(F)N_P(𝔸)` and `P(F)N_Q(𝔸) ⊂ M_Q(F)N_Q(𝔸)`, there
@@ -5483,7 +5498,7 @@ the neat levels of AA.4.3.
 | AutomorphicFormsOnReductiveGroups, §0.3 | AA.0.1 *linear-haar-change-of-variables*; AA.0.4 *adelic-borel-structure*, *idele-haar-character* and `μ_𝔸` | Integration uses the single product Borel structure and the normalized Haar measure; the additive rational fundamental domain has mass `\|d_F\|^{1/2}`. |
 | ClassicalArithmeticCompletion, §§7.26, 7.44 | AA.1.2 *restricted-product-comparison*; AA.3.4 the norm-one group `SL₁(D)` of a central division algebra; AA.4.2 the strong approximation predicate with `G(𝔸^S) = G(F)U` for every open `U`, strong approximation for semisimple groups (`Approximation.hasStrongApproximation_of_simplyConnected`) and its absolutely almost simple case *strong-approximation-sufficiency* | §7.26 constructs the norm-one groups `SL₁(C)` of the simple components itself, for every central simple `C`, as the kernel of the reduced norm, and identifies its `SL₁(D)` with AA.3.4's for a central division algebra `D`; §7.44 restates the predicate and the theorem for semisimple groups, citing AA.4.2 as their owner, and applies strong approximation to the norm-one groups `SL₁(C)` of the components satisfying Eichler's condition, with `S` the archimedean places. Its finite-image Artin functions (§7.30) are AnalyticNumberTheoryPartI §2.18a, which AA.2.4 consumes. |
 | AutomorphicSpectralTheoryPartII, §§4.1, 4.5, 4.7 and 4.8 | AA.4.15 *levi-central-character-lattice* | Its normalized central data lie on the affine lattice of AA.4.15. |
-| AutomorphicSpectralTheoryPartII, the supplier contracts used by §§2.1–2.4 | AA.3.9 *parabolic-quotient-height*, *parabolic-quotient-fibres*, *parabolic-quotient-deep-separation*, *parabolic-quotient-volumes* | AA.3.9 gives its quotient heights, fibre bounds, deep-cusp separation and neighbourhood volumes for a `K` with `K ∩ M_R(𝔸)` admissible in `M_R(𝔸)` for every standard parabolic `R`; for the admissible `K` its conventions fix, these four statements remain contracts of that roadmap. |
+| AutomorphicSpectralTheoryPartII, the supplier contracts used by §§2.1–2.4 | AA.3.9 *parabolic-quotient-height*, *parabolic-quotient-fibres*, *parabolic-quotient-deep-separation*, *parabolic-quotient-volumes* | AA.3.9 gives its quotient heights, fibre bounds, deep-cusp separation and neighbourhood volumes for every admissible `K`, whose intersection with `M_R(𝔸)` is admissible in `M_R(𝔸)` for every standard parabolic `R` (AA.3.1). |
 | BorelRegulators, §3.5 | AA.2.8 *rational-compact-open-mass* | Every finite factor, ramified ones included, has a positive rational mass for one rational gauge form. |
 | KleinianGroups, Layer 3, `isDiscrete_bianchi` | AA.3.4 arithmetic discreteness for the integral `SL₂` level over an imaginary quadratic field | KleinianGroups identifies the integral level and the chosen complex embedding, then passes through the finite centre to its Bianchi subgroup of `PSL₂(ℂ)`. |
 
