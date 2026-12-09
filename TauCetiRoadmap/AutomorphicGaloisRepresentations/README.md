@@ -1025,7 +1025,7 @@ Skinner §2.4.2 pp. 253–255, footnote 9.)
 - Over a nonreduced affinoid, a nilpotent killed by all reduced points defeats
   injectivity to those fields. The asserted product map must be injective.
 
-*Needs:* PadicPeriodRings §§4.1–4.3;
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1–R07.P7.2;
 AutomorphicGaloisRepresentationsPartII §AG2.P.2, finite-coefficient period API;
 RigidAnalyticGeometry Layers 1 and 6.
@@ -1073,7 +1073,7 @@ bound and filtered crystalline comparison.)
 
 *Needs:* PhiGammaModulesAndIwasawaCohomology §§6.0–6.1;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.26(ii);
-PadicPeriodRings §§4.1–4.3.
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 ### 0.6 The unitary and `GL₃` geometric realizations
 
@@ -3819,7 +3819,7 @@ to the specified ordinary or finite-flat Hecke families.
 
 ### Period and geometric comparison suppliers
 
-PadicPeriodRings §§4.1–4.3 supplies the actual period rings, topologies,
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supplies the actual period rings, topologies,
 actions, invariant functors and dimension predicates. FiniteFlatGroupsAndIntegralPadicHodgeTheory
 §§R07.P7.1–R07.P7.3 supplies finite coefficient actions, labelled Hodge–Tate
 and Sen operators, and rank-one local algebraicity. Its labelled convention
