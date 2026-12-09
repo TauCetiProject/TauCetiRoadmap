@@ -54,7 +54,7 @@ Thus §1.1 constructs the unique linear representation for this chosen corrected
 
 The corrected central matrix is `λ²A²`. Compatibility on a proposed weight-k value subspace must therefore check `λ²A²J=(-1)^kJ`, together with its invariant inclusion equations for A',B', as in §2.3. Compatibility for the uncorrected A² cannot be reused without this correction. Distinct valid choices can change the central sign. No automorphic membership, finite image, translation order or congruence containment follows merely from solving these scalar equations.
 
-*Needs:* §1.1; BraidedFusionAndModularData §3.2's independently established projective relations and projective action; scalar commutation and group-homomorphism uniqueness; exact supplied λ,μ witnesses; §2.3 only when transporting a central-compatible subspace.
+*Needs:* §1.1; BraidedFusionAndModularData §3.2's independently established projective relations and projective action; scalar commutation and group-homomorphism uniqueness; exact supplied λ,μ witnesses. The optional use of the corrected pair in §2.3 is downstream context, not a prerequisite of the scalar-lift theorem.
 
 **Checks.** On a nonzero space, take A=2I,B=3I,a=16,b=54. The supplied choices λ=1/2,μ=1/3 give A'=B'=I and central sign +1. The choice μ=-1/3 with the same λ fails λμ³b=1 and must be rejected. Alternatively λ=-i/2,μ=exp(2πi/12)/3 satisfies both scalar equations and gives A'=-iI,B'=exp(2πi/12)I with central sign -1. Thus the same raw projective pair does not determine the central-compatible weight parity. With a=b=1, λ=μ=1 recovers the original exact pair. Dimension zero retains the chosen nonzero scalar witnesses and the empty-map conventions; no scalar is recovered uniquely from an empty matrix equality.
 
