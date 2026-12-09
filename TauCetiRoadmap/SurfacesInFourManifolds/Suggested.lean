@@ -36,7 +36,8 @@ Headline results of the README not stated here, and the carrier each lacks at th
   `TauCeti.HomologicalOrientation`;
 - the `H¹`-torsor classification of framings and the relative Euler-class obstruction (§2.4):
   the normal bundle of a neat embedding is Tau Ceti's
-  `TauCeti.SmoothEmbedding.normalSpaceFiberBundle`, but homotopy classes of framings of a vector bundle and relative Euler classes have no carrier;
+  `TauCeti.SmoothEmbedding.normalSpaceFiberBundle`, but homotopy classes of framings of a
+  vector bundle and relative Euler classes have no carrier;
 - the relative normal Euler number and its linking-number formula (§3.2), which need relative
   Euler classes and the linking numbers of GeometricTopology 4.1;
 - parallel copies (§4.2): for a framed tube `F` the copy at `p` is `x ↦ F.tube (x, p)`, and
