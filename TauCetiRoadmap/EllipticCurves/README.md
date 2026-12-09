@@ -619,7 +619,11 @@ and 5 all use it.
 
 - **The formal group — four milestones with four different hypothesis sets, not one.**
   (i) The elliptic formal group *law* `Ê` over the coefficient ring, from expanding the group
-  law at `O` (AEC IV.1), as an instance of Mathlib's `RingTheory/FormalGroup`; `[m]` on `Ê`.
+  law at `O` (AEC IV.1), as an instance of Mathlib's `RingTheory/FormalGroup`; `[m]` on `Ê`; and,
+  for an isogeny `φ : W₁ → W₂` over a field, the homomorphism `Ê₁ → Ê₂` that `φ` induces, the
+  expansion at `O₁` of the pulled-back parameter `φ^*(−x/y)`: compatible with composition, equal
+  to `[m]` on `Ê` for the isogeny `[m]`, `T ↦ T^p` for relative Frobenius, and with nonzero linear
+  coefficient exactly when `φ` is separable.
   (ii) The formal logarithm and exponential, over a coefficient ring containing `ℚ`
   (characteristic-zero hypotheses only here). (iii) Convergence: over a complete valued
   field, `Ê(𝔪)` as an honest group of points. (iv) The identification `Ê(𝔪) ≅ E₁(K)` with
@@ -917,9 +921,10 @@ representation.
   `j`-invariant lies in the subfield of `K̄` with `p²` elements. The Verschiebung is purely
   inseparable of degree `p`, so by the factorisation theorem `[p]` is the `p²`-power relative
   Frobenius followed by an isomorphism `W^(p²) ≅ W`. (ii) Let `F` be a finite field with `p²`
-  elements and `W` supersingular over `F`. Then the Frobenius isogeny `π_F` equals `[p] ∘ u` for a
-  unique automorphism `u` of `(W_F̄, O)`; `u` commutes with `π_F`, so it is defined over `F`, and
-  `frobeniusTrace W = p · tr(u)`, where `u + û = [tr(u)]` and `tr(u) ∈ {0, ±1, ±2}`. Hence
+  elements and `W` elliptic and supersingular over `F`. Then the Frobenius isogeny `π_F` equals
+  `[p] ∘ u` for a unique automorphism `u` of `(W_F̄, O)`; `u` commutes with `π_F`, so it is
+  defined over `F`, and `frobeniusTrace W = p · tr(u)`, where `u + û = [tr(u)]` and
+  `tr(u) ∈ {0, ±1, ±2}`. Hence
   `frobeniusTrace W ∈ {0, ±p, ±2p}`, and `frobeniusTrace W = 2εp` with `ε ∈ {1, −1}` exactly when
   `π_F = [εp]` (**scalar Frobenius**); a scalar Frobenius preserves every finite subgroup of
   `W(F̄)`. (iii) For `p ≥ 5` let `s_p` be the number of supersingular `j`-invariants in `𝔽̄_p`, and
@@ -968,7 +973,9 @@ representation.
 
 Layer 1's Frobenius isogeny, degree form and dual; the zeta strand needs Layer 1's Frobenius
 identities. Layer 0.5's base change and Layer 2's torsion vocabulary for the geometric definition of
-supersingularity. Mathlib's `PowerSeries.exp` and `log` for the zeta function.
+supersingularity. Layer 1's factorisation theorem, relative Frobenius, Verschiebung and `Aut (E, O)`
+for the supersingular invariants over `𝔽_(p²)`. Mathlib's `PowerSeries.exp` and `log` for the zeta
+function, and its `legendreSym` for the number of supersingular invariants.
 
 ### Layer 4: elliptic curves over local fields — reduction, Tate's algorithm, the Tate curve (AEC VII, ATAEC IV–V)
 
@@ -1140,9 +1147,10 @@ future scheme-facing roadmap.
   `[p](T) ∈ ℤ_p⟦T⟧` of the formal group of the minimal equation (Layer 1). The coefficient of `T` in
   `[p](T)` is `p`, and the reduction of `[p](T)` modulo `p`, the series of `[p]` on the formal group
   of `W̃`, would be a power series in `T^(p²)` with nonzero coefficient of `T^(p²)`, because `[p]`
-  on a supersingular curve is the `p²`-power Frobenius followed by an isomorphism (Layer 1's
-  factorisation through relative Frobenius, by Layer 3's Verschiebung criterion). Then
-  `[p](T) = p·T·a(T) + T^(p²)·b(T)` with `a, b ∈ ℤ_p⟦T⟧` and `a(0)`, `b(0)` units, so
+  on a supersingular curve is the `p²`-power relative Frobenius followed by an isomorphism
+  (Layer 1's factorisation through relative Frobenius, by Layer 3's Verschiebung criterion), and on
+  formal groups these induce `T ↦ T^(p²)` and a series with nonzero linear coefficient (Layer 1).
+  Then `[p](T) = p·T·a(T) + T^(p²)·b(T)` with `a, b ∈ ℤ_p⟦T⟧` and `a(0)`, `b(0)` units, so
   `1 + v(z) = p²·v(z)` for the valuation with `v(p) = 1`: each nonzero point would have
   formal-parameter valuation `1/(p² − 1)`, and the product of the formal parameters of the `p − 1`
   nonzero points of `C`, an element of `ℚ_p`, would have valuation `1/(p + 1) ∉ ℤ`. (ii) Let
@@ -1150,24 +1158,29 @@ future scheme-facing roadmap.
   `ℚ_p` they are defined over), and `α : G_(ℚ_p) → (ZMod p)ˣ` the unramified character by which
   Galois acts on `W̃[p](𝔽̄_p) ≅ ℤ/pℤ`; then `α(Frob_p) ≡ a_p (mod p)` for the arithmetic Frobenius
   `Frob_p`, which acts on `W̃[p](𝔽̄_p)` as the Frobenius endomorphism `π`, whose dual annihilates
-  that group, with `π ∔ π̂ = [a_p]` (Layer 3); `W[p]⁰` has order `p` (in the ordinary case the
-  reduction of `[p](T)` has lowest term of degree `p`, so at most `p` points of `W[p](ℚ̄_p)` reduce
-  to `O`, and at least `p` do since `W̃[p](𝔽̄_p)` has order `p`) and
-  character `ω_p α⁻¹`, and exactly one of two cases holds: `C = W[p]⁰` (**connected**:
-  `φ_C = ω_p α⁻¹`, `ψ_C = α`) or `C ∩ W[p]⁰ = 0` (**étale**: `φ_C = α`, `ψ_C = ω_p α⁻¹`).
+  that group, with `π ∔ π̂ = [a_p]` (Layer 3); `W[p]⁰` has order `p` (in the ordinary case
+  `[p] = V ∘ F` on `W̃` with `V` separable, being of degree `p` and, by Layer 3's Verschiebung
+  criterion, not purely inseparable; so the reduction of `[p](T)` has lowest term of degree `p`
+  (Layer 1), at most `p` points of `W[p](ℚ̄_p)` reduce to `O`, and at least `p` do since
+  `W̃[p](𝔽̄_p)` has order `p`) and character `ω_p α⁻¹`, and exactly one of two cases holds:
+  `C = W[p]⁰` (**connected**: `φ_C = ω_p α⁻¹`, `ψ_C = α`) or `C ∩ W[p]⁰ = 0` (**étale**:
+  `φ_C = α`, `ψ_C = ω_p α⁻¹`).
   (iii) Since `ω_p` is ramified and `α` is not, `φ_C ∈ {1, ω_p}` exactly when `α = 1`, exactly
   when `a_p ≡ 1 (mod p)`, exactly when `W̃(𝔽_p)[p] ≠ 0`. Hence if `φ_C ∉ {1, ω_p}`, then
   `W̃(𝔽_p)[p] = 0` and `W(ℚ_p)[p] = 0`, the latter because the kernel of reduction `E₁(ℚ_p)` is
-  torsion-free for odd `p`, so `W(ℚ_p)[p]` injects into `W̃(𝔽_p)`. For `E/ℚ` with good reduction
+  torsion-free for odd `p` (Tau Ceti's
+  `WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero_of_forall_prime_dvd`, over the
+  completion of `ℚ` at `p`), so `W(ℚ_p)[p]` injects into `W̃(𝔽_p)`. For `E/ℚ` with good reduction
   at an odd prime `p` and an isogeny `ι : E → E′` over `ℚ` of degree `p`, this applies to `E` over
   `ℚ_p` and `C = ker ι`, with `φ_C` the restriction of the global kernel character to a
   decomposition group at `p`; the dual isogeny satisfies the same exclusion, since
   `ψ_C ∉ {1, ω_p}` exactly when `φ_C ∉ {1, ω_p}`.
 
-  *Needs:* Layer 1 (the formal group, the factorisation through relative Frobenius and the dual
-  isogeny); Layer 2 (the characters of a Galois-stable subgroup of prime order); Layer 3 (the
-  dichotomy, the Verschiebung criterion, the trace criterion and the Frobenius identities); the
-  reduction predicates and the reduction filtration above.
+  *Needs:* Layer 1 (the formal group and the homomorphisms of formal groups that isogenies induce,
+  the factorisation through relative Frobenius and the dual isogeny); Layer 2 (the characters of a
+  Galois-stable subgroup of prime order); Layer 3 (the dichotomy, the Verschiebung criterion, the
+  trace criterion and the Frobenius identities); the reduction predicates and the reduction
+  filtration above.
 
   **Checks.**
 
@@ -1200,7 +1213,10 @@ future scheme-facing roadmap.
 
 Mathlib's reduction theory over a discrete valuation ring; Layer 1's formal group; Layer 2's Tate
 module for Néron–Ogg–Shafarevich; Layer 3's dichotomy for good ordinary and supersingular
-reduction.
+reduction. For a Galois-stable subgroup of order `p` at a good odd prime: Layer 1's homomorphisms of
+formal groups induced by isogenies, factorisation through relative Frobenius and dual isogeny;
+Layer 2's characters of a Galois-stable subgroup of prime order; Layer 3's Verschiebung
+criterion, trace criterion and Frobenius identities.
 
 ### Layer 4.5a: invariant theory over a Dedekind domain (AEC VIII.8)
 
@@ -1713,7 +1729,10 @@ scheme-facing roadmap. This layer deliberately does not conflate the two.
 §Layer 1's `Aut (E, O)` and its identification with the stabiliser in Mathlib's `VariableChange`
 group; §Layer 0.5's Galois descent; the continuous nonabelian `H¹` lane described in §Layer 7's
 dependency note, which this layer's classification uses; Mathlib's reduction predicates for the
-split-reduction headline.
+split-reduction headline. Layer 3's supersingular invariants and Frobenius over `𝔽_(p²)` for the
+supersingular twist classes; Layer 2's characters of a Galois-stable subgroup of prime order and
+Layer 4's Galois-stable subgroup of order `p` at a good odd prime for the quadratic twists of such a
+subgroup.
 
 ### Layer 6: the Mordell–Weil theorem (AEC VIII)
 
@@ -2202,8 +2221,10 @@ Roadmaps on main that build on these layers, by the layer they cite:
   types); ArithmeticGaloisRepresentations (the reduction map); EllipticLegendreCharacterInterfaces.
 - Layer 5: EllipticLegendreCharacterInterfaces and FiniteFlatGroupsAndIntegralPadicHodgeTheory
   (quadratic twists).
-- Layers 3 and 5: AnticyclotomicLocalUnits (supersingular trace classes over `𝔽_(p²)`).
-- Layers 2, 4 and 5: RankZeroOneBSDPartII (the local dictionary of a cyclic `p`-isogeny).
+- Layers 1 and 3–5: AnticyclotomicLocalUnits (isogenies, reduction, and supersingular trace classes
+  over `𝔽_(p²)`).
+- Layers 1, 2, 4, 5 and 7: RankZeroOneBSDPartII (isogenies, the local dictionary of a cyclic
+  `p`-isogeny, and Selmer groups).
 - Layer 7: ArithmeticGaloisDuality, EulerSystemsAndKolyvaginSystems,
   NoncommutativeAndEquivariantIwasawa and SelmerIwasawaCohomology (Selmer structures, the Selmer
   group and Sha).
