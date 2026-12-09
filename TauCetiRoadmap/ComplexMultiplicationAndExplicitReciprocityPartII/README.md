@@ -601,7 +601,7 @@ Prove the following. For every finite set S of rational primes, auxiliary (a,ξ)
 
 One proof route is as follows. Apply the narrow-class norm image theorem supplied by class field theory. Use the narrow-class different-character identity in the supplier contract to satisfy the sign obstruction in the unramified case. Choose ideal representatives avoiding S, solve the sign condition and glue the prescribed local lattices to a global maximal lattice.
 
-*Needs:* §4.1 auxiliary cm quadratic data; ClassFieldTheory Layer 13 (gap:narrow-cm-norm-different); GeometryOfNumbersAndQuadraticArithmetic §§2.2, 2.7–2.9.
+*Needs:* §4.1 auxiliary cm quadratic data; ClassFieldTheory §13.3; ClassFieldTheory Layer 13 (gap:narrow-cm-norm-different); GeometryOfNumbersAndQuadraticArithmetic §§2.2, 2.7–2.9.
 
 ### 4.5 Eliminate each bad-prime coefficient
 
@@ -631,7 +631,7 @@ With F_v=ℚ_p, E_v/F_v unramified quadratic and ξ=−p², the quadratic lattic
 
 ### Dependencies
 
-§2.6 the standard cm quadratic line; §3.8 total reflex height and the standard line; AutomorphicBundles §§3.1, 3.4–3.8; §0.3 average cm character; ArakelovGeometryAndAbelianHeights §§1.3, 1.11; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; GeometryOfNumbersAndQuadraticArithmetic §§2.2, 2.7–2.9; ClassFieldTheory Layer 13 (gap:narrow-cm-norm-different); ShimuraVarieties §§6.1–6.2; AbelianSchemesAndArithmeticModuli §§A4.3, A6.38; MetaplecticAutomorphicForms Layers 4–7; §2.4 cm bundles and crystals; §1.2 the compact integral level; §1.3 finite étale cm models; ArakelovGeometryAndAbelianHeights §§3.4–3.5; ArakelovGeometryAndAbelianHeights §§2.1, 2.7, 2.10; §0.1 cm class functions and analytic heights; AnalyticNumberTheoryPartI §§2.31d–2.32, 2.44–2.46, 3.27; GrossZagierAndArithmeticHeights §6.20a(e)–(f); QSeriesPartitionsAndMockModularForms §§8.3, 8.5; OrthogonalSpinGroups milestones 1A–1C.
+§2.6 the standard cm quadratic line; §3.8 total reflex height and the standard line; AutomorphicBundles §§3.1, 3.4–3.8; §0.3 average cm character; ArakelovGeometryAndAbelianHeights §§1.3, 1.11; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; GeometryOfNumbersAndQuadraticArithmetic §§2.2, 2.7–2.9; ClassFieldTheory §13.3; ClassFieldTheory Layer 13 (gap:narrow-cm-norm-different); ShimuraVarieties §§6.1–6.2; AbelianSchemesAndArithmeticModuli §§A4.3, A6.38; MetaplecticAutomorphicForms Layers 4–7; §2.4 cm bundles and crystals; §1.2 the compact integral level; §1.3 finite étale cm models; ArakelovGeometryAndAbelianHeights §§3.4–3.5; ArakelovGeometryAndAbelianHeights §§2.1, 2.7, 2.10; §0.1 cm class functions and analytic heights; AnalyticNumberTheoryPartI §§2.31d–2.32, 2.44–2.46, 3.27; GrossZagierAndArithmeticHeights §6.20a(e)–(f); QSeriesPartitionsAndMockModularForms §§8.3, 8.5; OrthogonalSpinGroups milestones 1A–1C.
 
 ## Layer 9: The averaged Colmez formula
 
@@ -848,7 +848,7 @@ Prove the following. Fix g and the chosen standard Siegel fundamental set F_g. S
 
 One proof route is as follows. Balance the positive polarization using a bounded totally imaginary element and the unit action, retaining its multiplier order. For repeated simple factors use GeometryOfNumbersAndQuadraticArithmetic §2.11 on the full isotypic lattice, retaining the finite index [L:Σ_i Rv_i]; the independent vectors need not give a unimodular R-basis. Glue distinct factors with the center-order index bound. Use the owner’s Siegel reduction matrix estimate polynomial in h₀, together with algebraic height rules for sums, products and inverses.
 
-For the general-lattice index argument use disc R, not the discriminant of the maximal algebra independent of its order. More precisely, the center-order product decomposition gives a sublattice of polynomial index in the original principally polarized lattice. The restrictions ψ to its isotypic blocks are integral alternating forms with positive determinants bounded by that index squared. On a block L⊂E^r with conjugation-stable acting order R, choose an integral totally imaginary ζ with the CM-type signs making h=ζH_ψ positive definite, where ψ=Tr_E/ℚ H_ψ. The bounded-element argument of [PT], preprint p. 9 (PT lines 353–379), bounds every conjugate of ζ by a power of D_x; since ζ is a nonzero algebraic integer, the norm product also bounds every conjugate of ζ⁻¹ by a power of D_x. Take N=[O_E:R], so Nζ∈R and q=N Tr h is integral on L. In rank 2nr over ℤ, det Gram_L(q)=N^(2nr)|Nm_E/ℚ(ζ)|^r det Gram_L(ψ). Thus |disc R|, N and this determinant, and hence the balancing parameter D, are polynomial in D_x. Apply the independent-vector argument of [PT], Lemma 3.7, preprint p. 9 (PT lines 362–385), with its finite index bounded by GeometryOfNumbersAndQuadraticArithmetic §2.11.
+For the general-lattice index argument use disc R, not the discriminant of the maximal algebra independent of its order. More precisely, the center-order product decomposition gives a sublattice of polynomial index in the original principally polarized lattice. The restrictions ψ to its isotypic blocks are integral alternating forms with positive determinants bounded by that index squared. On a block L⊂E^r with conjugation-stable acting order R, choose an integral totally imaginary ζ with the CM-type signs making h=ζH_ψ positive definite, where ψ=Tr_E/ℚ H_ψ. The bounded-element argument of [PT], preprint p. 9, bounds every conjugate of ζ by a power of D_x; since ζ is a nonzero algebraic integer, the norm product also bounds every conjugate of ζ⁻¹ by a power of D_x. Take N=[O_E:R], so Nζ∈R and q=N Tr h is integral on L. In rank 2nr over ℤ, det Gram_L(q)=N^(2nr)|Nm_E/ℚ(ζ)|^r det Gram_L(ψ). Thus |disc R|, N and this determinant, and hence the balancing parameter D, are polynomial in D_x. Apply the independent-vector argument of [PT], Lemma 3.7, preprint p. 9, with its finite index bounded by GeometryOfNumbersAndQuadraticArithmetic §2.11.
 
 **Checks.**
 
@@ -1027,9 +1027,9 @@ Consume §5.5, “Geometric isogeny estimate”: for geometrically isogenous dim
 
 ### From TauCetiRoadmap.ClassFieldTheory
 
-Consume Layer 13 for Hilbert and narrow Hilbert class fields and their Artin identifications. The narrow quadratic sign input is required in the following exact form.
+Consume Layer 13 for Hilbert and narrow Hilbert class fields and their Artin identifications, and §13.3 for norms from a CM quadratic extension: for F totally real of degree g and E/F quadratic with E totally imaginary, the relative norm induces Nm: Cl(E)→Cl⁺(F), which is surjective if some finite prime of F ramifies in E; otherwise E lies in the narrow Hilbert class field of F, the image of Nm is the kernel of the character χ_E/F: Cl⁺(F)→{±1} cut out by E, of index 2, and g is even. The narrow quadratic sign input is required in the following exact form.
 
-What ClassFieldTheory must provide (gap:narrow-cm-norm-different): For quadratic CM E/F, identify Nm Cl(E) in Cl⁺(F) as all of Cl⁺(F) if some finite place ramifies and as ker χ_E/F otherwise, and in the latter case prove g even and χ_E/F(d_F)=(-1)^(g/2).
+What ClassFieldTheory must provide (gap:narrow-cm-norm-different): For quadratic CM E/F with no finite prime of F ramified in E, χ_E/F(d_F)=(-1)^(g/2), where d_F is the class of the different of F in Cl⁺(F) and χ_E/F is the character of §13.3.
 
 ### From TauCetiRoadmap.IntegralIwasawaTheory
 
@@ -1053,7 +1053,7 @@ What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:quantitative-sieg
 
 Consume GeometryOfNumbersAndQuadraticArithmetic §2.11 for short independent vectors of hermitian lattices over CM orders: for fixed n,r≥1 there are C_n,r,a_n,r>0 such that, for every degree-2n CM field E, conjugation-stable full order R⊂E, full R-stable lattice L⊂E^r, hermitian form h positive definite at every archimedean place, and integer N≥1 for which q=N Tr_E/ℚ h is integral on L, setting D=max(2,|disc R|,N,det Gram_L(q)), there are E-linearly independent v₁,…,v_r∈L for which every |σ(h(v_i,v_j))| and the finite index [L:Σ_i Rv_i] are at most C_n,r D^a_n,r.
 
-The Siegel matrix estimate uses [PT], Lemmas 3.4–3.5, preprint pp. 6–7 (PT lines 213–284). The independent-vector argument for hermitian balancing uses [PT], Lemma 3.7 and its proof, preprint p. 9 (PT lines 362–385); GeometryOfNumbersAndQuadraticArithmetic §2.11 also retains the index of the generated R-lattice.
+The Siegel matrix estimate uses [PT], Lemmas 3.4–3.5, preprint pp. 6–7. The independent-vector argument for hermitian balancing uses [PT], Lemma 3.7 and its proof, preprint p. 9; GeometryOfNumbersAndQuadraticArithmetic §2.11 also retains the index of the generated R-lattice.
 
 ### From TauCetiRoadmap.MetaplecticAutomorphicForms
 
