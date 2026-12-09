@@ -255,6 +255,19 @@ parameters. Transporting an algebra requires separate root/weight-lattice
 and parameter maps; polynomial limits alone do not supply such an algebra
 comparison or a statement for exceptional root data.
 
+Ion–Sahi's uniform construction gives generic Hecke algebras indexed by
+three families of double-affine diagrams (2017, Definition 11.1), with
+root-system parameter specializations in Table 5. Theorem 11.3 identifies
+the double-dot C_N family with a specialization of the triple-dot C_N
+family. This is a diagram-dependent construction; it does not state that
+all DAHAs are quotients of one fixed type-A algebra. Extended lattices and
+the semisimple/central parts of reductive data retain their separate
+comparisons (§§11.4–11.7). Such specializations require parameter-ring
+forms before base change and localization at surviving denominators;
+identifying independent parameters is not a map out of their full
+rational-function field. These comparisons delimit the sources here;
+the targets of this roadmap remain the GL_N family.
+
 ## Ownership and dependencies
 
 Incoming: AffineHeckePolynomialRepresentations §§1.1–1.3 and MacdonaldPolynomials §§1–2.
@@ -269,6 +282,11 @@ family.
 - S. Sahi, *Nonsymmetric Koornwinder polynomials and duality*,
   Annals of Mathematics 150 (1999), 267–282, arXiv:q-alg/9710032v2,
   Introduction pp. 267–268 and §3 for the six-parameter DAHA.
+
+- B. Ion and S. Sahi, *Double affine Hecke algebras and congruence groups*,
+  arXiv:1506.06417v4 (2017), Introduction and §11, especially Definition 11.1,
+  Theorem 11.3 and Table 5, printed pp. 71–76. The diagram/parameter
+  comparisons are source boundaries, not additional all-root-data targets.
 
 - I. G. Macdonald, *Affine Hecke Algebras and Orthogonal Polynomials*, CUP 2003,
   §§3.4–3.5,4.6–4.7,5.2–5.8, printed pp. 45–48, 77–84, 97–136.
