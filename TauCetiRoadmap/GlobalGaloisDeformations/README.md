@@ -519,14 +519,14 @@ On the standard module `Fin n → A`, transport the matrix homomorphism through
 `Matrix.GeneralLinearGroup.toLin` and the inclusion of linear automorphisms into endomorphisms.
 The representation associated to `twist n μ ρ` equals `Representation.charTwist μ` of the
 representation associated to `ρ` (Tau Ceti `Representation.charTwist_apply`,
-`TauCeti.RepresentationTheory.CharacterTwist`). Generic module
+`TauCeti.RepresentationTheory.Character.Twist`). Generic module
 twisting uses that library API; continuous twists use ArithmeticGaloisRepresentations §1.2.
 The matrix comparison, deformation compatibility, determinant changes and induced maps of
 deformation rings belong here.
 
 *Needs:* LocalGaloisDeformationRings §F.2.9; LocalGaloisDeformationRings §F.1.7;
 LocalGaloisDeformationRings §F.3.1; ArithmeticGaloisDuality R02.6;
-Tau Ceti `TauCeti.RepresentationTheory.CharacterTwist`; ArithmeticGaloisRepresentations §1.2.
+Tau Ceti `TauCeti.RepresentationTheory.Character.Twist`; ArithmeticGaloisRepresentations §1.2.
 
 **Checks.**
 
@@ -2094,7 +2094,7 @@ The library pin is `a91d3aafa8cd3e6bc33dfde0d7677ed0f1625039`. These are library
 contracts; the subsequent roadmap contracts specify the mathematical interfaces consumed from their
 named sections.
 
-- `TauCeti.RepresentationTheory.CharacterTwist` supplies `Representation.charTwist` for a monoid
+- `TauCeti.RepresentationTheory.Character.Twist` supplies `Representation.charTwist` for a monoid
   acting on a module over a commutative semiring: `g` acts by `χ(g) • ρ(g)`. Its API includes
   `Representation.charTwist_one`, `Representation.charTwist_charTwist`,
   `Representation.tprodEquivCharTwist` and, over a field,
@@ -2125,7 +2125,7 @@ named sections.
   `Z1 → continuousCohomology 1` `k`-linear for the pointwise action on cocycles. `H1` itself is used as an additive group only:
   dimensions are never read from it, and its pointwise quotient topology is not the intended
   topology of continuous cohomology.
-- `TauCeti.Topology.Algebra.Group.Generation` supplies
+- `TauCeti.Topology.Algebra.Group.Generation.Basic` supplies
   `TauCeti.IsTopologicallyFinitelyGenerated`,
   `TauCeti.IsTopologicallyFinitelyGenerated.of_openSubgroup` and
   `TauCeti.IsTopologicallyFinitelyGenerated.finite_monoidHom_isOpen_ker`. The open-subgroup statement

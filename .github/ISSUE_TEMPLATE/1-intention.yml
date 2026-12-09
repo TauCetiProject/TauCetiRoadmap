@@ -253,6 +253,7 @@ body:
         - DirectSummandsAndBigCohenMacaulay
         - DirectedMatrixTreeAndBEST
         - DirichletPadicLFunctions
+        - DiscreteTimeFinance
         - DiscriminantAnalysisAndLogisticRegression
         - DispersiveHarmonicAnalysis
         - DistanceRegularGraphsCodesAndPolygons

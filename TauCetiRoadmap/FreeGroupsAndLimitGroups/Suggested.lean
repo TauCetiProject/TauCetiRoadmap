@@ -1,5 +1,6 @@
 import Mathlib
 import TauCeti.GroupTheory.GroupAlgGeom.AlgebraicSet
+import TauCeti.GroupTheory.GroupAlgGeom.CoordGroup
 import TauCeti.GroupTheory.LimitGroup.ResiduallyFree
 import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Basic
 

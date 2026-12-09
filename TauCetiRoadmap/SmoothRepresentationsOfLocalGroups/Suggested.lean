@@ -4,7 +4,7 @@ import Mathlib
 import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
 import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
-import TauCeti.RepresentationTheory.CharacterTwist
+import TauCeti.RepresentationTheory.Character.Twist
 import TauCeti.RepresentationTheory.BaseChange
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
 import TauCeti.NumberTheory.LocalField.Tame.PadicCharacter
