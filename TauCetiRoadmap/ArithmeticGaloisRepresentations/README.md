@@ -998,32 +998,39 @@ InductionRestriction Layer 5.
 
 ### 1.15 Forms on semisimplifications
 
-**Self-dual semisimplification.** Let `E` be a field of characteristic `0`, `B` an `E`-algebra with
-an `E`-linear anti-involution `b ↦ b*` (`(bc)* = c*b*`, `b** = b`), `ε ∈ {1, −1}`, and `M` a
-finite-dimensional `B`-module with a nondegenerate `E`-bilinear form `⟨ , ⟩` that is `*`-compatible,
-`⟨bx, y⟩ = ⟨x, b*y⟩`, and `ε`-symmetric, `⟨y, x⟩ = ε⟨x, y⟩` (symmetric for `ε = 1`, alternating for
-`ε = −1`). Prove that the semisimplification `M^ss` of §1.7 carries a nondegenerate `*`-compatible
-`ε`-symmetric form. Route, by induction on `dim M`: for a simple submodule `S ⊆ M`, the orthogonal
+**Self-dual semisimplification.** Let `E` be a field of any characteristic, `B` an `E`-algebra with
+an `E`-linear anti-involution `b ↦ b*` (`(bc)* = c*b*`, `b** = b`), and `M` a finite-dimensional
+`B`-module with a nondegenerate `E`-bilinear form `⟨ , ⟩` that is `*`-compatible,
+`⟨bx, y⟩ = ⟨x, b*y⟩`, and either symmetric, `⟨y, x⟩ = ⟨x, y⟩` (put `ε = 1`), or alternating,
+`⟨x, x⟩ = 0` for every `x` (put `ε = −1`; then `⟨y, x⟩ = −⟨x, y⟩`). Prove that the
+semisimplification `M^ss` of §1.7 carries a nondegenerate `*`-compatible form of the same kind,
+symmetric or alternating. Route, by induction on `dim M`: for a simple submodule `S ⊆ M`, the
+orthogonal
 `S^⊥ = {x : ⟨x, S⟩ = 0}` is a submodule (`b*S ⊆ S`), and `S ∩ S^⊥` is `0` or `S`. If it is `0`, then
 `M = S ⊕ S^⊥` orthogonally, the form is nondegenerate on both summands, and `M^ss ≅ S ⊕ (S^⊥)^ss`.
-If `S ⊆ S^⊥`, the form induces a nondegenerate `*`-compatible `ε`-symmetric form on `S^⊥/S` (the
+If `S ⊆ S^⊥`, the form induces a nondegenerate `*`-compatible form of the same kind on `S^⊥/S` (the
 radical of its restriction to `S^⊥` is `S^⊥ ∩ S = S`); `x ↦ ⟨x, −⟩|_S` identifies `M/S^⊥` with `S^∨
 = Hom_E(S, E)`, on which `b` acts by `(bf)(s) = f(b*s)` and which is simple (its submodules are the
 annihilators of submodules of `S`); so `M^ss ≅ S ⊕ (S^⊥/S)^ss ⊕ S^∨` by §1.7 (`V^ss ≅ W^ss ⊕
 (V/W)^ss`), and `S ⊕ S^∨` carries the hyperbolic form `⟨(s, f), (s′, f′)⟩ = f′(s) + ε f(s′)`, which
-is nondegenerate, `*`-compatible and `ε`-symmetric. For a group `Γ`, a character `μ : Γ → E^×` and
+is nondegenerate, `*`-compatible and of the same kind (for `ε = −1`,
+`⟨(s, f), (s, f)⟩ = f(s) − f(s) = 0`). For a group `Γ`, a character `μ : Γ → E^×` and
 the `E`-linear extension of `g* = μ(g) g⁻¹` to `E[Γ]`, which is an anti-involution,
 `*`-compatibility is `⟨gx, gy⟩ = μ(g)⟨x, y⟩`. Hence a finite-dimensional representation of `Γ` over
 `E` with a nondegenerate symmetric or alternating pairing of multiplier `μ` has a semisimplification
 with a nondegenerate pairing of the same type and the same multiplier (Serre, *On the mod p
-reduction of orthogonal representations*, Theorem 4.2.1 and Lemma 4.2.4, pp. 9–10). *Needs:* §1.7.
+reduction of orthogonal representations*, Theorem 4.2.1 and Lemma 4.2.4, pp. 9–10, where the
+symmetric case assumes `char E ≠ 2`). *Needs:* §1.7.
 
 **Checks.**
 - `ℤ` acting on `E²` through `(1 1; 0 1)` preserves the alternating form `det(x, y)` with `μ = 1`
   and is not semisimple. The route takes `S = E e₁ = S^⊥`, so `M^ss` is two copies of the trivial
   character with the hyperbolic form `f′(s) − f(s′)`, the standard alternating form on `E²`.
-- `ℤ/2` acting on `E²` by `(0 1; 1 0)` preserves `x₁y₁ + x₂y₂`; the trivial line `E(1, 1)` has
-  `⟨(1, 1), (1, 1)⟩ = 2 ≠ 0`, so it is not isotropic and splits off orthogonally from the sign line.
+- `ℤ/2` acting on `E²` by `(0 1; 1 0)` preserves `x₁y₁ + x₂y₂`. If `char E ≠ 2`, the trivial line
+  `E(1, 1)` has `⟨(1, 1), (1, 1)⟩ = 2 ≠ 0`, so it is not isotropic and splits off orthogonally from
+  the sign line. If `char E = 2`, `E(1, 1)` is its own orthogonal, and `M^ss`, two copies of the
+  trivial character, gets the hyperbolic form `f′(s) + f(s′)`, which is alternating although
+  `x₁y₁ + x₂y₂` is not.
 - Nondegeneracy is needed: the zero form on the one-dimensional trivial module is alternating and
   `*`-compatible, but a one-dimensional space carries no nondegenerate alternating form.
 
@@ -4035,8 +4042,10 @@ needs `[CharZero B]`.
 dimension `g ≥ 1`. For a prime `ℓ` let `G_{K,ℓ} ⊆ Aut_{ℤ_ℓ}(T_ℓA)` be the image of `G_K` (§6.1), let
 `ℤ_ℓ^×` act on `T_ℓA` by homotheties, and put `c(ℓ) = [ℤ_ℓ^× : ℤ_ℓ^× ∩ G_{K,ℓ}]`. Then every `c(ℓ)`
 is finite, and there is an integer `C ≥ 1`, depending on `A` and `K`, with `c(ℓ) ≤ C` for every
-prime `ℓ` (Nekovář 2007, Proposition 6.1.1, pp. 35–36, preprint pagination). This statement rests on
-that source and is not derived here. Prove its two consequences: (1) for every prime `ℓ` there is
+prime `ℓ`. The finiteness is Bogomolov's theorem (Bogomolov 1980) and the uniform bound is Serre's
+(letter to M.-F. Vignéras of 10 February 1986); Nekovář 2007, Proposition 6.1.1, p. 35, preprint
+pagination, quotes both for the abelian variety of that paper. This statement rests on these
+sources and is not derived here. Prove its two consequences: (1) for every prime `ℓ` there is
 `u_ℓ ∈ ℤ_ℓ^× ∩ G_{K,ℓ}` with `u_ℓ ≠ 1`, since a subgroup of finite index of the infinite group
 `ℤ_ℓ^×` is infinite; (2) for every prime `ℓ > C + 1` there is such a `u_ℓ` with `u_ℓ − 1 ∈ ℤ_ℓ^×`:
 reduction `ℤ_ℓ^× → F_ℓ^×` is surjective, so the image of `ℤ_ℓ^× ∩ G_{K,ℓ}` in `F_ℓ^×` has index at
@@ -5233,7 +5242,11 @@ four distinct eigenvalues in `k̄` and such that `1` is an eigenvalue of `h` on 
 predicate distinct from *ResidualImage.GSp4.IsEnormous* (§7.11) and
 *ResidualImage.IsEnormousCharZero* (§7.10). Prove that it is invariant under conjugation by
 `GSp₄(O)` and passes to every subgroup of `GSp₄(O)` containing `H`: a simple module for the larger
-group contains a simple `E[H]`-submodule. *Needs:* §7.3, §7.5.
+group contains a simple `E[H]`-submodule. For a finite extension `E′/E` with ring of integers `O′`,
+prove that integral enormousness of `H` over `E′`, as a subgroup of `GSp₄(O′)`, implies it over
+`E`: (I1) and the condition on `h̄` read the same over `E′`, and a simple `E[H]`-submodule `W`
+has a simple `E′[H]`-submodule `W′ ⊆ W ⊗ E′`, so an `h` with eigenvalue `1` on `W′` has
+`det(h − 1 | W) = 0`. *Needs:* §7.3, §7.5.
 
 **Zariski-closure criteria.** Let `Γ` be a profinite group, `ρ : Γ → GSp₄(O)` continuous, `Δ ≤ Γ`
 a closed subgroup containing `[Γ, Γ]`, and `H = ρ(Δ)`; for a field `F` of characteristic `0` one may
@@ -5247,6 +5260,10 @@ four distinct eigenvalues witnesses (I2) for every `W`;
 reduction with four distinct eigenvalues, then `H` is integrally enormous.
 (c) for `Γ = G_F` and `Δ = G_{F(ζ_{p^∞})}`, every element of `ρ̄(G_{F(ζ_p)})` with four distinct
 eigenvalues in `k̄` lies in `ρ̄(Δ)`, so in (a) the element may be taken in `ρ̄(G_{F(ζ_p)})`.
+(BCGP25, Lemma 7.1.2 and Corollary 7.1.4, pp. 153–154: (a) and (c) are Lemma 7.1.2(1) and the
+first case of Corollary 7.1.4 with its proof; (b) is a variant of Lemma 7.1.2(2), which assumes
+`H ⊆ Sp₄(O)` and puts the Zariski-closure hypothesis on an index-two subgroup of `H` rather than
+on `ρ(Γ)`.)
 
 Route. `H` contains `[ρ(Γ), ρ(Γ)]`, whose Zariski closure is the derived group of the closure of
 `ρ(Γ)` (§7.6). `Sp₄` and `Sp(V₁) × Sp(V₂)` are semisimple, with root data of types `C₂` and `A₁ ×
@@ -5303,7 +5320,12 @@ of the other generalised eigenspaces. Define *ResidualImage.IsBig* `H`: (B1) `H`
 quotient of `p`-power order; (B2) `H⁰(H, ad⁰) = H¹(H, ad⁰) = 0`; (B3) every simple `k[H]`-submodule
 `W ⊆ M_n(k)` contains some `w` with `tr(e_{h,α} w) ≠ 0` for some `h ∈ H` and some `α ∈ k` that is a
 simple root of the characteristic polynomial of `h`. The eigenvalue lies in `k` and is simple, and
-the test runs over all of `M_n(k)`; (B3) is not the trace condition of §7.9. Prove: (1) (B3) holds
+the test runs over all of `M_n(k)`; (B3) is not the trace condition of §7.9. (B1)–(B3) are the
+`GL_n` form of CHT, Def. 2.5.1, p. 55, stated there for `p` odd and `k` algebraic over `F_p`, whose
+last condition tests only the simple submodules of `ad⁰`. Under (B2) the two agree: `p ∤ n` (else
+`1 ∈ (ad⁰)^H`), `M_n(k) = ad⁰ ⊕ k·1` and `M_n(k)^H = k·1`, so the only other simple submodule is
+`k·1`, and `tr(e_{h,α}·1) = 1` for every pair `(h, α)`, of which the test on `ad⁰` gives one when
+`n ≥ 2` and every `h ∈ H` gives one when `n = 1`. Prove: (1) (B3) holds
 iff the `e_{h,α}`, over all such pairs, span `M_n(k)`: their span `P` is `H`-stable
 (`g e_{h,α} g⁻¹ = e_{ghg⁻¹,α}`), so its orthogonal for the nondegenerate invariant pairing
 `tr(xy)` is a submodule, and (B3) says that this orthogonal contains no simple submodule, that is,
@@ -5402,11 +5424,17 @@ ArtinRepresentations §2.4's, which consumes §2.7's scalar constants and finite
 globalisation.
 
 §7.13 states integral enormousness and Zariski-closure criteria for it, part of what
-AbelianSurfacesModularity §§3.2 and 6.1 need. AutomorphyLiftingBeyondTaylorWiles §§1.6 and 5.6
+AbelianSurfacesModularity §§3.2 and 6.1 need; its definition, with the adjoint condition, the
+descent from a larger coefficient field and the passage to overgroups, is what
+GSp4NonregularModularityLifting §10.1 asks of this roadmap. AutomorphyLiftingBeyondTaylorWiles
+§§1.6 and 5.6
 consume §7.14's big subgroups and their simple eigenvalue. HeegnerPointEulerSystems §§7.2–7.3
 consume §6.7's homotheties. KloostermanMomentsAndPotentialAutomorphy §9.2 consumes §1.15's forms on
 semisimplifications. SmallRamificationAndAbelianVarietyBaseCasesPartII §§1.5, 2.1 and 2.4 consume
-§1.16's kernel fields. SurfaceGroupCharacterVarieties §6.4 consumes §1.17's reductive identity
+§1.16's kernel fields. The splitting field of ArtinRepresentations §9.1, for a continuous
+`ρ̄ : G_F → GL_n(𝔽)` with `𝔽` finite, is §1.16's kernel field of `𝔽ⁿ` with `G_F` acting through
+`ρ̄`; its degree is the order of the image of `ρ̄` by §1.16 (1). SurfaceGroupCharacterVarieties
+§6.4 consumes §1.17's reductive identity
 components.
 
 ## Scope and ownership
@@ -5420,7 +5448,9 @@ The roadmap owns:
   semisimplification, absolute irreducibility, Brauer–Nesbitt,
   reduction and the residual semisimplification, Teichmüller lifts, coefficient twists, and descent
   to a finite coefficient field, and connected-reductive complete reducibility, Levi
-  semisimplification and field/DVR closed-orbit quotients for residual representations (Layer 1);
+  semisimplification and field/DVR closed-orbit quotients for residual representations, forms on
+  semisimplifications, kernel fields of finite torsion representations, and the reductive identity
+  components of completely reducible subgroups (Layer 1);
 - decomposition and inertia groups at the places of a number field and the restriction of a global
   representation to them, unramified and tamely ramified representations and the ramification set,
   Frobenius characteristic polynomials, unramified characters, Dirichlet characters as Galois
@@ -5460,14 +5490,15 @@ The roadmap owns:
 - the arithmetic adapter of the supplied geometric `ℓ`-adic Tate module as a continuous representation, its residual
   representation, determinant through the Weil pairing, oddness, isogeny compatibility, the
   comparison with the elliptic Tate module, the Tate curve, general local Euler factors,
-  `λ`-adic Tate modules for real multiplication, compact-image criteria and Serre's wild bound (Layer 6);
+  `λ`-adic Tate modules for real multiplication, compact-image criteria, Serre's wild bound and the
+  homotheties in the `ℓ`-adic images (Layer 6);
 - continuous symmetric, exterior and tensor powers, tensor induction and restriction of scalars,
   the adjoint, trace-zero adjoint and adjoint modulo scalars with the trace pairing, similitude
   groups and the Clozel–Harris–Taylor group `𝒢_n`, polarised representations with their sign and
   oddness in every dimension, `GSp₄`-valued representations, Zariski closures of images and strong
   irreducibility, finite-group cohomology of `GL₂`-type images, Clebsch–Gordan modulo `p`, adequate
-  and enormous subgroups with their verification lemmas, the `GSp₄` image conditions, and the
-  Taylor–Wiles image conditions (Layer 7).
+  and enormous subgroups with their verification lemmas, the `GSp₄` image conditions with integral
+  enormousness, big subgroups, and the Taylor–Wiles image conditions (Layer 7).
 
 It leaves to EtaleCohomologyFoundations §F.4.0 the jointly continuous finite-projective
 representation carrier, its isomorphisms, rank-one characters and coefficient extension, the
@@ -5618,7 +5649,8 @@ introduces no second local cyclotomic character.
 `IsNonarchimedeanLocalField.isCompact_closedBall`; `IsKrasner.krasner`; `AlgHom.IsArithFrobAt`,
 `AlgEquiv.mapIntegralClosure`, `AddSubgroup.inertia`; adic completions, `NumberField.InfinitePlace`,
 `NumberField.IsCMField.complexConj`, `NumberField.Set.HasDirichletDensity`;
-`IsCyclotomicExtension.Rat.galEquivZMod`, `DirichletCharacter`, `legendreSym`, `jacobiSym`; the matrix
+`IsCyclotomicExtension.Rat.galEquivZMod`, `Polynomial.cyclotomic.irreducible_rat`,
+`DirichletCharacter`, `legendreSym`, `jacobiSym`; the matrix
 groups `Matrix.GeneralLinearGroup`, `Matrix.SpecialLinearGroup`, `Matrix.ProjGenLinGroup`,
 `Matrix.ProjectiveSpecialLinearGroup` with `Matrix.ProjectiveSpecialLinearGroup.rank_two_simple'`
 (for a field with some `a ≠ 0`, `a² ≠ 1`), `Matrix.ProjectiveSpecialLinearGroup.rank_two_simple`
@@ -5634,7 +5666,8 @@ groups `Matrix.GeneralLinearGroup`, `Matrix.SpecialLinearGroup`, `Matrix.ProjGen
 `Module.free_of_flat_of_isLocalRing`, `Matrix.mem_range_scalar_of_commute_single`; `groupCohomology`
 and `Rep`, with `Rep.FiniteCyclicGroup.groupCohomologyIsoEven` (`Hⁱ(G, A) ≅ ker(ρ(g) − 1)/im N` for a
 finite cyclic `G` generated by `g` and even `i > 0`); `FDRep.char_orthonormal`,
-`InfiniteGalois.mem_bot_iff_fixed`; and `WeierstrassCurve` with
+`InfiniteGalois.mem_bot_iff_fixed`, `InfiniteGalois.IntermediateFieldEquivClosedSubgroup`; and
+`WeierstrassCurve` with
 its points, `WeierstrassCurve.IsMinimal`, `WeierstrassCurve.minimal`,
 `WeierstrassCurve.HasGoodReduction`, `WeierstrassCurve.HasMultiplicativeReduction`,
 `WeierstrassCurve.HasAdditiveReduction`,
@@ -5889,7 +5922,8 @@ here. Layer 13: for an open `U` of index `l`, the permutation wreath
 product `U^l ⋊ S_l` and the transversal-dependent continuous monomial homomorphism `G → U^l ⋊ S_l`.
 ReductiveGroups layer 0 (the functor of points of affine group schemes over a field), layer 2 (Lie
 algebras and the adjoint representation), layer 3 (closed subgroup schemes and Hopf ideals, the identity
-component and the component group, finiteness of `π₀`), layer 6 (reductive groups, the derived group,
+component and the component group, finiteness of `π₀`), layer 5 (solvable and unipotent groups, the
+unipotent radical), layer 6 (reductive groups, the derived group,
 and linear reductivity in characteristic zero) and layer 9 (Chevalley–Demazure group schemes over `ℤ`).
 The matrix descriptions of the Lie algebras of `GSp` and `GO`, the reductivity criterion for monodromy
 groups and the classification of irreducible connected reductive subgroups of `GL₂` are §§7.3 and 7.6
@@ -6182,6 +6216,10 @@ is computed directly. The automorphism-group input to the verification lemmas re
   2007, 53 PDF pages; published in L-functions and Galois representations, LMS Lecture Note Series
   320 (2007), pp. 471–547, DOI 10.1017/CBO9780511721267.014 (Nekovář 2007; locators use the
   preprint pagination).
+- F. A. Bogomolov, *Sur l'algébricité des représentations l-adiques*, C. R. Acad. Sci. Paris Sér. A–B
+  290 (1980), no. 15, A701–A703 (Bogomolov 1980).
+- J.-P. Serre, letter to M.-F. Vignéras of 10 February 1986, Collected Papers IV, Springer, 2000,
+  38–55.
 - J.-P. Serre, *On the mod p reduction of orthogonal representations*, arXiv:1708.00046v3,
   Theorem 4.2.1 and Lemma 4.2.4, pp. 9–10.
 - M. Bate, B. Martin, G. Röhrle, *A geometric approach to complete reducibility*, Invent. Math. 161
