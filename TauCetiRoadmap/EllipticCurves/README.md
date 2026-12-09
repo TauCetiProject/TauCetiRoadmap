@@ -2340,7 +2340,7 @@ and `Suggested.lean` does not restate them (files relative to `TauCeti/Algebraic
   (`Isogeny/Frobenius/Zeta.lean`).
 - Layer 4: Tate's algorithm and `TauCeti.ReductionSymbol` (`TateAlgorithm/`); the
   Néron–Ogg–Shafarevich criteria
-  `WeierstrassCurve.hasGoodReduction_iff_tateModuleGaloisRepresentation_eq_one`
+  `WeierstrassCurve.hasGoodReduction_iff_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one`
   (`TateModule/GoodReduction.lean`) and
   `WeierstrassCurve.hasPotentialGoodReduction_iff_finite_image_tateModuleGaloisRepresentation`
   (`TateModule/PotentialGoodReduction.lean`); the Tate uniformisation map
