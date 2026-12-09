@@ -21,15 +21,15 @@ open scoped Topology
 /-! ## Layer 1: Elemental dimensional uncertainty bit threshold (`CM` and `bitsAvailable`) -/
 
 /-- Effective chain parameter `N = d + 1` as a real number (supplier:
-`TightBindingAlphaModelDimensionlessConstants`). -/
+`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`). -/
 noncomputable def Nreal (d : ℕ) : ℝ := (d : ℝ) + 1
 
 /-- Fundamental standing-wave angle `θ_d = π / (d + 1)` (supplier:
-`TightBindingAlphaModelDimensionlessConstants`). -/
+`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`). -/
 noncomputable def theta (d : ℕ) : ℝ := Real.pi / Nreal d
 
 /-- Squared dimensionless mass constant `C_N(d)²` of the `d`-site open chain (supplier:
-`TightBindingAlphaModelDimensionlessConstants`). -/
+`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`). -/
 noncomputable def CoherenceConstantSq (d : ℕ) : ℝ :=
   2 * ((d : ℝ) - 1) / (Nreal d * Real.cos (theta d) ^ 2) *
     (((Nreal d ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)
