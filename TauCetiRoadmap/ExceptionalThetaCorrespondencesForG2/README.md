@@ -1645,7 +1645,7 @@ For r=3,d=8 the pole list is 1,5,9; the minimal residual parameter is 5. The spl
 
 ### Dependencies
 
-The statement carriers and construction inputs are RepresentationTheory/LieHighestWeight Layer 8; ReductiveGroups Layer 9; AutomorphicFormsOnReductiveGroups §§3.1–3.5; `TauCeti.AlbertAlgebra`; AutomorphicSpectralTheory §§1.1–1.2; AutomorphicSpectralTheory §§2.4–2.6; AutomorphicFormsOnReductiveGroups §§4.1–4.2 and its ALS.F.6 contract; AutomorphicFormsOnReductiveGroups §§2.1–2.7, 2.18, 5.4. The internal inputs are §2.2, §10.1, §2.4, §10.2, §10.3, §9.2, §9.1, §10.4, §8.4, §9.6, §6.6, §8.7, §0.6. The exact additional supplier gaps are those on the individual Needs lines.
+The statement carriers and construction inputs are RepresentationTheory/LieHighestWeight Layer 8; ReductiveGroups Layer 9; AutomorphicFormsOnReductiveGroups §§3.1–3.5; `TauCeti.AlbertAlgebra`; AutomorphicSpectralTheory §§1.1–1.2; AutomorphicSpectralTheory §§2.4–2.6; AutomorphicFormsOnReductiveGroups §§4.1–4.2 and its ALS.F.6 contract; AutomorphicFormsOnReductiveGroups §§2.1–2.7, 2.18, 5.4. The internal inputs are §2.2, §10.1, §2.4, §10.2, §10.3, §9.2, §9.1, §10.4, §8.4, §9.6, §6.6, §8.7, §0.6.
 
 ## Downstream consumers
 
