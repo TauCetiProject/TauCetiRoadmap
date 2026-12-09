@@ -5035,7 +5035,7 @@ For z²+c, Φ₂*(z,c)=z²+z+c+1 has the fixed root z=−1/2 when c=−3/4: form
 
 ### Dependencies
 
-Layers 0–2; AlgebraicCurves Layers 0–3, 6–8, 11–12; ConformalMapping L4; EffectiveDiophantineMethods §0.11, Layer 3 and Layer 4 for finite bounded-height supersets and rational-point theorems, with their rank and local-data hypotheses.
+Layers 0–2; AlgebraicCurves Layers 0–3, 6–8, 11–12; ConformalMapping L4; EffectiveDiophantineMethods §0.11, Layer 3 and Layer 4 for finite bounded-height supersets and rational-point theorems, with their rank and local-data hypotheses; EisensteinIdealAndRationalTorsion §§8.1, 8.6 for the rational points of X₁(13).
 
 ## Layer 4: Adelic equidistribution and dynamical pairings
 
@@ -10336,7 +10336,7 @@ Consume EffectiveDiophantineMethods §3.26 with its explicit arithmetic-data hyp
 
 ### From TauCetiRoadmap.EffectiveDiophantineMethods — declared gaps (genus-2 modular point lists)
 
-EffectiveDiophantineMethods Layer 3 states complete rational-point lists for the elliptic curves of §3.26 and the genus-2 curves C₀(5) and C₁(3₂) of §§3.27–3.28; for the genus-2 models of X₁(16) and X₁(18) its §§3.30–3.31 state the lists only under a rank datum rank J(ℚ) ≤ 0 with supplied descent tables, which the quadratic cycle and type reductions above do not assume. Each of the two is a single complete point list on an explicit model; the descent and torsion computation that certify it belong to the supplier.
+EffectiveDiophantineMethods states complete rational-point lists, under the hypotheses stated there, for the elliptic curves of §3.26 and the genus-2 curves C₀(5) and C₁(3₂) of §§4.23–4.24; its §§3.30–3.31 state the X₁(16) and X₁(18) lists under a rank datum rank J(ℚ) ≤ 0 with supplied descent tables. §§3.57 and 3.77 are stated without such a premise and take these two lists through the two gaps below. Each of the two is a single complete point list on an explicit model; the descent and torsion computation that certify it belong to the supplier.
 
 What EffectiveDiophantineMethods must provide (gap:x1-16-rational-points): the rational points of the genus-2 curve v² = u(u² + 1)(1 + 2u − u²) over ℚ, a model of X₁(16), are exactly (0, 0), (±1, ±2) and the single point at infinity of its smooth projective model (Washington's determination, as used in Morton 1998, Proposition 3 and the proof of Theorem 4, printed p. 93). Consumed by §3.57.
 
