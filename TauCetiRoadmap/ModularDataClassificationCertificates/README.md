@@ -1,171 +1,218 @@
-# Roadmap: exact certificates for modular-data classification
+# Roadmap: low-rank modular-data classification
 
-Build Lean-checkable arithmetic and search certificates for low-rank modular
-data, beginning with exact candidate checks and then proving completeness of
-precisely delimited searches. Classifying a surviving list and proving that
-every admissible datum occurs in that list are separate mathematical targets.
+**Summary.** Prove numerical Verlinde associativity, the twelve linear
+SL₂(ℤ) lifts and their level/Galois restrictions, the integral squared-Egyptian-
+fraction reduction, and classification by simultaneous relabeling. Concrete
+classification targets are rank one, the eight rank-two raw data below, and
+the rank 3–12 lists of Ng–Rowell–Wen. The rank-twelve theorem has an explicit
+exceptional-level hypothesis. Numerical classification does not establish
+categorification or equivalence of tensor categories.
 
-The broad source is Ng–Rowell–Wen, *Classification of modular data up to
-rank 12*. Its rank-12 result retains possible exceptions at levels 5, 7 and
-14, excluded only through a finite search bound. The integral source,
-Alekseyev–Bruns–Palcoux–Petrov, has an August 2026 version through rank 13.
-These have different hypotheses; neither is silently substituted for the other.
+## Conventions
 
-## Conventions and classes
+Use raw S with unit 0, S₀₀=θ₀=1, real nonzero dᵢ=S₀ᵢ, D²=Σdᵢ²>0,
+T=diag(θ), an involution i↦i* fixing 0, and Cᵢⱼ=δᵢ,ⱼ*.
+Require S symmetric, SS†=D²I, S²=D²C, and (ST)³=p⁺S²,
+where p±=Σdᵢ²θᵢ^(±1). Raw order N=ord(T), projective order, and the
+level n=ord(ρ(t)) of a normalized linear lift are distinct integers.
 
-Use raw `S`, with unit index zero, `S_00=θ_0=1`, dimensions `d_i=S_0i`,
-and `D²=Σ_i d_i conj(d_i)`. Twists form diagonal `T`. Charge conjugation
-is a specified involutive permutation fixing the unit. The core identities
-are symmetry of S, `SS†=D²I`, `S²=D²C` and `(ST)³=p⁺S²`, with
-`p⁺=Σ_i d_i²θ_i`. Dimensions are real and nonzero. Positive dimensions
-are an additional restriction when selecting the unitary positive class.
+Nᵢⱼᵏ=D⁻²Σₗ SₗᵢSₗⱼconj(Sₗₖ)/dₗ. The source's balancing is
+Sᵢⱼ=ΣₖNᵢⱼᵏ(θᵢθⱼ/θₖ)dₖ. Raw equivalence is simultaneous relabeling
+by σ fixing 0: S′_(σi,σj)=Sᵢⱼ, θ′_(σi)=θᵢ, and (σi)*′=σ(i*).
+Fix the complex cyclotomic embedding. Galois conjugation and a change of linear
+lift are not included in this equivalence.
 
-The raw twist order, the level of a linear SL₂(Z) lift, and the projective
-order are distinct. The source's Proposition II.4 introduces a central-charge
-scalar and twelve character choices; its lifted level lies between the raw
-order and twelve times that order in the divisibility sense. Record each
-choice rather than identifying normalized and raw matrices.
+## Layer 1: numerical data and admissibility
 
-Define Verlinde coefficients by
-`N_ij^k=D⁻²Σ_l S_li S_lj conj(S_lk)/d_l`.
-Require explicit nonnegative integer witnesses. The broad source's balancing
-identity uses `Σ_k N_ij^k(θ_iθ_j/θ_k)d_k`; preserve this convention in
-`SourceBalancing`. The categorical monodromy convention of
-BraidedFusionAndModularData needs a proved inverse-twist/S adapter before
-category-derived data are inserted. Numerical data do not certify a category
-realization, and equal numerical data do not establish category equivalence.
+### 1.1 Cyclotomic arithmetic
 
-Equivalence of raw candidates uses permutations preserving the unit and
-simultaneously relabeling S, T and charge conjugation. Changes of linear
-SL₂(Z) lift are recorded separately. Fix the cyclotomic embedding and distinguish
-Galois-related candidates from relabeling-equivalent ones unless a theorem for
-the chosen classification explicitly identifies them.
+For N>0 and a primitive root ζ, evaluation identifies ℚ[X]/(Φ_N) with
+ℚ(ζ); zero evaluation is equivalent to divisibility by Φ_N. Conjugation
+is ζ↦ζ⁻¹. A denominator represented by p is invertible exactly when
+its residue is nonzero. Use Mathlib `CyclotomicField N ℚ`, polynomial
+division, `Polynomial.cyclotomic_eq_minpoly_rat` and `minpoly.dvd_iff`.
+These are arithmetic suppliers rather than new headline targets.
 
-## Layer 1: exact arithmetic and candidate verification
+*Needs:* Mathlib cyclotomic fields, primitive roots, embeddings and matrices.
+Source: Ng–Rowell–Wen v2, Proposition II.1 items 4,6–7.
 
-### 1.1 Cyclotomic representatives
+### 1.2 Admissibility and numerical fusion
 
-Represent entries by rational polynomials modulo `Φ_N`, with `N>0`.
-Construct a canonical remainder checker, prove soundness at a primitive
-complex root of unity and completeness using irreducibility over Q.
-Conjugation is represented by substitution `X↦X^(N-1)`; prove it evaluates
-to complex conjugation. Require inverse certificates for every denominator;
-clearing denominators without nonzero witnesses is insufficient.
+Define `NRWAdmissible` by **all ten items of Proposition II.1**, adopting:
 
-Use native `Polynomial ℚ`, cyclotomic polynomials, `CyclotomicField N ℚ`
-and complex embeddings. Floating approximations display candidates but do
-not discharge equality, sign or nonzero goals. For real positivity, construct
-exact algebraic isolation/sign certificates or a source-specific exact formula.
+- Symmetric S; diagonal unitary T of exact order N with θ₀=1.
+- S₀₀=1, real nonzero dimensions, positive D, SS†=D²I, S²=D²C,
+  C²=I and Tr(C)>0.
+- Cyclotomic-integral entries in ℚ(ζ_N); all Sᵢⱼ/dⱼ algebraic integers;
+  some column has all ratios real and ≥1.
+- p⁺/p⁻ a root of unity, p⁺=D exp(2πic/8) for c∈ℚ,
+  and (ST)³=p⁺S².
+- Cyclotomic integrality of D, D⁵/N and D/dᵢ.
+- Prime divisors of N equal those of norm(D²) and norm(D); those of
+  norm(D/dᵢ) are a subset. Here norm is the product of the distinct
+  Galois conjugates, as in II.1 footnote4.
+- Nonnegative integer Verlinde coefficients with Nᵢⱼ⁰=Cᵢⱼ.
+- For m>0, νₘ(i)=D⁻²ΣⱼₖNⱼₖⁱ dⱼθⱼᵐ conj(dₖθₖᵐ) a cyclotomic integer
+  with conductor dividing m and N; ν₁(i)=δᵢ₀; ν₂(i)=0 for i≠i*
+  and ±1 otherwise.
+- The inverse-twist balancing identity above.
 
-*Needs:* Mathlib polynomial division, cyclotomic irreducibility, primitive roots,
-number-field embeddings and real algebraic signs. Native: `evaluate`,
-`remainderZero`, `conjugateRepresentative`, `remainder_sound`,
-`remainder_complete`, `conjugate_evaluate`, `inverse_sound`.
+These bullets group source matrix clauses; the definition is the conjunction
+of **items 1–10**, stronger than native `CoreConditions`. The physical
+central-charge equations (9)–(12) following the proposition are excluded:
+the source labels them conjectures/observations. Classification also uses
+the lift/Galois predicate of §2.1:
+`FullAdmissible := NRWAdmissible ∧ LiftConditions`.
 
-### 1.2 Core identities and fusion witnesses
+Prove spectral diagonalization gives associativity and the unit rule under
+exactly S₀₀=1, symmetric S, dₗ≠0 and SS†=D²I. Both associativity sides
+reduce to D⁻²ΣₗSₗᵢSₗⱼSₗₖconj(Sₗₘ)/dₗ²; integer witnesses give the
+unital fusion rule. Twists and a twist-order parameter are unnecessary.
+Prove raw relabeling is an equivalence relation.
 
-Check raw normalization, symmetry, charge conjugation, finite-order twists,
-orthogonality and the modular relation using coordinatewise remainder
-certificates. Compute exact Verlinde expressions and verify their integer
-witnesses. Derive associativity and the unit rule from diagonalization,
-instead of trusting a numerical multiplication-table computation.
+*Needs:* 1.1, Mathlib matrices/sums. Source: Proposition II.1 items 1–10.
+Native: `NumericalInput`, `dimensions`, `dimensionSquared`, `gaussPlus`,
+`chargeMatrix`, `verlinde`, `CoreConditions`, `SourceBalancing`,
+`SpectralConditions`, `verlinde_associative`, `RawEquivalent`,
+`rawEquivalent_equivalence`. Full admissibility needs number-field norms,
+indicator/conductor and lift/Galois carriers beyond the native core.
 
-Then add source-specific balancing, cyclotomic integrality, Galois symmetry
-and Frobenius–Schur indicator tests with their proved hypotheses. The core
-record is deliberately smaller than the source's entire admissibility list.
-Its physical central-charge conditions presented as conjectures or observations
-must remain optional filters, not unconditional exclusion lemmas.
+### 1.3 Categorical convention comparison
 
-*Needs:* 1.1, native finite matrices and sums. Source: Ng–Rowell–Wen,
-Proposition II.1. Native: `matrix_certificate_sound`, `NumericalInput`,
-`dimensions`, `dimensionSquared`, `gaussPlus`, `chargeMatrix`, `verlinde`,
-`CoreConditions`, `SourceBalancing`, `verlinde_associative`.
+For categorical data with the same real dimensions, fusion coefficients and
+unitary twists θ, prove S_raw=conj(S_cat), where S_cat is the trace-of-double-
+braiding matrix. Its convention uses T_cat=diag(θ⁻¹); T_raw=diag(θ).
+Conjugating its τ⁻ relation gives (S_raw T_raw)³=p⁺S_raw².
+This is conditional on those categorical inputs and does not imply realization.
 
-### 1.3 Candidate manifests
+*Needs:* 1.2; BraidedFusionAndModularData §§2.2,3.1–3.2 for categorical
+balancing, trace S, twists and Gauss sums. Source: II.1 item10.
 
-For each source candidate record rank, raw order, lifted level, embedding,
-exact entries, integer fusion witnesses, sign assumptions and the source
-table locator. Provide reproducible machine-readable data and prove its
-evaluation satisfies the selected admissibility predicate. Check representative
-rank-one, pointed and nonintegral examples before importing large tables.
-The source tables are inputs to certify, not already verified Lean results.
+**Check.** For ℤ/3, ω=exp(2πi/3), Sᵢⱼ=ω^(ij), θ=(1,ω,ω),
+i*=−i. Then S₁₁=ω, p⁺=1+2ω=i√3, Verlinde is the group law, and
+(ST)³=p⁺S². Keeping S and inverting θ fails this relation; categorical
+S₁₁=ω². The semion has real S and does not distinguish the two S conventions.
 
-## Layer 2: search soundness and exhaustiveness
+## Layer 2: classification reductions
 
-### 2.1 Finite representation and basis-change cases
+### 2.1 Linear lifts, Galois symmetry and levels
 
-Certify the allowed SL₂(Z) representation decompositions at a stated rank and
-level, their character/lift choices and all unit-row and signed-permutation
-cases. Prove the reduction from raw data to these cases. A basis change may
-initially range over an infinite algebraic set; prove the exact equations and
-finite reduction before claiming that enumeration is exhaustive.
+For each admissible datum choose the twelve linearizations of Proposition II.4,
+including the corresponding central-charge/character choices. Prove its
+**items 1–13**: representation relations, congruence property, conductor/level
+restrictions N|n|12N, cyclotomic entry/column restrictions and signed-permutation
+Galois identities. Define `LiftConditions` as existence of these twelve lifts
+satisfying those thirteen source clauses. In particular the Galois matrix is
+a signed permutation, with its level-dependent exponents as in that proposition.
+Prove the Cauchy prime restriction of II.1 item7 for this class.
 
-Give every rejection an exact contradiction certificate: matrix identity,
-nonintegral Verlinde coefficient, invalid duality or a proved sign/Galois
-condition. Preserve branches that use conjectural physical filters separately.
-Successful candidate certificates alone do not cover rejected or unvisited cases.
+State §III's congruence-irreducible decomposition and basis-change equations
+as reductions: every FullAdmissible datum gives those equations; a surviving
+solution must still satisfy full admissibility. Conjectural central-charge
+filters do not enter exhaustiveness.
 
-*Needs:* Layer 1, exact algebraic equations and the source's representation/level
-reductions. Source: Ng–Rowell–Wen, §III and Proposition II.4. These bounds
-and the basis-change elimination are constructions required by this roadmap.
+*Needs:* 1.1–1.2, SL₂(ℤ) representations, congruence quotients and cyclotomic
+Galois actions, owned here. Source: Proposition II.4 items1–13 and §III.
 
-### 2.2 Integral fusion-ring pipeline
+### 2.2 Integral dimension types
 
-For the integral class certify squared Egyptian-fraction bounds, candidate
-dimension types, fusion-ring enumeration, associativity, duality and the
-subsequent cyclotomic/self-transpose/modular-data filters. Preserve the distinction
-between half-Frobenius rings, fusion rings and modular data throughout.
+For an integral half-Frobenius fusion ring with positive dimensions dᵢ,
+d₀=1, D²=Σdᵢ² and dᵢ²|D², write D²=q s², q squarefree, s>0.
+Then dᵢ|s, sᵢ=s/dᵢ∈ℕ₊, sᵢ|s and q=Σᵢ1/sᵢ².
+Sort s₁≥⋯≥s_r, so s₁=s. Removing the k denominators equal to 1
+gives q−k=Σ_remaining1/sᵢ²≤(r−k)/4. Conversely adjoining k unit
+terms recovers the original identity. The bound q≤r/4 requires excluding
+unit denominators.
 
-Import the exact enumerator output of Alekseyev–Bruns–Palcoux–Petrov and
-produce rejection/coverage certificates independently of its GAP, Normaliz
-and Sage execution. Its reported 10628 rings through rank 12 are source
-claims, not a kernel-verified count. Require the complete enumerated manifest
-and proof of the bounds before reproducing a classification count.
+For a nonpointed integral fusion ring, with dᵢ>1, let
+Zᵢ={j≠0 | N_(i,i*)^j≠0} and gᵢ=gcd{dⱼ | j∈Zᵢ}.
+Prove dᵢ²≡1 mod gᵢ and gcd(dᵢ,gᵢ)=1 (Lemma5.3).
+For a nontrivial perfect integral fusion ring (the unit is its only
+one-dimensional basis element), let Z′ᵢ={j≠0 | dⱼ<dᵢ²}.
+Prove gcd{dⱼ | j∈Z′ᵢ}=1, hence gcd(d₁,…,d_(r−1))=1
+(Proposition5.4). These are ring-level type restrictions.
 
-*Needs:* Layer 1, finite integer search, proved dimension bounds and certified
-fusion-ring constraints. Source: arXiv:2302.01613v10, classification algorithm.
+Proposition5.2 excludes nontrivial perfect integral **fusion categories**
+over ℂ of global FP dimension p^a q^b. It is not a general fusion-ring
+exclusion: the source gives a perfect ring of dimension143 as a counterexample,
+and leaves the 1-Frobenius extension open. Do not use it to exclude numerical
+rings without proving its required categorical or restricted-class hypothesis.
+The source's 10628 ring count through rank12 is reported provenance, not a
+classification theorem target inferred from these criteria alone.
 
-### 2.3 Completeness theorem with explicit envelope
+The integral modular-data targets are the FullAdmissible class of Layer3
+with all dᵢ positive integers, using the source's exact modular-data lists.
+The classification scope here is ranks1–12. The rank13 results of the
+second paper provide provenance for its reductions and are not an added
+classification target of this roadmap.
 
-For each rank/level/integrality envelope construct a finite representative
-list, prove every list member is admissible, prove inequivalence, and prove
-every admissible input is equivalent to a listed member. State the actual
-bounds and which reductions justify them. A bounded theorem does not become
-an unbounded classification when its search returns no new candidates.
+*Needs:* 1.2, positive integral dimensions, fusion rules, divisibility and
+rational inequalities. Source: Alekseyev–Bruns–Palcoux–Petrov v10,
+§4 Proposition4.1, §5, §§6.1–6.3, §7; §1 gives the 10628 claim.
 
-## Layer 3: low-rank classifications and limitations
+## Layer 3: concrete classification statements
 
-First complete smaller-rank and integral envelopes whose reduction certificates
-are available. For the broad rank-12 goal retain the level 5/7/14 branches
-until an unrestricted proof closes them. A conditional theorem must name
-the unresolved branch assumptions; it must not be titled unconditional rank-12
-classification. Integral rank-13 certification is a later, separately stated
-extension of the integral pipeline.
+### 3.1 Ranks one and two
 
-Record categorification status and additional obstructions separately from
-the numerical classification. A verified S/T candidate is not a verified
-pentagon/hexagon solution or a unitary modular category.
+Rank one: every normalized raw datum satisfying CoreConditions is S=T=C=(1),
+and conversely this datum satisfies CoreConditions for every N. Native:
+`rankOneDatum`, `rank_one_classification`.
+
+Rank two: every FullAdmissible datum is raw-equivalent to exactly one of these
+eight members; each member is FullAdmissible. All have
+S=[[1,d],[d,−1]], θ=(1,exp(2πih)), C=I:
+
+| d | h |
+|---|---|
+| 1 | 1/4, 3/4 |
+| (1+√5)/2 | 2/5, 3/5 |
+| (1−√5)/2 | 1/5, 4/5 |
+| −1 | 1/4, 3/4 |
+
+Each h is a separate member. Positive dimensions keep only the first two
+rows. Raw equivalence does not identify members by changing dimension signs.
+
+*Needs:* 1.2,2.1. Source: Appendix G §1, PDF208–209, (1,1)–(3,2).
+
+### 3.2 Ranks three through twelve
+
+For r=3,…,11 let L_r contain all members (iGO,iMD) of Appendix G's
+section labelled Rank r, including nonunitary/Galois members. Use exact
+algebraic S and dimensions, rational spins exponentiated by exp(2πi·),
+and duality from S²/D²; floating `df` values are not definitions.
+Prove each member FullAdmissible, distinct members raw-inequivalent, and
+every FullAdmissible rank-r datum raw-equivalent to a member.
+Use Appendix G's numerical list, not Appendix F's positive/unitary list
+or Table I's topological-order summary.
+
+At rank12 define ExceptionalFree by **none of the twelve lifted levels**
+being 5,7 or14. Filter Appendix G's Rank12 list by the same predicate.
+The three classification conclusions then have hypotheses
+FullAdmissible∧ExceptionalFree. This deliberately restricted statement
+does not substitute raw N for a lifted level. Unrestricted rank12
+classification additionally needs exclusion of unlisted admissible solutions
+in those level branches; the source's bounded search is insufficient.
+
+*Needs:* 1.2,2.1, exact Appendix G families and completeness/inequivalence
+reductions; 2.2 for integral subcases. Source: v2 abstract, §III and
+Appendix G §§2–11 (Rank3–Rank12).
+The native file lacks these table families, full admissibility and lift
+carriers. Its rank-one theorem does not replace higher-rank classification.
 
 ## Ownership, references and credits
 
-BraidedFusionAndModularData owns categorical S matrices, Verlinde, Gauss sums
-and projective modular representations. This roadmap owns exact numerical
-certificates, source-convention comparison, exhaustive search reductions and
-the resulting concrete classification statements. It does not repropose the
-generic categorical theorems. The numerical arithmetic layer works independently;
-the categorical comparison consumes that supplier in one direction.
+Mathlib supplies cyclotomic fields and finite matrices. This roadmap owns
+numerical admissibility, raw equivalence, linear lifts and numerical
+classification reductions. BraidedFusionAndModularData supplies §1.3's
+categorical inputs in one direction; generic categorical theorems remain there.
 
-- S.-H. Ng, E. C. Rowell, X.-G. Wen, *Classification of modular data up to
-  rank 12*, [arXiv:2308.09670](https://arxiv.org/abs/2308.09670), especially
-  Proposition II.1, Proposition II.4 and §III.
-- M. A. Alekseyev, W. Bruns, S. Palcoux, F. V. Petrov,
-  *Classification of integral modular data up to rank 13*,
-  [arXiv:2302.01613v10](https://arxiv.org/abs/2302.01613v10), August 2026.
+- Ng–Rowell–Wen, *Classification of modular data up to rank 12*,
+  [arXiv:2308.09670v2](https://arxiv.org/abs/2308.09670v2),
+  II.1,II.4, §III and Appendix G.
+- Alekseyev–Bruns–Palcoux–Petrov, *Classification of integral modular data
+  up to rank 13*, [arXiv:2302.01613v10](https://arxiv.org/abs/2302.01613v10),
+  §§4–7.
 
-Native signatures cover the exact arithmetic and numerical core. Full
-classification requires the constructed manifests, equivalence and coverage
-proofs; none is hidden behind an admitted finite-list statement. The `sorry`
-targets are unproved specifications.
-
-Jin-Cheng Guu; the original sol 6.1-assisted roadmap campaign;
-AI-assisted follow-up; the cited classification papers and textbook suppliers.
+Authorship: Jin-Cheng Guu, sol 6.1 for the original roadmap campaign,
+AI-assisted review repair, and the cited classification papers.
+These are unproved roadmap targets; no kernel-verified classification is claimed.

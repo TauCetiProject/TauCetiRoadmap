@@ -1,63 +1,15 @@
 import Mathlib
 
-/-! Target signatures for exact modular-data classification certificates.
-The polynomial and matrix carriers are native. The numerical conditions below
-use unnormalized S and the inverse-twist balancing convention of Ng–Rowell–Wen.
-They are a specified core, not a replacement for every additional condition
-in that source, nor a categorical realization predicate.
-No rank-12 completeness theorem is admitted here: the actual candidate
-manifest, equivalence certificates and exhaustive search reductions must first
-be constructed, including the source's unresolved level 5/7/14 branches.
-`sorry` declarations are unproved roadmap specifications.
+/-! Numerical modular-data targets in the raw Ng–Rowell–Wen convention.
+The native targets include relabeling equivalence, Verlinde associativity, and
+rank-one classification. The full II.1 admissibility predicate, SL2 lifts,
+integral dimension types and rank 2–12 table families require the number-field,
+Galois/indicator and explicit table carriers specified in README §§1.2,2–3.
+They are not implied by CoreConditions. `sorry` targets are unproved.
 -/
 
 namespace TauCetiRoadmap.ModularDataClassificationCertificates
 noncomputable section
-
-/-- Rational polynomial evaluation at a specified complex root of unity. -/
-def evaluate (ζ : ℂ) (p : Polynomial ℚ) : ℂ :=
-  p.eval₂ (algebraMap ℚ ℂ) ζ
-
-/-- The exact zero certificate in the cyclotomic quotient. -/
-def remainderZero (N : ℕ) (p : Polynomial ℚ) : Prop :=
-  p %ₘ Polynomial.cyclotomic N ℚ = 0
-
-/-- The root-inversion representative of complex conjugation. -/
-def conjugateRepresentative (N : ℕ) (p : Polynomial ℚ) : Polynomial ℚ :=
-  p.comp (Polynomial.X ^ (N - 1))
-
-/-- Soundness of exact remainders at a primitive N-th root. -/
-theorem remainder_sound (N : ℕ) (hN : 0 < N) (ζ : ℂ)
-    (hζ : IsPrimitiveRoot ζ N) (p : Polynomial ℚ) (hp : remainderZero N p) :
-    evaluate ζ p = 0 := by
-  sorry
-
-/-- Completeness uses irreducibility over Q, not floating-point comparison. -/
-theorem remainder_complete (N : ℕ) (hN : 0 < N) (ζ : ℂ)
-    (hζ : IsPrimitiveRoot ζ N) (p : Polynomial ℚ) :
-    evaluate ζ p = 0 ↔ remainderZero N p := by
-  sorry
-
-/-- Conjugation is root inversion; rational coefficients are fixed. -/
-theorem conjugate_evaluate (N : ℕ) (hN : 0 < N) (ζ : ℂ)
-    (hζ : IsPrimitiveRoot ζ N) (p : Polynomial ℚ) :
-    evaluate ζ (conjugateRepresentative N p) = star (evaluate ζ p) := by
-  sorry
-
-/-- A polynomial inverse certificate also certifies a nonzero denominator. -/
-theorem inverse_sound (N : ℕ) (hN : 0 < N) (ζ : ℂ)
-    (hζ : IsPrimitiveRoot ζ N) (p q : Polynomial ℚ)
-    (hpq : remainderZero N (p * q - 1)) :
-    evaluate ζ p ≠ 0 ∧ evaluate ζ q = (evaluate ζ p)⁻¹ := by
-  sorry
-
-/-- Coordinatewise exact matrix identities evaluate to complex identities. -/
-theorem matrix_certificate_sound (r N : ℕ) (hN : 0 < N) (ζ : ℂ)
-    (hζ : IsPrimitiveRoot ζ N)
-    (A B : Matrix (Fin r) (Fin r) (Polynomial ℚ))
-    (h : ∀ i j, remainderZero N (A i j - B i j)) :
-    A.map (evaluate ζ) = B.map (evaluate ζ) := by
-  sorry
 
 /-- Raw numerical input, with unit label zero and a specified duality. -/
 structure NumericalInput (r : ℕ) where
@@ -104,13 +56,42 @@ def SourceBalancing (a : NumericalInput r) (n : Fin r → Fin r → Fin r → �
   ∀ i j, a.S i j = ∑ k : Fin r,
     (n i j k : ℂ) * (a.twists i * a.twists j / a.twists k) * dimensions a k
 
+/-- The four spectral hypotheses actually used by the Verlinde argument. -/
+def SpectralConditions (a : NumericalInput r) : Prop :=
+  a.S 0 0 = 1 ∧ a.S.transpose = a.S ∧
+  (∀ i, dimensions a i ≠ 0) ∧
+  a.S * a.S.conjTranspose = dimensionSquared a •
+    (1 : Matrix (Fin r) (Fin r) ℂ)
+
 /-- Integer Verlinde witnesses form an associative unital fusion rule. -/
-theorem verlinde_associative (N : ℕ) (hN : 0 < N) (a : NumericalInput r)
-    (ha : CoreConditions N a) (n : Fin r → Fin r → Fin r → ℕ)
+theorem verlinde_associative (a : NumericalInput r)
+    (ha : SpectralConditions a) (n : Fin r → Fin r → Fin r → ℕ)
     (hn : ∀ i j k, verlinde a i j k = (n i j k : ℂ)) :
     (∀ i j k l, ∑ x : Fin r, n i j x * n x k l =
       ∑ x : Fin r, n j k x * n i x l) ∧
     (∀ i j, n 0 i j = if i = j then 1 else 0) := by
+  sorry
+
+/-- Simultaneous relabeling, fixing the distinguished unit. -/
+def RawEquivalent (a b : NumericalInput r) : Prop :=
+  ∃ σ : Equiv.Perm (Fin r), σ 0 = 0 ∧
+    (∀ i j, b.S (σ i) (σ j) = a.S i j) ∧
+    (∀ i, b.twists (σ i) = a.twists i) ∧
+    (∀ i, b.dual (σ i) = σ (a.dual i))
+
+theorem rawEquivalent_equivalence :
+    Equivalence (RawEquivalent (r := r)) := by
+  sorry
+
+/-- The sole normalized raw datum at rank one. -/
+def rankOneDatum : NumericalInput 1 where
+  S := fun _ _ => 1
+  twists := fun _ => 1
+  dual := Equiv.refl _
+
+/-- Rank-one classification already follows from the stated numerical core. -/
+theorem rank_one_classification (N : ℕ) (a : NumericalInput 1) :
+    CoreConditions N a ↔ a = rankOneDatum := by
   sorry
 
 end
