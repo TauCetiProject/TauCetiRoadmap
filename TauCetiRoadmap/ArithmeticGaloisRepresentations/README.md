@@ -2368,7 +2368,9 @@ Prove that for `K` a nonarchimedean local field and `χ` of finite order,
 the least such `n`. At the completion of a number field this comparison is
 AnalyticNumberTheoryPartI §2.2a's character value; here `K` may have characteristic `p`.
 *Needs:* RamificationOfCompleteDiscretelyValuedFields §3a.3 (Hasse–Arf in both characteristics) and §4a.3 (the completed maximal-unramified comparison), as recorded in
-§3.0; §3.1 (breaks); ClassFieldTheory Layer 7 (`artinMap`, `characterConductorExp`) and
+§3.0, and RamificationOfCompleteDiscretelyValuedFields §4a.1 (on a nonarchimedean local field,
+the agreement of the absolute upper filtration with that of ClassFieldTheory §7.1); §3.1
+(breaks); ClassFieldTheory Layer 7 (`artinMap`, `characterConductorExp`) and
 ClassFieldTheory §7.1 for the local-field character-conductor comparison.
 
 **Checks.**
