@@ -233,7 +233,8 @@ theorem tightBindingAlphaModel_closing
       staggeredPathHamiltonian t m N *ᵥ w = E • w → |m| ≤ |E|) ∧
     (n : ℝ) * tauStep t N ≤ n * |a| / v ∧
     (Clausius (bitEta a) κs Rkk Tkk As l₀ ↔ Rkk = 8 * Real.pi * ℓ ^ 2 * Tkk) ∧
-    softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1 := by
+    softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1 ∧
+    2 * Real.pi * a ^ 2 = 8 * Real.pi * ℓ ^ 2 * Real.log 2 := by
   sorry
 
 end TauCetiRoadmap.TightBindingAlphaModel
