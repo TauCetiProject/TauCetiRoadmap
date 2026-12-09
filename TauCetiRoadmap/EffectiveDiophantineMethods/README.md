@@ -7785,7 +7785,6 @@ Arithmetic applications use the scalar enclosure, valuation and logarithm error 
 their displayed rank hypotheses. The relative symmetric sieve supplies the rational-divisor step
 used for modular curves in Caraiani–Newton §7.4. Explicit modularity applications consume the model
 and finite-datum implications, with their arithmetic input hypotheses intact.
-AdelicImagesAndModularCurves uses the genus-two point lists of §§3.30–3.31 with their rank data.
 
 ## Provenance
 
