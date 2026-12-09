@@ -199,7 +199,7 @@ For the h-sheaf-to-excision direction of sets, the blowup map and the further co
 
 The pushout uses sheafified representables: neither scheme v nor arc is subcanonical.
 
-(BS17, Proposition 2.8 and Theorem 2.9, pp. 6–8.) Text locators: BS17 line 242. *Needs:* §1.3; EnhancedDerivedSheaves §E2.8; §1.1; SchemeAndStackFoundations §§1.1–1.10; EnhancedDerivedSheaves §§E0.1–E0.5; EnhancedDerivedSheaves §E0.4; EnhancedDerivedSheaves §E0.8; §1.6.
+(BS17, Proposition 2.8 and Theorem 2.9, pp. 6–8.) Text locators: BS17 line 242. *Needs:* §1.3; EnhancedDerivedSheaves §E2.8; §1.1; SchemeAndStackFoundations §§1.1–1.10 and 1.14a; EnhancedDerivedSheaves §§E0.1–E0.5; EnhancedDerivedSheaves §E0.4; EnhancedDerivedSheaves §E0.8; §1.6.
 
 ### 1.5 Perfection and restricted subcanonicity
 
@@ -209,7 +209,7 @@ Use the universal property of scheme perfection and replace valuation tests by t
 
 This subcanonicity does not extend to arbitrary schemes.
 
-(BS17, Remark 4.2 and Proposition 4.5, pp. 15–16.) Text locators: BS17 line 708. *Needs:* SchemeAndStackFoundations §§0.24–0.25; SchemeKTheoryOperations §4.10; SchemeAndStackFoundations §§1.1–1.10; PrismaticCohomology §2.0.
+(BS17, Remark 4.2 and Proposition 4.5, pp. 15–16.) Text locators: BS17 line 708. *Needs:* SchemeAndStackFoundations §§0.24–0.25; SchemeKTheoryOperations §4.10; SchemeAndStackFoundations §§1.1–1.10 and 1.14a; PrismaticCohomology §2.0.
 
 ### 1.6 Affine approximation of v-covers
 
@@ -779,7 +779,7 @@ Apply Zariski main theorem and strict henselianity, remove the closed-point comp
 
 A rank-n valuation has n+1 points; the fold map V⊔V→V is allowed.
 
-(BM21, Proposition 5.7 and proof of Theorem 5.6, pp. 39–40, with the chain and morphisms specified here.) Text locators: BM21 line 1633. *Needs:* §0.4; §6.1; SchemeAndStackFoundations §§1.1–1.10; SchemeAndStackFoundations §§4.11–4.12, 4.16; EtaleCohomologyFoundations §§G.1–G.3; ResolutionOfSingularitiesCharacteristicZero §§5.1–5.2.
+(BM21, Proposition 5.7 and proof of Theorem 5.6, pp. 39–40, with the chain and morphisms specified here.) Text locators: BM21 line 1633. *Needs:* §0.4; §6.1; SchemeAndStackFoundations §§1.1–1.10 and 1.14a; SchemeAndStackFoundations §§4.11–4.12, 4.16; EtaleCohomologyFoundations §§G.1–G.3; ResolutionOfSingularitiesCharacteristicZero §§5.1–5.2.
 
 ### 6.6 Rydh arc-descent for étale objects
 
@@ -797,7 +797,7 @@ Import effective étale-object descent along v-covers, that is quasi-compact uni
 
 Object transitions are injections in the separated case, but maps between objects are unrestricted.
 
-(BM21, Theorem 5.6, pp. 39–40.) Text locators: BM21 line 1624. *Needs:* §6.5; §4.6; SchemeAndStackFoundations §§1.1–1.10; SchemeAndStackFoundations §§2.1–2.3, 2.7, 2.14–2.15; EtaleCohomologyFoundations §§0.5–0.7, F.2.1–F.2.6 and F.3; SchemeAndStackFoundations §0.9; EnhancedDerivedSheaves §§E0.1–E0.5; EnhancedDerivedSheaves §E0.4; EnhancedDerivedSheaves §E0.8; SchemeAndStackFoundations §§1.2–1.10 étale-space contract (gap:constructible-etale-space-descent); EtaleCohomologyFoundations §§F.0.1–F.0.2; PrismaticCohomology §2.0; Mathlib `CategoryTheory.Over.pullback`, `CategoryTheory.Pseudofunctor.IsStack`.
+(BM21, Theorem 5.6, pp. 39–40.) Text locators: BM21 line 1624. *Needs:* §6.5; §4.6; SchemeAndStackFoundations §§1.1–1.10 and 1.14a; SchemeAndStackFoundations §§2.1–2.3, 2.7, 2.14–2.15; EtaleCohomologyFoundations §§0.5–0.7, F.2.1–F.2.6 and F.3; SchemeAndStackFoundations §0.9; EnhancedDerivedSheaves §§E0.1–E0.5; EnhancedDerivedSheaves §E0.4; EnhancedDerivedSheaves §E0.8; SchemeAndStackFoundations §§1.2–1.10 and 1.14a étale-space contract (gap:constructible-etale-space-descent); EtaleCohomologyFoundations §§F.0.1–F.0.2; PrismaticCohomology §2.0; Mathlib `CategoryTheory.Over.pullback`, `CategoryTheory.Pseudofunctor.IsStack`.
 
 **Finite étale arc-descent as a stack.** Let FEt be the finite étale pseudofunctor defined above, X↦`TauCeti.FiniteEtaleScheme X` with base change `TauCeti.FiniteEtaleScheme.pullback`. Prove that FEt, restricted to qcqs schemes, satisfies `CategoryTheory.Pseudofunctor.IsStack` for the arc topology of PrismaticCohomology §2.0: along every arc-covering family, morphisms of finite étale schemes glue uniquely and every descent datum is effective. By `CategoryTheory.Pseudofunctor.IsStack.of_precoverage` it suffices to prove `CategoryTheory.Pseudofunctor.IsStackFor` for the finite covering families of the arc precoverage of PrismaticCohomology §2.0, which contains the isomorphisms and is stable under base change and composition. Prove these as in the statement above, on FEt itself: effective descent along v-covers is imported, the rank-two cover Spec V_p⊔Spec V/p→Spec V follows from aic-v-excision through §4.6, and finitariness of FEt is finite-presentation descent of finite étale schemes (EtaleCohomologyFoundations §0.5). Every étale covering family is an arc-covering family, so restriction to étale covers recovers the étale stack property of FEt derived above from EtaleCohomologyFoundations §F.0.2. No second finite étale carrier, base-change functor or descent-datum structure is introduced.
 
@@ -807,7 +807,7 @@ Object transitions are injections in the separated case, but maps between object
 - Spec k→Spec k[ε]/ε² is an arc-cover with constant Čech nerve (§5.6), so descent data are finite étale k-schemes and the stack condition says that restriction FEt(Spec k[ε]/ε²)→FEt(Spec k) is an equivalence. Topological invariance of the small étale site (SchemeAndStackFoundations §0.23a), which matches finite objects with finite objects, gives this. The affine-line representable fails descent along the same cover, so FEt is a stack although the arc-topology is not subcanonical.
 - The empty family covers the empty scheme. The stack condition makes FEt(∅) the terminal category, and ∅ is the only finite étale ∅-scheme.
 
-(BM21, Theorem 5.6, pp. 39–40.) *Needs:* §6.1; §6.5; §4.6; EtaleCohomologyFoundations §§F.0.2 and 0.5; PrismaticCohomology §2.0; SchemeAndStackFoundations §0.23a; SchemeAndStackFoundations §§1.2–1.10 étale-space contract (gap:constructible-etale-space-descent); Mathlib `CategoryTheory.Pseudofunctor.IsStack`, `CategoryTheory.Pseudofunctor.IsStack.of_precoverage`, `CategoryTheory.Pseudofunctor.IsStackFor`.
+(BM21, Theorem 5.6, pp. 39–40.) *Needs:* §6.1; §6.5; §4.6; EtaleCohomologyFoundations §§F.0.2 and 0.5; PrismaticCohomology §2.0; SchemeAndStackFoundations §0.23a; SchemeAndStackFoundations §§1.2–1.10 and 1.14a étale-space contract (gap:constructible-etale-space-descent); Mathlib `CategoryTheory.Pseudofunctor.IsStack`, `CategoryTheory.Pseudofunctor.IsStack.of_precoverage`, `CategoryTheory.Pseudofunctor.IsStackFor`.
 
 ### Examples
 
@@ -919,7 +919,7 @@ Use the algebraic-space Tannaka equivalence Hom(T,Y)=Fun^⊗_ex(Perf(Y),Perf(T))
 
 The canonical-topology characterization concerns singleton qcqs maps, not a claim that its arbitrary families admit finite subcovers.
 
-(BM21, Theorem 5.17 and Remark 5.18, pp. 45–46.) (BH16, Theorem 1.5, p. 2; conventions pp. 4–5.) Text locators: BM21 line 1875, BH16 line 86. *Needs:* §7.7; §5.3; §3.10; §2.7 (`IsSchemeArcCover`); SchemeAndStackFoundations §§0.24–0.25 and 1.1–1.10; SchemeAndStackFoundations §1.4 reconstruction contract (gap:algebraic-space-perf-tannaka); Mathlib `CategoryTheory.ObjectProperty.FullSubcategory`, `CategoryTheory.IsPullback` and `CategoryTheory.EffectiveEpi`.
+(BM21, Theorem 5.17 and Remark 5.18, pp. 45–46.) (BH16, Theorem 1.5, p. 2; conventions pp. 4–5.) Text locators: BM21 line 1875, BH16 line 86. *Needs:* §7.7; §5.3; §3.10; §2.7 (`IsSchemeArcCover`); SchemeAndStackFoundations §§0.24–0.25, 1.1–1.10 and 1.14a; SchemeAndStackFoundations §1.4 reconstruction contract (gap:algebraic-space-perf-tannaka); Mathlib `CategoryTheory.ObjectProperty.FullSubcategory`, `CategoryTheory.IsPullback` and `CategoryTheory.EffectiveEpi`.
 
 ### Examples
 

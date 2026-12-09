@@ -391,7 +391,7 @@ For every proper k-scheme X, prove that the fppf sheafification of T ↦ Pic(X_T
 
 One proof route is as follows. Combine the supplied projective Picard functor with nilpotent dévissage and nonflat relative representability along a surjective proper projective cover, on the exact parent extension contract. Kleiman Corollary 4.18.3 supplies the theorem and Theorem 4.18.5 its relative-representability input. Intersections of components and nilpotent extensions retain gluing data, so independent representability of components does not suffice. Base change then follows from the sheaf universal property.
 
-*Needs:* JacobianChallenge Layer D; AlgebraicModuliForArithmeticGeometry §§7.3, 7.6.1–7.6.1a; SchemeAndStackFoundations §§4.9–4.12; SchemeAndStackFoundations §§1.1–1.11; ComplexComparisonPartII §§C3.2d.2–C3.2e.
+*Needs:* JacobianChallenge Layer D; AlgebraicModuliForArithmeticGeometry §§7.3, 7.6.1–7.6.1a; SchemeAndStackFoundations §§4.9–4.12; SchemeAndStackFoundations §§1.1–1.11 and 1.14a; ComplexComparisonPartII §§C3.2d.2–C3.2e.
 
 **Checks.**
 
@@ -765,7 +765,7 @@ Let Y be a Noetherian scheme, f : X → Y a proper morphism from an algebraic sp
 
 One proof route is as follows. Lift a sufficiently very ample power and its finite set of sections over a neighbourhood of the fibre, using coherent cohomology and base change. The induced map to projective space is finite after shrinking; its source is therefore a scheme and the power is relatively ample. Descend these open loci over an étale scheme cover of the target, using relative ampleness descent.
 
-*Needs:* StableReduction Layer 2; AlgebraicModuliForArithmeticGeometry Layer 3; SchemeAndStackFoundations §§1.1–1.11.
+*Needs:* StableReduction Layer 2; AlgebraicModuliForArithmeticGeometry Layer 3; SchemeAndStackFoundations §§1.1–1.11 and 1.14a.
 
 **Checks.**
 

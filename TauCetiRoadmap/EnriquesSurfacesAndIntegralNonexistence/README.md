@@ -628,7 +628,7 @@ Only then apply gap:numerical-contraction-descent to form the étale rank-ten qu
 - In characteristic two, R[t]/(t²,εt) with primitive t has special fibre k[t]/t² of length two, but its underlying R-module R⊕kt has k-length three rather than four. Thus the geometric-fibre length test cannot replace flatness.
 - The coherent pairs (h¹,h²)=(0,0) and (1,1) both give 2(h¹−h²)=0=b₁. Requiring h²=0 in every characteristic would incorrectly exclude the latter Enriques types.
 
-*Needs:* [2.2](#22-relative-picard-representability); [0.2](#02-numerically-trivial-picard-group-of-an-enriques-surface); [0.3](#03-enriques-numerical-and-cohomological-invariants); WeilConjectures §7.12; SchemeAndStackFoundations §§1.2–1.9, 4.1 and 0.9 for descent, nilpotent thickenings and Noetherian approximation; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1; gap:picard-flatness-betti; gap:numerical-contraction-descent. The Enriques torsion-finiteness argument and passage from Artinian tests are targets of this subsection.
+*Needs:* [2.2](#22-relative-picard-representability); [0.2](#02-numerically-trivial-picard-group-of-an-enriques-surface); [0.3](#03-enriques-numerical-and-cohomological-invariants); WeilConjectures §7.12; SchemeAndStackFoundations §§1.2–1.9, 1.14a, 4.1 and 0.9 for descent, nilpotent thickenings and Noetherian approximation; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1; gap:picard-flatness-betti; gap:numerical-contraction-descent. The Enriques torsion-finiteness argument and passage from Artinian tests are targets of this subsection.
 
 ### 2.4 Family of canonical coverings
 
