@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.KnotTheory.Grid.Homology.Bigraded
+import TauCeti.KnotTheory.Grid.Homology.Bigraded.Basic
 import TauCeti.KnotTheory.Grid.Homology.HatBigrading
 import TauCeti.KnotTheory.Grid.Move.Components
 import TauCeti.KnotTheory.Grid.Move.Tau
@@ -64,7 +64,7 @@ def BigradedUnblockedHomologyIsomorphic {n m : ℕ} {G : TauCeti.GridDiagram n}
   letI := hG.unblockedHomologyModule K
   letI := hG'.unblockedHomologyModule K
   ∃ e : G.unblockedHomology K ≃ₗ[K[X]] G'.unblockedHomology K,
-    TauCeti.LinearMap.IsHomogeneous e.toLinearMap
+    LinearMap.IsHomogeneous e.toLinearMap
       (hG.toOddComponentGridDiagram.bigradedUnblockedHomologyGrading K).piece
       (hG'.toOddComponentGridDiagram.bigradedUnblockedHomologyGrading K).piece 0
 
@@ -94,7 +94,7 @@ theorem simplyBlockedHomology_equiv_of_movesTo {n m : ℕ} {G : TauCeti.GridDiag
         (ModuleCat.restrictScalars
           (MvPolynomial.C : K →+* MvPolynomial {c : Fin m // c ≠ i'} K)).obj
           ((G'.simplyBlockedComplex K i').homology ()),
-      TauCeti.LinearMap.IsHomogeneous e.toLinearMap
+      LinearMap.IsHomogeneous e.toLinearMap
         (hG.toOddComponentGridDiagram.bigradedHatHomologyGrading K i).piece
         ((h.isKnot_iff.mpr hG).toOddComponentGridDiagram.bigradedHatHomologyGrading K i').piece
         0 := by
