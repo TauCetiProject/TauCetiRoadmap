@@ -18,12 +18,16 @@ to classify equivariant simple objects. SheafTheoreticSmithTheory §7.3 supplies
 equivariant objects. Layer 0 constructs coherent tensor actions;
 Layer 1 builds equivariantization and crossed products; Layer 2 constructs
 and inverts de-equivariantization; Layer 3 gives the braided G-crossed
-comparison and its centralizer consequences.
+comparison and its centralizer consequences. Sections 0.3–0.4 add local
+modules and their equivariant compatibility; Layer 4 compares vertex operator
+algebra extensions with local modules, conditional on the vertex-tensor
+suppliers of VertexOperatorAlgebrasAndTensorCategories.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
-mathematical sources.
+mathematical sources. Subsequent revisions use AI assistance and retain
+these source attributions.
 
 ## Conventions
 
@@ -85,16 +89,21 @@ the internal-Hom comparison follows by the representability in that supplier.
 
 ### 0.3 Commutative algebras and local tensor modules
 
-For this specialization take C to be a complex fusion category with a
-specified braiding, and A a commutative associative unital algebra object.
+Take C to be a ℂ-linear semisimple abelian braided monoidal category,
+with finite-dimensional Hom spaces, finite-length objects and simple unit.
+There is no rigidity assumption or bound on the number of simple classes.
+Let A be a commutative associative unital algebra object.
 Haploid means `dim Hom_C(1,A)=1`; it is a separate property of A.
 For a right action `ρ_X:X⊗A→X`, locality means
 `ρ_X c_(A,X) c_(X,A)=ρ_X`. Compare with the left-module convention of
 [KO] Definition 1.8 by `λ_X=ρ_X c_(A,X)`, keeping the order of both
 braidings. Construct the full local-module category `C_A^loc` inside right
-A-modules. Reuse the module, algebra and coequalizer interfaces of
-FiniteTensorAndExactModuleCategories and TensorMoritaAndCentres; locality
-and its braided consequences are additional constructions here.
+A-modules. Construct right modules and their morphisms from the algebra/module
+axioms, and relative tensor products as coequalizers. Tensoring is additive
+and hence exact in this semisimple ambient category, so it preserves the
+coequalizers used. Compare with FiniteTensorAndExactModuleCategories and
+TensorMoritaAndCentres only on their finite-category specialization; their
+finiteness assumptions are not imported into this general construction.
 
 Use the left action `ρ_Y c_(A,Y)` to form `X⊗_A Y`. Prove that local
 modules are closed under this relative tensor product, that A is its unit,
@@ -105,22 +114,32 @@ an ordinary braiding on all of it requires an additional transparency
 hypothesis on A. Neither commutativity nor haploidity alone supplies it.
 Source: [KO] Theorems 1.5 and 1.10, Definition 1.8 and Remark 1.9;
 the conversion from left modules to the right-module suppliers is proved here.
-*Needs:* 0.2; TensorMoritaAndCentres §0.1; braiding from
-BraidedFusionAndModularData §0.1.
+*Needs:* native algebra/module axioms, abelian coequalizers and
+`CategoryTheory.BraidedCategory`; TensorMoritaAndCentres §0.1 for the
+finite specialization. BraidedFusionAndModularData §0.1 supplies the
+additional transparency criterion, not the ambient braiding.
 
-For the rigid/ribbon endpoint use the precise [KO] Definition 1.11
-hypotheses: A is haploid, `ε_A:A→1` is normalized by `ε_A ι_A=id`,
+With a balancing `TauCeti.BalancedCategory` and `θ_A=id_A`, prove
+locality iff θ_X is an A-module morphism directly from the balancing
+identity and naturality, and descend the balancing to local modules.
+This argument, used in [KO] Theorem 1.17(1), requires neither duals
+nor finitely many simple classes. The ribbon refinement below adds duals.
+
+For the rigid/ribbon endpoint additionally take C rigid (fusion for a
+finite-simple endpoint), with a specified ribbon structure, and use the
+precise [KO] Definition 1.11 hypotheses: A is haploid, `ε_A:A→1` is normalized by `ε_A ι_A=id`,
 the pairing `ε_A μ:A⊗A→1` is nondegenerate, and its categorical
-dimension is nonzero. Require a specified ribbon structure on C and
-`θ_A=id_A`. Construct dual actions and evaluation/coevaluation in
-`C_A^loc`, retaining the `1/dim_C(A)` normalization, and prove both
-triangles. Prove locality iff θ_X is an A-module morphism, then descend
-the ribbon structure. Prove module semisimplicity using the explicit
+dimension is nonzero. Require `θ_A=id_A`. Construct dual actions and
+evaluation/coevaluation in `C_A^loc`: Figure 11 of [KO] puts the
+`1/dim_C(A)` factor on coevaluation, not on evaluation. Prove both
+triangles, dual compatibility of the twist, and descend the ribbon structure. Prove module semisimplicity using the explicit
 A-bimodule splitting of multiplication; do not infer it from haploidity.
-Source: [KO] Theorems 1.15, 1.17 and 3.3. This supplies the tensor-category
+Source: [KO] Theorems 1.15, 1.17 and 3.3. Retain `θ_A=id_A`
+in the semisimplicity proof: Lemma 3.4 uses Lemma 1.14, which explicitly
+requires this condition, although Theorem 3.3 does not repeat it. This supplies the tensor-category
 part of the HKL target below without assuming the VOA extension exists.
-*Needs:* relative tensor and locality above; PivotalSpherical through the
-specified ribbon/duality structures of BraidedFusionAndModularData.
+*Needs:* relative tensor and locality above; PivotalSpherical Layer 10
+and its `TauCeti.BalancedCategory` / `TauCeti.RibbonCategory` carriers.
 
 ### 0.4 Equivariantization of local modules
 
@@ -158,7 +177,10 @@ Consume the equivariant-object and morphism category of
 SheafTheoreticSmithTheory §7.3, comparing its action coherence to 0.1.
 Extend this existing category to `C^G` as a tensor category. Construct limits and colimits used
 for its abelian structure on the underlying category, then the tensor
-product, unit, left and right duals with equivariant structures. Prove
+product and unit with equivariant structures, and duals when C has them.
+The abelian/monoidal/braided constructions also apply to the finite-length
+semisimple setting of 0.3 without finiteness of simple classes; the
+finiteness and FP-dimension conclusions below retain finite tensor C. Prove
 that the forgetful functor U: C^G → C is exact, faithful and strong
 monoidal. Construct induction I(X)=⊕_g T_g(X) and both adjunctions with U,
 with the action on summands dictated by η. Prove finiteness for finite C,
@@ -223,7 +245,7 @@ be right A-modules in D. Its tensor product is ⊗_A using the left action
 prove D_G is fusion. The free module functor D → D_G is dominant strong
 monoidal and FPdim(D_G)=FPdim(D)/|G|. Do not infer tensor structure from
 an arbitrary inclusion Rep(G) → D without its central lift.
-*Needs:* Layer 0, 1.1, TensorMoritaAndCentres §§0.1–0.2 and
+*Needs:* §§0.1–0.2, 1.1, TensorMoritaAndCentres §§0.1–0.2 and
 FiniteTensorAndExactModuleCategories §0.5. Source: [EGNO] Theorem
 8.23.3 and Definition 8.23.4; [DGNO] §4.2.4. This is tensor over
 the algebra object A; it is distinct from balanced products of categories.
@@ -257,7 +279,7 @@ Construct the ordinary braiding on C^G by applying `c_{X,Y}` then
 u_g^Y ⊗ id_X on each homogeneous summand X in C_g. Prove naturality,
 equivariance and both ordinary hexagons. This gives a braided fusion
 category with the canonical Tannakian subcategory Rep(G).
-*Needs:* Layers 0–1, Mathlib `CategoryTheory.Limits.HasFiniteBiproducts`
+*Needs:* §§0.1–0.2 and Layer 1, Mathlib `CategoryTheory.Limits.HasFiniteBiproducts`
 for extension over finite homogeneous sums and
 `CategoryTheory.BraidedCategory` for the braided structure. The
 G-graded category and crossed-braiding carrier are constructed here;
@@ -282,7 +304,7 @@ BraidedFusionAndModularData §§0.1–0.2, 1.2 over algebraically closed
 characteristic-zero k; [EGNO] Proposition 8.23.8, Theorem 8.24.3;
 [DGNO] Theorem 4.44 and Proposition 4.56(i)–(ii).
 
-## Layer 4: HKL tensor-category interface
+## Layer 4: vertex operator algebra extensions and local modules
 
 The tensor-category endpoint is the haploid commutative algebra with
 trivial twist and its braided category of local modules from 0.3, together
@@ -376,7 +398,8 @@ hypotheses must accompany C^G, and its module comparisons retain handedness.
 ### From TensorMoritaAndCentres
 
 Use mixed bimodule products and balanced tensor over A, exact dual
-categories and Morita centre transport in 1.3 and Layer 2. The regular
+categories and Morita centre transport in 1.3 and Layer 2. Section 0.1
+supplies balanced tensor over algebra objects for the finite case of 0.3. The regular
 module dual is C^rev under ordinary endofunctor composition; convert that
 orientation rather than silently identifying it with C.
 
@@ -394,8 +417,18 @@ multiplicative coefficient k× to the existing additive cohomology API.
 
 ### From BraidedFusionAndModularData and PivotalSpherical
 
-Use braidings, Müger centralizers and nondegeneracy in Layer 3;
+Use Müger centralizers and nondegeneracy in Layer 3, the transparency
+criterion in 0.3, and PivotalSpherical Layer 10 for balancing/ribbon
+structures in 0.3–0.4. The ambient braiding is Mathlib’s native API;
 no categorical global dimension is substituted for FP dimension.
+
+### From VertexOperatorAlgebrasAndTensorCategories (conditional)
+
+Its VOA/module definitions and Layers 8–10 supply formal fields,
+intertwining operators, convergence, parallel transport and the natural
+vertex tensor structure and twist for Layer 4. This open roadmap is a
+conditional application supplier; the tensor constructions in §§0.1–3.2
+and 0.3–0.4 are independent of it.
 
 ### From ConcreteFusionCategories
 
