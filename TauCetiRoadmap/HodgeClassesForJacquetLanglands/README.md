@@ -2669,10 +2669,10 @@ It leaves the following to the named roadmaps and does not state them again.
   gap:shimura-matsushima-comparison. The transfer of a finite covering is AlgebraicTopology §5.3 and
   the finite étale trace in étale cohomology is EtaleCohomologyFoundations §0.8. The spectral
   decomposition of a compact quotient is AutomorphicSpectralTheory §4.7.
-- Global Jacquet–Langlands, strong multiplicity one, cohomological rationality, Hilbert algebraic
-  weights, base change, the adjoint lift and quadratic automorphic induction are
-  GL2AutomorphicRepresentationsAndTransfer §§R16.4.4, R16.4.5, R16.6.3, R17.3.1, R17.3.5–R17.3.8,
-  R17.4.2, R17.4.13 and R17.4.16.
+- Global Jacquet–Langlands, strong multiplicity one, cohomological rationality, rational models with
+  trivial central character, Hilbert algebraic weights, base change, the adjoint lift and quadratic
+  automorphic induction are GL2AutomorphicRepresentationsAndTransfer §§R16.4.4, R16.4.5, R16.6.3,
+  R17.3.1, R17.3.5–R17.3.8, R17.3.13, R17.4.2, R17.4.13 and R17.4.16.
 - Finite level maps with their effective quotient actions, holomorphic maps of data, canonical
   models, reflex norms, finite-level reciprocity, functoriality in the datum and zero-dimensional
   Shimura varieties are ShimuraVarieties §§1.3, 1.6, 4.2, 4.3, 4.9, 6.7, 8.1, 8.3, 8.5 and 8.6; neat
