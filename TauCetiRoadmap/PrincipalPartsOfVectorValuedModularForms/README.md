@@ -229,6 +229,105 @@ For ℓ=0 it gives bijectivity. If Σℓ_i≠0 the dimensions differ, so λ cann
 bijective. The rows start at m=1 and columns at n=0; exchanging these endpoints
 changes the theorem.
 
+### 2.5 Right-matrix recurrence, resonance and actual validation
+
+For the actual fundamental matrix of §2.2, use its classical normalization
+`J=q⁻¹+744+…`,
+`D=q*d/dq=(2πi)⁻¹*d/dτ`, `E₁₀=E₄E₆`,
+`Λ_k=Λ-(k/12)I`, `χ_k=χ+2kI`, and
+`[A,B]=AB-BA`. The matrix form of Gannon Theorem 3.3(b), equation (32), is
+
+```
+(E₁₀/Δ) * (DΞ-(k/12)E₂Ξ)
+  = Ξ * ((J-984)Λ_k+χ_k+[Λ_k,χ_k]).
+```
+
+The coefficient matrix multiplies Ξ on the **right**, while the cusp gauge
+is `Ξ=q^Λ C(q)` on the **left**. Keep both sides in this order. This actual
+identity is obtained from the free basis, the native scalar covariant derivative
+and principal-part comparison; it is not inferred by fitting finite data.
+In the weight-zero specialization, Bantay–Gannon equations (2.14)–(2.16)
+give the same right-matrix convention. Their zero-constant Hauptmodul and
+principal-part exponent differ from the present ones by the fixed conversions
+`J_2007=J-744`, `Λ_2007=Λ+I`; do not mix their `J-240` with this `J-984`.
+
+Write the cusp-holomorphic scalar series
+
+```
+f=(J-984)Δ/E₁₀=Σ_(n≥0) f_n qⁿ,
+g=Δ/E₁₀=Σ_(n≥0) g_n qⁿ,
+E₂=Σ_(n≥0) t_n qⁿ,
+H_n=f_n Λ_k+(k/12)t_n I+g_n(χ_k+[Λ_k,χ_k]).
+```
+
+Their initial coefficients are `f_0=1`, `f_1=0`, `g_0=0`, `g_1=1`,
+`t_0=1`, `t_1=-24`; hence `H_0=Λ` and `H_1=χ+[Λ,χ]`.
+For `C=Σ_(n≥0) C_n qⁿ`, `C_0=I`, the exact gauged equation and recurrence are
+
+```
+DC+ΛC=C H,
+(n+λ_i-λ_j)(C_n)_ij
+  = Σ_(l=0)^(n-1) (C_l H_(n-l))_ij,       n≥1.
+```
+
+The n=1 equation is consistent with the prescribed `C_1=χ`.
+For n≥2 this is Gannon equation (36); each right-hand side uses only previously
+supplied coefficients. Prove the finite coefficient identity formally, then
+prove its compatibility with a normally convergent actual expansion. The
+entry denominator is the complex number `n+λ_i-λ_j`, not a real ordering or
+an absolute-value test.
+
+If that number is nonzero, its entry is determined by division. At a resonance
+`λ_j-λ_i=n`, the corresponding lower-coefficient right-hand side must be zero.
+If it is nonzero, no formal coefficient extension satisfies the equation.
+If it is zero, this equation imposes no value on that entry at that stage;
+later equations or global conditions may still constrain it. Record such
+free data rather than dividing by zero or declaring uniqueness from C_0=I.
+Gannon p.15's statement that an integer difference ≥2 cannot occur invokes
+uniqueness beyond this formal calculation; it is not a generic consequence
+of the recurrence or of a singular-point normalization.
+
+Formal coefficient consistency is distinct from the following validation
+obligations for a candidate matrix:
+
+- Prove normal convergence of C near q=0 and verify the exact differential
+  identity there. Ordinary-point ODE existence does not by itself prove
+  convergence at the singular cusp.
+- Continue to a single-valued holomorphic matrix on H, including every
+  elliptic orbit. Check the actual local expansions and cancellation there;
+  permitted residue eigenvalues alone do not exclude logarithms or poles.
+- Prove the prescribed representation's laws
+  `Ξ(τ+1)=T Ξ(τ)` and `Ξ(-1/τ)=τ^k S Ξ(τ)` and the required cusp growth,
+  with S and T the specified representation matrices from Conventions.
+  The periodic C-gauge gives the local T-law, but not the S-law. Local spectra,
+  a conjugacy class of monodromy, or a representation reconstructed from a
+  differential system do not identify it with the supplied ρ in its chosen basis.
+
+Only after these obligations hold do the columns belong to the actual
+`M!_k(ρ)`; §2.3 can then consume normalized columns and the trace condition.
+For a previously chosen bijective Λ, two validated normalized matrices for the
+same ρ agree by injectivity of P_Λ. This is actual principal-part uniqueness,
+not an unconditional uniqueness theorem for formal resonant series.
+Exact ordinary-point comparison may use the existing analytic ODE supplier
+after covariance, regular-domain hypotheses and initial data are proved; it
+does not replace singular-cusp or elliptic regularity checks.
+
+*Needs:* §§1.1, 2.2–2.3; native scalar normalized/Serre derivative, scalar
+J/E₂/E₄/E₆/Δ identities and their cusp expansions; finite formal-series matrix
+products with exact complex coefficients. Normal convergence, global
+continuation, elliptic holomorphy and the prescribed S-law are explicit
+analytic proof obligations. ModularFormsPartII's continuation/minimal ordinary
+operators and the native ordinary ODE library retain their existing scope.
+
+**Checks.** At C_0=I the zeroth equation requires H_0=Λ. The first equation
+uses H_1=χ+[Λ,χ], fixing the commutator sign. A zero resonance right-hand side
+does not specify the resonant entry; a nonzero one rejects that extension.
+For the algebraic control H=Λ=diag(0,2), the formal family
+`C=I+a*q²*E_(1,2)` satisfies the gauged equation for arbitrary a and has
+C_0=I, C_1=0. This control illustrates resonance, not a claim that it is the
+modular H-series or an actual fundamental matrix. A convergent local solution
+with unchecked elliptic or S-law conditions cannot invoke §2.3.
+
 ## Layer 3: the exact obstruction and the cusp specialization
 
 ### 3.1 Dual weight and finite constant-term pairing
@@ -349,6 +448,7 @@ Modules under `TauCeti/NumberTheory/ModularForms/PrincipalParts/`:
 | `Reconstruction.lean` | basis and C[J]-freeness | `IndexBasic`, scalar J, determinant algebra |
 | `ActualColumnCriterion.lean` | normalized actual-column plus trace criterion | `Reconstruction`, `IndexFormula` |
 | `ChangeExponent.lean` | finite matrix and kernel/cokernel identifications | `Reconstruction`, finite complex linear algebra |
+| `Recurrence.lean` | right-matrix coefficient transport, resonance and conditional actual validation | `Reconstruction`, `ActualColumnCriterion`, native scalar derivative/series; stated analytic validation obligations |
 | `Obstruction.lean` | bilinear pairing, duality, realizability, cusp specialization | `IndexFormula`, `Reconstruction`, scalar weight-two vanishing and dual local orders |
 
 `IndexBasic → Reconstruction → IndexFormula → ActualColumnCriterion`
@@ -359,6 +459,12 @@ Obstruction uses the completed formula. The construction of a chosen exponent
 precedes the finite matrix test and does not depend on that test. No dependency on
 unitary weight-zero uniqueness, harmonic Maass surjectivity, congruence kernels
 or minimal scalar differential operators is introduced.
+
+The recurrence branch follows the established free-basis/actual-column
+interfaces. Neither `IndexBasic` nor `IndexFormula` uses a formally fitted
+recurrence to establish its own existence theorem. Analytic validation may
+invoke the existing actual-column criterion; it never supplies that criterion
+with a finite prefix in place of actual modular columns.
 
 ## Examples and controls
 
