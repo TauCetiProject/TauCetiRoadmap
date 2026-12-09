@@ -18,9 +18,13 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:3929): Dependencies line 5429 names sections of the layer in more than one place. Goals: GRH.
 - `ReductiveGroups.9A.1c` (TauCetiRoadmap/ReductiveGroups/README.md:4398): Dependencies line 5429 names sections of the layer in more than one place. Goals: GRH.
 - `ReductiveGroups.9A.5` (TauCetiRoadmap/ReductiveGroups/README.md:4493): Dependencies line 5429 names sections of the layer in more than one place. Goals: GRH.
+- `SchemeAndStackFoundations.1.1a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:2706): unresolved reference ModularCurves §0E. Goals: GRH.
+- `SchemeAndStackFoundations.1.9a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:3129): unresolved reference ModularCurves §0C. Goals: GRH.
 - `ZerosOfLFunctions.8.7` (TauCetiRoadmap/ZerosOfLFunctions/README.md:2164): unresolved reference ZerosOfLFunctions §6.4b. Goals: GRH.
 - `ModularCurves.3.2` (TauCetiRoadmap/ModularCurves/README.md:1981): route choice ModularCurves §0.8 or ModularCurves Layer 4. Goals: LMFDB.
 - `Rank24LatticeConstructions.3.1` (TauCetiRoadmap/Rank24LatticeConstructions/README.md:483): route choice Rank24LatticeConstructions §2.1 or Rank24LatticeConstructions §2.2. Goals: LMFDB.
+- `SchemeAndStackFoundations.1.1a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:2706): unresolved reference ModularCurves §0E. Goals: LMFDB.
+- `SchemeAndStackFoundations.1.9a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:3129): unresolved reference ModularCurves §0C. Goals: LMFDB.
 
 ## References that do not resolve
 
@@ -31,6 +35,8 @@ names no unit of that roadmap, so the item is held until the README is corrected
 - TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:1026: GeometryOfNumbersAndQuadraticArithmetic §3.3.7: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/IntegralIwasawaTheory/README.md:980: LocalFieldsRamification Layer 3: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/QuadraticFormInvariants/README.md:2169: QuadraticFormInvariants §2.8: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/SchemeAndStackFoundations/README.md:2812: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/SchemeAndStackFoundations/README.md:3195: ModularCurves §0C: mentioned in the README, never defined. Goals: GRH, LMFDB.
 - TauCetiRoadmap/ZerosOfLFunctions/README.md:2270: ZerosOfLFunctions §6.4b: mentioned in the README, never defined. Goals: GRH.
 
 ## Dependencies set aside
@@ -44,4 +50,5 @@ None.
 Each fails the check until `goals/cycle-exceptions.toml` sets one of its edges aside or a README
 changes.
 
-None.
+- GRH: SchemeAndStackFoundations.1.2 -> SchemeAndStackFoundations.1.17 -> SchemeAndStackFoundations.1.2
+- LMFDB: SchemeAndStackFoundations.1.2 -> SchemeAndStackFoundations.1.17 -> SchemeAndStackFoundations.1.2
