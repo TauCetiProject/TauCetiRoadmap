@@ -2,7 +2,7 @@ import Mathlib
 import TauCeti.GroupTheory.GroupAlgGeom.AlgebraicSet
 import TauCeti.GroupTheory.GroupAlgGeom.CoordGroup
 import TauCeti.GroupTheory.LimitGroup.ResiduallyFree
-import TauCeti.GroupTheory.LimitGroup.CentralizerExtension.Basic
+import TauCeti.GroupTheory.Coprod.FreelyIndecomposable.Basic
 
 /-!
 # FreeGroupsAndLimitGroups: target signatures
@@ -11,16 +11,20 @@ The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. 
 roadmap's headline theorems against the pinned Mathlib and Tau Ceti, with the few definitions
 they need. Equations over a group `G` are elements of Tau Ceti's free `G`-group
 `TauCeti.GroupAlgGeom.GX G X = G ∗ F(X)`, with its evaluation map, algebraic sets and coordinate
-groups; fully residually free groups and extensions of centralizers are Tau Ceti's.
+groups; fully residually free groups and Grushko decompositions are Tau Ceti's.
 
-Headline theorems that the pinned Tau Ceti already proves are not restated: free groups are CSA
+Headline theorems that the pinned Tau Ceti already proves are not restated: Howson's theorem
+(`Subgroup.FG.inf_of_isFreeGroup`, §2.10); the exact Schreier formula for free groups
+(`Subgroup.rank_sub_one_eq_index_mul_rank_sub_one`, §2.11); free groups are CSA
 (`IsFreeGroup.isCSA`); limit groups are the finitely generated fully residually free groups
 (`TauCeti.LimitGroup.isLimitGroup_iff_isFullyResiduallyFree`), equivalently the finitely
 generated groups satisfying the universal theory of `F₂`
-(`TauCeti.LimitGroup.isLimitGroup_iff_forall_isUniversal`); free groups of countable rank are
-equationally Noetherian (`TauCeti.GroupAlgGeom.isEquationallyNoetherian_of_freeGroupBasis`); and
-an algebraic set is irreducible exactly when its coordinate group is discriminated
-(`TauCeti.GroupAlgGeom.isIrreducible_V_iff_isDiscriminatedBy`).
+(`TauCeti.LimitGroup.isLimitGroup_iff_forall_isUniversal`); free groups of any rank are
+equationally Noetherian (`TauCeti.GroupAlgGeom.isEquationallyNoetherian_of_isFreeGroup`); an
+algebraic set is irreducible exactly when its coordinate group is discriminated
+(`TauCeti.GroupAlgGeom.isIrreducible_V_iff_isDiscriminatedBy`); and an extension of the
+centralizer of a nonidentity element of a fully residually free group is fully residually free
+(`TauCeti.LimitGroup.isFullyResiduallyFree_centralizerExt`, §8.6).
 
 Not statable at the pins:
 * the existential, universal and positive theories of a free group as recursive sets of sentences
@@ -36,21 +40,6 @@ namespace TauCetiRoadmap.FreeGroupsAndLimitGroups
 
 open TauCeti.GroupAlgGeom
 
-/-! ## Layer 2: Stallings graphs and finitely generated free subgroups -/
-
-/-- Howson's theorem (§2.10): the intersection of two finitely generated subgroups of a free
-group is finitely generated. -/
-theorem fg_inf {α : Type*} (H K : Subgroup (FreeGroup α)) (hH : H.FG) (hK : K.FG) :
-    (H ⊓ K).FG := by
-  sorry
-
-/-- The exact Schreier formula (§2.11): a subgroup of index `i` of the free group of rank `n` is
-free of rank `1 + i (n - 1)`. -/
-theorem rank_sub_one_eq_index_mul (n : ℕ) (H : Subgroup (FreeGroup (Fin n)))
-    [H.FiniteIndex] [Group.FG H] :
-    (Group.rank H : ℤ) - 1 = H.index * ((n : ℤ) - 1) := by
-  sorry
-
 /-! ## Layer 4: Bass–Serre theory and relative splittings -/
 
 /-- The Grushko–Neumann theorem (§4.11(2)): rank is additive on free products of finitely
@@ -60,36 +49,22 @@ theorem rank_coprod {G H : Type*} [Group G] [Group H] [Group.FG G] [Group.FG H]
     Group.rank (Monoid.Coprod G H) = Group.rank G + Group.rank H := by
   sorry
 
-/-- A group is freely indecomposable (§4.11) when it is nontrivial and is not the internal free
-product of two nontrivial subgroups. -/
-def IsFreelyIndecomposable (G : Type*) [Group G] : Prop :=
-  Nontrivial G ∧ ∀ A B : Subgroup G,
-    Function.Bijective (Monoid.Coprod.lift A.subtype B.subtype) → A = ⊥ ∨ B = ⊥
-
-/-- `(H, t)` is a Grushko decomposition of `G` (§4.11(3)): `G` is the internal free product of
-the subgroups `H i`, each freely indecomposable and not infinite cyclic, and of the free group on
-the elements `t j`. -/
-def IsGrushkoDecomposition {G : Type*} [Group G] {p q : ℕ} (H : Fin p → Subgroup G)
-    (t : Fin q → G) : Prop :=
-  (∀ i, IsFreelyIndecomposable (H i) ∧ ¬ (IsCyclic (H i) ∧ Infinite (H i))) ∧
-    Function.Bijective
-      (Monoid.Coprod.lift (Monoid.CoprodI.lift fun i => (H i).subtype) (FreeGroup.lift t))
-
-/-- Existence of Grushko decompositions (§4.11(3)): every finitely generated group is the free
-product of finitely many freely indecomposable groups, none infinite cyclic, and a free group of
-finite rank. -/
-theorem exists_isGrushkoDecomposition (G : Type*) [Group G] [Group.FG G] :
-    ∃ (p q : ℕ) (H : Fin p → Subgroup G) (t : Fin q → G), IsGrushkoDecomposition H t := by
+/-- Existence of Grushko decompositions (§4.11(3)): every finitely generated group is the internal
+free product of finitely many nontrivial freely indecomposable subgroups, none infinite cyclic,
+and a free group of finite rank. Stated on Tau Ceti's `TauCeti.GrushkoDecomposition`, which asks
+nontriviality of each factor separately because Tau Ceti's `TauCeti.IsFreelyIndecomposable`
+holds for the trivial group. -/
+theorem nonempty_grushkoDecomposition (G : Type*) [Group G] [Group.FG G] :
+    Nonempty (TauCeti.GrushkoDecomposition G) := by
   sorry
 
 /-- Uniqueness of Grushko decompositions (§4.11(3)): two Grushko decompositions of a group have
-free parts of the same rank, and their freely indecomposable factors agree up to permutation and
+free factors of the same rank, and their freely indecomposable factors agree up to permutation and
 conjugacy in `G`. -/
-theorem IsGrushkoDecomposition.unique {G : Type*} [Group G] {p q p' q' : ℕ}
-    {H : Fin p → Subgroup G} {t : Fin q → G} {H' : Fin p' → Subgroup G} {t' : Fin q' → G}
-    (h : IsGrushkoDecomposition H t) (h' : IsGrushkoDecomposition H' t') :
-    q = q' ∧ ∃ σ : Fin p ≃ Fin p', ∀ i, ∃ g : G,
-      H' (σ i) = (H i).map (MulAut.conj g).toMonoidHom := by
+theorem grushkoDecomposition_unique {G : Type*} [Group G]
+    (D D' : TauCeti.GrushkoDecomposition G) :
+    D.q = D'.q ∧ ∃ σ : Fin D.p ≃ Fin D'.p, ∀ i, ∃ g : G,
+      D'.factor (σ i) = (D.factor i).map (MulAut.conj g).toMonoidHom := by
   sorry
 
 /-! ## Layer 5: equations, radicals, and algebraic geometry over groups -/
@@ -158,15 +133,6 @@ theorem merzljakov (k n : ℕ) (hn : 2 ≤ n) (S : FreeGroup ((Fin k ⊕ Fin k) 
   sorry
 
 /-! ## Layer 8: fully residually free groups, limit groups, and NTQ towers -/
-
-/-- Extensions of centralizers (§8.6): for a nonabelian fully residually free group `G` and `u`
-not a proper power, the extension of the centralizer `G(u, ℤ) = G ∗_{C_G(u)} (C_G(u) × ℤ)` is
-fully residually free. -/
-theorem isFullyResiduallyFree_centralizerExt {G : Type*} [Group G]
-    (hG : TauCeti.LimitGroup.IsFullyResiduallyFree G) (hnonabelian : ∃ a b : G, ¬ Commute a b)
-    (u : G) (hadmissible : TauCeti.LimitGroup.IsAdmissibleCentralizerStep u 1) :
-    TauCeti.LimitGroup.IsFullyResiduallyFree (TauCeti.LimitGroup.CentralizerExt u 1) := by
-  sorry
 
 /-- Finitely generated fully residually free groups are finitely presented (§8.7(3)). -/
 theorem isFinitelyPresented_of_fullyResiduallyFree (G : Type*) [Group G] [Group.FG G]
