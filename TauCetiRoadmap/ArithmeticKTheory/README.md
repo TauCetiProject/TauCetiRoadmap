@@ -1221,7 +1221,9 @@ ReductiveGroupsPartII RG2.2.1–RG2.2.2 and RG2.2.4,
 AutomorphicLFunctionsAndLocalFactors AL.3.10.5 and AL.3.10.7, AlgebraicCurves
 Layers 0 and 12, JacobianChallenge
 Layer B and SchemeAndStackFoundations §3.3; finite-field K-theory; the arithmetic Witt and
-hermitian comparison/fibre-sequence contracts specified above. The hermitian
+hermitian comparison/fibre-sequence contracts specified above, from
+GeometryOfNumbersAndQuadraticArithmetic §§6.1a, 6.4.2, 6.8a, 6.10a and 6.12
+and HermitianKTheoryOfPoincareCategories §§4.4, 7.1–7.5 and 8.1–8.2. The hermitian
 results require those exact supplier theorems, including the low classical
 degrees.
 
