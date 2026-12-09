@@ -228,7 +228,7 @@ with discrete series, §3.2 for regular forms). Level one means `G(Ẑ)` for the
 
 *Needs:* `TauCeti.Symplectic.groupScheme`, `TauCeti.Symplectic.pointsMulEquiv`,
 `TauCeti.Symplectic.instSmoothCoordinateHopfAlgebra`; ReductiveGroups Layer 9 with the
-identification requested there; AutomorphicFormsOnReductiveGroups §2.4 for the discrete-series criterion.
+identification of §9B.6; AutomorphicFormsOnReductiveGroups §2.4 for the discrete-series criterion.
 
 **Checks.**
 
@@ -3227,10 +3227,11 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
   multiplicity formula. ClassicalGroups Layers 3–5: highest weights of `SO_n`, `O_n` and `Sp_{2n}`,
   their characters and dimension formulas.
 - ReductiveGroups Layer 9: pinned Chevalley–Demazure group schemes over `ℤ`.
-- What ReductiveGroups must provide (gap:split-orthogonal-regular-form): the identification of the
-  pinned Chevalley–Demazure groups of types `B_n` and `D_n` over `ℤ` with the special orthogonal
-  group schemes of the regular forms `x₁x_{2n+1} + ⋯ + x_nx_{n+2} + x_{n+1}²` (odd rank `2n + 1`) and
-  `x₁x_{2n} + ⋯ + x_nx_{n+1}` (even rank `2n`) respectively, compatible with points over `ℤ_2`.
+- ReductiveGroups §9B.6: the identification of the special orthogonal group schemes over `ℤ` of
+  the regular forms `x₁x_{2n+1} + ⋯ + x_nx_{n+2} + x_{n+1}²` (odd rank `2n + 1`) and
+  `x₁x_{2n} + ⋯ + x_nx_{n+1}` (even rank `2n`, `n ≥ 2`) with the pinned Chevalley–Demazure groups
+  of the adjoint `B_n` datum and of the `D_n` datum respectively; their `ℤ_2`-points follow by
+  base change.
 
 ## References
 
