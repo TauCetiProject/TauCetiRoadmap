@@ -40,7 +40,7 @@ extends across x_i=x_j. Prove commutation and equivariance on these domains
 and the product rule for a symmetric factor. Laurent polynomials use the
 nonzero-coordinate domain; coordinate powers use the positive orthant.
 
-The native file defines `Poly`, `PolyFrac`, `embed`, `dunklFraction` and
+Define `Poly`, `PolyFrac`, `embed`, `dunklFraction` and
 `DunklCondition` on existing carriers; `exists_unique_dunkl`, `dunkl_commute`
 and `dunkl_equivariant` give actual operator targets. Consume native
 `MvPolynomial.pderiv`, coordinate renaming and fraction-field inclusions.
@@ -75,7 +75,7 @@ with the norm, gives the C-normalization and convergence bounds of §1.2.
 
 *Needs:* MacdonaldPolynomials §3 for the monic basis, regularity and positive
 pairing; finite partition arms/legs and symmetric-function specialization.
-Sources: Stanley 1989 Theorems 5.4,5.6,5.8,6.1 (printed pp. 94–98, with6.1's
+Sources: Stanley 1989 Theorems 5.4,5.6,5.8,6.1 (printed pp. 94–98, with 6.1's
 proof following); Macdonald VI.10 (10.15)–(10.16),(10.20)–(10.22),
 printed pp. 379–381. Norm, evaluation and Pieri are owned here.
 
@@ -107,10 +107,10 @@ Every composition is generated from zero by Φ and increasing-entry swaps
 In its raising step η*=−η^R+p implies
 η̄*_n=p−η₁−k(n−j), where j−1=#{ℓ>1:η₁<η_ℓ}.
 Hence −μ−p+η̄*_n+k(n−1)=−(μ+η₁−k(j−1)), exactly the
-new Pochhammer factor. The printed p+η₁ on v2 page12 is a sign error;
-page11 also misprints k(n−1) as n−1 and calls Lemma 3.1 a proposition.
+new Pochhammer factor. In the proof of Theorem 3.3, Case 2, use p−η₁ and k(n−1);
+the printed p+η₁ and n−1 are misprints, as is the label “Proposition 3.1”.
 
-*Needs:* 1.1,1.1a, composition dominance, permutation actions and Laurent
+*Needs:* 1.1, 1.1a, composition dominance, permutation actions and Laurent
 polynomials. Source: Brennecken–Rösler v2 §3 definitions,(3.3),
 Lemma 3.1, Lemma 3.4, Theorem 3.3 proof; Baker–Forrester 1998 §2.
 
@@ -133,16 +133,6 @@ Re z>a and p(−D)L_k f=L_k(pf) for every polynomial p.
 In particular |f(x)|≤C exp(s‖x‖₁) gives existence on Re z>s.
 The local-integrability hypothesis excludes an uncontrolled singularity at 0.
 
-For Re μ>μ₀ and Re z_i>0, prove
-∫ E_k(−z,x)Δ(x)^(μ−μ₀−1)ω_k(x)dx
-=Γ_n(k;μ·1)Δ(z)^(−μ).
-This general-z λ=0 formula is Rösler 2020 Theorem 5.2, not just its
-diagonal Laguerre specialization. Its proof uses the locally convergent Jack
-1F0 binomial formula Σ_λ[a]_λ^k C_λ(w)/|λ|!=Δ(1−w)^(−a),
-termwise integration near z=1, then holomorphic continuation. The inserted Laguerre integral of §2.1a evaluates every Jack term; the
-binomial formula and domination estimate below justify the summation.
-The proof order is §2.1 → §2.1a → this transform → §2.2.
-Rösler's Γ_n omits d_n; the convention of this roadmap includes it.
 
 
 Define the real-polynomial Dunkl pairing [p,q]_k=(p(D)q)(0). Prove
@@ -158,10 +148,10 @@ expanding p₁^m in the orthogonal basis with §1.1a's norm yields
 u_λ=α^m m!/c′_λ. Do not identify monic P, integral J and C normalizations.
 
 *Needs:* §1.1; MacdonaldPolynomials §3 for Jack polynomials, their positive
-specialization; §1.1a–1.1b; §2.1–2.1a for the general-z transform;
+specialization; §1.1a–1.1b;
 existing multivariate holomorphy and measure theory.
 Kernel construction, bounds and Dunkl pairing are new obligations here.
-Sources: Opdam1993 Proposition 6.7 for the normalized exponential kernel;
+Sources: Opdam 1993 Proposition 6.7 for the normalized exponential kernel;
 Rösler 1999 Theorems 1.1–1.2, Proposition 5.1, Corollary 5.3
 for positivity/convex support; Rösler 2020 §2, Lemma 3.1, Lemma 3.3,
 Example 3.4, Lemma 5.1 and Theorem 5.2; Brennecken–Rösler Lemmas 6.1–6.2.
@@ -180,6 +170,23 @@ The majorant Σ_d (A)_d/d! (Σ|w_i|)^d converges for Σ|w_i|<1.
 This supplies the binomial and domination inputs of the λ=0 transform.
 Source: Macdonald VI.10 Cauchy specialization (10.3)–(10.4),
 norm/evaluation (10.16),(10.20); Rösler 2020 Theorem 5.2 proof.
+
+### 1.2a General-z scalar Dunkl–Laplace transform
+
+For Re μ>μ₀ and Re z_i>0, prove
+∫ E_k(−z,x)Δ(x)^(μ−μ₀−1)ω_k(x)dx
+=Γ_n(k;μ·1)Δ(z)^(−μ).
+This general-z λ=0 formula is Rösler 2020 Theorem 5.2, not just its
+diagonal Laguerre specialization. Its proof uses the locally convergent Jack
+1F0 binomial formula Σ_λ[a]_λ^k C_λ(w)/|λ|!=Δ(1−w)^(−a),
+termwise integration near z=1, then holomorphic continuation. The inserted Laguerre integral of §2.1a evaluates every Jack term; the
+binomial formula and domination estimate below justify the summation.
+The proof order is §2.1 → §2.1a → §1.2a → §2.2.
+Rösler's Γ_n omits d_n; the convention of this roadmap includes it.
+
+
+*Needs:* §1.2 kernel bounds, holomorphic continuation and Jack binomial
+majorant; §2.1–2.1a for the inserted Laguerre coefficients.
 
 ## Layer 2: concrete integral-transform identities
 
@@ -242,7 +249,7 @@ Prove a uniform integrable majorant before dominated convergence, using
 (1−x/b)^(b−1)≤e^(−x/2) for b≥2 on 0≤x<b and a polynomial bound
 for P_λ; handle the Vandermonde and orthant boundary with Re μ>μ₀.
 The limiting scalar is d_n(k)∏_j Γ(μ−k(j−1)). This input precedes
-§1.2's general-z transform and does not use §2.2.
+§1.2a's general-z transform and does not use §2.2.
 
 *Needs:* §2.1; homogeneity of the supplied Jack basis; Gamma-ratio
 asymptotics, orthant integrability and dominated convergence.
@@ -266,7 +273,7 @@ formula is the ordinary Gamma–Laplace integral: SpecialFunctionsGamma
 §10.3 supplies z=1, real positive z follows by scaling, and complex Re z>0
 follows by §1.2 holomorphic continuation.
 
-*Needs:* Layer 1, §2.1–2.1a; supplied Gamma/Jack facts; full kernel bounds and dominated
+*Needs:* Layer 1 including §1.2a, §2.1–2.1a; supplied Gamma/Jack facts; full kernel bounds and dominated
 convergence. The analytic kernel and operator action on coordinate powers
 are the required carriers for this headline. Kadell needs P_λ; Laplace
 needs both P_λ and E_k.
@@ -293,12 +300,12 @@ targets require substantive kernel and integrability development.
   kernels*, Duke Math. J. 95 (1998), 1–50, §2.
 - E. M. Opdam, *Dunkl operators, Bessel functions and the discriminant
   of a finite Coxeter group*, Compositio Math. 85 (1993), 333–373,
-  Definition 6.1, Proposition 6.7, pp. 351–353.
+  Definition 6.1, Proposition 6.7, pp. 350–352.
 - M. Rösler, *Positivity of Dunkl's intertwining operator*, Duke Math. J. 98
   (1999), 445–463, Theorems 1.1–1.2, Proposition 5.1, Corollary 5.3.
 - M. Rösler, *Riesz distributions and the Laplace transform in the Dunkl
-  setting of type A*, J. Funct. Anal.278 (2020),108506; author's revised
-  January 3, 2020 version, Lemmas 3.1,3.3, Theorem 5.2,
+  setting of type A*, J. Funct. Anal. 278 (2020), 108506; author's revised
+  January 3, 2020 version, Lemmas 3.1, 3.3, 5.1 and Theorem 5.2,
   [public author PDF](https://math.uni-paderborn.de/fileadmin-eim/mathematik/AG_Harmonische_Analysis/Publications_Roesler/Dunkl_Riesz_revised_mod.pdf).
 - P. J. Forrester and S. O. Warnaar, *The importance of the Selberg integral*,
   Bull. Amer. Math. Soc. 45 (2008), 489–534,
