@@ -9,7 +9,7 @@ import TauCeti.Algebra.Lie.D4.Tripled.Triality.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Six.SpecialLinear
 import TauCeti.RepresentationTheory.Spin.Exceptional.Six.ExteriorSquare
 import TauCeti.Topology.Algebra.CliffordAlgebra.Basic
-import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.FullCover
+import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.FullCover.Basic
 
 /-!
 # Clifford algebras, the Pin and Spin groups, and spin representations: target signatures

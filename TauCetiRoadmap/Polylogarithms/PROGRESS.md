@@ -1,0 +1,14 @@
+# Progress log: Polylogarithms
+
+An append-only record of what landed on the Polylogarithms roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"49d940b986f134d2e8792ee5768ff2044eb10c81","prs":[51668,52746,"forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#3466"],"roadmap":"Polylogarithms","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+## Polylogarithms: 2026-11-25 to 2026-12-04 (`49d940b` to `cf3aa02`)
+
+Kummer's reduction of the Bloch–Wigner dilogarithm, [`blochWigner_kummer`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/BlochWigner.html#TauCeti.Polylog.blochWigner_kummer), landed (TauCeti#51668): for z ≠ 0, 1, D(z) is half the sum of D at the three unit-circle points u/ū with u = z, 1/(1−z) and 1−1/z, which completes §2.5 of Layer 2. Around it came the vanishing of D on the whole real axis, cut included ([`blochWigner_eq_zero_of_im_eq_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/BlochWigner.html#TauCeti.Polylog.blochWigner_eq_zero_of_im_eq_zero)), the conjugation rule D(z̄) = −D(z) ([`blochWigner_conj`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/BlochWigner.html#TauCeti.Polylog.blochWigner_conj)), and derivative and continuity lemmas for D composed with a curve divided by its conjugate.
+
+Lobachevsky's function Λ(θ) = −∫₀^θ log|2 sin t| dt is now defined as [`lobachevsky`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/Lobachevsky.html#TauCeti.Polylog.lobachevsky), with the logarithm shown integrable through the multiples of π (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/3466). The roadmap's list of properties is all there: Λ is odd and π-periodic, satisfies the reflection Λ(π−θ) = −Λ(θ) and the [duplication formula](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/Lobachevsky.html#TauCeti.Polylog.lobachevsky_two_mul) Λ(2θ) = 2Λ(θ) + 2Λ(θ+π/2), and has the [Fourier series](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/Lobachevsky.html#TauCeti.Polylog.hasSum_lobachevsky) Λ(θ) = ½∑ sin(2mθ)/m², converging absolutely and uniformly on the line. It is also [identified with a dilogarithm value](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/Lobachevsky.html#TauCeti.Polylog.lobachevsky_eq_im_polylog_two), Λ(θ) = ½ Im Li₂(e^{2iθ}).
+
+What has not landed yet is the formula D(z) = Λ(α) + Λ(β) + Λ(γ) in the triangle angles for Im z > 0, which would join these two threads. The hyperbolic-volume interpretation, the descent of D to the pre-Bloch group, and everything in Layers 3–6 have not started.
