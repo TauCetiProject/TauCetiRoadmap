@@ -1,9 +1,9 @@
 import Mathlib
 import TauCeti.Analysis.Matrix.SampleSecondMoment
-import TauCeti.Analysis.Matrix.SpectralMeasure
+import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 import TauCeti.Probability.Distributions.Semicircle.LocationScale
 import TauCeti.Probability.Distributions.MarchenkoPastur.Basic
-import TauCeti.Probability.RandomMatrix.Wigner
+import TauCeti.Probability.RandomMatrix.Wigner.Basic
 import TauCeti.Probability.FreeProbability.Distribution.Convergence
 import TauCeti.Probability.FreeProbability.Semicircular.Basic
 import TauCeti.Probability.FreeProbability.Variables

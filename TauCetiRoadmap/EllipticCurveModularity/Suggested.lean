@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.NumberTheory.ModularForms.Newforms.Newform
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
 import TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic
 

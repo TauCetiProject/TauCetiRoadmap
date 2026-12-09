@@ -21,6 +21,7 @@ body:
         - AbelianVarietiesOverFiniteFields
         - AbhyankarLemma
         - AdaptiveTimeSteppingForODEs
+        - AdditivePolynomialsAndWoundUnipotentGroups
         - AdelicAlgebraicGroups
         - AdelicImagesAndModularCurves
         - AdicCoefficientsAndComparisons
@@ -216,6 +217,7 @@ body:
         - CurvesOverFiniteFields
         - CyclicCoverDescent
         - CyclotomicClassGroupsAndStickelberger
+        - CyclotomicPolynomialsAndMahlerMeasure
         - DGAInfinity
         - DGFloer
         - DGFloerPartII
@@ -248,6 +250,7 @@ body:
         - DirectSummandsAndBigCohenMacaulay
         - DirectedMatrixTreeAndBEST
         - DirichletPadicLFunctions
+        - DiscreteTimeFinance
         - DiscriminantAnalysisAndLogisticRegression
         - DispersiveHarmonicAnalysis
         - DistanceRegularGraphsCodesAndPolygons
@@ -301,6 +304,7 @@ body:
         - EuclideanJordanAlgebras
         - EulerSystemsAndKolyvaginSystems
         - EulerSystemsCyclotomicMainConjecture
+        - EulerianPosetsAndCdIndex
         - ExceptionalThetaCorrespondencesForG2
         - ExcursionOperatorsAndSpectralActionPartII
         - ExoticMonoidalStructuresAndAbstractAutomorphicity
@@ -503,6 +507,7 @@ body:
         - KakutaniFixedPointAndContinuousGames
         - KalmanFiltering
         - KatoEulerSystems
+        - KazhdanLusztigCombinatorics
         - KernelsAndSpectralMethods
         - KestenAmenabilityAndSpectralRadius
         - KestenStigumAndCriticalBranching
@@ -563,6 +568,7 @@ body:
         - LyapunovStabilityOfODEs
         - MCMCAsymptoticVariance
         - MaassForms
+        - MacaulayHilbertFunctions
         - MalliavinSteinAndFourthMoment
         - MappingClassGroupsAndCanonicalRepresentations
         - MarcinkiewiczSpaces
@@ -596,6 +602,7 @@ body:
         - MinimumCostFlowsAndWeightedBipartiteMatching
         - MixedAndNonconformingFiniteElements
         - MixedHodgeModulesAndIrregularHodgeTheory
+        - MobiusFunctionsOfLattices
         - ModalLogicCompleteness
         - ModelCategoryTheory
         - ModpRepresentationsOfGL2OverLocalFields
@@ -718,6 +725,7 @@ body:
         - PolynomialGaloisGroupsPartIII
         - PolynomialInterpolationAndBestApproximation
         - PolynomialMethodInCombinatorics
+        - PolynomialsOverFiniteFields
         - PopulationDynamics
         - PositiveDefiniteSequencesAndToeplitzForms
         - PositiveMass
@@ -815,6 +823,7 @@ body:
         - RiemannHypothesisForDirichletLFunctions
         - RiemannianGeometry
         - RiemannianManifoldsWithConvexBoundary
+        - RiffleShufflesAndFiniteFieldPolynomials
         - RigidAnalyticGeometry
         - RobustnessCertificates
         - RootSystemsPartII
@@ -943,6 +952,7 @@ body:
         - SymbolicMethodAndCombinatorialClasses
         - SymmetricChainDecompositions
         - SymmetricFunctions
+        - SymmetricGroupBlocks
         - SymmetricHyperbolicSystems
         - SymplecticFieldTheory
         - SymplecticGeometry
@@ -964,6 +974,7 @@ body:
         - TopologicalSheafCohomology
         - ToricIdealsAndMarkovBases
         - TorsionCohomologyInfrastructure
+        - TotalNonnegativityAndBidiagonalFactorization
         - TraceInequalitiesAndQuantumEntropy
         - TracesOnCStarAlgebras
         - TriangulineVarietyAndItsLocalModel

@@ -4,12 +4,12 @@ import Mathlib
 import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Basic
 import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
 import TauCeti.LinearAlgebra.LinearPMap.SmulSub
-import TauCeti.Analysis.Normed.Operator.LinearPMap.RelativeBound
+import TauCeti.Analysis.Normed.Operator.LinearPMap.Relative.Bound
 import TauCeti.Analysis.Semigroups.Group.Unitary
 import TauCeti.Analysis.OperatorIdeal.Nuclear.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 import TauCeti.Geometry.Manifold.Riemannian.Laplacian
-import TauCeti.Geometry.Manifold.Riemannian.Restriction
+import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Basic
 

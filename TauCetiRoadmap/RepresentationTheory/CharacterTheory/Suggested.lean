@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.RepresentationTheory.FDRep.Basic
 import TauCeti.RepresentationTheory.Simple.Basic
-import TauCeti.RepresentationTheory.CharacterTable.ClassFunction
+import TauCeti.RepresentationTheory.CharacterTable.ClassFunction.Basic
 import TauCeti.RepresentationTheory.CharacterTable.Kernel
 import TauCeti.RepresentationTheory.Tensor.Power
 import TauCeti.RepresentationTheory.CharacterTable.Pairing
